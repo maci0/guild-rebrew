@@ -61,7 +61,7 @@ stateDiagram-v2
 | 5 Audit office group 6 | `5` | normal | The audit reaches the next office kind in its shuffled order. Its holders lose standing with their dependents. |  |
 | 6 Done | `6` | normal | No branch handles 6: the next tick frees the record. |  |
 | -1 / -2 or other value | `-1` | normal | Any state outside 0..5 and 12 frees the record. |  |
-| Freed |  | final | The audit is over or was called off. he_FreeAction released the record. |  |
+| Freed |  | final | The audit is over or was called off. he_FreeHandlungsEinheit released the record. |  |
 
 ## Transitions
 
@@ -74,8 +74,8 @@ stateDiagram-v2
 | 4 | 3 Audit office group 4 | tick |  | 4 Audit office group 5 | Audits up to 6 holders of office kind +0xb0[3]. Next tick one hour later. | `groups_done++` | `amt_FindOfficeSlotsByKind` `gm_LookupEntityRecordById` `amt_GetAmtProtByAmtType` `gm_RandomMod` `amt_RequestSetAmtInst` `cm_RequestCopyEntityData` `io_sprintf` `he_PostEntityMessage` `gm_AddTime` | `he_RunOfficeAudit:91` |
 | 5 | 4 Audit office group 5 | tick |  | 5 Audit office group 6 | Audits up to 6 holders of office kind +0xb0[4]. Next tick one hour later. | `groups_done++` | `amt_FindOfficeSlotsByKind` `gm_LookupEntityRecordById` `amt_GetAmtProtByAmtType` `gm_RandomMod` `amt_RequestSetAmtInst` `cm_RequestCopyEntityData` `io_sprintf` `he_PostEntityMessage` `gm_AddTime` | `he_RunOfficeAudit:91` |
 | 6 | 5 Audit office group 6 | tick |  | 6 Done | Audits up to 6 holders of office kind +0xb0[5]. Next tick one hour later. | `groups_done++` | `amt_FindOfficeSlotsByKind` `gm_LookupEntityRecordById` `amt_GetAmtProtByAmtType` `gm_RandomMod` `amt_RequestSetAmtInst` `cm_RequestCopyEntityData` `io_sprintf` `he_PostEntityMessage` `gm_AddTime` | `he_RunOfficeAudit:91` |
-| 7 | 6 Done | tick |  | Freed | All six office kinds have been audited. The event is over and its record is released. |  | `he_FreeAction` | `he_RunOfficeAudit:95` |
-| 8 | -1 / -2 or other value | tick |  | Freed | The ended action is cleaned up and its record is released. |  | `he_FreeAction` | `he_RunOfficeAudit:95` |
+| 7 | 6 Done | tick |  | Freed | All six office kinds have been audited. The event is over and its record is released. |  | `he_FreeHandlungsEinheit` | `he_RunOfficeAudit:95` |
+| 8 | -1 / -2 or other value | tick |  | Freed | The ended action is cleaned up and its record is released. |  | `he_FreeHandlungsEinheit` | `he_RunOfficeAudit:95` |
 | 9 | 12 Announce | cancel |  | -1 / -2 or other value | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  |  | `he_RunOfficeAudit:44` |
 | 10 | 0 Audit office group 1 | cancel |  | -1 / -2 or other value | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  |  | `he_RunOfficeAudit:44` |
 | 11 | 1 Audit office group 2 | cancel |  | -1 / -2 or other value | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  |  | `he_RunOfficeAudit:44` |

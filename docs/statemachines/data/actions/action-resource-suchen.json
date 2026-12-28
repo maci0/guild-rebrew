@@ -111,7 +111,7 @@
       "id": "freed",
       "label": "Freed",
       "kind": "final",
-      "doc": "The search is over. he_FreeAction released the record."
+      "doc": "The search is over. he_FreeHandlungsEinheit released the record."
     }
   ],
   "transitions": [
@@ -139,7 +139,7 @@
       "event": "tick",
       "guard": "!has_workers",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "Both worker counts are 0: frees the record at once without releasing slots.",
       "src": "he_RunResourceSuchen:105"
@@ -184,7 +184,7 @@
         "io_sprintf",
         "he_MessageBoxQuickjump",
         "he_AssignActionSlot",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "Sells one unit of the found item out of the storage, sells 3 of every collected trade item whose ingredients are all present with at least 2 units, then credits (rand(v*30) + v*30) * (f_14 + f_18) units of the found item (v = prototype value_036) to the object at +0xb4 and shows text 0x1bb8.",
       "src": "he_RunResourceSuchen:38"
@@ -199,7 +199,7 @@
       ],
       "calls": [
         "he_AssignActionSlot",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "Nothing to find: releases the slots and frees the record without a message.",
       "src": "he_RunResourceSuchen:95"
@@ -213,7 +213,7 @@
       ],
       "calls": [
         "he_AssignActionSlot",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The search was broken off and the workers are free. The action slot of every entity that points at this record is cleared, then the record is freed.",
       "src": "he_RunResourceSuchen:108"

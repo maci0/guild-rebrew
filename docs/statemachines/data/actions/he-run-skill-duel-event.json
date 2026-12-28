@@ -129,7 +129,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The action is over: he_FreeAction released the record and its slot can be reused.",
+      "doc": "The action is over: he_FreeHandlungsEinheit released the record and its slot can be reused.",
       "kind": "final"
     }
   ],
@@ -146,8 +146,8 @@
       "to": "freed",
       "event": "step",
       "calls": [
-        "he_FreeAction",
-        "d2_CloseActionPopup"
+        "he_FreeHandlungsEinheit",
+        "he_CloseForm"
       ],
       "src": "he_RunSkillDuelEvent:17",
       "doc": "Aborted: the record is released and an open popup is closed. No relation changes."
@@ -165,7 +165,7 @@
       "event": "step",
       "guard": "!parties_ok",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunSkillDuelEvent:17",
       "doc": "One of the three characters no longer exists, so the matter is dropped before a popup opens."
@@ -176,8 +176,8 @@
       "event": "step",
       "guard": "!parties_ok",
       "calls": [
-        "he_FreeAction",
-        "d2_CloseActionPopup"
+        "he_FreeHandlungsEinheit",
+        "he_CloseForm"
       ],
       "src": "he_RunSkillDuelEvent:17",
       "doc": "One of the three characters vanished while the popup was open: popup closed, no result."
@@ -188,7 +188,7 @@
       "event": "step",
       "guard": "!parties_ok",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunSkillDuelEvent:17",
       "doc": "One of the three characters vanished before the roll: no result."
@@ -206,7 +206,7 @@
         "gm_RandomFloat01",
         "he_PostEntityMessage",
         "cm_RequestCopyEntityData",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "A computer decider gets no popup and the dice favor the denigrator, so the denigrated loses 20 favor points with the decider. State is forced to 2 and resolved in the same call.",
       "src": "he_RunSkillDuelEvent:94"
@@ -224,7 +224,7 @@
         "gm_RandomFloat01",
         "he_PostEntityMessage",
         "cm_RequestCopyEntityData",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunSkillDuelEvent:94",
       "doc": "A computer decider gets no popup. The dice went against the denigrator: denigrator and decider lose 15 favor points toward each other."
@@ -236,7 +236,7 @@
       "guard": "!popup_ok",
       "calls": [
         "d2_CreateActionPopupSlot",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunSkillDuelEvent:31",
       "doc": "The popup could not be opened, so the event ends without a decision."
@@ -268,7 +268,7 @@
         "gm_RandomFloat01",
         "he_PostEntityMessage",
         "cm_RequestCopyEntityData",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunSkillDuelEvent:94",
       "doc": "The decider stopped being a human player while the popup was open; the dice decide for the denigrator."
@@ -286,7 +286,7 @@
         "gm_RandomFloat01",
         "he_PostEntityMessage",
         "cm_RequestCopyEntityData",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunSkillDuelEvent:94",
       "doc": "The decider stopped being a human player while the popup was open; the dice decide against the denigrator."
@@ -297,7 +297,7 @@
       "event": "step",
       "guard": "deadline_passed",
       "calls": [
-        "d2_CloseActionPopup"
+        "he_CloseForm"
       ],
       "src": "he_RunSkillDuelEvent:45",
       "doc": "The player did not answer in time. The popup closes and the next call lets the dice decide."
@@ -321,8 +321,8 @@
       "calls": [
         "he_PostEntityMessage",
         "cm_RequestCopyEntityData",
-        "d2_CloseActionPopup",
-        "he_FreeAction"
+        "he_CloseForm",
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunSkillDuelEvent:50",
       "doc": "The player believes the denigrator: the denigrator is told (text 0x1764) and the decider's favor toward the denigrated drops by 20."
@@ -338,8 +338,8 @@
       "calls": [
         "he_PostEntityMessage",
         "cm_RequestCopyEntityData",
-        "d2_CloseActionPopup",
-        "he_FreeAction"
+        "he_CloseForm",
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunSkillDuelEvent:62",
       "doc": "The player does not believe the denigrator: the denigrator is told (text 0x1765) and denigrator and decider lose 15 favor points toward each other."
@@ -349,8 +349,8 @@
       "to": "freed",
       "event": "step",
       "calls": [
-        "d2_CloseActionPopup",
-        "he_FreeAction"
+        "he_CloseForm",
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "Other button values close without a result.",
       "src": "he_RunSkillDuelEvent:75"
@@ -368,7 +368,7 @@
         "gm_RandomFloat01",
         "he_PostEntityMessage",
         "cm_RequestCopyEntityData",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunSkillDuelEvent:82",
       "doc": "The roll plus the skill score reaches 1.0: decided for the denigrator, same effects as the player's button 2."
@@ -385,14 +385,14 @@
         "gm_RandomFloat01",
         "he_PostEntityMessage",
         "cm_RequestCopyEntityData",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunSkillDuelEvent:88",
       "doc": "The roll falls short: decided against the denigrator, same effects as the player's button 1."
     }
   ],
   "notes": [
-    "When the decider stops being a human player while the state 1 popup is open, the forced jump to state 2 at he_RunSkillDuelEvent:25 does not close it; he_FreeAction runs with the slot still set.",
+    "When the decider stops being a human player while the state 1 popup is open, the forced jump to state 2 at he_RunSkillDuelEvent:25 does not close it; he_FreeHandlungsEinheit runs with the slot still set.",
     "The abort path frees the record first and reads the slot pointer at +0x74 afterwards (he_RunSkillDuelEvent:17-19)."
   ]
 }

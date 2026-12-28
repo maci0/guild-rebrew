@@ -170,7 +170,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The plague is over or never broke out. he_FreeAction released the record.",
+      "doc": "The plague is over or never broke out. he_FreeHandlungsEinheit released the record.",
       "kind": "final"
     }
   ],
@@ -417,7 +417,7 @@
         "gm_LookupEntityRecordById",
         "cm_SendCancelCharacterActions",
         "cm_RequestKillSpieler",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "With flag mask 2 the four characters are cancelled and killed first.",
       "src": "he_RunEvtPest:34"

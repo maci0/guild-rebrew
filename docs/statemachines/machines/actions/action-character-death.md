@@ -90,13 +90,13 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Record allocated | create | `!target_found` | Record freed | The entity that should die does not exist. The request is logged and dropped. |  | `err_Inform` `he_FreeAction` | `he_AllocKillPlayer:7` |
-| 1 | Record allocated | create | `duplicate` | Record freed | Another kind 0x72 record already targets this entity. |  | `he_StartHandlungSearch` `he_FreeAction` | `he_AllocKillPlayer:12` |
+| 0 | Record allocated | create | `!target_found` | Record freed | The entity that should die does not exist. The request is logged and dropped. |  | `err_Inform` `he_FreeHandlungsEinheit` | `he_AllocKillPlayer:7` |
+| 1 | Record allocated | create | `duplicate` | Record freed | Another kind 0x72 record already targets this entity. |  | `he_StartHandlungSearch` `he_FreeHandlungsEinheit` | `he_AllocKillPlayer:12` |
 | 2 | Record allocated | create |  | 0 Stop character | A character is about to die and the steps from collapse to inheritance are prepared. +0xb4 = -1, +0xb0 = -1, pending_command_id = -1, due time = start time (+0x44). |  |  | `he_AllocKillPlayer:19` |
 | 3 | any state | cancel |  | -2 Owner invalid | The owner entity of the action no longer exists or was replaced. The framework marks the record so the handler removes it on this dispatch. Kind 0x72 is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction:41` |
 | 4 | any state | abort |  | -1 Cancelled | Another part of the game cancels this action. The handler sees the cancel value on its next dispatch. |  |  | `cm_ExSetHE:19` |
-| 5 | -1 Cancelled | tick |  | Record freed | The cancelled action is removed and its record slot released. |  | `he_FreeAction` | `he_RunCharacterDeath:14` |
-| 6 | any state | tick | `!target_found` | Record freed | The dying entity has already disappeared, so there is nothing left to do. |  | `he_FreeAction` | `he_RunCharacterDeath:18` |
+| 5 | -1 Cancelled | tick |  | Record freed | The cancelled action is removed and its record slot released. |  | `he_FreeHandlungsEinheit` | `he_RunCharacterDeath:14` |
+| 6 | any state | tick | `!target_found` | Record freed | The dying entity has already disappeared, so there is nothing left to do. |  | `he_FreeHandlungsEinheit` | `he_RunCharacterDeath:18` |
 | 7 | 0 Stop character | tick | `in_cutscene` | 0 Stop character | The dying character still appears in a cutscene, so the death waits before the character is stopped. entity+0x20c != -1: due time = now + 5 minutes. |  | `gm_AddTime` | `he_RunCharacterDeath:22` |
 | 8 | 1 Wait for script exit | tick | `in_cutscene` | 1 Wait for script exit | The dying character still appears in a cutscene, so the wait for its script goes on. entity+0x20c != -1: due time = now + 5 minutes. |  | `gm_AddTime` | `he_RunCharacterDeath:22` |
 | 9 | 2 Collapse animation | tick | `in_cutscene` | 2 Collapse animation | The dying character still appears in a cutscene and cannot collapse yet. entity+0x20c != -1: due time = now + 5 minutes. |  | `gm_AddTime` | `he_RunCharacterDeath:22` |
@@ -105,23 +105,23 @@ stateDiagram-v2
 | 12 | 5 No heir | tick | `in_cutscene` | 5 No heir | The dead character still appears in a cutscene, so the city does not get the buildings yet. entity+0x20c != -1: due time = now + 5 minutes. |  | `gm_AddTime` | `he_RunCharacterDeath:22` |
 | 13 | 7 Cutscene running | tick | `in_cutscene` | 7 Cutscene running | The character is still shown in the cutscene, so nobody is declared dead yet. entity+0x20c != -1: due time = now + 5 minutes. |  | `gm_AddTime` | `he_RunCharacterDeath:22` |
 | 14 | -2 Owner invalid | tick | `in_cutscene` | -2 Owner invalid | The death was called off, but the character still appears in a cutscene, so the cleanup waits. entity+0x20c != -1: due time = now + 5 minutes. |  | `gm_AddTime` | `he_RunCharacterDeath:22` |
-| 15 | -2 Owner invalid | tick |  | Record freed | The cancelled action is removed and its record slot released. |  | `he_FreeAction` | `he_RunCharacterDeath:28` |
-| 16 | 0 Stop character | tick | `!has_character && !host` | Record freed | No visible character on a peer that does not own the action: nothing to animate here, the copy is dropped. |  | `he_FreeAction` | `he_RunCharacterDeath:33` |
+| 15 | -2 Owner invalid | tick |  | Record freed | The cancelled action is removed and its record slot released. |  | `he_FreeHandlungsEinheit` | `he_RunCharacterDeath:28` |
+| 16 | 0 Stop character | tick | `!has_character && !host` | Record freed | No visible character on a peer that does not own the action: nothing to animate here, the copy is dropped. |  | `he_FreeHandlungsEinheit` | `he_RunCharacterDeath:33` |
 | 17 | 0 Stop character | tick | `!has_character` | 3 Choose cutscene or direct | No character model: skip the animation. |  |  | `he_RunCharacterDeath:35` |
 | 18 | 0 Stop character | tick |  | 1 Wait for script exit | The dying character drops all work and the employer learns of the loss. Stops the character's script, clears the entity's assigned action, and with flags & 2 sends text 0x42f4 to the owner of the workplace (entity+0x16c) when that owner has entity state 6 or 7. Then entity+0x16c = 0. |  | `evt_FindById` `evt_ExitScript` `he_AssignActionSlot` `he_MessageBoxQuickjump` | `he_RunCharacterDeath:69` |
 | 19 | 1 Wait for script exit | tick | `has_character && script_running` | 1 Wait for script exit | The character's script is still winding down. |  |  | `he_RunCharacterDeath:74` |
 | 20 | 1 Wait for script exit | tick |  | 2 Collapse animation | The character is idle now and can play the collapse animation. |  |  | `he_RunCharacterDeath:76` |
-| 21 | 2 Collapse animation | tick | `replica` | Record freed | A replica plays the collapse animation and frees its copy. |  | `ch_Abort` `ch_Action` `he_FreeAction` | `he_RunCharacterDeath:91` |
+| 21 | 2 Collapse animation | tick | `replica` | Record freed | A replica plays the collapse animation and frees its copy. |  | `ch_Abort` `ch_Action` `he_FreeHandlungsEinheit` | `he_RunCharacterDeath:91` |
 | 22 | 2 Collapse animation | tick |  | 3 Choose cutscene or direct | Queues character action 0x36 with the animation bewegung zu boden sinken. Due time = now + 30 minutes. |  | `ch_Abort` `ch_Action` `gm_AddTime` | `he_RunCharacterDeath:89` |
 | 23 | 3 Choose cutscene or direct | tick | `is_player` | 6 Wait for cutscene command | A player's character has died, so a death cutscene is ordered for 30 minutes later. Stages a packet (byte 8 = 8, byte 0x26 = 0xa0) for the dying entity and stores the command id in +0xb4. Due time += 1 minute. |  | `cm_EnqueueStagedPacket` `gm_AddTime` | `he_RunCharacterDeath:115` |
 | 24 | 3 Choose cutscene or direct | tick |  | 4 Inheritance | The dead character is not a player, so there is no death cutscene and the estate is settled at once. Due time += 2 minutes. |  | `gm_AddTime` | `he_RunCharacterDeath:98` |
 | 25 | 4 Inheritance | tick | `!heir_found` | 5 No heir | No heir was found. The estate goes to the city on the next dispatch. |  |  | `he_RunCharacterDeath:120` |
-| 26 | 4 Inheritance | tick |  | Record freed | Buildings go to the heir. For entity type 5, 6 or 7 the byte at +0xd is copied to the heir when the heir's is lower. | `killed = 1`<br>`heir = 1` | `gm_SelectEntityHeir` `gm_TransferEntityBuildings` `cm_RequestChangeAttribute` `cm_RequestKillSpieler` `gm_CanDeleteEntity` `he_FreeAction` | `he_RunCharacterDeath:131` |
-| 27 | 5 No heir | tick |  | Record freed | No heir: buildings go to gm_CityEntity. | `killed = 1`<br>`heir = 2` | `gm_TransferEntityBuildings` `cm_RequestKillSpieler` `gm_CanDeleteEntity` `he_FreeAction` | `he_RunCharacterDeath:136` |
+| 26 | 4 Inheritance | tick |  | Record freed | Buildings go to the heir. For entity type 5, 6 or 7 the byte at +0xd is copied to the heir when the heir's is lower. | `killed = 1`<br>`heir = 1` | `gm_SelectEntityHeir` `gm_TransferEntityBuildings` `cm_RequestChangeAttribute` `cm_RequestKillSpieler` `gm_CanDeleteEntity` `he_FreeHandlungsEinheit` | `he_RunCharacterDeath:131` |
+| 27 | 5 No heir | tick |  | Record freed | No heir: buildings go to gm_CityEntity. | `killed = 1`<br>`heir = 2` | `gm_TransferEntityBuildings` `cm_RequestKillSpieler` `gm_CanDeleteEntity` `he_FreeHandlungsEinheit` | `he_RunCharacterDeath:136` |
 | 28 | 6 Wait for cutscene command | tick | `cmd_status == 0` | 6 Wait for cutscene command | The cutscene request has not been answered yet. |  |  | `he_RunCharacterDeath:141` |
 | 29 | 6 Wait for cutscene command | tick | `cmd_status == 2` | 4 Inheritance | Command failed: due time = now. |  |  | `he_RunCharacterDeath:145` |
 | 30 | 6 Wait for cutscene command | tick |  | 7 Cutscene running | The death cutscene has been created and the estate waits until it has been shown. +0xb0 = cutscene id from the command result. Due time = now + 2 hours. |  | `cm_GetCommandResult` `gm_AddTime` | `he_RunCharacterDeath:152` |
-| 31 | 7 Cutscene running | tick | `alive` | Record freed | entity+8 (health) > 0: the record is dropped without a kill. |  | `he_FreeAction` | `he_RunCharacterDeath:157` |
+| 31 | 7 Cutscene running | tick | `alive` | Record freed | entity+8 (health) > 0: the record is dropped without a kill. |  | `he_FreeHandlungsEinheit` | `he_RunCharacterDeath:157` |
 | 32 | 7 Cutscene running | tick | `!cutscene_running` | 4 Inheritance | The death cutscene is over and the estate can be settled. +0xb4 = -1, +0xb0 = -1, due time = now. |  |  | `he_RunCharacterDeath:163` |
 | 33 | 7 Cutscene running | tick |  | 7 Cutscene running | Cutscene still exists: due time = now + 2 hours. |  | `gm_AddTime` | `he_RunCharacterDeath:167` |
 
@@ -129,8 +129,8 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `create` | he_CreateEventFromRequest | The create handler runs once when the record is allocated, with action_state = 0. |
-| `tick` | dispatch from he_RunDueActions | One call of the dispatch handler. he_RunDueActions calls it when the record's due time (+0x52) has passed. |
+| `create` | he_AllocHandlungsEinheit | The create handler runs once when the record is allocated, with action_state = 0. |
+| `tick` | dispatch from he_Update | One call of the dispatch handler. he_Update calls it when the record's due time (+0x52) has passed. |
 | `cancel` | he_CancelInvalidBuildingAction writes -2 | Before a dispatch the framework sets action_state = -2 and due time = now when the owner entity slot no longer matches, is type 0xf, or (for listed kinds) has health <= 0. |
 | `abort` | cm_SendSetHE(-1) from another function | Another function sets action_state = -1 through cm_SendSetHE(-1, rec) or a direct write (he_AssignActionSlot). |
 

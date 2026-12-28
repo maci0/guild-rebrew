@@ -1745,7 +1745,7 @@ int gm_SumQueryEntryValues(int containerId);
 #endif
 void d2_RunWeinschrankMenu(void);
 void gm_GenerateLoanOffers(char*, ENTITY_RECORD*, int, struct want*);
-void he_FreeAction(char*);
+void he_FreeHandlungsEinheit(char*);
 int d2_CreateRadioGroup(int, ...);
 extern int d2_PendingTradeCartCostDelta;
 int gm_QueryEntitySum(int a, unsigned char b);
@@ -12896,7 +12896,7 @@ void d2_AcceptLoanOffer(char* building, char* offer)
 		io_sprintf(txt, 0x18d8, *g, building, ((HE_ACTION_RECORD*) offer)->f_b4.s32);
 		he_MessageBoxQuickjump(slot->entity_id.s32, -1, txt, 0, 0x5ec, *(int*) (building + 1), -1, 0, 0);
 	}
-	he_FreeAction(offer);
+	he_FreeHandlungsEinheit(offer);
 }
 
 /* Inferred name and source home; the native registry selects this callback. */

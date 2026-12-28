@@ -88,6 +88,10 @@ Match command handlers by native table slot, packet fields and effect.
 Preserve callbacks shared by several opcodes and edition-specific roles.
 For events, distinguish the allocation and execution callbacks and
 corroborate each name with its effect or a surviving diagnostic.
+For event core routines, Base `he_Open` calls the numbered registrars in
+the order Gold retains. Match AP expiry and cost queries by their record
+stride and fields. Match event bar and construction calls by their shared
+panel or mesh tokens.
 
 Use an earlier build's symbol spelling after matching the routine by behavior,
 call relationships and native order. Prefer an attested Gold spelling when it

@@ -76,18 +76,18 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Record allocated | create | `duplicate` | Record freed | This employee is already being promoted, so the second order is dropped. |  | `he_StartHandlungSearch` `he_FreeAction` | `he_StartBefoerdern:8` |
-| 1 | Record allocated | create | `!target_found` | Record freed | The employee does not exist, so the order is dropped. |  | `he_FreeAction` | `he_StartBefoerdern:17` |
+| 0 | Record allocated | create | `duplicate` | Record freed | This employee is already being promoted, so the second order is dropped. |  | `he_StartHandlungSearch` `he_FreeHandlungsEinheit` | `he_StartBefoerdern:8` |
+| 1 | Record allocated | create | `!target_found` | Record freed | The employee does not exist, so the order is dropped. |  | `he_FreeHandlungsEinheit` | `he_StartBefoerdern:17` |
 | 2 | Record allocated | create |  | 0 Apply role change | The promotion starts and the employee is marked as busy. +0xb0 = -1, due time = now + 1 second. With flags & 2 it sets bit 0x1000000 at entity+0x1cc. | `busy_bit = host` | `gm_AddTime` `cm_RequestChangeBits` | `he_StartBefoerdern:21` |
 | 3 | any state | cancel |  | -2 Owner invalid | The owner entity of the action no longer exists or was replaced. The framework marks the record so the handler removes it on this dispatch. Kind 0x32 is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction:41` |
 | 4 | any state | abort |  | -1 Cancelled | Another part of the game cancels this action. The handler sees the cancel value on its next dispatch. |  |  | `cm_ExSetHE:19` |
-| 5 | any state | tick | `cmd_done && !target_found` | Record freed | Target entity gone: free without clearing the bit. |  | `he_FreeAction` | `he_RunBefoerdern:128` |
+| 5 | any state | tick | `cmd_done && !target_found` | Record freed | Target entity gone: free without clearing the bit. |  | `he_FreeHandlungsEinheit` | `he_RunBefoerdern:128` |
 | 6 | -1 Cancelled | tick | `!cmd_done` | -1 Cancelled | The last network command sent by this action is not confirmed yet, so the handler waits for it. |  |  | `he_RunBefoerdern:21` |
 | 7 | -2 Owner invalid | tick | `!cmd_done` | -2 Owner invalid | The last network command sent by this action is not confirmed yet, so the handler waits for it. |  |  | `he_RunBefoerdern:21` |
 | 8 | -1 Cancelled | tick | `other_scene` | -1 Cancelled | The employee's character belongs to another scene than the one of this action. The handler does nothing until that changes. |  |  | `he_RunBefoerdern:29` |
 | 9 | -2 Owner invalid | tick | `other_scene` | -2 Owner invalid | The employee's character belongs to another scene than the one of this action. The handler does nothing until that changes. |  |  | `he_RunBefoerdern:29` |
-| 10 | -1 Cancelled | tick |  | Record freed | The cancelled action is removed and its record slot released. | `busy_bit = host ? 0 : busy_bit` | `cm_RequestChangeBits` `he_FreeAction` | `he_RunBefoerdern:121` |
-| 11 | -2 Owner invalid | tick |  | Record freed | The cancelled action is removed and its record slot released. | `busy_bit = host ? 0 : busy_bit` | `cm_RequestChangeBits` `he_FreeAction` | `he_RunBefoerdern:121` |
+| 10 | -1 Cancelled | tick |  | Record freed | The cancelled action is removed and its record slot released. | `busy_bit = host ? 0 : busy_bit` | `cm_RequestChangeBits` `he_FreeHandlungsEinheit` | `he_RunBefoerdern:121` |
+| 11 | -2 Owner invalid | tick |  | Record freed | The cancelled action is removed and its record slot released. | `busy_bit = host ? 0 : busy_bit` | `cm_RequestChangeBits` `he_FreeHandlungsEinheit` | `he_RunBefoerdern:121` |
 | 12 | 0 Apply role change | tick | `!cmd_done` | 0 Apply role change | The last network command sent by this action is not confirmed yet, so the handler waits for it. |  |  | `he_RunBefoerdern:21` |
 | 13 | 0 Apply role change | tick | `other_scene` | 0 Apply role change | The employee's character is in another scene. The promotion waits. |  |  | `he_RunBefoerdern:29` |
 | 14 | 0 Apply role change | tick |  | 1 Wait for role command | With flags & 2: +0xb0 = gm_ApplyPromotionRoleChange(entity). action_state++ written directly. |  | `gm_ApplyPromotionRoleChange` | `he_RunBefoerdern:38` |
@@ -98,19 +98,19 @@ stateDiagram-v2
 | 19 | 1 Wait for role command | tick |  | 2 Stop character script | The employee holds the new role; now the visible character has to change too. +0xb0 = -1, pending_command_id = cm_SendSetHE(2). |  | `cm_SendSetHE` | `he_RunBefoerdern:49` |
 | 20 | 2 Stop character script | tick | `!cmd_done` | 2 Stop character script | The last network command sent by this action is not confirmed yet, so the handler waits for it. |  |  | `he_RunBefoerdern:21` |
 | 21 | 2 Stop character script | tick | `other_scene` | 2 Stop character script | The employee's character is in another scene. The promotion waits. |  |  | `he_RunBefoerdern:29` |
-| 22 | 2 Stop character script | tick | `!has_character` | Record freed | No character model to replace. | `busy_bit = host ? 0 : busy_bit` | `cm_RequestChangeBits` `he_FreeAction` | `he_RunBefoerdern:56` |
+| 22 | 2 Stop character script | tick | `!has_character` | Record freed | No character model to replace. | `busy_bit = host ? 0 : busy_bit` | `cm_RequestChangeBits` `he_FreeHandlungsEinheit` | `he_RunBefoerdern:56` |
 | 23 | 2 Stop character script | tick |  | 3 Respawn character | Requests exit of the character's script (character+0x28) when one is attached. action_state++ written directly. |  | `evt_FindById` `evt_ExitScript` | `he_RunBefoerdern:62` |
 | 24 | 3 Respawn character | tick | `!cmd_done` | 3 Respawn character | The last network command sent by this action is not confirmed yet, so the handler waits for it. |  |  | `he_RunBefoerdern:21` |
 | 25 | 3 Respawn character | tick | `other_scene` | 3 Respawn character | The employee's character is in another scene. The promotion waits. |  |  | `he_RunBefoerdern:29` |
 | 26 | 3 Respawn character | tick | `!script_done` | 3 Respawn character | Script still attached: return. |  |  | `he_RunBefoerdern:67` |
-| 27 | 3 Respawn character | tick |  | Record freed | Saves position, rotation, link ids and attachment name, destroys the character, spawns the new one, restores the links and starts the befoerdern effect script. | `respawned = 1`<br>`busy_bit = host ? 0 : busy_bit` | `d3t_GetUniverseByPtr` `d3_SelectUniverse` `ch_Kill` `ch_SpawnEntityCharacter` `ch_AttachObject` `evt_OpenScript` `evt_RunScriptWithCommandline` `cm_RequestChangeBits` `he_FreeAction` | `he_RunBefoerdern:117` |
+| 27 | 3 Respawn character | tick |  | Record freed | Saves position, rotation, link ids and attachment name, destroys the character, spawns the new one, restores the links and starts the befoerdern effect script. | `respawned = 1`<br>`busy_bit = host ? 0 : busy_bit` | `d3t_GetUniverseByPtr` `d3_SelectUniverse` `ch_Kill` `ch_SpawnEntityCharacter` `ch_AttachObject` `evt_OpenScript` `evt_RunScriptWithCommandline` `cm_RequestChangeBits` `he_FreeHandlungsEinheit` | `he_RunBefoerdern:117` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `create` | he_CreateEventFromRequest | The create handler runs once when the record is allocated, with action_state = 0. |
-| `tick` | dispatch from he_RunDueActions | One call of the dispatch handler. he_RunDueActions calls it when the record's due time (+0x52) has passed. |
+| `create` | he_AllocHandlungsEinheit | The create handler runs once when the record is allocated, with action_state = 0. |
+| `tick` | dispatch from he_Update | One call of the dispatch handler. he_Update calls it when the record's due time (+0x52) has passed. |
 | `cancel` | he_CancelInvalidBuildingAction writes -2 | Before a dispatch the framework sets action_state = -2 and due time = now when the owner entity slot no longer matches, is type 0xf, or (for listed kinds) has health <= 0. |
 | `abort` | cm_SendSetHE(-1) from another function | Another function sets action_state = -1 through cm_SendSetHE(-1, rec) or a direct write (he_AssignActionSlot). |
 

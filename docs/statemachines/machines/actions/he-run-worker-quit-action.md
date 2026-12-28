@@ -46,11 +46,11 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | New record | start | `person_ok` | 0 Pending | The employee exists and is of a class that can quit, so the notice takes effect right away. Due time +0x52 = start time +0x44. |  |  | `he_StartWorkerQuitAction:6` |
-| 1 | New record | start |  | Freed | The person is gone or of a class that cannot quit, so nothing happens. |  | `he_FreeAction` | `he_StartWorkerQuitAction:10` |
+| 1 | New record | start |  | Freed | The person is gone or of a class that cannot quit, so nothing happens. |  | `he_FreeHandlungsEinheit` | `he_StartWorkerQuitAction:10` |
 | 2 | 0 Pending | cancel |  | -1 / -2 End | The action is cancelled from outside before it finished its work. |  |  | `he_RunPersonalKuendigen:89` |
-| 3 | -1 / -2 End | step |  | Freed | A cancelled action is dropped without doing anything more. |  | `he_FreeAction` | `he_RunPersonalKuendigen:92` |
-| 4 | 0 Pending | step | `employed && unhappy` | Freed | The employee quits, likes the employer a little less, and the employer is told. Clears the person's action and event, writes 0 to the workplace field +0x16c, walks the person to a fallback public building (tag "Entlassen"), changes the relation by -5 and posts text 0x1bac (code 0x5f2, _NACHRICHTEN_HS_01) to the employer. | `quit = 1` | `cm_RequestChangePlayerHe` `cm_RequestCancelEntityEvent` `cm_BeginPacketFieldDelta` `cm_AppendCommandSyncField` `cm_SendSetAttribute` `gm_FindFallbackPublicBuilding` `ch_StartMovement` `cm_RequestCopyEntityData` `gm_FindBuildingPrimarySlot` `he_MessageBoxQuickjump` `he_PostEntityMessage` `he_FreeAction` | `he_RunPersonalKuendigen:18` |
-| 5 | 0 Pending | step |  | Freed | The employee is gone, has no job, or is not unhappy enough any more, so nobody quits. Person gone, unemployed or relation better than -26. |  | `he_FreeAction` | `he_RunPersonalKuendigen:16` |
+| 3 | -1 / -2 End | step |  | Freed | A cancelled action is dropped without doing anything more. |  | `he_FreeHandlungsEinheit` | `he_RunPersonalKuendigen:92` |
+| 4 | 0 Pending | step | `employed && unhappy` | Freed | The employee quits, likes the employer a little less, and the employer is told. Clears the person's action and event, writes 0 to the workplace field +0x16c, walks the person to a fallback public building (tag "Entlassen"), changes the relation by -5 and posts text 0x1bac (code 0x5f2, _NACHRICHTEN_HS_01) to the employer. | `quit = 1` | `cm_RequestChangePlayerHe` `cm_RequestCancelEntityEvent` `cm_BeginPacketFieldDelta` `cm_AppendCommandSyncField` `cm_SendSetAttribute` `gm_FindFallbackPublicBuilding` `ch_StartMovement` `cm_RequestCopyEntityData` `gm_FindBuildingPrimarySlot` `he_MessageBoxQuickjump` `he_PostEntityMessage` `he_FreeHandlungsEinheit` | `he_RunPersonalKuendigen:18` |
+| 5 | 0 Pending | step |  | Freed | The employee is gone, has no job, or is not unhappy enough any more, so nobody quits. Person gone, unemployed or relation better than -26. |  | `he_FreeHandlungsEinheit` | `he_RunPersonalKuendigen:16` |
 
 ## Events
 

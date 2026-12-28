@@ -218,7 +218,7 @@
       "id": "freed",
       "label": "Freed",
       "kind": "final",
-      "doc": "The demand is settled or was dropped and the collector's job is over. he_FreeAction released the record."
+      "doc": "The demand is settled or was dropped and the collector's job is over. he_FreeHandlungsEinheit released the record."
     }
   ],
   "transitions": [
@@ -246,7 +246,7 @@
       ],
       "calls": [
         "cm_RequestChangeBits",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "If the building still exists and record flag 2 is set, clears building bit 0x100 at +0x5a. Frees the record.",
       "src": "0x00553c34"

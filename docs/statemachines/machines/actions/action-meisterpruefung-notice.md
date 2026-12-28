@@ -45,7 +45,7 @@ stateDiagram-v2
 | 0 Open popup | `0` | initial | The notice is about to be shown: a character of the house can now train for the next job level. |  |
 | 1 Wait for answer | `1` | normal | The popup is on screen, waiting without a deadline for the player to press a button. |  |
 | -1 / -2 Cancelled | `-1` | normal | The training notice is out of date because the same house has received its diploma. he_AllocMeisterBestanden writes -1 into the pending notice; the next call removes it. |  |
-| Freed |  | final | The training notice was answered, closed or withdrawn. he_FreeAction released the record. |  |
+| Freed |  | final | The training notice was answered, closed or withdrawn. he_FreeHandlungsEinheit released the record. |  |
 
 ## Transitions
 
@@ -54,13 +54,13 @@ stateDiagram-v2
 | 0 | 0 Open popup | tick | `!due` | 0 Open popup | It is too early for this action; it does nothing until its time has come. |  |  | `he_RunMeisterPruefungMsg:10` |
 | 1 | 1 Wait for answer | tick | `!due` | 1 Wait for answer | It is too early for this action; it does nothing until its time has come. |  |  | `he_RunMeisterPruefungMsg:10` |
 | 2 | -1 / -2 Cancelled | tick | `!due` | -1 / -2 Cancelled | The time gate runs before the state switch. |  |  | `he_RunMeisterPruefungMsg:10` |
-| 3 | 0 Open popup | tick | `!popup_ok` | Freed | No popup could be opened, so the message is dropped and the action ends without asking the player. |  | `d2_CreateActionPopupSlot` `he_FreeAction` | `he_RunMeisterPruefungMsg:17` |
+| 3 | 0 Open popup | tick | `!popup_ok` | Freed | No popup could be opened, so the message is dropped and the action ends without asking the player. |  | `d2_CreateActionPopupSlot` `he_FreeHandlungsEinheit` | `he_RunMeisterPruefungMsg:17` |
 | 4 | 0 Open popup | tick | `popup_ok` | 1 Wait for answer | Sound bank by gender and job range (BERUF_TRAINING_SPIELER_MAENNLICH / WEIBLICH, ADDON_ prefix for job index above 12). |  | `d2_CreateActionPopupSlot` `gm_LookupEntityRecordById` `sb_GetSampleBankHandle` `d3snd_QueueSound` `io_Text` | `he_RunMeisterPruefungMsg:45` |
 | 5 | 1 Wait for answer | tick | `!prompt_active \|\| button == -1` | 1 Wait for answer | The player has not answered this popup yet, or another popup has the input. The action keeps waiting. |  |  | `he_RunMeisterPruefungMsg:48` |
-| 6 | 1 Wait for answer | tick | `button == 2` | Freed | The player accepts and is taken into the building where the character is, to start the training there. | `entered = in_building` | `gm_LookupEntityRecordById` `gm_ff_Objekt` `d2_EnterBuildingObjekt` `d2_CloseActionPopup` `he_FreeAction` | `he_RunMeisterPruefungMsg:52` |
-| 7 | 1 Wait for answer | tick | `button == 1` | Freed | Falls through into the -1 / -2 case. |  | `d2_CloseActionPopup` `he_FreeAction` | `he_RunMeisterPruefungMsg:65` |
+| 6 | 1 Wait for answer | tick | `button == 2` | Freed | The player accepts and is taken into the building where the character is, to start the training there. | `entered = in_building` | `gm_LookupEntityRecordById` `gm_ff_Objekt` `d2_EnterBuildingObjekt` `he_CloseForm` `he_FreeHandlungsEinheit` | `he_RunMeisterPruefungMsg:52` |
+| 7 | 1 Wait for answer | tick | `button == 1` | Freed | Falls through into the -1 / -2 case. |  | `he_CloseForm` `he_FreeHandlungsEinheit` | `he_RunMeisterPruefungMsg:65` |
 | 8 | 1 Wait for answer | tick |  | 1 Wait for answer | A button value this action does not know is ignored and the popup stays open. |  |  | `he_RunMeisterPruefungMsg:62` |
-| 9 | -1 / -2 Cancelled | tick |  | Freed | The ended action is cleaned up: an open popup is closed and the record is released. |  | `d2_CloseActionPopup` `he_FreeAction` | `he_RunMeisterPruefungMsg:65` |
+| 9 | -1 / -2 Cancelled | tick |  | Freed | The ended action is cleaned up: an open popup is closed and the record is released. |  | `he_CloseForm` `he_FreeHandlungsEinheit` | `he_RunMeisterPruefungMsg:65` |
 | 10 | 0 Open popup | cancel |  | -1 / -2 Cancelled | The house has just received a master diploma, so the unread notice about training is withdrawn. he_AllocMeisterBestanden finds it with he_StartHandlungSearch(2, 2, house, 0, 0x25) and sets action_state = -1. |  | `he_AllocMeisterBestanden` | `he_AllocMeisterBestanden:8` |
 | 11 | 1 Wait for answer | cancel |  | -1 / -2 Cancelled | The house receives its diploma while the notice is on screen, so the notice is withdrawn. he_AllocMeisterBestanden finds the first matching kind 0x25 record of the house and sets action_state = -1; the next call closes the popup. |  | `he_AllocMeisterBestanden` | `he_AllocMeisterBestanden:8` |
 

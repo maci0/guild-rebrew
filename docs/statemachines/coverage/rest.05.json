@@ -89,13 +89,13 @@
     "reason": "Builds a kind 0x11 code 9 entity message with value and flags for a person or building record (types 6 or 7), appends an optional second text with flag 0x10 and sends it through cm_SendRawEntityPacket; returns -1 for other records."
   },
   {
-    "functions": ["he_PostSimPersonal"],
+    "functions": ["he_PersonalSupervisor"],
     "verdict": "part-of",
     "machine": "action-daily-routine",
     "reason": "Sends a copy-entity request of kind 0x3a (the daily routine action, he_StartSimPersonal) for the local player; the game loop calls it each round on the host."
   },
   {
-    "functions": ["he_PruneStammtischSeats"],
+    "functions": ["he_SupervisorStammtisch"],
     "verdict": "part-of",
     "machine": "cm-election-join-leave",
     "reason": "Scans buildings of type 0x16 and, for each of the four Stammtisch seats whose occupant is missing, dead or in state 0xf, sends a 'leav' join/leave election request."
@@ -113,7 +113,7 @@
     "reason": "Registers the create and run handlers of action kind 0xa2 (special offices)."
   },
   {
-    "functions": ["he_RegisterActionHandlers"],
+    "functions": ["he_Open2"],
     "verdict": "part-of",
     "machine": "action-record-lifecycle",
     "reason": "Registers create and run handlers for about 60 action kinds (0x02 to 0xa6), adds job metadata for some, and shuffles the rumor message order table."
@@ -143,7 +143,7 @@
     "reason": "Registers the create and run handlers of action kinds 0x99 (assassin), 0x9a and 0x9b."
   },
   {
-    "functions": ["he_RegisterCoreActionHandlers"],
+    "functions": ["he_Open3"],
     "verdict": "part-of",
     "machine": "action-record-lifecycle",
     "reason": "Registers handlers for the core work actions (kinds 3, 4, 5, 8 to 0xe, 0x4c, 0x4d) and job metadata for Abbau, Produktion and Suchen."
@@ -185,10 +185,10 @@
     "reason": "On zero health sends a kind 0x71 (death) action request and tells the player; below half health sends the person home with an 'Unfall' movement and ends its script; otherwise only posts the injury message."
   },
   {
-    "functions": ["he_RestartMarktSupervisor"],
+    "functions": ["he_MarktSupervisor"],
     "verdict": "part-of",
     "machine": "action-markt-supervisor",
-    "reason": "he_RestartMarktSupervisor frees any running action 0x3b and requests a new one for the local player at the current game time."
+    "reason": "he_MarktSupervisor frees any running action 0x3b and requests a new one for the local player at the current game time."
   },
   {
     "functions": ["he_RestartAction0xa6"],
@@ -291,10 +291,10 @@
     "reason": "Empty shutdown hook that returns 0 (GoldTL body is EXACT)."
   },
   {
-    "functions": ["he_ShutdownEventSystem"],
+    "functions": ["he_Close"],
     "verdict": "part-of",
     "machine": "action-record-lifecycle",
-    "reason": "Frees all action records with he_FreeAllActions and then runs the three shutdown hooks, returning 1 if any fails."
+    "reason": "Frees all action records with he_KillAll and then runs the three shutdown hooks, returning 1 if any fails."
   },
   {
     "functions": ["he_SpawnSensenmann"],
@@ -315,13 +315,13 @@
     "reason": "Starts the 'Rauch' (smoke) particle effect over a building for 300 ticks."
   },
   {
-    "functions": ["he_SumEventCostsForSubject"],
+    "functions": ["he_GetCreditsCosts"],
     "verdict": "part-of",
     "machine": "he-tick-ap-events",
     "reason": "Sums the money changes of all live he_ApEvents slots for one subject; gm_BeginPlayerTurn reads it."
   },
   {
-    "functions": ["he_SumEventValuesForSubject"],
+    "functions": ["he_GetApCosts"],
     "verdict": "part-of",
     "machine": "he-tick-ap-events",
     "reason": "Sums the AP changes of all live he_ApEvents slots for one subject; main_RundenBeginn reads it."

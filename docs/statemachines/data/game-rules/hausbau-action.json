@@ -15,7 +15,7 @@
       "basis": "native"
     },
     {
-      "function": "d3_AnimateBuildStage",
+      "function": "GebBauScriptCallback",
       "module": "GOLDTL",
       "va": "0x00573d90",
       "basis": "source"
@@ -90,7 +90,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "he_CreateGebaeudeSceneModel succeeded."
+      "doc": "he_CreateBuildingSide succeeded."
     },
     {
       "name": "lot_ok",
@@ -140,7 +140,7 @@
       "init": 4,
       "min": 1,
       "max": 32,
-      "doc": "Field +0xc4, d3_CountBuildStageMeshes."
+      "doc": "Field +0xc4, he_GetMaxConstructionSteps."
     },
     {
       "name": "stages_gained",
@@ -156,7 +156,7 @@
       "role": "output",
       "type": "bool",
       "init": 0,
-      "doc": "he_FreeAction was called."
+      "doc": "he_FreeHandlungsEinheit was called."
     }
   ],
   "events": [
@@ -167,7 +167,7 @@
     },
     {
       "id": "clear-script-done",
-      "label": "d3_AnimateBuildStage callback",
+      "label": "GebBauScriptCallback callback",
       "doc": "A lot clearing script finished one object."
     }
   ],
@@ -357,7 +357,7 @@
       "guard": "!pending_busy && !model_ok",
       "calls": [
         "gm_ResolveEntityById",
-        "he_CreateGebaeudeSceneModel",
+        "he_CreateBuildingSide",
         "cm_SendSetHE",
         "d3_SelectUniverse"
       ],
@@ -374,9 +374,9 @@
       ],
       "calls": [
         "gm_ResolveEntityById",
-        "he_CreateGebaeudeSceneModel",
+        "he_CreateBuildingSide",
         "d3_BindEntitySceneObject",
-        "d3_CountBuildStageMeshes",
+        "he_GetMaxConstructionSteps",
         "gm_AddTime"
       ],
       "doc": "The construction site appears in the town and the state advances locally, without a command. The time per build stage is set from the prototype's build time divided by the number of stage meshes (10 minutes per stage in the all controllable debug mode); the next tick is due in 1 minute.",
@@ -416,7 +416,7 @@
         "gm_AddTime",
         "d3_SelectUniverse"
       ],
-      "doc": "One removal script (SpecialEvents\\Hausbau.esc) starts for each counted plant or tree on the lot, with d3_AnimateBuildStage as its completion callback. The state advances locally and the next check is due in 10 minutes.",
+      "doc": "One removal script (SpecialEvents\\Hausbau.esc) starts for each counted plant or tree on the lot, with GebBauScriptCallback as its completion callback. The state advances locally and the next check is due in 10 minutes.",
       "src": "0x00574aaa"
     },
     {
@@ -428,7 +428,7 @@
         "clearing--"
       ],
       "doc": "One plant has finished its removal script: the callback moves it by 1.47 units on x and counts it off.",
-      "src": "d3_AnimateBuildStage:9",
+      "src": "GebBauScriptCallback:9",
       "calls": [
         "d3t_SetObject"
       ]
@@ -491,7 +491,7 @@
         "evt_RunScriptWithCommandline",
         "evt_ExecuteScript",
         "gm_AddTime",
-        "d3_UpdateBuildStageMeshes",
+        "he_UpdateBuildingSide",
         "evt_FindById",
         "evt_ExitScript",
         "gm_GetSeason",
@@ -506,7 +506,7 @@
         "sb_PlayByName",
         "cm_RequestSysMessage",
         "sim_PriorityUpdate",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The building is finished: the crane script stops, the building gets its final look with season textures, a pennant when the owner is kind 5, 6 or 7, and the geb_bauen effect, and it is joined to the road map. Only the authoritative side clears mask 1 of the 2-byte field +0x5a (under construction), stamps residences (types 4 to 7) with the current time at +0x69, sends news 0x1c2f or 0x1c27 with sound NeuesGebaeude_s to an owner of kind 6, sends news 0x1c30 to every other kind 6 or 7 character when the owner is kind 5 or 6, and requests system message 0xc. On every side a residence becomes the owner's home when the owner has none or the current home's type byte is not higher.",
       "src": "0x00575358"
@@ -526,7 +526,7 @@
         "evt_RunScriptWithCommandline",
         "evt_ExecuteScript",
         "gm_AddTime",
-        "d3_UpdateBuildStageMeshes",
+        "he_UpdateBuildingSide",
         "cm_RequestSysMessage"
       ],
       "doc": "Enough work time has passed for another stage, so the building visibly grows; leftover minutes go to +0xb4 and the next check is due after one stage period. Once the stage count is 2 or more and no crane script is recorded, the crane script SpecialEvents\\Hausbau_2.esc starts (id in +0xbc). When the stage becomes exactly 2 in the main scene context, the authoritative side requests system message 0xc.",
@@ -556,10 +556,10 @@
         "d3_SelectUniverse",
         "evt_FindById",
         "evt_ExitScript",
-        "d3_UpdateBuildStageMeshes",
+        "he_UpdateBuildingSide",
         "cm_RequestDestroyBuilding",
         "cm_RequestSysMessage",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The crane script stops, the scaffolding is hidden (stage set past the last one) and, when the building record still exists, the authoritative side has it destroyed and requests system message 0xc.",
       "src": "0x0057540c"

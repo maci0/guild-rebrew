@@ -44,7 +44,7 @@ stateDiagram-v2
 | 0 Daytime simulation (hour < 0x11) | `0` | initial | Slots with flag 4 are called back, the others go through gm_SimulatePoliticians. |  |
 | 0 Evening recall (hour >= 0x11) | `0` | normal | It is 17:00 or later. The politicians are called back and no new ones are sent out. |  |
 | -1 / -2 Cancelled | `-1` | normal | The action has ended or was called off. It has no further effect on the game and the next tick releases its record. |  |
-| Freed |  | final | The politicians are no longer simulated by this action. he_FreeAction released the record. |  |
+| Freed |  | final | The politicians are no longer simulated by this action. he_FreeHandlungsEinheit released the record. |  |
 
 ## Transitions
 
@@ -58,7 +58,7 @@ stateDiagram-v2
 | 5 | 0 Evening recall (hour >= 0x11) | tick | `hour >= 0x11 && returning > 0` | 0 Evening recall (hour >= 0x11) | Some politicians are still on their way back, so the action keeps calling them in. | `next_tick_minutes = 5` | `he_ReturnPoliticianFromJob` `cm_SendSetHE` | `he_RunPoliticians:18` |
 | 6 | 0 Evening recall (hour >= 0x11) | tick | `hour >= 0x11` | 0 Daytime simulation (hour < 0x11) | The last politicians have come back, so the simulation rests until the next day. Hour = 0 and day (f_52) + 1. | `next_tick_minutes = 0` | `he_ReturnPoliticianFromJob` `cm_SendSetHE` | `he_RunPoliticians:26` |
 | 7 | 0 Evening recall (hour >= 0x11) | tick |  | 0 Daytime simulation (hour < 0x11) | The due hour is before 17:00 again, so the normal daytime simulation of the politicians resumes. | `next_tick_minutes = dispatched ? 1 : 5` | `gm_SimulatePoliticians` `he_TryDispatchNpcAction` `cm_SendSetHE` | `he_RunPoliticians:44` |
-| 8 | -1 / -2 Cancelled | tick |  | Freed | The ended action is cleaned up and its record is released. |  | `he_FreeAction` | `he_RunPoliticians:54` |
+| 8 | -1 / -2 Cancelled | tick |  | Freed | The ended action is cleaned up and its record is released. |  | `he_FreeHandlungsEinheit` | `he_RunPoliticians:54` |
 | 9 | 0 Daytime simulation (hour < 0x11) | cancel |  | -1 / -2 Cancelled | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  |  | `he_RunPoliticians:6` |
 | 10 | 0 Evening recall (hour >= 0x11) | cancel |  | -1 / -2 Cancelled | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  |  | `he_RunPoliticians:6` |
 

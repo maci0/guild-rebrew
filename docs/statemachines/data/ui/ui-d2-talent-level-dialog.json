@@ -77,7 +77,7 @@
       "role": "output",
       "type": "bool",
       "init": 0,
-      "doc": "he_FreeAction was called."
+      "doc": "he_FreeHandlungsEinheit was called."
     }
   ],
   "events": [
@@ -134,7 +134,7 @@
         "freed = 1"
       ],
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The action was cancelled or its character is gone before the popup appeared.",
       "src": "he_RunTalentStufe:83"
@@ -148,8 +148,8 @@
         "freed = 1"
       ],
       "calls": [
-        "d2_CloseActionPopup",
-        "he_FreeAction"
+        "he_CloseForm",
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The action was cancelled or its character is gone. The popup is removed.",
       "src": "he_RunTalentStufe:84"
@@ -164,7 +164,7 @@
       ],
       "calls": [
         "d2_CreateActionPopupSlot",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "No popup slot could be created (all 16 in use), so the notice is dropped.",
       "src": "he_RunTalentStufe:59"
@@ -208,8 +208,8 @@
         "freed = 1"
       ],
       "calls": [
-        "d2_CloseActionPopup",
-        "he_FreeAction"
+        "he_CloseForm",
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The player pressed the accept button of the popup.",
       "src": "he_RunTalentStufe:40"
@@ -223,8 +223,8 @@
         "freed = 1"
       ],
       "calls": [
-        "d2_CloseActionPopup",
-        "he_FreeAction"
+        "he_CloseForm",
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The popup was shown as a modal notice and the player dismissed it. The modal marker is cleared.",
       "src": "he_RunTalentStufe:51"
@@ -240,6 +240,6 @@
   "notes": [
     "RELOC in GOLD (0x0054da20), GOLDDETL (0x0053be30) and GOLDTL.",
     "Text ids: 0x16c8 headline, 0x16c9 + base + kind * 6 talent name, 0x16e6 + level for levels below 6, 0x16ec + kind at the top level, 0x16f1 button line.",
-    "State -2 is a cancel marker: he_CancelInvalidBuildingAction (0x00546be0, RELOC, called from he_RunQueuedActions and he_DispatchFlaggedEvents) writes -2 and stamps +0x52 with the game time when the action's entity (+8) no longer has the owner id (+0xc), has entity type 0xf, or, for kind 0x6a among others, has health 0 or less. The generic -1 writers read here do not cover kind 0x6a (he_AssignActionSlot only kinds 21 and 140, gm_ResetDynastySlot only its own kind lists); other -1 writers were not searched by kind. The handler frees the action on either value."
+    "State -2 is a cancel marker: he_CancelInvalidBuildingAction (0x00546be0, RELOC, called from he_UpdateRealTime and he_UpdateAtRoundsEnd) writes -2 and stamps +0x52 with the game time when the action's entity (+8) no longer has the owner id (+0xc), has entity type 0xf, or, for kind 0x6a among others, has health 0 or less. The generic -1 writers read here do not cover kind 0x6a (he_AssignActionSlot only kinds 21 and 140, gm_ResetDynastySlot only its own kind lists); other -1 writers were not searched by kind. The handler frees the action on either value."
   ]
 }

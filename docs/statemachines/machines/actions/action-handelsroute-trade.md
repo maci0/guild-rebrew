@@ -73,28 +73,28 @@ stateDiagram-v2
 | Buy phase |  | choice | All sell orders are done. |  |
 | Buy retry |  | choice | A buy order for this stop bought nothing and retries remain. |  |
 | Pick next stop |  | choice | The trader decides where the cart goes next: first to sell, then to buy, then home. +0xb0 = stop of the first open sell order, else of the first open buy order, else the home building (+0x10). |  |
-| Freed |  | final | The trade route has ended and the cart is free for another one. he_FreeAction released the record. |  |
+| Freed |  | final | The trade route has ended and the cart is free for another one. he_FreeHandlungsEinheit released the record. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Created | start | `duplicate` | Freed | The cart already runs another trade route for this building, so the new route is discarded. |  | `he_StartHandlungSearch` `he_FreeAction` | `he_StartHandelsrouteTrade:12` |
-| 1 | Created | start | `!duplicate && !cart_ok` | Freed | The cart for the route does not exist, so the trade route never starts. gm_FindRecordById(+0xac) fails. |  | `gm_FindRecordById` `he_FreeAction` | `he_StartHandelsrouteTrade:45` |
+| 0 | Created | start | `duplicate` | Freed | The cart already runs another trade route for this building, so the new route is discarded. |  | `he_StartHandlungSearch` `he_FreeHandlungsEinheit` | `he_StartHandelsrouteTrade:12` |
+| 1 | Created | start | `!duplicate && !cart_ok` | Freed | The cart for the route does not exist, so the trade route never starts. gm_FindRecordById(+0xac) fails. |  | `gm_FindRecordById` `he_FreeHandlungsEinheit` | `he_StartHandelsrouteTrade:45` |
 | 2 | Created | start | `!duplicate && cart_ok` | 0 Route running | The trade route begins and the cart leaves for its first stop. +0x52 = +0x44 + 1 minute, +0xe8 = +0xec = -1. A real route sends a kind 0xf transport request (code 2) from the home building (+0x10) to the first stop (+0xb0) and keeps the command id at +0xec; a virtual route adds 90 minutes instead. +0xf0 = 4 when the trader exists, else 0. | `transports += !virtual_route` | `gm_AddTime` `cm_SendCopyEntityData` `gm_LookupEntityRecordById` | `he_StartHandelsrouteTrade:41` |
 | 3 | -2 Restart requested | tick |  | 0 Route running | The route now belongs to the city and carries on. action_state = 0, he_SetActionSubject(action, city entity). The same call then continues as in state 0. |  | `he_SetActionSubject` | `0x00573023` |
 | 4 | 0 Route running | restart |  | -2 Restart requested | The route's owner is no longer valid, or other code asks for a restart. -2 is written from outside and does not end the route. |  |  | `0x00573005` |
 | 5 | 0 Route running | tick | `!cmd_done` | 0 Route running | A pending command has not completed: retry in 1 minute. Completed ids are reset to -1. |  | `cm_GetCommandStatus` `gm_AddTime` | `0x0057307a` |
-| 6 | 0 Route running | tick | `!cart_ok` | Freed | The cart or the current stop no longer exists, so the route ends. |  | `gm_ResolveEntityById` `he_FreeAction` | `0x005732c4` |
+| 6 | 0 Route running | tick | `!cart_ok` | Freed | The cart or the current stop no longer exists, so the route ends. |  | `gm_ResolveEntityById` `he_FreeHandlungsEinheit` | `0x005732c4` |
 | 7 | 0 Route running | tick | `transport_active && transport_to_here` | 0 Route running | The cart is on its way to this stop: retry in 5 minutes. |  | `he_StartHandlungSearch` `gm_AddTime` | `0x005739f4` |
-| 8 | 0 Route running | tick | `transport_active && !transport_to_here` | Freed | The cart is being moved elsewhere: free. |  | `he_FreeAction` | `0x005739e6` |
-| 9 | 0 Route running | tick | `!virtual_route && !can_trade` | Freed | The cart may not trade at this stop, so the route ends. |  | `gm_CanTradeWithObject` `he_FreeAction` | `0x0057314c` |
+| 8 | 0 Route running | tick | `transport_active && !transport_to_here` | Freed | The cart is being moved elsewhere: free. |  | `he_FreeHandlungsEinheit` | `0x005739e6` |
+| 9 | 0 Route running | tick | `!virtual_route && !can_trade` | Freed | The cart may not trade at this stop, so the route ends. |  | `gm_CanTradeWithObject` `he_FreeHandlungsEinheit` | `0x0057314c` |
 | 10 | 0 Route running | tick | `virtual_route \|\| can_trade` | Check orders | Load the cart cargo object (type 0x1dd); the order count is min(its slot count, 3). |  | `gm_ff_Objekt` | `0x0057316f` |
 | 11 | Check orders | automatic | `sell_left == 0 && buy_left == 0` | Unload cart | No sell or buy order is left, so the cart is emptied at this stop. |  |  | `0x005731e5` |
 | 12 | Check orders | automatic | `sell_left > 0` | Sell phase | Sell orders are handled before any buy order. |  |  | `0x005732df` |
 | 13 | Check orders | automatic | `sell_left == 0 && buy_left > 0` | Buy phase | Budget = min(treasury of the trader's home building owner, trader ai_spending_budget). |  | `gm_GetSeasonTreasury` | `0x005734d6` |
 | 14 | Unload cart | automatic | `has_cargo_sink` | 0 Route running | Move every cargo item into the stop storage with cm_SendSellObjekt at price 0; the last command id goes to +0xe8; retry in 5 minutes. The next idle call finds nothing to move and frees. |  | `gm_ff_Objekt` `cm_SendSellObjekt` `gm_fn_Objekt` `gm_AddTime` | `0x005732bd` |
-| 15 | Unload cart | automatic | `!has_cargo_sink` | Freed | The cart is empty and all orders are done, so the route is finished. +0xe8 is still -1. |  | `he_FreeAction` | `0x005732c4` |
+| 15 | Unload cart | automatic | `!has_cargo_sink` | Freed | The cart is empty and all orders are done, so the route is finished. +0xe8 is still -1. |  | `he_FreeHandlungsEinheit` | `0x005732c4` |
 | 16 | Sell phase | automatic | `sell_here` | Pick next stop | For each sell order of this stop: sell what fits into the stop storage (the city item holder when the stop prototype category is 0xa) at 0.9 of the season price, credit the trader budget, sell the remainder to target -1 at 0.8 (command id to +0xe8). The order entry is cleared even when the item or the storage is missing. | `sell_left--`<br>`sales++` | `gm_ff_Objekt` `gm_FindCityItemHolder` `gm_GetMsgField` `gm_eval_SlotVoll` `gm_GetSeasonPrice` `cm_SendSellObjekt` | `0x00573415` |
 | 17 | Sell phase | automatic | `!sell_here` | Pick next stop | No sell order for this stop. |  |  | `0x005734ac` |
 | 18 | Buy phase | automatic | `buy_here && item_in_stock && bought` | Pick next stop | Price = season price * 1.1 at a category 0xa stop, else * the stop trade_price_multiplier. Quantity = min(order limit, stock above a quarter of the slot capacity, budget / price). cm_SendSellObjekt moves it into the cart (command id to +0xe8), the budget is reduced, the order entry is cleared. | `buy_left--`<br>`purchases++` | `gm_FindCityItemHolder` `gm_ff_Objekt` `gm_GetSeasonPrice` `gm_GetStorageSlotCapacity` `gm_GetMsgField` `cm_SendSellObjekt` | `0x005736ec` |

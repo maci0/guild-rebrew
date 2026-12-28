@@ -37,7 +37,7 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| Record filled, action_state 0 |  | initial | The game has just accepted the request and reserved an action slot; nothing specific to this action has happened yet. he_CreateEventFromRequest has copied the request into a free slot, set action_state 0 and pending_command_id -1. |  |
+| Record filled, action_state 0 |  | initial | The game has just accepted the request and reserved an action slot; nothing specific to this action has happened yet. he_AllocHandlungsEinheit has copied the request into a free slot, set action_state 0 and pending_command_id -1. |  |
 | 0 Untouched (hold flag) | `0` | final | The record is on hold (a copy that must not decide for itself), so the handler leaves it alone and nothing happens in the game. |  |
 | -1 Cancel requested | `-1` | final | The pamphlet campaign does not run. Depending on the branch the actor is told about the limit or about the target's protection. Due time now. |  |
 | 0 Requested: pamphlet running | `0` | final | The pamphlet is in circulation for one day; the per-step handler will walk through the town's characters and lower their opinion of the target. Due time now + 1 minute; stamp +0xac = now + 24 hours; +0xc4 = random slot index below 0x300, +0xc8 = random entry of ai_SlotSearchStepTable, +0xd0 = actor skill 4, +0xcc = 0x300. |  |
@@ -56,7 +56,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `create` | create handler call | he_CreateEventFromRequest calls the kind's create handler once, right after it fills the new record (he_CreateEventFromRequest:70). |
+| `create` | create handler call | he_AllocHandlungsEinheit calls the kind's create handler once, right after it fills the new record (he_AllocHandlungsEinheit:70). |
 
 ## Variables
 
@@ -67,7 +67,7 @@ stateDiagram-v2
 | `active_count` | input | int | 1 | 0..8 | Number of kind 0x35 records found by he_StartHandlungSearch, the new record included. |
 | `target_protected` | input | bool | 0 |  | gm_HasActiveSpecialObject(target, 0x15c) != 0. |
 | `charged` | output | bool | 0 |  | 1 when gm_ModifyHealth(actor, -1) and crime type 3 were applied. |
-| `requested_state` | output | int | 0 |  | action_state value requested with cm_SendSetHE or written directly. 0 is also the value he_CreateEventFromRequest stores before the create handler runs. |
+| `requested_state` | output | int | 0 |  | action_state value requested with cm_SendSetHE or written directly. 0 is also the value he_AllocHandlungsEinheit stores before the create handler runs. |
 
 ## Sources
 

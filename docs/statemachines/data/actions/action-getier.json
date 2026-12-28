@@ -109,7 +109,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The hunt is over and the workers are free. he_FreeAction released the record.",
+      "doc": "The hunt is over and the workers are free. he_FreeHandlungsEinheit released the record.",
       "kind": "final"
     }
   ],
@@ -186,7 +186,7 @@
       "calls": [
         "gm_LookupEntityRecordById",
         "he_AssignActionSlot",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "Release every listed worker from the action slot, then free.",
       "src": "he_RunGetierFangen:53"

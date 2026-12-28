@@ -47,7 +47,7 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| Record allocated |  | initial | The course of study has been booked but not set up yet. he_CreateEventFromRequest has filled the record and calls he_AllocApTraitAction. |  |
+| Record allocated |  | initial | The course of study has been booked but not set up yet. he_AllocHandlungsEinheit has filled the record and calls he_AllocApTraitAction. |  |
 | 0 Daily skill gain | `0` | normal | The daily phase: once per day the student's two skills go up and the fee is booked for the payer. Lasts five days. | [Studium (university study): day counter (+0xba)](action-ap-trait-rounds.md) |
 | 1 Closing message | `1` | normal | The five days are over. The payer gets the closing message next. |  |
 | -1 Cancelled | `-1` | normal | The action was cancelled or has finished and asked for its own removal. The next dispatch cleans up. |  |
@@ -61,8 +61,8 @@ stateDiagram-v2
 | 0 | Record allocated | create | `duplicate` | -1 Cancelled | A second record for the same house cancels itself: due time = now, cm_SendSetHE(-1). |  | `he_StartHandlungSearch` `cm_SendSetHE` | `he_AllocApTraitAction:11` |
 | 1 | Record allocated | create |  | 0 Daily skill gain | First record of this kind for the house: the five day run starts with a cleared counter. | `rounds = 0` |  | `he_AllocApTraitAction:15` |
 | 2 | any state | cancel |  | -2 Owner invalid | The owner entity of the action no longer exists, was replaced or is dead. The framework marks the record so the handler removes it on this dispatch. |  |  | `he_CancelInvalidBuildingAction:41` |
-| 3 | -1 Cancelled | tick |  | Record freed | The cancelled action is removed and its record slot released. |  | `he_FreeAction` | `he_RunApTraitAction:9` |
-| 4 | -2 Owner invalid | tick |  | Record freed | The cancelled action is removed and its record slot released. |  | `he_FreeAction` | `he_RunApTraitAction:9` |
+| 3 | -1 Cancelled | tick |  | Record freed | The cancelled action is removed and its record slot released. |  | `he_FreeHandlungsEinheit` | `he_RunApTraitAction:9` |
+| 4 | -2 Owner invalid | tick |  | Record freed | The cancelled action is removed and its record slot released. |  | `he_FreeHandlungsEinheit` | `he_RunApTraitAction:9` |
 | 5 | 0 Daily skill gain | tick | `replica` | 0 Daily skill gain | This peer only holds a copy of the course of study (kind 0x5f is HE_UNI, university, in he_ActionNames). The driving peer raises the skills, so the handler returns. |  |  | `he_RunApTraitAction:13` |
 | 6 | 0 Daily skill gain | tick | `!cmd_done` | 0 Daily skill gain | Pending command not finished: return. |  |  | `he_RunApTraitAction:17` |
 | 7 | 0 Daily skill gain | tick | `!payer_found` | -1 Cancelled | The person who pays is gone, so the study ends. Due time = now, cm_SendSetHE(-1). |  | `cm_SendSetHE` | `he_RunApTraitAction:28` |
@@ -77,8 +77,8 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `create` | he_CreateEventFromRequest | The create handler runs once when the record is allocated, with action_state = 0. |
-| `tick` | dispatch from he_RunDueActions | One call of the dispatch handler. he_RunDueActions calls it when the record's due time (+0x52) has passed. |
+| `create` | he_AllocHandlungsEinheit | The create handler runs once when the record is allocated, with action_state = 0. |
+| `tick` | dispatch from he_Update | One call of the dispatch handler. he_Update calls it when the record's due time (+0x52) has passed. |
 | `cancel` | he_CancelInvalidBuildingAction writes -2 | Before a dispatch the framework sets action_state = -2 and due time = now when the owner entity slot no longer matches, is type 0xf, or (for listed kinds) has health <= 0. |
 
 ## Variables

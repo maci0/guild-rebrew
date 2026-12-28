@@ -60,7 +60,7 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| Record allocated |  | initial | The record was just allocated by he_CreateEventFromRequest and the create handler is about to run. |  |
+| Record allocated |  | initial | The record was just allocated by he_AllocHandlungsEinheit and the create handler is about to run. |  |
 | 0 Courting, daily check | `0` | normal | Due every day at 08:00. | [Courtship step counter](action-courtship-steps.md) |
 | 1 Engage | `1` | normal | The courtship succeeded. The two characters are about to be registered as partners. |  |
 | 2 Unused | `2` | normal | Handler returns without action. |  |
@@ -79,8 +79,8 @@ stateDiagram-v2
 | 2 | Record allocated | create | `creator && rival_action` | -1 Cancelled | Existing spouse entries of both entities are cleared first (he_StartCourtship:19-32). |  | `he_StartHandlungSearch` `cm_SendSetHE` | `he_StartCourtship:38` |
 | 3 | Record allocated | create | `creator` | 0 Courting, daily check | The courtship begins, and from tomorrow at 08:00 it is judged daily. Existing spouse entries (+0x5c) of both entities were set to -1 before the rival check (he_StartCourtship:19-32). +0xba = 0, +0xbb = 0. he_RollTripletEventScores fills three gift options at +0xbc and their prices at +0xc0. | `steps_done = 0`<br>`steps_required = calc_steps` | `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` `he_StartHandlungSearch` `gm_CalcWerbungSteps` `he_RollTripletEventScores` `cm_SendSetHE` | `he_StartCourtship:53` |
 | 4 | any state | cancel |  | -2 Cancelled by framework | Kind 0x41 is in the list of kinds cancelled when the owner is dead. |  |  | `he_CancelInvalidBuildingAction:41` |
-| 5 | -1 Cancelled | tick |  | Record freed | With flags & 2: if exactly one of the two entities still exists and has bit 0x40000 set, the bit is cleared (0x0054d723..0x0054d775). |  | `cm_RequestChangeBits` `he_FreeAction` | `0x0054d77e` |
-| 6 | -2 Cancelled by framework | tick |  | Record freed | The framework cancelled the courtship. A leftover engagement mark on the remaining partner is removed and the record is released. |  | `cm_RequestChangeBits` `he_FreeAction` | `0x0054d77e` |
+| 5 | -1 Cancelled | tick |  | Record freed | With flags & 2: if exactly one of the two entities still exists and has bit 0x40000 set, the bit is cleared (0x0054d723..0x0054d775). |  | `cm_RequestChangeBits` `he_FreeHandlungsEinheit` | `0x0054d77e` |
+| 6 | -2 Cancelled by framework | tick |  | Record freed | The framework cancelled the courtship. A leftover engagement mark on the remaining partner is removed and the record is released. |  | `cm_RequestChangeBits` `he_FreeHandlungsEinheit` | `0x0054d77e` |
 | 7 | 0 Courting, daily check | tick | `!replica && !actors_ok` | -1 Cancelled | An entity is gone or both have the same gender. Due in 2 minutes. |  | `gm_AddTime` `cm_SendSetHE` | `0x0054d70e` |
 | 8 | 1 Engage | tick | `!replica && !actors_ok` | -1 Cancelled | One partner vanished or both have the same gender, so the engagement step is abandoned. |  | `gm_AddTime` `cm_SendSetHE` | `0x0054d70e` |
 | 9 | 4 Wait for wedding cutscene | tick | `!replica && !actors_ok` | -1 Cancelled | One partner vanished while waiting for the wedding cutscene, so the action ends. |  | `gm_AddTime` `cm_SendSetHE` | `0x0054d70e` |
@@ -103,8 +103,8 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `create` | he_StartCourtship() | Create handler called from he_CreateEventFromRequest. |
-| `tick` | dispatch from he_RunDueActions | One call of the dispatch handler, made when gm_GameTime has passed the record's due time (+0x52). |
+| `create` | he_StartCourtship() | Create handler called from he_AllocHandlungsEinheit. |
+| `tick` | dispatch from he_Update | One call of the dispatch handler, made when gm_GameTime has passed the record's due time (+0x52). |
 | `cancel` | he_CancelInvalidBuildingAction writes -2 | The framework sets action_state = -2 and due_time = now when the owner entity slot is no longer valid. |
 | `set-he` | cm_ExSetHE with mode 2 or 3 | External state write. No sender found in the reviewed code. |
 

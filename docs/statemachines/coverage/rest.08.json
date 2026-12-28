@@ -217,7 +217,7 @@
     "reason": "Sets a control's width and recenters it."
   },
   {
-    "functions": ["d2_SetEventLeisteVisibility"],
+    "functions": ["he_EventBarSetVisible"],
     "verdict": "part-of",
     "machine": "ui-d2-hud-visible-flag",
     "reason": "Shows or hides the event bar form, but only while an action popup entry is selected (d2_ActionPopupSelectedIndex is not -1)."

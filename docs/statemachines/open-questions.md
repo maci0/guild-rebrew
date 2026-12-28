@@ -32,7 +32,7 @@ instruction, and edition differences.
 
 - he_RunAction0x0c never increments +0xc4: state 2 sets it to 0 at 0x00573b44 and neither the game sources nor the native code (searched by the maintainer) raise it, so progress_done never becomes true and state 2 never ends. It looks like a bug of the original.
 - State -1 is freed like -2 (he_RunAction0x0c:49) but no writer of -1 for this kind was found; it is left out of the state list.
-- In state 2 the break at he_RunAction0x0c:38-46 leaves the do-while at once after he_FreeAction, so the freed record is not read again.
+- In state 2 the break at he_RunAction0x0c:38-46 leaves the do-while at once after he_FreeHandlungsEinheit, so the freed record is not read again.
 
 ### [Action 0x17 (HE_GEHEIM_TREFFEN) dispatch step](machines/actions/action-0x17-geheim-treffen.md)
 
@@ -50,7 +50,7 @@ instruction, and edition differences.
 ### [Action 0x35 (HE_PAMPHLET) smear campaign](machines/actions/action-0x35-pamphlet.md)
 
 - The first dispatch comes 1 minute after creation. After each batch he_RunAction53:63-66 sets due_time = now + 1 hour while the end time has not passed, so about 25 * 16 = 400 of the 768 slots are reached before the 24 hours end. This reading is from the matched C (RELOC) and was not cross-checked in the binary.
-- On a replica the create handler initialises nothing; the state stays 0 from he_CreateEventFromRequest and the handler returns at he_RunAction53:18 until cm_ExSetHE delivers -1.
+- On a replica the create handler initialises nothing; the state stays 0 from he_AllocHandlungsEinheit and the handler returns at he_RunAction53:18 until cm_ExSetHE delivers -1.
 
 ### [Action 0x42 (HE_RANDOM_EVENT) delayed entity message](machines/actions/action-0x42-random-event.md)
 
@@ -66,7 +66,7 @@ instruction, and edition differences.
 
 ### [Action 0x79: periodic player ranking broadcast](machines/actions/action-0x79-leaderboard.md)
 
-- The handler has no case for -1 or -2 and never calls he_FreeAction, so this record lives until the action table is reset. The framework can still write -2, after which every call does nothing.
+- The handler has no case for -1 or -2 and never calls he_FreeHandlungsEinheit, so this record lives until the action table is reset. The framework can still write -2, after which every call does nothing.
 - bc_Send sends a UDP datagram to 255.255.255.255 on port 0x3039 (12345) through nt_BroadcastSocket, which only the hosting client opens after it has started the server DLL (main_RunGameLoop:86, bc_Init:12-28); on every other client the call does nothing. The only listener in the game is the server browser (bc_LookupServer), which drops every packet whose length word is not 0x6a or whose subtype is not 1 or 4, so the ranking packets (type 1, subtype 3 header of 0xcf bytes, subtype 2 rows of 0xb9 bytes) have no receiver in the client or server code. They are meant for an outside listener on the LAN. The header comment of he_RunBroadcast (trade or shop inventory page) is wrong.
 - The kind 0x79 handler pair is registered in he_RegisterEventHandlers (121, he_InitAction0x79Report, he_RunBroadcast).
 
@@ -83,7 +83,7 @@ instruction, and edition differences.
 
 ### [Action 0x90 fog of horror pulses](machines/actions/action-0x90-building-aura.md)
 
-- he_RunAction0x90:6-14 has no return after he_FreeAction: the handler goes on to read flags and, on the driving peer, writes due_time into the cleared record and may call cm_SendSetHE(-1) for a record whose kind is now 0. The model stops at freed.
+- he_RunAction0x90:6-14 has no return after he_FreeHandlungsEinheit: the handler goes on to read flags and, on the driving peer, writes due_time into the cleared record and may call cm_SendSetHE(-1) for a record whose kind is now 0. The model stops at freed.
 
 ### [Action 0x90: create decision](machines/actions/he-start-action0x90.md)
 
@@ -140,17 +140,17 @@ instruction, and edition differences.
 ### [Action info marker over a building (event_gfx_slot)](machines/actions/action-event-gfx-marker.md)
 
 - he_RunBarde is one example of a handler that releases the marker; others do the same with d3_FreeEventGfxSlot.
-- The 'stale' state follows from the code: d3_FreeEventGfxSlot (also called from d3_PruneEventGfxSlots 0x00546b40 and d3_ReleaseSceneSlotById) resets the marker entry but never the record, and he_CreateEventGfxInfo:9 returns while event_gfx_slot is nonzero. Only he_RunBarde:87-93/143-145 and he_RunProduktion:331-333 read the field, and only to free it and zero it, so no handler depends on the stale pointer. A record of any other kind left stale gets no new icon until it is freed.
+- The 'stale' state follows from the code: d3_FreeEventGfxSlot (also called from d3_PruneEventGfxSlots 0x00546b40 and d3_ReleaseSceneSlotById) resets the marker entry but never the record, and he_CheckForNewGfxInfo:9 returns while event_gfx_slot is nonzero. Only he_RunBarde:87-93/143-145 and he_RunProduktion:331-333 read the field, and only to free it and zero it, so no handler depends on the stale pointer. A record of any other kind left stale gets no new icon until it is freed.
 - Marker entry layout (16 bytes): +0 record serial, +4 record pointer, +8 parent object, +0xc icon object.
 
 ### [Action record lifecycle (he_ActionSlots)](machines/actions/action-record-lifecycle.md)
 
-- Handlers are registered per kind by he_Register(kind, create, run) from he_InitEventSystem and the he_Register*Handlers functions; kinds run from 0 to 0xa6.
+- Handlers are registered per kind by he_Register(kind, create, run) from he_Open and the he_Register*Handlers functions; kinds run from 0 to 0xa6.
 - Most run handlers start with the same three checks, modelled in the child machines: free the record when action_state is -1 or -2; return while cm_GetCommandStatus(pending_command_id) is 0 (the last SetHE has not come back yet); skip the deciding work when record flag 4 is set. cm_ExCreateEvent turns request flag 2 into flag 4 when the command did not originate locally (cm_ExCreateEvent:19), so flag 2 marks the driving peer and flag 4 a follower copy.
 - cm_SendSetHE(mode, record) only queues packet 0x1d; the state changes when cm_ExSetHE runs. Some handlers also write action_state directly.
-- he_RunDueActions also calls he_CreateEventGfxInfo for every live timed record before the due test; see action-event-gfx-marker.
+- he_Update also calls he_CheckForNewGfxInfo for every live timed record before the due test; see action-event-gfx-marker.
 - The state 'scheduled' links to action-queued-dispatch, the pass for records in the active list. The timed pass and the round pass have the same shape and are covered by the transitions here.
-- he_FreeAction returns early without zeroing the record when flag 8 is set but the record is not found in he_ActiveActions (he_FreeAction:19). This is not modelled because no path reaches it: the only writers of he_ActiveActions (GOLDTL 0x007d1980, by xref) are he_CreateEventFromRequest:40-49, which links a flag 8 record before it copies the flags and drops the request when the list is full, ls_LoadActionsAndEvents:93-94 (0x00524dff), which links every loaded flag 8 record, and he_FreeAction itself, which unlinks before zeroing the record and its flags. Nothing sets flag 8 on a live record.
+- he_FreeHandlungsEinheit returns early without zeroing the record when flag 8 is set but the record is not found in he_ActiveActions (he_FreeHandlungsEinheit:19). This is not modelled because no path reaches it: the only writers of he_ActiveActions (GOLDTL 0x007d1980, by xref) are he_AllocHandlungsEinheit:40-49, which links a flag 8 record before it copies the flags and drops the request when the list is full, ls_LoadActionsAndEvents:93-94 (0x00524dff), which links every loaded flag 8 record, and he_FreeHandlungsEinheit itself, which unlinks before zeroing the record and its flags. Nothing sets flag 8 on a live record.
 - The two transitions taken from he_AssignActionSlot were read from GOLDTL native code at 0x00529160; see action-slot-assignment.
 - he_FreeActionsByKind is named after its use; it frees nothing itself, only calling he_CancelInvalidBuildingAction on each record that he_StartHandlungSearch(1, 2, id) returns.
 
@@ -166,9 +166,9 @@ instruction, and edition differences.
 
 - A map of the parts below, showing what activates each. Parts that run independently of each other can be active at the same time in the game; the map follows one at a time.
 
-### [Active action list dispatch (he_RunQueuedActions)](machines/actions/action-queued-dispatch.md)
+### [Active action list dispatch (he_UpdateRealTime)](machines/actions/action-queued-dispatch.md)
 
-- he_ActiveActions is filled by he_CreateEventFromRequest (he_CreateEventFromRequest:49) and cleared by he_FreeAction (he_FreeAction:26); both belong to other machines of this slice.
+- he_ActiveActions is filled by he_AllocHandlungsEinheit (he_AllocHandlungsEinheit:49) and cleared by he_FreeHandlungsEinheit (he_FreeHandlungsEinheit:26); both belong to other machines of this slice.
 - Addresses: GOLD 0x0053f050, GOLDDE 0x0053edf0, GOLDTL 0x00546d90 and GOLDDETL 0x0052d410, 71 bytes each.
 
 ### [Alchemist laboratory event picker](machines/actions/he-trigger-ahm-lab-event.md)
@@ -188,7 +188,7 @@ instruction, and edition differences.
 
 ### [Anschwaerzen (denigration) verdict, kind 47](machines/actions/he-run-skill-duel-event.md)
 
-- When the decider stops being a human player while the state 1 popup is open, the forced jump to state 2 at he_RunSkillDuelEvent:25 does not close it; he_FreeAction runs with the slot still set.
+- When the decider stops being a human player while the state 1 popup is open, the forced jump to state 2 at he_RunSkillDuelEvent:25 does not close it; he_FreeHandlungsEinheit runs with the slot still set.
 - The abort path frees the record first and reads the slot pointer at +0x74 afterwards (he_RunSkillDuelEvent:17-19).
 
 ### [Assassin action (kind 0x99)](machines/actions/action-assassin.md)
@@ -330,7 +330,7 @@ instruction, and edition differences.
 
 ### [Daily staff routine (HE_SIM_PERSONAL), action 0x3a](machines/actions/action-daily-routine.md)
 
-- Verified from the GoldTL disassembly: the jump table on action_state + 2 (0x00567fd8: -2 and -1 free, 0 and 1 as modelled), the single state write (0x0056795d), the three he_FreeAction sites, the hour comparisons against the open and close tables, the day and mode tests at 0x00567979, the flag tests and writes (0x1000 and 0x800) and the order of all calls. These agree with the C body.
+- Verified from the GoldTL disassembly: the jump table on action_state + 2 (0x00567fd8: -2 and -1 free, 0 and 1 as modelled), the single state write (0x0056795d), the three he_FreeHandlungsEinheit sites, the hour comparisons against the open and close tables, the day and mode tests at 0x00567979, the flag tests and writes (0x1000 and 0x800) and the order of all calls. These agree with the C body.
 - The per-entity filters of the five scan loops were checked in the GoldTL disassembly. Each loop walks the entity slots with esi at a fixed field (0x7f4e0c = slot +0x16c, 0x7f4e04 = +0x164, 0x7f4e24 = +0x184) and tests the employment bytes +0x164/+0x165, the workplace building +0x16c, +0x170 (final sweep only), the current place +0x184 and the flag word +0x1c8; the evening passes skip workplaces whose building prototype type is 4, 0x10 or 0x13. All five loops agree with the C body. The float constants are [0x665ec4] 7000.0 (distance limit, 0x00567711), [0x6628a0] 1.0 (one hour before opening, 0x0056773f) and [0x662918] 2.0 (two hours after closing, 0x00567dbc), as in the C body.
 - Buildings whose prototype type is 4, 0x10 or 0x13 are skipped by the evening passes.
 - In the evening pass for player owned workplaces the walk home with an inner target is skipped once 0x40 characters were handled in the pass; the character is still flagged.
@@ -355,14 +355,14 @@ instruction, and edition differences.
 
 - Gold edition: accept button value is 0 instead of 2 and the popup uses the Gold control layout (the DUELL_ macros above he_RunDuellIntro). The state logic is the same.
 - Any action_state other than 0, 1, -1, -2 returns without action (default case).
-- The flags value 9 comes from the create request built in he_StartDuellCutscene:110; bit 8 puts the record in he_ActiveActions, which he_RunQueuedActions walks without a due time check.
+- The flags value 9 comes from the create request built in he_StartDuellCutscene:110; bit 8 puts the record in he_ActiveActions, which he_UpdateRealTime walks without a due time check.
 
 ### [Dunkle Ecke (dark corner informant) action 0x74](machines/actions/action-dunkle-ecke.md)
 
 - The entry checks, the jump table at 0x00557e30, every cm_SendSetHE mode and the writes to +0x70, +0xbc and +0xc0 were checked against the GOLDTL disassembly at 0x00557460 and agree with he_RunDunkleEcke. The inner record scan loops were compared by their calls and constants only.
 - Unlike most handlers this one does not reset pending_command_id to -1 after the command completed.
 - State 0 treats a still pending spawn command (status 0) like a failed one and goes to state 4.
-- he_ClearDunkleEcke (daily maintenance, he_ClearDunkleEcke) removes a corner object whose day stamp (+0x28, written by he_AllocDunkleEcke) is more than one day old. It does not touch the action record.
+- he_SupervisorDunkleEcke (daily maintenance, he_SupervisorDunkleEcke) removes a corner object whose day stamp (+0x28, written by he_AllocDunkleEcke) is more than one day old. It does not touch the action record.
 - +0xb4 is the id of the room of the home building in which the Dunkle Ecke object (0x12c) stands; the informant walks to that room and the quickjump goes there. All three creators fill request +0x60 (record +0xb4) with it: d2_RunDunkleEckeOwnerDialog:152 with the context passed to d2_OpenDunkleEcke, which finds the corner object in that context's object list (d2_OpenDunkleEcke:5), ai_DispatchDunkleEcke with its third argument (an entity of type 1 inside a building of type 4, ai_RunDunkleEcke), and the debug key in d2_RunWirtshausContactMenu:74. Request +0x5c (record +0xb0) is the building.
 
 ### [Dunkle Ecke evidence and visit counters](machines/actions/action-dunkle-ecke-evidence.md)
@@ -422,7 +422,7 @@ instruction, and edition differences.
 - he_RunErnten was NEAR_MATCHING at the time in GOLDTL and GOLDDETL and SIZE_MISMATCH in GOLD. The transitions were checked against the GOLDTL disassembly at 0x00565ab0 (jump table at 0x005660b0, index action_state + 2). The C body in he_RunErnten shows the same control flow.
 - States 0 and 2 share the tail at 0x00565e37 that copies gm_GameTime to +0x52, calls gm_AddTime and increments action_state.
 - script_running is a simplification: the script id is only stored when the script file exists and loads.
-- Registered in he_RegisterActionHandlers:84 as kind 0x28.
+- Registered in he_Open2:84 as kind 0x28.
 
 ### [Erpressung (blackmail), kind 0x45 (HE_ERPRESSUNG)](machines/actions/action-duell-challenge.md)
 
@@ -471,7 +471,7 @@ instruction, and edition differences.
 - The answer check returns at once when the slot pointer +0x74 is 0 (0x0055fa0e). That case is not modelled because state 1 is only entered with a slot.
 - Two modal tests exist in the native code and in he_RunMessageBox:153-186, which agree: for no button (-1) the box closes only when d2_UiActionModalActive is set and tp_d2_ActiveHudSlot is this popup (0x0055fa47-0x0055fa51, input modal); for a button value other than -1, 1 and 2 only the flag is tested (0x0055fa67, input modal_any), so a modal action on another popup also closes this box.
 - In the button 2 path of a cutscene box the native code dereferences the cutscene record without a null test (0x0055fbc8).
-- he_StartEventMessagebox is RELOC and taken from the C source. Registered in he_RegisterActionHandlers:18.
+- he_StartEventMessagebox is RELOC and taken from the C source. Registered in he_Open2:18.
 
 ### [Event slot countdown for action points and money (he_ApEvents)](machines/actions/he-tick-ap-events.md)
 
@@ -510,7 +510,7 @@ instruction, and edition differences.
 
 - The cancel path does not clear bit 0x400 that the start handler set.
 - Addresses: GOLD 0x0055bfd0, GOLDDE 0x0055bd80, GOLDTL 0x00564210 and GOLDDETL 0x0054a3c0.
-- Registered in he_RegisterActionHandlers:60.
+- Registered in he_Open2:60.
 
 ### [Gebaeude Kaufangebot (building purchase offer) action, kind 0x21 (HE_GEB_KAUFANGEBOT)](machines/actions/action-gebaeude-kaufangebot.md)
 
@@ -544,7 +544,7 @@ instruction, and edition differences.
 ### [Gelage (feast for the workers), kind 0x38](machines/actions/he-run-worker-bonus.md)
 
 - State values below -2 and above 0 return without freeing.
-- Addresses: GOLD 0x0055e8a0, GOLDDE 0x0055e600, GOLDTL 0x00566b80 and GOLDDETL 0x0054cc10. Registered with he_InitAction0x38 in he_RegisterActionHandlers:100.
+- Addresses: GOLD 0x0055e8a0, GOLDDE 0x0055e600, GOLDTL 0x00566b80 and GOLDDETL 0x0054cc10. Registered with he_InitAction0x38 in he_Open2:100.
 
 ### [Geldstrafe (fine), kind 0x5b (HE_GELDSTRAFE): daily payments](machines/actions/action-periodic-stipend.md)
 
@@ -576,7 +576,7 @@ instruction, and edition differences.
 - he_RunPredigt was NEAR_MATCHING at the time in GOLDTL and GOLDDETL (965 bytes each); states, guards and state writes were read from GOLDTL 0x0054a6a0 and agree with the C body. Addresses: GOLD 0x005427d0, GOLDDE 0x00542590, GOLDTL 0x0054a6a0 and GOLDDETL 0x00530b80.
 - The function writes -1 itself; -2 and outside writes of -1 are the cancel event.
 - Choosing the sermon topic (ai_SelectThemaPredigt, the player's dialog) and the collection (gm_ApplyPredigtCollection) are outside this machine.
-- Creation: he_EnsureCityBuilding0x2bActions (GOLDTL 0x005471c0, GOLD 0x0053f3f0, GOLDDETL 0x0052d7b0, all RELOC), called from gm_InitStartingEntitiesAndRelations and he_RunDailyActionMaintenance, walks the church buildings (filter 1, 5, 7) and sends a kind 0x2b create (cm_SendCopyEntityData, owner the city) for each church without a kind 0x2b action. Its found flag (ebp) is cleared once before the loop (0x005471dc) and set at 0x0054728b, never reset per building: once one church in the walk has its action, no later church in that walk gets one. Churches earlier in the walk still do, so the daily pass fills the gaps only up to the first church that already has one.
+- Creation: he_SupervisorKirche (GOLDTL 0x005471c0, GOLD 0x0053f3f0, GOLDDETL 0x0052d7b0, all RELOC), called from gm_InitStartingEntitiesAndRelations and he_RunDailyActionMaintenance, walks the church buildings (filter 1, 5, 7) and sends a kind 0x2b create (cm_SendCopyEntityData, owner the city) for each church without a kind 0x2b action. Its found flag (ebp) is cleared once before the loop (0x005471dc) and set at 0x0054728b, never reset per building: once one church in the walk has its action, no later church in that walk gets one. Churches earlier in the walk still do, so the daily pass fills the gaps only up to the first church that already has one.
 
 ### [Grabpflege (grave care) action](machines/actions/action-grabpflege.md)
 
@@ -665,7 +665,7 @@ instruction, and edition differences.
 - The loops over +0xb0 run for one element only (count < 1); the sibling action kind 6 (action-hire-worker-job) uses 12 counters.
 - The move target in state 2 depends on +0xb4: 0 looks up the object with the building id in the building object list, -1 looks up object type 0xfd, any other value is used as the target id (he_RunMeisterEinstellen:141).
 - In state 2 the retry delay is added to the existing +0x52 value, not to the current game time (he_RunMeisterEinstellen:173).
-- he_InitAction0x07Kugel is the registered start handler for kind 7 (he_RegisterActionHandlers:9) despite its name.
+- he_InitAction0x07Kugel is the registered start handler for kind 7 (he_Open2:9) despite its name.
 - GOLD 0x00554ab0 and GOLDDETL 0x00542e90 are the same function, status RELOC.
 
 ### [Hire worker (kind 6) action](machines/actions/action-hire-worker-job.md)
@@ -685,7 +685,7 @@ instruction, and edition differences.
 
 - he_RunFestMsg was SIZE_MISMATCH at the time in GOLDTL and GOLDDETL; transitions were read from the GOLDTL disassembly at 0x0054bc90 (state test chain at 0x0054bdb4). The C body in he_RunFestMsg shows the same control flow.
 - The state 2 paths that free the record do not close a popup; a deadline expiry already closed it at 0x0054bf80.
-- In state 0 with variant 1 the first argument of text 0x1771 is read from host building +0x27 (0x0054c1a9), but the host building pointer is set only for variant 0 and is still 0, so for a player guest the game reads address 0x27. he_RunFestMsg:88 does the same. he_StartFest sends variant 1 to each found guest, including player slots 6 and 7 (he_StartFest:14-33); the request payload is copied to the new action (he_CreateEventFromRequest:65).
+- In state 0 with variant 1 the first argument of text 0x1771 is read from host building +0x27 (0x0054c1a9), but the host building pointer is set only for variant 0 and is still 0, so for a player guest the game reads address 0x27. he_RunFestMsg:88 does the same. he_StartFest sends variant 1 to each found guest, including player slots 6 and 7 (he_StartFest:14-33); the request payload is copied to the new action (he_AllocHandlungsEinheit:65).
 - The host of variant 1 is found with he_StartHandlungSearch(2, 1, +0xc0, 0, 0x37); kind 0x37 is the Fest action, modeled outside this file set.
 - d2_ShowFestInvitation (GOLDTL 0x005c18e0) is the player's feast planning dialog and creates the variant 0 invitations; it does not read them. On commit it sends a kind 0x37 Fest request (0x005c2001), then for each chosen guest writes the guest entity id into guest list entry +0x1c + 4 * i of the venue object and sends a kind 0x36 request (0x005c208c-0x005c2103, matching d2_ShowFestInvitation:213): +8 = guest, +0xc = venue building, +0x58 = next day at 20:00 (gm_AddTime 24 hours, hour word 0x14), +0x68 = 0 (variant +0xbc = 0), flags byte +0x36 = 9 for a guest house of slot kind 6 or 7, else 1. Unused list entries are set to -1.
 - he_RunFestMsg: GOLD 0x00543d10, GOLDDE 0x00543ac0, GOLDTL 0x0054bc90 and GOLDDETL 0x00532130. he_InitInvitation has rows in GOLDTL 0x0054bc40 and GOLDDETL 0x005320e0 only.
@@ -707,7 +707,7 @@ instruction, and edition differences.
 
 ### [Kredit (loan) action](machines/actions/action-kredit.md)
 
-- he_RunKredit does not reschedule +0x52 and does not need to: both creators, d2_ChooseNewLoan:64 and ai_RunKreditNehmen:25, set the request flags to 0x12, which he_CreateEventFromRequest:61 copies to +0x78. Bit 0x10 keeps the record out of he_RunDueActions (flags & 0x18) and makes he_DispatchFlaggedEvents call it once per round from gm_RunRoundUpdate:30 (main_RunGameLoop:533); bit 8 is clear, so he_RunQueuedActions never sees it. The term at +0xbc therefore counts rounds.
+- he_RunKredit does not reschedule +0x52 and does not need to: both creators, d2_ChooseNewLoan:64 and ai_RunKreditNehmen:25, set the request flags to 0x12, which he_AllocHandlungsEinheit:61 copies to +0x78. Bit 0x10 keeps the record out of he_Update (flags & 0x18) and makes he_UpdateAtRoundsEnd call it once per round from gm_RunRoundUpdate:30 (main_RunGameLoop:533); bit 8 is clear, so he_UpdateRealTime never sees it. The term at +0xbc therefore counts rounds.
 - At the end of the term the lender building is searched again (he_RunKredit:73). If missing, the record is freed without collecting; the machine folds this into lender_found, checked once per call.
 - The interest is computed in float and truncated; the simulator uses integer division.
 - Readers of the same records outside this slice file set: he_GetActiveKrediteByBorrower and he_GetActiveKrediteByLender (spiel.c) and the d2 Kredit dialogs list active loans; they were not modeled.
@@ -726,8 +726,8 @@ instruction, and edition differences.
 ### [Markt supervisor (market stock and price tick)](machines/actions/action-markt-supervisor.md)
 
 - he_RunMarktSupervisor has 3459 bytes in all three editions. Gates, state tests and state writes were read from GOLDTL 0x00568060.
-- he_StartMarktSupervisor does not write action_state; he_CreateEventFromRequest:14 (RELOC, GOLDTL 0x00545fe0) sets it to 0 before calling the create handler, so the record starts at 0. The create handler sets the due time through sim_SetSyncParams(t, 5, 0, 0) plus one hour and copies it to +0x60. The only creator is he_RestartMarktSupervisor (GOLDTL 0x00549130), which frees an existing kind 0x3b record and requests a new one with flags 1 and the local player's entity as owner.
-- The negative state comes from he_CancelInvalidBuildingAction (RELOC, GOLDTL 0x00546be0), which runs before every dispatch: it writes -2 when the owner slot no longer holds the owning entity (the local player who created the record) or that entity has type 0xf. Kind 0x3b is not in its list for a dead owner. he_RunMarktSupervisor then binds the record to the city entity. No writer of -1 for kind 0x3b was found: only he_RestartMarktSupervisor searches for this kind.
+- he_StartMarktSupervisor does not write action_state; he_AllocHandlungsEinheit:14 (RELOC, GOLDTL 0x00545fe0) sets it to 0 before calling the create handler, so the record starts at 0. The create handler sets the due time through sim_SetSyncParams(t, 5, 0, 0) plus one hour and copies it to +0x60. The only creator is he_MarktSupervisor (GOLDTL 0x00549130), which frees an existing kind 0x3b record and requests a new one with flags 1 and the local player's entity as owner.
+- The negative state comes from he_CancelInvalidBuildingAction (RELOC, GOLDTL 0x00546be0), which runs before every dispatch: it writes -2 when the owner slot no longer holds the owning entity (the local player who created the record) or that entity has type 0xf. Kind 0x3b is not in its list for a dead owner. he_RunMarktSupervisor then binds the record to the city entity. No writer of -1 for kind 0x3b was found: only he_MarktSupervisor searches for this kind.
 
 ### [Markt supervisor: phases of one market pass](machines/actions/action-markt-supervisor-pass.md)
 
@@ -737,7 +737,7 @@ instruction, and edition differences.
 
 ### [Meisterpruefung (master craftsman exam), kind 0x24 (HE_MEISTER_PRUEFUNG): delayed promotion](machines/actions/action-delayed-entity-demotion.md)
 
-- The handler never changes the due time, so after the first due dispatch it runs on every he_RunDueActions pass until the counter is below zero.
+- The handler never changes the due time, so after the first due dispatch it runs on every he_Update pass until the counter is below zero.
 - If the character lookup fails the counter keeps decreasing and the record stays allocated until a cancel value is written.
 - GOLD 0x0055cd50 and GOLDDETL 0x0054b140 are the same function (262 bytes each).
 - occupation_code - 1 is a promotion: he_RunMeisterBestanden sets the same code - 1 while it shows the popup Berufe\Meisterpruefung_BESTANDEN (exam passed), and gm_SetEntityLevel keeps the lowest code reached as the best rank per profession. The word demotion in the file name is wrong.
@@ -762,7 +762,7 @@ instruction, and edition differences.
 - Any action_state other than 0 and -2 makes the run handler return at once and keep the record (cm_RequestSellObjekt:18). No code path that sets such a state for kind 0x57 was found, so it is not modeled.
 - value_lost is the season price sum used only for the message text; no money is moved.
 - The building filter mixes gm_GetBuildingTypeCategory(type) == 1, the workshop group (classes 0x08, 0x0E, 0x12 smiths, 0x14 masons, 0x15 carpenters, 0x16 taverns, 0x1D, 0x1F, 0x20; gm_GetBuildingTypeCategory:1), with the prototype's own class byte == 9, the long-distance trader's warehouse (building types 0x1A..0x1C).
-- The run handler does not test the replica flag or pending_command_id. Whether every peer or only the driving peer runs it is decided by he_RunDueActions and was not checked here.
+- The run handler does not test the replica flag or pending_command_id. Whether every peer or only the driving peer runs it is decided by he_Update and was not checked here.
 - GOLD 0x00548e00 and GOLDDETL 0x005371d0 are the same 560-byte run handler; the create handler is 61 bytes in GOLD and GOLDTL.
 
 ### [Mission check action (0x4c)](machines/actions/action-mission-check.md)
@@ -804,7 +804,7 @@ instruction, and edition differences.
 
 - he_StartReparatur dereferences the object pointer for the target computation even when the lookup failed (C body, status RELOC).
 - State 1 does not check the result of gm_ResolveEntityById.
-- The start handler lives in he_StartReparatur and is registered for kind 0x10 in he_RegisterActionHandlers.
+- The start handler lives in he_StartReparatur and is registered for kind 0x10 in he_Open2.
 - Nothing in this function writes -1 or -2; the cancel event stands for an outside writer.
 - he_RunReparatur: GOLD 0x00557120, GOLDDE 0x00556ed0, GOLDTL 0x0055f300 and GOLDDETL 0x00545510, 656 bytes each.
 
@@ -834,7 +834,7 @@ instruction, and edition differences.
 ### [Pakt mit dem Tod (death pact) debt collection, action 0x8e](machines/actions/action-death-pact-collection.md)
 
 - The handler returns without doing anything when action_state < -2 or > 0 (he_RunDeathPactCollection:9-14). No writer of such a value was found in the files read, so those states are not modelled.
-- On the health penalty path he_FreeAction is called twice (he_RunDeathPactCollection:39,42). The second call runs on the zeroed record and decrements he_ActiveActionCount a second time.
+- On the health penalty path he_FreeHandlungsEinheit is called twice (he_RunDeathPactCollection:39,42). The second call runs on the zeroed record and decrements he_ActiveActionCount a second time.
 - The 0x8e request is created by the third seance, d2_RunSeanceTreasureDialog (GOLDTL 0x0058e790, RELOC): it credits the player with a quarter of his wealth (0x0058e813, factor 0.25) clamped to 160000 (0x27100) .. 800000 (0xc3500) through cm_RequestMoveCredits (0x0058e8cd) and requests action 0x8e with the same amount (0x0058e8f2). See ui-d2-seance-treasure-dialog.
 - Addresses: GOLD 0x00571ce0, GOLDDE 0x005719e0, GOLDTL 0x0057a180 and GOLDDETL 0x0055ffe0.
 
@@ -842,7 +842,7 @@ instruction, and edition differences.
 
 - GOLD (0x00570fc0) accepts on d2_DialogButtonAction == 0, GoldTL and GoldDETL on 2 (DEATH_PACT_ACCEPT in the source). The model uses the GoldTL value.
 - he_StartDeathPactPrompt is defined in he_AcceptDeathPactPayment.
-- The creating request (he_RunDeathPact, 0x005791ca) sets flags to 9. Bit 8 puts the record into he_ActiveActions and excludes it from he_RunDueActions ((flags & 0x18) == 0 test), so +0x52 acts only as the answer deadline.
+- The creating request (he_RunDeathPact, 0x005791ca) sets flags to 9. Bit 8 puts the record into he_ActiveActions and excludes it from he_Update ((flags & 0x18) == 0 test), so +0x52 acts only as the answer deadline.
 
 ### [Pamphlet: create decision (kind 0x35)](machines/actions/he-start-pamphlet.md)
 
@@ -886,7 +886,7 @@ instruction, and edition differences.
 
 - he_RunProduktion was NEAR_MATCHING at the time in all three client editions (3816 bytes), so states, state writes and guards were confirmed in the GOLDTL native code: dispatch at 0x5718d3 (action_state + 2, jump table at 0x572744 with 5 entries for -2..2). The C body in he_RunProduktion agrees with the control flow that was checked.
 - The floating point output formula was read instruction by instruction (0x571d9f-0x571e44, 0x572024-0x57206c, 0x5722e6-0x57234e) and agrees with he_RunProduktion:184-194,259-264,345-354: factor = tech effect 1 * 0.01 + 1.0, + house +0x81 * (1/1008) for a player house, * 0.5 with special object 0x178 while building flag 0x20 is set, + 0.1f with building flag +0x5b bit 0x10, then (factor + +0xcc + (work intensity - 2) * 0.1) * +0xd4; progress -= minutes * (+0x14 * 1.3f + +0x18) * factor, and each crossing of 0 adds the recipe value at +0x22 (read as unsigned).
-- he_AllocProduktion is the creation handler for kind 4 (he_RegisterCoreActionHandlers:6).
+- he_AllocProduktion is the creation handler for kind 4 (he_Open3:6).
 - Kind 4 is not on he_CancelInvalidBuildingAction's health list, so only an owner mismatch or house type 0xf cancels it.
 - The header comment in he_RunProduktion says the original event type and its allocation remain unresolved.
 
@@ -905,7 +905,7 @@ instruction, and edition differences.
 ### [Pruegel (hired beating) action](machines/actions/action-pruegel.md)
 
 - Case 3 (he_RunPruegel:144) starts the walk back to +0x10 and advances to 4, but nothing in he_RunPruegel writes 3: states 1 and 7 go straight to 4, so only state 9 starts the walk home. State 3 is unreachable and left out of the machine. State 6 has no case.
-- States 2, 5 and 9 have no due-time test; they only move +0x52 forward. he_RunDueActions (he_RunDueActions:11) calls a handler only when gm_GameTime is past the record's due time at +0x52, so those writes set the delay until the next tick. That gate is not modelled here.
+- States 2, 5 and 9 have no due-time test; they only move +0x52 forward. he_Update (he_Update:11) calls a handler only when gm_GameTime is past the record's due time at +0x52, so those writes set the delay until the next tick. That gate is not modelled here.
 - The pre-switch check treats +0xc8 == 0 as unset but the -1/-2 case only skips cm_RequestKillSpieler for -1, so a 0 id is passed to cm_RequestKillSpieler. fighter_killed approximates this.
 - he_AllocPruegel (creation handler for kind 0x1a) sets +0xc8 = -1, queues the thug allocation and picks the destination building +0xd0.
 - GOLD 0x0055a980 and GOLDDETL 0x00548d70 have the same size (2104) and status RELOC.
@@ -919,7 +919,7 @@ instruction, and edition differences.
 
 ### [Random journeyman (Geselle) hire action](machines/actions/action-hire-journeyman.md)
 
-- After the he_FreeAction at he_RunRandomGeselle:16 the function continues into the second test on the zeroed record: action_state and +0xbc now read 0, so the test asks cm_GetCommandStatus(0) whatever the old state (-2 included) and command were. When command slot 0 reports done, cm_GetCommandResult(0) may yield a record that is sent to building id 0, io_sprintf gets a null target, and he_FreeAction runs a second time on the zeroed record (he_RunRandomGeselle:44), decrementing he_ActiveActionCount again. The machine shows one free.
+- After the he_FreeHandlungsEinheit at he_RunRandomGeselle:16 the function continues into the second test on the zeroed record: action_state and +0xbc now read 0, so the test asks cm_GetCommandStatus(0) whatever the old state (-2 included) and command were. When command slot 0 reports done, cm_GetCommandResult(0) may yield a record that is sent to building id 0, io_sprintf gets a null target, and he_FreeHandlungsEinheit runs a second time on the zeroed record (he_RunRandomGeselle:44), decrementing he_ActiveActionCount again. The machine shows one free.
 - action_state -1 is not tested: with -1 the function only reschedules itself.
 - he_AllocRndGeselle sets the first wake-up to now + 6 minutes and calls cm_RequestAssignWorker(building, 0, prototype role +0x22f, 0). It frees the record when the building is missing but then continues with a null building pointer (he_AllocRndGeselle:8).
 - he_RunRandomGeselle: GOLD 0x005481e0, GOLDDE 0x00547f90, GOLDTL 0x00550150 and GOLDDETL 0x005365f0.
@@ -928,15 +928,15 @@ instruction, and edition differences.
 
 - Any other action_state value (including -1) makes the function return that value and do nothing. No code in this file writes such a value.
 - Registered in he_RegisterEventHandlers:102 as the run handler of kind 81 with he_StartRaubritter as start handler.
-- he_RunDueActions (RELOC) dispatches every used record whose due time has passed, on each call; he_StepActionTimer writes no due time, so a due record is stepped on every pass.
+- he_Update (RELOC) dispatches every used record whose due time has passed, on each call; he_StepActionTimer writes no due time, so a due record is stepped on every pass.
 
 ### [Raubzug (robbery raid) action](machines/actions/action-raubzug.md)
 
-- The machine was read from the native code of GOLDTL (3556 bytes): dispatch at 0x56ef21 (action_state + 2, jump table at 0x56fc44 with 8 entries for -2..5), every write to +0x70 (0x56efe7, 0x56f084, 0x56f184, 0x56f236, 0x56f313, 0x56f337, 0x56f360, 0x56fb6e) and every branch leading to he_FreeAction. The C body in he_RunRaubzug agrees. The arithmetic inside the state 5 loot loop (0x56f858 to 0x56f958) was checked only at call level.
-- No state tests the due time; the states only write +0x52. he_RunDueActions (he_RunDueActions:11) calls a handler only when gm_GameTime is past +0x52, so each write sets the delay until the next tick. That gate is not modelled here.
+- The machine was read from the native code of GOLDTL (3556 bytes): dispatch at 0x56ef21 (action_state + 2, jump table at 0x56fc44 with 8 entries for -2..5), every write to +0x70 (0x56efe7, 0x56f084, 0x56f184, 0x56f236, 0x56f313, 0x56f337, 0x56f360, 0x56fb6e) and every branch leading to he_FreeHandlungsEinheit. The C body in he_RunRaubzug agrees. The arithmetic inside the state 5 loot loop (0x56f858 to 0x56f958) was checked only at call level.
+- No state tests the due time; the states only write +0x52. he_Update (he_Update:11) calls a handler only when gm_GameTime is past +0x52, so each write sets the delay until the next tick. That gate is not modelled here.
 - In state 2, when the target building is missing, the native code still runs the actor loop with a null building pointer (0x56f1bc).
 - GOLD 0x00566ad0 is 12 bytes larger (3568). Disassembled: its 1160 instructions equal GOLDTL apart from addresses and the CRT helpers; the extra 12 bytes are nop padding at 0x005678b4 and the constants 0.35 and 0.1 are equal. GOLDDETL 0x00554e40 has the same size as GOLDTL.
-- he_InitRaubzug is the creation handler for kind 0x75 (he_RegisterActionHandlers:163).
+- he_InitRaubzug is the creation handler for kind 0x75 (he_Open2:163).
 
 ### [Razzia (raid on a building) action](machines/actions/action-razzia.md)
 
@@ -944,7 +944,7 @@ instruction, and edition differences.
 - Cases 0 and 2 test `!e[0x78] & 2`, which is always 0, so non-driver instances also run those cases. Cases 1, 3 and -1 test `!(e[0x78] & 2)` correctly. This matches the native code (status RELOC).
 - On a cancelled driver record the code overwrites -2 with 1 before the pending-command test. If a command is pending, that call returns with state 1 stored and the local n lost, so the later state 1 call sends SetHE(-1) instead of freeing directly. The sm2 self loop approximates this.
 - States 4 and 5 are not guarded by the driver flag.
-- he_RunDueActions (he_RunDueActions:11) calls a handler only when gm_GameTime is past the due time at +0x52; the +0x52 writes listed in the transitions are the delays until the next tick. That gate is not modelled here.
+- he_Update (he_Update:11) calls a handler only when gm_GameTime is past the due time at +0x52; the +0x52 writes listed in the transitions are the delays until the next tick. That gate is not modelled here.
 - he_StartRazzia (creation handler): on the driver, when the target building is missing it sends SetHE(-1) and then still sends SetHE(0); pending_command_id keeps only the second command id.
 - In state 3 the target building pointer is used without a null check.
 - GOLD 0x00546410 and GOLDDETL 0x00534830 have the same size (2676) and status RELOC. The C reads gm_AllEntitiesControllable in all editions.
@@ -965,7 +965,7 @@ instruction, and edition differences.
 ### [Sabotage action](machines/actions/action-sabotage.md)
 
 - Every transition of he_RunSabotage (GOLDDETL 0x00547550) was read from the GOLDTL disassembly (jump table at 0x00562158, index action_state + 2, range -2 to 8).
-- In the protected case state 4 still advances to state 5, so the explosion step and the kind 0x4f event record follow. This is what the native code does (0x00561b4d). Kind 0x4f is the house fire (he_RegisterActionHandlers:141: he_StartHausbrand, he_RunEvtBrand; see action-hausbrand): the request (he_RunSabotage:282-291) names the target building in +0x58 and fuel rand(16) + 20 - 3 * prototype byte +0x247 in +0x5c. he_RunEvtBrand stops the fire only for building state_flags bit 0 and never tests special object 0x2c0, so a protected building still burns.
+- In the protected case state 4 still advances to state 5, so the explosion step and the kind 0x4f event record follow. This is what the native code does (0x00561b4d). Kind 0x4f is the house fire (he_Open2:141: he_StartHausbrand, he_RunEvtBrand; see action-hausbrand): the request (he_RunSabotage:282-291) names the target building in +0x58 and fuel rand(16) + 20 - 3 * prototype byte +0x247 in +0x5c. he_RunEvtBrand stops the fire only for building state_flags bit 0 and never tests special object 0x2c0, so a protected building still burns.
 - State 5 has a second effect branch for +0xc2 != 0 (random dummy_TUER, dummy_FAHNE or dummy_RAUCH_0 anchor), unreachable because the state is left as soon as +0xc2 >= 1 (0x00561c33).
 - Only state 4 compares +0x52 with the game time. The other waits rely on the scheduler honoring +0x52, which is outside this function.
 - States 3 (to 4), 5 and 6 do not test the saboteur's arrival before acting; state 4 uses the time at +0x52 left by state 2.
@@ -987,7 +987,7 @@ instruction, and edition differences.
 
 ### [Schutzgeld (protection money) answer dialog](machines/actions/he-run-schutzgeld-dialog.md)
 
-- The cancel and missing-demand path at he_RunSchutzgeldMsg:15 calls he_FreeAction and then falls into the switch without a return. With state -1 or -2 the switch default returns. With a missing demand and state 0 or 1 the code would continue on the freed record; the machine models the free only.
+- The cancel and missing-demand path at he_RunSchutzgeldMsg:15 calls he_FreeHandlungsEinheit and then falls into the switch without a return. With state -1 or -2 the switch default returns. With a missing demand and state 0 or 1 the code would continue on the freed record; the machine models the free only.
 - he_RunSchutzgeldMsg:51,70 write action_state = 3 on the dialog record itself just before it is freed. The value has no handler.
 - In single player (nt_ClientSocket == -1) the due time copied to the demand is the current game time with word +4 set to 6 and the dword at +6 cleared.
 - The demanding action is modeled in action-schutzgeld and action-schutzgeld-answer.
@@ -1077,7 +1077,7 @@ instruction, and edition differences.
 ### [Tavern visit simulation (HE_SIM_WIRTSHAUS)](machines/actions/action-sim-wirtshaus.md)
 
 - Per person (native 0x0055562f..0x005559c7): prices are the season prices of 0x179 and 0x17a times 1.5, wealth w comes from gm_AccumulateTyped2, and a number q of 3 to 6 is rolled. If w is above 0.65 times the dearer price and the tavern stocks both goods, a coin flip picks food or drink. Otherwise food is bought if w is above the food price and food is stocked, else drink if w is above the drink price and drink is stocked, else, when w is above the drink price but drink is not stocked, only the counter +0x69 rises by q if w is also above the food price. A purchase sells one unit (cm_SendSellObjekt amount 1); the tavern's +0x65 rises by the unit price and +0x6b and +0x69 rise by q.
-- Each sale makes two cm_RequestTransferCurrencyNoKill(destination, source, town, amount) calls: the person pays 0.65 times the price to destination -1, and the tavern owner receives the full price from source -1, so the owner's income does not come out of the person's money. The counters +0x65, +0x6b and +0x69 are cleared daily by gm_RolloverBuilding0x16Stats.
+- Each sale makes two cm_RequestTransferCurrencyNoKill(destination, source, town, amount) calls: the person pays 0.65 times the price to destination -1, and the tavern owner receives the full price from source -1, so the owner's income does not come out of the person's money. The counters +0x65, +0x6b and +0x69 are cleared daily by he_SupervisorAusschank.
 - The due fields are +0x52 date, +0x56 hour and +0x58 minute (confirmed by the maintainer), so the action is due at 22:30.
 
 ### [Timed smoke or sparkle effect on a building](machines/actions/he-run-timed-effect-action.md)
@@ -1116,7 +1116,7 @@ instruction, and edition differences.
 - Nothing in GOLDTL sets a transport record to state 2, so s2 is dead code. Checked: the 277 call sites of cm_SendSetHE (0x004c5620) by containing function, every literal `action_state = 2` or `+0x70 = 2` store in src/, and the two calls that pass a variable state (gm_HandleGegenspionage:32 resends the current state of a kind 0x18 record, he_RedirectStreifeSelection:141 that of its own patrol record). The kind 0x0f writers (cm_CompleteAction0x0f, rndm_ExFernBrichtZusammen, the trade panels, he_RunUeberfall) only write -1, he_RunTransport:51 adds 1 only in case 0, and the steppers request 3. The 'enter-s2' event is kept so the case 2 body (he_RunTransport:164) can still be simulated.
 - In state -2 with +0xc4 equal to none of the three ids the function returns without a state change.
 - he_RunTransport: GOLD 0x00556850, GOLDDE 0x00556600, GOLDTL 0x0055ea30 and GOLDDETL 0x00544c40. The GOLD function at 0x00556850 was not used as evidence.
-- he_AllocTransport (handler pair registered for kind 0x0f in he_RegisterActionHandlers:12) frees the record at once when origin, transporter or destination do not resolve. Only its seeding of +0x52, +0xd0, +0xd4 and +0xe8 was used here; its route selection logic is not modeled.
+- he_AllocTransport (handler pair registered for kind 0x0f in he_Open2:12) frees the record at once when origin, transporter or destination do not resolve. Only its seeding of +0x52, +0xd0, +0xd4 and +0xe8 was used here; its route selection logic is not modeled.
 
 ### [Transport stepper, cart (type 2)](machines/actions/he-step-transport-cart.md)
 
@@ -1157,7 +1157,7 @@ instruction, and edition differences.
 ### [Umland (countryside) patrol action (kind 101)](machines/actions/he-run-umland-patrol.md)
 
 - Addresses: GOLD 0x0054c110, GOLDDE 0x0054bec0, GOLDTL 0x00554170 and GOLDDETL 0x0053a520. All transitions were read from GOLDTL native code (jump table 0x0055474c).
-- The rival search (he_StartHandlungSearch(1, 0, 0x48) at 0x005543a1) looks for ambush actions. he_RegisterActionHandlers:130 (kind 0x48, he_RunUeberfall) and he_RegisterEventHandlers:188 (kind 101, this handler) both go through he_Register (GOLDTL 0x00545580), which fills the single he_AllocFunc/he_RunFunc pair indexed by kind, so the kinds share one number space. 0x005543c9-0x00554409 then requires the same point name at +0xac and a different house at +8, so the patrol fights a raiding band (HE_UEBERFALL) of another house at its point.
+- The rival search (he_StartHandlungSearch(1, 0, 0x48) at 0x005543a1) looks for ambush actions. he_Open2:130 (kind 0x48, he_RunUeberfall) and he_RegisterEventHandlers:188 (kind 101, this handler) both go through he_Register (GOLDTL 0x00545580), which fills the single he_AllocFunc/he_RunFunc pair indexed by kind, so the kinds share one number space. 0x005543c9-0x00554409 then requires the same point name at +0xac and a different house at +8, so the patrol fights a raiding band (HE_UEBERFALL) of another house at its point.
 - Every state body first copies gm_GameTime to +0x52, so each gm_AddTime delay is relative to the current time.
 - The record is allocated by he_AllocMultiActorAction, which belongs to another part of the slice.
 
@@ -1170,7 +1170,7 @@ instruction, and edition differences.
 ### [Upgrade dummy action (kind 2): finish a building item upgrade](machines/actions/he-run-upgrade-dummy.md)
 
 - The function has no case for -1 or -2; a cancelled record is not freed here.
-- Registered with he_StartUpgradeDummy (he_StartUpgradeDummy) for kind 2 in he_RegisterActionHandlers:3. The starter is not covered by this machine.
+- Registered with he_StartUpgradeDummy (he_StartUpgradeDummy) for kind 2 in he_Open2:3. The starter is not covered by this machine.
 - RELOC in GOLD 0x005540e0, GOLDTL 0x0055c270 and GOLDDETL 0x005424c0.
 
 ### [Upgraden action: timed skill training of a character in a Gebaeude](machines/actions/he-run-upgraden.md)
@@ -1185,7 +1185,7 @@ instruction, and edition differences.
 ### [Watch for Meisterpruefung (master's exam) readiness, kind 0x7c](machines/actions/action-entity-fatigue.md)
 
 - Addresses: GOLD 0x00567900, GOLDDE 0x00567660, GOLDTL 0x0056fcb0 and GOLDDETL 0x00555c70.
-- The function is registered for kind 0x7c (he_RegisterActionHandlers:167). Kind 0x25 is registered to he_InitMeisterpruefungNotice / he_RunMeisterPruefungMsg (he_RegisterActionHandlers:75). The comment about dozing in the C file does not match the code.
+- The function is registered for kind 0x7c (he_Open2:167). Kind 0x25 is registered to he_InitMeisterpruefungNotice / he_RunMeisterPruefungMsg (he_Open2:75). The comment about dozing in the C file does not match the code.
 - Bit 31 of slot +0x1c8 is cleared in he_RunMeisterBestanden. The event bit-cleared stands for it.
 - action_state values above 0 and below -2 make the handler return without doing anything. he_InitAction0x7c sets +0x52 to now + 20 minutes (he_InitAction0x7c:4).
 
@@ -2077,7 +2077,7 @@ instruction, and edition differences.
 - A byte scan of the GOLDTL image for the address 0x100b0a4 finds only these four reads. No instruction writes ai_MeisterTradeAbortFlag through an absolute address, and the address lies in the zero filled part of .data, so the flag starts at 0. A write through a computed pointer cannot be ruled out and was not searched for.
 - The other absolute references to ai_DispatchedTradeCount are the read in he_CountActiveTradeActions (0x47d212) and the reset in cm_ExAdvanceGameTick (0x4c94dd).
 - The skip formula comes from he_CountActiveTradeActions:12 and ai_GetMaxActiveTradeActions, both byte matched. The simulator uses integer arithmetic for the float product population * 0.006.
-- Receiver of byte +0x9d: message fields land in the action record 0x54 bytes further on (message +0x58 and +0x5c are read as record f_ac and f_b0, see he_RunUpgradeDummy), so the byte is record +0xf1 of the HE_AI_WATCH_TRANSPORT action (kind 0x0b, handlers he_StartHandelsrouteTrade and he_RunHandelsrouteTrade, he_RegisterCoreActionHandlers:41). While it is set, he_CountActiveTradeActions does not count the action (he_CountActiveTradeActions:8), he_StartHandelsrouteTrade (RELOC, he_StartHandelsrouteTrade:37) does not send the kind 0x0f transport message and calls gm_AddTime(record +0x52, 1, 0x1e, 0) instead, and he_RunHandelsrouteTrade skips its gm_CanTradeWithObject test (GOLDTL 0x0057311c) and postpones the same way (0x005738d1..0x005738e4). The only direct writes of +0xf1 in GoldTL are 2 at 0x0055ee68 and 1 at 0x0055ee7a, both in the transport handler he_RunTransport; no write clears it. Writes through a copied record are not ruled out, so whether a parked trade is ever carried out is open.
+- Receiver of byte +0x9d: message fields land in the action record 0x54 bytes further on (message +0x58 and +0x5c are read as record f_ac and f_b0, see he_RunUpgradeDummy), so the byte is record +0xf1 of the HE_AI_WATCH_TRANSPORT action (kind 0x0b, handlers he_StartHandelsrouteTrade and he_RunHandelsrouteTrade, he_Open3:41). While it is set, he_CountActiveTradeActions does not count the action (he_CountActiveTradeActions:8), he_StartHandelsrouteTrade (RELOC, he_StartHandelsrouteTrade:37) does not send the kind 0x0f transport message and calls gm_AddTime(record +0x52, 1, 0x1e, 0) instead, and he_RunHandelsrouteTrade skips its gm_CanTradeWithObject test (GOLDTL 0x0057311c) and postpones the same way (0x005738d1..0x005738e4). The only direct writes of +0xf1 in GoldTL are 2 at 0x0055ee68 and 1 at 0x0055ee7a, both in the transport handler he_RunTransport; no write clears it. Writes through a copied record are not ruled out, so whether a parked trade is ever carried out is open.
 
 ### [Upkeep pass of a service master (Wache, Diebe, Raeuber)](machines/ai/ai-meister-upkeep.md)
 
@@ -2948,7 +2948,7 @@ instruction, and edition differences.
 
 - The group check cm_ChkElectionOrTrade (cm_ChkElectionOrTrade:1) rejects 'cler' when years <= 1, rejects 'buy ' when no slot matches, and rejects every other code. It reads the year as ushort pointer + 0x14 (cm_ChkElectionOrTrade:11) and the handler as byte offset 0x28 (cm_ExElectionOrTrade:22); both are the same field.
 - The check queries prototype 300 and the handler 0x12c, the same number.
-- The names 'election' and 'trade' are inherited and do not fit. Object 0x12c is the evidence offer of a Dunkle Ecke: he_ClearDunkleEcke (GOLDTL 0x005475c0, RELOC) walks the buildings of type 0x16, finds object 0x120 and its child 0x12c and sends 'cler' (log text clear dunkle ecke); d2_ShowDunkleEcke (0x005a2970, RELOC, log text buy dunkle ecke) and aip_ExecDunkleEcke (0x004ab3e0, RELOC) send 'buy ' together with cm_RequestLinkEvidence and the payment to the owner.
+- The names 'election' and 'trade' are inherited and do not fit. Object 0x12c is the evidence offer of a Dunkle Ecke: he_SupervisorDunkleEcke (GOLDTL 0x005475c0, RELOC) walks the buildings of type 0x16, finds object 0x120 and its child 0x12c and sends 'cler' (log text clear dunkle ecke); d2_ShowDunkleEcke (0x005a2970, RELOC, log text buy dunkle ecke) and aip_ExecDunkleEcke (0x004ab3e0, RELOC) send 'buy ' together with cm_RequestLinkEvidence and the payment to the owner.
 - Client handler cm_ClientExElectionOrTrade (cm_ClientExElectionOrTrade:1, GOLDTL 0x004ccf10, RELOC) has the same tests and writes, with two differences: it measures the year with the first word of gm_GameTime instead of gm_CurrentYear, and after a 'buy ' on the machine of the dark corner's owner it posts message 0x20bc (buyer, building, price) through msg_DunkleEckeKauf.
 
 ### [Object sale and transfer (command 0x11)](machines/commands/cm-sell-objekt.md)
@@ -3524,8 +3524,8 @@ instruction, and edition differences.
 
 ### [Construction site stage meshes](machines/engine3d/d3-build-stage-meshes.md)
 
-- Name rule (d3_UpdateBuildStageMeshes:83-114): up to two trailing _NN groups are parsed. With one number N the part is visible when stage >= N, with two when the last number >= stage >= the one before it.
-- The function switches to scene context 0 (town map) and finally restores the previous context (d3_UpdateBuildStageMeshes:17,131). The parts' pick masks are cleared so the site cannot be clicked part by part (d3_UpdateBuildStageMeshes:72).
+- Name rule (he_UpdateBuildingSide:83-114): up to two trailing _NN groups are parsed. With one number N the part is visible when stage >= N, with two when the last number >= stage >= the one before it.
+- The function switches to scene context 0 (town map) and finally restores the previous context (he_UpdateBuildingSide:17,131). The parts' pick masks are cleared so the site cannot be clicked part by part (he_UpdateBuildingSide:72).
 - GOLD 0x0056ba20 and GOLDDETL 0x00559d90 are RELOC twins; the flag byte and mask differ per edition (BUILD_MESH_FLAG_OFFSET).
 
 ### [Continuous spark particle respawn](machines/engine3d/d3-spark-particle-respawn.md)
@@ -4083,7 +4083,7 @@ instruction, and edition differences.
 
 - GOLD only. The comment in d3_ClassifyBuildingSceneObject says the GOLDTL twin (0x514e80) uses bits 0 and 1 of another layout; ecmd_SetBlocked and ecmd_SetTransient have only GOLD addresses.
 - Both script commands log a script error (string 0x5f2968 or 0x5f2988) and return 0 when the object handle is null.
-- Other C writers of the same byte: ch_AttachObject, he_CreateAnimatedEntityMarker, d3t_CreateSun and d3_UpdateCannonProjectiles set layer 3 (|= 0xc); cm_ExReplaceCharacterModel, d2_RunKanoneUI and d2_RunChooseCityDialog set layer 1. Their target editions were not checked here.
+- Other C writers of the same byte: ch_AttachObject, he_AddGfx, d3t_CreateSun and d3_UpdateCannonProjectiles set layer 3 (|= 0xc); cm_ExReplaceCharacterModel, d2_RunKanoneUI and d2_RunChooseCityDialog set layer 1. Their target editions were not checked here.
 - SuperMapFindExtentsHelper (GOLD.SuperMapFindExtentsHelper:8) grows the scene bounds only from objects with layer 0 or the blocked bit.
 - SuperMapDrawPolysHelper returns 1 at once for an object without a mesh (+0x1cc null, 0x0045e213), whatever its flags; SuperMapFindExtentsHelper skips it as well.
 
@@ -4388,7 +4388,7 @@ instruction, and edition differences.
 
 - The handler table (GOLDTL 0x00680798, 27 pointers) was read from the binary and matched to function names.
 - Names are compared by prefix in table order. VERMOEGEN_STEUER stands before VERMOEGEN, so it is found. GESETZ stands before GESETZ_REL, so the word GESETZ_REL-... matches GESETZ first, whose handler rejects it because the next character is not a dash. STRAFE_KERKER and AMTSTRAEGER_INVENTAR_PLUS are not affected.
-- The event kinds 0x7d, 0x7f, 0x80 and 0x81 have no entry in the 115 entry name table he_ActionNames. he_RegisterEventHandlers:256-280 (GOLDTL 0x0055b3e0, RELOC) registers them as kind 125 he_InitOfficeAudit/he_RunOfficeAudit (machine action-office-audit, the variant byte +0x36 is the audit kind), kind 127 he_AllocAction0x7f/he_RunAction0x7f (action-0x7f-offer), kind 128 he_StartCountdownAction/he_RunCountdownAction (action-countdown) and kind 129 he_StartSideChange/he_RunSideChange (he-run-side-change). cm_ExCreateEvent (0x004c9160) passes the request to he_CreateEventFromRequest (0x00545fe0), which indexes these tables with byte +4.
+- The event kinds 0x7d, 0x7f, 0x80 and 0x81 have no entry in the 115 entry name table he_ActionNames. he_RegisterEventHandlers:256-280 (GOLDTL 0x0055b3e0, RELOC) registers them as kind 125 he_InitOfficeAudit/he_RunOfficeAudit (machine action-office-audit, the variant byte +0x36 is the audit kind), kind 127 he_AllocAction0x7f/he_RunAction0x7f (action-0x7f-offer), kind 128 he_StartCountdownAction/he_RunCountdownAction (action-countdown) and kind 129 he_StartSideChange/he_RunSideChange (he-run-side-change). cm_ExCreateEvent (0x004c9160) passes the request to he_AllocHandlungsEinheit (0x00545fe0), which indexes these tables with byte +4.
 - hchk_Stadtkasse is not this command: it fills the STADTKASSE placeholder in texts (see history-context-dispatch).
 - This machine has 30 states because the table has 27 handlers.
 - A word without the _USE tag at characters 1 to 4 is compared from its third character on (start = buf + 2) and gets slot 8; a tagged word is compared from its ninth character (hst_ParseCommandline_1st_Pass:132).
@@ -5304,7 +5304,7 @@ instruction, and edition differences.
 
 ### [Client network sync flags (nt_NetSyncFlags)](machines/loadsave/ls-net-sync-flags.md)
 
-- Bit 8 marks the client that runs the shared world simulation for the whole session; a single player game (nt_ClientSocket == -1) takes the same paths. A scan of every GOLDTL reference to nt_NetSyncFlags (0x77494c) finds these duties: the round end world update in gm_RunRoundUpdate (0x543313; crime pruning, owner buildings, taxes, offices, daily actions, titles, economy, disasters, immigrants; other clients only call gm_AdvanceRoundCounters(2), gm_RunRoundUpdate:103-159), office elections and the office session cutscene in main_RunGameLoop (0x005445b9), the day start actions he_PostSimPersonal, he_RestartMarktSupervisor and he_RestartAction0xa6 (0x00544200), taking over cutscenes that have no host yet (cut_UpdateCutscenes 0x004e66b6) and sending system message 5 with its tick count before a history scroll (hst_ShowDueHistoryScroll 0x004b3aa0). The bit is set and cleared by cm_OrCommandFlags and by the round end system message (cm_ExSysMessage 0x004c95dc to 0x004c95ff).
+- Bit 8 marks the client that runs the shared world simulation for the whole session; a single player game (nt_ClientSocket == -1) takes the same paths. A scan of every GOLDTL reference to nt_NetSyncFlags (0x77494c) finds these duties: the round end world update in gm_RunRoundUpdate (0x543313; crime pruning, owner buildings, taxes, offices, daily actions, titles, economy, disasters, immigrants; other clients only call gm_AdvanceRoundCounters(2), gm_RunRoundUpdate:103-159), office elections and the office session cutscene in main_RunGameLoop (0x005445b9), the day start actions he_PersonalSupervisor, he_MarktSupervisor and he_RestartAction0xa6 (0x00544200), taking over cutscenes that have no host yet (cut_UpdateCutscenes 0x004e66b6) and sending system message 5 with its tick count before a history scroll (hst_ShowDueHistoryScroll 0x004b3aa0). The bit is set and cleared by cm_OrCommandFlags and by the round end system message (cm_ExSysMessage 0x004c95dc to 0x004c95ff).
 - The server's type 4 command reaches cm_OrCommandFlags: cm_ExecCommand dispatches through the table at GOLDTL 0x68a9e0 indexed by the command type byte (0x004c4d01 to 0x004c4d04), and entry 4 (0x68a9f0) holds 0x004c7600, cm_OrCommandFlags.
 - The round end message is sent by the server at hour 23 (ServerMainThread:478). See server-game-loop-tick.
 
@@ -6727,7 +6727,7 @@ instruction, and edition differences.
 
 - RELOC in GOLD (0x005b9f00), GOLDDETL (0x005a7c10) and GOLDTL (382 bytes).
 - The handler keeps no variable of its own. The states name what the player sees after each call.
-- Plant byte +0xd is the growth stage: plt_UpdatePlantStages (RELOC) raises it by one per call up to the plant prototype's byte +0x44, and he_RegisterActionHandlers:84 registers action 0x28 as he_StartErnten / he_RunErnten, the harvest. The tooltip format for a grown plant is txt_TextEntries[0x8f] (pointer 0x14a555c) with the plant's object name, the one for an unready plant txt_TextEntries[0x8e] (0x14a5558). In the game's text data 0x8f is '%s were fell' (key _BAUM_FAELLEN, tree felling) and 0x8e 'It still has a bit to grow...' (key _BAUM_ZU_JUNG).
+- Plant byte +0xd is the growth stage: plt_UpdatePlantStages (RELOC) raises it by one per call up to the plant prototype's byte +0x44, and he_Open2:84 registers action 0x28 as he_StartErnten / he_RunErnten, the harvest. The tooltip format for a grown plant is txt_TextEntries[0x8f] (pointer 0x14a555c) with the plant's object name, the one for an unready plant txt_TextEntries[0x8e] (0x14a5558). In the game's text data 0x8f is '%s were fell' (key _BAUM_FAELLEN, tree felling) and 0x8e 'It still has a bit to grow...' (key _BAUM_ZU_JUNG).
 
 ### [Erpressung (blackmail) confirmation dialog](machines/ui/ui-d2-erpressung-victim-dialog.md)
 
@@ -7087,7 +7087,7 @@ instruction, and edition differences.
 ### [HUD visibility switch](machines/ui/ui-d2-hud-visible-flag.md)
 
 - The buttons are family tree, ranking, city statistics, inventory, player statistics, message filter, one unused button, city map, compass and player title.
-- GOLD has the same logic in d2_UpdateHudVisibility (GOLD 0x00522140, RELOC, d2_UpdateHudVisibility:1): it stores show in d2_HudVisibleFlag, calls d2_SetEventLeisteVisibility, and uses d2_SetSlotVisibility for the buttons, label, top bar and floor plan elements; the event bar toggle is again touched only on hide.
+- GOLD has the same logic in d2_UpdateHudVisibility (GOLD 0x00522140, RELOC, d2_UpdateHudVisibility:1): it stores show in d2_HudVisibleFlag, calls he_EventBarSetVisible, and uses d2_SetSlotVisibility for the buttons, label, top bar and floor plan elements; the event bar toggle is again touched only on hide.
 
 ### [Image cross fade element (GOLD)](machines/ui/ui-d2-image-crossfade-gold.md)
 
@@ -8245,7 +8245,7 @@ instruction, and edition differences.
 
 - RELOC in GOLD (0x0054da20), GOLDDETL (0x0053be30) and GOLDTL.
 - Text ids: 0x16c8 headline, 0x16c9 + base + kind * 6 talent name, 0x16e6 + level for levels below 6, 0x16ec + kind at the top level, 0x16f1 button line.
-- State -2 is a cancel marker: he_CancelInvalidBuildingAction (0x00546be0, RELOC, called from he_RunQueuedActions and he_DispatchFlaggedEvents) writes -2 and stamps +0x52 with the game time when the action's entity (+8) no longer has the owner id (+0xc), has entity type 0xf, or, for kind 0x6a among others, has health 0 or less. The generic -1 writers read here do not cover kind 0x6a (he_AssignActionSlot only kinds 21 and 140, gm_ResetDynastySlot only its own kind lists); other -1 writers were not searched by kind. The handler frees the action on either value.
+- State -2 is a cancel marker: he_CancelInvalidBuildingAction (0x00546be0, RELOC, called from he_UpdateRealTime and he_UpdateAtRoundsEnd) writes -2 and stamps +0x52 with the game time when the action's entity (+8) no longer has the owner id (+0xc), has entity type 0xf, or, for kind 0x6a among others, has health 0 or less. The generic -1 writers read here do not cover kind 0x6a (he_AssignActionSlot only kinds 21 and 140, gm_ResetDynastySlot only its own kind lists); other -1 writers were not searched by kind. The handler frees the action on either value.
 
 ### [Talente (talent training) dialog](machines/ui/ui-d2-talente-dialog.md)
 

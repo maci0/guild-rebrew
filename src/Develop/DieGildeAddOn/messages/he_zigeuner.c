@@ -140,7 +140,7 @@ int he_Register(int, void*, void*);
 void he_UpdateEvent09e(Node* o);
 void he_UpdateEvent0a3(char* a);
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
-void he_FreeAction(char*);
+void he_FreeHandlungsEinheit(char*);
 void gm_AddTime(pos14_7f4c00*, int, int, int);
 unsigned short gm_RandomMod(int);
 int gm_ApplyRandomDisease(char* entity, unsigned int* selectionOut, float* valueOut);
@@ -271,7 +271,7 @@ void he_RunAction0x9d(char* u)
 		}
 	}
 	else {
-		he_FreeAction(u);
+		he_FreeHandlungsEinheit(u);
 	}
 }
 
@@ -609,7 +609,7 @@ void he_UpdateEvent09e(Node_he_UpdateEvent09e* o)
 		return;
 	}
 cleanup:
-	he_FreeAction(o);
+	he_FreeHandlungsEinheit(o);
 }
 
 /* ADDRESS: GOLD 0x00574320 */
@@ -632,7 +632,7 @@ int he_RunAction0x9f(int* event)
 
 	state = ((HE_ACTION_RECORD*) event)->action_state;
 	if (state == -1 || state == -2) {
-		return ((int (*)(int*)) he_FreeAction)(event);
+		return ((int (*)(int*)) he_FreeHandlungsEinheit)(event);
 	}
 	return state;
 }
@@ -771,7 +771,7 @@ void he_UpdateEvent0a0(char* p)
 		return;
 	}
 	if (((HE_ACTION_RECORD*) p)->action_state == -1 || ((HE_ACTION_RECORD*) p)->action_state == -2) {
-		he_FreeAction(p);
+		he_FreeHandlungsEinheit(p);
 		return;
 	}
 	if (((HE_ACTION_RECORD*) p)->action_state == 0) {
@@ -853,7 +853,7 @@ void he_InitEvent0a1(char* u)
 			return;
 		}
 	}
-	he_FreeAction(u);
+	he_FreeHandlungsEinheit(u);
 }
 
 /* ADDRESS: GOLDTL 0x0057ceb0 */
@@ -988,7 +988,7 @@ void he_UpdateEvent0a1(char* entity)
 			for (i = 0; i < n; i++) {
 				he_AssignActionSlot(0, 0, *(unsigned short*) objs[i], 0);
 			}
-			he_FreeAction(entity);
+			he_FreeHandlungsEinheit(entity);
 			return;
 		}
 		if (v == 0) {
@@ -1176,7 +1176,7 @@ void he_UpdateEvent0a3(char* a)
 	e = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) a)->owner);
 	if (((HE_ACTION_RECORD*) a)->action_state == -1 || ((HE_ACTION_RECORD*) a)->action_state == -2 ||
 		((HE_ACTION_RECORD*) a)->action_state > 3 || e == 0) {
-		he_FreeAction(a);
+		he_FreeHandlungsEinheit(a);
 		return;
 	}
 	((HE_ACTION_RECORD*) a)->action_state = ((HE_ACTION_RECORD*) a)->action_state + 1;
@@ -1224,7 +1224,7 @@ void he_UpdateEvent0a4(char* o)
 			he_GrantScaledGold0a4(x);
 		}
 	}
-	he_FreeAction(o);
+	he_FreeHandlungsEinheit(o);
 }
 
 /* ADDRESS: GOLDDETL 0x00563a60 */

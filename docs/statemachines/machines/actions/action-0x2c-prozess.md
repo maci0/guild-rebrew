@@ -49,7 +49,7 @@ stateDiagram-v2
 | 1 Trial announced | `1` | normal | The parties know the date and the lawsuit waits for that day. due_time = trial date. |  |
 | -1 Finished or cancelled | `-1` | normal | The lawsuit has been handed to the court session, or it was turned down. Set through cm_SendSetHE(-1). The next dispatch frees the record. |  |
 | -2 Owner invalid | `-2` | normal | The character who brought the lawsuit no longer exists, so it is void. Set by he_CancelInvalidBuildingAction. |  |
-| Freed |  | final | The filing is closed. A trial that was announced goes on in the court session action. he_FreeAction cleared this record. |  |
+| Freed |  | final | The filing is closed. A trial that was announced goes on in the court session action. he_FreeHandlungsEinheit cleared this record. |  |
 
 ## Transitions
 
@@ -64,15 +64,15 @@ stateDiagram-v2
 | 6 | 1 Trial announced | tick | `replica \|\| !cmd_done` | 1 Trial announced | The trial date has not come yet, or this peer is not in charge. |  |  | `he_RunProzess:19` |
 | 7 | 1 Trial announced | tick |  | -1 Finished or cancelled | The trial day has come. The lawsuit books the court trial cutscene (type 2, flags 0xa2) with the parties, due in 45 minutes, and schedules its own removal 2 minutes later. cm_EnqueueStagedPacket sends the 0x114 byte entry as command 0x27 (cmdt_ALLOC_CUTSCENE) and cut_AllocCutscene copies it into the cutscene table. | `session_requested = 1` | `cm_EnqueueStagedPacket` `gm_AddTime` `cm_SendSetHE` | `he_RunProzess:131` |
 | 8 | any state | cancel |  | -2 Owner invalid | The owner of this action no longer exists or its entity slot was reused. The framework marks the action as cancelled so the handler can clean up. Kind 0x2c is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction:41` |
-| 9 | -1 Finished or cancelled | tick |  | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_FreeAction` | `he_RunProzess:16` |
-| 10 | -2 Owner invalid | tick |  | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_FreeAction` | `he_RunProzess:16` |
+| 9 | -1 Finished or cancelled | tick |  | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_FreeHandlungsEinheit` | `he_RunProzess:16` |
+| 10 | -2 Owner invalid | tick |  | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_FreeHandlungsEinheit` | `he_RunProzess:16` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `create` | he_StartCourtTrial | Create handler, run once by he_CreateEventFromRequest. |
-| `tick` | he_RunDueActions dispatch | One call of the dispatch handler, made when gm_GameTime has passed due_time (+0x52). |
+| `create` | he_StartCourtTrial | Create handler, run once by he_AllocHandlungsEinheit. |
+| `tick` | he_Update dispatch | One call of the dispatch handler, made when gm_GameTime has passed due_time (+0x52). |
 | `cancel` | he_CancelInvalidBuildingAction | The owner entity slot no longer matches the record or is empty: the framework writes action_state = -2 and due_time = now before the next dispatch. |
 
 ## Variables

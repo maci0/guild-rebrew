@@ -99,7 +99,7 @@
       "to": "freed",
       "event": "step",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunPersonalStehlen:17",
       "doc": "A cancelled action is dropped without doing anything more."
@@ -123,7 +123,7 @@
         "cm_SendSellObjekt",
         "io_sprintf",
         "he_MessageBoxQuickjump",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The employee steals one random item from the storage and the employer is told. Random item: cm_SendSellObjekt(-1, storage id, item, 1, active town, 0), then text 0x1bb9 with the item and its season price (code 0x5f2, _NACHRICHTEN_HS_09).",
       "src": "he_RunPersonalStehlen:42"
@@ -138,7 +138,7 @@
         "gm_ff_Objekt",
         "gm_FindBuildingPrimarySlot",
         "gm_fn_Objekt",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunPersonalStehlen:71",
       "doc": "No theft: the employee is gone or content enough, or the storage is missing or empty."

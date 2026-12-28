@@ -3174,10 +3174,10 @@ void gm_InitStartingEntitiesAndRelations(void)
 			msg[0x36] = 1;
 			cm_SendCopyEntityData((int) msg);
 		}
-		he_EnsureAction0x6d();
-		he_EnsureAction0x6b();
-		he_EnsureAction0x7a();
-		he_EnsureCityBuilding0x2bActions();
+		he_SupervisorEinwanderung();
+		he_SupervisorBarde();
+		he_SupervisorRunPoliticians();
+		he_SupervisorKirche();
 		for (i = 0; i < 0x2ff; i++) {
 			entity_zeiger = ((char*) spiel_ActorSlots.gm_EntitySlotTable) + i * sizeof(ENTITY_RECORD) + 2;
 			if (*entity_zeiger == 6 || *entity_zeiger == 7 || *entity_zeiger == 5 || *entity_zeiger == 3 ||

@@ -48,7 +48,7 @@ stateDiagram-v2
 | 1 Wait for arrival | `1` | normal | Polls every 5 minutes. |  |
 | 2 Observe and report | `2` | normal | Entered with +0x52 set to the end of the observation time. |  |
 | -1 / -2 Cancelled | `-1` | normal | Next call: cancels the spies' actions, walks them to their own building when it exists (tag "GebSpionage"), clears their action slots with he_AssignActionSlot(0, 0, index, 0) and frees the record. |  |
-| Freed |  | final | The spies are done, with or without a report. he_FreeAction released the record. |  |
+| Freed |  | final | The spies are done, with or without a report. he_FreeHandlungsEinheit released the record. |  |
 
 ## Transitions
 
@@ -58,20 +58,20 @@ stateDiagram-v2
 | 1 | 0 Send spies | tick | `target_found` | 1 Wait for arrival | Each resolved spy: cancel actions, ch_StartMovement(spy, target id, -1, 0, 1, "GebSpionage"), he_AssignActionSlot(target, 0, index, action). +0x52 = now + 10 minutes. |  | `gm_LookupEntityRecordById` `cm_SendCancelCharacterActions` `ch_StartMovement` `he_AssignActionSlot` `gm_AddTime` | `0x0056afe8` |
 | 2 | 1 Wait for arrival | tick | `!target_found` | -1 / -2 Cancelled | Also reached at 0x56b12b when the second lookup of the target fails. |  | `gm_StartFilteredEntitySearch` | `0x0056b01d` |
 | 3 | 1 Wait for arrival | tick | `target_found && !all_arrived` | 1 Wait for arrival | At least one spy is still walking to the target building. The action looks again in 5 minutes (+0x52 = now + 5 minutes). |  | `gm_IsEntityAtBuilding` `gm_AddTime` | `0x0056b1ff` |
-| 4 | 1 Wait for arrival | tick | `target_found && all_arrived && spy_count == 0` | Freed | No spy left: he_FreeAction (0x56b653). |  | `he_FreeAction` | `0x0056b0d8` |
+| 4 | 1 Wait for arrival | tick | `target_found && all_arrived && spy_count == 0` | Freed | No spy left: he_FreeHandlungsEinheit (0x56b653). |  | `he_FreeHandlungsEinheit` | `0x0056b0d8` |
 | 5 | 1 Wait for arrival | tick | `target_found && all_arrived && spy_count > 0` | 2 Observe and report | Duration = min(2880, protection level * 120 * (252 / max(1, average skill 2)) / spy count). Copies gm_GameTime to +0x44 and +0x52 and adds the duration in minutes to +0x52. |  | `gm_GetScaledEntitySkill` `gm_GetBuildingProtLevel` `gm_AddTime` | `0x0056b1ed` |
 | 6 | 2 Observe and report | tick | `!home_found` | -1 / -2 Cancelled | The spies' own building no longer exists, so the mission is aborted without a report. |  | `gm_StartFilteredEntitySearch` | `0x0056b25a` |
-| 7 | 2 Observe and report | tick | `home_found && spy_count == 0` | Freed | No spy is left when the observation ends, so the record is released without a report. |  | `he_FreeAction` | `0x0056b323` |
+| 7 | 2 Observe and report | tick | `home_found && spy_count == 0` | Freed | No spy is left when the observation ends, so the record is released without a report. |  | `he_FreeHandlungsEinheit` | `0x0056b323` |
 | 8 | 2 Observe and report | tick | `home_found && spy_count > 0 && !target_found` | -1 / -2 Cancelled | The spies were already sent home and their slots released before this lookup. |  | `cm_SendCancelCharacterActions` `ch_StartMovement` `he_AssignActionSlot` `gm_StartFilteredEntitySearch` | `0x0056b391` |
-| 9 | 2 Observe and report | tick | `home_found && spy_count > 0 && target_found` | Freed | Sends the spies home, builds the report (target id, 10 percent of the target owner's wealth, the wealth first capped at 1600000 so the figure is at most 160000, stock value of storage object 0x2a at season prices, tech effect 7, a percentage clamped to 2..100 from spy count * max(42, average skill) * 0.25 / protection level + gm_RandomMod(4) - 2) and sends cm_RequestAllocWarEvent(home building, report). If the spying dynasty is a player (state 6 or 7) and the home building owner does not have bit 0 at +0x1b4, shows text 0x19f8 with kind 0x5f0 and tag "_NACHRICHTEN_HS_78". Then he_FreeAction (0x56b5a9). | `reported = 1` | `gm_SetupEntityQuery` `gm_GetScaledEntitySkill` `cm_SendCancelCharacterActions` `ch_StartMovement` `he_AssignActionSlot` `gm_ff_Objekt` `gm_CalcPersonWealth` `gm_GetMsgField` `gm_GetSeasonPrice` `gm_GetBuildingProtLevel` `gm_RandomMod` `gm_GetBuildingTechEffect` `cm_RequestAllocWarEvent` `gm_FindBuildingOwner` `io_sprintf` `gm_FindBuildingPrimarySlot` `he_MessageBoxQuickjump` `he_FreeAction` | `0x0056b516` |
-| 10 | -1 / -2 Cancelled | tick |  | Freed | Abort cleanup: the spies drop what they do, walk back to their own building when it still exists, lose their link to this action, and the record is released. |  | `gm_StartFilteredEntitySearch` `gm_SetupEntityQuery` `cm_SendCancelCharacterActions` `ch_StartMovement` `he_AssignActionSlot` `he_FreeAction` | `0x0056b5bc` |
+| 9 | 2 Observe and report | tick | `home_found && spy_count > 0 && target_found` | Freed | Sends the spies home, builds the report (target id, 10 percent of the target owner's wealth, the wealth first capped at 1600000 so the figure is at most 160000, stock value of storage object 0x2a at season prices, tech effect 7, a percentage clamped to 2..100 from spy count * max(42, average skill) * 0.25 / protection level + gm_RandomMod(4) - 2) and sends cm_RequestAllocWarEvent(home building, report). If the spying dynasty is a player (state 6 or 7) and the home building owner does not have bit 0 at +0x1b4, shows text 0x19f8 with kind 0x5f0 and tag "_NACHRICHTEN_HS_78". Then he_FreeHandlungsEinheit (0x56b5a9). | `reported = 1` | `gm_SetupEntityQuery` `gm_GetScaledEntitySkill` `cm_SendCancelCharacterActions` `ch_StartMovement` `he_AssignActionSlot` `gm_ff_Objekt` `gm_CalcPersonWealth` `gm_GetMsgField` `gm_GetSeasonPrice` `gm_GetBuildingProtLevel` `gm_RandomMod` `gm_GetBuildingTechEffect` `cm_RequestAllocWarEvent` `gm_FindBuildingOwner` `io_sprintf` `gm_FindBuildingPrimarySlot` `he_MessageBoxQuickjump` `he_FreeHandlungsEinheit` | `0x0056b516` |
+| 10 | -1 / -2 Cancelled | tick |  | Freed | Abort cleanup: the spies drop what they do, walk back to their own building when it still exists, lose their link to this action, and the record is released. |  | `gm_StartFilteredEntitySearch` `gm_SetupEntityQuery` `cm_SendCancelCharacterActions` `ch_StartMovement` `he_AssignActionSlot` `he_FreeHandlungsEinheit` | `0x0056b5bc` |
 | 11 | any state | cancel |  | -1 / -2 Cancelled | Jump table entries for -2 and -1 both point to 0x56b5bc. |  |  | `0x0056b668` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `tick` | he_RunGebSpionage(action) | One call from he_RunQueuedActions through the handler table. |
+| `tick` | he_RunGebSpionage(action) | One call from he_UpdateRealTime through the handler table. |
 | `cancel` | action_state = -1 / -2 | Code outside this function marks the action as cancelled. |
 
 ## Variables

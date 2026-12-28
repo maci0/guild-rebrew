@@ -102,7 +102,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The action is over: he_FreeAction released the record and its slot can be reused.",
+      "doc": "The action is over: he_FreeHandlungsEinheit released the record and its slot can be reused.",
       "kind": "final"
     }
   ],
@@ -119,7 +119,7 @@
       "to": "freed",
       "event": "step",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunSpielerTrainieren:95",
       "doc": "Training cancelled: the record is released without a message."
@@ -138,7 +138,7 @@
       "event": "step",
       "guard": "!building_ok",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunSpielerTrainieren:21",
       "doc": "The training building no longer exists: the job ends silently."
@@ -186,7 +186,7 @@
       "event": "step",
       "guard": "!building_ok || !trainee_ok",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunSpielerTrainieren:54",
       "doc": "Building or trainee is gone at the finish step: the job ends without a message."
@@ -199,7 +199,7 @@
       "calls": [
         "gm_FindBuildingOwner",
         "he_AssignActionSlot",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunSpielerTrainieren:87",
       "doc": "A manager runs the building (owner bit 0x01 at +0x1b4), so no message is shown; the trainee is released."
@@ -217,7 +217,7 @@
         "io_sprintf",
         "he_MessageBoxQuickjump",
         "he_AssignActionSlot",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "Message 0x1bc8 with icon 0x5f2 and sound _NACHRICHTEN_HS_81 to the house. The quick jump target is object 0x60 in a category 4 building, 0x145 in category 0x13, otherwise the result of gm_SetupEntityQuery. Without a target no message is sent.",
       "src": "he_RunSpielerTrainieren:87"

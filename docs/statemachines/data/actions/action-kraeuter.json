@@ -146,7 +146,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The gathering trip is over, with or without herbs. he_FreeAction released the record.",
+      "doc": "The gathering trip is over, with or without herbs. he_FreeHandlungsEinheit released the record.",
       "kind": "final"
     }
   ],
@@ -202,7 +202,7 @@
       "event": "tick",
       "guard": "!valid",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The record has no house or no owner, so it is freed at once.",
       "src": "0x005602e8"
@@ -213,7 +213,7 @@
       "event": "tick",
       "guard": "!valid",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The record has no house or no owner, so it is freed at once.",
       "src": "0x005602e8"
@@ -224,7 +224,7 @@
       "event": "tick",
       "guard": "!valid",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The record has no house or no owner, so it is freed at once.",
       "src": "0x005602e8"
@@ -235,7 +235,7 @@
       "event": "tick",
       "guard": "!valid",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The record has no house or no owner, so it is freed at once.",
       "src": "0x005602e8"
@@ -248,7 +248,7 @@
         "gm_StartFilteredEntitySearch",
         "cm_SendCancelCharacterActions",
         "ch_StartMovement",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The opening hours test is skipped. If the house is valid and the building exists every remaining worker is sent back to it (target object +0xb0, tag str_Kraeuter). Free.",
       "src": "0x00560904"
@@ -324,7 +324,7 @@
       "event": "tick",
       "guard": "building_found && !any_worker",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "None of the workers exists any more, so nobody can bring herbs home and the record is freed.",
       "src": "0x00560588"
@@ -348,7 +348,7 @@
       "event": "tick",
       "guard": "!building_found",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The home building is gone, so the herbs are lost and the record is freed.",
       "src": "0x005605ae"
@@ -373,7 +373,7 @@
       "calls": [
         "he_AssignActionSlot",
         "gm_ff_Objekt",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "Workers are released from the action; no storage object, so nothing is stored.",
       "src": "0x00560650"
@@ -397,7 +397,7 @@
         "cm_SendSellObjekt",
         "io_sprintf",
         "he_MessageBoxQuickjump",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "Release the workers, compute the amount, cm_SendSellObjekt when something fits, and show message 0x5ec to a player house whose building owner is absent or has bit 0 of +0x1b4 clear (see character-script-flag). Free.",
       "src": "0x00560882"

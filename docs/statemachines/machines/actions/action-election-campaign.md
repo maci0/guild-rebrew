@@ -47,7 +47,7 @@ stateDiagram-v2
 | +0xc0 = 1 Open pending | `1` | initial | A new session must be opened. Set by he_StartElectionCampaign and after a clear. |  |
 | +0xc0 = 0 Session running | `0` | normal | A session was opened with the 'new ' command. |  |
 | -1 / -2 Cancelled | `-1` | normal | The campaign at the Stammtisch (regulars' table) was called off. action_state is -1 or -2. The next call frees the record. |  |
-| Freed |  | final | No more campaign sessions are held through this action. he_FreeAction released the record. |  |
+| Freed |  | final | No more campaign sessions are held through this action. he_FreeHandlungsEinheit released the record. |  |
 
 ## Transitions
 
@@ -64,7 +64,7 @@ stateDiagram-v2
 | 8 | +0xc0 = 0 Session running | tick | `owner_valid && !deadline_open` | +0xc0 = 0 Session running | Sends gm_HandleAllianceCommand('exec', building, room, -1) and rearms +0x52 (now + 1 hour), +0xb0 (now + 24 hours), +0xb6 and +0xb4 as on open. | `command = 2` | `gm_HandleAllianceCommand` `gm_AddTime` `gm_RandomMod` `cm_SendSetHE` | `0x0054a3f4` |
 | 9 | +0xc0 = 0 Session running | tick | `!owner_valid` | +0xc0 = 1 Open pending | No valid owner: logs "stammtisch clear HE", sends cm_RequestRegularsTableAction({'cler', -1, building id}), increments +0xc0 and rearms the timers. | `command = 3` | `cm_SendLogAction` `cm_RequestRegularsTableAction` `cm_SendTraceEnd` `gm_AddTime` `gm_RandomMod` `cm_SendSetHE` | `0x0054a4a4` |
 | 10 | +0xc0 = 1 Open pending | tick | `!owner_valid` | +0xc0 = 1 Open pending | No valid owner and nothing to clear: only rearms the timers and calls cm_SendSetHE(0, action). |  | `gm_AddTime` `gm_RandomMod` `cm_SendSetHE` | `0x0054a4e5` |
-| 11 | -1 / -2 Cancelled | tick |  | Freed | The cancelled campaign record is released on its next call. No leave request is sent on this path. |  | `he_FreeAction` | `0x0054a581` |
+| 11 | -1 / -2 Cancelled | tick |  | Freed | The cancelled campaign record is released on its next call. No leave request is sent on this path. |  | `he_FreeHandlungsEinheit` | `0x0054a581` |
 | 12 | +0xc0 = 1 Open pending | cancel |  | -1 / -2 Cancelled | External write of -1 or -2 to action_state. |  |  | `0x0054a220` |
 | 13 | +0xc0 = 0 Session running | cancel |  | -1 / -2 Cancelled | External write of -1 or -2 to action_state. |  |  | `0x0054a220` |
 
@@ -72,7 +72,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `tick` | he_RunStammtisch(action) | One call from he_RunQueuedActions through the handler table. |
+| `tick` | he_RunStammtisch(action) | One call from he_UpdateRealTime through the handler table. |
 | `cancel` | action_state = -1 / -2 | Code outside this function marks the action as cancelled. |
 
 ## Variables

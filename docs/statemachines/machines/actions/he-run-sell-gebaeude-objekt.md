@@ -45,21 +45,21 @@ stateDiagram-v2
 | 0 Upgrade pending | `0` | normal | The building is marked busy and waits for its new object. Due 5 hours after creation, or 1 second when gm_AllEntitiesControllable is set. |  |
 | 1 Report | `1` | normal | The new object was sent to the building. The next call tells the owner and ends the action. |  |
 | -1/-2 Cancel requested | `-1, -2` | normal | A cancel or abort request is stored in action_state and is handled on the next call. Clears the busy bit and frees. |  |
-| Freed |  | final | The action is over: he_FreeAction released the record and its slot can be reused. |  |
+| Freed |  | final | The action is over: he_FreeHandlungsEinheit released the record and its slot can be reused. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Record allocated | create | `!building_ok` | Freed | The building to upgrade no longer exists, so the order is dropped right away. |  | `he_FreeAction` | `he_StartSellGebaeudeObjekt:14` |
+| 0 | Record allocated | create | `!building_ok` | Freed | The building to upgrade no longer exists, so the order is dropped right away. |  | `he_FreeHandlungsEinheit` | `he_StartSellGebaeudeObjekt:14` |
 | 1 | Record allocated | create |  | 0 Upgrade pending | The building is marked as busy with a room upgrade. The building id is stored in f_10 and bit 0x80 set unless it is already set. | `busy_bit = 1` | `gm_AddTime` `cm_RequestChangeBits` | `he_StartSellGebaeudeObjekt:22` |
 | 2 | any state | cancel |  | -1/-2 Cancel requested | Code outside the handler requests a stop: the game cancels it (-1) or the entity's actions are cleared (-2). |  |  | `he_RunSellGebaeudeObjekt:58` |
-| 3 | -1/-2 Cancel requested | step |  | Freed | Upgrade cancelled: the building's busy mark is removed so it can be used again. No object is added. | `busy_bit = 0` | `cm_RequestChangeBits` `he_FreeAction` | `he_RunSellGebaeudeObjekt:60` |
+| 3 | -1/-2 Cancel requested | step |  | Freed | Upgrade cancelled: the building's busy mark is removed so it can be used again. No object is added. | `busy_bit = 0` | `cm_RequestChangeBits` `he_FreeHandlungsEinheit` | `he_RunSellGebaeudeObjekt:60` |
 | 4 | 0 Upgrade pending | step | `building_ok` | 1 Report | The building receives one object of type +0xb0. cm_SendSellObjekt runs with destination = building, source = -1 (nobody), count 1, the active town and price 0. Bit 0x80 is cleared. | `delivery_sent = 1`<br>`busy_bit = 0` | `cm_SendSellObjekt` `cm_RequestChangeBits` | `he_RunSellGebaeudeObjekt:18` |
 | 5 | 0 Upgrade pending | step |  | 1 Report | Building gone: only the state advances. |  |  | `he_RunSellGebaeudeObjekt:18` |
-| 6 | 1 Report | step | `building_ok && object_present` | Freed | The owner learns that the new object is in place. Message 0x1c2b with the object name goes to the acting house, icon 0x606, or 0x60b when the building is not category 6 and its owner record has type 1 with bit 0x01 at +0x1b4. For a building that passes gm_CheckEntityType a system message 4 is also requested, due 1 second later. |  | `gm_ff_Objekt` `io_sprintf` `gm_FindBuildingOwner` `he_MessageBoxQuickjump` `gm_CheckEntityType` `gm_AddTime` `cm_RequestSysMessage` `he_FreeAction` | `he_RunSellGebaeudeObjekt:56` |
-| 7 | 1 Report | step | `building_ok` | Freed | The new object is not in the building: the owner gets no message, but a building that passes gm_CheckEntityType still requests system message 4, due 1 second later. |  | `gm_ff_Objekt` `gm_CheckEntityType` `gm_AddTime` `cm_RequestSysMessage` `he_FreeAction` | `he_RunSellGebaeudeObjekt:45` |
-| 8 | 1 Report | step |  | Freed | The building cannot be found: the action ends without a message to the owner. |  | `he_FreeAction` | `he_RunSellGebaeudeObjekt:56` |
+| 6 | 1 Report | step | `building_ok && object_present` | Freed | The owner learns that the new object is in place. Message 0x1c2b with the object name goes to the acting house, icon 0x606, or 0x60b when the building is not category 6 and its owner record has type 1 with bit 0x01 at +0x1b4. For a building that passes gm_CheckEntityType a system message 4 is also requested, due 1 second later. |  | `gm_ff_Objekt` `io_sprintf` `gm_FindBuildingOwner` `he_MessageBoxQuickjump` `gm_CheckEntityType` `gm_AddTime` `cm_RequestSysMessage` `he_FreeHandlungsEinheit` | `he_RunSellGebaeudeObjekt:56` |
+| 7 | 1 Report | step | `building_ok` | Freed | The new object is not in the building: the owner gets no message, but a building that passes gm_CheckEntityType still requests system message 4, due 1 second later. |  | `gm_ff_Objekt` `gm_CheckEntityType` `gm_AddTime` `cm_RequestSysMessage` `he_FreeHandlungsEinheit` | `he_RunSellGebaeudeObjekt:45` |
+| 8 | 1 Report | step |  | Freed | The building cannot be found: the action ends without a message to the owner. |  | `he_FreeHandlungsEinheit` | `he_RunSellGebaeudeObjekt:56` |
 
 ## Events
 

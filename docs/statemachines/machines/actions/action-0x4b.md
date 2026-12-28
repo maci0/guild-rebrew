@@ -63,16 +63,16 @@ stateDiagram-v2
 | 6 | 0 Waiting | tick | `flag2` | -1 Cancelled | The 24 hours are over. The action ends and is removed 2 minutes later (cm_SendSetHE(-1)). What else happens at that time is not in this handler. |  | `gm_AddTime` `cm_SendSetHE` | `he_HandleAction0x4b:10` |
 | 7 | 0 Waiting | tick |  | 0 Waiting | Without flags & 2 the handler does nothing and the record stays due. |  |  | `he_HandleAction0x4b:10` |
 | 8 | -1 Cancelled | tick | `!cmd_done` | -1 Cancelled | The command gate is checked before the state switch. |  |  | `he_HandleAction0x4b:3` |
-| 9 | -1 Cancelled | tick |  | Freed | The ended action is removed: its data is released and the slot is cleared. |  | `he_FreeAction` | `he_HandleAction0x4b:18` |
+| 9 | -1 Cancelled | tick |  | Freed | The ended action is removed: its data is released and the slot is cleared. |  | `he_FreeHandlungsEinheit` | `he_HandleAction0x4b:18` |
 | 10 | -2 Owner invalid | tick | `!cmd_done` | -2 Owner invalid | A command sent earlier has not been confirmed yet, so the handler waits and changes nothing. |  |  | `he_HandleAction0x4b:3` |
-| 11 | -2 Owner invalid | tick |  | Freed | The ended action is removed: its data is released and the slot is cleared. |  | `he_FreeAction` | `he_HandleAction0x4b:18` |
+| 11 | -2 Owner invalid | tick |  | Freed | The ended action is removed: its data is released and the slot is cleared. |  | `he_FreeHandlungsEinheit` | `he_HandleAction0x4b:18` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `create` | he_CreateEventFromRequest() | The create handler runs once with action_state = 0. |
-| `tick` | dispatch from he_RunDueActions() | One call of the dispatch handler after due_time (+0x52) has passed. |
+| `create` | he_AllocHandlungsEinheit() | The create handler runs once with action_state = 0. |
+| `tick` | dispatch from he_Update() | One call of the dispatch handler after due_time (+0x52) has passed. |
 | `cancel` | he_CancelInvalidBuildingAction() | The framework finds the owner entity gone or dead and writes action_state = -2 with due_time = now. |
 
 ## Variables

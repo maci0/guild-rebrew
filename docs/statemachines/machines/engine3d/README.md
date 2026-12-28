@@ -4,7 +4,7 @@ Generated. Do not edit.
 
 [Atlas](../../README.md) · [Coverage](../../coverage.md)
 
-160 machines, 636 states, 1361 transitions. 846 of 846 functions ruled on.
+160 machines, 636 states, 1361 transitions. 843 of 843 functions ruled on.
 
 ## Hierarchy
 
@@ -200,7 +200,7 @@ Generated. Do not edit.
 | [Cannon tower volley slots](d3-cannon-projectile-slots.md) | fsm | 2 | 3 | 7 | source | gm_CannonTowers holds eight slots, one per firing cannon position, each with up to three cannonballs. d3_UpdateCannonProjectiles advances every ball of a slot whose volley mask 2 is set, shows a kugel (ball) model for it, hands impacts to the game rules and ends the volley when all three balls are at rest. A slot whose release mask 4 is set is freed (id -1) once it has no volley. |
 | [Cannonball flight state](d3-projectile-flight.md) | fsm | 3 | 4 | 6 | native | Each cannonball entry has a state word at +0x5c: 0 idle, 1 flying, 2 hit the terrain, 3 left the map. The step functions integrate the flight and set 2 or 3; d3_UpdateCannonProjectiles then removes the ball model, applies the impact and returns the entry to idle. |
 | [Character work animation scripts in buildings](d3-building-scene-scripts.md) | lifecycle | 3 | 3 | 8 | source | Inside a building every visible character can run one location script that animates what the character is doing: a job named after its current action, or meister (master at work), pause (break), faulenzen (idling), besucher (visitor) or bewohner (resident). sv_HandleScripts starts a free numbered variant of the script per character and asks it to exit when the character stops working there. |
-| [Construction site stage meshes](d3-build-stage-meshes.md) | lifecycle | 2 | 4 | 5 | source | A building under construction is a scene object named he_<id> on the town map whose child meshes carry stage numbers in their names. d3_UpdateBuildStageMeshes shows the children of the construction action's current build stage, hides the site before work starts, and destroys it and reveals the finished building once the stage counter passes the total. |
+| [Construction site stage meshes](d3-build-stage-meshes.md) | lifecycle | 2 | 4 | 5 | source | A building under construction is a scene object named he_<id> on the town map whose child meshes carry stage numbers in their names. he_UpdateBuildingSide shows the children of the construction action's current build stage, hides the site before work starts, and destroys it and reveals the finished building once the stage counter passes the total. |
 | [Continuous spark particle respawn](d3-spark-particle-respawn.md) | fsm | 4 | 2 | 3 | source | d3_UpdateParticleEmitter keeps a continuous effect alive: each particle rises and dims while alive, is marked dead when its brightness reaches 0, and is reseeded on the next call. The callback always returns 1, so the effect lasts until its owner removes it. |
 | [d3_SelectUniverse call phases](d3-select-scene-context-steps.md) | sequence | 3 | 7 | 13 | source | Phases of one d3_SelectUniverse call that really switches context. The call event enters the first phase, each step event the next. |
 | [Daily lamp fade stage](d3-daylight-lamp-stage.md) | fsm | 4 | 3 | 6 | source | d3_DaylightLampStage counts two one-time actions per weather cycle. The first phase change gives every light-like scene node a random positive rate, the first at phase 3 or later a random negative one. The random spread keeps the lamps of a town from all changing in the same frame. |

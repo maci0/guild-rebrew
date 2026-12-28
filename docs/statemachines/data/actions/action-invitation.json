@@ -168,7 +168,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The invitation was answered or dropped. he_FreeAction released the record.",
+      "doc": "The invitation was answered or dropped. he_FreeHandlungsEinheit released the record.",
       "kind": "final"
     }
   ],
@@ -178,8 +178,8 @@
       "to": "freed",
       "event": "tick",
       "calls": [
-        "d2_CloseActionPopup",
-        "he_FreeAction"
+        "he_CloseForm",
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "Close the popup if +0x74 is set, free.",
       "src": "0x0054bd25"
@@ -190,7 +190,7 @@
       "event": "tick",
       "guard": "variant > 1",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The record has an unknown invitation variant and is freed. When this can happen is not clear from the code.",
       "src": "0x0054bd4c"
@@ -201,7 +201,7 @@
       "event": "tick",
       "guard": "variant > 1",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The record has an unknown invitation variant and is freed. When this can happen is not clear from the code.",
       "src": "0x0054bd4c"
@@ -212,7 +212,7 @@
       "event": "tick",
       "guard": "variant > 1",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The record has an unknown invitation variant and is freed. When this can happen is not clear from the code.",
       "src": "0x0054bd4c"
@@ -226,8 +226,8 @@
         "gm_ResolveEntityById",
         "gm_ff_Objekt",
         "he_StartHandlungSearch",
-        "d2_CloseActionPopup",
-        "he_FreeAction"
+        "he_CloseForm",
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The host or its guest list is gone, so the invitation is dropped.",
       "src": "0x0054bd25"
@@ -238,8 +238,8 @@
       "event": "tick",
       "guard": "!host_valid",
       "calls": [
-        "d2_CloseActionPopup",
-        "he_FreeAction"
+        "he_CloseForm",
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The host or its guest list is gone, so the popup is closed and the invitation is dropped.",
       "src": "0x0054bd25"
@@ -250,8 +250,8 @@
       "event": "tick",
       "guard": "!host_valid",
       "calls": [
-        "d2_CloseActionPopup",
-        "he_FreeAction"
+        "he_CloseForm",
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The host or its guest list is gone, so the invitation is dropped.",
       "src": "0x0054bd25"
@@ -279,7 +279,7 @@
       "guard": "!popup_created",
       "calls": [
         "d2_CreateActionPopupSlot",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The popup could not be created, so the invitation is dropped without an answer.",
       "src": "0x0054c147"
@@ -318,7 +318,7 @@
       "guard": "expired",
       "calls": [
         "gm_CompareGameTime",
-        "d2_CloseActionPopup"
+        "he_CloseForm"
       ],
       "doc": "Deadline passed: close the popup, action_state++.",
       "src": "0x0054bf8c"
@@ -342,8 +342,8 @@
       "calls": [
         "io_sprintf",
         "he_PostEntityMessage",
-        "d2_CloseActionPopup",
-        "he_FreeAction"
+        "he_CloseForm",
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "Accept: when the guest is on the list the host gets text 0x1785 (message 0x5ec). Close the popup, free.",
       "src": "0x0054c112"
@@ -364,8 +364,8 @@
         "cm_SendSetHE",
         "io_sprintf",
         "he_PostEntityMessage",
-        "d2_CloseActionPopup",
-        "he_FreeAction"
+        "he_CloseForm",
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "Decline: when on the list, write -1 into the entry (attribute change at +0x1c + 4 * index for variant 0; direct write at +0xac + 4 * index of the host action plus cm_SendSetHE(0, action) for variant 1) and send text 0x1786 to the host. Close the popup, free.",
       "src": "0x0054c112"
@@ -376,8 +376,8 @@
       "event": "tick",
       "guard": "button != 1 && button != 2",
       "calls": [
-        "d2_CloseActionPopup",
-        "he_FreeAction"
+        "he_CloseForm",
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "Any other button value closes the popup and frees without an answer.",
       "src": "0x0054c112"
@@ -394,7 +394,7 @@
         "ai_CheckFavorRankAcceptance",
         "io_sprintf",
         "he_PostEntityMessage",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "Accept: text 0x1785 to the host when the guest is on the list. Free.",
       "src": "0x0054bf57"
@@ -414,7 +414,7 @@
         "cm_SendSetHE",
         "io_sprintf",
         "he_PostEntityMessage",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "Decline: remove the guest from the list as in state 1 and send text 0x1786. Not on the list: free without message (0x0054be8d, 0x0054bee5).",
       "src": "0x0054bf57"
@@ -429,7 +429,7 @@
       "calls": [
         "ai_CheckFavorRankAcceptance",
         "he_PostEntityMessage",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The computer guest accepts; the host is told when the guest is on the list.",
       "src": "0x0054bf57"
@@ -447,7 +447,7 @@
         "cm_RequestChangeAttribute",
         "cm_SendSetHE",
         "he_PostEntityMessage",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The computer guest declines; it is removed from the guest list and the host is told.",
       "src": "0x0054bf57"
@@ -477,7 +477,7 @@
   "notes": [
     "he_RunFestMsg was SIZE_MISMATCH at the time in GOLDTL and GOLDDETL; transitions were read from the GOLDTL disassembly at 0x0054bc90 (state test chain at 0x0054bdb4). The C body in he_RunFestMsg shows the same control flow.",
     "The state 2 paths that free the record do not close a popup; a deadline expiry already closed it at 0x0054bf80.",
-    "In state 0 with variant 1 the first argument of text 0x1771 is read from host building +0x27 (0x0054c1a9), but the host building pointer is set only for variant 0 and is still 0, so for a player guest the game reads address 0x27. he_RunFestMsg:88 does the same. he_StartFest sends variant 1 to each found guest, including player slots 6 and 7 (he_StartFest:14-33); the request payload is copied to the new action (he_CreateEventFromRequest:65).",
+    "In state 0 with variant 1 the first argument of text 0x1771 is read from host building +0x27 (0x0054c1a9), but the host building pointer is set only for variant 0 and is still 0, so for a player guest the game reads address 0x27. he_RunFestMsg:88 does the same. he_StartFest sends variant 1 to each found guest, including player slots 6 and 7 (he_StartFest:14-33); the request payload is copied to the new action (he_AllocHandlungsEinheit:65).",
     "The host of variant 1 is found with he_StartHandlungSearch(2, 1, +0xc0, 0, 0x37); kind 0x37 is the Fest action, modeled outside this file set.",
     "d2_ShowFestInvitation (GOLDTL 0x005c18e0) is the player's feast planning dialog and creates the variant 0 invitations; it does not read them. On commit it sends a kind 0x37 Fest request (0x005c2001), then for each chosen guest writes the guest entity id into guest list entry +0x1c + 4 * i of the venue object and sends a kind 0x36 request (0x005c208c-0x005c2103, matching d2_ShowFestInvitation:213): +8 = guest, +0xc = venue building, +0x58 = next day at 20:00 (gm_AddTime 24 hours, hour word 0x14), +0x68 = 0 (variant +0xbc = 0), flags byte +0x36 = 9 for a guest house of slot kind 6 or 7, else 1. Unused list entries are set to -1.",
     "he_RunFestMsg: GOLD 0x00543d10, GOLDDE 0x00543ac0, GOLDTL 0x0054bc90 and GOLDDETL 0x00532130. he_InitInvitation has rows in GOLDTL 0x0054bc40 and GOLDDETL 0x005320e0 only."

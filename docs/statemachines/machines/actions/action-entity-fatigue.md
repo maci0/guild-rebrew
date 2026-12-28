@@ -40,7 +40,7 @@ stateDiagram-v2
 | 0 Polling (bit 31 clear) | `0` | initial | The character has no open notice and is checked regularly for readiness. action_state is 0 and bit 31 of g_slot_table[house] +0x1c8 is clear. |  |
 | 0 Latched (bit 31 set) | `0` | normal | The notice has been sent and no second one follows while the mark stands. action_state is 0 and bit 31 is set. The handler only moves +0x52 ahead by 4 hours. |  |
 | -1 / -2 Cancelled | `-1` | normal | The character is no longer watched. action_state is -1 or -2, written outside this function. The next call frees the record. |  |
-| Freed |  | final | The watch over the character has ended. he_FreeAction released the record. |  |
+| Freed |  | final | The watch over the character has ended. he_FreeHandlungsEinheit released the record. |  |
 
 ## Transitions
 
@@ -50,7 +50,7 @@ stateDiagram-v2
 | 1 | 0 Polling (bit 31 clear) | tick | `ready` | 0 Latched (bit 31 set) | The character is ready and gets the follow-up action 0x25, which shows the Meisterpruefung (master's exam) notice. Builds a 0xf8 byte message with kind 0x25, target -1, byte +0x36 = 9, +0x60 = 2 and the dynasty entity id, sends it with cm_SendCopyEntityData, sets bit 31 of slot +0x1c8, +0x52 = now + 4 hours (gm_AddTime(t, 4, 0, 0)). | `sent++` | `gm_CalcActionCompletionTime` `cm_SendCopyEntityData` `gm_AddTime` | `he_RunEntityFatigue:32` |
 | 2 | 0 Latched (bit 31 set) | tick |  | 0 Latched (bit 31 set) | The notice has already gone out, so it is not sent again and the game checks in 4 hours. +0x52 = now, gm_AddTime(+0x52, 4, 0, 0). |  | `gm_AddTime` | `he_RunEntityFatigue:17` |
 | 3 | 0 Latched (bit 31 set) | bit-cleared |  | 0 Polling (bit 31 clear) | The character has passed and reached the next rank, so it is watched again for the one after it. he_RunMeisterBestanden (kind 0x26) clears bit 31. |  |  | `he_RunEntityFatigue:15` |
-| 4 | -1 / -2 Cancelled | tick |  | Freed | The cancelled action is released on its next call; nothing else happens. |  | `he_FreeAction` | `he_RunEntityFatigue:42` |
+| 4 | -1 / -2 Cancelled | tick |  | Freed | The cancelled action is released on its next call; nothing else happens. |  | `he_FreeHandlungsEinheit` | `he_RunEntityFatigue:42` |
 | 5 | 0 Polling (bit 31 clear) | cancel |  | -1 / -2 Cancelled | Code outside this handler cancels the action by writing -1 or -2 to action_state. |  |  | `he_RunEntityFatigue:8` |
 | 6 | 0 Latched (bit 31 set) | cancel |  | -1 / -2 Cancelled | Code outside this handler cancels the action by writing -1 or -2 to action_state. |  |  | `he_RunEntityFatigue:8` |
 
@@ -58,7 +58,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `tick` | he_RunEntityFatigue(action) | One call from he_RunQueuedActions through the handler table. |
+| `tick` | he_RunEntityFatigue(action) | One call from he_UpdateRealTime through the handler table. |
 | `cancel` | action_state = -1 / -2 | Code outside this function marks the action as cancelled. |
 | `bit-cleared` | slot +0x1c8 bit 31 cleared | he_RunMeisterBestanden clears the bit when the character has received the next rank (f_1c8 &= 0x7fffffff). |
 
@@ -79,6 +79,6 @@ stateDiagram-v2
 ## Notes
 
 - Addresses: GOLD 0x00567900, GOLDDE 0x00567660, GOLDTL 0x0056fcb0 and GOLDDETL 0x00555c70.
-- The function is registered for kind 0x7c (he_RegisterActionHandlers:167). Kind 0x25 is registered to he_InitMeisterpruefungNotice / he_RunMeisterPruefungMsg (he_RegisterActionHandlers:75). The comment about dozing in the C file does not match the code.
+- The function is registered for kind 0x7c (he_Open2:167). Kind 0x25 is registered to he_InitMeisterpruefungNotice / he_RunMeisterPruefungMsg (he_Open2:75). The comment about dozing in the C file does not match the code.
 - Bit 31 of slot +0x1c8 is cleared in he_RunMeisterBestanden. The event bit-cleared stands for it.
 - action_state values above 0 and below -2 make the handler return without doing anything. he_InitAction0x7c sets +0x52 to now + 20 minutes (he_InitAction0x7c:4).

@@ -304,8 +304,8 @@
       "guard": "!(mode & 0x42) && autosave_on && !exit_loop && !(mode & 0x80)",
       "calls": [
         "cm_BeginCommandSync",
-        "he_PostSimPersonal",
-        "he_RestartMarktSupervisor",
+        "he_PersonalSupervisor",
+        "he_MarktSupervisor",
         "he_RestartAction0xa6",
         "he_ClearActivePlayerActions",
         "cm_EndCommandSync",

@@ -53,14 +53,14 @@ stateDiagram-v2
 | 3 | 0 Supervising | tick | `!cmd_done` | 0 Supervising | A cart step stored a cm_SendSetAttribute id in +0x84; the supervisor waits for it. |  |  | `he_RunRouteSupervisor:9` |
 | 4 | 0 Supervising | tick |  | 0 Supervising | Every 15 minutes the supervisor moves each cart on a trade route one step along. he_TradeCartSearchList = gm_StartFilteredEntitySearch(1, 0, 0x44). he_ProcessTradeCartRoute is called for every entity from gm_ff_Objekt(0, 2, 7, 4, 0x1d) with route_points != 0, (+0x20 & 1) == 0, (+0x13 & 0x20) == 0 and +0x33 != 0. Then due_time = now + 15 minutes. | `sweeps++` | `gm_StartFilteredEntitySearch` `gm_ff_Objekt` `he_ProcessTradeCartRoute` `gm_fn_Objekt` `gm_AddTime` | `he_RunRouteSupervisor:18` |
 | 5 | -2 Cancelled | tick | `!in_world \|\| !cmd_done` | -2 Cancelled | A command sent earlier has not been confirmed yet, so the handler waits and changes nothing. |  |  | `he_RunRouteSupervisor:6` |
-| 6 | -2 Cancelled | tick |  | Freed | The ended action is removed: its data is released and the slot is cleared. |  | `he_FreeAction` | `he_RunRouteSupervisor:34` |
+| 6 | -2 Cancelled | tick |  | Freed | The ended action is removed: its data is released and the slot is cleared. |  | `he_FreeHandlungsEinheit` | `he_RunRouteSupervisor:34` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `create` | he_CreateEventFromRequest() | The create handler runs once with action_state = 0. |
-| `tick` | dispatch from he_RunDueActions() | One call of the dispatch handler after due_time (+0x52) has passed. |
+| `create` | he_AllocHandlungsEinheit() | The create handler runs once with action_state = 0. |
+| `tick` | dispatch from he_Update() | One call of the dispatch handler after due_time (+0x52) has passed. |
 | `cancel` | he_CancelInvalidBuildingAction() | The framework finds the owner entity gone and writes action_state = -2 with due_time = now. |
 
 ## Variables

@@ -39,17 +39,17 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Reward pending |  | initial | A Zigeuner reward for the owner is waiting to be paid out. |  |
 | -1 / -2 End requested | `-1, -2` | normal | End or cancel was requested. The next handler call cleans up and frees the record. |  |
-| Freed |  | final | The reward was paid or dropped. he_FreeAction released the record. |  |
+| Freed |  | final | The reward was paid or dropped. he_FreeHandlungsEinheit released the record. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Reward pending | step | `!owner_ok` | Freed | The character who should get the reward no longer exists. Nothing is paid. |  | `he_FreeAction` | `he_UpdateEvent0a4:19` |
-| 1 | Reward pending | step | `roll_pct > 80` | Freed | Highest roll band, one chance in five. In GoldTL the offer lookup tests text IDs against 3 through 6. All 66 records miss, so the handler passes item ID 0 to the inventory check and then takes the item or currency path. | `reward = 1` | `gm_LookupEntityRecordById` `gm_RandomFloat01` `he_RewardRandomItemOrGold0a4` `he_FreeAction` | `he_UpdateEvent0a4:10` |
-| 2 | Reward pending | step | `roll_pct > 40` | Freed | Middle result, two chances in five: the owner gains 3 to 6 action points (he_GrantSmallSkillOrFavor0a4 calls gm_ModifyHealth(owner, gm_RandomMod(4) + 3); the function name is misleading). | `reward = 2` | `gm_LookupEntityRecordById` `gm_RandomFloat01` `he_GrantSmallSkillOrFavor0a4` `he_FreeAction` | `he_UpdateEvent0a4:13` |
-| 3 | Reward pending | step |  | Freed | Common result, two chances in five: the owner gets gold worth the town's season price of object 0x2b7 times a random factor from 1 to 3. | `reward = 3` | `gm_LookupEntityRecordById` `gm_RandomFloat01` `he_GrantScaledGold0a4` `he_FreeAction` | `he_UpdateEvent0a4:16` |
-| 4 | -1 / -2 End requested | step |  | Freed | The cancelled reward is dropped. |  | `he_FreeAction` | `he_UpdateEvent0a4:19` |
+| 0 | Reward pending | step | `!owner_ok` | Freed | The character who should get the reward no longer exists. Nothing is paid. |  | `he_FreeHandlungsEinheit` | `he_UpdateEvent0a4:19` |
+| 1 | Reward pending | step | `roll_pct > 80` | Freed | Highest roll band, one chance in five. In GoldTL the offer lookup tests text IDs against 3 through 6. All 66 records miss, so the handler passes item ID 0 to the inventory check and then takes the item or currency path. | `reward = 1` | `gm_LookupEntityRecordById` `gm_RandomFloat01` `he_RewardRandomItemOrGold0a4` `he_FreeHandlungsEinheit` | `he_UpdateEvent0a4:10` |
+| 2 | Reward pending | step | `roll_pct > 40` | Freed | Middle result, two chances in five: the owner gains 3 to 6 action points (he_GrantSmallSkillOrFavor0a4 calls gm_ModifyHealth(owner, gm_RandomMod(4) + 3); the function name is misleading). | `reward = 2` | `gm_LookupEntityRecordById` `gm_RandomFloat01` `he_GrantSmallSkillOrFavor0a4` `he_FreeHandlungsEinheit` | `he_UpdateEvent0a4:13` |
+| 3 | Reward pending | step |  | Freed | Common result, two chances in five: the owner gets gold worth the town's season price of object 0x2b7 times a random factor from 1 to 3. | `reward = 3` | `gm_LookupEntityRecordById` `gm_RandomFloat01` `he_GrantScaledGold0a4` `he_FreeHandlungsEinheit` | `he_UpdateEvent0a4:16` |
+| 4 | -1 / -2 End requested | step |  | Freed | The cancelled reward is dropped. |  | `he_FreeHandlungsEinheit` | `he_UpdateEvent0a4:19` |
 | 5 | any state | cancel |  | -1 / -2 End requested | Another part of the game cancels the action (the record owner no longer exists, the building is gone or the player aborted). The next call sees -1 or -2. |  |  | `he_UpdateEvent0a4:7` |
 
 ## Events

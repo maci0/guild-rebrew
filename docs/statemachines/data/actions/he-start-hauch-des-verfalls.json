@@ -43,21 +43,21 @@
       "role": "output",
       "type": "bool",
       "init": 0,
-      "doc": "1 when the handler called he_FreeAction on the record."
+      "doc": "1 when the handler called he_FreeHandlungsEinheit on the record."
     },
     {
       "name": "requested_state",
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "action_state value requested with cm_SendSetHE or written directly. 0 is also the value he_CreateEventFromRequest stores before the create handler runs."
+      "doc": "action_state value requested with cm_SendSetHE or written directly. 0 is also the value he_AllocHandlungsEinheit stores before the create handler runs."
     }
   ],
   "events": [
     {
       "id": "create",
       "label": "create handler call",
-      "doc": "he_CreateEventFromRequest calls the kind's create handler once, right after it fills the new record (he_CreateEventFromRequest:70)."
+      "doc": "he_AllocHandlungsEinheit calls the kind's create handler once, right after it fills the new record (he_AllocHandlungsEinheit:70)."
     }
   ],
   "initial": "created",
@@ -65,7 +65,7 @@
     {
       "id": "created",
       "label": "Record filled, action_state 0",
-      "doc": "The game has just accepted the request and reserved an action slot; nothing specific to this action has happened yet. he_CreateEventFromRequest has copied the request into a free slot, set action_state 0 and pending_command_id -1."
+      "doc": "The game has just accepted the request and reserved an action slot; nothing specific to this action has happened yet. he_AllocHandlungsEinheit has copied the request into a free slot, set action_state 0 and pending_command_id -1."
     },
     {
       "id": "untouched",
@@ -78,7 +78,7 @@
       "id": "freed-duplicate",
       "label": "Cancel sent and freed",
       "kind": "final",
-      "doc": "The house already has this spell on the same target, so the second cast is dropped: cm_SendSetHE(-1) and he_FreeAction run in the same call. Text 0x40a2 goes to the acting house when the f_b0 entity exists.",
+      "doc": "The house already has this spell on the same target, so the second cast is dropped: cm_SendSetHE(-1) and he_FreeHandlungsEinheit run in the same call. Text 0x40a2 goes to the acting house when the f_b0 entity exists.",
       "value": "-1"
     },
     {
@@ -120,7 +120,7 @@
         "io_sprintf",
         "he_PostEntityMessage",
         "cm_SendSetHE",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_StartHauchDesVerfalls:12",
       "doc": "A second cast by the same house on the same target is not allowed; it is cancelled and freed immediately."
@@ -137,7 +137,7 @@
         "gm_LookupEntityRecordById",
         "he_StartHandlungSearch",
         "he_fn_Handlung",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_StartHauchDesVerfalls:33",
       "doc": "A required participant of the spell no longer exists."

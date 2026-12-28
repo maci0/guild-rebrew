@@ -150,7 +150,7 @@
     "reason": "Builds and sends action message 0x90 (necromancer fog) with three plan fields and the current game time against the given building, then returns 0x3d."
   },
   {
-    "functions": ["ai_SpawnRoundImmigrants"],
+    "functions": ["he_SupervisorEvolution"],
     "verdict": "part-of",
     "machine": "round-update",
     "reason": "Called by the round update: counts buildings per class and free (city-owned) ones, picks one of five profession groups by gm_GameTime modulo 5, and when a group is scarce allocates a new character with starting money through cm_RequestAllocSpieler, gated by a difficulty-scaled random threshold."

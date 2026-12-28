@@ -39,12 +39,12 @@
   "events": [
     {
       "id": "create",
-      "label": "he_CreateEventFromRequest()",
+      "label": "he_AllocHandlungsEinheit()",
       "doc": "The create handler runs once with action_state = 0."
     },
     {
       "id": "tick",
-      "label": "dispatch from he_RunDueActions()",
+      "label": "dispatch from he_Update()",
       "doc": "One call of the dispatch handler after due_time (+0x52) has passed."
     },
     {
@@ -135,7 +135,7 @@
       "to": "freed",
       "event": "tick",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_HandleAction0x82SkillModifier:11",
       "doc": "The ended action is removed: its data is released and the slot is cleared."
@@ -145,7 +145,7 @@
       "to": "freed",
       "event": "tick",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_HandleAction0x82SkillModifier:11",
       "doc": "The ended action is removed: its data is released and the slot is cleared."

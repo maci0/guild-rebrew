@@ -59,7 +59,7 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| Record allocated |  | initial | The town's population cycle has been requested but not set up yet. he_CreateEventFromRequest wrote action_state = 0 and is about to call the create handler. |  |
+| Record allocated |  | initial | The town's population cycle has been requested but not set up yet. he_AllocHandlungsEinheit wrote action_state = 0 and is about to call the create handler. |  |
 | 0 Start of cycle | `0` | normal | A new population cycle begins. The per-cycle counters are cleared before the town is evaluated. |  |
 | 1 Evaluate city statistics | `1` | normal | The handler reads the town statistics and decides whether the town should grow, shrink or only rehouse people this cycle. |  |
 | 2 Immigration rolls | `2` | normal | One roll per hour until 20:00. |  |
@@ -75,11 +75,11 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Record allocated | create | `!replica` | 0 Start of cycle | The town starts to balance its population at once. Due time = now, +0xac = 0, +0xb0 = 0, cm_SendSetHE(0). | `changes = 0` | `cm_SendSetHE` | `he_InitAction0x6d:7` |
-| 1 | Record allocated | create | `replica` | 0 Start of cycle | Replicas keep action_state 0 from he_CreateEventFromRequest and wait for cm_ExSetHE. |  |  | `he_InitAction0x6d:3` |
+| 1 | Record allocated | create | `replica` | 0 Start of cycle | Replicas keep action_state 0 from he_AllocHandlungsEinheit and wait for cm_ExSetHE. |  |  | `he_InitAction0x6d:3` |
 | 2 | any state | cancel |  | -2 Cancelled by framework | The framework found the owner entity of the record invalid before the dispatch and marks the action as cancelled. |  |  | `he_CancelInvalidBuildingAction:41` |
 | 3 | any state | set-he-cancel |  | -1 Cancelled | No code in he_RunCityPopulationEvent sends -1. The handler only tests for it. |  |  | `cm_ExSetHE:19` |
-| 4 | -1 Cancelled | tick |  | Record freed | The handler sees a cancel value and releases the record. Nothing else happens in the game. |  | `he_FreeAction` | `0x005569f0` |
-| 5 | -2 Cancelled by framework | tick |  | Record freed | The handler sees a cancel value and releases the record. Nothing else happens in the game. |  | `he_FreeAction` | `0x005569f0` |
+| 4 | -1 Cancelled | tick |  | Record freed | The handler sees a cancel value and releases the record. Nothing else happens in the game. |  | `he_FreeHandlungsEinheit` | `0x005569f0` |
+| 5 | -2 Cancelled by framework | tick |  | Record freed | The handler sees a cancel value and releases the record. Nothing else happens in the game. |  | `he_FreeHandlungsEinheit` | `0x005569f0` |
 | 6 | 0 Start of cycle | tick | `!replica` | 1 Evaluate city statistics | A new cycle starts with nobody added or killed, and the town is judged in a moment. Clears +0xac and +0xb4, multiplies +0xb0 by 0. Due in 5 seconds. | `changes = 0` | `gm_AddTime` `cm_SendSetHE` | `0x005561dc` |
 | 7 | 1 Evaluate city statistics | tick | `!replica && stat_low` | 2 Immigration rolls | f = (int8 - int4) / int8 of the stats buffer. Threshold +0xb0 = (1 - f) * (2 - float9). Step +0xb4 = f / (changes + 2). Due in 1 hour. |  | `gm_GetCityStatsSummary` `gm_AddTime` `cm_SendSetHE` | `0x00556279` |
 | 8 | 1 Evaluate city statistics | tick | `!replica && !stat_low && stat_high` | 6 Death rolls | Threshold +0xb0 = abs((float9 + 1) * (1 - f)), step = abs(step). Due in 1 hour. |  | `gm_GetCityStatsSummary` `gm_AddTime` `cm_SendSetHE` | `0x005562ca` |
@@ -101,8 +101,8 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `create` | he_InitAction0x6d() | Create handler called from he_CreateEventFromRequest. |
-| `tick` | dispatch from he_RunDueActions | One call of the dispatch handler, made when gm_GameTime has passed the record's due time (+0x52). |
+| `create` | he_InitAction0x6d() | Create handler called from he_AllocHandlungsEinheit. |
+| `tick` | dispatch from he_Update | One call of the dispatch handler, made when gm_GameTime has passed the record's due time (+0x52). |
 | `cancel` | he_CancelInvalidBuildingAction writes -2 | The framework sets action_state = -2 and due_time = now when the owner entity slot is no longer valid. |
 | `set-he-cancel` | cm_ExSetHE with mode -1 | Another function cancels the record with cm_SendSetHE(-1). |
 

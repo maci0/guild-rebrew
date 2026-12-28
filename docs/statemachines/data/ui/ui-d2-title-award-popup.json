@@ -94,7 +94,7 @@
       "event": "poll",
       "guard": "for_local_player && due && !valid",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The house or the person vanished before the award was shown, so the record is dropped.",
       "src": "d2_ShowTitleAward:28"
@@ -106,7 +106,7 @@
       "guard": "for_local_player && due && !popup_ok",
       "calls": [
         "d2_CreateActionPopupSlot",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "No popup slot was free. The award is dropped without being shown.",
       "src": "d2_ShowTitleAward:73"
@@ -146,8 +146,8 @@
       "event": "poll",
       "guard": "for_local_player && due && !valid",
       "calls": [
-        "d2_CloseActionPopup",
-        "he_FreeAction"
+        "he_CloseForm",
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The person or house vanished while the popup was open. Popup and record are removed.",
       "src": "d2_ShowTitleAward:28"
@@ -158,8 +158,8 @@
       "event": "poll",
       "guard": "for_local_player && due && confirmed",
       "calls": [
-        "d2_CloseActionPopup",
-        "he_FreeAction"
+        "he_CloseForm",
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The player confirmed the popup. It is closed and the record is released.",
       "src": "d2_ShowTitleAward:47"

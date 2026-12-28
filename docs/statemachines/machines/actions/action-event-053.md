@@ -34,21 +34,21 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | 0 Pending | `0` | initial | The town festival is announced for a later hour. Every action_state other than -2 runs the event. |  |
 | -2 Cancelled | `-2` | normal | Only -2 is tested. The next call frees the record without running the event. |  |
-| Freed |  | final | The town festival has taken place or was called off. he_FreeAction released the record. |  |
+| Freed |  | final | The town festival has taken place or was called off. he_FreeHandlungsEinheit released the record. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Pending | tick |  | Freed | The town festival takes place: every dynasty that qualifies receives 2 to 5 percent of its wealth and the players are told. Then the record is freed. | `paid_slots = 1` | `io_sprintf` `gm_RandomMod` `ai_FindEntityInFavorRange` `gm_ResolveEntityById` `he_PostEntityMessage` `gm_CalcPersonWealth` `cm_RequestTransferCurrencyNoKill` `he_FreeAction` | `he_RunEvent053:52` |
-| 1 | -2 Cancelled | tick |  | Freed | The cancelled event is released without paying anyone. |  | `he_FreeAction` | `he_RunEvent053:17` |
+| 0 | 0 Pending | tick |  | Freed | The town festival takes place: every dynasty that qualifies receives 2 to 5 percent of its wealth and the players are told. Then the record is freed. | `paid_slots = 1` | `io_sprintf` `gm_RandomMod` `ai_FindEntityInFavorRange` `gm_ResolveEntityById` `he_PostEntityMessage` `gm_CalcPersonWealth` `cm_RequestTransferCurrencyNoKill` `he_FreeHandlungsEinheit` | `he_RunEvent053:52` |
+| 1 | -2 Cancelled | tick |  | Freed | The cancelled event is released without paying anyone. |  | `he_FreeHandlungsEinheit` | `he_RunEvent053:17` |
 | 2 | 0 Pending | cancel |  | -2 Cancelled | The town festival (kind 0x53 is HE_EVT_STADTFEST in he_ActionNames) is called off before any money moves. Other code writes -2. |  |  | `he_RunEvent053:16` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `tick` | he_RunEvent053(action) | One call from he_RunQueuedActions through the handler table. |
+| `tick` | he_RunEvent053(action) | One call from he_UpdateRealTime through the handler table. |
 | `cancel` | action_state = -1 / -2 | Code outside this function marks the action as cancelled. |
 
 ## Variables

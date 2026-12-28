@@ -140,7 +140,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The staff order is filled, failed or was cancelled. he_FreeAction released the record.",
+      "doc": "The staff order is filled, failed or was cancelled. he_FreeHandlungsEinheit released the record.",
       "kind": "final"
     }
   ],
@@ -167,7 +167,7 @@
       "guard": "due && !building_found",
       "calls": [
         "gm_StartFilteredEntitySearch",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The building no longer exists, so the hire is dropped.",
       "src": "he_RunMeisterEinstellen:21"
@@ -185,7 +185,7 @@
         "gm_AccumulateTyped2",
         "io_sprintf",
         "he_MessageBoxQuickjump",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "Quickjump message 0x5f2 with text 0x1a41 to the building slot entity.",
       "src": "he_RunMeisterEinstellen:44"
@@ -196,7 +196,7 @@
       "event": "tick",
       "guard": "due && building_found && can_pay && to_hire <= 0",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The building has all the staff it ordered (+0xb0 is 0 or less), so the hire action ends.",
       "src": "he_RunMeisterEinstellen:65"
@@ -234,7 +234,7 @@
       "calls": [
         "cm_GetCommandResult",
         "he_PostEntityMessage",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "Message 0x5f8 \"Einwohnerlimit erreicht!\" to the house.",
       "src": "he_RunMeisterEinstellen:88"
@@ -246,7 +246,7 @@
       "guard": "cmd_done && worker_created && !building_found",
       "calls": [
         "gm_StartFilteredEntitySearch",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The new employee exists but the building is gone, so nobody is given the job or paid. d2_BuildingUiRefreshNeeded = 1 and +0xbc = new character id were already written.",
       "src": "he_RunMeisterEinstellen:95"
@@ -291,7 +291,7 @@
         "cm_RequestTransferCurrencyNoKill",
         "gm_ff_Objekt",
         "cm_RequestChrMoveToUniverse",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "Same as above for the last hire, then free.",
       "src": "he_RunMeisterEinstellen:170"
@@ -301,7 +301,7 @@
       "to": "freed",
       "event": "tick",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The hire was cancelled from outside; the record is freed.",
       "src": "he_RunMeisterEinstellen:178"
@@ -332,7 +332,7 @@
     "The loops over +0xb0 run for one element only (count < 1); the sibling action kind 6 (action-hire-worker-job) uses 12 counters.",
     "The move target in state 2 depends on +0xb4: 0 looks up the object with the building id in the building object list, -1 looks up object type 0xfd, any other value is used as the target id (he_RunMeisterEinstellen:141).",
     "In state 2 the retry delay is added to the existing +0x52 value, not to the current game time (he_RunMeisterEinstellen:173).",
-    "he_InitAction0x07Kugel is the registered start handler for kind 7 (he_RegisterActionHandlers:9) despite its name.",
+    "he_InitAction0x07Kugel is the registered start handler for kind 7 (he_Open2:9) despite its name.",
     "GOLD 0x00554ab0 and GOLDDETL 0x00542e90 are the same function, status RELOC."
   ]
 }

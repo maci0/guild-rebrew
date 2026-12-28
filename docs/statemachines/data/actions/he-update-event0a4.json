@@ -73,7 +73,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The reward was paid or dropped. he_FreeAction released the record.",
+      "doc": "The reward was paid or dropped. he_FreeHandlungsEinheit released the record.",
       "kind": "final"
     }
   ],
@@ -84,7 +84,7 @@
       "event": "step",
       "guard": "!owner_ok",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_UpdateEvent0a4:19",
       "doc": "The character who should get the reward no longer exists. Nothing is paid."
@@ -101,7 +101,7 @@
         "gm_LookupEntityRecordById",
         "gm_RandomFloat01",
         "he_RewardRandomItemOrGold0a4",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_UpdateEvent0a4:10",
       "doc": "Highest roll band, one chance in five. In GoldTL the offer lookup tests text IDs against 3 through 6. All 66 records miss, so the handler passes item ID 0 to the inventory check and then takes the item or currency path."
@@ -118,7 +118,7 @@
         "gm_LookupEntityRecordById",
         "gm_RandomFloat01",
         "he_GrantSmallSkillOrFavor0a4",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_UpdateEvent0a4:13",
       "doc": "Middle result, two chances in five: the owner gains 3 to 6 action points (he_GrantSmallSkillOrFavor0a4 calls gm_ModifyHealth(owner, gm_RandomMod(4) + 3); the function name is misleading)."
@@ -134,7 +134,7 @@
         "gm_LookupEntityRecordById",
         "gm_RandomFloat01",
         "he_GrantScaledGold0a4",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_UpdateEvent0a4:16",
       "doc": "Common result, two chances in five: the owner gets gold worth the town's season price of object 0x2b7 times a random factor from 1 to 3."
@@ -144,7 +144,7 @@
       "to": "freed",
       "event": "step",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_UpdateEvent0a4:19",
       "doc": "The cancelled reward is dropped."

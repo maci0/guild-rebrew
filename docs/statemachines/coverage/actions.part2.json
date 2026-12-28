@@ -56,7 +56,7 @@
   {
     "functions": ["he_RunFreeAction"],
     "verdict": "stateless",
-    "reason": "5-byte body that only tail-calls he_FreeAction(u). It reads no state; the action is freed on its first call."
+    "reason": "5-byte body that only tail-calls he_FreeHandlungsEinheit(u). It reads no state; the action is freed on its first call."
   },
   {
     "functions": ["he_RunFreieArbeit"],
@@ -291,7 +291,7 @@
     "reason": "Run handler of action kind 0x1a, switch over action_state."
   },
   {
-    "functions": ["he_RunQueuedActions"],
+    "functions": ["he_UpdateRealTime"],
     "verdict": "machine",
     "machine": "action-queued-dispatch",
     "reason": "Per-frame loop that dispatches each active action record to the handler table by kind. Also a source of action-death-pact-prompt and action-record-lifecycle."

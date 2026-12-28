@@ -180,7 +180,7 @@ stateDiagram-v2
 | `cm_StepCommandQueue` | C source | EXACT | GOLDTL `0x00535960` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 | `gm_UpdateAmbientAnimals` | C source | EXACT | GOLDTL `0x004bbd70` | [`animals.c`](../../../../src/Develop/DieGildeAddOn/auxillary/animals.c) |
 | `gm_AddTime` | C source | EXACT | GOLDTL `0x00500bb0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
-| `he_CreateEventFromRequest` | C source | EXACT | GOLDTL `0x00545fe0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
+| `he_AllocHandlungsEinheit` | C source | EXACT | GOLDTL `0x00545fe0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
 | `ai_MeisterTrade` | native disassembly | EXACT | GOLDTL `0x00489a70` | [`ai_meister.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister.c) |
 | `ob_HandleBepflanzung` | C source | EXACT | GOLDTL `0x005c5310` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
 | `gs_RemoveStraftat` | C source | EXACT | GOLDTL `0x004f5940` | [`gesetz.c`](../../../../src/Develop/DieGildeAddOn/game/gesetz.c) |

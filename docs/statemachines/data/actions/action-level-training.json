@@ -124,7 +124,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The training is finished or was called off. he_FreeAction released the record.",
+      "doc": "The training is finished or was called off. he_FreeHandlungsEinheit released the record.",
       "kind": "final"
     }
   ],
@@ -264,7 +264,7 @@
       "to": "freed",
       "event": "tick",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunLevelTraining:12",
       "doc": "The ended action is cleaned up and its record is released."

@@ -104,7 +104,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The treatment has ended and the patient is free to go. he_FreeAction released the record.",
+      "doc": "The treatment has ended and the patient is free to go. he_FreeHandlungsEinheit released the record.",
       "kind": "final"
     }
   ],
@@ -116,7 +116,7 @@
       "guard": "!patient_found",
       "calls": [
         "gm_LookupEntityRecordById",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The patient no longer exists, so the treatment is dropped without a message.",
       "src": "he_RunHeilen:13"
@@ -155,7 +155,7 @@
       "calls": [
         "gm_LookupEntityRecordById",
         "gm_SearchTable67",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The patient or the building is gone, so the record is freed without the result message.",
       "src": "he_RunHeilen:33"
@@ -172,7 +172,7 @@
         "he_AssignActionSlot",
         "io_sprintf",
         "he_MessageBoxQuickjump",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The treatment is over, the patient may leave and the house is told. he_AssignActionSlot(building, 0, patient, 0) releases the patient from the action; message 0x5f2; free.",
       "src": "he_RunHeilen:49"
@@ -184,7 +184,7 @@
       "calls": [
         "gm_LookupEntityRecordById",
         "he_AssignActionSlot",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "If the patient exists, he_AssignActionSlot(0, 0, patient, 0) clears its action slot; then free.",
       "src": "he_RunHeilen:61"

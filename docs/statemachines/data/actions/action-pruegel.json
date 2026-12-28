@@ -260,7 +260,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The beating is over or was called off. he_FreeAction released the record.",
+      "doc": "The beating is over or was called off. he_FreeHandlungsEinheit released the record.",
       "kind": "final"
     }
   ],
@@ -304,7 +304,7 @@
       "event": "tick",
       "guard": "!fighter_id_set",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "Pre-switch check writes -2 and the -2 case frees the record in the same call. cm_RequestKillSpieler runs only if +0xc8 is not -1.",
       "src": "he_RunPruegel:25"
@@ -335,7 +335,7 @@
       "event": "tick",
       "guard": "!fighter_id_set",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The thug's entity id is missing, so the action cannot continue. It is cancelled and released in the same call.",
       "src": "he_RunPruegel:25"
@@ -373,7 +373,7 @@
       "event": "tick",
       "guard": "!fighter_id_set",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The thug's entity id is missing, so the action cannot continue. It is cancelled and released in the same call.",
       "src": "he_RunPruegel:25"
@@ -407,7 +407,7 @@
       "event": "tick",
       "guard": "!fighter_id_set",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The thug's entity id is missing, so the action cannot continue. It is cancelled and released in the same call.",
       "src": "he_RunPruegel:25"
@@ -448,7 +448,7 @@
       "event": "tick",
       "guard": "!fighter_id_set",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The thug's entity id is missing, so the action cannot continue. It is cancelled and released in the same call.",
       "src": "he_RunPruegel:25"
@@ -493,7 +493,7 @@
       "event": "tick",
       "guard": "!fighter_id_set",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The thug's entity id is missing, so the action cannot continue. It is cancelled and released in the same call.",
       "src": "he_RunPruegel:25"
@@ -590,7 +590,7 @@
       "event": "tick",
       "guard": "!fighter_id_set",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The thug's entity id is missing, so the action cannot continue. It is cancelled and released in the same call.",
       "src": "he_RunPruegel:25"
@@ -631,7 +631,7 @@
       ],
       "calls": [
         "cm_RequestKillSpieler",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The job is over or failed: the hired thug is removed from the game and the record is released.",
       "src": "he_RunPruegel:242"
@@ -645,7 +645,7 @@
       ],
       "calls": [
         "cm_RequestKillSpieler",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The action was cancelled: the hired thug is removed from the game and the record is released.",
       "src": "he_RunPruegel:242"
@@ -709,7 +709,7 @@
   ],
   "notes": [
     "Case 3 (he_RunPruegel:144) starts the walk back to +0x10 and advances to 4, but nothing in he_RunPruegel writes 3: states 1 and 7 go straight to 4, so only state 9 starts the walk home. State 3 is unreachable and left out of the machine. State 6 has no case.",
-    "States 2, 5 and 9 have no due-time test; they only move +0x52 forward. he_RunDueActions (he_RunDueActions:11) calls a handler only when gm_GameTime is past the record's due time at +0x52, so those writes set the delay until the next tick. That gate is not modelled here.",
+    "States 2, 5 and 9 have no due-time test; they only move +0x52 forward. he_Update (he_Update:11) calls a handler only when gm_GameTime is past the record's due time at +0x52, so those writes set the delay until the next tick. That gate is not modelled here.",
     "The pre-switch check treats +0xc8 == 0 as unset but the -1/-2 case only skips cm_RequestKillSpieler for -1, so a 0 id is passed to cm_RequestKillSpieler. fighter_killed approximates this.",
     "he_AllocPruegel (creation handler for kind 0x1a) sets +0xc8 = -1, queues the thug allocation and picks the destination building +0xd0.",
     "GOLD 0x0055a980 and GOLDDETL 0x00548d70 have the same size (2104) and status RELOC.",

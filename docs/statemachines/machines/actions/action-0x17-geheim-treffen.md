@@ -39,7 +39,7 @@ stateDiagram-v2
 | 0 Scheduled | `0` | initial | A secret meeting is arranged for a fixed time and nothing has happened yet. he_InitAction0x17 copied that time from +0xb4 into due_time. The handler does nothing in this state. |  |
 | 3 Hold | `3` | normal | The meeting is kept open until other code ends it. What step 3 means for the participants is unknown. Every dispatch sets due_time = now + 1 minute. |  |
 | 9 Done | `9` | normal | The secret meeting is over. The record only waits to be removed. |  |
-| Freed |  | final | The secret meeting is over and gone from the action list. he_FreeAction cleared the record. |  |
+| Freed |  | final | The secret meeting is over and gone from the action list. he_FreeHandlungsEinheit cleared the record. |  |
 
 ## Transitions
 
@@ -50,13 +50,13 @@ stateDiagram-v2
 | 2 | 3 Hold | tick |  | 3 Hold | The meeting is still in step 3. The record asks to be looked at again in one minute. | `rearmed++` | `gm_AddTime` | `he_RunAction0x17:5` |
 | 3 | 0 Scheduled | set-9 |  | 9 Done | The meeting is declared finished before it reached step 3. The sender is unknown. |  |  | `cm_ExSetHE:19` |
 | 4 | 3 Hold | set-9 |  | 9 Done | The meeting is declared finished. The sender is unknown. |  |  | `cm_ExSetHE:19` |
-| 5 | 9 Done | tick |  | Freed | The finished meeting is removed from the action list. |  | `he_FreeAction` | `he_RunAction0x17:9` |
+| 5 | 9 Done | tick |  | Freed | The finished meeting is removed from the action list. |  | `he_FreeHandlungsEinheit` | `he_RunAction0x17:9` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `tick` | he_RunDueActions dispatch | One call of the dispatch handler, made when gm_GameTime has passed due_time (+0x52). |
+| `tick` | he_Update dispatch | One call of the dispatch handler, made when gm_GameTime has passed due_time (+0x52). |
 | `set-3` | cm_ExSetHE state 3 | Another function sends cm_SendSetHE(3, record). |
 | `set-9` | cm_ExSetHE state 9 | Another function sends cm_SendSetHE(9, record). |
 

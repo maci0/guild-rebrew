@@ -39,7 +39,7 @@ stateDiagram-v2
 | 0 Active | `0` | initial | For four days the game remembers that an escort is to be prevented. due_time = creation + 96 hours. Which code reads the marker was not traced. |  |
 | -1 Finished or cancelled | `-1` | normal | The four days are over and the marker no longer counts. Set through cm_SendSetHE(-1). The next dispatch frees the record. |  |
 | -2 Owner invalid | `-2` | normal | The character who wanted to prevent the escort no longer exists. Set by he_CancelInvalidBuildingAction. |  |
-| Freed |  | final | The marker against the escort is gone. he_FreeAction cleared the record. |  |
+| Freed |  | final | The marker against the escort is gone. he_FreeHandlungsEinheit cleared the record. |  |
 
 ## Transitions
 
@@ -48,14 +48,14 @@ stateDiagram-v2
 | 0 | 0 Active | tick | `host` | -1 Finished or cancelled | The four days are over. The peer that created the marker tells everyone to drop it. |  | `gm_AddTime` `cm_SendSetHE` | `he_RunAction0x5a:12` |
 | 1 | 0 Active | tick |  | 0 Active | Other peers wait for the creating peer's cm_SendSetHE(-1). |  |  | `he_RunAction0x5a:9` |
 | 2 | any state | cancel |  | -2 Owner invalid | The owner of this action no longer exists or its entity slot was reused. The framework marks the action as cancelled so the handler can clean up. Kind 0x5a is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction:41` |
-| 3 | -1 Finished or cancelled | tick |  | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_FreeAction` | `he_RunAction0x5a:17` |
-| 4 | -2 Owner invalid | tick |  | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_FreeAction` | `he_RunAction0x5a:17` |
+| 3 | -1 Finished or cancelled | tick |  | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_FreeHandlungsEinheit` | `he_RunAction0x5a:17` |
+| 4 | -2 Owner invalid | tick |  | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_FreeHandlungsEinheit` | `he_RunAction0x5a:17` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `tick` | he_RunDueActions dispatch | One call of the dispatch handler, made when gm_GameTime has passed due_time (+0x52). |
+| `tick` | he_Update dispatch | One call of the dispatch handler, made when gm_GameTime has passed due_time (+0x52). |
 | `cancel` | he_CancelInvalidBuildingAction | The owner entity slot no longer matches the record or is empty: the framework writes action_state = -2 and due_time = now before the next dispatch. |
 
 ## Variables

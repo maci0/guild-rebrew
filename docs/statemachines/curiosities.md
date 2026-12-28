@@ -170,7 +170,7 @@ Machine: [Sound options dialog](machines/ui/ui-d2-sound-options-dialog.md) · Ev
 
 Cancelling the hire or losing its building frees and clears the action. The handler then continues into state 0 and checks command ticket 0 from the cleared record.
 
-Machine: [Random journeyman (Geselle) hire action](machines/actions/action-hire-journeyman.md) · Evidence: `GOLDTL 0x00550150`, `GOLDTL 0x00546190`, `he_RunRandomGeselle:15`, `he_FreeAction:37` · Basis: byte-verified C source
+Machine: [Random journeyman (Geselle) hire action](machines/actions/action-hire-journeyman.md) · Evidence: `GOLDTL 0x00550150`, `GOLDTL 0x00546190`, `he_RunRandomGeselle:15`, `he_FreeHandlungsEinheit:37` · Basis: byte-verified C source
 
 ### Removing a stack leaves its child slots occupied
 
@@ -200,7 +200,7 @@ Machine: [GebAbreissen (demolish building) action](machines/actions/he-update-ge
 
 If the debtor's treasury is at or below the amount due, the collection frees the action in that branch and again at the end of the handler. Both calls decrement the active action count when the first free succeeds.
 
-Machine: [Pakt mit dem Tod (death pact) debt collection, action 0x8e](machines/actions/action-death-pact-collection.md) · Evidence: `GOLDTL 0x0057a180`, `GOLDTL 0x00546190`, `he_RunDeathPactCollection:20`, `he_RunDeathPactCollection:39`, `he_FreeAction:36` · Basis: byte-verified C source
+Machine: [Pakt mit dem Tod (death pact) debt collection, action 0x8e](machines/actions/action-death-pact-collection.md) · Evidence: `GOLDTL 0x0057a180`, `GOLDTL 0x00546190`, `he_RunDeathPactCollection:20`, `he_RunDeathPactCollection:39`, `he_FreeHandlungsEinheit:36` · Basis: byte-verified C source
 
 ### Dismissing the unload picker clears the selected good
 
@@ -278,7 +278,7 @@ Machine: [Schutzgeld (protection money) action](machines/actions/action-schutzge
 
 Cancelling the prompt or losing its referenced action or building frees and clears its action record. The handler then switches on the cleared state and enters the dialog setup again.
 
-Machine: [Schutzgeld (protection money) answer dialog](machines/actions/he-run-schutzgeld-dialog.md) · Evidence: `GOLDTL 0x00553110`, `GOLDTL 0x00546190`, `he_RunSchutzgeldMsg:15`, `he_RunSchutzgeldMsg:79`, `he_FreeAction:37` · Basis: byte-verified C source
+Machine: [Schutzgeld (protection money) answer dialog](machines/actions/he-run-schutzgeld-dialog.md) · Evidence: `GOLDTL 0x00553110`, `GOLDTL 0x00546190`, `he_RunSchutzgeldMsg:15`, `he_RunSchutzgeldMsg:79`, `he_FreeHandlungsEinheit:37` · Basis: byte-verified C source
 
 ### The protection demand formats text in only two languages
 
@@ -398,7 +398,7 @@ Machine: [Round change update](machines/game-rules/round-update.md) · Evidence:
 
 The city scans churches for an existing service action. Once it finds one, it keeps the found flag set for the rest of the scan, so later churches without a service receive no new action in that pass.
 
-Machine: [Gottesdienst (church service) with Predigt (sermon)](machines/actions/action-predigt.md) · Evidence: `GOLDTL 0x005471c0`, `he_EnsureCityBuilding0x2bActions:3`, `he_EnsureCityBuilding0x2bActions:9` · Basis: byte-verified C source
+Machine: [Gottesdienst (church service) with Predigt (sermon)](machines/actions/action-predigt.md) · Evidence: `GOLDTL 0x005471c0`, `he_SupervisorKirche:3`, `he_SupervisorKirche:9` · Basis: byte-verified C source
 
 ### The bank can receive two notices for one missing borrower
 
@@ -422,7 +422,7 @@ Machine: [Buildings, goods and the market](machines/game-rules/map-game-rules-ec
 
 State -1 or -2 frees and clears the aura record. The handler continues with the cleared building ID and can queue a second cancellation when its lookup fails.
 
-Machine: [Action 0x90 fog of horror pulses](machines/actions/action-0x90-building-aura.md) · Evidence: `GOLDTL 0x0057ad50`, `GOLDTL 0x00546190`, `he_RunAction0x90:6`, `he_RunAction0x90:14`, `he_FreeAction:37` · Basis: byte-verified C source
+Machine: [Action 0x90 fog of horror pulses](machines/actions/action-0x90-building-aura.md) · Evidence: `GOLDTL 0x0057ad50`, `GOLDTL 0x00546190`, `he_RunAction0x90:6`, `he_RunAction0x90:14`, `he_FreeHandlungsEinheit:37` · Basis: byte-verified C source
 
 ### The stench curse can improve a commoner's standing
 
@@ -578,7 +578,7 @@ Machine: [Person tooltip dialog](machines/ui/ui-d2-person-dialog.md) · Evidence
 
 When an action carries the active-list flag, the free routine searches the UI list first. If the pointer check fails it returns before clearing the action or decrementing the active count.
 
-Machine: [Action record lifecycle (he_ActionSlots)](machines/actions/action-record-lifecycle.md) · Evidence: `GOLDTL 0x00546190`, `he_FreeAction:13`, `he_FreeAction:19`, `he_FreeAction:36` · Basis: byte-verified C source
+Machine: [Action record lifecycle (he_ActionSlots)](machines/actions/action-record-lifecycle.md) · Evidence: `GOLDTL 0x00546190`, `he_FreeHandlungsEinheit:13`, `he_FreeHandlungsEinheit:19`, `he_FreeHandlungsEinheit:36` · Basis: byte-verified C source
 
 ### A width before %i builds an extra percent into the format
 
@@ -680,7 +680,7 @@ Machine: [Terrain, sky and light](machines/engine3d/map-engine3d-terrain.md) · 
 
 A party sends invitations to its selected guests, including player houses. If the player invitation reaches its first popup and the popup slot is created, GoldTL reads the unresolved host building at address 0x27 while preparing the message. The game faults when that address is unmapped.
 
-Machine: [Invitation (Fest guest invitation) event](machines/actions/action-invitation.md) · Evidence: `GOLDTL 0x0054b8cb`, `GOLDTL 0x0054b8f7`, `GOLDTL 0x0054b911`, `GOLDTL 0x0054bcab`, `GOLDTL 0x0054c1ad`, `he_CreateEventFromRequest:69` · Basis: read in the shipped program's code
+Machine: [Invitation (Fest guest invitation) event](machines/actions/action-invitation.md) · Evidence: `GOLDTL 0x0054b8cb`, `GOLDTL 0x0054b8f7`, `GOLDTL 0x0054b911`, `GOLDTL 0x0054bcab`, `GOLDTL 0x0054c1ad`, `he_AllocHandlungsEinheit:69` · Basis: read in the shipped program's code
 
 ### A missing raider can leave a patrol building with a stale fine
 

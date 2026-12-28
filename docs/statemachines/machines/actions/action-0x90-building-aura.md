@@ -46,7 +46,7 @@ stateDiagram-v2
 | 0 Pulsing | `0` | normal | One he_ApplyBuildingAura call per dispatch, next due in 30 minutes. |  |
 | -1 Finished or cancelled | `-1` | normal | The aura has no effect any more. Set 30 minutes after the fourth pulse, the record then stays 22 hours and blocks a new aura on the same building. Set through cm_SendSetHE(-1). The next dispatch frees the record. |  |
 | -2 Owner invalid | `-2` | normal | The character who cast the aura no longer exists, so the pulses stop. Set by he_CancelInvalidBuildingAction. |  |
-| Freed |  | final | The building is free of the aura and can be hit by a new one. he_FreeAction cleared the record. |  |
+| Freed |  | final | The building is free of the aura and can be hit by a new one. he_FreeHandlungsEinheit cleared the record. |  |
 
 ## Transitions
 
@@ -60,15 +60,15 @@ stateDiagram-v2
 | 5 | 0 Pulsing | tick | `pulses < 4` | 0 Pulsing | One pulse of the aura hits the building. The next one follows in half an hour. | `pulses++` | `he_ApplyBuildingAura` `gm_AddTime` `cm_SendSetHE` | `he_RunAction0x90:31` |
 | 6 | 0 Pulsing | tick |  | -1 Finished or cancelled | The dispatch 30 minutes after the fourth pulse applies nothing more: state -1 with due_time = now + 22 hours. |  | `gm_AddTime` `cm_SendSetHE` | `he_RunAction0x90:36` |
 | 7 | any state | cancel |  | -2 Owner invalid | The owner of this action no longer exists or its entity slot was reused. The framework marks the action as cancelled so the handler can clean up. Kind 0x90 is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction:41` |
-| 8 | -1 Finished or cancelled | tick |  | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_FreeAction` | `he_RunAction0x90:7` |
-| 9 | -2 Owner invalid | tick |  | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_FreeAction` | `he_RunAction0x90:7` |
+| 8 | -1 Finished or cancelled | tick |  | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_FreeHandlungsEinheit` | `he_RunAction0x90:7` |
+| 9 | -2 Owner invalid | tick |  | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_FreeHandlungsEinheit` | `he_RunAction0x90:7` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `create` | he_StartAction0x90 | Create handler, run once by he_CreateEventFromRequest. |
-| `tick` | he_RunDueActions dispatch | One call of the dispatch handler, made when gm_GameTime has passed due_time (+0x52). |
+| `create` | he_StartAction0x90 | Create handler, run once by he_AllocHandlungsEinheit. |
+| `tick` | he_Update dispatch | One call of the dispatch handler, made when gm_GameTime has passed due_time (+0x52). |
 | `cancel` | he_CancelInvalidBuildingAction | The owner entity slot no longer matches the record or is empty: the framework writes action_state = -2 and due_time = now before the next dispatch. |
 
 ## Variables
@@ -94,4 +94,4 @@ stateDiagram-v2
 
 ## Notes
 
-- he_RunAction0x90:6-14 has no return after he_FreeAction: the handler goes on to read flags and, on the driving peer, writes due_time into the cleared record and may call cm_SendSetHE(-1) for a record whose kind is now 0. The model stops at freed.
+- he_RunAction0x90:6-14 has no return after he_FreeHandlungsEinheit: the handler goes on to read flags and, on the driving peer, writes due_time into the cleared record and may call cm_SendSetHE(-1) for a record whose kind is now 0. The model stops at freed.

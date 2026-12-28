@@ -49,7 +49,7 @@ stateDiagram-v2
 | 0 Spreading | `0` | normal | The pamphlet is going around town and reaches a group of people every hour. +0xc4 = current slot (random start), +0xc8 = step from ai_SlotSearchStepTable, +0xd0 = owner's skill 4. |  |
 | -1 Finished or cancelled | `-1` | normal | The campaign has run its course or was refused. Set through cm_SendSetHE(-1). The next dispatch frees the record. |  |
 | -2 Owner invalid | `-2` | normal | The author of the pamphlet is gone or dead. Set by he_CancelInvalidBuildingAction. |  |
-| Freed |  | final | The campaign is over; the favor already lost is not given back. he_FreeAction cleared the record. |  |
+| Freed |  | final | The campaign is over; the favor already lost is not given back. he_FreeHandlungsEinheit cleared the record. |  |
 
 ## Transitions
 
@@ -66,15 +66,15 @@ stateDiagram-v2
 | 8 | 0 Spreading | tick | `remaining > 0` | 0 Spreading | The pamphlet reaches up to 16 more townspeople, who now like the victim less. For each person the favor delta = (int)(-gm_BlendWeights(owner skill, person skill 4) * 10 + 1) * mult, with mult = 2 when the owner holds special object 0x2c5. The loop stops after 16 slots; due_time = now + 1 hour is written, see notes. | `remaining = max(remaining - 16, 0)`<br>`batches++` | `gm_BlendWeights` `gm_GetEntitySkill` `cm_RequestCopyEntityData` `gm_AddTime` | `he_RunAction53:65` |
 | 9 | 0 Spreading | tick |  | 0 Spreading | Everybody in town has been reached, but the 24 hours are not over. The campaign sleeps for 1 hour and checks again. |  | `gm_AddTime` | `he_RunAction53:65` |
 | 10 | any state | cancel |  | -2 Owner invalid | The author of the pamphlet is gone or dead, so the campaign stops. Kind 0x35 is in the list of kinds also cancelled when the owner's health is <= 0. |  |  | `he_CancelInvalidBuildingAction:41` |
-| 11 | -1 Finished or cancelled | tick |  | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_FreeAction` | `he_RunAction53:15` |
-| 12 | -2 Owner invalid | tick |  | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_FreeAction` | `he_RunAction53:15` |
+| 11 | -1 Finished or cancelled | tick |  | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_FreeHandlungsEinheit` | `he_RunAction53:15` |
+| 12 | -2 Owner invalid | tick |  | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_FreeHandlungsEinheit` | `he_RunAction53:15` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `create` | he_StartPamphlet | Create handler, run once by he_CreateEventFromRequest. |
-| `tick` | he_RunDueActions dispatch | One call of the dispatch handler, made when gm_GameTime has passed due_time (+0x52). |
+| `create` | he_StartPamphlet | Create handler, run once by he_AllocHandlungsEinheit. |
+| `tick` | he_Update dispatch | One call of the dispatch handler, made when gm_GameTime has passed due_time (+0x52). |
 | `cancel` | he_CancelInvalidBuildingAction | The owner entity slot no longer matches or is dead: the framework writes action_state = -2 and due_time = now before the next dispatch. |
 
 ## Variables
@@ -106,4 +106,4 @@ stateDiagram-v2
 ## Notes
 
 - The first dispatch comes 1 minute after creation. After each batch he_RunAction53:63-66 sets due_time = now + 1 hour while the end time has not passed, so about 25 * 16 = 400 of the 768 slots are reached before the 24 hours end. This reading is from the matched C (RELOC) and was not cross-checked in the binary.
-- On a replica the create handler initialises nothing; the state stays 0 from he_CreateEventFromRequest and the handler returns at he_RunAction53:18 until cm_ExSetHE delivers -1.
+- On a replica the create handler initialises nothing; the state stays 0 from he_AllocHandlungsEinheit and the handler returns at he_RunAction53:18 until cm_ExSetHE delivers -1.

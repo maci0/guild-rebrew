@@ -5373,7 +5373,7 @@ int ls_LoadActionsAndEvents(void* S)
 	int i;
 	int j;
 
-	he_FreeAllActions();
+	he_KillAll();
 	if (!ls_memread(&cnt, 4, 1, S)) {
 		return 0;
 	}
@@ -6002,7 +6002,7 @@ typedef struct {
 } Ent525670;
 
 int he_StartHandlungSearch(int, int, int);
-void d3_UpdateBuildStageMeshes(char*);
+void he_UpdateBuildingSide(char*);
 
 /* Relink the world state after loading a savegame: the ids stored in the entity, object, action,
  * deal and command tables become pointers again, the objects are chained to their parents, and the
@@ -6138,7 +6138,7 @@ unsigned int gm_RebuildLoadedReferences(void)
 
 				gm_ResolveEntityById((void**) &building, 0, 0, *(int*) ((char*) action + 0xb8));
 				if (building) {
-					d3_UpdateBuildStageMeshes((char*) action);
+					he_UpdateBuildingSide((char*) action);
 				}
 			}
 			else if (action->kind == 0xf) {

@@ -350,7 +350,7 @@
       "to": "sync-b-wait",
       "guard": "net_game",
       "calls": [
-        "he_SumEventCostsForSubject",
+        "he_GetCreditsCosts",
         "cm_RequestTransferCurrencyNoKill",
         "rndv_AllocRandomEvents",
         "cm_RequestSysMessage",
@@ -363,7 +363,7 @@
       "from": "settle",
       "to": "restore",
       "calls": [
-        "he_SumEventCostsForSubject",
+        "he_GetCreditsCosts",
         "cm_RequestTransferCurrencyNoKill",
         "rndv_AllocRandomEvents",
         "cm_RequestSysMessage"

@@ -62,7 +62,7 @@ stateDiagram-v2
 | 3 Send back | `3` | normal | Entered with a wait of 10 minutes, the gathering time. |  |
 | 4 Walking back | `4` | normal | The workers are walking back to their building with the herbs. |  |
 | -1 / -2 Ending | `-1` | normal | Written by states 1 to 3 on failure or from outside. |  |
-| Freed |  | final | The gathering trip is over, with or without herbs. he_FreeAction released the record. |  |
+| Freed |  | final | The gathering trip is over, with or without herbs. he_FreeHandlungsEinheit released the record. |  |
 
 ## Transitions
 
@@ -72,23 +72,23 @@ stateDiagram-v2
 | 1 | 2 Walking to site | tick | `!open` | 2 Walking to site | Closed hours: the workers pause and the action checks again in 5 minutes. |  | `gm_AddTime` | `0x0056032b` |
 | 2 | 3 Send back | tick | `!open` | 3 Send back | Closed hours: the workers pause and the action checks again in 5 minutes. |  | `gm_AddTime` | `0x0056032b` |
 | 3 | 4 Walking back | tick | `!open` | 4 Walking back | Closed hours: the workers pause and the action checks again in 5 minutes. |  | `gm_AddTime` | `0x0056032b` |
-| 4 | 1 Find site | tick | `!valid` | Freed | The record has no house or no owner, so it is freed at once. |  | `he_FreeAction` | `0x005602e8` |
-| 5 | 2 Walking to site | tick | `!valid` | Freed | The record has no house or no owner, so it is freed at once. |  | `he_FreeAction` | `0x005602e8` |
-| 6 | 3 Send back | tick | `!valid` | Freed | The record has no house or no owner, so it is freed at once. |  | `he_FreeAction` | `0x005602e8` |
-| 7 | 4 Walking back | tick | `!valid` | Freed | The record has no house or no owner, so it is freed at once. |  | `he_FreeAction` | `0x005602e8` |
-| 8 | -1 / -2 Ending | tick |  | Freed | The opening hours test is skipped. If the house is valid and the building exists every remaining worker is sent back to it (target object +0xb0, tag str_Kraeuter). Free. |  | `gm_StartFilteredEntitySearch` `cm_SendCancelCharacterActions` `ch_StartMovement` `he_FreeAction` | `0x00560904` |
+| 4 | 1 Find site | tick | `!valid` | Freed | The record has no house or no owner, so it is freed at once. |  | `he_FreeHandlungsEinheit` | `0x005602e8` |
+| 5 | 2 Walking to site | tick | `!valid` | Freed | The record has no house or no owner, so it is freed at once. |  | `he_FreeHandlungsEinheit` | `0x005602e8` |
+| 6 | 3 Send back | tick | `!valid` | Freed | The record has no house or no owner, so it is freed at once. |  | `he_FreeHandlungsEinheit` | `0x005602e8` |
+| 7 | 4 Walking back | tick | `!valid` | Freed | The record has no house or no owner, so it is freed at once. |  | `he_FreeHandlungsEinheit` | `0x005602e8` |
+| 8 | -1 / -2 Ending | tick |  | Freed | The opening hours test is skipped. If the house is valid and the building exists every remaining worker is sent back to it (target object +0xb0, tag str_Kraeuter). Free. |  | `gm_StartFilteredEntitySearch` `cm_SendCancelCharacterActions` `ch_StartMovement` `he_FreeHandlungsEinheit` | `0x00560904` |
 | 9 | 1 Find site | tick | `!building_found \|\| !site_found` | -1 / -2 Ending | The workers' building is gone or there is no place to gather herbs, so nobody sets out. action_state = -1. |  | `gm_StartFilteredEntitySearch` `gm_FindNextFilteredEntity` | `0x005603ef` |
 | 10 | 1 Find site | tick | `building_found && site_found` | 2 Walking to site | Pick the site with the smallest distance to the building, store its id at +0xb4, send every worker there, action_state++. |  | `d3r_World` `gm_FindNextFilteredEntity` `cm_SendCancelCharacterActions` `ch_StartMovement` | `0x00560461` |
 | 11 | 2 Walking to site | tick | `!site_found` | -1 / -2 Ending | The gathering site vanished while the workers were walking to it, so the trip is broken off. action_state = -1. |  |  | `0x00560486` |
 | 12 | 2 Walking to site | tick | `site_found && !all_arrived` | 2 Walking to site | At least one worker has not reached the site, so the others wait. action_state stays 2, next check in 5 minutes. |  | `gm_IsEntityAtBuilding` `gm_AddTime` | `0x005604e3` |
 | 13 | 2 Walking to site | tick | `site_found && all_arrived` | 3 Send back | All workers are at the site and start gathering herbs, which takes 10 minutes. action_state = 3, +0x52 += 10 minutes. |  | `gm_AddTime` | `0x005604d5` |
 | 14 | 3 Send back | tick | `!building_found` | -1 / -2 Ending | The workers' building is gone, so there is nowhere to bring the herbs and the trip is broken off. action_state = -1. |  |  | `0x00560509` |
-| 15 | 3 Send back | tick | `building_found && !any_worker` | Freed | None of the workers exists any more, so nobody can bring herbs home and the record is freed. |  | `he_FreeAction` | `0x00560588` |
+| 15 | 3 Send back | tick | `building_found && !any_worker` | Freed | None of the workers exists any more, so nobody can bring herbs home and the record is freed. |  | `he_FreeHandlungsEinheit` | `0x00560588` |
 | 16 | 3 Send back | tick | `building_found && any_worker` | 4 Walking back | The gathering time is over and the workers walk home with the herbs (target object +0xb0). action_state = 4, next check in 5 minutes. |  | `cm_SendCancelCharacterActions` `ch_StartMovement` `gm_AddTime` | `0x0056058e` |
-| 17 | 4 Walking back | tick | `!building_found` | Freed | The home building is gone, so the herbs are lost and the record is freed. |  | `he_FreeAction` | `0x005605ae` |
+| 17 | 4 Walking back | tick | `!building_found` | Freed | The home building is gone, so the herbs are lost and the record is freed. |  | `he_FreeHandlungsEinheit` | `0x005605ae` |
 | 18 | 4 Walking back | tick | `building_found && !all_arrived` | 4 Walking back | A worker is still on the way: retry in 5 minutes (shared block at 0x0056058e). |  | `gm_IsEntityAtBuilding` `gm_AddTime` | `0x005605e1` |
-| 19 | 4 Walking back | tick | `building_found && all_arrived && !storage_found` | Freed | Workers are released from the action; no storage object, so nothing is stored. |  | `he_AssignActionSlot` `gm_ff_Objekt` `he_FreeAction` | `0x00560650` |
-| 20 | 4 Walking back | tick | `building_found && all_arrived && storage_found` | Freed | Release the workers, compute the amount, cm_SendSellObjekt when something fits, and show message 0x5ec to a player house whose building owner is absent or has bit 0 of +0x1b4 clear (see character-script-flag). Free. | `stored = amount`<br>`text_id = amount ? 0x1802 : 0x1804` | `he_AssignActionSlot` `gm_GetSeason` `gm_GetBuildingTechEffect` `gm_RandomMod` `gm_eval_SlotVoll` `gm_FindBuildingOwner` `cm_SendSellObjekt` `io_sprintf` `he_MessageBoxQuickjump` `he_FreeAction` | `0x00560882` |
+| 19 | 4 Walking back | tick | `building_found && all_arrived && !storage_found` | Freed | Workers are released from the action; no storage object, so nothing is stored. |  | `he_AssignActionSlot` `gm_ff_Objekt` `he_FreeHandlungsEinheit` | `0x00560650` |
+| 20 | 4 Walking back | tick | `building_found && all_arrived && storage_found` | Freed | Release the workers, compute the amount, cm_SendSellObjekt when something fits, and show message 0x5ec to a player house whose building owner is absent or has bit 0 of +0x1b4 clear (see character-script-flag). Free. | `stored = amount`<br>`text_id = amount ? 0x1802 : 0x1804` | `he_AssignActionSlot` `gm_GetSeason` `gm_GetBuildingTechEffect` `gm_RandomMod` `gm_eval_SlotVoll` `gm_FindBuildingOwner` `cm_SendSellObjekt` `io_sprintf` `he_MessageBoxQuickjump` `he_FreeHandlungsEinheit` | `0x00560882` |
 | 21 | 1 Find site | cancel |  | -1 / -2 Ending | The trip is called off before the workers leave. Outside code writes -1 (he_AssignActionSlot, when a worker is taken off the action) or -2 (scheduler, when the acting house is gone). |  |  | `0x00560317` |
 | 22 | 2 Walking to site | cancel |  | -1 / -2 Ending | The trip is called off while the workers walk to the site. Outside code writes -1 (he_AssignActionSlot, when a worker is taken off the action) or -2 (scheduler, when the acting house is gone). |  |  | `0x00560317` |
 | 23 | 3 Send back | cancel |  | -1 / -2 Ending | The trip is called off while the workers gather. Outside code writes -1 or -2; the scheduler writes -2 when the acting house is gone. |  |  | `0x00560317` |

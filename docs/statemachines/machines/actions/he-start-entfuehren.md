@@ -33,7 +33,7 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| Record filled, action_state 0 |  | initial | The game has just accepted the request and reserved an action slot; nothing specific to this action has happened yet. he_CreateEventFromRequest has copied the request into a free slot, set action_state 0 and pending_command_id -1. |  |
+| Record filled, action_state 0 |  | initial | The game has just accepted the request and reserved an action slot; nothing specific to this action has happened yet. he_AllocHandlungsEinheit has copied the request into a free slot, set action_state 0 and pending_command_id -1. |  |
 | -1 Written directly | `-1` | final | The Entfuehren (kidnapping) cannot go ahead and is marked to cancel itself on its first step, where he_RunEntfuehren sees -1. |  |
 | 0 Armed | `0` | final | The kidnapping is accepted and its per-step handler starts almost immediately. |  |
 
@@ -49,7 +49,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `create` | create handler call | he_CreateEventFromRequest calls the kind's create handler once, right after it fills the new record (he_CreateEventFromRequest:70). |
+| `create` | create handler call | he_AllocHandlungsEinheit calls the kind's create handler once, right after it fills the new record (he_AllocHandlungsEinheit:70). |
 
 ## Variables
 
@@ -58,7 +58,7 @@ stateDiagram-v2
 | `duplicate` | input | bool | 0 |  | Another kind 0x3c record with the same f_b4 (building) or the same f_ac (victim) exists. |
 | `building_occupied` | input | bool | 0 |  | The f_b4 building exists and its captive slot +0x65 holds an entity id (not -1): it already holds a hostage. |
 | `victim_flag_1b1` | input | bool | 0 |  | The f_ac entity exists and its hours-blocked counter (byte +0x1b1) is nonzero: the victim is already held captive or serving a sentence. |
-| `requested_state` | output | int | 0 |  | action_state value requested with cm_SendSetHE or written directly. 0 is also the value he_CreateEventFromRequest stores before the create handler runs. |
+| `requested_state` | output | int | 0 |  | action_state value requested with cm_SendSetHE or written directly. 0 is also the value he_AllocHandlungsEinheit stores before the create handler runs. |
 
 ## Sources
 

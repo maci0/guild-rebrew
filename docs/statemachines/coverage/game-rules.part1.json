@@ -578,7 +578,7 @@
     "reason": "Not in the candidate list; edge table test used by ain_WSExecCommand."
   },
   {
-    "functions": ["d3_AnimateBuildStage"],
+    "functions": ["GebBauScriptCallback"],
     "verdict": "part-of",
     "machine": "hausbau-action",
     "reason": "Not in the candidate list; completion callback of the lot clearing scripts."

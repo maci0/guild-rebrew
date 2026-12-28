@@ -36,7 +36,7 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| Record filled, action_state 0 |  | initial | The game has just accepted the request and reserved an action slot; nothing specific to this action has happened yet. he_CreateEventFromRequest has copied the request into a free slot, set action_state 0 and pending_command_id -1. |  |
+| Record filled, action_state 0 |  | initial | The game has just accepted the request and reserved an action slot; nothing specific to this action has happened yet. he_AllocHandlungsEinheit has copied the request into a free slot, set action_state 0 and pending_command_id -1. |  |
 | 0 Seeded, no decision | `0` | final | This copy of the record is not the one that decides (flags & 2 clear), so the handler sets only action_state 0, no timing, and the record waits for the deciding side. |  |
 | -1 Cancel requested | `-1` | final | The Werbung (courtship) cannot start; the action cancels itself two minutes later. Due time now + 2 minutes. |  |
 | 0 Requested: courtship running | `0` | final | The courtship is running: step count and random event scores are fixed, and the first step is due in one day. Due time now + 24 hours, f_56 = 8, f_58 = 0, byte +0xb8 = 0, byte +0xb9 = gm_CalcWerbungSteps(f_ac, f_b0), bytes +0xba and +0xbb = 0, pending_command_id = -1. |  |
@@ -54,7 +54,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `create` | create handler call | he_CreateEventFromRequest calls the kind's create handler once, right after it fills the new record (he_CreateEventFromRequest:70). |
+| `create` | create handler call | he_AllocHandlungsEinheit calls the kind's create handler once, right after it fills the new record (he_AllocHandlungsEinheit:70). |
 
 ## Variables
 
@@ -63,7 +63,7 @@ stateDiagram-v2
 | `host` | input | bool | 1 |  | flags & 2 at +0x78 of the action record: this peer created the action. Set only on the peer that issued the create request. Requesters put bit 2 in the request (for example amt_SendAction0x45:13); cm_ExCreateEvent:19-22 replaces it by bit 4 (replica) on a networked client that runs the create command without a status cell, and cm_ExecCommand passes a status cell only for commands this client queued itself (cm_ExecCommand:77-82). Without a network socket (cm_ExCreateEvent:10) the bit stays as requested. Only records with this bit run the decision part of the handler. |
 | `valid_pair` | input | bool | 1 |  | Both records found and their gender bytes differ. |
 | `suitor_is_courted` | input | bool | 0 |  | A kind 0x41 record whose f_b0 equals the suitor's entity id exists. |
-| `requested_state` | output | int | 0 |  | action_state value requested with cm_SendSetHE or written directly. 0 is also the value he_CreateEventFromRequest stores before the create handler runs. |
+| `requested_state` | output | int | 0 |  | action_state value requested with cm_SendSetHE or written directly. 0 is also the value he_AllocHandlungsEinheit stores before the create handler runs. |
 
 ## Sources
 

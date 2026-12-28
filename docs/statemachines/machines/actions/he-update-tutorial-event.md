@@ -45,13 +45,13 @@ stateDiagram-v2
 | 0 Open tutorial dialog | `0` | normal | The tutorial is about to begin. The next call in the world view opens the tutorial main dialog. |  |
 | 1 Run tutorial steps | `1` | normal | Each call runs d2_StepTutorialStateMachine once. |  |
 | 2 Clean up and exit | `2` | normal | The tutorial is finished or its main dialog could not be opened. The game tears the tutorial down and leaves the running game. |  |
-| Freed |  | final | The tutorial is over or could not be started. he_FreeAction released the record. |  |
+| Freed |  | final | The tutorial is over or could not be started. he_FreeHandlungsEinheit released the record. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Created | start | `bind_failed` | Freed | Tutorial mode is not active, so the tutorial UI cannot take the record and it is discarded. |  | `d2_BindTutorialAction` `he_FreeAction` | `he_StartTutorialEvent:4` |
+| 0 | Created | start | `bind_failed` | Freed | Tutorial mode is not active, so the tutorial UI cannot take the record and it is discarded. |  | `d2_BindTutorialAction` `he_FreeHandlungsEinheit` | `he_StartTutorialEvent:4` |
 | 1 | Created | start |  | 0 Open tutorial dialog | Tutorial mode is active: the tutorial UI stores this record and the tutorial can start. |  | `d2_BindTutorialAction` | `he_StartTutorialEvent:7` |
 | 2 | 0 Open tutorial dialog | step | `!in_hud` | 0 Open tutorial dialog | The player is not in the world view, so the tutorial dialog is not opened yet. |  |  | `he_UpdateTutorialEvent:3` |
 | 3 | 0 Open tutorial dialog | step | `open_ret` | 2 Clean up and exit | The tutorial main dialog could not be opened (no bound action, popup already open, or popup creation failed), so the tutorial is closed without lessons. action_state = (ret != 0) + 1, here 2. |  | `d2_OpenTutorialMainDialog` | `he_UpdateTutorialEvent:18` |
@@ -60,7 +60,7 @@ stateDiagram-v2
 | 6 | 1 Run tutorial steps | step | `!tutorial_done` | 1 Run tutorial steps | The tutorial lesson is still in progress. |  | `d2_StepTutorialStateMachine` | `he_UpdateTutorialEvent:13` |
 | 7 | 1 Run tutorial steps | step |  | 2 Clean up and exit | The tutorial step machine reports that the last lesson is done. |  | `d2_StepTutorialStateMachine` | `he_UpdateTutorialEvent:14` |
 | 8 | 2 Clean up and exit | step | `!in_hud` | 2 Clean up and exit | The player is not in the world view, so the exit waits. |  |  | `he_UpdateTutorialEvent:3` |
-| 9 | 2 Clean up and exit | step |  | Freed | The tutorial is closed and the player leaves the running game. main_ExitGameLoopFlag is set and the frame handler switched to main_RunGameLoop. |  | `d2_CleanupTutorialAction` `d2_ResetTutorialStep` `he_FreeAction` `main_ExitToFrameHandler` | `he_UpdateTutorialEvent:8` |
+| 9 | 2 Clean up and exit | step |  | Freed | The tutorial is closed and the player leaves the running game. main_ExitGameLoopFlag is set and the frame handler switched to main_RunGameLoop. |  | `d2_CleanupTutorialAction` `d2_ResetTutorialStep` `he_FreeHandlungsEinheit` `main_ExitToFrameHandler` | `he_UpdateTutorialEvent:8` |
 
 ## Events
 

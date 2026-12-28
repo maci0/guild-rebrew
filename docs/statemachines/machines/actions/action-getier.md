@@ -41,7 +41,7 @@ stateDiagram-v2
 | 0 Send workers | `0` | initial | The workers picked to catch vermin are about to go. he_StartGetier assigned the +0xac workers listed at +0x8c to the action and set +0x52 to +0x44 plus 1 minute. |  |
 | 1 Waiting | `1` | normal | The workers are out catching; the action waits for the random delay to pass. |  |
 | -1 / -2 Ending | `-1` | normal | Written by state 1 (-1) or from outside. |  |
-| Freed |  | final | The hunt is over and the workers are free. he_FreeAction released the record. |  |
+| Freed |  | final | The hunt is over and the workers are free. he_FreeHandlungsEinheit released the record. |  |
 
 ## Transitions
 
@@ -52,7 +52,7 @@ stateDiagram-v2
 | 2 | 1 Waiting | tick | `due && !building_found` | -1 / -2 Ending | The home building no longer exists, so the catch is dropped and the action ends. |  | `gm_StartFilteredEntitySearch` | `he_RunGetierFangen:64` |
 | 3 | 1 Waiting | tick | `due && building_found && !storage_found` | -1 / -2 Ending | The building has no storage object for the catch, so nothing is delivered and the action ends. |  | `gm_ff_Objekt` `gm_FindBuildingPrimarySlot` | `he_RunGetierFangen:72` |
 | 4 | 1 Waiting | tick | `due && building_found && storage_found` | -1 / -2 Ending | The catch is brought into the building's storage and the owner is told. cm_SendSellObjekt(object, -1, goods at +0xae, quantity, town, 0), then the message when notify holds. | `quantity = roll + 5`<br>`message_shown = notify` | `gm_FindBuildingOwner` `gm_GetBuildingTechEffect` `gm_RandomMod` `cm_SendSellObjekt` `io_sprintf` `he_MessageBoxQuickjump` | `he_RunGetierFangen:103` |
-| 5 | -1 / -2 Ending | tick |  | Freed | Release every listed worker from the action slot, then free. |  | `gm_LookupEntityRecordById` `he_AssignActionSlot` `he_FreeAction` | `he_RunGetierFangen:53` |
+| 5 | -1 / -2 Ending | tick |  | Freed | Release every listed worker from the action slot, then free. |  | `gm_LookupEntityRecordById` `he_AssignActionSlot` `he_FreeHandlungsEinheit` | `he_RunGetierFangen:53` |
 | 6 | 0 Send workers | cancel |  | -1 / -2 Ending | The hunt is called off before the workers set out. Other code writes -1 or -2. |  |  | `he_RunGetierFangen:40` |
 | 7 | 1 Waiting | cancel |  | -1 / -2 Ending | The hunt is called off while the workers are out, so there is no catch. Other code writes -1 or -2. |  |  | `he_RunGetierFangen:40` |
 

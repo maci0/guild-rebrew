@@ -83,7 +83,7 @@
     {
       "id": "tick",
       "label": "RunSimUnfall() / RunSimKrankheiten()",
-      "doc": "Run handler, called by he_RunDueActions once the due time has passed."
+      "doc": "Run handler, called by he_Update once the due time has passed."
     },
     {
       "id": "cancel",
@@ -142,7 +142,7 @@
       "to": "freed",
       "event": "tick",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "RunSimUnfall:14",
       "doc": "A cancelled sweep is freed without rolling anything."

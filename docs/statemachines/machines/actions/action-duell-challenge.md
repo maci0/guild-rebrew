@@ -41,7 +41,7 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| Record allocated |  | initial | The blackmail has just been ordered and nothing has taken effect yet. he_CreateEventFromRequest has filled the record with action_state 0. The create handler overwrites it with 2 at once. |  |
+| Record allocated |  | initial | The blackmail has just been ordered and nothing has taken effect yet. he_AllocHandlungsEinheit has filled the record with action_state 0. The create handler overwrites it with 2 at once. |  |
 | 2 Pressure until due | `2` | normal | The victim is under pressure. Bits 0x100 and 0x200 mark the pair and nothing else happens until due_time. Peers without flags & 2 stay here until cm_ExSetHE delivers -1. |  |
 | -1 Ended | `-1` | normal | The blackmail is over or was rejected at the start. Set by cm_SendSetHE(-1). On the next dispatch the driving peer clears bit 0x100 on the blackmailer and 0x200 on the victim and frees the record. After a rejection those bits belong to the other kind 0x45 action that caused it, so that action loses its marks while it keeps running. |  |
 | -2 Cancelled by framework | `-2` | normal | The blackmailer stopped being valid while the pair was marked. Handled like a normal end: marks removed, record freed. |  |
@@ -57,16 +57,16 @@ stateDiagram-v2
 | 3 | Record allocated | create | `mode == 0` | 2 Pressure until due | The blackmail begins and lasts 96 hours. Message 0x1d5b to a player victim, crime 0x16 recorded, cm_RequestCopyEntityData(actor, target, 0x34, 1) raises the victim's favor toward the blackmailer by 52, up to three evidence links the blackmailer holds against the victim are cleared (gs_CollectEvidenceForTarget, cm_RequestClearEvidenceLink), mission counter 0xb for a player actor (entity_state 6), 2 action points spent. | `delay_hours = 96`<br>`actor_ap_delta = -2`<br>`bits_set = 1` | `gm_LookupEntityRecordById` `gm_AddTime` `io_sprintf` `he_PostEntityMessage` `gm_TryRecordCrime` `cm_RequestCopyEntityData` `gs_CollectEvidenceForTarget` `gm_GenerateShuffledIndices` `cm_RequestClearEvidenceLink` `gm_IncrementMissionActionCount` `cm_RequestChangeBits` `cm_RequestModifyHealth` | `he_StartDuellChallenge:37` |
 | 4 | 2 Pressure until due | tick | `authority` | -1 Ended | The waiting time is over, the pair is free again and the victim learns that the pressure has ended. Clears 0x100 on the actor and 0x200 on the target when found. With both found: mode 1 posts text 0x1e19 and mode 2 text 0x1e20 to a player victim; any other mode lowers the victim's favor toward the blackmailer by 104 with cm_RequestCopyEntityData(actor, target, -0x68, 1) and posts 0x1d5d and 0x1d5c. Then due_time = now + 2 minutes and cm_SendSetHE(-1). | `bits_set = 0` | `gm_LookupEntityRecordById` `cm_RequestChangeBits` `cm_RequestCopyEntityData` `io_sprintf` `he_PostEntityMessage` `gm_AddTime` `cm_SendSetHE` | `he_RunDuellChallenge:22` |
 | 5 | 2 Pressure until due | tick | `!authority` | 2 Pressure until due | This peer leaves the pair alone and waits for the driving peer to end the blackmail. There is no work without flags & 2. |  |  | `he_RunDuellChallenge:23` |
-| 6 | -1 Ended | tick |  | Record freed | With flags & 2 bit 0x100 is cleared on the blackmailer and 0x200 on the victim, whoever set them, then he_FreeAction. When this record was rejected at creation it never set the bits, so this removes the marks of the running action that blocked it, and the pair can be pressed again. | `bits_set = 0` | `gm_LookupEntityRecordById` `cm_RequestChangeBits` `he_FreeAction` | `he_RunDuellChallenge:9` |
-| 7 | -2 Cancelled by framework | tick |  | Record freed | Cleanup after a framework cancel: the driving peer removes the pair's marker bits so both can take part in a new kind 0x45 action, then the record is freed. | `bits_set = 0` | `gm_LookupEntityRecordById` `cm_RequestChangeBits` `he_FreeAction` | `he_RunDuellChallenge:8` |
+| 6 | -1 Ended | tick |  | Record freed | With flags & 2 bit 0x100 is cleared on the blackmailer and 0x200 on the victim, whoever set them, then he_FreeHandlungsEinheit. When this record was rejected at creation it never set the bits, so this removes the marks of the running action that blocked it, and the pair can be pressed again. | `bits_set = 0` | `gm_LookupEntityRecordById` `cm_RequestChangeBits` `he_FreeHandlungsEinheit` | `he_RunDuellChallenge:9` |
+| 7 | -2 Cancelled by framework | tick |  | Record freed | Cleanup after a framework cancel: the driving peer removes the pair's marker bits so both can take part in a new kind 0x45 action, then the record is freed. | `bits_set = 0` | `gm_LookupEntityRecordById` `cm_RequestChangeBits` `he_FreeHandlungsEinheit` | `he_RunDuellChallenge:8` |
 | 8 | any state | cancel |  | -2 Cancelled by framework | The framework found the action's owner gone or dead and marked the record cancelled so the handler cleans up on its next call. |  |  | `he_CancelInvalidBuildingAction:41` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `create` | he_StartDuellChallenge() | Create handler, called once from he_CreateEventFromRequest. |
-| `tick` | he_RunDuellChallenge() | Dispatch call from he_RunDueActions once due_time has passed. |
+| `create` | he_StartDuellChallenge() | Create handler, called once from he_AllocHandlungsEinheit. |
+| `tick` | he_RunDuellChallenge() | Dispatch call from he_Update once due_time has passed. |
 | `cancel` | he_CancelInvalidBuildingAction() | The framework writes action_state = -2 when the owner entity is gone or dead (kind 0x45 is in its list). |
 
 ## Variables

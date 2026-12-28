@@ -58,10 +58,10 @@ stateDiagram-v2
 | 0 | Record allocated | create |  | 0 Trying to conceive | A couple starts trying for a child, with no chance built up yet. action_state = 0, +0xac = 0. | `gestation = 0` |  | `he_InitAction0x5d:3` |
 | 1 | any state | cancel |  | -2 Owner invalid | The owner entity of the action no longer exists or was replaced. The framework marks the record so the handler removes it on this dispatch. Kind 0x5d is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction:41` |
 | 2 | any state | abort |  | -1 Cancelled (not handled) | Another part of the game cancels this action. The handler sees the cancel value on its next dispatch. |  |  | `cm_ExSetHE:19` |
-| 3 | any state | tick | `!couple_ok` | Record freed | Checks at 0x00551413, 0x0055141e and 0x00551429 jump to he_FreeAction at 0x0055163b. |  | `gm_LookupEntityRecordById` `he_FreeAction` | `0x00551413` |
-| 4 | -2 Owner invalid | tick |  | Record freed | The cancelled action is removed and its record slot released. |  | `he_FreeAction` | `0x00551435` |
+| 3 | any state | tick | `!couple_ok` | Record freed | Checks at 0x00551413, 0x0055141e and 0x00551429 jump to he_FreeHandlungsEinheit at 0x0055163b. |  | `gm_LookupEntityRecordById` `he_FreeHandlungsEinheit` | `0x00551413` |
+| 4 | -2 Owner invalid | tick |  | Record freed | The cancelled action is removed and its record slot released. |  | `he_FreeHandlungsEinheit` | `0x00551435` |
 | 5 | -1 Cancelled (not handled) | tick |  | -1 Cancelled (not handled) | The cancelled cycle brings no more children, but its record stays while both spouses live. The handler returns without freeing. |  |  | `0x00551446` |
-| 6 | 0 Trying to conceive | tick | `children == 5` | Record freed | The family already has five living children, the maximum. The cycle ends for good. |  | `he_FreeAction` | `0x005515ad` |
+| 6 | 0 Trying to conceive | tick | `children == 5` | Record freed | The family already has five living children, the maximum. The cycle ends for good. |  | `he_FreeHandlungsEinheit` | `0x005515ad` |
 | 7 | 0 Trying to conceive | tick | `conceive_roll` | 1 Pregnant | The wife becomes pregnant. action_state = 1, day field of the due time (+0x52) += 1, +0xac = 0. | `gestation = 0` | `gm_RandomFloat01` | `0x005515fd` |
 | 8 | 0 Trying to conceive | tick |  | 0 Trying to conceive | No pregnancy this time, but the chance grows for the next try. +0xac += f * 0.1. The due time is not changed. |  | `gm_RandomFloat01` | `0x0055161a` |
 | 9 | 1 Pregnant | tick | `gestation < 3` | 1 Pregnant | The pregnancy goes on for another day. +0xac += 1.0 and day field of the due time += 1. | `gestation++` |  | `0x00551559` |
@@ -71,8 +71,8 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `create` | he_CreateEventFromRequest | The create handler runs once when the record is allocated, with action_state = 0. |
-| `tick` | dispatch from he_RunDueActions | One call of the dispatch handler. he_RunDueActions calls it when the record's due time (+0x52) has passed. |
+| `create` | he_AllocHandlungsEinheit | The create handler runs once when the record is allocated, with action_state = 0. |
+| `tick` | dispatch from he_Update | One call of the dispatch handler. he_Update calls it when the record's due time (+0x52) has passed. |
 | `cancel` | he_CancelInvalidBuildingAction writes -2 | Before a dispatch the framework sets action_state = -2 and due time = now when the owner entity slot no longer matches, is type 0xf, or (for listed kinds) has health <= 0. |
 | `abort` | cm_SendSetHE(-1) from another function | Another function sets action_state = -1 through cm_SendSetHE(-1, rec) or a direct write (he_AssignActionSlot). |
 

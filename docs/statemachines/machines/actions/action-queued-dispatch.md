@@ -1,10 +1,10 @@
-# Active action list dispatch (he_RunQueuedActions)
+# Active action list dispatch (he_UpdateRealTime)
 
 Generated from [`data/actions/action-queued-dispatch.json`](../../data/actions/action-queued-dispatch.json). Do not edit.
 
 [Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
 
-Called from main_RunFrameLoop on each frame whose flags have bit 0 set while main_ExitGameLoopFlag is 0. Walks the he_ActiveActions pointer list (at most 0x100 entries, up to he_MaxActiveEventIndex) and, for each record whose kind is below 0xa7, first lets he_CancelInvalidBuildingAction cancel it and then calls the run handler registered for its kind in he_RunFunc. Unlike he_RunDueActions it does not test the record's due time.
+Called from main_RunFrameLoop on each frame whose flags have bit 0 set while main_ExitGameLoopFlag is 0. Walks the he_ActiveActions pointer list (at most 0x100 entries, up to he_MaxActiveEventIndex) and, for each record whose kind is below 0xa7, first lets he_CancelInvalidBuildingAction cancel it and then calls the run handler registered for its kind in he_RunFunc. Unlike he_Update it does not test the record's due time.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/action-queued-dispatch)
 
@@ -14,7 +14,7 @@ Called from main_RunFrameLoop on each frame whose flags have bit 0 set while mai
 
 Reviewed: a second reader compared every transition with the code.
 
-![Active action list dispatch (he_RunQueuedActions)](../../svg/actions/action-queued-dispatch.svg)
+![Active action list dispatch (he_UpdateRealTime)](../../svg/actions/action-queued-dispatch.svg)
 
 ```mermaid
 stateDiagram-v2
@@ -42,17 +42,17 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | frame |  | Loop test | A new frame starts a fresh pass over the active action list. | `i = 0`<br>`dispatched = 0` |  | `he_RunQueuedActions:6` |
-| 1 | Loop test | automatic | `i <= max_index && i < 0x100` | Scan entry i | There are more entries to look at in this frame. |  |  | `he_RunQueuedActions:6` |
-| 2 | Loop test | automatic | `!(i <= max_index && i < 0x100)` | Idle | All used entries have been visited; the pass ends until the next frame. |  |  | `he_RunQueuedActions:6` |
-| 3 | Scan entry i | next | `slot_used && kind < 0xa7` | Loop test | The action gets its step for this frame, after a check that its owner still exists. he_CancelInvalidBuildingAction may write -2 into action_state, then the kind's run handler is called. | `dispatched++`<br>`i++` | `he_CancelInvalidBuildingAction` `he_RunFunc[kind]` | `he_RunQueuedActions:10` |
-| 4 | Scan entry i | next | `!(slot_used && kind < 0xa7)` | Loop test | Empty entry or kind out of range: skipped. | `i++` |  | `he_RunQueuedActions:8` |
+| 0 | Idle | frame |  | Loop test | A new frame starts a fresh pass over the active action list. | `i = 0`<br>`dispatched = 0` |  | `he_UpdateRealTime:6` |
+| 1 | Loop test | automatic | `i <= max_index && i < 0x100` | Scan entry i | There are more entries to look at in this frame. |  |  | `he_UpdateRealTime:6` |
+| 2 | Loop test | automatic | `!(i <= max_index && i < 0x100)` | Idle | All used entries have been visited; the pass ends until the next frame. |  |  | `he_UpdateRealTime:6` |
+| 3 | Scan entry i | next | `slot_used && kind < 0xa7` | Loop test | The action gets its step for this frame, after a check that its owner still exists. he_CancelInvalidBuildingAction may write -2 into action_state, then the kind's run handler is called. | `dispatched++`<br>`i++` | `he_CancelInvalidBuildingAction` `he_RunFunc[kind]` | `he_UpdateRealTime:10` |
+| 4 | Scan entry i | next | `!(slot_used && kind < 0xa7)` | Loop test | Empty entry or kind out of range: skipped. | `i++` |  | `he_UpdateRealTime:8` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `frame` | he_RunQueuedActions() | Call from main_RunFrameLoop (main_RunFrameLoop:107), made only when the frame flags have bit 0 set and main_ExitGameLoopFlag is 0. |
+| `frame` | he_UpdateRealTime() | Call from main_RunFrameLoop (main_RunFrameLoop:107), made only when the frame flags have bit 0 set and main_ExitGameLoopFlag is 0. |
 | `next` | next list entry | One loop iteration. |
 
 ## Variables
@@ -69,10 +69,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunQueuedActions` | C source | EXACT | GOLDTL `0x00546d90` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
+| `he_UpdateRealTime` | C source | EXACT | GOLDTL `0x00546d90` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
 | `he_CancelInvalidBuildingAction` | C source | EXACT | GOLDTL `0x00546be0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
 
 ## Notes
 
-- he_ActiveActions is filled by he_CreateEventFromRequest (he_CreateEventFromRequest:49) and cleared by he_FreeAction (he_FreeAction:26); both belong to other machines of this slice.
+- he_ActiveActions is filled by he_AllocHandlungsEinheit (he_AllocHandlungsEinheit:49) and cleared by he_FreeHandlungsEinheit (he_FreeHandlungsEinheit:26); both belong to other machines of this slice.
 - Addresses: GOLD 0x0053f050, GOLDDE 0x0053edf0, GOLDTL 0x00546d90 and GOLDDETL 0x0052d410, 71 bytes each.

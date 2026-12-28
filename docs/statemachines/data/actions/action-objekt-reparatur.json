@@ -121,7 +121,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The repair is finished or was dropped. he_FreeAction released the record.",
+      "doc": "The repair is finished or was dropped. he_FreeHandlungsEinheit released the record.",
       "kind": "final"
     }
   ],
@@ -133,7 +133,7 @@
       "guard": "object_found && already_busy",
       "calls": [
         "gm_ResolveEntityById",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The object is already under repair.",
       "src": "he_StartReparatur:18"
@@ -161,7 +161,7 @@
       "guard": "!object_found",
       "calls": [
         "gm_ff_Objekt",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunReparatur:18",
       "doc": "The object being repaired no longer exists, so the repair is dropped."
@@ -202,7 +202,7 @@
         "cm_RequestChangeBits",
         "cm_AppendPacketFieldDelta",
         "cm_RequestChangeAttribute",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The repair is finished and the object can be used again. Byte +0xb4 is written as the condition and the busy bit 0x20 cleared. If f_d8 is set the house is told with text 0x1c49.",
       "src": "he_RunReparatur:73"
@@ -217,7 +217,7 @@
       "calls": [
         "gm_ResolveEntityById",
         "cm_RequestChangeBits",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The repair was called off, so the object can be used again with the condition it has reached. The busy bit is cleared if the object still exists.",
       "src": "he_RunReparatur:81"
@@ -240,7 +240,7 @@
   "notes": [
     "he_StartReparatur dereferences the object pointer for the target computation even when the lookup failed (C body, status RELOC).",
     "State 1 does not check the result of gm_ResolveEntityById.",
-    "The start handler lives in he_StartReparatur and is registered for kind 0x10 in he_RegisterActionHandlers.",
+    "The start handler lives in he_StartReparatur and is registered for kind 0x10 in he_Open2.",
     "Nothing in this function writes -1 or -2; the cancel event stands for an outside writer.",
     "he_RunReparatur: GOLD 0x00557120, GOLDDE 0x00556ed0, GOLDTL 0x0055f300 and GOLDDETL 0x00545510, 656 bytes each."
   ]

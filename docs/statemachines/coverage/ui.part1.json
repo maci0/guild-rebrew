@@ -112,7 +112,7 @@
     "reason": "Clears the 32 status text slots; called during the teardown modelled in that machine and in ui-d2-enter-objekt-interior. Keeps no state of its own."
   },
   {
-    "functions": ["d2_CloseActionPopup"],
+    "functions": ["he_CloseForm"],
     "verdict": "part-of",
     "machine": "ui-d2-action-popup-focus",
     "reason": "Secondary source of ui-d2-action-popup-focus."

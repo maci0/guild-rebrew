@@ -76,13 +76,13 @@
   "events": [
     {
       "id": "create",
-      "label": "he_CreateEventFromRequest",
+      "label": "he_AllocHandlungsEinheit",
       "doc": "The create handler runs once when the record is allocated, with action_state = 0."
     },
     {
       "id": "tick",
-      "label": "dispatch from he_RunDueActions",
-      "doc": "One call of the dispatch handler. he_RunDueActions calls it when the record's due time (+0x52) has passed."
+      "label": "dispatch from he_Update",
+      "doc": "One call of the dispatch handler. he_Update calls it when the record's due time (+0x52) has passed."
     },
     {
       "id": "cancel",
@@ -95,7 +95,7 @@
     {
       "id": "created",
       "label": "Record allocated",
-      "doc": "The course of study has been booked but not set up yet. he_CreateEventFromRequest has filled the record and calls he_AllocApTraitAction."
+      "doc": "The course of study has been booked but not set up yet. he_AllocHandlungsEinheit has filled the record and calls he_AllocApTraitAction."
     },
     {
       "id": "s0",
@@ -164,7 +164,7 @@
       "to": "freed",
       "event": "tick",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunApTraitAction:9",
       "doc": "The cancelled action is removed and its record slot released."
@@ -174,7 +174,7 @@
       "to": "freed",
       "event": "tick",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunApTraitAction:9",
       "doc": "The cancelled action is removed and its record slot released."

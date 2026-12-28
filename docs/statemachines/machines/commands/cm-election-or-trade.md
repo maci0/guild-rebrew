@@ -4,7 +4,7 @@ Generated from [`data/commands/cm-election-or-trade.json`](../../data/commands/c
 
 [Atlas](../../README.md) / [commands](README.md) / [All systems of the game](../app/game-systems.md) / [Command system overview](commands-overview.md) / [Command id dispatch (client and server tables)](cm-command-dispatch.md)
 
-Command 0x53 keeps the evidence offer of a Dunkle Ecke (dark corner, building type 0x16): object 0x12c under the building's object 0x120 holds the ids of three offered pieces of evidence and a year. Code 'cler' (he_ClearDunkleEcke) empties the offer when more than one year has passed. Code 'buy ' (the player in d2_ShowDunkleEcke, the AI in aip_ExecDunkleEcke) removes one bought piece from the offer.
+Command 0x53 keeps the evidence offer of a Dunkle Ecke (dark corner, building type 0x16): object 0x12c under the building's object 0x120 holds the ids of three offered pieces of evidence and a year. Code 'cler' (he_SupervisorDunkleEcke) empties the offer when more than one year has passed. Code 'buy ' (the player in d2_ShowDunkleEcke, the AI in aip_ExecDunkleEcke) removes one bought piece from the offer.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/cm-election-or-trade)
 
@@ -89,5 +89,5 @@ stateDiagram-v2
 
 - The group check cm_ChkElectionOrTrade (cm_ChkElectionOrTrade:1) rejects 'cler' when years <= 1, rejects 'buy ' when no slot matches, and rejects every other code. It reads the year as ushort pointer + 0x14 (cm_ChkElectionOrTrade:11) and the handler as byte offset 0x28 (cm_ExElectionOrTrade:22); both are the same field.
 - The check queries prototype 300 and the handler 0x12c, the same number.
-- The names 'election' and 'trade' are inherited and do not fit. Object 0x12c is the evidence offer of a Dunkle Ecke: he_ClearDunkleEcke (GOLDTL 0x005475c0, RELOC) walks the buildings of type 0x16, finds object 0x120 and its child 0x12c and sends 'cler' (log text clear dunkle ecke); d2_ShowDunkleEcke (0x005a2970, RELOC, log text buy dunkle ecke) and aip_ExecDunkleEcke (0x004ab3e0, RELOC) send 'buy ' together with cm_RequestLinkEvidence and the payment to the owner.
+- The names 'election' and 'trade' are inherited and do not fit. Object 0x12c is the evidence offer of a Dunkle Ecke: he_SupervisorDunkleEcke (GOLDTL 0x005475c0, RELOC) walks the buildings of type 0x16, finds object 0x120 and its child 0x12c and sends 'cler' (log text clear dunkle ecke); d2_ShowDunkleEcke (0x005a2970, RELOC, log text buy dunkle ecke) and aip_ExecDunkleEcke (0x004ab3e0, RELOC) send 'buy ' together with cm_RequestLinkEvidence and the payment to the owner.
 - Client handler cm_ClientExElectionOrTrade (cm_ClientExElectionOrTrade:1, GOLDTL 0x004ccf10, RELOC) has the same tests and writes, with two differences: it measures the year with the first word of gm_GameTime instead of gm_CurrentYear, and after a 'buy ' on the machine of the dark corner's owner it posts message 0x20bc (buyer, building, price) through msg_DunkleEckeKauf.

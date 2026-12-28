@@ -133,12 +133,12 @@
     {
       "id": "create",
       "label": "he_StartDuellCutscene()",
-      "doc": "Create handler, called once from he_CreateEventFromRequest."
+      "doc": "Create handler, called once from he_AllocHandlungsEinheit."
     },
     {
       "id": "tick",
       "label": "he_RunDuellCutscene()",
-      "doc": "Dispatch call from he_RunDueActions once due_time has passed."
+      "doc": "Dispatch call from he_Update once due_time has passed."
     },
     {
       "id": "accept",
@@ -464,13 +464,13 @@
       "actions": [
         "marked = 0"
       ],
-      "doc": "With flags & 2: bit 0x400 is cleared on each duelist found, whoever set it, due_time = now + 2 minutes and one more cm_SendSetHE(-1). Then he_FreeAction. After an AI decline this record never set the bit, so a mark from another pending duel of either character is removed too.",
+      "doc": "With flags & 2: bit 0x400 is cleared on each duelist found, whoever set it, due_time = now + 2 minutes and one more cm_SendSetHE(-1). Then he_FreeHandlungsEinheit. After an AI decline this record never set the bit, so a mark from another pending duel of either character is removed too.",
       "calls": [
         "gm_LookupEntityRecordById",
         "cm_RequestChangeBits",
         "gm_AddTime",
         "cm_SendSetHE",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "0x0055006c"
     },
@@ -495,7 +495,7 @@
         "cm_RequestChangeBits",
         "gm_AddTime",
         "cm_SendSetHE",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "0x0055006c",
       "doc": "Cleanup after a framework cancel: the driving peer removes the duel marker from both duelists and tells the other peers, then the record is freed."

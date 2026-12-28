@@ -255,7 +255,7 @@
       ],
       "calls": [
         "d2_ProcessMouseInput",
-        "he_RunQueuedActions",
+        "he_UpdateRealTime",
         "d2_RenderAllElements",
         "ctr_GetMouse",
         "d3_PresentFrame"

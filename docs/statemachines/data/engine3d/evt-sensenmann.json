@@ -123,7 +123,7 @@
       "calls": [
         "d3_KillObject",
         "msx_RestoreMusicIfAllowed",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "Cleanup run: the reaper disappears and the plague music stops.",
       "src": "he_RunSensenmann:12"
@@ -135,7 +135,7 @@
       "guard": "!has_obj && !spawn_ok",
       "calls": [
         "he_SpawnSensenmann",
-        "he_FreeAction",
+        "he_FreeHandlungsEinheit",
         "msx_RestoreMusicIfAllowed"
       ],
       "doc": "The figure does not exist yet and cannot be created, so the event is dropped.",

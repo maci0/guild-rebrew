@@ -88,14 +88,14 @@ void he_StartRazzia(char* o);
 void he_StartSellGebaeudeObjekt(char* action);
 void he_StartTalentLevelAction(void* action);
 void he_StartUeberfall(char* o);
-void he_ArrangeEntityMarkers(char* entity);
+void he_GfxInfoSetPosByParent(char* entity);
 int he_HasActiveAction0x99(int k);
 
 #ifndef REBREW_SERVER
 void he_AllocBuildingDamageEvent(char* u);
 void he_InitAction0x69(char* e);
 void he_InitEvent0a1(char* u);
-int he_InitEventSystem(void);
+int he_Open(void);
 void he_InitSpecialOffices(void* self);
 void he_NotifyAlchemistDiscovery(void* entity, void* actor, void* building, void* record);
 void he_NotifyDomizil01(void* recipient, void* subject, void* targetObj, int recipeId);

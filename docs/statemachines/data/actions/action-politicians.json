@@ -109,7 +109,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The politicians are no longer simulated by this action. he_FreeAction released the record.",
+      "doc": "The politicians are no longer simulated by this action. he_FreeHandlungsEinheit released the record.",
       "kind": "final"
     }
   ],
@@ -228,7 +228,7 @@
       "to": "freed",
       "event": "tick",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunPoliticians:54",
       "doc": "The ended action is cleaned up and its record is released."

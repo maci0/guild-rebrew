@@ -51,21 +51,21 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Record allocated | create |  | 0 Waiting for due time | The debtor of the Pakt mit dem Tod (pact with death) has three days before the debt is collected. due = now + 72 hours, action_state = 0. |  | `gm_AddTime` | `he_StartAction0x8e:5` |
 | 1 | 0 Waiting for due time | cancel |  | -2 Cancelled | The owner of the action no longer exists, so the framework marks the action as cancelled. Kind 0x8e is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction:41` |
-| 2 | 0 Waiting for due time | tick | `!owner_found` | Record freed | The debtor no longer exists, so there is nobody to collect from and the action is dropped. | `result = 4` | `he_FreeAction` | `he_RunDeathPactCollection:42` |
-| 3 | 0 Waiting for due time | tick | `treasury > amount` | Record freed | The debtor has enough money and pays, so nobody has to die. cm_RequestMoveCredits(-1, owner id, g_773d75, amount) takes the amount from the debtor and gives it to nobody. | `result = 1` | `gm_GetSeasonTreasury` `cm_RequestMoveCredits` `he_FreeAction` | `he_RunDeathPactCollection:21` |
-| 4 | 0 Waiting for due time | tick | `relatives_found` | Record freed | The debtor cannot pay, so his living children die: each resolvable child id at owner +0x68 gets gm_ApplyEntityHealthDelta(index, -1001). | `result = 2` | `gm_ApplyEntityHealthDelta` `he_FreeAction` | `he_RunDeathPactCollection:30` |
-| 5 | 0 Waiting for due time | tick |  | Record freed | The debtor cannot pay and has no living children: he takes the -1001 delta himself. | `result = 3` | `gm_ApplyEntityHealthDelta` `he_FreeAction` | `he_RunDeathPactCollection:37` |
-| 6 | -2 Cancelled | tick | `!owner_found` | Record freed | The debtor no longer exists, so the action is dropped. | `result = 4` | `he_FreeAction` | `he_RunDeathPactCollection:42` |
-| 7 | -2 Cancelled | tick | `treasury > amount` | Record freed | A cancelled record still collects: the handler runs the same path for any state from -2 to 0. | `result = 1` | `cm_RequestMoveCredits` `he_FreeAction` | `he_RunDeathPactCollection:21` |
-| 8 | -2 Cancelled | tick | `relatives_found` | Record freed | Death takes its due from the family: every listed child of the debtor receives a lethal health loss. | `result = 2` | `gm_ApplyEntityHealthDelta` `he_FreeAction` | `he_RunDeathPactCollection:30` |
-| 9 | -2 Cancelled | tick |  | Record freed | The debtor has no living children listed, so the debtor receives the lethal health loss. | `result = 3` | `gm_ApplyEntityHealthDelta` `he_FreeAction` | `he_RunDeathPactCollection:37` |
+| 2 | 0 Waiting for due time | tick | `!owner_found` | Record freed | The debtor no longer exists, so there is nobody to collect from and the action is dropped. | `result = 4` | `he_FreeHandlungsEinheit` | `he_RunDeathPactCollection:42` |
+| 3 | 0 Waiting for due time | tick | `treasury > amount` | Record freed | The debtor has enough money and pays, so nobody has to die. cm_RequestMoveCredits(-1, owner id, g_773d75, amount) takes the amount from the debtor and gives it to nobody. | `result = 1` | `gm_GetSeasonTreasury` `cm_RequestMoveCredits` `he_FreeHandlungsEinheit` | `he_RunDeathPactCollection:21` |
+| 4 | 0 Waiting for due time | tick | `relatives_found` | Record freed | The debtor cannot pay, so his living children die: each resolvable child id at owner +0x68 gets gm_ApplyEntityHealthDelta(index, -1001). | `result = 2` | `gm_ApplyEntityHealthDelta` `he_FreeHandlungsEinheit` | `he_RunDeathPactCollection:30` |
+| 5 | 0 Waiting for due time | tick |  | Record freed | The debtor cannot pay and has no living children: he takes the -1001 delta himself. | `result = 3` | `gm_ApplyEntityHealthDelta` `he_FreeHandlungsEinheit` | `he_RunDeathPactCollection:37` |
+| 6 | -2 Cancelled | tick | `!owner_found` | Record freed | The debtor no longer exists, so the action is dropped. | `result = 4` | `he_FreeHandlungsEinheit` | `he_RunDeathPactCollection:42` |
+| 7 | -2 Cancelled | tick | `treasury > amount` | Record freed | A cancelled record still collects: the handler runs the same path for any state from -2 to 0. | `result = 1` | `cm_RequestMoveCredits` `he_FreeHandlungsEinheit` | `he_RunDeathPactCollection:21` |
+| 8 | -2 Cancelled | tick | `relatives_found` | Record freed | Death takes its due from the family: every listed child of the debtor receives a lethal health loss. | `result = 2` | `gm_ApplyEntityHealthDelta` `he_FreeHandlungsEinheit` | `he_RunDeathPactCollection:30` |
+| 9 | -2 Cancelled | tick |  | Record freed | The debtor has no living children listed, so the debtor receives the lethal health loss. | `result = 3` | `gm_ApplyEntityHealthDelta` `he_FreeHandlungsEinheit` | `he_RunDeathPactCollection:37` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
 | `create` | he_StartAction0x8e() | Create handler. |
-| `tick` | he_RunDeathPactCollection() | One dispatch from he_RunDueActions, first possible when the due time has passed. |
+| `tick` | he_RunDeathPactCollection() | One dispatch from he_Update, first possible when the due time has passed. |
 | `cancel` | he_CancelInvalidBuildingAction() | The framework writes action_state = -2 when the owner slot is no longer valid. |
 
 ## Variables
@@ -89,6 +89,6 @@ stateDiagram-v2
 ## Notes
 
 - The handler returns without doing anything when action_state < -2 or > 0 (he_RunDeathPactCollection:9-14). No writer of such a value was found in the files read, so those states are not modelled.
-- On the health penalty path he_FreeAction is called twice (he_RunDeathPactCollection:39,42). The second call runs on the zeroed record and decrements he_ActiveActionCount a second time.
+- On the health penalty path he_FreeHandlungsEinheit is called twice (he_RunDeathPactCollection:39,42). The second call runs on the zeroed record and decrements he_ActiveActionCount a second time.
 - The 0x8e request is created by the third seance, d2_RunSeanceTreasureDialog (GOLDTL 0x0058e790, RELOC): it credits the player with a quarter of his wealth (0x0058e813, factor 0.25) clamped to 160000 (0x27100) .. 800000 (0xc3500) through cm_RequestMoveCredits (0x0058e8cd) and requests action 0x8e with the same amount (0x0058e8f2). See ui-d2-seance-treasure-dialog.
 - Addresses: GOLD 0x00571ce0, GOLDDE 0x005719e0, GOLDTL 0x0057a180 and GOLDDETL 0x0055ffe0.

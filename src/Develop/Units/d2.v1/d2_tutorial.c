@@ -1727,7 +1727,7 @@ int d2_CleanupTutorialAction(void)
 	if (*(int*) (p + 0x74) == 0) {
 		return -4;
 	}
-	d2_CloseActionPopup(p);
+	he_CloseForm(p);
 	return 0;
 }
 

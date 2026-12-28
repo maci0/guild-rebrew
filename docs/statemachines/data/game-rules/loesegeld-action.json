@@ -100,7 +100,7 @@
       "role": "output",
       "type": "bool",
       "init": 0,
-      "doc": "he_FreeAction was called."
+      "doc": "he_FreeHandlungsEinheit was called."
     }
   ],
   "events": [
@@ -159,7 +159,7 @@
         "freed = 1"
       ],
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The victim or the kidnapper no longer exists, so the demand is dropped.",
       "src": "he_RunLoesegeld:218"
@@ -219,7 +219,7 @@
       ],
       "calls": [
         "gm_StartFilteredEntitySearch",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The player refuses and the thieves guild building is gone, so the action ends without a message.",
       "src": "he_RunLoesegeld:108"
@@ -248,7 +248,7 @@
       "calls": [
         "gm_RandomMod",
         "gm_StartFilteredEntitySearch",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The AI victim would pay, but the thieves guild building is gone. The action ends.",
       "src": "he_RunLoesegeld:133"
@@ -290,7 +290,7 @@
         "gm_RandomMod",
         "io_sprintf",
         "he_PostEntityMessage",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The AI victim refuses (21 of 100 rolls). The +0xb0 entity gets refusal message 0x19d5.",
       "src": "he_RunLoesegeld:195"
@@ -307,7 +307,7 @@
         "he_StartHandlungSearch",
         "he_fn_Handlung",
         "cm_SendSetHE",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "A kidnapping action (type 0x3d) with the same victim exists. The ransom action sends state -1 for itself (cm_SendSetHE(-1, this action)) and is freed in the same call; the kidnapping action is not touched.",
       "src": "he_RunLoesegeld:208"
@@ -322,7 +322,7 @@
       "calls": [
         "he_StartHandlungSearch",
         "he_fn_Handlung",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "No kidnapping action with the same victim exists. The ransom action is freed without a command.",
       "src": "he_RunLoesegeld:205"
@@ -335,7 +335,7 @@
         "freed = 1"
       ],
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The settled demand is cleaned up.",
       "src": "he_RunLoesegeld:212"

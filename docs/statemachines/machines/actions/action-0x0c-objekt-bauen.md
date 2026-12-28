@@ -45,7 +45,7 @@ stateDiagram-v2
 | 1 Wait for create command | `1` | normal | Command id in +0xc8. |  |
 | 2 Building | `2` | normal | Object id in +0xb8, limit 0x20 in +0xc0, counter 0 in +0xc4 (set at 0x00573b44). Nothing raises the counter, so the action polls once per minute in this state without end; this looks like a bug of the original. |  |
 | -2 Owner invalid | `-2` | normal | The character who ordered the object no longer exists, so the order is void. Set by he_CancelInvalidBuildingAction; the next dispatch removes the record. |  |
-| Freed |  | final | The building order is over, either with the finished object or without one. he_FreeAction cleared the record. |  |
+| Freed |  | final | The building order is over, either with the finished object or without one. he_FreeHandlungsEinheit cleared the record. |  |
 
 ## Transitions
 
@@ -53,19 +53,19 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | 0 Wait for start | tick | `start_due` | 1 Wait for create command | The start delay is over and the new object is ordered from the server. cm_SendSellObjekt(+0xac, -1, +0xb4, 1, gm_ActiveTownIndex, 0) asks for one object of type +0xb4 in the container +0xac, without a seller (-1). |  | `cm_SendSellObjekt` | `he_RunAction0x0c:10` |
 | 1 | 0 Wait for start | tick |  | 0 Wait for start | Still inside the one minute start delay. Nothing happens. |  |  | `he_RunAction0x0c:7` |
-| 2 | 1 Wait for create command | tick | `cmd_status == 2` | Freed | The server refused to create the object, so the order is dropped without result. |  | `he_FreeAction` | `he_RunAction0x0c:24` |
+| 2 | 1 Wait for create command | tick | `cmd_status == 2` | Freed | The server refused to create the object, so the order is dropped without result. |  | `he_FreeHandlungsEinheit` | `he_RunAction0x0c:24` |
 | 3 | 1 Wait for create command | tick | `cmd_status == 1` | 2 Building | The object now exists. The action remembers its id and starts checking its build progress once per minute. |  | `cm_GetCommandResult` `gm_AddTime` | `he_RunAction0x0c:27` |
 | 4 | 1 Wait for create command | tick |  | 1 Wait for create command | The create request is still travelling to the server and back. |  |  | `he_RunAction0x0c:21` |
-| 5 | 2 Building | tick | `progress_done` | Freed | The build counter passed its limit of 0x20 (32). The finished object would be shown in the scene and the order would end, but no code raises the counter, so this never happens. | `bound = 1` | `gm_ResolveEntityById` `d3_BindEntitySceneObject` `he_FreeAction` | `he_RunAction0x0c:41` |
+| 5 | 2 Building | tick | `progress_done` | Freed | The build counter passed its limit of 0x20 (32). The finished object would be shown in the scene and the order would end, but no code raises the counter, so this never happens. | `bound = 1` | `gm_ResolveEntityById` `d3_BindEntitySceneObject` `he_FreeHandlungsEinheit` | `he_RunAction0x0c:41` |
 | 6 | 2 Building | tick |  | 2 Building | The object is still under construction. The action looks again one game minute later: due_time advances by 1 minute per loop pass. |  | `gm_AddTime` | `he_RunAction0x0c:40` |
 | 7 | any state | cancel |  | -2 Owner invalid | The owner of this action no longer exists or its entity slot was reused. The framework marks the action as cancelled so the handler can clean up. Kind 0x0c is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction:41` |
-| 8 | -2 Owner invalid | tick |  | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_FreeAction` | `he_RunAction0x0c:51` |
+| 8 | -2 Owner invalid | tick |  | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_FreeHandlungsEinheit` | `he_RunAction0x0c:51` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `tick` | he_RunDueActions dispatch | One call of the dispatch handler, made when gm_GameTime has passed due_time (+0x52). |
+| `tick` | he_Update dispatch | One call of the dispatch handler, made when gm_GameTime has passed due_time (+0x52). |
 | `cancel` | he_CancelInvalidBuildingAction | The owner entity slot no longer matches the record or is empty: the framework writes action_state = -2 and due_time = now before the next dispatch. |
 
 ## Variables
@@ -89,4 +89,4 @@ stateDiagram-v2
 
 - he_RunAction0x0c never increments +0xc4: state 2 sets it to 0 at 0x00573b44 and neither the game sources nor the native code (searched by the maintainer) raise it, so progress_done never becomes true and state 2 never ends. It looks like a bug of the original.
 - State -1 is freed like -2 (he_RunAction0x0c:49) but no writer of -1 for this kind was found; it is left out of the state list.
-- In state 2 the break at he_RunAction0x0c:38-46 leaves the do-while at once after he_FreeAction, so the freed record is not read again.
+- In state 2 the break at he_RunAction0x0c:38-46 leaves the do-while at once after he_FreeHandlungsEinheit, so the freed record is not read again.

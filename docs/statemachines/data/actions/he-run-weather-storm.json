@@ -120,7 +120,7 @@
       "to": "freed",
       "event": "step",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunWeatherStorm:38",
       "doc": "A cancelled action is dropped without doing anything more."
@@ -144,7 +144,7 @@
         "gm_StartFilteredEntitySearch",
         "gm_RandomMod",
         "gm_AdjustGebaeudeCondition",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "In the middle of the storm each building in its path loses some condition. Each listed Gebaeude that still resolves loses gm_RandomMod(5) + 5 condition; +0xec is cleared.",
       "src": "he_RunWeatherStorm:22"
@@ -154,7 +154,7 @@
       "to": "freed",
       "event": "step",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunWeatherStorm:34",
       "doc": "The storm ends without damage, because this machine does not apply it or the damage was already applied."

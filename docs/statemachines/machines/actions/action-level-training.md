@@ -47,7 +47,7 @@ stateDiagram-v2
 | 0 Training sessions | `0` | normal | The trainee attends one session per day. Each tick counts one session, books the fee and moves the due hour (+0x56) forward by 0x18 (24 hours). |  |
 | 1 Apply level | `1` | normal | Raises the two job attributes by 16 to 31 each and sets the level. |  |
 | -1 / -2 Ended | `-1` | normal | The next tick frees the record. |  |
-| Freed |  | final | The training is finished or was called off. he_FreeAction released the record. |  |
+| Freed |  | final | The training is finished or was called off. he_FreeHandlungsEinheit released the record. |  |
 
 ## Transitions
 
@@ -62,7 +62,7 @@ stateDiagram-v2
 | 6 | 0 Training sessions | tick | `sessions < 2` | 0 Training sessions | The character finishes the first or second day of training and returns tomorrow. cm_SendSetHE(0), due hour += 0x18. he_RegisterApEvent books -f_b4 as a money entry for the payer with text 0x1a9b. | `sessions++`<br>`message_id = 0x1a9b` | `io_sprintf` `cm_SendSetHE` `he_RegisterApEvent` | `he_RunLevelTraining:61` |
 | 7 | 1 Apply level | tick | `payer_found` | -1 / -2 Ended | The trainee's two job attributes and the new rank are sent, the payer gets message 0x1a9c (icon 0x5f4), cm_SendSetHE(-1). | `level_set = 1`<br>`message_id = 0x1a9c` | `gm_GetJobTrainingAttributes` `gm_RandomMod` `cm_AppendPacketFieldValue` `cm_RequestChangeAttribute` `cm_RequestSetEntityLevel` `io_sprintf` `he_PostEntityMessage` `cm_SendSetHE` | `he_RunLevelTraining:46` |
 | 8 | 1 Apply level | tick | `!payer_found` | -1 / -2 Ended | The new rank and the two attributes are still set, but the payer at +0xac is gone, so nobody is told. The due time is set to now and cm_SendSetHE(-1) ends the action. | `level_set = 1` | `gm_GetJobTrainingAttributes` `gm_RandomMod` `cm_AppendPacketFieldValue` `cm_RequestChangeAttribute` `cm_RequestSetEntityLevel` `gm_LookupEntityRecordById` `cm_SendSetHE` | `he_RunLevelTraining:39` |
-| 9 | -1 / -2 Ended | tick |  | Freed | The ended action is cleaned up and its record is released. |  | `he_FreeAction` | `he_RunLevelTraining:12` |
+| 9 | -1 / -2 Ended | tick |  | Freed | The ended action is cleaned up and its record is released. |  | `he_FreeHandlungsEinheit` | `he_RunLevelTraining:12` |
 | 10 | 0 Training sessions | cancel |  | -1 / -2 Ended | The training is called off before all three days are done, so no level is gained. he_ClearEntityActions sends -1 when the trainee's actions are cleared; the scheduler writes -2 when the acting house is gone or dead. |  |  | `he_RunLevelTraining:11` |
 | 11 | 1 Apply level | cancel |  | -1 / -2 Ended | The training is called off after the last day but before the new level is applied. he_ClearEntityActions sends -1 when the trainee's actions are cleared; the scheduler writes -2 when the acting house is gone or dead. |  |  | `he_RunLevelTraining:11` |
 

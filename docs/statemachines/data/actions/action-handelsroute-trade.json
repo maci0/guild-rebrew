@@ -250,7 +250,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The trade route has ended and the cart is free for another one. he_FreeAction released the record.",
+      "doc": "The trade route has ended and the cart is free for another one. he_FreeHandlungsEinheit released the record.",
       "kind": "final"
     }
   ],
@@ -262,7 +262,7 @@
       "guard": "duplicate",
       "calls": [
         "he_StartHandlungSearch",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The cart already runs another trade route for this building, so the new route is discarded.",
       "src": "he_StartHandelsrouteTrade:12"
@@ -274,7 +274,7 @@
       "guard": "!duplicate && !cart_ok",
       "calls": [
         "gm_FindRecordById",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The cart for the route does not exist, so the trade route never starts. gm_FindRecordById(+0xac) fails.",
       "src": "he_StartHandelsrouteTrade:45"
@@ -331,7 +331,7 @@
       "guard": "!cart_ok",
       "calls": [
         "gm_ResolveEntityById",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The cart or the current stop no longer exists, so the route ends.",
       "src": "0x005732c4"
@@ -354,7 +354,7 @@
       "event": "tick",
       "guard": "transport_active && !transport_to_here",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The cart is being moved elsewhere: free.",
       "src": "0x005739e6"
@@ -366,7 +366,7 @@
       "guard": "!virtual_route && !can_trade",
       "calls": [
         "gm_CanTradeWithObject",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The cart may not trade at this stop, so the route ends.",
       "src": "0x0057314c"
@@ -424,7 +424,7 @@
       "to": "freed",
       "guard": "!has_cargo_sink",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The cart is empty and all orders are done, so the route is finished. +0xe8 is still -1.",
       "src": "0x005732c4"

@@ -251,7 +251,7 @@
     "machine": "d3-blood-spray-particles"
   },
   {
-    "functions": ["d3_UpdateBuildStageMeshes"],
+    "functions": ["he_UpdateBuildingSide"],
     "verdict": "machine",
     "machine": "d3-build-stage-meshes"
   },

@@ -8,7 +8,7 @@
   "summary": "An action (Handlung) is an order or event that takes time: a raid, a courtship, a fire, a birth. The map shows the request check, the life of an action record and the two countdown tables next to it. Each kind of action is a child of the action record lifecycle.",
   "sources": [
     {
-      "function": "he_CreateEventFromRequest",
+      "function": "he_AllocHandlungsEinheit",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x00545fe0"
@@ -26,7 +26,7 @@
       "basis": "source"
     },
     {
-      "function": "he_TickApEvents",
+      "function": "he_DeleteApEvents",
       "module": "GOLDTL",
       "va": "0x00546f80",
       "basis": "source"

@@ -44,14 +44,14 @@ stateDiagram-v2
 | 0 Hourly market pass | `0` | initial | One tick runs the whole pass (see child machine) and schedules the next tick one hour later. | [Markt supervisor: phases of one market pass](action-markt-supervisor-pass.md) |
 | -1 / -2 Rebind to city | `-1` | normal | 0x005680f2: values -2 and -1 take the branch at 0x00568dc1. |  |
 | Other value: idle |  | normal | State > 0 or < -2: the function returns after the gates (0x005680f9, 0x00568107). |  |
-| Freed |  | final | The market day is over, or the town has no market. he_FreeAction released the record. |  |
+| Freed |  | final | The market day is over, or the town has no market. he_FreeHandlungsEinheit released the record. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | tick | `!market_exists` | Freed | The town has no market, so there is nothing to supervise and the action ends. |  | `he_FreeAction` | `0x00568072` |
-| 1 | any state | tick | `hour > 0x14` | Freed | After hour 0x14 the supervisor ends for the day. |  | `gm_GetElapsedMinutes` `he_FreeAction` | `0x005680a6` |
+| 0 | any state | tick | `!market_exists` | Freed | The town has no market, so there is nothing to supervise and the action ends. |  | `he_FreeHandlungsEinheit` | `0x00568072` |
+| 1 | any state | tick | `hour > 0x14` | Freed | After hour 0x14 the supervisor ends for the day. |  | `gm_GetElapsedMinutes` `he_FreeHandlungsEinheit` | `0x005680a6` |
 | 2 | 0 Hourly market pass | tick | `!elapsed` | 0 Hourly market pass | No game minute has passed since the last pass. |  |  | `0x005680c7` |
 | 3 | -1 / -2 Rebind to city | tick | `!elapsed` | -1 / -2 Rebind to city | No game time has passed since the last tick, so the rebinding to the city waits for the next tick. |  |  | `0x005680c7` |
 | 4 | Other value: idle | tick |  | Other value: idle | The state holds a value this function has no work for, so the market stands still. Purpose of such values is not clear from the code. |  |  | `0x00568107` |
@@ -92,5 +92,5 @@ stateDiagram-v2
 ## Notes
 
 - he_RunMarktSupervisor has 3459 bytes in all three editions. Gates, state tests and state writes were read from GOLDTL 0x00568060.
-- he_StartMarktSupervisor does not write action_state; he_CreateEventFromRequest:14 (RELOC, GOLDTL 0x00545fe0) sets it to 0 before calling the create handler, so the record starts at 0. The create handler sets the due time through sim_SetSyncParams(t, 5, 0, 0) plus one hour and copies it to +0x60. The only creator is he_RestartMarktSupervisor (GOLDTL 0x00549130), which frees an existing kind 0x3b record and requests a new one with flags 1 and the local player's entity as owner.
-- The negative state comes from he_CancelInvalidBuildingAction (RELOC, GOLDTL 0x00546be0), which runs before every dispatch: it writes -2 when the owner slot no longer holds the owning entity (the local player who created the record) or that entity has type 0xf. Kind 0x3b is not in its list for a dead owner. he_RunMarktSupervisor then binds the record to the city entity. No writer of -1 for kind 0x3b was found: only he_RestartMarktSupervisor searches for this kind.
+- he_StartMarktSupervisor does not write action_state; he_AllocHandlungsEinheit:14 (RELOC, GOLDTL 0x00545fe0) sets it to 0 before calling the create handler, so the record starts at 0. The create handler sets the due time through sim_SetSyncParams(t, 5, 0, 0) plus one hour and copies it to +0x60. The only creator is he_MarktSupervisor (GOLDTL 0x00549130), which frees an existing kind 0x3b record and requests a new one with flags 1 and the local player's entity as owner.
+- The negative state comes from he_CancelInvalidBuildingAction (RELOC, GOLDTL 0x00546be0), which runs before every dispatch: it writes -2 when the owner slot no longer holds the owning entity (the local player who created the record) or that entity has type 0xf. Kind 0x3b is not in its list for a dead owner. he_RunMarktSupervisor then binds the record to the city entity. No writer of -1 for kind 0x3b was found: only he_MarktSupervisor searches for this kind.

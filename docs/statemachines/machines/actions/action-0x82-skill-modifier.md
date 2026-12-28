@@ -54,15 +54,15 @@ stateDiagram-v2
 | 2 | any state | cancel |  | -2 Owner invalid | The owning character no longer exists, so the framework calls the action off before the handler runs. Kind 0x82 is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction:41` |
 | 3 | 0 Modifier running | tick | `replica` | 0 Modifier running | This peer only mirrors the action. It waits for the driving peer to send the next state. |  |  | `he_HandleAction0x82SkillModifier:4` |
 | 4 | 0 Modifier running | tick |  | -1 Expired | The modifier period is over, so the action is ended on all peers (cm_SendSetHE(-1)). The handler does not check the pending command. |  | `cm_SendSetHE` | `he_HandleAction0x82SkillModifier:7` |
-| 5 | -1 Expired | tick |  | Freed | The ended action is removed: its data is released and the slot is cleared. |  | `he_FreeAction` | `he_HandleAction0x82SkillModifier:11` |
-| 6 | -2 Owner invalid | tick |  | Freed | The ended action is removed: its data is released and the slot is cleared. |  | `he_FreeAction` | `he_HandleAction0x82SkillModifier:11` |
+| 5 | -1 Expired | tick |  | Freed | The ended action is removed: its data is released and the slot is cleared. |  | `he_FreeHandlungsEinheit` | `he_HandleAction0x82SkillModifier:11` |
+| 6 | -2 Owner invalid | tick |  | Freed | The ended action is removed: its data is released and the slot is cleared. |  | `he_FreeHandlungsEinheit` | `he_HandleAction0x82SkillModifier:11` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `create` | he_CreateEventFromRequest() | The create handler runs once with action_state = 0. |
-| `tick` | dispatch from he_RunDueActions() | One call of the dispatch handler after due_time (+0x52) has passed. |
+| `create` | he_AllocHandlungsEinheit() | The create handler runs once with action_state = 0. |
+| `tick` | dispatch from he_Update() | One call of the dispatch handler after due_time (+0x52) has passed. |
 | `cancel` | he_CancelInvalidBuildingAction() | The framework finds the owner entity gone and writes action_state = -2 with due_time = now. |
 
 ## Variables

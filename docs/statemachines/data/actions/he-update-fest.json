@@ -90,7 +90,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The party is over or was cancelled. he_FreeAction released the record.",
+      "doc": "The party is over or was cancelled. he_FreeHandlungsEinheit released the record.",
       "kind": "final"
     }
   ],
@@ -154,7 +154,7 @@
       "to": "freed",
       "event": "step",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_UpdateFest:19",
       "doc": "The party is over (or was cancelled) and its record is removed."

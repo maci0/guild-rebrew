@@ -35,9 +35,9 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| Record filled, action_state 0 |  | initial | The game has just accepted the request and reserved an action slot; nothing specific to this action has happened yet. he_CreateEventFromRequest has copied the request into a free slot, set action_state 0 and pending_command_id -1. |  |
+| Record filled, action_state 0 |  | initial | The game has just accepted the request and reserved an action slot; nothing specific to this action has happened yet. he_AllocHandlungsEinheit has copied the request into a free slot, set action_state 0 and pending_command_id -1. |  |
 | 0 Untouched (hold flag) | `0` | final | The record is on hold (a copy that must not decide for itself), so the handler leaves it alone and nothing happens in the game. |  |
-| Cancel sent and freed | `-1` | final | The house already has an assassin under way, so the new order is discarded and the player is told. Text 0x3ff7 goes to the acting house; cm_SendSetHE(-1) and he_FreeAction run in the same call. |  |
+| Cancel sent and freed | `-1` | final | The house already has an assassin under way, so the new order is discarded and the player is told. Text 0x3ff7 goes to the acting house; cm_SendSetHE(-1) and he_FreeHandlungsEinheit run in the same call. |  |
 | 0 Requested: assassin ordered | `0` | final | The assassin has been ordered: a new ASSASSIN character is being spawned and the per-step handler takes over a minute later. Stamps +0x44 and +0x52 = now, due + 1 minute, f_cc = command id of cm_SendAllocCharacter(0xd, f_b0, -1, 0x2d, 0, 0, "ASSASSIN"). |  |
 
 ## Transitions
@@ -45,14 +45,14 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Record filled, action_state 0 | create | `hold` | 0 Untouched (hold flag) | The record is flagged as on hold, so this side skips the whole setup. |  |  | `he_StartAssassinAction:6` |
-| 1 | Record filled, action_state 0 | create | `house_has_assassin` | Cancel sent and freed | Each house may have only one assassin contract at a time; the extra one is refused with a message. | `requested_state = -1`<br>`freed = 1` | `he_StartHandlungSearch` `he_fn_Handlung` `io_sprintf` `he_PostEntityMessage` `cm_SendSetHE` `he_FreeAction` | `he_StartAssassinAction:10` |
+| 1 | Record filled, action_state 0 | create | `house_has_assassin` | Cancel sent and freed | Each house may have only one assassin contract at a time; the extra one is refused with a message. | `requested_state = -1`<br>`freed = 1` | `he_StartHandlungSearch` `he_fn_Handlung` `io_sprintf` `he_PostEntityMessage` `cm_SendSetHE` `he_FreeHandlungsEinheit` | `he_StartAssassinAction:10` |
 | 2 | Record filled, action_state 0 | create |  | 0 Requested: assassin ordered | The contract is accepted and the game asks for the assassin character to be created. | `requested_state = 0` | `he_StartHandlungSearch` `he_fn_Handlung` `gm_AddTime` `cm_SendAllocCharacter` `cm_SendSetHE` | `he_StartAssassinAction:26` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `create` | create handler call | he_CreateEventFromRequest calls the kind's create handler once, right after it fills the new record (he_CreateEventFromRequest:70). |
+| `create` | create handler call | he_AllocHandlungsEinheit calls the kind's create handler once, right after it fills the new record (he_AllocHandlungsEinheit:70). |
 
 ## Variables
 
@@ -60,8 +60,8 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `hold` | input | bool | 0 |  | flags & 4 at +0x78 of the action record. The handler returns at once when it is set. |
 | `house_has_assassin` | input | bool | 0 |  | Another kind 0x99 record of the same house exists. |
-| `freed` | output | bool | 0 |  | 1 when the handler called he_FreeAction on the record. |
-| `requested_state` | output | int | 0 |  | action_state value requested with cm_SendSetHE or written directly. 0 is also the value he_CreateEventFromRequest stores before the create handler runs. |
+| `freed` | output | bool | 0 |  | 1 when the handler called he_FreeHandlungsEinheit on the record. |
+| `requested_state` | output | int | 0 |  | action_state value requested with cm_SendSetHE or written directly. 0 is also the value he_AllocHandlungsEinheit stores before the create handler runs. |
 
 ## Sources
 

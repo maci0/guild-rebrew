@@ -47,29 +47,29 @@ stateDiagram-v2
 | 1 Mining | `1` | normal | Workers present. Every 60 worked minutes the favor bonus is recomputed and worker fatigue is copied. |  |
 | 2 No workers | `2` | normal | Both worker counts are zero. The next dispatch, normally the next game tick since the due time is not moved, frees the job unless a worker was assigned meanwhile. |  |
 | -2 Owner invalid | `-2` | normal | The owner of the mining job no longer exists. The next dispatch releases the workers. Set by he_CancelInvalidBuildingAction. |  |
-| Freed |  | final | Mining has stopped and the workers are free. he_FreeAction cleared the record. |  |
+| Freed |  | final | Mining has stopped and the workers are free. he_FreeHandlungsEinheit cleared the record. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | tick | `!building_found` | Freed | Building +0xb8 no longer resolves: detach every entity whose assigned action is this record and free. |  | `he_AssignActionSlot` `he_FreeAction` | `he_RunAbbau:17` |
+| 0 | any state | tick | `!building_found` | Freed | Building +0xb8 no longer resolves: detach every entity whose assigned action is this record and free. |  | `he_AssignActionSlot` `he_FreeHandlungsEinheit` | `he_RunAbbau:17` |
 | 1 | 0 Created | tick |  | 1 Mining | First dispatch after creation: mining starts. |  |  | `he_RunAbbau:41` |
 | 2 | 1 Mining | tick | `workers == 0` | 2 No workers | The last worker was taken off the job. Mining pauses. |  |  | `he_RunAbbau:44` |
-| 3 | 1 Mining | tick | `due && work_left <= 1 && !deposit_found` | Freed | The batch is due but the deposit holds none of the ware. | `exhausted_msg = 1` | `io_sprintf` `he_MessageBoxQuickjump` `he_AssignActionSlot` `he_FreeAction` | `he_RunAbbau:86` |
+| 3 | 1 Mining | tick | `due && work_left <= 1 && !deposit_found` | Freed | The batch is due but the deposit holds none of the ware. | `exhausted_msg = 1` | `io_sprintf` `he_MessageBoxQuickjump` `he_AssignActionSlot` `he_FreeHandlungsEinheit` | `he_RunAbbau:86` |
 | 4 | 1 Mining | tick | `due && work_left <= 1` | 1 Mining | Counter at or below zero: move min(prototype value_036, deposit quantity) units from +0xbc to +0xc0 and add value_022 to the counter. | `batches++`<br>`work_left = 3` | `cm_SendSellObjekt` `gm_AddTime` | `he_RunAbbau:120` |
 | 5 | 1 Mining | tick | `due` | 1 Mining | The miners work on the current batch; more workers, better equipment and happier workers make it go faster. f_b0 -= worked minutes * (f_18 + 2 * f_14) * (1 + tech effect / 100 + favor bonus). due_time advances 5 seconds per loop pass. | `work_left--` | `gm_CalcElapsedWorkMinutes` `gm_AddTime` | `he_RunAbbau:81` |
 | 6 | 1 Mining | tick |  | 1 Mining | The miners keep working. The next 5 second step is not due yet, so nothing is booked. |  |  | `he_RunAbbau:73` |
 | 7 | 2 No workers | tick | `workers > 0` | 1 Mining | A worker was assigned again. Mining resumes. |  |  | `he_RunAbbau:136` |
-| 8 | 2 No workers | tick |  | Freed | Nobody has taken up the work again, so the mining job is given up: the record is detached from all entities and freed. The node == 0 branch at he_RunAbbau:142 that would write -1 cannot run because he_RunAbbau:17 already returned. |  | `he_AssignActionSlot` `he_FreeAction` | `he_RunAbbau:145` |
+| 8 | 2 No workers | tick |  | Freed | Nobody has taken up the work again, so the mining job is given up: the record is detached from all entities and freed. The node == 0 branch at he_RunAbbau:142 that would write -1 cannot run because he_RunAbbau:17 already returned. |  | `he_AssignActionSlot` `he_FreeHandlungsEinheit` | `he_RunAbbau:145` |
 | 9 | any state | cancel |  | -2 Owner invalid | The owner of this action no longer exists or its entity slot was reused. The framework marks the action as cancelled so the handler can clean up. Kind 0x03 is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction:41` |
-| 10 | -2 Owner invalid | tick |  | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_AssignActionSlot` `he_FreeAction` | `he_RunAbbau:160` |
+| 10 | -2 Owner invalid | tick |  | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_AssignActionSlot` `he_FreeHandlungsEinheit` | `he_RunAbbau:160` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `tick` | he_RunDueActions dispatch | One call of the dispatch handler, made when gm_GameTime has passed due_time (+0x52). |
+| `tick` | he_Update dispatch | One call of the dispatch handler, made when gm_GameTime has passed due_time (+0x52). |
 | `cancel` | he_CancelInvalidBuildingAction | The owner entity slot no longer matches the record or is empty: the framework writes action_state = -2 and due_time = now before the next dispatch. |
 
 ## Variables

@@ -90,7 +90,7 @@
   "events": [
     {
       "id": "tick",
-      "label": "he_RunDueActions dispatch",
+      "label": "he_Update dispatch",
       "doc": "One call of the dispatch handler, made when gm_GameTime has passed due_time (+0x52)."
     },
     {
@@ -122,7 +122,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The lab no longer changes from day to day. he_FreeAction cleared the record.",
+      "doc": "The lab no longer changes from day to day. he_FreeHandlungsEinheit cleared the record.",
       "kind": "final"
     }
   ],
@@ -208,7 +208,7 @@
       "to": "freed",
       "event": "tick",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunAhmAction0x98:14",
       "doc": "The action is over. Its record is released and the slot can be reused."
@@ -218,7 +218,7 @@
       "to": "freed",
       "event": "tick",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunAhmAction0x98:14",
       "doc": "The action is over. Its record is released and the slot can be reused."

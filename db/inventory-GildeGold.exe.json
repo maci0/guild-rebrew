@@ -20007,17 +20007,17 @@
   {
     "va": 5493936,
     "size": 221,
-    "name": "fcn.0053d4b0"
+    "name": "he_Open"
   },
   {
     "va": 5494160,
     "size": 59,
-    "name": "fcn.0053d590"
+    "name": "he_KillAll"
   },
   {
     "va": 5494224,
     "size": 48,
-    "name": "fcn.0053d5d0"
+    "name": "he_Close"
   },
   {
     "va": 5494272,
@@ -20037,12 +20037,12 @@
   {
     "va": 5494784,
     "size": 303,
-    "name": "d2_CloseActionPopup"
+    "name": "he_CloseForm"
   },
   {
     "va": 5495088,
     "size": 121,
-    "name": "fcn.0053d930"
+    "name": "he_OpenEventBar"
   },
   {
     "va": 5495216,
@@ -20057,7 +20057,7 @@
   {
     "va": 5495504,
     "size": 30,
-    "name": "fcn.0053dad0"
+    "name": "he_EventBarSetVisible"
   },
   {
     "va": 5495536,
@@ -20082,12 +20082,12 @@
   {
     "va": 5496896,
     "size": 432,
-    "name": "fcn.0053e040"
+    "name": "he_AllocHandlungsEinheit"
   },
   {
     "va": 5497328,
     "size": 260,
-    "name": "fcn.0053e1f0"
+    "name": "he_FreeHandlungsEinheit"
   },
   {
     "va": 5497600,
@@ -20111,7 +20111,7 @@
   {
     "va": 5498080,
     "size": 262,
-    "name": "fcn.0053e4e0",
+    "name": "he_GfxInfoSetPosByParent",
     "extent_history": [
       {
         "old_size": null,
@@ -20125,7 +20125,7 @@
   {
     "va": 5498352,
     "size": 390,
-    "name": "fcn.0053e5f0"
+    "name": "he_AddGfx"
   },
   {
     "va": 5498752,
@@ -20140,7 +20140,7 @@
   {
     "va": 5499056,
     "size": 746,
-    "name": "fcn.0053e8b0"
+    "name": "he_CheckForNewGfxInfo"
   },
   {
     "va": 5499808,
@@ -20170,17 +20170,17 @@
   {
     "va": 5500272,
     "size": 117,
-    "name": "fcn.0053ed70"
+    "name": "he_Update"
   },
   {
     "va": 5500400,
     "size": 71,
-    "name": "fcn.0053edf0"
+    "name": "he_UpdateRealTime"
   },
   {
     "va": 5500480,
     "size": 82,
-    "name": "fcn.0053ee40"
+    "name": "he_UpdateAtRoundsEnd"
   },
   {
     "va": 5500576,
@@ -20195,37 +20195,37 @@
   {
     "va": 5500752,
     "size": 37,
-    "name": "fcn.0053ef50"
+    "name": "he_DeleteApEvents"
   },
   {
     "va": 5500800,
     "size": 38,
-    "name": "fcn.0053ef80"
+    "name": "he_GetApCosts"
   },
   {
     "va": 5500848,
     "size": 38,
-    "name": "fcn.0053efb0"
+    "name": "he_GetCreditsCosts"
   },
   {
     "va": 5500896,
     "size": 142,
-    "name": "fcn.0053efe0"
+    "name": "he_SupervisorEinwanderung"
   },
   {
     "va": 5501040,
     "size": 142,
-    "name": "fcn.0053f070"
+    "name": "he_SupervisorBarde"
   },
   {
     "va": 5501184,
     "size": 142,
-    "name": "fcn.0053f100"
+    "name": "he_SupervisorRunPoliticians"
   },
   {
     "va": 5501328,
     "size": 224,
-    "name": "fcn.0053f190"
+    "name": "he_SupervisorKirche"
   },
   {
     "va": 5501552,
@@ -20240,12 +20240,12 @@
   {
     "va": 5502000,
     "size": 206,
-    "name": "fcn.0053f430"
+    "name": "he_SupervisorStammtisch"
   },
   {
     "va": 5502208,
     "size": 175,
-    "name": "fcn.0053f500"
+    "name": "he_SupervisorDunkleEcke"
   },
   {
     "va": 5502384,
@@ -20255,17 +20255,17 @@
   {
     "va": 5502640,
     "size": 5595,
-    "name": "fcn.0053f6b0"
+    "name": "he_SupervisorEvolution"
   },
   {
     "va": 5508240,
     "size": 432,
-    "name": "fcn.00540c90"
+    "name": "he_SupervisorPacht"
   },
   {
     "va": 5508672,
     "size": 407,
-    "name": "fcn.00540e40"
+    "name": "he_SupervisorAusschank"
   },
   {
     "va": 5509088,
@@ -20275,12 +20275,12 @@
   {
     "va": 5509136,
     "size": 69,
-    "name": "fcn.00541010"
+    "name": "he_PersonalSupervisor"
   },
   {
     "va": 5509216,
     "size": 137,
-    "name": "fcn.00541060"
+    "name": "he_MarktSupervisor"
   },
   {
     "va": 5509360,
@@ -22060,7 +22060,7 @@
   {
     "va": 5669648,
     "size": 1926,
-    "name": "fcn.00568310"
+    "name": "he_Open2"
   },
   {
     "va": 5671584,
@@ -22176,7 +22176,7 @@
   {
     "va": 5682944,
     "size": 76,
-    "name": "fcn.0056b700"
+    "name": "GebBauScriptCallback"
   },
   {
     "va": 5683024,
@@ -22186,17 +22186,17 @@
   {
     "va": 5683072,
     "size": 829,
-    "name": "fcn.0056b780"
+    "name": "he_UpdateBuildingSide"
   },
   {
     "va": 5683904,
     "size": 385,
-    "name": "fcn.0056bac0"
+    "name": "he_GetMaxConstructionSteps"
   },
   {
     "va": 5684304,
     "size": 468,
-    "name": "fcn.0056bc50"
+    "name": "he_CreateBuildingSide"
   },
   {
     "va": 5684784,
@@ -22216,7 +22216,7 @@
   {
     "va": 5689424,
     "size": 464,
-    "name": "fcn.0056d050"
+    "name": "he_Open3"
   },
   {
     "va": 5689888,

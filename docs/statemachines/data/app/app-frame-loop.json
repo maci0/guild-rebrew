@@ -118,7 +118,7 @@
     {
       "id": "simulate",
       "label": "Queued actions and commands",
-      "doc": "Bit 0x1 and no exit: he_RunQueuedActions, offline game time request, cut_UpdateCutscenes. Bit 0x20000: flush, poll and execute the command queue when gm_GameTicks passed cm_NextLocalTickDeadline, next deadline 7 ticks later."
+      "doc": "Bit 0x1 and no exit: he_UpdateRealTime, offline game time request, cut_UpdateCutscenes. Bit 0x20000: flush, poll and execute the command queue when gm_GameTicks passed cm_NextLocalTickDeadline, next deadline 7 ticks later."
     },
     {
       "id": "overlay-count",
@@ -217,7 +217,7 @@
       "event": "step",
       "calls": [
         "d2_UpdateActionPopupFocus",
-        "he_RunQueuedActions",
+        "he_UpdateRealTime",
         "cm_RequestUpdateGameTime",
         "cut_UpdateCutscenes",
         "cm_FlushCommandQueue",

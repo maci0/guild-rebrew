@@ -41,18 +41,18 @@ stateDiagram-v2
 | 0 Healing | `0` | initial | The patient is being treated and recovers step by step. he_StartHeilen assigned the patient to the action slot, set +0xb0 = 200 and stored now in +0x44, +0x52, +0x60 and now + 400 minutes in +0xb4. |  |
 | 1 Finish | `1` | normal | Healing is over. The next call releases the patient and tells the house. |  |
 | -1 / -2 Cancelled | `-1` | normal | The treatment was broken off, and the next call lets the patient go without a message. Set from outside this function. |  |
-| Freed |  | final | The treatment has ended and the patient is free to go. he_FreeAction released the record. |  |
+| Freed |  | final | The treatment has ended and the patient is free to go. he_FreeHandlungsEinheit released the record. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Healing | tick | `!patient_found` | Freed | The patient no longer exists, so the treatment is dropped without a message. |  | `gm_LookupEntityRecordById` `he_FreeAction` | `he_RunHeilen:13` |
+| 0 | 0 Healing | tick | `!patient_found` | Freed | The patient no longer exists, so the treatment is dropped without a message. |  | `gm_LookupEntityRecordById` `he_FreeHandlungsEinheit` | `he_RunHeilen:13` |
 | 1 | 0 Healing | tick | `patient_found && budget > 0 && step + health < 100` | 0 Healing | Heal, reduce the budget, schedule the next call 10 minutes later and store now in +0x60. | `health += step`<br>`budget -= step` | `gm_GetElapsedMinutes` `gm_GetEntityHealthRatio` `gm_ApplyEntityHealthDelta` `gm_AddTime` | `he_RunHeilen:19` |
 | 2 | 0 Healing | tick | `patient_found && (budget <= 0 \|\| step + health >= 100)` | 1 Finish | Budget used up or patient would be fully healed: action_state++. No heal is applied in this call. |  |  | `he_RunHeilen:25` |
-| 3 | 1 Finish | tick | `!patient_found \|\| !building_found` | Freed | The patient or the building is gone, so the record is freed without the result message. |  | `gm_LookupEntityRecordById` `gm_SearchTable67` `he_FreeAction` | `he_RunHeilen:33` |
-| 4 | 1 Finish | tick | `patient_found && building_found` | Freed | The treatment is over, the patient may leave and the house is told. he_AssignActionSlot(building, 0, patient, 0) releases the patient from the action; message 0x5f2; free. | `message_shown = 1` | `he_AssignActionSlot` `io_sprintf` `he_MessageBoxQuickjump` `he_FreeAction` | `he_RunHeilen:49` |
-| 5 | -1 / -2 Cancelled | tick |  | Freed | If the patient exists, he_AssignActionSlot(0, 0, patient, 0) clears its action slot; then free. |  | `gm_LookupEntityRecordById` `he_AssignActionSlot` `he_FreeAction` | `he_RunHeilen:61` |
+| 3 | 1 Finish | tick | `!patient_found \|\| !building_found` | Freed | The patient or the building is gone, so the record is freed without the result message. |  | `gm_LookupEntityRecordById` `gm_SearchTable67` `he_FreeHandlungsEinheit` | `he_RunHeilen:33` |
+| 4 | 1 Finish | tick | `patient_found && building_found` | Freed | The treatment is over, the patient may leave and the house is told. he_AssignActionSlot(building, 0, patient, 0) releases the patient from the action; message 0x5f2; free. | `message_shown = 1` | `he_AssignActionSlot` `io_sprintf` `he_MessageBoxQuickjump` `he_FreeHandlungsEinheit` | `he_RunHeilen:49` |
+| 5 | -1 / -2 Cancelled | tick |  | Freed | If the patient exists, he_AssignActionSlot(0, 0, patient, 0) clears its action slot; then free. |  | `gm_LookupEntityRecordById` `he_AssignActionSlot` `he_FreeHandlungsEinheit` | `he_RunHeilen:61` |
 | 6 | 0 Healing | cancel |  | -1 / -2 Cancelled | The treatment is broken off; the health gained so far stays. Other code writes -1 or -2. |  |  | `he_RunHeilen:51` |
 | 7 | 1 Finish | cancel |  | -1 / -2 Cancelled | The finished treatment is cancelled before the house is told. Other code writes -1 or -2. |  |  | `he_RunHeilen:51` |
 

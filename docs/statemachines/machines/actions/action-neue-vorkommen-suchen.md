@@ -39,16 +39,16 @@ stateDiagram-v2
 | 0 Open popup | `0` | initial | A new resource deposit was found and the message for the player is about to be shown. |  |
 | 1 Wait for dismiss | `1` | normal | The popup is on screen and the action waits for the player to press a button. |  |
 | -1 / -2 Cancelled | `-1` | normal | The action has ended or was called off. It has no further effect on the game and the next tick releases its record. |  |
-| Freed |  | final | The message about the new deposit was dismissed or dropped. he_FreeAction released the record. |  |
+| Freed |  | final | The message about the new deposit was dismissed or dropped. he_FreeHandlungsEinheit released the record. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | 0 Open popup | tick |  | 1 Wait for dismiss | The player is shown the message that a deposit of the named resource was found. |  | `d2_CreateActionPopupSlot` `d2_SetForm` `io_Text` | `he_RunNeueVorkommenSuchen:11` |
-| 1 | 1 Wait for dismiss | tick | `prompt_active && button == 2` | Freed | The player pressed button 2, so the popup closes and the record is released in the same tick, by the same code as the cancel case. |  | `d2_CloseActionPopup` `he_FreeAction` | `he_RunNeueVorkommenSuchen:23` |
+| 1 | 1 Wait for dismiss | tick | `prompt_active && button == 2` | Freed | The player pressed button 2, so the popup closes and the record is released in the same tick, by the same code as the cancel case. |  | `he_CloseForm` `he_FreeHandlungsEinheit` | `he_RunNeueVorkommenSuchen:23` |
 | 2 | 1 Wait for dismiss | tick |  | 1 Wait for dismiss | The player has not dismissed the message yet, so it stays open. |  |  | `he_RunNeueVorkommenSuchen:14` |
-| 3 | -1 / -2 Cancelled | tick |  | Freed | The ended action is cleaned up: an open popup is closed and the record is released. |  | `d2_CloseActionPopup` `he_FreeAction` | `he_RunNeueVorkommenSuchen:20` |
+| 3 | -1 / -2 Cancelled | tick |  | Freed | The ended action is cleaned up: an open popup is closed and the record is released. |  | `he_CloseForm` `he_FreeHandlungsEinheit` | `he_RunNeueVorkommenSuchen:20` |
 | 4 | 0 Open popup | cancel |  | -1 / -2 Cancelled | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  |  | `he_RunNeueVorkommenSuchen:20` |
 | 5 | 1 Wait for dismiss | cancel |  | -1 / -2 Cancelled | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  |  | `he_RunNeueVorkommenSuchen:20` |
 

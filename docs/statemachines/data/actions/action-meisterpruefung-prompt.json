@@ -108,7 +108,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The donation request was answered or called off. he_FreeAction released the record.",
+      "doc": "The donation request was answered or called off. he_FreeHandlungsEinheit released the record.",
       "kind": "final"
     }
   ],
@@ -171,8 +171,8 @@
         "gm_CalcPersonWealth",
         "cm_RequestMoveCredits",
         "gm_AdjustOfficeHoldersFavor",
-        "d2_CloseActionPopup",
-        "he_FreeAction"
+        "he_CloseForm",
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunMeisterpruefungPrompt:29",
       "doc": "The player pays 3 percent of the house wealth, computed again now (it can differ from the sum in the popup), to the city, and the office holders think better of the house."
@@ -187,8 +187,8 @@
       ],
       "calls": [
         "gm_AdjustOfficeHoldersFavor",
-        "d2_CloseActionPopup",
-        "he_FreeAction"
+        "he_CloseForm",
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunMeisterpruefungPrompt:44",
       "doc": "The player refuses and the office holders think worse of the house."
@@ -205,8 +205,8 @@
       "to": "freed",
       "event": "tick",
       "calls": [
-        "d2_CloseActionPopup",
-        "he_FreeAction"
+        "he_CloseForm",
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunMeisterpruefungPrompt:56",
       "doc": "The ended action is cleaned up: an open popup is closed and the record is released."

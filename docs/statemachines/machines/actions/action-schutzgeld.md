@@ -65,14 +65,14 @@ stateDiagram-v2
 | 3 Wait for answer | `3` | normal | Runs again when +0x52 is due: 2 to 17 minutes for a computer owner, 3 hours or the dialog answer for a human owner. | [Schutzgeld answer field (f_b8)](action-schutzgeld-answer.md) |
 | 4 Protection period or leave | `4` | normal | Due after 0x30 hours when paid, after 5 minutes otherwise. |  |
 | -1 / -2 Cleanup | `-1` | normal | The demand is over or was aborted. The next call lifts the building's protection bit if this record set it and frees the record. |  |
-| Freed |  | final | The demand is settled or was dropped and the collector's job is over. he_FreeAction released the record. |  |
+| Freed |  | final | The demand is settled or was dropped and the collector's job is over. he_FreeHandlungsEinheit released the record. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Created | init | `!suspended` | 1 Send collector | A house sends out a collector to demand Schutzgeld (protection money). f_b8 is set to -1 (no answer yet) and +0x52 two minutes ahead; state 1 is set and sent with cm_SendSetHE. | `answer = -1` | `gm_AddTime` `cm_SendSetHE` | `he_InitSchutzgeld:8` |
-| 1 | -1 / -2 Cleanup | tick |  | Freed | If the building still exists and record flag 2 is set, clears building bit 0x100 at +0x5a. Frees the record. | `protected_bit = (protected_bit && building_found && owns_protection) ? 0 : protected_bit` | `cm_RequestChangeBits` `he_FreeAction` | `0x00553c34` |
+| 1 | -1 / -2 Cleanup | tick |  | Freed | If the building still exists and record flag 2 is set, clears building bit 0x100 at +0x5a. Frees the record. | `protected_bit = (protected_bit && building_found && owns_protection) ? 0 : protected_bit` | `cm_RequestChangeBits` `he_FreeHandlungsEinheit` | `0x00553c34` |
 | 2 | 1 Send collector | tick | `suspended \|\| !cmd_done` | 1 Send collector | Record flag 4 is set, or the last cm_SendSetHE command is not finished yet. |  | `cm_GetCommandStatus` | `0x005534ff` |
 | 3 | 1 Send collector | tick | `!suspended && cmd_done && !(collector_found && building_found && building_owned)` | -1 / -2 Cleanup | Collector, building or building owner slot missing: schedules +0x52 two minutes ahead and sends state -1. |  | `gm_AddTime` `cm_SendSetHE` | `0x00553bf2` |
 | 4 | 2 Walk to building and demand | tick | `suspended \|\| !cmd_done` | 2 Walk to building and demand | Record flag 4 is set, or the last cm_SendSetHE command is not finished yet. |  | `cm_GetCommandStatus` | `0x005534ff` |

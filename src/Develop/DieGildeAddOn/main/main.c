@@ -612,8 +612,8 @@ void d3snd_DestroyAll(void);
 void hst_ResetHistoryState(void);
 void gm_ClearMissionJobs(void);
 void gm_ClearMissionTable(void);
-void he_FreeAllActions(void);
-void he_ShutdownEventSystem(void);
+void he_KillAll(void);
+void he_Close(void);
 void d2_DestroyAllHudPanels(void);
 void d3t_DeleteSnow(int);
 void d3t_DeleteRain(int);
@@ -627,7 +627,7 @@ void cm_RequestChangeBits(int, int, int, int, int);
 void gm_BuildDealSummary(int, void*);
 int gm_GetBuildingTechEffect(int, int, int);
 void* gm_FindNextFilteredEntity(void);
-int he_SumEventValuesForSubject(int);
+int he_GetApCosts(int);
 int gm_GetSeason(int*);
 void sv_WaitForNetworkSync(int);
 void sv_CloseScrollPerga(void);
@@ -642,7 +642,7 @@ int sv_OpenScrollPerga(void);
 int d2_GetFormWindow(int, int);
 void d2_AddWindowScrollButtons(int, int, int, int, int);
 void cm_RequestKillSpieler(int, int);
-int he_SumEventCostsForSubject(int);
+int he_GetCreditsCosts(int);
 void d3_ResetWorldSceneState(void);
 void d2_UpdateHudVisibility(int);
 void d2_RestoreHudPanels(void);
@@ -656,7 +656,7 @@ void ch_Abort(void*);
 void amt_NotifyLowRankEligibility(void*);
 void msx_FadeMasterVolumeIfTrackActive(float, int);
 int gm_CalcBuildingRoundBalance(void*, int, int*);
-void he_FreeAction(HE_ACTION*);
+void he_FreeHandlungsEinheit(HE_ACTION*);
 void d3_SetObjectAngle(char*, void*);
 void gm_PackGameTime(void*, void*);
 int gm_CalcEntityTaxSlots(unsigned short, int*, int);
@@ -704,9 +704,9 @@ static int CheckGameDisc(void);
 int ai_PrivilegeAction33AlwaysAllowed(void);
 int gm_AlwaysAllowSpecialObjectUse(void);
 void main_PlayOutroMovie(void);
-int he_DispatchFlaggedEvents(void);
-void he_TickApEvents(void);
-void ai_SpawnRoundImmigrants(void);
+int he_UpdateAtRoundsEnd(void);
+void he_DeleteApEvents(void);
+void he_SupervisorEvolution(void);
 void he_RunDailyActionMaintenance(void);
 int gm_RunRoundPostActionsNoop(void);
 void* cm_GetCommandResult(int);
@@ -729,8 +729,8 @@ void gm_RestockTownMarket(unsigned char);
 void gm_InitStartingBuildingsAndWorkers(void);
 void gm_UpdateWeatherAndSky(void*, int);
 void gm_BeginPlayerTurn(void);
-void he_PostSimPersonal(void);
-void he_RestartMarktSupervisor(void);
+void he_PersonalSupervisor(void);
+void he_MarktSupervisor(void);
 void he_RestartAction0xa6(void);
 void he_ClearActivePlayerActions(void);
 void d2_RunWorldHudLoop(void);
@@ -6464,7 +6464,7 @@ void d2_NoOp(void);
 /* ADDRESS: GOLDDE 0x00537de0 */
 void gm_InitGameSession(void)
 {
-	he_InitEventSystem();
+	he_Open();
 	d2_GroundplanDirtyFlag = 1;
 	gm_TurnTickCounter = 1;
 	(*(int*) &gm_ClockTimestampNow) = 2;
@@ -6488,7 +6488,7 @@ void gm_InitGameSession(void)
 		d3snd_FootstepSampleBank = sb_LoadSampleBank("Lebewesen\\schritte.sbf", 1);
 	}
 	msx_SetFadeMsTime(3000);
-	d2_CreateEventBar();
+	he_OpenEventBar();
 	d3_ClearSceneObjectCache();
 	d2_ClearStatusTextSlots();
 	gm_RoundSummaryShown = 0;
@@ -6549,9 +6549,9 @@ void gm_ShutdownGameRuntime(void)
 	}
 	hst_ResetHistoryState();
 	gm_ClearMissionJobs();
-	he_FreeAllActions();
+	he_KillAll();
 	d2_ClearActionPopupSlots();
-	he_ShutdownEventSystem();
+	he_Close();
 	d2_DestroyAllHudPanels();
 	gm_KillAllSpieler();
 	gm_ResetAllEntities();
@@ -6726,7 +6726,7 @@ void main_RundenBeginn(void)
 			p = gm_FindNextFilteredEntity();
 		}
 		tmp = *(int*) (disp + 0x31) + 4;
-		tmp += he_SumEventValuesForSubject(*(unsigned short*) slot);
+		tmp += he_GetApCosts(*(unsigned short*) slot);
 		cm_RequestModifyHealth(*(int*) (slot + 4), tmp);
 	next:
 		slot2 += 0x21c;
@@ -7038,7 +7038,7 @@ void gm_BeginPlayerTurn(void)
 		-1,
 		SLOT4((*(int*) &gm_LocalPlayerSlot) & 0xffff),
 		gm_ActiveTownIndex,
-		-he_SumEventCostsForSubject(*(unsigned int*) &(*(int*) &gm_LocalPlayerSlot) & 0xffff)
+		-he_GetCreditsCosts(*(unsigned int*) &(*(int*) &gm_LocalPlayerSlot) & 0xffff)
 	);
 	rndv_AllocRandomEvents(3, SLOT4((*(int*) &gm_LocalPlayerSlot) & 0xffff));
 	cm_RequestSysMessage(1, 0);
@@ -7457,7 +7457,7 @@ void gm_ResetDynastySlot(int idx)
 			if (u->kind != 0 && u->house == idx) {
 				for (i = 0; kill[i] != 0; i++) {
 					if (kill[i] == u->kind) {
-						he_FreeAction(u);
+						he_FreeHandlungsEinheit(u);
 						break;
 					}
 				}
@@ -8567,7 +8567,7 @@ void gm_RunRoundUpdate(void)
 		loopStat += 1;
 	} while (loopStat < 768);
 	*(short*) &gm_LocalPlayerSlot = tmpIdx;
-	he_DispatchFlaggedEvents();
+	he_UpdateAtRoundsEnd();
 	if (!(gm_ClientModeFlags & 4) && (unsigned short) gm_RandomMod(10) > 6) {
 		loopStat = gm_CheckRoundDisc();
 		while (loopStat != 1) {
@@ -8598,7 +8598,7 @@ void gm_RunRoundUpdate(void)
 		d2_SetBackdropResource(0x79d);
 	}
 	he_TickEventDeals();
-	he_TickApEvents();
+	he_DeleteApEvents();
 	if (cut_PendingCutscenesReady) {
 		tmpVal = d2_LoadForm(0, 0, "Runden\\Spielerrunde_Beginn_NEU");
 		d2_CenterForm(tmpVal, 3);
@@ -8686,7 +8686,7 @@ void gm_RunRoundUpdate(void)
 		else {
 			gm_UpdateDisasterState();
 		}
-		ai_SpawnRoundImmigrants();
+		he_SupervisorEvolution();
 		cm_StepCommandQueue();
 		Sleep(100);
 		ptr = (unsigned int*) ((char (*)[])((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4));
@@ -9298,8 +9298,8 @@ void main_RunGameLoop(int skipBuildingInit)
 		if (!(2 & gm_ClientModeFlags)) {
 			cm_BeginCommandSync();
 			if ((gm_ClientModeFlags & 8) || ((nt_ClientSocket != -1) && (nt_NetSyncFlags & 8))) {
-				he_PostSimPersonal();
-				he_RestartMarktSupervisor();
+				he_PersonalSupervisor();
+				he_MarktSupervisor();
 				he_RestartAction0xa6();
 			}
 			he_ClearActivePlayerActions();

@@ -70,17 +70,17 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_CreateEventFromRequest` | C source | EXACT | GOLDTL `0x00545fe0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
+| `he_AllocHandlungsEinheit` | C source | EXACT | GOLDTL `0x00545fe0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
 | `he_HandleMedicusRequest` | C source | EXACT | GOLDTL `0x004f7460` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
 | `he_TickEventDeals` | C source | EXACT | GOLDTL `0x00546ed0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
-| `he_TickApEvents` | C source | EXACT | GOLDTL `0x00546f80` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
+| `he_DeleteApEvents` | C source | EXACT | GOLDTL `0x00546f80` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
 
 ## Sub-machines
 
 - [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md): Life of one HE_ACTION record (Handlung/Ereignis: a character action or world event) in the 1024 entry table he_ActionSlots. A create command fills a free slot and runs the kind's create handler; three dispatch passes then call the kind's run handler (by due time, every frame, or every round); the handler moves action_state forward, usually by broadcasting cm_SendSetHE; a negative action_state means cancelled and makes the handler free the record. Each action kind has its own child machine over action_state.
 - [Action request handlers: query and execute modes](action-request-mode-dispatch.md): Shared routing of the he_Handle*Request functions. Each gets an entity and a request whose first int is the mode. Mode 1 asks whether the action is offered and fills the tooltip text; mode 3 opens the action's dialog. The handler returns 1 when the action is not available and 2 (or the dialog's result) when it is.
 - [Event deal countdown](he-tick-event-deals.md): Life of one event deal record (stride 0xa4, 256 records). Each call of he_TickEventDeals decrements the record's countdown byte and clears the dword 4 bytes before it when the countdown reaches exactly zero.
-- [Event slot countdown for action points and money (he_ApEvents)](he-tick-ap-events.md): Life of one of the 256 slots in he_ApEvents (0x50 bytes each). A slot holds a change of action points (+8), a change of money (+0xc) and a text (+0x10) for one character; he_RegisterApEvent fills it with a lifetime of 2 rounds. gm_RunRoundUpdate calls he_TickApEvents once per round; each call decrements the signed byte at +0 of every slot and clears the slot payload when the byte is zero or negative.
+- [Event slot countdown for action points and money (he_ApEvents)](he-tick-ap-events.md): Life of one of the 256 slots in he_ApEvents (0x50 bytes each). A slot holds a change of action points (+8), a change of money (+0xc) and a text (+0x10) for one character; he_RegisterApEvent fills it with a lifetime of 2 rounds. gm_RunRoundUpdate calls he_DeleteApEvents once per round; each call decrements the signed byte at +0 of every slot and clears the slot payload when the byte is zero or negative.
 
 ## Notes
 

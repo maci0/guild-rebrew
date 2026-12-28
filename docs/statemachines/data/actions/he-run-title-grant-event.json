@@ -141,7 +141,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The action is over: he_FreeAction released the record and its slot can be reused.",
+      "doc": "The action is over: he_FreeHandlungsEinheit released the record and its slot can be reused.",
       "kind": "final"
     }
   ],
@@ -182,8 +182,8 @@
       "to": "freed",
       "event": "step",
       "calls": [
-        "d2_CloseActionPopup",
-        "he_FreeAction"
+        "he_CloseForm",
+        "he_FreeHandlungsEinheit"
       ],
       "src": "0x00555419",
       "doc": "Cancelled: an open announcement is closed and the record released."
@@ -194,7 +194,7 @@
       "event": "step",
       "guard": "!valid",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "0x00554f7d",
       "doc": "The house or the honoured character no longer exists, so there is nothing to announce."
@@ -205,8 +205,8 @@
       "event": "step",
       "guard": "!valid",
       "calls": [
-        "d2_CloseActionPopup",
-        "he_FreeAction"
+        "he_CloseForm",
+        "he_FreeHandlungsEinheit"
       ],
       "src": "0x00554f7d",
       "doc": "The house or the honoured character vanished while the popup was open: it is closed."
@@ -218,7 +218,7 @@
       "guard": "!popup_ok",
       "calls": [
         "d2_CreateActionPopupSlot",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "0x00555046",
       "doc": "The popup could not be created; the announcement is dropped."
@@ -280,8 +280,8 @@
       "event": "step",
       "guard": "button == 2",
       "calls": [
-        "d2_CloseActionPopup",
-        "he_FreeAction"
+        "he_CloseForm",
+        "he_FreeHandlungsEinheit"
       ],
       "src": "0x00554fd1",
       "doc": "The player pressed the confirm button: the popup closes and the event is over."
@@ -292,8 +292,8 @@
       "event": "step",
       "guard": "modal && hud_is_popup",
       "calls": [
-        "d2_CloseActionPopup",
-        "he_FreeAction"
+        "he_CloseForm",
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The player did something else in the interface, which closes the announcement. d2_UiActionModalActive is cleared first.",
       "src": "0x00554ff9"

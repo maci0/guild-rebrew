@@ -119,7 +119,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The audit is over or was called off. he_FreeAction released the record.",
+      "doc": "The audit is over or was called off. he_FreeHandlungsEinheit released the record.",
       "kind": "final"
     }
   ],
@@ -270,7 +270,7 @@
       "to": "freed",
       "event": "tick",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunOfficeAudit:95",
       "doc": "All six office kinds have been audited. The event is over and its record is released."
@@ -280,7 +280,7 @@
       "to": "freed",
       "event": "tick",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunOfficeAudit:95",
       "doc": "The ended action is cleaned up and its record is released."

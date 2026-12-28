@@ -87,7 +87,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The action is over: he_FreeAction released the record and its slot can be reused.",
+      "doc": "The action is over: he_FreeHandlungsEinheit released the record and its slot can be reused.",
       "kind": "final"
     }
   ],
@@ -105,7 +105,7 @@
       "event": "step",
       "calls": [
         "he_AssignActionSlot",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunVorkommenSuchen:78",
       "doc": "Search cancelled: the workers go back to being free and nothing is credited."
@@ -123,7 +123,7 @@
       "event": "step",
       "guard": "workers == 0",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "No workers: freed without releasing slots.",
       "src": "he_RunVorkommenSuchen:14"
@@ -161,7 +161,7 @@
         "io_sprintf",
         "he_MessageBoxQuickjump",
         "he_AssignActionSlot",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The workers come back with goods and the owner is told. Amount = (random below v + v) * workers with v = 40 * prototype field +0x36 of object f_ac. Message 0x1bb8, icon 0x5f1, sound _NACHRICHTEN_HS_08. The workers are reassigned to the building.",
       "src": "he_RunVorkommenSuchen:59"

@@ -126,11 +126,11 @@
     {
       "id": "create",
       "label": "he_AllocDailyCouncilEvent()",
-      "doc": "Create handler called from he_CreateEventFromRequest."
+      "doc": "Create handler called from he_AllocHandlungsEinheit."
     },
     {
       "id": "tick",
-      "label": "dispatch from he_RunDueActions",
+      "label": "dispatch from he_Update",
       "doc": "One call of the dispatch handler, made when gm_GameTime has passed the record's due time (+0x52)."
     },
     {
@@ -149,7 +149,7 @@
     {
       "id": "created",
       "label": "Record allocated",
-      "doc": "The record was just allocated by he_CreateEventFromRequest and the create handler is about to run."
+      "doc": "The record was just allocated by he_AllocHandlungsEinheit and the create handler is about to run."
     },
     {
       "id": "s0",
@@ -227,7 +227,7 @@
       "to": "freed",
       "event": "tick",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunDailyCouncilEvent:7",
       "doc": "The handler sees a cancel value and releases the record. Nothing else happens in the game."
@@ -237,7 +237,7 @@
       "to": "freed",
       "event": "tick",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunDailyCouncilEvent:7",
       "doc": "The handler sees a cancel value and releases the record. Nothing else happens in the game."

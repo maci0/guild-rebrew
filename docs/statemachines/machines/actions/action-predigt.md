@@ -60,7 +60,7 @@ stateDiagram-v2
 | 1 Sermon starts | `1` | normal | Due one hour after the check. |  |
 | 2 Sermon ends | `2` | normal | Due 1 or 2 hours later (gm_RandomMod(2) + 1). |  |
 | -1 / -2 Ended | `-1` | normal | The sermon cycle has ended because the church is gone or the action was called off. The next tick releases the record. |  |
-| Freed |  | final | The church no longer has a sermon cycle. he_FreeAction released the record. |  |
+| Freed |  | final | The church no longer has a sermon cycle. he_FreeHandlungsEinheit released the record. |  |
 
 ## Transitions
 
@@ -85,7 +85,7 @@ stateDiagram-v2
 | 16 | 1 Sermon starts | tick |  | 2 Sermon ends | The Predigt (sermon) has started and lasts 1 or 2 hours. cm_SendSetHE(2). |  | `gm_RandomMod` `gm_AddTime` `cm_SendSetHE` | `0x0054a973` |
 | 17 | 2 Sermon ends | tick | `sermon_object && sermon_set` | 0 Morning check | The sermon ends, the players hear about it and the church collects its donations. msg_Gottesdienst sends the messages and the sermon object is reset (+0x22 = 0, +0x1c and +0x1d = 0xff, +0x1e = -1). When the collection succeeds the owner gets the credits, a player owner also message 0x19a7 (icon 0x5ff), and the total goes to building field 0x69. The next morning check: due time + 0x18 hours, hour 7, cm_SendSetHE(0). | `sermons_held++`<br>`paid_out = collection_ok` | `gm_LookupEntityRecordById` `msg_Gottesdienst` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` `gm_ApplyPredigtCollection` `io_sprintf` `he_PostEntityMessage` `cm_RequestMoveCredits` `gm_AddTime` `cm_SendSetHE` | `0x0054a78f` |
 | 18 | 2 Sermon ends | tick |  | 0 Morning check | No sermon object or no sermon set. Due time + 0x18 hours, hour 7, cm_SendSetHE(0). |  | `gm_AddTime` `cm_SendSetHE` | `0x0054a925` |
-| 19 | -1 / -2 Ended | tick |  | Freed | The ended action is cleaned up and its record is released. |  | `he_FreeAction` | `0x0054aa54` |
+| 19 | -1 / -2 Ended | tick |  | Freed | The ended action is cleaned up and its record is released. |  | `he_FreeHandlungsEinheit` | `0x0054aa54` |
 | 20 | 0 Morning check | cancel |  | -1 / -2 Ended | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  |  | `0x0054a6ba` |
 | 21 | 1 Sermon starts | cancel |  | -1 / -2 Ended | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  |  | `0x0054a6ba` |
 | 22 | 2 Sermon ends | cancel |  | -1 / -2 Ended | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  |  | `0x0054a6ba` |
@@ -127,4 +127,4 @@ stateDiagram-v2
 - he_RunPredigt was NEAR_MATCHING at the time in GOLDTL and GOLDDETL (965 bytes each); states, guards and state writes were read from GOLDTL 0x0054a6a0 and agree with the C body. Addresses: GOLD 0x005427d0, GOLDDE 0x00542590, GOLDTL 0x0054a6a0 and GOLDDETL 0x00530b80.
 - The function writes -1 itself; -2 and outside writes of -1 are the cancel event.
 - Choosing the sermon topic (ai_SelectThemaPredigt, the player's dialog) and the collection (gm_ApplyPredigtCollection) are outside this machine.
-- Creation: he_EnsureCityBuilding0x2bActions (GOLDTL 0x005471c0, GOLD 0x0053f3f0, GOLDDETL 0x0052d7b0, all RELOC), called from gm_InitStartingEntitiesAndRelations and he_RunDailyActionMaintenance, walks the church buildings (filter 1, 5, 7) and sends a kind 0x2b create (cm_SendCopyEntityData, owner the city) for each church without a kind 0x2b action. Its found flag (ebp) is cleared once before the loop (0x005471dc) and set at 0x0054728b, never reset per building: once one church in the walk has its action, no later church in that walk gets one. Churches earlier in the walk still do, so the daily pass fills the gaps only up to the first church that already has one.
+- Creation: he_SupervisorKirche (GOLDTL 0x005471c0, GOLD 0x0053f3f0, GOLDDETL 0x0052d7b0, all RELOC), called from gm_InitStartingEntitiesAndRelations and he_RunDailyActionMaintenance, walks the church buildings (filter 1, 5, 7) and sends a kind 0x2b create (cm_SendCopyEntityData, owner the city) for each church without a kind 0x2b action. Its found flag (ebp) is cleared once before the loop (0x005471dc) and set at 0x0054728b, never reset per building: once one church in the walk has its action, no later church in that walk gets one. Churches earlier in the walk still do, so the daily pass fills the gaps only up to the first church that already has one.

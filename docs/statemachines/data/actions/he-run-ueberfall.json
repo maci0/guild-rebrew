@@ -218,7 +218,7 @@
       "event": "step",
       "guard": "cmd_done && authority && point_found && !cutscene_busy && attack_roll && !home_found",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "0x0056bb65",
       "doc": "The band would strike but its home building is gone, so the ambush is dropped. The record is freed directly: the raiders are neither sent home nor released from their action slots."
@@ -302,7 +302,7 @@
         "gm_StartFilteredEntitySearch",
         "ch_StartMovement",
         "he_AssignActionSlot",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The raiders walk home, are released for other work, and the ambush is removed. With authority every raider walks back to the Gebaeude at +0x10 (when it resolves) and its action slot is cleared.",
       "src": "0x0056bf5f"

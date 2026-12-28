@@ -348,7 +348,7 @@ extern int d2_ClipBottom;
 extern int d2_ClipLeft;
 extern int d2_ClipRight;
 extern int d2_ClipTop;
-void d2_CloseActionPopup(char* obj);
+void he_CloseForm(char* obj);
 void d2_CloseAllEntityStatusPopups(void);
 void d2_CloseDependencyDiagram(void);
 void d2_CloseInventoryPanel(void);
@@ -362,7 +362,7 @@ int d2_ConfirmRentAGrave(char* who, int k);
 #ifndef REBREW_GOLD
 int d2_CreateElement(int x, int y, int resourceId);
 #endif
-void d2_CreateEventBar(void);
+void he_OpenEventBar(void);
 int d2_CreateGebaeudeListPanel(void);
 int d2_CreateGebaeudeTooltip(int i);
 int d2_CreateItemRowControls(int row, int id, int* out, int layer);
@@ -667,7 +667,7 @@ void d2_SetDisplayCounter(int id, int val);
 void d2_SetValueGaugeStepLabels(int index, int count, ...);
 void d2_SetElementScale(int id, int scale);
 void d2_SetElementWidth(int index, int width);
-void d2_SetEventLeisteVisibility(int visible);
+void he_EventBarSetVisible(int visible);
 void d2_EqualizeWindowButtonWidths(int win);
 void d2_SetFieldEntryText(int index, int text_index);
 void d2_SetFormVisibilityIfAllowed(int k, int flag);

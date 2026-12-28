@@ -44,7 +44,7 @@ stateDiagram-v2
 | 0 Announce | `0` | normal | Due one day after creation at hour 9. |  |
 | 1 Collect bidders | `1` | normal | Due the next day at 13:30 (f_52 + 1, f_56 = 0xd, f_58 = 0x1e). |  |
 | -1 Ended | `-1` | normal | Only -1 is tested (0x00554ba3). State -2 matches no branch and the function returns. |  |
-| Freed |  | final | The bidding was started or the lease was dropped. he_FreeAction released the record. |  |
+| Freed |  | final | The bidding was started or the lease was dropped. he_FreeHandlungsEinheit released the record. |  |
 
 ## Transitions
 
@@ -56,7 +56,7 @@ stateDiagram-v2
 | 3 | 0 Announce | tick | `!building_found` | -1 Ended | The building to be leased no longer exists, so there is no auction. cm_SendSetHE(-1). |  | `gm_StartFilteredEntitySearch` `cm_SendSetHE` | `0x00554e28` |
 | 4 | 0 Announce | tick | `building_found` | 1 Collect bidders | All player houses learn that the building is up for lease and can bid the next day. cm_SendSetHE(1); the returned command id goes to +0x84. | `announced = 1` | `gm_StartFilteredEntitySearch` `io_sprintf` `he_PostEntityMessage` `cm_SendSetHE` | `0x00554ea0` |
 | 5 | 1 Collect bidders | tick |  | -1 Ended | Packet only when at least one bidder was found (0x00554d0e). Due time = now + 0x18 hours, cm_SendSetHE(-1). | `auction_staged = bidders > 0` | `gm_AccumulateTyped2` `gm_AddTime` `cm_EnqueueStagedPacket` `cm_SendSetHE` | `0x00554df5` |
-| 6 | -1 Ended | tick |  | Freed | The ended action is cleaned up and its record is released. |  | `he_FreeAction` | `0x00554ba9` |
+| 6 | -1 Ended | tick |  | Freed | The ended action is cleaned up and its record is released. |  | `he_FreeHandlungsEinheit` | `0x00554ba9` |
 | 7 | 0 Announce | cancel |  | -1 Ended | The lease is called off before it is announced. Code outside this function writes -1; the writer was not traced. |  |  | `0x00554ba3` |
 | 8 | 1 Collect bidders | cancel |  | -1 Ended | The lease is called off after the announcement but before the bidding. Code outside this function writes -1; the writer was not traced. |  |  | `0x00554ba3` |
 

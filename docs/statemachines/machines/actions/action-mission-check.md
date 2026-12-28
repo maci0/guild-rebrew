@@ -52,13 +52,13 @@ stateDiagram-v2
 | 1 Condition met, wait for message slot | `1` | normal | The house has met its mission condition. The result message waits until it is before 22:00 and no other mission message is being shown. |  |
 | 2 System message requested | `2` | normal | The mission result message has been requested and the action waits to learn whether it was delivered. |  |
 | -1 / -2 Cancelled | `-1` | normal | The action has ended or was called off. It has no further effect on the game and the next tick releases its record. |  |
-| Freed |  | final | The mission is no longer being watched. he_FreeAction released the record. |  |
+| Freed |  | final | The mission is no longer being watched. he_FreeHandlungsEinheit released the record. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | tick | `!mission_selected` | Freed | No mission selected: the action is freed in any state. |  | `he_FreeAction` | `he_RunMissionCheck:8` |
+| 0 | any state | tick | `!mission_selected` | Freed | No mission selected: the action is freed in any state. |  | `he_FreeHandlungsEinheit` | `he_RunMissionCheck:8` |
 | 1 | 0 Watch condition | tick | `!job_found` | 0 Watch condition | The house has no mission job right now. The check is tried again in 30 minutes. | `delay_minutes = 30` | `gm_AddTime` | `he_RunMissionCheck:20` |
 | 2 | 1 Condition met, wait for message slot | tick | `!job_found` | 1 Condition met, wait for message slot | The house has no mission job right now. The check is tried again in 30 minutes. | `delay_minutes = 30` | `gm_AddTime` | `he_RunMissionCheck:20` |
 | 3 | 2 System message requested | tick | `!job_found` | 2 System message requested | The house has no mission job right now. The check is tried again in 30 minutes. | `delay_minutes = 30` | `gm_AddTime` | `he_RunMissionCheck:20` |
@@ -70,7 +70,7 @@ stateDiagram-v2
 | 9 | 2 System message requested | tick | `cmd_status == 0` | 2 System message requested | The result message has not been handled yet. The action asks again in a minute. | `delay_minutes = 1` | `cm_GetCommandStatus` `gm_AddTime` | `he_RunMissionCheck:50` |
 | 10 | 2 System message requested | tick | `cmd_status == 1` | 0 Watch condition | Status 1: back to watching, next check 24 hours later. | `delay_minutes = 1441` | `cm_GetCommandStatus` `gm_AddTime` | `he_RunMissionCheck:54` |
 | 11 | 2 System message requested | tick |  | 1 Condition met, wait for message slot | Any other status: retry the message in 30 minutes. | `delay_minutes = 31` | `cm_GetCommandStatus` `gm_AddTime` | `he_RunMissionCheck:58` |
-| 12 | -1 / -2 Cancelled | tick |  | Freed | The ended action is cleaned up and its record is released. |  | `he_FreeAction` | `he_RunMissionCheck:61` |
+| 12 | -1 / -2 Cancelled | tick |  | Freed | The ended action is cleaned up and its record is released. |  | `he_FreeHandlungsEinheit` | `he_RunMissionCheck:61` |
 | 13 | 0 Watch condition | cancel |  | -1 / -2 Cancelled | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  |  | `he_RunMissionCheck:61` |
 | 14 | 1 Condition met, wait for message slot | cancel |  | -1 / -2 Cancelled | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  |  | `he_RunMissionCheck:61` |
 | 15 | 2 System message requested | cancel |  | -1 / -2 Cancelled | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  |  | `he_RunMissionCheck:61` |

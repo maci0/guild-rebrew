@@ -98,11 +98,11 @@
     {
       "id": "create",
       "label": "he_StartPamphlet",
-      "doc": "Create handler, run once by he_CreateEventFromRequest."
+      "doc": "Create handler, run once by he_AllocHandlungsEinheit."
     },
     {
       "id": "tick",
-      "label": "he_RunDueActions dispatch",
+      "label": "he_Update dispatch",
       "doc": "One call of the dispatch handler, made when gm_GameTime has passed due_time (+0x52)."
     },
     {
@@ -139,7 +139,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The campaign is over; the favor already lost is not given back. he_FreeAction cleared the record.",
+      "doc": "The campaign is over; the favor already lost is not given back. he_FreeHandlungsEinheit cleared the record.",
       "kind": "final"
     }
   ],
@@ -284,7 +284,7 @@
       "to": "freed",
       "event": "tick",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunAction53:15",
       "doc": "The action is over. Its record is released and the slot can be reused."
@@ -294,7 +294,7 @@
       "to": "freed",
       "event": "tick",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunAction53:15",
       "doc": "The action is over. Its record is released and the slot can be reused."
@@ -302,6 +302,6 @@
   ],
   "notes": [
     "The first dispatch comes 1 minute after creation. After each batch he_RunAction53:63-66 sets due_time = now + 1 hour while the end time has not passed, so about 25 * 16 = 400 of the 768 slots are reached before the 24 hours end. This reading is from the matched C (RELOC) and was not cross-checked in the binary.",
-    "On a replica the create handler initialises nothing; the state stays 0 from he_CreateEventFromRequest and the handler returns at he_RunAction53:18 until cm_ExSetHE delivers -1."
+    "On a replica the create handler initialises nothing; the state stays 0 from he_AllocHandlungsEinheit and the handler returns at he_RunAction53:18 until cm_ExSetHE delivers -1."
   ]
 }

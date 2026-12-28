@@ -101,7 +101,7 @@
     {
       "id": "tick",
       "label": "he_RunEntfuehren(action)",
-      "doc": "One call from he_RunQueuedActions through the handler table."
+      "doc": "One call from he_UpdateRealTime through the handler table."
     },
     {
       "id": "cancel",
@@ -143,7 +143,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The kidnapping is over. A kidnapped victim is now handled by the hostage action 0x3d. he_FreeAction released the record.",
+      "doc": "The kidnapping is over. A kidnapped victim is now handled by the hostage action 0x3d. he_FreeHandlungsEinheit released the record.",
       "kind": "final"
     }
   ],
@@ -316,7 +316,7 @@
         "cm_SendBlockCharacter",
         "cm_SendCopyEntityData",
         "he_AssignActionSlot",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunEntfuehren:179"
     },
@@ -334,7 +334,7 @@
         "gm_RandomMod",
         "gm_ApplyEntityHealthDelta",
         "he_AssignActionSlot",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunEntfuehren:197"
     },
@@ -346,7 +346,7 @@
         "cm_SendCancelCharacterActions",
         "ch_StartMovement",
         "he_AssignActionSlot",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunEntfuehren:274",
       "doc": "Abort cleanup: every henchman still found drops what it does. If the staging building (+0xb0) still exists they walk back to it and lose their link to this action (he_AssignActionSlot); if it is gone neither happens (he_RunEntfuehren:256-269). The record is released."

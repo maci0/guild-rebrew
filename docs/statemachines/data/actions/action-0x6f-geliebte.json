@@ -122,11 +122,11 @@
     {
       "id": "create",
       "label": "he_AllocGeliebte",
-      "doc": "Create handler, run once by he_CreateEventFromRequest."
+      "doc": "Create handler, run once by he_AllocHandlungsEinheit."
     },
     {
       "id": "tick",
-      "label": "he_RunDueActions dispatch",
+      "label": "he_Update dispatch",
       "doc": "One call of the dispatch handler, made when gm_GameTime has passed due_time (+0x52)."
     },
     {
@@ -196,7 +196,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "Nothing of the affair is left except the changed favor. he_FreeAction cleared the record.",
+      "doc": "Nothing of the affair is left except the changed favor. he_FreeHandlungsEinheit cleared the record.",
       "kind": "final"
     }
   ],
@@ -237,7 +237,7 @@
       "to": "freed",
       "event": "tick",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunAction0x6f:11",
       "doc": "The action is over. Its record is released and the slot can be reused."
@@ -248,7 +248,7 @@
       "event": "tick",
       "guard": "replica",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunAction0x6f:16",
       "doc": "The action is over. Its record is released and the slot can be reused."
@@ -263,7 +263,7 @@
       "calls": [
         "cm_RequestChangeBits",
         "cm_RequestCopyEntityData",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "Owner invalid: clear the lover bit and, if the owner record still exists, apply the favor penalty.",
       "src": "he_RunAction0x6f:30"

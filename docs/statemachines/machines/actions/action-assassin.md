@@ -103,12 +103,12 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Record allocated | create | `replica` | 0 Wait for spawn | Replica: the create handler returns at once. |  |  | `he_StartAssassinAction:7` |
-| 1 | Record allocated | create | `duplicate` | Record freed | The house already has a kind 0x99 record: text 0x3ff7 to the owner, cm_SendSetHE(-1), he_FreeAction. |  | `he_StartHandlungSearch` `he_PostEntityMessage` `cm_SendSetHE` `he_FreeAction` | `he_StartAssassinAction:22` |
+| 1 | Record allocated | create | `duplicate` | Record freed | The house already has a kind 0x99 record: text 0x3ff7 to the owner, cm_SendSetHE(-1), he_FreeHandlungsEinheit. |  | `he_StartHandlungSearch` `he_PostEntityMessage` `cm_SendSetHE` `he_FreeHandlungsEinheit` | `he_StartAssassinAction:22` |
 | 2 | Record allocated | create |  | 0 Wait for spawn | Start time and due time = now, due + 1 minute. +0xcc = cm_SendAllocCharacter(0xd, +0xb0, -1, 0x2d, 0, 0, ASSASSIN). pending_command_id = cm_SendSetHE(0). |  | `gm_AddTime` `cm_SendAllocCharacter` `cm_SendSetHE` | `he_StartAssassinAction:31` |
 | 3 | any state | cancel |  | -2 Owner invalid | The owner entity of the action no longer exists or was replaced. The framework marks the record so the handler removes it on this dispatch. Kind 0x99 is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction:41` |
 | 4 | any state | abort |  | -1 Finished or cancelled | Another part of the game cancels this action. The handler sees the cancel value on its next dispatch. |  |  | `cm_ExSetHE:19` |
-| 5 | -1 Finished or cancelled | tick |  | Record freed | With flags & 2: removes the assassin character if it exists and posts the stored end message (txt_TextEntries[0x3ff9]) to the owner. | `assassin_removed = host` | `gm_LookupEntityRecordById` `cm_RequestKillSpieler` `he_PostEntityMessage` `he_FreeAction` | `he_RunAssassinAction:254` |
-| 6 | -2 Owner invalid | tick |  | Record freed | Same cleanup without the message. | `assassin_removed = host` | `gm_LookupEntityRecordById` `cm_RequestKillSpieler` `he_FreeAction` | `he_RunAssassinAction:254` |
+| 5 | -1 Finished or cancelled | tick |  | Record freed | With flags & 2: removes the assassin character if it exists and posts the stored end message (txt_TextEntries[0x3ff9]) to the owner. | `assassin_removed = host` | `gm_LookupEntityRecordById` `cm_RequestKillSpieler` `he_PostEntityMessage` `he_FreeHandlungsEinheit` | `he_RunAssassinAction:254` |
+| 6 | -2 Owner invalid | tick |  | Record freed | Same cleanup without the message. | `assassin_removed = host` | `gm_LookupEntityRecordById` `cm_RequestKillSpieler` `he_FreeHandlungsEinheit` | `he_RunAssassinAction:254` |
 | 7 | 0 Wait for spawn | tick | `replica` | 0 Wait for spawn | This peer only mirrors the action. The driving peer does the work, so nothing happens here. |  |  | `he_RunAssassinAction:16` |
 | 8 | 0 Wait for spawn | tick | `!cmd_done` | 0 Wait for spawn | The last network command sent by this action is not confirmed yet, so the handler waits for it. |  |  | `he_RunAssassinAction:20` |
 | 9 | 1 Walk to target | tick | `replica` | 1 Walk to target | This peer only mirrors the action. The driving peer does the work, so nothing happens here. |  |  | `he_RunAssassinAction:16` |
@@ -155,8 +155,8 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `create` | he_CreateEventFromRequest | The create handler runs once when the record is allocated, with action_state = 0. |
-| `tick` | dispatch from he_RunDueActions | One call of the dispatch handler. he_RunDueActions calls it when the record's due time (+0x52) has passed. |
+| `create` | he_AllocHandlungsEinheit | The create handler runs once when the record is allocated, with action_state = 0. |
+| `tick` | dispatch from he_Update | One call of the dispatch handler. he_Update calls it when the record's due time (+0x52) has passed. |
 | `cancel` | he_CancelInvalidBuildingAction writes -2 | Before a dispatch the framework sets action_state = -2 and due time = now when the owner entity slot no longer matches, is type 0xf, or (for listed kinds) has health <= 0. |
 | `abort` | cm_SendSetHE(-1) from another function | Another function sets action_state = -1 through cm_SendSetHE(-1, rec) or a direct write (he_AssignActionSlot). |
 

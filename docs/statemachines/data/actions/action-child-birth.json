@@ -84,13 +84,13 @@
   "events": [
     {
       "id": "create",
-      "label": "he_CreateEventFromRequest",
+      "label": "he_AllocHandlungsEinheit",
       "doc": "The create handler runs once when the record is allocated, with action_state = 0."
     },
     {
       "id": "tick",
-      "label": "dispatch from he_RunDueActions",
-      "doc": "One call of the dispatch handler. he_RunDueActions calls it when the record's due time (+0x52) has passed."
+      "label": "dispatch from he_Update",
+      "doc": "One call of the dispatch handler. he_Update calls it when the record's due time (+0x52) has passed."
     },
     {
       "id": "cancel",
@@ -174,9 +174,9 @@
       "guard": "!couple_ok",
       "calls": [
         "gm_LookupEntityRecordById",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
-      "doc": "Checks at 0x00551413, 0x0055141e and 0x00551429 jump to he_FreeAction at 0x0055163b.",
+      "doc": "Checks at 0x00551413, 0x0055141e and 0x00551429 jump to he_FreeHandlungsEinheit at 0x0055163b.",
       "src": "0x00551413"
     },
     {
@@ -184,7 +184,7 @@
       "to": "freed",
       "event": "tick",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "0x00551435",
       "doc": "The cancelled action is removed and its record slot released."
@@ -202,7 +202,7 @@
       "event": "tick",
       "guard": "children == 5",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "0x005515ad",
       "doc": "The family already has five living children, the maximum. The cycle ends for good."

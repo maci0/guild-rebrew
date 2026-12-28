@@ -73,7 +73,7 @@ stateDiagram-v2
 | 3 Lover used today | `3` | normal | The lover has been sent to work on someone's opinion and cannot be sent again today. Set by the dialog; f_bc holds the day. |  |
 | -1 Finished or cancelled | `-1` | normal | The affair is over. Set through cm_SendSetHE(-1). The next dispatch frees the record. |  |
 | -2 Owner invalid | `-2` | normal | The owner is gone or dead. The next dispatch releases the lover and lowers the lover's favor. Set by he_CancelInvalidBuildingAction. |  |
-| Freed |  | final | Nothing of the affair is left except the changed favor. he_FreeAction cleared the record. |  |
+| Freed |  | final | Nothing of the affair is left except the changed favor. he_FreeHandlungsEinheit cleared the record. |  |
 
 ## Transitions
 
@@ -82,9 +82,9 @@ stateDiagram-v2
 | 0 | Being created | create | `replica` | Being created | Replica: the create handler does nothing. The state arrives with cm_ExSetHE. |  |  | `he_AllocGeliebte:9` |
 | 1 | Being created | create | `!lover_found \|\| lover_taken` | -1 Finished or cancelled | The chosen person is gone or is already somebody's lover, so no relationship starts. |  | `cm_SendSetHE` | `he_AllocGeliebte:17` |
 | 2 | Being created | create |  | 2 Starting | The affair begins: the chosen person is now taken as a lover and likes the owner 50 points more. Sets bit 0x800000 on the lover, favor +0x32, days f_b4 = 0, daily upkeep f_b8 = 2, day of last use f_bc = -1. |  | `cm_RequestChangeBits` `cm_RequestCopyEntityData` `cm_SendSetHE` | `he_AllocGeliebte:31` |
-| 3 | -1 Finished or cancelled | tick |  | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_FreeAction` | `he_RunAction0x6f:11` |
-| 4 | -2 Owner invalid | tick | `replica` | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_FreeAction` | `he_RunAction0x6f:16` |
-| 5 | -2 Owner invalid | tick |  | Freed | Owner invalid: clear the lover bit and, if the owner record still exists, apply the favor penalty. | `favor_penalty = (-8 - days) * 5` | `cm_RequestChangeBits` `cm_RequestCopyEntityData` `he_FreeAction` | `he_RunAction0x6f:30` |
+| 3 | -1 Finished or cancelled | tick |  | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_FreeHandlungsEinheit` | `he_RunAction0x6f:11` |
+| 4 | -2 Owner invalid | tick | `replica` | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_FreeHandlungsEinheit` | `he_RunAction0x6f:16` |
+| 5 | -2 Owner invalid | tick |  | Freed | Owner invalid: clear the lover bit and, if the owner record still exists, apply the favor penalty. | `favor_penalty = (-8 - days) * 5` | `cm_RequestChangeBits` `cm_RequestCopyEntityData` `he_FreeHandlungsEinheit` | `he_RunAction0x6f:30` |
 | 6 | 0 Ongoing | tick | `replica` | 0 Ongoing | This peer only mirrors the action. It waits for the driving peer to announce the next state. |  |  | `he_RunAction0x6f:34` |
 | 7 | 1 Dismissed | tick | `replica` | 1 Dismissed | This peer only mirrors the action. It waits for the driving peer to announce the next state. |  |  | `he_RunAction0x6f:34` |
 | 8 | 2 Starting | tick | `replica` | 2 Starting | This peer only mirrors the action. It waits for the driving peer to announce the next state. |  |  | `he_RunAction0x6f:34` |
@@ -115,8 +115,8 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `create` | he_AllocGeliebte | Create handler, run once by he_CreateEventFromRequest. |
-| `tick` | he_RunDueActions dispatch | One call of the dispatch handler, made when gm_GameTime has passed due_time (+0x52). |
+| `create` | he_AllocGeliebte | Create handler, run once by he_AllocHandlungsEinheit. |
+| `tick` | he_Update dispatch | One call of the dispatch handler, made when gm_GameTime has passed due_time (+0x52). |
 | `dismiss` | Dialog: end the affair | d2_RunGeliebteDetailDialog button A after the confirmation box: cm_SendSetHE(1). |
 | `use-lover` | Dialog: send the lover against a target | d2_RunGeliebteDetailDialog button B with a picked target: cm_SendSetHE(3). Enabled once per day (f_bc < current day). |
 | `cancel` | he_CancelInvalidBuildingAction | The owner entity slot no longer matches or is dead: the framework writes action_state = -2 and due_time = now before the next dispatch. |

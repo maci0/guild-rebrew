@@ -115,13 +115,13 @@
   "events": [
     {
       "id": "create",
-      "label": "he_CreateEventFromRequest",
+      "label": "he_AllocHandlungsEinheit",
       "doc": "The create handler runs once when the record is allocated, with action_state = 0."
     },
     {
       "id": "tick",
-      "label": "dispatch from he_RunDueActions",
-      "doc": "One call of the dispatch handler. he_RunDueActions calls it when the record's due time (+0x52) has passed."
+      "label": "dispatch from he_Update",
+      "doc": "One call of the dispatch handler. he_Update calls it when the record's due time (+0x52) has passed."
     },
     {
       "id": "cancel",
@@ -192,7 +192,7 @@
       "guard": "duplicate",
       "calls": [
         "he_StartHandlungSearch",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_StartBefoerdern:8",
       "doc": "This employee is already being promoted, so the second order is dropped."
@@ -203,7 +203,7 @@
       "event": "create",
       "guard": "!target_found",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_StartBefoerdern:17",
       "doc": "The employee does not exist, so the order is dropped."
@@ -242,7 +242,7 @@
       "event": "tick",
       "guard": "cmd_done && !target_found",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "Target entity gone: free without clearing the bit.",
       "src": "he_RunBefoerdern:128"
@@ -288,7 +288,7 @@
       ],
       "calls": [
         "cm_RequestChangeBits",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunBefoerdern:121",
       "doc": "The cancelled action is removed and its record slot released."
@@ -302,7 +302,7 @@
       ],
       "calls": [
         "cm_RequestChangeBits",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunBefoerdern:121",
       "doc": "The cancelled action is removed and its record slot released."
@@ -401,7 +401,7 @@
       ],
       "calls": [
         "cm_RequestChangeBits",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "No character model to replace.",
       "src": "he_RunBefoerdern:56"
@@ -458,7 +458,7 @@
         "evt_OpenScript",
         "evt_RunScriptWithCommandline",
         "cm_RequestChangeBits",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "Saves position, rotation, link ids and attachment name, destroys the character, spawns the new one, restores the links and starts the befoerdern effect script.",
       "src": "he_RunBefoerdern:117"

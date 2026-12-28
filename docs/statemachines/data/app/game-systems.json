@@ -39,7 +39,7 @@
       "basis": "source"
     },
     {
-      "function": "he_CreateEventFromRequest",
+      "function": "he_AllocHandlungsEinheit",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x00545fe0"

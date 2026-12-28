@@ -44,21 +44,21 @@ stateDiagram-v2
 | 0 Open popup | `0` | initial | The lease of a grave plot is up for renewal and its holder has not been asked yet. he_StartMeisterpruefung sets this state and the deadline: now + 6 hours, or the next day at 12 when the hour word is 0x17 or more. |  |
 | 1 Wait for answer | `1` | normal | The popup is on screen and the action waits for the player to press a button. The offer also ends by itself at the deadline. |  |
 | -2 Cancelled | `-2` | normal | Only -2 is tested. State -1 matches no branch and the function does nothing. |  |
-| Freed |  | final | The grave lease offer was accepted, declined, lapsed or was dropped. he_FreeAction released the record. |  |
+| Freed |  | final | The grave lease offer was accepted, declined, lapsed or was dropped. he_FreeHandlungsEinheit released the record. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Open popup | tick | `!popup_ok` | Freed | The player cannot be asked about the grave lease, so the offer is dropped and the lease is neither renewed nor ended here. No popup slot is available. |  | `d2_CreateActionPopupSlot` `he_FreeAction` | `he_RunMeisterpruefung:47` |
+| 0 | 0 Open popup | tick | `!popup_ok` | Freed | The player cannot be asked about the grave lease, so the offer is dropped and the lease is neither renewed nor ended here. No popup slot is available. |  | `d2_CreateActionPopupSlot` `he_FreeHandlungsEinheit` | `he_RunMeisterpruefung:47` |
 | 1 | 0 Open popup | tick | `popup_ok` | 1 Wait for answer | Popup filled with text 0x411c and f_b8, sound _NACHRICHTEN_FRIEDHOF_07. |  | `d2_CreateActionPopupSlot` `d2_CenterDialogWindows` `d2_SetForm` `io_Text` `d3snd_QueueSound` | `he_RunMeisterpruefung:55` |
-| 2 | 1 Wait for answer | tick | `deadline_passed` | Freed | The player did not answer in time. The lease ends: he_RemoveAction0x92Favor takes the owner off the grave plot and the graveyard owner is told. | `result = 2` | `he_RemoveAction0x92Favor` `d2_CloseActionPopup` `he_FreeAction` | `he_RunMeisterpruefung:16` |
+| 2 | 1 Wait for answer | tick | `deadline_passed` | Freed | The player did not answer in time. The lease ends: he_RemoveAction0x92Favor takes the owner off the grave plot and the graveyard owner is told. | `result = 2` | `he_RemoveAction0x92Favor` `he_CloseForm` `he_FreeHandlungsEinheit` | `he_RunMeisterpruefung:16` |
 | 3 | 1 Wait for answer | tick | `!slot_alive` | 0 Open popup | The grave lease popup disappeared without an answer (slot pointer at +0x74 is 0), so it is reopened and the player is asked again. |  |  | `he_RunMeisterpruefung:19` |
 | 4 | 1 Wait for answer | tick | `!prompt_active \|\| button == -1` | 1 Wait for answer | Not the active prompt or no button yet. |  |  | `he_RunMeisterpruefung:22` |
-| 5 | 1 Wait for answer | tick | `button == 2` | Freed | The player renews the lease: he_ApplyAction0x92Favor extends the time of the grave plot, and the graveyard owner, if he is another human player, is told his share of the payment. | `result = 1` | `he_ApplyAction0x92Favor` `d2_CloseActionPopup` `he_FreeAction` | `he_RunMeisterpruefung:29` |
-| 6 | 1 Wait for answer | tick | `button == 1` | Freed | The player does not renew. The lease ends: he_RemoveAction0x92Favor takes the owner off the grave plot. | `result = 2` | `he_RemoveAction0x92Favor` `d2_CloseActionPopup` `he_FreeAction` | `he_RunMeisterpruefung:38` |
+| 5 | 1 Wait for answer | tick | `button == 2` | Freed | The player renews the lease: he_ApplyAction0x92Favor extends the time of the grave plot, and the graveyard owner, if he is another human player, is told his share of the payment. | `result = 1` | `he_ApplyAction0x92Favor` `he_CloseForm` `he_FreeHandlungsEinheit` | `he_RunMeisterpruefung:29` |
+| 6 | 1 Wait for answer | tick | `button == 1` | Freed | The player does not renew. The lease ends: he_RemoveAction0x92Favor takes the owner off the grave plot. | `result = 2` | `he_RemoveAction0x92Favor` `he_CloseForm` `he_FreeHandlungsEinheit` | `he_RunMeisterpruefung:38` |
 | 7 | 1 Wait for answer | tick |  | 1 Wait for answer | Any other button value is ignored. |  |  | `he_RunMeisterpruefung:34` |
-| 8 | -2 Cancelled | tick |  | Freed | The grave lease offer was called off, so it has no effect. The popup is closed if one exists and the record is freed. |  | `d2_CloseActionPopup` `he_FreeAction` | `he_RunMeisterpruefung:6` |
+| 8 | -2 Cancelled | tick |  | Freed | The grave lease offer was called off, so it has no effect. The popup is closed if one exists and the record is freed. |  | `he_CloseForm` `he_FreeHandlungsEinheit` | `he_RunMeisterpruefung:6` |
 | 9 | 0 Open popup | cancel |  | -2 Cancelled | The grave lease offer is called off before the player sees it. Outside code writes -2; the scheduler does so when the acting house is gone. |  |  | `he_RunMeisterpruefung:6` |
 | 10 | 1 Wait for answer | cancel |  | -2 Cancelled | The grave lease offer is called off while the player is still deciding. Outside code writes -2; the scheduler does so when the acting house is gone. |  |  | `he_RunMeisterpruefung:6` |
 

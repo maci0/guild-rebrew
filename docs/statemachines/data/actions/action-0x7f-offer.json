@@ -59,7 +59,7 @@
   "events": [
     {
       "id": "tick",
-      "label": "he_RunDueActions dispatch",
+      "label": "he_Update dispatch",
       "doc": "One call of the dispatch handler, made when gm_GameTime has passed due_time (+0x52)."
     },
     {
@@ -91,7 +91,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The offer is settled, accepted or not. he_FreeAction cleared the record.",
+      "doc": "The offer is settled, accepted or not. he_FreeHandlungsEinheit cleared the record.",
       "kind": "final"
     }
   ],
@@ -121,7 +121,7 @@
         "gm_ApplyEntityHealthDelta",
         "cm_RequestTransferCurrencyNoKill",
         "he_PostEntityMessage",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The offer was accepted and earns money at the cost of health; more of skill 3 means more money and less damage. f = max(skill 3, 0.1). Health delta of the owner = -(health * (1 - f) * 0.5). Amount = wealth * f * 0.06, credited to the entity at +0xac and named in message 0x10ba.",
       "src": "he_RunAction0x7f:45"
@@ -136,7 +136,7 @@
       "calls": [
         "io_sprintf",
         "he_PostEntityMessage",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunAction0x7f:51",
       "doc": "The player did not accept within 8 hours (or refused). The entity gets the refusal text 0x10bb and nothing is paid."
@@ -153,7 +153,7 @@
       "to": "freed",
       "event": "tick",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "Any state outside 0..1 frees the record.",
       "src": "he_RunAction0x7f:51"

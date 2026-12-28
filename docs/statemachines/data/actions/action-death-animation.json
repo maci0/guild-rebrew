@@ -73,7 +73,7 @@
     {
       "id": "tick",
       "label": "he_RunDeathAnimation()",
-      "doc": "One dispatch from he_RunDueActions."
+      "doc": "One dispatch from he_Update."
     },
     {
       "id": "cancel",
@@ -133,7 +133,7 @@
       "guard": "!entity_found",
       "calls": [
         "err_Inform",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "Logs \"he_AllocDiePlayer: player not found!\".",
       "src": "he_AllocDiePlayer:8"
@@ -178,7 +178,7 @@
       "to": "freed",
       "event": "tick",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunDeathAnimation:51",
       "doc": "Cleanup of a cancelled action: the record is released without further effect."
@@ -189,7 +189,7 @@
       "event": "tick",
       "guard": "!entity_found",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunDeathAnimation:9",
       "doc": "The character vanished before the animation could start, so the action is dropped."
@@ -212,7 +212,7 @@
       "event": "tick",
       "guard": "!entity_found",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunDeathAnimation:20",
       "doc": "The character vanished while waiting, so the action is dropped."
@@ -238,7 +238,7 @@
       "event": "tick",
       "guard": "!entity_found",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunDeathAnimation:29",
       "doc": "The character vanished before the collapse, so the action is dropped."
@@ -266,7 +266,7 @@
       ],
       "calls": [
         "cm_RequestKillSpieler",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunDeathAnimation:46",
       "doc": "The host tells all peers to kill the player character, then the action ends."
@@ -276,7 +276,7 @@
       "to": "freed",
       "event": "tick",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunDeathAnimation:51",
       "doc": "On a peer that is not the host (or if the character is gone) the action just ends; the kill request comes from the host."

@@ -90,7 +90,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The tower no longer needs its fog. he_FreeAction released the record.",
+      "doc": "The tower no longer needs its fog. he_FreeHandlungsEinheit released the record.",
       "kind": "final"
     }
   ],
@@ -111,7 +111,7 @@
         "he_StartHandlungSearch",
         "gm_StartFilteredEntitySearch",
         "evt_FindById",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_UpdateNecromancerFog:19",
       "doc": "The tower or the necromancer action that owns the fog is gone before any fog was shown. The keeper ends."
@@ -151,7 +151,7 @@
         "evt_FindById",
         "d3_SelectUniverse",
         "evt_ExitScript",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_UpdateNecromancerFog:19",
       "doc": "The tower or the owning necromancer action is gone, so the fog is switched off and the keeper ends."

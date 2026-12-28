@@ -66,7 +66,7 @@ stateDiagram-v2
 | 2 Walk to building and infect | `2` | normal | The plague group is on its way to a building. Once all of them are there, the people inside can catch the plague. |  |
 | 3 Walk back to origin | `3` | normal | The plague has visited all its buildings and the group walks back to where the outbreak began. |  |
 | -1 / -2 Ended | `-1` | normal | The plague is over or was called off. The next tick removes the plague figures if the record still owns them and releases it. |  |
-| Freed |  | final | The plague is over or never broke out. he_FreeAction released the record. |  |
+| Freed |  | final | The plague is over or never broke out. he_FreeHandlungsEinheit released the record. |  |
 
 ## Transitions
 
@@ -91,7 +91,7 @@ stateDiagram-v2
 | 16 | 2 Walk to building and infect | tick | `stops_left <= 1` | 3 Walk back to origin | Last stop: the group is sent back to the origin (f_d0). cm_SendSetHE(3), or cm_SendSetHE(-1) when the origin no longer resolves. | `stops_left--`<br>`visits++` | `gm_ApplyPlagueInfection` `msg_PestEvent` `he_ResolveAccidentOutcome` `gm_ResolveEntityById` `ch_StartMovement` `gm_AddTime` `cm_SendSetHE` | `he_RunEvtPest:211` |
 | 17 | 3 Walk back to origin | tick | `!target_alive \|\| all_arrived` | -1 / -2 Ended | Origin gone or everyone is back: cm_SendSetHE(-1). |  | `gm_AddTime` `gm_ResolveEntityById` `gm_IsEntityAtBuilding` `cm_SendSetHE` | `he_RunEvtPest:232` |
 | 18 | 3 Walk back to origin | tick |  | 3 Walk back to origin | Some plague characters are still walking back to the origin. State written as 3, cm_SendSetHE(3), check again in 5 minutes. |  | `gm_IsEntityAtBuilding` `gm_AddTime` `cm_SendSetHE` | `he_RunEvtPest:226` |
-| 19 | -1 / -2 Ended | tick |  | Freed | With flag mask 2 the four characters are cancelled and killed first. | `actors_killed = has_actors` | `gm_LookupEntityRecordById` `cm_SendCancelCharacterActions` `cm_RequestKillSpieler` `he_FreeAction` | `he_RunEvtPest:34` |
+| 19 | -1 / -2 Ended | tick |  | Freed | With flag mask 2 the four characters are cancelled and killed first. | `actors_killed = has_actors` | `gm_LookupEntityRecordById` `cm_SendCancelCharacterActions` `cm_RequestKillSpieler` `he_FreeHandlungsEinheit` | `he_RunEvtPest:34` |
 | 20 | 5 Outbreak pending | cancel |  | -1 / -2 Ended | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  |  | `he_RunEvtPest:24` |
 | 21 | 0 Collect spawned characters | cancel |  | -1 / -2 Ended | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  |  | `he_RunEvtPest:24` |
 | 22 | 1 Pick next building | cancel |  | -1 / -2 Ended | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  |  | `he_RunEvtPest:24` |

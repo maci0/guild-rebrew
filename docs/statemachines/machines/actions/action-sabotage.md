@@ -96,7 +96,7 @@ stateDiagram-v2
 | 7 Caught, crime being recorded | `7` | normal | A patrol saw the saboteur. The action waits for the crime record so it can be linked to the patrol as evidence. |  |
 | 8 Held by patrol | `8` | normal | The patrol's action still holds the saboteur. He is let go when that action no longer names this sabotage. |  |
 | -1 / -2 Cleanup | `-1` | normal | The sabotage is over or was aborted. The next call removes the saboteur character and frees the record. |  |
-| Freed |  | final | The sabotage is over. he_FreeAction released the record. |  |
+| Freed |  | final | The sabotage is over. he_FreeHandlungsEinheit released the record. |  |
 
 ## Transitions
 
@@ -139,7 +139,7 @@ stateDiagram-v2
 | 34 | 8 Held by patrol | tick | `!patrol_action_found` | -1 / -2 Cleanup | The patrol's action no longer exists, so nobody holds the saboteur and the sabotage is ended. |  | `he_StartHandlungSearch` | `0x0056177a` |
 | 35 | 8 Held by patrol | tick | `patrol_holds` | 8 Held by patrol | The patrol action still names this action in +0xd4: wait 6 more minutes. |  | `gm_AddTime` | `0x0056179f` |
 | 36 | 8 Held by patrol | tick |  | 6 Walking home | Released by the patrol: walks the saboteur home (+0x10), next check in 4 minutes. |  | `ch_StartMovement` `gm_AddTime` | `0x00561805` |
-| 37 | -1 / -2 Cleanup | tick |  | Freed | Removes the saboteur character (cm_RequestKillSpieler(id, 1)) if +0xc4 is not -1 and frees the record. |  | `cm_RequestKillSpieler` `he_FreeAction` | `0x00562145` |
+| 37 | -1 / -2 Cleanup | tick |  | Freed | Removes the saboteur character (cm_RequestKillSpieler(id, 1)) if +0xc4 is not -1 and frees the record. |  | `cm_RequestKillSpieler` `he_FreeHandlungsEinheit` | `0x00562145` |
 | 38 | 0 Wait for saboteur character | cancel |  | -1 / -2 Cleanup | External write of -1 or -2 to action_state. |  |  | `0x00562158` |
 | 39 | 1 Send to target | cancel |  | -1 / -2 Cleanup | External write of -1 or -2 to action_state. |  |  | `0x00562158` |
 | 40 | 2 Walking to target | cancel |  | -1 / -2 Cleanup | External write of -1 or -2 to action_state. |  |  | `0x00562158` |
@@ -195,7 +195,7 @@ stateDiagram-v2
 ## Notes
 
 - Every transition of he_RunSabotage (GOLDDETL 0x00547550) was read from the GOLDTL disassembly (jump table at 0x00562158, index action_state + 2, range -2 to 8).
-- In the protected case state 4 still advances to state 5, so the explosion step and the kind 0x4f event record follow. This is what the native code does (0x00561b4d). Kind 0x4f is the house fire (he_RegisterActionHandlers:141: he_StartHausbrand, he_RunEvtBrand; see action-hausbrand): the request (he_RunSabotage:282-291) names the target building in +0x58 and fuel rand(16) + 20 - 3 * prototype byte +0x247 in +0x5c. he_RunEvtBrand stops the fire only for building state_flags bit 0 and never tests special object 0x2c0, so a protected building still burns.
+- In the protected case state 4 still advances to state 5, so the explosion step and the kind 0x4f event record follow. This is what the native code does (0x00561b4d). Kind 0x4f is the house fire (he_Open2:141: he_StartHausbrand, he_RunEvtBrand; see action-hausbrand): the request (he_RunSabotage:282-291) names the target building in +0x58 and fuel rand(16) + 20 - 3 * prototype byte +0x247 in +0x5c. he_RunEvtBrand stops the fire only for building state_flags bit 0 and never tests special object 0x2c0, so a protected building still burns.
 - State 5 has a second effect branch for +0xc2 != 0 (random dummy_TUER, dummy_FAHNE or dummy_RAUCH_0 anchor), unreachable because the state is left as soon as +0xc2 >= 1 (0x00561c33).
 - Only state 4 compares +0x52 with the game time. The other waits rely on the scheduler honoring +0x52, which is outside this function.
 - States 3 (to 4), 5 and 6 do not test the saboteur's arrival before acting; state 4 uses the time at +0x52 left by state 2.

@@ -134,13 +134,13 @@
     "reason": "Owner check run before every dispatch: writes action_state -2 for records whose owner is invalid. Also a source of action-queued-dispatch and of the cancel event in action-pruegel, action-raubzug, action-razzia and action-produktion."
   },
   {
-    "functions": ["he_CreateEventFromRequest"],
+    "functions": ["he_AllocHandlungsEinheit"],
     "verdict": "machine",
     "machine": "action-record-lifecycle",
     "reason": "Claims a free record and runs the create handler."
   },
   {
-    "functions": ["he_CreateEventGfxInfo"],
+    "functions": ["he_CheckForNewGfxInfo"],
     "verdict": "machine",
     "machine": "action-event-gfx-marker",
     "reason": "Creates the per-record info icon by kind."
@@ -168,7 +168,7 @@
     "reason": "One-shot click handler: if the hovered character has bit 0 (value 1) of +0x1b4 set and the left button was clicked, clears that bit through he_SetEntityScriptFlag (which also exits the entity's script), sends copy command -5 and attaches the friedhof schlag script with +0xc8c = 1. he_RunAction0x93 and ai_ClearWorkerAiFlag write the bit and many action handlers read it; no machine models it yet."
   },
   {
-    "functions": ["he_DispatchFlaggedEvents"],
+    "functions": ["he_UpdateAtRoundsEnd"],
     "verdict": "part-of",
     "machine": "action-record-lifecycle",
     "reason": "Round update dispatch pass for records with flag 0x10."
@@ -183,10 +183,10 @@
     "functions": ["he_FinishCourtAction"],
     "verdict": "part-of",
     "machine": "action-record-lifecycle",
-    "reason": "Run handler of kind 45; only calls he_FreeAction, the handler-frees step of the lifecycle."
+    "reason": "Run handler of kind 45; only calls he_FreeHandlungsEinheit, the handler-frees step of the lifecycle."
   },
   {
-    "functions": ["he_FreeAction"],
+    "functions": ["he_FreeHandlungsEinheit"],
     "verdict": "part-of",
     "machine": "action-record-lifecycle",
     "reason": "Releases a record."
@@ -626,7 +626,7 @@
     "machine": "action-delayed-entity-demotion"
   },
   {
-    "functions": ["he_RunDueActions"],
+    "functions": ["he_Update"],
     "verdict": "machine",
     "machine": "action-record-lifecycle",
     "reason": "Timed dispatch pass over he_ActionSlots."
@@ -687,6 +687,6 @@
   {
     "functions": ["he_RunAction0x4dNoop"],
     "verdict": "stateless",
-    "reason": "Empty function at GOLDTL 0x00575700. he_RegisterCoreActionHandlers registers it as the run handler of action 0x4d; it reads and writes nothing."
+    "reason": "Empty function at GOLDTL 0x00575700. he_Open3 registers it as the run handler of action 0x4d; it reads and writes nothing."
   }
 ]

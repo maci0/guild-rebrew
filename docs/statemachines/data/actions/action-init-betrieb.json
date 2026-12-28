@@ -116,7 +116,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The business has its new master, or staffing it failed or was cancelled. he_FreeAction released the record.",
+      "doc": "The business has its new master, or staffing it failed or was cancelled. he_FreeHandlungsEinheit released the record.",
       "kind": "final"
     }
   ],
@@ -140,7 +140,7 @@
       "calls": [
         "cm_GetCommandResult",
         "gm_SearchTable67",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "No character was created or the building is gone, so the business stays unstaffed and the record is freed.",
       "src": "he_RunInitBetrieb:18"
@@ -157,7 +157,7 @@
         "cm_SendSetGebBesitzer",
         "cm_RequestMoveCredits",
         "gm_ConvertUnitsToAmount",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The business gets its new master, who gets starting money. An existing owner stays owner with the new character as second id, otherwise the new character takes both places. gm_ConvertUnitsToAmount(0xbb8, town) credits go to the new character.",
       "src": "he_RunInitBetrieb:38"
@@ -179,7 +179,7 @@
         "he_MessageBoxQuickjump",
         "he_GetEntityReturnTarget",
         "ch_StartMovement",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "As above, then credit +0xbc to the owner slot entity, set the new character as owner in both ids and send it to its return target (movement tag from str_InitBetrieb). Falls through into the free.",
       "src": "he_RunInitBetrieb:57"
@@ -189,7 +189,7 @@
       "to": "freed",
       "event": "tick",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The action was cancelled from outside; the record is freed without changing ownership.",
       "src": "he_RunInitBetrieb:57"

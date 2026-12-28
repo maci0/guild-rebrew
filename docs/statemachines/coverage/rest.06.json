@@ -948,7 +948,7 @@
     "reason": "Thin wrapper that forwards to d2_CreateElementCore to allocate an image element."
   },
   {
-    "functions": ["d2_CreateEventBar"],
+    "functions": ["he_OpenEventBar"],
     "verdict": "part-of",
     "machine": "ui-d2-action-popup-focus",
     "reason": "Loads the hidden event bar form at the bottom right of the screen and marks all 16 action popup slots free."

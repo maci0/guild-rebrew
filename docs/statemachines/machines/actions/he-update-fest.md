@@ -41,7 +41,7 @@ stateDiagram-v2
 | Created |  | initial | The action record exists but its start handler has not run yet. |  |
 | 0 Party scheduled | `0` | normal | The Fest (dinner party) is announced and the guests are invited. The party itself takes place when the due time is reached. |  |
 | -1 / -2 End requested | `-1, -2` | normal | End or cancel was requested. The next handler call cleans up and frees the record. |  |
-| Freed |  | final | The party is over or was cancelled. he_FreeAction released the record. |  |
+| Freed |  | final | The party is over or was cancelled. he_FreeHandlungsEinheit released the record. |  |
 
 ## Transitions
 
@@ -52,7 +52,7 @@ stateDiagram-v2
 | 2 | 0 Party scheduled | step | `hold` | 0 Party scheduled | The record is on hold (flag 4 at +0x78), so the handler leaves it untouched this call. |  |  | `he_UpdateFest:23` |
 | 3 | 0 Party scheduled | step | `room_missing` | -1 / -2 End requested | The host's home has no room object for the party (object 0x17), so it does not take place. Due now, cm_SendSetHE(-1). |  | `cm_SendSetHE` | `he_UpdateFest:30` |
 | 4 | 0 Party scheduled | step |  | -1 / -2 End requested | Builds the party from the room object 0x17 (or from the record's own guest ids) and resolves it. If the result is 0 and the host is a player (type 6 or 7) a summary message 0x1787 with one line per guest is posted. Then cm_SendSetHE(-1). | `resolved = 1` | `gm_ResolveDinnerParty` `he_PostEntityMessage` `cm_SendSetHE` | `he_UpdateFest:115` |
-| 5 | -1 / -2 End requested | step |  | Freed | The party is over (or was cancelled) and its record is removed. |  | `he_FreeAction` | `he_UpdateFest:19` |
+| 5 | -1 / -2 End requested | step |  | Freed | The party is over (or was cancelled) and its record is removed. |  | `he_FreeHandlungsEinheit` | `he_UpdateFest:19` |
 | 6 | any state | cancel |  | -1 / -2 End requested | Another part of the game cancels the action (the record owner died, the building is gone or the player aborted). The next call sees -1 or -2. |  |  | `he_UpdateFest:18` |
 
 ## Events

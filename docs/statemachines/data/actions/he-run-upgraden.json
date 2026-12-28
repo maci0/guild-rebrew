@@ -140,7 +140,7 @@
       "to": "freed",
       "event": "start",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_StartUpgraden:28",
       "doc": "The character is missing, already in training, or the building is gone, so no training starts."
@@ -157,7 +157,7 @@
       "to": "freed",
       "event": "step",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunUpgraden:82",
       "doc": "A cancelled action is dropped without doing anything more."
@@ -168,7 +168,7 @@
       "event": "step",
       "guard": "trainee_found && below_cap && before_deadline && !building_found",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunUpgraden:19",
       "doc": "The building disappeared during training, so the training is dropped."
@@ -198,7 +198,7 @@
       "event": "step",
       "guard": "!building_found || !trainee_found",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunUpgraden:44",
       "doc": "The character or the building is gone at the end, so the training is dropped without a report."
@@ -216,7 +216,7 @@
         "gm_SetupEntityQuery",
         "he_MessageBoxQuickjump",
         "he_AssignActionSlot",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The training is complete because the skill is at its maximum or the time limit ran out; the house is told and the character is free again. Training finished (cap reached or deadline passed): message to the house unless the owner mutes it or no jump target object is found, the character's action slot is cleared.",
       "src": "he_RunUpgraden:73"

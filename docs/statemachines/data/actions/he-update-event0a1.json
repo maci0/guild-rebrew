@@ -95,7 +95,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The troupe's tour is over. he_FreeAction released the record.",
+      "doc": "The troupe's tour is over. he_FreeHandlungsEinheit released the record.",
       "kind": "final"
     }
   ],
@@ -106,7 +106,7 @@
       "event": "step",
       "guard": "actors == 0",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "None of the four actor ids at +0x8c resolves.",
       "src": "he_UpdateEvent0a1:40"
@@ -117,7 +117,7 @@
       "event": "step",
       "guard": "actors == 0",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "None of the four actor ids at +0x8c resolves.",
       "src": "he_UpdateEvent0a1:40"
@@ -128,7 +128,7 @@
       "event": "step",
       "guard": "actors == 0",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "None of the four actor ids at +0x8c resolves.",
       "src": "he_UpdateEvent0a1:40"
@@ -139,7 +139,7 @@
       "event": "step",
       "calls": [
         "he_AssignActionSlot",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "Releases the action slot of every remaining actor.",
       "src": "he_UpdateEvent0a1:40"

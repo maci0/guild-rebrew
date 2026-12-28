@@ -229,7 +229,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The action record is released and the action no longer exists. he_FreeAction released the record.",
+      "doc": "The action record is released and the action no longer exists. he_FreeHandlungsEinheit released the record.",
       "kind": "final"
     }
   ],
@@ -265,7 +265,7 @@
       ],
       "calls": [
         "gm_FindRecordById",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The cart or carrier record is missing, so the transport order is freed silently, without the -1 cleanup.",
       "src": "0x0055eade"
@@ -283,7 +283,7 @@
         "gm_RandomMod",
         "gm_ChangeObjektZustand",
         "d2_CloseWindow",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The origin, the destination or one of the two special transit Gebaeude (buildings) is gone, so action_state is set to -1 and the -1 cleanup runs in the same call.",
       "src": "0x0055eac4"
@@ -482,7 +482,7 @@
         "gm_RandomMod",
         "gm_ChangeObjektZustand",
         "d2_CloseWindow",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "Final cleanup: the transporter is marked free again and may take slight damage from the broken journey. With authority and a transporter found by gm_ff_Objekt(0, 2, 7, 1, +0xac): gm_RandomMod(100) > 0x4b damages it by -2, the window at +0xe8 is closed. The transporter's +0x24 is cleared and bit 0x40 of +0x13 removed. The record is freed in every branch.",
       "src": "0x0055f14b"
@@ -494,7 +494,7 @@
     "Nothing in GOLDTL sets a transport record to state 2, so s2 is dead code. Checked: the 277 call sites of cm_SendSetHE (0x004c5620) by containing function, every literal `action_state = 2` or `+0x70 = 2` store in src/, and the two calls that pass a variable state (gm_HandleGegenspionage:32 resends the current state of a kind 0x18 record, he_RedirectStreifeSelection:141 that of its own patrol record). The kind 0x0f writers (cm_CompleteAction0x0f, rndm_ExFernBrichtZusammen, the trade panels, he_RunUeberfall) only write -1, he_RunTransport:51 adds 1 only in case 0, and the steppers request 3. The 'enter-s2' event is kept so the case 2 body (he_RunTransport:164) can still be simulated.",
     "In state -2 with +0xc4 equal to none of the three ids the function returns without a state change.",
     "he_RunTransport: GOLD 0x00556850, GOLDDE 0x00556600, GOLDTL 0x0055ea30 and GOLDDETL 0x00544c40. The GOLD function at 0x00556850 was not used as evidence.",
-    "he_AllocTransport (handler pair registered for kind 0x0f in he_RegisterActionHandlers:12) frees the record at once when origin, transporter or destination do not resolve. Only its seeding of +0x52, +0xd0, +0xd4 and +0xe8 was used here; its route selection logic is not modeled."
+    "he_AllocTransport (handler pair registered for kind 0x0f in he_Open2:12) frees the record at once when origin, transporter or destination do not resolve. Only its seeding of +0x52, +0xd0, +0xd4 and +0xe8 was used here; its route selection logic is not modeled."
   ],
   "subsystem": "actions"
 }

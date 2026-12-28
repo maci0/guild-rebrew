@@ -36,23 +36,23 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | 0 Waiting / rolling | `0` | initial | Other nonzero states except -2 make the handler return. |  |
 | -2 Cancelled | `-2` | normal | Only -2 is tested. The next call frees the record. |  |
-| Freed |  | final | The stake is paid out or was called off. he_FreeAction released the record. |  |
+| Freed |  | final | The stake is paid out or was called off. he_FreeHandlungsEinheit released the record. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | 0 Waiting / rolling | tick | `delay > 0` | 0 Waiting / rolling | The venture has no result yet: the call counter drops by one and the player sees nothing. | `delay--` |  | `he_RunGambleBet:12` |
-| 1 | 0 Waiting / rolling | tick | `delay == 0 && win` | Freed | The venture pays off and the player gets twice the stake. Text 0x10b5 (icon 0x5ff), cm_RequestMoveCredits(entity, -1, town, stake * 2), he_FreeAction (he_RunGambleBet:61). | `payout_x2 = 4` | `gm_RandomMod` `io_sprintf` `he_PostEntityMessage` `cm_RequestMoveCredits` `he_FreeAction` | `he_RunGambleBet:21` |
-| 2 | 0 Waiting / rolling | tick | `delay == 0 && !win` | Freed | The venture fails and the player gets only half of the stake back. Text 0x10b6 (icon 0x5ff), cm_RequestMoveCredits(entity, -1, town, stake * 0.5), he_FreeAction (he_RunGambleBet:61). | `payout_x2 = 1` | `gm_RandomMod` `io_sprintf` `he_PostEntityMessage` `cm_RequestMoveCredits` `he_FreeAction` | `he_RunGambleBet:41` |
-| 3 | -2 Cancelled | tick |  | Freed | The cancelled share is released without a payout or a message. |  | `he_FreeAction` | `he_RunGambleBet:61` |
+| 1 | 0 Waiting / rolling | tick | `delay == 0 && win` | Freed | The venture pays off and the player gets twice the stake. Text 0x10b5 (icon 0x5ff), cm_RequestMoveCredits(entity, -1, town, stake * 2), he_FreeHandlungsEinheit (he_RunGambleBet:61). | `payout_x2 = 4` | `gm_RandomMod` `io_sprintf` `he_PostEntityMessage` `cm_RequestMoveCredits` `he_FreeHandlungsEinheit` | `he_RunGambleBet:21` |
+| 2 | 0 Waiting / rolling | tick | `delay == 0 && !win` | Freed | The venture fails and the player gets only half of the stake back. Text 0x10b6 (icon 0x5ff), cm_RequestMoveCredits(entity, -1, town, stake * 0.5), he_FreeHandlungsEinheit (he_RunGambleBet:61). | `payout_x2 = 1` | `gm_RandomMod` `io_sprintf` `he_PostEntityMessage` `cm_RequestMoveCredits` `he_FreeHandlungsEinheit` | `he_RunGambleBet:41` |
+| 3 | -2 Cancelled | tick |  | Freed | The cancelled share is released without a payout or a message. |  | `he_FreeHandlungsEinheit` | `he_RunGambleBet:61` |
 | 4 | 0 Waiting / rolling | cancel |  | -2 Cancelled | The share is called off and nothing is paid out. Other code writes -2. |  |  | `he_RunGambleBet:5` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `tick` | he_RunGambleBet(action) | One call from he_RunQueuedActions through the handler table. |
+| `tick` | he_RunGambleBet(action) | One call from he_UpdateRealTime through the handler table. |
 | `cancel` | action_state = -1 / -2 | Code outside this function marks the action as cancelled. |
 
 ## Variables

@@ -71,8 +71,8 @@ stateDiagram-v2
 | 1 | Record allocated | create |  | 0 Pick poem and date | Replica: the create handler does nothing. |  |  | `he_InitAction0x6bGedicht:3` |
 | 2 | any state | cancel |  | -2 Owner invalid | The owner entity of the action no longer exists or was replaced. The framework marks the record so the handler removes it on this dispatch. Kind 0x6b is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction:41` |
 | 3 | any state | abort |  | -1 Cancelled | Another part of the game cancels this action. The handler sees the cancel value on its next dispatch. |  |  | `cm_ExSetHE:19` |
-| 4 | -1 Cancelled | tick |  | Record freed | The cancelled action is removed and its record slot released. |  | `he_FreeAction` | `he_RunBarde:13` |
-| 5 | -2 Owner invalid | tick |  | Record freed | The cancelled action is removed and its record slot released. |  | `he_FreeAction` | `he_RunBarde:13` |
+| 4 | -1 Cancelled | tick |  | Record freed | The cancelled action is removed and its record slot released. |  | `he_FreeHandlungsEinheit` | `he_RunBarde:13` |
+| 5 | -2 Owner invalid | tick |  | Record freed | The cancelled action is removed and its record slot released. |  | `he_FreeHandlungsEinheit` | `he_RunBarde:13` |
 | 6 | 0 Pick poem and date | tick | `!cmd_done` | 0 Pick poem and date | The last network command sent by this action is not confirmed yet, so the handler waits for it. |  |  | `he_RunBarde:18` |
 | 7 | 0 Pick poem and date | tick | `replica` | 0 Pick poem and date | This peer only mirrors the action. The driving peer does the work, so nothing happens here. |  |  | `he_RunBarde:24` |
 | 8 | 0 Pick poem and date | tick |  | 1 Announce | The bard chooses a poem and will perform in 3 to 6 days at 10:00. Stores poem id (+0xac) and variant (+0xae). Due time = now with the day field + gm_RandomMod(4) + 3, hour field +0x56 = 10, +0x58 = 0. cm_SendSetHE(1); pending_command_id is reset to -1. | `announced = 0` | `gm_PickRandomGedicht` `gm_PickRandomGedichtVariant` `gm_RandomMod` `cm_SendSetHE` | `he_RunBarde:34` |
@@ -91,8 +91,8 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `create` | he_CreateEventFromRequest | The create handler runs once when the record is allocated, with action_state = 0. |
-| `tick` | dispatch from he_RunDueActions | One call of the dispatch handler. he_RunDueActions calls it when the record's due time (+0x52) has passed. |
+| `create` | he_AllocHandlungsEinheit | The create handler runs once when the record is allocated, with action_state = 0. |
+| `tick` | dispatch from he_Update | One call of the dispatch handler. he_Update calls it when the record's due time (+0x52) has passed. |
 | `cancel` | he_CancelInvalidBuildingAction writes -2 | Before a dispatch the framework sets action_state = -2 and due time = now when the owner entity slot no longer matches, is type 0xf, or (for listed kinds) has health <= 0. |
 | `abort` | cm_SendSetHE(-1) from another function | Another function sets action_state = -1 through cm_SendSetHE(-1, rec) or a direct write (he_AssignActionSlot). |
 

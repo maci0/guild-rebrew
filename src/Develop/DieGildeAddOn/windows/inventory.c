@@ -8161,7 +8161,7 @@ void d2_ShowRenovationDialog(unsigned char* eArg)
 
 /* --- d2_ShowGebaeudeSaleDialog.c --- */
 void cm_RequestChangeBits(int, int, int, int, int);
-void he_FreeAction(void*);
+void he_FreeHandlungsEinheit(void*);
 
 /* ADDRESS: GOLDTL 0x005c2910 */
 /* ADDRESS: GOLDDETL 0x005a4d50 */
@@ -8196,7 +8196,7 @@ void d2_ShowGebaeudeSaleDialog(char* e)
 		if (d2_MouseInputTables.d2_DialogButtonAction == ACCEPT_ACTION) {
 			if (d2_CurrentElementId == saved) {
 				cm_RequestChangeBits(((BUILDING_RECORD*) e)->entity_id.s32, 0x5a, 2, 0, 2);
-				he_FreeAction(u);
+				he_FreeHandlungsEinheit(u);
 				d2_DialogCloseRequested = 1;
 			}
 		}

@@ -39,26 +39,26 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | 0 Holding | `0` | initial | Victim is held. Values above 0 and below -2 make the handler return without doing anything. |  |
 | -1 / -2 Cancelled | `-1` | normal | -1 is written here when a lookup fails; -1 or -2 can also come from outside. The next call clears victim byte +0x1b1 (when the victim still exists) and frees the record. |  |
-| Freed |  | final | The victim is no longer held through this action. he_FreeAction released the record. |  |
+| Freed |  | final | The victim is no longer held through this action. he_FreeHandlungsEinheit released the record. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | 0 Holding | tick | `!lookups_ok` | -1 / -2 Cancelled | The victim or the hideout no longer exists, so nobody is held any more. Writes -1 to +0x70. |  | `gm_LookupEntityRecordById` `gm_StartFilteredEntitySearch` | `0x005699f5` |
-| 1 | 0 Holding | tick | `lookups_ok && held_level == 0 && flag2` | Freed | The counter reached 0 and the victim is set free. Posts text 0x19da with kind 0x5fb to the victim, starts movement home with tag at 0x6a69c8 when the victim has a character object (+0x184) and he_GetEntityHomeTarget succeeds, sends -1 for building +0x65 and frees the record. | `released = 1` | `io_sprintf` `he_PostEntityMessage` `he_GetEntityHomeTarget` `ch_StartMovement` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` `he_FreeAction` | `0x00569805` |
-| 2 | 0 Holding | tick | `lookups_ok && held_level == 0 && !flag2` | Freed | Jumps straight to he_FreeAction at 0x569a1f. |  | `he_FreeAction` | `0x005697ff` |
+| 1 | 0 Holding | tick | `lookups_ok && held_level == 0 && flag2` | Freed | The counter reached 0 and the victim is set free. Posts text 0x19da with kind 0x5fb to the victim, starts movement home with tag at 0x6a69c8 when the victim has a character object (+0x184) and he_GetEntityHomeTarget succeeds, sends -1 for building +0x65 and frees the record. | `released = 1` | `io_sprintf` `he_PostEntityMessage` `he_GetEntityHomeTarget` `ch_StartMovement` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` `he_FreeHandlungsEinheit` | `0x00569805` |
+| 2 | 0 Holding | tick | `lookups_ok && held_level == 0 && !flag2` | Freed | Jumps straight to he_FreeHandlungsEinheit at 0x569a1f. |  | `he_FreeHandlungsEinheit` | `0x005697ff` |
 | 3 | 0 Holding | tick | `lookups_ok && held_level > 0 && !flag2` | 0 Holding | The victim stays locked up, but this peer does not handle the hostage. Without flags & 2 the handler returns without action. |  | `gm_FindBuildingOwner` | `0x005698c6` |
 | 4 | 0 Holding | tick | `lookups_ok && held_level > 0 && flag2 && !owner_flag` | 0 Holding | The victim stays locked up, guarding costs the hideout owner 2 action points and the victim gets a message, but no ransom is demanded. he_RegisterApEvent(hideout owner index, [0x14b5280], -2, 0), where -2 is the change of action points, text 0x19c2 with kind 0x5f0 to the victim, then return. |  | `he_RegisterApEvent` `io_sprintf` `he_PostEntityMessage` | `0x0056991e` |
 | 5 | 0 Holding | tick | `lookups_ok && held_level > 0 && flag2 && owner_flag` | 0 Holding | The same 2 action points and message, then queues action kind 0x3e with amount = min([0x665ecc], gm_CalcPersonWealth(victim)) * share. | `ransom_demands++` | `he_RegisterApEvent` `he_PostEntityMessage` `gm_CalcPersonWealth` `cm_SendCopyEntityData` | `0x00569931` |
-| 6 | -1 / -2 Cancelled | tick |  | Freed | The hostage case is dropped and the victim no longer counts as held. Clears victim byte +0x1b1 when the victim exists, then he_FreeAction. |  | `gm_LookupEntityRecordById` `he_FreeAction` | `0x00569a05` |
+| 6 | -1 / -2 Cancelled | tick |  | Freed | The hostage case is dropped and the victim no longer counts as held. Clears victim byte +0x1b1 when the victim exists, then he_FreeHandlungsEinheit. |  | `gm_LookupEntityRecordById` `he_FreeHandlungsEinheit` | `0x00569a05` |
 | 7 | 0 Holding | cancel |  | -1 / -2 Cancelled | Other code ends the captivity by writing -1 or -2. The next call releases the victim. |  |  | `0x0056977f` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `tick` | he_RunEntfuehrungHostage(action) | One call from he_RunQueuedActions through the handler table. |
+| `tick` | he_RunEntfuehrungHostage(action) | One call from he_UpdateRealTime through the handler table. |
 | `cancel` | action_state = -1 / -2 | Code outside this function marks the action as cancelled. |
 
 ## Variables

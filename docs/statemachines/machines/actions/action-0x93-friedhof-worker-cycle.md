@@ -44,7 +44,7 @@ stateDiagram-v2
 | 2 Pause A | `2` | normal | First half hour of rest before the cycle starts again. Nothing happens to the workers. |  |
 | 3 Pause B | `3` | normal | Second half hour of rest. The next dispatch starts a new round of assignments. |  |
 | -2 Owner invalid | `-2` | normal | The record's owner slot is no longer valid, so the cemetery workers get no more tasks from this cycle. Set by he_CancelInvalidBuildingAction. |  |
-| Freed |  | final | The cemetery worker cycle has stopped. he_FreeAction cleared the record. |  |
+| Freed |  | final | The cemetery worker cycle has stopped. he_FreeHandlungsEinheit cleared the record. |  |
 
 ## Transitions
 
@@ -55,13 +55,13 @@ stateDiagram-v2
 | 2 | 2 Pause A | tick |  | 3 Pause B | The first half hour of rest is over and a second one follows. The cemetery workers are left alone. due_time = now + 30 minutes. |  | `gm_AddTime` | `0x0057b6e9` |
 | 3 | 3 Pause B | tick |  | 0 Assign | The cycle is complete. In half an hour the cemetery workers are picked for tasks again. due_time = now + 30 minutes. | `cycles++` | `gm_AddTime` | `0x0057b730` |
 | 4 | any state | cancel |  | -2 Owner invalid | The owner of this action no longer exists or its entity slot was reused. The framework marks the action as cancelled so the handler can clean up. Kind 0x93 is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction:41` |
-| 5 | -2 Owner invalid | tick |  | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_FreeAction` | `0x0057b743` |
+| 5 | -2 Owner invalid | tick |  | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_FreeHandlungsEinheit` | `0x0057b743` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `tick` | he_RunDueActions dispatch | One call of the dispatch handler, made when gm_GameTime has passed due_time (+0x52). |
+| `tick` | he_Update dispatch | One call of the dispatch handler, made when gm_GameTime has passed due_time (+0x52). |
 | `cancel` | he_CancelInvalidBuildingAction | The owner entity slot no longer matches the record or is empty: the framework writes action_state = -2 and due_time = now before the next dispatch. |
 
 ## Variables

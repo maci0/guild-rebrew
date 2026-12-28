@@ -938,7 +938,7 @@
     "reason": "Copies the 256 entry red, green and blue octree palette into a planar output palette."
   },
   {
-    "functions": ["d3_CountBuildStageMeshes"],
+    "functions": ["he_GetMaxConstructionSteps"],
     "verdict": "part-of",
     "machine": "hausbau-action",
     "reason": "Finds the he_<serial> construction object of a Hausbau (house building) action and returns the highest build stage number in its child mesh names, resetting their pick masks."

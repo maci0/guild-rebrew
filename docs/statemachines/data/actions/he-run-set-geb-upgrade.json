@@ -79,7 +79,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The action is over: he_FreeAction released the record and its slot can be reused.",
+      "doc": "The action is over: he_FreeHandlungsEinheit released the record and its slot can be reused.",
       "kind": "final"
     }
   ],
@@ -101,7 +101,7 @@
       ],
       "calls": [
         "cm_RequestChangeBits",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunGebUpgraden:92",
       "doc": "Upgrade cancelled: the building's upgrade-pending mark is removed and nothing is upgraded."
@@ -111,7 +111,7 @@
       "to": "freed",
       "event": "step",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunGebUpgraden:90",
       "doc": "Upgrade cancelled and the building no longer exists, so only the action record is freed."
@@ -130,7 +130,7 @@
         "he_MessageBoxQuickjump",
         "cm_SendSetGebUpgrade",
         "cm_RequestChangeBits",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "Owner in state 6 gets message 0x17e7 (icon 0x5f6, or 0x60b when the building owner has bit 0 of +0x1b4 set, see character-script-flag). If the owner is in state 5 or 6 every other slot in state 6 or 7 gets message 0x1c32 with icon 0x607.",
       "src": "he_RunGebUpgraden:82"
@@ -140,7 +140,7 @@
       "to": "freed",
       "event": "step",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The building no longer exists, so nothing is upgraded and nobody is told.",
       "src": "he_RunGebUpgraden:85"

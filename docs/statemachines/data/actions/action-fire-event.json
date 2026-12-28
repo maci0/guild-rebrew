@@ -74,7 +74,7 @@
     {
       "id": "tick",
       "label": "he_RunEvtGrossBrand(action)",
-      "doc": "One call from he_RunQueuedActions through the handler table."
+      "doc": "One call from he_UpdateRealTime through the handler table."
     },
     {
       "id": "cancel",
@@ -117,7 +117,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The town fire is over or was called off. he_FreeAction released the record.",
+      "doc": "The town fire is over or was called off. he_FreeHandlungsEinheit released the record.",
       "kind": "final"
     }
   ],
@@ -194,12 +194,12 @@
       "actions": [
         "sound = 2"
       ],
-      "doc": "d3snd_QueueSound(-8, 0, \"Brand_Ende\", -1, 100), he_FreeAction.",
+      "doc": "d3snd_QueueSound(-8, 0, \"Brand_Ende\", -1, 100), he_FreeHandlungsEinheit.",
       "calls": [
         "he_StartHandlungSearch",
         "he_fn_Handlung",
         "d3snd_QueueSound",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "0x0056cdd9"
     },
@@ -208,7 +208,7 @@
       "to": "freed",
       "event": "tick",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "0x0056ce40",
       "doc": "The cancelled fire controller is released without playing the fire end sound."

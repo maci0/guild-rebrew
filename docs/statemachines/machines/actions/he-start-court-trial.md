@@ -36,7 +36,7 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| Record filled, action_state 0 |  | initial | The game has just accepted the request and reserved an action slot; nothing specific to this action has happened yet. he_CreateEventFromRequest has copied the request into a free slot, set action_state 0 and pending_command_id -1. |  |
+| Record filled, action_state 0 |  | initial | The game has just accepted the request and reserved an action slot; nothing specific to this action has happened yet. he_AllocHandlungsEinheit has copied the request into a free slot, set action_state 0 and pending_command_id -1. |  |
 | 0 Seeded, no decision | `0` | final | This copy of the record is not the one that decides (flags & 2 clear), so it only gets its default timing and waits for the deciding side: trial stamp +0xc5 = now + 24 hours, word +0xc9 = 0xa, dword +0xcb = 0, due time now. |  |
 | -1 Cancel requested | `-1` | final | The accuser already has a trial pending at this court, so the new accusation is refused and the accuser gets text 0x1bbe. |  |
 | 0 Requested: trial scheduled | `0` | final | The Prozess (trial) is on the court calendar and the crime record is marked as being tried. f_d4 = cm_RequestUpdateStraftatState(f_ac, f_b0, serial, 1). |  |
@@ -54,7 +54,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `create` | create handler call | he_CreateEventFromRequest calls the kind's create handler once, right after it fills the new record (he_CreateEventFromRequest:70). |
+| `create` | create handler call | he_AllocHandlungsEinheit calls the kind's create handler once, right after it fills the new record (he_AllocHandlungsEinheit:70). |
 
 ## Variables
 
@@ -64,7 +64,7 @@ stateDiagram-v2
 | `same_accuser_trial` | input | bool | 0 |  | Another kind 0x2c record with the same court byte (+0xc4) and the same f_ac exists. |
 | `later_trial_exists` | input | bool | 0 |  | Another kind 0x2c record at the same court has a trial stamp (+0xc5) that is not earlier than this one. |
 | `queued_behind` | output | bool | 0 |  | 1 when the trial stamp was moved to an existing trial's stamp plus 24 hours. |
-| `requested_state` | output | int | 0 |  | action_state value requested with cm_SendSetHE or written directly. 0 is also the value he_CreateEventFromRequest stores before the create handler runs. |
+| `requested_state` | output | int | 0 |  | action_state value requested with cm_SendSetHE or written directly. 0 is also the value he_AllocHandlungsEinheit stores before the create handler runs. |
 
 ## Sources
 

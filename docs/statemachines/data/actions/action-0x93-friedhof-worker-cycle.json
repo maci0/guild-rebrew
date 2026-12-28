@@ -53,7 +53,7 @@
   "events": [
     {
       "id": "tick",
-      "label": "he_RunDueActions dispatch",
+      "label": "he_Update dispatch",
       "doc": "One call of the dispatch handler, made when gm_GameTime has passed due_time (+0x52)."
     },
     {
@@ -97,7 +97,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The cemetery worker cycle has stopped. he_FreeAction cleared the record.",
+      "doc": "The cemetery worker cycle has stopped. he_FreeHandlungsEinheit cleared the record.",
       "kind": "final"
     }
   ],
@@ -173,7 +173,7 @@
       "to": "freed",
       "event": "tick",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "0x0057b743",
       "doc": "The action is over. Its record is released and the slot can be reused."

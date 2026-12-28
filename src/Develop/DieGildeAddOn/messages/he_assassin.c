@@ -46,7 +46,7 @@ char* he_StartHandlungSearch(int, ...);
 char* he_fn_Handlung(void);
 void io_sprintf(char*, int, ...);
 int he_PostEntityMessage(int, int, char*, unsigned char, int, char*);
-void he_FreeAction(char*);
+void he_FreeHandlungsEinheit(char*);
 void gm_AddTime(pos14_7f4c00*, int, int, int);
 int cm_SendAllocCharacter(int, int, int, int, int, int, char*);
 char* cm_GetCommandResult(int);
@@ -119,7 +119,7 @@ void he_StartAssassinAction(char* u)
 				0
 			);
 			((HE_ACTION_RECORD*) u)->pending_command_id = cm_SendSetHE(-1, u);
-			he_FreeAction(u);
+			he_FreeHandlungsEinheit(u);
 			return;
 		}
 	}
@@ -388,7 +388,7 @@ state_minus:
 			);
 		}
 	}
-	he_FreeAction(e);
+	he_FreeHandlungsEinheit(e);
 }
 
 /* ADDRESS: GOLDTL 0x005776a0 */
@@ -416,7 +416,7 @@ int he_StartAction0x9a(unsigned char* e)
 /* ADDRESS: GOLDTL 0x00577720 */
 void he_FreeActionEvent154Thunk(void)
 {
-	((void (*)(void)) he_FreeAction)();
+	((void (*)(void)) he_FreeHandlungsEinheit)();
 }
 
 #endif
@@ -456,7 +456,7 @@ void he_RunAction0x9b(void* action)
 		he_PostEntityMessage(((HE_ACTION_RECORD*) action)->f_b0, -1, buf, 1, 0x5fa, 0);
 	}
 done:
-	he_FreeAction(action);
+	he_FreeHandlungsEinheit(action);
 }
 
 /* ADDRESS: GOLDDETL 0x0055d770 */

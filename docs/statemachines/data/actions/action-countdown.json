@@ -65,7 +65,7 @@
     {
       "id": "tick",
       "label": "he_RunCountdownAction()",
-      "doc": "One dispatch from he_RunDueActions."
+      "doc": "One dispatch from he_Update."
     },
     {
       "id": "sync",
@@ -138,7 +138,7 @@
       "to": "freed",
       "event": "tick",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunCountdownAction:4",
       "doc": "Cleanup of a cancelled action: the record is released without further effect."
@@ -149,7 +149,7 @@
       "event": "tick",
       "guard": "remaining <= 0",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunCountdownAction:4",
       "doc": "All repeats are used up, so the action ends."

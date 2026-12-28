@@ -173,13 +173,13 @@
   "events": [
     {
       "id": "create",
-      "label": "he_CreateEventFromRequest",
+      "label": "he_AllocHandlungsEinheit",
       "doc": "The create handler runs once when the record is allocated, with action_state = 0."
     },
     {
       "id": "tick",
-      "label": "dispatch from he_RunDueActions",
-      "doc": "One call of the dispatch handler. he_RunDueActions calls it when the record's due time (+0x52) has passed."
+      "label": "dispatch from he_Update",
+      "doc": "One call of the dispatch handler. he_Update calls it when the record's due time (+0x52) has passed."
     },
     {
       "id": "cancel",
@@ -278,9 +278,9 @@
         "he_StartHandlungSearch",
         "he_PostEntityMessage",
         "cm_SendSetHE",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
-      "doc": "The house already has a kind 0x99 record: text 0x3ff7 to the owner, cm_SendSetHE(-1), he_FreeAction.",
+      "doc": "The house already has a kind 0x99 record: text 0x3ff7 to the owner, cm_SendSetHE(-1), he_FreeHandlungsEinheit.",
       "src": "he_StartAssassinAction:22"
     },
     {
@@ -320,7 +320,7 @@
         "gm_LookupEntityRecordById",
         "cm_RequestKillSpieler",
         "he_PostEntityMessage",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "With flags & 2: removes the assassin character if it exists and posts the stored end message (txt_TextEntries[0x3ff9]) to the owner.",
       "src": "he_RunAssassinAction:254"
@@ -335,7 +335,7 @@
       "calls": [
         "gm_LookupEntityRecordById",
         "cm_RequestKillSpieler",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "Same cleanup without the message.",
       "src": "he_RunAssassinAction:254"

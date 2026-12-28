@@ -86,17 +86,17 @@ stateDiagram-v2
 | 15 | 2 Duel agreed, waiting for due time | tick | `cmd_done && authority && both_found` | -1 Ended | The day of the duel has come; it is fought in a cutscene 30 minutes later. Builds a 0x114 byte cutscene packet (byte +8 = 4, byte +0x26 = 0xa2, byte +0x30 = 2, actor = challenger, target = target, sender = local player's entity, start time = now + 30 minutes) and enqueues it. Then clears bit 0x400 on both, due_time = now + 2 minutes, cm_SendSetHE(-1). | `cutscene_queued = 1`<br>`marked = 0` | `gm_LookupEntityRecordById` `gm_AddTime` `cm_EnqueueStagedPacket` `cm_RequestChangeBits` `cm_SendSetHE` | `0x0054fe77` |
 | 16 | 2 Duel agreed, waiting for due time | tick | `cmd_done && authority && !both_found` | -1 Ended | A duelist is gone: no cutscene. Bit 0x400 cleared on the one still found, cm_SendSetHE(-1). | `marked = 0` | `gm_LookupEntityRecordById` `cm_RequestChangeBits` `gm_AddTime` `cm_SendSetHE` | `0x0054fef1` |
 | 17 | -1 Ended | tick | `!cmd_done` | -1 Ended | Cleanup waits until the network command that ended the action has been confirmed. |  |  | `0x0054fd86` |
-| 18 | -1 Ended | tick | `cmd_done` | Record freed | With flags & 2: bit 0x400 is cleared on each duelist found, whoever set it, due_time = now + 2 minutes and one more cm_SendSetHE(-1). Then he_FreeAction. After an AI decline this record never set the bit, so a mark from another pending duel of either character is removed too. | `marked = 0` | `gm_LookupEntityRecordById` `cm_RequestChangeBits` `gm_AddTime` `cm_SendSetHE` `he_FreeAction` | `0x0055006c` |
+| 18 | -1 Ended | tick | `cmd_done` | Record freed | With flags & 2: bit 0x400 is cleared on each duelist found, whoever set it, due_time = now + 2 minutes and one more cm_SendSetHE(-1). Then he_FreeHandlungsEinheit. After an AI decline this record never set the bit, so a mark from another pending duel of either character is removed too. | `marked = 0` | `gm_LookupEntityRecordById` `cm_RequestChangeBits` `gm_AddTime` `cm_SendSetHE` `he_FreeHandlungsEinheit` | `0x0055006c` |
 | 19 | -2 Cancelled by framework | tick | `!cmd_done` | -2 Cancelled by framework | Cleanup waits until the last network command sent for this record has been confirmed. |  |  | `0x0054fd86` |
-| 20 | -2 Cancelled by framework | tick | `cmd_done` | Record freed | Cleanup after a framework cancel: the driving peer removes the duel marker from both duelists and tells the other peers, then the record is freed. | `marked = 0` | `gm_LookupEntityRecordById` `cm_RequestChangeBits` `gm_AddTime` `cm_SendSetHE` `he_FreeAction` | `0x0055006c` |
+| 20 | -2 Cancelled by framework | tick | `cmd_done` | Record freed | Cleanup after a framework cancel: the driving peer removes the duel marker from both duelists and tells the other peers, then the record is freed. | `marked = 0` | `gm_LookupEntityRecordById` `cm_RequestChangeBits` `gm_AddTime` `cm_SendSetHE` `he_FreeHandlungsEinheit` | `0x0055006c` |
 | 21 | any state | cancel |  | -2 Cancelled by framework | The framework found the action's owner gone or dead and marked the record cancelled so the handler cleans up on its next call. |  |  | `he_CancelInvalidBuildingAction:41` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `create` | he_StartDuellCutscene() | Create handler, called once from he_CreateEventFromRequest. |
-| `tick` | he_RunDuellCutscene() | Dispatch call from he_RunDueActions once due_time has passed. |
+| `create` | he_StartDuellCutscene() | Create handler, called once from he_AllocHandlungsEinheit. |
+| `tick` | he_RunDuellCutscene() | Dispatch call from he_Update once due_time has passed. |
 | `accept` | he_AcceptDuell() | The target player pressed the accept button in the kind 0x46 prompt. |
 | `decline` | he_DeclineDuell() | The target player declined, or the 2 hour prompt deadline passed. |
 | `prompt-aborted` | he_RunDuellIntro() abort | The prompt action found itself cancelled or lost a duelist and sent cm_SendSetHE(-1) for this record. |
@@ -132,7 +132,7 @@ stateDiagram-v2
 
 ## Sub-machines
 
-- [Duell prompt popup, kind 0x46 (HE_BELEIDIGUNG_MSG)](action-duell-intro.md): Action kind 0x46, HE_BELEIDIGUNG_MSG (message about an insult) in he_ActionNames, created by he_StartDuellCutscene for a player target. It opens an action popup that asks the target to accept or decline the Duell (duel), waits up to 2 game hours for a button, and reports the answer to the kind 0x47 record whose serial it carries at +0xac. The record has flags 9, so he_RunQueuedActions steps it on every pass instead of he_RunDueActions.
+- [Duell prompt popup, kind 0x46 (HE_BELEIDIGUNG_MSG)](action-duell-intro.md): Action kind 0x46, HE_BELEIDIGUNG_MSG (message about an insult) in he_ActionNames, created by he_StartDuellCutscene for a player target. It opens an action popup that asks the target to accept or decline the Duell (duel), waits up to 2 game hours for a button, and reports the answer to the kind 0x47 record whose serial it carries at +0xac. The record has flags 9, so he_UpdateRealTime steps it on every pass instead of he_Update.
 
 ## Notes
 

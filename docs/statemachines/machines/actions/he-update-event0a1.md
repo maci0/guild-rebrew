@@ -50,16 +50,16 @@ stateDiagram-v2
 | 1 Walk to target | `1` | normal | The troupe members are walking to the chosen building. The game waits until all of them have arrived. |  |
 | 2 Perform | `2` | normal | The troupe performs its tricks in front of the building. After the show the takings are added up. |  |
 | -1 / -2 End requested | `-1, -2` | normal | End or cancel was requested. The next handler call cleans up and frees the record. |  |
-| Freed |  | final | The troupe's tour is over. he_FreeAction released the record. |  |
+| Freed |  | final | The troupe's tour is over. he_FreeHandlungsEinheit released the record. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Pick target and send troupe | step | `actors == 0` | Freed | None of the four actor ids at +0x8c resolves. |  | `he_FreeAction` | `he_UpdateEvent0a1:40` |
-| 1 | 1 Walk to target | step | `actors == 0` | Freed | None of the four actor ids at +0x8c resolves. |  | `he_FreeAction` | `he_UpdateEvent0a1:40` |
-| 2 | 2 Perform | step | `actors == 0` | Freed | None of the four actor ids at +0x8c resolves. |  | `he_FreeAction` | `he_UpdateEvent0a1:40` |
-| 3 | -1 / -2 End requested | step |  | Freed | Releases the action slot of every remaining actor. |  | `he_AssignActionSlot` `he_FreeAction` | `he_UpdateEvent0a1:40` |
+| 0 | 0 Pick target and send troupe | step | `actors == 0` | Freed | None of the four actor ids at +0x8c resolves. |  | `he_FreeHandlungsEinheit` | `he_UpdateEvent0a1:40` |
+| 1 | 1 Walk to target | step | `actors == 0` | Freed | None of the four actor ids at +0x8c resolves. |  | `he_FreeHandlungsEinheit` | `he_UpdateEvent0a1:40` |
+| 2 | 2 Perform | step | `actors == 0` | Freed | None of the four actor ids at +0x8c resolves. |  | `he_FreeHandlungsEinheit` | `he_UpdateEvent0a1:40` |
+| 3 | -1 / -2 End requested | step |  | Freed | Releases the action slot of every remaining actor. |  | `he_AssignActionSlot` `he_FreeHandlungsEinheit` | `he_UpdateEvent0a1:40` |
 | 4 | 0 Pick target and send troupe | step | `!target_found` | -1 / -2 End requested | The troupe has no building to go to, so the tour ends. action_state = -1, due now. |  |  | `he_UpdateEvent0a1:61` |
 | 5 | 0 Pick target and send troupe | step | `remaining > 0` | 1 Walk to target | Next performance place. All actors walk there (movement name Bettler). Next call after 10 minutes. | `visits++` | `gm_LookupEntityRecordById` `he_FindNextTargetBuilding0a1` `he_AssignActionSlot` `cm_SendCancelCharacterActions` `ch_StartMovement` `gm_AddTime` | `he_UpdateEvent0a1:72` |
 | 6 | 0 Pick target and send troupe | step |  | 1 Walk to target | Time budget used up: each actor is bound to the record again, stops and walks back to the building in +0x10. Next call after 10 minutes. |  | `gm_LookupEntityRecordById` `gm_ResolveEntityById` `gm_SetupEntityQuery` `he_AssignActionSlot` `cm_SendCancelCharacterActions` `ch_StartMovement` `gm_AddTime` | `he_UpdateEvent0a1:72` |

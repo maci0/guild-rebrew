@@ -4,7 +4,7 @@ Generated from [`data/engine3d/d3-build-stage-meshes.json`](../../data/engine3d/
 
 [Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Scene objects](map-engine3d-objects.md)
 
-A building under construction is a scene object named he_<id> on the town map whose child meshes carry stage numbers in their names. d3_UpdateBuildStageMeshes shows the children of the construction action's current build stage, hides the site before work starts, and destroys it and reveals the finished building once the stage counter passes the total.
+A building under construction is a scene object named he_<id> on the town map whose child meshes carry stage numbers in their names. he_UpdateBuildingSide shows the children of the construction action's current build stage, hides the site before work starts, and destroys it and reveals the finished building once the stage counter passes the total.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/d3-build-stage-meshes)
 
@@ -45,17 +45,17 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | update | `stage == -1 && has_site` | Not started | Construction has not begun. All parts are switched to scene kind 5, taken out of the cell tree and hidden. |  | `d3_EnumObjectsUniverse` `d3q_RemoveObjectTree` `d3_SetObjectTreeVisible` | `d3_UpdateBuildStageMeshes:43` |
-| 1 | any state | update | `stage > total` | Site removed | The building is finished: the finished model is made visible and the construction site object is destroyed. |  | `gm_SearchTable67` `d3_SetObjectTreeVisible` `d3_KillObject` | `d3_UpdateBuildStageMeshes:128` |
-| 2 | any state | update | `stage == total` | All stages shown | The last stage is reached but the hand-over has not happened yet; nothing changes on screen. |  |  | `d3_UpdateBuildStageMeshes:50` |
-| 3 | any state | update | `!has_site` | same state | No construction site object exists for this action, so there is nothing to show. |  |  | `d3_UpdateBuildStageMeshes:50` |
-| 4 | any state | update |  | Under construction | The numbers at the end of its name show or hide each part: one number means visible from that stage on, two numbers mean visible only between them. | `updates++` | `d3_EnumObjectsUniverse` `d3_SetObjectTreeVisible` | `d3_UpdateBuildStageMeshes:101` |
+| 0 | any state | update | `stage == -1 && has_site` | Not started | Construction has not begun. All parts are switched to scene kind 5, taken out of the cell tree and hidden. |  | `d3_EnumObjectsUniverse` `d3q_RemoveObjectTree` `d3_SetObjectTreeVisible` | `he_UpdateBuildingSide:43` |
+| 1 | any state | update | `stage > total` | Site removed | The building is finished: the finished model is made visible and the construction site object is destroyed. |  | `gm_SearchTable67` `d3_SetObjectTreeVisible` `d3_KillObject` | `he_UpdateBuildingSide:128` |
+| 2 | any state | update | `stage == total` | All stages shown | The last stage is reached but the hand-over has not happened yet; nothing changes on screen. |  |  | `he_UpdateBuildingSide:50` |
+| 3 | any state | update | `!has_site` | same state | No construction site object exists for this action, so there is nothing to show. |  |  | `he_UpdateBuildingSide:50` |
+| 4 | any state | update |  | Under construction | The numbers at the end of its name show or hide each part: one number means visible from that stage on, two numbers mean visible only between them. | `updates++` | `d3_EnumObjectsUniverse` `d3_SetObjectTreeVisible` | `he_UpdateBuildingSide:101` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `update` | d3_UpdateBuildStageMeshes(action) | Called when the construction action advances. |
+| `update` | he_UpdateBuildingSide(action) | Called when the construction action advances. |
 
 ## Variables
 
@@ -70,10 +70,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_UpdateBuildStageMeshes` | C source | EXACT | GOLDTL `0x00573e10` | [`he_core.c`](../../../../src/Develop/DieGildeAddOn/messages/he_core.c) |
+| `he_UpdateBuildingSide` | C source | EXACT | GOLDTL `0x00573e10` | [`he_core.c`](../../../../src/Develop/DieGildeAddOn/messages/he_core.c) |
 
 ## Notes
 
-- Name rule (d3_UpdateBuildStageMeshes:83-114): up to two trailing _NN groups are parsed. With one number N the part is visible when stage >= N, with two when the last number >= stage >= the one before it.
-- The function switches to scene context 0 (town map) and finally restores the previous context (d3_UpdateBuildStageMeshes:17,131). The parts' pick masks are cleared so the site cannot be clicked part by part (d3_UpdateBuildStageMeshes:72).
+- Name rule (he_UpdateBuildingSide:83-114): up to two trailing _NN groups are parsed. With one number N the part is visible when stage >= N, with two when the last number >= stage >= the one before it.
+- The function switches to scene context 0 (town map) and finally restores the previous context (he_UpdateBuildingSide:17,131). The parts' pick masks are cleared so the site cannot be clicked part by part (he_UpdateBuildingSide:72).
 - GOLD 0x0056ba20 and GOLDDETL 0x00559d90 are RELOC twins; the flag byte and mask differ per edition (BUILD_MESH_FLAG_OFFSET).

@@ -135,7 +135,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The diploma was closed or could not be shown. he_FreeAction released the record.",
+      "doc": "The diploma was closed or could not be shown. he_FreeHandlungsEinheit released the record.",
       "kind": "final"
     }
   ],
@@ -179,7 +179,7 @@
       "guard": "!popup_ok",
       "calls": [
         "d2_CreateActionPopupSlot",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunMeisterBestanden:38",
       "doc": "No popup could be opened, so the diploma is not shown, the new job level is not set and the action ends."
@@ -245,8 +245,8 @@
       "event": "tick",
       "guard": "button == 2",
       "calls": [
-        "d2_CloseActionPopup",
-        "he_FreeAction"
+        "he_CloseForm",
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunMeisterBestanden:154",
       "doc": "The player confirms the diploma and it closes."
@@ -260,8 +260,8 @@
         "modal_cleared = 1"
       ],
       "calls": [
-        "d2_CloseActionPopup",
-        "he_FreeAction"
+        "he_CloseForm",
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunMeisterBestanden:159",
       "doc": "The player closes the diploma with the other button; a menu action waiting behind it is cleared too."
@@ -275,8 +275,8 @@
         "modal_cleared = 1"
       ],
       "calls": [
-        "d2_CloseActionPopup",
-        "he_FreeAction"
+        "he_CloseForm",
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "A modal UI action is active: the diploma is closed.",
       "src": "he_RunMeisterBestanden:171"
@@ -293,8 +293,8 @@
       "to": "freed",
       "event": "tick",
       "calls": [
-        "d2_CloseActionPopup",
-        "he_FreeAction"
+        "he_CloseForm",
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunMeisterBestanden:124",
       "doc": "The ended action is cleaned up: an open popup is closed and the record is released."

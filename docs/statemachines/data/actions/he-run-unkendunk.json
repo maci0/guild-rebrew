@@ -83,7 +83,7 @@
       "to": "freed",
       "event": "step",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "0x00558361",
       "doc": "A cancelled action is dropped without doing anything more."
@@ -95,7 +95,7 @@
       "guard": "!building_found",
       "calls": [
         "gm_SearchTable67",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "0x00558253",
       "doc": "The affected building no longer exists, so the effect ends."
@@ -116,7 +116,7 @@
         "ch_StartMovement",
         "gm_AddTime",
         "gm_CompareGameTime",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The effect has run its time; it ends after one last round, because the pass over the slots runs before the expiry test.",
       "src": "0x00558359"

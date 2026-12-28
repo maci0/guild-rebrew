@@ -41,7 +41,7 @@ stateDiagram-v2
 | 0 Announce and start show | `0` | initial | A theatre performance at the Zirkuszelt (circus tent) is due. The owner gets a quick-jump message and the stage show script starts. |  |
 | 1 Award bonus | `1` | normal | The show is running. When its time is up the owner receives the bonus for the performance. |  |
 | -1 / -2 End requested | `-1, -2` | normal | End or cancel was requested. The next handler call cleans up and frees the record. |  |
-| Freed |  | final | The performance is over. he_FreeAction released the record. |  |
+| Freed |  | final | The performance is over. he_FreeHandlungsEinheit released the record. |  |
 
 ## Transitions
 
@@ -52,7 +52,7 @@ stateDiagram-v2
 | 2 | 1 Award bonus | step | `!cmd_done \|\| hold` | 1 Award bonus | The state change is still unconfirmed or the record is on hold: the bonus waits. |  |  | `he_UpdateEvent0a0:14` |
 | 3 | 1 Award bonus | step |  | -1 / -2 End requested | The show is over and the owner gets the money it brought in. he_AwardEvent0a0Bonus pays, then cm_SendSetHE(-1). |  | `he_AwardEvent0a0Bonus` `cm_SendSetHE` | `he_UpdateEvent0a0:59` |
 | 4 | -1 / -2 End requested | step | `!cmd_done` | -1 / -2 End requested | The end request has not been confirmed yet. |  |  | `he_UpdateEvent0a0:14` |
-| 5 | -1 / -2 End requested | step |  | Freed | The performance is over and its record is removed. |  | `he_FreeAction` | `he_UpdateEvent0a0:17` |
+| 5 | -1 / -2 End requested | step |  | Freed | The performance is over and its record is removed. |  | `he_FreeHandlungsEinheit` | `he_UpdateEvent0a0:17` |
 | 6 | any state | cancel |  | -1 / -2 End requested | Another part of the game cancels the action (the record owner no longer exists, the building is gone or the player aborted). The next call sees -1 or -2. |  |  | `he_UpdateEvent0a0:16` |
 
 ## Events

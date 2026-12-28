@@ -115,7 +115,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The repair work has ended. he_FreeAction released the record.",
+      "doc": "The repair work has ended. he_FreeHandlungsEinheit released the record.",
       "kind": "final"
     }
   ],
@@ -127,7 +127,7 @@
       "guard": "!building_found",
       "calls": [
         "gm_StartFilteredEntitySearch",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "Building is gone: free at once. The repair bit is not cleared on this path.",
       "src": "he_RunGebRenovieren:19"
@@ -178,7 +178,7 @@
       "calls": [
         "gm_StartFilteredEntitySearch",
         "cm_RequestChangeBits",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The building no longer counts as under repair. Clear the repair bit (cm_RequestChangeBits(id, 0x5a, 2, 0, 4)) if the building still exists, then free.",
       "src": "he_RunGebRenovieren:62"

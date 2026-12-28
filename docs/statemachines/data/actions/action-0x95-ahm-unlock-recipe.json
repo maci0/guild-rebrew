@@ -70,11 +70,11 @@
     {
       "id": "create",
       "label": "he_StartAhmUnlockRecipe",
-      "doc": "Create handler, run once by he_CreateEventFromRequest."
+      "doc": "Create handler, run once by he_AllocHandlungsEinheit."
     },
     {
       "id": "tick",
-      "label": "he_RunDueActions dispatch",
+      "label": "he_Update dispatch",
       "doc": "One call of the dispatch handler, made when gm_GameTime has passed due_time (+0x52)."
     }
   ],
@@ -106,7 +106,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The research has ended and the alchemist is free for other work. he_FreeAction cleared the record.",
+      "doc": "The research has ended and the alchemist is free for other work. he_FreeHandlungsEinheit cleared the record.",
       "kind": "final"
     }
   ],
@@ -135,7 +135,7 @@
       "calls": [
         "gm_LookupEntityRecordById",
         "ahm_PickRandomUnknownRecipe",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_StartAhmUnlockRecipe:29",
       "doc": "The alchemist is missing, or the lab has no free recipe slot or no unknown recipe left, so the research order is dropped at once."
@@ -160,7 +160,7 @@
       "from": "sm2",
       "to": "freed",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunAhmUnlockRecipe:50",
       "doc": "The abandoned order is removed in the same handler call."
@@ -199,7 +199,7 @@
         "he_NotifyDomizil01",
         "ahm_UnlockSlotRecipe",
         "he_AssignActionSlot",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "Notify the owner, apply the result, detach the alchemist, free.",
       "src": "he_RunAhmUnlockRecipe:23"

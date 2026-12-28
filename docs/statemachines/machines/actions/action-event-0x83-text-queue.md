@@ -38,7 +38,7 @@ stateDiagram-v2
 | 0 Playing | `0` | initial | The help script is running: each call shows the local player the next help text. |  |
 | 1 Script finished | `1` | normal | No case handles 1. The record stays allocated until -1 or -2 is written from outside. |  |
 | -1 / -2 Cancelled | `-1` | normal | The next call frees the record. |  |
-| Freed |  | final | The player gets no more profession help texts from this queue. he_FreeAction released the record. |  |
+| Freed |  | final | The player gets no more profession help texts from this queue. he_FreeHandlungsEinheit released the record. |  |
 
 ## Transitions
 
@@ -46,7 +46,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | 0 Playing | tick | `next_is_end` | 1 Script finished | The last help text of the script was shown (when help is on), so the queue stops and the record idles. | `posted += (help_on && msg_valid)`<br>`step++` | `he_PostEntityMessage` | `he_RunEvent0x83TextQueue:24` |
 | 1 | 0 Playing | tick | `!next_is_end` | 0 Playing | The player gets the current help text, if help is on, and the next one is planned. Copies gm_GameTime to +0x52, then overwrites +0x52, +0x56 and +0x58 with when, dur and arg of the next step. | `posted += (help_on && msg_valid)`<br>`step++` | `he_PostEntityMessage` | `he_RunEvent0x83TextQueue:23` |
-| 2 | -1 / -2 Cancelled | tick |  | Freed | The cancelled action is released on its next call; nothing else happens. |  | `he_FreeAction` | `he_RunEvent0x83TextQueue:8` |
+| 2 | -1 / -2 Cancelled | tick |  | Freed | The cancelled action is released on its next call; nothing else happens. |  | `he_FreeHandlungsEinheit` | `he_RunEvent0x83TextQueue:8` |
 | 3 | 0 Playing | cancel |  | -1 / -2 Cancelled | Code outside this handler cancels the action by writing -1 or -2 to action_state. |  |  | `he_RunEvent0x83TextQueue:6` |
 | 4 | 1 Script finished | cancel |  | -1 / -2 Cancelled | Code outside this handler cancels the action by writing -1 or -2 to action_state. |  |  | `he_RunEvent0x83TextQueue:6` |
 
@@ -54,7 +54,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `tick` | he_RunEvent0x83TextQueue(action) | One call from he_RunQueuedActions through the handler table. |
+| `tick` | he_RunEvent0x83TextQueue(action) | One call from he_UpdateRealTime through the handler table. |
 | `cancel` | action_state = -1 / -2 | Code outside this function marks the action as cancelled. |
 
 ## Variables

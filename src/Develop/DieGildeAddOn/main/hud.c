@@ -292,8 +292,8 @@ extern unsigned short gm_RandomMod(int);
 extern void* gm_StartFilteredEntitySearch(int, ...);
 extern void gm_UpdateAmbientAudio();
 extern void gm_UpdateWeatherWave();
-extern void he_FreeAction(char*);
-extern void he_RunQueuedActions();
+extern void he_FreeHandlungsEinheit(char*);
+extern void he_UpdateRealTime();
 extern char* he_StartHandlungSearch(int, ...);
 extern int init_AllocateGebaeudeSceneSlot(unsigned char*);
 extern float d3_CameraReservedHeight;
@@ -1839,7 +1839,7 @@ void d2_UpdateHudVisibility(int show)
 	if (d2_InfoPanelFormId != -1) {
 		d2_SetFormVisibility(d2_InfoPanelFormId, show);
 	}
-	d2_SetEventLeisteVisibility(show);
+	he_EventBarSetVisible(show);
 	if (d2_InfoPanelFormId != -1) {
 		d2_SetFormVisibility(d2_InfoPanelFormId, show);
 	}
@@ -3718,19 +3718,19 @@ void he_AssignActionSlot(BUILDING_RECORD* activeRec, char* sceneObj, int index, 
 			}
 			break;
 		case 22:
-			he_FreeAction((char*) old);
+			he_FreeHandlungsEinheit((char*) old);
 			break;
 		case 136:
-			he_FreeAction((char*) old);
+			he_FreeHandlungsEinheit((char*) old);
 			break;
 		case 137:
-			he_FreeAction((char*) old);
+			he_FreeHandlungsEinheit((char*) old);
 			break;
 		case 141:
-			he_FreeAction((char*) old);
+			he_FreeHandlungsEinheit((char*) old);
 			break;
 		case 143:
-			he_FreeAction((char*) old);
+			he_FreeHandlungsEinheit((char*) old);
 			break;
 		}
 		/* NOLINTEND(bugprone-branch-clone) */
@@ -14460,7 +14460,7 @@ int main_RunFrameLoop(int handler_fn, unsigned int flags)
 			d2_UpdateActionPopupFocus();
 #endif
 		}
-		he_RunQueuedActions();
+		he_UpdateRealTime();
 		if (nt_ClientSocket == -1 && gm_GameTicks > command_FrontStore.cm_NextLocalTickDeadline && gm_InWorldHud != 0) {
 			cm_RequestUpdateGameTime(((char*) (&app_RuntimeRecords.gm_SyncGameTime)));
 		}

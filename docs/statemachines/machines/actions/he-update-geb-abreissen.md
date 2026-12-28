@@ -42,7 +42,7 @@ stateDiagram-v2
 | 0 Evict occupants | `0` | normal | The Gebaeude (building) is marked for demolition. Everyone who lives or works there must leave first. |  |
 | 1 Demolish | `1` | normal | The occupants have had time to leave. The building is torn down and the other players are told. |  |
 | -1 / -2 End requested | `-1, -2` | normal | End or cancel was requested. The next handler call cleans up and frees the record. |  |
-| Freed |  | final | The demolition is done or was called off. he_FreeAction released the record. |  |
+| Freed |  | final | The demolition is done or was called off. he_FreeHandlungsEinheit released the record. |  |
 
 ## Transitions
 
@@ -51,8 +51,8 @@ stateDiagram-v2
 | 0 | Created | start |  | 0 Evict occupants | The owner has ordered the demolition. Bit 0x400 is set in the building word at +0x5a when the building exists; due time is now. action_state keeps its allocation value 0. |  | `gm_StartFilteredEntitySearch` `cm_RequestChangeBits` | `he_StartGebAbreissen:9` |
 | 1 | 0 Evict occupants | step | `!bld_found` | 0 Evict occupants | The building cannot be found right now, so the eviction waits. |  |  | `he_RunGebAbreissen:13` |
 | 2 | 0 Evict occupants | step |  | 1 Demolish | For each of the 768 entity slots whose +0x16c points at the building: cancels its running event when it has one, and when gm_FindFallbackPublicBuilding returns a place starts a movement named GebAbreissen to it (an occupant without a fallback stays where it is). Next call after 5 minutes. |  | `gm_StartFilteredEntitySearch` `cm_RequestCancelEntityEvent` `gm_FindFallbackPublicBuilding` `ch_StartMovement` `gm_AddTime` | `he_RunGebAbreissen:52` |
-| 3 | 1 Demolish | step |  | Freed | Message 0x1c52 to every player slot (type 6 or 7) other than the owner, then the destroy request. Skipped when the building is gone or of category 0xf. | `demolished = bld_found && !is_cat_0f` | `gm_StartFilteredEntitySearch` `io_sprintf` `he_PostEntityMessage` `cm_RequestDestroyBuilding` `he_FreeAction` | `he_RunGebAbreissen:74` |
-| 4 | -1 / -2 End requested | step |  | Freed | The demolition was called off; the record is removed and the building stays. |  | `he_FreeAction` | `he_RunGebAbreissen:78` |
+| 3 | 1 Demolish | step |  | Freed | Message 0x1c52 to every player slot (type 6 or 7) other than the owner, then the destroy request. Skipped when the building is gone or of category 0xf. | `demolished = bld_found && !is_cat_0f` | `gm_StartFilteredEntitySearch` `io_sprintf` `he_PostEntityMessage` `cm_RequestDestroyBuilding` `he_FreeHandlungsEinheit` | `he_RunGebAbreissen:74` |
+| 4 | -1 / -2 End requested | step |  | Freed | The demolition was called off; the record is removed and the building stays. |  | `he_FreeHandlungsEinheit` | `he_RunGebAbreissen:78` |
 | 5 | any state | cancel |  | -1 / -2 End requested | Another part of the game cancels the action (the record owner no longer exists, the building is gone or the player aborted). The next call sees -1 or -2. |  |  | `he_RunGebAbreissen:76` |
 
 ## Events
@@ -82,4 +82,4 @@ stateDiagram-v2
 
 - The cancel path does not clear bit 0x400 that the start handler set.
 - Addresses: GOLD 0x0055bfd0, GOLDDE 0x0055bd80, GOLDTL 0x00564210 and GOLDDETL 0x0054a3c0.
-- Registered in he_RegisterActionHandlers:60.
+- Registered in he_Open2:60.

@@ -422,7 +422,7 @@
     "category": "bug",
     "machine": "action-hire-journeyman",
     "text": "Cancelling the hire or losing its building frees and clears the action. The handler then continues into state 0 and checks command ticket 0 from the cleared record.",
-    "evidence": ["GOLDTL 0x00550150", "GOLDTL 0x00546190", "he_RunRandomGeselle:15", "he_FreeAction:37"],
+    "evidence": ["GOLDTL 0x00550150", "GOLDTL 0x00546190", "he_RunRandomGeselle:15", "he_FreeHandlungsEinheit:37"],
     "basis": "source"
   },
   {
@@ -473,7 +473,7 @@
       "GOLDTL 0x00546190",
       "he_RunDeathPactCollection:20",
       "he_RunDeathPactCollection:39",
-      "he_FreeAction:36"
+      "he_FreeHandlungsEinheit:36"
     ],
     "basis": "source"
   },
@@ -664,7 +664,7 @@
       "GOLDTL 0x00546190",
       "he_RunSchutzgeldMsg:15",
       "he_RunSchutzgeldMsg:79",
-      "he_FreeAction:37"
+      "he_FreeHandlungsEinheit:37"
     ],
     "basis": "source"
   },
@@ -1092,7 +1092,7 @@
     "category": "bug",
     "machine": "action-predigt",
     "text": "The city scans churches for an existing service action. Once it finds one, it keeps the found flag set for the rest of the scan, so later churches without a service receive no new action in that pass.",
-    "evidence": ["GOLDTL 0x005471c0", "he_EnsureCityBuilding0x2bActions:3", "he_EnsureCityBuilding0x2bActions:9"],
+    "evidence": ["GOLDTL 0x005471c0", "he_SupervisorKirche:3", "he_SupervisorKirche:9"],
     "basis": "source"
   },
   {
@@ -1153,7 +1153,7 @@
       "GOLDTL 0x00546190",
       "he_RunAction0x90:6",
       "he_RunAction0x90:14",
-      "he_FreeAction:37"
+      "he_FreeHandlungsEinheit:37"
     ],
     "basis": "source"
   },
@@ -1502,7 +1502,7 @@
     "category": "bug",
     "machine": "action-record-lifecycle",
     "text": "When an action carries the active-list flag, the free routine searches the UI list first. If the pointer check fails it returns before clearing the action or decrementing the active count.",
-    "evidence": ["GOLDTL 0x00546190", "he_FreeAction:13", "he_FreeAction:19", "he_FreeAction:36"],
+    "evidence": ["GOLDTL 0x00546190", "he_FreeHandlungsEinheit:13", "he_FreeHandlungsEinheit:19", "he_FreeHandlungsEinheit:36"],
     "basis": "source"
   },
   {
@@ -1883,7 +1883,7 @@
       "GOLDTL 0x0054b911",
       "GOLDTL 0x0054bcab",
       "GOLDTL 0x0054c1ad",
-      "he_CreateEventFromRequest:69"
+      "he_AllocHandlungsEinheit:69"
     ],
     "basis": "native"
   },

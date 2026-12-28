@@ -858,7 +858,7 @@ void ahm_ClampFloatValue(void*, void*);
 #if !defined(REBREW_SERVER)
 int gv_FindEntityGraveyardSlot(int h, char** obj, int** val);
 void gv_RequestAddCandidateToOfficePool(int h, char* obj, int v, int flag);
-char* he_CreateEventFromRequest(CM_EVENT_REQUEST*);
+char* he_AllocHandlungsEinheit(CM_EVENT_REQUEST*);
 HE_ACTION* he_StartHandlungSearch(int, ...);
 extern unsigned char gm_PlayerCount;
 extern signed char gm_SelectedMissionIndex;
@@ -9888,7 +9888,7 @@ int cm_ExCreateEvent(char* packet, char* reply)
 	if (m.type == 0x11 && d2_IsPrivilegeMessageEnabled(m.f58) != 0) {
 		return 0;
 	}
-	w = he_CreateEventFromRequest(&m);
+	w = he_AllocHandlungsEinheit(&m);
 	if (w == 0) {
 		return 1;
 	}
@@ -10277,7 +10277,7 @@ int cm_ExAdvanceGameTick(char* packet, char* result)
 		) < 0) {
 		(*(GAME_TIMESTAMP*) &gm_ClockTimestampNow) = *(GAME_TIMESTAMP*) (packet + 0x10);
 		if (he_ActionsTickEnabled != 0) {
-			he_RunDueActions();
+			he_Update();
 		}
 		if (gm_PopulationTickEnabled != 0) {
 			gm_StepCityPopulation();

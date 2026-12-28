@@ -155,7 +155,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The haunting is over or was never started, and the action no longer exists. he_FreeAction released the record.",
+      "doc": "The haunting is over or was never started, and the action no longer exists. he_FreeHandlungsEinheit released the record.",
       "kind": "final"
     }
   ],
@@ -205,7 +205,7 @@
       "guard": "!haunter_found",
       "calls": [
         "gm_LookupEntityRecordById",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "Checked first on every call, in every state.",
       "src": "he_RunHeimsuchung:10"
@@ -216,9 +216,9 @@
       "event": "tick",
       "calls": [
         "he_AssignActionSlot",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
-      "doc": "The record is freed, but the haunter is not released: he_AssignActionSlot(0, 0, haunter, action) gets this action pointer, not 0, and returns at once when the haunter is still assigned to this action (GOLDTL 0x00529193). A haunter no longer assigned to it (released in state 4 or taken off the action) is assigned again just before he_FreeAction zeroes the record.",
+      "doc": "The record is freed, but the haunter is not released: he_AssignActionSlot(0, 0, haunter, action) gets this action pointer, not 0, and returns at once when the haunter is still assigned to this action (GOLDTL 0x00529193). A haunter no longer assigned to it (released in state 4 or taken off the action) is assigned again just before he_FreeHandlungsEinheit zeroes the record.",
       "src": "he_RunHeimsuchung:16"
     },
     {

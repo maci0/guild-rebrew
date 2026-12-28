@@ -82,7 +82,7 @@
     {
       "id": "tick",
       "label": "he_RunStammtisch(action)",
-      "doc": "One call from he_RunQueuedActions through the handler table."
+      "doc": "One call from he_UpdateRealTime through the handler table."
     },
     {
       "id": "cancel",
@@ -113,7 +113,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "No more campaign sessions are held through this action. he_FreeAction released the record.",
+      "doc": "No more campaign sessions are held through this action. he_FreeHandlungsEinheit released the record.",
       "kind": "final"
     }
   ],
@@ -268,7 +268,7 @@
       "to": "freed",
       "event": "tick",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "0x0054a581",
       "doc": "The cancelled campaign record is released on its next call. No leave request is sent on this path."

@@ -148,13 +148,13 @@
   "events": [
     {
       "id": "create",
-      "label": "he_CreateEventFromRequest",
+      "label": "he_AllocHandlungsEinheit",
       "doc": "The create handler runs once when the record is allocated, with action_state = 0."
     },
     {
       "id": "tick",
-      "label": "dispatch from he_RunDueActions",
-      "doc": "One call of the dispatch handler. he_RunDueActions calls it when the record's due time (+0x52) has passed."
+      "label": "dispatch from he_Update",
+      "doc": "One call of the dispatch handler. he_Update calls it when the record's due time (+0x52) has passed."
     },
     {
       "id": "cancel",
@@ -249,7 +249,7 @@
       "guard": "!target_found",
       "calls": [
         "err_Inform",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_AllocKillPlayer:7",
       "doc": "The entity that should die does not exist. The request is logged and dropped."
@@ -261,7 +261,7 @@
       "guard": "duplicate",
       "calls": [
         "he_StartHandlungSearch",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "Another kind 0x72 record already targets this entity.",
       "src": "he_AllocKillPlayer:12"
@@ -292,7 +292,7 @@
       "to": "freed",
       "event": "tick",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunCharacterDeath:14",
       "doc": "The cancelled action is removed and its record slot released."
@@ -303,7 +303,7 @@
       "event": "tick",
       "guard": "!target_found",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunCharacterDeath:18",
       "doc": "The dying entity has already disappeared, so there is nothing left to do."
@@ -401,7 +401,7 @@
       "to": "freed",
       "event": "tick",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunCharacterDeath:28",
       "doc": "The cancelled action is removed and its record slot released."
@@ -412,7 +412,7 @@
       "event": "tick",
       "guard": "!has_character && !host",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunCharacterDeath:33",
       "doc": "No visible character on a peer that does not own the action: nothing to animate here, the copy is dropped."
@@ -461,7 +461,7 @@
       "calls": [
         "ch_Abort",
         "ch_Action",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "A replica plays the collapse animation and frees its copy.",
       "src": "he_RunCharacterDeath:91"
@@ -522,7 +522,7 @@
         "cm_RequestChangeAttribute",
         "cm_RequestKillSpieler",
         "gm_CanDeleteEntity",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "Buildings go to the heir. For entity type 5, 6 or 7 the byte at +0xd is copied to the heir when the heir's is lower.",
       "src": "he_RunCharacterDeath:131"
@@ -539,7 +539,7 @@
         "gm_TransferEntityBuildings",
         "cm_RequestKillSpieler",
         "gm_CanDeleteEntity",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "No heir: buildings go to gm_CityEntity.",
       "src": "he_RunCharacterDeath:136"
@@ -577,7 +577,7 @@
       "event": "tick",
       "guard": "alive",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "entity+8 (health) > 0: the record is dropped without a kill.",
       "src": "he_RunCharacterDeath:157"

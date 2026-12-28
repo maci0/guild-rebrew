@@ -20013,17 +20013,17 @@
   {
     "va": 5421792,
     "size": 224,
-    "name": "fcn.0052bae0"
+    "name": "he_Open"
   },
   {
     "va": 5422016,
     "size": 59,
-    "name": "fcn.0052bbc0"
+    "name": "he_KillAll"
   },
   {
     "va": 5422080,
     "size": 48,
-    "name": "fcn.0052bc00"
+    "name": "he_Close"
   },
   {
     "va": 5422128,
@@ -20043,12 +20043,12 @@
   {
     "va": 5422640,
     "size": 295,
-    "name": "fcn.0052be30"
+    "name": "he_CloseForm"
   },
   {
     "va": 5422944,
     "size": 115,
-    "name": "fcn.0052bf60"
+    "name": "he_OpenEventBar"
   },
   {
     "va": 5423072,
@@ -20063,7 +20063,7 @@
   {
     "va": 5423360,
     "size": 30,
-    "name": "fcn.0052c100"
+    "name": "he_EventBarSetVisible"
   },
   {
     "va": 5423392,
@@ -20088,12 +20088,12 @@
   {
     "va": 5424736,
     "size": 432,
-    "name": "fcn.0052c660"
+    "name": "he_AllocHandlungsEinheit"
   },
   {
     "va": 5425168,
     "size": 260,
-    "name": "fcn.0052c810"
+    "name": "he_FreeHandlungsEinheit"
   },
   {
     "va": 5425440,
@@ -20108,12 +20108,12 @@
   {
     "va": 5425920,
     "size": 262,
-    "name": "fcn.0052cb00"
+    "name": "he_GfxInfoSetPosByParent"
   },
   {
     "va": 5426192,
     "size": 390,
-    "name": "fcn.0052cc10"
+    "name": "he_AddGfx"
   },
   {
     "va": 5426592,
@@ -20128,7 +20128,7 @@
   {
     "va": 5426896,
     "size": 752,
-    "name": "fcn.0052ced0"
+    "name": "he_CheckForNewGfxInfo"
   },
   {
     "va": 5427648,
@@ -20158,17 +20158,17 @@
   {
     "va": 5428112,
     "size": 117,
-    "name": "fcn.0052d390"
+    "name": "he_Update"
   },
   {
     "va": 5428240,
     "size": 71,
-    "name": "fcn.0052d410"
+    "name": "he_UpdateRealTime"
   },
   {
     "va": 5428320,
     "size": 82,
-    "name": "fcn.0052d460"
+    "name": "he_UpdateAtRoundsEnd"
   },
   {
     "va": 5428416,
@@ -20183,37 +20183,37 @@
   {
     "va": 5428592,
     "size": 37,
-    "name": "fcn.0052d570"
+    "name": "he_DeleteApEvents"
   },
   {
     "va": 5428640,
     "size": 38,
-    "name": "fcn.0052d5a0"
+    "name": "he_GetApCosts"
   },
   {
     "va": 5428688,
     "size": 38,
-    "name": "fcn.0052d5d0"
+    "name": "he_GetCreditsCosts"
   },
   {
     "va": 5428736,
     "size": 142,
-    "name": "fcn.0052d600"
+    "name": "he_SupervisorEinwanderung"
   },
   {
     "va": 5428880,
     "size": 142,
-    "name": "fcn.0052d690"
+    "name": "he_SupervisorBarde"
   },
   {
     "va": 5429024,
     "size": 142,
-    "name": "fcn.0052d720"
+    "name": "he_SupervisorRunPoliticians"
   },
   {
     "va": 5429168,
     "size": 224,
-    "name": "fcn.0052d7b0"
+    "name": "he_SupervisorKirche"
   },
   {
     "va": 5429392,
@@ -20228,12 +20228,12 @@
   {
     "va": 5429840,
     "size": 206,
-    "name": "fcn.0052da50"
+    "name": "he_SupervisorStammtisch"
   },
   {
     "va": 5430048,
     "size": 175,
-    "name": "fcn.0052db20"
+    "name": "he_SupervisorDunkleEcke"
   },
   {
     "va": 5430224,
@@ -20243,17 +20243,17 @@
   {
     "va": 5430480,
     "size": 5600,
-    "name": "fcn.0052dcd0"
+    "name": "he_SupervisorEvolution"
   },
   {
     "va": 5436080,
     "size": 432,
-    "name": "fcn.0052f2b0"
+    "name": "he_SupervisorPacht"
   },
   {
     "va": 5436512,
     "size": 407,
-    "name": "fcn.0052f460"
+    "name": "he_SupervisorAusschank"
   },
   {
     "va": 5436928,
@@ -20272,12 +20272,12 @@
   {
     "va": 5436976,
     "size": 69,
-    "name": "fcn.0052f630"
+    "name": "he_PersonalSupervisor"
   },
   {
     "va": 5437056,
     "size": 137,
-    "name": "fcn.0052f680"
+    "name": "he_MarktSupervisor"
   },
   {
     "va": 5437200,
@@ -22060,7 +22060,7 @@
   {
     "va": 5597472,
     "size": 1936,
-    "name": "fcn.00556920"
+    "name": "he_Open2"
   },
   {
     "va": 5599408,
@@ -22167,7 +22167,7 @@
   {
     "va": 5610768,
     "size": 76,
-    "name": "fcn.00559d10"
+    "name": "GebBauScriptCallback"
   },
   {
     "va": 5610848,
@@ -22177,17 +22177,17 @@
   {
     "va": 5610896,
     "size": 829,
-    "name": "fcn.00559d90"
+    "name": "he_UpdateBuildingSide"
   },
   {
     "va": 5611728,
     "size": 385,
-    "name": "fcn.0055a0d0"
+    "name": "he_GetMaxConstructionSteps"
   },
   {
     "va": 5612128,
     "size": 480,
-    "name": "fcn.0055a260"
+    "name": "he_CreateBuildingSide"
   },
   {
     "va": 5612608,
@@ -22212,7 +22212,7 @@
   {
     "va": 5617248,
     "size": 464,
-    "name": "fcn.0055b660"
+    "name": "he_Open3"
   },
   {
     "va": 5617712,

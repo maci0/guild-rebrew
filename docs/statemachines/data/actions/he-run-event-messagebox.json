@@ -198,7 +198,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The message box is closed or was never shown. he_FreeAction released the record.",
+      "doc": "The message box is closed or was never shown. he_FreeHandlungsEinheit released the record.",
       "kind": "final"
     }
   ],
@@ -209,7 +209,7 @@
       "event": "start",
       "guard": "!house_is_player",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The slot kind of the record's house is not 6.",
       "src": "he_StartEventMessagebox:9"
@@ -236,7 +236,7 @@
       "guard": "!popup_ok",
       "calls": [
         "d2_CreateActionPopupSlot",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "0x0055f7c0",
       "doc": "The UI has no free popup slot. The message is dropped without being shown."
@@ -295,8 +295,8 @@
       "calls": [
         "cut_FindCutsceneById",
         "gm_CompareGameTime",
-        "d2_CloseActionPopup",
-        "he_FreeAction"
+        "he_CloseForm",
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "Cutscene start time passed and its flag byte +0x26 has bit 0x80: sets cutscene field +4 to 1 (skipped for a quickjump box with a building id when cutscene bit 0x10 is set), closes and frees.",
       "src": "0x0055fc9d"
@@ -325,8 +325,8 @@
       ],
       "calls": [
         "gm_CompareGameTime",
-        "d2_CloseActionPopup",
-        "he_FreeAction"
+        "he_CloseForm",
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "Game time is past +0x52. The queued voice is not stopped on this path. A help box (bit 0x40) clears tb_TimerPaused unless gm_ClientModeFlags & 4.",
       "src": "0x0055fc85"
@@ -372,8 +372,8 @@
         "d2_EnterBuildingObjekt",
         "sb_Stop",
         "ctr_ClearMouseButtons",
-        "d2_CloseActionPopup",
-        "he_FreeAction"
+        "he_CloseForm",
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "Button 2. A cutscene box sets cutscene field +4 to 1 (skipped for a quickjump box with a building id when cutscene bit 0x10 is set). A quickjump box enters the building +0xb0 at object +0xb4. Stops the voice, a help box clears tb_TimerPaused unless gm_ClientModeFlags & 4, closes and frees. d2_UiActionModalActive is not cleared on this path.",
       "src": "0x0055fc9d"
@@ -391,8 +391,8 @@
         "cm_RequestRemoveCutsceneParticipant",
         "sb_Stop",
         "ctr_ClearMouseButtons",
-        "d2_CloseActionPopup",
-        "he_FreeAction"
+        "he_CloseForm",
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "Button 1, a modal UI action on this popup, or any other button value while a modal UI action is active on any popup. A cutscene box whose cutscene still exists is handled as when the cutscene starts: with cutscene flag 0x80 it sets cutscene field +4 to 1 (same quickjump exception), otherwise the local player leaves the cutscene. The voice stops, a help box clears tb_TimerPaused unless gm_ClientModeFlags & 4, the popup closes, d2_UiActionModalActive is cleared.",
       "src": "0x0055fb7a"
@@ -437,8 +437,8 @@
         "d2_EnterBuildingObjekt",
         "sb_Stop",
         "ctr_ClearMouseButtons",
-        "d2_CloseActionPopup",
-        "he_FreeAction"
+        "he_CloseForm",
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "Button 2. A cutscene box sets cutscene field +4 to 1 (skipped for a quickjump box with a building id when cutscene bit 0x10 is set). A quickjump box enters the building +0xb0 at object +0xb4. Stops the voice, a help box clears tb_TimerPaused unless gm_ClientModeFlags & 4, closes and frees. d2_UiActionModalActive is not cleared on this path.",
       "src": "0x0055fc9d"
@@ -456,8 +456,8 @@
         "cm_RequestRemoveCutsceneParticipant",
         "sb_Stop",
         "ctr_ClearMouseButtons",
-        "d2_CloseActionPopup",
-        "he_FreeAction"
+        "he_CloseForm",
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "Button 1, a modal UI action on this popup, or any other button value while a modal UI action is active on any popup. A cutscene box whose cutscene still exists is handled as when the cutscene starts: with cutscene flag 0x80 it sets cutscene field +4 to 1 (same quickjump exception), otherwise the local player leaves the cutscene. The voice stops, a help box clears tb_TimerPaused unless gm_ClientModeFlags & 4, the popup closes, d2_UiActionModalActive is cleared.",
       "src": "0x0055fb7a"
@@ -482,8 +482,8 @@
       "event": "step",
       "calls": [
         "sb_Stop",
-        "d2_CloseActionPopup",
-        "he_FreeAction"
+        "he_CloseForm",
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "Stops the queued voice (bit 0x10 and +0xec nonzero), clears tb_TimerPaused for a help box, closes the popup and frees.",
       "src": "0x0055fc9e"
@@ -501,6 +501,6 @@
     "The answer check returns at once when the slot pointer +0x74 is 0 (0x0055fa0e). That case is not modelled because state 1 is only entered with a slot.",
     "Two modal tests exist in the native code and in he_RunMessageBox:153-186, which agree: for no button (-1) the box closes only when d2_UiActionModalActive is set and tp_d2_ActiveHudSlot is this popup (0x0055fa47-0x0055fa51, input modal); for a button value other than -1, 1 and 2 only the flag is tested (0x0055fa67, input modal_any), so a modal action on another popup also closes this box.",
     "In the button 2 path of a cutscene box the native code dereferences the cutscene record without a null test (0x0055fbc8).",
-    "he_StartEventMessagebox is RELOC and taken from the C source. Registered in he_RegisterActionHandlers:18."
+    "he_StartEventMessagebox is RELOC and taken from the C source. Registered in he_Open2:18."
   ]
 }

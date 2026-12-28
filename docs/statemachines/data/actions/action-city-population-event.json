@@ -139,11 +139,11 @@
     {
       "id": "create",
       "label": "he_InitAction0x6d()",
-      "doc": "Create handler called from he_CreateEventFromRequest."
+      "doc": "Create handler called from he_AllocHandlungsEinheit."
     },
     {
       "id": "tick",
-      "label": "dispatch from he_RunDueActions",
+      "label": "dispatch from he_Update",
       "doc": "One call of the dispatch handler, made when gm_GameTime has passed the record's due time (+0x52)."
     },
     {
@@ -162,7 +162,7 @@
     {
       "id": "created",
       "label": "Record allocated",
-      "doc": "The town's population cycle has been requested but not set up yet. he_CreateEventFromRequest wrote action_state = 0 and is about to call the create handler."
+      "doc": "The town's population cycle has been requested but not set up yet. he_AllocHandlungsEinheit wrote action_state = 0 and is about to call the create handler."
     },
     {
       "id": "s0",
@@ -239,7 +239,7 @@
       "to": "s0",
       "event": "create",
       "guard": "replica",
-      "doc": "Replicas keep action_state 0 from he_CreateEventFromRequest and wait for cm_ExSetHE.",
+      "doc": "Replicas keep action_state 0 from he_AllocHandlungsEinheit and wait for cm_ExSetHE.",
       "src": "he_InitAction0x6d:3"
     },
     {
@@ -261,7 +261,7 @@
       "to": "freed",
       "event": "tick",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "0x005569f0",
       "doc": "The handler sees a cancel value and releases the record. Nothing else happens in the game."
@@ -271,7 +271,7 @@
       "to": "freed",
       "event": "tick",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "0x005569f0",
       "doc": "The handler sees a cancel value and releases the record. Nothing else happens in the game."

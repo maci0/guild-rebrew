@@ -35,15 +35,15 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | 0 Repeating | `0` | initial | The sentence is being served. One loss of action points is booked per day. |  |
 | -1 / -2 Cancelled | `-1` | normal | The action has ended or was called off. It has no further effect on the game and the next tick releases its record. |  |
-| Freed |  | final | The sentence has been served or was called off. he_FreeAction released the record. |  |
+| Freed |  | final | The sentence has been served or was called off. he_FreeHandlungsEinheit released the record. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Repeating | tick | `repeats_left == 1` | Freed | The character suffers the last daily loss and the sentence ends. One more loss of f_ac action points is booked and the counter f_b0 is used up. | `repeats_left--`<br>`losses++` | `he_RegisterApEvent` `he_FreeAction` | `he_RunPeriodicApDrain:6` |
+| 0 | 0 Repeating | tick | `repeats_left == 1` | Freed | The character suffers the last daily loss and the sentence ends. One more loss of f_ac action points is booked and the counter f_b0 is used up. | `repeats_left--`<br>`losses++` | `he_RegisterApEvent` `he_FreeHandlungsEinheit` | `he_RunPeriodicApDrain:6` |
 | 1 | 0 Repeating | tick | `repeats_left != 1` | 0 Repeating | The character loses f_ac action points and the next day follows: due time = now + 24 hours. | `repeats_left--`<br>`losses++` | `he_RegisterApEvent` `gm_AddTime` | `he_RunPeriodicApDrain:20` |
-| 2 | -1 / -2 Cancelled | tick |  | Freed | The ended action is cleaned up and its record is released. |  | `he_FreeAction` | `he_RunPeriodicApDrain:6` |
+| 2 | -1 / -2 Cancelled | tick |  | Freed | The ended action is cleaned up and its record is released. |  | `he_FreeHandlungsEinheit` | `he_RunPeriodicApDrain:6` |
 | 3 | 0 Repeating | cancel |  | -1 / -2 Cancelled | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  |  | `he_RunPeriodicApDrain:4` |
 
 ## Events

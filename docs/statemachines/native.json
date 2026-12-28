@@ -1054,7 +1054,7 @@
   "size": 303,
   "verdict": "twin",
   "twin": "GOLDTL 0x00545780",
-  "function": "d2_CloseActionPopup",
+  "function": "he_CloseForm",
   "reason": "Same calls and texts in the same order. Some code differs between the editions."
  },
  {
@@ -1091,7 +1091,7 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x0054b820",
   "function": "he_StartFest",
-  "reason": "The row starts with a 5 byte jump to he_FreeAction. The function itself starts at 0x005438f0."
+  "reason": "The row starts with a 5 byte jump to he_FreeHandlungsEinheit. The function itself starts at 0x005438f0."
  },
  {
   "module": "GOLD",
@@ -3138,7 +3138,7 @@
   "size": 303,
   "verdict": "twin",
   "twin": "GOLD 0x0053da60",
-  "function": "d2_CloseActionPopup",
+  "function": "he_CloseForm",
   "reason": "Same size and same code; only absolute addresses and external call targets differ."
  },
  {

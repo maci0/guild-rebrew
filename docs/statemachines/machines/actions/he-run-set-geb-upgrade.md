@@ -37,17 +37,17 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | 0 Upgrade pending | `0` | initial | A building upgrade was ordered and its build time is running, at least 24 hours. Waits for the due time set by the create handler he_StartAction0x1e. |  |
 | -1/-2 Cancel requested | `-1, -2` | normal | A cancel or abort request is stored in action_state and is handled on the next call. Clears bit 0x40 and frees. |  |
-| Freed |  | final | The action is over: he_FreeAction released the record and its slot can be reused. |  |
+| Freed |  | final | The action is over: he_FreeHandlungsEinheit released the record and its slot can be reused. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | any state | cancel |  | -1/-2 Cancel requested | Code outside the handler requests a stop: the game cancels it (-1) or the entity's actions are cleared (-2). |  |  | `he_RunGebUpgraden:87` |
-| 1 | -1/-2 Cancel requested | step | `building_ok` | Freed | Upgrade cancelled: the building's upgrade-pending mark is removed and nothing is upgraded. | `upgrade_bit = 0` | `cm_RequestChangeBits` `he_FreeAction` | `he_RunGebUpgraden:92` |
-| 2 | -1/-2 Cancel requested | step |  | Freed | Upgrade cancelled and the building no longer exists, so only the action record is freed. |  | `he_FreeAction` | `he_RunGebUpgraden:90` |
-| 3 | 0 Upgrade pending | step | `building_ok` | Freed | Owner in state 6 gets message 0x17e7 (icon 0x5f6, or 0x60b when the building owner has bit 0 of +0x1b4 set, see character-script-flag). If the owner is in state 5 or 6 every other slot in state 6 or 7 gets message 0x1c32 with icon 0x607. | `upgraded = 1`<br>`upgrade_bit = 0` | `gm_FindBuildingOwner` `he_MessageBoxQuickjump` `cm_SendSetGebUpgrade` `cm_RequestChangeBits` `he_FreeAction` | `he_RunGebUpgraden:82` |
-| 4 | 0 Upgrade pending | step |  | Freed | The building no longer exists, so nothing is upgraded and nobody is told. |  | `he_FreeAction` | `he_RunGebUpgraden:85` |
+| 1 | -1/-2 Cancel requested | step | `building_ok` | Freed | Upgrade cancelled: the building's upgrade-pending mark is removed and nothing is upgraded. | `upgrade_bit = 0` | `cm_RequestChangeBits` `he_FreeHandlungsEinheit` | `he_RunGebUpgraden:92` |
+| 2 | -1/-2 Cancel requested | step |  | Freed | Upgrade cancelled and the building no longer exists, so only the action record is freed. |  | `he_FreeHandlungsEinheit` | `he_RunGebUpgraden:90` |
+| 3 | 0 Upgrade pending | step | `building_ok` | Freed | Owner in state 6 gets message 0x17e7 (icon 0x5f6, or 0x60b when the building owner has bit 0 of +0x1b4 set, see character-script-flag). If the owner is in state 5 or 6 every other slot in state 6 or 7 gets message 0x1c32 with icon 0x607. | `upgraded = 1`<br>`upgrade_bit = 0` | `gm_FindBuildingOwner` `he_MessageBoxQuickjump` `cm_SendSetGebUpgrade` `cm_RequestChangeBits` `he_FreeHandlungsEinheit` | `he_RunGebUpgraden:82` |
+| 4 | 0 Upgrade pending | step |  | Freed | The building no longer exists, so nothing is upgraded and nobody is told. |  | `he_FreeHandlungsEinheit` | `he_RunGebUpgraden:85` |
 
 ## Events
 

@@ -90,7 +90,7 @@ stateDiagram-v2
 | 1 Return home and get paid | `1` | normal | The shift is over. The members walk back to their home building and the house that sent the patrol receives money for it. |  |
 | -2 Abort requested | `-2` | normal | The patrol is called off from outside. The members are sent home and the house earns nothing. |  |
 | -1 End requested | `-1` | normal | The patrol has finished or was cancelled. The next call removes the record. |  |
-| Freed |  | final | The patrol is over. he_FreeAction released the record. |  |
+| Freed |  | final | The patrol is over. he_FreeHandlungsEinheit released the record. |  |
 
 ## Transitions
 
@@ -133,13 +133,13 @@ stateDiagram-v2
 | 34 | 3 Next waypoint | step |  | 0 Walk to target | Waypoints used up: next lap starts at the target again. | `wp = 0`<br>`laps++` | `cm_SendSetHE` `gm_GetElapsedMinutes` `gm_AddTime` | `he_RunStreife:241` |
 | 35 | 1 Return home and get paid | step | `!bld_found` | -1 End requested | The home building no longer exists. The patrol ends without the walk home and without a payment. |  | `cm_SendSetHE` `gm_StartFilteredEntitySearch` `gm_AddTime` | `he_RunStreife:123` |
 | 36 | 1 Return home and get paid | step |  | -1 End requested | The shift ends and the house is paid. Members walk back to the start building (+0xb0, object 0x146). If at least one member has a character instance, the house receives a random amount scaled by each such member's level: cm_RequestMoveCredits(house, -1, town, amount), receiver first (message 0x1a6a). cm_SendSetHE(-1). | `rewarded = 1` | `ch_StartMovement` `he_AssignActionSlot` `he_MessageBoxQuickjump` `cm_RequestMoveCredits` `cm_SendSetHE` `gm_StartFilteredEntitySearch` `gm_ff_Objekt` `gm_LookupEntityRecordById` `gm_RandomMod` `cm_SendCancelCharacterActions` `gm_ConvertUnitsToAmount` `io_sprintf` `gm_AddTime` | `he_RunStreife:114` |
-| 37 | -2 Abort requested | step | `hold` | Freed | The record is on hold but an abort was requested: it is removed at once. |  | `he_FreeAction` | `he_RunStreife:27` |
+| 37 | -2 Abort requested | step | `hold` | Freed | The record is on hold but an abort was requested: it is removed at once. |  | `he_FreeHandlungsEinheit` | `he_RunStreife:27` |
 | 38 | -2 Abort requested | step | `!members_alive` | -1 End requested | No patrol member is left alive, so there is nobody to send home. The record is ended. |  | `cm_SendSetHE` `gm_LookupEntityRecordById` `gm_AddTime` | `he_RunStreife:42` |
 | 39 | -2 Abort requested | step | `interrupt && moving` | 0x400 Offender caught | The patrol has caught an offender and members are still walking: the abort is lost and the patrol waits (see notes). |  | `cm_SendSetHE` `gm_LookupEntityRecordById` `gm_AddTime` | `he_RunStreife:173` |
 | 40 | -2 Abort requested | step | `interrupt` | 3 Next waypoint | The patrol has just finished with an offender: the abort is lost and the patrol resumes its round (see notes). | `interrupt = 0` | `cm_SendSetHE` `gm_LookupEntityRecordById` `gm_AddTime` | `he_RunStreife:184` |
 | 41 | -2 Abort requested | step | `!bld_found` | -1 End requested | The home building is gone, so the aborted patrol just ends. |  | `cm_SendSetHE` `gm_StartFilteredEntitySearch` `gm_AddTime` | `he_RunStreife:123` |
-| 42 | -2 Abort requested | step |  | Freed | Runs the walk home of state 1 without the payment, then frees. Each member is bound to the record with he_AssignActionSlot just before the record is freed. |  | `ch_StartMovement` `he_FreeAction` `gm_StartFilteredEntitySearch` `gm_ff_Objekt` `gm_LookupEntityRecordById` `gm_RandomMod` `cm_SendCancelCharacterActions` `he_AssignActionSlot` | `he_RunStreife:86` |
-| 43 | -1 End requested | step |  | Freed | The finished patrol is removed. |  | `he_FreeAction` | `he_RunStreife:20` |
+| 42 | -2 Abort requested | step |  | Freed | Runs the walk home of state 1 without the payment, then frees. Each member is bound to the record with he_AssignActionSlot just before the record is freed. |  | `ch_StartMovement` `he_FreeHandlungsEinheit` `gm_StartFilteredEntitySearch` `gm_ff_Objekt` `gm_LookupEntityRecordById` `gm_RandomMod` `cm_SendCancelCharacterActions` `he_AssignActionSlot` | `he_RunStreife:86` |
+| 43 | -1 End requested | step |  | Freed | The finished patrol is removed. |  | `he_FreeHandlungsEinheit` | `he_RunStreife:20` |
 | 44 | any state | cancel |  | -1 End requested | Another part of the game cancels the action (the record owner no longer exists, the building is gone or the player aborted). The next call sees -1 or -2. |  |  | `he_RunStreife:19` |
 | 45 | any state | abort |  | -2 Abort requested | The patrol is called off from outside with the abort value -2. |  |  | `he_RunStreife:45` |
 

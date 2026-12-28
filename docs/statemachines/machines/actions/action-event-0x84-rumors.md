@@ -39,7 +39,7 @@ stateDiagram-v2
 | 0 Posting | `0` | initial | Hint texts are still left: each call shows the local player the next one when hints are enabled. |  |
 | 1 All posted | `1` | normal | No case handles 1. The record stays allocated until -1 or -2 is written from outside. |  |
 | -1 / -2 Cancelled | `-1` | normal | The next call frees the record. |  |
-| Freed |  | final | The player gets no more hints from this action. he_FreeAction released the record. |  |
+| Freed |  | final | The player gets no more hints from this action. he_FreeHandlungsEinheit released the record. |  |
 
 ## Transitions
 
@@ -48,7 +48,7 @@ stateDiagram-v2
 | 0 | 0 Posting | tick | `!hints_on` | 0 Posting | The player has switched hints off, so no hint is shown and the option is checked again in an hour. +0x52 = now, gm_AddTime(+0x52, 1, 0, 0). |  | `gm_AddTime` | `he_RunEvent0x84Rumors:27` |
 | 1 | 0 Posting | tick | `hints_on && index < 0x1a` | 0 Posting | The player gets the next hint, and another follows in 8 to 11 hours. +0x52 = now, gm_AddTime(+0x52, gm_RandomMod(4) + 8, 0, 0). | `index++`<br>`posted++` | `he_PostEntityMessage` `gm_RandomMod` `gm_AddTime` | `he_RunEvent0x84Rumors:19` |
 | 2 | 0 Posting | tick | `hints_on && index >= 0x1a` | 1 All posted | Index passes 0x1a. The time at +0x52 is still rearmed. | `index++`<br>`posted++` | `he_PostEntityMessage` `gm_RandomMod` `gm_AddTime` | `he_RunEvent0x84Rumors:21` |
-| 3 | -1 / -2 Cancelled | tick |  | Freed | The cancelled action is released on its next call; nothing else happens. |  | `he_FreeAction` | `he_RunEvent0x84Rumors:6` |
+| 3 | -1 / -2 Cancelled | tick |  | Freed | The cancelled action is released on its next call; nothing else happens. |  | `he_FreeHandlungsEinheit` | `he_RunEvent0x84Rumors:6` |
 | 4 | 0 Posting | cancel |  | -1 / -2 Cancelled | Code outside this handler cancels the action by writing -1 or -2 to action_state. |  |  | `he_RunEvent0x84Rumors:4` |
 | 5 | 1 All posted | cancel |  | -1 / -2 Cancelled | Code outside this handler cancels the action by writing -1 or -2 to action_state. |  |  | `he_RunEvent0x84Rumors:4` |
 
@@ -56,7 +56,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `tick` | he_RunEvent0x84Rumors(action) | One call from he_RunQueuedActions through the handler table. |
+| `tick` | he_RunEvent0x84Rumors(action) | One call from he_UpdateRealTime through the handler table. |
 | `cancel` | action_state = -1 / -2 | Code outside this function marks the action as cancelled. |
 
 ## Variables

@@ -131,12 +131,12 @@
     {
       "id": "create",
       "label": "he_StartEinbruch()",
-      "doc": "Create handler, called once from he_CreateEventFromRequest."
+      "doc": "Create handler, called once from he_AllocHandlungsEinheit."
     },
     {
       "id": "tick",
       "label": "he_RunEinbruch()",
-      "doc": "Dispatch call from he_RunDueActions once due_time has passed."
+      "doc": "Dispatch call from he_Update once due_time has passed."
     },
     {
       "id": "cancel",
@@ -429,7 +429,7 @@
         "result = 1",
         "thieves_assigned = 0"
       ],
-      "doc": "Thieves are sent home and unassigned. Crime 0x17 recorded. Money = inventory value of the target * (1 + random(0..49) * 0.001) * (1 + tech * 0.0025) with tech = gm_GetBuildingTechEffect(burglars' home building, 1, 1), floored at 0, moved with cm_RequestTransferCurrencyNoKill; attribute 0x69 of the home building set. Each object in the linked container is taken, quantity max(1, amount * 0.1 * gm_GetMsgField), with a roll of random(0..99) > 50 unless its type is 0x1c1 to 0x1c7, 0x2af or 0x2b0 (cm_SendSellObjekt). Messages 0x19e6 (employer, with loot list) and 0x19e8 (victim). The type 0xca link object is removed, then he_FreeAction.",
+      "doc": "Thieves are sent home and unassigned. Crime 0x17 recorded. Money = inventory value of the target * (1 + random(0..49) * 0.001) * (1 + tech * 0.0025) with tech = gm_GetBuildingTechEffect(burglars' home building, 1, 1), floored at 0, moved with cm_RequestTransferCurrencyNoKill; attribute 0x69 of the home building set. Each object in the linked container is taken, quantity max(1, amount * 0.1 * gm_GetMsgField), with a roll of random(0..99) > 50 unless its type is 0x1c1 to 0x1c7, 0x2af or 0x2b0 (cm_SendSellObjekt). Messages 0x19e6 (employer, with loot list) and 0x19e8 (victim). The type 0xca link object is removed, then he_FreeHandlungsEinheit.",
       "calls": [
         "gm_SetupEntityQuery",
         "gm_ff_Objekt",
@@ -450,7 +450,7 @@
         "gm_GetEntityTableEntry",
         "he_MessageBoxQuickjump",
         "cm_SendRemoveLinkedObject",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "0x0056ad0b"
     },
@@ -463,7 +463,7 @@
         "result = 2",
         "thieves_assigned = 0"
       ],
-      "doc": "Thieves are sent home and unassigned. Crime 0x17 recorded. Messages 0x19e7 (employer, if a player) and 0x19e9 (victim, if a player). The type 0xca link object is removed, then he_FreeAction.",
+      "doc": "Thieves are sent home and unassigned. Crime 0x17 recorded. Messages 0x19e7 (employer, if a player) and 0x19e9 (victim, if a player). The type 0xca link object is removed, then he_FreeHandlungsEinheit.",
       "calls": [
         "gm_StartFilteredEntitySearch",
         "gm_LookupEntityRecordById",
@@ -480,7 +480,7 @@
         "io_sprintf",
         "he_MessageBoxQuickjump",
         "cm_SendRemoveLinkedObject",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "0x0056ad1e"
     },
@@ -501,7 +501,7 @@
       "actions": [
         "thieves_assigned = 0"
       ],
-      "doc": "Each thief found: character actions cancelled, ch_StartMovement to the home building (or to -1 if it is gone) with tag \"Einbruch\", he_AssignActionSlot(0, 0, thief, 0). Then he_FreeAction.",
+      "doc": "Each thief found: character actions cancelled, ch_StartMovement to the home building (or to -1 if it is gone) with tag \"Einbruch\", he_AssignActionSlot(0, 0, thief, 0). Then he_FreeHandlungsEinheit.",
       "calls": [
         "gm_StartFilteredEntitySearch",
         "gm_SetupEntityQuery",
@@ -509,7 +509,7 @@
         "cm_SendCancelCharacterActions",
         "ch_StartMovement",
         "he_AssignActionSlot",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "0x0056ae76"
     },
@@ -524,7 +524,7 @@
         "cm_SendCancelCharacterActions",
         "ch_StartMovement",
         "he_AssignActionSlot",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "0x0056ae76",
       "doc": "Cleanup after a framework cancel: the thieves stop what they do, walk home and are detached from the burglary, then the record is freed."

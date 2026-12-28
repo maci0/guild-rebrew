@@ -177,7 +177,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The patrol is over. he_FreeAction released the record.",
+      "doc": "The patrol is over. he_FreeHandlungsEinheit released the record.",
       "kind": "final"
     }
   ],
@@ -669,7 +669,7 @@
       "event": "step",
       "guard": "hold",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunStreife:27",
       "doc": "The record is on hold but an abort was requested: it is removed at once."
@@ -735,7 +735,7 @@
       "event": "step",
       "calls": [
         "ch_StartMovement",
-        "he_FreeAction",
+        "he_FreeHandlungsEinheit",
         "gm_StartFilteredEntitySearch",
         "gm_ff_Objekt",
         "gm_LookupEntityRecordById",
@@ -751,7 +751,7 @@
       "to": "freed",
       "event": "step",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunStreife:20",
       "doc": "The finished patrol is removed."

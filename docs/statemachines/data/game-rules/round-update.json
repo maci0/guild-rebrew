@@ -241,7 +241,7 @@
       "calls": [
         "gm_UpdateBuildingGridStats",
         "srv_FormatStatEntity",
-        "he_DispatchFlaggedEvents"
+        "he_UpdateAtRoundsEnd"
       ],
       "doc": "The round is over; the reset loop walks all 768 character slots.",
       "src": "gm_RunRoundUpdate:17"
@@ -274,7 +274,7 @@
         "gfx_Clear",
         "d2_SetBackdropResource",
         "he_TickEventDeals",
-        "he_TickApEvents",
+        "he_DeleteApEvents",
         "d2_LoadForm",
         "io_Text",
         "gm_PackGameTime",
@@ -410,7 +410,7 @@
       "from": "disaster",
       "to": "sync",
       "calls": [
-        "ai_SpawnRoundImmigrants",
+        "he_SupervisorEvolution",
         "cm_RequestCopyEntityData",
         "gm_ReplenishOfficeCandidates"
       ],

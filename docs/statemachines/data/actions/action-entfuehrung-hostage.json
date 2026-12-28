@@ -71,7 +71,7 @@
     {
       "id": "tick",
       "label": "he_RunEntfuehrungHostage(action)",
-      "doc": "One call from he_RunQueuedActions through the handler table."
+      "doc": "One call from he_UpdateRealTime through the handler table."
     },
     {
       "id": "cancel",
@@ -96,7 +96,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The victim is no longer held through this action. he_FreeAction released the record.",
+      "doc": "The victim is no longer held through this action. he_FreeHandlungsEinheit released the record.",
       "kind": "final"
     }
   ],
@@ -130,7 +130,7 @@
         "cm_BeginPacketFieldDelta",
         "cm_AppendPacketFieldDelta",
         "cm_RequestChangeAttribute",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "0x00569805"
     },
@@ -139,9 +139,9 @@
       "to": "freed",
       "event": "tick",
       "guard": "lookups_ok && held_level == 0 && !flag2",
-      "doc": "Jumps straight to he_FreeAction at 0x569a1f.",
+      "doc": "Jumps straight to he_FreeHandlungsEinheit at 0x569a1f.",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "0x005697ff"
     },
@@ -190,10 +190,10 @@
       "from": "cancelled",
       "to": "freed",
       "event": "tick",
-      "doc": "The hostage case is dropped and the victim no longer counts as held. Clears victim byte +0x1b1 when the victim exists, then he_FreeAction.",
+      "doc": "The hostage case is dropped and the victim no longer counts as held. Clears victim byte +0x1b1 when the victim exists, then he_FreeHandlungsEinheit.",
       "calls": [
         "gm_LookupEntityRecordById",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "0x00569a05"
     },

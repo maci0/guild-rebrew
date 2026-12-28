@@ -35,7 +35,7 @@
       "basis": "native"
     },
     {
-      "function": "d3_UpdateBuildStageMeshes",
+      "function": "he_UpdateBuildingSide",
       "module": "GOLDTL",
       "va": "0x00573e10",
       "basis": "source"
@@ -234,7 +234,7 @@
     {
       "id": "d3-build-stage-meshes",
       "label": "Construction site stage meshes",
-      "doc": "A building under construction is a scene object named he_<id> on the town map whose child meshes carry stage numbers in their names. d3_UpdateBuildStageMeshes shows the children of the construction action's current build stage, hides the site before work starts, and destroys it and reveals the finished building once the stage counter passes the total.",
+      "doc": "A building under construction is a scene object named he_<id> on the town map whose child meshes carry stage numbers in their names. he_UpdateBuildingSide shows the children of the construction action's current build stage, hides the site before work starts, and destroys it and reveals the finished building once the stage counter passes the total.",
       "machine": "d3-build-stage-meshes"
     },
     {

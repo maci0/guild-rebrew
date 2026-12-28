@@ -69,7 +69,7 @@
     {
       "id": "tick",
       "label": "he_RunEvent0x85(action)",
-      "doc": "One call from he_RunQueuedActions through the handler table."
+      "doc": "One call from he_UpdateRealTime through the handler table."
     }
   ],
   "initial": "s0",
@@ -95,7 +95,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The tour is over. he_FreeAction released the record.",
+      "doc": "The tour is over. he_FreeHandlungsEinheit released the record.",
       "kind": "final"
     }
   ],
@@ -107,7 +107,7 @@
       "guard": "!enabled",
       "doc": "The automatic tour was switched off and stops at once. Writes action_state = -1 (he_RunEvent0x85:10) and falls into the -1 case, which frees the record (he_RunEvent0x85:52). The slot type is not restored on this path.",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunEvent0x85:10"
     },
@@ -166,7 +166,7 @@
         "slot_type = 6"
       ],
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunEvent0x85:48",
       "doc": "The tour ends: the dynasty slot is switched back to kind 6 (local human player) and the record is released."

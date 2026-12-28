@@ -161,7 +161,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The action is over: he_FreeAction released the record and its slot can be reused.",
+      "doc": "The action is over: he_FreeHandlungsEinheit released the record and its slot can be reused.",
       "kind": "final"
     }
   ],
@@ -184,7 +184,7 @@
       "calls": [
         "cm_SendCancelCharacterActions",
         "cm_RequestKillSpieler",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunSpionage:15",
       "doc": "The job ends on the client that created the spy: the spy stops and is removed from the game."
@@ -194,7 +194,7 @@
       "to": "freed",
       "event": "step",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunSpionage:18",
       "doc": "The job ends without a spy to remove (other client, or the spy was never spawned)."

@@ -30,19 +30,19 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | -1 Marker active | `-1` | initial | Written by he_ScheduleZigeunerActionExpiry:3. due_time = creation + 24 hours. |  |
-| Freed |  | final | The waiting day is over and the house may use the Zigeuner (fortune teller) again. he_FreeAction cleared the record. |  |
+| Freed |  | final | The waiting day is over and the house may use the Zigeuner (fortune teller) again. he_FreeHandlungsEinheit cleared the record. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | -1 Marker active | tick |  | Freed | A day has passed. The house is no longer marked and may use the Zigeuner again. |  | `he_FreeAction` | `he_RunAction0x9f:7` |
+| 0 | -1 Marker active | tick |  | Freed | A day has passed. The house is no longer marked and may use the Zigeuner again. |  | `he_FreeHandlungsEinheit` | `he_RunAction0x9f:7` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `tick` | he_RunDueActions dispatch | One call of the dispatch handler, made when gm_GameTime has passed due_time (+0x52). |
+| `tick` | he_Update dispatch | One call of the dispatch handler, made when gm_GameTime has passed due_time (+0x52). |
 
 ## Sources
 

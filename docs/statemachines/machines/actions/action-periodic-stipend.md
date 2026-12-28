@@ -35,15 +35,15 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | 0 Repeating | `0` | initial | The fine is being paid off. One instalment is taken per day. |  |
 | -1 / -2 Cancelled | `-1` | normal | The action has ended or was called off. It has no further effect on the game and the next tick releases its record. |  |
-| Freed |  | final | The fine has been paid or was called off. he_FreeAction released the record. |  |
+| Freed |  | final | The fine has been paid or was called off. he_FreeHandlungsEinheit released the record. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Repeating | tick | `repeats_left == 1` | Freed | The house pays the last instalment, settling the fine. f_ac credits are taken once more and the counter f_b0 is used up. | `repeats_left--`<br>`payments++` | `cm_RequestMoveCredits` `he_FreeAction` | `he_RunPeriodicStipend:12` |
+| 0 | 0 Repeating | tick | `repeats_left == 1` | Freed | The house pays the last instalment, settling the fine. f_ac credits are taken once more and the counter f_b0 is used up. | `repeats_left--`<br>`payments++` | `cm_RequestMoveCredits` `he_FreeHandlungsEinheit` | `he_RunPeriodicStipend:12` |
 | 1 | 0 Repeating | tick | `repeats_left != 1` | 0 Repeating | The house pays f_ac credits and the next instalment follows: due time = now + 24 hours. | `repeats_left--`<br>`payments++` | `cm_RequestMoveCredits` `gm_AddTime` | `he_RunPeriodicStipend:16` |
-| 2 | -1 / -2 Cancelled | tick |  | Freed | The ended action is cleaned up and its record is released. |  | `he_FreeAction` | `he_RunPeriodicStipend:12` |
+| 2 | -1 / -2 Cancelled | tick |  | Freed | The ended action is cleaned up and its record is released. |  | `he_FreeHandlungsEinheit` | `he_RunPeriodicStipend:12` |
 | 3 | 0 Repeating | cancel |  | -1 / -2 Cancelled | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  |  | `he_RunPeriodicStipend:19` |
 
 ## Events

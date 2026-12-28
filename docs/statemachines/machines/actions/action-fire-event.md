@@ -46,7 +46,7 @@ stateDiagram-v2
 | 2 Ignite building | `2` | normal | The chosen building is set on fire, or the spread ends when none was chosen. |  |
 | 3 Wait for fires to end | `3` | normal | No building is left to ignite; the controller waits for the running house fires to burn out. |  |
 | -1 / -2 Cancelled | `-1` | normal | The next call frees the record without the end sound. |  |
-| Freed |  | final | The town fire is over or was called off. he_FreeAction released the record. |  |
+| Freed |  | final | The town fire is over or was called off. he_FreeHandlungsEinheit released the record. |  |
 
 ## Transitions
 
@@ -57,15 +57,15 @@ stateDiagram-v2
 | 2 | 2 Ignite building | tick | `has_target` | 1 Pick next building | The fire jumps to the chosen building and spreads further 10 minutes later. If the building exists: every list slot equal to its id is set to -1 and a message with kind 0x4f, byte +0x36 = 2, +0x5c = 0x19, byte +0xb0 = 1 and +0xa4 = this action's serial is sent. Then +0x52 = now + 10 minutes and action_state = 1 (0x56cd91). | `fires_started += target_exists` | `gm_StartFilteredEntitySearch` `cm_SendCopyEntityData` `gm_AddTime` | `0x0056cc81` |
 | 3 | 2 Ignite building | tick | `!has_target` | 3 Wait for fires to end | The fire finds no further building and stops spreading. +0xec is -1: action_state++. |  |  | `0x0056cda3` |
 | 4 | 3 Wait for fires to end | tick | `fires_active` | 3 Wait for fires to end | Houses lit by this fire are still burning. The controller looks again in 10 minutes (+0x52 = now + 10 minutes). |  | `he_StartHandlungSearch` `he_fn_Handlung` `gm_AddTime` | `0x0056cdfe` |
-| 5 | 3 Wait for fires to end | tick | `!fires_active` | Freed | d3snd_QueueSound(-8, 0, "Brand_Ende", -1, 100), he_FreeAction. | `sound = 2` | `he_StartHandlungSearch` `he_fn_Handlung` `d3snd_QueueSound` `he_FreeAction` | `0x0056cdd9` |
-| 6 | -1 / -2 Cancelled | tick |  | Freed | The cancelled fire controller is released without playing the fire end sound. |  | `he_FreeAction` | `0x0056ce40` |
+| 5 | 3 Wait for fires to end | tick | `!fires_active` | Freed | d3snd_QueueSound(-8, 0, "Brand_Ende", -1, 100), he_FreeHandlungsEinheit. | `sound = 2` | `he_StartHandlungSearch` `he_fn_Handlung` `d3snd_QueueSound` `he_FreeHandlungsEinheit` | `0x0056cdd9` |
+| 6 | -1 / -2 Cancelled | tick |  | Freed | The cancelled fire controller is released without playing the fire end sound. |  | `he_FreeHandlungsEinheit` | `0x0056ce40` |
 | 7 | any state | cancel |  | -1 / -2 Cancelled | Jump table entries for -2 and -1 both point to 0x56ce40. |  |  | `0x0056ce54` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `tick` | he_RunEvtGrossBrand(action) | One call from he_RunQueuedActions through the handler table. |
+| `tick` | he_RunEvtGrossBrand(action) | One call from he_UpdateRealTime through the handler table. |
 | `cancel` | action_state = -1 / -2 | Code outside this function marks the action as cancelled. |
 
 ## Variables

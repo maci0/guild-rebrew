@@ -268,7 +268,7 @@ void he_ResetActionEndTime(char*);
 void cm_RequestChangeFloat(int, int, float);
 void* he_StartHandlungSearch(int, ...);
 void* he_fn_Handlung(void);
-void he_FreeAction(char*);
+void he_FreeHandlungsEinheit(char*);
 void gm_AddTime(void*, int, int, int);
 void gm_ModifyHealth(int, int);
 int ch_StartMovement(unsigned int, unsigned int, int, int, int, char*);
@@ -465,13 +465,13 @@ void he_RunHeimsuchung(char* obj)
 
 	lager = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) obj)->f_b4.s32);
 	if (lager == 0) {
-		he_FreeAction(obj);
+		he_FreeHandlungsEinheit(obj);
 		return;
 	}
 	state = ((HE_ACTION_RECORD*) obj)->action_state;
 	if (state == -1 || state == -2) {
 		he_AssignActionSlot(0, 0, lager->entity_index.u16, (unsigned char*) obj);
-		he_FreeAction(obj);
+		he_FreeHandlungsEinheit(obj);
 		return;
 	}
 	if (((HE_ACTION_RECORD*) obj)->flags.u8 & 4) {
@@ -598,12 +598,12 @@ void he_StartHauchDesVerfalls(char* e)
 				);
 			}
 			((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(-1, e);
-			he_FreeAction(e);
+			he_FreeHandlungsEinheit(e);
 			return;
 		}
 	}
 	if (gm_LookupEntityRecordById(((HE_ACTION_RECORD*) e)->f_b4.s32) == 0) {
-		he_FreeAction(e);
+		he_FreeHandlungsEinheit(e);
 		return;
 	}
 	((HE_ACTION_RECORD*) e)->f_bc = 0;
@@ -764,7 +764,7 @@ tail1:
 		he_AssignActionSlot(0, 0, ((EntityRec*) p)->idx, 0);
 	}
 tail2:
-	he_FreeAction(event);
+	he_FreeHandlungsEinheit(event);
 	return;
 }
 
@@ -793,7 +793,7 @@ void he_StartDeathPact(char* action)
 		(int*) (action + 0xb4)
 	);
 	if (count == 0) {
-		he_FreeAction(action);
+		he_FreeHandlungsEinheit(action);
 		return;
 	}
 	if (count < 5) {
@@ -822,7 +822,7 @@ void he_RunDeathPact(char* event)
 	ent = (ENTITY_SLOT*) gm_LookupEntityRecordById(((HE_ACTION_RECORD*) event)->f_ac.s32);
 	if (((HE_ACTION_RECORD*) event)->action_state != -1 && ((HE_ACTION_RECORD*) event)->action_state != -2) {
 		if (ent == 0) {
-			he_FreeAction(event);
+			he_FreeHandlungsEinheit(event);
 			return;
 		}
 		if (ent->health.u8 != 0) {
@@ -955,7 +955,7 @@ void he_RunDeathPact(char* event)
 	if (ent != 0) {
 		he_AssignActionSlot(0, 0, ent->entity_index.u16, 0);
 	}
-	he_FreeAction(event);
+	he_FreeHandlungsEinheit(event);
 	return;
 
 fail_state:
@@ -1023,9 +1023,9 @@ void he_HandleDeathPactPrompt(char* u)
 	}
 	if (((HE_ACTION_RECORD*) u)->action_state == -2) {
 		if (*(char**) (u + 0x74) != 0) {
-			d2_CloseActionPopup(u);
+			he_CloseForm(u);
 		}
-		he_FreeAction(u);
+		he_FreeHandlungsEinheit(u);
 		return;
 	}
 	switch (((HE_ACTION_RECORD*) u)->action_state) {
@@ -1034,7 +1034,7 @@ void he_HandleDeathPactPrompt(char* u)
 			d2_CreateActionPopupSlot(u, 0, 0, "Berufe\\Messagebox_Meisterpruefung", 0x5ec);
 		}
 		if (*(char**) (u + 0x74) == 0) {
-			he_FreeAction(u);
+			he_FreeHandlungsEinheit(u);
 			return;
 		}
 		d2_CenterDialogWindows(*(int*) (*(char**) (u + 0x74) + 8));
@@ -1050,8 +1050,8 @@ void he_HandleDeathPactPrompt(char* u)
 				p,
 				&((struct house*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[gm_LocalPlayerSlot]
 			);
-			d2_CloseActionPopup(u);
-			he_FreeAction(u);
+			he_CloseForm(u);
+			he_FreeHandlungsEinheit(u);
 			break;
 		}
 		if (*(char**) (u + 0x74) == 0) {
@@ -1067,8 +1067,8 @@ void he_HandleDeathPactPrompt(char* u)
 				p,
 				&((struct house*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[gm_LocalPlayerSlot]
 			);
-			d2_CloseActionPopup(u);
-			he_FreeAction(u);
+			he_CloseForm(u);
+			he_FreeHandlungsEinheit(u);
 			return;
 		}
 		if (d2_MouseInputTables.d2_DialogButtonAction == 1) {
@@ -1076,8 +1076,8 @@ void he_HandleDeathPactPrompt(char* u)
 				p,
 				&((struct house*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[gm_LocalPlayerSlot]
 			);
-			d2_CloseActionPopup(u);
-			he_FreeAction(u);
+			he_CloseForm(u);
+			he_FreeHandlungsEinheit(u);
 		}
 		break;
 	}
@@ -1123,7 +1123,7 @@ void he_StartRohstoffsuchen(char* event)
 		p++;
 	}
 	if (found == 0) {
-		he_FreeAction(event);
+		he_FreeHandlungsEinheit(event);
 		return;
 	}
 	((HE_ACTION_RECORD*) event)->f_b0 = 0;
@@ -1171,7 +1171,7 @@ void he_RunRohstoffsuchen(char* event)
 		return;
 	}
 	if (((HE_ACTION_RECORD*) event)->house == 0xffff || ((HE_ACTION_RECORD*) event)->owner == -1) {
-		he_FreeAction(event);
+		he_FreeHandlungsEinheit(event);
 		return;
 	}
 	else {
@@ -1336,7 +1336,7 @@ void he_RunRohstoffsuchen(char* event)
 				he_AssignActionSlot(0, 0, entity->entity_index.u16, 0);
 			}
 		}
-		he_FreeAction(event);
+		he_FreeHandlungsEinheit(event);
 	}
 }
 
@@ -1364,7 +1364,7 @@ void he_StartGrabpflege(char* o)
 			return;
 		}
 	}
-	he_FreeAction(o);
+	he_FreeHandlungsEinheit(o);
 }
 
 /* Placement step for the transport/warehouse action: validates the current
@@ -1444,7 +1444,7 @@ void he_RunGrabpflege(char* action)
 	if (slot != 0 && v > 0) {
 		gv_RequestUpdateProductionProgress((int) rec, place->xb0, place->xb4, v);
 		if (!entity) {
-			he_FreeAction(action);
+			he_FreeHandlungsEinheit(action);
 			return;
 		}
 		fig = gm_FindBuildingOwner(rec);
@@ -1470,7 +1470,7 @@ void he_RunGrabpflege(char* action)
 		he_AssignActionSlot(0, 0, entity->entity_index.u16, 0);
 	}
 end:
-	he_FreeAction(action);
+	he_FreeHandlungsEinheit(action);
 }
 
 /* ADDRESS: GOLDDETL 0x0055ff90 */
@@ -1524,10 +1524,10 @@ void he_RunDeathPactCollection(char* action)
 				if (found == 0) {
 					gm_ApplyEntityHealthDelta(*(unsigned short*) entity, -1001);
 				}
-				he_FreeAction(action);
+				he_FreeHandlungsEinheit(action);
 			}
 		}
-		he_FreeAction(action);
+		he_FreeHandlungsEinheit(action);
 	}
 }
 
@@ -1562,7 +1562,7 @@ int he_StartUpgraden(char* p)
 		*(pos14_7f4c00*) (p + 0xb8) = *(pos14_7f4c00*) (p + 0x52);
 		return ((int (*)(char*, int, int, int)) gm_AddTime)(p + 0xb8, 3, 0, 0);
 	}
-	return ((int (*)(char*)) he_FreeAction)(p);
+	return ((int (*)(char*)) he_FreeHandlungsEinheit)(p);
 }
 
 /* ADDRESS: GOLDDETL 0x00560230 */
@@ -1641,7 +1641,7 @@ void he_RunUpgraden(char* e)
 			}
 		}
 		((void (*)(char*, int, int, int)) he_AssignActionSlot)(q, 0, ((ENTITY_SLOT*) who)->entity_index.u16, 0);
-		he_FreeAction(e);
+		he_FreeHandlungsEinheit(e);
 		return;
 	case -2:
 	case -1:
@@ -1649,7 +1649,7 @@ void he_RunUpgraden(char* e)
 	default:
 		return;
 	}
-	he_FreeAction(e);
+	he_FreeHandlungsEinheit(e);
 }
 
 /* ADDRESS: GOLDDETL 0x00560560 */
@@ -1928,7 +1928,7 @@ void he_RunAction0x90(char* o)
 	char* e;
 
 	if (((HE_ACTION_RECORD*) o)->action_state == -2 || ((HE_ACTION_RECORD*) o)->action_state == -1) {
-		he_FreeAction(o);
+		he_FreeHandlungsEinheit(o);
 	}
 	if (o[0x78] & 4) {
 		return;
@@ -1990,7 +1990,7 @@ void he_UpdateNecromancerFog(char* u)
 			evt_ExitScript((char*) o);
 			d3_SelectUniverse(saved, 1);
 		}
-		he_FreeAction(u);
+		he_FreeHandlungsEinheit(u);
 		return;
 	}
 	if (((HE_ACTION_RECORD*) u)->f_b0 != -1) {
@@ -2114,9 +2114,9 @@ void he_RunMeisterpruefung(char* a)
 	state = ((HE_ACTION_RECORD*) a)->action_state;
 	if (state == -2) {
 		if (*(int*) (a + 0x74) != 0) {
-			d2_CloseActionPopup(a);
+			he_CloseForm(a);
 		}
-		he_FreeAction(a);
+		he_FreeHandlungsEinheit(a);
 		return;
 	}
 	switch (state) {
@@ -2136,8 +2136,8 @@ void he_RunMeisterpruefung(char* a)
 		}
 		if (*&d2_MouseInputTables.d2_DialogButtonAction == BUTTON_ACCEPT_OR_REFUSE) {
 			he_ApplyAction0x92Favor(a);
-			d2_CloseActionPopup(a);
-			he_FreeAction(a);
+			he_CloseForm(a);
+			he_FreeHandlungsEinheit(a);
 			return;
 		}
 		if (*&d2_MouseInputTables.d2_DialogButtonAction != 1) {
@@ -2145,15 +2145,15 @@ void he_RunMeisterpruefung(char* a)
 		}
 	activate:
 		he_RemoveAction0x92Favor(a);
-		d2_CloseActionPopup(a);
-		he_FreeAction(a);
+		he_CloseForm(a);
+		he_FreeHandlungsEinheit(a);
 		return;
 	case 0:
 		if (*(int*) (a + 0x74) == 0) {
 			d2_CreateActionPopupSlot(a, 0, 0, "Berufe\\Messagebox_Meisterpruefung", 0x5ec);
 		}
 		if (*(int*) (a + 0x74) == 0) {
-			he_FreeAction(a);
+			he_FreeHandlungsEinheit(a);
 			return;
 		}
 		d2_CenterDialogWindows(*(int*) (*(int*) (a + 0x74) + 8));
@@ -2277,7 +2277,7 @@ void he_RunAction0x93(char* e)
 		return;
 	case -1:
 	case -2:
-		he_FreeAction(e);
+		he_FreeHandlungsEinheit(e);
 		return;
 	default:
 		return;
@@ -2313,7 +2313,7 @@ void he_RunFriedhofStealAction(char* action_record)
 	switch (((HE_ACTION_RECORD*) action_record)->action_state) {
 	case -2:
 	case -1:
-		he_FreeAction(action_record);
+		he_FreeHandlungsEinheit(action_record);
 		return;
 	case 0:
 		break;
@@ -2323,7 +2323,7 @@ void he_RunFriedhofStealAction(char* action_record)
 	target_entity = (ENTITY_SLOT*) gm_LookupEntityRecordById(((HE_ACTION_RECORD*) action_record)->f_ac.s32);
 	if (target_entity == 0 || (target_home_building = (BUILDING_RECORD*) target_entity->home_building.p) == 0 ||
 		gm_GetEntityRelation(target_home_building->slot_index.u16, target_entity->entity_index.u16) > -26) {
-		he_FreeAction(action_record);
+		he_FreeHandlungsEinheit(action_record);
 		return;
 	}
 	inventory_container = gm_ff_Objekt(target_home_building->object_list_head.s32, 2, 6, 0, 0x2a);
@@ -2390,7 +2390,7 @@ void he_RunFriedhofStealAction(char* action_record)
 			}
 		}
 	}
-	he_FreeAction(action_record);
+	he_FreeHandlungsEinheit(action_record);
 }
 
 /* ADDRESS: GOLDDETL 0x00561830 */

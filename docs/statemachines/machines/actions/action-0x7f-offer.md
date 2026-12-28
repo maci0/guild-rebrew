@@ -39,23 +39,23 @@ stateDiagram-v2
 | 0 Scheduled | `0` | initial | due hour = 9 + gm_RandomMod(3), minute = 15 * gm_RandomMod(4), +0xb0 = 0. |  |
 | 1 Prompt open | `1` | normal | The character has been asked and has 8 hours to accept. due_time = now + 8 hours. |  |
 | -2 Owner invalid | `-2` | normal | The character who got the offer no longer exists. Set by he_CancelInvalidBuildingAction. |  |
-| Freed |  | final | The offer is settled, accepted or not. he_FreeAction cleared the record. |  |
+| Freed |  | final | The offer is settled, accepted or not. he_FreeHandlungsEinheit cleared the record. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | 0 Scheduled | tick |  | 1 Prompt open | Request for a kind 0x7e action: owner +0xac, code 9, due in 2 hours, this serial as link. |  | `cm_SendCopyEntityData` `gm_AddTime` | `he_RunAction0x7f:23` |
-| 1 | 1 Prompt open | tick | `accepted` | Freed | The offer was accepted and earns money at the cost of health; more of skill 3 means more money and less damage. f = max(skill 3, 0.1). Health delta of the owner = -(health * (1 - f) * 0.5). Amount = wealth * f * 0.06, credited to the entity at +0xac and named in message 0x10ba. | `paid = 1` | `gm_GetEntitySkill` `gm_CalcPersonWealth` `gm_ApplyEntityHealthDelta` `cm_RequestTransferCurrencyNoKill` `he_PostEntityMessage` `he_FreeAction` | `he_RunAction0x7f:45` |
-| 2 | 1 Prompt open | tick |  | Freed | The player did not accept within 8 hours (or refused). The entity gets the refusal text 0x10bb and nothing is paid. | `declined_msg = 1` | `io_sprintf` `he_PostEntityMessage` `he_FreeAction` | `he_RunAction0x7f:51` |
+| 1 | 1 Prompt open | tick | `accepted` | Freed | The offer was accepted and earns money at the cost of health; more of skill 3 means more money and less damage. f = max(skill 3, 0.1). Health delta of the owner = -(health * (1 - f) * 0.5). Amount = wealth * f * 0.06, credited to the entity at +0xac and named in message 0x10ba. | `paid = 1` | `gm_GetEntitySkill` `gm_CalcPersonWealth` `gm_ApplyEntityHealthDelta` `cm_RequestTransferCurrencyNoKill` `he_PostEntityMessage` `he_FreeHandlungsEinheit` | `he_RunAction0x7f:45` |
+| 2 | 1 Prompt open | tick |  | Freed | The player did not accept within 8 hours (or refused). The entity gets the refusal text 0x10bb and nothing is paid. | `declined_msg = 1` | `io_sprintf` `he_PostEntityMessage` `he_FreeHandlungsEinheit` | `he_RunAction0x7f:51` |
 | 3 | any state | cancel |  | -2 Owner invalid | The owner of this action no longer exists or its entity slot was reused. The framework marks the action as cancelled so the handler can clean up. Kind 0x7f is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction:41` |
-| 4 | -2 Owner invalid | tick |  | Freed | Any state outside 0..1 frees the record. |  | `he_FreeAction` | `he_RunAction0x7f:51` |
+| 4 | -2 Owner invalid | tick |  | Freed | Any state outside 0..1 frees the record. |  | `he_FreeHandlungsEinheit` | `he_RunAction0x7f:51` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `tick` | he_RunDueActions dispatch | One call of the dispatch handler, made when gm_GameTime has passed due_time (+0x52). |
+| `tick` | he_Update dispatch | One call of the dispatch handler, made when gm_GameTime has passed due_time (+0x52). |
 | `cancel` | he_CancelInvalidBuildingAction | The owner entity slot no longer matches the record or is empty: the framework writes action_state = -2 and due_time = now before the next dispatch. |
 
 ## Variables

@@ -57,7 +57,7 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| Record allocated |  | initial | The record was just allocated by he_CreateEventFromRequest and the create handler is about to run. |  |
+| Record allocated |  | initial | The record was just allocated by he_AllocHandlungsEinheit and the create handler is about to run. |  |
 | 0 Wait for informant spawn | `0` | normal | The informant character has been requested at the home building. The action waits for the spawn result. |  |
 | 1 Pick next building | `1` | normal | The informant needs a destination. The handler picks the next building to eavesdrop at. |  |
 | 2 Walk to building and listen | `2` | normal | The informant walks to the chosen building and, once there, may pick up a piece of evidence. | [Dunkle Ecke evidence and visit counters](action-dunkle-ecke-evidence.md) |
@@ -75,8 +75,8 @@ stateDiagram-v2
 | 1 | Record allocated | create | `duplicate \|\| !corner_object` | -1 Finished or cancelled | This building already has a running evidence hunt, or its Dunkle Ecke object is missing, so the new action ends at once. | `visits_left = visits_init`<br>`evidence = 0` | `gm_RandomMod` `gm_AddTime` `he_StartHandlungSearch` `he_fn_Handlung` `gm_ResolveEntityById` `gm_ff_Objekt` `cm_SendSetHE` | `he_AllocDunkleEcke:44` |
 | 2 | Record allocated | create |  | 0 Wait for informant spawn | The owner of the Dunkle Ecke (dark corner) hires an informant, who appears at the home building. +0xc4 = random start slot, +0xc8 = random stride, +0xb8 = -1, start time +0x44 = now, due in 1 minute. Stamps the current day into the corner object (+0x28) and requests a character of type 0xe; the command id goes to +0xac. | `visits_left = visits_init`<br>`evidence = 0` | `gm_RandomMod` `gm_AddTime` `he_StartHandlungSearch` `he_fn_Handlung` `gm_ResolveEntityById` `gm_ff_Objekt` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` `cm_SendLogAction` `cm_SendAllocCharacter` `cm_SendSetHE` `cm_SendTraceEnd` | `he_AllocDunkleEcke:38` |
 | 3 | any state | cancel |  | -2 Cancelled by framework | The framework found the owner entity of the record invalid before the dispatch and marks the action as cancelled. |  |  | `he_CancelInvalidBuildingAction:41` |
-| 4 | -1 Finished or cancelled | tick |  | Record freed | The hunt is over and the informant disappears from the town. The cleanup at 0x00557de9 removes the informant if still alive (only with flags & 2), then frees the record. | `informant_removed = creator && informant_alive` | `cm_SendCancelCharacterActions` `cm_RequestKillSpieler` `he_FreeAction` | `0x00557e1c` |
-| 5 | -2 Cancelled by framework | tick |  | Record freed | The framework cancelled the hunt. The informant character is removed from the world and the record is released. | `informant_removed = creator && informant_alive` | `cm_SendCancelCharacterActions` `cm_RequestKillSpieler` `he_FreeAction` | `0x00557e1c` |
+| 4 | -1 Finished or cancelled | tick |  | Record freed | The hunt is over and the informant disappears from the town. The cleanup at 0x00557de9 removes the informant if still alive (only with flags & 2), then frees the record. | `informant_removed = creator && informant_alive` | `cm_SendCancelCharacterActions` `cm_RequestKillSpieler` `he_FreeHandlungsEinheit` | `0x00557e1c` |
+| 5 | -2 Cancelled by framework | tick |  | Record freed | The framework cancelled the hunt. The informant character is removed from the world and the record is released. | `informant_removed = creator && informant_alive` | `cm_SendCancelCharacterActions` `cm_RequestKillSpieler` `he_FreeHandlungsEinheit` | `0x00557e1c` |
 | 6 | 0 Wait for informant spawn | tick | `!replica && cmd_done && spawn_status == 1` | 1 Pick next building | The informant is there and sets out to look for evidence. +0xac becomes the informant's entity id. Due + 1 minute. |  | `cm_GetCommandResult` `gm_AddTime` `cm_SendSetHE` | `0x005574fa` |
 | 7 | 0 Wait for informant spawn | tick | `!replica && cmd_done && spawn_status != 1` | 4 Report without informant | No informant could be found, so the result will be rolled without one a day later. Due + 24 hours. |  | `gm_AddTime` `cm_SendSetHE` | `0x00557525` |
 | 8 | 1 Pick next building | tick | `!replica && cmd_done && (!target_found \|\| !informant_alive)` | -1 Finished or cancelled | No suitable building other than the home was found in 0x100 tries, or the informant is gone, so the hunt ends. Due + 1 minute; the scan position +0xc4 is advanced in both cases. |  | `gm_AddTime` `cm_SendSetHE` | `0x00557619` |
@@ -97,8 +97,8 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `create` | he_AllocDunkleEcke() | Create handler called from he_CreateEventFromRequest. |
-| `tick` | dispatch from he_RunDueActions | One call of the dispatch handler, made when gm_GameTime has passed the record's due time (+0x52). |
+| `create` | he_AllocDunkleEcke() | Create handler called from he_AllocHandlungsEinheit. |
+| `tick` | dispatch from he_Update | One call of the dispatch handler, made when gm_GameTime has passed the record's due time (+0x52). |
 | `cancel` | he_CancelInvalidBuildingAction writes -2 | The framework sets action_state = -2 and due_time = now when the owner entity slot is no longer valid. |
 
 ## Variables
@@ -142,5 +142,5 @@ stateDiagram-v2
 - The entry checks, the jump table at 0x00557e30, every cm_SendSetHE mode and the writes to +0x70, +0xbc and +0xc0 were checked against the GOLDTL disassembly at 0x00557460 and agree with he_RunDunkleEcke. The inner record scan loops were compared by their calls and constants only.
 - Unlike most handlers this one does not reset pending_command_id to -1 after the command completed.
 - State 0 treats a still pending spawn command (status 0) like a failed one and goes to state 4.
-- he_ClearDunkleEcke (daily maintenance, he_ClearDunkleEcke) removes a corner object whose day stamp (+0x28, written by he_AllocDunkleEcke) is more than one day old. It does not touch the action record.
+- he_SupervisorDunkleEcke (daily maintenance, he_SupervisorDunkleEcke) removes a corner object whose day stamp (+0x28, written by he_AllocDunkleEcke) is more than one day old. It does not touch the action record.
 - +0xb4 is the id of the room of the home building in which the Dunkle Ecke object (0x12c) stands; the informant walks to that room and the quickjump goes there. All three creators fill request +0x60 (record +0xb4) with it: d2_RunDunkleEckeOwnerDialog:152 with the context passed to d2_OpenDunkleEcke, which finds the corner object in that context's object list (d2_OpenDunkleEcke:5), ai_DispatchDunkleEcke with its third argument (an entity of type 1 inside a building of type 4, ai_RunDunkleEcke), and the debug key in d2_RunWirtshausContactMenu:74. Request +0x5c (record +0xb0) is the building.

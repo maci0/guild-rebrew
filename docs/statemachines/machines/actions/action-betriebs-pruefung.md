@@ -60,21 +60,21 @@ stateDiagram-v2
 | 0 | Record allocated | create |  | 0 Send inspector | Due time = now + 2 minutes. Sets bit 0x800 at building+0x5a when the building exists. |  | `gm_StartFilteredEntitySearch` `gm_AddTime` `cm_RequestChangeBits` | `he_AllocBetriebsPruefung:7` |
 | 1 | any state | cancel |  | -2 Owner invalid | The owner entity of the action no longer exists or was replaced. The framework marks the record so the handler removes it on this dispatch. Kind 0x64 is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction:41` |
 | 2 | any state | abort |  | -1 Cancelled (not handled) | Another part of the game cancels this action. The handler sees the cancel value on its next dispatch. |  |  | `cm_ExSetHE:19` |
-| 3 | any state | tick | `!refs_ok` | Record freed | The inspector, the building or the building's owner no longer exists, so the inspection is dropped. |  | `he_FreeAction` | `he_RunBetriebsPruefung:20` |
-| 4 | -2 Owner invalid | tick |  | Record freed | The cancelled action is removed and its record slot released. |  | `he_FreeAction` | `he_RunBetriebsPruefung:20` |
+| 3 | any state | tick | `!refs_ok` | Record freed | The inspector, the building or the building's owner no longer exists, so the inspection is dropped. |  | `he_FreeHandlungsEinheit` | `he_RunBetriebsPruefung:20` |
+| 4 | -2 Owner invalid | tick |  | Record freed | The cancelled action is removed and its record slot released. |  | `he_FreeHandlungsEinheit` | `he_RunBetriebsPruefung:20` |
 | 5 | -1 Cancelled (not handled) | tick |  | -1 Cancelled (not handled) | The switch has no case for -1. |  |  | `he_RunBetriebsPruefung:23` |
 | 6 | 0 Send inspector | tick |  | 1 Inspect on arrival | Assigns the record to the inspector's entity slot, cancels his actions, starts the walk to the building. Due time = now + 10 minutes. |  | `he_AssignActionSlot` `cm_SendCancelCharacterActions` `ch_StartMovement` `gm_AddTime` | `he_RunBetriebsPruefung:39` |
 | 7 | 1 Inspect on arrival | tick | `walking` | 1 Inspect on arrival | Due time = now + 4 minutes, state stays 1. |  |  | `he_RunBetriebsPruefung:46` |
 | 8 | 1 Inspect on arrival | tick | `violation` | 2 Send inspector back | Fine = gm_CalculateGebaeudeValue(building, 100) * f * 0.07. Text 0x1a75 to the action owner and 0x1a77 to the building owner, each only for entity type 6 or 7. | `fined = 1` | `gm_GetEntityMood` `gm_ff_Objekt` `gm_CalculateGebaeudeValue` `cm_RequestTransferCurrencyNoKill` `he_PostEntityMessage` `he_MessageBoxQuickjump` | `he_RunBetriebsPruefung:95` |
 | 9 | 1 Inspect on arrival | tick |  | 2 Send inspector back | Text 0x1a76 to the action owner, 0x1a78 to the building owner. | `passed = 1` | `gm_GetEntityMood` `gm_ff_Objekt` `he_PostEntityMessage` `he_MessageBoxQuickjump` | `he_RunBetriebsPruefung:67` |
-| 10 | 2 Send inspector back | tick |  | Record freed | The inspector is done and walks back. Clears the slot assignment and walks him to the place stored in +0xb4 and +0xb8, then frees the record. |  | `he_AssignActionSlot` `cm_SendCancelCharacterActions` `ch_StartMovement` `he_FreeAction` | `he_RunBetriebsPruefung:109` |
+| 10 | 2 Send inspector back | tick |  | Record freed | The inspector is done and walks back. Clears the slot assignment and walks him to the place stored in +0xb4 and +0xb8, then frees the record. |  | `he_AssignActionSlot` `cm_SendCancelCharacterActions` `ch_StartMovement` `he_FreeHandlungsEinheit` | `he_RunBetriebsPruefung:109` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `create` | he_CreateEventFromRequest | The create handler runs once when the record is allocated, with action_state = 0. |
-| `tick` | dispatch from he_RunDueActions | One call of the dispatch handler. he_RunDueActions calls it when the record's due time (+0x52) has passed. |
+| `create` | he_AllocHandlungsEinheit | The create handler runs once when the record is allocated, with action_state = 0. |
+| `tick` | dispatch from he_Update | One call of the dispatch handler. he_Update calls it when the record's due time (+0x52) has passed. |
 | `cancel` | he_CancelInvalidBuildingAction writes -2 | Before a dispatch the framework sets action_state = -2 and due time = now when the owner entity slot no longer matches, is type 0xf, or (for listed kinds) has health <= 0. |
 | `abort` | cm_SendSetHE(-1) from another function | Another function sets action_state = -1 through cm_SendSetHE(-1, rec) or a direct write (he_AssignActionSlot). |
 

@@ -91,7 +91,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The tutorial is over or could not be started. he_FreeAction released the record.",
+      "doc": "The tutorial is over or could not be started. he_FreeHandlungsEinheit released the record.",
       "kind": "final"
     }
   ],
@@ -103,7 +103,7 @@
       "guard": "bind_failed",
       "calls": [
         "d2_BindTutorialAction",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_StartTutorialEvent:4",
       "doc": "Tutorial mode is not active, so the tutorial UI cannot take the record and it is discarded."
@@ -191,7 +191,7 @@
       "calls": [
         "d2_CleanupTutorialAction",
         "d2_ResetTutorialStep",
-        "he_FreeAction",
+        "he_FreeHandlungsEinheit",
         "main_ExitToFrameHandler"
       ],
       "doc": "The tutorial is closed and the player leaves the running game. main_ExitGameLoopFlag is set and the frame handler switched to main_RunGameLoop.",

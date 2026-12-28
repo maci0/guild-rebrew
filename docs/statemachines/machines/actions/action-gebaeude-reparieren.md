@@ -36,16 +36,16 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | 0 Repairing | `0` | initial | The building is under repair and gains condition bit by bit. he_StartGebaeudeReparieren set the repair bit, times +0x44, +0x52 and +0x60 to now and the next call to 10 minutes later. |  |
 | -1 / -2 Ending | `-1` | normal | Written by this function on completion (-1) or from outside (-1 or -2). |  |
-| Freed |  | final | The repair work has ended. he_FreeAction released the record. |  |
+| Freed |  | final | The repair work has ended. he_FreeHandlungsEinheit released the record. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Repairing | tick | `!building_found` | Freed | Building is gone: free at once. The repair bit is not cleared on this path. |  | `gm_StartFilteredEntitySearch` `he_FreeAction` | `he_RunGebRenovieren:19` |
+| 0 | 0 Repairing | tick | `!building_found` | Freed | Building is gone: free at once. The repair bit is not cleared on this path. |  | `gm_StartFilteredEntitySearch` `he_FreeHandlungsEinheit` | `he_RunGebRenovieren:19` |
 | 1 | 0 Repairing | tick | `building_found && work_left - step > 0` | 0 Repairing | Apply the points, store now in +0x60 and schedule the next call 10 minutes later. | `work_left -= step`<br>`repaired += step` | `gm_GetElapsedMinutes` `gm_AdjustGebaeudeCondition` `gm_AddTime` | `he_RunGebRenovieren:27` |
 | 2 | 0 Repairing | tick | `building_found && work_left - step <= 0` | -1 / -2 Ending | The repair is finished and a player owner is told. The work at +0xb0 is used up: format text 0x17cb, show the quickjump box (sound _NACHRICHTEN_HS_68) to a player house, set action_state = -1. | `work_left -= step`<br>`repaired += step`<br>`message_id = house_is_player ? (owner_flag ? 0x60b : 0x5f6) : 0` | `gm_AdjustGebaeudeCondition` `gm_FindBuildingOwner` `io_sprintf` `he_MessageBoxQuickjump` | `he_RunGebRenovieren:55` |
-| 3 | -1 / -2 Ending | tick |  | Freed | The building no longer counts as under repair. Clear the repair bit (cm_RequestChangeBits(id, 0x5a, 2, 0, 4)) if the building still exists, then free. | `repair_bit = building_found ? 0 : repair_bit` | `gm_StartFilteredEntitySearch` `cm_RequestChangeBits` `he_FreeAction` | `he_RunGebRenovieren:62` |
+| 3 | -1 / -2 Ending | tick |  | Freed | The building no longer counts as under repair. Clear the repair bit (cm_RequestChangeBits(id, 0x5a, 2, 0, 4)) if the building still exists, then free. | `repair_bit = building_found ? 0 : repair_bit` | `gm_StartFilteredEntitySearch` `cm_RequestChangeBits` `he_FreeHandlungsEinheit` | `he_RunGebRenovieren:62` |
 | 4 | 0 Repairing | cancel |  | -1 / -2 Ending | The repair is broken off; the condition gained so far stays. Other code writes -1 or -2. |  |  | `he_RunGebRenovieren:13` |
 
 ## Events

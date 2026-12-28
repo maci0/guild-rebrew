@@ -36,16 +36,16 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | 0 Waiting for worker | `0` | initial | Reschedules +0x52 to now + 4 minutes on every call. |  |
 | -2 Aborted | `-2` | normal | The hire was called off and no journeyman arrives. State -2 is set from outside this function, for example by the scheduler when the acting house is gone or dead. |  |
-| Freed |  | final | The journeyman was sent to the building or the hire was dropped. he_FreeAction released the record. |  |
+| Freed |  | final | The journeyman was sent to the building or the hire was dropped. he_FreeHandlungsEinheit released the record. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Waiting for worker | tick | `!target_found` | Freed | Building gone: free. The function does not return here; see notes. | `aborted = 1` | `gm_ResolveEntityById` `he_FreeAction` | `he_RunRandomGeselle:16` |
+| 0 | 0 Waiting for worker | tick | `!target_found` | Freed | Building gone: free. The function does not return here; see notes. | `aborted = 1` | `gm_ResolveEntityById` `he_FreeHandlungsEinheit` | `he_RunRandomGeselle:16` |
 | 1 | 0 Waiting for worker | tick | `target_found && !cmd_done` | 0 Waiting for worker | The new journeyman has not been created yet, so the building keeps waiting. The assign worker command at +0xbc is still pending; the next check is 4 minutes later. |  | `gm_AddTime` `cm_GetCommandStatus` | `he_RunRandomGeselle:18` |
-| 2 | 0 Waiting for worker | tick | `target_found && cmd_done` | Freed | If a worker record came back it walks to the building (ch_StartMovement, tag "RndGeselle") and the message is posted. The record is freed in both cases. | `message_shown = worker_created` | `cm_GetCommandResult` `ch_StartMovement` `io_sprintf` `he_MessageBoxQuickjump` `he_FreeAction` | `he_RunRandomGeselle:44` |
-| 3 | -2 Aborted | tick |  | Freed | The hire was aborted from outside; the record is freed and no journeyman message is shown. | `aborted = 1` | `he_FreeAction` | `he_RunRandomGeselle:16` |
+| 2 | 0 Waiting for worker | tick | `target_found && cmd_done` | Freed | If a worker record came back it walks to the building (ch_StartMovement, tag "RndGeselle") and the message is posted. The record is freed in both cases. | `message_shown = worker_created` | `cm_GetCommandResult` `ch_StartMovement` `io_sprintf` `he_MessageBoxQuickjump` `he_FreeHandlungsEinheit` | `he_RunRandomGeselle:44` |
+| 3 | -2 Aborted | tick |  | Freed | The hire was aborted from outside; the record is freed and no journeyman message is shown. | `aborted = 1` | `he_FreeHandlungsEinheit` | `he_RunRandomGeselle:16` |
 | 4 | 0 Waiting for worker | cancel |  | -2 Aborted | The hire is called off before the journeyman exists. Outside code writes -2; the scheduler does so when the acting house is gone or dead. |  |  | `he_RunRandomGeselle:15` |
 
 ## Events
@@ -74,7 +74,7 @@ stateDiagram-v2
 
 ## Notes
 
-- After the he_FreeAction at he_RunRandomGeselle:16 the function continues into the second test on the zeroed record: action_state and +0xbc now read 0, so the test asks cm_GetCommandStatus(0) whatever the old state (-2 included) and command were. When command slot 0 reports done, cm_GetCommandResult(0) may yield a record that is sent to building id 0, io_sprintf gets a null target, and he_FreeAction runs a second time on the zeroed record (he_RunRandomGeselle:44), decrementing he_ActiveActionCount again. The machine shows one free.
+- After the he_FreeHandlungsEinheit at he_RunRandomGeselle:16 the function continues into the second test on the zeroed record: action_state and +0xbc now read 0, so the test asks cm_GetCommandStatus(0) whatever the old state (-2 included) and command were. When command slot 0 reports done, cm_GetCommandResult(0) may yield a record that is sent to building id 0, io_sprintf gets a null target, and he_FreeHandlungsEinheit runs a second time on the zeroed record (he_RunRandomGeselle:44), decrementing he_ActiveActionCount again. The machine shows one free.
 - action_state -1 is not tested: with -1 the function only reschedules itself.
 - he_AllocRndGeselle sets the first wake-up to now + 6 minutes and calls cm_RequestAssignWorker(building, 0, prototype role +0x22f, 0). It frees the record when the building is missing but then continues with a null building pointer (he_AllocRndGeselle:8).
 - he_RunRandomGeselle: GOLD 0x005481e0, GOLDDE 0x00547f90, GOLDTL 0x00550150 and GOLDDETL 0x005365f0.

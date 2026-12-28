@@ -474,7 +474,7 @@
         "kind = 5"
       ],
       "calls": [
-        "he_FreeAction",
+        "he_FreeHandlungsEinheit",
         "cut_FreeCutscene"
       ],
       "doc": "A local human player (kind 6) died without an heir while another kind 6 record still lives: the slot becomes a computer dynasty with a new random name and family serial, and its running actions and cutscenes are freed. A dead kind 7 slot is not changed here.",

@@ -52,17 +52,17 @@ stateDiagram-v2
 | 0 | Not created | create |  | 0 Pending dismissal | The dismissal is queued to happen almost at once (one smallest time step later). |  | `gm_AddTime` | `he_InitEntlassen:3` |
 | 1 | any state | cancel |  | -2 Owner invalid | The owning character no longer exists, so the framework calls the action off before the handler runs. Kind 0x31 is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction:41` |
 | 2 | 0 Pending dismissal | tick | `!worker_ok` | -1 Worker invalid | The worker no longer exists or is dead, so there is nobody to dismiss. The action marks itself ended and is removed on the next dispatch. |  |  | `he_RunEntlassen:15` |
-| 3 | 0 Pending dismissal | tick | `has_workplace` | Freed | The worker loses the job. Clears the worker's home_building (+0x16c) by attribute command. If the relation to the employer is above -30 it requests the difference down to -30. Then clears the assigned action, cancels the entity event and starts the walk tagged 'Entlassen'. | `dismissed = 1`<br>`sent_away = fallback_found` | `cm_BeginPacketFieldDelta` `cm_AppendCommandSyncField` `cm_SendSetAttribute` `gm_GetEntityRelation` `cm_RequestCopyEntityData` `cm_RequestChangePlayerHe` `cm_RequestCancelEntityEvent` `gm_FindFallbackPublicBuilding` `ch_StartMovement` `he_FreeAction` | `he_RunEntlassen:19` |
-| 4 | 0 Pending dismissal | tick |  | Freed | The worker has no workplace on record, so only the current task is cancelled and the worker walks off to a public building. | `dismissed = 1`<br>`sent_away = fallback_found` | `cm_RequestChangePlayerHe` `cm_RequestCancelEntityEvent` `gm_FindFallbackPublicBuilding` `ch_StartMovement` `he_FreeAction` | `he_RunEntlassen:44` |
-| 5 | -1 Worker invalid | tick |  | Freed | The ended action is removed: its data is released and the slot is cleared. |  | `he_FreeAction` | `he_RunEntlassen:58` |
-| 6 | -2 Owner invalid | tick |  | Freed | The ended action is removed: its data is released and the slot is cleared. |  | `he_FreeAction` | `he_RunEntlassen:58` |
+| 3 | 0 Pending dismissal | tick | `has_workplace` | Freed | The worker loses the job. Clears the worker's home_building (+0x16c) by attribute command. If the relation to the employer is above -30 it requests the difference down to -30. Then clears the assigned action, cancels the entity event and starts the walk tagged 'Entlassen'. | `dismissed = 1`<br>`sent_away = fallback_found` | `cm_BeginPacketFieldDelta` `cm_AppendCommandSyncField` `cm_SendSetAttribute` `gm_GetEntityRelation` `cm_RequestCopyEntityData` `cm_RequestChangePlayerHe` `cm_RequestCancelEntityEvent` `gm_FindFallbackPublicBuilding` `ch_StartMovement` `he_FreeHandlungsEinheit` | `he_RunEntlassen:19` |
+| 4 | 0 Pending dismissal | tick |  | Freed | The worker has no workplace on record, so only the current task is cancelled and the worker walks off to a public building. | `dismissed = 1`<br>`sent_away = fallback_found` | `cm_RequestChangePlayerHe` `cm_RequestCancelEntityEvent` `gm_FindFallbackPublicBuilding` `ch_StartMovement` `he_FreeHandlungsEinheit` | `he_RunEntlassen:44` |
+| 5 | -1 Worker invalid | tick |  | Freed | The ended action is removed: its data is released and the slot is cleared. |  | `he_FreeHandlungsEinheit` | `he_RunEntlassen:58` |
+| 6 | -2 Owner invalid | tick |  | Freed | The ended action is removed: its data is released and the slot is cleared. |  | `he_FreeHandlungsEinheit` | `he_RunEntlassen:58` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `create` | he_CreateEventFromRequest() | The create handler runs once with action_state = 0. |
-| `tick` | dispatch from he_RunDueActions() | One call of the dispatch handler after due_time (+0x52) has passed. |
+| `create` | he_AllocHandlungsEinheit() | The create handler runs once with action_state = 0. |
+| `tick` | dispatch from he_Update() | One call of the dispatch handler after due_time (+0x52) has passed. |
 | `cancel` | he_CancelInvalidBuildingAction() | The framework finds the owner entity gone and writes action_state = -2 with due_time = now. |
 
 ## Variables

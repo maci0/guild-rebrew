@@ -498,7 +498,7 @@
     "reason": "Returns 1 when a random value is at most a's skill 3 minus half of b's plus 0.1; no caller is known in the C sources."
   },
   {
-    "functions": ["gm_RolloverBuilding0x16Stats"],
+    "functions": ["he_SupervisorAusschank"],
     "verdict": "part-of",
     "machine": "action-sim-wirtshaus",
     "reason": "Daily step (he_RunDailyActionMaintenance) for the kind 0x16 taverns: tells the dynasty owner whether the use ratio +0x6b/+0x69 fell below one half, then moves +0x65 to +0x6d and clears +0x65, +0x69 and +0x6b."
@@ -810,7 +810,7 @@
     "reason": "Lowers office holders' favor toward the target, or every person's favor for a dynasty member, by 20 to 35 and posts the gypsy message."
   },
   {
-    "functions": ["he_ArrangeEntityMarkers"],
+    "functions": ["he_GfxInfoSetPosByParent"],
     "verdict": "part-of",
     "machine": "action-event-gfx-marker",
     "reason": "Places all marker slots bound to an entity in a 100 unit circle (centered when only one) above the entity's top."
@@ -870,7 +870,7 @@
     "reason": "Frees the city's kind 0x73 record and sends a create for a new one stamped with the current time."
   },
   {
-    "functions": ["he_ClearDunkleEcke"],
+    "functions": ["he_SupervisorDunkleEcke"],
     "verdict": "part-of",
     "machine": "action-dunkle-ecke",
     "reason": "For each dark corner building whose corner object's day stamp at +0x28 is over a day old, sends the clear request."
@@ -902,13 +902,13 @@
     "reason": "Counts the entity's kind 0x35 actions and returns 0 when one already names the given target at +0xbc."
   },
   {
-    "functions": ["he_CreateAnimatedEntityMarker"],
+    "functions": ["he_AddGfx"],
     "verdict": "part-of",
     "machine": "action-event-gfx-marker",
     "reason": "Spawns a tinted, spinning marker model above an entity, stores model and entity in the effect state and rearranges that entity's markers."
   },
   {
-    "functions": ["he_CreateGebaeudeSceneModel"],
+    "functions": ["he_CreateBuildingSide"],
     "verdict": "part-of",
     "machine": "hausbau-action",
     "reason": "Loads the scaffold and building models for a construction site, hides the building, sets build stage fields +0xbc and +0xc8 to -1 and binds the scene object."
@@ -920,19 +920,19 @@
     "reason": "Finds an idle patrol (kind 0x43) of another house with a guard within range, sends its guards to the culprit and marks the patrol busy at +0xd4 for 8 hours; used as a detection guard by break-in, beating, robbery and sabotage."
   },
   {
-    "functions": ["he_EnsureAction0x6b"],
+    "functions": ["he_SupervisorBarde"],
     "verdict": "part-of",
     "machine": "action-barde-event",
     "reason": "Sends a create for the bard event record (kind 0x6b) owned by the local player when none exists."
   },
   {
-    "functions": ["he_EnsureAction0x6d"],
+    "functions": ["he_SupervisorEinwanderung"],
     "verdict": "part-of",
     "machine": "action-city-population-event",
     "reason": "Sends a create for the immigration record (kind 0x6d) owned by the local player when none exists."
   },
   {
-    "functions": ["he_EnsureAction0x7a"],
+    "functions": ["he_SupervisorRunPoliticians"],
     "verdict": "part-of",
     "machine": "action-politicians",
     "reason": "Sends a create for the politicians record (kind 0x7a) owned by the local player when none exists; called at game start."
@@ -950,7 +950,7 @@
     "reason": "Sends creates for the city's kind 0x86 council record and kind 0xa2 special offices record when either is missing."
   },
   {
-    "functions": ["he_EnsureCityBuilding0x2bActions"],
+    "functions": ["he_SupervisorKirche"],
     "verdict": "part-of",
     "machine": "action-predigt",
     "reason": "All three clients (GOLDTL 0x005471c0, GOLD 0x0053f3f0, GOLDDETL 0x0052d7b0, RELOC): sends a create for a kind 0x2b sermon record for church buildings (filter 7) without one; found is cleared once before the loop and never reset per building (native 0x005471dc), so after the first church that has one no more are created in that pass."
@@ -1033,16 +1033,16 @@
     "functions": ["he_FreeActionHandlerThunk"],
     "verdict": "part-of",
     "machine": "action-record-lifecycle",
-    "reason": "Handler thunk that tail-jumps to he_FreeAction; GOLDTL 0x005756f0 and GOLDDETL 0x0055b650 are RELOC."
+    "reason": "Handler thunk that tail-jumps to he_FreeHandlungsEinheit; GOLDTL 0x005756f0 and GOLDDETL 0x0055b650 are RELOC."
   },
   {
     "functions": ["he_FreeActionThunk"],
     "verdict": "part-of",
     "machine": "action-record-lifecycle",
-    "reason": "Handler thunk that tail-jumps to he_FreeAction; GOLDTL 0x00572760 is RELOC."
+    "reason": "Handler thunk that tail-jumps to he_FreeHandlungsEinheit; GOLDTL 0x00572760 is RELOC."
   },
   {
-    "functions": ["he_FreeAllActions"],
+    "functions": ["he_KillAll"],
     "verdict": "part-of",
     "machine": "action-record-lifecycle",
     "reason": "Frees every used action slot up to he_LastEventSlot (at most 0x400)."
@@ -1168,7 +1168,7 @@
     "reason": "Clears action_state and sets the due time 0 to 31 days ahead."
   },
   {
-    "functions": ["he_InitEventSystem"],
+    "functions": ["he_Open"],
     "verdict": "part-of",
     "machine": "action-record-lifecycle",
     "reason": "Registers the create and run handlers of every action kind group and clears the event deal, event and marker tables."

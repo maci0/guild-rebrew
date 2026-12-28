@@ -129,7 +129,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The mission is no longer being watched. he_FreeAction released the record.",
+      "doc": "The mission is no longer being watched. he_FreeHandlungsEinheit released the record.",
       "kind": "final"
     }
   ],
@@ -140,7 +140,7 @@
       "event": "tick",
       "guard": "!mission_selected",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "No mission selected: the action is freed in any state.",
       "src": "he_RunMissionCheck:8"
@@ -307,7 +307,7 @@
       "to": "freed",
       "event": "tick",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunMissionCheck:61",
       "doc": "The ended action is cleaned up and its record is released."

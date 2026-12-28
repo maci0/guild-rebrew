@@ -108,7 +108,7 @@
       "id": "freed",
       "label": "Freed",
       "kind": "final",
-      "doc": "The warehouse extension is complete or was dropped. he_FreeAction released the record."
+      "doc": "The warehouse extension is complete or was dropped. he_FreeHandlungsEinheit released the record."
     }
   ],
   "transitions": [
@@ -136,7 +136,7 @@
       "calls": [
         "gm_ResolveEntityById",
         "err_Inform",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunLagerErweitern:89"
     },
@@ -179,7 +179,7 @@
         "gm_FindBuildingPrimarySlot",
         "io_sprintf",
         "he_MessageBoxQuickjump",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunLagerErweitern:41"
     },
@@ -199,7 +199,7 @@
         "cm_AppendPacketFieldValue",
         "cm_RequestChangeAttribute",
         "gm_StartFilteredEntitySearch",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunLagerErweitern:94"
     },
@@ -208,7 +208,7 @@
       "to": "freed",
       "event": "tick",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunLagerErweitern:21",
       "doc": "A cancelled extension is dropped without a message and its record is released."

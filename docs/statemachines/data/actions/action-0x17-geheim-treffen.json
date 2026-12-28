@@ -39,7 +39,7 @@
   "events": [
     {
       "id": "tick",
-      "label": "he_RunDueActions dispatch",
+      "label": "he_Update dispatch",
       "doc": "One call of the dispatch handler, made when gm_GameTime has passed due_time (+0x52)."
     },
     {
@@ -76,7 +76,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The secret meeting is over and gone from the action list. he_FreeAction cleared the record.",
+      "doc": "The secret meeting is over and gone from the action list. he_FreeHandlungsEinheit cleared the record.",
       "kind": "final"
     }
   ],
@@ -127,7 +127,7 @@
       "to": "freed",
       "event": "tick",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunAction0x17:9",
       "doc": "The finished meeting is removed from the action list."
