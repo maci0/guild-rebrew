@@ -223,7 +223,7 @@ typedef struct FL_VEC {
 	float w;
 } FL_VEC;
 
-int vfs_ReadData(char* buf, int size, int count, char* stream);
+int vfs_fread(char* buf, int size, int count, char* stream);
 
 #if defined(REBREW_GOLD)
 #define vfs_ReadDwordTL vfs_ReadDword
@@ -257,21 +257,21 @@ int vfs_SeekFastChunkOffset(char* pathOrChunkSize)
 	if (stream == 0) {
 		return -1;
 	}
-	vfs_ReadData((char*) &local[1], 4, 1, stream);
+	vfs_fread((char*) &local[1], 4, 1, stream);
 	for (;;) {
-		result = vfs_TellStream(stream);
+		result = vfs_ftell(stream);
 		marker = GetTag(stream);
 		if (marker == 0x2d) {
 			vfs_ReadDwordTL(stream, &pathOrChunkSize);
 			vfs_ReadDwordTL(stream, &local[0]);
 			if (local[0] == 0xfab50005) {
-				CloseVfsStream(stream);
+				vfs_fclose(stream);
 				return result;
 			}
 			vfs_fseek(stream, (int) (pathOrChunkSize - 4), 1);
 		}
 		else if (marker == 0x2b) {
-			CloseVfsStream(stream);
+			vfs_fclose(stream);
 			return -1;
 		}
 		else {
@@ -295,7 +295,7 @@ char d3_CheckVfsHeaderFlag(char* name)
 	ok = 1;
 	h = vfs_Tfopen(name, "rb", vfs_RootDir);
 	if (h != 0) {
-		vfs_ReadData((char*) &magic, 4, 1, h);
+		vfs_fread((char*) &magic, 4, 1, h);
 		vfs_ReadByte(h, &c);
 		vfs_ReadDwordTL(h, &v);
 		vfs_ReadByte(h, &c);
@@ -307,7 +307,7 @@ char d3_CheckVfsHeaderFlag(char* name)
 				ok = 0;
 			}
 		}
-		CloseVfsStream(h);
+		vfs_fclose(h);
 	}
 	return ok;
 }
@@ -330,7 +330,7 @@ void* vfs_OpenFastChunk(char* asset_path)
 	if (stream == 0) {
 		return 0;
 	}
-	vfs_ReadData((char*) &file_header_dword, 4, 1, stream);
+	vfs_fread((char*) &file_header_dword, 4, 1, stream);
 	for (;;) {
 		stream_token = GetTag(stream);
 		if (stream_token == 0x2d) {
@@ -343,7 +343,7 @@ void* vfs_OpenFastChunk(char* asset_path)
 		}
 		else {
 			if (stream_token == 0x2b) {
-				CloseVfsStream(stream);
+				vfs_fclose(stream);
 				return 0;
 			}
 			vfs_ReadDwordTL(stream, &chunk_payload_size);
@@ -526,7 +526,7 @@ int d3_LoadFastChunk(
 			vfs_ReadVec3(inputStream, ((D3_FAST_CHUNK_RECORD*) chunk->pad_74)[j].position);
 			vfs_ReadVec3(inputStream, ((D3_FAST_CHUNK_RECORD*) chunk->pad_74)[j].direction);
 		}
-		CloseVfsStream(inputStream);
+		vfs_fclose(inputStream);
 	}
 	return (int) chunk;
 }
@@ -884,7 +884,7 @@ void d3_AddFLChunk(char* name, char flag)
 				}
 			}
 			info.anzahl_mat = k;
-			m_FreeTracked(marker);
+			m_free_debug(marker);
 		}
 		obj->anzahl_pol = info.anzahl_pol;
 		obj->pol = m_alloc(info.anzahl_pol * 0x38, "d3_io_fs:AddFLChunk(pol)");
@@ -1025,8 +1025,8 @@ void d3_AddFLChunk(char* name, char flag)
 			}
 			j++;
 		}
-		m_FreeTracked(tmpmat);
-		m_FreeTracked(marker);
+		m_free_debug(tmpmat);
+		m_free_debug(marker);
 		for (i = 0; i < obj->anzahl_pol; i++) {
 			material = obj->pol[i].material;
 			if (material < 0) {
@@ -1061,20 +1061,20 @@ void d3_AddFLChunk(char* name, char flag)
 		len = 1;
 	}
 	else {
-		CloseVfsStream(stream);
+		vfs_fclose(stream);
 		len = 0;
 	}
 	if (len == 0) {
 		return;
 	}
-	len = vfs_TellStream(stream);
+	len = vfs_ftell(stream);
 	vfs_fseek(stream, 0, 0);
 	buf = m_alloc(len, "d3_io_fl:NotMyChunkBufferStart");
-	vfs_ReadData(buf, len, 1, stream);
-	CloseVfsStream(stream);
+	vfs_fread(buf, len, 1, stream);
+	vfs_fclose(stream);
 	stream = vfs_Tfopen(pfad, "wb", vfs_RootDir);
 	vfs_fwrite(buf, len, 1, stream);
-	m_FreeTracked(buf);
+	m_free_debug(buf);
 	vfs_WriteByte(stream, 0x2d);
 	vfs_WriteInt(stream, d3_CalcMeshBinarySize((char*) obj, (char*) &info));
 	vfs_WriteInt(stream, 0xfab50005);
@@ -1140,28 +1140,28 @@ void d3_AddFLChunk(char* name, char flag)
 		vfs_WriteVec3(stream, info.bone[i].b);
 	}
 	vfs_WriteByte(stream, 0x2f);
-	vfs_TellStream(stream);
-	CloseVfsStream(stream);
+	vfs_ftell(stream);
+	vfs_fclose(stream);
 	if (info.anzahl_mat > 0 && info.mat != 0) {
-		m_FreeTracked(info.mat);
+		m_free_debug(info.mat);
 		info.mat = 0;
 	}
 	if (obj->anzahl_pol > 0 && obj->pol != 0) {
-		m_FreeTracked(obj->pol);
+		m_free_debug(obj->pol);
 		obj->pol = 0;
 	}
 	if (info.anzahl_pol > 0 && info.pol != 0) {
-		m_FreeTracked(info.pol);
+		m_free_debug(info.pol);
 		info.pol = 0;
 	}
 	if (obj->anzahl_poi > 0 && obj->poi != 0) {
-		m_FreeTracked(obj->poi);
+		m_free_debug(obj->poi);
 		obj->poi = 0;
 	}
 	if (info.anzahl_poi > 0 && info.poi != 0) {
-		m_FreeTracked(info.poi);
+		m_free_debug(info.poi);
 		info.poi = 0;
 	}
-	m_FreeTracked(obj);
+	m_free_debug(obj);
 }
 #pragma optimize("", on)

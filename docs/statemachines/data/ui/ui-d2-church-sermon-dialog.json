@@ -180,7 +180,7 @@
       "from": "c-owner",
       "to": "c-state",
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "cm_RequestAllocThemaPredigt",
         "he_StartHandlungSearch",
         "cm_SendCopyEntityData",

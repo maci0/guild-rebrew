@@ -153,8 +153,8 @@
         "ranked = 0"
       ],
       "calls": [
-        "gm_QueryEntities",
-        "gm_NextEntityQueryMatch"
+        "gm_ff_Objekt",
+        "gm_fn_Objekt"
       ],
       "src": "ai_CollectBuildingGoodsPlan:15",
       "doc": "The plan table is emptied and refilled from the production list. Goods with quantity 1 or less are left out and the list stops at 0x20 rows."
@@ -214,7 +214,7 @@
       "to": "stocked",
       "event": "step",
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_GetMsgField",
         "gm_eval_SlotVoll",
         "cm_RequestClearLagerslot"

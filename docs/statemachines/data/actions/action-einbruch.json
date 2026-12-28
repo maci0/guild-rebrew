@@ -432,7 +432,7 @@
       "doc": "Thieves are sent home and unassigned. Crime 0x17 recorded. Money = inventory value of the target * (1 + random(0..49) * 0.001) * (1 + tech * 0.0025) with tech = gm_GetBuildingTechEffect(burglars' home building, 1, 1), floored at 0, moved with cm_RequestTransferCurrencyNoKill; attribute 0x69 of the home building set. Each object in the linked container is taken, quantity max(1, amount * 0.1 * gm_GetMsgField), with a roll of random(0..99) > 50 unless its type is 0x1c1 to 0x1c7, 0x2af or 0x2b0 (cm_SendSellObjekt). Messages 0x19e6 (employer, with loot list) and 0x19e8 (victim). The type 0xca link object is removed, then he_FreeAction.",
       "calls": [
         "gm_SetupEntityQuery",
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "cm_SendCancelCharacterActions",
         "ch_StartMovement",
         "gm_GetScaledEntitySkill",
@@ -468,7 +468,7 @@
         "gm_StartFilteredEntitySearch",
         "gm_LookupEntityRecordById",
         "gm_SetupEntityQuery",
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "cm_SendCancelCharacterActions",
         "ch_StartMovement",
         "gm_GetScaledEntitySkill",

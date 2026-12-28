@@ -56,13 +56,13 @@ stateDiagram-v2
 | 1 | Cached, unused | attach | `attach_ok` | In use | An object starts playing the cached animation; the use tick is set to d3_CurrentTick. | `refs++` |  | `d3_AttachAnimationToContext:30` |
 | 2 | In use | attach | `attach_ok` | In use | Another slot starts playing the same animation. | `refs++` |  | `d3_AttachAnimationToContext:30` |
 | 3 | In use | release | `refs > 1` | In use | One of several slots stops playing the animation. | `refs--` |  | `d3_ReleaseAnim:7` |
-| 4 | In use | release | `force` | Freed | A forced release of the last reference unlinks the animation and frees its frame data at once. | `refs = 0` | `m_FreeTracked` | `d3_ReleaseAnim:9` |
+| 4 | In use | release | `force` | Freed | A forced release of the last reference unlinks the animation and frees its frame data at once. | `refs = 0` | `m_free_debug` | `d3_ReleaseAnim:9` |
 | 5 | In use | release |  | Last reference dropped | The last slot stopped playing the animation. | `refs = 0` |  | `d3_ReleaseAnim:31` |
 | 6 | Last reference dropped | automatic | `fits` | Cached, unused | All unreferenced animations still fit the budget, so this one stays cached. |  |  | `d3_ReleaseAnim:40` |
 | 7 | Last reference dropped | automatic | `self_oldest` | Freed | The eviction scan also sees this animation, whose count is already 0, and frees it first when its use tick is the oldest. If enough room results the call returns; otherwise d3_ReleaseAnim loops on the freed record. |  | `d3_ReleaseUnusedAnimations` | `d3_ReleaseUnusedAnimations:32` |
 | 8 | Last reference dropped | automatic | `evicted_enough` | Cached, unused | Other unused animations are freed, oldest use tick first, until the rest fits; this one stays cached. |  | `d3_ReleaseUnusedAnimations` | `d3_ReleaseAnim:43` |
 | 9 | Last reference dropped | automatic |  | Freed | Nothing older could be freed, so the loop repeats with force set and frees this animation. |  |  | `d3_ReleaseAnim:46` |
-| 10 | Cached, unused | release | `force` | Freed | Eviction by d3_ReleaseUnusedAnimations, d3_ResetScene, d3_Close or a character dropping its morph animation frees an unused animation. |  | `m_FreeTracked` | `d3_ReleaseUnusedAnimations:32` |
+| 10 | Cached, unused | release | `force` | Freed | Eviction by d3_ReleaseUnusedAnimations, d3_ResetScene, d3_Close or a character dropping its morph animation frees an unused animation. |  | `m_free_debug` | `d3_ReleaseUnusedAnimations:32` |
 
 ## Events
 

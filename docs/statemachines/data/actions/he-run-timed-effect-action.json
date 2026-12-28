@@ -118,7 +118,7 @@
         "effect_ptr = 0"
       ],
       "calls": [
-        "m_is_tracked",
+        "m_is_valid_ptr",
         "d3_SelectSceneContext",
         "d3_FreeMeshObject",
         "he_FreeAction"
@@ -186,7 +186,7 @@
       "event": "step",
       "guard": "expired",
       "calls": [
-        "m_is_tracked"
+        "m_is_valid_ptr"
       ],
       "src": "he_RunTimedEffectAction:28",
       "doc": "The effect's time is up: new particles stop and the remaining ones fade out."

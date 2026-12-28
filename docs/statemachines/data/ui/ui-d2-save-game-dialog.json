@@ -37,7 +37,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "vfs_LookupPath found the save file for the slot name."
+      "doc": "vfs_TFindFileAndDir found the save file for the slot name."
     },
     {
       "name": "close_requested",
@@ -164,7 +164,7 @@
       "guard": "!list_busy",
       "src": "d2_RunSaveGameDialog:91",
       "calls": [
-        "vfs_LookupPath",
+        "vfs_TFindFileAndDir",
         "d2_SetSlotVisibility",
         "d2_EditSlotTextInput"
       ],

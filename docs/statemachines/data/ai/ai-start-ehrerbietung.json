@@ -253,7 +253,7 @@
       "to": "rejected",
       "guard": "!building_found",
       "calls": [
-        "gm_QueryEntities"
+        "gm_ff_Objekt"
       ],
       "returns": "0",
       "src": "ai_StartEhrerbietung:51",

@@ -38,7 +38,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | No traffic |  | initial | No socket changes its state. |  |
-| Client TCP connection to the server |  | normal | The game client's single TCP connection to the game server. nt_ConnectTcp opens it at game start, nt_Recv and nt_FlushSend close it on a socket error or when the server closes, and nt_CloseClientConnection closes it at shutdown. | [Client TCP connection to the server](net-client-connection.md) |
+| Client TCP connection to the server |  | normal | The game client's single TCP connection to the game server. nt_InitTCP opens it at game start, nt_Recv and nt_Send close it on a socket error or when the server closes, and nt_Exit closes it at shutdown. | [Client TCP connection to the server](net-client-connection.md) |
 | Client UDP broadcast socket |  | normal | A UDP socket the client opens once when it hosts a network session, to broadcast leaderboard records on port 0x3039 (12345). It is closed at game shutdown. | [Client UDP broadcast socket](net-broadcast-socket.md) |
 | LAN server discovery |  | normal | How a client finds servers on the local network. A server in its lobby broadcasts a 0x6a byte session record to UDP port 0x3039 every 3 seconds. | [LAN server discovery](net-server-discovery.md) |
 | Server download state |  | normal | The server's buffer for the savegame travelling from the host to the other clients. srv_LoadBuf fills it from the host's upload, ls_RecvGame parses it, the send loop of ServerMainThread reads it for each client and then frees it. | [Server download state (DOWNLOAD_STATE)](net-download-state.md) |
@@ -70,14 +70,14 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `nt_ConnectTcp` | C source | EXACT | GOLDTL `0x00420db0` | [`net.c`](../../../../src/Develop/Units/net/net.c) |
-| `nt_InitBroadcastSocket` | C source | EXACT | GOLDTL `0x00402220` | [`broadcast.c`](../../../../src/Develop/Units/net/broadcast.c) |
-| `nt_ListenForServerAnnouncements` | C source | EXACT | GOLDTL `0x00402370` | [`broadcast.c`](../../../../src/Develop/Units/net/broadcast.c) |
+| `nt_InitTCP` | C source | EXACT | GOLDTL `0x00420db0` | [`net.c`](../../../../src/Develop/Units/net/net.c) |
+| `bc_Init` | C source | EXACT | GOLDTL `0x00402220` | [`broadcast.c`](../../../../src/Develop/Units/net/broadcast.c) |
+| `bc_LookupServer` | C source | EXACT | GOLDTL `0x00402370` | [`broadcast.c`](../../../../src/Develop/Units/net/broadcast.c) |
 | `srv_LoadBuf` | C source | EXACT | SERVER `0x1000a570` | [`server.c`](../../../../src/Develop/DieGildeAddOnServer/server.c) |
 
 ## Sub-machines
 
-- [Client TCP connection to the server](net-client-connection.md): The game client's single TCP connection to the game server. nt_ConnectTcp opens it at game start, nt_Recv and nt_FlushSend close it on a socket error or when the server closes, and nt_CloseClientConnection closes it at shutdown. The command layer tests nt_ClientSocket and nt_ConnectionClosed to tell single player, connected and lost.
+- [Client TCP connection to the server](net-client-connection.md): The game client's single TCP connection to the game server. nt_InitTCP opens it at game start, nt_Recv and nt_Send close it on a socket error or when the server closes, and nt_Exit closes it at shutdown. The command layer tests nt_ClientSocket and nt_ConnectionClosed to tell single player, connected and lost.
 - [Client UDP broadcast socket](net-broadcast-socket.md): A UDP socket the client opens once when it hosts a network session, to broadcast leaderboard records on port 0x3039 (12345). It is closed at game shutdown.
 - [LAN server discovery](net-server-discovery.md): How a client finds servers on the local network. A server in its lobby broadcasts a 0x6a byte session record to UDP port 0x3039 every 3 seconds. The server browser listens on that port for 3000 ms, keeps one entry per sender address and stops early when its list of 8 is full.
 - [Server download state (DOWNLOAD_STATE)](net-download-state.md): The server's buffer for the savegame travelling from the host to the other clients. srv_LoadBuf fills it from the host's upload, ls_RecvGame parses it, the send loop of ServerMainThread reads it for each client and then frees it.

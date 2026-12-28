@@ -2,20 +2,18 @@
   {
     "functions": [
       "AnalyzeInstruction",
-      "CrashDumpClientUnhandledExceptionFilter",
-      "CrashDumpUnhandledExceptionFilter",
-      "DispatchLogOutput",
+      "err_CrashHandler",
+      "err_DoOut",
       "EmitCrashModuleLine",
       "GetDebugRecordByIndex",
-      "InitializeLogAndErrorHandler",
+      "err_Init",
       "LogClientMessage",
       "LogMessage",
-      "LogMessageInternal",
+      "err_DoLog",
       "ReportError",
-      "ReportFatalError",
-      "ReportMessage",
-      "ShutdownClientLogAndErrorHandler",
-      "ShutdownLogAndErrorHandler",
+      "err_DoMessage",
+      "err_Inform",
+      "err_Close",
       "check_memory_protection"
     ],
     "verdict": "machine",
@@ -59,96 +57,119 @@
     "machine": "runtime-dd-display-mode-enum"
   },
   {
-    "functions": ["PrepareFloorWater", "d3_InterpolateByteSpan"],
+    "functions": [
+      "PrepareFloorWater",
+      "d3_InterpolateByteSpan"
+    ],
     "verdict": "machine",
     "machine": "runtime-d3-floor-water-prepare"
   },
   {
-    "functions": ["SetEmitterFlags"],
+    "functions": [
+      "SetEmitterFlags"
+    ],
     "verdict": "machine",
     "machine": "runtime-emitter-mode-flags"
   },
   {
-    "functions": ["d3sndw_Init"],
+    "functions": [
+      "d3sndw_Init"
+    ],
     "verdict": "machine",
     "machine": "runtime-d3sndw-tables"
   },
   {
-    "functions": ["hp_LookupProdEntry", "hp_UpdateProdSetting", "ls_FreeProdNodes"],
+    "functions": [
+      "hp_LookupProdEntry",
+      "hp_UpdateProdSetting",
+      "ls_FreeProdNodes"
+    ],
     "verdict": "machine",
     "machine": "runtime-hp-prod-share-normalize"
   },
   {
-    "functions": ["main_CreateGameWindowAndDevice"],
+    "functions": [
+      "main_CreateGameWindowAndDevice"
+    ],
     "verdict": "machine",
     "machine": "runtime-display-setup"
   },
   {
-    "functions": ["sbs_Compile"],
+    "functions": [
+      "sbs_Compile"
+    ],
     "verdict": "machine",
     "machine": "runtime-sbs-compile"
   },
   {
-    "functions": ["tb_OpenFunction"],
+    "functions": [
+      "tb_OpenFunction"
+    ],
     "verdict": "machine",
     "machine": "runtime-tb-callback-slots"
   },
   {
-    "functions": ["tb_Open"],
+    "functions": [
+      "tb_Open"
+    ],
     "verdict": "machine",
     "machine": "runtime-tb-timer-lifecycle"
   },
   {
-    "functions": ["tb_TimerEvent"],
+    "functions": [
+      "tb_TimerEvent"
+    ],
     "verdict": "machine",
     "machine": "runtime-tb-timer-tick"
   },
   {
-    "functions": ["main_ShutdownClientSubsystems"],
+    "functions": [
+      "main_ShutdownClientSubsystems"
+    ],
     "verdict": "machine",
     "machine": "runtime-gold-resolution-fallback"
   },
   {
-    "functions": ["txt_OpenText"],
+    "functions": [
+      "txt_OpenText"
+    ],
     "verdict": "machine",
     "machine": "runtime-txt-compile"
   },
   {
     "functions": [
-      "CloseVfsStream",
-      "vfs_AddFile",
-      "vfs_AddFilePath",
-      "vfs_BuildDirPath",
-      "vfs_CompareFileKey",
-      "vfs_CompareFiles",
-      "vfs_CompareFilesNoCase",
+      "vfs_fclose",
+      "vfs_IAddFile",
+      "vfs_IAddFileAndDir",
+      "vfs_TGetDirName",
+      "vfs_ISearchCompare",
+      "vfs_ISortCompare",
+      "vfs_ISortCompareI",
       "vfs_CompareNames",
-      "vfs_ComparePathNoCase",
-      "vfs_FindFile",
-      "vfs_FindPathNode",
-      "vfs_FinishFiles",
-      "vfs_ForEachFile",
-      "vfs_FormatFilePath",
-      "vfs_FreeDirs",
+      "vfs_ISearchCompareI",
+      "vfs_IGetFile",
+      "vfs_TFindDir",
+      "vfs_ISortFiles",
+      "vfs_EnumFiles",
+      "vfs_TGetFileName",
+      "vfs_FreeDir",
       "vfs_GetChar",
       "vfs_GetDirPathOf",
-      "vfs_GetFilePathOf",
+      "vfs_TFindFileName",
       "vfs_GetRelativePath",
-      "vfs_GetSubDir",
-      "vfs_LookupPath",
-      "vfs_MakeDirs",
-      "vfs_MountPath",
+      "vfs_IAddDir",
+      "vfs_TFindFileAndDir",
+      "vfs_ICreateDirectories",
+      "vfs_ReadDir",
       "vfs_NormalizeCase",
-      "vfs_OpenStream",
-      "vfs_ReadData",
+      "vfs_mopen",
+      "vfs_fread",
       "vfs_RemoveFile",
-      "vfs_ResolvePath",
       "vfs_ScanArchive",
-      "vfs_TellStream",
       "vfs_Tfopen",
-      "vfs_ToBackslashes",
-      "vfs_ToSlashes",
-      "vfs_exit",
+      "vfs_ConvertBackSlashes",
+      "vfs_ConvertSlashes",
+      "vfs_Done",
       "vfs_fgets",
       "vfs_fseek",
       "vfs_ftell",
@@ -159,7 +180,9 @@
     "machine": "runtime-vfs-stream-lifecycle"
   },
   {
-    "functions": ["vfs_OpenFastChunk"],
+    "functions": [
+      "vfs_OpenFastChunk"
+    ],
     "verdict": "machine",
     "machine": "runtime-vfs-fast-chunk-scan"
   },
@@ -192,86 +215,116 @@
   },
   {
     "functions": [
-      "m_FreeTracked",
-      "m_PoolAlloc",
-      "m_ReportGroupInfo",
-      "m_ShutdownAllocator",
+      "m_free_debug",
+      "m_pool_alloc",
+      "m_print_statistics",
+      "m_done_debug",
       "m_alloc",
       "m_init",
-      "m_is_tracked",
+      "m_is_valid_ptr",
       "m_pool_clear",
-      "m_pool_first",
+      "m_pool_ff",
       "m_pool_free",
       "m_pool_free_all",
       "m_pool_info",
-      "m_pool_next",
+      "m_pool_fn",
       "m_pool_stats"
     ],
     "verdict": "machine",
     "machine": "runtime-m-alloc-block-lifecycle"
   },
   {
-    "functions": ["tr_log", "PopErrorContext", "PushErrorContext", "fill0_42e180"],
+    "functions": [
+      "tr_log",
+      "PopErrorContext",
+      "PushErrorContext",
+      "fill0_42e180"
+    ],
     "verdict": "machine",
     "machine": "runtime-err-context-stack"
   },
   {
-    "functions": ["main_InitRuntime"],
+    "functions": [
+      "main_InitRuntime"
+    ],
     "verdict": "machine",
     "machine": "runtime-engine-lifecycle"
   },
   {
-    "functions": ["SetEmitterTextureMode"],
+    "functions": [
+      "SetEmitterTextureMode"
+    ],
     "verdict": "part-of",
     "machine": "runtime-emitter-mode-flags"
   },
   {
-    "functions": ["d3sndw_Exit"],
+    "functions": [
+      "d3sndw_Exit"
+    ],
     "verdict": "part-of",
     "machine": "runtime-d3sndw-tables"
   },
   {
-    "functions": ["tb_Close"],
+    "functions": [
+      "tb_Close"
+    ],
     "verdict": "part-of",
     "machine": "runtime-tb-timer-lifecycle"
   },
   {
-    "functions": ["txt_CompileTextResources"],
+    "functions": [
+      "txt_CompileTextResources"
+    ],
     "verdict": "part-of",
     "machine": "runtime-txt-compile"
   },
   {
-    "functions": ["tr_startup", "tr_shutdown"],
+    "functions": [
+      "tr_startup",
+      "tr_shutdown"
+    ],
     "verdict": "part-of",
     "machine": "runtime-err-context-stack"
   },
   {
-    "functions": ["SetEmitterIsTrigger"],
+    "functions": [
+      "SetEmitterIsTrigger"
+    ],
     "verdict": "part-of",
     "machine": "runtime-emitter-mode-flags"
   },
   {
-    "functions": ["SetEmitterTriggerOnce"],
+    "functions": [
+      "SetEmitterTriggerOnce"
+    ],
     "verdict": "part-of",
     "machine": "runtime-emitter-mode-flags"
   },
   {
-    "functions": ["tb_FunctionPaused"],
+    "functions": [
+      "tb_FunctionPaused"
+    ],
     "verdict": "part-of",
     "machine": "runtime-tb-callback-slots"
   },
   {
-    "functions": ["vfs_SeekFastChunkOffset"],
+    "functions": [
+      "vfs_SeekFastChunkOffset"
+    ],
     "verdict": "part-of",
     "machine": "runtime-vfs-fast-chunk-scan"
   },
   {
-    "functions": ["GetTag"],
+    "functions": [
+      "GetTag"
+    ],
     "verdict": "part-of",
     "machine": "runtime-vfs-fast-chunk-scan"
   },
   {
-    "functions": ["tb_PauseFunction"],
+    "functions": [
+      "tb_PauseFunction"
+    ],
     "verdict": "part-of",
     "machine": "runtime-tb-callback-slots"
   }

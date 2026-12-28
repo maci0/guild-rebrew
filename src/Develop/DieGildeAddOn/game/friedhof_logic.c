@@ -156,7 +156,7 @@ struct slot_tail {
 };
 #pragma pack(pop)
 
-unsigned short* gm_QueryEntities(int, int, int, ...);
+unsigned short* gm_ff_Objekt(int, int, int, ...);
 int gm_AddObjekt(int, int, int);
 int gm_SubObjectNoKill(int, int, int);
 int gm_RandomMod(unsigned short range);
@@ -1133,14 +1133,14 @@ int gv_AllocGraveyardField(unsigned char* field)
 	if (*(void**) ((char*) slot + 0x20) == 0) {
 	cleanup:
 		if (*(void**) ((char*) slot + 0x1c)) {
-			m_FreeTracked(*(void**) ((char*) slot + 0x1c));
+			m_free_debug(*(void**) ((char*) slot + 0x1c));
 			*(void**) ((char*) slot + 0x1c) = 0;
 		}
 		if (*(void**) ((char*) slot + 0x20)) {
-			m_FreeTracked(*(void**) ((char*) slot + 0x20));
+			m_free_debug(*(void**) ((char*) slot + 0x20));
 			*(void**) ((char*) slot + 0x20) = 0;
 		}
-		m_FreeTracked(slot);
+		m_free_debug(slot);
 		return 0;
 	}
 	memset(*(void**) ((char*) slot + 0x20), 0, gv_FieldEntryCapacity[entry[0x247]] * 68);
@@ -1596,14 +1596,14 @@ void gv_FreeFieldAllocs(int* slot)
 		return;
 	}
 	if (slot[7] != 0) {
-		m_FreeTracked((void*) slot[7]);
+		m_free_debug((void*) slot[7]);
 		slot[7] = 0;
 	}
 	if (slot[8] != 0) {
-		m_FreeTracked((void*) slot[8]);
+		m_free_debug((void*) slot[8]);
 		slot[8] = 0;
 	}
-	m_FreeTracked(slot);
+	m_free_debug(slot);
 }
 
 /* ADDRESS: GOLDTL 0x004f22e0 */
@@ -1838,14 +1838,14 @@ void d3sm_Destroy(int* slot)
 		return;
 	}
 	if (slot[7] != 0) {
-		m_FreeTracked((void*) slot[7]);
+		m_free_debug((void*) slot[7]);
 		slot[7] = 0;
 	}
 	if (slot[8] != 0) {
-		m_FreeTracked((void*) slot[8]);
+		m_free_debug((void*) slot[8]);
 		slot[8] = 0;
 	}
-	m_FreeTracked((void*) slot);
+	m_free_debug((void*) slot);
 }
 
 /* ADDRESS: SERVERDE 0x1000fda0 */
@@ -2968,7 +2968,7 @@ uint gv_ExAllocGraveyardWorker(void* req)
 		}
 		if (chosen == 0x300) {
 #if !GV_ADDON_CLIENT
-			LogMessageInternal(
+			err_DoLog(
 				"D:\\Develop\\DieGildeAddOn\\game\\friedhof_logic.c",
 				0x6ef,
 				"gv_ExAllocGraveyardWorker: array overflow...",
@@ -3248,29 +3248,29 @@ int gm_DecayServantHealth(char* entity)
 /* ADDRESS: GOLDDE 0x004f16f0 */
 float gv_CalcDecayReduction(char* graveyard)
 {
-	unsigned short* gm_QueryEntities(int container, int arg_count, int first_arg, ...);
+	unsigned short* gm_ff_Objekt(int container, int arg_count, int first_arg, ...);
 	int sum;
 
 	sum = 0;
-	if (gm_QueryEntities(*(int*) (graveyard + 0x5d), 2, 6, 0, 0x1ff) != 0) {
+	if (gm_ff_Objekt(*(int*) (graveyard + 0x5d), 2, 6, 0, 0x1ff) != 0) {
 		sum = 10;
 	}
-	if (gm_QueryEntities(*(int*) (graveyard + 0x5d), 2, 6, 0, 0x202) != 0) {
+	if (gm_ff_Objekt(*(int*) (graveyard + 0x5d), 2, 6, 0, 0x202) != 0) {
 		sum += 10;
 	}
-	if (gm_QueryEntities(*(int*) (graveyard + 0x5d), 2, 6, 0, 0x208) != 0) {
+	if (gm_ff_Objekt(*(int*) (graveyard + 0x5d), 2, 6, 0, 0x208) != 0) {
 		sum += 10;
 	}
-	if (gm_QueryEntities(*(int*) (graveyard + 0x5d), 2, 6, 0, 0x20d) != 0) {
+	if (gm_ff_Objekt(*(int*) (graveyard + 0x5d), 2, 6, 0, 0x20d) != 0) {
 		sum += 15;
 	}
-	if (gm_QueryEntities(*(int*) (graveyard + 0x5d), 2, 6, 0, 0x214) != 0) {
+	if (gm_ff_Objekt(*(int*) (graveyard + 0x5d), 2, 6, 0, 0x214) != 0) {
 		sum += 10;
 	}
-	if (gm_QueryEntities(*(int*) (graveyard + 0x5d), 2, 6, 0, 0x216) != 0) {
+	if (gm_ff_Objekt(*(int*) (graveyard + 0x5d), 2, 6, 0, 0x216) != 0) {
 		sum += 10;
 	}
-	if (gm_QueryEntities(*(int*) (graveyard + 0x5d), 2, 6, 0, 0x219) != 0) {
+	if (gm_ff_Objekt(*(int*) (graveyard + 0x5d), 2, 6, 0, 0x219) != 0) {
 		sum += 15;
 	}
 	return sum * 0.0125f;
@@ -3725,7 +3725,7 @@ unsigned char* gv_FindLowestCostSlot(BUILDING_RECORD* building, unsigned char li
 	if (building->slot_index.u16 == 0xffff || building->slot_index.u16 == *((unsigned short*) gm_CityEntity)) {
 		return 0;
 	}
-	if (!gm_QueryEntities(building->object_list_head.s32, 2, 4, 0x1f8, 6)) {
+	if (!gm_ff_Objekt(building->object_list_head.s32, 2, 4, 0x1f8, 6)) {
 		return 0;
 	}
 	entry = gv_FindSlotEntryFiltered(0, (char*) building, best, (void*) gm_IsSlotEntryValid, 0xff);
@@ -3863,16 +3863,16 @@ float gv_CalcSeanceBonus(char* p)
 	float v;
 
 	v = 0.0f;
-	if (gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x20f)) {
+	if (gm_ff_Objekt(*(int*) (p + 0x5d), 2, 6, 0, 0x20f)) {
 		v = 30.0f;
 	}
-	if (gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x21f)) {
+	if (gm_ff_Objekt(*(int*) (p + 0x5d), 2, 6, 0, 0x21f)) {
 		v = v + 10.0f;
 	}
-	if (gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x222)) {
+	if (gm_ff_Objekt(*(int*) (p + 0x5d), 2, 6, 0, 0x222)) {
 		v = v + 15.0f;
 	}
-	if (gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x223)) {
+	if (gm_ff_Objekt(*(int*) (p + 0x5d), 2, 6, 0, 0x223)) {
 		v = v + 25.0f;
 	}
 	v *= 0.0125f;
@@ -3897,7 +3897,7 @@ int gv_CanHireGraveyardWorker(unsigned char* building, int* count)
 	if (proto->category != 0x1d) {
 #if defined(REBREW_SERVER) && !defined(REBREW_SERVERDE)
 		/* Existing English diagnostic inferred from the server log calls. */
-		LogMessageInternal(
+		err_DoLog(
 			"D:\\Develop\\DieGildeAddOn\\game\\friedhof_logic.c",
 			22,
 			"gv_HasGravediggerRoom(): building is no graveyard",
@@ -3908,7 +3908,7 @@ int gv_CanHireGraveyardWorker(unsigned char* building, int* count)
 	}
 	if (*(int*) (building + 0x65) == 0) {
 #if defined(REBREW_SERVER) && !defined(REBREW_SERVERDE)
-		LogMessageInternal(
+		err_DoLog(
 			"D:\\Develop\\DieGildeAddOn\\game\\friedhof_logic.c",
 			33,
 			"gv_HasGravediggerRoom(): no graveyard data",
@@ -3993,23 +3993,23 @@ int gv_CalcGraveUpgradePrice(int entity, int currentTier, int targetTier, int* o
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-unsigned short* gm_QueryEntities(int container, int count, int first, ...);
+unsigned short* gm_ff_Objekt(int container, int count, int first, ...);
 
 float gv_CalcSeanceBonus(char* p)
 {
 	float v;
 
 	v = 0.0f;
-	if (gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x20f)) {
+	if (gm_ff_Objekt(*(int*) (p + 0x5d), 2, 6, 0, 0x20f)) {
 		v = 30.0f;
 	}
-	if (gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x21f)) {
+	if (gm_ff_Objekt(*(int*) (p + 0x5d), 2, 6, 0, 0x21f)) {
 		v = v + 10.0f;
 	}
-	if (gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x222)) {
+	if (gm_ff_Objekt(*(int*) (p + 0x5d), 2, 6, 0, 0x222)) {
 		v = v + 15.0f;
 	}
-	if (gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x223)) {
+	if (gm_ff_Objekt(*(int*) (p + 0x5d), 2, 6, 0, 0x223)) {
 		v = v + 25.0f;
 	}
 	v *= 0.0125f;
@@ -4070,7 +4070,7 @@ int gv_FindEntityGraveyardSlot(int entity, unsigned char** out1, void** out2)
 }
 
 #include "Develop/DieGildeAddOn/game/building_record.h"
-unsigned short* gm_QueryEntities(int container, int arg_count, int first_arg, ...);
+unsigned short* gm_ff_Objekt(int container, int arg_count, int first_arg, ...);
 
 unsigned char* gv_FindLowestCostSlot(BUILDING_RECORD* building, unsigned char lim)
 {
@@ -4081,7 +4081,7 @@ unsigned char* gv_FindLowestCostSlot(BUILDING_RECORD* building, unsigned char li
 	if (building->slot_index.u16 == 0xffff || building->slot_index.u16 == *((unsigned short*) gm_CityEntity)) {
 		return 0;
 	}
-	if (!gm_QueryEntities(building->object_list_head.s32, 2, 4, 0x1f8, 6)) {
+	if (!gm_ff_Objekt(building->object_list_head.s32, 2, 4, 0x1f8, 6)) {
 		return 0;
 	}
 	entry = gv_FindSlotEntryFiltered(0, (char*) building, best, (void*) gm_IsSlotEntryValid, 0xff);

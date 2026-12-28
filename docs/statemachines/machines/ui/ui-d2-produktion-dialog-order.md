@@ -67,7 +67,7 @@ stateDiagram-v2
 | 1 | Storage room check | automatic | `!slot_free && !ware_kind_special` | Refused | The store is full. The player sees the general no room message. | `msgbox = 1` | `d2_ShowModalMessageBox` | `0x005947de` |
 | 2 | Storage room check | automatic | `!slot_free` | Refused | The store cannot take this ware, which is of kind 0x25 or 0x17 and has its own message. What those two kinds are is not established here. | `msgbox = 2` | `d2_ShowModalMessageBox` | `0x005947f4` |
 | 3 | Storage room check | automatic |  | Ingredient check | There is room for the product, so the ingredients are checked next. |  |  | `0x005947ca` |
-| 4 | Ingredient check | automatic | `!materials_ok` | Refused | An ingredient is missing or too scarce. The player sees the missing materials message. | `msgbox = 3` | `gm_QueryEntities` `d2_ShowModalMessageBox` | `0x00594856` |
+| 4 | Ingredient check | automatic | `!materials_ok` | Refused | An ingredient is missing or too scarce. The player sees the missing materials message. | `msgbox = 3` | `gm_ff_Objekt` `d2_ShowModalMessageBox` | `0x00594856` |
 | 5 | Ingredient check | automatic |  | Search running action | All ingredients are in stock. |  | `he_StartHandlungSearch` `he_fn_Handlung` | `0x00594870` |
 | 6 | Search running action | automatic | `action_exists` | Workers assigned | A job for this ware already runs, so the picked workers join it. | `assigned = 1` | `d3snd_PlayWorkerOrderVoice` `he_AssignActionSlot` | `0x00594893` |
 | 7 | Search running action | automatic |  | Tutorial event 0x20 | No job for this ware runs yet. The tutorial is asked whether a new one may start. |  | `d2_DispatchTutorialEvent` | `0x005948af` |

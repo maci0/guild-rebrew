@@ -113,7 +113,7 @@
    ],
    "calls": [
     "gm_AccumulateTyped2",
-    "gm_QueryEntities"
+    "gm_ff_Objekt"
    ],
    "doc": "The game calls the function, which starts this dialog.",
    "src": "d2_RunBuergerrechtDialog:12"

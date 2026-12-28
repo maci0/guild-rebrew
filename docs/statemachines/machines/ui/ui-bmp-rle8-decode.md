@@ -61,7 +61,7 @@ stateDiagram-v2
 | 7 | RLE8 decode loop | pair |  | Loop test | Escape 3 to 255, literal run: code bytes are read into the buffer. An odd code reads code + 1 bytes to consume the pad byte. | `col += code` | `fread` | `gfx_GetBMPData:40` |
 | 8 | Loop test | automatic | `row < abs(height)` | RLE8 decode loop | More rows remain: read the next pair. |  |  | `gfx_GetBMPData:24` |
 | 9 | Loop test | automatic |  | Close and flip | All rows are done or end of bitmap was read: leave the loop. |  |  | `gfx_GetBMPData:24` |
-| 10 | Close and flip | automatic | `flipRows && height > 0` | Idle | Row i is swapped with row height - 1 - i for the first height / 2 rows through a temporary row allocated with tag str_gfx_tGetBMPData. | `flipped = 1`<br>`ret = 1` | `fclose` `m_alloc` `memcpy` `m_FreeTracked` | `gfx_GetBMPData:71` |
+| 10 | Close and flip | automatic | `flipRows && height > 0` | Idle | Row i is swapped with row height - 1 - i for the first height / 2 rows through a temporary row allocated with tag str_gfx_tGetBMPData. | `flipped = 1`<br>`ret = 1` | `fclose` `m_alloc` `memcpy` `m_free_debug` | `gfx_GetBMPData:71` |
 | 11 | Close and flip | automatic |  | Idle | No flip requested or the height is not positive: close the file and return 1. | `ret = 1` | `fclose` | `gfx_GetBMPData:90` |
 
 ## Events

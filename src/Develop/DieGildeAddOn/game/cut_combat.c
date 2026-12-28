@@ -10,8 +10,8 @@
 #include "DieGildeAddOn/ai/ai_storage.h"
 /* clang-format on */
 
-void* gm_QueryEntities(int, int, ...);
-void* gm_NextEntityQueryMatch(void);
+void* gm_ff_Objekt(int, int, ...);
+void* gm_fn_Objekt(void);
 
 #if !defined(REBREW_SERVER)
 /* clang-format off */
@@ -660,7 +660,7 @@ int* gm_GetUnitWeaponSpec(char* obj)
 	unsigned short* p;
 	int* r;
 
-	for (p = gm_QueryEntities(*(int*) (obj + 0x178), 1, 5); p != 0; p = gm_NextEntityQueryMatch()) {
+	for (p = gm_ff_Objekt(*(int*) (obj + 0x178), 1, 5); p != 0; p = gm_fn_Objekt()) {
 		r = gm_LookupWeaponSpec(*p);
 		if (r != 0) {
 			return r;
@@ -682,7 +682,7 @@ void* gm_GetEquippedCombatGear(void* arg1)
 	unsigned short* query;
 	int* entry;
 
-	query = gm_QueryEntities(*(int*) ((char*) arg1 + 0x178), 1, 5);
+	query = gm_ff_Objekt(*(int*) ((char*) arg1 + 0x178), 1, 5);
 	while (query != 0) {
 		entry = gm_LookupWeaponSpec(*(unsigned short*) query);
 		if (entry != 0) {
@@ -692,7 +692,7 @@ void* gm_GetEquippedCombatGear(void* arg1)
 			}
 			return entry;
 		}
-		query = gm_NextEntityQueryMatch();
+		query = gm_fn_Objekt();
 	}
 	return gm_LookupWeaponSpec(0);
 }
@@ -705,8 +705,8 @@ char* gm_FindEntityActiveItem(void* entity)
 	unsigned short* p;
 	WEAPON_SPEC* r;
 
-	for (p = (unsigned short*) gm_QueryEntities(*(int*) ((char*) entity + 0x178), 1, 5); p != 0;
-		 p = (unsigned short*) gm_NextEntityQueryMatch()) {
+	for (p = (unsigned short*) gm_ff_Objekt(*(int*) ((char*) entity + 0x178), 1, 5); p != 0;
+		 p = (unsigned short*) gm_fn_Objekt()) {
 		r = (WEAPON_SPEC*) gm_LookupWeaponSpec(*p);
 		if (r != 0) {
 			if ((r->f_58 == 1 || r->f_58 == 2) && *(int*) ((char*) p + 0x20) <= 0) {
@@ -725,7 +725,7 @@ void gm_RemoveSpecialTableItems(char* entity)
 	OBJECT_INSTANCE* p;
 	int id;
 
-	for (p = gm_QueryEntities(*(int*) (entity + 0x178), 1, 5); p != 0; p = gm_NextEntityQueryMatch()) {
+	for (p = gm_ff_Objekt(*(int*) (entity + 0x178), 1, 5); p != 0; p = gm_fn_Objekt()) {
 		id = p->type.u16;
 		if (gm_LookupWeaponSpec(id) != 0) {
 			cm_SendSellObjekt(-1, *(int*) (entity + 4), id, p->quantity, ((char) gm_ActiveTownIndex), 0);
@@ -1631,7 +1631,7 @@ void evt_WaitAndCancelScript(int id)
 	if (r != 0) {
 		evt_RequestScriptExit(r);
 	}
-	io_ClearInputState();
+	ctr_ClearMouseButtons();
 }
 
 /* ADDRESS: GOLDDETL 0x004bcf60 */
@@ -2342,7 +2342,7 @@ void cut_UpdateCombatHoverTarget(void)
 		i = *rec;
 		if (i != 0 && *(char*) (i + 0x188) != 0) {
 			if ((gm_GetEntityControlMask(*cut_ActivePlayerEntity, (char*) i) & 0x800) != 0 &&
-				(*(char*) ((char*) control_QueueBuffers.io_KeyDownTable + 0x36)) == 0) {
+				(*(char*) ((char*) control_QueueBuffers.ctr_KeyDown + 0x36)) == 0) {
 				kind = 0;
 				meta = (int*) gm_GetEquippedCombatGear((char*) i);
 				if (meta != 0) {
@@ -2398,7 +2398,7 @@ void cut_UpdateCombatHoverTarget(void)
 				 (char*) *(int*) (*(int*) &d2_HoveredSceneObject + SCENE_ENTITY_OFF)
 			 ) &
 			 0x800) == 0 ||
-			(*(char*) ((char*) control_QueueBuffers.io_KeyDownTable + 0x36)) != 0) {
+			(*(char*) ((char*) control_QueueBuffers.ctr_KeyDown + 0x36)) != 0) {
 			d2_CursorStateId = code;
 		}
 	}
@@ -2760,7 +2760,7 @@ void d2_SelectClickedCombatWorker(void)
 	if (x != 0 && ((SCENE_OBJECT_VIEW*) x)->scene_kind == 2) {
 		t = *(char**) (x + SCENE_ENTITY_OFF);
 		if ((gm_GetEntityControlMask(*me, t) & 0x800) != 0 &&
-			(*(char*) ((char*) control_QueueBuffers.io_KeyDownTable + 0x36)) == 0 &&
+			(*(char*) ((char*) control_QueueBuffers.ctr_KeyDown + 0x36)) == 0 &&
 			(e == 0 || gm_EntitiesDifferByOwnerPtr(e, t) == 0)) {
 			cut_ClearStatusOverlaySlots();
 			t[0x188] = 1;
@@ -3042,7 +3042,7 @@ char cut_DispatchTacticalOrder(char* context, char* targetEntity)
 			if (((D3_OBJECT*) sv_ClickedObjekt)->scene_kind == 2) {
 				clicked_entity_or_map = *(int*) ((char*) sv_ClickedObjekt + SCENE_ENTITY_OFF);
 				if (gm_EntitiesDifferByOwnerPtr(targetEntity, (char*) clicked_entity_or_map) != 0 ||
-					(*(char*) ((char*) control_QueueBuffers.io_KeyDownTable + 0x36)) != 0) {
+					(*(char*) ((char*) control_QueueBuffers.ctr_KeyDown + 0x36)) != 0) {
 					if (cut_AssignTargetOrder(context, targetEntity, (char*) clicked_entity_or_map, 0, 0) != -1) {
 						order_dispatched = 1;
 						goto end;
@@ -3813,7 +3813,7 @@ void cut_SetupBattleArena(COMBAT_CUTSCENE_DLG* arg)
 		h = (int) d3_FindSceneObject(0, 0x100, 0, buf);
 		if (h != 0) {
 			if (*p != -1) {
-				ent = (int) gm_QueryEntities(0, 2, 7, 1, *p);
+				ent = (int) gm_ff_Objekt(0, 2, 7, 1, *p);
 				if (ent == 0) {
 					gm_FindRecordById(*p);
 					*p = -1;
@@ -3821,16 +3821,16 @@ void cut_SetupBattleArena(COMBAT_CUTSCENE_DLG* arg)
 					goto next_cart;
 				}
 				else {
-					cargo_container = (int) gm_QueryEntities(*(int*) (ent + 0x14), 1, 0, 0x1dd);
+					cargo_container = (int) gm_ff_Objekt(*(int*) (ent + 0x14), 1, 0, 0x1dd);
 					state_count = 0;
-					m = (int) gm_QueryEntities(((OBJECT_INSTANCE*) cargo_container)->children, 1, 5);
+					m = (int) gm_ff_Objekt(((OBJECT_INSTANCE*) cargo_container)->children, 1, 5);
 					do {
 						if (m == 0) {
 							break;
 						}
 						slots[state_count] = m;
 						state_count++;
-						m = (int) gm_NextEntityQueryMatch();
+						m = (int) gm_fn_Objekt();
 					} while (state_count < 3);
 					d3_TransformPoint((void*) h, (void*) (h + 0x4c), (float*) cart_spawn_position);
 					if (*(short*) ent == 0x134) {
@@ -5602,8 +5602,8 @@ int gm_TransferAndSellAssets(char* bld1, char* bld2, char* entity, char* otherEn
 	int v;
 	int delay;
 
-	p1 = (char*) gm_QueryEntities(*(int*) (bld2 + 0x5d), 2, 6, 0, 0x116);
-	p2 = (OBJECT_INSTANCE*) gm_QueryEntities(*(int*) (bld1 + 0x5d), 2, 6, 0, 0x2a);
+	p1 = (char*) gm_ff_Objekt(*(int*) (bld2 + 0x5d), 2, 6, 0, 0x116);
+	p2 = (OBJECT_INSTANCE*) gm_ff_Objekt(*(int*) (bld1 + 0x5d), 2, 6, 0, 0x2a);
 	v = gm_AccumulateTyped2(otherEntity);
 	v = v < 0 ? 0 : v;
 	if (v >= 0x9c400) {
@@ -5612,7 +5612,7 @@ int gm_TransferAndSellAssets(char* bld1, char* bld2, char* entity, char* otherEn
 	v = (((double) cut_rnd(0x32) * 0.001 + 0.07) * v);
 	cm_RequestMoveCredits(*(int*) (entity + 4), *(int*) (otherEntity + 4), gm_ActiveTownIndex, v);
 	if (p2 != 0 && p1 != 0) {
-		match = (OBJECT_INSTANCE*) gm_QueryEntities(p2->children, 1, 5);
+		match = (OBJECT_INSTANCE*) gm_ff_Objekt(p2->children, 1, 5);
 		while (match != 0) {
 			delay = (((double) (cut_rnd(0x14) + 0x50) * 0.01) * match->quantity);
 			if (delay < 1) {
@@ -5627,7 +5627,7 @@ int gm_TransferAndSellAssets(char* bld1, char* bld2, char* entity, char* otherEn
 				0
 			);
 			v = (gm_GetSeasonPrice(match->type.u16, gm_ActiveTownIndex) * delay + v);
-			match = (OBJECT_INSTANCE*) gm_NextEntityQueryMatch();
+			match = (OBJECT_INSTANCE*) gm_fn_Objekt();
 		}
 	}
 	p1 = (char*) gm_GetEntityTableEntry(entity);
@@ -5658,13 +5658,13 @@ int cut_PlunderBuildingCarts(int* cutscene, char* building, int* attacker, int u
 	if (cut_CombatDefenderEntity == 0 || cut_CombatAttackerEntity == 0) {
 		return 0;
 	}
-	rec = (char*) gm_QueryEntities(*(int*) (building + 0x5d), 2, 6, 0, 0x116);
+	rec = (char*) gm_ff_Objekt(*(int*) (building + 0x5d), 2, 6, 0, 0x116);
 	p = (int*) ((char*) cutscene + 0x100);
 	for (i = 3; i != 0; i--) {
 		if (*p != -1) {
-			ent = (char*) gm_QueryEntities(0, 2, 7, 1, *p);
-			ent = (char*) gm_QueryEntities(*(int*) (ent + 0x14), 1, 0, 0x1dd);
-			ent = (char*) gm_QueryEntities(*(int*) (ent + 0x14), 1, 5);
+			ent = (char*) gm_ff_Objekt(0, 2, 7, 1, *p);
+			ent = (char*) gm_ff_Objekt(*(int*) (ent + 0x14), 1, 0, 0x1dd);
+			ent = (char*) gm_ff_Objekt(*(int*) (ent + 0x14), 1, 5);
 			while (ent != 0) {
 				gm_ResolveParentEntity((short*) ent);
 				v = (float) *(int*) (ent + 0xe) * scale;
@@ -5687,7 +5687,7 @@ int cut_PlunderBuildingCarts(int* cutscene, char* building, int* attacker, int u
 				}
 				total =
 					(gm_GetSeasonPrice(*(unsigned short*) ent, gm_ActiveTownIndex) * (float) soldQty + (float) total);
-				ent = (char*) gm_NextEntityQueryMatch();
+				ent = (char*) gm_fn_Objekt();
 			}
 			if (rec == 0) {
 				total = ((double) total * 0.5);
@@ -5826,10 +5826,10 @@ int d2_DrawPartyStoreItems(int x, int y, int mode)
 		if (((CombatStoreParty*) cut_ActiveBattleContext)->stores[k] == -1) {
 			continue;
 		}
-		e = (CombatStoreItem*) gm_QueryEntities(0, 2, 7, 1, ((CombatStoreParty*) cut_ActiveBattleContext)->stores[k]);
-		e = (CombatStoreItem*) gm_QueryEntities(((CombatStoreGroup*) e)->first, 1, 0, 0x1dd);
-		e = (CombatStoreItem*) gm_QueryEntities(((CombatStoreGroup*) e)->first, 1, 5);
-		for (; e != 0; e = (CombatStoreItem*) gm_NextEntityQueryMatch()) {
+		e = (CombatStoreItem*) gm_ff_Objekt(0, 2, 7, 1, ((CombatStoreParty*) cut_ActiveBattleContext)->stores[k]);
+		e = (CombatStoreItem*) gm_ff_Objekt(((CombatStoreGroup*) e)->first, 1, 0, 0x1dd);
+		e = (CombatStoreItem*) gm_ff_Objekt(((CombatStoreGroup*) e)->first, 1, 5);
+		for (; e != 0; e = (CombatStoreItem*) gm_fn_Objekt()) {
 			if (mode != 0 && (mode != 1 || e->owner != gm_LocalPlayerSlot) &&
 				(mode != 2 || e->owner == gm_LocalPlayerSlot)) {
 				continue;
@@ -6088,7 +6088,7 @@ unsigned int cut_RunCombatStartDialog(int dialogState)
 			p++;
 			i--;
 		} while (i);
-		sel = *(int*) ((int) gm_QueryEntities(0, 2, 7, 1, *(int*) (dialogState + 0x100)) + 0x24);
+		sel = *(int*) ((int) gm_ff_Objekt(0, 2, 7, 1, *(int*) (dialogState + 0x100)) + 0x24);
 		d2_SetForm(win, 1);
 		io_AppendText((char*) ((int) &str_dollar_C));
 		if (sel) {
@@ -6306,9 +6306,9 @@ void d2_ShowCombatEndCutscene(COMBAT_CUTSCENE_DLG* ctx)
 	d2_ShowStatusBanner("");
 	if (*(int*) (self + 0x10c) != -1) {
 		entity = (char*) gm_StartFilteredEntitySearch(1, 1, *(int*) (self + 0x10c));
-		rec = (OBJECT_INSTANCE*) gm_QueryEntities(*(int*) (entity + 0x5d), 2, 6, 0, 0x116);
+		rec = (OBJECT_INSTANCE*) gm_ff_Objekt(*(int*) (entity + 0x5d), 2, 6, 0, 0x116);
 		if (rec == 0) {
-			rec = (OBJECT_INSTANCE*) gm_QueryEntities(*(int*) (entity + 0x5d), 2, 6, 0, 0x2a);
+			rec = (OBJECT_INSTANCE*) gm_ff_Objekt(*(int*) (entity + 0x5d), 2, 6, 0, 0x2a);
 		}
 	}
 	if (cut_CombatActive ==
@@ -6411,7 +6411,7 @@ void d2_ShowCombatEndCutscene(COMBAT_CUTSCENE_DLG* ctx)
 	else if (side == (char*) cut_CombatDefenderEntity) {
 		io_AppendText((char*) (0x118c), *cut_CombatAttackerEntity, *(unsigned short*) (char*) cut_CombatDefenderEntity);
 		if (self[0x7c] & 1) {
-			entity = (char*) gm_QueryEntities(0, 2, 7, 1, *(int*) (self + 0x100));
+			entity = (char*) gm_ff_Objekt(0, 2, 7, 1, *(int*) (self + 0x100));
 			if (*(int*) (entity + 0x24) != 0 && gm_SearchTable67(*(int*) (*(int*) (entity + 0x24) + 0xb4)) != 0) {
 				io_AppendText((char*) (0x118d));
 			}
@@ -6495,9 +6495,9 @@ void d2_ShowCombatEndCutscene(COMBAT_CUTSCENE_DLG* ctx)
 			if (*id == -1) {
 				continue;
 			}
-			aktuell = (char*) gm_QueryEntities(0, 2, 7, 1, *id);
-			aktuell = (char*) gm_QueryEntities(*(int*) (aktuell + 0x14), 1, 0, 0x1dd);
-			aktuell = (char*) gm_QueryEntities(*(int*) (aktuell + 0x14), 1, 5);
+			aktuell = (char*) gm_ff_Objekt(0, 2, 7, 1, *id);
+			aktuell = (char*) gm_ff_Objekt(*(int*) (aktuell + 0x14), 1, 0, 0x1dd);
+			aktuell = (char*) gm_ff_Objekt(*(int*) (aktuell + 0x14), 1, 5);
 			while (aktuell != 0) {
 				if (side == (char*) cut_CombatDefenderEntity) {
 					*(int*) (aktuell + 0xa) = *(unsigned short*) (char*) cut_CombatDefenderEntity;
@@ -6517,7 +6517,7 @@ void d2_ShowCombatEndCutscene(COMBAT_CUTSCENE_DLG* ctx)
 					}
 					gm_GetSeasonPrice(*(unsigned short*) aktuell, gm_ActiveTownIndex);
 				}
-				aktuell = (char*) gm_NextEntityQueryMatch();
+				aktuell = (char*) gm_fn_Objekt();
 			}
 		}
 		warten = 1;
@@ -6560,9 +6560,9 @@ void d2_ShowCombatEndCutscene(COMBAT_CUTSCENE_DLG* ctx)
 			memset(text_buf + 1, 0, 0x3ff);
 			io_FormatTextBuffer(text_buf, 0x11a5, *(unsigned short*) (char*) cut_CombatDefenderEntity, entity);
 			d2_ShowMessageBox(text_buf, 0);
-			aktuell = (char*) gm_QueryEntities(*(int*) (entity + 0x5d), 2, 6, 0, 0x2a);
+			aktuell = (char*) gm_ff_Objekt(*(int*) (entity + 0x5d), 2, 6, 0, 0x2a);
 			if (aktuell == 0) {
-				aktuell = (char*) gm_QueryEntities(*(int*) (entity + 0x5d), 2, 6, 0, 0x116);
+				aktuell = (char*) gm_ff_Objekt(*(int*) (entity + 0x5d), 2, 6, 0, 0x116);
 			}
 			vermoegen = gm_AccumulateTyped2((char*) cut_CombatAttackerEntity);
 			if (vermoegen >= 0x9c400) {
@@ -6577,7 +6577,7 @@ void d2_ShowCombatEndCutscene(COMBAT_CUTSCENE_DLG* ctx)
 				mode
 			);
 			if (aktuell != 0 && rec != 0) {
-				item = (char*) gm_QueryEntities(*(int*) (aktuell + 0x14), 1, 5);
+				item = (char*) gm_ff_Objekt(*(int*) (aktuell + 0x14), 1, 5);
 				while (item != 0) {
 					n = *(int*) (item + 0xe) * ((cut_rnd(0x14) + 0x50) * 0.01);
 					if (n < 1) {
@@ -6602,7 +6602,7 @@ void d2_ShowCombatEndCutscene(COMBAT_CUTSCENE_DLG* ctx)
 						);
 					}
 					mode = gm_GetSeasonPrice(*(unsigned short*) item, gm_ActiveTownIndex) * n + mode;
-					item = (char*) gm_NextEntityQueryMatch();
+					item = (char*) gm_fn_Objekt();
 				}
 			}
 			d2_SetForm(screen, 1);
@@ -6720,9 +6720,9 @@ void d2_ShowCombatEndCutscene(COMBAT_CUTSCENE_DLG* ctx)
 			memset(text_buf + 1, 0, 0x3ff);
 			io_FormatTextBuffer(text_buf, 0x11a5, *(unsigned short*) (char*) cut_CombatDefenderEntity, entity);
 			d2_ShowMessageBox(text_buf, 0);
-			lager = (char*) gm_QueryEntities(*(int*) (entity + 0x5d), 2, 6, 0, 0x2a);
+			lager = (char*) gm_ff_Objekt(*(int*) (entity + 0x5d), 2, 6, 0, 0x2a);
 			if (lager == 0) {
-				lager = (char*) gm_QueryEntities(*(int*) (entity + 0x5d), 2, 6, 0, 0x116);
+				lager = (char*) gm_ff_Objekt(*(int*) (entity + 0x5d), 2, 6, 0, 0x116);
 			}
 			vermoegen = gm_AccumulateTyped2((char*) cut_CombatAttackerEntity);
 			if (vermoegen >= 0x9c400) {
@@ -6737,7 +6737,7 @@ void d2_ShowCombatEndCutscene(COMBAT_CUTSCENE_DLG* ctx)
 				mode
 			);
 			if (lager != 0 && rec != 0) {
-				item = (char*) gm_QueryEntities(*(int*) (lager + 0x14), 1, 5);
+				item = (char*) gm_ff_Objekt(*(int*) (lager + 0x14), 1, 5);
 				while (item != 0) {
 					menge = *(int*) (item + 0xe) * ((cut_rnd(0x14) + 0x50) * 0.01);
 					if (menge < 1) {
@@ -6762,7 +6762,7 @@ void d2_ShowCombatEndCutscene(COMBAT_CUTSCENE_DLG* ctx)
 						);
 					}
 					mode += gm_GetSeasonPrice(*(unsigned short*) item, gm_ActiveTownIndex) * menge;
-					item = (char*) gm_NextEntityQueryMatch();
+					item = (char*) gm_fn_Objekt();
 				}
 			}
 			d2_SetForm(screen, 1);
@@ -7044,7 +7044,7 @@ void cut_RunCombatCutscene(char* event)
 			w = (int)
 				gm_StartFilteredEntitySearch(1, 1, *(int*) (*(int*) ((int) &cut_CombatAttackerEntity + 0x1c) + 0x10c));
 			if (w != 0) {
-				v = (int) gm_QueryEntities(*(int*) (w + 0x5d), 2, 6, 0, 0x116);
+				v = (int) gm_ff_Objekt(*(int*) (w + 0x5d), 2, 6, 0, 0x116);
 			}
 			if (*&cut_PlunderedAmount > 0) {
 				if (v == 0) {

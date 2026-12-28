@@ -66,7 +66,7 @@ stateDiagram-v2
 | Odd hour and latch clear? |  | choice | Sale amounts are decided only once in every odd game hour; the latch remembers that it was done. | [Meister trade pricing latch (f_1b4 bit 0x200)](ai-meister-trade-price-latch.md) |
 | Pricing pass |  | normal | The master decides how much of each produced good it offers for sale, by margin, need of money and full storage. | [Meister trade pricing pass](ai-meister-trade-price-pass.md) |
 | Collect store lanes |  | normal | One gm_CollectBuildingStock call with mode 0, then the first cart query. |  |
-| Cart loop |  | normal | Waits for the next object from gm_QueryEntities(home +0x5d, 3, 6, 4, 0x1d, 3, owner slot). |  |
+| Cart loop |  | normal | Waits for the next object from gm_ff_Objekt(home +0x5d, 3, 6, 4, 0x1d, 3, owner slot). |  |
 | Check cart |  | choice | One cart of the query is examined: it must belong to this building, be in good condition and not be on a trip already. |  |
 | Send kind 0x10 message |  | normal | Same message as in ai_MeisterTrade: type 0x10, +0x58 cart id, +0x64 = 5, +0x5c = 100 minus cart byte +0x12. Entry: `msg_type = 0x10`. |  |
 | Unload cart |  | normal | Goods brought back are put into the store, or sold when the workshop has no use or room for them. | [Meister trade: unload one cart position](ai-meister-trade-cart-unload.md) |
@@ -86,7 +86,7 @@ stateDiagram-v2
 | 3 | Odd hour and latch clear? | automatic | `hour % 2 == 1` | Collect store lanes | The pricing was already done in this odd hour; the amounts still stand. | `price_latch = 1` |  | `0x0048b5d2` |
 | 4 | Odd hour and latch clear? | automatic |  | Collect store lanes | Even hour: no pricing, and the latch is released for the next odd hour. | `price_latch = 0` |  | `0x0048b5e6` |
 | 5 | Pricing pass | automatic |  | Collect store lanes | Sale amounts are set and the latch blocks another pricing this hour. | `price_latch = 1`<br>`priced = 1` |  | `0x0048b5d2` |
-| 6 | Collect store lanes | automatic |  | Cart loop | The master knows what lies in the store; the carts can be handled. |  | `gm_CollectBuildingStock` `gm_QueryEntities` | `0x0048b620` |
+| 6 | Collect store lanes | automatic |  | Cart loop | The master knows what lies in the store; the carts can be handled. |  | `gm_CollectBuildingStock` `gm_ff_Objekt` | `0x0048b620` |
 | 7 | Cart loop | no-more-carts |  | Idle | Every cart of the building was handled; the pass ends. | `ret = 1`<br>returns `1` |  | `0x0048b630` |
 | 8 | Cart loop | next-cart |  | Check cart | The next cart is looked at with an empty message. | `msg_type = 0`<br>`msg_skip = 0` |  | `0x0048c58f` |
 | 9 | Check cart | automatic | `!cart_for_this_building` | Cart loop | The cart belongs to another building of the owner and is left alone. |  |  | `0x0048b647` |

@@ -561,13 +561,13 @@ void d3_FreeMeshObject(char* effect)
 	if (*(int*) (effect + EFFECT_TEXTURE) != 0) {
 		d3_ReleaseTexture(*(int*) (effect + EFFECT_TEXTURE));
 	}
-	m_FreeTracked(*(void**) (effect + 0x28));
+	m_free_debug(*(void**) (effect + 0x28));
 	*(void**) (effect + 0x28) = 0;
-	m_FreeTracked(*(void**) (effect + EFFECT_BLOCK_B));
+	m_free_debug(*(void**) (effect + EFFECT_BLOCK_B));
 	*(void**) (effect + EFFECT_BLOCK_B) = 0;
-	m_FreeTracked(*(void**) (effect + EFFECT_BLOCK_C));
+	m_free_debug(*(void**) (effect + EFFECT_BLOCK_C));
 	*(void**) (effect + EFFECT_BLOCK_C) = 0;
-	m_FreeTracked(effect);
+	m_free_debug(effect);
 }
 
 #if !defined(REBREW_GOLD)

@@ -34,7 +34,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_QueryEntities found the root object (type a1, or fallback class 4 type 2)."
+      "doc": "gm_ff_Objekt found the root object (type a1, or fallback class 4 type 2)."
     },
     {
       "name": "diagramOk",
@@ -247,7 +247,7 @@
       "guard": "!haveRoot",
       "calls": [
         "d2_DispatchTutorialInput",
-        "gm_QueryEntities"
+        "gm_ff_Objekt"
       ],
       "src": "0x0059aa98",
       "doc": "The building has no upgrade root object."
@@ -317,7 +317,7 @@
       "guard": "tutEvent",
       "calls": [
         "d2_DispatchTutorialEvent",
-        "gm_QueryEntities"
+        "gm_ff_Objekt"
       ],
       "src": "0x0059abc9",
       "doc": "The player clicks an upgrade and the tutorial allows the click."

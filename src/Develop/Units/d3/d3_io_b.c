@@ -220,12 +220,12 @@ void* d3_ParseMatDone(void*, void*);
 #if defined(REBREW_GOLDDETL)
 void d3_FinalizeMeshSection(int, void*);
 #endif
-int vfs_ReadData(char* buf, int size, int count, char* stream);
+int vfs_fread(char* buf, int size, int count, char* stream);
 
 #if !defined(REBREW_GOLD)
 int vfs_ReadDwordTL(void* stream, void* dst);
 #endif
-void ReportMessage(const char*);
+void err_Inform(const char*);
 
 #if !defined(REBREW_GOLD)
 void d3_AdvanceMatSlot(void* unused, void* a);
@@ -398,7 +398,7 @@ int GetTag(void* h)
 {
 	int c;
 
-	if (vfs_ReadData((char*) &h, 1, 1, h) == 0) {
+	if (vfs_fread((char*) &h, 1, 1, h) == 0) {
 		return 0x2b;
 	}
 	c = *(signed char*) &h;
@@ -923,7 +923,7 @@ void BFGetSpace(void* stream, char* out)
 /* ADDRESS: GOLDDE 0x0044f7d0 */
 int vfs_SkipDword(void* stream)
 {
-	return vfs_ReadData((char*) &stream, 4, 1, stream);
+	return vfs_fread((char*) &stream, 4, 1, stream);
 }
 
 #if defined(REBREW_GOLD) && !defined(REBREW_GOLDDE)
@@ -979,7 +979,7 @@ void LoadBF(void* magic, int info)
 	int v;
 
 	h = magic;
-	vfs_ReadData((char*) &magic, 4, 1, h);
+	vfs_fread((char*) &magic, 4, 1, h);
 	if (GetTag(h) == 0x2e) {
 		READ_DWORD(h, &v);
 		LoadBFHelper(h, (int*) ((char*) bgftable), 7, (void*) info);
@@ -1029,14 +1029,14 @@ char* d3_LoadBinaryAnimStream(char* path, char* name, char loop)
 	has_vertex_chunks = 1;
 	stream = vfs_Tfopen(path, ANIM_STR_RB, vfs_RootDir);
 	if (stream != 0) {
-		vfs_ReadData(stream_header_bytes, 4, 1, stream);
+		vfs_fread(stream_header_bytes, 4, 1, stream);
 		token = GetTag(stream);
 		if (token == 0x30) {
 			vfs_ReadDwordTL(stream, &i);
 			if (GetTag(stream) == 1) {
 				vfs_ReadDwordTL(stream, &i);
 				if ((unsigned int) i > 0xabcd0001) {
-					CloseVfsStream(stream);
+					vfs_fclose(stream);
 					return 0;
 				}
 			}
@@ -1126,7 +1126,7 @@ char* d3_LoadBinaryAnimStream(char* path, char* name, char loop)
 								}
 							}
 							else if (vertex_count_override == -1 && animation->vertex_count != vertex_count) {
-								ReportMessage(ANIM_VERTEX_COUNT_ERROR);
+								err_Inform(ANIM_VERTEX_COUNT_ERROR);
 							}
 						}
 						token = GetTag(stream);
@@ -1171,7 +1171,7 @@ char* d3_LoadBinaryAnimStream(char* path, char* name, char loop)
 						vertex_base += vertex_count;
 						token = GetTag(stream);
 						if (token != 0x28) {
-							ReportMessage(ANIM_VERTEX_END_TOKEN_ERROR);
+							err_Inform(ANIM_VERTEX_END_TOKEN_ERROR);
 						}
 						else {
 							token = GetTag(stream);
@@ -1188,7 +1188,7 @@ char* d3_LoadBinaryAnimStream(char* path, char* name, char loop)
 							token = GetTag(stream);
 						}
 						if (token != 0x28) {
-							ReportMessage(ANIM_UV_END_TOKEN_ERROR);
+							err_Inform(ANIM_UV_END_TOKEN_ERROR);
 						}
 						else {
 							token = GetTag(stream);
@@ -1229,7 +1229,7 @@ char* d3_LoadBinaryAnimStream(char* path, char* name, char loop)
 				token = GetTag(stream);
 			}
 			if (token != 0x2f) {
-				ReportMessage(ANIM_CHUNK_END_TOKEN_ERROR);
+				err_Inform(ANIM_CHUNK_END_TOKEN_ERROR);
 			}
 			if (animation != 0) {
 				if (vertex_count_override >= 0) {
@@ -1321,12 +1321,12 @@ char* d3_LoadBinaryAnimStream(char* path, char* name, char loop)
 						ANIM_FRAMES(animation)[i].wpoints[j].y = (char) ((double) (vec2.y * 255.0f) / vec.y);
 						ANIM_FRAMES(animation)[i].wpoints[j].z = (char) ((double) (vec2.z * 255.0f) / vec.z);
 					}
-					m_FreeTracked(ANIM_FRAMES(animation)[i].points);
+					m_free_debug(ANIM_FRAMES(animation)[i].points);
 					ANIM_FRAMES(animation)[i].points = 0;
 				}
 			}
 		}
-		CloseVfsStream(stream);
+		vfs_fclose(stream);
 	}
 	return (char*) animation;
 }

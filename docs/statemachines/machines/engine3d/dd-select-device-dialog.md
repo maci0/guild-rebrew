@@ -53,9 +53,9 @@ stateDiagram-v2
 | 2 | Choosing driver and device | driver-changed | `sel != last` | Choosing driver and device | Another graphics card was picked. A temporary DirectDraw object is created for it, its Direct3D devices are enumerated into the device list, and the object is released. | `last = sel` | `DirectDrawCreate` `QueryInterface` `EnumDevices` `Release` `SendMessageA` | `dd_SelectDeviceDialogProc:22` |
 | 3 | Choosing driver and device | ok |  | Choosing driver and device | OK only posts a close request to the dialog. |  | `PostMessageA` | `dd_SelectDeviceDialogProc:82` |
 | 4 | Choosing device only | ok |  | Choosing device only | OK only posts a close request to the dialog. |  | `PostMessageA` | `dd_SelectDeviceDialogProc:82` |
-| 5 | Choosing driver and device | close | `key_ok` | Closed | The driver GUID is stored as dd_Guid and the device GUID as d3d_Guid. A driver or device without a GUID is stored as all zeros. | `saved = 1` | `io_OpenRegistryKey` `d3_FormatGuid` `io_WriteRegistryString` `io_CloseRegistryKey` `ShowCursor` `EndDialog` | `dd_SelectDeviceDialogProc:152` |
-| 6 | Choosing device only | close | `key_ok` | Closed | Only the device GUID is stored as d3d_Guid. The driver entry is left alone. | `saved = 1` | `io_OpenRegistryKey` `d3_FormatGuid` `io_WriteRegistryString` `io_CloseRegistryKey` `ShowCursor` `EndDialog` | `dd_SelectDeviceDialogProc:166` |
-| 7 | any state | close |  | Closed | Key handle 0: the dialog closes without writing. io_OpenRegistryKey never returns 0 (failure is -1), so this path is not reached in practice. |  | `ShowCursor` `EndDialog` | `dd_SelectDeviceDialogProc:182` |
+| 5 | Choosing driver and device | close | `key_ok` | Closed | The driver GUID is stored as dd_Guid and the device GUID as d3d_Guid. A driver or device without a GUID is stored as all zeros. | `saved = 1` | `cfg_OpenConfig` `d3_FormatGuid` `cfg_SetString` `cfg_CloseConfig` `ShowCursor` `EndDialog` | `dd_SelectDeviceDialogProc:152` |
+| 6 | Choosing device only | close | `key_ok` | Closed | Only the device GUID is stored as d3d_Guid. The driver entry is left alone. | `saved = 1` | `cfg_OpenConfig` `d3_FormatGuid` `cfg_SetString` `cfg_CloseConfig` `ShowCursor` `EndDialog` | `dd_SelectDeviceDialogProc:166` |
+| 7 | any state | close |  | Closed | Key handle 0: the dialog closes without writing. cfg_OpenConfig never returns 0 (failure is -1), so this path is not reached in practice. |  | `ShowCursor` `EndDialog` | `dd_SelectDeviceDialogProc:182` |
 
 ## Events
 
@@ -73,7 +73,7 @@ stateDiagram-v2
 | `device_only` | input | bool | 0 |  | DialogArgument4 is nonzero: a DirectDraw object already exists and only the device is chosen. |
 | `sel` | input | int | 0 | 0..7 | Selected index of the driver combo. |
 | `last` | internal | int | -1 | -1..7 | dd_LastDriver: driver index whose devices are listed. |
-| `key_ok` | input | bool | 1 |  | The key handle from io_OpenRegistryKey(dd_vesa, 2) is not 0. io_OpenRegistryKey returns -1 on failure, never 0, so this test always passes: on failure the writes go to handle -1 and fail. |
+| `key_ok` | input | bool | 1 |  | The key handle from cfg_OpenConfig(dd_vesa, 2) is not 0. cfg_OpenConfig returns -1 on failure, never 0, so this test always passes: on failure the writes go to handle -1 and fail. |
 | `saved` | output | bool | 0 |  | The choices were written to the registry. |
 
 ## Sources

@@ -981,7 +981,7 @@ char d3sm_DrawMeshTriangles(D3SM_MESH_OBJ* object, D3SM_VIEWPORT_CTX* map)
 		d3_RasterizeHeightTriangle(uvs, depths, c->f28, width, flagbyte, c->f24, steps);
 	}
 
-	m_FreeTracked(pts);
+	m_free_debug(pts);
 	return 1;
 }
 
@@ -1576,14 +1576,14 @@ void d3sm_Destroy(char* object)
 	}
 #endif
 	if (*(void**) (object + 0x24)) {
-		m_FreeTracked(*(void**) (object + 0x24));
+		m_free_debug(*(void**) (object + 0x24));
 		*(void**) (object + 0x24) = 0;
 	}
 	if (*(void**) (object + 0x28)) {
-		m_FreeTracked(*(void**) (object + 0x28));
+		m_free_debug(*(void**) (object + 0x28));
 		*(void**) (object + 0x28) = 0;
 	}
-	m_FreeTracked(object);
+	m_free_debug(object);
 }
 
 /* ADDRESS: GOLD 0x0045efb0 */

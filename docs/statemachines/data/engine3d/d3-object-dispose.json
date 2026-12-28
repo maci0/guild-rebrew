@@ -158,7 +158,7 @@
       "to": "callbacks-run",
       "event": "step",
       "calls": [
-        "m_FreeTracked"
+        "m_free_debug"
       ],
       "doc": "The object's owner (for example a building binding) is told the object is going away, and its extension block is freed.",
       "src": "d3_DisposeObject:21"
@@ -182,7 +182,7 @@
         "d3_UnregisterObject",
         "d3_EnumObjectsUniverse",
         "d3_CleanupObjectAuxSlots",
-        "m_FreeTracked"
+        "m_free_debug"
       ],
       "doc": "List removal needs in_list. Scene kind 8 clears matching aux slots on all objects matching visit mask 0xc0. Mask 0x1 of zusatz_flag cleans the object's own aux slots. The +0x1e8 block is freed.",
       "src": "d3_DisposeObject:40"
@@ -207,7 +207,7 @@
       "calls": [
         "d3snd_DisposalUpdate",
         "FreeObjectMemory",
-        "m_FreeTracked",
+        "m_free_debug",
         "d3_SelectSceneContext"
       ],
       "doc": "The sound voice at +0x210 is stopped, draw data is released, the object is freed and the saved context is selected again after a foreign universe.",

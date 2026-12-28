@@ -53,7 +53,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not running | enter |  | Slot list loop | The save screen is built: title, scrollable slot list and the existing saves. The first two rows are greyed out, so the player cannot save into them (reason not visible here). | `close_requested = 0`<br>`saved_slot = -1` | `d2_LoadForm` `d2_PositionFormWindows` `d2_CenterForm` `d2_SetForm` `d2_InitWindowBounds` `io_AppendText` `d2_PopulateSaveSlotList` `d2_SetElementEnabled` | `d2_RunSaveGameDialog:19` |
 | 1 | Slot list loop | right-click |  | Slot list loop | The player dismisses the dialog with the right mouse button. Nothing is sent. | `close_requested = 1` |  | `d2_RunSaveGameDialog:44` |
-| 2 | Slot list loop | click-slot | `!list_busy` | Editing slot name | The player clicks a free or used slot row. The row text is replaced by an input field for the save name. Clicks are ignored while the list is being scrolled. |  | `vfs_LookupPath` `d2_SetSlotVisibility` `d2_EditSlotTextInput` | `d2_RunSaveGameDialog:91` |
+| 2 | Slot list loop | click-slot | `!list_busy` | Editing slot name | The player clicks a free or used slot row. The row text is replaced by an input field for the save name. Clicks are ignored while the list is being scrolled. |  | `vfs_TFindFileAndDir` `d2_SetSlotVisibility` `d2_EditSlotTextInput` | `d2_RunSaveGameDialog:91` |
 | 3 | Editing slot name | name-cancelled |  | Slot list loop | The player aborts typing; the row is shown again with its old text, nothing is saved and the slot scan stops. |  | `d2_SetSlotVisibility` | `d2_RunSaveGameDialog:116` |
 | 4 | Editing slot name | name-entered | `file_exists` | Overwrite question | A save file for this slot already exists, so the player must confirm before it is replaced. |  | `d2_ConfirmTextIdMessageBox` | `d2_RunSaveGameDialog:119` |
 | 5 | Editing slot name | name-entered |  | Slot list loop | The slot was empty: a wait box appears, the game is written to the slot with the typed name, and the screen is marked to close. | `saved_slot = slot`<br>`close_requested = 1` | `d2_OpenMessageBox` `ls_SaveGame` `d2_DestroyForm` `d2_SetSlotVisibility` | `d2_RunSaveGameDialog:120` |
@@ -81,7 +81,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `slot` | input | int | 2 | 2..15 | Index of the clicked slot row. Rows 0 and 1 are disabled on entry. |
 | `list_busy` | input | bool | 0 |  | Window state field of the slot list window is nonzero (scrollbar interaction). Blocks slot clicks. |
-| `file_exists` | input | bool | 0 |  | vfs_LookupPath found the save file for the slot name. |
+| `file_exists` | input | bool | 0 |  | vfs_TFindFileAndDir found the save file for the slot name. |
 | `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. |
 | `saved_slot` | output | int | -1 |  | ls_SaveSlotIndex written by the save, -1 when nothing was saved. |
 

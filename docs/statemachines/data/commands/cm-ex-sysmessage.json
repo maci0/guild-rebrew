@@ -318,7 +318,7 @@
       ],
       "calls": [
         "gm_StartFilteredEntitySearch",
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "d3_UpdateBuildingView"
       ],
       "src": "0x004c9698",
@@ -379,7 +379,7 @@
         "status = 1"
       ],
       "src": "0x004c9704",
-      "doc": "The server sends each connected player its index in the connection loop at game start (ServerMainThread:190). What the client uses the value for was not traced."
+      "doc": "The server sends each connected player its index in the connection loop at game start (ServerMainThread:175). What the client uses the value for was not traced."
     },
     {
       "from": "t7",

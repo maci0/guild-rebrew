@@ -346,7 +346,7 @@ int d2_RunCardGameDialog(void)
 	geld = gm_AmountToUnits(gm_CalcPersonWealth(gm_LocalPlayerSlot), gm_ActiveTownIndex);
 	if (gm_RandomFloat01() < spieler_eintrag->f_60 && gameClock.time.parts.hour > 11 && geld >= 10000) {
 		spieler_eintrag->f_60 = spieler_eintrag->f_60 * 0.66f - 0.1f;
-		(*(unsigned char*) ((char*) &control_QueueBuffers.io_KeyDownTable + 0x1e)) = 0;
+		(*(unsigned char*) ((char*) &control_QueueBuffers.ctr_KeyDown + 0x1e)) = 0;
 		if (!d2_OpenPokerDialog()) {
 			return 0;
 		}
@@ -674,7 +674,7 @@ int d2_RunCardGameDialog(void)
 	io_AppendText(text_buf);
 	while (main_RunFrameLoop((void*) d2_RunCardGameDialog, 0x777c7)) {
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) ||
-			(*(unsigned char*) ((char*) &control_QueueBuffers.io_KeyDownTable + 0x1))) {
+			(*(unsigned char*) ((char*) &control_QueueBuffers.ctr_KeyDown + 0x1))) {
 			d2_DialogCloseRequested = 1;
 		}
 	}

@@ -32,13 +32,13 @@ Machine: [AI method 0x40 Domizil (pick)](machines/ai/ai-start-domizil.md), [AI m
 
 Creating a cart walks up its parent chain to find the building it stands in. If the chain reaches a person instead, the loop resolves the same id forever and the game hangs; the server build logs "Karren in Spieler erzeugt?!?" (cart created inside a player) on every pass.
 
-Machine: [Karren (cart) object setup](machines/game-core/gm-alloc-karren-spawn.md) · Evidence: `gm_AllocObjekt:169`, `gm_AllocObjekt:182`, `GOLDTL 0x00503259` · Basis: byte-verified C source
+Machine: [Karren (cart) object setup](machines/game-core/gm-alloc-karren-spawn.md) · Evidence: `gm_AllocObjekt:159`, `gm_AllocObjekt:172`, `GOLDTL 0x00503259` · Basis: byte-verified C source
 
 ### The 17th dynasty leaves a half-built person
 
 Creating a 17th dynasty fails only after a person slot has been claimed. By the time gm_AllocSpieler sees that the dynasty counter is already 16 and returns 0xffff, it has written the slot's index, id and traits and raised the character count, so a half-built person stays in the people table.
 
-Machine: [gm_AllocSpieler creation sequence](machines/game-core/gm-alloc-spieler-sequence.md) · Evidence: `gm_AllocSpieler:87`, `gm_AllocSpieler:368` · Basis: byte-verified C source
+Machine: [gm_AllocSpieler creation sequence](machines/game-core/gm-alloc-spieler-sequence.md) · Evidence: `gm_AllocSpieler:82`, `gm_AllocSpieler:363` · Basis: byte-verified C source
 
 ### A ransom cap that rolls again
 
@@ -50,7 +50,7 @@ Machine: [Loesegeld dialog](machines/ui/ui-d2-loesegeld-dialog.md) · Evidence: 
 
 One click in the equipment dialog can hand a worker two weapons. After handing out a weapon from the building's store, the same click also scans the trade cart slots and hands out a selected cart weapon, without the store path's "already armed" test.
 
-Machine: [Worker equipment dialog](machines/ui/ui-d2-equipment-dialog.md) · Evidence: `d2_RunEquipmentDialog:84`, `d2_RunEquipmentDialog:122` · Basis: byte-verified C source
+Machine: [Worker equipment dialog](machines/ui/ui-d2-equipment-dialog.md) · Evidence: `d2_RunEquipmentDialog:83`, `d2_RunEquipmentDialog:121` · Basis: byte-verified C source
 
 ### Twice the friendship at the regulars' table
 
@@ -140,7 +140,7 @@ Machine: [Player Stammtisch dialog](machines/ui/ui-d2-player-stammtisch-dialog.m
 
 In GoldTL, the computer dynasty can gain the quoted cost of a curse. Its run callback sends a transfer from the caster to destination -1 with the amount negated, and the debit handler subtracts that negative amount from the caster's balance.
 
-Machine: [AI method 0x45 Verfluchen](machines/ai/ai-method-verfluchen.md) · Evidence: `GOLDTL 0x004abb47`, `ai_RunVerfluchen:5`, `cm_ExTransferCurrencyNoKill:1`, `gm_SubObjectNoKill:36` · Basis: read in the shipped program's code
+Machine: [AI method 0x45 Verfluchen](machines/ai/ai-method-verfluchen.md) · Evidence: `GOLDTL 0x004abb47`, `ai_RunVerfluchen:5`, `cm_ExTransferCurrencyNoKill:1`, `gm_SubObjectNoKill:31` · Basis: read in the shipped program's code
 
 ### A late storm writes past the weather tables
 
@@ -810,7 +810,7 @@ Machine: [Town chronicle reader](machines/events/history-text-reader.md) · Evid
 
 When a saved network game is started, the server receives the savegame from the host and then sends it to every player, the host included. The start phase marks every active connection as a download target, and nothing clears the host's mark before the relay.
 
-Machine: [ServerMainThread phases](machines/server/server-main-thread-phases.md) · Evidence: `ServerMainThread:157`, `ServerMainThread:222`, `ServerMainThread:302` · Basis: byte-verified C source
+Machine: [ServerMainThread phases](machines/server/server-main-thread-phases.md) · Evidence: `ServerMainThread:142`, `ServerMainThread:207`, `ServerMainThread:277` · Basis: byte-verified C source
 
 ### The stink bomb also halves production
 
@@ -1092,7 +1092,7 @@ Machine: [Command ids 0x40 to 0x5f](machines/commands/cm-command-dispatch-40-5f.
 
 The town-to-town handler can choose a random transporter stop in the source building and calculate its position. The walk request uses the grid coordinates computed earlier instead of the new position.
 
-Machine: [Transport stepper, Stadt to Stadt (type 3)](machines/actions/he-transport-stadt-stadt.md) · Evidence: `GOLDTL 0x0055e0eb`, `GOLDTL 0x0055e101`, `GOLDTL 0x0055e141`, `he_TransportStadtStadt:72` · Basis: read in the shipped program's code
+Machine: [Transport stepper, Stadt to Stadt (type 3)](machines/actions/he-transport-stadt-stadt.md) · Evidence: `GOLDTL 0x0055e0eb`, `GOLDTL 0x0055e101`, `GOLDTL 0x0055e141`, `he_TransportStadtStadt:68` · Basis: read in the shipped program's code
 
 ### Daylight transitions draw lamp offsets from the game RNG
 

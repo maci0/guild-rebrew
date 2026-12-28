@@ -143,8 +143,8 @@ D3_TEX_STATUSDATA d3_tex_StatusData;
 extern volatile int gm_GameTicks;
 extern unsigned char d3_TextureMipSkip;
 
-int vfs_ResolvePath(int path, int root, int a3, int a4);
-struct VFS_DIR* vfs_FindPathNode(char* path, struct VFS_DIR* root);
+int vfs_TFindFileName(int path, int root, int a3, int a4);
+struct VFS_DIR* vfs_TFindDir(char* path, struct VFS_DIR* root);
 
 void d3_ReleaseTexture(D3_TEXTURE* texture);
 D3_TEXTURE* d3_LoadOrReuseTexture(char* name, D3_TEXTURE_STYLE style, unsigned int flags, unsigned int control);
@@ -253,7 +253,7 @@ void d3_ShutdownSurfaceCache(void)
 			slot->width = 0;
 		}
 	}
-	m_FreeTracked(d3_SurfaceCacheSlots);
+	m_free_debug(d3_SurfaceCacheSlots);
 	d3_SurfaceCacheSlots = 0;
 	d3_SurfaceCacheCapacity = 0;
 	d3_SurfaceCacheUsed = 0;
@@ -456,7 +456,7 @@ char* d3_ResolveTexturePath(char* name)
 	strcpy(buf, "*");
 	strcat(buf, name);
 	strcat(buf, ".BMP");
-	return (char*) vfs_ResolvePath(
+	return (char*) vfs_TFindFileName(
 		(int) buf,
 		d3_tex_StatusData.d3_TextureRootDir,
 		(int) vfs_RootDir,
@@ -515,7 +515,7 @@ void d3_InitTextures(unsigned int texture_slot_count, int default_mip_levels)
 /* ADDRESS: GOLDDETL 0x00451010 */
 void d3_SetTextureRootPath(char* path)
 {
-	d3_tex_StatusData.d3_TextureRootDir = (int) vfs_FindPathNode(path, vfs_RootDir);
+	d3_tex_StatusData.d3_TextureRootDir = (int) vfs_TFindDir(path, vfs_RootDir);
 }
 
 #ifdef REBREW_GOLD
@@ -540,7 +540,7 @@ void d3_ReleaseTextureData(D3_TEXTURE* texture)
 		}
 	}
 	if (texture->pixels) {
-		m_FreeTracked(texture->pixels);
+		m_free_debug(texture->pixels);
 		texture->pixels = 0;
 	}
 }
@@ -709,18 +709,18 @@ void d3_ReleaseAllRenderTextures(void)
 			d3_ReleaseTexture(texture);
 		}
 	}
-	m_FreeTracked(d3_TextureBank);
+	m_free_debug(d3_TextureBank);
 	d3_TextureBank = 0;
 #ifdef REBREW_GOLD
 	for (texture_index = 0; texture_index < d3_HiColorTextureCount; texture_index++) {
-		m_FreeTracked(d3_HiColorTextureBank[texture_index].shades);
+		m_free_debug(d3_HiColorTextureBank[texture_index].shades);
 		d3_HiColorTextureBank[texture_index].shades = 0;
 	}
 #endif
 	d3_tex_StatusData.d3_TextureRootDir = 0;
 #ifdef REBREW_GOLD
 	if (d3_HiColorTextureCapacity > 0) {
-		m_FreeTracked(d3_HiColorTextureBank);
+		m_free_debug(d3_HiColorTextureBank);
 		d3_HiColorTextureBank = 0;
 	}
 	d3_HiColorTextureCount = 0;
@@ -926,7 +926,7 @@ void d3_LoadTexturePaletteBmp(const char* name, void* tex)
 			texture->pixels[texture->width * i + compactCount] = remap[tempPixels[texture->width * i + compactCount]];
 		}
 	}
-	m_FreeTracked(tempPixels);
+	m_free_debug(tempPixels);
 }
 
 #endif
@@ -1495,7 +1495,7 @@ void d3_LoadTextureSurface(D3_TEXTURE* texture, unsigned char reload)
 					texture->handle = 0;
 				}
 				if (reload && texture->pixels != 0) {
-					m_FreeTracked(texture->pixels);
+					m_free_debug(texture->pixels);
 					texture->pixels = 0;
 				}
 				if (texture->source != 0 && texture->name[0] != '*') {
@@ -1545,7 +1545,7 @@ void d3_LoadTextureSurface(D3_TEXTURE* texture, unsigned char reload)
 				texture->handle = 0;
 			}
 			if (!reload && texture->pixels != 0) {
-				m_FreeTracked(texture->pixels);
+				m_free_debug(texture->pixels);
 			}
 			texture->pixels = 0;
 			if (texture->name[0] == '*') {

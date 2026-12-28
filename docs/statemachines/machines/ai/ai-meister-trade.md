@@ -91,7 +91,7 @@ stateDiagram-v2
 | Pricing pass |  | normal | The master decides how much of each finished good he wants to sell. The amounts go into the sell quantities (+0x44) in ai_ProductionGoodsPlans. | [Meister trade pricing pass](ai-meister-trade-price-pass.md) |
 | Collect store lanes |  | normal | The master looks at what lies in the building's store. gm_CollectBuildingStock is called twice for the home building, with mode 1 and mode 0. |  |
 | Mark store lanes |  | normal | For each resource request with (flags & 6) != 0 whose store object exists and has field +0x1c != 4, an attribute change sets it to 4. For home building categories 0x0b, 0x0c and 0x0d, each goods plan with (flags & 6) == 0 whose store object has field +0x1c != 0 gets it set to 0. |  |
-| Cart loop |  | normal | Waits for the next object from gm_QueryEntities(home +0x5d, 3, 6, 4, 0x1d, 3, owner slot). |  |
+| Cart loop |  | normal | Waits for the next object from gm_ff_Objekt(home +0x5d, 3, 6, 4, 0x1d, 3, owner slot). |  |
 | Check cart |  | choice | One cart of the query is examined: it must belong to this building, be in good condition and not be on a trip already. |  |
 | Send cart to repair (kind 0x10) |  | normal | The cart is sent for repair (HE_REPARATUR) and does not trade this time. The message carries the cart id at +0x58 and the missing condition 100 - cart byte +0x12 at +0x5c, is due 10 time units later (gm_AddTime) and has +0x64 = 5. The loop then advances without the query resync. Entry: `msg_type = 0x10`. |  |
 | Unload cart |  | normal | Every cart goods position is moved into the store or sold. | [Meister trade: unload one cart position](ai-meister-trade-cart-unload.md) |
@@ -119,7 +119,7 @@ stateDiagram-v2
 | 7 | Odd hour and latch clear? | automatic |  | Collect store lanes | Even hour: no pricing, and the latch is released for the next odd hour. | `price_latch = 0` |  | `0x00489ebd` |
 | 8 | Pricing pass | automatic |  | Collect store lanes | Sale amounts are set and the latch blocks another pricing this hour. | `price_latch = 1`<br>`priced = 1` |  | `0x00489eaf` |
 | 9 | Collect store lanes | automatic |  | Mark store lanes | The master knows what lies in the store. |  | `gm_CollectBuildingStock` | `0x00489eda` |
-| 10 | Mark store lanes | automatic |  | Cart loop | The store lanes are marked as resource or goods lanes; the carts can be handled. |  | `gm_QueryEntities` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` | `0x0048a03a` |
+| 10 | Mark store lanes | automatic |  | Cart loop | The store lanes are marked as resource or goods lanes; the carts can be handled. |  | `gm_ff_Objekt` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` | `0x0048a03a` |
 | 11 | Cart loop | no-more-carts |  | Idle | The building has no more carts; the trade pass is over. | `ret = 1`<br>returns `1` |  | `0x0048a04a` |
 | 12 | Cart loop | next-cart |  | Check cart | The next cart is looked at with an empty message. | `msg_type = 0`<br>`msg_skip = 0` |  | `0x0048b205` |
 | 13 | Check cart | automatic | `!cart_for_this_building` | Cart loop | The cart belongs to another building of the owner and is left alone. |  |  | `0x0048a061` |
@@ -151,7 +151,7 @@ stateDiagram-v2
 | Event | Label | Notes |
 | --- | --- | --- |
 | `call-trade` | ai_MeisterTrade(o, bld) | One call from a building master routine. |
-| `next-cart` | next cart found | gm_QueryEntities or gm_NextEntityQueryMatch returns another cart object of the home building. |
+| `next-cart` | next cart found | gm_ff_Objekt or gm_fn_Objekt returns another cart object of the home building. |
 | `no-more-carts` | cart query returns 0 | The cart query is exhausted. |
 | `call-lager-trade` | ai_CalcMeisterLager trade choice | The Lager (warehouse) master reaches its trade step. |
 | `call-buy-stall-goods` | ai_UpgradeMasterBuilding(actor) | One call from a building master routine. |

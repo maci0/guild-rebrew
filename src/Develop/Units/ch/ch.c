@@ -307,7 +307,7 @@ void d3_UpdateObjectLighting(char* model);
 void ch_SetVisible(char* character, int visible)
 {
 	if (character == 0 || *(int*) (character + 0x34) == 0) {
-		ReportMessage("ch_SetVisible(): invalid character");
+		err_Inform("ch_SetVisible(): invalid character");
 		return;
 	}
 	d3_SetSubtreeVisible(*(void**) (character + 0x34), visible);
@@ -359,7 +359,7 @@ void ch_SetVisible(char* e, int on)
 		ch_Updatelowpoly(e);
 		return;
 	}
-	ReportMessage("ch_SetVisible(): invalid character");
+	err_Inform("ch_SetVisible(): invalid character");
 }
 #endif
 
@@ -838,7 +838,7 @@ int ch_DestroyCharacter(char* obj)
 			if (*(int*) (obj + 0x124) != 0) {
 				ch_FreeAuxData(obj);
 			}
-			m_FreeTracked(obj);
+			m_free_debug(obj);
 			return 1;
 		}
 	}
@@ -867,8 +867,8 @@ void* ch_Create(void)
 		((CH_CHARACTER_RECORD*) p)->f_0 = i;
 		return p;
 	}
-	m_FreeTracked(p);
-	ReportMessage("ch_Create:Too many characters!");
+	m_free_debug(p);
+	err_Inform("ch_Create:Too many characters!");
 	return 0;
 }
 
@@ -1092,7 +1092,7 @@ void ch_Updatelowpoly(char* character)
 				}
 				sprintf(path, "lowpolycharacter/%s/%s_%s_LOW.baf", character + 0x230, "gehen", character + 0x230);
 				sprintf(name, "%s_%s_LOW.baf", "gehen", character + 0x230);
-				vfs_ToSlashes(name);
+				vfs_ConvertSlashes(name);
 				memset(&opt, 0, sizeof(opt));
 				opt.queue = 1;
 				*(int*) &opt = 0;
@@ -1156,7 +1156,7 @@ void evt_LogScriptError(char*, int, const char*);
 
 void d3_GetFloorHeight(char*, float*, int, int*, int*, float*);
 
-void vfs_ToSlashes(char*);
+void vfs_ConvertSlashes(char*);
 
 D3_OBJECT* d3_CreateSceneModelObject(D3_OBJECT*, float*, float*, char*);
 void d3_InvalidateObject(char*, int);
@@ -1252,7 +1252,7 @@ void ch_Updatelowpoly(char* obj)
 				}
 				sprintf(path, "lowpolycharacter/%s/%s_%s_LOW.baf", obj + 0x230, "gehen", obj + 0x230);
 				sprintf(ani, "%s_%s_LOW.baf", "gehen", obj + 0x230);
-				vfs_ToSlashes(ani);
+				vfs_ConvertSlashes(ani);
 				memset(&opt, 0, sizeof(opt));
 				opt.queue = 1;
 				*(int*) &opt = 0;
@@ -1543,7 +1543,7 @@ void* ch_AttachTransport(char* obj, D3_OBJECT* node_arg)
 void ch_FreeAuxData(char* p)
 {
 	if (*(void**) (p + 0x124) != 0) {
-		m_FreeTracked(*(void**) (p + 0x124));
+		m_free_debug(*(void**) (p + 0x124));
 		*(void**) (p + 0x124) = 0;
 	}
 }
@@ -1678,7 +1678,7 @@ char* ch_AttachMotion(char* obj, int kind)
 		obj + 0x130
 	);
 	sprintf(ani, "%s_%s", ((struct kind_404150*) ch_Storage.ch_ActionDefinitions)[kind].name, obj + 0x130);
-	vfs_ToSlashes(ani);
+	vfs_ConvertSlashes(ani);
 	if (path[0] != 0) {
 		memset(&opt, 0, sizeof(opt));
 		opt.queue = 1;
@@ -1757,10 +1757,10 @@ char* ch_LoadCharacterMotion(char* obj, char* name, char slot)
 	if (*(char**) (obj + 0x80) != 0) {
 		return 0;
 	}
-	vfs_ToSlashes(name);
+	vfs_ConvertSlashes(name);
 	sprintf(path, "character/%s/%s_%s.baf", obj + 0x130, name, obj + 0x130);
 	sprintf(ani, "%s_%s", name, obj + 0x130);
-	vfs_ToSlashes(ani);
+	vfs_ConvertSlashes(ani);
 	ani_obj = d3_FindAnimByName(ani);
 	if (strcmpi(name, "bewegung/gehen") == 0 || strcmpi(name, "bewegung/karren_ziehen") == 0) {
 		looped = 1;
@@ -1863,7 +1863,7 @@ void ch_ReleaseMorphAnimation(char* p)
 
 /* --- ch_CheckAniMorph.c --- */
 
-void ReportMessage(const char*);
+void err_Inform(const char*);
 
 #if defined(REBREW_GOLD)
 /* Model views differ at native Gold403f60/404058/404062. */
@@ -1977,7 +1977,7 @@ void ch_CheckAniMorph(char* obj)
 		d3_RemoveObjectAnimation(*(char**) (entity + 0x1ec) + 0xf4, frames);
 		name = *(char**) (entity + 0x1cc);
 		if (name != 0 && *(int*) (name + MORPH_MODEL_FIELD1) != 0 && *(int*) (name + MORPH_MODEL_FIELD2) != 0) {
-			ReportMessage("ch_CheckAniMorph(): huston we got a problem...");
+			err_Inform("ch_CheckAniMorph(): huston we got a problem...");
 		}
 		*(char**) (obj + 0x70) = 0;
 		return;
@@ -2050,7 +2050,7 @@ void ch_PreloadCharacterMotions(char* obj, int n, ...)
 		}
 		sprintf(path, "character/%s/%s_%s.baf", obj + 0x130, name, obj + 0x130);
 		sprintf(ani, "%s_%s", name, obj + 0x130);
-		vfs_ToSlashes(ani);
+		vfs_ConvertSlashes(ani);
 		if (d3_FindAnimByName(ani) != 0) {
 			continue;
 		}
@@ -2090,7 +2090,7 @@ void d3_PreloadLowPolyAnims(char* obj, int n, ...)
 		}
 		sprintf(path, "lowpolycharacter/%s/%s_%s_LOW.baf", obj + 0x230, name, obj + 0x230);
 		sprintf(low, "%s_%s_LOW.baf", name, obj + 0x230);
-		vfs_ToSlashes(low);
+		vfs_ConvertSlashes(low);
 		animation = d3_FindAnimByName(low);
 		memset(&opt, 0, sizeof(opt));
 		opt.queue = 1;
@@ -2128,7 +2128,7 @@ void ch_PreloadModelMotions(char* model, int n, ...)
 		}
 		sprintf(path, "character/%s/%s_%s.baf", model, name, model);
 		sprintf(ani, "%s_%s", name, model);
-		vfs_ToSlashes(ani);
+		vfs_ConvertSlashes(ani);
 		if (d3_FindAnimByName(ani) != 0) {
 			continue;
 		}
@@ -2159,10 +2159,10 @@ char* ch_AttachAni(char* obj, char* name, unsigned char force)
 	char path[0x110];
 	char msg[0x200];
 
-	vfs_ToSlashes(name);
+	vfs_ConvertSlashes(name);
 	sprintf(path, "character/%s/%s_%s.baf", obj + 0x130, name, obj + 0x130);
 	sprintf(ani, "%s_%s", name, obj + 0x130);
-	vfs_ToSlashes(ani);
+	vfs_ConvertSlashes(ani);
 	if (*name) {
 		memset(&opt, 0, sizeof(opt));
 		*(int*) &opt = 0;
@@ -2340,7 +2340,7 @@ int ch_ClearActionQueue(void* character)
 	e = *(void**) ((char*) character + 0x128);
 	while (e != 0) {
 		if (*((char*) e + 9) == 0x2d && *(int*) ((char*) e + 0xf4) != 0) {
-			m_FreeTracked((void*) *(int*) ((char*) e + 0xf4));
+			m_free_debug((void*) *(int*) ((char*) e + 0xf4));
 			*(int*) ((char*) e + 0xf4) = 0;
 		}
 		ch_RemoveQueueEntry(e);
@@ -2436,7 +2436,7 @@ char* ch_InsertAction(char* object, char* position, int kind, ...)
 	}
 	action = (CH_ACTION_RECORD*) ch_GetFreeQueueEntry();
 	if (action == 0) {
-		ReportMessage("ch_InsertAction(): Could not ch_GetFreeQueueEntry()");
+		err_Inform("ch_InsertAction(): Could not ch_GetFreeQueueEntry()");
 		return 0;
 	}
 	previous = *(char**) (position + 0x24);
@@ -2462,7 +2462,7 @@ char* ch_InsertAction(char* object, char* position, int kind, ...)
 		i = -1;
 		if ((action->parameter == 0 && action->unbekannt_034 != i) ||
 			(action->parameter != 0 && action->unbekannt_034 == i)) {
-			ReportMessage("ch_InsertAction(): move2universe: invalid combination of ids and universeindex");
+			err_Inform("ch_InsertAction(): move2universe: invalid combination of ids and universeindex");
 			ch_RemoveQueueEntry((char*) action);
 			return 0;
 		}
@@ -3112,7 +3112,7 @@ int ch_Update(void)
 			}
 		}
 		if (*p != 0 && *(int*) (*p + 0x88) != *(int*) (*(char**) (*p + 0x34) + CH_SCENE_OFF)) {
-			ReportMessage("ch_Update(): invalid c->universe!");
+			err_Inform("ch_Update(): invalid c->universe!");
 		}
 	}
 	ch_UpdateFades();
@@ -3194,7 +3194,7 @@ int ch_DeclareAction(int idx, void* handler, unsigned char kind, const char* nam
 		return 0;
 	}
 	if (ch_Storage.ch_ActionDefinitions[idx].handler != 0) {
-		ReportMessage("ch_DeclareAction:Function already declared!");
+		err_Inform("ch_DeclareAction:Function already declared!");
 		return 0;
 	}
 	ch_Storage.ch_ActionDefinitions[idx].handler = (int) handler;
@@ -3557,7 +3557,7 @@ CH_ACTION* ch_UseGate(char* e, const char* name, const char* name2, int a, int b
 	t->unbekannt_170 = a;
 	t->unbekannt_174 = b;
 	if (*(int*) &t->unbekannt_178 == -1) {
-		ReportMessage("ch_UseGate: room_id == ID_NONE");
+		err_Inform("ch_UseGate: room_id == ID_NONE");
 	}
 	*(int*) &t->unbekannt_178 = c;
 	return t;
@@ -3965,7 +3965,7 @@ char* ch_SelectRandomDummy(void)
 
 /* --- ch_Move2Universe.c --- */
 
-void ReportMessage(const char* msg);
+void err_Inform(const char* msg);
 char* d3_FindSceneObject(char* rootObj, int flags, char* matchPtr, char* matchName);
 char SelectTextureSet(void* obj, void* ctx, unsigned char a, char b);
 
@@ -3986,20 +3986,20 @@ void ch_Move2Universe(char* handlung_rec)
 	action = handlung_rec;
 	character = *(char**) (handlung_rec + 0x14);
 	if (*(int*) (action + 0x30) < 0) {
-		ReportMessage("ch_Move2Universe(): Invalid universe (<0)!");
+		err_Inform("ch_Move2Universe(): Invalid universe (<0)!");
 		ch_RemoveQueueEntry(action);
 		return;
 	}
 	if ((*(int*) (action + 0x30) == 0 && (contextIndex = *(int*) (action + 0x34)) != -1) ||
 		(*(int*) (action + 0x30) != 0 && (contextIndex = *(int*) (action + 0x34)) == -1)) {
 		if (*(int*) (action + 0x30) != 0 || contextIndex == -1) {
-			ReportMessage(
+			err_Inform(
 				"ch_Move2Universe(): invalid combination of ids and universeindex (Action->Data[0]!=0 && "
 				"Action->Data[1]==CH_ID_NONE)"
 			);
 		}
 		else {
-			ReportMessage(
+			err_Inform(
 				"ch_Move2Universe(): invalid combination of ids and universeindex (Action->Data[0]==0 && "
 				"Action->Data[1]!=CH_ID_NONE)"
 			);
@@ -4012,7 +4012,7 @@ void ch_Move2Universe(char* handlung_rec)
 		&d3_SceneCtxData.d3_Universes[*(int*) (action + 0x30) * ch_UNIVERSE_STRIDE]
 	);
 	if (move_result == 0) {
-		ReportMessage("ch_Move2Universe(): Could not change universe...");
+		err_Inform("ch_Move2Universe(): Could not change universe...");
 		ch_RemoveQueueEntry(action);
 		return;
 	}
@@ -4633,7 +4633,7 @@ int ch_AllocMap(float mapValue)
 /* ADDRESS: GOLDDE 0x004076b0 */
 void ch_FreeMap(int allocation)
 {
-	m_FreeTracked((void*) allocation);
+	m_free_debug((void*) allocation);
 }
 
 /* --- ch_CopyMapBounds.c --- */
@@ -5194,7 +5194,7 @@ int ch_ReplanBlockedPath(int character, int blocker_count, int* blockers)
 				}
 				k = ch_Storage.ch_WalkPathState.n;
 				if (walk->points) {
-					m_FreeTracked(walk->points);
+					m_free_debug(walk->points);
 					walk->points = 0;
 				}
 				walk->points = m_alloc((k + tail_count) * sizeof(PATH_POINT), "ch:GetNewPath");
@@ -5350,7 +5350,7 @@ unsigned int ch_BuildWalkPathBuffer(int walk_action)
 		return 0;
 	}
 	if (*(int*) (walk_action + 0xf4)) {
-		m_FreeTracked((void*) *(int*) (walk_action + 0xf4));
+		m_free_debug((void*) *(int*) (walk_action + 0xf4));
 		*(int*) (walk_action + 0xf4) = 0;
 	}
 	if ((*(int*) (walk_action + 0xf4) = (int) m_alloc(ch_Storage.ch_WalkPathState.n * 2, "ch_t:waypoints")) == 0) {
@@ -5525,7 +5525,7 @@ unsigned int ch_BuildWalkPath(int rec, int gridContext)
 				*(unsigned char*) (*(int*) (rec + 0x14) + 0x8c) |= 8;
 			}
 			if (*(int*) (rec + 0xf4) != 0) {
-				m_FreeTracked((void*) *(int*) (rec + 0xf4));
+				m_free_debug((void*) *(int*) (rec + 0xf4));
 				*(int*) (rec + 0xf4) = 0;
 			}
 			ch_RemoveQueueEntry((char*) rec);
@@ -5592,7 +5592,7 @@ unsigned int ch_BuildWalkPath(int rec, int gridContext)
 				*(unsigned char*) (*(int*) (rec + 0x14) + 0x8c) |= 8;
 			}
 			if (*(int*) (rec + 0xf4) != 0) {
-				m_FreeTracked((void*) *(int*) (rec + 0xf4));
+				m_free_debug((void*) *(int*) (rec + 0xf4));
 				*(int*) (rec + 0xf4) = 0;
 			}
 			callback = (void (*)(int)) * (int*) (rec + 0x15c);
@@ -5775,7 +5775,7 @@ int ch_StartWalkAnimation(char* ev, char* step)
 			(*(char**) (ev + 0x14))[0x8c] |= 8;
 		}
 		if (*(void**) (ev + 0xf4) != 0) {
-			m_FreeTracked(*(void**) (ev + 0xf4));
+			m_free_debug(*(void**) (ev + 0xf4));
 			*(void**) (ev + 0xf4) = 0;
 		}
 		ch_RemoveQueueEntry(ev);
@@ -5905,7 +5905,7 @@ unsigned int ch_UpdateWalkOnPath(int walk_action, int supermap)
 			*(unsigned char*) (*(int*) (eventEntry + 0x14) + 0x8c) |= 8;
 		}
 		if (*(int*) (eventEntry + 0xf4)) {
-			m_FreeTracked(*(void**) (eventEntry + 0xf4));
+			m_free_debug(*(void**) (eventEntry + 0xf4));
 			*(int*) (eventEntry + 0xf4) = 0;
 		}
 		ch_RemoveQueueEntry(eventEntry);
@@ -5936,7 +5936,7 @@ Lafter:
 	path_point_index = *(int*) (eventEntry + 0xf8);
 	if (path_point_index >= *(int*) (eventEntry + 0xf0)) {
 		if (*(int*) (eventEntry + 0xf4)) {
-			m_FreeTracked(*(void**) (eventEntry + 0xf4));
+			m_free_debug(*(void**) (eventEntry + 0xf4));
 			*(int*) (eventEntry + 0xf4) = 0;
 		}
 		if (*(unsigned int*) (eventEntry + 0x160) & 0x10) {
@@ -6224,7 +6224,7 @@ void ch_WalkOnPath(char* obj)
 	}
 	if (obj[0x190] != 0) {
 		sprintf(buf, "%s_%s", "bewegung/gehen", inst + 0x130);
-		vfs_ToSlashes(buf);
+		vfs_ConvertSlashes(buf);
 		anim = *(char**) (inst + 0x70);
 		if (anim != 0) {
 			d3_RemoveObjectAnimation(
@@ -6238,7 +6238,7 @@ void ch_WalkOnPath(char* obj)
 			*(*(char**) (obj + 0x14) + 0x8c) |= 8;
 		}
 		if (*(int*) (obj + 0xf4) != 0) {
-			m_FreeTracked(*(void**) (obj + 0xf4));
+			m_free_debug(*(void**) (obj + 0xf4));
 			*(int*) (obj + 0xf4) = 0;
 		}
 		ch_RemoveQueueEntry(obj);
@@ -6307,7 +6307,7 @@ void ch_WalkOnPath(char* obj)
 					*(*(char**) (obj + 0x14) + 0x8c) |= 8;
 				}
 				if (*(int*) (obj + 0xf4) != 0) {
-					m_FreeTracked(*(void**) (obj + 0xf4));
+					m_free_debug(*(void**) (obj + 0xf4));
 					*(int*) (obj + 0xf4) = 0;
 				}
 				ch_RemoveQueueEntry(obj);
@@ -6501,7 +6501,7 @@ void ch_WalkOnPath58(char* obj)
 					*(unsigned char*) (*(int*) (obj + 0x14) + 0x8c) |= 8;
 				}
 				if (*(int*) (obj + 0xf4) != 0) {
-					m_FreeTracked(*(char**) (obj + 0xf4));
+					m_free_debug(*(char**) (obj + 0xf4));
 					*(int*) (obj + 0xf4) = 0;
 				}
 				ch_RemoveQueueEntry(obj);
@@ -6530,7 +6530,7 @@ void ch_WalkOnPath58(char* obj)
 	}
 	if (*(unsigned char*) (obj + 0x190) != 0) {
 		sprintf(name, "%s_%s", "bewegung/gehen", *(char**) (obj + 0x14) + 0x130);
-		vfs_ToSlashes(name);
+		vfs_ConvertSlashes(name);
 		if (*(int*) (inst + 0x70) != 0) {
 			d3_RemoveObjectAnimation(
 				(char*) (*(int*) (*(int*) (*(char**) (obj + 0x14) + 0x34) + 0x1ec) + 0xf4),
@@ -6543,7 +6543,7 @@ void ch_WalkOnPath58(char* obj)
 			*(unsigned short*) (*(int*) (obj + 0x14) + 0x8c) |= 8;
 		}
 		if (*(int*) (obj + 0xf4) != 0) {
-			m_FreeTracked(*(char**) (obj + 0xf4));
+			m_free_debug(*(char**) (obj + 0xf4));
 			*(int*) (obj + 0xf4) = 0;
 		}
 		ch_RemoveQueueEntry(obj);
@@ -6554,7 +6554,7 @@ void ch_WalkOnPath58(char* obj)
 			*(unsigned short*) (*(int*) (obj + 0x14) + 0x8c) |= 8;
 		}
 		if (*(int*) (obj + 0xf4) != 0) {
-			m_FreeTracked(*(char**) (obj + 0xf4));
+			m_free_debug(*(char**) (obj + 0xf4));
 			*(int*) (obj + 0xf4) = 0;
 		}
 		ch_RemoveQueueEntry(obj);
@@ -6635,7 +6635,7 @@ void ch_WalkOnPath58(char* obj)
 				*(unsigned char*) (*(int*) (obj + 0x14) + 0x8c) |= 8;
 			}
 			if (*(int*) (obj + 0xf4) != 0) {
-				m_FreeTracked(*(char**) (obj + 0xf4));
+				m_free_debug(*(char**) (obj + 0xf4));
 				*(int*) (obj + 0xf4) = 0;
 			}
 			ch_RemoveQueueEntry(obj);
@@ -7212,7 +7212,7 @@ void ch_ShutdownCharacters(void)
 		for (i = 0; i < 2000; i++) {
 			if ((*(Slot**) &ch_ActionQueuePool)[i].kind == 0x2d && (*(Slot**) &ch_ActionQueuePool)[i].data != 0) {
 				d = &(*(Slot**) &ch_ActionQueuePool)[i].data;
-				m_FreeTracked(*d);
+				m_free_debug(*d);
 				*d = 0;
 			}
 		}
@@ -7225,7 +7225,7 @@ void ch_ShutdownCharacters(void)
 		p++;
 	} while ((int) p < (int) &((char**) ch_Storage.ch_CharacterSlots)[0x300]);
 	if ((*(Slot**) &ch_ActionQueuePool) != 0) {
-		m_FreeTracked((*(Slot**) &ch_ActionQueuePool));
+		m_free_debug((*(Slot**) &ch_ActionQueuePool));
 		(*(Slot**) &ch_ActionQueuePool) = 0;
 	}
 }
@@ -7259,7 +7259,7 @@ CH_ACTION* ch_NewAction(char* e)
 
 	t = (CH_ACTION*) ch_GetFreeQueueEntry();
 	if (t == 0) {
-		ReportMessage("ch_InsertAction(): Could not ch_GetFreeQueueEntry()");
+		err_Inform("ch_InsertAction(): Could not ch_GetFreeQueueEntry()");
 		return 0;
 	}
 	memset(t, 0, sizeof(CH_ACTION));

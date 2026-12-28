@@ -322,7 +322,7 @@
         "d2_SetMouseTooltip",
         "d2_ShowStatusBanner",
         "sv_ResetSelectionState",
-        "io_SetMouseCursorPos",
+        "ctr_SetMouse",
         "main_RunFrameLoop"
       ],
       "src": "d2_RunWorldHudLoop:194",

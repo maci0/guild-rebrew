@@ -177,11 +177,11 @@ extern int __stdcall dd_EnumDevicesCallback(
 	int depth
 );
 char d3_ParseGuid(const char*, Guid*);
-int io_ReadRegistryString(HKEY, const char*, char*);
+int cfg_GetString(HKEY, const char*, char*);
 #else
 float* __stdcall D3DXMatrixPerspectiveFovLH(float*, float, float, float, float);
 void __stdcall D3DXFilterTexture(void*, int, int, int);
-int vfs_ReadData(char* buf, int size, int count, char* stream);
+int vfs_fread(char* buf, int size, int count, char* stream);
 long __stdcall D3DXCreateTextureFromFileInMemoryEx(
 	void*,
 	void*,
@@ -209,8 +209,8 @@ long __stdcall D3DXCreateTexture(
 	int pool,
 	void** texture_out
 );
-void io_WriteRegistryDword(int, const char*, int);
-int io_ReadRegistryString(int h, const char* name, char* out);
+void cfg_SetInt(int, const char*, int);
+int cfg_GetString(int h, const char* name, char* out);
 D3_D3D_GLOBALS d3_d3d_Globals;
 D3_D3D_STORAGE d3_d3d_Storage;
 #endif
@@ -610,9 +610,9 @@ char d3d_SelectRenderDevice(int bits, HWND owner, int dialogOption)
 			if (prompted) {
 				needPrompt = 0;
 			}
-			key = io_OpenRegistryKey("dd_vesa", 1);
+			key = cfg_OpenConfig("dd_vesa", 1);
 			if (key != -1) {
-				if (io_ReadRegistryString((HKEY) key, "d3d_Guid", buffer) && d3_ParseGuid(buffer, &guid)) {
+				if (cfg_GetString((HKEY) key, "d3d_Guid", buffer) && d3_ParseGuid(buffer, &guid)) {
 					for (i = 0; i < dd_DeviceCount; ++i) {
 						if (memcmp(&guid, &dd_Devices[i].guid, 16) == 0) {
 							needPrompt = 0;
@@ -620,7 +620,7 @@ char d3d_SelectRenderDevice(int bits, HWND owner, int dialogOption)
 						}
 					}
 				}
-				io_CloseRegistryKey(key);
+				cfg_CloseConfig(key);
 			}
 			if (!needPrompt) {
 				break;
@@ -1602,7 +1602,7 @@ void d3d_ReleaseRenderDevice(void)
 {
 	void* object;
 
-	m_FreeTracked(d3d_VertexBuffer);
+	m_free_debug(d3d_VertexBuffer);
 	object = d3d_ZBuffer;
 	d3d_VertexBuffer = 0;
 	if (object != 0) {
@@ -2292,7 +2292,7 @@ void d3d_LoadTextureResources(
 
 		if (*surface_output_or_tag_delta == 0) {
 			sprintf(error_message, ("Could not load create surface for %s"), bitmap_path);
-			ReportMessage(error_message);
+			err_Inform(error_message);
 			return;
 		}
 		texture = (int*) *surface_output_or_tag_delta;
@@ -2849,7 +2849,7 @@ void d3d_CreateSquareTexture(
 		*(unsigned char*) &requestedLevels = 0;
 	}
 	if ((format[1] & 4) != 0) {
-		ReportMessage("Bad dynamic pixel format...");
+		err_Inform("Bad dynamic pixel format...");
 	}
 	{
 		int n;
@@ -3450,12 +3450,12 @@ void d3_LoadTextureFromFile(
 	buf = m_alloc(size, "d3d:LoadTexture");
 	f = vfs_Tfopen(name, "rb", vfs_RootDir);
 	if (f != 0) {
-		read = vfs_ReadData(buf, size, 1, f);
+		read = vfs_fread(buf, size, 1, f);
 		if (read >= size) {
 			sprintf(msg, "Memory size estimate for \"%s\" is too small!", name);
-			ReportMessage(msg);
+			err_Inform(msg);
 		}
-		CloseVfsStream(f);
+		vfs_fclose(f);
 	}
 	D3DXCreateTextureFromFileInMemoryEx(
 		d3_Direct3DDevice8,
@@ -3474,7 +3474,7 @@ void d3_LoadTextureFromFile(
 		0,
 		tex
 	);
-	m_FreeTracked(buf);
+	m_free_debug(buf);
 }
 
 /* ADDRESS: GOLDTL 0x00437110 */
@@ -3631,11 +3631,11 @@ void d3_SaveDisplayOptions(unsigned char flags, int fill, const char* key)
 	int h;
 	char mode[0x100];
 
-	h = io_OpenRegistryKey(key, 2);
+	h = cfg_OpenConfig(key, 2);
 	if (h == -1) {
 		return;
 	}
-	io_WriteRegistryDword(h, "d3d_beautiful", (flags >> 1) & 1);
+	cfg_SetInt(h, "d3d_beautiful", (flags >> 1) & 1);
 	switch (fill) {
 	case 1:
 		strcpy(mode, "D3DFILL_POINT");
@@ -3650,11 +3650,11 @@ void d3_SaveDisplayOptions(unsigned char flags, int fill, const char* key)
 		strcpy(mode, "");
 		break;
 	}
-	io_WriteRegistryString(h, (int) "d3d_fillmode", mode);
-	io_WriteRegistryDword(h, "d3_mirrors", flags & 1);
-	io_WriteRegistryDword(h, "d3d_shadows", (flags >> 2) & 7);
-	io_WriteRegistryDword(h, "d3d_registry_version", 3);
-	io_CloseRegistryKey(h);
+	cfg_SetString(h, (int) "d3d_fillmode", mode);
+	cfg_SetInt(h, "d3_mirrors", flags & 1);
+	cfg_SetInt(h, "d3d_shadows", (flags >> 2) & 7);
+	cfg_SetInt(h, "d3d_registry_version", 3);
+	cfg_CloseConfig(h);
 }
 
 /* Reads the Direct3D display options from the registry over the defaults. */
@@ -3710,17 +3710,17 @@ char d3_LoadDisplayConfigFromRegistry(D3_DISPLAY_CONFIG* cfg, const char* key, D
 		}
 #endif
 	}
-	h = io_OpenRegistryKey(key, 1);
+	h = cfg_OpenConfig(key, 1);
 	if (h != -1) {
-		v = io_ReadRegistryDword(h, (int) "d3d_registry_version");
+		v = cfg_GetInt(h, (int) "d3d_registry_version");
 		if (v != 3) {
-			io_CloseRegistryKey(h);
+			cfg_CloseConfig(h);
 		}
 		else {
-			if (io_TryReadRegistryDword(h, (int) "d3d_beautiful", &v) != 0) {
+			if (cfg_GetIntSafe(h, (int) "d3d_beautiful", &v) != 0) {
 				cfg->beautiful = v;
 			}
-			if (io_ReadRegistryString(h, "d3d_fillmode", mode) != 0) {
+			if (cfg_GetString(h, "d3d_fillmode", mode) != 0) {
 				if (strcmpi(mode, "D3DFILL_POINT") == 0) {
 					cfg->fill = 1;
 				}
@@ -3735,13 +3735,13 @@ char d3_LoadDisplayConfigFromRegistry(D3_DISPLAY_CONFIG* cfg, const char* key, D
 					cfg->fill = 3;
 				}
 			}
-			if (io_TryReadRegistryDword(h, (int) "d3_mirrors", &v) != 0) {
+			if (cfg_GetIntSafe(h, (int) "d3_mirrors", &v) != 0) {
 				cfg->mirrors = v;
 			}
-			if (io_TryReadRegistryDword(h, (int) "d3d_shadows", &v) != 0) {
+			if (cfg_GetIntSafe(h, (int) "d3d_shadows", &v) != 0) {
 				cfg->shadows = v;
 			}
-			io_CloseRegistryKey(h);
+			cfg_CloseConfig(h);
 			return 1;
 		}
 	}

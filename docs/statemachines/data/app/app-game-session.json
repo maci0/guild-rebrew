@@ -126,12 +126,12 @@
     },
     {
       "id": "net-connect",
-      "label": "nt_ConnectTcp(host, port)",
+      "label": "nt_InitTCP(host, port)",
       "doc": "The client opens the TCP connection to the server named in game.INI or on the command line. A host connects to its own server."
     },
     {
       "id": "local-connect",
-      "label": "nt_ConnectTcp(0, 0) and disc check",
+      "label": "nt_InitTCP(0, 0) and disc check",
       "kind": "choice",
       "doc": "A single player game uses a local loopback instead of a socket, then checks for the game disc."
     },
@@ -237,7 +237,7 @@
       "from": "start",
       "to": "local-connect",
       "calls": [
-        "nt_ConnectTcp"
+        "nt_InitTCP"
       ],
       "doc": "Single player game: no network server is involved.",
       "src": "0x00543af0"
@@ -324,7 +324,7 @@
       "to": "net-connect",
       "event": "next",
       "calls": [
-        "nt_InitBroadcastSocket"
+        "bc_Init"
       ],
       "doc": "The host's server is running, so the host announces the game on the network and connects to it. It waits 2.5 seconds first (Sleep(0x9c4)), opens the broadcast socket on port 0x3039 and sets gm_GameSessionRunning = 1.",
       "src": "0x00543a6b"
@@ -334,7 +334,7 @@
       "to": "lobby",
       "event": "next",
       "calls": [
-        "nt_ConnectTcp",
+        "nt_InitTCP",
         "d2_DestroyForm",
         "cm_ResetCommandQueue"
       ],

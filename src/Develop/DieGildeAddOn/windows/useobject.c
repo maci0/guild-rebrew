@@ -416,8 +416,8 @@ unsigned int gm_RandomMod(int);
 char* he_StartHandlungSearch(int, int, int);
 char* he_fn_Handlung(void);
 void he_NotifyAction0x35Blocked(char*, char*);
-int gm_QueryEntities(int container_id, int arg_count, ...);
-OBJECT_INSTANCE* gm_NextEntityQueryMatch(void);
+int gm_ff_Objekt(int container_id, int arg_count, ...);
+OBJECT_INSTANCE* gm_fn_Objekt(void);
 int d2_CheckActionBlocker(char*, int);
 char* gm_SearchTable67(int);
 
@@ -1861,10 +1861,10 @@ int gm_ObjForceSellBuildingStock(char* actor, char* action)
 	rec = (int*) recordAddr;
 	base = (char*) ((int*) ((char (*)[])(&spiel_ActorSlots.gm_EntitySlotTable)) +
 					(int) ((BUILDING_RECORD*) recordAddr)->slot_index.u16 * 135);
-	e = (OBJECT_INSTANCE*) gm_QueryEntities(((BUILDING_RECORD*) rec)->object_list_head.s32, 2, 6, 0, 0x2a);
+	e = (OBJECT_INSTANCE*) gm_ff_Objekt(((BUILDING_RECORD*) rec)->object_list_head.s32, 2, 6, 0, 0x2a);
 	if (e != 0) {
-		gm_QueryEntities(e->children, one, 5); /* result unused */
-		f = (OBJECT_INSTANCE*) gm_QueryEntities(e->children, one, 5);
+		gm_ff_Objekt(e->children, one, 5); /* result unused */
+		f = (OBJECT_INSTANCE*) gm_ff_Objekt(e->children, one, 5);
 		while (f != 0) {
 			if (f->quantity > one) {
 				quantity = (((int) (((float) gm_RandomFloat01() * 0.2f + 0.1f) * f->quantity)) < one)
@@ -1872,7 +1872,7 @@ int gm_ObjForceSellBuildingStock(char* actor, char* action)
 							   : (int) (((float) gm_RandomFloat01() * 0.2f + 0.1f) * f->quantity);
 				cm_SendSellObjekt(-1, e->entity_id.s32, f->type.u16, quantity, gm_ActiveTownIndex, 0);
 			}
-			f = gm_NextEntityQueryMatch();
+			f = gm_fn_Objekt();
 		}
 	}
 

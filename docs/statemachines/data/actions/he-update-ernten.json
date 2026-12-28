@@ -164,7 +164,7 @@
         "gm_StartFilteredEntitySearch",
         "plt_FindRecordById",
         "gm_LookupEntityRecordById",
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "he_AssignActionSlot",
         "cm_SendChainRecordLookup"
       ],

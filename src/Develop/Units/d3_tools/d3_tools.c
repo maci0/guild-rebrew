@@ -1785,7 +1785,7 @@ int d3_AccumulateMeshHeightRange(D3_MESH_HEIGHT_BOUNDS* bounds, D3_MESH_HIERARCH
 							 : (transformed_vertices[mesh_interface->triangle_indices[i * 3 + 2] * 3 + 1]));
 				}
 			}
-			m_FreeTracked(transformed_vertices);
+			m_free_debug(transformed_vertices);
 		}
 		no_eligible_mesh = 0;
 	}
@@ -2873,7 +2873,7 @@ int* d3_CreateRain(int count)
 		capacity = 1;
 	}
 	if ((rain->drops = m_alloc(capacity * sizeof(D3_WEATHER_POINT), "d3t:RainDropList")) == 0) {
-		m_FreeTracked(rain);
+		m_free_debug(rain);
 		return 0;
 	}
 	drop = rain->drops;
@@ -2903,10 +2903,10 @@ void d3_DestroyRain(D3_RAIN* rain)
 		return;
 	}
 	if (rain->drops != 0) {
-		m_FreeTracked(rain->drops);
+		m_free_debug(rain->drops);
 		rain->drops = 0;
 	}
-	m_FreeTracked(rain);
+	m_free_debug(rain);
 }
 
 /* ADDRESS: GOLD 0x00413d30 */
@@ -2950,7 +2950,7 @@ void d3_SetRainEffectOptions(D3_RAIN* effect, int optionCount, ...)
 						return;
 					}
 					memcpy(resizedDrops, effect->drops, effect->capacity * sizeof(D3_WEATHER_POINT));
-					m_FreeTracked(effect->drops);
+					m_free_debug(effect->drops);
 					effect->drops = resizedDrops;
 					effect->capacity = k;
 					drop = (D3_WEATHER_POINT*) ((char*) effect->drops + effect->count * sizeof(D3_WEATHER_POINT));
@@ -3354,7 +3354,7 @@ int* d3_CreateSnowEffect(int count)
 	}
 	s->flakes = m_alloc(count * sizeof(D3_WEATHER_POINT), "d3t:SnowFlakeList");
 	if (s->flakes == 0) {
-		m_FreeTracked(s);
+		m_free_debug(s);
 		return 0;
 	}
 	f = s->flakes;
@@ -3439,7 +3439,7 @@ void d3_DestroySnowEffect(D3_SNOW* snow)
 	}
 	d3_ReleaseTexture((SCENE_RESOURCE*) snow->texture);
 	if (snow->flakes != 0) {
-		m_FreeTracked(snow->flakes);
+		m_free_debug(snow->flakes);
 		snow->flakes = 0;
 	}
 	p = (unsigned char*) d3_TextureBank;
@@ -3473,7 +3473,7 @@ void d3_DestroySnowEffect(D3_SNOW* snow)
 	if (d3_CurrentFloor != 0) {
 		d3_ReloadFloorTextureMipmaps((char*) d3_CurrentFloor);
 	}
-	m_FreeTracked(snow);
+	m_free_debug(snow);
 }
 #else
 /* ADDRESS: GOLDTL 0x004162c0 */
@@ -3485,10 +3485,10 @@ void d3_DestroySnowEffect(D3_SNOW* snow)
 	}
 	d3_ReleaseTexture(snow->texture);
 	if (snow->flakes != 0) {
-		m_FreeTracked(snow->flakes);
+		m_free_debug(snow->flakes);
 		snow->flakes = 0;
 	}
-	m_FreeTracked(snow);
+	m_free_debug(snow);
 }
 #endif
 
@@ -3524,7 +3524,7 @@ void d3_SetSnowEffectOptions(D3_SNOW* effect, int optionCount, ...)
 					return;
 				}
 				memcpy(resizedFlakes, effect->flakes, effect->capacity * sizeof(D3_WEATHER_POINT));
-				m_FreeTracked(effect->flakes);
+				m_free_debug(effect->flakes);
 				effect->flakes = resizedFlakes;
 				effect->capacity = k;
 				flake = (D3_WEATHER_POINT*) ((char*) resizedFlakes + effect->count * sizeof(D3_WEATHER_POINT));
@@ -5096,7 +5096,7 @@ source_ready:
 		d3_ReleaseTexture(texture);
 	}
 	else {
-		m_FreeTracked(descriptor.pixels);
+		m_free_debug(descriptor.pixels);
 		descriptor.pixels = 0;
 	}
 	temporary = m_alloc(262144, "d3t:SnowDitherTemp");
@@ -5171,7 +5171,7 @@ source_ready:
 			((unsigned char*) d3_SnowDither[level].pixels)[i] = temporary[i];
 		}
 	}
-	m_FreeTracked(temporary);
+	m_free_debug(temporary);
 }
 #else
 /* SIZE 0xc */
@@ -5421,19 +5421,19 @@ void d3_FreeSlotBufferTables(void)
 	int p;
 
 	for (p = ((int) ((unsigned int (*)[31]) d3_SnowMips8) + 0x24); p < ((int) &d3_SnowMips8 + 0x480); p += 0x7c) {
-		m_FreeTracked(*(void**) p);
+		m_free_debug(*(void**) p);
 		*(int*) p = 0;
 	}
 	for (p = ((int) ((unsigned int (*)[31]) d3_SnowMips16) + 0x24); p < ((int) &d3_SnowMips16 + 0x480); p += 0x7c) {
-		m_FreeTracked(*(void**) p);
+		m_free_debug(*(void**) p);
 		*(int*) p = 0;
 	}
 	for (p = ((int) ((unsigned int (*)[31]) d3_SnowMips32) + 0x24); p < ((int) &d3_SnowMips32 + 0x480); p += 0x7c) {
-		m_FreeTracked(*(void**) p);
+		m_free_debug(*(void**) p);
 		*(int*) p = 0;
 	}
 	for (p = ((int) ((unsigned int (*)[31]) d3_SnowDither) + 0x24); p < ((int) &d3_SnowDither + 0x480); p += 0x7c) {
-		m_FreeTracked(*(void**) p);
+		m_free_debug(*(void**) p);
 		*(int*) p = 0;
 	}
 }

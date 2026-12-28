@@ -72,7 +72,7 @@ stateDiagram-v2
 | `ui_flag_200` | input | bool | 0 |  | d2_SelectedEntityUiFlags & 0x200. Enables contact_PREDIGT and ob_WEIHWASSERBECKEN. |
 | `foreign` | input | bool | 1 |  | Word e+0x27 differs from gm_LocalPlayerSlot. |
 | `owned` | input | bool | 1 |  | Word e+0x27 is not 0xffff. |
-| `beicht_ok` | input | bool | 1 |  | gm_QueryEntities(e+0x5d, 2, 6, 0, 0xf2) is nonzero, so ob_KIRCHE_BEICHTSTUHLRAUM is registered. |
+| `beicht_ok` | input | bool | 1 |  | gm_ff_Objekt(e+0x5d, 2, 6, 0, 0xf2) is nonzero, so ob_KIRCHE_BEICHTSTUHLRAUM is registered. |
 | `cheat` | input | bool | 0 |  | gm_AllEntitiesControllable is nonzero. |
 | `opened` | output | int | 0 | 0 = none, 1 = d2_RunChurchSermonDialog, 2 = d2_RunTaufeDialog, 3 = d2_OpenBeichteDialog, 4 = d2_RunKircheSpendenDialog | Last sub dialog started. |
 

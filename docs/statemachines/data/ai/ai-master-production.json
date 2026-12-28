@@ -89,7 +89,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_QueryEntities found the production list and the store records of the building."
+      "doc": "gm_ff_Objekt found the production list and the store records of the building."
     },
     {
       "name": "picked",
@@ -380,7 +380,7 @@
       "to": "collect",
       "guard": "stores_found && building_kind == 0",
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "ai_CollectBuildingGoodsPlan"
       ],
       "src": "0x004834e3",
@@ -391,7 +391,7 @@
       "to": "collect",
       "guard": "stores_found",
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "ai_CollectBuildingGoodsPlan"
       ],
       "src": "0x0047f73e",

@@ -48,9 +48,9 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Entry |  | initial | The game is asked to release a building record. |  |
-| 0x1e free PlantMap | `0x1e` | normal | The planting plots disappear with the building. m_FreeTracked(+0x71) when non-null, then +0x71 = 0. |  |
+| 0x1e free PlantMap | `0x1e` | normal | The planting plots disappear with the building. m_free_debug(+0x71) when non-null, then +0x71 = 0. |  |
 | 0x48..0x4a free graveyard data | `0x48` | normal | The graves disappear with the graveyard. Calls d3sm_Destroy(+0x65). |  |
-| 0x4b..0x4d free AHM_INFO | `0x4b` | normal | The laboratory record disappears with the alchemist's building. Calls m_FreeTracked(+0x65). |  |
+| 0x4b..0x4d free AHM_INFO | `0x4b` | normal | The laboratory record disappears with the alchemist's building. Calls m_free_debug(+0x65). |  |
 | Clear +0x65 |  | normal | The pointer to the freed kind specific data is zeroed so nothing uses it again. |  |
 | Unlink from slots and free objects |  | normal | For each of the 0x300 character slots: the two building pointers at g_entity_records[0] and [1] are zeroed when they point at this building. Then gm_FreeObjectListRecursive(+0x5d) when the list is non-empty. |  |
 | Record free |  | final | The record is free again and can hold a new building. |  |
@@ -62,9 +62,9 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Entry | dispatch | `is_null` | Rejected | No building was named, so there is nothing to remove. | `ret = -1` |  | `SERVER.gm_FreeGebaeude:5` |
 | 1 | Entry | dispatch | `type == 0` | Rejected | The building was already removed; its record is free. | `ret = -2` |  | `SERVER.gm_FreeGebaeude:8` |
-| 2 | Entry | dispatch | `type == 0x1e` | 0x1e free PlantMap | A prototype 0x1e building gives back its plant map. |  | `m_FreeTracked` | `SERVER.gm_FreeGebaeude:12` |
+| 2 | Entry | dispatch | `type == 0x1e` | 0x1e free PlantMap | A prototype 0x1e building gives back its plant map. |  | `m_free_debug` | `SERVER.gm_FreeGebaeude:12` |
 | 3 | Entry | dispatch | `type >= 0x48 && type <= 0x4a` | 0x48..0x4a free graveyard data | A graveyard gives back its grave field data. |  | `d3sm_Destroy` | `SERVER.gm_FreeGebaeude:19` |
-| 4 | Entry | dispatch | `type >= 0x4b && type <= 0x4d` | 0x4b..0x4d free AHM_INFO | A prototype 0x4b to 0x4d building gives back its alchemist data block. |  | `m_FreeTracked` | `SERVER.gm_FreeGebaeude:24` |
+| 4 | Entry | dispatch | `type >= 0x4b && type <= 0x4d` | 0x4b..0x4d free AHM_INFO | A prototype 0x4b to 0x4d building gives back its alchemist data block. |  | `m_free_debug` | `SERVER.gm_FreeGebaeude:24` |
 | 5 | Entry | dispatch |  | Unlink from slots and free objects | Other buildings own no extra heap data. |  |  | `SERVER.gm_FreeGebaeude:29` |
 | 6 | 0x1e free PlantMap | automatic |  | Unlink from slots and free objects | The plant map is gone, continue with the common part. |  |  | `SERVER.gm_FreeGebaeude:18` |
 | 7 | 0x48..0x4a free graveyard data | automatic |  | Clear +0x65 | The graves of the removed graveyard are released. |  |  | `SERVER.gm_FreeGebaeude:23` |

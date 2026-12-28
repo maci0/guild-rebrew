@@ -47,7 +47,7 @@ stateDiagram-v2
 | 3 | Loaded and referenced | attach |  | Loaded and referenced | An object attaches the cached model: it copies the model texture set (raising each texture reference) and the model count rises by one, so this object holds its own reference. | `refs++` | `d3_FindCachedModel` `d3_AddRefTexture` | `d3_AttachModelPart:45` |
 | 4 | Not loaded | attach |  | Not loaded | The model is not in the cache, so nothing is attached and no count changes. |  |  | `d3_AttachModelPart:8` |
 | 5 | Loaded and referenced | release | `refs > 1` | Loaded and referenced | Other references remain, so the model stays. | `refs = refs - 1` |  | `d3_ReleaseAGFMesh:6` |
-| 6 | Loaded and referenced | release | `refs <= 1` | Not loaded | The last reference is gone: the model is unlinked from d3_ModelListSentinel, its textures are released, the texture and index arrays are freed, the original and optimized COM meshes are released and the block is freed. | `refs = refs - 1` | `d3_ReleaseTexture` `m_FreeTracked` | `d3_ReleaseAGFMesh:9` |
+| 6 | Loaded and referenced | release | `refs <= 1` | Not loaded | The last reference is gone: the model is unlinked from d3_ModelListSentinel, its textures are released, the texture and index arrays are freed, the original and optimized COM meshes are released and the block is freed. | `refs = refs - 1` | `d3_ReleaseTexture` `m_free_debug` | `d3_ReleaseAGFMesh:9` |
 
 ## Events
 

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 774 844" width="774" height="844" role="img" aria-labelledby="t d" data-machine="net-download-state" data-key="e92ef3b21217" data-body="0 74 774 770">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 774 844" width="774" height="844" role="img" aria-labelledby="t d" data-machine="net-download-state" data-key="d4edc1a2bd4e" data-body="0 74 774 770">
 <title id="t">Server download state (DOWNLOAD_STATE)</title><desc id="d">The server's buffer for the savegame travelling from the host to the other clients. srv_LoadBuf fills it from the host's upload, ls_RecvGame parses it, the send loop of ServerMainThread reads it for each client and then frees it.</desc>
 <style>
 .fa-bg{fill:#0a1130}

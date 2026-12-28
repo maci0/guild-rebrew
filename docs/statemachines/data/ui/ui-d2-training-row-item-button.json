@@ -109,7 +109,7 @@
         "built = 0"
       ],
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "d2_DestroyElement"
       ],
       "doc": "The unit no longer holds the type: destroy the button and clear the slot.",

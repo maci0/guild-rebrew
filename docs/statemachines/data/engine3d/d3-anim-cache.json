@@ -185,7 +185,7 @@
         "refs = 0"
       ],
       "calls": [
-        "m_FreeTracked"
+        "m_free_debug"
       ],
       "doc": "A forced release of the last reference unlinks the animation and frees its frame data at once.",
       "src": "d3_ReleaseAnim:9"
@@ -239,7 +239,7 @@
       "event": "release",
       "guard": "force",
       "calls": [
-        "m_FreeTracked"
+        "m_free_debug"
       ],
       "doc": "Eviction by d3_ReleaseUnusedAnimations, d3_ResetScene, d3_Close or a character dropping its morph animation frees an unused animation.",
       "src": "d3_ReleaseUnusedAnimations:32"

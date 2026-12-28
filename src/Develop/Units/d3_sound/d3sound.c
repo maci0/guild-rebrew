@@ -253,7 +253,7 @@ int d3snd_Init(int requestedSourceCount)
 void d3snd_Exit(void)
 {
 	if (tp_SoundSources != 0) {
-		m_FreeTracked(tp_SoundSources);
+		m_free_debug(tp_SoundSources);
 	}
 	tp_SoundSources = 0;
 }
@@ -744,14 +744,14 @@ int d3sndw_Init(unsigned short n)
 					}
 					return 1;
 				}
-				m_FreeTracked(d3sndw_SlotWaterIds);
+				m_free_debug(d3sndw_SlotWaterIds);
 				d3sndw_SlotWaterIds = 0;
-				m_FreeTracked(d3snd_ProbeSinTable);
+				m_free_debug(d3snd_ProbeSinTable);
 				d3sndw_SlotWaterIds = 0;
 				d3snd_ProbeSinTable = 0;
 				return 0;
 			}
-			m_FreeTracked(d3snd_ProbeSinTable);
+			m_free_debug(d3snd_ProbeSinTable);
 			d3snd_ProbeSinTable = 0;
 		}
 	}
@@ -765,11 +765,11 @@ int d3sndw_Init(unsigned short n)
 void d3sndw_Exit(void)
 {
 	if (d3snd_ProbeSinTable != 0) {
-		m_FreeTracked(d3snd_ProbeSinTable);
+		m_free_debug(d3snd_ProbeSinTable);
 		d3snd_ProbeSinTable = 0;
-		m_FreeTracked(d3sndw_SlotWaterIds);
+		m_free_debug(d3sndw_SlotWaterIds);
 		d3sndw_SlotWaterIds = 0;
-		m_FreeTracked(d3sndw_SlotStates);
+		m_free_debug(d3sndw_SlotStates);
 		d3sndw_SlotStates = 0;
 		d3sndw_SlotWaterIds = 0;
 		d3snd_ProbeSinTable = 0;

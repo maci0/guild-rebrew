@@ -158,10 +158,10 @@ void d2_FocusBookmarkSlot(void)
 	int x;
 	OBJECT_INSTANCE* r;
 
-	if (io_LastKeyCode != 0 && (*((char*) control_QueueBuffers.io_KeyDownTable + 0x2a)) == 0) {
+	if (io_LastKeyCode != 0 && (*((char*) control_QueueBuffers.ctr_KeyDown + 0x2a)) == 0) {
 		for (i = 0; i < 11; i++) {
 			if ((char) main_CameraBookmarks[i].a == (char) io_LastKeyCode &&
-				(*((char*) control_QueueBuffers.io_KeyDownTable + 0x2a)) == 0) {
+				(*((char*) control_QueueBuffers.ctr_KeyDown + 0x2a)) == 0) {
 				d2_PruneBookmarkSlots();
 				if (main_CameraBookmarks[i].b != -1) {
 					x = (int) gm_SearchTable67(main_CameraBookmarks[i].b);
@@ -186,7 +186,7 @@ typedef struct {
 } Tip;
 /* SIZE 0xc */
 
-char* gm_QueryEntities(int, int, int, int, int);
+char* gm_ff_Objekt(int, int, int, int, int);
 void d2_ShowStatusBanner(char*);
 
 /* ADDRESS: GOLDDETL 0x00577a50 */
@@ -209,7 +209,7 @@ void d2_SaveBookmarkSlot(int index)
 		if (e != 0) {
 			t = sv_SelectedBuilding;
 			if (t == 0) {
-				t = gm_QueryEntities(*(int*) (e + 0x5d), 2, 6, 0, 0xfd);
+				t = gm_ff_Objekt(*(int*) (e + 0x5d), 2, 6, 0, 0xfd);
 			}
 		}
 		else {
@@ -506,7 +506,7 @@ long __stdcall D3DXSaveSurfaceToFileA(char*, int, int, int, int);
 #if defined(REBREW_GOLD)
 #include <stdio.h>
 void* m_alloc(int, char*);
-void m_FreeTracked(void*);
+void m_free_debug(void*);
 void dd_LockDrawingBuffer(void);
 void gfx_Copy16To24(int, int, int, int, int, int, int, void*);
 void dd_UnlockDrawingBuffer(void);
@@ -539,7 +539,7 @@ void d2_SaveScreenshot(void)
 	);
 	dd_UnlockDrawingBuffer();
 	SaveBMP24(buf, d2_ViewportWidth, (*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight)), (unsigned char*) p);
-	m_FreeTracked(p);
+	m_free_debug(p);
 	d2_ShowStatusBanner(*(char**) ((char*) txt_TextTable.txt_TextEntries + 0x10bf4));
 #else
 	d2_ShowStatusBanner("");
@@ -568,7 +568,7 @@ void main_ProcessGameHotkeys(void)
 		d2_FocusBookmarkSlot();
 		i = 0;
 		for (e = ((char*) main_CameraBookmarks); (int) e < (int) main_CameraBookmarks + 0x84; e += 12) {
-			if (*e == (char) *(&io_LastKeyCode) && *((char*) control_QueueBuffers.io_KeyDownTable + 0x2a) != 0) {
+			if (*e == (char) *(&io_LastKeyCode) && *((char*) control_QueueBuffers.ctr_KeyDown + 0x2a) != 0) {
 				d2_SaveBookmarkSlot(i);
 			}
 			i++;

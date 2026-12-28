@@ -29,7 +29,7 @@
     "category": "bug",
     "machine": "gm-alloc-karren-spawn",
     "text": "Creating a cart walks up its parent chain to find the building it stands in. If the chain reaches a person instead, the loop resolves the same id forever and the game hangs; the server build logs \"Karren in Spieler erzeugt?!?\" (cart created inside a player) on every pass.",
-    "evidence": ["gm_AllocObjekt:169", "gm_AllocObjekt:182", "GOLDTL 0x00503259"],
+    "evidence": ["gm_AllocObjekt:159", "gm_AllocObjekt:172", "GOLDTL 0x00503259"],
     "basis": "source"
   },
   {
@@ -37,7 +37,7 @@
     "category": "bug",
     "machine": "gm-alloc-spieler-sequence",
     "text": "Creating a 17th dynasty fails only after a person slot has been claimed. By the time gm_AllocSpieler sees that the dynasty counter is already 16 and returns 0xffff, it has written the slot's index, id and traits and raised the character count, so a half-built person stays in the people table.",
-    "evidence": ["gm_AllocSpieler:87", "gm_AllocSpieler:368"],
+    "evidence": ["gm_AllocSpieler:82", "gm_AllocSpieler:363"],
     "basis": "source"
   },
   {
@@ -53,7 +53,7 @@
     "category": "bug",
     "machine": "ui-d2-equipment-dialog",
     "text": "One click in the equipment dialog can hand a worker two weapons. After handing out a weapon from the building's store, the same click also scans the trade cart slots and hands out a selected cart weapon, without the store path's \"already armed\" test.",
-    "evidence": ["d2_RunEquipmentDialog:84", "d2_RunEquipmentDialog:122"],
+    "evidence": ["d2_RunEquipmentDialog:83", "d2_RunEquipmentDialog:121"],
     "basis": "source"
   },
   {
@@ -93,7 +93,7 @@
     "category": "odd",
     "machine": "server-main-thread-phases",
     "text": "When a saved network game is started, the server receives the savegame from the host and then sends it to every player, the host included. The start phase marks every active connection as a download target, and nothing clears the host's mark before the relay.",
-    "evidence": ["ServerMainThread:157", "ServerMainThread:222", "ServerMainThread:302"],
+    "evidence": ["ServerMainThread:142", "ServerMainThread:207", "ServerMainThread:277"],
     "basis": "source"
   },
   {
@@ -333,7 +333,7 @@
     "category": "bug",
     "machine": "ai-method-verfluchen",
     "text": "In GoldTL, the computer dynasty can gain the quoted cost of a curse. Its run callback sends a transfer from the caster to destination -1 with the amount negated, and the debit handler subtracts that negative amount from the caster's balance.",
-    "evidence": ["GOLDTL 0x004abb47", "ai_RunVerfluchen:5", "cm_ExTransferCurrencyNoKill:1", "gm_SubObjectNoKill:36"],
+    "evidence": ["GOLDTL 0x004abb47", "ai_RunVerfluchen:5", "cm_ExTransferCurrencyNoKill:1", "gm_SubObjectNoKill:31"],
     "basis": "native"
   },
   {
@@ -1170,7 +1170,7 @@
     "category": "odd",
     "machine": "he-transport-stadt-stadt",
     "text": "The town-to-town handler can choose a random transporter stop in the source building and calculate its position. The walk request uses the grid coordinates computed earlier instead of the new position.",
-    "evidence": ["GOLDTL 0x0055e0eb", "GOLDTL 0x0055e101", "GOLDTL 0x0055e141", "he_TransportStadtStadt:72"],
+    "evidence": ["GOLDTL 0x0055e0eb", "GOLDTL 0x0055e101", "GOLDTL 0x0055e141", "he_TransportStadtStadt:68"],
     "basis": "native"
   },
   {

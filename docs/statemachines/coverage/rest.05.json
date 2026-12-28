@@ -465,18 +465,18 @@
     "reason": "Ensures the scene context of the target building or object, spawns the person's character at a random or entrance dummy there, stores building type and object at +0x2c and +0x30 and hides it when the player views another interior."
   },
   {
-    "functions": ["io_BuildKeyTranslateTable"],
+    "functions": ["ctr_InitKeyMap"],
     "verdict": "stateless",
-    "reason": "Fills the 256 entry io_KeyTranslateTable once from VkKeyScanA and MapVirtualKeyA (0xffff for unmapped characters); the table is constant afterwards."
+    "reason": "Fills the 256 entry ctr_KeyMap once from VkKeyScanA and MapVirtualKeyA (0xffff for unmapped characters); the table is constant afterwards."
   },
   {
     "functions": ["io_ClearInputButtonFlags"],
     "verdict": "part-of",
     "machine": "app-io-input-frame-poll",
-    "reason": "Clears the selected mouse button edge and held flags (mask bits 0 to 5) in the active and polled cursor state, mapping left and right through io_SwapMouseButtonsFlag, so a consumed click is not seen again."
+    "reason": "Clears the selected mouse button edge and held flags (mask bits 0 to 5) in the active and polled cursor state, mapping left and right through ctr_SwapMouseButtons, so a consumed click is not seen again."
   },
   {
-    "functions": ["io_ClearInputState"],
+    "functions": ["ctr_ClearMouseButtons"],
     "verdict": "part-of",
     "machine": "app-io-input-frame-poll",
     "reason": "Zeroes the button edge and held fields 4, 5, 6, 8, 9, 10 and 11 of the active, polled and queued input state."
@@ -493,7 +493,7 @@
     "reason": "Copies the run of digits that ends at index end of s into out and returns its start index."
   },
   {
-    "functions": ["io_FormatInputError"],
+    "functions": ["Complain"],
     "verdict": "stateless",
     "reason": "Formats an input error message with the HRESULT into a local buffer that is then discarded."
   },
@@ -503,7 +503,7 @@
     "reason": "Parses up to max comma separated integers from s into out and returns the count."
   },
   {
-    "functions": ["io_ReadRegistryDword"],
+    "functions": ["cfg_GetInt"],
     "verdict": "stateless",
     "reason": "Reads a DWORD registry value through the imported RegQueryValueExA pointer and returns it, or 0 on failure."
   },
@@ -513,7 +513,7 @@
     "reason": "Reads a registry string value and returns it converted with atof, or 0.0."
   },
   {
-    "functions": ["io_ReadRegistryString"],
+    "functions": ["cfg_GetString"],
     "verdict": "stateless",
     "reason": "Reads a registry string of up to 0x80 bytes into out and returns 1, or 0 when the value is missing."
   },
@@ -540,12 +540,12 @@
     "reason": "Sets or clears the given bits of main_MessageFilterMask."
   },
   {
-    "functions": ["io_SetMouseSensitivity"],
+    "functions": ["ctr_SetMouseSpeed"],
     "verdict": "stateless",
-    "reason": "Stores value + 0x100 in io_MouseSensitivityLevel; plain setting, no C code tests it."
+    "reason": "Stores value + 0x100 in MouseSpeed; plain setting, no C code tests it."
   },
   {
-    "functions": ["io_ShutdownInput"],
+    "functions": ["ctr_Done"],
     "verdict": "part-of",
     "machine": "app-io-directinput-devices",
     "reason": "Clears the input window, unacquires mouse and keyboard and releases the device objects, DirectInput and the mouse event handle."
@@ -557,32 +557,32 @@
     "reason": "Returns main_MessageFilterMask (0x7749f4) AND v, the test message code uses to hide a message type."
   },
   {
-    "functions": ["io_TranslateKeyCode"],
+    "functions": ["ctr_GetASCII"],
     "verdict": "lookup",
-    "reason": "Maps numeric keypad scan codes to '0' to '9', '-' and '+' and otherwise looks up the character whose io_KeyTranslateTable entry equals the key with shift, ctrl and alt bits."
+    "reason": "Maps numeric keypad scan codes to '0' to '9', '-' and '+' and otherwise looks up the character whose ctr_KeyMap entry equals the key with shift, ctrl and alt bits."
   },
   {
-    "functions": ["io_TryReadRegistryDword"],
+    "functions": ["cfg_GetIntSafe"],
     "verdict": "stateless",
     "reason": "Reads a DWORD registry value into out and returns 1, or 0 on failure."
   },
   {
-    "functions": ["io_TryReadRegistryFloat"],
+    "functions": ["cfg_GetFloatSafe"],
     "verdict": "stateless",
     "reason": "Reads a registry string, converts it with atof and stores it in out unless the conversion failed."
   },
   {
-    "functions": ["io_WriteRegistryDword"],
+    "functions": ["cfg_SetInt"],
     "verdict": "stateless",
     "reason": "Writes a REG_DWORD registry value."
   },
   {
-    "functions": ["io_WriteRegistryFloat"],
+    "functions": ["cfg_SetFloat"],
     "verdict": "stateless",
     "reason": "Formats a float and writes it as a registry string."
   },
   {
-    "functions": ["io_WriteRegistryString"],
+    "functions": ["cfg_SetString"],
     "verdict": "stateless",
     "reason": "Writes a NUL terminated REG_SZ registry value."
   },
@@ -837,7 +837,7 @@
   {
     "functions": ["rt_FreeRoutePoints"],
     "verdict": "stateless",
-    "reason": "Frees every point of a route point list with m_FreeTracked."
+    "reason": "Frees every point of a route point list with m_free_debug."
   },
   {
     "functions": ["sinus"],

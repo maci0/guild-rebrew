@@ -159,7 +159,7 @@ struct IDirect3D3 {
 	D3D_VTABLE* lpVtbl;
 };
 
-int io_ReadRegistryString(HKEY key, const char* name, char* out);
+int cfg_GetString(HKEY key, const char* name, char* out);
 int __stdcall DirectDrawEnumerateExA(
 	int(__stdcall* callback)(GUID*, char*, char*, void*, void*),
 	void* context,
@@ -1404,7 +1404,7 @@ void dd_ReleaseDisplayResources(void)
 			dd_DDBase = 0;
 		}
 		if (dd_SoftwareBuffer != 0) {
-			m_FreeTracked(dd_SoftwareBuffer);
+			m_free_debug(dd_SoftwareBuffer);
 			dd_SoftwareBuffer = 0;
 		}
 		return;
@@ -1435,7 +1435,7 @@ void dd_ReleaseDisplayResources(void)
 			dd_DDBase = 0;
 		}
 		if (dd_SoftwareBuffer != 0) {
-			m_FreeTracked(dd_SoftwareBuffer);
+			m_free_debug(dd_SoftwareBuffer);
 			dd_SoftwareBuffer = 0;
 		}
 		return;
@@ -2126,7 +2126,7 @@ BOOL CALLBACK dd_SelectDeviceDialogProc(HWND hwnd, UINT msg, WPARAM wParam, LPAR
 		char* value;
 		int data;
 
-		key = io_OpenRegistryKey("dd_vesa", 2);
+		key = cfg_OpenConfig("dd_vesa", 2);
 		if (key != 0) {
 			if (DialogArgument4 == 0) {
 				data = (int) SendMessageA(dd_DriverCombo, CB_GETCURSEL, 0, 0);
@@ -2134,11 +2134,11 @@ BOOL CALLBACK dd_SelectDeviceDialogProc(HWND hwnd, UINT msg, WPARAM wParam, LPAR
 				if (data != 0) {
 					value = d3_FormatGuid((Guid*) data, guidtext);
 					if (value != 0) {
-						io_WriteRegistryString(key, (int) "dd_Guid", value);
+						cfg_SetString(key, (int) "dd_Guid", value);
 					}
 				}
 				else {
-					io_WriteRegistryString(key, (int) "dd_Guid", "00000000-0000-0000-0000000000000000");
+					cfg_SetString(key, (int) "dd_Guid", "00000000-0000-0000-0000000000000000");
 				}
 			}
 		write_device:
@@ -2147,14 +2147,14 @@ BOOL CALLBACK dd_SelectDeviceDialogProc(HWND hwnd, UINT msg, WPARAM wParam, LPAR
 			if (data != 0) {
 				value = d3_FormatGuid((Guid*) data, guidtext);
 				if (value != 0) {
-					io_WriteRegistryString(key, (int) "d3d_Guid", value);
+					cfg_SetString(key, (int) "d3d_Guid", value);
 				}
 			}
 			else {
-				io_WriteRegistryString(key, (int) "d3d_Guid", "00000000-0000-0000-0000000000000000");
+				cfg_SetString(key, (int) "d3d_Guid", "00000000-0000-0000-0000000000000000");
 			}
 		close_key:
-			io_CloseRegistryKey(key);
+			cfg_CloseConfig(key);
 		}
 		while (ShowCursor(0) > 0) {
 		}
@@ -2209,9 +2209,9 @@ char dd_SelectDirectDrawDriver(int mode, int dialog_argument, HWND owner, int di
 			if (prompted) {
 				need_prompt = 0;
 			}
-			key = io_OpenRegistryKey("dd_vesa", 1);
+			key = cfg_OpenConfig("dd_vesa", 1);
 			if (key != -1) {
-				if (io_ReadRegistryString((HKEY) key, "dd_Guid", buffer)) {
+				if (cfg_GetString((HKEY) key, "dd_Guid", buffer)) {
 					if (strcmp("00000000-0000-0000-0000000000000000", buffer) == 0) {
 						selected = 0;
 						need_prompt = 0;
@@ -2225,7 +2225,7 @@ char dd_SelectDirectDrawDriver(int mode, int dialog_argument, HWND owner, int di
 						}
 					}
 				}
-				io_CloseRegistryKey(key);
+				cfg_CloseConfig(key);
 			}
 			if (!need_prompt) {
 				break;
@@ -2238,7 +2238,7 @@ char dd_SelectDirectDrawDriver(int mode, int dialog_argument, HWND owner, int di
 		selected = dd_Drivers[0].guid;
 	}
 	if (DirectDrawCreate(selected, (IDirectDraw**) &dd_DDBase, 0) != 0) {
-		ReportMessage("Unable to create DirectDraw-Object");
+		err_Inform("Unable to create DirectDraw-Object");
 		return 0;
 	}
 	object = dd_DDBase;
@@ -2595,7 +2595,7 @@ char dd_InitDisplayMode(
 		}
 		if (!dd_RestoreAllSurfacesIfActive()) {
 			dd_ReleaseDisplayResources();
-			ReportMessage("Could not restore dd_FrontBuffer!");
+			err_Inform("Could not restore dd_FrontBuffer!");
 			return 0;
 		}
 		dd_SetSurfaceStringTag(dd_BackBuffer, "dd_BackBuffer", 0);
@@ -2747,7 +2747,7 @@ char dd_InitDisplayMode(
 		}
 		if (!dd_RestoreAllSurfacesIfActive()) {
 			dd_ReleaseDisplayResources();
-			ReportMessage("Could not restore dd_FrontBuffer(window)!");
+			err_Inform("Could not restore dd_FrontBuffer(window)!");
 			return 0;
 		}
 		dd_SetSurfaceStringTag(dd_BackBuffer, "dd_BackBuffer", 0);

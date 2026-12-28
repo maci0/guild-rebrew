@@ -128,7 +128,7 @@ void d2_CenterForm(int, int);
 void d2_SetForm(int, int);
 int d2_CreateChildWindow(int, int, int, int, int, int);
 int io_AppendText(char*, ...);
-void io_SetMouseCursorPos(int x, int y);
+void ctr_SetMouse(int x, int y);
 extern int d2_CityMapScrollX;
 extern int d2_CityMapScrollY;
 extern int d2_SceneTooltipFormId;
@@ -664,7 +664,7 @@ int d2_UpdateWindowDrag(char* w)
 			d2_GoldDragStartCursorY = 0;
 			io_MouseTopBound = d2_GoldDragSavedMouseTopBound;
 			CursorOsBypass = 1;
-			io_SetMouseCursorPos(d2_CursorScreenX, d2_CursorScreenY);
+			ctr_SetMouse(d2_CursorScreenX, d2_CursorScreenY);
 			d2_GoldWindowDragActive = 0;
 			return 0;
 		}
@@ -704,16 +704,16 @@ int d2_ScrollMinimapViewport(char* widget)
 	else if ((*(short*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x2)) >= io_MouseBottomBound) {
 		y += 10;
 	}
-	if ((*(char*) ((char*) control_QueueBuffers.io_KeyDownTable + 0xc8)) != 0) {
+	if ((*(char*) ((char*) control_QueueBuffers.ctr_KeyDown + 0xc8)) != 0) {
 		y -= 10;
 	}
-	else if ((*(char*) ((char*) control_QueueBuffers.io_KeyDownTable + 0xd0)) != 0) {
+	else if ((*(char*) ((char*) control_QueueBuffers.ctr_KeyDown + 0xd0)) != 0) {
 		y += 10;
 	}
-	else if ((*(char*) ((char*) control_QueueBuffers.io_KeyDownTable + 0xcb)) != 0) {
+	else if ((*(char*) ((char*) control_QueueBuffers.ctr_KeyDown + 0xcb)) != 0) {
 		x -= 10;
 	}
-	else if ((*(char*) ((char*) control_QueueBuffers.io_KeyDownTable + 0xcd)) != 0) {
+	else if ((*(char*) ((char*) control_QueueBuffers.ctr_KeyDown + 0xcd)) != 0) {
 		x += 10;
 	}
 	d2_CityMapScrollX = x < 0 ? 0 : x;
@@ -768,15 +768,14 @@ int d2_UpdateWindowDrag(char* w)
 			d2_WindowDragStartMouseY = 0;
 			io_MouseTopBound = d2_WindowDragSavedTopBound;
 			CursorOsBypass = 1;
-			io_SetMouseCursorPos(d2_CursorScreenX, d2_CursorScreenY);
+			ctr_SetMouse(d2_CursorScreenX, d2_CursorScreenY);
 			d2_WindowDragActive = 0;
 			return 0;
 		}
 		goto done;
 	}
-	dx = (int) (float) (*(short*) control_QueueBuffers.io_PolledCursorState - d2_WindowDragStartMouseX);
-	dy = (int) (float) ((*(short*) ((char*) control_QueueBuffers.io_PolledCursorState + 0x2)) -
-						d2_WindowDragStartMouseY);
+	dx = (int) (float) (*(short*) control_QueueBuffers.ctr_MouseIntern - d2_WindowDragStartMouseX);
+	dy = (int) (float) ((*(short*) ((char*) control_QueueBuffers.ctr_MouseIntern + 0x2)) - d2_WindowDragStartMouseY);
 	if (*(int*) (w + 0x268) != d2_WindowDragStartWindowX + dx ||
 		*(int*) (w + 0x258) != d2_WindowDragStartWindowY + dy) {
 		r = 1;
@@ -810,16 +809,16 @@ int d2_ScrollMapViewport(char* w)
 	else if ((*(short*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x2)) >= io_MouseBottomBound) {
 		y += 10;
 	}
-	if ((*(char*) ((char*) control_QueueBuffers.io_KeyDownTable + 0xc8)) != 0) {
+	if ((*(char*) ((char*) control_QueueBuffers.ctr_KeyDown + 0xc8)) != 0) {
 		y -= 10;
 	}
-	else if ((*(char*) ((char*) control_QueueBuffers.io_KeyDownTable + 0xd0)) != 0) {
+	else if ((*(char*) ((char*) control_QueueBuffers.ctr_KeyDown + 0xd0)) != 0) {
 		y += 10;
 	}
-	else if ((*(char*) ((char*) control_QueueBuffers.io_KeyDownTable + 0xcb)) != 0) {
+	else if ((*(char*) ((char*) control_QueueBuffers.ctr_KeyDown + 0xcb)) != 0) {
 		x -= 10;
 	}
-	else if ((*(char*) ((char*) control_QueueBuffers.io_KeyDownTable + 0xcd)) != 0) {
+	else if ((*(char*) ((char*) control_QueueBuffers.ctr_KeyDown + 0xcd)) != 0) {
 		x += 10;
 	}
 	d2_CityMapScrollX = x < 0 ? 0 : x;
@@ -1015,19 +1014,19 @@ void d2_UpdateCityScrollMap(int* state)
 		}
 	next:;
 	}
-	if ((*(char*) ((char*) control_QueueBuffers.io_KeyDownTable + 0xc8))) {
+	if ((*(char*) ((char*) control_QueueBuffers.ctr_KeyDown + 0xc8))) {
 		d2_ScrollWindow(0, -4, d2_CurrentWindowId);
 		return;
 	}
-	if ((*(char*) ((char*) control_QueueBuffers.io_KeyDownTable + 0xd0))) {
+	if ((*(char*) ((char*) control_QueueBuffers.ctr_KeyDown + 0xd0))) {
 		d2_ScrollWindow(0, 4, d2_CurrentWindowId);
 		return;
 	}
-	if ((*(char*) ((char*) control_QueueBuffers.io_KeyDownTable + 0xcb))) {
+	if ((*(char*) ((char*) control_QueueBuffers.ctr_KeyDown + 0xcb))) {
 		d2_ScrollWindow(-4, 0, d2_CurrentWindowId);
 		return;
 	}
-	if ((*(char*) ((char*) control_QueueBuffers.io_KeyDownTable + 0xcd))) {
+	if ((*(char*) ((char*) control_QueueBuffers.ctr_KeyDown + 0xcd))) {
 		d2_ScrollWindow(4, 0, d2_CurrentWindowId);
 	}
 }

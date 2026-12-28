@@ -5,7 +5,7 @@
   "parent": "runtime-vfs-lifecycle",
   "subsystem": "runtime",
   "kind": "lifecycle",
-  "summary": "A stream is a 0x140 byte record from the stream pool that stands for one open game file or one memory buffer. vfs_Tfopen opens a file by virtual path as a plain file, a gzip file or a zip member. vfs_OpenStream wraps a memory buffer for raw or deflate coded access. CloseVfsStream releases whatever the stream holds.",
+  "summary": "A stream is a 0x140 byte record from the stream pool that stands for one open game file or one memory buffer. vfs_Tfopen opens a file by virtual path as a plain file, a gzip file or a zip member. vfs_mopen wraps a memory buffer for raw or deflate coded access. vfs_fclose releases whatever the stream holds.",
   "stateVar": "stream[0x13c]",
   "sources": [
     {
@@ -16,19 +16,19 @@
       "basis": "native"
     },
     {
-      "function": "vfs_OpenStream",
+      "function": "vfs_mopen",
       "module": "GOLDTL",
       "va": "0x00430cb0",
       "basis": "source"
     },
     {
-      "function": "CloseVfsStream",
+      "function": "vfs_fclose",
       "module": "GOLDTL",
       "va": "0x00430580",
       "basis": "source"
     },
     {
-      "function": "vfs_OpenStream",
+      "function": "vfs_mopen",
       "module": "GOLD",
       "va": "0x004311d0",
       "status": "RELOC",
@@ -97,14 +97,14 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "vfs_MakeDirs can create the folders for a new file."
+      "doc": "vfs_ICreateDirectories can create the folders for a new file."
     },
     {
       "name": "mem_valid",
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "vfs_OpenStream got a buffer pointer and a size above 0."
+      "doc": "vfs_mopen got a buffer pointer and a size above 0."
     },
     {
       "name": "mem_size",
@@ -119,7 +119,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "Neither N nor Z was given to vfs_OpenStream, so a read stream detects gzip data by its header."
+      "doc": "Neither N nor Z was given to vfs_mopen, so a read stream detects gzip data by its header."
     },
     {
       "name": "mem_gzip",
@@ -172,12 +172,12 @@
     },
     {
       "id": "open-memory",
-      "label": "vfs_OpenStream(buf, size, mode)",
+      "label": "vfs_mopen(buf, size, mode)",
       "doc": "Game code wraps a memory buffer as a stream, for example a network packet or a save block."
     },
     {
       "id": "close",
-      "label": "CloseVfsStream(stream)",
+      "label": "vfs_fclose(stream)",
       "doc": "Game code is done with the stream."
     }
   ],
@@ -271,7 +271,7 @@
         "err = 2"
       ],
       "calls": [
-        "vfs_LookupPath",
+        "vfs_TFindFileAndDir",
         "sprintf"
       ],
       "doc": "The path is not in the directory tree. The text \"vfs_Tfopen: Could not find ...\" is formatted and the caller gets no stream.",
@@ -287,7 +287,7 @@
         "err = 1"
       ],
       "calls": [
-        "ReportMessage"
+        "err_Inform"
       ],
       "doc": "Text mode is not supported for archive members. The message \"Unsupported Read-Mode in vfs:Open (textfile inside zip)\" is reported.",
       "src": "0x00430031"
@@ -323,7 +323,7 @@
         "unzGoToFilePos",
         "unzGetCurrentFileInfo",
         "unzOpenCurrentFile",
-        "m_PoolAlloc"
+        "m_pool_alloc"
       ],
       "doc": "The entry's archive is opened, the member is reached by its recorded position (or by walking the archive when none is recorded) and a stream is created with the zip and first-read bits set.",
       "src": "0x004301a0"
@@ -352,7 +352,7 @@
       ],
       "calls": [
         "gzopen",
-        "m_PoolAlloc"
+        "m_pool_alloc"
       ],
       "doc": "Default read mode: the file on disk is opened through the gzip layer.",
       "src": "0x004302f3"
@@ -369,7 +369,7 @@
       ],
       "calls": [
         "fopen",
-        "m_PoolAlloc"
+        "m_pool_alloc"
       ],
       "doc": "A file on disk is opened for reading without unpacking. Mode letter N selects the plain C file functions.",
       "src": "0x004302fa"
@@ -384,7 +384,7 @@
         "err = 3"
       ],
       "calls": [
-        "vfs_MakeDirs"
+        "vfs_ICreateDirectories"
       ],
       "doc": "A new file needs folders that cannot be created. The caller gets no stream.",
       "src": "0x00430408"
@@ -412,13 +412,13 @@
         "err = 0"
       ],
       "calls": [
-        "vfs_LookupPath",
-        "vfs_MakeDirs",
-        "vfs_AddFilePath",
+        "vfs_TFindFileAndDir",
+        "vfs_ICreateDirectories",
+        "vfs_IAddFileAndDir",
         "gzopen",
-        "m_PoolAlloc"
+        "m_pool_alloc"
       ],
-      "doc": "A new file is created and everything written to it will be compressed. This is the default Z mode: the tree entry is pointed at the file on disk, which is created through the gzip layer. vfs_MakeDirs runs unless the name is already a loose file, and vfs_AddFilePath only for a name not yet in the tree.",
+      "doc": "A new file is created and everything written to it will be compressed. This is the default Z mode: the tree entry is pointed at the file on disk, which is created through the gzip layer. vfs_ICreateDirectories runs unless the name is already a loose file, and vfs_IAddFileAndDir only for a name not yet in the tree.",
       "src": "0x004304bc"
     },
     {
@@ -431,13 +431,13 @@
         "err = 0"
       ],
       "calls": [
-        "vfs_LookupPath",
-        "vfs_MakeDirs",
-        "vfs_AddFilePath",
+        "vfs_TFindFileAndDir",
+        "vfs_ICreateDirectories",
+        "vfs_IAddFileAndDir",
         "fopen",
-        "m_PoolAlloc"
+        "m_pool_alloc"
       ],
-      "doc": "A new file is created and written without compression. Mode letter N selects the plain C file functions. vfs_MakeDirs runs unless the name is already a loose file, and vfs_AddFilePath only for a name that is not yet in the tree.",
+      "doc": "A new file is created and written without compression. Mode letter N selects the plain C file functions. vfs_ICreateDirectories runs unless the name is already a loose file, and vfs_IAddFileAndDir only for a name that is not yet in the tree.",
       "src": "0x004304c3"
     },
     {
@@ -450,7 +450,7 @@
         "err = 4"
       ],
       "doc": "A null buffer or a size of 0 or less is refused before a stream is allocated.",
-      "src": "vfs_OpenStream:14"
+      "src": "vfs_mopen:14"
     },
     {
       "from": "closed",
@@ -462,11 +462,11 @@
         "err = 4"
       ],
       "calls": [
-        "m_PoolAlloc",
+        "m_pool_alloc",
         "m_pool_free"
       ],
       "doc": "zlib cannot be set up, so the fresh stream record is returned to the pool.",
-      "src": "vfs_OpenStream:112"
+      "src": "vfs_mopen:112"
     },
     {
       "from": "closed",
@@ -479,11 +479,11 @@
         "err = 0"
       ],
       "calls": [
-        "m_PoolAlloc",
+        "m_pool_alloc",
         "inflateInit2_"
       ],
       "doc": "The buffer holds gzip data, detected by its magic bytes or demanded with Z. Inflate starts behind the 10 byte header.",
-      "src": "vfs_OpenStream:61"
+      "src": "vfs_mopen:61"
     },
     {
       "from": "closed",
@@ -496,10 +496,10 @@
         "err = 0"
       ],
       "calls": [
-        "m_PoolAlloc"
+        "m_pool_alloc"
       ],
       "doc": "The buffer is read as it is: mode N, a buffer of 10 bytes or less, or no gzip magic.",
-      "src": "vfs_OpenStream:56"
+      "src": "vfs_mopen:56"
     },
     {
       "from": "closed",
@@ -511,11 +511,11 @@
         "err = 4"
       ],
       "calls": [
-        "m_PoolAlloc",
+        "m_pool_alloc",
         "m_pool_free"
       ],
       "doc": "A compressed write needs room for the 10 byte gzip header and the 8 byte trailer. A smaller buffer is refused.",
-      "src": "vfs_OpenStream:73"
+      "src": "vfs_mopen:73"
     },
     {
       "from": "closed",
@@ -528,11 +528,11 @@
         "err = 0"
       ],
       "calls": [
-        "m_PoolAlloc",
+        "m_pool_alloc",
         "deflateInit2_"
       ],
       "doc": "Compressed write into memory: a gzip header is stored at the start of the buffer and deflate is set up for the rest.",
-      "src": "vfs_OpenStream:72"
+      "src": "vfs_mopen:72"
     },
     {
       "from": "closed",
@@ -544,10 +544,10 @@
         "err = 0"
       ],
       "calls": [
-        "m_PoolAlloc"
+        "m_pool_alloc"
       ],
       "doc": "Raw write into memory, mode letters W and N.",
-      "src": "vfs_OpenStream:99"
+      "src": "vfs_mopen:99"
     },
     {
       "from": "file-read",
@@ -562,7 +562,7 @@
         "m_pool_free"
       ],
       "doc": "The C file is closed. The stream record goes back to the stream pool and the open stream counter drops by one.",
-      "src": "CloseVfsStream:55"
+      "src": "vfs_fclose:55"
     },
     {
       "from": "gz-read",
@@ -577,7 +577,7 @@
         "m_pool_free"
       ],
       "doc": "The gzip file is closed. The stream record goes back to the stream pool and the open stream counter drops by one.",
-      "src": "CloseVfsStream:52"
+      "src": "vfs_fclose:52"
     },
     {
       "from": "zip-read",
@@ -593,7 +593,7 @@
         "m_pool_free"
       ],
       "doc": "The member and its archive are closed. The stream record goes back to the stream pool and the open stream counter drops by one.",
-      "src": "CloseVfsStream:48"
+      "src": "vfs_fclose:48"
     },
     {
       "from": "file-write",
@@ -608,7 +608,7 @@
         "m_pool_free"
       ],
       "doc": "The written file is flushed and closed. The stream record goes back to the stream pool and the open stream counter drops by one.",
-      "src": "CloseVfsStream:55"
+      "src": "vfs_fclose:55"
     },
     {
       "from": "gz-write",
@@ -623,7 +623,7 @@
         "m_pool_free"
       ],
       "doc": "The gzip file is finished and closed. The stream record goes back to the stream pool and the open stream counter drops by one.",
-      "src": "CloseVfsStream:52"
+      "src": "vfs_fclose:52"
     },
     {
       "from": "mem-read",
@@ -637,7 +637,7 @@
         "m_pool_free"
       ],
       "doc": "The caller keeps its buffer. The stream record goes back to the stream pool and the open stream counter drops by one.",
-      "src": "CloseVfsStream:59"
+      "src": "vfs_fclose:59"
     },
     {
       "from": "mem-inflate",
@@ -652,7 +652,7 @@
         "m_pool_free"
       ],
       "doc": "The inflate state is released. The stream record goes back to the stream pool and the open stream counter drops by one.",
-      "src": "CloseVfsStream:13"
+      "src": "vfs_fclose:13"
     },
     {
       "from": "mem-write",
@@ -666,7 +666,7 @@
         "m_pool_free"
       ],
       "doc": "The close call returns how many bytes were written into the buffer. The stream record goes back to the stream pool and the open stream counter drops by one.",
-      "src": "CloseVfsStream:41"
+      "src": "vfs_fclose:41"
     },
     {
       "from": "mem-deflate",
@@ -682,7 +682,7 @@
         "m_pool_free"
       ],
       "doc": "Deflate is finished, the checksum and the uncompressed length are appended when 8 bytes are left, and the close call returns the compressed size. The stream record goes back to the stream pool and the open stream counter drops by one.",
-      "src": "CloseVfsStream:16"
+      "src": "vfs_fclose:16"
     },
     {
       "from": "closed",
@@ -692,14 +692,14 @@
         "ret = 0"
       ],
       "doc": "Closing a null stream does nothing.",
-      "src": "CloseVfsStream:9"
+      "src": "vfs_fclose:9"
     }
   ],
   "notes": [
     "The transitions of the fopen event cite the native code of vfs_Tfopen, which was compared with the C branch by branch: argument checks 0x0042ff69 to 0x0042ff90, lookup 0x0043000c, stream flag writes 0x004301b5 (zip), 0x0043032e (file), 0x00430346 (read streams) and 0x00430507 (write streams).",
-    "When the lookup still fails after the new name was added, the write branch reports \"vfs_Tfopen: Could write to ...\" through ReportMessage (0x0043050e). This case has no input in the model.",
+    "When the lookup still fails after the new name was added, the write branch reports \"vfs_Tfopen: Could write to ...\" through err_Inform (0x0043050e). This case has no input in the model.",
     "The \"Could not find\" text is formatted but not reported in the client build.",
-    "GOLD: the memory open function is vfs_OpenStream at 0x004311d0. Its letter jump table (0x00431464), pool allocation (0x0043125f) and cleanup (0x004313d0) match vfs_OpenStream.",
+    "GOLD: the memory open function is vfs_mopen at 0x004311d0. Its letter jump table (0x00431464), pool allocation (0x0043125f) and cleanup (0x004313d0) match vfs_mopen.",
     "Mode byte at stream + 0x13c: mask 1 read, mask 2 binary, mask 4 first read not yet probed, mask 8 compressed, mask 0x10 zip member, mask 0x20 memory.",
     "On close with ret = 1 the real return value is the byte count at stream + 0x114.",
     "Zip member open: when unzGoToFilePos succeeds but the member name read back differs from the entry, the native code skips unzOpenCurrentFile yet returns a stream (0x0043017f jumps to 0x0043018c, which tests only the unzGoToFilePos result); its reads then fail.",

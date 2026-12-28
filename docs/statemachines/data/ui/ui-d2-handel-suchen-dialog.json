@@ -104,7 +104,7 @@
       "to": "c-owner",
       "event": "open",
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "d2_CheckOwnerBlocked"
       ],
       "doc": "The player opens the trade search in the building.",

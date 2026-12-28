@@ -89,7 +89,7 @@
    "to": "c-role",
    "event": "open",
    "calls": [
-    "gm_QueryEntities",
+    "gm_ff_Objekt",
     "gm_SumQueryEntryValues",
     "gm_AccumulateTyped2",
     "d2_LoadForm",

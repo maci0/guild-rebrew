@@ -279,7 +279,7 @@
         "result = 1"
       ],
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_RandomMod",
         "gm_ChangeObjektZustand",
         "d2_CloseWindow",
@@ -478,13 +478,13 @@
         "result = 1"
       ],
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_RandomMod",
         "gm_ChangeObjektZustand",
         "d2_CloseWindow",
         "he_FreeAction"
       ],
-      "doc": "Final cleanup: the transporter is marked free again and may take slight damage from the broken journey. With authority and a transporter found by gm_QueryEntities(0, 2, 7, 1, +0xac): gm_RandomMod(100) > 0x4b damages it by -2, the window at +0xe8 is closed. The transporter's +0x24 is cleared and bit 0x40 of +0x13 removed. The record is freed in every branch.",
+      "doc": "Final cleanup: the transporter is marked free again and may take slight damage from the broken journey. With authority and a transporter found by gm_ff_Objekt(0, 2, 7, 1, +0xac): gm_RandomMod(100) > 0x4b damages it by -2, the window at +0xe8 is closed. The transporter's +0x24 is cleared and bit 0x40 of +0x13 removed. The record is freed in every branch.",
       "src": "0x0055f14b"
     }
   ],

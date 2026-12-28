@@ -154,7 +154,7 @@
         "ret = 0"
       ],
       "calls": [
-        "ReportMessage"
+        "err_Inform"
       ],
       "src": "ch_InsertAction:18",
       "doc": "All pool entries are in use, so the new action is dropped and the game reports an error message."
@@ -185,7 +185,7 @@
         "ret = 0"
       ],
       "calls": [
-        "ReportMessage",
+        "err_Inform",
         "ch_RemoveQueueEntry"
       ],
       "doc": "The fresh entry is linked first and removed again when the kind specific check fails. Kind 0x33 also reports an error message.",

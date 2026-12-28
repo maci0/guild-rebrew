@@ -185,7 +185,7 @@
       "to": "closed",
       "guard": "!objectFound",
       "calls": [
-        "m_FreeTracked"
+        "m_free_debug"
       ],
       "doc": "Object missing: free the record and return null.",
       "src": "d2_OpenJournalBook:18"
@@ -228,7 +228,7 @@
       "to": "closed",
       "guard": "!formOk",
       "calls": [
-        "m_FreeTracked"
+        "m_free_debug"
       ],
       "doc": "Form creation failed: free the record and return null. Forms created for earlier pages are not destroyed here, and with createInstance the original scene object stays hidden and the new model object stays in the scene.",
       "src": "d2_OpenJournalBook:50"

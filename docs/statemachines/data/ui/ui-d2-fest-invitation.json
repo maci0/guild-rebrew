@@ -27,7 +27,7 @@
    "role": "input",
    "type": "bool",
    "init": 1,
-   "doc": "gm_QueryEntities(residence, 1, 0, 0x18) found the Music Room, which unlocks the musician list."
+   "doc": "gm_ff_Objekt(residence, 1, 0, 0x18) found the Music Room, which unlocks the musician list."
   },
   {
    "name": "guests",
@@ -177,7 +177,7 @@
    "event": "call",
    "calls": [
     "he_StartHandlungSearch",
-    "gm_QueryEntities",
+    "gm_ff_Objekt",
     "d2_LoadForm"
    ],
    "doc": "No feast is planned yet, so planning starts with the first choice.",

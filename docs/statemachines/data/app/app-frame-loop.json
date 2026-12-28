@@ -106,7 +106,7 @@
     {
       "id": "input",
       "label": "Pump messages and queued input",
-      "doc": "The frame starts by taking in what Windows and the player did since the last one. main_LoopFlags = flags, then main_PumpWindowMessages and io_PopQueuedInputState. A new handler also clears the input state, so an old click does not reach a new window. A local player whose character is dead and who is in a kind 8 cutscene is taken back to the base depth, which closes all open windows, and sees banner txt_TextEntries[0x89].",
+      "doc": "The frame starts by taking in what Windows and the player did since the last one. main_LoopFlags = flags, then main_PumpWindowMessages and ctr_Update. A new handler also clears the input state, so an old click does not reach a new window. A local player whose character is dead and who is in a kind 8 cutscene is taken back to the base depth, which closes all open windows, and sees banner txt_TextEntries[0x89].",
       "machine": "app-io-input-frame-poll"
     },
     {
@@ -150,7 +150,7 @@
     {
       "id": "mouse",
       "label": "Poll mouse",
-      "doc": "Mouse movement and clicks since the last poll are read for the coming frames and the view centre is updated (io_PollMouseInput, d2_UpdateViewportCenter).",
+      "doc": "Mouse movement and clicks since the last poll are read for the coming frames and the view centre is updated (ctr_GetMouse, d2_UpdateViewportCenter).",
       "machine": "app-io-mouse-event-dispatch"
     },
     {
@@ -191,8 +191,8 @@
       "event": "step",
       "calls": [
         "main_PumpWindowMessages",
-        "io_PopQueuedInputState",
-        "io_ClearInputState",
+        "ctr_Update",
+        "ctr_ClearMouseButtons",
         "cut_FindCutsceneById",
         "d2_ShowStatusBanner",
         "d2_ProcessMouseInput",
@@ -334,7 +334,7 @@
       "to": "present",
       "event": "step",
       "calls": [
-        "io_PollMouseInput",
+        "ctr_GetMouse",
         "d2_UpdateViewportCenter"
       ],
       "doc": "New mouse movement and button events were read from DirectInput for the next frame.",

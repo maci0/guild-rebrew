@@ -4,8 +4,8 @@
 #include "../../game_common.h"
 
 /* VFS Functions */
-extern int CloseVfsStream(void* stream);
-extern void* vfs_OpenStream(unsigned char* buf, unsigned int size, char* mode_flags);
+extern int vfs_fclose(void* stream);
+extern void* vfs_mopen(unsigned char* buf, unsigned int size, char* mode_flags);
 struct VFS_DIR;
 extern void* vfs_RootDir;
 extern void* vfs_Tfopen(char* path, char* mode, struct VFS_DIR* root);
@@ -33,15 +33,15 @@ void d3_WriteSceneNodeTree(int stream, struct Node* n);
 #endif
 
 int vfs_CompareNames(const char* a, const char* b);
-void vfs_ToSlashes(char* p);
-void vfs_exit(char verbose);
+void vfs_ConvertSlashes(char* p);
+void vfs_Done(char verbose);
 
 #ifndef REBREW_SERVER
 void d3snd_LockSample(int stream, unsigned int value);
 char* StripPathAndExt(char* path);
 int ahm_LoadAlchemyData(void);
 char d3_CheckVfsHeaderFlag(char* name);
-long vfs_TellStream(char* a);
+long vfs_ftell(char* a);
 int ls_SaveAlchemyDrawSlots(void* file);
 int ls_SaveAvatarStates(int stream);
 int ls_SaveCityStatsAndCrimeGrid(char* fp);

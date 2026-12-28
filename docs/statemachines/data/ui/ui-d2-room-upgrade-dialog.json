@@ -133,7 +133,7 @@
       "calls": [
         "he_StartHandlungSearch",
         "he_fn_Handlung",
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "d2_LoadForm",
         "d2_CenterDialogWindows",
         "d2_SetForm",
@@ -235,7 +235,7 @@
         "he_StartHandlungSearch",
         "he_fn_Handlung",
         "gm_GetElapsedMinutes",
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "d2_SetLabelText",
         "io_AppendText"
       ],

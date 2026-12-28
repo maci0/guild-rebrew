@@ -114,7 +114,7 @@
       "basis": "source"
     },
     {
-      "function": "nt_ConnectTcp",
+      "function": "nt_InitTCP",
       "module": "GOLDTL",
       "va": "0x00420db0",
       "basis": "source"

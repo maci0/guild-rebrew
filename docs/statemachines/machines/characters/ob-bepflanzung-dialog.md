@@ -64,9 +64,9 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not active | open | `!has_floor` | Not active | The scene has no ground to plant on, so the tool does not open. |  |  | `0x005c5310` |
-| 1 | Not active | open | `!building_found` | Not active | No building belongs to the plot, so the tool does not open. |  | `gm_QueryEntities` | `0x005c53bb` |
+| 1 | Not active | open | `!building_found` | Not active | No building belongs to the plot, so the tool does not open. |  | `gm_ff_Objekt` | `0x005c53bb` |
 | 2 | Not active | open | `!form_ok` | Not active | The plant bar could not be loaded, so the tool does not open. |  | `d2_LoadForm` | `0x005c540f` |
-| 3 | Not active | open |  | Placing, cell allowed | Hides the info panel, builds one radio button per plant type and loads the first preview in the first loop pass. | `sel = 0`<br>`has_preview = preview_ok`<br>`close_requested = !preview_ok`<br>`planted = 0`<br>`fee = 0` | `gm_NextEntityQueryMatch` `d2_SetFormVisibility` `d2_SetForm` `d2_AddElementToWindow` `d2_CreateRadioGroup` `d2_AddToRadioGroup` `plt_FindPlantInfo` `d3_LoadObjectFile` | `0x005c543e` |
+| 3 | Not active | open |  | Placing, cell allowed | Hides the info panel, builds one radio button per plant type and loads the first preview in the first loop pass. | `sel = 0`<br>`has_preview = preview_ok`<br>`close_requested = !preview_ok`<br>`planted = 0`<br>`fee = 0` | `gm_fn_Objekt` `d2_SetFormVisibility` `d2_SetForm` `d2_AddElementToWindow` `d2_CreateRadioGroup` `d2_AddToRadioGroup` `plt_FindPlantInfo` `d3_LoadObjectFile` | `0x005c543e` |
 | 4 | Placing, cell allowed | pick | `hit && has_preview && !cell_ok` | Placing, cell refused | The cursor moved to a spot where planting is not allowed and the preview turns red. |  | `d3_PickFloorPoint` `d3_SetObjectPosition` `plt_CheckZoneAvailability` `d3_SetSubtreeColor` | `0x005c5655` |
 | 5 | Placing, cell allowed | pick |  | Placing, cell allowed | The cursor is still on a spot where planting is allowed, or it points at no ground. |  | `d3_PickFloorPoint` `d3_SetSubtreeColor` | `0x005c5506` |
 | 6 | Placing, cell refused | pick | `hit && has_preview && cell_ok` | Placing, cell allowed | The cursor moved back to a spot where planting is allowed and the preview loses its red color. |  | `d3_PickFloorPoint` `d3_SetObjectPosition` `plt_CheckZoneAvailability` `d3_SetSubtreeColor` | `0x005c5629` |
@@ -108,7 +108,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `has_floor` | input | bool | 1 |  | d3_CurrentFloor is not null. |
-| `building_found` | input | bool | 1 |  | gm_QueryEntities found the building's record. |
+| `building_found` | input | bool | 1 |  | gm_ff_Objekt found the building's record. |
 | `form_ok` | input | bool | 1 |  | d2_LoadForm loaded Misc\PlantBar. |
 | `count` | input | int | 3 | 1..8 | Number of plant types offered (the local arrays hold 8; the code does not check the count, so more than 8 types would overrun them). |
 | `hit` | input | bool | 1 |  | d3_PickFloorPoint returned a floor cell under the cursor. |

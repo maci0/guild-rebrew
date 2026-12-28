@@ -36,7 +36,7 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| Closed |  | initial | All four table pointers are null. gm_QueryEntities, gm_AllocObjekt, gm_AllocGebaeude, gm_StartFilteredEntitySearch and gm_ResolveEntityById return 0 in this state. |  |
+| Closed |  | initial | All four table pointers are null. gm_ff_Objekt, gm_AllocObjekt, gm_AllocGebaeude, gm_StartFilteredEntitySearch and gm_ResolveEntityById return 0 in this state. |  |
 | Loading |  | choice | The map's prototype files are being read and the instance tables allocated. | [gm_Open load sequence](gm-open-load-sequence.md) |
 | Open |  | normal | Tables loaded. Buildings, objects and characters can be allocated. |  |
 | Partly allocated |  | normal | Loading the game data broke off, so no world can be created. gm_Open returned an error. Tables allocated before the failing step stay allocated, gm_Open frees nothing. |  |
@@ -50,8 +50,8 @@ stateDiagram-v2
 | 2 | Loading | automatic | `fail_step != 0` | Partly allocated | Loading failed part way. The caller gets a negative code and must still close to release what was allocated. | `ret = 0 - fail_step`<br>`tables = fail_step == 1 ? 0 : fail_step == 2 ? 1 : fail_step <= 4 ? 2 : fail_step == 5 ? 3 : 4` |  | `gm_Open:57` |
 | 3 | Open | reset-buildings |  | Open | All buildings are removed while the prototypes stay loaded, as before loading a saved game. |  | `gm_FreeGebaeude` | `gm_ResetAllEntities:5` |
 | 4 | Open | reset-objects |  | Open | All goods and other objects are removed while the prototypes stay loaded. |  | `gm_ResolveEntityById` `gm_RemoveObjectByType` `gm_ClearObjektResources` | `gm_CleanupObjectEntities:9` |
-| 5 | Open | close |  | Closed | Cleans every building found by the any-match filter search, then frees each non-null table and zeroes its pointer. | `tables = 0` | `gm_StartFilteredEntitySearch` `gm_FreeGebaeude` `m_FreeTracked` | `gm_CleanupAllEntities:4` |
-| 6 | Partly allocated | close |  | Closed | Each table is freed only when its pointer is non-null. The building walk is skipped when lpGebaeudePROT is null. | `tables = 0` | `m_FreeTracked` | `gm_CleanupAllEntities:11` |
+| 5 | Open | close |  | Closed | Cleans every building found by the any-match filter search, then frees each non-null table and zeroes its pointer. | `tables = 0` | `gm_StartFilteredEntitySearch` `gm_FreeGebaeude` `m_free_debug` | `gm_CleanupAllEntities:4` |
+| 6 | Partly allocated | close |  | Closed | Each table is freed only when its pointer is non-null. The building walk is skipped when lpGebaeudePROT is null. | `tables = 0` | `m_free_debug` | `gm_CleanupAllEntities:11` |
 
 ## Events
 

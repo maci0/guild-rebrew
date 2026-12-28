@@ -237,7 +237,7 @@ void cm_RequestTransferCurrencyNoKill(int, int, char, int);
 void gm_ModifyHealth(int, int);
 int cm_SendCannonVolley(void*);
 int gm_SumQueryEntryValues(int, unsigned char);
-int gm_QueryEntities(int container_id, int arg_count, int filter_kind, int filter_word_2, int filter_word_3);
+int gm_ff_Objekt(int container_id, int arg_count, int filter_kind, int filter_word_2, int filter_word_3);
 void gm_ApplyCannonImpact(int applyDamage, int impactId, char* projectilePtr, int* resultOut);
 
 char gm_CannonLastUpdateTime[14] = {0};
@@ -1432,23 +1432,23 @@ void gm_GetArtilleryLimits(char* p, int* a, int* b)
 {
 	*b = 0;
 	*a = 0;
-	if (gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x265)) {
+	if (gm_ff_Objekt(*(int*) (p + 0x5d), 2, 6, 0, 0x265)) {
 		*a = 2;
 	}
 	else {
-		*a = gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x263) != 0;
+		*a = gm_ff_Objekt(*(int*) (p + 0x5d), 2, 6, 0, 0x263) != 0;
 	}
-	if (gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x264)) {
+	if (gm_ff_Objekt(*(int*) (p + 0x5d), 2, 6, 0, 0x264)) {
 		*b = 4;
 	}
-	else if (gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x262)) {
+	else if (gm_ff_Objekt(*(int*) (p + 0x5d), 2, 6, 0, 0x262)) {
 		*b = 3;
 	}
-	else if (gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x25e)) {
+	else if (gm_ff_Objekt(*(int*) (p + 0x5d), 2, 6, 0, 0x25e)) {
 		*b = 2;
 	}
 	else {
-		*b = gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x25a) != 0;
+		*b = gm_ff_Objekt(*(int*) (p + 0x5d), 2, 6, 0, 0x25a) != 0;
 	}
 }
 
@@ -1461,15 +1461,15 @@ void gm_CalcArtillerySpread(char* p, float* o1, float* o2)
 
 	x = 0.02f;
 	y = 0.2f;
-	if (gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x25c)) {
+	if (gm_ff_Objekt(*(int*) (p + 0x5d), 2, 6, 0, 0x25c)) {
 		x = 0.02f - 0.003f;
 		y = 0.17f;
 	}
-	if (gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x25f)) {
+	if (gm_ff_Objekt(*(int*) (p + 0x5d), 2, 6, 0, 0x25f)) {
 		x -= 0.003f;
 		y -= 0.03f;
 	}
-	if (gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x260)) {
+	if (gm_ff_Objekt(*(int*) (p + 0x5d), 2, 6, 0, 0x260)) {
 		x -= 0.004f;
 		y -= 0.04f;
 	}
@@ -1484,13 +1484,13 @@ float gm_GetCannonPowerScale(char* p)
 	float v;
 
 	v = 1.0f;
-	if (gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x259)) {
+	if (gm_ff_Objekt(*(int*) (p + 0x5d), 2, 6, 0, 0x259)) {
 		v = 1.05f;
 	}
-	if (gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x25b)) {
+	if (gm_ff_Objekt(*(int*) (p + 0x5d), 2, 6, 0, 0x25b)) {
 		v = v + 0.05f;
 	}
-	if (gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x261)) {
+	if (gm_ff_Objekt(*(int*) (p + 0x5d), 2, 6, 0, 0x261)) {
 		return v + 0.05f;
 	}
 	return v;

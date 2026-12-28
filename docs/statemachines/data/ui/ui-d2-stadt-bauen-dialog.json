@@ -21,7 +21,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d2_CheckFundsAndNotify(query, query+0x14, cost, town) is nonzero. The payer is the entity found by gm_QueryEntities(guild hall +0x5d, 2, 6, 0, 0x115)."
+      "doc": "d2_CheckFundsAndNotify(query, query+0x14, cost, town) is nonzero. The payer is the entity found by gm_ff_Objekt(guild hall +0x5d, 2, 6, 0, 0x115)."
     },
     {
       "name": "placed",
@@ -158,7 +158,7 @@
       "src": "0x00599b61",
       "calls": [
         "gm_GetGuildHall",
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "d2_LoadForm",
         "d2_CenterDialogWindows",
         "d2_SetForm",

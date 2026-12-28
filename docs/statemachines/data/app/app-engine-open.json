@@ -100,7 +100,7 @@
     {
       "id": "tables",
       "label": "Network stub and game tables",
-      "doc": "The game starts offline and loads its fixed data: buildings, objects, character names and the first prices. Calls nt_ConnectTcp(0, 0), cm_ResetCommandQueue, gm_InitGameData, the character name loader and eval_ObjektPreis2Credits seven times for objects 0x1d4 to 0x1da."
+      "doc": "The game starts offline and loads its fixed data: buildings, objects, character names and the first prices. Calls nt_InitTCP(0, 0), cm_ResetCommandQueue, gm_InitGameData, the character name loader and eval_ObjektPreis2Credits seven times for objects 0x1d4 to 0x1da."
     },
     {
       "id": "sound",
@@ -180,7 +180,7 @@
       "to": "sound",
       "event": "next",
       "calls": [
-        "nt_ConnectTcp",
+        "nt_InitTCP",
         "cm_ResetCommandQueue",
         "main_ClearStartupBuffer",
         "gm_InitGameData",
@@ -326,7 +326,7 @@
     }
   ],
   "notes": [
-    "Gold (0x5321c0) runs the same phases with older helper names (txt_CompileTextResources, nt_ConnectTcp, main_InitFrameRateTimer, d3_InitSnowMipMaps, evt_InitScriptEngine, main_PumpWindowMessages).",
+    "Gold (0x5321c0) runs the same phases with older helper names (txt_CompileTextResources, nt_InitTCP, main_InitFrameRateTimer, d3_InitSnowMipMaps, evt_InitScriptEngine, main_PumpWindowMessages).",
     "GoldDETL (0x520500) prints the literal \"$ADie Gilde - Gold Edition - Version 2.05$X\" on the loading form instead of text 0x73.",
     "The function always returns 1, so the engine_ok failure branch in WinMain is not reachable from this body."
   ]

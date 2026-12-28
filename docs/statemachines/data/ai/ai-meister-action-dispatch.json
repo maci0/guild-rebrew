@@ -234,7 +234,7 @@
         "calls++"
       ],
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_FindBuildingPrimarySlot",
         "cm_SendCopyEntityData"
       ],
@@ -252,7 +252,7 @@
         "calls++"
       ],
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "cm_SendCopyEntityData"
       ],
       "doc": "Raw material search (Rohstoffsuchen, 0x8c): a group message with the goods id only.",
@@ -285,7 +285,7 @@
         "calls++"
       ],
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_FindBuildingPrimarySlot",
         "he_AssignActionSlot"
       ],

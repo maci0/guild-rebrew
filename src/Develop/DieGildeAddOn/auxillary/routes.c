@@ -165,7 +165,7 @@ void* gm_SearchTable67(int);
 char* gm_FindRecordById(int);
 int d2_AddElementToWindow(int, int, int, int);
 void d2_CreateButtonRow(int, int, int*, int, ...);
-char* gm_QueryEntities(int, int, int, ...);
+char* gm_ff_Objekt(int, int, int, ...);
 int gm_GetStorageSlotCapacity(int, int);
 int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
 int d2_AddWindowField(int, int, int, int, int);
@@ -184,11 +184,11 @@ void d3_TransformPoint(char*, float*, float*);
 char d3sm_3D2SuperMap(char*, float*, int*, int*, float*);
 
 #if defined(REBREW_GOLD)
-void* gm_NextEntityQueryMatch(void);
+void* gm_fn_Objekt(void);
 #endif
 
 #if !defined(REBREW_GOLD)
-OBJECT_INSTANCE* gm_NextEntityQueryMatch(void);
+OBJECT_INSTANCE* gm_fn_Objekt(void);
 unsigned int d2_ShowRoutingChooseGoodDialog(void* buildingArg, int a1, unsigned int a2);
 #endif
 void d2_SetControlText(int, int);
@@ -283,7 +283,7 @@ int m_UnlinkAndFreeNode(char* a)
 	if (q != 0) {
 		*(char**) (q + 0x38) = *(char**) (a + 0x38);
 	}
-	m_FreeTracked(a);
+	m_free_debug(a);
 	return 1;
 }
 
@@ -296,7 +296,7 @@ void rt_FreeRoutePoints(char* head)
 	while (head != 0) {
 		point = (ROUTING_NODE*) head;
 		head = (char*) point->next;
-		m_FreeTracked(point);
+		m_free_debug(point);
 	}
 }
 
@@ -513,10 +513,10 @@ unsigned int d2_ShowRoutingChooseGoodDialog(void* buildingArg, int unused, unsig
 	d2_SetForm(default_good, 2);
 	win = default_good;
 	if ((((BUILDING_PROTOTYPE*) src)->category) == 0x1c) {
-		q = (OBJECT_INSTANCE*) gm_QueryEntities(building->object_list_head.s32, 2, 0, 0x1dc, 6);
+		q = (OBJECT_INSTANCE*) gm_ff_Objekt(building->object_list_head.s32, 2, 0, 0x1dc, 6);
 		n = 0;
 		if (q) {
-			e = (OBJECT_INSTANCE*) gm_QueryEntities(q->children, 1, 5);
+			e = (OBJECT_INSTANCE*) gm_ff_Objekt(q->children, 1, 5);
 			while (e) {
 				if (e->quantity > 1) {
 					t = ((
@@ -528,16 +528,16 @@ unsigned int d2_ShowRoutingChooseGoodDialog(void* buildingArg, int unused, unsig
 					POINT_FIELD(t, overlay_sprite_resource_id, 0x1d4) = 0x525;
 					spiel_DiplomacyRecords.gm_CollectedTradeItemIds[n++] = e->type.u16;
 				}
-				e = gm_NextEntityQueryMatch();
+				e = gm_fn_Objekt();
 			}
 		}
 		gm_CollectedTradeItemCount = n;
 	}
 	else if ((((BUILDING_PROTOTYPE*) src)->category) == 9) {
-		q = (OBJECT_INSTANCE*) gm_QueryEntities(building->object_list_head.s32, 2, 0, 0x116, 6);
+		q = (OBJECT_INSTANCE*) gm_ff_Objekt(building->object_list_head.s32, 2, 0, 0x116, 6);
 		n = 0;
 		if (q) {
-			e = (OBJECT_INSTANCE*) gm_QueryEntities(q->children, 1, 5);
+			e = (OBJECT_INSTANCE*) gm_ff_Objekt(q->children, 1, 5);
 			while (e) {
 				if (e->quantity >= 1) {
 					t = ((
@@ -550,18 +550,17 @@ unsigned int d2_ShowRoutingChooseGoodDialog(void* buildingArg, int unused, unsig
 					spiel_DiplomacyRecords.gm_CollectedTradeItemIds[n] = e->type.u16;
 					n++;
 				}
-				e = gm_NextEntityQueryMatch();
+				e = gm_fn_Objekt();
 			}
 		}
 		gm_CollectedTradeItemCount = n;
 	}
 	else {
 		gm_CollectTradeItemsByKind((unsigned char*) building);
-		q = (OBJECT_INSTANCE*) gm_QueryEntities(building->object_list_head.s32, 2, 0, 0xff, 6);
+		q = (OBJECT_INSTANCE*) gm_ff_Objekt(building->object_list_head.s32, 2, 0, 0xff, 6);
 		n = 0;
 		for (i = 0; i < gm_CollectedTradeItemCount; i++) {
-			e = (OBJECT_INSTANCE*)
-				gm_QueryEntities(q->children, 1, 0, spiel_DiplomacyRecords.gm_CollectedTradeItemIds[n]);
+			e = (OBJECT_INSTANCE*) gm_ff_Objekt(q->children, 1, 0, spiel_DiplomacyRecords.gm_CollectedTradeItemIds[n]);
 			if (e && e->quantity > 1) {
 				t = ((int (*)(short, short, int, int)) d2_AddElementToWindow)(
 					(n % 4) * 0x40,
@@ -607,7 +606,7 @@ unsigned int d2_ShowRoutingChooseGoodDialog(void* buildingArg, int unused, unsig
 		}
 	}
 	d2_DestroyForm(win);
-	io_ClearInputState();
+	ctr_ClearMouseButtons();
 	return ret;
 }
 
@@ -680,7 +679,7 @@ int d2_RunChooseRoutingGoodDialog(char* ctx, D2_ROUTE_NODE* list)
 		}
 	}
 	d2_DestroyForm(menu);
-	io_ClearInputState();
+	ctr_ClearMouseButtons();
 	return result;
 }
 
@@ -731,7 +730,7 @@ unsigned int d2_ChooseRoutingGood(BUILDING_RECORD* route_building, int unused, u
 		control_id_or_category_object =
 			d2_CreateWindowTextButton(0, n, (int) txt_TextTable.txt_TextEntries[TXT_ROUTING_CATEGORY_LABELS + i]);
 		handles[i] = control_id_or_category_object;
-		category_entity = (unsigned int) gm_QueryEntities(route_building->object_list_head.s32, 2, 6, 0, ids[i]);
+		category_entity = (unsigned int) gm_ff_Objekt(route_building->object_list_head.s32, 2, 6, 0, ids[i]);
 		*(int*) (&((D2_GUI_CONTROL*) (d2_GuiElementTable))[control_id_or_category_object].associated_object) =
 			category_entity;
 		d2_AddToRadioGroup(k, control_id_or_category_object);
@@ -757,13 +756,13 @@ unsigned int d2_ChooseRoutingGood(BUILDING_RECORD* route_building, int unused, u
 			)[handles[((int*) ((List8c_102cbc8*) ((char*) d2_FramePool.d2_RadioGroups + 0x8)))[k * 0x23]]]
 														  .associated_object);
 			if (control_id_or_category_object) {
-				p = gm_QueryEntities(*(unsigned int*) (control_id_or_category_object + 0x14), 1, 0, 0xff);
+				p = gm_ff_Objekt(*(unsigned int*) (control_id_or_category_object + 0x14), 1, 0, 0xff);
 			}
 			else {
-				p = gm_QueryEntities(route_building->object_list_head.u32, 1, 0, 0xff);
+				p = gm_ff_Objekt(route_building->object_list_head.u32, 1, 0, 0xff);
 			}
 			if (p) {
-				p2 = (OBJECT_INSTANCE*) gm_QueryEntities(*(unsigned int*) (p + 0x14), 1, 5);
+				p2 = (OBJECT_INSTANCE*) gm_ff_Objekt(*(unsigned int*) (p + 0x14), 1, 5);
 				if (p2) {
 					do {
 						control_id_or_category_object = d2_AddElementToWindow(
@@ -778,7 +777,7 @@ unsigned int d2_ChooseRoutingGood(BUILDING_RECORD* route_building, int unused, u
 						((D2_GUI_CONTROL*) (d2_GuiElementTable))[control_id_or_category_object]
 							.overlay_sprite_resource_id = 0x525;
 						items[i] = p2->type.u16;
-						p2 = gm_NextEntityQueryMatch();
+						p2 = gm_fn_Objekt();
 						i++;
 					} while (p2);
 				}
@@ -804,7 +803,7 @@ unsigned int d2_ChooseRoutingGood(BUILDING_RECORD* route_building, int unused, u
 	} while (main_RunFrameLoop((int) d2_ChooseRoutingGood, 0x657c7));
 	d2_ClearRadioGroup(k);
 	d2_DestroyForm(g);
-	io_ClearInputState();
+	ctr_ClearMouseButtons();
 	return selection;
 }
 
@@ -947,7 +946,7 @@ void d2_EditRoutePointDialog(ROUTING_NODE* route_point, int* ui_context)
 	selB = ids[1];
 
 	n = counts[*(unsigned short*) rec - 0x134];
-	item = gm_QueryEntities(*(int*) (rec + 0x14), 1, 0, 0x1dd);
+	item = gm_ff_Objekt(*(int*) (rec + 0x14), 1, 0, 0x1dd);
 	value = gm_GetStorageSlotCapacity((int) item, 0);
 	memset(icons, -1, sizeof(icons));
 	memset(labels, -1, sizeof(labels));
@@ -1230,7 +1229,7 @@ void d2_RunRoutingSettingsDialog(char* p, int* town)
 		cm_SendSetAttribute();
 	}
 	d2_DestroyForm(dlg);
-	io_ClearInputState();
+	ctr_ClearMouseButtons();
 }
 
 /* ADDRESS: GOLDTL 0x004bfbc0 */
@@ -1556,12 +1555,12 @@ void he_UnloadTransportCargoAtStop(OBJECT_INSTANCE* transport, int town_index)
 				destination_container = gm_FindCityItemHolder(*(int*) route_cursor);
 			}
 			else if (((char) (((BUILDING_PROTOTYPE*) building_prototype)->category)) == 0x1c) {
-				destination_container = gm_QueryEntities(stop_building->object_list_head.s32, 2, 0, 0x1db, 6);
+				destination_container = gm_ff_Objekt(stop_building->object_list_head.s32, 2, 0, 0x1db, 6);
 			}
 			else {
 				destination_container = building_stock.obj;
 			}
-			cargo_item = gm_QueryEntities(*(int*) (transport_inventory.obj + 0x14), 1, 0, *(int*) route_cursor);
+			cargo_item = gm_ff_Objekt(*(int*) (transport_inventory.obj + 0x14), 1, 0, *(int*) route_cursor);
 			if (cargo_item != 0) {
 				available_quantity = *(int*) (route_cursor + 4);
 				if (!(available_quantity < gm_GetMsgField(transport_inventory.obj, cargo_item))) {
@@ -1651,12 +1650,12 @@ void he_BuyTransportCargoAtStop(OBJECT_INSTANCE* transport, char town_index)
 			stock_container = gm_FindCityItemHolder(cargo_order[0]);
 		}
 		else if (building_prototype->category == 0x1c) {
-			stock_container = gm_QueryEntities(stop_building->object_list_head.s32, 2, 0, 0x1dc, 6);
+			stock_container = gm_ff_Objekt(stop_building->object_list_head.s32, 2, 0, 0x1dc, 6);
 		}
 		else {
 			stock_container = building_stock.obj;
 		}
-		stock_item = gm_QueryEntities(*(int*) (stock_container + 0x14), 1, 0, cargo_order[0]);
+		stock_item = gm_ff_Objekt(*(int*) (stock_container + 0x14), 1, 0, cargo_order[0]);
 		if (stock_item == 0) {
 			continue;
 		}
@@ -1708,7 +1707,7 @@ int ls_SaveRoutes(void* stream)
 	ROUTING_NODE* point;
 
 	count = 0;
-	for (owner = (OBJECT_INSTANCE*) gm_QueryEntities(0, 2, 7, 4, 0x1d); owner != 0; owner = gm_NextEntityQueryMatch()) {
+	for (owner = (OBJECT_INSTANCE*) gm_ff_Objekt(0, 2, 7, 4, 0x1d); owner != 0; owner = gm_fn_Objekt()) {
 		if (owner->route_points.p != 0) {
 			count += rt_CountRoutePoints(owner->route_points.p);
 		}
@@ -1716,7 +1715,7 @@ int ls_SaveRoutes(void* stream)
 	if (!(vfs_fwrite(&count, 4, 1, stream) > 0)) {
 		return 0;
 	}
-	for (owner = (OBJECT_INSTANCE*) gm_QueryEntities(0, 2, 7, 4, 0x1d); owner != 0; owner = gm_NextEntityQueryMatch()) {
+	for (owner = (OBJECT_INSTANCE*) gm_ff_Objekt(0, 2, 7, 4, 0x1d); owner != 0; owner = gm_fn_Objekt()) {
 		if (owner->route_points.p != 0) {
 			for (point = (ROUTING_NODE*) owner->route_points.p; point != 0; point = point->next) {
 				if (!(vfs_fwrite(&point->owner_entity_id, 4, 1, stream) > 0)) {
@@ -1794,6 +1793,6 @@ int ls_LoadRoutePoints(int streamHandle)
 			}
 		} while (routeRecord != 0 && ownerEntity->entity_id.s32 == routeRecord->owner_entity_id);
 	}
-	m_FreeTracked(savedRouteRecords);
+	m_free_debug(savedRouteRecords);
 	return 1;
 }

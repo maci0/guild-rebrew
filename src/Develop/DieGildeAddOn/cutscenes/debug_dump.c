@@ -36,7 +36,7 @@ void ch_AssertValidCharacterSlot(char* p)
 	if (p == 0) {
 		return;
 	}
-	if (!m_is_tracked(p)) {
+	if (!m_is_valid_ptr(p)) {
 #ifdef NOASM
 		{
 			__declspec(dllimport) void __stdcall DebugBreak(void);
@@ -57,7 +57,7 @@ void ch_AssertValidCharacterSlot(char* p)
 	if (inner == 0) {
 		return;
 	}
-	if (!m_is_tracked(inner)) {
+	if (!m_is_valid_ptr(inner)) {
 #ifdef NOASM
 		{
 			__declspec(dllimport) void __stdcall DebugBreak(void);
@@ -92,7 +92,7 @@ void ch_ValidateQueueSlotPointers(void)
 		if (p == 0) {
 			continue;
 		}
-		if (!m_is_tracked(p)) {
+		if (!m_is_valid_ptr(p)) {
 #ifdef NOASM
 			{
 				__declspec(dllimport) void __stdcall DebugBreak(void);
@@ -113,7 +113,7 @@ void ch_ValidateQueueSlotPointers(void)
 		if (p == 0) {
 			continue;
 		}
-		if (!m_is_tracked(p)) {
+		if (!m_is_valid_ptr(p)) {
 #ifdef NOASM
 			{
 				__declspec(dllimport) void __stdcall DebugBreak(void);

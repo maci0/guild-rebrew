@@ -185,7 +185,7 @@
       "event": "free-model",
       "calls": [
         "Release",
-        "m_FreeTracked"
+        "m_free_debug"
       ],
       "doc": "Unloading a model with flag 2 at +0x2a1 releases the blended mesh and frees the blend data.",
       "src": "d3_ReleaseAGFMesh:39"
@@ -195,7 +195,7 @@
       "to": "freed",
       "event": "free-model",
       "calls": [
-        "m_FreeTracked"
+        "m_free_debug"
       ],
       "doc": "A model without a blended mesh is freed.",
       "src": "d3_ReleaseAGFMesh:35"

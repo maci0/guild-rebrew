@@ -100,7 +100,7 @@
         "pending = slider != 0"
       ],
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_GetMsgField",
         "gm_GetStorageSlotCapacity"
       ],
@@ -115,12 +115,12 @@
         "pending = slider != 0"
       ],
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_GetMsgField",
         "gm_GetStorageSlotCapacity"
       ],
       "doc": "Refresh the stored amount and the capacity of the claimed type.",
-      "src": "d2_UpdateProduktionSlotGrid:50"
+      "src": "d2_UpdateProduktionSlotGrid:49"
     },
     {
       "from": "free",
@@ -131,7 +131,7 @@
         "pending = slider != 0"
       ],
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_GetStorageSlotCapacity",
         "gm_GetMsgField"
       ],
@@ -147,7 +147,7 @@
         "pending = 0"
       ],
       "calls": [
-        "gm_QueryEntities"
+        "gm_ff_Objekt"
       ],
       "doc": "The type is no longer in storage: x0 is cleared.",
       "src": "d2_SyncWareProduktionSlotGrid:93"
@@ -161,7 +161,7 @@
         "pending = slider != 0"
       ],
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_GetStorageSlotCapacity",
         "gm_GetMsgField"
       ],

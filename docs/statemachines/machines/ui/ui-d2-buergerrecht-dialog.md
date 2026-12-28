@@ -55,7 +55,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not open | open |  | Wealth check | The game calls the function, which starts this dialog. | `granted = 0` | `gm_AccumulateTyped2` `gm_QueryEntities` | `d2_RunBuergerrechtDialog:12` |
+| 0 | Not open | open |  | Wealth check | The game calls the function, which starts this dialog. | `granted = 0` | `gm_AccumulateTyped2` `gm_ff_Objekt` | `d2_RunBuergerrechtDialog:12` |
 | 1 | Wealth check | automatic | `!wealth_ok` | Too poor | The player owns too little, so only a refusal message appears. |  | `io_FormatTextBuffer` `d2_ShowModalMessageBox` `d3_EndCameraAndUiMode` | `d2_RunBuergerrechtDialog:15` |
 | 2 | Wealth check | automatic |  | Offer shown | The town hall shows the offer with its price. |  | `d2_LoadForm` `d2_SetOverlayAnimation` `d2_CenterDialogWindows` | `d2_RunBuergerrechtDialog:23` |
 | 3 | Offer shown | click-accept |  | Accept pressed | The player agrees to buy the citizenship. |  |  | `d2_RunBuergerrechtDialog:39` |

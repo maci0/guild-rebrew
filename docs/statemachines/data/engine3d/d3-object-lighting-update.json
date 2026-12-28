@@ -160,7 +160,7 @@
       "calls": [
         "m_alloc",
         "d3_AccumulateObjectLights",
-        "m_FreeTracked"
+        "m_free_debug"
       ],
       "src": "0x0045337e",
       "doc": "At least one light reaches the object: add each light's contribution to the vertices."

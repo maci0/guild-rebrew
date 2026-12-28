@@ -1136,7 +1136,7 @@
   {
     "functions": ["ch_FreeMap"],
     "verdict": "stateless",
-    "reason": "Frees a ch_map record with m_FreeTracked."
+    "reason": "Frees a ch_map record with m_free_debug."
   },
   {
     "functions": ["tr_Character"],

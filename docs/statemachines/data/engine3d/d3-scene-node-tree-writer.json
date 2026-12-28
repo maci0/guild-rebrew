@@ -197,7 +197,7 @@
       "from": "kind",
       "to": "unknown",
       "calls": [
-        "ReportMessage"
+        "err_Inform"
       ],
       "doc": "Any other kind reports unknown object type.",
       "src": "d3_WriteSceneNodeTree:107"

@@ -296,7 +296,7 @@
       ],
       "calls": [
         "gm_GetGuildHall",
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_FindBuildingTreasury",
         "d2_ShowModalMessageBox",
         "d2_CheckFundsAndNotify",

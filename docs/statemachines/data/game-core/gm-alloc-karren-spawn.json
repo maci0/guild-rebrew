@@ -43,7 +43,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_StartFilteredEntitySearch(1, 1, parent id) finds a building, that is the cart's direct parent is a building record. When it is not, the client reads field +0x61 of a null record (gm_AllocObjekt:213, 0x00503333)."
+      "doc": "gm_StartFilteredEntitySearch(1, 1, parent id) finds a building, that is the cart's direct parent is a building record. When it is not, the client reads field +0x61 of a null record (gm_AllocObjekt:203, 0x00503333)."
     },
     {
       "name": "char_ancestor",
@@ -140,7 +140,7 @@
         "gm_ResolveParentEntity"
       ],
       "doc": "The cart is credited to the dynasty that owns the building or object it was created in.",
-      "src": "gm_AllocObjekt:159"
+      "src": "gm_AllocObjekt:149"
     },
     {
       "from": "find-building",
@@ -151,7 +151,7 @@
         "gm_ResolveEntityById"
       ],
       "doc": "A cart created under a character: the walk id is not changed for a character slot and the loop repeats forever.",
-      "src": "gm_AllocObjekt:177"
+      "src": "gm_AllocObjekt:167"
     },
     {
       "from": "find-building",
@@ -161,7 +161,7 @@
         "gm_ResolveEntityById"
       ],
       "doc": "The game finds the building the cart stands in, so the cart knows its home. If an id resolves to nothing the walk stops and the cart's +0x1c is -1.",
-      "src": "gm_AllocObjekt:170"
+      "src": "gm_AllocObjekt:160"
     },
     {
       "from": "load-object",
@@ -175,7 +175,7 @@
         "gm_AllocObjekt"
       ],
       "doc": "The cart gets its load space. Small, medium and large carts get capacity 1, 2 or 3. The client then builds the visible cart.",
-      "src": "gm_AllocObjekt:196"
+      "src": "gm_AllocObjekt:186"
     },
     {
       "from": "load-object",
@@ -189,7 +189,7 @@
         "gm_AllocObjekt"
       ],
       "doc": "The cart gets its load space. Servers have no scene, so they are done.",
-      "src": "gm_AllocObjekt:196"
+      "src": "gm_AllocObjekt:186"
     },
     {
       "from": "scene-context",
@@ -249,7 +249,7 @@
     }
   ],
   "notes": [
-    "The client steps were read from the GOLDTL bytes (0x005032db..0x00503583). Call order and string arguments match the C body at gm_AllocObjekt:203-298. The exact flag bits set on the cart model (gm_AllocObjekt:258-264, different for GOLD) were not rechecked against the bytes.",
+    "The client steps were read from the GOLDTL bytes (0x005032db..0x00503583). Call order and string arguments match the C body at gm_AllocObjekt:193-288. The exact flag bits set on the cart model (gm_AllocObjekt:248-254, different for GOLD) were not rechecked against the bytes.",
     "GOLD uses d3_FindSceneObject and d3_CreateSceneModelObject and binds through a raw function address (the OBJ_ macros above gm_AllocKarren)."
   ]
 }

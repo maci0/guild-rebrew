@@ -95,7 +95,7 @@
     {
       "id": "running",
       "label": "Server running",
-      "doc": "Sleep(0x9c4), nt_InitBroadcastSocket(0x3039)."
+      "doc": "Sleep(0x9c4), bc_Init(0x3039)."
     },
     {
       "id": "failed",
@@ -172,7 +172,7 @@
       ],
       "calls": [
         "Sleep",
-        "nt_InitBroadcastSocket"
+        "bc_Init"
       ],
       "doc": "The server started. After a pause of 2.5 seconds the host opens the broadcast socket on port 0x3039.",
       "src": "0x00543a6b"

@@ -5,10 +5,10 @@
   "parent": "runtime-vfs-stream-lifecycle",
   "subsystem": "runtime",
   "kind": "dispatcher",
-  "summary": "vfs_ReadData checks the stream and the request, then reads through the back end named by the stream mode byte: zlib inflate, memory copy, zip member, gzip file or C file. It returns the number of bytes or items read, or -1 for a bad call.",
+  "summary": "vfs_fread checks the stream and the request, then reads through the back end named by the stream mode byte: zlib inflate, memory copy, zip member, gzip file or C file. It returns the number of bytes or items read, or -1 for a bad call.",
   "sources": [
     {
-      "function": "vfs_ReadData",
+      "function": "vfs_fread",
       "module": "GOLDTL",
       "va": "0x004306b0",
       "basis": "source"
@@ -100,7 +100,7 @@
   "events": [
     {
       "id": "read",
-      "label": "vfs_ReadData(buf, size, count, stream)",
+      "label": "vfs_fread(buf, size, count, stream)",
       "doc": "Game code reads size * count bytes from a stream."
     }
   ],
@@ -129,7 +129,7 @@
         "backend = 0"
       ],
       "doc": "No file was given, so nothing can be read (null stream).",
-      "src": "vfs_ReadData:11"
+      "src": "vfs_fread:11"
     },
     {
       "from": "idle",
@@ -141,7 +141,7 @@
         "backend = 0"
       ],
       "doc": "The stream was opened for writing and cannot be read.",
-      "src": "vfs_ReadData:15"
+      "src": "vfs_fread:15"
     },
     {
       "from": "idle",
@@ -153,7 +153,7 @@
         "backend = 0"
       ],
       "doc": "A file stream without a handle is rejected.",
-      "src": "vfs_ReadData:20"
+      "src": "vfs_fread:20"
     },
     {
       "from": "idle",
@@ -165,7 +165,7 @@
         "backend = 0"
       ],
       "doc": "Nothing to read: a zero size request, or a raw memory stream that is used up. The caller sees end of data.",
-      "src": "vfs_ReadData:33"
+      "src": "vfs_fread:33"
     },
     {
       "from": "idle",
@@ -177,7 +177,7 @@
         "backend = 0"
       ],
       "doc": "A null destination is rejected.",
-      "src": "vfs_ReadData:37"
+      "src": "vfs_fread:37"
     },
     {
       "from": "idle",
@@ -187,7 +187,7 @@
         "probed = 0"
       ],
       "doc": "The request is in order; next the kind of file decides how it is read.",
-      "src": "vfs_ReadData:40"
+      "src": "vfs_fread:40"
     },
     {
       "from": "select",
@@ -201,7 +201,7 @@
         "inflate"
       ],
       "doc": "Compressed memory stream: zlib inflates into the destination and the result is the number of bytes produced.",
-      "src": "vfs_ReadData:44"
+      "src": "vfs_fread:44"
     },
     {
       "from": "select",
@@ -212,7 +212,7 @@
         "ret = min(total, avail)"
       ],
       "doc": "Raw memory stream: bytes are copied out of the buffer, at most as many as are left.",
-      "src": "vfs_ReadData:49"
+      "src": "vfs_fread:49"
     },
     {
       "from": "select",
@@ -227,7 +227,7 @@
         "unzReadCurrentFile"
       ],
       "doc": "Archive member. On its first read of 2 bytes or more the data is checked for the gzip magic and a text \"vfs: gz-compressed file ... in zip found!\" is formatted when it matches. The first-read bit is cleared.",
-      "src": "vfs_ReadData:99"
+      "src": "vfs_fread:99"
     },
     {
       "from": "select",
@@ -241,7 +241,7 @@
         "gzread"
       ],
       "doc": "A file on disk is read and unpacked by the gzip layer.",
-      "src": "vfs_ReadData:116"
+      "src": "vfs_fread:116"
     },
     {
       "from": "select",
@@ -254,11 +254,11 @@
         "fread"
       ],
       "doc": "Plain C file. The result is the item count returned by fread.",
-      "src": "vfs_ReadData:119"
+      "src": "vfs_fread:119"
     }
   ],
   "notes": [
     "The gzip-in-zip text is not logged in the client build. A gzip file stored inside an archive is delivered still compressed.",
-    "For a raw memory stream the request is clamped to the bytes left before the zero test (vfs_ReadData:29)."
+    "For a raw memory stream the request is clamped to the bytes left before the zero test (vfs_fread:29)."
   ]
 }

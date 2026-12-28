@@ -2012,7 +2012,7 @@ unsigned char d3_RenderRootSceneObjects(int scene_object)
 		rec = (int*) render_object->f31c[m->count + slotIndex];
 		if (drawable_mesh != m->f268 &&
 			(*(unsigned char*) ((char*) rec + 0x58) < 0xff || (*(unsigned char*) ((char*) rec + 0x5a) & 1))) {
-			p = m_PoolAlloc(&d3_RenderNodePool, 0x2c, 0x10);
+			p = m_pool_alloc(&d3_RenderNodePool, 0x2c, 0x10);
 			p->f00 = scene_object;
 			p->f04 = *(int*) (scene_object + 0x1ec) + 0x48;
 			p->f08 = drawable_mesh;
@@ -4205,7 +4205,7 @@ void d3_ResetScene(void)
 				d3_ActiveSky = 0;
 			}
 			if (*(void**) (((char*) d3_ActiveScene) + 0x3c8) != 0) {
-				m_FreeTracked(*(void**) (((char*) d3_ActiveScene) + 0x3c8));
+				m_free_debug(*(void**) (((char*) d3_ActiveScene) + 0x3c8));
 				*(void**) (((char*) d3_ActiveScene) + 0x3c8) = 0;
 			}
 		}
@@ -4226,7 +4226,7 @@ void d3_ResetScene(void)
 		d3_ActiveSky = 0;
 	}
 	if (*(void**) (((char*) d3_ActiveScene) + 0x3c8) != 0) {
-		m_FreeTracked(*(void**) (((char*) d3_ActiveScene) + 0x3c8));
+		m_free_debug(*(void**) (((char*) d3_ActiveScene) + 0x3c8));
 		*(void**) (((char*) d3_ActiveScene) + 0x3c8) = 0;
 	}
 	d3_ReleaseRenderVertexBuffer();
@@ -4312,7 +4312,7 @@ void d3_Close(void)
 			}
 			temp = *(char**) (d3_ActiveScene + 0x3c8);
 			if (temp != 0) {
-				m_FreeTracked(temp);
+				m_free_debug(temp);
 				*(char**) (d3_ActiveScene + 0x3c8) = 0;
 			}
 		}
@@ -4339,7 +4339,7 @@ void d3_Close(void)
 	d3_DestroyAllEffects();
 	temp = *(char**) (d3_ActiveScene + 0x3c8);
 	if (temp != 0) {
-		m_FreeTracked(temp);
+		m_free_debug(temp);
 		*(char**) (d3_ActiveScene + 0x3c8) = 0;
 	}
 	while ((temp = *(char**) (d3_ModelListTailSentinel + 0x1fc)) != D3_MODEL_LIST_SENTINEL) {
@@ -4349,14 +4349,14 @@ void d3_Close(void)
 		d3_ReleaseAnim(temp, 1);
 	}
 	if (*(int*) d3_MirrorClipContext != 0 && (temp = (char*) d3_SceneResourceTable) != 0) {
-		m_FreeTracked(temp);
+		m_free_debug(temp);
 		d3_SceneResourceTable = 0;
 		*(int*) d3_MirrorClipContext = 0;
 		d3_SceneResourceCount = 0;
 	}
-	m_FreeTracked(d3_PolyList1);
+	m_free_debug(d3_PolyList1);
 	d3_PolyList1 = 0;
-	m_FreeTracked(d3_PolyList2);
+	m_free_debug(d3_PolyList2);
 	d3_PolyList2 = 0;
 	d3_DestroySkySystem();
 	d3_ShutdownShadowSystem();
@@ -4380,7 +4380,7 @@ typedef void (*node_fn_439490)(char* node);
 
 void d3_SelectSceneContext(int a, int b);
 void d3_FreeMeshObject(char* p);
-void m_FreeTracked(void* p);
+void m_free_debug(void* p);
 void d3_ReleaseRenderVertexBuffer(void);
 void d3_DestroySkySystem(void);
 void d3_ShutdownNoop(void);
@@ -4421,7 +4421,7 @@ void d3_Close(void)
 				d3_ActiveSky = 0;
 			}
 			if (*(void**) (((char*) d3_ActiveScene) + 0x3c8) != 0) {
-				m_FreeTracked(*(void**) (((char*) d3_ActiveScene) + 0x3c8));
+				m_free_debug(*(void**) (((char*) d3_ActiveScene) + 0x3c8));
 				*(void**) (((char*) d3_ActiveScene) + 0x3c8) = 0;
 			}
 		}
@@ -4443,7 +4443,7 @@ void d3_Close(void)
 	}
 	d3_ReleaseRenderVertexBuffer();
 	if (*(void**) (((char*) d3_ActiveScene) + 0x3c8) != 0) {
-		m_FreeTracked(*(void**) (((char*) d3_ActiveScene) + 0x3c8));
+		m_free_debug(*(void**) (((char*) d3_ActiveScene) + 0x3c8));
 		*(void**) (((char*) d3_ActiveScene) + 0x3c8) = 0;
 	}
 	while ((*(char**) ((char*) D3_MODEL_LIST_END_SENTINEL + 0x1f8)) != D3_MODEL_LIST_SENTINEL) {
@@ -4651,7 +4651,7 @@ void d3_ClearObject(D3_OBJECT_VIEW_GOLD* o)
 	scene = o->f_208;
 	if (*(char**) d3_MirrorClipContext == ((char*) o)) {
 		if (d3_SceneResourceTable != 0) {
-			m_FreeTracked(d3_SceneResourceTable);
+			m_free_debug(d3_SceneResourceTable);
 			d3_SceneResourceTable = 0;
 		}
 		*(char**) d3_MirrorClipContext = 0;
@@ -4662,11 +4662,11 @@ void d3_ClearObject(D3_OBJECT_VIEW_GOLD* o)
 	}
 	if (o->f_1ec.p != 0 && *(int*) (o->f_1ec.p + 0x968) != 0) {
 		if (*(void**) (o->f_1ec.p + 0x960) != 0) {
-			m_FreeTracked(*(void**) (o->f_1ec.p + 0x960));
+			m_free_debug(*(void**) (o->f_1ec.p + 0x960));
 			*(void**) (o->f_1ec.p + 0x960) = 0;
 		}
 		if (*(void**) (o->f_1ec.p + 0x964) != 0) {
-			m_FreeTracked(*(void**) (o->f_1ec.p + 0x964));
+			m_free_debug(*(void**) (o->f_1ec.p + 0x964));
 			*(void**) (o->f_1ec.p + 0x964) = 0;
 		}
 	}
@@ -4746,7 +4746,7 @@ void d3_DisposeObject(D3_OBJECT_VIEW_GOLD* obj)
 		(**(dispose_fn_4398d0**) (((char*) obj) + 0x1ec))((char*) obj);
 	}
 	if (obj->f_1d4.vp != 0) {
-		m_FreeTracked(obj->f_1d4.vp);
+		m_free_debug(obj->f_1d4.vp);
 		obj->f_1d4.vp = 0;
 	}
 	if (obj->f_218.s32 == 1 && obj->f_21c != 1) {
@@ -4755,7 +4755,7 @@ void d3_DisposeObject(D3_OBJECT_VIEW_GOLD* obj)
 	if (*(char**) d3_MirrorClipContext == ((char*) obj)) {
 		p = *(char**) &d3_SceneResourceTable;
 		if (p != 0) {
-			m_FreeTracked(p);
+			m_free_debug(p);
 			d3_SceneResourceTable = 0;
 		}
 		*(void**) d3_MirrorClipContext = 0;
@@ -4775,11 +4775,11 @@ void d3_DisposeObject(D3_OBJECT_VIEW_GOLD* obj)
 	}
 	if (obj->f_1ec.p != 0 && *(int*) (obj->f_1ec.p + 0x968) != 0) {
 		if (*(void**) (obj->f_1ec.p + 0x960) != 0) {
-			m_FreeTracked(*(void**) (obj->f_1ec.p + 0x960));
+			m_free_debug(*(void**) (obj->f_1ec.p + 0x960));
 			*(void**) (obj->f_1ec.p + 0x960) = 0;
 		}
 		if (*(void**) (obj->f_1ec.p + 0x964) != 0) {
-			m_FreeTracked(*(void**) (obj->f_1ec.p + 0x964));
+			m_free_debug(*(void**) (obj->f_1ec.p + 0x964));
 			*(void**) (obj->f_1ec.p + 0x964) = 0;
 		}
 	}
@@ -4795,7 +4795,7 @@ void d3_DisposeObject(D3_OBJECT_VIEW_GOLD* obj)
 		d3_CleanupObjectAuxSlots((D3_OBJECT*) obj);
 	}
 	if (obj->f_1e8.vp != 0) {
-		m_FreeTracked(obj->f_1e8.vp);
+		m_free_debug(obj->f_1e8.vp);
 		obj->f_1e8.vp = 0;
 	}
 	if (obj->f_1fc.p != 0) {
@@ -4806,7 +4806,7 @@ void d3_DisposeObject(D3_OBJECT_VIEW_GOLD* obj)
 	}
 	d3snd_DisposalUpdate(obj->f_20c);
 	FreeObjectMemory((D3_OBJECT*) obj);
-	m_FreeTracked(obj);
+	m_free_debug(obj);
 	if (idx != -1) {
 		d3_SelectSceneContext(saved, 1);
 	}
@@ -4839,7 +4839,7 @@ void d3_DisposeObject(D3_OBJECT_VIEW_TL* obj)
 		(**(dispose_fn_4398d0**) (((char*) obj) + 0x1ec))((char*) obj);
 	}
 	if (obj->f_1d4.vp != 0) {
-		m_FreeTracked(obj->f_1d4.vp);
+		m_free_debug(obj->f_1d4.vp);
 		obj->f_1d4.vp = 0;
 	}
 	if (obj->flags2.s32 == 1 && obj->art != d3_OBJECT_HIDDEN) {
@@ -4864,7 +4864,7 @@ void d3_DisposeObject(D3_OBJECT_VIEW_TL* obj)
 		d3_CleanupObjectAuxSlots((D3_OBJECT*) (obj));
 	}
 	if (obj->f_1e8.vp != 0) {
-		m_FreeTracked(obj->f_1e8.vp);
+		m_free_debug(obj->f_1e8.vp);
 		obj->f_1e8.vp = 0;
 	}
 	if (obj->kinder.p != 0) {
@@ -4875,7 +4875,7 @@ void d3_DisposeObject(D3_OBJECT_VIEW_TL* obj)
 	}
 	d3snd_DisposalUpdate(obj->f_210.s32);
 	FreeObjectMemory((D3_OBJECT*) (obj));
-	m_FreeTracked(obj);
+	m_free_debug(obj);
 	if (idx != -1) {
 		d3_SelectSceneContext(saved, 1);
 	}
@@ -5041,13 +5041,13 @@ void AllocateObjectMemory(char* p)
 	}
 	a = *(int*) (p + 4);
 	if (a != 0) {
-		m_FreeTracked((void*) a);
+		m_free_debug((void*) a);
 		*(int*) (p + 4) = 0;
 	}
 	*(int*) (p + 4) = (int) m_alloc(*(int*) (p + 0xc) * 40, "d3:AllocObjectPolys");
 	a = *(int*) p;
 	if (a != 0) {
-		m_FreeTracked((void*) a);
+		m_free_debug((void*) a);
 		*(int*) p = 0;
 	}
 	n = *(int*) (p + 8) + 8;
@@ -5082,12 +5082,12 @@ void FreeOneLOD(char* part)
 	}
 #ifdef REBREW_GOLD
 	if (*(int*) (part + 8) > 0 && *(void**) part != 0) {
-		m_FreeTracked(*(void**) part);
+		m_free_debug(*(void**) part);
 		*(void**) part = 0;
 		*(int*) (part + 8) = 0;
 	}
 	if (*(int*) (part + 0xc) > 0 && *(void**) (part + 4) != 0) {
-		m_FreeTracked(*(void**) (part + 4));
+		m_free_debug(*(void**) (part + 4));
 		*(void**) (part + 4) = 0;
 		*(int*) (part + 0xc) = 0;
 	}
@@ -5107,7 +5107,7 @@ void FreeOneLOD(char* part)
 				}
 			}
 		}
-		m_FreeTracked(*(int**) (part + PART_TEXTURES));
+		m_free_debug(*(int**) (part + PART_TEXTURES));
 		*(int**) (part + PART_TEXTURES) = 0;
 	}
 	if (*(char**) (part + PART_MESH) != 0) {
@@ -5136,7 +5136,7 @@ void FreeObjectMemory(D3_OBJECT* object)
 		}
 		FreeOneLOD((char*) &object->zeichendaten->teile[3]);
 		object->zeichendaten->teile_anzahl = 0;
-		m_FreeTracked(object->zeichendaten);
+		m_free_debug(object->zeichendaten);
 		object->zeichendaten = 0;
 	}
 	object->kontext = 0;
@@ -5652,7 +5652,7 @@ void* d3_DetachAndReleaseTexture(Tex* t, char all);
 int d3_CloneTextureIfOpaque(int h, V43a3f0 c, int flag);
 
 /* forward decl removed: m_alloc from m_alloc.h */
-void m_FreeTracked(void*);
+void m_free_debug(void*);
 void d3_ApplyMaterialVertexColors();
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0043d430 */
@@ -5694,7 +5694,7 @@ void d3_ChangeObjectTransparency(char* a, char* b, V43a3f0 c)
 				*(int*) (*(char**) (b + 4) + i * 0x28 + 0x14) = tbl[j * 2 + 1];
 			}
 		}
-		m_FreeTracked(tbl);
+		m_free_debug(tbl);
 		d3_ApplyMaterialVertexColors(a, b, 0, c);
 		return;
 	}
@@ -5718,7 +5718,7 @@ void d3_ChangeObjectTransparency(char* a, char* b, V43a3f0 c)
 				*(int*) (*(char**) (b + 4) + i * 0x28 + 0x14) = tbl[j * 2 + 1];
 			}
 		}
-		m_FreeTracked(tbl);
+		m_free_debug(tbl);
 	}
 	*(V43a3f0*) (b + 0x190) = c;
 	d3_ApplyMaterialVertexColors(a, b, 1, c);
@@ -6108,11 +6108,11 @@ void d3_DeflateObject(char* object)
 			(*(int*) (i * 0x198 + (unsigned int) ((D3_OBJECT*) object)->zeichendaten + 0x100)) = 0;
 			(*(int*) (i * 0x198 + (unsigned int) ((D3_OBJECT*) object)->zeichendaten + 0xfc)) = 0;
 			if (*(void**) (i * 0x198 + (unsigned int) ((D3_OBJECT*) object)->zeichendaten + 0xf4)) {
-				m_FreeTracked(*(void**) (i * 0x198 + (unsigned int) ((D3_OBJECT*) object)->zeichendaten + 0xf4));
+				m_free_debug(*(void**) (i * 0x198 + (unsigned int) ((D3_OBJECT*) object)->zeichendaten + 0xf4));
 				(*(int*) (i * 0x198 + (unsigned int) ((D3_OBJECT*) object)->zeichendaten + 0xf4)) = 0;
 			}
 			if (*(void**) (i * 0x198 + (unsigned int) ((D3_OBJECT*) object)->zeichendaten + 0xf8)) {
-				m_FreeTracked(*(void**) (i * 0x198 + (unsigned int) ((D3_OBJECT*) object)->zeichendaten + 0xf8));
+				m_free_debug(*(void**) (i * 0x198 + (unsigned int) ((D3_OBJECT*) object)->zeichendaten + 0xf8));
 				(*(int*) (i * 0x198 + (unsigned int) ((D3_OBJECT*) object)->zeichendaten + 0xf8)) = 0;
 			}
 		}
@@ -6365,7 +6365,7 @@ void d3_InflateObject(char* object)
 				face->material = 0;
 			}
 		}
-		m_FreeTracked(mapping);
+		m_free_debug(mapping);
 	}
 }
 #endif

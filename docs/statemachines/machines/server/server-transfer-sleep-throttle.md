@@ -44,8 +44,8 @@ stateDiagram-v2
 | 1 | Pass with sleep | pass |  | Pass without sleep | The other fifteen passes run without a pause. | `count++` |  | `SERVERDE.SRV_TRANSFER_SLEEP:2` |
 | 2 | Pass without sleep | pass | `count % 0x10 == 0` | Pass with sleep | Every sixteenth pass the loop pauses. | `count++`<br>`sleeps++` |  | `SERVERDE.SRV_TRANSFER_SLEEP:2` |
 | 3 | Pass without sleep | pass |  | Pass without sleep | The other fifteen passes run without a pause. | `count++` |  | `SERVERDE.SRV_TRANSFER_SLEEP:2` |
-| 4 | Pass with sleep | reset |  | Pass with sleep | A new transfer phase starts counting from zero. | `count = 0` |  | `ServerMainThread:254` |
-| 5 | Pass without sleep | reset |  | Pass with sleep | A new transfer phase starts counting from zero. | `count = 0` |  | `ServerMainThread:254` |
+| 4 | Pass with sleep | reset |  | Pass with sleep | A new transfer phase starts counting from zero. | `count = 0` |  | `ServerMainThread:229` |
+| 5 | Pass without sleep | reset |  | Pass with sleep | A new transfer phase starts counting from zero. | `count = 0` |  | `ServerMainThread:229` |
 
 ## Events
 

@@ -74,7 +74,7 @@ stateDiagram-v2
 | 3 | Mayor at top level? | automatic | `a0 != 0 \|\| a2 != 0 \|\| office != 0xf` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `0x0049d31f` |
 | 4 | Mayor at top level? | automatic |  | Town hall with funds found? | This test is passed and the evaluation moves on to the next question. |  |  | `0x0049d340` |
 | 5 | Town hall with funds found? | automatic | `!hall_found` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_GetGuildHall` | `0x0049d34c` |
-| 6 | Town hall with funds found? | automatic |  | Grow the town or maintain it? | The funds are read and all 0x100 building records are scanned for category 1 buildings. |  | `gm_GetGuildHall` `gm_QueryEntities` `gm_SumQueryEntryValues` `gm_GetCityStatsSummary` | `0x0049d352` |
+| 6 | Town hall with funds found? | automatic |  | Grow the town or maintain it? | The funds are read and all 0x100 building records are scanned for category 1 buildings. |  | `gm_GetGuildHall` `gm_ff_Objekt` `gm_SumQueryEntryValues` `gm_GetCityStatsSummary` | `0x0049d352` |
 | 7 | Grow the town or maintain it? | automatic | `grow` | What to build? | The statistic exceeds the limit, so the mayor wants more or bigger buildings. |  |  | `0x0049d43c` |
 | 8 | Grow the town or maintain it? | automatic | `worst < 100` | Repair the worst building? | No growth is wanted and a damaged building exists. |  | `gm_RandomMod` | `0x0049d56d` |
 | 9 | Grow the town or maintain it? | automatic |  | Rejected (returns 0) | No growth is wanted and nothing is damaged. | returns `0` |  | `0x0049d56f` |

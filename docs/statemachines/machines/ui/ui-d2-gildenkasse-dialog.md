@@ -50,7 +50,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not open | open |  | Guild master? | The player clicks the treasury chest in the guild house. |  | `gm_QueryEntities` `gm_SumQueryEntryValues` `gm_AccumulateTyped2` `d2_LoadForm` `io_AppendText` | `d2_RunGildenkasseDialog:18` |
+| 0 | Not open | open |  | Guild master? | The player clicks the treasury chest in the guild house. |  | `gm_ff_Objekt` `gm_SumQueryEntryValues` `gm_AccumulateTyped2` `d2_LoadForm` `io_AppendText` | `d2_RunGildenkasseDialog:18` |
 | 1 | Guild master? | automatic | `is_master` | Balance and slider | The guild master gets the amount slider. |  | `io_AppendText` `d2_ClampAmountToRange` `gm_AmountToUnits` `d2_SetElementValue` | `d2_RunGildenkasseDialog:58` |
 | 2 | Guild master? | automatic |  | Balance only | Everyone else only reads the balance. |  |  | `d2_RunGildenkasseDialog:76` |
 | 3 | Balance only | right-click |  | Closed | The player right clicks, which dismisses the dialog. |  |  | `d2_RunGildenkasseDialog:78` |

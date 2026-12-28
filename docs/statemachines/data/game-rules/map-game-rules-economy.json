@@ -38,7 +38,7 @@
       "basis": "source"
     },
     {
-      "function": "gm_QueryEntities",
+      "function": "gm_ff_Objekt",
       "module": "GOLDTL",
       "va": "0x00502cd0",
       "basis": "source"
@@ -155,7 +155,7 @@
     {
       "id": "object-query-setup",
       "label": "Object query filter setup",
-      "doc": "gm_QueryEntities starts a search through an object list (inventory, room contents, the global instance table). Its variable arguments are filter opcodes that set the global query filters; the search itself is then stepped with gm_NextEntityQueryMatch.",
+      "doc": "gm_ff_Objekt starts a search through an object list (inventory, room contents, the global instance table). Its variable arguments are filter opcodes that set the global query filters; the search itself is then stepped with gm_fn_Objekt.",
       "machine": "object-query-setup"
     },
     {

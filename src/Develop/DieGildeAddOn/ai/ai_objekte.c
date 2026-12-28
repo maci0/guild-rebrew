@@ -173,12 +173,12 @@ unsigned short gm_RandomMod(int n);
 extern GM_RECIPE_ENTRY gm_RecipeTable[37];
 float gm_GetSeasonPrice(int id, unsigned char a);
 float eval_ObjektPreis2Credits(int id, int k);
-int vfs_ResolvePath(char* a, int b, int c, char* out);
+int vfs_TFindFileName(char* a, int b, int c, char* out);
 int gm_CalcBuildingCost(int a, int b);
 void d3_GetObjectWorldPosition(char* a, int b);
 void d3_ComputeObjectYawToTarget(float* out, int obj);
 void cm_SendCopyEntityData(int a1);
-void ReportMessage(const char*);
+void err_Inform(const char*);
 int d3_SelectSceneContext(int, int);
 int d3_TransformPoint(char*, char*, void*);
 int amt_SendOfficeCommand(unsigned char, char*, char*, int, int);
@@ -192,8 +192,8 @@ float gm_RandomFloat01(void);
 /* SIZE 0x220 */
 int gm_CheckPrivilege(int k, char* e, Query* q);
 extern int vfs_RootDir;
-OBJECT_INSTANCE* gm_QueryEntities(int, int, int, int);
-OBJECT_INSTANCE* gm_NextEntityQueryMatch(void);
+OBJECT_INSTANCE* gm_ff_Objekt(int, int, int, int);
+OBJECT_INSTANCE* gm_fn_Objekt(void);
 Def* gm_LookupSpecialObject(int id);
 int gm_HasActiveSpecialObject(char* e, int id);
 /* SIZE 0x50 */
@@ -1211,7 +1211,7 @@ int amt_ExecGebaeudeBauen(int actor, char* building_spec, char* site_spec)
 		else {
 			sprintf(path, "%sgebaeude/*%s.ogr", d3_GroupsPath, buildingName);
 		}
-		if (vfs_ResolvePath(path, vfs_RootDir, vfs_RootDir, resolvedPath)) {
+		if (vfs_TFindFileName(path, vfs_RootDir, vfs_RootDir, resolvedPath)) {
 			sprintf(event + 0x9c, str_fmt_s, path);
 			break;
 		}
@@ -1273,10 +1273,10 @@ unsigned int ai_FindMissingBuildingUpgrade(unsigned int* outItem, unsigned int* 
 		if (obj->kind != '!') {
 			if (obj->kind != 2 && obj->kind != 6) {
 			label:
-				if (!gm_QueryEntities(container, 1, 0, *compSlot & 0x7fff)) {
+				if (!gm_ff_Objekt(container, 1, 0, *compSlot & 0x7fff)) {
 					if (!*(unsigned short*) ((char*) reqSlot - 2) ||
-						gm_QueryEntities(container, 1, 0, *(unsigned short*) ((char*) reqSlot - 2))) {
-						if (!*reqSlot || gm_QueryEntities(container, 1, 0, *reqSlot)) {
+						gm_ff_Objekt(container, 1, 0, *(unsigned short*) ((char*) reqSlot - 2))) {
+						if (!*reqSlot || gm_ff_Objekt(container, 1, 0, *reqSlot)) {
 							*outItem = *(unsigned short*) (rec + 0x23 + idx * 2) & 0x7fff;
 							if (parentItem != 0) {
 								*outContainer = parentItem->entity_id.u32;
@@ -1294,7 +1294,7 @@ unsigned int ai_FindMissingBuildingUpgrade(unsigned int* outItem, unsigned int* 
 				hasParent = 0;
 				usedCount = 0;
 				parentItem = 0;
-				match = gm_QueryEntities(*(int*) (bld + 0x5d), 1, 4, 2);
+				match = gm_ff_Objekt(*(int*) (bld + 0x5d), 1, 4, 2);
 				while (match != 0) {
 					if (match->type.u16 != 0xfd) {
 						usedCount += 1;
@@ -1305,10 +1305,10 @@ unsigned int ai_FindMissingBuildingUpgrade(unsigned int* outItem, unsigned int* 
 						parentItem = match;
 						break;
 					}
-					match = gm_NextEntityQueryMatch();
+					match = gm_fn_Objekt();
 				}
 				if (usedCount < (int) ((BUILDING_PROTOTYPE*) rec)->count_021 && !hasParent) {
-					match = gm_QueryEntities(*(int*) (building + 0x5d), 1, 4, 6);
+					match = gm_ff_Objekt(*(int*) (building + 0x5d), 1, 4, 6);
 					do {
 						if (!match) {
 							break;
@@ -1319,7 +1319,7 @@ unsigned int ai_FindMissingBuildingUpgrade(unsigned int* outItem, unsigned int* 
 							parentItem = match;
 							break;
 						}
-						match = gm_NextEntityQueryMatch();
+						match = gm_fn_Objekt();
 					} while (1);
 					if (usedCount < (int) ((BUILDING_PROTOTYPE*) rec)->count_021 && !hasParent) {
 						goto label;

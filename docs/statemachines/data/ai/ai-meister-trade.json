@@ -212,7 +212,7 @@
     {
       "id": "next-cart",
       "label": "next cart found",
-      "doc": "gm_QueryEntities or gm_NextEntityQueryMatch returns another cart object of the home building."
+      "doc": "gm_ff_Objekt or gm_fn_Objekt returns another cart object of the home building."
     },
     {
       "id": "no-more-carts",
@@ -280,7 +280,7 @@
     {
       "id": "cart-loop",
       "label": "Cart loop",
-      "doc": "Waits for the next object from gm_QueryEntities(home +0x5d, 3, 6, 4, 0x1d, 3, owner slot)."
+      "doc": "Waits for the next object from gm_ff_Objekt(home +0x5d, 3, 6, 4, 0x1d, 3, owner slot)."
     },
     {
       "id": "cart-check",
@@ -470,7 +470,7 @@
       "from": "mark-lanes",
       "to": "cart-loop",
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "cm_BeginPacketFieldDelta",
         "cm_AppendPacketFieldDelta",
         "cm_RequestChangeAttribute"

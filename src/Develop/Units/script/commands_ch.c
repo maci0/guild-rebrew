@@ -161,7 +161,7 @@ int WalkToDummy(char** character, char** dummy)
 	}
 	else {
 		if (*dummy != 0 && *character != 0) {
-			if (m_is_tracked(*dummy) && m_is_tracked(*character)) {
+			if (m_is_valid_ptr(*dummy) && m_is_valid_ptr(*character)) {
 				ch_QueueWalkToDummy(*character, *dummy);
 				if (*(int*) (evt_CurrentScript + 0xc84) == 1) {
 					*(void**) (evt_CurrentScript + 0xc60) = (void*) WalkToDummy;
@@ -199,10 +199,10 @@ int WalkToDummyRotate(char** character, char** dummy)
 		);
 		return 0;
 	}
-	if (!m_is_tracked(*dummy)) {
+	if (!m_is_valid_ptr(*dummy)) {
 		return 0;
 	}
-	if (!m_is_tracked(*character)) {
+	if (!m_is_valid_ptr(*character)) {
 		return 0;
 	}
 	ch_QueueWalkToDummyRotate(*character, *dummy);
@@ -462,7 +462,7 @@ int PlayCharacterAniScriptInt(char** ch, char** script, int* kind, unsigned char
 	task = ch_CreateQueuedAction(*ch, ch_RunQueuedAniScript, *level, 0x2e, *kind);
 	if (task != 0) {
 		if (strlen(*script) >= 0x5f) {
-			ReportMessage("PlayCharacterAniScript(): script name too long");
+			err_Inform("PlayCharacterAniScript(): script name too long");
 			return 1;
 		}
 		strncpy(task + 0xf0, *script, 0x3f);

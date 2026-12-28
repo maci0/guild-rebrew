@@ -80,8 +80,8 @@ stateDiagram-v2
 | 11 | Any talent affordable? | automatic | `affordable == 0` | Rejected (returns 0) | The actor has too few action points for every talent, or all are at the maximum. | returns `0` |  | `0x00495de3` |
 | 12 | Any talent affordable? | automatic |  | Can the talent be trained at home? | A random affordable talent is chosen, starting from a random index. |  | `gm_RandomMod` | `0x00495df2` |
 | 13 | Can the talent be trained at home? | automatic | `kind3 && pick >= 2 && !flag_ok` | Rejected (returns 0) | A kind 3 entity lacks the flag for this talent. The meaning of the bits at +0x1e8 is not established. | returns `0` |  | `0x00495e35` |
-| 14 | Can the talent be trained at home? | automatic | `!kind3 && pick >= 2 && !item_present` | Delegate to sub-method | The training item is missing. The actor asks the method table to put it into the home: {type 2, item id, 1, f 0.44} and {type 4, home building id, 1}. | `request_code = 1` | `gm_QueryEntities` | `0x00495ecd` |
-| 15 | Can the talent be trained at home? | automatic |  | Selected (returns 4 or sub-method id) | The character will train the chosen talent at home. out1 = {type 0xe, talent index, cost in points at +0x10}. | `ret = 4`<br>returns `4` | `gm_QueryEntities` | `0x00495f52` |
+| 14 | Can the talent be trained at home? | automatic | `!kind3 && pick >= 2 && !item_present` | Delegate to sub-method | The training item is missing. The actor asks the method table to put it into the home: {type 2, item id, 1, f 0.44} and {type 4, home building id, 1}. | `request_code = 1` | `gm_ff_Objekt` | `0x00495ecd` |
+| 15 | Can the talent be trained at home? | automatic |  | Selected (returns 4 or sub-method id) | The character will train the chosen talent at home. out1 = {type 0xe, talent index, cost in points at +0x10}. | `ret = 4`<br>returns `4` | `gm_ff_Objekt` | `0x00495f52` |
 | 16 | Delegate to sub-method | automatic | `sub_ret != 0` | Selected (returns 4 or sub-method id) | A method takes the request. Both request records are copied out and its id is returned. | `ret = sub_ret` | `ai_SelectBestMethod` | `0x00495f21` |
 | 17 | Delegate to sub-method | automatic |  | Rejected (returns 0) | No method takes the request. | returns `0` | `ai_SelectBestMethod` | `0x00495f21` |
 
@@ -101,7 +101,7 @@ stateDiagram-v2
 | `training` | input | bool | 0 |  | An action 0x60 (training in progress) of the actor exists. |
 | `pick` | input | int | 0 | 0..4 | Index of the talent chosen for training (0..4). |
 | `flag_ok` | input | bool | 1 |  | For kind 3 entities: the bit of actor+0x1e8 for the chosen talent is set (2 for talent 2, 8 for talent 3, 4 for talent 4). Talents 0 and 1 need no bit. |
-| `item_present` | input | bool | 1 |  | gm_QueryEntities finds the training item for the chosen talent in the home inventory (home+0x5d). |
+| `item_present` | input | bool | 1 |  | gm_ff_Objekt finds the training item for the chosen talent in the home inventory (home+0x5d). |
 | `sub_ret` | input | int | 11 |  | Return value of ai_SelectBestMethod. |
 | `request_code` | output | int | 0 | 0 = none, 1 = put an item or a home in place (code 1) | Request passed to ai_SelectBestMethod. |
 | `req_type` | input | int | 0 | 0..15 | Type byte of the incoming first record. 0xe means a training request for a named talent. |

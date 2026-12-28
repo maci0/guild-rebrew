@@ -184,6 +184,32 @@ Gold's `SB_STORAGE` holds the dummy bank and the 256-byte error buffer.
 The dummy bank occupies 324 bytes in Gold. The base catalog gives a 336-byte
 range for `sb_DummyHSAMPLEBANK`. Preserve the Gold member extent and padding.
 
+### Controls
+
+Base `Units/controls/controls.c` contains the key translation, mouse polling
+and cursor update run. Gold retains the `MouseSpeed` adjustment by `0x100`,
+the 32-entry `ctr_MouseEvent` queue with a `0x4c`-byte stride, and the copy
+from `ctr_MouseTmp` to `ctr_MouseIntern`. The named key tables retain their
+Gold widths and backing storage. The base key-map and transition-table
+catalog ranges extend past the bytes indexed by these routines.
+
+### Runtime units
+
+Base and Gold registry helpers retain the `Software\Ahead Entertainment\`
+root, access modes and numeric fallback paths. Broadcast discovery retains
+the client bind address and destination socket roles. The English server
+keeps its separate one-shot broadcast routine.
+
+Base `err_Channels` and `err_ChnNames` identify the error masks and log names.
+The base client has 12 entries, while the Gold servers have three. The Gold
+`err_Buffer` remains an 8,192-byte member of the existing error storage.
+Gold's object queries preserve the base `gm_ff_Objekt` vararg filter selectors
+and the `gm_fn_Objekt` call that advances the cursor.
+
+Base `m_free_debug` identifies Gold's tracked allocator free routine. The
+Gold T&L ground-plan loader uses a separate local for the mask row so MSVC
+preserves the stack reload order at `0x0052794A` with the archived spelling.
+
 ### D3 engine
 
 Both Gold DirectDraw clients reference `Units/d3/d3_engine.c` at `0x0043A939`

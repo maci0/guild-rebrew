@@ -42,7 +42,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_QueryEntities(e+0x5d, 2, 6, 0, 0xf2) is nonzero, so ob_KIRCHE_BEICHTSTUHLRAUM is registered."
+      "doc": "gm_ff_Objekt(e+0x5d, 2, 6, 0, 0xf2) is nonzero, so ob_KIRCHE_BEICHTSTUHLRAUM is registered."
     },
     {
       "name": "cheat",

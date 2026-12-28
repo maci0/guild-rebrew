@@ -124,7 +124,7 @@
       ],
       "calls": [
         "gm_StartFilteredEntitySearch",
-        "gm_QueryEntities"
+        "gm_ff_Objekt"
       ],
       "src": "cm_ExElectionOrTrade:23",
       "doc": "A clear is requested and more than one game year has passed since the last one."
@@ -151,7 +151,7 @@
       "calls": [
         "gm_LookupEntityRecordById",
         "gm_StartFilteredEntitySearch",
-        "gm_QueryEntities"
+        "gm_ff_Objekt"
       ],
       "src": "cm_ExElectionOrTrade:55",
       "doc": "A buy is requested for an id that is listed."

@@ -56,8 +56,8 @@ stateDiagram-v2
 | 6 | Fading | sweep | `flags & 8` | No overlay | Nothing is drawn now, so a self removing fade is dropped without playing to its end. | `finished = 0` | `d2_ReleaseOverlaySprite` | `d2_SweepFadeOverlays:10` |
 | 7 | Fade finished | sweep | `flags & 8` | No overlay | Nothing is drawn now, so a self removing fade that just ended is removed. | `finished = 0` | `d2_ReleaseOverlaySprite` | `d2_SweepFadeOverlays:10` |
 | 8 | Fading | sweep |  | Fade finished | Nothing is drawn now, so the fade counts as finished at once and no waiting screen hangs. | `finished = 1` |  | `d2_SweepFadeOverlays:15` |
-| 9 | Fading | release |  | No overlay | The owner removes the overlay before it finished and the picture behind it is visible. |  | `d3_SafeReleaseSceneResource` `m_FreeTracked` | `d2_ReleaseOverlaySprite:7` |
-| 10 | Fade finished | release |  | No overlay | The owner has swapped the view and removes the cover, so the new picture is visible. | `finished = 0` | `d3_SafeReleaseSceneResource` `m_FreeTracked` | `d2_ReleaseOverlaySprite:7` |
+| 9 | Fading | release |  | No overlay | The owner removes the overlay before it finished and the picture behind it is visible. |  | `d3_SafeReleaseSceneResource` `m_free_debug` | `d2_ReleaseOverlaySprite:7` |
+| 10 | Fade finished | release |  | No overlay | The owner has swapped the view and removes the cover, so the new picture is visible. | `finished = 0` | `d3_SafeReleaseSceneResource` `m_free_debug` | `d2_ReleaseOverlaySprite:7` |
 
 ## Events
 

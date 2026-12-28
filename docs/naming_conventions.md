@@ -15,9 +15,10 @@ prefix is attested. A `fio_` infix identifies module file I/O, as in
 | --- | --- |
 | `cm_`, `gm_`, `lb_` | Commands, game/entities, lobby |
 | `ahm_`, `gv_`, `sim_`, `amt_`, `ls_`, `plt_` | Alchemy, graveyards, simulation, offices, persistence, plants |
-| `m_`, `vfs_`, `srv_` | Allocation, virtual files, server |
+| `m_`, `err_`, `vfs_`, `srv_` | Allocation, diagnostics, virtual files, server |
 | `ch_`, `ai_`, `he_`, `cut_` | Characters, AI, events, cutscenes |
 | `pf_` | Grid pathfinding |
+| `cfg_`, `ctr_`, `bc_` | Registry settings, controls, broadcast discovery |
 | `tb_` | Timebase and multimedia timer callbacks |
 | `rndm_`, `rndu_`, `rndv_` | Random event handlers, inventory helper, and dispatch |
 | `d2_`, `d3_`, `d3q_`, `txt_`, `lc_`, `rd_` | UI, renderer, scene quadtree, text, location, records |
@@ -41,6 +42,8 @@ Prefix witnesses in the current source tree:
 | `d3q_` | German base v1.01 `gilde.dbg` names all eleven routines in `Units/d3/d3_quad.c`. Gold retains their order and call relationships. |
 | `pf_` | Base `Units/pathfind/pathfind.c` names `pf_FindPath`, `pf_DoFindPath`, `pf_EvalFlds` and `pf_InvertPath`. Gold retains their call relationships and adds a separate forward search. |
 | `tb_` | Base `Units/timebase/timebase.c` names all seven timer routines. Gold retains their order and the 32-slot callback table. |
+| `cfg_`, `ctr_` | Base `Units/config/config.c` and `Units/controls/controls.c`. Check registry modes, key translation, queue stride and mouse state against Gold. |
+| `bc_`, `err_`, `vfs_` | Base broadcast socket roles, error channel tables and virtual stream operations. Check each client's and server's implementation before sharing a name. |
 | `shp_` | Base `Units/d2/shapes/` assembly labels corroborated by instruction runs in both Gold DirectDraw clients. [Assembly audit](handwritten-asm.md#gold-directdraw-rle-blitters) |
 | `gfx_` | Base `Units/d2/gfx.c` surface and bitmap routines. Gold cites the later `Units/d2.v1/GFX.C` path in `gfx_CreateSurface`. |
 | `BFGet*` | Base `Units/d3/d3_io_binary.c` names the binary scene handlers. Confirm inherited callbacks by their tag and behavior in Gold. Preserve the spelling of the handlers and their parser helpers, including `LoadBF` and `GetBFTagID`. |
@@ -131,4 +134,11 @@ recorded name or address.
 
 ## Source file names
 
-Sources are consolidated into original subsystem/unit translation units under `src/Develop/DieGildeAddOn/...` and `src/Develop/Units/...` (for example `src/Develop/Units/ch/ch.c` and `src/Develop/Units/d2.v1/d2_dialogs.c`). Builds select sources via metadata (`rebrew build cmake-sources`), so filenames carry no target suffix. When renaming or moving a file, use `git mv`, then `rebrew source rehome --from OLD --to NEW` (repoints function and data rows) and `rebrew types bind` for any type entry naming the file.
+Sources are consolidated into subsystem translation units under
+`src/Develop/DieGildeAddOn/` and `src/Develop/Units/`. Prefer a Gold path
+attested by native references. Use an earlier path where the inherited unit
+is established and no later path is attested. Builds select sources through
+`rebrew build cmake-sources`, so filenames carry no target suffix. Use a
+reviewed `rebrew source rename --file` or follow `git mv` with
+`rebrew source rehome --from OLD --to NEW`. Rebind affected stable type IDs
+with `rebrew types bind`.

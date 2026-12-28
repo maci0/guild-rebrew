@@ -115,7 +115,7 @@
       "id": "closed",
       "label": "Closed",
       "kind": "final",
-      "doc": "The dialog is gone. Changed settings are on their way to the server. d2_DestroyForm and io_ClearInputState."
+      "doc": "The dialog is gone. Changed settings are on their way to the server. d2_DestroyForm and ctr_ClearMouseButtons."
     }
   ],
   "transitions": [
@@ -226,7 +226,7 @@
         "cm_AppendCommandSyncField",
         "cm_SendSetAttribute",
         "d2_DestroyForm",
-        "io_ClearInputState"
+        "ctr_ClearMouseButtons"
       ],
       "doc": "The player moved the slider, so the new step is sent to the server before the form is destroyed."
     },
@@ -236,7 +236,7 @@
       "src": "d2_RunRoutingSettingsDialog:89",
       "calls": [
         "d2_DestroyForm",
-        "io_ClearInputState"
+        "ctr_ClearMouseButtons"
       ],
       "doc": "The slider is unchanged, so nothing is sent and the form is destroyed."
     }

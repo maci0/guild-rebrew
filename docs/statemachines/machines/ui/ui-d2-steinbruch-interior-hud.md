@@ -77,7 +77,7 @@ stateDiagram-v2
 | 9 | In d2_OpenTransportPanel | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunSteinbruchInteriorHud:55` |
 | 10 | Frame loop: hotspots registered | click-prod | `(uiFlags & 0x200) != 0` | In d2_RunMetalProduktionDialog | The player clicked contact_PRODUKTION while it is offered, so the game opens d2_RunMetalProduktionDialog on top of the room view. | `opened = 6` | `RegisterStatusText` `d3_UpdateBuildingInteriorState` `d2_RunMetalProduktionDialog` | `d2_RunSteinbruchInteriorHud:58` |
 | 11 | In d2_RunMetalProduktionDialog | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunSteinbruchInteriorHud:58` |
-| 12 | Frame loop: hotspots registered | click-training | `(uiFlags & 0x200) != 0 && (hasZielscheibe \|\| hasStrohpuppe)` | In d2_RunWorkerTrainingDialog | The player clicked ob_ZIELSCHEIBE or ob_STROHPUPPE (target or straw dummy) while it is offered, so the game opens d2_RunWorkerTrainingDialog on top of the room view. | `opened = 7` | `gm_QueryEntities` `RegisterStatusText` `d3_UpdateBuildingInteriorState` `d2_RunWorkerTrainingDialog` | `d2_RunSteinbruchInteriorHud:61` |
+| 12 | Frame loop: hotspots registered | click-training | `(uiFlags & 0x200) != 0 && (hasZielscheibe \|\| hasStrohpuppe)` | In d2_RunWorkerTrainingDialog | The player clicked ob_ZIELSCHEIBE or ob_STROHPUPPE (target or straw dummy) while it is offered, so the game opens d2_RunWorkerTrainingDialog on top of the room view. | `opened = 7` | `gm_ff_Objekt` `RegisterStatusText` `d3_UpdateBuildingInteriorState` `d2_RunWorkerTrainingDialog` | `d2_RunSteinbruchInteriorHud:61` |
 | 13 | In d2_RunWorkerTrainingDialog | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunSteinbruchInteriorHud:61` |
 | 14 | Frame loop: hotspots registered | exit |  | HUD loop ended | The frame loop reports that the room view is finished, for example because the player walked out or another screen took over. |  |  | `d2_RunSteinbruchInteriorHud:21` |
 
@@ -92,7 +92,7 @@ stateDiagram-v2
 | `click-suchen` | Click contact_SUCHEN_STEIN (search stone) | The player clicks the room object or contact point contact_SUCHEN_STEIN (search stone). |
 | `click-transport` | Click contact_TRANSPORT | The player clicks the room object or contact point contact_TRANSPORT. |
 | `click-prod` | Click contact_PRODUKTION | The player clicks the room object or contact point contact_PRODUKTION. |
-| `click-training` | Click ob_ZIELSCHEIBE or ob_STROHPUPPE (target or straw dummy) | The player clicks the room object or contact point ob_ZIELSCHEIBE or ob_STROHPUPPE (target or straw dummy). The hotspots exist only when gm_QueryEntities finds upgrade 0x34 or 0x35 respectively in the building. |
+| `click-training` | Click ob_ZIELSCHEIBE or ob_STROHPUPPE (target or straw dummy) | The player clicks the room object or contact point ob_ZIELSCHEIBE or ob_STROHPUPPE (target or straw dummy). The hotspots exist only when gm_ff_Objekt finds upgrade 0x34 or 0x35 respectively in the building. |
 | `returned` | Nested handler returns | The dialog opened from a hotspot has closed. |
 
 ## Variables
@@ -100,8 +100,8 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `uiFlags` | input | int | 1536 |  | d2_SelectedEntityUiFlags. Only mask 0x200 is tested: while it is set every contact hotspot is registered each frame. |
-| `hasZielscheibe` | input | bool | 0 |  | gm_QueryEntities(building, 2, 6, 0, 0x34) != 0. |
-| `hasStrohpuppe` | input | bool | 0 |  | gm_QueryEntities(building, 2, 6, 0, 0x35) != 0. |
+| `hasZielscheibe` | input | bool | 0 |  | gm_ff_Objekt(building, 2, 6, 0, 0x34) != 0. |
+| `hasStrohpuppe` | input | bool | 0 |  | gm_ff_Objekt(building, 2, 6, 0, 0x35) != 0. |
 | `opened` | output | int | 0 |  | Index (1-based, in click test order) of the last handler started from a click; 0 before the first click. |
 
 ## Sources

@@ -66,10 +66,10 @@ __declspec(dllimport) char* __stdcall inet_ntoa(unsigned long);
 int nt_BroadcastSocket = -1;
 
 #if !defined(REBREW_SERVER)
-struct NT_SOCKADDR_IN nt_BroadcastAddr;
-struct NT_SOCKADDR_IN nt_BroadcastBindAddress;
+struct NT_SOCKADDR_IN bc_saUdpServ;
+struct NT_SOCKADDR_IN bc_saUdpCli;
 #elif defined(REBREW_SERVERDE)
-struct sockaddr_in nt_BroadcastAddr;
+struct sockaddr_in bc_saUdpServ;
 #endif
 
 #if !defined(REBREW_SERVER)
@@ -79,7 +79,7 @@ struct sockaddr_in nt_BroadcastAddr;
 /* ADDRESS: GOLDTL 0x00402220 */
 /* ADDRESS: GOLDDETL 0x00401b90 */
 /* ADDRESS: GOLDDE 0x00401d50 */
-void nt_InitBroadcastSocket(unsigned short port)
+void bc_Init(unsigned short port)
 {
 	int one;
 	char* msg;
@@ -99,14 +99,14 @@ void nt_InitBroadcastSocket(unsigned short port)
 		return;
 	}
 	setsockopt(nt_BroadcastSocket, 0xffff, 0x20, (const char*) &one, 4);
-	nt_BroadcastBindAddress.family = 2;
-	nt_BroadcastBindAddress.addr = htonl(0);
-	nt_BroadcastBindAddress.port = htons(0);
+	bc_saUdpCli.family = 2;
+	bc_saUdpCli.addr = htonl(0);
+	bc_saUdpCli.port = htons(0);
 	/* NOLINTNEXTLINE(bugprone-unused-return-value): native code ignores bind result. */
-	bind(nt_BroadcastSocket, &nt_BroadcastBindAddress, 0x10);
-	nt_BroadcastAddr.family = 2;
-	nt_BroadcastAddr.addr = htonl(0xffffffff);
-	nt_BroadcastAddr.port = htons(port);
+	bind(nt_BroadcastSocket, &bc_saUdpCli, 0x10);
+	bc_saUdpServ.family = 2;
+	bc_saUdpServ.addr = htonl(0xffffffff);
+	bc_saUdpServ.port = htons(port);
 }
 
 #endif
@@ -140,11 +140,11 @@ void SendBroadcastPacket(int port, char* buf)
 
 	closesocket(s);
 
-	LogMessageInternal("D:\\Develop\\Units\\net\\broadcast.c", 0x14f, "Sending Broadcast", 1);
+	err_DoLog("D:\\Develop\\Units\\net\\broadcast.c", 0x14f, "Sending Broadcast", 1);
 }
 
-/* GOLDTL closes the same socket in nt_CloseBroadcastSocket at 0x402320. */
-void CloseBroadcastSocket(void)
+/* GOLDTL closes the same socket in bc_Exit at 0x402320. */
+void bc_Exit(void)
 {
 	SOCKET s;
 
@@ -160,7 +160,7 @@ void CloseBroadcastSocket(void)
 #if !defined(REBREW_SERVER)
 /* ADDRESS: GOLDDETL 0x00401c90 */
 /* ADDRESS: GOLDDE 0x00401e50 */
-void nt_CloseBroadcastSocket(void)
+void bc_Exit(void)
 {
 	int h;
 
@@ -177,7 +177,7 @@ void nt_CloseBroadcastSocket(void)
 /* ADDRESS: GOLDTL 0x00402340 */
 /* ADDRESS: GOLDDETL 0x00401cb0 */
 /* ADDRESS: GOLDDE 0x00401e70 */
-void nt_SendBroadcast(int packetBuffer, int packetLength)
+void bc_Send(int packetBuffer, int packetLength)
 {
 	int socketHandle;
 
@@ -189,11 +189,11 @@ void nt_SendBroadcast(int packetBuffer, int packetLength)
 			(const char*) packetBuffer,
 			packetLength,
 			0,
-			(struct sockaddr*) &nt_BroadcastAddr,
-			sizeof(nt_BroadcastAddr)
+			(struct sockaddr*) &bc_saUdpServ,
+			sizeof(bc_saUdpServ)
 		);
 #else
-		sendto(socketHandle, packetBuffer, packetLength, 0, (int) &nt_BroadcastAddr, 0x10);
+		sendto(socketHandle, packetBuffer, packetLength, 0, (int) &bc_saUdpServ, 0x10);
 #endif
 	}
 }
@@ -204,7 +204,7 @@ void nt_SendBroadcast(int packetBuffer, int packetLength)
  * expires or max hosts are listed; returns the host count. */
 /* ADDRESS: GOLDDETL 0x00401ce0 */
 /* ADDRESS: GOLDDE 0x00401ea0 */
-int nt_ListenForServerAnnouncements(unsigned short port, unsigned long timeout, Host* hosts, int max)
+int bc_LookupServer(unsigned short port, unsigned long timeout, Host* hosts, int max)
 {
 	char wsa[0x190];
 	char announcementPacket[0x100];

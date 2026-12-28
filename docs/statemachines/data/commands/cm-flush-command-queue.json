@@ -43,7 +43,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "nt_SendBuffer is still nonzero after nt_FlushSend."
+      "doc": "nt_SendBuffer is still nonzero after nt_Send."
     },
     {
       "name": "free_nodes",
@@ -179,7 +179,7 @@
         "ret = 0"
       ],
       "calls": [
-        "nt_FlushSend"
+        "nt_Send"
       ],
       "src": "cm_FlushCommandQueue:22",
       "doc": "The previous packet has not fully left. Sending more would overwrite it."
@@ -191,7 +191,7 @@
         "pending--"
       ],
       "calls": [
-        "nt_FlushSend"
+        "nt_Send"
       ],
       "src": "cm_FlushCommandQueue:25",
       "doc": "The next request becomes the packet in transmission."

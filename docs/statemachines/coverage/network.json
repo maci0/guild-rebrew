@@ -1,51 +1,55 @@
 [
   {
-    "functions": ["nt_CloseBroadcastSocket"],
+    "functions": [
+      "bc_Exit"
+    ],
     "verdict": "machine",
     "machine": "net-broadcast-socket"
   },
   {
     "functions": [
-      "nt_CloseClientConnection",
-      "nt_Connect",
-      "nt_ConnectTcp",
-      "nt_CountCmd",
-      "nt_Disconnect",
-      "nt_FlushSend",
-      "nt_FormatPacketStats",
-      "nt_FormatStats",
+      "nt_Exit",
+      "nt_InitTCP",
+      "nt_CountTraffic",
+      "nt_Send",
+      "nt_LogTraffic",
       "nt_GetLocalIp",
       "nt_LogWinsockError",
-      "nt_RecordPacketStats",
       "nt_Recv",
-      "nt_ResetPacketStats",
-      "nt_ResetStats",
-      "nt_Send"
+      "nt_ClearTraffic"
     ],
     "verdict": "machine",
     "machine": "net-client-connection"
   },
   {
-    "functions": ["nt_ListenForServerAnnouncements"],
+    "functions": [
+      "bc_LookupServer"
+    ],
     "verdict": "machine",
     "machine": "net-server-discovery"
   },
   {
-    "functions": ["nt_InitBroadcastSocket"],
+    "functions": [
+      "bc_Init"
+    ],
     "verdict": "part-of",
     "machine": "net-broadcast-socket",
     "reason": "Opens the socket."
   },
   {
-    "functions": ["nt_SendBroadcast"],
+    "functions": [
+      "bc_Send"
+    ],
     "verdict": "part-of",
     "machine": "net-broadcast-socket",
     "reason": "Sends one datagram when the socket is open."
   },
   {
-    "functions": ["CloseBroadcastSocket", "SendBroadcastPacket"],
+    "functions": [
+      "SendBroadcastPacket"
+    ],
     "verdict": "part-of",
     "machine": "net-broadcast-socket",
-    "reason": "Server side one shot SendBroadcastPacket (also a source of server-lobby-announce-timer and net-server-discovery) and the server build's CloseBroadcastSocket."
+    "reason": "Server discovery sends an announcement with a one-shot socket."
   }
 ]

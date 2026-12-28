@@ -29,7 +29,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "All three gm_QueryEntities lookups on building+0x5d succeed each frame: (2, 6, 0, 0xff), (1, 0, 0xfe) and (2, 6, 0, 0x2a)."
+      "doc": "All three gm_ff_Objekt lookups on building+0x5d succeed each frame: (2, 6, 0, 0xff), (1, 0, 0xfe) and (2, 6, 0, 0x2a)."
     },
     {
       "name": "workers_on_ware",
@@ -107,7 +107,7 @@
     {
       "id": "new-ware",
       "label": "Query finds a ware not yet listed",
-      "doc": "gm_QueryEntities(room+0x14, 1, 4, 0x17) returns an item with quantity above 1 whose type is not in the row list."
+      "doc": "gm_ff_Objekt(room+0x14, 1, 4, 0x17) returns an item with quantity above 1 whose type is not in the row list."
     },
     {
       "id": "command-done",

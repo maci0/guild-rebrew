@@ -306,7 +306,7 @@
       ],
       "calls": [
         "ls_LoadSavegameHeader",
-        "CloseVfsStream"
+        "vfs_fclose"
       ],
       "doc": "The header is damaged or from a version below 0x10025.",
       "src": "ls_LoadSavegame:15"
@@ -329,7 +329,7 @@
         "ret = 0"
       ],
       "calls": [
-        "CloseVfsStream"
+        "vfs_fclose"
       ],
       "doc": "The file comes from a newer or a too old game version.",
       "src": "ls_LoadSavegame:19"
@@ -350,7 +350,7 @@
       ],
       "calls": [
         "ls_ReadVfsDataChecked",
-        "CloseVfsStream"
+        "vfs_fclose"
       ],
       "doc": "One of the first eight counter fields could not be read.",
       "src": "ls_LoadSavegame:31"
@@ -375,7 +375,7 @@
       ],
       "calls": [
         "ls_LoadExistingEntities",
-        "CloseVfsStream"
+        "vfs_fclose"
       ],
       "doc": "The items cannot be read, so the game does not load. ls_LoadExistingEntities failed and the file is closed.",
       "src": "ls_LoadSavegame:52"
@@ -400,7 +400,7 @@
       ],
       "calls": [
         "ls_LoadClientBuildingEntityState",
-        "CloseVfsStream"
+        "vfs_fclose"
       ],
       "doc": "The buildings cannot be read, so the game does not load. ls_LoadClientBuildingEntityState failed and the file is closed.",
       "src": "ls_LoadSavegame:56"
@@ -425,7 +425,7 @@
       ],
       "calls": [
         "ls_LoadDynamicEntities",
-        "CloseVfsStream"
+        "vfs_fclose"
       ],
       "doc": "The dynasties cannot be read, so the game does not load. ls_LoadDynamicEntities failed and the file is closed.",
       "src": "ls_LoadSavegame:60"
@@ -450,7 +450,7 @@
       ],
       "calls": [
         "ls_LoadEntities",
-        "CloseVfsStream"
+        "vfs_fclose"
       ],
       "doc": "The characters cannot be read, so the game does not load. ls_LoadEntities failed and the file is closed.",
       "src": "ls_LoadSavegame:64"
@@ -475,7 +475,7 @@
       ],
       "calls": [
         "ls_LoadTownData",
-        "CloseVfsStream"
+        "vfs_fclose"
       ],
       "doc": "The town and its markets cannot be read, so the game does not load. ls_LoadTownData failed and the file is closed.",
       "src": "ls_LoadSavegame:68"
@@ -508,7 +508,7 @@
       ],
       "calls": [
         "amt_fio_LoadAemter",
-        "CloseVfsStream"
+        "vfs_fclose"
       ],
       "doc": "The Aemter (public offices) of a newer save cannot be read, so the game does not load. amt_fio_LoadAemter failed and the file is closed.",
       "src": "ls_LoadSavegame:72"
@@ -533,7 +533,7 @@
       ],
       "calls": [
         "d3_LoadSceneAndTerrain",
-        "CloseVfsStream"
+        "vfs_fclose"
       ],
       "doc": "d3_LoadSceneAndTerrain could not read its block. The file is closed and the load fails.",
       "src": "ls_LoadSavegame:76"
@@ -556,7 +556,7 @@
         "ret = 0"
       ],
       "calls": [
-        "CloseVfsStream",
+        "vfs_fclose",
         "gm_RebuildLoadedReferences"
       ],
       "doc": "The references of the short save could not be rebuilt.",
@@ -570,7 +570,7 @@
         "ret = 1"
       ],
       "calls": [
-        "CloseVfsStream",
+        "vfs_fclose",
         "gm_RebuildLoadedReferences"
       ],
       "doc": "A server save ends here: the file is closed and saved ids are turned back into pointers.",
@@ -600,7 +600,7 @@
       ],
       "calls": [
         "amt_fio_LoadAemter",
-        "CloseVfsStream"
+        "vfs_fclose"
       ],
       "doc": "The Aemter (public offices) of an older save cannot be read, so the game does not load. amt_fio_LoadAemter failed and the file is closed.",
       "src": "ls_LoadSavegame:90"
@@ -625,7 +625,7 @@
       ],
       "calls": [
         "ls_LoadCrimeRecords",
-        "CloseVfsStream"
+        "vfs_fclose"
       ],
       "doc": "The known crimes cannot be read, or the block's own version dword is not 0x1d, so the game does not load. ls_LoadCrimeRecords failed and the file is closed.",
       "src": "ls_LoadSavegame:94"
@@ -658,7 +658,7 @@
       ],
       "calls": [
         "ls_LoadGameMatrices",
-        "CloseVfsStream"
+        "vfs_fclose"
       ],
       "doc": "The relationships between the characters cannot be read, so the game does not load. ls_LoadGameMatrices failed and the file is closed.",
       "src": "ls_LoadSavegame:98"
@@ -683,7 +683,7 @@
       ],
       "calls": [
         "ls_LoadStatsAndCrimeGrid",
-        "CloseVfsStream"
+        "vfs_fclose"
       ],
       "doc": "The city statistics and the crime map cannot be read, so the game does not load. ls_LoadStatsAndCrimeGrid failed and the file is closed.",
       "src": "ls_LoadSavegame:102"
@@ -716,7 +716,7 @@
       ],
       "calls": [
         "ls_ReloadAvatarStatesWrapper",
-        "CloseVfsStream"
+        "vfs_fclose"
       ],
       "doc": "Which preset characters are in use cannot be read, so the game does not load. ls_ReloadAvatarStatesWrapper failed and the file is closed.",
       "src": "ls_LoadSavegame:106"
@@ -741,7 +741,7 @@
       ],
       "calls": [
         "ls_LoadActionsAndEvents",
-        "CloseVfsStream"
+        "vfs_fclose"
       ],
       "doc": "The pending actions and events cannot be read, so the game does not load. ls_LoadActionsAndEvents failed and the file is closed.",
       "src": "ls_LoadSavegame:110"
@@ -766,7 +766,7 @@
       ],
       "calls": [
         "ls_LoadCutscenes",
-        "CloseVfsStream"
+        "vfs_fclose"
       ],
       "doc": "The running and queued cutscenes cannot be read, so the game does not load. ls_LoadCutscenes failed and the file is closed.",
       "src": "ls_LoadSavegame:114"
@@ -791,7 +791,7 @@
       ],
       "calls": [
         "ls_LoadHistoryState",
-        "CloseVfsStream"
+        "vfs_fclose"
       ],
       "doc": "The town chronicle cannot be read, so the game does not load. ls_LoadHistoryState failed and the file is closed.",
       "src": "ls_LoadSavegame:118"
@@ -816,7 +816,7 @@
       ],
       "calls": [
         "ls_LoadCommandQueue",
-        "CloseVfsStream",
+        "vfs_fclose",
         "gm_RebuildLoadedReferences"
       ],
       "doc": "The command queue could not be read. The file is closed and gm_RebuildLoadedReferences still runs before the load fails.",
@@ -850,7 +850,7 @@
       ],
       "calls": [
         "ls_LoadTabAndWeatherState",
-        "CloseVfsStream"
+        "vfs_fclose"
       ],
       "doc": "The weather and the cannon towers cannot be read, so the game does not load. ls_LoadTabAndWeatherState failed and the file is closed.",
       "src": "ls_LoadSavegame:127"
@@ -875,7 +875,7 @@
       ],
       "calls": [
         "gm_RebuildLoadedReferences",
-        "CloseVfsStream"
+        "vfs_fclose"
       ],
       "doc": "A saved id points to nothing, so the world cannot be linked.",
       "src": "ls_LoadSavegame:130"
@@ -903,8 +903,8 @@
       ],
       "calls": [
         "ls_LoadCharacter",
-        "CloseVfsStream",
-        "m_FreeTracked"
+        "vfs_fclose",
+        "m_free_debug"
       ],
       "doc": "The walking figures cannot be read, so the game does not load, although the scene was already rebuilt. ls_LoadCharacter failed and the file is closed.",
       "src": "ls_LoadSavegame:138"
@@ -929,8 +929,8 @@
       ],
       "calls": [
         "ls_LoadMissionJobs",
-        "CloseVfsStream",
-        "m_FreeTracked"
+        "vfs_fclose",
+        "m_free_debug"
       ],
       "doc": "The mission goals cannot be read, so the game does not load, although the scene was already rebuilt. ls_LoadMissionJobs failed and the file is closed.",
       "src": "ls_LoadSavegame:146"
@@ -963,8 +963,8 @@
       ],
       "calls": [
         "ls_LoadCameraBookmarks",
-        "CloseVfsStream",
-        "m_FreeTracked"
+        "vfs_fclose",
+        "m_free_debug"
       ],
       "doc": "The stored camera positions cannot be read, and even that stops the loading. ls_LoadCameraBookmarks failed and the file is closed.",
       "src": "ls_LoadSavegame:152"
@@ -997,8 +997,8 @@
       ],
       "calls": [
         "ls_LoadProdSettings",
-        "CloseVfsStream",
-        "m_FreeTracked"
+        "vfs_fclose",
+        "m_free_debug"
       ],
       "doc": "The production orders of the workshops cannot be read, so the game does not load. ls_LoadProdSettings failed and the file is closed.",
       "src": "ls_LoadSavegame:158"
@@ -1031,8 +1031,8 @@
       ],
       "calls": [
         "ls_LoadAlchemyDrawSlots",
-        "CloseVfsStream",
-        "m_FreeTracked"
+        "vfs_fclose",
+        "m_free_debug"
       ],
       "doc": "The alchemy slots cannot be read, so the game does not load. ls_LoadAlchemyDrawSlots failed and the file is closed.",
       "src": "ls_LoadSavegame:164"
@@ -1065,8 +1065,8 @@
       ],
       "calls": [
         "ls_LoadHighOfficeTargets",
-        "CloseVfsStream",
-        "m_FreeTracked"
+        "vfs_fclose",
+        "m_free_debug"
       ],
       "doc": "The targets of the highest offices cannot be read, so the game does not load. ls_LoadHighOfficeTargets failed and the file is closed.",
       "src": "ls_LoadSavegame:170"
@@ -1092,7 +1092,7 @@
         "ret = 1"
       ],
       "calls": [
-        "CloseVfsStream",
+        "vfs_fclose",
         "d3_RefreshBuildingPennants",
         "d3_RebuildWorldScene",
         "d3_ResetWorldSceneState",
@@ -1109,8 +1109,8 @@
       ],
       "calls": [
         "ls_LoadRoutePoints",
-        "CloseVfsStream",
-        "m_FreeTracked"
+        "vfs_fclose",
+        "m_free_debug"
       ],
       "doc": "The trade routes, the last block, cannot be read, so the game does not load. ls_LoadRoutePoints failed and the file is closed.",
       "src": "ls_LoadSavegame:176"
@@ -1121,7 +1121,7 @@
       "event": "step",
       "calls": [
         "ls_LoadRoutePoints",
-        "CloseVfsStream",
+        "vfs_fclose",
         "d3_RefreshBuildingPennants",
         "d3_RebuildWorldScene",
         "d3_ResetWorldSceneState",

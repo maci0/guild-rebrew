@@ -99,9 +99,9 @@ stateDiagram-v2
 | 16 | Delegate: buy the object | automatic |  | Rejected (returns 0) | No method can obtain the missing object right now, so the plan is dropped for this turn. | returns `0` | `ai_SelectBestMethod` | `ai_StartUseObjectUnversehrtheit:38` |
 | 17 | Delegate: use the owned object | automatic | `sub_ret != 0` | Selected (returns sub-method id) | The character will use the health object it owns, through the method that answered the request. The order records are out1 = b and out2 = a. | `ret = sub_ret` | `ai_SelectBestMethod` | `ai_StartUseObjectUnversehrtheit:48` |
 | 18 | Delegate: use the owned object | automatic |  | Rejected (returns 0) | No method takes the use request, so the plan is dropped for this turn. | returns `0` | `ai_SelectBestMethod` | `ai_StartUseObjectUnversehrtheit:53` |
-| 19 | Item and definition present? | automatic | `!item_found` | Run failed (returns 0) | The object is no longer in the actor's inventory, so nothing is used. | returns `0` | `gm_QueryEntities` | `ai_RunUseObjectUnversehrtheit:9` |
-| 20 | Item and definition present? | automatic | `!def_found` | Run failed (returns 0) | The object has no special object definition, so nothing is used. | returns `0` | `gm_QueryEntities` `gm_LookupSpecialObject` | `ai_RunUseObjectUnversehrtheit:12` |
-| 21 | Item and definition present? | automatic |  | gm_UseSpecialObject | Object and definition are present, so the actor uses the object. |  | `gm_QueryEntities` `gm_LookupSpecialObject` | `ai_RunUseObjectUnversehrtheit:12` |
+| 19 | Item and definition present? | automatic | `!item_found` | Run failed (returns 0) | The object is no longer in the actor's inventory, so nothing is used. | returns `0` | `gm_ff_Objekt` | `ai_RunUseObjectUnversehrtheit:9` |
+| 20 | Item and definition present? | automatic | `!def_found` | Run failed (returns 0) | The object has no special object definition, so nothing is used. | returns `0` | `gm_ff_Objekt` `gm_LookupSpecialObject` | `ai_RunUseObjectUnversehrtheit:12` |
+| 21 | Item and definition present? | automatic |  | gm_UseSpecialObject | Object and definition are present, so the actor uses the object. |  | `gm_ff_Objekt` `gm_LookupSpecialObject` | `ai_RunUseObjectUnversehrtheit:12` |
 | 22 | gm_UseSpecialObject | automatic | `!use_ok` | Run failed (returns 0) | The object could not be used, so the action fails. | returns `0` | `gm_UseSpecialObject` | `ai_RunUseObjectUnversehrtheit:18` |
 | 23 | gm_UseSpecialObject | automatic | `effect_direction == 1` | Executed | The use succeeded with the result-text flag set (object 0x17e always, object 0x175 on a roll of at least 0.66), so the full effect value is recorded for the desire update. | `run_ret = 0x1f`<br>`effect_sign = 1`<br>returns `0x1f` | `gm_UseSpecialObject` | `ai_RunUseObjectUnversehrtheit:19` |
 | 24 | gm_UseSpecialObject | automatic | `effect_direction == -1` | Executed | Branch for a flag value of -1. No known writer sets -1, so the recovered handlers do not reach it; it would record the negated effect value. | `run_ret = 0x1f`<br>`effect_sign = -1`<br>returns `0x1f` | `gm_UseSpecialObject` | `ai_RunUseObjectUnversehrtheit:24` |
@@ -126,7 +126,7 @@ stateDiagram-v2
 | `cnt_blocked` | input | int | 0 |  | Counts.blocked from gm_CheckEntityObjectSlots. |
 | `cnt_free` | input | int | 0 |  | Counts.free from gm_CheckEntityObjectSlots: the object is owned and usable. |
 | `sub_ret` | input | int | 11 |  | Return value of ai_SelectBestMethod (method id of the chosen sub-method, 0 for none). |
-| `item_found` | input | bool | 1 |  | gm_QueryEntities finds the item named in args[1] in the entity inventory. |
+| `item_found` | input | bool | 1 |  | gm_ff_Objekt finds the item named in args[1] in the entity inventory. |
 | `def_found` | input | bool | 1 |  | gm_LookupSpecialObject returns a definition. |
 | `use_ok` | input | bool | 1 |  | gm_UseSpecialObject returns 1. |
 | `effect_direction` | input | int | 1 | -1..1 | Request field +0xc (preset to 0) after gm_UseSpecialObject, a show-result-text flag: gm_UseSpecialObject sets it to 1, but for object 0x175 to 0 when its gm_RandomFloat01 roll is below 0.66. No known effect handler writes -1. |

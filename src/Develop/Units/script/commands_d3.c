@@ -421,7 +421,7 @@ int GetRndSubObjectHandle(int* a, char** name)
 	if (*a == 0) {
 		return 0;
 	}
-	if (!m_is_tracked((void*) *a)) {
+	if (!m_is_valid_ptr((void*) *a)) {
 		return 0;
 	}
 	memset(&q, 0, sizeof(q));
@@ -1404,7 +1404,7 @@ int ecmd_KillParticle(int* p)
 {
 	int g;
 
-	if (m_is_tracked((void*) *p) != 0) {
+	if (m_is_valid_ptr((void*) *p) != 0) {
 		d3_FreeMeshObject((char*) *p);
 		return 0;
 	}
@@ -1420,7 +1420,7 @@ int ecmd_KillParticle(int* p)
 int ecmd_KillParticle(int cmd)
 {
 	void* e;
-	e = m_is_tracked(*(int*) cmd);
+	e = m_is_valid_ptr(*(int*) cmd);
 	if (e != 0) {
 		d3_FreeMeshObject(*(char**) cmd);
 	}
@@ -1659,7 +1659,7 @@ int KillEmitter(int* p)
 {
 	int g;
 
-	if (m_is_tracked((void*) *p) != 0) {
+	if (m_is_valid_ptr((void*) *p) != 0) {
 		d3_FreeMeshObject(*p);
 		return 0;
 	}
@@ -1673,7 +1673,7 @@ int KillEmitter(int* p)
 /* ADDRESS: GOLDDETL 0x0040edd0 */
 int KillEmitter(int* allocation)
 {
-	if (m_is_tracked((void*) *allocation) != 0) {
+	if (m_is_valid_ptr((void*) *allocation) != 0) {
 		d3_FreeMeshObject(*allocation);
 	}
 	else {
@@ -1697,7 +1697,7 @@ int SetEmitterAmplitude(char** a, int* x, int* y, int* z, int* w, int* v)
 	float fv;
 
 	e = *a;
-	if (!m_is_tracked(e)) {
+	if (!m_is_valid_ptr(e)) {
 		evt_LogScriptError(
 			evt_CurrentScript,
 			*(int*) (evt_CurrentScript + 0x118),
@@ -1732,7 +1732,7 @@ int SetEmitterPhasespeed(char** a, int* x, int* y, int* z, int* w, int* v)
 	float fv;
 
 	e = *a;
-	if (!m_is_tracked(e)) {
+	if (!m_is_valid_ptr(e)) {
 		evt_LogScriptError(
 			evt_CurrentScript,
 			*(int*) (evt_CurrentScript + 0x118),
@@ -1764,7 +1764,7 @@ int SetEmitterDirection(char** a, int* x, int* y, int* z)
 	float fz;
 
 	e = *a;
-	if (!m_is_tracked(e)) {
+	if (!m_is_valid_ptr(e)) {
 		evt_LogScriptError(
 			evt_CurrentScript,
 			*(int*) (evt_CurrentScript + 0x118),
@@ -1789,7 +1789,7 @@ int SetEmitterSize(char** objectRef, int* firstValue, int* secondValue, int* thi
 	char* script;
 
 	p = *objectRef;
-	if (m_is_tracked(p) == 0) {
+	if (m_is_valid_ptr(p) == 0) {
 		script = evt_CurrentScript;
 		evt_LogScriptError(script, *(int*) (script + 0x118), "SetEmitterSize: invalid handle...");
 		return 0;
@@ -1811,7 +1811,7 @@ int SetEmitterDirection(char** a, int* x, int* y, int* z)
 	float fz;
 
 	e = *a;
-	if (!m_is_tracked(e)) {
+	if (!m_is_valid_ptr(e)) {
 		evt_LogScriptError(
 			evt_CurrentScript,
 			*(int*) (evt_CurrentScript + 0x118),
@@ -1835,7 +1835,7 @@ int SetEmitterSize(char** objectRef, int* firstValue, int* secondValue, int* thi
 	char* allocation;
 
 	allocation = *objectRef;
-	if (m_is_tracked(allocation) == 0) {
+	if (m_is_valid_ptr(allocation) == 0) {
 		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "SetEmitterSize: invalid handle...");
 		return 0;
 	}
@@ -1858,7 +1858,7 @@ int SetEmitterVelocity(char** handle, int* x, int* y, int* z)
 	float fy, fz;
 
 	p = *handle;
-	if (!m_is_tracked(p)) {
+	if (!m_is_valid_ptr(p)) {
 		script = evt_CurrentScript;
 		evt_LogScriptError(script, *(unsigned int*) (script + 0x118), "SetEmitterVelocity: invalid handle...");
 		return 0;
@@ -1883,7 +1883,7 @@ int SetEmitterVelocity(char** obj, int* x, int* y, int* z)
 	float vz;
 
 	o = *obj;
-	if (!m_is_tracked(o)) {
+	if (!m_is_valid_ptr(o)) {
 		evt_LogScriptError(
 			evt_CurrentScript,
 			*(unsigned int*) (evt_CurrentScript + 0x118),
@@ -1911,7 +1911,7 @@ int SetEmitterAcceleration(void** emitter, int* x, int* y, int* z)
 	float scaledY, scaledZ, scaledX;
 
 	p = *emitter;
-	if (!m_is_tracked(p)) {
+	if (!m_is_valid_ptr(p)) {
 		evt_LogScriptError(
 			evt_CurrentScript,
 			*(int*) (evt_CurrentScript + 0x118),
@@ -1928,7 +1928,7 @@ int SetEmitterAcceleration(void** emitter, int* x, int* y, int* z)
 	return 0;
 }
 #if defined(REBREW_GOLD)
-#undef m_is_tracked
+#undef m_is_valid_ptr
 #endif
 
 /* ADDRESS: GOLDTL 0x00410310 */
@@ -1942,7 +1942,7 @@ int SetEmitterRndVelocity(void** emitter, int* vx, int* vy, int* vz)
 	float z;
 
 	p = *emitter;
-	if (!m_is_tracked(p)) {
+	if (!m_is_valid_ptr(p)) {
 		evt_LogScriptError(
 			*(void**) &evt_CurrentScript,
 			*(int*) ((char*) *(void**) &evt_CurrentScript + 0x118),
@@ -1959,7 +1959,7 @@ int SetEmitterRndVelocity(void** emitter, int* vx, int* vy, int* vz)
 	return 0;
 }
 #if defined(REBREW_GOLD)
-#undef m_is_tracked
+#undef m_is_valid_ptr
 #endif
 
 /* ADDRESS: GOLDTL 0x00410380 */
@@ -1973,7 +1973,7 @@ int SetEmitterPlane(void** pp, int* normalX, int* normalY, int* normalZ, int* di
 	float scaledZ;
 
 	obj = *pp;
-	if (!m_is_tracked(obj)) {
+	if (!m_is_valid_ptr(obj)) {
 		evt_LogScriptError(
 			*(void**) &evt_CurrentScript,
 			*(int*) ((char*) *(void**) &evt_CurrentScript + 0x118),
@@ -1991,7 +1991,7 @@ int SetEmitterPlane(void** pp, int* normalX, int* normalY, int* normalZ, int* di
 	return 0;
 }
 #if defined(REBREW_GOLD)
-#undef m_is_tracked
+#undef m_is_valid_ptr
 #endif
 
 #if defined(REBREW_GOLD)
@@ -2002,7 +2002,7 @@ int SetEmitterTimeAndAlpha(char** a, int* x, int* y, int* z, int* w)
 	char* e;
 
 	e = *a;
-	if (!m_is_tracked(e)) {
+	if (!m_is_valid_ptr(e)) {
 		evt_LogScriptError(
 			evt_CurrentScript,
 			*(int*) (evt_CurrentScript + 0x118),
@@ -2024,7 +2024,7 @@ int SetEmitterColor(char** a, char* r, char* g, char* b, char* al)
 	char* e;
 
 	e = *a;
-	if (!m_is_tracked(e)) {
+	if (!m_is_valid_ptr(e)) {
 		evt_LogScriptError(
 			evt_CurrentScript,
 			*(int*) (evt_CurrentScript + 0x118),
@@ -2054,7 +2054,7 @@ int SetEmitterFlags(
 	char* allocation;
 
 	allocation = *objectRef;
-	if (!m_is_tracked(allocation)) {
+	if (!m_is_valid_ptr(allocation)) {
 		evt_LogScriptError(
 			evt_CurrentScript,
 			*(int*) (evt_CurrentScript + 0x118),
@@ -2078,7 +2078,7 @@ int SetEmitterInitFill(EMITTER_INIT_FILL** emitterRef, char* initFillValue)
 	EMITTER_INIT_FILL* emitter;
 
 	emitter = *emitterRef;
-	if (m_is_tracked(emitter) == 0) {
+	if (m_is_valid_ptr(emitter) == 0) {
 		evt_LogScriptError(
 			evt_CurrentScript,
 			*(int*) (evt_CurrentScript + 0x118),
@@ -2097,7 +2097,7 @@ int SetEmitterRebirthFill(S410600** objectRef, char* flag)
 	S410600* p;
 
 	p = *objectRef;
-	if (m_is_tracked(p) == 0) {
+	if (m_is_valid_ptr(p) == 0) {
 		evt_LogScriptError(
 			evt_CurrentScript,
 			*(int*) (evt_CurrentScript + 0x118),
@@ -2117,7 +2117,7 @@ int SetEmitterTimeAndAlpha(char** objectRef, int* positionX, int* positionY, int
 	char* emitter;
 
 	emitter = *objectRef;
-	if (!m_is_tracked(emitter)) {
+	if (!m_is_valid_ptr(emitter)) {
 		evt_LogScriptError(
 			evt_CurrentScript,
 			*(int*) (evt_CurrentScript + 0x118),
@@ -2139,7 +2139,7 @@ int SetEmitterColor(char** a, char* r, char* g, char* b, char* al)
 	char* e;
 
 	e = *a;
-	if (!m_is_tracked(e)) {
+	if (!m_is_valid_ptr(e)) {
 		evt_LogScriptError(
 			evt_CurrentScript,
 			*(int*) (evt_CurrentScript + 0x118),
@@ -2169,7 +2169,7 @@ int SetEmitterFlags(
 	char* emitter;
 
 	emitter = *objectRef;
-	if (!m_is_tracked(emitter)) {
+	if (!m_is_valid_ptr(emitter)) {
 		evt_LogScriptError(
 			evt_CurrentScript,
 			*(int*) (evt_CurrentScript + 0x118),
@@ -2193,7 +2193,7 @@ int SetEmitterInitFill(EMITTER_INIT_FILL** emitterHandle, char* fillValue)
 	EMITTER_INIT_FILL* emitter;
 
 	emitter = *emitterHandle;
-	if (m_is_tracked(emitter) == 0) {
+	if (m_is_valid_ptr(emitter) == 0) {
 		evt_LogScriptError(
 			*(void**) &evt_CurrentScript,
 			*(int*) ((char*) *(void**) &evt_CurrentScript + 0x118),
@@ -2212,7 +2212,7 @@ int SetEmitterRebirthFill(EMITTER_REBIRTH_FILL** emitter, char* value)
 	EMITTER_REBIRTH_FILL* p;
 
 	p = *emitter;
-	if (m_is_tracked(p) == 0) {
+	if (m_is_valid_ptr(p) == 0) {
 		evt_LogScriptError(
 			evt_CurrentScript,
 			*(unsigned int*) (evt_CurrentScript + 0x118),
@@ -2234,7 +2234,7 @@ int SetEmitterTextureMode(char** objectRef, unsigned char* textureMode)
 	char* emitter;
 
 	emitter = *objectRef;
-	if (!m_is_tracked(emitter)) {
+	if (!m_is_valid_ptr(emitter)) {
 		evt_LogScriptError(
 			evt_CurrentScript,
 			*(int*) (evt_CurrentScript + 0x118),
@@ -2256,7 +2256,7 @@ int SetEmitterIsTrigger(int* o, unsigned char* p)
 	int* g;
 
 	h = (H_4106b0*) o[0];
-	if (m_is_tracked(h) == 0) {
+	if (m_is_valid_ptr(h) == 0) {
 		g = (int*) evt_CurrentScript;
 		evt_LogScriptError(g, *(int*) ((char*) g + 0x118), (int) "SetEmitterIsTrigger: invalid handle...");
 		return 0;
@@ -2273,7 +2273,7 @@ int SetEmitterTriggerOnce(char** emitterRef, unsigned char* triggerOnce)
 	char* emitter;
 
 	emitter = *emitterRef;
-	if (!m_is_tracked(emitter)) {
+	if (!m_is_valid_ptr(emitter)) {
 		evt_LogScriptError(
 			evt_CurrentScript,
 			*(int*) (evt_CurrentScript + 0x118),
@@ -2293,7 +2293,7 @@ int SetEmitterTriggerOnce(char** objectRef, unsigned char* triggerOnce)
 	char* emitter;
 
 	emitter = *objectRef;
-	if (!m_is_tracked(emitter)) {
+	if (!m_is_valid_ptr(emitter)) {
 		evt_LogScriptError(
 			evt_CurrentScript,
 			*(int*) (evt_CurrentScript + 0x118),
@@ -2314,7 +2314,7 @@ int SetEmitterMaxTrigger(char** a, int* c)
 	char* e;
 
 	e = *a;
-	if (!m_is_tracked(e)) {
+	if (!m_is_valid_ptr(e)) {
 		evt_LogScriptError(
 			evt_CurrentScript,
 			*(int*) (evt_CurrentScript + 0x118),
@@ -2334,7 +2334,7 @@ int TriggerEmitter(char** emitterRef)
 	char* emitter;
 
 	emitter = *emitterRef;
-	if (m_is_tracked(emitter) == 0) {
+	if (m_is_valid_ptr(emitter) == 0) {
 		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "TriggerEmitter: invalid handle...");
 		return 0;
 	}
@@ -2350,7 +2350,7 @@ int TriggerEmitter(char** emitterRef)
 	char* p;
 
 	p = *emitterRef;
-	if (m_is_tracked(p) == 0) {
+	if (m_is_valid_ptr(p) == 0) {
 		evt_LogScriptError(
 			*(void**) &evt_CurrentScript,
 			*(int*) ((char*) *(void**) &evt_CurrentScript + 0x118),
@@ -2373,7 +2373,7 @@ int SetParticlePos(char** a, int* x, int* y, int* z)
 	char* e;
 
 	e = *a;
-	if (!m_is_tracked(e)) {
+	if (!m_is_valid_ptr(e)) {
 		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "SetParticlePos: invalid handle...");
 		return 0;
 	}

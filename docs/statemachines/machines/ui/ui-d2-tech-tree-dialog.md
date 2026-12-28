@@ -80,14 +80,14 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Entry checks | call | `visited && !tutFlag` | Returned without a form | The tutorial does not allow upgrades yet. |  | `d2_TutorialAllowsFlag` | `0x0059aa2d` |
-| 1 | Entry checks | call | `!haveRoot` | Returned without a form | The building has no upgrade root object. |  | `d2_DispatchTutorialInput` `gm_QueryEntities` | `0x0059aa98` |
+| 1 | Entry checks | call | `!haveRoot` | Returned without a form | The building has no upgrade root object. |  | `d2_DispatchTutorialInput` `gm_ff_Objekt` | `0x0059aa98` |
 | 2 | Entry checks | call | `!diagramOk` | Message txt_TextEntries[0x1e]: diagram could not be opened | The diagram form could not be created. |  | `d2_OpenDependencyDiagram` `d2_ShowModalMessageBox` | `0x0059aace` |
 | 3 | Message txt_TextEntries[0x1e]: diagram could not be opened | answer |  | Returned without a form | The player closes the error message. |  |  | `0x0059aace` |
 | 4 | Entry checks | call |  | Diagram techtree\TechTree open | The upgrade tree is drawn with the upgrades the building already has. |  | `d2_DispatchTutorialInput` `d2_OpenDependencyDiagram` `gm_CollectGebaeudeUpgrades` | `0x0059ab14` |
 | 5 | Diagram techtree\TechTree open | rmb |  | Diagram closed | The player right clicks to close the upgrade tree. |  | `d2_CloseDependencyDiagram` | `0x0059ab2f` |
 | 6 | Diagram techtree\TechTree open | btn-effects |  | In d2_ShowTechTreeEffects | The player asks for the description of the upgrade effects. |  | `d2_ShowTechTreeEffects` | `0x0059ab52` |
 | 7 | In d2_ShowTechTreeEffects | returned |  | Diagram techtree\TechTree open | The player has closed the list of effects and sees the upgrade diagram again. |  |  | `0x0059ab52` |
-| 8 | Diagram techtree\TechTree open | node | `tutEvent` | Node clicked | The player clicks an upgrade and the tutorial allows the click. |  | `d2_DispatchTutorialEvent` `gm_QueryEntities` | `0x0059abc9` |
+| 8 | Diagram techtree\TechTree open | node | `tutEvent` | Node clicked | The player clicks an upgrade and the tutorial allows the click. |  | `d2_DispatchTutorialEvent` `gm_ff_Objekt` | `0x0059abc9` |
 | 9 | Node clicked | automatic | `built && canEnter` | In d2_EnterBuildingObjekt | The upgrade is already built and is an object one can step up to, so the camera goes there. |  | `d2_EnterBuildingObjekt` | `0x0059afe1` |
 | 10 | Node clicked | automatic | `built` | Diagram techtree\TechTree open | The upgrade is already built; nothing more to do. |  |  | `0x0059ac0f` |
 | 11 | Node clicked | automatic | `apCost != 0` | Yes/no box: buy for action points | The upgrade is paid in action points. | `textId = 0x1b` | `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `0x0059aec3` |
@@ -121,7 +121,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `visited` | input | bool | 0 |  | The building is d2_VisitedBuilding (tutorial tracking applies). |
 | `tutFlag` | input | bool | 1 |  | d2_TutorialAllowsFlag(0x200) != 0. |
-| `haveRoot` | input | bool | 1 |  | gm_QueryEntities found the root object (type a1, or fallback class 4 type 2). |
+| `haveRoot` | input | bool | 1 |  | gm_ff_Objekt found the root object (type a1, or fallback class 4 type 2). |
 | `diagramOk` | input | bool | 1 |  | d2_OpenDependencyDiagram returned a form index >= 0. |
 | `tutEvent` | input | bool | 1 |  | d2_DispatchTutorialEvent(0x2b, building, 0, node) != 0. |
 | `built` | input | bool | 0 |  | The clicked upgrade already exists in the building. |

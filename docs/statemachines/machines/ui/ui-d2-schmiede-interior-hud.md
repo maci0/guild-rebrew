@@ -73,8 +73,8 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `ui_flag_200` | input | bool | 1 |  | d2_SelectedEntityUiFlags & 0x200. |
-| `has_strohpuppe` | input | bool | 0 |  | gm_QueryEntities(e+0x5d, 2, 6, 0, 0x35) is nonzero. |
-| `has_zielscheibe` | input | bool | 0 |  | gm_QueryEntities(e+0x5d, 2, 6, 0, 0x34) is nonzero. |
+| `has_strohpuppe` | input | bool | 0 |  | gm_ff_Objekt(e+0x5d, 2, 6, 0, 0x35) is nonzero. |
+| `has_zielscheibe` | input | bool | 0 |  | gm_ff_Objekt(e+0x5d, 2, 6, 0, 0x34) is nonzero. |
 | `opened` | output | int | 0 | 0 = none, 1 = d2_OpenTransportPanel, 2 = d2_ShowLagerOptions, 3 = d2_RunMetalProduktionDialog, 4 = d2_RunGelageDialog, 5 = d2_RunWorkerTrainingDialog | Last sub dialog started. |
 
 ## Sources

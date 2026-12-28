@@ -203,8 +203,8 @@
       "to": "failed",
       "guard": "fail_at == 1",
       "calls": [
-        "vfs_OpenStream",
-        "m_FreeTracked"
+        "vfs_mopen",
+        "m_free_debug"
       ],
       "doc": "The buffer cannot be opened as a stream, for example when its gzip header is damaged.",
       "src": "ls_WaitAndLoadNetSave:15"
@@ -213,7 +213,7 @@
       "from": "open",
       "to": "header",
       "calls": [
-        "vfs_OpenStream",
+        "vfs_mopen",
         "ls_LoadSavegameHeader"
       ],
       "doc": "The stream is open and the header is read.",
@@ -224,8 +224,8 @@
       "to": "failed",
       "guard": "fail_at == 2 || version > 0x1005a",
       "calls": [
-        "CloseVfsStream",
-        "m_FreeTracked"
+        "vfs_fclose",
+        "m_free_debug"
       ],
       "doc": "Header flag mask 2 is missing or the save was written by a newer game version than 0x1005a. The save is refused.",
       "src": "ls_WaitAndLoadNetSave:22"
@@ -241,8 +241,8 @@
       "to": "failed",
       "guard": "fail_at == 3",
       "calls": [
-        "CloseVfsStream",
-        "m_FreeTracked"
+        "vfs_fclose",
+        "m_free_debug"
       ],
       "doc": "The save data ends inside the global counters.",
       "src": "ls_WaitAndLoadNetSave:35"
@@ -258,8 +258,8 @@
       "to": "failed",
       "guard": "fail_at == 4",
       "calls": [
-        "CloseVfsStream",
-        "m_FreeTracked"
+        "vfs_fclose",
+        "m_free_debug"
       ],
       "doc": "The existing entity block cannot be read.",
       "src": "ls_WaitAndLoadNetSave:53"
@@ -275,8 +275,8 @@
       "to": "failed",
       "guard": "fail_at == 5",
       "calls": [
-        "CloseVfsStream",
-        "m_FreeTracked"
+        "vfs_fclose",
+        "m_free_debug"
       ],
       "doc": "The building block cannot be read.",
       "src": "ls_WaitAndLoadNetSave:59"
@@ -292,8 +292,8 @@
       "to": "failed",
       "guard": "fail_at == 6",
       "calls": [
-        "CloseVfsStream",
-        "m_FreeTracked"
+        "vfs_fclose",
+        "m_free_debug"
       ],
       "doc": "The dynamic entity block cannot be read.",
       "src": "ls_WaitAndLoadNetSave:65"
@@ -309,8 +309,8 @@
       "to": "failed",
       "guard": "fail_at == 7",
       "calls": [
-        "CloseVfsStream",
-        "m_FreeTracked"
+        "vfs_fclose",
+        "m_free_debug"
       ],
       "doc": "The entity records cannot be read.",
       "src": "ls_WaitAndLoadNetSave:71"
@@ -326,8 +326,8 @@
       "to": "failed",
       "guard": "fail_at == 8",
       "calls": [
-        "CloseVfsStream",
-        "m_FreeTracked"
+        "vfs_fclose",
+        "m_free_debug"
       ],
       "doc": "The town block cannot be read.",
       "src": "ls_WaitAndLoadNetSave:83"
@@ -344,8 +344,8 @@
       "guard": "version >= 0x10045 && fail_at == 9",
       "calls": [
         "amt_fio_LoadAemter",
-        "CloseVfsStream",
-        "m_FreeTracked"
+        "vfs_fclose",
+        "m_free_debug"
       ],
       "doc": "The office block cannot be read.",
       "src": "ls_WaitAndLoadNetSave:89"
@@ -362,8 +362,8 @@
       "guard": "has_scene && fail_at == 10",
       "calls": [
         "d3_LoadSceneAndTerrain",
-        "CloseVfsStream",
-        "m_FreeTracked"
+        "vfs_fclose",
+        "m_free_debug"
       ],
       "doc": "The scene block cannot be read.",
       "src": "ls_WaitAndLoadNetSave:95"
@@ -380,8 +380,8 @@
       "guard": "fail_at == 11",
       "calls": [
         "gm_RebuildLoadedReferences",
-        "CloseVfsStream",
-        "m_FreeTracked"
+        "vfs_fclose",
+        "m_free_debug"
       ],
       "doc": "An id in the save points at an object that does not exist.",
       "src": "ls_WaitAndLoadNetSave:101"
@@ -394,15 +394,15 @@
       ],
       "calls": [
         "gm_RebuildLoadedReferences",
-        "CloseVfsStream",
-        "m_FreeTracked"
+        "vfs_fclose",
+        "m_free_debug"
       ],
       "doc": "Everything is linked. The multiplayer game can start on this client.",
       "src": "ls_WaitAndLoadNetSave:106"
     }
   ],
   "notes": [
-    "Every failure path runs the same three steps: CloseVfsStream, m_FreeTracked(cm_LoadBuf), cm_LoadBuf = 0, return 0. The stream open failure skips the close.",
+    "Every failure path runs the same three steps: vfs_fclose, m_free_debug(cm_LoadBuf), cm_LoadBuf = 0, return 0. The stream open failure skips the close.",
     "The return value of ls_LoadSavegameHeader is not checked (ls_WaitAndLoadNetSave:20). gm_CityEntity is cleared before it (ls_WaitAndLoadNetSave:19) and stays 0 when the header check fails.",
     "The wait loop has no timeout. If the host never completes the transfer the client stays in it.",
     "The reads at ls_WaitAndLoadNetSave:41 to ls_WaitAndLoadNetSave:47 (an unnamed dword, 0x18 bytes of AI turn state, cutscene id, crime id) are not checked for failure.",

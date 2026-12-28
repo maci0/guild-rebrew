@@ -72,7 +72,7 @@ stateDiagram-v2
 | 11 | Town view frame loop | dbl-click |  | Town view frame loop | Needs the right button up and no active camera animation. |  | `d3_FocusCameraOnEntity` | `d2_RunWorldHudLoop:130` |
 | 12 | In d2_EnterGebaeudeInterior | returned |  | Town view frame loop | The player has left the building interior. |  |  | `d2_RunWorldHudLoop:192` |
 | 13 | In gm_RunGebaeudeVisit | returned |  | Town view frame loop | The building visit has ended. |  |  | `d2_RunWorldHudLoop:192` |
-| 14 | Town view frame loop | exit |  | Teardown | The town view frame loop reports that it is finished; this function does not show why. | `inHud = 0` | `snd_StopMarketAmbient` `d2_SetMouseTooltip` `d2_ShowStatusBanner` `sv_ResetSelectionState` `io_SetMouseCursorPos` `main_RunFrameLoop` | `d2_RunWorldHudLoop:194` |
+| 14 | Town view frame loop | exit |  | Teardown | The town view frame loop reports that it is finished; this function does not show why. | `inHud = 0` | `snd_StopMarketAmbient` `d2_SetMouseTooltip` `d2_ShowStatusBanner` `sv_ResetSelectionState` `ctr_SetMouse` `main_RunFrameLoop` | `d2_RunWorldHudLoop:194` |
 
 ## Events
 

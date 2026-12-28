@@ -452,5 +452,29 @@
     "verdict": "part-of",
     "machine": "d3-render-material-state",
     "reason": "Source of the reset event."
+  },
+  {
+    "functions": [
+      "d3_CheckWindowModeDiscarded"
+    ],
+    "verdict": "lookup",
+    "reason": "Maps the two window-mode strings to integer IDs. The linker discards this copy, and main owns the live checks."
+  },
+  {
+    "functions": [
+      "d3_EvictManagedTexturesDiscarded"
+    ],
+    "verdict": "part-of",
+    "machine": "d3-select-scene-context-steps",
+    "reason": "The linker discards this literal-placement helper. The live DirectDraw eviction runs during scene selection."
+  },
+  {
+    "functions": [
+      "d3_FloorScaleDiscarded",
+      "d3_FreeCameraScaleDiscarded",
+      "d3_SnowFadeScaleDiscarded"
+    ],
+    "verdict": "stateless",
+    "reason": "Discarded literal-placement helpers return arithmetic results without side effects."
   }
 ]

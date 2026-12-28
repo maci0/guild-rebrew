@@ -134,7 +134,7 @@
       ],
       "calls": [
         "gm_StartFilteredEntitySearch",
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "cm_RequestChangeBits",
         "he_MessageBoxQuickjump"
       ],

@@ -46,7 +46,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "The key handle from io_OpenRegistryKey(dd_vesa, 2) is not 0. io_OpenRegistryKey returns -1 on failure, never 0, so this test always passes: on failure the writes go to handle -1 and fail."
+      "doc": "The key handle from cfg_OpenConfig(dd_vesa, 2) is not 0. cfg_OpenConfig returns -1 on failure, never 0, so this test always passes: on failure the writes go to handle -1 and fail."
     },
     {
       "name": "saved",
@@ -180,10 +180,10 @@
         "saved = 1"
       ],
       "calls": [
-        "io_OpenRegistryKey",
+        "cfg_OpenConfig",
         "d3_FormatGuid",
-        "io_WriteRegistryString",
-        "io_CloseRegistryKey",
+        "cfg_SetString",
+        "cfg_CloseConfig",
         "ShowCursor",
         "EndDialog"
       ],
@@ -199,10 +199,10 @@
         "saved = 1"
       ],
       "calls": [
-        "io_OpenRegistryKey",
+        "cfg_OpenConfig",
         "d3_FormatGuid",
-        "io_WriteRegistryString",
-        "io_CloseRegistryKey",
+        "cfg_SetString",
+        "cfg_CloseConfig",
         "ShowCursor",
         "EndDialog"
       ],
@@ -217,7 +217,7 @@
         "ShowCursor",
         "EndDialog"
       ],
-      "doc": "Key handle 0: the dialog closes without writing. io_OpenRegistryKey never returns 0 (failure is -1), so this path is not reached in practice.",
+      "doc": "Key handle 0: the dialog closes without writing. cfg_OpenConfig never returns 0 (failure is -1), so this path is not reached in practice.",
       "src": "dd_SelectDeviceDialogProc:182"
     }
   ],

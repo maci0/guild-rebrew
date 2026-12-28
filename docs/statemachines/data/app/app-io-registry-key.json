@@ -5,17 +5,17 @@
   "parent": "app-overview",
   "subsystem": "app",
   "kind": "lifecycle",
-  "summary": "io_OpenRegistryKey(sub, mode) opens Software\\Ahead Entertainment\\<sub> under HKEY_CURRENT_USER for reading (mode 1) or creates it for writing (mode 2); io_CloseRegistryKey closes the handle. The display setup dialogs use the pair to store the chosen graphics device and mode.",
+  "summary": "cfg_OpenConfig(sub, mode) opens Software\\Ahead Entertainment\\<sub> under HKEY_CURRENT_USER for reading (mode 1) or creates it for writing (mode 2); cfg_CloseConfig closes the handle. The display setup dialogs use the pair to store the chosen graphics device and mode.",
   "sources": [
     {
-      "function": "io_OpenRegistryKey",
+      "function": "cfg_OpenConfig",
       "module": "GOLDTL",
       "va": "0x004112b0",
       "basis": "source",
       "status": "RELOC"
     },
     {
-      "function": "io_CloseRegistryKey",
+      "function": "cfg_CloseConfig",
       "module": "GOLDTL",
       "va": "0x00411340",
       "basis": "source",
@@ -52,12 +52,12 @@
   "events": [
     {
       "id": "open",
-      "label": "io_OpenRegistryKey()",
+      "label": "cfg_OpenConfig()",
       "doc": "Display configuration code asks for the settings key of the game in the Windows registry."
     },
     {
       "id": "close",
-      "label": "io_CloseRegistryKey()",
+      "label": "cfg_CloseConfig()",
       "doc": "The caller has finished reading or writing settings and returns the handle."
     }
   ],
@@ -94,7 +94,7 @@
         "RegOpenKeyExA"
       ],
       "doc": "The settings key exists and is opened with KEY_READ.",
-      "src": "io_OpenRegistryKey:11"
+      "src": "cfg_OpenConfig:11"
     },
     {
       "from": "closed",
@@ -108,7 +108,7 @@
         "RegCreateKeyExA"
       ],
       "doc": "The settings key is opened or created with KEY_WRITE.",
-      "src": "io_OpenRegistryKey:14"
+      "src": "cfg_OpenConfig:14"
     },
     {
       "from": "closed",
@@ -118,7 +118,7 @@
         "ret = -1"
       ],
       "doc": "The key is missing on a first start, the call failed, or the mode is neither 1 nor 2. The caller gets -1 and falls back to defaults.",
-      "src": "io_OpenRegistryKey:23"
+      "src": "cfg_OpenConfig:23"
     },
     {
       "from": "open-read",
@@ -128,7 +128,7 @@
         "RegCloseKey"
       ],
       "doc": "The display settings have been read and the registry key is closed.",
-      "src": "io_CloseRegistryKey:3"
+      "src": "cfg_CloseConfig:3"
     },
     {
       "from": "open-write",
@@ -138,12 +138,12 @@
         "RegCloseKey"
       ],
       "doc": "The display settings have been stored and the registry key is closed.",
-      "src": "io_CloseRegistryKey:3"
+      "src": "cfg_CloseConfig:3"
     }
   ],
   "notes": [
-    "io_CloseRegistryKey forwards its argument to the import table slot (0x662010 in GoldTL, 0x615010 in GoldDETL, 0x5eb008 in Gold). The import tables of all three programs name each slot ADVAPI32.dll RegCloseKey.",
-    "io_OpenRegistryKey: GOLD 0x004103a0, GOLDDE 0x004103a0, GOLDTL 0x004112b0 and GOLDDETL 0x004100b0.",
+    "cfg_CloseConfig forwards its argument to the import table slot (0x662010 in GoldTL, 0x615010 in GoldDETL, 0x5eb008 in Gold). The import tables of all three programs name each slot ADVAPI32.dll RegCloseKey.",
+    "cfg_OpenConfig: GOLD 0x004103a0, GOLDDE 0x004103a0, GOLDTL 0x004112b0 and GOLDDETL 0x004100b0.",
     "Callers are the d3 and dd display configuration functions (d3_ReadRegistryConfig, d3_WriteRegistrySettings, dd_ShowDeviceSelectionDialog and others), outside this slice."
   ]
 }

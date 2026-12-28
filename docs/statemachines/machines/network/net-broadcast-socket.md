@@ -35,27 +35,27 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | No socket | `-1` | initial | The client cannot broadcast. Broadcast calls do nothing. |  |
-| Socket open |  | normal | The socket is bound to any address and port 0 and has broadcast permission (option 0x20); nt_BroadcastAddr stores the destination 255.255.255.255 with the given port. |  |
+| Socket open |  | normal | The socket is bound to any address and port 0 and has broadcast permission (option 0x20); bc_saUdpServ stores the destination 255.255.255.255 with the given port. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No socket | init | `socket_ok` | Socket open | The hosting client prepares to announce game data on the local network. |  | `WSAStartup` `socket` `setsockopt` `bind` | `nt_InitBroadcastSocket:12` |
-| 1 | No socket | init |  | No socket | No socket could be created. The system error text is fetched and dropped. |  | `GetLastError` `FormatMessageA` | `nt_InitBroadcastSocket:13` |
-| 2 | Socket open | init |  | Socket open | The socket already exists, so a second call changes nothing. |  |  | `nt_InitBroadcastSocket:8` |
-| 3 | Socket open | send |  | Socket open | One record goes out to every machine on the local network. | `datagrams++` |  | `nt_SendBroadcast:17` |
-| 4 | No socket | send |  | No socket | Without a socket the record is silently dropped. |  |  | `nt_SendBroadcast:6` |
-| 5 | Socket open | close |  | No socket | The game shuts down and releases the socket. |  |  | `nt_CloseBroadcastSocket:7` |
-| 6 | No socket | close |  | No socket | Nothing is open, so nothing is closed. |  |  | `nt_CloseBroadcastSocket:6` |
+| 0 | No socket | init | `socket_ok` | Socket open | The hosting client prepares to announce game data on the local network. |  | `WSAStartup` `socket` `setsockopt` `bind` | `bc_Init:12` |
+| 1 | No socket | init |  | No socket | No socket could be created. The system error text is fetched and dropped. |  | `GetLastError` `FormatMessageA` | `bc_Init:13` |
+| 2 | Socket open | init |  | Socket open | The socket already exists, so a second call changes nothing. |  |  | `bc_Init:8` |
+| 3 | Socket open | send |  | Socket open | One record goes out to every machine on the local network. | `datagrams++` |  | `bc_Send:17` |
+| 4 | No socket | send |  | No socket | Without a socket the record is silently dropped. |  |  | `bc_Send:6` |
+| 5 | Socket open | close |  | No socket | The game shuts down and releases the socket. |  |  | `bc_Exit:7` |
+| 6 | No socket | close |  | No socket | Nothing is open, so nothing is closed. |  |  | `bc_Exit:6` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `init` | nt_InitBroadcastSocket(0x3039) | Called when the client started the local server (main_RunGameLoop:86). |
-| `send` | nt_SendBroadcast(buf, len) | he_RunBroadcast sends a header record and one record per ranked dynasty (he_RunBroadcast:33). |
-| `close` | nt_CloseBroadcastSocket() | Called at game shutdown (gm_ShutdownGameRuntime:81). |
+| `init` | bc_Init(0x3039) | Called when the client started the local server (main_RunGameLoop:86). |
+| `send` | bc_Send(buf, len) | he_RunBroadcast sends a header record and one record per ranked dynasty (he_RunBroadcast:33). |
+| `close` | bc_Exit() | Called at game shutdown (gm_ShutdownGameRuntime:81). |
 
 ## Variables
 
@@ -68,13 +68,13 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `nt_InitBroadcastSocket` | C source | EXACT | GOLDTL `0x00402220` | [`broadcast.c`](../../../../src/Develop/Units/net/broadcast.c) |
-| `nt_SendBroadcast` | C source | EXACT | GOLDTL `0x00402340` | [`broadcast.c`](../../../../src/Develop/Units/net/broadcast.c) |
-| `nt_CloseBroadcastSocket` | C source | EXACT | GOLDTL `0x00402320` | [`broadcast.c`](../../../../src/Develop/Units/net/broadcast.c) |
+| `bc_Init` | C source | EXACT | GOLDTL `0x00402220` | [`broadcast.c`](../../../../src/Develop/Units/net/broadcast.c) |
+| `bc_Send` | C source | EXACT | GOLDTL `0x00402340` | [`broadcast.c`](../../../../src/Develop/Units/net/broadcast.c) |
+| `bc_Exit` | C source | EXACT | GOLDTL `0x00402320` | [`broadcast.c`](../../../../src/Develop/Units/net/broadcast.c) |
 | `SendBroadcastPacket` | C source | EXACT | SERVER `0x10001130` | [`broadcast.c`](../../../../src/Develop/Units/net/broadcast.c) |
 
 ## Notes
 
-- The server keeps no socket. SendBroadcastPacket (SendBroadcastPacket:1) creates a UDP socket, sends 0x6a bytes to 255.255.255.255 and closes it on every call. Beside it stands CloseBroadcastSocket for the same global, the server build's copy of nt_CloseBroadcastSocket.
-- nt_InitBroadcastSocket does not check setsockopt or bind.
+- The server keeps no socket. SendBroadcastPacket (SendBroadcastPacket:1) creates a UDP socket, sends 0x6a bytes to 255.255.255.255 and closes it on every call. Beside it stands bc_Exit for the same global, the server build's copy of bc_Exit.
+- bc_Init does not check setsockopt or bind.
 - he_RunBroadcast (0x00559200) sends by UDP first a header record with column titles (one is "Gewinnpunkte", victory points), then eight ranking rows. Not every field has been worked out.

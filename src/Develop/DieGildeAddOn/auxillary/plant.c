@@ -357,7 +357,7 @@ int plt_SetPlantMap(int zone_table, unsigned int map_x, unsigned int map_y, int 
 
 	map = (char*) plt_FindPlantInfo(plant_id);
 	if (zone_table == 0) {
-		LogMessageInternal(
+		err_DoLog(
 			"D:\\Develop\\DieGildeAddOn\\auxillary\\plant.c",
 			0x83,
 			"plt_SetPlantMap(): Map is not alloced or PlantInfo not found...",
@@ -400,7 +400,7 @@ int plt_SetPlantMap(int zone_table, unsigned int map_x, unsigned int map_y, int 
 		record_cursor += 0x18;
 	}
 #endif
-	LogMessageInternal(
+	err_DoLog(
 		"D:\\Develop\\DieGildeAddOn\\auxillary\\plant.c",
 		0x9b,
 		"plt_SetPlantMap(): Could not find map-entry!",
@@ -449,7 +449,7 @@ char rd_AddBKBox(char* name)
 	int i;
 
 	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
-	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\auxillary\\plant.c", 290, "rd_AddBKBox(): enter", 1);
+	err_DoLog("D:\\Develop\\DieGildeAddOn\\auxillary\\plant.c", 290, "rd_AddBKBox(): enter", 1);
 	if (strnicmp(name, "bk_", 3) != 0 && strnicmp(name, "!bk_", 4) != 0) {
 		return 1;
 	}
@@ -515,7 +515,7 @@ BK_BOX* plt_LookupBauplatzBox(char* name)
 	}
 	sprintf(buf, "rd_GetBKSize(): Unbekannter Bauplatz '%s'", name);
 	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
-	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\auxillary\\plant.c", 358, buf, 1);
+	err_DoLog("D:\\Develop\\DieGildeAddOn\\auxillary\\plant.c", 358, buf, 1);
 	return 0;
 }
 #endif
@@ -665,7 +665,7 @@ void init_SetPflanzenMap(char* slot, int mode)
 	obj = ((void* (*)(char*, int, int) ) d3_LoadObjectFile)(model_path, 0, 0);
 	if (obj == NULL) {
 		sprintf(text_buffer, "init_SetPflanzenMap(): Could not load 3D-Objekt-roup '%s'...", model_path);
-		ReportMessage(text_buffer);
+		err_Inform(text_buffer);
 		return;
 	}
 	*(char**) (slot + 0x14) = obj;

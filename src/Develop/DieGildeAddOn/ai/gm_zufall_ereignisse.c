@@ -160,8 +160,8 @@ int __ftol(void);
 void cm_AppendPacketFieldDelta(int, int, int, char*);
 void cm_RequestChangeAttribute(void);
 float eval_ObjektPreis2Credits(int, char);
-void* gm_QueryEntities(int, int, ...);
-void* gm_NextEntityQueryMatch(void);
+void* gm_ff_Objekt(int, int, ...);
+void* gm_fn_Objekt(void);
 float gm_CalcEntityFavor(unsigned int firstId, unsigned int secondId, unsigned int flags);
 void cm_SendCopyEntityData(void*);
 char* gm_FindBuildingPrimarySlot(unsigned char*);
@@ -1774,11 +1774,11 @@ int rndm_ExFernBrichtZusammen(int* msg)
 	item = recs[k];
 	total = eval_ObjektPreis2Credits(*(unsigned short*) item, item[0x12]);
 
-	cargo = gm_QueryEntities(*(int*) (item + 0x14), 2, 5, 6);
+	cargo = gm_ff_Objekt(*(int*) (item + 0x14), 2, 5, 6);
 	while (cargo != 0) {
 		total = (eval_ObjektPreis2Credits(cargo->type.u16, item[0x12]) * cargo->quantity + total);
 
-		cargo = gm_NextEntityQueryMatch();
+		cargo = gm_fn_Objekt();
 	}
 	*(pos14_7f4c00*) (task + 0x52) = gm_ClockTimestampNow;
 	cm_SendRemoveLinkedObject(-1, -1, *(int*) (item + 2));
@@ -2750,11 +2750,11 @@ int rndu_HandleLagerMinus(unsigned short* entity, int* outId, float factor)
 	m = 0;
 	c = arr[gm_RandomMod(n)];
 	*outId = *(int*) (c + 1);
-	q = (OBJECT_INSTANCE*) gm_QueryEntities(*(int*) (c + 0x5d), 2, 6, 0, 0x2a);
+	q = (OBJECT_INSTANCE*) gm_ff_Objekt(*(int*) (c + 0x5d), 2, 6, 0, 0x2a);
 	if (q == 0) {
 		goto fail;
 	}
-	for (s = gm_QueryEntities(q->children, 1, 5); s != 0 && m < 12; s = gm_NextEntityQueryMatch()) {
+	for (s = gm_ff_Objekt(q->children, 1, 5); s != 0 && m < 12; s = gm_fn_Objekt()) {
 		arr[m++] = s;
 	}
 	if (m != 0) {
@@ -2949,13 +2949,13 @@ int rndm_TaschendiebGelungen(int* request)
 	if (gm_HasActiveSpecialObject(p, 0x290) != 0) {
 		return 0x400;
 	}
-	e = gm_QueryEntities(p->linked_list_head, 1, 5);
+	e = gm_ff_Objekt(p->linked_list_head, 1, 5);
 	while (e != 0 && n < 6) {
 		if ((*(char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[*e].kind) != 9) {
 			found[n] = e;
 			n++;
 		}
-		e = gm_NextEntityQueryMatch();
+		e = gm_fn_Objekt();
 	}
 	if (n == 0) {
 		return 0x400;

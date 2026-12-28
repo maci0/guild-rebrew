@@ -163,7 +163,7 @@
       ],
       "calls": [
         "d3_ReleaseTexture",
-        "m_FreeTracked"
+        "m_free_debug"
       ],
       "doc": "The last reference is gone: the model is unlinked from d3_ModelListSentinel, its textures are released, the texture and index arrays are freed, the original and optimized COM meshes are released and the block is freed.",
       "src": "d3_ReleaseAGFMesh:9"

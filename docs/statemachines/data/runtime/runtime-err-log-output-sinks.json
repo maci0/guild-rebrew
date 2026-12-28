@@ -5,10 +5,10 @@
   "parent": "runtime-err-handler-lifecycle",
   "subsystem": "runtime",
   "kind": "dispatcher",
-  "summary": "DispatchLogOutput sends one text line to up to three sinks chosen by flag bits: a log file picked by severity level, the debugger and the console. The file sink falls back to the default log when the level is unknown or its file cannot be opened.",
+  "summary": "err_DoOut sends one text line to up to three sinks chosen by flag bits: a log file picked by severity level, the debugger and the console. The file sink falls back to the default log when the level is unknown or its file cannot be opened.",
   "sources": [
     {
-      "function": "DispatchLogOutput",
+      "function": "err_DoOut",
       "module": "GOLDTL",
       "va": "0x0041caa0",
       "basis": "source"
@@ -49,7 +49,7 @@
         "10": "0x400 ___tracker.log",
         "11": "0x800 _meister2.log"
       },
-      "doc": "Index of the severity in g_log_level_table, -1 when it is not one of the 12 level bits."
+      "doc": "Index of the severity in err_Channels, -1 when it is not one of the 12 level bits."
     },
     {
       "name": "file_opens",
@@ -97,7 +97,7 @@
   "events": [
     {
       "id": "dispatch",
-      "label": "DispatchLogOutput(text, mask, severity)",
+      "label": "err_DoOut(text, mask, severity)",
       "doc": "One formatted line from a report or log function, with the output mask and the severity level that selects the log file."
     }
   ],
@@ -138,14 +138,14 @@
         "wrote_debugger = 0",
         "wrote_console = 0"
       ],
-      "src": "DispatchLogOutput:9",
+      "src": "err_DoOut:9",
       "doc": "A report function hands over one finished text line with the enabled outputs and the line's topic."
     },
     {
       "from": "file-sink",
       "to": "debug-sink",
       "guard": "(flags & 1) == 0",
-      "src": "DispatchLogOutput:11",
+      "src": "err_DoOut:11",
       "doc": "Log files are disabled for this line, so nothing is written to disk."
     },
     {
@@ -162,8 +162,8 @@
         "fputs",
         "fclose"
       ],
-      "doc": "Path is \"<log dir>\\<name>\", name taken from g_log_format_table + index * 32. The line and a newline are appended.",
-      "src": "DispatchLogOutput:22"
+      "doc": "Path is \"<log dir>\\<name>\", name taken from err_ChnNames + index * 32. The line and a newline are appended.",
+      "src": "err_DoOut:22"
     },
     {
       "from": "file-sink",
@@ -179,13 +179,13 @@
         "fclose"
       ],
       "doc": "Fallback to str_error_log (_error.log).",
-      "src": "DispatchLogOutput:29"
+      "src": "err_DoOut:29"
     },
     {
       "from": "file-sink",
       "to": "debug-sink",
       "doc": "Neither file opens. The file sink is skipped.",
-      "src": "DispatchLogOutput:31"
+      "src": "err_DoOut:31"
     },
     {
       "from": "debug-sink",
@@ -197,13 +197,13 @@
       "calls": [
         "OutputDebugStringA"
       ],
-      "src": "DispatchLogOutput:42",
+      "src": "err_DoOut:42",
       "doc": "Debugger output is enabled: the line appears in the debugger's output window."
     },
     {
       "from": "debug-sink",
       "to": "console-sink",
-      "src": "DispatchLogOutput:42",
+      "src": "err_DoOut:42",
       "doc": "Debugger output is disabled for this line."
     },
     {
@@ -216,18 +216,18 @@
       "calls": [
         "WriteConsoleA"
       ],
-      "src": "DispatchLogOutput:47",
+      "src": "err_DoOut:47",
       "doc": "Console output is enabled: the line is printed in the console that was opened at handler start."
     },
     {
       "from": "console-sink",
       "to": "idle",
-      "src": "DispatchLogOutput:47",
+      "src": "err_DoOut:47",
       "doc": "Console output is disabled. The line is done."
     }
   ],
   "notes": [
-    "SERVER and SERVERDE: the level table has three entries (1 __server.log, 2 gilde_server.log, 8 __dbg.log) and the default file is __server.log (SERVER.DispatchLogOutput:1).",
+    "SERVER and SERVERDE: the level table has three entries (1 __server.log, 2 gilde_server.log, 8 __dbg.log) and the default file is __server.log (SERVER.err_DoOut:1).",
     "Flag bit 2 (message box) is handled by the callers, not here."
   ]
 }

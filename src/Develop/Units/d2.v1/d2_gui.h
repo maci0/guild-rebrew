@@ -731,7 +731,7 @@ int d2_StartSinglePlayerChooseCity(void);
 extern int d2_SuppressOverlay;
 void d2_ToggleActionPopupBar(int a);
 void d2_ToggleMessageFilterFlag(int id, int on);
-void d2_ToggleMouseClipBounds(int save);
+void ctr_LimitMouse(int save);
 extern int d2_TutorialActive;
 int d2_TutorialAllowsFlag(int mask);
 extern int d2_TutorialPaused;

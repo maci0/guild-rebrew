@@ -3,7 +3,7 @@
 <rect width="994" height="714" rx="10" fill="#0a1130"/>
 <text class="k" x="32" y="36">Europa 1400 · The Guild Gold · recovered game logic</text>
 <text class="t" x="32" y="72">State machine atlas</text>
-<text class="s" x="32" y="94">1430 machines · 7846 states · 16687 transitions · 99.9% of the code ruled on</text>
+<text class="s" x="32" y="94">1430 machines · 7846 states · 16687 transitions · 100.0% of the code ruled on</text>
 <rect x="32" y="118" width="222" height="96" rx="8" fill="#121c46" stroke="#5a669a" stroke-width="1"/>
 <text class="h" x="46" y="144">actions</text>
 <text class="n" x="240" y="147" text-anchor="end">196</text>

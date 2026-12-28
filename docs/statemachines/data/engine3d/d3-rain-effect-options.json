@@ -163,7 +163,7 @@
       ],
       "calls": [
         "m_alloc",
-        "m_FreeTracked",
+        "m_free_debug",
         "rand"
       ],
       "src": "d3_SetRainEffectOptions:31",

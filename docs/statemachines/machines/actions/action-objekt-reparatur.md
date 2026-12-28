@@ -52,7 +52,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Created | start | `object_found && already_busy` | Freed | The object is already under repair. |  | `gm_ResolveEntityById` `he_FreeAction` | `he_StartReparatur:18` |
 | 1 | Created | start |  | 0 Repairing | The repair begins and the object is reserved: the busy bit and the target condition are set (the simulator uses 10 for f_b0). End time +0xc0 = start + f_b8 * f_b0 minutes. | `busy_bit = object_found`<br>`target = min(condition + 10, 100)` | `gm_AddTime` `gm_ResolveEntityById` `cm_RequestChangeBits` | `he_StartReparatur:21` |
-| 2 | 0 Repairing | tick | `!object_found` | Freed | The object being repaired no longer exists, so the repair is dropped. |  | `gm_QueryEntities` `he_FreeAction` | `he_RunReparatur:18` |
+| 2 | 0 Repairing | tick | `!object_found` | Freed | The object being repaired no longer exists, so the repair is dropped. |  | `gm_ff_Objekt` `he_FreeAction` | `he_RunReparatur:18` |
 | 3 | 0 Repairing | tick | `condition < target` | 0 Repairing | The repair goes on: the object's condition improves by the time worked since the last tick. |  | `gm_GetElapsedMinutes` `gm_ChangeObjektZustand` `gm_AddTime` | `he_RunReparatur:22` |
 | 4 | 0 Repairing | tick | `condition >= target` | 1 Finish | The object has reached the planned condition, so the work stops and the repair is wrapped up next. |  |  | `he_RunReparatur:27` |
 | 5 | 1 Finish | tick |  | Freed | The repair is finished and the object can be used again. Byte +0xb4 is written as the condition and the busy bit 0x20 cleared. If f_d8 is set the house is told with text 0x1c49. | `message_sent = notify`<br>`busy_bit = 0` | `gm_ResolveEntityById` `io_FormatTextBuffer` `he_MessageBoxQuickjump` `cm_RequestChangeBits` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` `he_FreeAction` | `he_RunReparatur:73` |
@@ -72,7 +72,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `object_found` | input | bool | 1 |  | The object named by +0xac resolves (gm_ResolveEntityById in the start handler, gm_QueryEntities(0, 2, 7, 1, id) in state 0). |
+| `object_found` | input | bool | 1 |  | The object named by +0xac resolves (gm_ResolveEntityById in the start handler, gm_ff_Objekt(0, 2, 7, 1, id) in state 0). |
 | `already_busy` | input | bool | 0 |  | Start handler: bit 0x20 of the object's byte +0x13 is already set. |
 | `condition` | input | int | 50 | 0..100 | Object condition byte +0x12. |
 | `target` | internal | int | 100 | 0..100 | f_b4: min(condition at start + f_b0, 100). |

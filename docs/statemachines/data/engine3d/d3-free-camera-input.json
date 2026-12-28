@@ -100,7 +100,7 @@
         "cursor_bypass = 0"
       ],
       "calls": [
-        "d2_ToggleMouseClipBounds",
+        "ctr_LimitMouse",
         "d3_StepObjectBasisTransform",
         "d3_SetObjectPosition",
         "d3_SetObjectAngle"
@@ -117,7 +117,7 @@
         "cursor_bypass = 0"
       ],
       "calls": [
-        "d2_ToggleMouseClipBounds",
+        "ctr_LimitMouse",
         "d3_StepObjectBasisTransform",
         "d3_SetObjectPosition",
         "d3_SetObjectAngle"
@@ -136,8 +136,8 @@
       "src": "0x00449455",
       "guard": "!left && !right",
       "calls": [
-        "d2_ToggleMouseClipBounds",
-        "io_SetMouseCursorPos"
+        "ctr_LimitMouse",
+        "ctr_SetMouse"
       ]
     },
     {

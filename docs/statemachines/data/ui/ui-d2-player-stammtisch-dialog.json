@@ -241,7 +241,7 @@
       "src": "0x005a21e3",
       "calls": [
         "gm_StartFilteredEntitySearch",
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_FindNextFilteredEntity"
       ],
       "doc": "A seat is free here, but a search through all taverns (building type 0x37) finds the player seated at another Stammtisch, so joining is refused."

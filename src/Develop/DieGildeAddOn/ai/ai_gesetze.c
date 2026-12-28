@@ -41,7 +41,7 @@ struct BUF_490c10 {
 int gm_RandomMod(int);
 float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);
 void* gm_GetGuildHall(int);
-void* gm_QueryEntities(int, int, int, int, int);
+void* gm_ff_Objekt(int, int, int, int, int);
 int gm_SumQueryEntryValues(int, char);
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
 
@@ -382,7 +382,7 @@ int ai_EvaluateLaw0x09(char* entity, int unused, int* outResult)
 			targetVal--;
 		}
 		guildItem = (int) gm_GetGuildHall(1);
-		guildItem = (int) gm_QueryEntities(*(int*) ((char*) guildItem + 0x5d), 2, 6, 0, 0x115);
+		guildItem = (int) gm_ff_Objekt(*(int*) ((char*) guildItem + 0x5d), 2, 6, 0, 0x115);
 		treasuryStock = gm_SumQueryEntryValues(*(int*) ((char*) guildItem + 0x14), ((char) gm_ActiveTownIndex));
 		if (treasuryStock < 3 * (int) ((float) amt_CalcTotalOfficeSalaries() * 0.25f)) {
 			targetVal = targetVal + 1 + (gm_RandomMod(3) & 0xffff);
@@ -449,7 +449,7 @@ int ai_EvaluateLaw0x0a(char* actor, int unused, int* outValue)
 				r--;
 			}
 			owner = (int) gm_GetGuildHall(1);
-			p = gm_QueryEntities(((BUILDING_RECORD*) owner)->object_list_head.s32, 2, 6, 0, 0x115);
+			p = gm_ff_Objekt(((BUILDING_RECORD*) owner)->object_list_head.s32, 2, 6, 0, 0x115);
 			cur = gm_SumQueryEntryValues(p->children, ((char) gm_ActiveTownIndex));
 			if (cur < amt_CalcTotalOfficeSalaries() * 3) {
 				r = r + 1 + (gm_RandomMod(3) & 0xffff);
@@ -602,7 +602,7 @@ int ai_EvalSteuernLaw0f(char* entity, char* unused, int* out)
 	gm_GetLawEntry(0xf, &info);
 	gm_GetBuildingLevelRatio();
 	p = gm_GetGuildHall(1);
-	p = gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x115);
+	p = gm_ff_Objekt(*(int*) (p + 0x5d), 2, 6, 0, 0x115);
 	v = gm_SumQueryEntryValues(*(int*) (p + 0x14), ((char) gm_ActiveTownIndex));
 	t = amt_CalcTotalOfficeSalaries();
 	if (v < t * 3) {

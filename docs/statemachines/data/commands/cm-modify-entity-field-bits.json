@@ -159,7 +159,7 @@
       "actions": [
         "ret = 1"
       ],
-      "doc": "A person can have only one lover. Setting the flag a second time is refused. Server log: 'Invalid action on player flags <<pef_GELIEBTE already set>>' (SERVER.cm_ChkChangeBits:27). Geliebte means lover.",
+      "doc": "A person can have only one lover. Setting the flag a second time is refused. Server log: 'Invalid action on player flags <<pef_GELIEBTE already set>>' (SERVER.cm_ChkChangeBits:22). Geliebte means lover.",
       "src": "cm_ChkChangeBits:15"
     },
     {

@@ -62,7 +62,7 @@ stateDiagram-v2
 | 4 | Request type 2, code 2? | automatic |  | City holder? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartObjektKaufen:7` |
 | 5 | City holder? | automatic | `!holder_found` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_FindCityItemHolder` | `ai_StartObjektKaufen:9` |
 | 6 | City holder? | automatic |  | In stock? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartObjektKaufen:9` |
-| 7 | In stock? | automatic | `!in_stock` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_QueryEntities` `gm_GetMsgField` | `ai_StartObjektKaufen:11` |
+| 7 | In stock? | automatic | `!in_stock` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_ff_Objekt` `gm_GetMsgField` | `ai_StartObjektKaufen:11` |
 | 8 | In stock? | automatic |  | Budget covers price? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartObjektKaufen:11` |
 | 9 | Budget covers price? | automatic | `budget < price` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_GetSeasonTreasury` `gm_GetSeasonPrice` | `ai_StartObjektKaufen:16` |
 | 10 | Budget covers price? | automatic |  | Selected (returns 0xc) | The character will buy the object from the trader in town who stocks it. out = {type 1, holder entity id, 1}. | `ret = 0xc` |  | `ai_StartObjektKaufen:17` |

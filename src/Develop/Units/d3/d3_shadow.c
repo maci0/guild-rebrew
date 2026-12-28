@@ -801,7 +801,7 @@ void d3s_FreeCache(void)
 	p = *(void**) &d3s_ShadowCacheEntries;
 	*(int*) &d3s_ShadowCacheSlotSize = 0;
 	*(int*) &d3s_ShadowCacheCapacity = 0;
-	m_FreeTracked(p);
+	m_free_debug(p);
 	*(int*) &d3s_ShadowCacheEntries = 0;
 }
 /* ADDRESS: GOLD 0x0045abb0 */
@@ -945,10 +945,10 @@ void d3_ShutdownShadowSystem(void)
 	d3s_ShadowGridSize = 0;
 	d3s_ShadowCellCount = 0;
 	d3s_BuildingPolyCount = 0;
-	m_FreeTracked(d3s_BuildingPolyBuffer);
+	m_free_debug(d3s_BuildingPolyBuffer);
 	d3s_BuildingPolyBuffer = 0;
 	d3s_BuildingPointCount = 0;
-	m_FreeTracked(d3s_BuildingPointBuffer);
+	m_free_debug(d3s_BuildingPointBuffer);
 	d3s_BuildingPointBuffer = 0;
 	d3s_FreeCache();
 	if (d3_InteriorSupermap != 0) {

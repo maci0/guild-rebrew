@@ -112,7 +112,7 @@
       "doc": "The action is in some other state; it only collects the taverns and returns without visits or rescheduling.",
       "calls": [
         "gm_StartFilteredEntitySearch",
-        "gm_QueryEntities"
+        "gm_ff_Objekt"
       ]
     },
     {
@@ -126,7 +126,7 @@
       ],
       "calls": [
         "gm_StartFilteredEntitySearch",
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_FindMatchingSimEntry",
         "gm_GetSeasonPrice",
         "gm_AccumulateTyped2",
@@ -150,7 +150,7 @@
       ],
       "calls": [
         "gm_StartFilteredEntitySearch",
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_FindMatchingSimEntry",
         "gm_GetSeasonPrice",
         "gm_AccumulateTyped2",

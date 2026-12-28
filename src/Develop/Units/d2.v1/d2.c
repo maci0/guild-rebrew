@@ -204,9 +204,9 @@ void d2_BlitClippedRegion(int, int, int, int, int);
 void gfx_DrawBox(int, int, int, int, unsigned char, unsigned char, unsigned char, int);
 void d2_SetClipRect(int, int, int, int);
 int gfx_CopySurfaceFX(int, int, int, int, int, int, int, int, int);
-void m_FreeTracked(void* p);
+void m_free_debug(void* p);
 void gfx_KillSurface(void* surf);
-void ReportMessage(const char* msg);
+void err_Inform(const char* msg);
 void d2_ReorderControlInWindow(int index, void* owner);
 char* d3_FindTextureByName(char* name);
 int gfx_CopySurface2DD(int x, int y, int w, int h, char* s, int sx, int sy, int* dds);
@@ -316,7 +316,7 @@ int vfs_EvictOldestCacheEntry(void)
 		return 0;
 	}
 #if defined(REBREW_GOLD)
-	m_FreeTracked(((D2_0_VfsEntry*) d2_FileObjTable)[best].data);
+	m_free_debug(((D2_0_VfsEntry*) d2_FileObjTable)[best].data);
 	((D2_0_VfsEntry*) d2_FileObjTable)[best].data = 0;
 	((D2_0_VfsEntry*) d2_FileObjTable)[best].data = 0;
 	d2_ResourceCacheBytes -= ((D2_0_VfsEntry*) d2_FileObjTable)[best].size;
@@ -325,7 +325,7 @@ int vfs_EvictOldestCacheEntry(void)
 		d2_FreeAnimTrackList(((D2_0_VfsEntry*) d2_FileObjTable)[best].data);
 	}
 	else {
-		m_FreeTracked(((D2_0_VfsEntry*) d2_FileObjTable)[best].data);
+		m_free_debug(((D2_0_VfsEntry*) d2_FileObjTable)[best].data);
 		((D2_0_VfsEntry*) d2_FileObjTable)[best].data = 0;
 	}
 	((D2_0_VfsEntry*) d2_FileObjTable)[best].data = 0;
@@ -602,7 +602,7 @@ int d2_Show(int idx, char* path)
 			}
 			old = ((D2_FILE_DEF*) d2_FileObjTable)[idx].data;
 			((D2_FILE_DEF*) d2_FileObjTable)[idx].data = d2_BuildShapeBank(old);
-			m_FreeTracked((void*) old);
+			m_free_debug((void*) old);
 			d2_UseDxt5Textures = save;
 #endif
 		}
@@ -692,7 +692,7 @@ void vfs_ShutdownResources(void)
 	for (offset = 0; offset < 0x800; ++offset) {
 		entry = &((D2_0_VfsEntry*) d2_FileObjTable)[offset];
 		if (entry->data != 0 && entry->size != 0) {
-			m_FreeTracked(entry->data);
+			m_free_debug(entry->data);
 			bytes = entry->size;
 			entry->data = 0;
 			d2_ResourceCacheBytes -= bytes;
@@ -726,31 +726,31 @@ void vfs_ShutdownResources(void)
 	d2_CurrentFontBank = 0;
 	d2_ResourceFile = 0;
 	if (d2_ZOrderStack != 0) {
-		m_FreeTracked((void*) d2_ZOrderStack);
+		m_free_debug((void*) d2_ZOrderStack);
 		d2_ZOrderStack = 0;
 	}
 	if (d2_GuiElementTable != 0) {
-		m_FreeTracked(d2_GuiElementTable);
+		m_free_debug(d2_GuiElementTable);
 		d2_GuiElementTable = 0;
 	}
 	if (d2_FileObjTable != 0) {
-		m_FreeTracked(d2_FileObjTable);
+		m_free_debug(d2_FileObjTable);
 		d2_FileObjTable = 0;
 	}
 	if (d2_DirtyRectBuffers != 0) {
-		m_FreeTracked(d2_DirtyRectBuffers);
+		m_free_debug(d2_DirtyRectBuffers);
 		d2_DirtyRectBuffers = 0;
 	}
 	if (d2_RedrawInfo1 != 0) {
-		m_FreeTracked(d2_RedrawInfo1);
+		m_free_debug(d2_RedrawInfo1);
 		d2_RedrawInfo1 = 0;
 	}
 	if (d2_RedrawInfo2 != 0) {
-		m_FreeTracked((void*) d2_RedrawInfo2);
+		m_free_debug((void*) d2_RedrawInfo2);
 		d2_RedrawInfo2 = 0;
 	}
 	if (d2_DirtyRects != 0) {
-		m_FreeTracked((void*) d2_DirtyRects);
+		m_free_debug((void*) d2_DirtyRects);
 		d2_DirtyRects = 0;
 	}
 #else
@@ -782,7 +782,7 @@ void vfs_ShutdownResources(void)
 				d2_FreeAnimTrackList(entry->data);
 			}
 			else {
-				m_FreeTracked(entry->data);
+				m_free_debug(entry->data);
 				entry->data = 0;
 			}
 			d2_ResourceCacheBytes -= entry->size;
@@ -811,35 +811,35 @@ void vfs_ShutdownResources(void)
 	d2_CurrentFontBank = 0;
 	d2_ResourceFile = 0;
 	if (d2_ZOrderStack != 0) {
-		m_FreeTracked((void*) d2_ZOrderStack);
+		m_free_debug((void*) d2_ZOrderStack);
 		d2_ZOrderStack = 0;
 	}
 	if (d2_GuiElementTable != 0) {
-		m_FreeTracked((void*) d2_GuiElementTable);
+		m_free_debug((void*) d2_GuiElementTable);
 		d2_GuiElementTable = 0;
 	}
 	if (d2_FileObjTable != 0) {
-		m_FreeTracked(d2_FileObjTable);
+		m_free_debug(d2_FileObjTable);
 		d2_FileObjTable = 0;
 	}
 	if (d2_DirtyRectBuffers != 0) {
-		m_FreeTracked((void*) d2_DirtyRectBuffers);
+		m_free_debug((void*) d2_DirtyRectBuffers);
 		d2_DirtyRectBuffers = 0;
 	}
 	if (d2_RedrawInfo1 != 0) {
-		m_FreeTracked((void*) d2_RedrawInfo1);
+		m_free_debug((void*) d2_RedrawInfo1);
 		d2_RedrawInfo1 = 0;
 	}
 	if (d2_RedrawInfo2 != 0) {
-		m_FreeTracked((void*) d2_RedrawInfo2);
+		m_free_debug((void*) d2_RedrawInfo2);
 		d2_RedrawInfo2 = 0;
 	}
 	if (d2_DirtyRects != 0) {
-		m_FreeTracked((void*) d2_DirtyRects);
+		m_free_debug((void*) d2_DirtyRects);
 		d2_DirtyRects = 0;
 	}
 	if (d2_ExcludedShapeNames != 0) {
-		m_FreeTracked((void*) d2_ExcludedShapeNames);
+		m_free_debug((void*) d2_ExcludedShapeNames);
 		d2_ExcludedShapeNames = 0;
 	}
 	d2_DestroyQuadVertexBuffer();
@@ -949,7 +949,7 @@ int d2_AddWindowChild(int id, int win)
 		return 0;
 	}
 	if (w->count >= 0x180) {
-		ReportMessage("Too many objects on window!");
+		err_Inform("Too many objects on window!");
 		return 0;
 	}
 	d2_ReorderControlInWindow(id, (GuiWin*) w);
@@ -979,7 +979,7 @@ int d2_AddWindowChild(int id, int win)
 		return 0;
 	}
 	if (w->count >= 0x180) {
-		ReportMessage("Too many objects on window!");
+		err_Inform("Too many objects on window!");
 		return 0;
 	}
 	d2_InsertControlAfterWindow(id, w);
@@ -1956,7 +1956,7 @@ int d2_CreateField(int x, int y, int def, unsigned char flags)
 			i++;
 		} while (d2_FieldData.d2_UiFields[i].used != 0);
 		if (i > 0x7f) {
-			ReportMessage("d2_OpenInputIcon(): Too many inputs on screen...");
+			err_Inform("d2_OpenInputIcon(): Too many inputs on screen...");
 			return -1;
 		}
 	}
@@ -2023,7 +2023,7 @@ int d2_CreateField(int x, int y, int def, unsigned char flags)
 			i++;
 		}
 		if (i > 0x7f) {
-			ReportMessage("d2_OpenInputIcon(): Too many inputs on screen...");
+			err_Inform("d2_OpenInputIcon(): Too many inputs on screen...");
 			return -1;
 		}
 	}
@@ -2130,7 +2130,7 @@ int d2_AddWindowField(int x, int y, int def, int flags, int win)
 		return -1;
 	}
 	if (w->count >= 0x180) {
-		ReportMessage("Too many objects on window!");
+		err_Inform("Too many objects on window!");
 		return -1;
 	}
 	id = d2_CreateField(w->left + x, w->top - w->scroll_y + y, def, flags);
@@ -2154,7 +2154,7 @@ int d2_AddWindowField(int x, int y, int def, int flags, int win)
 		return -1;
 	}
 	if (w->count >= 0x180) {
-		ReportMessage("Too many objects on window!");
+		err_Inform("Too many objects on window!");
 		return -1;
 	}
 	id = d2_CreateField(w->left + x, w->top - (*(int*) &w->pad3c[0x21c]) + y, def, flags);
@@ -2367,7 +2367,7 @@ int d2_OpenInputIcon(int x, int y, int w, int h, unsigned char flags)
 		input_field_slot++;
 	}
 	if (input_field_slot > 0x7f) {
-		ReportMessage("d2_OpenInputIcon(): Too many inputs on screen...");
+		err_Inform("d2_OpenInputIcon(): Too many inputs on screen...");
 		return -1;
 	}
 	input_field = &((D2_INPUT_FIELD*) ((char*) d2_FieldData.d2_UiFields))[input_field_slot];
@@ -2436,7 +2436,7 @@ int d2_OpenInputIcon(int x, int y, int w, int h, unsigned char flags)
 			input_field_slot++;
 		}
 		if (input_field_slot > 0x7f) {
-			ReportMessage("d2_OpenInputIcon(): Too many inputs on screen...");
+			err_Inform("d2_OpenInputIcon(): Too many inputs on screen...");
 			return -1;
 		}
 	}
@@ -2548,7 +2548,7 @@ int d2_AddWindowInputIcon(int x, int y, int width, int height, unsigned char fla
 		return -1;
 	}
 	if (par->count >= 0x180) {
-		ReportMessage("Too many objects on window!");
+		err_Inform("Too many objects on window!");
 		return -1;
 	}
 	id = d2_OpenInputIcon(par->left + x, par->top - par->scroll_y + y, width, height, flags);
@@ -2575,7 +2575,7 @@ int d2_AddWindowInputIcon(int x, int y, int width, int height, unsigned char fla
 		return -1;
 	}
 	if (par->count >= 0x180) {
-		ReportMessage("Too many objects on window!");
+		err_Inform("Too many objects on window!");
 		return -1;
 	}
 	id = d2_OpenInputIcon(par->left + x, par->top - (*(int*) &par->pad3c[0x21c]) + y, width, height, flags);
@@ -2698,7 +2698,7 @@ int d2_OpenSlider(int x, int y, int barLength, int value, int maxValue, int reso
 	desc[2] = surfH * 3;
 	*(void**) ((char*) &d2_GuiElementTable[id] + 0x98) = gfx_CreateSurface(desc, 0xb);
 	if (*(void**) ((char*) &d2_GuiElementTable[id] + 0x98) == 0) {
-		ReportMessage("d2_OpenSlider:Could not create surface...");
+		err_Inform("d2_OpenSlider:Could not create surface...");
 		return -1;
 	}
 	res = d2_GetResourceData(resourceId);
@@ -2832,7 +2832,7 @@ int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue,
 		return -1;
 	}
 	if (window->control_count >= 0x180) {
-		ReportMessage("Too many objects on window!");
+		err_Inform("Too many objects on window!");
 		return -1;
 	}
 	id = d2_OpenSlider(
@@ -4670,7 +4670,7 @@ int d2_CreateRadioGroup(int n, ...)
 		return -1;
 	}
 	if (n > 0x20) {
-		ReportMessage("d2_CreateRadioGroup: Too many objecthandles...");
+		err_Inform("d2_CreateRadioGroup: Too many objecthandles...");
 		return -1;
 	}
 	((D2_RADIO_GROUP*) ((char*) d2_FramePool.d2_RadioGroups + 0x4))[i].count = n;
@@ -4719,7 +4719,7 @@ int d2_CreateRadioGroup(int n, ...)
 		return -1;
 	}
 	if (n > 0x20) {
-		ReportMessage("d2_CreateRadioGroup: Too many objecthandles...");
+		err_Inform("d2_CreateRadioGroup: Too many objecthandles...");
 		return -1;
 	}
 	((D2_RADIO_GROUP*) ((char*) d2_FramePool.d2_RadioGroups + 0x4))[i].count = n;
@@ -4840,7 +4840,7 @@ int d2_GetRadioGroupSelection(int a)
 
 /* --- d2_UpdateRadioGroup.c --- */
 void d2_SelectRadioGroup(int, int);
-int io_SetMouseCursorPos(int, int);
+int ctr_SetMouse(int, int);
 
 #if defined(REBREW_GOLD)
 
@@ -4921,7 +4921,7 @@ void d2_UpdateRadioGroup(int groupIndex)
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x44))) {
 			id = ((D2_RADIO_GROUP*) ((char*) d2_FramePool.d2_RadioGroups + 0x4))[groupIndex].ids[sel];
 			alt = &((RADIO_CONTROL*) d2_GuiElementTable)[id];
-			io_SetMouseCursorPos((alt->width * RADIO_HALF + alt->x), (alt->height * RADIO_HALF + alt->y));
+			ctr_SetMouse((alt->width * RADIO_HALF + alt->x), (alt->height * RADIO_HALF + alt->y));
 		}
 	}
 	else if (
@@ -4938,7 +4938,7 @@ void d2_UpdateRadioGroup(int groupIndex)
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x40))) {
 			id = ((D2_RADIO_GROUP*) ((char*) d2_FramePool.d2_RadioGroups + 0x4))[groupIndex].ids[sel];
 			alt = &((RADIO_CONTROL*) d2_GuiElementTable)[id];
-			io_SetMouseCursorPos((alt->width * RADIO_HALF + alt->x), (alt->height * RADIO_HALF + alt->y));
+			ctr_SetMouse((alt->width * RADIO_HALF + alt->x), (alt->height * RADIO_HALF + alt->y));
 		}
 	}
 	if (sel != -1) {
@@ -5112,7 +5112,7 @@ void d2_SubRefcount(int i)
 		*p -= 1;
 		return;
 	}
-	ReportMessage("d2_SubRefcount: invalid refcount!");
+	err_Inform("d2_SubRefcount: invalid refcount!");
 }
 
 /* --- d2_CreateElementCore.c --- */
@@ -7367,7 +7367,7 @@ void d2_SubRefcount(int);
 void gfx_KillSurface(void*);
 void d2_QueueDirtyRect(int, int, int, int, void*);
 void d2_AddDirtyRect(int, int, int, int);
-void m_FreeTracked(void*);
+void m_free_debug(void*);
 
 /* ADDRESS: GOLD 0x0046e700 */
 /* ADDRESS: GOLDDE 0x0046e710 */
@@ -7389,7 +7389,7 @@ void d2_DestroyElement(int slot)
 	switch (element->kind) {
 	case 0x43:
 		if (element->data) {
-			m_FreeTracked((void*) element->data);
+			m_free_debug((void*) element->data);
 		}
 		break;
 	case 4:
@@ -7419,7 +7419,7 @@ void d2_DestroyElement(int slot)
 		break;
 	case 0x47:
 		if (element->buffer) {
-			m_FreeTracked(element->buffer);
+			m_free_debug(element->buffer);
 			element->buffer = 0;
 		}
 		break;
@@ -7532,7 +7532,7 @@ void d2_DestroyElement(int id)
 	switch (state) {
 	case 0x43:
 		if ((*(D2_CONTROL_TL*) e).value_088 != 0) {
-			m_FreeTracked((void*) (*(D2_CONTROL_TL*) e).value_088);
+			m_free_debug((void*) (*(D2_CONTROL_TL*) e).value_088);
 		}
 		break;
 	case 4:
@@ -10601,7 +10601,7 @@ void d2_SetBackgroundTexture(char* name, int index)
 		window->texture = LOAD_TEXTURE(name, 1);
 		if (!window->texture) {
 			sprintf(message, "d2_SetBackgroundTexture(): Could not open %s.BMP name");
-			ReportMessage(message);
+			err_Inform(message);
 		}
 		window->opacity = 0.5f;
 	}
@@ -11284,11 +11284,11 @@ void d2_ResizeWindow(int w, int h, int win)
 		}
 	}
 	if (p->buf30 != 0) {
-		m_FreeTracked(p->buf30);
+		m_free_debug(p->buf30);
 		p->buf30 = 0;
 	}
 	if (p->buf34 != 0) {
-		m_FreeTracked(p->buf34);
+		m_free_debug(p->buf34);
 		p->buf34 = 0;
 	}
 	if (p->surf != 0) {
@@ -11687,7 +11687,7 @@ int d2_DestroyWindow(int win)
 		d2_DestroyElement(*(int*) w->i[0x28 / 4]);
 	}
 	if (w->i[0x28 / 4] != 0) {
-		m_FreeTracked((void*) w->i[0x28 / 4]);
+		m_free_debug((void*) w->i[0x28 / 4]);
 		w->i[0x28 / 4] = 0;
 	}
 	if (w->i[0x30 / 4] != 0) {
@@ -11706,7 +11706,7 @@ int d2_DestroyWindow(int win)
 		d2_SubRefcount(w->i[0x398 / 4]);
 	}
 	if (w->i[0x3c / 4] != 0) {
-		m_FreeTracked((void*) w->i[0x3c / 4]);
+		m_free_debug((void*) w->i[0x3c / 4]);
 		w->i[0x3c / 4] = 0;
 	}
 	memset(w, 0, sizeof(D2_WINDOW_REC));
@@ -11756,7 +11756,7 @@ int d2_DestroyElementWindow(int win)
 		d2_DestroyElement(w->list[0]);
 	}
 	if (w->list != 0) {
-		m_FreeTracked(w->list);
+		m_free_debug(w->list);
 		w->list = 0;
 	}
 	if (w->window_flags & 0x1000) {
@@ -11775,7 +11775,7 @@ int d2_DestroyElementWindow(int win)
 		d3_ReleaseSceneResource((SCENE_RESOURCE*) w->background_texture);
 	}
 	if (w->text_buffer != 0) {
-		m_FreeTracked(w->text_buffer);
+		m_free_debug(w->text_buffer);
 		w->text_buffer = 0;
 	}
 	if (w->control[0] != -1) {
@@ -12034,7 +12034,7 @@ void d2_InsertControlAfterWindow(int slot, void* parent)
 		((D2_90_Slot**) d2_ZOrderStack)[i + 1] = (D2_90_Slot*) &((D2_CONTROL_TL*) d2_GuiElementTable)[slot];
 	}
 	else {
-		ReportMessage("Toby, wir haben ein Problem...");
+		err_Inform("Toby, wir haben ein Problem...");
 	}
 }
 #endif
@@ -12069,7 +12069,7 @@ void d2_ReorderControlInWindow(int index, void* owner)
 	if (i >= 0) {
 	}
 	else {
-		ReportMessage("Toby, wir haben ein Problem...");
+		err_Inform("Toby, wir haben ein Problem...");
 		return;
 	}
 	memmove(&((char**) d2_ZOrderStack)[i + 2], &((char**) d2_ZOrderStack)[i + 1], 0xbf8 - i * 4);
@@ -12131,7 +12131,7 @@ int d2_AddElementToWindow(short x, short y, int image, int window)
 		return -1;
 	}
 	if (owner->count >= 0x180) {
-		ReportMessage("Too many objects on window!");
+		err_Inform("Too many objects on window!");
 		return -1;
 	}
 	owner->list[owner->count] =
@@ -12168,7 +12168,7 @@ int d2_AddElementToWindow(int x, int y, int resourceId, int win)
 		return -1;
 	}
 	if (w->count >= 0x180) {
-		ReportMessage("Too many objects on window!");
+		err_Inform("Too many objects on window!");
 		return -1;
 	}
 	w->children[w->count] =
@@ -12204,7 +12204,7 @@ int d2_AddWindowImage(short x, short y, int image, int window_id, int context)
 		return -1;
 	}
 	if (window->count >= 0x180) {
-		ReportMessage("Too many objects on window!");
+		err_Inform("Too many objects on window!");
 		return -1;
 	}
 	window->list[window->count] = d2_CreateElement((window->x + x), (window->y - (short) window->scroll + y), image);
@@ -12241,7 +12241,7 @@ int d2_AddWindowImage(int x, int y, int resourceId, int win, int scaleType)
 		return -1;
 	}
 	if (w->count >= 0x180) {
-		ReportMessage("Too many objects on window!");
+		err_Inform("Too many objects on window!");
 		return -1;
 	}
 	w->children[w->count] =
@@ -12459,7 +12459,7 @@ int d2_ShowTxt(D2_TEXT_COORD x, D2_TEXT_COORD y, char* text, int win)
 		return -1;
 	}
 	if (w->count >= 0x180) {
-		ReportMessage("Too many objects on window!");
+		err_Inform("Too many objects on window!");
 		return -1;
 	}
 	id = d2_TEXT_ALLOCATE_INDEX();
@@ -12590,7 +12590,7 @@ int d2_AddWindowText(int x, int y, char* text, int win)
 		return -1;
 	}
 	if (w->count >= 0x180) {
-		ReportMessage("Too many objects on window!");
+		err_Inform("Too many objects on window!");
 		return -1;
 	}
 	id = d2_AllocateElement();
@@ -12637,7 +12637,7 @@ int d2_AppendWindowText(int x, int y, char* text, int win)
 		return -1;
 	}
 	if (w->count >= 0x180) {
-		ReportMessage("Too many objects on window!");
+		err_Inform("Too many objects on window!");
 		return -1;
 	}
 	id = d2_AllocGuiElement();
@@ -12855,7 +12855,7 @@ int d2_Open(int windowHandle, int screenWidth, int screenHeight, char* projectNa
 	fread(&d2_ResourceCount, 4, 1, d2_ResourceFile);
 	if (d2_ResourceCount > 0x800) {
 		fclose(d2_ResourceFile);
-		ReportMessage("d2_Open:Too many Objects in GFX-File...");
+		err_Inform("d2_Open:Too many Objects in GFX-File...");
 		return 0;
 	}
 	for (i = 0; i < d2_ResourceCount; i++) {
@@ -12925,7 +12925,7 @@ int d2_Open(int windowHandle, int screenWidth, int screenHeight, char* projectNa
 	d2_SelectFont(d2_FindResourceByName("_FONT"));
 	d2_BlackTexture = (char*) d3_CreateSceneResource("BLACK", 0);
 	if (d2_BlackTexture == 0) {
-		ReportMessage("d2_Open: Could not init transparency...");
+		err_Inform("d2_Open: Could not init transparency...");
 	}
 	d2_WinIconsResourceId = d2_FindResourceByName("_WIN_ICONS");
 	d2_SliderInputResourceId = d2_FindResourceByName("_SLIDER_INPUT");
@@ -13018,7 +13018,7 @@ int d2_Open(int windowHandle, int screenWidth, int screenHeight, char* projectNa
 	fread(&d2_ResourceCount, 4, 1, d2_ResourceFile);
 	if (0x800 < d2_ResourceCount) {
 		fclose(d2_ResourceFile);
-		ReportMessage("d2_Open:Too many Objects in GFX-File...");
+		err_Inform("d2_Open:Too many Objects in GFX-File...");
 		return 0;
 	}
 	for (i = 0; i < d2_ResourceCount; i++) {
@@ -13141,7 +13141,7 @@ int d2_Open(int windowHandle, int screenWidth, int screenHeight, char* projectNa
 	d2_SelectFont(d2_FindResourceByName("_FONT"));
 	d2_BlackTexture = d3_LoadTextureWithDefaultTint("BLACK", 0);
 	if (d2_BlackTexture == 0) {
-		ReportMessage("d2_Open: Could not init transparency...");
+		err_Inform("d2_Open: Could not init transparency...");
 	}
 	d2_WinIconsResourceId = d2_FindResourceByName("_WIN_ICONS");
 	d2_SliderInputResourceId = d2_FindResourceByName("_SLIDER_INPUT");
@@ -13190,9 +13190,9 @@ extern int d2_LoadFormDirectFlag;
 extern int vfs_RootDir;
 
 void* vfs_Tfopen(const char* name, const char* mode, void* root);
-unsigned int vfs_ReadData(void* buf, unsigned int size, unsigned int count, void* stream);
+unsigned int vfs_fread(void* buf, unsigned int size, unsigned int count, void* stream);
 int vfs_fseek(void* f, int off, int whence);
-void CloseVfsStream(void* f);
+void vfs_fclose(void* f);
 #if defined(REBREW_GOLD)
 int d2_CreateWindow(short a, short b, short c, int d, unsigned int e);
 
@@ -13399,20 +13399,20 @@ int d2_LoadForm(D2_COORD x, D2_COORD y, char* name)
 		sprintf(message, "Konnte die Form\n %s\nnicht laden...", name);
 		return -1;
 	}
-	vfs_ReadData(header, 1, 4, file);
+	vfs_fread(header, 1, 4, file);
 	header[4] = 0;
 	version = (signed char) header[3] - '0';
 	if (version == 2) {
-		vfs_ReadData(&count, 4, 1, file);
-		vfs_ReadData(d2_FormRecordsV2, sizeof(FORM_FILE_WINDOW), count, file);
+		vfs_fread(&count, 4, 1, file);
+		vfs_fread(d2_FormRecordsV2, sizeof(FORM_FILE_WINDOW), count, file);
 	}
 	else {
 		version = 0;
 		vfs_fseek(file, 0, 0);
-		vfs_ReadData(&count, 4, 1, file);
-		vfs_ReadData(d2_FormRecordsV1, sizeof(FORM_FILE_WINDOW_V0), count, file);
+		vfs_fread(&count, 4, 1, file);
+		vfs_fread(d2_FormRecordsV1, sizeof(FORM_FILE_WINDOW_V0), count, file);
 	}
-	CloseVfsStream(file);
+	vfs_fclose(file);
 	i = 1;
 	while (((D2_102_FORM_SLOT*) d2_TemplatePool.d2_Forms)[i].window_count) {
 		if (i >= 48) {
@@ -14359,7 +14359,7 @@ void d2_RenderFormToTextures(int k)
 		ybase = page * -256;
 		surf = ((char**) (base + 0x1a4))[page];
 		if ((*(unsigned char*) surf & 0x10) == 0) {
-			ReportMessage("Invalid form surface flags nicht da.... blah");
+			err_Inform("Invalid form surface flags nicht da.... blah");
 			return;
 		}
 		texture = ((char**) (base + 0x1ac))[page];
@@ -15621,7 +15621,7 @@ int d2_SetForm(int k, int i)
 		k = d2_CurrentFormIndex;
 	}
 	if (i > ((GuiObj*) d2_TemplatePool.d2_Forms)[k].count || i < 0) {
-		ReportMessage("d2_SetForm(): invalid win number");
+		err_Inform("d2_SetForm(): invalid win number");
 		return 0;
 	}
 	d2_CurrentWindowId = ((GuiObj*) d2_TemplatePool.d2_Forms)[k].wins[i];
@@ -15640,7 +15640,7 @@ int d2_SetForm(int k, int i)
 		k = d2_CurrentFormIndex;
 	}
 	if (i > d2_TemplatePool.d2_Forms[k].count || i < 0) {
-		ReportMessage("d2_SetForm(): invalid win number");
+		err_Inform("d2_SetForm(): invalid win number");
 		return 0;
 	}
 	d2_CurrentWindowId = d2_TemplatePool.d2_Forms[k].wins[i];
@@ -15765,15 +15765,15 @@ void d2_StepFadeOverlay(void* ptr)
 	}
 	if (s->step > 0x120) {
 		if (s->buf0 != 0) {
-			m_FreeTracked(s->buf0);
+			m_free_debug(s->buf0);
 			s->buf0 = 0;
 		}
 		if (s->src != 0) {
-			m_FreeTracked(s->src);
+			m_free_debug(s->src);
 			s->src = 0;
 		}
 		d2_DestroyElement(s->gui_id);
-		m_FreeTracked(s);
+		m_free_debug(s);
 		*(int*) ((char*) d2_DisplayCounters + 0x48) = 0;
 	}
 }
@@ -15783,7 +15783,7 @@ void d2_StepFadeOverlay(void* ptr)
 
 typedef D2_FORM_RECORD Obj;
 
-void ReportMessage(const char*);
+void err_Inform(const char*);
 int gfx_LockSurface(void*);
 int gfx_UnlockSurface(void*);
 int gfx_Plot(int x, int y, unsigned char r, unsigned char g, unsigned char b, void* s);
@@ -15803,7 +15803,7 @@ void d2_Plot(int x, int y, unsigned char r, unsigned char g, unsigned char b)
 		return;
 	}
 	if (win->surface == 0) {
-		ReportMessage("d2_Plot:Window is not a paintbox!");
+		err_Inform("d2_Plot:Window is not a paintbox!");
 		return;
 	}
 	border = d2_PlotRadius & 0xff;
@@ -15853,7 +15853,7 @@ void d2_Plot(int x, int y, unsigned char r, unsigned char g, unsigned char b)
 		return;
 	}
 	if (w->surf == 0) {
-		ReportMessage("d2_Plot:Window is not a paintbox!");
+		err_Inform("d2_Plot:Window is not a paintbox!");
 		return;
 	}
 	if (x < (unsigned char) d2_PlotRadius || x > w->width - (unsigned char) d2_PlotRadius ||
@@ -15995,7 +15995,7 @@ void gfx_Clear(void* a);
 
 #if defined(REBREW_GOLD)
 
-void ReportMessage(const char* msg);
+void err_Inform(const char* msg);
 int gfx_ClearRect(int x, int y, int width, int height, char* surface);
 
 /* ADDRESS: GOLD 0x00476700 */
@@ -16006,11 +16006,11 @@ void d2_ClearPaintbox(void)
 
 	m = &((GOLD_GUI_WINDOW*) d2_FramePool.d2_Windows)[d2_CurrentWindowId];
 	if (m->active == 0) {
-		ReportMessage("d2_ClearPaintbox:Invalidate window!");
+		err_Inform("d2_ClearPaintbox:Invalidate window!");
 		return;
 	}
 	if (m->surface == 0) {
-		ReportMessage("d2_ClearPaintbox:Window has no paintbox!");
+		err_Inform("d2_ClearPaintbox:Window has no paintbox!");
 		return;
 	}
 	gfx_Clear((void*) m->surface);
@@ -16025,12 +16025,12 @@ void d2_ClearPaintboxRect(int x, int y, int width, int height)
 
 	window = (char*) ((GOLD_GUI_WINDOW*) d2_FramePool.d2_Windows) + d2_CurrentWindowId * 0x3c4;
 	if (!*(int*) (window + 0x280)) {
-		ReportMessage("d2_ClearPaintbox:Invalidate window!");
+		err_Inform("d2_ClearPaintbox:Invalidate window!");
 		return;
 	}
 	paintbox = *(int*) (window + 0x28);
 	if (!paintbox) {
-		ReportMessage("d2_ClearPaintbox:Window has no paintbox!");
+		err_Inform("d2_ClearPaintbox:Window has no paintbox!");
 		return;
 	}
 	gfx_ClearRect(x, y, width, height, (char*) paintbox);
@@ -16087,11 +16087,11 @@ void d2_ClearPaintbox(void)
 
 	m = ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows)) + d2_CurrentWindowId * 0x3cc;
 	if (((D2_WIN_VIEW_TL*) m)->active == 0) {
-		ReportMessage("d2_ClearPaintbox:Invalidate window!");
+		err_Inform("d2_ClearPaintbox:Invalidate window!");
 		return;
 	}
 	if (((D2_WIN_VIEW_TL*) m)->surf.s32 == 0) {
-		ReportMessage("d2_ClearPaintbox:Window has no paintbox!");
+		err_Inform("d2_ClearPaintbox:Window has no paintbox!");
 		return;
 	}
 	gfx_Clear((void*) ((D2_WIN_VIEW_TL*) m)->surf.s32);
@@ -16105,11 +16105,11 @@ void d2_ClearPaintboxRect(int x, int y, int width, int height)
 
 	w = &((D2_135_Win*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId];
 	if (!w->used) {
-		ReportMessage("d2_ClearPaintbox:Invalidate window!");
+		err_Inform("d2_ClearPaintbox:Invalidate window!");
 		return;
 	}
 	if (!w->surface) {
-		ReportMessage("d2_ClearPaintbox:Window has no paintbox!");
+		err_Inform("d2_ClearPaintbox:Window has no paintbox!");
 		return;
 	}
 	d2_ClearSurfaceRect(x, y, width, height, w->surface);
@@ -16123,11 +16123,11 @@ void d2_DrawShape(int x, int y, int id)
 
 	w = &((D2_PAINTBOX_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId];
 	if (w->i[0x290 / 4] == 0) {
-		ReportMessage("d2_DrawShape:Invalidate window!");
+		err_Inform("d2_DrawShape:Invalidate window!");
 		return;
 	}
 	if (w->i[0x38 / 4] == 0) {
-		ReportMessage("d2_DrawShape:Window has no paintbox!");
+		err_Inform("d2_DrawShape:Window has no paintbox!");
 		return;
 	}
 	src = (int) d2_GetResourceData(id);
@@ -16306,7 +16306,7 @@ void d2_ReleaseOverlaySprite(void* node)
 				d3_SafeReleaseSceneResource(*(int*) ((char*) node + 0x60));
 			}
 #endif
-			m_FreeTracked(node);
+			m_free_debug(node);
 			return;
 		}
 	}

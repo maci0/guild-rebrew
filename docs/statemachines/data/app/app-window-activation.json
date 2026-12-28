@@ -122,7 +122,7 @@
         "d3_TestCooperativeLevel",
         "sfx_ReacquireAllDigOutputs",
         "io_AcquireKeyboard",
-        "io_AcquireMouse"
+        "ctr_AcquireMouse"
       ],
       "doc": "The 3D device survived the switch. Audio and input are taken back and the game timer runs again.",
       "src": "main_WindowProc:32"
@@ -191,7 +191,7 @@
         "d3_CreateRenderVertexBuffers",
         "sfx_ReacquireAllDigOutputs",
         "io_AcquireKeyboard",
-        "io_AcquireMouse"
+        "ctr_AcquireMouse"
       ],
       "doc": "Device objects are rebuilt, then audio, input and the timer resume and the player can go on playing.",
       "src": "main_WindowProc:48"
@@ -207,7 +207,7 @@
       ],
       "calls": [
         "io_AcquireKeyboard",
-        "io_AcquireMouse",
+        "ctr_AcquireMouse",
         "sfx_TempReleaseAllDigOutputs",
         "SetWindowPos"
       ],

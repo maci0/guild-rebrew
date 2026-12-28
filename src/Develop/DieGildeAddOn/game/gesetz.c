@@ -225,7 +225,7 @@ void cm_AppendPacketFieldDelta(int, int, int, void*);
 void cm_RequestChangeAttribute(void);
 int srv_GetEntityOfficeSlot(unsigned char*, void*, void*);
 int amt_SendOfficeCommand(unsigned char, int, int, int, int);
-extern unsigned short* gm_QueryEntities(int, int, ...);
+extern unsigned short* gm_ff_Objekt(int, int, ...);
 extern void cm_RequestChangeBits(int, int, int, int, int);
 extern void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
 /* gm_UpdateAllTitles -- for(i=0;i<0x300;i++) gm_AdvanceTitle(i). */
@@ -2182,7 +2182,7 @@ void gm_AdvanceTitle(unsigned int entityIndex)
 		if (found == 0) {
 			return;
 		}
-		alloc = (OBJECT_INSTANCE*) gm_QueryEntities(found->object_list_head.u32, 2, 6, 0, 0x110);
+		alloc = (OBJECT_INSTANCE*) gm_ff_Objekt(found->object_list_head.u32, 2, 6, 0, 0x110);
 		if (alloc == 0) {
 			return;
 		}

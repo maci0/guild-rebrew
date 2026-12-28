@@ -114,7 +114,7 @@
       "to": "closed",
       "guard": "!model_found",
       "calls": [
-        "m_FreeTracked"
+        "m_free_debug"
       ],
       "doc": "The room has no model with that name. The record is freed and the caller gets no book.",
       "src": "GOLD.d2_OpenJournalBook:19"
@@ -124,7 +124,7 @@
       "to": "closed",
       "guard": "!pages_ok",
       "calls": [
-        "m_FreeTracked"
+        "m_free_debug"
       ],
       "doc": "A page form cannot be created. The record is freed and the caller gets no book.",
       "src": "GOLD.d2_OpenJournalBook:48"
@@ -161,7 +161,7 @@
         "d2_DestroyForm",
         "d2_DestroyElement",
         "d3_SetZEnable",
-        "m_FreeTracked",
+        "m_free_debug",
         "sb_PlayByName"
       ],
       "doc": "The page animation stops, a spawned copy is destroyed and the room's own book is shown again. Page textures and forms are released and the closing sound plays.",

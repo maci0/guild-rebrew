@@ -22,8 +22,8 @@ stateDiagram-v2
     state "Mode check" as s0
     state "Host∶ disc check" as s1
     state "Host∶ start server DLL" as s2
-    state "nt_ConnectTcp(host, port)" as s3
-    state "nt_ConnectTcp(0, 0) and disc check" as s4
+    state "nt_InitTCP(host, port)" as s3
+    state "nt_InitTCP(0, 0) and disc check" as s4
     state "Insert disc prompt" as s5
     state "Network lobby" as s6
     state "Loading screen" as s7
@@ -80,8 +80,8 @@ stateDiagram-v2
 | Mode check |  | initial, choice | The game looks at what the player chose in the menu: new city, savegame or network game. For mode bit 0x01 with argument 0, srv_InitBuildingTypeTable first resets the table of public offices. nt_ServerDllHandle is zeroed. |  |
 | Host: disc check |  | choice | A hosting player must have the game disc in the drive before the server is started. |  |
 | Host: start server DLL |  | normal | The host starts the game server inside its own process by loading the server DLL. | [Host server DLL handle](app-server-dll.md) |
-| nt_ConnectTcp(host, port) |  | normal | The client opens the TCP connection to the server named in game.INI or on the command line. A host connects to its own server. |  |
-| nt_ConnectTcp(0, 0) and disc check |  | choice | A single player game uses a local loopback instead of a socket, then checks for the game disc. |  |
+| nt_InitTCP(host, port) |  | normal | The client opens the TCP connection to the server named in game.INI or on the command line. A host connects to its own server. |  |
+| nt_InitTCP(0, 0) and disc check |  | choice | A single player game uses a local loopback instead of a socket, then checks for the game disc. |  |
 | Insert disc prompt |  | normal | Text 0x79 in a modal message box with main_LoopFlags 0x24087. |  |
 | Network lobby |  | normal | The players of a network game meet in the lobby before the start. cm_ResetCommandQueue runs first in every mode. The lobby runs only for mode bits 0x44. |  |
 | Loading screen |  | normal | d2_SuppressOverlay = 1, d2_ShowLoadingScreen, progress 5 and 10, gm_InitGameSession, gm_CreateSetupFamily when bit 0x01 and main_NetworkModeGateFlag. |  |
@@ -102,17 +102,17 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Mode check | automatic | `(mode & 4) && (mode & 0x10)` | Host: disc check | The player hosts a network game, so the disc check and the server start come first. |  | `hst_SetHistoryScrollModeFlag` | `0x00543914` |
-| 1 | Mode check | automatic | `mode & 4` | nt_ConnectTcp(host, port) | The player joins a network game hosted elsewhere. |  | `hst_SetHistoryScrollModeFlag` | `0x00543a85` |
-| 2 | Mode check | automatic |  | nt_ConnectTcp(0, 0) and disc check | Single player game: no network server is involved. |  | `nt_ConnectTcp` | `0x00543af0` |
+| 1 | Mode check | automatic | `mode & 4` | nt_InitTCP(host, port) | The player joins a network game hosted elsewhere. |  | `hst_SetHistoryScrollModeFlag` | `0x00543a85` |
+| 2 | Mode check | automatic |  | nt_InitTCP(0, 0) and disc check | Single player game: no network server is involved. |  | `nt_InitTCP` | `0x00543af0` |
 | 3 | Host: disc check | automatic | `disc_ok` | Host: start server DLL | The disc is present; the server DLL can be loaded. |  |  | `0x0054396a` |
 | 4 | Host: disc check | automatic |  | Insert disc prompt | No disc found; the player is asked to insert it. |  | `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `0x00543923` |
-| 5 | nt_ConnectTcp(0, 0) and disc check | automatic | `disc_ok` | Network lobby | The disc is present; the session continues. |  | `CheckGameDisc` `cm_ResetCommandQueue` | `0x00543aff` |
-| 6 | nt_ConnectTcp(0, 0) and disc check | automatic |  | Insert disc prompt | No disc found; the player is asked to insert it. |  | `CheckGameDisc` `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `0x00543b01` |
+| 5 | nt_InitTCP(0, 0) and disc check | automatic | `disc_ok` | Network lobby | The disc is present; the session continues. |  | `CheckGameDisc` `cm_ResetCommandQueue` | `0x00543aff` |
+| 6 | nt_InitTCP(0, 0) and disc check | automatic |  | Insert disc prompt | No disc found; the player is asked to insert it. |  | `CheckGameDisc` `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `0x00543b01` |
 | 7 | Insert disc prompt | answer | `retry` | Insert disc prompt | Sleep(1000) then the prompt is shown again. The disc is not checked again inside this loop. |  | `d2_RenderAndPresentFrame` `Sleep` | `0x0054395c` |
 | 8 | Insert disc prompt | answer |  | Returned before loading | The player gave up on the disc prompt; the session is cancelled and the menu returns. | `quit_app = 0`<br>`exit_loop = 1` |  | `0x00543a16` |
 | 9 | Host: start server DLL | next | `!dll_ok` | Returned before loading | The server DLL could not be loaded or started; the player sees an error box and returns to the menu. | `quit_app = 0`<br>`exit_loop = 1` | `d2_ShowModalMessageBox` | `0x0054397e` |
-| 10 | Host: start server DLL | next |  | nt_ConnectTcp(host, port) | The host's server is running, so the host announces the game on the network and connects to it. It waits 2.5 seconds first (Sleep(0x9c4)), opens the broadcast socket on port 0x3039 and sets gm_GameSessionRunning = 1. |  | `nt_InitBroadcastSocket` | `0x00543a6b` |
-| 11 | nt_ConnectTcp(host, port) | next |  | Network lobby | The connection attempt is made and the small wait box is removed. |  | `nt_ConnectTcp` `d2_DestroyForm` `cm_ResetCommandQueue` | `0x00543a91` |
+| 10 | Host: start server DLL | next |  | nt_InitTCP(host, port) | The host's server is running, so the host announces the game on the network and connects to it. It waits 2.5 seconds first (Sleep(0x9c4)), opens the broadcast socket on port 0x3039 and sets gm_GameSessionRunning = 1. |  | `bc_Init` | `0x00543a6b` |
+| 11 | nt_InitTCP(host, port) | next |  | Network lobby | The connection attempt is made and the small wait box is removed. |  | `nt_InitTCP` `d2_DestroyForm` `cm_ResetCommandQueue` | `0x00543a91` |
 | 12 | Network lobby | next | `(mode & 0x44) && lobby_cancel` | Returned before loading | A loaded server DLL is freed after Sleep(1000). | `quit_app = 0`<br>`exit_loop = 1` | `d2_RunNetLobbySetup` `FreeLibrary` | `0x00543ac4` |
 | 13 | Network lobby | next |  | Loading screen | No lobby is needed or the lobby finished; the loading screen appears and the session data is reset. |  | `d2_ShowLoadingScreen` `d2_SetForm` `d2_SetProgressPercent` `main_PumpWindowMessages` `gm_InitGameSession` `gm_CreateSetupFamily` | `0x00543b54` |
 | 14 | Loading screen | next |  | World source | Session data is initialised; next the world is loaded according to the mode. |  |  | `0x00543bc9` |

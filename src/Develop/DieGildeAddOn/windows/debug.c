@@ -117,8 +117,8 @@ BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
 int gm_RandomMod(unsigned short);
 int he_StartHandlungSearch(int, int, int);
 int he_fn_Handlung(void);
-OBJECT_INSTANCE* gm_QueryEntities(int, int, int);
-OBJECT_INSTANCE* gm_NextEntityQueryMatch(void);
+OBJECT_INSTANCE* gm_ff_Objekt(int, int, int);
+OBJECT_INSTANCE* gm_fn_Objekt(void);
 int gm_LookupSpecialObject(int);
 void d2_SetFormVisibility(int, int);
 void* d2_OpenTargetPicker(void*, char*, int, int);
@@ -665,9 +665,9 @@ void d2_ShowPlayerObjektCounts(void)
 			for (i = 0; i < 768; i++) {
 				if (((Player*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].x0 != 0xffff) {
 					n = 0;
-					for (e = gm_QueryEntities(((Player*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].x178, 1, 5);
+					for (e = gm_ff_Objekt(((Player*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].x178, 1, 5);
 						 e != 0;
-						 e = gm_NextEntityQueryMatch()) {
+						 e = gm_fn_Objekt()) {
 						if (gm_LookupSpecialObject(e->type.u16) != 0 && e->f_21.s32 != 0) {
 							if (n == 0) {
 								io_AppendText(

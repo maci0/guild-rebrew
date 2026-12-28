@@ -224,7 +224,7 @@
       "guard": "!host_valid",
       "calls": [
         "gm_ResolveEntityById",
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "he_StartHandlungSearch",
         "d2_CloseActionPopup",
         "he_FreeAction"

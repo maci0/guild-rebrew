@@ -87,7 +87,7 @@ stateDiagram-v2
 | 16 | 3 Send back | tick | `building_found && any_worker` | 4 Walking back | The gathering time is over and the workers walk home with the herbs (target object +0xb0). action_state = 4, next check in 5 minutes. |  | `cm_SendCancelCharacterActions` `ch_StartMovement` `gm_AddTime` | `0x0056058e` |
 | 17 | 4 Walking back | tick | `!building_found` | Freed | The home building is gone, so the herbs are lost and the record is freed. |  | `he_FreeAction` | `0x005605ae` |
 | 18 | 4 Walking back | tick | `building_found && !all_arrived` | 4 Walking back | A worker is still on the way: retry in 5 minutes (shared block at 0x0056058e). |  | `gm_IsEntityAtBuilding` `gm_AddTime` | `0x005605e1` |
-| 19 | 4 Walking back | tick | `building_found && all_arrived && !storage_found` | Freed | Workers are released from the action; no storage object, so nothing is stored. |  | `he_AssignActionSlot` `gm_QueryEntities` `he_FreeAction` | `0x00560650` |
+| 19 | 4 Walking back | tick | `building_found && all_arrived && !storage_found` | Freed | Workers are released from the action; no storage object, so nothing is stored. |  | `he_AssignActionSlot` `gm_ff_Objekt` `he_FreeAction` | `0x00560650` |
 | 20 | 4 Walking back | tick | `building_found && all_arrived && storage_found` | Freed | Release the workers, compute the amount, cm_SendSellObjekt when something fits, and show message 0x5ec to a player house whose building owner is absent or has bit 0 of +0x1b4 clear (see character-script-flag). Free. | `stored = amount`<br>`text_id = amount ? 0x1802 : 0x1804` | `he_AssignActionSlot` `gm_GetSeason` `gm_GetBuildingTechEffect` `gm_RandomMod` `gm_eval_SlotVoll` `gm_FindBuildingOwner` `cm_SendSellObjekt` `io_FormatTextBuffer` `he_MessageBoxQuickjump` `he_FreeAction` | `0x00560882` |
 | 21 | 1 Find site | cancel |  | -1 / -2 Ending | The trip is called off before the workers leave. Outside code writes -1 (he_AssignActionSlot, when a worker is taken off the action) or -2 (scheduler, when the acting house is gone). |  |  | `0x00560317` |
 | 22 | 2 Walking to site | cancel |  | -1 / -2 Ending | The trip is called off while the workers walk to the site. Outside code writes -1 (he_AssignActionSlot, when a worker is taken off the action) or -2 (scheduler, when the acting house is gone). |  |  | `0x00560317` |
@@ -111,7 +111,7 @@ stateDiagram-v2
 | `site_found` | input | bool | 1 |  | State 1: a filtered search (1, 5, 0xb) yields a nearest site. State 2: the site stored at +0xb4 still exists. |
 | `all_arrived` | input | bool | 0 |  | gm_IsEntityAtBuilding holds for every listed worker that still exists. |
 | `any_worker` | input | bool | 1 |  | At least one listed worker still exists. |
-| `storage_found` | input | bool | 1 |  | gm_QueryEntities(object list, 2, 6, 0, 0x2a) finds the storage object. |
+| `storage_found` | input | bool | 1 |  | gm_ff_Objekt(object list, 2, 6, 0, 0x2a) finds the storage object. |
 | `amount` | input | int | 9 | 0.. | Result of gm_eval_SlotVoll for (gm_RandomMod(6) + 9) * worker count * (1 + tech effect / 90), halved in season 3 unless building byte +0x5b has bit 0x20. 0 means nothing fits. |
 | `stored` | output | int | 0 |  | Quantity passed to cm_SendSellObjekt. |
 | `text_id` | output | int | 0 | 0 = none, 6146 = 0x1802 goods delivered, 6148 = 0x1804 nothing stored | Report text. |

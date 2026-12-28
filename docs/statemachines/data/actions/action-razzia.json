@@ -372,7 +372,7 @@
       "event": "tick",
       "guard": "driver && home_found",
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "cm_SendCancelCharacterActions",
         "ch_StartMovement",
         "he_AssignActionSlot",

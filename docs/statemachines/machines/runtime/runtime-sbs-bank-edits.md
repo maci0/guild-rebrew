@@ -70,8 +70,8 @@ stateDiagram-v2
 | 12 | Bank, saved | write | `alloc_ok` | Bank, saved | Writing an unchanged bank writes the same file again. | `ret = 0` |  | `sbs_WriteSampleBank:40` |
 | 13 | Bank, unsaved edits | write | `!alloc_ok` | Bank, unsaved edits | When the file cannot be opened the counter keeps the unsaved edits. | `ret = -1` |  | `sbs_WriteSampleBank:43` |
 | 14 | No bank | write |  | No bank | Without a bank nothing is written. | `ret = -1` |  | `sbs_WriteSampleBank:43` |
-| 15 | Bank, saved | destroy |  | No bank | All set and sample records and the root record are freed. | `count = 0`<br>`ret = 0` | `sbs_DeleteVariation` `sbs_DeleteSample` `m_FreeTracked` | `sbs_DestroySampleBank:9` |
-| 16 | Bank, unsaved edits | destroy |  | No bank | Unsaved edits are discarded with the bank. | `count = 0`<br>`ret = 0` | `sbs_DeleteVariation` `sbs_DeleteSample` `m_FreeTracked` | `sbs_DestroySampleBank:10` |
+| 15 | Bank, saved | destroy |  | No bank | All set and sample records and the root record are freed. | `count = 0`<br>`ret = 0` | `sbs_DeleteVariation` `sbs_DeleteSample` `m_free_debug` | `sbs_DestroySampleBank:9` |
+| 16 | Bank, unsaved edits | destroy |  | No bank | Unsaved edits are discarded with the bank. | `count = 0`<br>`ret = 0` | `sbs_DeleteVariation` `sbs_DeleteSample` `m_free_debug` | `sbs_DestroySampleBank:10` |
 | 17 | No bank | destroy |  | No bank | Destroying without a bank fails. | `ret = -1` |  | `sbs_DestroySampleBank:13` |
 
 ## Events

@@ -4,7 +4,7 @@ Generated from [`data/app/app-io-keyboard-repeat.json`](../../data/app/app-io-ke
 
 [Atlas](../../README.md) / [app](README.md) / [All systems of the game](game-systems.md) / [Client program overview](app-overview.md) / [Per-frame input polling order](app-io-input-frame-poll.md)
 
-io_PollKeyboardInput drains the buffered DirectInput keyboard events, keeps a key-down table, and reports at most one key per frame in io_LastKeyScancode. The game's own repeat timer reports a held key again: first after 15 timer ticks, then every 6 ticks, measured with tb_TimerTicks.
+ctr_GetKeys drains the buffered DirectInput keyboard events, keeps a key-down table, and reports at most one key per frame in io_LastKeyScancode. The game's own repeat timer reports a held key again: first after 15 timer ticks, then every 6 ticks, measured with tb_TimerTicks.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/app-io-keyboard-repeat)
 
@@ -46,15 +46,15 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | key-down | `!suspended` | Initial repeat delay | A key press is reported to the frame and becomes the repeat candidate. The stamp is set 9 ticks ahead, which lengthens the first wait. | `repeat_key = key`<br>`stamp = now + 9`<br>`last_key = key` |  | `io_PollKeyboardInput:37` |
-| 1 | No repeat key | key-down |  | No repeat key | Input is suspended, so the press is discarded. | `last_key = 0` |  | `io_PollKeyboardInput:25` |
-| 2 | Initial repeat delay | poll | `!held` | No repeat key | The key was released before it repeated. | `repeat_key = 0`<br>`stamp = 0x4e729fff`<br>`last_key = 0` |  | `io_PollKeyboardInput:55` |
-| 3 | Repeating | poll | `!held` | No repeat key | The key was released; repeating stops. | `repeat_key = 0`<br>`stamp = 0x4e729fff`<br>`last_key = 0` |  | `io_PollKeyboardInput:55` |
-| 4 | Initial repeat delay | poll | `now > stamp + 5` | Repeating | The key was held long enough: it is reported again and the fast repeat begins. | `last_key = repeat_key`<br>`stamp = now` |  | `io_PollKeyboardInput:50` |
-| 5 | Repeating | poll | `now > stamp + 5` | Repeating | Another repeat of the held key. | `last_key = repeat_key`<br>`stamp = now` |  | `io_PollKeyboardInput:50` |
-| 6 | Initial repeat delay | poll |  | Initial repeat delay | Still waiting; this frame sees no key. | `last_key = 0` |  | `io_PollKeyboardInput:12` |
-| 7 | Repeating | poll |  | Repeating | Between two repeats; this frame sees no key. | `last_key = 0` |  | `io_PollKeyboardInput:12` |
-| 8 | No repeat key | poll |  | No repeat key | No key is pressed or held, so the game gets no key in this frame. | `last_key = 0` |  | `io_PollKeyboardInput:12` |
+| 0 | any state | key-down | `!suspended` | Initial repeat delay | A key press is reported to the frame and becomes the repeat candidate. The stamp is set 9 ticks ahead, which lengthens the first wait. | `repeat_key = key`<br>`stamp = now + 9`<br>`last_key = key` |  | `ctr_GetKeys:37` |
+| 1 | No repeat key | key-down |  | No repeat key | Input is suspended, so the press is discarded. | `last_key = 0` |  | `ctr_GetKeys:25` |
+| 2 | Initial repeat delay | poll | `!held` | No repeat key | The key was released before it repeated. | `repeat_key = 0`<br>`stamp = 0x4e729fff`<br>`last_key = 0` |  | `ctr_GetKeys:55` |
+| 3 | Repeating | poll | `!held` | No repeat key | The key was released; repeating stops. | `repeat_key = 0`<br>`stamp = 0x4e729fff`<br>`last_key = 0` |  | `ctr_GetKeys:55` |
+| 4 | Initial repeat delay | poll | `now > stamp + 5` | Repeating | The key was held long enough: it is reported again and the fast repeat begins. | `last_key = repeat_key`<br>`stamp = now` |  | `ctr_GetKeys:50` |
+| 5 | Repeating | poll | `now > stamp + 5` | Repeating | Another repeat of the held key. | `last_key = repeat_key`<br>`stamp = now` |  | `ctr_GetKeys:50` |
+| 6 | Initial repeat delay | poll |  | Initial repeat delay | Still waiting; this frame sees no key. | `last_key = 0` |  | `ctr_GetKeys:12` |
+| 7 | Repeating | poll |  | Repeating | Between two repeats; this frame sees no key. | `last_key = 0` |  | `ctr_GetKeys:12` |
+| 8 | No repeat key | poll |  | No repeat key | No key is pressed or held, so the game gets no key in this frame. | `last_key = 0` |  | `ctr_GetKeys:12` |
 
 ## Events
 
@@ -79,7 +79,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `io_PollKeyboardInput` | C source | EXACT | GOLDTL `0x004124b0` | [`control.c`](../../../../src/Develop/Units/control/control.c) |
+| `ctr_GetKeys` | C source | EXACT | GOLDTL `0x004124b0` | [`controls.c`](../../../../src/Develop/Units/controls/controls.c) |
 
 ## Notes
 

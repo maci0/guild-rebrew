@@ -152,7 +152,7 @@
         "action = -1"
       ],
       "calls": [
-        "io_ClearInputState"
+        "ctr_ClearMouseButtons"
       ],
       "doc": "The dialog code drops the latched click; d2_ResetSelectionAndInput also clears the input state and the last key scancode.",
       "src": "d2_ResetSelectionAndInput:3"

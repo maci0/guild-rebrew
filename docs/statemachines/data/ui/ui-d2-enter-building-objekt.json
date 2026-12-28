@@ -41,7 +41,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_QueryEntities found the room record and its id is nonzero."
+      "doc": "gm_ff_Objekt found the room record and its id is nonzero."
     },
     {
       "name": "room_is_current",
@@ -174,7 +174,7 @@
         "thrown_to_hud = 0"
       ],
       "calls": [
-        "gm_QueryEntities"
+        "gm_ff_Objekt"
       ],
       "doc": "The request is accepted. For a Kontor (type 0x47) the room is always the main room 0xfd.",
       "src": "0x00526a1a"

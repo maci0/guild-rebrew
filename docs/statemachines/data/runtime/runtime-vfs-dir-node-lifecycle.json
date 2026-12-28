@@ -5,30 +5,30 @@
   "parent": "runtime-vfs-mount-path",
   "subsystem": "runtime",
   "kind": "lifecycle",
-  "summary": "A directory node collects its files in a linked list of pending entries while the tree is scanned. vfs_FinishFiles turns the list into a table sorted by name and marks the node loaded. Lookups use binary search and only see loaded nodes.",
+  "summary": "A directory node collects its files in a linked list of pending entries while the tree is scanned. vfs_ISortFiles turns the list into a table sorted by name and marks the node loaded. Lookups use binary search and only see loaded nodes.",
   "stateVar": "dir->loaded",
   "sources": [
     {
-      "function": "vfs_GetSubDir",
+      "function": "vfs_IAddDir",
       "module": "GOLDTL",
       "va": "0x0042e5a0",
       "basis": "source"
     },
     {
-      "function": "vfs_FindFile",
+      "function": "vfs_IGetFile",
       "module": "GOLDTL",
       "va": "0x0042e690",
       "basis": "source"
     },
     {
-      "function": "vfs_AddFile",
+      "function": "vfs_IAddFile",
       "module": "GOLDTL",
       "va": "0x0042e740",
       "status": "RELOC",
       "basis": "native"
     },
     {
-      "function": "vfs_FinishFiles",
+      "function": "vfs_ISortFiles",
       "module": "GOLDTL",
       "va": "0x0042ee50",
       "basis": "source"
@@ -40,7 +40,7 @@
       "basis": "source"
     },
     {
-      "function": "vfs_FreeDirs",
+      "function": "vfs_FreeDir",
       "module": "GOLDTL",
       "va": "0x0042fc50",
       "basis": "source"
@@ -89,7 +89,7 @@
       "role": "output",
       "type": "bool",
       "init": 0,
-      "doc": "vfs_FindFile returned an entry."
+      "doc": "vfs_IGetFile returned an entry."
     },
     {
       "name": "removed",
@@ -102,22 +102,22 @@
   "events": [
     {
       "id": "get-subdir",
-      "label": "vfs_GetSubDir(name, parent)",
+      "label": "vfs_IAddDir(name, parent)",
       "doc": "The scan needs the node for a folder or archive name."
     },
     {
       "id": "add-file",
-      "label": "vfs_AddFile(name, dir, ...)",
+      "label": "vfs_IAddFile(name, dir, ...)",
       "doc": "The scan, or a file opened for writing, enters a file name."
     },
     {
       "id": "finish",
-      "label": "vfs_FinishFiles(dir, recurse)",
+      "label": "vfs_ISortFiles(dir, recurse)",
       "doc": "End of the scan, or a new directory created for a written file."
     },
     {
       "id": "find-file",
-      "label": "vfs_FindFile(name, dir, ...)",
+      "label": "vfs_IGetFile(name, dir, ...)",
       "doc": "A path lookup reaches this directory."
     },
     {
@@ -127,7 +127,7 @@
     },
     {
       "id": "free-dirs",
-      "label": "vfs_FreeDirs(node)",
+      "label": "vfs_FreeDir(node)",
       "doc": "The file system is unmounted."
     }
   ],
@@ -165,21 +165,21 @@
         "m_alloc"
       ],
       "doc": "First mention of this folder or archive: an empty node is appended to the parent's child list.",
-      "src": "vfs_GetSubDir:15"
+      "src": "vfs_IAddDir:15"
     },
     {
       "from": "pending",
       "to": "pending",
       "event": "get-subdir",
       "doc": "This scan already saw the folder, for example as a folder on disk and as an archive of the same name. Both feed one node.",
-      "src": "vfs_GetSubDir:11"
+      "src": "vfs_IAddDir:11"
     },
     {
       "from": "loaded",
       "to": "loaded",
       "event": "get-subdir",
       "doc": "A later lookup of the same name returns the existing node.",
-      "src": "vfs_GetSubDir:11"
+      "src": "vfs_IAddDir:11"
     },
     {
       "from": "pending",
@@ -201,7 +201,7 @@
         "pending++"
       ],
       "calls": [
-        "m_PoolAlloc"
+        "m_pool_alloc"
       ],
       "doc": "A new file name is appended to the pending list with its source, date and archive number.",
       "src": "0x0042eca0"
@@ -214,7 +214,7 @@
         "found = 0"
       ],
       "doc": "A directory that is still collecting cannot be searched, so the lookup finds nothing here.",
-      "src": "vfs_FindFile:10"
+      "src": "vfs_IGetFile:10"
     },
     {
       "from": "pending",
@@ -240,7 +240,7 @@
         "qsort"
       ],
       "doc": "The pending list is copied into one block holding the table and the names, its items return to the pool and the table is sorted by name.",
-      "src": "vfs_FinishFiles:46"
+      "src": "vfs_ISortFiles:46"
     },
     {
       "from": "loaded",
@@ -249,8 +249,8 @@
       "actions": [
         "count = 0"
       ],
-      "doc": "Finishing a loaded directory again finds no pending items and sets the table count to 0, so vfs_FindFile no longer sees its files although the block is kept. Only the two scan roots call vfs_FinishFiles and no caller re-finishes a loaded node, so this path looks unreachable.",
-      "src": "vfs_FinishFiles:43"
+      "doc": "Finishing a loaded directory again finds no pending items and sets the table count to 0, so vfs_IGetFile no longer sees its files although the block is kept. Only the two scan roots call vfs_ISortFiles and no caller re-finishes a loaded node, so this path looks unreachable.",
+      "src": "vfs_ISortFiles:43"
     },
     {
       "from": "loaded",
@@ -269,7 +269,7 @@
       ],
       "calls": [
         "m_alloc",
-        "m_FreeTracked"
+        "m_free_debug"
       ],
       "doc": "A new name is inserted at its sorted position. The table is rebuilt in a new block one entry larger and the old block freed.",
       "src": "0x0042e862"
@@ -285,7 +285,7 @@
         "bsearch"
       ],
       "doc": "Binary search over the sorted table. With the recurse option the search continues in child directories.",
-      "src": "vfs_FindFile:11"
+      "src": "vfs_IGetFile:11"
     },
     {
       "from": "loaded",
@@ -299,7 +299,7 @@
       "calls": [
         "vfs_GetFilePath",
         "remove",
-        "m_FreeTracked"
+        "m_free_debug"
       ],
       "doc": "A file on disk is deleted: its table entry is closed up (the table is freed when it was the last entry) and the file removed from disk. The entry is dropped even when the disk delete fails; the call then returns 0.",
       "src": "vfs_RemoveFile:14"
@@ -324,10 +324,10 @@
       ],
       "calls": [
         "m_pool_free",
-        "m_FreeTracked"
+        "m_free_debug"
       ],
       "doc": "Unmount: pending entries go back to the pool and the node is freed together with its children and siblings.",
-      "src": "vfs_FreeDirs:14"
+      "src": "vfs_FreeDir:14"
     },
     {
       "from": "loaded",
@@ -338,15 +338,15 @@
         "count = 0"
       ],
       "calls": [
-        "m_FreeTracked"
+        "m_free_debug"
       ],
       "doc": "Unmount: the file table and the node are freed together with its children and siblings.",
-      "src": "vfs_FreeDirs:18"
+      "src": "vfs_FreeDir:18"
     }
   ],
   "notes": [
-    "The branches of vfs_AddFile were checked in the native code: lookup call 0x0042e76d, sorted insert 0x0042e862, first entry of an empty table 0x0042e9a4, pending list walk 0x0042ea5c, pool allocations 0x0042eaa0 and 0x0042eca0.",
-    "The sort uses vfs_CompareFilesNoCase when the flag given to vfs_init is nonzero and vfs_CompareFiles otherwise (vfs_FinishFiles:36).",
+    "The branches of vfs_IAddFile were checked in the native code: lookup call 0x0042e76d, sorted insert 0x0042e862, first entry of an empty table 0x0042e9a4, pending list walk 0x0042ea5c, pool allocations 0x0042eaa0 and 0x0042eca0.",
+    "The sort uses vfs_ISortCompareI when the flag given to vfs_init is nonzero and vfs_ISortCompare otherwise (vfs_ISortFiles:36).",
     "The collision text is only logged in SERVER builds. The client formats it and drops it."
   ]
 }

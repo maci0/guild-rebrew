@@ -48,7 +48,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_QueryEntities(building+0x5d, 2, 6, 0, 0x12d) found the room object."
+      "doc": "gm_ff_Objekt(building+0x5d, 2, 6, 0, 0x12d) found the room object."
     },
     {
       "name": "owner_valid",
@@ -164,7 +164,7 @@
       "doc": "Building (0x54a27c) or room 0x12d (0x54a2b7) missing: gm_AddTime(+0x52, 0, 5, 0) (5 minutes), cm_SendSetHE(-1, action), return.",
       "calls": [
         "gm_ResolveEntityById",
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_AddTime",
         "cm_SendSetHE"
       ],
@@ -178,7 +178,7 @@
       "doc": "Same retry path as in phase 1.",
       "calls": [
         "gm_ResolveEntityById",
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_AddTime",
         "cm_SendSetHE"
       ],

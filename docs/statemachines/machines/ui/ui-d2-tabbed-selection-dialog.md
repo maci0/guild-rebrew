@@ -102,7 +102,7 @@ stateDiagram-v2
 
 - The work code is the local variable state. It is consumed at the top of each loop pass and set at the bottom, before main_RunFrameLoop(handler, 0x657c7).
 - With a callback the result is overwritten with 0 on the next pass, so a nonzero return needs the callback itself to request the close.
-- The code name io_MiddleButtonHeld is misleading: io_UpdateMouseClickState sets it when the right button is held.
+- The code name io_MiddleButtonHeld is misleading: ctr_MouseButtonEvent sets it when the right button is held.
 - A right button hold while another person is already the reference goes to the normal click handling.
 - d2_SelectionDialogActiveTab keeps the last tab between calls; 8 means no tab has rows.
 - GOLD differs in struct layout only (1972 against 1952 bytes).

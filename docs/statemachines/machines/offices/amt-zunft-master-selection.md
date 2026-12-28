@@ -69,7 +69,7 @@ stateDiagram-v2
 | 7 | Guild house | automatic | `guild_house == 2` | Done | The guild house exists but is still under construction, so no master is named. |  |  | `amt_calc_zuenfte:153` |
 | 8 | Guild house | automatic |  | Compare wealth | The guild house stands. The master is chosen by wealth. |  | `gm_CalcPersonWealth` | `amt_calc_zuenfte:155` |
 | 9 | Order guild house | automatic | `plot_found` | Done | A random unused plot is taken, falling back to the first nonzero entry. A message of type 0xd asks to build the prototype for the city character at the plot position and yaw. | `outcome = 1` | `lc_GetBauplatzPrefix` `d3_CollectUnusedSceneObjects` `cm_SendCopyEntityData` | `amt_calc_zuenfte:146` |
-| 10 | Order guild house | automatic |  | Done | Text: amt_calc_zuenfte(): could not find a free place... | `outcome = 2` | `ReportMessage` | `amt_calc_zuenfte:149` |
+| 10 | Order guild house | automatic |  | Done | Text: amt_calc_zuenfte(): could not find a free place... | `outcome = 2` | `err_Inform` | `amt_calc_zuenfte:149` |
 | 11 | Compare wealth | automatic | `richer_candidate && has_master` | Done | A richer member replaces the current guild master. Players are told who lost and who got the office. | `outcome = 3` | `amt_SendOfficeCommand` `amt_NotifyOfficeLost` `amt_NotifyOfficeAppointed` | `amt_calc_zuenfte:185` |
 | 12 | Compare wealth | automatic | `richer_candidate` | Done | The seat was empty and the richest member becomes guild master. Players are told. | `outcome = 3` | `amt_SendOfficeCommand` `amt_NotifyOfficeAppointed` | `amt_calc_zuenfte:190` |
 | 13 | Compare wealth | automatic |  | Done | The current guild master is still the richest member, so nothing changes. |  |  | `amt_calc_zuenfte:183` |

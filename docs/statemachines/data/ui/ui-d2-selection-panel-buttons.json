@@ -93,14 +93,14 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "gm_QueryEntities(selected+0x5d, 2, 6, 0, 0x2a) found an entry: the selected building holds a goods store object of type 0x2a."
+      "doc": "gm_ff_Objekt(selected+0x5d, 2, 6, 0, 0x2a) found an entry: the selected building holds a goods store object of type 0x2a."
     },
     {
       "name": "q_116",
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "gm_QueryEntities(selected+0x5d, 2, 6, 0, 0x116) found an entry: the selected building holds a storage room (Lagerraum) object of type 0x116."
+      "doc": "gm_ff_Objekt(selected+0x5d, 2, 6, 0, 0x116) found an entry: the selected building holds a storage room (Lagerraum) object of type 0x116."
     },
     {
       "name": "inv_enabled",
@@ -179,7 +179,7 @@
         "inv_enabled = !selected || q_2a || q_116"
       ],
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "d2_SetElementEnabled"
       ],
       "doc": "Enable the inventory button unless a building is selected that lacks both queried entries.",

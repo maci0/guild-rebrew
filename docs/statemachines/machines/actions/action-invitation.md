@@ -74,7 +74,7 @@ stateDiagram-v2
 | 1 | 0 Show invitation | tick | `variant > 1` | Freed | The record has an unknown invitation variant and is freed. When this can happen is not clear from the code. |  | `he_FreeAction` | `0x0054bd4c` |
 | 2 | 1 Waiting for answer | tick | `variant > 1` | Freed | The record has an unknown invitation variant and is freed. When this can happen is not clear from the code. |  | `he_FreeAction` | `0x0054bd4c` |
 | 3 | 2 Automatic answer | tick | `variant > 1` | Freed | The record has an unknown invitation variant and is freed. When this can happen is not clear from the code. |  | `he_FreeAction` | `0x0054bd4c` |
-| 4 | 0 Show invitation | tick | `!host_valid` | Freed | The host or its guest list is gone, so the invitation is dropped. |  | `gm_ResolveEntityById` `gm_QueryEntities` `he_StartHandlungSearch` `d2_CloseActionPopup` `he_FreeAction` | `0x0054bd25` |
+| 4 | 0 Show invitation | tick | `!host_valid` | Freed | The host or its guest list is gone, so the invitation is dropped. |  | `gm_ResolveEntityById` `gm_ff_Objekt` `he_StartHandlungSearch` `d2_CloseActionPopup` `he_FreeAction` | `0x0054bd25` |
 | 5 | 1 Waiting for answer | tick | `!host_valid` | Freed | The host or its guest list is gone, so the popup is closed and the invitation is dropped. |  | `d2_CloseActionPopup` `he_FreeAction` | `0x0054bd25` |
 | 6 | 2 Automatic answer | tick | `!host_valid` | Freed | The host or its guest list is gone, so the invitation is dropped. |  | `d2_CloseActionPopup` `he_FreeAction` | `0x0054bd25` |
 | 7 | 0 Show invitation | tick | `!guest_is_player` | 2 Automatic answer (same call) | The guest is not a human player, so no popup is shown and the game answers for the guest. action_state = 2. |  |  | `0x0054bdad` |

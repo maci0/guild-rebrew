@@ -69,5 +69,5 @@ stateDiagram-v2
 
 ## Notes
 
-- io_MiddleButtonHeld is misnamed: io_UpdateMouseClickState sets this flag (input state index 10) when the right button (index 9) stays down for more than 0xf ticks or moves more than 3 pixels.
+- io_MiddleButtonHeld is misnamed: ctr_MouseButtonEvent sets this flag (input state index 10) when the right button (index 9) stays down for more than 0xf ticks or moves more than 3 pixels.
 - d2_HoverStartTime (0x0100f1c8) records when the latch was last dropped. It has two writes in d2_UpdateMouseHoverAndScroll (0x00473b7f, 0x00473beb) and no read anywhere in GoldTL, so it has no effect.

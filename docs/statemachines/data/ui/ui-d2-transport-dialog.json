@@ -28,14 +28,14 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_QueryEntities(building, 2, 0, 0x1db, 6) != 0."
+      "doc": "gm_ff_Objekt(building, 2, 0, 0x1db, 6) != 0."
     },
     {
       "name": "hasExport",
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_QueryEntities(building, 2, 0, 0x1dc, 6) != 0."
+      "doc": "gm_ff_Objekt(building, 2, 0, 0x1dc, 6) != 0."
     },
     {
       "name": "sel",
@@ -156,7 +156,7 @@
       "guard": "(sel == 1 && !hasImport) || (sel == 0 && !hasExport)",
       "calls": [
         "d2_LoadForm",
-        "gm_QueryEntities"
+        "gm_ff_Objekt"
       ],
       "src": "d2_RunTransportDialog:58",
       "doc": "The trade post has no goods slots for the wanted direction, so the dialog gives up."
@@ -178,7 +178,7 @@
         "d2_SetBackgroundTexture",
         "d2_CreateButtonRow",
         "d2_SetSlotVisibility",
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "io_AppendText",
         "d2_ResetBuildingUiSlots",
         "d2_SyncProduktionSlotGrid",
@@ -204,7 +204,7 @@
         "d2_SetBackgroundTexture",
         "d2_CreateButtonRow",
         "d2_SetSlotVisibility",
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "io_AppendText",
         "d2_ResetBuildingUiSlots",
         "d2_SyncProduktionSlotGrid",

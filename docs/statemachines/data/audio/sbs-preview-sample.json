@@ -172,7 +172,7 @@
       ],
       "calls": [
         "sfx_InitSample",
-        "m_FreeTracked",
+        "m_free_debug",
         "m_alloc",
         "fopen",
         "fread",
@@ -193,7 +193,7 @@
       ],
       "calls": [
         "sfx_InitSample",
-        "m_FreeTracked",
+        "m_free_debug",
         "m_alloc",
         "fopen",
         "fread",
@@ -271,7 +271,7 @@
       "calls": [
         "sbs_DestroySampleBank",
         "sfx_DestroySample",
-        "m_FreeTracked",
+        "m_free_debug",
         "sb_Exit"
       ],
       "src": "sb_ShutdownAudio:5",
@@ -287,7 +287,7 @@
       "calls": [
         "sbs_DestroySampleBank",
         "sfx_DestroySample",
-        "m_FreeTracked",
+        "m_free_debug",
         "sb_Exit"
       ],
       "src": "sb_ShutdownAudio:5",

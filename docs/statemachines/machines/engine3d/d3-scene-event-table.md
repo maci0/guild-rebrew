@@ -45,9 +45,9 @@ stateDiagram-v2
 | 1 | Table allocated | set | `idx != 0 && id != 0 && !slot_set` | Table allocated | An empty slot of the existing table gets a handler and name. | `used = used + 1` |  | `d3e_RegisterSceneEvent:16` |
 | 2 | Table allocated | set | `idx != 0 && id != 0` | Table allocated | A set slot is overwritten with the new handler and name. |  |  | `d3e_RegisterSceneEvent:16` |
 | 3 | Table allocated | set | `idx != 0 && id == 0 && slot_set && used > 1` | Table allocated | Clearing a slot while other slots stay set only zeroes the handler; the name is kept. | `used = used - 1` |  | `d3e_RegisterSceneEvent:22` |
-| 4 | Table allocated | set | `idx != 0 && id == 0 && slot_set && used == 1` | No table (pointer 0) | Clearing the last set slot frees the table. | `used = 0` | `m_FreeTracked` | `d3e_RegisterSceneEvent:29` |
+| 4 | Table allocated | set | `idx != 0 && id == 0 && slot_set && used == 1` | No table (pointer 0) | Clearing the last set slot frees the table. | `used = 0` | `m_free_debug` | `d3e_RegisterSceneEvent:29` |
 | 5 | No table (pointer 0) | set | `idx == 0 \|\| id == 0` | No table (pointer 0) | Slot 0 and clears without a table are ignored; the function returns 1 (0 only for a null owner). |  |  | `d3e_RegisterSceneEvent:9` |
-| 6 | Table allocated | free |  | No table (pointer 0) | Scene teardown frees the table whatever slots are set. | `used = 0` | `m_FreeTracked` | `d3_ClearSceneState:27` |
+| 6 | Table allocated | free |  | No table (pointer 0) | Scene teardown frees the table whatever slots are set. | `used = 0` | `m_free_debug` | `d3_ClearSceneState:27` |
 
 ## Events
 

@@ -44,7 +44,7 @@ stateDiagram-v2
 | 1 | any state | frame-click | `hit_action != -1 && clickable` | Action code latched | The player clicked a button or other control, and the open dialog can react to it in this frame. io_MessageBoxClickPending is set to 1. If the control is in one of the 8 radio groups, every member is set to 0 except the clicked one. | `action = hit_action`<br>`toggled += is_toggle`<br>`sound = is_toggle ? 1 : (hit_action == 1 ? 2 : 1)` | `sb_PlayByName` `d2_SetElementValue` | `0x00474f78` |
 | 2 | -1 No action | frame-click |  | -1 No action | No control hit, or the control is not clickable. The value is left as it was. |  |  | `0x00474f3e` |
 | 3 | Action code latched | frame-click |  | Action code latched | No control hit, or the control is not clickable: the previous code stays until a frame without a press or a reset. |  |  | `0x00474f6d` |
-| 4 | any state | reset |  | -1 No action | The dialog code drops the latched click; d2_ResetSelectionAndInput also clears the input state and the last key scancode. | `action = -1` | `io_ClearInputState` | `d2_ResetSelectionAndInput:3` |
+| 4 | any state | reset |  | -1 No action | The dialog code drops the latched click; d2_ResetSelectionAndInput also clears the input state and the last key scancode. | `action = -1` | `ctr_ClearMouseButtons` | `d2_ResetSelectionAndInput:3` |
 
 ## Events
 

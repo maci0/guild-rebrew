@@ -746,7 +746,7 @@ void d3_RemoveSkyLayer(char* owner, char* n)
 		}
 	}
 	((void (*)(SKY_TEXTURE*)) d3_ReleaseTexture)(layer->texture);
-	m_FreeTracked(layer);
+	m_free_debug(layer);
 }
 
 /* ADDRESS: GOLDTL 0x00459870 */
@@ -956,7 +956,7 @@ void d3_FreeSkyDome(char* owner)
 #ifndef REBREW_GOLD
 	d3_ReleaseSkyDomeBuffers(dome);
 #endif
-	m_FreeTracked(dome);
+	m_free_debug(dome);
 }
 
 /* T&L sets the alpha byte of the light colours. */

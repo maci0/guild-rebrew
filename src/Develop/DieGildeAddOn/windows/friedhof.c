@@ -474,7 +474,7 @@ int gv_CanHireGraveyardWorker(int, int*);
 char* cm_GetCommandResult(int);
 int evt_LoadGfxScript(char*);
 void evt_CallScriptFunction(int, int, char*);
-int gm_QueryEntities(int, int, ...);
+int gm_ff_Objekt(int, int, ...);
 int d2_CheckOwnerBlocked(int);
 int he_StartHandlungSearch(int, int, int, int, int);
 int he_fn_Handlung(void);
@@ -1881,7 +1881,7 @@ void d2_RunRohstoffsuchenDialog(unsigned char* gebaeude)
 	int count;
 	int storage;
 
-	storage = gm_QueryEntities(*(unsigned int*) (gebaeude + 0x5d), 2, 6, 0, 0x2a);
+	storage = gm_ff_Objekt(*(unsigned int*) (gebaeude + 0x5d), 2, 6, 0, 0x2a);
 	ents = &((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[(unsigned int) *gebaeude];
 	if (ents->category == 0x1f) {
 		ids[0] = 0x293;
@@ -3442,7 +3442,7 @@ int d2_SendFriedhofUpgradeWorkerCmd(char* building, unsigned short* worker, int 
 
 	io_FormatTextBuffer(buf, 0x413a, *worker);
 	if (d2_ShowModalMessageBox(buf, 1) != 0) {
-		entry = (OBJECT_INSTANCE*) gm_QueryEntities(*(int*) (building + 0x5d), 1, 0, 0x211);
+		entry = (OBJECT_INSTANCE*) gm_ff_Objekt(*(int*) (building + 0x5d), 1, 0, 0x211);
 		memset(&pkt, 0, sizeof(pkt));
 		pkt.type = 0x8f;
 		pkt.x36 = 1;

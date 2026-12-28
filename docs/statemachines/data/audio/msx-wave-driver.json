@@ -167,7 +167,7 @@
       ],
       "calls": [
         "AIL_waveOutOpen",
-        "m_FreeTracked"
+        "m_free_debug"
       ],
       "src": "0x0042a1b4",
       "doc": "The sound card refused the format. The record is freed and the caller gets no driver."
@@ -210,7 +210,7 @@
       ],
       "calls": [
         "AIL_waveOutClose",
-        "m_FreeTracked"
+        "m_free_debug"
       ],
       "src": "sfx_CloseDigOutput:19",
       "doc": "The output device is closed and its record and handle tables are freed."
@@ -225,7 +225,7 @@
       ],
       "calls": [
         "AIL_waveOutClose",
-        "m_FreeTracked"
+        "m_free_debug"
       ],
       "src": "sfx_CloseDigOutput:19",
       "doc": "The output device is closed while its sound card handle was given away. Record and tables are freed."

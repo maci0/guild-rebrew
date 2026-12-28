@@ -287,7 +287,7 @@
         "trap = 0"
       ],
       "calls": [
-        "LogMessageInternal"
+        "err_DoLog"
       ],
       "doc": "Walks from the top frame down to the base and logs each one at severity 0x400 (___tracker.log).",
       "src": "tr_log:8"
@@ -312,7 +312,7 @@
         "trap = 0"
       ],
       "calls": [
-        "m_FreeTracked"
+        "m_free_debug"
       ],
       "src": "tr_shutdown:4",
       "doc": "At client exit all notes are closed, so the stack memory is returned to the allocator."

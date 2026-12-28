@@ -45,7 +45,7 @@ void ls_FreeProdNodes(HP_PROD_ENTRY* node)
 	if (next != 0) {
 		ls_FreeProdNodes(next);
 	}
-	m_FreeTracked(node);
+	m_free_debug(node);
 }
 
 /* ADDRESS: GOLD 0x005a8500 */
@@ -329,7 +329,7 @@ int hp_RemoveProdEntry(int id)
 	else {
 		hp_ProdEntryList = node->next;
 	}
-	m_FreeTracked(node);
+	m_free_debug(node);
 	return 0;
 }
 

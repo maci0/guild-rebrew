@@ -5,17 +5,17 @@
   "parent": "app-io-input-frame-poll",
   "subsystem": "app",
   "kind": "dispatcher",
-  "summary": "io_PollMouseInput reads buffered DirectInput mouse events one at a time and switches on the data offset: 0 and 4 are X and Y movement, 8 is the wheel, 12, 13 and 14 are the three buttons. Before each event the one-shot edge fields of the device-side state are cleared, so every event stands alone.",
+  "summary": "ctr_GetMouse reads buffered DirectInput mouse events one at a time and switches on the data offset: 0 and 4 are X and Y movement, 8 is the wheel, 12, 13 and 14 are the three buttons. Before each event the one-shot edge fields of the device-side state are cleared, so every event stands alone.",
   "sources": [
     {
-      "function": "io_PollMouseInput",
+      "function": "ctr_GetMouse",
       "module": "GOLDTL",
       "va": "0x00411fe0",
       "basis": "source",
       "status": "RELOC"
     },
     {
-      "function": "io_SwapMouseButtons",
+      "function": "ctr_SwapButtons",
       "module": "GOLDTL",
       "va": "0x00411f90",
       "basis": "source",
@@ -57,7 +57,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "io_SwapMouseButtonsFlag: left-handed mouse."
+      "doc": "ctr_SwapMouseButtons: left-handed mouse."
     },
     {
       "name": "events",
@@ -149,7 +149,7 @@
         "events++"
       ],
       "doc": "Horizontal mouse movement arrived.",
-      "src": "io_PollMouseInput:35"
+      "src": "ctr_GetMouse:35"
     },
     {
       "from": "fetch",
@@ -160,7 +160,7 @@
         "events++"
       ],
       "doc": "Vertical mouse movement arrived.",
-      "src": "io_PollMouseInput:40"
+      "src": "ctr_GetMouse:40"
     },
     {
       "from": "fetch",
@@ -171,10 +171,10 @@
         "events++"
       ],
       "calls": [
-        "io_UpdateMouseClickState"
+        "ctr_MouseButtonEvent"
       ],
       "doc": "The wheel was turned; the click state is updated so the wheel flags get queued.",
-      "src": "io_PollMouseInput:45"
+      "src": "ctr_GetMouse:45"
     },
     {
       "from": "fetch",
@@ -185,11 +185,11 @@
         "events++"
       ],
       "calls": [
-        "io_SwapMouseButtons",
-        "io_UpdateMouseClickState"
+        "ctr_SwapButtons",
+        "ctr_MouseButtonEvent"
       ],
       "doc": "The left button went down or up.",
-      "src": "io_PollMouseInput:58"
+      "src": "ctr_GetMouse:58"
     },
     {
       "from": "fetch",
@@ -200,11 +200,11 @@
         "events++"
       ],
       "calls": [
-        "io_SwapMouseButtons",
-        "io_UpdateMouseClickState"
+        "ctr_SwapButtons",
+        "ctr_MouseButtonEvent"
       ],
       "doc": "The right button went down or up.",
-      "src": "io_PollMouseInput:76"
+      "src": "ctr_GetMouse:76"
     },
     {
       "from": "fetch",
@@ -215,11 +215,11 @@
         "events++"
       ],
       "calls": [
-        "io_SwapMouseButtons",
-        "io_UpdateMouseClickState"
+        "ctr_SwapButtons",
+        "ctr_MouseButtonEvent"
       ],
       "doc": "The middle button went down or up.",
-      "src": "io_PollMouseInput:92"
+      "src": "ctr_GetMouse:92"
     },
     {
       "from": "fetch",
@@ -229,69 +229,69 @@
         "events++"
       ],
       "doc": "An event the game has no use for.",
-      "src": "io_PollMouseInput:34"
+      "src": "ctr_GetMouse:34"
     },
     {
       "from": "move-x",
       "to": "fetch",
       "event": "handled",
       "doc": "Position updated; movement does not run the click detectors.",
-      "src": "io_PollMouseInput:39"
+      "src": "ctr_GetMouse:39"
     },
     {
       "from": "move-y",
       "to": "fetch",
       "event": "handled",
       "doc": "Position updated; movement does not run the click detectors.",
-      "src": "io_PollMouseInput:44"
+      "src": "ctr_GetMouse:44"
     },
     {
       "from": "wheel",
       "to": "fetch",
       "event": "handled",
       "doc": "Wheel total and wheel flags updated.",
-      "src": "io_PollMouseInput:57"
+      "src": "ctr_GetMouse:57"
     },
     {
       "from": "left",
       "to": "fetch",
       "event": "handled",
       "doc": "With the swap flag set the left and right fields are exchanged before the click detectors run.",
-      "src": "io_PollMouseInput:75"
+      "src": "ctr_GetMouse:75"
     },
     {
       "from": "right",
       "to": "fetch",
       "event": "handled",
       "doc": "With the swap flag set the left and right fields are exchanged before the click detectors run.",
-      "src": "io_PollMouseInput:91"
+      "src": "ctr_GetMouse:91"
     },
     {
       "from": "middle",
       "to": "fetch",
       "event": "handled",
       "doc": "The middle button fields are updated; the swap does not touch them.",
-      "src": "io_PollMouseInput:107"
+      "src": "ctr_GetMouse:107"
     },
     {
       "from": "ignored",
       "to": "fetch",
       "event": "handled",
       "doc": "The event changed nothing and the next one is read.",
-      "src": "io_PollMouseInput:108"
+      "src": "ctr_GetMouse:108"
     },
     {
       "from": "fetch",
       "to": "drained",
       "event": "buffer-empty",
       "doc": "GetDeviceData failed or returned no event, which ends the loop.",
-      "src": "io_PollMouseInput:32"
+      "src": "ctr_GetMouse:32"
     }
   ],
   "notes": [
     "RELOC in all three client editions (GoldTL 0x411fe0, GoldDETL 0x410c40, Gold 0x410f20). Gold uses its own globals and a mouse sensitivity level instead of the scale at 0x6772b8.",
     "The function returns at once when io_MouseDevice is null.",
-    "Field indices refer to the 19-int state at io_ActiveInputState (0x14ce920): 3 left released, 4 left held, 6 left pressed, 8 right released, 9 right held, 11 right pressed, 12 middle released, 13 middle held, 15 middle pressed, 16 and 17 wheel.",
-    "io_SwapMouseButtons exchanges fields 3 with 8 and 6 with 11 when io_SwapMouseButtonsFlag is set. The held fields 4 and 9 are not exchanged in that function."
+    "Field indices refer to the 19-int state at ctr_MouseTmp (0x14ce920): 3 left released, 4 left held, 6 left pressed, 8 right released, 9 right held, 11 right pressed, 12 middle released, 13 middle held, 15 middle pressed, 16 and 17 wheel.",
+    "ctr_SwapButtons exchanges fields 3 with 8 and 6 with 11 when ctr_SwapMouseButtons is set. The held fields 4 and 9 are not exchanged in that function."
   ]
 }

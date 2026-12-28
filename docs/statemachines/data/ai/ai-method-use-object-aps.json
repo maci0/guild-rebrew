@@ -83,7 +83,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "Run: gm_QueryEntities finds the item named in arg[1]."
+      "doc": "Run: gm_ff_Objekt finds the item named in arg[1]."
     },
     {
       "name": "def_found",
@@ -398,7 +398,7 @@
       "to": "run-failed",
       "guard": "!item_found",
       "calls": [
-        "gm_QueryEntities"
+        "gm_ff_Objekt"
       ],
       "returns": "0",
       "src": "ai_RunUseObjectAps:12",
@@ -409,7 +409,7 @@
       "to": "run-failed",
       "guard": "!def_found",
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_LookupSpecialObject"
       ],
       "returns": "0",
@@ -420,7 +420,7 @@
       "from": "r-item",
       "to": "r-use",
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_LookupSpecialObject"
       ],
       "src": "ai_RunUseObjectAps:16",

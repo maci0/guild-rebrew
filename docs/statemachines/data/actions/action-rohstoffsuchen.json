@@ -75,7 +75,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_QueryEntities(building list, 2, 6, 0, 0x2a) found the store object."
+      "doc": "gm_ff_Objekt(building list, 2, 6, 0, 0x2a) found the store object."
     },
     {
       "name": "elapsed",
@@ -217,11 +217,11 @@
       ],
       "calls": [
         "gm_StartFilteredEntitySearch",
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "he_AssignActionSlot",
         "gm_AddTime"
       ],
-      "doc": "Binds each resolved actor to the action through he_AssignActionSlot(building, object found by gm_QueryEntities(list, 2, 0, 0xfd, 6), actor, action), clears the yield, sets the budget to 0x168 minutes, stamps +0xb8 and schedules the first run 5 minutes later.",
+      "doc": "Binds each resolved actor to the action through he_AssignActionSlot(building, object found by gm_ff_Objekt(list, 2, 0, 0xfd, 6), actor, action), clears the yield, sets the budget to 0x168 minutes, stamps +0xb8 and schedules the first run 5 minutes later.",
       "src": "he_StartRohstoffsuchen:30"
     },
     {

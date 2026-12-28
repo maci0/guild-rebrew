@@ -104,7 +104,7 @@ stateDiagram-v2
 | `order-assigned` | Order sub machine ends in assigned | The order checks passed and the picked workers now produce the ware. |
 | `order-refused` | Order sub machine ends in refused | The order checks failed and the player was told why. |
 | `right-click` | Right mouse button released | The player releases the right mouse button, the game's usual way to back out of a dialog. |
-| `new-ware` | Query finds a ware not yet listed | gm_QueryEntities(room+0x14, 1, 5) returns an item with quantity above 1 whose type is not in the row list. |
+| `new-ware` | Query finds a ware not yet listed | gm_ff_Objekt(room+0x14, 1, 5) returns an item with quantity above 1 whose type is not in the row list. |
 | `frame` | main_RunFrameLoop returns | One frame of the modal loop has been drawn and its input collected. Returns 0 once d2_DialogCloseRequested is set. |
 
 ## Variables
@@ -112,7 +112,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `owner_blocked` | input | bool | 0 |  | d2_CheckOwnerBlocked(building) is nonzero: the building's master runs the business and the player is told 'X is taking care of that!' (see character-script-flag). |
-| `rooms_ok` | input | bool | 1 |  | Both gm_QueryEntities lookups on building+0x5d succeed each frame: (2, 6, 0, 0xff) and (2, 6, 0, 0x2a). |
+| `rooms_ok` | input | bool | 1 |  | Both gm_ff_Objekt lookups on building+0x5d succeed each frame: (2, 6, 0, 0xff) and (2, 6, 0, 0x2a). |
 | `workers_on_ware` | input | bool | 1 |  | At least one listed worker has an assigned action of type 4 in this building for the row's ware and does not have bit 0x800 in slot field +0x1c8. |
 | `tutorial_can_close` | input | bool | 1 |  | d2_CanCloseWindowDuringTutorial() == 1. |
 | `saved_page` | input | int | 0 | 0..15 | Signed byte building+0x59, the scroll page stored at the last close. |

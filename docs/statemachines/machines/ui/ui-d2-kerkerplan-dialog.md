@@ -67,7 +67,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `query_hit` | input | bool | 1 |  | gm_QueryEntities(building+0x5d, 1, 0, 0xba) is nonzero. |
+| `query_hit` | input | bool | 1 |  | gm_ff_Objekt(building+0x5d, 1, 0, 0xba) is nonzero. |
 | `listed` | input | int | 0 | 0..767 | Number of entity slots that pass gm_IsActiveWithoutThievesGuild: byte +0x1b1 (rounds still held) is nonzero and no building of category 4 (thieves guild) has the person's id in its hostage field +0x65. The walk covers the whole entity table (0x7f4ca0..0x85a0a0, 767 slots of 0x21c). |
 | `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. |
 | `empty_text` | output | bool | 0 |  | Text 0x19af was appended because no slot was listed. |
@@ -81,4 +81,4 @@ stateDiagram-v2
 ## Notes
 
 - The GOLDTL decompile of 0x005aceb0 shows the same control flow as the C body: slot walk from 0x7f4ca0 to 0x85a0a0 in steps of 0x21c.
-- GOLD 0x005a3b90 has the same flow: gm_QueryEntities(list, 1, 0, 0xba) at 0x005a3ba3, form "locations\kerker\kerkerplan" (0x62bffc) at 0x005a3bb5, texts 0x19ad, 0x19ae per entry and 0x19af when none, slot walk 0x770b80..0x7d5f80 in steps of 0x21c (0x005a3be6..0x005a3c1d), loop flags 0x677c7, then d3_EndCameraAndUiMode and d2_DestroyForm (the GOLD name of the form destroy call, 0x005a3c5f).
+- GOLD 0x005a3b90 has the same flow: gm_ff_Objekt(list, 1, 0, 0xba) at 0x005a3ba3, form "locations\kerker\kerkerplan" (0x62bffc) at 0x005a3bb5, texts 0x19ad, 0x19ae per entry and 0x19af when none, slot walk 0x770b80..0x7d5f80 in steps of 0x21c (0x005a3be6..0x005a3c1d), loop flags 0x677c7, then d3_EndCameraAndUiMode and d2_DestroyForm (the GOLD name of the form destroy call, 0x005a3c5f).

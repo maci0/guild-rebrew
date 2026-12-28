@@ -179,7 +179,7 @@
         "ret = 0xffff"
       ],
       "doc": "A seventeenth human dynasty cannot be registered. The caller gets 0xffff although the slot stays filled, a leak in the original code.",
-      "src": "gm_AllocSpieler:371"
+      "src": "gm_AllocSpieler:366"
     },
     {
       "from": "allocating",
@@ -188,7 +188,7 @@
         "ret = 1"
       ],
       "doc": "The person is complete and the caller gets the slot index.",
-      "src": "gm_AllocSpieler:620"
+      "src": "gm_AllocSpieler:615"
     },
     {
       "from": "alive",

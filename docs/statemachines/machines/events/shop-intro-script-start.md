@@ -62,7 +62,7 @@ stateDiagram-v2
 | 2 | Check owner and visitor | automatic | `!owner_ready` | No greeting | The owner's character state byte is 0 or 1. What these two values stand for is not visible here. |  |  | `evt_StartShopIntroScript:33` |
 | 3 | Check owner and visitor | automatic | `!visitor_match` | No greeting | The owner is busy with a different visitor. |  |  | `evt_StartShopIntroScript:36` |
 | 4 | Check owner and visitor | automatic |  | Find the script file | The script name comes from the building prototype when the first argument is a building, otherwise from the visitor's object prototype. |  | `gm_CheckEntityType` | `evt_StartShopIntroScript:52` |
-| 5 | Find the script file | automatic | `!file_exists` | No greeting | This shop type has no greeting script. |  | `vfs_LookupPath` | `evt_StartShopIntroScript:70` |
+| 5 | Find the script file | automatic | `!file_exists` | No greeting | This shop type has no greeting script. |  | `vfs_TFindFileAndDir` | `evt_StartShopIntroScript:70` |
 | 6 | Find the script file | automatic |  | Load the script | The script file is there and gets loaded. |  | `evt_LoadScript` | `evt_StartShopIntroScript:74` |
 | 7 | Load the script | automatic | `!load_ok` | Script did not load | Loading failed, so the greeting id is marked empty. | `shop_script = 0` |  | `evt_StartShopIntroScript:94` |
 | 8 | Load the script | automatic | `old_script` | Greeting script running | The owner was still playing another script. That one is ended first, then the greeting starts. | `shop_script = 1` | `evt_FindScriptById` `evt_RequestScriptExit` `evt_CallScriptFunction` | `evt_StartShopIntroScript:80` |

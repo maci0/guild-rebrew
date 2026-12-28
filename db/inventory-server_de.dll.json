@@ -190,7 +190,7 @@
   {
     "va": 268445216,
     "size": 284,
-    "name": "fcn.10002620",
+    "name": "err_DoOut",
     "extent_history": [
       {
         "old_size": null,
@@ -204,7 +204,7 @@
   {
     "va": 268445504,
     "size": 1931,
-    "name": "fcn.10002740",
+    "name": "err_CrashHandler",
     "extent_history": [
       {
         "old_size": null,
@@ -238,17 +238,17 @@
   {
     "va": 268448304,
     "size": 404,
-    "name": "fcn.10003230"
+    "name": "err_Init"
   },
   {
     "va": 268448720,
     "size": 83,
-    "name": "fcn.100033d0"
+    "name": "err_Close"
   },
   {
     "va": 268448816,
     "size": 119,
-    "name": "fcn.10003430",
+    "name": "err_Inform",
     "extent_history": [
       {
         "old_size": 35,
@@ -482,7 +482,7 @@
   {
     "va": 268460976,
     "size": 117,
-    "name": "fcn.100063b0",
+    "name": "m_free_debug",
     "extent_history": [
       {
         "old_size": null,
@@ -501,7 +501,7 @@
   {
     "va": 268461280,
     "size": 440,
-    "name": "fcn.100064e0",
+    "name": "m_print_statistics",
     "extent_history": [
       {
         "old_size": null,
@@ -515,7 +515,7 @@
   {
     "va": 268461728,
     "size": 262,
-    "name": "fcn.100066a0",
+    "name": "m_done_debug",
     "extent_history": [
       {
         "old_size": 272,
@@ -529,7 +529,7 @@
   {
     "va": 268462000,
     "size": 261,
-    "name": "fcn.100067b0",
+    "name": "m_pool_alloc",
     "extent_history": [
       {
         "old_size": null,
@@ -868,7 +868,7 @@
   {
     "va": 268469968,
     "size": 296,
-    "name": "fcn.100086d0",
+    "name": "vfs_fclose",
     "extent_history": [
       {
         "old_size": null,
@@ -882,7 +882,7 @@
   {
     "va": 268470272,
     "size": 446,
-    "name": "fcn.10008800",
+    "name": "vfs_fread",
     "extent_history": [
       {
         "old_size": null,
@@ -896,7 +896,7 @@
   {
     "va": 268470720,
     "size": 693,
-    "name": "fcn.100089c0",
+    "name": "vfs_mopen",
     "extent_history": [
       {
         "old_size": 704,
@@ -2962,7 +2962,7 @@
   {
     "va": 268520256,
     "size": 451,
-    "name": "fcn.10014b40",
+    "name": "gm_fn_Objekt",
     "extent_history": [
       {
         "old_size": 464,
@@ -2976,7 +2976,7 @@
   {
     "va": 268520720,
     "size": 300,
-    "name": "fcn.10014d10",
+    "name": "gm_ff_Objekt",
     "extent_history": [
       {
         "old_size": null,

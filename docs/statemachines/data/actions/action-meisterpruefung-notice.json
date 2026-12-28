@@ -21,7 +21,7 @@
       "basis": "source"
     },
     {
-      "function": "he_InitMeisterpruefungPassed",
+      "function": "he_AllocMeisterBestanden",
       "module": "GOLDTL",
       "va": "0x005652f0",
       "basis": "source"
@@ -116,7 +116,7 @@
       "id": "cancelled",
       "label": "-1 / -2 Cancelled",
       "value": "-1",
-      "doc": "The training notice is out of date because the same house has received its diploma. he_InitMeisterpruefungPassed writes -1 into the pending notice; the next call removes it."
+      "doc": "The training notice is out of date because the same house has received its diploma. he_AllocMeisterBestanden writes -1 into the pending notice; the next call removes it."
     },
     {
       "id": "freed",
@@ -195,7 +195,7 @@
       ],
       "calls": [
         "gm_LookupEntityRecordById",
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "d2_EnterBuildingObjekt",
         "d2_CloseActionPopup",
         "he_FreeAction"
@@ -238,20 +238,20 @@
       "to": "cancelled",
       "event": "cancel",
       "calls": [
-        "he_InitMeisterpruefungPassed"
+        "he_AllocMeisterBestanden"
       ],
-      "doc": "The house has just received a master diploma, so the unread notice about training is withdrawn. he_InitMeisterpruefungPassed finds it with he_StartHandlungSearch(2, 2, house, 0, 0x25) and sets action_state = -1.",
-      "src": "he_InitMeisterpruefungPassed:8"
+      "doc": "The house has just received a master diploma, so the unread notice about training is withdrawn. he_AllocMeisterBestanden finds it with he_StartHandlungSearch(2, 2, house, 0, 0x25) and sets action_state = -1.",
+      "src": "he_AllocMeisterBestanden:8"
     },
     {
       "from": "s1",
       "to": "cancelled",
       "event": "cancel",
       "calls": [
-        "he_InitMeisterpruefungPassed"
+        "he_AllocMeisterBestanden"
       ],
-      "src": "he_InitMeisterpruefungPassed:8",
-      "doc": "The house receives its diploma while the notice is on screen, so the notice is withdrawn. he_InitMeisterpruefungPassed finds the first matching kind 0x25 record of the house and sets action_state = -1; the next call closes the popup."
+      "src": "he_AllocMeisterBestanden:8",
+      "doc": "The house receives its diploma while the notice is on screen, so the notice is withdrawn. he_AllocMeisterBestanden finds the first matching kind 0x25 record of the house and sets action_state = -1; the next call closes the popup."
     }
   ],
   "notes": [

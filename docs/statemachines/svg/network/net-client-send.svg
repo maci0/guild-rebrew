@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 617 364" width="617" height="364" role="img" aria-labelledby="t d" data-machine="net-client-send" data-key="265cfb3d67c7" data-body="0 74 617 290">
-<title id="t">Client command send (nt_FlushSend)</title><desc id="d">Sends the command nt_SendBuffer points to. A partial send keeps the buffer and the offset, a complete send counts the command and clears nt_SendBuffer so that the command layer can hand over the next.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 617 364" width="617" height="364" role="img" aria-labelledby="t d" data-machine="net-client-send" data-key="34a6c4611482" data-body="0 74 617 290">
+<title id="t">Client command send (nt_Send)</title><desc id="d">Sends the command nt_SendBuffer points to. A partial send keeps the buffer and the offset, a complete send counts the command and clears nt_SendBuffer so that the command layer can hand over the next.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
@@ -27,7 +27,7 @@
 <defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="fa-bg" width="617" height="364" rx="10"/>
 <g class="fa-header"><text class="fa-sub" x="24" y="27">State machine · level 3 · network · 3 states · 6 transitions</text>
-<text class="fa-title" x="24" y="53">Client command send (nt_FlushSend)</text>
+<text class="fa-title" x="24" y="53">Client command send (nt_Send)</text>
 <line class="fa-rule" x1="24" y1="66" x2="292.5" y2="66"/><line class="fa-rule" x1="324.5" y1="66" x2="593" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="308.5" cy="66.0" r="7"/><circle cx="308.5" cy="66.0" r="2.4"/><line x1="315.5" y1="66.0" x2="318.5" y2="66.0"/><line x1="313.4" y1="70.9" x2="315.6" y2="73.1"/><line x1="308.5" y1="73.0" x2="308.5" y2="76.0"/><line x1="303.6" y1="70.9" x2="301.4" y2="73.1"/><line x1="301.5" y1="66.0" x2="298.5" y2="66.0"/><line x1="303.6" y1="61.1" x2="301.4" y2="58.9"/><line x1="308.5" y1="59.0" x2="308.5" y2="56.0"/><line x1="313.4" y1="61.1" x2="315.6" y2="58.9"/></g></g>
 <g class="fa-body" transform="translate(0.0,74)">
 <g class="fa-edge" data-init="1">

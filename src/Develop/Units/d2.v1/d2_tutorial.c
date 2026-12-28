@@ -221,7 +221,7 @@ void d2_HighlightSelectedControl(int);
 void d2_DispatchTutorialInput(int, int, int, int);
 int d2_ShowTutorialStep(void);
 void* gm_StartFilteredEntitySearch(int arg_count, ...);
-char* gm_QueryEntities(int, int, int, int);
+char* gm_ff_Objekt(int, int, int, int);
 void d2_EnterBuildingObjekt(char* buildingRecord, int objektId, char* entryText);
 void cm_RequestTransferCurrencyNoKill(int, int, int, int);
 char* gm_FindCityItemHolder(int);
@@ -1569,7 +1569,7 @@ void d2_FocusTutorialBuilding0x12(int a)
 						 .category)) != 0x12) {
 			e = (char*) gm_StartFilteredEntitySearch(1, 5, 0x12);
 			if (e != 0) {
-				r = gm_QueryEntities(((BUILDING_RECORD*) e)->object_list_head.s32, 1, 0, 0x74);
+				r = gm_ff_Objekt(((BUILDING_RECORD*) e)->object_list_head.s32, 1, 0, 0x74);
 				if (r != 0) {
 					d2_EnterBuildingObjekt(e, ((OBJECT_INSTANCE*) r)->entity_id.s32, "");
 				}
@@ -1591,7 +1591,7 @@ void d2_FocusTutorialBuilding0x02(int a)
 				 .category) != 2) {
 			e = (char*) gm_StartFilteredEntitySearch(2, 5, 2, 4, gm_LocalPlayerSlot);
 			if (e != 0) {
-				r = gm_QueryEntities(((BUILDING_RECORD*) e)->object_list_head.s32, 1, 0, 0x13);
+				r = gm_ff_Objekt(((BUILDING_RECORD*) e)->object_list_head.s32, 1, 0, 0x13);
 				if (r != 0) {
 					d2_EnterBuildingObjekt(e, ((OBJECT_INSTANCE*) r)->entity_id.s32, "");
 				}

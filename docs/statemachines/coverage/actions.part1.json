@@ -328,7 +328,7 @@
     "reason": "Create handler of kind 0xa1."
   },
   {
-    "functions": ["he_InitMeisterpruefungPassed"],
+    "functions": ["he_AllocMeisterBestanden"],
     "verdict": "part-of",
     "machine": "action-meisterpruefung-passed",
     "reason": "Create handler of kind 0x26; also writes -1 into the kind 0x25 record of the same house, so it is a source of action-meisterpruefung-notice too."
@@ -621,7 +621,7 @@
     "machine": "action-death-pact-collection"
   },
   {
-    "functions": ["he_RunMeisterpruefungFinish"],
+    "functions": ["he_RunMeisterPruefung"],
     "verdict": "machine",
     "machine": "action-delayed-entity-demotion"
   },

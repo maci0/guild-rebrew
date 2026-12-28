@@ -25,7 +25,7 @@ void vfs_WriteInt(void* stream, int val);
 void vfs_WriteVec3(void* stream, void* vec);
 void vfs_WriteVec4(void* stream, int* vec);
 void d3_WriteEventTable(void* stream, void* ev);
-void ReportMessage(const char* msg);
+void err_Inform(const char* msg);
 char* rd_object(void* stream, char* parent, unsigned int version, unsigned char resources);
 
 #if defined(REBREW_GOLD)
@@ -210,7 +210,7 @@ void wr_object(int stream_arg, Node* n)
 		}
 		break;
 	default:
-		ReportMessage("Unknown Object-Type in wr_object()!");
+		err_Inform("Unknown Object-Type in wr_object()!");
 		break;
 	}
 tail:
@@ -421,7 +421,7 @@ void d3_WriteSceneNodeTree(int stream_arg, struct Node* n_arg)
 		}
 		break;
 	default:
-		ReportMessage("Unknown Object-Type in wr_object()!");
+		err_Inform("Unknown Object-Type in wr_object()!");
 		break;
 	}
 tail:
@@ -584,7 +584,7 @@ void d3_SaveFloor(void* s, char* o)
 		);
 		buf = m_alloc(((D3_FLOOR_TL*) o)->heightGridSide * ((D3_FLOOR_TL*) o)->heightGridSide * 4, "!d3:LOfs");
 		vfs_WriteArray((int) s, ((D3_FLOOR_TL*) o)->heightGridSide * 4, ((D3_FLOOR_TL*) o)->heightGridSide, (int) buf);
-		m_FreeTracked(buf);
+		m_free_debug(buf);
 		vfs_WriteByte(s, ((D3_FLOOR_TL*) o)->waterHeightMap.s32 != 0);
 		if (((D3_FLOOR_TL*) o)->waterHeightMap.s32 != 0) {
 			vfs_WriteInt(s, ((D3_FLOOR_TL*) o)->waterRegionCount);
@@ -740,7 +740,7 @@ void d3_SaveSceneFile(char* name, void* stream)
 	d3_EnumObjectsUniverse(d3_ActiveScene, 0, 0x18, (void*) d3_WriteSceneObjectCallback, s);
 	vfs_WriteByte(s, 0);
 	if (stream == 0) {
-		CloseVfsStream(s);
+		vfs_fclose(s);
 	}
 	d3_SceneRenderLock--;
 }
@@ -817,7 +817,7 @@ void d3_LoadSceneHeaderAndObjects(const char* name, void* stream)
 		}
 	}
 	if (stream == 0) {
-		CloseVfsStream(s);
+		vfs_fclose(s);
 	}
 }
 #endif
@@ -924,6 +924,6 @@ void d3_SaveScene(const char* name, void* stream)
 	}
 	d3_WriteEventTable(s, (void*) ((SCENE_CONFIG*) d3_ActiveScene)->x3c8);
 	if (stream == 0) {
-		CloseVfsStream(s);
+		vfs_fclose(s);
 	}
 }

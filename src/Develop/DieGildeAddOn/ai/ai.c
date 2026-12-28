@@ -180,11 +180,11 @@ int gm_LookupEntityRecordById(int);
 #endif
 void gm_AddObjekt(int p1, int p2, int p3);
 void gm_KillSpieler(int index, int param);
-void* gm_NextEntityQueryMatch(void);
+void* gm_fn_Objekt(void);
 int* gm_LookupWeaponSpec(int);
 
 #if !defined(REBREW_SERVER)
-unsigned int vfs_ReadData(char* buf, unsigned int size, unsigned int count, void* f);
+unsigned int vfs_fread(char* buf, unsigned int size, unsigned int count, void* f);
 void ahm_ShufflePlayerPrototypes(void);
 int ahm_FindObjektByObName(char* name);
 char* ahm_GetWorkshopOwner(char* building);
@@ -192,7 +192,7 @@ int cm_SendAllocAlchemist(AHM_ALLOC_ALCHEMIST_MSG* message);
 int cm_RequestAhmCommand(AHM_COMMAND_MSG* message);
 #endif
 int ahm_CountActiveSlots(char* entity);
-unsigned short* gm_QueryEntities(int, int, ...);
+unsigned short* gm_ff_Objekt(int, int, ...);
 void init_SpawnBuildingCharacter(int, int, int, int, int);
 void ch_AssignHeadIcon(unsigned short*);
 

@@ -120,7 +120,7 @@
         "gm_LookupEntityRecordById",
         "ahm_ConsumeEssenceCapacity",
         "gm_AddTime",
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "he_AssignActionSlot",
         "d3snd_PlayWorkerOrderVoice"
       ],
@@ -194,7 +194,7 @@
         "completed = 1"
       ],
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "he_NotifyAlchemistEssence",
         "ahm_RequestApplyColorComponent",
         "he_AssignActionSlot",

@@ -324,8 +324,8 @@
       "to": "rejected",
       "guard": "rooms >= limit",
       "calls": [
-        "gm_QueryEntities",
-        "gm_NextEntityQueryMatch"
+        "gm_ff_Objekt",
+        "gm_fn_Objekt"
       ],
       "returns": "0",
       "src": "ai_StartRaumKaufen:49",

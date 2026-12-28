@@ -44,7 +44,7 @@ extern unsigned short gm_RandomMod(unsigned short range);
 #endif
 unsigned int gm_AllocSpieler(int p1, int p2, int p3, int p4, int p5, int p6, int p7, int p8);
 /* Worker role byte in each entity slot. */
-unsigned short* gm_QueryEntities(int, int, ...);
+unsigned short* gm_ff_Objekt(int, int, ...);
 
 #if !defined(REBREW_SERVER)
 int gm_ShapeBankIndex = 0;
@@ -730,7 +730,7 @@ int shp_CreateSpriteFromSurface(int originX, int originY, int width, int height,
 typedef struct Shape Shape;
 typedef struct Bank Bank;
 int d2_AppendShapeToBank(Shape* shape, Bank* bank);
-void m_FreeTracked(void*);
+void m_free_debug(void*);
 void gfx_KillSurface(int h);
 char* m_alloc(int size, char* tag);
 float gm_GetEntityAge(int);
@@ -2114,7 +2114,7 @@ int gm_CollectCityTaxOffers(unsigned short id, GM_TAX_SLOTS* s, unsigned char fl
 		s->amount[i] = offer.value;
 		if (flags & 1) {
 			p = gm_GetGuildHall(1);
-			p = (char*) gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x115);
+			p = (char*) gm_ff_Objekt(*(int*) (p + 0x5d), 2, 6, 0, 0x115);
 			cm_RequestTransferCurrencyNoKill(
 				*(int*) (p + 2),
 				((TaxOffersObj*) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[id])->owner,
@@ -2172,7 +2172,7 @@ int gm_ApplySteuerLaw0aToSlots(unsigned short id, GM_TAX_SLOTS* slots, unsigned 
 		slots->amount[i] = offer.value;
 		if (flags & 1) {
 			treasury = gm_GetGuildHall(1);
-			treasury = (char*) gm_QueryEntities(*(int*) (treasury + 0x5d), 2, 6, 0, 0x115);
+			treasury = (char*) gm_ff_Objekt(*(int*) (treasury + 0x5d), 2, 6, 0, 0x115);
 			cm_RequestTransferCurrencyNoKill(
 				*(int*) (treasury + 2),
 				(*&((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[id].entity_id),
@@ -2213,7 +2213,7 @@ int gm_CalcLaw0x0dTaxSlot(unsigned short id, GM_TAX_SLOTS* s, unsigned char flag
 	gm_GetLawEntry(0xd, &offer);
 	amt = offer.value;
 	p = gm_GetGuildHall(1);
-	gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x115);
+	gm_ff_Objekt(*(int*) (p + 0x5d), 2, 6, 0, 0x115);
 	for (i = 0; i < 6; i++) {
 		if (s->used[i] == 0) {
 			break;
@@ -2234,7 +2234,7 @@ int gm_CalcLaw0x0dTaxSlot(unsigned short id, GM_TAX_SLOTS* s, unsigned char flag
 		s->amount[i] = amt;
 		if (flags & 1) {
 			p = gm_GetGuildHall(1);
-			p = (char*) gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x115);
+			p = (char*) gm_ff_Objekt(*(int*) (p + 0x5d), 2, 6, 0, 0x115);
 			if (gm_AccumulateTyped2(&((TaxLaw0x0dObj*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[id]) >= v) {
 				cm_RequestTransferCurrencyNoKill(
 					*(int*) (p + 2),
@@ -2278,7 +2278,7 @@ int gm_CalcLaw0x0cTaxSlot(unsigned short id, GM_TAX_SLOTS* s, unsigned char flag
 	gm_GetLawEntry(0xc, &offer);
 	amt = offer.value;
 	p = gm_GetGuildHall(1);
-	gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x115);
+	gm_ff_Objekt(*(int*) (p + 0x5d), 2, 6, 0, 0x115);
 	n = (*&((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[id].value_1a0) +
 		(*&((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[id].value_1a4);
 	f = n * (amt * 0.01f);
@@ -2300,7 +2300,7 @@ int gm_CalcLaw0x0cTaxSlot(unsigned short id, GM_TAX_SLOTS* s, unsigned char flag
 		s->value[i] = v;
 		if (flags & 1) {
 			p = gm_GetGuildHall(1);
-			p = (char*) gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x115);
+			p = (char*) gm_ff_Objekt(*(int*) (p + 0x5d), 2, 6, 0, 0x115);
 			cm_RequestTransferCurrencyNoKill(
 				*(int*) (p + 2),
 				(*&((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[id].entity_id),
@@ -2586,7 +2586,7 @@ int amt_ProcessPrivilegeIncome(unsigned short id, int pay, void* out_ptr)
 			if (guild_hall == 0) {
 				return 0;
 			}
-			if (gm_QueryEntities(((BUILDING_RECORD*) guild_hall)->object_list_head.s32, 2, 6, 0, 0x115) == 0) {
+			if (gm_ff_Objekt(((BUILDING_RECORD*) guild_hall)->object_list_head.s32, 2, 6, 0, 0x115) == 0) {
 				return 0;
 			}
 			if (out->va != 0) {
@@ -3860,7 +3860,7 @@ char* init_SpawnBuildingCharacter(int id, int type, int sub, int x, int y)
 		return 0;
 	}
 	if (sub != -1) {
-		q = (char*) gm_QueryEntities(((BUILDING_RECORD*) b)->object_list_head.s32, 1, 1, sub);
+		q = (char*) gm_ff_Objekt(((BUILDING_RECORD*) b)->object_list_head.s32, 1, 1, sub);
 		if (q == 0) {
 			return 0;
 		}
@@ -5612,16 +5612,16 @@ unsigned short* sim_StartEntityQueryByType(unsigned char* entity)
 	slot = base + off;
 	cls = *(volatile unsigned char*) slot;
 	if (cls == 1) {
-		result = gm_QueryEntities(*(int*) (entity + 0x5d), 1, 0, 0x12);
+		result = gm_ff_Objekt(*(int*) (entity + 0x5d), 1, 0, 0x12);
 	}
 	else if (cls == 2) {
-		result = gm_QueryEntities(*(int*) (entity + 0x5d), 1, 0, 0x13);
+		result = gm_ff_Objekt(*(int*) (entity + 0x5d), 1, 0, 0x13);
 	}
 	else if (cls == 0x1d) {
-		result = gm_QueryEntities(*(int*) (entity + 0x5d), 1, 0, 0xfd);
+		result = gm_ff_Objekt(*(int*) (entity + 0x5d), 1, 0, 0xfd);
 	}
 	else if (cls == 0x16) {
-		result = gm_QueryEntities(*(int*) (entity + 0x5d), 1, 0, 0x120);
+		result = gm_ff_Objekt(*(int*) (entity + 0x5d), 1, 0, 0x120);
 	}
 	return result;
 }
@@ -5755,12 +5755,7 @@ char* sim_CreateCitizen(
 	}
 	return spiel_ActorSlots.gm_EntitySlotTable + new_entity_slot * 0x21c;
 error:
-	LogMessageInternal(
-		"D:\\Develop\\DieGildeAddOn\\game\\sim.c",
-		0x127d,
-		"sim_CreateCitizen(): could not alloc spieler",
-		1
-	);
+	err_DoLog("D:\\Develop\\DieGildeAddOn\\game\\sim.c", 0x127d, "sim_CreateCitizen(): could not alloc spieler", 1);
 	return (void*) 0;
 }
 #else
@@ -5846,12 +5841,7 @@ void sim_WalkDirectory(char* dir, int arg, void (*visit)(char* path))
 	h = _findfirst(path, &fd);
 	if (h == -1) {
 		/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
-		LogMessageInternal(
-			"D:\\Develop\\DieGildeAddOn\\game\\sim.c",
-			__LINE__,
-			"sim_WalkDirectory(): Can't open directory",
-			1
-		);
+		err_DoLog("D:\\Develop\\DieGildeAddOn\\game\\sim.c", __LINE__, "sim_WalkDirectory(): Can't open directory", 1);
 		return;
 	}
 	do {
@@ -5939,7 +5929,7 @@ void sim_LoadBmpShape(char* path)
 	sprite = shp_CreateSpriteFromSurface(0, 0, packed_dimensions & 0xffff, packed_dimensions >> 16, surface, 0, 1);
 	if (sprite != 0) {
 		d2_AppendShapeToBank((Shape*) sprite, (Bank*) gm_ShapeBankIndex);
-		m_FreeTracked((void*) sprite);
+		m_free_debug((void*) sprite);
 		strcpy(gm_HeadIconEntries + gm_HeadIconCount * 0x30, strrchr(path, '\\') + 1);
 		extension = strrchr(gm_HeadIconEntries + gm_HeadIconCount * 0x30, '.');
 		if (extension != 0) {
@@ -5991,7 +5981,7 @@ void init_LoadCharacterNames(void)
 void gm_FreeHeadIconTable(void)
 {
 	if (*(int*) &gm_HeadIconEntries != 0) {
-		m_FreeTracked((void*) *(int*) &gm_HeadIconEntries);
+		m_free_debug((void*) *(int*) &gm_HeadIconEntries);
 		*(int*) &gm_HeadIconEntries = 0;
 	}
 }
@@ -6003,7 +5993,7 @@ void gm_FreeHeadIconTable(void)
 	int h;
 	h = *(int*) &gm_HeadIconEntries;
 	if (h != 0) {
-		m_FreeTracked((void*) h);
+		m_free_debug((void*) h);
 		*(int*) &gm_HeadIconEntries = 0;
 	}
 }

@@ -612,7 +612,7 @@ typedef struct STUDIUM_STAT_VALUES {
 
 unsigned short gm_RandomMod(int n);
 int gm_CheckPrivilege(int, void*, void*);
-void* gm_QueryEntities(int, int, int, int);
+void* gm_ff_Objekt(int, int, int, int);
 int he_StartHandlungSearch(int, int, int, int, int);
 extern void cm_SendCopyEntityData(void*);
 AI_STAT_RECORD gm_GetStatRecord(int id);
@@ -630,7 +630,7 @@ extern int ai_SelectPrivilegeAction(int a1, int e, int a3, void* in, void* out);
 void* gm_FindRecordById(unsigned int);
 void* gm_SearchTable67(unsigned int);
 int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
-OBJECT_INSTANCE* gm_NextEntityQueryMatch(void);
+OBJECT_INSTANCE* gm_fn_Objekt(void);
 int gm_CalcBuildingRepairCost(char*, int);
 void* gm_StartFilteredEntitySearch(int, ...);
 void* gm_FindNextFilteredEntity(void);
@@ -1025,7 +1025,7 @@ int ai_StartBildung(int unused, char* actorEntity, int mode, char* out1, char* o
 		else {
 			slot = (sel == 3) ? 0x17 : 0x14;
 		}
-		if (gm_QueryEntities(*(int*) (*(char**) (actorEntity + 0x170) + 0x5d), 1, 0, slot) == 0) {
+		if (gm_ff_Objekt(*(int*) (*(char**) (actorEntity + 0x170) + 0x5d), 1, 0, slot) == 0) {
 			u.msg.extra.mode = 2;
 			u.msg.extra.f1 = slot;
 			u.msg.extra.f2 = 1;
@@ -1258,7 +1258,7 @@ int ai_StartBildungBeruf(int unused, char* obj, int busy, int* action_request, i
 			else {
 				kind = (sel == 3) ? 0x17 : 0x14;
 			}
-			r = (int) gm_QueryEntities(*(int*) (*(int*) (obj + 0x170) + 0x5d), 1, 0, kind);
+			r = (int) gm_ff_Objekt(*(int*) (*(int*) (obj + 0x170) + 0x5d), 1, 0, kind);
 			if (r == 0) {
 				u.msg.action.mode = 2;
 				u.msg.action.f1 = kind;
@@ -1452,7 +1452,7 @@ int ai_StartBestechung(int targetSlot, short* ent, int mode, Cmd* out1, Cmd* out
 	}
 	else if (
 		((int (*)(int, int, int, int, int))
-			 gm_QueryEntities)(*(int*) (*(char**) ((char*) ent + 0x170) + 0x5d), 2, 6, 0, 0x14) == 0
+			 gm_ff_Objekt)(*(int*) (*(char**) ((char*) ent + 0x170) + 0x5d), 2, 6, 0, 0x14) == 0
 	) {
 		c1.kind = 2;
 		c1.f1 = 0x14;
@@ -1817,7 +1817,7 @@ int ai_StartBuyObjekt(int actionKind, int unused, int argCount, char* itemCmd, c
 		if (op->kind != 2 && op->kind != 6) {
 			goto done;
 		}
-		if (gm_QueryEntities(rec->children, 1, 0, *(unsigned int*) (itemCmd + 4)) != 0) {
+		if (gm_ff_Objekt(rec->children, 1, 0, *(unsigned int*) (itemCmd + 4)) != 0) {
 			return 0;
 		}
 		ent = gm_SearchTable67(rec->parent_entity_id.u32);
@@ -1844,12 +1844,12 @@ int ai_StartBuyObjekt(int actionKind, int unused, int argCount, char* itemCmd, c
 			return 0;
 		}
 		if (*(unsigned short*) (tbl + i * 4 + 0xa3) != 0) {
-			if (gm_QueryEntities(rec->children, 1, 0, (unsigned int) *(unsigned short*) (tbl + i * 4 + 0xa3)) == 0) {
+			if (gm_ff_Objekt(rec->children, 1, 0, (unsigned int) *(unsigned short*) (tbl + i * 4 + 0xa3)) == 0) {
 				return 0;
 			}
 		}
 		if (*(unsigned short*) (tbl + i * 4 + 0xa5) != 0) {
-			if (gm_QueryEntities(rec->children, 1, 0, (unsigned int) *(unsigned short*) (tbl + i * 4 + 0xa5)) == 0) {
+			if (gm_ff_Objekt(rec->children, 1, 0, (unsigned int) *(unsigned short*) (tbl + i * 4 + 0xa5)) == 0) {
 				return 0;
 			}
 		}
@@ -1859,7 +1859,7 @@ int ai_StartBuyObjekt(int actionKind, int unused, int argCount, char* itemCmd, c
 		if (ent == 0) {
 			return 0;
 		}
-		if (gm_QueryEntities(ent->object_list_head.s32, 1, 0, *(unsigned int*) (itemCmd + 4)) != 0) {
+		if (gm_ff_Objekt(ent->object_list_head.s32, 1, 0, *(unsigned int*) (itemCmd + 4)) != 0) {
 			return 0;
 		}
 		tbl =
@@ -1874,22 +1874,14 @@ int ai_StartBuyObjekt(int actionKind, int unused, int argCount, char* itemCmd, c
 			return 0;
 		}
 		if (*(unsigned short*) (tbl + i * 4 + 0xa3) != 0) {
-			if (gm_QueryEntities(
-					ent->object_list_head.s32,
-					1,
-					0,
-					(unsigned int) *(unsigned short*) (tbl + i * 4 + 0xa3)
-				) == 0) {
+			if (gm_ff_Objekt(ent->object_list_head.s32, 1, 0, (unsigned int) *(unsigned short*) (tbl + i * 4 + 0xa3)) ==
+				0) {
 				return 0;
 			}
 		}
 		if (*(unsigned short*) (tbl + i * 4 + 0xa5) != 0) {
-			if (gm_QueryEntities(
-					ent->object_list_head.s32,
-					1,
-					0,
-					(unsigned int) *(unsigned short*) (tbl + i * 4 + 0xa5)
-				) == 0) {
+			if (gm_ff_Objekt(ent->object_list_head.s32, 1, 0, (unsigned int) *(unsigned short*) (tbl + i * 4 + 0xa5)) ==
+				0) {
 				return 0;
 			}
 		}
@@ -2046,12 +2038,12 @@ int ai_StartRaumKaufen(int unused, char* entity, int mode, char* itemReq, char* 
 	}
 	i = 0;
 	limit = &((BUILDING_LIMIT_VIEW*) gm_QueryBaseRegistry.lpGebaeudePROT)[building->type.u8];
-	ent = gm_QueryEntities(building->object_list_head.s32, 1, 4, 2);
+	ent = gm_ff_Objekt(building->object_list_head.s32, 1, 4, 2);
 	while (ent != 0) {
 		if (*ent != 0xfd) {
 			i++;
 		}
-		ent = (unsigned short*) gm_NextEntityQueryMatch();
+		ent = (unsigned short*) gm_fn_Objekt();
 	}
 	if (i >= limit->x21) {
 		return 0;
@@ -3205,8 +3197,7 @@ int ai_StartSabotieren(int who, char* entity, int busy, Msg_ai_StartSabotieren* 
 		}
 	}
 	else if (
-		((int (*)(int, int, int, int, int))
-			 gm_QueryEntities)(*(int*) (*(int*) (entity + 0x170) + 0x5d), 2, 6, 0, 0x14) == 0
+		((int (*)(int, int, int, int, int)) gm_ff_Objekt)(*(int*) (*(int*) (entity + 0x170) + 0x5d), 2, 6, 0, 0x14) == 0
 	) {
 		b1.kind = 2;
 		b1.a = 0x14;
@@ -3427,8 +3418,7 @@ int ai_StartBeatUp(int unused0, char* e, int busy, AI_BEATUP_MSG* out1, AI_BEATU
 		}
 	}
 	else if (
-		((unsigned short* (*)(int, int, ...))
-			 gm_QueryEntities)(*(int*) (*(char**) (e + 0x170) + 0x5d), 2, 6, 0, 0x14) == 0
+		((unsigned short* (*)(int, int, ...)) gm_ff_Objekt)(*(int*) (*(char**) (e + 0x170) + 0x5d), 2, 6, 0, 0x14) == 0
 	) {
 		msg0.type = 2;
 		msg0.a = 0x14;
@@ -3584,7 +3574,7 @@ int ai_RunBuergerrecht(char* entity)
 	if (s == 0) {
 		return 0;
 	}
-	r = ((OBJECT_INSTANCE * (*)(int, ...)) gm_QueryEntities)(s->object_list_head.s32, 2, 6, 0, 0x115);
+	r = ((OBJECT_INSTANCE * (*)(int, ...)) gm_ff_Objekt)(s->object_list_head.s32, 2, 6, 0, 0x115);
 	if (r == 0) {
 		return 0;
 	}
@@ -3804,7 +3794,7 @@ int ai_RunUseObjectMilitary(char* e, int* p, int* q)
 	unsigned short* s;
 	Req r;
 
-	s = gm_QueryEntities(*(int*) (e + 0x178), 1, 1, p[1]);
+	s = gm_ff_Objekt(*(int*) (e + 0x178), 1, 1, p[1]);
 	if (!s) {
 		return 0;
 	}
@@ -3990,7 +3980,7 @@ int ai_RunUseObjectAnsehen(char* e, int* p, int* q)
 	unsigned short* s;
 	Req r;
 
-	s = gm_QueryEntities(*(int*) (e + 0x178), 1, 1, p[1]);
+	s = gm_ff_Objekt(*(int*) (e + 0x178), 1, 1, p[1]);
 	if (!s) {
 		return 0;
 	}
@@ -4108,7 +4098,7 @@ int ai_RunUseObjectAps(char* ctx, int* arg)
 	float t;
 	UseObjectQuery q;
 
-	e = gm_QueryEntities(*(int*) (ctx + 0x178), 1, 1, arg[1]);
+	e = gm_ff_Objekt(*(int*) (ctx + 0x178), 1, 1, arg[1]);
 	r = 0;
 	if (!e) {
 		return r;
@@ -4212,7 +4202,7 @@ int ai_RunEducationObject(char* entity, int* action)
 	unsigned short* slot;
 	Req req;
 
-	slot = gm_QueryEntities(*(int*) (entity + 0x178), 1, 1, action[1]);
+	slot = gm_ff_Objekt(*(int*) (entity + 0x178), 1, 1, action[1]);
 	if (!slot) {
 		return 0;
 	}
@@ -4312,7 +4302,7 @@ int ai_RunUseObjectUnversehrtheit(char* entity, int* args)
 	unsigned short* item;
 	Req req;
 
-	item = gm_QueryEntities(*(int*) (entity + 0x178), 1, 1, args[1]);
+	item = gm_ff_Objekt(*(int*) (entity + 0x178), 1, 1, args[1]);
 	if (!item) {
 		return 0;
 	}
@@ -4516,7 +4506,7 @@ int ai_RunUseDynastyObject(char* entity, int* itemReq, int* targetReq)
 	unsigned short* item;
 	Req req;
 
-	item = gm_QueryEntities(*(int*) (entity + 0x178), 1, 1, itemReq[1]);
+	item = gm_ff_Objekt(*(int*) (entity + 0x178), 1, 1, itemReq[1]);
 	if (!item) {
 		return 0;
 	}
@@ -4726,7 +4716,7 @@ int ai_RunUseObjectGemeinheit(char* e, int* p, int* q)
 	unsigned short* s;
 	Req r;
 
-	s = gm_QueryEntities(*(int*) (e + 0x178), 1, 1, p[1]);
+	s = gm_ff_Objekt(*(int*) (e + 0x178), 1, 1, p[1]);
 	if (!s) {
 		return 0;
 	}
@@ -4865,7 +4855,7 @@ int ai_RunSecurityObject(char* e, int* p)
 	unsigned short* s;
 	Req r;
 
-	s = gm_QueryEntities(*(int*) (e + 0x178), 1, 1, p[1]);
+	s = gm_ff_Objekt(*(int*) (e + 0x178), 1, 1, p[1]);
 	if (!s) {
 		return 0;
 	}
@@ -4951,7 +4941,7 @@ int ai_RunUseParfuem(char* actor, int* itemArgs, int* animData)
 	unsigned short* slot;
 	Req req;
 
-	slot = gm_QueryEntities(*(int*) (actor + 0x178), 1, 1, itemArgs[1]);
+	slot = gm_ff_Objekt(*(int*) (actor + 0x178), 1, 1, itemArgs[1]);
 	if (!slot) {
 		return 0;
 	}
@@ -5038,7 +5028,7 @@ int ai_RunUseTrank(char* entity, int* args, int* ctx)
 	unsigned short* s;
 	Req r;
 
-	s = gm_QueryEntities(*(int*) (entity + 0x178), 1, 1, args[1]);
+	s = gm_ff_Objekt(*(int*) (entity + 0x178), 1, 1, args[1]);
 	if (!s) {
 		return 0;
 	}
@@ -5163,7 +5153,7 @@ int ai_StartObjektKaufen(int unusedParam, int actor, int k, char* it, char* out)
 	if (k == 2 && it[0] == 2) {
 		g = gm_FindCityItemHolder(*(int*) (it + 4));
 		if (g) {
-			s = gm_QueryEntities(((OBJECT_INSTANCE*) g)->children, 1, 0, *(int*) (it + 4));
+			s = gm_ff_Objekt(((OBJECT_INSTANCE*) g)->children, 1, 0, *(int*) (it + 4));
 			if (s && gm_GetMsgField(g, s) >= 1) {
 				n = gm_GetSeasonTreasury((short*) actor, gm_ActiveTownIndex);
 				if (*(float*) (it + 0x14) > 0.0f && *(float*) (it + 0x14) < 1.0f) {
@@ -5299,7 +5289,7 @@ int ai_RunAblassKaufen(int entityArg, char* purchaseReq, char* commandArg)
 	if (rec->slot_index.u16 == 0xffff) {
 		return 0;
 	}
-	itemMatch = ((int (*)(int, int, int, int, int)) gm_QueryEntities)(rec->object_list_head.s32, 2, 6, 0, 0xf2);
+	itemMatch = ((int (*)(int, int, int, int, int)) gm_ff_Objekt)(rec->object_list_head.s32, 2, 6, 0, 0xf2);
 	cmd = *(unsigned char*) commandArg;
 	if (cmd == 0x12) {
 		n = *(int*) (purchaseReq + 0x10);
@@ -5457,7 +5447,7 @@ int ai_StartDrohen(int unusedContext, unsigned short* actor, int phaseFlag, int*
 		}
 		else if (
 			((unsigned short* (*)(int, int, ...))
-				 gm_QueryEntities)(*(int*) (*(char**) (p + 0x170) + 0x5d), 2, 6, 0, 0x15) == 0
+				 gm_ff_Objekt)(*(int*) (*(char**) (p + 0x170) + 0x5d), 2, 6, 0, 0x15) == 0
 		) {
 			*(unsigned char*) primary_command = 2;
 			primary_command[1] = 0x15;
@@ -5583,8 +5573,7 @@ int ai_StartPamphlete(int unused_method, char* e, int busy, Msg_ai_StartPamphlet
 		}
 	}
 	else if (
-		((char* (*)(int, int, int, int, int) ) gm_QueryEntities)(*(int*) (*(int*) (e + 0x170) + 0x5d), 2, 6, 0, 0x15) ==
-		0
+		((char* (*)(int, int, int, int, int) ) gm_ff_Objekt)(*(int*) (*(int*) (e + 0x170) + 0x5d), 2, 6, 0, 0x15) == 0
 	) {
 		a.type = 2;
 		a.a = 0x15;
@@ -5658,8 +5647,8 @@ int ai_StartAnschwaerzen(int unused_method, char* ent, int selection_mode, Blk24
 		}
 		goto fill;
 	}
-	if (((unsigned short* (*)(int, int, ...))
-			 gm_QueryEntities)(*(int*) (*(char**) (ent + 0x170) + 0x5d), 2, 6, 0, 0x15) == 0) {
+	if (((unsigned short* (*)(int, int, ...)) gm_ff_Objekt)(*(int*) (*(char**) (ent + 0x170) + 0x5d), 2, 6, 0, 0x15) ==
+		0) {
 		b1.kind = 2;
 		b1.a = 0x15;
 		b1.b = 1;
@@ -5953,7 +5942,7 @@ int ai_StartBuergermeister(
 	if (r == 0) {
 		return 0;
 	}
-	r = ((int (*)(int, int, int, int, int)) gm_QueryEntities)(*(int*) (r + 0x5d), 2, 6, 0, 0x115);
+	r = ((int (*)(int, int, int, int, int)) gm_ff_Objekt)(*(int*) (r + 0x5d), 2, 6, 0, 0x115);
 	method_or_treasury = gm_SumQueryEntryValues(*(int*) (r + 0x14), gm_ActiveTownIndex);
 	gm_GetCityStatsSummary((char*) buf);
 	e = spiel_BuildingStateData.lpGebaeudeINST;
@@ -6221,8 +6210,7 @@ int ai_StartBuergermeisterRathaus(
 	if (q == 0) {
 		return 0;
 	}
-	query_result =
-		((OBJECT_INSTANCE * (*)(int, int, int, int, int) ) gm_QueryEntities)(*(int*) (q + 0x5d), 2, 6, 0, 0x115);
+	query_result = ((OBJECT_INSTANCE * (*)(int, int, int, int, int) ) gm_ff_Objekt)(*(int*) (q + 0x5d), 2, 6, 0, 0x115);
 	query_value = gm_SumQueryEntryValues(query_result->children, gm_ActiveTownIndex);
 	if (!(*(unsigned char*) (q + 0x5a) & 4)) {
 		if (q[0x5c] < gm_RandomMod(0x40) + 0x25) {
@@ -6541,7 +6529,7 @@ int ai_StartBaumeister(OBJECT_INSTANCE* building, char* e, int phaseFlag, Blk24*
 		return 0;
 	}
 	building = ((OBJECT_INSTANCE * (*)(int, int, int, int, int) )
-					gm_QueryEntities)(((BUILDING_RECORD*) q)->object_list_head.s32, 2, 6, 0, 0x115);
+					gm_ff_Objekt)(((BUILDING_RECORD*) q)->object_list_head.s32, 2, 6, 0, 0x115);
 	val = gm_SumQueryEntryValues(building->children, gm_ActiveTownIndex);
 	if (val < (gm_RandomMod(3000) + 1000) * 32) {
 		return 0;
@@ -7213,7 +7201,7 @@ int ai_StartStammtisch(int busy, unsigned short* self, int pending, Act* out, Ac
 	while (count < 4 && n != 0) {
 		e = (Rec*) (spiel_BuildingStateData.lpGebaeudeINST + idx * sizeof(Rec));
 		if (e->type == 0x37 && e->owner != 0xffff && e->owner != *self) {
-			r = ((char* (*)(int, int, int, int, int) ) gm_QueryEntities)(e->x5d, 2, 6, 0, 0x12d);
+			r = ((char* (*)(int, int, int, int, int) ) gm_ff_Objekt)(e->x5d, 2, 6, 0, 0x12d);
 			if (r != 0) {
 				cand[count] = e;
 				res[count] = r;
@@ -8083,7 +8071,7 @@ int ai_StartUpgradeZunft(
 		return 0;
 	}
 	item = ((OBJECT_INSTANCE * (*)(int, int, int, int, int) )
-				gm_QueryEntities)(guild_building->object_list_head.s32, 2, 6, 0, 0x142);
+				gm_ff_Objekt)(guild_building->object_list_head.s32, 2, 6, 0, 0x142);
 	price = gm_SumQueryEntryValues(item->children, gm_ActiveTownIndex);
 	condition_pct = guild_building->condition_percent.c;
 	if (condition_pct < gm_RandomMod(0x10) + 0x32 && !(guild_building->state_flags.c[0] & 4)) {

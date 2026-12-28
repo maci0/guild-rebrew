@@ -393,8 +393,8 @@ BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
 BUILDING_RECORD* gm_FindNextFilteredEntity(void);
 int gm_CalculateGebaeudeValue(void*, int);
 void* gm_GetGuildHall(int);
-void* gm_QueryEntities(int, int, ...);
-void* gm_NextEntityQueryMatch(void);
+void* gm_ff_Objekt(int, int, ...);
+void* gm_fn_Objekt(void);
 void cm_SendCopyEntityData(void*);
 void cm_RequestCopyEntityData(int, int, int, int);
 void cm_RequestTransferCurrencyNoKill(int, int, int, int);
@@ -1643,18 +1643,18 @@ int hst_HandleStadtkasse(int unused1, int unused2, int unused3, char* token_text
 	if (e == 0) {
 		return 0;
 	}
-	e = gm_QueryEntities(*(int*) ((char*) e + 0x5d), 2, 6, 0, 0x115);
+	e = gm_ff_Objekt(*(int*) ((char*) e + 0x5d), 2, 6, 0, 0x115);
 	if (e == 0) {
 		return 0;
 	}
-	e = gm_QueryEntities(*(int*) ((char*) e + 0x14), 1, 5);
+	e = gm_ff_Objekt(*(int*) ((char*) e + 0x14), 1, 5);
 	while (e != 0) {
 		k = *(unsigned short*) e;
 		if (((OBJECT_PROTOTYPE*) (*(int*) &lpObjektePROT))[k].kind == 9) {
 			v = *(int*) ((char*) e + 0xe);
 			break;
 		}
-		e = gm_NextEntityQueryMatch();
+		e = gm_fn_Objekt();
 	}
 	{
 		char* p;
@@ -2496,11 +2496,11 @@ int hst_CmdStadtkasse(int unused1, int unused2, char* argText)
 		if (e == 0) {
 			return 0;
 		}
-		q = gm_QueryEntities(((BUILDING_RECORD*) e)->object_list_head.s32, 2, 6, 0, 0x115);
+		q = gm_ff_Objekt(((BUILDING_RECORD*) e)->object_list_head.s32, 2, 6, 0, 0x115);
 		if (q == 0) {
 			return 0;
 		}
-		item = gm_QueryEntities(q->children, 1, 5);
+		item = gm_ff_Objekt(q->children, 1, 5);
 		if (item == 0) {
 			return 1;
 		}
@@ -2509,7 +2509,7 @@ int hst_CmdStadtkasse(int unused1, int unused2, char* argText)
 			if (type == 9) {
 				break;
 			}
-			item = gm_NextEntityQueryMatch();
+			item = gm_fn_Objekt();
 			if (item == 0) {
 				return 1;
 			}
@@ -2545,7 +2545,7 @@ int hst_HandleVermoegenSteuer(int sel, int id, char* arg)
 	if (city == 0) {
 		return 0;
 	}
-	obj = gm_QueryEntities(((BUILDING_RECORD*) city)->object_list_head.s32, 2, 6, 0, 0x115);
+	obj = gm_ff_Objekt(((BUILDING_RECORD*) city)->object_list_head.s32, 2, 6, 0, 0x115);
 	if (obj == 0) {
 		return 0;
 	}

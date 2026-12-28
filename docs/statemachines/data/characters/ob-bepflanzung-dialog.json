@@ -34,7 +34,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_QueryEntities found the building's record."
+      "doc": "gm_ff_Objekt found the building's record."
     },
     {
       "name": "form_ok",
@@ -229,7 +229,7 @@
       "event": "open",
       "guard": "!building_found",
       "calls": [
-        "gm_QueryEntities"
+        "gm_ff_Objekt"
       ],
       "src": "0x005c53bb",
       "doc": "No building belongs to the plot, so the tool does not open."
@@ -257,7 +257,7 @@
         "fee = 0"
       ],
       "calls": [
-        "gm_NextEntityQueryMatch",
+        "gm_fn_Objekt",
         "d2_SetFormVisibility",
         "d2_SetForm",
         "d2_AddElementToWindow",

@@ -153,7 +153,7 @@ void sb_Exit(void)
 {
 	sb_UnloadAll();
 	if ((*(int*) &sb_Voices) != 0) {
-		m_FreeTracked((void*) (*(int*) &sb_Voices));
+		m_free_debug((void*) (*(int*) &sb_Voices));
 		(*(int*) &sb_Voices) = 0;
 	}
 	if (sb_WaveDriver != 0) {
@@ -616,7 +616,7 @@ int sb_FreeMem(int required_bytes)
 				MemUsed +=
 					-(int) sizeof(SB_SAMPLE_BLOCK_HEADER) - sample_slot->loaded_payload->sample_data_or_group_size.s32;
 			}
-			m_FreeTracked(sample_slot->loaded_payload);
+			m_free_debug(sample_slot->loaded_payload);
 			sample_slot->loaded_payload = 0;
 		}
 		else if (sb_MaxSampleMemory - MemUsed < required_bytes) {
@@ -736,7 +736,7 @@ int sb_LoadEntry(char* sample_bank, SB_BANK_SAMPLE_SLOT* sample_slot)
 										   (int) sizeof(SB_SAMPLE_BLOCK_HEADER);
 							}
 							else {
-								m_FreeTracked(loaded_block);
+								m_free_debug(loaded_block);
 								loaded_block = 0;
 								result = -1;
 							}
@@ -802,7 +802,7 @@ int sb_LoadEntry(char* sample_bank, SB_BANK_SAMPLE_SLOT* sample_slot)
 							);
 						}
 						else {
-							m_FreeTracked(loaded_block);
+							m_free_debug(loaded_block);
 							loaded_block = 0;
 							result = -1;
 						}
@@ -890,7 +890,7 @@ SB_SAMPLE_BANK* sb_LoadSampleBank(char* bank_name, int preload_samples)
 						}
 					}
 					else {
-						m_FreeTracked(bank);
+						m_free_debug(bank);
 						bank = 0;
 					}
 				}
@@ -1020,7 +1020,7 @@ found:
 					MemUsed += -(int) sizeof(SB_SAMPLE_BLOCK_HEADER) -
 							   bank->sample_slots[release.sample_index].loaded_payload->sample_data_or_group_size.s32;
 				}
-				m_FreeTracked((void*) (int) bank->sample_slots[release.sample_index].loaded_payload);
+				m_free_debug((void*) (int) bank->sample_slots[release.sample_index].loaded_payload);
 				bank->sample_slots[release.sample_index].loaded_payload = 0;
 				bank->sample_slots[release.sample_index].loaded_payload = 0;
 			}
@@ -1034,7 +1034,7 @@ found:
 		release.file_path,
 		MemUsed
 	);
-	m_FreeTracked((void*) (int) bank);
+	m_free_debug((void*) (int) bank);
 done:
 	return result;
 }
@@ -1082,7 +1082,7 @@ void sb_UnloadAll(void)
 						MemUsed += -(int) sizeof(SB_SAMPLE_BLOCK_HEADER) -
 								   bank->sample_slots[sample_index].loaded_payload->sample_data_or_group_size.s32;
 					}
-					m_FreeTracked((void*) (int) bank->sample_slots[sample_index].loaded_payload);
+					m_free_debug((void*) (int) bank->sample_slots[sample_index].loaded_payload);
 					bank->sample_slots[sample_index].loaded_payload = 0;
 					bank->sample_slots[sample_index].loaded_payload = 0;
 				}
@@ -1091,7 +1091,7 @@ void sb_UnloadAll(void)
 		}
 		next_bank = bank->next_bank;
 		MemUsed += -(int) sizeof(SB_SAMPLE_BANK) - bank->sample_count * (int) sizeof(SB_BANK_SAMPLE_SLOT);
-		m_FreeTracked((void*) (int) bank);
+		m_free_debug((void*) (int) bank);
 		bank = next_bank;
 	}
 	sb_BankListHead = 0;
@@ -1955,7 +1955,7 @@ int sbs_DeleteVariation(char* set_name)
 							((SBS_SET_RECORD*) sbs_BankManager)->next_set.p =
 								((SBS_SET_RECORD*) sample_set)->next_set.p;
 						}
-						m_FreeTracked(sample_set);
+						m_free_debug(sample_set);
 						sbs_BankCount++;
 						break;
 					}
@@ -2004,7 +2004,7 @@ int sbs_DeleteSampleFromVariation(char* set_name, char* sample_name)
 					}
 					sample_set->total_sample_file_bytes -= sample_entry->file_size_bytes;
 					((SBS_SET_RECORD*) sbs_BankManager)->total_sample_file_bytes -= sample_entry->file_size_bytes;
-					m_FreeTracked(sample_entry);
+					m_free_debug(sample_entry);
 					sbs_BankCount++;
 					break;
 				}
@@ -2017,7 +2017,7 @@ int sbs_DeleteSampleFromVariation(char* set_name, char* sample_name)
 				next_sample = sample_entry->next_sample;
 				sample_set->total_sample_file_bytes -= sample_entry->file_size_bytes;
 				((SBS_SET_RECORD*) sbs_BankManager)->total_sample_file_bytes -= sample_entry->file_size_bytes;
-				m_FreeTracked(sample_entry);
+				m_free_debug(sample_entry);
 				sbs_BankCount++;
 				sample_entry = (SBS_SAMPLE_ENTRY*) next_sample;
 			}
@@ -2314,7 +2314,7 @@ int sbs_DeleteSample(char* sample_name)
 					}
 					((SBS_SET_RECORD*) sbs_BankManager)->total_sample_file_bytes -=
 						((SBS_SAMPLE_ENTRY*) sample_entry)->file_size_bytes;
-					m_FreeTracked(sample_entry);
+					m_free_debug(sample_entry);
 					sbs_BankCount++;
 					break;
 				}
@@ -2327,7 +2327,7 @@ int sbs_DeleteSample(char* sample_name)
 				next_sample = ((SBS_SAMPLE_ENTRY*) sample_entry)->next_sample;
 				((SBS_SET_RECORD*) sbs_BankManager)->total_sample_file_bytes -=
 					((SBS_SAMPLE_ENTRY*) sample_entry)->file_size_bytes;
-				m_FreeTracked(sample_entry);
+				m_free_debug(sample_entry);
 				sbs_BankCount++;
 				sample_entry = next_sample;
 			}
@@ -3091,7 +3091,7 @@ int sbs_PlaySample(char* name, char* ext)
 		}
 		sfx_InitSample((int) sbs_ActivePreviewSample);
 		if (sbs_PreviewSampleData != 0) {
-			m_FreeTracked(sbs_PreviewSampleData);
+			m_free_debug(sbs_PreviewSampleData);
 			sbs_PreviewSampleData = 0;
 		}
 		strcpy(path, name);
@@ -3127,20 +3127,20 @@ int sbs_PlaySample(char* name, char* ext)
 #endif
 				}
 				else {
-					m_FreeTracked(sbs_PreviewSampleData);
+					m_free_debug(sbs_PreviewSampleData);
 					sbs_PreviewSampleData = 0;
 					result = -1;
 				}
 			}
 			else {
-				m_FreeTracked(sbs_PreviewSampleData);
+				m_free_debug(sbs_PreviewSampleData);
 				sbs_PreviewSampleData = 0;
 				result = -1;
 			}
 			fclose((FILE*) file);
 			return result;
 		}
-		m_FreeTracked(sbs_PreviewSampleData);
+		m_free_debug(sbs_PreviewSampleData);
 		sbs_PreviewSampleData = 0;
 	fail:
 		result = -1;
@@ -3184,7 +3184,7 @@ int sbs_DestroySampleBank(void)
 	if (sbs_BankManager != 0) {
 		sbs_DeleteVariation(0);
 		sbs_DeleteSample(0);
-		m_FreeTracked(sbs_BankManager);
+		m_free_debug(sbs_BankManager);
 		sbs_BankManager = 0;
 		sbs_BankCount = result;
 	}
@@ -3215,7 +3215,7 @@ void sb_ShutdownAudio(void)
 		sbs_ActivePreviewSample = 0;
 	}
 	if (sbs_PreviewSampleData != 0) {
-		m_FreeTracked(sbs_PreviewSampleData);
+		m_free_debug(sbs_PreviewSampleData);
 		sbs_PreviewSampleData = 0;
 	}
 	sb_Exit();

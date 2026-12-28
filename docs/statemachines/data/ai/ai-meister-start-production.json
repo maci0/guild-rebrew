@@ -246,7 +246,7 @@
         "marked = 0"
       ],
       "calls": [
-        "gm_QueryEntities"
+        "gm_ff_Objekt"
       ],
       "doc": "A new pass starts for this Meister.",
       "src": "0x0047ebc0"

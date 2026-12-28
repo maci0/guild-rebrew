@@ -162,7 +162,7 @@
       "to": "skipped",
       "guard": "!file_exists",
       "calls": [
-        "vfs_LookupPath"
+        "vfs_TFindFileAndDir"
       ],
       "doc": "This shop type has no greeting script.",
       "src": "evt_StartShopIntroScript:70"

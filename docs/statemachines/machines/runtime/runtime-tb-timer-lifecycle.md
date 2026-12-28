@@ -79,5 +79,5 @@ stateDiagram-v2
 ## Notes
 
 - tb_Open has no guard against a second start. It would arm another event and overwrite the id.
-- In one-shot mode tb_TimerEvent arms the next event itself and stores the new id in tb_TimerId (tb_TimerEvent:37). If timeSetEvent fails there the id becomes 0 and the clock stops; the client starts the timer periodic (main_InitRuntime:16), so this path is not used.
+- In one-shot mode tb_TimerEvent arms the next event itself and stores the new id in tb_TimerId (tb_TimerEvent:37). If timeSetEvent fails there the id becomes 0 and the clock stops; the client starts the timer periodic (main_InitRuntime:11), so this path is not used.
 - tb_Open: GOLD 0x0042e8c0, GOLDDE 0x0042e8c0, GOLDTL 0x0042dde0 and GOLDDETL 0x00427bb0.

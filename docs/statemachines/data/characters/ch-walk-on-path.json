@@ -226,7 +226,7 @@
       "calls": [
         "d3_RemoveObjectAnimation",
         "ch_AdjustHeightToGround",
-        "m_FreeTracked",
+        "m_free_debug",
         "ch_RemoveQueueEntry"
       ],
       "doc": "The walk animation is removed without a morph and the waypoint buffer is freed.",
@@ -402,7 +402,7 @@
       "guard": "step_result == 4",
       "calls": [
         "ch_FinishAni",
-        "m_FreeTracked",
+        "m_free_debug",
         "ch_RemoveQueueEntry"
       ],
       "src": "ch_UpdateWalkOnPath:95",

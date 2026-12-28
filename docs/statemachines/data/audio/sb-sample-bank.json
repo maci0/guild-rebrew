@@ -176,7 +176,7 @@
       "calls": [
         "fopen",
         "m_alloc",
-        "m_FreeTracked"
+        "m_free_debug"
       ],
       "doc": "The file is missing or short, or the record cannot be allocated. The caller gets 0; a missing file only formats an error text that is never shown.",
       "src": "sb_LoadSampleBank:18"
@@ -260,7 +260,7 @@
       "calls": [
         "sb_GetPlaybackHandleWithEntry",
         "sb_Stop",
-        "m_FreeTracked"
+        "m_free_debug"
       ],
       "doc": "The last user lets go: the bank leaves the list, every voice attached to one of its loaded samples, playing or not, is ended with sb_Stop(voice, 0) and detached, all loaded sound data and the record are freed and MemUsed drops.",
       "src": "sb_UnloadSampleBank:42"
@@ -277,7 +277,7 @@
       "calls": [
         "sb_GetPlaybackHandleWithEntry",
         "sb_Stop",
-        "m_FreeTracked"
+        "m_free_debug"
       ],
       "doc": "At shutdown each bank is freed whatever its reference count, after stopping its voices and freeing its sound data; the list head is cleared.",
       "src": "sb_UnloadAll:18"
@@ -310,7 +310,7 @@
       ],
       "calls": [
         "sb_GetLruEntry",
-        "m_FreeTracked"
+        "m_free_debug"
       ],
       "doc": "The loaded sample played longest ago is freed and MemUsed drops; this repeats until the request fits.",
       "src": "sb_FreeMem:20"

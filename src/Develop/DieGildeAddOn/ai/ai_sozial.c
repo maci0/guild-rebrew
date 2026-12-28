@@ -18,7 +18,7 @@
 #endif
 
 int gm_RandomMod(unsigned short);
-OBJECT_INSTANCE* gm_QueryEntities(int, int, ...);
+OBJECT_INSTANCE* gm_ff_Objekt(int, int, ...);
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
 void gm_ModifyHealth(int, int);
 int gm_SumQueryEntryValues(int list, unsigned char town);
@@ -82,7 +82,7 @@ int ai_StartBlutrache(int action, char* actor, int busy, char* primary_request, 
 	for (i = 0x100; i != 0; i--, building_entry += 0xa9) {
 		if (*building_entry && *(unsigned short*) (building_entry + 0x27) == *(unsigned short*) actor &&
 			((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[*building_entry].category == 0x1f &&
-			gm_QueryEntities(*(int*) (building_entry + 0x5d), 2, 6, 0, 0x27c)) {
+			gm_ff_Objekt(*(int*) (building_entry + 0x5d), 2, 6, 0, 0x27c)) {
 			if (!host_building) {
 				host_building = building_entry;
 				host_extension_count = gm_CountBuildingExtensions((char*) building_entry);
@@ -249,7 +249,7 @@ int ai_StartVerfluchen(int action, unsigned short* entity, int busy, char* out)
 	for (i = 0; i < 0x100; i++, e += 0xa9) {
 		if (e[0] != 0 && *(unsigned short*) (e + 0x27) == *entity &&
 			((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[e[0]].category == 0x1f &&
-			gm_QueryEntities(*(int*) (e + 0x5d), 2, 6, 0, 0x28a) != 0) {
+			gm_ff_Objekt(*(int*) (e + 0x5d), 2, 6, 0, 0x28a) != 0) {
 			if (best == 0) {
 				best = e;
 				best_v = gm_GetBuildingSlotCapacity((char*) e);
@@ -345,7 +345,7 @@ int ai_StartTheater(int action, unsigned short* entity, int busy, char* out)
 		if (kind->category != 0x1f) {
 			continue;
 		}
-		if (gm_QueryEntities(*(int*) (e + 0x5d), 2, 6, 0, 0x27f) == 0) {
+		if (gm_ff_Objekt(*(int*) (e + 0x5d), 2, 6, 0, 0x27f) == 0) {
 			continue;
 		}
 		if (he_HasActiveAction0xa0(e) != 0) {
@@ -448,7 +448,7 @@ int ai_StartEhrerbietung(int action, unsigned short* entity, int busy, char* res
 	for (i = 0; i < 0x100; i++, e += 0xa9) {
 		if (e[0] != 0 && *(unsigned short*) (e + 0x27) == *entity &&
 			((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[e[0]].category == 0x1f &&
-			gm_QueryEntities(*(int*) (e + 0x5d), 2, 6, 0, 0x276) != 0) {
+			gm_ff_Objekt(*(int*) (e + 0x5d), 2, 6, 0, 0x276) != 0) {
 			lim = 0xf00500;
 			if (ai_SelectRankedCandidates(entity, 1, &lim, 0.0f, (unsigned short) gm_RandomMod(0x20) + 25.0f, &id) ==
 				0) {

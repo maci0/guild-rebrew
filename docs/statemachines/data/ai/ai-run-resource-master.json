@@ -345,7 +345,7 @@
         "trade_ran = 0"
       ],
       "calls": [
-        "gm_QueryEntities"
+        "gm_ff_Objekt"
       ],
       "src": "0x0047f6b0",
       "doc": "The pass starts for one raw material Meister."
@@ -392,8 +392,8 @@
         "wish_allowed = 1"
       ],
       "calls": [
-        "gm_QueryEntities",
-        "gm_NextEntityQueryMatch",
+        "gm_ff_Objekt",
+        "gm_fn_Objekt",
         "cm_SendCopyEntityData"
       ],
       "src": "0x0047f938",
@@ -408,8 +408,8 @@
         "wish_allowed = 0"
       ],
       "calls": [
-        "gm_QueryEntities",
-        "gm_NextEntityQueryMatch"
+        "gm_ff_Objekt",
+        "gm_fn_Objekt"
       ],
       "src": "0x0047f890",
       "doc": "The setup finds no matching entry. The latch is set without a message, and the owner wish is ignored in this pass."
@@ -461,7 +461,7 @@
       "calls": [
         "gm_FindCityItemHolder",
         "gm_eval_SlotVoll",
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "ai_CanProduceGood",
         "ai_PlanGoodIngredients"
       ],
@@ -495,7 +495,7 @@
       "calls": [
         "gm_FindCityItemHolder",
         "gm_eval_SlotVoll",
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "ai_CanProduceGood",
         "ai_PlanGoodIngredients"
       ],
@@ -544,7 +544,7 @@
         "flag8 = flag8 && (crop ? (category_b || crop_in_store) : ingredients_in_store)"
       ],
       "calls": [
-        "gm_QueryEntities"
+        "gm_ff_Objekt"
       ],
       "src": "0x0047fd6f",
       "doc": "Rows with flag 8 are checked. A crop in a category 0xb building also gets flag 0x10. A crop elsewhere without a batch in the store swaps flag 8 for 0x10. Another good loses flag 8 when an ingredient request holds less than the recipe amount."

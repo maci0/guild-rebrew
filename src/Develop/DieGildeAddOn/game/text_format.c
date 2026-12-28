@@ -92,7 +92,7 @@ int sprintf(char*, const char*, ...);
 char* io_SelectDelimitedString(char*, int, int);
 #ifndef REBREW_GOLD
 #endif
-void ReportMessage(char*);
+void err_Inform(char*);
 int gm_RandomMod(int);
 void d2_DrawWindow(int, int);
 int d2_ClearWindowChildren(int, int);
@@ -1059,7 +1059,7 @@ int io_AppendText(char* format_selector, ...)
 					break;
 				}
 				if ((*(int*) (windows + window_offset + (IO_WINDOW_CHILD_COUNT))) > 0x40) {
-					ReportMessage("io_Text(): too many icons before redraw!");
+					err_Inform("io_Text(): too many icons before redraw!");
 					text_index += 2;
 					break;
 				}
@@ -1408,7 +1408,7 @@ int io_AppendText(char* format_selector, ...)
 						}
 						break;
 					}
-					ReportMessage("io_Text(): Missing Random-Text (e.g. {r1})...");
+					err_Inform("io_Text(): Missing Random-Text (e.g. {r1})...");
 				}
 				break;
 			case 'D':
@@ -2123,7 +2123,7 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 						}
 					}
 					else {
-						ReportMessage("io_Text(): Missing Random-Text (e.g. {r1})...");
+						err_Inform("io_Text(): Missing Random-Text (e.g. {r1})...");
 					}
 				}
 				break;
@@ -2378,7 +2378,7 @@ int d2_AppendPlaceholderMarkup(int text_id)
 					if (c == 'i' || c == 'c' || c == 'b' || c == 'a' || c == 'n' || c == 't') {
 						if ((*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + window_offset))
 								.icon_count > 0x40) {
-							ReportMessage("io_Text(): too many icons before redraw!");
+							err_Inform("io_Text(): too many icons before redraw!");
 							i += 2;
 							break;
 						}
@@ -2688,7 +2688,7 @@ int d2_AppendPlaceholderMarkup(int text_id)
 							}
 						}
 						else {
-							ReportMessage("io_Text(): Missing Random-Text (e.g. {r1})...");
+							err_Inform("io_Text(): Missing Random-Text (e.g. {r1})...");
 						}
 					}
 					break;

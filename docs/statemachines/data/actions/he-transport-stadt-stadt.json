@@ -20,7 +20,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "The transporter object is found (in the origin or transit object list, by id, or by gm_QueryEntities(0, 2, 7, 1, id))."
+      "doc": "The transporter object is found (in the origin or transit object list, by id, or by gm_ff_Objekt(0, 2, 7, 1, id))."
     },
     {
       "name": "origin_warehouse",
@@ -99,7 +99,7 @@
         "he_PickRandomTransporterDummy",
         "d3_TransformPoint",
         "gm_IsWarehouse",
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_FindRecordById",
         "he_ApplyTransportSpeedModifiers",
         "d3sm_GetObjectSuperMap",
@@ -122,7 +122,7 @@
         "d3_TransformPoint",
         "gm_IsWarehouse",
         "gm_FindRecordById",
-        "gm_QueryEntities"
+        "gm_ff_Objekt"
       ],
       "doc": "The transporter cannot be found: +0xd0 stays 0 but +0xc4 is still set to the transit id, so the next ticks keep looking for it.",
       "src": "0x0055e1a7"
@@ -134,7 +134,7 @@
       "guard": "transporter_found && !busy && (near_target || ticks_over_6)",
       "calls": [
         "gm_StartFilteredEntitySearch",
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "he_ApplyTransportSpeedModifiers",
         "CompareVector3WithinTolerance",
         "cm_RequestChangeBits",
@@ -156,7 +156,7 @@
       "guard": "!(transporter_found && !busy && (near_target || ticks_over_6))",
       "calls": [
         "gm_StartFilteredEntitySearch",
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "he_ApplyTransportSpeedModifiers",
         "CompareVector3WithinTolerance"
       ],

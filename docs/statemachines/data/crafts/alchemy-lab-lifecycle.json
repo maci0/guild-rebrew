@@ -145,7 +145,7 @@
         "gm_ResolveEntityById",
         "gm_RandomMod",
         "gm_RandomQuadratic",
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "init_SpawnBuildingCharacter",
         "ch_AssignHeadIcon",
         "m_alloc",

@@ -158,7 +158,7 @@
         "used = 0"
       ],
       "calls": [
-        "m_FreeTracked"
+        "m_free_debug"
       ],
       "doc": "Clearing the last set slot frees the table.",
       "src": "d3e_RegisterSceneEvent:29"
@@ -179,7 +179,7 @@
         "used = 0"
       ],
       "calls": [
-        "m_FreeTracked"
+        "m_free_debug"
       ],
       "doc": "Scene teardown frees the table whatever slots are set.",
       "src": "d3_ClearSceneState:27"

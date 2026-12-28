@@ -253,7 +253,7 @@
       "to": "c-mode",
       "calls": [
         "gm_GetGuildHall",
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_SumQueryEntryValues",
         "gm_GetCityStatsSummary"
       ],

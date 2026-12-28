@@ -205,7 +205,7 @@
       ],
       "calls": [
         "ch_FinishAni",
-        "m_FreeTracked",
+        "m_free_debug",
         "ch_RemoveQueueEntry"
       ],
       "src": "ch_UpdateWalkOnPath:86",
@@ -274,7 +274,7 @@
         "ret = 0"
       ],
       "calls": [
-        "m_FreeTracked"
+        "m_free_debug"
       ],
       "doc": "The last waypoint is reached but the character is more than 5 units from the exact end position, so it walks straight at it. Yaw target (+0x108) is set to -1.0 and the animation speed to 5.0. In the city after more than 4 retargets flag 0x10 is cleared first, but this call still retargets; ch_WalkOnPath then never finishes the walk on its own (see ch-walk-on-path).",
       "src": "ch_UpdateWalkOnPath:131"
@@ -289,7 +289,7 @@
         "ret = 0"
       ],
       "calls": [
-        "m_FreeTracked",
+        "m_free_debug",
         "d3_SetObjectPosition",
         "ch_PlaceOnGround",
         "ch_FinishAni",

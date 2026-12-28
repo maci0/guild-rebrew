@@ -187,7 +187,7 @@
       ],
       "calls": [
         "sb_LockSample",
-        "m_FreeTracked"
+        "m_free_debug"
       ],
       "doc": "The head sound has finished. Its voice is released and the entry freed.",
       "src": "d3snd_UpdateVoiceQueue:41"
@@ -209,7 +209,7 @@
       ],
       "calls": [
         "sb_LockSample",
-        "m_FreeTracked",
+        "m_free_debug",
         "msx_FadeMasterVolumeIfTrackActive"
       ],
       "doc": "The entry after a fanfare is a mouse click marker. It is dropped unplayed and the music fades back in over 2000 ms. Here it was the last entry, the state falls through to empty.",
@@ -225,7 +225,7 @@
       ],
       "calls": [
         "sb_LockSample",
-        "m_FreeTracked",
+        "m_free_debug",
         "msx_FadeMasterVolumeIfTrackActive"
       ],
       "doc": "The entry after a fanfare is a mouse click marker. It is dropped unplayed and the music fades back in over 2000 ms.",

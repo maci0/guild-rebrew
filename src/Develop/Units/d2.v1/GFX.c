@@ -436,7 +436,7 @@ unsigned char gfx_GetBMPData(const char* bitmapPath, void* pixelBuffer, unsigned
 					memcpy((char*) pixelBuffer + bitmapHeader.biWidth * lastRow, temporaryRow, bitmapHeader.biWidth);
 				}
 			}
-			m_FreeTracked(temporaryRow);
+			m_free_debug(temporaryRow);
 		}
 		return 1;
 	}
@@ -657,7 +657,7 @@ int d2_LoadBmpToSurface(const char* name, GFX_SURFACE* s)
 					}
 				}
 			}
-			m_FreeTracked(buf);
+			m_free_debug(buf);
 			return 1;
 		}
 		fclose(f);
@@ -988,7 +988,7 @@ GFX_SURFACE* gfx_CreateSurface(GFX_SURFACE* pSrc, int flags)
 		loc.dd_DDSOne->vtbl->SetColorKey(loc.dd_DDSOne, 8, &loc.ddck);
 
 		if (loc.dd_DDSOne == 0) {
-			m_FreeTracked(s);
+			m_free_debug(s);
 			return 0;
 		}
 
@@ -1020,14 +1020,14 @@ int gfx_KillSurface(GFX_SURFACE* surface)
 	}
 	if (surface->borrowed == 0) {
 		if (surface->bits != 0) {
-			m_FreeTracked(surface->bits);
+			m_free_debug(surface->bits);
 			surface->bits = 0;
 		}
 		if (surface->handle != 0) {
 			dd_ReleaseSurface(surface->handle);
 		}
 	}
-	m_FreeTracked(surface);
+	m_free_debug(surface);
 	return 1;
 }
 
@@ -1050,7 +1050,7 @@ int gfx_KillSurface(GFX_SURFACE* surface)
 			surface->handle->vtbl->Release(surface->handle);
 		}
 	}
-	m_FreeTracked(surface);
+	m_free_debug(surface);
 	return 1;
 }
 
@@ -2262,7 +2262,7 @@ GFX_SURFACE* gfx_CreateSurface(GFX_SURFACE* src, int flags)
 		if (target != 0) {
 			tex->handle = target;
 			if (target->vtbl->GetSurfaceLevel(target, 0, &tex->level) != 0) {
-				m_FreeTracked(tex);
+				m_free_debug(tex);
 				return 0;
 			}
 		}

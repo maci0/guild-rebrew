@@ -288,7 +288,7 @@ void cm_RequestChangeBits(int, int, int, int, int);
 int gm_CompareGameTime(void* first_time, void* second_time);
 int d2_CreateActionPopupSlot(char*, int, int, char*, int);
 void d3snd_QueueSound(int, int, char*, int, int);
-void* gm_QueryEntities(int container_id, int arg_count, int filter_kind, int filter_word_2, int filter_word_3);
+void* gm_ff_Objekt(int container_id, int arg_count, int filter_kind, int filter_word_2, int filter_word_3);
 extern int gm_GetSeason(int* p);
 extern int gm_GetElapsedMinutes(void* p, void* v);
 extern int gm_GetBuildingTechEffect(void* p, int a, int b);
@@ -314,7 +314,7 @@ void gv_SendSetGraveOwner(int, unsigned char*, int, int);
 char* gm_FindNextFilteredEntity(void);
 int gm_GetEntityRelation(int a, int b);
 char* gm_FindBuildingPrimarySlot(char*);
-char* gm_NextEntityQueryMatch(void);
+char* gm_fn_Objekt(void);
 void he_StartAction0x88(char* u);
 void he_RunHauchDesVerfalls(char* event);
 void he_StartDeathPactPrompt(char* a0);
@@ -1112,7 +1112,7 @@ void he_StartRohstoffsuchen(char* event)
 
 	found = 0;
 	obj = (int) gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) event)->f_10);
-	h = gm_QueryEntities(((BUILDING_RECORD*) obj)->object_list_head.s32, 2, found, 0xfd, 6);
+	h = gm_ff_Objekt(((BUILDING_RECORD*) obj)->object_list_head.s32, 2, found, 0xfd, 6);
 	p = (int*) (event + 0x8c);
 	for (i = 4; i != 0; i--) {
 		q = gm_LookupEntityRecordById(*p);
@@ -1195,7 +1195,7 @@ void he_RunRohstoffsuchen(char* event)
 		search = gm_StartFilteredEntitySearch(1, 1, *(unsigned int*) (event + 0x10));
 		if (search != 0) {
 			row = (char*) &((BUILDING_PROTOTYPE*) ((char*) gm_QueryBaseRegistry.lpGebaeudePROT))[search->type.u8];
-			param = gm_QueryEntities(search->object_list_head.u32, 2, 6, 0, 0x2a);
+			param = gm_ff_Objekt(search->object_list_head.u32, 2, 6, 0, 0x2a);
 			no_matching_inventory_item = (param == 0);
 			if (no_matching_inventory_item) {
 				*(unsigned int*) (event + 0x70) = 0xffffffff;
@@ -1353,7 +1353,7 @@ void he_StartGrabpflege(char* o)
 		r = gm_SearchTable67(((HE_ACTION_RECORD*) o)->f_10);
 		if (r != 0) {
 			q = ((char* (*)(int, int, int, int) )
-					 gm_QueryEntities)(((BUILDING_RECORD*) r)->object_list_head.s32, 1, 0, 0xfd);
+					 gm_ff_Objekt)(((BUILDING_RECORD*) r)->object_list_head.s32, 1, 0, 0xfd);
 			((void (*)(char*, char*, int, char*)) he_AssignActionSlot)(r, q, *x, o);
 			((HE_ACTION_RECORD*) o)->f_ac.s32 = 0;
 			((HE_ACTION_RECORD*) o)->f_b8 = 0x1fe;
@@ -1546,13 +1546,8 @@ int he_StartUpgraden(char* p)
 	if (s != 0 && (s->f_17c.p == 0 || *(unsigned char*) s->f_17c.p != 0x8f) &&
 		(e = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) p)->f_10)) != 0) {
 		if (((HE_ACTION_RECORD*) p)->f_b4.s32 != -1) {
-			v = (int) gm_QueryEntities(
-				((BUILDING_RECORD*) e)->object_list_head.s32,
-				2,
-				6,
-				1,
-				((HE_ACTION_RECORD*) p)->f_b4.s32
-			);
+			v = (int)
+				gm_ff_Objekt(((BUILDING_RECORD*) e)->object_list_head.s32, 2, 6, 1, ((HE_ACTION_RECORD*) p)->f_b4.s32);
 		}
 		*(pos14_7f4c00*) (p + 0x52) = gm_ClockTimestampNow;
 		*(pos14_7f4c00*) (p + 0x44) = gm_ClockTimestampNow;
@@ -1623,7 +1618,7 @@ void he_RunUpgraden(char* e)
 		if (r == 0 || !(r[0x1b4] & 1)) {
 			s = ((
 				char* (*)(int, int, int, int)
-			) gm_QueryEntities)(((BUILDING_RECORD*) q)->object_list_head.s32, 1, 1, ((HE_ACTION_RECORD*) e)->f_b4.s32);
+			) gm_ff_Objekt)(((BUILDING_RECORD*) q)->object_list_head.s32, 1, 1, ((HE_ACTION_RECORD*) e)->f_b4.s32);
 			if (s == 0) {
 				s = gm_SetupEntityQuery(q);
 			}
@@ -2331,19 +2326,18 @@ void he_RunFriedhofStealAction(char* action_record)
 		he_FreeAction(action_record);
 		return;
 	}
-	inventory_container = gm_QueryEntities(target_home_building->object_list_head.s32, 2, 6, 0, 0x2a);
+	inventory_container = gm_ff_Objekt(target_home_building->object_list_head.s32, 2, 6, 0, 0x2a);
 	if (inventory_container == 0) {
 		inventory_container =
-			gm_QueryEntities(target_home_building->object_list_head.s32, 2, 6, (int) inventory_container, 0x116);
+			gm_ff_Objekt(target_home_building->object_list_head.s32, 2, 6, (int) inventory_container, 0x116);
 	}
 	building_primary_object = gm_FindBuildingPrimarySlot((char*) target_home_building);
 	if (inventory_container != 0) {
 		inventory_item_count = 0;
 		memset(inventory_items, 0, sizeof(inventory_items));
-		for (inventory_item =
-				 ((char* (*)()) gm_QueryEntities)(((OBJECT_INSTANCE*) inventory_container)->children, 1, 5);
+		for (inventory_item = ((char* (*)()) gm_ff_Objekt)(((OBJECT_INSTANCE*) inventory_container)->children, 1, 5);
 			 inventory_item != 0;
-			 inventory_item = gm_NextEntityQueryMatch()) {
+			 inventory_item = gm_fn_Objekt()) {
 			inventory_items[inventory_item_count++] = inventory_item;
 		}
 		if (inventory_item_count != 0) {

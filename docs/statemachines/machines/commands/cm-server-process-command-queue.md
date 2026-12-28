@@ -80,16 +80,16 @@ stateDiagram-v2
 | 7 | Handler returned | automatic | `handler_ret == 0 && type == 0x20 && sub == 0xe` | Sync packet stored, not relayed | A sync report succeeded. It only concerns the server's bookkeeping. | `sent_sender = 0`<br>`sent_others = 0` |  | `cm_ProcessCommandQueue:78` |
 | 8 | Handler returned | automatic | `handler_ret == 0` | Relayed to all clients | The handler accepted the command. | `sent_sender = sender_active`<br>`sent_others = 1`<br>`out_type = type` | `srv_PutConnSCommand` | `cm_ProcessCommandQueue:89` |
 | 9 | Handler returned | automatic |  | Rejected | The handler refused the command, for example because the player lacks the money. | `out_type = 2`<br>`sent_sender = sender_active`<br>`sent_others = 0` | `srv_PutConnSCommand` | `cm_ProcessCommandQueue:112` |
-| 10 | Sync packet stored, not relayed | next | `packets > 1` | Examine packet | More packets from this player are waiting. The server looks at the next one. | `packets--` |  | `cm_ProcessCommandQueue:128` |
-| 11 | Sync packet stored, not relayed | next |  | Idle | This player's queue is empty. The server is done with it for this round. | `packets = 0` |  | `cm_ProcessCommandQueue:131` |
-| 12 | Relayed to all clients | next | `packets > 1` | Examine packet | More packets from this player are waiting. The server looks at the next one. | `packets--` |  | `cm_ProcessCommandQueue:128` |
-| 13 | Relayed to all clients | next |  | Idle | This player's queue is empty. The server is done with it for this round. | `packets = 0` |  | `cm_ProcessCommandQueue:131` |
-| 14 | Rejected | next | `packets > 1` | Examine packet | More packets from this player are waiting. The server looks at the next one. | `packets--` |  | `cm_ProcessCommandQueue:128` |
-| 15 | Rejected | next |  | Idle | This player's queue is empty. The server is done with it for this round. | `packets = 0` |  | `cm_ProcessCommandQueue:131` |
-| 16 | Type 0x6a or above | next | `packets > 1` | Examine packet | More packets from this player are waiting. The server looks at the next one. | `packets--` |  | `cm_ProcessCommandQueue:128` |
-| 17 | Type 0x6a or above | next |  | Idle | This player's queue is empty. The server is done with it for this round. | `packets = 0` |  | `cm_ProcessCommandQueue:131` |
-| 18 | Group handling | next | `packets > 1` | Examine packet | More packets from this player are waiting. The server looks at the next one. | `packets--` |  | `cm_ProcessCommandQueue:128` |
-| 19 | Group handling | next |  | Idle | This player's queue is empty. The server is done with it for this round. | `packets = 0` |  | `cm_ProcessCommandQueue:131` |
+| 10 | Sync packet stored, not relayed | next | `packets > 1` | Examine packet | More packets from this player are waiting. The server looks at the next one. | `packets--` |  | `cm_ProcessCommandQueue:123` |
+| 11 | Sync packet stored, not relayed | next |  | Idle | This player's queue is empty. The server is done with it for this round. | `packets = 0` |  | `cm_ProcessCommandQueue:126` |
+| 12 | Relayed to all clients | next | `packets > 1` | Examine packet | More packets from this player are waiting. The server looks at the next one. | `packets--` |  | `cm_ProcessCommandQueue:123` |
+| 13 | Relayed to all clients | next |  | Idle | This player's queue is empty. The server is done with it for this round. | `packets = 0` |  | `cm_ProcessCommandQueue:126` |
+| 14 | Rejected | next | `packets > 1` | Examine packet | More packets from this player are waiting. The server looks at the next one. | `packets--` |  | `cm_ProcessCommandQueue:123` |
+| 15 | Rejected | next |  | Idle | This player's queue is empty. The server is done with it for this round. | `packets = 0` |  | `cm_ProcessCommandQueue:126` |
+| 16 | Type 0x6a or above | next | `packets > 1` | Examine packet | More packets from this player are waiting. The server looks at the next one. | `packets--` |  | `cm_ProcessCommandQueue:123` |
+| 17 | Type 0x6a or above | next |  | Idle | This player's queue is empty. The server is done with it for this round. | `packets = 0` |  | `cm_ProcessCommandQueue:126` |
+| 18 | Group handling | next | `packets > 1` | Examine packet | More packets from this player are waiting. The server looks at the next one. | `packets--` |  | `cm_ProcessCommandQueue:123` |
+| 19 | Group handling | next |  | Idle | This player's queue is empty. The server is done with it for this round. | `packets = 0` |  | `cm_ProcessCommandQueue:126` |
 
 ## Events
 

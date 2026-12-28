@@ -205,7 +205,7 @@
         "he_StartHandlungSearch",
         "he_fn_Handlung",
         "gm_CalcEntityInventoryStats",
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_EquipDuelist",
         "cm_EnqueueStagedPacket"
       ],

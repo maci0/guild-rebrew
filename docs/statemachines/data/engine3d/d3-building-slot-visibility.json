@@ -42,7 +42,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_QueryEntities found the item or room in the viewed building. An ordinary item missing from the item list is also looked up as a room (filter 6) in the building record +0x5d before it is hidden."
+      "doc": "gm_ff_Objekt found the item or room in the viewed building. An ordinary item missing from the item list is also looked up as a room (filter 6) in the building record +0x5d before it is hidden."
     },
     {
       "name": "may_enter",
@@ -130,7 +130,7 @@
         "result = 2"
       ],
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_GetEntityUiFlags",
         "d3_SetSubtreeVisible"
       ],
@@ -145,7 +145,7 @@
         "result = 1"
       ],
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "d3_SetSubtreeVisible"
       ],
       "doc": "The room or object exists but cannot be entered from here: it is shown. Its pick mask +0x224 is set to 0 (no click target) unless it is a kind 2 or 6 object inside a building interior, where the mask is left unchanged.",
@@ -159,7 +159,7 @@
         "result = 1"
       ],
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "d3_SetSubtreeVisible"
       ],
       "doc": "The building owns the item, so its model appears in its slot. For raw goods stacked on a parent slot the code picks which stack to show (d3_UpdateBuildingSlotVisibility:42-120).",
@@ -187,7 +187,7 @@
       ],
       "calls": [
         "gm_FindObjektPrototypeByName",
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "d3_SetSubtreeVisible"
       ],
       "doc": "A no_ node is the stand-in for a missing item, for example bare floor where a machine could stand. It is shown only while the building lacks that item.",

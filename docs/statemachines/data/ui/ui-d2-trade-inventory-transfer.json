@@ -184,7 +184,7 @@
         "moved++"
       ],
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "d2_ClearSelectedControl",
         "gm_RandomFloat01",
         "ob_TransportFromLager"
@@ -268,7 +268,7 @@
         "d2_ClearSelectedControl",
         "gm_RandomFloat01",
         "ob_TransportFromLager",
-        "io_ClearInputState"
+        "ctr_ClearMouseButtons"
       ],
       "doc": "The picked storage goods go to the character, with the same one in four bonus rule as for carts.",
       "src": "0x005bc632"
@@ -280,7 +280,7 @@
       "guard": "cartPicked && !priced && !free",
       "calls": [
         "ResetDisplayCounters",
-        "io_ClearInputState"
+        "ctr_ClearMouseButtons"
       ],
       "doc": "The storage neither buys nor belongs to the player, so the picked cart amounts are only reset.",
       "src": "0x005bcacf"
@@ -330,7 +330,7 @@
         "gm_CheckInventoryCapacity",
         "cm_SendSellObjekt",
         "ResetDisplayCounters",
-        "io_ClearInputState"
+        "ctr_ClearMouseButtons"
       ],
       "doc": "Picked cargo of every free cart goes to the character, as much as the character can carry, at price 0.",
       "src": "0x005bcb82"
@@ -369,7 +369,7 @@
       "event": "done",
       "calls": [
         "ResetDisplayCounters",
-        "io_ClearInputState"
+        "ctr_ClearMouseButtons"
       ],
       "doc": "All counters are cleared and the click is consumed.",
       "src": "0x005bcacf"
@@ -393,7 +393,7 @@
     "Reversed from the native GOLDTL code; src references are native addresses. The C body in the repository mirrors the native control flow and was used as a reading aid.",
     "The three picked flags are inferred names: v38 is the result of the storage grid sync functions, has_cart_selection comes from the cart cargo controls and has_active_item_slots from d2_UpdateActiveItemSlots.",
     "Cart clicks arrive as dialog button actions on the cart control; storage and inventory clicks are tested through d2_HoveredWindow with io_LeftButtonClicked or io_LeftButtonPressed. The cart to inventory case tests the current element against the inventory window id at 0x6abb00.",
-    "cm_SendSellObjekt is called as (target, source, good, amount, town, price) in the other three calls of the C mirror. The native cart to inventory call (0x005bcc4b to 0x005bcc71) passes (local player entity, id of the cart's entity of type 0x1dd from gm_QueryEntities(cart +0x14, 1, 0, 0x1dd), good, amount after gm_CheckInventoryCapacity, town, 0), and so does the C mirror.",
+    "cm_SendSellObjekt is called as (target, source, good, amount, town, price) in the other three calls of the C mirror. The native cart to inventory call (0x005bcc4b to 0x005bcc71) passes (local player entity, id of the cart's entity of type 0x1dd from gm_ff_Objekt(cart +0x14, 1, 0, 0x1dd), good, amount after gm_CheckInventoryCapacity, town, 0), and so does the C mirror.",
     "In cart to storage, a refused good shows its message and the loop continues with the next cargo place, so one click can both move and refuse.",
     "Each cargo control stands for the good given by its image id (control +8) minus 0xdf: the cart list sets the image to good + 0xdf (0x005bba82, 0x005bbb57, 0x005bbd5e) and the transfers subtract 0xdf again (0x005bc2c0, 0x005bcbf1, 0x005bcf2b)."
   ]

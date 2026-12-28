@@ -309,7 +309,7 @@
       "calls": [
         "d3d_LogResultError",
         "dd_SetSurfaceStringTag",
-        "m_FreeTracked"
+        "m_free_debug"
       ],
       "doc": "CreateSurface left the pointer null. The code still tags it, stores 0 at +0x20 and loads the vtable through the null pointer for the SetColorKey call at 0x00478f00, which faults before the null test at 0x00478f09. The free and return null branch at 0x00478f0f is therefore reached only if that call does not fault.",
       "src": "0x00478f0f"

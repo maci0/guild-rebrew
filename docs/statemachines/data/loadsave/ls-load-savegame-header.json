@@ -152,7 +152,7 @@
       "to": "tail",
       "event": "step",
       "calls": [
-        "m_FreeTracked"
+        "m_free_debug"
       ],
       "doc": "A very old file has neither session fields nor a preview.",
       "src": "ls_LoadSavegameHeader:107"
@@ -192,7 +192,7 @@
       "event": "step",
       "calls": [
         "d2_PackColorForPixelFormat",
-        "m_FreeTracked"
+        "m_free_debug"
       ],
       "doc": "The preview is stored in ls_SavePreviewPixels (client only).",
       "src": "ls_LoadSavegameHeader:107"

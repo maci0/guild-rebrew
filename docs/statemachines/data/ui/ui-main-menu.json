@@ -248,7 +248,7 @@
       "event": "enter",
       "calls": [
         "main_PumpWindowMessages",
-        "io_PopQueuedInputState",
+        "ctr_Update",
         "evt_ResetCurrentContextId",
         "d2_StartScreenFade"
       ],

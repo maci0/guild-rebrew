@@ -134,12 +134,12 @@
       ],
       "calls": [
         "gm_StartFilteredEntitySearch",
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "he_ProcessTradeCartRoute",
-        "gm_NextEntityQueryMatch",
+        "gm_fn_Objekt",
         "gm_AddTime"
       ],
-      "doc": "Every 15 minutes the supervisor moves each cart on a trade route one step along. he_TradeCartSearchList = gm_StartFilteredEntitySearch(1, 0, 0x44). he_ProcessTradeCartRoute is called for every entity from gm_QueryEntities(0, 2, 7, 4, 0x1d) with route_points != 0, (+0x20 & 1) == 0, (+0x13 & 0x20) == 0 and +0x33 != 0. Then due_time = now + 15 minutes.",
+      "doc": "Every 15 minutes the supervisor moves each cart on a trade route one step along. he_TradeCartSearchList = gm_StartFilteredEntitySearch(1, 0, 0x44). he_ProcessTradeCartRoute is called for every entity from gm_ff_Objekt(0, 2, 7, 4, 0x1d) with route_points != 0, (+0x20 & 1) == 0, (+0x13 & 0x20) == 0 and +0x33 != 0. Then due_time = now + 15 minutes.",
       "src": "he_RunRouteSupervisor:18"
     },
     {

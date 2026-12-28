@@ -210,7 +210,7 @@
       ],
       "src": "0x00594856",
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "d2_ShowModalMessageBox"
       ],
       "doc": "An ingredient is missing or too scarce. The player sees the missing materials message."

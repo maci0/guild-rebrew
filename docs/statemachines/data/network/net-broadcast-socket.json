@@ -9,19 +9,19 @@
   "stateVar": "nt_BroadcastSocket",
   "sources": [
     {
-      "function": "nt_InitBroadcastSocket",
+      "function": "bc_Init",
       "module": "GOLDTL",
       "va": "0x00402220",
       "basis": "source"
     },
     {
-      "function": "nt_SendBroadcast",
+      "function": "bc_Send",
       "module": "GOLDTL",
       "va": "0x00402340",
       "basis": "source"
     },
     {
-      "function": "nt_CloseBroadcastSocket",
+      "function": "bc_Exit",
       "module": "GOLDTL",
       "va": "0x00402320",
       "basis": "source"
@@ -52,17 +52,17 @@
   "events": [
     {
       "id": "init",
-      "label": "nt_InitBroadcastSocket(0x3039)",
+      "label": "bc_Init(0x3039)",
       "doc": "Called when the client started the local server (main_RunGameLoop:86)."
     },
     {
       "id": "send",
-      "label": "nt_SendBroadcast(buf, len)",
+      "label": "bc_Send(buf, len)",
       "doc": "he_RunBroadcast sends a header record and one record per ranked dynasty (he_RunBroadcast:33)."
     },
     {
       "id": "close",
-      "label": "nt_CloseBroadcastSocket()",
+      "label": "bc_Exit()",
       "doc": "Called at game shutdown (gm_ShutdownGameRuntime:81)."
     }
   ],
@@ -77,7 +77,7 @@
     {
       "id": "open",
       "label": "Socket open",
-      "doc": "The socket is bound to any address and port 0 and has broadcast permission (option 0x20); nt_BroadcastAddr stores the destination 255.255.255.255 with the given port."
+      "doc": "The socket is bound to any address and port 0 and has broadcast permission (option 0x20); bc_saUdpServ stores the destination 255.255.255.255 with the given port."
     }
   ],
   "transitions": [
@@ -93,7 +93,7 @@
         "bind"
       ],
       "doc": "The hosting client prepares to announce game data on the local network.",
-      "src": "nt_InitBroadcastSocket:12"
+      "src": "bc_Init:12"
     },
     {
       "from": "closed",
@@ -104,14 +104,14 @@
         "FormatMessageA"
       ],
       "doc": "No socket could be created. The system error text is fetched and dropped.",
-      "src": "nt_InitBroadcastSocket:13"
+      "src": "bc_Init:13"
     },
     {
       "from": "open",
       "to": "open",
       "event": "init",
       "doc": "The socket already exists, so a second call changes nothing.",
-      "src": "nt_InitBroadcastSocket:8"
+      "src": "bc_Init:8"
     },
     {
       "from": "open",
@@ -121,33 +121,33 @@
         "datagrams++"
       ],
       "doc": "One record goes out to every machine on the local network.",
-      "src": "nt_SendBroadcast:17"
+      "src": "bc_Send:17"
     },
     {
       "from": "closed",
       "to": "closed",
       "event": "send",
       "doc": "Without a socket the record is silently dropped.",
-      "src": "nt_SendBroadcast:6"
+      "src": "bc_Send:6"
     },
     {
       "from": "open",
       "to": "closed",
       "event": "close",
       "doc": "The game shuts down and releases the socket.",
-      "src": "nt_CloseBroadcastSocket:7"
+      "src": "bc_Exit:7"
     },
     {
       "from": "closed",
       "to": "closed",
       "event": "close",
       "doc": "Nothing is open, so nothing is closed.",
-      "src": "nt_CloseBroadcastSocket:6"
+      "src": "bc_Exit:6"
     }
   ],
   "notes": [
-    "The server keeps no socket. SendBroadcastPacket (SendBroadcastPacket:1) creates a UDP socket, sends 0x6a bytes to 255.255.255.255 and closes it on every call. Beside it stands CloseBroadcastSocket for the same global, the server build's copy of nt_CloseBroadcastSocket.",
-    "nt_InitBroadcastSocket does not check setsockopt or bind.",
+    "The server keeps no socket. SendBroadcastPacket (SendBroadcastPacket:1) creates a UDP socket, sends 0x6a bytes to 255.255.255.255 and closes it on every call. Beside it stands bc_Exit for the same global, the server build's copy of bc_Exit.",
+    "bc_Init does not check setsockopt or bind.",
     "he_RunBroadcast (0x00559200) sends by UDP first a header record with column titles (one is \"Gewinnpunkte\", victory points), then eight ranking rows. Not every field has been worked out."
   ]
 }

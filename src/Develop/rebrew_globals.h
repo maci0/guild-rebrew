@@ -13,16 +13,16 @@
  * Sizes differ genuinely per target; see error-contract-evidence. */
 #if defined(REBREW_SERVER)
 /* ADDRESS: SERVER 0x10027078 */
-extern int g_log_level_table[3]; /* 0x10027078 */
+extern int err_Channels[3]; /* 0x10027078 */
 /* ADDRESS: SERVER 0x10027084 */
-extern char g_log_format_table[3][32]; /* 0x10027084, three 0x20-byte names */
+extern char err_ChnNames[3][32]; /* 0x10027084, three 0x20-byte names */
 #else
 /* ADDRESS: GOLDTL 0x00677918 */
 /* ADDRESS: GOLD 0x005f6d48 */
-extern int g_log_level_table[12]; /* 0x677918 */
+extern int err_Channels[12]; /* 0x677918 */
 /* ADDRESS: GOLDTL 0x00677948 */
 /* ADDRESS: GOLD 0x005f6d78 */
-extern char g_log_format_table[12][32]; /* 0x677948, twelve 0x20-byte names */
+extern char err_ChnNames[12][32]; /* 0x677948, twelve 0x20-byte names */
 #endif
 /* ADDRESS: SERVER 0x10034610 */
 extern void (*err_PanicCallback)(void);

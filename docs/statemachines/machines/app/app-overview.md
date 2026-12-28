@@ -63,7 +63,7 @@ stateDiagram-v2
 | Main window message dispatch |  | normal | The game window's procedure. It handles close, paint, background erase, application activation, the mouse wheel message, power requests and a private audio message itself and passes everything else to DefWindowProcA. | [Main window message dispatch (main_WindowProc)](app-window-messages.md) |
 | Per-frame input polling order |  | normal | Order in which one frame reads input. At its start the oldest queued mouse snapshot becomes the frame's mouse state and the keyboard buffer is drained. | [Per-frame input polling order](app-io-input-frame-poll.md) |
 | Person name layouts |  | normal | Builds the display name of a character in one of nine layouts selected by the format argument, from the first name, family name, sex, titles and offices stored in the entity slot. name_variant 2 produces the possessive form. | [Person name layouts (io_FormatEntityNameMarkup)](app-io-entity-name-format.md) |
-| Registry key handle for display settings |  | normal | io_OpenRegistryKey(sub, mode) opens Software\Ahead Entertainment\<sub> under HKEY_CURRENT_USER for reading (mode 1) or creates it for writing (mode 2); io_CloseRegistryKey closes the handle. | [Registry key handle for display settings](app-io-registry-key.md) |
+| Registry key handle for display settings |  | normal | cfg_OpenConfig(sub, mode) opens Software\Ahead Entertainment\<sub> under HKEY_CURRENT_USER for reading (mode 1) or creates it for writing (mode 2); cfg_CloseConfig closes the handle. | [Registry key handle for display settings](app-io-registry-key.md) |
 | Text formatting directives |  | normal | io_FormatTextBuffer(output, text, ...) expands a game text into a buffer. The text is a text number below 0x4800 or a string. | [Text formatting directives (io_FormatTextBuffer)](app-io-format-text-directives.md) |
 | math64.dll copy protection probe |  | normal | main_RunRainierProtectionCheck loads math64.dll, calls its export _Rainier@0 and checks the returned number with a small fixed calculation. main_VerifyMath64Protection ends the process with exit(-1) when the check fails. | [math64.dll copy protection probe](app-rainier-protection-check.md) |
 
@@ -117,9 +117,9 @@ stateDiagram-v2
 | `main_RunFrameLoop` | C source | EXACT | GOLDTL `0x005373e0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 | `init_LoadGebaeudeScene` | C source | EXACT | GOLDTL `0x005110d0` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
 | `main_WindowProc` | C source | EXACT | GOLDTL `0x00538250` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
-| `io_PopQueuedInputState` | C source | EXACT | GOLDTL `0x00412630` | [`control.c`](../../../../src/Develop/Units/control/control.c) |
+| `ctr_Update` | C source | EXACT | GOLDTL `0x00412630` | [`controls.c`](../../../../src/Develop/Units/controls/controls.c) |
 | `io_FormatEntityNameMarkup` | C source | EXACT | GOLDTL `0x005186c0` | [`text_format.c`](../../../../src/Develop/DieGildeAddOn/game/text_format.c) |
-| `io_OpenRegistryKey` | C source | EXACT | GOLDTL `0x004112b0` | [`config.c`](../../../../src/Develop/Units/config/config.c) |
+| `cfg_OpenConfig` | C source | EXACT | GOLDTL `0x004112b0` | [`config.c`](../../../../src/Develop/Units/config/config.c) |
 | `io_FormatTextBuffer` | native disassembly | EXACT | GOLDTL `0x0051af00` | [`text_format.c`](../../../../src/Develop/DieGildeAddOn/game/text_format.c) |
 | `main_RunRainierProtectionCheck` | C source | EXACT | GOLDTL `0x00544a90` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
 
@@ -133,7 +133,7 @@ stateDiagram-v2
 - [math64.dll copy protection probe](app-rainier-protection-check.md): main_RunRainierProtectionCheck loads math64.dll, calls its export _Rainier@0 and checks the returned number with a small fixed calculation. main_VerifyMath64Protection ends the process with exit(-1) when the check fails.
 - [Per-frame input polling order](app-io-input-frame-poll.md): Order in which one frame reads input. At its start the oldest queued mouse snapshot becomes the frame's mouse state and the keyboard buffer is drained. Near its end the DirectInput mouse buffer is drained event by event; each button or wheel event updates the click detectors, and changed states are queued as snapshots for later frames. So game code always sees one consistent mouse state per frame and no click is lost when several happen within one frame.
 - [Person name layouts (io_FormatEntityNameMarkup)](app-io-entity-name-format.md): Builds the display name of a character in one of nine layouts selected by the format argument, from the first name, family name, sex, titles and offices stored in the entity slot. name_variant 2 produces the possessive form.
-- [Registry key handle for display settings](app-io-registry-key.md): io_OpenRegistryKey(sub, mode) opens Software\Ahead Entertainment\<sub> under HKEY_CURRENT_USER for reading (mode 1) or creates it for writing (mode 2); io_CloseRegistryKey closes the handle. The display setup dialogs use the pair to store the chosen graphics device and mode.
+- [Registry key handle for display settings](app-io-registry-key.md): cfg_OpenConfig(sub, mode) opens Software\Ahead Entertainment\<sub> under HKEY_CURRENT_USER for reading (mode 1) or creates it for writing (mode 2); cfg_CloseConfig closes the handle. The display setup dialogs use the pair to store the chosen graphics device and mode.
 - [Text formatting directives (io_FormatTextBuffer)](app-io-format-text-directives.md): io_FormatTextBuffer(output, text, ...) expands a game text into a buffer. The text is a text number below 0x4800 or a string. Markers %, $ and { followed by an optional digit and a letter are directives that insert arguments: numbers, money, names of people, buildings and items, season names, random variants, and German articles that agree with the following noun.
 
 ## Notes

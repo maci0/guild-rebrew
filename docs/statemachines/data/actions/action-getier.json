@@ -41,7 +41,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_QueryEntities(object list, 2, 6, 0, 0x2a) finds the target object."
+      "doc": "gm_ff_Objekt(object list, 2, 6, 0, 0x2a) finds the target object."
     },
     {
       "name": "notify",
@@ -153,7 +153,7 @@
       "event": "tick",
       "guard": "due && building_found && !storage_found",
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_FindBuildingPrimarySlot"
       ],
       "doc": "The building has no storage object for the catch, so nothing is delivered and the action ends.",
@@ -207,7 +207,7 @@
     }
   ],
   "notes": [
-    "gm_QueryEntities(list, 1, 0, 0xdd) looks up the jump target object, falling back to gm_FindBuildingPrimarySlot. If found, the message box gets -1 as the second jump id; if null, the native code at 0x560c80 still reads its +2 field (comment at he_RunGetierFangen:106).",
+    "gm_ff_Objekt(list, 1, 0, 0xdd) looks up the jump target object, falling back to gm_FindBuildingPrimarySlot. If found, the message box gets -1 as the second jump id; if null, the native code at 0x560c80 still reads its +2 field (comment at he_RunGetierFangen:106).",
     "he_RunGetierFangen: GOLD 0x005587a0, GOLDDE 0x00558550, GOLDTL 0x005609c0 and GOLDDETL 0x00546b90."
   ]
 }

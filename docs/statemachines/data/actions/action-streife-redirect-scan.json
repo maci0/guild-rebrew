@@ -180,7 +180,7 @@
         "walk_orders++"
       ],
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "he_AssignActionSlot",
         "cm_SendCancelCharacterActions",
         "ch_StartMovement"
@@ -225,7 +225,7 @@
         "walk_orders++"
       ],
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "he_AssignActionSlot",
         "cm_SendCancelCharacterActions",
         "ch_StartMovement"

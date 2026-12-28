@@ -288,7 +288,7 @@
         "trade_ran = 0"
       ],
       "calls": [
-        "gm_QueryEntities"
+        "gm_ff_Objekt"
       ],
       "src": "0x00483480",
       "doc": "The pass starts for one graveyard Meister."

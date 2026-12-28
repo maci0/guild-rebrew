@@ -1733,7 +1733,7 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 	return 1;
 }
 
-/* forward decl removed: m_FreeTracked from m_alloc.h */
+/* forward decl removed: m_free_debug from m_alloc.h */
 
 /* ADDRESS: GOLD 0x00433b10 */
 /* ADDRESS: GOLDTL 0x00433780 */
@@ -1742,9 +1742,9 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 void d3_FreeObjectAnimation(char* object)
 {
 	if (*(int*) ((char*) object + 0x1d0) != 0) {
-		m_FreeTracked((void*) *(int*) ((char*) *(int*) ((char*) object + 0x1d0) + 0x40));
+		m_free_debug((void*) *(int*) ((char*) *(int*) ((char*) object + 0x1d0) + 0x40));
 		*(int*) ((char*) *(int*) ((char*) object + 0x1d0) + 0x40) = 0;
-		m_FreeTracked((void*) *(int*) ((char*) object + 0x1d0));
+		m_free_debug((void*) *(int*) ((char*) object + 0x1d0));
 		*(int*) ((char*) object + 0x1d0) = 0;
 	}
 }
@@ -2281,7 +2281,7 @@ char* d3_CreateMorphAnimation(
 					scaled /= range[2];
 					*(unsigned char*) (*(int*) (*(int*) (animation + 0x15c) + 0x174) + i * 3 + 2) = scaled;
 				}
-				m_FreeTracked(points);
+				m_free_debug(points);
 			}
 		}
 		else {
@@ -2415,10 +2415,10 @@ unsigned int d3_AnimCacheBudget = 0x400000;
 #pragma intrinsic(memcpy, strcpy, strcmp)
 
 /* forward decl removed: m_alloc from m_alloc.h */
-void m_FreeTracked(void* p);
+void m_free_debug(void* p);
 int _ftol(void);
 #if defined(REBREW_GOLDDETL)
-void m_FreeTracked(void* p);
+void m_free_debug(void* p);
 #endif
 
 /* Native 3D morph vertex record (SIZE 0xc). */
@@ -2678,7 +2678,7 @@ char* d3_CreateMorphAnimation(
 					*(unsigned char*) (*(int*) (*(int*) (p + 0x15c) + 0x174) + i * 3 + 2) =
 						((float) (D3C_11_delta.z * 255.0f) / size.z);
 				}
-				m_FreeTracked(points);
+				m_free_debug(points);
 			}
 		}
 		else {
@@ -2845,21 +2845,21 @@ void d3_ReleaseAnim(char* a, char force)
 			*(char**) (((D3_ANIM*) a)->previous + 0x160) = ((D3_ANIM*) a)->next;
 			for (; (int) n < ((D3_ANIM*) a)->frame_count; n++) {
 				if (*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xbc) != 0) {
-					m_FreeTracked(*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xbc));
+					m_free_debug(*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xbc));
 					*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xbc) = 0;
 				}
 				if (*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xb4) != 0) {
-					m_FreeTracked(*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xb4));
+					m_free_debug(*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xb4));
 					*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xb4) = 0;
 				}
 				if (*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xb8) != 0) {
-					m_FreeTracked(*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xb8));
+					m_free_debug(*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xb8));
 					*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xb8) = 0;
 				}
 			}
-			m_FreeTracked(((D3_ANIM*) a)->frame_data);
+			m_free_debug(((D3_ANIM*) a)->frame_data);
 			((D3_ANIM*) a)->frame_data = 0;
-			m_FreeTracked(a);
+			m_free_debug(a);
 			return;
 		}
 		((D3_ANIM*) a)->reference_count = 0;
@@ -2941,21 +2941,21 @@ void d3_ReleaseAnim(char* a, char force)
 			*(char**) (((D3_ANIM*) a)->previous + 0x160) = ((D3_ANIM*) a)->next;
 			for (; (int) n < ((D3_ANIM*) a)->frame_count; n++) {
 				if (*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xbc) != 0) {
-					m_FreeTracked(*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xbc));
+					m_free_debug(*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xbc));
 					*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xbc) = 0;
 				}
 				if (*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xb4) != 0) {
-					m_FreeTracked(*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xb4));
+					m_free_debug(*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xb4));
 					*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xb4) = 0;
 				}
 				if (*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xb8) != 0) {
-					m_FreeTracked(*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xb8));
+					m_free_debug(*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xb8));
 					*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xb8) = 0;
 				}
 			}
-			m_FreeTracked(((D3_ANIM*) a)->frame_data);
+			m_free_debug(((D3_ANIM*) a)->frame_data);
 			((D3_ANIM*) a)->frame_data = 0;
-			m_FreeTracked(a);
+			m_free_debug(a);
 			return;
 		}
 		((D3_ANIM*) a)->reference_count = 0;
@@ -3260,8 +3260,8 @@ void CalculateAnimNormals(D3_ANIM* anim, D3_MESH* mesh)
 		*(float*) (frame + 0x4c) = D3C_15_bounds_max.y;
 		*(float*) (frame + 0x50) = D3C_15_bounds_max.z;
 	}
-	m_FreeTracked(normals);
-	m_FreeTracked(points);
+	m_free_debug(normals);
+	m_free_debug(points);
 	frame_bounds = m_alloc(anim->frame_count << 5, "d3_anim:CalculateAnimNormals(bbox_points)");
 	for (frame_index = 0; frame_index < anim->frame_count; frame_index++) {
 		frame_bounds[frame_index * 8 + 0] = *(float*) (anim->frame_data + frame_index * 0xc0 + 0x3c);
@@ -3346,7 +3346,7 @@ void CalculateAnimNormals(D3_ANIM* anim, D3_MESH* mesh)
 		*(float*) (anim->frame_data + frame_index * 0xc0 + 0x50) = frame_bounds[frame_index * 8 + 6];
 	}
 
-	m_FreeTracked(frame_bounds);
+	m_free_debug(frame_bounds);
 }
 
 /* --- d3_GetMaxVertexDistance.c --- */

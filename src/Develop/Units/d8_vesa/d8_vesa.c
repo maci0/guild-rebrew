@@ -174,7 +174,7 @@ extern int d3d_PresentWindow;
 extern D3D_DEVICE_CAPS d3d_DeviceCaps;
 void* __stdcall Direct3DCreate8(unsigned int version);
 long __stdcall D3DXCreateFont(Device* dev, HFONT font, Font** out);
-int io_ReadRegistryString(int, const char*, char*);
+int cfg_GetString(int, const char*, char*);
 int d3_CompareDisplayModes(unsigned int* a, unsigned int* b);
 char d3_ShowDisplaySetupDialog(int unused, HWND owner);
 BOOL CALLBACK d3_DisplaySetupDlgProc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam);
@@ -231,10 +231,10 @@ void d3_ClearDisplayAdapterList(void)
 /* ADDRESS: GOLDDETL 0x00418000 */
 void d3_RemoveDisplayAdapter(int idx)
 {
-	m_FreeTracked(d3_DisplayAdapterTable[idx].modes);
+	m_free_debug(d3_DisplayAdapterTable[idx].modes);
 	d3_DisplayAdapterTable[idx].modes = 0;
 	if (--d3_DisplayAdapterCount != 0) {
-		m_FreeTracked(d3_DisplayAdapterTable[idx].modes);
+		m_free_debug(d3_DisplayAdapterTable[idx].modes);
 		d3_DisplayAdapterTable[idx].modes = 0;
 		memmove(
 			&d3_DisplayAdapterTable[idx],
@@ -243,7 +243,7 @@ void d3_RemoveDisplayAdapter(int idx)
 		);
 		return;
 	}
-	m_FreeTracked(d3_DisplayAdapterTable);
+	m_free_debug(d3_DisplayAdapterTable);
 	d3_DisplayAdapterTable = 0;
 }
 
@@ -731,19 +731,19 @@ BOOL CALLBACK d3_DisplaySetupDlgProc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM 
 		BringWindowToTop(hwnd);
 		return 1;
 	case 0x10:
-		h = io_OpenRegistryKey("d8_vesa", 2);
+		h = cfg_OpenConfig("d8_vesa", 2);
 		if (h != 0) {
 			if ((r = (int) SendMessageA(*(HWND*) d3_DisplaySetupAdapterCombo, 0x147, 0, 0)) >= 0 &&
 				(r = (int) SendMessageA(*(HWND*) d3_DisplaySetupAdapterCombo, 0x150, r, 0)) != 0 &&
 				(r = (int) d3_FormatGuid((Guid*) r, buf)) != 0) {
-				io_WriteRegistryString(h, (int) "d8_Guid", (char*) r);
+				cfg_SetString(h, (int) "d8_Guid", (char*) r);
 			}
 			if ((r = (int) SendMessageA(d3_DisplaySetupModeCombo, 0x147, 0, 0)) >= 0 &&
 				(r = (int) SendMessageA(d3_DisplaySetupModeCombo, 0x150, r, 0)) != 0 &&
 				(r = (int) d3_FormatDisplayMode((int*) r, buf)) != 0) {
-				io_WriteRegistryString(h, (int) "d8_Mode", (char*) r);
+				cfg_SetString(h, (int) "d8_Mode", (char*) r);
 			}
-			io_CloseRegistryKey(h);
+			cfg_CloseConfig(h);
 		}
 		while (ShowCursor(0) > 0) {
 		}
@@ -819,19 +819,19 @@ char d3_LoadSavedDisplayConfig(unsigned int* adapter, int* mode)
 	*mode = 0;
 	found = 0;
 	*adapter = 0xffffffff;
-	h = io_OpenRegistryKey("d8_vesa", 1);
+	h = cfg_OpenConfig("d8_vesa", 1);
 	if (h != -1) {
-		if (io_ReadRegistryString(h, "d8_Guid", buf) && d3_ParseGuid(buf, &guid)) {
+		if (cfg_GetString(h, "d8_Guid", buf) && d3_ParseGuid(buf, &guid)) {
 			for (i = 0; i < d3_DisplayAdapterCount; i++) {
 				if (memcmp(&guid, d3_DisplayAdapterTable[i].guid, sizeof(guid)) == 0) {
 					*adapter = i;
-					if (io_ReadRegistryString(h, "d8_Mode", buf) && d3_ParseDisplayMode(buf, mode)) {
+					if (cfg_GetString(h, "d8_Mode", buf) && d3_ParseDisplayMode(buf, mode)) {
 						found = 1;
 					}
 				}
 			}
 		}
-		io_CloseRegistryKey(h);
+		cfg_CloseConfig(h);
 	}
 	return found;
 }
@@ -954,7 +954,7 @@ void d3_DrawOverlayText(int viewportX, int viewportY, int text, int red, int gre
 void dd_BeginLines(void)
 {
 	if (dd_LineVertexCount != -1) {
-		ReportMessage("Missing dd_EndLines!");
+		err_Inform("Missing dd_EndLines!");
 	}
 	dd_LineVertexCount = 0;
 	((Vb*) d3_LineVertexBuffer)->vtbl->Lock(d3_LineVertexBuffer, 0, 0, &dd_LineVertexData, 0x2000);
@@ -966,7 +966,7 @@ void dd_BeginLines(void)
 void dd_Line(int x1, int y1, int x2, int y2, int color)
 {
 	if (dd_LineVertexCount == -1) {
-		ReportMessage("dd_Line called w/o dd_BeginLines!");
+		err_Inform("dd_Line called w/o dd_BeginLines!");
 	}
 	if (dd_LineVertexCount < 0x40) {
 		(*(DD_LINE_VERTEX**) &dd_LineVertexData)[dd_LineVertexCount].x = x1;
@@ -983,7 +983,7 @@ void dd_Line(int x1, int y1, int x2, int y2, int color)
 		dd_LineVertexCount++;
 	}
 	else {
-		ReportMessage("Too many lines in dd_Line(): Increase dd_MAX_LINES in d8_vesa.c!");
+		err_Inform("Too many lines in dd_Line(): Increase dd_MAX_LINES in d8_vesa.c!");
 	}
 }
 
@@ -992,7 +992,7 @@ void dd_Line(int x1, int y1, int x2, int y2, int color)
 void dd_EndLines(void)
 {
 	if (dd_LineVertexCount == -1) {
-		ReportMessage("dd_EndLines called w/o dd_BeginLines!");
+		err_Inform("dd_EndLines called w/o dd_BeginLines!");
 	}
 	if (dd_LineVertexCount >= 0) {
 		((Vb*) d3_LineVertexBuffer)->vtbl->Unlock((d3_LineVertexBuffer));

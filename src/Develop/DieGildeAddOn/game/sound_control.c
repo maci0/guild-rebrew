@@ -333,7 +333,7 @@ void d3snd_StopTrackedVoices(void)
 	while ((*(D3SND_VOICE_NODE**) &d3snd_TrackedVoiceListHead) != 0) {
 		next = (*(D3SND_VOICE_NODE**) &d3snd_TrackedVoiceListHead)->next;
 		sb_LockSample((int*) (*(D3SND_VOICE_NODE**) &d3snd_TrackedVoiceListHead)->voice, 0);
-		m_FreeTracked((*(D3SND_VOICE_NODE**) &d3snd_TrackedVoiceListHead));
+		m_free_debug((*(D3SND_VOICE_NODE**) &d3snd_TrackedVoiceListHead));
 		(*(D3SND_VOICE_NODE**) &d3snd_TrackedVoiceListHead) = next;
 	}
 }
@@ -356,7 +356,7 @@ void d3snd_RemoveActiveVoice(int* voiceKey)
 				(*(ACTIVE_VOICE_NODE**) &d3snd_TrackedVoiceListHead) = currentVoice->next;
 			}
 			sb_LockSample(currentVoice->voiceKey, 0);
-			m_FreeTracked(currentVoice);
+			m_free_debug(currentVoice);
 			return;
 		}
 		previousVoice = currentVoice;
@@ -510,7 +510,7 @@ void d3snd_UpdateVoiceQueue(void)
 	}
 	next_voice_node = (*(struct D3SND_VOICE_NODE_d3snd_UpdateVoiceQueue**) &d3snd_TrackedVoiceListHead)->next;
 	sb_LockSample((int*) (*(struct D3SND_VOICE_NODE_d3snd_UpdateVoiceQueue**) &d3snd_TrackedVoiceListHead)->voice, 0);
-	m_FreeTracked((*(struct D3SND_VOICE_NODE_d3snd_UpdateVoiceQueue**) &d3snd_TrackedVoiceListHead));
+	m_free_debug((*(struct D3SND_VOICE_NODE_d3snd_UpdateVoiceQueue**) &d3snd_TrackedVoiceListHead));
 	(*(struct D3SND_VOICE_NODE_d3snd_UpdateVoiceQueue**) &d3snd_TrackedVoiceListHead) = next_voice_node;
 	d3snd_VoiceQueueLastTick = queue_clock_tick;
 	if (next_voice_node != 0 && next_voice_node->voice != 0 && next_voice_node->voice[1] != 0 &&
@@ -520,7 +520,7 @@ void d3snd_UpdateVoiceQueue(void)
 			(int*) (*(struct D3SND_VOICE_NODE_d3snd_UpdateVoiceQueue**) &d3snd_TrackedVoiceListHead)->voice,
 			0
 		);
-		m_FreeTracked((*(struct D3SND_VOICE_NODE_d3snd_UpdateVoiceQueue**) &d3snd_TrackedVoiceListHead));
+		m_free_debug((*(struct D3SND_VOICE_NODE_d3snd_UpdateVoiceQueue**) &d3snd_TrackedVoiceListHead));
 		(*(struct D3SND_VOICE_NODE_d3snd_UpdateVoiceQueue**) &d3snd_TrackedVoiceListHead) = next_voice_node;
 		msx_FadeMasterVolumeIfTrackActive(1.0f, 0x7d0);
 		d3snd_FanfareActive = 0;

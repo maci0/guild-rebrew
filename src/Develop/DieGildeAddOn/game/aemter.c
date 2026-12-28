@@ -329,7 +329,7 @@ int amt_VacateOfficeSlot(unsigned char id);
 int amt_CollectOfficeGroup7(int all, int max, Rec18_68da68* out);
 int amt_CollectOfficeGroup7_4eafe0(int all, int max, Rec_4eafe0* out);
 int he_StartHandlungSearch(int, int, int);
-int vfs_ResolvePath(char* a, int b, int c, char* out);
+int vfs_TFindFileName(char* a, int b, int c, char* out);
 int gm_CalcBuildingCost(int a, int b);
 void d3_GetObjectWorldPosition(char* a, int b);
 void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
@@ -669,12 +669,7 @@ int srv_GetEntityOfficeSlot(unsigned char* entity, void* role_out, void* slot_ou
 		 * This one and the two below name server.c: the server first places
 		 * aemter.c's path literal in amt_fio_LoadAemter (0x1002a0a0), and the
 		 * .reloc size counts their fixups although the bodies are discarded. */
-		LogMessageInternal(
-			"D:\\Develop\\DieGildeAddOnServer\\server.c",
-			2126,
-			"srv_GetEntityOfficeSlot(): invalid entity",
-			1
-		);
+		err_DoLog("D:\\Develop\\DieGildeAddOnServer\\server.c", 2126, "srv_GetEntityOfficeSlot(): invalid entity", 1);
 #endif
 		return 0;
 	}
@@ -701,12 +696,7 @@ int srv_GetEntityCouncilSlot(unsigned char* entity, void* role_out, void* slot_o
 	if (entity == 0 || *(unsigned short*) entity == 0xffff || entity[0x169] == 0) {
 #if defined(REBREW_SERVER) && defined(REBREW_LEGACY_SERVER_LAYOUT)
 		/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
-		LogMessageInternal(
-			"D:\\Develop\\DieGildeAddOnServer\\server.c",
-			2154,
-			"srv_GetEntityCouncilSlot(): invalid entity",
-			1
-		);
+		err_DoLog("D:\\Develop\\DieGildeAddOnServer\\server.c", 2154, "srv_GetEntityCouncilSlot(): invalid entity", 1);
 #endif
 		return 0;
 	}
@@ -731,7 +721,7 @@ int amt_GetOfficeAffinity(unsigned char* entity, int role, float* out)
 	if (entity == 0 || *(unsigned short*) entity == 0xffff || role == 0 || role >= 30) {
 #if defined(REBREW_SERVER) && defined(REBREW_LEGACY_SERVER_LAYOUT)
 		/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
-		LogMessageInternal(
+		err_DoLog(
 			"D:\\Develop\\DieGildeAddOnServer\\server.c",
 			2176,
 			"amt_GetOfficeAffinity(): invalid entity or role",
@@ -4401,7 +4391,7 @@ void amt_calc_zuenfte(unsigned int kind)
 					cm_SendCopyEntityData((int) req);
 				}
 				else {
-					ReportMessage("amt_calc_zuenfte(): could not find a free place...");
+					err_Inform("amt_calc_zuenfte(): could not find a free place...");
 				}
 				return;
 			}
@@ -5365,31 +5355,21 @@ int amt_fio_LoadAemter(void* streamCtx, int version)
 	}
 
 	if (!ls_ReadVfsDataChecked(&value, 4, 1, streamCtx)) {
-		LogMessageInternal(
-			"D:\\Develop\\DieGildeAddOn\\game\\aemter.c",
-			0xe73,
-			"amt_fio_LoadAemter(): Can't load count",
-			1
-		);
+		err_DoLog("D:\\Develop\\DieGildeAddOn\\game\\aemter.c", 0xe73, "amt_fio_LoadAemter(): Can't load count", 1);
 		return 0;
 	}
 	if (value != (int) count) {
 		sprintf(msg, "amt_fio_LoadAemter(): count read is %i, expected %i", value, 0x2a);
-		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\aemter.c", 0xe7c, msg, 1);
+		err_DoLog("D:\\Develop\\DieGildeAddOn\\game\\aemter.c", 0xe7c, msg, 1);
 		return 0;
 	}
 	for (i = 0; i < count; i++) {
 		if (!ls_ReadVfsDataChecked(&((OFFICE_SLOT*) amt_OfficeSlots)[i].id, 1, 1, streamCtx)) {
-			LogMessageInternal(
-				"D:\\Develop\\DieGildeAddOn\\game\\aemter.c",
-				0xe82,
-				"amt_fio_LoadAemter(): Can't load id",
-				1
-			);
+			err_DoLog("D:\\Develop\\DieGildeAddOn\\game\\aemter.c", 0xe82, "amt_fio_LoadAemter(): Can't load id", 1);
 			return 0;
 		}
 		if (!ls_ReadVfsDataChecked(&((OFFICE_SLOT*) amt_OfficeSlots)[i].mplayerid, 4, 1, streamCtx)) {
-			LogMessageInternal(
+			err_DoLog(
 				"D:\\Develop\\DieGildeAddOn\\game\\aemter.c",
 				0xe83,
 				"amt_fio_LoadAemter(): Can't load mplayerid",
@@ -5398,16 +5378,11 @@ int amt_fio_LoadAemter(void* streamCtx, int version)
 			return 0;
 		}
 		if (!ls_ReadVfsDataChecked(&((OFFICE_SLOT*) amt_OfficeSlots)[i].mamt, 1, 1, streamCtx)) {
-			LogMessageInternal(
-				"D:\\Develop\\DieGildeAddOn\\game\\aemter.c",
-				0xe84,
-				"amt_fio_LoadAemter(): Can't load mamt",
-				1
-			);
+			err_DoLog("D:\\Develop\\DieGildeAddOn\\game\\aemter.c", 0xe84, "amt_fio_LoadAemter(): Can't load mamt", 1);
 			return 0;
 		}
 		if (!ls_ReadVfsDataChecked(&((OFFICE_SLOT*) amt_OfficeSlots)[i].pcount, 4, 1, streamCtx)) {
-			LogMessageInternal(
+			err_DoLog(
 				"D:\\Develop\\DieGildeAddOn\\game\\aemter.c",
 				0xe85,
 				"amt_fio_LoadAemter(): Can't load pcount",
@@ -5416,7 +5391,7 @@ int amt_fio_LoadAemter(void* streamCtx, int version)
 			return 0;
 		}
 		if (!ls_ReadVfsDataChecked(&((OFFICE_SLOT*) amt_OfficeSlots)[i].status, 1, 1, streamCtx)) {
-			LogMessageInternal(
+			err_DoLog(
 				"D:\\Develop\\DieGildeAddOn\\game\\aemter.c",
 				0xe86,
 				"amt_fio_LoadAemter(): Can't load status",
@@ -5425,7 +5400,7 @@ int amt_fio_LoadAemter(void* streamCtx, int version)
 			return 0;
 		}
 		if (!ls_ReadVfsDataChecked(&((OFFICE_SLOT*) amt_OfficeSlots)[i].msetter, 4, 1, streamCtx)) {
-			LogMessageInternal(
+			err_DoLog(
 				"D:\\Develop\\DieGildeAddOn\\game\\aemter.c",
 				0xe87,
 				"amt_fio_LoadAemter(): Can't load msetter",
@@ -5560,7 +5535,7 @@ void* amt_GetTownHallHolder(unsigned char* building)
 		}
 	}
 	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
-	LogMessageInternal(
+	err_DoLog(
 		"D:\\Develop\\DieGildeAddOn\\game\\aemter.c",
 		__LINE__,
 		"amt_GetTownHallHolder(): no town hall office",

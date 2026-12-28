@@ -65,11 +65,11 @@ stateDiagram-v2
 | 1 | Version | step |  | Basic fields | The format version is known. |  | `m_alloc` | `ls_LoadSavegameHeader:21` |
 | 2 | Basic fields | step | `!read_ok` | Read failed | The file ends inside the basic fields. | `ret = 0` |  | `ls_LoadSavegameHeader:22` |
 | 3 | Basic fields | step | `version >= 0x10028` | Session fields | The file is new enough to hold session fields and a preview. |  |  | `ls_LoadSavegameHeader:39` |
-| 4 | Basic fields | step |  | Tail fields | A very old file has neither session fields nor a preview. |  | `m_FreeTracked` | `ls_LoadSavegameHeader:107` |
+| 4 | Basic fields | step |  | Tail fields | A very old file has neither session fields nor a preview. |  | `m_free_debug` | `ls_LoadSavegameHeader:107` |
 | 5 | Session fields | step | `!read_ok` | Read failed | The file ends inside the session fields. | `ret = 0` |  | `ls_LoadSavegameHeader:40` |
 | 6 | Session fields | step |  | Preview picture | The session fields are read. |  |  | `ls_LoadSavegameHeader:94` |
 | 7 | Preview picture | step | `!read_ok` | Read failed | The file ends inside the preview picture. | `ret = 0` |  | `ls_LoadSavegameHeader:94` |
-| 8 | Preview picture | step |  | Tail fields | The preview is stored in ls_SavePreviewPixels (client only). |  | `d2_PackColorForPixelFormat` `m_FreeTracked` | `ls_LoadSavegameHeader:107` |
+| 8 | Preview picture | step |  | Tail fields | The preview is stored in ls_SavePreviewPixels (client only). |  | `d2_PackColorForPixelFormat` `m_free_debug` | `ls_LoadSavegameHeader:107` |
 | 9 | Tail fields | step | `version < 0x10025` | Version too old | The game no longer reads this format. | `ret = 0` |  | `ls_LoadSavegameHeader:110` |
 | 10 | Tail fields | step | `!read_ok` | Read failed | The file ends inside the tail fields. | `ret = 0` |  | `ls_LoadSavegameHeader:114` |
 | 11 | Tail fields | step |  | Header read | Everything about the savegame is known: version, title, options and preview picture. | `ret = 1` |  | `ls_LoadSavegameHeader:134` |

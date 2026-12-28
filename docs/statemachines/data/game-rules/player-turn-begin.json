@@ -417,10 +417,10 @@
       ],
       "calls": [
         "gm_StartFilteredEntitySearch",
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_IsLocalSimEntity",
         "ch_SetVisible",
-        "gm_NextEntityQueryMatch",
+        "gm_fn_Objekt",
         "gm_AccumulateTyped2",
         "gm_GetBuildingTypeCategory",
         "ai_IsEntityTurnActive",

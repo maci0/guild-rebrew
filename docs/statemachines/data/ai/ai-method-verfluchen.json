@@ -308,7 +308,7 @@
       "to": "rejected",
       "guard": "capacity == 0",
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_GetBuildingSlotCapacity"
       ],
       "returns": "0",
@@ -319,7 +319,7 @@
       "from": "c-building",
       "to": "c-rival",
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_GetBuildingSlotCapacity"
       ],
       "src": "ai_StartVerfluchen:46",

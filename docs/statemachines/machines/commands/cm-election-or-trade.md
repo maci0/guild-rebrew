@@ -50,9 +50,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | exec | `code == 0 && found && years > 1` | 'cler': three slots set to -1 | A clear is requested and more than one game year has passed since the last one. | `ret = 0` | `gm_StartFilteredEntitySearch` `gm_QueryEntities` | `cm_ExElectionOrTrade:23` |
+| 0 | Idle | exec | `code == 0 && found && years > 1` | 'cler': three slots set to -1 | A clear is requested and more than one game year has passed since the last one. | `ret = 0` | `gm_StartFilteredEntitySearch` `gm_ff_Objekt` | `cm_ExElectionOrTrade:23` |
 | 1 | Idle | exec | `code == 0` | Rejected, returns 1, status 2 | A clear is requested too early, or the object is missing. | `ret = 1` |  | `cm_ExElectionOrTrade:29` |
-| 2 | Idle | exec | `code == 1 && buyer_ok && found && slot_match` | 'buy ': matching slot set to -1 | A buy is requested for an id that is listed. | `ret = 0` | `gm_LookupEntityRecordById` `gm_StartFilteredEntitySearch` `gm_QueryEntities` | `cm_ExElectionOrTrade:55` |
+| 2 | Idle | exec | `code == 1 && buyer_ok && found && slot_match` | 'buy ': matching slot set to -1 | A buy is requested for an id that is listed. | `ret = 0` | `gm_LookupEntityRecordById` `gm_StartFilteredEntitySearch` `gm_ff_Objekt` | `cm_ExElectionOrTrade:55` |
 | 3 | Idle | exec | `code == 1` | Rejected, returns 1, status 2 | A buy is requested but the buyer, the object or the entry is missing. | `ret = 1` |  | `cm_ExElectionOrTrade:53` |
 | 4 | Idle | exec |  | Other code: nothing changed, status 1 | The code is neither clear nor buy. | `ret = 0` |  | `cm_ExElectionOrTrade:58` |
 | 5 | 'cler': three slots set to -1 | return |  | Idle | The handler returns and the queue walker goes on to the next queued command. |  |  | `cm_ExElectionOrTrade:61` |

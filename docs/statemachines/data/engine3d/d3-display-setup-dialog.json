@@ -161,11 +161,11 @@
         "close_posted = 0"
       ],
       "calls": [
-        "io_OpenRegistryKey",
+        "cfg_OpenConfig",
         "d3_FormatGuid",
         "d3_FormatDisplayMode",
-        "io_WriteRegistryString",
-        "io_CloseRegistryKey"
+        "cfg_SetString",
+        "cfg_CloseConfig"
       ],
       "doc": "The selected adapter GUID is stored as 'd8_Guid' and the selected mode as 'd8_Mode' under the 'd8_vesa' key, the cursor is hidden again and EndDialog returns 0 to the caller.",
       "src": "0x0041b0c6"

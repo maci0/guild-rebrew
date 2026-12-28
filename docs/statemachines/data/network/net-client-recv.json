@@ -171,7 +171,7 @@
     {
       "id": "closed",
       "label": "Connection gone",
-      "doc": "The player has lost the connection to the server and no more commands arrive. nt_CloseClientConnection ran. Later calls return 1 because nt_ClientSocket is -1 (0x004210b1).",
+      "doc": "The player has lost the connection to the server and no more commands arrive. nt_Exit ran. Later calls return 1 because nt_ClientSocket is -1 (0x004210b1).",
       "kind": "final"
     }
   ],
@@ -205,7 +205,7 @@
         "ret = 1"
       ],
       "calls": [
-        "nt_CloseClientConnection"
+        "nt_Exit"
       ],
       "doc": "The server closed the connection.",
       "src": "0x004210f1"
@@ -231,7 +231,7 @@
       ],
       "calls": [
         "nt_LogWinsockError",
-        "nt_CloseClientConnection"
+        "nt_Exit"
       ],
       "doc": "A network error is logged and the connection is shut.",
       "src": "0x0042117a"
@@ -273,7 +273,7 @@
         "ret = 1"
       ],
       "calls": [
-        "nt_CloseClientConnection"
+        "nt_Exit"
       ],
       "doc": "The server closed the connection in the middle of a command.",
       "src": "0x00421150"
@@ -297,7 +297,7 @@
       ],
       "calls": [
         "nt_LogWinsockError",
-        "nt_CloseClientConnection"
+        "nt_Exit"
       ],
       "doc": "A network error is logged and the connection is shut.",
       "src": "0x0042117a"
@@ -332,7 +332,7 @@
         "ret = 0"
       ],
       "calls": [
-        "nt_RecordPacketStats"
+        "nt_CountTraffic"
       ],
       "doc": "Server originated commands and broadcasts carry -1 and are accepted without a count check.",
       "src": "0x004211c7"
@@ -348,7 +348,7 @@
         "ret = 0"
       ],
       "calls": [
-        "nt_RecordPacketStats"
+        "nt_CountTraffic"
       ],
       "doc": "The answer to the client's next request arrived in order.",
       "src": "0x004211db"
@@ -363,7 +363,7 @@
         "ret = 0"
       ],
       "calls": [
-        "nt_RecordPacketStats"
+        "nt_CountTraffic"
       ],
       "doc": "The command is the returned sync request. A message is formatted and the expected count stays unchanged.",
       "src": "0x004211e5"
@@ -378,7 +378,7 @@
         "ret = 0"
       ],
       "calls": [
-        "nt_RecordPacketStats"
+        "nt_CountTraffic"
       ],
       "doc": "A sync message with an unexpected count. A message is formatted and the expected count stays unchanged.",
       "src": "0x00421204"
@@ -393,7 +393,7 @@
         "ret = 0"
       ],
       "calls": [
-        "nt_RecordPacketStats"
+        "nt_CountTraffic"
       ],
       "doc": "A command was skipped. The text \"Lost a Command\" is formatted and the client continues from the new count.",
       "src": "0x0042122d"

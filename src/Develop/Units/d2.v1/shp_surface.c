@@ -404,7 +404,7 @@ typedef struct Tint {
 	unsigned char pad3;                      /* 0x3 */
 } Tint;
 
-void ReportMessage(char*);
+void err_Inform(char*);
 char* gfx_CreateSurface(int*, int);
 int gfx_LockSurface(char*);
 void d2_UpdateTextureBytes(char*);
@@ -729,11 +729,11 @@ void d2_ReleaseSurfaceGroup(Group* surfaceGroup)
 			d2_TextureSurfaceCount--;
 		}
 	}
-	m_FreeTracked(surfaceGroup->extra);
+	m_free_debug(surfaceGroup->extra);
 	surfaceGroup->extra = 0;
-	m_FreeTracked(surfaceGroup->items);
+	m_free_debug(surfaceGroup->items);
 	surfaceGroup->items = 0;
-	m_FreeTracked(surfaceGroup);
+	m_free_debug(surfaceGroup);
 }
 
 /* ADDRESS: GOLDTL 0x0047acf0 */
@@ -950,7 +950,7 @@ char* d2_BuildShapeBank(char* list)
 		int x;
 
 		if (!d2_ComputeShapeSheetSizes(src->count, bank->width, bank->height, &sheets, sizes, 1)) {
-			m_FreeTracked(bank);
+			m_free_debug(bank);
 			return 0;
 		}
 		x = 0;
@@ -965,7 +965,7 @@ char* d2_BuildShapeBank(char* list)
 			surface = (D2_SURFACE_RECORD*) gfx_CreateSurface(hdr, 0);
 			d2_TextureSurfaceCount++;
 			if (surface == 0) {
-				m_FreeTracked(bank);
+				m_free_debug(bank);
 				return 0;
 			}
 			if (gfx_LockSurface((char*) surface) != 0) {
@@ -1031,7 +1031,7 @@ char* d2_BuildShapeBank(char* list)
 		__asm {
 			int 3 ; breakpoint trap
 		}
-		ReportMessage("Invalid shapebank created...");
+		err_Inform("Invalid shapebank created...");
 	}
 	return (char*) bank;
 }
@@ -1046,9 +1046,9 @@ void d2_FreeAnimTrackList(D2_ANIM_TRACK_LIST* l)
 	for (i = 0; i < l->count; i++) {
 		((void (*)(void*, void*)) d2_ReleaseSurfaceGroup)(l->nodes[i], l);
 	}
-	m_FreeTracked(l->nodes);
+	m_free_debug(l->nodes);
 	l->nodes = 0;
-	m_FreeTracked(l);
+	m_free_debug(l);
 }
 
 /* ADDRESS: GOLDTL 0x0047b620 */

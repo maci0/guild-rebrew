@@ -128,7 +128,7 @@
       "event": "start",
       "guard": "trainee_found && !already_training && building_found",
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "he_AssignActionSlot",
         "gm_AddTime"
       ],
@@ -142,7 +142,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_StartUpgraden:33",
+      "src": "he_StartUpgraden:28",
       "doc": "The character is missing, already in training, or the building is gone, so no training starts."
     },
     {
@@ -212,7 +212,7 @@
       ],
       "calls": [
         "gm_FindBuildingOwner",
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_SetupEntityQuery",
         "he_MessageBoxQuickjump",
         "he_AssignActionSlot",

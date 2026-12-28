@@ -49,7 +49,7 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| 0 Open diploma | `0` | initial | A character has passed the master exam and the diploma is about to be shown. he_InitMeisterpruefungPassed sets +0x52 to now and cancels a pending training notice (action 0x25) of the house. |  |
+| 0 Open diploma | `0` | initial | A character has passed the master exam and the diploma is about to be shown. he_AllocMeisterBestanden sets +0x52 to now and cancels a pending training notice (action 0x25) of the house. |  |
 | 1 Speak diploma | `1` | normal | Queues the fanfare (short, medium or long by level) and the spoken diploma lines. |  |
 | 2 Wait for close | `2` | normal | The diploma is on screen and its text has been spoken. The action waits for the player to close it. |  |
 | -1 / -2 Cancelled | `-1` | normal | The action has ended or was called off. It has no further effect on the game and the next tick releases its record. |  |
@@ -104,7 +104,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `he_RunMeisterBestanden` | C source | EXACT | GOLDTL `0x00565350` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
-| `he_InitMeisterpruefungPassed` | C source | EXACT | GOLDTL `0x005652f0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_AllocMeisterBestanden` | C source | EXACT | GOLDTL `0x005652f0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 
 ## Notes
 

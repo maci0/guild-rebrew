@@ -149,7 +149,7 @@
         "result = 0"
       ],
       "calls": [
-        "ReportMessage"
+        "err_Inform"
       ],
       "doc": "Reports \"MASTER: Function already registrated\".",
       "src": "main_RunFrameLoop:77"

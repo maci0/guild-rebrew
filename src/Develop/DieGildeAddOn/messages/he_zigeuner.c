@@ -157,7 +157,7 @@ int gm_GetBuildingBonusTier(int);
 float gm_CalcEntityFavor(unsigned int, unsigned int, unsigned int);
 int cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
 BUILDING_RECORD* gm_SearchTable67(int);
-OBJECT_INSTANCE* gm_QueryEntities(int, int, int, int);
+OBJECT_INSTANCE* gm_ff_Objekt(int, int, int, int);
 void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, char*, char*);
 int init_EnsureObjektSceneContext(int);
 void d3_SelectSceneContext(int, int);
@@ -778,7 +778,7 @@ void he_UpdateEvent0a0(char* p)
 		wnd = 0;
 		s = gm_SearchTable67(((HE_ACTION_RECORD*) p)->f_10);
 		if (s != 0) {
-			wnd = gm_QueryEntities(s->object_list_head.s32, 1, 0, 0x27f);
+			wnd = gm_ff_Objekt(s->object_list_head.s32, 1, 0, 0x27f);
 		}
 		gm_AddTime(p + 0x52, 2, 0, 0);
 		if (wnd != 0) {

@@ -2608,8 +2608,8 @@ int gm_CanTradeWithObject(BUILDING_RECORD* building, OBJECT_INSTANCE* target)
  * the requested amount, refresh the slot display and report the remainder.
  */
 
-unsigned short* gm_QueryEntities(int, int, ...);
-void ReportMessage(const char*);
+unsigned short* gm_ff_Objekt(int, int, ...);
+void err_Inform(const char*);
 void cm_StepCommandQueue(void);
 int gm_CheckInventoryCapacity(char*, int, int);
 typedef struct STORAGE_SLOT STORAGE_SLOT;
@@ -2649,9 +2649,9 @@ int ob_TransportFromLager(
 			((char*) gm_QueryBaseRegistry.lpGebaeudePROT) + (unsigned char) *market_building * 0x24d;
 	}
 	if (!destination_inventory) {
-		destination_storage_slot = (int) gm_QueryEntities(0, 2, 7, 1, destination_entity_id);
+		destination_storage_slot = (int) gm_ff_Objekt(0, 2, 7, 1, destination_entity_id);
 		if (!destination_storage_slot) {
-			ReportMessage("ob_TransportFromLager(): Could not find lager by id...");
+			err_Inform("ob_TransportFromLager(): Could not find lager by id...");
 			return 0;
 		}
 	}
@@ -3012,7 +3012,7 @@ void d2_CloseWindow(int);
 
 int d2_CreateChildWindow(D2_COORD, D2_COORD, D2_COORD, D2_COORD, int, int);
 
-int gm_NextEntityQueryMatch(void);
+int gm_fn_Objekt(void);
 
 int d2_SetFormVisibility(int, int);
 void d2_RunTradeRouteEditor(char*);
@@ -3285,17 +3285,16 @@ int d2_RunTradeInventoryPanel(int buildingArg, int modeFlags)
 				if (s4.cart_management_mode != 0) {
 					/* 0x5bab5a: refresh slot 0xff, then the 0x2a and 0x116 rows */
 					s1.item_filter_object =
-						(int) gm_QueryEntities(*(int*) (*(int*) ((int) &sv_SelectedBuilding) + 0x14), 2, 0, 0xff, 6);
+						(int) gm_ff_Objekt(*(int*) (*(int*) ((int) &sv_SelectedBuilding) + 0x14), 2, 0, 0xff, 6);
 					storage_object =
-						(int) gm_QueryEntities(*(int*) (*(int*) ((int) &sv_SelectedBuilding) + 0x14), 2, 4, 5, 6);
+						(int) gm_ff_Objekt(*(int*) (*(int*) ((int) &sv_SelectedBuilding) + 0x14), 2, 4, 5, 6);
 					if (storage_object == 0) {
 						storage_object =
-							(int) gm_QueryEntities(*(int*) (*(int*) ((int) &sv_SelectedBuilding) + 0x14), 1, 4, 0x11);
+							(int) gm_ff_Objekt(*(int*) (*(int*) ((int) &sv_SelectedBuilding) + 0x14), 1, 4, 0x11);
 						if (storage_object == 0) {
-							storage_object = (int) gm_QueryEntities(*(int*) (trade_building + 0x5d), 2, 0, 0x2a, 6);
+							storage_object = (int) gm_ff_Objekt(*(int*) (trade_building + 0x5d), 2, 0, 0x2a, 6);
 							if (storage_object == 0) {
-								storage_object =
-									(int) gm_QueryEntities(*(int*) (trade_building + 0x5d), 2, 0, 0x116, 6);
+								storage_object = (int) gm_ff_Objekt(*(int*) (trade_building + 0x5d), 2, 0, 0x116, 6);
 							}
 						}
 					}
@@ -3303,11 +3302,11 @@ int d2_RunTradeInventoryPanel(int buildingArg, int modeFlags)
 				else if (modeFlags == 2) {
 					/* 0x5babe5: the a2 == 2 / a2 == 4 rows, nothing otherwise */
 					storage_object = (int)
-						gm_QueryEntities(*(int*) (*(int*) ((int) &sv_SelectedBuilding) + 0x14), modeFlags, 0, 0x1db, 6);
+						gm_ff_Objekt(*(int*) (*(int*) ((int) &sv_SelectedBuilding) + 0x14), modeFlags, 0, 0x1db, 6);
 				}
 				else if (modeFlags == 4) {
 					storage_object =
-						(int) gm_QueryEntities(*(int*) (*(int*) ((int) &sv_SelectedBuilding) + 0x14), 2, 0, 0x1dc, 6);
+						(int) gm_ff_Objekt(*(int*) (*(int*) ((int) &sv_SelectedBuilding) + 0x14), 2, 0, 0x1dc, 6);
 				}
 				else {
 					goto l_after;
@@ -3317,16 +3316,16 @@ int d2_RunTradeInventoryPanel(int buildingArg, int modeFlags)
 				s4.cart_management_mode = modeFlags & 1;
 				if (s4.cart_management_mode != 0) {
 					/* 0x5bac1b: entity slot rows without an open container */
-					storage_object = (int) gm_QueryEntities(*(int*) (trade_building + 0x5d), 2, 0, 0x2a, 6);
+					storage_object = (int) gm_ff_Objekt(*(int*) (trade_building + 0x5d), 2, 0, 0x2a, 6);
 					if (storage_object == 0) {
-						storage_object = (int) gm_QueryEntities(*(int*) (trade_building + 0x5d), 2, 0, 0x116, 6);
+						storage_object = (int) gm_ff_Objekt(*(int*) (trade_building + 0x5d), 2, 0, 0x116, 6);
 					}
 				}
 				else if (modeFlags == 2) {
-					storage_object = (int) gm_QueryEntities(*(int*) (trade_building + 0x5d), modeFlags, 0, 0x1db, 6);
+					storage_object = (int) gm_ff_Objekt(*(int*) (trade_building + 0x5d), modeFlags, 0, 0x1db, 6);
 				}
 				else if (modeFlags == 4) {
-					storage_object = (int) gm_QueryEntities(*(int*) (trade_building + 0x5d), 2, 0, 0x1dc, 6);
+					storage_object = (int) gm_ff_Objekt(*(int*) (trade_building + 0x5d), 2, 0, 0x1dc, 6);
 				}
 				else {
 					goto l_after;
@@ -3573,7 +3572,7 @@ int d2_RunTradeInventoryPanel(int buildingArg, int modeFlags)
 				if (s4.market_stall_mode != 0 && *(int*) ((int) &d2_MouseInputTables.d2_DialogButtonAction) != -1) {
 					for (i = 0; i < 7; i++) {
 						if (*(int*) ((int) &d2_CurrentElementId) == building_button_ids[i]) {
-							s4.v88 = (int) gm_QueryEntities(0, 2, 7, 0, building_type_ids[i]);
+							s4.v88 = (int) gm_ff_Objekt(0, 2, 7, 0, building_type_ids[i]);
 							*(int*) ((int) &d2_DialogCloseRequested) = 1;
 						}
 					}
@@ -3605,7 +3604,7 @@ int d2_RunTradeInventoryPanel(int buildingArg, int modeFlags)
 						continue;
 					}
 					{
-						if (gm_QueryEntities(
+						if (gm_ff_Objekt(
 								*(int*) (s4.original_building + 0x5d),
 								2,
 								1,
@@ -3647,7 +3646,7 @@ int d2_RunTradeInventoryPanel(int buildingArg, int modeFlags)
 				}
 
 				/* 0x5bb419: fill the visible slot table from the trade container */
-				v20 = (int) gm_QueryEntities(
+				v20 = (int) gm_ff_Objekt(
 					*(int*) (s4.original_building + 0x5d),
 					2,
 					4,
@@ -3655,7 +3654,7 @@ int d2_RunTradeInventoryPanel(int buildingArg, int modeFlags)
 					3,
 					(int) (*(unsigned short*) ((int) &gm_LocalPlayerSlot))
 				);
-				for (v30 = 0; v30 < 0x10; v20 = gm_NextEntityQueryMatch(), v30++) {
+				for (v30 = 0; v30 < 0x10; v20 = gm_fn_Objekt(), v30++) {
 					if (v20 == 0) {
 						break;
 					}
@@ -4178,7 +4177,7 @@ int d2_RunTradeInventoryPanel(int buildingArg, int modeFlags)
 											d2_ShowStatusBanner(buffers.first_status_buffer);
 										}
 										else {
-											idx = (int) gm_QueryEntities(*(int*) (idx + 0x14), 1, 0, 0x1dd);
+											idx = (int) gm_ff_Objekt(*(int*) (idx + 0x14), 1, 0, 0x1dd);
 											d2_ClearSelectedControl();
 											if (gm_RandomFloat01() < 0.25f) {
 												ob_TransportFromLager(
@@ -4263,7 +4262,7 @@ int d2_RunTradeInventoryPanel(int buildingArg, int modeFlags)
 									s4.storage_sale_price = 0.0f;
 								}
 								if (s1.item_filter_object != 0 &&
-									gm_QueryEntities(*(int*) (s1.item_filter_object + 0x14), 1, 0, slot) == 0) {
+									gm_ff_Objekt(*(int*) (s1.item_filter_object + 0x14), 1, 0, slot) == 0) {
 									idx = 0;
 								}
 								j = gm_eval_SlotVoll(storage_object, slot, j);
@@ -4332,7 +4331,7 @@ int d2_RunTradeInventoryPanel(int buildingArg, int modeFlags)
 								}
 								d2_SetElementValue(*(int*) idx, 0, 0, 0);
 							}
-							io_ClearInputState();
+							ctr_ClearMouseButtons();
 						}
 					}
 					else if (
@@ -4358,7 +4357,7 @@ int d2_RunTradeInventoryPanel(int buildingArg, int modeFlags)
 						for (idx = 0; v20 != 0 && idx < 6; idx++) {
 							int slot;
 
-							h = (OBJECT_INSTANCE*) gm_QueryEntities(*(int*) (v20 + 0x14), 1, 0, 0x1dd);
+							h = (OBJECT_INSTANCE*) gm_ff_Objekt(*(int*) (v20 + 0x14), 1, 0, 0x1dd);
 							if ((int) d2_InventoryItemButtons[idx].item == 0) {
 								continue;
 							}
@@ -4416,7 +4415,7 @@ int d2_RunTradeInventoryPanel(int buildingArg, int modeFlags)
 					if (idx == 0 || (*(char*) (idx + 0x20) & 1) != 0) {
 						continue;
 					}
-					s4.v98 = (int) gm_QueryEntities(*(int*) (idx + 0x14), 1, 0, 0x1dd);
+					s4.v98 = (int) gm_ff_Objekt(*(int*) (idx + 0x14), 1, 0, 0x1dd);
 					cart_item = (int) (((TRADE_INVENTORY_ENTITY_SLOT*) cart_slot)->item_control_ids);
 					for (items_left = 3; items_left != 0; items_left--, cart_item += 4) {
 						j = *(int*) cart_item;
@@ -4442,7 +4441,7 @@ int d2_RunTradeInventoryPanel(int buildingArg, int modeFlags)
 							unit_price = 0;
 						}
 						if (s1.item_filter_object != 0 &&
-							gm_QueryEntities(*(int*) (s1.item_filter_object + 0x14), 1, 0, slot_value) == 0) {
+							gm_ff_Objekt(*(int*) (s1.item_filter_object + 0x14), 1, 0, slot_value) == 0) {
 							idx = 0;
 						}
 						j = d2_GetControlValue(*(int*) cart_item);
@@ -4517,7 +4516,7 @@ int d2_RunTradeInventoryPanel(int buildingArg, int modeFlags)
 						d2_SetElementValue(*(int*) idx, 0, 0, 0);
 					}
 				}
-				io_ClearInputState();
+				ctr_ClearMouseButtons();
 				goto l_5bcd16;
 
 			l_5bcb2a:
@@ -4532,7 +4531,7 @@ int d2_RunTradeInventoryPanel(int buildingArg, int modeFlags)
 						if (idx == 0 || (*(char*) (idx + 0x20) & 1) != 0) {
 							continue;
 						}
-						h = (OBJECT_INSTANCE*) gm_QueryEntities(*(int*) (idx + 0x14), 1, 0, 0x1dd);
+						h = (OBJECT_INSTANCE*) gm_ff_Objekt(*(int*) (idx + 0x14), 1, 0, 0x1dd);
 						overlay_item = row_a + 0xd8;
 						for (v1c = 3; v1c != 0; v1c--, overlay_item += 4) {
 							j = *(int*) overlay_item;
@@ -4542,7 +4541,7 @@ int d2_RunTradeInventoryPanel(int buildingArg, int modeFlags)
 							slot_value = GUI(j).value_008 - 0xdf;
 							idx = 1;
 							if (s1.item_filter_object != 0 &&
-								gm_QueryEntities(*(int*) (s1.item_filter_object + 0x14), 1, 0, slot_value) == 0) {
+								gm_ff_Objekt(*(int*) (s1.item_filter_object + 0x14), 1, 0, slot_value) == 0) {
 								idx = 0;
 							}
 							i = d2_GetControlValue(j);
@@ -4585,7 +4584,7 @@ int d2_RunTradeInventoryPanel(int buildingArg, int modeFlags)
 							d2_SetElementValue(*(int*) idx, 0, 0, 0);
 						}
 					}
-					io_ClearInputState();
+					ctr_ClearMouseButtons();
 				}
 
 			l_5bcd16:
@@ -4682,7 +4681,7 @@ int d2_RunTradeInventoryPanel(int buildingArg, int modeFlags)
 							do {
 								idx = *(int*) row_b;
 								if (idx != 0) {
-									h = (OBJECT_INSTANCE*) gm_QueryEntities(*(int*) (idx + 0x14), 1, 0, 0x1dd);
+									h = (OBJECT_INSTANCE*) gm_ff_Objekt(*(int*) (idx + 0x14), 1, 0, 0x1dd);
 									overlay_item = row_b + 0xd8;
 									for (v1c = 3; v1c != 0; v1c--, overlay_item += 4) {
 										j = *(int*) overlay_item;
@@ -5435,8 +5434,7 @@ void d2_ShowLagerOptions(unsigned char* buildingRecord, int ownerEntityId)
 	}
 	prototype = gm_QueryBaseRegistry.lpGebaeudePROT + *buildingRecord * 0x24d;
 	if (ownerEntityId == 0) {
-		storage =
-			(OBJECT_INSTANCE*) gm_QueryEntities(((BUILDING_RECORD*) buildingRecord)->object_list_head.s32, 1, 4, 2);
+		storage = (OBJECT_INSTANCE*) gm_ff_Objekt(((BUILDING_RECORD*) buildingRecord)->object_list_head.s32, 1, 4, 2);
 		if (storage) {
 			ownerEntityId = storage->children;
 		}
@@ -5444,12 +5442,12 @@ void d2_ShowLagerOptions(unsigned char* buildingRecord, int ownerEntityId)
 			ownerEntityId = ((BUILDING_RECORD*) buildingRecord)->object_list_head.s32;
 		}
 	}
-	storage = (OBJECT_INSTANCE*) gm_QueryEntities(ownerEntityId, 2, 0, 0x2a, 6);
+	storage = (OBJECT_INSTANCE*) gm_ff_Objekt(ownerEntityId, 2, 0, 0x2a, 6);
 	if (!storage) {
-		storage = (OBJECT_INSTANCE*) gm_QueryEntities(ownerEntityId, 2, 0, 0x116, 6);
+		storage = (OBJECT_INSTANCE*) gm_ff_Objekt(ownerEntityId, 2, 0, 0x116, 6);
 		if (!storage) {
 			storage = (OBJECT_INSTANCE*)
-				gm_QueryEntities(((BUILDING_RECORD*) buildingRecord)->object_list_head.s32, 2, 0, 0x2a, 6);
+				gm_ff_Objekt(((BUILDING_RECORD*) buildingRecord)->object_list_head.s32, 2, 0, 0x2a, 6);
 			if (!storage) {
 				return;
 			}
@@ -7556,7 +7554,7 @@ int gm_ResolveDinnerParty();
 
 int cm_RequestChangeAttribute();
 
-int gm_NextEntityQueryMatch();
+int gm_fn_Objekt();
 
 void d3_AnimateCameraToStoredTransform(void);
 void sv_ResetSelectionState(void);
@@ -7605,7 +7603,7 @@ void d2_ShowFestInvitation(int venue_record, int invitation_record)
 	while (action != 0 && *(int*) (action + 0x10) != *(int*) (venue_record + 1)) {
 		action = (int) he_fn_Handlung();
 	}
-	has_result = gm_QueryEntities(*(int*) (venue_record + 0x5d), 1, 0, 0x18) != 0;
+	has_result = gm_ff_Objekt(*(int*) (venue_record + 0x5d), 1, 0, 0x18) != 0;
 	if (action == 0) {
 		{
 			unsigned char choice;
@@ -8321,13 +8319,13 @@ void d2_RunRoomUpgradeDialog(unsigned char* productionBuilding)
 		i++;
 		p++;
 	}
-	p = gm_QueryEntities(*(int*) (productionBuilding + 0x5d), 1, 5);
+	p = gm_ff_Objekt(*(int*) (productionBuilding + 0x5d), 1, 5);
 	while (p != 0) {
 		r = lpObjektePROT + (int) (*p) * 0x41;
 		if ((*r == 2 || *r == 6) && *p != 0xfd) {
 			installed_room_count++;
 		}
-		p = (unsigned short*) gm_NextEntityQueryMatch();
+		p = (unsigned short*) gm_fn_Objekt();
 	}
 	form_id = d2_LoadForm(0, 0, "Panel\\Gebaeude_Raum_Erweitern");
 	d2_CenterDialogWindows(form_id);
@@ -8466,7 +8464,7 @@ void d2_RunRoomUpgradeDialog(unsigned char* productionBuilding)
 		}
 		installed_room_count = 0;
 		for (room_index = 0; room_index < room_count; room_index++) {
-			if (gm_QueryEntities(*(int*) (productionBuilding + 0x5d), 1, 0, room_slots[room_index * 3]) != 0) {
+			if (gm_ff_Objekt(*(int*) (productionBuilding + 0x5d), 1, 0, room_slots[room_index * 3]) != 0) {
 				((D2_GUI_CONTROL*) (d2_GuiElementTable))[room_slots[room_index * 3 + 1]].value_05c = 0;
 				d2_SetLabelText(
 					room_slots[room_index * 3 + 2],
@@ -8625,7 +8623,7 @@ void d2_RunBuildingUpgradeDialog(BUILDING_RECORD* buildingEntry)
 	}
 	if (kind == 3) {
 		m = (int) gm_GetGuildHall(1);
-		m = (int) gm_QueryEntities(*(int*) (m + 0x5d), 2, 6, 0, 0x115);
+		m = (int) gm_ff_Objekt(*(int*) (m + 0x5d), 2, 6, 0, 0x115);
 		if (d2_ShowModalMessageBox((int) buf, 0x11) == 0) {
 			return;
 		}
@@ -9714,12 +9712,12 @@ int gm_CollectPaymentOrLiquidate(int receiverId, char* ownerEntity, int requeste
 			}
 			cat = gm_GetBuildingTypeCategory(ent->type.u8);
 			if (cat == 1 || cat == 2 || cat == 8) {
-				obj = (OBJECT_INSTANCE*) gm_QueryEntities(ent->object_list_head.s32, 2, 6, 0, 0x2a);
+				obj = (OBJECT_INSTANCE*) gm_ff_Objekt(ent->object_list_head.s32, 2, 6, 0, 0x2a);
 				if (obj == 0) {
-					obj = (OBJECT_INSTANCE*) gm_QueryEntities(ent->object_list_head.s32, 2, 6, 0, 0x116);
+					obj = (OBJECT_INSTANCE*) gm_ff_Objekt(ent->object_list_head.s32, 2, 6, 0, 0x116);
 				}
 				if (obj != 0) {
-					sub = (OBJECT_INSTANCE*) gm_QueryEntities(obj->children, 1, 5);
+					sub = (OBJECT_INSTANCE*) gm_ff_Objekt(obj->children, 1, 5);
 					while (sub != 0 && remaining > 0) {
 						prot = &((OBJECT_PROTOTYPE*) lpObjektePROT)[sub->type.u16];
 						if (prot->kind != 0x17 && prot->kind != 0x25) {
@@ -9741,7 +9739,7 @@ int gm_CollectPaymentOrLiquidate(int receiverId, char* ownerEntity, int requeste
 								}
 							}
 						}
-						sub = (OBJECT_INSTANCE*) gm_NextEntityQueryMatch();
+						sub = (OBJECT_INSTANCE*) gm_fn_Objekt();
 					}
 				}
 			}
@@ -9764,9 +9762,9 @@ int gm_CollectPaymentOrLiquidate(int receiverId, char* ownerEntity, int requeste
 			}
 			cat = gm_GetBuildingTypeCategory(ent->type.u8);
 			if (cat == 1 || cat == 2 || cat == 8) {
-				obj = (OBJECT_INSTANCE*) gm_QueryEntities(ent->object_list_head.s32, 2, 6, 0, 0x2a);
+				obj = (OBJECT_INSTANCE*) gm_ff_Objekt(ent->object_list_head.s32, 2, 6, 0, 0x2a);
 				if (obj != 0) {
-					sub = (OBJECT_INSTANCE*) gm_QueryEntities(obj->children, 1, 5);
+					sub = (OBJECT_INSTANCE*) gm_ff_Objekt(obj->children, 1, 5);
 					while (sub != 0 && remaining > 0) {
 						prot = &((OBJECT_PROTOTYPE*) lpObjektePROT)[sub->type.u16];
 						if (prot->kind == 0x17 || prot->kind == 0x25) {
@@ -9788,7 +9786,7 @@ int gm_CollectPaymentOrLiquidate(int receiverId, char* ownerEntity, int requeste
 								}
 							}
 						}
-						sub = (OBJECT_INSTANCE*) gm_NextEntityQueryMatch();
+						sub = (OBJECT_INSTANCE*) gm_fn_Objekt();
 					}
 				}
 			}
@@ -9924,16 +9922,16 @@ void ob_HandleBepflanzung(char* building)
 		}
 		texture_index_or_floor_pick += 1;
 	} while ((int) texture_index_or_floor_pick < 8);
-	query_item_or_plant_info = gm_QueryEntities(*(unsigned int*) (building + 0x5d), 1, 0, 0xff);
+	query_item_or_plant_info = gm_ff_Objekt(*(unsigned int*) (building + 0x5d), 1, 0, 0xff);
 	if (!query_item_or_plant_info) {
 		return;
 	}
-	query_item_or_plant_info = gm_QueryEntities(*(unsigned int*) ((char*) query_item_or_plant_info + 0x14), 1, 4, 0x17);
+	query_item_or_plant_info = gm_ff_Objekt(*(unsigned int*) ((char*) query_item_or_plant_info + 0x14), 1, 4, 0x17);
 	if (query_item_or_plant_info) {
 		do {
 			plant_type_ids[plant_count_or_control_id] = *query_item_or_plant_info;
 			plant_count_or_control_id += 1;
-			query_item_or_plant_info = (unsigned short*) gm_NextEntityQueryMatch();
+			query_item_or_plant_info = (unsigned short*) gm_fn_Objekt();
 		} while (query_item_or_plant_info);
 	}
 	plant_bar_form_id = d2_LoadForm((D2_COORD) (d2_ViewportWidth - 0x5f), 0x10a, "Misc\\PlantBar");
@@ -10097,7 +10095,7 @@ void ob_HandleBepflanzung(char* building)
 					"ob_HandleBepflanzung(): Could not load 3D-Objekt-roup '%s'...",
 					preview_object_path
 				);
-				ReportMessage(load_error_message);
+				err_Inform(load_error_message);
 				d2_DialogCloseRequested = 1;
 			}
 			else {
@@ -10378,7 +10376,7 @@ typedef struct {
 	char pad[0x2ec];
 } D2_CTRL_2EC;
 
-unsigned short* gm_QueryEntities(int container_id, int arg_count, ...);
+unsigned short* gm_ff_Objekt(int container_id, int arg_count, ...);
 int d2_GetControlValue(int slot);
 char* gm_LookupSpecialObject(int id);
 int d2_AddWindowField(int x, int y, int def, int flags, int win);
@@ -10405,7 +10403,7 @@ int d2_UpdateActiveItemSlots(void)
 	slot = (int*) ((char*) d2_InventoryItemButtons + 4);
 	while ((int) slot < (int) ((char*) d2_InventoryItemButtons + 0x34)) {
 		if (*slot != 0) {
-			if (gm_QueryEntities(*(int*) (container + 0x178), 1, 0, (int) *(unsigned short*) (*slot)) == 0) {
+			if (gm_ff_Objekt(*(int*) (container + 0x178), 1, 0, (int) *(unsigned short*) (*slot)) == 0) {
 				handle = slot[-1];
 				*slot = 0;
 				d2_DestroyElement(handle);
@@ -10443,7 +10441,7 @@ int d2_UpdateActiveItemSlots(void)
 		slot += 2;
 	}
 
-	match = (OBJECT_INSTANCE*) gm_QueryEntities(*(int*) (container + 0x178), 1, 5);
+	match = (OBJECT_INSTANCE*) gm_ff_Objekt(*(int*) (container + 0x178), 1, 5);
 	while (match != 0) {
 		if (lpObjektePROT[match->type.u16 * 0x41] != 9) {
 			for (i = 0; i < 6; i++) {
@@ -10495,14 +10493,14 @@ int d2_UpdateActiveItemSlots(void)
 				}
 			}
 		}
-		match = (OBJECT_INSTANCE*) gm_NextEntityQueryMatch();
+		match = (OBJECT_INSTANCE*) gm_fn_Objekt();
 	}
 
 	return result;
 }
 #else
 
-unsigned short* gm_QueryEntities(int container_id, int arg_count, ...);
+unsigned short* gm_ff_Objekt(int container_id, int arg_count, ...);
 void d2_DestroyElement(int id);
 int d2_GetControlValue(int slot);
 
@@ -10531,7 +10529,7 @@ int d2_UpdateActiveItemSlots(void)
 	slot = (int*) ((char*) d2_InventoryItemButtons + 4);
 	while ((int) slot < (int) ((char*) d2_InventoryItemButtons + 0x34)) {
 		if (*slot != 0) {
-			if (gm_QueryEntities(*(int*) (container + 0x178), 1, 0, (int) *(unsigned short*) (*slot)) == 0) {
+			if (gm_ff_Objekt(*(int*) (container + 0x178), 1, 0, (int) *(unsigned short*) (*slot)) == 0) {
 				handle = slot[-1];
 				*slot = 0;
 				d2_DestroyElement(handle);
@@ -10569,7 +10567,7 @@ int d2_UpdateActiveItemSlots(void)
 		slot += 2;
 	}
 
-	match = (OBJECT_INSTANCE*) gm_QueryEntities(*(int*) (container + 0x178), 1, 5);
+	match = (OBJECT_INSTANCE*) gm_ff_Objekt(*(int*) (container + 0x178), 1, 5);
 	while (match != 0) {
 		if ((*(char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[match->type.u16].kind) != 9) {
 			for (i = 0; i < 6; i++) {
@@ -10621,7 +10619,7 @@ int d2_UpdateActiveItemSlots(void)
 				}
 			}
 		}
-		match = (OBJECT_INSTANCE*) gm_NextEntityQueryMatch();
+		match = (OBJECT_INSTANCE*) gm_fn_Objekt();
 	}
 
 	return result;
@@ -10696,7 +10694,7 @@ int gm_HasActiveSpecialObject(char* entity, int objId)
 {
 	OBJECT_INSTANCE* match;
 
-	match = (OBJECT_INSTANCE*) gm_QueryEntities(*(int*) (entity + 0x178), 1, 0, objId);
+	match = (OBJECT_INSTANCE*) gm_ff_Objekt(*(int*) (entity + 0x178), 1, 0, objId);
 	if (match != 0) {
 		if (gm_LookupSpecialObject(match->type.u16) != 0) {
 			if (match->f_21.s32 != 0) {
@@ -10715,7 +10713,7 @@ int gm_HasActiveSpecialObjectOnEntity(BUILDING_RECORD* entity, int objekt_id)
 {
 	OBJECT_INSTANCE* obj;
 
-	obj = (OBJECT_INSTANCE*) gm_QueryEntities(0, 2, 7, 0, objekt_id);
+	obj = (OBJECT_INSTANCE*) gm_ff_Objekt(0, 2, 7, 0, objekt_id);
 	if (obj != 0 && gm_LookupSpecialObject(obj->type.u16) != 0 && obj->f_21.s32 != 0 &&
 		obj->f_25.s32 == entity->entity_id.s32) {
 		return 1;
@@ -10769,7 +10767,7 @@ void gm_TickStampedItems(void)
 				break;
 			}
 			if (((INV_STAMPED_ENTITY_SLOT*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[off].slot_flag != 0xffff) {
-				item = gm_QueryEntities(
+				item = gm_ff_Objekt(
 					((INV_STAMPED_ENTITY_SLOT*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[off].query_key,
 					1,
 					5
@@ -10838,7 +10836,7 @@ void gm_TickStampedItems(void)
 							}
 						}
 					}
-					item = (void*) gm_NextEntityQueryMatch();
+					item = (void*) gm_fn_Objekt();
 				}
 			}
 			n++;
@@ -11240,7 +11238,7 @@ unsigned int d2_UpdateTrainingRows(unsigned int dialog, unsigned int form)
 		d2_CurrentWindowId = inventory_Context.d2_TrainingRows[i].window;
 		for (j = 0; j < 6; j++) {
 			if (inventory_Context.d2_TrainingRows[i].item[j].objekt_id != 0 &&
-				!gm_QueryEntities(
+				!gm_ff_Objekt(
 					*(int*) (inventory_Context.d2_TrainingRows[i].entity + 0x178),
 					1,
 					0,
@@ -11261,7 +11259,7 @@ unsigned int d2_UpdateTrainingRows(unsigned int dialog, unsigned int form)
 		d2_DrawSegmentedBar(0x50, 0x16, *(unsigned char*) (inventory_Context.d2_TrainingRows[i].entity + 0x83), 0x4f1);
 		io_AppendText((char*) (0x16ad));
 		d2_DrawSegmentedBar(0x50, 0x25, *(unsigned char*) (inventory_Context.d2_TrainingRows[i].entity + 0x82), 0x4f1);
-		item = (OBJECT_INSTANCE*) gm_QueryEntities(*(int*) (inventory_Context.d2_TrainingRows[i].entity + 0x178), 1, 5);
+		item = (OBJECT_INSTANCE*) gm_ff_Objekt(*(int*) (inventory_Context.d2_TrainingRows[i].entity + 0x178), 1, 5);
 		while (item) {
 #if defined(REBREW_GOLD)
 			if ((char) ((OBJECT_PROTOTYPE*) lpObjektePROT)[item->type.u16].kind != '\t') {
@@ -11288,7 +11286,7 @@ unsigned int d2_UpdateTrainingRows(unsigned int dialog, unsigned int form)
 				v = d2_GetControlValue(inventory_Context.d2_TrainingRows[i].item[j].button);
 				d2_SetElementValue(inventory_Context.d2_TrainingRows[i].item[j].button, 0, item->quantity, v);
 			}
-			item = (OBJECT_INSTANCE*) gm_NextEntityQueryMatch();
+			item = (OBJECT_INSTANCE*) gm_fn_Objekt();
 		}
 	}
 	for (list = (int*) ((int) hud_State.ch_ContextCharacters); (int) list < TRAINING_ENTITY_LIST_END; list++) {
@@ -11638,10 +11636,9 @@ void d2_RunEquipmentDialog(int building_record)
 	}
 	frame_loop_flags = (hud_State.main_LoopFlags & 0x10000) != 0 ? 0x7d6c6 : 0x677c7;
 
-	equipment_container = (OBJECT_INSTANCE*) gm_QueryEntities(*(int*) (record_index_or_result + 0x5d), 2, 0, 0x2a, 6);
+	equipment_container = (OBJECT_INSTANCE*) gm_ff_Objekt(*(int*) (record_index_or_result + 0x5d), 2, 0, 0x2a, 6);
 	if (equipment_container == 0) {
-		equipment_container =
-			(OBJECT_INSTANCE*) gm_QueryEntities(*(int*) (record_index_or_result + 0x5d), 2, 0, 0x116, 6);
+		equipment_container = (OBJECT_INSTANCE*) gm_ff_Objekt(*(int*) (record_index_or_result + 0x5d), 2, 0, 0x116, 6);
 	}
 	if (equipment_container == 0) {
 		d2_ShowModalMessageBox((int) (int) txt_TextTable.txt_TextEntries[6622], 0);
@@ -12010,19 +12007,19 @@ void d2_RunWorkerTrainingDialog(unsigned char* obj)
 	}
 	*(int*) ((char*) d2_CurrentWindow + WINDOW_FADE_OFFSET) = 0;
 	start = gm_GameTicks;
-	if (gm_QueryEntities(*(int*) (obj + 0x5d), 2, 6, 0, 0x35) != 0) {
+	if (gm_ff_Objekt(*(int*) (obj + 0x5d), 2, 6, 0, 0x35) != 0) {
 		btnA = 1;
 	}
-	if (gm_QueryEntities(*(int*) (obj + 0x5d), 2, 6, 0, 0x34) != 0) {
+	if (gm_ff_Objekt(*(int*) (obj + 0x5d), 2, 6, 0, 0x34) != 0) {
 		btnB = 1;
 	}
 	if (t->category == 4) {
-		if (gm_QueryEntities(*(int*) (obj + 0x5d), 2, 6, 0, 0x5d) != 0) {
+		if (gm_ff_Objekt(*(int*) (obj + 0x5d), 2, 6, 0, 0x5d) != 0) {
 			btnC = 1;
 		}
 	}
 	else if (t->category == 0x10) {
-		if (gm_QueryEntities(*(int*) (obj + 0x5d), 2, 6, 0, 0x5e) != 0) {
+		if (gm_ff_Objekt(*(int*) (obj + 0x5d), 2, 6, 0, 0x5e) != 0) {
 			btnC = 1;
 		}
 	}

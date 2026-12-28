@@ -218,13 +218,13 @@
       "calls": [
         "SendBroadcastPacket"
       ],
-      "src": "ServerMainThread:108",
+      "src": "ServerMainThread:103",
       "doc": "The session record is broadcast so that searching clients see the game and its player count."
     },
     {
       "from": "announce-check",
       "to": "io",
-      "src": "ServerMainThread:108",
+      "src": "ServerMainThread:103",
       "doc": "No broadcast is due in this pass."
     },
     {
@@ -235,7 +235,7 @@
         "srv_LoadBuf",
         "ProcessSendData"
       ],
-      "src": "ServerMainThread:114",
+      "src": "ServerMainThread:109",
       "doc": "A client connection failed, which ends the server."
     },
     {
@@ -245,14 +245,14 @@
         "srv_LoadBuf",
         "ProcessSendData"
       ],
-      "src": "ServerMainThread:134",
+      "src": "ServerMainThread:119",
       "doc": "Lobby traffic was handled without errors."
     },
     {
       "from": "reap",
       "to": "host-ended",
       "guard": "leave_flag && leaver_is_host",
-      "src": "ServerMainThread:137",
+      "src": "ServerMainThread:122",
       "doc": "The host left, so the session ends for everybody."
     },
     {
@@ -266,13 +266,13 @@
       "calls": [
         "cm_ClosePlayerConnection"
       ],
-      "src": "ServerMainThread:146",
+      "src": "ServerMainThread:131",
       "doc": "A normal player left and its seat is freed."
     },
     {
       "from": "reap",
       "to": "sleep",
-      "src": "ServerMainThread:149",
+      "src": "ServerMainThread:134",
       "doc": "Nobody wants to leave the lobby."
     },
     {
@@ -285,7 +285,7 @@
     {
       "from": "sleep",
       "to": "loop-top",
-      "src": "ServerMainThread:151",
+      "src": "ServerMainThread:136",
       "doc": "The server rests briefly before the next poll."
     }
   ],

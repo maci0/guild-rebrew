@@ -396,7 +396,7 @@ void d2_PopulateSaveSlotList(int a, int b, void* slots, void* files, char* path,
 void d2_RunPauseOptionsMenu(void);
 #endif
 
-struct VFS_DIR* vfs_FindPathNode(char* path, struct VFS_DIR* root);
+struct VFS_DIR* vfs_TFindDir(char* path, struct VFS_DIR* root);
 #ifndef REBREW_GOLD
 extern char* d2_CurrentWindow;
 #endif
@@ -406,7 +406,7 @@ void d2_UpdateRadioGroup(int);
 #endif
 void d2_CenterForm(int, int);
 extern char ls_SaveSlotIndex;
-VFS_FILE* vfs_LookupPath(char*, VFS_DIR*, VFS_DIR**);
+VFS_FILE* vfs_TFindFileAndDir(char*, VFS_DIR*, VFS_DIR**);
 int d2_OpenMessageBox(char*, int);
 void d2_ShowStatusBanner(char*);
 int cm_RequestSysMessage(int, void*);
@@ -499,7 +499,7 @@ int vfs_ListFilesByExtension(char* dir, char* ext, void* output_slot_ptr)
 	DirEntry* entry;
 	char* extension_dot;
 
-	list = (DirList*) vfs_FindPathNode(dir, vfs_RootDir);
+	list = (DirList*) vfs_TFindDir(dir, vfs_RootDir);
 	if (list == 0) {
 		return 0;
 	}
@@ -878,10 +878,10 @@ void d2_PopulateSaveSlotList(int a, int b, void* slots, void* files, char* path,
 			continue;
 		}
 		if (!ls_LoadSavegameHeader(file, header) || (header[4] & 2)) {
-			CloseVfsStream(file);
+			vfs_fclose(file);
 			continue;
 		}
-		CloseVfsStream(file);
+		vfs_fclose(file);
 		index = ls_AssignSavegameSlot(16, items, (unsigned char) header[0x6d], &records[i]);
 		if (index == -1) {
 			continue;
@@ -1015,10 +1015,10 @@ void d2_PopulateSaveSlotList(int a, int b, void* slots, void* files, char* path,
 			continue;
 		}
 		if (!ls_LoadSavegameHeader(file, header) || (header[4] & 2)) {
-			CloseVfsStream(file);
+			vfs_fclose(file);
 			continue;
 		}
-		CloseVfsStream(file);
+		vfs_fclose(file);
 		index = ls_AssignSavegameSlot(16, items, (unsigned char) header[0x6d], &records[i]);
 		if (index == -1) {
 			continue;
@@ -1411,7 +1411,7 @@ int d2_RunSaveGameDialog(void* src_ptr)
 				}
 				flag = 0;
 				sprintf(tmp, "Gamedata\\Saves\\%s.SAV", slots[i].rec.name);
-				if (vfs_LookupPath(tmp, (VFS_DIR*) ((int) vfs_RootDir), (VFS_DIR**) &st)) {
+				if (vfs_TFindFileAndDir(tmp, (VFS_DIR*) ((int) vfs_RootDir), (VFS_DIR**) &st)) {
 					flag = 1;
 				}
 				d2_SetSlotVisibility(slots[i].h, 0);
@@ -1453,7 +1453,7 @@ int d2_RunSaveGameDialog(void* src_ptr)
 				}
 				flag = 0;
 				sprintf(tmp, "Gamedata\\Saves\\%s.SAV", slots[i].rec.name);
-				if (vfs_LookupPath(tmp, (VFS_DIR*) ((int) vfs_RootDir), (VFS_DIR**) &st)) {
+				if (vfs_TFindFileAndDir(tmp, (VFS_DIR*) ((int) vfs_RootDir), (VFS_DIR**) &st)) {
 					flag = 1;
 				}
 				d2_SetSlotVisibility(slots[i].h, 0);
@@ -1549,7 +1549,7 @@ int d2_ShowNetworkLoadGame(const char* preview)
 				}
 				flag = 0;
 				sprintf(tmp, "Gamedata\\network\\%s.SAV", slots[i].rec.name);
-				if (vfs_LookupPath(tmp, (VFS_DIR*) ((int) vfs_RootDir), (VFS_DIR**) &st)) {
+				if (vfs_TFindFileAndDir(tmp, (VFS_DIR*) ((int) vfs_RootDir), (VFS_DIR**) &st)) {
 					flag = 1;
 				}
 				d2_SetSlotVisibility(slots[i].h, 0);
@@ -1580,7 +1580,7 @@ int d2_ShowNetworkLoadGame(const char* preview)
 				}
 				flag = 0;
 				sprintf(tmp, "Gamedata\\network\\%s.SAV", slots[i].rec.name);
-				if (vfs_LookupPath(tmp, (VFS_DIR*) ((int) vfs_RootDir), (VFS_DIR**) &st)) {
+				if (vfs_TFindFileAndDir(tmp, (VFS_DIR*) ((int) vfs_RootDir), (VFS_DIR**) &st)) {
 					flag = 1;
 				}
 				d2_SetSlotVisibility(slots[i].h, 0);
@@ -2049,14 +2049,14 @@ void d3_ApplyGraphicsOptions(void)
 /* ADDRESS: GOLDDE 0x005d5e90 */
 void gm_ApplyGameSettings(void)
 {
-	io_SwapMouseButtonsFlag = 0;
+	ctr_SwapMouseButtons = 0;
 	if (gm_ClientModeFlags & 4) {
 		ch_GameWalkSpeedScale = ((((unsigned int) cm_GameSpeedIndex) * 0.25 + 0.5) * 0.8);
 	}
 	else {
 		ch_GameWalkSpeedScale = (gameOptions.gameSpeed * 0.00625f + 0.25);
 	}
-	io_SetMouseSensitivity(io_GameOptions.io_OptMouseSpeed - 0x40);
+	ctr_SetMouseSpeed(io_GameOptions.io_OptMouseSpeed - 0x40);
 	d3_CameraAnimDuration = 100 - ((*(int*) &io_GameOptions.io_OptCameraSpeed) & 0xff);
 }
 
@@ -3004,7 +3004,7 @@ void ls_CaptureSavePreview(void)
 		dst.surface = ls_SavePreviewPixels;
 		dst.bit_count = 16;
 		d3_ScaleSurface(&dst, &src);
-		m_FreeTracked(pixels);
+		m_free_debug(pixels);
 	}
 #else
 	Rect src;
@@ -3110,9 +3110,9 @@ void ls_WriteSavePreviewPixels(int previewMode, char* name)
 		}
 		vfs_fwrite(rgbBuffer, 0xe100, 1, previewStream);
 		if (rgbBuffer != 0) {
-			m_FreeTracked(rgbBuffer);
+			m_free_debug(rgbBuffer);
 		}
-		CloseVfsStream(previewStream);
+		vfs_fclose(previewStream);
 	}
 }
 
@@ -3146,9 +3146,9 @@ void ls_LoadSavePreview(char* name)
 			}
 		}
 		if (rgbBuffer != 0) {
-			m_FreeTracked(rgbBuffer);
+			m_free_debug(rgbBuffer);
 		}
-		CloseVfsStream(previewStream);
+		vfs_fclose(previewStream);
 	}
 }
 
@@ -3248,13 +3248,13 @@ void ls_SaveNetworkGame(char* saveName, char* saveTitle)
 		saveStream = vfs_Tfopen(networkSavePath, "wb", vfs_RootDir);
 		if (saveStream != 0) {
 			ls_WriteSaveHeader(saveStream, 5);
-			CloseVfsStream(saveStream);
+			vfs_fclose(saveStream);
 		}
 		saveStream = vfs_Tfopen(networkSavePath, "rb", vfs_RootDir);
 		if (saveStream != 0) {
 			ls_LoadSavegameHeader(saveStream, saveHeader);
 			saveHeaderCrc = vfs_CalcCrc32((unsigned char*) saveHeader, 0x78);
-			CloseVfsStream(saveStream);
+			vfs_fclose(saveStream);
 		}
 		memset(&saveHello, 0, sizeof(saveHello));
 		saveHello.sender_entity_id =

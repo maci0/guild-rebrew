@@ -23,15 +23,15 @@ typedef struct {
 	unsigned int biClrImportant;
 } BmpInfoHeader;
 
-VFS_FILE* vfs_LookupPath(char*, VFS_DIR*, VFS_DIR**);
+VFS_FILE* vfs_TFindFileAndDir(char*, VFS_DIR*, VFS_DIR**);
 char* vfs_fgets(char* buf, int size, void* f);
-int vfs_ReadData(char* buf, int size, int count, char* stream);
+int vfs_fread(char* buf, int size, int count, char* stream);
 void vfs_WriteInt32(int, int);
 void vfs_WriteInt(int, int);
 void vfs_WriteByte(int, int);
 void vfs_fseek(void* f, int off, int whence);
 void* m_alloc(int size, const char* tag);
-void m_FreeTracked(void* p);
+void m_free_debug(void* p);
 int d3_QuantizeImageOctree(void* dst, void* src, int w, int h, int mode, int pitch, void* fmt);
 
 const unsigned int vfs_Crc32Table[256] = {
@@ -120,7 +120,7 @@ char* StripPathAndExt(char* path)
 int vfs_FileExists(char* path)
 {
 	/* Native code reuses the argument slot for the resolved directory. */
-	return vfs_LookupPath(path, vfs_RootDir, (VFS_DIR**) &path) != 0;
+	return vfs_TFindFileAndDir(path, vfs_RootDir, (VFS_DIR**) &path) != 0;
 }
 
 /* ADDRESS: GOLDDETL 0x004010b0 */

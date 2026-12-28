@@ -209,7 +209,7 @@ void he_FreeAction(void*);
 int gm_GetBuildingTechEffect(char*, int, int);
 void cm_RequestCopyEntityData(int, int, int, int);
 int gm_CalcElapsedWorkMinutes(Time* start, Time* end, char* building);
-OBJECT_INSTANCE* gm_QueryEntities(int, int, int, int);
+OBJECT_INSTANCE* gm_ff_Objekt(int, int, int, int);
 void io_FormatTextBuffer(char*, int, ...);
 void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
 int gm_CompareGameTime(void* first_time, void* second_time);
@@ -224,7 +224,7 @@ int gm_HasActiveSpecialObjectOnEntity(char* objekt, int id);
 int he_HasZigeunerAction0x9f(char* objekt);
 int cm_SendProdObjekt(int objekt, int ware, int menge);
 unsigned short gm_RandomMod(int);
-OBJECT_INSTANCE* gm_NextEntityQueryMatch(void);
+OBJECT_INSTANCE* gm_fn_Objekt(void);
 void gm_CollectTradeItemsByKind(int);
 void d2_CreateActionPopupSlot(char*, int, int, char*, int);
 void d2_SetForm(int, int);
@@ -494,7 +494,7 @@ void he_RunAbbau(char* self)
 			((HE_ACTION_RECORD*) self)->f_b0 = (prev - n * total);
 			while (((HE_ACTION_RECORD*) self)->f_b0 <= 0) {
 				gm_ResolveEntityById(0, (void**) &o1, 0, ((HE_ACTION_RECORD*) self)->f_bc);
-				q = gm_QueryEntities(((OBJECT_INSTANCE*) o1)->children, 1, 0, ((HE_ACTION_RECORD*) self)->f_ac.u16);
+				q = gm_ff_Objekt(((OBJECT_INSTANCE*) o1)->children, 1, 0, ((HE_ACTION_RECORD*) self)->f_ac.u16);
 				gm_ResolveEntityById(0, (void**) &o2, 0, ((HE_ACTION_RECORD*) self)->f_c0);
 				if (q == 0) {
 					io_FormatTextBuffer(buf, 0x1bb7, ((HE_ACTION_RECORD*) self)->f_ac.u16 * 2 + 0x9a8, node);
@@ -699,7 +699,7 @@ void he_RunProduktion(char* action)
 					}
 					gm_ResolveEntityById(0, (void**) &lager, 0, ((HE_ACTION_RECORD*) action)->f_c0);
 					haushalt = gm_FindBuildingPrimarySlot((char*) gebaeude);
-					if (gm_QueryEntities(lager->children, 1, 0, ((HE_ACTION_RECORD*) action)->f_ac.u16) != 0 &&
+					if (gm_ff_Objekt(lager->children, 1, 0, ((HE_ACTION_RECORD*) action)->f_ac.u16) != 0 &&
 						!gm_eval_SlotVoll((char*) lager, ((HE_ACTION_RECORD*) action)->f_ac.u16, 1)) {
 						io_FormatTextBuffer(text, 0x1bb3, gebaeude, ((HE_ACTION_RECORD*) action)->f_ac.u16 * 2 + 0x9a8);
 						strcpy(bild, "_NACHRICHTEN_HS_04");
@@ -900,7 +900,7 @@ void he_RunProduktion(char* action)
 				(lager->type.s16 != 0x2a && lager->type.s16 != 0x116)) {
 				break;
 			}
-			if (gm_QueryEntities(lager->children, 1, 0, ((HE_ACTION_RECORD*) action)->f_ac.u16) != 0 &&
+			if (gm_ff_Objekt(lager->children, 1, 0, ((HE_ACTION_RECORD*) action)->f_ac.u16) != 0 &&
 				!gm_eval_SlotVoll((char*) lager, ((HE_ACTION_RECORD*) action)->f_ac.u16, 1)) {
 				io_FormatTextBuffer(text, 0x1bb3, gebaeude, ((HE_ACTION_RECORD*) action)->f_ac.u16 * 2 + 0x9a8);
 				strcpy(bild, "_NACHRICHTEN_HS_04");
@@ -914,7 +914,7 @@ void he_RunProduktion(char* action)
 				for (i = 0; i < 4; ++i) {
 					if (*(unsigned short*) (rezept + 0x2e + i * 2) != 0) {
 						eintrag = (unsigned short*)
-							gm_QueryEntities(lager->children, 1, 0, *(unsigned short*) (rezept + 0x2e + i * 2));
+							gm_ff_Objekt(lager->children, 1, 0, *(unsigned short*) (rezept + 0x2e + i * 2));
 						if (eintrag == 0 || gm_GetMsgField((char*) lager, (char*) eintrag) <
 												*(unsigned short*) (rezept + 0x26 + i * 2)) {
 							io_FormatTextBuffer(
@@ -1001,7 +1001,7 @@ void he_RunProduktion(char* action)
 						}
 					}
 					if (((HE_ACTION_RECORD*) action)->f_c4.s32 == -1 &&
-						gm_QueryEntities(lager->children, 1, 0, ((HE_ACTION_RECORD*) action)->f_ac.u16) == 0) {
+						gm_ff_Objekt(lager->children, 1, 0, ((HE_ACTION_RECORD*) action)->f_ac.u16) == 0) {
 						((HE_ACTION_RECORD*) action)->f_c4.s32 = cm_SendSellObjekt(
 							lager->entity_id.s32,
 							-1,
@@ -1274,12 +1274,12 @@ void he_RunResourceSuchen(char* obj)
 				return;
 			}
 			gm_ResolveEntityById(0, (void**) &ref2, 0, ((HE_ACTION_RECORD*) obj)->f_b0);
-			ent = (OBJECT_INSTANCE*) gm_QueryEntities(ref2->children, 1, 4, 0x17);
+			ent = (OBJECT_INSTANCE*) gm_ff_Objekt(ref2->children, 1, 4, 0x17);
 			while (ent != 0) {
 				if (ent->quantity == 1) {
 					break;
 				}
-				ent = gm_NextEntityQueryMatch();
+				ent = gm_fn_Objekt();
 			}
 			if (ent != 0) {
 				cm_SendSellObjekt(ref2->entity_id.s32, -1, ent->type.u16, 1, gm_ActiveTownIndex, 0);
@@ -1308,7 +1308,7 @@ void he_RunResourceSuchen(char* obj)
 							break;
 						}
 						if (*p != 0 && *p != ent->type.u16) {
-							rec = (char*) gm_QueryEntities(ref2->children, 1, 0, *p);
+							rec = (char*) gm_ff_Objekt(ref2->children, 1, 0, *p);
 							if (rec == 0 || *(int*) (rec + 0xe) < 2) {
 								more = 0;
 							}
@@ -1521,7 +1521,7 @@ void he_RunHandelsrouteTrade(char* a)
 		he_FreeAction(a);
 		return;
 	}
-	q = (OBJECT_INSTANCE*) gm_QueryEntities(((OBJECT_INSTANCE*) pktA)->children, 1, 0, 0x1dd);
+	q = (OBJECT_INSTANCE*) gm_ff_Objekt(((OBJECT_INSTANCE*) pktA)->children, 1, 0, 0x1dd);
 	n = (unsigned char) q->f_1c.u8[0] < 3 ? (unsigned char) q->f_1c.u8[0] : 3;
 	found = 0;
 	for (i = 0; found == 0 && i < n; i++) {
@@ -1530,9 +1530,9 @@ void he_RunHandelsrouteTrade(char* a)
 		}
 	}
 	if (found == 0) {
-		e2 = ((char* (*)(int, int, ...)) gm_QueryEntities)(pktB->object_list_head.s32, 2, 6, 0, 0x2a);
+		e2 = ((char* (*)(int, int, ...)) gm_ff_Objekt)(pktB->object_list_head.s32, 2, 6, 0, 0x2a);
 		if (e2 != 0) {
-			r = ((char* (*)(int, int, ...)) gm_QueryEntities)(q->children, 1, 5);
+			r = ((char* (*)(int, int, ...)) gm_ff_Objekt)(q->children, 1, 5);
 			while (r != 0) {
 				((HE_ACTION_RECORD*) a)->f_e8 = cm_SendSellObjekt(
 					((OBJECT_INSTANCE*) e2)->entity_id.s32,
@@ -1542,13 +1542,13 @@ void he_RunHandelsrouteTrade(char* a)
 					gm_ActiveTownIndex,
 					0
 				);
-				r = (char*) gm_NextEntityQueryMatch();
+				r = (char*) gm_fn_Objekt();
 			}
 		}
 		else {
-			e2 = ((char* (*)(int, int, ...)) gm_QueryEntities)(pktB->object_list_head.s32, 2, 6, 0, 0x116);
+			e2 = ((char* (*)(int, int, ...)) gm_ff_Objekt)(pktB->object_list_head.s32, 2, 6, 0, 0x116);
 			if (e2 != 0) {
-				r = ((char* (*)(int, int, ...)) gm_QueryEntities)(q->children, 1, 5);
+				r = ((char* (*)(int, int, ...)) gm_ff_Objekt)(q->children, 1, 5);
 				while (r != 0) {
 					((HE_ACTION_RECORD*) a)->f_e8 = cm_SendSellObjekt(
 						((OBJECT_INSTANCE*) e2)->entity_id.s32,
@@ -1558,7 +1558,7 @@ void he_RunHandelsrouteTrade(char* a)
 						gm_ActiveTownIndex,
 						0
 					);
-					r = (char*) gm_NextEntityQueryMatch();
+					r = (char*) gm_fn_Objekt();
 				}
 			}
 		}
@@ -1580,7 +1580,7 @@ void he_RunHandelsrouteTrade(char* a)
 			if (((unsigned short*) (a + 0xd0))[i] == 0 || ((int*) (a + 0xb8))[i] != pktB->entity_id.s32) {
 				continue;
 			}
-			r2 = (OBJECT_INSTANCE*) gm_QueryEntities(q->children, 1, 0, ((unsigned short*) (a + 0xd0))[i]);
+			r2 = (OBJECT_INSTANCE*) gm_ff_Objekt(q->children, 1, 0, ((unsigned short*) (a + 0xd0))[i]);
 			if (r2 == 0) {
 				goto i1next;
 			}
@@ -1588,9 +1588,9 @@ void he_RunHandelsrouteTrade(char* a)
 				e2 = gm_FindCityItemHolder(((unsigned short*) (a + 0xd0))[i]);
 			}
 			else {
-				e2 = ((char* (*)(int, int, ...)) gm_QueryEntities)(pktB->object_list_head.s32, 2, 6, 0, 0x2a);
+				e2 = ((char* (*)(int, int, ...)) gm_ff_Objekt)(pktB->object_list_head.s32, 2, 6, 0, 0x2a);
 				if (e2 == 0) {
-					e2 = ((char* (*)(int, int, ...)) gm_QueryEntities)(pktB->object_list_head.s32, 2, 6, 0, 0x116);
+					e2 = ((char* (*)(int, int, ...)) gm_ff_Objekt)(pktB->object_list_head.s32, 2, 6, 0, 0x116);
 				}
 			}
 			if (e2 == 0) {
@@ -1643,16 +1643,16 @@ void he_RunHandelsrouteTrade(char* a)
 				e2 = gm_FindCityItemHolder(((unsigned short*) (a + 0xd6))[i]);
 			}
 			else {
-				e2 = ((char* (*)(int, int, ...)) gm_QueryEntities)(pktB->object_list_head.s32, 2, 6, 0, 0x2a);
+				e2 = ((char* (*)(int, int, ...)) gm_ff_Objekt)(pktB->object_list_head.s32, 2, 6, 0, 0x2a);
 				if (e2 == 0) {
-					e2 = ((char* (*)(int, int, ...)) gm_QueryEntities)(pktB->object_list_head.s32, 2, 6, 0, 0x116);
+					e2 = ((char* (*)(int, int, ...)) gm_ff_Objekt)(pktB->object_list_head.s32, 2, 6, 0, 0x116);
 				}
 			}
 			if (e2 == 0) {
 				goto i2next;
 			}
 			r2 = (OBJECT_INSTANCE*)
-				gm_QueryEntities(((OBJECT_INSTANCE*) e2)->children, 1, 0, ((unsigned short*) (a + 0xd6))[i]);
+				gm_ff_Objekt(((OBJECT_INSTANCE*) e2)->children, 1, 0, ((unsigned short*) (a + 0xd6))[i]);
 			if (r2 == 0) {
 				continue;
 			}

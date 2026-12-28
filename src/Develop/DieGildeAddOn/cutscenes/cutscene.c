@@ -112,7 +112,7 @@ void* evt_FindScriptById(int);
 void* evt_LoadGfxScript();
 int gm_FindPlayerById(int);
 int gm_GetSeason(int*);
-int gm_QueryEntities();
+int gm_ff_Objekt();
 unsigned short gm_RandomMod(int);
 #endif
 int sb_LoadLocalizedSampleBankIfAllowed(char*, int);
@@ -1243,7 +1243,7 @@ void* evt_FindScriptById(int);
 void* evt_LoadGfxScript();
 int gm_FindPlayerById(int);
 int gm_GetSeason(int*);
-int gm_QueryEntities();
+int gm_ff_Objekt();
 unsigned short gm_RandomMod(int);
 #endif
 
@@ -3499,7 +3499,7 @@ char* ch_CreateAction(char* e, int kind, int p);
 int cut_rnd(int n);
 
 void evt_StopScriptIfActive(int a);
-void ReportMessage(char* msg);
+void err_Inform(char* msg);
 
 /* ADDRESS: GOLDTL 0x004e0620 */
 /* ADDRESS: GOLDDETL 0x004cd040 */
@@ -3815,7 +3815,7 @@ void cut_MainDuell(char* event_slot)
 		msx_RestoreMusicIfAllowed();
 		return;
 	}
-	ReportMessage("cut_MainDuell(): Could not create character");
+	err_Inform("cut_MainDuell(): Could not create character");
 fail:
 	return;
 }
@@ -5288,7 +5288,7 @@ void cut_RunAuction(char* arg_c)
 				*(int*) ((char*) who + 4)
 			);
 			other = gm_GetGuildHall(1);
-			other = gm_QueryEntities(*(int*) ((char*) other + 0x5d), 2, 6, 0, 0x115);
+			other = gm_ff_Objekt(*(int*) ((char*) other + 0x5d), 2, 6, 0, 0x115);
 			if (who == found) {
 				cm_RequestTransferCurrencyNoKill(
 					*(int*) ((char*) other + 2),
@@ -5608,7 +5608,7 @@ void cut_SwitchEntityScene(unsigned char* entity, unsigned int sceneId)
 		}
 	}
 	else {
-		if (gm_QueryEntities(((BUILDING_RECORD*) entity)->object_list_head.s32, 1, 0, sceneId)) {
+		if (gm_ff_Objekt(((BUILDING_RECORD*) entity)->object_list_head.s32, 1, 0, sceneId)) {
 			if (!gm_CheckEntityType(entity)) {
 				if (init_SceneContextIndices[sceneId] != -2) {
 					if (init_SceneContextIndices[sceneId] == -1 ||
@@ -7367,7 +7367,7 @@ void he_SendCmdMessage(int* sender, char* target, char* text, char* extra)
 				}
 			}
 			else {
-				query = (char*) gm_QueryEntities(((BUILDING_RECORD*) entity)->object_list_head.s32, 1, 0, 0xfd);
+				query = (char*) gm_ff_Objekt(((BUILDING_RECORD*) entity)->object_list_head.s32, 1, 0, 0xfd);
 				if (query != 0) {
 					*(int*) (message + 0x60) = *(int*) (query + 2);
 				}

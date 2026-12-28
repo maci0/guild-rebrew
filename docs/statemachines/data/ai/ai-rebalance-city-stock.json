@@ -270,7 +270,7 @@
         "he_CountActiveTradeActions",
         "ai_GetMaxActiveTradeActions",
         "gm_CalcEntityInventoryStats",
-        "gm_QueryEntities"
+        "gm_ff_Objekt"
       ],
       "src": "0x0048cefd",
       "doc": "The cart is fit for a trip. It is marked to be skipped when more trade trips run than the town allows."

@@ -130,7 +130,7 @@ char d3_SetObjectEvent(char* o, int idx, int id, char* name)
 					}
 				}
 				if (i == 7) {
-					m_FreeTracked(*(Event**) (o + 0x1d4));
+					m_free_debug(*(Event**) (o + 0x1d4));
 					*(Event**) (o + 0x1d4) = 0;
 				}
 			}
@@ -171,7 +171,7 @@ char d3e_RegisterSceneEvent(char* scene, int idx, int id, char* name)
 					}
 				}
 				if (i == 7) {
-					m_FreeTracked(*(Event**) (scene + 0x3c8));
+					m_free_debug(*(Event**) (scene + 0x3c8));
 					*(Event**) (scene + 0x3c8) = 0;
 				}
 			}

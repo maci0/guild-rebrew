@@ -76,7 +76,7 @@ struct D3MeshObject {
 
 D3MeshObject* d3_GetObjectMesh(char* o, float* r);
 unsigned char d3_TestObjectFrustum(char* e, char* o, char* world);
-void* m_PoolAlloc(void* pool, int size, int grow);
+void* m_pool_alloc(void* pool, int size, int grow);
 void __stdcall D3DXMatrixMultiply(void* out, void* a, void* b);
 void __stdcall D3DXMatrixTranslation(SceneMatrix* out, float x, float y, float z);
 void d3_SelectActiveObjectLights(float a, float b, char* c, SceneMatrix* d, SceneMatrix* e);
@@ -163,7 +163,7 @@ char d3_VisitRenderSceneNode(char* e, void* parent)
 			for (i = 0; i < *(int*) (detail + 0x1e4); detail = *(char**) (o + 0x318), i++) {
 				mat = (*(unsigned char***) (o + 0x31c))[*(int*) (detail + 0x1e4) + i];
 				if (mesh != (D3MeshObject*) ((D3_MESH*) detail)->blendedMesh && (mat[0x58] < 0xff || (mat[0x5a] & 1))) {
-					node = m_PoolAlloc(&d3_RenderNodePool, 0x2c, 0x10);
+					node = m_pool_alloc(&d3_RenderNodePool, 0x2c, 0x10);
 					node->e = e;
 					node->world = *(char**) (e + 0x1ec) + 0x15fc;
 					node->mesh = mesh;

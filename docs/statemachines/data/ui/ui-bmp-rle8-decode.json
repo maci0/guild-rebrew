@@ -292,7 +292,7 @@
         "fclose",
         "m_alloc",
         "memcpy",
-        "m_FreeTracked"
+        "m_free_debug"
       ],
       "doc": "Row i is swapped with row height - 1 - i for the first height / 2 rows through a temporary row allocated with tag str_gfx_tGetBMPData.",
       "src": "gfx_GetBMPData:71"

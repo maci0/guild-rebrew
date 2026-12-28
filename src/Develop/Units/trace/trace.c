@@ -151,7 +151,7 @@ int tr_startup(unsigned short count)
 void tr_shutdown(void)
 {
 	if (err_TraceStackBase != 0 && err_TraceStackBase >= err_TraceStackTop) {
-		m_FreeTracked(err_TraceStackBase);
+		m_free_debug(err_TraceStackBase);
 		err_TraceStackTop = 0;
 		err_TraceStackEnd = 0;
 		err_TraceStackBase = 0;
@@ -282,7 +282,7 @@ void tr_log(void)
 	p = err_TraceStackTop;
 	while (p > err_TraceStackBase) {
 		p -= 0x84;
-		LogMessageInternal(p + 0x3e, *(int*) (p + 0x70), p + 0xe, 0x400);
+		err_DoLog(p + 0x3e, *(int*) (p + 0x70), p + 0xe, 0x400);
 	}
 }
 
@@ -295,7 +295,7 @@ void tr_Character(struct VAL_OBJ* o)
 	if (o == 0) {
 		return;
 	}
-	if (!m_is_tracked(o)) {
+	if (!m_is_valid_ptr(o)) {
 		tr_log();
 #ifdef NOASM
 		{
@@ -314,7 +314,7 @@ void tr_Character(struct VAL_OBJ* o)
 #endif
 	}
 	p = o->f034;
-	if (p != 0 && !m_is_tracked(p)) {
+	if (p != 0 && !m_is_valid_ptr(p)) {
 		tr_log();
 #ifdef NOASM
 		{
@@ -332,7 +332,7 @@ void tr_Character(struct VAL_OBJ* o)
 		/* clang-format on */
 #endif
 	}
-	if (o->f070 != 0 && (p = ((CH_ACTOR_VALIDATE_SUB*) o->f070)->f068) != 0 && !m_is_tracked(p)) {
+	if (o->f070 != 0 && (p = ((CH_ACTOR_VALIDATE_SUB*) o->f070)->f068) != 0 && !m_is_valid_ptr(p)) {
 		tr_log();
 #ifdef NOASM
 		{
@@ -350,7 +350,7 @@ void tr_Character(struct VAL_OBJ* o)
 		/* clang-format on */
 #endif
 	}
-	if (o->f074 != 0 && (p = ((CH_ACTOR_VALIDATE_SUB*) o->f074)->f068) != 0 && !m_is_tracked(p)) {
+	if (o->f074 != 0 && (p = ((CH_ACTOR_VALIDATE_SUB*) o->f074)->f068) != 0 && !m_is_valid_ptr(p)) {
 		tr_log();
 #ifdef NOASM
 		{
@@ -369,7 +369,7 @@ void tr_Character(struct VAL_OBJ* o)
 #endif
 	}
 	p = o->f078;
-	if (p != 0 && !m_is_tracked(p)) {
+	if (p != 0 && !m_is_valid_ptr(p)) {
 		tr_log();
 #ifdef NOASM
 		{
@@ -387,7 +387,7 @@ void tr_Character(struct VAL_OBJ* o)
 		/* clang-format on */
 #endif
 	}
-	if (o->f07c != 0 && (p = ((CH_ACTOR_VALIDATE_SUB*) o->f07c)->f068) != 0 && !m_is_tracked(p)) {
+	if (o->f07c != 0 && (p = ((CH_ACTOR_VALIDATE_SUB*) o->f07c)->f068) != 0 && !m_is_valid_ptr(p)) {
 		tr_log();
 #ifdef NOASM
 		{
@@ -406,7 +406,7 @@ void tr_Character(struct VAL_OBJ* o)
 #endif
 	}
 	p = o->f080;
-	if (p != 0 && !m_is_tracked(p)) {
+	if (p != 0 && !m_is_valid_ptr(p)) {
 		tr_log();
 #ifdef NOASM
 		{

@@ -792,7 +792,7 @@ float gm_GetEntityMaxHealth(void* e);
 
 void he_FreeAction(char*);
 void gm_AddTime(void* clock, int arg2, int arg3, int arg4);
-void* gm_QueryEntities(int, int, int, int, int);
+void* gm_ff_Objekt(int, int, int, int, int);
 int gm_GetElapsedMinutes(void*, void*);
 void cm_RequestRegularsTableAction(int*);
 void cm_RequestAllocThemaPredigt(int, struct target7);
@@ -823,7 +823,7 @@ void* gm_FindNextFilteredEntity(void);
 void gm_GenerateShuffledIndices(int, void*);
 int gm_ConvertUnitsToAmount(int, unsigned char);
 
-void* gm_NextEntityQueryMatch(void);
+void* gm_fn_Objekt(void);
 void* gm_SetupEntityQuery(void*);
 CUTSCENE_RECORD* cut_FindCutsceneById(int);
 int gm_GetBuildingTechEffect(void*, int, int);
@@ -1517,7 +1517,7 @@ void he_RunStammtisch(char* o)
 		cm_SendSetHE(none, o);
 		return;
 	}
-	sel = gm_QueryEntities(*(int*) (action + 0x5d), 2, 6, 0, 0x12d);
+	sel = gm_ff_Objekt(*(int*) (action + 0x5d), 2, 6, 0, 0x12d);
 	if (sel == 0) {
 		gm_AddTime((pos14_7f4c00*) (o + 0x52), 0, 5, 0);
 		cm_SendSetHE(none, o);
@@ -1599,8 +1599,7 @@ void he_AllocPredigt(char* u)
 		cm_SendSetHE(-1, u);
 		return;
 	}
-	if (((OBJECT_INSTANCE * (*)(int, int, int, int) ) gm_QueryEntities)(found->object_list_head.s32, 1, 0, 0x1b5) ==
-		0) {
+	if (((OBJECT_INSTANCE * (*)(int, int, int, int) ) gm_ff_Objekt)(found->object_list_head.s32, 1, 0, 0x1b5) == 0) {
 		t.a = -1;
 		t.b = -1;
 		t.id = -1;
@@ -1650,7 +1649,7 @@ void he_RunPredigt(int action)
 		return;
 	}
 	preaching_object = ((int (*)(int, int, ...))
-							gm_QueryEntities)(((BUILDING_RECORD*) building_record)->object_list_head.s32, 1, 0, 0x1b5);
+							gm_ff_Objekt)(((BUILDING_RECORD*) building_record)->object_list_head.s32, 1, 0, 0x1b5);
 	switch (((HE_ACTION_RECORD*) action_id)->action_state) {
 	case 2: {
 		char cleared_sermon_flag;
@@ -2263,7 +2262,7 @@ void he_UpdateFest(Order* o)
 	}
 	gm_ResolveEntityById((void**) (&pl), 0, 0, o->owner);
 	if (pl != 0) {
-		g = ((Group * (*)(int, int, int, int) ) gm_QueryEntities)(pl->home, 1, 0, 0x17);
+		g = ((Group * (*)(int, int, int, int) ) gm_ff_Objekt)(pl->home, 1, 0, 0x17);
 		if (g == 0) {
 			o->stamp = (*&gm_ClockTimestampNow);
 			((void (*)(int, Order*)) cm_SendSetHE)(-1, o);
@@ -2403,7 +2402,7 @@ void he_RunFestMsg(char* action)
 		if (host_building == 0 ||
 			(guest_list_object = ((
 				 char* (*)(int, ...)
-			 ) gm_QueryEntities)(((BUILDING_RECORD*) host_building)->object_list_head.u32, 1, 0, 0x17)) == 0 ||
+			 ) gm_ff_Objekt)(((BUILDING_RECORD*) host_building)->object_list_head.u32, 1, 0, 0x17)) == 0 ||
 			((BUILDING_RECORD*) host_building)->slot_index.u16 == 0xffff ||
 			(host_entity =
 				 (ENTITY_SLOT*) ((char*) ((char (*)[])(&spiel_ActorSlots.gm_EntitySlotTable)) +
@@ -3318,7 +3317,7 @@ void he_RunStreife(char* action)
 			goto ent0;
 		}
 		targetSlot =
-			((OBJECT_INSTANCE * (*)(int, int, int, int) ) gm_QueryEntities)(ent->object_list_head.s32, 1, 0, 0x146);
+			((OBJECT_INSTANCE * (*)(int, int, int, int) ) gm_ff_Objekt)(ent->object_list_head.s32, 1, 0, 0x146);
 		hits = 0;
 		damage = 0;
 		memberPtr = action + 0xc4;
@@ -3605,8 +3604,8 @@ void he_RunRazzia(char* e)
 			if (own == 0) {
 				goto schedule_one_minute_update;
 			}
-			slot = ((char* (*)(int, int, ...))
-						gm_QueryEntities)(((BUILDING_RECORD*) own)->object_list_head.s32, 1, 0, 0x146);
+			slot =
+				((char* (*)(int, int, ...)) gm_ff_Objekt)(((BUILDING_RECORD*) own)->object_list_head.s32, 1, 0, 0x146);
 			p = e + 0x8c;
 			i = 8;
 			do {
@@ -3700,14 +3699,14 @@ void he_RunRazzia(char* e)
 			)[((HE_ACTION_RECORD*) e)->house];
 			limit = (gm_GetBuildingTechEffect((char*) own, 5, 1) * 0.01 + 1.0);
 			other = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) e)->f_b0);
-			rec = ((char* (*)(int, int, ...))
-					   gm_QueryEntities)(((BUILDING_RECORD*) other)->object_list_head.s32, 1, 0, 0xca);
+			rec =
+				((char* (*)(int, int, ...)) gm_ff_Objekt)(((BUILDING_RECORD*) other)->object_list_head.s32, 1, 0, 0xca);
 			while (rec != 0) {
 				if (*(int*) (rec + 0x2a) == own->entity_id.s32) {
 					f = ((((OBJECT_INSTANCE*) rec)->f_37 + 100.0) * 0.01);
 					break;
 				}
-				rec = gm_NextEntityQueryMatch();
+				rec = gm_fn_Objekt();
 			}
 			if (gm_AllEntitiesControllable) {
 				f = 5.0f;
@@ -4957,13 +4956,13 @@ void cm_RequestSellObjekt(char* e)
 			if (n != 0) {
 				sel = list[gm_RandomMod(n)];
 				if (sel != 0) {
-					r = gm_QueryEntities(*(int*) (sel + 0x5d), 2, 6, 0, 0x2a);
+					r = gm_ff_Objekt(*(int*) (sel + 0x5d), 2, 6, 0, 0x2a);
 					if (r == 0) {
-						r = gm_QueryEntities(*(int*) (sel + 0x5d), 2, 6, (int) r, 0x116);
+						r = gm_ff_Objekt(*(int*) (sel + 0x5d), 2, 6, (int) r, 0x116);
 					}
 					if (r != 0) {
-						for (q = ((char* (*)()) gm_QueryEntities)(((OBJECT_INSTANCE*) r)->children, 1, 5); q != 0;
-							 q = gm_NextEntityQueryMatch()) {
+						for (q = ((char* (*)()) gm_ff_Objekt)(((OBJECT_INSTANCE*) r)->children, 1, 5); q != 0;
+							 q = gm_fn_Objekt()) {
 							v = gm_GetMsgField(r, q);
 							v = (v * 0.25f);
 							if (v < 1) {
@@ -6724,7 +6723,7 @@ void he_RunBetriebsPruefung(char* event)
 		}
 		f = (100.0f - (float) gm_GetEntityMood((char*) e)) * 0.01f;
 		found = 0;
-		for (q = gm_QueryEntities(0, 2, 7, 4, 0x1d); q != 0; q = gm_NextEntityQueryMatch()) {
+		for (q = gm_ff_Objekt(0, 2, 7, 4, 0x1d); q != 0; q = gm_fn_Objekt()) {
 			if (q->f_1c.s32 == e->entity_id.s32 && q->condition_percent.u8 < 0x50) {
 				found = 1;
 				break;
@@ -7673,10 +7672,10 @@ void he_RunSimWirtshaus(char* action)
 	i = 0;
 	ent[0].p0 = (unsigned char*) gm_StartFilteredEntitySearch(1, 5, 0x16);
 	while (ent[i].p0 != 0 && i < 0x10) {
-		q = gm_QueryEntities(*(int*) (ent[i].p0 + 0x5d), 2, 0, 0x2a, 6);
+		q = gm_ff_Objekt(*(int*) (ent[i].p0 + 0x5d), 2, 0, 0x2a, 6);
 		if (q != 0) {
-			ent[i].p4 = (char*) ((OBJECT_INSTANCE * (*)(int, ...)) gm_QueryEntities)(q->children, 1, 0, 0x179);
-			ent[i].p8 = (char*) ((OBJECT_INSTANCE * (*)(int, ...)) gm_QueryEntities)(q->children, 1, 0, 0x17a);
+			ent[i].p4 = (char*) ((OBJECT_INSTANCE * (*)(int, ...)) gm_ff_Objekt)(q->children, 1, 0, 0x179);
+			ent[i].p8 = (char*) ((OBJECT_INSTANCE * (*)(int, ...)) gm_ff_Objekt)(q->children, 1, 0, 0x17a);
 		}
 		i++;
 		ent[i].p0 = (unsigned char*) gm_FindNextFilteredEntity();
@@ -8667,7 +8666,7 @@ void he_AllocDunkleEcke(char* u)
 	if (e == 0) {
 		gm_ResolveEntityById((void**) (&o), 0, 0, ((HE_ACTION_RECORD*) u)->f_b0);
 		if (o != 0) {
-			q = gm_QueryEntities(o->object_list_head.s32, 2, 6, 0, 0x12c);
+			q = gm_ff_Objekt(o->object_list_head.s32, 2, 6, 0, 0x12c);
 			if (q != 0) {
 				int t = gm_ClockTimestampNow.a;
 
@@ -8894,7 +8893,7 @@ void he_RunDunkleEcke(char* dlg)
 					);
 					j++;
 				}
-				rec = gm_QueryEntities(hit->object_list_head.s32, 2, 6, 0, 0x12c);
+				rec = gm_ff_Objekt(hit->object_list_head.s32, 2, 6, 0, 0x12c);
 				if (rec != 0) {
 					cm_BeginPacketFieldDelta(rec, *(int*) (rec + 2));
 					j = 0;
@@ -8998,7 +8997,7 @@ void he_RunDunkleEcke(char* dlg)
 					);
 					j++;
 				}
-				rec = gm_QueryEntities(hit->object_list_head.s32, 2, 6, 0, 0x12c);
+				rec = gm_ff_Objekt(hit->object_list_head.s32, 2, 6, 0, 0x12c);
 				if (rec != 0) {
 					cm_BeginPacketFieldDelta(rec, *(int*) (rec + 2));
 					j = 0;
@@ -9148,7 +9147,7 @@ void he_RunTimedEffectAction(char* action)
 		break;
 	case 1:
 		if (gm_CompareGameTime(&gm_ClockTimestampNow, action + 0xb4) == 1) {
-			if (*(char**) (action + 0xb0) != 0 && m_is_tracked(*(char**) (action + 0xb0)) != 0) {
+			if (*(char**) (action + 0xb0) != 0 && m_is_valid_ptr(*(char**) (action + 0xb0)) != 0) {
 				*(int*) (*(char**) (action + 0xb0) + 0x24) = 0;
 			}
 			((HE_ACTION_RECORD*) action)->action_state = 2;
@@ -9165,7 +9164,7 @@ void he_RunTimedEffectAction(char* action)
 	case -2:
 	case -1:
 		gm_ResolveEntityById((void**) (&target), 0, 0, ((HE_ACTION_RECORD*) action)->f_ac.s32);
-		if (*(char**) (action + 0xb0) != 0 && m_is_tracked(*(char**) (action + 0xb0)) != 0) {
+		if (*(char**) (action + 0xb0) != 0 && m_is_valid_ptr(*(char**) (action + 0xb0)) != 0) {
 			saved_ctx = d3_CurrentContextIndex;
 			d3_SelectSceneContext(0, 1);
 			d3_FreeMeshObject(*(char**) (action + 0xb0));
@@ -9799,7 +9798,7 @@ void he_RunBroadcast(char* o)
 		strcpy(h + 0x9e, "Verm\xf6gen");
 		strcpy(h + 0xb6, "Gewinnpunkte");
 		h[0xce] = n;
-		nt_SendBroadcast((int) h, *(unsigned short*) (h + 4));
+		bc_Send((int) h, *(unsigned short*) (h + 4));
 		for (i = 0; i < n; i++) {
 			*(unsigned short*) (g + 0) = 1;
 			*(unsigned short*) (g + 2) = 2;
@@ -9830,7 +9829,7 @@ void he_RunBroadcast(char* o)
 			io_FormatTextBuffer(text, (int) "%s", (e[9] ? 0x27b : TXT_OFFICE_NAMES) + (unsigned char) e[0x169]);
 			strncpy(g + 0x95, text, 0x24);
 			g[0xb8] = 0;
-			nt_SendBroadcast((int) g, *(unsigned short*) (g + 4));
+			bc_Send((int) g, *(unsigned short*) (g + 4));
 		}
 		*(pos14_7f4c00*) (o + 0x52) = gm_ClockTimestampNow;
 		gm_AddTime(o + 0x52, 1, 0, 0);

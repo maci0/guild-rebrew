@@ -203,7 +203,7 @@
       "guard": "!foreign_clip && !attach_ok",
       "calls": [
         "ch_AttachAni",
-        "m_FreeTracked",
+        "m_free_debug",
         "ch_RemoveQueueEntry"
       ],
       "src": "0x0040acad",
@@ -218,7 +218,7 @@
         "ch_AttachAni",
         "d3_RemoveObjectAnimation",
         "ch_AdjustHeightToGround",
-        "m_FreeTracked",
+        "m_free_debug",
         "ch_RemoveQueueEntry"
       ],
       "src": "0x0040ad63",
@@ -254,7 +254,7 @@
       "calls": [
         "d3_RemoveObjectAnimation",
         "ch_AdjustHeightToGround",
-        "m_FreeTracked",
+        "m_free_debug",
         "ch_RemoveQueueEntry"
       ],
       "src": "0x0040ad63",
@@ -268,7 +268,7 @@
       "calls": [
         "d3_RemoveObjectAnimation",
         "ch_AdjustHeightToGround",
-        "m_FreeTracked",
+        "m_free_debug",
         "ch_RemoveQueueEntry"
       ],
       "src": "0x0040ad63",
@@ -305,7 +305,7 @@
       ],
       "calls": [
         "ch_FinishAni",
-        "m_FreeTracked",
+        "m_free_debug",
         "ch_RemoveQueueEntry"
       ],
       "src": "0x0040b09e",

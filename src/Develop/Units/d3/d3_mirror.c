@@ -143,7 +143,7 @@ extern void* d3_MirrorObject;
 void* d3_MirrorObject;
 #endif
 
-void m_FreeTracked(void* block);
+void m_free_debug(void* block);
 unsigned char d3_ObjectMirrorVisible(char* object, char* context);
 
 void d3_TransformDirectionToView(Object*, char*, Vec3*, Vec3*);
@@ -384,8 +384,8 @@ unsigned char CreateOutlineFromPoints(float** points, unsigned int count, unsign
 			}
 		} while (start != 0);
 	}
-	m_FreeTracked(tried);
-	m_FreeTracked(edges);
+	m_free_debug(tried);
+	m_free_debug(edges);
 	*out_count = outline_count;
 	*out_points = outline;
 	return 1;
@@ -458,7 +458,7 @@ void* CreateClippingPlanes4Texture(char* object, char* material)
 			}
 		}
 	}
-	m_FreeTracked(faces);
+	m_free_debug(faces);
 	unique_count = 0;
 	for (i = 0; i < point_count; i++) {
 		float* point = points[i];
@@ -474,19 +474,19 @@ void* CreateClippingPlanes4Texture(char* object, char* material)
 		}
 	}
 	if (unique_count < 3) {
-		m_FreeTracked(points);
+		m_free_debug(points);
 		return 0;
 	}
 	if (!CreateOutlineFromPoints(outline, unique_count, &outline_count, &outline)) {
-		m_FreeTracked(points);
+		m_free_debug(points);
 		return 0;
 	}
 	if (outline_count < 6) {
-		m_FreeTracked(outline);
-		m_FreeTracked(points);
+		m_free_debug(outline);
+		m_free_debug(points);
 		return 0;
 	}
-	m_FreeTracked(points);
+	m_free_debug(points);
 	outline_count >>= 1;
 	frustum = &d3_FrustumPlaneSets[clip_mask & 0x3f];
 	set = m_alloc((frustum->count + outline_count) * sizeof(D3_CLIP_PLANE) + 8, "d3_mir:CrClippingPlanesFinal");
@@ -499,7 +499,7 @@ void* CreateClippingPlanes4Texture(char* object, char* material)
 			 (set->planes[i].y * outline[i * 2][1] + set->planes[i].z * outline[i * 2][2]));
 		set->planes[i].distance = -set->planes[i].distance;
 	}
-	m_FreeTracked(outline);
+	m_free_debug(outline);
 	{
 		int copy_size = frustum->count * sizeof(D3_CLIP_PLANE);
 		D3_CLIP_PLANE* copy_from = frustum->planes;
@@ -664,9 +664,9 @@ char HandleMirror(char* object, char* context)
 		refresh = (context[0x28] & 2) || (object[0x210] & 8);
 		if (mesh != (*(D3_MIRROR_INSTANCE**) (object + 0x1ec))->mirror_mesh) {
 			if ((*(D3_MIRROR_INSTANCE**) (object + 0x1ec))->mirror_mesh != 0) {
-				m_FreeTracked((*(D3_MIRROR_INSTANCE**) (object + 0x1ec))->mirror_vertices);
+				m_free_debug((*(D3_MIRROR_INSTANCE**) (object + 0x1ec))->mirror_vertices);
 				(*(D3_MIRROR_INSTANCE**) (object + 0x1ec))->mirror_vertices = 0;
-				m_FreeTracked((*(D3_MIRROR_INSTANCE**) (object + 0x1ec))->mirror_faces);
+				m_free_debug((*(D3_MIRROR_INSTANCE**) (object + 0x1ec))->mirror_faces);
 				(*(D3_MIRROR_INSTANCE**) (object + 0x1ec))->mirror_faces = 0;
 			}
 			(*(D3_MIRROR_INSTANCE**) (object + 0x1ec))->mirror_mesh = mesh;
@@ -900,7 +900,7 @@ found_material:
 		}
 		context->flags.active = i < mesh->face_count;
 		if (context->buffer != 0) {
-			m_FreeTracked(context->buffer);
+			m_free_debug(context->buffer);
 			context->buffer = 0;
 		}
 		if (context->flags.active) {

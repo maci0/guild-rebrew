@@ -103,7 +103,7 @@ void cm_SendTraceEnd(char* s);
 void cm_RequestMoveCredits(int destination_entity_id, int source_entity_id, char slot_kind, int amount);
 void cm_SendCopyEntityData(char* msg);
 int amt_ExecGebaeudeBauen(int actor, char* building_spec, char* site_spec);
-OBJECT_INSTANCE* gm_QueryEntities(int, int, int, int, int);
+OBJECT_INSTANCE* gm_ff_Objekt(int, int, int, int, int);
 unsigned short gm_RandomMod(int n);
 int ai_SelectRankedCandidates(char* e, int a, int* b, int c, float r, int* out);
 ENTITY_SLOT* gm_LookupEntityRecordById(int id);
@@ -309,7 +309,7 @@ int ai_StartSecretRoom(int kind, char* e, int busy, Msg* out1, Msg* out2)
 	if (t == 0) {
 		return 0;
 	}
-	if (gm_QueryEntities(t->object_list_head.s32, 2, 6, 0, 0x266) == 0) {
+	if (gm_ff_Objekt(t->object_list_head.s32, 2, 6, 0, 0x266) == 0) {
 		a.type = 2;
 		a.a = 0x266;
 		a.b = 1;
@@ -754,7 +754,7 @@ int ai_StartCannonTower(int action, char* actor, int busy, char* firstAction, ch
 	if (e == 0) {
 		return 0;
 	}
-	if (gm_QueryEntities(e->object_list_head.s32, 2, 6, 0, 0x256) == 0) {
+	if (gm_ff_Objekt(e->object_list_head.s32, 2, 6, 0, 0x256) == 0) {
 		m1.kind = 2;
 		m1.a = 0x256;
 		m1.b = 1;
@@ -1113,11 +1113,11 @@ int ai_RunAlchemistryItems(char* e, char* p, char* q)
 		if (t == 0) {
 			return 0;
 		}
-		s = (OBJECT_INSTANCE*) gm_QueryEntities(*(int*) (t + 0x5d), 2, 6, 0, 0x2a);
+		s = (OBJECT_INSTANCE*) gm_ff_Objekt(*(int*) (t + 0x5d), 2, 6, 0, 0x2a);
 		if (s == 0) {
 			return 0;
 		}
-		t = (char*) gm_QueryEntities(s->children, 2, 6, 0, *(int*) (p + 4));
+		t = (char*) gm_ff_Objekt(s->children, 2, 6, 0, *(int*) (p + 4));
 		if (t == 0 || *(int*) (t + 0xe) <= 1) {
 			return 0;
 		}
@@ -1127,8 +1127,7 @@ int ai_RunAlchemistryItems(char* e, char* p, char* q)
 	if (*p != 1) {
 		return 0;
 	}
-	s = (OBJECT_INSTANCE*) ((char* (*)(int, int, int, ...))
-								gm_QueryEntities)(*(int*) (e + 0x178), 1, 1, *(int*) (p + 4));
+	s = (OBJECT_INSTANCE*) ((char* (*)(int, int, int, ...)) gm_ff_Objekt)(*(int*) (e + 0x178), 1, 1, *(int*) (p + 4));
 	if (!s) {
 		return 0;
 	}

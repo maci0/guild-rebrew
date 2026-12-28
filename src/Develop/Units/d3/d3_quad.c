@@ -100,7 +100,7 @@ char d3q_AddObject2Node(char* e, char* ctx)
 #endif
 	if (D3Q_HAS_ACTIVE_MESH) {
 		(((D3_QUADTREE_RECORD*) ctx)->object_count)++;
-		n = m_PoolAlloc(&d3_QuadtreeLinkPool, 8, 0x80);
+		n = m_pool_alloc(&d3_QuadtreeLinkPool, 8, 0x80);
 		n->e = e;
 		if (*(Link**) (ctx + 0x40) != 0) {
 			(*(Link**) (ctx + 0x40))->next = n;
@@ -124,7 +124,7 @@ char* d3q_AddAllInside(char* src, float* lo, float* hi)
 	Link* l;
 	char* d;
 
-	ctx = m_PoolAlloc(&d3_QuadtreeNodePool, 0x48, 0x40);
+	ctx = m_pool_alloc(&d3_QuadtreeNodePool, 0x48, 0x40);
 	for (l = *(Link**) (src + 0x3c); l != 0; l = l->next) {
 		d = *(char**) (l->e + 0x1ec);
 		if (*(float*) (d + 0x90) <= hi[0] && *(float*) (d + 0xa0) >= lo[0] && *(float*) (d + 0x98) <= hi[2] &&
@@ -321,7 +321,7 @@ char* d3q_Create(int node, int mask, int split_limit, int max_depth)
 	char* ctx;
 	Link* l;
 
-	ctx = m_PoolAlloc(&d3_QuadtreeNodePool, 0x48, 0x40);
+	ctx = m_pool_alloc(&d3_QuadtreeNodePool, 0x48, 0x40);
 	((D3_QUADTREE_RECORD*) ctx)->scene_object_mask = mask;
 	((D3_QUADTREE_RECORD*) ctx)->split_limit = split_limit;
 	((D3_QUADTREE_RECORD*) ctx)->max_depth = max_depth;

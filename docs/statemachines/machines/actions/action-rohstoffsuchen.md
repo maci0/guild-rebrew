@@ -56,7 +56,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Created | start | `workers_at_start == 0` | Freed | None of the four actor ids resolves: the record is freed. |  | `gm_LookupEntityRecordById` `he_FreeAction` | `he_StartRohstoffsuchen:23` |
-| 1 | Created | start | `workers_at_start > 0` | 0 Searching | Binds each resolved actor to the action through he_AssignActionSlot(building, object found by gm_QueryEntities(list, 2, 0, 0xfd, 6), actor, action), clears the yield, sets the budget to 0x168 minutes, stamps +0xb8 and schedules the first run 5 minutes later. | `time_left = 0x168`<br>`acc = 0` | `gm_StartFilteredEntitySearch` `gm_QueryEntities` `he_AssignActionSlot` `gm_AddTime` | `he_StartRohstoffsuchen:30` |
+| 1 | Created | start | `workers_at_start > 0` | 0 Searching | Binds each resolved actor to the action through he_AssignActionSlot(building, object found by gm_ff_Objekt(list, 2, 0, 0xfd, 6), actor, action), clears the yield, sets the budget to 0x168 minutes, stamps +0xb8 and schedules the first run 5 minutes later. | `time_left = 0x168`<br>`acc = 0` | `gm_StartFilteredEntitySearch` `gm_ff_Objekt` `he_AssignActionSlot` `gm_AddTime` | `he_StartRohstoffsuchen:30` |
 | 2 | 0 Searching | tick | `closed` | 0 Searching | Outside opening hours: pushes the time at +0x52 on by 5 minutes and returns. |  | `gm_GetSeason` `gm_AddTime` | `0x0057993b` |
 | 3 | 0 Searching | tick | `!record_valid` | Freed | House or owner is unset: frees the record without payout and without releasing the actor slots. |  | `he_FreeAction` | `0x00579812` |
 | 4 | 0 Searching | tick | `workers == 0` | -1 Finishing | None of the searching workers exists any more, so the search ends without a yield. The function writes -1. |  |  | `0x00579876` |
@@ -88,7 +88,7 @@ stateDiagram-v2
 | `workers` | input | int | 2 | 0..4 | Actor ids at +0x8c that still resolve during the run call. |
 | `idle_workers` | input | int | 0 | 0..4 | Resolved actors with role 0x1b or 0x1c whose +0x1b4 bit 0 is set. They do not add yield (see character-script-flag). |
 | `building_found` | input | bool | 1 |  | gm_StartFilteredEntitySearch(1, 1, +0x10) found the building. |
-| `store_found` | input | bool | 1 |  | gm_QueryEntities(building list, 2, 6, 0, 0x2a) found the store object. |
+| `store_found` | input | bool | 1 |  | gm_ff_Objekt(building list, 2, 6, 0, 0x2a) found the store object. |
 | `elapsed` | input | int | 5 | 0..120 | gm_GetElapsedMinutes since the last update time at +0xb8. |
 | `tech_pct` | input | int | 0 | -50..200 | gm_GetBuildingTechEffect in percent (tech 0x12 for building category 0x1d, tech 0x1e otherwise). In season 3 without building flag 0x2000 the other categories lose 50 points. |
 | `actors_left` | input | bool | 1 |  | he_CountActionActors(action) > 0. Only read when the state is -1. |

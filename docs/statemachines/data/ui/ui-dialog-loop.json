@@ -192,11 +192,11 @@
       ],
       "calls": [
         "main_PumpWindowMessages",
-        "io_PopQueuedInputState",
-        "io_ClearInputState",
+        "ctr_Update",
+        "ctr_ClearMouseButtons",
         "d2_ProcessMouseInput"
       ],
-      "doc": "The handler differs from the stack top, so io_ClearInputState runs first (main_RunFrameLoop:24).",
+      "doc": "The handler differs from the stack top, so ctr_ClearMouseButtons runs first (main_RunFrameLoop:24).",
       "src": "main_RunFrameLoop:51"
     },
     {
@@ -217,7 +217,7 @@
         "ret = 0"
       ],
       "calls": [
-        "ReportMessage"
+        "err_Inform"
       ],
       "doc": "Message MASTER: Function already registrated.",
       "src": "main_RunFrameLoop:76"
@@ -257,7 +257,7 @@
         "d2_ProcessMouseInput",
         "he_RunQueuedActions",
         "d2_RenderAllElements",
-        "io_PollMouseInput",
+        "ctr_GetMouse",
         "d3_PresentFrame"
       ],
       "doc": "A normal frame while the dialog is open: input is polled, the game and the screen are updated, and the body may react to a button.",

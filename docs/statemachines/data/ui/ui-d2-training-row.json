@@ -110,14 +110,14 @@
       "calls": [
         "io_AppendText",
         "d2_DrawSegmentedBar",
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_GetEntityHealthRatio",
         "d2_DestroyElement",
         "d2_SetForm",
         "d2_AddWindowField",
         "d2_GetControlValue",
         "d2_SetElementValue",
-        "gm_NextEntityQueryMatch",
+        "gm_fn_Objekt",
         "d2_AddDisplayCounter"
       ],
       "doc": "Refresh the name, health and bars and sync the item buttons.",

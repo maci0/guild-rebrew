@@ -60,7 +60,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Owner check | The dialog starts and looks up the building's storage. | `good = -1`<br>`sent = 0`<br>`msgbox = 0`<br>`close_requested = 0` | `gm_QueryEntities` | `0x0058d5f0` |
+| 0 | Not running | enter |  | Owner check | The dialog starts and looks up the building's storage. | `good = -1`<br>`sent = 0`<br>`msgbox = 0`<br>`close_requested = 0` | `gm_ff_Objekt` | `0x0058d5f0` |
 | 1 | Owner check | automatic | `owner_blocked` | Rejected | The owner check failed, for example because the building is not under the player's control. |  | `d2_CheckOwnerBlocked` | `0x0058d69d` |
 | 2 | Owner check | automatic |  | Dialog loop | The dialog opens with two or three raw material buttons, depending on the building level. |  | `he_StartHandlungSearch` `he_fn_Handlung` `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetForm` `d2_DrawPanelFrame` `io_AppendText` `d2_InitPlayerBar` `d2_ResetBuildingUiSlots` `d2_AddElementToWindow` `d2_SetControlText` `d2_SetElementEnabled` `d2_SetOverlayAnimation` | `0x0058d713` |
 | 3 | Dialog loop | press-good-0 |  | Build order | The player orders a search for the first raw material. | `good = 0` |  | `0x0058da56` |

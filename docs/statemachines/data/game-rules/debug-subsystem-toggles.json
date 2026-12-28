@@ -245,7 +245,7 @@
       "guard": "scancode == 19",
       "calls": [
         "d2_RunTradeRouteEditor",
-        "gm_QueryEntities"
+        "gm_ff_Objekt"
       ],
       "doc": "Key R opens the trade route editor for the selected object, or for the first matching object when nothing is selected.",
       "src": "gm_DispatchDebugSubsystemKeys:25"

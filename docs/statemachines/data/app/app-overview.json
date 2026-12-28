@@ -43,7 +43,7 @@
       "status": "RELOC"
     },
     {
-      "function": "io_PopQueuedInputState",
+      "function": "ctr_Update",
       "module": "GOLDTL",
       "va": "0x00412630",
       "basis": "source",
@@ -57,7 +57,7 @@
       "status": "RELOC"
     },
     {
-      "function": "io_OpenRegistryKey",
+      "function": "cfg_OpenConfig",
       "module": "GOLDTL",
       "va": "0x004112b0",
       "basis": "source",
@@ -188,7 +188,7 @@
     {
       "id": "app-io-registry-key",
       "label": "Registry key handle for display settings",
-      "doc": "io_OpenRegistryKey(sub, mode) opens Software\\Ahead Entertainment\\<sub> under HKEY_CURRENT_USER for reading (mode 1) or creates it for writing (mode 2); io_CloseRegistryKey closes the handle.",
+      "doc": "cfg_OpenConfig(sub, mode) opens Software\\Ahead Entertainment\\<sub> under HKEY_CURRENT_USER for reading (mode 1) or creates it for writing (mode 2); cfg_CloseConfig closes the handle.",
       "machine": "app-io-registry-key"
     },
     {

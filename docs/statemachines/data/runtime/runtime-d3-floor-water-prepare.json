@@ -155,7 +155,7 @@
         "water = 0"
       ],
       "calls": [
-        "m_FreeTracked"
+        "m_free_debug"
       ],
       "doc": "The water texture covers no sample of the tile. The slot index is set to 0xff, marking it as dry, and the mask is freed.",
       "src": "0x0043dc53"
@@ -186,7 +186,7 @@
       "guard": "regions_changed",
       "calls": [
         "m_alloc",
-        "m_FreeTracked",
+        "m_free_debug",
         "d3_FindTextureByName",
         "d3_LoadOrReuseTexture",
         "d3_AddRefTexture"
@@ -214,7 +214,7 @@
       ],
       "calls": [
         "m_alloc",
-        "m_FreeTracked",
+        "m_free_debug",
         "d3_MapWaterRangeIndex"
       ],
       "doc": "All 64 cells were processed. Regions that end up without geometry are dropped with the text \"PrepareFloorWater: removed region ...\".",
@@ -225,7 +225,7 @@
       "to": "release",
       "guard": "!water",
       "calls": [
-        "m_FreeTracked"
+        "m_free_debug"
       ],
       "doc": "Work buffers are freed and the tile turns out dry.",
       "src": "0x0043ec78"
@@ -234,7 +234,7 @@
       "from": "cleanup",
       "to": "idle",
       "calls": [
-        "m_FreeTracked"
+        "m_free_debug"
       ],
       "doc": "Work buffers are freed and the tile is flagged for redraw (mask 1 of +0x8036).",
       "src": "0x0043ecf1"
@@ -246,7 +246,7 @@
         "released = 1"
       ],
       "calls": [
-        "m_FreeTracked"
+        "m_free_debug"
       ],
       "doc": "The region table and the height map are freed and the tile is flagged for redraw (mask 1 of +0x8036). The d3_ReleaseTexture loop at 0x0043ec89 runs over the region count at +0x8035, which the function cleared at 0x0043db89 and no dry path refills, so it releases nothing and the region textures keep their references.",
       "src": "0x0043ecf1"

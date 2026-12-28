@@ -57,7 +57,7 @@ extern char d2_InteractionScratchTable[16384];
 extern int d2_TooltipHoveredObject;
 extern int d2_SceneTooltipVisible;
 
-void io_SetMouseCursorPos(int, int);
+void ctr_SetMouse(int, int);
 int d2_LoadForm(int, int, char*);
 void d2_SetForm(int, int);
 int io_AppendText(char*, ...);
@@ -133,7 +133,7 @@ void d2_UpdateSceneTooltip(void)
 		d2_TooltipHoveredObject = 0;
 		contact_id = 0;
 		CursorOsBypass = 1;
-		io_SetMouseCursorPos(TOOLTIP_MOUSE_X, TOOLTIP_MOUSE_Y);
+		ctr_SetMouse(TOOLTIP_MOUSE_X, TOOLTIP_MOUSE_Y);
 	}
 	if (((int) d2_HoveredSceneObject) != 0 && d2_TooltipHoveredObject != ((int) d2_HoveredSceneObject) &&
 		(*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x28)) != 0) {

@@ -51,7 +51,7 @@
     "reason": "Maps its arguments to a result code (7 when actor kind and busy are 0, else 0) and stores nothing."
   },
   {
-    "functions": ["io_PopQueuedInputState", "io_ResetInputToCursor", "io_SetMouseCursorPos"],
+    "functions": ["ctr_Update", "io_ResetInputToCursor", "ctr_SetMouse"],
     "verdict": "machine",
     "machine": "app-io-input-snapshot-queue",
     "reason": "Holds the mouse snapshot queue; its reset function is also a step of app-io-input-frame-poll."
@@ -75,10 +75,10 @@
     "reason": "Directive letter dispatch for dialog window text."
   },
   {
-    "functions": ["io_CloseRegistryKey"],
+    "functions": ["cfg_CloseConfig"],
     "verdict": "part-of",
     "machine": "app-io-registry-key",
-    "reason": "Closes the handle opened by io_OpenRegistryKey."
+    "reason": "Closes the handle opened by cfg_OpenConfig."
   },
   {
     "functions": ["io_FormatEntityNameMarkup"],
@@ -93,7 +93,7 @@
     "reason": "Directive letter dispatch; the pending article state is in app-io-format-text-article."
   },
   {
-    "functions": ["io_InitDirectInput"],
+    "functions": ["ctr_Init"],
     "verdict": "machine",
     "machine": "app-io-directinput-devices",
     "reason": "Creation and acquisition of the DirectInput mouse and keyboard."
@@ -104,7 +104,7 @@
     "reason": "Straight-line list of game.INI reads into option globals; no branch and no value advanced later."
   },
   {
-    "functions": ["io_OpenRegistryKey"],
+    "functions": ["cfg_OpenConfig"],
     "verdict": "machine",
     "machine": "app-io-registry-key",
     "reason": "Open for read, open for write, closed."
@@ -116,19 +116,19 @@
     "reason": "Alternative immediate mouse poll, modelled as the immediate-poll event."
   },
   {
-    "functions": ["io_PollKeyboardInput"],
+    "functions": ["ctr_GetKeys"],
     "verdict": "machine",
     "machine": "app-io-keyboard-repeat",
     "reason": "Key repeat delay and repeat states."
   },
   {
-    "functions": ["io_PollMouseInput"],
+    "functions": ["ctr_GetMouse"],
     "verdict": "machine",
     "machine": "app-io-mouse-event-dispatch",
     "reason": "Dispatch of buffered DirectInput mouse events by offset."
   },
   {
-    "functions": ["io_UpdateMouseClickState"],
+    "functions": ["ctr_MouseButtonEvent"],
     "verdict": "machine",
     "machine": "app-io-mouse-left-click",
     "reason": "Left button click, double click and drag detector; right and middle buttons are in app-io-mouse-secondary-button."
@@ -247,7 +247,7 @@
     "reason": "Acquire step for the keyboard."
   },
   {
-    "functions": ["io_AcquireMouse"],
+    "functions": ["ctr_AcquireMouse"],
     "verdict": "part-of",
     "machine": "app-io-directinput-devices",
     "reason": "Acquire step for the mouse."
@@ -265,7 +265,7 @@
     "reason": "The sampler callback."
   },
   {
-    "functions": ["io_SwapMouseButtons"],
+    "functions": ["ctr_SwapButtons"],
     "verdict": "part-of",
     "machine": "app-io-mouse-event-dispatch",
     "reason": "Left and right button swap applied while mouse events are dispatched."

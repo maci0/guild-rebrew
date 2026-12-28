@@ -157,11 +157,11 @@
       ],
       "calls": [
         "gm_CheckEntityType",
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_SetupEntityQuery",
         "cm_EnqueueClientPacket"
       ],
-      "doc": "The person is sent to the exact object found at its destination. The target comes from gm_QueryEntities(record +0x5d, 1, 0, 0xfd) for records that pass gm_CheckEntityType, and from gm_SetupEntityQuery otherwise.",
+      "doc": "The person is sent to the exact object found at its destination. The target comes from gm_ff_Objekt(record +0x5d, 1, 0, 0xfd) for records that pass gm_CheckEntityType, and from gm_SetupEntityQuery otherwise.",
       "src": "ch_StartMovement:41"
     },
     {

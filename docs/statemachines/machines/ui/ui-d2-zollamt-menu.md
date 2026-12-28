@@ -86,7 +86,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `uiFlags` | input | int | 1536 |  | d2_SelectedEntityUiFlags. Mask 0x200 gates both registering all hotspots and the click test; mask 0x400 is not read here. |
-| `hasKasse` | input | bool | 0 |  | gm_QueryEntities(building, 2, 6, 0, 0x147) or (..., 0x148) is nonzero. The two upgrades register different hotspot strings (0x6ab384, 0x6ab368). |
+| `hasKasse` | input | bool | 0 |  | gm_ff_Objekt(building, 2, 6, 0, 0x147) or (..., 0x148) is nonzero. The two upgrades register different hotspot strings (0x6ab384, 0x6ab368). |
 | `opened` | output | int | 0 |  | Index (1-based, in click test order) of the last handler started from a click; 0 before the first click. |
 
 ## Sources

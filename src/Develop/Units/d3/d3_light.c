@@ -861,7 +861,7 @@ char d3_FreeObjectLightNodes(char* obj, int id)
 		n = *(char**) (*(char**) (obj + 0x1e8) + 0x198);
 		while (n != 0) {
 			next = *(char**) (n + 8);
-			m_FreeTracked(n);
+			m_free_debug(n);
 			n = next;
 		}
 		*(char**) (*(char**) (obj + 0x1e8) + 0x198) = 0;
@@ -873,14 +873,14 @@ char d3_FreeObjectLightNodes(char* obj, int id)
 	}
 	if (*(int*) (n + 4) == id) {
 		*(char**) (*(char**) (obj + 0x1e8) + 0x198) = *(char**) (n + 8);
-		m_FreeTracked(n);
+		m_free_debug(n);
 		return 1;
 	}
 	do {
 		next = *(char**) (n + 8);
 		if (next != 0 && *(int*) (next + 4) == id) {
 			*(char**) (n + 8) = *(char**) (next + 8);
-			m_FreeTracked(next);
+			m_free_debug(next);
 			return 1;
 		}
 		n = next;
@@ -1090,7 +1090,7 @@ char d3_UpdateObjectLighting(char* o)
 		q.count = 0;
 		d3_EnumObjectsUniverse(*(char**) (o + 0x208), 0, 10, (char (*)(char*, void*)) d3_CollectAffectingLights, &q);
 		d3_AccumulateObjectLights(o, &q);
-		m_FreeTracked(q.list);
+		m_free_debug(q.list);
 		q.list = 0;
 	}
 	if (d3_HardwareRendering) {
@@ -1211,7 +1211,7 @@ void d3_UpdateAnimatedObjectLighting(char* object, char* morph_frame)
 			&query
 		);
 		d3_AccumulateObjectLights(object, &query);
-		m_FreeTracked(query.list);
+		m_free_debug(query.list);
 		query.list = 0;
 	}
 	if (d3_HardwareRendering) {
@@ -1417,11 +1417,11 @@ void d3_ResetLightBuffers(void)
 {
 	d3_LightSortCount = 0;
 	d3_MaxLightListCount = 0;
-	m_FreeTracked(d3_LightSortList);
+	m_free_debug(d3_LightSortList);
 	(*(int*) &d3_LightSortList) = 0;
 	d3_LightBufferResetSlot = 0;
 	d3_MaxActiveLights = 0;
-	m_FreeTracked(d3_ActiveLights);
+	m_free_debug(d3_ActiveLights);
 	(*(int*) &d3_ActiveLights) = 0;
 	d3_SceneRenderLock = 0;
 }

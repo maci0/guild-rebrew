@@ -27,7 +27,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "The object named by +0xac resolves (gm_ResolveEntityById in the start handler, gm_QueryEntities(0, 2, 7, 1, id) in state 0)."
+      "doc": "The object named by +0xac resolves (gm_ResolveEntityById in the start handler, gm_ff_Objekt(0, 2, 7, 1, id) in state 0)."
     },
     {
       "name": "already_busy",
@@ -160,7 +160,7 @@
       "event": "tick",
       "guard": "!object_found",
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "he_FreeAction"
       ],
       "src": "he_RunReparatur:18",

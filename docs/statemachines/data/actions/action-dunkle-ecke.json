@@ -61,7 +61,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "Create only: the home building resolves and gm_QueryEntities(list, 2, 6, 0, 0x12c) finds its Dunkle Ecke object."
+      "doc": "Create only: the home building resolves and gm_ff_Objekt(list, 2, 6, 0, 0x12c) finds its Dunkle Ecke object."
     },
     {
       "name": "spawn_status",
@@ -276,7 +276,7 @@
         "he_StartHandlungSearch",
         "he_fn_Handlung",
         "gm_ResolveEntityById",
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "cm_SendSetHE"
       ],
       "src": "he_AllocDunkleEcke:44",
@@ -296,7 +296,7 @@
         "he_StartHandlungSearch",
         "he_fn_Handlung",
         "gm_ResolveEntityById",
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "cm_BeginPacketFieldDelta",
         "cm_AppendPacketFieldDelta",
         "cm_RequestChangeAttribute",
@@ -525,7 +525,7 @@
       ],
       "calls": [
         "cm_RequestLinkEvidence",
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "cm_RequestChangeAttribute",
         "he_MessageBoxQuickjump",
         "cm_SendSetHE"
@@ -557,7 +557,7 @@
       "calls": [
         "gm_GetEntitySkill",
         "cm_RequestLinkEvidence",
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "cm_RequestChangeAttribute",
         "he_MessageBoxQuickjump",
         "cm_SendSetHE"

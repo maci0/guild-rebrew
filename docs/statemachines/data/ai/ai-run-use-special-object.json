@@ -149,7 +149,7 @@
         "scale = 0"
       ],
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_LookupSpecialObject"
       ],
       "returns": "0",
@@ -166,7 +166,7 @@
         "scale = 2"
       ],
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_LookupSpecialObject",
         "gm_UseSpecialObject"
       ],
@@ -184,7 +184,7 @@
         "scale = -1"
       ],
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_LookupSpecialObject",
         "gm_UseSpecialObject"
       ],
@@ -202,7 +202,7 @@
         "scale = 0"
       ],
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_LookupSpecialObject",
         "gm_UseSpecialObject"
       ],
@@ -219,7 +219,7 @@
         "scale = 0"
       ],
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_LookupSpecialObject",
         "gm_UseSpecialObject"
       ],
@@ -237,7 +237,7 @@
         "scale = 0"
       ],
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_LookupSpecialObject"
       ],
       "returns": "0",
@@ -254,7 +254,7 @@
         "scale = 2"
       ],
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_LookupSpecialObject",
         "gm_UseSpecialObject"
       ],
@@ -272,7 +272,7 @@
         "scale = -1"
       ],
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_LookupSpecialObject",
         "gm_UseSpecialObject"
       ],
@@ -290,7 +290,7 @@
         "scale = 0"
       ],
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_LookupSpecialObject",
         "gm_UseSpecialObject"
       ],
@@ -307,7 +307,7 @@
         "scale = 0"
       ],
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_LookupSpecialObject",
         "gm_UseSpecialObject"
       ],
@@ -325,7 +325,7 @@
         "scale = 0"
       ],
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_LookupSpecialObject"
       ],
       "returns": "0",
@@ -342,7 +342,7 @@
         "scale = 2"
       ],
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_LookupSpecialObject",
         "gm_UseSpecialObject"
       ],
@@ -360,7 +360,7 @@
         "scale = -1"
       ],
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_LookupSpecialObject",
         "gm_UseSpecialObject"
       ],
@@ -378,7 +378,7 @@
         "scale = 0"
       ],
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_LookupSpecialObject",
         "gm_UseSpecialObject"
       ],
@@ -395,7 +395,7 @@
         "scale = 0"
       ],
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_LookupSpecialObject",
         "gm_UseSpecialObject"
       ],
@@ -413,7 +413,7 @@
         "scale = 0"
       ],
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_LookupSpecialObject"
       ],
       "returns": "0",
@@ -430,7 +430,7 @@
         "scale = 2"
       ],
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_LookupSpecialObject",
         "gm_UseSpecialObject"
       ],
@@ -448,7 +448,7 @@
         "scale = -1"
       ],
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_LookupSpecialObject",
         "gm_UseSpecialObject"
       ],
@@ -466,7 +466,7 @@
         "scale = 0"
       ],
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_LookupSpecialObject",
         "gm_UseSpecialObject"
       ],
@@ -483,7 +483,7 @@
         "scale = 0"
       ],
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_LookupSpecialObject",
         "gm_UseSpecialObject"
       ],
@@ -501,7 +501,7 @@
         "scale = 0"
       ],
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_LookupSpecialObject"
       ],
       "returns": "0",
@@ -518,7 +518,7 @@
         "scale = 2"
       ],
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_LookupSpecialObject",
         "gm_UseSpecialObject"
       ],
@@ -536,7 +536,7 @@
         "scale = -1"
       ],
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_LookupSpecialObject",
         "gm_UseSpecialObject"
       ],
@@ -554,7 +554,7 @@
         "scale = 0"
       ],
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_LookupSpecialObject",
         "gm_UseSpecialObject"
       ],
@@ -571,7 +571,7 @@
         "scale = 0"
       ],
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_LookupSpecialObject",
         "gm_UseSpecialObject"
       ],
@@ -589,7 +589,7 @@
         "scale = 0"
       ],
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_LookupSpecialObject"
       ],
       "returns": "0",
@@ -606,7 +606,7 @@
         "scale = 2"
       ],
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_LookupSpecialObject",
         "gm_UseSpecialObject"
       ],
@@ -624,7 +624,7 @@
         "scale = -1"
       ],
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_LookupSpecialObject",
         "gm_UseSpecialObject"
       ],
@@ -642,7 +642,7 @@
         "scale = 0"
       ],
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_LookupSpecialObject",
         "gm_UseSpecialObject"
       ],
@@ -659,7 +659,7 @@
         "scale = 0"
       ],
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_LookupSpecialObject",
         "gm_UseSpecialObject"
       ],

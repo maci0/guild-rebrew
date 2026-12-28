@@ -230,7 +230,7 @@
       "to": "unknown",
       "event": "next",
       "calls": [
-        "ReportMessage"
+        "err_Inform"
       ],
       "src": "rd_object:289",
       "doc": "The object kind is unknown. The game reports it and reads no kind data."
@@ -340,7 +340,7 @@
         "returned_object = 0"
       ],
       "calls": [
-        "m_FreeTracked"
+        "m_free_debug"
       ],
       "doc": "An empty placeholder is freed and the call returns null.",
       "src": "rd_object:325"

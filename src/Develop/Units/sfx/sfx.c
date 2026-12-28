@@ -182,7 +182,7 @@ int sfx_OpenDigOutput(int* out, int channels, int bits, int rate)
 	((MSX_DIG_DRIVER*) sfx_pOutputDevs[index])->block_align = (short) loaded;
 	((MSX_DIG_DRIVER*) sfx_pOutputDevs[index])->bits_per_sample = (short) bits;
 	if (AIL_waveOutOpen(sfx_pOutputDevs[index], 0, 0, (char*) sfx_pOutputDevs[index] + 4) != 0) {
-		m_FreeTracked(sfx_pOutputDevs[index]);
+		m_free_debug(sfx_pOutputDevs[index]);
 		sfx_pOutputDevs[index] = 0;
 	fail:
 		return -1;
@@ -293,14 +293,14 @@ int sfx_CloseDigOutput(int* wave_driver)
 		(driver_index = msx_FindWaveDriverIndex((int) wave_driver)) >= release_result) {
 		AIL_waveOutClose(((MSX_DIG_DRIVER*) wave_driver)->driver_handle);
 		if (sfx_ppSamples[driver_index] != release_result) {
-			m_FreeTracked(sfx_ppSamples[driver_index]);
+			m_free_debug(sfx_ppSamples[driver_index]);
 			sfx_ppSamples[driver_index] = (int*) release_result;
 		}
 		if (sfx_ppStreams[driver_index] != release_result) {
-			m_FreeTracked(sfx_ppStreams[driver_index]);
+			m_free_debug(sfx_ppStreams[driver_index]);
 			sfx_ppStreams[driver_index] = (int*) release_result;
 		}
-		m_FreeTracked(wave_driver);
+		m_free_debug(wave_driver);
 		sfx_pOutputDevs[driver_index] = (int*) release_result;
 	}
 	else {

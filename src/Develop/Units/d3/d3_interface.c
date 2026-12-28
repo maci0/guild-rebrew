@@ -902,11 +902,11 @@ char SelectTextureSet(SelectTexEnt* e, SelectTexObj* o, unsigned char lod, char 
 	e->flags |= 4;
 	*(int*) (e->x1ec + 0x968) = 0;
 	if (*(void**) (e->x1ec + 0x960) != 0) {
-		m_FreeTracked(*(void**) (e->x1ec + 0x960));
+		m_free_debug(*(void**) (e->x1ec + 0x960));
 		*(int*) (e->x1ec + 0x960) = 0;
 	}
 	if (*(void**) (e->x1ec + 0x964) != 0) {
-		m_FreeTracked(*(void**) (e->x1ec + 0x964));
+		m_free_debug(*(void**) (e->x1ec + 0x964));
 		*(int*) (e->x1ec + 0x964) = 0;
 	}
 	m = o->mesh;
@@ -1158,7 +1158,7 @@ void d3_ClearSceneState(void)
 		d3_ActiveSky = 0;
 	}
 	if (((Cfg*) d3_ActiveScene)->x3c8 != 0) {
-		m_FreeTracked((void*) ((Cfg*) d3_ActiveScene)->x3c8);
+		m_free_debug((void*) ((Cfg*) d3_ActiveScene)->x3c8);
 		((Cfg*) d3_ActiveScene)->x3c8 = 0;
 	}
 	(*(void**) &(*(char**) ((char*) d3_FrameDepthBuffers.d3_SceneObjectHeadSentinel + 0x1f4))) =
@@ -1553,7 +1553,7 @@ char d3_SelectSceneContext(int index, char force)
 	if (index != d3_CurrentContextIndex) {
 #ifdef REBREW_GOLD
 		if (!force && d3_MirrorClipContext != 0 && d3_SceneResourceTable != 0) {
-			m_FreeTracked(d3_SceneResourceTable);
+			m_free_debug(d3_SceneResourceTable);
 			d3_SceneResourceTable = 0;
 			d3_MirrorClipContext = 0;
 			d3_SceneResourceCount = 0;
@@ -1938,7 +1938,7 @@ char d3_DisposeSceneContext(int idx)
 				if (((Slot_d3_SelectSceneContext*) ((D3_SCENE_CONTEXT_SLOT*) ((char*) d3_SceneCtxData.d3_Universes +
 																			  0x80)))[idx]
 						.res != 0) {
-					m_FreeTracked(
+					m_free_debug(
 						(void*) ((Slot_d3_SelectSceneContext*) ((D3_SCENE_CONTEXT_SLOT*) ((char*) &d3_SceneCtxData
 																							  .d3_Universes +
 																						  0x80)))[idx]
@@ -3158,7 +3158,7 @@ unsigned char d3_CollectObjectScreenCorners(int sceneObject, int* selectionBound
 						flags[i] = 1;
 					}
 					d3_BlendMeshVertices(*(int*) (sceneObject + 0x1cc), flags, bbox, 0);
-					m_FreeTracked(flags);
+					m_free_debug(flags);
 					for (i = 0; i < mesh->vertexCount; i++) {
 						Vec3_d3_CollectObjectScreenCorners pos = {bbox[i].pos.x, bbox[i].pos.y, bbox[i].pos.z};
 
@@ -3177,7 +3177,7 @@ unsigned char d3_CollectObjectScreenCorners(int sceneObject, int* selectionBound
 								((Vec3_d3_CollectObjectScreenCorners*) verts)[i * 2 + 1].y * rhw +
 							d3_ViewportCenterY;
 					}
-					m_FreeTracked(bbox);
+					m_free_debug(bbox);
 				}
 				else {
 					for (i = 0; i < mesh->vertexCount; i++) {
@@ -3250,7 +3250,7 @@ unsigned char d3_CollectObjectScreenCorners(int sceneObject, int* selectionBound
 						}
 					}
 				}
-				m_FreeTracked(verts);
+				m_free_debug(verts);
 			}
 		}
 	}

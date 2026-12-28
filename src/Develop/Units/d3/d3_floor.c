@@ -600,7 +600,7 @@ char* d3_ResolveTexturePath(char* name);
 #endif
 
 #if defined(REBREW_GOLD)
-char* vfs_BuildDirPath(void* directory, void* root, char* path);
+char* vfs_TGetDirName(void* directory, void* root, char* path);
 extern D3_CLIP_PLANE_SET d3_FrustumPlaneSets[64];
 extern volatile float d3_FogVertexDistSquared;
 extern int* d3_PolyListWritePtr;
@@ -611,7 +611,7 @@ extern int d3_FrameVisibleVertexCount;
 extern VECTOR3 d3_SceneLightingVec;
 
 #if !defined(REBREW_GOLD)
-void vfs_BuildDirPath(int, int, char*);
+void vfs_TGetDirName(int, int, char*);
 void d3_InitFloorGrid(Grid*);
 /* SIZE 0x4 */
 int d3_ResolveTexturePath(char* name);
@@ -1176,7 +1176,7 @@ void d3_ShutdownFloorTileCache(void)
 		} while (slot_index < count);
 	}
 	d3_FloorCacheCapacity = 0;
-	m_FreeTracked(table);
+	m_free_debug(table);
 	d3_FloorCacheSlots = 0;
 	*(int*) &d3_BlitWeightedFloorRowsProc = ((int) d3_BlitWeightedFloorRows16NoMMX);
 }
@@ -2072,7 +2072,7 @@ void d3_DestroyFloor(char* scene)
 	for (i = 0; i < 8; i++) {
 		for (j = 0; j < 3; j++) {
 			if (((void*(*) [8])(floor)->pad_30)[j][i] != 0) {
-				m_FreeTracked(((void*(*) [8])(floor)->pad_30)[j][i]);
+				m_free_debug(((void*(*) [8])(floor)->pad_30)[j][i]);
 				((void*(*) [8])(floor)->pad_30)[j][i] = 0;
 			}
 		}
@@ -2080,59 +2080,59 @@ void d3_DestroyFloor(char* scene)
 	for (i = 0; i < 8; i++) {
 		for (j = 0; j < 8; j++) {
 			chunk = &floor->chunks[i][j];
-			m_FreeTracked(chunk->vertices);
+			m_free_debug(chunk->vertices);
 			chunk->vertices = 0;
-			m_FreeTracked(chunk->faces);
+			m_free_debug(chunk->faces);
 			chunk->faces = 0;
-			m_FreeTracked(chunk->splits);
+			m_free_debug(chunk->splits);
 			chunk->splits = 0;
-			m_FreeTracked(chunk->uvs);
+			m_free_debug(chunk->uvs);
 			chunk->uvs = 0;
 			if (chunk->has_water) {
-				m_FreeTracked(chunk->water_rows);
+				m_free_debug(chunk->water_rows);
 				chunk->water_rows = 0;
-				m_FreeTracked(chunk->water_vertices);
+				m_free_debug(chunk->water_vertices);
 				chunk->water_vertices = 0;
-				m_FreeTracked(chunk->water_faces);
+				m_free_debug(chunk->water_faces);
 				chunk->water_faces = 0;
 			}
 		}
 	}
 	if (floor->heightMap.up != 0) {
-		m_FreeTracked(floor->heightMap.up);
+		m_free_debug(floor->heightMap.up);
 		floor->heightMap.up = 0;
 	}
 	if (floor->textureMap != 0) {
-		m_FreeTracked(floor->textureMap);
+		m_free_debug(floor->textureMap);
 		floor->textureMap = 0;
 	}
 	if (floor->waterHeightMap.vp != 0) {
-		m_FreeTracked(floor->waterHeightMap.vp);
+		m_free_debug(floor->waterHeightMap.vp);
 		floor->waterHeightMap.vp = 0;
 	}
 	if (floor->lightMask.vp != 0) {
-		m_FreeTracked(floor->lightMask.vp);
+		m_free_debug(floor->lightMask.vp);
 		floor->lightMask.vp = 0;
 	}
 	if (floor->lightOffsets.vp != 0) {
-		m_FreeTracked(floor->lightOffsets.vp);
+		m_free_debug(floor->lightOffsets.vp);
 		floor->lightOffsets.vp = 0;
 	}
 	if (floor->waterRegions.vp != 0) {
 		for (i = 0; i < floor->waterRegionCount; i++) {
 			d3_ReleaseTexture((SCENE_RESOURCE*) ((D3_FLOOR_MATERIAL*) floor->waterRegions.vp)[i].base_texture);
 		}
-		m_FreeTracked(floor->waterRegions.vp);
+		m_free_debug(floor->waterRegions.vp);
 		floor->waterRegions.vp = 0;
 	}
 	for (i = 0; i < 3; i++) {
 		if (((void**) &floor->fullResolutionSubdivision)[i] != 0) {
-			m_FreeTracked(((void**) &floor->fullResolutionSubdivision)[i]);
+			m_free_debug(((void**) &floor->fullResolutionSubdivision)[i]);
 			((void**) &floor->fullResolutionSubdivision)[i] = 0;
 		}
 	}
 	d3_ResetFloorTileCache();
-	m_FreeTracked(floor);
+	m_free_debug(floor);
 }
 
 #endif
@@ -2161,9 +2161,9 @@ void d3_ReleaseRenderDeviceContext(D3_FLOOR_TL* a)
 		e = q;
 		for (j = 0; j < 8; j++) {
 			if (e[4] != 0) {
-				m_FreeTracked((void*) *(int*) e);
+				m_free_debug((void*) *(int*) e);
 				*(int*) e = 0;
-				m_FreeTracked((void*) *(int*) (e - 4));
+				m_free_debug((void*) *(int*) (e - 4));
 				*(int*) (e - 4) = 0;
 				p = (int*) *(int*) (e - 0x18);
 				if (p != 0) {
@@ -2189,23 +2189,23 @@ void d3_ReleaseRenderDeviceContext(D3_FLOOR_TL* a)
 					*(int*) s = 0;
 				}
 				if (*(int*) (s - 0x14) != 0) {
-					m_FreeTracked((void*) *(int*) (s - 0x14));
+					m_free_debug((void*) *(int*) (s - 0x14));
 					*(int*) (s - 0x14) = 0;
 				}
 				if (*(int*) (s - 0x10) != 0) {
-					m_FreeTracked((void*) *(int*) (s - 0x10));
+					m_free_debug((void*) *(int*) (s - 0x10));
 					*(int*) (s - 0x10) = 0;
 				}
 				if (*(int*) (s - 0xc) != 0) {
-					m_FreeTracked((void*) *(int*) (s - 0xc));
+					m_free_debug((void*) *(int*) (s - 0xc));
 					*(int*) (s - 0xc) = 0;
 				}
 				if (*(int*) (s - 8) != 0) {
-					m_FreeTracked((void*) *(int*) (s - 8));
+					m_free_debug((void*) *(int*) (s - 8));
 					*(int*) (s - 8) = 0;
 				}
 				if (*(int*) (s - 0x18) != 0) {
-					m_FreeTracked((void*) *(int*) (s - 0x18));
+					m_free_debug((void*) *(int*) (s - 0x18));
 					*(int*) (s - 0x18) = 0;
 				}
 				s += 0x34;
@@ -2215,39 +2215,39 @@ void d3_ReleaseRenderDeviceContext(D3_FLOOR_TL* a)
 		q = e;
 	}
 	if (a->heightMap.s32 != 0) {
-		m_FreeTracked((void*) a->heightMap.s32);
+		m_free_debug((void*) a->heightMap.s32);
 		a->heightMap.s32 = 0;
 	}
 	if (a->textureMap.s32 != 0) {
-		m_FreeTracked((void*) a->textureMap.s32);
+		m_free_debug((void*) a->textureMap.s32);
 		a->textureMap.s32 = 0;
 	}
 	if (a->waterHeightMap.s32 != 0) {
-		m_FreeTracked((void*) a->waterHeightMap.s32);
+		m_free_debug((void*) a->waterHeightMap.s32);
 		a->waterHeightMap.s32 = 0;
 	}
 	if (a->lightMask != 0) {
-		m_FreeTracked((void*) a->lightMask);
+		m_free_debug((void*) a->lightMask);
 		a->lightMask = 0;
 	}
 	if (a->textureCoords != 0) {
-		m_FreeTracked(a->textureCoords);
+		m_free_debug(a->textureCoords);
 		a->textureCoords = 0;
 	}
 	if (a->waterRegions != 0) {
 		for (i = 0; i < a->waterRegionCount; i++) {
 			d3_ReleaseTexture(*(int*) (a->waterRegions + i * 0x158));
 		}
-		m_FreeTracked((void*) a->waterRegions);
+		m_free_debug((void*) a->waterRegions);
 		a->waterRegions = 0;
 	}
 	for (i = 0; i < 3; i++) {
 		if (*(int*) (((int) a) + 0x24 + i * 4) != 0) {
-			m_FreeTracked((void*) *(int*) (((int) a) + 0x24 + i * 4));
+			m_free_debug((void*) *(int*) (((int) a) + 0x24 + i * 4));
 			*(int*) (((int) a) + 0x24 + i * 4) = 0;
 		}
 	}
-	m_FreeTracked((void*) a);
+	m_free_debug((void*) a);
 }
 
 #endif
@@ -2666,7 +2666,7 @@ void PrepareFloorWater(D3_FLOOR_GOLD* floor)
 					}
 				}
 				if (floor->waterRegions.vp) {
-					m_FreeTracked(floor->waterRegions.vp);
+					m_free_debug(floor->waterRegions.vp);
 					floor->waterRegions.vp = 0;
 				}
 				floor->waterRegions.vp = materials;
@@ -2728,7 +2728,7 @@ void PrepareFloorWater(D3_FLOOR_GOLD* floor)
 						}
 						strip->row = -1;
 						if (chunk->water_vertices && chunk->water_vertex_count != vertex_count) {
-							m_FreeTracked(chunk->water_vertices);
+							m_free_debug(chunk->water_vertices);
 							chunk->water_vertices = 0;
 						}
 						chunk->water_vertex_count = vertex_count;
@@ -2746,7 +2746,7 @@ void PrepareFloorWater(D3_FLOOR_GOLD* floor)
 							vertices[i].diffuse.color = vertices[i].specular = 0x7fffffff;
 						}
 						if (chunk->water_faces && chunk->water_face_count != face_count) {
-							m_FreeTracked(chunk->water_faces);
+							m_free_debug(chunk->water_faces);
 							chunk->water_faces = 0;
 						}
 						chunk->water_face_count = face_count;
@@ -2794,26 +2794,26 @@ void PrepareFloorWater(D3_FLOOR_GOLD* floor)
 					}
 				}
 			}
-			m_FreeTracked(regions);
+			m_free_debug(regions);
 		}
 		else {
 			floor->waterTextureSlot.u8 = 0xff;
 		}
-		m_FreeTracked(water_mask);
+		m_free_debug(water_mask);
 	}
 	for (row = 0; row < 8; row++) {
 		for (col = 0; col < 8; col++) {
 			if (!floor->chunks[row][col].has_water) {
 				if (floor->chunks[row][col].water_rows) {
-					m_FreeTracked(floor->chunks[row][col].water_rows);
+					m_free_debug(floor->chunks[row][col].water_rows);
 					floor->chunks[row][col].water_rows = 0;
 				}
 				if (floor->chunks[row][col].water_vertices) {
-					m_FreeTracked(floor->chunks[row][col].water_vertices);
+					m_free_debug(floor->chunks[row][col].water_vertices);
 					floor->chunks[row][col].water_vertices = 0;
 				}
 				if (floor->chunks[row][col].water_faces) {
-					m_FreeTracked(floor->chunks[row][col].water_faces);
+					m_free_debug(floor->chunks[row][col].water_faces);
 					floor->chunks[row][col].water_faces = 0;
 				}
 			}
@@ -2824,12 +2824,12 @@ void PrepareFloorWater(D3_FLOOR_GOLD* floor)
 			for (i = 0; i < floor->waterRegionCount; i++) {
 				d3_ReleaseTexture((SCENE_RESOURCE*) ((D3_FLOOR_MATERIAL*) floor->waterRegions.vp)[i].base_texture);
 			}
-			m_FreeTracked(floor->waterRegions.vp);
+			m_free_debug(floor->waterRegions.vp);
 			floor->waterRegions.vp = 0;
 		}
 		floor->waterRegionCount = 0;
 		if (floor->waterHeightMap.vp) {
-			m_FreeTracked(floor->waterHeightMap.vp);
+			m_free_debug(floor->waterHeightMap.vp);
 			floor->waterHeightMap.vp = 0;
 		}
 	}
@@ -3231,27 +3231,27 @@ void d3_BuildTerrainTileMeshes(D3_FLOOR_TL* floor)
 				mesh->blendFaceCount = 0;
 				mesh->uniqueFaceCount = 0;
 				if (mesh->uniqueVertices != 0) {
-					m_FreeTracked(mesh->uniqueVertices);
+					m_free_debug(mesh->uniqueVertices);
 					mesh->uniqueVertices = 0;
 				}
 				if (mesh->blendVertices != 0) {
-					m_FreeTracked(mesh->blendVertices);
+					m_free_debug(mesh->blendVertices);
 					mesh->blendVertices = 0;
 				}
 				if (mesh->blendVertices != 0) {
-					m_FreeTracked(mesh->blendVertices);
+					m_free_debug(mesh->blendVertices);
 					mesh->blendVertices = 0;
 				}
 				if (mesh->uniqueIndices != 0) {
-					m_FreeTracked(mesh->uniqueIndices);
+					m_free_debug(mesh->uniqueIndices);
 					mesh->uniqueIndices = 0;
 				}
 				if (mesh->blendIndices != 0) {
-					m_FreeTracked(mesh->blendIndices);
+					m_free_debug(mesh->blendIndices);
 					mesh->blendIndices = 0;
 				}
 				if (mesh->blendAttributes != 0) {
-					m_FreeTracked(mesh->blendAttributes);
+					m_free_debug(mesh->blendAttributes);
 					mesh->blendAttributes = 0;
 				}
 				fill0_d3_BuildTerrainTileMeshes(squares, floor->floorCellSpan * floor->floorCellSpan);
@@ -3523,7 +3523,7 @@ void d3_BuildTerrainTileMeshes(D3_FLOOR_TL* floor)
 						}
 					}
 					if (mesh->blended == 0) {
-						m_FreeTracked(mesh->blendAttributes);
+						m_free_debug(mesh->blendAttributes);
 						mesh->blendAttributes = 0;
 					}
 					mesh->blendVertexCount = count;
@@ -3531,10 +3531,10 @@ void d3_BuildTerrainTileMeshes(D3_FLOOR_TL* floor)
 			}
 		}
 	}
-	m_FreeTracked(vertex_map);
-	m_FreeTracked(overdraw);
-	m_FreeTracked(best_overdraw);
-	m_FreeTracked(squares);
+	m_free_debug(vertex_map);
+	m_free_debug(overdraw);
+	m_free_debug(best_overdraw);
+	m_free_debug(squares);
 }
 #pragma optimize("", on)
 
@@ -3859,7 +3859,7 @@ void PrepareFloorWater(D3_FLOOR_TL* floor)
 					}
 				}
 				if (floor->waterRegions) {
-					m_FreeTracked((void*) floor->waterRegions);
+					m_free_debug((void*) floor->waterRegions);
 					floor->waterRegions = 0;
 				}
 				floor->waterRegions = (int) materials;
@@ -3959,7 +3959,7 @@ void PrepareFloorWater(D3_FLOOR_TL* floor)
 							}
 						}
 						if (cell->waterDrawRecords && cell->waterDrawRecordCount != draw_count) {
-							m_FreeTracked(cell->waterDrawRecords);
+							m_free_debug(cell->waterDrawRecords);
 							cell->waterDrawRecords = 0;
 						}
 						cell->waterDrawRecordCount = draw_count;
@@ -4063,23 +4063,23 @@ void PrepareFloorWater(D3_FLOOR_TL* floor)
 					}
 				}
 			}
-			m_FreeTracked(regions);
+			m_free_debug(regions);
 		}
 		else {
 			floor->waterTextureSlot = 0xff;
 		}
-		m_FreeTracked(water_mask);
+		m_free_debug(water_mask);
 	}
 	for (row = 0; row < 8; row++) {
 		for (col = 0; col < 8; col++) {
 			cell = &floor->cells[row][col];
 			if (!cell->waterCellEnabled) {
 				if (cell->waterSpanMap) {
-					m_FreeTracked(cell->waterSpanMap);
+					m_free_debug(cell->waterSpanMap);
 					cell->waterSpanMap = 0;
 				}
 				if (cell->waterDrawRecords) {
-					m_FreeTracked(cell->waterDrawRecords);
+					m_free_debug(cell->waterDrawRecords);
 					cell->waterDrawRecords = 0;
 				}
 				if (cell->indexBuffer) {
@@ -4098,12 +4098,12 @@ void PrepareFloorWater(D3_FLOOR_TL* floor)
 			for (i = 0; i < floor->waterRegionCount; i++) {
 				d3_ReleaseTexture((int) ((D3_FLOOR_MATERIAL*) floor->waterRegions)[i].base_texture);
 			}
-			m_FreeTracked((void*) floor->waterRegions);
+			m_free_debug((void*) floor->waterRegions);
 			floor->waterRegions = 0;
 		}
 		floor->waterRegionCount = 0;
 		if (floor->waterHeightMap.vp) {
-			m_FreeTracked(floor->waterHeightMap.vp);
+			m_free_debug(floor->waterHeightMap.vp);
 			floor->waterHeightMap.vp = 0;
 		}
 	}
@@ -4494,13 +4494,13 @@ void d3_ReleaseFloorGeometryBuffers(char* floor)
 	void** mip;
 	int i, j;
 	if (*(void**) (floor + 0x1c) != 0) {
-		m_FreeTracked(*(void**) (floor + 0x1c));
+		m_free_debug(*(void**) (floor + 0x1c));
 		*(void**) (floor + 0x1c) = 0;
 	}
 	mip = (void**) (floor + 0x24);
 	for (i = 0; i < 3; ++i, ++mip) {
 		if (*mip != 0) {
-			m_FreeTracked(*mip);
+			m_free_debug(*mip);
 			*mip = 0;
 		}
 	}
@@ -4512,27 +4512,27 @@ void d3_ReleaseFloorGeometryBuffers(char* floor)
 			*(int*) (chunk - 0x3e) = 0;
 			*(int*) (chunk - 0x4e) = 0;
 			if (*(void**) (chunk - 0x46) != 0) {
-				m_FreeTracked(*(void**) (chunk - 0x46));
+				m_free_debug(*(void**) (chunk - 0x46));
 				*(void**) (chunk - 0x46) = 0;
 			}
 			if (*(void**) (chunk - 0x36) != 0) {
-				m_FreeTracked(*(void**) (chunk - 0x36));
+				m_free_debug(*(void**) (chunk - 0x36));
 				*(void**) (chunk - 0x36) = 0;
 			}
 			if (*(void**) (chunk - 0x2e) != 0) {
-				m_FreeTracked(*(void**) (chunk - 0x2e));
+				m_free_debug(*(void**) (chunk - 0x2e));
 				*(void**) (chunk - 0x2e) = 0;
 			}
 			if (*(void**) (chunk - 0x22) != 0) {
-				m_FreeTracked(*(void**) (chunk - 0x22));
+				m_free_debug(*(void**) (chunk - 0x22));
 				*(void**) (chunk - 0x22) = 0;
 			}
 			if (chunk[2] != 0) {
-				m_FreeTracked(*(void**) (chunk - 0x2a));
+				m_free_debug(*(void**) (chunk - 0x2a));
 				*(void**) (chunk - 0x2a) = 0;
-				m_FreeTracked(*(void**) (chunk - 0x42));
+				m_free_debug(*(void**) (chunk - 0x42));
 				*(void**) (chunk - 0x42) = 0;
-				m_FreeTracked(*(void**) (chunk - 0x32));
+				m_free_debug(*(void**) (chunk - 0x32));
 				*(void**) (chunk - 0x32) = 0;
 			}
 		}
@@ -4701,7 +4701,7 @@ int d3_ReloadFloorTextureSlot(char* p, int a, int b)
 	count = 3;
 	do {
 		if (*slot) {
-			m_FreeTracked(*slot);
+			m_free_debug(*slot);
 			*slot = 0;
 		}
 		slot += 8;
@@ -4808,7 +4808,7 @@ int* d3_LoadFloorPatchFromSpec(D3_FLOOR_SPEC* floorSpec)
 		);
 	}
 	else {
-		vfs_BuildDirPath(((void*) d3_ObjectBasePathDir), vfs_RootDir, path);
+		vfs_TGetDirName(((void*) d3_ObjectBasePathDir), vfs_RootDir, path);
 		strcat(path, "boden/");
 		i = 0;
 		do {
@@ -5500,7 +5500,7 @@ int* d3_LoadFloorPatch(void* floorSpecArg)
 		copy_43fa10(dst, ((D3_FLOOR_SPEC*) floorSpecArg)->height_map_data, *floor_patch * *floor_patch);
 	}
 	else {
-		vfs_BuildDirPath((int) d3_ObjectBasePathDir, (int) vfs_RootDir, path);
+		vfs_TGetDirName((int) d3_ObjectBasePathDir, (int) vfs_RootDir, path);
 		strcat(path, "boden/");
 		{
 			n = 0;

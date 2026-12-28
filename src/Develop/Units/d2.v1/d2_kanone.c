@@ -345,7 +345,7 @@ void d2_RunKanoneUI(BUILDING_RECORD* obj)
 	float dt;
 
 	flags = hud_State.main_LoopFlags;
-	*(u8*) ((int) &control_QueueBuffers.io_KeyDownTable + 0x2f) = 0;
+	*(u8*) ((int) &control_QueueBuffers.ctr_KeyDown + 0x2f) = 0;
 	memset(S, 0, sizeof(S));
 	flags |= 0x80;
 	S_record->f_68.s32 = gm_GameTicks;
@@ -686,7 +686,7 @@ void d2_UpdateKanoneCamera(char* o, float dt)
 	if (*(int*) (o + 0x7c) != 0) {
 		return;
 	}
-	if ((*(char*) ((char*) control_QueueBuffers.io_KeyDownTable + 0x18)) != 0) {
+	if ((*(char*) ((char*) control_QueueBuffers.ctr_KeyDown + 0x18)) != 0) {
 		*(float*) (o + 0x20) = *(float*) (o + 0x20) + dt * 0.8f;
 	}
 	else {
@@ -742,25 +742,25 @@ void d2_UpdateKanoneCamera(char* o, float dt)
 	}
 
 #ifdef REBREW_GOLD
-	if ((*(char*) ((char*) control_QueueBuffers.io_KeyDownTable + 0xc8)) != 0 || cursor_y <= 5) {
+	if ((*(char*) ((char*) control_QueueBuffers.ctr_KeyDown + 0xc8)) != 0 || cursor_y <= 5) {
 		v = 1;
 	}
-	if ((*(char*) ((char*) control_QueueBuffers.io_KeyDownTable + 0xd0)) != 0 || cursor_y >= screen_h - 5) {
+	if ((*(char*) ((char*) control_QueueBuffers.ctr_KeyDown + 0xd0)) != 0 || cursor_y >= screen_h - 5) {
 #else
-	if ((*(char*) ((char*) control_QueueBuffers.io_KeyDownTable + 0xc8)) != 0 ||
+	if ((*(char*) ((char*) control_QueueBuffers.ctr_KeyDown + 0xc8)) != 0 ||
 		(*(short*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x2)) <= 5) {
 		v = 1;
 	}
-	if ((*(char*) ((char*) control_QueueBuffers.io_KeyDownTable + 0xd0)) != 0 ||
+	if ((*(char*) ((char*) control_QueueBuffers.ctr_KeyDown + 0xd0)) != 0 ||
 		(*(short*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x2)) >=
 			(*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight)) - 5) {
 #endif
 		v--;
 	}
-	if ((*(char*) ((char*) control_QueueBuffers.io_KeyDownTable + 0xcb)) != 0 || io_MouseTable.io_ActiveCursorX <= 5) {
+	if ((*(char*) ((char*) control_QueueBuffers.ctr_KeyDown + 0xcb)) != 0 || io_MouseTable.io_ActiveCursorX <= 5) {
 		h = 1;
 	}
-	if ((*(char*) ((char*) control_QueueBuffers.io_KeyDownTable + 0xcd)) != 0 ||
+	if ((*(char*) ((char*) control_QueueBuffers.ctr_KeyDown + 0xcd)) != 0 ||
 		io_MouseTable.io_ActiveCursorX >= d2_ViewportWidth - 10) {
 		h--;
 	}
@@ -1008,13 +1008,13 @@ int d2_CheckKanoneFireInput(D2_CANNON_STATE* o)
 {
 	if (o->f_7c == 0 && !(o->f_20 > 0.01f)) {
 		if (d2_MouseInputTables.d2_DialogButtonAction != -1 && d2_CurrentElementId == o->f_b8) {
-			(*(char*) ((char*) control_QueueBuffers.io_KeyDownTable + 0x32)) = 0;
+			(*(char*) ((char*) control_QueueBuffers.ctr_KeyDown + 0x32)) = 0;
 			o->f_78.s32 = o->f_6c.s32;
 			o->f_7c = 1;
 			return 1;
 		}
-		if ((*(char*) ((char*) control_QueueBuffers.io_KeyDownTable + 0x32)) != 0) {
-			(*(char*) ((char*) control_QueueBuffers.io_KeyDownTable + 0x32)) = 0;
+		if ((*(char*) ((char*) control_QueueBuffers.ctr_KeyDown + 0x32)) != 0) {
+			(*(char*) ((char*) control_QueueBuffers.ctr_KeyDown + 0x32)) = 0;
 			o->f_78.s32 = o->f_6c.s32;
 			o->f_7c = 1;
 			return 1;

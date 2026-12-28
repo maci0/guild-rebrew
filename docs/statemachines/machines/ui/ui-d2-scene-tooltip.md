@@ -59,7 +59,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | -1 No tooltip | frame |  | Close test | Start of the frame: no target chosen yet. | `target = 0` |  | `0x00590687` |
 | 1 | Tooltip form open | frame |  | Close test | Start of the frame: no target chosen yet. | `target = 0` |  | `0x00590687` |
-| 2 | Close test | automatic | `(hover == -1 && last_hover != -1) \|\| (scene_latch != 0 && !mid && form_open)` | Scene object test | Hover ended or the button was released: destroy the form and put the cursor back to d2_MouseX, d2_MouseY. | `form_open = 0`<br>`last_hover = -1`<br>`scene_latch = 0`<br>`cursor_bypass = 1` | `d2_DestroyForm` `io_SetMouseCursorPos` | `0x005906b7` |
+| 2 | Close test | automatic | `(hover == -1 && last_hover != -1) \|\| (scene_latch != 0 && !mid && form_open)` | Scene object test | Hover ended or the button was released: destroy the form and put the cursor back to d2_MouseX, d2_MouseY. | `form_open = 0`<br>`last_hover = -1`<br>`scene_latch = 0`<br>`cursor_bypass = 1` | `d2_DestroyForm` `ctr_SetMouse` | `0x005906b7` |
 | 3 | Close test | automatic |  | Scene object test | Nothing to close this frame. |  |  | `0x00590703` |
 | 4 | Scene object test | automatic | `scene_obj != 0 && scene_latch != scene_obj && mid` | Element hover test | New scene object with the button held: pick its item or contact tooltip and latch the object. | `target = scene_item ? 1 : 3`<br>`scene_latch = scene_obj`<br>`last_hover = -1` |  | `0x00590733` |
 | 5 | Scene object test | automatic |  | Element hover test | No new scene object this frame. |  |  | `0x00590743` |
@@ -109,4 +109,4 @@ stateDiagram-v2
 - The close path at 0x005906b7 calls d2_DestroyForm even when the form id is already -1 (hover ended while no form was open but 0x6a99ec was still set).
 - Mouse hover code outside this file (d2_UpdateMouseHoverAndScroll and others) writes d2_HoverLatchedFlag.
 - GOLD calls d2_CreatePersonTooltip instead of d2_ShowPersonTooltip and uses a 684 byte form stride (700 on GOLDTL and GOLDDETL).
-- The code name io_MiddleButtonHeld is misleading: io_UpdateMouseClickState sets it when the right button stays down for more than 0xf ticks or moves more than 3 pixels.
+- The code name io_MiddleButtonHeld is misleading: ctr_MouseButtonEvent sets it when the right button stays down for more than 0xf ticks or moves more than 3 pixels.

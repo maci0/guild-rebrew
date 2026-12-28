@@ -151,7 +151,7 @@ void cm_RequestChangeAttribute(void);
 void cm_RequestCopyEntityData(int, int, int, int);
 extern HST_HISTORICAL_ENTRY* hst_HistoricalOfficeEntries;
 extern HST_HISTORICAL_ENTRY* hst_HistoricalRulerEntries;
-unsigned int vfs_ReadData(char* buf, int size, int count, char* stream);
+unsigned int vfs_fread(char* buf, int size, int count, char* stream);
 int amt_FindOfficeSlotByType(int, void*);
 unsigned short* gm_LookupEntityRecordById(int);
 void io_FormatTextBuffer(void*, int, ...);
@@ -450,17 +450,17 @@ unsigned int hmt_CreateBinaryFile(void)
 	if (hmt_WriteHistoricalDfn((struct hist_4ac9c0*) &hist) != 0) {
 		goto err;
 	}
-	m_FreeTracked(hist.r1);
+	m_free_debug(hist.r1);
 	hist.r1 = 0;
-	m_FreeTracked(hist.r0);
+	m_free_debug(hist.r0);
 	return 0;
 err:
 	if (hist.r1 != 0) {
-		m_FreeTracked(hist.r1);
+		m_free_debug(hist.r1);
 		hist.r1 = 0;
 	}
 	if (hist.r0 != 0) {
-		m_FreeTracked(hist.r0);
+		m_free_debug(hist.r0);
 	}
 	return 0xffffffff;
 }
@@ -524,10 +524,10 @@ int hmt_WriteHistoricalDfn(struct hist_4ac9c0* h)
 			goto fail;
 		}
 	}
-	CloseVfsStream(f);
+	vfs_fclose(f);
 	return 0;
 fail:
-	CloseVfsStream(f);
+	vfs_fclose(f);
 out:
 	return -1;
 }
@@ -568,24 +568,24 @@ int ai_LoadHistoricalDfn(Table* t)
 	if (f == 0) {
 		goto fail;
 	}
-	if (vfs_ReadData((char*) &magic, 4, 1, f) <= 0 || magic != 0x68466153) {
+	if (vfs_fread((char*) &magic, 4, 1, f) <= 0 || magic != 0x68466153) {
 		goto fail_close;
 	}
-	if (vfs_ReadData((char*) &t->n_first, 4, 1, f) <= 0) {
+	if (vfs_fread((char*) &t->n_first, 4, 1, f) <= 0) {
 		goto fail_close;
 	}
-	if (vfs_ReadData((char*) &t->n_second, 4, 1, f) <= 0) {
+	if (vfs_fread((char*) &t->n_second, 4, 1, f) <= 0) {
 		goto fail_close;
 	}
 	if (t->n_first <= 0 || t->n_second <= 0) {
 		goto fail_close;
 	}
 	if (t->second != 0) {
-		m_FreeTracked(t->second);
+		m_free_debug(t->second);
 		t->second = 0;
 	}
 	if (t->first != 0) {
-		m_FreeTracked(t->first);
+		m_free_debug(t->first);
 		t->first = 0;
 	}
 	t->second = m_alloc(t->n_second * sizeof(Rec), "hmt_CreateBinaryFile");
@@ -599,32 +599,30 @@ int ai_LoadHistoricalDfn(Table* t)
 	memset(t->second, 0, t->n_second * sizeof(Rec));
 	memset(t->first, 0, t->n_first * sizeof(Rec));
 	for (i = 0; i < t->n_first; i++) {
-		if (vfs_ReadData((char*) &t->first[i].id, 4, 1, f) <= 0 ||
-			vfs_ReadData((char*) &t->first[i].begin, 4, 1, f) <= 0 ||
-			vfs_ReadData((char*) &t->first[i].end, 4, 1, f) <= 0 || vfs_ReadData(t->first[i].nname, 0x10, 1, f) <= 0 ||
-			vfs_ReadData(t->first[i].vname, 0x10, 1, f) <= 0) {
+		if (vfs_fread((char*) &t->first[i].id, 4, 1, f) <= 0 || vfs_fread((char*) &t->first[i].begin, 4, 1, f) <= 0 ||
+			vfs_fread((char*) &t->first[i].end, 4, 1, f) <= 0 || vfs_fread(t->first[i].nname, 0x10, 1, f) <= 0 ||
+			vfs_fread(t->first[i].vname, 0x10, 1, f) <= 0) {
 			goto fail_close;
 		}
 	}
 	for (i = 0; i < t->n_second; i++) {
-		if (vfs_ReadData((char*) &t->second[i].id, 4, 1, f) <= 0 ||
-			vfs_ReadData((char*) &t->second[i].begin, 4, 1, f) <= 0 ||
-			vfs_ReadData((char*) &t->second[i].end, 4, 1, f) <= 0 ||
-			vfs_ReadData(t->second[i].nname, 0x10, 1, f) <= 0 || vfs_ReadData(t->second[i].vname, 0x10, 1, f) <= 0) {
+		if (vfs_fread((char*) &t->second[i].id, 4, 1, f) <= 0 || vfs_fread((char*) &t->second[i].begin, 4, 1, f) <= 0 ||
+			vfs_fread((char*) &t->second[i].end, 4, 1, f) <= 0 || vfs_fread(t->second[i].nname, 0x10, 1, f) <= 0 ||
+			vfs_fread(t->second[i].vname, 0x10, 1, f) <= 0) {
 			goto fail_close;
 		}
 	}
-	CloseVfsStream(f);
+	vfs_fclose(f);
 	return 0;
 fail_close:
-	CloseVfsStream(f);
+	vfs_fclose(f);
 fail:
 	if (t->second != 0) {
-		m_FreeTracked(t->second);
+		m_free_debug(t->second);
 		t->second = 0;
 	}
 	if (t->first != 0) {
-		m_FreeTracked(t->first);
+		m_free_debug(t->first);
 		t->first = 0;
 	}
 	t->n_first = 0;
@@ -649,11 +647,11 @@ void gm_ResetHistoricalCursors(void)
 int gm_FreeHistoricalTable(void)
 {
 	if (hst_HistoricalRulerEntries != 0) {
-		m_FreeTracked(hst_HistoricalRulerEntries);
+		m_free_debug(hst_HistoricalRulerEntries);
 		hst_HistoricalRulerEntries = 0;
 	}
 	if (hst_HistoricalOfficeEntries != 0) {
-		m_FreeTracked(hst_HistoricalOfficeEntries);
+		m_free_debug(hst_HistoricalOfficeEntries);
 		hst_HistoricalOfficeEntries = 0;
 	}
 	hst_HistoricalEntryCount = 0;

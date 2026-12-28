@@ -61,9 +61,9 @@ stateDiagram-v2
 | 2 | Check town index | step | `!is_active_town` | Returned early | The request is for another town, so nothing happens. |  |  | `gm_ObjectsAvailble:33` |
 | 3 | Check town index | step |  | Clear slot flags | The request is for the active town. |  |  | `gm_ObjectsAvailble:36` |
 | 4 | Clear slot flags | step |  | Mark produced items | Every product starts as unavailable. |  |  | `gm_ObjectsAvailble:40` |
-| 5 | Mark produced items | step |  | Create missing stall goods | Products that some workshop in town can make, and their ingredients, are now marked available. |  | `gm_StartFilteredEntitySearch` `gm_QueryEntities` `gm_FindNextFilteredEntity` | `gm_ObjectsAvailble:68` |
-| 6 | Create missing stall goods | step |  | Refresh stall counters | Each market stall now holds one unit of every available product it sells. |  | `gm_QueryEntities` `gm_AllocObjekt` | `gm_ObjectsAvailble:94` |
-| 7 | Refresh stall counters | step |  | Finished | Each stall knows how many different goods it offers. | `done = 1` | `gm_QueryEntities` `gm_NextEntityQueryMatch` | `gm_ObjectsAvailble:112` |
+| 5 | Mark produced items | step |  | Create missing stall goods | Products that some workshop in town can make, and their ingredients, are now marked available. |  | `gm_StartFilteredEntitySearch` `gm_ff_Objekt` `gm_FindNextFilteredEntity` | `gm_ObjectsAvailble:68` |
+| 6 | Create missing stall goods | step |  | Refresh stall counters | Each market stall now holds one unit of every available product it sells. |  | `gm_ff_Objekt` `gm_AllocObjekt` | `gm_ObjectsAvailble:94` |
+| 7 | Refresh stall counters | step |  | Finished | Each stall knows how many different goods it offers. | `done = 1` | `gm_ff_Objekt` `gm_fn_Objekt` | `gm_ObjectsAvailble:111` |
 
 ## Events
 

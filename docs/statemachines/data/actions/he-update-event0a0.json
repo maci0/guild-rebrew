@@ -92,7 +92,7 @@
       "event": "step",
       "calls": [
         "gm_SearchTable67",
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_AddTime",
         "io_FormatTextBuffer",
         "he_MessageBoxQuickjump",

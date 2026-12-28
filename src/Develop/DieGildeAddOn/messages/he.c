@@ -517,7 +517,7 @@ BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
 char* gm_AddObjekt(void);
 BUILDING_RECORD* gm_FindNextFilteredEntity(void);
 void* ahm_GetWorkshopOwner(unsigned char*);
-char* gm_QueryEntities(int, int, int, ...);
+char* gm_ff_Objekt(int, int, int, ...);
 void cm_RequestRegularsTableAction(Msg* msg);
 void cm_RequestElectionOrTrade(Msg_he_ClearDunkleEcke* msg);
 int gm_AccumulateTyped2(ENTITY_RECORD*);
@@ -1387,7 +1387,7 @@ int he_MessageBoxQuickjump(
 	m.code = 9;
 	if (name != 0) {
 		if (strlen(name) + 1 > 0x30) {
-			ReportMessage("he_MessageBoxQuickjump(): contactname is too long!");
+			err_Inform("he_MessageBoxQuickjump(): contactname is too long!");
 		}
 		else {
 			strcpy(m.name, name);
@@ -1494,7 +1494,7 @@ void he_FreeAction(HE_ACTION* u)
 		return;
 	}
 	if (u->data != 0) {
-		m_FreeTracked(u->data);
+		m_free_debug(u->data);
 		u->data = 0;
 	}
 	if (u->flags & 8) {
@@ -1544,7 +1544,7 @@ HE_ACTION* he_fn_Handlung(void)
 		base = (HE_ACTION*) ((char*) he_State.he_ActionSlots + he_LastEventSlot * sizeof(HE_ACTION));
 	}
 	else {
-		ReportMessage("he_fn_Handlung(): invalid Handlungen_LAST");
+		err_Inform("he_fn_Handlung(): invalid Handlungen_LAST");
 	}
 	if (!he_State.he_HandlungSearchCursor || he_State.he_HandlungSearchCursor == base ||
 		he_State.he_HandlungSearchCursor > base) {
@@ -2183,7 +2183,7 @@ HE_AP_EVENT* he_RegisterApEvent(int a, char* name, int b, int c)
 		}
 	}
 	if (i >= 256) {
-		ReportMessage("he_RegisterApEvent(): Too many ApEvents...");
+		err_Inform("he_RegisterApEvent(): Too many ApEvents...");
 		return 0;
 	}
 	r = &he_ApEvents[i];
@@ -2414,11 +2414,11 @@ void he_PruneStammtischSeats(void)
 	int i;
 
 	for (e = (char*) gm_StartFilteredEntitySearch(1, 5, 0x16); e != 0; e = (char*) gm_FindNextFilteredEntity()) {
-		w = gm_QueryEntities(((BUILDING_RECORD*) e)->object_list_head.s32, 1, 0, 0x120);
+		w = gm_ff_Objekt(((BUILDING_RECORD*) e)->object_list_head.s32, 1, 0, 0x120);
 		if (w == 0) {
 			continue;
 		}
-		w = gm_QueryEntities(((OBJECT_INSTANCE*) w)->children, 1, 0, 0x12d);
+		w = gm_ff_Objekt(((OBJECT_INSTANCE*) w)->children, 1, 0, 0x12d);
 		if (w == 0) {
 			continue;
 		}
@@ -2449,11 +2449,11 @@ void he_ClearDunkleEcke(void)
 	char* w;
 
 	for (e = gm_StartFilteredEntitySearch(1, 5, 0x16); e != 0; e = gm_FindNextFilteredEntity()) {
-		w = gm_QueryEntities(e->object_list_head.s32, 1, 0, 0x120);
+		w = gm_ff_Objekt(e->object_list_head.s32, 1, 0, 0x120);
 		if (w == 0) {
 			continue;
 		}
-		w = gm_QueryEntities(((OBJECT_INSTANCE*) w)->children, 1, 0, 0x12c);
+		w = gm_ff_Objekt(((OBJECT_INSTANCE*) w)->children, 1, 0, 0x12c);
 		if (w == 0) {
 			continue;
 		}

@@ -163,7 +163,7 @@
         "sv_ResetSelectionState",
         "sv_ClearObjectSelection",
         "sb_PlayByName",
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "sb_LoadBuildingVoiceBanks"
       ],
       "doc": "The requested room type is stored in building +0x29, the camera position is saved, selections are cleared (and d2_VisitedBuilding when the room argument is 0) and a door sound plays: one voice for an own building, another for a foreign business.",
@@ -174,7 +174,7 @@
       "to": "room",
       "guard": "room_found && scene_ready",
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "d2_DispatchTutorialInput"
       ],
       "doc": "The room's scene context byte is 0xfe, so the menu starts without any scene setup; d2_VisitedBuilding keeps its value.",
@@ -188,7 +188,7 @@
         "inside = 1"
       ],
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "init_LoadObjektScene",
         "d3_DeflateUniverse",
         "d3_SelectSceneContext",

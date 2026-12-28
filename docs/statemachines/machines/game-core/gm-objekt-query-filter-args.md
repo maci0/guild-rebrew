@@ -1,10 +1,10 @@
-# gm_QueryEntities filter tag dispatcher
+# gm_ff_Objekt filter tag dispatcher
 
 Generated from [`data/game-core/gm-objekt-query-filter-args.json`](../../data/game-core/gm-objekt-query-filter-args.json). Do not edit.
 
-[Atlas](../../README.md) / [game-core](README.md) / [All systems of the game](../app/game-systems.md) / [World records overview](game-core-overview.md) / [Objekt (object) record lifecycle](gm-objekt-lifecycle.md) / [gm_QueryEntities object query iterator](gm-objekt-query-iterator.md)
+[Atlas](../../README.md) / [game-core](README.md) / [All systems of the game](../app/game-systems.md) / [World records overview](game-core-overview.md) / [Objekt (object) record lifecycle](gm-objekt-lifecycle.md) / [gm_ff_Objekt object query iterator](gm-objekt-query-iterator.md)
 
-gm_QueryEntities reads arg_count tagged arguments from its variable argument list. Each tag byte selects one filter global. Tags 0, 1, 3 and 4 consume one more argument word as the value.
+gm_ff_Objekt reads arg_count tagged arguments from its variable argument list. Each tag byte selects one filter global. Tags 0, 1, 3 and 4 consume one more argument word as the value.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/gm-objekt-query-filter-args)
 
@@ -14,7 +14,7 @@ gm_QueryEntities reads arg_count tagged arguments from its variable argument lis
 
 Reviewed: a second reader compared every transition with the code.
 
-![gm_QueryEntities filter tag dispatcher](../../svg/game-core/gm-objekt-query-filter-args.svg)
+![gm_ff_Objekt filter tag dispatcher](../../svg/game-core/gm-objekt-query-filter-args.svg)
 
 ```mermaid
 stateDiagram-v2
@@ -69,24 +69,24 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Read tag | arg | `tag == 0` | 0 Type id | The caller restricts the search to one object type. | `id_filter = value & 0xffff` |  | `SERVER.gm_QueryEntities:33` |
-| 1 | Read tag | arg | `tag == 1` | 1 Instance id | The caller looks for one object by instance id. | `inst_filter = value` |  | `SERVER.gm_QueryEntities:37` |
-| 2 | Read tag | arg | `tag == 2` | 2 No-op | The caller passes the unused tag 2. |  |  | `SERVER.gm_QueryEntities:41` |
-| 3 | Read tag | arg | `tag == 3` | 3 Owner slot | The caller restricts the search to one character slot's objects. | `slot_filter = value & 0xffff` |  | `SERVER.gm_QueryEntities:43` |
-| 4 | Read tag | arg | `tag == 4` | 4 Prototype kind | The caller restricts the search to one kind of object. | `kind_filter = value & 0xff` |  | `SERVER.gm_QueryEntities:47` |
-| 5 | Read tag | arg | `tag == 5` | 5 Allow any | The caller wants everything in the container. | `allow_any = 1` |  | `SERVER.gm_QueryEntities:51` |
-| 6 | Read tag | arg | `tag == 6` | 6 Include children | The caller wants nested objects too. | `children = 1` |  | `SERVER.gm_QueryEntities:54` |
-| 7 | Read tag | arg | `tag == 7` | 7 Scan whole array | The caller wants to scan all objects in the game. | `scan_array = 1` |  | `SERVER.gm_QueryEntities:57` |
-| 8 | Read tag | arg |  | Other tag | The caller passed an unknown search condition (tag above 7), which is ignored. |  |  | `SERVER.gm_QueryEntities:60` |
-| 9 | 0 Type id | automatic |  | Read tag | Back to the argument loop for the next tag. |  |  | `SERVER.gm_QueryEntities:36` |
-| 10 | 1 Instance id | automatic |  | Read tag | Back to the argument loop for the next tag. |  |  | `SERVER.gm_QueryEntities:40` |
-| 11 | 2 No-op | automatic |  | Read tag | Back to the argument loop for the next tag. |  |  | `SERVER.gm_QueryEntities:42` |
-| 12 | 3 Owner slot | automatic |  | Read tag | Back to the argument loop for the next tag. |  |  | `SERVER.gm_QueryEntities:46` |
-| 13 | 4 Prototype kind | automatic |  | Read tag | Back to the argument loop for the next tag. |  |  | `SERVER.gm_QueryEntities:50` |
-| 14 | 5 Allow any | automatic |  | Read tag | Back to the argument loop for the next tag. |  |  | `SERVER.gm_QueryEntities:53` |
-| 15 | 6 Include children | automatic |  | Read tag | Back to the argument loop for the next tag. |  |  | `SERVER.gm_QueryEntities:56` |
-| 16 | 7 Scan whole array | automatic |  | Read tag | Back to the argument loop for the next tag. |  |  | `SERVER.gm_QueryEntities:59` |
-| 17 | Other tag | automatic |  | Read tag | Back to the argument loop for the next tag. |  |  | `SERVER.gm_QueryEntities:61` |
+| 0 | Read tag | arg | `tag == 0` | 0 Type id | The caller restricts the search to one object type. | `id_filter = value & 0xffff` |  | `SERVER.gm_ff_Objekt:33` |
+| 1 | Read tag | arg | `tag == 1` | 1 Instance id | The caller looks for one object by instance id. | `inst_filter = value` |  | `SERVER.gm_ff_Objekt:37` |
+| 2 | Read tag | arg | `tag == 2` | 2 No-op | The caller passes the unused tag 2. |  |  | `SERVER.gm_ff_Objekt:41` |
+| 3 | Read tag | arg | `tag == 3` | 3 Owner slot | The caller restricts the search to one character slot's objects. | `slot_filter = value & 0xffff` |  | `SERVER.gm_ff_Objekt:43` |
+| 4 | Read tag | arg | `tag == 4` | 4 Prototype kind | The caller restricts the search to one kind of object. | `kind_filter = value & 0xff` |  | `SERVER.gm_ff_Objekt:47` |
+| 5 | Read tag | arg | `tag == 5` | 5 Allow any | The caller wants everything in the container. | `allow_any = 1` |  | `SERVER.gm_ff_Objekt:51` |
+| 6 | Read tag | arg | `tag == 6` | 6 Include children | The caller wants nested objects too. | `children = 1` |  | `SERVER.gm_ff_Objekt:54` |
+| 7 | Read tag | arg | `tag == 7` | 7 Scan whole array | The caller wants to scan all objects in the game. | `scan_array = 1` |  | `SERVER.gm_ff_Objekt:57` |
+| 8 | Read tag | arg |  | Other tag | The caller passed an unknown search condition (tag above 7), which is ignored. |  |  | `SERVER.gm_ff_Objekt:60` |
+| 9 | 0 Type id | automatic |  | Read tag | Back to the argument loop for the next tag. |  |  | `SERVER.gm_ff_Objekt:36` |
+| 10 | 1 Instance id | automatic |  | Read tag | Back to the argument loop for the next tag. |  |  | `SERVER.gm_ff_Objekt:40` |
+| 11 | 2 No-op | automatic |  | Read tag | Back to the argument loop for the next tag. |  |  | `SERVER.gm_ff_Objekt:42` |
+| 12 | 3 Owner slot | automatic |  | Read tag | Back to the argument loop for the next tag. |  |  | `SERVER.gm_ff_Objekt:46` |
+| 13 | 4 Prototype kind | automatic |  | Read tag | Back to the argument loop for the next tag. |  |  | `SERVER.gm_ff_Objekt:50` |
+| 14 | 5 Allow any | automatic |  | Read tag | Back to the argument loop for the next tag. |  |  | `SERVER.gm_ff_Objekt:53` |
+| 15 | 6 Include children | automatic |  | Read tag | Back to the argument loop for the next tag. |  |  | `SERVER.gm_ff_Objekt:56` |
+| 16 | 7 Scan whole array | automatic |  | Read tag | Back to the argument loop for the next tag. |  |  | `SERVER.gm_ff_Objekt:59` |
+| 17 | Other tag | automatic |  | Read tag | Back to the argument loop for the next tag. |  |  | `SERVER.gm_ff_Objekt:61` |
 
 ## Events
 
@@ -112,9 +112,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_QueryEntities` | C source | EXACT | SERVER `0x10016460` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
+| `gm_ff_Objekt` | C source | EXACT | SERVER `0x10016460` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 
 ## Notes
 
-- Tags 6 and 7 together make gm_QueryEntities log 'Invalid Combination of Flags' and return 0 (SERVER.gm_QueryEntities:65). The client branch of gm_QueryEntities in spiel.c parses the same tags and returns 0 without the log.
-- Without the object prototype table the function returns 0 before the reset, so the filters of the previous query stay set (SERVER.gm_QueryEntities:8).
+- Tags 6 and 7 together make gm_ff_Objekt log 'Invalid Combination of Flags' and return 0 (SERVER.gm_ff_Objekt:65). The client branch of gm_ff_Objekt in spiel.c parses the same tags and returns 0 without the log.
+- Without the object prototype table the function returns 0 before the reset, so the filters of the previous query stay set (SERVER.gm_ff_Objekt:8).

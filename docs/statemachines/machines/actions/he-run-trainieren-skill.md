@@ -57,7 +57,7 @@ stateDiagram-v2
 | 5 | 0 Training | step |  | 1 Finish | Last tick: the gain is computed up to the end time and action_state becomes 1. | `ticks++` | `gm_CalcElapsedWorkMinutes` `gm_GetBuildingTechEffect` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldValue` `cm_RequestChangeAttribute` `gm_AddTime` | `he_RunSpielerTrainieren:30` |
 | 6 | 1 Finish | step | `!building_ok \|\| !trainee_ok` | Freed | Building or trainee is gone at the finish step: the job ends without a message. |  | `he_FreeAction` | `he_RunSpielerTrainieren:54` |
 | 7 | 1 Finish | step | `ai_managed` | Freed | A manager runs the building (owner bit 0x01 at +0x1b4), so no message is shown; the trainee is released. |  | `gm_FindBuildingOwner` `he_AssignActionSlot` `he_FreeAction` | `he_RunSpielerTrainieren:87` |
-| 8 | 1 Finish | step |  | Freed | Message 0x1bc8 with icon 0x5f2 and sound _NACHRICHTEN_HS_81 to the house. The quick jump target is object 0x60 in a category 4 building, 0x145 in category 0x13, otherwise the result of gm_SetupEntityQuery. Without a target no message is sent. | `notified = 1` | `gm_QueryEntities` `gm_SetupEntityQuery` `io_FormatTextBuffer` `he_MessageBoxQuickjump` `he_AssignActionSlot` `he_FreeAction` | `he_RunSpielerTrainieren:87` |
+| 8 | 1 Finish | step |  | Freed | Message 0x1bc8 with icon 0x5f2 and sound _NACHRICHTEN_HS_81 to the house. The quick jump target is object 0x60 in a category 4 building, 0x145 in category 0x13, otherwise the result of gm_SetupEntityQuery. Without a target no message is sent. | `notified = 1` | `gm_ff_Objekt` `gm_SetupEntityQuery` `io_FormatTextBuffer` `he_MessageBoxQuickjump` `he_AssignActionSlot` `he_FreeAction` | `he_RunSpielerTrainieren:87` |
 
 ## Events
 

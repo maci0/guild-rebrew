@@ -313,7 +313,7 @@
       "event": "next",
       "calls": [
         "pf_FindPath",
-        "m_FreeTracked",
+        "m_free_debug",
         "m_alloc",
         "ch_DownsamplePath"
       ],

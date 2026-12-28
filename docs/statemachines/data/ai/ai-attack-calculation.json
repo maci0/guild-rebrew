@@ -185,7 +185,7 @@
         "ret = 1"
       ],
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "he_StartHandlungSearch",
         "cm_SendCopyEntityData"
       ],

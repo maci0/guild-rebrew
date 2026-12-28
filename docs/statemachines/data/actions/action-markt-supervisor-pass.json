@@ -115,7 +115,7 @@
       "event": "step",
       "calls": [
         "gm_FindCityItemHolder",
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_GetMsgField",
         "gm_RandomMod",
         "cm_SendSellObjekt",
@@ -135,7 +135,7 @@
       ],
       "calls": [
         "gm_FindCityItemHolder",
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_GetMsgField",
         "cm_SendSellObjekt",
         "gm_RandomFloat01",
@@ -159,7 +159,7 @@
       "event": "step",
       "calls": [
         "gm_FindKind47ByOwner",
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_GetMsgField",
         "cm_SendSellObjekt",
         "gm_RandomFloat01",
@@ -177,7 +177,7 @@
         "town++"
       ],
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_RandomMod",
         "gm_eval_SlotVoll",
         "gm_GetMsgField",

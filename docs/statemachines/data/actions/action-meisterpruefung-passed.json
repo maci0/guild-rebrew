@@ -15,7 +15,7 @@
       "basis": "source"
     },
     {
-      "function": "he_InitMeisterpruefungPassed",
+      "function": "he_AllocMeisterBestanden",
       "module": "GOLDTL",
       "va": "0x005652f0",
       "basis": "source"
@@ -112,7 +112,7 @@
       "id": "s0",
       "label": "0 Open diploma",
       "value": "0",
-      "doc": "A character has passed the master exam and the diploma is about to be shown. he_InitMeisterpruefungPassed sets +0x52 to now and cancels a pending training notice (action 0x25) of the house."
+      "doc": "A character has passed the master exam and the diploma is about to be shown. he_AllocMeisterBestanden sets +0x52 to now and cancels a pending training notice (action 0x25) of the house."
     },
     {
       "id": "s1",

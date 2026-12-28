@@ -83,7 +83,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | call |  | Find stores | The pass starts for one graveyard Meister. | `flag8 = 0`<br>`flag10 = 0`<br>`log = 0`<br>`ctx_want = 0`<br>`action_4 = 0`<br>`action_8c = 0`<br>`trade_ran = 0` | `gm_QueryEntities` | `0x00483480` |
+| 0 | Not running | call |  | Find stores | The pass starts for one graveyard Meister. | `flag8 = 0`<br>`flag10 = 0`<br>`log = 0`<br>`ctx_want = 0`<br>`action_4 = 0`<br>`action_8c = 0`<br>`trade_ran = 0` | `gm_ff_Objekt` | `0x00483480` |
 | 1 | Find stores | automatic | `!stores_found` | Not running | The production list or the craft store is missing. The function returns without doing anything. |  |  | `0x004834b3` |
 | 2 | Find stores | automatic |  | Upkeep done | Both stores exist, so the plan table is built and upkeep runs. |  | `ai_CollectBuildingGoodsPlan` `ai_TryHireWorker` `gm_TryAutoUpgradeBuildingSlots` `ai_RequestAusbauUpgrade` `ai_UpgradeMasterBuilding` `ai_FlagWorkerTrainingNeeded` `ai_SendAction0x8f` `ai_ClearWorkerAiFlag` | `0x004834e3` |
 | 3 | Upkeep done | step |  | Check the hour | The game hour is read to decide whether the product is kept. |  |  | `0x00483518` |

@@ -96,7 +96,7 @@ void gm_AllocAmbientAnimals(void)
 void gm_FreeAmbientAnimalSlots(void)
 {
 	if (gm_AmbientAnimals != 0) {
-		m_FreeTracked(gm_AmbientAnimals);
+		m_free_debug(gm_AmbientAnimals);
 		gm_AmbientAnimals = 0;
 	}
 }

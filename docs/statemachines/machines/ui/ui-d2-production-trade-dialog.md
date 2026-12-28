@@ -98,7 +98,7 @@ stateDiagram-v2
 | `select-worker` | A worker gets selected | Set outside this function. The loop only reads the selected field of the worker table, which the per frame grid refresh keeps in step with the entity records. |
 | `press-ware` | Ware row button pressed | d2_DialogButtonAction is not -1, he_ActivePromptActorId equals the form id and d2_CurrentElementId equals field +0x34 of a row. |
 | `right-click` | Right mouse button released | The player releases the right mouse button, the game's usual way to back out of a dialog. |
-| `new-ware` | Query finds a ware not yet listed | gm_QueryEntities(room+0x14, 1, 4, 0x17) returns an item with quantity above 1 whose type is not in the row list. |
+| `new-ware` | Query finds a ware not yet listed | gm_ff_Objekt(room+0x14, 1, 4, 0x17) returns an item with quantity above 1 whose type is not in the row list. |
 | `command-done` | cm_GetCommandStatus returns nonzero | The game answers the request that was sent, so its result can be read. |
 | `frame` | main_RunFrameLoop returns | One frame of the modal loop has been drawn and its input collected. Returns 0 once d2_DialogCloseRequested is set. |
 
@@ -107,7 +107,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `owner_blocked` | input | bool | 0 |  | d2_CheckOwnerBlocked(building) is nonzero: the building's master runs the business and the player is told 'X is taking care of that!' (see character-script-flag). |
-| `rooms_ok` | input | bool | 1 |  | All three gm_QueryEntities lookups on building+0x5d succeed each frame: (2, 6, 0, 0xff), (1, 0, 0xfe) and (2, 6, 0, 0x2a). |
+| `rooms_ok` | input | bool | 1 |  | All three gm_ff_Objekt lookups on building+0x5d succeed each frame: (2, 6, 0, 0xff), (1, 0, 0xfe) and (2, 6, 0, 0x2a). |
 | `workers_on_ware` | input | bool | 1 |  | At least one listed worker has an assigned action of type 3 in this building whose ware id (+0xac) equals the row's ware. |
 | `action_exists` | input | bool | 0 |  | he_StartHandlungSearch(2, 0, 3, 3, building id) finds a type 3 action for the row's ware. |
 | `rows` | internal | int | 0 | 0..16 | panel_count, the number of ware rows in d2_ProductionPanels (0x58 bytes each). |

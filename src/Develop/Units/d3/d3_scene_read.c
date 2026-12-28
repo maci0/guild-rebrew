@@ -39,7 +39,7 @@ extern VECTOR3 d3_SceneLightingVec;
 int vfs_ReadByte(void* stream, void* dst);
 int vfs_ReadDword(void* stream, void* dst);
 void vfs_ReadVec3(void* stream, void* dst);
-void ReportMessage(const char* msg);
+void err_Inform(const char* msg);
 void d3_SetObjectPosition(char* object, void* vector);
 void d3_SetObjectAngle(char* object, void* vector);
 void d3_RegisterObject(char* object);
@@ -353,7 +353,7 @@ char* rd_object(void* stream, char* parent, unsigned int version, unsigned char 
 				}
 				break;
 			default:
-				ReportMessage("Unkown Object-Type in rd_object()!");
+				err_Inform("Unkown Object-Type in rd_object()!");
 				break;
 			}
 			d3_SetObjectAngle(object, object + 0x84);
@@ -392,7 +392,7 @@ char* rd_object(void* stream, char* parent, unsigned int version, unsigned char 
 			d3_AddNextObject(object, rd_object(stream, parent, version, resources));
 		}
 		if (b == 0 && sibling == 0 && synthetic_parent == 1) {
-			m_FreeTracked(object);
+			m_free_debug(object);
 			object = 0;
 		}
 		else if (synthetic_parent != 0) {
@@ -431,7 +431,7 @@ char* rd_object(void* stream, char* parent, unsigned int version, unsigned char 
 }
 #else
 #include "Develop/Units/d3/d3_object_view.h"
-void ReportMessage(const char* msg);
+void err_Inform(const char* msg);
 void d3_SetObjectPosition(char* object, void* vector);
 void d3_SetObjectAngle(char* object, void* vector);
 void d3_RegisterObject(char* object);
@@ -733,7 +733,7 @@ char* rd_object(void* stream, char* parent, unsigned int version, unsigned char 
 				}
 				break;
 			default:
-				ReportMessage("Unkown Object-Type in rd_object()!");
+				err_Inform("Unkown Object-Type in rd_object()!");
 				break;
 			}
 			d3_SetObjectAngle(object, object + 0x84);
@@ -769,7 +769,7 @@ char* rd_object(void* stream, char* parent, unsigned int version, unsigned char 
 			d3_AddNextObject(object, rd_object(stream, parent, version, resources));
 		}
 		if (b == 0 && sibling == 0 && synthetic_parent == 1) {
-			m_FreeTracked(object);
+			m_free_debug(object);
 			object = 0;
 		}
 		else if (synthetic_parent != 0) {
@@ -1079,30 +1079,30 @@ int d3_int_io_LoadFloor(char* stream, unsigned int version)
 			}
 		}
 		if (desc.recs != 0) {
-			m_FreeTracked(desc.recs);
+			m_free_debug(desc.recs);
 			desc.recs = 0;
 		}
 		if (desc.listE != 0) {
-			m_FreeTracked((void*) desc.listE);
+			m_free_debug((void*) desc.listE);
 			desc.listE = 0;
 		}
 		if (desc.listD != 0) {
-			m_FreeTracked((void*) desc.listD);
+			m_free_debug((void*) desc.listD);
 			desc.listD = 0;
 		}
 		if (desc.listB != 0) {
-			m_FreeTracked((void*) desc.listB);
+			m_free_debug((void*) desc.listB);
 			desc.listB = 0;
 		}
 		if (desc.listC != 0) {
-			m_FreeTracked((void*) desc.listC);
+			m_free_debug((void*) desc.listC);
 			desc.listC = 0;
 			result = (int) obj;
 			goto done;
 		}
 	}
 	else {
-		ReportMessage("Incompatible Floor-Versions... Sorry!");
+		err_Inform("Incompatible Floor-Versions... Sorry!");
 	}
 	result = (int) obj;
 done:
@@ -1193,7 +1193,7 @@ char d3_LoadScene(const char* filename, void* stream, SCENE_PROGRESS progress)
 	vfs_ReadDwordTL(s, &version);
 	if ((version & 0xffff0000) != 0x3a6c0000 || version < 0x3a6c0001) {
 		if (stream == 0) {
-			CloseVfsStream(s);
+			vfs_fclose(s);
 		}
 		return 0;
 	}
@@ -1307,10 +1307,10 @@ char d3_LoadScene(const char* filename, void* stream, SCENE_PROGRESS progress)
 		}
 	}
 	else {
-		ReportMessage("Scene too old... Sorry!");
+		err_Inform("Scene too old... Sorry!");
 	}
 	if (stream == 0) {
-		CloseVfsStream(s);
+		vfs_fclose(s);
 	}
 	if (version < 0x3a6c00b1 && d3_CurrentFloor != 0) {
 		obj = (*(char**) ((char*) d3_FrameDepthBuffers.d3_SceneObjectHeadSentinel + 0x1f4));
@@ -1403,12 +1403,12 @@ int d3_LoadObjectFile(char* path, void* stream, char* parent)
 				result = rd_object(s, parent, magic, 1);
 			}
 			if (stream == 0) {
-				CloseVfsStream(s);
+				vfs_fclose(s);
 			}
 		}
 		else {
 			if (stream == 0) {
-				CloseVfsStream(s);
+				vfs_fclose(s);
 			}
 		}
 		if (result != 0 && parent != 0) {
@@ -1473,7 +1473,7 @@ extern const float d3_UnitAxisVectors[3];
 struct VFS_DIR;
 
 void vfs_WriteInt(int, int);
-void ReportMessage(const char*);
+void err_Inform(const char*);
 
 #define FreeCamScaleStep 30.0f
 #define FreeCamScaleMax 3.0f
@@ -1484,7 +1484,7 @@ void ReportMessage(const char*);
 void d3_SetZEnableMode(char on);
 void d3_EnumObjectsUniverseNoUserData(int list, char* p, int mask, void (*fn)(char*));
 void d3_InvalidateAll(unsigned char a);
-void io_SetMouseCursorPos(int x, int y);
+void ctr_SetMouse(int x, int y);
 char d3_StepObjectBasisTransform(void* selfArg, float* dir, float* pos, void* view, float* outA, float* outB);
 int d3_SelectDebugLightAxis(int a);
 char d3_HandleDebugCameraHotkeys(void);
@@ -1513,7 +1513,7 @@ void SaveGroup(void* name, int count, ITEM_448a00** list)
 		p = list[i];
 		if (found != 0) {
 			if (kinder != p->kinder) {
-				ReportMessage("SaveGroup is not possible, because root-objects have different parents!");
+				err_Inform("SaveGroup is not possible, because root-objects have different parents!");
 				return;
 			}
 		}
@@ -1529,7 +1529,7 @@ void SaveGroup(void* name, int count, ITEM_448a00** list)
 		for (i = 0; i < count; i++) {
 			d3_WriteSceneNodeTree((int) cont, (struct Node*) list[i]);
 		}
-		CloseVfsStream(cont);
+		vfs_fclose(cont);
 		return;
 	}
 	for (i = 0; i < count; i++) {
@@ -1540,7 +1540,7 @@ void SaveGroup(void* name, int count, ITEM_448a00** list)
 	vfs_WriteInt((int) cont, 0x3a6c00bb);
 	vfs_WriteInt((int) cont, 1);
 	d3_WriteSceneNodeTree((int) cont, (struct Node*) list[0]);
-	CloseVfsStream(cont);
+	vfs_fclose(cont);
 }
 
 /* --- d3_HandleDebugCameraHotkeys.c --- */
@@ -1825,14 +1825,14 @@ char d3_UpdateFreeCameraInput(void)
 	if (d3_DebugSelectedNode == 0) {
 		return 0;
 	}
-	shift_down = (*(char*) ((char*) control_QueueBuffers.io_KeyDownTable + 0x2a));
+	shift_down = (*(char*) ((char*) control_QueueBuffers.ctr_KeyDown + 0x2a));
 	motion[0] = 0.0f;
 	motion[1] = 0.0f;
 	motion[2] = 0.0f;
 	rotate[0] = 0.0f;
 	rotate[1] = 0.0f;
 	rotate[2] = 0.0f;
-	alternate_axis_modifier = (*(char*) ((char*) control_QueueBuffers.io_KeyDownTable + 0x1d));
+	alternate_axis_modifier = (*(char*) ((char*) control_QueueBuffers.ctr_KeyDown + 0x1d));
 	vertical_drag_delta = 0.0f;
 	horizontal_drag_delta = 0.0f;
 	vertical_orbit_delta = 0.0f;
@@ -1849,52 +1849,52 @@ char d3_UpdateFreeCameraInput(void)
 	) {
 		if (CursorOsBypass != 0) {
 			CursorOsBypass = 0;
-			d2_ToggleMouseClipBounds(0);
+			ctr_LimitMouse(0);
 		}
 		if (d3_DebugMouseAxisXEnabled != 0) {
 			rotation_changed = 1;
-			mouse_delta_x = (int) ((short*) control_QueueBuffers.io_PolledCursorState)[0] - d3_FreeCamLastMouseX;
+			mouse_delta_x = (int) ((short*) control_QueueBuffers.ctr_MouseIntern)[0] - d3_FreeCamLastMouseX;
 		}
 		else {
 			mouse_delta_x = 0;
 		}
 		if (d3_DebugMouseAxisYEnabled != 0) {
 			rotation_changed = 1;
-			mouse_delta_y = (int) ((short*) control_QueueBuffers.io_PolledCursorState)[1] - d3_FreeCamLastMouseY;
+			mouse_delta_y = (int) ((short*) control_QueueBuffers.ctr_MouseIntern)[1] - d3_FreeCamLastMouseY;
 		}
 		else {
 			mouse_delta_y = 0;
 		}
-		d3_FreeCamLastMouseX = ((short*) control_QueueBuffers.io_PolledCursorState)[0];
-		d3_FreeCamLastMouseY = ((short*) control_QueueBuffers.io_PolledCursorState)[1];
+		d3_FreeCamLastMouseX = ((short*) control_QueueBuffers.ctr_MouseIntern)[0];
+		d3_FreeCamLastMouseY = ((short*) control_QueueBuffers.ctr_MouseIntern)[1];
 		horizontal_orbit_delta = (float) mouse_delta_x / (unsigned int) D3_SCREEN_WIDTH * 3.1415927f;
 		vertical_orbit_delta = (float) mouse_delta_y / (unsigned int) D3_SCREEN_HEIGHT * 3.1415927f;
 	}
 	if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x2c)) != 0) {
-		d3_FreeCamLastMouseX = ((short*) control_QueueBuffers.io_PolledCursorState)[0];
-		d3_FreeCamLastMouseY = ((short*) control_QueueBuffers.io_PolledCursorState)[1];
+		d3_FreeCamLastMouseX = ((short*) control_QueueBuffers.ctr_MouseIntern)[0];
+		d3_FreeCamLastMouseY = ((short*) control_QueueBuffers.ctr_MouseIntern)[1];
 	}
 	else if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x24)) != 0) {
 		if (CursorOsBypass != 0) {
 			CursorOsBypass = 0;
-			d2_ToggleMouseClipBounds(0);
+			ctr_LimitMouse(0);
 		}
 		if (d3_DebugMouseAxisXEnabled != 0) {
 			position_or_input_changed = 1;
-			mouse_delta_x = (int) ((short*) control_QueueBuffers.io_PolledCursorState)[0] - d3_FreeCamLastMouseX;
+			mouse_delta_x = (int) ((short*) control_QueueBuffers.ctr_MouseIntern)[0] - d3_FreeCamLastMouseX;
 		}
 		else {
 			mouse_delta_x = 0;
 		}
 		if (d3_DebugMouseAxisYEnabled != 0) {
 			position_or_input_changed = 1;
-			mouse_delta_y = (int) ((short*) control_QueueBuffers.io_PolledCursorState)[1] - d3_FreeCamLastMouseY;
+			mouse_delta_y = (int) ((short*) control_QueueBuffers.ctr_MouseIntern)[1] - d3_FreeCamLastMouseY;
 		}
 		else {
 			mouse_delta_y = 0;
 		}
-		d3_FreeCamLastMouseX = ((short*) control_QueueBuffers.io_PolledCursorState)[0];
-		d3_FreeCamLastMouseY = ((short*) control_QueueBuffers.io_PolledCursorState)[1];
+		d3_FreeCamLastMouseX = ((short*) control_QueueBuffers.ctr_MouseIntern)[0];
+		d3_FreeCamLastMouseY = ((short*) control_QueueBuffers.ctr_MouseIntern)[1];
 		horizontal_ratio = (float) mouse_delta_x / (float) (unsigned int) D3_SCREEN_WIDTH;
 		vertical_ratio = (float) mouse_delta_y / (float) (unsigned int) D3_SCREEN_HEIGHT;
 		horizontal_drag_scale =
@@ -1915,8 +1915,8 @@ char d3_UpdateFreeCameraInput(void)
 	if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x24)) == 0 &&
 		(*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x10)) == 0 && CursorOsBypass == 0) {
 		CursorOsBypass = 1;
-		d2_ToggleMouseClipBounds(1);
-		io_SetMouseCursorPos(activeCursorX, activeCursorY);
+		ctr_LimitMouse(1);
+		ctr_SetMouse(activeCursorX, activeCursorY);
 	}
 	if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x44)) != 0) {
 		rotate[2] = rotate[2] + 100.0f;
@@ -1926,7 +1926,7 @@ char d3_UpdateFreeCameraInput(void)
 		rotate[2] = rotate[2] - 100.0f;
 		position_or_input_changed = 1;
 	}
-	if (control_QueueBuffers.io_KeyDownTable[0x0f] != 0) {
+	if (control_QueueBuffers.ctr_KeyDown[0x0f] != 0) {
 		position_or_input_changed = 1;
 	}
 	else if (position_or_input_changed == 0 && rotation_changed == 0) {
@@ -1944,7 +1944,7 @@ char d3_UpdateFreeCameraInput(void)
 	}
 	else {
 		rotate[0] = horizontal_drag_delta;
-		rotate[1] = (float) (control_QueueBuffers.io_KeyDownTable[0x0f] * 0x28) + vertical_drag_delta;
+		rotate[1] = (float) (control_QueueBuffers.ctr_KeyDown[0x0f] * 0x28) + vertical_drag_delta;
 	}
 	if (position_or_input_changed != 0 || rotation_changed != 0) {
 		char transform_change_flags = d3_StepObjectBasisTransform(
@@ -2108,15 +2108,15 @@ char d3_HandleDebugObjectInput(void)
 	}
 	if (dirty != 0 || changed != 0) {
 		if (d3_DebugSelectedNode == d3_MegaCamera) {
-			if ((*(char*) ((char*) control_QueueBuffers.io_KeyDownTable + 0x2a)) == 0 &&
-				(*(char*) ((char*) control_QueueBuffers.io_KeyDownTable + 0x1d)) == 0) { /* M1 */
+			if ((*(char*) ((char*) control_QueueBuffers.ctr_KeyDown + 0x2a)) == 0 &&
+				(*(char*) ((char*) control_QueueBuffers.ctr_KeyDown + 0x1d)) == 0) { /* M1 */
 				p28[0] = f10;
 				p28[1] = f14;
 				goto both;
 			}
 			p28[2] = f14;
-			if ((*(char*) ((char*) control_QueueBuffers.io_KeyDownTable + 0x2a)) != 0 ||
-				(*(volatile char*) ((char*) control_QueueBuffers.io_KeyDownTable + 0x1d)) != 0) {
+			if ((*(char*) ((char*) control_QueueBuffers.ctr_KeyDown + 0x2a)) != 0 ||
+				(*(volatile char*) ((char*) control_QueueBuffers.ctr_KeyDown + 0x1d)) != 0) {
 				p34[2] = f04;
 			}
 			else {
@@ -2127,17 +2127,17 @@ char d3_HandleDebugObjectInput(void)
 		}
 		/* NOLINTNEXTLINE(bugprone-branch-clone): identical branches reproduce the native code */
 		else if (d3_QuadViewEnabled != 0) {
-			if ((*(char*) ((char*) control_QueueBuffers.io_KeyDownTable + 0x2a)) != 0) {
+			if ((*(char*) ((char*) control_QueueBuffers.ctr_KeyDown + 0x2a)) != 0) {
 				p28[1] = f14;
 			}
-			else if ((*(char*) ((char*) control_QueueBuffers.io_KeyDownTable + 0x1d)) != 0) {
+			else if ((*(char*) ((char*) control_QueueBuffers.ctr_KeyDown + 0x1d)) != 0) {
 				p28[0] = f14;
 			}
 			else {
 				p28[2] = f14;
 			}
-			if ((*(char*) ((char*) control_QueueBuffers.io_KeyDownTable + 0x2a)) != 0 ||
-				(*(char*) ((char*) control_QueueBuffers.io_KeyDownTable + 0x1d)) != 0) { /* Q */
+			if ((*(char*) ((char*) control_QueueBuffers.ctr_KeyDown + 0x2a)) != 0 ||
+				(*(char*) ((char*) control_QueueBuffers.ctr_KeyDown + 0x1d)) != 0) { /* Q */
 				p34[2] = f04;
 			}
 			else {
@@ -2146,17 +2146,17 @@ char d3_HandleDebugObjectInput(void)
 			}
 		}
 		else {
-			if ((*(char*) ((char*) control_QueueBuffers.io_KeyDownTable + 0x2a)) != 0) {
+			if ((*(char*) ((char*) control_QueueBuffers.ctr_KeyDown + 0x2a)) != 0) {
 				p28[1] = f14;
 			}
-			else if ((*(char*) ((char*) control_QueueBuffers.io_KeyDownTable + 0x1d)) != 0) {
+			else if ((*(char*) ((char*) control_QueueBuffers.ctr_KeyDown + 0x1d)) != 0) {
 				p28[0] = f14;
 			}
 			else {
 				p28[2] = f14;
 			}
-			if ((*(char*) ((char*) control_QueueBuffers.io_KeyDownTable + 0x2a)) != 0 ||
-				(*(char*) ((char*) control_QueueBuffers.io_KeyDownTable + 0x1d)) != 0) { /* N */
+			if ((*(char*) ((char*) control_QueueBuffers.ctr_KeyDown + 0x2a)) != 0 ||
+				(*(char*) ((char*) control_QueueBuffers.ctr_KeyDown + 0x1d)) != 0) { /* N */
 				p34[2] = f04;
 			}
 			else {

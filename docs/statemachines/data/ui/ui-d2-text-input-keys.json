@@ -208,7 +208,7 @@
         "length++"
       ],
       "calls": [
-        "io_TranslateKeyCode",
+        "ctr_GetASCII",
         "d2_MeasureTextWidth",
         "d2_PositionControl"
       ],

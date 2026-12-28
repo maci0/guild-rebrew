@@ -78,10 +78,10 @@ stateDiagram-v2
 | 9 | switch (target type) | automatic | `target_type == 7` | Who pays, and is it enough? | A person receives the object and pays for it. |  | `gm_LookupEntityRecordById` | `0x004972b8` |
 | 10 | switch (target type) | automatic | `target_type == 1 && container_kind != 2 && container_kind != 6` | Who pays, and is it enough? | The container is neither a room nor kind 6, so no component rules apply. |  | `gm_FindRecordById` | `0x004970c7` |
 | 11 | switch (target type) | automatic |  | Object fits the building? | A room or building is the target, so the building type's component list decides. |  | `gm_FindRecordById` `gm_SearchTable67` | `0x004970cd` |
-| 12 | Object fits the building? | automatic | `already_there` | Rejected (returns 0) | The object is already installed. | returns `0` | `gm_QueryEntities` `gm_SearchTable67` | `0x004970e3` |
+| 12 | Object fits the building? | automatic | `already_there` | Rejected (returns 0) | The object is already installed. | returns `0` | `gm_ff_Objekt` `gm_SearchTable67` | `0x004970e3` |
 | 13 | Object fits the building? | automatic | `!listed` | Rejected (returns 0) | This building type cannot hold the object. | returns `0` |  | `0x00497147` |
-| 14 | Object fits the building? | automatic | `!prereq_ok` | Rejected (returns 0) | An object this one builds on is still missing. | returns `0` | `gm_QueryEntities` | `0x004971a7` |
-| 15 | Object fits the building? | automatic |  | Who pays, and is it enough? | The object fits and its prerequisites are present. |  | `gm_QueryEntities` `gm_SearchTable67` | `0x004972c0` |
+| 14 | Object fits the building? | automatic | `!prereq_ok` | Rejected (returns 0) | An object this one builds on is still missing. | returns `0` | `gm_ff_Objekt` | `0x004971a7` |
+| 15 | Object fits the building? | automatic |  | Who pays, and is it enough? | The object fits and its prerequisites are present. |  | `gm_ff_Objekt` `gm_SearchTable67` | `0x004972c0` |
 | 16 | Who pays, and is it enough? | automatic | `action != 0x39 && !payer_ok` | Rejected (returns 0) | Nobody can be charged for the object. | returns `0` | `gm_ResolveEntityOwnerBuilding` | `0x004972f0` |
 | 17 | Who pays, and is it enough? | automatic | `budget < price` | Rejected (returns 0) | The budget does not cover the current price. | returns `0` | `gm_GetSeasonTreasury` `gm_GetSeasonPrice` `gm_ResolveEntityOwnerBuilding` | `0x00497384` |
 | 18 | Who pays, and is it enough? | automatic |  | Selected (returns 0xb) | The purchase is offered. item+0x10 is set to 0x39 for a guild purchase and 0 otherwise. | `ret = 0xb`<br>returns `0xb` | `gm_ResolveEntityOwnerBuilding` `gm_GetSeasonTreasury` `gm_GetSeasonPrice` | `0x00497384` |
@@ -120,4 +120,4 @@ stateDiagram-v2
 
 ## Notes
 
-- The transitions were read from the GOLDTL disassembly at 0x00497030, which agrees with the control flow of ai_StartBuyObjekt:12-154.
+- The transitions were read from the GOLDTL disassembly at 0x00497030, which agrees with the control flow of ai_StartBuyObjekt:12-146.

@@ -167,7 +167,7 @@
         "f28 = year - 1"
       ],
       "doc": "The object is of type 0x12c and gets its empty selections and year stamp.",
-      "src": "gm_AllocObjekt:141"
+      "src": "gm_AllocObjekt:131"
     },
     {
       "from": "entry",
@@ -181,7 +181,7 @@
         "f28 = -1"
       ],
       "doc": "The object is of type 0x12d and gets its empty selections.",
-      "src": "gm_AllocObjekt:147"
+      "src": "gm_AllocObjekt:137"
     },
     {
       "from": "entry",
@@ -192,7 +192,7 @@
         "f1c = 6"
       ],
       "doc": "The object is of type 0xb8 and starts with 6 in its first data byte (+0x1c), meaning unknown.",
-      "src": "gm_AllocObjekt:153"
+      "src": "gm_AllocObjekt:143"
     },
     {
       "from": "entry",
@@ -209,7 +209,7 @@
         "gm_AllocObjekt"
       ],
       "doc": "The object is a cart (Karren), tied to its building, with a load object and, on clients, a visible model.",
-      "src": "gm_AllocObjekt:156"
+      "src": "gm_AllocObjekt:146"
     },
     {
       "from": "entry",
@@ -220,7 +220,7 @@
         "f20 = 0xf"
       ],
       "doc": "The object is of type 0x15e or 0x160.",
-      "src": "gm_AllocObjekt:301"
+      "src": "gm_AllocObjekt:291"
     },
     {
       "from": "entry",
@@ -231,7 +231,7 @@
         "f20 = 6"
       ],
       "doc": "The object is of type 0x174 or 0x176.",
-      "src": "gm_AllocObjekt:305"
+      "src": "gm_AllocObjekt:295"
     },
     {
       "from": "entry",
@@ -243,62 +243,62 @@
         "f20 = 0"
       ],
       "doc": "The object is of type 0x24b, 0x256 or 0x266.",
-      "src": "gm_AllocObjekt:309"
+      "src": "gm_AllocObjekt:299"
     },
     {
       "from": "entry",
       "to": "c-default",
       "event": "dispatch",
       "doc": "No special setup for this type.",
-      "src": "gm_AllocObjekt:315"
+      "src": "gm_AllocObjekt:305"
     },
     {
       "from": "c-12c",
       "to": "kind-check",
       "doc": "The case is finished and control leaves the switch.",
-      "src": "gm_AllocObjekt:146"
+      "src": "gm_AllocObjekt:136"
     },
     {
       "from": "c-12d",
       "to": "kind-check",
       "doc": "The case is finished and control leaves the switch.",
-      "src": "gm_AllocObjekt:152"
+      "src": "gm_AllocObjekt:142"
     },
     {
       "from": "c-b8",
       "to": "kind-check",
       "doc": "The case is finished and control leaves the switch.",
-      "src": "gm_AllocObjekt:155"
+      "src": "gm_AllocObjekt:145"
     },
     {
       "from": "c-cart",
       "to": "kind-check",
       "doc": "The case is finished and control leaves the switch.",
-      "src": "gm_AllocObjekt:300"
+      "src": "gm_AllocObjekt:290"
     },
     {
       "from": "c-15e",
       "to": "kind-check",
       "doc": "The case is finished and control leaves the switch.",
-      "src": "gm_AllocObjekt:304"
+      "src": "gm_AllocObjekt:294"
     },
     {
       "from": "c-174",
       "to": "kind-check",
       "doc": "The case is finished and control leaves the switch.",
-      "src": "gm_AllocObjekt:308"
+      "src": "gm_AllocObjekt:298"
     },
     {
       "from": "c-24b",
       "to": "kind-check",
       "doc": "The case is finished and control leaves the switch.",
-      "src": "gm_AllocObjekt:314"
+      "src": "gm_AllocObjekt:304"
     },
     {
       "from": "c-default",
       "to": "kind-check",
       "doc": "The case is finished and control leaves the switch.",
-      "src": "gm_AllocObjekt:316"
+      "src": "gm_AllocObjekt:306"
     },
     {
       "from": "kind-check",
@@ -308,13 +308,13 @@
         "f1c = 0"
       ],
       "doc": "Objects of kind 0x17, 0x20 and 0x25 always start with a zero first data field, overriding the switch. Kinds 0x17 and 0x25 are the ones the storage code counts as products.",
-      "src": "gm_AllocObjekt:319"
+      "src": "gm_AllocObjekt:309"
     },
     {
       "from": "kind-check",
       "to": "done",
       "doc": "Other kinds keep what the switch set.",
-      "src": "gm_AllocObjekt:322"
+      "src": "gm_AllocObjekt:312"
     }
   ],
   "notes": [

@@ -52,7 +52,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Dialog loop | The list opens and the HUD money display switches to the town treasury. | `treasury_hud_city = 1`<br>`form_visible = 1`<br>`sent_category = -1`<br>`scroll = 0`<br>`close_requested = 0` | `gm_GetGuildHall` `gm_QueryEntities` `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetForm` `io_AppendText` `gm_CalcBuildingCost` `d2_AddElementToWindow` `d2_FormatCurrencyString` `d2_ShowTxt` `d2_SetElementFont` `d2_SetLabelText` | `0x00599b61` |
+| 0 | Not running | enter |  | Dialog loop | The list opens and the HUD money display switches to the town treasury. | `treasury_hud_city = 1`<br>`form_visible = 1`<br>`sent_category = -1`<br>`scroll = 0`<br>`close_requested = 0` | `gm_GetGuildHall` `gm_ff_Objekt` `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetForm` `io_AppendText` `gm_CalcBuildingCost` `d2_AddElementToWindow` `d2_FormatCurrencyString` `d2_ShowTxt` `d2_SetElementFont` `d2_SetLabelText` | `0x00599b61` |
 | 1 | Dialog loop | click-building |  | Funds check | The player chose a building; it becomes the highlighted entry. |  | `gm_CalcBuildingCost` `d2_CheckFundsAndNotify` | `0x00599d4c` |
 | 2 | Funds check | automatic | `!funds_ok` | Dialog loop | The treasury cannot pay; the player was notified and the list stays. |  |  | `0x00599de0` |
 | 3 | Funds check | automatic |  | Placement step | The money is there; the list is hidden for the placement. | `form_visible = 0` | `d2_SetFormVisibility` `lc_GebaeudeAusrichten` | `0x00599de9` |
@@ -79,7 +79,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `funds_ok` | input | bool | 1 |  | d2_CheckFundsAndNotify(query, query+0x14, cost, town) is nonzero. The payer is the entity found by gm_QueryEntities(guild hall +0x5d, 2, 6, 0, 0x115). |
+| `funds_ok` | input | bool | 1 |  | d2_CheckFundsAndNotify(query, query+0x14, cost, town) is nonzero. The payer is the entity found by gm_ff_Objekt(guild hall +0x5d, 2, 6, 0, 0x115). |
 | `placed` | input | bool | 1 |  | lc_GebaeudeAusrichten(category, name) returned a placement object. |
 | `category` | input | int | 8 | 1 = prototype 1, 8 = prototype 8, 9 = prototype 9, 10 = prototype 10 | d2_DialogButtonAction - 0x427 of the clicked building button. |
 | `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested (0x774654). |

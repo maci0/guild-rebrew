@@ -189,7 +189,7 @@
       "to": "idle",
       "event": "draw-mesh",
       "calls": [
-        "m_FreeTracked"
+        "m_free_debug"
       ],
       "doc": "All triangles are done and the point buffer is freed. In the simulator, fire draw-mesh again to end the mesh.",
       "src": "0x0045b1b6"

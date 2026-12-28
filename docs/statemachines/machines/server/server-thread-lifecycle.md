@@ -55,9 +55,9 @@ stateDiagram-v2
 | 1 | No thread | init |  | No thread | CreateThread failed. The handle stays 0. | `ret = 0` |  | `Init:9` |
 | 2 | No thread | exit |  | No thread | Exit returns at once when the handle is 0. |  |  | `Exit:3` |
 | 3 | Thread running | exit |  | Exit waits | The host game asks the server to stop and waits for it. | `shutdown_requested = 1` |  | `Exit:6` |
-| 4 | Thread running | thread-aborts |  | Thread ended on its own | The server stopped by itself after an error or because the host left the lobby. |  | `srv_CleanupSockets` | `ServerMainThread:586` |
-| 5 | Exit waits | thread-sees-flag |  | Thread terminated | The thread clears the flag and returns (ServerMainThread:425). Exit leaves its wait loop (Exit:9) and terminates the thread handle (Exit:11). | `shutdown_requested = 0` | `TerminateThread` `CloseHandle` | `ServerMainThread:424` |
-| 6 | Exit waits | thread-aborts |  | Exit waits without a thread | The server thread ends because of an error while the host waits for it to stop. cleanup_and_exit does not clear the flag, so the wait never ends. |  |  | `ServerMainThread:586` |
+| 4 | Thread running | thread-aborts |  | Thread ended on its own | The server stopped by itself after an error or because the host left the lobby. |  | `srv_CleanupSockets` | `ServerMainThread:526` |
+| 5 | Exit waits | thread-sees-flag |  | Thread terminated | The thread clears the flag and returns (ServerMainThread:375). Exit leaves its wait loop (Exit:9) and terminates the thread handle (Exit:11). | `shutdown_requested = 0` | `TerminateThread` `CloseHandle` | `ServerMainThread:374` |
+| 6 | Exit waits | thread-aborts |  | Exit waits without a thread | The server thread ends because of an error while the host waits for it to stop. cleanup_and_exit does not clear the flag, so the wait never ends. |  |  | `ServerMainThread:526` |
 | 7 | Thread ended on its own | exit |  | Exit waits without a thread | The host game asks an already ended server to stop and waits for an answer that cannot come. | `shutdown_requested = 1` |  | `Exit:6` |
 
 ## Events
@@ -87,7 +87,7 @@ stateDiagram-v2
 
 ## Notes
 
-- The flag is cleared only at ServerMainThread:425, inside the game loop. When it is set the lobby and receive loops end (ServerMainThread:74, ServerMainThread:207) and the next phase follows, so it is cleared only once the thread reaches the game loop.
-- The send loop (ServerMainThread:260) and the player allocation loop (ServerMainThread:369) do not test the flag.
+- The flag is cleared only at ServerMainThread:375, inside the game loop. When it is set the lobby and receive loops end (ServerMainThread:74, ServerMainThread:192) and the next phase follows, so it is cleared only once the thread reaches the game loop.
+- The send loop (ServerMainThread:235) and the player allocation loop (ServerMainThread:329) do not test the flag.
 - exit-blocked follows from the code paths above. It was not observed at run time.
 - SERVERDE: Init uses _beginthread and treats -1 as failure. Exit does not call TerminateThread or CloseHandle (Exit:10).

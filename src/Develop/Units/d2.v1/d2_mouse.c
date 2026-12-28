@@ -445,7 +445,7 @@ DISPLAY_COUNTER d2_DisplayCounters[6];
 void d2_ResetSelectionAndInput(void)
 {
 	d2_MouseInputTables.d2_DialogButtonAction = 0xffffffff;
-	io_ClearInputState();
+	ctr_ClearMouseButtons();
 	io_LastKeyCode = 0;
 }
 
@@ -455,7 +455,7 @@ void d2_ResetSelectionAndInput(void)
 void d2_ResetSelectionAndInput(void)
 {
 	*&d2_MouseInputTables.d2_DialogButtonAction = 0xffffffff;
-	io_ClearInputState();
+	ctr_ClearMouseButtons();
 	*(char*) &io_LastKeyCode = 0;
 }
 
@@ -1200,8 +1200,8 @@ void d2_HandleTextInput(void)
 
 		list = (ComboList*) *(int*) (&((D2_CONTROL_GOLD*) d2_GuiElementTable)[(*(Combo**) &tp_d2_SelectedControl)->sel]
 										  .parent);
-		if (((char*) control_QueueBuffers.io_KeyDownTable + 0x36)[0] == 0 &&
-			((char*) control_QueueBuffers.io_KeyDownTable + 0x2a)[0] == 0) {
+		if (((char*) control_QueueBuffers.ctr_KeyDown + 0x36)[0] == 0 &&
+			((char*) control_QueueBuffers.ctr_KeyDown + 0x2a)[0] == 0) {
 			if (d2_MouseInputTables.d2_ComboCycleIndex >= list->count - 1) {
 				d2_MouseInputTables.d2_ComboCycleIndex = -1;
 			}
@@ -1272,8 +1272,8 @@ void d2_HandleTextInput(void)
 		int len;
 		if ((*(Combo**) &tp_d2_SelectedControl)->flags & 2) {
 			if ((unsigned char) io_LastKeyCode >= 2 && (unsigned char) io_LastKeyCode <= 0xb &&
-				((char*) control_QueueBuffers.io_KeyDownTable + 0x36)[0] == 0 &&
-				((char*) control_QueueBuffers.io_KeyDownTable + 0x2a)[0] == 0) {
+				((char*) control_QueueBuffers.ctr_KeyDown + 0x36)[0] == 0 &&
+				((char*) control_QueueBuffers.ctr_KeyDown + 0x2a)[0] == 0) {
 				itoa((*(Combo**) &tp_d2_SelectedControl)->text_len, (*(Combo**) &tp_d2_SelectedControl)->text, 10);
 			}
 			else {
@@ -1287,12 +1287,12 @@ void d2_HandleTextInput(void)
 			if ((*(Combo**) &tp_d2_SelectedControl)->scroll == 0 ||
 				d2_mouse_TailRegistry.d2_EditCursorPosX <= (*(Combo**) &tp_d2_SelectedControl)->caret_base_x_offset +
 															   (*(Combo**) &tp_d2_SelectedControl)->scroll) {
-				if (((char*) control_QueueBuffers.io_KeyDownTable + 0x36)[0] == 0 &&
-					((char*) control_QueueBuffers.io_KeyDownTable + 0x2a)[0] == 0) {
-					(*(Combo**) &tp_d2_SelectedControl)->text[len] = io_TranslateKeyCode(0, 0, 0, io_LastKeyCode);
+				if (((char*) control_QueueBuffers.ctr_KeyDown + 0x36)[0] == 0 &&
+					((char*) control_QueueBuffers.ctr_KeyDown + 0x2a)[0] == 0) {
+					(*(Combo**) &tp_d2_SelectedControl)->text[len] = ctr_GetASCII(0, 0, 0, io_LastKeyCode);
 				}
 				else {
-					(*(Combo**) &tp_d2_SelectedControl)->text[len] = io_TranslateKeyCode(1, 0, 0, io_LastKeyCode);
+					(*(Combo**) &tp_d2_SelectedControl)->text[len] = ctr_GetASCII(1, 0, 0, io_LastKeyCode);
 				}
 				(*(Combo**) &tp_d2_SelectedControl)->text[len + 1] = 0;
 			}
@@ -1584,8 +1584,8 @@ void d2_HandleTextInput(void)
 
 		list = (ComboList*) *(int*) (&((D2_CONTROL_TL*) d2_GuiElementTable)[(*(Combo**) &tp_d2_SelectedControl)->sel]
 										  .parent);
-		if ((*(char*) ((char*) control_QueueBuffers.io_KeyDownTable + 0x36)) == 0 &&
-			(*(unsigned char*) ((char*) control_QueueBuffers.io_KeyDownTable + 0x2a)) == 0) {
+		if ((*(char*) ((char*) control_QueueBuffers.ctr_KeyDown + 0x36)) == 0 &&
+			(*(unsigned char*) ((char*) control_QueueBuffers.ctr_KeyDown + 0x2a)) == 0) {
 			if (d2_MouseInputTables.d2_ComboCycleIndex >= list->count - 1) {
 				d2_MouseInputTables.d2_ComboCycleIndex = -1;
 			}
@@ -1656,8 +1656,8 @@ void d2_HandleTextInput(void)
 		int len;
 		if ((*(Combo**) &tp_d2_SelectedControl)->flags & 2) {
 			if ((unsigned char) io_LastKeyCode >= 2 && (unsigned char) io_LastKeyCode <= 0xb &&
-				(*(char*) ((char*) control_QueueBuffers.io_KeyDownTable + 0x36)) == 0 &&
-				(*(unsigned char*) ((char*) control_QueueBuffers.io_KeyDownTable + 0x2a)) == 0) {
+				(*(char*) ((char*) control_QueueBuffers.ctr_KeyDown + 0x36)) == 0 &&
+				(*(unsigned char*) ((char*) control_QueueBuffers.ctr_KeyDown + 0x2a)) == 0) {
 				itoa((*(Combo**) &tp_d2_SelectedControl)->text_len, (*(Combo**) &tp_d2_SelectedControl)->text, 10);
 			}
 			else {
@@ -1671,12 +1671,12 @@ void d2_HandleTextInput(void)
 			if ((*(Combo**) &tp_d2_SelectedControl)->scroll == 0 ||
 				d2_mouse_TailRegistry.d2_EditCursorPosX <= (*(Combo**) &tp_d2_SelectedControl)->caret_base_x_offset +
 															   (*(Combo**) &tp_d2_SelectedControl)->scroll) {
-				if ((*(char*) ((char*) control_QueueBuffers.io_KeyDownTable + 0x36)) == 0 &&
-					(*(unsigned char*) ((char*) control_QueueBuffers.io_KeyDownTable + 0x2a)) == 0) {
-					(*(Combo**) &tp_d2_SelectedControl)->text[len] = io_TranslateKeyCode(0, 0, 0, io_LastKeyCode);
+				if ((*(char*) ((char*) control_QueueBuffers.ctr_KeyDown + 0x36)) == 0 &&
+					(*(unsigned char*) ((char*) control_QueueBuffers.ctr_KeyDown + 0x2a)) == 0) {
+					(*(Combo**) &tp_d2_SelectedControl)->text[len] = ctr_GetASCII(0, 0, 0, io_LastKeyCode);
 				}
 				else {
-					(*(Combo**) &tp_d2_SelectedControl)->text[len] = io_TranslateKeyCode(1, 0, 0, io_LastKeyCode);
+					(*(Combo**) &tp_d2_SelectedControl)->text[len] = ctr_GetASCII(1, 0, 0, io_LastKeyCode);
 				}
 				(*(Combo**) &tp_d2_SelectedControl)->text[len + 1] = 0;
 			}
@@ -2145,8 +2145,8 @@ void d2_ProcessMouseInput(void)
 
 #if !defined(REBREW_GOLD)
 	if (CursorOsBypass != 0) {
-		M_X = *(short*) control_QueueBuffers.io_PolledCursorState;
-		M_Y = (*(short*) ((char*) control_QueueBuffers.io_PolledCursorState + 0x2));
+		M_X = *(short*) control_QueueBuffers.ctr_MouseIntern;
+		M_Y = (*(short*) ((char*) control_QueueBuffers.ctr_MouseIntern + 0x2));
 	}
 #endif
 #ifdef REBREW_GOLD

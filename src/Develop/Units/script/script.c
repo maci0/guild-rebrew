@@ -143,7 +143,7 @@ typedef struct script_427b40 {
 
 char* evt_AllocateLocalVariable(char* obj, int mode, int size, char* name);
 int evt_ClassifyScriptType(const char* s);
-int vfs_ReadData(char* buf, int size, int count, char* stream);
+int vfs_fread(char* buf, int size, int count, char* stream);
 int evt_RequestScriptExit(char* c);
 int evt_EvaluateExpression(char* pEnd);
 unsigned int evt_ParseVarDecl(char* script, unsigned int kind);
@@ -249,7 +249,7 @@ EVT_VARIABLE* evt_RegisterVariable(char* name, void* ptr, int type)
 				((EVT_VARIABLE*) (*(struct EVT_VARIABLE_TABLE*) (&script_Storage.evt_GlobalVariables)).variables),
 				(*(struct EVT_VARIABLE_TABLE*) (&script_Storage.evt_GlobalVariables)).count * sizeof(EVT_VARIABLE)
 			);
-			m_FreeTracked(
+			m_free_debug(
 				((EVT_VARIABLE*) (*(struct EVT_VARIABLE_TABLE*) (&script_Storage.evt_GlobalVariables)).variables)
 			);
 		}
@@ -909,7 +909,7 @@ EVT_SCRIPT* evt_LoadScript(char* name)
 	f = vfs_Tfopen(name, "rb", vfs_RootDir);
 	if (f == 0) {
 		sprintf(msg, "evt_LoadScript: Could not open t_vfs_file: %s!", name);
-		ReportMessage(msg);
+		err_Inform(msg);
 		return 0;
 	}
 	sc = (EVT_SCRIPT*) evt_ScriptSlots;
@@ -924,7 +924,7 @@ EVT_SCRIPT* evt_LoadScript(char* name)
 			"evt_LoadScript: Could not load script %s, because too many scripts are currently in memory!",
 			name
 		);
-		CloseVfsStream(f);
+		vfs_fclose(f);
 		return 0;
 	}
 	script_Storage.evt_LoadedScriptLen = i;
@@ -933,8 +933,8 @@ EVT_SCRIPT* evt_LoadScript(char* name)
 	out = m_alloc(0xfa01, "ect_LoadScript:output");
 	memset(out, 0, 0xfa01);
 	memset(tmp, 0, 0xfa01);
-	vfs_ReadData(tmp, 0xfa00, 1, f);
-	CloseVfsStream(f);
+	vfs_fread(tmp, 0xfa00, 1, f);
+	vfs_fclose(f);
 	len = evt_NormalizeScriptSource(tmp, out, script_Storage.evt_NormalizeDebugOffsets);
 	for (sc->line_count = 0; sc->line_count < 0x800; sc->line_count++) {
 		if (script_Storage.evt_NormalizeDebugOffsets[sc->line_count] == -1) {
@@ -952,10 +952,10 @@ EVT_SCRIPT* evt_LoadScript(char* name)
 	strcpy(sc->name, name + strlen(evt_ScriptPath));
 	memset(sc->frames, 0, sizeof(sc->frames));
 	if (tmp != 0) {
-		m_FreeTracked(tmp);
+		m_free_debug(tmp);
 	}
 	if (out != 0) {
-		m_FreeTracked(out);
+		m_free_debug(out);
 	}
 	sc->stack_top = sc->stack = m_alloc(0x400, "evt:stack");
 	sc->scene_context = d3_CurrentContextIndex;
@@ -1602,11 +1602,11 @@ int evt_ParseScript(char* script)
 		evt_ReadToken(((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.p, token_words);
 		if (token_words[0] == 8 && brace_depth == 0) {
 			if (evt_ParseVarDecl(script, token_words[1]) == 0) {
-				m_FreeTracked(temporary_functions);
-				m_FreeTracked(temporary_variables);
-				m_FreeTracked(*(void**) (script + 0x108));
+				m_free_debug(temporary_functions);
+				m_free_debug(temporary_variables);
+				m_free_debug(*(void**) (script + 0x108));
 				*(void**) (script + 0x108) = 0;
-				m_FreeTracked(*(void**) (script + 0x10c));
+				m_free_debug(*(void**) (script + 0x10c));
 				*(void**) (script + 0x10c) = 0;
 				return 0;
 			}
@@ -1626,11 +1626,11 @@ int evt_ParseScript(char* script)
 				(((EVT_SCRIPT_RECORD*) (script))->skript_text_zeiger.s32),
 				"Syntax Error: too many '}'..."
 			);
-			m_FreeTracked(temporary_functions);
-			m_FreeTracked(temporary_variables);
-			m_FreeTracked(*(void**) (script + 0x108));
+			m_free_debug(temporary_functions);
+			m_free_debug(temporary_variables);
+			m_free_debug(*(void**) (script + 0x108));
 			*(void**) (script + 0x108) = 0;
-			m_FreeTracked(*(void**) (script + 0x10c));
+			m_free_debug(*(void**) (script + 0x10c));
 			*(void**) (script + 0x10c) = 0;
 			return 0;
 		}
@@ -1645,39 +1645,39 @@ int evt_ParseScript(char* script)
 	}
 	if (brace_depth != 0) {
 		evt_LogScriptError(script, 0, "Syntax Error: Wrong braces-count...");
-		m_FreeTracked(temporary_functions);
-		m_FreeTracked(temporary_variables);
-		m_FreeTracked(*(void**) (script + 0x108));
+		m_free_debug(temporary_functions);
+		m_free_debug(temporary_variables);
+		m_free_debug(*(void**) (script + 0x108));
 		*(void**) (script + 0x108) = 0;
-		m_FreeTracked(*(void**) (script + 0x10c));
+		m_free_debug(*(void**) (script + 0x10c));
 		*(void**) (script + 0x10c) = 0;
 		return 0;
 	}
 	if (*(int*) (script + 0x114) != 0) {
 		memcpy(temporary_variables, *(void**) (script + 0x108), *(int*) (script + 0x114) * 0x30);
-		m_FreeTracked(*(void**) (script + 0x108));
+		m_free_debug(*(void**) (script + 0x108));
 		*(void**) (script + 0x108) = 0;
 		*(void**) (script + 0x108) = m_alloc(*(int*) (script + 0x114) * 0x30, "evt:sc->Vars");
 		memcpy(*(void**) (script + 0x108), temporary_variables, *(int*) (script + 0x114) * 0x30);
 	}
 	else {
-		m_FreeTracked(*(void**) (script + 0x108));
+		m_free_debug(*(void**) (script + 0x108));
 		*(void**) (script + 0x108) = 0;
 	}
 	if (*(int*) (script + 0x110) != 0) {
 		memcpy(temporary_functions, *(void**) (script + 0x10c), *(int*) (script + 0x110) * 0x14c);
-		m_FreeTracked(*(void**) (script + 0x10c));
+		m_free_debug(*(void**) (script + 0x10c));
 		*(void**) (script + 0x10c) = 0;
 		*(void**) (script + 0x10c) = m_alloc(*(int*) (script + 0x110) * 0x14c, "evt:sc->Functions");
 		memcpy(*(void**) (script + 0x10c), temporary_functions, *(int*) (script + 0x110) * 0x14c);
 	}
 	else {
-		m_FreeTracked(*(void**) (script + 0x10c));
+		m_free_debug(*(void**) (script + 0x10c));
 		*(void**) (script + 0x10c) = 0;
 	}
 	evt_CurrentScript = saved_current_script;
-	m_FreeTracked(temporary_functions);
-	m_FreeTracked(temporary_variables);
+	m_free_debug(temporary_functions);
+	m_free_debug(temporary_variables);
 	return 1;
 }
 
@@ -2543,27 +2543,27 @@ void evt_ShutdownScripts(void)
 		(*(EVT_COMMAND**) &evt_CommandEntryTable)[i].name[0] = 0;
 	}
 	if ((*(struct EVT_VARIABLE_TABLE*) (&script_Storage.evt_GlobalVariables)).variables != 0) {
-		m_FreeTracked((*(struct EVT_VARIABLE_TABLE*) (&script_Storage.evt_GlobalVariables)).variables);
+		m_free_debug((*(struct EVT_VARIABLE_TABLE*) (&script_Storage.evt_GlobalVariables)).variables);
 		(*(struct EVT_VARIABLE_TABLE*) (&script_Storage.evt_GlobalVariables)).variables = 0;
 	}
 	if ((*(EVT_COMMAND**) &evt_CommandEntryTable) != 0) {
-		m_FreeTracked((*(EVT_COMMAND**) &evt_CommandEntryTable));
+		m_free_debug((*(EVT_COMMAND**) &evt_CommandEntryTable));
 		(*(EVT_COMMAND**) &evt_CommandEntryTable) = 0;
 	}
 	if (evt_CommandLineArgs != 0) {
-		m_FreeTracked(evt_CommandLineArgs);
+		m_free_debug(evt_CommandLineArgs);
 		evt_CommandLineArgs = 0;
 	}
 	if (evt_ConsoleBuffer != 0) {
-		m_FreeTracked(evt_ConsoleBuffer);
+		m_free_debug(evt_ConsoleBuffer);
 		evt_ConsoleBuffer = 0;
 	}
 	if (script_Storage.evt_ScriptErrorLog != 0) {
-		m_FreeTracked(script_Storage.evt_ScriptErrorLog);
+		m_free_debug(script_Storage.evt_ScriptErrorLog);
 		script_Storage.evt_ScriptErrorLog = 0;
 	}
 	if ((*(EVT_SCRIPT**) &evt_ScriptSlots) != 0) {
-		m_FreeTracked((*(EVT_SCRIPT**) &evt_ScriptSlots));
+		m_free_debug((*(EVT_SCRIPT**) &evt_ScriptSlots));
 		(*(EVT_SCRIPT**) &evt_ScriptSlots) = 0;
 	}
 }
@@ -2679,7 +2679,7 @@ int evt_FreeScript(char* script)
 	if (*(EVT_VARIABLE**) (script + 0x108) != 0) {
 		for (i = 0; i < *(int*) (script + 0x114); i++) {
 			if ((*(EVT_VARIABLE**) (script + 0x108))[i].data != 0) {
-				m_FreeTracked((*(EVT_VARIABLE**) (script + 0x108))[i].data);
+				m_free_debug((*(EVT_VARIABLE**) (script + 0x108))[i].data);
 				(*(EVT_VARIABLE**) (script + 0x108))[i].data = 0;
 				(*(EVT_VARIABLE**) (script + 0x108))[i].data = 0;
 			}
@@ -2694,23 +2694,23 @@ int evt_FreeScript(char* script)
 		child++;
 	}
 	if (*(void**) (script + 0x108) != 0) {
-		m_FreeTracked(*(void**) (script + 0x108));
+		m_free_debug(*(void**) (script + 0x108));
 		*(void**) (script + 0x108) = 0;
 	}
 	if (*(void**) (script + 0x10c) != 0) {
-		m_FreeTracked(*(void**) (script + 0x10c));
+		m_free_debug(*(void**) (script + 0x10c));
 		*(void**) (script + 0x10c) = 0;
 	}
 	if (((EVT_SCRIPT_RECORD*) (script))->skript_text_basis.p != 0) {
-		m_FreeTracked(((EVT_SCRIPT_RECORD*) (script))->skript_text_basis.p);
+		m_free_debug(((EVT_SCRIPT_RECORD*) (script))->skript_text_basis.p);
 		((EVT_SCRIPT_RECORD*) (script))->skript_text_basis.p = 0;
 	}
 	if (*(void**) (script + 0xc30) != 0) {
-		m_FreeTracked(*(void**) (script + 0xc30));
+		m_free_debug(*(void**) (script + 0xc30));
 		*(void**) (script + 0xc30) = 0;
 	}
 	if (*(void**) (script + 0xc34) != 0) {
-		m_FreeTracked(*(void**) (script + 0xc34));
+		m_free_debug(*(void**) (script + 0xc34));
 		*(void**) (script + 0xc34) = 0;
 	}
 	memset(script, 0, 0xc98);
@@ -2749,11 +2749,11 @@ int evt_ImportCommand(const char* name, void* callback, int flags, int nargs, ..
 
 	i = 0;
 	if (strlen(name) > 0x1f) {
-		ReportMessage("evt_ImportCommand: Commandnamelength is invalid...");
+		err_Inform("evt_ImportCommand: Commandnamelength is invalid...");
 		return 0;
 	}
 	if (evt_FindCommand(name)) {
-		ReportMessage("evt_ImportCommand: Commandname already exists...");
+		err_Inform("evt_ImportCommand: Commandname already exists...");
 		return 0;
 	}
 	for (; i < 0x100; i++) {
@@ -2762,7 +2762,7 @@ int evt_ImportCommand(const char* name, void* callback, int flags, int nargs, ..
 		}
 	}
 	if (i >= 0x100) {
-		ReportMessage("evt_ImportCommand: Too many commands!");
+		err_Inform("evt_ImportCommand: Too many commands!");
 		return 0;
 	}
 	((EVT_COMMAND*) evt_CommandEntryTable)[i].fn = callback;

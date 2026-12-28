@@ -401,7 +401,7 @@ void d2_FreeSpriteRemapLut(void)
 	}
 	h = (int) shp_ColorRemapTable16;
 	if (h != 0) {
-		m_FreeTracked((void*) h);
+		m_free_debug((void*) h);
 		shp_ColorRemapTable16 = 0;
 	}
 }
@@ -571,7 +571,7 @@ unsigned int* shp_GrabBit24(
 	((SHP_SHAPE_HEADER*) buf)->f_26.s32 = total;
 	out = m_alloc(buf[0], "shp_t:ShapeHeader");
 	memcpy(out, buf, buf[0]);
-	m_FreeTracked(buf);
+	m_free_debug(buf);
 	return out;
 }
 
@@ -682,7 +682,7 @@ unsigned int* shp_GrabBit24NoRS(int x, int y, int width, int height, char* pixel
 	((SHP_SHAPE_HEADER*) working_shape)->f_26.u32 = 0xffffffff;
 	result = m_alloc(*working_shape, "shp_t:ShapeHeader");
 	memcpy(result, working_shape, *working_shape);
-	m_FreeTracked(working_shape);
+	m_free_debug(working_shape);
 	return result;
 }
 
@@ -824,7 +824,7 @@ char* shp_EncodeSpriteBlock(
 	out = (char*) m_alloc(((SHP_SHAPE_HEADER_shp_EncodeSpriteBlock*) b)->f_0.s32, "shp_t:ShapeHeader");
 	r = b;
 	memcpy(out, r, ((SHP_SHAPE_HEADER_shp_EncodeSpriteBlock*) b)->f_0.s32);
-	m_FreeTracked(b);
+	m_free_debug(b);
 	return out;
 #else
 	unsigned short miny;
@@ -973,7 +973,7 @@ char* shp_EncodeSpriteBlock(
 	q = out;
 	p = b;
 	memcpy(q, p, ((SHP_SHAPE_HEADER_shp_EncodeSpriteBlock*) b)->f_0.s32);
-	m_FreeTracked(b);
+	m_free_debug(b);
 	return out;
 #endif
 }
@@ -1123,7 +1123,7 @@ unsigned int* shp_GrabBit16(int x, int y, int width, int height, int srcBuf, cha
 	result = (unsigned int*) m_alloc(((SHP_SHAPE_HEADER*) shapeBuf)->f_0.u32, "shp_t:ShapeHeader");
 	totalBytes = ((SHP_SHAPE_HEADER*) shapeBuf)->f_0.u32;
 	memcpy(result, shapeBuf, totalBytes);
-	m_FreeTracked(shapeBuf);
+	m_free_debug(shapeBuf);
 	return result;
 }
 
@@ -1273,7 +1273,7 @@ unsigned int* d2_GrabBit8(
 	((SHP_SHAPE_HEADER*) buf)->f_26.s32 = total;
 	out = m_alloc(buf[0], "shp_t:ShapeHeader");
 	memcpy(out, buf, buf[0]);
-	m_FreeTracked(buf);
+	m_free_debug(buf);
 	return out;
 }
 
@@ -2145,7 +2145,7 @@ int shp_Convert8To16(char* raw)
 
 	src = (int*) raw;
 	if (((SHP_SHAPE_HEADER*) src)->f_26.s32 == -1) {
-		ReportMessage("shp_Convert8To16: Converting of NoReadAndSkip Shapes not surported...");
+		err_Inform("shp_Convert8To16: Converting of NoReadAndSkip Shapes not surported...");
 		return 0;
 	}
 	size = ((SHP_SHAPE_HEADER*) src)->f_2e.u32;
@@ -2359,7 +2359,7 @@ void* d2_ConvertShapeBankTo16(D2_SHAPE_BANK* bank, int mode, int keepOriginal)
 			p = (char*) shp_ConvertTo16(shape, 1);
 			d2_AppendShapeToBank((Shape_d2_SetShapeBankPalette*) p, (Bank_d2_SetShapeBankPalette*) n);
 			if (p) {
-				m_FreeTracked(p);
+				m_free_debug(p);
 			}
 		}
 		if (bank->f_3e != 0) {
@@ -2367,7 +2367,7 @@ void* d2_ConvertShapeBankTo16(D2_SHAPE_BANK* bank, int mode, int keepOriginal)
 			memcpy((char*) n + n->f_30, (char*) bank + bank->f_3e, bank->f_43 * 8);
 		}
 		if (keepOriginal == 0) {
-			m_FreeTracked(bank);
+			m_free_debug(bank);
 		}
 		return n;
 	}
@@ -2382,7 +2382,7 @@ void* d2_ConvertShapeBankTo16(D2_SHAPE_BANK* bank, int mode, int keepOriginal)
 			p = (char*) shp_ConvertTo16(shape, 1);
 			d2_AppendShapeToBank((Shape_d2_SetShapeBankPalette*) p, (Bank_d2_SetShapeBankPalette*) n);
 			if (p) {
-				m_FreeTracked(p);
+				m_free_debug(p);
 			}
 		}
 		if (bank->f_3e != 0) {
@@ -2390,7 +2390,7 @@ void* d2_ConvertShapeBankTo16(D2_SHAPE_BANK* bank, int mode, int keepOriginal)
 			memcpy((char*) n + n->f_30, (char*) bank + bank->f_3e, bank->f_43 * 8);
 		}
 		if (keepOriginal == 0) {
-			m_FreeTracked(bank);
+			m_free_debug(bank);
 		}
 		return n;
 	}

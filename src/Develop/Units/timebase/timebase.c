@@ -152,7 +152,7 @@ int tb_OpenFunction(TIMER_CALLBACK a, unsigned int b)
 	while (tb_TimerCallbacks[i++].funktion != 0 && i < 32) {
 	}
 	if (i > 32) {
-		ReportMessage("tb_OpenFunction: Too many TimeBaseProcs!");
+		err_Inform("tb_OpenFunction: Too many TimeBaseProcs!");
 		return 0;
 	}
 	i--;

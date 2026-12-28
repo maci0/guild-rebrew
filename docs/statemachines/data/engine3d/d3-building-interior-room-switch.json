@@ -88,7 +88,7 @@
         "switches++"
       ],
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "d2_EnterObjektInterior",
         "d3_UpdateBuildingView",
         "d3_SetupInteriorScene",
@@ -105,7 +105,7 @@
         "switches++"
       ],
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "d2_EnterObjektInterior",
         "d3_UpdateBuildingView",
         "d3_SetupInteriorScene",
@@ -129,7 +129,7 @@
         "switches++"
       ],
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "d2_EnterObjektInterior",
         "d3_UpdateBuildingView",
         "d3_SetupInteriorScene",

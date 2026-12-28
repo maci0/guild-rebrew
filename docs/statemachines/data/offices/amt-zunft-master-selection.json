@@ -272,7 +272,7 @@
         "outcome = 2"
       ],
       "calls": [
-        "ReportMessage"
+        "err_Inform"
       ],
       "doc": "Text: amt_calc_zuenfte(): could not find a free place...",
       "src": "amt_calc_zuenfte:149"

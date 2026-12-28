@@ -130,7 +130,7 @@
       "event": "step",
       "guard": "due",
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "cm_SendSellObjekt"
       ],
       "doc": "Construction time is over: one item of the upgrade type is delivered to object +0xb0 of the building. cm_SendSellObjekt(+0xb0, -1, word +0xac, 1, active town, 0); the command id goes to +0xb4.",

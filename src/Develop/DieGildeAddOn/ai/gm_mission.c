@@ -194,7 +194,7 @@ int gm_GetSeasonTreasury(int, char);
 void* gm_StartFilteredEntitySearch(int, ...);
 void* gm_FindNextFilteredEntity(void);
 int gm_GetElapsedMinutes(void*, void*);
-void* gm_QueryEntities(int, int, int, int, int);
+void* gm_ff_Objekt(int, int, int, int, int);
 char* gm_AddObjekt(void);
 double gm_GetCityStatsSummary(float*);
 char* gm_LookupEntityRecordById(int id);
@@ -1028,7 +1028,7 @@ int gm_HasThreeFullyEquippedBuildings(unsigned short* entity)
 			if (v == 0) {
 				break;
 			}
-			if (gm_QueryEntities(((BUILDING_RECORD*) e)->object_list_head.s32, 2, 6, 0, v & 0x7fff) == 0) {
+			if (gm_ff_Objekt(((BUILDING_RECORD*) e)->object_list_head.s32, 2, 6, 0, v & 0x7fff) == 0) {
 				ok = 0;
 				break;
 			}

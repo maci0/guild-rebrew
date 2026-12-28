@@ -138,7 +138,7 @@
       ],
       "calls": [
         "FreeOneLOD",
-        "m_FreeTracked"
+        "m_free_debug"
       ],
       "doc": "The model parts are released: transparency reset, textures and animations given back, model released. The object stays in the tree without anything to draw.",
       "src": "FreeObjectMemory:1"
@@ -152,7 +152,7 @@
       ],
       "calls": [
         "FreeOneLOD",
-        "m_FreeTracked"
+        "m_free_debug"
       ],
       "doc": "The draw data of an already detached object is released.",
       "src": "FreeObjectMemory:1"

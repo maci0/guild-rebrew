@@ -443,7 +443,7 @@
       ],
       "calls": [
         "he_FreeAction",
-        "m_FreeTracked",
+        "m_free_debug",
         "d2_CloseActionPopup"
       ],
       "doc": "The handler ended the action. he_FreeAction releases the record's extra data, closes its popup and unlinks it from the active list if it was there, lowers the live counter and zeroes the record.",

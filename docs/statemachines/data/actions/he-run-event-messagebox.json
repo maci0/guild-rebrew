@@ -371,7 +371,7 @@
         "gm_StartFilteredEntitySearch",
         "d2_EnterBuildingObjekt",
         "sb_Stop",
-        "io_ClearInputState",
+        "ctr_ClearMouseButtons",
         "d2_CloseActionPopup",
         "he_FreeAction"
       ],
@@ -390,7 +390,7 @@
         "cut_RemoveParticipant",
         "cm_RequestRemoveCutsceneParticipant",
         "sb_Stop",
-        "io_ClearInputState",
+        "ctr_ClearMouseButtons",
         "d2_CloseActionPopup",
         "he_FreeAction"
       ],
@@ -436,7 +436,7 @@
         "gm_StartFilteredEntitySearch",
         "d2_EnterBuildingObjekt",
         "sb_Stop",
-        "io_ClearInputState",
+        "ctr_ClearMouseButtons",
         "d2_CloseActionPopup",
         "he_FreeAction"
       ],
@@ -455,7 +455,7 @@
         "cut_RemoveParticipant",
         "cm_RequestRemoveCutsceneParticipant",
         "sb_Stop",
-        "io_ClearInputState",
+        "ctr_ClearMouseButtons",
         "d2_CloseActionPopup",
         "he_FreeAction"
       ],

@@ -1160,13 +1160,13 @@ built_va = "0x1cefa97"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x005f3244"]
-file = "src/Develop/Units/control/control.c"
+file = "src/Develop/Units/controls/controls.c"
 name = "str_Error_hex"
 kind = "GLOBAL"
 type = "char[15]"
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T09:26:31+00:00"
 size = 15
 moved_from = "src/Develop/DieGildeAddOn/game/io_FormatInputError.c"
 
@@ -4980,12 +4980,12 @@ name = "io_ShiftKeyDown"
 kind = "GLOBAL"
 type = "char[]"
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:08:51+00:00"
+updated_by = "data"
+updated_at = "2026-12-28T09:37:52+00:00"
 size = 1
 note = "Byte flag. Native accesses are byte loads at the base. A separate byte store at +5 is outside this object. Next named slot d2_KanoneFireKeyPending at +8. Owner remains unresolved."
 storage_kind = "alias"
-backing = "io_KeyDownTable"
+backing = "ctr_KeyDown"
 moved_from = "src/Develop/DieGildeAddOn/game/main_ProcessGameHotkeys.c"
 
 ["GOLD.0x014681ea".verification]
@@ -5075,12 +5075,12 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x014eaae0"]
 file = "src/Develop/Units/net/broadcast.c"
-name = "nt_BroadcastAddr"
+name = "bc_saUdpServ"
 kind = "GLOBAL"
 type = "struct NT_SOCKADDR_IN"
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T09:31:34+00:00"
 storage_kind = "object"
 size = 16
 moved_from = "src/Develop/Units/net/nt_SendBroadcast.c"
@@ -5958,12 +5958,12 @@ placement_method = "link-symbol"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x00677918"]
 file = "src/Develop/Units/Error/Error.c"
-name = "g_log_level_table"
+name = "err_Channels"
 kind = "DATA"
 type = "int[12]"
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T10:18:44+00:00"
 size = 48
 storage_kind = "object"
 status = "EXACT"
@@ -5978,12 +5978,12 @@ placement_method = "link-symbol"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x00677948"]
 file = "src/Develop/Units/Error/Error.c"
-name = "g_log_format_table"
+name = "err_ChnNames"
 kind = "DATA"
 type = "char[12][32]"
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T10:18:44+00:00"
 size = 384
 storage_kind = "object"
 status = "EXACT"
@@ -9350,22 +9350,22 @@ kind = "GLOBAL"
 type = "char[]"
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T10:18:44+00:00"
 size = 1
 note = "Byte flag. Native accesses are byte loads at the base. A separate byte store at +5 is outside this object. Next named slot d2_KanoneFireKeyPending at +8. Owner remains unresolved."
 storage_kind = "alias"
-backing = "io_KeyDownTable"
+backing = "ctr_KeyDown"
 moved_from = "src/Develop/DieGildeAddOn/game/main_ProcessGameHotkeys.c"
 status = "EXACT"
 
 ["GOLDTL.0x014cf72a".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "772eb5abc74e201b5eb06301de33a7bb303c5b9e2e4d3e0e78ad77e61b5b2578"
-definition_hash = "1872aaf0e201c8df7f44e089c9d181f250b4de4314c719538f38b73d00179435"
+input_hash = "fdaa1abb55b76ef276ed1697d27a06c60804c3eb8d9010b54d1fd9134a1cd7e2"
+definition_hash = "f8c4c6b3ceafe9712635ad794e8cb71c573c5820fc8aa9d2a752018112ca86d4"
 built_va = "0x14cf72a"
 placement_method = "identical-image"
-measured_at = "2026-12-27T09:46:26+00:00"
+measured_at = "2026-12-28T10:18:44+00:00"
 ["GOLDTL.0x014cf950"]
 file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
 name = "io_LastKeyScancode"
@@ -13201,14 +13201,14 @@ measured_at = "2026-11-14T03:08:40+00:00"
 
 ["SERVER.0x10027078"]
 file = "src/Develop/Units/Error/Error.c"
-name = "g_log_level_table"
+name = "err_Channels"
 kind = "DATA"
 type = "int[3]"
 size = 12
 section = ".data"
-status = "EXACT"
 updated_by = "verify"
-updated_at = "2026-10-06T01:18:03+00:00"
+updated_at = "2026-12-28T10:18:44+00:00"
+status = "EXACT"
 
 ["SERVER.0x10027078".verification]
 status = "EXACT"
@@ -13221,13 +13221,13 @@ measured_at = "2026-11-14T03:08:40+00:00"
 
 ["SERVER.0x10027084"]
 file = "src/Develop/Units/Error/Error.c"
-name = "g_log_format_table"
+name = "err_ChnNames"
 kind = "DATA"
 type = "char[96]"
 size = 96
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-11-30T05:24:41+00:00"
+updated_at = "2026-12-28T10:18:44+00:00"
 status = "EXACT"
 
 ["SERVER.0x10027084".verification]
@@ -22854,13 +22854,13 @@ measured_at = "2026-11-14T03:08:40+00:00"
 
 ["SERVER.0x117640e0"]
 file = "src/bss_layout/bss_late.c"
-name = "err_MessageBuffer"
+name = "err_Buffer"
 kind = "GLOBAL"
 type = "char[8192]"
 size = 8192
 section = ".bss"
 updated_by = "verify"
-updated_at = "2026-12-24T23:23:00+00:00"
+updated_at = "2026-12-28T10:18:44+00:00"
 storage_kind = "object"
 status = "EXACT"
 
@@ -23874,11 +23874,11 @@ type = "int"
 name = "CursorOsBypass"
 size = 4
 section = ".data"
-file = "src/Develop/Units/control/control.c"
+file = "src/Develop/Units/controls/controls.c"
 kind = "GLOBAL"
 note = "Inferred cursor access view from complete native Gold4113f0 SetCursorPos wrapper. Size is only the C access width; backing allocation, original identifier and storage owner unknown. Extern only; no storage or data verdict. Initialized PE .data contains1; predicate nonzero bypasses OS cursor update."
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T09:26:31+00:00"
 moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
 
 ["GOLD.0x005f3240".verification]
@@ -23936,9 +23936,9 @@ size = 76
 section = ".data"
 file = "src/Develop/Units/d2.v1/client_cursor.h"
 kind = "GLOBAL"
-note = "76-byte input block copied as 0x13 dwords to io_PolledCursorX. The C name is the first short field. Interior views CursorY2 at +2 and io_MouseWheelDelta at +4. Next named row io_KeyTranslateTable is not adjacent. Owner remains unresolved."
+note = "76-byte input block copied as 0x13 dwords to io_PolledCursorX. The C name is the first short field. Interior views CursorY2 at +2 and io_MouseWheelDelta at +4. Next named row ctr_KeyMap is not adjacent. Owner remains unresolved."
 updated_by = "data"
-updated_at = "2026-12-19T06:50:51+00:00"
+updated_at = "2026-12-28T09:37:52+00:00"
 
 ["GOLD.0x014673e0".verification]
 status = "DISPLACED"
@@ -25707,10 +25707,10 @@ measured_at = "2026-12-27T09:46:26+00:00"
 type = "int[19]"
 name = "io_ActiveCursorX"
 section = ".bss"
-file = "src/Develop/Units/control/control.c"
-note = "76-byte live input block copied as 0x13 dwords from io_PolledCursorState. The C name is the first short field. Next named row io_KeyboardDevice starts at +76. Interior views are aliases. Owner remains unresolved."
+file = "src/Develop/Units/controls/controls.c"
+note = "76-byte live input block copied as 0x13 dwords from ctr_MouseIntern. The C name is the first short field. Next named row io_KeyboardDevice starts at +76. Interior views are aliases. Owner remains unresolved."
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T10:18:44+00:00"
 size = 76
 moved_from = "src/Develop/DieGildeAddOn/game/io_ClearInputState.c"
 status = "EXACT"
@@ -25725,12 +25725,12 @@ placement_method = "identical-image"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x014cf900"]
 type = "int[19]"
-name = "io_PolledCursorState"
+name = "ctr_MouseIntern"
 section = ".bss"
-file = "src/Develop/Units/control/control.c"
-note = "76-byte polled input block copied as 0x13 dwords from io_ActiveInputState and onward to io_ActiveCursorX. Next named row io_MouseEventHandle starts at +76. Interior button and Y views are aliases. Owner remains unresolved."
+file = "src/Develop/Units/controls/controls.c"
+note = "76-byte polled input block copied as 0x13 dwords from ctr_MouseTmp and onward to io_ActiveCursorX. Next named row io_MouseEventHandle starts at +76. Interior button and Y views are aliases. Owner remains unresolved."
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T10:18:44+00:00"
 size = 76
 moved_from = "src/Develop/DieGildeAddOn/game/io_ClearInputState.c"
 status = "EXACT"
@@ -25745,12 +25745,12 @@ placement_method = "identical-image"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x014ce920"]
 type = "int[19]"
-name = "io_ActiveInputState"
+name = "ctr_MouseTmp"
 section = ".bss"
-file = "src/Develop/Units/control/control.c"
-note = "76-byte input block copied as 0x13 dwords to io_PolledCursorState. Interior views io_MouseY at +2 and io_MouseWheelDelta at +4. Next named row io_KeyTranslateTable is not adjacent. Owner remains unresolved."
+file = "src/Develop/Units/controls/controls.c"
+note = "76-byte input block copied as 0x13 dwords to ctr_MouseIntern. Interior views io_MouseY at +2 and io_MouseWheelDelta at +4. Next named row ctr_KeyMap is not adjacent. Owner remains unresolved."
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T10:18:44+00:00"
 size = 76
 moved_from = "src/Develop/DieGildeAddOn/game/io_ClearInputState.c"
 status = "EXACT"
@@ -25767,10 +25767,10 @@ measured_at = "2026-12-27T09:46:26+00:00"
 type = "HWND"
 name = "io_InputHwnd"
 section = ".bss"
-file = "src/Develop/Units/control/control.c"
+file = "src/Develop/Units/controls/controls.c"
 note = "Type conflict canonicalized: majority .c declaration 'HWND' (2 of 3 .c files)."
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T10:18:44+00:00"
 size = 4
 moved_from = "src/Develop/DieGildeAddOn/game/io_InitDirectInputMouse.c"
 status = "EXACT"
@@ -25787,10 +25787,10 @@ measured_at = "2026-12-27T09:46:26+00:00"
 type = "Com *"
 name = "io_MouseDevice"
 section = ".bss"
-file = "src/Develop/Units/control/control.c"
+file = "src/Develop/Units/controls/controls.c"
 note = "Type conflict canonicalized: majority .c declaration 'Com *' (2 of 3 .c files)."
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T10:18:44+00:00"
 size = 4
 moved_from = "src/Develop/DieGildeAddOn/game/io_InitDirectInputMouse.c"
 status = "EXACT"
@@ -26315,23 +26315,23 @@ type = "short"
 name = "io_PolledCursorY"
 section = ".bss"
 file = "src/Develop/Units/d3/d3_scene_read.c"
-note = "Two-byte interior view at offset 2 of io_PolledCursorState. The backing block is copied as 0x13 dwords and ends at io_MouseEventHandle. Owner remains unresolved."
+note = "Two-byte interior view at offset 2 of ctr_MouseIntern. The backing block is copied as 0x13 dwords and ends at io_MouseEventHandle. Owner remains unresolved."
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T10:18:44+00:00"
 size = 2
 storage_kind = "alias"
-backing = "io_PolledCursorState"
+backing = "ctr_MouseIntern"
 moved_from = "src/Develop/Units/d3/d3_debug_object_input.c"
 status = "EXACT"
 
 ["GOLDTL.0x014cf902".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "be252b586261170b5236e43a8c599f0f5cfce12a460fe401721d952201e42e83"
-definition_hash = "8f43bb41cc46a459062c970011c5c4b3e81a6c806f4ec0788efe675a27dd28bc"
+input_hash = "fe99a3655db4c6b3631d66aa5521d844b18b1a59a9635d390b97f8a4ac418ae5"
+definition_hash = "851e84f77da88456226f0d66eb37720df45fc5e04d182ba59346e6adcaaf8244"
 built_va = "0x14cf902"
 placement_method = "identical-image"
-measured_at = "2026-12-27T09:46:26+00:00"
+measured_at = "2026-12-28T10:18:44+00:00"
 ["GOLDTL.0x006b86e8"]
 type = "char *"
 name = "d3_SceneLightListHead"
@@ -26569,21 +26569,21 @@ section = ".bss"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 note = "Type conflict canonicalized: majority .c declaration 'char' (3 of 4 .c files)."
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T10:18:44+00:00"
 size = 1
 storage_kind = "alias"
-backing = "io_KeyDownTable"
+backing = "ctr_KeyDown"
 moved_from = "src/Develop/DieGildeAddOn/game/cut_combat_hud.c"
 status = "EXACT"
 
 ["GOLDTL.0x014cf736".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "0acd36d876473729075c5bf130602075ddfa65c22951ad2a90c4b7aabeda51b6"
-definition_hash = "fbac681095eb8b2c4fb68bf23d107b03b48f53e1ee0eabedd53dd596080801b6"
+input_hash = "c7c49c8a7e7cfd66a84d731bb4db9dc63f9f425c2ad161d9b646763fde940a7a"
+definition_hash = "864cfbf8a4f36f5baeb2518f067512efc9767917b357ead43a3b86b071515365"
 built_va = "0x14cf736"
 placement_method = "identical-image"
-measured_at = "2026-12-27T09:46:26+00:00"
+measured_at = "2026-12-28T10:18:44+00:00"
 ["GOLDTL.0x0100f1e4"]
 type = "int"
 name = "tp_d2_HoveredControl"
@@ -28854,24 +28854,24 @@ measured_at = "2026-12-27T09:46:26+00:00"
 type = "short"
 name = "io_MouseY"
 section = ".bss"
-file = "src/Develop/Units/control/control.c"
-note = "Two-byte interior view at offset 2 of io_ActiveInputState. Native word accesses. The backing block is copied as 0x13 dwords. Owner remains unresolved."
+file = "src/Develop/Units/controls/controls.c"
+note = "Two-byte interior view at offset 2 of ctr_MouseTmp. Native word accesses. The backing block is copied as 0x13 dwords. Owner remains unresolved."
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T10:18:44+00:00"
 size = 2
 storage_kind = "alias"
-backing = "io_ActiveInputState"
+backing = "ctr_MouseTmp"
 moved_from = "src/Develop/DieGildeAddOn/game/io_InitDirectInputMouse.c"
 status = "EXACT"
 
 ["GOLDTL.0x014ce922".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "9398f5596b4f7f60b1597c11ad9c2031b0f37d794c552364375a8d97b985b7d2"
-definition_hash = "5e16804b9685f0b7e2f8d2b5ee1c344678771d0bebad352f74a06bf2372fb462"
+input_hash = "099738f6bd14834e8f5338549f25f16b49c73e2e1ecee6e3f9a5c879d1bf4055"
+definition_hash = "a45c10aa732c8a213ef9ac751dd0f3a4285c0125053f1c6140b43c1f6518b301"
 built_va = "0x14ce922"
 placement_method = "identical-image"
-measured_at = "2026-12-27T09:46:26+00:00"
+measured_at = "2026-12-28T10:18:44+00:00"
 ["GOLDTL.0x014ce880"]
 type = "float[3]"
 name = "d3_CameraTargetPos"
@@ -32314,13 +32314,13 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLDTL.0x01552000"]
 kind = "GLOBAL"
-name = "nt_BroadcastAddr"
+name = "bc_saUdpServ"
 type = "struct NT_SOCKADDR_IN"
 section = ".data"
 storage_kind = "object"
 size = 16
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T10:18:44+00:00"
 status = "EXACT"
 
 ["GOLDTL.0x01552000".verification]
@@ -32888,12 +32888,12 @@ placement_method = "identical-image"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLD.0x005f6d48"]
 kind = "DATA"
-name = "g_log_level_table"
+name = "err_Channels"
 type = "int[12]"
 section = ".data"
 size = 48
-updated_by = "data"
-updated_at = "2026-12-24T22:59:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T09:31:34+00:00"
 storage_kind = "object"
 file = "src/Develop/Units/Error/Error.c"
 
@@ -32907,12 +32907,12 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x005f6d78"]
 kind = "DATA"
-name = "g_log_format_table"
+name = "err_ChnNames"
 type = "char[12][32]"
 section = ".data"
 size = 384
-updated_by = "data"
-updated_at = "2026-12-24T22:59:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T09:31:34+00:00"
 storage_kind = "object"
 file = "src/Develop/Units/Error/Error.c"
 
@@ -34935,13 +34935,13 @@ moved_from = "src/Develop/Units/net/nt_InitBroadcastSocket.c"
 
 ["GOLDDETL.0x014f6f20"]
 kind = "GLOBAL"
-name = "nt_BroadcastAddr"
+name = "bc_saUdpServ"
 type = "struct NT_SOCKADDR_IN"
 section = ".data"
 storage_kind = "object"
 size = 16
-updated_by = "data"
-updated_at = "2026-12-11T15:39:20+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T09:31:34+00:00"
 
 ["GOLDDETL.0x006152e4"]
 kind = "GLOBAL"
@@ -35474,13 +35474,13 @@ updated_at = "2026-12-08T13:08:44+00:00"
 
 ["GOLDDETL.0x01473820"]
 kind = "GLOBAL"
-name = "io_ActiveInputState"
+name = "ctr_MouseTmp"
 type = "int[19]"
 section = ".data"
 size = 76
-note = "76-byte input block copied as 0x13 dwords to io_PolledCursorState. Interior views io_MouseY at +2 and io_MouseWheelDelta at +4. Next named row io_KeyTranslateTable is not adjacent. Owner remains unresolved."
+note = "76-byte input block copied as 0x13 dwords to ctr_MouseIntern. Interior views io_MouseY at +2 and io_MouseWheelDelta at +4. Next named row ctr_KeyMap is not adjacent. Owner remains unresolved."
 updated_by = "data"
-updated_at = "2026-12-19T06:50:11+00:00"
+updated_at = "2026-12-28T09:37:52+00:00"
 
 ["GOLDDETL.0x01473822"]
 kind = "GLOBAL"
@@ -35489,10 +35489,10 @@ type = "short"
 section = ".data"
 size = 2
 updated_by = "data"
-updated_at = "2026-12-19T06:50:06+00:00"
+updated_at = "2026-12-28T09:37:52+00:00"
 storage_kind = "alias"
-backing = "io_ActiveInputState"
-note = "2-byte interior view at offset 2 of io_ActiveInputState. The backing block is copied as 0x13 dwords. Owner remains unresolved."
+backing = "ctr_MouseTmp"
+note = "2-byte interior view at offset 2 of ctr_MouseTmp. The backing block is copied as 0x13 dwords. Owner remains unresolved."
 
 ["GOLDDETL.0x0147380c"]
 kind = "GLOBAL"
@@ -35514,13 +35514,13 @@ updated_at = "2026-12-08T13:08:44+00:00"
 
 ["GOLDDETL.0x01474800"]
 kind = "GLOBAL"
-name = "io_PolledCursorState"
+name = "ctr_MouseIntern"
 type = "int[19]"
 section = ".data"
 size = 76
-note = "76-byte polled input block copied as 0x13 dwords from io_ActiveInputState. Next named row io_MouseEventHandle starts at +76. Interior button and Y views are aliases. Owner remains unresolved."
+note = "76-byte polled input block copied as 0x13 dwords from ctr_MouseTmp. Next named row io_MouseEventHandle starts at +76. Interior button and Y views are aliases. Owner remains unresolved."
 updated_by = "data"
-updated_at = "2026-12-19T06:50:31+00:00"
+updated_at = "2026-12-28T09:37:52+00:00"
 
 ["GOLDDETL.0x01474802"]
 kind = "GLOBAL"
@@ -35529,10 +35529,10 @@ type = "short"
 section = ".data"
 size = 2
 updated_by = "data"
-updated_at = "2026-12-19T06:50:13+00:00"
+updated_at = "2026-12-28T09:37:52+00:00"
 storage_kind = "alias"
-backing = "io_PolledCursorState"
-note = "2-byte interior view at offset 2 of io_PolledCursorState. The backing block is copied as 0x13 dwords and ends at io_MouseEventHandle. Owner remains unresolved."
+backing = "ctr_MouseIntern"
+note = "2-byte interior view at offset 2 of ctr_MouseIntern. The backing block is copied as 0x13 dwords and ends at io_MouseEventHandle. Owner remains unresolved."
 
 ["GOLDDETL.0x014737c0"]
 kind = "GLOBAL"
@@ -35741,23 +35741,23 @@ updated_at = "2026-12-08T10:26:09+00:00"
 
 ["GOLDDETL.0x00622808"]
 kind = "DATA"
-name = "g_log_level_table"
+name = "err_Channels"
 type = "int[12]"
 section = ".data"
 size = 48
-updated_by = "data"
-updated_at = "2026-12-24T23:00:11+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T09:31:34+00:00"
 storage_kind = "object"
 file = "src/Develop/Units/Error/Error.c"
 
 ["GOLDDETL.0x00622838"]
 kind = "DATA"
-name = "g_log_format_table"
+name = "err_ChnNames"
 type = "char[12][32]"
 section = ".data"
 size = 384
-updated_by = "data"
-updated_at = "2026-12-24T23:00:11+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T09:31:34+00:00"
 storage_kind = "object"
 file = "src/Develop/Units/Error/Error.c"
 
@@ -37636,9 +37636,9 @@ type = "char"
 section = ".data"
 size = 1
 updated_by = "data"
-updated_at = "2026-12-24T02:42:31+00:00"
+updated_at = "2026-12-28T09:37:52+00:00"
 storage_kind = "alias"
-backing = "io_KeyDownTable"
+backing = "ctr_KeyDown"
 
 ["GOLDDETL.0x0071c1bc"]
 kind = "GLOBAL"
@@ -38633,9 +38633,9 @@ section = ".data"
 size = 1
 note = "Byte flag. Native accesses are byte loads at the base. A separate byte store at +5 is outside this object. Next named slot d2_KanoneFireKeyPending at +8. Owner remains unresolved."
 updated_by = "data"
-updated_at = "2026-12-24T02:42:31+00:00"
+updated_at = "2026-12-28T09:37:52+00:00"
 storage_kind = "alias"
-backing = "io_KeyDownTable"
+backing = "ctr_KeyDown"
 
 ["GOLDDETL.0x00653d40"]
 kind = "GLOBAL"
@@ -44599,8 +44599,8 @@ name = "io_MouseBottomBound"
 size = 4
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
-file = "src/Develop/Units/control/control.c"
+updated_at = "2026-12-28T10:18:44+00:00"
+file = "src/Develop/Units/controls/controls.c"
 moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
 status = "EXACT"
 
@@ -45241,20 +45241,20 @@ name = "io_PolledLeftButtonPressed"
 size = 4
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T10:18:44+00:00"
 storage_kind = "alias"
-backing = "io_PolledCursorState"
-note = "4-byte interior view at offset 24 of io_PolledCursorState. The backing block is copied as 0x13 dwords and ends at io_MouseEventHandle. Owner remains unresolved."
+backing = "ctr_MouseIntern"
+note = "4-byte interior view at offset 24 of ctr_MouseIntern. The backing block is copied as 0x13 dwords and ends at io_MouseEventHandle. Owner remains unresolved."
 status = "EXACT"
 
 ["GOLDTL.0x014cf918".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "7983beeb0c31218777aca2788cb766e6bcdebeff1cc95bed73ae9be2d5fbaf75"
-definition_hash = "b9b4aca245ccde6175794a6751d9239aa75ec0c02f1b027067b998f3aa578417"
+input_hash = "cac64b5d3b6a21faff8f597db12b2bc59a95ecf87ad47192b14b6818fefd7772"
+definition_hash = "df81ec5d726b08f800a815c357219ec2d6688f158da4707c5649b1245eef66c5"
 built_va = "0x14cf918"
 placement_method = "identical-image"
-measured_at = "2026-12-27T09:46:26+00:00"
+measured_at = "2026-12-28T10:18:44+00:00"
 ["GOLDTL.0x006a1e4c"]
 type = "char[8]"
 name = "str_Network"
@@ -51774,8 +51774,8 @@ name = "io_MouseRightBound"
 size = 4
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
-file = "src/Develop/Units/control/control.c"
+updated_at = "2026-12-28T10:18:44+00:00"
+file = "src/Develop/Units/controls/controls.c"
 moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
 status = "EXACT"
 
@@ -51983,40 +51983,40 @@ name = "io_PolledLeftButtonClicked"
 size = 4
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T10:18:44+00:00"
 storage_kind = "alias"
-backing = "io_PolledCursorState"
-note = "4-byte interior view at offset 12 of io_PolledCursorState. The backing block is copied as 0x13 dwords and ends at io_MouseEventHandle. Owner remains unresolved."
+backing = "ctr_MouseIntern"
+note = "4-byte interior view at offset 12 of ctr_MouseIntern. The backing block is copied as 0x13 dwords and ends at io_MouseEventHandle. Owner remains unresolved."
 status = "EXACT"
 
 ["GOLDTL.0x014cf90c".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "2eb230a19053834c0f5fabcbd9736a199c1a236dc47f9c3da81c08bf171486b4"
-definition_hash = "c03fdfbfedc458c3003cfe4d74d2685f95f8e2a1bc6ea0d91959506dc61331a5"
+input_hash = "6b6b1725ccae6db8fd2399e36f885efb6361cb35dfd11bdb41fac4690ba041e4"
+definition_hash = "0215237b43c4992928e8b96616abf867c75ef61008d6b8f6ac079dff2eb051c3"
 built_va = "0x14cf90c"
 placement_method = "identical-image"
-measured_at = "2026-12-27T09:46:26+00:00"
+measured_at = "2026-12-28T10:18:44+00:00"
 ["GOLDTL.0x014cf924"]
 type = "int"
 name = "io_PolledRightButtonHeld"
 size = 4
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T10:18:44+00:00"
 storage_kind = "alias"
-backing = "io_PolledCursorState"
-note = "4-byte interior view at offset 36 of io_PolledCursorState. The backing block is copied as 0x13 dwords and ends at io_MouseEventHandle. Owner remains unresolved."
+backing = "ctr_MouseIntern"
+note = "4-byte interior view at offset 36 of ctr_MouseIntern. The backing block is copied as 0x13 dwords and ends at io_MouseEventHandle. Owner remains unresolved."
 status = "EXACT"
 
 ["GOLDTL.0x014cf924".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "248cd3bf6ba927fc5bb73b0ff5490d9a4144ab17d2bcf8ec339c936bbd884278"
-definition_hash = "8f0de51fb07cc417f8bed8953e693abb52e96b61793fe2e17f4e8b7fd1fecec4"
+input_hash = "9d913489e2ba7c623a8a9e5a5d60566d788a608a9aa317696dff015338944208"
+definition_hash = "d673a715024f1f2f963437a6e39d6b3e7f9b31e8ea9381fd769d9e3f0376f941"
 built_va = "0x14cf924"
 placement_method = "identical-image"
-measured_at = "2026-12-27T09:46:26+00:00"
+measured_at = "2026-12-28T10:18:44+00:00"
 ["GOLDTL.0x00662a18"]
 type = "float"
 name = "flt_inv_32767"
@@ -57992,20 +57992,20 @@ name = "io_PolledRightButtonReleased"
 size = 4
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T10:18:44+00:00"
 storage_kind = "alias"
-backing = "io_PolledCursorState"
-note = "4-byte interior view at offset 32 of io_PolledCursorState. The backing block is copied as 0x13 dwords and ends at io_MouseEventHandle. Owner remains unresolved."
+backing = "ctr_MouseIntern"
+note = "4-byte interior view at offset 32 of ctr_MouseIntern. The backing block is copied as 0x13 dwords and ends at io_MouseEventHandle. Owner remains unresolved."
 status = "EXACT"
 
 ["GOLDTL.0x014cf920".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "0805f01c2d9f77a31bd6e1fecad72c4cd5164d189cdb5c9ff860e57263d7454d"
-definition_hash = "e1a78f3478b812cf9e9d07c49d5458adca97726a850630148f7c1f9d97205c2a"
+input_hash = "d9509bd0ac8a94cde3e212fd9b9d9b65368a2b2abd974fc327edcdd024eb8ec2"
+definition_hash = "840bd4cb770617685f346b8fba448cab77705f75035cf173c8b15e25db0b09fa"
 built_va = "0x14cf920"
 placement_method = "identical-image"
-measured_at = "2026-12-27T09:46:26+00:00"
+measured_at = "2026-12-28T10:18:44+00:00"
 ["GOLDTL.0x006b7d74"]
 type = "int"
 name = "MemUsed"
@@ -58741,40 +58741,40 @@ name = "io_PolledLeftButtonHeld"
 size = 4
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T10:18:44+00:00"
 storage_kind = "alias"
-backing = "io_PolledCursorState"
-note = "4-byte interior view at offset 16 of io_PolledCursorState. The backing block is copied as 0x13 dwords and ends at io_MouseEventHandle. Owner remains unresolved."
+backing = "ctr_MouseIntern"
+note = "4-byte interior view at offset 16 of ctr_MouseIntern. The backing block is copied as 0x13 dwords and ends at io_MouseEventHandle. Owner remains unresolved."
 status = "EXACT"
 
 ["GOLDTL.0x014cf910".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "92636d9e6ce57f069c0f8c93349de3075a8689c5e2c789e10aead57e5508f564"
-definition_hash = "b354d11cab0b995f99969a3ff4c30bc28eaf469574ebbae5606175eb16c43c79"
+input_hash = "327bed02473ed6b1c017f41449155eea0f3ba046b13e029c4bc656996a984dbb"
+definition_hash = "057f6b17127c7f8427f06343318162d0d3352d0acddd2c4dc9c326bf3d17ae5e"
 built_va = "0x14cf910"
 placement_method = "identical-image"
-measured_at = "2026-12-27T09:46:26+00:00"
+measured_at = "2026-12-28T10:18:44+00:00"
 ["GOLDTL.0x014cf92c"]
 type = "int"
 name = "io_PolledRightButtonPressed"
 size = 4
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T10:18:44+00:00"
 storage_kind = "alias"
-backing = "io_PolledCursorState"
-note = "4-byte interior view at offset 44 of io_PolledCursorState. The backing block is copied as 0x13 dwords and ends at io_MouseEventHandle. Owner remains unresolved."
+backing = "ctr_MouseIntern"
+note = "4-byte interior view at offset 44 of ctr_MouseIntern. The backing block is copied as 0x13 dwords and ends at io_MouseEventHandle. Owner remains unresolved."
 status = "EXACT"
 
 ["GOLDTL.0x014cf92c".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "86cf4130ce218d04bd47da960d400b9029597814e7926373103acf57c9e89e24"
-definition_hash = "1ab0bf91c4c6b15aeb590d8f55006b2769e61a593304fc63326d23b581b7645c"
+input_hash = "72a318b942ebce2ad77a4b6d8ea3ddf217cd9ff7db0b95ce427e2600b975ff52"
+definition_hash = "36eced73192f00b728f650c5070510104f171712adfa48832a3570b0974b3a82"
 built_va = "0x14cf92c"
 placement_method = "identical-image"
-measured_at = "2026-12-27T09:46:26+00:00"
+measured_at = "2026-12-28T10:18:44+00:00"
 ["GOLD.0x005ff6f0"]
 type = "char[45]"
 name = "str_cm_RequestSellObjekt_i_i_i_i_i_i"
@@ -61764,9 +61764,9 @@ type = "int"
 name = "io_MouseBottomBound"
 size = 4
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
-file = "src/Develop/Units/control/control.c"
+updated_by = "rename"
+updated_at = "2026-12-28T09:26:31+00:00"
+file = "src/Develop/Units/controls/controls.c"
 moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
 
 ["GOLD.0x005f323c".verification]
@@ -65970,9 +65970,9 @@ type = "int"
 name = "io_MouseRightBound"
 size = 4
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
-file = "src/Develop/Units/control/control.c"
+updated_by = "rename"
+updated_at = "2026-12-28T09:26:31+00:00"
+file = "src/Develop/Units/controls/controls.c"
 moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
 
 ["GOLD.0x005f3238".verification]
@@ -72568,9 +72568,9 @@ type = "int"
 name = "io_MouseBottomBound"
 size = 4
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
-file = "src/Develop/Units/control/control.c"
+updated_by = "rename"
+updated_at = "2026-12-28T09:26:31+00:00"
+file = "src/Develop/Units/controls/controls.c"
 moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
 
 ["GOLDDETL.0x0065efb8"]
@@ -72840,10 +72840,10 @@ name = "io_PolledLeftButtonPressed"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-19T06:50:21+00:00"
+updated_at = "2026-12-28T09:37:52+00:00"
 storage_kind = "alias"
-backing = "io_PolledCursorState"
-note = "4-byte interior view at offset 24 of io_PolledCursorState. The backing block is copied as 0x13 dwords and ends at io_MouseEventHandle. Owner remains unresolved."
+backing = "ctr_MouseIntern"
+note = "4-byte interior view at offset 24 of ctr_MouseIntern. The backing block is copied as 0x13 dwords and ends at io_MouseEventHandle. Owner remains unresolved."
 
 ["GOLDDETL.0x0064c398"]
 type = "char[8]"
@@ -75716,9 +75716,9 @@ type = "int"
 name = "io_MouseRightBound"
 size = 4
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
-file = "src/Develop/Units/control/control.c"
+updated_by = "rename"
+updated_at = "2026-12-28T09:26:31+00:00"
+file = "src/Develop/Units/controls/controls.c"
 moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
 
 ["GOLDDETL.0x0065efd4"]
@@ -75807,10 +75807,10 @@ name = "io_PolledLeftButtonClicked"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-19T06:50:16+00:00"
+updated_at = "2026-12-28T09:37:52+00:00"
 storage_kind = "alias"
-backing = "io_PolledCursorState"
-note = "4-byte interior view at offset 12 of io_PolledCursorState. The backing block is copied as 0x13 dwords and ends at io_MouseEventHandle. Owner remains unresolved."
+backing = "ctr_MouseIntern"
+note = "4-byte interior view at offset 12 of ctr_MouseIntern. The backing block is copied as 0x13 dwords and ends at io_MouseEventHandle. Owner remains unresolved."
 
 ["GOLDDETL.0x01474824"]
 type = "int"
@@ -75818,10 +75818,10 @@ name = "io_PolledRightButtonHeld"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-19T06:50:26+00:00"
+updated_at = "2026-12-28T09:37:52+00:00"
 storage_kind = "alias"
-backing = "io_PolledCursorState"
-note = "4-byte interior view at offset 36 of io_PolledCursorState. The backing block is copied as 0x13 dwords and ends at io_MouseEventHandle. Owner remains unresolved."
+backing = "ctr_MouseIntern"
+note = "4-byte interior view at offset 36 of ctr_MouseIntern. The backing block is copied as 0x13 dwords and ends at io_MouseEventHandle. Owner remains unresolved."
 
 ["GOLDDETL.0x00615938"]
 type = "float"
@@ -78429,10 +78429,10 @@ name = "io_PolledRightButtonReleased"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-19T06:50:24+00:00"
+updated_at = "2026-12-28T09:37:52+00:00"
 storage_kind = "alias"
-backing = "io_PolledCursorState"
-note = "4-byte interior view at offset 32 of io_PolledCursorState. The backing block is copied as 0x13 dwords and ends at io_MouseEventHandle. Owner remains unresolved."
+backing = "ctr_MouseIntern"
+note = "4-byte interior view at offset 32 of ctr_MouseIntern. The backing block is copied as 0x13 dwords and ends at io_MouseEventHandle. Owner remains unresolved."
 
 ["GOLDDETL.0x00661094"]
 type = "int"
@@ -78783,10 +78783,10 @@ name = "io_PolledLeftButtonHeld"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-19T06:50:19+00:00"
+updated_at = "2026-12-28T09:37:52+00:00"
 storage_kind = "alias"
-backing = "io_PolledCursorState"
-note = "4-byte interior view at offset 16 of io_PolledCursorState. The backing block is copied as 0x13 dwords and ends at io_MouseEventHandle. Owner remains unresolved."
+backing = "ctr_MouseIntern"
+note = "4-byte interior view at offset 16 of ctr_MouseIntern. The backing block is copied as 0x13 dwords and ends at io_MouseEventHandle. Owner remains unresolved."
 
 ["GOLDDETL.0x0147482c"]
 type = "int"
@@ -78794,10 +78794,10 @@ name = "io_PolledRightButtonPressed"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-19T06:50:29+00:00"
+updated_at = "2026-12-28T09:37:52+00:00"
 storage_kind = "alias"
-backing = "io_PolledCursorState"
-note = "4-byte interior view at offset 44 of io_PolledCursorState. The backing block is copied as 0x13 dwords and ends at io_MouseEventHandle. Owner remains unresolved."
+backing = "ctr_MouseIntern"
+note = "4-byte interior view at offset 44 of ctr_MouseIntern. The backing block is copied as 0x13 dwords and ends at io_MouseEventHandle. Owner remains unresolved."
 
 ["GOLDTL.0x00772880"]
 type = "float[3]"
@@ -81793,12 +81793,12 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x005f3234"]
 type = "int"
-name = "io_MouseSensitivityLevel"
+name = "MouseSpeed"
 size = 4
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
-file = "src/Develop/Units/control/control.c"
+updated_by = "rename"
+updated_at = "2026-12-28T09:31:34+00:00"
+file = "src/Develop/Units/controls/controls.c"
 moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
 
 ["GOLD.0x005f3234".verification]
@@ -91745,21 +91745,21 @@ definition_hash = "919285b2c4519a575579d037c42a1f8be9cd9675fd807826c7a27f35202c6
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x006310c4"]
 type = "int"
-name = "io_SwapMouseButtonsFlag"
+name = "ctr_SwapMouseButtons"
 size = 4
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_at = "2026-12-28T10:18:44+00:00"
+status = "EXACT"
 
 ["GOLD.0x006310c4".verification]
-status = "DISPLACED"
+status = "EXACT"
 writer = "verify"
-input_hash = "967f257d3fd037e473820da2f35257deab46c204d2572346e7f708c60dba33b2"
+input_hash = "3b3e9896246399d72be7e09c88e1535b2ee118a574357ee465c17a0788a605ef"
 definition_hash = "c0ce8d00de986803e6488ec8b35657ca8d5f681042ac58a6ba6db9df8f2c9bbc"
-built_va = "0x748c74"
+built_va = "0x6310c4"
 placement_method = "link-symbol"
-measured_at = "2026-12-17T23:57:08+00:00"
+measured_at = "2026-12-28T10:18:44+00:00"
 ["GOLD.0x00631140"]
 type = "unsigned short"
 name = "d3sndw_SlotCount"
@@ -100018,11 +100018,11 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x01461440"]
 type = "char[8192]"
-name = "err_MessageBuffer"
+name = "err_Buffer"
 size = 8192
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-24T22:59:56+00:00"
+updated_at = "2026-12-28T09:34:08+00:00"
 storage_kind = "object"
 file = "src/Develop/Units/Error/Error.c"
 
@@ -100288,30 +100288,28 @@ definition_hash = "af90f4c3eb7a4edd99b262e813208706ad1ad9234154d2a95d7a4ecaaa240
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x01467dc0"]
 type = "unsigned short[256]"
-name = "io_KeyTranslateTable"
+name = "ctr_KeyMap"
 size = 512
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_at = "2026-12-28T10:18:44+00:00"
+status = "VERIFIED"
 
 ["GOLD.0x01467dc0".verification]
-status = "DISPLACED"
+status = "VERIFIED"
 writer = "verify"
-input_hash = "dda714f9f23f2d4b5365259709901d56421959cae1dc3a6ea8fcef1719f8c74a"
+input_hash = "9a973218c382eab75b994e0790b113ad730dae06e2aed657e87c1806949dcdd2"
 definition_hash = "823c0b30bd0dd8163c8cca2fad81dfc603d3794c573df7a35f049b8aaf8794c6"
-built_va = "0x748bd8"
-placement_method = "link-symbol"
-measured_at = "2026-12-17T23:57:08+00:00"
+measured_at = "2026-12-28T10:18:44+00:00"
 ["GOLD.0x014681d8"]
 type = "char"
 name = "d2_KanoneShiftSpeedKey"
 size = 1
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T02:42:08+00:00"
+updated_at = "2026-12-28T09:37:52+00:00"
 storage_kind = "alias"
-backing = "io_KeyDownTable"
+backing = "ctr_KeyDown"
 
 ["GOLD.0x014681d8".verification]
 status = "DISPLACED"
@@ -100327,9 +100325,9 @@ name = "d2_KanoneFireKeyPending"
 size = 1
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T02:42:08+00:00"
+updated_at = "2026-12-28T09:37:52+00:00"
 storage_kind = "alias"
-backing = "io_KeyDownTable"
+backing = "ctr_KeyDown"
 
 ["GOLD.0x014681f2".verification]
 status = "DISPLACED"
@@ -100345,9 +100343,9 @@ name = "main_DemoRecordTriggerFlag"
 size = 1
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T02:42:08+00:00"
+updated_at = "2026-12-28T09:37:52+00:00"
 storage_kind = "alias"
-backing = "io_KeyDownTable"
+backing = "ctr_KeyDown"
 
 ["GOLD.0x014681f8".verification]
 status = "DISPLACED"
@@ -100363,9 +100361,9 @@ name = "io_UpKeyDown"
 size = 1
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T02:42:08+00:00"
+updated_at = "2026-12-28T09:37:52+00:00"
 storage_kind = "alias"
-backing = "io_KeyDownTable"
+backing = "ctr_KeyDown"
 
 ["GOLD.0x01468288".verification]
 status = "DISPLACED"
@@ -100381,9 +100379,9 @@ name = "io_LeftKeyDown"
 size = 1
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T02:42:08+00:00"
+updated_at = "2026-12-28T09:37:52+00:00"
 storage_kind = "alias"
-backing = "io_KeyDownTable"
+backing = "ctr_KeyDown"
 
 ["GOLD.0x0146828b".verification]
 status = "DISPLACED"
@@ -100399,9 +100397,9 @@ name = "io_RightKeyDown"
 size = 1
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T02:42:08+00:00"
+updated_at = "2026-12-28T09:37:52+00:00"
 storage_kind = "alias"
-backing = "io_KeyDownTable"
+backing = "ctr_KeyDown"
 
 ["GOLD.0x0146828d".verification]
 status = "DISPLACED"
@@ -100417,9 +100415,9 @@ name = "io_DownKeyDown"
 size = 1
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T02:42:08+00:00"
+updated_at = "2026-12-28T09:37:52+00:00"
 storage_kind = "alias"
-backing = "io_KeyDownTable"
+backing = "ctr_KeyDown"
 
 ["GOLD.0x01468290".verification]
 status = "DISPLACED"
@@ -100518,11 +100516,11 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x014eaaf0"]
 type = "struct NT_SOCKADDR_IN"
-name = "nt_BroadcastBindAddress"
+name = "bc_saUdpCli"
 size = 16
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-27T02:30:02+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T09:31:34+00:00"
 storage_kind = "object"
 
 ["GOLD.0x014eaaf0".verification]
@@ -103830,12 +103828,12 @@ placement_method = "link-symbol"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x006772b8"]
 type = "int"
-name = "io_MouseSensitivityLevel"
+name = "MouseSpeed"
 size = 4
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
-file = "src/Develop/Units/control/control.c"
+updated_at = "2026-12-28T10:18:44+00:00"
+file = "src/Develop/Units/controls/controls.c"
 moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
 status = "EXACT"
 
@@ -103853,8 +103851,8 @@ name = "CursorOsBypass"
 size = 4
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
-file = "src/Develop/Units/control/control.c"
+updated_at = "2026-12-28T10:18:44+00:00"
+file = "src/Develop/Units/controls/controls.c"
 moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
 status = "EXACT"
 
@@ -116489,11 +116487,11 @@ placement_method = "link-symbol"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x006b5c94"]
 type = "int"
-name = "io_SwapMouseButtonsFlag"
+name = "ctr_SwapMouseButtons"
 size = 4
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T10:18:44+00:00"
 status = "EXACT"
 
 ["GOLDTL.0x006b5c94".verification]
@@ -127069,11 +127067,11 @@ placement_method = "link-symbol"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x014cc600"]
 type = "char[8192]"
-name = "err_MessageBuffer"
+name = "err_Buffer"
 size = 8192
 section = ".bss"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T10:18:44+00:00"
 storage_kind = "object"
 file = "src/Develop/Units/Error/Error.c"
 status = "EXACT"
@@ -127491,27 +127489,27 @@ name = "io_MouseWheelDelta"
 size = 2
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T10:18:44+00:00"
 storage_kind = "alias"
-backing = "io_ActiveInputState"
-note = "Two-byte interior view at offset 4 of io_ActiveInputState. The backing block is copied as 0x13 dwords. Owner remains unresolved."
+backing = "ctr_MouseTmp"
+note = "Two-byte interior view at offset 4 of ctr_MouseTmp. The backing block is copied as 0x13 dwords. Owner remains unresolved."
 status = "EXACT"
 
 ["GOLDTL.0x014ce924".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "297263adbf13c7a3946506c180c31f239d41812888d9aca05fcc31c421e77ab9"
-definition_hash = "c496d822e4ea9bc6cd49535fd8880f795624a42501c58a43e6b6ae91674166ab"
+input_hash = "27e8013ddfb2c46c1c9ee784a093779927cab8656d3038f785dd83fa80f6afa3"
+definition_hash = "d2fefc6e6f1c4b924a7d437cf0dda8211cec149cb80f0159f789aeed54248806"
 built_va = "0x14ce924"
 placement_method = "identical-image"
-measured_at = "2026-12-27T09:46:26+00:00"
+measured_at = "2026-12-28T10:18:44+00:00"
 ["GOLDTL.0x014cf300"]
 type = "unsigned short[256]"
-name = "io_KeyTranslateTable"
+name = "ctr_KeyMap"
 size = 512
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T10:18:44+00:00"
 status = "EXACT"
 
 ["GOLDTL.0x014cf300".verification]
@@ -127528,133 +127526,133 @@ name = "d2_KanoneShiftSpeedKey"
 size = 1
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T10:18:44+00:00"
 storage_kind = "alias"
-backing = "io_KeyDownTable"
+backing = "ctr_KeyDown"
 status = "EXACT"
 
 ["GOLDTL.0x014cf718".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "2e30fe1bf9ac68d55e29027ccd832e26cc5d7cfac024345fdaa639b5ae8822f9"
-definition_hash = "88128d2acd108b2b0a29d3c0447f27ff8d2bf8b9f42313d584e5e963eda65774"
+input_hash = "ff4109f3cb7c0f5b9ff877239037f64a0dbe74cfddad3866ce59979498433bd1"
+definition_hash = "8f5b59f585f4b6bd9b3c0bbb8a53a03c7a9d48b1ff9ef5906e63ce176a1639ca"
 built_va = "0x14cf718"
 placement_method = "identical-image"
-measured_at = "2026-12-27T09:46:26+00:00"
+measured_at = "2026-12-28T10:18:44+00:00"
 ["GOLDTL.0x014cf732"]
 type = "char"
 name = "d2_KanoneFireKeyPending"
 size = 1
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T10:18:44+00:00"
 storage_kind = "alias"
-backing = "io_KeyDownTable"
+backing = "ctr_KeyDown"
 status = "EXACT"
 
 ["GOLDTL.0x014cf732".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "a1428d45007bdd12b6db9580df87ae1adcb2aa98d2e5d638e361effcfa34ad8d"
-definition_hash = "6a0d93db21687bb0aaa5c606d00210152e369e7a80bfe4d67e097a24e8a212cc"
+input_hash = "8e61b80c1929ae0bd1cfe9d5c99c2fc87a7392ff4386839325cf7d59fe620e2a"
+definition_hash = "f4cf13b9eaec5ff05cecfae122d38ec175283c2c0896740655448e9370a12d36"
 built_va = "0x14cf732"
 placement_method = "identical-image"
-measured_at = "2026-12-27T09:46:26+00:00"
+measured_at = "2026-12-28T10:18:44+00:00"
 ["GOLDTL.0x014cf738"]
 type = "char"
 name = "main_DemoRecordTriggerFlag"
 size = 1
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T10:18:44+00:00"
 storage_kind = "alias"
-backing = "io_KeyDownTable"
+backing = "ctr_KeyDown"
 status = "EXACT"
 
 ["GOLDTL.0x014cf738".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "2e0f91288cd8fd11396c92021dace34e9a6f4681aadcae44a198dcf0317eac7b"
-definition_hash = "96bef6868fed652a3e493476cc294919fd6b4166159e99b58f906960113e1b2c"
+input_hash = "d3269fa41d79d49eb79f82595bff4e0b59d1319a57bfc7e47a3b56ac73d697cd"
+definition_hash = "f2a71bd5534f0d7af79f6edefc8c8f5dd79eb62ca60f170bdc40c5dbe248c02f"
 built_va = "0x14cf738"
 placement_method = "identical-image"
-measured_at = "2026-12-27T09:46:26+00:00"
+measured_at = "2026-12-28T10:18:44+00:00"
 ["GOLDTL.0x014cf7c8"]
 type = "unsigned char"
 name = "io_UpKeyDown"
 size = 1
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T10:18:44+00:00"
 storage_kind = "alias"
-backing = "io_KeyDownTable"
+backing = "ctr_KeyDown"
 status = "EXACT"
 
 ["GOLDTL.0x014cf7c8".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "428b538813144e9136fd8c1956fb1757df9da833e85614a2c28b0d4f6ad8f77f"
-definition_hash = "aa96979c7e6d33baa5e9b16796bc7ab83e7e536b64969e9f7c61af4e3e737db0"
+input_hash = "358975dee5568a6f642ccaec1ad277cc906c4de121f7ac73787ae986bdad791e"
+definition_hash = "9acec1f596010db2547b3de0f515da622625bb77b66ef2980abee4ffa0c384ce"
 built_va = "0x14cf7c8"
 placement_method = "identical-image"
-measured_at = "2026-12-27T09:46:26+00:00"
+measured_at = "2026-12-28T10:18:44+00:00"
 ["GOLDTL.0x014cf7cb"]
 type = "unsigned char"
 name = "io_LeftKeyDown"
 size = 1
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T10:18:44+00:00"
 storage_kind = "alias"
-backing = "io_KeyDownTable"
+backing = "ctr_KeyDown"
 status = "EXACT"
 
 ["GOLDTL.0x014cf7cb".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "f96e507cf644c117b317129f1ecdd5ee37493d5b78a7f5ca51507c436c932b54"
-definition_hash = "f9c8398d5f44e4001fe08e15f9b996ebea3a12e573a7e6970cb5880f6502c4a6"
+input_hash = "3ae3e03479d71e4ba94361b4a48432dc0aec622ba782332a722f8172eb3e2a9e"
+definition_hash = "bda4d8082c7310c77d1780ac9a2c52c8a987b380b2b79331123eebff0ddafd0a"
 built_va = "0x14cf7cb"
 placement_method = "identical-image"
-measured_at = "2026-12-27T09:46:26+00:00"
+measured_at = "2026-12-28T10:18:44+00:00"
 ["GOLDTL.0x014cf7cd"]
 type = "unsigned char"
 name = "io_RightKeyDown"
 size = 1
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T10:18:44+00:00"
 storage_kind = "alias"
-backing = "io_KeyDownTable"
+backing = "ctr_KeyDown"
 status = "EXACT"
 
 ["GOLDTL.0x014cf7cd".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "d5321f1f142a1c4f8751cf2fd09b5e83391060544dbc80410c3c2aec6465d5ce"
-definition_hash = "8ee869e664c95d42326758a793da5abbb7bbede30d05d9a6aceb7dacb7f13cc0"
+input_hash = "c6a72f4199813c5936970dfb769a526d9b9afa7c4ac6fe99c14864f44309707f"
+definition_hash = "440b07ff548d160f481ed0d694ae55c65782836337611863358d56690767c4a7"
 built_va = "0x14cf7cd"
 placement_method = "identical-image"
-measured_at = "2026-12-27T09:46:26+00:00"
+measured_at = "2026-12-28T10:18:44+00:00"
 ["GOLDTL.0x014cf7d0"]
 type = "unsigned char"
 name = "io_DownKeyDown"
 size = 1
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T10:18:44+00:00"
 storage_kind = "alias"
-backing = "io_KeyDownTable"
+backing = "ctr_KeyDown"
 status = "EXACT"
 
 ["GOLDTL.0x014cf7d0".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "c38b7e4472018a15751376f25bfa3661e610e1722237f2747f1951a94dbfb4af"
-definition_hash = "f3eb2ea6074d77a8642a8586196ff46573e0349762319c80ef101c7ec328f91b"
+input_hash = "90dd34dadc5d61d706814f43cdbf4899b438ed633da043c3c6f2c20f6e7b14f5"
+definition_hash = "34e2130d1b6ab8c4af9e919abc0faaa4825272f139e5ee730570c0fe7909b8ad"
 built_va = "0x14cf7d0"
 placement_method = "identical-image"
-measured_at = "2026-12-27T09:46:26+00:00"
+measured_at = "2026-12-28T10:18:44+00:00"
 ["GOLDTL.0x014cfb60"]
 type = "EMITTER_CONFIG"
 name = "evt_DefaultEmitterConfig"
@@ -127779,11 +127777,11 @@ placement_method = "identical-image"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x01552010"]
 type = "struct NT_SOCKADDR_IN"
-name = "nt_BroadcastBindAddress"
+name = "bc_saUdpCli"
 size = 16
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T10:18:44+00:00"
 storage_kind = "object"
 status = "EXACT"
 
@@ -129373,12 +129371,12 @@ moved_from = "src/Develop/Units/cmd/cmd_snd.c"
 
 ["GOLDDETL.0x00622224"]
 type = "int"
-name = "io_MouseSensitivityLevel"
+name = "MouseSpeed"
 size = 4
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
-file = "src/Develop/Units/control/control.c"
+updated_by = "rename"
+updated_at = "2026-12-28T09:31:34+00:00"
+file = "src/Develop/Units/controls/controls.c"
 moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
 
 ["GOLDDETL.0x00622230"]
@@ -129386,9 +129384,9 @@ type = "int"
 name = "CursorOsBypass"
 size = 4
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
-file = "src/Develop/Units/control/control.c"
+updated_by = "rename"
+updated_at = "2026-12-28T09:26:31+00:00"
+file = "src/Develop/Units/controls/controls.c"
 moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
 
 ["GOLDDETL.0x0062246c"]
@@ -135256,11 +135254,11 @@ updated_at = "2026-12-04T15:20:32+00:00"
 
 ["GOLDDETL.0x0065efb4"]
 type = "int"
-name = "io_SwapMouseButtonsFlag"
+name = "ctr_SwapMouseButtons"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T09:31:34+00:00"
 
 ["GOLDDETL.0x0065f038"]
 type = "unsigned short"
@@ -140240,11 +140238,11 @@ file = "src/Develop/Units/m_alloc/m_alloc.c"
 
 ["GOLDDETL.0x01471500"]
 type = "char[8192]"
-name = "err_MessageBuffer"
+name = "err_Buffer"
 size = 8192
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-24T23:00:11+00:00"
+updated_at = "2026-12-28T09:34:08+00:00"
 storage_kind = "object"
 file = "src/Develop/Units/Error/Error.c"
 
@@ -140440,18 +140438,18 @@ name = "io_MouseWheelDelta"
 size = 2
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-19T06:50:08+00:00"
+updated_at = "2026-12-28T09:37:52+00:00"
 storage_kind = "alias"
-backing = "io_ActiveInputState"
-note = "2-byte interior view at offset 4 of io_ActiveInputState. The backing block is copied as 0x13 dwords. Owner remains unresolved."
+backing = "ctr_MouseTmp"
+note = "2-byte interior view at offset 4 of ctr_MouseTmp. The backing block is copied as 0x13 dwords. Owner remains unresolved."
 
 ["GOLDDETL.0x01474200"]
 type = "unsigned short[256]"
-name = "io_KeyTranslateTable"
+name = "ctr_KeyMap"
 size = 512
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-28T09:37:52+00:00"
 
 ["GOLDDETL.0x01474618"]
 type = "char"
@@ -140459,9 +140457,9 @@ name = "d2_KanoneShiftSpeedKey"
 size = 1
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T02:42:31+00:00"
+updated_at = "2026-12-28T09:37:52+00:00"
 storage_kind = "alias"
-backing = "io_KeyDownTable"
+backing = "ctr_KeyDown"
 
 ["GOLDDETL.0x01474632"]
 type = "char"
@@ -140469,9 +140467,9 @@ name = "d2_KanoneFireKeyPending"
 size = 1
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T02:42:31+00:00"
+updated_at = "2026-12-28T09:37:52+00:00"
 storage_kind = "alias"
-backing = "io_KeyDownTable"
+backing = "ctr_KeyDown"
 
 ["GOLDDETL.0x01474638"]
 type = "char"
@@ -140479,9 +140477,9 @@ name = "main_DemoRecordTriggerFlag"
 size = 1
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T02:42:31+00:00"
+updated_at = "2026-12-28T09:37:52+00:00"
 storage_kind = "alias"
-backing = "io_KeyDownTable"
+backing = "ctr_KeyDown"
 
 ["GOLDDETL.0x014746c8"]
 type = "unsigned char"
@@ -140489,9 +140487,9 @@ name = "io_UpKeyDown"
 size = 1
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T02:42:31+00:00"
+updated_at = "2026-12-28T09:37:52+00:00"
 storage_kind = "alias"
-backing = "io_KeyDownTable"
+backing = "ctr_KeyDown"
 
 ["GOLDDETL.0x014746cb"]
 type = "unsigned char"
@@ -140499,9 +140497,9 @@ name = "io_LeftKeyDown"
 size = 1
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T02:42:31+00:00"
+updated_at = "2026-12-28T09:37:52+00:00"
 storage_kind = "alias"
-backing = "io_KeyDownTable"
+backing = "ctr_KeyDown"
 
 ["GOLDDETL.0x014746cd"]
 type = "unsigned char"
@@ -140509,9 +140507,9 @@ name = "io_RightKeyDown"
 size = 1
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T02:42:31+00:00"
+updated_at = "2026-12-28T09:37:52+00:00"
 storage_kind = "alias"
-backing = "io_KeyDownTable"
+backing = "ctr_KeyDown"
 
 ["GOLDDETL.0x014746d0"]
 type = "unsigned char"
@@ -140519,9 +140517,9 @@ name = "io_DownKeyDown"
 size = 1
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T02:42:31+00:00"
+updated_at = "2026-12-28T09:37:52+00:00"
 storage_kind = "alias"
-backing = "io_KeyDownTable"
+backing = "ctr_KeyDown"
 
 ["GOLDDETL.0x01474a60"]
 type = "EMITTER_CONFIG"
@@ -140576,11 +140574,11 @@ updated_at = "2026-12-04T15:20:32+00:00"
 
 ["GOLDDETL.0x014f6f30"]
 type = "struct NT_SOCKADDR_IN"
-name = "nt_BroadcastBindAddress"
+name = "bc_saUdpCli"
 size = 16
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-27T02:30:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T09:31:34+00:00"
 storage_kind = "object"
 
 ["SERVERDE.0x10024330"]
@@ -140914,13 +140912,13 @@ writer = "verify"
 measured_at = "2026-12-15T16:01:49+00:00"
 ["SERVERDE.0x10026040"]
 type = "int[3]"
-name = "g_log_level_table"
+name = "err_Channels"
 size = 12
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-05T06:27:04+00:00"
+updated_at = "2026-12-28T10:18:44+00:00"
 storage_kind = "object"
-link_symbol = "_g_log_level_table"
+link_symbol = "_err_Channels"
 file = "src/Develop/Units/Error/Error.c"
 kind = "GLOBAL"
 note = "Owned by src/Develop/Units/Error/Error.c (obj:Error.c.obj .data, _g_log_level_table, 12 B). Referenced by 3 German reloc(s) (first 0x1000264c)."
@@ -140929,20 +140927,20 @@ status = "EXACT"
 ["SERVERDE.0x10026040".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "12cea5f4448a67f2a172d18a6d2eaa710ba37987606f45f571386669a1457626"
-definition_hash = "c61f814292f99e8e785f7a65eb08067da8290371db4346e20910311bf8efa380"
+input_hash = "9d215a1373b57a241a590cfd53f56ae48307e14ba2b320baa31c9a436fbc703e"
+definition_hash = "a3a8ee49e3f6a1ee892272c7b9ac0b6535227f0dc750b4cbae15aba96f087ff4"
 built_va = "0x10026040"
 placement_method = "link-symbol"
-measured_at = "2026-12-05T06:27:04+00:00"
+measured_at = "2026-12-28T10:18:44+00:00"
 ["SERVERDE.0x10026050"]
 type = "char[96]"
-name = "g_log_format_table"
+name = "err_ChnNames"
 size = 96
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-05T06:27:04+00:00"
+updated_at = "2026-12-28T10:18:44+00:00"
 storage_kind = "object"
-link_symbol = "_g_log_format_table"
+link_symbol = "_err_ChnNames"
 file = "src/Develop/Units/Error/Error.c"
 kind = "GLOBAL"
 note = "Owned by src/Develop/Units/Error/Error.c (obj:Error.c.obj .data, _g_log_format_table, 96 B). Referenced by 2 German reloc(s) (first 0x1000265e)."
@@ -140951,11 +140949,11 @@ status = "EXACT"
 ["SERVERDE.0x10026050".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "677578e5102484f3969d32b7f7f7b98f9d0268d0cd6faf03b3771afbe73a5d50"
-definition_hash = "1d2ff2a2daf067df60dd3a393b85e4f9eddfaa0282b0a60c587e69583326df9a"
+input_hash = "00e0058d57cf985c13e28d9c37fe230d466404f5626452832878df09340154e6"
+definition_hash = "8a2876e76699bfb12ebbbbc354cdd99d6b8eded113d1353e1b3ddfb3c95380d3"
 built_va = "0x10026050"
 placement_method = "link-symbol"
-measured_at = "2026-12-05T06:27:04+00:00"
+measured_at = "2026-12-28T10:18:44+00:00"
 ["SERVERDE.0x100260b0"]
 type = "char[2]"
 name = "str_newline"
@@ -141810,11 +141808,11 @@ placement_method = "identical-image"
 measured_at = "2026-12-26T06:15:42+00:00"
 ["SERVERDE.0x11760cc0"]
 type = "char[8192]"
-name = "err_MessageBuffer"
+name = "err_Buffer"
 size = 8192
 section = ".bss"
 updated_by = "verify"
-updated_at = "2026-12-24T23:23:04+00:00"
+updated_at = "2026-12-28T10:18:44+00:00"
 storage_kind = "object"
 link_symbol = "_g_log_message_buffer"
 file = "src/bss_layout/bss_late.c"
@@ -176098,13 +176096,13 @@ storage_kind = "literal"
 link_symbol = "??_C@_04DCMN@?$CFs?$CFs?$AA@"
 
 ["GOLDDE.0x005f3234"]
-name = "io_MouseSensitivityLevel"
+name = "MouseSpeed"
 type = "int"
 size = 4
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
-file = "src/Develop/Units/control/control.c"
+updated_by = "rename"
+updated_at = "2026-12-28T09:31:34+00:00"
+file = "src/Develop/Units/controls/controls.c"
 moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
 
 ["GOLDDE.0x005f3238"]
@@ -176112,9 +176110,9 @@ name = "io_MouseRightBound"
 type = "int"
 size = 4
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
-file = "src/Develop/Units/control/control.c"
+updated_by = "rename"
+updated_at = "2026-12-28T09:26:31+00:00"
+file = "src/Develop/Units/controls/controls.c"
 moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
 
 ["GOLDDE.0x005f323c"]
@@ -176122,9 +176120,9 @@ name = "io_MouseBottomBound"
 type = "int"
 size = 4
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
-file = "src/Develop/Units/control/control.c"
+updated_by = "rename"
+updated_at = "2026-12-28T09:26:31+00:00"
+file = "src/Develop/Units/controls/controls.c"
 moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
 
 ["GOLDDE.0x005f3240"]
@@ -176134,9 +176132,9 @@ size = 4
 section = ".data"
 kind = "GLOBAL"
 storage_kind = "object"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
-file = "src/Develop/Units/control/control.c"
+updated_by = "rename"
+updated_at = "2026-12-28T09:26:31+00:00"
+file = "src/Develop/Units/controls/controls.c"
 moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
 
 ["GOLDDE.0x005f3244"]
@@ -176365,24 +176363,24 @@ file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
 
 ["GOLDDE.0x005f6d48"]
-name = "g_log_level_table"
+name = "err_Channels"
 type = "int[12]"
 size = 48
 section = ".data"
 kind = "DATA"
-updated_by = "data"
-updated_at = "2026-12-24T23:00:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T09:31:34+00:00"
 storage_kind = "object"
 file = "src/Develop/Units/Error/Error.c"
 
 ["GOLDDE.0x005f6d78"]
-name = "g_log_format_table"
+name = "err_ChnNames"
 type = "char[12][32]"
 size = 384
 section = ".data"
 kind = "DATA"
-updated_by = "data"
-updated_at = "2026-12-24T23:00:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T09:31:34+00:00"
 storage_kind = "object"
 file = "src/Develop/Units/Error/Error.c"
 
@@ -185158,12 +185156,12 @@ updated_by = "data"
 updated_at = "2026-12-22T13:02:14+00:00"
 
 ["GOLDDE.0x006310c4"]
-name = "io_SwapMouseButtonsFlag"
+name = "ctr_SwapMouseButtons"
 type = "int"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T09:31:34+00:00"
 
 ["GOLDDE.0x006310c8"]
 name = "io_LeftClickDownTick"
@@ -193627,12 +193625,12 @@ storage_kind = "object"
 file = "src/Develop/Units/m_alloc/m_alloc.c"
 
 ["GOLDDE.0x01461440"]
-name = "err_MessageBuffer"
+name = "err_Buffer"
 type = "char[8192]"
 size = 8192
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-24T23:00:01+00:00"
+updated_at = "2026-12-28T09:34:08+00:00"
 storage_kind = "object"
 file = "src/Develop/Units/Error/Error.c"
 
@@ -193980,12 +193978,12 @@ updated_by = "data"
 updated_at = "2026-12-22T13:02:14+00:00"
 
 ["GOLDDE.0x01467dc0"]
-name = "io_KeyTranslateTable"
+name = "ctr_KeyMap"
 type = "unsigned short[256]"
 size = 512
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-28T09:37:52+00:00"
 
 ["GOLDDE.0x014681d8"]
 name = "d2_KanoneShiftSpeedKey"
@@ -193993,9 +193991,9 @@ type = "char"
 size = 1
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T02:42:22+00:00"
+updated_at = "2026-12-28T09:37:52+00:00"
 storage_kind = "alias"
-backing = "io_KeyDownTable"
+backing = "ctr_KeyDown"
 
 ["GOLDDE.0x014681ea"]
 name = "io_ShiftKeyDown"
@@ -194004,9 +194002,9 @@ size = 1
 section = ".data"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-24T02:42:22+00:00"
+updated_at = "2026-12-28T09:37:52+00:00"
 storage_kind = "alias"
-backing = "io_KeyDownTable"
+backing = "ctr_KeyDown"
 
 ["GOLDDE.0x014681f2"]
 name = "d2_KanoneFireKeyPending"
@@ -194014,9 +194012,9 @@ type = "char"
 size = 1
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T02:42:22+00:00"
+updated_at = "2026-12-28T09:37:52+00:00"
 storage_kind = "alias"
-backing = "io_KeyDownTable"
+backing = "ctr_KeyDown"
 
 ["GOLDDE.0x014681f8"]
 name = "main_DemoRecordTriggerFlag"
@@ -194024,9 +194022,9 @@ type = "char"
 size = 1
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T02:42:22+00:00"
+updated_at = "2026-12-28T09:37:52+00:00"
 storage_kind = "alias"
-backing = "io_KeyDownTable"
+backing = "ctr_KeyDown"
 
 ["GOLDDE.0x01468288"]
 name = "io_UpKeyDown"
@@ -194034,9 +194032,9 @@ type = "unsigned char"
 size = 1
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T02:42:22+00:00"
+updated_at = "2026-12-28T09:37:52+00:00"
 storage_kind = "alias"
-backing = "io_KeyDownTable"
+backing = "ctr_KeyDown"
 
 ["GOLDDE.0x0146828b"]
 name = "io_LeftKeyDown"
@@ -194044,9 +194042,9 @@ type = "unsigned char"
 size = 1
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T02:42:22+00:00"
+updated_at = "2026-12-28T09:37:52+00:00"
 storage_kind = "alias"
-backing = "io_KeyDownTable"
+backing = "ctr_KeyDown"
 
 ["GOLDDE.0x0146828d"]
 name = "io_RightKeyDown"
@@ -194054,9 +194052,9 @@ type = "unsigned char"
 size = 1
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T02:42:22+00:00"
+updated_at = "2026-12-28T09:37:52+00:00"
 storage_kind = "alias"
-backing = "io_KeyDownTable"
+backing = "ctr_KeyDown"
 
 ["GOLDDE.0x01468290"]
 name = "io_DownKeyDown"
@@ -194064,9 +194062,9 @@ type = "unsigned char"
 size = 1
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T02:42:22+00:00"
+updated_at = "2026-12-28T09:37:52+00:00"
 storage_kind = "alias"
-backing = "io_KeyDownTable"
+backing = "ctr_KeyDown"
 
 ["GOLDDE.0x014683c0"]
 name = "io_PolledCursorX"
@@ -194240,23 +194238,23 @@ updated_by = "data"
 updated_at = "2026-12-22T13:02:14+00:00"
 
 ["GOLDDE.0x014eaae0"]
-name = "nt_BroadcastAddr"
+name = "bc_saUdpServ"
 type = "struct NT_SOCKADDR_IN"
 size = 16
 section = ".data"
 kind = "GLOBAL"
 storage_kind = "object"
-updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T09:31:34+00:00"
 
 ["GOLDDE.0x014eaaf0"]
-name = "nt_BroadcastBindAddress"
+name = "bc_saUdpCli"
 type = "struct NT_SOCKADDR_IN"
 size = 16
 section = ".data"
 storage_kind = "object"
-updated_by = "data"
-updated_at = "2026-12-27T02:30:17+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T09:31:34+00:00"
 
 ["GOLD.0x0060f0f8"]
 type = "int"
@@ -202530,75 +202528,75 @@ updated_by = "data"
 updated_at = "2026-12-26T04:47:20+00:00"
 
 ["GOLD.0x01467440"]
-name = "io_QueuedInputStates"
+name = "ctr_MouseEvent"
 type = "char[32][76]"
 size = 2432
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:53:07+00:00"
+updated_at = "2026-12-28T09:37:52+00:00"
 
 ["GOLD.0x01467488"]
 name = "io_QueuedInputFirstPending"
 type = "int"
 size = 4
 storage_kind = "alias"
-backing = "io_QueuedInputStates"
+backing = "ctr_MouseEvent"
 updated_by = "data"
-updated_at = "2026-12-26T04:47:20+00:00"
+updated_at = "2026-12-28T09:37:52+00:00"
 
 ["GOLD.0x01467dbc"]
 name = "io_QueuedInputLastPending"
 type = "int"
 size = 4
 storage_kind = "alias"
-backing = "io_QueuedInputStates"
+backing = "ctr_MouseEvent"
 updated_by = "data"
-updated_at = "2026-12-26T04:47:20+00:00"
+updated_at = "2026-12-28T09:37:52+00:00"
 
 ["GOLD.0x014681c1"]
 name = "g_14cf701"
 type = "unsigned char"
 size = 1
 storage_kind = "alias"
-backing = "io_KeyDownTable"
+backing = "ctr_KeyDown"
 updated_by = "data"
-updated_at = "2026-12-24T02:42:08+00:00"
+updated_at = "2026-12-28T09:37:52+00:00"
 
 ["GOLD.0x014681cf"]
 name = "io_TabKeyDown"
 type = "char"
 size = 1
 storage_kind = "alias"
-backing = "io_KeyDownTable"
+backing = "ctr_KeyDown"
 updated_by = "data"
-updated_at = "2026-12-24T02:42:08+00:00"
+updated_at = "2026-12-28T09:37:52+00:00"
 
 ["GOLD.0x014681dd"]
 name = "io_LeftControlKeyDown"
 type = "char"
 size = 1
 storage_kind = "alias"
-backing = "io_KeyDownTable"
+backing = "ctr_KeyDown"
 updated_by = "data"
-updated_at = "2026-12-24T02:42:08+00:00"
+updated_at = "2026-12-28T09:37:52+00:00"
 
 ["GOLD.0x014681de"]
 name = "g_14cf71e"
 type = "unsigned char"
 size = 1
 storage_kind = "alias"
-backing = "io_KeyDownTable"
+backing = "ctr_KeyDown"
 updated_by = "data"
-updated_at = "2026-12-24T02:42:08+00:00"
+updated_at = "2026-12-28T09:37:52+00:00"
 
 ["GOLD.0x014681f6"]
 name = "g_14681f6"
 type = "char"
 size = 1
 storage_kind = "alias"
-backing = "io_KeyDownTable"
+backing = "ctr_KeyDown"
 updated_by = "data"
-updated_at = "2026-12-24T02:42:08+00:00"
+updated_at = "2026-12-28T09:37:52+00:00"
 
 ["GOLD.0x014686e0"]
 name = "ch_WalkPathCells"
@@ -208230,12 +208228,12 @@ updated_by = "data"
 updated_at = "2026-12-26T04:28:35+00:00"
 
 ["GOLDTL.0x014ce980"]
-name = "io_QueuedInputStates"
+name = "ctr_MouseEvent"
 type = "char[32][76]"
 size = 2432
 section = ".bss"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T10:18:44+00:00"
 status = "EXACT"
 
 ["GOLDTL.0x014ce980".verification]
@@ -208251,54 +208249,54 @@ name = "io_QueuedInputFirstPending"
 type = "int"
 size = 4
 storage_kind = "alias"
-backing = "io_QueuedInputStates"
+backing = "ctr_MouseEvent"
 updated_by = "data"
-updated_at = "2026-12-26T04:47:15+00:00"
+updated_at = "2026-12-28T09:37:52+00:00"
 
 ["GOLDTL.0x014cf2fc"]
 name = "io_QueuedInputLastPending"
 type = "int"
 size = 4
 storage_kind = "alias"
-backing = "io_QueuedInputStates"
+backing = "ctr_MouseEvent"
 updated_by = "data"
-updated_at = "2026-12-26T04:47:15+00:00"
+updated_at = "2026-12-28T09:37:52+00:00"
 
 ["GOLDTL.0x014cf701"]
 name = "g_14cf701"
 type = "unsigned char"
 size = 1
 storage_kind = "alias"
-backing = "io_KeyDownTable"
+backing = "ctr_KeyDown"
 updated_by = "data"
-updated_at = "2026-12-24T02:42:18+00:00"
+updated_at = "2026-12-28T09:37:52+00:00"
 
 ["GOLDTL.0x014cf70f"]
 name = "io_TabKeyDown"
 type = "char"
 size = 1
 storage_kind = "alias"
-backing = "io_KeyDownTable"
+backing = "ctr_KeyDown"
 updated_by = "data"
-updated_at = "2026-12-24T02:42:18+00:00"
+updated_at = "2026-12-28T09:37:52+00:00"
 
 ["GOLDTL.0x014cf71d"]
 name = "io_LeftControlKeyDown"
 type = "char"
 size = 1
 storage_kind = "alias"
-backing = "io_KeyDownTable"
+backing = "ctr_KeyDown"
 updated_by = "data"
-updated_at = "2026-12-24T02:42:18+00:00"
+updated_at = "2026-12-28T09:37:52+00:00"
 
 ["GOLDTL.0x014cf71e"]
 name = "g_14cf71e"
 type = "unsigned char"
 size = 1
 storage_kind = "alias"
-backing = "io_KeyDownTable"
+backing = "ctr_KeyDown"
 updated_by = "data"
-updated_at = "2026-12-24T02:42:18+00:00"
+updated_at = "2026-12-28T09:37:52+00:00"
 
 ["GOLDTL.0x014d0c24"]
 name = "g_14d0c24"
@@ -214774,75 +214772,75 @@ updated_by = "data"
 updated_at = "2026-12-26T04:47:22+00:00"
 
 ["GOLDDE.0x01467440"]
-name = "io_QueuedInputStates"
+name = "ctr_MouseEvent"
 type = "char[32][76]"
 size = 2432
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:54:11+00:00"
+updated_at = "2026-12-28T09:37:52+00:00"
 
 ["GOLDDE.0x01467488"]
 name = "io_QueuedInputFirstPending"
 type = "int"
 size = 4
 storage_kind = "alias"
-backing = "io_QueuedInputStates"
+backing = "ctr_MouseEvent"
 updated_by = "data"
-updated_at = "2026-12-26T04:47:22+00:00"
+updated_at = "2026-12-28T09:37:52+00:00"
 
 ["GOLDDE.0x01467dbc"]
 name = "io_QueuedInputLastPending"
 type = "int"
 size = 4
 storage_kind = "alias"
-backing = "io_QueuedInputStates"
+backing = "ctr_MouseEvent"
 updated_by = "data"
-updated_at = "2026-12-26T04:47:22+00:00"
+updated_at = "2026-12-28T09:37:52+00:00"
 
 ["GOLDDE.0x014681c1"]
 name = "g_14cf701"
 type = "unsigned char"
 size = 1
 storage_kind = "alias"
-backing = "io_KeyDownTable"
+backing = "ctr_KeyDown"
 updated_by = "data"
-updated_at = "2026-12-24T02:42:22+00:00"
+updated_at = "2026-12-28T09:37:52+00:00"
 
 ["GOLDDE.0x014681cf"]
 name = "io_TabKeyDown"
 type = "char"
 size = 1
 storage_kind = "alias"
-backing = "io_KeyDownTable"
+backing = "ctr_KeyDown"
 updated_by = "data"
-updated_at = "2026-12-24T02:42:22+00:00"
+updated_at = "2026-12-28T09:37:52+00:00"
 
 ["GOLDDE.0x014681dd"]
 name = "io_LeftControlKeyDown"
 type = "char"
 size = 1
 storage_kind = "alias"
-backing = "io_KeyDownTable"
+backing = "ctr_KeyDown"
 updated_by = "data"
-updated_at = "2026-12-24T02:42:22+00:00"
+updated_at = "2026-12-28T09:37:52+00:00"
 
 ["GOLDDE.0x014681de"]
 name = "g_14cf71e"
 type = "unsigned char"
 size = 1
 storage_kind = "alias"
-backing = "io_KeyDownTable"
+backing = "ctr_KeyDown"
 updated_by = "data"
-updated_at = "2026-12-24T02:42:22+00:00"
+updated_at = "2026-12-28T09:37:52+00:00"
 
 ["GOLDDE.0x014681f6"]
 name = "g_14681f6"
 type = "char"
 size = 1
 storage_kind = "alias"
-backing = "io_KeyDownTable"
+backing = "ctr_KeyDown"
 updated_by = "data"
-updated_at = "2026-12-24T02:42:22+00:00"
+updated_at = "2026-12-28T09:37:52+00:00"
 
 ["GOLDDE.0x014686e0"]
 name = "ch_WalkPathCells"
@@ -220170,66 +220168,66 @@ updated_by = "data"
 updated_at = "2026-12-26T04:28:38+00:00"
 
 ["GOLDDETL.0x01473880"]
-name = "io_QueuedInputStates"
+name = "ctr_MouseEvent"
 type = "char[32][76]"
 size = 2432
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:53:25+00:00"
+updated_at = "2026-12-28T09:37:52+00:00"
 
 ["GOLDDETL.0x014738c8"]
 name = "io_QueuedInputFirstPending"
 type = "int"
 size = 4
 storage_kind = "alias"
-backing = "io_QueuedInputStates"
+backing = "ctr_MouseEvent"
 updated_by = "data"
-updated_at = "2026-12-26T04:49:07+00:00"
+updated_at = "2026-12-28T09:37:52+00:00"
 
 ["GOLDDETL.0x014741fc"]
 name = "io_QueuedInputLastPending"
 type = "int"
 size = 4
 storage_kind = "alias"
-backing = "io_QueuedInputStates"
+backing = "ctr_MouseEvent"
 updated_by = "data"
-updated_at = "2026-12-26T04:49:07+00:00"
+updated_at = "2026-12-28T09:37:52+00:00"
 
 ["GOLDDETL.0x01474601"]
 name = "g_14cf701"
 type = "unsigned char"
 size = 1
 storage_kind = "alias"
-backing = "io_KeyDownTable"
+backing = "ctr_KeyDown"
 updated_by = "data"
-updated_at = "2026-12-24T02:42:31+00:00"
+updated_at = "2026-12-28T09:37:52+00:00"
 
 ["GOLDDETL.0x0147460f"]
 name = "io_TabKeyDown"
 type = "char"
 size = 1
 storage_kind = "alias"
-backing = "io_KeyDownTable"
+backing = "ctr_KeyDown"
 updated_by = "data"
-updated_at = "2026-12-24T02:42:31+00:00"
+updated_at = "2026-12-28T09:37:52+00:00"
 
 ["GOLDDETL.0x0147461d"]
 name = "io_LeftControlKeyDown"
 type = "char"
 size = 1
 storage_kind = "alias"
-backing = "io_KeyDownTable"
+backing = "ctr_KeyDown"
 updated_by = "data"
-updated_at = "2026-12-24T02:42:31+00:00"
+updated_at = "2026-12-28T09:37:52+00:00"
 
 ["GOLDDETL.0x0147461e"]
 name = "g_14cf71e"
 type = "unsigned char"
 size = 1
 storage_kind = "alias"
-backing = "io_KeyDownTable"
+backing = "ctr_KeyDown"
 updated_by = "data"
-updated_at = "2026-12-24T02:42:31+00:00"
+updated_at = "2026-12-28T09:37:52+00:00"
 
 ["GOLDDETL.0x01474b20"]
 name = "ch_WalkPathCells"
@@ -221031,11 +221029,11 @@ placement_method = "link-symbol"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x014cf700"]
 type = "unsigned char[256]"
-name = "io_KeyDownTable"
+name = "ctr_KeyDown"
 size = 256
 section = ".bss"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T10:18:44+00:00"
 status = "EXACT"
 
 ["GOLDTL.0x014cf700".verification]
@@ -221048,11 +221046,11 @@ placement_method = "identical-image"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x014cf960"]
 type = "unsigned char[256]"
-name = "io_KeyUpTable"
+name = "ctr_KeyUp"
 size = 256
 section = ".bss"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T10:18:44+00:00"
 status = "EXACT"
 
 ["GOLDTL.0x014cf960".verification]
@@ -221763,19 +221761,19 @@ moved_from = "src/Develop/Units/d3_tools/d3_InitSnowMipMaps.c"
 
 ["GOLD.0x014681c0"]
 type = "unsigned char[256]"
-name = "io_KeyDownTable"
+name = "ctr_KeyDown"
 size = 256
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:53:07+00:00"
+updated_at = "2026-12-28T09:37:52+00:00"
 
 ["GOLD.0x01468420"]
 type = "unsigned char[256]"
-name = "io_KeyUpTable"
+name = "ctr_KeyUp"
 size = 256
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:53:11+00:00"
+updated_at = "2026-12-28T09:37:52+00:00"
 
 ["GOLDDETL.0x006182f0"]
 type = "const float[17][28]"
@@ -222015,19 +222013,19 @@ updated_at = "2026-12-23T22:53:25+00:00"
 
 ["GOLDDETL.0x01474600"]
 type = "unsigned char[256]"
-name = "io_KeyDownTable"
+name = "ctr_KeyDown"
 size = 256
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:53:25+00:00"
+updated_at = "2026-12-28T09:37:52+00:00"
 
 ["GOLDDETL.0x01474860"]
 type = "unsigned char[256]"
-name = "io_KeyUpTable"
+name = "ctr_KeyUp"
 size = 256
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:53:25+00:00"
+updated_at = "2026-12-28T09:37:52+00:00"
 
 ["GOLDDE.0x005ebaa8"]
 type = "const char[3][11]"
@@ -222755,19 +222753,19 @@ moved_from = "src/Develop/Units/d3_tools/d3_InitSnowMipMaps.c"
 
 ["GOLDDE.0x014681c0"]
 type = "unsigned char[256]"
-name = "io_KeyDownTable"
+name = "ctr_KeyDown"
 size = 256
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:54:11+00:00"
+updated_at = "2026-12-28T09:37:52+00:00"
 
 ["GOLDDE.0x01468420"]
 type = "unsigned char[256]"
-name = "io_KeyUpTable"
+name = "ctr_KeyUp"
 size = 256
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:54:15+00:00"
+updated_at = "2026-12-28T09:37:52+00:00"
 
 ["GOLD.0x005eeee0"]
 name = "IID_IGraphBuilder"

@@ -5,10 +5,10 @@
   "parent": "runtime-m-alloc-block-lifecycle",
   "subsystem": "runtime",
   "kind": "lifecycle",
-  "summary": "A pool is a linked list of blocks that each hold max_items slots of one size. m_PoolAlloc takes the first free slot of a block with room and adds a block when none has room. m_pool_free returns a slot and releases a block when its use count reaches 0.",
+  "summary": "A pool is a linked list of blocks that each hold max_items slots of one size. m_pool_alloc takes the first free slot of a block with room and adds a block when none has room. m_pool_free returns a slot and releases a block when its use count reaches 0.",
   "sources": [
     {
-      "function": "m_PoolAlloc",
+      "function": "m_pool_alloc",
       "module": "GOLDTL",
       "va": "0x0041e1d0",
       "basis": "source"
@@ -39,7 +39,7 @@
       "type": "int",
       "init": 16,
       "min": 0,
-      "doc": "Slots per block, third argument of m_PoolAlloc."
+      "doc": "Slots per block, third argument of m_pool_alloc."
     },
     {
       "name": "size",
@@ -74,13 +74,13 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "1 when m_PoolAlloc returned an item. For m_pool_clear the number of items dropped."
+      "doc": "1 when m_pool_alloc returned an item. For m_pool_clear the number of items dropped."
     }
   ],
   "events": [
     {
       "id": "alloc",
-      "label": "m_PoolAlloc(&head, size, max_items)",
+      "label": "m_pool_alloc(&head, size, max_items)",
       "doc": "A subsystem needs one more fixed size record, for example the file system for an open stream."
     },
     {
@@ -145,7 +145,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "m_PoolAlloc:8",
+      "src": "m_pool_alloc:8",
       "doc": "A pool request with item size 0 or no items per block is refused and the caller gets no item. The size is compared unsigned, so a negative size is accepted."
     },
     {
@@ -161,7 +161,7 @@
         "m_alloc"
       ],
       "doc": "First block, tag \"m:pool_get_free(tp_m_pool)\". Size is slot size * max_items + 0x10 header bytes.",
-      "src": "m_PoolAlloc:17"
+      "src": "m_pool_alloc:17"
     },
     {
       "from": "open",
@@ -171,7 +171,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "m_PoolAlloc:8",
+      "src": "m_pool_alloc:8",
       "doc": "A pool request with item size 0 or no items per block is refused and the caller gets no item. The size is compared unsigned, so a negative size is accepted."
     },
     {
@@ -183,7 +183,7 @@
         "ret = 1"
       ],
       "doc": "The slot header receives the owning block pointer, the item is zero filled and the block's count is raised.",
-      "src": "m_PoolAlloc:58"
+      "src": "m_pool_alloc:58"
     },
     {
       "from": "full",
@@ -193,7 +193,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "m_PoolAlloc:8",
+      "src": "m_pool_alloc:8",
       "doc": "A pool request with item size 0 or no items per block is refused and the caller gets no item. The size is compared unsigned, so a negative size is accepted."
     },
     {
@@ -209,19 +209,19 @@
         "m_alloc"
       ],
       "doc": "New block, tag \"m:pool_alloc(tp_m_pool)\", linked in front of the list.",
-      "src": "m_PoolAlloc:29"
+      "src": "m_pool_alloc:29"
     },
     {
       "from": "after-alloc",
       "to": "full",
       "guard": "used >= blocks * max_items",
-      "src": "m_PoolAlloc:25",
+      "src": "m_pool_alloc:25",
       "doc": "The item took the last unused slot."
     },
     {
       "from": "after-alloc",
       "to": "open",
-      "src": "m_PoolAlloc:25",
+      "src": "m_pool_alloc:25",
       "doc": "Unused slots remain for later requests."
     },
     {
@@ -234,7 +234,7 @@
         "blocks--"
       ],
       "calls": [
-        "m_FreeTracked"
+        "m_free_debug"
       ],
       "doc": "The block is unlinked from the list and returned to the tracked allocator.",
       "src": "m_pool_free:32"
@@ -260,7 +260,7 @@
         "blocks--"
       ],
       "calls": [
-        "m_FreeTracked"
+        "m_free_debug"
       ],
       "src": "m_pool_free:32",
       "doc": "The returned item was the only one in its block, so the block's memory goes back to the allocator."
@@ -353,7 +353,7 @@
         "used = 0"
       ],
       "calls": [
-        "m_FreeTracked"
+        "m_free_debug"
       ],
       "src": "m_pool_free_all:14",
       "doc": "The whole pool is torn down and every block returned to the allocator."
@@ -367,7 +367,7 @@
         "used = 0"
       ],
       "calls": [
-        "m_FreeTracked"
+        "m_free_debug"
       ],
       "src": "m_pool_free_all:14",
       "doc": "The whole pool is torn down and every block returned to the allocator."
@@ -382,7 +382,7 @@
   ],
   "notes": [
     "Block header: +0 used count, +4 max items, +8 slot size, +0xc next block. A slot is free when its first dword is 0.",
-    "m_PoolAlloc only reuses blocks whose slot size equals the requested one (m_PoolAlloc:25).",
+    "m_pool_alloc only reuses blocks whose slot size equals the requested one (m_pool_alloc:25).",
     "The model counts slots over all blocks. The code adds a block when no block of the right size has room, the same condition when all blocks share one size.",
     "Users in this slice: vfs_StreamPool (0x140 byte streams, 0x10 per block) and vfs_ItemPool (pending directory entries, 0x80 per block)."
   ]

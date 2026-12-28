@@ -326,7 +326,7 @@
       "guard": "plundered != 0 && raider_is_human",
       "calls": [
         "gm_StartFilteredEntitySearch",
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "io_FormatTextBuffer",
         "d2_ShowMessageBox"
       ],

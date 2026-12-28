@@ -176,7 +176,7 @@
       ],
       "src": "0x0058d5f0",
       "calls": [
-        "gm_QueryEntities"
+        "gm_ff_Objekt"
       ],
       "doc": "The dialog starts and looks up the building's storage."
     },

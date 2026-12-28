@@ -50,7 +50,7 @@
     "reason": "Hides the open action popup bar and its slot forms, then either opens the bar again (counting used slots) or sets d2_ActionPopupCount and d2_ActionPopupSelectedIndex to -1."
   },
   {
-    "functions": ["d2_ToggleMouseClipBounds"],
+    "functions": ["ctr_LimitMouse"],
     "verdict": "stateless",
     "reason": "Saves the four mouse clip bounds and widens them to +-32000, or restores the saved values; a save and restore pair with no state tested elsewhere."
   },

@@ -58,7 +58,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Waiting for the next pass | pass | `has_store` | Collect goods and resources | The building has a goods store (object 0x2a), so the economic part runs. |  | `gm_QueryEntities` `ai_CollectGoodsResources` | `0x00480354` |
+| 0 | Waiting for the next pass | pass | `has_store` | Collect goods and resources | The building has a goods store (object 0x2a), so the economic part runs. |  | `gm_ff_Objekt` `ai_CollectGoodsResources` | `0x00480354` |
 | 1 | Waiting for the next pass | pass |  | Promote and hire | Without a goods store the economic part is skipped and the pass starts at the staff review. |  | `ai_ManageMeisterWorkers` | `0x0048039e` |
 | 2 | Collect goods and resources | next |  | Plan supplies and arm workers | The pass moves on: plan supplies and arm workers. |  | `ai_PlanMeisterSupplies` `ai_ArmMeisterWorkers` `ai_MeisterCollectTrans` | `0x00480381` |
 | 3 | Plan supplies and arm workers | next |  | Trade pass | The pass moves on: trade pass. |  | `ai_MeisterTrade` | `0x00480395` |
@@ -99,5 +99,5 @@ stateDiagram-v2
 ## Notes
 
 - ai_CalcMeisterWache: GOLDTL 0x00480330. The call order 0x00480354 to 0x004803c5 was confirmed in the disassembly.
-- ai_CalcMeisterDiebe (GOLDTL 0x004813b0, RELOC) and ai_CalcMeisterRaeuber (0x004823c0) show the same chain in their C bodies (ai_CalcMeisterDiebe:37-57, ai_CalcMeisterRaeuber:39-48). Their native bodies were only checked for the ai_CollectGoodsResources call site (see ai-collect-goods-resources). The thief master calls ai_PickWorkersForTraining only when its building holds object 0x60 (ai_CalcMeisterDiebe:54).
+- ai_CalcMeisterDiebe (GOLDTL 0x004813b0, RELOC) and ai_CalcMeisterRaeuber (0x004823c0) show the same chain in their C bodies (ai_CalcMeisterDiebe:36-56, ai_CalcMeisterRaeuber:39-48). Their native bodies were only checked for the ai_CollectGoodsResources call site (see ai-collect-goods-resources). The thief master calls ai_PickWorkersForTraining only when its building holds object 0x60 (ai_CalcMeisterDiebe:53).
 - Workshop masters of producing trades use ai-master-production instead; the warehouse master (Lager) uses the choice described in ai-meister-trade.

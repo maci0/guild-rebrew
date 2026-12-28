@@ -198,7 +198,7 @@
    "guard": "ownerBlocked || !haveStorage",
    "calls": [
     "d2_CheckOwnerBlocked",
-    "gm_QueryEntities"
+    "gm_ff_Objekt"
    ],
    "doc": "The owner check fails or no storage object exists.",
    "src": "0x005be151"

@@ -110,8 +110,8 @@ stateDiagram-v2
 | 9 | Ordinary workshop pass | step |  | Waiting for evaluation | The workshop's pass is complete. |  |  | `ai_EvaluateMeister:55` |
 | 10 | Pass for categories 0xe, 8, 0x20 | step |  | Waiting for evaluation | The workshop's pass is complete. |  |  | `ai_EvaluateMeister:46` |
 | 11 | Pass for category 0x1f | step |  | Waiting for evaluation | The building's pass is complete. |  |  | `ai_EvaluateMeister:52` |
-| 12 | Find the building's stores | automatic | `stores_found && building_kind == 0` | Build goods plan table | The graveyard has a production list (query type 0xff) and a craft store (0x2a), so the plan table is built. |  | `gm_QueryEntities` `ai_CollectBuildingGoodsPlan` | `0x004834e3` |
-| 13 | Find the building's stores | automatic | `stores_found` | Build goods plan table | The raw material building has its production list, craft store and third store (query type 0xfe), so the plan table is built. |  | `gm_QueryEntities` `ai_CollectBuildingGoodsPlan` | `0x0047f73e` |
+| 12 | Find the building's stores | automatic | `stores_found && building_kind == 0` | Build goods plan table | The graveyard has a production list (query type 0xff) and a craft store (0x2a), so the plan table is built. |  | `gm_ff_Objekt` `ai_CollectBuildingGoodsPlan` | `0x004834e3` |
+| 13 | Find the building's stores | automatic | `stores_found` | Build goods plan table | The raw material building has its production list, craft store and third store (query type 0xfe), so the plan table is built. |  | `gm_ff_Objekt` `ai_CollectBuildingGoodsPlan` | `0x0047f73e` |
 | 14 | Find the building's stores | automatic |  | Waiting for evaluation | A store record is missing. The function returns without planning or trading. |  |  | `0x004834b3` |
 | 15 | Build goods plan table | step | `building_kind == 0` | Staff and upgrade upkeep | Graveyard upkeep: hire a worker, request slot and extension upgrades, pay for a repair or a missing extension, flag workers for training, send action 0x8f and update arriving workers. |  | `ai_TryHireWorker` `gm_TryAutoUpgradeBuildingSlots` `ai_RequestAusbauUpgrade` `ai_UpgradeMasterBuilding` `ai_FlagWorkerTrainingNeeded` `ai_SendAction0x8f` `ai_ClearWorkerAiFlag` | `0x004834e9` |
 | 16 | Build goods plan table | step |  | Staff and upgrade upkeep | Raw material building upkeep: goods that are ingredients of another local good get flag 4, then workers are managed, upgrades requested and a repair or missing extension paid for. |  | `ai_ManageMeisterWorkers` `gm_TryAutoUpgradeBuildingSlots` `ai_RequestAusbauUpgrade` `ai_UpgradeMasterBuilding` | `0x0047f7fd` |
@@ -145,7 +145,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `eligible` | input | bool | 1 |  | The clock is past 06:30, gm_CanEvaluateMaster accepts the Meister and bit 0 of his flag word +0x1b4 is set: the player allowed him to run the business (see character-script-flag). |
 | `building_kind` | input | int | 0 | 0 = graveyard, category 0x1d, 1 = raw material building, type category 2, 2 = guard house, thieves or robbers, 3 = bank, warehouse or none, 4 = ordinary workshop, 5 = workshop of category 0xe, 8 or 0x20, 6 = category 0x1f | Which planning function ai_EvaluateMeister selects for the home building. |
-| `stores_found` | input | bool | 1 |  | gm_QueryEntities found the production list and the store records of the building. |
+| `stores_found` | input | bool | 1 |  | gm_ff_Objekt found the production list and the store records of the building. |
 | `picked` | input | bool | 1 |  | The choice phase found a good to produce. |
 | `flagged_plans` | input | int | 1 | 0..8 | Number of flag 8 and flag 0x10 marks left in ai_ProductionGoodsPlans after pruning. |
 | `free_workers` | input | int | 2 | 0..8 | Workers of the building that the pass may reassign. |

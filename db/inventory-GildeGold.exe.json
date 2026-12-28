@@ -97,22 +97,22 @@
   {
     "va": 4201808,
     "size": 256,
-    "name": "fcn.00401d50"
+    "name": "bc_Init"
   },
   {
     "va": 4202064,
     "size": 28,
-    "name": "fcn.00401e50"
+    "name": "bc_Exit"
   },
   {
     "va": 4202096,
     "size": 37,
-    "name": "fcn.00401e70"
+    "name": "bc_Send"
   },
   {
     "va": 4202144,
     "size": 672,
-    "name": "fcn.00401ea0"
+    "name": "bc_LookupServer"
   },
   {
     "va": 4202816,
@@ -1514,42 +1514,42 @@
   {
     "va": 4260768,
     "size": 144,
-    "name": "fcn.004103a0"
+    "name": "cfg_OpenConfig"
   },
   {
     "va": 4260912,
     "size": 12,
-    "name": "fcn.00410430"
+    "name": "cfg_CloseConfig"
   },
   {
     "va": 4260928,
     "size": 102,
-    "name": "fcn.00410440"
+    "name": "cfg_GetString"
   },
   {
     "va": 4261040,
     "size": 39,
-    "name": "fcn.004104b0"
+    "name": "cfg_SetString"
   },
   {
     "va": 4261088,
     "size": 113,
-    "name": "fcn.004104e0"
+    "name": "ctr_InitKeyMap"
   },
   {
     "va": 4261216,
     "size": 176,
-    "name": "fcn.00410560"
+    "name": "ctr_GetASCII"
   },
   {
     "va": 4261392,
     "size": 15,
-    "name": "fcn.00410610"
+    "name": "ctr_SetMouseSpeed"
   },
   {
     "va": 4261408,
     "size": 108,
-    "name": "fcn.00410620"
+    "name": "ctr_ClearMouseButtons"
   },
   {
     "va": 4261520,
@@ -1559,7 +1559,7 @@
   {
     "va": 4261584,
     "size": 64,
-    "name": "fcn.004106d0"
+    "name": "Complain"
   },
   {
     "va": 4261648,
@@ -1569,47 +1569,47 @@
   {
     "va": 4261696,
     "size": 48,
-    "name": "fcn.00410740"
+    "name": "ctr_AcquireMouse"
   },
   {
     "va": 4261744,
     "size": 733,
-    "name": "fcn.00410770"
+    "name": "ctr_Init"
   },
   {
     "va": 4262480,
     "size": 107,
-    "name": "fcn.00410a50"
+    "name": "ctr_Done"
   },
   {
     "va": 4262592,
     "size": 1040,
-    "name": "fcn.00410ac0"
+    "name": "ctr_MouseButtonEvent"
   },
   {
     "va": 4263632,
     "size": 77,
-    "name": "fcn.00410ed0"
+    "name": "ctr_SwapButtons"
   },
   {
     "va": 4263712,
     "size": 960,
-    "name": "fcn.00410f20"
+    "name": "ctr_GetMouse"
   },
   {
     "va": 4264672,
     "size": 266,
-    "name": "fcn.004112e0"
+    "name": "ctr_GetKeys"
   },
   {
     "va": 4264944,
     "size": 66,
-    "name": "fcn.004113f0"
+    "name": "ctr_SetMouse"
   },
   {
     "va": 4265024,
     "size": 354,
-    "name": "fcn.00411440"
+    "name": "ctr_Update"
   },
   {
     "va": 4265392,
@@ -2929,12 +2929,12 @@
   {
     "va": 4330656,
     "size": 284,
-    "name": "fcn.004214a0"
+    "name": "err_DoOut"
   },
   {
     "va": 4330944,
     "size": 1936,
-    "name": "fcn.004215c0"
+    "name": "err_CrashHandler"
   },
   {
     "va": 4332880,
@@ -2959,22 +2959,22 @@
   {
     "va": 4333744,
     "size": 404,
-    "name": "fcn.004220b0"
+    "name": "err_Init"
   },
   {
     "va": 4334160,
     "size": 83,
-    "name": "fcn.00422250"
+    "name": "err_Close"
   },
   {
     "va": 4334256,
     "size": 119,
-    "name": "fcn.004222b0"
+    "name": "err_Inform"
   },
   {
     "va": 4334384,
     "size": 132,
-    "name": "fcn.00422330"
+    "name": "err_DoLog"
   },
   {
     "va": 4334528,
@@ -2984,12 +2984,12 @@
   {
     "va": 4335072,
     "size": 64,
-    "name": "fcn.004225e0"
+    "name": "m_is_valid_ptr"
   },
   {
     "va": 4335136,
     "size": 117,
-    "name": "fcn.00422620"
+    "name": "m_free_debug"
   },
   {
     "va": 4335264,
@@ -2999,17 +2999,17 @@
   {
     "va": 4335440,
     "size": 440,
-    "name": "fcn.00422750"
+    "name": "m_print_statistics"
   },
   {
     "va": 4335888,
     "size": 262,
-    "name": "fcn.00422910"
+    "name": "m_done_debug"
   },
   {
     "va": 4336160,
     "size": 272,
-    "name": "fcn.00422a20"
+    "name": "m_pool_alloc"
   },
   {
     "va": 4336432,
@@ -3019,12 +3019,12 @@
   {
     "va": 4336544,
     "size": 144,
-    "name": "fcn.00422ba0"
+    "name": "m_pool_fn"
   },
   {
     "va": 4336688,
     "size": 48,
-    "name": "fcn.00422c30"
+    "name": "m_pool_ff"
   },
   {
     "va": 4336736,
@@ -3194,27 +3194,27 @@
   {
     "va": 4343776,
     "size": 37,
-    "name": "fcn.004247e0"
+    "name": "nt_ClearTraffic"
   },
   {
     "va": 4343824,
     "size": 80,
-    "name": "fcn.00424810"
+    "name": "nt_CountTraffic"
   },
   {
     "va": 4343904,
     "size": 302,
-    "name": "fcn.00424860"
+    "name": "nt_LogTraffic"
   },
   {
     "va": 4344208,
     "size": 667,
-    "name": "fcn.00424990"
+    "name": "nt_InitTCP"
   },
   {
     "va": 4344880,
     "size": 68,
-    "name": "fcn.00424c30"
+    "name": "nt_Exit"
   },
   {
     "va": 4344960,
@@ -3224,7 +3224,7 @@
   {
     "va": 4345456,
     "size": 192,
-    "name": "fcn.00424e70"
+    "name": "nt_Send"
   },
   {
     "va": 4345648,
@@ -4080,27 +4080,27 @@
   {
     "va": 4386064,
     "size": 39,
-    "name": "fcn.0042ed10"
+    "name": "vfs_ConvertSlashes"
   },
   {
     "va": 4386112,
     "size": 39,
-    "name": "fcn.0042ed40"
+    "name": "vfs_ConvertBackSlashes"
   },
   {
     "va": 4386160,
     "size": 157,
-    "name": "fcn.0042ed70"
+    "name": "vfs_IAddDir"
   },
   {
     "va": 4386320,
     "size": 64,
-    "name": "fcn.0042ee10"
+    "name": "vfs_ISearchCompare"
   },
   {
     "va": 4386384,
     "size": 15,
-    "name": "fcn.0042ee50",
+    "name": "vfs_ISearchCompareI",
     "extent_history": [
       {
         "old_size": 192,
@@ -4114,7 +4114,7 @@
   {
     "va": 4386400,
     "size": 161,
-    "name": "fcn.0042ee60",
+    "name": "vfs_IGetFile",
     "extent_history": [
       {
         "old_size": null,
@@ -4128,57 +4128,57 @@
   {
     "va": 4386576,
     "size": 1472,
-    "name": "fcn.0042ef10"
+    "name": "vfs_IAddFile"
   },
   {
     "va": 4388048,
     "size": 225,
-    "name": "fcn.0042f4d0"
+    "name": "vfs_IAddFileAndDir"
   },
   {
     "va": 4388288,
     "size": 63,
-    "name": "fcn.0042f5c0"
+    "name": "vfs_ISortCompare"
   },
   {
     "va": 4388352,
     "size": 25,
-    "name": "fcn.0042f600"
+    "name": "vfs_ISortCompareI"
   },
   {
     "va": 4388384,
     "size": 436,
-    "name": "fcn.0042f620"
+    "name": "vfs_ISortFiles"
   },
   {
     "va": 4388832,
     "size": 270,
-    "name": "fcn.0042f7e0"
+    "name": "vfs_TFindDir"
   },
   {
     "va": 4389104,
     "size": 288,
-    "name": "fcn.0042f8f0"
+    "name": "vfs_TFindFileAndDir"
   },
   {
     "va": 4389392,
     "size": 471,
-    "name": "fcn.0042fa10"
+    "name": "vfs_TGetFileName"
   },
   {
     "va": 4389872,
     "size": 176,
-    "name": "fcn.0042fbf0"
+    "name": "vfs_TGetDirName"
   },
   {
     "va": 4390048,
     "size": 64,
-    "name": "fcn.0042fca0"
+    "name": "vfs_TFindFileName"
   },
   {
     "va": 4390112,
     "size": 1101,
-    "name": "fcn.0042fce0"
+    "name": "vfs_ReadDir"
   },
   {
     "va": 4391216,
@@ -4188,12 +4188,12 @@
   {
     "va": 4391520,
     "size": 120,
-    "name": "fcn.00430260"
+    "name": "vfs_FreeDir"
   },
   {
     "va": 4391648,
     "size": 400,
-    "name": "fcn.004302e0"
+    "name": "vfs_ICreateDirectories"
   },
   {
     "va": 4392048,
@@ -4212,12 +4212,12 @@
   {
     "va": 4393632,
     "size": 296,
-    "name": "fcn.00430aa0"
+    "name": "vfs_fclose"
   },
   {
     "va": 4393936,
     "size": 446,
-    "name": "fcn.00430bd0"
+    "name": "vfs_fread"
   },
   {
     "va": 4394384,
@@ -4242,12 +4242,12 @@
   {
     "va": 4395376,
     "size": 96,
-    "name": "fcn.00431170"
+    "name": "vfs_ftell"
   },
   {
     "va": 4395472,
     "size": 693,
-    "name": "fcn.004311d0",
+    "name": "vfs_mopen",
     "extent_history": [
       {
         "old_size": 704,
@@ -4266,7 +4266,7 @@
   {
     "va": 4396304,
     "size": 172,
-    "name": "fcn.00431510"
+    "name": "vfs_Done"
   },
   {
     "va": 4396480,
@@ -17365,12 +17365,12 @@
   {
     "va": 5242048,
     "size": 451,
-    "name": "fcn.004ffcc0"
+    "name": "gm_fn_Objekt"
   },
   {
     "va": 5242512,
     "size": 304,
-    "name": "fcn.004ffe90"
+    "name": "gm_ff_Objekt"
   },
   {
     "va": 5242816,
@@ -21599,7 +21599,7 @@
   {
     "va": 5622528,
     "size": 272,
-    "name": "fcn.0055cb00"
+    "name": "he_RunMeisterPruefung"
   },
   {
     "va": 5622800,
@@ -21609,7 +21609,7 @@
   {
     "va": 5623296,
     "size": 92,
-    "name": "fcn.0055ce00"
+    "name": "he_AllocMeisterBestanden"
   },
   {
     "va": 5623392,

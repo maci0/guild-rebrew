@@ -39,7 +39,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "m_is_tracked accepts the object pointer."
+      "doc": "m_is_valid_ptr accepts the object pointer."
     },
     {
       "name": "arg_scale",
@@ -175,7 +175,7 @@
         "script_error = 1"
       ],
       "calls": [
-        "m_is_tracked",
+        "m_is_valid_ptr",
         "evt_LogScriptError"
       ],
       "doc": "The script passed something that is not a live object. The script error \"invalid object\" (or the invalid handle text of SetEmitterIsTrigger) is logged and nothing changes.",
@@ -190,7 +190,7 @@
         "script_error = 1"
       ],
       "calls": [
-        "m_is_tracked",
+        "m_is_valid_ptr",
         "evt_LogScriptError"
       ],
       "doc": "The script passed something that is not a live object. The script error \"invalid object\" (or the invalid handle text of SetEmitterIsTrigger) is logged and nothing changes.",
@@ -205,7 +205,7 @@
         "script_error = 1"
       ],
       "calls": [
-        "m_is_tracked",
+        "m_is_valid_ptr",
         "evt_LogScriptError"
       ],
       "doc": "The script passed something that is not a live object. The script error \"invalid object\" (or the invalid handle text of SetEmitterIsTrigger) is logged and nothing changes.",
@@ -220,7 +220,7 @@
         "script_error = 1"
       ],
       "calls": [
-        "m_is_tracked",
+        "m_is_valid_ptr",
         "evt_LogScriptError"
       ],
       "doc": "The script passed something that is not a live object. The script error \"invalid object\" (or the invalid handle text of SetEmitterIsTrigger) is logged and nothing changes.",
@@ -309,7 +309,7 @@
         "script_error = 1"
       ],
       "calls": [
-        "m_is_tracked",
+        "m_is_valid_ptr",
         "evt_LogScriptError"
       ],
       "doc": "The script passed something that is not a live object. The script error \"invalid object\" (or the invalid handle text of SetEmitterIsTrigger) is logged and nothing changes.",
@@ -324,7 +324,7 @@
         "script_error = 1"
       ],
       "calls": [
-        "m_is_tracked",
+        "m_is_valid_ptr",
         "evt_LogScriptError"
       ],
       "doc": "The script passed something that is not a live object. The script error \"invalid object\" (or the invalid handle text of SetEmitterIsTrigger) is logged and nothing changes.",
@@ -339,7 +339,7 @@
         "script_error = 1"
       ],
       "calls": [
-        "m_is_tracked",
+        "m_is_valid_ptr",
         "evt_LogScriptError"
       ],
       "doc": "The script passed something that is not a live object. The script error \"invalid object\" (or the invalid handle text of SetEmitterIsTrigger) is logged and nothing changes.",
@@ -354,7 +354,7 @@
         "script_error = 1"
       ],
       "calls": [
-        "m_is_tracked",
+        "m_is_valid_ptr",
         "evt_LogScriptError"
       ],
       "doc": "The script passed something that is not a live object. The script error \"invalid object\" (or the invalid handle text of SetEmitterIsTrigger) is logged and nothing changes.",
@@ -436,7 +436,7 @@
     }
   ],
   "notes": [
-    "m_is_tracked(0) returns 1, so a null handle passes the check and the write goes to a small address.",
+    "m_is_valid_ptr(0) returns 1, so a null handle passes the check and the write goes to a small address.",
     "All four commands return 0 in every case.",
     "SetEmitterMaxTrigger (GOLDTL 0x00410760, RELOC) writes the same float at +0xb4 from its integer argument without the 0.01 factor (SetEmitterMaxTrigger:14), so scale_percent is also overwritten by that command. Which meaning the field has for the particle code was not established here. TriggerEmitter sets mask 2 of +0xd5, the byte that holds trigger-once.",
     "GOLD keeps the same bits 8 bytes lower. SetEmitterFlags (0x0040f5d0, RELOC) writes the scale at +0xac and the five fields at +0xcc, SetEmitterTextureMode (0x0040f750) the texture mode at +0xcc, SetEmitterTriggerOnce (0x0040f800, RELOC) bit 0 of +0xcd and TriggerEmitter (0x0040f8a0, RELOC) bit 1 of +0xcd. SetEmitterIsTrigger, read natively at 0x0040f7a0, checks the handle and writes bit 7 of +0xcc (0x0040f7ea).",

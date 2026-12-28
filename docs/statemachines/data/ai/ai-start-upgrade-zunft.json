@@ -290,7 +290,7 @@
       "from": "c-hall",
       "to": "c-repair",
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_SumQueryEntryValues"
       ],
       "src": "ai_StartUpgradeZunft:49",

@@ -212,7 +212,7 @@
         "notified = 1"
       ],
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_SetupEntityQuery",
         "io_FormatTextBuffer",
         "he_MessageBoxQuickjump",

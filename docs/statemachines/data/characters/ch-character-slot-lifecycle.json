@@ -171,8 +171,8 @@
       "to": "full",
       "event": "create",
       "calls": [
-        "m_FreeTracked",
-        "ReportMessage"
+        "m_free_debug",
+        "err_Inform"
       ],
       "src": "ch_Create:17",
       "doc": "No slot is free: the new record is freed again, a too many characters message is reported and 0 is returned."
@@ -321,7 +321,7 @@
         "ch_ReleaseMorphAnimation",
         "d3_DestroyObject",
         "ch_FreeAuxData",
-        "m_FreeTracked"
+        "m_free_debug"
       ],
       "src": "ch_DestroyCharacter:11",
       "doc": "The last character is removed: its slot is cleared, its index set to -1, its queued actions dropped, its model and extra objects destroyed in the scene context they belong to, and the record freed."
@@ -339,7 +339,7 @@
         "ch_ReleaseMorphAnimation",
         "d3_DestroyObject",
         "ch_FreeAuxData",
-        "m_FreeTracked"
+        "m_free_debug"
       ],
       "src": "ch_DestroyCharacter:11",
       "doc": "A character is removed and its slot becomes free."
@@ -356,7 +356,7 @@
         "ch_ReleaseMorphAnimation",
         "d3_DestroyObject",
         "ch_FreeAuxData",
-        "m_FreeTracked"
+        "m_free_debug"
       ],
       "src": "ch_DestroyCharacter:11",
       "doc": "A character is removed from the full table, freeing one slot."

@@ -193,7 +193,7 @@ int gm_HasActiveSpecialObject(void*, int);
 int amt_FindOfficeSlotByKey(int, void*);
 char* gm_AddObjekt(void);
 BUILDING_RECORD* gm_FindNextFilteredEntity(void);
-OBJECT_INSTANCE* gm_QueryEntities(int container_id, int arg_count, int filter_kind, int filter_word_2);
+OBJECT_INSTANCE* gm_ff_Objekt(int container_id, int arg_count, int filter_kind, int filter_word_2);
 void gm_ModifyHealth(int id, int v);
 int gm_AccumulateTyped2(void*);
 int gm_GetStraftatEvidenceOffer(int id, short* referenceId, int* a2, short* outEntityId, int* outCode);
@@ -1702,8 +1702,8 @@ int ai_FindDunkleEckeTarget(unsigned short* actor, AM_METHOD_RESULT* first_out, 
 		 building;
 		 building = gm_FindNextFilteredEntity()) {
 		if (((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[building->type.u8].level > 1) {
-			room = gm_QueryEntities(building->object_list_head.s32, 1, 0, 0x120);
-			if (room && gm_QueryEntities(room->children, 1, 0, 0x12c) &&
+			room = gm_ff_Objekt(building->object_list_head.s32, 1, 0, 0x120);
+			if (room && gm_ff_Objekt(room->children, 1, 0, 0x12c) &&
 				!((HE_ACTION_RECORD * (*)(int, int, int, int, int) )
 					  he_StartHandlungSearch)(2, 0, 0x74, 3, building->entity_id.s32)) {
 				first_out->type = 4;
@@ -1812,8 +1812,8 @@ int ai_FindDunkleEckeStraftat(unsigned short* subject, AM_METHOD_RESULT* firstMe
 				do {
 					if (*(unsigned short*) (ent + 0x27) != 0xffff && *(unsigned short*) (ent + 0x27) != *subject &&
 						((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[*ent].level > 1 &&
-						(obj = (unsigned char*) gm_QueryEntities(*(unsigned int*) (ent + 0x5d), 1, 0, 0x120)) != 0 &&
-						(obj = (unsigned char*) gm_QueryEntities(*(unsigned int*) (obj + 0x14), 1, 0, 300)) != 0) {
+						(obj = (unsigned char*) gm_ff_Objekt(*(unsigned int*) (ent + 0x5d), 1, 0, 0x120)) != 0 &&
+						(obj = (unsigned char*) gm_ff_Objekt(*(unsigned int*) (obj + 0x14), 1, 0, 300)) != 0) {
 						found[n * 2] = (int) ent;
 						found[n * 2 + 1] = (int) obj;
 						n++;
@@ -1884,11 +1884,11 @@ int ai_RequestBuyGood(char* actor, char* good, char* target)
 	if (found == 0) {
 		return 0;
 	}
-	entry = (char*) gm_QueryEntities(found->object_list_head.s32, 1, 0, 0x120);
+	entry = (char*) gm_ff_Objekt(found->object_list_head.s32, 1, 0, 0x120);
 	if (entry == 0) {
 		return 0;
 	}
-	entry = (char*) gm_QueryEntities(((OBJECT_INSTANCE*) entry)->children, 1, 0, 0x12c);
+	entry = (char*) gm_ff_Objekt(((OBJECT_INSTANCE*) entry)->children, 1, 0, 0x12c);
 	if (entry == 0) {
 		return 0;
 	}

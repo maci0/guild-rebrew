@@ -55,8 +55,8 @@ stateDiagram-v2
 | 5 | Blended mesh exists | draw |  | Blended mesh exists | A non-animated object of the same model still draws the original mesh. | returns `original mesh` |  | `0x004369ee` |
 | 6 | Blended mesh exists | attach |  | Blended mesh exists | The blend target already exists. |  |  | `d3_AttachAnimationToContext:80` |
 | 7 | Blended mesh exists | device-reset |  | No blended mesh | Device loss releases the blended mesh of every model; it is created again on the next animated draw. |  | `Release` | `d3_ResetDeviceObjects:12` |
-| 8 | Blended mesh exists | free-model |  | Model freed | Unloading a model with flag 2 at +0x2a1 releases the blended mesh and frees the blend data. |  | `Release` `m_FreeTracked` | `d3_ReleaseAGFMesh:39` |
-| 9 | No blended mesh | free-model |  | Model freed | A model without a blended mesh is freed. |  | `m_FreeTracked` | `d3_ReleaseAGFMesh:35` |
+| 8 | Blended mesh exists | free-model |  | Model freed | Unloading a model with flag 2 at +0x2a1 releases the blended mesh and frees the blend data. |  | `Release` `m_free_debug` | `d3_ReleaseAGFMesh:39` |
+| 9 | No blended mesh | free-model |  | Model freed | A model without a blended mesh is freed. |  | `m_free_debug` | `d3_ReleaseAGFMesh:35` |
 
 ## Events
 

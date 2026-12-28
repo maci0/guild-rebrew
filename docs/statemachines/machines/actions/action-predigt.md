@@ -68,7 +68,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Created | start | `suspended` | Created | The record is created on hold, so no sermon cycle is set up. What sets the hold flag was not traced. |  |  | `he_AllocPredigt:7` |
 | 1 | Created | start | `!building_found` | -1 / -2 Ended | The church building does not exist, so the sermon cycle ends before it begins. |  | `gm_ResolveEntityById` `cm_SendSetHE` | `he_AllocPredigt:16` |
-| 2 | Created | start |  | 0 Morning check | Due the next day at 7. Creates the sermon object when the church has none. cm_SendSetHE(0). |  | `gm_AddTime` `gm_QueryEntities` `cm_RequestAllocThemaPredigt` `cm_SendSetHE` | `he_AllocPredigt:27` |
+| 2 | Created | start |  | 0 Morning check | Due the next day at 7. Creates the sermon object when the church has none. cm_SendSetHE(0). |  | `gm_AddTime` `gm_ff_Objekt` `cm_RequestAllocThemaPredigt` `cm_SendSetHE` | `he_AllocPredigt:26` |
 | 3 | 0 Morning check | tick | `suspended \|\| cmd_pending` | 0 Morning check | Gate at 0x0054a6cc (flag) and 0x0054a6e2 (command status). |  |  | `0x0054a6cc` |
 | 4 | 1 Sermon starts | tick | `suspended \|\| cmd_pending` | 1 Sermon starts | Gate at 0x0054a6cc (flag) and 0x0054a6e2 (command status). |  |  | `0x0054a6cc` |
 | 5 | 2 Sermon ends | tick | `suspended \|\| cmd_pending` | 2 Sermon ends | Gate at 0x0054a6cc (flag) and 0x0054a6e2 (command status). |  |  | `0x0054a6cc` |
@@ -78,7 +78,7 @@ stateDiagram-v2
 | 9 | 0 Morning check | tick | `!has_owner` | 0 Morning check | Unowned church: Due time + 0x18 hours, hour 7, cm_SendSetHE(0). |  | `gm_AddTime` `cm_SendSetHE` | `0x0054a735` |
 | 10 | 1 Sermon starts | tick | `!has_owner` | 0 Morning check | Unowned church: Due time + 0x18 hours, hour 7, cm_SendSetHE(0). |  | `gm_AddTime` `cm_SendSetHE` | `0x0054a735` |
 | 11 | 2 Sermon ends | tick | `!has_owner` | 0 Morning check | Unowned church: Due time + 0x18 hours, hour 7, cm_SendSetHE(0). |  | `gm_AddTime` `cm_SendSetHE` | `0x0054a735` |
-| 12 | 0 Morning check | tick | `player_owned && sermon_object && sermon_set` | 1 Sermon starts | Player church with a sermon set: due in 1 hour, cm_SendSetHE(1). |  | `gm_QueryEntities` `gm_AddTime` `cm_SendSetHE` | `0x0054aa10` |
+| 12 | 0 Morning check | tick | `player_owned && sermon_object && sermon_set` | 1 Sermon starts | Player church with a sermon set: due in 1 hour, cm_SendSetHE(1). |  | `gm_ff_Objekt` `gm_AddTime` `cm_SendSetHE` | `0x0054aa10` |
 | 13 | 0 Morning check | tick | `player_owned` | 0 Morning check | No sermon today. Due time + 0x18 hours, hour 7, cm_SendSetHE(0). |  | `gm_AddTime` `cm_SendSetHE` | `0x0054aa39` |
 | 14 | 0 Morning check | tick | `sermon_object && ai_picks` | 1 Sermon starts | AI church chose a topic: due in 1 hour, cm_SendSetHE(1). |  | `ai_SelectThemaPredigt` `gm_AddTime` `cm_SendSetHE` | `0x0054a9be` |
 | 15 | 0 Morning check | tick |  | 0 Morning check | AI church without object (0x0054a9d6) or without a topic (0x0054a9d1). Due time + 0x18 hours, hour 7, cm_SendSetHE(0). |  | `gm_AddTime` `cm_SendSetHE` | `0x0054a9e0` |
@@ -107,7 +107,7 @@ stateDiagram-v2
 | `building_found` | input | bool | 1 |  | gm_ResolveEntityById(+0x10) finds the church. |
 | `has_owner` | input | bool | 1 |  | The building's slot_index (+0x27) is not 0xffff. |
 | `player_owned` | input | bool | 1 |  | The owner's kind byte is 6 or 7. |
-| `sermon_object` | input | bool | 1 |  | gm_QueryEntities(objects, 1, 0, 0x1b5) finds the sermon object. |
+| `sermon_object` | input | bool | 1 |  | gm_ff_Objekt(objects, 1, 0, 0x1b5) finds the sermon object. |
 | `sermon_set` | input | bool | 0 |  | Byte +0x22 of the sermon object is nonzero (a sermon topic was chosen). |
 | `ai_picks` | input | bool | 0 |  | ai_SelectThemaPredigt(owner, object) returns nonzero for an AI church. |
 | `collection_ok` | input | bool | 1 |  | gm_ApplyPredigtCollection returns nonzero. |

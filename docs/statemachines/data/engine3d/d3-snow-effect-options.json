@@ -180,7 +180,7 @@
       ],
       "calls": [
         "m_alloc",
-        "m_FreeTracked",
+        "m_free_debug",
         "rand"
       ],
       "doc": "More flakes are wanted than fit, so the list is enlarged with 100 spare places. Old flakes are copied. Slots from the active count upward get new random flakes.",

@@ -1,6 +1,6 @@
 """Pin m_alloc pool declaration contracts to native access widths.
 
-Native m_PoolAlloc (GOLDTL 0x41e1d0) reads/writes *head and m_pool_free
+Native m_pool_alloc (GOLDTL 0x41e1d0) reads/writes *head and m_pool_free
 (0x41e2e0) reads/writes *pool: both take the pool-head storage address.
 No m_PoolFree symbol exists in any target binary; the canonical free is
 m_pool_free. Scoped extents checked here are proven against the rebrew
@@ -23,13 +23,13 @@ def test_no_phantom_m_pool_free_declaration() -> None:
     text = _read(MALLOC_H)
     assert not re.search(r"\bm_PoolFree\s*\(", text)
     assert "m_pool_free(void* pool, void* item)" in text
-    assert "m_PoolAlloc(void* head, int size, int max_items)" in text
+    assert "m_pool_alloc(void* head, int size, int max_items)" in text
 
 
 def test_pool_iterators_declared_once_in_both_headers() -> None:
     alloc = _read(MALLOC_H)
     pool = _read(MPOOL_H)
-    for sig in ("m_pool_first(struct M_POOL_BLOCK* head, int* it)", "m_pool_next(int* it)"):
+    for sig in ("m_pool_ff(struct M_POOL_BLOCK* head, int* it)", "m_pool_fn(int* it)"):
         assert sig in alloc
         assert sig in pool
 

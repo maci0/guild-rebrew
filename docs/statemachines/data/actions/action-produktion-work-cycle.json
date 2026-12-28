@@ -226,7 +226,7 @@
         "message_id = owner_is_player ? (store_problem == 1 ? 0x1bb3 : store_problem == 2 ? 0x1bb4 : 0x1bb2) : message_id"
       ],
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_eval_SlotVoll",
         "gm_GetMsgField",
         "gm_FindBuildingPrimarySlot",
@@ -272,7 +272,7 @@
         "cmd_id_set = 1"
       ],
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "cm_SendSellObjekt",
         "gm_AddTime"
       ],

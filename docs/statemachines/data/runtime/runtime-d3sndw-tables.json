@@ -124,7 +124,7 @@
       ],
       "calls": [
         "m_alloc",
-        "m_FreeTracked"
+        "m_free_debug"
       ],
       "doc": "No memory for the water id table. The sine table is freed again.",
       "src": "d3sndw_Init:108"
@@ -140,7 +140,7 @@
       ],
       "calls": [
         "m_alloc",
-        "m_FreeTracked"
+        "m_free_debug"
       ],
       "doc": "No memory for the state table. The two earlier tables are freed again.",
       "src": "d3sndw_Init:101"
@@ -196,7 +196,7 @@
       ],
       "calls": [
         "m_alloc",
-        "m_FreeTracked"
+        "m_free_debug"
       ],
       "doc": "A failed second init: the failed m_alloc result (0) overwrites the old table pointer and the cleanup clears the others, so no tables are left and the old ones are leaked.",
       "src": "d3sndw_Init:14"
@@ -206,7 +206,7 @@
       "to": "down",
       "event": "shutdown",
       "calls": [
-        "m_FreeTracked"
+        "m_free_debug"
       ],
       "doc": "The three tables are freed and their pointers cleared.",
       "src": "d3sndw_Exit:4"

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 798" width="420" height="798" role="img" aria-labelledby="t d" data-machine="ls-load-network-save-header" data-key="c5f60b2f89ab" data-body="0 74 420 724">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 798" width="420" height="798" role="img" aria-labelledby="t d" data-machine="ls-load-network-save-header" data-key="c6e3f275750b" data-body="0 74 420 724">
 <title id="t">ls_LoadNetworkSaveHeader: host picks a saved network game</title><desc id="d">Runs the load network game dialog and reads the chosen save's header to set up the session the host is about to publish: player count, names, save name and session settings.</desc>
 <style>
 .fa-bg{fill:#0a1130}

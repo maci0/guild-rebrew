@@ -246,7 +246,7 @@
       ],
       "calls": [
         "ls_WriteSaveHeader",
-        "CloseVfsStream",
+        "vfs_fclose",
         "ls_RebindSavedSceneRefs"
       ],
       "doc": "The header could not be written. The file is closed and the scene references are restored.",
@@ -273,7 +273,7 @@
       ],
       "calls": [
         "ls_fio_SaveObjekteINST",
-        "CloseVfsStream",
+        "vfs_fclose",
         "ls_RebindSavedSceneRefs"
       ],
       "doc": "The items cannot be written, for example on a full disk, so the game is not saved. ls_fio_SaveObjekteINST reported a write error and the file is closed.",
@@ -299,7 +299,7 @@
       ],
       "calls": [
         "ls_WriteBuildingEntityState",
-        "CloseVfsStream",
+        "vfs_fclose",
         "ls_RebindSavedSceneRefs"
       ],
       "doc": "The buildings cannot be written, so the game is not saved. ls_WriteBuildingEntityState reported a write error and the file is closed.",
@@ -325,7 +325,7 @@
       ],
       "calls": [
         "ls_SaveDynamicEntities",
-        "CloseVfsStream",
+        "vfs_fclose",
         "ls_RebindSavedSceneRefs"
       ],
       "doc": "The dynasties cannot be written, so the game is not saved. ls_SaveDynamicEntities reported a write error and the file is closed.",
@@ -351,7 +351,7 @@
       ],
       "calls": [
         "ls_SaveEntities",
-        "CloseVfsStream",
+        "vfs_fclose",
         "ls_RebindSavedSceneRefs"
       ],
       "doc": "The characters cannot be written, so the game is not saved. ls_SaveEntities reported a write error and the file is closed.",
@@ -377,7 +377,7 @@
       ],
       "calls": [
         "ls_SaveMarketsAndSeasons",
-        "CloseVfsStream",
+        "vfs_fclose",
         "ls_RebindSavedSceneRefs"
       ],
       "doc": "The towns and their markets cannot be written, so the game is not saved. ls_SaveMarketsAndSeasons reported a write error and the file is closed.",
@@ -403,7 +403,7 @@
       ],
       "calls": [
         "amt_fio_SaveAemter",
-        "CloseVfsStream",
+        "vfs_fclose",
         "ls_RebindSavedSceneRefs"
       ],
       "doc": "The Aemter (public offices) cannot be written, so the game is not saved. amt_fio_SaveAemter reported a write error and the file is closed.",
@@ -429,7 +429,7 @@
       ],
       "calls": [
         "gm_SaveSceneSnapshot",
-        "CloseVfsStream",
+        "vfs_fclose",
         "ls_RebindSavedSceneRefs"
       ],
       "doc": "The 3D scene of the town cannot be written, so the game is not saved. gm_SaveSceneSnapshot reported a write error and the file is closed.",
@@ -445,7 +445,7 @@
       ],
       "calls": [
         "gm_SaveSceneSnapshot",
-        "CloseVfsStream",
+        "vfs_fclose",
         "ls_RebindSavedSceneRefs"
       ],
       "doc": "A short save (mask 2) ends here: the .SRV file of a network save or a city start file. It holds only what building the world needs.",
@@ -471,7 +471,7 @@
       ],
       "calls": [
         "ls_SaveCrimeRecords",
-        "CloseVfsStream",
+        "vfs_fclose",
         "ls_RebindSavedSceneRefs"
       ],
       "doc": "The known crimes cannot be written, so the game is not saved. ls_SaveCrimeRecords reported a write error and the file is closed.",
@@ -497,7 +497,7 @@
       ],
       "calls": [
         "ls_SaveRelationMatrices",
-        "CloseVfsStream",
+        "vfs_fclose",
         "ls_RebindSavedSceneRefs"
       ],
       "doc": "The relationships between the characters cannot be written, so the game is not saved. ls_SaveRelationMatrices reported a write error and the file is closed.",
@@ -523,7 +523,7 @@
       ],
       "calls": [
         "ls_SaveCityStatsAndCrimeGrid",
-        "CloseVfsStream",
+        "vfs_fclose",
         "ls_RebindSavedSceneRefs"
       ],
       "doc": "The city statistics and the crime map cannot be written, so the game is not saved. ls_SaveCityStatsAndCrimeGrid reported a write error and the file is closed.",
@@ -549,7 +549,7 @@
       ],
       "calls": [
         "ls_SaveAvatarStatesThunk",
-        "CloseVfsStream",
+        "vfs_fclose",
         "ls_RebindSavedSceneRefs"
       ],
       "doc": "Which preset characters are in use cannot be written, so the game is not saved. ls_SaveAvatarStatesThunk reported a write error and the file is closed.",
@@ -575,7 +575,7 @@
       ],
       "calls": [
         "he_SaveEvents",
-        "CloseVfsStream",
+        "vfs_fclose",
         "ls_RebindSavedSceneRefs"
       ],
       "doc": "The pending actions and events cannot be written, so the game is not saved. he_SaveEvents reported a write error and the file is closed.",
@@ -601,7 +601,7 @@
       ],
       "calls": [
         "ls_SaveCutscenes",
-        "CloseVfsStream",
+        "vfs_fclose",
         "ls_RebindSavedSceneRefs"
       ],
       "doc": "The running and queued cutscenes cannot be written, so the game is not saved. ls_SaveCutscenes reported a write error and the file is closed.",
@@ -627,7 +627,7 @@
       ],
       "calls": [
         "ls_SaveHistoryState",
-        "CloseVfsStream",
+        "vfs_fclose",
         "ls_RebindSavedSceneRefs"
       ],
       "doc": "The town chronicle cannot be written, so the game is not saved. ls_SaveHistoryState reported a write error and the file is closed.",
@@ -653,7 +653,7 @@
       ],
       "calls": [
         "ls_SaveNodePools",
-        "CloseVfsStream",
+        "vfs_fclose",
         "ls_RebindSavedSceneRefs"
       ],
       "doc": "The commands still waiting in the queue cannot be written, so the game is not saved. ls_SaveNodePools reported a write error and the file is closed.",
@@ -679,7 +679,7 @@
       ],
       "calls": [
         "ls_SaveWeatherAndSlots",
-        "CloseVfsStream",
+        "vfs_fclose",
         "ls_RebindSavedSceneRefs"
       ],
       "doc": "The weather and the cannon towers cannot be written, so the game is not saved. ls_SaveWeatherAndSlots reported a write error and the file is closed.",
@@ -705,7 +705,7 @@
       ],
       "calls": [
         "ls_SaveFiguresAndAnimQueue",
-        "CloseVfsStream",
+        "vfs_fclose",
         "ls_RebindSavedSceneRefs"
       ],
       "doc": "The walking figures cannot be written, so the game is not saved. ls_SaveFiguresAndAnimQueue reported a write error and the file is closed.",
@@ -731,7 +731,7 @@
       ],
       "calls": [
         "ls_SaveMissionJobs",
-        "CloseVfsStream",
+        "vfs_fclose",
         "ls_RebindSavedSceneRefs"
       ],
       "doc": "The mission goals cannot be written, so the game is not saved. ls_SaveMissionJobs reported a write error and the file is closed.",
@@ -757,7 +757,7 @@
       ],
       "calls": [
         "ls_SaveCameraBookmarks",
-        "CloseVfsStream",
+        "vfs_fclose",
         "ls_RebindSavedSceneRefs"
       ],
       "doc": "The stored camera positions cannot be written, and even that makes the save fail. ls_SaveCameraBookmarks reported a write error and the file is closed.",
@@ -783,7 +783,7 @@
       ],
       "calls": [
         "ls_SaveProdSettings",
-        "CloseVfsStream",
+        "vfs_fclose",
         "ls_RebindSavedSceneRefs"
       ],
       "doc": "The production orders of the workshops cannot be written, so the game is not saved. ls_SaveProdSettings reported a write error and the file is closed.",
@@ -809,7 +809,7 @@
       ],
       "calls": [
         "ls_SaveAlchemyDrawSlots",
-        "CloseVfsStream",
+        "vfs_fclose",
         "ls_RebindSavedSceneRefs"
       ],
       "doc": "The alchemy slots cannot be written, so the game is not saved. ls_SaveAlchemyDrawSlots reported a write error and the file is closed.",
@@ -835,7 +835,7 @@
       ],
       "calls": [
         "ls_SaveHighOfficeTargets",
-        "CloseVfsStream",
+        "vfs_fclose",
         "ls_RebindSavedSceneRefs"
       ],
       "doc": "The targets of the highest offices cannot be written, so the game is not saved. ls_SaveHighOfficeTargets reported a write error and the file is closed.",
@@ -861,7 +861,7 @@
       ],
       "calls": [
         "ls_SaveRoutes",
-        "CloseVfsStream",
+        "vfs_fclose",
         "ls_RebindSavedSceneRefs"
       ],
       "doc": "The trade routes, the last block, cannot be written, so the game is not saved. ls_SaveRoutes reported a write error and the file is closed.",

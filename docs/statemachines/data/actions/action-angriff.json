@@ -270,7 +270,7 @@
       ],
       "calls": [
         "gm_GetBuildingTechEffect",
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_RandomMod",
         "cut_GetBuildingCombatType",
         "io_FormatTextBuffer",

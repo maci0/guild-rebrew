@@ -35,14 +35,14 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_QueryEntities(e+0x5d, 2, 6, 0, 0x35) is nonzero, so ob_STROHPUPPE is registered."
+      "doc": "gm_ff_Objekt(e+0x5d, 2, 6, 0, 0x35) is nonzero, so ob_STROHPUPPE is registered."
     },
     {
       "name": "has_zielscheibe",
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_QueryEntities(e+0x5d, 2, 6, 0, 0x34) is nonzero, so ob_ZIELSCHEIBE is registered."
+      "doc": "gm_ff_Objekt(e+0x5d, 2, 6, 0, 0x34) is nonzero, so ob_ZIELSCHEIBE is registered."
     },
     {
       "name": "opened",

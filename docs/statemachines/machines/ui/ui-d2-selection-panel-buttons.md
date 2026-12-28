@@ -56,7 +56,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Waiting for a click | frame |  | Waiting for a click | Enable the inventory button unless a building is selected that lacks both queried entries. | `inv_enabled = !selected \|\| q_2a \|\| q_116` | `gm_QueryEntities` `d2_SetElementEnabled` | `0x0052f829` |
+| 0 | Waiting for a click | frame |  | Waiting for a click | Enable the inventory button unless a building is selected that lacks both queried entries. | `inv_enabled = !selected \|\| q_2a \|\| q_116` | `gm_ff_Objekt` `d2_SetElementEnabled` | `0x0052f829` |
 | 1 | Waiting for a click | click-top | `visited && flag10` | In d2_RunTechTreeDialog | Visited building with UI flag 0x10: open its tech tree. |  | `gm_GetEntityUiFlags` `d2_RunTechTreeDialog` | `0x0052f90b` |
 | 2 | Waiting for a click | click-top | `interior && !sv_building` | In d2_RunGebaeudeOptionenDialog | Inside a building with no record picked: open the building options dialog. |  | `d2_RunGebaeudeOptionenDialog` | `0x0052f92d` |
 | 3 | Waiting for a click | click-top | `interior && flag10` | In d2_RunTechTreeDialog | Second argument is the type word of the sv_SelectedBuilding record. |  | `d2_RunTechTreeDialog` | `0x0052f945` |
@@ -94,8 +94,8 @@ stateDiagram-v2
 | `proto_special` | input | bool | 0 |  | First byte of the selected building's Gebaeude prototype is 0x10 or 0x1e. |
 | `tut_400` | input | bool | 1 |  | d2_TutorialAllowsFlag(0x400) == 1. |
 | `tut_80` | input | bool | 1 |  | d2_TutorialAllowsFlag(0x80) == 1. |
-| `q_2a` | input | bool | 0 |  | gm_QueryEntities(selected+0x5d, 2, 6, 0, 0x2a) found an entry: the selected building holds a goods store object of type 0x2a. |
-| `q_116` | input | bool | 0 |  | gm_QueryEntities(selected+0x5d, 2, 6, 0, 0x116) found an entry: the selected building holds a storage room (Lagerraum) object of type 0x116. |
+| `q_2a` | input | bool | 0 |  | gm_ff_Objekt(selected+0x5d, 2, 6, 0, 0x2a) found an entry: the selected building holds a goods store object of type 0x2a. |
+| `q_116` | input | bool | 0 |  | gm_ff_Objekt(selected+0x5d, 2, 6, 0, 0x116) found an entry: the selected building holds a storage room (Lagerraum) object of type 0x116. |
 | `inv_enabled` | output | bool | 1 |  | Enabled state of d2_InfoPanelInventoryBtnId. |
 
 ## Sources

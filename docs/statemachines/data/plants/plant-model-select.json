@@ -99,7 +99,7 @@
     {
       "id": "load-failed",
       "label": "Load failed",
-      "doc": "Reports \"init_SetPflanzenMap(): Could not load 3D-Objekt-roup '%s'...\" through ReportMessage. Slot +0x14 is not written."
+      "doc": "Reports \"init_SetPflanzenMap(): Could not load 3D-Objekt-roup '%s'...\" through err_Inform. Slot +0x14 is not written."
     },
     {
       "id": "unplaced",
@@ -148,7 +148,7 @@
       "guard": "!load_ok",
       "calls": [
         "d3_LoadObjectFile",
-        "ReportMessage"
+        "err_Inform"
       ],
       "src": "0x004bcfbf",
       "doc": "The model file is missing or broken. The player gets an error message and the plant stays invisible."

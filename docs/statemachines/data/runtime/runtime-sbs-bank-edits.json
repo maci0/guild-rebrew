@@ -341,7 +341,7 @@
       "calls": [
         "sbs_DeleteVariation",
         "sbs_DeleteSample",
-        "m_FreeTracked"
+        "m_free_debug"
       ],
       "src": "sbs_DestroySampleBank:9",
       "doc": "All set and sample records and the root record are freed."
@@ -357,7 +357,7 @@
       "calls": [
         "sbs_DeleteVariation",
         "sbs_DeleteSample",
-        "m_FreeTracked"
+        "m_free_debug"
       ],
       "src": "sbs_DestroySampleBank:10",
       "doc": "Unsaved edits are discarded with the bank."

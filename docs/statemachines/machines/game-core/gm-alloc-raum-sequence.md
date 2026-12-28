@@ -57,9 +57,9 @@ stateDiagram-v2
 | 1 | Check tables and space | step |  | Create room object | The tables are loaded and enough object records are free, so the room can be built. |  |  | `gm_AllocRaum:14` |
 | 2 | Create room object | step |  | Create following components | The room object now hangs in the building. |  | `gm_AllocObjekt` | `gm_AllocRaum:22` |
 | 3 | Create following components | step |  | Set storage limits | Everything the prototype lists after this room, up to the next room, has been placed inside it. |  | `gm_AllocObjekt` | `gm_AllocRaum:42` |
-| 4 | Set storage limits | step | `is_stall` | Fill market stall | The room is a market stall (Marktstand), which needs goods to sell. |  | `gm_QueryEntities` | `gm_AllocRaum:88` |
-| 5 | Set storage limits | step | `!is_stall` | Room returned | An ordinary room is complete once its production store and general storage have their slot limits. | `ret = 1` | `gm_QueryEntities` | `gm_AllocRaum:88` |
-| 6 | Fill market stall | step |  | Room returned | The stall offers every product of its kind currently available in the town. | `ret = 1` | `gm_QueryEntities` `gm_AllocObjekt` `ReportMessage` | `gm_AllocRaum:108` |
+| 4 | Set storage limits | step | `is_stall` | Fill market stall | The room is a market stall (Marktstand), which needs goods to sell. |  | `gm_ff_Objekt` | `gm_AllocRaum:88` |
+| 5 | Set storage limits | step | `!is_stall` | Room returned | An ordinary room is complete once its production store and general storage have their slot limits. | `ret = 1` | `gm_ff_Objekt` | `gm_AllocRaum:88` |
+| 6 | Fill market stall | step |  | Room returned | The stall offers every product of its kind currently available in the town. | `ret = 1` | `gm_ff_Objekt` `gm_AllocObjekt` `err_Inform` | `gm_AllocRaum:108` |
 
 ## Events
 

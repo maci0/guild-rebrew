@@ -230,7 +230,7 @@
         "cm_SendCancelCharacterActions",
         "ch_StartMovement",
         "he_AssignActionSlot",
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_CalcPersonWealth",
         "gm_GetMsgField",
         "gm_GetSeasonPrice",

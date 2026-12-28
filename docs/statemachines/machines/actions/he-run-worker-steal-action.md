@@ -43,8 +43,8 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | 0 Pending | cancel |  | -1 / -2 End | The action is cancelled from outside before it finished its work. |  |  | `he_RunPersonalStehlen:15` |
 | 1 | -1 / -2 End | step |  | Freed | A cancelled action is dropped without doing anything more. |  | `he_FreeAction` | `he_RunPersonalStehlen:17` |
-| 2 | 0 Pending | step | `employed && unhappy && storage_found && items > 0` | Freed | The employee steals one random item from the storage and the employer is told. Random item: cm_SendSellObjekt(-1, storage id, item, 1, active town, 0), then text 0x1bb9 with the item and its season price (code 0x5f2, _NACHRICHTEN_HS_09). | `stolen = 1` | `gm_LookupEntityRecordById` `gm_GetEntityRelation` `gm_QueryEntities` `gm_FindBuildingPrimarySlot` `gm_NextEntityQueryMatch` `gm_RandomMod` `gm_GetSeasonPrice` `cm_SendSellObjekt` `io_FormatTextBuffer` `he_MessageBoxQuickjump` `he_FreeAction` | `he_RunPersonalStehlen:42` |
-| 3 | 0 Pending | step |  | Freed | No theft: the employee is gone or content enough, or the storage is missing or empty. |  | `gm_LookupEntityRecordById` `gm_GetEntityRelation` `gm_QueryEntities` `gm_FindBuildingPrimarySlot` `gm_NextEntityQueryMatch` `he_FreeAction` | `he_RunPersonalStehlen:77` |
+| 2 | 0 Pending | step | `employed && unhappy && storage_found && items > 0` | Freed | The employee steals one random item from the storage and the employer is told. Random item: cm_SendSellObjekt(-1, storage id, item, 1, active town, 0), then text 0x1bb9 with the item and its season price (code 0x5f2, _NACHRICHTEN_HS_09). | `stolen = 1` | `gm_LookupEntityRecordById` `gm_GetEntityRelation` `gm_ff_Objekt` `gm_FindBuildingPrimarySlot` `gm_fn_Objekt` `gm_RandomMod` `gm_GetSeasonPrice` `cm_SendSellObjekt` `io_FormatTextBuffer` `he_MessageBoxQuickjump` `he_FreeAction` | `he_RunPersonalStehlen:42` |
+| 3 | 0 Pending | step |  | Freed | No theft: the employee is gone or content enough, or the storage is missing or empty. |  | `gm_LookupEntityRecordById` `gm_GetEntityRelation` `gm_ff_Objekt` `gm_FindBuildingPrimarySlot` `gm_fn_Objekt` `he_FreeAction` | `he_RunPersonalStehlen:77` |
 
 ## Events
 
@@ -59,7 +59,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `employed` | input | bool | 1 |  | The person at +0xac exists and has a home_building (workplace) record. |
 | `unhappy` | input | bool | 1 |  | gm_GetEntityRelation(employer slot, person) <= -26. |
-| `storage_found` | input | bool | 1 |  | The workplace has an object of type 0x2a or 0x116 (gm_QueryEntities(list, 2, 6, ..)). |
+| `storage_found` | input | bool | 1 |  | The workplace has an object of type 0x2a or 0x116 (gm_ff_Objekt(list, 2, 6, ..)). |
 | `items` | input | int | 3 | 0..32 | Items found in that storage (at most 32 are listed). |
 | `stolen` | output | bool | 0 |  | cm_SendSellObjekt removed one item. |
 
