@@ -122,6 +122,7 @@ char* d3_ActiveCamera;
 void* g_633448 = 0;
 void* d3_MirrorObject = 0;
 unsigned char d3_HardwareRendering = 0;
+unsigned char d3_FloorNoise[256][256];
 #else
 char* d3_ActiveCamera = 0;
 #endif
