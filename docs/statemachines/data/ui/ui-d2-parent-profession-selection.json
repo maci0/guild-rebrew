@@ -406,7 +406,7 @@
       "calls": [
         "ch_Kill",
         "d2_DestroyForm",
-        "evt_RequestScriptExit",
+        "evt_ExitScript",
         "evt_WaitForScriptExit",
         "d3_DestroySkyLayer"
       ],
@@ -420,7 +420,7 @@
       "calls": [
         "ch_Kill",
         "d2_DestroyForm",
-        "evt_RequestScriptExit",
+        "evt_ExitScript",
         "evt_WaitForScriptExit",
         "d3_DestroySkyLayer",
         "d2_ReleaseOverlaySprite"

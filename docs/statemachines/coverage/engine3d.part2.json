@@ -214,7 +214,7 @@
     "reason": "Advances floor texture frames, scroll and wave phases inside the water stage; phases are derived from elapsed ticks."
   },
   {
-    "functions": ["d3_UpdateBloodParticles"],
+    "functions": ["upd_particle"],
     "verdict": "stateless",
     "reason": "Moves each blood drip along its velocity and wraps it back to height 100 when it passes below 0; a continuous loop without modes and it always returns the same value."
   },

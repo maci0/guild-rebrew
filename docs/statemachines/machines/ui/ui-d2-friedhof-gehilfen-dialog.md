@@ -63,7 +63,7 @@ stateDiagram-v2
 | 5 | Form open | pick-yes | `!reqValid` | Form destroyed | The request has no valid target, so agreeing just closes the dialog. |  | `d2_DestroyForm` | `d2_ShowFriedhofGehilfenDialog:42` |
 | 6 | Form open | pick-yes |  | Waiting for allocation command | The player agrees to hire the helper and the request is sent. |  | `gv_SendAllocGraveyardWorker` | `d2_ShowFriedhofGehilfenDialog:46` |
 | 7 | Waiting for allocation command | wait-frame | `!acked` | Waiting for allocation command | The server has not confirmed the command yet, so the dialog keeps waiting. |  | `main_RunFrameLoop` | `d2_ShowFriedhofGehilfenDialog:47` |
-| 8 | Waiting for allocation command | wait-frame | `acked && haveResult` | Form destroyed | The helper was created. A graphics script is started with the new person id, presumably to make the helper appear. | `scriptRan = 1`<br>`result = 1` | `cm_GetCommandResult` `evt_LoadGfxScript` `evt_CallScriptFunction` `d2_DestroyForm` | `d2_ShowFriedhofGehilfenDialog:50` |
+| 8 | Waiting for allocation command | wait-frame | `acked && haveResult` | Form destroyed | The helper was created. A graphics script is started with the new person id, presumably to make the helper appear. | `scriptRan = 1`<br>`result = 1` | `cm_GetCommandResult` `evt_OpenScript` `evt_RunScriptWithCommandline` `d2_DestroyForm` | `d2_ShowFriedhofGehilfenDialog:50` |
 | 9 | Waiting for allocation command | wait-frame | `acked` | Form destroyed | The server answered but returned no new person, so the dialog just closes and still reports success. | `result = 1` | `cm_GetCommandResult` `d2_DestroyForm` | `d2_ShowFriedhofGehilfenDialog:56` |
 | 10 | Form open | pick-no |  | Form destroyed | The player declines. The dialog closes without doing anything. |  | `d2_DestroyForm` | `d2_ShowFriedhofGehilfenDialog:60` |
 
@@ -86,7 +86,7 @@ stateDiagram-v2
 | `reqValid` | input | bool | 1 |  | *request->xc is not -1. |
 | `acked` | input | bool | 1 |  | cm_GetCommandStatus(handle) != 0 (or the handle is -1). |
 | `haveResult` | input | bool | 1 |  | cm_GetCommandResult(handle) is not null. |
-| `scriptRan` | output | bool | 0 |  | evt_CallScriptFunction ran. |
+| `scriptRan` | output | bool | 0 |  | evt_RunScriptWithCommandline ran. |
 | `result` | output | int | 0 |  | Value returned to the caller. |
 
 ## Sources

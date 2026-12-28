@@ -5,11 +5,11 @@
   "parent": "script-slot-lifecycle",
   "subsystem": "events",
   "kind": "dispatcher",
-  "summary": "evt_ExecuteStatements is the interpreter loop. It reads tokens from the script text and acts on the token kind until a statement ends with a semicolon, a block closes, the text ends or the script stops running. One call normally executes one statement.",
-  "stateVar": "token kind returned by evt_ReadToken",
+  "summary": "evt_ParseLine is the interpreter loop. It reads tokens from the script text and acts on the token kind until a statement ends with a semicolon, a block closes, the text ends or the script stops running. One call normally executes one statement.",
+  "stateVar": "token kind returned by evt_GetToken",
   "sources": [
     {
-      "function": "evt_ExecuteStatements",
+      "function": "evt_ParseLine",
       "module": "GOLDTL",
       "va": "0x004291c0",
       "basis": "source"
@@ -35,7 +35,7 @@
         "11": "child script",
         "12": "end"
       },
-      "doc": "Kind of the token just read (evt_ReadToken)."
+      "doc": "Kind of the token just read (evt_GetToken)."
     },
     {
       "name": "delim",
@@ -76,13 +76,13 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "evt_PopCallFrame returned 1: a calling function remains."
+      "doc": "evt_ExitFunction returned 1: a calling function remains."
     }
   ],
   "events": [
     {
       "id": "token",
-      "label": "evt_ReadToken",
+      "label": "evt_GetToken",
       "doc": "The next token of the script text is read."
     }
   ],
@@ -142,7 +142,7 @@
     {
       "id": "yield",
       "label": "Statement done",
-      "doc": "The call returns to evt_RunGfxScript. In multi step mode it is called again at once.",
+      "doc": "The call returns to evt_ExecuteScript. In multi step mode it is called again at once.",
       "kind": "final"
     }
   ],
@@ -153,7 +153,7 @@
       "event": "token",
       "guard": "tok == 1 && delim == 9",
       "doc": "The script reached a closing brace, so a block, loop or function ends here.",
-      "src": "evt_ExecuteStatements:14"
+      "src": "evt_ParseLine:14"
     },
     {
       "from": "block-close",
@@ -163,7 +163,7 @@
         "blocks = blocks - 1"
       ],
       "doc": "The brace closes a while body. The read position jumps back to the while keyword so the condition is tested again.",
-      "src": "evt_ExecuteStatements:20"
+      "src": "evt_ParseLine:20"
     },
     {
       "from": "block-close",
@@ -173,27 +173,27 @@
         "blocks = blocks - 1"
       ],
       "doc": "The brace closes a plain block such as an if body; execution continues after it.",
-      "src": "evt_ExecuteStatements:17"
+      "src": "evt_ParseLine:17"
     },
     {
       "from": "block-close",
       "to": "yield",
       "guard": "popped",
       "calls": [
-        "evt_PopCallFrame"
+        "evt_ExitFunction"
       ],
       "doc": "The brace closes a script function and control returns to the calling function.",
-      "src": "evt_ExecuteStatements:24"
+      "src": "evt_ParseLine:24"
     },
     {
       "from": "block-close",
       "to": "yield",
       "calls": [
-        "evt_PopCallFrame",
-        "evt_RequestScriptExit"
+        "evt_ExitFunction",
+        "evt_ExitScript"
       ],
       "doc": "The brace closes main or the exit function. No caller remains, so the script is asked to end.",
-      "src": "evt_ExecuteStatements:25"
+      "src": "evt_ParseLine:25"
     },
     {
       "from": "fetch",
@@ -201,7 +201,7 @@
       "event": "token",
       "guard": "tok == 1 && delim == 10",
       "doc": "A semicolon ends the statement. If at least two block entries are open and the innermost one has a body without braces (while or if), that entry is popped; for a while entry the position jumps back to the while keyword. With a single open entry nothing is popped.",
-      "src": "evt_ExecuteStatements:87"
+      "src": "evt_ParseLine:87"
     },
     {
       "from": "fetch",
@@ -209,7 +209,7 @@
       "event": "token",
       "guard": "tok == 1",
       "doc": "Any other delimiter is skipped. It also clears the child script prefix.",
-      "src": "evt_ExecuteStatements:12"
+      "src": "evt_ParseLine:12"
     },
     {
       "from": "fetch",
@@ -217,24 +217,24 @@
       "event": "token",
       "guard": "tok == 10",
       "doc": "A keyword selects one of the control handlers.",
-      "src": "evt_ExecuteStatements:32"
+      "src": "evt_ParseLine:32"
     },
     {
       "from": "keyword",
       "to": "fetch",
       "guard": "kw >= 1 && kw <= 8",
       "doc": "The keyword handler ran; reading continues.",
-      "src": "evt_ExecuteStatements:33"
+      "src": "evt_ParseLine:33"
     },
     {
       "from": "keyword",
       "to": "yield",
       "calls": [
-        "evt_LogScriptError",
-        "evt_RequestScriptExit"
+        "evt_ScriptError",
+        "evt_ExitScript"
       ],
-      "doc": "A keyword id outside 1 to 8 is logged as not supported and ends the script. evt_ReadToken only produces ids 1 to 8, so script text does not reach this branch.",
-      "src": "evt_ExecuteStatements:58"
+      "doc": "A keyword id outside 1 to 8 is logged as not supported and ends the script. evt_GetToken only produces ids 1 to 8, so script text does not reach this branch.",
+      "src": "evt_ParseLine:58"
     },
     {
       "from": "fetch",
@@ -245,13 +245,13 @@
         "evt_ExecuteCommand"
       ],
       "doc": "The token names an engine command; its arguments are evaluated and it is called.",
-      "src": "evt_ExecuteStatements:65"
+      "src": "evt_ParseLine:65"
     },
     {
       "from": "command",
       "to": "fetch",
       "doc": "The command returned. Whether the script now waits is decided by the wait field, checked by the caller.",
-      "src": "evt_ExecuteStatements:65"
+      "src": "evt_ParseLine:65"
     },
     {
       "from": "fetch",
@@ -259,16 +259,16 @@
       "event": "token",
       "guard": "tok == 2",
       "calls": [
-        "evt_ParseVariableAssignment"
+        "evt_ProcessSymbol"
       ],
       "doc": "The token is a known variable, so an assignment follows.",
-      "src": "evt_ExecuteStatements:68"
+      "src": "evt_ParseLine:68"
     },
     {
       "from": "assignment",
       "to": "fetch",
       "doc": "The variable was updated; reading continues with the semicolon.",
-      "src": "evt_ExecuteStatements:68"
+      "src": "evt_ParseLine:68"
     },
     {
       "from": "fetch",
@@ -279,13 +279,13 @@
         "evt_EnterFunction"
       ],
       "doc": "The token is a function defined in the script. Its arguments are evaluated and a call frame is opened.",
-      "src": "evt_ExecuteStatements:71"
+      "src": "evt_ParseLine:71"
     },
     {
       "from": "call",
       "to": "fetch",
       "doc": "Reading continues at the first token of the called function.",
-      "src": "evt_ExecuteStatements:71"
+      "src": "evt_ParseLine:71"
     },
     {
       "from": "fetch",
@@ -293,16 +293,16 @@
       "event": "token",
       "guard": "tok == 8",
       "calls": [
-        "evt_ParseSymbolDeclaration"
+        "evt_ParseAllocLocalVar"
       ],
-      "doc": "A type name declares a local variable. evt_ParseSymbolDeclaration was not read.",
-      "src": "evt_ExecuteStatements:74"
+      "doc": "A type name declares a local variable. evt_ParseAllocLocalVar was not read.",
+      "src": "evt_ParseLine:74"
     },
     {
       "from": "declaration",
       "to": "fetch",
       "doc": "The variable exists now; reading continues.",
-      "src": "evt_ExecuteStatements:74"
+      "src": "evt_ParseLine:74"
     },
     {
       "from": "fetch",
@@ -310,13 +310,13 @@
       "event": "token",
       "guard": "tok == 11",
       "doc": "A child script name is remembered as scope and the character after it (the dot) is skipped.",
-      "src": "evt_ExecuteStatements:77"
+      "src": "evt_ParseLine:77"
     },
     {
       "from": "member",
       "to": "fetch",
       "doc": "The next token is resolved inside the child script.",
-      "src": "evt_ExecuteStatements:78"
+      "src": "evt_ParseLine:78"
     },
     {
       "from": "fetch",
@@ -324,24 +324,24 @@
       "event": "token",
       "guard": "tok == 12",
       "doc": "End of the script text. The running flag is cleared.",
-      "src": "evt_ExecuteStatements:99"
+      "src": "evt_ParseLine:99"
     },
     {
       "from": "fetch",
       "to": "yield",
       "event": "token",
       "calls": [
-        "evt_LogScriptError",
-        "evt_RequestScriptExit"
+        "evt_ScriptError",
+        "evt_ExitScript"
       ],
       "doc": "Plain text that is no variable, command, function or keyword. The script log gets Unknown symbol with the word and the script is asked to end.",
-      "src": "evt_ExecuteStatements:81"
+      "src": "evt_ParseLine:81"
     }
   ],
   "notes": [
     "After every handler the loop continues only while the running flag is set. The model returns to fetch unconditionally; a handler that stops the script ends the loop in the real code.",
-    "After an unknown symbol evt_RequestScriptExit (GOLDTL 0x00428720, RELOC) either enters the exit function, adds the exit bit to the running bit at +0x124 and runs it at once through evt_RunGfxScript in multi step mode (+0xc84 = 2), or, without an exit function or on a second request, frees the slot, which clears +0x124 and ends the loop. In the first case the running bit stays set, so the loop of evt_ExecuteStatements (evt_ExecuteStatements:80-84 and the loop test at evt_ExecuteStatements:86) goes on reading at the text position the nested run left. The model shows that case as yield.",
+    "After an unknown symbol evt_ExitScript (GOLDTL 0x00428720, RELOC) either enters the exit function, adds the exit bit to the running bit at +0x124 and runs it at once through evt_ExecuteScript in multi step mode (+0xc84 = 2), or, without an exit function or on a second request, frees the slot, which clears +0x124 and ends the loop. In the first case the running bit stays set, so the loop of evt_ParseLine (evt_ParseLine:80-84 and the loop test at evt_ParseLine:86) goes on reading at the text position the nested run left. The model shows that case as yield.",
     "Token kinds come from script_token_kinds.h. Integer, float and string tokens (5, 6, 7) at statement level fall into the unknown symbol branch.",
-    "Delimiter ids are positions in the 5 byte delimiter table filled by evt_InitScriptEngine: 8 is the opening brace, 9 the closing brace, 10 the semicolon."
+    "Delimiter ids are positions in the 5 byte delimiter table filled by evt_Open: 8 is the opening brace, 9 the closing brace, 10 the semicolon."
   ]
 }

@@ -44,7 +44,7 @@ stateDiagram-v2
 | Formula playback |  | normal | The incantation is shown before the result. | [Seance formula playback](ui-d2-seance.md) |
 | Outcome roll |  | choice | The game decides whether the spirit appears and what it gives. |  |
 | Result shown |  | normal | The player reads what the spirit did and hears the matching voice line. Form Locations\Friedhof\Friedhof, frame mask 0x777c7. |  |
-| Closed |  | final | The result screen is removed (d2_DestroyForm), then evt_RequestScriptExit stops the crypt scene script when it is running. |  |
+| Closed |  | final | The result screen is removed (d2_DestroyForm), then evt_ExitScript stops the crypt scene script when it is running. |  |
 
 ## Transitions
 
@@ -56,7 +56,7 @@ stateDiagram-v2
 | 3 | Outcome roll | automatic | `!no_item_possible` | Result shown | The spirit hands over one special object the player does not own yet, the first untaken entry from a random start index. gm_IncreaseEntityStat(local slot, 2). | `outcome = 0` | `cm_SendSellObjekt` `gm_IncreaseEntityStat` `io_AppendText` `d3snd_PlaySoundEffect` | `d2_RunSeanceItemsDialog:62` |
 | 4 | Outcome roll | automatic |  | Result shown | The spirit comes but cannot give an object, so it leaves money instead: (gm_RandomMod(0x400) + 1000) << 5. | `outcome = 1` | `cm_RequestMoveCredits` `io_AppendText` `d3snd_PlaySoundEffect` | `d2_RunSeanceItemsDialog:80` |
 | 5 | Result shown | right-click |  | Result shown | The player dismisses the result with the right mouse button. | `close_requested = 1` |  | `d2_RunSeanceItemsDialog:95` |
-| 6 | Result shown | frame | `close_requested && script_running` | Closed | The close request takes effect: the form is removed and the crypt scene script started by the incantation is told to exit. |  | `d2_DestroyForm` `evt_RequestScriptExit` | `d2_RunSeanceItemsDialog:99` |
+| 6 | Result shown | frame | `close_requested && script_running` | Closed | The close request takes effect: the form is removed and the crypt scene script started by the incantation is told to exit. |  | `d2_DestroyForm` `evt_ExitScript` | `d2_RunSeanceItemsDialog:99` |
 | 7 | Result shown | frame | `close_requested` | Closed | The close request takes effect and the form is removed. No crypt script was started, so nothing needs stopping. |  | `d2_DestroyForm` | `d2_RunSeanceItemsDialog:99` |
 | 8 | Result shown | frame |  | Result shown | Nothing was decided in this frame, so the dialog stays open. |  |  | `d2_RunSeanceItemsDialog:98` |
 

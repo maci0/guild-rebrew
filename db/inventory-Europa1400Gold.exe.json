@@ -1272,7 +1272,7 @@
   {
     "va": 4243296,
     "size": 96,
-    "name": "fcn.0040bf60"
+    "name": "ecmd_playsound"
   },
   {
     "va": 4243392,
@@ -1291,7 +1291,7 @@
   {
     "va": 4243600,
     "size": 51,
-    "name": "fcn.0040c090",
+    "name": "ecmd_runscript",
     "extent_history": [
       {
         "old_size": null,
@@ -1310,7 +1310,7 @@
   {
     "va": 4243920,
     "size": 60,
-    "name": "fcn.0040c1d0"
+    "name": "ecmd_runscript_int"
   },
   {
     "va": 4243984,
@@ -1574,7 +1574,7 @@
   {
     "va": 4249312,
     "size": 69,
-    "name": "fcn.0040d6e0"
+    "name": "ch_GetRndDummyHelper"
   },
   {
     "va": 4249392,
@@ -1794,7 +1794,7 @@
   {
     "va": 4252336,
     "size": 371,
-    "name": "fcn.0040e2b0"
+    "name": "ecmd_AttachAnimLoopedToAllHelper"
   },
   {
     "va": 4252720,
@@ -1804,7 +1804,7 @@
   {
     "va": 4252864,
     "size": 36,
-    "name": "fcn.0040e4c0"
+    "name": "ecmd_DetachAnimFromAllHelper"
   },
   {
     "va": 4252912,
@@ -1823,7 +1823,7 @@
   {
     "va": 4253024,
     "size": 64,
-    "name": "fcn.0040e560",
+    "name": "SelectAllTextureSetsHelper",
     "extent_history": [
       {
         "old_size": null,
@@ -1964,7 +1964,7 @@
   {
     "va": 4254400,
     "size": 432,
-    "name": "fcn.0040eac0",
+    "name": "upd_particle",
     "extent_history": [
       {
         "old_size": 768,
@@ -4884,17 +4884,17 @@
   {
     "va": 4355024,
     "size": 416,
-    "name": "fcn.004273d0"
+    "name": "evt_ScriptError"
   },
   {
     "va": 4355440,
     "size": 293,
-    "name": "fcn.00427570"
+    "name": "evt_AllocSymbol"
   },
   {
     "va": 4355744,
     "size": 277,
-    "name": "fcn.004276a0",
+    "name": "evt_AllocLocalVar",
     "extent_history": [
       {
         "old_size": 288,
@@ -4908,7 +4908,7 @@
   {
     "va": 4356032,
     "size": 272,
-    "name": "fcn.004277c0"
+    "name": "evt_ParseAllocLocalVar"
   },
   {
     "va": 4356304,
@@ -4927,27 +4927,27 @@
   {
     "va": 4356640,
     "size": 112,
-    "name": "fcn.00427a20"
+    "name": "evt_FindInclude"
   },
   {
     "va": 4356752,
     "size": 144,
-    "name": "fcn.00427a90"
+    "name": "evt_FindFunction"
   },
   {
     "va": 4356896,
     "size": 112,
-    "name": "fcn.00427b20"
+    "name": "evt_SkipSemi"
   },
   {
     "va": 4357008,
     "size": 224,
-    "name": "fcn.00427b90"
+    "name": "evt_SkipBricks"
   },
   {
     "va": 4357232,
     "size": 352,
-    "name": "fcn.00427c70"
+    "name": "evt_GetSymbol"
   },
   {
     "va": 4357584,
@@ -4957,12 +4957,12 @@
   {
     "va": 4357632,
     "size": 96,
-    "name": "fcn.00427e00"
+    "name": "evt_SearchOperator"
   },
   {
     "va": 4357728,
     "size": 1084,
-    "name": "fcn.00427e60",
+    "name": "evt_GetToken",
     "extent_history": [
       {
         "old_size": 1088,
@@ -4976,7 +4976,7 @@
   {
     "va": 4358816,
     "size": 507,
-    "name": "fcn.004282a0",
+    "name": "evt_ClearSourceCode",
     "extent_history": [
       {
         "old_size": 512,
@@ -4990,12 +4990,12 @@
   {
     "va": 4359328,
     "size": 64,
-    "name": "fcn.004284a0"
+    "name": "evt_FindById"
   },
   {
     "va": 4359392,
     "size": 80,
-    "name": "fcn.004284e0"
+    "name": "evt_FindScript"
   },
   {
     "va": 4359472,
@@ -5014,17 +5014,17 @@
   {
     "va": 4360112,
     "size": 48,
-    "name": "fcn.004287b0"
+    "name": "evt_OpenScript"
   },
   {
     "va": 4360160,
     "size": 528,
-    "name": "fcn.004287e0"
+    "name": "evt_ProcessWhile"
   },
   {
     "va": 4360688,
     "size": 511,
-    "name": "fcn.004289f0",
+    "name": "evt_ProcessIf",
     "extent_history": [
       {
         "old_size": 512,
@@ -5038,7 +5038,7 @@
   {
     "va": 4361200,
     "size": 162,
-    "name": "fcn.00428bf0",
+    "name": "evt_ProcessInclude",
     "extent_history": [
       {
         "old_size": 176,
@@ -5072,12 +5072,12 @@
   {
     "va": 4361488,
     "size": 96,
-    "name": "fcn.00428d10"
+    "name": "evt_ProcessElse"
   },
   {
     "va": 4361584,
     "size": 306,
-    "name": "fcn.00428d70",
+    "name": "evt_AllocFunction",
     "extent_history": [
       {
         "old_size": 320,
@@ -5091,12 +5091,12 @@
   {
     "va": 4361904,
     "size": 231,
-    "name": "fcn.00428eb0"
+    "name": "evt_AllocVar"
   },
   {
     "va": 4362144,
     "size": 783,
-    "name": "fcn.00428fa0",
+    "name": "evt_AllocGlobalVars",
     "extent_history": [
       {
         "old_size": 784,
@@ -5110,7 +5110,7 @@
   {
     "va": 4362928,
     "size": 256,
-    "name": "fcn.004292b0"
+    "name": "evt_ExitFunction"
   },
   {
     "va": 4363184,
@@ -5129,7 +5129,7 @@
   {
     "va": 4363888,
     "size": 803,
-    "name": "fcn.00429670",
+    "name": "evt_PreparseScript",
     "extent_history": [
       {
         "old_size": 816,
@@ -5148,7 +5148,7 @@
   {
     "va": 4364976,
     "size": 396,
-    "name": "fcn.00429ab0",
+    "name": "evt_RunScriptWithCommandline",
     "extent_history": [
       {
         "old_size": 400,
@@ -5162,17 +5162,17 @@
   {
     "va": 4365376,
     "size": 592,
-    "name": "fcn.00429c40"
+    "name": "evt_ParseCommandline"
   },
   {
     "va": 4365968,
     "size": 160,
-    "name": "fcn.00429e90"
+    "name": "evt_ExitScript"
   },
   {
     "va": 4366128,
     "size": 1352,
-    "name": "fcn.00429f30",
+    "name": "evt_ParseExpression",
     "extent_history": [
       {
         "old_size": 1360,
@@ -5186,7 +5186,7 @@
   {
     "va": 4367488,
     "size": 416,
-    "name": "fcn.0042a480"
+    "name": "evt_ProcessSymbol"
   },
   {
     "va": 4367904,
@@ -5196,12 +5196,12 @@
   {
     "va": 4368624,
     "size": 720,
-    "name": "fcn.0042a8f0"
+    "name": "evt_ParseLine"
   },
   {
     "va": 4369344,
     "size": 476,
-    "name": "fcn.0042abc0",
+    "name": "evt_ReenterCommand",
     "extent_history": [
       {
         "old_size": 480,
@@ -5215,27 +5215,27 @@
   {
     "va": 4369824,
     "size": 326,
-    "name": "fcn.0042ada0"
+    "name": "evt_ExecuteScript"
   },
   {
     "va": 4370160,
     "size": 59,
-    "name": "fcn.0042aef0"
+    "name": "evt_ExecuteScripts"
   },
   {
     "va": 4370224,
     "size": 209,
-    "name": "fcn.0042af30"
+    "name": "evt_Close"
   },
   {
     "va": 4370448,
     "size": 49,
-    "name": "fcn.0042b010"
+    "name": "evt_FreeAllScripts"
   },
   {
     "va": 4370512,
     "size": 948,
-    "name": "fcn.0042b050"
+    "name": "evt_Open"
   },
   {
     "va": 4371472,
@@ -5264,7 +5264,7 @@
   {
     "va": 4372160,
     "size": 52,
-    "name": "fcn.0042b6c0",
+    "name": "evt_DefaultHandler",
     "extent_history": [
       {
         "old_size": 64,
@@ -5278,7 +5278,7 @@
   {
     "va": 4372224,
     "size": 6,
-    "name": "fcn.0042b700",
+    "name": "evt_DefaultGetHandlerFunc",
     "extent_history": [
       {
         "old_size": null,
@@ -5292,7 +5292,7 @@
   {
     "va": 4372240,
     "size": 11,
-    "name": "fcn.0042b710"
+    "name": "evt_Reset"
   },
   {
     "va": 4372256,

@@ -152,7 +152,7 @@ extern struct popup_slot d2_ActionPopupSlots[16];
 void d3_EnumObjectsUniverse(char*, int, int, void*, void*);
 int d2_LoadForm(int, int, char*);
 #endif
-extern void ProcessActiveContexts();
+extern void evt_ExecuteScripts();
 extern void err_Inform(const char*);
 extern char* ch_Action(char*, int, ...);
 extern void ch_Update();
@@ -275,10 +275,10 @@ extern void d3sndw_WaterUpdate();
 extern void d3snd_UpdateRainSoundTier();
 extern void d3snd_MotionUpdate();
 extern void d3snd_UpdateVoiceQueue();
-extern int evt_CallScriptFunction(void*, ...);
-extern char* evt_FindScriptById(int);
-extern char* evt_LoadGfxScript(const char*);
-extern void evt_RequestScriptExit(void*, ...);
+extern int evt_RunScriptWithCommandline(void*, ...);
+extern char* evt_FindById(int);
+extern char* evt_OpenScript(const char*);
+extern void evt_ExitScript(void*, ...);
 extern int ch_SelectedCharacter;
 extern char cm_SaveRequestTitle[];
 extern int gm_AllEntitiesControllable;
@@ -3641,9 +3641,9 @@ void he_AssignActionSlot(BUILDING_RECORD* activeRec, char* sceneObj, int index, 
 			strcpy((char*) rec + 0x70, "sv_ChangePlayerHE");
 			obj = ((ACTION_CONTEXT_REC*) slot->ptr_184)->object;
 			if (obj != -1) {
-				script = (char*) evt_FindScriptById(obj);
+				script = (char*) evt_FindById(obj);
 				if (script != 0) {
-					evt_RequestScriptExit(script);
+					evt_ExitScript(script);
 				}
 			}
 		}
@@ -3668,7 +3668,7 @@ void he_AssignActionSlot(BUILDING_RECORD* activeRec, char* sceneObj, int index, 
 			if (slot->ptr_184 != 0) {
 				obj = ((ACTION_CONTEXT_REC*) slot->ptr_184)->object;
 				if (obj != -1) {
-					evt_RequestScriptExit(evt_FindScriptById(obj));
+					evt_ExitScript(evt_FindById(obj));
 				}
 			}
 			if (*(int*) (old + 0x70) < 3) {
@@ -3737,9 +3737,9 @@ void he_AssignActionSlot(BUILDING_RECORD* activeRec, char* sceneObj, int index, 
 	}
 	else if (slot->ptr_184 != 0 && ((ACTION_CONTEXT_REC*) slot->ptr_184)->object != -1) {
 		obj = ((ACTION_CONTEXT_REC*) slot->ptr_184)->object;
-		script = (char*) evt_FindScriptById(obj);
+		script = (char*) evt_FindById(obj);
 		if (script != 0 && (strstr(script, "pause") != 0 || strstr(script, "Pause") != 0)) {
-			evt_RequestScriptExit(script);
+			evt_ExitScript(script);
 		}
 	}
 	if (newShown != 0) {
@@ -6801,9 +6801,9 @@ void gm_UpdateBuildingSmokeEffect(unsigned char* b)
 
 cleanup:
 	if (*(int*) (b + 0x95) != -1) {
-		pTemp = evt_FindScriptById(*(int*) (b + 0x95));
+		pTemp = evt_FindById(*(int*) (b + 0x95));
 		if (pTemp != 0) {
-			evt_RequestScriptExit(pTemp);
+			evt_ExitScript(pTemp);
 		}
 		*(int*) (b + 0x95) = -1;
 	}
@@ -6828,10 +6828,10 @@ create:
 	d3_SelectSceneContext(0, 1);
 	pScene = d3_FindSceneObject((char*) *(int*) (b + 0x61), 0x100, 0, "dummy_RAUCH_0");
 	if (pScene != 0) {
-		pScript = evt_LoadGfxScript("effekte\\Schornstein_dunkel.esc");
+		pScript = evt_OpenScript("effekte\\Schornstein_dunkel.esc");
 		if (pScript != 0) {
 			d3r_World(pScene, (char*) (pScene + 0x4c), v);
-			if (evt_CallScriptFunction(pScript, 3, (int) v[0], (int) v[1], (int) v[2]) != 0) {
+			if (evt_RunScriptWithCommandline(pScript, 3, (int) v[0], (int) v[1], (int) v[2]) != 0) {
 				*(int*) (b + 0x95) = *(int*) ((char*) pScript + 0x100);
 			}
 			*(int*) ((char*) pScript + 0x104) = 0;
@@ -8861,9 +8861,9 @@ char* ch_AttachEntityGfxScript(char* ent, int script_id)
 	char* script;
 
 	sprintf(buf, "sp_%i", *(int*) (ent + 4));
-	script = evt_LoadGfxScript((const char*) script_id);
+	script = evt_OpenScript((const char*) script_id);
 	if (script != 0) {
-		evt_CallScriptFunction(script, 1, buf);
+		evt_RunScriptWithCommandline(script, 1, buf);
 		*(int*) (script + 0xc94) = *(int*) (ent + 0x184);
 		*(int*) (*(char**) (ent + 0x184) + 0x28) = *(int*) (script + 0x100);
 	}
@@ -9022,7 +9022,7 @@ void d3_UpdateBuildingSceneScripts(unsigned char* building)
 			}
 			if (mode && job[0] != 0) {
 				info = *(char**) (ent + 0x184);
-				if (*(int*) (info + 0x28) != -1 && evt_FindScriptById(*(int*) (info + 0x28)) != 0) {
+				if (*(int*) (info + 0x28) != -1 && evt_FindById(*(int*) (info + 0x28)) != 0) {
 					/* already running */
 				}
 				else if (*(int*) (info + 0x28) == -1) {
@@ -9034,7 +9034,7 @@ void d3_UpdateBuildingSceneScripts(unsigned char* building)
 					for (j = 0; j < 32; j++) {
 						info2 = hud_State.ch_ContextCharacters[j];
 						if (info2 != 0 && (info2 = *(char**) (info2 + 0x184)) != 0 &&
-							(id = *(int*) (info2 + 0x28)) != -1 && (h = (char*) evt_FindScriptById(id)) != 0 &&
+							(id = *(int*) (info2 + 0x28)) != -1 && (h = (char*) evt_FindById(id)) != 0 &&
 							(s = strstr(h, job)) != 0) {
 							n = strlen(job);
 							c = s[n] - '0';
@@ -9070,7 +9070,7 @@ void d3_UpdateBuildingSceneScripts(unsigned char* building)
 						sprintf(sp, "sp_%i", *(int*) (ent + 4));
 						script = evt_LoadScript(path);
 						if (script != 0) {
-							evt_CallScriptFunction((char*) script, 1, sp);
+							evt_RunScriptWithCommandline((char*) script, 1, sp);
 							script->f_c94 = (int) info;
 							*(int*) (info + 0x28) = script->f_100;
 						}
@@ -9087,7 +9087,7 @@ void d3_UpdateBuildingSceneScripts(unsigned char* building)
 					p = *(char**) (ent + 0x17c);
 					if ((p != 0 && *p == 4 && *(int*) (p + 0xc8) != 0) || stop) {
 						hit = 0;
-						h = (char*) evt_FindScriptById(id);
+						h = (char*) evt_FindById(id);
 						if (h != 0) {
 							for (j = 0; j < 48; j++) {
 								if (hit) {
@@ -9100,7 +9100,7 @@ void d3_UpdateBuildingSceneScripts(unsigned char* building)
 								}
 							}
 							if (hit) {
-								evt_RequestScriptExit(h);
+								evt_ExitScript(h);
 							}
 						}
 					}
@@ -9123,8 +9123,8 @@ void evt_WaitForScriptExit(int script_id)
 	char* script;
 
 	fl = ((*(unsigned int*) &hud_State.main_LoopFlags) & 0xffffff3f) | 0x100200;
-	for (script = evt_FindScriptById(script_id); script != 0 && (script[0x124] & evt_SCRIPT_RUNNING) != 0;
-		 script = evt_FindScriptById(script_id)) {
+	for (script = evt_FindById(script_id); script != 0 && (script[0x124] & evt_SCRIPT_RUNNING) != 0;
+		 script = evt_FindById(script_id)) {
 		main_RunFrameLoop(0, fl);
 	}
 }
@@ -9519,9 +9519,9 @@ L6d3:
 			f = ((SELECTION_ENTITY_SLOT*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[idx].owner;
 			w = *(int*) (f + 0x28);
 			if (w != -1) {
-				f = evt_FindScriptById(w);
+				f = evt_FindById(w);
 				if (f != 0) {
-					evt_RequestScriptExit(f);
+					evt_ExitScript(f);
 				}
 			}
 			cm_RequestWalkOnPath(
@@ -14516,7 +14516,7 @@ int main_RunFrameLoop(int handler_fn, unsigned int flags)
 		d2_SceneOverlayModalCount++;
 	}
 	if (flags & 0x200) {
-		ProcessActiveContexts();
+		evt_ExecuteScripts();
 	}
 	if (d2_SceneOverlayModalCount == 0) {
 		if (flags & 0x80) {

@@ -48,7 +48,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "The building model has a marker dummy_RAUCH_0, the script loads and evt_CallScriptFunction returns nonzero; otherwise +0x95 stays -1 and the start is retried on the next update."
+      "doc": "The building model has a marker dummy_RAUCH_0, the script loads and evt_RunScriptWithCommandline returns nonzero; otherwise +0x95 stays -1 and the start is retried on the next update."
     },
     {
       "name": "smoking",
@@ -96,8 +96,8 @@
       ],
       "calls": [
         "d3_FindSceneObject",
-        "evt_LoadGfxScript",
-        "evt_CallScriptFunction"
+        "evt_OpenScript",
+        "evt_RunScriptWithCommandline"
       ],
       "doc": "Work has started: the smoke script is started at the world position of the chimney marker.",
       "src": "gm_UpdateBuildingSmokeEffect:61"
@@ -118,8 +118,8 @@
         "smoking = 0"
       ],
       "calls": [
-        "evt_FindScriptById",
-        "evt_RequestScriptExit"
+        "evt_FindById",
+        "evt_ExitScript"
       ],
       "doc": "Work has stopped: the script is asked to exit and the id is cleared.",
       "src": "gm_UpdateBuildingSmokeEffect:34"
@@ -139,8 +139,8 @@
         "smoking = 0"
       ],
       "calls": [
-        "evt_FindScriptById",
-        "evt_RequestScriptExit"
+        "evt_FindById",
+        "evt_ExitScript"
       ],
       "doc": "The building is destroyed: its smoke script is asked to exit and the id is cleared.",
       "src": "cm_ExDestroyBuilding:60"

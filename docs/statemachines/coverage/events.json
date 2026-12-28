@@ -10,7 +10,7 @@
     "machine": "script-step-mode"
   },
   {
-    "functions": ["ProcessActiveContexts"],
+    "functions": ["evt_ExecuteScripts"],
     "verdict": "part-of",
     "machine": "script-slot-lifecycle"
   },
@@ -25,7 +25,7 @@
     "machine": "script-command-call"
   },
   {
-    "functions": ["evt_CallScriptFunction"],
+    "functions": ["evt_RunScriptWithCommandline"],
     "verdict": "part-of",
     "machine": "script-run-line"
   },
@@ -35,7 +35,7 @@
     "machine": "script-step-mode"
   },
   {
-    "functions": ["evt_CloseAllScripts"],
+    "functions": ["evt_FreeAllScripts"],
     "verdict": "part-of",
     "machine": "script-slot-lifecycle"
   },
@@ -45,7 +45,7 @@
     "machine": "script-call-frame-stack"
   },
   {
-    "functions": ["evt_EvaluateExpression"],
+    "functions": ["evt_ParseExpression"],
     "verdict": "machine",
     "machine": "script-expression-eval"
   },
@@ -55,32 +55,32 @@
     "machine": "script-command-call"
   },
   {
-    "functions": ["evt_ExecuteStatements"],
+    "functions": ["evt_ParseLine"],
     "verdict": "machine",
     "machine": "script-statement-dispatch"
   },
   {
-    "functions": ["evt_InvokeExternalCommand"],
+    "functions": ["evt_ReenterCommand"],
     "verdict": "machine",
     "machine": "script-command-call"
   },
   {
-    "functions": ["evt_NormalizeScriptSource"],
+    "functions": ["evt_ClearSourceCode"],
     "verdict": "stateless",
     "reason": "Copies a script text once and replaces tabs, line breaks and block comments by single spaces, with a table of line starts. The switch only classifies characters; nothing persists between calls."
   },
   {
-    "functions": ["evt_ParseVariableAssignment"],
+    "functions": ["evt_ProcessSymbol"],
     "verdict": "machine",
     "machine": "script-variable-assignment"
   },
   {
-    "functions": ["evt_ParseWhile"],
+    "functions": ["evt_ProcessWhile"],
     "verdict": "part-of",
     "machine": "script-keyword-dispatch"
   },
   {
-    "functions": ["evt_PopCallFrame"],
+    "functions": ["evt_ExitFunction"],
     "verdict": "part-of",
     "machine": "script-call-frame-stack"
   },
@@ -90,10 +90,10 @@
     "reason": "Copies one quoted string up to the closing quote or logs a missing quote. No state persists between calls."
   },
   {
-    "functions": ["evt_RequestScriptExit"],
+    "functions": ["evt_ExitScript"],
     "verdict": "part-of",
     "machine": "script-slot-lifecycle",
-    "reason": "evt_RequestScriptExit starts a script's exit function or frees its slot. Also a source of cut-evt-script-exit, which calls it for every waiting gfx script."
+    "reason": "evt_ExitScript starts a script's exit function or frees its slot. Also a source of cut-evt-script-exit, which calls it for every waiting gfx script."
   },
   {
     "functions": ["evt_ReturnFromFunction"],
@@ -101,7 +101,7 @@
     "machine": "script-call-frame-stack"
   },
   {
-    "functions": ["evt_RunGfxScript"],
+    "functions": ["evt_ExecuteScript"],
     "verdict": "machine",
     "machine": "script-slot-lifecycle"
   },
@@ -111,7 +111,7 @@
     "machine": "script-slot-lifecycle"
   },
   {
-    "functions": ["evt_RunScriptLine"],
+    "functions": ["evt_ParseCommandline"],
     "verdict": "machine",
     "machine": "script-run-line"
   },
@@ -136,7 +136,7 @@
     "machine": "shop-intro-script-start"
   },
   {
-    "functions": ["evt_TrySkipIfFalseBlock"],
+    "functions": ["evt_ProcessElse"],
     "verdict": "part-of",
     "machine": "script-keyword-dispatch"
   },

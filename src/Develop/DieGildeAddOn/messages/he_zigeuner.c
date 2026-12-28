@@ -161,8 +161,8 @@ OBJECT_INSTANCE* gm_ff_Objekt(int, int, int, int);
 void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, char*, char*);
 int init_EnsureObjektSceneContext(int);
 void d3_SelectSceneContext(int, int);
-EVT_SCRIPT_RECORD* evt_LoadGfxScript(char*);
-void evt_CallScriptFunction(void*, int, int);
+EVT_SCRIPT_RECORD* evt_OpenScript(char*);
+void evt_RunScriptWithCommandline(void*, int, int);
 void gm_GenerateShuffledIndices(int, int*);
 void gm_CheckEntityObjectSlots(char* entity, int slotCount, HE_YIELD_SLOT* slots, HE_YIELD_COUNTS* counts);
 int cm_SendSellObjekt(int targetId, int buildingId, int itemId, int amount, unsigned char marketId, int flags);
@@ -799,11 +799,11 @@ void he_UpdateEvent0a0(char* p)
 			gfx = d3_CurrentContextIndex;
 			r = init_EnsureObjektSceneContext((int) wnd);
 			d3_SelectSceneContext(r, 1);
-			e = evt_LoadGfxScript("locations/zirkuszelt/theaterauffuehrung.esc");
+			e = evt_OpenScript("locations/zirkuszelt/theaterauffuehrung.esc");
 			if (e != 0) {
 				e->f_104 = wnd->entity_id.s32;
 				e->f_c8c = 1;
-				evt_CallScriptFunction(e, 1, ((HE_ACTION_RECORD*) p)->f_ac.s32);
+				evt_RunScriptWithCommandline(e, 1, ((HE_ACTION_RECORD*) p)->f_ac.s32);
 			}
 			d3_SelectSceneContext(gfx, 1);
 		}

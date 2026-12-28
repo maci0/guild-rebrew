@@ -48,7 +48,7 @@ int ch_CheckForCollision(char* self, char** out);
 #endif
 
 #ifndef REBREW_SERVER
-void ch_RunQueuedAniScript(char* task);
+void ecmd_runscript_int(char* task);
 #endif
 char* ch_AttachEntityGfxScript(char* ent, int script_id);
 int ch_GetNewPath(int character, int blocker_count, int* blockers);

@@ -313,7 +313,7 @@
         "result = 1"
       ],
       "calls": [
-        "evt_InitScriptEngine",
+        "evt_Open",
         "ecmd_sc_Open",
         "ecmd_d3_Open",
         "ecmd_ch_Open",
@@ -326,7 +326,7 @@
     }
   ],
   "notes": [
-    "Gold (0x5321c0) runs the same phases with older helper names (txt_CompileTextResources, nt_InitTCP, main_InitFrameRateTimer, d3t_Open, evt_InitScriptEngine, main_PumpWindowMessages).",
+    "Gold (0x5321c0) runs the same phases with older helper names (txt_CompileTextResources, nt_InitTCP, main_InitFrameRateTimer, d3t_Open, evt_Open, main_PumpWindowMessages).",
     "GoldDETL (0x520500) prints the literal \"$ADie Gilde - Gold Edition - Version 2.05$X\" on the loading form instead of text 0x73.",
     "The function always returns 1, so the engine_ok failure branch in WinMain is not reachable from this body."
   ]

@@ -218,16 +218,16 @@ void d2_ShowScriptMemory(void)
 		}
 		d2_CurrentWindowId = h;
 		io_AppendText("$C");
-		io_AppendText("Scripts running no:%i$N", evt_CountActiveScripts());
+		io_AppendText("Scripts running no:%i$N", evt_GetScriptCnt());
 		io_AppendText("Id       Name     \t\t\t      FunctionCnt  VarCnt   UsedMem$A");
 		io_AppendText("============================================================$A");
 		total = 0;
 		for (i = 0; i < 128; i++) {
 			e = (EVT_SCRIPT_RECORD*) (evt_ScriptSlots + i * 0xc98);
 			if ((((char*) e)[0] != 0 && e->f_100 != -1) || (e->f_124 & 1)) {
-				sprintf(buf, "%i  %s   %i   %i   %i$A", e->f_100, e, e->f_110, e->f_114, evt_CalcScriptMemSize(e));
+				sprintf(buf, "%i  %s   %i   %i   %i$A", e->f_100, e, e->f_110, e->f_114, evt_GetScriptMemory(e));
 				io_AppendText(buf);
-				total += evt_CalcScriptMemSize(e);
+				total += evt_GetScriptMemory(e);
 			}
 		}
 		io_AppendText("Total-Memory:%i$N", total);

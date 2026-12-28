@@ -411,8 +411,8 @@
       "to": "s3",
       "event": "tick",
       "calls": [
-        "evt_FindScriptById",
-        "evt_RequestScriptExit"
+        "evt_FindById",
+        "evt_ExitScript"
       ],
       "doc": "Requests exit of the character's script (character+0x28) when one is attached. action_state++ written directly.",
       "src": "he_RunBefoerdern:62"
@@ -455,8 +455,8 @@
         "ch_Kill",
         "ch_SpawnEntityCharacter",
         "ch_AttachObject",
-        "evt_LoadGfxScript",
-        "evt_CallScriptFunction",
+        "evt_OpenScript",
+        "evt_RunScriptWithCommandline",
         "cm_RequestChangeBits",
         "he_FreeAction"
       ],

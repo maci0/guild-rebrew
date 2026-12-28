@@ -783,8 +783,8 @@ void* gm_LookupEntityRecordById(int);
 unsigned short gm_RandomMod(int);
 int ch_PlayAnimation(char* e, char* name, int param);
 char* ch_Action(char*, int, int, int, int);
-void* evt_FindScriptById(int a);
-void evt_RequestScriptExit(void* a);
+void* evt_FindById(int a);
+void evt_ExitScript(void* a);
 int cm_SendCopyEntityData(void* msg);
 void cm_RequestChangeBits(int entityId, int offset, int size, int setMask, int clearMask);
 int ch_StartMovement(int a, int b, int c, int d, int e, char* text);
@@ -868,8 +868,8 @@ extern char d2_UiActionModalActive;
 extern int tp_d2_ActiveHudSlot;
 int gm_PickRandomGedicht(short);
 BARD_EVENT* gm_GetBardEventEntry(short);
-EVT_SCRIPT_RECORD* evt_LoadGfxScript(char*);
-void evt_CallScriptFunction(char*, int, int);
+EVT_SCRIPT_RECORD* evt_OpenScript(char*);
+void evt_RunScriptWithCommandline(char*, int, int);
 void d3_SelectSceneContext(int, int);
 float gm_GetCityStatsSummary(char*);
 int gm_ApplyRandomDisease(char* entity, unsigned int* selectionOut, float* valueOut);
@@ -1029,7 +1029,7 @@ void he_HandleAccidentOutcome(int action, char* subject, char* owner, char* home
 		if (t != 0) {
 			t = *(int*) (t + 0x28);
 			if (t != -1) {
-				evt_RequestScriptExit(evt_FindScriptById(t));
+				evt_ExitScript(evt_FindById(t));
 			}
 		}
 		memset(&msg, 0, 0xf8);
@@ -1093,7 +1093,7 @@ void he_HandleAccidentOutcome(int action, char* subject, char* owner, char* home
 				he_AssignActionSlot(0, 0, *(unsigned short*) p, 0);
 				t = *(int*) (*(int*) (p + 0x184) + 0x28);
 				if (t != -1) {
-					evt_RequestScriptExit(evt_FindScriptById(t));
+					evt_ExitScript(evt_FindById(t));
 				}
 				cm_RequestChangeBits(*(int*) (p + 4), 0x1c8, 4, 0x800, 0);
 				if (home_object_id == -1) {
@@ -1206,7 +1206,7 @@ void he_ResolveAccidentOutcome(
 		if (value < f && he_GetEntityHomeTarget(entity, &x0, &x4, 0) != 0 && *(char**) (entity + 0x184) != 0) {
 			he_AssignActionSlot(0, 0, *(unsigned short*) entity, 0);
 			if (*(int*) (*(char**) (entity + 0x184) + 0x28) != -1) {
-				evt_RequestScriptExit(evt_FindScriptById(*(int*) (*(char**) (entity + 0x184) + 0x28)));
+				evt_ExitScript(evt_FindById(*(int*) (*(char**) (entity + 0x184) + 0x28)));
 			}
 			if (x4 == -1) {
 				ch_StartMovement(*(int*) (entity + 4), x0, x4, 0, 1, "Unfall");
@@ -8008,7 +8008,7 @@ void he_RunBarde(char* obj)
 		base = (int*) (obj + 0x52);
 		*(pos14_7f4c00*) base = gm_ClockTimestampNow;
 		gm_AddTime((char*) base, 0, 5, 0);
-		e = evt_FindScriptById(((HE_ACTION_RECORD*) obj)->f_b4.s32);
+		e = evt_FindById(((HE_ACTION_RECORD*) obj)->f_b4.s32);
 		if (((HE_ACTION_RECORD*) obj)->due_hour.u16 < 0x14) {
 			if (e == 0 || e->f_0 != 0x68427244) {
 				((HE_ACTION_RECORD*) obj)->f_b4.s32 = -1;
@@ -8016,11 +8016,11 @@ void he_RunBarde(char* obj)
 				sprintf(buf, "%i", x->f_8);
 				t = *(int*) &d3_CurrentContextIndex;
 				d3_SelectSceneContext(0, 1);
-				q = evt_LoadGfxScript("SpecialEvents\\barde\\barde_create.esc");
+				q = evt_OpenScript("SpecialEvents\\barde\\barde_create.esc");
 				if (q != 0) {
 					q->f_0 = 0x68427244;
 					((HE_ACTION_RECORD*) obj)->f_b4.s32 = q->f_100;
-					evt_CallScriptFunction((char*) q, 1, x->f_8);
+					evt_RunScriptWithCommandline((char*) q, 1, x->f_8);
 					q->f_104 = 0;
 				}
 				d3_SelectSceneContext(t, 1);
@@ -8028,7 +8028,7 @@ void he_RunBarde(char* obj)
 		}
 		else {
 			if (e != 0 && e->f_0 == 0x68427244) {
-				evt_RequestScriptExit((char*) e);
+				evt_ExitScript((char*) e);
 			}
 			gm_AddTime((char*) base, 0, 5, 0);
 			((HE_ACTION_RECORD*) obj)->action_state = 3;

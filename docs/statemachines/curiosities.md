@@ -548,7 +548,7 @@ Machine: [Fallback public building cursor](machines/game-core/sim-service-buildi
 
 The semicolon handler only pops an open single-statement block when the nesting count exceeds one. A block at the first level can stay on the stack until the function's closing brace, which pops the block instead of returning from the function.
 
-Machine: [Script expression evaluator](machines/events/script-expression-eval.md) · Evidence: `GOLDTL 0x00428800`, `GOLDTL 0x004291c0`, `evt_EvaluateExpression:201`, `evt_ExecuteStatements:13` · Basis: byte-verified C source
+Machine: [Script expression evaluator](machines/events/script-expression-eval.md) · Evidence: `GOLDTL 0x00428800`, `GOLDTL 0x004291c0`, `evt_ParseExpression:201`, `evt_ParseLine:13` · Basis: byte-verified C source
 
 ### A failed animal spawn can still use up the population count
 
@@ -596,13 +596,13 @@ Machine: [Terrain surface type cache](machines/engine3d/d3-terrain-surface-type-
 
 The declaration parser consumes the token after the name. It allocates a plain variable at a semicolon, but the comma takes an early return before the allocation. In a comma-separated global declaration the first name can therefore go undeclared.
 
-Machine: [Script statement interpreter](machines/events/script-statement-dispatch.md) · Evidence: `GOLDTL 0x00427830`, `evt_ParseVarDecl:28`, `evt_ParseVarDecl:33`, `evt_ParseVarDecl:92`, `evt_InitScriptEngine:35` · Basis: byte-verified C source
+Machine: [Script statement interpreter](machines/events/script-statement-dispatch.md) · Evidence: `GOLDTL 0x00427830`, `evt_AllocGlobalVars:28`, `evt_AllocGlobalVars:33`, `evt_AllocGlobalVars:92`, `evt_Open:35` · Basis: byte-verified C source
 
 ### A script prototype can claim the next function body
 
 After parsing a function's arguments, the declaration parser looks for the next opening brace with a character search. A semicolon between the declaration and that brace does not stop the search.
 
-Machine: [Script statement interpreter](machines/events/script-statement-dispatch.md) · Evidence: `GOLDTL 0x00427830`, `evt_ParseVarDecl:73`, `evt_ParseVarDecl:79` · Basis: byte-verified C source
+Machine: [Script statement interpreter](machines/events/script-statement-dispatch.md) · Evidence: `GOLDTL 0x00427830`, `evt_AllocGlobalVars:73`, `evt_AllocGlobalVars:79` · Basis: byte-verified C source
 
 ### A typed action search can miss its only candidate
 
@@ -858,13 +858,13 @@ Machine: [Round change update](machines/game-rules/round-update.md) · Evidence:
 
 GoldTL evaluates script arithmetic in reading order, so 2 + 3 * 4 yields 20. The evaluator applies each pending operator to the accumulated value and recurses for parentheses and the right side of a comparison.
 
-Machine: [Script expression evaluator](machines/events/script-expression-eval.md) · Evidence: `GOLDTL 0x00428800`, `evt_EvaluateExpression:145`, `evt_EvaluateExpression:169` · Basis: byte-verified C source
+Machine: [Script expression evaluator](machines/events/script-expression-eval.md) · Evidence: `GOLDTL 0x00428800`, `evt_ParseExpression:145`, `evt_ParseExpression:169` · Basis: byte-verified C source
 
 ### Script keywords are prefix-matched
 
 The GoldTL script lexer accepts a token that starts with a keyword, even if more characters follow, because its comparison succeeds at the end of the keyword.
 
-Machine: [Script expression evaluator](machines/events/script-expression-eval.md) · Evidence: `GOLDTL 0x00426680`, `evt_ReadToken:61`, `evt_MatchTokenPrefix:6` · Basis: byte-verified C source
+Machine: [Script expression evaluator](machines/events/script-expression-eval.md) · Evidence: `GOLDTL 0x00426680`, `evt_GetToken:61`, `evt_MatchTokenPrefix:6` · Basis: byte-verified C source
 
 ### Action points end at 50
 
@@ -1002,7 +1002,7 @@ Machine: [Rain effect option list](machines/engine3d/d3-rain-effect-options.md) 
 
 The script particle callback adds each velocity component directly to its position once per update. Elapsed time since the particle spawned affects its vertical velocity and point size.
 
-Machine: [Blood spray burst](machines/engine3d/d3-blood-spray-particles.md) · Evidence: `GOLDTL 0x0040fb80`, `GOLDTL 0x0040f9d0`, `ecmd_CreateParticle:12`, `d3_UpdateBloodParticles:9` · Basis: byte-verified C source
+Machine: [Blood spray burst](machines/engine3d/d3-blood-spray-particles.md) · Evidence: `GOLDTL 0x0040fb80`, `GOLDTL 0x0040f9d0`, `ecmd_CreateParticle:12`, `upd_particle:9` · Basis: byte-verified C source
 
 ### The law book uses different keys for the name and details
 
@@ -1158,7 +1158,7 @@ Machine: [Custom portrait head set ring](machines/characters/gm-portrait-scratch
 
 The expression evaluator always reads the right side of && and ||. It combines the operands with bitwise AND or OR, so the right side still runs when the left side alone would determine a conventional Boolean result.
 
-Machine: [Script expression evaluator](machines/events/script-expression-eval.md) · Evidence: `GOLDTL 0x00428800`, `evt_EvaluateExpression:164`, `evt_InitScriptEngine:41` · Basis: byte-verified C source
+Machine: [Script expression evaluator](machines/events/script-expression-eval.md) · Evidence: `GOLDTL 0x00428800`, `evt_ParseExpression:164`, `evt_Open:41` · Basis: byte-verified C source
 
 ### A new ruler resets everyone's favour matrix
 

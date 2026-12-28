@@ -108,7 +108,7 @@
       "id": "closed",
       "label": "Closed",
       "kind": "final",
-      "doc": "The result screen is removed (d2_DestroyForm), then evt_RequestScriptExit stops the crypt scene script when it is running."
+      "doc": "The result screen is removed (d2_DestroyForm), then evt_ExitScript stops the crypt scene script when it is running."
     }
   ],
   "transitions": [
@@ -202,7 +202,7 @@
       "src": "d2_RunSeanceDialog:71",
       "calls": [
         "d2_DestroyForm",
-        "evt_RequestScriptExit"
+        "evt_ExitScript"
       ],
       "doc": "The close request takes effect: the form is removed and the crypt scene script started by the incantation is told to exit."
     },

@@ -12,7 +12,7 @@ char* d3_FindAnimByName(const char* name);
 char* d3_LoadAnimStream(char* path, char* name, char loop);
 char* d3_LoadBinaryAnimStream(char* path, char* name, char loop);
 void d3_ReleaseAnim(char* animation, char force);
-char d3_AttachMatchingAnimation(char* scene_object, char* motion_record);
+char ecmd_AttachAnimLoopedToAllHelper(char* scene_object, char* motion_record);
 
 #ifndef REBREW_SERVER
 char d3_ReleaseUnusedAnimations(int need, int have);

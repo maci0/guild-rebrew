@@ -93,7 +93,7 @@
   "size": 783,
   "verdict": "twin",
   "twin": "GOLDTL 0x00427830",
-  "function": "evt_ParseVarDecl",
+  "function": "evt_AllocGlobalVars",
   "reason": "Same calls, constants and texts."
  },
  {

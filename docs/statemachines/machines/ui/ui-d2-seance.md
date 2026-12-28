@@ -53,7 +53,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Setup | The incantation screen opens and the crypt scene starts. | `line = 0`<br>`lines_shown = 0`<br>`close_requested = 0`<br>`script_running = script_loaded` | `d2_RollSeanceAudioPairs` `d2_LoadForm` `d2_SetOverlayAnimation` `d2_PositionFormWindows` `d2_SetForm` `evt_LoadGfxScript` `gm_FindOrAllocHeadSet` `evt_RunScriptLine` | `d2_RunSeance:18` |
+| 0 | Not running | enter |  | Setup | The incantation screen opens and the crypt scene starts. | `line = 0`<br>`lines_shown = 0`<br>`close_requested = 0`<br>`script_running = script_loaded` | `d2_RollSeanceAudioPairs` `d2_LoadForm` `d2_SetOverlayAnimation` `d2_PositionFormWindows` `d2_SetForm` `evt_OpenScript` `gm_FindOrAllocHeadSet` `evt_ParseCommandline` | `d2_RunSeance:18` |
 | 1 | Setup | automatic | `sound_ready` | Voiced: waiting for clip start | Sound is available, so all eight formula lines are queued as speech. |  | `sbs_IsInitialized` `d3snd_QueueSound` | `d2_RunSeance:45` |
 | 2 | Setup | automatic |  | Timed: waiting for the next line | Sound is not available, so the lines are paced by game ticks. |  |  | `d2_RunSeance:63` |
 | 3 | Voiced: waiting for clip start | voice-started |  | Voiced: line shown, clip playing | The narrator starts a line and its text appears on screen. | `lines_shown++` | `d2_SetForm` `io_AppendText` | `d2_RunSeance:55` |
@@ -79,11 +79,11 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `sound_ready` | input | bool | 1 |  | sbs_IsInitialized() is nonzero. |
-| `script_loaded` | input | bool | 1 |  | evt_LoadGfxScript found LOCATIONS\KRYPTA\SEANCE_KRYPTA. |
+| `script_loaded` | input | bool | 1 |  | evt_OpenScript found LOCATIONS\KRYPTA\SEANCE_KRYPTA. |
 | `line` | internal | int | 0 | 0..8 | Index of the next formula line, 0 to 8. |
 | `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. |
 | `lines_shown` | output | int | 0 |  | Number of formula texts appended to the form. |
-| `script_running` | output | bool | 0 |  | The script handle is returned to the caller, which later calls evt_RequestScriptExit. |
+| `script_running` | output | bool | 0 |  | The script handle is returned to the caller, which later calls evt_ExitScript. |
 
 ## Sources
 

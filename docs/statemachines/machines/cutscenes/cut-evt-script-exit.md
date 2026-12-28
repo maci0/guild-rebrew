@@ -41,10 +41,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Script present | cleanup | `active && state == -2 && has_exit` | Playing the exit part | The scene is over and the script may leave the stage in an orderly way. |  | `evt_RequestScriptExit` | `cut_ExitPendingEvtScripts:8` |
-| 1 | Script present | cleanup | `active && state == -2` | Slot free | The script has no closing part and is removed at once. |  | `evt_RequestScriptExit` | `evt_RequestScriptExit:30` |
+| 0 | Script present | cleanup | `active && state == -2 && has_exit` | Playing the exit part | The scene is over and the script may leave the stage in an orderly way. |  | `evt_ExitScript` | `cut_ExitPendingEvtScripts:8` |
+| 1 | Script present | cleanup | `active && state == -2` | Slot free | The script has no closing part and is removed at once. |  | `evt_ExitScript` | `evt_ExitScript:30` |
 | 2 | Script present | cleanup |  | Script present | The script is not waiting, so it is left alone. |  |  | `cut_ExitPendingEvtScripts:8` |
-| 3 | Playing the exit part | exit-done |  | Slot free | A later evt_RequestScriptExit call for the script (from itself through StopScript, or from another stop command) finds mask 2 set and frees it. |  |  | `evt_RequestScriptExit:30` |
+| 3 | Playing the exit part | exit-done |  | Slot free | A later evt_ExitScript call for the script (from itself through StopScript, or from another stop command) finds mask 2 set and frees it. |  |  | `evt_ExitScript:30` |
 
 ## Events
 
@@ -59,11 +59,11 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `active` | input | bool | 1 |  | Script flags (+0x124) mask 1, evt_SCRIPT_RUNNING. Only slots with an id other than -1 are examined. |
 | `state` | input | int | -2 | 0 = running, -2 = waits until somebody ends it | Wait state of the script. |
-| `has_exit` | input | bool | 1 |  | The script has an "exit" definition and its exit was not requested before (flags mask 2 clear). Otherwise evt_RequestScriptExit frees the script at once. The exit section starts running in the same call (evt_RunGfxScript). |
+| `has_exit` | input | bool | 1 |  | The script has an "exit" definition and its exit was not requested before (flags mask 2 clear). Otherwise evt_ExitScript frees the script at once. The exit section starts running in the same call (evt_ExecuteScript). |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `cut_ExitPendingEvtScripts` | C source | EXACT | GOLDTL `0x004e4640` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
-| `evt_RequestScriptExit` | C source | EXACT | GOLDTL `0x00428720` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
+| `evt_ExitScript` | C source | EXACT | GOLDTL `0x00428720` | [`script.c`](../../../../src/Develop/Units/script/script.c) |

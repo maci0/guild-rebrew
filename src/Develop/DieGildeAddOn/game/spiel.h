@@ -278,7 +278,7 @@ int d2_RunDivorceAction(char* p);
 int ai_StartSculpture(int action, char* ent, char* opt, char* out1, char* out2);
 int d2_ShowExpelWorkersDialog(char* e);
 int d2_RunZunftLevel2Dialog(int unused, char* target);
-char d3_RemoveAnimationIfNameContains(int a, int b);
+char ecmd_DetachAnimFromAllHelper(int a, int b);
 void d2_SelectWealthOverviewTarget(void);
 #endif
 

@@ -353,7 +353,7 @@ int ecmd_GetObjectHandle(int* id)
 	r = (int) d3_FindSceneObject(0, 0x140, 0, (char*) *id);
 	if (r == 0) {
 		sprintf(buf, "GetObjectHandle: Could not find object '%s'", *id);
-		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), buf);
+		evt_ScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), buf);
 		return 0;
 	}
 	return r;
@@ -361,7 +361,7 @@ int ecmd_GetObjectHandle(int* id)
 
 /* ADDRESS: GOLDDETL 0x0040d410 */
 /* ADDRESS: GOLDDE 0x0040d6e0 */
-int d3_CollectMatchingSubObjects(char* name, char* query)
+int ch_GetRndDummyHelper(char* name, char* query)
 {
 	if (strstr(name, query + 0x84) != 0) {
 		((char**) query)[*(int*) (query + 0x80)] = name;
@@ -389,7 +389,7 @@ int GetRndObjectHandle(char** name)
 
 	memset(&q, 0, sizeof(q));
 	strcpy(q.name, *name);
-	d3_EnumObjectsUniverse(d3_ActiveScene, 0, 0x140, d3_CollectMatchingSubObjects, &q);
+	d3_EnumObjectsUniverse(d3_ActiveScene, 0, 0x140, ch_GetRndDummyHelper, &q);
 	if (q.count == 0) {
 		return 0;
 	}
@@ -426,7 +426,7 @@ int GetRndSubObjectHandle(int* a, char** name)
 	}
 	memset(&q, 0, sizeof(q));
 	strcpy(q.name, *name);
-	d3_EnumObjectsUniverse(d3_ActiveScene, *a, 0x340, d3_CollectMatchingSubObjects, &q);
+	d3_EnumObjectsUniverse(d3_ActiveScene, *a, 0x340, ch_GetRndDummyHelper, &q);
 	if (q.count == 0) {
 		return 0;
 	}
@@ -446,7 +446,7 @@ int ecmd_GetSubObjectHandle(int* parent, char** name)
 	handle = (int) d3_FindSceneObject((char*) *parent, 0x140, 0, *name);
 	if (handle == 0) {
 		sprintf(buf, "GetSubObjectHandle: Could not find object '%s'", *name);
-		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), buf);
+		evt_ScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), buf);
 	}
 	return handle;
 }
@@ -551,7 +551,7 @@ int ecmd_KillObject(void* objectRef)
 		d3_DestroyObject((p));
 		return 1;
 	}
-	evt_LogScriptError(
+	evt_ScriptError(
 		((int*) evt_CurrentScript),
 		*(int*) ((char*) ((int*) evt_CurrentScript) + 0x118),
 		"ecmd_KillObject: Could not find object to kill..."
@@ -570,7 +570,7 @@ int ecmd_SetPos(char** objectRef, int* posX, int* posY, int* posZ)
 		d3_SetObjectPosition(*objectRef, *objectRef + 0x4c);
 		return 0;
 	}
-	evt_LogScriptError(
+	evt_ScriptError(
 		evt_CurrentScript,
 		*(int*) (evt_CurrentScript + 0x118),
 		"ecmd_SetPos: Could not find object to set pos..."
@@ -594,7 +594,7 @@ int ecmd_SetAngle(char** a, float* x, float* y, float* z)
 #endif
 		return 0;
 	}
-	evt_LogScriptError(
+	evt_ScriptError(
 		evt_CurrentScript,
 		*(int*) (evt_CurrentScript + 0x118),
 		"ecmd_SetAngle: Could not find object to set the angle..."
@@ -612,7 +612,7 @@ int ecmd_MoveObject(char** a, int* x, int* y, int* z, int* w)
 		d3t_SetObjectDirect(*a, *x, *y, *z, *(float*) (*a + 0x84), *(float*) (*a + 0x88), *(float*) (*a + 0x8c), *w, 0);
 		return 0;
 	}
-	evt_LogScriptError(
+	evt_ScriptError(
 		evt_CurrentScript,
 		*(int*) (evt_CurrentScript + 0x118),
 		"ecmd_MoveObject: Could not find object to move..."
@@ -640,7 +640,7 @@ char** ecmd_RotateObject(char** a, int* x, int* y, int* z, int* w)
 		);
 		return a;
 	}
-	evt_LogScriptError(
+	evt_ScriptError(
 		evt_CurrentScript,
 		*(int*) (evt_CurrentScript + 0x118),
 		"ecmd_RotateObject: Could not find object to rotate..."
@@ -668,7 +668,7 @@ int ecmd_MoveObjectRelative(char** a, int* x, int* y, int* z, int* w)
 		);
 		return 0;
 	}
-	evt_LogScriptError(
+	evt_ScriptError(
 		evt_CurrentScript,
 		*(int*) (evt_CurrentScript + 0x118),
 		"ecmd_MoveObjectRelative: Could not find object to move..."
@@ -696,7 +696,7 @@ int ecmd_RotateObjectRelative(char** a, int* x, int* y, int* z, int* w)
 		);
 		return 1;
 	}
-	evt_LogScriptError(
+	evt_ScriptError(
 		evt_CurrentScript,
 		*(int*) (evt_CurrentScript + 0x118),
 		"ecmd_RotateObjectRelative: Could not find object to rotate..."
@@ -733,7 +733,7 @@ int ecmd_ReplaceObject(char** a, int* v)
 		d3_ReplaceObjectModel(*a, *v);
 		return 1;
 	}
-	evt_LogScriptError(
+	evt_ScriptError(
 		evt_CurrentScript,
 		*(int*) (evt_CurrentScript + 0x118),
 		"ecmd_ReplaceObject: Could not find object to replace..."
@@ -748,7 +748,7 @@ int ecmd_ReplaceObject(char** a, int* v)
 int ecmd_LoadScene(char** filename)
 {
 	if (!d3_LoadScene(*filename, 0, 0)) {
-		evt_LogScriptError(
+		evt_ScriptError(
 			evt_CurrentScript,
 			*(unsigned int*) (evt_CurrentScript + 0x118),
 			"ecmd_LoadScene: Could not find scene on disk..."
@@ -911,7 +911,7 @@ int ecmd_AttachAnimLooped(char** character, char** animation, int* kind)
 		options.reverse = 0;
 		options.loop = 1;
 		if (d3_AttachAnimationToContext(*(char**) (object + 0x1cc), name, options) == 0) {
-			evt_LogScriptError(
+			evt_ScriptError(
 				evt_CurrentScript,
 				*(unsigned int*) (evt_CurrentScript + 0x118),
 				"AttachAnimLooped(): Could not find animation-file..."
@@ -928,7 +928,7 @@ int ecmd_AttachAnimLooped(char** character, char** animation, int* kind)
 /* ADDRESS: GOLDTL 0x0040f1c0 */
 /* ADDRESS: GOLDDETL 0x0040dfc0 */
 /* ADDRESS: GOLDDE 0x0040e2b0 */
-char d3_AttachMatchingAnimation(char* scene_object, char* motion_record)
+char ecmd_AttachAnimLoopedToAllHelper(char* scene_object, char* motion_record)
 {
 	D3_ANIMATION_OPTIONS options;
 	char path[256];
@@ -1002,7 +1002,7 @@ int ecmd_AttachAnimLoopedToAll(char** name, char** name2, int* a, int* b)
 	q.a = *a;
 	q.b = *b;
 	if (q.name[0] != 0) {
-		d3_EnumObjectsUniverse(d3_ActiveScene, 0, 0x40, d3_AttachMatchingAnimation, &q);
+		d3_EnumObjectsUniverse(d3_ActiveScene, 0, 0x40, ecmd_AttachAnimLoopedToAllHelper, &q);
 	}
 	return 0;
 }
@@ -1012,7 +1012,7 @@ int ecmd_AttachAnimLoopedToAll(char** name, char** name2, int* a, int* b)
 
 /* ADDRESS: GOLDDETL 0x0040e1d0 */
 /* ADDRESS: GOLDDE 0x0040e4c0 */
-char d3_RemoveAnimationIfNameContains(int a, int b)
+char ecmd_DetachAnimFromAllHelper(int a, int b)
 {
 	if (strstr((char*) a, (char*) b) != 0) {
 		d3t_KillAllAnimations(a);
@@ -1046,7 +1046,7 @@ int ecmd_DetachAnimFromAll(char** args)
 	q.count = 0;
 	q.result = 0;
 	if (q.name[0] != 0) {
-		d3_EnumObjectsUniverse((int) d3_ActiveScene, 0, 0xc0, d3_RemoveAnimationIfNameContains, &q);
+		d3_EnumObjectsUniverse((int) d3_ActiveScene, 0, 0xc0, ecmd_DetachAnimFromAllHelper, &q);
 	}
 	return 0;
 }
@@ -1058,7 +1058,7 @@ int ecmd_DetachAnimFromAll(char** args)
 /* ADDRESS: GOLDTL 0x0040f470 */
 /* ADDRESS: GOLDDETL 0x0040e270 */
 /* ADDRESS: GOLDDE 0x0040e560 */
-char d3_SelectMatchingTextureSet(void* self, void* other)
+char SelectAllTextureSetsHelper(void* self, void* other)
 {
 	if (*(void**) ((char*) self + 0x1cc) != 0) {
 		if (strstr((char*) self, (char*) other) != 0) {
@@ -1082,7 +1082,7 @@ int SelectAllTextureSets(char** args, char* pflag)
 	q.result = 0;
 	q.flag = *pflag;
 	if (q.name[0] != 0) {
-		d3_EnumObjectsUniverse(((char*) d3_ActiveScene), 0, 0xc0, d3_SelectMatchingTextureSet, &q);
+		d3_EnumObjectsUniverse(((char*) d3_ActiveScene), 0, 0xc0, SelectAllTextureSetsHelper, &q);
 	}
 	return 0;
 }
@@ -1122,7 +1122,7 @@ int ecmd_SetFogSet(int* a, int* b, int* pct)
 int ecmd_CameraFlight(int* script_duration, int* waypoint_name_1, int* waypoint_name_2)
 {
 	if (d3t_CameraFly(*script_duration / 17, 2, *waypoint_name_1, *waypoint_name_2) == 0) {
-		evt_LogScriptError(
+		evt_ScriptError(
 			evt_CurrentScript,
 			*(int*) (evt_CurrentScript + 0x118),
 			"CameraFlight(): Could not find one or few dummies"
@@ -1163,7 +1163,7 @@ int ecmd_CameraFlight2(
 			*waypoint_name_5,
 			*waypoint_name_6
 		)) {
-		evt_LogScriptError(
+		evt_ScriptError(
 			evt_CurrentScript,
 			*(int*) (evt_CurrentScript + 0x118),
 			"CameraFlight(): Could not find one or few dummies"
@@ -1250,7 +1250,7 @@ int ObjectFlight(
 		current_script = (int*) evt_CurrentScript;
 	}
 	if (*animated_object == 0) {
-		evt_LogScriptError(
+		evt_ScriptError(
 			current_script,
 			*(int*) ((int) current_script + 0x118),
 			"ObjectFlight(): Could not find object"
@@ -1316,7 +1316,7 @@ int ecmd_DeleteRain(int* arg)
 /* ADDRESS: GOLDDETL 0x0040e7d0 */
 /* ADDRESS: GOLD 0x0040eac0 */
 /* ADDRESS: GOLDDE 0x0040eac0 */
-void d3_UpdateBloodParticles(PARTICLE_CTX* ctx, int current_time)
+void upd_particle(PARTICLE_CTX* ctx, int current_time)
 {
 	int particle_index;
 
@@ -1369,7 +1369,7 @@ Emitter* ecmd_CreateParticle(int* arg)
 	memset(&flags, 0, sizeof(flags));
 	flags.bytes.c |= 3;
 	flags.bytes.a = 0x7f;
-	emitter = d3_CreateParticleSystem(100, "blut", flags, 1.0f, *arg, d3_UpdateBloodParticles);
+	emitter = d3_CreateParticleSystem(100, "blut", flags, 1.0f, *arg, upd_particle);
 	for (i = 0; i < 100; ++i) {
 		height = (float) i;
 		emitter->items[i].x38 = 0;
@@ -1400,7 +1400,7 @@ int ecmd_KillParticle(int* p)
 	}
 	g = *(int*) &evt_CurrentScript;
 	/* GOLD string at 0x5f2908: "ecmd_KillParticle: invalid handle..."; no named data row yet. */
-	evt_LogScriptError((char*) g, *(unsigned int*) (g + 0x118), "ecmd_KillParticle: invalid handle...");
+	evt_ScriptError((char*) g, *(unsigned int*) (g + 0x118), "ecmd_KillParticle: invalid handle...");
 	return 0;
 }
 
@@ -1415,7 +1415,7 @@ int ecmd_KillParticle(int cmd)
 		d3_FreeMeshObject(*(char**) cmd);
 	}
 	else {
-		evt_LogScriptError(
+		evt_ScriptError(
 			evt_CurrentScript,
 			*(unsigned int*) (evt_CurrentScript + 0x118),
 			"ecmd_KillParticle: invalid handle..."
@@ -1441,7 +1441,7 @@ int emcd_SetCameraToDummy(char** name)
 		return 0;
 	}
 	sprintf(buf, "SetCameraToDummy(): Could not find Cameradummy '%s'!", *name);
-	evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), buf);
+	evt_ScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), buf);
 	return 0;
 }
 
@@ -1493,7 +1493,7 @@ int ecmd_SetBlocked(int* slot, unsigned char* tag)
 	obj = *slot;
 	if (obj == 0) {
 		g = *(int*) &evt_CurrentScript;
-		evt_LogScriptError(g, *(int*) (g + 0x118), ((int) "SetBlocked: Illegal object..."));
+		evt_ScriptError(g, *(int*) (g + 0x118), ((int) "SetBlocked: Illegal object..."));
 		return 0;
 	}
 	cur = *(unsigned char*) (obj + 0x212);
@@ -1514,7 +1514,7 @@ int ecmd_SetTransient(int* slot, unsigned char* tag)
 	obj = *slot;
 	if (obj == 0) {
 		g = *(int*) &evt_CurrentScript;
-		evt_LogScriptError(g, *(int*) (g + 0x118), ((int) "SetTransient: Illegal object..."));
+		evt_ScriptError(g, *(int*) (g + 0x118), ((int) "SetTransient: Illegal object..."));
 		return 0;
 	}
 	cur = *(unsigned char*) (obj + 0x212);
@@ -1532,7 +1532,7 @@ int ecmd_SetBlocked(S40fe00** object, char* blocked)
 
 	p = *object;
 	if (p == 0) {
-		evt_LogScriptError(
+		evt_ScriptError(
 			*(void**) &evt_CurrentScript,
 			*(int*) ((char*) *(void**) &evt_CurrentScript + 0x118),
 			"SetBlocked: Illegal object..."
@@ -1551,7 +1551,7 @@ int ecmd_SetTransient(S40fe50** object, char* value)
 
 	obj = *object;
 	if (obj == 0) {
-		evt_LogScriptError(
+		evt_ScriptError(
 			*(void**) &evt_CurrentScript,
 			*(int*) ((char*) *(void**) &evt_CurrentScript + 0x118),
 			"SetTransient: Illegal object..."
@@ -1654,7 +1654,7 @@ int KillEmitter(int* p)
 		return 0;
 	}
 	g = *(int*) &evt_CurrentScript;
-	evt_LogScriptError(g, *(int*) (g + 0x118), ((int) "KillEmitter: invalid handle..."));
+	evt_ScriptError(g, *(int*) (g + 0x118), ((int) "KillEmitter: invalid handle..."));
 	return 0;
 }
 
@@ -1667,7 +1667,7 @@ int KillEmitter(int* allocation)
 		d3_FreeMeshObject(*allocation);
 	}
 	else {
-		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "KillEmitter: invalid handle...");
+		evt_ScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "KillEmitter: invalid handle...");
 	}
 	return 0;
 }
@@ -1688,7 +1688,7 @@ int SetEmitterAmplitude(char** a, int* x, int* y, int* z, int* w, int* v)
 
 	e = *a;
 	if (!m_is_valid_ptr(e)) {
-		evt_LogScriptError(
+		evt_ScriptError(
 			evt_CurrentScript,
 			*(int*) (evt_CurrentScript + 0x118),
 			"SetEmitterAmplitude: invalid handle..."
@@ -1723,7 +1723,7 @@ int SetEmitterPhasespeed(char** a, int* x, int* y, int* z, int* w, int* v)
 
 	e = *a;
 	if (!m_is_valid_ptr(e)) {
-		evt_LogScriptError(
+		evt_ScriptError(
 			evt_CurrentScript,
 			*(int*) (evt_CurrentScript + 0x118),
 			"SetEmitterPhasespeed: invalid handle..."
@@ -1755,7 +1755,7 @@ int SetEmitterDirection(char** a, int* x, int* y, int* z)
 
 	e = *a;
 	if (!m_is_valid_ptr(e)) {
-		evt_LogScriptError(
+		evt_ScriptError(
 			evt_CurrentScript,
 			*(int*) (evt_CurrentScript + 0x118),
 			"SetEmitterDirection: invalid handle..."
@@ -1781,7 +1781,7 @@ int SetEmitterSize(char** objectRef, int* firstValue, int* secondValue, int* thi
 	p = *objectRef;
 	if (m_is_valid_ptr(p) == 0) {
 		script = evt_CurrentScript;
-		evt_LogScriptError(script, *(int*) (script + 0x118), "SetEmitterSize: invalid handle...");
+		evt_ScriptError(script, *(int*) (script + 0x118), "SetEmitterSize: invalid handle...");
 		return 0;
 	}
 	*(float*) (p + 0x60) = *firstValue;
@@ -1802,7 +1802,7 @@ int SetEmitterDirection(char** a, int* x, int* y, int* z)
 
 	e = *a;
 	if (!m_is_valid_ptr(e)) {
-		evt_LogScriptError(
+		evt_ScriptError(
 			evt_CurrentScript,
 			*(int*) (evt_CurrentScript + 0x118),
 			"SetEmitterDirection: invalid handle..."
@@ -1826,7 +1826,7 @@ int SetEmitterSize(char** objectRef, int* firstValue, int* secondValue, int* thi
 
 	allocation = *objectRef;
 	if (m_is_valid_ptr(allocation) == 0) {
-		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "SetEmitterSize: invalid handle...");
+		evt_ScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "SetEmitterSize: invalid handle...");
 		return 0;
 	}
 	*(float*) (allocation + 0x68) = *firstValue;
@@ -1850,7 +1850,7 @@ int SetEmitterVelocity(char** handle, int* x, int* y, int* z)
 	p = *handle;
 	if (!m_is_valid_ptr(p)) {
 		script = evt_CurrentScript;
-		evt_LogScriptError(script, *(unsigned int*) (script + 0x118), "SetEmitterVelocity: invalid handle...");
+		evt_ScriptError(script, *(unsigned int*) (script + 0x118), "SetEmitterVelocity: invalid handle...");
 		return 0;
 	}
 	fy = *y * 0.01f;
@@ -1874,7 +1874,7 @@ int SetEmitterVelocity(char** obj, int* x, int* y, int* z)
 
 	o = *obj;
 	if (!m_is_valid_ptr(o)) {
-		evt_LogScriptError(
+		evt_ScriptError(
 			evt_CurrentScript,
 			*(unsigned int*) (evt_CurrentScript + 0x118),
 			"SetEmitterVelocity: invalid handle..."
@@ -1902,7 +1902,7 @@ int SetEmitterAcceleration(void** emitter, int* x, int* y, int* z)
 
 	p = *emitter;
 	if (!m_is_valid_ptr(p)) {
-		evt_LogScriptError(
+		evt_ScriptError(
 			evt_CurrentScript,
 			*(int*) (evt_CurrentScript + 0x118),
 			"SetEmitterAcceleration: invalid handle..."
@@ -1933,7 +1933,7 @@ int SetEmitterRndVelocity(void** emitter, int* vx, int* vy, int* vz)
 
 	p = *emitter;
 	if (!m_is_valid_ptr(p)) {
-		evt_LogScriptError(
+		evt_ScriptError(
 			*(void**) &evt_CurrentScript,
 			*(int*) ((char*) *(void**) &evt_CurrentScript + 0x118),
 			"SetEmitterRndVelocity: invalid handle..."
@@ -1964,7 +1964,7 @@ int SetEmitterPlane(void** pp, int* normalX, int* normalY, int* normalZ, int* di
 
 	obj = *pp;
 	if (!m_is_valid_ptr(obj)) {
-		evt_LogScriptError(
+		evt_ScriptError(
 			*(void**) &evt_CurrentScript,
 			*(int*) ((char*) *(void**) &evt_CurrentScript + 0x118),
 			"SetEmitterPlane: invalid handle..."
@@ -1993,7 +1993,7 @@ int SetEmitterTimeAndAlpha(char** a, int* x, int* y, int* z, int* w)
 
 	e = *a;
 	if (!m_is_valid_ptr(e)) {
-		evt_LogScriptError(
+		evt_ScriptError(
 			evt_CurrentScript,
 			*(int*) (evt_CurrentScript + 0x118),
 			"SetEmitterTimeAndAlpha: invalid handle..."
@@ -2015,11 +2015,7 @@ int SetEmitterColor(char** a, char* r, char* g, char* b, char* al)
 
 	e = *a;
 	if (!m_is_valid_ptr(e)) {
-		evt_LogScriptError(
-			evt_CurrentScript,
-			*(int*) (evt_CurrentScript + 0x118),
-			"SetEmitterColor: invalid handle..."
-		);
+		evt_ScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "SetEmitterColor: invalid handle...");
 		return 0;
 	}
 	e[0xca] = *r;
@@ -2045,11 +2041,7 @@ int SetEmitterFlags(
 
 	allocation = *objectRef;
 	if (!m_is_valid_ptr(allocation)) {
-		evt_LogScriptError(
-			evt_CurrentScript,
-			*(int*) (evt_CurrentScript + 0x118),
-			"SetEmitterFlags: invalid handle..."
-		);
+		evt_ScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "SetEmitterFlags: invalid handle...");
 		return 0;
 	}
 	*(float*) (allocation + 0xac) = *scale * 0.01f;
@@ -2069,7 +2061,7 @@ int SetEmitterInitFill(EMITTER_INIT_FILL** emitterRef, char* initFillValue)
 
 	emitter = *emitterRef;
 	if (m_is_valid_ptr(emitter) == 0) {
-		evt_LogScriptError(
+		evt_ScriptError(
 			evt_CurrentScript,
 			*(int*) (evt_CurrentScript + 0x118),
 			"SetEmitterInitFill: invalid handle..."
@@ -2088,7 +2080,7 @@ int SetEmitterRebirthFill(S410600** objectRef, char* flag)
 
 	p = *objectRef;
 	if (m_is_valid_ptr(p) == 0) {
-		evt_LogScriptError(
+		evt_ScriptError(
 			evt_CurrentScript,
 			*(int*) (evt_CurrentScript + 0x118),
 			"SetEmitterRebirthFill: invalid handle..."
@@ -2108,7 +2100,7 @@ int SetEmitterTimeAndAlpha(char** objectRef, int* positionX, int* positionY, int
 
 	emitter = *objectRef;
 	if (!m_is_valid_ptr(emitter)) {
-		evt_LogScriptError(
+		evt_ScriptError(
 			evt_CurrentScript,
 			*(int*) (evt_CurrentScript + 0x118),
 			"SetEmitterTimeAndAlpha: invalid handle..."
@@ -2130,11 +2122,7 @@ int SetEmitterColor(char** a, char* r, char* g, char* b, char* al)
 
 	e = *a;
 	if (!m_is_valid_ptr(e)) {
-		evt_LogScriptError(
-			evt_CurrentScript,
-			*(int*) (evt_CurrentScript + 0x118),
-			"SetEmitterColor: invalid handle..."
-		);
+		evt_ScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "SetEmitterColor: invalid handle...");
 		return 0;
 	}
 	e[0xd2] = *r;
@@ -2160,11 +2148,7 @@ int SetEmitterFlags(
 
 	emitter = *objectRef;
 	if (!m_is_valid_ptr(emitter)) {
-		evt_LogScriptError(
-			evt_CurrentScript,
-			*(int*) (evt_CurrentScript + 0x118),
-			"SetEmitterFlags: invalid handle..."
-		);
+		evt_ScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "SetEmitterFlags: invalid handle...");
 		return 0;
 	}
 	*(float*) (emitter + 0xb4) = *scalePercent * 0.01f;
@@ -2184,7 +2168,7 @@ int SetEmitterInitFill(EMITTER_INIT_FILL** emitterHandle, char* fillValue)
 
 	emitter = *emitterHandle;
 	if (m_is_valid_ptr(emitter) == 0) {
-		evt_LogScriptError(
+		evt_ScriptError(
 			*(void**) &evt_CurrentScript,
 			*(int*) ((char*) *(void**) &evt_CurrentScript + 0x118),
 			"SetEmitterInitFill: invalid handle..."
@@ -2203,7 +2187,7 @@ int SetEmitterRebirthFill(EMITTER_REBIRTH_FILL** emitter, char* value)
 
 	p = *emitter;
 	if (m_is_valid_ptr(p) == 0) {
-		evt_LogScriptError(
+		evt_ScriptError(
 			evt_CurrentScript,
 			*(unsigned int*) (evt_CurrentScript + 0x118),
 			"SetEmitterRebirthFill: invalid handle..."
@@ -2225,7 +2209,7 @@ int SetEmitterTextureMode(char** objectRef, unsigned char* textureMode)
 
 	emitter = *objectRef;
 	if (!m_is_valid_ptr(emitter)) {
-		evt_LogScriptError(
+		evt_ScriptError(
 			evt_CurrentScript,
 			*(int*) (evt_CurrentScript + 0x118),
 			"SetEmitterTextureMode: invalid handle..."
@@ -2248,7 +2232,7 @@ int SetEmitterIsTrigger(int* o, unsigned char* p)
 	h = (H_4106b0*) o[0];
 	if (m_is_valid_ptr(h) == 0) {
 		g = (int*) evt_CurrentScript;
-		evt_LogScriptError(g, *(int*) ((char*) g + 0x118), (int) "SetEmitterIsTrigger: invalid handle...");
+		evt_ScriptError(g, *(int*) ((char*) g + 0x118), (int) "SetEmitterIsTrigger: invalid handle...");
 		return 0;
 	}
 	h->f7 = p[0];
@@ -2264,7 +2248,7 @@ int SetEmitterTriggerOnce(char** emitterRef, unsigned char* triggerOnce)
 
 	emitter = *emitterRef;
 	if (!m_is_valid_ptr(emitter)) {
-		evt_LogScriptError(
+		evt_ScriptError(
 			evt_CurrentScript,
 			*(int*) (evt_CurrentScript + 0x118),
 			"SetEmitterTriggerOnce: invalid handle..."
@@ -2284,7 +2268,7 @@ int SetEmitterTriggerOnce(char** objectRef, unsigned char* triggerOnce)
 
 	emitter = *objectRef;
 	if (!m_is_valid_ptr(emitter)) {
-		evt_LogScriptError(
+		evt_ScriptError(
 			evt_CurrentScript,
 			*(int*) (evt_CurrentScript + 0x118),
 			"SetEmitterTriggerOnce: invalid handle..."
@@ -2305,7 +2289,7 @@ int SetEmitterMaxTrigger(char** a, int* c)
 
 	e = *a;
 	if (!m_is_valid_ptr(e)) {
-		evt_LogScriptError(
+		evt_ScriptError(
 			evt_CurrentScript,
 			*(int*) (evt_CurrentScript + 0x118),
 			"SetEmitterMaxTrigger: invalid handle..."
@@ -2325,7 +2309,7 @@ int TriggerEmitter(char** emitterRef)
 
 	emitter = *emitterRef;
 	if (m_is_valid_ptr(emitter) == 0) {
-		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "TriggerEmitter: invalid handle...");
+		evt_ScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "TriggerEmitter: invalid handle...");
 		return 0;
 	}
 	emitter[0xcd] |= 2;
@@ -2341,7 +2325,7 @@ int TriggerEmitter(char** emitterRef)
 
 	p = *emitterRef;
 	if (m_is_valid_ptr(p) == 0) {
-		evt_LogScriptError(
+		evt_ScriptError(
 			*(void**) &evt_CurrentScript,
 			*(int*) ((char*) *(void**) &evt_CurrentScript + 0x118),
 			"TriggerEmitter: invalid handle..."
@@ -2364,7 +2348,7 @@ int SetParticlePos(char** a, int* x, int* y, int* z)
 
 	e = *a;
 	if (!m_is_valid_ptr(e)) {
-		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "SetParticlePos: invalid handle...");
+		evt_ScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "SetParticlePos: invalid handle...");
 		return 0;
 	}
 	v[0] = *x;

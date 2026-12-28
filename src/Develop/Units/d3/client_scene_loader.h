@@ -72,7 +72,7 @@ void d3_PackTextureFlags(unsigned char* a, unsigned char* o1, unsigned char* o2)
 #endif
 
 #ifndef REBREW_SERVER
-char d3_SelectMatchingTextureSet(void* self, void* other);
+char SelectAllTextureSetsHelper(void* self, void* other);
 #endif
 
 #ifndef REBREW_SERVER

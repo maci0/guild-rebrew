@@ -106,7 +106,7 @@
         "d3snd_PlayOnce",
         "d3snd_QueueSound",
         "he_MessageBoxQuickjump",
-        "evt_LoadGfxScript"
+        "evt_OpenScript"
       ],
       "doc": "Sound str_Stichflamme_s on the building. For the local owner also the queued sound str_Brand_Betroffen and, when +0x104 is set, message 0x5ed. Effect script at dummy_FAHNE.",
       "src": "he_RunEvtBrand:146"
@@ -122,7 +122,7 @@
         "sb_GetHandle",
         "d3snd_AttachSoundH",
         "d3snd_Play",
-        "evt_LoadGfxScript",
+        "evt_OpenScript",
         "gm_FindNearestBuildingByKind",
         "ch_StartMovement"
       ],
@@ -134,7 +134,7 @@
       "to": "st3",
       "event": "tick",
       "calls": [
-        "evt_LoadGfxScript"
+        "evt_OpenScript"
       ],
       "doc": "Effect script at dummy_BRAND.",
       "src": "he_RunEvtBrand:146"

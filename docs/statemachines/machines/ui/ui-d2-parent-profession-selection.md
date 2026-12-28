@@ -87,8 +87,8 @@ stateDiagram-v2
 | 15 | 4 Pick father | frame |  | 4 Pick father | The player has not chosen the father yet; the scene stays on screen. |  |  | `0x0053cb87` |
 | 16 | 5 Pick mother | frame |  | 5 Pick mother | The player has not chosen the mother yet; the scene stays on screen. |  |  | `0x0053cb87` |
 | 17 | Close requested | frame | `ret == 1` | Fade to black | The character is complete, so the screen starts fading to black. |  | `d2_StartScreenFade` | `0x0053cbb7` |
-| 18 | Close requested | frame |  | Cleanup and return | The chooser was cancelled, so it is torn down without a fade. |  | `ch_Kill` `d2_DestroyForm` `evt_RequestScriptExit` `evt_WaitForScriptExit` `d3_DestroySkyLayer` | `0x0053cb87` |
-| 19 | Fade to black | fade-done |  | Cleanup and return | The screen is black; the scene is torn down and success is reported. |  | `ch_Kill` `d2_DestroyForm` `evt_RequestScriptExit` `evt_WaitForScriptExit` `d3_DestroySkyLayer` `d2_ReleaseOverlaySprite` | `0x0053cbc1` |
+| 18 | Close requested | frame |  | Cleanup and return | The chooser was cancelled, so it is torn down without a fade. |  | `ch_Kill` `d2_DestroyForm` `evt_ExitScript` `evt_WaitForScriptExit` `d3_DestroySkyLayer` | `0x0053cb87` |
+| 19 | Fade to black | fade-done |  | Cleanup and return | The screen is black; the scene is torn down and success is reported. |  | `ch_Kill` `d2_DestroyForm` `evt_ExitScript` `evt_WaitForScriptExit` `d3_DestroySkyLayer` `d2_ReleaseOverlaySprite` | `0x0053cbc1` |
 
 ## Events
 

@@ -382,7 +382,7 @@
     "category": "odd",
     "machine": "script-expression-eval",
     "text": "GoldTL evaluates script arithmetic in reading order, so 2 + 3 * 4 yields 20. The evaluator applies each pending operator to the accumulated value and recurses for parentheses and the right side of a comparison.",
-    "evidence": ["GOLDTL 0x00428800", "evt_EvaluateExpression:145", "evt_EvaluateExpression:169"],
+    "evidence": ["GOLDTL 0x00428800", "evt_ParseExpression:145", "evt_ParseExpression:169"],
     "basis": "source"
   },
   {
@@ -390,7 +390,7 @@
     "category": "odd",
     "machine": "script-expression-eval",
     "text": "The GoldTL script lexer accepts a token that starts with a keyword, even if more characters follow, because its comparison succeeds at the end of the keyword.",
-    "evidence": ["GOLDTL 0x00426680", "evt_ReadToken:61", "evt_MatchTokenPrefix:6"],
+    "evidence": ["GOLDTL 0x00426680", "evt_GetToken:61", "evt_MatchTokenPrefix:6"],
     "basis": "source"
   },
   {
@@ -936,7 +936,7 @@
     "category": "odd",
     "machine": "d3-blood-spray-particles",
     "text": "The script particle callback adds each velocity component directly to its position once per update. Elapsed time since the particle spawned affects its vertical velocity and point size.",
-    "evidence": ["GOLDTL 0x0040fb80", "GOLDTL 0x0040f9d0", "ecmd_CreateParticle:12", "d3_UpdateBloodParticles:9"],
+    "evidence": ["GOLDTL 0x0040fb80", "GOLDTL 0x0040f9d0", "ecmd_CreateParticle:12", "upd_particle:9"],
     "basis": "source"
   },
   {
@@ -1439,7 +1439,7 @@
     "category": "odd",
     "machine": "script-expression-eval",
     "text": "The expression evaluator always reads the right side of && and ||. It combines the operands with bitwise AND or OR, so the right side still runs when the left side alone would determine a conventional Boolean result.",
-    "evidence": ["GOLDTL 0x00428800", "evt_EvaluateExpression:164", "evt_InitScriptEngine:41"],
+    "evidence": ["GOLDTL 0x00428800", "evt_ParseExpression:164", "evt_Open:41"],
     "basis": "source"
   },
   {
@@ -1447,7 +1447,7 @@
     "category": "bug",
     "machine": "script-expression-eval",
     "text": "The semicolon handler only pops an open single-statement block when the nesting count exceeds one. A block at the first level can stay on the stack until the function's closing brace, which pops the block instead of returning from the function.",
-    "evidence": ["GOLDTL 0x00428800", "GOLDTL 0x004291c0", "evt_EvaluateExpression:201", "evt_ExecuteStatements:13"],
+    "evidence": ["GOLDTL 0x00428800", "GOLDTL 0x004291c0", "evt_ParseExpression:201", "evt_ParseLine:13"],
     "basis": "source"
   },
   {
@@ -1659,10 +1659,10 @@
     "text": "The declaration parser consumes the token after the name. It allocates a plain variable at a semicolon, but the comma takes an early return before the allocation. In a comma-separated global declaration the first name can therefore go undeclared.",
     "evidence": [
       "GOLDTL 0x00427830",
-      "evt_ParseVarDecl:28",
-      "evt_ParseVarDecl:33",
-      "evt_ParseVarDecl:92",
-      "evt_InitScriptEngine:35"
+      "evt_AllocGlobalVars:28",
+      "evt_AllocGlobalVars:33",
+      "evt_AllocGlobalVars:92",
+      "evt_Open:35"
     ],
     "basis": "source"
   },
@@ -1671,7 +1671,7 @@
     "category": "bug",
     "machine": "script-statement-dispatch",
     "text": "After parsing a function's arguments, the declaration parser looks for the next opening brace with a character search. A semicolon between the declaration and that brace does not stop the search.",
-    "evidence": ["GOLDTL 0x00427830", "evt_ParseVarDecl:73", "evt_ParseVarDecl:79"],
+    "evidence": ["GOLDTL 0x00427830", "evt_AllocGlobalVars:73", "evt_AllocGlobalVars:79"],
     "basis": "source"
   },
   {

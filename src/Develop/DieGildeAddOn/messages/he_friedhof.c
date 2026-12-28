@@ -302,12 +302,12 @@ int gm_CalcElapsedWorkMinutes(Time* start, Time* end, char* building);
 char* gm_SetupEntityQuery(char*);
 int gm_GetKindRecord(int type, int* out);
 int he_InflictAffliction(ENTITY_SLOT* off, float chance, int kind, float* out);
-EVT_SCRIPT_RECORD* evt_FindScriptById(int);
-EVT_SCRIPT_RECORD* evt_LoadGfxScript(const char* name);
+EVT_SCRIPT_RECORD* evt_FindById(int);
+EVT_SCRIPT_RECORD* evt_OpenScript(const char* name);
 void d3_SelectSceneContext(int, int);
 void d3r_World(char*, char*, float*);
-void evt_CallScriptFunction(char* o, int n, ...);
-void evt_RequestScriptExit(char*);
+void evt_RunScriptWithCommandline(char* o, int n, ...);
+void evt_ExitScript(char*);
 extern float gv_GraveOwnerShare[];
 void gv_SendExtendProductionTime(char*, unsigned char*, int, int, short, int);
 void gv_SendSetGraveOwner(int, unsigned char*, int, int);
@@ -1983,18 +1983,18 @@ void he_UpdateNecromancerFog(char* u)
 	q = he_StartHandlungSearch(1, 1, ((HE_ACTION_RECORD*) u)->f_ac.s32);
 	e = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) u)->f_10);
 	if (e == 0 || e->scene_object.p == 0 || q == 0 || q->action_state == -2 || q->action_state == -1) {
-		o = evt_FindScriptById(((HE_ACTION_RECORD*) u)->f_b0);
+		o = evt_FindById(((HE_ACTION_RECORD*) u)->f_b0);
 		if (o != 0 && o->f_0 == 0x66675073 && o->f_4 == ((HE_ACTION_RECORD*) u)->f_10) {
 			saved = d3_CurrentContextIndex;
 			d3_SelectSceneContext(0, 1);
-			evt_RequestScriptExit((char*) o);
+			evt_ExitScript((char*) o);
 			d3_SelectSceneContext(saved, 1);
 		}
 		he_FreeAction(u);
 		return;
 	}
 	if (((HE_ACTION_RECORD*) u)->f_b0 != -1) {
-		o = evt_FindScriptById(((HE_ACTION_RECORD*) u)->f_b0);
+		o = evt_FindById(((HE_ACTION_RECORD*) u)->f_b0);
 		if (o != 0) {
 			if (o->f_0 == 0x66675073 && o->f_4 == ((HE_ACTION_RECORD*) u)->f_10) {
 				return;
@@ -2003,13 +2003,13 @@ void he_UpdateNecromancerFog(char* u)
 		}
 	}
 	if (((HE_ACTION_RECORD*) u)->f_b4.s32 == 2) {
-		o = evt_LoadGfxScript("LOCATIONS\\NEKROMANTENTURM\\NEBEL_DES_GRAUENS_GROSS.esc");
+		o = evt_OpenScript("LOCATIONS\\NEKROMANTENTURM\\NEBEL_DES_GRAUENS_GROSS.esc");
 	}
 	else if (((HE_ACTION_RECORD*) u)->f_b4.s32 == 1) {
-		o = evt_LoadGfxScript("LOCATIONS\\NEKROMANTENTURM\\NEBEL_DES_GRAUENS_MITTEL.esc");
+		o = evt_OpenScript("LOCATIONS\\NEKROMANTENTURM\\NEBEL_DES_GRAUENS_MITTEL.esc");
 	}
 	else {
-		o = evt_LoadGfxScript("LOCATIONS\\NEKROMANTENTURM\\NEBEL_DES_GRAUENS_KLEIN.esc");
+		o = evt_OpenScript("LOCATIONS\\NEKROMANTENTURM\\NEBEL_DES_GRAUENS_KLEIN.esc");
 	}
 	if (o == 0) {
 		return;
@@ -2020,7 +2020,7 @@ void he_UpdateNecromancerFog(char* u)
 	d3_SelectSceneContext(0, 1);
 	d3r_World(e->scene_object.p, e->scene_object.p + 0x4c, pos);
 	pos[1] += 500.0f;
-	evt_CallScriptFunction((char*) o, 3, (int) pos[0], (int) pos[1], (int) pos[2]);
+	evt_RunScriptWithCommandline((char*) o, 3, (int) pos[0], (int) pos[1], (int) pos[2]);
 	o->f_104 = 0;
 	d3_SelectSceneContext(saved, 1);
 	((HE_ACTION_RECORD*) u)->f_b0 = o->f_100;

@@ -69,7 +69,7 @@ stateDiagram-v2
 | 5 | 3 Kill player | cancel |  | -2 Cancelled | The owner of the action no longer exists, so the framework marks the action as cancelled. Kind 0x71 is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction:41` |
 | 6 | -2 Cancelled | tick |  | Record freed | Cleanup of a cancelled action: the record is released without further effect. |  | `he_FreeAction` | `he_RunDeathAnimation:51` |
 | 7 | 0 Stop script | tick | `!entity_found` | Record freed | The character vanished before the animation could start, so the action is dropped. |  | `he_FreeAction` | `he_RunDeathAnimation:9` |
-| 8 | 0 Stop script | tick |  | 1 Wait for script exit | Requests exit of the running script if there is one, then he_AssignActionSlot(0, 0, index, 0) clears the assigned action. |  | `evt_FindScriptById` `evt_RequestScriptExit` `he_AssignActionSlot` | `he_RunDeathAnimation:15` |
+| 8 | 0 Stop script | tick |  | 1 Wait for script exit | Requests exit of the running script if there is one, then he_AssignActionSlot(0, 0, index, 0) clears the assigned action. |  | `evt_FindById` `evt_ExitScript` `he_AssignActionSlot` | `he_RunDeathAnimation:15` |
 | 9 | 1 Wait for script exit | tick | `!entity_found` | Record freed | The character vanished while waiting, so the action is dropped. |  | `he_FreeAction` | `he_RunDeathAnimation:20` |
 | 10 | 1 Wait for script exit | tick | `script_running` | 1 Wait for script exit | The dying character is still finishing what it was doing. The script is active, so the animation waits. |  |  | `he_RunDeathAnimation:22` |
 | 11 | 1 Wait for script exit | tick |  | 2 Start collapse animation | The script has ended; the collapse can begin. |  |  | `he_RunDeathAnimation:23` |

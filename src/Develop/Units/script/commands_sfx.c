@@ -17,7 +17,7 @@ int KillSampleBank();
 int PlaySampleHandle();
 int StopSample();
 int GetSampleBankHandle();
-void evt_RegisterVariable(const char*, void*, ...);
+void evt_AllocSymbol(const char*, void*, ...);
 
 int evt_SoundVarW2 = -1;
 int evt_SoundVarW1 = -2;
@@ -183,12 +183,12 @@ void ecmd_sfx_Open(void)
 	evt_ImportCommand("GetSampleHandle", GetSampleHandle, 1, 2, 1, 6);
 	evt_ImportCommand("SpeechQueued", SpeechQueued, 1, 5, 1, 1, 6, 1, 1);
 	evt_ImportCommand("WaitForSample", WaitForSample, 5, 1, 1);
-	evt_RegisterVariable("SND_W2", &evt_SoundVarW2, 1);
-	evt_RegisterVariable("SND_W1", &evt_SoundVarW1, 1);
-	evt_RegisterVariable("SND_M1", &evt_SoundVarM1, 1);
-	evt_RegisterVariable("SND_M2", &evt_SoundVarM2, 1);
-	evt_RegisterVariable("SND_M3", &evt_SoundVarM3, 1);
-	evt_RegisterVariable("SND_HS", &evt_SoundVarHS, 1);
-	evt_RegisterVariable("SND_NONE", &evt_SoundVarNone, 1);
-	evt_RegisterVariable("SND_VAR", &evt_SoundVarVar, 1);
+	evt_AllocSymbol("SND_W2", &evt_SoundVarW2, 1);
+	evt_AllocSymbol("SND_W1", &evt_SoundVarW1, 1);
+	evt_AllocSymbol("SND_M1", &evt_SoundVarM1, 1);
+	evt_AllocSymbol("SND_M2", &evt_SoundVarM2, 1);
+	evt_AllocSymbol("SND_M3", &evt_SoundVarM3, 1);
+	evt_AllocSymbol("SND_HS", &evt_SoundVarHS, 1);
+	evt_AllocSymbol("SND_NONE", &evt_SoundVarNone, 1);
+	evt_AllocSymbol("SND_VAR", &evt_SoundVarVar, 1);
 }

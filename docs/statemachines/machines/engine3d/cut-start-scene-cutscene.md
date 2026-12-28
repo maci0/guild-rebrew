@@ -78,4 +78,4 @@ stateDiagram-v2
 
 ## Notes
 
-- cut_SceneCutsceneDepth is decremented in cut_CleanupCutscene:46, outside this slice part.
+- cut_SceneCutsceneDepth is decremented in cut_CleanupCutscene:45, outside this slice part.

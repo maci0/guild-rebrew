@@ -49,29 +49,29 @@
     "reason": "ecmd_KillAllLocalScripts requests exit for every running script slot with the same owner as the current script; CallUserFunction and CallUserFunctionExtended call a function pointer passed in by the script."
   },
   {
-    "functions": ["evt_AllocateLocalVariable"],
+    "functions": ["evt_AllocLocalVar"],
     "verdict": "part-of",
     "machine": "script-call-frame-stack",
     "reason": "Takes one of the eight local slots of the current call frame, carves the variable from the script stack at +0xc38 and requests script exit on stack overflow."
   },
   {
-    "functions": ["evt_CalcScriptMemSize"],
+    "functions": ["evt_GetScriptMemory"],
     "verdict": "stateless",
     "reason": "Adds up the byte size of a script record from its function, variable and text counts."
   },
   {
-    "functions": ["evt_ClassifyScriptType"],
+    "functions": ["evt_GetSymbol"],
     "verdict": "lookup",
     "reason": "Maps a type keyword (int, float, void, string, braces, byte or char) to a script value type constant."
   },
   {
-    "functions": ["evt_CountActiveScripts"],
+    "functions": ["evt_GetScriptCnt"],
     "verdict": "part-of",
     "machine": "script-slot-lifecycle",
     "reason": "Counts the 128 script slots that are in use with an owner or have the running flag set."
   },
   {
-    "functions": ["evt_FindChildScript"],
+    "functions": ["evt_FindInclude"],
     "verdict": "stateless",
     "reason": "Searches the eight included child scripts at +0xc3c for a name."
   },
@@ -81,22 +81,22 @@
     "reason": "Searches the 256 entry command table for a command name."
   },
   {
-    "functions": ["evt_FindDefinition"],
+    "functions": ["evt_FindFunction"],
     "verdict": "stateless",
     "reason": "Searches the function definitions of a script, or of the member scope script when one is set, for a name."
   },
   {
-    "functions": ["evt_FindLogicalOp"],
+    "functions": ["evt_SearchOperator"],
     "verdict": "stateless",
     "reason": "Scans an expression up to a bracket, semicolon or the end for the first && or || operator."
   },
   {
-    "functions": ["evt_FindScriptById"],
+    "functions": ["evt_FindById"],
     "verdict": "stateless",
     "reason": "Linear search of the 128 script slots for the slot whose id at +0x100 matches."
   },
   {
-    "functions": ["evt_FindScriptByName"],
+    "functions": ["evt_FindScript"],
     "verdict": "stateless",
     "reason": "Case insensitive search of the 128 script slots by name."
   },
@@ -117,9 +117,9 @@
     "reason": "Returns 0."
   },
   {
-    "functions": ["evt_GetLoadAndRunGfxScriptFunc"],
+    "functions": ["evt_DefaultGetHandlerFunc"],
     "verdict": "stateless",
-    "reason": "Returns the address of evt_LoadAndRunGfxScript."
+    "reason": "Returns the address of evt_DefaultHandler."
   },
   {
     "functions": ["evt_ImportCommand"],
@@ -127,25 +127,25 @@
     "reason": "Registers a script command with its argument types in the first free entry of the command table at engine start, rejecting long or duplicate names."
   },
   {
-    "functions": ["evt_IncludeScript"],
+    "functions": ["evt_ProcessInclude"],
     "verdict": "part-of",
     "machine": "script-keyword-dispatch",
     "reason": "Handler of the #include keyword: loads and parses the named gfx script into the first free child slot, or logs an error and requests script exit."
   },
   {
-    "functions": ["evt_InitScriptEngine"],
+    "functions": ["evt_Open"],
     "verdict": "part-of",
     "machine": "script-slot-lifecycle",
     "reason": "GOLD engine start (native 0x0042b050 read): allocates the command, console and script buffers, marks all 128 slots free with id -1 and copies the keyword table."
   },
   {
-    "functions": ["evt_LoadAndRunGfxScript"],
+    "functions": ["evt_DefaultHandler"],
     "verdict": "part-of",
     "machine": "script-slot-lifecycle",
     "reason": "Loads a gfx script, starts it with evt_RunScript and stores its id, or -1 on failure, in evt_LastGfxScriptId."
   },
   {
-    "functions": ["evt_LoadGfxScript"],
+    "functions": ["evt_OpenScript"],
     "verdict": "part-of",
     "machine": "script-slot-lifecycle",
     "reason": "Builds the path under x:\\engine\\gfx\\scripts\\ and loads the script into a slot, the load event of the slot lifecycle."
@@ -162,13 +162,13 @@
     "reason": "Returns the length of b when a starts with b, else 0."
   },
   {
-    "functions": ["evt_ParseScript"],
+    "functions": ["evt_PreparseScript"],
     "verdict": "part-of",
     "machine": "script-slot-lifecycle",
     "reason": "Parse pass run before a script starts: collects variable and function declarations, handles #include and fails the load on unbalanced braces."
   },
   {
-    "functions": ["evt_ParseSymbolDeclaration"],
+    "functions": ["evt_ParseAllocLocalVar"],
     "verdict": "part-of",
     "machine": "script-call-frame-stack",
     "reason": "Reads a variable name and optional array size from the script text and allocates it as a local in the current frame, requesting exit on a duplicate or bad name."
@@ -179,10 +179,10 @@
     "reason": "Print script command with an empty body that returns 0."
   },
   {
-    "functions": ["evt_ParseFunctionArgs", "evt_ParseIfHead", "evt_ReadToken"],
+    "functions": ["evt_AllocFunction", "evt_ProcessIf", "evt_GetToken"],
     "verdict": "part-of",
     "machine": "script-keyword-dispatch",
-    "reason": "Holds the lexer that advances the script text cursor and the brace depth, evt_ParseIfHead (pushes an if block level with its condition and skip flag) and evt_ParseFunctionArgs (records a function's parameter types and names)."
+    "reason": "Holds the lexer that advances the script text cursor and the brace depth, evt_ProcessIf (pushes an if block level with its condition and skip flag) and evt_AllocFunction (records a function's parameter types and names)."
   },
   {
     "functions": ["ecmd_sc_Open"],
@@ -205,7 +205,7 @@
     "reason": "Registers the sound script commands and the SND_ voice constants as script variables."
   },
   {
-    "functions": ["evt_RegisterVariable"],
+    "functions": ["evt_AllocSymbol"],
     "verdict": "stateless",
     "reason": "Appends a named script variable bound to a C variable to the global variable table, growing the table when needed."
   },
@@ -216,24 +216,24 @@
     "reason": "Requests exit for every slot that is in use or has an id."
   },
   {
-    "functions": ["evt_ResetCurrentContextId"],
+    "functions": ["evt_Reset"],
     "verdict": "part-of",
     "machine": "script-slot-lifecycle",
     "reason": "Sets evt_ActiveContextId to -1, the owner value that scripts loaded afterwards record at +0x104."
   },
   {
-    "functions": ["evt_SeekSemicolon"],
+    "functions": ["evt_SkipSemi"],
     "verdict": "stateless",
     "reason": "Advances the current script's text cursor past the next semicolon and reports whether one was found."
   },
   {
-    "functions": ["evt_ShutdownScripts"],
+    "functions": ["evt_Close"],
     "verdict": "part-of",
     "machine": "script-slot-lifecycle",
     "reason": "Engine shutdown: frees every used slot, clears the command table and releases all script engine buffers."
   },
   {
-    "functions": ["evt_SkipBlock"],
+    "functions": ["evt_SkipBricks"],
     "verdict": "stateless",
     "reason": "Moves the current script's text cursor forward past a brace block or backward to its opening brace."
   },
@@ -1213,7 +1213,7 @@
     "reason": "GOLD script command ecmd_SetTransient: copies the low two tag bits into bits 2 and 3 of scene object byte +0x212, the layer that supermaps with a matching mask skip; logs a script error for a null object."
   },
   {
-    "functions": ["evt_LogScriptError"],
+    "functions": ["evt_ScriptError"],
     "verdict": "part-of",
     "machine": "script-run-line",
     "reason": "Formats a script error with the source line found from the script's line offset table and writes it into the next entry of the 31-entry error ring, wrapping evt_ScriptErrorCount to 0 above 0x1e; no C code reads the ring."

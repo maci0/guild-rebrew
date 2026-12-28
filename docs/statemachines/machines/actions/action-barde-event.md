@@ -80,8 +80,8 @@ stateDiagram-v2
 | 10 | 1 Announce | tick | `replica` | 1 Announce | This peer only mirrors the action. The driving peer does the work, so nothing happens here. |  |  | `he_RunBarde:39` |
 | 11 | 1 Announce | tick |  | 2 Performance | Every player is told that the bard is in town today. Posts text 0x1e29 to every slot of type 6 or 7, due time += 5 minutes, pending_command_id = cm_SendSetHE(2). | `announced = 1` | `io_FormatTextBuffer` `he_PostEntityMessage` `gm_AddTime` `cm_SendSetHE` | `he_RunBarde:54` |
 | 12 | 2 Performance | tick | `!cmd_done` | 2 Performance | The last network command sent by this action is not confirmed yet, so the handler waits for it. |  |  | `he_RunBarde:18` |
-| 13 | 2 Performance | tick | `hour_ge_20` | 3 Clean up | It is 20:00 and the bard stops performing. Asks the bard script to exit, due time = now + 10 minutes, action_state = 3 written directly. | `performing = 0` | `evt_FindScriptById` `evt_RequestScriptExit` `gm_AddTime` | `he_RunBarde:83` |
-| 14 | 2 Performance | tick | `!script_alive` | 2 Performance | Loads barde_create.esc in scene context 0, tags it 0x68427244, stores its id in +0xb4 and calls script function 1 with the bard entry's f_8. Due time = now + 5 minutes. | `performing = 1` | `gm_GetBardEventEntry` `d3_SelectSceneContext` `evt_LoadGfxScript` `evt_CallScriptFunction` `d3_FreeEventGfxSlot` | `he_RunBarde:86` |
+| 13 | 2 Performance | tick | `hour_ge_20` | 3 Clean up | It is 20:00 and the bard stops performing. Asks the bard script to exit, due time = now + 10 minutes, action_state = 3 written directly. | `performing = 0` | `evt_FindById` `evt_ExitScript` `gm_AddTime` | `he_RunBarde:83` |
+| 14 | 2 Performance | tick | `!script_alive` | 2 Performance | Loads barde_create.esc in scene context 0, tags it 0x68427244, stores its id in +0xb4 and calls script function 1 with the bard entry's f_8. Due time = now + 5 minutes. | `performing = 1` | `gm_GetBardEventEntry` `d3_SelectSceneContext` `evt_OpenScript` `evt_RunScriptWithCommandline` `d3_FreeEventGfxSlot` | `he_RunBarde:86` |
 | 15 | 2 Performance | tick |  | 2 Performance | Script still alive: recheck in 5 minutes. Frees the event gfx slot when the local player slot has bit 0x20000 set at +0x1c8. |  | `d3_FreeEventGfxSlot` | `he_RunBarde:86` |
 | 16 | 3 Clean up | tick | `!cmd_done` | 3 Clean up | The last network command sent by this action is not confirmed yet, so the handler waits for it. |  |  | `he_RunBarde:18` |
 | 17 | 3 Clean up | tick | `host` | 0 Pick poem and date | The audience is released and the bard starts to plan the next performance tomorrow at 6:00. Clears bit 0x20000 at +0x1c8 of every slot that has it, due time = now with the day field + 1 and hour field 6, frees the event gfx slot, cm_SendSetHE(0). |  | `cm_RequestChangeBits` `d3_FreeEventGfxSlot` `cm_SendSetHE` | `he_RunBarde:121` |
@@ -104,7 +104,7 @@ stateDiagram-v2
 | `cmd_done` | input | bool | 1 |  | pending_command_id is -1 or cm_GetCommandStatus(pending_command_id) != 0. |
 | `host` | input | bool | 1 |  | flags & 2 (action+0x78) is set on this peer. |
 | `hour_ge_20` | input | bool | 0 |  | Hour field of the due time (+0x56) is >= 0x14 after the handler set the due time to now + 5 minutes, so the performance ends at the first dispatch from 19:55 on. |
-| `script_alive` | input | bool | 0 |  | evt_FindScriptById(+0xb4) returns a script tagged 0x68427244. |
+| `script_alive` | input | bool | 0 |  | evt_FindById(+0xb4) returns a script tagged 0x68427244. |
 | `announced` | output | bool | 0 |  | Text 0x1e29 was posted to every entity of type 6 or 7 in this cycle. |
 | `performing` | output | bool | 0 |  | The script SpecialEvents\barde\barde_create.esc is loaded. |
 

@@ -453,7 +453,7 @@ int d2_FindResourceByName(char*);
 int d2_SetElementFont(int, int);
 void d2_CloseWindow(int);
 void ctr_Update(void);
-void evt_ResetCurrentContextId(void);
+void evt_Reset(void);
 void d3_ClearSceneState(void);
 int main_GetLanguage(void);
 void msx_SetFadeDuration(int);
@@ -478,7 +478,7 @@ void d3_ResetSceneContextIndices(void);
 void ch_Open(void);
 void ahm_ReloadAlchemyPrototypes(int);
 unsigned char* d2_StartScreenFade(int, int, int, int, char*, int, int);
-void evt_InitScriptEngine(void);
+void evt_Open(void);
 void txt_ResetHistoryTextBanks(void);
 int io_AcquireKeyboard(int);
 int ctr_AcquireMouse(int);
@@ -519,7 +519,7 @@ int txt_LoadTextDefinitionList(char*);
 void d3snd_Init(int);
 void d3t_Open(void);
 void ai_InitGoodsAndContext(void);
-int evt_GetLoadAndRunGfxScriptFunc(void);
+int evt_DefaultGetHandlerFunc(void);
 int d2_AddElementToWindow(short, short, int, int);
 int d2_CreateChildWindow(short, short, short, short, int, int);
 int d2_AddStatusTextButton(int, int, int);
@@ -532,7 +532,7 @@ void d2_PositionWindow(int, int);
 void d3snd_Init(int);
 void d3_InitRenderVertexBuffers(void);
 void ai_InitContextAndGoodsLists(void);
-void evt_GetLoadAndRunGfxScriptFunc(void);
+void evt_DefaultGetHandlerFunc(void);
 int d2_AddElementToWindow(int, int, int, int);
 int d2_CreateChildWindow(int, int, int, int, int, int);
 #endif
@@ -571,10 +571,10 @@ void ch_MoveToDummy(void* obj, void* dev);
 int ch_Kill(char*);
 char* ch_Action(void*, int, ...);
 
-void* evt_LoadGfxScript(char* script);
-void evt_CallScriptFunction(void* obj, int argc, ...);
-void* evt_FindScriptById(int);
-int evt_RequestScriptExit(void*);
+void* evt_OpenScript(char* script);
+void evt_RunScriptWithCommandline(void* obj, int argc, ...);
+void* evt_FindById(int);
+int evt_ExitScript(void*);
 
 int cm_SendSellObjekt(int targetId, int buildingId, int itemId, int amount, unsigned char marketId, int flags);
 int cm_RequestAssignWorker(int player, char assignment_flag, int role_id, int worker_kind);
@@ -605,7 +605,7 @@ int d3_AcquireModel(char*, char*);
 void gm_AdvanceGameClock(void);
 void d2_SetMouseTooltip(void*);
 void d2_ShowStatusBanner(void*);
-void evt_CloseAllScripts(void);
+void evt_FreeAllScripts(void);
 void d3_ReleaseModelIfUsed(int);
 void d3snd_StopTrackedVoices(void);
 void d3snd_DestroyAll(void);
@@ -854,7 +854,7 @@ void main_ShutdownGameModules(void)
 	io_SaveIniSettings();
 	gm_FreeHeadIconTable();
 	main_ReleasePreloadedSampleBanks();
-	evt_ShutdownScripts();
+	evt_Close();
 	main_CloseFrameRateTimer();
 	if (d3snd_SoundEnabled != 0) {
 		sb_Exit();
@@ -1723,12 +1723,12 @@ int main_OpenEngine(void)
 	/* clang-format on */
 #endif
 	main_WindowActivated = 1;
-	evt_InitScriptEngine();
+	evt_Open();
 	ecmd_sc_Open();
 	ecmd_d3_Open();
 	ecmd_ch_Open();
 	ecmd_sfx_Open();
-	d3e_EventHandlerResolver = (int) evt_GetLoadAndRunGfxScriptFunc;
+	d3e_EventHandlerResolver = (int) evt_DefaultGetHandlerFunc;
 	d3_AnimCacheBudget = 0x400000;
 	gm_ApplyGameSettings();
 	main_PumpWindowMessages();
@@ -1880,12 +1880,12 @@ int main_OpenEngine(void)
 	/* clang-format on */
 #endif
 	(*(unsigned char*) &main_WindowActivated) = 1;
-	evt_InitScriptEngine();
+	evt_Open();
 	ecmd_sc_Open();
 	ecmd_d3_Open();
 	ecmd_ch_Open();
 	ecmd_sfx_Open();
-	d3e_EventHandlerResolver = (int) evt_GetLoadAndRunGfxScriptFunc;
+	d3e_EventHandlerResolver = (int) evt_DefaultGetHandlerFunc;
 	(*(int*) &d3_AnimCacheBudget) = 0x400000;
 	gm_ApplyGameSettings();
 	main_PumpWindowMessages();
@@ -2666,7 +2666,7 @@ void main_Menue(void)
 	main_PumpWindowMessages();
 	ctr_Update();
 	io_LastKeyCode = 0;
-	evt_ResetCurrentContextId();
+	evt_Reset();
 	fade_sprite = (char*) d2_StartScreenFade(
 		0,
 		0,
@@ -3013,7 +3013,7 @@ void main_Menue(void)
 	main_PumpWindowMessages();
 	ctr_Update();
 	*(unsigned char*) &io_LastKeyCode = 0;
-	evt_ResetCurrentContextId();
+	evt_Reset();
 	fade_sprite = (char*) d2_StartScreenFade(
 		0,
 		0,
@@ -4037,9 +4037,9 @@ unsigned int d2_ChooseCharacterModel(int jobCode)
 			((CH_CHARACTER_RECORD*) character)->f_8c |= 8;
 		}
 		if (prev_idx != idx) {
-			gfx_script = evt_LoadGfxScript("Effekte/choose_character.esc");
+			gfx_script = evt_OpenScript("Effekte/choose_character.esc");
 			if (gfx_script != 0) {
-				evt_CallScriptFunction(
+				evt_RunScriptWithCommandline(
 					gfx_script,
 					6,
 					(int) pos[0],
@@ -4370,9 +4370,9 @@ int d2_RunParentProfessionSelection(void)
 		d2_DestroyForm(obj);
 	}
 	if (oldSound != -1) {
-		found = evt_FindScriptById(oldSound);
+		found = evt_FindById(oldSound);
 		if (found != (char*) obj2) {
-			evt_RequestScriptExit(found);
+			evt_ExitScript(found);
 		}
 		evt_WaitForScriptExit(oldSound);
 	}
@@ -6526,7 +6526,7 @@ void gm_ShutdownGameRuntime(void)
 	d2_SuppressOverlay = 1;
 	tb_CloseFunction((void*) gm_AdvanceGameClock);
 	cut_SkipMode = 0;
-	evt_CloseAllScripts();
+	evt_FreeAllScripts();
 	if (gm_BookSceneModelId != 0) {
 		d3_ReleaseModelIfUsed(gm_BookSceneModelId);
 	}
@@ -7263,7 +7263,7 @@ void gm_BeginPlayerTurn(void)
 			(kandidat != *(int*) (*(char**) (SLOTPTR(i) + 0x184) + 0x2c) ||
 			 alters_bits != *(int*) (*(char**) (SLOTPTR(i) + 0x184) + 0x30))) {
 			if (*(int*) (*(char**) (SLOTPTR(i) + 0x184) + 0x28) != -1) {
-				evt_RequestScriptExit(evt_FindScriptById(*(int*) (*(char**) (SLOTPTR(i) + 0x184) + 0x28)));
+				evt_ExitScript(evt_FindById(*(int*) (*(char**) (SLOTPTR(i) + 0x184) + 0x28)));
 			}
 			ch_Abort(*(char**) (SLOTPTR(i) + 0x184));
 			if (alters_bits != -1) {

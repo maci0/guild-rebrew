@@ -55,7 +55,7 @@
       "role": "output",
       "type": "bool",
       "init": 0,
-      "doc": "evt_CallScriptFunction ran."
+      "doc": "evt_RunScriptWithCommandline ran."
     },
     {
       "name": "result",
@@ -226,8 +226,8 @@
       ],
       "calls": [
         "cm_GetCommandResult",
-        "evt_LoadGfxScript",
-        "evt_CallScriptFunction",
+        "evt_OpenScript",
+        "evt_RunScriptWithCommandline",
         "d2_DestroyForm"
       ],
       "src": "d2_ShowFriedhofGehilfenDialog:50",

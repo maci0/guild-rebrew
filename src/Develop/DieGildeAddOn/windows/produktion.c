@@ -1655,8 +1655,8 @@ extern char gm_InWorldHud;
 extern int d2_InfoPanelBuildBtnId;
 void d3_SnapCameraToEntity(int entity);
 void tb_PauseFunction(int callback, int paused);
-EVT_SCRIPT_RECORD* evt_FindScriptById(int recordId);
-int evt_RequestScriptExit(int script);
+EVT_SCRIPT_RECORD* evt_FindById(int recordId);
+int evt_ExitScript(int script);
 void gm_UpdateBuildingSmokeEffect(int building);
 void d3_FocusCameraOnEntity(int entity);
 int gm_IsWarehouse(void* building);
@@ -5831,9 +5831,9 @@ void d2_RunWorldHudLoop(void)
 				building = gm_StartFilteredEntitySearch(1, 6);
 				while (building) {
 					if (building->smoke_script_id != -1) {
-						loopOrEntity = (int) evt_FindScriptById(building->smoke_script_id);
+						loopOrEntity = (int) evt_FindById(building->smoke_script_id);
 						if (loopOrEntity) {
-							evt_RequestScriptExit(loopOrEntity);
+							evt_ExitScript(loopOrEntity);
 						}
 						building->smoke_script_id = -1;
 					}
@@ -5865,9 +5865,9 @@ void d2_RunWorldHudLoop(void)
 				building = gm_StartFilteredEntitySearch(1, 6);
 				while (building) {
 					if (building->smoke_script_id != -1) {
-						loopOrEntity = (int) evt_FindScriptById(building->smoke_script_id);
+						loopOrEntity = (int) evt_FindById(building->smoke_script_id);
 						if (loopOrEntity) {
-							evt_RequestScriptExit(loopOrEntity);
+							evt_ExitScript(loopOrEntity);
 						}
 						building->smoke_script_id = -1;
 					}
@@ -15001,9 +15001,9 @@ int gm_RunGebaeudeVisit(char* o, int p2)
 			d2_DispatchTutorialInput(0x1a, (int) msg, 0, 0);
 			*(int*) ((int) &gm_VisitMessage) = (int) msg;
 			if (r != -1) {
-				msg = (char*) evt_FindScriptById(r);
+				msg = (char*) evt_FindById(r);
 				if (msg != 0) {
-					evt_RequestScriptExit((int) msg);
+					evt_ExitScript((int) msg);
 					evt_WaitForScriptExit(*(int*) (msg + 0x100));
 				}
 			}
@@ -15235,9 +15235,9 @@ void d2_EnterGebaeudeInterior(unsigned char* building)
 	d3_CameraHorizontalIndex = 0;
 	d3_CameraVerticalStep = 0;
 	if (graphics_script_id != -1) {
-		graphics_script = (unsigned char*) evt_FindScriptById(graphics_script_id);
+		graphics_script = (unsigned char*) evt_FindById(graphics_script_id);
 		if (graphics_script != 0) {
-			evt_RequestScriptExit((int) graphics_script);
+			evt_ExitScript((int) graphics_script);
 			evt_WaitForScriptExit(*(int*) (graphics_script + 0x100));
 		}
 	}
@@ -15384,9 +15384,9 @@ void d2_EnterObjektInterior(void* objMessage)
 	d2_ClearStatusTextSlots();
 	*(void**) &hud_PersonMainStore.d2_SelectedPerson = 0;
 	if (sub != -1) {
-		t = evt_FindScriptById(sub);
+		t = evt_FindById(sub);
 		if (t != 0) {
-			evt_RequestScriptExit((int) t);
+			evt_ExitScript((int) t);
 			evt_WaitForScriptExit(*(int*) ((char*) t + 0x100));
 		}
 	}

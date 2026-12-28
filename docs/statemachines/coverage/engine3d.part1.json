@@ -60,7 +60,7 @@
     "machine": "d3-graphics-options-apply"
   },
   {
-    "functions": ["d3_AttachMatchingAnimation"],
+    "functions": ["ecmd_AttachAnimLoopedToAllHelper"],
     "verdict": "part-of",
     "machine": "d3-anim-stream-preload"
   },

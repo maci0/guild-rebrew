@@ -216,7 +216,7 @@
         "inside = 0"
       ],
       "calls": [
-        "evt_RequestScriptExit",
+        "evt_ExitScript",
         "d3_CleanupBuildingScene",
         "d3_DeflateUniverse"
       ],
@@ -229,7 +229,7 @@
       "event": "menu-returns",
       "calls": [
         "gm_ChangeBuildingRoom",
-        "evt_RequestScriptExit",
+        "evt_ExitScript",
         "d3_CleanupBuildingScene"
       ],
       "doc": "The player went to another room: gm_ChangeBuildingRoom stored the new room type in building +0x29, closed the menu and played the RaumWechseln sound; then room scripts are stopped and the scene is cleaned up.",

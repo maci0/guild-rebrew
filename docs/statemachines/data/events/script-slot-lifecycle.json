@@ -5,11 +5,11 @@
   "parent": "events-overview",
   "subsystem": "events",
   "kind": "lifecycle",
-  "summary": "The event script engine runs the .esc scripts that drive cutscenes, shop greetings and scripted building scenes. It owns 128 script slots of 0xc98 bytes. A slot is free (id -1), loaded, running (flag bit 1 at +0x124), parked on a blocking command (+0xc60 set) or running its exit function (flag bits 1 and 2). ProcessActiveContexts steps every running slot once per call through evt_RunGfxScript.",
+  "summary": "The event script engine runs the .esc scripts that drive cutscenes, shop greetings and scripted building scenes. It owns 128 script slots of 0xc98 bytes. A slot is free (id -1), loaded, running (flag bit 1 at +0x124), parked on a blocking command (+0xc60 set) or running its exit function (flag bits 1 and 2). evt_ExecuteScripts steps every running slot once per call through evt_ExecuteScript.",
   "stateVar": "script +0x124 (flags), +0x100 (id), +0xc60 (waiting command)",
   "sources": [
     {
-      "function": "evt_InitScriptEngine",
+      "function": "evt_Open",
       "module": "GOLDTL",
       "va": "0x00429920",
       "basis": "native"
@@ -21,37 +21,37 @@
       "basis": "source"
     },
     {
-      "function": "evt_RequestScriptExit",
+      "function": "evt_ExitScript",
       "module": "GOLDTL",
       "va": "0x00428720",
       "basis": "source"
     },
     {
-      "function": "evt_RunGfxScript",
+      "function": "evt_ExecuteScript",
       "module": "GOLDTL",
       "va": "0x00429670",
       "basis": "source"
     },
     {
-      "function": "evt_ExecuteStatements",
+      "function": "evt_ParseLine",
       "module": "GOLDTL",
       "va": "0x004291c0",
       "basis": "source"
     },
     {
-      "function": "evt_InvokeExternalCommand",
+      "function": "evt_ReenterCommand",
       "module": "GOLDTL",
       "va": "0x00429490",
       "basis": "source"
     },
     {
-      "function": "evt_CloseAllScripts",
+      "function": "evt_FreeAllScripts",
       "module": "GOLDTL",
       "va": "0x004298e0",
       "basis": "source"
     },
     {
-      "function": "ProcessActiveContexts",
+      "function": "evt_ExecuteScripts",
       "module": "GOLDTL",
       "va": "0x004297c0",
       "basis": "source"
@@ -114,18 +114,18 @@
   "events": [
     {
       "id": "load",
-      "label": "evt_LoadScript / evt_LoadGfxScript",
+      "label": "evt_LoadScript / evt_OpenScript",
       "doc": "Game code loads a script file into a free slot."
     },
     {
       "id": "start",
-      "label": "evt_RunScript / evt_CallScriptFunction",
+      "label": "evt_RunScript / evt_RunScriptWithCommandline",
       "doc": "The loaded script is started at its main function, with or without arguments."
     },
     {
       "id": "tick",
-      "label": "evt_RunGfxScript(slot)",
-      "doc": "ProcessActiveContexts or another driver steps the script once."
+      "label": "evt_ExecuteScript(slot)",
+      "doc": "evt_ExecuteScripts or another driver steps the script once."
     },
     {
       "id": "command-blocks",
@@ -139,12 +139,12 @@
     },
     {
       "id": "exit-request",
-      "label": "evt_RequestScriptExit(slot)",
+      "label": "evt_ExitScript(slot)",
       "doc": "The script, a script error, the last closing brace of main or game code asks the script to end."
     },
     {
       "id": "close-all",
-      "label": "evt_CloseAllScripts()",
+      "label": "evt_FreeAllScripts()",
       "doc": "The engine frees every slot that holds a script."
     }
   ],
@@ -154,7 +154,7 @@
       "id": "free",
       "label": "Free slot",
       "value": "-1",
-      "doc": "The slot holds no script. Its id field at +0x100 is -1 after engine start; evt_InitScriptEngine writes that value into all 128 slots."
+      "doc": "The slot holds no script. Its id field at +0x100 is -1 after engine start; evt_Open writes that value into all 128 slots."
     },
     {
       "id": "loaded",
@@ -189,7 +189,7 @@
       "to": "loaded",
       "event": "load",
       "calls": [
-        "evt_LoadGfxScript"
+        "evt_OpenScript"
       ],
       "doc": "A script file is read into the first of the 128 slots whose name is empty. evt_LoadScript copies up to 0xfa00 bytes of the file, normalizes the source, allocates the debug offsets and a 0x400 byte stack, records the current scene context and context id, and gives the slot the next script id. If the file cannot be opened or no slot is free it returns 0 and the slot stays free.",
       "src": "evt_StartGfxScript:6"
@@ -204,8 +204,8 @@
         "exit_started = 0"
       ],
       "calls": [
-        "evt_ParseScript",
-        "evt_FindDefinition",
+        "evt_PreparseScript",
+        "evt_FindFunction",
         "evt_EnterFunction"
       ],
       "doc": "The script starts at main. The step mode is reset to normal and Run script is written to the script log.",
@@ -217,7 +217,7 @@
       "event": "start",
       "guard": "!start_ok",
       "calls": [
-        "evt_LogScriptError"
+        "evt_ScriptError"
       ],
       "doc": "The script has no main function or does not parse, so it never starts. A parse failure in evt_RunScript also frees the slot; that branch is not drawn.",
       "src": "evt_RunScript:15"
@@ -227,10 +227,10 @@
       "to": "running",
       "event": "tick",
       "calls": [
-        "evt_ExecuteStatements"
+        "evt_ParseLine"
       ],
       "doc": "One step of a running script. In multi step mode the statement loop repeats inside this one step.",
-      "src": "evt_RunGfxScript:32"
+      "src": "evt_ExecuteScript:32"
     },
     {
       "from": "running",
@@ -245,10 +245,10 @@
       "event": "tick",
       "guard": "still_blocked",
       "calls": [
-        "evt_InvokeExternalCommand"
+        "evt_ReenterCommand"
       ],
       "doc": "The parked command is called again and is still busy, so the script keeps waiting.",
-      "src": "evt_InvokeExternalCommand:65"
+      "src": "evt_ReenterCommand:65"
     },
     {
       "from": "blocked",
@@ -256,11 +256,11 @@
       "event": "tick",
       "guard": "!still_blocked",
       "calls": [
-        "evt_InvokeExternalCommand",
-        "evt_ExecuteStatements"
+        "evt_ReenterCommand",
+        "evt_ParseLine"
       ],
       "doc": "The parked command reports done. Its saved arguments are released and the script continues with the next statement in the same step.",
-      "src": "evt_InvokeExternalCommand:54"
+      "src": "evt_ReenterCommand:54"
     },
     {
       "from": "running",
@@ -270,7 +270,7 @@
         "flags = 0"
       ],
       "doc": "The interpreter ran off the end of the script text. The running bit is cleared; nothing frees the slot here.",
-      "src": "evt_ExecuteStatements:99"
+      "src": "evt_ParseLine:99"
     },
     {
       "from": "running",
@@ -282,12 +282,12 @@
         "exit_started = 1"
       ],
       "calls": [
-        "evt_FindDefinition",
+        "evt_FindFunction",
         "evt_EnterFunction",
-        "evt_RunGfxScript"
+        "evt_ExecuteScript"
       ],
       "doc": "The script should end and has an exit function, which is entered at once in multi step mode so the clean-up runs without delay.",
-      "src": "evt_RequestScriptExit:16"
+      "src": "evt_ExitScript:16"
     },
     {
       "from": "blocked",
@@ -299,12 +299,12 @@
         "exit_started = 1"
       ],
       "calls": [
-        "evt_FindDefinition",
+        "evt_FindFunction",
         "evt_EnterFunction",
-        "evt_RunGfxScript"
+        "evt_ExecuteScript"
       ],
       "doc": "An exit request cancels the parked command and then runs the exit function.",
-      "src": "evt_RequestScriptExit:12"
+      "src": "evt_ExitScript:12"
     },
     {
       "from": "loaded",
@@ -316,12 +316,12 @@
         "exit_started = 1"
       ],
       "calls": [
-        "evt_FindDefinition",
+        "evt_FindFunction",
         "evt_EnterFunction",
-        "evt_RunGfxScript"
+        "evt_ExecuteScript"
       ],
       "doc": "A loaded but stopped script still gets its exit function run before removal.",
-      "src": "evt_RequestScriptExit:17"
+      "src": "evt_ExitScript:17"
     },
     {
       "from": "running",
@@ -332,11 +332,11 @@
         "flags = 0"
       ],
       "calls": [
-        "evt_LogScriptError",
+        "evt_ScriptError",
         "evt_FreeScript"
       ],
       "doc": "The script ends without clean-up code. The log gets the line Script done and the slot is freed.",
-      "src": "evt_RequestScriptExit:30"
+      "src": "evt_ExitScript:30"
     },
     {
       "from": "blocked",
@@ -347,11 +347,11 @@
         "flags = 0"
       ],
       "calls": [
-        "evt_LogScriptError",
+        "evt_ScriptError",
         "evt_FreeScript"
       ],
       "doc": "The waiting script is removed without running an exit function.",
-      "src": "evt_RequestScriptExit:30"
+      "src": "evt_ExitScript:30"
     },
     {
       "from": "loaded",
@@ -362,11 +362,11 @@
         "flags = 0"
       ],
       "calls": [
-        "evt_LogScriptError",
+        "evt_ScriptError",
         "evt_FreeScript"
       ],
       "doc": "A stopped script is removed, for example after a wrong parameter count at start.",
-      "src": "evt_RequestScriptExit:30"
+      "src": "evt_ExitScript:30"
     },
     {
       "from": "exiting",
@@ -374,10 +374,10 @@
       "event": "tick",
       "calls": [
         "d3_SelectSceneContext",
-        "evt_ExecuteStatements"
+        "evt_ParseLine"
       ],
       "doc": "The exit function keeps running. A script in this state is stepped even when its scene is not active; the scene context is switched for the step and restored after it.",
-      "src": "evt_RunGfxScript:23"
+      "src": "evt_ExecuteScript:23"
     },
     {
       "from": "exiting",
@@ -387,21 +387,21 @@
         "flags = 0"
       ],
       "calls": [
-        "evt_LogScriptError",
+        "evt_ScriptError",
         "evt_FreeScript"
       ],
       "doc": "The exit function reached its closing brace, which raises a second exit request. This time the slot is cleared and freed. The linked scene record at +0xc94 gets its script id reset to -1.",
-      "src": "evt_RequestScriptExit:25"
+      "src": "evt_ExitScript:25"
     },
     {
       "from": "exiting",
       "to": "exiting",
       "event": "command-blocks",
       "calls": [
-        "evt_InvokeExternalCommand"
+        "evt_ReenterCommand"
       ],
       "doc": "A command inside the exit function may also wait. The same wait field is used; the model keeps the script in the exiting state.",
-      "src": "evt_RunGfxScript:27"
+      "src": "evt_ExecuteScript:27"
     },
     {
       "from": "*",
@@ -414,13 +414,13 @@
         "evt_FreeScript"
       ],
       "doc": "All scripts are thrown away at once, for example when the engine shuts a scene down. Every slot with a name or an id other than -1 is freed.",
-      "src": "evt_CloseAllScripts:9"
+      "src": "evt_FreeAllScripts:9"
     }
   ],
   "notes": [
-    "Native check of evt_InitScriptEngine (GOLDTL 0x00429920): it allocates 0x64c00 bytes of slots and writes -1 at offset 0x100 of each 0xc98 byte slot (0x00429991 to 0x004299ac). The rest of the function has no branches; it copies the keyword and delimiter spellings into fixed tables.",
-    "evt_RunGfxScript only steps a script when its context id at +0x104 is -1 or equals evt_ActiveContextId, or +0xc8c is set, or the exit flag is set, or the text pointer is 0. Even then it returns without a step when the linked scene record at +0xc94 exists and neither its +0x30 nor its +0x2c equals the script context id (evt_RunGfxScript:15-22); this also holds for a script in the exiting state.",
+    "Native check of evt_Open (GOLDTL 0x00429920): it allocates 0x64c00 bytes of slots and writes -1 at offset 0x100 of each 0xc98 byte slot (0x00429991 to 0x004299ac). The rest of the function has no branches; it copies the keyword and delimiter spellings into fixed tables.",
+    "evt_ExecuteScript only steps a script when its context id at +0x104 is -1 or equals evt_ActiveContextId, or +0xc8c is set, or the exit flag is set, or the text pointer is 0. Even then it returns without a step when the linked scene record at +0xc94 exists and neither its +0x30 nor its +0x2c equals the script context id (evt_ExecuteScript:15-22); this also holds for a script in the exiting state.",
     "StopScript is the script command that raises exit_request for a script handle. It exists as a separate function in GOLD (0x0040b6f0).",
-    "Load and free are single steps, read from the C bodies (all RELOC in GOLDTL): evt_LoadGfxScript (0x00426fd0) prefixes x:\\engine\\gfx\\scripts\\ and calls evt_LoadScript (0x00426d50). evt_LoadScript finds a slot by an empty name, not by id -1; when all 128 are used it formats a message but does not report it. evt_ParseScript (0x00427f00) builds the variable and function tables and returns 0 on a failed top level variable declaration, a closing brace without an opening one, or an unequal brace count, freeing both tables; evt_RunScript then frees the slot. evt_FreeScript (0x00429d30) frees variable data, up to 8 child scripts at +0xc3c, the tables, the text, the buffers at +0xc30 and +0xc34, clears all 0xc98 bytes and sets the id at +0x100 back to -1."
+    "Load and free are single steps, read from the C bodies (all RELOC in GOLDTL): evt_OpenScript (0x00426fd0) prefixes x:\\engine\\gfx\\scripts\\ and calls evt_LoadScript (0x00426d50). evt_LoadScript finds a slot by an empty name, not by id -1; when all 128 are used it formats a message but does not report it. evt_PreparseScript (0x00427f00) builds the variable and function tables and returns 0 on a failed top level variable declaration, a closing brace without an opening one, or an unequal brace count, freeing both tables; evt_RunScript then frees the slot. evt_FreeScript (0x00429d30) frees variable data, up to 8 child scripts at +0xc3c, the tables, the text, the buffers at +0xc30 and +0xc34, clears all 0xc98 bytes and sets the id at +0x100 back to -1."
   ]
 }

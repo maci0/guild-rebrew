@@ -136,8 +136,8 @@
       "event": "assign",
       "guard": "new_kind == 0",
       "calls": [
-        "evt_FindScriptById",
-        "evt_RequestScriptExit",
+        "evt_FindById",
+        "evt_ExitScript",
         "he_AddActionActor"
       ],
       "doc": "The record handed in has kind 0 (already freed). A running pause script is still asked to exit and the character is added to the record's actor list, but the slot is not changed and nothing is synced.",
@@ -152,8 +152,8 @@
         "old_result = 0"
       ],
       "calls": [
-        "evt_FindScriptById",
-        "evt_RequestScriptExit",
+        "evt_FindById",
+        "evt_ExitScript",
         "he_AddActionActor",
         "gm_CountBuildingWorkers",
         "cm_BeginPacketFieldDelta",
@@ -248,8 +248,8 @@
         "old_result = 1"
       ],
       "calls": [
-        "evt_FindScriptById",
-        "evt_RequestScriptExit"
+        "evt_FindById",
+        "evt_ExitScript"
       ],
       "doc": "Harvesting (kind 40) in an early phase cannot go on without its worker: the character's scene script is stopped and the action is cancelled with a direct write of -1, due now.",
       "src": "0x005293ca"
@@ -259,8 +259,8 @@
       "to": "settle",
       "guard": "old_class == 4",
       "calls": [
-        "evt_FindScriptById",
-        "evt_RequestScriptExit"
+        "evt_FindById",
+        "evt_ExitScript"
       ],
       "doc": "Harvesting already in a late phase (state 3 or more): only the scene script is stopped, the action finishes by itself.",
       "src": "0x0052939d"

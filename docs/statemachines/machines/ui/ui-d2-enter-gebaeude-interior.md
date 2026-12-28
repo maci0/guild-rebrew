@@ -116,7 +116,7 @@ stateDiagram-v2
 | 21 | Zigeuner (gypsy camp) HUD | leave |  | Leave the interior | The player left the interior screen. |  |  | `0x005a852f` |
 | 22 | Pick the interior loop | automatic |  | Standard interior loop | Every other building type uses the standard interior loop. |  | `d2_RunDefaultBuildingInterior` | `0x005a8516` |
 | 23 | Standard interior loop | leave |  | Leave the interior | The player left the building. |  |  | `0x005a852f` |
-| 24 | Leave the interior | ready |  | Back outside | The town scene is active again and the saved camera position and rotation are put back. |  | `evt_RequestScriptExit` `evt_WaitForScriptExit` `d3snd_FreeObjectSoundBanks` `d3_CleanupBuildingScene` `d3_DeflateUniverse` `d3_SelectSceneContext` `d3_ResetWorldSceneState` | `0x005a85f8` |
+| 24 | Leave the interior | ready |  | Back outside | The town scene is active again and the saved camera position and rotation are put back. |  | `evt_ExitScript` `evt_WaitForScriptExit` `d3snd_FreeObjectSoundBanks` `d3_CleanupBuildingScene` `d3_DeflateUniverse` `d3_SelectSceneContext` `d3_ResetWorldSceneState` | `0x005a85f8` |
 
 ## Events
 

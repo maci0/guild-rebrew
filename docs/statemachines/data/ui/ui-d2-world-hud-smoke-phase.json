@@ -76,8 +76,8 @@
    ],
    "calls": [
     "gm_StartFilteredEntitySearch",
-    "evt_FindScriptById",
-    "evt_RequestScriptExit"
+    "evt_FindById",
+    "evt_ExitScript"
    ],
    "src": "d2_RunWorldHudLoop:76",
    "doc": "The hour is outside opening hours, so every building smoke script is ended and its id cleared to -1."
@@ -107,8 +107,8 @@
    ],
    "calls": [
     "gm_StartFilteredEntitySearch",
-    "evt_FindScriptById",
-    "evt_RequestScriptExit"
+    "evt_FindById",
+    "evt_ExitScript"
    ],
    "src": "d2_RunWorldHudLoop:110",
    "doc": "Closing time has come again and the smoke is switched off for good in this visit."

@@ -43,7 +43,7 @@ void d3snd_CalcVolume(SOUND_SOURCE* source);
 
 int d3snd_PlayOnce(char* obj, void* label, int mode, float amount);
 
-void PlayEntitySound(char* cmd);
+void ecmd_playsound(char* cmd);
 
 int PlaySample3D(int* a, int* b, int* c, int* d);
 #endif

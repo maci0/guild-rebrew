@@ -5,7 +5,7 @@
   "parent": "map-engine3d-objects",
   "subsystem": "engine3d",
   "kind": "lifecycle",
-  "summary": "Helpers that make sure a .baf animation stream is in the animation cache and attach it to a model. ecmd_PreloadAnim and ch_AniPreloadLowPoly attach and immediately remove it again, which leaves the stream cached for later use; d3_AttachMatchingAnimation leaves it playing.",
+  "summary": "Helpers that make sure a .baf animation stream is in the animation cache and attach it to a model. ecmd_PreloadAnim and ch_AniPreloadLowPoly attach and immediately remove it again, which leaves the stream cached for later use; ecmd_AttachAnimLoopedToAllHelper leaves it playing.",
   "sources": [
     {
       "function": "ecmd_PreloadAnim",
@@ -15,7 +15,7 @@
       "basis": "source"
     },
     {
-      "function": "d3_AttachMatchingAnimation",
+      "function": "ecmd_AttachAnimLoopedToAllHelper",
       "module": "GOLDTL",
       "va": "0x0040f1c0",
       "status": "RELOC",
@@ -56,7 +56,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "Motion record field +0xc4 is nonzero (d3_AttachMatchingAnimation only)."
+      "doc": "Motion record field +0xc4 is nonzero (ecmd_AttachAnimLoopedToAllHelper only)."
     }
   ],
   "events": [
@@ -72,7 +72,7 @@
     },
     {
       "id": "keep",
-      "label": "d3_AttachMatchingAnimation returns",
+      "label": "ecmd_AttachAnimLoopedToAllHelper returns",
       "doc": "The attach helper for scenery returns and leaves the animation on the model."
     }
   ],
@@ -162,13 +162,13 @@
       "to": "playing",
       "event": "keep",
       "doc": "The matching variant keeps the animation. With random_start the slot's current frame is set to rand() modulo (frame count - 1) and the next frame to that plus one.",
-      "src": "d3_AttachMatchingAnimation:44"
+      "src": "ecmd_AttachAnimLoopedToAllHelper:44"
     }
   ],
   "notes": [
-    "ecmd_PreloadAnim and d3_AttachMatchingAnimation do not check the result of d3_LoadAnimStream; only ch_AniPreloadLowPoly does (native 0x00404c23). The load_ok branch therefore describes the low poly variant.",
+    "ecmd_PreloadAnim and ecmd_AttachAnimLoopedToAllHelper do not check the result of d3_LoadAnimStream; only ch_AniPreloadLowPoly does (native 0x00404c23). The load_ok branch therefore describes the low poly variant.",
     "ch_AniPreloadLowPoly (GOLDTL 0x00404b60 is now RELOC; matches ch_AniPreloadLowPoly): per name it builds 'lowpolycharacter/<model>/<name>_<model>_LOW.baf', skips empty names and attaches to the low poly object's first mesh group.",
-    "d3_AttachMatchingAnimation only acts when the motion record's name is a substring of the object name (d3_AttachMatchingAnimation:17).",
+    "ecmd_AttachAnimLoopedToAllHelper only acts when the motion record's name is a substring of the object name (ecmd_AttachAnimLoopedToAllHelper:17).",
     "ch_AniPreloadLowPoly loops over a counted list of names (count in its second argument, 0x00404b72-0x00404c80) and runs this cycle once per name; it loads with d3_LoadAnimStream(path, name, 1), the two C helpers pass 0."
   ]
 }

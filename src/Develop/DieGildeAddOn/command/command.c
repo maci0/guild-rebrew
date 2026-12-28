@@ -672,8 +672,8 @@ int gm_CheckEntityType(char*);
 char* gm_SetupEntityQuery(char*);
 int amt_ValidateOfficeRequest(char*);
 int d2_IsPrivilegeMessageEnabled(int);
-void* evt_FindScriptById(int);
-int evt_RequestScriptExit(char*);
+void* evt_FindById(int);
+int evt_ExitScript(char*);
 CUTSCENE_RECORD* cut_FindCutsceneById(int id);
 extern int d3_CurrentContextIndex;
 extern signed char d3_BuildingCategorySceneIndices[36];
@@ -708,8 +708,8 @@ void d3r_WorldNormal(char*, float*, float*);
 void d3_SetObjectPosition(int h, void* p);
 void d3_SetObjectAngle(int h, void* p);
 void d3q_RemoveObjectTree(int, int*);
-EVT_SCRIPT_RECORD* evt_LoadGfxScript(int);
-void evt_CallScriptFunction(char*, int, ...);
+EVT_SCRIPT_RECORD* evt_OpenScript(int);
+void evt_RunScriptWithCommandline(char*, int, ...);
 void d3_CreateEntityFlagPennant(void* p);
 int gm_GetSeason(char*);
 void d3_ApplySeasonTextureSet(int);
@@ -10570,7 +10570,7 @@ int cm_ExRemoveSpieler(char* x, char* out)
 		ok = 1;
 		he_AssignActionSlot(0, 0, e->entity_index.u16, 0);
 		if (e->character_instance.p != 0 && *(int*) (e->character_instance.p + 0x28) != -1) {
-			evt_RequestScriptExit(evt_FindScriptById(*(int*) (e->character_instance.p + 0x28)));
+			evt_ExitScript(evt_FindById(*(int*) (e->character_instance.p + 0x28)));
 		}
 		gm_KillSpieler(e->entity_index.u16, *(int*) (x + 0x14));
 	}
@@ -12218,9 +12218,18 @@ int cm_ExUpgradeBuilding(char* upgradeCmd, char* replyData)
 		if (*(int*) (obj + 0x1ec) != 0 &&
 			d3t_GetObjectRadius((char*) obj, (char*) ((int) d3_ActiveCamera), vec, &radius)) {
 			res = (radius * 1.8);
-			h = (int) evt_LoadGfxScript((int) "Effekte/geb_upgrade.esc");
+			h = (int) evt_OpenScript((int) "Effekte/geb_upgrade.esc");
 			if (h != 0) {
-				evt_CallScriptFunction((char*) h, 6, (int) vec[0], (int) vec[1], (int) vec[2], (int) radius, res, obj);
+				evt_RunScriptWithCommandline(
+					(char*) h,
+					6,
+					(int) vec[0],
+					(int) vec[1],
+					(int) vec[2],
+					(int) radius,
+					res,
+					obj
+				);
 				*(int*) (h + 0x104) = 0;
 			}
 		}
@@ -12261,9 +12270,9 @@ int cm_ExUpgradeBuilding(char* upgradeCmd, char* replyData)
 			);
 			d3l_CalcObjectTree((char*) upgradeBuilding->scene_object.s32);
 			if (upgradeBuilding->smoke_script_id != -1) {
-				obj = (int) evt_FindScriptById(upgradeBuilding->smoke_script_id);
+				obj = (int) evt_FindById(upgradeBuilding->smoke_script_id);
 				if (obj != 0) {
-					evt_RequestScriptExit((char*) obj);
+					evt_ExitScript((char*) obj);
 				}
 				upgradeBuilding->smoke_script_id = -1;
 				gm_UpdateBuildingSmokeEffect((char*) upgradeBuilding);
@@ -12380,9 +12389,18 @@ int cm_ExGebUpgrade(char* upgradeCmd, char* replyData)
 		d3_DestroyObject((D3_OBJECT*) upgradeBuilding->scene_object.p);
 		if (*(int*) (obj + 0x1ec) != 0 && d3t_GetObjectRadius((char*) obj, (char*) d3_ActiveCamera, vec, &radius)) {
 			res = (radius * 1.8);
-			h = (int) evt_LoadGfxScript((int) "Effekte/geb_upgrade.esc");
+			h = (int) evt_OpenScript((int) "Effekte/geb_upgrade.esc");
 			if (h != 0) {
-				evt_CallScriptFunction((char*) h, 6, (int) vec[0], (int) vec[1], (int) vec[2], (int) radius, res, obj);
+				evt_RunScriptWithCommandline(
+					(char*) h,
+					6,
+					(int) vec[0],
+					(int) vec[1],
+					(int) vec[2],
+					(int) radius,
+					res,
+					obj
+				);
 				*(int*) (h + 0x104) = 0;
 			}
 		}
@@ -12422,9 +12440,9 @@ int cm_ExGebUpgrade(char* upgradeCmd, char* replyData)
 				&f
 			);
 			if (upgradeBuilding->smoke_script_id != -1) {
-				obj = (int) evt_FindScriptById(upgradeBuilding->smoke_script_id);
+				obj = (int) evt_FindById(upgradeBuilding->smoke_script_id);
 				if (obj != 0) {
-					evt_RequestScriptExit((char*) obj);
+					evt_ExitScript((char*) obj);
 				}
 				upgradeBuilding->smoke_script_id = -1;
 				gm_UpdateBuildingSmokeEffect((char*) upgradeBuilding);
@@ -12625,9 +12643,9 @@ int cm_ExDestroyBuilding(int cmd, char* result)
 	}
 	d3_DestroyObject((D3_OBJECT*) (*(void**) ((char*) building + 0x61)));
 	if (*(int*) ((char*) building + 0x95) != -1) {
-		handle = evt_FindScriptById(*(int*) ((char*) building + 0x95));
+		handle = evt_FindById(*(int*) ((char*) building + 0x95));
 		if (handle != 0) {
-			evt_RequestScriptExit((char*) handle);
+			evt_ExitScript((char*) handle);
 		}
 		*(int*) ((char*) building + 0x95) = -1;
 	}
@@ -13741,7 +13759,7 @@ int cm_ExChrKillScript(char* request, char* response)
 	if (q != 0) {
 		v = *(int*) (q + 0x28);
 		if (v != -1) {
-			evt_RequestScriptExit(evt_FindScriptById(v));
+			evt_ExitScript(evt_FindById(v));
 		}
 	}
 	if (response != 0) {

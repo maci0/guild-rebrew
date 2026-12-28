@@ -2148,7 +2148,7 @@ instruction, and edition differences.
 
 ### [Engine open sequence (main_OpenEngine)](machines/app/app-engine-open.md)
 
-- Gold (0x5321c0) runs the same phases with older helper names (txt_CompileTextResources, nt_InitTCP, main_InitFrameRateTimer, d3t_Open, evt_InitScriptEngine, main_PumpWindowMessages).
+- Gold (0x5321c0) runs the same phases with older helper names (txt_CompileTextResources, nt_InitTCP, main_InitFrameRateTimer, d3t_Open, evt_Open, main_PumpWindowMessages).
 - GoldDETL (0x520500) prints the literal "$ADie Gilde - Gold Edition - Version 2.05$X" on the loading form instead of text 0x73.
 - The function always returns 1, so the engine_ok failure branch in WinMain is not reachable from this body.
 
@@ -3403,9 +3403,9 @@ instruction, and edition differences.
 
 ### [Animation stream preload and attach](machines/engine3d/d3-anim-stream-preload.md)
 
-- ecmd_PreloadAnim and d3_AttachMatchingAnimation do not check the result of d3_LoadAnimStream; only ch_AniPreloadLowPoly does (native 0x00404c23). The load_ok branch therefore describes the low poly variant.
+- ecmd_PreloadAnim and ecmd_AttachAnimLoopedToAllHelper do not check the result of d3_LoadAnimStream; only ch_AniPreloadLowPoly does (native 0x00404c23). The load_ok branch therefore describes the low poly variant.
 - ch_AniPreloadLowPoly (GOLDTL 0x00404b60 is now RELOC; matches ch_AniPreloadLowPoly): per name it builds 'lowpolycharacter/<model>/<name>_<model>_LOW.baf', skips empty names and attaches to the low poly object's first mesh group.
-- d3_AttachMatchingAnimation only acts when the motion record's name is a substring of the object name (d3_AttachMatchingAnimation:17).
+- ecmd_AttachAnimLoopedToAllHelper only acts when the motion record's name is a substring of the object name (ecmd_AttachAnimLoopedToAllHelper:17).
 - ch_AniPreloadLowPoly loops over a counted list of names (count in its second argument, 0x00404b72-0x00404c80) and runs this cycle once per name; it loads with d3_LoadAnimStream(path, name, 1), the two C helpers pass 0.
 
 ### [Animation weight blend start](machines/engine3d/d3-anim-weight-blend-start.md)
@@ -4012,7 +4012,7 @@ instruction, and edition differences.
 - d3_SetObjectEvent (+0x1d4) and d3e_RegisterSceneEvent (+0x3c8) have identical logic; the src lines refer to the scene version.
 - The loaders d3e_ReadSceneEvents and d3_ReadObjectEvents read a count and then name/value string pairs; d3_WriteEventTable writes the count of set slots followed by d3_FindEventName(i) and the stored name for each.
 - Slot 4 (+0x210) is fired on entering a building view in gm_RunGebaeudeVisit:86, slot 5 (+0x294) when the visit ends (gm_RunGebaeudeVisit:266) and in cut_CleanupCutscene:21, slot 6 (+0x318) every 500 ticks in d3_UpdateBuildingSceneScripts:39.
-- d3e_EventHandlerResolver is set to evt_GetLoadAndRunGfxScriptFunc in main_OpenEngine.
+- d3e_EventHandlerResolver is set to evt_DefaultGetHandlerFunc in main_OpenEngine.
 - The object table is freed in d3_DisposeObject, see d3-object-dispose.
 
 ### [Scene cell tree frustum walk](machines/engine3d/d3-frustum-cell-visibility.md)
@@ -4029,7 +4029,7 @@ instruction, and edition differences.
 
 ### [Scene cutscene start sequence](machines/engine3d/cut-start-scene-cutscene.md)
 
-- cut_SceneCutsceneDepth is decremented in cut_CleanupCutscene:46, outside this slice part.
+- cut_SceneCutsceneDepth is decremented in cut_CleanupCutscene:45, outside this slice part.
 
 ### [Scene editor free camera input](machines/engine3d/d3-free-camera-input.md)
 
@@ -4106,7 +4106,7 @@ instruction, and edition differences.
 
 - ch_GetSupermap is the same logic for the scene at obj+0x88 (ch_GetSupermap:1-36).
 - gm_LoadCityMap writes scene+0xb0 directly after loading a city, with resolution 0x100 (0x80 for a floor of kind 0x40), so the city map does not go through this lazy path.
-- Other writers of scene+0xb0 for the active scene: cut_CleanupCutscene:38-40 and d2_RunParentProfessionSelection:249-251 free the map with d3sm_Destroy and zero it (ready to none outside the clear event); init_LoadGebaeudeScene:112-115 and init_LoadObjektScene:71-74 free it and rebuild it at once through ch_GetSupermapForUniverse and d3sm_Rebuild; cut_SetupBattleArena:214-216 builds it directly with d3sm_CreateMap when it is 0.
+- Other writers of scene+0xb0 for the active scene: cut_CleanupCutscene:37-39 and d2_RunParentProfessionSelection:249-251 free the map with d3sm_Destroy and zero it (ready to none outside the clear event); init_LoadGebaeudeScene:112-115 and init_LoadObjektScene:71-74 free it and rebuild it at once through ch_GetSupermapForUniverse and d3sm_Rebuild; cut_SetupBattleArena:214-216 builds it directly with d3sm_CreateMap when it is 0.
 - When the universe flags are exactly 2, flags & ~2 is 0: the scene context is selected and d3_InflateUniverse(0) runs, but the release and the reselection of the previous context are skipped (ch_GetSupermapForUniverse:16-29), so that context stays selected. Whether flags 2 occur was not checked.
 - The free in Gold d3_ClearAllSceneContexts (0x0050d490) was read from native code only: it walks 0x00fd7c50 in steps of 0x3e0 up to 0x00fe7450, which is scene+0xb0 of every context since d3_Universes is at 0x00fd7ba0, and calls d3sm_Destroy at 0x0050d527.
 
@@ -4431,10 +4431,10 @@ instruction, and edition differences.
 
 ### [Event script slot lifecycle](machines/events/script-slot-lifecycle.md)
 
-- Native check of evt_InitScriptEngine (GOLDTL 0x00429920): it allocates 0x64c00 bytes of slots and writes -1 at offset 0x100 of each 0xc98 byte slot (0x00429991 to 0x004299ac). The rest of the function has no branches; it copies the keyword and delimiter spellings into fixed tables.
-- evt_RunGfxScript only steps a script when its context id at +0x104 is -1 or equals evt_ActiveContextId, or +0xc8c is set, or the exit flag is set, or the text pointer is 0. Even then it returns without a step when the linked scene record at +0xc94 exists and neither its +0x30 nor its +0x2c equals the script context id (evt_RunGfxScript:15-22); this also holds for a script in the exiting state.
+- Native check of evt_Open (GOLDTL 0x00429920): it allocates 0x64c00 bytes of slots and writes -1 at offset 0x100 of each 0xc98 byte slot (0x00429991 to 0x004299ac). The rest of the function has no branches; it copies the keyword and delimiter spellings into fixed tables.
+- evt_ExecuteScript only steps a script when its context id at +0x104 is -1 or equals evt_ActiveContextId, or +0xc8c is set, or the exit flag is set, or the text pointer is 0. Even then it returns without a step when the linked scene record at +0xc94 exists and neither its +0x30 nor its +0x2c equals the script context id (evt_ExecuteScript:15-22); this also holds for a script in the exiting state.
 - StopScript is the script command that raises exit_request for a script handle. It exists as a separate function in GOLD (0x0040b6f0).
-- Load and free are single steps, read from the C bodies (all RELOC in GOLDTL): evt_LoadGfxScript (0x00426fd0) prefixes x:\engine\gfx\scripts\ and calls evt_LoadScript (0x00426d50). evt_LoadScript finds a slot by an empty name, not by id -1; when all 128 are used it formats a message but does not report it. evt_ParseScript (0x00427f00) builds the variable and function tables and returns 0 on a failed top level variable declaration, a closing brace without an opening one, or an unequal brace count, freeing both tables; evt_RunScript then frees the slot. evt_FreeScript (0x00429d30) frees variable data, up to 8 child scripts at +0xc3c, the tables, the text, the buffers at +0xc30 and +0xc34, clears all 0xc98 bytes and sets the id at +0x100 back to -1.
+- Load and free are single steps, read from the C bodies (all RELOC in GOLDTL): evt_OpenScript (0x00426fd0) prefixes x:\engine\gfx\scripts\ and calls evt_LoadScript (0x00426d50). evt_LoadScript finds a slot by an empty name, not by id -1; when all 128 are used it formats a message but does not report it. evt_PreparseScript (0x00427f00) builds the variable and function tables and returns 0 on a failed top level variable declaration, a closing brace without an opening one, or an unequal brace count, freeing both tables; evt_RunScript then frees the slot. evt_FreeScript (0x00429d30) frees variable data, up to 8 child scripts at +0xc3c, the tables, the text, the buffers at +0xc30 and +0xc34, clears all 0xc98 bytes and sets the id at +0x100 back to -1.
 
 ### [Event scripts overview](machines/events/events-overview.md)
 
@@ -4457,9 +4457,9 @@ instruction, and edition differences.
 
 - evt_EnterFunction ends by setting the script position (+0x118) and the frame position to the function's start offset (+0x20 of the descriptor) and clearing the frame flags.
 - evt_ReturnFromFunction evaluates the return expression first, then pops the frame and stores the value in evt_ReturnValue.
-- GOLD compiles the same routine as evt_EnterFunction (0x004293b0); it differs only in calling evt_EvaluateExpression, the GOLD name of the expression evaluator.
+- GOLD compiles the same routine as evt_EnterFunction (0x004293b0); it differs only in calling evt_ParseExpression, the GOLD name of the expression evaluator.
 - On an allocation failure the new frame is already claimed (function pointer, +0xc28 and splice set at evt_EnterFunction:59-61) and the parameters allocated before stay in place; only the exit request ends the script.
-- evt_PopCallFrame finds the top frame by scanning from slot 15 down for a non null function pointer.
+- evt_ExitFunction finds the top frame by scanning from slot 15 down for a non null function pointer.
 
 ### [Script engine command call](machines/events/script-command-call.md)
 
@@ -4471,56 +4471,56 @@ instruction, and edition differences.
 ### [Script expression evaluator](machines/events/script-expression-eval.md)
 
 - Evaluation is strictly left to right: 2 + 3 * 4 gives 20.
-- The loop also ends, returning the running value, when the script's running flag (mask evt_SCRIPT_RUNNING of +0x124) is cleared, for example by an error inside a command called from the expression (evt_EvaluateExpression:18).
+- The loop also ends, returning the running value, when the script's running flag (mask evt_SCRIPT_RUNNING of +0x124) is cleared, for example by an error inside a command called from the expression (evt_ParseExpression:18).
 - The division branch has no zero check in the code; n == 0 with a pending slash divides by zero natively. The model leaves that case to the last transition instead.
 - Float literals (token kind 6) are read but not evaluated, and float, void and unknown typed variables keep the previous operand value.
-- Before each token the evaluator searches ahead (evt_FindLogicalOp) for && or || up to the next parenthesis, brace or semicolon and first evaluates the part before it by recursion. In a < b && c < d both comparisons are therefore made before they are combined.
+- Before each token the evaluator searches ahead (evt_SearchOperator) for && or || up to the next parenthesis, brace or semicolon and first evaluates the part before it by recursion. In a < b && c < d both comparisons are therefore made before they are combined.
 - String operands are copied to the shared buffer evt_StringResult; the integer value is the buffer or element address.
 - An opening parenthesis (delimiter 12) is treated as an operand: the recursive result is combined by the pending operator at once (case 0xc of the first switch).
-- Delimiter ids are the positions in the 5 byte delimiter table filled by evt_InitScriptEngine (order taken from the slot constants in the C file).
-- GOLD compiles the same routine as evt_EvaluateExpression (0x00429f30). Its native code is instruction for instruction equal to GOLDTL evt_EvaluateExpression (0x00428800, RELOC) once addresses are masked: the same 22 calls in the same order (the self calls, and the formatter 0x005de7a2 in place of 0x0064d41a); only the 8 trailing padding bytes differ.
+- Delimiter ids are the positions in the 5 byte delimiter table filled by evt_Open (order taken from the slot constants in the C file).
+- GOLD compiles the same routine as evt_ParseExpression (0x00429f30). Its native code is instruction for instruction equal to GOLDTL evt_ParseExpression (0x00428800, RELOC) once addresses are masked: the same 22 calls in the same order (the self calls, and the formatter 0x005de7a2 in place of 0x0064d41a); only the 8 trailing padding bytes differ.
 
 ### [Script keyword dispatch](machines/events/script-keyword-dispatch.md)
 
-- The keyword order comes from the table slots written by evt_InitScriptEngine: do at the table base, then while, if, return, else, #include, #singlestep, #normalstep, #multistep at 0x10 byte steps (GOLDTL 0x014cb3a0 onward). The native body is a straight copy sequence without branches after the slot loop, and the last part (0x00429b82 to 0x00429cd3) was read in full.
-- Else condition slot: evt_TrySkipIfFalseBlock reads x + count * 16 + 0x44 (GOLDTL 0x004275b6, mov esi [edx + eax + 0x44] with edx = count << 4); evt_ParseIfHead writes its entry at loop[count] = x + 0x30 + count * 16 before raising count, and the closing brace or semicolon lowers count again. Which construct last wrote slot count + 1 decides the else; a fresh frame has it 0 only if the frame memory was cleared, which was not traced.
+- The keyword order comes from the table slots written by evt_Open: do at the table base, then while, if, return, else, #include, #singlestep, #normalstep, #multistep at 0x10 byte steps (GOLDTL 0x014cb3a0 onward). The native body is a straight copy sequence without branches after the slot loop, and the last part (0x00429b82 to 0x00429cd3) was read in full.
+- Else condition slot: evt_ProcessElse reads x + count * 16 + 0x44 (GOLDTL 0x004275b6, mov esi [edx + eax + 0x44] with edx = count << 4); evt_ProcessIf writes its entry at loop[count] = x + 0x30 + count * 16 before raising count, and the closing brace or semicolon lowers count again. Which construct last wrote slot count + 1 decides the else; a fresh frame has it 0 only if the frame memory was cleared, which was not traced.
 - The keyword spellings were read from the binary (0x006796e8 to 0x00679735).
-- evt_ParseIfHead (evt_ParseIfHead:1, GOLDTL 0x00427280, RELOC) logs Syntax error: '(' missing! and returns without a level when no '(' follows. Otherwise it evaluates the condition with evt_EvaluateExpression, writes a level entry with active 2, the keyword position and the condition, and marks it skip 0 when an opening brace (delimiter 8) follows and skip 1 when not. A ninth level logs Too many looplevel... and is dropped. A false condition skips the brace block with evt_SkipBlock, returns at once when another delimiter follows, and otherwise seeks the next semicolon, logging Syntax error: ';' missing! if there is none. It always returns 0.
+- evt_ProcessIf (evt_ProcessIf:1, GOLDTL 0x00427280, RELOC) logs Syntax error: '(' missing! and returns without a level when no '(' follows. Otherwise it evaluates the condition with evt_ParseExpression, writes a level entry with active 2, the keyword position and the condition, and marks it skip 0 when an opening brace (delimiter 8) follows and skip 1 when not. A ninth level logs Too many looplevel... and is dropped. A false condition skips the brace block with evt_SkipBricks, returns at once when another delimiter follows, and otherwise seeks the next semicolon, logging Syntax error: ';' missing! if there is none. It always returns 0.
 
 ### [Script start line](machines/events/script-run-line.md)
 
-- Native check of evt_CallScriptFunction (GOLDTL 0x00428340): the branch order is null script, parse failure, missing main, count mismatch, argument copy loop with type tests 6, 1 and 2, evt_EnterFunction, or al,1 on the flags. It agrees with the C body.
-- evt_RunScript (no arguments) does not compare a parameter count; the guard argc > 0 on the rejected branch reflects that. evt_RunScript also resets the step mode at +0xc84 to 0, evt_CallScriptFunction does not.
+- Native check of evt_RunScriptWithCommandline (GOLDTL 0x00428340): the branch order is null script, parse failure, missing main, count mismatch, argument copy loop with type tests 6, 1 and 2, evt_EnterFunction, or al,1 on the flags. It agrees with the C body.
+- evt_RunScript (no arguments) does not compare a parameter count; the guard argc > 0 on the rejected branch reflects that. evt_RunScript also resets the step mode at +0xc84 to 0, evt_RunScriptWithCommandline does not.
 - The script log is a ring of 31 entries (evt_ScriptErrorCount wraps to 0 above 0x1e).
-- GOLD uses the twins evt_RunScriptLine (same body) and RunScriptInt (same body as RunScriptInt). They were compared in C only.
+- GOLD uses the twins evt_ParseCommandline (same body) and RunScriptInt (same body as RunScriptInt). They were compared in C only.
 - RunScriptInt is the script command that loads another script, copies the caller's context fields +0x104, +0xc8c and +0xc90 into it and starts it with one integer argument. evt_StartGfxScript loads a script and runs it through this line parser unless cutscene skip mode is on.
 
 ### [Script statement interpreter](machines/events/script-statement-dispatch.md)
 
 - After every handler the loop continues only while the running flag is set. The model returns to fetch unconditionally; a handler that stops the script ends the loop in the real code.
-- After an unknown symbol evt_RequestScriptExit (GOLDTL 0x00428720, RELOC) either enters the exit function, adds the exit bit to the running bit at +0x124 and runs it at once through evt_RunGfxScript in multi step mode (+0xc84 = 2), or, without an exit function or on a second request, frees the slot, which clears +0x124 and ends the loop. In the first case the running bit stays set, so the loop of evt_ExecuteStatements (evt_ExecuteStatements:80-84 and the loop test at evt_ExecuteStatements:86) goes on reading at the text position the nested run left. The model shows that case as yield.
+- After an unknown symbol evt_ExitScript (GOLDTL 0x00428720, RELOC) either enters the exit function, adds the exit bit to the running bit at +0x124 and runs it at once through evt_ExecuteScript in multi step mode (+0xc84 = 2), or, without an exit function or on a second request, frees the slot, which clears +0x124 and ends the loop. In the first case the running bit stays set, so the loop of evt_ParseLine (evt_ParseLine:80-84 and the loop test at evt_ParseLine:86) goes on reading at the text position the nested run left. The model shows that case as yield.
 - Token kinds come from script_token_kinds.h. Integer, float and string tokens (5, 6, 7) at statement level fall into the unknown symbol branch.
-- Delimiter ids are positions in the 5 byte delimiter table filled by evt_InitScriptEngine: 8 is the opening brace, 9 the closing brace, 10 the semicolon.
+- Delimiter ids are positions in the 5 byte delimiter table filled by evt_Open: 8 is the opening brace, 9 the closing brace, 10 the semicolon.
 
 ### [Script step mode](machines/events/script-step-mode.md)
 
 - Without an exit function an exit request frees the script and the mode no longer matters; that case has no transition here.
 - The single step test (+0xc84 == 1) appears in PlayCharacterAni, ecmd_AttachAnim, ecmd_AttachAnimLooped, DropObject, DropObjectLeft, GetUp, ObjectFlight, SitDown, SitDownAtOnce, TakeObject, TakeObjectLeft, the WalkToDummy family, WaitForSample, ZoomOnObject, PlayCharacterAniSound, PlayCharacterAniScript, PlayCharacterAniScriptInt and TakeObjectScript. Only PlayCharacterAni and WaitForSample were read.
 - evt_ExecuteCommand saves the command arguments for the later repeat call only when the mode is 1 and a wait was set, or when the waiting command is ecmd_Sleep.
-- evt_CallScriptFunction (start with arguments) does not reset the mode.
+- evt_RunScriptWithCommandline (start with arguments) does not reset the mode.
 
 ### [Script variable statement](machines/events/script-variable-assignment.md)
 
 - String elements are 0x60 bytes apart; the index is not range checked in this function.
 - The function always returns 0.
-- An = on a variable whose type is not 1, 2, 6 or 7 evaluates no expression; the right side is then read token by token by the statement loop (evt_ParseVariableAssignment:16-30).
-- The type test after an index is not repeated: if the token after the closing bracket is not a delimiter, the switch still reads its number field (evt_ParseVariableAssignment:13-15).
+- An = on a variable whose type is not 1, 2, 6 or 7 evaluates no expression; the right side is then read token by token by the statement loop (evt_ProcessSymbol:16-30).
+- The type test after an index is not repeated: if the token after the closing bracket is not a delimiter, the switch still reads its number field (evt_ProcessSymbol:13-15).
 
 ### [Shop greeting script start](machines/events/shop-intro-script-start.md)
 
 - The path format string is %slocations\%s\Einkauf_%s.esc, read from the binary. The name passed twice is the prototype address plus 1, the name field of the prototype record.
-- The script's field +0xc94 is set to the owner's scene record; evt_RequestScriptExit later resets that record's script id (+0x28) to -1.
-- The result of evt_CallScriptFunction is not checked. If the script fails to parse, has no main or main does not take two parameters, the script id is still written to the owner's scene record and evt_ShopIntroScriptId (evt_StartShopIntroScript:89-91); on a parameter count mismatch the script has already been asked to exit, which frees it when it has no exit function.
+- The script's field +0xc94 is set to the owner's scene record; evt_ExitScript later resets that record's script id (+0x28) to -1.
+- The result of evt_RunScriptWithCommandline is not checked. If the script fails to parse, has no main or main does not take two parameters, the script id is still written to the owner's scene record and evt_ShopIntroScriptId (evt_StartShopIntroScript:89-91); on a parameter count mismatch the script has already been asked to exit, which frees it when it has no exit function.
 - In the non building branch a null object prototype pointer falls back to a zero local; that path formats from address 1 and looks like dead code.
 
 ### [Town chronicle reader](machines/events/history-text-reader.md)

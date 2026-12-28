@@ -28,7 +28,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "evt_LoadGfxScript found LOCATIONS\\KRYPTA\\SEANCE_KRYPTA."
+      "doc": "evt_OpenScript found LOCATIONS\\KRYPTA\\SEANCE_KRYPTA."
     },
     {
       "name": "line",
@@ -58,7 +58,7 @@
       "role": "output",
       "type": "bool",
       "init": 0,
-      "doc": "The script handle is returned to the caller, which later calls evt_RequestScriptExit."
+      "doc": "The script handle is returned to the caller, which later calls evt_ExitScript."
     }
   ],
   "events": [
@@ -141,9 +141,9 @@
         "d2_SetOverlayAnimation",
         "d2_PositionFormWindows",
         "d2_SetForm",
-        "evt_LoadGfxScript",
+        "evt_OpenScript",
         "gm_FindOrAllocHeadSet",
-        "evt_RunScriptLine"
+        "evt_ParseCommandline"
       ],
       "doc": "The incantation screen opens and the crypt scene starts."
     },

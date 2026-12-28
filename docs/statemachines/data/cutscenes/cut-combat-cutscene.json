@@ -354,7 +354,7 @@
       ],
       "calls": [
         "msx_StopAmbientTrack",
-        "evt_LoadGfxScript",
+        "evt_OpenScript",
         "evt_RunScript",
         "evt_WaitAndCancelScript",
         "cut_CleanupCombatScene"

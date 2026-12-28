@@ -228,8 +228,8 @@ int gm_SendCannonVolleys(
 	unsigned int a7
 );
 int d3_SpawnPhysicsParticle(Particle* o, Vec3* pos, Vec3* dir, float speed, float b, float a);
-int evt_LoadGfxScript(const char* name);
-int evt_CallScriptFunction(int h, int a, int b, int c, int d, int e);
+int evt_OpenScript(const char* name);
+int evt_RunScriptWithCommandline(int h, int a, int b, int c, int d, int e);
 int sb_PlayPrioritizedVoice(char* bank, const char* name, int prio, int loop, int pan, int vol, int a);
 int d2_CreateElement(int x, int y, int resourceId);
 #if defined(REBREW_GOLD)
@@ -1658,25 +1658,25 @@ void d2_FireKanone(Emitter* emitter, char* building)
 		return;
 	}
 	if (barrels == 3) {
-		script_right = evt_LoadGfxScript("LOCATIONS\\DOMIZIL\\KANONE1.esc");
-		script_left = evt_LoadGfxScript("LOCATIONS\\DOMIZIL\\KANONE1.esc");
-		script_top = evt_LoadGfxScript("LOCATIONS\\DOMIZIL\\KANONE1.esc");
-		evt_CallScriptFunction(script_right, 4, right_x, right_y, right_z, emitter->frame2);
-		evt_CallScriptFunction(script_left, 4, left_x, left_y, left_z, emitter->frame2);
-		evt_CallScriptFunction(script_top, 4, top_x, top_y, top_z, emitter->frame2);
+		script_right = evt_OpenScript("LOCATIONS\\DOMIZIL\\KANONE1.esc");
+		script_left = evt_OpenScript("LOCATIONS\\DOMIZIL\\KANONE1.esc");
+		script_top = evt_OpenScript("LOCATIONS\\DOMIZIL\\KANONE1.esc");
+		evt_RunScriptWithCommandline(script_right, 4, right_x, right_y, right_z, emitter->frame2);
+		evt_RunScriptWithCommandline(script_left, 4, left_x, left_y, left_z, emitter->frame2);
+		evt_RunScriptWithCommandline(script_top, 4, top_x, top_y, top_z, emitter->frame2);
 		sb_PlayPrioritizedVoice(0, "Explosion", 1, 1, 0x3f, 0x7f, 0);
 		return;
 	}
 	if (barrels == 2) {
-		script_right = evt_LoadGfxScript("LOCATIONS\\DOMIZIL\\KANONE1.esc");
-		script_left = evt_LoadGfxScript("LOCATIONS\\DOMIZIL\\KANONE1.esc");
-		evt_CallScriptFunction(script_right, 4, right_x, right_y, right_z, emitter->frame1);
-		evt_CallScriptFunction(script_left, 4, left_x, left_y, left_z, emitter->frame1);
+		script_right = evt_OpenScript("LOCATIONS\\DOMIZIL\\KANONE1.esc");
+		script_left = evt_OpenScript("LOCATIONS\\DOMIZIL\\KANONE1.esc");
+		evt_RunScriptWithCommandline(script_right, 4, right_x, right_y, right_z, emitter->frame1);
+		evt_RunScriptWithCommandline(script_left, 4, left_x, left_y, left_z, emitter->frame1);
 		sb_PlayPrioritizedVoice(0, "Explosion", 2, 1, 0x3f, 0x7f, 0);
 		return;
 	}
-	script_right = evt_LoadGfxScript("LOCATIONS\\DOMIZIL\\KANONE1.esc");
-	evt_CallScriptFunction(script_right, 4, right_x, right_y, right_z, emitter->frame0);
+	script_right = evt_OpenScript("LOCATIONS\\DOMIZIL\\KANONE1.esc");
+	evt_RunScriptWithCommandline(script_right, 4, right_x, right_y, right_z, emitter->frame0);
 	sb_PlayPrioritizedVoice(0, "Explosion", 3, 1, 0x3f, 0x7f, 0);
 }
 

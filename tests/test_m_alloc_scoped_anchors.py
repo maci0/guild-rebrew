@@ -78,7 +78,7 @@ EXPECTED = {
         ]
     },
     "Units/script/script.c": {
-        "evt_AllocVariable": [
+        "evt_AllocVar": [
             ("GOLD", "0x00428eb0"),
             ("GOLDTL", "0x00427740"),
             ("GOLDDETL", "0x004221a0"),

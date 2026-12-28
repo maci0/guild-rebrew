@@ -73,7 +73,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "evt_FindScriptById(+0xb4) returns a script tagged 0x68427244."
+      "doc": "evt_FindById(+0xb4) returns a script tagged 0x68427244."
     },
     {
       "name": "announced",
@@ -297,8 +297,8 @@
         "performing = 0"
       ],
       "calls": [
-        "evt_FindScriptById",
-        "evt_RequestScriptExit",
+        "evt_FindById",
+        "evt_ExitScript",
         "gm_AddTime"
       ],
       "doc": "It is 20:00 and the bard stops performing. Asks the bard script to exit, due time = now + 10 minutes, action_state = 3 written directly.",
@@ -315,8 +315,8 @@
       "calls": [
         "gm_GetBardEventEntry",
         "d3_SelectSceneContext",
-        "evt_LoadGfxScript",
-        "evt_CallScriptFunction",
+        "evt_OpenScript",
+        "evt_RunScriptWithCommandline",
         "d3_FreeEventGfxSlot"
       ],
       "doc": "Loads barde_create.esc in scene context 0, tags it 0x68427244, stores its id in +0xb4 and calls script function 1 with the bard entry's f_8. Due time = now + 5 minutes.",

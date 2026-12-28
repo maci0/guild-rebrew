@@ -258,11 +258,11 @@ extern int gm_AllEntitiesControllable;
 extern char d3_CurrentSeason;
 int d3t_InflateGroup(int);
 int sb_PlayByName(int, int, int, int, int, int, int);
-int evt_FindScriptById(int);
-int evt_LoadGfxScript(char*);
-void evt_CallScriptFunction(int, int, ...);
-int evt_RequestScriptExit(int);
-void evt_RunGfxScript(int);
+int evt_FindById(int);
+int evt_OpenScript(char*);
+void evt_RunScriptWithCommandline(int, int, ...);
+int evt_ExitScript(int);
+void evt_ExecuteScript(int);
 void d3q_AddObjectTree(int, int);
 void d3r_World(char*, char*, float*);
 int rd_ConnectBuildingToSupermap(int sceneObjectArg, int typeIdArg);
@@ -2428,9 +2428,9 @@ void gm_HandleHausbau(char* action_record)
 			neighbor_building_or_anchor = (unsigned char*)
 				d3_FindSceneObject((char*) *(int*) (command_id_or_scene_selection + 0x61), 0x100, 0, "dummy_TUER");
 			if (state_or_stage_result && *(int*) (state_or_stage_result + 0x218) != 1 && neighbor_building_or_anchor) {
-				object_or_script_handle = evt_LoadGfxScript((char*) ((int) "SpecialEvents\\Hausbau.esc"));
+				object_or_script_handle = evt_OpenScript((char*) ((int) "SpecialEvents\\Hausbau.esc"));
 				if (object_or_script_handle) {
-					evt_CallScriptFunction(
+					evt_RunScriptWithCommandline(
 						object_or_script_handle,
 						4,
 						neighbor_building_or_anchor,
@@ -2440,7 +2440,7 @@ void gm_HandleHausbau(char* action_record)
 					);
 					*(int*) (object_or_script_handle + 0x104) = 0;
 					*(int*) (object_or_script_handle + 0xc8c) = 1;
-					evt_RunGfxScript(object_or_script_handle);
+					evt_ExecuteScript(object_or_script_handle);
 				}
 				((HE_ACTION_RECORD*) buildAction)->f_d0.u8[0] = ((HE_ACTION_RECORD*) buildAction)->f_d0.u8[0] + 1;
 			}
@@ -2556,8 +2556,8 @@ void gm_HandleHausbau(char* action_record)
 				stage_count_or_loop_cursor++;
 			} while (stage_count_or_loop_cursor < 0x100);
 			if (command_id_or_scene_selection && state_or_stage_result &&
-				(object_or_script_handle = evt_LoadGfxScript((char*) ((int) "SpecialEvents\\Hausbau_2.esc"))) != 0) {
-				evt_CallScriptFunction(
+				(object_or_script_handle = evt_OpenScript((char*) ((int) "SpecialEvents\\Hausbau_2.esc"))) != 0) {
+				evt_RunScriptWithCommandline(
 					object_or_script_handle,
 					3,
 					state_or_stage_result,
@@ -2567,7 +2567,7 @@ void gm_HandleHausbau(char* action_record)
 				*(int*) (object_or_script_handle + 0xc8c) = 1;
 				*(int*) (object_or_script_handle + 0x104) = 0;
 				((HE_ACTION_RECORD*) buildAction)->f_bc = *(int*) (object_or_script_handle + 0x100);
-				evt_RunGfxScript(object_or_script_handle);
+				evt_ExecuteScript(object_or_script_handle);
 			}
 			d3_SelectSceneContext(savedContext, 1);
 		}
@@ -2591,9 +2591,9 @@ void gm_HandleHausbau(char* action_record)
 			float sphere_radius;
 			d3_SelectSceneContext(0, 1);
 			if (((HE_ACTION_RECORD*) buildAction)->f_bc != -1) {
-				state_or_stage_result = evt_FindScriptById(((HE_ACTION_RECORD*) buildAction)->f_bc);
+				state_or_stage_result = evt_FindById(((HE_ACTION_RECORD*) buildAction)->f_bc);
 				if (state_or_stage_result) {
-					evt_RequestScriptExit(state_or_stage_result);
+					evt_ExitScript(state_or_stage_result);
 				}
 				((HE_ACTION_RECORD*) buildAction)->f_bc = -1;
 			}
@@ -2651,9 +2651,9 @@ void gm_HandleHausbau(char* action_record)
 						&sphere_radius
 					)) {
 					expanded_sphere_radius = (sphere_radius * 1.8);
-					state_or_stage_result = evt_LoadGfxScript((char*) ((int) "Effekte/geb_bauen.esc"));
+					state_or_stage_result = evt_OpenScript((char*) ((int) "Effekte/geb_bauen.esc"));
 					if (state_or_stage_result) {
-						evt_CallScriptFunction(
+						evt_RunScriptWithCommandline(
 							state_or_stage_result,
 							6,
 							(int) position_delta_or_sphere_center[0],
@@ -2798,9 +2798,9 @@ void gm_HandleHausbau(char* action_record)
 		gm_ResolveEntityById((void**) &construction_building, 0, 0, ((HE_ACTION_RECORD*) buildAction)->f_b8);
 		d3_SelectSceneContext(0, 1);
 		if (((HE_ACTION_RECORD*) buildAction)->f_bc != -1) {
-			state_or_stage_result = evt_FindScriptById(((HE_ACTION_RECORD*) buildAction)->f_bc);
+			state_or_stage_result = evt_FindById(((HE_ACTION_RECORD*) buildAction)->f_bc);
 			if (state_or_stage_result) {
-				evt_RequestScriptExit(state_or_stage_result);
+				evt_ExitScript(state_or_stage_result);
 			}
 			((HE_ACTION_RECORD*) buildAction)->f_bc = -1;
 		}

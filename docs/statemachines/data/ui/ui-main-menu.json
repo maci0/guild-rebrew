@@ -249,7 +249,7 @@
       "calls": [
         "main_PumpWindowMessages",
         "ctr_Update",
-        "evt_ResetCurrentContextId",
+        "evt_Reset",
         "d2_StartScreenFade"
       ],
       "doc": "The old picture fades to black before the menu is built. The last key scancode is cleared; d2_DialogCloseRequested, main_QuitRequested and main_ExitGameLoopFlag are not written here.",

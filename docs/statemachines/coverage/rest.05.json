@@ -795,7 +795,7 @@
       "PlayCharacterAniScript",
       "PlayCharacterAniScriptInt",
       "PlayCharacterAniSound",
-      "ch_RunAnimationScript"
+      "ecmd_runscript"
     ],
     "verdict": "part-of",
     "machine": "script-command-call",

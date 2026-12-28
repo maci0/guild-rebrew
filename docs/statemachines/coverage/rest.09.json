@@ -232,7 +232,7 @@
   {
     "functions": ["ecmd_AttachAnimLoopedToAll"],
     "verdict": "stateless",
-    "reason": "Scene script command that copies two names and two ints into a query and runs d3_AttachMatchingAnimation over every object of the active scene."
+    "reason": "Scene script command that copies two names and two ints into a query and runs ecmd_AttachAnimLoopedToAllHelper over every object of the active scene."
   },
   {
     "functions": ["ecmd_CameraFlight2"],
@@ -796,7 +796,7 @@
     "reason": "Scene visitor that lists up to 512 objects whose name contains a search string."
   },
   {
-    "functions": ["d3_CollectMatchingSubObjects"],
+    "functions": ["ch_GetRndDummyHelper"],
     "verdict": "stateless",
     "reason": "Scene visitor that lists up to 32 objects whose name contains a search string."
   },

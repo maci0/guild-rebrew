@@ -1576,7 +1576,6 @@ Game functions cited as the source of a machine.
 | `d3_AttachAnimationToContext` | [Animation slot node follow window](machines/engine3d/d3-anim-slot-node-follow.md) | source | EXACT |
 | `d3_AttachAnimationToContext` | [Blended mesh of an animated model](machines/engine3d/d3-blended-mesh-lifecycle.md) | source | EXACT |
 | `d3_AttachAnimationToContext` | [Model animation slot playback](machines/engine3d/d3-anim-slot-playback.md) | source | EXACT |
-| `d3_AttachMatchingAnimation` | [Animation stream preload and attach](machines/engine3d/d3-anim-stream-preload.md) | source | EXACT |
 | `d3_AttachModelPart` | [Cached AGF model reference count](machines/engine3d/d3-cached-model-refcount.md) | source | EXACT |
 | `d3_BeginScenePass` | [3D engine overview](machines/engine3d/engine3d-overview.md) | source | EXACT |
 | `d3_BeginScenePass` | [All systems of the game](machines/app/game-systems.md) | source | EXACT |
@@ -1969,6 +1968,7 @@ Game functions cited as the source of a machine.
 | `ecmd_AttachAnim` | [Missions, scripts and debug keys](machines/game-rules/map-game-rules-missions.md) | source | EXACT |
 | `ecmd_AttachAnim` | [Script command ecmd_AttachAnim wait](machines/game-rules/script-attach-anim-wait.md) | source | EXACT |
 | `ecmd_AttachAnimLooped` | [Script command ecmd_AttachAnim wait](machines/game-rules/script-attach-anim-wait.md) | source | EXACT |
+| `ecmd_AttachAnimLoopedToAllHelper` | [Animation stream preload and attach](machines/engine3d/d3-anim-stream-preload.md) | source | EXACT |
 | `ecmd_PreloadAnim` | [Animation stream preload and attach](machines/engine3d/d3-anim-stream-preload.md) | source | EXACT |
 | `ecmd_PreloadAnim` | [Scene objects](machines/engine3d/map-engine3d-objects.md) | source | EXACT |
 | `ecmd_SetBlocked` | [Scene object supermap flags (GOLD)](machines/engine3d/d3-object-supermap-flags.md) | source | EXACT |
@@ -1986,45 +1986,46 @@ Game functions cited as the source of a machine.
 | `err_Init` | [Log and error handler lifecycle](machines/runtime/runtime-err-handler-lifecycle.md) | source | EXACT |
 | `eval_ObjektPreis2Credits` | [Buildings, goods and the market](machines/game-rules/map-game-rules-economy.md) | source | EXACT |
 | `eval_ObjektPreis2Credits` | [Object base price cache](machines/game-rules/objekt-price-cache.md) | source | EXACT |
-| `evt_CallScriptFunction` | [Script start line](machines/events/script-run-line.md) | native | EXACT |
 | `evt_ClearScriptFlowState` | [Script step mode](machines/events/script-step-mode.md) | source | EXACT |
-| `evt_CloseAllScripts` | [Event script slot lifecycle](machines/events/script-slot-lifecycle.md) | source | EXACT |
 | `evt_EnterFunction` | [Script call frame stack](machines/events/script-call-frame-stack.md) | source | EXACT |
 | `evt_EnterFunction` | [Script call frame stack](machines/events/script-call-frame-stack.md) | source | EXACT |
-| `evt_EvaluateExpression` | [Script expression evaluator](machines/events/script-expression-eval.md) | source | EXACT |
-| `evt_EvaluateExpression` | [Script expression evaluator](machines/events/script-expression-eval.md) | source | EXACT |
 | `evt_ExecuteCommand` | [Script engine command call](machines/events/script-command-call.md) | source | EXACT |
-| `evt_ExecuteStatements` | [Event script slot lifecycle](machines/events/script-slot-lifecycle.md) | source | EXACT |
-| `evt_ExecuteStatements` | [Script keyword dispatch](machines/events/script-keyword-dispatch.md) | source | EXACT |
-| `evt_ExecuteStatements` | [Script statement interpreter](machines/events/script-statement-dispatch.md) | source | EXACT |
-| `evt_InitScriptEngine` | [All systems of the game](machines/app/game-systems.md) | native | EXACT |
-| `evt_InitScriptEngine` | [Event script slot lifecycle](machines/events/script-slot-lifecycle.md) | native | EXACT |
-| `evt_InitScriptEngine` | [Event scripts overview](machines/events/events-overview.md) | native | EXACT |
-| `evt_InitScriptEngine` | [Script expression evaluator](machines/events/script-expression-eval.md) | native | EXACT |
-| `evt_InitScriptEngine` | [Script keyword dispatch](machines/events/script-keyword-dispatch.md) | native | EXACT |
-| `evt_InvokeExternalCommand` | [Event script slot lifecycle](machines/events/script-slot-lifecycle.md) | source | EXACT |
-| `evt_InvokeExternalCommand` | [Script engine command call](machines/events/script-command-call.md) | source | EXACT |
-| `evt_ParseVariableAssignment` | [Script variable statement](machines/events/script-variable-assignment.md) | source | EXACT |
-| `evt_ParseWhile` | [Script keyword dispatch](machines/events/script-keyword-dispatch.md) | source | EXACT |
-| `evt_PopCallFrame` | [Script call frame stack](machines/events/script-call-frame-stack.md) | source | EXACT |
-| `evt_RequestScriptExit` | [Ending waiting gfx scripts](machines/cutscenes/cut-evt-script-exit.md) | source | EXACT |
-| `evt_RequestScriptExit` | [Event script slot lifecycle](machines/events/script-slot-lifecycle.md) | source | EXACT |
-| `evt_RequestScriptExit` | [Script step mode](machines/events/script-step-mode.md) | source | EXACT |
+| `evt_ExecuteScript` | [Event script slot lifecycle](machines/events/script-slot-lifecycle.md) | source | EXACT |
+| `evt_ExecuteScript` | [Script step mode](machines/events/script-step-mode.md) | source | EXACT |
+| `evt_ExecuteScripts` | [Event script slot lifecycle](machines/events/script-slot-lifecycle.md) | source | EXACT |
+| `evt_ExitFunction` | [Script call frame stack](machines/events/script-call-frame-stack.md) | source | EXACT |
+| `evt_ExitScript` | [Ending waiting gfx scripts](machines/cutscenes/cut-evt-script-exit.md) | source | EXACT |
+| `evt_ExitScript` | [Event script slot lifecycle](machines/events/script-slot-lifecycle.md) | source | EXACT |
+| `evt_ExitScript` | [Script step mode](machines/events/script-step-mode.md) | source | EXACT |
+| `evt_FreeAllScripts` | [Event script slot lifecycle](machines/events/script-slot-lifecycle.md) | source | EXACT |
+| `evt_Open` | [All systems of the game](machines/app/game-systems.md) | native | EXACT |
+| `evt_Open` | [Event script slot lifecycle](machines/events/script-slot-lifecycle.md) | native | EXACT |
+| `evt_Open` | [Event scripts overview](machines/events/events-overview.md) | native | EXACT |
+| `evt_Open` | [Script expression evaluator](machines/events/script-expression-eval.md) | native | EXACT |
+| `evt_Open` | [Script keyword dispatch](machines/events/script-keyword-dispatch.md) | native | EXACT |
+| `evt_ParseCommandline` | [Script start line](machines/events/script-run-line.md) | source | EXACT |
+| `evt_ParseCommandline` | [Script start line](machines/events/script-run-line.md) | source | EXACT |
+| `evt_ParseExpression` | [Script expression evaluator](machines/events/script-expression-eval.md) | source | EXACT |
+| `evt_ParseExpression` | [Script expression evaluator](machines/events/script-expression-eval.md) | source | EXACT |
+| `evt_ParseLine` | [Event script slot lifecycle](machines/events/script-slot-lifecycle.md) | source | EXACT |
+| `evt_ParseLine` | [Script keyword dispatch](machines/events/script-keyword-dispatch.md) | source | EXACT |
+| `evt_ParseLine` | [Script statement interpreter](machines/events/script-statement-dispatch.md) | source | EXACT |
+| `evt_ProcessElse` | [Script keyword dispatch](machines/events/script-keyword-dispatch.md) | source | EXACT |
+| `evt_ProcessSymbol` | [Script variable statement](machines/events/script-variable-assignment.md) | source | EXACT |
+| `evt_ProcessWhile` | [Script keyword dispatch](machines/events/script-keyword-dispatch.md) | source | EXACT |
+| `evt_ReenterCommand` | [Event script slot lifecycle](machines/events/script-slot-lifecycle.md) | source | EXACT |
+| `evt_ReenterCommand` | [Script engine command call](machines/events/script-command-call.md) | source | EXACT |
 | `evt_ReturnFromFunction` | [Script call frame stack](machines/events/script-call-frame-stack.md) | source | EXACT |
 | `evt_ReturnFromFunction` | [Script keyword dispatch](machines/events/script-keyword-dispatch.md) | source | EXACT |
-| `evt_RunGfxScript` | [Event script slot lifecycle](machines/events/script-slot-lifecycle.md) | source | EXACT |
-| `evt_RunGfxScript` | [Script step mode](machines/events/script-step-mode.md) | source | EXACT |
 | `evt_RunScript` | [Event script slot lifecycle](machines/events/script-slot-lifecycle.md) | source | EXACT |
 | `evt_RunScript` | [Script start line](machines/events/script-run-line.md) | source | EXACT |
 | `evt_RunScript` | [Script step mode](machines/events/script-step-mode.md) | source | EXACT |
-| `evt_RunScriptLine` | [Script start line](machines/events/script-run-line.md) | source | EXACT |
-| `evt_RunScriptLine` | [Script start line](machines/events/script-run-line.md) | source | EXACT |
+| `evt_RunScriptWithCommandline` | [Script start line](machines/events/script-run-line.md) | native | EXACT |
 | `evt_SetScriptFlowState1` | [Script step mode](machines/events/script-step-mode.md) | source | EXACT |
 | `evt_SetScriptFlowState2` | [Script step mode](machines/events/script-step-mode.md) | source | EXACT |
 | `evt_StartGfxScript` | [Script start line](machines/events/script-run-line.md) | source | EXACT |
 | `evt_StartShopIntroScript` | [Event scripts overview](machines/events/events-overview.md) | source | EXACT |
 | `evt_StartShopIntroScript` | [Shop greeting script start](machines/events/shop-intro-script-start.md) | source | EXACT |
-| `evt_TrySkipIfFalseBlock` | [Script keyword dispatch](machines/events/script-keyword-dispatch.md) | source | EXACT |
 | `Exit` | [Server thread lifecycle (Init, Exit)](machines/server/server-thread-lifecycle.md) | source | EXACT |
 | `FadeMasterVolume` | [Music master volume fade](machines/audio/music-master-fade.md) | source | EXACT |
 | `FadeMasterVolume` | [Sound and music overview](machines/audio/audio-overview.md) | source | EXACT |
@@ -3177,7 +3178,6 @@ Game functions cited as the source of a machine.
 | `PrepareFloorWater` | [Floor tile water build](machines/runtime/runtime-d3-floor-water-prepare.md) | native | EXACT |
 | `PrepareFloorWater` | [Runtime services overview](machines/runtime/runtime-overview.md) | native | EXACT |
 | `PrepFloorAlloc` | [Floor geometry dirty bit](machines/engine3d/d3-floor-geometry-dirty.md) | source | RELOC |
-| `ProcessActiveContexts` | [Event script slot lifecycle](machines/events/script-slot-lifecycle.md) | source | EXACT |
 | `ProcessSendData` | [Server outgoing command queue of a slot](machines/server/server-outgoing-queue.md) | source | EXACT |
 | `ProcessSendData` | [Server packet send framing](machines/server/server-send-framing.md) | source | EXACT |
 | `PushErrorContext` | [Error context stack](machines/runtime/runtime-err-context-stack.md) | source | EXACT |

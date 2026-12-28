@@ -198,7 +198,7 @@
   {
     "functions": ["ecmd_FindScript"],
     "verdict": "stateless",
-    "reason": "Script command wrapper around evt_FindScriptByName."
+    "reason": "Script command wrapper around evt_FindScript."
   },
   {
     "functions": ["FindStraftatIndexById", "gm_CollectFrequentCrimeTargets"],
@@ -262,7 +262,7 @@
     "reason": "Script command that starts a flight animation of an object along up to five named waypoints and parks itself in the script's wait field +0xc60 while the camera flight runs or in single step mode."
   },
   {
-    "functions": ["PlayEntitySound"],
+    "functions": ["ecmd_playsound"],
     "verdict": "stateless",
     "reason": "Prepares the voice named at +0x130 of the command and plays it at the character's scene object with range 3000 inside a building floor, else 1000."
   },

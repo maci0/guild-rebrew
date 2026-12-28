@@ -281,7 +281,7 @@
       ],
       "calls": [
         "evt_LoadScript",
-        "evt_CallScriptFunction",
+        "evt_RunScriptWithCommandline",
         "gm_AddTime"
       ],
       "doc": "If the building scene is the current 3D context, loads Ernten_start_<plant>_<building>.esc and stores its id in +0xb4. Otherwise sets +0xc0 to -1. Next call after 1 second.",
@@ -305,9 +305,9 @@
         "script_running = in_scene"
       ],
       "calls": [
-        "evt_RequestScriptExit",
+        "evt_ExitScript",
         "evt_LoadScript",
-        "evt_CallScriptFunction",
+        "evt_RunScriptWithCommandline",
         "gm_AddTime"
       ],
       "doc": "Stops the start script if +0xb4 is not -1, loads Ernten_end_<plant>_<building>.esc when in scene. Next call after 10 minutes.",

@@ -199,8 +199,8 @@
       "to": "s1",
       "event": "tick",
       "calls": [
-        "evt_FindScriptById",
-        "evt_RequestScriptExit",
+        "evt_FindById",
+        "evt_ExitScript",
         "he_AssignActionSlot"
       ],
       "doc": "Requests exit of the running script if there is one, then he_AssignActionSlot(0, 0, index, 0) clears the assigned action.",

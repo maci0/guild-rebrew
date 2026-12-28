@@ -5,10 +5,10 @@
   "parent": "script-slot-lifecycle",
   "subsystem": "events",
   "kind": "dispatcher",
-  "summary": "evt_RunScriptLine starts a loaded script from a text line of arguments. The line is split on spaces into at most the tokens it finds; tokens whose first character is a digit become integers through atoi, all others (also a leading minus sign) stay text. With no argument the script starts through evt_RunScript, with one to seven through evt_CallScriptFunction, which checks the count against the parameters of main.",
+  "summary": "evt_ParseCommandline starts a loaded script from a text line of arguments. The line is split on spaces into at most the tokens it finds; tokens whose first character is a digit become integers through atoi, all others (also a leading minus sign) stay text. With no argument the script starts through evt_RunScript, with one to seven through evt_RunScriptWithCommandline, which checks the count against the parameters of main.",
   "sources": [
     {
-      "function": "evt_RunScriptLine",
+      "function": "evt_ParseCommandline",
       "module": "GOLDTL",
       "va": "0x004284d0",
       "basis": "source"
@@ -20,7 +20,7 @@
       "basis": "source"
     },
     {
-      "function": "evt_CallScriptFunction",
+      "function": "evt_RunScriptWithCommandline",
       "module": "GOLDTL",
       "va": "0x00428340",
       "basis": "native"
@@ -38,7 +38,7 @@
       "basis": "source"
     },
     {
-      "function": "evt_RunScriptLine",
+      "function": "evt_ParseCommandline",
       "module": "GOLD",
       "va": "0x00429c40",
       "basis": "source"
@@ -65,7 +65,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "evt_ParseScript accepted the script text."
+      "doc": "evt_PreparseScript accepted the script text."
     },
     {
       "name": "has_main",
@@ -115,7 +115,7 @@
     {
       "id": "failed",
       "label": "Not started",
-      "doc": "The script did not parse or has no main. Missing main is logged as No entrypoint(main) found. A parse failure frees the script on the evt_RunScript path (evt_RunScript:10) but not on the evt_CallScriptFunction path (0x0042835e returns 0 with no free).",
+      "doc": "The script did not parse or has no main. Missing main is logged as No entrypoint(main) found. A parse failure frees the script on the evt_RunScript path (evt_RunScript:10) but not on the evt_RunScriptWithCommandline path (0x0042835e returns 0 with no free).",
       "kind": "final"
     },
     {
@@ -137,26 +137,26 @@
       "to": "ignored",
       "guard": "argc > 7",
       "doc": "Lines with eight or more tokens are dropped without a message.",
-      "src": "evt_RunScriptLine:67"
+      "src": "evt_ParseCommandline:67"
     },
     {
       "from": "split",
       "to": "check",
       "calls": [
         "evt_RunScript",
-        "evt_CallScriptFunction"
+        "evt_RunScriptWithCommandline"
       ],
       "doc": "Zero tokens start main without arguments; one to seven pass the converted values on.",
-      "src": "evt_RunScriptLine:42"
+      "src": "evt_ParseCommandline:42"
     },
     {
       "from": "check",
       "to": "failed",
       "guard": "!parse_ok || !has_main",
       "calls": [
-        "evt_ParseScript",
-        "evt_FindDefinition",
-        "evt_LogScriptError"
+        "evt_PreparseScript",
+        "evt_FindFunction",
+        "evt_ScriptError"
       ],
       "returns": "0",
       "doc": "A broken script or one without main cannot start.",
@@ -167,8 +167,8 @@
       "to": "rejected",
       "guard": "argc > 0 && argc != main_argc",
       "calls": [
-        "evt_LogScriptError",
-        "evt_RequestScriptExit"
+        "evt_ScriptError",
+        "evt_ExitScript"
       ],
       "returns": "0",
       "doc": "The caller passed the wrong number of arguments. The log gets Wrong parameter count and the script is ended, running any exit function it has.",
@@ -189,10 +189,10 @@
     }
   ],
   "notes": [
-    "Native check of evt_CallScriptFunction (GOLDTL 0x00428340): the branch order is null script, parse failure, missing main, count mismatch, argument copy loop with type tests 6, 1 and 2, evt_EnterFunction, or al,1 on the flags. It agrees with the C body.",
-    "evt_RunScript (no arguments) does not compare a parameter count; the guard argc > 0 on the rejected branch reflects that. evt_RunScript also resets the step mode at +0xc84 to 0, evt_CallScriptFunction does not.",
+    "Native check of evt_RunScriptWithCommandline (GOLDTL 0x00428340): the branch order is null script, parse failure, missing main, count mismatch, argument copy loop with type tests 6, 1 and 2, evt_EnterFunction, or al,1 on the flags. It agrees with the C body.",
+    "evt_RunScript (no arguments) does not compare a parameter count; the guard argc > 0 on the rejected branch reflects that. evt_RunScript also resets the step mode at +0xc84 to 0, evt_RunScriptWithCommandline does not.",
     "The script log is a ring of 31 entries (evt_ScriptErrorCount wraps to 0 above 0x1e).",
-    "GOLD uses the twins evt_RunScriptLine (same body) and RunScriptInt (same body as RunScriptInt). They were compared in C only.",
+    "GOLD uses the twins evt_ParseCommandline (same body) and RunScriptInt (same body as RunScriptInt). They were compared in C only.",
     "RunScriptInt is the script command that loads another script, copies the caller's context fields +0x104, +0xc8c and +0xc90 into it and starts it with one integer argument. evt_StartGfxScript loads a script and runs it through this line parser unless cutscene skip mode is on."
   ]
 }

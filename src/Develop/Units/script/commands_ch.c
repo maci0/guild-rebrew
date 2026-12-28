@@ -50,8 +50,8 @@ void d3_SetObjectPosition(void*, float*);
 int ch_PlayAnimation(char* e, char* name, int param);
 SOUND_VOICE* sb_GetHandle(int a, int b);
 char* ch_ActionCallback(char*, void (*)(), unsigned char, int, ...);
-EVT_SCRIPT_RECORD* evt_LoadGfxScript(const char* name);
-void evt_CallScriptFunction(char*, int, int);
+EVT_SCRIPT_RECORD* evt_OpenScript(const char* name);
+void evt_RunScriptWithCommandline(char*, int, int);
 int ch_FindCharacter(int);
 int ch_TakeObject(char* e, char* name, char* src, int param);
 int ch_TakeObjectLeft(char* e, char* name, char* src, int param);
@@ -83,7 +83,7 @@ char* CreateCharacter(char** resource, float* x, float* y, float* z)
 	position[2] = *z;
 	character = ch_Load(*resource, position);
 	if (character == 0) {
-		evt_LogScriptError(
+		evt_ScriptError(
 			evt_CurrentScript,
 			*(int*) (evt_CurrentScript + 0x118),
 			"CreateCharacter(): Could not load character"
@@ -109,7 +109,7 @@ char* CreateCharacterAtDummy(char** file, char** dummy, char** name)
 	float pos[4];
 
 	if (*dummy == 0) {
-		evt_LogScriptError(
+		evt_ScriptError(
 			evt_CurrentScript,
 			*(int*) (evt_CurrentScript + 0x118),
 			"CreateCharacterAtDummy(): invalid dummy"
@@ -131,7 +131,7 @@ char* CreateCharacterAtDummy(char** file, char** dummy, char** name)
 		((CH_CHARACTER_RECORD*) ch)->f_30 = *(int*) (evt_CurrentScript + 0x104);
 	}
 	else {
-		evt_LogScriptError(
+		evt_ScriptError(
 			evt_CurrentScript,
 			*(int*) (evt_CurrentScript + 0x118),
 			"CreateCharacterAtDummy(): Could not load character"
@@ -170,7 +170,7 @@ int WalkToDummy(char** character, char** dummy)
 			}
 		}
 		else {
-			evt_LogScriptError(
+			evt_ScriptError(
 				evt_CurrentScript,
 				*(int*) &(((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.p),
 				"WalkToDummy(): invalid character or dummy"
@@ -192,7 +192,7 @@ int WalkToDummyRotate(char** character, char** dummy)
 		return 0;
 	}
 	if (*dummy == 0 || *character == 0) {
-		evt_LogScriptError(
+		evt_ScriptError(
 			evt_CurrentScript,
 			*(int*) (evt_CurrentScript + 0x118),
 			"WalkToDummyRotate(): invalid character or dummy"
@@ -224,7 +224,7 @@ int WalkToDummyRotateVerified(char** character, char** dummy, int* range)
 		return 0;
 	}
 	if (*dummy == 0 || *character == 0) {
-		evt_LogScriptError(
+		evt_ScriptError(
 			evt_CurrentScript,
 			*(int*) (evt_CurrentScript + 0x118),
 			"WalkToDummyRotateVerified(): invalid character or dummy"
@@ -232,7 +232,7 @@ int WalkToDummyRotateVerified(char** character, char** dummy, int* range)
 		return 0;
 	}
 	if (DummyBlocked(dummy, range)) {
-		evt_LogScriptError(
+		evt_ScriptError(
 			evt_CurrentScript,
 			*(int*) (evt_CurrentScript + 0x118),
 			"WalkToDummyRotateVerified(): dummy blocked"
@@ -258,7 +258,7 @@ int WalkToDummyVerified(char** character, char** dummy, int* range)
 		return 0;
 	}
 	if (*dummy == 0 || *character == 0) {
-		evt_LogScriptError(
+		evt_ScriptError(
 			evt_CurrentScript,
 			*(int*) (evt_CurrentScript + 0x118),
 			"WalkToDummyVerified(): invalid character or dummy"
@@ -266,11 +266,7 @@ int WalkToDummyVerified(char** character, char** dummy, int* range)
 		return 0;
 	}
 	if (DummyBlocked(dummy, range)) {
-		evt_LogScriptError(
-			evt_CurrentScript,
-			*(int*) (evt_CurrentScript + 0x118),
-			"WalkToDummyVerified(): dummy blocked"
-		);
+		evt_ScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "WalkToDummyVerified(): dummy blocked");
 		return 0;
 	}
 	ch_WalkToDummy(*character, *dummy);
@@ -291,7 +287,7 @@ int PlayCharacterAni(char** character, char** name, int* param)
 		return 0;
 	}
 	if (*character == 0) {
-		evt_LogScriptError(
+		evt_ScriptError(
 			evt_CurrentScript,
 			*(int*) (evt_CurrentScript + 0x118),
 			"PlayCharacterAni(): invalid character or dummy"
@@ -307,7 +303,7 @@ int PlayCharacterAni(char** character, char** name, int* param)
 
 /* ADDRESS: GOLDDETL 0x0040bc90 */
 /* ADDRESS: GOLDDE 0x0040bf60 */
-void PlayEntitySound(char* cmd)
+void ecmd_playsound(char* cmd)
 {
 	char* e;
 	SOUND_VOICE* r;
@@ -342,14 +338,14 @@ int PlayCharacterAniSound(char** ch, char** ani, int* kind, unsigned char* level
 		return 0;
 	}
 	if (*ch == 0) {
-		evt_LogScriptError(
+		evt_ScriptError(
 			evt_CurrentScript,
 			*(int*) &(((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.p),
 			"PlayCharacterAniSound(): invalid character"
 		);
 		return 1;
 	}
-	task = ch_ActionCallback(*ch, (void (*)()) PlayEntitySound, *level, 0x2e, *kind);
+	task = ch_ActionCallback(*ch, (void (*)()) ecmd_playsound, *level, 0x2e, *kind);
 	if (task != 0) {
 		strcpy(task + 0xf0, *ani);
 		strcpy(task + 0x130, *sound);
@@ -365,11 +361,11 @@ int PlayCharacterAniSound(char** ch, char** ani, int* kind, unsigned char* level
 /* ADDRESS: GOLDTL 0x0040cfb0 */
 /* ADDRESS: GOLDDETL 0x0040bdc0 */
 /* ADDRESS: GOLDDE 0x0040c090 */
-void ch_RunAnimationScript(char* task)
+void ecmd_runscript(char* task)
 {
 	EVT_SCRIPT_RECORD* script;
 
-	script = evt_LoadGfxScript(task + 0x90);
+	script = evt_OpenScript(task + 0x90);
 	if (script != 0) {
 		evt_RunScript((char*) script);
 		script->f_104 = *(int*) (task + 0x17c);
@@ -394,17 +390,17 @@ int PlayCharacterAniScript(char** ch, char** script, int* kind, unsigned char* l
 		return 0;
 	}
 	if (*ch == 0) {
-		evt_LogScriptError(
+		evt_ScriptError(
 			evt_CurrentScript,
 			*(int*) &(((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.p),
 			"PlayCharacterAniScript(): invalid character"
 		);
 		return 1;
 	}
-	task = ch_ActionCallback(*ch, ch_RunAnimationScript, *level, 0x2e, *kind);
+	task = ch_ActionCallback(*ch, ecmd_runscript, *level, 0x2e, *kind);
 	if (task != 0) {
 		if (strlen(*script) >= 0x5f) {
-			evt_LogScriptError(
+			evt_ScriptError(
 				evt_CurrentScript,
 				*(int*) &(((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.p),
 				"PlayCharacterAniScript(): script name too long"
@@ -423,13 +419,13 @@ int PlayCharacterAniScript(char** ch, char** script, int* kind, unsigned char* l
 
 /* ADDRESS: GOLDDETL 0x0040bf00 */
 /* ADDRESS: GOLDDE 0x0040c1d0 */
-void ch_RunQueuedAniScript(char* task)
+void ecmd_runscript_int(char* task)
 {
 	char* script;
 
-	script = evt_LoadGfxScript(task + 0x90);
+	script = evt_OpenScript(task + 0x90);
 	if (script != 0) {
-		evt_CallScriptFunction(script, 1, *(int*) (task + 0x180));
+		evt_RunScriptWithCommandline(script, 1, *(int*) (task + 0x180));
 		*(int*) (script + 0x104) = *(int*) (task + 0x17c);
 	}
 }
@@ -452,14 +448,14 @@ int PlayCharacterAniScriptInt(char** ch, char** script, int* kind, unsigned char
 		return 0;
 	}
 	if (*ch == 0) {
-		evt_LogScriptError(
+		evt_ScriptError(
 			evt_CurrentScript,
 			*(int*) &(((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.p),
 			"PlayCharacterAniScriptInt(): invalid character"
 		);
 		return 1;
 	}
-	task = ch_ActionCallback(*ch, ch_RunQueuedAniScript, *level, 0x2e, *kind);
+	task = ch_ActionCallback(*ch, ecmd_runscript_int, *level, 0x2e, *kind);
 	if (task != 0) {
 		if (strlen(*script) >= 0x5f) {
 			err_Inform("PlayCharacterAniScript(): script name too long");
@@ -486,7 +482,7 @@ int GetCharacterHandle(int* character_name)
 	character_handle = ch_FindCharacter(*character_name);
 	if (character_handle == 0) {
 		sprintf(error_message, "GetCharacterHandle(): character '%s' not found", *character_name);
-		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), error_message);
+		evt_ScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), error_message);
 	}
 	return character_handle;
 }
@@ -503,11 +499,11 @@ int TakeObject(char** character, char** name, int* param, char** src)
 		return 0;
 	}
 	if (*character == 0) {
-		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "TakeObject(): Invalid character");
+		evt_ScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "TakeObject(): Invalid character");
 		return 1;
 	}
 	if (*src == 0) {
-		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "TakeObject(): Invalid dummy");
+		evt_ScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "TakeObject(): Invalid dummy");
 		return 1;
 	}
 	ch_TakeObject(*character, *name, *src, *param);
@@ -529,15 +525,11 @@ int TakeObjectLeft(char** character, char** name, int* param, char** src)
 		return 0;
 	}
 	if (*character == 0) {
-		evt_LogScriptError(
-			evt_CurrentScript,
-			*(int*) (evt_CurrentScript + 0x118),
-			"TakeObjectLeft(): Invalid character"
-		);
+		evt_ScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "TakeObjectLeft(): Invalid character");
 		return 1;
 	}
 	if (*src == 0) {
-		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "TakeObjectLeft(): Invalid dummy");
+		evt_ScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "TakeObjectLeft(): Invalid dummy");
 		return 1;
 	}
 	ch_TakeObjectLeft(*character, *name, *src, *param);
@@ -560,7 +552,7 @@ int TakeObjectScript(char** ch, char** ani, int* kind, char** dummy, unsigned ch
 		return 0;
 	}
 	if (*ch == 0) {
-		evt_LogScriptError(
+		evt_ScriptError(
 			evt_CurrentScript,
 			*(int*) (evt_CurrentScript + 0x118),
 			"TakeObjectScript(): Invalid character"
@@ -568,10 +560,10 @@ int TakeObjectScript(char** ch, char** ani, int* kind, char** dummy, unsigned ch
 		return 1;
 	}
 	if (*dummy == 0) {
-		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "TakeObjectScript(): Invalid dummy");
+		evt_ScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "TakeObjectScript(): Invalid dummy");
 		return 1;
 	}
-	task = ch_ActionCallback(*ch, ch_RunAnimationScript, *level, 0x31, *kind);
+	task = ch_ActionCallback(*ch, ecmd_runscript, *level, 0x31, *kind);
 	if (task != 0) {
 		strcpy(task + 0xf0, *ani);
 		if (*dummy != 0 && *(D3_OBJECT_DRAW_DATA**) (*dummy + 0x1ec) != 0 &&
@@ -604,7 +596,7 @@ int GiveObject(int* character, int* model_name)
 int DropObject(char** character, char** name, int* param, char** scene_object_name)
 {
 	if (*character == 0) {
-		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "DropObject(): Invalid character");
+		evt_ScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "DropObject(): Invalid character");
 		return 1;
 	}
 	if (*scene_object_name != 0 && !d3_FindSceneObject(0, 0x40, *scene_object_name, 0)) {
@@ -629,11 +621,7 @@ int DropObject(char** character, char** name, int* param, char** scene_object_na
 int DropObjectLeft(char** character, char** name, int* param, char** scene_object_name)
 {
 	if (*character == 0) {
-		evt_LogScriptError(
-			evt_CurrentScript,
-			*(int*) (evt_CurrentScript + 0x118),
-			"DropObjectLeft(): Invalid character"
-		);
+		evt_ScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "DropObjectLeft(): Invalid character");
 		return 1;
 	}
 	if (*scene_object_name != 0 && !d3_FindSceneObject(0, 0x40, *scene_object_name, 0)) {
@@ -664,7 +652,7 @@ int SitDown(char** character, char** animation_name)
 		return 0;
 	}
 	if (*character == 0) {
-		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "SitDown(): Invalid character");
+		evt_ScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "SitDown(): Invalid character");
 		return 1;
 	}
 	ch_SitDown(*character, *animation_name);
@@ -687,7 +675,7 @@ int SitDownAtOnce(char** character, char** animation_name)
 		return 0;
 	}
 	if (*character == 0) {
-		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "SitDown(): Invalid character");
+		evt_ScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "SitDown(): Invalid character");
 		return 1;
 	}
 	action = ch_SitDown(*character, *animation_name);
@@ -712,7 +700,7 @@ int GetUp(char** character, int* animation_name)
 		return 0;
 	}
 	if (*character == 0) {
-		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "GetUp(): Invalid character");
+		evt_ScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "GetUp(): Invalid character");
 		return 1;
 	}
 	ch_GetUp(*character, *animation_name);
@@ -730,7 +718,7 @@ int GetUp(char** character, int* animation_name)
 int SetCharacterCamera(char** ch, char** view)
 {
 	if (*ch == 0) {
-		evt_LogScriptError(
+		evt_ScriptError(
 			evt_CurrentScript,
 			*(int*) (evt_CurrentScript + 0x118),
 			"SetCharacterCamera(): Invalid character"
@@ -759,7 +747,7 @@ int SetCharacterCamera(char** ch, char** view)
 int MoveCharacterCamera(char** character, char** view, int* mode)
 {
 	if (*character == 0) {
-		evt_LogScriptError(
+		evt_ScriptError(
 			evt_CurrentScript,
 			*(int*) &(((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.p),
 			"MoveCharacterCamera(): Invalid character"
@@ -789,7 +777,7 @@ int PreloadAnimation(void** objectRef, int* motion_name_1, int* motion_name_2, i
 
 	object = *objectRef;
 	if (object == 0) {
-		evt_LogScriptError(
+		evt_ScriptError(
 			evt_CurrentScript,
 			*(int*) (evt_CurrentScript + 0x118),
 			"PreloadAnimation(): Invalid character"
@@ -815,7 +803,7 @@ int CharacterIdle(int** charakter_argument)
 
 	if (*charakter_argument == 0) {
 		g = *(void**) ((char*) &evt_CurrentScript);
-		evt_LogScriptError(g, *(int*) ((char*) g + 0x118), "CharacterIdle(): Invalid character");
+		evt_ScriptError(g, *(int*) ((char*) g + 0x118), "CharacterIdle(): Invalid character");
 		return 0;
 	}
 	return *(*charakter_argument + 0x128 / 4) == 0;
@@ -829,7 +817,7 @@ int StopCharacter(void* actorRef)
 
 	actor = *(void**) actorRef;
 	if (actor == 0) {
-		evt_LogScriptError(
+		evt_ScriptError(
 			((int*) evt_CurrentScript),
 			*(int*) ((char*) ((int*) evt_CurrentScript) + 0x118),
 			"StopCharacter(): Invalid character"
@@ -851,7 +839,7 @@ int KillCharacterAnimations(char** target)
 
 	p = *target;
 	if (p == 0) {
-		evt_LogScriptError(
+		evt_ScriptError(
 			evt_CurrentScript,
 			*(int*) (evt_CurrentScript + 0x118),
 			"DeleteCharacterAnimations(): Invalid character"
@@ -881,7 +869,7 @@ char* DummyBlocked(char** dummy, int* range)
 
 	blocking_character = 0;
 	if (*dummy == 0) {
-		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "DummyBlocked(): invalid dummy");
+		evt_ScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "DummyBlocked(): invalid dummy");
 		return 0;
 	}
 	slot_index = 0;
@@ -937,7 +925,7 @@ int LookAtCharacter(char** character, char** target_character)
 	char* actor;
 
 	if (*character == 0 || *target_character == 0) {
-		evt_LogScriptError(
+		evt_ScriptError(
 			evt_CurrentScript,
 			*(int*) (evt_CurrentScript + 0x118),
 			"LookAtCharacter(): invalid dest- or targetcharacter"
@@ -965,7 +953,7 @@ int LookAtObject(char** character, char** target_object)
 	float yaw_degrees;
 
 	if (*character == 0 || *target_object == 0) {
-		evt_LogScriptError(
+		evt_ScriptError(
 			evt_CurrentScript,
 			*(int*) (evt_CurrentScript + 0x118),
 			"LookAtObject(): invalid dest- or targetobject"
@@ -987,7 +975,7 @@ int SetCharacterToDummy(char** character, char** dummy)
 	float position[4];
 
 	if (*character == 0 || *dummy == 0) {
-		evt_LogScriptError(
+		evt_ScriptError(
 			evt_CurrentScript,
 			*(int*) (evt_CurrentScript + 0x118),
 			"SetCharacterToDummy(): invalid character or dummy"
@@ -1015,7 +1003,7 @@ int CharacterSitting(char** object)
 
 	p = (unsigned char*) *object;
 	if (p == 0) {
-		evt_LogScriptError(
+		evt_ScriptError(
 			*(void**) &evt_CurrentScript,
 			*(int*) &(((EVT_SCRIPT_RECORD*) ((char*) *(void**) &evt_CurrentScript))->skript_text_zeiger.p),
 			"CharacterSitting(): invalid character"
@@ -1038,7 +1026,7 @@ int GetCharacterSubObjectHandle(char** character, int* selector)
 
 	p = *character;
 	if (p == 0) {
-		evt_LogScriptError(
+		evt_ScriptError(
 			*(void**) &evt_CurrentScript,
 			*(int*) &(((EVT_SCRIPT_RECORD*) ((char*) *(void**) &evt_CurrentScript))->skript_text_zeiger.p),
 			"GetCharacterSubObjectHandle(): invalid character"
@@ -1064,7 +1052,7 @@ int SetLowPoly(char** target, int* on)
 
 	if (*target == 0) {
 		script = *(void**) ((char*) &evt_CurrentScript);
-		evt_LogScriptError(script, *(int*) ((char*) script + 0x118), "SetLowPoly(): invalid character or dummy");
+		evt_ScriptError(script, *(int*) ((char*) script + 0x118), "SetLowPoly(): invalid character or dummy");
 		return 1;
 	}
 	if (*on != 0) {
@@ -1108,7 +1096,7 @@ int SetCharacterTransperancy(char** character, unsigned char* transparency)
 	int scene_object;
 
 	if (*character == 0) {
-		evt_LogScriptError(
+		evt_ScriptError(
 			evt_CurrentScript,
 			*(int*) (evt_CurrentScript + 0x118),
 			"PlayCharacterAni(): invalid character or dummy"
@@ -1137,7 +1125,7 @@ int CharacterSitsDown(char** object)
 
 	p = (unsigned char*) *object;
 	if (p == 0) {
-		evt_LogScriptError(
+		evt_ScriptError(
 			*(void**) &evt_CurrentScript,
 			*(int*) &(((EVT_SCRIPT_RECORD*) ((char*) *(void**) &evt_CurrentScript))->skript_text_zeiger.p),
 			"CharacterSitsDown(): invalid character"
@@ -1160,7 +1148,7 @@ int FindInCharacterName(char** character, int* needle)
 
 	p = *character;
 	if (p == 0) {
-		evt_LogScriptError(
+		evt_ScriptError(
 			*(void**) &evt_CurrentScript,
 			*(int*) &(((EVT_SCRIPT_RECORD*) ((char*) *(void**) &evt_CurrentScript))->skript_text_zeiger.p),
 			"FindInCharacterName(): invalid character"

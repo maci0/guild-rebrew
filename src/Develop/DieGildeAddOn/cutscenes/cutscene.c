@@ -108,8 +108,8 @@ unsigned short* gm_StartFilteredEntitySearch(int, ...);
 char* cut_getrandseed(void);
 void gfx_Clear();
 void d3_BlendSceneLightingPreset(int, int, float, int);
-void* evt_FindScriptById(int);
-void* evt_LoadGfxScript();
+void* evt_FindById(int);
+void* evt_OpenScript();
 int gm_FindPlayerById(int);
 int gm_GetSeason(int*);
 int gm_ff_Objekt();
@@ -1239,8 +1239,8 @@ char* cut_FindCutsceneById(int);
 #if defined(REBREW_GOLD)
 char* cut_getrandseed(void);
 void d3_BlendSceneLightingPreset(int, int, float, int);
-void* evt_FindScriptById(int);
-void* evt_LoadGfxScript();
+void* evt_FindById(int);
+void* evt_OpenScript();
 int gm_FindPlayerById(int);
 int gm_GetSeason(int*);
 int gm_ff_Objekt();
@@ -5710,7 +5710,7 @@ int cut_PlayEventScript(const char* a)
 
 	p = 0;
 	if (cut_SkipMode == 0) {
-		p = (void*) evt_LoadGfxScript(a);
+		p = (void*) evt_OpenScript(a);
 		if (p != 0) {
 			evt_RunScript(p);
 			return p->f_100;
@@ -5721,7 +5721,7 @@ int cut_PlayEventScript(const char* a)
 
 /* --- evt_StartGfxScript.c --- */
 
-void evt_RunScriptLine(char*, int);
+void evt_ParseCommandline(char*, int);
 
 /* ADDRESS: GOLDDETL 0x004d0ea0 */
 /* ADDRESS: GOLDDE 0x004e2c30 */
@@ -5730,9 +5730,9 @@ int evt_StartGfxScript(const char* scriptPath, const char* args)
 	char* p;
 
 	if (cut_SkipMode == 0) {
-		p = evt_LoadGfxScript(scriptPath);
+		p = evt_OpenScript(scriptPath);
 		if (p != 0) {
-			evt_RunScriptLine((char*) p, (int) args);
+			evt_ParseCommandline((char*) p, (int) args);
 			return *(int*) (p + 0x100);
 		}
 	}
@@ -5746,7 +5746,7 @@ int evt_StartGfxScript(const char* scriptPath, const char* args)
 void cut_WaitForScript(int scriptId)
 {
 	if (cut_SkipMode == 0 && main_RunFrameLoop(0, cut_EventLoopFlags | 0x8000) != 0) {
-		while (evt_FindScriptById(scriptId) != 0 && main_RunFrameLoop(0, cut_EventLoopFlags | 0x8000) != 0) {
+		while (evt_FindById(scriptId) != 0 && main_RunFrameLoop(0, cut_EventLoopFlags | 0x8000) != 0) {
 		}
 	}
 }
@@ -5764,7 +5764,7 @@ int cut_WaitForScriptOrInput(int id, void* cb, int* arg)
 		return 0;
 	}
 	do {
-		if (evt_FindScriptById(id) == 0) {
+		if (evt_FindById(id) == 0) {
 			return 0;
 		}
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
@@ -5784,14 +5784,14 @@ int cut_WaitForScriptOrInput(int id, void* cb, int* arg)
 void cut_WaitForScriptExit(int script_id)
 {
 	if (cut_SkipMode == 0 && main_RunFrameLoop(0, 0x79706) != 0) {
-		while (evt_FindScriptById(script_id) != 0 && main_RunFrameLoop(0, 0x79706) != 0) {
+		while (evt_FindById(script_id) != 0 && main_RunFrameLoop(0, 0x79706) != 0) {
 		}
 	}
 }
 
 /* --- evt_StopScriptIfActive.c --- */
 
-void evt_RequestScriptExit(void*);
+void evt_ExitScript(void*);
 
 /* ADDRESS: GOLDDETL 0x004d1000 */
 /* ADDRESS: GOLDDE 0x004e2d90 */
@@ -5802,9 +5802,9 @@ void evt_StopScriptIfActive(int scriptId)
 	if (*(int*) ((char*) &cut_SkipMode) != 0) {
 		return;
 	}
-	p = (void*) evt_FindScriptById(scriptId);
+	p = (void*) evt_FindById(scriptId);
 	if (p != 0) {
-		evt_RequestScriptExit(p);
+		evt_ExitScript(p);
 	}
 }
 
@@ -5829,7 +5829,7 @@ int cut_ExitPendingEvtScripts(void)
 	for (i = 0; i < 128; i++) {
 		o = &((Obj*) evt_ScriptSlots)[i];
 		if (o->id != -1 && (o->flags & 1) != 0 && o->state == -2) {
-			evt_RequestScriptExit(o);
+			evt_ExitScript(o);
 		}
 	}
 	return 0;
@@ -6054,9 +6054,9 @@ void cut_CleanupCutscene(void)
 		return;
 	}
 	if (cut_SceneScriptId != -1) {
-		w = evt_FindScriptById(cut_SceneScriptId);
+		w = evt_FindById(cut_SceneScriptId);
 		if (w != 0) {
-			evt_RequestScriptExit(w);
+			evt_ExitScript(w);
 		}
 	}
 	if (((char*) d3_ActiveScene) != 0) {
@@ -6066,16 +6066,15 @@ void cut_CleanupCutscene(void)
 		}
 	}
 	if (evt_LastGfxScriptId != -1) {
-		for (w = evt_FindScriptById(evt_LastGfxScriptId); w != 0 && (w[0x124] & 1) != 0;
-			 w = evt_FindScriptById(evt_LastGfxScriptId)) {
+		for (w = evt_FindById(evt_LastGfxScriptId); w != 0 && (w[0x124] & 1) != 0;
+			 w = evt_FindById(evt_LastGfxScriptId)) {
 			main_RunFrameLoop(0, cut_EventLoopFlags | 0x80);
 		}
 	}
 	cut_ExitPendingEvtScripts();
 	cut_WaitForPendingScripts();
 	if (cut_SceneScriptId != -1) {
-		for (w = evt_FindScriptById(cut_SceneScriptId); w != 0 && (w[0x124] & 1) != 0;
-			 w = evt_FindScriptById(cut_SceneScriptId)) {
+		for (w = evt_FindById(cut_SceneScriptId); w != 0 && (w[0x124] & 1) != 0; w = evt_FindById(cut_SceneScriptId)) {
 			main_RunFrameLoop(0, cut_EventLoopFlags | 0x80);
 		}
 	}

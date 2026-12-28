@@ -416,8 +416,8 @@ void d3_SetObjectVisible(char*, int);
 void d2_ShowStatusBanner(char*);
 unsigned char d3_SetSubtreeVisible(int, unsigned char);
 int main_RunFrameLoop(int, int);
-int evt_FindScriptById(int);
-void evt_RequestScriptExit(int);
+int evt_FindById(int);
+void evt_ExitScript(int);
 void d2_CloseWindow(int);
 char d3_GetObjectScreenRect(void*, int*);
 int d2_CreateWindow(int, int, int, int, int);
@@ -475,7 +475,7 @@ extern int ch_FindUnblocked(void*, float*, float*, int, int, int*, int*, int, in
 extern int d3r_WorldNormal(void*, float*, float*);
 extern void d3_SetObjectAngle(void*, float*);
 unsigned short gm_RandomMod(int);
-char* evt_LoadGfxScript(char*);
+char* evt_OpenScript(char*);
 int gm_AccumulateTyped2(char* entity);
 int cm_RequestMoveCredits(int destination_entity_id, int source_entity_id, char slot_kind, int amount);
 float gm_GetSeasonPrice(int id, unsigned char a);
@@ -1622,14 +1622,14 @@ void evt_WaitAndCancelScript(int id)
 			if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0 || io_LastKeyCode != 0) {
 				break;
 			}
-			if (evt_FindScriptById(id) == 0) {
+			if (evt_FindById(id) == 0) {
 				return;
 			}
 		} while (main_RunFrameLoop(0, 0x7d6c6) != 0);
 	}
-	r = evt_FindScriptById(id);
+	r = evt_FindById(id);
 	if (r != 0) {
-		evt_RequestScriptExit(r);
+		evt_ExitScript(r);
 	}
 	ctr_ClearMouseButtons();
 }
@@ -4058,7 +4058,7 @@ void cut_RunGfxCutscene(void)
 	hud_State.main_LoopFlags = 0x7d6c6;
 	d3_UpdateWeatherAndSkyBlend();
 	d3_UpdateDaylightPhase(((char*) &gm_ClockTimestampNow));
-	p = evt_LoadGfxScript("cutscenes\\kampf\\Kampf_Intro_Fluege.esc");
+	p = evt_OpenScript("cutscenes\\kampf\\Kampf_Intro_Fluege.esc");
 	if (p != 0) {
 		evt_RunScript(p);
 		evt_WaitAndCancelScript(*(int*) (p + 0x100));
@@ -4077,7 +4077,7 @@ void cut_RunCombatFlightOutro(void)
 	}
 	hud_State.main_LoopFlags = 0x7d6c6;
 	d2_SuppressOverlay = 1;
-	p = evt_LoadGfxScript("cutscenes\\kampf\\Kampf_outro_flug.esc");
+	p = evt_OpenScript("cutscenes\\kampf\\Kampf_outro_flug.esc");
 	if (p != 0) {
 		evt_RunScript(p);
 		evt_WaitAndCancelScript(*(int*) (p + 0x100));

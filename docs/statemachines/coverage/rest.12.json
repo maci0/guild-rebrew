@@ -257,16 +257,16 @@
     "reason": "Script command that copies x, y, z into an object's position and calls d3_SetObjectPosition, logging a script error for a null handle."
   },
   {
-    "functions": ["evt_AllocVariable"],
+    "functions": ["evt_AllocVar"],
     "verdict": "part-of",
     "machine": "script-slot-lifecycle",
     "reason": "Appends a variable record (type 1, 2, 6 or 7) with a zeroed data block to the script's variable table and increments the count at +0x114 while a script is parsed."
   },
   {
-    "functions": ["evt_ParseVarDecl"],
+    "functions": ["evt_AllocGlobalVars"],
     "verdict": "part-of",
     "machine": "script-slot-lifecycle",
-    "reason": "Parses one declaration while evt_ParseScript loads a script: a plain or initialized variable, a function header (records its body start) or an array, adding new symbols with evt_AllocVariable."
+    "reason": "Parses one declaration while evt_PreparseScript loads a script: a plain or initialized variable, a function header (records its body start) or an array, adding new symbols with evt_AllocVar."
   },
   {
     "functions": ["gm_AllocAmbientAnimals"],

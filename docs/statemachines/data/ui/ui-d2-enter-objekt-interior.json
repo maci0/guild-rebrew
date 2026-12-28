@@ -429,7 +429,7 @@
       "event": "ready",
       "calls": [
         "d2_ClearStatusTextSlots",
-        "evt_RequestScriptExit",
+        "evt_ExitScript",
         "evt_WaitForScriptExit",
         "d3_DeflateUniverse",
         "d3_SelectSceneContext",

@@ -1218,7 +1218,7 @@
     "reason": "Runs the object reload callback twice over the active scene (count, then reload), reloads the texture surfaces and relights the scene."
   },
   {
-    "functions": ["d3_RemoveAnimationIfNameContains"],
+    "functions": ["ecmd_DetachAnimFromAllHelper"],
     "verdict": "stateless",
     "reason": "Visit callback that removes the object's animations when its name contains the given text."
   },

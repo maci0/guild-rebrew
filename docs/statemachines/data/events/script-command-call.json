@@ -5,7 +5,7 @@
   "parent": "script-statement-dispatch",
   "subsystem": "events",
   "kind": "sequence",
-  "summary": "evt_ExecuteCommand calls a registered engine command from a script. It evaluates one expression per declared parameter, converts each by type, checks the closing parenthesis and calls the C function with pointers to the values. A command that wants to wait stores itself in the script's wait field; the script then repeats the call through evt_InvokeExternalCommand on later steps until the command stops asking.",
+  "summary": "evt_ExecuteCommand calls a registered engine command from a script. It evaluates one expression per declared parameter, converts each by type, checks the closing parenthesis and calls the C function with pointers to the values. A command that wants to wait stores itself in the script's wait field; the script then repeats the call through evt_ReenterCommand on later steps until the command stops asking.",
   "stateVar": "script +0xc60 (waiting function) and +0xc5c (waiting command descriptor)",
   "sources": [
     {
@@ -15,7 +15,7 @@
       "basis": "source"
     },
     {
-      "function": "evt_InvokeExternalCommand",
+      "function": "evt_ReenterCommand",
       "module": "GOLDTL",
       "va": "0x00429490",
       "basis": "source"
@@ -81,7 +81,7 @@
     },
     {
       "id": "tick",
-      "label": "evt_InvokeExternalCommand(script)",
+      "label": "evt_ReenterCommand(script)",
       "doc": "A later engine step finds the wait field set and calls the command again."
     }
   ],
@@ -117,9 +117,9 @@
       "event": "call",
       "guard": "argc > 0 && !paren_ok",
       "calls": [
-        "evt_EvaluateExpression",
-        "evt_LogScriptError",
-        "evt_RequestScriptExit"
+        "evt_ParseExpression",
+        "evt_ScriptError",
+        "evt_ExitScript"
       ],
       "returns": "0",
       "doc": "Too many or too few arguments in the script. The log gets Expecting ')' with a hint about the parameter count.",
@@ -130,7 +130,7 @@
       "to": "invoke",
       "event": "call",
       "calls": [
-        "evt_EvaluateExpression"
+        "evt_ParseExpression"
       ],
       "doc": "The arguments are ready: integers and floats as 32 bit values, a byte as the low byte of a union whose upper three bytes are not cleared (evt_ExecuteCommand:29), strings copied into 0x60 byte buffers. The function is called with one pointer per argument.",
       "src": "evt_ExecuteCommand:49"
@@ -149,7 +149,7 @@
       "from": "invoke",
       "to": "waiting",
       "guard": "wants_wait",
-      "doc": "A command set the wait field outside single step mode and is not Sleep. Neither the arguments nor the descriptor are saved, so +0xc5c keeps its old value (0 after a finished or freshly reset call) and evt_InvokeExternalCommand, called by evt_RunGfxScript while +0xc60 is set, reads the descriptor through it. Whether any command sets the wait field in this case was not traced.",
+      "doc": "A command set the wait field outside single step mode and is not Sleep. Neither the arguments nor the descriptor are saved, so +0xc5c keeps its old value (0 after a finished or freshly reset call) and evt_ReenterCommand, called by evt_ExecuteScript while +0xc60 is set, reads the descriptor through it. Whether any command sets the wait field in this case was not traced.",
       "src": "evt_ExecuteCommand:79"
     },
     {
@@ -165,7 +165,7 @@
       "event": "tick",
       "guard": "wants_wait",
       "doc": "The repeat call set the wait field again: still busy. The descriptor is kept for the next step.",
-      "src": "evt_InvokeExternalCommand:65"
+      "src": "evt_ReenterCommand:65"
     },
     {
       "from": "waiting",
@@ -175,7 +175,7 @@
         "args_saved = 0"
       ],
       "doc": "The repeat call left the wait field clear: done. Saved string copies are freed, the argument slots zeroed and the script continues.",
-      "src": "evt_InvokeExternalCommand:59"
+      "src": "evt_ReenterCommand:59"
     }
   ],
   "notes": [

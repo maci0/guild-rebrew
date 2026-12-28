@@ -47,7 +47,7 @@ int FindInCharacterName(char** character, int* needle);
 void ecmd_ch_Open(void);
 
 #ifndef REBREW_SERVER
-void ch_RunAnimationScript(char* task);
+void ecmd_runscript(char* task);
 #endif
 
 #endif

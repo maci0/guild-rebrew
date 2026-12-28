@@ -565,13 +565,13 @@ int d3q_Create(int, int, int, int);
 void gm_UpdateBuildingSmokeEffect(char*);
 char* gm_FindCityItemHolder(int id);
 void init_LoadObjektScene(int object_type);
-void* evt_LoadGfxScript(char* name);
+void* evt_OpenScript(char* name);
 void SelectTextureSet(char* record, int target, char mode, int flag);
 int gm_FindBuildingOwner(void*);
 VFS_FILE* vfs_TFindFileAndDir(char*, VFS_DIR*, VFS_DIR**);
 int evt_LoadScript(char*);
-int evt_FindScriptById(int);
-void evt_RequestScriptExit(int);
+int evt_FindById(int);
+void evt_ExitScript(int);
 void* sb_GetHandle(int, char*);
 int d3snd_AttachSoundH(void*, void*, int, float);
 int d3snd_Play(int, int, int, int);
@@ -604,13 +604,13 @@ int tb_FunctionPaused(int);
 void tb_PauseFunction(int, int);
 int d3sm_CreateMap(Device*, int, int);
 int gm_GetEntityUiFlags(int a, char* table, char* record, int mode);
-int evt_CallScriptFunction(void* handle, int a, ...);
+int evt_RunScriptWithCommandline(void* handle, int a, ...);
 #else
 int main_RunFrameLoop(void*, int);
 char* d2_StartScreenFade(int left, int top, int width, int height, int textureName, int duration_ticks, int fade_flags);
 void d3_EnumObjectsUniverse(int scene, int node, int flags, void* callback, void* context);
 int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short* object, int actor);
-int evt_CallScriptFunction(char* handle, int a, ...);
+int evt_RunScriptWithCommandline(char* handle, int a, ...);
 int init_AllocateGebaeudeSceneSlot(unsigned char* e);
 void d3snd_StopSceneObjectSfxVoice(int record);
 #endif
@@ -4393,9 +4393,9 @@ void d3_UpdateBuildingSlotVisibility(char* record)
 						break;
 					}
 					scaled = (value * 1.5);
-					handle = evt_LoadGfxScript("Effekte/upgrade2.esc");
+					handle = evt_OpenScript("Effekte/upgrade2.esc");
 					if (handle != 0) {
-						evt_CallScriptFunction(
+						evt_RunScriptWithCommandline(
 							handle,
 							6,
 							(int) buf[0],
@@ -4624,9 +4624,9 @@ void d3_UpdateBuildingSlotVisibility(char* record)
 
 				if (d3t_GetObjectRadius(record, d3_ActiveCamera, buf, &value)) {
 					scaled = (value * 1.5);
-					handle = evt_LoadGfxScript("Effekte/upgrade2.esc");
+					handle = evt_OpenScript("Effekte/upgrade2.esc");
 					if (handle != 0) {
-						evt_CallScriptFunction(
+						evt_RunScriptWithCommandline(
 							handle,
 							6,
 							(int) buf[0],
@@ -4765,12 +4765,12 @@ found:
 	if (script_file_or_instance) {
 		owner_prototype_or_script = *(int*) (*(int*) (context_character + 0x184) + 0x28);
 		if (owner_prototype_or_script != -1) {
-			owner_prototype_or_script = evt_FindScriptById(owner_prototype_or_script);
+			owner_prototype_or_script = evt_FindById(owner_prototype_or_script);
 			if (owner_prototype_or_script) {
-				evt_RequestScriptExit(owner_prototype_or_script);
+				evt_ExitScript(owner_prototype_or_script);
 			}
 		}
-		evt_CallScriptFunction(
+		evt_RunScriptWithCommandline(
 			(void*) (char*) script_file_or_instance,
 			2,
 			*(int*) (context_character + 0x184),
@@ -5576,9 +5576,9 @@ void d3_CleanupBuildingScene(void)
 	d3_MaxLightingUpdateVerts = 0x400;
 	d3_MaxGeometryUpdateVerts = 0x40;
 	if (evt_ShopIntroScriptId != -1) {
-		p = (char*) evt_FindScriptById(evt_ShopIntroScriptId);
+		p = (char*) evt_FindById(evt_ShopIntroScriptId);
 		if (p != 0) {
-			evt_RequestScriptExit((int) p);
+			evt_ExitScript((int) p);
 			evt_WaitForScriptExit(*(int*) (p + 0x100));
 			evt_ShopIntroScriptId = -1;
 		}

@@ -472,8 +472,8 @@ void d2_InitPlayerBar(char*, int);
 int cm_SendCopyEntityData(void*);
 int gv_CanHireGraveyardWorker(int, int*);
 char* cm_GetCommandResult(int);
-int evt_LoadGfxScript(char*);
-void evt_CallScriptFunction(int, int, char*);
+int evt_OpenScript(char*);
+void evt_RunScriptWithCommandline(int, int, char*);
 int gm_ff_Objekt(int, int, ...);
 int d2_CheckOwnerBlocked(int);
 int he_StartHandlungSearch(int, int, int, int, int);
@@ -494,14 +494,14 @@ void d2_SetValueGaugeLabel(int, int);
 #endif
 int d2_CheckActionBlocker(int, int);
 char* gm_FindOrAllocHeadSet(int, int);
-void evt_RunScriptLine(int, char*);
+void evt_ParseCommandline(int, char*);
 int sb_IsSamplePlaying(int);
 unsigned short gm_RandomMod(int);
 unsigned short* gm_FindMostWantedCrimeTarget(void* actor, int cap, int* out, int* out_count);
 float gm_RandomFloat01(void);
 void gm_IncreaseEntityStat(ENTITY_RECORD*, int);
 void cm_RequestMoveCredits(int, int, unsigned char, int);
-void evt_RequestScriptExit(char*);
+void evt_ExitScript(char*);
 void gm_CheckEntityObjectSlots(ENTITY_RECORD*, int, struct offer*, struct level*);
 int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 int d3snd_PlaySoundEffect(int, int, char*, int);
@@ -533,7 +533,7 @@ void d2_OpenMeisterbriefDialog(char*);
 int gm_GetSeason(pos14_7f4c00*);
 int gm_MapBuildingCatToGuildSlot(int);
 char* gm_FindBuildingOwner(int);
-int evt_FindScriptById(int);
+int evt_FindById(int);
 
 #if !defined(REBREW_GOLD)
 void d2_PopulateBuildingSlotList(char* building, DialogState* st, unsigned int type);
@@ -1840,8 +1840,8 @@ int d2_ShowFriedhofGehilfenDialog(int building, Req_d2_ShowFriedhofGehilfenDialo
 					p = cm_GetCommandResult(h);
 					if (p != 0) {
 						sprintf(line, "sp_%u", *(int*) (p + 4));
-						id = evt_LoadGfxScript("LOCATIONS\\FRIEDHOF\\Gehilfen_erschaffen_FRIEDHOF.esc");
-						evt_CallScriptFunction(id, 1, line);
+						id = evt_OpenScript("LOCATIONS\\FRIEDHOF\\Gehilfen_erschaffen_FRIEDHOF.esc");
+						evt_RunScriptWithCommandline(id, 1, line);
 					}
 					result = 1;
 					d2_DialogCloseRequested = 1;
@@ -2345,7 +2345,7 @@ char* d2_RunSeance(char* unused, char* scriptSubjectArg)
 	d2_SetOverlayAnimation(0, 0);
 	d2_PositionFormWindows(w, 1);
 	d2_SetForm(w, 0);
-	h = evt_LoadGfxScript("LOCATIONS\\KRYPTA\\SEANCE_KRYPTA.esc");
+	h = evt_OpenScript("LOCATIONS\\KRYPTA\\SEANCE_KRYPTA.esc");
 	if (h != 0) {
 		subjectFields = &((S58*) scriptSubjectArg)->x48;
 		p = gm_FindOrAllocHeadSet(
@@ -2363,7 +2363,7 @@ char* d2_RunSeance(char* unused, char* scriptSubjectArg)
 			q = gm_FindOrAllocHeadSet(subjectFields[1], 0);
 		}
 		sprintf(text, "%s %s", p + 4, q + 4);
-		evt_RunScriptLine(h, text);
+		evt_ParseCommandline(h, text);
 	}
 	k = sbs_IsInitialized();
 	i = 0;
@@ -2505,7 +2505,7 @@ void d2_RunSeanceDialog(char* e, char* res)
 	} while (main_RunFrameLoop((int) d2_RunSeanceDialog, 0x777c7) != 0);
 	d2_DestroyForm(h);
 	if (m != 0) {
-		evt_RequestScriptExit(m);
+		evt_ExitScript(m);
 	}
 }
 
@@ -2590,7 +2590,7 @@ void d2_RunSeanceTreasureDialog(char* e, char* res)
 	} while (main_RunFrameLoop((int) d2_RunSeanceTreasureDialog, 0x777c7) != 0);
 	d2_DestroyForm(h);
 	if (m != 0) {
-		evt_RequestScriptExit(m);
+		evt_ExitScript(m);
 	}
 }
 
@@ -2696,7 +2696,7 @@ void d2_RunSeanceItemsDialog(char* e, char* res)
 	} while (main_RunFrameLoop((int) d2_RunSeanceItemsDialog, 0x777c7) != 0);
 	d2_DestroyForm(h);
 	if (m != 0) {
-		evt_RequestScriptExit(m);
+		evt_ExitScript(m);
 	}
 }
 
@@ -3645,9 +3645,9 @@ void he_SetEntityScriptFlag(char* obj, unsigned int flag)
 #endif
 	id = *(int*) (*(char**) (obj + 0x184) + 0x28);
 	if (id != -1) {
-		h = evt_FindScriptById(id);
+		h = evt_FindById(id);
 		if (h != 0) {
-			evt_RequestScriptExit((char*) h);
+			evt_ExitScript((char*) h);
 		}
 	}
 	*(unsigned int*) (obj + 0x1b4) ^= (*(unsigned int*) (obj + 0x1b4) ^ flag) & 1;
@@ -3713,8 +3713,8 @@ void d3_TriggerFriedhofChatScript(void)
 			vb = *(unsigned int*) (e2 + 4) % 3;
 		}
 	}
-	s = evt_LoadGfxScript("locations\\friedhof\\gespraeche.esc");
+	s = evt_OpenScript("locations\\friedhof\\gespraeche.esc");
 	if (s != 0) {
-		((void (*)(int, int, int, int, int)) evt_CallScriptFunction)(s, 3, *(int*) (e1 + 0x184), va, vb);
+		((void (*)(int, int, int, int, int)) evt_RunScriptWithCommandline)(s, 3, *(int*) (e1 + 0x184), va, vb);
 	}
 }

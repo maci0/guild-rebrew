@@ -67,9 +67,9 @@ void* cut_FindCutsceneById(int);
 int d2_CreateActionPopupSlot(void*, int, int, void*, int);
 int d2_SetForm(int, int);
 int d3snd_QueueSound(int, int, void*, int, int);
-int evt_CallScriptFunction(void*, int, ...);
-void* evt_FindScriptById(int);
-int evt_RequestScriptExit(void*);
+int evt_RunScriptWithCommandline(void*, int, ...);
+void* evt_FindById(int);
+int evt_ExitScript(void*);
 extern int tp_d2_ActiveHudSlot;
 void* ch_Action(void*, int, ...);
 int ch_IsEntityNearBuildingDoor(void*, void*);
@@ -6597,7 +6597,7 @@ void he_RunErnten(char* harvest_action)
 
 								if (script != 0) {
 									sprintf(spname, "sp_%i", ((HE_ACTION_RECORD*) harvest_action)->f_b0);
-									evt_CallScriptFunction(
+									evt_RunScriptWithCommandline(
 										(char*) script,
 										3,
 										spname,
@@ -6638,7 +6638,7 @@ void he_RunErnten(char* harvest_action)
 						return;
 					case 2:
 						if (((HE_ACTION_RECORD*) harvest_action)->f_b4.s32 != -1) {
-							evt_RequestScriptExit(evt_FindScriptById(((HE_ACTION_RECORD*) harvest_action)->f_b4.s32));
+							evt_ExitScript(evt_FindById(((HE_ACTION_RECORD*) harvest_action)->f_b4.s32));
 						}
 						if (d3_CurrentContextIndex == init_AllocateGebaeudeSceneSlot((unsigned char*) building)) {
 							void* found;
@@ -6653,7 +6653,7 @@ void he_RunErnten(char* harvest_action)
 
 								if (script != 0) {
 									sprintf(spname, "sp_%i", ((HE_ACTION_RECORD*) harvest_action)->f_b0);
-									evt_CallScriptFunction(
+									evt_RunScriptWithCommandline(
 										(char*) script,
 										3,
 										spname,
@@ -6882,7 +6882,7 @@ void he_StartBefoerdern(char* o)
 int gm_ApplyPromotionRoleChange(char*);
 int d3t_GetUniverseByPtr(int);
 char* ch_SpawnEntityCharacter(char*, int, float*, float*, int, int);
-char* evt_LoadGfxScript(char*);
+char* evt_OpenScript(char*);
 
 /* ADDRESS: GOLDTL 0x00566360 */
 /* ADDRESS: GOLDDETL 0x0054c470 */
@@ -6946,7 +6946,7 @@ void he_RunBefoerdern(char* action)
 			}
 			handle = (char*) *(int*) (ent->character_instance.s32 + 0x28);
 			if (handle != (char*) -1) {
-				evt_RequestScriptExit(evt_FindScriptById((int) handle));
+				evt_ExitScript(evt_FindById((int) handle));
 			}
 			((HE_ACTION_RECORD*) o)->action_state = ((HE_ACTION_RECORD*) o)->action_state + 1;
 			return;
@@ -6985,9 +6985,9 @@ void he_RunBefoerdern(char* action)
 					if (name[0]) {
 						ch_AttachObject((char*) ent->character_instance.s32, 2, name);
 					}
-					p = evt_LoadGfxScript("Effekte/befoerdern.esc");
+					p = evt_OpenScript("Effekte/befoerdern.esc");
 					if (p != 0) {
-						evt_CallScriptFunction(p, 5, (int) pos[0], (int) pos[1], (int) pos[2], 0x28, 0xb4);
+						evt_RunScriptWithCommandline(p, 5, (int) pos[0], (int) pos[1], (int) pos[2], 0x28, 0xb4);
 						if (saved_visitor_id != -1) {
 							*(int*) (p + 0x104) = saved_visitor_id;
 						}
@@ -11024,11 +11024,11 @@ void he_StartHausbrand(char* obj)
 #endif
 
 int gm_CalcWorkMinutesBetween(int*, int*);
-int evt_FindScriptByName(char*);
+int evt_FindScript(char*);
 void d3snd_DisposalUpdate(int);
 int d3snd_AttachSoundH(int, int, int, float);
 void d3snd_Play(int, int, int, int);
-char* evt_LoadGfxScript(char*);
+char* evt_OpenScript(char*);
 char* gm_FindNearestBuildingByKind(char*, int);
 void cm_RequestChangePlayerHe(int, int, int);
 
@@ -11124,7 +11124,7 @@ void he_RunEvtBrand(char* action)
 						pos[0] = (float) (gm_RandomMod(0x40) & 0xffff) + pos[0] - 32.0f;
 						pos[2] = (float) (gm_RandomMod(0x40) & 0xffff) + pos[2] - 32.0f;
 						pos[1] = pos[1] - 20.0;
-						m = evt_LoadGfxScript("specialEvents\\hausbrand.esc");
+						m = evt_OpenScript("specialEvents\\hausbrand.esc");
 						if (m != 0) {
 							sprintf(
 								m,
@@ -11132,7 +11132,7 @@ void he_RunEvtBrand(char* action)
 								((HE_ACTION_RECORD*) action)->serial,
 								((HE_ACTION_RECORD*) action)->f_b4.u8
 							);
-							evt_CallScriptFunction(m, 3, (int) pos[0], (int) pos[1], (int) pos[2]);
+							evt_RunScriptWithCommandline(m, 3, (int) pos[0], (int) pos[1], (int) pos[2]);
 							*(int*) (m + 0x104) = 0;
 						}
 					}
@@ -11283,9 +11283,9 @@ void he_RunEvtBrand(char* action)
 		}
 		for (i = 0; i < 3; i++) {
 			sprintf(buf, "brand_he_%i_%i", ((HE_ACTION_RECORD*) action)->serial, i);
-			n = evt_FindScriptByName(buf);
+			n = evt_FindScript(buf);
 			if (n != 0) {
-				evt_RequestScriptExit((char*) n);
+				evt_ExitScript((char*) n);
 			}
 		}
 		if (e != 0 && e->scene_object.s32 != 0 && (n = *(int*) (e->scene_object.s32 + HAUSBRAND_VOICE_FIELD)) != 0) {
@@ -11626,7 +11626,7 @@ void he_RunDeathAnimation(char* u)
 			goto kill;
 		}
 		if (*(char**) (h + 0x184) != 0 && *(int*) (*(char**) (h + 0x184) + 0x28) != -1) {
-			evt_RequestScriptExit(evt_FindScriptById(*(int*) (*(char**) (h + 0x184) + 0x28)));
+			evt_ExitScript(evt_FindById(*(int*) (*(char**) (h + 0x184) + 0x28)));
 		}
 		he_AssignActionSlot(0, 0, *(unsigned short*) h, 0);
 		(((HE_ACTION_RECORD*) u)->action_state)++;
@@ -11743,7 +11743,7 @@ void he_RunCharacterDeath(char* eventState)
 			return;
 		}
 		if (*(int*) (obj + 0x28) != -1) {
-			evt_RequestScriptExit(evt_FindScriptById(*(int*) (obj + 0x28)));
+			evt_ExitScript(evt_FindById(*(int*) (obj + 0x28)));
 		}
 		he_AssignActionSlot(0, 0, *(unsigned short*) s, 0);
 		if ((((HE_ACTION_RECORD*) eventState)->flags.u8 & 2) != 0) {

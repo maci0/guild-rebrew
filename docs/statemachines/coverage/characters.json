@@ -90,7 +90,7 @@
     "reason": "One-shot queue callback: plays the sound of the falling body and creates the blood pool. It keeps no state."
   },
   {
-    "functions": ["ch_RunQueuedAniScript"],
+    "functions": ["ecmd_runscript_int"],
     "verdict": "stateless",
     "reason": "One-shot queue callback: loads one gfx script, calls it and hands it one value. It keeps no state."
   },

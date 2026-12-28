@@ -430,8 +430,8 @@
       "to": "s1",
       "event": "tick",
       "calls": [
-        "evt_FindScriptById",
-        "evt_RequestScriptExit",
+        "evt_FindById",
+        "evt_ExitScript",
         "he_AssignActionSlot",
         "he_MessageBoxQuickjump"
       ],
