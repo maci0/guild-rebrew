@@ -496,7 +496,7 @@ instruction, and edition differences.
 ### [Friedhof (graveyard) theft action](machines/actions/action-friedhof-steal.md)
 
 - GOLD 0x00573290, GOLDTL 0x0057b7a0 and GOLDDETL 0x00561600 are RELOC with the same size.
-- he_StartFriedhofStealAction copies the 14-byte time at +0x44 to +0x52 (he_StartFriedhofStealAction:3). The handler pair is registered in he_RegisterFriedhofHandlers:?.
+- he_StartFriedhofStealAction copies the 14-byte time at +0x44 to +0x52 (he_StartFriedhofStealAction:3). The handler pair is registered in he_RegisterFriedhofHandlers:35.
 - The writer of -1 / -2 is outside this function.
 
 ### [Furcht einfloessen (instill fear), kind 0x4b (HE_FURCHT_EINFLOESSEN)](machines/actions/action-0x4b.md)
@@ -625,7 +625,7 @@ instruction, and edition differences.
 ### [Hauch des Verfalls: create decision (kind 0x89)](machines/actions/he-start-hauch-des-verfalls.md)
 
 - Create handler registered for action kind 0x89; the per-step handler is he_RunHauchDesVerfalls, which owns the states after this decision.
-- Registered in he_RegisterFriedhofHandlers:?.
+- Registered in he_RegisterFriedhofHandlers:4.
 
 ### [Hausbrand (house fire) action](machines/actions/action-hausbrand.md)
 

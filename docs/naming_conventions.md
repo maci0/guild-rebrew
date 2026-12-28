@@ -110,6 +110,9 @@ spelling is ambiguous. Preview scope, providers, callers and linker anchors;
 apply the reviewed digest, then verify affected targets. Naming does not earn a
 byte verdict. [Source layout](source-layout.md) owns placement guidance.
 
+When an included declaration is guarded by a temporary macro, review the
+matching `#define` and `#undef` together after a rename.
+
 Keep the current identifier when its rename changes the raw link. Record the
 attested spelling, backing storage or definition, and the observed drift in
 the subsystem's source layout. Uninitialized external definitions can move

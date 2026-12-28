@@ -163,6 +163,6 @@
   ],
   "notes": [
     "Create handler registered for action kind 0x89; the per-step handler is he_RunHauchDesVerfalls, which owns the states after this decision.",
-    "Registered in he_RegisterFriedhofHandlers:?."
+    "Registered in he_RegisterFriedhofHandlers:4."
   ]
 }
