@@ -1,9 +1,8 @@
 """Unit tests for scripts/refresh_readme_status.py pure helpers.
 
 The placeholder-name regex decides every variable count in the published
-naming graphs: too wide inflates the placeholder bar, too narrow counts
-generated names as named. The SVG builders must escape titles (target names
-arrive unsanitized) and must not divide by zero on an all-zero row.
+naming figure: too wide inflates the placeholder bar, too narrow counts
+generated names as named. tests/test_readme_figures.py covers the drawing.
 main()/function_names() need live rebrew metadata; the pre-push gate run
 covers them.
 """
@@ -125,70 +124,36 @@ def test_switch_case_fragments_count_as_generated() -> None:
     assert not readme.is_generated_name("d3d_LogResultError")
 
 
-def test_naming_svg_escapes_text_and_tolerates_all_zero_row() -> None:
-    svg = readme.naming_svg(
-        "T & <x>",
-        "2026-01-01",
-        [("G & <y>", [("Functions", (10, 2, 0)), ("Data", (0, 0, 0))])],
-        ("Named", "Generated", "Unnamed"),
-    )
-    assert "T &amp; &lt;x&gt;" in svg
-    assert "T & <x>" not in svg
-    assert "G &amp; &lt;y&gt;" in svg
-    assert "G & <y>" not in svg
-    # Pin desc + cell order, not just presence: ">10<"/">2<" survive a
-    # Named<->Generated swap in the same row. Only desc labels each count with
-    # its category.
-    desc = re.search(r'<desc id="description">(.*)</desc>', svg)
-    assert desc is not None, svg
-    assert desc.group(1) == (
-        "G &amp; &lt;y&gt;. Functions: 10 named, 2 generated, 0 unnamed. "
-        "G &amp; &lt;y&gt;. Data: 0 named, 0 generated, 0 unnamed."
-    ), desc.group(1)
-    # All-zero Data row: no division by zero, still renders its three zero
-    # cells. Functions (10,2,0) + Data (0,0,0): four zero cells total.
-    assert re.findall(r">(\d+)<", svg) == ["10", "2", "0", "0", "0", "0"]
-
-
-def test_outstanding_svg_computes_drift_remainder() -> None:
-    targets = {
-        "srv": {
+def test_open_work_computes_drift_remainder() -> None:
+    assert readme.open_work(
+        {
             "functions": {"total": 100, "covered": 90},
             "data": {"unchecked": 3, "displaced": 1, "drift": 4},
             "status": {"STUB": 2, "NEAR_MATCHING": 1},
             "naked_matched": 4,
         }
+    ) == {
+        "Without source": 10,
+        "Stubs": 2,
+        "Near matches": 1,
+        "Size mismatches": 0,
+        "Proven only": 0,
+        "Matched assembly": 4,
+        "Compile errors": 0,
+        "Unchecked data": 3,
+        "Displaced data": 1,
+        "Other data drift": 3,
     }
-    svg = readme.outstanding_svg("2026-01-01", targets, (7, 5, 2))
-    # Pin the <desc> accessibility text exactly: only there does each label
-    # stand beside its value, so label-only asserts let a swap pass
-    # (Stubs<->Near matches, Unchecked<->Displaced, SIZE_MISMATCH defaulted
-    # to 0), such as `status.get("STUB")` miskeyed to NEAR_MATCHING. Pin the
-    # rendered count cells too (order = panel order), so a dropped visible
-    # cell still fails.
-    desc = re.search(r'<desc id="description">(.*)</desc>', svg)
-    assert desc is not None, svg
-    assert desc.group(1) == (
-        "srv. Without source: 10, Stubs: 2, Near matches: 1, "
-        "Size mismatches: 0, Matched assembly: 4, Compile errors: 0, "
-        "Unchecked data: 3, Displaced data: 1, Other data drift: 3. "
-        "Extern declarations · tracked src/. Declaration sites: 7, "
-        "Distinct names: 5, No definition in src/: 2."
-    ), desc.group(1)
-    assert re.findall(r">(\d+)<", svg) == [
-        "10",
-        "2",
-        "1",
-        "0",
-        "4",
-        "0",
-        "3",
-        "1",
-        "3",
-        "7",
-        "5",
-        "2",
-    ]
+
+
+def test_spoken_keeps_only_title_and_description() -> None:
+    import pytest
+
+    head = '<title id="title">T</title><desc id="description">A 1.{}</desc>'
+    drawn = head.format(" Reloc C blocks are hollow.")
+    assert readme.spoken(f"<svg><style/>{drawn}<rect/></svg>") == head.format("")
+    with pytest.raises(ValueError, match="no title"):
+        readme.spoken("<svg/>")
 
 
 def test_edition_label_covers_every_configured_target() -> None:
@@ -196,5 +161,13 @@ def test_edition_label_covers_every_configured_target() -> None:
         r'^\[targets\."?([^"\]]+)"?\]$', Path("rebrew-project.toml").read_text(), re.MULTILINE
     )
     assert sorted(names) == sorted(readme.EDITIONS)
-    assert readme.edition_label("GildeGold.exe") == "GildeGold.exe (German 2.06, DirectDraw)"
-    assert all(" 2.06" in edition for edition in readme.EDITIONS.values())
+    assert readme.edition_label("GildeGold.exe") == "GildeGold.exe (German 2.06, DirectDraw client)"
+
+
+def test_edition_groups_list_the_same_kinds_in_order() -> None:
+    # The function map sets the groups side by side, row by row.
+    kinds: dict[str, list[str]] = {}
+    for edition in readme.EDITIONS.values():
+        kinds.setdefault(edition.group, []).append(edition.kind)
+    assert list(kinds) == ["English 2.06", "German 2.06"]
+    assert kinds["English 2.06"] == kinds["German 2.06"]

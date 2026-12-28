@@ -1,70 +1,74 @@
-# ![Guild Rebrew](docs/assets/guild-rebrew.png)
+<p align="center">
+  <img src="docs/assets/header.webp" alt="Guild Rebrew: a timber-framed guild house at night, one wing dissolving into green machine code" width="100%">
+</p>
 
-C89 reconstruction of Europa 1400: The Guild: one shared source tree reproducing raw MSVC6 builds for English (`server.dll`, `Europa1400Gold_TL.exe` / GoldTL, `Europa1400Gold.exe` / Gold) and German v2.06 (`GildeGold_TL.exe`, `GildeGold.exe`, `server_de.dll`).
-[Reconstruction objective](goal.md) · [German targets](docs/de/README.md)
+# guild-rebrew
 
-<a id="get-started"></a><a id="build-and-compare"></a><a id="4-build-the-compiler-images"></a><a id="5-compile-serverdll-with-cmake"></a><a id="6-compare-the-result-with-the-original"></a><a id="work-together"></a><a id="1-install-and-check-build-dependencies"></a><a id="2-clone-and-create-the-python-environment"></a><a id="3-supply-the-original-server-dll"></a><a id="reference-provenance"></a>
+Learn a trade, run workshops, marry well, and bribe, sue and scheme your way into the town's offices. **Europa 1400: The Guild** came out in 2002. This project reconstructs the C source of its Gold Edition 2.06 and rebuilds the original programs with the compiler of the time, Microsoft Visual C++ 6. Both servers and the English Direct3D client already come out byte for byte identical.
 
-## Start here
+<p><a href="https://maci0.github.io/guild-rebrew/"><img src="docs/assets/open-atlas.svg" alt="Open the state machine atlas" width="330"></a></p>
 
-- Install [build prerequisites](docs/build.md#prerequisites), run `make setup`, and supply target [SDK inputs](docs/build.md#sdk-inputs).
-- Build and compare [English server.dll](docs/build.md#build-the-server) or [German v2.06 server.dll](docs/build.md#build-the-german-server) against your game copy.
-- [Build and compare the clients](stubs/README.md).
-- Pick work in [docs/TODO.md](docs/TODO.md) and read [AGENTS.md](AGENTS.md).
-- Explore game logic in the [state machine atlas](https://maci0.github.io/guild-rebrew/) ([usage & updates](#state-machine-index)).
-- Guides and research: [docs/README.md](docs/README.md).
+[Status](#status) · [Build](#build) · [Contribute](#contribute) · [Documentation](docs/README.md) · [Current work](docs/TODO.md)
 
-## Reconstruction status
+<p><a href="https://maci0.github.io/guild-rebrew/#/graph"><img src="docs/assets/atlas-graph.webp" alt="The atlas graph: thousands of dots for state machines and C functions, colored and labeled by game system" width="100%"></a></p>
 
-English server (`server.dll`, 286,720 bytes), German server (`server_de.dll`, 266,240 bytes), and English GoldTL (`Europa1400Gold_TL.exe`, 2,850,888 bytes) reproduce their reference binaries byte for byte from pure C89 and stock SDK/CRT libraries ([German server details](docs/de/decisions.md#german-server-file-identity)).
+*The game's state machines and C functions in the [atlas graph](https://maci0.github.io/guild-rebrew/#/graph).*
 
-German GoldTL (`GildeGold_TL.exe`), English Gold (`Europa1400Gold.exe`), and German Gold (`GildeGold.exe`) also link in pure C89 with no `data-layout.s` or `symbol_stubs.c` files remaining, closing the last layout and linker diffs toward byte identity. Raw-file scores compare configured build artifacts at original offsets ([current work](docs/TODO.md)). Code accounting includes libraries and padding; C matches count object `EXACT`, linked `EXACT`, and `RELOC`, excluding whole-function assembly.
+## How the game works
 
-### Reconstruction metrics
+The [state machine atlas](https://maci0.github.io/guild-rebrew/) draws the game's rules as diagrams you can run: how the weather is rolled, what a courtship needs, when an apprentice becomes a master. Set the inputs, fire events and watch the state change. Most steps name the C line or native address behind them.
 
-![Code-byte accounting, C function matches and raw-file comparison for each target](docs/assets/reconstruction-status.svg)
+<p><a href="https://maci0.github.io/guild-rebrew/#/m/weather-day"><img src="docs/assets/atlas-machine.webp" alt="The daily weather roll as a state diagram, with the simulator's events and inputs beside it" width="100%"></a></p>
 
-### Function map
+- Start at [All systems of the game](https://maci0.github.io/guild-rebrew/#/m/game-systems), or press `/` to search machines, functions and states.
+- Look up a C function in the [function index](docs/statemachines/functions.md), or read the [Markdown edition](docs/statemachines/README.md) and its [glossary](docs/statemachines/GLOSSARY.md).
+- [Curiosities](docs/statemachines/curiosities.md) collects bugs, exploits and dead code, with the evidence.
+- [Open questions](docs/statemachines/open-questions.md) lists what is unverified and where the C differs from the original. [Coverage](docs/statemachines/coverage.md) counts reviewed functions, not verified steps.
 
-![Address-ordered function map marking C matches, libraries, assembly and unfinished functions](docs/assets/function-map.svg)
+## Versions
 
-### Data verification
+| File | Edition | Rebuilt file |
+| --- | --- | --- |
+| `server.dll` | English server | Identical |
+| `Europa1400Gold_TL.exe` | English client, Direct3D 8 (T&L) | Identical |
+| `Europa1400Gold.exe` | English client, DirectDraw | Links, not yet identical |
+| `server.dll`, built as `server_de.dll` | German server | Identical |
+| `GildeGold_TL.exe` | German client, Direct3D 8 (T&L) | Links, not yet identical |
+| `GildeGold.exe` | German client, DirectDraw | Links, not yet identical |
 
-![Verified initialized data bytes, verified data records and exact placement](docs/assets/data-verification.svg)
+All six build from [one C89 source tree](src/README.md) and stock SDK and C runtime libraries. The linked file is compared as it is, without patches or copied bytes. See the [objective](goal.md) and the [German targets](docs/de/README.md).
 
-### Outstanding work
+## Status
 
-![Function stubs and incomplete matches, unverified data, and explicit extern declaration counts](docs/assets/outstanding-work.svg)
+The measures are separate: a function can match while the file around it still differs. The [status page](docs/status.md) adds global data, names and outstanding work, and explains how to refresh the figures.
 
-The extern panel counts explicit declarations in tracked `src/` files.
-Names without a definition there may be supplied by libraries, the SDK, or scaffolds.
+<p><img src="docs/assets/reconstruction-status.svg" alt="Code bytes, C functions and file bytes that match the original, for each of the six files" width="100%"></p>
 
-### Naming coverage
+<p><img src="docs/assets/function-map.svg" alt="Function map: one block per function in address order, colored by exact C, C with masked addresses, library or not matched" width="100%"></p>
 
-![Named, generated and unnamed function and data counts by target](docs/assets/catalog-naming.svg)
+## Build
 
-![Source variable and parameter counts by placeholder pattern](docs/assets/variable-naming.svg)
-
-Function counts use the non-library catalog; data counts use `rebrew data status`. Source counts cover parsed declarations in tracked `src/` C/H files, excluding extern-only declarations and prototype parameters. Placeholder patterns include `g_00401234`, `local_10`, `uVar1`, `param_1`, `a2` ([naming conventions](docs/naming_conventions.md)).
-
-<details>
-<summary>Refresh status graphics</summary>
-
-Install the pre-push hook once per checkout:
+Requires Linux x86-64, your own copy of the game, and the VC6 compiler images, which come from a private registry or a [local Docker build](docs/build.md#prepare-compiler-images). Install the [prerequisites](docs/build.md#prerequisites), then build and compare the English server:
 
 ```sh
-install -m 755 .githooks/pre-push "$(git rev-parse --git-path hooks/pre-push)"
+git clone https://github.com/maci0/guild-rebrew.git
+cd guild-rebrew
+make setup
+mkdir -p original/Server
+cp /path/to/your/server.dll original/Server/server.dll
+uv run --frozen cmake -G "Unix Makefiles" -S . -B build \
+  -DCMAKE_TOOLCHAIN_FILE="$PWD/cmake/toolchain-msvc-6.0-sp5-docker.cmake" \
+  -DCMAKE_BUILD_TYPE=Release -DREBREW_DEBUG_INFO=OFF \
+  -DREBREW_BUILD_SERVER=ON -DREBREW_BUILD_GOLD=OFF -DREBREW_BUILD_GOLDTL=OFF
+uv run --frozen cmake --build build --config Release --parallel "$(nproc)"
+cmp original/Server/server.dll build/server.dll    # no output: identical
 ```
 
-Pushing refreshes the snapshot from local inputs (requiring reference binaries and current raw builds for file comparisons) and aborts if generated files need committing. Refresh manually:
+The [build guide](docs/build.md) has the reference hashes, SDK inputs and the [German server](docs/build.md#build-the-german-server). Clients have [their own recipe](stubs/README.md).
 
-```sh
-uv run --frozen python scripts/refresh_readme_status.py
-```
+## Contribute
 
-</details>
-
-## Work on a function
+Pick a function, read what is known about it, and measure it before and after your change:
 
 ```sh
 uv run --frozen rebrew todo --target Europa1400Gold_TL.exe --json
@@ -72,58 +76,23 @@ uv run --frozen rebrew source findings 0x00499950 --json
 uv run --frozen rebrew test 0x00499950 --no-promote --json
 ```
 
-Substitute the selected function's VA; verify library attribution and native evidence before editing C. Default target is GoldTL; pass `--target <name>` for other targets ([workflow checks](docs/workflow-traps.md)).
+Replace the address with your function's. The default target is `Europa1400Gold_TL.exe`; `--target <name>` selects another. Check whether the function belongs to a library, and check the native evidence, before editing C ([workflow checks](docs/workflow-traps.md)).
 
-## State machine index
-
-The [state machine atlas](https://maci0.github.io/guild-rebrew/) provides runnable game-logic state diagrams:
-
-- By topic: open [All systems of the game](https://maci0.github.io/guild-rebrew/#/m/game-systems) or press `/` to search machines, functions, and states.
-- By C function: [function index](docs/statemachines/functions.md).
-- In-repo: [Markdown edition](docs/statemachines/README.md) and [glossary](docs/statemachines/GLOSSARY.md).
-
-Under Simulate, set inputs, fire events, and use Copy link to share state. Check notes first: [coverage](docs/statemachines/coverage.md) counts ruled files, not verified steps. See [open questions](docs/statemachines/open-questions.md) (unverified parts and C/native divergences) and [curiosities](docs/statemachines/curiosities.md) (evidenced bugs, exploits, dead code, oddities).
-
-When C edits change game logic, update `docs/statemachines/data/` and (for new C files) add a ruling in `docs/statemachines/coverage/` ([authoring guide](docs/statemachines/AUTHORING.md)). Then with [Bun](https://bun.sh/):
-
-```sh
-cd tools/fsm-atlas
-bun install --frozen-lockfile
-bun run refs     # after committing C edits: update file.c:line references
-bun run check    # validate definitions and list unruled files
-bun run build    # regenerate Markdown, SVGs, coverage, dist/
-python3 -m http.server -d dist
-```
-
-Commit definitions with regenerated files. Pushing to `main` publishes the site; the workflow fails (leaving the live site unchanged) if any definition is invalid or a likely state-machine file (`switch`, state-like write, or step-like name) lacks a ruling.
-
-<a id="project-map"></a>
-
-## Project layout
+When an edit changes game logic, update the atlas definitions with it ([authoring guide](docs/statemachines/AUTHORING.md)).
 
 | Path | Purpose |
 | --- | --- |
 | [src/Develop/](src/README.md) | Shared C sources |
-| [stubs/](stubs/README.md) | Client resource inputs (`client.rc`, `client.ico`) and build notes |
+| [stubs/](stubs/README.md) | Client resources (`client.rc`, `client.ico`) and build notes |
 | `references/` | Vendor sources, patches and dependency inputs |
 | `db/inventory-*.json` | Native function inventories |
 | `layout/` | Link order and layout inputs |
 | `rebrew-*.toml` | Project configuration and managed metadata |
-| [tools/fsm-atlas/](docs/statemachines/README.md) | State machine atlas generator and site |
+| [tools/fsm-atlas/](docs/statemachines/README.md) | Atlas generator and site |
 | [docs/](docs/README.md) | Guides, measurements and research |
 
-<a id="optional-coverage-dashboard"></a>
-
-## Optional dashboard
-
-```sh
-uv run --frozen --extra dashboard recoverage serve
-```
-
-Open the URL printed by the server. The dashboard reads local sources, metadata
-and reference binaries. Stored verdicts can predate working-tree edits.
+Start with [CONTRIBUTING.md](CONTRIBUTING.md) and the [project rules](AGENTS.md). Do not commit original game files or compilers.
 
 ## License
 
-Earlier README versions named MIT. The repository has no LICENSE file or package
-license field to confirm those terms. Third-party sources retain their notices.
+Earlier README versions named MIT. The repository has no LICENSE file or package license field to confirm those terms. Third-party sources retain their notices.

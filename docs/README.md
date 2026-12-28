@@ -9,7 +9,7 @@
 | Build and verify either server DLL | [English server and gate](build.md#build-the-server) · [German v2.06 server](build.md#build-the-german-server) |
 | Link and compare the clients | [Client builds and resources](../stubs/README.md) |
 | German v2.06 targets and decisions | [German targets](de/README.md), [decisions](de/decisions.md) |
-| Choose work and see current measurements | [Current work](TODO.md) |
+| Choose work and see current measurements | [Current work](TODO.md), [status figures](status.md) |
 | Read project rules and completion criteria | [AGENTS.md](../AGENTS.md), [objective](../goal.md) |
 | Exchange native analysis | [Git and BinSync](collaboration.md) |
 | Choose a CLI command or report a tooling gap | [Rebrew tooling](tooling-upstream.md) |

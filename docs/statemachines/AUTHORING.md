@@ -72,6 +72,21 @@ Guards/actions use 32-bit signed C integer expressions over declared variables (
 
 `bun run tools/fsm-atlas/src/cli.ts scan` lists likely state-machine functions (`switch`, state-like writes, step-like names); publish fails if any lack a ruling. `native.json` rules on sourceless shipped functions (`module`, `va`, plus `twin`/`library`, and `within` for multi-function entries--remove obsolete `within` once C lands). `reviewed.json` lists peer-verified machines; remove an id on substantive edits.
 
+## Edit and publish
+
+After a C edit that changes game logic, update `data/` and, for new C functions, `coverage/`. Then with [Bun](https://bun.sh/):
+
+```sh
+cd tools/fsm-atlas
+bun install --frozen-lockfile
+bun run refs     # after C edits: follow moved lines
+bun run check    # validate definitions and list functions without a ruling
+bun run build    # regenerate Markdown, SVGs, coverage and dist/
+python3 -m http.server -d dist
+```
+
+Commit the definitions with the regenerated files. A push to `main` publishes the site; the workflow leaves the live site unchanged when a definition is invalid or a likely state machine lacks a ruling.
+
 ## Functions in the graph
 
 The Knowledge graph automatically includes `src/Develop/` C bodies (one per distinct body across all 6 targets), `models` edges from machines to `sources`, and `code call` edges (direct/handler/table). Double-click opens source; `nodes=machines` hides function nodes.

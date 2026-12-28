@@ -2,7 +2,7 @@
 
 ## Status
 
-`uv run --frozen rebrew status --all-targets --json` reports stored verdicts. README SVGs are canonical (`scripts/refresh_readme_status.py`).
+`uv run --frozen rebrew status --all-targets --json` reports stored verdicts. The [status figures](status.md) are canonical (`scripts/refresh_readme_status.py`).
 
 - English server (`server.dll`): byte-identical (286,720 bytes, 0 B diff).
 - German server (`server_de.dll`): byte-identical (266,240 bytes, 0 B diff).
