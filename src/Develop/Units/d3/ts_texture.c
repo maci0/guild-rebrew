@@ -125,6 +125,11 @@ static char d3_ResolvedTexturePathBuf[256];
 static int d3_TextureReloadResetState = 0;
 int d3_TextureUnused = 0; /* 4 bytes no code names */
 
+#if defined(REBREW_GOLD)
+D3_TEXTURE* d3_TextureBank;
+unsigned int d3_TextureBankCount;
+TS_TEXTURE_GLOBALS ts_texture_Globals;
+#else
 #if defined(REBREW_GOLDDETL)
 D3_TEXTURE_BANK_STATE d3_TextureBankState;
 #define d3_TextureBank (*(D3_TEXTURE**) &d3_TextureBankState.bank)
@@ -133,6 +138,7 @@ D3_TEXTURE* d3_TextureBank;
 #endif
 TS_TEXTURE_GLOBALS ts_texture_Globals;
 D3_TEX_STATUSDATA d3_tex_StatusData;
+#endif
 
 extern volatile int gm_GameTicks;
 extern unsigned char d3_TextureMipSkip;
@@ -172,9 +178,9 @@ SURFACE_CACHE_SLOT* d3_SurfaceCacheSlots = 0;
 unsigned int d3_HiColorTextureCapacity;
 unsigned int d3_SurfaceCacheUsed;
 unsigned int d3_SurfaceCacheCapacity;
-D3_PALETTE* d3_HiColorTextureBank;
-unsigned int d3_HiColorTextureCount;
-int d3_SurfaceCacheCursor;
+#define d3_HiColorTextureBank (*(D3_PALETTE**) &ts_texture_Globals.status.d3_HiColorTextureBank)
+#define d3_HiColorTextureCount ts_texture_Globals.status.d3_HiColorTextureCount
+#define d3_SurfaceCacheCursor ts_texture_Globals.status.d3_SurfaceCacheCursor
 
 extern unsigned char d3_HardwareRendering; /* hardware rendering */
 extern unsigned int d3_CurrentTick;

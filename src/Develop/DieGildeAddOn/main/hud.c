@@ -13210,7 +13210,6 @@ void cm_StepCommandQueue(void)
 }
 
 /* --- d3_AnimateObjectRotationOffset.c --- */
-#if !defined(REBREW_GOLD)
 
 typedef struct {
 	float x;
@@ -13231,6 +13230,7 @@ void d3_AnimateObjectRotationOffset(char* e)
 	d3_AnimateObjectTransform(e, e + 0x4c, &v, 0x46, 0x20);
 }
 
+#if !defined(REBREW_GOLD)
 /* --- gm_DispatchDebugActionKeys.c --- */
 
 typedef struct {

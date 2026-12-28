@@ -5,28 +5,55 @@
 
 #include <stddef.h>
 
+#if defined(REBREW_GOLD)
+typedef struct D3_TEX_STATUSDATA {
+	int d3_NextTextureId;
+	void* d3_HiColorTextureBank;
+	unsigned int d3_TextureCount;
+	unsigned int d3_TextureScrollLastTick;
+	unsigned int d3_HiColorTextureCount;
+	int d3_SurfaceCacheCursor;
+	int d3_TextureRootDir;
+} D3_TEX_STATUSDATA;
+typedef char check_d3_tex_StatusData_size[sizeof(D3_TEX_STATUSDATA) == 28 ? 1 : -1];
+typedef char check_d3_tex_StatusData_d3_NextTextureId_off[offsetof(D3_TEX_STATUSDATA, d3_NextTextureId) == 0 ? 1 : -1];
+typedef char
+	check_d3_tex_StatusData_d3_HiColorTextureBank_off[offsetof(D3_TEX_STATUSDATA, d3_HiColorTextureBank) == 4 ? 1 : -1];
+typedef char check_d3_tex_StatusData_d3_TextureCount_off[offsetof(D3_TEX_STATUSDATA, d3_TextureCount) == 8 ? 1 : -1];
+typedef char check_d3_tex_StatusData_d3_TextureScrollLastTick_off
+	[offsetof(D3_TEX_STATUSDATA, d3_TextureScrollLastTick) == 12 ? 1 : -1];
+typedef char check_d3_tex_StatusData_d3_HiColorTextureCount_off
+	[offsetof(D3_TEX_STATUSDATA, d3_HiColorTextureCount) == 16 ? 1 : -1];
+typedef char check_d3_tex_StatusData_d3_SurfaceCacheCursor_off
+	[offsetof(D3_TEX_STATUSDATA, d3_SurfaceCacheCursor) == 20 ? 1 : -1];
+typedef char
+	check_d3_tex_StatusData_d3_TextureRootDir_off[offsetof(D3_TEX_STATUSDATA, d3_TextureRootDir) == 24 ? 1 : -1];
+
+typedef struct TS_TEXTURE_GLOBALS {
+	float d3_TextureScrollUOffsets[32];
+	float d3_TextureScrollVOffsets[32];
+	D3_TEX_STATUSDATA status;
+} TS_TEXTURE_GLOBALS;
+typedef char check_ts_texture_Globals_size[sizeof(TS_TEXTURE_GLOBALS) == 284 ? 1 : -1];
+typedef char check_ts_texture_Globals_d3_TextureScrollUOffsets_off
+	[offsetof(TS_TEXTURE_GLOBALS, d3_TextureScrollUOffsets) == 0 ? 1 : -1];
+typedef char check_ts_texture_Globals_d3_TextureScrollVOffsets_off
+	[offsetof(TS_TEXTURE_GLOBALS, d3_TextureScrollVOffsets) == 128 ? 1 : -1];
+typedef char check_ts_texture_Globals_status_off[offsetof(TS_TEXTURE_GLOBALS, status) == 256 ? 1 : -1];
+extern unsigned int d3_TextureBankCount;
+#define D3_TEXTURE_BANK_COUNT d3_TextureBankCount
+extern TS_TEXTURE_GLOBALS ts_texture_Globals;
+#define d3_tex_StatusData ts_texture_Globals.status
+#else
 typedef struct TS_TEXTURE_GLOBALS {
 #if !defined(REBREW_GOLDDETL)
 	unsigned int d3_TextureBankCount;
-#if defined(REBREW_GOLD)
-	unsigned char reserved_4[24];
-#else
 	unsigned char reserved_4[28];
-#endif
 #endif
 	float d3_TextureScrollUOffsets[32];
 	float d3_TextureScrollVOffsets[32];
 } TS_TEXTURE_GLOBALS;
-#if defined(REBREW_GOLD)
-typedef char check_ts_texture_Globals_size[sizeof(TS_TEXTURE_GLOBALS) == 284 ? 1 : -1];
-typedef char
-	check_ts_texture_Globals_d3_TextureBankCount_off[offsetof(TS_TEXTURE_GLOBALS, d3_TextureBankCount) == 0 ? 1 : -1];
-typedef char check_ts_texture_Globals_d3_TextureScrollUOffsets_off
-	[offsetof(TS_TEXTURE_GLOBALS, d3_TextureScrollUOffsets) == 28 ? 1 : -1];
-typedef char check_ts_texture_Globals_d3_TextureScrollVOffsets_off
-	[offsetof(TS_TEXTURE_GLOBALS, d3_TextureScrollVOffsets) == 156 ? 1 : -1];
-#define D3_TEXTURE_BANK_COUNT ts_texture_Globals.d3_TextureBankCount
-#elif defined(REBREW_GOLDDETL)
+#if defined(REBREW_GOLDDETL)
 typedef char check_ts_texture_Globals_size[sizeof(TS_TEXTURE_GLOBALS) == 256 ? 1 : -1];
 typedef char check_ts_texture_Globals_d3_TextureScrollUOffsets_off
 	[offsetof(TS_TEXTURE_GLOBALS, d3_TextureScrollUOffsets) == 0 ? 1 : -1];
@@ -55,25 +82,10 @@ extern TS_TEXTURE_GLOBALS ts_texture_Globals;
 
 typedef struct D3_TEX_STATUSDATA {
 	int d3_NextTextureId;
-#if defined(REBREW_GOLD)
-	unsigned char reserved_4[4];
-#endif
 	unsigned int d3_TextureCount;
 	unsigned int d3_TextureScrollLastTick;
-#if defined(REBREW_GOLD)
-	unsigned char reserved_10[8];
-#endif
 	int d3_TextureRootDir;
 } D3_TEX_STATUSDATA;
-#if defined(REBREW_GOLD)
-typedef char check_d3_tex_StatusData_size[sizeof(D3_TEX_STATUSDATA) == 28 ? 1 : -1];
-typedef char check_d3_tex_StatusData_d3_NextTextureId_off[offsetof(D3_TEX_STATUSDATA, d3_NextTextureId) == 0 ? 1 : -1];
-typedef char check_d3_tex_StatusData_d3_TextureCount_off[offsetof(D3_TEX_STATUSDATA, d3_TextureCount) == 8 ? 1 : -1];
-typedef char check_d3_tex_StatusData_d3_TextureScrollLastTick_off
-	[offsetof(D3_TEX_STATUSDATA, d3_TextureScrollLastTick) == 12 ? 1 : -1];
-typedef char
-	check_d3_tex_StatusData_d3_TextureRootDir_off[offsetof(D3_TEX_STATUSDATA, d3_TextureRootDir) == 24 ? 1 : -1];
-#else
 typedef char check_d3_tex_StatusData_size[sizeof(D3_TEX_STATUSDATA) == 16 ? 1 : -1];
 typedef char check_d3_tex_StatusData_d3_NextTextureId_off[offsetof(D3_TEX_STATUSDATA, d3_NextTextureId) == 0 ? 1 : -1];
 typedef char check_d3_tex_StatusData_d3_TextureCount_off[offsetof(D3_TEX_STATUSDATA, d3_TextureCount) == 4 ? 1 : -1];
@@ -81,8 +93,8 @@ typedef char check_d3_tex_StatusData_d3_TextureScrollLastTick_off
 	[offsetof(D3_TEX_STATUSDATA, d3_TextureScrollLastTick) == 8 ? 1 : -1];
 typedef char
 	check_d3_tex_StatusData_d3_TextureRootDir_off[offsetof(D3_TEX_STATUSDATA, d3_TextureRootDir) == 12 ? 1 : -1];
-#endif
 extern D3_TEX_STATUSDATA d3_tex_StatusData;
+#endif
 
 typedef struct D3_SHADOW_GLOBALS {
 	char d3_ShadowMapEnabled[1];

@@ -137,7 +137,11 @@ extern int d3_PolyListCount;
 #if !defined(REBREW_GOLD)
 extern int g_fe73f8;
 #endif
+#if defined(REBREW_GOLD)
+extern void* d3_MirrorObject;
+#else
 void* d3_MirrorObject;
+#endif
 
 void m_FreeTracked(void* block);
 unsigned char d3_IsMirroredObjectVisible(char* object, char* context);

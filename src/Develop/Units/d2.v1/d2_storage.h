@@ -26,17 +26,22 @@ typedef char check_shp_blit_Data_d2_RleSpriteRows_off[offsetof(SHP_BLIT_DATA, d2
 #elif defined(REBREW_GOLD)
 #pragma pack(push, 2)
 typedef struct SHP_BLIT_DATA {
+	struct {
+		int x;
+		int y;
+	} d2_RleClipPos;
 	int d2_RleClipStartX;
 	int d2_RleSpriteRowSkip;
 	int d2_RleSpriteRows;
 	unsigned short shp_HalfPixelMask16;
 } SHP_BLIT_DATA;
 #pragma pack(pop)
-typedef char check_shp_blit_Data_size[sizeof(SHP_BLIT_DATA) == 14 ? 1 : -1];
-typedef char check_shp_blit_Data_d2_RleClipStartX_off[offsetof(SHP_BLIT_DATA, d2_RleClipStartX) == 0 ? 1 : -1];
-typedef char check_shp_blit_Data_d2_RleSpriteRowSkip_off[offsetof(SHP_BLIT_DATA, d2_RleSpriteRowSkip) == 4 ? 1 : -1];
-typedef char check_shp_blit_Data_d2_RleSpriteRows_off[offsetof(SHP_BLIT_DATA, d2_RleSpriteRows) == 8 ? 1 : -1];
-typedef char check_shp_blit_Data_shp_HalfPixelMask16_off[offsetof(SHP_BLIT_DATA, shp_HalfPixelMask16) == 12 ? 1 : -1];
+typedef char check_shp_blit_Data_size[sizeof(SHP_BLIT_DATA) == 22 ? 1 : -1];
+typedef char check_shp_blit_Data_d2_RleClipPos_off[offsetof(SHP_BLIT_DATA, d2_RleClipPos) == 0 ? 1 : -1];
+typedef char check_shp_blit_Data_d2_RleClipStartX_off[offsetof(SHP_BLIT_DATA, d2_RleClipStartX) == 8 ? 1 : -1];
+typedef char check_shp_blit_Data_d2_RleSpriteRowSkip_off[offsetof(SHP_BLIT_DATA, d2_RleSpriteRowSkip) == 12 ? 1 : -1];
+typedef char check_shp_blit_Data_d2_RleSpriteRows_off[offsetof(SHP_BLIT_DATA, d2_RleSpriteRows) == 16 ? 1 : -1];
+typedef char check_shp_blit_Data_shp_HalfPixelMask16_off[offsetof(SHP_BLIT_DATA, shp_HalfPixelMask16) == 20 ? 1 : -1];
 #else
 #pragma pack(push, 2)
 typedef struct SHP_BLIT_DATA {
@@ -217,13 +222,7 @@ typedef char check_d2_MouseInputTables_tp_d2_HoveredControl_off
 extern D2_MOUSEINPUTTABLES d2_MouseInputTables;
 #endif
 
-#if defined(REBREW_GOLD)
-extern short d2_CursorScreenX;
-typedef char check_d2_CursorScreenX_size[sizeof(d2_CursorScreenX) == 2 ? 1 : -1];
-
-extern short d2_CursorScreenY;
-typedef char check_d2_CursorScreenY_size[sizeof(d2_CursorScreenY) == 2 ? 1 : -1];
-#else
+#if !defined(REBREW_GOLD)
 extern int d2_CursorScreenX;
 typedef char check_d2_CursorScreenX_size[sizeof(d2_CursorScreenX) == 4 ? 1 : -1];
 
@@ -409,14 +408,20 @@ typedef char check_d2_mouse_TailRegistry_d2_ActiveControlIdleState_off
 #if defined(REBREW_GOLD)
 typedef struct D2_MOUSE_STATE {
 	D2_MOUSEINPUTTABLES input_tables;
-	unsigned char reserved_24[12];
+	short d2_CursorScreenX;
+	short d2_CursorScreenY;
+	unsigned char reserved_28[8];
 	D2_MOUSE_TAILREGISTRY tail_registry;
 } D2_MOUSE_STATE;
 typedef char check_d2_MouseState_size[sizeof(D2_MOUSE_STATE) == 1308 ? 1 : -1];
 typedef char check_d2_MouseState_input_tables_off[offsetof(D2_MOUSE_STATE, input_tables) == 0 ? 1 : -1];
+typedef char check_d2_MouseState_d2_CursorScreenX_off[offsetof(D2_MOUSE_STATE, d2_CursorScreenX) == 36 ? 1 : -1];
+typedef char check_d2_MouseState_d2_CursorScreenY_off[offsetof(D2_MOUSE_STATE, d2_CursorScreenY) == 38 ? 1 : -1];
 typedef char check_d2_MouseState_tail_registry_off[offsetof(D2_MOUSE_STATE, tail_registry) == 48 ? 1 : -1];
 extern D2_MOUSE_STATE d2_MouseState;
 #define d2_MouseInputTables d2_MouseState.input_tables
+#define d2_CursorScreenX d2_MouseState.d2_CursorScreenX
+#define d2_CursorScreenY d2_MouseState.d2_CursorScreenY
 #define d2_mouse_TailRegistry d2_MouseState.tail_registry
 #else
 extern D2_MOUSE_TAILREGISTRY d2_mouse_TailRegistry;

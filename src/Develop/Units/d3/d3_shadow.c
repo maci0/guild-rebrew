@@ -750,7 +750,7 @@ D3_SHADOW_STORAGE d3_shadow_Storage;
 D3_SHADOW_GLOBALS d3_shadow_Globals;
 
 #if defined(REBREW_GOLD)
-char* d3_FlaggedObjects[8];
+char* d3_FlaggedObjects[4];
 char d3s_ShadowsInitialized;
 void* d3s_BuildingPolyBuffer;
 #else
@@ -1601,7 +1601,7 @@ void d3_RenderObjectShadowMap(
 	decal[0x1b] = -1;
 	decal[3] = 0;
 	decal[4] = 0;
-	if (*(unsigned char*) ((char*) d3_FlaggedObjects + 0x10) != 0) {
+	if (d3s_ShadowsInitialized != 0) {
 		if (lodMap != 0 && *(char*) &decal[0x1f] == 0) {
 			decal[0x17] = (int) ((minX - ((float*) lodMap)[0x24]) / ((float*) lodMap)[0x28]);
 			decal[0x18] = (int) ((maxX - ((float*) lodMap)[0x24]) / ((float*) lodMap)[0x28] + 1.0);

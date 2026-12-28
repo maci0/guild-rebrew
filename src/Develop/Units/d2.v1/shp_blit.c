@@ -22,6 +22,7 @@
 #define shp_HalfPixelMask32 shp_Storage.shp_HalfPixelMask32
 #define shp_PaletteLookup16 shp_Storage.shp_PaletteLookup16
 #define shp_BlitMode shp_Storage.shp_BlitMode
+#define d2_RleClipPos shp_blit_Data.d2_RleClipPos
 #define d2_RleClipStartX shp_blit_Data.d2_RleClipStartX
 #define SHP_HALF_PIXEL_MASK16 shp_blit_Data.shp_HalfPixelMask16
 #else
@@ -39,10 +40,6 @@
 #endif
 extern unsigned short* shp_ColorRemapTable16;
 void d2_DarkenRect16(unsigned int*, unsigned int, int);
-struct {
-	int x;
-	int y;
-} d2_RleClipPos;
 #endif
 
 extern short d2_LastDrawnShapeWidth;
