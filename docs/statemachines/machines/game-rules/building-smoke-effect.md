@@ -49,7 +49,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `update` | gm_UpdateBuildingSmokeEffect(building) | Called for buildings from the world HUD loop (d2_RunWorldHudLoop), after the world scene is rebuilt (d3_RebuildWorldScene), by the command cm_ExUpdateSmoke and after a building upgrade (cm_ExUpgradeBuilding, cm_ExGebUpgrade). |
+| `update` | gm_UpdateBuildingSmokeEffect(building) | Called for buildings from the world HUD loop (d2_RunWorldHudLoop), after the world scene is rebuilt (init_PrepareScene), by the command cm_ExUpdateSmoke and after a building upgrade (cm_ExUpgradeBuilding, cm_ExGebUpgrade). |
 | `destroy` | cm_ExGebDestroy | The building is torn down; its scene object is destroyed. |
 
 ## Variables

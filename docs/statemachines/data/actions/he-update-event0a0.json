@@ -96,7 +96,7 @@
         "gm_AddTime",
         "io_sprintf",
         "he_MessageBoxQuickjump",
-        "init_EnsureObjektSceneContext",
+        "init_GetObjectUniverse",
         "d3_SelectUniverse",
         "evt_OpenScript",
         "evt_RunScriptWithCommandline"

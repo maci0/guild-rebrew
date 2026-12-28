@@ -680,8 +680,8 @@ extern signed char d3_BuildingCategorySceneIndices[36];
 void d3_SelectUniverse(int a, int b);
 char* ch_Action(char*, int, ...);
 int ch_FindCharacter(void* name);
-int init_EnsureObjektSceneContext(char*);
-int init_AllocateGebaeudeSceneSlot(char*);
+int init_GetObjectUniverse(char*);
+int init_GetGebaeudeUniverse(char*);
 void d3_UpdateEntityTextureVariant(char*);
 void d3r_World(char*, char*, char*);
 char* sim_CreateCharacter(int, int, int, int, int);
@@ -712,7 +712,7 @@ EVT_SCRIPT_RECORD* evt_OpenScript(int);
 void evt_RunScriptWithCommandline(char*, int, ...);
 void sv_SetBuildingFlags(void* p);
 int gm_GetSeason(char*);
-void d3_ApplySeasonTextureSet(int);
+void init_SelectBuildingSet(int);
 char d3_EnumObjectsUniverseNoUserData(char*, char*, unsigned int, void (*)(char*));
 void d3_EnumObjectsUniverse(int a, int b, int c, int d, void* out);
 void gm_UpdateBuildingSmokeEffect(char*);
@@ -10361,10 +10361,10 @@ int cm_ExSysMessage(char* pkt, char* out)
 			if (e != 0) {
 				r = gm_ff_Objekt(*(int*) ((char*) e + 0x5d), 1, 1, *(int*) ((char*) &packet + 0x15));
 				if (r != 0) {
-					d3_UpdateBuildingView(e, *r);
+					init_PrepareLocation(e, *r);
 				}
 				else {
-					d3_UpdateBuildingView(e, 0xfd);
+					init_PrepareLocation(e, 0xfd);
 				}
 			}
 			break;
@@ -11286,10 +11286,10 @@ int cm_ExChrWalkToDummy(char* command, char* result)
 	}
 	saved = d3_CurrentContextIndex;
 	if (*(int*) (command + 0x18) != -1) {
-		k = init_EnsureObjektSceneContext(s);
+		k = init_GetObjectUniverse(s);
 	}
 	else if (*(int*) (command + 0x14) != -1) {
-		k = init_AllocateGebaeudeSceneSlot(r);
+		k = init_GetGebaeudeUniverse(r);
 	}
 	else {
 		k = 0;
@@ -11364,10 +11364,10 @@ int cm_ExChrGotoSceneObject(char* x, char* out)
 		}
 	}
 	if (d != 0 && d->type.s16 != 0xfd) {
-		k = init_EnsureObjektSceneContext((char*) d);
+		k = init_GetObjectUniverse((char*) d);
 	}
 	else if (s != 0 && gm_CheckEntityType((char*) s) != 0) {
-		k = init_AllocateGebaeudeSceneSlot((char*) s);
+		k = init_GetGebaeudeUniverse((char*) s);
 		d = (OBJECT_INSTANCE*) gm_ff_Objekt(s->object_list_head.s32, 1, 0, 0xfd);
 	}
 	else {
@@ -11569,7 +11569,7 @@ int cm_ExChrGotoBuilding(char* e, char* out)
 				name = (char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[q->type.u16];
 				sprintf(buf, "dummy_gate_ob_%s", strupr(name + 1));
 				q = (OBJECT_INSTANCE*) gm_ff_Objekt(C->object_list_head.s32, 1, 0, 0xfd);
-				k = init_AllocateGebaeudeSceneSlot((char*) C);
+				k = init_GetGebaeudeUniverse((char*) C);
 				if (k >= 0 && q != 0) {
 					ch_GetUp(o, "sitzend/aufstehen");
 					r = ch_UseGate(o, buf, "dummy_gate_ob_AUSSEN_RAUM", k, C->entity_id.s32, q->entity_id.s32);
@@ -11584,7 +11584,7 @@ int cm_ExChrGotoBuilding(char* e, char* out)
 		}
 
 		if (B->entity_id.s32 != C->entity_id.s32) {
-			k = init_AllocateGebaeudeSceneSlot((char*) C);
+			k = init_GetGebaeudeUniverse((char*) C);
 			if (k < 0) {
 				goto end;
 			}
@@ -11715,7 +11715,7 @@ int cm_ExChrGotoBuilding(char* e, char* out)
 			goto saved_exit;
 		}
 		if (*(int*) (e + 0x18) != -1) {
-			k = init_EnsureObjektSceneContext((char*) gm_ff_Objekt(B->object_list_head.s32, 1, 1, *(int*) (e + 0x18)));
+			k = init_GetObjectUniverse((char*) gm_ff_Objekt(B->object_list_head.s32, 1, 1, *(int*) (e + 0x18)));
 		}
 		else {
 			k = 0;
@@ -11769,7 +11769,7 @@ int cm_ExChrGotoBuilding(char* e, char* out)
 			q = (OBJECT_INSTANCE*) gm_ff_Objekt(B->object_list_head.s32, 1, 0, 0xfd);
 		}
 		if (q == 0) {
-			k = init_AllocateGebaeudeSceneSlot((char*) B);
+			k = init_GetGebaeudeUniverse((char*) B);
 			if (k < 0) {
 				goto saved_exit;
 			}
@@ -11785,7 +11785,7 @@ int cm_ExChrGotoBuilding(char* e, char* out)
 			if (B->entity_id.s32 == ((CH_CHARACTER_RECORD*) o)->building_entity_id) {
 				goto saved_exit;
 			}
-			k = init_AllocateGebaeudeSceneSlot((char*) B);
+			k = init_GetGebaeudeUniverse((char*) B);
 			if (k < 0) {
 				goto end;
 			}
@@ -11816,7 +11816,7 @@ int cm_ExChrGotoBuilding(char* e, char* out)
 			}
 		}
 		else {
-			k = init_EnsureObjektSceneContext((char*) q);
+			k = init_GetObjectUniverse((char*) q);
 			name = (char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[q->type.u16];
 			sprintf(buf, "dummy_gate_ob_%s", strupr(name + 1));
 			if (C != 0) {
@@ -11872,12 +11872,12 @@ int cm_ExChrUseGate(char* command, char* result)
 		source_gate_object = (OBJECT_INSTANCE*) gm_ff_Objekt(building->object_list_head.s32, 1, 0, 0xfd);
 	}
 	if (destination_gate_object->type.u16 == 0xfd) {
-		destination_scene_index = init_AllocateGebaeudeSceneSlot((char*) building);
+		destination_scene_index = init_GetGebaeudeUniverse((char*) building);
 		sprintf(destination_gate_name, "dummy_gate_ob_AUSSEN_RAUM");
 	}
 	else {
 		prototype_record = (char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[destination_gate_object->type.u16];
-		destination_scene_index = init_EnsureObjektSceneContext((char*) destination_gate_object);
+		destination_scene_index = init_GetObjectUniverse((char*) destination_gate_object);
 		sprintf(destination_gate_name, "dummy_gate_ob_%s", strupr(prototype_record + 1));
 	}
 	prototype_record = (char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[source_gate_object->type.u16];
@@ -12162,7 +12162,7 @@ int cm_ExUpgradeBuilding(char* upgradeCmd, char* replyData)
 				*(int*) (h + 0x104) = 0;
 			}
 		}
-		d3_BindEntitySceneObject((char*) obj, (unsigned char*) upgradeBuilding, 2);
+		init_RegisterObject((char*) obj, (unsigned char*) upgradeBuilding, 2);
 		sv_SetBuildingFlags(upgradeBuilding);
 		h = upgradeBuilding->scene_object.s32;
 		if (h != 0) {
@@ -12182,12 +12182,12 @@ int cm_ExUpgradeBuilding(char* upgradeCmd, char* replyData)
 			else if (res == 3) {
 				(*(unsigned char*) &d3_CurrentSeason) = res;
 			}
-			d3_ApplySeasonTextureSet(upgradeBuilding->scene_object.s32);
+			init_SelectBuildingSet(upgradeBuilding->scene_object.s32);
 			d3_EnumObjectsUniverseNoUserData(
 				(char*) ((unsigned int) d3_ActiveScene),
 				(char*) upgradeBuilding->scene_object.s32,
 				0x2c0,
-				(void (*)(char*)) d3_ReparentFackelLights
+				(void (*)(char*)) init_RemoveTorchHelper
 			);
 			f = (float) d3_DaylightPhaseIndex + d3_DaylightPhaseFraction;
 			d3_EnumObjectsUniverse(
@@ -12333,7 +12333,7 @@ int cm_ExGebUpgrade(char* upgradeCmd, char* replyData)
 				*(int*) (h + 0x104) = 0;
 			}
 		}
-		d3_BindEntitySceneObject((char*) obj, (unsigned char*) upgradeBuilding, 2);
+		init_RegisterObject((char*) obj, (unsigned char*) upgradeBuilding, 2);
 		sv_SetBuildingFlags(upgradeBuilding);
 		h = upgradeBuilding->scene_object.s32;
 		if (h != 0) {
@@ -12353,12 +12353,12 @@ int cm_ExGebUpgrade(char* upgradeCmd, char* replyData)
 			else if (res == 3) {
 				d3_CurrentSeason = res;
 			}
-			d3_ApplySeasonTextureSet(upgradeBuilding->scene_object.s32);
+			init_SelectBuildingSet(upgradeBuilding->scene_object.s32);
 			d3_EnumObjectsUniverseNoUserData(
 				(char*) d3_ActiveScene,
 				(char*) upgradeBuilding->scene_object.s32,
 				0x2c0,
-				(void (*)(char*)) d3_ReparentFackelLights
+				(void (*)(char*)) init_RemoveTorchHelper
 			);
 			f = (float) d3_DaylightPhaseIndex + d3_DaylightPhaseFraction;
 			d3_EnumObjectsUniverse(
@@ -13622,7 +13622,7 @@ load:
 	d3_SetObjectPosition(handle, &pos[0]);
 	d3_SetObjectAngle(handle, request + 0x29);
 	d3_SetObjectGroundPosition((char*) handle, (float*) pos);
-	d3_BindEntitySceneObject((char*) handle, (unsigned char*) geb, 2);
+	init_RegisterObject((char*) handle, (unsigned char*) geb, 2);
 	lc_GetGebaeudeBauklasse(*geb, tmp);
 #if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
 	strcpy(shortname, tmp);

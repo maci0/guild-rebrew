@@ -90,8 +90,8 @@
       "calls": [
         "gm_ff_Objekt",
         "d2_EnterObjektInterior",
-        "d3_UpdateBuildingView",
-        "d3_SetupInteriorScene",
+        "init_PrepareLocation",
+        "init_Location",
         "lc_HandleEinkauf"
       ],
       "doc": "The player clicked a door or room object that may be entered: the view moves into that room and the frame loop depth is recorded as the new base.",
@@ -107,8 +107,8 @@
       "calls": [
         "gm_ff_Objekt",
         "d2_EnterObjektInterior",
-        "d3_UpdateBuildingView",
-        "d3_SetupInteriorScene",
+        "init_PrepareLocation",
+        "init_Location",
         "lc_HandleEinkauf"
       ],
       "doc": "An entry was requested earlier, for example by a script or by entering from the map, and the room is not the current one yet: switch to it.",
@@ -131,8 +131,8 @@
       "calls": [
         "gm_ff_Objekt",
         "d2_EnterObjektInterior",
-        "d3_UpdateBuildingView",
-        "d3_SetupInteriorScene",
+        "init_PrepareLocation",
+        "init_Location",
         "lc_HandleEinkauf"
       ],
       "doc": "An interior item was selected without a person: the view goes to the room that holds it.",

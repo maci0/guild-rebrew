@@ -46,7 +46,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Table not initialised |  | initial | BSS memory before the first reset. |  |
 | Reset: 42 empty slots |  | normal | All bytes zero, then per slot id = index, holder = -1, setter = -1. Status and applicant count stay 0. Role bytes: slots 0 and 1 hold role 1, slot 2 role 2, slot 3 role 3, slots 4 and 5 role 4, slot 6 role 5, slot 7 role 6, slots 8 and 9 role 7, then slot n holds role n - 2 up to slot 41 with role 0x27. |  |
-| Filling the 30 city offices |  | normal | A new game fills the 30 city offices with people. amt_InitOfficeHolders creates or reuses 30 characters and assigns one to each of slots 0 to 29. | [Starting office holders of a new game](amt-office-holders-init.md) |
+| Filling the 30 city offices |  | normal | A new game fills the 30 city offices with people. init_Stadtaemter creates or reuses 30 characters and assigns one to each of slots 0 to 29. | [Starting office holders of a new game](amt-office-holders-init.md) |
 | Populated (new game) |  | normal | A new game has its 30 city offices filled with starting office holders. |  |
 | Checking savegame slot count |  | choice | The loader compares the slot count in the file with the count expected for the savegame version. |  |
 | Loaded from savegame |  | normal | The office table holds the holders, applicants and statuses of the saved game. |  |
@@ -58,8 +58,8 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | any state | save | `!write_ok` | same state | No file or a failed write: the save of the office section stops at that field and returns 0. The table itself is unchanged. | `ret = 0` | `vfs_fwrite` | `amt_fio_SaveAemter:8` |
 | 1 | Table not initialised | reset-table |  | Reset: 42 empty slots | Town setup or savegame loading wipes the office table so that every office is empty and unassigned. |  | `srv_InitBuildingTypeTable` | `srv_InitBuildingTypeTable:1` |
-| 2 | Reset: 42 empty slots | populate |  | Filling the 30 city offices | A new game starts: the town gets its first generation of office holders. |  | `amt_InitOfficeHolders` | `amt_InitOfficeHolders:1` |
-| 3 | Filling the 30 city offices | automatic |  | Populated (new game) | All 30 city offices have a holder. amt_InitOfficeHolders returns 1. |  |  | `amt_InitOfficeHolders:343` |
+| 2 | Reset: 42 empty slots | populate |  | Filling the 30 city offices | A new game starts: the town gets its first generation of office holders. |  | `init_Stadtaemter` | `init_Stadtaemter:1` |
+| 3 | Filling the 30 city offices | automatic |  | Populated (new game) | All 30 city offices have a holder. init_Stadtaemter returns 1. |  |  | `init_Stadtaemter:343` |
 | 4 | any state | load |  | Checking savegame slot count | The loader resets the table first, then reads the count. |  | `srv_InitBuildingTypeTable` `ls_memread` | `amt_fio_LoadAemter:9` |
 | 5 | Checking savegame slot count | automatic | `file_count != (version >= 0x10051 ? 42 : 37)` | Load failed | Count mismatch. The message text always names 42 as the expected count. | `ret = 0` |  | `amt_fio_LoadAemter:16` |
 | 6 | Checking savegame slot count | automatic | `!read_ok` | Load failed | The savegame ends early or is damaged, so the offices cannot be restored. | `ret = 0` |  | `amt_fio_LoadAemter:21` |
@@ -72,8 +72,8 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `reset-table` | srv_InitBuildingTypeTable() | Called from gm_LoadCityMap, main_RunGameLoop and the server start. |
-| `populate` | amt_InitOfficeHolders() | New game only, from gm_InitStartingEntitiesAndRelations. |
+| `reset-table` | srv_InitBuildingTypeTable() | Called from init_Manual, main_RunGameLoop and the server start. |
+| `populate` | init_Stadtaemter() | New game only, from init_Besitz. |
 | `load` | amt_fio_LoadAemter(file, version) | A savegame is being loaded and its office section is read. |
 | `save` | amt_fio_SaveAemter(file) | The game is being saved and the office table is written to the savegame. |
 

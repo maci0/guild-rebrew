@@ -276,7 +276,7 @@ void cm_RequestSysMessage(int, void*);
 void sim_SetResidence(void*, int);
 int gm_GetSeason(int);
 int gm_DebitCityTreasury(int);
-void d3_ApplySeasonTextureSet(int);
+void init_SelectBuildingSet(int);
 void sv_SetBuildingFlags(void*);
 void he_UpdateBuildingSide(int);
 int he_GetMaxConstructionSteps(char*);
@@ -1821,7 +1821,7 @@ void he_RunObjektBauen(char* u)
 			gm_ResolveEntityById(0, (void**) (&x), 0, ((HE_ACTION_RECORD*) u)->f_b8);
 			gm_AddTime((pos14_7f4c00*) (u + 0x52), 0, 1, 0);
 			if (((HE_ACTION_RECORD*) u)->f_c4.s32 > ((HE_ACTION_RECORD*) u)->f_c0) {
-				d3_BindEntitySceneObject((char*) *(int*) (x + 0x18), (unsigned char*) x, 1);
+				init_RegisterObject((char*) *(int*) (x + 0x18), (unsigned char*) x, 1);
 				he_FreeHandlungsEinheit(u);
 				break;
 			}
@@ -2159,7 +2159,7 @@ char* he_CreateBuildingSide(float* rot, struct vec3* pos, unsigned char* kind, c
 	}
 	d3_SetObjectPosition(h, pos);
 	d3_SetObjectAngle(h, rot);
-	d3_ReparentFackelLights((int) h);
+	init_RemoveTorchHelper((int) h);
 	d3t_DropObject(h, 1, 0);
 	if (*(float*) (h + 0x50) < pos->y) {
 		*(float*) (h + 0x4c) = pos->x;
@@ -2172,7 +2172,7 @@ char* he_CreateBuildingSide(float* rot, struct vec3* pos, unsigned char* kind, c
 #endif
 	((HE_ACTION_RECORD*) u)->f_bc = ((HE_ACTION_RECORD*) u)->f_c8.s32 = -1;
 	he_UpdateBuildingSide((int) u);
-	d3_BindEntitySceneObject(h, kind, 2);
+	init_RegisterObject(h, kind, 2);
 	d3_SelectUniverse(saved, 1);
 	return h;
 }
@@ -2327,7 +2327,7 @@ void gm_HandleHausbau(char* action_record)
 			d3_SelectUniverse(savedContext, 1);
 			return;
 		}
-		d3_BindEntitySceneObject(
+		init_RegisterObject(
 			(char*) ((BUILDING_RECORD*) construction_building)->scene_object.s32,
 			construction_building,
 			2
@@ -2614,7 +2614,7 @@ void gm_HandleHausbau(char* action_record)
 				else if (state_or_stage_result == 3) {
 					d3_CurrentSeason = (char) state_or_stage_result;
 				}
-				d3_ApplySeasonTextureSet(((BUILDING_RECORD*) construction_building)->scene_object.s32);
+				init_SelectBuildingSet(((BUILDING_RECORD*) construction_building)->scene_object.s32);
 			}
 			if (d3_SceneCellTree) {
 				d3q_AddObjectTree(((BUILDING_RECORD*) construction_building)->scene_object.s32, d3_SceneCellTree);

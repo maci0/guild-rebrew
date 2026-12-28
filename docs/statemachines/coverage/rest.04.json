@@ -1,18 +1,18 @@
 [
   {
-    "functions": ["gm_InitStartingBuildingsAndWorkers"],
+    "functions": ["init_HandwerksMeister"],
     "verdict": "part-of",
     "machine": "app-game-session",
     "reason": "New-game setup step that gives the first player-type entity every production and trade building, sets a 0xfa00 attribute, assigns a worker and sells object 0x135 into it."
   },
   {
-    "functions": ["gm_InitStartingEntitiesAndRelations"],
+    "functions": ["init_Besitz"],
     "verdict": "part-of",
     "machine": "app-game-session",
-    "reason": "New-game setup reached through gm_InitCityAndTradeState: hands buildings and homes to the starting dynasties, staffs city buildings 0xb to 0xd and 0x10, seeds random mutual affinities and ensures the standing city actions."
+    "reason": "New-game setup reached through init_Stadt: hands buildings and homes to the starting dynasties, staffs city buildings 0xb to 0xd and 0x10, seeds random mutual affinities and ensures the standing city actions."
   },
   {
-    "functions": ["gm_InitializeShopInventory"],
+    "functions": ["init_LagerBestand"],
     "verdict": "part-of",
     "machine": "app-game-session",
     "reason": "Map-load step that stocks every kind 0x47 estate's buy (0x1db) and sell (0x1dc) shop with the town variant's 16 goods."
@@ -51,7 +51,7 @@
     "reason": "Converts the target object's position to map cells and sends a cutscene entity slot update with order 3 for the unit, the escape order of the combat cutscene."
   },
   {
-    "functions": ["gm_LoadCityIniData"],
+    "functions": ["init_ReadStadtFromProfile"],
     "verdict": "stateless",
     "reason": "Reads a city .ini (name, map position, faith, history years, currency, weather, privileges, Umland, laws, Kontor import and export) into its gm_TownTable row and recurses into up to 8 neighbour towns."
   },
@@ -96,7 +96,7 @@
     "functions": ["gm_MissionRandomMod"],
     "verdict": "part-of",
     "machine": "ui-d2-choose-mission-warning",
-    "reason": "Advances the mission LCG gm_RandomSeed (seeded by d2_RunChooseMissionWarning and ls_StartNetworkGame) and returns the high word modulo 0x7fff and n."
+    "reason": "Advances the mission LCG gm_RandomSeed (seeded by d2_RunChooseMissionWarning and init_NetworkGame) and returns the high word modulo 0x7fff and n."
   },
   {
     "functions": ["gm_NextCyclicShuffledIndex"],
@@ -313,13 +313,13 @@
     "reason": "Collects open non-warehouse buildings with a scene object and returns the world position of a random one's door dummy, used to place ambient animals."
   },
   {
-    "functions": ["gm_PickRandomGedicht"],
+    "functions": ["lr_GetRandom"],
     "verdict": "part-of",
     "machine": "action-barde-event",
     "reason": "Draws poem ids from 0 to 0x32 until one differs from the bard event's previous poem at +0xac."
   },
   {
-    "functions": ["gm_PickRandomGedichtVariant"],
+    "functions": ["lr_GetRandomLabel"],
     "verdict": "part-of",
     "machine": "action-barde-event",
     "reason": "Returns a random variant 0 to 9 for the bard event entry, or 0x1e2b when the entry is missing."
@@ -475,7 +475,7 @@
     "reason": "Prices a tavern deal from the player's wealth and decides by the per-player bias at entity table +0x58 whether the player sells or buys, then moves the bias toward the other side."
   },
   {
-    "functions": ["gm_RestockTownMarket"],
+    "functions": ["init_MarktStartAngebot"],
     "verdict": "part-of",
     "machine": "app-game-session",
     "reason": "New-game step that gives each of the town's 85 market goods to its city holder in a random share (0.5 to 1.5 for kinds 0x17 and 0x25, else 0.2 to 1.2) of the slot's target stock."
@@ -546,7 +546,7 @@
   {
     "functions": ["sim_SetPlayersAge"],
     "verdict": "stateless",
-    "reason": "Data setter used by amt_InitOfficeHolders: writes a new age to +10 and rescales the health float at +0x1c for the added years."
+    "reason": "Data setter used by init_Stadtaemter: writes a new age to +10 and rescales the health float at +0x1c for the added years."
   },
   {
     "functions": ["mis_SetCooperativeMission"],

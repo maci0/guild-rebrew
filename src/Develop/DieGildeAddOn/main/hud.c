@@ -295,7 +295,7 @@ extern void gm_UpdateWeatherWave();
 extern void he_FreeHandlungsEinheit(char*);
 extern void he_UpdateRealTime();
 extern char* he_StartHandlungSearch(int, ...);
-extern int init_AllocateGebaeudeSceneSlot(unsigned char*);
+extern int init_GetGebaeudeUniverse(unsigned char*);
 extern float d3_CameraReservedHeight;
 extern void opt_MakeNetworkSave(char*, char*);
 extern int main_D2TickEnabled;
@@ -1276,7 +1276,7 @@ typedef struct {
 /* removed conflicting char* gm_ff_Objekt(int container_id, int arg_count, int filter_kind, int filter_word_2); */
 int gm_CheckEntityType(void* p);
 int gm_IsWarehouse(void* p);
-int init_EnsureObjektSceneContext(void* p);
+int init_GetObjectUniverse(void* p);
 void init_LoadObjektScene(int objectTypeIndex);
 void main_ExitToFrameHandler(void* p);
 
@@ -1347,7 +1347,7 @@ void d2_EnterBuildingObjekt(char* buildingRecord, int objektId, char* entryText)
 				sv_SelectedBuilding = d2_InsideBuildingActive.entered.objekt;
 				d2_InsideBuildingActive.active = 0;
 				d2_SceneOverlayModalCount = 0;
-				n = init_EnsureObjektSceneContext(d2_InsideBuildingActive.entered.objekt);
+				n = init_GetObjectUniverse(d2_InsideBuildingActive.entered.objekt);
 				if (((SCENE_CONTEXT_VIEW*) d3_SceneCtxData.d3_Universes)[n].needs_load != 0) {
 					init_LoadObjektScene(*(unsigned short*) d2_InsideBuildingActive.entered.objekt);
 				}
@@ -3563,7 +3563,7 @@ void gm_CountBuildingWorkers(char* o)
 #endif
 
 /* removed dup: extern int cm_SendSetHE(char, char*); */
-/* removed dup: extern int init_EnsureObjektSceneContext(char*); */
+/* removed dup: extern int init_GetObjectUniverse(char*); */
 /* removed conflicting: extern void* evt_FindScriptById(int); */
 /* removed conflicting: extern void evt_RequestScriptExit(char*); */
 
@@ -3622,10 +3622,10 @@ void he_AssignActionSlot(BUILDING_RECORD* activeRec, char* sceneObj, int index, 
 	if (sceneObj != 0) {
 		rec = (ACTION_CONTEXT_REC*) (gm_QueryBaseRegistry.lpGebaeudePROT + (unsigned int) activeRec->type.u8 * 0x24d);
 		if (*(short*) sceneObj != 0xfd) {
-			contextIdx = init_EnsureObjektSceneContext(sceneObj);
+			contextIdx = init_GetObjectUniverse(sceneObj);
 		}
 		else {
-			contextIdx = init_AllocateGebaeudeSceneSlot((unsigned char*) activeRec);
+			contextIdx = init_GetGebaeudeUniverse((unsigned char*) activeRec);
 		}
 		cls = gm_GetSeason((int*) &gm_ClockTimestampNow);
 		tick = (*(int*) ((char*) &gm_ClockTimestampNow + 0x4)) & 0xffff;
@@ -9349,8 +9349,8 @@ char d3sm_Screen2SuperMap(int, int, int, int*, int*);
 void d2_AddDisplayCounter(int key, int amt);
 void ResetDisplayCounters(void);
 int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short* object, int actor);
-/* removed conflicting: int init_EnsureObjektSceneContext(char*); */
-int init_AllocateGebaeudeSceneSlot(unsigned char*);
+/* removed conflicting: int init_GetObjectUniverse(char*); */
+int init_GetGebaeudeUniverse(unsigned char*);
 
 /* ADDRESS: GOLDTL 0x00531620 */
 /* ADDRESS: GOLDDETL 0x00519fa0 */
@@ -9545,10 +9545,10 @@ L192f:
 			((void (*)(int, int, int, int)) he_AssignActionSlot)(*(int*) (e + 0x16c), 0, *(unsigned short*) e, 0);
 		}
 		if (*(unsigned short*) sv_SelectedInteriorItem != 0xfd) {
-			ei = init_EnsureObjektSceneContext((char*) sv_SelectedInteriorItem);
+			ei = init_GetObjectUniverse((char*) sv_SelectedInteriorItem);
 		}
 		else if (d2_InteriorBuilding != 0) {
-			ei = init_AllocateGebaeudeSceneSlot(d2_InteriorBuilding);
+			ei = init_GetGebaeudeUniverse(d2_InteriorBuilding);
 		}
 		else if (d2_VisitedBuilding != 0) {
 			ei = 0;

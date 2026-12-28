@@ -62,7 +62,7 @@
     {
       "id": "update",
       "label": "gm_UpdateBuildingSmokeEffect(building)",
-      "doc": "Called for buildings from the world HUD loop (d2_RunWorldHudLoop), after the world scene is rebuilt (d3_RebuildWorldScene), by the command cm_ExUpdateSmoke and after a building upgrade (cm_ExUpgradeBuilding, cm_ExGebUpgrade)."
+      "doc": "Called for buildings from the world HUD loop (d2_RunWorldHudLoop), after the world scene is rebuilt (init_PrepareScene), by the command cm_ExUpdateSmoke and after a building upgrade (cm_ExUpgradeBuilding, cm_ExGebUpgrade)."
     },
     {
       "id": "destroy",

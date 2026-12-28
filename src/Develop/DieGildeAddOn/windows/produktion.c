@@ -1649,7 +1649,7 @@ int gm_CheckEntityType(unsigned char*);
 void d2_EnterBuildingObjekt(char* buildingRecord, int objektId, char* entryText);
 int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short* object, int actor);
 void d3_FocusCameraOnEntity();
-void d3_SetupInteriorScene(unsigned char*, int);
+void init_Location(unsigned char*, int);
 void d3t_SetObject(char*, float*, float*, int, int);
 extern char gm_InWorldHud;
 extern int d2_InfoPanelBuildBtnId;
@@ -1758,8 +1758,8 @@ void sv_MessageBoxGreen(char*, char*, int);
 void init_LoadObjektScene(int objectTypeIndex);
 void d3_InflateUniverse(int);
 int d3_EnumObjectsUniverseNoUserData(void*, int, int, void*);
-void ch_PreloadBuildingMotions(char*);
-void d3_CleanupBuildingScene(char*);
+void init_AnimationPreload(char*);
+void init_UnprepareLocation(char*);
 void d2_RunKerkerplanHotspot(int, void*);
 void d2_RunKerkerZelleMenu(char*, char*);
 void d2_RunAlchemistMenu(int, void*);
@@ -1768,7 +1768,7 @@ void d2_RunDomizilKabinettMenu(int, void*);
 void d2_RunDomizilKanoneMenu(int, void*);
 extern int gm_VisitMessage;
 int lc_CheckOeffnungszeiten(unsigned char* building);
-int init_AllocateGebaeudeSceneSlot(unsigned char* building);
+int init_GetGebaeudeUniverse(unsigned char* building);
 void plt_ClearPlantMap(int slots);
 void d2_RunFriedhofKapelleMenu(void*);
 void d2_RunFriedhofSeanceMenu(void*);
@@ -5691,8 +5691,8 @@ void d3_UpdateBuildingInteriorState(void)
 			(gm_GetEntityUiFlags(gm_LocalPlayerSlot, d2_InteriorBuilding, hud_State.sv_SelectedObjekt, 0) & 0x4000)) {
 			x = gm_ff_Objekt(*(int*) (d2_InteriorBuilding + 0x5d), 2, 6, 0, 0xfd);
 			d2_EnterObjektInterior((void*) hud_State.sv_SelectedObjekt);
-			d3_UpdateBuildingView(d2_InteriorBuilding, 0xfd);
-			d3_SetupInteriorScene(d2_InteriorBuilding, x);
+			init_PrepareLocation(d2_InteriorBuilding, 0xfd);
+			init_Location(d2_InteriorBuilding, x);
 			main_BaseFrameLoopDepth = main_FrameLoopDepth;
 		}
 	}
@@ -5701,8 +5701,8 @@ void d3_UpdateBuildingInteriorState(void)
 		x = gm_ff_Objekt(*(int*) (d2_InteriorBuilding + 0x5d), 2, 6, 0, 0xfd);
 		if (d2_InsideBuildingActive.entered.objekt != (char*) x) {
 			d2_EnterObjektInterior((void*) d2_InsideBuildingActive.entered.objekt);
-			d3_UpdateBuildingView(d2_InteriorBuilding, 0xfd);
-			d3_SetupInteriorScene(d2_InteriorBuilding, x);
+			init_PrepareLocation(d2_InteriorBuilding, 0xfd);
+			init_Location(d2_InteriorBuilding, x);
 		}
 		else {
 			d2_InsideBuildingActive.active = 0;
@@ -5713,8 +5713,8 @@ void d3_UpdateBuildingInteriorState(void)
 	if (sv_SelectedInteriorItem != 0 && sv_SelectedPersonCount == 0) {
 		x = gm_ff_Objekt(*(int*) (d2_InteriorBuilding + 0x5d), 2, 6, 0, 0xfd);
 		d2_EnterObjektInterior((void*) sv_SelectedInteriorItem);
-		d3_UpdateBuildingView(d2_InteriorBuilding, 0xfd);
-		d3_SetupInteriorScene(d2_InteriorBuilding, x);
+		init_PrepareLocation(d2_InteriorBuilding, 0xfd);
+		init_Location(d2_InteriorBuilding, x);
 	}
 	e = d2_InteriorBuilding;
 	r = (char*) &((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[*e];
@@ -5765,7 +5765,7 @@ void d2_RunWorldHudLoop(void)
 
 	season = gm_GetSeason((int*) (char*) &gm_ClockTimestampNow);
 	d3_ActiveSelectionSlot = -1;
-	d3_ResetWorldSceneState();
+	init_PrepareCity();
 	if (d3_FloorGeometryDirty) {
 		d3fl_CalcDivision((int*) d3_CurrentFloor);
 		d3_FloorGeometryDirty = 0;
@@ -14819,10 +14819,10 @@ int gm_RunGebaeudeVisit(char* o, int p2)
 				d3_SelectUniverse((signed char) ((u8*) &init_SceneContextIndices)[*(u16*) msg], 0);
 				d3_InflateUniverse(3);
 				d3_EnumObjectsUniverseNoUserData((void*) *&d3_ActiveScene, 0, 0xe0, (void*) d3s_Invalidate);
-				ch_PreloadBuildingMotions(o);
+				init_AnimationPreload(o);
 				t = *(int*) &d2_VisitedBuilding;
-				d3_UpdateBuildingView((char*) t, *(u16*) (t + 0x29));
-				d3_SetupInteriorScene((char*) *(int*) &d2_VisitedBuilding, (int) (char*) *(int*) &sv_SelectedBuilding);
+				init_PrepareLocation((char*) t, *(u16*) (t + 0x29));
+				init_Location((char*) *(int*) &d2_VisitedBuilding, (int) (char*) *(int*) &sv_SelectedBuilding);
 				t = *(int*) &d3_ActiveCamera;
 				d3_SetObjectPosition((void*) t, (float*) ((char*) t + 0x5c));
 				t = *(int*) &d3_ActiveCamera;
@@ -15020,7 +15020,7 @@ int gm_RunGebaeudeVisit(char* o, int p2)
 			if (i != -1) {
 				evt_WaitForScriptExit(i);
 			}
-			d3_CleanupBuildingScene(o);
+			init_UnprepareLocation(o);
 			d2_SceneOverlayModalCount = 1;
 			if (*(int*) &d2_VisitedBuilding == 0) {
 				d2_DialogCloseRequested = 1;
@@ -15039,7 +15039,7 @@ int gm_RunGebaeudeVisit(char* o, int p2)
 	ch_RenderSectorId = -1;
 	*(int*) &d2_VisitedBuilding = 0;
 	*(int*) &sv_SelectedBuilding = 0;
-	d3_ResetWorldSceneState();
+	init_PrepareCity();
 	*(int*) &hud_State.d3_SavedCameraPos = *(int*) &saved.pos[0];
 	*(int*) &(*(float*) ((char*) hud_State.d3_SavedCameraPos + 0x4)) = *(int*) &saved.pos[1];
 	*(int*) &(*(float*) ((char*) hud_State.d3_SavedCameraPos + 0x8)) = *(int*) &saved.pos[2];
@@ -15094,7 +15094,7 @@ void d2_EnterGebaeudeInterior(unsigned char* building)
 	saved.rotation[1] = (*(float*) ((char*) hud_State.d3_CameraTargetRotation + 0x4));
 	saved.rotation[2] = (*(float*) ((char*) hud_State.d3_CameraTargetRotation + 0x8));
 	strcpy(ch_cur_stepsample, "normal_s");
-	context_index = init_AllocateGebaeudeSceneSlot(buildingPtr);
+	context_index = init_GetGebaeudeUniverse(buildingPtr);
 	context_offset = context_index * SCENE_CONTEXT_STRIDE;
 	*(int*) (context_offset + ((int) &d3_SceneCtxData.d3_Universes + 0xb8)) =
 		*(int*) ((int) &d3_SceneCtxData.d3_Universes + 0xb8);
@@ -15133,8 +15133,8 @@ void d2_EnterGebaeudeInterior(unsigned char* building)
 #endif
 			}
 		}
-		d3_UpdateBuildingView((unsigned char*) *(int*) &d2_InteriorBuilding, *(unsigned short*) sector_unit);
-		d3_SetupInteriorScene((unsigned char*) (*(int*) &d2_InteriorBuilding), (int) sector_unit);
+		init_PrepareLocation((unsigned char*) *(int*) &d2_InteriorBuilding, *(unsigned short*) sector_unit);
+		init_Location((unsigned char*) (*(int*) &d2_InteriorBuilding), (int) sector_unit);
 		if (*&d3_ActiveScene != 0) {
 			scene_ui = *(int*) (*&d3_ActiveScene + 0x3c8);
 			if (scene_ui != 0 && *(int*) (scene_ui + 0x210) != 0) {
@@ -15251,7 +15251,7 @@ void d2_EnterGebaeudeInterior(unsigned char* building)
 		evt_WaitForScriptExit(*&evt_LastGfxScriptId);
 	}
 	d3snd_FreeObjectSoundBanks();
-	d3_CleanupBuildingScene((char*) (*(int*) &d2_InteriorBuilding));
+	init_UnprepareLocation((char*) (*(int*) &d2_InteriorBuilding));
 	d3_DeflateUniverse(3);
 	d3_SelectUniverse((int) building, 0);
 	*&hud_PersonMainStore.d2_SelectedPerson = 0;
@@ -15259,7 +15259,7 @@ void d2_EnterGebaeudeInterior(unsigned char* building)
 	*&evt_ActiveContextId = 0;
 	ch_RenderSceneId = -1;
 	ch_RenderSectorId = -1;
-	d3_ResetWorldSceneState();
+	init_PrepareCity();
 	*(float*) &hud_State.d3_SavedCameraPos = saved.position[0];
 	(*(float*) ((char*) hud_State.d3_SavedCameraPos + 0x4)) = saved.position[1];
 	(*(float*) ((char*) hud_State.d3_SavedCameraPos + 0x8)) = saved.position[2];
@@ -15309,8 +15309,8 @@ void d2_EnterObjektInterior(void* objMessage)
 		*(unsigned short*) (*(int*) &d2_InteriorBuilding + 0x29) = *(unsigned short*) objMessage;
 		d3_SelectUniverse(*(char*) (*(unsigned short*) objMessage + (unsigned long) &init_SceneContextIndices), 0);
 		d3_InflateUniverse(3);
-		d3_UpdateBuildingView(*(void**) &d2_InteriorBuilding, *(unsigned short*) objMessage);
-		d3_SetupInteriorScene(*(void**) &d2_InteriorBuilding, (int) objMessage);
+		init_PrepareLocation(*(void**) &d2_InteriorBuilding, *(unsigned short*) objMessage);
+		init_Location(*(void**) &d2_InteriorBuilding, (int) objMessage);
 		if (*(void**) &d3_ActiveScene != 0) {
 			t = *(void**) ((char*) *(void**) &d3_ActiveScene + 0x3c8);
 			if (t != 0 && *(void**) ((char*) t + 0x210) != 0) {

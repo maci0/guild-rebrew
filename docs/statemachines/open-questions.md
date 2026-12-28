@@ -576,7 +576,7 @@ instruction, and edition differences.
 - he_RunGottesdienst was NEAR_MATCHING at the time in GOLDTL and GOLDDETL (965 bytes each); states, guards and state writes were read from GOLDTL 0x0054a6a0 and agree with the C body. Addresses: GOLD 0x005427d0, GOLDDE 0x00542590, GOLDTL 0x0054a6a0 and GOLDDETL 0x00530b80.
 - The function writes -1 itself; -2 and outside writes of -1 are the cancel event.
 - Choosing the sermon topic (ai_SelectThemaPredigt, the player's dialog) and the collection (gm_ApplyPredigtCollection) are outside this machine.
-- Creation: he_SupervisorKirche (GOLDTL 0x005471c0, GOLD 0x0053f3f0, GOLDDETL 0x0052d7b0, all RELOC), called from gm_InitStartingEntitiesAndRelations and he_RunDailyActionMaintenance, walks the church buildings (filter 1, 5, 7) and sends a kind 0x2b create (cm_SendCopyEntityData, owner the city) for each church without a kind 0x2b action. Its found flag (ebp) is cleared once before the loop (0x005471dc) and set at 0x0054728b, never reset per building: once one church in the walk has its action, no later church in that walk gets one. Churches earlier in the walk still do, so the daily pass fills the gaps only up to the first church that already has one.
+- Creation: he_SupervisorKirche (GOLDTL 0x005471c0, GOLD 0x0053f3f0, GOLDDETL 0x0052d7b0, all RELOC), called from init_Besitz and he_RunDailyActionMaintenance, walks the church buildings (filter 1, 5, 7) and sends a kind 0x2b create (cm_SendCopyEntityData, owner the city) for each church without a kind 0x2b action. Its found flag (ebp) is cleared once before the loop (0x005471dc) and set at 0x0054728b, never reset per building: once one church in the walk has its action, no later church in that walk gets one. Churches earlier in the walk still do, so the daily pass fills the gaps only up to the first church that already has one.
 
 ### [Grabpflege (grave care) action](machines/actions/action-grabpflege.md)
 
@@ -1907,7 +1907,7 @@ instruction, and edition differences.
 ### [Run: Ablass kaufen (buy indulgence, confess)](machines/ai/ai-run-ablass-kaufen.md)
 
 - Order record kinds seen in this slice (first byte of the 0x18 byte record): 1 special object owned, 2 goods type and amount, 4 building id, 7 person id, 8 pending action, 0x0a office application, 0x0e study choice, 0x10 privilege or office action, 0x12 money amount, 0x13 goods offer, 0x14 credit terms, 0x17 training choice. The names are inferred from how the run routines use the fields.
-- Before the transfer the paid amount is added to field +0x1ac of the buyer's entity record (am_ExecAblassKaufen:25): cm_ExChangeAttribute (cm_ExChangeAttribute:1) adds every 4 byte packet value to the field (cm_ExChangeAttribute:62). +0x1ac is ENTITY_RECORD.wealth (ENTITY_RECORD_VIEW:64), the value gm_GetWealthRank (gm_GetWealthRank:1) ranks characters by; gm_InitCityOfficialsAndCitizens:19 and amt_InitOfficeHolders:160 seed it the same way.
+- Before the transfer the paid amount is added to field +0x1ac of the buyer's entity record (am_ExecAblassKaufen:25): cm_ExChangeAttribute (cm_ExChangeAttribute:1) adds every 4 byte packet value to the field (cm_ExChangeAttribute:62). +0x1ac is ENTITY_RECORD.wealth (ENTITY_RECORD_VIEW:64), the value gm_GetWealthRank (gm_GetWealthRank:1) ranks characters by; init_NPCs:19 and init_Stadtaemter:160 seed it the same way.
 - Addresses: GOLD 0x0049cb50, GOLDDE 0x0049cb60, GOLDTL 0x0049c590 and GOLDDETL 0x0048afd0.
 
 ### [Run: alchemy items (buy or use)](machines/ai/ai-run-alchemistry-items.md)
@@ -2206,7 +2206,7 @@ instruction, and edition differences.
 - Both functions pause the game clock callback (gm_AdvanceGameClock) around the load when mode bit 0x08 is set and it was not already paused, and resume it on every exit path.
 - Differences of init_LoadObjektScene: it fades before the cache check with loop flags | 0x100080 (the Gebaeude version uses | 0x80 and, for a first load, also fades when d2_InsideBuildingActive is set), traverses with mask 0x1e0 instead of 0x160, calls ch_UpdateCharacterHeight for characters that keep their position, and on a failed d3_LoadScene jumps straight to the clock resume (0x00510db7 and 0x00510e6b to 0x00511011) without selecting the saved context again.
 - When no free context exists the code reports "init_LoadGebaeudeScene:Could not find a free universe..." and still continues with index -1.
-- No transition back to unloaded exists in these two functions. d3_ResetSceneContextIndices, called from main_OpenEngine, is outside this slice.
+- No transition back to unloaded exists in these two functions. init_Open, called from main_OpenEngine, is outside this slice.
 
 ### [Keyboard poll and key repeat](machines/app/app-io-keyboard-repeat.md)
 
@@ -3458,10 +3458,10 @@ instruction, and edition differences.
 
 ### [Building furniture slot visibility](machines/engine3d/d3-building-slot-visibility.md)
 
-- After the slot decision, an item whose flag byte f_13 has bit 0x80 or 0x20 plays the effect script Effekte/upgrade2.esc around its bounding sphere once and the bits are cleared (d3_UpdateBuildingSlotVisibility:172-196). This is the sparkle the player sees on newly bought or upgraded equipment.
+- After the slot decision, an item whose flag byte f_13 has bit 0x80 or 0x20 plays the effect script Effekte/upgrade2.esc around its bounding sphere once and the bits are cleared (init_SetObjectVisible:172-196). This is the sparkle the player sees on newly bought or upgraded equipment.
 - The name rules run for tagged nodes as well, after the slot rules; the simulator shows them only for untagged nodes.
-- The no_ rule is the inverse of ownership: d3_UpdateBuildingSlotVisibility:201-216 hide the placeholder when the item is found.
-- Not modelled: the parent and child stacking rules for raw items in d3_UpdateBuildingSlotVisibility:42-120 (which of several goods stacks is visible, compared through recipe components).
+- The no_ rule is the inverse of ownership: init_SetObjectVisible:201-216 hide the placeholder when the item is found.
+- Not modelled: the parent and child stacking rules for raw items in init_SetObjectVisible:42-120 (which of several goods stacks is visible, compared through recipe components).
 - GOLDDETL twin at 0x00500110. No GOLD address is listed.
 
 ### [Building interior room switch](machines/engine3d/d3-building-interior-room-switch.md)
@@ -4058,7 +4058,7 @@ instruction, and edition differences.
 
 ### [Scene object binding to a game entity](machines/engine3d/d3-bind-entity-scene-object.md)
 
-- Every path stores the entity pointer at object +0x204 and, when the +0x1ec block exists, installs d3_DetachEntitySceneSubtree as its first callback. d3_DisposeObject calls that slot.
+- Every path stores the entity pointer at object +0x204 and, when the +0x1ec block exists, installs init_ObjectDestroyCallback as its first callback. d3_DisposeObject calls that slot.
 - No GOLD address is recorded for this function.
 
 ### [Scene object dispose sequence](machines/engine3d/d3-object-dispose.md)
@@ -4105,10 +4105,10 @@ instruction, and edition differences.
 ### [Scene path supermap on demand](machines/engine3d/d3sm-scene-supermap.md)
 
 - ch_GetSupermap is the same logic for the scene at obj+0x88 (ch_GetSupermap:1-36).
-- gm_LoadCityMap writes scene+0xb0 directly after loading a city, with resolution 0x100 (0x80 for a floor of kind 0x40), so the city map does not go through this lazy path.
+- init_Manual writes scene+0xb0 directly after loading a city, with resolution 0x100 (0x80 for a floor of kind 0x40), so the city map does not go through this lazy path.
 - Other writers of scene+0xb0 for the active scene: cut_CleanupCutscene:37-39 and d2_RunParentProfessionSelection:249-251 free the map with d3sm_Destroy and zero it (ready to none outside the clear event); init_LoadGebaeudeScene:112-115 and init_LoadObjektScene:71-74 free it and rebuild it at once through ch_GetSupermapForUniverse and d3sm_Update; cut_SetupBattleArena:214-216 builds it directly with d3sm_Create when it is 0.
 - When the universe flags are exactly 2, flags & ~2 is 0: the scene context is selected and d3_InflateUniverse(0) runs, but the release and the reselection of the previous context are skipped (ch_GetSupermapForUniverse:16-29), so that context stays selected. Whether flags 2 occur was not checked.
-- The free in Gold d3_ClearAllSceneContexts (0x0050d490) was read from native code only: it walks 0x00fd7c50 in steps of 0x3e0 up to 0x00fe7450, which is scene+0xb0 of every context since d3_Universes is at 0x00fd7ba0, and calls d3sm_Destroy at 0x0050d527.
+- The free in Gold init_KickGameScenes (0x0050d490) was read from native code only: it walks 0x00fd7c50 in steps of 0x3e0 up to 0x00fe7450, which is scene+0xb0 of every context since d3_Universes is at 0x00fd7ba0, and calls d3sm_Destroy at 0x0050d527.
 
 ### [Scene relight request (GOLD)](machines/engine3d/d3-gold-scene-lighting-update.md)
 
@@ -4281,10 +4281,10 @@ instruction, and edition differences.
 
 ### [Terrain textures by season](machines/engine3d/d3-terrain-season-textures.md)
 
-- No variable stores the state. The function finds it by searching the slot names for a suffix (d3_UpdateTerrainSeasonTextures:20,63,106,149), stopping at the first match.
+- No variable stores the state. The function finds it by searching the slot names for a suffix (init_SelectFloorTextures:20,63,106,149), stopping at the first match.
 - Season = round & 3, with 0 spring, 1 summer, 2 autumn, 3 winter (confirmed by the maintainer); the suffixes agree: FRUEHLING is German for spring, HERBST for autumn, and summer is the unsuffixed season 1.
 - If a suffixed file is missing the slot gets the plain name, so the next call sees no suffix and reloads all slots again. The model shows the intended state.
-- d3_UpdateSeasonTextures first walks the scene objects twice (mask 0xc0) with d3_ApplyVegetationTextureSet and d3_ApplySeasonTextureSet. Those callbacks are not covered by this machine.
+- d3_UpdateSeasonTextures first walks the scene objects twice (mask 0xc0) with init_SelectVegetationSet and init_SelectBuildingSet. Those callbacks are not covered by this machine.
 - The initial state summer is a placeholder. The real one comes from the texture names in the loaded floor.
 - Gold 0x00512900 and GOLDDETL 0x00500ab0 share the C text.
 
@@ -4375,10 +4375,10 @@ instruction, and edition differences.
 
 ### [World and building view setup](machines/engine3d/d3-scene-view-context.md)
 
-- d3_UpdateBuildingView also sets ch_RenderSceneId and evt_ActiveContextId to the building (d3_UpdateBuildingView:41-47), limits lighting updates to 0x800 vertices (d3_UpdateBuildingView:62), shows the Pflanzen (plant) map entries for building type 0x1e (d3_UpdateBuildingView:68) and updates the owner decoration of residences (d3_UpdateBuildingView:74).
-- d3_FindObject finds the scene node ordner_DETAILS (German for details folder; string s_6a1fdc at 0x006a1fdc), whose whole subtree the d3_GfxDetails option shows or hides (d3_UpdateBuildingView:32).
-- d3_ResetWorldSceneState notifies the scene hook with code 4 (d3_ResetWorldSceneState:78) and precaches textures in mode 0 after a context switch, otherwise mode 1 (d3_ResetWorldSceneState:91).
-- GOLD (0x00513770, 0x00513080) and GOLDDETL (0x005019d0, 0x00501230) are RELOC twins. GOLD does not call d3_SetExteriorLightingDefaults in the world reset (d3_ResetWorldSceneState:71).
+- init_PrepareLocation also sets ch_RenderSceneId and evt_ActiveContextId to the building (init_PrepareLocation:41-47), limits lighting updates to 0x800 vertices (init_PrepareLocation:62), shows the Pflanzen (plant) map entries for building type 0x1e (init_PrepareLocation:68) and updates the owner decoration of residences (init_PrepareLocation:74).
+- d3_FindObject finds the scene node ordner_DETAILS (German for details folder; string s_6a1fdc at 0x006a1fdc), whose whole subtree the d3_GfxDetails option shows or hides (init_PrepareLocation:32).
+- init_PrepareCity notifies the scene hook with code 4 (init_PrepareCity:78) and precaches textures in mode 0 after a context switch, otherwise mode 1 (init_PrepareCity:91).
+- GOLD (0x00513770, 0x00513080) and GOLDDETL (0x005019d0, 0x00501230) are RELOC twins. GOLD does not call d3_SetExteriorLightingDefaults in the world reset (init_PrepareCity:71).
 
 ### [World scene and terrain load sequence](machines/engine3d/d3-load-scene-and-terrain.md)
 
@@ -4521,7 +4521,7 @@ instruction, and edition differences.
 
 - The path format string is %slocations\%s\Einkauf_%s.esc, read from the binary. The name passed twice is the prototype address plus 1, the name field of the prototype record.
 - The script's field +0xc94 is set to the owner's scene record; evt_ExitScript later resets that record's script id (+0x28) to -1.
-- The result of evt_RunScriptWithCommandline is not checked. If the script fails to parse, has no main or main does not take two parameters, the script id is still written to the owner's scene record and evt_ShopIntroScriptId (evt_StartShopIntroScript:89-91); on a parameter count mismatch the script has already been asked to exit, which frees it when it has no exit function.
+- The result of evt_RunScriptWithCommandline is not checked. If the script fails to parse, has no main or main does not take two parameters, the script id is still written to the owner's scene record and evt_ShopIntroScriptId (init_StartPurchaseScript:89-91); on a parameter count mismatch the script has already been asked to exit, which frees it when it has no exit function.
 - In the non building branch a null object prototype pointer falls back to a zero local; that path formats from address 1 and looks like dead code.
 
 ### [Town chronicle reader](machines/events/history-text-reader.md)
@@ -4603,7 +4603,7 @@ instruction, and edition differences.
 - gm_ChangePlayerIdentityImpl hands every residence of the old character to the town entity through gm_AssignBuildingOwner (gm_ChangePlayerIdentityImpl:39).
 - gm_AllocGebaeude was read from Gold 0x00501580. GoldTL 0x005043d0 (gm_AllocGebaeude) has the same 519 instructions with every operand equal after a consistent one to one address mapping (for example the jump table 0x00501ad8 is 0x00504928), and GoldDETL 0x004ef750 differs from Gold only by two alignment nops after the function (0x00501b4e).
 - Type specific init, Gold jump table at 0x00501ad8 indexed by type - 4: 4..7 store the game time in +0x69 and the owner's entity id (or -1) in +0x65; 0x0b..0x0d set +0x65 to -1; 0x0e..0x10 set +0x65, +0x69, +0x6d to 10, 3, 5; 0x14..0x16 add object 0x1b5; 0x1e allocates a 0x600 byte plant map and falls into 0x1f, 0x20 (+0x30 = 100, price factor 0.8); 0x35..0x37 clear +0x65..+0x6d; 0x47 sets +0x30 to 80000; 0x48..0x4a allocate the graveyard field and assign 3 residents; 0x4b..0x4d allocate AHM_INFO.
-- gm_BindBuildingSceneObjects was read from GoldTL 0x005109f0. A scene object with +0x218 == 0 and a parent in +0x1fc copies the parent's building pointer (0x00510af4).
+- init_AllocGebaeude was read from GoldTL 0x005109f0. A scene object with +0x218 == 0 and a parent in +0x1fc copies the parent's building pointer (0x00510af4).
 - gm_FreeGebaeude returns -1 for a null pointer and -2 for a record that is already free (gm_FreeGebaeude:5-9). It frees the plant map of type 0x1e, the graveyard fields of 0x48..0x4a and AHM_INFO of 0x4b..0x4d, and clears home and work pointers of all 768 entities.
 - No transition models construction. The server construction handlers were read (command.c, both EXACT in SERVER): cm_ExAllocRaum (0x1000d350, cm_ExAllocRaum:1) stamps gm_NextEntityId, resolves the owner id to a character slot (0xffff without owner, a log and failure for an unknown owner), calls gm_AllocGebaeude(type, slot), copies the flag word +0x5a from the request and, when the request says so, 12 dwords into +0x65. cm_ExGebDestroy (0x1000f680, cm_ExGebDestroy:1) looks the building up, removes the links of every kind 0x1d object of class 4 that points at it, clears the workplace pointer +0x16c of all characters and frees the record through gm_FreeGebaeude; the clients do so after removing the scene object and script.
 
@@ -5297,7 +5297,7 @@ instruction, and edition differences.
 ### [Yearly town price update](machines/game-rules/town-season-price-update.md)
 
 - The GoldTL native code of gm_UpdateTownSeasonPrices (0x005020e0, 866 bytes) was read in full and agrees with the C body.
-- Reading row field +0 as the town size comes from gm_CalcTownSlotTargetStock, which uses it where town 0 uses gm_CityPopulation. Row field +8 (GoldTL 0x0085ab88 plus town times 0x2a90) is written here from the second curve and read back by ls_LoadTownData (0x00524088). A byte search of the GoldTL executable finds the absolute address 0x0085ab88 only in this function (0x005022b9 to 0x00502383) and in ls_LoadTownData; a reader through a row pointer plus 8 was not found. The curves are the town's yearly points from its gamedata/cities/<town>.ini, loaded by gm_LoadCityIniData into gm_TownTable rows of 0x2f4 bytes (gm_LoadCityIniData:58-71): the first curve is section A - EINWOHNER (year, inhabitants), the second section A - PRUNK, commented in the game's city files as year and Reichtum (wealth) in percent. Row field +0 is therefore the population and row field +8 the town's splendour (Prunk) percent scaled by factor +0xc. Which code reads field +8 later was not found.
+- Reading row field +0 as the town size comes from gm_CalcTownSlotTargetStock, which uses it where town 0 uses gm_CityPopulation. Row field +8 (GoldTL 0x0085ab88 plus town times 0x2a90) is written here from the second curve and read back by ls_LoadTownData (0x00524088). A byte search of the GoldTL executable finds the absolute address 0x0085ab88 only in this function (0x005022b9 to 0x00502383) and in ls_LoadTownData; a reader through a row pointer plus 8 was not found. The curves are the town's yearly points from its gamedata/cities/<town>.ini, loaded by init_ReadStadtFromProfile into gm_TownTable rows of 0x2f4 bytes (init_ReadStadtFromProfile:58-71): the first curve is section A - EINWOHNER (year, inhabitants), the second section A - PRUNK, commented in the game's city files as year and Reichtum (wealth) in percent. Row field +0 is therefore the population and row field +8 the town's splendour (Prunk) percent scaled by factor +0xc. Which code reads field +8 later was not found.
 - The price is computed before the basis stock is replaced by the supply, so a new basis affects the price one round later.
 - How the offer of a foreign town changes is in market-foreign-slot. For the active town gm_UpdateMarketStockSlots marks a good when a building of the town holds it or a good made from it, then adds or removes it at the market stands.
 - gm_UpdateTownSeasonPrices: GOLD 0x004ff550, GOLDDE 0x004ff550, GOLDTL 0x005020e0 and GOLDDETL 0x004ed720.
@@ -5308,12 +5308,24 @@ instruction, and edition differences.
 - The server's type 4 command reaches cm_OrCommandFlags: cm_ExecCommand dispatches through the table at GOLDTL 0x68a9e0 indexed by the command type byte (0x004c4d01 to 0x004c4d04), and entry 4 (0x68a9f0) holds 0x004c7600, cm_OrCommandFlags.
 - The round end message is sent by the server at hour 23 (ServerMainThread:478). See server-game-loop-tick.
 
+### [init_LoadNetworkGame: client continues a saved network game](machines/loadsave/ls-load-network-game.md)
+
+- opt_MakeNetworkSave writes the .SRV and .SAV files as a pair with flags 6 and 5 (ls-save-network-game). Flag 4 in the uploaded header makes the server skip the relay (ServerMainThread:232).
+- GOLD 0x00511300 and GOLDDETL 0x004ff4c0 build the same body, status RELOC.
+
+### [init_NetworkGame: client start of a new network game](machines/loadsave/ls-start-network-game.md)
+
+- Evidence: the C body is byte verified for GOLD (0x00510e80, RELOC). GOLDTL (0x005145a0) and GOLDDETL (0x004ff040), both 1149 bytes long, were disassembled and compared with GOLD instruction by instruction: all 335 instructions agree in opcode and every non-address operand, including call arguments and branch conditions; only absolute addresses differ, and GOLDDETL adds 3 bytes of trailing nop padding.
+- The server side of these waits: command 4 with payload 9 or 2 (ServerMainThread:170) sets the role bits, command 4 with payload 4 (ServerMainThread:363) sets the go bit. See server-main-thread-phases.
+- System message meanings read in the client handler: 6 stores one byte in a global (cm_ExSysMessage:72), 9 stores the mission index byte and a dword (cm_ExSysMessage:60). That the byte of message 6 is the player count follows from the sender (init_NetworkGame:56).
+- Status text ids 7348 to 7352 index txt_TextEntries. Their wording was read from the game's text data (keys _OPTIONEN_NETZWERK_STATUS_SEND, _RECIEVE, _INIT, _INIT_LOCAL and _WAIT_CLIENTS). The English 7352 has no format field, so the player count passed by sprintf is not shown.
+
 ### [ls_LoadGame read sequence](machines/loadsave/ls-load-savegame.md)
 
 - ls_FileVersion is the save format version in every gate, in ls_WaitAndLoadNetSave too. The source of ls_LoadGame keeps two address names: ls_LoadedHeaderVersion is the header buffer and ls_LoadedHeaderFlags its flag byte.
 - The loaders are opaque steps here. ls_LoadCharacter and ls_LoadActionsAndEvents, ls_LoadCommandQueue and ls_LoadRenderSlots (reached through ls_LoadTabAndWeatherState) were not used as evidence beyond their call sites.
 - On the short save path the file is closed twice when gm_RebuildLoadedReferences fails (ls_LoadGame:77, ls_LoadGame:81).
-- ls_LoadNetworkGame passes a second argument 5 through a cast (ls_LoadNetworkGame:31). The function takes one parameter.
+- init_LoadNetworkGame passes a second argument 5 through a cast (init_LoadNetworkGame:31). The function takes one parameter.
 - GOLD 0x0051c980 and GOLDDETL 0x0050abf0 build the same body, status RELOC.
 
 ### [ls_LoadHeader](machines/loadsave/ls-load-savegame-header.md)
@@ -5321,11 +5333,6 @@ instruction, and edition differences.
 - Field meanings come from users of the header: ls_LoadNetworkSaveHeader reads +0x31 as player count, +0x40 and +0x50 as first and last name, +0x60, +0x63, +0x64 and +0x6c as session settings. ls_RecvGame, ls_WaitAndLoadNetSave and ServerMainThread test the flag byte at +4 with 2 and 4. Other fields are not named.
 - Every early return 0 before ls_LoadHeader:106 leaves the 0xe100 byte scratch buffer allocated.
 - The server build allocates with the tag "ls:tmp" and has no pixel conversion (ls_LoadHeader:3). SERVERDE 0x100111a0, GOLD 0x0051cf10 and GOLDDETL 0x0050b180 build the same function.
-
-### [ls_LoadNetworkGame: client continues a saved network game](machines/loadsave/ls-load-network-game.md)
-
-- opt_MakeNetworkSave writes the .SRV and .SAV files as a pair with flags 6 and 5 (ls-save-network-game). Flag 4 in the uploaded header makes the server skip the relay (ServerMainThread:232).
-- GOLD 0x00511300 and GOLDDETL 0x004ff4c0 build the same body, status RELOC.
 
 ### [ls_LoadNetworkSaveHeader: host picks a saved network game](machines/loadsave/ls-load-network-save-header.md)
 
@@ -5352,13 +5359,6 @@ instruction, and edition differences.
 - The sleep follows the count before the increment, so it comes on the 1st, 17th, 33rd chunk and so on. If the final chunk is one of them it also sleeps, which the model omits for brevity (ls_SendGame:37).
 - The bytes between the file size and the rounded size are whatever m_alloc returned, sent as part of the last chunk.
 - The server stores the chunks in server-save-upload (server slice). GOLD 0x00520a60 and GOLDDETL 0x0050ecc0 build the same body, status RELOC.
-
-### [ls_StartNetworkGame: client start of a new network game](machines/loadsave/ls-start-network-game.md)
-
-- Evidence: the C body is byte verified for GOLD (0x00510e80, RELOC). GOLDTL (0x005145a0) and GOLDDETL (0x004ff040), both 1149 bytes long, were disassembled and compared with GOLD instruction by instruction: all 335 instructions agree in opcode and every non-address operand, including call arguments and branch conditions; only absolute addresses differ, and GOLDDETL adds 3 bytes of trailing nop padding.
-- The server side of these waits: command 4 with payload 9 or 2 (ServerMainThread:170) sets the role bits, command 4 with payload 4 (ServerMainThread:363) sets the go bit. See server-main-thread-phases.
-- System message meanings read in the client handler: 6 stores one byte in a global (cm_ExSysMessage:72), 9 stores the mission index byte and a dword (cm_ExSysMessage:60). That the byte of message 6 is the player count follows from the sender (ls_StartNetworkGame:56).
-- Status text ids 7348 to 7352 index txt_TextEntries. Their wording was read from the game's text data (keys _OPTIONEN_NETZWERK_STATUS_SEND, _RECIEVE, _INIT, _INIT_LOCAL and _WAIT_CLIENTS). The English 7352 has no format field, so the player count passed by sprintf is not shown.
 
 ### [opt_MakeNetworkSave: saving a network game](machines/loadsave/ls-save-network-game.md)
 
@@ -5533,7 +5533,7 @@ instruction, and edition differences.
 
 ### [Alternating spawn argument of office candidates](machines/offices/amt-office-candidate-spawn-toggle.md)
 
-- The last argument of cm_RequestAllocSpieler is the gender of the new character: gm_AllocSpieler writes it to byte +9, and the value 2 makes it roll gm_RandomMod(2) instead (gm_AllocSpieler:227-231, SERVER 0x10018850 EXACT). The toggle therefore alternates the gender of outside candidates; amt_InitOfficeHolders passes 0, 1 or 2 (random) in the same position.
+- The last argument of cm_RequestAllocSpieler is the gender of the new character: gm_AllocSpieler writes it to byte +9, and the value 2 makes it roll gm_RandomMod(2) instead (gm_AllocSpieler:227-231, SERVER 0x10018850 EXACT). The toggle therefore alternates the gender of outside candidates; init_Stadtaemter passes 0, 1 or 2 (random) in the same position.
 - The value is not saved. It restarts at 2 with each program start.
 - When amt_GetRankLimits fails the function returns before touching the value.
 
@@ -5647,8 +5647,8 @@ instruction, and edition differences.
 ### [Office bytes and title bits of a character](machines/offices/amt-office-holder-flags.md)
 
 - Bit map of +0x1cc as used in this slice: 0x40, 0x80, 0x100 top city office of groups 4, 5, 6 (roles 0xf, 0x15, 0x1b). 0x200, 0x400, 0x800 titles 0x23, 0x24, 0x25. 0x1000, 0x2000 rulers 0x26, 0x27. 0x4000, 0x8000, 0x10000 nominated for title 0x23, 0x24, 0x25. 0x80000 office support privilege used.
-- amt_InitOfficeHolders sets 0x80 for roles 0x18, 0x1a, 0x1b and 0x40 for roles 0x16, 0x17, 0x19 at game start (GoldTL 0x005121cb). This differs from the role to bit mapping in amt_ApplyOfficeAssignment.
-- amt_InitOfficeHolders also writes +0x167 by attribute change for the extra characters it spawns at game start (amt_InitOfficeHolders:313,338): a random role 1 to 9 for each of the 16 extra citizens. Not modelled.
+- init_Stadtaemter sets 0x80 for roles 0x18, 0x1a, 0x1b and 0x40 for roles 0x16, 0x17, 0x19 at game start (GoldTL 0x005121cb). This differs from the role to bit mapping in amt_ApplyOfficeAssignment.
+- init_Stadtaemter also writes +0x167 by attribute change for the extra characters it spawns at game start (init_Stadtaemter:313,338): a random role 1 to 9 for each of the 16 extra citizens. Not modelled.
 - Bits 0x40, 0x80 and 0x100 are never cleared in this slice. A character keeps them after losing the office.
 - No code in this slice clears 0x80000. ai_CheckAction031Predicate reads it.
 - amt_ProcessPrivilegeIncome decodes the title with priority 0x1000, 0x2000, 0x800, 0x400, 0x200. amt_CalcOfficeFavor uses the same order.
@@ -5657,7 +5657,7 @@ instruction, and edition differences.
 ### [Office command round trip](machines/offices/amt-office-command.md)
 
 - Wrappers: amt_VacateOfficeSlot(id) sends status 3 with mode 0xff. amt_RequestSetNewAmtstraeger(id, character, mode) sends status 1. amt_RequestKickAmtstraeger(holder, challenger) looks up the holder's slot and sends status 2 with mode 1, which is the dismissal motion.
-- Senders that need the result loop on cm_GetCommandStatus(handle) and call cm_StepCommandQueue until the status is nonzero. This pattern appears in amt_ResolveOfficeApplications, amt_ProcessOfficeElections, amt_SyncAllOfficeSlots, amt_UpdateAllOffices and amt_InitOfficeHolders.
+- Senders that need the result loop on cm_GetCommandStatus(handle) and call cm_StepCommandQueue until the status is nonzero. This pattern appears in amt_ResolveOfficeApplications, amt_ProcessOfficeElections, amt_SyncAllOfficeSlots, amt_UpdateAllOffices and init_Stadtaemter.
 - cm_ChkSetAmt (cm_ChkSetAmt:3) is the client validation entry that calls amt_ChkSetAmtInst. The server uses amt_ValidateCommand with the same tests (amt_ValidateCommand:1).
 - The validation tests the mode first, so a system command is accepted even for an unknown slot id. The apply step then fails on the slot lookup.
 
@@ -5721,7 +5721,7 @@ instruction, and edition differences.
 ### [Starting office holders of a new game](machines/offices/amt-office-holders-init.md)
 
 - GoldTL 0x00511c60 has 2577 bytes. The phase order, loop bounds, call sequence, the role tests at 0x005121cb to 0x00512283, the age test at 0x005122cb and the money table at 0x00511f80 to 0x00511fdd were read from the native code and agree with the C body.
-- The holder setup at 0x00512028 to 0x00512180 was read instruction by instruction and agrees with amt_InitOfficeHolders:131-160: byte 0x84 gets gm_RandomMod(42) + (level / 3 + 1) * 21.0 (21.0 at 0x0066536c), the money is gm_ConvertUnitsToAmount(m - (int)(rand01 * m * -0.5)) for the level amount m (-0.5 at 0x00664158), and for type 3 holders with a 1 in 2 chance dword 0x1ac gets (gm_RandomMod(8) + 1) * (rand01 + 1.0) * money * 0.01 (0.01 at 0x00662910). All five cm_RequestAllocSpieler calls (0x00511eb3, 0x00511ed3, 0x005123b4, 0x005124fe, 0x005125cb) push the arguments in the order of the C body; in the extra citizen pairs the first is created with gender 0 and the second with gender 1.
+- The holder setup at 0x00512028 to 0x00512180 was read instruction by instruction and agrees with init_Stadtaemter:131-160: byte 0x84 gets gm_RandomMod(42) + (level / 3 + 1) * 21.0 (21.0 at 0x0066536c), the money is gm_ConvertUnitsToAmount(m - (int)(rand01 * m * -0.5)) for the level amount m (-0.5 at 0x00664158), and for type 3 holders with a 1 in 2 chance dword 0x1ac gets (gm_RandomMod(8) + 1) * (rand01 + 1.0) * money * 0.01 (0.01 at 0x00662910). All five cm_RequestAllocSpieler calls (0x00511eb3, 0x00511ed3, 0x005123b4, 0x005124fe, 0x005125cb) push the arguments in the order of the C body; in the extra citizen pairs the first is created with gender 0 and the second with gender 1.
 - The reuse scan stops at 12 characters, so at least 18 holders are always spawned.
 - The title appointments for roles 0x19, 0x1a, 0x1b are not waited for.
 - The flag bits set here (0x80 for 0x18, 0x1a, 0x1b and 0x40 for 0x16, 0x17, 0x19) do not follow the mapping used by amt_ApplyOfficeAssignment (0xf, 0x15, 0x1b). The title nomination later requires 0x40, 0x80 or 0x100.
@@ -6437,7 +6437,7 @@ instruction, and edition differences.
 ### [Building interior visit](machines/ui/ui-d2-enter-gebaeude-interior.md)
 
 - d2_EnterGebaeudeInterior clears d2_InsideBuildingActive only when entry is refused (0x005a80ed is its only write of 0x7e2700). After a successful visit the flag is left for d3_UpdateBuildingInteriorState, which the dedicated interior loops call.
-- The teardown runs for every path, also for scene slot 0: d3_CleanupBuildingScene(d2_InteriorBuilding), d3_DeflateUniverse(3), d3_SelectUniverse(saved context), then d2_InteriorBuilding is set to 0 (0x005a85e0). When the slot is not -1 its scene record field +0x1043378 and 0x6b89c0 are cleared first (0x005a8523).
+- The teardown runs for every path, also for scene slot 0: init_UnprepareLocation(d2_InteriorBuilding), d3_DeflateUniverse(3), d3_SelectUniverse(saved context), then d2_InteriorBuilding is set to 0 (0x005a85e0). When the slot is not -1 its scene record field +0x1043378 and 0x6b89c0 are cleared first (0x005a8523).
 - The GOLDTL body has 1488 bytes. Call order and the type switch were read from the GOLDTL listing. The switch covers types 0x1e to 0x50 through the jump table at 0x005a8640: 0x1e Holzfaeller, 0x1f Steinbruch, 0x20 Schmiede, 0x27 Raeuber, 0x47 Kontor, 0x48 to 0x4a Friedhof, 0x4e to 0x50 Zigeuner, everything else default.
 - Camera placement, read from 0x005a82f8 to 0x005a843e and equal to the C body: in an own building the camera takes the default position +0x5c and rotation +0x90. In someone else's building of category 2 it takes the visitor position +0x114 and rotation +0x120 unless either vector is within 0.1 of zero, in which case it stays where the scene put it. Other categories do the same, except prototype class 0x1c, which always uses +0x5c and +0x90. The result is then stored as d3_SavedCameraPos and d3_CameraTargetRotation.
 - Rooms inside a building are entered by d2_EnterObjektInterior (machine ui-d2-enter-objekt-interior) from within the interior loops.
@@ -7255,7 +7255,7 @@ instruction, and edition differences.
 ### [Loading screen form](machines/ui/ui-d2-loading-screen.md)
 
 - d2_LoadingScreenFormId (GOLDTL 0x007e1d40) lies past the raw data of .data, so it starts at 0; the -1 test in d2_SetProgressPercent therefore only skips a failed d2_LoadForm.
-- d2_ShowNetworkLoadStatus does not test the handle at all.
+- init_UpdateNetworkInit does not test the handle at all.
 - GOLD maps the same flow to d2_GoldLoadingScreenFormId (0x75df00) and replaces the timer callback with a no-op.
 
 ### [Lobby chat input toggle](machines/ui/ui-d2-net-lobby-setup-chat-input.md)
@@ -7295,7 +7295,7 @@ instruction, and edition differences.
 ### [Meisterbrief dialog dispatch](machines/ui/ui-d2-open-meisterbrief-dialog.md)
 
 - Same code in GOLD 0x005c3350 and GOLDDETL 0x005b0f80 (all RELOC, 437 bytes).
-- Mode names 0x10 to 0x50 are the native constants. The labels describe the called dialog. Classes 5 and 9 are building prototype categories (byte 0 of the lpGebaeudePROT record, the field other code reads as category). Other code treats them specially (start buildings in gm_InitStartingBuildingsAndWorkers, category 9 goods query 0x116 Storage Area in d2_ShowRoutingChooseGoodDialog, a sale of object 0x136 Horse Cart in init_SetupBetriebWorkers). The building prototype data and the game's text data name them: class 5 holds Money Exchange, Money Lender and Banking House (types 0xe to 0x10), class 9 holds Storage Shed, Storage House and Storage Hall (types 0x1a to 0x1c).
+- Mode names 0x10 to 0x50 are the native constants. The labels describe the called dialog. Classes 5 and 9 are building prototype categories (byte 0 of the lpGebaeudePROT record, the field other code reads as category). Other code treats them specially (start buildings in init_HandwerksMeister, category 9 goods query 0x116 Storage Area in d2_ShowRoutingChooseGoodDialog, a sale of object 0x136 Horse Cart in init_SetupBetriebWorkers). The building prototype data and the game's text data name them: class 5 holds Money Exchange, Money Lender and Banking House (types 0xe to 0x10), class 9 holds Storage Shed, Storage House and Storage Hall (types 0x1a to 0x1c).
 
 ### [Meisterbrief request dialog](machines/ui/ui-d2-confirm-meisterbrief-dialog.md)
 

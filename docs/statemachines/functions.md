@@ -374,7 +374,6 @@ Game functions cited as the source of a machine.
 | `amt_HandleOfficeAction` | [Used marks of the guild privileges](machines/offices/amt-zunft-privilege-used-flags.md) | source | EXACT |
 | `amt_HandleOfficeSupport` | [Office support privilege](machines/offices/amt-office-support-privilege.md) | source | EXACT |
 | `amt_HandleOfficeSupport` | [Offices and court overview](machines/offices/offices-overview.md) | source | EXACT |
-| `amt_InitOfficeHolders` | [Starting office holders of a new game](machines/offices/amt-office-holders-init.md) | native | EXACT |
 | `amt_InitRulerEntity` | [Historical rulers of slots 0x26 and 0x27](machines/offices/amt-historical-ruler-lifecycle.md) | source | EXACT |
 | `amt_InitRulerEntity` | [Office bytes and title bits of a character](machines/offices/amt-office-holder-flags.md) | source | EXACT |
 | `amt_IsCandidateInOffice` | [Daily office election round](machines/offices/amt-office-election-round.md) | source | EXACT |
@@ -1357,7 +1356,6 @@ Game functions cited as the source of a machine.
 | `d2_ShowLoadingScreen` | [New game, mission and network screens](machines/ui/map-ui-session.md) | source | EXACT |
 | `d2_ShowLoanDialog` | [Geldleihe (money lender) loan dialog](machines/ui/ui-d2-loan-dialog.md) | native | EXACT |
 | `d2_ShowMessageBox` | [Message box dialog](machines/ui/ui-message-box.md) | source | EXACT |
-| `d2_ShowNetworkLoadStatus` | [Loading screen form](machines/ui/ui-d2-loading-screen.md) | source | EXACT |
 | `d2_ShowNewCartDialog` | [New cart purchase dialog](machines/ui/ui-d2-new-cart-dialog.md) | source | EXACT |
 | `d2_ShowPersonalbuch` | [Worker roster book](machines/ui/ui-d2-worker-roster-book.md) | native | EXACT |
 | `d2_ShowPrivilegien` | [Privilegien (office privileges) list](machines/ui/ui-d2-privilegien-dialog.md) | source | EXACT |
@@ -1514,8 +1512,6 @@ Game functions cited as the source of a machine.
 | `d3_BeginScenePass` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | source | EXACT |
 | `d3_BeginSelectionBox` | [Drag selection box](machines/engine3d/d3-selection-box.md) | source | EXACT |
 | `d3_BeginSelectionBox` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | source | EXACT |
-| `d3_BindEntitySceneObject` | [Scene object binding to a game entity](machines/engine3d/d3-bind-entity-scene-object.md) | source | EXACT |
-| `d3_BindEntitySceneObject` | [Scene objects](machines/engine3d/map-engine3d-objects.md) | source | EXACT |
 | `d3_CalculateFogValues` | [Scene fog and far plane cutoff](machines/engine3d/d3-fog-enable.md) | source | EXACT |
 | `d3_ChangeObjectTransparency` | [Object transparency mode](machines/engine3d/d3-object-transparency-mode.md) | source | EXACT |
 | `d3_ChangeObjectTransparency` | [Object transparency mode](machines/engine3d/d3-object-transparency-mode.md) | source | EXACT |
@@ -1623,8 +1619,6 @@ Game functions cited as the source of a machine.
 | `d3_ResetMemoryCountFlags` | [Resource visit marks for memory count and precache](machines/engine3d/d3-resource-visit-marks.md) | source | EXACT |
 | `d3_ResetRenderStates` | [Render material state cache](machines/engine3d/d3-render-material-state.md) | source | EXACT |
 | `d3_ResetSceneState` | [Scene relight request (GOLD)](machines/engine3d/d3-gold-scene-lighting-update.md) | source | RELOC |
-| `d3_ResetWorldSceneState` | [Camera and view](machines/engine3d/map-engine3d-camera.md) | source | EXACT |
-| `d3_ResetWorldSceneState` | [World and building view setup](machines/engine3d/d3-scene-view-context.md) | source | EXACT |
 | `d3_ScheduleActionTimer` | [Floating stat text over a character](machines/ui/ui-floating-stat-text.md) | source | EXACT |
 | `d3_SelectDebugLightAxis` | [Debug object mouse drag](machines/engine3d/d3-debug-object-drag.md) | source | EXACT |
 | `d3_SelectUniverse` | [Camera and view](machines/engine3d/map-engine3d-camera.md) | source | EXACT |
@@ -1665,8 +1659,6 @@ Game functions cited as the source of a machine.
 | `d3_TriggerFriedhofChatScript` | [Friedhof bystander chat cooldown](machines/ui/ui-friedhof-chat-cooldown.md) | source | EXACT |
 | `d3_UnregisterObject` | [Scene object unlink and teardown](machines/engine3d/d3-object-teardown.md) | source | EXACT |
 | `d3_UpdateBuildingInteriorState` | [Building interior room switch](machines/engine3d/d3-building-interior-room-switch.md) | source | EXACT |
-| `d3_UpdateBuildingSlotVisibility` | [Building furniture slot visibility](machines/engine3d/d3-building-slot-visibility.md) | source | EXACT |
-| `d3_UpdateBuildingView` | [World and building view setup](machines/engine3d/d3-scene-view-context.md) | source | EXACT |
 | `d3_UpdateCameraAtScreenEdges` | [Screen edge preset camera views](machines/engine3d/d3-camera-edge-preset-view.md) | native | EXACT |
 | `d3_UpdateCameraAtScreenEdges` | [Scripted camera animation](machines/engine3d/d3-camera-animation.md) | native | EXACT |
 | `d3_UpdateCannonAimCamera` | [Cannon aiming view recoil](machines/engine3d/d3-cannon-aim-recoil.md) | native | EXACT |
@@ -1701,8 +1693,6 @@ Game functions cited as the source of a machine.
 | `d3_UpdateSelectionBoxCharacters` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | source | EXACT |
 | `d3_UpdateSelectionBoxCharacters` | [Selection box character flag](machines/engine3d/d3-selection-box-character-flag.md) | source | EXACT |
 | `d3_UpdateSelectionBoxHighlights` | [Drag selection box](machines/engine3d/d3-selection-box.md) | native | RELOC |
-| `d3_UpdateTerrainSeasonTextures` | [Terrain textures by season](machines/engine3d/d3-terrain-season-textures.md) | source | EXACT |
-| `d3_UpdateTerrainSeasonTextures` | [Terrain, sky and light](machines/engine3d/map-engine3d-terrain.md) | source | EXACT |
 | `d3_UpdateTextureScrollOffsets` | [Texture scroll offsets](machines/engine3d/d3-texture-scroll-offsets.md) | source | EXACT |
 | `d3_UpdateWeatherAndSkyBlend` | [Hourly weather and sky blend](machines/engine3d/d3-weather-sky-blend.md) | source | EXACT |
 | `d3_UpdateWeatherAndSkyBlend` | [Terrain, sky and light](machines/engine3d/map-engine3d-terrain.md) | source | EXACT |
@@ -1929,8 +1919,6 @@ Game functions cited as the source of a machine.
 | `evt_SetScriptFlowState1` | [Script step mode](machines/events/script-step-mode.md) | source | EXACT |
 | `evt_SetScriptFlowState2` | [Script step mode](machines/events/script-step-mode.md) | source | EXACT |
 | `evt_StartGfxScript` | [Script start line](machines/events/script-run-line.md) | source | EXACT |
-| `evt_StartShopIntroScript` | [Event scripts overview](machines/events/events-overview.md) | source | EXACT |
-| `evt_StartShopIntroScript` | [Shop greeting script start](machines/events/shop-intro-script-start.md) | source | EXACT |
 | `Exit` | [Server thread lifecycle (Init, Exit)](machines/server/server-thread-lifecycle.md) | source | EXACT |
 | `FloorEntry2Type` | [Terrain surface type cache](machines/engine3d/d3-terrain-surface-type-cache.md) | source | EXACT |
 | `FloorEntry2Type` | [Terrain surface type cache](machines/engine3d/d3-terrain-surface-type-cache.md) | source | EXACT |
@@ -2017,7 +2005,6 @@ Game functions cited as the source of a machine.
 | `gm_BeginPlayerTurn` | [Player turn begin sequence](machines/game-rules/player-turn-begin.md) | native | EXACT |
 | `gm_BeginPlayerTurn` | [Rounds, time and weather](machines/game-rules/map-game-rules-time.md) | native | EXACT |
 | `gm_BeginPlayerTurn` | [Wirtshaus dice partner chance](machines/ui/ui-d2-wirtshaus-dice-partner-chance.md) | native | EXACT |
-| `gm_BindBuildingSceneObjects` | [Gebaeude (building) record lifecycle](machines/game-core/gm-gebaeude-lifecycle.md) | source | EXACT |
 | `gm_CalcProzessBasePenalty` | [Court trial (Prozess)](machines/cutscenes/cut-prozess-trial.md) | source | EXACT |
 | `gm_CalcTrialTortureRounds` | [Torture during a trial (Folter)](machines/cutscenes/cut-prozess-torture.md) | source | EXACT |
 | `gm_CanCourtEntity` | [Werbung (courtship) action 0x41](machines/actions/action-courtship.md) | source | EXACT |
@@ -2778,11 +2765,32 @@ Game functions cited as the source of a machine.
 | `hst_TriggerDueEvent` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
 | `Init` | [Game server overview](machines/server/server-overview.md) | source | EXACT |
 | `Init` | [Server thread lifecycle (Init, Exit)](machines/server/server-thread-lifecycle.md) | source | EXACT |
+| `init_AllocGebaeude` | [Gebaeude (building) record lifecycle](machines/game-core/gm-gebaeude-lifecycle.md) | source | EXACT |
 | `init_LoadCharacterNames` | [Character name table lifecycle](machines/game-core/gm-head-icon-table.md) | source | EXACT |
 | `init_LoadGebaeudeScene` | [Client program overview](machines/app/app-overview.md) | source | EXACT |
 | `init_LoadGebaeudeScene` | [Interior scene loading per building and Objekt type](machines/app/app-init-scene-context.md) | source | EXACT |
+| `init_LoadNetworkGame` | [All systems of the game](machines/app/game-systems.md) | source | EXACT |
+| `init_LoadNetworkGame` | [Client network sync flags (nt_NetSyncFlags)](machines/loadsave/ls-net-sync-flags.md) | source | EXACT |
+| `init_LoadNetworkGame` | [init_LoadNetworkGame: client continues a saved network game](machines/loadsave/ls-load-network-game.md) | source | EXACT |
+| `init_LoadNetworkGame` | [Saving and loading overview](machines/loadsave/loadsave-overview.md) | source | EXACT |
 | `init_LoadObjektScene` | [Interior scene loading per building and Objekt type](machines/app/app-init-scene-context.md) | source | EXACT |
+| `init_NetworkGame` | [Client network sync flags (nt_NetSyncFlags)](machines/loadsave/ls-net-sync-flags.md) | source | EXACT |
+| `init_NetworkGame` | [init_NetworkGame: client start of a new network game](machines/loadsave/ls-start-network-game.md) | source | EXACT |
+| `init_NetworkGame` | [init_NetworkGame: client start of a new network game](machines/loadsave/ls-start-network-game.md) | source | EXACT |
+| `init_NetworkGame` | [Saving and loading overview](machines/loadsave/loadsave-overview.md) | source | EXACT |
+| `init_PrepareCity` | [Camera and view](machines/engine3d/map-engine3d-camera.md) | source | EXACT |
+| `init_PrepareCity` | [World and building view setup](machines/engine3d/d3-scene-view-context.md) | source | EXACT |
+| `init_PrepareLocation` | [World and building view setup](machines/engine3d/d3-scene-view-context.md) | source | EXACT |
+| `init_RegisterObject` | [Scene object binding to a game entity](machines/engine3d/d3-bind-entity-scene-object.md) | source | EXACT |
+| `init_RegisterObject` | [Scene objects](machines/engine3d/map-engine3d-objects.md) | source | EXACT |
+| `init_SelectFloorTextures` | [Terrain textures by season](machines/engine3d/d3-terrain-season-textures.md) | source | EXACT |
+| `init_SelectFloorTextures` | [Terrain, sky and light](machines/engine3d/map-engine3d-terrain.md) | source | EXACT |
+| `init_SetObjectVisible` | [Building furniture slot visibility](machines/engine3d/d3-building-slot-visibility.md) | source | EXACT |
 | `init_SetPflanzenMap` | [Plant model load (init_SetPflanzenMap)](machines/plants/plant-model-select.md) | native | EXACT |
+| `init_Stadtaemter` | [Starting office holders of a new game](machines/offices/amt-office-holders-init.md) | native | EXACT |
+| `init_StartPurchaseScript` | [Event scripts overview](machines/events/events-overview.md) | source | EXACT |
+| `init_StartPurchaseScript` | [Shop greeting script start](machines/events/shop-intro-script-start.md) | source | EXACT |
+| `init_UpdateNetworkInit` | [Loading screen form](machines/ui/ui-d2-loading-screen.md) | source | EXACT |
 | `InvalidateObject` | [Object world and camera matrix cache](machines/engine3d/d3-object-view-matrix-cache.md) | source | EXACT |
 | `io_AcquireKeyboard` | [DirectInput device setup and acquisition](machines/app/app-io-directinput-devices.md) | source | EXACT |
 | `io_CloseMouseWatch` | [HUD click rectangle slots](machines/ui/ui-d2-hud-rect-slots.md) | source | EXACT |
@@ -2879,10 +2887,6 @@ Game functions cited as the source of a machine.
 | `ls_LoadHeader` | [ls_LoadHeader](machines/loadsave/ls-load-savegame-header.md) | source | EXACT |
 | `ls_LoadHeader` | [ls_RecvGame: server loads the uploaded savegame](machines/loadsave/ls-server-recv-game.md) | source | EXACT |
 | `ls_LoadHighOfficeTargets` | [Historical entry cursor](machines/game-rules/historical-entry-cursor.md) | source | EXACT |
-| `ls_LoadNetworkGame` | [All systems of the game](machines/app/game-systems.md) | source | EXACT |
-| `ls_LoadNetworkGame` | [Client network sync flags (nt_NetSyncFlags)](machines/loadsave/ls-net-sync-flags.md) | source | EXACT |
-| `ls_LoadNetworkGame` | [ls_LoadNetworkGame: client continues a saved network game](machines/loadsave/ls-load-network-game.md) | source | EXACT |
-| `ls_LoadNetworkGame` | [Saving and loading overview](machines/loadsave/loadsave-overview.md) | source | EXACT |
 | `ls_LoadNetworkSaveHeader` | [ls_LoadNetworkSaveHeader: host picks a saved network game](machines/loadsave/ls-load-network-save-header.md) | source | EXACT |
 | `ls_LoadNetworkSaveHeader` | [Saving and loading overview](machines/loadsave/loadsave-overview.md) | source | EXACT |
 | `ls_RecvGame` | [Family number counters](machines/game-core/gm-family-id-counters.md) | source | EXACT |
@@ -2895,10 +2899,6 @@ Game functions cited as the source of a machine.
 | `ls_SaveGame` | [Saving and loading overview](machines/loadsave/loadsave-overview.md) | source | EXACT |
 | `ls_SendGame` | [ls_SendGame: host uploads the savegame](machines/loadsave/ls-send-game.md) | source | EXACT |
 | `ls_SendGame` | [Savegame upload from the host](machines/server/server-save-upload.md) | source | EXACT |
-| `ls_StartNetworkGame` | [Client network sync flags (nt_NetSyncFlags)](machines/loadsave/ls-net-sync-flags.md) | source | EXACT |
-| `ls_StartNetworkGame` | [ls_StartNetworkGame: client start of a new network game](machines/loadsave/ls-start-network-game.md) | source | EXACT |
-| `ls_StartNetworkGame` | [ls_StartNetworkGame: client start of a new network game](machines/loadsave/ls-start-network-game.md) | source | EXACT |
-| `ls_StartNetworkGame` | [Saving and loading overview](machines/loadsave/loadsave-overview.md) | source | EXACT |
 | `ls_WaitAndLoadNetSave` | [Network save game load](machines/runtime/runtime-ls-net-save-load.md) | source | EXACT |
 | `ls_WaitAndLoadNetSave` | [Runtime services overview](machines/runtime/runtime-overview.md) | source | EXACT |
 | `m_alloc` | [Tracked heap block lifecycle](machines/runtime/runtime-m-alloc-block-lifecycle.md) | source | EXACT |
@@ -3420,7 +3420,7 @@ Game functions cited as the source of a machine.
 | `sv_UpdateInfoForm` | [Building panel work icon](machines/ui/ui-d2-building-panel-work-icon.md) | native | EXACT |
 | `sv_UpdateInfoForm` | [Selection info panel content refresh](machines/ui/ui-d2-selection-panel-refresh.md) | native | EXACT |
 | `sv_UpdateObjectSelection` | [Selected people, selection box and move orders](machines/app/app-sv-person-selection.md) | native | EXACT |
-| `sv_WaitForNetworkSync` | [ls_StartNetworkGame: client start of a new network game](machines/loadsave/ls-start-network-game.md) | source | EXACT |
+| `sv_WaitForNetworkSync` | [init_NetworkGame: client start of a new network game](machines/loadsave/ls-start-network-game.md) | source | EXACT |
 | `sv_ZoomOut` | [Camera animation ownership](machines/engine3d/d3-camera-control.md) | source | EXACT |
 | `tb_Close` | [Time base timer lifecycle](machines/runtime/runtime-tb-timer-lifecycle.md) | source | EXACT |
 | `tb_CloseFunction` | [Time base callback slot](machines/runtime/runtime-tb-callback-slots.md) | source | EXACT |

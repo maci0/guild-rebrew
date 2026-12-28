@@ -255,7 +255,7 @@
     "machine": "card-game-session"
   },
   {
-    "functions": ["gm_InitChurchAndGuildStocks"],
+    "functions": ["init_Kontor"],
     "verdict": "stateless",
     "reason": "One time stock fill for buildings of type 0x1e to 0x20."
   },

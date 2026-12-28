@@ -151,7 +151,7 @@ void* he_fn_Handlung(void);
 float hp_GetProdSellPriceFactor(void* a);
 #endif
 int hp_PickWeightedProdItem(int);
-int init_AllocateGebaeudeSceneSlot(void*);
+int init_GetGebaeudeUniverse(void*);
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 void io_sprintf(void* out, int id, ...);
 #endif
@@ -1667,7 +1667,7 @@ planned:
 			meister->f_1b4.s32 &= ~0x20;
 		}
 		else if ((meister->f_1b4.s32 & 0x20) == 0) {
-			scene = INTERIOR(init_AllocateGebaeudeSceneSlot(meister->home_building.p));
+			scene = INTERIOR(init_GetGebaeudeUniverse(meister->home_building.p));
 			if (scene == 0) {
 				return;
 			}

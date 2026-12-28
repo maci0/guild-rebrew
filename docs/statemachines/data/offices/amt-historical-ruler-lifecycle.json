@@ -106,7 +106,7 @@
     {
       "id": "spawn-check",
       "label": "amt_SpawnHistoricalOfficeHolders()",
-      "doc": "Step 1 of he_RunSpecialOffices and the end of amt_InitOfficeHolders."
+      "doc": "Step 1 of he_RunSpecialOffices and the end of init_Stadtaemter."
     },
     {
       "id": "character-created",

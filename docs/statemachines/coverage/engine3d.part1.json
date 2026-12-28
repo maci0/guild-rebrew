@@ -50,7 +50,7 @@
     "machine": "d3-binary-chunk-dispatch"
   },
   {
-    "functions": ["d3_ApplyBuildingTextureSet"],
+    "functions": ["init_SelectUpgradeSet"],
     "verdict": "stateless",
     "reason": "Selects the texture sets for all levels of a building prototype on one object; a loop over levels with name prefix filters, no retained state."
   },
@@ -75,7 +75,7 @@
     "machine": "d3-selection-box"
   },
   {
-    "functions": ["d3_BindEntitySceneObject"],
+    "functions": ["init_RegisterObject"],
     "verdict": "machine",
     "machine": "d3-bind-entity-scene-object"
   },

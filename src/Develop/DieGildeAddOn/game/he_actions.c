@@ -126,7 +126,7 @@ int he_MessageBoxQuickjump(int, int, void*, int, int, int, int, void*, void*);
 int he_PostEntityMessage(int, int, void*, unsigned char, int, void*);
 void* he_StartHandlungSearch(int, ...);
 void* he_fn_Handlung(void);
-int init_AllocateGebaeudeSceneSlot(void*);
+int init_GetGebaeudeUniverse(void*);
 int io_Text(void*, ...);
 void io_sprintf(void*, int, ...);
 int d3_SelectUniverse(int, int);
@@ -2027,7 +2027,7 @@ void he_StepTransportEntry(char* ev)
 			0xffffffff,
 			"dummy_TRANSPORTER_ENTRY"
 		);
-		n7 = init_AllocateGebaeudeSceneSlot((unsigned char*) dst_building);
+		n7 = init_GetGebaeudeUniverse((unsigned char*) dst_building);
 		d3_SelectUniverse(n7, 1);
 		if (he_PickRandomTransporterDummy(0)) {
 			idx = ((char**) ((char*) d3_SceneCtxData.d3_Universes + 0xb0))[n7 * TRANSPORT_PATH_STRIDE];
@@ -6567,7 +6567,7 @@ void he_RunErnten(char* harvest_action)
 						if (!cm_GetCommandStatus(((HE_ACTION_RECORD*) harvest_action)->f_c0)) {
 							return;
 						}
-						if (d3_CurrentContextIndex == init_AllocateGebaeudeSceneSlot((unsigned char*) building)) {
+						if (d3_CurrentContextIndex == init_GetGebaeudeUniverse((unsigned char*) building)) {
 							void* found;
 							char* ent = (char*) &(
 								(BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT
@@ -6623,7 +6623,7 @@ void he_RunErnten(char* harvest_action)
 						if (((HE_ACTION_RECORD*) harvest_action)->f_b4.s32 != -1) {
 							evt_ExitScript(evt_FindById(((HE_ACTION_RECORD*) harvest_action)->f_b4.s32));
 						}
-						if (d3_CurrentContextIndex == init_AllocateGebaeudeSceneSlot((unsigned char*) building)) {
+						if (d3_CurrentContextIndex == init_GetGebaeudeUniverse((unsigned char*) building)) {
 							void* found;
 							char* ent = (char*) &(
 								(BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT
@@ -7473,7 +7473,7 @@ out:
 int ch_GetCharacterCount(int, int);
 
 /* --- he_GetEntityHomeTarget.c --- */
-int init_EnsureObjektSceneContext(char*);
+int init_GetObjectUniverse(char*);
 char* sim_StartEntityQueryByType(char*);
 
 /* ADDRESS: GOLDTL 0x00567170 */
@@ -7519,11 +7519,11 @@ int he_GetEntityHomeTarget(char* h, int* out1, int* out2, int* out3)
 		if (out3 != 0) {
 			r = gm_FindRecordById(*out2);
 			if (gm_CheckEntityType(e) != 0) {
-				*out3 = init_AllocateGebaeudeSceneSlot(e);
+				*out3 = init_GetGebaeudeUniverse(e);
 				return 1;
 			}
 			if (r != 0) {
-				*out3 = init_EnsureObjektSceneContext(r);
+				*out3 = init_GetObjectUniverse(r);
 				return 1;
 			}
 			*out3 = 0;
@@ -7554,10 +7554,10 @@ int he_GetEntityHomeTarget(char* h, int* out1, int* out2, int* out3)
 		}
 		if (out3 != 0) {
 			if (gm_CheckEntityType(t) != 0) {
-				*out3 = init_AllocateGebaeudeSceneSlot(t);
+				*out3 = init_GetGebaeudeUniverse(t);
 			}
 			else if (q != 0) {
-				*out3 = init_EnsureObjektSceneContext(q);
+				*out3 = init_GetObjectUniverse(q);
 			}
 			else {
 				*out3 = -1;

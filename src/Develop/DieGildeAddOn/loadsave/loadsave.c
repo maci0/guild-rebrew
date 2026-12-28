@@ -2676,11 +2676,11 @@ int ls_memread(void* outBuffer, int elementSize, int elementCount, void* streamC
 
 #if !defined(REBREW_SERVER)
 int d3_LoadSceneAndTerrain(void* stream);
-void d3_RebuildWorldScene(void);
-void d3_ClearAllSceneContexts(void);
+void init_PrepareScene(void);
+void init_KickGameScenes(void);
 unsigned int ls_LoadStatsAndCrimeGrid(unsigned int stream);
 void sv_SetAllBuildingFlags(void);
-void d3_ResetWorldSceneState(void);
+void init_PrepareCity(void);
 void d3_UpdateSceneDetailLevel(char* scene, unsigned char force);
 
 /* ADDRESS: GOLDTL 0x00521920 */
@@ -2700,7 +2700,7 @@ int ls_LoadGame(char* savegamePath)
 	gm_CityEntity = 0;
 	gm_RichterKatholisch = 0;
 	gm_RichterEvangelisch = 0;
-	d3_ClearAllSceneContexts();
+	init_KickGameScenes();
 	if (ls_LoadHeader(stream, (char*) &loadsave_Storage.ls_LoadedHeaderVersion) == 0) {
 		vfs_fclose(stream);
 		return 0;
@@ -2818,8 +2818,8 @@ int ls_LoadGame(char* savegamePath)
 		return 0;
 	}
 	d3_SelectUniverse(0, 1);
-	d3_RebuildWorldScene();
-	d3_RebuildSceneQuadtree();
+	init_PrepareScene();
+	init_Quadtree();
 	if (ls_LoadCharacter(stream) == 0) {
 		vfs_fclose(stream);
 		m_free_debug(command_StatusBlock.cm_LoadBuf);
@@ -2866,8 +2866,8 @@ int ls_LoadGame(char* savegamePath)
 	}
 	vfs_fclose(stream);
 	sv_SetAllBuildingFlags();
-	d3_RebuildWorldScene();
-	d3_ResetWorldSceneState();
+	init_PrepareScene();
+	init_PrepareCity();
 	d3_UpdateSceneDetailLevel((char*) d3_CurrentFloor, 1);
 	strcpy(d2_NewGameSlots.ls_CurrentSaveTitle, ((char*) &loadsave_Storage.ls_LoadedHeaderVersion + 0x9c));
 	return 1;
@@ -3035,7 +3035,7 @@ extern unsigned int ls_ID2Ptr(void);
 
 extern char d3_FloorDetailStep;
 char d3_DeleteUniverse(int idx);
-void d3_BindEntitySceneObject(char* obj, unsigned char* ent, int kind);
+void init_RegisterObject(char* obj, unsigned char* ent, int kind);
 
 #if defined(REBREW_GOLD)
 struct D3SM;
@@ -3202,7 +3202,7 @@ char d3_BindBuildingSceneObjects(char* e)
 	for (i = 0; i < 0x100; i++) {
 		r = ((char*) spiel_BuildingStateData.lpGebaeudeINST) + i * 0xa9;
 		if (*r != 0 && *(int*) (e + SCENE_OBJECT_ENTITY_ID) == ((BUILDING_RECORD*) r)->entity_id.s32) {
-			d3_BindEntitySceneObject(e, r, 2);
+			init_RegisterObject(e, r, 2);
 		}
 	}
 	return 1;
@@ -4248,8 +4248,8 @@ char* d3_CreateObject(int, void*, void*, char*);
 char d3_SelectTextureSet(void*, void*, unsigned char, char);
 int ch_AttachTransport(void*, void*);
 void ch_SetVisible(void*, int);
-int init_EnsureObjektSceneContext(char*);
-int init_AllocateGebaeudeSceneSlot(char*);
+int init_GetObjectUniverse(char*);
+int init_GetGebaeudeUniverse(char*);
 
 /* Reads the saved figure records, turns the saved action and stock ids back
  * into pointers and builds the meshes again. */
@@ -4313,10 +4313,10 @@ int ls_LoadCharacter(void* stream)
 				alloc = (OBJECT_INSTANCE*)
 					gm_ff_Objekt(*(unsigned int*) ((char*) found + 0x5d), 2, 6, 1, *(unsigned int*) (rec + 0x30));
 				if (alloc != 0 && alloc->type.s16 != 0xfd) {
-					v = init_EnsureObjektSceneContext((char*) alloc);
+					v = init_GetObjectUniverse((char*) alloc);
 				}
 				else {
-					v = init_AllocateGebaeudeSceneSlot((char*) found);
+					v = init_GetGebaeudeUniverse((char*) found);
 				}
 			}
 			else {
@@ -4372,7 +4372,7 @@ int ls_LoadCharacter(void* stream)
 					ch_UpdateHeldObjectAttachment((char*) u);
 				}
 				else if (*(unsigned int**) (rec + 0x12c) != 0) {
-					d3_BindEntitySceneObject(*(char**) (rec + 0x34), (unsigned char*) u, 1);
+					init_RegisterObject(*(char**) (rec + 0x34), (unsigned char*) u, 1);
 					sprintf(*(char**) (rec + 0x34), "sp_%i", *(unsigned int*) ((char*) u + 2));
 					*(unsigned int*) ((char*) u + 0x3b) = (unsigned int) rec;
 					if (*(unsigned short*) u == 0x134) {
@@ -4404,7 +4404,7 @@ int ls_LoadCharacter(void* stream)
 #else
 						((SCENE_OBJECT_VIEW*) found)->pick_mask.s32 = 1;
 #endif
-						d3_BindEntitySceneObject((char*) found, (unsigned char*) u, 1);
+						init_RegisterObject((char*) found, (unsigned char*) u, 1);
 					}
 				}
 				if ((*(unsigned char*) (rec + 0x8c) & 0x20) != 0) {
@@ -4497,10 +4497,10 @@ int ls_LoadCharacter(void* stream)
 					if (e != 0) {
 						alloc = (OBJECT_INSTANCE*) gm_ff_Objekt(*(unsigned int*) (e + 0x5d), 2, 6, 1, u[0xe]);
 						if (alloc != 0 && alloc->type.s16 != 0xfd) {
-							v = init_EnsureObjektSceneContext((char*) alloc);
+							v = init_GetObjectUniverse((char*) alloc);
 						}
 						else {
-							v = init_AllocateGebaeudeSceneSlot(e);
+							v = init_GetGebaeudeUniverse(e);
 						}
 					}
 					else {

@@ -190,7 +190,7 @@ stateDiagram-v2
 | `plt_SetPlantMapSlot` | C source | EXACT | GOLDTL `0x004bcda0` | [`plant.c`](../../../../src/Develop/DieGildeAddOn/auxillary/plant.c) |
 | `msx_StopOutdoorTrackOnSeason` | C source | EXACT | GOLDTL `0x004c2860` | [`sound_control.c`](../../../../src/Develop/DieGildeAddOn/game/sound_control.c) |
 | `d3_BeginScenePass` | C source | EXACT | GOLDTL `0x00437160` | [`d3_d3d.c`](../../../../src/Develop/Units/d3/d3_d3d.c) |
-| `ls_LoadNetworkGame` | C source | EXACT | GOLDTL `0x00514a20` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
+| `init_LoadNetworkGame` | C source | EXACT | GOLDTL `0x00514a20` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
 | `prvc_HassErzeugen` | C source | EXACT | GOLD `0x004f6f10` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
 | `nt_InitTCP` | C source | EXACT | GOLDTL `0x00420db0` | [`net.c`](../../../../src/Develop/Units/net/net.c) |
 | `dd_BeginLines` | C source | EXACT | GOLDTL `0x0041b5b0` | [`d8_vesa.c`](../../../../src/Develop/Units/d8_vesa/d8_vesa.c) |

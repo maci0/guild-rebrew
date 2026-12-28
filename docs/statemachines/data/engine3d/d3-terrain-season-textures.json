@@ -9,7 +9,7 @@
   "stateVar": "suffix of floor->textureNames[i]",
   "sources": [
     {
-      "function": "d3_UpdateTerrainSeasonTextures",
+      "function": "init_SelectFloorTextures",
       "module": "GOLDTL",
       "va": "0x00516040",
       "basis": "source"
@@ -48,7 +48,7 @@
   "events": [
     {
       "id": "update",
-      "label": "d3_UpdateTerrainSeasonTextures()",
+      "label": "init_SelectFloorTextures()",
       "doc": "Called by d3_UpdateSeasonTextures after the object textures were switched."
     }
   ],
@@ -90,7 +90,7 @@
         "d3fl_ReplaceTexture"
       ],
       "doc": "Winter began: each slot is reloaded as name_SNOW.",
-      "src": "d3_UpdateTerrainSeasonTextures:52"
+      "src": "init_SelectFloorTextures:52"
     },
     {
       "from": "summer",
@@ -102,7 +102,7 @@
         "d3fl_ReplaceTexture"
       ],
       "doc": "Winter began: each slot is reloaded as name_SNOW.",
-      "src": "d3_UpdateTerrainSeasonTextures:52"
+      "src": "init_SelectFloorTextures:52"
     },
     {
       "from": "autumn",
@@ -114,7 +114,7 @@
         "d3fl_ReplaceTexture"
       ],
       "doc": "Winter began: each slot is reloaded as name_SNOW.",
-      "src": "d3_UpdateTerrainSeasonTextures:52"
+      "src": "init_SelectFloorTextures:52"
     },
     {
       "from": "spring",
@@ -126,7 +126,7 @@
         "d3fl_ReplaceTexture"
       ],
       "doc": "Autumn began: each slot is reloaded as name_HERBST.",
-      "src": "d3_UpdateTerrainSeasonTextures:95"
+      "src": "init_SelectFloorTextures:95"
     },
     {
       "from": "summer",
@@ -138,7 +138,7 @@
         "d3fl_ReplaceTexture"
       ],
       "doc": "Autumn began: each slot is reloaded as name_HERBST.",
-      "src": "d3_UpdateTerrainSeasonTextures:95"
+      "src": "init_SelectFloorTextures:95"
     },
     {
       "from": "winter",
@@ -150,7 +150,7 @@
         "d3fl_ReplaceTexture"
       ],
       "doc": "The season jumped to autumn (for example after loading): each slot is reloaded as name_HERBST.",
-      "src": "d3_UpdateTerrainSeasonTextures:95"
+      "src": "init_SelectFloorTextures:95"
     },
     {
       "from": "summer",
@@ -162,7 +162,7 @@
         "d3fl_ReplaceTexture"
       ],
       "doc": "The season jumped to spring: each slot is reloaded as name_FRUEHLING.",
-      "src": "d3_UpdateTerrainSeasonTextures:138"
+      "src": "init_SelectFloorTextures:138"
     },
     {
       "from": "autumn",
@@ -174,7 +174,7 @@
         "d3fl_ReplaceTexture"
       ],
       "doc": "The season jumped to spring: each slot is reloaded as name_FRUEHLING.",
-      "src": "d3_UpdateTerrainSeasonTextures:138"
+      "src": "init_SelectFloorTextures:138"
     },
     {
       "from": "winter",
@@ -186,7 +186,7 @@
         "d3fl_ReplaceTexture"
       ],
       "doc": "The snow melts: each slot is reloaded as name_FRUEHLING.",
-      "src": "d3_UpdateTerrainSeasonTextures:138"
+      "src": "init_SelectFloorTextures:138"
     },
     {
       "from": "spring",
@@ -198,7 +198,7 @@
         "d3fl_ReplaceTexture"
       ],
       "doc": "Summer began: the suffix is cut off and the base texture is loaded if it exists.",
-      "src": "d3_UpdateTerrainSeasonTextures:181"
+      "src": "init_SelectFloorTextures:181"
     },
     {
       "from": "autumn",
@@ -210,7 +210,7 @@
         "d3fl_ReplaceTexture"
       ],
       "doc": "The season jumped to summer: the suffix is cut off and the base texture is loaded if it exists.",
-      "src": "d3_UpdateTerrainSeasonTextures:181"
+      "src": "init_SelectFloorTextures:181"
     },
     {
       "from": "winter",
@@ -222,14 +222,14 @@
         "d3fl_ReplaceTexture"
       ],
       "doc": "The season jumped to summer: the suffix is cut off and the base texture is loaded if it exists.",
-      "src": "d3_UpdateTerrainSeasonTextures:181"
+      "src": "init_SelectFloorTextures:181"
     }
   ],
   "notes": [
-    "No variable stores the state. The function finds it by searching the slot names for a suffix (d3_UpdateTerrainSeasonTextures:20,63,106,149), stopping at the first match.",
+    "No variable stores the state. The function finds it by searching the slot names for a suffix (init_SelectFloorTextures:20,63,106,149), stopping at the first match.",
     "Season = round & 3, with 0 spring, 1 summer, 2 autumn, 3 winter (confirmed by the maintainer); the suffixes agree: FRUEHLING is German for spring, HERBST for autumn, and summer is the unsuffixed season 1.",
     "If a suffixed file is missing the slot gets the plain name, so the next call sees no suffix and reloads all slots again. The model shows the intended state.",
-    "d3_UpdateSeasonTextures first walks the scene objects twice (mask 0xc0) with d3_ApplyVegetationTextureSet and d3_ApplySeasonTextureSet. Those callbacks are not covered by this machine.",
+    "d3_UpdateSeasonTextures first walks the scene objects twice (mask 0xc0) with init_SelectVegetationSet and init_SelectBuildingSet. Those callbacks are not covered by this machine.",
     "The initial state summer is a placeholder. The real one comes from the texture names in the loaded floor.",
     "Gold 0x00512900 and GOLDDETL 0x00500ab0 share the C text."
   ]

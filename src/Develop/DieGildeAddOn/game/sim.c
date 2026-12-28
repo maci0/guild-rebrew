@@ -3833,8 +3833,8 @@ int ch_SpawnEntityCharacter(char* entity, int sceneCtx, int* posPtr, int* rotPtr
 /* --- sim_CreateCharacter.c --- */
 char* gm_LookupEntityRecordById(int id);
 int gm_CheckEntityType(char* e);
-int init_AllocateGebaeudeSceneSlot(char* e);
-int init_EnsureObjektSceneContext(char* q);
+int init_GetGebaeudeUniverse(char* e);
+int init_GetObjectUniverse(char* q);
 void ch_AniPreload(char* v, int n, ...);
 void ch_SetVisible(char* v, int a);
 
@@ -3866,10 +3866,10 @@ char* sim_CreateCharacter(int id, int type, int sub, int x, int y)
 		}
 	}
 	if (gm_CheckEntityType(b)) {
-		h = init_AllocateGebaeudeSceneSlot(b);
+		h = init_GetGebaeudeUniverse(b);
 	}
 	else if (q != 0) {
-		h = init_EnsureObjektSceneContext(q);
+		h = init_GetObjectUniverse(q);
 	}
 	else {
 		h = 0;

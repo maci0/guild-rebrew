@@ -289,7 +289,7 @@
       "event": "step",
       "calls": [
         "gm_BeginPlayerTurn",
-        "d3_ResetWorldSceneState",
+        "init_PrepareCity",
         "d2_RestoreHudPanels",
         "cm_RequestSysMessage",
         "sv_WaitForNetworkSync"

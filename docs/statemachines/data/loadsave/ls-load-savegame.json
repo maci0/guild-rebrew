@@ -80,7 +80,7 @@
     {
       "id": "call",
       "label": "ls_LoadGame(path)",
-      "doc": "The load dialog, a mission start or ls_LoadNetworkGame asks for a file."
+      "doc": "The load dialog, a mission start or init_LoadNetworkGame asks for a file."
     },
     {
       "id": "step",
@@ -291,7 +291,7 @@
       "calls": [
         "gm_KillAllSpieler",
         "ch_KillAllCharacter",
-        "d3_ClearAllSceneContexts"
+        "init_KickGameScenes"
       ],
       "doc": "The running world is thrown away to make room for the saved one.",
       "src": "ls_LoadGame:9"
@@ -887,8 +887,8 @@
       "calls": [
         "gm_RebuildLoadedReferences",
         "d3_SelectUniverse",
-        "d3_RebuildWorldScene",
-        "d3_RebuildSceneQuadtree"
+        "init_PrepareScene",
+        "init_Quadtree"
       ],
       "doc": "The world is linked and the town scene is built.",
       "src": "ls_LoadGame:131"
@@ -1094,8 +1094,8 @@
       "calls": [
         "vfs_fclose",
         "sv_SetAllBuildingFlags",
-        "d3_RebuildWorldScene",
-        "d3_ResetWorldSceneState",
+        "init_PrepareScene",
+        "init_PrepareCity",
         "d3_UpdateSceneDetailLevel"
       ]
     },
@@ -1123,8 +1123,8 @@
         "ls_LoadRoutePoints",
         "vfs_fclose",
         "sv_SetAllBuildingFlags",
-        "d3_RebuildWorldScene",
-        "d3_ResetWorldSceneState",
+        "init_PrepareScene",
+        "init_PrepareCity",
         "d3_UpdateSceneDetailLevel"
       ],
       "doc": "The last block was read. The file is closed and the world is shown.",
@@ -1138,7 +1138,7 @@
     "ls_FileVersion is the save format version in every gate, in ls_WaitAndLoadNetSave too. The source of ls_LoadGame keeps two address names: ls_LoadedHeaderVersion is the header buffer and ls_LoadedHeaderFlags its flag byte.",
     "The loaders are opaque steps here. ls_LoadCharacter and ls_LoadActionsAndEvents, ls_LoadCommandQueue and ls_LoadRenderSlots (reached through ls_LoadTabAndWeatherState) were not used as evidence beyond their call sites.",
     "On the short save path the file is closed twice when gm_RebuildLoadedReferences fails (ls_LoadGame:77, ls_LoadGame:81).",
-    "ls_LoadNetworkGame passes a second argument 5 through a cast (ls_LoadNetworkGame:31). The function takes one parameter.",
+    "init_LoadNetworkGame passes a second argument 5 through a cast (init_LoadNetworkGame:31). The function takes one parameter.",
     "GOLD 0x0051c980 and GOLDDETL 0x0050abf0 build the same body, status RELOC."
   ]
 }

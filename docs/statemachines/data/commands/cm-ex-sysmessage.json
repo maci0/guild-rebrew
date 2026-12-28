@@ -112,7 +112,7 @@
       "id": "t4",
       "label": "4 refresh building view",
       "value": "4",
-      "doc": "Looks up the Gebaeude by id +0x11 and calls d3_UpdateBuildingView with the object found for +0x15, or 0xfd when none is found."
+      "doc": "Looks up the Gebaeude by id +0x11 and calls init_PrepareLocation with the object found for +0x15, or 0xfd when none is found."
     },
     {
       "id": "t5",
@@ -319,7 +319,7 @@
       "calls": [
         "gm_StartFilteredEntitySearch",
         "gm_ff_Objekt",
-        "d3_UpdateBuildingView"
+        "init_PrepareLocation"
       ],
       "src": "0x004c9698",
       "doc": "A building's appearance has changed and its view is refreshed."

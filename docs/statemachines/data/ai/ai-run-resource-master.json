@@ -605,7 +605,7 @@
       "to": "idle",
       "guard": "!scene_ok",
       "calls": [
-        "init_AllocateGebaeudeSceneSlot"
+        "init_GetGebaeudeUniverse"
       ],
       "src": "0x00480024",
       "doc": "The building has no scene record. The function returns at once, without dispatching and without trading."
@@ -618,7 +618,7 @@
         "fields_planted = 1"
       ],
       "calls": [
-        "init_AllocateGebaeudeSceneSlot",
+        "init_GetGebaeudeUniverse",
         "gm_RandomMod",
         "plt_GetInfo",
         "plt_PlantEntryValid",

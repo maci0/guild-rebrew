@@ -5593,7 +5593,7 @@ void cut_SwitchEntityScene(unsigned char* entity, unsigned int sceneId)
 						init_LoadObjektScene(sceneId);
 					}
 					d3_SelectUniverse(init_SceneContextIndices[sceneId], 0);
-					d3_UpdateBuildingView(entity, sceneId);
+					init_PrepareLocation(entity, sceneId);
 				}
 			}
 			else {
@@ -5614,7 +5614,7 @@ void cut_SwitchEntityScene(unsigned char* entity, unsigned int sceneId)
 							[((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[*entity].category],
 						0
 					);
-					d3_UpdateBuildingView(entity, 0xfd);
+					init_PrepareLocation(entity, 0xfd);
 				}
 			}
 		}
@@ -6380,17 +6380,17 @@ void msx_RestoreMusicIfAllowed(void)
 /* --- d3_UpdateSeasonTextures.c --- */
 
 void d3_EnumObjectsUniverseNoUserData(int, int, int, void*);
-void d3_ApplyVegetationTextureSet(void);
-void d3_ApplySeasonTextureSet(void);
+void init_SelectVegetationSet(void);
+void init_SelectBuildingSet(void);
 
 /* ADDRESS: GOLDDETL 0x004d1840 */
 /* ADDRESS: GOLDDE 0x004e3650 */
 void d3_UpdateSeasonTextures(void)
 {
 	gm_GetSeason((int*) &gm_ClockTimestampNow);
-	d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 0xc0, d3_ApplyVegetationTextureSet);
-	d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 0xc0, d3_ApplySeasonTextureSet);
-	d3_UpdateTerrainSeasonTextures();
+	d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 0xc0, init_SelectVegetationSet);
+	d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 0xc0, init_SelectBuildingSet);
+	init_SelectFloorTextures();
 }
 
 /* --- cut_ResetEventSlots.c --- */

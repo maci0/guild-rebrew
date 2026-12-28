@@ -403,7 +403,7 @@
     "reason": "Returns entry i of a shape bank's entry table, or 0 when i is past the bank's entry count."
   },
   {
-    "functions": ["d2_GetBardPoemTextId"],
+    "functions": ["lr_ResolveRandomLabel"],
     "verdict": "lookup",
     "reason": "Maps a bard event and a poem variant (capped at 9) to text id 0x1e2b or 0x1e35 plus the variant, depending on the event's flag +8."
   },

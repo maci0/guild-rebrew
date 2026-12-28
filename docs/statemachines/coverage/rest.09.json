@@ -505,13 +505,13 @@
     "reason": "Applies the summer or winter lighting preset (by snow_mode) to every object and copies the seven ambient colors into the scene, the global ambient and d3_CurrentLightingPreset."
   },
   {
-    "functions": ["d3_ApplySeasonTextureSet"],
+    "functions": ["init_SelectBuildingSet"],
     "verdict": "part-of",
     "machine": "d3-terrain-season-textures",
     "reason": "Scene visitor that selects the texture set of d3_CurrentSeason on every object except kinds 2 and 4."
   },
   {
-    "functions": ["d3_ApplyVegetationTextureSet"],
+    "functions": ["init_SelectVegetationSet"],
     "verdict": "part-of",
     "machine": "d3-terrain-season-textures",
     "reason": "Scene visitor that selects the d3_CurrentSeason texture set on plant and vegetation objects (names pfl_, vg_, !vg_)."
@@ -691,7 +691,7 @@
     "reason": "Per frame scene visitor that sorts nodes into the visible or culled mesh list, the shadow light list (at most 4), the directional light list or the point light list."
   },
   {
-    "functions": ["d3_CleanupBuildingScene"],
+    "functions": ["init_UnprepareLocation"],
     "verdict": "part-of",
     "machine": "gebaeude-visit",
     "reason": "On leaving a building interior: stops scene and ambient sounds, restores the update vertex limits, ends the shop intro script and resets evt_ShopIntroScriptId and ch_RenderSceneId to -1."
@@ -703,7 +703,7 @@
     "reason": "Releases an object's resources before reload or disposal: restores its kind from the backup field, clears matching aux slots for kind 8, cleans its aux slots and draw data (GOLD also frees light nodes)."
   },
   {
-    "functions": ["d3_ClearAllSceneContexts"],
+    "functions": ["init_KickGameScenes"],
     "verdict": "part-of",
     "machine": "d3-scene-context",
     "reason": "Clears the main scene, every building and category scene context (index set to -1) and frees the 64 path grid slots."
@@ -770,7 +770,7 @@
     "reason": "Scene visitor that appends sp_ESCAPE nodes to a list for the nearest escape point search."
   },
   {
-    "functions": ["d3_CollectFackelObjects"],
+    "functions": ["SearchTorchHelper"],
     "verdict": "stateless",
     "reason": "Scene visitor that lists up to 32 ub_FACKEL_ (torch) objects."
   },
@@ -791,7 +791,7 @@
     "reason": "Scene visitor that lists river bridges (icon 0x1a to 0x1d by heading), mountains (0x1e) and large walls (0x1f) for the map, up to 128 entries."
   },
   {
-    "functions": ["d3_CollectMatchingSceneObjects"],
+    "functions": ["init_ObjectToDummyHelper"],
     "verdict": "stateless",
     "reason": "Scene visitor that lists up to 512 objects whose name contains a search string."
   },
@@ -1046,7 +1046,7 @@
     "reason": "Destroys the sun ray object in its own scene context, clears SonnenstrahlenAktiv and restores the previous context."
   },
   {
-    "functions": ["d3_DetachEntitySceneSubtree"],
+    "functions": ["init_ObjectDestroyCallback"],
     "verdict": "part-of",
     "machine": "d3-bind-entity-scene-object",
     "reason": "Releases an entity's scene slot and removes its subtree from the scene cell tree when one exists."

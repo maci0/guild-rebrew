@@ -175,7 +175,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not loading | call | `!open_ok` | Load failed | The file cannot be opened. Nothing was changed yet. | `ret = 0` | `vfs_Tfopen` | `ls_LoadGame:6` |
-| 1 | Not loading | call |  | Clear world, read header | The running world is thrown away to make room for the saved one. |  | `gm_KillAllSpieler` `ch_KillAllCharacter` `d3_ClearAllSceneContexts` | `ls_LoadGame:9` |
+| 1 | Not loading | call |  | Clear world, read header | The running world is thrown away to make room for the saved one. |  | `gm_KillAllSpieler` `ch_KillAllCharacter` `init_KickGameScenes` | `ls_LoadGame:9` |
 | 2 | Clear world, read header | step | `!ok` | Load failed | The header is damaged or from a version below 0x10025. | `ret = 0` | `ls_LoadHeader` `vfs_fclose` | `ls_LoadGame:15` |
 | 3 | Clear world, read header | step |  | Version check | The savegame's header was read, so its version can be checked. |  | `ls_LoadHeader` | `ls_LoadGame:19` |
 | 4 | Version check | automatic | `version > 0x1005a \|\| version < 0x10026` | Load failed | The file comes from a newer or a too old game version. | `ret = 0` | `vfs_fclose` | `ls_LoadGame:19` |
@@ -225,7 +225,7 @@ stateDiagram-v2
 | 48 | Tab and weather state | step | `!ok` | Load failed | The weather and the cannon towers cannot be read, so the game does not load. ls_LoadTabAndWeatherState failed and the file is closed. | `ret = 0` | `ls_LoadTabAndWeatherState` `vfs_fclose` | `ls_LoadGame:124` |
 | 49 | Tab and weather state | step |  | Rebuild references | The block was read and the next one follows. |  | `ls_LoadTabAndWeatherState` | `ls_LoadGame:123` |
 | 50 | Rebuild references | step | `!ok` | Load failed | A saved id points to nothing, so the world cannot be linked. | `ret = 0` | `gm_RebuildLoadedReferences` `vfs_fclose` | `ls_LoadGame:127` |
-| 51 | Rebuild references | step |  | Figures | The world is linked and the town scene is built. |  | `gm_RebuildLoadedReferences` `d3_SelectUniverse` `d3_RebuildWorldScene` `d3_RebuildSceneQuadtree` | `ls_LoadGame:131` |
+| 51 | Rebuild references | step |  | Figures | The world is linked and the town scene is built. |  | `gm_RebuildLoadedReferences` `d3_SelectUniverse` `init_PrepareScene` `init_Quadtree` | `ls_LoadGame:131` |
 | 52 | Figures | step | `!ok` | Load failed after rebuild | The walking figures cannot be read, so the game does not load, although the scene was already rebuilt. ls_LoadCharacter failed and the file is closed. | `ret = 0` | `ls_LoadCharacter` `vfs_fclose` `m_free_debug` | `ls_LoadGame:135` |
 | 53 | Figures | step |  | Mission jobs | The block was read and the next one follows. |  | `ls_LoadCharacter` | `ls_LoadGame:134` |
 | 54 | Mission jobs | step | `!ok` | Load failed after rebuild | The mission goals cannot be read, so the game does not load, although the scene was already rebuilt. gs_fio_LoadMissions failed and the file is closed. | `ret = 0` | `gs_fio_LoadMissions` `vfs_fclose` `m_free_debug` | `ls_LoadGame:143` |
@@ -242,15 +242,15 @@ stateDiagram-v2
 | 65 | High office targets | step | `version < 0x10052` | Route points | The file is older than version 0x10052 and does not contain this block. |  |  | `ls_LoadGame:166` |
 | 66 | High office targets | step | `!ok` | Load failed after rebuild | The targets of the highest offices cannot be read, so the game does not load. ls_LoadHighOfficeTargets failed and the file is closed. | `ret = 0` | `ls_LoadHighOfficeTargets` `vfs_fclose` `m_free_debug` | `ls_LoadGame:167` |
 | 67 | High office targets | step |  | Route points | The block was read and the next one follows. |  | `ls_LoadHighOfficeTargets` | `ls_LoadGame:166` |
-| 68 | Route points | step | `version < 0x10053` | Loaded | The file is older than version 0x10053 and does not contain this block. | `ret = 1` | `vfs_fclose` `sv_SetAllBuildingFlags` `d3_RebuildWorldScene` `d3_ResetWorldSceneState` `d3_UpdateSceneDetailLevel` | `ls_LoadGame:172` |
+| 68 | Route points | step | `version < 0x10053` | Loaded | The file is older than version 0x10053 and does not contain this block. | `ret = 1` | `vfs_fclose` `sv_SetAllBuildingFlags` `init_PrepareScene` `init_PrepareCity` `d3_UpdateSceneDetailLevel` | `ls_LoadGame:172` |
 | 69 | Route points | step | `!ok` | Load failed after rebuild | The trade routes, the last block, cannot be read, so the game does not load. ls_LoadRoutePoints failed and the file is closed. | `ret = 0` | `ls_LoadRoutePoints` `vfs_fclose` `m_free_debug` | `ls_LoadGame:173` |
-| 70 | Route points | step |  | Loaded | The last block was read. The file is closed and the world is shown. | `ret = 1` | `ls_LoadRoutePoints` `vfs_fclose` `sv_SetAllBuildingFlags` `d3_RebuildWorldScene` `d3_ResetWorldSceneState` `d3_UpdateSceneDetailLevel` | `ls_LoadGame:172` |
+| 70 | Route points | step |  | Loaded | The last block was read. The file is closed and the world is shown. | `ret = 1` | `ls_LoadRoutePoints` `vfs_fclose` `sv_SetAllBuildingFlags` `init_PrepareScene` `init_PrepareCity` `d3_UpdateSceneDetailLevel` | `ls_LoadGame:172` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `call` | ls_LoadGame(path) | The load dialog, a mission start or ls_LoadNetworkGame asks for a file. |
+| `call` | ls_LoadGame(path) | The load dialog, a mission start or init_LoadNetworkGame asks for a file. |
 | `step` | Next block | The next loader function runs. |
 
 ## Variables
@@ -282,5 +282,5 @@ stateDiagram-v2
 - ls_FileVersion is the save format version in every gate, in ls_WaitAndLoadNetSave too. The source of ls_LoadGame keeps two address names: ls_LoadedHeaderVersion is the header buffer and ls_LoadedHeaderFlags its flag byte.
 - The loaders are opaque steps here. ls_LoadCharacter and ls_LoadActionsAndEvents, ls_LoadCommandQueue and ls_LoadRenderSlots (reached through ls_LoadTabAndWeatherState) were not used as evidence beyond their call sites.
 - On the short save path the file is closed twice when gm_RebuildLoadedReferences fails (ls_LoadGame:77, ls_LoadGame:81).
-- ls_LoadNetworkGame passes a second argument 5 through a cast (ls_LoadNetworkGame:31). The function takes one parameter.
+- init_LoadNetworkGame passes a second argument 5 through a cast (init_LoadNetworkGame:31). The function takes one parameter.
 - GOLD 0x0051c980 and GOLDDETL 0x0050abf0 build the same body, status RELOC.

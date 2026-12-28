@@ -46,7 +46,7 @@
     "reason": "Primary source of d3-sun-rays-fade."
   },
   {
-    "functions": ["d3_UpdateTerrainSeasonTextures"],
+    "functions": ["init_SelectFloorTextures"],
     "verdict": "machine",
     "machine": "d3-terrain-season-textures"
   },

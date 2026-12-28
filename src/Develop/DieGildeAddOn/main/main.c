@@ -433,7 +433,7 @@ float eval_ObjektPreis2Credits(int, int);
 int main_PreloadSound(char*);
 void hmt_CreateBinaryFile(void);
 void gm_LoadHistoricalTable(void);
-void gm_LoadCityMap(char*);
+void init_Manual(char*);
 void d2_SetOverlayAnimation(int, int);
 int d2_SetFormVisibility(int, int);
 void d2_ClearBackdropResource(void);
@@ -474,7 +474,7 @@ int sb_Init(int, int, int, int, int);
 void d3sndw_Init(int);
 int sb_LoadSampleBank(char*, int);
 void msx_Init(int, int, int);
-void d3_ResetSceneContextIndices(void);
+void init_Open(void);
 void ch_Open(void);
 void ahm_ReloadAlchemyPrototypes(int);
 unsigned char* d2_StartScreenFade(int, int, int, int, char*, int, int);
@@ -618,7 +618,7 @@ void d2_DestroyAllHudPanels(void);
 void d3t_DeleteSnow(int);
 void d3t_DeleteRain(int);
 void d3t_DestroySun(char*);
-void d3_ClearAllSceneContexts(void);
+void init_KickGameScenes(void);
 void anm_Done(void);
 int gm_CheckStatLevel(int, int);
 int he_RegisterApEvent(int, char*, int, int);
@@ -643,7 +643,7 @@ int d2_GetFormWindow(int, int);
 void d2_AddWindowScrollButtons(int, int, int, int, int);
 void cm_RequestKillSpieler(int, int);
 int he_GetCreditsCosts(int);
-void d3_ResetWorldSceneState(void);
+void init_PrepareCity(void);
 void d2_UpdateHudVisibility(int);
 void d2_RestoreHudPanels(void);
 int gm_AccumulateTyped2(void*);
@@ -696,7 +696,7 @@ void gm_InitDisasterState(int, int, int, float);
 void gm_UpdateDisasterState(void);
 int gm_UpdateBuildingSubsidies(void);
 int sim_BillTaxes(int);
-int init_AllocateGebaeudeSceneSlot(unsigned char*);
+int init_GetGebaeudeUniverse(unsigned char*);
 int sv_MessageBox(void*, int);
 void gm_ApplyHourlyEntityUpdates(void);
 void gm_UpdateOwnerBuildings(unsigned int);
@@ -722,11 +722,11 @@ void gm_InitGameSession(void);
 void gm_CreateSetupFamily(void);
 void gm_ShutdownGameRuntime(void);
 void main_FadeOutToBlack(void);
-void init_AllocateKind0bSceneSlot(void);
-void gm_InitCityAndTradeState(unsigned char);
+void init_Waldstueck(void);
+void init_Stadt(unsigned char);
 void init_LocalData(void);
-void gm_RestockTownMarket(unsigned char);
-void gm_InitStartingBuildingsAndWorkers(void);
+void init_MarktStartAngebot(unsigned char);
+void init_HandwerksMeister(void);
 void gm_UpdateWeatherAndSky(void*, int);
 void gm_BeginPlayerTurn(void);
 void he_PersonalSupervisor(void);
@@ -741,12 +741,12 @@ void amt_SyncAllOfficeSlots(void);
 int cm_EnqueueStagedPacket(void*);
 void gm_RunRoundUpdate(void);
 int gm_ConvertUnitsToAmount(int, int);
-void ls_LoadNetworkGame(void*);
-void ls_StartNetworkGame(void*);
+void init_LoadNetworkGame(void*);
+void init_NetworkGame(void*);
 void d2_LoadCityMapImage(void);
 void d2_InitDefaultBookmarks(void);
-void d3_RebuildWorldScene(void);
-void d3_RebuildSceneQuadtree(void);
+void init_PrepareScene(void);
+void init_Quadtree(void);
 void opt_SetGameOptions(void);
 int gm_FindRecordById(int);
 void init_LoadObjektScene(int);
@@ -1657,7 +1657,7 @@ int main_OpenEngine(void)
 	}
 	opt_SetSfxOptions();
 	main_InitFrameRateTimer();
-	d3_ResetSceneContextIndices();
+	init_Open();
 	ch_Open();
 	d3t_Open();
 	ai_InitGoodsAndContext();
@@ -1814,7 +1814,7 @@ int main_OpenEngine(void)
 	}
 	opt_SetSfxOptions();
 	main_InitFrameProfile();
-	d3_ResetSceneContextIndices();
+	init_Open();
 	ch_Open();
 	d3_InitRenderVertexBuffers();
 	ai_InitContextAndGoodsLists();
@@ -1988,7 +1988,7 @@ void main_LoadCitySelectionScene(char* name, int net)
 
 	d3_SelectUniverse(0, 0);
 	d3_KickScene();
-	gm_LoadCityMap(name);
+	init_Manual(name);
 	if (net != 0) {
 		sprintf(path, "%s/%s.NET", main_CitiesDataPath, name);
 	}
@@ -2002,7 +2002,7 @@ void main_LoadCitySelectionScene(char* name, int net)
 	gm_KillAllSpieler();
 	gm_ResetAllEntities();
 	gm_CleanupObjectEntities();
-	d3_ClearAllSceneContexts();
+	init_KickGameScenes();
 	d3_SelectUniverse(0, 0);
 	d3_KickScene();
 	if (main_GetLanguage() == 0) {
@@ -6500,7 +6500,7 @@ void gm_InitGameSession(void)
 	anm_Init();
 	ch_Init();
 	d2_ResetBookmarkSlots();
-	d3_ResetSceneContextIndices();
+	init_Open();
 	cut_Open();
 }
 
@@ -6588,7 +6588,7 @@ void gm_ShutdownGameRuntime(void)
 		SonnenstrahlenObjekt = 0;
 	}
 	d3_ActiveCameraAnimation = 0;
-	d3_ClearAllSceneContexts();
+	init_KickGameScenes();
 	d2_ClearPreviewTexture();
 	anm_Done();
 	cm_InitCommandQueue();
@@ -7049,7 +7049,7 @@ void gm_BeginPlayerTurn(void)
 	d2_BoundsBlock.d2_DirtyMaxX = d3_ViewportLeft_2;
 	d2_BoundsBlock.d2_DirtyMaxY = d3_ViewportTop_2;
 	d2_BoundsBlock.d2_DirtyMinY = d3_ViewportBottom_2;
-	d3_ResetWorldSceneState();
+	init_PrepareCity();
 	d2_UpdateHudVisibility(1);
 	d2_RestoreHudPanels();
 	if (cut_PendingCutscenesReady != 0) {
@@ -8616,7 +8616,7 @@ void gm_RunRoundUpdate(void)
 	while (bldPtr) {
 		proto = &((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[bldPtr->type.u8];
 		if (bldPtr->type.u8 == 0x1e) {
-			tmpIdx = init_AllocateGebaeudeSceneSlot((unsigned char*) bldPtr);
+			tmpIdx = init_GetGebaeudeUniverse((unsigned char*) bldPtr);
 			if (tmpIdx != -1) {
 				tmpVal = d3_CurrentContextIndex;
 				d3_SelectUniverse(
@@ -9068,22 +9068,22 @@ void main_RunGameLoop(int skipBuildingInit)
 				return;
 			}
 			gm_CreateSetupFamily();
-			((void (*)(int)) &gm_InitCityAndTradeState)((int) gm_ActiveTownIndex);
+			((void (*)(int)) &init_Stadt)((int) gm_ActiveTownIndex);
 			init_LocalData();
-			((void (*)(int)) &gm_RestockTownMarket)((int) gm_ActiveTownIndex);
+			((void (*)(int)) &init_MarktStartAngebot)((int) gm_ActiveTownIndex);
 			d2_SetProgressPercent(0, 100);
 			d2_SetProgressPercent(0, 100);
 			if (gm_BonusStartEnabled != 0) {
-				gm_InitStartingBuildingsAndWorkers();
+				init_HandwerksMeister();
 			}
 		}
 		else {
 			if (nt_ClientSocket != -1) {
 				if (!(!(gm_ClientModeFlags & 0x40))) {
-					ls_LoadNetworkGame((char*) &main_ConnEntries.nt_LocalSessionInfo + 0x2a);
+					init_LoadNetworkGame((char*) &main_ConnEntries.nt_LocalSessionInfo + 0x2a);
 				}
 				else {
-					ls_StartNetworkGame(io_SaveRegistry.ls_NetworkSavePath);
+					init_NetworkGame(io_SaveRegistry.ls_NetworkSavePath);
 				}
 				gm_DifficultyLevel = 2;
 			}
@@ -9098,7 +9098,7 @@ void main_RunGameLoop(int skipBuildingInit)
 	else if (gm_ClientModeFlags & 0x40) {
 		gm_DifficultyLevel = 2;
 		if (nt_ClientSocket != -1) {
-			ls_LoadNetworkGame(io_SaveRegistry.ls_NetworkSavePath);
+			init_LoadNetworkGame(io_SaveRegistry.ls_NetworkSavePath);
 		}
 		else {
 			sv_MessageBox((void*) txt_TextTable.txt_TextEntries[7340], 0);
@@ -9120,7 +9120,7 @@ void main_RunGameLoop(int skipBuildingInit)
 		gm_UpdateDaylightSchedule((int) &gm_ClockTimestampNow);
 		hud_State.gm_CachedSeasonIndex = gm_QuerySeason((int*) &gm_ClockTimestampNow);
 	}
-	init_AllocateKind0bSceneSlot();
+	init_Waldstueck();
 	if (gm_ClientModeFlags & 1) {
 		if (!(gm_ClientModeFlags & 4)) {
 			(r[2]).x = 0;
@@ -9164,8 +9164,8 @@ void main_RunGameLoop(int skipBuildingInit)
 #endif
 	d3_SelectUniverse(0, 0);
 	if ((gm_ClientModeFlags & 1) && (!(gm_ClientModeFlags & 0x40))) {
-		d3_RebuildWorldScene();
-		d3_RebuildSceneQuadtree();
+		init_PrepareScene();
+		init_Quadtree();
 		d2_InitDefaultBookmarks();
 	}
 	opt_SetGameOptions();
@@ -9286,7 +9286,7 @@ void main_RunGameLoop(int skipBuildingInit)
 			gm_BeginPlayerTurn();
 		}
 		else {
-			d3_ResetWorldSceneState();
+			init_PrepareCity();
 			d2_RestoreHudPanels();
 			if (gm_ClientModeFlags & 4) {
 				cm_RequestSysMessage(1, 0);

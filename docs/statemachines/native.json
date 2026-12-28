@@ -912,7 +912,7 @@
   "size": 224,
   "verdict": "twin",
   "twin": "GOLDTL 0x00510820",
-  "function": "d3_BindEntitySceneObject",
+  "function": "init_RegisterObject",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -921,7 +921,7 @@
   "size": 336,
   "verdict": "twin",
   "twin": "GOLDTL 0x005109f0",
-  "function": "gm_BindBuildingSceneObjects",
+  "function": "init_AllocGebaeude",
   "reason": "Same calls and texts in the same order. Some code differs between the editions."
  },
  {
@@ -939,7 +939,7 @@
   "size": 1450,
   "verdict": "twin",
   "twin": "GOLDTL 0x005156a0",
-  "function": "d3_UpdateBuildingSlotVisibility",
+  "function": "init_SetObjectVisible",
   "reason": "Same calls and texts in the same order. Some code differs between the editions."
  },
  {
@@ -3076,7 +3076,7 @@
   "size": 1450,
   "verdict": "twin",
   "twin": "GOLD 0x00511f50",
-  "function": "d3_UpdateBuildingSlotVisibility",
+  "function": "init_SetObjectVisible",
   "reason": "Same size and same code; only absolute addresses and external call targets differ."
  },
  {

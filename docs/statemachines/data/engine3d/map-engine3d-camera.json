@@ -42,7 +42,7 @@
       "basis": "source"
     },
     {
-      "function": "d3_ResetWorldSceneState",
+      "function": "init_PrepareCity",
       "module": "GOLDTL",
       "va": "0x00516f60",
       "basis": "source"
@@ -126,7 +126,7 @@
     {
       "id": "d3-scene-view-context",
       "label": "World and building view setup",
-      "doc": "The 3D view is prepared either for the town map or for a building. d3_ResetWorldSceneState sets up the town: player camera pose, all free characters visible, season textures, exterior lighting, floor fog clamp on. d3_UpdateBuildingView sets up a building or one of its rooms: lighting defaults, season, fog clamp off, furniture slot visibility, and only the building's characters shown.",
+      "doc": "The 3D view is prepared either for the town map or for a building. init_PrepareCity sets up the town: player camera pose, all free characters visible, season textures, exterior lighting, floor fog clamp on. init_PrepareLocation sets up a building or one of its rooms: lighting defaults, season, fog clamp off, furniture slot visibility, and only the building's characters shown.",
       "machine": "d3-scene-view-context"
     }
   ],

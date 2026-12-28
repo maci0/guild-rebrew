@@ -164,7 +164,7 @@
     {
       "id": "net-game",
       "label": "Network game data",
-      "doc": "The world of the network game is loaded: a saved one with ls_LoadNetworkGame (bit 0x40), a new one with ls_StartNetworkGame. gm_DifficultyLevel is fixed at 2."
+      "doc": "The world of the network game is loaded: a saved one with init_LoadNetworkGame (bit 0x40), a new one with init_NetworkGame. gm_DifficultyLevel is fixed at 2."
     },
     {
       "id": "load-save",
@@ -440,10 +440,10 @@
       "calls": [
         "ls_LoadGame",
         "gm_CreateSetupFamily",
-        "gm_InitCityAndTradeState",
+        "init_Stadt",
         "init_LocalData",
-        "gm_RestockTownMarket",
-        "gm_InitStartingBuildingsAndWorkers"
+        "init_MarktStartAngebot",
+        "init_HandwerksMeister"
       ],
       "doc": "The town is loaded and the player's family, market and starting buildings are created.",
       "src": "0x00543c22"
@@ -453,8 +453,8 @@
       "to": "world",
       "event": "next",
       "calls": [
-        "ls_LoadNetworkGame",
-        "ls_StartNetworkGame"
+        "init_LoadNetworkGame",
+        "init_NetworkGame"
       ],
       "doc": "The network world data arrived; setup continues like a local game.",
       "src": "0x00543c83"
@@ -493,15 +493,15 @@
       "to": "rounds",
       "event": "next",
       "calls": [
-        "init_AllocateKind0bSceneSlot",
+        "init_Waldstueck",
         "cm_RequestSysMessage",
         "cm_RequestMoveCredits",
         "hst_LoadHistoryText",
         "d2_LoadCityMapImage",
         "main_FadeOutToBlack",
         "sv_OpenPanel",
-        "d3_RebuildWorldScene",
-        "d3_RebuildSceneQuadtree",
+        "init_PrepareScene",
+        "init_Quadtree",
         "d2_InitDefaultBookmarks",
         "opt_SetGameOptions",
         "d3_SetViewVolume",

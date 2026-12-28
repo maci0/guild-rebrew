@@ -410,19 +410,19 @@
     "reason": "Copies a token up to its second '-' into out, inserting a space before a '%' that follows a non-space, and returns the consumed and remaining lengths."
   },
   {
-    "functions": ["init_AllocateGebaeudeSceneSlot"],
+    "functions": ["init_GetGebaeudeUniverse"],
     "verdict": "part-of",
     "machine": "app-init-scene-context",
     "reason": "Returns the scene context of a building's category; when none is set it loads the interior for the visited building or type 0x1e, otherwise reserves a free context, marks it used and names it after the prototype."
   },
   {
-    "functions": ["init_AllocateKind0bSceneSlot"],
+    "functions": ["init_Waldstueck"],
     "verdict": "part-of",
     "machine": "app-init-scene-context",
-    "reason": "Reserves the scene context for the first building of type 0xb through init_AllocateGebaeudeSceneSlot; the game loop calls it."
+    "reason": "Reserves the scene context for the first building of type 0xb through init_GetGebaeudeUniverse; the game loop calls it."
   },
   {
-    "functions": ["init_AssignBuildingNames"],
+    "functions": ["init_RandomizeGebNames"],
     "verdict": "stateless",
     "reason": "At game setup clears every non-category-0x1c building's name and gives it a random name from its type's twelve name strings that no other building uses yet; nothing tests the name later."
   },
@@ -432,7 +432,7 @@
     "reason": "One-time starting stock: for a category 1 or 4 building, computes how many units of its first product's inputs fit a 16000 (24000 for type 0x15) credit budget and puts them into the stock with sell-objekt commands."
   },
   {
-    "functions": ["init_EnsureObjektSceneContext"],
+    "functions": ["init_GetObjectUniverse"],
     "verdict": "part-of",
     "machine": "app-init-scene-context",
     "reason": "Returns the scene context of an Objekt type; when none is set it loads the interior for the selected object, otherwise reserves a free context, marks it used and names it after the item prototype."
@@ -498,7 +498,7 @@
     "reason": "Formats an input error message with the HRESULT into a local buffer that is then discarded."
   },
   {
-    "functions": ["io_ParseCsvIntList"],
+    "functions": ["init_GetProfileElements"],
     "verdict": "stateless",
     "reason": "Parses up to max comma separated integers from s into out and returns the count."
   },
@@ -845,10 +845,10 @@
     "reason": "Script math command that returns sin of the argument and copies the result bits to evt_NativeMathResultBits for the script engine."
   },
   {
-    "functions": ["gm_ApplyBardPoemEffect", "gm_CalcBardPoemCost"],
+    "functions": ["lr_Exec", "lr_CalcCost"],
     "verdict": "part-of",
     "machine": "action-barde-event",
-    "reason": "gm_CalcBardPoemCost prices a poem from the person's wealth relative to the richest (1600 to 16000); gm_ApplyBardPoemEffect pays the bard, sets the poem-heard bit 0x20000 at +0x1c8 that he_RunBarde clears, and raises one attribute or relations with persons of the matching occupation."
+    "reason": "lr_CalcCost prices a poem from the person's wealth relative to the richest (1600 to 16000); lr_Exec pays the bard, sets the poem-heard bit 0x20000 at +0x1c8 that he_RunBarde clears, and raises one attribute or relations with persons of the matching occupation."
   },
   {
     "functions": [

@@ -87,7 +87,7 @@
     {
       "id": "stats",
       "label": "gm_UpdateEconomyStats()",
-      "doc": "The city statistics are recomputed in the round update (gm_RunRoundUpdate) and once at game start (gm_InitStartingEntitiesAndRelations); every client then copies the result through cm_ExUpdateCityEconomy."
+      "doc": "The city statistics are recomputed in the round update (gm_RunRoundUpdate) and once at game start (init_Besitz); every client then copies the result through cm_ExUpdateCityEconomy."
     },
     {
       "id": "tick",

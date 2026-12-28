@@ -129,7 +129,7 @@ stateDiagram-v2
 | `d3t_UpdateSun` | native disassembly | EXACT | GOLDTL `0x00418860` | [`d3_tools.c`](../../../../src/Develop/Units/d3_tools/d3_tools.c) |
 | `d3_UpdateSceneDetailLevel` | C source | EXACT | GOLDTL `0x00516de0` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
 | `FloorEntry2Type` | C source | EXACT | GOLDTL `0x0045a2e0` | [`d3_supermap.c`](../../../../src/Develop/Units/d3/d3_supermap.c) |
-| `d3_UpdateTerrainSeasonTextures` | C source | EXACT | GOLDTL `0x00516040` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
+| `init_SelectFloorTextures` | C source | EXACT | GOLDTL `0x00516040` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
 
 ## Sub-machines
 

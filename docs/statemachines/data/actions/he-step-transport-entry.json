@@ -101,7 +101,7 @@
         "ch_IsEntityNearBuildingDoor",
         "cm_RequestMoveObjekt",
         "cm_RequestChrMoveToUniverse",
-        "init_AllocateGebaeudeSceneSlot",
+        "init_GetGebaeudeUniverse",
         "d3_SelectUniverse",
         "he_PickRandomTransporterDummy",
         "d3sm_3D2SuperMap",

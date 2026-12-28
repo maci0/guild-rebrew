@@ -71,7 +71,7 @@
       "basis": "source"
     },
     {
-      "function": "d3_UpdateTerrainSeasonTextures",
+      "function": "init_SelectFloorTextures",
       "module": "GOLDTL",
       "va": "0x00516040",
       "basis": "source"

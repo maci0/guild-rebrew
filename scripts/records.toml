@@ -119,7 +119,7 @@ default_records = [
 
 [records.entity_slot]
 access_views = true
-seed_locals = ["gm_AllocClientSpieler:slot", "gm_CreateCharacterEntity:slot", "amt_InitOfficeHolders:p", "d2_RunBlutracheDialog:target", "d2_RunCharacterDebugDialog:p", "d2_RunEhrerbietungDialog:target", "d2_RunGeliebteDetailDialog:v10", "d2_RunSchleichendeLaehmungDialog:sel", "d2_RunSpyCabinetDialog:targetEntity", "d2_RunZigeunerBlutracheDialog:p", "d2_ShowAnschwaerzenDialog:accused", "d2_ShowAnschwaerzenDialog:judge", "d2_ShowGeliebteDialog:sel", "d2_ShowHauntingDialog:v", "gm_ObjApplyAction0x5b:r", "gm_ObjBefriendOppositeGender:obj", "gm_ObjCreateMutualRivalry:a", "gm_ObjCreateMutualRivalry:b", "gm_ObjDrainRandomSkill:r", "gm_ObjGrantAffinity25:e", "gm_ObjLowerMutualAffinity:firstTarget", "gm_ObjLowerMutualAffinity:secondTarget", "gm_ObjSabotageBuildingHealth:e", "gm_ObjSendTargetMsg0xa3:r", "gm_ObjSetEntityFlag0x100000:r", "gm_ObjSetEntityFlag0x200000:p", "gm_ObjSetEntityFlag0x400000:r", "gm_ObjTriggerMultiCrimes:obj", "gm_ObjTriggerRandomCrime:obj", "gm_UseSkillModifier82Stats3And2:e", "gm_UseSkillModifier82Stats3And5:r"]
+seed_locals = ["gm_AllocClientSpieler:slot", "gm_CreateCharacterEntity:slot", "init_Stadtaemter:p", "d2_RunBlutracheDialog:target", "d2_RunCharacterDebugDialog:p", "d2_RunEhrerbietungDialog:target", "d2_RunGeliebteDetailDialog:v10", "d2_RunSchleichendeLaehmungDialog:sel", "d2_RunSpyCabinetDialog:targetEntity", "d2_RunZigeunerBlutracheDialog:p", "d2_ShowAnschwaerzenDialog:accused", "d2_ShowAnschwaerzenDialog:judge", "d2_ShowGeliebteDialog:sel", "d2_ShowHauntingDialog:v", "gm_ObjApplyAction0x5b:r", "gm_ObjBefriendOppositeGender:obj", "gm_ObjCreateMutualRivalry:a", "gm_ObjCreateMutualRivalry:b", "gm_ObjDrainRandomSkill:r", "gm_ObjGrantAffinity25:e", "gm_ObjLowerMutualAffinity:firstTarget", "gm_ObjLowerMutualAffinity:secondTarget", "gm_ObjSabotageBuildingHealth:e", "gm_ObjSendTargetMsg0xa3:r", "gm_ObjSetEntityFlag0x100000:r", "gm_ObjSetEntityFlag0x200000:p", "gm_ObjSetEntityFlag0x400000:r", "gm_ObjTriggerMultiCrimes:obj", "gm_ObjTriggerRandomCrime:obj", "gm_UseSkillModifier82Stats3And2:e", "gm_UseSkillModifier82Stats3And5:r"]
 struct_name = "ENTITY_SLOT"
 header = "src/Develop/DieGildeAddOn/game/entity_slot.h"
 include = "Develop/DieGildeAddOn/game/entity_slot.h"
@@ -260,10 +260,10 @@ seed_params = [
     "d3_FindNearestEscapeNode:0",
     "gm_ApplyAssassinDamage:0",
     "gm_ApplyAssassinDamage:1",
-    "gm_ApplyBardPoemEffect:0",
+    "lr_Exec:0",
     "gm_ApplyPromotionRoleChange:0",
     "gm_ApplyRandomEntityDefect:0",
-    "gm_CalcBardPoemCost:0",
+    "lr_CalcCost:0",
     "gm_CalcCrimeReportChance:0",
     "gm_CalcPersonBirthDate:0",
     "gm_CalcScaledWealthValue:0",
@@ -579,7 +579,7 @@ seed_params = [
     "d2_ShowDunkleEcke:1",
     "d2_UpdateDependencyDiagram:1",
     "d2_UpdateProduktionPanels:3",
-    "evt_StartShopIntroScript:1",
+    "init_StartPurchaseScript:1",
     "gm_GetFreeStorageSlotCapacity:0",
     "gm_GetWareIconId:0",
     "gm_HandleAllianceCommand:2",
@@ -929,7 +929,7 @@ seed_params = [
     "d3_TransformPoint:0",
     "d3_TransformToObjectSpace:0",
     "d3_TransformWorldPointToRef:1",
-    "d3_UpdateBuildingSlotVisibility:0",
+    "init_SetObjectVisible:0",
     "d3_UpdateObjectLighting:0",
     "d3_UpdateObjectLodAndLighting:0",
     "d3_UpdateObjectLodMesh:0",
@@ -1853,7 +1853,7 @@ struct_name = "BARD_EVENT"
 header = "src/Develop/DieGildeAddOn/game/bard_event.h"
 include = "Develop/DieGildeAddOn/game/bard_event.h"
 stride = 0x30
-producer_functions = ["gm_GetBardEventEntry"]
+producer_functions = ["lr_GetEntry"]
 tables = []
 seed_locals = []
 

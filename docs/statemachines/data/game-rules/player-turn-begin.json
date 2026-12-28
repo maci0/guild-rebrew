@@ -383,7 +383,7 @@
       "to": "upkeep",
       "guard": "mission != 5 && mission > -1",
       "calls": [
-        "d3_ResetWorldSceneState",
+        "init_PrepareCity",
         "d2_UpdateHudVisibility",
         "d2_RestoreHudPanels",
         "d2_ReleaseOverlaySprite",
@@ -399,7 +399,7 @@
       "from": "restore",
       "to": "upkeep",
       "calls": [
-        "d3_ResetWorldSceneState",
+        "init_PrepareCity",
         "d2_UpdateHudVisibility",
         "d2_RestoreHudPanels",
         "d2_ReleaseOverlaySprite",

@@ -419,7 +419,7 @@
     "reason": "Appends an action of kind 0x2e with handler ch_PlayAni, the clip name at +0xf0, the loop parameter and the playback speed."
   },
   {
-    "functions": ["ch_PreloadBuildingMotions"],
+    "functions": ["init_AnimationPreload"],
     "verdict": "part-of",
     "machine": "gebaeude-visit",
     "reason": "When a building is entered, rebuilds the context character list for it and preloads the 16 motions of the building category's motion set for every character that lives or stands in the building."

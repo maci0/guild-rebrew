@@ -183,7 +183,7 @@
       "id": "s0",
       "label": "0 Reset",
       "value": "0",
-      "doc": "Value after the table reset. No code tests for 0. City slots leave it when amt_InitOfficeHolders appoints the first holders."
+      "doc": "Value after the table reset. No code tests for 0. City slots leave it when init_Stadtaemter appoints the first holders."
     },
     {
       "id": "s1",

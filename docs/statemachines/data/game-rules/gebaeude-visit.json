@@ -193,9 +193,9 @@
         "d3_DeflateUniverse",
         "d3_SelectUniverse",
         "d3_InflateUniverse",
-        "ch_PreloadBuildingMotions",
-        "d3_UpdateBuildingView",
-        "d3_SetupInteriorScene",
+        "init_AnimationPreload",
+        "init_PrepareLocation",
+        "init_Location",
         "d2_DispatchTutorialInput"
       ],
       "doc": "The room becomes current: its object scene is loaded only when the context byte is 0xff or the per context flag at VISIT_FLAGS is set, otherwise the loaded scene is reused. The universe is rebuilt for the room's context, d2_VisitedBuilding is set, the camera is placed, and in a foreign building of category 1 or 8 the visitor camera spot is used when it is defined. Then the menu starts.",
@@ -217,7 +217,7 @@
       ],
       "calls": [
         "evt_ExitScript",
-        "d3_CleanupBuildingScene",
+        "init_UnprepareLocation",
         "d3_DeflateUniverse"
       ],
       "doc": "The player chose to leave: room scripts are stopped, the scene is cleaned up and the dialog loop is asked to close.",
@@ -230,7 +230,7 @@
       "calls": [
         "lc_ZimmerWechseln",
         "evt_ExitScript",
-        "d3_CleanupBuildingScene"
+        "init_UnprepareLocation"
       ],
       "doc": "The player went to another room: lc_ZimmerWechseln stored the new room type in building +0x29, closed the menu and played the RaumWechseln sound; then room scripts are stopped and the scene is cleaned up.",
       "src": "gm_RunGebaeudeVisit:274"
@@ -256,7 +256,7 @@
         "sv_ClearObjectSelection",
         "d3snd_FreeObjectSoundBanks",
         "d3_SelectUniverse",
-        "d3_ResetWorldSceneState",
+        "init_PrepareCity",
         "sb_PlayByName"
       ],
       "doc": "The visit ends: the city scene and the saved camera are restored and the leaving sound plays.",

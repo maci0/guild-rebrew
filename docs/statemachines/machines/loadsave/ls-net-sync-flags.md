@@ -2,7 +2,7 @@
 
 Generated from [`data/loadsave/ls-net-sync-flags.json`](../../data/loadsave/ls-net-sync-flags.json). Do not edit.
 
-[Atlas](../../README.md) / [loadsave](README.md) / [All systems of the game](../app/game-systems.md) / [Saving and loading overview](loadsave-overview.md) / [ls_StartNetworkGame: client start of a new network game](ls-start-network-game.md)
+[Atlas](../../README.md) / [loadsave](README.md) / [All systems of the game](../app/game-systems.md) / [Saving and loading overview](loadsave-overview.md) / [init_NetworkGame: client start of a new network game](ls-start-network-game.md)
 
 A client bit set the server controls with commands. During a network start it tells the client its role and when to go. During play one bit says whether this client was first in the server's list at the last round end.
 
@@ -53,15 +53,15 @@ stateDiagram-v2
 | 4 | Go received | server-flags |  | Go received | Further flag commands only add bits. | `flags \|= payload` |  | `cm_OrCommandFlags:3` |
 | 5 | Go received | round-end | `leader` | Go received | This client is first in the server's list for the new round and gets bit 8. | `flags = (flags & 0xffffffef) \| 8` |  | `0x004c95dc` |
 | 6 | Go received | round-end |  | Go received | Another client is first. This client gets bit 0x10 instead of bit 8. | `flags = (flags & 0xfffffff7) \| 0x10` |  | `0x004c95f3` |
-| 7 | Go received | reset |  | Cleared | A new network start clears all bits. | `flags = 0` |  | `ls_StartNetworkGame:16` |
-| 8 | Role known | reset |  | Cleared | A new network start clears all bits. | `flags = 0` |  | `ls_StartNetworkGame:16` |
-| 9 | Cleared | reset |  | Cleared | The flags are already clear. | `flags = 0` |  | `ls_LoadNetworkGame:11` |
+| 7 | Go received | reset |  | Cleared | A new network start clears all bits. | `flags = 0` |  | `init_NetworkGame:16` |
+| 8 | Role known | reset |  | Cleared | A new network start clears all bits. | `flags = 0` |  | `init_NetworkGame:16` |
+| 9 | Cleared | reset |  | Cleared | The flags are already clear. | `flags = 0` |  | `init_LoadNetworkGame:11` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `reset` | Network start begins | ls_StartNetworkGame or ls_LoadNetworkGame writes 0. |
+| `reset` | Network start begins | init_NetworkGame or init_LoadNetworkGame writes 0. |
 | `server-flags` | Server flag command | cm_OrCommandFlags ORs the payload byte into the flags. |
 | `round-end` | Round end message | System message 2 from the server. |
 
@@ -78,8 +78,8 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `cm_OrCommandFlags` | C source | EXACT | GOLDTL `0x004c7600` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
-| `ls_StartNetworkGame` | C source | EXACT | GOLD `0x00510e80` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
-| `ls_LoadNetworkGame` | C source | EXACT | GOLDTL `0x00514a20` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
+| `init_NetworkGame` | C source | EXACT | GOLD `0x00510e80` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
+| `init_LoadNetworkGame` | C source | EXACT | GOLDTL `0x00514a20` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
 | `cm_ExSysMessage` | native disassembly | EXACT | GOLDTL `0x004c9550` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Notes

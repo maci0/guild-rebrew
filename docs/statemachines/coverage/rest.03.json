@@ -939,7 +939,7 @@
     "reason": "Derives the cannon's two upgrade levels from the building's installed parts: 2 or 1 for parts 0x265 and 0x263, and 4, 3, 2 or 1 for parts 0x264, 0x262, 0x25e and 0x25a."
   },
   {
-    "functions": ["gm_GetBardEventEntry"],
+    "functions": ["lr_GetEntry"],
     "verdict": "lookup",
     "reason": "Returns the address of the 0x30-byte bard event entry for indices below 0x33, else 0."
   },
@@ -1034,7 +1034,7 @@
     "reason": "Returns the horizontal distance between a map grid point and the scene position of the entity's model."
   },
   {
-    "functions": ["gm_GetGedichtCount"],
+    "functions": ["lr_GetCount"],
     "verdict": "stateless",
     "reason": "Returns the constant 0x33, the number of bard poems."
   },
@@ -1183,13 +1183,13 @@
     "reason": "EXACT GOLDTL empty function; no caller in the C sources."
   },
   {
-    "functions": ["gm_InitCityAndTradeState"],
+    "functions": ["init_Stadt"],
     "verdict": "part-of",
     "machine": "app-game-session",
     "reason": "New game setup: seeds rand on the host, creates the officials and citizens, sets up the first player's civic buildings when the gate flag is set, deals the starting wares not taken by players to the computer dynasties, creates the starting entities and pays 0x75300 into the town treasury."
   },
   {
-    "functions": ["gm_InitCityOfficialsAndCitizens"],
+    "functions": ["init_NPCs"],
     "verdict": "part-of",
     "machine": "app-game-session",
     "reason": "New game setup: gives each of the first 16 low-kind slots random money, spawns the Catholic and Protestant judges into gm_RichterKatholisch and gm_RichterEvangelisch with confession flag 0 and 1, then spawns eight figures of kind 0 and eight of kind 0xb, each with a sale of object 0x154."

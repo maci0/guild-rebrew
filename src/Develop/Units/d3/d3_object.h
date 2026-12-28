@@ -179,21 +179,21 @@ char d3_SetTextureFormatAndReload(char* a, int v);
 #endif
 
 #ifndef REBREW_SERVER
-void d3_ReparentFackelLights(int x);
+void init_RemoveTorchHelper(int x);
 char d3t_PartUpdBlut(char* emitter, int timeNow);
 void d3_InitBuildingSceneAnimRates(char* o);
 void d3_ReleaseTerrainSurfaces(char* o);
 #endif
 
 #ifndef REBREW_SERVER
-void d3snd_PlayNamedSceneSound(char* p);
+void init_CreateSoundEmitter(char* p);
 void wr_floor(void* stream, char* model);
 void d3t_HighlightObjectTreeColored(char* e, unsigned char r, unsigned char g, unsigned char b);
 int d3t_DropObject(char* self, int arg1, int arg2);
 char d3a_UpdateDummyIndices(char* obj);
 char d3_GetObjLODName(char* baseName, int altName, int mode, char* key, char* val);
 void d3_ResetRenderStates(unsigned char* flags);
-int d3_ResolveSceneObjectProtoId(char* obj);
+int init_SetObjectType(char* obj);
 #if !defined(REBREW_GOLD)
 void d3t_HighlightObjectColored(char* p, unsigned char r, unsigned char g, unsigned char b);
 #endif
@@ -251,7 +251,7 @@ extern const float d3_BasisUpX;
 extern const float d3_BasisUpZ;
 void d3_BeginSelectionBox(void);
 extern int d3_BinaryChunkDepth;
-void d3_BindEntitySceneObject(char* obj, unsigned char* ent, int kind);
+void init_RegisterObject(char* obj, unsigned char* ent, int kind);
 void fltx_MMXCreateTile(char* output, unsigned char* weights, unsigned char** sources, unsigned int rows);
 void vMatCalculateRotation(float* a, float* m);
 void fltx_CalcAlphaTable(unsigned char* output, unsigned int size);
@@ -275,7 +275,7 @@ float d3_ClampNormalizeFloat(float x);
 char d3_ClassifyBuildingSceneObject(char* o);
 void ClipObject(unsigned char mask, char* vertices, int vertex_count, char* faces, int face_count);
 void d3_ClearActionTimers(void);
-void d3_ClearAllSceneContexts(void);
+void init_KickGameScenes(void);
 void d3_ClearDisplayAdapterList(void);
 void FreeOneLOD(char* record);
 void d3s_Invalidate(char* object);
@@ -285,7 +285,7 @@ void d3_KickScene(void);
 void d3_ClearSelectionBox(void);
 void d3_CollectCombatArenaMarkers(void);
 void d3s_FillSLights(void);
-int d3_CollectMatchingSceneObjects(char* name, int* list);
+int init_ObjectToDummyHelper(char* name, int* list);
 char lc_GetBauplatzObjectsHelper(char* e, char* pfx);
 void d3_CollectSceneRenderLists(int ctx, unsigned char mask);
 int d3_CompareLightWeightDesc(float* lhs, float* rhs);
@@ -428,7 +428,7 @@ char d3_ParseDisplayMode(char* str, int* mode);
 int d3_PerturbParticleVelocity(float* p, float spread, float* dir, float lift, float* up, float scale);
 char GetObjectDistanceHelper(char* e, char* ctx);
 char* anm_GetRandomStartDummy(char* name);
-void d3_PlaceBuildingProxyBoxes(char* name);
+void init_ObjectToDummy(char* name);
 #if !defined(REBREW_GOLD)
 void d3_PrecacheTextures(int flag);
 #endif
@@ -441,7 +441,7 @@ extern void* d3_RainVertexBuffer;
 void d3_RasterizeFlatHeightSpan(int z, int dz, int mode, int w, unsigned char* dst);
 void d3_RasterizeTriangleSpans(int count, int stride, unsigned char flags, int unused, int startY);
 void d3_RebuildSceneQuadtreeAndLighting(void);
-void d3_RebuildWorldScene(void);
+void init_PrepareScene(void);
 #if !defined(REBREW_GOLD)
 void BFGetTimeIndex(void* stream, char* out);
 void d3_SkipMatDword(void* stream);
@@ -470,7 +470,7 @@ extern void* d3_RenderNodePool;
 void d3_ResetActionTimers(void);
 void fltx_CacheInvalidate(void);
 void d3_ResetSceneAuxSlots(void);
-void d3_ResetWorldSceneState(void);
+void init_PrepareCity(void);
 int d3_RestoreDeviceResources(void);
 void d3_SafeReleaseSceneResource(int resource);
 float d3t_GetFloorHeight(float* pos);
@@ -574,7 +574,7 @@ int dd_UnlockSurface(void* surface);
 int gfx_UnlockSurface(void* obj);
 char d3_UpdateAnimatedTextures(char* o, unsigned int t);
 void d3_UpdateBuildingInteriorState(void);
-void d3_UpdateBuildingView(unsigned char* building, int queryId);
+void init_PrepareLocation(unsigned char* building, int queryId);
 void sv_ChangeWappen(int idx);
 void d3_UpdateCameraAtScreenEdges(void);
 int sv_HandleScrolling(void);
@@ -594,7 +594,7 @@ char d3a_AdvanceObject(char* o, void* ctx);
 unsigned char d3_UpdateSceneObjectLodAndBounds(char* o);
 void d3l_AdvanceRandom(void);
 void d3t_UpdateSun(char* object);
-void d3_UpdateTerrainSeasonTextures(void);
+void init_SelectFloorTextures(void);
 void d3_UpdateTextureScrollOffsets(unsigned int now);
 void SetupClippingPlanes(void);
 void d3_UpdateWeatherAndSkyBlend(void);

@@ -10,7 +10,7 @@
     "reason": "Sets the floor transform relative to the active camera, optionally advances the animated floor materials, and draws water for each of the 8x8 cells whose water flag is set."
   },
   {
-    "functions": ["d3_ReparentFackelLights"],
+    "functions": ["init_RemoveTorchHelper"],
     "verdict": "part-of",
     "machine": "d3-object-teardown",
     "reason": "Collects the torch (Fackel) objects under a node, moves each torch's \"rLicht\" light children to that node with d3_MoveObject2Object and destroys the torch."
@@ -80,7 +80,7 @@
     "reason": "Runs d3s_DeleteAllTextures over every object of the active scene with traversal flags 0xc0."
   },
   {
-    "functions": ["d3_ResetSceneContextIndices"],
+    "functions": ["init_Open"],
     "verdict": "part-of",
     "machine": "app-init-scene-context",
     "reason": "Sets all 0xb7 Objekt scene context entries and all 17 Gebaeude category entries to -1, marking every interior scene as not loaded."
@@ -92,7 +92,7 @@
     "reason": "GoldTL and GoldDETL builds clear the lobby player id table, the scene entry table, the local client id and two lobby counters; the Gold build under this name instead advances d3_CurrentTick when asked and clears five render scratch fields."
   },
   {
-    "functions": ["d3_ResolveSceneObjectProtoId"],
+    "functions": ["init_SetObjectType"],
     "verdict": "part-of",
     "machine": "d3-bind-entity-scene-object",
     "reason": "Splits a scene object name into prefix and type, drops an _A.._H suffix, looks the type up in the Objekt or Gebaeude prototype tables (KONTOR maps to building 0x47) and stores the tagged prototype id at +0x48."
@@ -404,7 +404,7 @@
     "reason": "Fills a Direct3D light from a scene light object (directional for kind 7, point otherwise) with power, colour and attenuation from the engine scales and sets it on the device."
   },
   {
-    "functions": ["d3_SetupInteriorScene"],
+    "functions": ["init_Location"],
     "verdict": "part-of",
     "machine": "d3-building-interior-room-switch",
     "reason": "Prepares a freshly entered building interior: hides the purchase contact object in the player's own shop or shows it and starts the shop intro script elsewhere, marks the contact as shown, starts scene and building ambient sounds, applies the building texture set, detail level, season textures, texture precache and lighting preset."
@@ -843,7 +843,7 @@
     "reason": "Plays the crackling branches ambience (AesteKnacken_s) when the entered building is entity type 0x1e owned by 0xfd."
   },
   {
-    "functions": ["d3snd_PlayNamedSceneSound"],
+    "functions": ["init_CreateSoundEmitter"],
     "verdict": "part-of",
     "machine": "d3snd-positional-source-voice",
     "reason": "Scene visit callback for objects named sfx...: picks loop or repeat mode from the _l and _r markers, attaches the sample as a positional source with range from the object and starts it, and clears the object's pick mask."
@@ -979,7 +979,7 @@
     "reason": "Script command that destroys the referenced scene object, or logs a script error when the reference is null."
   },
   {
-    "functions": ["gm_LoadCityMap"],
+    "functions": ["init_Manual"],
     "verdict": "part-of",
     "machine": "ui-main-menu",
     "reason": "Runs when a city is picked in the main menu: resets the entity id counter, loads the city scene and building proxies, allocates the city player STADT with 200000000 credits per town, sets up shop and market stocks, and builds the scene supermap."

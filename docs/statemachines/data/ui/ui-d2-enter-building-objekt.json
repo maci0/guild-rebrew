@@ -251,7 +251,7 @@
         "thrown_to_hud = 1"
       ],
       "calls": [
-        "init_EnsureObjektSceneContext",
+        "init_GetObjectUniverse",
         "init_LoadObjektScene",
         "main_ExitToFrameHandler"
       ],

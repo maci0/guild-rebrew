@@ -61,7 +61,7 @@
       "role": "output",
       "type": "bool",
       "init": 0,
-      "doc": "1 after d3_BindEntitySceneObject showed the finished object."
+      "doc": "1 after init_RegisterObject showed the finished object."
     }
   ],
   "events": [
@@ -168,7 +168,7 @@
       ],
       "calls": [
         "gm_ResolveEntityById",
-        "d3_BindEntitySceneObject",
+        "init_RegisterObject",
         "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunObjektBauen:41",

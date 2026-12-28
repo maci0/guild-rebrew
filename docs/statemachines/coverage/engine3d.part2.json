@@ -90,7 +90,7 @@
     "reason": "Hermite-resamples a square byte image in place, first the columns, then the rows, at the given sample spacing; pure function of its arguments. Native GOLDTL 0x00441f90 checked: no global writes, only calls to Hermite."
   },
   {
-    "functions": ["d3_ResetWorldSceneState"],
+    "functions": ["init_PrepareCity"],
     "verdict": "machine",
     "machine": "d3-scene-view-context"
   },
@@ -266,12 +266,12 @@
     "machine": "d3-building-scene-scripts"
   },
   {
-    "functions": ["d3_UpdateBuildingSlotVisibility"],
+    "functions": ["init_SetObjectVisible"],
     "verdict": "machine",
     "machine": "d3-building-slot-visibility"
   },
   {
-    "functions": ["d3_UpdateBuildingView"],
+    "functions": ["init_PrepareLocation"],
     "verdict": "machine",
     "machine": "d3-scene-view-context"
   },

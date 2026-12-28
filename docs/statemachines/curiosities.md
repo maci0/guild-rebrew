@@ -356,7 +356,7 @@ Machine: [Transport tick counter, loss roll and wear roll](machines/actions/he-r
 
 The prototype lookup returns 0 for an unknown name. The inverse visibility handler skips only -1, so it queries type 0 and shows the subtree if that query finds nothing.
 
-Machine: [Building furniture slot visibility](machines/engine3d/d3-building-slot-visibility.md) · Evidence: `GOLDTL 0x00501490`, `GOLDTL 0x005156a0`, `gm_FindObjektPrototypeByName:10`, `d3_UpdateBuildingSlotVisibility:198` · Basis: byte-verified C source
+Machine: [Building furniture slot visibility](machines/engine3d/d3-building-slot-visibility.md) · Evidence: `GOLDTL 0x00501490`, `GOLDTL 0x005156a0`, `gm_FindObjektPrototypeByName:10`, `init_SetObjectVisible:198` · Basis: byte-verified C source
 
 ### The sabotage prompt and receipt use different ownership fields
 
@@ -1140,7 +1140,7 @@ Machine: [AI method 0x39 Upgrade Zunft (pick)](machines/ai/ai-start-upgrade-zunf
 
 The building scene slot is cached by category. On its allocation path, the first type to reserve an empty category slot supplies the scene name, and later types of that category reuse the slot.
 
-Machine: [Character work animation scripts in buildings](machines/engine3d/d3-building-scene-scripts.md) · Evidence: `GOLDTL 0x005155e0`, `init_AllocateGebaeudeSceneSlot:6`, `init_AllocateGebaeudeSceneSlot:16` · Basis: byte-verified C source
+Machine: [Character work animation scripts in buildings](machines/engine3d/d3-building-scene-scripts.md) · Evidence: `GOLDTL 0x005155e0`, `init_GetGebaeudeUniverse:6`, `init_GetGebaeudeUniverse:16` · Basis: byte-verified C source
 
 ### A saved cart's transport pointer is rebuilt on load
 
@@ -1182,7 +1182,7 @@ Machine: [Action record lifecycle (he_ActionSlots)](machines/actions/action-reco
 
 After the visibility update binds an equipment slot, it clears two bits in the item's flags directly. That mask update is local to the binding routine and is not sent as a command.
 
-Machine: [Building furniture slot visibility](machines/engine3d/d3-building-slot-visibility.md) · Evidence: `GOLDTL 0x005156a0`, `d3_UpdateBuildingSlotVisibility:195` · Basis: byte-verified C source
+Machine: [Building furniture slot visibility](machines/engine3d/d3-building-slot-visibility.md) · Evidence: `GOLDTL 0x005156a0`, `init_SetObjectVisible:195` · Basis: byte-verified C source
 
 ### Watching the stage-play dialog can advance the game RNG
 

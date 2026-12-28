@@ -3743,13 +3743,13 @@ int gm_GetDefaultObjektResult(void)
 #endif
 /* 0x1001a299 */
 #include "../../Units/d3/d3_object.h"
-int init_AllocateGebaeudeSceneSlot(unsigned char*);
+int init_GetGebaeudeUniverse(unsigned char*);
 void d3_SelectUniverse(int, int);
 char* d3_FindObject(char* rootObj, int flags, char* matchPtr, char* matchName);
 void d3r_World(char*, float*, float*);
 #include "Develop/DieGildeAddOn/game/ch_motion.h"
 void ch_AniPreload(char*, int, ...);
-void d3_BindEntitySceneObject(char* obj, unsigned char* ent, int kind);
+void init_RegisterObject(char* obj, unsigned char* ent, int kind);
 #if !defined(REBREW_GOLD)
 D3_OBJECT* d3_CreateObject(D3_OBJECT*, float*, float*, char*);
 #endif
@@ -3966,7 +3966,7 @@ char* gm_AllocObjekt(int parent_id, int type, int amount)
 #ifndef REBREW_SERVER
 		existing = gm_StartFilteredEntitySearch(1, 1, parent_id);
 		if (existing != NULL && gm_CheckEntityType((unsigned char*) existing) != 0) {
-			universe = init_AllocateGebaeudeSceneSlot((unsigned char*) existing);
+			universe = init_GetGebaeudeUniverse((unsigned char*) existing);
 		}
 		saved_mode = d3_CurrentContextIndex;
 		d3_SelectUniverse(universe, 1);
@@ -4006,7 +4006,7 @@ char* gm_AllocObjekt(int parent_id, int type, int amount)
 		}
 		*(char**) (slot + 0x3b) = model;
 		ch_AniPreload(model, 1, "bewegung/karren_ziehen");
-		d3_BindEntitySceneObject(*(char**) (model + 0x34), (unsigned char*) slot, 1);
+		init_RegisterObject(*(char**) (model + 0x34), (unsigned char*) slot, 1);
 		sprintf(*(char**) (model + 0x34), "sp_%i", *(int*) (slot + 2));
 		scene = NULL;
 		if (type == 0x134) {
@@ -4043,7 +4043,7 @@ char* gm_AllocObjekt(int parent_id, int type, int amount)
 				d3_SelectTextureSet(scene, scene->kontext, lod, 1);
 			}
 			scene->pick_mask = 1;
-			d3_BindEntitySceneObject((char*) scene, (unsigned char*) slot, 1);
+			init_RegisterObject((char*) scene, (unsigned char*) slot, 1);
 		}
 		if (existing != NULL && gm_CheckEntityType((unsigned char*) existing) == 0) {
 			ch_SetVisible(model, 0);

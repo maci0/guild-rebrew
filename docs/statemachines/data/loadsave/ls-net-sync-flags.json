@@ -15,13 +15,13 @@
       "basis": "source"
     },
     {
-      "function": "ls_StartNetworkGame",
+      "function": "init_NetworkGame",
       "module": "GOLD",
       "va": "0x00510e80",
       "basis": "source"
     },
     {
-      "function": "ls_LoadNetworkGame",
+      "function": "init_LoadNetworkGame",
       "module": "GOLDTL",
       "va": "0x00514a20",
       "basis": "source"
@@ -65,7 +65,7 @@
     {
       "id": "reset",
       "label": "Network start begins",
-      "doc": "ls_StartNetworkGame or ls_LoadNetworkGame writes 0."
+      "doc": "init_NetworkGame or init_LoadNetworkGame writes 0."
     },
     {
       "id": "server-flags",
@@ -180,7 +180,7 @@
         "flags = 0"
       ],
       "doc": "A new network start clears all bits.",
-      "src": "ls_StartNetworkGame:16"
+      "src": "init_NetworkGame:16"
     },
     {
       "from": "role-known",
@@ -190,7 +190,7 @@
         "flags = 0"
       ],
       "doc": "A new network start clears all bits.",
-      "src": "ls_StartNetworkGame:16"
+      "src": "init_NetworkGame:16"
     },
     {
       "from": "cleared",
@@ -200,7 +200,7 @@
         "flags = 0"
       ],
       "doc": "The flags are already clear.",
-      "src": "ls_LoadNetworkGame:11"
+      "src": "init_LoadNetworkGame:11"
     }
   ],
   "notes": [

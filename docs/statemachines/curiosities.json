@@ -853,7 +853,7 @@
       "GOLDTL 0x00501490",
       "GOLDTL 0x005156a0",
       "gm_FindObjektPrototypeByName:10",
-      "d3_UpdateBuildingSlotVisibility:198"
+      "init_SetObjectVisible:198"
     ],
     "basis": "source"
   },
@@ -1318,7 +1318,7 @@
     "category": "odd",
     "machine": "d3-building-scene-scripts",
     "text": "The building scene slot is cached by category. On its allocation path, the first type to reserve an empty category slot supplies the scene name, and later types of that category reuse the slot.",
-    "evidence": ["GOLDTL 0x005155e0", "init_AllocateGebaeudeSceneSlot:6", "init_AllocateGebaeudeSceneSlot:16"],
+    "evidence": ["GOLDTL 0x005155e0", "init_GetGebaeudeUniverse:6", "init_GetGebaeudeUniverse:16"],
     "basis": "source"
   },
   {
@@ -1560,7 +1560,7 @@
     "category": "odd",
     "machine": "d3-building-slot-visibility",
     "text": "After the visibility update binds an equipment slot, it clears two bits in the item's flags directly. That mask update is local to the binding routine and is not sent as a command.",
-    "evidence": ["GOLDTL 0x005156a0", "d3_UpdateBuildingSlotVisibility:195"],
+    "evidence": ["GOLDTL 0x005156a0", "init_SetObjectVisible:195"],
     "basis": "source"
   },
   {

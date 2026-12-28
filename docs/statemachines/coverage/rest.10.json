@@ -406,7 +406,7 @@
     "functions": ["d3_InitGateNodeFlags"],
     "verdict": "part-of",
     "machine": "d3-scene-view-context",
-    "reason": "Visitor that d3_UpdateBuildingView runs over the scene: a node named with \"gate\" becomes pickable (pick_mask 1, bit 0x40 of +0x214 cleared), every other node gets pick_mask 0."
+    "reason": "Visitor that init_PrepareLocation runs over the scene: a node named with \"gate\" becomes pickable (pick_mask 1, bit 0x40 of +0x214 cleared), every other node gets pick_mask 0."
   },
   {
     "functions": ["d3_InitMeshFaces"],
@@ -528,7 +528,7 @@
     "reason": "Token-driven parser of a binary animation file: reads header, frame, vertex, UV and attachment chunks into a new animation record, converts positions to per-frame deltas and packs them into bytes; all state is local to the call."
   },
   {
-    "functions": ["d3_LoadCityScene"],
+    "functions": ["init_LoadStadtScene"],
     "verdict": "stateless",
     "reason": "Loads scenes/*stadt_<name>.ed3 through d3_LoadScene and fills default light rates of its kind 6 objects."
   },
@@ -598,10 +598,10 @@
     "reason": "Sets or clears the uniform bit 0x40 of every block in the three subdivision maps and sets the floor dirty bit 0 of renderFlags so the geometry is rebuilt."
   },
   {
-    "functions": ["d3_MarkSceneObjectForQuadtree"],
+    "functions": ["init_QuadtreeHelper"],
     "verdict": "part-of",
     "machine": "d3-frustum-cell-visibility",
-    "reason": "Visitor of d3_RebuildSceneQuadtree that flags objects of scene kind 0, 1, 3 or 4 for the cell tree (bit 0 of +0x217, GOLD bit 2 of +0x213)."
+    "reason": "Visitor of init_Quadtree that flags objects of scene kind 0, 1, 3 or 4 for the cell tree (bit 0 of +0x217, GOLD bit 2 of +0x213)."
   },
   {
     "functions": ["rd_FindBK"],
@@ -815,7 +815,7 @@
     "reason": "Collects up to 32 scene objects with a name and returns a random one."
   },
   {
-    "functions": ["d3_PlaceBuildingProxyBoxes"],
+    "functions": ["init_ObjectToDummy"],
     "verdict": "stateless",
     "reason": "City load step: for bk_ names records the bounding box once in the append-only gm_AuxEntityBuffer list, then replaces every matching scene object with a freshly spawned proxy object that takes over its parent, pose and children."
   },
@@ -1029,7 +1029,7 @@
     "reason": "Reparents Fackel lights, frees and rebuilds the scene quad tree the visibility walk uses, then relights the scene."
   },
   {
-    "functions": ["d3_RebuildWorldScene"],
+    "functions": ["init_PrepareScene"],
     "verdict": "part-of",
     "machine": "d3sm-mesh-draw-gate",
     "reason": "After a load or game loop request, resets the supermap exclusion bits of every building object, reclassifies gb_ objects, rebuilds the quad tree, drops unused objects and rebuilds the supermap."

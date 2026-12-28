@@ -106,7 +106,7 @@ extern int d3_LightSortCount;
 extern void* d3_LightSortList;
 extern int d3_MaxLightListCount;
 void d3_ReadObjectEvents(void* r, char* o);
-void d3_RebuildSceneQuadtree(void);
+void init_Quadtree(void);
 void d3_RemoveDisplayAdapter(int idx);
 void d3_ResetLightBuffers(void);
 void d3ps_SetPosition(char* p, float* position);

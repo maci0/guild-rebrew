@@ -7340,8 +7340,8 @@ void d2_RunSchwarzesBrettDialog(void)
 
 /* --- d2_ShowBardPoemDialog.c --- */
 
-BARD_EVENT* gm_GetBardEventEntry(unsigned short);
-void gm_ApplyBardPoemEffect(unsigned char* entity, int a2, int a3);
+BARD_EVENT* lr_GetEntry(unsigned short);
+void lr_Exec(unsigned char* entity, int a2, int a3);
 
 /* ADDRESS: GOLDTL 0x005c1490 */
 /* ADDRESS: GOLDDETL 0x005a38d0 */
@@ -7365,8 +7365,8 @@ void d2_ShowBardPoemDialog(void)
 	d2_MouseInputTables.d2_DialogButtonAction = -1;
 	d2_SetForm(h, 1);
 	if (elem != 0 && elem->action_state == 2) {
-		rec = gm_GetBardEventEntry(elem->f_ac.u16);
-		d2_GetBardPoemTextId(elem->f_ac.u16, *(unsigned short*) (((char*) elem) + 0xae));
+		rec = lr_GetEntry(elem->f_ac.u16);
+		lr_ResolveRandomLabel(elem->f_ac.u16, *(unsigned short*) (((char*) elem) + 0xae));
 		e2 = (char*) he_StartHandlungSearch(3, 0, 0x11, 3, elem->serial, 2, (int) gm_LocalPlayerSlot);
 		if (e2 != 0) {
 			*(int*) (e2 + 0x70) = -1;
@@ -7384,7 +7384,7 @@ void d2_ShowBardPoemDialog(void)
 			sv_ZoomOut();
 			return;
 		}
-		e2 = (char*) gm_CalcBardPoemCost((unsigned short*) ((char*) &(
+		e2 = (char*) lr_CalcCost((unsigned short*) ((char*) &(
 			(ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable)
 		)[(int) gm_LocalPlayerSlot]));
 		if (e2 == 0) {
@@ -7408,7 +7408,7 @@ void d2_ShowBardPoemDialog(void)
 			}
 			else if (d2_MouseInputTables.d2_DialogButtonAction != -1) {
 				if (d2_MouseInputTables.d2_DialogButtonAction == ACCEPT_ACTION) {
-					((void (*)(unsigned char*, int, unsigned short)) gm_ApplyBardPoemEffect)(
+					((void (*)(unsigned char*, int, unsigned short)) lr_Exec)(
 						(unsigned char*) ((char*) &(
 							(ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable)
 						)[(int) gm_LocalPlayerSlot]),

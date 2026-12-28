@@ -44,21 +44,21 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Between nodes | visit |  | What is this node? | The traversal hands over the next scene node of the building. | `result = 0` |  | `d3_UpdateBuildingSlotVisibility:17` |
-| 1 | What is this node? | automatic | `tagged && proto_kind == 2` | Between nodes | Kind 0x1d slots are left exactly as they are. What kind 0x1d stands for is not established here. |  |  | `d3_UpdateBuildingSlotVisibility:30` |
-| 2 | What is this node? | automatic | `tagged && proto_kind == 1 && owned && may_enter` | Between nodes | The building has this room or enterable object and the player is allowed in: it is shown and clicking it goes inside. | `result = 2` | `gm_ff_Objekt` `gm_GetEntityUiFlags` `d3_SetObjectTreeVisible` | `d3_UpdateBuildingSlotVisibility:151` |
-| 3 | What is this node? | automatic | `tagged && proto_kind == 1 && owned` | Between nodes | The room or object exists but cannot be entered from here: it is shown. Its pick mask +0x224 is set to 0 (no click target) unless it is a kind 2 or 6 object inside a building interior, where the mask is left unchanged. | `result = 1` | `gm_ff_Objekt` `d3_SetObjectTreeVisible` | `d3_UpdateBuildingSlotVisibility:145` |
-| 4 | What is this node? | automatic | `tagged && proto_kind == 0 && owned` | Between nodes | The building owns the item, so its model appears in its slot. For raw goods stacked on a parent slot the code picks which stack to show (d3_UpdateBuildingSlotVisibility:42-120). | `result = 1` | `gm_ff_Objekt` `d3_SetObjectTreeVisible` | `d3_UpdateBuildingSlotVisibility:124` |
-| 5 | What is this node? | automatic | `tagged` | Between nodes | The building does not have the item: the slot stays empty. Its slot link +0x204 is cleared. Kind 0x21 slots are left alone, and nodes whose dword +0x218 equals 1 keep their visibility. | `result = 3` | `d3_SetObjectTreeVisible` | `d3_UpdateBuildingSlotVisibility:168` |
-| 6 | What is this node? | automatic | `name_rule == 1` | Between nodes | A no_ node is the stand-in for a missing item, for example bare floor where a machine could stand. It is shown only while the building lacks that item. | `result = 4` | `gm_FindObjektPrototypeByName` `gm_ff_Objekt` `d3_SetObjectTreeVisible` | `d3_UpdateBuildingSlotVisibility:198` |
-| 7 | What is this node? | automatic | `name_rule == 2` | Between nodes | Plants and vegetation inside the scene take the texture variant of the current season. | `result = 5` | `d3_SelectTextureSet` | `d3_UpdateBuildingSlotVisibility:219` |
-| 8 | What is this node? | automatic |  | Between nodes | Any other node is plain scenery and is not touched. |  |  | `d3_UpdateBuildingSlotVisibility:226` |
+| 0 | Between nodes | visit |  | What is this node? | The traversal hands over the next scene node of the building. | `result = 0` |  | `init_SetObjectVisible:17` |
+| 1 | What is this node? | automatic | `tagged && proto_kind == 2` | Between nodes | Kind 0x1d slots are left exactly as they are. What kind 0x1d stands for is not established here. |  |  | `init_SetObjectVisible:30` |
+| 2 | What is this node? | automatic | `tagged && proto_kind == 1 && owned && may_enter` | Between nodes | The building has this room or enterable object and the player is allowed in: it is shown and clicking it goes inside. | `result = 2` | `gm_ff_Objekt` `gm_GetEntityUiFlags` `d3_SetObjectTreeVisible` | `init_SetObjectVisible:151` |
+| 3 | What is this node? | automatic | `tagged && proto_kind == 1 && owned` | Between nodes | The room or object exists but cannot be entered from here: it is shown. Its pick mask +0x224 is set to 0 (no click target) unless it is a kind 2 or 6 object inside a building interior, where the mask is left unchanged. | `result = 1` | `gm_ff_Objekt` `d3_SetObjectTreeVisible` | `init_SetObjectVisible:145` |
+| 4 | What is this node? | automatic | `tagged && proto_kind == 0 && owned` | Between nodes | The building owns the item, so its model appears in its slot. For raw goods stacked on a parent slot the code picks which stack to show (init_SetObjectVisible:42-120). | `result = 1` | `gm_ff_Objekt` `d3_SetObjectTreeVisible` | `init_SetObjectVisible:124` |
+| 5 | What is this node? | automatic | `tagged` | Between nodes | The building does not have the item: the slot stays empty. Its slot link +0x204 is cleared. Kind 0x21 slots are left alone, and nodes whose dword +0x218 equals 1 keep their visibility. | `result = 3` | `d3_SetObjectTreeVisible` | `init_SetObjectVisible:168` |
+| 6 | What is this node? | automatic | `name_rule == 1` | Between nodes | A no_ node is the stand-in for a missing item, for example bare floor where a machine could stand. It is shown only while the building lacks that item. | `result = 4` | `gm_FindObjektPrototypeByName` `gm_ff_Objekt` `d3_SetObjectTreeVisible` | `init_SetObjectVisible:198` |
+| 7 | What is this node? | automatic | `name_rule == 2` | Between nodes | Plants and vegetation inside the scene take the texture variant of the current season. | `result = 5` | `d3_SelectTextureSet` | `init_SetObjectVisible:219` |
+| 8 | What is this node? | automatic |  | Between nodes | Any other node is plain scenery and is not touched. |  |  | `init_SetObjectVisible:226` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `visit` | d3_UpdateBuildingSlotVisibility(node) | d3_UpdateBuildingView traverses the scene with mask 0x1e0. |
+| `visit` | init_SetObjectVisible(node) | init_PrepareLocation traverses the scene with mask 0x1e0. |
 
 ## Variables
 
@@ -75,12 +75,12 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_UpdateBuildingSlotVisibility` | C source | EXACT | GOLDTL `0x005156a0` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
+| `init_SetObjectVisible` | C source | EXACT | GOLDTL `0x005156a0` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
 
 ## Notes
 
-- After the slot decision, an item whose flag byte f_13 has bit 0x80 or 0x20 plays the effect script Effekte/upgrade2.esc around its bounding sphere once and the bits are cleared (d3_UpdateBuildingSlotVisibility:172-196). This is the sparkle the player sees on newly bought or upgraded equipment.
+- After the slot decision, an item whose flag byte f_13 has bit 0x80 or 0x20 plays the effect script Effekte/upgrade2.esc around its bounding sphere once and the bits are cleared (init_SetObjectVisible:172-196). This is the sparkle the player sees on newly bought or upgraded equipment.
 - The name rules run for tagged nodes as well, after the slot rules; the simulator shows them only for untagged nodes.
-- The no_ rule is the inverse of ownership: d3_UpdateBuildingSlotVisibility:201-216 hide the placeholder when the item is found.
-- Not modelled: the parent and child stacking rules for raw items in d3_UpdateBuildingSlotVisibility:42-120 (which of several goods stacks is visible, compared through recipe components).
+- The no_ rule is the inverse of ownership: init_SetObjectVisible:201-216 hide the placeholder when the item is found.
+- Not modelled: the parent and child stacking rules for raw items in init_SetObjectVisible:42-120 (which of several goods stacks is visible, compared through recipe components).
 - GOLDDETL twin at 0x00500110. No GOLD address is listed.

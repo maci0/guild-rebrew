@@ -60,8 +60,8 @@ stateDiagram-v2
 | 5 | Never shown | progress |  | Never shown | Before any loading screen the handle is 0, which passes the -1 test, so the update goes to form 0. | `bar = pct * 582 / 100` | `d2_SetElementValue` `d2_RenderAndPresentFrame` | `d2_SetProgressPercent:5` |
 | 6 | Load failed | progress |  | Load failed | With the -1 handle of a failed load the report is dropped. |  |  | `d2_SetProgressPercent:5` |
 | 7 | Form destroyed, handle kept | progress |  | Form destroyed, handle kept | The stale handle passes the -1 test, so the update is applied to whatever the handle now refers to. |  | `d2_SetElementValue` `d2_RenderAndPresentFrame` | `d2_SetProgressPercent:5` |
-| 8 | Loading screen shown | status |  | Loading screen shown | The status window is cleared and the network load message is written into it. |  | `d2_SetForm` `io_Text` `d2_RenderAndPresentFrame` | `d2_ShowNetworkLoadStatus:3` |
-| 9 | any state | status |  | same state | d2_ShowNetworkLoadStatus does not test the handle, so outside a shown loading screen the text goes to window 2 of whatever form the stored handle names (form 0, -1 or a destroyed form). |  | `d2_SetForm` `io_Text` `d2_RenderAndPresentFrame` | `d2_ShowNetworkLoadStatus:3` |
+| 8 | Loading screen shown | status |  | Loading screen shown | The status window is cleared and the network load message is written into it. |  | `d2_SetForm` `io_Text` `d2_RenderAndPresentFrame` | `init_UpdateNetworkInit:3` |
+| 9 | any state | status |  | same state | init_UpdateNetworkInit does not test the handle, so outside a shown loading screen the text goes to window 2 of whatever form the stored handle names (form 0, -1 or a destroyed form). |  | `d2_SetForm` `io_Text` `d2_RenderAndPresentFrame` | `init_UpdateNetworkInit:3` |
 | 10 | Loading screen shown | fade-out |  | Form destroyed, handle kept | The loading timer stops, the screen fades to black, then the form and the backdrop are removed and the overlay is allowed again. | `form_id = 2` | `tb_CloseFunction` `d2_StartScreenFade` `d2_DestroyForm` `d2_ClearBackdropResource` `gfx_Clear` | `main_FadeOutToBlack:23` |
 | 11 | Load failed | fade-out |  | Load failed | After a failed load the fade still runs and d2_DestroyForm is called with handle -1; the handle stays -1. |  | `tb_CloseFunction` `d2_StartScreenFade` `d2_DestroyForm` `d2_ClearBackdropResource` `gfx_Clear` | `main_FadeOutToBlack:23` |
 | 12 | Form destroyed, handle kept | fade-out |  | Form destroyed, handle kept | A second fade without a new loading screen destroys the stale handle again; nothing resets it. |  | `tb_CloseFunction` `d2_StartScreenFade` `d2_DestroyForm` `d2_ClearBackdropResource` `gfx_Clear` | `main_FadeOutToBlack:23` |
@@ -72,7 +72,7 @@ stateDiagram-v2
 | --- | --- | --- |
 | `show` | d2_ShowLoadingScreen() | A game session starts loading (from main_RunGameLoop and the network start and load paths). |
 | `progress` | d2_SetProgressPercent(a, pct) | A loading step reports how far it is. |
-| `status` | d2_ShowNetworkLoadStatus(text) | A network load step writes its status text into window 2 of the form. |
+| `status` | init_UpdateNetworkInit(text) | A network load step writes its status text into window 2 of the form. |
 | `fade-out` | main_FadeOutToBlack() | Loading is finished and the screen fades to black before the world appears. |
 
 ## Variables
@@ -91,11 +91,11 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `d2_ShowLoadingScreen` | C source | EXACT | GOLDTL `0x0053f4c0` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
 | `d2_SetProgressPercent` | C source | EXACT | GOLDTL `0x0053f630` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
-| `d2_ShowNetworkLoadStatus` | C source | EXACT | GOLDTL `0x00514570` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
+| `init_UpdateNetworkInit` | C source | EXACT | GOLDTL `0x00514570` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
 | `main_FadeOutToBlack` | C source | EXACT | GOLDTL `0x0053f720` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
 
 ## Notes
 
 - d2_LoadingScreenFormId (GOLDTL 0x007e1d40) lies past the raw data of .data, so it starts at 0; the -1 test in d2_SetProgressPercent therefore only skips a failed d2_LoadForm.
-- d2_ShowNetworkLoadStatus does not test the handle at all.
+- init_UpdateNetworkInit does not test the handle at all.
 - GOLD maps the same flow to d2_GoldLoadingScreenFormId (0x75df00) and replaces the timer callback with a no-op.

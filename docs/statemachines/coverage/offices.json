@@ -118,7 +118,7 @@
   {
     "functions": ["amt_CalcOfficeHolderAges"],
     "verdict": "lookup",
-    "reason": "Fills a rank value per seat from a fixed 15 entry table, started at a random index, minus half the role level. Called once from amt_InitOfficeHolders. No state is kept or tested."
+    "reason": "Fills a rank value per seat from a fixed 15 entry table, started at a random index, minus half the role level. Called once from init_Stadtaemter. No state is kept or tested."
   },
   {
     "functions": ["amt_CalcTotalOfficeSalaries"],
@@ -141,7 +141,7 @@
     "machine": "amt-office-support-privilege"
   },
   {
-    "functions": ["amt_InitOfficeHolders"],
+    "functions": ["init_Stadtaemter"],
     "verdict": "machine",
     "machine": "amt-office-holders-init"
   },

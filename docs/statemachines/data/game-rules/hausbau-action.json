@@ -375,7 +375,7 @@
       "calls": [
         "gm_ResolveEntityById",
         "he_CreateBuildingSide",
-        "d3_BindEntitySceneObject",
+        "init_RegisterObject",
         "he_GetMaxConstructionSteps",
         "gm_AddTime"
       ],
@@ -495,7 +495,7 @@
         "evt_FindById",
         "evt_ExitScript",
         "gm_GetSeason",
-        "d3_ApplySeasonTextureSet",
+        "init_SelectBuildingSet",
         "sv_SetBuildingFlags",
         "lc_ValidateBauplatzAll",
         "rd_SetRoad",

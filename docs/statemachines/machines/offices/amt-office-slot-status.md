@@ -53,7 +53,7 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| 0 Reset | `0` | initial | Value after the table reset. No code tests for 0. City slots leave it when amt_InitOfficeHolders appoints the first holders. |  |
+| 0 Reset | `0` | initial | Value after the table reset. No code tests for 0. City slots leave it when init_Stadtaemter appoints the first holders. |  |
 | 1 Held | `1` | normal | Normal state of an occupied office. Also written with holder -1 when a status 1 command without a character empties a council or title slot. |  |
 | 2 Dismissal motion pending | `2` | normal | The holder keeps the slot, msetter names the challenger. Resolved by a vote in the next election round. |  |
 | 3 Vacant, open | `3` | normal | No holder. Up to 4 applicants are counted in pcount. |  |

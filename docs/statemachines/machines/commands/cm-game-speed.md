@@ -55,18 +55,18 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Speed index 0 | increase |  | Speed index 1 | The player presses 'faster'. The request goes to the server and every machine speeds up together. |  | `cm_RequestSysMessage` `d2_ShowStatusBanner` `opt_SetGameOptions` | `cm_RequestIncreaseGameSpeed:5` |
-| 1 | any state | set | `min(target, 4) == 0` | Speed index 0 | A speed is requested directly (ls_StartNetworkGame resets it to 2 at network game start). Values above 4 count as 4. |  |  | `SERVER.cm_ExSysMessage:14` |
+| 1 | any state | set | `min(target, 4) == 0` | Speed index 0 | A speed is requested directly (init_NetworkGame resets it to 2 at network game start). Values above 4 count as 4. |  |  | `SERVER.cm_ExSysMessage:14` |
 | 2 | Speed index 1 | increase |  | Speed index 2 | The player presses 'faster'. The request goes to the server and every machine speeds up together. |  | `cm_RequestSysMessage` `d2_ShowStatusBanner` `opt_SetGameOptions` | `cm_RequestIncreaseGameSpeed:5` |
 | 3 | Speed index 1 | decrease |  | Speed index 0 | The player presses 'slower'. Every machine slows down together. |  | `cm_RequestSysMessage` `d2_ShowStatusBanner` `opt_SetGameOptions` | `cm_SendDecreaseGameSpeed:5` |
-| 4 | any state | set | `min(target, 4) == 1` | Speed index 1 | A speed is requested directly (ls_StartNetworkGame resets it to 2 at network game start). Values above 4 count as 4. |  |  | `SERVER.cm_ExSysMessage:14` |
+| 4 | any state | set | `min(target, 4) == 1` | Speed index 1 | A speed is requested directly (init_NetworkGame resets it to 2 at network game start). Values above 4 count as 4. |  |  | `SERVER.cm_ExSysMessage:14` |
 | 5 | Speed index 2 | increase |  | Speed index 3 | The player presses 'faster'. The request goes to the server and every machine speeds up together. |  | `cm_RequestSysMessage` `d2_ShowStatusBanner` `opt_SetGameOptions` | `cm_RequestIncreaseGameSpeed:5` |
 | 6 | Speed index 2 | decrease |  | Speed index 1 | The player presses 'slower'. Every machine slows down together. |  | `cm_RequestSysMessage` `d2_ShowStatusBanner` `opt_SetGameOptions` | `cm_SendDecreaseGameSpeed:5` |
-| 7 | any state | set | `min(target, 4) == 2` | Speed index 2 | A speed is requested directly (ls_StartNetworkGame resets it to 2 at network game start). Values above 4 count as 4. |  |  | `SERVER.cm_ExSysMessage:14` |
+| 7 | any state | set | `min(target, 4) == 2` | Speed index 2 | A speed is requested directly (init_NetworkGame resets it to 2 at network game start). Values above 4 count as 4. |  |  | `SERVER.cm_ExSysMessage:14` |
 | 8 | Speed index 3 | increase |  | Speed index 4 | The player presses 'faster'. The request goes to the server and every machine speeds up together. |  | `cm_RequestSysMessage` `d2_ShowStatusBanner` `opt_SetGameOptions` | `cm_RequestIncreaseGameSpeed:5` |
 | 9 | Speed index 3 | decrease |  | Speed index 2 | The player presses 'slower'. Every machine slows down together. |  | `cm_RequestSysMessage` `d2_ShowStatusBanner` `opt_SetGameOptions` | `cm_SendDecreaseGameSpeed:5` |
-| 10 | any state | set | `min(target, 4) == 3` | Speed index 3 | A speed is requested directly (ls_StartNetworkGame resets it to 2 at network game start). Values above 4 count as 4. |  |  | `SERVER.cm_ExSysMessage:14` |
+| 10 | any state | set | `min(target, 4) == 3` | Speed index 3 | A speed is requested directly (init_NetworkGame resets it to 2 at network game start). Values above 4 count as 4. |  |  | `SERVER.cm_ExSysMessage:14` |
 | 11 | Speed index 4 | decrease |  | Speed index 3 | The player presses 'slower'. Every machine slows down together. |  | `cm_RequestSysMessage` `d2_ShowStatusBanner` `opt_SetGameOptions` | `cm_SendDecreaseGameSpeed:5` |
-| 12 | any state | set | `min(target, 4) == 4` | Speed index 4 | A speed is requested directly (ls_StartNetworkGame resets it to 2 at network game start). Values above 4 count as 4. |  |  | `SERVER.cm_ExSysMessage:14` |
+| 12 | any state | set | `min(target, 4) == 4` | Speed index 4 | A speed is requested directly (init_NetworkGame resets it to 2 at network game start). Values above 4 count as 4. |  |  | `SERVER.cm_ExSysMessage:14` |
 
 ## Events
 
@@ -74,7 +74,7 @@ stateDiagram-v2
 | --- | --- | --- |
 | `increase` | cm_RequestIncreaseGameSpeed() | The player asks for a faster game. |
 | `decrease` | cm_SendDecreaseGameSpeed() | The player asks for a slower game. |
-| `set` | cm_SetGameSpeedSetting(target) | A specific speed is requested. The only caller in the source, ls_StartNetworkGame, requests index 2 when a network game starts. |
+| `set` | cm_SetGameSpeedSetting(target) | A specific speed is requested. The only caller in the source, init_NetworkGame, requests index 2 when a network game starts. |
 
 ## Variables
 

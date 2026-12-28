@@ -101,7 +101,7 @@
     {
       "id": "scene-context",
       "label": "Select building scene",
-      "doc": "Client. Scene slot from init_AllocateGebaeudeSceneSlot when the building passes gm_CheckEntityType, else 0."
+      "doc": "Client. Scene slot from init_GetGebaeudeUniverse when the building passes gm_CheckEntityType, else 0."
     },
     {
       "id": "puller",
@@ -198,7 +198,7 @@
       "calls": [
         "gm_StartFilteredEntitySearch",
         "gm_CheckEntityType",
-        "init_AllocateGebaeudeSceneSlot",
+        "init_GetGebaeudeUniverse",
         "d3_SelectUniverse"
       ],
       "doc": "The client switches to the scene the cart will appear in: the building's interior or the town.",
@@ -214,7 +214,7 @@
         "gm_RandomMod",
         "ch_Load",
         "ch_AniPreload",
-        "d3_BindEntitySceneObject"
+        "init_RegisterObject"
       ],
       "doc": "The puller appears at the building's transporter spot: a random worker type for hand carts, a horse for the large cart.",
       "src": "0x00503337"
@@ -227,7 +227,7 @@
         "d3_CreateObject",
         "ch_AttachTransport",
         "d3_SelectTextureSet",
-        "d3_BindEntitySceneObject"
+        "init_RegisterObject"
       ],
       "doc": "The cart model matching the size is attached to the puller and coloured in the owner's dynasty colour.",
       "src": "0x0050341a"

@@ -78,12 +78,12 @@
     {
       "id": "reset-table",
       "label": "srv_InitBuildingTypeTable()",
-      "doc": "Called from gm_LoadCityMap, main_RunGameLoop and the server start."
+      "doc": "Called from init_Manual, main_RunGameLoop and the server start."
     },
     {
       "id": "populate",
-      "label": "amt_InitOfficeHolders()",
-      "doc": "New game only, from gm_InitStartingEntitiesAndRelations."
+      "label": "init_Stadtaemter()",
+      "doc": "New game only, from init_Besitz."
     },
     {
       "id": "load",
@@ -111,7 +111,7 @@
     {
       "id": "populating",
       "label": "Filling the 30 city offices",
-      "doc": "A new game fills the 30 city offices with people. amt_InitOfficeHolders creates or reuses 30 characters and assigns one to each of slots 0 to 29.",
+      "doc": "A new game fills the 30 city offices with people. init_Stadtaemter creates or reuses 30 characters and assigns one to each of slots 0 to 29.",
       "machine": "amt-office-holders-init"
     },
     {
@@ -166,16 +166,16 @@
       "to": "populating",
       "event": "populate",
       "calls": [
-        "amt_InitOfficeHolders"
+        "init_Stadtaemter"
       ],
       "doc": "A new game starts: the town gets its first generation of office holders.",
-      "src": "amt_InitOfficeHolders:1"
+      "src": "init_Stadtaemter:1"
     },
     {
       "from": "populating",
       "to": "populated",
-      "doc": "All 30 city offices have a holder. amt_InitOfficeHolders returns 1.",
-      "src": "amt_InitOfficeHolders:343"
+      "doc": "All 30 city offices have a holder. init_Stadtaemter returns 1.",
+      "src": "init_Stadtaemter:343"
     },
     {
       "from": "*",

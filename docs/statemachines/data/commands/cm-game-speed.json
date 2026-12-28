@@ -58,7 +58,7 @@
     {
       "id": "set",
       "label": "cm_SetGameSpeedSetting(target)",
-      "doc": "A specific speed is requested. The only caller in the source, ls_StartNetworkGame, requests index 2 when a network game starts."
+      "doc": "A specific speed is requested. The only caller in the source, init_NetworkGame, requests index 2 when a network game starts."
     }
   ],
   "initial": "s2",
@@ -113,7 +113,7 @@
       "event": "set",
       "guard": "min(target, 4) == 0",
       "src": "SERVER.cm_ExSysMessage:14",
-      "doc": "A speed is requested directly (ls_StartNetworkGame resets it to 2 at network game start). Values above 4 count as 4."
+      "doc": "A speed is requested directly (init_NetworkGame resets it to 2 at network game start). Values above 4 count as 4."
     },
     {
       "from": "s1",
@@ -145,7 +145,7 @@
       "event": "set",
       "guard": "min(target, 4) == 1",
       "src": "SERVER.cm_ExSysMessage:14",
-      "doc": "A speed is requested directly (ls_StartNetworkGame resets it to 2 at network game start). Values above 4 count as 4."
+      "doc": "A speed is requested directly (init_NetworkGame resets it to 2 at network game start). Values above 4 count as 4."
     },
     {
       "from": "s2",
@@ -177,7 +177,7 @@
       "event": "set",
       "guard": "min(target, 4) == 2",
       "src": "SERVER.cm_ExSysMessage:14",
-      "doc": "A speed is requested directly (ls_StartNetworkGame resets it to 2 at network game start). Values above 4 count as 4."
+      "doc": "A speed is requested directly (init_NetworkGame resets it to 2 at network game start). Values above 4 count as 4."
     },
     {
       "from": "s3",
@@ -209,7 +209,7 @@
       "event": "set",
       "guard": "min(target, 4) == 3",
       "src": "SERVER.cm_ExSysMessage:14",
-      "doc": "A speed is requested directly (ls_StartNetworkGame resets it to 2 at network game start). Values above 4 count as 4."
+      "doc": "A speed is requested directly (init_NetworkGame resets it to 2 at network game start). Values above 4 count as 4."
     },
     {
       "from": "s4",
@@ -229,7 +229,7 @@
       "event": "set",
       "guard": "min(target, 4) == 4",
       "src": "SERVER.cm_ExSysMessage:14",
-      "doc": "A speed is requested directly (ls_StartNetworkGame resets it to 2 at network game start). Values above 4 count as 4."
+      "doc": "A speed is requested directly (init_NetworkGame resets it to 2 at network game start). Values above 4 count as 4."
     }
   ],
   "notes": [

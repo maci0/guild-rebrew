@@ -21,7 +21,7 @@
       "basis": "source"
     },
     {
-      "function": "d2_ShowNetworkLoadStatus",
+      "function": "init_UpdateNetworkInit",
       "module": "GOLDTL",
       "va": "0x00514570",
       "basis": "source"
@@ -85,7 +85,7 @@
     },
     {
       "id": "status",
-      "label": "d2_ShowNetworkLoadStatus(text)",
+      "label": "init_UpdateNetworkInit(text)",
       "doc": "A network load step writes its status text into window 2 of the form."
     },
     {
@@ -259,7 +259,7 @@
         "d2_RenderAndPresentFrame"
       ],
       "doc": "The status window is cleared and the network load message is written into it.",
-      "src": "d2_ShowNetworkLoadStatus:3"
+      "src": "init_UpdateNetworkInit:3"
     },
     {
       "from": "*",
@@ -270,8 +270,8 @@
         "io_Text",
         "d2_RenderAndPresentFrame"
       ],
-      "doc": "d2_ShowNetworkLoadStatus does not test the handle, so outside a shown loading screen the text goes to window 2 of whatever form the stored handle names (form 0, -1 or a destroyed form).",
-      "src": "d2_ShowNetworkLoadStatus:3"
+      "doc": "init_UpdateNetworkInit does not test the handle, so outside a shown loading screen the text goes to window 2 of whatever form the stored handle names (form 0, -1 or a destroyed form).",
+      "src": "init_UpdateNetworkInit:3"
     },
     {
       "from": "shown",
@@ -321,7 +321,7 @@
   ],
   "notes": [
     "d2_LoadingScreenFormId (GOLDTL 0x007e1d40) lies past the raw data of .data, so it starts at 0; the -1 test in d2_SetProgressPercent therefore only skips a failed d2_LoadForm.",
-    "d2_ShowNetworkLoadStatus does not test the handle at all.",
+    "init_UpdateNetworkInit does not test the handle at all.",
     "GOLD maps the same flow to d2_GoldLoadingScreenFormId (0x75df00) and replaces the timer callback with a no-op."
   ]
 }

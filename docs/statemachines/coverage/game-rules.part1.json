@@ -76,7 +76,7 @@
     "reason": "Primary source of player-turn-begin. Also a source of action-daily-routine-worker-flags."
   },
   {
-    "functions": ["gm_BindBuildingSceneObjects"],
+    "functions": ["init_AllocGebaeude"],
     "verdict": "part-of",
     "machine": "gm-gebaeude-lifecycle",
     "reason": "Scene load path that allocates and binds building records."

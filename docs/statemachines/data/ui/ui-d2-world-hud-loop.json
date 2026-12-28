@@ -160,7 +160,7 @@
       ],
       "calls": [
         "gm_GetSeason",
-        "d3_ResetWorldSceneState",
+        "init_PrepareCity",
         "d3fl_CalcDivision",
         "d2_ChooseWappen",
         "gm_StartFilteredEntitySearch",

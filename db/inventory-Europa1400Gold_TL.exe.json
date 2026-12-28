@@ -40597,7 +40597,7 @@
   {
     "va": 4899424,
     "size": 5,
-    "name": "fcn.004ac260",
+    "name": "lr_GetCount",
     "extent_history": [
       {
         "old_size": null,
@@ -40611,7 +40611,7 @@
   {
     "va": 4899440,
     "size": 23,
-    "name": "fcn.004ac270",
+    "name": "lr_GetRandom",
     "extent_history": [
       {
         "old_size": 23,
@@ -40632,7 +40632,7 @@
   {
     "va": 4899472,
     "size": 45,
-    "name": "fcn.004ac290",
+    "name": "lr_GetRandomLabel",
     "extent_history": [
       {
         "old_size": 45,
@@ -40653,7 +40653,7 @@
   {
     "va": 4899520,
     "size": 63,
-    "name": "fcn.004ac2c0",
+    "name": "lr_ResolveRandomLabel",
     "extent_history": [
       {
         "old_size": 64,
@@ -40681,7 +40681,7 @@
   {
     "va": 4899584,
     "size": 30,
-    "name": "fcn.004ac300",
+    "name": "lr_GetEntry",
     "extent_history": [
       {
         "old_size": 32,
@@ -40695,7 +40695,7 @@
   {
     "va": 4899616,
     "size": 230,
-    "name": "fcn.004ac320",
+    "name": "lr_CalcCost",
     "extent_history": [
       {
         "old_size": 230,
@@ -40716,7 +40716,7 @@
   {
     "va": 4899856,
     "size": 327,
-    "name": "fcn.004ac410",
+    "name": "lr_Exec",
     "extent_history": [
       {
         "old_size": 327,
@@ -68185,7 +68185,7 @@
   {
     "va": 5309856,
     "size": 588,
-    "name": "fcn.005105a0",
+    "name": "init_SetObjectType",
     "extent_history": [
       {
         "old_size": 592,
@@ -68199,7 +68199,7 @@
   {
     "va": 5310448,
     "size": 35,
-    "name": "fcn.005107f0",
+    "name": "init_ObjectDestroyCallback",
     "extent_history": [
       {
         "old_size": 35,
@@ -68220,12 +68220,12 @@
   {
     "va": 5310496,
     "size": 224,
-    "name": "fcn.00510820"
+    "name": "init_RegisterObject"
   },
   {
     "va": 5310720,
     "size": 37,
-    "name": "fcn.00510900",
+    "name": "init_Open",
     "extent_history": [
       {
         "old_size": 37,
@@ -68246,7 +68246,7 @@
   {
     "va": 5310768,
     "size": 182,
-    "name": "fcn.00510930",
+    "name": "init_KickGameScenes",
     "extent_history": [
       {
         "old_size": 182,
@@ -68267,7 +68267,7 @@
   {
     "va": 5310960,
     "size": 336,
-    "name": "fcn.005109f0",
+    "name": "init_AllocGebaeude",
     "extent_history": [
       {
         "old_size": 384,
@@ -68309,7 +68309,7 @@
   {
     "va": 5311344,
     "size": 86,
-    "name": "fcn.00510b70",
+    "name": "init_LoadStadtScene",
     "extent_history": [
       {
         "old_size": 96,
@@ -68421,7 +68421,7 @@
   {
     "va": 5313920,
     "size": 598,
-    "name": "fcn.00511580",
+    "name": "init_NPCs",
     "extent_history": [
       {
         "old_size": 598,
@@ -68505,7 +68505,7 @@
   {
     "va": 5315680,
     "size": 2577,
-    "name": "fcn.00511c60",
+    "name": "init_Stadtaemter",
     "extent_history": [
       {
         "old_size": 2577,
@@ -68526,12 +68526,12 @@
   {
     "va": 5318272,
     "size": 656,
-    "name": "fcn.00512680"
+    "name": "init_Kontor"
   },
   {
     "va": 5318928,
     "size": 550,
-    "name": "fcn.00512910",
+    "name": "init_LagerBestand",
     "extent_history": [
       {
         "old_size": 550,
@@ -68594,7 +68594,7 @@
   {
     "va": 5320416,
     "size": 3610,
-    "name": "fcn.00512ee0",
+    "name": "init_Besitz",
     "extent_history": [
       {
         "old_size": 3610,
@@ -68615,7 +68615,7 @@
   {
     "va": 5324032,
     "size": 57,
-    "name": "fcn.00513d00",
+    "name": "init_ObjectToDummyHelper",
     "extent_history": [
       {
         "old_size": 57,
@@ -68636,7 +68636,7 @@
   {
     "va": 5324096,
     "size": 991,
-    "name": "fcn.00513d40",
+    "name": "init_ObjectToDummy",
     "extent_history": [
       {
         "old_size": 991,
@@ -68657,7 +68657,7 @@
   {
     "va": 5325088,
     "size": 891,
-    "name": "fcn.00514120",
+    "name": "init_Manual",
     "extent_history": [
       {
         "old_size": 896,
@@ -68692,7 +68692,7 @@
   {
     "va": 5326192,
     "size": 41,
-    "name": "fcn.00514570",
+    "name": "init_UpdateNetworkInit",
     "extent_history": [
       {
         "old_size": 1200,
@@ -68727,7 +68727,7 @@
   {
     "va": 5326240,
     "size": 1149,
-    "name": "fcn.005145a0",
+    "name": "init_NetworkGame",
     "extent_history": [
       {
         "old_size": null,
@@ -68776,7 +68776,7 @@
   {
     "va": 5327392,
     "size": 303,
-    "name": "fcn.00514a20",
+    "name": "init_LoadNetworkGame",
     "extent_history": [
       {
         "old_size": 304,
@@ -68790,7 +68790,7 @@
   {
     "va": 5327696,
     "size": 419,
-    "name": "fcn.00514b50",
+    "name": "init_Stadt",
     "extent_history": [
       {
         "old_size": 419,
@@ -68825,7 +68825,7 @@
   {
     "va": 5328176,
     "size": 67,
-    "name": "fcn.00514d30",
+    "name": "SearchTorchHelper",
     "extent_history": [
       {
         "old_size": null,
@@ -68853,7 +68853,7 @@
   {
     "va": 5328256,
     "size": 169,
-    "name": "fcn.00514d80",
+    "name": "init_RemoveTorchHelper",
     "extent_history": [
       {
         "old_size": 169,
@@ -68909,7 +68909,7 @@
   {
     "va": 5328656,
     "size": 120,
-    "name": "fcn.00514f10",
+    "name": "init_PrepareScene",
     "extent_history": [
       {
         "old_size": 120,
@@ -68930,7 +68930,7 @@
   {
     "va": 5328784,
     "size": 37,
-    "name": "fcn.00514f90",
+    "name": "init_QuadtreeHelper",
     "extent_history": [
       {
         "old_size": 37,
@@ -68951,7 +68951,7 @@
   {
     "va": 5328832,
     "size": 70,
-    "name": "fcn.00514fc0",
+    "name": "init_Quadtree",
     "extent_history": [
       {
         "old_size": 70,
@@ -68972,7 +68972,7 @@
   {
     "va": 5328912,
     "size": 561,
-    "name": "fcn.00515010",
+    "name": "init_RandomizeGebNames",
     "extent_history": [
       {
         "old_size": 561,
@@ -69014,7 +69014,7 @@
   {
     "va": 5329728,
     "size": 165,
-    "name": "fcn.00515340",
+    "name": "init_MarktStartAngebot",
     "extent_history": [
       {
         "old_size": null,
@@ -69035,7 +69035,7 @@
   {
     "va": 5329904,
     "size": 331,
-    "name": "fcn.005153f0",
+    "name": "init_HandwerksMeister",
     "extent_history": [
       {
         "old_size": 496,
@@ -69056,7 +69056,7 @@
   {
     "va": 5330240,
     "size": 151,
-    "name": "fcn.00515540",
+    "name": "init_GetObjectUniverse",
     "extent_history": [
       {
         "old_size": null,
@@ -69077,7 +69077,7 @@
   {
     "va": 5330400,
     "size": 182,
-    "name": "fcn.005155e0",
+    "name": "init_GetGebaeudeUniverse",
     "extent_history": [
       {
         "old_size": 192,
@@ -69091,7 +69091,7 @@
   {
     "va": 5330592,
     "size": 1432,
-    "name": "fcn.005156a0",
+    "name": "init_SetObjectVisible",
     "extent_history": [
       {
         "old_size": 1440,
@@ -69119,7 +69119,7 @@
   {
     "va": 5332032,
     "size": 26,
-    "name": "fcn.00515c40",
+    "name": "init_Waldstueck",
     "extent_history": [
       {
         "old_size": 26,
@@ -69140,7 +69140,7 @@
   {
     "va": 5332064,
     "size": 432,
-    "name": "fcn.00515c60",
+    "name": "init_StartPurchaseScript",
     "extent_history": [
       {
         "old_size": 656,
@@ -69168,7 +69168,7 @@
   {
     "va": 5332496,
     "size": 218,
-    "name": "fcn.00515e10",
+    "name": "init_CreateSoundEmitter",
     "extent_history": [
       {
         "old_size": null,
@@ -69294,7 +69294,7 @@
   {
     "va": 5333056,
     "size": 1288,
-    "name": "fcn.00516040",
+    "name": "init_SelectFloorTextures",
     "extent_history": [
       {
         "old_size": 1296,
@@ -69322,7 +69322,7 @@
   {
     "va": 5334352,
     "size": 91,
-    "name": "fcn.00516550",
+    "name": "init_SelectVegetationSet",
     "extent_history": [
       {
         "old_size": 91,
@@ -69343,7 +69343,7 @@
   {
     "va": 5334448,
     "size": 57,
-    "name": "fcn.005165b0",
+    "name": "init_SelectBuildingSet",
     "extent_history": [
       {
         "old_size": 57,
@@ -69364,7 +69364,7 @@
   {
     "va": 5334512,
     "size": 171,
-    "name": "fcn.005165f0",
+    "name": "init_SelectUpgradeSet",
     "extent_history": [
       {
         "old_size": 171,
@@ -69385,7 +69385,7 @@
   {
     "va": 5334688,
     "size": 273,
-    "name": "fcn.005166a0",
+    "name": "init_AnimationPreload",
     "extent_history": [
       {
         "old_size": 273,
@@ -69406,7 +69406,7 @@
   {
     "va": 5334976,
     "size": 934,
-    "name": "fcn.005167c0",
+    "name": "init_PrepareLocation",
     "extent_history": [
       {
         "old_size": 934,
@@ -69469,7 +69469,7 @@
   {
     "va": 5336144,
     "size": 397,
-    "name": "fcn.00516c50",
+    "name": "init_Location",
     "extent_history": [
       {
         "old_size": 630,
@@ -69511,7 +69511,7 @@
   {
     "va": 5336784,
     "size": 135,
-    "name": "fcn.00516ed0",
+    "name": "init_UnprepareLocation",
     "extent_history": [
       {
         "old_size": 135,
@@ -69532,7 +69532,7 @@
   {
     "va": 5336928,
     "size": 561,
-    "name": "fcn.00516f60",
+    "name": "init_PrepareCity",
     "extent_history": [
       {
         "old_size": 576,
@@ -69546,7 +69546,7 @@
   {
     "va": 5337504,
     "size": 170,
-    "name": "fcn.005171a0",
+    "name": "init_GetProfileElements",
     "extent_history": [
       {
         "old_size": 170,
@@ -69567,7 +69567,7 @@
   {
     "va": 5337680,
     "size": 2238,
-    "name": "fcn.00517250",
+    "name": "init_ReadStadtFromProfile",
     "extent_history": [
       {
         "old_size": 2238,

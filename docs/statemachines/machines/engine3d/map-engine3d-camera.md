@@ -49,7 +49,7 @@ stateDiagram-v2
 | Debug render hotkeys |  | normal | HandleKeys reacts once per key press (the last scancode is remembered) and toggles developer render switches: textures, fog, shadows, a quality bit and a debug node selection. | [Debug render hotkeys](d3-debug-camera-hotkeys.md) |
 | Player camera controller |  | normal | sv_HandleScrolling is the per frame entry for player control of the town map camera. | [Player camera controller](d3-camera-controller.md) |
 | Scene context slot lifecycle |  | normal | Tracks one of the 64 scene context slots in d3_Universes. A slot is created on first selection, becomes the current context, is parked when another slot is selected and is emptied again by d3_DeleteUniverse. | [Scene context (universe) slot lifecycle](d3-scene-context.md) |
-| World and building view setup |  | normal | The 3D view is prepared either for the town map or for a building. d3_ResetWorldSceneState sets up the town: player camera pose, all free characters visible, season textures, exterior lighting, floor fog clamp on. d3_UpdateBuildingView sets up a building or one of its rooms: lighting defaults, season, fog clamp off, furniture slot visibility, and only the building's characters shown. | [World and building view setup](d3-scene-view-context.md) |
+| World and building view setup |  | normal | The 3D view is prepared either for the town map or for a building. init_PrepareCity sets up the town: player camera pose, all free characters visible, season textures, exterior lighting, floor fog clamp on. init_PrepareLocation sets up a building or one of its rooms: lighting defaults, season, fog clamp off, furniture slot visibility, and only the building's characters shown. | [World and building view setup](d3-scene-view-context.md) |
 
 ## Transitions
 
@@ -89,7 +89,7 @@ stateDiagram-v2
 | `HandleKeys` | native disassembly | EXACT | GOLDTL `0x00448b10` | [`d3_scene_read.c`](../../../../src/Develop/Units/d3/d3_scene_read.c) |
 | `sv_HandleScrolling` | C source | EXACT | GOLDTL `0x0052c9b0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 | `d3_SelectUniverse` | C source | EXACT | GOLDTL `0x004432d0` | [`d3_interface.c`](../../../../src/Develop/Units/d3/d3_interface.c) |
-| `d3_ResetWorldSceneState` | C source | EXACT | GOLDTL `0x00516f60` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
+| `init_PrepareCity` | C source | EXACT | GOLDTL `0x00516f60` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
 
 ## Sub-machines
 
@@ -98,7 +98,7 @@ stateDiagram-v2
 - [Debug render hotkeys](d3-debug-camera-hotkeys.md): HandleKeys reacts once per key press (the last scancode is remembered) and toggles developer render switches: textures, fog, shadows, a quality bit and a debug node selection.
 - [Player camera controller](d3-camera-controller.md): sv_HandleScrolling is the per frame entry for player control of the town map camera. With a camera present and the game timer running it reads keyboard panning, mouse dragging and the height adjustment and stores the camera pose on the local player's entity. While the timer is paused or no camera exists it drops the pan flag and gives the mouse cursor back.
 - [Scene context (universe) slot lifecycle](d3-scene-context.md): Tracks one of the 64 scene context slots in d3_Universes. A slot is created on first selection, becomes the current context, is parked when another slot is selected and is emptied again by d3_DeleteUniverse. Every transition is one call of the listed function.
-- [World and building view setup](d3-scene-view-context.md): The 3D view is prepared either for the town map or for a building. d3_ResetWorldSceneState sets up the town: player camera pose, all free characters visible, season textures, exterior lighting, floor fog clamp on. d3_UpdateBuildingView sets up a building or one of its rooms: lighting defaults, season, fog clamp off, furniture slot visibility, and only the building's characters shown.
+- [World and building view setup](d3-scene-view-context.md): The 3D view is prepared either for the town map or for a building. init_PrepareCity sets up the town: player camera pose, all free characters visible, season textures, exterior lighting, floor fog clamp on. init_PrepareLocation sets up a building or one of its rooms: lighting defaults, season, fog clamp off, furniture slot visibility, and only the building's characters shown.
 
 ## Notes
 

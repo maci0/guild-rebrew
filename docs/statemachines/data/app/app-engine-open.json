@@ -269,7 +269,7 @@
       "event": "next",
       "calls": [
         "main_InitFrameProfile",
-        "d3_ResetSceneContextIndices",
+        "init_Open",
         "ch_Open",
         "d3_InitRenderVertexBuffers",
         "ai_InitContextAndGoodsLists",

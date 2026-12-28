@@ -1,15 +1,15 @@
 {
   "id": "ls-load-network-game",
-  "title": "ls_LoadNetworkGame: client continues a saved network game",
+  "title": "init_LoadNetworkGame: client continues a saved network game",
   "level": 2,
   "parent": "loadsave-overview",
   "subsystem": "loadsave",
   "kind": "sequence",
   "summary": "How a client resumes a saved network game. The host uploads the server part of the save (.SRV) so that the server has the world. Every client then loads its own local copy (.SAV) instead of downloading, waits for the go command and syncs.",
-  "stateVar": "position in ls_LoadNetworkGame; nt_NetSyncFlags",
+  "stateVar": "position in init_LoadNetworkGame; nt_NetSyncFlags",
   "sources": [
     {
-      "function": "ls_LoadNetworkGame",
+      "function": "init_LoadNetworkGame",
       "module": "GOLDTL",
       "va": "0x00514a20",
       "basis": "source"
@@ -109,7 +109,7 @@
         "cm_StepCommandQueue"
       ],
       "doc": "The server has not sent the start command yet.",
-      "src": "ls_LoadNetworkGame:12"
+      "src": "init_LoadNetworkGame:12"
     },
     {
       "from": "wait-role",
@@ -117,17 +117,17 @@
       "event": "step",
       "guard": "sync_flags & 1",
       "calls": [
-        "d2_ShowNetworkLoadStatus"
+        "init_UpdateNetworkInit"
       ],
       "doc": "This client is the host and provides the server's part of the save.",
-      "src": "ls_LoadNetworkGame:16"
+      "src": "init_LoadNetworkGame:16"
     },
     {
       "from": "wait-role",
       "to": "wait-go",
       "event": "step",
       "doc": "A joining client has nothing to upload.",
-      "src": "ls_LoadNetworkGame:27"
+      "src": "init_LoadNetworkGame:27"
     },
     {
       "from": "upload",
@@ -141,7 +141,7 @@
         "ls_SendGame"
       ],
       "doc": "The .SRV file is missing or unreadable.",
-      "src": "ls_LoadNetworkGame:19"
+      "src": "init_LoadNetworkGame:19"
     },
     {
       "from": "upload",
@@ -152,7 +152,7 @@
         "cm_RequestSysMessage"
       ],
       "doc": "The upload is done and the host tells everyone the player count (system message 6).",
-      "src": "ls_LoadNetworkGame:22"
+      "src": "init_LoadNetworkGame:22"
     },
     {
       "from": "wait-go",
@@ -164,14 +164,14 @@
         "cm_StepCommandQueue"
       ],
       "doc": "The server has not released the start yet.",
-      "src": "ls_LoadNetworkGame:27"
+      "src": "init_LoadNetworkGame:27"
     },
     {
       "from": "wait-go",
       "to": "load",
       "event": "step",
       "doc": "The server holds the world and lets the clients load.",
-      "src": "ls_LoadNetworkGame:31"
+      "src": "init_LoadNetworkGame:31"
     },
     {
       "from": "load",
@@ -181,7 +181,7 @@
         "ls_LoadGame"
       ],
       "doc": "The local save is read into the client.",
-      "src": "ls_LoadNetworkGame:31"
+      "src": "init_LoadNetworkGame:31"
     },
     {
       "from": "sync",
@@ -192,7 +192,7 @@
         "sv_WaitForNetworkSync"
       ],
       "doc": "Not every client finished loading.",
-      "src": "ls_LoadNetworkGame:32"
+      "src": "init_LoadNetworkGame:32"
     },
     {
       "from": "sync",
@@ -202,11 +202,11 @@
         "ret = 0"
       ],
       "calls": [
-        "d2_ShowNetworkLoadStatus",
+        "init_UpdateNetworkInit",
         "init_LocalData"
       ],
       "doc": "All clients loaded the same save and build their local data.",
-      "src": "ls_LoadNetworkGame:33"
+      "src": "init_LoadNetworkGame:33"
     }
   ],
   "notes": [

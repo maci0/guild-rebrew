@@ -326,7 +326,7 @@
       "to": "season-prices",
       "calls": [
         "gm_StartFilteredEntitySearch",
-        "init_AllocateGebaeudeSceneSlot",
+        "init_GetGebaeudeUniverse",
         "d3_SelectUniverse",
         "d3_InflateUniverse",
         "plt_HandleGrowing",

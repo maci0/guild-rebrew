@@ -616,7 +616,7 @@
     "machine": "ui-d2-loading-screen"
   },
   {
-    "functions": ["d2_ShowNetworkLoadStatus"],
+    "functions": ["init_UpdateNetworkInit"],
     "verdict": "machine",
     "machine": "ui-d2-loading-screen"
   },

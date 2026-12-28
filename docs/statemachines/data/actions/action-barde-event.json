@@ -169,10 +169,10 @@
       "event": "create",
       "guard": "!replica",
       "calls": [
-        "gm_GetGedichtCount",
+        "lr_GetCount",
         "cm_SendSetHE"
       ],
-      "doc": "The town gets a travelling bard who will perform again and again. +0xac = gm_GetGedichtCount() (number of poems), +0xb4 = -1, due time = now, pending_command_id = cm_SendSetHE(0).",
+      "doc": "The town gets a travelling bard who will perform again and again. +0xac = lr_GetCount() (number of poems), +0xb4 = -1, due time = now, pending_command_id = cm_SendSetHE(0).",
       "src": "he_InitAction0x6bGedicht:7"
     },
     {
@@ -240,8 +240,8 @@
         "announced = 0"
       ],
       "calls": [
-        "gm_PickRandomGedicht",
-        "gm_PickRandomGedichtVariant",
+        "lr_GetRandom",
+        "lr_GetRandomLabel",
         "gm_RandomMod",
         "cm_SendSetHE"
       ],
@@ -313,7 +313,7 @@
         "performing = 1"
       ],
       "calls": [
-        "gm_GetBardEventEntry",
+        "lr_GetEntry",
         "d3_SelectUniverse",
         "evt_OpenScript",
         "evt_RunScriptWithCommandline",

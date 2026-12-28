@@ -74,7 +74,7 @@
       "basis": "source"
     },
     {
-      "function": "d3_BindEntitySceneObject",
+      "function": "init_RegisterObject",
       "module": "GOLDTL",
       "va": "0x00510820",
       "status": "RELOC",
@@ -270,7 +270,7 @@
     {
       "id": "d3-bind-entity-scene-object",
       "label": "Scene object binding to a game entity",
-      "doc": "d3_BindEntitySceneObject names a scene object after its game entity and sets its scene kind. The kind argument selects the Gebaeude (building) or Objekt (object) path; other kinds only link the entity.",
+      "doc": "init_RegisterObject names a scene object after its game entity and sets its scene kind. The kind argument selects the Gebaeude (building) or Objekt (object) path; other kinds only link the entity.",
       "machine": "d3-bind-entity-scene-object"
     },
     {

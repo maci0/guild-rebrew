@@ -141,7 +141,7 @@ typedef struct {
 	int flags;
 } RULER_ENTITY;
 
-/* gm_PickRandomGedicht: repeat gm_RandomMod(0x33) until its low 16 bits differ from prev_id. */
+/* lr_GetRandom: repeat gm_RandomMod(0x33) until its low 16 bits differ from prev_id. */
 int gm_RandomMod(int);
 int gm_AccumulateTyped2(unsigned short* e);
 void cm_RequestMoveCredits(int, int, unsigned char, int);
@@ -169,7 +169,7 @@ float gm_RandomFloat01(void);
 char* cm_GetCommandResult(int);
 void cm_AppendPacketFieldDelta(int, int, int, int*);
 void gm_AddObjekt(int parent_entity_id, int object_type, int amount);
-int gm_GetBardEventEntry(int a);
+int lr_GetEntry(int a);
 int hmt_WriteHistoricalDfn(struct hist_4ac9c0* h);
 int ai_LoadHistoricalDfn(Table* t);
 
@@ -246,14 +246,14 @@ int amt_SelectedSpecialOfficeIdx = 0;
 /* ADDRESS: GOLDDETL 0x0049a5a0 */
 /* ADDRESS: GOLD 0x004ac140 */
 /* ADDRESS: GOLDDE 0x004ac140 */
-short gm_GetGedichtCount(void)
+short lr_GetCount(void)
 {
 	return 0x33;
 }
 
 /* ADDRESS: GOLDDETL 0x0049a5b0 */
 /* ADDRESS: GOLDDE 0x004ac150 */
-void gm_PickRandomGedicht(unsigned short prev_id)
+void lr_GetRandom(unsigned short prev_id)
 {
 	int r;
 	do {
@@ -265,13 +265,13 @@ void gm_PickRandomGedicht(unsigned short prev_id)
 /* ADDRESS: GOLDTL 0x004ac290 */
 /* ADDRESS: GOLDDETL 0x0049a5d0 */
 /* ADDRESS: GOLDDE 0x004ac170 */
-unsigned short gm_PickRandomGedichtVariant(int id)
+unsigned short lr_GetRandomLabel(int id)
 {
 	unsigned short variantId;
 	BARD_EVENT* p;
 
 	variantId = 0x1e2b;
-	p = (BARD_EVENT*) gm_GetBardEventEntry(id);
+	p = (BARD_EVENT*) lr_GetEntry(id);
 	if (p != 0) {
 		/* NOLINTNEXTLINE(bugprone-branch-clone): identical branches reproduce the native code */
 		if (p->f_8 == 0) {
@@ -287,12 +287,12 @@ unsigned short gm_PickRandomGedichtVariant(int id)
 /* ADDRESS: GOLDTL 0x004ac2c0 */
 /* ADDRESS: GOLDDETL 0x0049a600 */
 /* ADDRESS: GOLDDE 0x004ac1a0 */
-unsigned short d2_GetBardPoemTextId(unsigned short bardEventId, unsigned short poemVariant)
+unsigned short lr_ResolveRandomLabel(unsigned short bardEventId, unsigned short poemVariant)
 {
 	unsigned short poemVariantIndex;
 	BARD_EVENT* bardEvent;
 	poemVariantIndex = poemVariant >= 9 ? 9 : poemVariant;
-	bardEvent = ((BARD_EVENT * (*)(unsigned short) ) gm_GetBardEventEntry)(bardEventId);
+	bardEvent = ((BARD_EVENT * (*)(unsigned short) ) lr_GetEntry)(bardEventId);
 	if (bardEvent != 0) {
 		if (bardEvent->f_8 == 0) {
 			return poemVariantIndex + 0x1e2b;
@@ -307,7 +307,7 @@ unsigned short d2_GetBardPoemTextId(unsigned short bardEventId, unsigned short p
 /* ADDRESS: GOLDTL 0x004ac300 */
 /* ADDRESS: GOLDDETL 0x0049a640 */
 /* ADDRESS: GOLDDE 0x004ac1e0 */
-int gm_GetBardEventEntry(int a)
+int lr_GetEntry(int a)
 {
 	unsigned short i;
 	i = a;
@@ -321,7 +321,7 @@ int gm_GetBardEventEntry(int a)
 /* ADDRESS: GOLDTL 0x004ac320 */
 /* ADDRESS: GOLDDETL 0x0049a660 */
 /* ADDRESS: GOLDDE 0x004ac200 */
-int gm_CalcBardPoemCost(unsigned short* e)
+int lr_CalcCost(unsigned short* e)
 {
 	short s;
 	int n;
@@ -342,7 +342,7 @@ int gm_CalcBardPoemCost(unsigned short* e)
 /* ADDRESS: GOLDTL 0x004ac410 */
 /* ADDRESS: GOLDDETL 0x0049a750 */
 /* ADDRESS: GOLDDE 0x004ac2f0 */
-void gm_ApplyBardPoemEffect(unsigned char* entity, int cost, int event_id)
+void lr_Exec(unsigned char* entity, int cost, int event_id)
 {
 	BARD_EVENT* p;
 	char c;
@@ -351,7 +351,7 @@ void gm_ApplyBardPoemEffect(unsigned char* entity, int cost, int event_id)
 
 	cm_RequestMoveCredits(-1, ((ENTITY_SLOT*) entity)->entity_id.s32, gm_ActiveTownIndex, cost);
 	cm_RequestChangeBits(((ENTITY_SLOT*) entity)->entity_id.s32, 0x1c8, 4, 0x20000, 0);
-	p = (BARD_EVENT*) gm_GetBardEventEntry(event_id);
+	p = (BARD_EVENT*) lr_GetEntry(event_id);
 	if (p == 0) {
 		return;
 	}

@@ -35,7 +35,7 @@ int d3_LoadSceneAndTerrain(void* stream);
 int ecmd_LoadScene(char** filename);
 
 #ifndef REBREW_SERVER
-char d3_ApplyBuildingTextureSet(char* obj, unsigned char* ent);
+char init_SelectUpgradeSet(char* obj, unsigned char* ent);
 #endif
 
 #ifndef REBREW_SERVER
@@ -51,7 +51,7 @@ char d3_CollectObjectCallback(int v, int* list);
 #endif
 
 #ifndef REBREW_SERVER
-void d3_DetachEntitySceneSubtree(int sceneSlotId);
+void init_ObjectDestroyCallback(int sceneSlotId);
 #endif
 
 #ifndef REBREW_SERVER

@@ -10671,37 +10671,37 @@
   {
     "va": 4899136,
     "size": 5,
-    "name": "fcn.004ac140"
+    "name": "lr_GetCount"
   },
   {
     "va": 4899152,
     "size": 23,
-    "name": "fcn.004ac150"
+    "name": "lr_GetRandom"
   },
   {
     "va": 4899184,
     "size": 45,
-    "name": "fcn.004ac170"
+    "name": "lr_GetRandomLabel"
   },
   {
     "va": 4899232,
     "size": 64,
-    "name": "fcn.004ac1a0"
+    "name": "lr_ResolveRandomLabel"
   },
   {
     "va": 4899296,
     "size": 32,
-    "name": "fcn.004ac1e0"
+    "name": "lr_GetEntry"
   },
   {
     "va": 4899328,
     "size": 230,
-    "name": "fcn.004ac200"
+    "name": "lr_CalcCost"
   },
   {
     "va": 4899568,
     "size": 327,
-    "name": "fcn.004ac2f0"
+    "name": "lr_Exec"
   },
   {
     "va": 4899904,
@@ -18300,32 +18300,32 @@
   {
     "va": 5296384,
     "size": 592,
-    "name": "fcn.0050d100"
+    "name": "init_SetObjectType"
   },
   {
     "va": 5296976,
     "size": 35,
-    "name": "fcn.0050d350"
+    "name": "init_ObjectDestroyCallback"
   },
   {
     "va": 5297024,
     "size": 224,
-    "name": "fcn.0050d380"
+    "name": "init_RegisterObject"
   },
   {
     "va": 5297248,
     "size": 37,
-    "name": "fcn.0050d460"
+    "name": "init_Open"
   },
   {
     "va": 5297296,
     "size": 182,
-    "name": "fcn.0050d490"
+    "name": "init_KickGameScenes"
   },
   {
     "va": 5297488,
     "size": 336,
-    "name": "fcn.0050d550"
+    "name": "init_AllocGebaeude"
   },
   {
     "va": 5297824,
@@ -18335,7 +18335,7 @@
   {
     "va": 5297872,
     "size": 86,
-    "name": "fcn.0050d6d0"
+    "name": "init_LoadStadtScene"
   },
   {
     "va": 5297968,
@@ -18360,7 +18360,7 @@
   {
     "va": 5300432,
     "size": 598,
-    "name": "fcn.0050e0d0"
+    "name": "init_NPCs"
   },
   {
     "va": 5301040,
@@ -18375,17 +18375,17 @@
   {
     "va": 5301904,
     "size": 2577,
-    "name": "fcn.0050e690"
+    "name": "init_Stadtaemter"
   },
   {
     "va": 5304496,
     "size": 656,
-    "name": "fcn.0050f0b0"
+    "name": "init_Kontor"
   },
   {
     "va": 5305152,
     "size": 550,
-    "name": "fcn.0050f340"
+    "name": "init_LagerBestand"
   },
   {
     "va": 5305712,
@@ -18400,52 +18400,52 @@
   {
     "va": 5306640,
     "size": 3610,
-    "name": "fcn.0050f910"
+    "name": "init_Besitz"
   },
   {
     "va": 5310256,
     "size": 57,
-    "name": "fcn.00510730"
+    "name": "init_ObjectToDummyHelper"
   },
   {
     "va": 5310320,
     "size": 863,
-    "name": "fcn.00510770"
+    "name": "init_ObjectToDummy"
   },
   {
     "va": 5311184,
     "size": 840,
-    "name": "fcn.00510ad0"
+    "name": "init_Manual"
   },
   {
     "va": 5312032,
     "size": 41,
-    "name": "fcn.00510e20"
+    "name": "init_UpdateNetworkInit"
   },
   {
     "va": 5312080,
     "size": 1149,
-    "name": "fcn.00510e50"
+    "name": "init_NetworkGame"
   },
   {
     "va": 5313232,
     "size": 304,
-    "name": "fcn.005112d0"
+    "name": "init_LoadNetworkGame"
   },
   {
     "va": 5313536,
     "size": 419,
-    "name": "fcn.00511400"
+    "name": "init_Stadt"
   },
   {
     "va": 5313968,
     "size": 67,
-    "name": "fcn.005115b0"
+    "name": "SearchTorchHelper"
   },
   {
     "va": 5314048,
     "size": 169,
-    "name": "fcn.00511600"
+    "name": "init_RemoveTorchHelper"
   },
   {
     "va": 5314224,
@@ -18460,22 +18460,22 @@
   {
     "va": 5314448,
     "size": 120,
-    "name": "fcn.00511790"
+    "name": "init_PrepareScene"
   },
   {
     "va": 5314576,
     "size": 37,
-    "name": "fcn.00511810"
+    "name": "init_QuadtreeHelper"
   },
   {
     "va": 5314624,
     "size": 70,
-    "name": "fcn.00511840"
+    "name": "init_Quadtree"
   },
   {
     "va": 5314704,
     "size": 561,
-    "name": "fcn.00511890"
+    "name": "init_RandomizeGebNames"
   },
   {
     "va": 5315280,
@@ -18494,7 +18494,7 @@
   {
     "va": 5315520,
     "size": 165,
-    "name": "fcn.00511bc0",
+    "name": "init_MarktStartAngebot",
     "extent_history": [
       {
         "old_size": null,
@@ -18508,37 +18508,37 @@
   {
     "va": 5315696,
     "size": 336,
-    "name": "fcn.00511c70"
+    "name": "init_HandwerksMeister"
   },
   {
     "va": 5316032,
     "size": 160,
-    "name": "fcn.00511dc0"
+    "name": "init_GetObjectUniverse"
   },
   {
     "va": 5316192,
     "size": 192,
-    "name": "fcn.00511e60"
+    "name": "init_GetGebaeudeUniverse"
   },
   {
     "va": 5316384,
     "size": 1450,
-    "name": "d3_UpdateBuildingSlotVisibility"
+    "name": "init_SetObjectVisible"
   },
   {
     "va": 5317840,
     "size": 26,
-    "name": "fcn.005124d0"
+    "name": "init_Waldstueck"
   },
   {
     "va": 5317872,
     "size": 432,
-    "name": "fcn.005124f0"
+    "name": "init_StartPurchaseScript"
   },
   {
     "va": 5318304,
     "size": 218,
-    "name": "fcn.005126a0"
+    "name": "init_CreateSoundEmitter"
   },
   {
     "va": 5318528,
@@ -18568,37 +18568,37 @@
   {
     "va": 5318864,
     "size": 1288,
-    "name": "fcn.005128d0"
+    "name": "init_SelectFloorTextures"
   },
   {
     "va": 5320160,
     "size": 91,
-    "name": "fcn.00512de0"
+    "name": "init_SelectVegetationSet"
   },
   {
     "va": 5320256,
     "size": 57,
-    "name": "fcn.00512e40"
+    "name": "init_SelectBuildingSet"
   },
   {
     "va": 5320320,
     "size": 171,
-    "name": "fcn.00512e80"
+    "name": "init_SelectUpgradeSet"
   },
   {
     "va": 5320496,
     "size": 273,
-    "name": "fcn.00512f30"
+    "name": "init_AnimationPreload"
   },
   {
     "va": 5320784,
     "size": 934,
-    "name": "fcn.00513050"
+    "name": "init_PrepareLocation"
   },
   {
     "va": 5321728,
     "size": 397,
-    "name": "fcn.00513400"
+    "name": "init_Location"
   },
   {
     "va": 5322128,
@@ -18608,22 +18608,22 @@
   {
     "va": 5322416,
     "size": 135,
-    "name": "fcn.005136b0"
+    "name": "init_UnprepareLocation"
   },
   {
     "va": 5322560,
     "size": 556,
-    "name": "fcn.00513740"
+    "name": "init_PrepareCity"
   },
   {
     "va": 5323120,
     "size": 170,
-    "name": "fcn.00513970"
+    "name": "init_GetProfileElements"
   },
   {
     "va": 5323296,
     "size": 2238,
-    "name": "fcn.00513a20"
+    "name": "init_ReadStadtFromProfile"
   },
   {
     "va": 5325536,

@@ -164,7 +164,7 @@
     "reason": "Reads a .TXS texture name grid (magic 0x23f209ae) into a freshly allocated table and returns its width and height."
   },
   {
-    "functions": ["d3_RebuildSceneQuadtree"],
+    "functions": ["init_Quadtree"],
     "verdict": "part-of",
     "machine": "d3-frustum-cell-visibility",
     "reason": "Frees the old d3_SceneCellTree, marks the scene objects and builds a new quad tree (split limit 8, depth 7) that the frustum walk uses."

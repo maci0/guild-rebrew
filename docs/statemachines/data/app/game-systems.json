@@ -102,7 +102,7 @@
       "basis": "source"
     },
     {
-      "function": "ls_LoadNetworkGame",
+      "function": "init_LoadNetworkGame",
       "module": "GOLDTL",
       "va": "0x00514a20",
       "basis": "source"

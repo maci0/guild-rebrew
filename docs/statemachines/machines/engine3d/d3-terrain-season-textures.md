@@ -50,24 +50,24 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Spring textures | update | `has_floor && season == 3` | Snow textures | Winter began: each slot is reloaded as name_SNOW. |  | `d3_ResolveTexturePath` `d3fl_ReplaceTexture` | `d3_UpdateTerrainSeasonTextures:52` |
-| 1 | Summer textures | update | `has_floor && season == 3` | Snow textures | Winter began: each slot is reloaded as name_SNOW. |  | `d3_ResolveTexturePath` `d3fl_ReplaceTexture` | `d3_UpdateTerrainSeasonTextures:52` |
-| 2 | Autumn textures | update | `has_floor && season == 3` | Snow textures | Winter began: each slot is reloaded as name_SNOW. |  | `d3_ResolveTexturePath` `d3fl_ReplaceTexture` | `d3_UpdateTerrainSeasonTextures:52` |
-| 3 | Spring textures | update | `has_floor && season == 2` | Autumn textures | Autumn began: each slot is reloaded as name_HERBST. |  | `d3_ResolveTexturePath` `d3fl_ReplaceTexture` | `d3_UpdateTerrainSeasonTextures:95` |
-| 4 | Summer textures | update | `has_floor && season == 2` | Autumn textures | Autumn began: each slot is reloaded as name_HERBST. |  | `d3_ResolveTexturePath` `d3fl_ReplaceTexture` | `d3_UpdateTerrainSeasonTextures:95` |
-| 5 | Snow textures | update | `has_floor && season == 2` | Autumn textures | The season jumped to autumn (for example after loading): each slot is reloaded as name_HERBST. |  | `d3_ResolveTexturePath` `d3fl_ReplaceTexture` | `d3_UpdateTerrainSeasonTextures:95` |
-| 6 | Summer textures | update | `has_floor && season == 0` | Spring textures | The season jumped to spring: each slot is reloaded as name_FRUEHLING. |  | `d3_ResolveTexturePath` `d3fl_ReplaceTexture` | `d3_UpdateTerrainSeasonTextures:138` |
-| 7 | Autumn textures | update | `has_floor && season == 0` | Spring textures | The season jumped to spring: each slot is reloaded as name_FRUEHLING. |  | `d3_ResolveTexturePath` `d3fl_ReplaceTexture` | `d3_UpdateTerrainSeasonTextures:138` |
-| 8 | Snow textures | update | `has_floor && season == 0` | Spring textures | The snow melts: each slot is reloaded as name_FRUEHLING. |  | `d3_ResolveTexturePath` `d3fl_ReplaceTexture` | `d3_UpdateTerrainSeasonTextures:138` |
-| 9 | Spring textures | update | `has_floor && season == 1` | Summer textures | Summer began: the suffix is cut off and the base texture is loaded if it exists. |  | `d3_ResolveTexturePath` `d3fl_ReplaceTexture` | `d3_UpdateTerrainSeasonTextures:181` |
-| 10 | Autumn textures | update | `has_floor && season == 1` | Summer textures | The season jumped to summer: the suffix is cut off and the base texture is loaded if it exists. |  | `d3_ResolveTexturePath` `d3fl_ReplaceTexture` | `d3_UpdateTerrainSeasonTextures:181` |
-| 11 | Snow textures | update | `has_floor && season == 1` | Summer textures | The season jumped to summer: the suffix is cut off and the base texture is loaded if it exists. |  | `d3_ResolveTexturePath` `d3fl_ReplaceTexture` | `d3_UpdateTerrainSeasonTextures:181` |
+| 0 | Spring textures | update | `has_floor && season == 3` | Snow textures | Winter began: each slot is reloaded as name_SNOW. |  | `d3_ResolveTexturePath` `d3fl_ReplaceTexture` | `init_SelectFloorTextures:52` |
+| 1 | Summer textures | update | `has_floor && season == 3` | Snow textures | Winter began: each slot is reloaded as name_SNOW. |  | `d3_ResolveTexturePath` `d3fl_ReplaceTexture` | `init_SelectFloorTextures:52` |
+| 2 | Autumn textures | update | `has_floor && season == 3` | Snow textures | Winter began: each slot is reloaded as name_SNOW. |  | `d3_ResolveTexturePath` `d3fl_ReplaceTexture` | `init_SelectFloorTextures:52` |
+| 3 | Spring textures | update | `has_floor && season == 2` | Autumn textures | Autumn began: each slot is reloaded as name_HERBST. |  | `d3_ResolveTexturePath` `d3fl_ReplaceTexture` | `init_SelectFloorTextures:95` |
+| 4 | Summer textures | update | `has_floor && season == 2` | Autumn textures | Autumn began: each slot is reloaded as name_HERBST. |  | `d3_ResolveTexturePath` `d3fl_ReplaceTexture` | `init_SelectFloorTextures:95` |
+| 5 | Snow textures | update | `has_floor && season == 2` | Autumn textures | The season jumped to autumn (for example after loading): each slot is reloaded as name_HERBST. |  | `d3_ResolveTexturePath` `d3fl_ReplaceTexture` | `init_SelectFloorTextures:95` |
+| 6 | Summer textures | update | `has_floor && season == 0` | Spring textures | The season jumped to spring: each slot is reloaded as name_FRUEHLING. |  | `d3_ResolveTexturePath` `d3fl_ReplaceTexture` | `init_SelectFloorTextures:138` |
+| 7 | Autumn textures | update | `has_floor && season == 0` | Spring textures | The season jumped to spring: each slot is reloaded as name_FRUEHLING. |  | `d3_ResolveTexturePath` `d3fl_ReplaceTexture` | `init_SelectFloorTextures:138` |
+| 8 | Snow textures | update | `has_floor && season == 0` | Spring textures | The snow melts: each slot is reloaded as name_FRUEHLING. |  | `d3_ResolveTexturePath` `d3fl_ReplaceTexture` | `init_SelectFloorTextures:138` |
+| 9 | Spring textures | update | `has_floor && season == 1` | Summer textures | Summer began: the suffix is cut off and the base texture is loaded if it exists. |  | `d3_ResolveTexturePath` `d3fl_ReplaceTexture` | `init_SelectFloorTextures:181` |
+| 10 | Autumn textures | update | `has_floor && season == 1` | Summer textures | The season jumped to summer: the suffix is cut off and the base texture is loaded if it exists. |  | `d3_ResolveTexturePath` `d3fl_ReplaceTexture` | `init_SelectFloorTextures:181` |
+| 11 | Snow textures | update | `has_floor && season == 1` | Summer textures | The season jumped to summer: the suffix is cut off and the base texture is loaded if it exists. |  | `d3_ResolveTexturePath` `d3fl_ReplaceTexture` | `init_SelectFloorTextures:181` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `update` | d3_UpdateTerrainSeasonTextures() | Called by d3_UpdateSeasonTextures after the object textures were switched. |
+| `update` | init_SelectFloorTextures() | Called by d3_UpdateSeasonTextures after the object textures were switched. |
 
 ## Variables
 
@@ -80,14 +80,14 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_UpdateTerrainSeasonTextures` | C source | EXACT | GOLDTL `0x00516040` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
+| `init_SelectFloorTextures` | C source | EXACT | GOLDTL `0x00516040` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
 | `d3_UpdateSeasonTextures` | C source | EXACT | GOLDTL `0x004e4ec0` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
 
 ## Notes
 
-- No variable stores the state. The function finds it by searching the slot names for a suffix (d3_UpdateTerrainSeasonTextures:20,63,106,149), stopping at the first match.
+- No variable stores the state. The function finds it by searching the slot names for a suffix (init_SelectFloorTextures:20,63,106,149), stopping at the first match.
 - Season = round & 3, with 0 spring, 1 summer, 2 autumn, 3 winter (confirmed by the maintainer); the suffixes agree: FRUEHLING is German for spring, HERBST for autumn, and summer is the unsuffixed season 1.
 - If a suffixed file is missing the slot gets the plain name, so the next call sees no suffix and reloads all slots again. The model shows the intended state.
-- d3_UpdateSeasonTextures first walks the scene objects twice (mask 0xc0) with d3_ApplyVegetationTextureSet and d3_ApplySeasonTextureSet. Those callbacks are not covered by this machine.
+- d3_UpdateSeasonTextures first walks the scene objects twice (mask 0xc0) with init_SelectVegetationSet and init_SelectBuildingSet. Those callbacks are not covered by this machine.
 - The initial state summer is a placeholder. The real one comes from the texture names in the loaded floor.
 - Gold 0x00512900 and GOLDDETL 0x00500ab0 share the C text.

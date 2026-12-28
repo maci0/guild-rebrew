@@ -159,7 +159,7 @@ int cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
 BUILDING_RECORD* gm_SearchTable67(int);
 OBJECT_INSTANCE* gm_ff_Objekt(int, int, int, int);
 void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, char*, char*);
-int init_EnsureObjektSceneContext(int);
+int init_GetObjectUniverse(int);
 void d3_SelectUniverse(int, int);
 EVT_SCRIPT_RECORD* evt_OpenScript(char*);
 void evt_RunScriptWithCommandline(void*, int, int);
@@ -797,7 +797,7 @@ void he_UpdateEvent0a0(char* p)
 				""
 			);
 			gfx = d3_CurrentContextIndex;
-			r = init_EnsureObjektSceneContext((int) wnd);
+			r = init_GetObjectUniverse((int) wnd);
 			d3_SelectUniverse(r, 1);
 			e = evt_OpenScript("locations/zirkuszelt/theaterauffuehrung.esc");
 			if (e != 0) {

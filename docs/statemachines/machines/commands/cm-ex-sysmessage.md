@@ -107,7 +107,7 @@ stateDiagram-v2
 | 1 no client action | `1` | normal | The server sets flag 0x20 of the sender's connection slot. |  |
 | 2 net sync flags | `2` | normal | The server announces that the day is over and tells each client whether it is the one that runs the night's calculations. Sets the round end flag at 0xfb5744 (ai_SysMessageRoundFlag) to 1. Payload nonzero: nt_NetSyncFlags = (flags & ~0x10) \| 8. Payload zero: (flags & ~8) \| 0x10. |  |
 | 3 set game time | `3` | normal | Pauses the gm_AdvanceGameClock callback if it was running, stores the 14 byte time stamp at 0x7f4c00, copies it to 0x7e1f70, then resumes the callback. |  |
-| 4 refresh building view | `4` | normal | Looks up the Gebaeude by id +0x11 and calls d3_UpdateBuildingView with the object found for +0x15, or 0xfd when none is found. |  |
+| 4 refresh building view | `4` | normal | Looks up the Gebaeude by id +0x11 and calls init_PrepareLocation with the object found for +0x15, or 0xfd when none is found. |  |
 | 5 reseed RNG | `5` | normal | All clients get the same random numbers before a due history scroll is shown, and may then show it. Calls srv_SeedRandom with +0x11 and clears hst_DueHistoryScrollActive, for which hst_ShowDueHistoryScroll waits. |  |
 | 6 store byte 0x6a375c | `6` | normal | Stores bits 8..15 of the dword at +0x10. |  |
 | 7 store dword 0x14cbcb4 | `7` | normal | Stores the dword at +0x11. |  |
@@ -140,7 +140,7 @@ stateDiagram-v2
 | 5 | 2 net sync flags | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |
 | 6 | Idle | exec-client | `sub == 3` | 3 set game time | All clients set their game clock to the host's time. | `status = 1` | `tb_FunctionPaused` `tb_PauseFunction` | `0x004c960a` |
 | 7 | 3 set game time | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |
-| 8 | Idle | exec-client | `sub == 4` | 4 refresh building view | A building's appearance has changed and its view is refreshed. | `status = 1` | `gm_StartFilteredEntitySearch` `gm_ff_Objekt` `d3_UpdateBuildingView` | `0x004c9698` |
+| 8 | Idle | exec-client | `sub == 4` | 4 refresh building view | A building's appearance has changed and its view is refreshed. | `status = 1` | `gm_StartFilteredEntitySearch` `gm_ff_Objekt` `init_PrepareLocation` | `0x004c9698` |
 | 9 | 4 refresh building view | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |
 | 10 | Idle | exec-client | `sub == 5` | 5 reseed RNG | All clients restart their random numbers from the same seed, and hst_ShowDueHistoryScroll stops waiting and may show the due history scroll. | `status = 1` | `srv_SeedRandom` | `0x004c96ef` |
 | 11 | 5 reseed RNG | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |

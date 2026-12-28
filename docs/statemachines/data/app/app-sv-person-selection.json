@@ -232,8 +232,8 @@
       "calls": [
         "cm_SendCancelCharacterActions",
         "he_AssignActionSlot",
-        "init_EnsureObjektSceneContext",
-        "init_AllocateGebaeudeSceneSlot",
+        "init_GetObjectUniverse",
+        "init_GetGebaeudeUniverse",
         "cm_RequestUseGate",
         "sv_ClearObjectSelection"
       ],

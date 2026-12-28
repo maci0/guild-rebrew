@@ -866,8 +866,8 @@ void d3r_World(char*, char*, void*);
 void he_HandleAccidentOutcome(int action, char* subject, char* owner, char* home, float health, int silent);
 extern char d2_UiActionModalActive;
 extern int tp_d2_ActiveHudSlot;
-int gm_PickRandomGedicht(short);
-BARD_EVENT* gm_GetBardEventEntry(short);
+int lr_GetRandom(short);
+BARD_EVENT* lr_GetEntry(short);
 EVT_SCRIPT_RECORD* evt_OpenScript(char*);
 void evt_RunScriptWithCommandline(char*, int, int);
 void d3_SelectUniverse(int, int);
@@ -7915,7 +7915,7 @@ update:
 void he_InitAction0x6bGedicht(char* e)
 {
 	if ((e[0x78] & 4) == 0) {
-		*(short*) (e + 0xac) = gm_GetGedichtCount();
+		*(short*) (e + 0xac) = lr_GetCount();
 		((HE_ACTION_RECORD*) e)->f_b4.s32 = -1;
 		*(pos14_7f4c00*) (e + 0x52) = (*&gm_ClockTimestampNow);
 		((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(0, e);
@@ -7951,9 +7951,9 @@ void he_RunBarde(char* obj)
 		if (((HE_ACTION_RECORD*) obj)->flags.u8 & 4) {
 			return;
 		}
-		id = gm_PickRandomGedicht(*(short*) (obj + 0xac));
+		id = lr_GetRandom(*(short*) (obj + 0xac));
 		*(short*) (obj + 0xac) = id;
-		*(short*) (obj + 0xae) = gm_PickRandomGedichtVariant(id);
+		*(short*) (obj + 0xae) = lr_GetRandomLabel(id);
 		base = (int*) (obj + 0x52);
 		*(pos14_7f4c00*) base = gm_ClockTimestampNow;
 		base[0] += gm_RandomMod(4) + 3;
@@ -7989,7 +7989,7 @@ void he_RunBarde(char* obj)
 		if (((HE_ACTION_RECORD*) obj)->due_hour.u16 < 0x14) {
 			if (e == 0 || e->f_0 != 0x68427244) {
 				((HE_ACTION_RECORD*) obj)->f_b4.s32 = -1;
-				x = gm_GetBardEventEntry(((HE_ACTION_RECORD*) obj)->f_ac.u16);
+				x = lr_GetEntry(((HE_ACTION_RECORD*) obj)->f_ac.u16);
 				sprintf(buf, "%i", x->f_8);
 				t = *(int*) &d3_CurrentContextIndex;
 				d3_SelectUniverse(0, 1);
