@@ -4,7 +4,7 @@ Generated. Do not edit.
 
 [Atlas](../../README.md) · [Coverage](../../coverage.md)
 
-47 machines, 289 states, 482 transitions. 48 of 48 functions ruled on.
+47 machines, 289 states, 482 transitions. 34 of 34 functions ruled on.
 
 ## Hierarchy
 
@@ -71,7 +71,7 @@ Generated. Do not edit.
 | [Birth event and cutscene (Geburt)](cut-birth-cutscene.md) | sequence | 4 | 6 | 11 | source | cut_ChkGeburt checks a birth event: without a living spouse the child is killed again, otherwise players of kind 6 or 7 get message 0x11c1. cut_MainGeburt sets the child's kind byte to 8, plays the Geburt scene with a parent and child dependent birth sound and two to five cries, then shows a naming form until the player confirms a non-empty name, and writes the name into the child record. cut_ChkTod reports whether the entity of a death event has no health left. |
 | [Carrying out a sentence](cut-prozess-punishment.md) | dispatcher | 3 | 8 | 10 | source | Turns the sentence of the judge into consequences for the convicted person. The hosting machine sends the needed commands. |
 | [Combat cutscene (Kampf) main sequence](cut-combat-cutscene.md) | sequence | 2 | 13 | 15 | source | Runs one fight between two parties (cart raid, building attack or ambush), registered as cutscene type 3. It checks that both sides still exist, then either resolves the fight by a strength roll when cutscenes are skipped, or loads the arena, plays the intro flight, asks the players, runs two turn rounds (handshake and real-time battle) and shows the ending. |
-| [Combat gear wear](combat-gear-wear.md) | fsm | 4 | 2 | 5 | native | A fighter's weapons wear out over battles. Attacking sets the fought bit 0x20000000 in +0x1c8. When the combat ends, gm_CheckCombatGearWear rolls 0..9 against the wear counter byte +0x1c5: below it the weapons break and are removed and the counter returns to 0; otherwise the counter rises by one and the fought bit is cleared. |
+| [Combat gear wear](combat-gear-wear.md) | fsm | 4 | 2 | 5 | native | A fighter's weapons wear out over battles. Attacking sets the fought bit 0x20000000 in +0x1c8. When the combat ends, cmb_CheckWeaponUse rolls 0..9 against the wear counter byte +0x1c5: below it the weapons break and are removed and the counter returns to 0; otherwise the counter rises by one and the fought bit is cleared. |
 | [Combat intro flight and battle music](cut-gfx-combat-intro.md) | sequence | 3 | 5 | 10 | source | Plays the camera flight that opens a fight. It first replaces the music with one of five battle tracks picked by a roll, refreshes weather and daylight, then runs the intro script with the overlay hidden. |
 | [Combat start dialog and escape offer](cut-combat-start-dialog.md) | fsm | 3 | 9 | 18 | source | The form cutscenes\combat_start shown before a fight. A human aggressor confirms or calls off the attack. In a cart raid the victim may then leave 10, 50 or 90 percent of the goods behind to escape instead of fighting; a dice roll decides whether the escape works. A computer victim decides by dice. |
 | [Computer decisions in court](cut-prozess-ai-choice.md) | dispatcher | 3 | 3 | 10 | source | Answers the questions of the trial for a computer character. The phase of the trial selects the rule of thumb. |

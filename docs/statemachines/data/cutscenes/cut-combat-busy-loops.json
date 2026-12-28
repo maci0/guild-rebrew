@@ -136,8 +136,8 @@
         "main_RunFrameLoop",
         "d3_UpdateCameraAtScreenEdges",
         "gm_LookupEntityRecordIn32SlotTable",
-        "cut_UpdateActiveBombs",
-        "d3_UpdateMineExplosions",
+        "cmb_UpdateBombs",
+        "cmb_UpdateGranats",
         "cut_UpdateCombatEffects"
       ],
       "src": "cut_RunBattleFrameLoop:21",
@@ -162,8 +162,8 @@
         "main_RunFrameLoop",
         "d3_UpdateCameraAtScreenEdges",
         "cut_UpdateCombatHoverTarget",
-        "cut_UpdateActiveBombs",
-        "d3_UpdateMineExplosions",
+        "cmb_UpdateBombs",
+        "cmb_UpdateGranats",
         "cut_UpdateCombatEffects"
       ],
       "src": "cut_RunCombatTickLoop:8",

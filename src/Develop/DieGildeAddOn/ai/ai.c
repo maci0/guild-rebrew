@@ -181,7 +181,7 @@ int gm_LookupEntityRecordById(int);
 void gm_AddObjekt(int p1, int p2, int p3);
 void gm_KillSpieler(int index, int param);
 void* gm_fn_Objekt(void);
-int* gm_LookupWeaponSpec(int);
+int* cmb_GetWeaponDesc(int);
 
 #if !defined(REBREW_SERVER)
 unsigned int vfs_fread(char* buf, unsigned int size, unsigned int count, void* f);

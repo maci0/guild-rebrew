@@ -4,7 +4,7 @@ Generated from [`data/engine3d/d3-conquer-flag.json`](../../data/engine3d/d3-con
 
 [Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Scene objects](map-engine3d-objects.md)
 
-In battles a flag point is a scene object named in an order record. d3_UpdateConquerFlag keeps its flag model in step with the unit holding the point: a new holder gets a fresh ub_FLUCHTFLAGGE (Fluchtflagge, escape flag) model with a waving animation and the holder's home building colours; a point without holder loses its flag.
+In battles a flag point is a scene object named in an order record. cmb_ActConquerField keeps its flag model in step with the unit holding the point: a new holder gets a fresh ub_FLUCHTFLAGGE (Fluchtflagge, escape flag) model with a waving animation and the holder's home building colours; a point without holder loses its flag.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/d3-conquer-flag)
 
@@ -50,7 +50,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `update` | d3_UpdateConquerFlag(orderRecord) | Called by the battle code when a flag order is processed. |
+| `update` | cmb_ActConquerField(orderRecord) | Called by the battle code when a flag order is processed. |
 
 ## Variables
 
@@ -65,11 +65,11 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_UpdateConquerFlag` | native disassembly | EXACT | GOLDTL `0x004d87f0` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
+| `cmb_ActConquerField` | native disassembly | EXACT | GOLDTL `0x004d87f0` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
 
 ## Notes
 
 - GOLD 0x004d7190, GOLDDETL 0x004c54e0. Read from GOLDTL bytes: the point lookup at 0x004d8815, the unit lookup at 0x004d8827, the banner calls at 0x004d884c and 0x004d8856, the owner compare at 0x004d885e, the old flag destroy at 0x004d8875, both object creations at 0x004d88c7 and 0x004d88df, the animation at 0x004d88f9, the texture set at 0x004d8940 and the owner and flag writes at 0x004d8986, 0x004d898c, 0x004d899c and 0x004d89a6.
-- The function also ORs 4 into byte +0x8d of the holder's character instance (0x004d883a) and creates a second scene object with an empty model name (string 0x006b5c60) at the same position and rotation (0x004d88df), stored in d3_CombatFlagObjects[cut_CombatUnitCount] (0x009b9e40 indexed by 0x00772f08, 0x004d88f2) without raising cut_CombatUnitCount. The readers of that table (cut_ResolveCombatWinner, gm_LookupEntityRecordIn32SlotTable) loop only below cut_CombatUnitCount and look for "sp_CONQUER" in the object name, so they never see this entry, and the next d3_SpawnCombatFlagObjects call overwrites it. No reader of the value 4 in byte +0x8d was found by grep over src/Develop for byte and word accesses at +0x8c/+0x8d; access through a bitfield struct was not searched, so the purpose of that bit stays open.
+- The function also ORs 4 into byte +0x8d of the holder's character instance (0x004d883a) and creates a second scene object with an empty model name (string 0x006b5c60) at the same position and rotation (0x004d88df), stored in d3_CombatFlagObjects[cut_CombatUnitCount] (0x009b9e40 indexed by 0x00772f08, 0x004d88f2) without raising cut_CombatUnitCount. The readers of that table (cut_ResolveCombatWinner, gm_LookupEntityRecordIn32SlotTable) loop only below cut_CombatUnitCount and look for "sp_CONQUER" in the object name, so they never see this entry, and the next cmb_CreateEscapeFlagsHelper call overwrites it. No reader of the value 4 in byte +0x8d was found by grep over src/Develop for byte and word accesses at +0x8c/+0x8d; access through a bitfield struct was not searched, so the purpose of that bit stays open.
 - The reading of the record as a flag point held by a unit comes from the names CONQUER_FLAG and FLUCHTFLAGGE and the banner; which battle rule fills the record is not covered by this machine.
 - The animation file is sonstiges/anim_FLUCHTFLAGGE.baf.

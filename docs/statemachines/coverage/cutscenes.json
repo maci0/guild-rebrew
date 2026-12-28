@@ -85,12 +85,12 @@
     "machine": "cut-combat-turn-round"
   },
   {
-    "functions": ["cut_FinishBombThrow"],
+    "functions": ["cmb_AttackBombCallback"],
     "verdict": "machine",
     "machine": "cut-combat-thrown-weapon"
   },
   {
-    "functions": ["cut_FinishPotThrow"],
+    "functions": ["cmb_AttackGranatCallback"],
     "verdict": "machine",
     "machine": "cut-combat-thrown-weapon"
   },
@@ -190,12 +190,12 @@
     "machine": "cut-combat-cutscene"
   },
   {
-    "functions": ["cut_RunCombatFlightOutro"],
+    "functions": ["cmb_Outro"],
     "verdict": "part-of",
     "machine": "cut-combat-cutscene"
   },
   {
-    "functions": ["cut_RunCombatStartDialog"],
+    "functions": ["cmb_Begin"],
     "verdict": "machine",
     "machine": "cut-combat-start-dialog"
   },
@@ -205,7 +205,7 @@
     "machine": "cut-combat-busy-loops"
   },
   {
-    "functions": ["cut_RunGfxCutscene"],
+    "functions": ["cmb_Intro"],
     "verdict": "machine",
     "machine": "cut-gfx-combat-intro"
   },
@@ -225,7 +225,7 @@
     "machine": "cut-prozess-trial"
   },
   {
-    "functions": ["cut_RunTacticalCombat"],
+    "functions": ["cmb_CombatLoop"],
     "verdict": "machine",
     "machine": "cut-combat-tactical-loop"
   },
@@ -250,7 +250,7 @@
     "machine": "cut-duel"
   },
   {
-    "functions": ["cut_SetupBattleArena"],
+    "functions": ["cmb_Init"],
     "verdict": "machine",
     "machine": "cut-battle-arena-setup"
   },
@@ -260,7 +260,7 @@
     "machine": "cut-combat-tactical-loop"
   },
   {
-    "functions": ["cut_StartCombatAttack"],
+    "functions": ["cmb_ActAttack"],
     "verdict": "machine",
     "machine": "cut-combat-attack"
   },

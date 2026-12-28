@@ -42,10 +42,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Swinging | release | `pot && is_host` | Pot grenade flies | The pot grenade leaves the hand and the host counts one less. | `stock = stock - 1` | `gm_FindEntityActiveItem` `cm_RequestChangeAttribute` `cut_SpawnBombThrow` | `cut_FinishPotThrow:18` |
-| 1 | Swinging | release | `pot` | Pot grenade flies | The pot grenade leaves the hand. |  | `cut_SpawnBombThrow` | `cut_FinishPotThrow:18` |
-| 2 | Swinging | release | `is_host` | Bomb lit | The bomb is thrown and the host counts one less. | `stock = stock - 1` | `d3_SpawnBombObject` `sb_PlayByName` `gm_FindEntityActiveItem` `cm_RequestChangeAttribute` | `cut_FinishBombThrow:9` |
-| 3 | Swinging | release |  | Bomb lit | The bomb is thrown. |  | `d3_SpawnBombObject` `sb_PlayByName` | `cut_FinishBombThrow:9` |
+| 0 | Swinging | release | `pot && is_host` | Pot grenade flies | The pot grenade leaves the hand and the host counts one less. | `stock = stock - 1` | `cmb_GetPlayerWeaponObject` `cm_RequestChangeAttribute` `cut_SpawnBombThrow` | `cmb_AttackGranatCallback:18` |
+| 1 | Swinging | release | `pot` | Pot grenade flies | The pot grenade leaves the hand. |  | `cut_SpawnBombThrow` | `cmb_AttackGranatCallback:18` |
+| 2 | Swinging | release | `is_host` | Bomb lit | The bomb is thrown and the host counts one less. | `stock = stock - 1` | `d3_SpawnBombObject` `sb_PlayByName` `cmb_GetPlayerWeaponObject` `cm_RequestChangeAttribute` | `cmb_AttackBombCallback:9` |
+| 3 | Swinging | release |  | Bomb lit | The bomb is thrown. |  | `d3_SpawnBombObject` `sb_PlayByName` | `cmb_AttackBombCallback:9` |
 
 ## Events
 
@@ -65,10 +65,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cut_FinishBombThrow` | C source | EXACT | GOLDTL `0x004d4d80` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
-| `cut_FinishPotThrow` | C source | EXACT | GOLDTL `0x004d4e30` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
+| `cmb_AttackBombCallback` | C source | EXACT | GOLDTL `0x004d4d80` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
+| `cmb_AttackGranatCallback` | C source | EXACT | GOLDTL `0x004d4e30` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
 
 ## Notes
 
 - What a bomb does afterwards is described in cut-active-bombs.
-- The host takes a piece only when the thrower has an active item (gm_FindEntityActiveItem), and for a bomb only when the equipped weapon class (+0x58) is 1 or 2. The bomb throw also plays a sound from cut_BombSampleBank on every machine.
+- The host takes a piece only when the thrower has an active item (cmb_GetPlayerWeaponObject), and for a bomb only when the equipped weapon class (+0x58) is 1 or 2. The bomb throw also plays a sound from cut_BombSampleBank on every machine.

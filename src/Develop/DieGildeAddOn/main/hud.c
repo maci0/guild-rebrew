@@ -176,7 +176,7 @@ extern int d2_CursorHotspotOffsetX;
 extern int d2_CursorHotspotOffsetY;
 extern void d2_DrawBuildingItemLabels();
 extern void d2_DrawBuildingUpgradeLabels();
-extern void d2_DrawCameraPanArrows();
+extern void cmb_ShowPannings();
 extern void d2_DrawCameraScrollArrows();
 extern void d2_DrawElapsedTimer();
 extern void d2_DrawHoverTooltip(void);
@@ -3876,7 +3876,7 @@ typedef struct {
 	char pad20[8];
 } WorkerRow;
 #endif
-int* gm_GetEquippedCombatGear(char*);
+int* cmb_GetPlayerWeapon(char*);
 
 /* ADDRESS: GOLD 0x00524940 */
 /* ADDRESS: GOLDTL 0x00529800 */
@@ -3902,7 +3902,7 @@ int d2_GetEntityGearIcons(char* entity, int* out)
 			}
 		}
 	}
-	p = gm_GetEquippedCombatGear(entity);
+	p = cmb_GetPlayerWeapon(entity);
 	if (p != 0 && *p != 0) {
 		out[n++] = *p + 0xdf;
 	}
@@ -13696,7 +13696,7 @@ void cut_PlayHitReaction(char* o)
 
 	d3_ScheduleActionTimer(o, 0, 0);
 	*(int*) (o + 0x24) += -40 - gm_RandomMod(60);
-	if (cut_HandleUnitDefeat(o) == 0) {
+	if (cmb_PlayerDead(o) == 0) {
 		((void (*)(int, int, float, float, float, float))
 			 d3t_PartCreateBlut)(*(int*) (*(char**) (o + 0x184) + 0x34), 0x40, 0.25f, 0.1f, 0.14f, 55.0f);
 		if (*(int*) (*(char**) (o + 0x184) + 0x128) == 0) {
@@ -13707,7 +13707,7 @@ void cut_PlayHitReaction(char* o)
 
 /* --- gm_HandleCannonAimInput.c --- */
 
-int cut_UpdateActiveBombs(void);
+int cmb_UpdateBombs(void);
 /* removed conflicting: void sb_PlayByName(int, char*, int, int, int, int, int); */
 char d3sm_Screen2SuperMap(int, int, int, int*, int*);
 char d3sm_SuperMap23D(int, int, int, char*);
@@ -13721,7 +13721,7 @@ void gm_HandleCannonAimInput(void)
 	char buf[16];
 	int p;
 
-	cut_UpdateActiveBombs();
+	cmb_UpdateBombs();
 	if ((*(char*) ((char*) control_QueueBuffers.ctr_KeyDown + 0x36)) != 0) {
 		d2_CursorStateId = 0x21;
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x18)) != 0) {
@@ -14662,7 +14662,7 @@ int main_RunFrameLoop(int handler_fn, unsigned int flags)
 				}
 			}
 			if (flags & 0x80000) {
-				d2_DrawCameraPanArrows();
+				cmb_ShowPannings();
 			}
 			else if (sv_SelectedBuilding != 0 || d2_InteriorBuilding != 0) {
 				d2_DrawCameraScrollArrows();
@@ -14709,7 +14709,7 @@ int main_RunFrameLoop(int handler_fn, unsigned int flags)
 			}
 		}
 		if (flags & 0x80000) {
-			d2_DrawCameraPanArrows();
+			cmb_ShowPannings();
 		}
 		else if ((flags & 8) && (sv_SelectedBuilding != 0 || d2_InteriorBuilding != 0)) {
 			d2_DrawCameraScrollArrows();

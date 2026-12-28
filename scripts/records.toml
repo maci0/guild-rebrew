@@ -255,9 +255,9 @@ seed_params = [
     "d2_ShowGiftDialog:1",
     "d2_ShowPersonTooltip:0",
     "d2_ShowSpielerInfoDialog:0",
-    "d3_FindNearestConquerNode:0",
-    "d3_FindNearestEnemyWare:0",
-    "d3_FindNearestEscapeNode:0",
+    "cmb_GetBestConquerField:0",
+    "cmb_GetBestGood:0",
+    "cmb_GetNearestEscape:0",
     "gm_ApplyAssassinDamage:0",
     "gm_ApplyAssassinDamage:1",
     "lr_Exec:0",
@@ -544,7 +544,7 @@ table_struct_types = [
     "LinkedNode",
 ]
 producer_functions = [
-    "gm_FindEntityActiveItem",
+    "cmb_GetPlayerWeaponObject",
     "gm_FindPublicTreasury",
     "gm_FindCityItemHolder",
     "gm_FindBuildingPrimarySlot",
@@ -695,8 +695,8 @@ tables = [
 table_addrs = []
 table_struct_types = []
 producer_functions = [
-    "gm_LookupWeaponSpec",
-    "gm_GetEquippedCombatGear",
+    "cmb_GetWeaponDesc",
+    "cmb_GetPlayerWeapon",
 ]
 
 [records.weapon_spec.field_records]

@@ -361,7 +361,7 @@
     "reason": "Produces count world points near a position by picking random supermap cells within plus or minus 4 and snapping each to a walkable cell, falling back to the start cell."
   },
   {
-    "functions": ["ch_HideAttachedCharacter"],
+    "functions": ["cmb_EscapeCallback"],
     "verdict": "stateless",
     "reason": "Completion callback that hides the character model of the entity's linked record at +0x17c."
   },
@@ -687,7 +687,7 @@
     "reason": "Stores the entity named in the request as cut_CombatCancelledEntity, which ends the battle frame loop, and shows banner text 0x11b7 with its name."
   },
   {
-    "functions": ["cut_CleanupCombatScene"],
+    "functions": ["cmb_Done"],
     "verdict": "part-of",
     "machine": "cut-combat-cutscene",
     "reason": "End of a shown fight: fades out, frees the move marker, all weapon and voice sample banks and the fighter objects, writes the fighters' health back to their entities on the host, destroys their characters, resets camera and sky, then runs the common cutscene cleanup and restores music volume."
@@ -834,7 +834,7 @@
     "reason": "Freezes the world for a cutscene: pauses the game clock timer callback and the animation of every character not already paused."
   },
   {
-    "functions": ["cut_PlaceCombatTeamAtDummies"],
+    "functions": ["cmb_StartFormation"],
     "verdict": "part-of",
     "machine": "cut-combat-cutscene",
     "reason": "Places up to 16 fighters of one party on the arena's dummy_<team>_FERN or _NAHK objects (ranged or melee by weapon), snapped to a walkable cell and turned to the dummy's heading."
@@ -863,10 +863,10 @@
     "reason": "Sells the goods of up to three raided carts (scaled, at least 1 each) into the target building or the market, pays the attacker half the value when there is no building, adds the total to the defender's record and returns it as the plundered amount."
   },
   {
-    "functions": ["cut_QueueHideCharacter"],
+    "functions": ["cmb_ActEscapeDisappear"],
     "verdict": "part-of",
     "machine": "cm-ex-dispatch-cutscene-action",
-    "reason": "Cutscene command step that queues a level 5 animation action (kind 0x2e) on the fighter's character with ch_HideAttachedCharacter as completion callback, so the fighter vanishes when the clip ends."
+    "reason": "Cutscene command step that queues a level 5 animation action (kind 0x2e) on the fighter's character with cmb_EscapeCallback as completion callback, so the fighter vanishes when the clip ends."
   },
   {
     "functions": ["cut_rndfloat"],
@@ -926,7 +926,7 @@
     "reason": "Claims a free slot of the 32 bomb throw slots, creates the ob_BOMBE model above the thrower and starts a four-key arc animation to the target cell, storing object, animation handle and target cell in the slot."
   },
   {
-    "functions": ["cut_SpawnCombatActor"],
+    "functions": ["cmb_CopyPlayer"],
     "verdict": "part-of",
     "machine": "cut-battle-arena-setup",
     "reason": "Copies a fighter's entity record into a free entry of the 32-entry small entity table, spawns its character, marks it as fighter, attaches its gear, scales it by weapon size, names it cmb_<id> and refills its ammunition (6 or 15)."
@@ -997,10 +997,10 @@
     "machine": "cut-birth-cutscene"
   },
   {
-    "functions": ["cut_CollectGroundItem", "cut_HandleUnitDefeat", "d3_GetObjectEntity"],
+    "functions": ["cut_CollectGroundItem", "cmb_PlayerDead", "d3_GetObjectEntity"],
     "verdict": "part-of",
     "machine": "cut-combat-winner",
-    "reason": "cut_HandleUnitDefeat: below 5 percent health a fighter falls (death-fall action, scream), loses its can-fight byte +8 that the winner check tests, gets a random final health and drops the carried goods (+0x1ac) to the attacker's side; cut_CollectGroundItem hands a ground item to a fighter as carried loot and hides it."
+    "reason": "cmb_PlayerDead: below 5 percent health a fighter falls (death-fall action, scream), loses its can-fight byte +8 that the winner check tests, gets a random final health and drops the carried goods (+0x1ac) to the attacker's side; cut_CollectGroundItem hands a ground item to a fighter as carried loot and hides it."
   },
   {
     "functions": ["d2_ShowMedicusDialog"],

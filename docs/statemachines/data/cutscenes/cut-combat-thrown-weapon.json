@@ -8,13 +8,13 @@
   "summary": "Last step of a throw. A bomb or a pot grenade appears in the world and the host takes one piece from the thrower's stock.",
   "sources": [
     {
-      "function": "cut_FinishBombThrow",
+      "function": "cmb_AttackBombCallback",
       "module": "GOLDTL",
       "va": "0x004d4d80",
       "basis": "source"
     },
     {
-      "function": "cut_FinishPotThrow",
+      "function": "cmb_AttackGranatCallback",
       "module": "GOLDTL",
       "va": "0x004d4e30",
       "basis": "source"
@@ -82,11 +82,11 @@
         "stock = stock - 1"
       ],
       "calls": [
-        "gm_FindEntityActiveItem",
+        "cmb_GetPlayerWeaponObject",
         "cm_RequestChangeAttribute",
         "cut_SpawnBombThrow"
       ],
-      "src": "cut_FinishPotThrow:18",
+      "src": "cmb_AttackGranatCallback:18",
       "doc": "The pot grenade leaves the hand and the host counts one less."
     },
     {
@@ -97,7 +97,7 @@
       "calls": [
         "cut_SpawnBombThrow"
       ],
-      "src": "cut_FinishPotThrow:18",
+      "src": "cmb_AttackGranatCallback:18",
       "doc": "The pot grenade leaves the hand."
     },
     {
@@ -111,10 +111,10 @@
       "calls": [
         "d3_SpawnBombObject",
         "sb_PlayByName",
-        "gm_FindEntityActiveItem",
+        "cmb_GetPlayerWeaponObject",
         "cm_RequestChangeAttribute"
       ],
-      "src": "cut_FinishBombThrow:9",
+      "src": "cmb_AttackBombCallback:9",
       "doc": "The bomb is thrown and the host counts one less."
     },
     {
@@ -125,12 +125,12 @@
         "d3_SpawnBombObject",
         "sb_PlayByName"
       ],
-      "src": "cut_FinishBombThrow:9",
+      "src": "cmb_AttackBombCallback:9",
       "doc": "The bomb is thrown."
     }
   ],
   "notes": [
     "What a bomb does afterwards is described in cut-active-bombs.",
-    "The host takes a piece only when the thrower has an active item (gm_FindEntityActiveItem), and for a bomb only when the equipped weapon class (+0x58) is 1 or 2. The bomb throw also plays a sound from cut_BombSampleBank on every machine."
+    "The host takes a piece only when the thrower has an active item (cmb_GetPlayerWeaponObject), and for a bomb only when the equipped weapon class (+0x58) is 1 or 2. The bomb throw also plays a sound from cut_BombSampleBank on every machine."
   ]
 }

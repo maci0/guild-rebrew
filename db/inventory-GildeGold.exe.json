@@ -14122,22 +14122,22 @@
   {
     "va": 5036496,
     "size": 48,
-    "name": "fcn.004cd9d0"
+    "name": "cmb_GetWeaponDesc"
   },
   {
     "va": 5036544,
     "size": 68,
-    "name": "fcn.004cda00"
+    "name": "cmb_GetPlayerWeaponPlayerBar"
   },
   {
     "va": 5036624,
     "size": 105,
-    "name": "fcn.004cda50"
+    "name": "cmb_GetPlayerWeapon"
   },
   {
     "va": 5036736,
     "size": 96,
-    "name": "fcn.004cdac0"
+    "name": "cmb_GetPlayerWeaponObject"
   },
   {
     "va": 5036832,
@@ -14147,7 +14147,7 @@
   {
     "va": 5036928,
     "size": 368,
-    "name": "fcn.004cdb80"
+    "name": "cmb_CheckWeaponUse"
   },
   {
     "va": 5037296,
@@ -14157,7 +14157,7 @@
   {
     "va": 5037600,
     "size": 224,
-    "name": "fcn.004cde20"
+    "name": "cmb_SetPlayerEquipment"
   },
   {
     "va": 5037824,
@@ -14212,7 +14212,7 @@
   {
     "va": 5038848,
     "size": 710,
-    "name": "fcn.004ce300"
+    "name": "cmb_UpdateBombs"
   },
   {
     "va": 5039568,
@@ -14222,7 +14222,7 @@
   {
     "va": 5040176,
     "size": 827,
-    "name": "fcn.004ce830"
+    "name": "cmb_UpdateGranats"
   },
   {
     "va": 5041008,
@@ -14257,7 +14257,7 @@
   {
     "va": 5041696,
     "size": 350,
-    "name": "fcn.004cee20"
+    "name": "cmb_UpdateHitInfos"
   },
   {
     "va": 5042048,
@@ -14282,7 +14282,7 @@
   {
     "va": 5043056,
     "size": 763,
-    "name": "fcn.004cf370"
+    "name": "cmb_ShowPannings"
   },
   {
     "va": 5043824,
@@ -14357,7 +14357,7 @@
   {
     "va": 5048608,
     "size": 267,
-    "name": "fcn.004d0920"
+    "name": "cmb_CopyPlayer"
   },
   {
     "va": 5048880,
@@ -14376,7 +14376,7 @@
   {
     "va": 5048960,
     "size": 539,
-    "name": "fcn.004d0a80",
+    "name": "cmb_CreateEscapeFlagsHelper",
     "extent_history": [
       {
         "old_size": null,
@@ -14410,27 +14410,27 @@
   {
     "va": 5050272,
     "size": 2668,
-    "name": "fcn.004d0fa0"
+    "name": "cmb_Init"
   },
   {
     "va": 5052944,
     "size": 528,
-    "name": "fcn.004d1a10"
+    "name": "cmb_Done"
   },
   {
     "va": 5053472,
     "size": 473,
-    "name": "fcn.004d1c20"
+    "name": "cmb_StartFormation"
   },
   {
     "va": 5053952,
     "size": 173,
-    "name": "fcn.004d1e00"
+    "name": "cmb_Intro"
   },
   {
     "va": 5054128,
     "size": 91,
-    "name": "fcn.004d1eb0"
+    "name": "cmb_Outro"
   },
   {
     "va": 5054224,
@@ -14455,32 +14455,32 @@
   {
     "va": 5055568,
     "size": 50,
-    "name": "fcn.004d2450"
+    "name": "cmb_GetNearestEscapeHelper"
   },
   {
     "va": 5055632,
     "size": 184,
-    "name": "fcn.004d2490"
+    "name": "cmb_GetNearestEscape"
   },
   {
     "va": 5055824,
     "size": 75,
-    "name": "fcn.004d2550"
+    "name": "cmb_GetBestGoodHelper"
   },
   {
     "va": 5055904,
     "size": 170,
-    "name": "fcn.004d25a0"
+    "name": "cmb_GetBestGood"
   },
   {
     "va": 5056080,
     "size": 47,
-    "name": "fcn.004d2650"
+    "name": "cmb_GetBestConquerFieldHelper"
   },
   {
     "va": 5056128,
     "size": 285,
-    "name": "fcn.004d2680"
+    "name": "cmb_GetBestConquerField"
   },
   {
     "va": 5056416,
@@ -14510,12 +14510,12 @@
   {
     "va": 5059328,
     "size": 139,
-    "name": "ch_RunDeathFallAction"
+    "name": "cmb_PlayerDeadCallback"
   },
   {
     "va": 5059472,
     "size": 447,
-    "name": "fcn.004d3390",
+    "name": "cmb_PlayerDead",
     "extent_history": [
       {
         "old_size": 1696,
@@ -14529,7 +14529,7 @@
   {
     "va": 5059920,
     "size": 1070,
-    "name": "fcn.004d3550",
+    "name": "cmb_AttackCallback",
     "extent_history": [
       {
         "old_size": null,
@@ -14543,7 +14543,7 @@
   {
     "va": 5060992,
     "size": 170,
-    "name": "fcn.004d3980",
+    "name": "cmb_AttackBombCallback",
     "extent_history": [
       {
         "old_size": null,
@@ -14557,12 +14557,12 @@
   {
     "va": 5061168,
     "size": 136,
-    "name": "fcn.004d3a30"
+    "name": "cmb_AttackGranatCallback"
   },
   {
     "va": 5061312,
     "size": 28,
-    "name": "fcn.004d3ac0"
+    "name": "cmb_EscapeCallback"
   },
   {
     "va": 5061344,
@@ -14602,12 +14602,12 @@
   {
     "va": 5064000,
     "size": 2086,
-    "name": "fcn.004d4540"
+    "name": "cmb_Begin"
   },
   {
     "va": 5066096,
     "size": 4915,
-    "name": "fcn.004d4d70"
+    "name": "cmb_Finished"
   },
   {
     "va": 5071024,
@@ -14642,7 +14642,7 @@
   {
     "va": 5073824,
     "size": 949,
-    "name": "fcn.004d6ba0"
+    "name": "cmb_ActAttack"
   },
   {
     "va": 5074784,
@@ -14652,12 +14652,12 @@
   {
     "va": 5074832,
     "size": 103,
-    "name": "fcn.004d6f90"
+    "name": "cmb_ActEscapeDisappear"
   },
   {
     "va": 5074944,
     "size": 145,
-    "name": "fcn.004d7000"
+    "name": "cmb_ActRobTakeGood"
   },
   {
     "va": 5075104,
@@ -14672,7 +14672,7 @@
   {
     "va": 5075344,
     "size": 454,
-    "name": "fcn.004d7190"
+    "name": "cmb_ActConquerField"
   },
   {
     "va": 5075808,
@@ -14682,12 +14682,12 @@
   {
     "va": 5076640,
     "size": 4632,
-    "name": "fcn.004d76a0"
+    "name": "cmb_ExecuteCommandsMaster"
   },
   {
     "va": 5081280,
     "size": 584,
-    "name": "fcn.004d88c0"
+    "name": "cmb_CombatLoop"
   },
   {
     "va": 5081872,

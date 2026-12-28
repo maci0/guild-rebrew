@@ -65,7 +65,7 @@ void d2_AddElementToWindow(int, int, int, int);
 int gm_CalcBuildingCost(void*, int);
 /* 0x007746c8 */
 extern GM_RECIPE_ENTRY gm_RecipeTable[37];
-int* gm_LookupWeaponSpec(int);
+int* cmb_GetWeaponDesc(int);
 void d2_PositionControl(D2_COORD, D2_COORD, int);
 float eval_ObjektPreis2Credits(int, int);
 float gm_GetSeasonPrice(int, unsigned char);
@@ -316,7 +316,7 @@ int d2_ShowObjectTooltip(int itemId)
 	float quality;
 	float bonus;
 
-	rec = gm_LookupWeaponSpec(itemId);
+	rec = cmb_GetWeaponDesc(itemId);
 	def = lpObjektePROT + itemId * 0x41;
 	if (rec != 0 && *rec != 0) {
 		win = d2_LoadForm(0, 0, "ToolTip\\ToolTip_Objekte_Waffen");

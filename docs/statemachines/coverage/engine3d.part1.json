@@ -30,7 +30,7 @@
     "machine": "cut-start-scene-cutscene"
   },
   {
-    "functions": ["cut_UpdateActiveBombs"],
+    "functions": ["cmb_UpdateBombs"],
     "verdict": "machine",
     "machine": "cut-active-bombs"
   },

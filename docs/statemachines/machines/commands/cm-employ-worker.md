@@ -73,8 +73,8 @@ stateDiagram-v2
 | 4 | Pick or create the worker | automatic | `reusable` | Adjust tool object | An existing unemployed townsman takes the job. |  |  | `cm_ClientExEmployWorker:54` |
 | 5 | Pick or create the worker | automatic | `!create_ok` | No citizen, returns 2 | A new townsman was needed and could not be created. | `ret = 2` |  | `cm_ClientExEmployWorker:52` |
 | 6 | Pick or create the worker | automatic |  | Adjust tool object | A new townsman is created for the job. |  | `sim_CreateCitizen` | `cm_ClientExEmployWorker:36` |
-| 7 | Adjust tool object | automatic | `tool_role && !has_tool` | Tool object 0x154 allocated | The role is one of the six that carry a tool. |  | `gm_AllocObjekt` `ch_UpdateHeldObjectAttachment` | `cm_ClientExEmployWorker:95` |
-| 8 | Adjust tool object | automatic | `!tool_role && has_tool` | Held tool object removed | The job needs no tool, so the tool from the earlier job is taken from the worker. |  | `gm_SubObjekt` `ch_UpdateHeldObjectAttachment` | `cm_ClientExEmployWorker:102` |
+| 7 | Adjust tool object | automatic | `tool_role && !has_tool` | Tool object 0x154 allocated | The role is one of the six that carry a tool. |  | `gm_AllocObjekt` `cmb_SetPlayerEquipment` | `cm_ClientExEmployWorker:95` |
+| 8 | Adjust tool object | automatic | `!tool_role && has_tool` | Held tool object removed | The job needs no tool, so the tool from the earlier job is taken from the worker. |  | `gm_SubObjekt` `cmb_SetPlayerEquipment` | `cm_ClientExEmployWorker:102` |
 | 9 | Adjust tool object | automatic |  | Tool unchanged | The worker already has the right tool, or needs none and has none. |  |  | `cm_ClientExEmployWorker:106` |
 | 10 | Tool object 0x154 allocated | return |  | Worker attached, status 1 | The worker is bound to the workplace. | `ret = 0` | `sim_SetResidence` `ahm_ResetEntityState` | `cm_ClientExEmployWorker:106` |
 | 11 | Held tool object removed | return |  | Worker attached, status 1 | The worker is bound to the workplace. | `ret = 0` | `sim_SetResidence` `ahm_ResetEntityState` | `cm_ClientExEmployWorker:106` |
@@ -100,7 +100,7 @@ stateDiagram-v2
 | `reusable` | input | bool | 0 |  | The worker id resolves to a character whose workplace pointer +0x16c is 0. |
 | `create_ok` | input | bool | 1 |  | sim_CreateCitizen succeeded. |
 | `tool_role` | input | bool | 0 |  | Role is 1, 2, 0xf, 0x10, 0x13 or 0x14. |
-| `has_tool` | input | bool | 0 |  | gm_GetEquippedCombatGear reports a held tool object. |
+| `has_tool` | input | bool | 0 |  | cmb_GetPlayerWeapon reports a held tool object. |
 | `ret` | output | int | 0 |  | Return value. |
 
 ## Sources

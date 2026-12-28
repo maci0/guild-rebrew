@@ -404,7 +404,7 @@ void cm_AppendPacketFieldValue(int, int, int, char*);
 void cm_RequestChangeAttribute(void);
 int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 int amt_GetAmtInstByType(int, void*);
-WEAPON_SPEC* gm_LookupWeaponSpec(int);
+WEAPON_SPEC* cmb_GetWeaponDesc(int);
 float eval_ObjektPreis2Credits(int, int);
 int hst_ParseDate(int key, int flags, int* out, char* text);
 void d2_SetOverlayAnimation(int, int);
@@ -3179,7 +3179,7 @@ int hexc_Nachfrage(int unused1, int unused2, char* argumentText)
 					if (((MARKET_STOCK_SLOT*) row)->active == 0) {
 						continue;
 					}
-					p = gm_LookupWeaponSpec(((MARKET_STOCK_SLOT*) row)->objekt_id);
+					p = cmb_GetWeaponDesc(((MARKET_STOCK_SLOT*) row)->objekt_id);
 					if (p == 0 || p->f_0 == 0) {
 						continue;
 					}

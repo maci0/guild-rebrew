@@ -4,7 +4,7 @@ Generated from [`data/audio/music-override.json`](../../data/audio/music-overrid
 
 [Atlas](../../README.md) / [audio](README.md) / [All systems of the game](../app/game-systems.md) / [Sound and music overview](audio-overview.md) / [Background music scheduler](music-scheduler.md)
 
-msx_OverrideMusicTrack replaces the background music with a fixed track or ducks the master volume, and switches the 3D ambient sound off. msx_RestoreMusicVolume ends the override. cut_RunGfxCutscene and cut_CleanupCombatScene are the callers found.
+msx_OverrideMusicTrack replaces the background music with a fixed track or ducks the master volume, and switches the 3D ambient sound off. msx_RestoreMusicVolume ends the override. cmb_Intro and cmb_Done are the callers found.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/music-override)
 

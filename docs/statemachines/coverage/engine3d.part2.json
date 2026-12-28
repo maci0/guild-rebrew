@@ -329,7 +329,7 @@
     "reason": "Child light refresh in the last stage of GOLD relighting."
   },
   {
-    "functions": ["d3_UpdateConquerFlag"],
+    "functions": ["cmb_ActConquerField"],
     "verdict": "machine",
     "machine": "d3-conquer-flag"
   },
@@ -376,7 +376,7 @@
     "reason": "Primary source of d3-lightning-flash. Also a source of d3-sun-rays-fade."
   },
   {
-    "functions": ["d3_UpdateMineExplosions"],
+    "functions": ["cmb_UpdateGranats"],
     "verdict": "machine",
     "machine": "d3-mine-explosion"
   },

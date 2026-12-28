@@ -56,7 +56,7 @@
       "basis": "native"
     },
     {
-      "function": "ch_UpdateHeldObjectAttachment",
+      "function": "cmb_SetPlayerEquipment",
       "module": "GOLDTL",
       "va": "0x004ce9e0",
       "basis": "source"

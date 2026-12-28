@@ -4369,7 +4369,7 @@ int ls_LoadCharacter(void* stream)
 					if (*(char**) ((char*) u + 0x17c) != 0) {
 						*((char*) u + 0x180) = **(char**) ((char*) u + 0x17c);
 					}
-					ch_UpdateHeldObjectAttachment((char*) u);
+					cmb_SetPlayerEquipment((char*) u);
 				}
 				else if (*(unsigned int**) (rec + 0x12c) != 0) {
 					init_RegisterObject(*(char**) (rec + 0x34), (unsigned char*) u, 1);

@@ -48,9 +48,9 @@ stateDiagram-v2
 | 1 | No waiting | settle |  | No waiting | The fight is already lost, so nobody waits. |  |  | `cut_RunBattleFrameLoop:8` |
 | 2 | No waiting | wait |  | Waiting a fixed time | A pause of fixed length begins. | `left = duration` |  | `cut_RunCombatTickLoop:5` |
 | 3 | Waiting for quiet | frame | `busy == 0 \|\| cancelled` | No waiting | Everything has come to rest, or a side gave up. |  |  | `cut_RunBattleFrameLoop:28` |
-| 4 | Waiting for quiet | frame |  | Waiting for quiet | Something still moves or burns. |  | `main_RunFrameLoop` `d3_UpdateCameraAtScreenEdges` `gm_LookupEntityRecordIn32SlotTable` `cut_UpdateActiveBombs` `d3_UpdateMineExplosions` `cut_UpdateCombatEffects` | `cut_RunBattleFrameLoop:21` |
+| 4 | Waiting for quiet | frame |  | Waiting for quiet | Something still moves or burns. |  | `main_RunFrameLoop` `d3_UpdateCameraAtScreenEdges` `gm_LookupEntityRecordIn32SlotTable` `cmb_UpdateBombs` `cmb_UpdateGranats` `cut_UpdateCombatEffects` | `cut_RunBattleFrameLoop:21` |
 | 5 | Waiting a fixed time | frame | `left <= 1` | No waiting | The time is over. |  |  | `cut_RunCombatTickLoop:12` |
-| 6 | Waiting a fixed time | frame |  | Waiting a fixed time | Time passes; bombs, pot grenades and battle effects keep updating. | `left = left - 1` | `main_RunFrameLoop` `d3_UpdateCameraAtScreenEdges` `cut_UpdateCombatHoverTarget` `cut_UpdateActiveBombs` `d3_UpdateMineExplosions` `cut_UpdateCombatEffects` | `cut_RunCombatTickLoop:8` |
+| 6 | Waiting a fixed time | frame |  | Waiting a fixed time | Time passes; bombs, pot grenades and battle effects keep updating. | `left = left - 1` | `main_RunFrameLoop` `d3_UpdateCameraAtScreenEdges` `cut_UpdateCombatHoverTarget` `cmb_UpdateBombs` `cmb_UpdateGranats` `cut_UpdateCombatEffects` | `cut_RunCombatTickLoop:8` |
 | 7 | Waiting a fixed time | right-click |  | No waiting | The player skips the rest of the pause. |  |  | `cut_RunCombatTickLoop:12` |
 
 ## Events

@@ -37,7 +37,7 @@ void ch_WalkOnPathRC(char* obj);
 /* Client-only callers; declared in server sources these move server code. */
 #ifndef REBREW_SERVER
 void ch_ActSetVisible(char* a);
-void ch_HideAttachedCharacter(char* entity);
+void cmb_EscapeCallback(char* entity);
 #endif
 
 #endif

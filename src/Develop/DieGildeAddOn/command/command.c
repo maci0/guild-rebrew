@@ -574,7 +574,7 @@ void gm_SubObjectNoKill(unsigned int, unsigned int, unsigned int);
 int gm_RemoveLinkedNodeById(int*, int);
 char* sim_CreateCitizen(char, unsigned int, int, unsigned char, unsigned char, unsigned short*);
 ushort* sim_StartEntityQueryByType(uchar*);
-int* gm_GetEquippedCombatGear(int);
+int* cmb_GetPlayerWeapon(int);
 int sim_SetResidence(char*, char*);
 int ahm_ResetEntityState(char*);
 extern int gm_eval_SlotVoll(char*, int, int);
@@ -12706,17 +12706,17 @@ int cm_ClientExEmployWorker(CM_EMPLOY_WORKER_CMD* cmd, char* result)
 	worker_role_id = cmd->role_id;
 	if (worker_role_id == '\x02' || worker_role_id == '\x01' || worker_role_id == '\x10' || worker_role_id == '\x0f' ||
 		worker_role_id == '\x14' || worker_role_id == '\x13') {
-		building_type_ptr = gm_GetEquippedCombatGear((int) (char*) citizen_entity);
+		building_type_ptr = cmb_GetPlayerWeapon((int) (char*) citizen_entity);
 		if (*building_type_ptr == 0) {
 			gm_AllocObjekt(citizen_entity->entity_id.s32, 0x154, 1);
-			ch_UpdateHeldObjectAttachment((char*) citizen_entity);
+			cmb_SetPlayerEquipment((char*) citizen_entity);
 		}
 	}
 	else {
-		building_type_ptr = gm_GetEquippedCombatGear((int) (char*) citizen_entity);
+		building_type_ptr = cmb_GetPlayerWeapon((int) (char*) citizen_entity);
 		if (*building_type_ptr != 0) {
 			gm_SubObjekt(citizen_entity->entity_id.s32, (uint) *building_type_ptr, 1);
-			ch_UpdateHeldObjectAttachment((char*) citizen_entity);
+			cmb_SetPlayerEquipment((char*) citizen_entity);
 		}
 	}
 	citizen_entity->home_building.u16p = building_entity;
@@ -13068,13 +13068,13 @@ int cm_ExEmployWorker(int cmd, char* result)
 	worker_role_id = *(char*) (cmd + 0x1d);
 	if (worker_role_id == '\x02' || worker_role_id == '\x01' || worker_role_id == '\x10' || worker_role_id == '\x0f' ||
 		worker_role_id == '\x14' || worker_role_id == '\x13') {
-		building_type_ptr = gm_GetEquippedCombatGear((int) citizen_entity);
+		building_type_ptr = cmb_GetPlayerWeapon((int) citizen_entity);
 		if (*building_type_ptr == 0) {
 			gm_AllocObjekt(*(int*) (citizen_entity + 4), 0x154, 1);
 		}
 	}
 	else {
-		building_type_ptr = gm_GetEquippedCombatGear((int) citizen_entity);
+		building_type_ptr = cmb_GetPlayerWeapon((int) citizen_entity);
 		if (*building_type_ptr != 0) {
 			gm_SubObjekt(*(int*) (citizen_entity + 4), (uint) *building_type_ptr, 1);
 		}
@@ -13379,9 +13379,7 @@ int cm_ExAllocCharacter(unsigned char* request, char* response)
 			request[0x21],
 			1
 		);
-		ch_UpdateHeldObjectAttachment(
-			(char*) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[id]
-		);
+		cmb_SetPlayerEquipment((char*) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[id]);
 	}
 	cm_LastEntityId = (*&((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[id].entity_id);
 	if (response != 0) {
@@ -14100,7 +14098,7 @@ int cm_ExDispatchCutsceneAction(unsigned char* command, char* result)
 				(float*) (command + 0x25),
 				*(int*) (command + 0x31)
 			);
-			cut_StartCombatAttack((int*) (command + 0x35));
+			cmb_ActAttack((int*) (command + 0x35));
 		}
 		break;
 	case cm_CUT_CANCEL_ENTITY_ACTION_QUEUE:
@@ -14116,12 +14114,12 @@ int cm_ExDispatchCutsceneAction(unsigned char* command, char* result)
 		break;
 	case cm_CUT_QUEUE_HIDE_CHARACTER:
 		if (e[8] != 0) {
-			cut_QueueHideCharacter((int*) (command + 0x35));
+			cmb_ActEscapeDisappear((int*) (command + 0x35));
 		}
 		break;
 	case cm_CUT_START_GROUND_COLLECT_ACTION:
 		if (e[8] != 0) {
-			gm_StartGroundCollectAction((int*) (command + 0x35));
+			cmb_ActRobTakeGood((int*) (command + 0x35));
 		}
 		break;
 	case cm_CUT_START_GROUND_PICKUP_ANIMATION:
@@ -14140,7 +14138,7 @@ int cm_ExDispatchCutsceneAction(unsigned char* command, char* result)
 				(float*) (command + 0x25),
 				*(int*) (command + 0x31)
 			);
-			d3_UpdateConquerFlag((int*) (command + 0x35));
+			cmb_ActConquerField((int*) (command + 0x35));
 		}
 		break;
 	}

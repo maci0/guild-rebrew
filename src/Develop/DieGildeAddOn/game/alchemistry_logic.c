@@ -142,7 +142,7 @@ int gm_LookupEntityRecordById(int);
 void gm_KillSpieler(int index, int param);
 void* gm_fn_Objekt(void);
 extern unsigned char ahm_AvatarTable[];
-int* gm_LookupWeaponSpec(int);
+int* cmb_GetWeaponDesc(int);
 
 #if !defined(REBREW_SERVER)
 extern ALCHEMY_PLAYER_PROTOTYPE* ahm_PlayerPrototypes;

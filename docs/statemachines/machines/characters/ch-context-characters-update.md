@@ -51,13 +51,13 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Between calls | update | `local_is_active && period_tick` | Step the +8 counters | The local player is the active one and the period has come round, so the countdowns are stepped first. |  |  | `0x004cf023` |
 | 1 | Between calls | update |  | Gear 0x172 visibility | No countdown step is due, so the pass starts directly with the characters. |  |  | `0x004cf0d4` |
-| 2 | Step the +8 counters | next |  | Gear 0x172 visibility | The countdowns are stepped and the per character pass begins. |  | `gm_LookupWeaponSpec` `cut_rnd` `cm_RequestFightPoisonDamage` | `0x004cf0a7` |
-| 3 | Gear 0x172 visibility | next |  | Turn toward target | The gear effect of this character is settled and the pass looks at its target. | `turned = 0` | `gm_GetEquippedCombatGear` `gm_GetEntityControlMask` `d3_SetObjectTreeVisible` `d3_ChangeObjectTransparency` | `0x004cf260` |
+| 2 | Step the +8 counters | next |  | Gear 0x172 visibility | The countdowns are stepped and the per character pass begins. |  | `cmb_GetWeaponDesc` `cut_rnd` `cm_RequestFightPoisonDamage` | `0x004cf0a7` |
+| 3 | Gear 0x172 visibility | next |  | Turn toward target | The gear effect of this character is settled and the pass looks at its target. | `turned = 0` | `cmb_GetPlayerWeapon` `gm_GetEntityControlMask` `d3_SetObjectTreeVisible` `d3_ChangeObjectTransparency` | `0x004cf260` |
 | 4 | Turn toward target | next | `more_chars && has_target && !target_close && !walking && yaw_large` | Gear 0x172 visibility | The character stands away from its target and looks elsewhere, so it turns toward it. Then the next character follows. | `turned = 1` | `gm_FindEntitySlot` `gm_LookupEntityRecordIn32SlotTable` `d3_GetYRotationAngle` `d3_SetObjectAngleDirect` | `0x004cf343` |
 | 5 | Turn toward target | next | `more_chars` | Gear 0x172 visibility | The character needs no turn and the next character follows. |  |  | `0x004cf260` |
-| 6 | Turn toward target | next | `has_target && !target_close && !walking && yaw_large` | Floating damage popups | The last character turns toward its target and the pass goes on to the damage numbers. | `turned = 1` | `d3_SetObjectAngleDirect` `d2_UpdateFloatingStatTexts` | `0x004cf343` |
-| 7 | Turn toward target | next |  | Floating damage popups | The last character needs no turn and the pass goes on to the damage numbers. |  | `d2_UpdateFloatingStatTexts` | `0x004cf260` |
-| 8 | Floating damage popups | next |  | Between calls | d2_UpdateFloatingStatTexts (0x004cee20) is reached by a tail call. |  |  | `0x004cf000` |
+| 6 | Turn toward target | next | `has_target && !target_close && !walking && yaw_large` | Floating damage popups | The last character turns toward its target and the pass goes on to the damage numbers. | `turned = 1` | `d3_SetObjectAngleDirect` `cmb_UpdateHitInfos` | `0x004cf343` |
+| 7 | Turn toward target | next |  | Floating damage popups | The last character needs no turn and the pass goes on to the damage numbers. |  | `cmb_UpdateHitInfos` | `0x004cf260` |
+| 8 | Floating damage popups | next |  | Between calls | cmb_UpdateHitInfos (0x004cee20) is reached by a tail call. |  |  | `0x004cf000` |
 
 ## Events
 
@@ -93,6 +93,6 @@ stateDiagram-v2
 
 ## Notes
 
-- The feature is not GOLD only. GOLDTL cut_UpdateCombatEffects (0x004d0070, 877 bytes) has the same instruction sequence and callees, with a tail call to d2_UpdateFloatingStatTexts. GOLDDETL has it at 0x004bd360 (877 bytes, not compared). The cutscenes slice documents that body as cut-combat-poison-countdown and cut-combat-cloak-visibility.
+- The feature is not GOLD only. GOLDTL cut_UpdateCombatEffects (0x004d0070, 877 bytes) has the same instruction sequence and callees, with a tail call to cmb_UpdateHitInfos. GOLDDETL has it at 0x004bd360 (877 bytes, not compared). The cutscenes slice documents that body as cut-combat-poison-countdown and cut-combat-cloak-visibility.
 - Native evidence: Europa1400Gold.exe 0x004cf000, 877 bytes, decompiler output plus the call list of the disassembly. Its GOLDTL and GOLDDETL counterpart is cut_UpdateCombatEffects at another address.
 - The table spans 0x007603a0 to 0x00760420 in GOLD, 32 pointers.

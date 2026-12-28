@@ -755,17 +755,17 @@
     "reason": "Resets cut_CombatUnitCount and spawns the combat flag objects at every marker of the battle scene."
   },
   {
-    "functions": ["d3_CollectConquerNode"],
+    "functions": ["cmb_GetBestConquerFieldHelper"],
     "verdict": "stateless",
     "reason": "Scene visitor that appends sp_CONQUER nodes to d3_CollectedNodes for a nearest-node search."
   },
   {
-    "functions": ["d3_CollectEnemyWareNode"],
+    "functions": ["cmb_GetBestGoodHelper"],
     "verdict": "stateless",
     "reason": "Scene visitor that appends WARE_ nodes owned by another entity to d3_CollectedNodes."
   },
   {
-    "functions": ["d3_CollectEscapePointsCallback"],
+    "functions": ["cmb_GetNearestEscapeHelper"],
     "verdict": "stateless",
     "reason": "Scene visitor that appends sp_ESCAPE nodes to a list for the nearest escape point search."
   },

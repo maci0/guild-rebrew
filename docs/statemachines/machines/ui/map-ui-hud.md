@@ -224,7 +224,7 @@ stateDiagram-v2
 | `d2_HandleEntityChooser` | C source | EXACT | GOLDTL `0x00599f90` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 | `d2_OpenEntityStatusPopup` | C source | EXACT | GOLDTL `0x004cfab0` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
 | `d2_RefreshTownView` | native disassembly | EXACT | GOLDTL `0x00527f60` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
-| `d2_UpdateFloatingStatTexts` | C source | EXACT | GOLDTL `0x004cfca0` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
+| `cmb_UpdateHitInfos` | C source | EXACT | GOLDTL `0x004cfca0` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
 | `io_OpenMouseWatch` | C source | EXACT | GOLDTL `0x00475290` | [`d2_mouse.c`](../../../../src/Develop/Units/d2.v1/d2_mouse.c) |
 | `d2_UpdateHudVisibility` | C source | EXACT | GOLDTL `0x005270c0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 | `sv_InfopanelStandard` | C source | EXACT | GOLDTL `0x0052e5a0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |

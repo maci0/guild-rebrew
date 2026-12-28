@@ -22,7 +22,7 @@
       "basis": "source"
     },
     {
-      "function": "d3_UpdateConquerFlag",
+      "function": "cmb_ActConquerField",
       "module": "GOLDTL",
       "va": "0x004d87f0",
       "basis": "native"
@@ -222,7 +222,7 @@
     {
       "id": "d3-conquer-flag",
       "label": "Battle flag point marker",
-      "doc": "In battles a flag point is a scene object named in an order record. d3_UpdateConquerFlag keeps its flag model in step with the unit holding the point: a new holder gets a fresh ub_FLUCHTFLAGGE (Fluchtflagge, escape flag) model with a waving animation and the holder's home building colours; a point without holder loses its flag.",
+      "doc": "In battles a flag point is a scene object named in an order record. cmb_ActConquerField keeps its flag model in step with the unit holding the point: a new holder gets a fresh ub_FLUCHTFLAGGE (Fluchtflagge, escape flag) model with a waving animation and the holder's home building colours; a point without holder loses its flag.",
       "machine": "d3-conquer-flag"
     },
     {

@@ -332,7 +332,7 @@
     "reason": "Computes favor and cost of a banquet in one call."
   },
   {
-    "functions": ["gm_ResolveDuelHit"],
+    "functions": ["cmb_AttackCallback"],
     "verdict": "machine",
     "machine": "duel-hit-resolution",
     "reason": "Primary source of duel-hit-resolution. Also a source of cut-combat-poison-countdown."
@@ -369,7 +369,7 @@
     "reason": "Tears the session down; the app slice machine already covers this step."
   },
   {
-    "functions": ["gm_StartGroundCollectAction"],
+    "functions": ["cmb_ActRobTakeGood"],
     "verdict": "part-of",
     "machine": "loot-carry-phase",
     "reason": "Starts the pick up animation of phase 1."
@@ -501,7 +501,7 @@
     "machine": "owner-building-round-pass"
   },
   {
-    "functions": ["gm_UpdateTaskProgress"],
+    "functions": ["cmb_ExecuteCommandsMaster"],
     "verdict": "machine",
     "machine": "combat-unit-task"
   },

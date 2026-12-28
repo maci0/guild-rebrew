@@ -1290,7 +1290,7 @@ instruction, and edition differences.
 ### [AI entity turn scheduler](machines/ai/ai-entity-turn-scheduler.md)
 
 - The wrap test at ai_StepEntityTurns:68 (cursor == 0x300) can never be true because the loop reduces the cursor modulo 0x300. The hour increment and carry reset behind it are dead code.
-- After each visit an entity simulated here whose field +0x24 is not 0, or any entity with mask 0x3000 at +0x1cc, gets a change of -x + (int)(0.89 x) on +0x24 (ai_StepEntityTurns:56-62), so the field loses 11% of its value per visit. The C struct calls it gold, but +0x24 is an integer health modifier: gm_AgeAndUpdateEntity (RELOC, gm_AgeAndUpdateEntity:216) adds it to the health value +0x1c and the character dies when the sum reaches 0; combat sets it to -(health) - 20 or 10 - health (cut_HandleUnitDefeat:24,28), revival and the death cutscene reset it to 0, and a miracle halves negative values (gm_ApplyMiracleEffect:61). The step is the slow healing of wounds.
+- After each visit an entity simulated here whose field +0x24 is not 0, or any entity with mask 0x3000 at +0x1cc, gets a change of -x + (int)(0.89 x) on +0x24 (ai_StepEntityTurns:56-62), so the field loses 11% of its value per visit. The C struct calls it gold, but +0x24 is an integer health modifier: gm_AgeAndUpdateEntity (RELOC, gm_AgeAndUpdateEntity:216) adds it to the health value +0x1c and the character dies when the sum reaches 0; combat sets it to -(health) - 20 or 10 - health (cmb_PlayerDead:24,28), revival and the death cutscene reset it to 0, and a miracle halves negative values (gm_ApplyMiracleEffect:61). The step is the slow healing of wounds.
 - The debug strings 'Player count: ...' and 'Next Player: %i' are formatted into a local buffer and not shown.
 - ai_DifficultyFactor = gm_DifficultyLevel and ai_DifficultyRate = gm_DifficultyLevel * 0.0625 + 0.5 are written on every call, also at night.
 - ls_SaveGame writes and ls_WaitAndLoadNetSave reads 0x18 bytes starting at ai_NextTurnEntityIndex (ls_SaveGame:23, ls_WaitAndLoadNetSave:38), so the cursor and the neighbouring scheduler state are restored from a save; which fields the 0x18 bytes cover besides the cursor was not checked.
@@ -2540,8 +2540,8 @@ instruction, and edition differences.
 
 ### [Character flag word (+0x8c)](machines/characters/ch-character-flags.md)
 
-- Bit 0x0200 forces the low poly model (ch_Updatelowpoly:18) and bit 0x8000 blocks the idle avoidance walk (ch_Update:46). cut_SpawnCombatActor:34 sets 0x8000. The script command SetLowPoly sets 0x0200 (SetLowPoly:11) and clears it (SetLowPoly:14).
-- Mask 0x0400 is set by d3_UpdateConquerFlag:19 on the character of the entity that conquered a flag; the reconstructed C contains no reader, so its effect is unknown.
+- Bit 0x0200 forces the low poly model (ch_Updatelowpoly:18) and bit 0x8000 blocks the idle avoidance walk (ch_Update:46). cmb_CopyPlayer:34 sets 0x8000. The script command SetLowPoly sets 0x0200 (SetLowPoly:11) and clears it (SetLowPoly:14).
+- Mask 0x0400 is set by cmb_ActConquerField:19 on the character of the entity that conquered a flag; the reconstructed C contains no reader, so its effect is unknown.
 - Other writers outside this slice's candidate list: d2_DispatchDebugHotkey:131 sets 0x1000 on a debug-spawned character, d2_ChooseCharacterModel:189 sets 0x0008 on the model shown in the character choice screen, and ch_WalkOnPathRC:47 clears 0x0008 when that walk starts.
 - Bit 0x0002 is also set and cleared by ch_PlayAni:12,18 and set by ch_ChangeMesh:11, bit 0x0004 by ch_PauseCharacter:14. Those files are outside this slice's candidate list.
 - Bit 0x0008 is set at every walk removal path while ch_SceneDebugSwitch is nonzero: ch_WalkOnPath:32,101,130, ch_WalkOnPathHandlePath:89,166, ch_WalkOnPathAttachAni:29, ch_WalkOnPathInit:48,115, ch_WalkOnPathRC:122,164,175,256.
@@ -2578,14 +2578,14 @@ instruction, and edition differences.
 
 ### [Context character counter (+8)](machines/characters/ch-context-counter-e8.md)
 
-- The feature is not GOLD only. GOLDTL cut_UpdateCombatEffects (0x004d0070, 877 bytes) has the same instruction sequence and callees, with a tail call to d2_UpdateFloatingStatTexts. GOLDDETL has it at 0x004bd360 (877 bytes, not compared). The cutscenes slice documents that body as cut-combat-poison-countdown.
-- The request amount is (rand(spec[6] - spec[5]) + spec[5]) * float at +0x1c of the character * the constant at 0x005ece60, with spec = gm_LookupWeaponSpec(0x16e). The third argument is the new counter value.
+- The feature is not GOLD only. GOLDTL cut_UpdateCombatEffects (0x004d0070, 877 bytes) has the same instruction sequence and callees, with a tail call to cmb_UpdateHitInfos. GOLDDETL has it at 0x004bd360 (877 bytes, not compared). The cutscenes slice documents that body as cut-combat-poison-countdown.
+- The request amount is (rand(spec[6] - spec[5]) + spec[5]) * float at +0x1c of the character * the constant at 0x005ece60, with spec = cmb_GetWeaponDesc(0x16e). The third argument is the new counter value.
 - The counter is the poison countdown: weapon spec 0x16e is the Poison Dagger (A_Obj.dat Giftdolch, text 0xc84 "Poison Dagger"), the hit sets the byte to 4 and each step requests a lifespan reduction.
-- The start value 4 is written when a Poison Dagger (object 0x16e, A_Obj.dat Giftdolch) hit lands: GOLD 0x004d38d9 stores 4 at byte +8 of the hit character right after cmp [esi], 0x16e and pushes text 0x1188 "%1s %1N1 is poisoned!" (Text_K_Kampf.res). The function is gm_ResolveDuelHit (GOLD 0x004d3550, GOLDTL 0x004d4950, gm_ResolveDuelHit:117). No other writer of value 4 was found; the set event keeps any value for the other cases.
+- The start value 4 is written when a Poison Dagger (object 0x16e, A_Obj.dat Giftdolch) hit lands: GOLD 0x004d38d9 stores 4 at byte +8 of the hit character right after cmp [esi], 0x16e and pushes text 0x1188 "%1s %1N1 is poisoned!" (Text_K_Kampf.res). The function is cmb_AttackCallback (GOLD 0x004d3550, GOLDTL 0x004d4950, cmb_AttackCallback:117). No other writer of value 4 was found; the set event keeps any value for the other cases.
 
 ### [Context character update (Gold combat scene)](machines/characters/ch-context-characters-update.md)
 
-- The feature is not GOLD only. GOLDTL cut_UpdateCombatEffects (0x004d0070, 877 bytes) has the same instruction sequence and callees, with a tail call to d2_UpdateFloatingStatTexts. GOLDDETL has it at 0x004bd360 (877 bytes, not compared). The cutscenes slice documents that body as cut-combat-poison-countdown and cut-combat-cloak-visibility.
+- The feature is not GOLD only. GOLDTL cut_UpdateCombatEffects (0x004d0070, 877 bytes) has the same instruction sequence and callees, with a tail call to cmb_UpdateHitInfos. GOLDDETL has it at 0x004bd360 (877 bytes, not compared). The cutscenes slice documents that body as cut-combat-poison-countdown and cut-combat-cloak-visibility.
 - Native evidence: Europa1400Gold.exe 0x004cf000, 877 bytes, decompiler output plus the call list of the disassembly. Its GOLDTL and GOLDDETL counterpart is cut_UpdateCombatEffects at another address.
 - The table spans 0x007603a0 to 0x00760420 in GOLD, 32 pointers.
 
@@ -2617,7 +2617,7 @@ instruction, and edition differences.
 
 ### [Gear 0x172 visibility](machines/characters/ch-context-stealth-visibility.md)
 
-- The feature is not GOLD only. GOLDTL cut_UpdateCombatEffects (0x004d0070, 877 bytes) has the same instruction sequence and callees, with a tail call to d2_UpdateFloatingStatTexts. GOLDDETL has it at 0x004bd360 (877 bytes, not compared). The cutscenes slice documents that body as cut-combat-cloak-visibility.
+- The feature is not GOLD only. GOLDTL cut_UpdateCombatEffects (0x004d0070, 877 bytes) has the same instruction sequence and callees, with a tail call to cmb_UpdateHitInfos. GOLDDETL has it at 0x004bd360 (877 bytes, not compared). The cutscenes slice documents that body as cut-combat-cloak-visibility.
 - In the two visible states mask 2 of the node byte +0x212 is cleared before the transparency call and set again after it (0x004cf141, 0x004cf22b, 0x004cf258).
 - The meaning of gear kind 0x172 is not named in the code.
 
@@ -2787,7 +2787,7 @@ instruction, and edition differences.
 
 - The scan returns 0 at the first pending slot, so a failed slot before a pending one is not reported until everything has finished.
 - Replies can also arrive while the window is still open. The simulator only counts them after the seal.
-- Status 2 is also what several character command handlers write on success (see cm-command-status-slot), so a batch containing such a command ends as -1 although it worked. The callers read here (gm_CreateSetupFamily:30, cut_SetupBattleArena:235) only wait for a nonzero result and do not test for -1.
+- Status 2 is also what several character command handlers write on success (see cm-command-status-slot), so a batch containing such a command ends as -1 although it worked. The callers read here (gm_CreateSetupFamily:30, cmb_Init:235) only wait for a nonzero result and do not test for -1.
 - Calling cm_BeginCommandSync again at any time moves the start; an empty window (start equal to end) or a start above the end makes the scan return 1 at once, since the ticks are compared unsigned.
 
 ### [Building upgrade step (command 0x3a)](machines/commands/cm-building-upgrade-level.md)
@@ -3150,14 +3150,14 @@ instruction, and edition differences.
 ### [Battle arena setup](machines/cutscenes/cut-battle-arena-setup.md)
 
 - Symbol names and roles disagree: cut_CombatDefenderEntity is the party at cutscene +0x34 whose team list is +0xc0, spawns at dummy_OFFENSE_ENTRY and receives the plunder, so it acts as the aggressor. cut_CombatAttackerEntity (+0x38, team list +0x80, dummy_DEFENSE_ENTRY) is the party under attack. The machines call them party one (aggressor) and party two (attacked).
-- Every branch, call and string reference of 0x004d1ff0 was compared with the C body and agrees. The table resets (0x4d2170 to 0x4d21f0: start and end addresses, counts 0x20, 0x400, 0x40, 0x80, 0x10e0, strides 0x14, 0x21c and 0x20), the float constants (1.1 at 0x664ef8 for the arena scale, 1.2 at 0x6629d8, 1.4f at 0x662998 for the damage factor) and the four index formulas of the border loop (0x4d2988 to 0x4d2a1a) were also compared and agree with cut_SetupBattleArena:99-130,219,253,369,358-367.
+- Every branch, call and string reference of 0x004d1ff0 was compared with the C body and agrees. The table resets (0x4d2170 to 0x4d21f0: start and end addresses, counts 0x20, 0x400, 0x40, 0x80, 0x10e0, strides 0x14, 0x21c and 0x20), the float constants (1.1 at 0x664ef8 for the arena scale, 1.2 at 0x6629d8, 1.4f at 0x662998 for the damage factor) and the four index formulas of the border loop (0x4d2988 to 0x4d2a1a) were also compared and agree with cmb_Init:99-130,219,253,369,358-367.
 - Cart entity types 0x134, 0x135 and 0x136 select the small, medium and large cart model.
 - The sample bank globals are named Attacker* for the building at +0x10c and Defender* for the building at +0x14.
 
 ### [Battle screen loop](machines/cutscenes/cut-combat-tactical-loop.md)
 
 - The movement and attack steps of a single fighter are described in combat-unit-task, the frame update in ui-d2-combat-turn-frame.
-- Before the loop the function rolls gm_RandomMod(100) to start ambient track Kampfathmo_1 (roll < 50) or Kampfathmo_2, refreshes the context characters, builds the combat HUD and clears the pause flag (cut_RunTacticalCombat:9-20). A set cut_CombatResolved ends the loop at the top of a frame before the pause key and the picture are handled (cut_RunTacticalCombat:22).
+- Before the loop the function rolls gm_RandomMod(100) to start ambient track Kampfathmo_1 (roll < 50) or Kampfathmo_2, refreshes the context characters, builds the combat HUD and clears the pause flag (cmb_CombatLoop:9-20). A set cut_CombatResolved ends the loop at the top of a frame before the pause key and the picture are handled (cmb_CombatLoop:22).
 - Type 3 registers cut_SkipCombatCutscene as the human handler and no AI handler (cut_Open), so this loop runs only inside a human participant's turn of the second turn round; with cut_DuelTurnCounter 0 the handler calls cut_ResolveSimpleCombat instead (cut_SkipCombatCutscene:3).
 
 ### [Bid of a computer character](machines/cutscenes/cut-auction-ai-bid.md)
@@ -3182,7 +3182,7 @@ instruction, and edition differences.
 - Symbol names and roles disagree: cut_CombatDefenderEntity is the party at cutscene +0x34 whose team list is +0xc0, spawns at dummy_OFFENSE_ENTRY and receives the plunder, so it acts as the aggressor. cut_CombatAttackerEntity (+0x38, team list +0x80, dummy_DEFENSE_ENTRY) is the party under attack. The machines call them party one (aggressor) and party two (attacked).
 - GOLDTL is the documented edition. GOLD and GOLDDETL use other offsets for the arena timer, team dummy tables and the night flag (CUT_*_OFS macros) but the same sequence.
 - In skip mode the second gear wear loop looks up list_a[i] while testing list_b[i] (cut_RunCombatCutscene:147). The function is RELOC in GOLDTL, so this is the shipped behavior.
-- The outro script name cutscenes\kampf\Kampf_outro_flug.esc is the string at 0x68bd78 pushed by cut_RunCombatFlightOutro (0x004d2f23). Texts 0x1144 to 0x1146 were read from the game's text data (Text_K_Kampf keys _K_B2A_EVENT_ANGREIFER_FLUCHT_GELINGT and _MISSLINGT); object 0x116 is the Storage Area (Lagerflaeche_Allgemein) in the object prototype data. The message box is reached only with cut_CombatResolved set and a negative cut_PlunderedAmount for 0x1146; the only negative write in the C (-1, cut_RunCombatStartDialog:288) leaves cut_CombatResolved clear, so no path to 0x1146 was found.
+- The outro script name cutscenes\kampf\Kampf_outro_flug.esc is the string at 0x68bd78 pushed by cmb_Outro (0x004d2f23). Texts 0x1144 to 0x1146 were read from the game's text data (Text_K_Kampf keys _K_B2A_EVENT_ANGREIFER_FLUCHT_GELINGT and _MISSLINGT); object 0x116 is the Storage Area (Lagerflaeche_Allgemein) in the object prototype data. The message box is reached only with cut_CombatResolved set and a negative cut_PlunderedAmount for 0x1146; the only negative write in the C (-1, cmb_Begin:288) leaves cut_CombatResolved clear, so no path to 0x1146 was found.
 - cut_NotifyCombatCutscene (the type 3 check callback that mails both parties) is not modelled here.
 
 ### [Combat gear wear](machines/cutscenes/combat-gear-wear.md)
@@ -3190,17 +3190,17 @@ instruction, and edition differences.
 - The counter update is a packet field delta: the break path adds -wear and the survive path adds 1.
 - On breakage the fought bit 0x20000000 is not cleared, so the next combat end checks the gear again even without a new attack, now with wear 0, which cannot break.
 - gm_RemoveSpecialTableItems sends every inventory item that has a weapon spec away with cm_SendSellObjekt(-1, entity, id, quantity).
-- The message is sent only when gm_GetEquippedCombatGear still returns a spec with a nonzero id at +0; text id is id * 2 + 0x9a8.
+- The message is sent only when cmb_GetPlayerWeapon still returns a spec with a nonzero id at +0; text id is id * 2 + 0x9a8.
 
 ### [Combat intro flight and battle music](machines/cutscenes/cut-gfx-combat-intro.md)
 
-- The matching outro (cut_RunCombatFlightOutro) is a transition of cut-combat-cutscene.
+- The matching outro (cmb_Outro) is a transition of cut-combat-cutscene.
 - Track names are the mp3 symbol names; the files were not opened.
 
 ### [Combat start dialog and escape offer](machines/cutscenes/cut-combat-start-dialog.md)
 
 - Symbol names and roles disagree: cut_CombatDefenderEntity is the party at cutscene +0x34 whose team list is +0xc0, spawns at dummy_OFFENSE_ENTRY and receives the plunder, so it acts as the aggressor. cut_CombatAttackerEntity (+0x38, team list +0x80, dummy_DEFENSE_ENTRY) is the party under attack. The machines call them party one (aggressor) and party two (attacked).
-- The escape page prints 10, 50 and 80 percent of the goods value (cut_RunCombatStartDialog:181) but the third line hands over 90 percent (cut_RunCombatStartDialog:220). Acceptance chances are 1 in 90, 41 in 90 and 81 in 90.
+- The escape page prints 10, 50 and 80 percent of the goods value (cmb_Begin:181) but the third line hands over 90 percent (cmb_Begin:220). Acceptance chances are 1 in 90, 41 in 90 and 81 in 90.
 - After a right click on the escape page the function returns 0 without setting cut_CombatResolved, so the caller still runs the battle round; the model sends this path to the battle state.
 - The return value is ignored by cut_RunCombatCutscene; only cut_CombatResolved and cut_PlunderedAmount are read.
 - Texts 0x112e to 0x1143 were read from the game's text data (Text_K_Kampf, keys _K_B1_EVENT_* for the aggressor and _K_B2A_* for the victim). The victim's choices are worded as leaving goods behind to escape, not as a ransom; 0x1131 and 0x113e name the escort training from 0x1128..0x112c (very poorly .. excellently).
@@ -3279,8 +3279,8 @@ instruction, and edition differences.
 
 ### [One attack of a fighter](machines/cutscenes/cut-combat-attack.md)
 
-- cut_StartCombatAttack:94 reads the weapon record without the null check of cut_StartCombatAttack:29. That cannot crash: gm_GetEquippedCombatGear falls back to gm_LookupWeaponSpec(0), and the static weapon table gm_WeaponSpecs (GOLDTL 0x68b400, ten 0x5c byte entries, written by no code) holds id 0 as its last entry (0x68b734, animation kampf/schlagen1, bare fists). The null branches at cut_StartCombatAttack:29,59 are therefore dead code.
-- Before the weapon is looked at, the target's shown health (+0x24) is set to the host's value p[10] for every attack report, also for a miss or a skipped attack (cut_StartCombatAttack:25-28). Only the host clears the order of a bomb thrower (cut_StartCombatAttack:109).
+- cmb_ActAttack:94 reads the weapon record without the null check of cmb_ActAttack:29. That cannot crash: cmb_GetPlayerWeapon falls back to cmb_GetWeaponDesc(0), and the static weapon table gm_WeaponSpecs (GOLDTL 0x68b400, ten 0x5c byte entries, written by no code) holds id 0 as its last entry (0x68b734, animation kampf/schlagen1, bare fists). The null branches at cmb_ActAttack:29,59 are therefore dead code.
+- Before the weapon is looked at, the target's shown health (+0x24) is set to the host's value p[10] for every attack report, also for a miss or a skipped attack (cmb_ActAttack:25-28). Only the host clears the order of a bomb thrower (cmb_ActAttack:109).
 
 ### [Order by mouse click](machines/cutscenes/cut-combat-order-click.md)
 
@@ -3322,7 +3322,7 @@ instruction, and edition differences.
 ### [Thrown weapon leaves the hand](machines/cutscenes/cut-combat-thrown-weapon.md)
 
 - What a bomb does afterwards is described in cut-active-bombs.
-- The host takes a piece only when the thrower has an active item (gm_FindEntityActiveItem), and for a bomb only when the equipped weapon class (+0x58) is 1 or 2. The bomb throw also plays a sound from cut_BombSampleBank on every machine.
+- The host takes a piece only when the thrower has an active item (cmb_GetPlayerWeaponObject), and for a bomb only when the equipped weapon class (+0x58) is 1 or 2. The bomb throw also plays a sound from cut_BombSampleBank on every machine.
 
 ### [Toby test cutscene](machines/cutscenes/cut-toby-cutscene.md)
 
@@ -3426,7 +3426,7 @@ instruction, and edition differences.
 ### [Battle flag point marker](machines/engine3d/d3-conquer-flag.md)
 
 - GOLD 0x004d7190, GOLDDETL 0x004c54e0. Read from GOLDTL bytes: the point lookup at 0x004d8815, the unit lookup at 0x004d8827, the banner calls at 0x004d884c and 0x004d8856, the owner compare at 0x004d885e, the old flag destroy at 0x004d8875, both object creations at 0x004d88c7 and 0x004d88df, the animation at 0x004d88f9, the texture set at 0x004d8940 and the owner and flag writes at 0x004d8986, 0x004d898c, 0x004d899c and 0x004d89a6.
-- The function also ORs 4 into byte +0x8d of the holder's character instance (0x004d883a) and creates a second scene object with an empty model name (string 0x006b5c60) at the same position and rotation (0x004d88df), stored in d3_CombatFlagObjects[cut_CombatUnitCount] (0x009b9e40 indexed by 0x00772f08, 0x004d88f2) without raising cut_CombatUnitCount. The readers of that table (cut_ResolveCombatWinner, gm_LookupEntityRecordIn32SlotTable) loop only below cut_CombatUnitCount and look for "sp_CONQUER" in the object name, so they never see this entry, and the next d3_SpawnCombatFlagObjects call overwrites it. No reader of the value 4 in byte +0x8d was found by grep over src/Develop for byte and word accesses at +0x8c/+0x8d; access through a bitfield struct was not searched, so the purpose of that bit stays open.
+- The function also ORs 4 into byte +0x8d of the holder's character instance (0x004d883a) and creates a second scene object with an empty model name (string 0x006b5c60) at the same position and rotation (0x004d88df), stored in d3_CombatFlagObjects[cut_CombatUnitCount] (0x009b9e40 indexed by 0x00772f08, 0x004d88f2) without raising cut_CombatUnitCount. The readers of that table (cut_ResolveCombatWinner, gm_LookupEntityRecordIn32SlotTable) loop only below cut_CombatUnitCount and look for "sp_CONQUER" in the object name, so they never see this entry, and the next cmb_CreateEscapeFlagsHelper call overwrites it. No reader of the value 4 in byte +0x8d was found by grep over src/Develop for byte and word accesses at +0x8c/+0x8d; access through a bitfield struct was not searched, so the purpose of that bit stays open.
 - The reading of the record as a flag point held by a unit comes from the names CONQUER_FLAG and FLUCHTFLAGGE and the banner; which battle rule fills the record is not covered by this machine.
 - The animation file is sonstiges/anim_FLUCHTFLAGGE.baf.
 
@@ -3447,7 +3447,7 @@ instruction, and edition differences.
 
 - GOLDDETL twin at 0x00415670. No GOLD address is listed for this callback, although its spawner d3t_PartCreateBlut has one (GOLD 0x00415e90).
 - A drop is killed when its next y is below -10.0 (d3t_PartUpdBlut:33).
-- No writer of the request bit other than d3t_PartCreateBlut was found by grep, so each effect sprays one burst; a new wound creates a new effect (callers cut_ResolveDuelShot:53, cut_TriggerUnitCollapse:7, cut_HandleUnitDefeat:9).
+- No writer of the request bit other than d3t_PartCreateBlut was found by grep, so each effect sprays one burst; a new wound creates a new effect (callers cut_ResolveDuelShot:53, cut_TriggerUnitCollapse:7, cmb_PlayerDead:9).
 
 ### [Bouncing particle system](machines/engine3d/d3-bounce-particle-system.md)
 
@@ -3929,8 +3929,8 @@ instruction, and edition differences.
 
 ### [Pot grenade slot fuse and explosion](machines/engine3d/d3-mine-explosion.md)
 
-- GOLD 0x004ce830, GOLDDETL 0x004bcb90. Read from GOLDTL bytes: the weapon spec lookup at 0x004cf6d1, the fuse test at 0x004cf6f9, the three effect calls at 0x004cf79b, 0x004cf7d4 and 0x004cf7fa, the floor rebuild and relight at 0x004cf842 and 0x004cf84e, the sound at 0x004cf86a, the victim loop with cut_rnd, d3_ScheduleActionTimer, cut_HandleUnitDefeat and ch_PlayAnimation from 0x004cf917 to 0x004cf9a8, and d3_KillObject at 0x004cf9c3.
-- Damage per victim (0x004cf906 to 0x004cf970), with spec the weapon row of gm_LookupWeaponSpec(0x176) (+5 minimum, +6 maximum): n = trunc((cut_rnd(max - min) + min) * (victim +0x1c) * 0.01), damage = trunc(n * (1 - distance * 0.01)) for distances below 100, subtracted from victim +0x24. d3_ScheduleActionTimer gets mode 1 when the victim's +0x16c is cut_CombatDefenderEntity, else 2. There are 32 projectile slots of 16 bytes from 0x009b9ec0 (bound 0x009ba0cc at 0x004cf9d3).
+- GOLD 0x004ce830, GOLDDETL 0x004bcb90. Read from GOLDTL bytes: the weapon spec lookup at 0x004cf6d1, the fuse test at 0x004cf6f9, the three effect calls at 0x004cf79b, 0x004cf7d4 and 0x004cf7fa, the floor rebuild and relight at 0x004cf842 and 0x004cf84e, the sound at 0x004cf86a, the victim loop with cut_rnd, d3_ScheduleActionTimer, cmb_PlayerDead and ch_PlayAnimation from 0x004cf917 to 0x004cf9a8, and d3_KillObject at 0x004cf9c3.
+- Damage per victim (0x004cf906 to 0x004cf970), with spec the weapon row of cmb_GetWeaponDesc(0x176) (+5 minimum, +6 maximum): n = trunc((cut_rnd(max - min) + min) * (victim +0x1c) * 0.01), damage = trunc(n * (1 - distance * 0.01)) for distances below 100, subtracted from victim +0x24. d3_ScheduleActionTimer gets mode 1 when the victim's +0x16c is cut_CombatDefenderEntity, else 2. There are 32 projectile slots of 16 bytes from 0x009b9ec0 (bound 0x009ba0cc at 0x004cf9d3).
 - The rock debris effect it spawns is the creation path of d3-particle-effect-lifecycle.
 - Item 0x176 is the Topfgranate (pot grenade): it follows Bombe (0x174) and Lebenselexir (0x175) in the object prototype file A_Obj.dat, and cut-combat-hover-cursor names it Pot Grenade from the game's text. The maintainer's answer calls it the stink bomb, but the stink bomb is object 0x178 Unkendunk, the building item of timed-object-expiry.
 
@@ -4106,7 +4106,7 @@ instruction, and edition differences.
 
 - ch_GetSupermap is the same logic for the scene at obj+0x88 (ch_GetSupermap:1-36).
 - init_Manual writes scene+0xb0 directly after loading a city, with resolution 0x100 (0x80 for a floor of kind 0x40), so the city map does not go through this lazy path.
-- Other writers of scene+0xb0 for the active scene: cut_CleanupCutscene:37-39 and d2_RunParentProfessionSelection:249-251 free the map with d3sm_Destroy and zero it (ready to none outside the clear event); init_LoadGebaeudeScene:112-115 and init_LoadObjektScene:71-74 free it and rebuild it at once through ch_GetSupermapForUniverse and d3sm_Update; cut_SetupBattleArena:214-216 builds it directly with d3sm_Create when it is 0.
+- Other writers of scene+0xb0 for the active scene: cut_CleanupCutscene:37-39 and d2_RunParentProfessionSelection:249-251 free the map with d3sm_Destroy and zero it (ready to none outside the clear event); init_LoadGebaeudeScene:112-115 and init_LoadObjektScene:71-74 free it and rebuild it at once through ch_GetSupermapForUniverse and d3sm_Update; cmb_Init:214-216 builds it directly with d3sm_Create when it is 0.
 - When the universe flags are exactly 2, flags & ~2 is 0: the scene context is selected and d3_InflateUniverse(0) runs, but the release and the reselection of the previous context are skipped (ch_GetSupermapForUniverse:16-29), so that context stays selected. Whether flags 2 occur was not checked.
 - The free in Gold init_KickGameScenes (0x0050d490) was read from native code only: it walks 0x00fd7c50 in steps of 0x3e0 up to 0x00fe7450, which is scene+0xb0 of every context since d3_Universes is at 0x00fd7ba0, and calls d3sm_Destroy at 0x0050d527.
 
@@ -4146,7 +4146,7 @@ instruction, and edition differences.
 - GOLD 0x00526030, GOLDDETL 0x00514090. Read from GOLDTL bytes: cooldown test at 0x0052aea7 and clear at 0x0052af01, horizontal index 0x00774688 read at 0x0052af2f and 0x0052af48 and written at 0x0052af5a, vertical step 0x0077468c zeroed at 0x0052af5f, read at 0x0052afda and written at 0x0052affb, horizontal index zeroed at 0x0052b002, the four empty view tests (vCmp against zero with tolerance 0.2) and the tail from d3a_DeleteObject at 0x0052b1e3 to the cooldown write at 0x0052b214.
 - A horizontal step clears the vertical step and a vertical step clears the horizontal index, so only the five states shown exist.
 - When the cursor y equals exactly the top or bottom limit the vertical branch leaves the step unchanged, zeroes the horizontal index and replays the glide to the current vertical view, so a left or right view falls back to the main view (d3_UpdateCameraAtScreenEdges:57-69, native 0x0052afed to 0x0052b002). Not modelled.
-- d2_DrawCameraPanArrows and d2_DrawCameraScrollArrows read both indices to draw the edge arrows.
+- cmb_ShowPannings and d2_DrawCameraScrollArrows read both indices to draw the edge arrows.
 - d2_EnterObjektInterior saves both indices, sets them to 0 for the visit and restores them afterwards (d2_EnterObjektInterior:49-141).
 
 ### [Scripted camera animation](machines/engine3d/d3-camera-animation.md)
@@ -4326,7 +4326,7 @@ instruction, and edition differences.
 
 ### [Thrown bomb slot](machines/engine3d/cut-active-bombs.md)
 
-- The GOLDTL C text of cut_UpdateActiveBombs was used.
+- The GOLDTL C text of cmb_UpdateBombs was used.
 - d3_SpawnBombObject returns 0 when all 32 slots are used. The slot table is zeroed in main_InitFrameProfile:5 (seen by grep only).
 - The damage timer argument is 1 when the fighter belongs to the defender's side and 2 otherwise.
 
@@ -4991,8 +4991,8 @@ instruction, and edition differences.
 ### [Loot carry phases](machines/game-rules/loot-carry-phase.md)
 
 - Phase changes are sent with cm_SendCutCommand51 (the whole task record with the new phase byte), not written locally.
-- gm_StartGroundCollectAction (EXACT or RELOC) queues the character action cut_CollectGroundItem with the pickup animation and writes the home building id of the unit into the item. gm_StartGroundPickupAnimation makes the carried object (unit field +0x1ac) visible at the position of the unit and clears the field. Both are reached through the cut command dispatcher cm_ExDispatchCutsceneAction, codes 4 and 5.
-- The marker choice is consistent with the spawn: cut_SetupBattleArena (GoldTL 0x004d1ff0) spawns the units of list +0xc0 at dummy_OFFENSE_ENTRY and sets their +0x16c to 0x00772e9c (cut_CombatDefenderEntity) (0x004d2621..0x004d2635), and the units of list +0x80 at dummy_DEFENSE_ENTRY with 0x00772e98 (cut_CombatAttackerEntity) (0x004d267b..0x004d268f). A unit whose +0x16c is cut_CombatDefenderEntity entered at the OFF side and carries loot to the OFF store. The repository names of the two entity globals read the other way round from the entry markers.
+- cmb_ActRobTakeGood (EXACT or RELOC) queues the character action cut_CollectGroundItem with the pickup animation and writes the home building id of the unit into the item. gm_StartGroundPickupAnimation makes the carried object (unit field +0x1ac) visible at the position of the unit and clears the field. Both are reached through the cut command dispatcher cm_ExDispatchCutsceneAction, codes 4 and 5.
+- The marker choice is consistent with the spawn: cmb_Init (GoldTL 0x004d1ff0) spawns the units of list +0xc0 at dummy_OFFENSE_ENTRY and sets their +0x16c to 0x00772e9c (cut_CombatDefenderEntity) (0x004d2621..0x004d2635), and the units of list +0x80 at dummy_DEFENSE_ENTRY with 0x00772e98 (cut_CombatAttackerEntity) (0x004d267b..0x004d268f). A unit whose +0x16c is cut_CombatDefenderEntity entered at the OFF side and carries loot to the OFF store. The repository names of the two entity globals read the other way round from the entry markers.
 - The native call order of this case and the tolerance of 50.0 were verified in GoldTL (0x004d987c to 0x004d9b11).
 
 ### [Meisterpruefung (master exam) trigger](machines/game-rules/meisterpruefung-trigger.md)
@@ -5010,7 +5010,7 @@ instruction, and edition differences.
 
 ### [Mission deed counter](machines/game-rules/mission-action-counter.md)
 
-- Callers: he_StartDuellChallenge (0xb; despite its name it starts kind 0x45, HE_ERPRESSUNG (blackmail), and counts only a real blackmail of the local player, with +0xb4 = 0, not an interrogation), cut_MainProzess (0x13), d2_ShowCombatEndCutscene for the defender (0x1c), cut_MainHochzeit for both partners (0x28). cm_ExAddStraftat (command.c, GoldTL 0x004c9a10 RELOC, call at 0x004c9a62) passes 0x17 when a new crime entry is added and its offender (source +0x26) is the local player (kind 6).
+- Callers: he_StartDuellChallenge (0xb; despite its name it starts kind 0x45, HE_ERPRESSUNG (blackmail), and counts only a real blackmail of the local player, with +0xb4 = 0, not an interrogation), cut_MainProzess (0x13), cmb_Finished for the defender (0x1c), cut_MainHochzeit for both partners (0x28). cm_ExAddStraftat (command.c, GoldTL 0x004c9a10 RELOC, call at 0x004c9a62) passes 0x17 when a new crime entry is added and its offender (source +0x26) is the local player (kind 6).
 - Named non counting kinds in the source: HAS_THREE_FULLY_EQUIPPED_BUILDINGS, CHECK_SECONDARY_AMOUNT_THRESHOLD, HAS_MIN_ENTITY_GOLD, HAS_THREE_TYPE7_ENTITIES, HAS_THREE_ENTITY_HOLDINGS, HAS_ENTITY_TYPES13_AND_OPTIONAL_OWNERSHIP.
 
 ### [Missions, scripts and debug keys](machines/game-rules/map-game-rules-missions.md)
@@ -5190,7 +5190,7 @@ instruction, and edition differences.
 
 ### [Round counters advance](machines/game-rules/round-counters-advance.md)
 
-- The five history arrays (GoldTL 0x0099f6a0, 0x0099f6e4, 0x0099f728, 0x0099f76c, 0x0099f7b0; the C names g_91b580 and so on are placeholders) hold 17 yearly tax totals each, the newest at the end. During the year the tax functions add to the newest entry when bit 2 of their flag is set: law 9 sim_BillTax (0x004fc6ea), law 0x0a sim_BillGildenSteuer (0x004fc7ea), law 0x0d sim_BillErbschaftSteuer (0x004fc92d), law 0x0c sim_BillZoll (0x004fca51), law 0x0b sim_BillKirchenzehnt (0x004fcb3d). sim_ViewTaxes (0x004fc490) lists the first array by round, and ls_SaveCityStatsAndCrimeGrid and ls_LoadStatsAndCrimeGrid store them. Building field +0x4d sums the money taken by crimes and fights credited to that building: ransom (he_RunLoesegeld:100), robbery (he_RunAngriff:157), burglary (he_RunEinbruch:380), pickpocketing (he_RunTaschendieb:239) and combat loot (d2_ShowCombatEndCutscene:222,426,552).
+- The five history arrays (GoldTL 0x0099f6a0, 0x0099f6e4, 0x0099f728, 0x0099f76c, 0x0099f7b0; the C names g_91b580 and so on are placeholders) hold 17 yearly tax totals each, the newest at the end. During the year the tax functions add to the newest entry when bit 2 of their flag is set: law 9 sim_BillTax (0x004fc6ea), law 0x0a sim_BillGildenSteuer (0x004fc7ea), law 0x0d sim_BillErbschaftSteuer (0x004fc92d), law 0x0c sim_BillZoll (0x004fca51), law 0x0b sim_BillKirchenzehnt (0x004fcb3d). sim_ViewTaxes (0x004fc490) lists the first array by round, and ls_SaveCityStatsAndCrimeGrid and ls_LoadStatsAndCrimeGrid store them. Building field +0x4d sums the money taken by crimes and fights credited to that building: ransom (he_RunLoesegeld:100), robbery (he_RunAngriff:157), burglary (he_RunEinbruch:380), pickpocketing (he_RunTaschendieb:239) and combat loot (cmb_Finished:222,426,552).
 - The building scan at sim_BillTaxes:67-83 fills two local arrays that are never read.
 
 ### [Round pass over the buildings of one owner](machines/game-rules/owner-building-round-pass.md)
@@ -5224,7 +5224,7 @@ instruction, and edition differences.
 
 ### [Tactical combat unit task](machines/game-rules/combat-unit-task.md)
 
-- gm_UpdateTaskProgress: GoldTL 0x004d8d00, 4600 bytes. Verified against the GoldTL native code: the record loop, the dead unit release, the jump table at 0x004d9ef8 (case 1 0x4d8e10, 2 0x4d8ef8, 3 0x4d9771, 4 0x4d9b1e, 5 0x4d8dbb, 6 0x4d987c, 7 0x4d9d85, 8 0x4d9e7e), the command wait at the head of every case, and the bodies of all eight cases with their tolerances, hit roll, damage roll and the 1.25 bonus for special object 0x2b9.
+- cmb_ExecuteCommandsMaster: GoldTL 0x004d8d00, 4600 bytes. Verified against the GoldTL native code: the record loop, the dead unit release, the jump table at 0x004d9ef8 (case 1 0x4d8e10, 2 0x4d8ef8, 3 0x4d9771, 4 0x4d9b1e, 5 0x4d8dbb, 6 0x4d987c, 7 0x4d9d85, 8 0x4d9e7e), the command wait at the head of every case, and the bodies of all eight cases with their tolerances, hit roll, damage roll and the 1.25 bonus for special object 0x2b9.
 - Completion is not a local write: cm_SendUpdateCutsceneEntitySlot sends the unit id and state 0, and the record changes when that command is applied. The timer field keeps the command id so the next tick waits for it.
 - The record of state 5 holds an entity id and is resolved with gm_LookupEntityRecordById; all other states use the 32 slot battle table.
 - cm_SendCutCommand55 codes are named in cutscene_action_ids.h: 1 QUEUE_HIDE_CHARACTER, 2 START_COMBAT_ATTACK, 3 UPDATE_CONQUER_FLAG, 4 START_GROUND_COLLECT_ACTION, 5 START_GROUND_PICKUP_ANIMATION, 6 CANCEL_ENTITY_ACTION_QUEUE, 7 CANCEL_ACTOR_ACTIONS.
@@ -6772,10 +6772,10 @@ instruction, and edition differences.
 ### [Floating stat text over a character](machines/ui/ui-floating-stat-text.md)
 
 - The machine shows one slot. The model keeps the float speed field as an integer count of half units.
-- If d2_CreateShowTxtElement returns -1 the slot stays without an element, still loses 0.5 per update and a new create is tried on the next update; when its speed reaches 0 the code calls d2_DestroyElement(-1) (d2_UpdateFloatingStatTexts:52). The model does not show that failure.
+- If d2_CreateShowTxtElement returns -1 the slot stays without an element, still loses 0.5 per update and a new create is tried on the next update; when its speed reaches 0 the code calls d2_DestroyElement(-1) (cmb_UpdateHitInfos:52). The model does not show that failure.
 - d3_ScheduleActionTimer does nothing when all 16 slots are in use.
-- d2_UpdateFloatingStatTexts: GOLD 0x004cee20, GOLDDE 0x004cee20, GOLDTL 0x004cfca0 and GOLDDETL 0x004bd180. d3_ScheduleActionTimer: GOLD 0x004cedc0, GOLDDE 0x004cedc0, GOLDTL 0x004cfc40 and GOLDDETL 0x004bd120. d3_ClearActionTimers: GOLD 0x004cefa0, GOLDDE 0x004cefa0, GOLDTL 0x004cfe20 and GOLDDETL 0x004bd300.
-- d2_UpdateFloatingStatTexts (GOLD 0x004cee20) is the GOLD version on the same slots. Its unstyled text is "-%i" where the other editions show the plain number.
+- cmb_UpdateHitInfos: GOLD 0x004cee20, GOLDDE 0x004cee20, GOLDTL 0x004cfca0 and GOLDDETL 0x004bd180. d3_ScheduleActionTimer: GOLD 0x004cedc0, GOLDDE 0x004cedc0, GOLDTL 0x004cfc40 and GOLDDETL 0x004bd120. d3_ClearActionTimers: GOLD 0x004cefa0, GOLDDE 0x004cefa0, GOLDTL 0x004cfe20 and GOLDDETL 0x004bd300.
+- cmb_UpdateHitInfos (GOLD 0x004cee20) is the GOLD version on the same slots. Its unstyled text is "-%i" where the other editions show the plain number.
 - d3_ScheduleActionTimer does not write the handle; it relies on the -1 left by expiry or d3_ClearActionTimers. When duration / (owner +0x1c * 0.01) truncates to 0 the slot keeps ticks 0 and stays free although owner, speed and arg were written.
 
 ### [Form slot](machines/ui/ui-d2-form-slot.md)

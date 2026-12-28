@@ -494,7 +494,7 @@
     "reason": "Gold function that finds the dummy_<name> object of a city, spawns a clickable city point model there with pick and lighting flags set and starts its animation; returns the new object."
   },
   {
-    "functions": ["d3_SpawnCombatFlagObjects"],
+    "functions": ["cmb_CreateEscapeFlagsHelper"],
     "verdict": "part-of",
     "machine": "d3-conquer-flag",
     "reason": "Scene visit callback for battle maps: at a dummy_sp_ESCAPE point spawns a waving ub_FLUCHTFLAGGE model named sp_ESCAPE, at a dummy_CONQUER point a ub_CONQUER model named sp_CONQUER_<n>, stores each in d3_CombatFlagObjects and counts it in cut_CombatUnitCount."

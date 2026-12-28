@@ -41,7 +41,7 @@ stateDiagram-v2
 | Cannon aim input |  | normal | Per-call aim handler (GOLDTL 0x00536740) without caller: the GOLDTL program has no call and no stored pointer to it, so the game never runs it. | [Cannon aim input](cannon-aim-input.md) |
 | Cannon shot solution cache |  | normal | gm_ComputeCannonShot works out whether a Kanone (cannon) building can hit a target and stores the firing solution in globals keyed by gunner and building. Every call first invalidates the stored solution; only a call that passes all checks leaves one behind. | [Cannon shot solution cache](cannon-shot-solution.md) |
 | Grid path search |  | normal | pf_DoFindPath finds a walking route for a character on the town path grid. It expands one node from the start side and one from the goal side in turn until the two fronts meet, one side reaches the other end, or a side runs out of nodes. | [Grid path search](grid-path-search.md) |
-| Tactical combat unit task |  | normal | In a tactical battle (building raid, duel of bands) each side has up to 16 unit task records. gm_UpdateTaskProgress steps every record once per battle frame: it waits for the last command of the unit, then walks, attacks, hides, captures the flag or carries loot according to the task state, and reports the task as finished by sending the record back with state 0. | [Tactical combat unit task](combat-unit-task.md) |
+| Tactical combat unit task |  | normal | In a tactical battle (building raid, duel of bands) each side has up to 16 unit task records. cmb_ExecuteCommandsMaster steps every record once per battle frame: it waits for the last command of the unit, then walks, attacks, hides, captures the flag or carries loot according to the task state, and reports the task as finished by sending the record back with state 0. | [Tactical combat unit task](combat-unit-task.md) |
 
 ## Transitions
 
@@ -73,14 +73,14 @@ stateDiagram-v2
 | `gm_HandleCannonAimInput` | C source | EXACT | GOLDTL `0x00536740` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 | `gm_ComputeCannonShot` | C source | EXACT | GOLDTL `0x004a6210` | [`ai_objekte.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_objekte.c) |
 | `pf_DoFindPath` | C source | EXACT | GOLDTL `0x004214c0` | [`pathfind.c`](../../../../src/Develop/Units/pathfind/pathfind.c) |
-| `gm_UpdateTaskProgress` | native disassembly | EXACT | GOLDTL `0x004d8d00` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
+| `cmb_ExecuteCommandsMaster` | native disassembly | EXACT | GOLDTL `0x004d8d00` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
 
 ## Sub-machines
 
 - [Cannon aim input](cannon-aim-input.md): Per-call aim handler (GOLDTL 0x00536740) without caller: the GOLDTL program has no call and no stored pointer to it, so the game never runs it. When called, it updates active bombs; while Right Shift is held it sets the aiming cursor, a left click fires at the character under the mouse and a right click drops a bomb on the ground point there.
 - [Cannon shot solution cache](cannon-shot-solution.md): gm_ComputeCannonShot works out whether a Kanone (cannon) building can hit a target and stores the firing solution in globals keyed by gunner and building. Every call first invalidates the stored solution; only a call that passes all checks leaves one behind.
 - [Grid path search](grid-path-search.md): pf_DoFindPath finds a walking route for a character on the town path grid. It expands one node from the start side and one from the goal side in turn until the two fronts meet, one side reaches the other end, or a side runs out of nodes.
-- [Tactical combat unit task](combat-unit-task.md): In a tactical battle (building raid, duel of bands) each side has up to 16 unit task records. gm_UpdateTaskProgress steps every record once per battle frame: it waits for the last command of the unit, then walks, attacks, hides, captures the flag or carries loot according to the task state, and reports the task as finished by sending the record back with state 0.
+- [Tactical combat unit task](combat-unit-task.md): In a tactical battle (building raid, duel of bands) each side has up to 16 unit task records. cmb_ExecuteCommandsMaster steps every record once per battle frame: it waits for the last command of the unit, then walks, attacks, hides, captures the flag or carries loot according to the task state, and reports the task as finished by sending the record back with state 0.
 
 ## Notes
 

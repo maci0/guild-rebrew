@@ -43,7 +43,7 @@ char d3_ClassifySceneRenderNode(char* node, char* cam);
 #endif
 
 #ifndef REBREW_SERVER
-char d3_CollectEscapePointsCallback(char* name, char** arr);
+char cmb_GetNearestEscapeHelper(char* name, char** arr);
 #endif
 
 #ifndef REBREW_SERVER
@@ -120,5 +120,5 @@ char d3t_CheckName(int scene_object, int search_name);
 int d3fl_ReplaceTexture(char* floor, int name, int idx);
 void d3_SetHighlightMode(unsigned char a);
 void d3_SetTextureRootPath(int path);
-char d3_SpawnCombatFlagObjects(char* dummy);
+char cmb_CreateEscapeFlagsHelper(char* dummy);
 #endif

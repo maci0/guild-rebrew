@@ -53,7 +53,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `acquire` | d3_PreloadStockObject(base, alt) | A caller (for example gm_InitGameSession, cut_SetupBattleArena, the animal model queue) asks for a model by name. |
+| `acquire` | d3_PreloadStockObject(base, alt) | A caller (for example gm_InitGameSession, cmb_Init, the animal model queue) asks for a model by name. |
 | `release` | model->release (+0x1ec) | d3_ReleaseAGFMesh is called through the callback, by FreeOneLOD for an object's model or by the list drain in d3_ResetScene and d3_Close, and directly by d3_UnPreloadStockObject (tail jump at GOLDTL 0x0044c456, only when the count is above 0) when the animal model queue is emptied. |
 | `attach` | d3_AttachStockHelper(entity, part, id) | A scene object (read by rd_object through d3_AttachStockObject) takes an already cached model as its main part, extra part or LOD part. |
 

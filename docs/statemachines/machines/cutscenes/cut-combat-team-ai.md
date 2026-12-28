@@ -57,8 +57,8 @@ stateDiagram-v2
 | 3 | Comparing strength | automatic |  | Going through the men | The party keeps fighting. |  |  | `0x004d80d8` |
 | 4 | Going through the men | next | `(health >= 20 \|\| roll_man <= 30) && found` | Going through the men | The fighter is strong enough, or brave enough, and goes for the nearest enemy. | `order = 2` | `sim_GetPlayerHealthRatio` `gm_RandomMod` `cut_FindCombatTarget` `cm_SendUpdateCutsceneEntitySlot` | `0x004d8137` |
 | 5 | Going through the men | next | `health >= 20 \|\| roll_man <= 30` | Going through the men | There is nobody to attack, so the fighter keeps his old order. |  | `sim_GetPlayerHealthRatio` `gm_RandomMod` `cut_FindCombatTarget` | `0x004d8142` |
-| 6 | Going through the men | next | `exit_off_map` | Going through the men | The badly wounded fighter runs for the nearest exit. | `order = 3` | `sim_GetPlayerHealthRatio` `gm_RandomMod` `d3_FindNearestEscapeNode` `d3r_World` `d3sm_3D2SuperMap` `cm_SendUpdateCutsceneEntitySlot` | `0x004d8169` |
-| 7 | Going through the men | next |  | Going through the men | The badly wounded fighter wants to flee, but the order is dropped and he keeps his old one. |  | `sim_GetPlayerHealthRatio` `gm_RandomMod` `d3_FindNearestEscapeNode` `d3r_World` `d3sm_3D2SuperMap` | `0x004d81a9` |
+| 6 | Going through the men | next | `exit_off_map` | Going through the men | The badly wounded fighter runs for the nearest exit. | `order = 3` | `sim_GetPlayerHealthRatio` `gm_RandomMod` `cmb_GetNearestEscape` `d3r_World` `d3sm_3D2SuperMap` `cm_SendUpdateCutsceneEntitySlot` | `0x004d8169` |
+| 7 | Going through the men | next |  | Going through the men | The badly wounded fighter wants to flee, but the order is dropped and he keeps his old one. |  | `sim_GetPlayerHealthRatio` `gm_RandomMod` `cmb_GetNearestEscape` `d3r_World` `d3sm_3D2SuperMap` | `0x004d81a9` |
 | 8 | Going through the men | end |  | Orders given | Everybody has an order. |  |  | `0x004d81e7` |
 
 ## Events

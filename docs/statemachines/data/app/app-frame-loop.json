@@ -317,7 +317,7 @@
         "d2_RenderHoverTooltips",
         "d2_DrawBuildingUpgradeLabels",
         "d2_DrawBuildingItemLabels",
-        "d2_DrawCameraPanArrows",
+        "cmb_ShowPannings",
         "d2_DrawCameraScrollArrows",
         "d2_DrawMouseTooltip",
         "d2_DrawStatusBannerText",

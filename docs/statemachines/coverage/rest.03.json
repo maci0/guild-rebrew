@@ -795,7 +795,7 @@
     "reason": "GOLDTL card hand test with no caller in the C sources: finds a pair plus a second rank group of two and writes their slots."
   },
   {
-    "functions": ["gm_FindEntityActiveItem"],
+    "functions": ["cmb_GetPlayerWeaponObject"],
     "verdict": "part-of",
     "machine": "combat-unit-task",
     "reason": "Returns the entity's first inventory item with a weapon spec, or none when that weapon is of class 1 or 2 and its ammunition count at +0x20 is used up."
@@ -1060,7 +1060,7 @@
     "reason": "Returns how many player slots (kind 6) come before the given slot, or -1 when the slot is not a player; no caller in the C sources."
   },
   {
-    "functions": ["gm_GetEquippedCombatGear", "gm_GetUnitWeaponSpec", "gm_LookupWeaponSpec"],
+    "functions": ["cmb_GetPlayerWeapon", "cmb_GetPlayerWeaponPlayerBar", "cmb_GetWeaponDesc"],
     "verdict": "part-of",
     "machine": "ui-d2-combat-unit-weapon-icon",
     "reason": "Returns the weapon spec of the unit's first weapon item, or spec 0 when it carries none."
@@ -1219,7 +1219,7 @@
     "reason": "Formats a script error with the source line found from the script's line offset table and writes it into the next entry of the 31-entry error ring, wrapping evt_ScriptErrorCount to 0 above 0x1e; no C code reads the ring."
   },
   {
-    "functions": ["gm_CheckCombatGearWear"],
+    "functions": ["cmb_CheckWeaponUse"],
     "verdict": "machine",
     "machine": "combat-gear-wear",
     "reason": "At combat end, for a fighter with the fought bit 0x20000000 set, rolls 0..9 against wear byte +0x1c5: below it removes all weapon items, resets the wear and messages a player owner; otherwise adds one wear and clears the fought bit."

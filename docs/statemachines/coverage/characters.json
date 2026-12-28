@@ -85,7 +85,7 @@
     "machine": "ch-animation-event"
   },
   {
-    "functions": ["ch_RunDeathFallAction"],
+    "functions": ["cmb_PlayerDeadCallback"],
     "verdict": "stateless",
     "reason": "One-shot queue callback: plays the sound of the falling body and creates the blood pool. It keeps no state."
   },
@@ -155,7 +155,7 @@
     "machine": "ch-fade-slots"
   },
   {
-    "functions": ["ch_UpdateHeldObjectAttachment"],
+    "functions": ["cmb_SetPlayerEquipment"],
     "verdict": "machine",
     "machine": "ch-held-object-attachment"
   },

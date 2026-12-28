@@ -141,7 +141,7 @@ stateDiagram-v2
 | `cut_UpdateCombatEffects` | native disassembly | EXACT | GOLD `0x004cf000` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
 | `ch_CreateCharacterAtSceneObject` | C source | EXACT | GOLDTL `0x0053b090` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
 | `sim_GetCharacterInfo` | native disassembly | EXACT | GOLDTL `0x004fda30` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
-| `ch_UpdateHeldObjectAttachment` | C source | EXACT | GOLDTL `0x004ce9e0` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
+| `cmb_SetPlayerEquipment` | C source | EXACT | GOLDTL `0x004ce9e0` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
 | `rd_object` | C source | EXACT | GOLDTL `0x00447110` | [`d3_scene_read.c`](../../../../src/Develop/Units/d3/d3_scene_read.c) |
 | `ch_StartMovement` | C source | EXACT | GOLDTL `0x004c5da0` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 | `ch_StepToTargetPosition` | C source | EXACT | GOLDTL `0x00405760` | [`character.c`](../../../../src/Develop/Units/character/character.c) |

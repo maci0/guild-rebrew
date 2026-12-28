@@ -355,7 +355,7 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x00471d80",
   "function": "d2_CenterForm",
-  "reason": "Called at the same place by cut_RunCombatStartDialog in both editions."
+  "reason": "Called at the same place by cmb_Begin in both editions."
  },
  {
   "module": "GOLD",
@@ -804,7 +804,7 @@
   "size": 139,
   "verdict": "twin",
   "twin": "GOLDTL 0x004d4700",
-  "function": "ch_RunDeathFallAction",
+  "function": "cmb_PlayerDeadCallback",
   "reason": "Same instruction sequence: plays Koerperfaellt and spawns ub_Blutlache with a random yaw."
  },
  {
@@ -3013,7 +3013,7 @@
   "size": 139,
   "verdict": "twin",
   "twin": "GOLD 0x004d3300",
-  "function": "ch_RunDeathFallAction",
+  "function": "cmb_PlayerDeadCallback",
   "reason": "Same size and same code; only absolute addresses and external call targets differ."
  },
  {

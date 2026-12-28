@@ -67,7 +67,7 @@ int cut_ExitPendingEvtScripts(void);
 #endif
 int cut_GetCombatActionWeights(int id);
 void cut_AIProzess(char* context, int* ev);
-void cut_RunGfxCutscene(void);
+void cmb_Intro(void);
 void cut_SkipCombatCutscene(void* p, void* q);
 void cut_UpdateCombatSelectionBox(int a0);
 void cut_WaitForScriptExit(int script_id);

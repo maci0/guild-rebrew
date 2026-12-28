@@ -194675,12 +194675,12 @@ kind = "FUNCTION"
 ["GOLD.0x004cd9d0"]
 size = 45
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:48:43+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-symbol = "_gm_LookupWeaponSpec"
+symbol = "_cmb_GetWeaponDesc"
 kind = "FUNCTION"
-name = "gm_LookupWeaponSpec"
+name = "cmb_GetWeaponDesc"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_GetUnitWeaponSpec.c"
 
@@ -194709,12 +194709,12 @@ measured_at = "2026-12-27T14:12:27+00:00"
 ["GOLD.0x004cda00"]
 size = 68
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:48:43+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-symbol = "_gm_GetUnitWeaponSpec"
+symbol = "_cmb_GetPlayerWeaponPlayerBar"
 kind = "FUNCTION"
-name = "gm_GetUnitWeaponSpec"
+name = "cmb_GetPlayerWeaponPlayerBar"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_GetUnitWeaponSpec.c"
 
@@ -194743,12 +194743,12 @@ measured_at = "2026-12-27T14:12:27+00:00"
 ["GOLD.0x004cda50"]
 size = 105
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:48:43+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-symbol = "_gm_GetEquippedCombatGear"
+symbol = "_cmb_GetPlayerWeapon"
 kind = "FUNCTION"
-name = "gm_GetEquippedCombatGear"
+name = "cmb_GetPlayerWeapon"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_GetUnitWeaponSpec.c"
 
@@ -194777,12 +194777,12 @@ measured_at = "2026-12-27T14:12:27+00:00"
 ["GOLD.0x004cdac0"]
 size = 87
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:49:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-symbol = "_gm_FindEntityActiveItem"
+symbol = "_cmb_GetPlayerWeaponObject"
 kind = "FUNCTION"
-name = "gm_FindEntityActiveItem"
+name = "cmb_GetPlayerWeaponObject"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
 
@@ -194845,11 +194845,11 @@ measured_at = "2026-12-27T14:12:27+00:00"
 ["GOLD.0x004cdb80"]
 size = 366
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:49:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "gm_CheckCombatGearWear"
-symbol = "_gm_CheckCombatGearWear"
+name = "cmb_CheckWeaponUse"
+symbol = "_cmb_CheckWeaponUse"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
@@ -195043,12 +195043,12 @@ kind = "FUNCTION"
 ["GOLD.0x004cde20"]
 size = 221
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:49:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-symbol = "_ch_UpdateHeldObjectAttachment"
+symbol = "_cmb_SetPlayerEquipment"
 kind = "FUNCTION"
-name = "ch_UpdateHeldObjectAttachment"
+name = "cmb_SetPlayerEquipment"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
 
@@ -195776,11 +195776,11 @@ measured_at = "2026-12-27T14:12:27+00:00"
 ["GOLD.0x004ce300"]
 size = 710
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:06:41+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "cut_UpdateActiveBombs"
-symbol = "_cut_UpdateActiveBombs"
+name = "cmb_UpdateBombs"
+symbol = "_cmb_UpdateBombs"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_combat_bombs.c"
@@ -196070,11 +196070,11 @@ updated_by = "test"
 ["GOLD.0x004ce830"]
 size = 827
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:06:41+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "d3_UpdateMineExplosions"
-symbol = "_d3_UpdateMineExplosions"
+name = "cmb_UpdateGranats"
+symbol = "_cmb_UpdateGranats"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_combat_bombs.c"
@@ -196547,11 +196547,11 @@ updated_by = "test"
 ["GOLD.0x004cee20"]
 size = 350
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:06:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "d2_UpdateFloatingStatTexts"
-symbol = "_d2_UpdateFloatingStatTexts"
+name = "cmb_UpdateHitInfos"
+symbol = "_cmb_UpdateHitInfos"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_combat_overlays.c"
@@ -196877,11 +196877,11 @@ updated_by = "test"
 ["GOLD.0x004cf370"]
 size = 763
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:06:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "d2_DrawCameraPanArrows"
-symbol = "_d2_DrawCameraPanArrows"
+name = "cmb_ShowPannings"
+symbol = "_cmb_ShowPannings"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_combat_overlays.c"
@@ -198157,11 +198157,11 @@ updated_by = "test"
 ["GOLD.0x004d0920"]
 size = 267
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:07:02+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "cut_SpawnCombatActor"
-symbol = "_cut_SpawnCombatActor"
+name = "cmb_CopyPlayer"
+symbol = "_cmb_CopyPlayer"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_combat_hud.c"
@@ -198255,12 +198255,12 @@ measured_at = "2026-12-27T14:12:27+00:00"
 ["GOLD.0x004d0a80"]
 size = 539
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:07:02+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "d3_SpawnCombatFlagObjects"
+name = "cmb_CreateEscapeFlagsHelper"
 kind = "FUNCTION"
-symbol = "_d3_SpawnCombatFlagObjects"
+symbol = "_cmb_CreateEscapeFlagsHelper"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_combat_hud.c"
 
@@ -198627,11 +198627,11 @@ measured_at = "2026-12-27T14:12:27+00:00"
 ["GOLD.0x004d0fa0"]
 size = 2668
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:07:08+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "cut_SetupBattleArena"
-symbol = "_cut_SetupBattleArena"
+name = "cmb_Init"
+symbol = "_cmb_Init"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_combat_arena.c"
@@ -198762,11 +198762,11 @@ updated_by = "test"
 ["GOLD.0x004d1a10"]
 size = 528
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:07:08+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "cut_CleanupCombatScene"
-symbol = "_cut_CleanupCombatScene"
+name = "cmb_Done"
+symbol = "_cmb_Done"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_combat_arena.c"
@@ -198868,11 +198868,11 @@ updated_by = "test"
 ["GOLD.0x004d1c20"]
 size = 473
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:07:08+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "cut_PlaceCombatTeamAtDummies"
-symbol = "_cut_PlaceCombatTeamAtDummies"
+name = "cmb_StartFormation"
+symbol = "_cmb_StartFormation"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_combat_arena.c"
@@ -198974,12 +198974,12 @@ updated_by = "test"
 ["GOLD.0x004d1e00"]
 size = 173
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:07:08+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-symbol = "_cut_RunGfxCutscene"
+symbol = "_cmb_Intro"
 kind = "FUNCTION"
-name = "cut_RunGfxCutscene"
+name = "cmb_Intro"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_combat_arena.c"
 
@@ -199008,12 +199008,12 @@ measured_at = "2026-12-27T14:12:27+00:00"
 ["GOLD.0x004d1eb0"]
 size = 91
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:07:08+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-symbol = "_cut_RunCombatFlightOutro"
+symbol = "_cmb_Outro"
 kind = "FUNCTION"
-name = "cut_RunCombatFlightOutro"
+name = "cmb_Outro"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_combat_arena.c"
 
@@ -199459,12 +199459,12 @@ updated_by = "test"
 ["GOLD.0x004d2450"]
 size = 50
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:07:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-symbol = "_d3_CollectEscapePointsCallback"
+symbol = "_cmb_GetNearestEscapeHelper"
 kind = "FUNCTION"
-name = "d3_CollectEscapePointsCallback"
+name = "cmb_GetNearestEscapeHelper"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_node_queries.c"
 
@@ -199493,12 +199493,12 @@ measured_at = "2026-12-27T14:12:27+00:00"
 ["GOLD.0x004d2490"]
 size = 184
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:07:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-symbol = "_d3_FindNearestEscapeNode"
+symbol = "_cmb_GetNearestEscape"
 kind = "FUNCTION"
-name = "d3_FindNearestEscapeNode"
+name = "cmb_GetNearestEscape"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_node_queries.c"
 
@@ -199527,11 +199527,11 @@ measured_at = "2026-12-27T14:12:27+00:00"
 ["GOLD.0x004d2550"]
 size = 75
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:07:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "d3_CollectEnemyWareNode"
-symbol = "_d3_CollectEnemyWareNode"
+name = "cmb_GetBestGoodHelper"
+symbol = "_cmb_GetBestGoodHelper"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_node_queries.c"
@@ -199626,12 +199626,12 @@ kind = "FUNCTION"
 ["GOLD.0x004d25a0"]
 size = 170
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:07:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-symbol = "_d3_FindNearestEnemyWare"
+symbol = "_cmb_GetBestGood"
 kind = "FUNCTION"
-name = "d3_FindNearestEnemyWare"
+name = "cmb_GetBestGood"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_node_queries.c"
 
@@ -199660,11 +199660,11 @@ measured_at = "2026-12-27T14:12:27+00:00"
 ["GOLD.0x004d2650"]
 size = 47
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:07:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "d3_CollectConquerNode"
-symbol = "_d3_CollectConquerNode"
+name = "cmb_GetBestConquerFieldHelper"
+symbol = "_cmb_GetBestConquerFieldHelper"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_node_queries.c"
@@ -199777,11 +199777,11 @@ kind = "FUNCTION"
 ["GOLD.0x004d2680"]
 size = 285
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:06:36+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "d3_FindNearestConquerNode"
-symbol = "_d3_FindNearestConquerNode"
+name = "cmb_GetBestConquerField"
+symbol = "_cmb_GetBestConquerField"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_FindNearestConquerNode.c"
@@ -200451,12 +200451,12 @@ updated_by = "test"
 ["GOLD.0x004d3300"]
 size = 139
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T00:45:17+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "ch_RunDeathFallAction"
+name = "cmb_PlayerDeadCallback"
 kind = "FUNCTION"
-symbol = "_ch_RunDeathFallAction"
+symbol = "_cmb_PlayerDeadCallback"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ch_RunDeathFallAction.c"
 
@@ -200485,11 +200485,11 @@ measured_at = "2026-12-27T14:12:27+00:00"
 ["GOLD.0x004d3390"]
 size = 447
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:06:50+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "cut_HandleUnitDefeat"
-symbol = "_cut_HandleUnitDefeat"
+name = "cmb_PlayerDead"
+symbol = "_cmb_PlayerDead"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_unit_defeat_and_pickup.c"
@@ -200584,12 +200584,12 @@ kind = "FUNCTION"
 ["GOLD.0x004d3550"]
 size = 1070
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T00:45:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "gm_ResolveDuelHit"
+name = "cmb_AttackCallback"
 kind = "FUNCTION"
-symbol = "_gm_ResolveDuelHit"
+symbol = "_cmb_AttackCallback"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ResolveDuelHit.c"
 
@@ -200618,12 +200618,12 @@ measured_at = "2026-12-27T14:12:27+00:00"
 ["GOLD.0x004d3980"]
 size = 170
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T00:45:29+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "cut_FinishBombThrow"
+name = "cmb_AttackBombCallback"
 kind = "FUNCTION"
-symbol = "_cut_FinishBombThrow"
+symbol = "_cmb_AttackBombCallback"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_FinishBombThrow.c"
 
@@ -200658,11 +200658,11 @@ updated_by = "test"
 ["GOLD.0x004d3a30"]
 size = 136
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T00:45:35+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "cut_FinishPotThrow"
-symbol = "_cut_FinishPotThrow"
+name = "cmb_AttackGranatCallback"
+symbol = "_cmb_AttackGranatCallback"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_FinishPotThrow.c"
@@ -200757,11 +200757,11 @@ kind = "FUNCTION"
 ["GOLD.0x004d3ac0"]
 size = 28
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T00:45:41+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "ch_HideAttachedCharacter"
-symbol = "_ch_HideAttachedCharacter"
+name = "cmb_EscapeCallback"
+symbol = "_cmb_EscapeCallback"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ch_HideAttachedCharacter.c"
@@ -201491,11 +201491,11 @@ updated_by = "test"
 ["GOLD.0x004d4540"]
 size = 2086
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T01:30:43+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "cut_RunCombatStartDialog"
-symbol = "_cut_RunCombatStartDialog"
+name = "cmb_Begin"
+symbol = "_cmb_Begin"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_RunCombatStartDialog.c"
@@ -201598,11 +201598,11 @@ updated_by = "test"
 size = 4915
 status = "RELOC"
 note = "Goal72 inferred role: Combat outcome/results UI and post-combat settlement. Counterpart GOLDTL.0x004d6170 supported by full native structure, resources and callers, not a compiled shared-provider claim. See .scratch/goal72/large/REPORT.md and manifest.json. Native-only mapping; original TU, source spelling and selected build provider remain unresolved. No source, symbol, status, verification or storage owner is registered. Complete comparison span includes local tables/internal alignment; separately verified trailing NOPs are excluded. No new matched bytes."
-updated_by = "rehome"
-updated_at = "2026-12-26T01:30:49+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "d2_ShowCombatEndCutscene"
-symbol = "_d2_ShowCombatEndCutscene"
+name = "cmb_Finished"
+symbol = "_cmb_Finished"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ShowCombatEndCutscene.c"
@@ -202200,11 +202200,11 @@ measured_at = "2026-12-27T14:12:27+00:00"
 ["GOLD.0x004d6ba0"]
 size = 949
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T01:31:38+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "cut_StartCombatAttack"
-symbol = "_cut_StartCombatAttack"
+name = "cmb_ActAttack"
+symbol = "_cmb_ActAttack"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_StartCombatAttack.c"
@@ -202369,12 +202369,12 @@ kind = "FUNCTION"
 ["GOLD.0x004d6f90"]
 size = 103
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T01:31:51+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-symbol = "_cut_QueueHideCharacter"
+symbol = "_cmb_ActEscapeDisappear"
 kind = "FUNCTION"
-name = "cut_QueueHideCharacter"
+name = "cmb_ActEscapeDisappear"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_QueueHideCharacter.c"
 
@@ -202403,11 +202403,11 @@ measured_at = "2026-12-27T14:12:27+00:00"
 ["GOLD.0x004d7000"]
 size = 145
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T01:31:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "gm_StartGroundCollectAction"
-symbol = "_gm_StartGroundCollectAction"
+name = "cmb_ActRobTakeGood"
+symbol = "_cmb_ActRobTakeGood"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_StartGroundCollectAction.c"
@@ -202608,11 +202608,11 @@ measured_at = "2026-12-27T14:12:27+00:00"
 ["GOLD.0x004d7190"]
 size = 454
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T01:32:16+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "d3_UpdateConquerFlag"
-symbol = "_d3_UpdateConquerFlag"
+name = "cmb_ActConquerField"
+symbol = "_cmb_ActConquerField"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_UpdateConquerFlag.c"
@@ -202820,11 +202820,11 @@ updated_by = "test"
 size = 4632
 status = "RELOC"
 note = "Goal72 inferred role: Combat scene task/actor command progression. Counterpart GOLDTL.0x004d8d00 supported by full native structure, resources and callers, not a compiled shared-provider claim. See .scratch/goal72/large/REPORT.md and manifest.json. Native-only mapping; original TU, source spelling and selected build provider remain unresolved. No source, symbol, status, verification or storage owner is registered. Complete comparison span includes local tables/internal alignment; separately verified trailing NOPs are excluded. No new matched bytes."
-updated_by = "rehome"
-updated_at = "2026-12-26T01:32:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "gm_UpdateTaskProgress"
-symbol = "_gm_UpdateTaskProgress"
+name = "cmb_ExecuteCommandsMaster"
+symbol = "_cmb_ExecuteCommandsMaster"
 kind = "FUNCTION"
 similarity = 99.102209
 moved_from = "src/Develop/DieGildeAddOn/game/gm_UpdateTaskProgress.c"
@@ -202925,11 +202925,11 @@ updated_by = "test"
 ["GOLD.0x004d88c0"]
 size = 584
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T01:32:33+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "cut_RunTacticalCombat"
-symbol = "_cut_RunTacticalCombat"
+name = "cmb_CombatLoop"
+symbol = "_cmb_CombatLoop"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_RunTacticalCombat.c"
@@ -457596,12 +457596,12 @@ measured_at = "2026-12-26T17:05:12+00:00"
 ["GOLDDE.0x004cd9d0"]
 size = 45
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:48:43+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "gm_LookupWeaponSpec"
+name = "cmb_GetWeaponDesc"
 kind = "FUNCTION"
-symbol = "_gm_LookupWeaponSpec"
+symbol = "_cmb_GetWeaponDesc"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_GetUnitWeaponSpec.c"
 
@@ -457630,12 +457630,12 @@ measured_at = "2026-12-27T14:14:28+00:00"
 ["GOLDDE.0x004cda00"]
 size = 68
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:48:43+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "gm_GetUnitWeaponSpec"
+name = "cmb_GetPlayerWeaponPlayerBar"
 kind = "FUNCTION"
-symbol = "_gm_GetUnitWeaponSpec"
+symbol = "_cmb_GetPlayerWeaponPlayerBar"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_GetUnitWeaponSpec.c"
 
@@ -457664,12 +457664,12 @@ measured_at = "2026-12-27T14:14:28+00:00"
 ["GOLDDE.0x004cda50"]
 size = 105
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:48:43+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "gm_GetEquippedCombatGear"
+name = "cmb_GetPlayerWeapon"
 kind = "FUNCTION"
-symbol = "_gm_GetEquippedCombatGear"
+symbol = "_cmb_GetPlayerWeapon"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_GetUnitWeaponSpec.c"
 
@@ -457698,12 +457698,12 @@ measured_at = "2026-12-27T14:14:28+00:00"
 ["GOLDDE.0x004cdac0"]
 size = 87
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:49:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "gm_FindEntityActiveItem"
+name = "cmb_GetPlayerWeaponObject"
 kind = "FUNCTION"
-symbol = "_gm_FindEntityActiveItem"
+symbol = "_cmb_GetPlayerWeaponObject"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
 
@@ -457766,12 +457766,12 @@ measured_at = "2026-12-27T14:14:28+00:00"
 ["GOLDDE.0x004cdb80"]
 size = 366
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:49:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "gm_CheckCombatGearWear"
+name = "cmb_CheckWeaponUse"
 kind = "FUNCTION"
-symbol = "_gm_CheckCombatGearWear"
+symbol = "_cmb_CheckWeaponUse"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
 
@@ -457834,12 +457834,12 @@ measured_at = "2026-12-27T14:14:28+00:00"
 ["GOLDDE.0x004cde20"]
 size = 221
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:49:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "ch_UpdateHeldObjectAttachment"
+name = "cmb_SetPlayerEquipment"
 kind = "FUNCTION"
-symbol = "_ch_UpdateHeldObjectAttachment"
+symbol = "_cmb_SetPlayerEquipment"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
 
@@ -458208,12 +458208,12 @@ measured_at = "2026-12-27T14:14:28+00:00"
 ["GOLDDE.0x004ce300"]
 size = 710
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:06:41+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "cut_UpdateActiveBombs"
+name = "cmb_UpdateBombs"
 kind = "FUNCTION"
-symbol = "_cut_UpdateActiveBombs"
+symbol = "_cmb_UpdateBombs"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_combat_bombs.c"
 
@@ -458282,12 +458282,12 @@ updated_by = "test"
 ["GOLDDE.0x004ce830"]
 size = 827
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:06:41+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "d3_UpdateMineExplosions"
+name = "cmb_UpdateGranats"
 kind = "FUNCTION"
-symbol = "_d3_UpdateMineExplosions"
+symbol = "_cmb_UpdateGranats"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_combat_bombs.c"
 
@@ -458538,12 +458538,12 @@ measured_at = "2026-12-27T14:14:28+00:00"
 ["GOLDDE.0x004cee20"]
 size = 350
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:06:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "d2_UpdateFloatingStatTexts"
+name = "cmb_UpdateHitInfos"
 kind = "FUNCTION"
-symbol = "_d2_UpdateFloatingStatTexts"
+symbol = "_cmb_UpdateHitInfos"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_combat_overlays.c"
 
@@ -458725,12 +458725,12 @@ updated_by = "test"
 ["GOLDDE.0x004cf370"]
 size = 763
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:06:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "d2_DrawCameraPanArrows"
+name = "cmb_ShowPannings"
 kind = "FUNCTION"
-symbol = "_d2_DrawCameraPanArrows"
+symbol = "_cmb_ShowPannings"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_combat_overlays.c"
 
@@ -459235,12 +459235,12 @@ measured_at = "2026-12-27T14:14:28+00:00"
 ["GOLDDE.0x004d0920"]
 size = 267
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:07:02+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "cut_SpawnCombatActor"
+name = "cmb_CopyPlayer"
 kind = "FUNCTION"
-symbol = "_cut_SpawnCombatActor"
+symbol = "_cmb_CopyPlayer"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_combat_hud.c"
 
@@ -459303,12 +459303,12 @@ measured_at = "2026-12-27T14:14:28+00:00"
 ["GOLDDE.0x004d0a80"]
 size = 539
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:07:02+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "d3_SpawnCombatFlagObjects"
+name = "cmb_CreateEscapeFlagsHelper"
 kind = "FUNCTION"
-symbol = "_d3_SpawnCombatFlagObjects"
+symbol = "_cmb_CreateEscapeFlagsHelper"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_combat_hud.c"
 
@@ -459473,12 +459473,12 @@ measured_at = "2026-12-27T14:14:28+00:00"
 ["GOLDDE.0x004d0fa0"]
 size = 2668
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:07:08+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "cut_SetupBattleArena"
+name = "cmb_Init"
 kind = "FUNCTION"
-symbol = "_cut_SetupBattleArena"
+symbol = "_cmb_Init"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_combat_arena.c"
 
@@ -459524,12 +459524,12 @@ updated_by = "test"
 ["GOLDDE.0x004d1a10"]
 size = 528
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:07:08+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "cut_CleanupCombatScene"
+name = "cmb_Done"
 kind = "FUNCTION"
-symbol = "_cut_CleanupCombatScene"
+symbol = "_cmb_Done"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_combat_arena.c"
 
@@ -459558,12 +459558,12 @@ measured_at = "2026-12-27T14:14:28+00:00"
 ["GOLDDE.0x004d1c20"]
 size = 473
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:07:08+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "cut_PlaceCombatTeamAtDummies"
+name = "cmb_StartFormation"
 kind = "FUNCTION"
-symbol = "_cut_PlaceCombatTeamAtDummies"
+symbol = "_cmb_StartFormation"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_combat_arena.c"
 
@@ -459592,12 +459592,12 @@ measured_at = "2026-12-27T14:14:28+00:00"
 ["GOLDDE.0x004d1e00"]
 size = 173
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:07:08+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "cut_RunGfxCutscene"
+name = "cmb_Intro"
 kind = "FUNCTION"
-symbol = "_cut_RunGfxCutscene"
+symbol = "_cmb_Intro"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_combat_arena.c"
 
@@ -459626,12 +459626,12 @@ measured_at = "2026-12-27T14:14:28+00:00"
 ["GOLDDE.0x004d1eb0"]
 size = 91
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:07:08+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "cut_RunCombatFlightOutro"
+name = "cmb_Outro"
 kind = "FUNCTION"
-symbol = "_cut_RunCombatFlightOutro"
+symbol = "_cmb_Outro"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_combat_arena.c"
 
@@ -459796,12 +459796,12 @@ measured_at = "2026-12-27T14:14:28+00:00"
 ["GOLDDE.0x004d2450"]
 size = 50
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:07:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "d3_CollectEscapePointsCallback"
+name = "cmb_GetNearestEscapeHelper"
 kind = "FUNCTION"
-symbol = "_d3_CollectEscapePointsCallback"
+symbol = "_cmb_GetNearestEscapeHelper"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_node_queries.c"
 
@@ -459830,12 +459830,12 @@ measured_at = "2026-12-27T14:14:28+00:00"
 ["GOLDDE.0x004d2490"]
 size = 184
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:07:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "d3_FindNearestEscapeNode"
+name = "cmb_GetNearestEscape"
 kind = "FUNCTION"
-symbol = "_d3_FindNearestEscapeNode"
+symbol = "_cmb_GetNearestEscape"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_node_queries.c"
 
@@ -459864,12 +459864,12 @@ measured_at = "2026-12-27T14:14:28+00:00"
 ["GOLDDE.0x004d2550"]
 size = 75
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:07:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "d3_CollectEnemyWareNode"
+name = "cmb_GetBestGoodHelper"
 kind = "FUNCTION"
-symbol = "_d3_CollectEnemyWareNode"
+symbol = "_cmb_GetBestGoodHelper"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_node_queries.c"
 
@@ -459898,12 +459898,12 @@ measured_at = "2026-12-27T14:14:28+00:00"
 ["GOLDDE.0x004d25a0"]
 size = 170
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:07:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "d3_FindNearestEnemyWare"
+name = "cmb_GetBestGood"
 kind = "FUNCTION"
-symbol = "_d3_FindNearestEnemyWare"
+symbol = "_cmb_GetBestGood"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_node_queries.c"
 
@@ -459932,12 +459932,12 @@ measured_at = "2026-12-27T14:14:28+00:00"
 ["GOLDDE.0x004d2650"]
 size = 47
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:07:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "d3_CollectConquerNode"
+name = "cmb_GetBestConquerFieldHelper"
 kind = "FUNCTION"
-symbol = "_d3_CollectConquerNode"
+symbol = "_cmb_GetBestConquerFieldHelper"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_node_queries.c"
 
@@ -459966,12 +459966,12 @@ measured_at = "2026-12-27T14:14:28+00:00"
 ["GOLDDE.0x004d2680"]
 size = 285
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:06:36+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "d3_FindNearestConquerNode"
+name = "cmb_GetBestConquerField"
 kind = "FUNCTION"
-symbol = "_d3_FindNearestConquerNode"
+symbol = "_cmb_GetBestConquerField"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_FindNearestConquerNode.c"
 
@@ -460176,12 +460176,12 @@ measured_at = "2026-12-27T14:14:28+00:00"
 ["GOLDDE.0x004d3300"]
 size = 139
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T00:45:17+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "ch_RunDeathFallAction"
+name = "cmb_PlayerDeadCallback"
 kind = "FUNCTION"
-symbol = "_ch_RunDeathFallAction"
+symbol = "_cmb_PlayerDeadCallback"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ch_RunDeathFallAction.c"
 
@@ -460210,12 +460210,12 @@ measured_at = "2026-12-27T14:14:28+00:00"
 ["GOLDDE.0x004d3390"]
 size = 447
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:06:50+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "cut_HandleUnitDefeat"
+name = "cmb_PlayerDead"
 kind = "FUNCTION"
-symbol = "_cut_HandleUnitDefeat"
+symbol = "_cmb_PlayerDead"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_unit_defeat_and_pickup.c"
 
@@ -460244,12 +460244,12 @@ measured_at = "2026-12-27T14:14:28+00:00"
 ["GOLDDE.0x004d3550"]
 size = 1070
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T00:45:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "gm_ResolveDuelHit"
+name = "cmb_AttackCallback"
 kind = "FUNCTION"
-symbol = "_gm_ResolveDuelHit"
+symbol = "_cmb_AttackCallback"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ResolveDuelHit.c"
 
@@ -460278,12 +460278,12 @@ measured_at = "2026-12-27T14:14:28+00:00"
 ["GOLDDE.0x004d3980"]
 size = 170
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T00:45:29+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "cut_FinishBombThrow"
+name = "cmb_AttackBombCallback"
 kind = "FUNCTION"
-symbol = "_cut_FinishBombThrow"
+symbol = "_cmb_AttackBombCallback"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_FinishBombThrow.c"
 
@@ -460318,12 +460318,12 @@ updated_by = "test"
 ["GOLDDE.0x004d3a30"]
 size = 136
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T00:45:35+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "cut_FinishPotThrow"
+name = "cmb_AttackGranatCallback"
 kind = "FUNCTION"
-symbol = "_cut_FinishPotThrow"
+symbol = "_cmb_AttackGranatCallback"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_FinishPotThrow.c"
 
@@ -460352,12 +460352,12 @@ measured_at = "2026-12-27T14:14:28+00:00"
 ["GOLDDE.0x004d3ac0"]
 size = 28
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T00:45:41+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "ch_HideAttachedCharacter"
+name = "cmb_EscapeCallback"
 kind = "FUNCTION"
-symbol = "_ch_HideAttachedCharacter"
+symbol = "_cmb_EscapeCallback"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ch_HideAttachedCharacter.c"
 
@@ -460624,12 +460624,12 @@ measured_at = "2026-12-27T14:14:28+00:00"
 ["GOLDDE.0x004d4540"]
 size = 2086
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T01:30:43+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "cut_RunCombatStartDialog"
+name = "cmb_Begin"
 kind = "FUNCTION"
-symbol = "_cut_RunCombatStartDialog"
+symbol = "_cmb_Begin"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_RunCombatStartDialog.c"
 
@@ -460658,12 +460658,12 @@ measured_at = "2026-12-27T14:14:28+00:00"
 ["GOLDDE.0x004d4d70"]
 size = 4915
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T01:30:49+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "d2_ShowCombatEndCutscene"
+name = "cmb_Finished"
 kind = "FUNCTION"
-symbol = "_d2_ShowCombatEndCutscene"
+symbol = "_cmb_Finished"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ShowCombatEndCutscene.c"
 
@@ -460908,12 +460908,12 @@ measured_at = "2026-12-27T14:14:28+00:00"
 ["GOLDDE.0x004d6ba0"]
 size = 949
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T01:31:38+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "cut_StartCombatAttack"
+name = "cmb_ActAttack"
 kind = "FUNCTION"
-symbol = "_cut_StartCombatAttack"
+symbol = "_cmb_ActAttack"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_StartCombatAttack.c"
 
@@ -460976,12 +460976,12 @@ measured_at = "2026-12-27T14:14:28+00:00"
 ["GOLDDE.0x004d6f90"]
 size = 103
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T01:31:51+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "cut_QueueHideCharacter"
+name = "cmb_ActEscapeDisappear"
 kind = "FUNCTION"
-symbol = "_cut_QueueHideCharacter"
+symbol = "_cmb_ActEscapeDisappear"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_QueueHideCharacter.c"
 
@@ -461010,12 +461010,12 @@ measured_at = "2026-12-27T14:14:28+00:00"
 ["GOLDDE.0x004d7000"]
 size = 145
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T01:31:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "gm_StartGroundCollectAction"
+name = "cmb_ActRobTakeGood"
 kind = "FUNCTION"
-symbol = "_gm_StartGroundCollectAction"
+symbol = "_cmb_ActRobTakeGood"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_StartGroundCollectAction.c"
 
@@ -461112,12 +461112,12 @@ measured_at = "2026-12-27T14:14:28+00:00"
 ["GOLDDE.0x004d7190"]
 size = 454
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T01:32:16+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "d3_UpdateConquerFlag"
+name = "cmb_ActConquerField"
 kind = "FUNCTION"
-symbol = "_d3_UpdateConquerFlag"
+symbol = "_cmb_ActConquerField"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_UpdateConquerFlag.c"
 
@@ -461191,12 +461191,12 @@ updated_by = "test"
 ["GOLDDE.0x004d76a0"]
 size = 4632
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T01:32:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "gm_UpdateTaskProgress"
+name = "cmb_ExecuteCommandsMaster"
 kind = "FUNCTION"
-symbol = "_gm_UpdateTaskProgress"
+symbol = "_cmb_ExecuteCommandsMaster"
 similarity = 99.102209
 moved_from = "src/Develop/DieGildeAddOn/game/gm_UpdateTaskProgress.c"
 
@@ -461230,12 +461230,12 @@ updated_by = "test"
 ["GOLDDE.0x004d88c0"]
 size = 584
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T01:32:33+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "cut_RunTacticalCombat"
+name = "cmb_CombatLoop"
 kind = "FUNCTION"
-symbol = "_cut_RunTacticalCombat"
+symbol = "_cmb_CombatLoop"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_RunTacticalCombat.c"
 
@@ -624171,12 +624171,12 @@ measured_at = "2026-12-26T17:05:52+00:00"
 ["GOLDDETL.0x004bbd30"]
 size = 45
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:48:43+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "gm_LookupWeaponSpec"
+name = "cmb_GetWeaponDesc"
 kind = "FUNCTION"
-symbol = "_gm_LookupWeaponSpec"
+symbol = "_cmb_GetWeaponDesc"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_GetUnitWeaponSpec.c"
 
@@ -624205,12 +624205,12 @@ measured_at = "2026-12-27T14:09:38+00:00"
 ["GOLDDETL.0x004bbd60"]
 size = 68
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:48:43+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "gm_GetUnitWeaponSpec"
+name = "cmb_GetPlayerWeaponPlayerBar"
 kind = "FUNCTION"
-symbol = "_gm_GetUnitWeaponSpec"
+symbol = "_cmb_GetPlayerWeaponPlayerBar"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_GetUnitWeaponSpec.c"
 
@@ -624239,12 +624239,12 @@ measured_at = "2026-12-27T14:09:38+00:00"
 ["GOLDDETL.0x004bbdb0"]
 size = 105
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:48:43+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "gm_GetEquippedCombatGear"
+name = "cmb_GetPlayerWeapon"
 kind = "FUNCTION"
-symbol = "_gm_GetEquippedCombatGear"
+symbol = "_cmb_GetPlayerWeapon"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_GetUnitWeaponSpec.c"
 
@@ -624273,12 +624273,12 @@ measured_at = "2026-12-27T14:09:38+00:00"
 ["GOLDDETL.0x004bbe20"]
 size = 87
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:49:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "gm_FindEntityActiveItem"
+name = "cmb_GetPlayerWeaponObject"
 kind = "FUNCTION"
-symbol = "_gm_FindEntityActiveItem"
+symbol = "_cmb_GetPlayerWeaponObject"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
 
@@ -624341,12 +624341,12 @@ measured_at = "2026-12-27T14:09:38+00:00"
 ["GOLDDETL.0x004bbee0"]
 size = 366
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:49:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "gm_CheckCombatGearWear"
+name = "cmb_CheckWeaponUse"
 kind = "FUNCTION"
-symbol = "_gm_CheckCombatGearWear"
+symbol = "_cmb_CheckWeaponUse"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
 
@@ -624409,12 +624409,12 @@ measured_at = "2026-12-27T14:09:38+00:00"
 ["GOLDDETL.0x004bc180"]
 size = 221
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:49:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "ch_UpdateHeldObjectAttachment"
+name = "cmb_SetPlayerEquipment"
 kind = "FUNCTION"
-symbol = "_ch_UpdateHeldObjectAttachment"
+symbol = "_cmb_SetPlayerEquipment"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
 
@@ -624794,12 +624794,12 @@ measured_at = "2026-12-27T14:09:38+00:00"
 ["GOLDDETL.0x004bc660"]
 size = 710
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:06:41+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "cut_UpdateActiveBombs"
+name = "cmb_UpdateBombs"
 kind = "FUNCTION"
-symbol = "_cut_UpdateActiveBombs"
+symbol = "_cmb_UpdateBombs"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_combat_bombs.c"
 
@@ -624875,12 +624875,12 @@ measured_at = "2026-12-27T14:09:38+00:00"
 ["GOLDDETL.0x004bcb90"]
 size = 827
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:06:41+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "d3_UpdateMineExplosions"
+name = "cmb_UpdateGranats"
 kind = "FUNCTION"
-symbol = "_d3_UpdateMineExplosions"
+symbol = "_cmb_UpdateGranats"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_combat_bombs.c"
 
@@ -625131,12 +625131,12 @@ measured_at = "2026-12-27T14:09:38+00:00"
 ["GOLDDETL.0x004bd180"]
 size = 350
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:06:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "d2_UpdateFloatingStatTexts"
+name = "cmb_UpdateHitInfos"
 kind = "FUNCTION"
-symbol = "_d2_UpdateFloatingStatTexts"
+symbol = "_cmb_UpdateHitInfos"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_combat_overlays.c"
 
@@ -625324,12 +625324,12 @@ updated_by = "test"
 ["GOLDDETL.0x004bd6d0"]
 size = 750
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:06:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "d2_DrawCameraPanArrows"
+name = "cmb_ShowPannings"
 kind = "FUNCTION"
-symbol = "_d2_DrawCameraPanArrows"
+symbol = "_cmb_ShowPannings"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_combat_overlays.c"
 
@@ -625912,12 +625912,12 @@ measured_at = "2026-12-27T14:09:39+00:00"
 ["GOLDDETL.0x004bec60"]
 size = 267
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:07:02+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "cut_SpawnCombatActor"
+name = "cmb_CopyPlayer"
 kind = "FUNCTION"
-symbol = "_cut_SpawnCombatActor"
+symbol = "_cmb_CopyPlayer"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_combat_hud.c"
 
@@ -625980,12 +625980,12 @@ measured_at = "2026-12-27T14:09:39+00:00"
 ["GOLDDETL.0x004bedc0"]
 size = 539
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:07:02+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "d3_SpawnCombatFlagObjects"
+name = "cmb_CreateEscapeFlagsHelper"
 kind = "FUNCTION"
-symbol = "_d3_SpawnCombatFlagObjects"
+symbol = "_cmb_CreateEscapeFlagsHelper"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_combat_hud.c"
 
@@ -626150,12 +626150,12 @@ measured_at = "2026-12-27T14:09:39+00:00"
 ["GOLDDETL.0x004bf2e0"]
 size = 2671
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:07:08+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "cut_SetupBattleArena"
+name = "cmb_Init"
 kind = "FUNCTION"
-symbol = "_cut_SetupBattleArena"
+symbol = "_cmb_Init"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_combat_arena.c"
 
@@ -626202,12 +626202,12 @@ updated_by = "test"
 ["GOLDDETL.0x004bfd50"]
 size = 531
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:07:08+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "cut_CleanupCombatScene"
+name = "cmb_Done"
 kind = "FUNCTION"
-symbol = "_cut_CleanupCombatScene"
+symbol = "_cmb_Done"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_combat_arena.c"
 
@@ -626236,12 +626236,12 @@ measured_at = "2026-12-27T14:09:39+00:00"
 ["GOLDDETL.0x004bff70"]
 size = 473
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:07:08+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "cut_PlaceCombatTeamAtDummies"
+name = "cmb_StartFormation"
 kind = "FUNCTION"
-symbol = "_cut_PlaceCombatTeamAtDummies"
+symbol = "_cmb_StartFormation"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_combat_arena.c"
 
@@ -626276,12 +626276,12 @@ updated_by = "test"
 ["GOLDDETL.0x004c0150"]
 size = 173
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:07:08+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "cut_RunGfxCutscene"
+name = "cmb_Intro"
 kind = "FUNCTION"
-symbol = "_cut_RunGfxCutscene"
+symbol = "_cmb_Intro"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_combat_arena.c"
 
@@ -626310,12 +626310,12 @@ measured_at = "2026-12-27T14:09:39+00:00"
 ["GOLDDETL.0x004c0200"]
 size = 91
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:07:08+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "cut_RunCombatFlightOutro"
+name = "cmb_Outro"
 kind = "FUNCTION"
-symbol = "_cut_RunCombatFlightOutro"
+symbol = "_cmb_Outro"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_combat_arena.c"
 
@@ -626504,12 +626504,12 @@ updated_by = "test"
 ["GOLDDETL.0x004c07a0"]
 size = 50
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:07:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "d3_CollectEscapePointsCallback"
+name = "cmb_GetNearestEscapeHelper"
 kind = "FUNCTION"
-symbol = "_d3_CollectEscapePointsCallback"
+symbol = "_cmb_GetNearestEscapeHelper"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_node_queries.c"
 
@@ -626538,12 +626538,12 @@ measured_at = "2026-12-27T14:09:39+00:00"
 ["GOLDDETL.0x004c07e0"]
 size = 184
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:07:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "d3_FindNearestEscapeNode"
+name = "cmb_GetNearestEscape"
 kind = "FUNCTION"
-symbol = "_d3_FindNearestEscapeNode"
+symbol = "_cmb_GetNearestEscape"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_node_queries.c"
 
@@ -626572,12 +626572,12 @@ measured_at = "2026-12-27T14:09:39+00:00"
 ["GOLDDETL.0x004c08a0"]
 size = 75
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:07:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "d3_CollectEnemyWareNode"
+name = "cmb_GetBestGoodHelper"
 kind = "FUNCTION"
-symbol = "_d3_CollectEnemyWareNode"
+symbol = "_cmb_GetBestGoodHelper"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_node_queries.c"
 
@@ -626606,12 +626606,12 @@ measured_at = "2026-12-27T14:09:39+00:00"
 ["GOLDDETL.0x004c08f0"]
 size = 170
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:07:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "d3_FindNearestEnemyWare"
+name = "cmb_GetBestGood"
 kind = "FUNCTION"
-symbol = "_d3_FindNearestEnemyWare"
+symbol = "_cmb_GetBestGood"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_node_queries.c"
 
@@ -626640,12 +626640,12 @@ measured_at = "2026-12-27T14:09:39+00:00"
 ["GOLDDETL.0x004c09a0"]
 size = 47
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:07:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "d3_CollectConquerNode"
+name = "cmb_GetBestConquerFieldHelper"
 kind = "FUNCTION"
-symbol = "_d3_CollectConquerNode"
+symbol = "_cmb_GetBestConquerFieldHelper"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_node_queries.c"
 
@@ -626674,12 +626674,12 @@ measured_at = "2026-12-27T14:09:39+00:00"
 ["GOLDDETL.0x004c09d0"]
 size = 285
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:06:36+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "d3_FindNearestConquerNode"
+name = "cmb_GetBestConquerField"
 kind = "FUNCTION"
-symbol = "_d3_FindNearestConquerNode"
+symbol = "_cmb_GetBestConquerField"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_FindNearestConquerNode.c"
 
@@ -626908,12 +626908,12 @@ measured_at = "2026-12-27T14:09:39+00:00"
 ["GOLDDETL.0x004c1650"]
 size = 139
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T00:45:17+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "ch_RunDeathFallAction"
+name = "cmb_PlayerDeadCallback"
 kind = "FUNCTION"
-symbol = "_ch_RunDeathFallAction"
+symbol = "_cmb_PlayerDeadCallback"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ch_RunDeathFallAction.c"
 
@@ -626942,12 +626942,12 @@ measured_at = "2026-12-27T14:09:39+00:00"
 ["GOLDDETL.0x004c16e0"]
 size = 447
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:06:50+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "cut_HandleUnitDefeat"
+name = "cmb_PlayerDead"
 kind = "FUNCTION"
-symbol = "_cut_HandleUnitDefeat"
+symbol = "_cmb_PlayerDead"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_unit_defeat_and_pickup.c"
 
@@ -626976,12 +626976,12 @@ measured_at = "2026-12-27T14:09:39+00:00"
 ["GOLDDETL.0x004c18a0"]
 size = 1070
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T00:45:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "gm_ResolveDuelHit"
+name = "cmb_AttackCallback"
 kind = "FUNCTION"
-symbol = "_gm_ResolveDuelHit"
+symbol = "_cmb_AttackCallback"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ResolveDuelHit.c"
 
@@ -627016,11 +627016,11 @@ updated_by = "test"
 ["GOLDDETL.0x004c1cd0"]
 size = 170
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T00:45:29+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-symbol = "_cut_FinishBombThrow"
-name = "cut_FinishBombThrow"
+symbol = "_cmb_AttackBombCallback"
+name = "cmb_AttackBombCallback"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_FinishBombThrow.c"
@@ -627050,12 +627050,12 @@ measured_at = "2026-12-27T14:09:39+00:00"
 ["GOLDDETL.0x004c1d80"]
 size = 136
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T00:45:35+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "cut_FinishPotThrow"
+name = "cmb_AttackGranatCallback"
 kind = "FUNCTION"
-symbol = "_cut_FinishPotThrow"
+symbol = "_cmb_AttackGranatCallback"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_FinishPotThrow.c"
 
@@ -627084,12 +627084,12 @@ measured_at = "2026-12-27T14:09:39+00:00"
 ["GOLDDETL.0x004c1e10"]
 size = 28
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T00:45:41+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "ch_HideAttachedCharacter"
+name = "cmb_EscapeCallback"
 kind = "FUNCTION"
-symbol = "_ch_HideAttachedCharacter"
+symbol = "_cmb_EscapeCallback"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ch_HideAttachedCharacter.c"
 
@@ -627356,12 +627356,12 @@ measured_at = "2026-12-27T14:09:39+00:00"
 ["GOLDDETL.0x004c2890"]
 size = 2087
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T01:30:43+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "cut_RunCombatStartDialog"
+name = "cmb_Begin"
 kind = "FUNCTION"
-symbol = "_cut_RunCombatStartDialog"
+symbol = "_cmb_Begin"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_RunCombatStartDialog.c"
 
@@ -627390,12 +627390,12 @@ measured_at = "2026-12-27T14:09:39+00:00"
 ["GOLDDETL.0x004c30c0"]
 size = 4923
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T01:30:49+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "d2_ShowCombatEndCutscene"
+name = "cmb_Finished"
 kind = "FUNCTION"
-symbol = "_d2_ShowCombatEndCutscene"
+symbol = "_cmb_Finished"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ShowCombatEndCutscene.c"
 
@@ -627670,12 +627670,12 @@ measured_at = "2026-12-27T14:09:39+00:00"
 ["GOLDDETL.0x004c4ef0"]
 size = 949
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T01:31:38+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "cut_StartCombatAttack"
+name = "cmb_ActAttack"
 kind = "FUNCTION"
-symbol = "_cut_StartCombatAttack"
+symbol = "_cmb_ActAttack"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_StartCombatAttack.c"
 
@@ -627744,12 +627744,12 @@ measured_at = "2026-12-27T14:09:39+00:00"
 ["GOLDDETL.0x004c52e0"]
 size = 103
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T01:31:51+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "cut_QueueHideCharacter"
+name = "cmb_ActEscapeDisappear"
 kind = "FUNCTION"
-symbol = "_cut_QueueHideCharacter"
+symbol = "_cmb_ActEscapeDisappear"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_QueueHideCharacter.c"
 
@@ -627778,12 +627778,12 @@ measured_at = "2026-12-27T14:09:39+00:00"
 ["GOLDDETL.0x004c5350"]
 size = 145
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T01:31:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "gm_StartGroundCollectAction"
+name = "cmb_ActRobTakeGood"
 kind = "FUNCTION"
-symbol = "_gm_StartGroundCollectAction"
+symbol = "_cmb_ActRobTakeGood"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_StartGroundCollectAction.c"
 
@@ -627880,12 +627880,12 @@ measured_at = "2026-12-27T14:09:39+00:00"
 ["GOLDDETL.0x004c54e0"]
 size = 454
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T01:32:16+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "d3_UpdateConquerFlag"
+name = "cmb_ActConquerField"
 kind = "FUNCTION"
-symbol = "_d3_UpdateConquerFlag"
+symbol = "_cmb_ActConquerField"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_UpdateConquerFlag.c"
 
@@ -627959,12 +627959,12 @@ updated_by = "test"
 ["GOLDDETL.0x004c59f0"]
 size = 4632
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T01:32:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "gm_UpdateTaskProgress"
+name = "cmb_ExecuteCommandsMaster"
 kind = "FUNCTION"
-symbol = "_gm_UpdateTaskProgress"
+symbol = "_cmb_ExecuteCommandsMaster"
 similarity = 98.965517
 moved_from = "src/Develop/DieGildeAddOn/game/gm_UpdateTaskProgress.c"
 
@@ -627998,12 +627998,12 @@ updated_by = "test"
 ["GOLDDETL.0x004c6c10"]
 size = 584
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T01:32:33+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "cut_RunTacticalCombat"
+name = "cmb_CombatLoop"
 kind = "FUNCTION"
-symbol = "_cut_RunTacticalCombat"
+symbol = "_cmb_CombatLoop"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_RunTacticalCombat.c"
 
@@ -870153,12 +870153,12 @@ updated_by = "verify"
 ["GOLDTL.0x004ce590"]
 size = 45
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:48:43+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-symbol = "_gm_LookupWeaponSpec"
+symbol = "_cmb_GetWeaponDesc"
 kind = "FUNCTION"
-name = "gm_LookupWeaponSpec"
+name = "cmb_GetWeaponDesc"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_GetUnitWeaponSpec.c"
 
 ["GOLDTL.0x004ce590".verification]
@@ -870188,12 +870188,12 @@ updated_by = "verify"
 ["GOLDTL.0x004ce5c0"]
 size = 68
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:48:43+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-symbol = "_gm_GetUnitWeaponSpec"
+symbol = "_cmb_GetPlayerWeaponPlayerBar"
 kind = "FUNCTION"
-name = "gm_GetUnitWeaponSpec"
+name = "cmb_GetPlayerWeaponPlayerBar"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_GetUnitWeaponSpec.c"
 
 ["GOLDTL.0x004ce5c0".verification]
@@ -870223,12 +870223,12 @@ updated_by = "verify"
 ["GOLDTL.0x004ce610"]
 size = 105
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:48:43+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-symbol = "_gm_GetEquippedCombatGear"
+symbol = "_cmb_GetPlayerWeapon"
 kind = "FUNCTION"
-name = "gm_GetEquippedCombatGear"
+name = "cmb_GetPlayerWeapon"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_GetUnitWeaponSpec.c"
 
 ["GOLDTL.0x004ce610".verification]
@@ -870258,12 +870258,12 @@ updated_by = "verify"
 ["GOLDTL.0x004ce680"]
 size = 87
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:49:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-symbol = "_gm_FindEntityActiveItem"
+symbol = "_cmb_GetPlayerWeaponObject"
 kind = "FUNCTION"
-name = "gm_FindEntityActiveItem"
+name = "cmb_GetPlayerWeaponObject"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
 
 ["GOLDTL.0x004ce680".verification]
@@ -870328,12 +870328,12 @@ updated_by = "verify"
 ["GOLDTL.0x004ce740"]
 size = 366
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:49:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-symbol = "_gm_CheckCombatGearWear"
+symbol = "_cmb_CheckWeaponUse"
 kind = "FUNCTION"
-name = "gm_CheckCombatGearWear"
+name = "cmb_CheckWeaponUse"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
 
 ["GOLDTL.0x004ce740".verification]
@@ -870410,12 +870410,12 @@ updated_by = "verify"
 ["GOLDTL.0x004ce9e0"]
 size = 221
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:49:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-symbol = "_ch_UpdateHeldObjectAttachment"
+symbol = "_cmb_SetPlayerEquipment"
 kind = "FUNCTION"
-name = "ch_UpdateHeldObjectAttachment"
+name = "cmb_SetPlayerEquipment"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
 
 ["GOLDTL.0x004ce9e0".verification]
@@ -870953,11 +870953,11 @@ updated_by = "verify"
 ["GOLDTL.0x004cf180"]
 size = 710
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-symbol = "_cut_UpdateActiveBombs"
-name = "cut_UpdateActiveBombs"
+symbol = "_cmb_UpdateBombs"
+name = "cmb_UpdateBombs"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/cut_combat_bombs.c"
 
@@ -871036,11 +871036,11 @@ updated_by = "verify"
 ["GOLDTL.0x004cf6b0"]
 size = 827
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-symbol = "_d3_UpdateMineExplosions"
-name = "d3_UpdateMineExplosions"
+symbol = "_cmb_UpdateGranats"
+name = "cmb_UpdateGranats"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/cut_combat_bombs.c"
 
@@ -871310,11 +871310,11 @@ updated_by = "verify"
 ["GOLDTL.0x004cfca0"]
 size = 350
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-symbol = "_d2_UpdateFloatingStatTexts"
-name = "d2_UpdateFloatingStatTexts"
+symbol = "_cmb_UpdateHitInfos"
+name = "cmb_UpdateHitInfos"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/cut_combat_overlays.c"
 
@@ -871664,11 +871664,11 @@ updated_by = "verify"
 ["GOLDTL.0x004d03e0"]
 size = 750
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-symbol = "_d2_DrawCameraPanArrows"
-name = "d2_DrawCameraPanArrows"
+symbol = "_cmb_ShowPannings"
+name = "cmb_ShowPannings"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/cut_combat_overlays.c"
 
@@ -872341,11 +872341,11 @@ updated_by = "verify"
 ["GOLDTL.0x004d1970"]
 size = 267
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-symbol = "_cut_SpawnCombatActor"
-name = "cut_SpawnCombatActor"
+symbol = "_cmb_CopyPlayer"
+name = "cmb_CopyPlayer"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/cut_combat_hud.c"
 
@@ -872423,11 +872423,11 @@ updated_by = "verify"
 ["GOLDTL.0x004d1ad0"]
 size = 539
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "d3_SpawnCombatFlagObjects"
-symbol = "_d3_SpawnCombatFlagObjects"
+name = "cmb_CreateEscapeFlagsHelper"
+symbol = "_cmb_CreateEscapeFlagsHelper"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/cut_combat_hud.c"
 
@@ -872614,11 +872614,11 @@ updated_by = "verify"
 ["GOLDTL.0x004d1ff0"]
 size = 2671
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-symbol = "_cut_SetupBattleArena"
-name = "cut_SetupBattleArena"
+symbol = "_cmb_Init"
+name = "cmb_Init"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/cut_combat_arena.c"
 
@@ -872673,11 +872673,11 @@ updated_by = "verify"
 ["GOLDTL.0x004d2a60"]
 size = 531
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-symbol = "_cut_CleanupCombatScene"
-name = "cut_CleanupCombatScene"
+symbol = "_cmb_Done"
+name = "cmb_Done"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/cut_combat_arena.c"
 
@@ -872720,11 +872720,11 @@ updated_by = "verify"
 ["GOLDTL.0x004d2c80"]
 size = 473
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-symbol = "_cut_PlaceCombatTeamAtDummies"
-name = "cut_PlaceCombatTeamAtDummies"
+symbol = "_cmb_StartFormation"
+name = "cmb_StartFormation"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/cut_combat_arena.c"
 
@@ -872767,12 +872767,12 @@ updated_by = "verify"
 ["GOLDTL.0x004d2e60"]
 size = 173
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-symbol = "_cut_RunGfxCutscene"
+symbol = "_cmb_Intro"
 kind = "FUNCTION"
-name = "cut_RunGfxCutscene"
+name = "cmb_Intro"
 moved_from = "src/Develop/DieGildeAddOn/game/cut_combat_arena.c"
 
 ["GOLDTL.0x004d2e60".verification]
@@ -872802,12 +872802,12 @@ updated_by = "verify"
 ["GOLDTL.0x004d2f10"]
 size = 91
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-symbol = "_cut_RunCombatFlightOutro"
+symbol = "_cmb_Outro"
 kind = "FUNCTION"
-name = "cut_RunCombatFlightOutro"
+name = "cmb_Outro"
 moved_from = "src/Develop/DieGildeAddOn/game/cut_combat_arena.c"
 
 ["GOLDTL.0x004d2f10".verification]
@@ -873025,12 +873025,12 @@ updated_by = "verify"
 ["GOLDTL.0x004d34b0"]
 size = 50
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-symbol = "_d3_CollectEscapePointsCallback"
+symbol = "_cmb_GetNearestEscapeHelper"
 kind = "FUNCTION"
-name = "d3_CollectEscapePointsCallback"
+name = "cmb_GetNearestEscapeHelper"
 moved_from = "src/Develop/Units/d3/d3_node_queries.c"
 
 ["GOLDTL.0x004d34b0".verification]
@@ -873060,12 +873060,12 @@ updated_by = "verify"
 ["GOLDTL.0x004d34f0"]
 size = 184
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-symbol = "_d3_FindNearestEscapeNode"
+symbol = "_cmb_GetNearestEscape"
 kind = "FUNCTION"
-name = "d3_FindNearestEscapeNode"
+name = "cmb_GetNearestEscape"
 moved_from = "src/Develop/Units/d3/d3_node_queries.c"
 
 ["GOLDTL.0x004d34f0".verification]
@@ -873095,12 +873095,12 @@ updated_by = "verify"
 ["GOLDTL.0x004d35b0"]
 size = 75
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-symbol = "_d3_CollectEnemyWareNode"
+symbol = "_cmb_GetBestGoodHelper"
 kind = "FUNCTION"
-name = "d3_CollectEnemyWareNode"
+name = "cmb_GetBestGoodHelper"
 moved_from = "src/Develop/Units/d3/d3_node_queries.c"
 
 ["GOLDTL.0x004d35b0".verification]
@@ -873130,12 +873130,12 @@ updated_by = "verify"
 ["GOLDTL.0x004d3600"]
 size = 170
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-symbol = "_d3_FindNearestEnemyWare"
+symbol = "_cmb_GetBestGood"
 kind = "FUNCTION"
-name = "d3_FindNearestEnemyWare"
+name = "cmb_GetBestGood"
 moved_from = "src/Develop/Units/d3/d3_node_queries.c"
 
 ["GOLDTL.0x004d3600".verification]
@@ -873165,12 +873165,12 @@ updated_by = "verify"
 ["GOLDTL.0x004d36b0"]
 size = 47
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-symbol = "_d3_CollectConquerNode"
+symbol = "_cmb_GetBestConquerFieldHelper"
 kind = "FUNCTION"
-name = "d3_CollectConquerNode"
+name = "cmb_GetBestConquerFieldHelper"
 moved_from = "src/Develop/Units/d3/d3_node_queries.c"
 
 ["GOLDTL.0x004d36b0".verification]
@@ -873200,11 +873200,11 @@ updated_by = "verify"
 ["GOLDTL.0x004d36e0"]
 size = 285
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-symbol = "_d3_FindNearestConquerNode"
-name = "d3_FindNearestConquerNode"
+symbol = "_cmb_GetBestConquerField"
+name = "cmb_GetBestConquerField"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d3/d3_FindNearestConquerNode.c"
 
@@ -873676,11 +873676,11 @@ updated_by = "verify"
 ["GOLDTL.0x004d4700"]
 size = 139
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "ch_RunDeathFallAction"
-symbol = "_ch_RunDeathFallAction"
+name = "cmb_PlayerDeadCallback"
+symbol = "_cmb_PlayerDeadCallback"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/ch_RunDeathFallAction.c"
 
@@ -873723,12 +873723,12 @@ updated_by = "verify"
 ["GOLDTL.0x004d4790"]
 size = 447
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-symbol = "_cut_HandleUnitDefeat"
+symbol = "_cmb_PlayerDead"
 kind = "FUNCTION"
-name = "cut_HandleUnitDefeat"
+name = "cmb_PlayerDead"
 moved_from = "src/Develop/DieGildeAddOn/game/cut_unit_defeat_and_pickup.c"
 
 ["GOLDTL.0x004d4790".verification]
@@ -873758,11 +873758,11 @@ updated_by = "verify"
 ["GOLDTL.0x004d4950"]
 size = 1070
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "gm_ResolveDuelHit"
-symbol = "_gm_ResolveDuelHit"
+name = "cmb_AttackCallback"
+symbol = "_cmb_AttackCallback"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ResolveDuelHit.c"
 
@@ -873811,12 +873811,12 @@ updated_by = "verify"
 ["GOLDTL.0x004d4d80"]
 size = 170
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "cut_FinishBombThrow"
+name = "cmb_AttackBombCallback"
 kind = "FUNCTION"
-symbol = "_cut_FinishBombThrow"
+symbol = "_cmb_AttackBombCallback"
 moved_from = "src/Develop/DieGildeAddOn/game/cut_FinishBombThrow.c"
 
 ["GOLDTL.0x004d4d80".verification]
@@ -873864,12 +873864,12 @@ updated_by = "verify"
 ["GOLDTL.0x004d4e30"]
 size = 136
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-symbol = "_cut_FinishPotThrow"
+symbol = "_cmb_AttackGranatCallback"
 kind = "FUNCTION"
-name = "cut_FinishPotThrow"
+name = "cmb_AttackGranatCallback"
 moved_from = "src/Develop/DieGildeAddOn/game/cut_FinishPotThrow.c"
 
 ["GOLDTL.0x004d4e30".verification]
@@ -873899,12 +873899,12 @@ updated_by = "verify"
 ["GOLDTL.0x004d4ec0"]
 size = 28
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-symbol = "_ch_HideAttachedCharacter"
+symbol = "_cmb_EscapeCallback"
 kind = "FUNCTION"
-name = "ch_HideAttachedCharacter"
+name = "cmb_EscapeCallback"
 moved_from = "src/Develop/DieGildeAddOn/game/ch_HideAttachedCharacter.c"
 
 ["GOLDTL.0x004d4ec0".verification]
@@ -874233,11 +874233,11 @@ updated_by = "verify"
 ["GOLDTL.0x004d5940"]
 size = 2087
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-symbol = "_cut_RunCombatStartDialog"
-name = "cut_RunCombatStartDialog"
+symbol = "_cmb_Begin"
+name = "cmb_Begin"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/cut_RunCombatStartDialog.c"
 
@@ -874287,11 +874287,11 @@ updated_by = "verify"
 size = 4923
 status = "EXACT"
 note = "Goal72 inferred role: Combat outcome/results UI and post-combat settlement. Counterpart GOLD.0x004d4d70 supported by full native structure, resources and callers, not a compiled shared-provider claim. See .scratch/goal72/large/REPORT.md and manifest.json. Native-only mapping; original TU, source spelling and selected build provider remain unresolved. No source, symbol, status, verification or storage owner is registered. Complete comparison span includes local tables/internal alignment; separately verified trailing NOPs are excluded. No new matched bytes."
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
-name = "d2_ShowCombatEndCutscene"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
+name = "cmb_Finished"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-symbol = "_d2_ShowCombatEndCutscene"
+symbol = "_cmb_Finished"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d2.v1/d2_ShowCombatEndCutscene.c"
 
@@ -874678,11 +874678,11 @@ updated_by = "verify"
 ["GOLDTL.0x004d8200"]
 size = 949
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-symbol = "_cut_StartCombatAttack"
-name = "cut_StartCombatAttack"
+symbol = "_cmb_ActAttack"
+name = "cmb_ActAttack"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/cut_StartCombatAttack.c"
 
@@ -874760,12 +874760,12 @@ updated_by = "verify"
 ["GOLDTL.0x004d85f0"]
 size = 103
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-symbol = "_cut_QueueHideCharacter"
+symbol = "_cmb_ActEscapeDisappear"
 kind = "FUNCTION"
-name = "cut_QueueHideCharacter"
+name = "cmb_ActEscapeDisappear"
 moved_from = "src/Develop/DieGildeAddOn/game/cut_QueueHideCharacter.c"
 
 ["GOLDTL.0x004d85f0".verification]
@@ -874795,12 +874795,12 @@ updated_by = "verify"
 ["GOLDTL.0x004d8660"]
 size = 145
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-symbol = "_gm_StartGroundCollectAction"
+symbol = "_cmb_ActRobTakeGood"
 kind = "FUNCTION"
-name = "gm_StartGroundCollectAction"
+name = "cmb_ActRobTakeGood"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_StartGroundCollectAction.c"
 
 ["GOLDTL.0x004d8660".verification]
@@ -874912,11 +874912,11 @@ updated_by = "verify"
 ["GOLDTL.0x004d87f0"]
 size = 454
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-symbol = "_d3_UpdateConquerFlag"
-name = "d3_UpdateConquerFlag"
+symbol = "_cmb_ActConquerField"
+name = "cmb_ActConquerField"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d3/d3_UpdateConquerFlag.c"
 
@@ -875007,11 +875007,11 @@ updated_by = "verify"
 size = 4632
 status = "EXACT"
 note = "Goal72 inferred role: Combat scene task/actor command progression. Counterpart GOLD.0x004d76a0 supported by full native structure, resources and callers, not a compiled shared-provider claim. See .scratch/goal72/large/REPORT.md and manifest.json. Native-only mapping; original TU, source spelling and selected build provider remain unresolved. No source, symbol, status, verification or storage owner is registered. Complete comparison span includes local tables/internal alignment; separately verified trailing NOPs are excluded. No new matched bytes."
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
-name = "gm_UpdateTaskProgress"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
+name = "cmb_ExecuteCommandsMaster"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-symbol = "_gm_UpdateTaskProgress"
+symbol = "_cmb_ExecuteCommandsMaster"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_UpdateTaskProgress.c"
 
@@ -875078,12 +875078,12 @@ updated_by = "verify"
 ["GOLDTL.0x004d9f20"]
 size = 584
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-symbol = "_cut_RunTacticalCombat"
+symbol = "_cmb_CombatLoop"
 kind = "FUNCTION"
-name = "cut_RunTacticalCombat"
+name = "cmb_CombatLoop"
 moved_from = "src/Develop/DieGildeAddOn/game/cut_RunTacticalCombat.c"
 
 ["GOLDTL.0x004d9f20".verification]
@@ -1144730,12 +1144730,12 @@ updated_by = "verify"
 size = 45
 status = "EXACT"
 ghidra = "find_by_id"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:48:43+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-symbol = "_gm_LookupWeaponSpec"
+symbol = "_cmb_GetWeaponDesc"
 kind = "FUNCTION"
-name = "gm_LookupWeaponSpec"
+name = "cmb_GetWeaponDesc"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_GetUnitWeaponSpec.c"
 
 ["SERVER.0x1000c670".verification]
@@ -1145894,12 +1145894,12 @@ updated_by = "verify"
 ["SERVER.0x1000c6a0"]
 size = 102
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:48:43+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-symbol = "_gm_GetEquippedCombatGear"
+symbol = "_cmb_GetPlayerWeapon"
 kind = "FUNCTION"
-name = "gm_GetEquippedCombatGear"
+name = "cmb_GetPlayerWeapon"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_GetUnitWeaponSpec.c"
 
 ["SERVER.0x1000c6a0".verification]
@@ -1381620,12 +1381620,12 @@ updated_by = "verify"
 ["SERVERDE.0x1000b930"]
 size = 45
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:48:43+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-name = "gm_LookupWeaponSpec"
+name = "cmb_GetWeaponDesc"
 kind = "FUNCTION"
-symbol = "_gm_LookupWeaponSpec"
+symbol = "_cmb_GetWeaponDesc"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_GetUnitWeaponSpec.c"
 
 ["SERVERDE.0x1000b930".verification]
@@ -1381691,11 +1381691,11 @@ updated_by = "verify"
 ["SERVERDE.0x1000b960"]
 size = 105
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:48:43+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:35:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
-symbol = "_gm_GetEquippedCombatGear"
-name = "gm_GetEquippedCombatGear"
+symbol = "_cmb_GetPlayerWeapon"
+name = "cmb_GetPlayerWeapon"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_GetUnitWeaponSpec.c"
 

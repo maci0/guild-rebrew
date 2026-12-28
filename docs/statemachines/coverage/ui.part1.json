@@ -201,7 +201,7 @@
     "reason": "Primary source of ui-d2-tutorial-input-dispatch."
   },
   {
-    "functions": ["d2_DrawCameraPanArrows"],
+    "functions": ["cmb_ShowPannings"],
     "verdict": "lookup",
     "reason": "Same mapping as d2_DrawCameraScrollArrows for the camera pad variant. Nothing is kept between frames."
   },

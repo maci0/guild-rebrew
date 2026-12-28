@@ -11538,8 +11538,8 @@ int gm_CheckBuildingCategoryForItem(ENTITY_SLOT* o, int type)
 
 int d2_GetFormWindow(int, int);
 int d2_CreateWindowScrollbar(int, int, int, int, int, int*, int*, int*);
-WEAPON_SPEC* gm_LookupWeaponSpec(int);
-int* gm_GetEquippedCombatGear(int);
+WEAPON_SPEC* cmb_GetWeaponDesc(int);
+int* cmb_GetPlayerWeapon(int);
 
 void d2_ClearSelectedControl(void);
 
@@ -11633,10 +11633,10 @@ refresh_equipment_grid:
 							d2_GetControlValue(
 								((Slot_778da0*) produktion_Storage.d2_StockUiSlots)[record_index_or_result].x10
 							) != 0) {
-							if (gm_LookupWeaponSpec(
+							if (cmb_GetWeaponDesc(
 									((Slot_778da0*) produktion_Storage.d2_StockUiSlots)[record_index_or_result].x0
 								) != 0) {
-								if (*gm_GetEquippedCombatGear(selected_worker_record) != 0) {
+								if (*cmb_GetPlayerWeapon(selected_worker_record) != 0) {
 									sv_MessageBox((int) (int) txt_TextTable.txt_TextEntries[6623], 4);
 									continue;
 								}
@@ -11679,7 +11679,7 @@ refresh_equipment_grid:
 							d2_GetControlValue(
 								((Slot_778da0*) produktion_Storage.d2_TradeCartUiSlots)[record_index_or_result].x10
 							) != 0) {
-							if (gm_LookupWeaponSpec(
+							if (cmb_GetWeaponDesc(
 									((Slot_778da0*) produktion_Storage.d2_TradeCartUiSlots)[record_index_or_result].x0
 								) != 0) {
 								weapon_item_id =
@@ -11726,7 +11726,7 @@ refresh_equipment_grid:
 					while (cm_AreQueuedCommandsDone() == 0) {
 						cm_StepCommandQueue();
 					}
-					ch_UpdateHeldObjectAttachment((char*) selected_worker_record);
+					cmb_SetPlayerEquipment((char*) selected_worker_record);
 				}
 				break;
 			}
@@ -11775,7 +11775,7 @@ refresh_equipment_grid:
 		training_row_cursor = (int*) ((int) inventory_Context.d2_TrainingRows + 0x0);
 		do {
 			if (*training_row_cursor != 0) {
-				ch_UpdateHeldObjectAttachment((char*) (*training_row_cursor));
+				cmb_SetPlayerEquipment((char*) (*training_row_cursor));
 			}
 			training_row_cursor += 0x10;
 		} while ((int) training_row_cursor < ((int) inventory_Context.d2_TrainingRows + 0x800));

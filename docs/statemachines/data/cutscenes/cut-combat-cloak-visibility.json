@@ -76,7 +76,7 @@
       "event": "frame",
       "guard": "cloak && own_side",
       "calls": [
-        "gm_GetEquippedCombatGear",
+        "cmb_GetPlayerWeapon",
         "gm_GetEntityControlMask",
         "d3_SetObjectTreeVisible",
         "d3_ChangeObjectTransparency"
@@ -90,7 +90,7 @@
       "event": "frame",
       "guard": "cloak && distance < 100",
       "calls": [
-        "gm_GetEquippedCombatGear",
+        "cmb_GetPlayerWeapon",
         "gm_GetEntityControlMask",
         "gm_EntitiesDifferByOwnerPtr",
         "gm_CalcEntityFlatDistance",
@@ -106,7 +106,7 @@
       "event": "frame",
       "guard": "cloak",
       "calls": [
-        "gm_GetEquippedCombatGear",
+        "cmb_GetPlayerWeapon",
         "gm_GetEntityControlMask",
         "gm_EntitiesDifferByOwnerPtr",
         "gm_CalcEntityFlatDistance",
@@ -122,7 +122,7 @@
       "src": "0x004d015a",
       "doc": "Without the item there is nothing to hide.",
       "calls": [
-        "gm_GetEquippedCombatGear"
+        "cmb_GetPlayerWeapon"
       ]
     }
   ],

@@ -8,7 +8,7 @@
   "summary": "Plays the camera flight that opens a fight. It first replaces the music with one of five battle tracks picked by a roll, refreshes weather and daylight, then runs the intro script with the overlay hidden.",
   "sources": [
     {
-      "function": "cut_RunGfxCutscene",
+      "function": "cmb_Intro",
       "module": "GOLDTL",
       "va": "0x004d2e60",
       "basis": "source"
@@ -106,14 +106,14 @@
       "actions": [
         "overlay_hidden = 1"
       ],
-      "src": "cut_RunGfxCutscene:6",
+      "src": "cmb_Intro:6",
       "doc": "The overlay is switched off."
     },
     {
       "from": "music",
       "to": "prepare",
       "guard": "!music_enabled",
-      "src": "cut_RunGfxCutscene:7",
+      "src": "cmb_Intro:7",
       "doc": "Music is switched off in the options, so no track is forced."
     },
     {
@@ -127,7 +127,7 @@
         "gm_RandomMod",
         "msx_OverrideMusicTrack"
       ],
-      "src": "cut_RunGfxCutscene:9",
+      "src": "cmb_Intro:9",
       "doc": "Roll below 20: Krieg."
     },
     {
@@ -141,7 +141,7 @@
         "gm_RandomMod",
         "msx_OverrideMusicTrack"
       ],
-      "src": "cut_RunGfxCutscene:12",
+      "src": "cmb_Intro:12",
       "doc": "Roll 20 to 39: Ruestet Euch."
     },
     {
@@ -155,7 +155,7 @@
         "gm_RandomMod",
         "msx_OverrideMusicTrack"
       ],
-      "src": "cut_RunGfxCutscene:15",
+      "src": "cmb_Intro:15",
       "doc": "Roll 40 to 59: Flucht."
     },
     {
@@ -169,7 +169,7 @@
         "gm_RandomMod",
         "msx_OverrideMusicTrack"
       ],
-      "src": "cut_RunGfxCutscene:18",
+      "src": "cmb_Intro:18",
       "doc": "Roll 60 to 79: Der Seuchenzug."
     },
     {
@@ -182,7 +182,7 @@
         "gm_RandomMod",
         "msx_OverrideMusicTrack"
       ],
-      "src": "cut_RunGfxCutscene:21",
+      "src": "cmb_Intro:21",
       "doc": "Roll 80 to 99: Am kuehlen Grabe."
     },
     {
@@ -196,7 +196,7 @@
         "evt_OpenScript",
         "evt_RunScript"
       ],
-      "src": "cut_RunGfxCutscene:28",
+      "src": "cmb_Intro:28",
       "doc": "The intro script was loaded and starts."
     },
     {
@@ -206,7 +206,7 @@
       "actions": [
         "overlay_hidden = 0"
       ],
-      "src": "cut_RunGfxCutscene:29",
+      "src": "cmb_Intro:29",
       "doc": "The script is missing, so the flight is skipped.",
       "calls": [
         "d3_UpdateWeatherAndSkyBlend",
@@ -224,12 +224,12 @@
       "calls": [
         "evt_WaitAndCancelScript"
       ],
-      "src": "cut_RunGfxCutscene:31",
+      "src": "cmb_Intro:31",
       "doc": "The flight ended or was cancelled."
     }
   ],
   "notes": [
-    "The matching outro (cut_RunCombatFlightOutro) is a transition of cut-combat-cutscene.",
+    "The matching outro (cmb_Outro) is a transition of cut-combat-cutscene.",
     "Track names are the mp3 symbol names; the files were not opened."
   ]
 }

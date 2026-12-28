@@ -8,7 +8,7 @@
   "summary": "Screen shown after a fight. It names the winner, lists both parties, and settles the spoils: loot, the fate of a conquered building (take over, plunder, damage or spare), or the arena payout. A human winner chooses in a message box, a computer family rolls a die.",
   "sources": [
     {
-      "function": "d2_ShowCombatEndCutscene",
+      "function": "cmb_Finished",
       "module": "GOLDTL",
       "va": "0x004d6170",
       "basis": "native"

@@ -64,8 +64,8 @@ stateDiagram-v2
 | 5 | Selection pending | click-worker | `!item_is_weapon` | Selection pending | The ticked item is not a weapon; message txt_TextEntries[0x19dd]. |  | `sv_MessageBox` | `ob_EquipPlayer:116` |
 | 6 | Selection pending | click-worker | `worker_armed` | Selection pending | The worker already carries a weapon; message txt_TextEntries[0x19df]. The scan goes on with the next ticked store slot (continue, not break), so each further ticked weapon slot shows the message again, and the trade cart slots are still scanned. |  | `sv_MessageBox` | `ob_EquipPlayer:84` |
 | 7 | Selection pending | click-worker | `!fits_worker` | Selection pending | This kind of worker may not carry the item; message txt_TextEntries[0x19e0]. |  | `sv_MessageBox` | `ob_EquipPlayer:112` |
-| 8 | Selection pending | click-worker |  | Selection pending | One piece moves from the first ticked store slot to the worker and that slot's count drops by one. The same click then also scans the trade cart slots and can hand out one more piece from the first ticked cart slot, without the armed check. The worker model is updated once the server has answered. | `handed_out++` | `cm_BeginCommandSync` `cm_SendSellObjekt` `d2_SetElementValue` `cm_EndCommandSync` `ch_UpdateHeldObjectAttachment` | `ob_EquipPlayer:91` |
-| 9 | Selection pending | click-take-back |  | Selection pending | Every ticked gear slot of every worker goes back to the store. | `taken_back++` | `cm_BeginCommandSync` `cm_SendSellObjekt` `cm_EndCommandSync` `ch_UpdateHeldObjectAttachment` | `ob_EquipPlayer:186` |
+| 8 | Selection pending | click-worker |  | Selection pending | One piece moves from the first ticked store slot to the worker and that slot's count drops by one. The same click then also scans the trade cart slots and can hand out one more piece from the first ticked cart slot, without the armed check. The worker model is updated once the server has answered. | `handed_out++` | `cm_BeginCommandSync` `cm_SendSellObjekt` `d2_SetElementValue` `cm_EndCommandSync` `cmb_SetPlayerEquipment` | `ob_EquipPlayer:91` |
+| 9 | Selection pending | click-take-back |  | Selection pending | Every ticked gear slot of every worker goes back to the store. | `taken_back++` | `cm_BeginCommandSync` `cm_SendSellObjekt` `cm_EndCommandSync` `cmb_SetPlayerEquipment` | `ob_EquipPlayer:186` |
 | 10 | Selection pending | right-click |  | Nothing selected | The first right click only clears all ticks. |  | `CountDisplayCounters` `ResetDisplayCounters` `d2_SetElementValue` | `ob_EquipPlayer:235` |
 | 11 | Nothing selected | right-click |  | Closed | With nothing ticked the right click closes the dialog. |  | `d2_DestroyForm` `sv_ZoomOut` | `ob_EquipPlayer:231` |
 
@@ -85,8 +85,8 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `owner_blocked` | input | bool | 0 |  | sv_MeisterAktiv(building) is nonzero: the building's master runs the business and the player is told 'X is taking care of that!' (see character-script-flag). |
 | `has_store` | input | bool | 1 |  | The building has a container entity of kind 0x2a or 0x116. |
-| `item_is_weapon` | input | bool | 1 |  | gm_LookupWeaponSpec(selected item) is nonzero. |
-| `worker_armed` | input | bool | 0 |  | gm_GetEquippedCombatGear(worker) reports gear already. |
+| `item_is_weapon` | input | bool | 1 |  | cmb_GetWeaponDesc(selected item) is nonzero. |
+| `worker_armed` | input | bool | 0 |  | cmb_GetPlayerWeapon(worker) reports gear already. |
 | `fits_worker` | input | bool | 1 |  | gm_CheckBuildingCategoryForItem(worker, item) is nonzero. |
 | `handed_out` | output | int | 0 |  | Weapons moved from the store to a worker. |
 | `taken_back` | output | int | 0 |  | Take back requests sent. |

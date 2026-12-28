@@ -103,7 +103,7 @@ stateDiagram-v2
 ## Sub-machines
 
 - [Location track start](music-location-track-start.md): msx_StartLocationTrack starts the music of the building the player visits. It settles the score of the previously active track group, finds the group for the building category, and either resumes the group's remembered track or draws a new one from msx_LocationTrackTable by category, owner and season.
-- [Music override for cutscenes](music-override.md): msx_OverrideMusicTrack replaces the background music with a fixed track or ducks the master volume, and switches the 3D ambient sound off. msx_RestoreMusicVolume ends the override. cut_RunGfxCutscene and cut_CleanupCombatScene are the callers found.
+- [Music override for cutscenes](music-override.md): msx_OverrideMusicTrack replaces the background music with a fixed track or ducks the master volume, and switches the 3D ambient sound off. msx_RestoreMusicVolume ends the override. cmb_Intro and cmb_Done are the callers found.
 - [Outdoor track selection by season](music-outdoor-track-select.md): msx_SelectOutdoorTrack starts the outdoor music. It resumes the remembered outdoor track when the outdoor group (id 0x2694) still has a name. Otherwise it draws a track for the current season and repeats the draw while the result equals the last outdoor track.
 - [Track group active flag and score](music-group-score.md): Each entry of msx_LocationTrackGroups has an active byte (+0x112) and a score. The score is the chance out of 128 that a location change interrupts the group's running track. Starts add to it and stops subtract from it.
 

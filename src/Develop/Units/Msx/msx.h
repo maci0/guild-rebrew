@@ -84,7 +84,7 @@ int sfx_StopSample(int key);
 char* sbs_FindSampleInVariation(int id, const char* name);
 char* sb_GetSamplebankHandleWithEntry(char* key);
 
-void cut_RunCombatFlightOutro(void);
+void cmb_Outro(void);
 void sb_SetLoopCount(int* p, int value);
 
 #ifndef REBREW_SERVER

@@ -5,7 +5,7 @@
   "parent": "music-scheduler",
   "subsystem": "audio",
   "kind": "fsm",
-  "summary": "msx_OverrideMusicTrack replaces the background music with a fixed track or ducks the master volume, and switches the 3D ambient sound off. msx_RestoreMusicVolume ends the override. cut_RunGfxCutscene and cut_CleanupCombatScene are the callers found.",
+  "summary": "msx_OverrideMusicTrack replaces the background music with a fixed track or ducks the master volume, and switches the 3D ambient sound off. msx_RestoreMusicVolume ends the override. cmb_Intro and cmb_Done are the callers found.",
   "stateVar": "msx_MusicOverrideActive",
   "sources": [
     {

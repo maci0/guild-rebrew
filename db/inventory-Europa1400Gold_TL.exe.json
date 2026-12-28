@@ -52004,7 +52004,7 @@
   {
     "va": 5039504,
     "size": 45,
-    "name": "fcn.004ce590",
+    "name": "cmb_GetWeaponDesc",
     "extent_history": [
       {
         "old_size": 48,
@@ -52018,7 +52018,7 @@
   {
     "va": 5039552,
     "size": 68,
-    "name": "fcn.004ce5c0",
+    "name": "cmb_GetPlayerWeaponPlayerBar",
     "extent_history": [
       {
         "old_size": 68,
@@ -52039,7 +52039,7 @@
   {
     "va": 5039632,
     "size": 105,
-    "name": "fcn.004ce610",
+    "name": "cmb_GetPlayerWeapon",
     "extent_history": [
       {
         "old_size": 105,
@@ -52060,7 +52060,7 @@
   {
     "va": 5039744,
     "size": 87,
-    "name": "fcn.004ce680",
+    "name": "cmb_GetPlayerWeaponObject",
     "extent_history": [
       {
         "old_size": 96,
@@ -52095,7 +52095,7 @@
   {
     "va": 5039936,
     "size": 366,
-    "name": "fcn.004ce740",
+    "name": "cmb_CheckWeaponUse",
     "extent_history": [
       {
         "old_size": 368,
@@ -52123,7 +52123,7 @@
   {
     "va": 5040608,
     "size": 221,
-    "name": "fcn.004ce9e0",
+    "name": "cmb_SetPlayerEquipment",
     "extent_history": [
       {
         "old_size": 224,
@@ -52368,7 +52368,7 @@
   {
     "va": 5042560,
     "size": 710,
-    "name": "fcn.004cf180",
+    "name": "cmb_UpdateBombs",
     "extent_history": [
       {
         "old_size": 710,
@@ -52403,7 +52403,7 @@
   {
     "va": 5043888,
     "size": 827,
-    "name": "fcn.004cf6b0",
+    "name": "cmb_UpdateGranats",
     "extent_history": [
       {
         "old_size": 827,
@@ -52550,7 +52550,7 @@
   {
     "va": 5045408,
     "size": 350,
-    "name": "fcn.004cfca0",
+    "name": "cmb_UpdateHitInfos",
     "extent_history": [
       {
         "old_size": 352,
@@ -52718,7 +52718,7 @@
   {
     "va": 5047264,
     "size": 750,
-    "name": "fcn.004d03e0",
+    "name": "cmb_ShowPannings",
     "extent_history": [
       {
         "old_size": null,
@@ -53066,7 +53066,7 @@
   {
     "va": 5052784,
     "size": 267,
-    "name": "fcn.004d1970",
+    "name": "cmb_CopyPlayer",
     "extent_history": [
       {
         "old_size": null,
@@ -53101,7 +53101,7 @@
   {
     "va": 5053136,
     "size": 539,
-    "name": "fcn.004d1ad0",
+    "name": "cmb_CreateEscapeFlagsHelper",
     "extent_history": [
       {
         "old_size": null,
@@ -53199,7 +53199,7 @@
   {
     "va": 5054448,
     "size": 2671,
-    "name": "fcn.004d1ff0",
+    "name": "cmb_Init",
     "extent_history": [
       {
         "old_size": 2672,
@@ -53227,7 +53227,7 @@
   {
     "va": 5057120,
     "size": 531,
-    "name": "fcn.004d2a60",
+    "name": "cmb_Done",
     "extent_history": [
       {
         "old_size": 1017,
@@ -53262,7 +53262,7 @@
   {
     "va": 5057664,
     "size": 473,
-    "name": "fcn.004d2c80",
+    "name": "cmb_StartFormation",
     "extent_history": [
       {
         "old_size": null,
@@ -53290,7 +53290,7 @@
   {
     "va": 5058144,
     "size": 173,
-    "name": "fcn.004d2e60",
+    "name": "cmb_Intro",
     "extent_history": [
       {
         "old_size": 173,
@@ -53311,7 +53311,7 @@
   {
     "va": 5058320,
     "size": 91,
-    "name": "fcn.004d2f10",
+    "name": "cmb_Outro",
     "extent_history": [
       {
         "old_size": 91,
@@ -53400,7 +53400,7 @@
   {
     "va": 5059760,
     "size": 50,
-    "name": "fcn.004d34b0",
+    "name": "cmb_GetNearestEscapeHelper",
     "extent_history": [
       {
         "old_size": 50,
@@ -53421,7 +53421,7 @@
   {
     "va": 5059824,
     "size": 184,
-    "name": "fcn.004d34f0",
+    "name": "cmb_GetNearestEscape",
     "extent_history": [
       {
         "old_size": 184,
@@ -53442,7 +53442,7 @@
   {
     "va": 5060016,
     "size": 75,
-    "name": "fcn.004d35b0",
+    "name": "cmb_GetBestGoodHelper",
     "extent_history": [
       {
         "old_size": 75,
@@ -53463,7 +53463,7 @@
   {
     "va": 5060096,
     "size": 170,
-    "name": "fcn.004d3600",
+    "name": "cmb_GetBestGood",
     "extent_history": [
       {
         "old_size": 170,
@@ -53484,7 +53484,7 @@
   {
     "va": 5060272,
     "size": 47,
-    "name": "fcn.004d36b0",
+    "name": "cmb_GetBestConquerFieldHelper",
     "extent_history": [
       {
         "old_size": 47,
@@ -53505,7 +53505,7 @@
   {
     "va": 5060320,
     "size": 285,
-    "name": "fcn.004d36e0",
+    "name": "cmb_GetBestConquerField",
     "extent_history": [
       {
         "old_size": 288,
@@ -53706,7 +53706,7 @@
   {
     "va": 5064448,
     "size": 139,
-    "name": "fcn.004d4700",
+    "name": "cmb_PlayerDeadCallback",
     "extent_history": [
       {
         "old_size": null,
@@ -53734,7 +53734,7 @@
   {
     "va": 5064592,
     "size": 447,
-    "name": "fcn.004d4790",
+    "name": "cmb_PlayerDead",
     "extent_history": [
       {
         "old_size": 1696,
@@ -53755,7 +53755,7 @@
   {
     "va": 5065040,
     "size": 1070,
-    "name": "fcn.004d4950",
+    "name": "cmb_AttackCallback",
     "extent_history": [
       {
         "old_size": null,
@@ -53790,7 +53790,7 @@
   {
     "va": 5066112,
     "size": 170,
-    "name": "fcn.004d4d80",
+    "name": "cmb_AttackBombCallback",
     "extent_history": [
       {
         "old_size": null,
@@ -53804,7 +53804,7 @@
   {
     "va": 5066288,
     "size": 136,
-    "name": "fcn.004d4e30",
+    "name": "cmb_AttackGranatCallback",
     "extent_history": [
       {
         "old_size": 136,
@@ -53825,7 +53825,7 @@
   {
     "va": 5066432,
     "size": 28,
-    "name": "fcn.004d4ec0",
+    "name": "cmb_EscapeCallback",
     "extent_history": [
       {
         "old_size": 28,
@@ -53993,7 +53993,7 @@
   {
     "va": 5069120,
     "size": 2087,
-    "name": "fcn.004d5940",
+    "name": "cmb_Begin",
     "extent_history": [
       {
         "old_size": 2087,
@@ -54014,7 +54014,7 @@
   {
     "va": 5071216,
     "size": 4923,
-    "name": "fcn.004d6170",
+    "name": "cmb_Finished",
     "extent_history": [
       {
         "old_size": 4928,
@@ -54187,7 +54187,7 @@
   {
     "va": 5079552,
     "size": 949,
-    "name": "fcn.004d8200",
+    "name": "cmb_ActAttack",
     "extent_history": [
       {
         "old_size": 949,
@@ -54229,7 +54229,7 @@
   {
     "va": 5080560,
     "size": 103,
-    "name": "fcn.004d85f0",
+    "name": "cmb_ActEscapeDisappear",
     "extent_history": [
       {
         "old_size": 103,
@@ -54250,7 +54250,7 @@
   {
     "va": 5080672,
     "size": 145,
-    "name": "fcn.004d8660",
+    "name": "cmb_ActRobTakeGood",
     "extent_history": [
       {
         "old_size": 145,
@@ -54313,7 +54313,7 @@
   {
     "va": 5081072,
     "size": 454,
-    "name": "fcn.004d87f0",
+    "name": "cmb_ActConquerField",
     "extent_history": [
       {
         "old_size": 464,
@@ -54369,7 +54369,7 @@
   {
     "va": 5082368,
     "size": 4632,
-    "name": "fcn.004d8d00",
+    "name": "cmb_ExecuteCommandsMaster",
     "extent_history": [
       {
         "old_size": 4640,
@@ -54397,7 +54397,7 @@
   {
     "va": 5087008,
     "size": 584,
-    "name": "fcn.004d9f20",
+    "name": "cmb_CombatLoop",
     "extent_history": [
       {
         "old_size": 624,

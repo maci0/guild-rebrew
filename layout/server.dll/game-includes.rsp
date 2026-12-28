@@ -60,8 +60,8 @@
 /INCLUDE:_ahm_FireEntityAndCleanup
 /INCLUDE:_ahm_AllocAhmInfo
 /INCLUDE:_ahm_InitRandomEntity
-/INCLUDE:_gm_LookupWeaponSpec
-/INCLUDE:_gm_GetEquippedCombatGear
+/INCLUDE:_cmb_GetWeaponDesc
+/INCLUDE:_cmb_GetPlayerWeapon
 /INCLUDE:_ahm_GetCommandPayloadSize
 /INCLUDE:_cm_CheckCommandGroup
 /INCLUDE:_cm_ResolveSpecialEntityId

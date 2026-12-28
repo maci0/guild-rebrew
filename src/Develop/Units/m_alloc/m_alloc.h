@@ -92,7 +92,7 @@ void d2_LoadCityMapImage(void);
 void d2_RefreshTownView(unsigned char a0, int a1);
 void d2_ReleaseOverlaySprite(void* node);
 int d2_Show(int idx, char* path);
-void d2_UpdateFloatingStatTexts(void);
+void cmb_UpdateHitInfos(void);
 extern void* d3_ActiveLights;
 char d3q_AddObject2Node(char* e, char* ctx);
 char* d3q_AddAllInside(char* src, float* lo, float* hi);

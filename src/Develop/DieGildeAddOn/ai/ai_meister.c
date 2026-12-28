@@ -118,7 +118,7 @@ int gm_GetMsgObjektField(void* msg, int obj_id);
 float gm_GetSeasonPrice(int id, unsigned char k);
 int gm_GetStorageSlotCapacity(void* pkt, int item_id);
 #if !defined(REBREW_GOLDDETL)
-WEAPON_SPEC* gm_LookupWeaponSpec(int);
+WEAPON_SPEC* cmb_GetWeaponDesc(int);
 #endif
 void* gm_fn_Objekt(void);
 int sim_Supermap2Tile(int, int*, int*);
@@ -3093,7 +3093,7 @@ int gm_GetBuildingTechEffect(void*, int, int);
 int gm_GetEntityMood(void* e);
 float gm_GetHireWage(void*, int, int, int);
 int gm_GetMsgObjektField(void* msg, int obj_id);
-WEAPON_SPEC* gm_LookupWeaponSpec(int);
+WEAPON_SPEC* cmb_GetWeaponDesc(int);
 int gm_QueryEntitySum(int, char);
 void gv_AssignGraveyardField(void* o);
 #endif
@@ -7521,7 +7521,7 @@ void ai_ArmMeisterWorkers(char* meister_entity, char* supply_slot)
 			}
 		}
 		if (selected_request != 0 && *(int*) (selected_request + 0x28) != 0 &&
-			gm_LookupWeaponSpec(*(int*) selected_request) != 0 &&
+			cmb_GetWeaponDesc(*(int*) selected_request) != 0 &&
 			gm_CheckBuildingCategoryForItem(meister_entity, *(int*) selected_request) != 0) {
 			sprintf(
 				buf,

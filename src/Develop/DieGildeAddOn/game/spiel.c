@@ -11770,7 +11770,7 @@ typedef struct {
 
 #define S(p) ((CLIENT_SPIELER*) (p))
 int gm_EntityQuerySum(int);
-int gm_LookupWeaponSpec(int);
+int cmb_GetWeaponDesc(int);
 /* ADDRESS: GOLDTL 0x0050a7e0 */
 /* ADDRESS: GOLDDETL 0x004f5860 */
 /* ADDRESS: GOLD 0x00507690 */
@@ -15454,7 +15454,7 @@ int gm_CheckInventoryCapacity(char* obj, int entity_index, int requested)
 		}
 	}
 	if (obj[2] == 6 || obj[2] == 7) {
-		if (gm_LookupWeaponSpec(entity_index) != 0) {
+		if (cmb_GetWeaponDesc(entity_index) != 0) {
 			return 0;
 		}
 	}
@@ -15466,7 +15466,7 @@ int gm_CheckInventoryCapacity(char* obj, int entity_index, int requested)
 	}
 	query_result = gm_ff_Objekt(*(int*) (obj + 0x178), 1, 0, entity_index);
 	if (query_result != NULL) {
-		gm_LookupWeaponSpec(entity_index);
+		cmb_GetWeaponDesc(entity_index);
 		used = *(int*) ((char*) query_result + 0xe);
 		if (used + requested > 3) {
 			cap = 3 - used;

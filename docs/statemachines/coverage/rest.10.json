@@ -72,19 +72,19 @@
     "reason": "Load-time helper of PrepareFloorWater that maps a position of a given kind to a vertex address through the range table at +0x34, filling the entry's unset (0xff) byte with the given value."
   },
   {
-    "functions": ["d3_FindNearestConquerNode", "gm_EntitiesDifferByOwnerPtr"],
+    "functions": ["cmb_GetBestConquerField", "gm_EntitiesDifferByOwnerPtr"],
     "verdict": "part-of",
     "machine": "cut-combat-unit-order",
     "reason": "Collects conquer nodes and returns the nearest one, weighting distance by whether its owner is an enemy or the same party, and drops a node the entity already owns; cut-combat-unit-order calls it to pick a target."
   },
   {
-    "functions": ["d3_FindNearestEnemyWare"],
+    "functions": ["cmb_GetBestGood"],
     "verdict": "part-of",
     "machine": "cut-combat-unit-order",
-    "reason": "Collects enemy ware nodes through d3_CollectEnemyWareNode and returns the one nearest the entity's character; a target query of cut-combat-unit-order."
+    "reason": "Collects enemy ware nodes through cmb_GetBestGoodHelper and returns the one nearest the entity's character; a target query of cut-combat-unit-order."
   },
   {
-    "functions": ["d3_FindNearestEscapeNode"],
+    "functions": ["cmb_GetNearestEscape"],
     "verdict": "part-of",
     "machine": "cut-combat-unit-order",
     "reason": "Collects escape point nodes and returns the one nearest the entity's character; cut-combat-unit-order and cut-combat-team-ai call it for retreating units."

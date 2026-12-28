@@ -644,7 +644,7 @@
     "machine": "ui-d2-screen-fade-overlay"
   },
   {
-    "functions": ["d2_UpdateFloatingStatTexts"],
+    "functions": ["cmb_UpdateHitInfos"],
     "verdict": "machine",
     "machine": "ui-floating-stat-text",
     "reason": "Slot lifecycle: scheduled, element shown, expired."

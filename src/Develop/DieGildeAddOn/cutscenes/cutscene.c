@@ -127,7 +127,7 @@ void* gm_LookupEntityRecordById(int);
 /* --- cut_SkipCombatCutscene.c --- */
 extern int cut_DuelTurnCounter;
 void cut_ResolveSimpleCombat(void*);
-void cut_RunTacticalCombat(void*, void*);
+void cmb_CombatLoop(void*, void*);
 
 /* ADDRESS: GOLD 0x004d8b10 */
 /* ADDRESS: GOLDTL 0x004da170 */
@@ -139,7 +139,7 @@ void cut_SkipCombatCutscene(void* p, void* q)
 		cut_ResolveSimpleCombat(p);
 		return;
 	}
-	cut_RunTacticalCombat(p, q);
+	cmb_CombatLoop(p, q);
 }
 
 /* --- cut_ResetCharacterSlots.c --- */
@@ -3987,7 +3987,7 @@ void d2_PromptDuellChoiceDialog(char* state, int* event)
 	w = d2_AddWindowValueGauge((CUT_WIN_WIDTH - 300) / 2 - 8, 8, 300, 0, 100, 0x75, 0x42, d2_CurrentWindowId);
 	d2_UpdateProgressBar(w, cut_TurnDurationTicks * 75, 1);
 	while (main_RunFrameLoop((int) d2_PromptDuellChoiceDialog, cut_EventLoopFlags) != 0) {
-		d2_UpdateFloatingStatTexts();
+		cmb_UpdateHitInfos();
 		if (d2_MouseInputTables.d2_DialogButtonAction != -1) {
 			if (d2_CurrentElementId == b0) {
 				state[0x94] = 2;
@@ -6282,7 +6282,7 @@ void cut_WaitTicks(int dur)
 		if (cut_CurrentTick >= end + dur) {
 			d2_DialogCloseRequested = 1;
 		}
-		d2_UpdateFloatingStatTexts();
+		cmb_UpdateHitInfos();
 		d2_AppendPendingPlayerNames((unsigned char*) (*(int*) &cut_ActiveCutscene));
 	} while (main_RunFrameLoop((int) cut_WaitTicks, cut_EventLoopFlags | 0x8000) != 0);
 }
@@ -6318,7 +6318,7 @@ int cut_WaitForTimeoutOrInput(int secs, int cb_arg, int arg)
 			else if ((*(unsigned int*) &gm_GameTicks) >= secs * (1.0 / 14.0) + start) {
 				d2_DialogCloseRequested = 1;
 			}
-			d2_UpdateFloatingStatTexts();
+			cmb_UpdateHitInfos();
 			d2_AppendPendingPlayerNames((unsigned char*) (*(int*) &cut_ActiveCutscene));
 		} while (main_RunFrameLoop((int) cut_WaitMilliseconds, cut_EventLoopFlags | 0x8000) != 0);
 	}
@@ -6346,7 +6346,7 @@ void cut_WaitMilliseconds(int secs)
 		if ((*(unsigned int*) &gm_GameTicks) >= end) {
 			d2_DialogCloseRequested = 1;
 		}
-		d2_UpdateFloatingStatTexts();
+		cmb_UpdateHitInfos();
 		d2_AppendPendingPlayerNames((unsigned char*) (*(int*) &cut_ActiveCutscene));
 	} while (main_RunFrameLoop((int) cut_WaitMilliseconds, cut_EventLoopFlags | 0x8000) != 0);
 }

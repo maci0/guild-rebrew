@@ -74,7 +74,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "gm_GetEquippedCombatGear reports a held tool object."
+      "doc": "cmb_GetPlayerWeapon reports a held tool object."
     },
     {
       "name": "ret",
@@ -221,7 +221,7 @@
       "guard": "tool_role && !has_tool",
       "calls": [
         "gm_AllocObjekt",
-        "ch_UpdateHeldObjectAttachment"
+        "cmb_SetPlayerEquipment"
       ],
       "src": "cm_ClientExEmployWorker:95",
       "doc": "The role is one of the six that carry a tool."
@@ -232,7 +232,7 @@
       "guard": "!tool_role && has_tool",
       "calls": [
         "gm_SubObjekt",
-        "ch_UpdateHeldObjectAttachment"
+        "cmb_SetPlayerEquipment"
       ],
       "src": "cm_ClientExEmployWorker:102",
       "doc": "The job needs no tool, so the tool from the earlier job is taken from the worker."

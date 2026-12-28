@@ -527,8 +527,6 @@ Game functions cited as the source of a machine.
 | `ch_UpdateAction` | [Character action dispatch](machines/characters/ch-action-queue.md) | source | EXACT |
 | `ch_UpdateAction` | [Characters overview](machines/characters/characters-overview.md) | source | EXACT |
 | `ch_UpdateAni` | [Finish animation helper](machines/characters/ch-finish-animation.md) | source | EXACT |
-| `ch_UpdateHeldObjectAttachment` | [Characters overview](machines/characters/characters-overview.md) | source | EXACT |
-| `ch_UpdateHeldObjectAttachment` | [Held object attachment](machines/characters/ch-held-object-attachment.md) | source | EXACT |
 | `ch_Updatelowpoly` | [Character flag word (+0x8c)](machines/characters/ch-character-flags.md) | source | EXACT |
 | `ch_Updatelowpoly` | [Low poly model switch](machines/characters/ch-lowpoly-switch.md) | source | EXACT |
 | `ch_Updatelowpoly` | [Low poly walk clip](machines/characters/ch-lowpoly-walk-anim.md) | source | EXACT |
@@ -748,6 +746,37 @@ Game functions cited as the source of a machine.
 | `cm_UpdateStraftatState` | [Straftat (crime) record state](machines/commands/cm-straftat-record-state.md) | source | EXACT |
 | `cm_ValidateAttributeDelta` | [Group check for CHANGE_ATTRIBUTE](machines/commands/cm-validate-attribute-delta.md) | source | EXACT |
 | `cm_WaitForQueuedCommand` | [Command queue setup and handshake](machines/commands/cm-command-queue-lifecycle.md) | source | EXACT |
+| `cmb_ActAttack` | [One attack of a fighter](machines/cutscenes/cut-combat-attack.md) | source | EXACT |
+| `cmb_ActConquerField` | [Battle flag point marker](machines/engine3d/d3-conquer-flag.md) | native | EXACT |
+| `cmb_ActConquerField` | [Scene objects](machines/engine3d/map-engine3d-objects.md) | native | EXACT |
+| `cmb_ActRobTakeGood` | [Loot carry phases](machines/game-rules/loot-carry-phase.md) | source | EXACT |
+| `cmb_ActRobTakeGood` | [Tactical combat unit task](machines/game-rules/combat-unit-task.md) | source | EXACT |
+| `cmb_AttackBombCallback` | [Thrown weapon leaves the hand](machines/cutscenes/cut-combat-thrown-weapon.md) | source | EXACT |
+| `cmb_AttackCallback` | [Combat hit resolution](machines/game-rules/duel-hit-resolution.md) | source | EXACT |
+| `cmb_AttackCallback` | [Lingering damage of a fighter](machines/cutscenes/cut-combat-poison-countdown.md) | source | EXACT |
+| `cmb_AttackGranatCallback` | [Thrown weapon leaves the hand](machines/cutscenes/cut-combat-thrown-weapon.md) | source | EXACT |
+| `cmb_Begin` | [Combat start dialog and escape offer](machines/cutscenes/cut-combat-start-dialog.md) | source | EXACT |
+| `cmb_CheckWeaponUse` | [Combat gear wear](machines/cutscenes/combat-gear-wear.md) | source | EXACT |
+| `cmb_CombatLoop` | [Battle pause switch](machines/cutscenes/cut-combat-pause.md) | source | EXACT |
+| `cmb_CombatLoop` | [Battle screen loop](machines/cutscenes/cut-combat-tactical-loop.md) | source | EXACT |
+| `cmb_ExecuteCommandsMaster` | [Combat gear wear](machines/cutscenes/combat-gear-wear.md) | native | EXACT |
+| `cmb_ExecuteCommandsMaster` | [Fights and movement](machines/game-rules/map-game-rules-combat.md) | native | EXACT |
+| `cmb_ExecuteCommandsMaster` | [Loot carry phases](machines/game-rules/loot-carry-phase.md) | native | EXACT |
+| `cmb_ExecuteCommandsMaster` | [Tactical combat unit task](machines/game-rules/combat-unit-task.md) | native | EXACT |
+| `cmb_Finished` | [Combat end cutscene (result pages and spoils)](machines/ui/ui-d2-combat-end-cutscene.md) | native | EXACT |
+| `cmb_Finished` | [Fight and cannon screens](machines/ui/map-ui-combat.md) | native | EXACT |
+| `cmb_Init` | [Battle arena setup](machines/cutscenes/cut-battle-arena-setup.md) | native | EXACT |
+| `cmb_Intro` | [Combat intro flight and battle music](machines/cutscenes/cut-gfx-combat-intro.md) | source | EXACT |
+| `cmb_Outro` | [Combat cutscene (Kampf) main sequence](machines/cutscenes/cut-combat-cutscene.md) | source | EXACT |
+| `cmb_SetPlayerEquipment` | [Characters overview](machines/characters/characters-overview.md) | source | EXACT |
+| `cmb_SetPlayerEquipment` | [Held object attachment](machines/characters/ch-held-object-attachment.md) | source | EXACT |
+| `cmb_UpdateBombs` | [Effects and battle objects](machines/engine3d/map-engine3d-effects.md) | source | EXACT |
+| `cmb_UpdateBombs` | [Thrown bomb slot](machines/engine3d/cut-active-bombs.md) | source | EXACT |
+| `cmb_UpdateGranats` | [Effects and battle objects](machines/engine3d/map-engine3d-effects.md) | native | EXACT |
+| `cmb_UpdateGranats` | [Pot grenade slot fuse and explosion](machines/engine3d/d3-mine-explosion.md) | native | EXACT |
+| `cmb_UpdateHitInfos` | [Floating stat text over a character](machines/ui/ui-floating-stat-text.md) | source | EXACT |
+| `cmb_UpdateHitInfos` | [Floating stat text over a character](machines/ui/ui-floating-stat-text.md) | source | EXACT |
+| `cmb_UpdateHitInfos` | [Town view and HUD](machines/ui/map-ui-hud.md) | source | EXACT |
 | `ConvertInput` | [Scene editor free camera input](machines/engine3d/d3-free-camera-input.md) | source | EXACT |
 | `CountDisplayCounters` | [Cursor display counter slots](machines/ui/ui-d2-display-counter-slots.md) | source | EXACT |
 | `ctr_AcquireMouse` | [DirectInput device setup and acquisition](machines/app/app-io-directinput-devices.md) | source | EXACT |
@@ -787,8 +816,6 @@ Game functions cited as the source of a machine.
 | `cut_ExecuteProzessPunishment` | [Carrying out a sentence](machines/cutscenes/cut-prozess-punishment.md) | source | EXACT |
 | `cut_ExitPendingEvtScripts` | [Ending waiting gfx scripts](machines/cutscenes/cut-evt-script-exit.md) | source | EXACT |
 | `cut_FindPrevActiveSlot` | [Turn round of a cutscene](machines/cutscenes/cut-combat-turn-round.md) | source | EXACT |
-| `cut_FinishBombThrow` | [Thrown weapon leaves the hand](machines/cutscenes/cut-combat-thrown-weapon.md) | source | EXACT |
-| `cut_FinishPotThrow` | [Thrown weapon leaves the hand](machines/cutscenes/cut-combat-thrown-weapon.md) | source | EXACT |
 | `cut_FormatProzessPunishment` | [Carrying out a sentence](machines/cutscenes/cut-prozess-punishment.md) | source | EXACT |
 | `cut_FreeCutscene` | [Cutscene queue scheduler](machines/cutscenes/cut-cutscene-scheduler.md) | source | EXACT |
 | `cut_getrandseed` | [Cutscene random seed](machines/cutscenes/cut-random-seed.md) | source | EXACT |
@@ -830,24 +857,15 @@ Game functions cited as the source of a machine.
 | `cut_RunBattleFrameLoop` | [Waiting for battle effects](machines/cutscenes/cut-combat-busy-loops.md) | source | EXACT |
 | `cut_RunCombatCutscene` | [Combat cutscene (Kampf) main sequence](machines/cutscenes/cut-combat-cutscene.md) | source | EXACT |
 | `cut_RunCombatCutscene` | [Cutscenes overview](machines/cutscenes/cutscenes-overview.md) | source | EXACT |
-| `cut_RunCombatFlightOutro` | [Combat cutscene (Kampf) main sequence](machines/cutscenes/cut-combat-cutscene.md) | source | EXACT |
-| `cut_RunCombatStartDialog` | [Combat start dialog and escape offer](machines/cutscenes/cut-combat-start-dialog.md) | source | EXACT |
 | `cut_RunCombatTickLoop` | [Waiting for battle effects](machines/cutscenes/cut-combat-busy-loops.md) | source | EXACT |
 | `cut_RunDuelTurn` | [Action of one duellist](machines/cutscenes/cut-duel-move.md) | source | EXACT |
-| `cut_RunGfxCutscene` | [Combat intro flight and battle music](machines/cutscenes/cut-gfx-combat-intro.md) | source | EXACT |
 | `cut_RunPendingCutscenes` | [Cutscenes played at the round change](machines/cutscenes/cut-pending-cutscenes.md) | source | EXACT |
-| `cut_RunTacticalCombat` | [Battle pause switch](machines/cutscenes/cut-combat-pause.md) | source | EXACT |
-| `cut_RunTacticalCombat` | [Battle screen loop](machines/cutscenes/cut-combat-tactical-loop.md) | source | EXACT |
 | `cut_RunTurnRound` | [Turn clock of a cutscene](machines/cutscenes/cut-turn-clock.md) | native | EXACT |
 | `cut_RunTurnRound` | [Turn round of a cutscene](machines/cutscenes/cut-combat-turn-round.md) | native | EXACT |
 | `cut_ScoreCombatUnitMode` | [Task mix of a computer-led party](machines/cutscenes/cut-combat-team-mode-assignment.md) | source | EXACT |
-| `cut_SetupBattleArena` | [Battle arena setup](machines/cutscenes/cut-battle-arena-setup.md) | native | EXACT |
 | `cut_ShowSessionDialog` | [Office candidate vote prompt](machines/ui/ui-d2-office-candidate-election.md) | source | EXACT |
 | `cut_SkipCombatCutscene` | [Battle screen loop](machines/cutscenes/cut-combat-tactical-loop.md) | source | EXACT |
-| `cut_StartCombatAttack` | [One attack of a fighter](machines/cutscenes/cut-combat-attack.md) | source | EXACT |
 | `cut_StartSceneCutscene` | [Scene cutscene start sequence](machines/engine3d/cut-start-scene-cutscene.md) | source | EXACT |
-| `cut_UpdateActiveBombs` | [Effects and battle objects](machines/engine3d/map-engine3d-effects.md) | source | EXACT |
-| `cut_UpdateActiveBombs` | [Thrown bomb slot](machines/engine3d/cut-active-bombs.md) | source | EXACT |
 | `cut_UpdateClock` | [Turn clock of a cutscene](machines/cutscenes/cut-turn-clock.md) | source | EXACT |
 | `cut_UpdateCombatEffects` | [Characters overview](machines/characters/characters-overview.md) | native | EXACT |
 | `cut_UpdateCombatEffects` | [Context character counter (+8)](machines/characters/ch-context-counter-e8.md) | native | EXACT |
@@ -1317,8 +1335,6 @@ Game functions cited as the source of a machine.
 | `d2_ShowCombatCommandForm` | [Combat command popup form](machines/ui/ui-d2-combat-command-form.md) | source | EXACT |
 | `d2_ShowCombatCommandForm` | [Fight and cannon screens](machines/ui/map-ui-combat.md) | source | EXACT |
 | `d2_ShowCombatCommandForm` | [User interface overview](machines/ui/ui-overview.md) | source | EXACT |
-| `d2_ShowCombatEndCutscene` | [Combat end cutscene (result pages and spoils)](machines/ui/ui-d2-combat-end-cutscene.md) | native | EXACT |
-| `d2_ShowCombatEndCutscene` | [Fight and cannon screens](machines/ui/map-ui-combat.md) | native | EXACT |
 | `d2_ShowCombatSlotStatus` | [Combat slot status banner](machines/ui/ui-d2-combat-slot-status.md) | source | EXACT |
 | `d2_ShowCombatSlotStatus` | [Fight and cannon screens](machines/ui/map-ui-combat.md) | source | EXACT |
 | `d2_ShowDuelChallengeDialog` | [Insult action (Beleidigung, may lead to a duel)](machines/game-rules/duel-challenge-action.md) | source | EXACT |
@@ -1404,9 +1420,6 @@ Game functions cited as the source of a machine.
 | `d2_UpdateDealSummaryLog` | [Hit result log box](machines/ui/ui-d2-deal-summary-log.md) | source | EXACT |
 | `d2_UpdateDependencyDiagram` | [Books and lists](machines/ui/map-ui-books.md) | native | EXACT |
 | `d2_UpdateDependencyDiagram` | [Dependency diagram node state](machines/ui/ui-d2-dependency-node-state.md) | native | EXACT |
-| `d2_UpdateFloatingStatTexts` | [Floating stat text over a character](machines/ui/ui-floating-stat-text.md) | source | EXACT |
-| `d2_UpdateFloatingStatTexts` | [Floating stat text over a character](machines/ui/ui-floating-stat-text.md) | source | EXACT |
-| `d2_UpdateFloatingStatTexts` | [Town view and HUD](machines/ui/map-ui-hud.md) | source | EXACT |
 | `d2_UpdateGauge` | [Person relation gauge widget](machines/ui/ui-relation-gauge.md) | source | EXACT |
 | `d2_UpdateHoverSlotDialogs` | [Action popup focus](machines/ui/ui-d2-action-popup-focus.md) | source | RELOC |
 | `d2_UpdateHudVisibility` | [HUD visibility switch](machines/ui/ui-d2-hud-visible-flag.md) | source | EXACT |
@@ -1637,8 +1650,6 @@ Game functions cited as the source of a machine.
 | `d3_UpdateCannonProjectiles` | [Cannonball flight state](machines/engine3d/d3-projectile-flight.md) | source | EXACT |
 | `d3_UpdateCannonProjectiles` | [Effects and battle objects](machines/engine3d/map-engine3d-effects.md) | source | EXACT |
 | `d3_UpdateCharacterBoxSelection` | [Rubber band character selection mark](machines/engine3d/d3-character-box-selection.md) | source | EXACT |
-| `d3_UpdateConquerFlag` | [Battle flag point marker](machines/engine3d/d3-conquer-flag.md) | native | EXACT |
-| `d3_UpdateConquerFlag` | [Scene objects](machines/engine3d/map-engine3d-objects.md) | native | EXACT |
 | `d3_UpdateFloorVisibility` | [Scene frame render pass order](machines/engine3d/d3-render-scene-frame.md) | native | EXACT |
 | `d3_UpdateFreeCameraInput` | [Scene editor free camera input](machines/engine3d/d3-free-camera-input.md) | native | EXACT |
 | `d3_UpdateLensFlareParticles` | [Spark burst particles](machines/engine3d/d3-lens-flare-particles.md) | native | EXACT |
@@ -1646,8 +1657,6 @@ Game functions cited as the source of a machine.
 | `d3_UpdateLightningAndThunder` | [Lightning flash and thunder](machines/engine3d/d3-lightning-flash.md) | source | EXACT |
 | `d3_UpdateLightningAndThunder` | [Sun rays after rain](machines/engine3d/d3-sun-rays-window.md) | source | EXACT |
 | `d3_UpdateLightningAndThunder` | [Sun rays fade in and out](machines/engine3d/d3-sun-rays-fade.md) | source | EXACT |
-| `d3_UpdateMineExplosions` | [Effects and battle objects](machines/engine3d/map-engine3d-effects.md) | native | EXACT |
-| `d3_UpdateMineExplosions` | [Pot grenade slot fuse and explosion](machines/engine3d/d3-mine-explosion.md) | native | EXACT |
 | `d3_UpdateMouseDragCamera` | [Right button drag latch of d3_UpdateMouseDragCamera](machines/engine3d/d3-camera-debug-drag.md) | native | EXACT |
 | `d3_UpdateObjectMatrices` | [Object world and camera matrix cache](machines/engine3d/d3-object-view-matrix-cache.md) | source | EXACT |
 | `d3_UpdateParticleEmitter` | [Continuous spark particle respawn](machines/engine3d/d3-spark-particle-respawn.md) | source | EXACT |
@@ -1979,7 +1988,6 @@ Game functions cited as the source of a machine.
 | `gm_ChangePlayerIdentityImpl` | [Heir takes over (gm_ChangePlayerIdentityImpl)](machines/game-core/gm-change-player-identity.md) | source | EXACT |
 | `gm_ChangePlayerIdentityImpl` | [Heir takes over (gm_ChangePlayerIdentityImpl)](machines/game-core/gm-change-player-identity.md) | source | EXACT |
 | `gm_ChangePlayerIdentityImpl` | [Spieler (character) slot lifecycle](machines/game-core/gm-spieler-slot-lifecycle.md) | source | EXACT |
-| `gm_CheckCombatGearWear` | [Combat gear wear](machines/cutscenes/combat-gear-wear.md) | source | EXACT |
 | `gm_CheckZunftPreismanipulation` | [Guild master privileges (three tiers)](machines/offices/amt-zunft-privileges.md) | source | EXACT |
 | `gm_CheckZunftPreismanipulation` | [Offices and court overview](machines/offices/offices-overview.md) | source | EXACT |
 | `gm_CheckZunftPreismanipulation` | [Used marks of the guild privileges](machines/offices/amt-zunft-privilege-used-flags.md) | source | EXACT |
@@ -2103,8 +2111,6 @@ Game functions cited as the source of a machine.
 | `gm_ResetDynastySlot` | [Character kind changes](machines/game-rules/entity-kind-lifecycle.md) | source | EXACT |
 | `gm_ResetHistoricalCursors` | [Historical entry cursor](machines/game-rules/historical-entry-cursor.md) | source | EXACT |
 | `gm_ResolveCardGameWinner` | [Tavern card game session](machines/game-rules/card-game-session.md) | native | EXACT |
-| `gm_ResolveDuelHit` | [Combat hit resolution](machines/game-rules/duel-hit-resolution.md) | source | EXACT |
-| `gm_ResolveDuelHit` | [Lingering damage of a fighter](machines/cutscenes/cut-combat-poison-countdown.md) | source | EXACT |
 | `gm_ResolveHeadSetIcons` | [Head set portrait icon cache](machines/game-core/gm-head-set-icon-cache.md) | source | EXACT |
 | `gm_RunDuelChallengeAction` | [Insult action (Beleidigung, may lead to a duel)](machines/game-rules/duel-challenge-action.md) | source | EXACT |
 | `gm_RunDuelChallengeAction` | [People and dynasties](machines/game-rules/map-game-rules-people.md) | source | EXACT |
@@ -2134,8 +2140,6 @@ Game functions cited as the source of a machine.
 | `gm_SimulatePoliticians` | [Daily routine per-worker flags (entity +0x1c8 bits 0x1000 and 0x800)](machines/actions/action-daily-routine-worker-flags.md) | native | EXACT |
 | `gm_StartFilteredEntitySearch` | [Building filter search iterator](machines/game-core/gm-gebaeude-filter-search.md) | source | EXACT |
 | `gm_StartFilteredEntitySearch` | [Building filter tag dispatcher](machines/game-core/gm-gebaeude-filter-args.md) | source | EXACT |
-| `gm_StartGroundCollectAction` | [Loot carry phases](machines/game-rules/loot-carry-phase.md) | source | EXACT |
-| `gm_StartGroundCollectAction` | [Tactical combat unit task](machines/game-rules/combat-unit-task.md) | source | EXACT |
 | `gm_StartGroundPickupAnimation` | [Loot carry phases](machines/game-rules/loot-carry-phase.md) | source | EXACT |
 | `gm_StartGroundPickupAnimation` | [Tactical combat unit task](machines/game-rules/combat-unit-task.md) | source | EXACT |
 | `gm_StepCardGameRound` | [Card game dialog: per round state handling](machines/ui/ui-d2-card-game-dialog-round.md) | source | EXACT |
@@ -2176,10 +2180,6 @@ Game functions cited as the source of a machine.
 | `gm_UpdateOwnerBuildings` | [Character flag +0x1b4 bit 0: master active, assistant idling](machines/game-rules/character-script-flag.md) | native | EXACT |
 | `gm_UpdateOwnerBuildings` | [Round change update](machines/game-rules/round-update.md) | native | EXACT |
 | `gm_UpdateOwnerBuildings` | [Round pass over the buildings of one owner](machines/game-rules/owner-building-round-pass.md) | native | EXACT |
-| `gm_UpdateTaskProgress` | [Combat gear wear](machines/cutscenes/combat-gear-wear.md) | native | EXACT |
-| `gm_UpdateTaskProgress` | [Fights and movement](machines/game-rules/map-game-rules-combat.md) | native | EXACT |
-| `gm_UpdateTaskProgress` | [Loot carry phases](machines/game-rules/loot-carry-phase.md) | native | EXACT |
-| `gm_UpdateTaskProgress` | [Tactical combat unit task](machines/game-rules/combat-unit-task.md) | native | EXACT |
 | `gm_UpdateTownSeasonPrices` | [Yearly town price update](machines/game-rules/town-season-price-update.md) | native | EXACT |
 | `gm_UpdateWeatherAndSky` | [Daily lamp fade stage](machines/engine3d/d3-daylight-lamp-stage.md) | source | EXACT |
 | `gm_UpdateWeatherAndSky` | [Daily weather roll](machines/game-rules/weather-day.md) | source | EXACT |

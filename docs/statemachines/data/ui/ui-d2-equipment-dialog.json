@@ -36,14 +36,14 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_LookupWeaponSpec(selected item) is nonzero."
+      "doc": "cmb_GetWeaponDesc(selected item) is nonzero."
     },
     {
       "name": "worker_armed",
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "gm_GetEquippedCombatGear(worker) reports gear already."
+      "doc": "cmb_GetPlayerWeapon(worker) reports gear already."
     },
     {
       "name": "fits_worker",
@@ -230,7 +230,7 @@
         "cm_SendSellObjekt",
         "d2_SetElementValue",
         "cm_EndCommandSync",
-        "ch_UpdateHeldObjectAttachment"
+        "cmb_SetPlayerEquipment"
       ],
       "doc": "One piece moves from the first ticked store slot to the worker and that slot's count drops by one. The same click then also scans the trade cart slots and can hand out one more piece from the first ticked cart slot, without the armed check. The worker model is updated once the server has answered.",
       "src": "ob_EquipPlayer:91"
@@ -246,7 +246,7 @@
         "cm_BeginCommandSync",
         "cm_SendSellObjekt",
         "cm_EndCommandSync",
-        "ch_UpdateHeldObjectAttachment"
+        "cmb_SetPlayerEquipment"
       ],
       "doc": "Every ticked gear slot of every worker goes back to the store.",
       "src": "ob_EquipPlayer:186"

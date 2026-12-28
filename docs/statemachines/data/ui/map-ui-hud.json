@@ -51,7 +51,7 @@
       "basis": "native"
     },
     {
-      "function": "d2_UpdateFloatingStatTexts",
+      "function": "cmb_UpdateHitInfos",
       "module": "GOLDTL",
       "va": "0x004cfca0",
       "basis": "source"

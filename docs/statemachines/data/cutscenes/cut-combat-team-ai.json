@@ -231,7 +231,7 @@
       "calls": [
         "sim_GetPlayerHealthRatio",
         "gm_RandomMod",
-        "d3_FindNearestEscapeNode",
+        "cmb_GetNearestEscape",
         "d3r_World",
         "d3sm_3D2SuperMap",
         "cm_SendUpdateCutsceneEntitySlot"
@@ -246,7 +246,7 @@
       "calls": [
         "sim_GetPlayerHealthRatio",
         "gm_RandomMod",
-        "d3_FindNearestEscapeNode",
+        "cmb_GetNearestEscape",
         "d3r_World",
         "d3sm_3D2SuperMap"
       ],

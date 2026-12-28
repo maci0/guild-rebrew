@@ -1350,12 +1350,12 @@
   {
     "va": 268482864,
     "size": 45,
-    "name": "fcn.1000b930"
+    "name": "cmb_GetWeaponDesc"
   },
   {
     "va": 268482912,
     "size": 105,
-    "name": "fcn.1000b960",
+    "name": "cmb_GetPlayerWeapon",
     "extent_history": [
       {
         "old_size": null,

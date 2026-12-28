@@ -80,6 +80,7 @@ Prefix witnesses in the current source tree:
 | `stt_` | Base `F3/f3_stats.c` names the debug hierarchy retained in Gold `cutscenes/debug_dump.c`. Match the six formatter calls and entity field offsets. |
 | `ls_` | Base `F3/loadsave.c` names save dispatch and record readers. Match the stream fields and callers in Gold. Preserve the archive spelling `ls_memread`. |
 | `cut_` | Base `F3/f3_cuts.c` names cutscene callbacks by registry slot and role. Gold retains the matching callbacks in `DieGildeAddOn/cutscenes/cutscene.c`. |
+| `cmb_` | Base `F3/f3_combat.c` names weapon lookups and battle callbacks. Match record fields and dispatch edges in Gold `game/cut_combat.c`. Keep the Gold renderer bodies and the shared server providers. |
 | `init_` | Match Base scene and profile routines to Gold by startup calls, slot fields and allocation paths. Keep Gold's `init/scene.c` and `init/ini.c` providers and edition-specific bodies. |
 | `lr_` | Match Base bard selectors and effect routines to Gold by entry limits, selector logic and effect commands. Keep Gold's `ai/hst_ruler.c` provider and entry stride. |
 | `opt_` | Base options names follow the form paths, save and load calls, and settings setters into Gold `windows/options.c`. The screenshot role has separate DirectDraw and T&L implementations. |
