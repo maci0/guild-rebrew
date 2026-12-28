@@ -1,0 +1,1028 @@
+# In-memory fixes for the four Gold clients. The launcher starts the player's EXE
+# suspended, compares `old` at each address, writes `new` and resumes. No file on
+# disk changes. `id` and `bit` are permanent: saved settings and the multiplayer
+# seal store the bit. "rule" fixes change shared game state, so all players of a
+# network game need the same set. Regenerate src/fix_table.c and .h with
+# tools/make_fixes.py after an edit.
+
+[[fix]]
+id = "quick-chat-start"
+bit = 0
+kind = "comfort"
+default = true
+title_en = "Quick chat works from the start"
+title_de = "Schnellchat ab der ersten Sekunde"
+text_en = "Quick chat messages appear right after the start. The original hides them for the first 570 game ticks."
+text_de = "Schnellchat-Nachrichten erscheinen sofort nach dem Start. Das Original versteckt sie 570 Spieltakte lang."
+source = "src/Develop/DieGildeAddOn/main/hud.c, d2_UpdateQuickChatOverlay: unsigned age test"
+
+[[fix.patch]]
+module = "GOLD"
+function = "d2_UpdateQuickChatOverlay"
+va = 0x530155
+old = "7657"
+new = "7e57"
+
+[[fix.patch]]
+module = "GOLDTL"
+function = "d2_UpdateQuickChatOverlay"
+va = 0x536B35
+old = "7657"
+new = "7e57"
+
+[[fix.patch]]
+module = "GOLDDE"
+function = "d2_UpdateQuickChatOverlay"
+va = 0x530125
+old = "7657"
+new = "7e57"
+
+[[fix.patch]]
+module = "GOLDDETL"
+function = "d2_UpdateQuickChatOverlay"
+va = 0x51E4F5
+old = "7657"
+new = "7e57"
+
+[[fix]]
+id = "justice-last-law"
+bit = 1
+kind = "rule"
+default = true
+title_en = "Each law counts once"
+title_de = "Jedes Gesetz zählt einmal"
+text_en = "The justice rating of the town counts every law once. The original counts the last law twice."
+text_de = "Die Bewertung der Rechtslage zählt jedes Gesetz einmal. Das Original zählt das letzte Gesetz doppelt."
+source = "Atlas: The last law counts twice in the city's justice rating"
+
+[[fix.patch]]
+module = "GOLD"
+function = "gm_GetJusticeRating"
+va = 0x4F9F44
+old = "d9442408d8c1d95c2408"
+new = "d8442408d95424089090"
+
+[[fix.patch]]
+module = "GOLD"
+function = "gm_GetJusticeRating"
+va = 0x4F9F50
+old = "d8442408"
+new = "90909090"
+
+[[fix.patch]]
+module = "GOLDTL"
+function = "gm_GetJusticeRating"
+va = 0x4FC5A4
+old = "d9442408d8c1d95c2408"
+new = "d8442408d95424089090"
+
+[[fix.patch]]
+module = "GOLDTL"
+function = "gm_GetJusticeRating"
+va = 0x4FC5B0
+old = "d8442408"
+new = "90909090"
+
+[[fix.patch]]
+module = "GOLDDE"
+function = "gm_GetJusticeRating"
+va = 0x4F9F44
+old = "d9442408d8c1d95c2408"
+new = "d8442408d95424089090"
+
+[[fix.patch]]
+module = "GOLDDE"
+function = "gm_GetJusticeRating"
+va = 0x4F9F50
+old = "d8442408"
+new = "90909090"
+
+[[fix.patch]]
+module = "GOLDDETL"
+function = "gm_GetJusticeRating"
+va = 0x4E8114
+old = "d9442408d8c1d95c2408"
+new = "d8442408d95424089090"
+
+[[fix.patch]]
+module = "GOLDDETL"
+function = "gm_GetJusticeRating"
+va = 0x4E8120
+old = "d8442408"
+new = "90909090"
+
+[[fix]]
+id = "combat-target-score"
+bit = 2
+kind = "rule"
+default = false
+title_en = "Fighters pick the right target"
+title_de = "Kämpfer wählen das richtige Ziel"
+text_en = "Fighters attack the enemy with the best mix of distance and health. The original compares it with plain distance."
+text_de = "Kämpfer greifen nach Entfernung und Gesundheit an. Das Original vergleicht diesen Wert mit der reinen Entfernung."
+source = "Atlas: Combat target selection keeps the wrong comparison score"
+
+[[fix.patch]]
+module = "GOLD"
+function = "cut_FindCombatTarget"
+va = 0x4D1F75
+old = "d85c2410dfe0f6c4057a0a8b5424188b2f89542410"
+new = "d8542410dfe0f6c4057a068b2fd9542410ddd89090"
+
+[[fix.patch]]
+module = "GOLD"
+function = "cut_FindCombatTarget"
+va = 0x4D1FD9
+old = "d85c2410dfe0f6c4057a0a8b5424188b2f89542410"
+new = "d8542410dfe0f6c4057a068b2fd9542410ddd89090"
+
+[[fix.patch]]
+module = "GOLDTL"
+function = "cut_FindCombatTarget"
+va = 0x4D2FD5
+old = "d85c2410dfe0f6c4057a0a8b5424188b2f89542410"
+new = "d8542410dfe0f6c4057a068b2fd9542410ddd89090"
+
+[[fix.patch]]
+module = "GOLDTL"
+function = "cut_FindCombatTarget"
+va = 0x4D3039
+old = "d85c2410dfe0f6c4057a0a8b5424188b2f89542410"
+new = "d8542410dfe0f6c4057a068b2fd9542410ddd89090"
+
+[[fix.patch]]
+module = "GOLDDE"
+function = "cut_FindCombatTarget"
+va = 0x4D1F75
+old = "d85c2410dfe0f6c4057a0a8b5424188b2f89542410"
+new = "d8542410dfe0f6c4057a068b2fd9542410ddd89090"
+
+[[fix.patch]]
+module = "GOLDDE"
+function = "cut_FindCombatTarget"
+va = 0x4D1FD9
+old = "d85c2410dfe0f6c4057a0a8b5424188b2f89542410"
+new = "d8542410dfe0f6c4057a068b2fd9542410ddd89090"
+
+[[fix.patch]]
+module = "GOLDDETL"
+function = "cut_FindCombatTarget"
+va = 0x4C02C5
+old = "d85c2410dfe0f6c4057a0a8b5424188b2f89542410"
+new = "d8542410dfe0f6c4057a068b2fd9542410ddd89090"
+
+[[fix.patch]]
+module = "GOLDDETL"
+function = "cut_FindCombatTarget"
+va = 0x4C0329
+old = "d85c2410dfe0f6c4057a0a8b5424188b2f89542410"
+new = "d8542410dfe0f6c4057a068b2fd9542410ddd89090"
+
+[[fix]]
+id = "stench-curse"
+bit = 3
+kind = "rule"
+default = true
+title_en = "The stench curse does harm"
+title_de = "Der Gestankfluch schadet wirklich"
+text_en = "The stench curse lowers the standing of a victim without an office. The original raises it."
+text_de = "Der Gestankfluch senkt das Ansehen eines Opfers ohne Amt. Im Original steigt es dadurch."
+source = "Atlas: The stench curse can improve a commoner's standing"
+
+[[fix.patch]]
+module = "GOLD"
+function = "he_ApplyZigeunerFavorPenalty"
+va = 0x573B4C
+old = "25ffff000083c40483c014"
+new = "83c4040fb7c083c014f7d8"
+
+[[fix.patch]]
+module = "GOLDTL"
+function = "he_ApplyZigeunerFavorPenalty"
+va = 0x57C08C
+old = "25ffff000083c40483c014"
+new = "83c4040fb7c083c014f7d8"
+
+[[fix.patch]]
+module = "GOLDDE"
+function = "he_ApplyZigeunerFavorPenalty"
+va = 0x57388C
+old = "25ffff000083c40483c014"
+new = "83c4040fb7c083c014f7d8"
+
+[[fix.patch]]
+module = "GOLDDETL"
+function = "he_ApplyZigeunerFavorPenalty"
+va = 0x561EBC
+old = "25ffff000083c40483c014"
+new = "83c4040fb7c083c014f7d8"
+
+[[fix]]
+id = "hair-loss"
+bit = 4
+kind = "rule"
+default = true
+title_en = "Hair loss stays hair loss"
+title_de = "Haarausfall bleibt Haarausfall"
+text_en = "A person who falls ill with hair loss gets hair loss. The original gives them laughing fits instead."
+text_de = "Wer an Haarausfall erkrankt, bekommt Haarausfall. Das Original macht daraus Lachkrämpfe."
+source = "Atlas: The first illness writes into the fourth illness slot"
+
+[[fix.patch]]
+module = "GOLD"
+function = "gm_ApplyRandomAffliction"
+va = 0x5057C3
+old = "83fb05742983fb06750dc1e61133f081e600000e00eb2283fb07"
+new = "8d4c5bff6a075a83fb087502b203d3e2d3e633f023f2eb219090"
+
+[[fix.patch]]
+module = "GOLDTL"
+function = "gm_ApplyRandomAffliction"
+va = 0x508813
+old = "83fb05742983fb06750dc1e61133f081e600000e00eb2283fb07"
+new = "8d4c5bff6a075a83fb087502b203d3e2d3e633f023f2eb219090"
+
+[[fix.patch]]
+module = "GOLDDE"
+function = "gm_ApplyRandomAffliction"
+va = 0x5057C3
+old = "83fb05742983fb06750dc1e61133f081e600000e00eb2283fb07"
+new = "8d4c5bff6a075a83fb087502b203d3e2d3e633f023f2eb219090"
+
+[[fix.patch]]
+module = "GOLDDETL"
+function = "gm_ApplyRandomAffliction"
+va = 0x4F3993
+old = "83fb05742983fb06750dc1e61133f081e600000e00eb2283fb07"
+new = "8d4c5bff6a075a83fb087502b203d3e2d3e633f023f2eb219090"
+
+[[fix]]
+id = "won-carts"
+bit = 5
+kind = "rule"
+default = true
+title_en = "Won carts always arrive"
+title_de = "Gewonnene Karren kommen an"
+text_en = "A cart won in a bet always arrives. In the original half of these events end without a cart."
+text_de = "Ein in einer Wette gewonnener Karren kommt immer an. Im Original geht die Hälfte dieser Ereignisse leer aus."
+source = "Atlas: Half of the won carts never arrive"
+
+[[fix.patch]]
+module = "GOLD"
+function = "gm_DamageRandomBuilding"
+va = 0x4BA700
+old = "7d62"
+new = "7462"
+
+[[fix.patch]]
+module = "GOLD"
+function = "gm_DamageRandomBuilding"
+va = 0x4BA74A
+old = "7cd2"
+new = "75d2"
+
+[[fix.patch]]
+module = "GOLDTL"
+function = "gm_DamageRandomBuilding"
+va = 0x4BAAD0
+old = "7d62"
+new = "7462"
+
+[[fix.patch]]
+module = "GOLDTL"
+function = "gm_DamageRandomBuilding"
+va = 0x4BAB1A
+old = "7cd2"
+new = "75d2"
+
+[[fix.patch]]
+module = "GOLDDE"
+function = "gm_DamageRandomBuilding"
+va = 0x4BA710
+old = "7d62"
+new = "7462"
+
+[[fix.patch]]
+module = "GOLDDE"
+function = "gm_DamageRandomBuilding"
+va = 0x4BA75A
+old = "7cd2"
+new = "75d2"
+
+[[fix.patch]]
+module = "GOLDDETL"
+function = "gm_DamageRandomBuilding"
+va = 0x4A8B70
+old = "7d62"
+new = "7462"
+
+[[fix.patch]]
+module = "GOLDDETL"
+function = "gm_DamageRandomBuilding"
+va = 0x4A8BBA
+old = "7cd2"
+new = "75d2"
+
+[[fix]]
+id = "threat-missing-person"
+bit = 6
+kind = "comfort"
+default = true
+title_en = "No crash when a victim is gone"
+title_de = "Kein Absturz ohne Opfer"
+text_en = "A threat against a person who no longer exists is called off. The original crashes."
+text_de = "Eine Drohung gegen eine Person, die es nicht mehr gibt, wird abgebrochen. Das Original stürzt ab."
+source = "Atlas: A threat starts even after a missing person cancels it"
+
+[[fix.patch]]
+module = "GOLD"
+function = "he_StartAction0x2e"
+va = 0x5432AC
+old = "a1e00a77008d5652566aff89028b0de40a7700894a04a1e80a7700894208668b0dec0a770066894a0ce88619f8ff83c408"
+new = "566aff8d7e52bee00a7700a5a5a566a5e89f19f8ff83c408e9e00000009090909090909090909090909090909090909090"
+
+[[fix.patch]]
+module = "GOLDTL"
+function = "he_StartAction0x2e"
+va = 0x54B19C
+old = "a1004c7f008d5652566aff89028b0d044c7f00894a04a1084c7f00894208668b0d0c4c7f0066894a0ce856a4f7ff83c408"
+new = "566aff8d7e52be004c7f00a5a5a566a5e86fa4f7ff83c408e9e00000009090909090909090909090909090909090909090"
+
+[[fix.patch]]
+module = "GOLDDE"
+function = "he_StartAction0x2e"
+va = 0x54306C
+old = "a1e00a77008d5652566aff89028b0de40a7700894a04a1e80a7700894208668b0dec0a770066894a0ce8c61bf8ff83c408"
+new = "566aff8d7e52bee00a7700a5a5a566a5e8df1bf8ff83c408e9e00000009090909090909090909090909090909090909090"
+
+[[fix.patch]]
+module = "GOLDDETL"
+function = "he_StartAction0x2e"
+va = 0x53165C
+old = "a1a0cc79008d5652566aff89028b0da4cc7900894a04a1a8cc7900894208668b0daccc790066894a0ce85619f8ff83c408"
+new = "566aff8d7e52bea0cc7900a5a5a566a5e86f19f8ff83c408e9e00000009090909090909090909090909090909090909090"
+
+[[fix]]
+id = "conquest-damage"
+bit = 7
+kind = "rule"
+default = true
+title_en = "Conquerors really do damage"
+title_de = "Eroberer richten Schaden an"
+text_en = "Damaging a conquered building makes its condition worse. The original repairs it instead."
+text_de = "Wer ein erobertes Gebäude beschädigt, verschlechtert den Zustand. Das Original repariert es stattdessen."
+source = "Atlas: Damaging a conquered building repairs it"
+
+[[fix.patch]]
+module = "GOLD"
+function = "d2_ShowCombatEndCutscene"
+va = 0x4D5FEF
+old = "b9140000002bc851"
+new = "83e8145090909090"
+
+[[fix.patch]]
+module = "GOLDTL"
+function = "d2_ShowCombatEndCutscene"
+va = 0x4D73F7
+old = "b9140000002bc851"
+new = "83e8145090909090"
+
+[[fix.patch]]
+module = "GOLDDE"
+function = "d2_ShowCombatEndCutscene"
+va = 0x4D5FEF
+old = "b9140000002bc851"
+new = "83e8145090909090"
+
+[[fix.patch]]
+module = "GOLDDETL"
+function = "d2_ShowCombatEndCutscene"
+va = 0x4C4347
+old = "b9140000002bc851"
+new = "83e8145090909090"
+
+[[fix]]
+id = "spring-music"
+bit = 8
+kind = "comfort"
+default = true
+title_en = "Spring music ends with spring"
+title_de = "Frühlingsmusik endet im Frühling"
+text_en = "The outdoor music changes when spring ends. The original lets the spring track play on."
+text_de = "Die Musik im Freien wechselt am Ende des Frühlings. Das Original spielt das Frühlingsstück weiter."
+source = "Atlas: Spring music outstays the spring"
+
+[[fix.patch]]
+module = "GOLD"
+function = "msx_StopOutdoorTrackOnSeason"
+va = 0x4C2062
+old = "0f84cc000000"
+new = "909090909090"
+
+[[fix.patch]]
+module = "GOLDTL"
+function = "msx_StopOutdoorTrackOnSeason"
+va = 0x4C28C2
+old = "0f84cc000000"
+new = "909090909090"
+
+[[fix.patch]]
+module = "GOLDDE"
+function = "msx_StopOutdoorTrackOnSeason"
+va = 0x4C2062
+old = "0f84cc000000"
+new = "909090909090"
+
+[[fix.patch]]
+module = "GOLDDETL"
+function = "msx_StopOutdoorTrackOnSeason"
+va = 0x4B03E2
+old = "0f84cc000000"
+new = "909090909090"
+
+[[fix]]
+id = "protection-money-once"
+bit = 9
+kind = "rule"
+default = true
+title_en = "Protection money is paid once"
+title_de = "Schutzgeld wird einmal bezahlt"
+text_en = "Agreeing to pay protection money costs the agreed sum once. The original takes it twice."
+text_de = "Wer Schutzgeld zahlt, zahlt die vereinbarte Summe einmal. Das Original bucht sie zweimal ab."
+source = "Atlas: Accepting protection money requests two transfers"
+
+[[fix.patch]]
+module = "GOLD"
+function = "he_RunSchutzgeldDialog"
+va = 0x54B20D
+old = "33c08b8eb4000000"
+new = "83c41ce994000000"
+
+[[fix.patch]]
+module = "GOLDTL"
+function = "he_RunSchutzgeldDialog"
+va = 0x55326E
+old = "33c08b8eb4000000"
+new = "83c41ce994000000"
+
+[[fix.patch]]
+module = "GOLDDE"
+function = "he_RunSchutzgeldDialog"
+va = 0x54AFBD
+old = "33c08b8eb4000000"
+new = "83c41ce994000000"
+
+[[fix.patch]]
+module = "GOLDDETL"
+function = "he_RunSchutzgeldDialog"
+va = 0x53961E
+old = "33c08b8eb4000000"
+new = "83c41ce994000000"
+
+[[fix]]
+id = "ai-study-student"
+bit = 10
+kind = "rule"
+default = false
+title_en = "Rivals send the right student"
+title_de = "Gegner schulen die richtige Person"
+text_en = "Computer rivals train the student they chose, which makes them stronger. The original trains person number 0."
+text_de = "Computergegner schulen die gewählte Person und werden dadurch stärker. Das Original schult Person Nummer 0."
+source = "Atlas: Studies ordered for person 0"
+
+[[fix.patch]]
+module = "GOLD"
+function = "ai_RunStudium"
+va = 0x4A1665
+old = "6a00e8844706008bf083c40485f6"
+new = "ff7304e8834706009683c40485f6"
+
+[[fix.patch]]
+module = "GOLDTL"
+function = "ai_RunStudium"
+va = 0x4A10A5
+old = "6a00e8947d06008bf083c40485f6"
+new = "ff7304e8937d06009683c40485f6"
+
+[[fix.patch]]
+module = "GOLDDE"
+function = "ai_RunStudium"
+va = 0x4A1665
+old = "6a00e8844706008bf083c40485f6"
+new = "ff7304e8834706009683c40485f6"
+
+[[fix.patch]]
+module = "GOLDDETL"
+function = "ai_RunStudium"
+va = 0x48FAD5
+old = "6a00e8e44406008bf083c40485f6"
+new = "ff7304e8e34406009683c40485f6"
+
+[[fix]]
+id = "exact-cash"
+bit = 11
+kind = "rule"
+default = true
+title_en = "Exact money buys a building"
+title_de = "Passendes Geld reicht zum Kauf"
+text_en = "You can buy a building with exactly the asking price in your purse. The original asks for at least one coin more."
+text_de = "Ein Gebäude lässt sich mit genau dem geforderten Betrag kaufen. Das Original verlangt mindestens eine Münze mehr."
+source = "Atlas: Exact cash cannot buy an offered building"
+
+[[fix.patch]]
+module = "GOLD"
+function = "d2_RunGebaeudeOptionenDialog"
+va = 0x5B8EC9
+old = "7e63"
+new = "7c63"
+
+[[fix.patch]]
+module = "GOLDTL"
+function = "d2_RunGebaeudeOptionenDialog"
+va = 0x5C4799
+old = "7e63"
+new = "7c63"
+
+[[fix.patch]]
+module = "GOLDDE"
+function = "d2_RunGebaeudeOptionenDialog"
+va = 0x5B8D79
+old = "7e63"
+new = "7c63"
+
+[[fix.patch]]
+module = "GOLDDETL"
+function = "d2_RunGebaeudeOptionenDialog"
+va = 0x5A6BD9
+old = "7e63"
+new = "7c63"
+
+[[fix]]
+id = "missing-cart"
+bit = 12
+kind = "comfort"
+default = true
+title_en = "No crash when a cart is gone"
+title_de = "Kein Absturz ohne Karren"
+text_en = "A transport whose cart has vanished no longer stops the game. The original hits a leftover breakpoint and crashes."
+text_de = "Ein Transport ohne Karren hält das Spiel nicht mehr an. Das Original stürzt an einem vergessenen Haltepunkt ab."
+source = "Atlas: A missing town-to-town cart trips a breakpoint"
+
+[[fix.patch]]
+module = "GOLD"
+function = "he_TransportStadtStadt"
+va = 0x5562A5
+old = "cc"
+new = "90"
+
+[[fix.patch]]
+module = "GOLDTL"
+function = "he_TransportStadtStadt"
+va = 0x55E475
+old = "cc"
+new = "90"
+
+[[fix.patch]]
+module = "GOLDDE"
+function = "he_TransportStadtStadt"
+va = 0x556055
+old = "cc"
+new = "90"
+
+[[fix.patch]]
+module = "GOLDDETL"
+function = "he_TransportStadtStadt"
+va = 0x544685
+old = "cc"
+new = "90"
+
+# The classic clients draw menus with DirectDraw surfaces and never read the texture caps.
+[[fix]]
+id = "power-of-two-textures"
+bit = 13
+kind = "comfort"
+default = true
+title_en = "Whole menus on modern graphics"
+title_de = "Vollständige Menüs"
+text_en = "Menus are drawn whole on current graphics cards. Without the fix, parts of them can be cut off."
+text_de = "Menüs erscheinen auf heutigen Grafikkarten vollständig. Ohne die Korrektur können Teile abgeschnitten sein."
+source = "src/Develop/Units/d2.v1/d2.c, d2_Open: TextureCaps & D3DPTEXTURECAPS_POW2"
+
+[[fix.patch]]
+module = "GOLDTL"
+function = "d2_Open"
+va = 0x470170
+old = "80e202"
+new = "80ca02"
+
+[[fix.patch]]
+module = "GOLDDETL"
+function = "d2_Open"
+va = 0x4636B0
+old = "80e202"
+new = "80ca02"
+
+[[fix]]
+id = "seance-without-sound"
+bit = 14
+kind = "comfort"
+default = true
+title_en = "Séance works without sound"
+title_de = "Séance läuft auch ohne Ton"
+text_en = "The séance continues when sound effects are off or a voice file is missing. The original waits forever."
+text_de = "Die Séance läuft weiter, wenn Effekte aus sind oder eine Stimme fehlt. Das Original wartet endlos."
+source = "Atlas: The séance can wait for a voice that never starts"
+
+[[fix.patch]]
+module = "GOLD"
+function = "d2_RunSeance"
+va = 0x585D8E
+old = "e82d16eaff"
+new = "a17c256f00"
+
+[[fix.patch]]
+module = "GOLD"
+function = "d2_RunSeance"
+va = 0x585DEA
+old = "56e83011eaff83c40485c0751968c74307006a00e8cdabfaff56e81711eaff83c40c85c074e7"
+new = "85f6742256e82c11eaff5985c0751768c74307006a00e8cbabfaff5959ebe190909090909090"
+
+[[fix.patch]]
+module = "GOLDTL"
+function = "d2_RunSeance"
+va = 0x58E32E
+old = "e83d76e9ff"
+new = "a134497700"
+
+[[fix.patch]]
+module = "GOLDTL"
+function = "d2_RunSeance"
+va = 0x58E38A
+old = "56e8d050e9ff83c40485c0751968c74307006a00e83d90faff56e8b750e9ff83c40c85c074e7"
+new = "85f6742256e8cc50e9ff5985c0751768c74307006a00e83b90faff5959ebe190909090909090"
+
+[[fix.patch]]
+module = "GOLDDE"
+function = "d2_RunSeance"
+va = 0x585ACE
+old = "e8ed18eaff"
+new = "a17c256f00"
+
+[[fix.patch]]
+module = "GOLDDE"
+function = "d2_RunSeance"
+va = 0x585B2A
+old = "56e8f013eaff83c40485c0751968c74307006a00e85daefaff56e8d713eaff83c40c85c074e7"
+new = "85f6742256e8ec13eaff5985c0751768c74307006a00e85baefaff5959ebe190909090909090"
+
+[[fix.patch]]
+module = "GOLDDETL"
+function = "d2_RunSeance"
+va = 0x573FEE
+old = "e8bdc6eaff"
+new = "a154da7100"
+
+[[fix.patch]]
+module = "GOLDDETL"
+function = "d2_RunSeance"
+va = 0x57404A
+old = "56e8c0c1eaff83c40485c0751968c74307006a00e8fdacfaff56e8a7c1eaff83c40c85c074e7"
+new = "85f6742256e8bcc1eaff5985c0751768c74307006a00e8fbacfaff5959ebe190909090909090"
+
+[[fix]]
+id = "lobby-whisper"
+bit = 15
+kind = "comfort"
+default = true
+title_en = "No repeated lines in the lobby"
+title_de = "Keine doppelten Zeilen im Chat"
+text_en = "A whisper between two other players leaves your lobby chat alone. The original repeats the line before it."
+text_de = "Flüstern zwischen anderen Spielern ändert deinen Chat nicht. Das Original wiederholt die Zeile davor."
+source = "Atlas: A whisper to other players can repeat the preceding line"
+
+[[fix.patch]]
+module = "GOLD"
+function = "d2_RefreshNetLobbyChatLog"
+va = 0x58BBEC
+old = "8b3a3bcf7539"
+new = "3b0a754a9090"
+
+[[fix.patch]]
+module = "GOLDTL"
+function = "d2_RefreshNetLobbyChatLog"
+va = 0x59427A
+old = "8b3a3bcf7539"
+new = "3b0a754a9090"
+
+[[fix.patch]]
+module = "GOLDDE"
+function = "d2_RefreshNetLobbyChatLog"
+va = 0x58BB0C
+old = "8b3a3bcf7539"
+new = "3b0a754a9090"
+
+[[fix.patch]]
+module = "GOLDDETL"
+function = "d2_RefreshNetLobbyChatLog"
+va = 0x579D3A
+old = "8b3a3bcf7539"
+new = "3b0a754a9090"
+
+[[fix]]
+id = "blood-feud-price"
+bit = 16
+kind = "rule"
+default = true
+title_en = "The curse checks its full price"
+title_de = "Der Fluch prüft den vollen Preis"
+text_en = "The blood feud curse needs its full price in your purse. The original checks for a few coins and then takes it all."
+text_de = "Der Blutrache-Fluch braucht den vollen Preis im Beutel. Das Original prüft nur ein paar Münzen und bucht alles ab."
+source = "Atlas: A blood feud curse for five coins"
+
+[[fix.patch]]
+module = "GOLD"
+function = "d2_RunBlutracheDialog"
+va = 0x5D905D
+old = "33c08a0dc51b6f0066a1b8256f0051568d04408d04808d14c08d0495800b770050e8ed7ff4ff83c40c85c00f846b01000033c06a0066a1b8256f006a106a0468cc0100008d04408d04808d0cc08b148d840b770052e8a9b9eeff"
+new = "0fb705b8256f0033c9663b4327740a3bf713ce69c9007d000069c01c02000005800b770050ff35c51b6f005150e8e17ff4ff83c40c5985c00f845e0100006a006a106a0468cc010000ff7104e8b2b9eeff909090909090909090"
+
+[[fix.patch]]
+module = "GOLDTL"
+function = "d2_RunBlutracheDialog"
+va = 0x5E5CCD
+old = "33c08a0d753d770066a17049770051568d04408d04808d14c08d0495a04c7f0050e81d03f4ff83c40c85c00f846b01000033c06a0066a1704977006a106a0468cc0100008d04408d04808d0cc08b148da44c7f0052e8f9f6edff"
+new = "0fb7057049770033c9663b4327740a3bf713ce69c9007d000069c01c02000005a04c7f0050ff35753d77005150e81103f4ff83c40c5985c00f845e0100006a006a106a0468cc010000ff7104e802f7edff909090909090909090"
+
+[[fix.patch]]
+module = "GOLDDE"
+function = "d2_RunBlutracheDialog"
+va = 0x5D8F0D
+old = "33c08a0dc51b6f0066a1b8256f0051568d04408d04808d14c08d0495800b770050e80d81f4ff83c40c85c00f846b01000033c06a0066a1b8256f006a106a0468cc0100008d04408d04808d0cc08b148d840b770052e8f9baeeff"
+new = "0fb705b8256f0033c9663b4327740a3bf713ce69c9007d000069c01c02000005800b770050ff35c51b6f005150e80181f4ff83c40c5985c00f845e0100006a006a106a0468cc010000ff7104e802bbeeff909090909090909090"
+
+[[fix.patch]]
+module = "GOLDDETL"
+function = "d2_RunBlutracheDialog"
+va = 0x5C6F8D
+old = "33c08a0d95d0710066a190da710051568d04408d04808d14c08d049540cd790050e81d83f4ff83c40c85c00f846b01000033c06a0066a190da71006a106a0468cc0100008d04408d04808d0cc08b148d44cd790052e8f9bdeeff"
+new = "0fb70590da710033c9663b4327740a3bf713ce69c9007d000069c01c0200000540cd790050ff3595d071005150e81183f4ff83c40c5985c00f845e0100006a006a106a0468cc010000ff7104e802beeeff909090909090909090"
+
+[[fix]]
+id = "alchemy-redraw"
+bit = 17
+kind = "comfort"
+default = true
+title_en = "Calm alchemy workshop"
+title_de = "Ruhige Alchemistenwerkstatt"
+text_en = "The workshop page is redrawn only when needed. The original rebuilds it every frame after a short while."
+text_de = "Die Werkstattseite wird nur bei Bedarf neu aufgebaut. Das Original baut sie nach kurzer Zeit in jedem Bild neu auf."
+source = "Atlas: The alchemy workshop keeps rebuilding after its first 50 ticks"
+
+[[fix.patch]]
+module = "GOLD"
+function = "d2_RunAlchemistryWorkshopDialog"
+va = 0x57D922
+old = "8b5424108b4424483bd075158b44244c8b0dcc33630083c0323bc80f86660400008b8c245402000051e800d1f6ff8be883c40485ed"
+new = "8b54241039542448a1cc336300750d8d48ce3b4c244c0f866b040000895424488944244cffb42454020000e8fed0f6ff598be885ed"
+
+[[fix.patch]]
+module = "GOLDTL"
+function = "d2_RunAlchemistryWorkshopDialog"
+va = 0x585FE6
+old = "8b5424108b44244c3bd075158b4424488b0dac7f6b0083c0323bc80f867a0400008b8c245402000051e8bc67f6ff8be883c40485ed"
+new = "8b5424103954244ca1ac7f6b00750d8d48ce3b4c24480f867f0400008954244c89442448ffb42454020000e8ba67f6ff598be885ed"
+
+[[fix.patch]]
+module = "GOLDDE"
+function = "d2_RunAlchemistryWorkshopDialog"
+va = 0x57D662
+old = "8b5424108b4424483bd075158b44244c8b0dcc33630083c0323bc80f86660400008b8c245402000051e8c0d3f6ff8be883c40485ed"
+new = "8b54241039542448a1cc336300750d8d48ce3b4c244c0f866b040000895424488944244cffb42454020000e8bed3f6ff598be885ed"
+
+[[fix.patch]]
+module = "GOLDDETL"
+function = "d2_RunAlchemistryWorkshopDialog"
+va = 0x56BCA6
+old = "8b5424108b44244c3bd075158b4424488b0dcc12660083c0323bc80f867a0400008b8c245402000051e84ccff6ff8be883c40485ed"
+new = "8b5424103954244ca1cc126600750d8d48ce3b4c24480f867f0400008954244c89442448ffb42454020000e84acff6ff598be885ed"
+
+[[fix]]
+id = "divorce-price"
+bit = 18
+kind = "comfort"
+default = true
+title_en = "Divorce shows the true price"
+title_de = "Scheidung nennt den echten Preis"
+text_en = "The divorce prompt names the sum you really pay. The original shows one and a half times as much."
+text_de = "Die Scheidungsfrage nennt die Summe, die du wirklich zahlst. Das Original zeigt das Anderthalbfache."
+source = "Atlas: The divorce prompt shows a larger settlement"
+
+[[fix.patch]]
+module = "GOLD"
+function = "d2_RunDivorceAction"
+va = 0x5C91FD
+old = "2bd0"
+new = "9090"
+
+[[fix.patch]]
+module = "GOLDTL"
+function = "d2_RunDivorceAction"
+va = 0x5D548D
+old = "2bd0"
+new = "9090"
+
+[[fix.patch]]
+module = "GOLDDE"
+function = "d2_RunDivorceAction"
+va = 0x5C90AD
+old = "2bd0"
+new = "9090"
+
+[[fix.patch]]
+module = "GOLDDETL"
+function = "d2_RunDivorceAction"
+va = 0x5B6CED
+old = "2bd0"
+new = "9090"
+
+[[fix]]
+id = "loan-limit"
+bit = 19
+kind = "rule"
+default = true
+title_en = "Loan limit counts all lenders"
+title_de = "Kreditgrenze zählt alle Geldleiher"
+text_en = "Nine open loans are the limit across all lenders. The original compares both limits with one lender only."
+text_de = "Bei neun offenen Krediten insgesamt ist Schluss. Das Original prüft beide Grenzen nur je Geldleiher."
+source = "Atlas: The lender checks the same loan count against both limits"
+
+[[fix.patch]]
+module = "GOLD"
+function = "d2_ShowLoanDialog"
+va = 0x59B42C
+old = "83fb09"
+new = "83ff09"
+
+[[fix.patch]]
+module = "GOLDTL"
+function = "d2_ShowLoanDialog"
+va = 0x5A4609
+old = "83ff09"
+new = "83fb09"
+
+[[fix.patch]]
+module = "GOLDDE"
+function = "d2_ShowLoanDialog"
+va = 0x59B2DC
+old = "83fb09"
+new = "83ff09"
+
+[[fix.patch]]
+module = "GOLDDETL"
+function = "d2_ShowLoanDialog"
+va = 0x589319
+old = "83ff09"
+new = "83fb09"
+
+[[fix]]
+id = "empty-regulars-table"
+bit = 20
+kind = "rule"
+default = true
+title_en = "Join an empty regulars' table"
+title_de = "Leeren Stammtisch eröffnen"
+text_en = "You can sit down at an empty regulars' table. The original never shows the line for joining it."
+text_de = "Du kannst dich an einen leeren Stammtisch setzen. Das Original zeigt die Zeile zum Beitreten nie an."
+source = "Atlas: An empty regulars' table cannot be joined"
+
+[[fix.patch]]
+module = "GOLD"
+function = "d2_RunPlayerStammtischDialog"
+va = 0x598EAC
+old = "b93800000033c08d7c243468e4b7620055f3ab55c7442420ffffffff"
+new = "6a37598d7c2434893faf33c068e4b7620055f3ab55834c2420ff9090"
+
+[[fix.patch]]
+module = "GOLDTL"
+function = "d2_RunPlayerStammtischDialog"
+va = 0x5A208C
+old = "b93800000033c08d7c24346824a96a0055f3ab55c7442420ffffffff"
+new = "6a37598d7c2434893faf33c06824a96a0055f3ab55834c2420ff9090"
+
+[[fix.patch]]
+module = "GOLDDE"
+function = "d2_RunPlayerStammtischDialog"
+va = 0x598DCC
+old = "b93800000033c08d7c243468e4b7620055f3ab55c7442420ffffffff"
+new = "6a37598d7c2434893faf33c068e4b7620055f3ab55834c2420ff9090"
+
+[[fix.patch]]
+module = "GOLDDETL"
+function = "d2_RunPlayerStammtischDialog"
+va = 0x586F0C
+old = "b93800000033c08d7c2434689c4a650055f3ab55c7442420ffffffff"
+new = "6a37598d7c2434893faf33c0689c4a650055f3ab55834c2420ff9090"
+
+[[fix]]
+id = "pause-volume"
+bit = 21
+kind = "comfort"
+default = true
+title_en = "Right volume after the pause"
+title_de = "Richtige Lautstärke nach Pause"
+text_en = "Ambient sound returns at your volume after a pause. The original ignores the master volume and gets louder."
+text_de = "Umgebungsgeräusche kehren nach der Pause richtig zurück. Das Original übergeht die Gesamtlautstärke."
+source = "Atlas: Unpausing restores ambient volume without master scaling"
+
+[[fix.patch]]
+module = "GOLD"
+function = "d2_RunPauseOptionsMenu"
+va = 0x5D7CA2
+old = "33c98a0d01366f0051e8a0bde4ff83c40c"
+new = "e8b9e3ffff83c408909090909090909090"
+
+[[fix.patch]]
+module = "GOLDTL"
+function = "d2_RunPauseOptionsMenu"
+va = 0x5E47D2
+old = "33c98a0da166770051e850b5e3ff83c40c"
+new = "e8b9ddffff83c408909090909090909090"
+
+[[fix.patch]]
+module = "GOLDDE"
+function = "d2_RunPauseOptionsMenu"
+va = 0x5D7B52
+old = "33c98a0d01366f0051e8f0bee4ff83c40c"
+new = "e8b9e3ffff83c408909090909090909090"
+
+[[fix.patch]]
+module = "GOLDDETL"
+function = "d2_RunPauseOptionsMenu"
+va = 0x5C5BE2
+old = "33c98a0dc1f7710051e85071e5ff83c40c"
+new = "e809dfffff83c408909090909090909090"
+
+# The classic clients end the progress bar without a fade.
+[[fix]]
+id = "season-fade"
+bit = 22
+kind = "comfort"
+default = true
+title_en = "Screen fades keep working"
+title_de = "Überblendungen bleiben erhalten"
+text_en = "Screen fades keep working in long games. The original loses one of 32 fade slots every time it loads a season."
+text_de = "Überblendungen klappen auch in langen Partien. Das Original verliert bei jedem Ladebalken einen von 32 Plätzen."
+source = "Atlas: The progress overlay leaves a fade slot occupied"
+
+[[fix.patch]]
+module = "GOLDTL"
+function = "d2_UpdateProgressOverlay"
+va = 0x526D1B
+old = "6a02"
+new = "6a0a"
+
+[[fix.patch]]
+module = "GOLDDETL"
+function = "d2_UpdateProgressOverlay"
+va = 0x50FFCB
+old = "6a02"
+new = "6a0a"
+
+[[fix]]
+id = "trade-reserve"
+bit = 23
+kind = "rule"
+default = true
+title_en = "Trade routes respect the reserve"
+title_de = "Handelsrouten achten die Reserve"
+text_en = "A trade order buys nothing when stock is below the reserve. The original buys anyway."
+text_de = "Ein Handelsauftrag kauft nichts, wenn der Bestand unter der Reserve liegt. Das Original kauft trotzdem."
+source = "Atlas: A trade order can pass the reserve check below reserve"
+
+[[fix.patch]]
+module = "GOLD"
+function = "he_RunHandelsrouteTrade"
+va = 0x56B29B
+old = "7223"
+new = "7c23"
+
+[[fix.patch]]
+module = "GOLDTL"
+function = "he_RunHandelsrouteTrade"
+va = 0x57368B
+old = "7223"
+new = "7c23"
+
+[[fix.patch]]
+module = "GOLDDE"
+function = "he_RunHandelsrouteTrade"
+va = 0x56AFFB
+old = "7223"
+new = "7c23"
+
+[[fix.patch]]
+module = "GOLDDETL"
+function = "he_RunHandelsrouteTrade"
+va = 0x55960B
+old = "7223"
+new = "7c23"

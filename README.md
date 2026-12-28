@@ -89,6 +89,7 @@ When an edit changes game logic, update the atlas definitions with it ([authorin
 | `layout/` | Link order and layout inputs |
 | `rebrew-*.toml` | Project configuration and managed metadata |
 | [tools/fsm-atlas/](docs/statemachines/README.md) | Atlas generator and site |
+| [launcher/](launcher/README.md) | Launcher for the original game: edition, language, settings and bug fixes in memory |
 | [docs/](docs/README.md) | Guides, measurements and research |
 
 Start with [CONTRIBUTING.md](CONTRIBUTING.md) and the [project rules](AGENTS.md). Do not commit original game files or compilers.
