@@ -1,5 +1,5 @@
 /* clang-format off */
-#define ai_SelectZunftPrivilegeGroup ai_SelectZunftPrivilegeGroup_in_header
+#define am_CalcZunftLevel3ForSchmiedTischler ai_SelectZunftPrivilegeGroup_in_header
 #define ai_StartSabotieren ai_StartSabotieren_in_header
 #define ai_StartUseObjectAps ai_StartUseObjectAps_in_header
 #define ai_StartUseObjectGemeinheit ai_StartUseObjectGemeinheit_in_header
@@ -39,7 +39,7 @@
 #include "Develop/DieGildeAddOn/game/he_action.h"
 #include <math.h>
 #include "Develop/DieGildeAddOn/game/he_message_23.h"
-#undef ai_SelectZunftPrivilegeGroup
+#undef am_CalcZunftLevel3ForSchmiedTischler
 #undef ai_StartSabotieren
 #undef ai_StartUseObjectAps
 #undef ai_StartUseObjectGemeinheit
@@ -682,7 +682,7 @@ int ai_EvalRecipePriceRatios(Calc*);
 int amt_CanUpgradeBuildingTier2(char* e);
 void gm_ExecZunftAufruhr(int, int*);
 int amt_CollectOfficeSlotsByGroup(int k, int max, void* out);
-int amt_CheckHighOfficeEligibility(char* e);
+int amt_PossblUseEhrenamtLevel3(char* e);
 void amt_HandleOfficeAction(int, int*);
 void gm_CalcStudiumOffers(char* actor_entity, STUDIUM_OFFER* offers);
 int ai_StartBetriebBauen();
@@ -1305,7 +1305,7 @@ int ai_RunBildungBeruf(int* actor, unsigned char* action_request)
 /* ADDRESS: GOLD 0x00496b00 */
 /* ADDRESS: GOLDDETL 0x00484f80 */
 /* ADDRESS: GOLDDE 0x00496b10 */
-int ai_ScoreBestechung(
+int am_EvalDesireBestechung(
 	float* firstScore,
 	float* secondScore,
 	int idx,
@@ -1621,7 +1621,7 @@ int ai_RunBestechung(int obj, char* target_desc, int bribe_data)
 /* ADDRESS: GOLDTL 0x00496dc0 */
 /* ADDRESS: GOLDDETL 0x00485860 */
 /* ADDRESS: GOLDDE 0x004973f0 */
-int ai_ScoreAmtsbewerbung(
+int am_EvalDesireAmtsbewerbung(
 	float* o1,
 	float* o2,
 	int actionIdx,
@@ -3134,7 +3134,7 @@ int ai_RunMedicusAufsuchen(char* name)
 /* ADDRESS: GOLDTL 0x00499000 */
 /* ADDRESS: GOLDDETL 0x00487a40 */
 /* ADDRESS: GOLDDE 0x004995d0 */
-int ai_ScoreSabotieren(
+int am_EvalDesireSabotage(
 	float* firstScore,
 	float* secondScore,
 	int idx,
@@ -3344,7 +3344,7 @@ int ai_RunSabotieren(char* actor, char* cmd)
 /* ADDRESS: GOLDTL 0x004995b0 */
 /* ADDRESS: GOLDDETL 0x00487ff0 */
 /* ADDRESS: GOLDDE 0x00499b80 */
-int ai_ScoreVerpruegeln(
+int am_EvalDesireVerpruegeln(
 	float* outFirst,
 	float* outSecond,
 	int methodIndex,
@@ -4886,7 +4886,7 @@ int ai_RunSecurityObject(char* e, int* p)
 /* ADDRESS: GOLDTL 0x0049bb00 */
 /* ADDRESS: GOLDDETL 0x0048a540 */
 /* ADDRESS: GOLDDE 0x0049c0d0 */
-int ai_ScoreUseParfuem(
+int am_EvalDesireUseParfuem(
 	float* first_score,
 	float* second_score,
 	int method_index,
@@ -4982,7 +4982,7 @@ int ai_RunUseParfuem(char* actor, int* itemArgs, int* animData)
 /* ADDRESS: GOLDTL 0x0049bd50 */
 /* ADDRESS: GOLDDETL 0x0048a790 */
 /* ADDRESS: GOLDDE 0x0049c320 */
-int ai_ScoreUseTrank(
+int am_EvalDesireUseTrank(
 	float* firstScore,
 	float* secondScore,
 	int idx,
@@ -5383,7 +5383,7 @@ int ai_RunUseAmt(int entity, int command, int parameters)
 /* ADDRESS: GOLDTL 0x0049c800 */
 /* ADDRESS: GOLDDETL 0x0048b240 */
 /* ADDRESS: GOLDDE 0x0049cdd0 */
-int ai_ScoreDrohen(
+int am_EvalDesireDrohen(
 	float* firstScore,
 	float* secondScore,
 	int methodIndex,
@@ -5508,7 +5508,7 @@ int ai_RunDrohen(int actor, int unused_request, int target_request)
 /* ADDRESS: GOLDTL 0x0049ca80 */
 /* ADDRESS: GOLDDETL 0x0048b4c0 */
 /* ADDRESS: GOLDDE 0x0049d050 */
-int ai_ScorePamphlete(
+int am_EvalDesirePamphlet(
 	float* firstScore,
 	float* secondScore,
 	int methodIndex,
@@ -5691,7 +5691,7 @@ int ai_RunAnschwaerzen(char* a, int b, int c)
 /* ADDRESS: GOLDTL 0x0049cee0 */
 /* ADDRESS: GOLDDETL 0x0048b920 */
 /* ADDRESS: GOLDDE 0x0049d4b0 */
-int ai_ScoreBeleidigen(
+int am_EvalDesireBeleidigen(
 	float* first_score,
 	float* second_score,
 	int method_index,
@@ -5762,7 +5762,7 @@ int ai_RunBeleidigen(int actor, int request, int context)
 /* ADDRESS: GOLDTL 0x0049d030 */
 /* ADDRESS: GOLDDETL 0x0048ba70 */
 /* ADDRESS: GOLDDE 0x0049d600 */
-int ai_ScoreErpressen(
+int am_EvalDesireErpressung(
 	float* firstOut,
 	float* secondOut,
 	int methodIndex,
@@ -5861,7 +5861,7 @@ int ai_RunUsePrivs(int actor, int request, int context)
 /* ADDRESS: GOLDDETL 0x0048bc60 */
 /* ADDRESS: GOLDDE 0x0049d7f0 */
 /* ADDRESS: GOLD 0x0049d7e0 */
-int ai_ScoreBuergermeister(
+int am_EvalDesireBuergermeister(
 	float* scoreFirst,
 	float* scoreSecond,
 	int methodIndex,
@@ -6678,7 +6678,7 @@ out0:
 
 /* ADDRESS: GOLDDETL 0x0048d080 */
 /* ADDRESS: GOLDDE 0x0049ec10 */
-int ai_ScoreDunkleEcke(
+int amt_EvalDesireDunkleEcke(
 	float* firstScore,
 	float* secondScore,
 	int method,
@@ -6990,7 +6990,7 @@ int ai_RunKreditNehmen(char* actor, char* action, char* terms)
 /* ADDRESS: GOLDTL 0x0049ef30 */
 /* ADDRESS: GOLDDETL 0x0048d960 */
 /* ADDRESS: GOLDDE 0x0049f4f0 */
-int ai_ScoreChangeProfession(
+int amt_EvalDesireChangeProfession(
 	float* firstScore,
 	float* secondScore,
 	int methodIndex,
@@ -7653,7 +7653,7 @@ int ai_RunZunftAufruhr(int a, char* e)
 /* ADDRESS: GOLDTL 0x0049fc80 */
 /* ADDRESS: GOLDDETL 0x0048e6b0 */
 /* ADDRESS: GOLDDE 0x004a0240 */
-ENTITY_RECORD* ai_PickOfficeRival(ENTITY_RECORD* subject)
+ENTITY_RECORD* am_CalcZunftLevel3ForParfuemer(ENTITY_RECORD* subject)
 {
 	ENTITY_RECORD* list[5];
 	Rec18_ai_PickOfficeRival roleTmpl;
@@ -7734,7 +7734,7 @@ ENTITY_RECORD* ai_PickOfficeRival(ENTITY_RECORD* subject)
 /* ADDRESS: GOLDTL 0x0049fe50 */
 /* ADDRESS: GOLDDETL 0x0048e880 */
 /* ADDRESS: GOLDDE 0x004a0410 */
-int ai_SelectZunftPrivilege0x20Target(char* e)
+int am_CalcZunftLevel3ForSteinmetz(char* e)
 {
 	float sum;
 	int n;
@@ -7809,7 +7809,7 @@ int ai_SelectZunftPrivilege0x20Target(char* e)
 /* ADDRESS: GOLDTL 0x004a0020 */
 /* ADDRESS: GOLDDETL 0x0048ea50 */
 /* ADDRESS: GOLDDE 0x004a05e0 */
-int ai_SelectZunftPrivilegeGroup(ZUNFT_GROUP_ENTITY* entity)
+int am_CalcZunftLevel3ForSchmiedTischler(ZUNFT_GROUP_ENTITY* entity)
 {
 	float favor_sum;
 	int favor_sample_count;
@@ -7913,12 +7913,12 @@ int ai_StartZunftLevel3(int hasTarget, char* e, int phaseFlag, char* out)
 	if (hasTarget) {
 		return 0;
 	}
-	if (amt_CheckHighOfficeEligibility(e) != 1) {
+	if (amt_PossblUseEhrenamtLevel3(e) != 1) {
 		return 0;
 	}
 	c = e[0x169];
 	if (c == 0x1e) {
-		p = (char*) ai_PickOfficeRival((struct ENTITY_RECORD*) e);
+		p = (char*) am_CalcZunftLevel3ForParfuemer((struct ENTITY_RECORD*) e);
 		if (!p) {
 			return 0;
 		}
@@ -7928,10 +7928,10 @@ int ai_StartZunftLevel3(int hasTarget, char* e, int phaseFlag, char* out)
 		return 0x38;
 	}
 	if (c == 0x20) {
-		r = ai_SelectZunftPrivilege0x20Target(e);
+		r = am_CalcZunftLevel3ForSteinmetz(e);
 	}
 	else if (c == 0x1f || c == 0x21) {
-		r = ai_SelectZunftPrivilegeGroup((ZUNFT_GROUP_ENTITY*) e);
+		r = am_CalcZunftLevel3ForSchmiedTischler((ZUNFT_GROUP_ENTITY*) e);
 	}
 	else {
 		return 0;
@@ -7966,7 +7966,7 @@ int ai_RunZunftLevel3(int a, char* e)
 /* ADDRESS: GOLDTL 0x004a03d0 */
 /* ADDRESS: GOLDDETL 0x0048ee00 */
 /* ADDRESS: GOLDDE 0x004a0990 */
-int ai_ScoreUpgradeZunft(
+int amt_EvalDesireUpgradeZunft(
 	float* o1,
 	float* o2,
 	int methodIndex,
@@ -8231,7 +8231,7 @@ int ai_RunUpgradeZunft(char* actor, char* primary_order, char* secondary_order)
 /* ADDRESS: GOLDTL 0x004a0a40 */
 /* ADDRESS: GOLDDETL 0x0048f470 */
 /* ADDRESS: GOLDDE 0x004a1000 */
-int ai_ScoreBerufsausbildung(
+int am_EvalDesireBerufsausbildung(
 	float* s1,
 	float* s2,
 	int idx,
@@ -8515,7 +8515,7 @@ int ai_RunStudium(char* actor, char* study_request, char* study_details)
 /* ADDRESS: GOLDTL 0x004a1130 */
 /* ADDRESS: GOLDDETL 0x0048fb60 */
 /* ADDRESS: GOLDDE 0x004a16f0 */
-int am_RegisterGameMethods(char* e)
+int am_Open1(char* e)
 {
 	AM_METHOD d;
 
@@ -8986,7 +8986,7 @@ int am_RegisterGameMethods(char* e)
 	}
 	d.type = 0x9;
 	strcpy(d.name, "Bestechung");
-	d.score = ai_ScoreBestechung;
+	d.score = am_EvalDesireBestechung;
 	d.start = ai_StartBestechung;
 	d.run = ai_RunBestechung;
 	d.flags = 0x19;
@@ -9038,7 +9038,7 @@ int am_RegisterGameMethods(char* e)
 	}
 	d.type = 0xa;
 	strcpy(d.name, "Amtsbewerbung");
-	d.score = ai_ScoreAmtsbewerbung;
+	d.score = am_EvalDesireAmtsbewerbung;
 	d.start = ai_StartAmtsbewerbung;
 	d.run = ai_RunAmtsbewerbung;
 	d.flags = 0x1b;
@@ -9662,7 +9662,7 @@ int am_RegisterGameMethods(char* e)
 	}
 	d.type = 0x17;
 	strcpy(d.name, "Sabotieren");
-	d.score = ai_ScoreSabotieren;
+	d.score = am_EvalDesireSabotage;
 	d.start = ai_StartSabotieren;
 	d.run = ai_RunSabotieren;
 	d.flags = 0x1c3;
@@ -9714,7 +9714,7 @@ int am_RegisterGameMethods(char* e)
 	}
 	d.type = 0x18;
 	strcpy(d.name, "Verpruegeln");
-	d.score = ai_ScoreVerpruegeln;
+	d.score = am_EvalDesireVerpruegeln;
 	d.start = ai_StartBeatUp;
 	d.run = ai_RunBeatUp;
 	d.flags = 0x1c9;
@@ -10286,7 +10286,7 @@ int am_RegisterGameMethods(char* e)
 	}
 	d.type = 0x23;
 	strcpy(d.name, "Use Parfuem");
-	d.score = ai_ScoreUseParfuem;
+	d.score = am_EvalDesireUseParfuem;
 	d.start = ai_StartUseParfuem;
 	d.run = ai_RunUseParfuem;
 	d.flags = 0xff;
@@ -10338,7 +10338,7 @@ int am_RegisterGameMethods(char* e)
 	}
 	d.type = 0x24;
 	strcpy(d.name, "Use Trank");
-	d.score = ai_ScoreUseTrank;
+	d.score = am_EvalDesireUseTrank;
 	d.start = cm_StartUseTrank;
 	d.run = ai_RunUseTrank;
 	d.flags = 0xff;
@@ -10598,7 +10598,7 @@ int am_RegisterGameMethods(char* e)
 	}
 	d.type = 0x28;
 	strcpy(d.name, "Drohen");
-	d.score = ai_ScoreDrohen;
+	d.score = am_EvalDesireDrohen;
 	d.start = ai_StartDrohen;
 	d.run = ai_RunDrohen;
 	d.flags = 0x5d;
@@ -10650,7 +10650,7 @@ int am_RegisterGameMethods(char* e)
 	}
 	d.type = 0x29;
 	strcpy(d.name, "Pamphlete");
-	d.score = ai_ScorePamphlete;
+	d.score = am_EvalDesirePamphlet;
 	d.start = ai_StartPamphlete;
 	d.run = ai_RunPamphlete;
 	d.flags = 0x5d;
@@ -10754,7 +10754,7 @@ int am_RegisterGameMethods(char* e)
 	}
 	d.type = 0x2b;
 	strcpy(d.name, "Beleidigen");
-	d.score = ai_ScoreBeleidigen;
+	d.score = am_EvalDesireBeleidigen;
 	d.start = ai_StartBeleidigen;
 	d.run = ai_RunBeleidigen;
 	d.flags = 0xc9;
@@ -10806,7 +10806,7 @@ int am_RegisterGameMethods(char* e)
 	}
 	d.type = 0x2c;
 	strcpy(d.name, "Erpressen");
-	d.score = ai_ScoreErpressen;
+	d.score = am_EvalDesireErpressung;
 	d.start = ai_StartErpressen;
 	d.run = ai_RunErpressen;
 	d.flags = 0xc9;
@@ -10910,7 +10910,7 @@ int am_RegisterGameMethods(char* e)
 	}
 	d.type = 0x2e;
 	strcpy(d.name, "Buergermeister");
-	d.score = ai_ScoreBuergermeister;
+	d.score = am_EvalDesireBuergermeister;
 	d.start = ai_StartBuergermeister;
 	d.run = RunBuergermeister;
 	d.flags = 0x39;
@@ -11170,7 +11170,7 @@ int am_RegisterGameMethods(char* e)
 	}
 	d.type = 0x32;
 	strcpy(d.name, "Dunkle Ecke");
-	d.score = ai_ScoreDunkleEcke;
+	d.score = amt_EvalDesireDunkleEcke;
 	d.start = ai_StartDunkleEcke;
 	d.run = ai_RunDunkleEcke;
 	d.flags = 0x69;
@@ -11274,7 +11274,7 @@ int am_RegisterGameMethods(char* e)
 	}
 	d.type = 0x34;
 	strcpy(d.name, "Change Profession");
-	d.score = ai_ScoreChangeProfession;
+	d.score = amt_EvalDesireChangeProfession;
 	d.start = ai_StartChangeProfession;
 	d.run = ai_RunChangeProfession;
 	d.flags = 0x7;
@@ -11534,7 +11534,7 @@ int am_RegisterGameMethods(char* e)
 	}
 	d.type = 0x39;
 	strcpy(d.name, "Upgrade Zunft");
-	d.score = ai_ScoreUpgradeZunft;
+	d.score = amt_EvalDesireUpgradeZunft;
 	d.start = ai_StartUpgradeZunft;
 	d.run = ai_RunUpgradeZunft;
 	d.flags = 0x1b;
@@ -11586,7 +11586,7 @@ int am_RegisterGameMethods(char* e)
 	}
 	d.type = 0x3a;
 	strcpy(d.name, "Berufsausbildung");
-	d.score = ai_ScoreBerufsausbildung;
+	d.score = am_EvalDesireBerufsausbildung;
 	d.start = ai_StartBerufsausbildung;
 	d.run = ai_RunBerufsausbildung;
 	d.flags = 0x1f;

@@ -13154,8 +13154,8 @@ int gm_AlwaysAllowSpecialObjectUse(void);
 
 #define CRIME_NONE (-1)
 #define CRIME_PAMPHLET 3    /* law 3: HE_PAMPHLET (he_events.c) */
-#define CRIME_PARFUEM 17    /* law 0x11: perfumes (ai_ScoreUseParfuem) */
-#define CRIME_TRANK 18      /* law 0x12: potions (ai_ScoreUseTrank) */
+#define CRIME_PARFUEM 17    /* law 0x11: perfumes (am_EvalDesireUseParfuem) */
+#define CRIME_TRANK 18      /* law 0x12: potions (am_EvalDesireUseTrank) */
 #define CRIME_SABOTAGE 24   /* law 0x18: HE_SABOTAGE (he_actions.c) */
 #define CRIME_VERFLUCHEN 28 /* law 0x1c: Verfluchen / action 0x9d (he_zigeuner.c) */
 

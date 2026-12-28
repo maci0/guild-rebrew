@@ -341,7 +341,6 @@ Game functions cited as the source of a machine.
 | `amt_calc_zuenfte` | [Guild master selection (amt_calc_zuenfte)](machines/offices/amt-zunft-master-selection.md) | source | EXACT |
 | `amt_CalcOfficeFavor` | [Office bytes and title bits of a character](machines/offices/amt-office-holder-flags.md) | source | EXACT |
 | `amt_CanUpgradeBuildingTier2` | [Guild master privileges (three tiers)](machines/offices/amt-zunft-privileges.md) | source | EXACT |
-| `amt_CheckHighOfficeEligibility` | [Guild master privileges (three tiers)](machines/offices/amt-zunft-privileges.md) | source | EXACT |
 | `amt_CheckZunftTaxLaw` | [Round update of the council offices](machines/offices/amt-council-office-reconcile.md) | source | EXACT |
 | `amt_ChkAmtsbewerbung` | [Office application (Amtsbewerbung)](machines/offices/amt-office-application.md) | source | EXACT |
 | `amt_ChkSetAmtInst` | [Office command round trip](machines/offices/amt-office-command.md) | source | EXACT |
@@ -385,6 +384,7 @@ Game functions cited as the source of a machine.
 | `amt_NominateSpecialOfficeCandidates` | [Offices and court overview](machines/offices/offices-overview.md) | source | EXACT |
 | `amt_NominateSpecialOfficeCandidates` | [Title offices 0x23 to 0x25: nominate, vacate, assign](machines/offices/amt-title-office-cycle.md) | source | EXACT |
 | `amt_NotifyOfficeSwap` | [Office swap between two holders](machines/offices/amt-office-swap.md) | source | EXACT |
+| `amt_PossblUseEhrenamtLevel3` | [Guild master privileges (three tiers)](machines/offices/amt-zunft-privileges.md) | source | EXACT |
 | `amt_ProcessOfficeElections` | [Daily office election round](machines/offices/amt-office-election-round.md) | source | EXACT |
 | `amt_ProcessOfficeElections` | [Offices and court overview](machines/offices/offices-overview.md) | source | EXACT |
 | `amt_ProcessPrivilegeIncome` | [Office bytes and title bits of a character](machines/offices/amt-office-holder-flags.md) | source | EXACT |

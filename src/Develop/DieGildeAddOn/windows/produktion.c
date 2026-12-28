@@ -1797,7 +1797,7 @@ void amt_HandleOfficeAction(char*, Req_d2_RunOfficeDismissalDialog*);
 #else
 unsigned int amt_HandleOfficeAction(char*, unsigned int*);
 #endif
-int amt_CheckHighOfficeEligibility(char*);
+int amt_PossblUseEhrenamtLevel3(char*);
 
 void gs_ClearTargetStraftaten(int a, int b);
 float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);
@@ -16635,7 +16635,7 @@ void d2_RunHighOfficePrivilegeDialog(void)
 	int r;
 	char lvl;
 
-	r = amt_CheckHighOfficeEligibility(
+	r = amt_PossblUseEhrenamtLevel3(
 		(char*) &((ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[gm_LocalPlayerSlot]
 	);
 	if (r != 1) {
@@ -16717,7 +16717,7 @@ void d2_RunZunftMenu(char* e)
 	d2_ClearStatusTextSlots();
 	while (main_RunFrameLoop((int) d2_RunZunftLevel2Menu, 0x67fff) != 0) {
 		a = RegisterStatusText("ob_ZUNFTKASSE", (int) txt_TextTable.txt_TextEntries[6681], 0x16);
-		if (amt_CheckHighOfficeEligibility(
+		if (amt_PossblUseEhrenamtLevel3(
 				((char*) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[gm_LocalPlayerSlot])
 			) != 0 &&
 			id != 0) {

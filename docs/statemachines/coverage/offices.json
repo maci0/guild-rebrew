@@ -10,7 +10,7 @@
       "amt_CanUpgradeBuildingTier1",
       "amt_CanUpgradeBuildingTier2",
       "amt_CanUpgradeBuildingTier3",
-      "amt_CheckHighOfficeEligibility",
+      "amt_PossblUseEhrenamtLevel3",
       "amt_CheckZunftTaxLaw",
       "amt_ClearEntityOffices",
       "amt_CollectOfficeCandidates",

@@ -42,7 +42,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "amt_CheckHighOfficeEligibility(entity) == 1: byte +0x169 is 0x1e..0x21, the matching building (kind 0x17..0x1a) exists, is not flagged (mask 1 at +0x5a) and has level 3 or more, the actor has no mask 0x10000000 at +0x1c8, and its value at +0x194 is at least 8. The results 0, -1 and -2 all reject."
+      "doc": "amt_PossblUseEhrenamtLevel3(entity) == 1: byte +0x169 is 0x1e..0x21, the matching building (kind 0x17..0x1a) exists, is not flagged (mask 1 at +0x5a) and has level 3 or more, the actor has no mask 0x10000000 at +0x1c8, and its value at +0x194 is at least 8. The results 0, -1 and -2 all reject."
     },
     {
       "name": "office",
@@ -257,7 +257,7 @@
       "to": "rejected",
       "guard": "!eligible",
       "calls": [
-        "amt_CheckHighOfficeEligibility"
+        "amt_PossblUseEhrenamtLevel3"
       ],
       "returns": "0",
       "src": "ai_StartZunftLevel3:13",
@@ -267,7 +267,7 @@
       "from": "c-elig",
       "to": "c-office",
       "calls": [
-        "amt_CheckHighOfficeEligibility"
+        "amt_PossblUseEhrenamtLevel3"
       ],
       "src": "ai_StartZunftLevel3:16",
       "doc": "The actor is eligible. Its office decides the action."
@@ -277,7 +277,7 @@
       "to": "rejected",
       "guard": "office == 0x1e && picker_ret == 0",
       "calls": [
-        "ai_PickOfficeRival"
+        "am_CalcZunftLevel3ForParfuemer"
       ],
       "returns": "0",
       "src": "ai_StartZunftLevel3:20",
@@ -293,7 +293,7 @@
         "ret = 0x38"
       ],
       "calls": [
-        "ai_PickOfficeRival"
+        "am_CalcZunftLevel3ForParfuemer"
       ],
       "returns": "0x38",
       "src": "ai_StartZunftLevel3:22",
@@ -304,7 +304,7 @@
       "to": "c-result",
       "guard": "office == 0x20",
       "calls": [
-        "ai_SelectZunftPrivilege0x20Target"
+        "am_CalcZunftLevel3ForSteinmetz"
       ],
       "src": "ai_StartZunftLevel3:28",
       "doc": "Office 0x20 uses its own privilege picker."
@@ -314,7 +314,7 @@
       "to": "c-result",
       "guard": "office == 0x1f || office == 0x21",
       "calls": [
-        "ai_SelectZunftPrivilegeGroup"
+        "am_CalcZunftLevel3ForSchmiedTischler"
       ],
       "src": "ai_StartZunftLevel3:31",
       "doc": "Offices 0x1f and 0x21 share the group privilege picker."

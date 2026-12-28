@@ -1,66 +1,66 @@
 [
   {
-    "functions": ["ai_ScoreBuergermeister"],
+    "functions": ["am_EvalDesireBuergermeister"],
     "verdict": "part-of",
     "machine": "ai-method-selection",
     "reason": "Score routine of the mayor method: rejects candidates whose record byte 0x166 is not 0xf, and when the city stats summary beats the candidate's scaled value at +0x100 it triples the matched effect scores, else falls back to the base score."
   },
   {
-    "functions": ["ai_ScoreChangeProfession"],
+    "functions": ["amt_EvalDesireChangeProfession"],
     "verdict": "part-of",
     "machine": "ai-method-selection",
     "reason": "Score routine of the change-profession method: only for kind 5 entities without a profession at +0x169, it reads the opposite stat index of +0x164 and either doubles and triples the matched effect scores (index 6 and up) or uses the base score after a random roll."
   },
   {
-    "functions": ["ai_ScoreDrohen"],
+    "functions": ["am_EvalDesireDrohen"],
     "verdict": "part-of",
     "machine": "ai-method-selection",
     "reason": "Score routine of the threaten method: ai_ComputeActionScore with law entry 0x13 if that law is set, otherwise the base action score."
   },
   {
-    "functions": ["ai_ScoreDunkleEcke"],
+    "functions": ["amt_EvalDesireDunkleEcke"],
     "verdict": "part-of",
     "machine": "ai-method-selection",
     "reason": "Score routine of the dark-corner method: with stat 4 level and opposite index above 2 it looks for a target, copies the two order records and scales the scores by 6 and 2; otherwise it uses the base score only from hour 20 on."
   },
   {
-    "functions": ["ai_ScoreErpressen"],
+    "functions": ["am_EvalDesireErpressung"],
     "verdict": "part-of",
     "machine": "ai-method-selection",
     "reason": "Score routine of the blackmail method: minus 1e30 when skipped, else the score through law entry 0x16 if set or the base action score."
   },
   {
-    "functions": ["ai_ScorePamphlete"],
+    "functions": ["am_EvalDesirePamphlet"],
     "verdict": "part-of",
     "machine": "ai-method-selection",
     "reason": "Score routine of the pamphlet method: returns minus 1e30 when skipped, else scores through law entry 3 if set or through the base action score."
   },
   {
-    "functions": ["ai_ScoreSabotieren"],
+    "functions": ["am_EvalDesireSabotage"],
     "verdict": "part-of",
     "machine": "ai-method-selection",
     "reason": "Score routine of the sabotage method: uses law entry 0x18 unless the entity is a kind 5 character with flag bit 2 at +0x1c8, else the base action score."
   },
   {
-    "functions": ["ai_ScoreUpgradeZunft"],
+    "functions": ["amt_EvalDesireUpgradeZunft"],
     "verdict": "part-of",
     "machine": "ai-method-selection",
     "reason": "Score routine of the guild upgrade method: finds the guild hall for profession byte +0x169 (0x1e to 0x21 map to filter 0x17 to 0x1a) and triples the matched scores when the hall's byte +0x5c is below a random 50 to 65, else uses the base score."
   },
   {
-    "functions": ["ai_ScoreUseParfuem"],
+    "functions": ["am_EvalDesireUseParfuem"],
     "verdict": "part-of",
     "machine": "ai-method-selection",
     "reason": "Score routine of the perfume method: scores only when the second order record's param is in 0x1c..0x22, through law entry 0x11 if set or the base action score."
   },
   {
-    "functions": ["ai_ScoreUseTrank"],
+    "functions": ["am_EvalDesireUseTrank"],
     "verdict": "part-of",
     "machine": "ai-method-selection",
     "reason": "Score routine of the potion method: scores only when the second order record's param is in 0x1c..0x22, through law entry 0x12 if set or the base action score."
   },
   {
-    "functions": ["ai_ScoreVerpruegeln"],
+    "functions": ["am_EvalDesireVerpruegeln"],
     "verdict": "part-of",
     "machine": "ai-method-selection",
     "reason": "Score routine of the beat-up method: uses law entry 0x15 unless the entity is a kind 5 character with flag bit 2 at +0x1c8, else the base action score."
@@ -114,13 +114,13 @@
     "reason": "Chooses the sermon topic for a computer church: by drive 7 an office holder, by drive 0xa a candidate in favor range, and writes target id +0x1e, flag +0x22 and two random bytes to the sermon object, which the sermon action tests next morning."
   },
   {
-    "functions": ["ai_SelectZunftPrivilege0x20Target"],
+    "functions": ["am_CalcZunftLevel3ForSteinmetz"],
     "verdict": "part-of",
     "machine": "ai-method-zunft-level3",
     "reason": "Orders the six office groups by the actor's role tier, shuffles them, and returns the first group of at least three office holders whose average favor toward the actor is below 66, as the target of guild privilege 0x20."
   },
   {
-    "functions": ["ai_SelectZunftPrivilegeGroup"],
+    "functions": ["am_CalcZunftLevel3ForSchmiedTischler"],
     "verdict": "part-of",
     "machine": "ai-method-zunft-level3",
     "reason": "Same group ordering and shuffle as the 0x20 picker, but returns the first group of three or more holders whose mutual favor, excluding the actor, averages above 33."
@@ -189,7 +189,7 @@
     "reason": "Clears the 73-entry method table that the selection walks, then either registers all method groups from the INI and writes them to ai_data_2.dfn or, without a script buffer, reads names and effect weights back from that file."
   },
   {
-    "functions": ["am_RegisterGameMethods"],
+    "functions": ["am_Open1"],
     "verdict": "part-of",
     "machine": "ai-method-selection",
     "reason": "Registers 60 game methods, each with type id, name, score, start and run callbacks and flags, in the table whose callbacks the method selection and run steps dispatch to."

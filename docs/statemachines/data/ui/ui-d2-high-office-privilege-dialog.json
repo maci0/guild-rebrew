@@ -27,7 +27,7 @@
         "0": "no guild master title, no guild house of that class, house flagged (mask 1 at +0x5a) or house level below 3",
         "-2": "fewer than 8 points at entity +0x194"
       },
-      "doc": "amt_CheckHighOfficeEligibility for the local player (amt_CheckHighOfficeEligibility:1, RELOC)."
+      "doc": "amt_PossblUseEhrenamtLevel3 for the local player (amt_PossblUseEhrenamtLevel3:1, RELOC)."
     },
     {
       "name": "grade",
@@ -102,7 +102,7 @@
       "to": "c-elig",
       "event": "open",
       "calls": [
-        "amt_CheckHighOfficeEligibility"
+        "amt_PossblUseEhrenamtLevel3"
       ],
       "doc": "The player uses the privilege action.",
       "src": "d2_RunHighOfficePrivilegeDialog:7"

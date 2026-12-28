@@ -432,8 +432,8 @@ int ai_RunUseParfuem(char* actor, int* itemArgs, int* animData);
 int ai_RunUseSeance(void);
 int ai_RunWohnsitzUpgraden(void);
 int ai_RunZunftAufruhr(int a, char* e);
-int ai_ScoreBeleidigen(float* o1, float* o2, int a3, char* e, int skip, int a6, int a7);
-int ai_ScoreChangeProfession(
+int am_EvalDesireBeleidigen(float* o1, float* o2, int a3, char* e, int skip, int a6, int a7);
+int amt_EvalDesireChangeProfession(
 	float* firstScore,
 	float* secondScore,
 	int a3,
@@ -445,7 +445,7 @@ int ai_ScoreChangeProfession(
 int ai_SelectAnschwaerzenTargets(short* entity, int unused, char* result);
 int ai_SelectEntityMethod(int entityId);
 int ai_SelectPamphletTarget(char* actor, char* unused, char* out);
-int ai_SelectZunftPrivilege0x20Target(char* e);
+int am_CalcZunftLevel3ForSteinmetz(char* e);
 int ai_StartDummyBeruf(int a1, int a2, int a3);
 int ai_StartDummyVergnuegen(int mode, int unused, int flag);
 int ai_StartObjektKaufen(int a1, int a2, int k, char* it, char* out);
@@ -457,7 +457,7 @@ extern void* ai_TradeCartList[16];
 void ai_UpdateAllEntityDrives(void);
 int am_Open(void);
 extern char am_MethodIniPath[];
-int am_RegisterGameMethods(char* e);
+int am_Open1(char* e);
 int am_RunBuergermeisterUpgrade(void);
 int am_RunBuyObjektAP(void);
 int am_RunDummyFortpflanzung(void);
@@ -1177,7 +1177,7 @@ extern int ahm_ReloadProtoParam;
 extern int ahm_ReloadProtoParam_2;
 extern int ai_MeisterDebugProdCount;
 extern char ai_MeisterDebugProdRecords[];
-int ai_ScorePamphlete(
+int am_EvalDesirePamphlet(
 	float* firstScore,
 	float* secondScore,
 	int a3,
@@ -1186,7 +1186,7 @@ int ai_ScorePamphlete(
 	int* firstResult,
 	int* secondResult
 );
-int ai_ScoreUseTrank(
+int am_EvalDesireUseTrank(
 	float* firstScore,
 	float* secondScore,
 	int idx,

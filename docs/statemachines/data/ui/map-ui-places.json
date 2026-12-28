@@ -273,7 +273,7 @@
     {
       "id": "ui-d2-zunft-menu",
       "label": "Zunft menu",
-      "doc": "Frame loop of the guild hall. The guild cash box is always offered. contact_ZUNFTLEVEL3 needs amt_CheckHighOfficeEligibility and a text id chosen once from the player byte +0x169.",
+      "doc": "Frame loop of the guild hall. The guild cash box is always offered. contact_ZUNFTLEVEL3 needs amt_PossblUseEhrenamtLevel3 and a text id chosen once from the player byte +0x169.",
       "machine": "ui-d2-zunft-menu"
     },
     {

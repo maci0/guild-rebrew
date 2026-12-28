@@ -138959,11 +138959,11 @@ measured_at = "2026-12-27T14:12:24+00:00"
 ["GOLD.0x00496b00"]
 size = 806
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:37:16+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "ai_ScoreBestechung"
-symbol = "_ai_ScoreBestechung"
+name = "am_EvalDesireBestechung"
+symbol = "_am_EvalDesireBestechung"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_ScoreBestechung.c"
@@ -139199,11 +139199,11 @@ measured_at = "2026-12-27T14:12:24+00:00"
 ["GOLD.0x004973e0"]
 size = 145
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:37:16+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "ai_ScoreAmtsbewerbung"
-symbol = "_ai_ScoreAmtsbewerbung"
+name = "am_EvalDesireAmtsbewerbung"
+symbol = "_am_EvalDesireAmtsbewerbung"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_ScoreAmtsbewerbung.c"
@@ -140722,11 +140722,11 @@ kind = "FUNCTION"
 ["GOLD.0x004995c0"]
 size = 131
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:37:16+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "ai_ScoreSabotieren"
-symbol = "_ai_ScoreSabotieren"
+name = "am_EvalDesireSabotage"
+symbol = "_am_EvalDesireSabotage"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_ScoreSabotieren.c"
@@ -140955,12 +140955,12 @@ measured_at = "2026-12-27T14:12:24+00:00"
 ["GOLD.0x00499b70"]
 size = 131
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:37:16+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "ai_ScoreVerpruegeln"
+name = "am_EvalDesireVerpruegeln"
 kind = "FUNCTION"
-symbol = "_ai_ScoreVerpruegeln"
+symbol = "_am_EvalDesireVerpruegeln"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_ScoreVerpruegeln.c"
 
@@ -142937,11 +142937,11 @@ kind = "FUNCTION"
 ["GOLD.0x0049c0c0"]
 size = 145
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:37:16+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "ai_ScoreUseParfuem"
-symbol = "_ai_ScoreUseParfuem"
+name = "am_EvalDesireUseParfuem"
+symbol = "_am_EvalDesireUseParfuem"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_ScoreUseParfuem.c"
@@ -143246,12 +143246,12 @@ kind = "FUNCTION"
 ["GOLD.0x0049c310"]
 size = 145
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:37:16+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "ai_ScoreUseTrank"
+name = "am_EvalDesireUseTrank"
 kind = "FUNCTION"
-symbol = "_ai_ScoreUseTrank"
+symbol = "_am_EvalDesireUseTrank"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_ScoreUseTrank.c"
 
@@ -144167,12 +144167,12 @@ kind = "FUNCTION"
 ["GOLD.0x0049cdc0"]
 size = 120
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:37:16+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "ai_ScoreDrohen"
+name = "am_EvalDesireDrohen"
 kind = "FUNCTION"
-symbol = "_ai_ScoreDrohen"
+symbol = "_am_EvalDesireDrohen"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_ScoreDrohen.c"
 
@@ -144406,12 +144406,12 @@ kind = "FUNCTION"
 ["GOLD.0x0049d040"]
 size = 153
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:37:16+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "ai_ScorePamphlete"
+name = "am_EvalDesirePamphlet"
 kind = "FUNCTION"
-symbol = "_ai_ScorePamphlete"
+symbol = "_am_EvalDesirePamphlet"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_ScorePamphlete.c"
 
@@ -144838,11 +144838,11 @@ kind = "FUNCTION"
 ["GOLD.0x0049d4a0"]
 size = 153
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:37:16+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "ai_ScoreBeleidigen"
-symbol = "_ai_ScoreBeleidigen"
+name = "am_EvalDesireBeleidigen"
+symbol = "_am_EvalDesireBeleidigen"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_ScoreBeleidigen.c"
@@ -145135,12 +145135,12 @@ kind = "FUNCTION"
 ["GOLD.0x0049d5f0"]
 size = 153
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:37:16+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "ai_ScoreErpressen"
+name = "am_EvalDesireErpressung"
 kind = "FUNCTION"
-symbol = "_ai_ScoreErpressen"
+symbol = "_am_EvalDesireErpressung"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_ScoreErpressen.c"
 
@@ -145478,12 +145478,12 @@ measured_at = "2026-12-27T14:12:25+00:00"
 ["GOLD.0x0049d7e0"]
 size = 213
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:37:16+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "ai_ScoreBuergermeister"
+name = "am_EvalDesireBuergermeister"
 kind = "FUNCTION"
-symbol = "_ai_ScoreBuergermeister"
+symbol = "_am_EvalDesireBuergermeister"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_ScoreBuergermeister.c"
 
@@ -146147,12 +146147,12 @@ measured_at = "2026-12-27T14:12:25+00:00"
 ["GOLD.0x0049ec10"]
 size = 245
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:37:16+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-symbol = "_ai_ScoreDunkleEcke"
+symbol = "_amt_EvalDesireDunkleEcke"
 kind = "FUNCTION"
-name = "ai_ScoreDunkleEcke"
+name = "amt_EvalDesireDunkleEcke"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_ScoreDunkleEcke.c"
 
@@ -146466,11 +146466,11 @@ measured_at = "2026-12-27T14:12:25+00:00"
 ["GOLD.0x0049f4f0"]
 size = 196
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:37:16+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "ai_ScoreChangeProfession"
-symbol = "_ai_ScoreChangeProfession"
+name = "amt_EvalDesireChangeProfession"
+symbol = "_amt_EvalDesireChangeProfession"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_ScoreChangeProfession.c"
@@ -147190,11 +147190,11 @@ kind = "FUNCTION"
 ["GOLD.0x004a0240"]
 size = 450
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:37:16+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "ai_PickOfficeRival"
-symbol = "_ai_PickOfficeRival"
+name = "am_CalcZunftLevel3ForParfuemer"
+symbol = "_am_CalcZunftLevel3ForParfuemer"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_PickOfficeRival.c"
@@ -147301,11 +147301,11 @@ kind = "FUNCTION"
 ["GOLD.0x004a0410"]
 size = 455
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:37:16+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "ai_SelectZunftPrivilege0x20Target"
-symbol = "_ai_SelectZunftPrivilege0x20Target"
+name = "am_CalcZunftLevel3ForSteinmetz"
+symbol = "_am_CalcZunftLevel3ForSteinmetz"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_SelectZunftPrivilege0x20Target.c"
@@ -147412,11 +147412,11 @@ kind = "FUNCTION"
 ["GOLD.0x004a05e0"]
 size = 675
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:37:16+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "ai_SelectZunftPrivilegeGroup"
-symbol = "_ai_SelectZunftPrivilegeGroup"
+name = "am_CalcZunftLevel3ForSchmiedTischler"
+symbol = "_am_CalcZunftLevel3ForSchmiedTischler"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_SelectZunftPrivilegeGroup.c"
@@ -147710,11 +147710,11 @@ kind = "FUNCTION"
 ["GOLD.0x004a0990"]
 size = 221
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:37:16+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "ai_ScoreUpgradeZunft"
-symbol = "_ai_ScoreUpgradeZunft"
+name = "amt_EvalDesireUpgradeZunft"
+symbol = "_amt_EvalDesireUpgradeZunft"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_ScoreUpgradeZunft.c"
@@ -147967,11 +147967,11 @@ measured_at = "2026-12-27T14:12:25+00:00"
 ["GOLD.0x004a1000"]
 size = 356
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:37:16+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "ai_ScoreBerufsausbildung"
-symbol = "_ai_ScoreBerufsausbildung"
+name = "am_EvalDesireBerufsausbildung"
+symbol = "_am_EvalDesireBerufsausbildung"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_ScoreBerufsausbildung.c"
@@ -148442,11 +148442,11 @@ measured_at = "2026-12-27T14:12:25+00:00"
 ["GOLD.0x004a16f0"]
 size = 9106
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:37:52+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "am_RegisterGameMethods"
-symbol = "_am_RegisterGameMethods"
+name = "am_Open1"
+symbol = "_am_Open1"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/am_RegisterGameMethods.c"
@@ -215091,12 +215091,12 @@ updated_by = "test"
 ["GOLD.0x004e95a0"]
 size = 188
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-11-27T05:08:11+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:37:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-symbol = "_amt_CheckHighOfficeEligibility"
+symbol = "_amt_PossblUseEhrenamtLevel3"
 kind = "FUNCTION"
-name = "amt_CheckHighOfficeEligibility"
+name = "amt_PossblUseEhrenamtLevel3"
 similarity = 85.496183
 
 ["GOLD.0x004e95a0".verification]
@@ -430635,12 +430635,12 @@ measured_at = "2026-12-27T14:14:25+00:00"
 ["GOLDDE.0x00496b10"]
 size = 806
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:37:16+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "ai_ScoreBestechung"
+name = "am_EvalDesireBestechung"
 kind = "FUNCTION"
-symbol = "_ai_ScoreBestechung"
+symbol = "_am_EvalDesireBestechung"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_ScoreBestechung.c"
 
@@ -430737,12 +430737,12 @@ measured_at = "2026-12-27T14:14:25+00:00"
 ["GOLDDE.0x004973f0"]
 size = 145
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:37:16+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "ai_ScoreAmtsbewerbung"
+name = "am_EvalDesireAmtsbewerbung"
 kind = "FUNCTION"
-symbol = "_ai_ScoreAmtsbewerbung"
+symbol = "_am_EvalDesireAmtsbewerbung"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_ScoreAmtsbewerbung.c"
 
@@ -431395,12 +431395,12 @@ measured_at = "2026-12-27T14:14:25+00:00"
 ["GOLDDE.0x004995d0"]
 size = 131
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:37:16+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "ai_ScoreSabotieren"
+name = "am_EvalDesireSabotage"
 kind = "FUNCTION"
-symbol = "_ai_ScoreSabotieren"
+symbol = "_am_EvalDesireSabotage"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_ScoreSabotieren.c"
 
@@ -431497,12 +431497,12 @@ measured_at = "2026-12-27T14:14:25+00:00"
 ["GOLDDE.0x00499b80"]
 size = 131
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:37:16+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "ai_ScoreVerpruegeln"
+name = "am_EvalDesireVerpruegeln"
 kind = "FUNCTION"
-symbol = "_ai_ScoreVerpruegeln"
+symbol = "_am_EvalDesireVerpruegeln"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_ScoreVerpruegeln.c"
 
@@ -432298,12 +432298,12 @@ measured_at = "2026-12-27T14:14:25+00:00"
 ["GOLDDE.0x0049c0d0"]
 size = 145
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:37:16+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "ai_ScoreUseParfuem"
+name = "am_EvalDesireUseParfuem"
 kind = "FUNCTION"
-symbol = "_ai_ScoreUseParfuem"
+symbol = "_am_EvalDesireUseParfuem"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_ScoreUseParfuem.c"
 
@@ -432400,12 +432400,12 @@ measured_at = "2026-12-27T14:14:25+00:00"
 ["GOLDDE.0x0049c320"]
 size = 145
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:37:16+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "ai_ScoreUseTrank"
+name = "am_EvalDesireUseTrank"
 kind = "FUNCTION"
-symbol = "_ai_ScoreUseTrank"
+symbol = "_am_EvalDesireUseTrank"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_ScoreUseTrank.c"
 
@@ -432774,12 +432774,12 @@ measured_at = "2026-12-27T14:14:25+00:00"
 ["GOLDDE.0x0049cdd0"]
 size = 120
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:37:16+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "ai_ScoreDrohen"
+name = "am_EvalDesireDrohen"
 kind = "FUNCTION"
-symbol = "_ai_ScoreDrohen"
+symbol = "_am_EvalDesireDrohen"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_ScoreDrohen.c"
 
@@ -432876,12 +432876,12 @@ measured_at = "2026-12-27T14:14:25+00:00"
 ["GOLDDE.0x0049d050"]
 size = 153
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:37:16+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "ai_ScorePamphlete"
+name = "am_EvalDesirePamphlet"
 kind = "FUNCTION"
-symbol = "_ai_ScorePamphlete"
+symbol = "_am_EvalDesirePamphlet"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_ScorePamphlete.c"
 
@@ -433046,12 +433046,12 @@ measured_at = "2026-12-27T14:14:25+00:00"
 ["GOLDDE.0x0049d4b0"]
 size = 153
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:37:16+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "ai_ScoreBeleidigen"
+name = "am_EvalDesireBeleidigen"
 kind = "FUNCTION"
-symbol = "_ai_ScoreBeleidigen"
+symbol = "_am_EvalDesireBeleidigen"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_ScoreBeleidigen.c"
 
@@ -433148,12 +433148,12 @@ measured_at = "2026-12-27T14:14:25+00:00"
 ["GOLDDE.0x0049d600"]
 size = 153
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:37:16+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "ai_ScoreErpressen"
+name = "am_EvalDesireErpressung"
 kind = "FUNCTION"
-symbol = "_ai_ScoreErpressen"
+symbol = "_am_EvalDesireErpressung"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_ScoreErpressen.c"
 
@@ -433318,12 +433318,12 @@ measured_at = "2026-12-27T14:14:25+00:00"
 ["GOLDDE.0x0049d7f0"]
 size = 213
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:37:16+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "ai_ScoreBuergermeister"
+name = "am_EvalDesireBuergermeister"
 kind = "FUNCTION"
-symbol = "_ai_ScoreBuergermeister"
+symbol = "_am_EvalDesireBuergermeister"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_ScoreBuergermeister.c"
 
@@ -433658,12 +433658,12 @@ measured_at = "2026-12-27T14:14:26+00:00"
 ["GOLDDE.0x0049ec10"]
 size = 245
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:37:16+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "ai_ScoreDunkleEcke"
+name = "amt_EvalDesireDunkleEcke"
 kind = "FUNCTION"
-symbol = "_ai_ScoreDunkleEcke"
+symbol = "_amt_EvalDesireDunkleEcke"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_ScoreDunkleEcke.c"
 
@@ -433828,12 +433828,12 @@ measured_at = "2026-12-27T14:14:26+00:00"
 ["GOLDDE.0x0049f4f0"]
 size = 196
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:37:16+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "ai_ScoreChangeProfession"
+name = "amt_EvalDesireChangeProfession"
 kind = "FUNCTION"
-symbol = "_ai_ScoreChangeProfession"
+symbol = "_amt_EvalDesireChangeProfession"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_ScoreChangeProfession.c"
 
@@ -434141,12 +434141,12 @@ measured_at = "2026-12-27T14:14:26+00:00"
 ["GOLDDE.0x004a0240"]
 size = 450
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:37:16+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "ai_PickOfficeRival"
+name = "am_CalcZunftLevel3ForParfuemer"
 kind = "FUNCTION"
-symbol = "_ai_PickOfficeRival"
+symbol = "_am_CalcZunftLevel3ForParfuemer"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_PickOfficeRival.c"
 
@@ -434175,12 +434175,12 @@ measured_at = "2026-12-27T14:14:26+00:00"
 ["GOLDDE.0x004a0410"]
 size = 455
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:37:16+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "ai_SelectZunftPrivilege0x20Target"
+name = "am_CalcZunftLevel3ForSteinmetz"
 kind = "FUNCTION"
-symbol = "_ai_SelectZunftPrivilege0x20Target"
+symbol = "_am_CalcZunftLevel3ForSteinmetz"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_SelectZunftPrivilege0x20Target.c"
 
@@ -434209,12 +434209,12 @@ measured_at = "2026-12-27T14:14:26+00:00"
 ["GOLDDE.0x004a05e0"]
 size = 675
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:37:16+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "ai_SelectZunftPrivilegeGroup"
+name = "am_CalcZunftLevel3ForSchmiedTischler"
 kind = "FUNCTION"
-symbol = "_ai_SelectZunftPrivilegeGroup"
+symbol = "_am_CalcZunftLevel3ForSchmiedTischler"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_SelectZunftPrivilegeGroup.c"
 
@@ -434311,12 +434311,12 @@ measured_at = "2026-12-27T14:14:26+00:00"
 ["GOLDDE.0x004a0990"]
 size = 221
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:37:16+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "ai_ScoreUpgradeZunft"
+name = "amt_EvalDesireUpgradeZunft"
 kind = "FUNCTION"
-symbol = "_ai_ScoreUpgradeZunft"
+symbol = "_amt_EvalDesireUpgradeZunft"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_ScoreUpgradeZunft.c"
 
@@ -434413,12 +434413,12 @@ measured_at = "2026-12-27T14:14:26+00:00"
 ["GOLDDE.0x004a1000"]
 size = 356
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:37:16+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "ai_ScoreBerufsausbildung"
+name = "am_EvalDesireBerufsausbildung"
 kind = "FUNCTION"
-symbol = "_ai_ScoreBerufsausbildung"
+symbol = "_am_EvalDesireBerufsausbildung"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_ScoreBerufsausbildung.c"
 
@@ -434583,12 +434583,12 @@ measured_at = "2026-12-27T14:14:26+00:00"
 ["GOLDDE.0x004a16f0"]
 size = 9106
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:37:52+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "am_RegisterGameMethods"
+name = "am_Open1"
 kind = "FUNCTION"
-symbol = "_am_RegisterGameMethods"
+symbol = "_am_Open1"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/am_RegisterGameMethods.c"
 
@@ -466940,12 +466940,12 @@ measured_at = "2026-12-26T17:05:13+00:00"
 ["GOLDDE.0x004e95a0"]
 size = 188
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:37:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "amt_CheckHighOfficeEligibility"
+name = "amt_PossblUseEhrenamtLevel3"
 kind = "FUNCTION"
-symbol = "_amt_CheckHighOfficeEligibility"
+symbol = "_amt_PossblUseEhrenamtLevel3"
 similarity = 85.496183
 
 ["GOLDDE.0x004e95a0".verification]
@@ -596484,12 +596484,12 @@ measured_at = "2026-12-27T14:09:33+00:00"
 ["GOLDDETL.0x00484f80"]
 size = 806
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:37:16+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "ai_ScoreBestechung"
+name = "am_EvalDesireBestechung"
 kind = "FUNCTION"
-symbol = "_ai_ScoreBestechung"
+symbol = "_am_EvalDesireBestechung"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_ScoreBestechung.c"
 
@@ -596604,12 +596604,12 @@ measured_at = "2026-12-27T14:09:33+00:00"
 ["GOLDDETL.0x00485860"]
 size = 145
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:37:16+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "ai_ScoreAmtsbewerbung"
+name = "am_EvalDesireAmtsbewerbung"
 kind = "FUNCTION"
-symbol = "_ai_ScoreAmtsbewerbung"
+symbol = "_am_EvalDesireAmtsbewerbung"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_ScoreAmtsbewerbung.c"
 
@@ -597310,12 +597310,12 @@ measured_at = "2026-12-27T14:09:34+00:00"
 ["GOLDDETL.0x00487a40"]
 size = 131
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:37:16+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "ai_ScoreSabotieren"
+name = "am_EvalDesireSabotage"
 kind = "FUNCTION"
-symbol = "_ai_ScoreSabotieren"
+symbol = "_am_EvalDesireSabotage"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_ScoreSabotieren.c"
 
@@ -597412,12 +597412,12 @@ measured_at = "2026-12-27T14:09:34+00:00"
 ["GOLDDETL.0x00487ff0"]
 size = 131
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:37:16+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "ai_ScoreVerpruegeln"
+name = "am_EvalDesireVerpruegeln"
 kind = "FUNCTION"
-symbol = "_ai_ScoreVerpruegeln"
+symbol = "_am_EvalDesireVerpruegeln"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_ScoreVerpruegeln.c"
 
@@ -598237,12 +598237,12 @@ measured_at = "2026-12-27T14:09:34+00:00"
 ["GOLDDETL.0x0048a540"]
 size = 145
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:37:16+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "ai_ScoreUseParfuem"
+name = "am_EvalDesireUseParfuem"
 kind = "FUNCTION"
-symbol = "_ai_ScoreUseParfuem"
+symbol = "_am_EvalDesireUseParfuem"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_ScoreUseParfuem.c"
 
@@ -598339,12 +598339,12 @@ measured_at = "2026-12-27T14:09:34+00:00"
 ["GOLDDETL.0x0048a790"]
 size = 145
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:37:16+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "ai_ScoreUseTrank"
+name = "am_EvalDesireUseTrank"
 kind = "FUNCTION"
-symbol = "_ai_ScoreUseTrank"
+symbol = "_am_EvalDesireUseTrank"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_ScoreUseTrank.c"
 
@@ -598725,12 +598725,12 @@ measured_at = "2026-12-27T14:09:34+00:00"
 ["GOLDDETL.0x0048b240"]
 size = 120
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:37:16+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "ai_ScoreDrohen"
+name = "am_EvalDesireDrohen"
 kind = "FUNCTION"
-symbol = "_ai_ScoreDrohen"
+symbol = "_am_EvalDesireDrohen"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_ScoreDrohen.c"
 
@@ -598833,12 +598833,12 @@ measured_at = "2026-12-27T14:09:34+00:00"
 ["GOLDDETL.0x0048b4c0"]
 size = 153
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:37:16+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "ai_ScorePamphlete"
+name = "am_EvalDesirePamphlet"
 kind = "FUNCTION"
-symbol = "_ai_ScorePamphlete"
+symbol = "_am_EvalDesirePamphlet"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_ScorePamphlete.c"
 
@@ -599015,12 +599015,12 @@ measured_at = "2026-12-27T14:09:34+00:00"
 ["GOLDDETL.0x0048b920"]
 size = 153
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:37:16+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "ai_ScoreBeleidigen"
+name = "am_EvalDesireBeleidigen"
 kind = "FUNCTION"
-symbol = "_ai_ScoreBeleidigen"
+symbol = "_am_EvalDesireBeleidigen"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_ScoreBeleidigen.c"
 
@@ -599117,12 +599117,12 @@ measured_at = "2026-12-27T14:09:34+00:00"
 ["GOLDDETL.0x0048ba70"]
 size = 153
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:37:16+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "ai_ScoreErpressen"
+name = "am_EvalDesireErpressung"
 kind = "FUNCTION"
-symbol = "_ai_ScoreErpressen"
+symbol = "_am_EvalDesireErpressung"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_ScoreErpressen.c"
 
@@ -599287,12 +599287,12 @@ measured_at = "2026-12-27T14:09:34+00:00"
 ["GOLDDETL.0x0048bc60"]
 size = 213
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:37:16+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "ai_ScoreBuergermeister"
+name = "am_EvalDesireBuergermeister"
 kind = "FUNCTION"
-symbol = "_ai_ScoreBuergermeister"
+symbol = "_am_EvalDesireBuergermeister"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_ScoreBuergermeister.c"
 
@@ -599651,12 +599651,12 @@ measured_at = "2026-12-27T14:09:34+00:00"
 ["GOLDDETL.0x0048d080"]
 size = 245
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:37:16+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "ai_ScoreDunkleEcke"
+name = "amt_EvalDesireDunkleEcke"
 kind = "FUNCTION"
-symbol = "_ai_ScoreDunkleEcke"
+symbol = "_amt_EvalDesireDunkleEcke"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_ScoreDunkleEcke.c"
 
@@ -599827,12 +599827,12 @@ measured_at = "2026-12-27T14:09:34+00:00"
 ["GOLDDETL.0x0048d960"]
 size = 196
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:37:16+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "ai_ScoreChangeProfession"
+name = "amt_EvalDesireChangeProfession"
 kind = "FUNCTION"
-symbol = "_ai_ScoreChangeProfession"
+symbol = "_amt_EvalDesireChangeProfession"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_ScoreChangeProfession.c"
 
@@ -600152,12 +600152,12 @@ measured_at = "2026-12-27T14:09:34+00:00"
 ["GOLDDETL.0x0048e6b0"]
 size = 450
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:37:16+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "ai_PickOfficeRival"
+name = "am_CalcZunftLevel3ForParfuemer"
 kind = "FUNCTION"
-symbol = "_ai_PickOfficeRival"
+symbol = "_am_CalcZunftLevel3ForParfuemer"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_PickOfficeRival.c"
 
@@ -600186,12 +600186,12 @@ measured_at = "2026-12-27T14:09:34+00:00"
 ["GOLDDETL.0x0048e880"]
 size = 455
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:37:16+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "ai_SelectZunftPrivilege0x20Target"
+name = "am_CalcZunftLevel3ForSteinmetz"
 kind = "FUNCTION"
-symbol = "_ai_SelectZunftPrivilege0x20Target"
+symbol = "_am_CalcZunftLevel3ForSteinmetz"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_SelectZunftPrivilege0x20Target.c"
 
@@ -600220,12 +600220,12 @@ measured_at = "2026-12-27T14:09:34+00:00"
 ["GOLDDETL.0x0048ea50"]
 size = 675
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:37:16+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "ai_SelectZunftPrivilegeGroup"
+name = "am_CalcZunftLevel3ForSchmiedTischler"
 kind = "FUNCTION"
-symbol = "_ai_SelectZunftPrivilegeGroup"
+symbol = "_am_CalcZunftLevel3ForSchmiedTischler"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_SelectZunftPrivilegeGroup.c"
 
@@ -600322,12 +600322,12 @@ measured_at = "2026-12-27T14:09:34+00:00"
 ["GOLDDETL.0x0048ee00"]
 size = 221
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:37:16+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "ai_ScoreUpgradeZunft"
+name = "amt_EvalDesireUpgradeZunft"
 kind = "FUNCTION"
-symbol = "_ai_ScoreUpgradeZunft"
+symbol = "_amt_EvalDesireUpgradeZunft"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_ScoreUpgradeZunft.c"
 
@@ -600436,12 +600436,12 @@ measured_at = "2026-12-27T14:09:34+00:00"
 ["GOLDDETL.0x0048f470"]
 size = 356
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:37:16+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "ai_ScoreBerufsausbildung"
+name = "am_EvalDesireBerufsausbildung"
 kind = "FUNCTION"
-symbol = "_ai_ScoreBerufsausbildung"
+symbol = "_am_EvalDesireBerufsausbildung"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_ScoreBerufsausbildung.c"
 
@@ -600613,12 +600613,12 @@ measured_at = "2026-12-27T14:09:34+00:00"
 size = 9106
 status = "RELOC"
 blocker = "Shared definition; GOLDTL blocker of the same definition applies: inline-asm align-up fill/copy prelude kept by decision (docs/codegen-walls.md section 6b): no msvc6 C memset/memcpy form emits the lea ecx,[edi+edi*2] prelude"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:37:52+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "am_RegisterGameMethods"
+name = "am_Open1"
 kind = "FUNCTION"
-symbol = "_am_RegisterGameMethods"
+symbol = "_am_Open1"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/am_RegisterGameMethods.c"
 
@@ -633855,12 +633855,12 @@ measured_at = "2026-12-26T17:05:53+00:00"
 ["GOLDDETL.0x004d7770"]
 size = 188
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:37:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "amt_CheckHighOfficeEligibility"
+name = "amt_PossblUseEhrenamtLevel3"
 kind = "FUNCTION"
-symbol = "_amt_CheckHighOfficeEligibility"
+symbol = "_amt_PossblUseEhrenamtLevel3"
 similarity = 90.32258
 
 ["GOLDDETL.0x004d7770".verification]
@@ -835036,11 +835036,11 @@ updated_by = "verify"
 ["GOLDTL.0x004964e0"]
 size = 806
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:37:16+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-symbol = "_ai_ScoreBestechung"
-name = "ai_ScoreBestechung"
+symbol = "_am_EvalDesireBestechung"
+name = "am_EvalDesireBestechung"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/ai_ScoreBestechung.c"
 
@@ -835183,12 +835183,12 @@ updated_by = "verify"
 ["GOLDTL.0x00496dc0"]
 size = 145
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:37:16+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-symbol = "_ai_ScoreAmtsbewerbung"
+symbol = "_am_EvalDesireAmtsbewerbung"
 kind = "FUNCTION"
-name = "ai_ScoreAmtsbewerbung"
+name = "am_EvalDesireAmtsbewerbung"
 moved_from = "src/Develop/DieGildeAddOn/game/ai_ScoreAmtsbewerbung.c"
 
 ["GOLDTL.0x00496dc0".verification]
@@ -836226,12 +836226,12 @@ updated_by = "verify"
 ["GOLDTL.0x00499000"]
 size = 131
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:37:16+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-symbol = "_ai_ScoreSabotieren"
+symbol = "_am_EvalDesireSabotage"
 kind = "FUNCTION"
-name = "ai_ScoreSabotieren"
+name = "am_EvalDesireSabotage"
 moved_from = "src/Develop/DieGildeAddOn/game/ai_ScoreSabotieren.c"
 
 ["GOLDTL.0x00499000".verification]
@@ -836399,11 +836399,11 @@ updated_by = "verify"
 ["GOLDTL.0x004995b0"]
 size = 131
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:37:16+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "ai_ScoreVerpruegeln"
-symbol = "_ai_ScoreVerpruegeln"
+name = "am_EvalDesireVerpruegeln"
+symbol = "_am_EvalDesireVerpruegeln"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/ai_ScoreVerpruegeln.c"
 
@@ -837409,12 +837409,12 @@ updated_by = "verify"
 ["GOLDTL.0x0049bb00"]
 size = 145
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:37:16+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-symbol = "_ai_ScoreUseParfuem"
+symbol = "_am_EvalDesireUseParfuem"
 kind = "FUNCTION"
-name = "ai_ScoreUseParfuem"
+name = "am_EvalDesireUseParfuem"
 moved_from = "src/Develop/DieGildeAddOn/game/ai_ScoreUseParfuem.c"
 
 ["GOLDTL.0x0049bb00".verification]
@@ -837525,11 +837525,11 @@ updated_by = "verify"
 ["GOLDTL.0x0049bd50"]
 size = 145
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:37:16+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "ai_ScoreUseTrank"
-symbol = "_ai_ScoreUseTrank"
+name = "am_EvalDesireUseTrank"
+symbol = "_am_EvalDesireUseTrank"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/ai_ScoreUseTrank.c"
 
@@ -837969,11 +837969,11 @@ updated_by = "verify"
 ["GOLDTL.0x0049c800"]
 size = 120
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:37:16+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "ai_ScoreDrohen"
-symbol = "_ai_ScoreDrohen"
+name = "am_EvalDesireDrohen"
+symbol = "_am_EvalDesireDrohen"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/ai_ScoreDrohen.c"
 
@@ -838098,11 +838098,11 @@ updated_by = "verify"
 ["GOLDTL.0x0049ca80"]
 size = 153
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:37:16+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-symbol = "_ai_ScorePamphlete"
-name = "ai_ScorePamphlete"
+symbol = "_am_EvalDesirePamphlet"
+name = "am_EvalDesirePamphlet"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/ai_ScorePamphlete.c"
 
@@ -838329,12 +838329,12 @@ updated_by = "verify"
 ["GOLDTL.0x0049cee0"]
 size = 153
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:37:16+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-symbol = "_ai_ScoreBeleidigen"
+symbol = "_am_EvalDesireBeleidigen"
 kind = "FUNCTION"
-name = "ai_ScoreBeleidigen"
+name = "am_EvalDesireBeleidigen"
 moved_from = "src/Develop/DieGildeAddOn/game/ai_ScoreBeleidigen.c"
 
 ["GOLDTL.0x0049cee0".verification]
@@ -838435,12 +838435,12 @@ updated_by = "verify"
 size = 153
 status = "EXACT"
 note = "Inferred address-only identity for an inventory start admitted by the coverage repair; the stub body is an unreconstructed work item, not a match."
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:37:16+00:00"
 kind = "FUNCTION"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "ai_ScoreErpressen"
-symbol = "_ai_ScoreErpressen"
+name = "am_EvalDesireErpressung"
+symbol = "_am_EvalDesireErpressung"
 moved_from = "src/Develop/DieGildeAddOn/game/ai_ScoreErpressen.c"
 
 [["GOLDTL.0x0049d030".status_history]]
@@ -838752,11 +838752,11 @@ updated_by = "verify"
 ["GOLDTL.0x0049d220"]
 size = 213
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:37:16+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "ai_ScoreBuergermeister"
-symbol = "_ai_ScoreBuergermeister"
+name = "am_EvalDesireBuergermeister"
+symbol = "_am_EvalDesireBuergermeister"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/ai_ScoreBuergermeister.c"
 
@@ -839215,12 +839215,12 @@ updated_by = "verify"
 ["GOLDTL.0x0049e650"]
 size = 245
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:37:16+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-symbol = "_ai_ScoreDunkleEcke"
+symbol = "_amt_EvalDesireDunkleEcke"
 kind = "FUNCTION"
-name = "ai_ScoreDunkleEcke"
+name = "amt_EvalDesireDunkleEcke"
 moved_from = "src/Develop/DieGildeAddOn/game/ai_ScoreDunkleEcke.c"
 
 ["GOLDTL.0x0049e650".verification]
@@ -839408,12 +839408,12 @@ updated_by = "verify"
 ["GOLDTL.0x0049ef30"]
 size = 196
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:37:16+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-symbol = "_ai_ScoreChangeProfession"
+symbol = "_amt_EvalDesireChangeProfession"
 kind = "FUNCTION"
-name = "ai_ScoreChangeProfession"
+name = "amt_EvalDesireChangeProfession"
 moved_from = "src/Develop/DieGildeAddOn/game/ai_ScoreChangeProfession.c"
 
 ["GOLDTL.0x0049ef30".verification]
@@ -839796,12 +839796,12 @@ updated_by = "verify"
 ["GOLDTL.0x0049fc80"]
 size = 450
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:37:16+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-symbol = "_ai_PickOfficeRival"
+symbol = "_am_CalcZunftLevel3ForParfuemer"
 kind = "FUNCTION"
-name = "ai_PickOfficeRival"
+name = "am_CalcZunftLevel3ForParfuemer"
 moved_from = "src/Develop/DieGildeAddOn/game/ai_PickOfficeRival.c"
 
 ["GOLDTL.0x0049fc80".verification]
@@ -839831,12 +839831,12 @@ updated_by = "verify"
 ["GOLDTL.0x0049fe50"]
 size = 455
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:37:16+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-symbol = "_ai_SelectZunftPrivilege0x20Target"
+symbol = "_am_CalcZunftLevel3ForSteinmetz"
 kind = "FUNCTION"
-name = "ai_SelectZunftPrivilege0x20Target"
+name = "am_CalcZunftLevel3ForSteinmetz"
 moved_from = "src/Develop/DieGildeAddOn/game/ai_SelectZunftPrivilege0x20Target.c"
 
 ["GOLDTL.0x0049fe50".verification]
@@ -839866,12 +839866,12 @@ updated_by = "verify"
 ["GOLDTL.0x004a0020"]
 size = 675
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:37:16+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-symbol = "_ai_SelectZunftPrivilegeGroup"
+symbol = "_am_CalcZunftLevel3ForSchmiedTischler"
 kind = "FUNCTION"
-name = "ai_SelectZunftPrivilegeGroup"
+name = "am_CalcZunftLevel3ForSchmiedTischler"
 moved_from = "src/Develop/DieGildeAddOn/game/ai_SelectZunftPrivilegeGroup.c"
 
 ["GOLDTL.0x004a0020".verification]
@@ -839971,12 +839971,12 @@ updated_by = "verify"
 ["GOLDTL.0x004a03d0"]
 size = 221
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:37:16+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-symbol = "_ai_ScoreUpgradeZunft"
+symbol = "_amt_EvalDesireUpgradeZunft"
 kind = "FUNCTION"
-name = "ai_ScoreUpgradeZunft"
+name = "amt_EvalDesireUpgradeZunft"
 moved_from = "src/Develop/DieGildeAddOn/game/ai_ScoreUpgradeZunft.c"
 
 ["GOLDTL.0x004a03d0".verification]
@@ -840094,12 +840094,12 @@ updated_by = "verify"
 ["GOLDTL.0x004a0a40"]
 size = 356
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:37:16+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-symbol = "_ai_ScoreBerufsausbildung"
+symbol = "_am_EvalDesireBerufsausbildung"
 kind = "FUNCTION"
-name = "ai_ScoreBerufsausbildung"
+name = "am_EvalDesireBerufsausbildung"
 moved_from = "src/Develop/DieGildeAddOn/game/ai_ScoreBerufsausbildung.c"
 
 ["GOLDTL.0x004a0a40".verification]
@@ -840306,12 +840306,12 @@ updated_by = "verify"
 size = 9106
 status = "EXACT"
 blocker = "inline-asm align-up fill/copy prelude kept by decision (docs/codegen-walls.md section 6b): no msvc6 C memset/memcpy form emits the lea ecx,[edi+edi*2] prelude"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:37:52+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-symbol = "_am_RegisterGameMethods"
+symbol = "_am_Open1"
 kind = "FUNCTION"
-name = "am_RegisterGameMethods"
+name = "am_Open1"
 moved_from = "src/Develop/DieGildeAddOn/game/am_RegisterGameMethods.c"
 
 ["GOLDTL.0x004a1130".verification]
@@ -883914,12 +883914,12 @@ updated_by = "verify"
 ["GOLDTL.0x004eb320"]
 size = 188
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:37:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-symbol = "_amt_CheckHighOfficeEligibility"
+symbol = "_amt_PossblUseEhrenamtLevel3"
 kind = "FUNCTION"
-name = "amt_CheckHighOfficeEligibility"
+name = "amt_PossblUseEhrenamtLevel3"
 similarity = 88.188976
 
 ["GOLDTL.0x004eb320".verification]
@@ -1398285,15 +1398285,15 @@ evidence = "Native GOLDDE 0x498deb and 0x498e16: LEA ECX,[EDI+EDI*2]; AND ECX,3,
 source_hash = "c17bfac6de394ef119792df67ac067212035c74d5db8aec9d914c3821d3ca766"
 evidence = "The native GOLDDETL body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x48725b, 0x487286, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
-[source.definitions."src/Develop/DieGildeAddOn/ai/ai_methoden.c".am_RegisterGameMethods.GOLDTL]
+[source.definitions."src/Develop/DieGildeAddOn/ai/ai_methoden.c".am_Open1.GOLDTL]
 source_hash = "378f155815149800495e2c93b5b1abb463e03a3c4e7e70d23ce67bb2c7636d01"
 evidence = "Inference: very likely original inline assembly, not a claim of recovered macro name or authorship. Positive structural evidence in docs/msvc6-allocator.md (hand-written asm section): the same fixed-EBX fill/copy core across 725 diverse native sites, versus varying allocated scratch registers around ordinary compiler expansions, plus operand homing including a literal 0x3f0 spilled and reloaded before the core. This is stronger than an unsuccessful C search; stock-library exclusions and byte agreement only corroborate it. Fresh Goal85 check: this target registry contains all 60 complete 26-byte fill cores (8d0c7f...03cbf3aa) inside its 9106-byte body; all 60 source blocks were preserved in Goal84. Whole-function byte agreement, callback bindings and raw-link provider/placement are separate and are not established by this receipt. Rechecked 2026-12-06: all 60 source assembly blocks are unchanged after the declaration cleanup, both native first cores retain the documented structure, and the full object body and relocations are unchanged."
 
-[source.definitions."src/Develop/DieGildeAddOn/ai/ai_methoden.c".am_RegisterGameMethods.GOLD]
+[source.definitions."src/Develop/DieGildeAddOn/ai/ai_methoden.c".am_Open1.GOLD]
 source_hash = "378f155815149800495e2c93b5b1abb463e03a3c4e7e70d23ce67bb2c7636d01"
 evidence = "Inference: very likely original inline assembly, not a claim of recovered macro name or authorship. Positive structural evidence in docs/msvc6-allocator.md (hand-written asm section): the same fixed-EBX fill/copy core across 725 diverse native sites, versus varying allocated scratch registers around ordinary compiler expansions, plus operand homing including a literal 0x3f0 spilled and reloaded before the core. This is stronger than an unsuccessful C search; stock-library exclusions and byte agreement only corroborate it. Fresh Goal85 check: this target registry contains all 60 complete 26-byte fill cores (8d0c7f...03cbf3aa) inside its 9106-byte body; all 60 source blocks were preserved in Goal84. Whole-function byte agreement, callback bindings and raw-link provider/placement are separate and are not established by this receipt. Rechecked 2026-12-06: all 60 source assembly blocks are unchanged after the declaration cleanup, both native first cores retain the documented structure, and the full object body and relocations are unchanged."
 
-[source.definitions."src/Develop/DieGildeAddOn/ai/ai_methoden.c".am_RegisterGameMethods.GOLDDE]
+[source.definitions."src/Develop/DieGildeAddOn/ai/ai_methoden.c".am_Open1.GOLDDE]
 source_hash = "378f155815149800495e2c93b5b1abb463e03a3c4e7e70d23ce67bb2c7636d01"
 evidence = "The German GildeGold.exe body at 0x004a16f0 equals Gold 0x004a16f0 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x4a1714, 0x4a1799, 0x4a1839, 0x4a18d7, 0x4a195e, 0x4a19fd, 0x4a1a85, 0x4a1b23, 0x4a1bdb, 0x4a1c7c, 0x4a1d1d, 0x4a1dbe, 0x4a1e76, 0x4a1f09, 0x4a1fa7, 0x4a2045, 0x4a20f1, 0x4a2176, 0x4a2216, 0x4a229d, 0x4a2325, 0x4a23dd, 0x4a247e, 0x4a2511, 0x4a25af, 0x4a2644, 0x4a26ca, 0x4a274f, 0x4a27ee, 0x4a2873, 0x4a28fb, 0x4a2981, 0x4a2a09, 0x4a2a91, 0x4a2b24, 0x4a2bb9, 0x4a2c4c, 0x4a2cd3, 0x4a2d74, 0x4a2e09, 0x4a2e9e, 0x4a2f33, 0x4a2fd2, 0x4a3073, 0x4a3108, 0x4a319b, 0x4a3247, 0x4a32e8, 0x4a3370, 0x4a33f8, 0x4a347f, 0x4a3512, 0x4a35b3, 0x4a365f, 0x4a36ff, 0x4a3784, 0x4a3825, 0x4a38c6, 0x4a3967, 0x4a3a11. The reviewed GOLD evidence for this definition applies."
 

@@ -5,7 +5,7 @@
   "parent": "map-ui-places",
   "subsystem": "ui",
   "kind": "dispatcher",
-  "summary": "Frame loop of the guild hall. The guild cash box is always offered. contact_ZUNFTLEVEL3 needs amt_CheckHighOfficeEligibility and a text id chosen once from the player byte +0x169.",
+  "summary": "Frame loop of the guild hall. The guild cash box is always offered. contact_ZUNFTLEVEL3 needs amt_PossblUseEhrenamtLevel3 and a text id chosen once from the player byte +0x169.",
   "stateVar": "sv_ClickedObjekt",
   "sources": [
     {
@@ -21,7 +21,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "amt_CheckHighOfficeEligibility(local player record) != 0."
+      "doc": "amt_PossblUseEhrenamtLevel3(local player record) != 0."
     },
     {
       "name": "lvl",

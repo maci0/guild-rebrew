@@ -84,7 +84,7 @@ stateDiagram-v2
 | Zigeuner contact menu |  | normal | Menu loop that offers the Blutrache (blood feud) and Ehrerbietung (homage) contacts when mask 0x200 of d2_SelectedEntityUiFlags is set. | [Zigeuner contact menu](ui-d2-contact-menu.md) |
 | Zollamt menu |  | normal | Frame loop of the customs office. All hotspots and the click test need UI flag 0x200. The customs cash box hotspot exists only when the building has upgrade 0x147 or 0x148. | [Zollamt (customs office) menu](ui-d2-zollamt-menu.md) |
 | Zunft level 2 menu |  | normal | Frame loop of the guild hall that offers contact_ZUNFTLEVEL2 only while amt_CanUpgradeBuildingTier2 accepts the local player. | [Zunft (guild) level 2 menu](ui-d2-zunft-level2-menu.md) |
-| Zunft menu |  | normal | Frame loop of the guild hall. The guild cash box is always offered. contact_ZUNFTLEVEL3 needs amt_CheckHighOfficeEligibility and a text id chosen once from the player byte +0x169. | [Zunft (guild) menu](ui-d2-zunft-menu.md) |
+| Zunft menu |  | normal | Frame loop of the guild hall. The guild cash box is always offered. contact_ZUNFTLEVEL3 needs amt_PossblUseEhrenamtLevel3 and a text id chosen once from the player byte +0x169. | [Zunft (guild) menu](ui-d2-zunft-menu.md) |
 | Zunft price manipulation menu |  | normal | Frame loop that offers contact_ZUNFTLEVEL1 while gm_CheckZunftPreismanipulation accepts the local player and opens the price manipulation dialog. | [Zunft (guild) price manipulation menu](ui-d2-zunft-preismanip-menu.md) |
 
 ## Transitions
@@ -178,7 +178,7 @@ stateDiagram-v2
 - [Zigeuner contact menu](ui-d2-contact-menu.md): Menu loop that offers the Blutrache (blood feud) and Ehrerbietung (homage) contacts when mask 0x200 of d2_SelectedEntityUiFlags is set.
 - [Zollamt (customs office) menu](ui-d2-zollamt-menu.md): Frame loop of the customs office. All hotspots and the click test need UI flag 0x200. The customs cash box hotspot exists only when the building has upgrade 0x147 or 0x148.
 - [Zunft (guild) level 2 menu](ui-d2-zunft-level2-menu.md): Frame loop of the guild hall that offers contact_ZUNFTLEVEL2 only while amt_CanUpgradeBuildingTier2 accepts the local player.
-- [Zunft (guild) menu](ui-d2-zunft-menu.md): Frame loop of the guild hall. The guild cash box is always offered. contact_ZUNFTLEVEL3 needs amt_CheckHighOfficeEligibility and a text id chosen once from the player byte +0x169.
+- [Zunft (guild) menu](ui-d2-zunft-menu.md): Frame loop of the guild hall. The guild cash box is always offered. contact_ZUNFTLEVEL3 needs amt_PossblUseEhrenamtLevel3 and a text id chosen once from the player byte +0x169.
 - [Zunft (guild) price manipulation menu](ui-d2-zunft-preismanip-menu.md): Frame loop that offers contact_ZUNFTLEVEL1 while gm_CheckZunftPreismanipulation accepts the local player and opens the price manipulation dialog.
 
 ## Notes

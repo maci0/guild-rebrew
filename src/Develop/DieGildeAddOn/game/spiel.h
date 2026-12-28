@@ -67,7 +67,7 @@ int ai_RunUseAmt(int a1, int a2, int a3);
 int ai_RunUseObjectGemeinheit(char* e, int* p, int* q);
 int ai_RunUsePrivs(int a, int b, int c);
 int ai_RunWohnsitzKaufen(int a1, char* a2);
-int ai_ScoreAmtsbewerbung(
+int am_EvalDesireAmtsbewerbung(
 	float* o1,
 	float* o2,
 	int actionIdx,
@@ -76,7 +76,7 @@ int ai_ScoreAmtsbewerbung(
 	int* firstResult,
 	int* secondResult
 );
-int ai_ScoreBuergermeister(
+int am_EvalDesireBuergermeister(
 	float* scoreFirst,
 	float* scoreSecond,
 	int a2,
@@ -85,7 +85,7 @@ int ai_ScoreBuergermeister(
 	int* firstResult,
 	int* secondResult
 );
-int ai_ScoreErpressen(
+int am_EvalDesireErpressung(
 	float* firstOut,
 	float* secondOut,
 	int a3,
@@ -94,7 +94,7 @@ int ai_ScoreErpressen(
 	int* firstResult,
 	int* secondResult
 );
-int ai_ScoreUseParfuem(float* o1, float* o2, int idx, char* entity, int extra_a, int extra_b, char* p);
+int am_EvalDesireUseParfuem(float* o1, float* o2, int idx, char* entity, int extra_a, int extra_b, char* p);
 int ai_SendHeimsuchung(char* actor, char* home, int unused, char* req);
 unsigned int ai_StartChangeProfession(int a0, char* a1, int a2, int* a3, int* a4);
 int ai_StartDummyFortpflanzung(int action, int entity, int phase);
@@ -191,7 +191,7 @@ int ai_RunEhrerbietung(char* entity, char* action);
 int ai_RunDeathPact(char* actor, char* home, int req, char* out);
 int ai_RunHandleGrave(int a1, char* p, char* q);
 int ai_RunPamphlete(char* a, int b, int c);
-int ai_ScoreBerufsausbildung(
+int am_EvalDesireBerufsausbildung(
 	float* s1,
 	float* s2,
 	int idx,
@@ -200,7 +200,7 @@ int ai_ScoreBerufsausbildung(
 	int* firstResult,
 	int* secondResult
 );
-int ai_ScoreDrohen(
+int am_EvalDesireDrohen(
 	float* firstScore,
 	float* secondScore,
 	int methodIndex,
@@ -209,7 +209,7 @@ int ai_ScoreDrohen(
 	int* firstResult,
 	int* secondResult
 );
-int ai_ScoreSabotieren(
+int am_EvalDesireSabotage(
 	float* firstScore,
 	float* secondScore,
 	int idx,
@@ -218,7 +218,7 @@ int ai_ScoreSabotieren(
 	int* firstResult,
 	int* secondResult
 );
-int ai_ScoreUpgradeZunft(
+int amt_EvalDesireUpgradeZunft(
 	float* o1,
 	float* o2,
 	int a3,
@@ -227,7 +227,7 @@ int ai_ScoreUpgradeZunft(
 	int* firstResult,
 	int* secondResult
 );
-int ai_ScoreVerpruegeln(
+int am_EvalDesireVerpruegeln(
 	float* outFirst,
 	float* outSecond,
 	int methodIndex,
@@ -402,7 +402,7 @@ int gm_CheckMissionHoldDuration(void* p, int flag, int limit);
 #endif
 
 #ifndef REBREW_SERVER
-int ai_SelectZunftPrivilegeGroup(void* entity);
+int am_CalcZunftLevel3ForSchmiedTischler(void* entity);
 int gm_FindObjektPrototypeByName(char* name);
 void main_ExitToGameLoop(void* fn);
 #endif

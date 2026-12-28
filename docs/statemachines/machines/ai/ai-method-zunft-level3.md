@@ -77,12 +77,12 @@ stateDiagram-v2
 | 5 | Selected (returns 0x38) | run |  | Record type 7 or 0x16? | The decision loop executes the stored method for the entity. |  |  | `ai_RunZunftLevel3:1` |
 | 6 | Top-level call? | automatic | `busy != 0 \|\| a1 != 0` | Rejected (returns 0) | Only the top-level decision loop may start this method. A nested request from another method is refused. | returns `0` |  | `ai_StartZunftLevel3:7` |
 | 7 | Top-level call? | automatic |  | High office eligible? | The call is top-level, so eligibility is checked. |  |  | `ai_StartZunftLevel3:7` |
-| 8 | High office eligible? | automatic | `!eligible` | Rejected (returns 0) | The actor holds no high guild office. | returns `0` | `amt_CheckHighOfficeEligibility` | `ai_StartZunftLevel3:13` |
-| 9 | High office eligible? | automatic |  | Office code at +0x169 | The actor is eligible. Its office decides the action. |  | `amt_CheckHighOfficeEligibility` | `ai_StartZunftLevel3:16` |
-| 10 | Office code at +0x169 | automatic | `office == 0x1e && picker_ret == 0` | Rejected (returns 0) | Office 0x1e has no rival to act against. | returns `0` | `ai_PickOfficeRival` | `ai_StartZunftLevel3:20` |
-| 11 | Office code at +0x169 | automatic | `office == 0x1e` | Selected (returns 0x38) | Office 0x1e found a rival: the action targets that entity with mode 1. | `out_type = 7`<br>`out_mode = 1`<br>`ret = 0x38`<br>returns `0x38` | `ai_PickOfficeRival` | `ai_StartZunftLevel3:22` |
-| 12 | Office code at +0x169 | automatic | `office == 0x20` | Picker returned a target? | Office 0x20 uses its own privilege picker. |  | `ai_SelectZunftPrivilege0x20Target` | `ai_StartZunftLevel3:28` |
-| 13 | Office code at +0x169 | automatic | `office == 0x1f \|\| office == 0x21` | Picker returned a target? | Offices 0x1f and 0x21 share the group privilege picker. |  | `ai_SelectZunftPrivilegeGroup` | `ai_StartZunftLevel3:31` |
+| 8 | High office eligible? | automatic | `!eligible` | Rejected (returns 0) | The actor holds no high guild office. | returns `0` | `amt_PossblUseEhrenamtLevel3` | `ai_StartZunftLevel3:13` |
+| 9 | High office eligible? | automatic |  | Office code at +0x169 | The actor is eligible. Its office decides the action. |  | `amt_PossblUseEhrenamtLevel3` | `ai_StartZunftLevel3:16` |
+| 10 | Office code at +0x169 | automatic | `office == 0x1e && picker_ret == 0` | Rejected (returns 0) | Office 0x1e has no rival to act against. | returns `0` | `am_CalcZunftLevel3ForParfuemer` | `ai_StartZunftLevel3:20` |
+| 11 | Office code at +0x169 | automatic | `office == 0x1e` | Selected (returns 0x38) | Office 0x1e found a rival: the action targets that entity with mode 1. | `out_type = 7`<br>`out_mode = 1`<br>`ret = 0x38`<br>returns `0x38` | `am_CalcZunftLevel3ForParfuemer` | `ai_StartZunftLevel3:22` |
+| 12 | Office code at +0x169 | automatic | `office == 0x20` | Picker returned a target? | Office 0x20 uses its own privilege picker. |  | `am_CalcZunftLevel3ForSteinmetz` | `ai_StartZunftLevel3:28` |
+| 13 | Office code at +0x169 | automatic | `office == 0x1f \|\| office == 0x21` | Picker returned a target? | Offices 0x1f and 0x21 share the group privilege picker. |  | `am_CalcZunftLevel3ForSchmiedTischler` | `ai_StartZunftLevel3:31` |
 | 14 | Office code at +0x169 | automatic |  | Rejected (returns 0) | The office code has no high guild action. | returns `0` |  | `ai_StartZunftLevel3:34` |
 | 15 | Picker returned a target? | automatic | `picker_ret == 0` | Rejected (returns 0) | The picker found nobody to act on. | returns `0` |  | `ai_StartZunftLevel3:37` |
 | 16 | Picker returned a target? | automatic |  | Selected (returns 0x38) | The picker found a target: the action is stored with mode 4. | `out_type = 0x16`<br>`out_mode = 4`<br>`ret = 0x38`<br>returns `0x38` |  | `ai_StartZunftLevel3:39` |
@@ -102,7 +102,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `a1` | input | int | 0 |  | First argument (parent method id). Must be 0. |
 | `busy` | input | int | 0 |  | Third argument (request code). Must be 0. |
-| `eligible` | input | bool | 1 |  | amt_CheckHighOfficeEligibility(entity) == 1: byte +0x169 is 0x1e..0x21, the matching building (kind 0x17..0x1a) exists, is not flagged (mask 1 at +0x5a) and has level 3 or more, the actor has no mask 0x10000000 at +0x1c8, and its value at +0x194 is at least 8. The results 0, -1 and -2 all reject. |
+| `eligible` | input | bool | 1 |  | amt_PossblUseEhrenamtLevel3(entity) == 1: byte +0x169 is 0x1e..0x21, the matching building (kind 0x17..0x1a) exists, is not flagged (mask 1 at +0x5a) and has level 3 or more, the actor has no mask 0x10000000 at +0x1c8, and its value at +0x194 is at least 8. The results 0, -1 and -2 all reject. |
 | `office` | input | int | 30 | 30 = 0x1e, 31 = 0x1f, 32 = 0x20, 33 = 0x21 | Byte at entity+0x169. |
 | `picker_ret` | input | int | 1 |  | Result of the picker for this office (rival record or target id). 0 means none. |
 | `rec_type` | input | int | 7 |  | First byte of the stored argument record at run time. |

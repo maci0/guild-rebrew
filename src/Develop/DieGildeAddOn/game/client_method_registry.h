@@ -50,7 +50,7 @@ int ai_CalculateMatchingMethodEffects(
 	void* secondResult
 );
 int am_StartDummySicherheit(int actorKind, int unused, int busy);
-int ai_ScoreBestechung(
+int am_EvalDesireBestechung(
 	float* firstScore,
 	float* secondScore,
 	int idx,

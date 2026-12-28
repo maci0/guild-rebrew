@@ -57,7 +57,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not called | open |  | Eligible? | The player uses the privilege action. |  | `amt_CheckHighOfficeEligibility` | `d2_RunHighOfficePrivilegeDialog:7` |
+| 0 | Not called | open |  | Eligible? | The player uses the privilege action. |  | `amt_PossblUseEhrenamtLevel3` | `d2_RunHighOfficePrivilegeDialog:7` |
 | 1 | Eligible? | automatic | `eligibility == -1` | Returned | The standard 'action failed' message is shown. |  | `sv_MessageBox` | `d2_RunHighOfficePrivilegeDialog:12` |
 | 2 | Eligible? | automatic | `eligibility != 1` | Returned | With fewer than 8 player points at +0x194, sv_CompareSpielerAps(player, 8) shows text 0x74 in a message box (result -2). For result 0 with 8 or more points the function returns and shows nothing. |  | `sv_CompareSpielerAps` | `d2_RunHighOfficePrivilegeDialog:16` |
 | 3 | Eligible? | automatic |  | Which title? | The player may use the privilege. The guild master title now decides which dialog opens. |  |  | `d2_RunHighOfficePrivilegeDialog:21` |
@@ -80,7 +80,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `eligibility` | input | int | 1 | 0 = no guild master title, no guild house of that class, house flagged (mask 1 at +0x5a) or house level below 3, 1 = may use the privilege, -1 = privilege already used this round (mask 0x10000000 at entity +0x1c8), -2 = fewer than 8 points at entity +0x194 | amt_CheckHighOfficeEligibility for the local player (amt_CheckHighOfficeEligibility:1, RELOC). |
+| `eligibility` | input | int | 1 | 0 = no guild master title, no guild house of that class, house flagged (mask 1 at +0x5a) or house level below 3, 1 = may use the privilege, -1 = privilege already used this round (mask 0x10000000 at entity +0x1c8), -2 = fewer than 8 points at entity +0x194 | amt_PossblUseEhrenamtLevel3 for the local player (amt_PossblUseEhrenamtLevel3:1, RELOC). |
 | `grade` | input | int | 30 | 30 = 0x1e dismissal, 31 = 0x1f discord, 32 = 0x20 feud, 33 = 0x21 discord | role_flags[4] of the local player. |
 
 ## Sources

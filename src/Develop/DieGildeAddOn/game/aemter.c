@@ -4742,7 +4742,7 @@ int amt_CanUpgradeBuildingTier3(unsigned char* building)
 /* ADDRESS: GOLDTL 0x004eb320 */
 /* ADDRESS: GOLDDETL 0x004d7770 */
 /* ADDRESS: GOLDDE 0x004e95a0 */
-int amt_CheckHighOfficeEligibility(unsigned char* obj)
+int amt_PossblUseEhrenamtLevel3(unsigned char* obj)
 {
 	unsigned char* r;
 	int kind;

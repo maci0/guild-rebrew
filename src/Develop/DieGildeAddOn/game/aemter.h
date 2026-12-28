@@ -46,7 +46,7 @@ int amt_FindOfficeSlotsByKind(int kind, int max, OFFICE_SLOT* out);
 
 #ifndef REBREW_SERVER
 struct ENTITY_RECORD;
-struct ENTITY_RECORD* ai_PickOfficeRival(struct ENTITY_RECORD* subject);
+struct ENTITY_RECORD* am_CalcZunftLevel3ForParfuemer(struct ENTITY_RECORD* subject);
 #endif
 
 #ifndef REBREW_SERVER

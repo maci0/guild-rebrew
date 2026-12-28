@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-zunft-menu.json`](../../data/ui/ui-d2-zunft-menu.
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Public places and guild houses](map-ui-places.md)
 
-Frame loop of the guild hall. The guild cash box is always offered. contact_ZUNFTLEVEL3 needs amt_CheckHighOfficeEligibility and a text id chosen once from the player byte +0x169.
+Frame loop of the guild hall. The guild cash box is always offered. contact_ZUNFTLEVEL3 needs amt_PossblUseEhrenamtLevel3 and a text id chosen once from the player byte +0x169.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-zunft-menu)
 
@@ -64,7 +64,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `eligible` | input | bool | 1 |  | amt_CheckHighOfficeEligibility(local player record) != 0. |
+| `eligible` | input | bool | 1 |  | amt_PossblUseEhrenamtLevel3(local player record) != 0. |
 | `lvl` | input | int | 30 |  | Byte +0x169 of the local player record, read once before the loop. |
 | `opened` | output | int | 0 |  | Index (1-based, in click test order) of the last handler started from a click; 0 before the first click. |
 

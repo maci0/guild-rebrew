@@ -85,12 +85,12 @@ stateDiagram-v2
 | 8 | Tier 2 check | automatic | `used & 0x8000000` | Denied | The level 2 privilege was already used and is still marked. | `check = -1`<br>returns `-1` |  | `amt_CanUpgradeBuildingTier2:32` |
 | 9 | Tier 2 check | automatic | `points < 5` | Denied | The character has fewer than 5 points left. | `check = -2`<br>returns `-2` |  | `amt_CanUpgradeBuildingTier2:35` |
 | 10 | Tier 2 check | automatic |  | Tier 2: unrest | The level 2 privilege is allowed. | `check = 1`<br>returns `1` |  | `amt_CanUpgradeBuildingTier2:35` |
-| 11 | Idle | request-tier3 |  | Tier 3 check | A guild master wants to use the level 3 privilege. |  |  | `amt_CheckHighOfficeEligibility:6` |
-| 12 | Tier 3 check | automatic | `office < 0x1e \|\| office > 0x21` | Denied | The character is not a guild master. | `check = 0`<br>returns `0` |  | `amt_CheckHighOfficeEligibility:7` |
-| 13 | Tier 3 check | automatic | `house_level < 3` | Denied | The guild house is missing, still under construction (mask 1 of +0x5a) or below level 3. | `check = 0`<br>returns `0` |  | `amt_CheckHighOfficeEligibility:29` |
-| 14 | Tier 3 check | automatic | `used & 0x10000000` | Denied | The level 3 privilege was already used and is still marked. | `check = -1`<br>returns `-1` |  | `amt_CheckHighOfficeEligibility:32` |
-| 15 | Tier 3 check | automatic | `points < 8` | Denied | The character has fewer than 8 points left. | `check = -2`<br>returns `-2` |  | `amt_CheckHighOfficeEligibility:35` |
-| 16 | Tier 3 check | automatic |  | Tier 3: office intrigue | The level 3 privilege is allowed. | `check = 1`<br>returns `1` |  | `amt_CheckHighOfficeEligibility:35` |
+| 11 | Idle | request-tier3 |  | Tier 3 check | A guild master wants to use the level 3 privilege. |  |  | `amt_PossblUseEhrenamtLevel3:6` |
+| 12 | Tier 3 check | automatic | `office < 0x1e \|\| office > 0x21` | Denied | The character is not a guild master. | `check = 0`<br>returns `0` |  | `amt_PossblUseEhrenamtLevel3:7` |
+| 13 | Tier 3 check | automatic | `house_level < 3` | Denied | The guild house is missing, still under construction (mask 1 of +0x5a) or below level 3. | `check = 0`<br>returns `0` |  | `amt_PossblUseEhrenamtLevel3:29` |
+| 14 | Tier 3 check | automatic | `used & 0x10000000` | Denied | The level 3 privilege was already used and is still marked. | `check = -1`<br>returns `-1` |  | `amt_PossblUseEhrenamtLevel3:32` |
+| 15 | Tier 3 check | automatic | `points < 8` | Denied | The character has fewer than 8 points left. | `check = -2`<br>returns `-2` |  | `amt_PossblUseEhrenamtLevel3:35` |
+| 16 | Tier 3 check | automatic |  | Tier 3: office intrigue | The level 3 privilege is allowed. | `check = 1`<br>returns `1` |  | `amt_PossblUseEhrenamtLevel3:35` |
 | 17 | Denied | finished |  | Idle | The menu returns without running the privilege. |  |  | `gm_CheckZunftPreismanipulation:7` |
 | 18 | Tier 1: price manipulation | finished | `!executed` | Idle | The dialog was closed or gm_ExecZunftPreismanipulation refused the request (no building, recipe or market slot), so nothing is marked. |  |  | `gm_ExecZunftPreismanipulation:26` |
 | 19 | Tier 2: unrest | finished | `!executed` | Idle | The dialog was closed or gm_ExecZunftAufruhr refused the target (no building, own or ownerless building), so nothing is marked. |  |  | `gm_ExecZunftAufruhr:10` |
@@ -106,7 +106,7 @@ stateDiagram-v2
 | --- | --- | --- |
 | `request-tier1` | gm_CheckZunftPreismanipulation() | The price manipulation menu or the AI asks whether tier 1 is available. |
 | `request-tier2` | amt_CanUpgradeBuildingTier2() | The level 2 guild menu or the AI asks whether tier 2 is available. |
-| `request-tier3` | amt_CheckHighOfficeEligibility() | The guild menu, the high office privilege dialog or the AI asks whether tier 3 is available. |
+| `request-tier3` | amt_PossblUseEhrenamtLevel3() | The guild menu, the high office privilege dialog or the AI asks whether tier 3 is available. |
 | `finished` | Privilege executed or dialog closed | The privilege ran, or the request was denied and the menu went back. |
 
 ## Variables
@@ -126,7 +126,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `gm_CheckZunftPreismanipulation` | C source | EXACT | GOLDTL `0x004eb220` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `amt_CanUpgradeBuildingTier2` | C source | EXACT | GOLDTL `0x004eb260` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
-| `amt_CheckHighOfficeEligibility` | C source | EXACT | GOLDTL `0x004eb320` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `amt_PossblUseEhrenamtLevel3` | C source | EXACT | GOLDTL `0x004eb320` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 
 ## Sub-machines
 
@@ -137,7 +137,7 @@ stateDiagram-v2
 
 ## Notes
 
-- The source has server-only bodies amt_CanUpgradeBuildingTier1, Tier2 and Tier3 with the same tests (in aemter.c); the client names are gm_CheckZunftPreismanipulation, amt_CanUpgradeBuildingTier2 and amt_CheckHighOfficeEligibility. Tier 1 and tier 3 carry no address and are absent from both server binaries: the test dword [reg+0x1c8], 0x4000000 encoding (f7 81 c8 01 00 00 00 00 00 04, GoldTL 0x004eb232) does not occur there, and the displacement 0x169 occurs only in amt_ApplyOfficeAssignment, amt_ClearEntityOffices, amt_ReleaseEntityOffices and ls_LoadEntities (SERVER 0x1000b58a to 0x10013681). No transition here cites them.
+- The source has server-only bodies amt_CanUpgradeBuildingTier1, Tier2 and Tier3 with the same tests (in aemter.c); the client names are gm_CheckZunftPreismanipulation, amt_CanUpgradeBuildingTier2 and amt_PossblUseEhrenamtLevel3. Tier 1 and tier 3 carry no address and are absent from both server binaries: the test dword [reg+0x1c8], 0x4000000 encoding (f7 81 c8 01 00 00 00 00 00 04, GoldTL 0x004eb232) does not occur there, and the displacement 0x169 occurs only in amt_ApplyOfficeAssignment, amt_ClearEntityOffices, amt_ReleaseEntityOffices and ls_LoadEntities (SERVER 0x1000b58a to 0x10013681). No transition here cites them.
 - Which execution function follows which check is taken from the used bit each sets: gm_ExecZunftPreismanipulation 0x4000000, gm_ExecZunftAufruhr 0x8000000, amt_HandleOfficeAction 0x10000000. The checks do not start the execution; the dialogs and AI methods of the ui and ai slices do.
 - The three checks only compare the action points at +0x194. The execution functions take them off with gm_ModifyHealth: 3 for price manipulation, 5 for the unrest and 8 for the office intrigue (gm_ExecZunftPreismanipulation:112, gm_ExecZunftAufruhr:53, amt_HandleOfficeAction:42).
 - Callers: d2_RunZunftPreismanipMenu, d2_RunZunftPreismanipulationDialog, ai_StartZunftPreismanipulation (tier 1). d2_StartZunftLevel2Action, d2_RunZunftLevel2Menu, ai_StartZunftAufruhr (tier 2). d2_RunZunftMenu, d2_RunHighOfficePrivilegeDialog, ai_StartZunftLevel3 (tier 3).
