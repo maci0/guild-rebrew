@@ -48,7 +48,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Between frames | frame |  | What is under the cursor? | A new frame starts. The cursor position is tested against all controls and the child index inside the hit window is looked up. |  | `d2_HitTestGui` `d2_UpdateSelectedControl` `d2_UpdateMouseHoverAndScroll` | `0x00474e80` |
+| 0 | Between frames | frame |  | What is under the cursor? | A new frame starts. The cursor position is tested against all controls and the child index inside the hit window is looked up. |  | `d2_HitTestGui` `d2_UpdateSelectedControl` `io_WindowHandler` | `0x00474e80` |
 | 1 | What is under the cursor? | automatic | `!click` | Between frames | No click this frame. Dialog loops see 'no button pressed' and the pressed control is forgotten. | `action = -1` |  | `0x004750fc` |
 | 2 | What is under the cursor? | automatic | `hit_code == -1` | Between frames | The player clicked on empty screen. The action value of the previous frame is left as it is. |  |  | `0x00474f3e` |
 | 3 | What is under the cursor? | automatic | `!(clickable \|\| toggle) \|\| kind == 0x45` | Between frames | The player clicked a control that is not a button, such as a label or a gauge. No action is published. |  |  | `0x00474f63` |

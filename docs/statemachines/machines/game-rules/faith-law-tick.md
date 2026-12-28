@@ -82,4 +82,4 @@ stateDiagram-v2
 - All four clients record the crime through gm_TryRecordCrime.
 - The command queue is flushed whenever more than 64 commands are queued (gm_ApplyFaithLaw:41,91).
 - The comment above the function in the C file describes an object animation tick and does not match the code.
-- Faith byte +0xc value 0 is Catholic and 1 Protestant: gm_CreateReligiousJudges (GoldTL 0x005117e0, RELOC) writes 0 into +0xc of gm_RichterKatholisch and 1 into gm_RichterEvangelisch (gm_CreateReligiousJudges:19-25). The church debug command agrees: -KATHOLISCH counts the people of faith 1 as the ones to convert (hst_HandleFaithChange:4-23).
+- Faith byte +0xc value 0 is Catholic and 1 Protestant: gm_CreateReligiousJudges (GoldTL 0x005117e0, RELOC) writes 0 into +0xc of gm_RichterKatholisch and 1 into gm_RichterEvangelisch (gm_CreateReligiousJudges:19-25). The church debug command agrees: -KATHOLISCH counts the people of faith 1 as the ones to convert (hexc_Glaubenwechsel:4-23).

@@ -369,7 +369,7 @@
     "reason": "One time setup of the map dialog elements."
   },
   {
-    "functions": ["d2_InitOverlayState"],
+    "functions": ["io_Open"],
     "verdict": "part-of",
     "machine": "ui-d2-display-counter-slots",
     "reason": "One time setup: sets all six d2_DisplayCounters keys to -1 (the machine's free state), resets d2_CursorStateId to 0 and the overlay slots to -1, and creates the overlay textures."

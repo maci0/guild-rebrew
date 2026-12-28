@@ -4631,14 +4631,14 @@ void cut_PlayBirthCutscene(char* event)
 	d2_SetForm(sc, 2);
 	w = d2_GetWindowListItem(sc, 2, io_Text((char*) ((int) "$L%t"), child + 0x30));
 	d2_SetBildArgument(w, 0xf);
-	d2_SelectControl(w);
+	io_SetCurrentInput(w);
 	for (;;) {
 		if (io_LastKeyCode == 0x1c || tp_d2_SelectedControl == 0) {
 			strcpy(buf, (char*) d2_GetControlValue(w));
 			if (buf[0] != 0) {
 				break;
 			}
-			d2_SelectControl(w);
+			io_SetCurrentInput(w);
 		}
 		if (main_RunFrameLoop(0, cut_EventLoopFlags) == 0 || he_Event0x85Enabled != 0) {
 			break;

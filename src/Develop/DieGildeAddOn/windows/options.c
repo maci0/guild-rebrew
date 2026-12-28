@@ -1313,7 +1313,7 @@ int d2_EditSlotTextInput(int input_x, int input_y, char* text)
 	input_control = d2_OpenInputIcon(input_x, input_y, 0, d2_LineMetricSpan, 1);
 	d2_SetElementFont(input_control, 0x53);
 	d2_SetElementValue(input_control, text);
-	d2_SelectControl(input_control);
+	io_SetCurrentInput(input_control);
 #if defined(REBREW_GOLD)
 	{
 		int* index;

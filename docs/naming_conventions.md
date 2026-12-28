@@ -101,6 +101,12 @@ call `io_Text` to write to the active window. Gold retains those calls.
 `io_sprintf` formats into a caller-supplied buffer. Keep Gold-attested
 diagnostic spellings such as `txt_ParseRandomText`.
 
+For history callbacks, use the native table slot and token to map Base
+context checks to `hchk_` and commands to `hexc_`. Preserve attested
+spellings such as `hchk_RndNPCEinwohner` and `hexc_Glaubenwechsel`.
+Mouse setup and teardown keep `io_Open` and `io_Close` where the
+paired overlay surface calls establish their scope.
+
 Keep the nonstandard spellings in `d3_mirror.c`, including
 `CalcConvexHullGiftWrap`, `CreateClippingPlanes4Texture` and `mirror_func`.
 The engine uses the same rule for `enumcheck`, `DrawPolys_D3D`,

@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-cursor-shape-bank.json`](../../data/ui/ui-d2-curs
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Public places and guild houses](map-ui-places.md)
 
-The mouse cursor is drawn from a shape bank that is fetched once and then kept in d2_CursorShapeBank (GOLD: 0x6ed9cc). d2_InitOverlayState clears the pointer when the display is set up or the client shuts down; the next d2_DrawMouseCursor looks the bank up by name, keeps its data pointer and draws the cursor frame at the mouse position, shifted by one pixel and with another frame while the left button is held.
+The mouse cursor is drawn from a shape bank that is fetched once and then kept in d2_CursorShapeBank (GOLD: 0x6ed9cc). io_Open clears the pointer when the display is set up or the client shuts down; the next d2_DrawMouseCursor looks the bank up by name, keeps its data pointer and draws the cursor frame at the mouse position, shifted by one pixel and with another frame while the left button is held.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-cursor-shape-bank)
 
@@ -42,14 +42,14 @@ stateDiagram-v2
 | 0 | Bank not fetched | draw |  | Bank cached | First draw after a reset: the bank is looked up by its resource name, loaded on demand by the resource cache and kept, then the cursor is drawn: frames 6/6, or 7/5 shifted one pixel when the left button is already held. If the lookup yields 0 the pointer stays 0 and the next draw tries again. | `bank = 1` | `d2_FindResourceByName` `d2_GetResourceData` `d2_DrawCursorAndCounters` | `d2_DrawMouseCursor:19` |
 | 1 | Bank cached | draw | `!button_held` | Bank cached | The cursor is drawn at the mouse position plus the offsets with frames 6/6. |  | `d2_DrawCursorAndCounters` | `d2_DrawMouseCursor:32` |
 | 2 | Bank cached | draw | `button_held` | Bank cached | While the left button is held the cursor moves one pixel left and one down and uses frames 7/5, which gives a pressed look. |  | `d2_DrawCursorAndCounters` | `d2_DrawMouseCursor:23` |
-| 3 | Bank cached | init |  | Bank not fetched | The overlay reset forgets the bank pointer; the next draw fetches it again. | `bank = 0` |  | `d2_InitOverlayState:6` |
-| 4 | Bank not fetched | init |  | Bank not fetched | The pointer is already 0; the reset recreates the overlay surfaces only. |  |  | `d2_InitOverlayState:6` |
+| 3 | Bank cached | init |  | Bank not fetched | The overlay reset forgets the bank pointer; the next draw fetches it again. | `bank = 0` |  | `io_Open:6` |
+| 4 | Bank not fetched | init |  | Bank not fetched | The pointer is already 0; the reset recreates the overlay surfaces only. |  |  | `io_Open:6` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `init` | d2_InitOverlayState() | Display setup in main_CreateGameWindowAndDevice and client shutdown in main_ShutdownClientSubsystems reset the overlay state, including the bank pointer and the cursor state id. |
+| `init` | io_Open() | Display setup in main_CreateGameWindowAndDevice and client shutdown in main_ShutdownClientSubsystems reset the overlay state, including the bank pointer and the cursor state id. |
 | `draw` | d2_DrawMouseCursor(x, y) | Called once per rendered frame from d2_RenderAllElements:381 with the cursor hotspot offsets. |
 
 ## Variables
@@ -64,7 +64,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `d2_DrawMouseCursor` | C source | EXACT | GOLDTL `0x00473a10` | [`d2_mouse.c`](../../../../src/Develop/Units/d2.v1/d2_mouse.c) |
-| `d2_InitOverlayState` | C source | EXACT | GOLDTL `0x00473df0` | [`d2_mouse.c`](../../../../src/Develop/Units/d2.v1/d2_mouse.c) |
+| `io_Open` | C source | EXACT | GOLDTL `0x00473df0` | [`d2_mouse.c`](../../../../src/Develop/Units/d2.v1/d2_mouse.c) |
 | `d2_DrawCursorAndCounters` | C source | EXACT |  | [`d2_mouse.c`](../../../../src/Develop/Units/d2.v1/d2_mouse.c) |
 | `d2_DrawSpriteGridSlot` | C source | RELOC | GOLD `0x00476ca0` | [`d2_mouse.c`](../../../../src/Develop/Units/d2.v1/d2_mouse.c) |
 

@@ -297,7 +297,7 @@ int d2_RunNetLobbySetup(void)
 				flag = 1;
 			}
 			else if (io_LastKeyCode == 0x1c) {
-				d2_SelectControl(h);
+				io_SetCurrentInput(h);
 				flag = 1;
 			}
 		}
@@ -895,10 +895,10 @@ int d2_RunPlayerEditorDialog(int msg, int param)
 				}
 			}
 			if (sel == 0) {
-				d2_SelectControl(first);
+				io_SetCurrentInput(first);
 			}
 			else if (sel == 1) {
-				d2_SelectControl(second);
+				io_SetCurrentInput(second);
 			}
 			redraw = 0;
 		}

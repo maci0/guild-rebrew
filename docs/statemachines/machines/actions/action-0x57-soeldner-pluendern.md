@@ -59,7 +59,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `create` | he_AllocSellObjekt() | Create handler of kind 0x57, run when the record made by hst_HandleMercenaryPlunder arrives. |
+| `create` | he_AllocSellObjekt() | Create handler of kind 0x57, run when the record made by hexc_SoeldnerPluendern arrives. |
 | `tick` | cm_RequestSellObjekt() | Run handler of kind 0x57, called by he_RunDueActions when the due time at +0x52 has passed. |
 | `cancel` | action_state = -2 | The action framework marks the record cancelled, for example because its owner no longer exists. |
 
@@ -80,7 +80,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `cm_RequestSellObjekt` | C source | EXACT | GOLDTL `0x00550de0` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 | `he_AllocSellObjekt` | C source | EXACT | GOLDTL `0x00550da0` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
-| `hst_HandleMercenaryPlunder` | C source | EXACT | GOLDTL `0x004b1740` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hexc_SoeldnerPluendern` | C source | EXACT | GOLDTL `0x004b1740` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
 
 ## Notes
 

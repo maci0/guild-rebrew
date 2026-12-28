@@ -700,7 +700,7 @@ Machine: [Graveyard worker allocation result](machines/commands/cm-graveyard-wor
 
 The history script command FERNHANDEL_RAUBRITTER (robber knights on a long-distance trade route) never does anything. It checks that its argument starts with a direction letter (N, S, O, W or A), then converts that same letter with atoi, gets 0 and skips sending event 0x51.
 
-Machine: [Chronicle command line](machines/events/history-command-dispatch.md) · Evidence: `hst_CmdFernhandelRaubritter:13`, `hst_CmdFernhandelRaubritter:17`, `GOLDTL 0x004b1900` · Basis: byte-verified C source
+Machine: [Chronicle command line](machines/events/history-command-dispatch.md) · Evidence: `hexc_FernhandelRaubritter:13`, `hexc_FernhandelRaubritter:17`, `GOLDTL 0x004b1900` · Basis: byte-verified C source
 
 ### A demo town tour that ends at once
 

@@ -11718,22 +11718,22 @@
   {
     "va": 4681712,
     "size": 796,
-    "name": "fcn.00476ff0"
+    "name": "io_WindowHandler"
   },
   {
     "va": 4682512,
     "size": 249,
-    "name": "fcn.00477310"
+    "name": "io_Open"
   },
   {
     "va": 4682768,
     "size": 115,
-    "name": "fcn.00477410"
+    "name": "io_Close"
   },
   {
     "va": 4682896,
     "size": 132,
-    "name": "fcn.00477490"
+    "name": "io_GetDigitInputValue"
   },
   {
     "va": 4683040,
@@ -11763,7 +11763,7 @@
   {
     "va": 4686608,
     "size": 415,
-    "name": "fcn.00478310",
+    "name": "io_SetCurrentInput",
     "extent_history": [
       {
         "old_size": 416,
@@ -11787,7 +11787,7 @@
   {
     "va": 4688000,
     "size": 85,
-    "name": "fcn.00478880",
+    "name": "io_OpenMouseWatch",
     "extent_history": [
       {
         "old_size": 96,
@@ -11801,7 +11801,7 @@
   {
     "va": 4688096,
     "size": 50,
-    "name": "fcn.004788e0"
+    "name": "io_CloseMouseWatch"
   },
   {
     "va": 4688160,
@@ -16019,42 +16019,42 @@
   {
     "va": 4907360,
     "size": 288,
-    "name": "fcn.004ae160"
+    "name": "hchk_Buergermeister"
   },
   {
     "va": 4907648,
     "size": 288,
-    "name": "fcn.004ae280"
+    "name": "hchk_Bischof"
   },
   {
     "va": 4907936,
     "size": 608,
-    "name": "fcn.004ae3a0"
+    "name": "hchk_RndGildenmeister"
   },
   {
     "va": 4908544,
     "size": 768,
-    "name": "fcn.004ae600"
+    "name": "hchk_RndAmtstraegerin"
   },
   {
     "va": 4909312,
     "size": 768,
-    "name": "fcn.004ae900"
+    "name": "hchk_RndAmtstraeger"
   },
   {
     "va": 4910080,
     "size": 784,
-    "name": "fcn.004aec00"
+    "name": "hchk_RndAmtsperson"
   },
   {
     "va": 4910864,
     "size": 384,
-    "name": "fcn.004aef10"
+    "name": "hchk_ReichsterEinwohner"
   },
   {
     "va": 4911248,
     "size": 278,
-    "name": "fcn.004af090",
+    "name": "hchk_BestesWirtshaus",
     "extent_history": [
       {
         "old_size": 288,
@@ -16068,17 +16068,17 @@
   {
     "va": 4911536,
     "size": 272,
-    "name": "fcn.004af1b0"
+    "name": "hchk_Geld"
   },
   {
     "va": 4911808,
     "size": 304,
-    "name": "fcn.004af2c0"
+    "name": "hchk_Stadtkasse"
   },
   {
     "va": 4912112,
     "size": 710,
-    "name": "fcn.004af3f0",
+    "name": "hchk_RndKirchenberuf",
     "extent_history": [
       {
         "old_size": 720,
@@ -16092,7 +16092,7 @@
   {
     "va": 4912832,
     "size": 519,
-    "name": "fcn.004af6c0",
+    "name": "hchk_RndReich",
     "extent_history": [
       {
         "old_size": 528,
@@ -16106,12 +16106,12 @@
   {
     "va": 4913360,
     "size": 336,
-    "name": "fcn.004af8d0"
+    "name": "hchk_RndNPCEinwohner"
   },
   {
     "va": 4913696,
     "size": 517,
-    "name": "fcn.004afa20",
+    "name": "hchk_RndHandelsherr",
     "extent_history": [
       {
         "old_size": 528,
@@ -16125,37 +16125,37 @@
   {
     "va": 4914224,
     "size": 416,
-    "name": "fcn.004afc30"
+    "name": "hchk_RndSpieler"
   },
   {
     "va": 4914640,
     "size": 176,
-    "name": "fcn.004afdd0"
+    "name": "hexc_Fest"
   },
   {
     "va": 4914816,
     "size": 161,
-    "name": "fcn.004afe80"
+    "name": "hexc_BelagerungStart"
   },
   {
     "va": 4914992,
     "size": 140,
-    "name": "fcn.004aff30"
+    "name": "hexc_Aufstand"
   },
   {
     "va": 4915136,
     "size": 138,
-    "name": "fcn.004affc0"
+    "name": "hexc_Brand"
   },
   {
     "va": 4915280,
     "size": 138,
-    "name": "fcn.004b0050"
+    "name": "hexc_Wirbelsturm"
   },
   {
     "va": 4915424,
     "size": 438,
-    "name": "fcn.004b00e0",
+    "name": "hexc_Stadtkasse",
     "extent_history": [
       {
         "old_size": 448,
@@ -16169,17 +16169,17 @@
   {
     "va": 4915872,
     "size": 192,
-    "name": "fcn.004b02a0"
+    "name": "hexc_VermoegenSteuer"
   },
   {
     "va": 4916064,
     "size": 320,
-    "name": "fcn.004b0360"
+    "name": "hexc_Vermoegen"
   },
   {
     "va": 4916384,
     "size": 308,
-    "name": "fcn.004b04a0",
+    "name": "hexc_AnsehenBeiAmtstraegern",
     "extent_history": [
       {
         "old_size": 320,
@@ -16193,12 +16193,12 @@
   {
     "va": 4916704,
     "size": 96,
-    "name": "fcn.004b05e0"
+    "name": "hexc_KillPlayer"
   },
   {
     "va": 4916800,
     "size": 666,
-    "name": "fcn.004b0640",
+    "name": "hexc_StrafeHinrichtung",
     "extent_history": [
       {
         "old_size": 672,
@@ -16212,7 +16212,7 @@
   {
     "va": 4917472,
     "size": 111,
-    "name": "fcn.004b08e0",
+    "name": "hexc_StrafeKerker",
     "extent_history": [
       {
         "old_size": 272,
@@ -16226,7 +16226,7 @@
   {
     "va": 4917584,
     "size": 155,
-    "name": "fcn.004b0950",
+    "name": "hexc_AmtstraegerInventarPlus",
     "extent_history": [
       {
         "old_size": null,
@@ -16240,17 +16240,17 @@
   {
     "va": 4917744,
     "size": 352,
-    "name": "fcn.004b09f0"
+    "name": "hexc_Gesetz"
   },
   {
     "va": 4918096,
     "size": 496,
-    "name": "fcn.004b0b50"
+    "name": "hexc_GesetzRel"
   },
   {
     "va": 4918592,
     "size": 645,
-    "name": "fcn.004b0d40",
+    "name": "hexc_Glaubenwechsel",
     "extent_history": [
       {
         "old_size": 656,
@@ -16264,17 +16264,17 @@
   {
     "va": 4919248,
     "size": 135,
-    "name": "fcn.004b0fd0"
+    "name": "hexc_Aufruhr"
   },
   {
     "va": 4919392,
     "size": 384,
-    "name": "fcn.004b1060"
+    "name": "hexc_GildensitzeBrach"
   },
   {
     "va": 4919776,
     "size": 1055,
-    "name": "fcn.004b11e0",
+    "name": "hexc_Nachfrage",
     "extent_history": [
       {
         "old_size": 1280,
@@ -16288,7 +16288,7 @@
   {
     "va": 4920832,
     "size": 213,
-    "name": "fcn.004b1600",
+    "name": "hexc_SoeldnerPluendern",
     "extent_history": [
       {
         "old_size": null,
@@ -16302,12 +16302,12 @@
   {
     "va": 4921056,
     "size": 213,
-    "name": "fcn.004b16e0"
+    "name": "hexc_SoeldnerMarodieren"
   },
   {
     "va": 4921280,
     "size": 190,
-    "name": "fcn.004b17c0",
+    "name": "hexc_FernhandelRaubritter",
     "extent_history": [
       {
         "old_size": 608,
@@ -16363,7 +16363,7 @@
   {
     "va": 4922320,
     "size": 187,
-    "name": "fcn.004b1bd0",
+    "name": "hexc_Pest",
     "extent_history": [
       {
         "old_size": null,
@@ -16377,7 +16377,7 @@
   {
     "va": 4922512,
     "size": 144,
-    "name": "fcn.004b1c90"
+    "name": "hexc_InventarPlus"
   },
   {
     "va": 4922656,

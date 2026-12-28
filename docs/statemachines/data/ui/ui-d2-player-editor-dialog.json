@@ -395,7 +395,7 @@
       "calls": [
         "d2_GetWindowListItem",
         "D2_SET_SLOT_VISIBILITY",
-        "d2_SelectControl"
+        "io_SetCurrentInput"
       ],
       "doc": "An idle frame at the first name: only the first window is visible and the first name field has the text cursor."
     },
@@ -409,7 +409,7 @@
       "src": "d2_RunPlayerEditorDialog:171",
       "calls": [
         "D2_SET_SLOT_VISIBILITY",
-        "d2_SelectControl"
+        "io_SetCurrentInput"
       ],
       "doc": "An idle frame at the family name: two windows are visible and the family name field has the text cursor."
     },

@@ -1565,7 +1565,7 @@ void sv_HandleLoadingProgress(int phase, int cur, int max)
 #ifdef REBREW_GOLD
 
 void shp_SetClipping(int left, int top, int right, int bottom);
-int d2_AllocHudRectSlot(int x, int y, int w, int h, int flag);
+int io_OpenMouseWatch(int x, int y, int w, int h, int flag);
 /* removed dup: int d2_CreateWindow(int x, int y, int w, int h, int flag); */
 /* removed dup: void d2_CenterWindow(int window, int flag); */
 void m_free_debug(void* ptr);
@@ -1587,7 +1587,7 @@ void sv_OpenPanel(int resource_id)
 	char* shape;
 
 	shp_SetClipping(0, 0, d2_ViewportWidth, d2_BoundsBlock.d2_ScreenHeight);
-	d2_HudClockRectSlot = d2_AllocHudRectSlot(d2_ViewportWidth - 0x50, 0x11, 0x30, 0x30, 0);
+	d2_HudClockRectSlot = io_OpenMouseWatch(d2_ViewportWidth - 0x50, 0x11, 0x30, 0x30, 0);
 	d2_HudTopBarWindowId = ((int (*)(int, int, int, int, int)) d2_CreateWindow)(4, 0xa, 0x288, 0x30, 0);
 	d2_CenterWindow(d2_HudTopBarWindowId, 1);
 
@@ -1692,7 +1692,7 @@ void sv_OpenPanel(char* name)
 	D2_SURFACE_HUD* surface;
 
 	shp_SetClipping(0, 0, d2_ViewportWidth, (*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight)));
-	d2_HudClockRectSlot = d2_AllocHudRectSlot(d2_ViewportWidth - 0x50, 0x11, 0x30, 0x30, 0);
+	d2_HudClockRectSlot = io_OpenMouseWatch(d2_ViewportWidth - 0x50, 0x11, 0x30, 0x30, 0);
 	d2_HudTopBarWindowId = ((int (*)(int, int, int, int, int)) d2_CreateWindow)(4, 0xa, 0x288, 0x30, 0);
 	d2_CenterWindow(d2_HudTopBarWindowId, 1);
 	themeResourceData = d2_LoadObj((int) name, 0);
@@ -2044,7 +2044,7 @@ void d2_DestroyAllHudPanels(void)
 		d2_EventBarToggleButtonId = -1;
 	}
 	if (d2_HudClockRectSlot != -1) {
-		d2_FreeHudRectSlot(d2_HudClockRectSlot);
+		io_CloseMouseWatch(d2_HudClockRectSlot);
 	}
 	d2_DestroyHudOverlay();
 	d2_HudThemeResourceId = -1;
@@ -13839,7 +13839,7 @@ void d2_RunChatConsole(void)
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0 || io_LastKeyCode == 1) {
 			d2_DialogCloseRequested = 1;
 		}
-		d2_SelectControl(edit);
+		io_SetCurrentInput(edit);
 		if ((d2_MouseInputTables.d2_DialogButtonAction != -1 || io_LastKeyCode == 0x1c) &&
 			(d2_CurrentElementId == win || io_LastKeyCode == 0x1c)) {
 			for (i = 0; i < 8; i++) {

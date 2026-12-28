@@ -21,7 +21,7 @@
       "basis": "source"
     },
     {
-      "function": "hst_HandleMercenaryPlunder",
+      "function": "hexc_SoeldnerPluendern",
       "module": "GOLDTL",
       "va": "0x004b1740",
       "basis": "source"
@@ -79,7 +79,7 @@
     {
       "id": "create",
       "label": "he_AllocSellObjekt()",
-      "doc": "Create handler of kind 0x57, run when the record made by hst_HandleMercenaryPlunder arrives."
+      "doc": "Create handler of kind 0x57, run when the record made by hexc_SoeldnerPluendern arrives."
     },
     {
       "id": "tick",

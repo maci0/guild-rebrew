@@ -45,10 +45,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Check person and argument | automatic | `!person_ok \|\| !syntax_ok` | No effect | The person is gone or the command word is written wrongly. | returns `0` | `gm_LookupEntityRecordById` | `hst_HandleVermoegen:10` |
-| 1 | Check person and argument | automatic | `reputation` | Reputation changed | Every active person with a town or guild office changes his opinion of the person by twice the number. | `reputation_change = (plus ? n : -n) * 2`<br>returns `1` | `gm_IsSlotActivePerson` `cm_RequestCopyEntityData` | `hst_HandleAnsehenBeiAmtstraegern:40` |
-| 2 | Check person and argument | automatic | `!plus` | Cash changed | The person loses a share of his cash; the money goes to nobody (counterpart id -1). | `money_percent = -n`<br>returns `1` | `gm_AccumulateTyped2` `cm_RequestTransferCurrencyNoKill` | `hst_HandleVermoegen:37` |
-| 3 | Check person and argument | automatic |  | Cash changed | The person receives new money in proportion to the cash he already has. | `money_percent = n`<br>returns `1` | `gm_AccumulateTyped2` `cm_RequestTransferCurrencyNoKill` | `hst_HandleVermoegen:40` |
+| 0 | Check person and argument | automatic | `!person_ok \|\| !syntax_ok` | No effect | The person is gone or the command word is written wrongly. | returns `0` | `gm_LookupEntityRecordById` | `hexc_Vermoegen:10` |
+| 1 | Check person and argument | automatic | `reputation` | Reputation changed | Every active person with a town or guild office changes his opinion of the person by twice the number. | `reputation_change = (plus ? n : -n) * 2`<br>returns `1` | `gm_IsSlotActivePerson` `cm_RequestCopyEntityData` | `hexc_AnsehenBeiAmtstraegern:40` |
+| 2 | Check person and argument | automatic | `!plus` | Cash changed | The person loses a share of his cash; the money goes to nobody (counterpart id -1). | `money_percent = -n`<br>returns `1` | `gm_AccumulateTyped2` `cm_RequestTransferCurrencyNoKill` | `hexc_Vermoegen:37` |
+| 3 | Check person and argument | automatic |  | Cash changed | The person receives new money in proportion to the cash he already has. | `money_percent = n`<br>returns `1` | `gm_AccumulateTyped2` `cm_RequestTransferCurrencyNoKill` | `hexc_Vermoegen:40` |
 
 ## Variables
 
@@ -66,8 +66,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `hst_HandleVermoegen` | C source | EXACT | GOLDTL `0x004b04a0` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
-| `hst_HandleAnsehenBeiAmtstraegern` | C source | EXACT | GOLDTL `0x004b05e0` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hexc_Vermoegen` | C source | EXACT | GOLDTL `0x004b04a0` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hexc_AnsehenBeiAmtstraegern` | C source | EXACT | GOLDTL `0x004b05e0` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
 
 ## Notes
 

@@ -227,7 +227,7 @@
         "io_Text",
         "d2_GetWindowListItem",
         "d2_SetBildArgument",
-        "d2_SelectControl"
+        "io_SetCurrentInput"
       ],
       "src": "cut_PlayBirthCutscene:34",
       "doc": "The birth sound _GEBURT variant 0 to 7 is picked from byte 9 of parent and child plus a random bit, then cut_rnd(4) + 2 cries _GEBURT_GESCHREI are queued with random variant and delay, and the naming form opens after the 7000 wait."
@@ -243,7 +243,7 @@
         "io_Text",
         "d2_GetWindowListItem",
         "d2_SetBildArgument",
-        "d2_SelectControl"
+        "io_SetCurrentInput"
       ],
       "src": "cut_PlayBirthCutscene:53",
       "doc": "A right click during a wait skips the rest of the sounds and opens the naming form at once."
@@ -254,7 +254,7 @@
       "guard": "!confirmed && !loop_ended",
       "calls": [
         "d2_GetControlValue",
-        "d2_SelectControl",
+        "io_SetCurrentInput",
         "main_RunFrameLoop"
       ],
       "src": "cut_PlayBirthCutscene:72",

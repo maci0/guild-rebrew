@@ -45,9 +45,9 @@ game behaviour.
 | [crafts](machines/crafts/README.md) | 16 | 76 | 239 | 5 | 121 | 100.0% | 107 | 1 | 0 | 1 | 12 | 0 |
 | [cutscenes](machines/cutscenes/README.md) | 47 | 289 | 482 | 10 | 48 | 100.0% | 18 | 27 | 0 | 3 | 0 | 0 |
 | [engine3d](machines/engine3d/README.md) | 160 | 636 | 1361 | 65 | 863 | 100.0% | 203 | 342 | 0 | 16 | 302 | 0 |
-| [events](machines/events/README.md) | 21 | 143 | 300 | 8 | 61 | 100.0% | 19 | 39 | 0 | 2 | 1 | 0 |
+| [events](machines/events/README.md) | 21 | 143 | 300 | 8 | 23 | 100.0% | 2 | 18 | 0 | 2 | 1 | 0 |
 | [game-core](machines/game-core/README.md) | 32 | 209 | 365 | 9 | 389 | 100.0% | 324 | 34 | 0 | 13 | 18 | 0 |
-| [game-rules](machines/game-rules/README.md) | 87 | 552 | 1419 | 27 | 189 | 100.0% | 22 | 137 | 0 | 10 | 20 | 0 |
+| [game-rules](machines/game-rules/README.md) | 87 | 552 | 1419 | 27 | 227 | 100.0% | 39 | 158 | 0 | 10 | 20 | 0 |
 | [loadsave](machines/loadsave/README.md) | 12 | 140 | 248 | 1 | 53 | 100.0% | 50 | 0 | 0 | 0 | 3 | 0 |
 | [lobby](machines/lobby/README.md) | 12 | 74 | 123 | 0 | 30 | 100.0% | 30 | 0 | 0 | 0 | 0 | 0 |
 | [network](machines/network/README.md) | 9 | 41 | 95 | 2 | 14 | 100.0% | 11 | 3 | 0 | 0 | 0 | 0 |

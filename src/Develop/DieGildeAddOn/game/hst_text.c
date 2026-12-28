@@ -62,49 +62,49 @@ int hst_DueHistoryScrollActive;
 
 typedef int (*HST_HANDLER)();
 
-int hst_HandleBuergermeister(int, int*, int, char*, void*);
-int hst_HandleBischof(int, int*, int, char*, void*);
-int hst_HandleRndGildenmeister(int, int*, int, char*, void*);
-int hst_HandleRndAmtstraegerin(int, int*, int, char*, void*);
-int hst_HandleRndAmtstraeger(int, int*, int, char*, void*);
-int hst_HandleRndAmtsperson(int, int*, int, char*, void*);
-int hst_SelectRichestPerson(int, int*, int, char*, void*);
-int hst_HandleBestesWirtshaus(int, int, int, char*, int);
-int hst_HandleGeld(int, int, int, char*, int);
-int hst_HandleStadtkasse(int, int, int, char*, int);
-int hst_HandleRndKirchenberuf(int, int*, int, char*, void*);
-int hst_HandleRndReich(int, int*, int, char*, void*);
-int hst_HandleRndNpcEinwohner(int, int, int, char*, int);
-int hst_HandleRndHandelsherr(int, int*, int, char*, void*);
-int hst_HandleRndSpieler(int, int*, int, char*, void*);
+int hchk_Buergermeister(int, int*, int, char*, void*);
+int hchk_Bischof(int, int*, int, char*, void*);
+int hchk_RndGildenmeister(int, int*, int, char*, void*);
+int hchk_RndAmtstraegerin(int, int*, int, char*, void*);
+int hchk_RndAmtstraeger(int, int*, int, char*, void*);
+int hchk_RndAmtsperson(int, int*, int, char*, void*);
+int hchk_ReichsterEinwohner(int, int*, int, char*, void*);
+int hchk_BestesWirtshaus(int, int, int, char*, int);
+int hchk_Geld(int, int, int, char*, int);
+int hchk_Stadtkasse(int, int, int, char*, int);
+int hchk_RndKirchenberuf(int, int*, int, char*, void*);
+int hchk_RndReich(int, int*, int, char*, void*);
+int hchk_RndNPCEinwohner(int, int, int, char*, int);
+int hchk_RndHandelsherr(int, int*, int, char*, void*);
+int hchk_RndSpieler(int, int*, int, char*, void*);
 
-int hst_HandleFest(int, int, char*);
-int hst_HandleBelagerungStart(void);
-int hst_HandleAufstand(void);
-int hst_CmdBrand(void);
-int hst_HandleWirbelsturm(void);
-int hst_CmdStadtkasse(int, int, char*);
-int hst_HandleVermoegenSteuer(int, int, char*);
-int hst_HandleVermoegen(int*, int, char*);
-int hst_HandleAnsehenBeiAmtstraegern(int*, int, char*);
-int hst_HandleKillPlayer(char*, int);
-int hst_HandleStrafeHinrichtung(int*, int, char*);
-int hst_HandleStrafeKerker(int*, int, char*);
-int hst_CmdAmtstraegerInventarPlus(int, int, char*);
-int hst_HandleGesetz(int, int, char*);
-int hst_HandleGesetzRel(int, int, char*);
-int hst_HandleFaithChange(int, int, char*);
-int hst_HandleAufruhr(void);
-int hst_HandleGildensitzeBrach(int, int, char*);
-int hst_AdjustMarketCategoryPrices(int, int, char*);
-int hst_HandleMercenaryPlunder(void);
-int hst_CmdSoeldnerMarodieren(void);
-int hst_CmdFernhandelRaubritter(int, int, char*);
+int hexc_Fest(int, int, char*);
+int hexc_BelagerungStart(void);
+int hexc_Aufstand(void);
+int hexc_Brand(void);
+int hexc_Wirbelsturm(void);
+int hexc_Stadtkasse(int, int, char*);
+int hexc_VermoegenSteuer(int, int, char*);
+int hexc_Vermoegen(int*, int, char*);
+int hexc_AnsehenBeiAmtstraegern(int*, int, char*);
+int hexc_KillPlayer(char*, int);
+int hexc_StrafeHinrichtung(int*, int, char*);
+int hexc_StrafeKerker(int*, int, char*);
+int hexc_AmtstraegerInventarPlus(int, int, char*);
+int hexc_Gesetz(int, int, char*);
+int hexc_GesetzRel(int, int, char*);
+int hexc_Glaubenwechsel(int, int, char*);
+int hexc_Aufruhr(void);
+int hexc_GildensitzeBrach(int, int, char*);
+int hexc_Nachfrage(int, int, char*);
+int hexc_SoeldnerPluendern(void);
+int hexc_SoeldnerMarodieren(void);
+int hexc_FernhandelRaubritter(int, int, char*);
 int hst_SendPlayerRoundNotice(void);
 int gm_SendPlayerMorningEvents(void);
 int hst_TriggerDueEvent(void);
-int gm_ParsePlagueCommand(int, int, char*);
-int hst_CmdInventarPlus(char*, int, char*);
+int hexc_Pest(int, int, char*);
+int hexc_InventarPlus(char*, int, char*);
 
 int hst_HistoryTextBase = 0xffffffff;
 int hst_HistoryTextSize = -1;
@@ -180,21 +180,21 @@ char hst_ContextModeSelectors[3][5] = {"_SET", "_USE"};
 /* ADDRESS: GOLD 0x00601af0 */
 /* ADDRESS: GOLDDE 0x00601b10 */
 HST_HANDLER hst_ContextHandlers[15] = {
-	hst_HandleBuergermeister,
-	hst_HandleBischof,
-	hst_HandleRndGildenmeister,
-	hst_HandleRndAmtstraegerin,
-	hst_HandleRndAmtstraeger,
-	hst_HandleRndAmtsperson,
-	hst_SelectRichestPerson,
-	hst_HandleBestesWirtshaus,
-	hst_HandleGeld,
-	hst_HandleStadtkasse,
-	hst_HandleRndKirchenberuf,
-	hst_HandleRndReich,
-	hst_HandleRndNpcEinwohner,
-	hst_HandleRndHandelsherr,
-	hst_HandleRndSpieler,
+	hchk_Buergermeister,
+	hchk_Bischof,
+	hchk_RndGildenmeister,
+	hchk_RndAmtstraegerin,
+	hchk_RndAmtstraeger,
+	hchk_RndAmtsperson,
+	hchk_ReichsterEinwohner,
+	hchk_BestesWirtshaus,
+	hchk_Geld,
+	hchk_Stadtkasse,
+	hchk_RndKirchenberuf,
+	hchk_RndReich,
+	hchk_RndNPCEinwohner,
+	hchk_RndHandelsherr,
+	hchk_RndSpieler,
 };
 
 /* Handlers of the history commands, in the order of hst_CommandNames. */
@@ -203,33 +203,33 @@ HST_HANDLER hst_ContextHandlers[15] = {
 /* ADDRESS: GOLD 0x00601b30 */
 /* ADDRESS: GOLDDE 0x00601b50 */
 void* hst_CommandCallbacks[27] = {
-	(void*) hst_HandleFest,
-	(void*) hst_HandleBelagerungStart,
-	(void*) hst_HandleAufstand,
-	(void*) hst_CmdBrand,
-	(void*) hst_HandleWirbelsturm,
-	(void*) hst_CmdStadtkasse,
-	(void*) hst_HandleVermoegenSteuer,
-	(void*) hst_HandleVermoegen,
-	(void*) hst_HandleAnsehenBeiAmtstraegern,
-	(void*) hst_HandleKillPlayer,
-	(void*) hst_HandleStrafeHinrichtung,
-	(void*) hst_HandleStrafeKerker,
-	(void*) hst_CmdAmtstraegerInventarPlus,
-	(void*) hst_HandleGesetz,
-	(void*) hst_HandleGesetzRel,
-	(void*) hst_HandleFaithChange,
-	(void*) hst_HandleAufruhr,
-	(void*) hst_HandleGildensitzeBrach,
-	(void*) hst_AdjustMarketCategoryPrices,
-	(void*) hst_HandleMercenaryPlunder,
-	(void*) hst_CmdSoeldnerMarodieren,
-	(void*) hst_CmdFernhandelRaubritter,
+	(void*) hexc_Fest,
+	(void*) hexc_BelagerungStart,
+	(void*) hexc_Aufstand,
+	(void*) hexc_Brand,
+	(void*) hexc_Wirbelsturm,
+	(void*) hexc_Stadtkasse,
+	(void*) hexc_VermoegenSteuer,
+	(void*) hexc_Vermoegen,
+	(void*) hexc_AnsehenBeiAmtstraegern,
+	(void*) hexc_KillPlayer,
+	(void*) hexc_StrafeHinrichtung,
+	(void*) hexc_StrafeKerker,
+	(void*) hexc_AmtstraegerInventarPlus,
+	(void*) hexc_Gesetz,
+	(void*) hexc_GesetzRel,
+	(void*) hexc_Glaubenwechsel,
+	(void*) hexc_Aufruhr,
+	(void*) hexc_GildensitzeBrach,
+	(void*) hexc_Nachfrage,
+	(void*) hexc_SoeldnerPluendern,
+	(void*) hexc_SoeldnerMarodieren,
+	(void*) hexc_FernhandelRaubritter,
 	(void*) hst_SendPlayerRoundNotice,
 	(void*) gm_SendPlayerMorningEvents,
 	(void*) hst_TriggerDueEvent,
-	(void*) gm_ParsePlagueCommand,
-	(void*) hst_CmdInventarPlus,
+	(void*) hexc_Pest,
+	(void*) hexc_InventarPlus,
 };
 
 typedef struct {
@@ -581,7 +581,7 @@ int gm_IsLivingPersonKind0(int slot)
 #pragma optimize("y", off)
 /* ADDRESS: GOLDDETL 0x0049c5c0 */
 /* ADDRESS: GOLDDE 0x004ae160 */
-int hst_HandleBuergermeister(int mode, int* pairs, int idx, char* text, void* out)
+int hchk_Buergermeister(int mode, int* pairs, int idx, char* text, void* out)
 {
 	char buf[0x200];
 	Rec21c* r;
@@ -659,7 +659,7 @@ int hst_HandleBuergermeister(int mode, int* pairs, int idx, char* text, void* ou
 #pragma optimize("y", off)
 /* ADDRESS: GOLDDETL 0x0049c6e0 */
 /* ADDRESS: GOLDDE 0x004ae280 */
-int hst_HandleBischof(int mode, int* pairs, int idx, char* text, void* out)
+int hchk_Bischof(int mode, int* pairs, int idx, char* text, void* out)
 {
 	char buf[0x200];
 	Rec21c* r;
@@ -738,7 +738,7 @@ int hst_HandleBischof(int mode, int* pairs, int idx, char* text, void* out)
 #pragma optimize("y", off)
 /* ADDRESS: GOLDDETL 0x0049c800 */
 /* ADDRESS: GOLDDE 0x004ae3a0 */
-int hst_HandleRndGildenmeister(int mode, int* pairs, int idx, char* text, void* out)
+int hchk_RndGildenmeister(int mode, int* pairs, int idx, char* text, void* out)
 {
 	char buf[0x200];
 	Rec21c* r;
@@ -872,7 +872,7 @@ send:
 #pragma optimize("y", off)
 /* ADDRESS: GOLDDETL 0x0049ca60 */
 /* ADDRESS: GOLDDE 0x004ae600 */
-int hst_HandleRndAmtstraegerin(int mode, int* pairs, int idx, char* text, void* out)
+int hchk_RndAmtstraegerin(int mode, int* pairs, int idx, char* text, void* out)
 {
 	char buf[0x200];
 	Rec21c* r;
@@ -1027,7 +1027,7 @@ send:
 #pragma optimize("y", off)
 /* ADDRESS: GOLDDETL 0x0049cd60 */
 /* ADDRESS: GOLDDE 0x004ae900 */
-int hst_HandleRndAmtstraeger(int mode, int* pairs, int idx, char* text, void* out)
+int hchk_RndAmtstraeger(int mode, int* pairs, int idx, char* text, void* out)
 {
 	char buf[0x200];
 	Rec21c* r;
@@ -1182,7 +1182,7 @@ send:
 #pragma optimize("y", off)
 /* ADDRESS: GOLDDETL 0x0049d060 */
 /* ADDRESS: GOLDDE 0x004aec00 */
-int hst_HandleRndAmtsperson(int mode, int* pairs, int idx, char* text, void* out)
+int hchk_RndAmtsperson(int mode, int* pairs, int idx, char* text, void* out)
 {
 	char buf[0x200];
 	Rec21c* r;
@@ -1338,7 +1338,7 @@ send:
 /* ADDRESS: GOLD 0x4aef10 */
 /* ADDRESS: GOLDDETL 0x0049d370 */
 /* ADDRESS: GOLDDE 0x004aef10 */
-int hst_SelectRichestPerson(int mode, int* pairs, int idx, char* text, void* out)
+int hchk_ReichsterEinwohner(int mode, int* pairs, int idx, char* text, void* out)
 {
 	char buf[0x200];
 	int best;
@@ -1456,7 +1456,7 @@ send:
 #pragma optimize("y", off)
 /* ADDRESS: GOLDDETL 0x0049d4f0 */
 /* ADDRESS: GOLDDE 0x004af090 */
-int hst_HandleBestesWirtshaus(int mode, int tbl, int idx, char* token_text, int text_out)
+int hchk_BestesWirtshaus(int mode, int tbl, int idx, char* token_text, int text_out)
 {
 	char buf[0x200];
 	BUILDING_RECORD* entity = 0;
@@ -1547,7 +1547,7 @@ int hst_HandleBestesWirtshaus(int mode, int tbl, int idx, char* token_text, int 
 #pragma optimize("y", off)
 /* ADDRESS: GOLDDETL 0x0049d610 */
 /* ADDRESS: GOLDDE 0x004af1b0 */
-int hst_HandleGeld(int mode, int pairs, int idx, char* text, int out)
+int hchk_Geld(int mode, int pairs, int idx, char* text, int out)
 {
 	char buf[0x200];
 	unsigned short w;
@@ -1632,7 +1632,7 @@ int hst_HandleGeld(int mode, int pairs, int idx, char* text, int out)
 #pragma optimize("y", off)
 /* ADDRESS: GOLDDETL 0x0049d720 */
 /* ADDRESS: GOLDDE 0x004af2c0 */
-int hst_HandleStadtkasse(int unused1, int unused2, int unused3, char* token_text, int text_out)
+int hchk_Stadtkasse(int unused1, int unused2, int unused3, char* token_text, int text_out)
 {
 	char buf[0x200];
 	int v = 0;
@@ -1721,7 +1721,7 @@ int hst_HandleStadtkasse(int unused1, int unused2, int unused3, char* token_text
 #pragma optimize("y", off)
 /* ADDRESS: GOLDDETL 0x0049d850 */
 /* ADDRESS: GOLDDE 0x004af3f0 */
-int hst_HandleRndKirchenberuf(int mode, int* pairs, int idx, char* text, void* out)
+int hchk_RndKirchenberuf(int mode, int* pairs, int idx, char* text, void* out)
 {
 	char buf[0x200];
 	Rec21c* r;
@@ -1864,7 +1864,7 @@ send:
 #pragma optimize("y", off)
 /* ADDRESS: GOLDDETL 0x0049db20 */
 /* ADDRESS: GOLDDE 0x004af6c0 */
-int hst_HandleRndReich(int mode, int* pairs, int idx, char* text, void* out)
+int hchk_RndReich(int mode, int* pairs, int idx, char* text, void* out)
 {
 	char buf[0x200];
 	int score[5];
@@ -2005,7 +2005,7 @@ send:
 #pragma optimize("y", off)
 /* ADDRESS: GOLDDETL 0x0049dd30 */
 /* ADDRESS: GOLDDE 0x004af8d0 */
-int hst_HandleRndNpcEinwohner(int selectionMode, int pairs, int idx, char* text, int out)
+int hchk_RndNPCEinwohner(int selectionMode, int pairs, int idx, char* text, int out)
 {
 	char buf[0x200];
 	char* entityRecord = 0;
@@ -2113,7 +2113,7 @@ int hst_HandleRndNpcEinwohner(int selectionMode, int pairs, int idx, char* text,
 /* ADDRESS: GOLDDETL 0x0049de80 */
 /* ADDRESS: GOLD 0x004afa20 */
 /* ADDRESS: GOLDDE 0x004afa20 */
-int hst_HandleRndHandelsherr(int mode, int* pairs, int idx, char* text, void* out)
+int hchk_RndHandelsherr(int mode, int* pairs, int idx, char* text, void* out)
 {
 	char buf[0x200];
 	int score[5];
@@ -2242,7 +2242,7 @@ send:
 #pragma optimize("y", off)
 /* ADDRESS: GOLDDETL 0x0049e090 */
 /* ADDRESS: GOLDDE 0x004afc30 */
-int hst_HandleRndSpieler(int mode, int* pairs, int idx, char* text, void* out)
+int hchk_RndSpieler(int mode, int* pairs, int idx, char* text, void* out)
 {
 	char buf[0x200];
 	int steps[4];
@@ -2341,7 +2341,7 @@ send:
 /* --- hst_HandleFest.c --- */
 /* ADDRESS: GOLDDETL 0x0049e230 */
 /* ADDRESS: GOLDDE 0x004afdd0 */
-int hst_HandleFest(int sel, int id, char* arg)
+int hexc_Fest(int sel, int id, char* arg)
 {
 	char m[0xf8];
 
@@ -2366,7 +2366,7 @@ int hst_HandleFest(int sel, int id, char* arg)
 /* --- hst_HandleBelagerungStart.c --- */
 /* ADDRESS: GOLDDETL 0x0049e2e0 */
 /* ADDRESS: GOLDDE 0x004afe80 */
-int hst_HandleBelagerungStart(void)
+int hexc_BelagerungStart(void)
 {
 	char m[0xf8];
 	char* p;
@@ -2393,7 +2393,7 @@ int hst_HandleBelagerungStart(void)
 /* --- hst_HandleAufstand.c --- */
 /* ADDRESS: GOLDDETL 0x0049e390 */
 /* ADDRESS: GOLDDE 0x004aff30 */
-int hst_HandleAufstand(void)
+int hexc_Aufstand(void)
 {
 	char msg[0xf8];
 
@@ -2413,7 +2413,7 @@ int hst_HandleAufstand(void)
 /* --- hst_CmdBrand.c --- */
 /* ADDRESS: GOLDDETL 0x0049e420 */
 /* ADDRESS: GOLDDE 0x004affc0 */
-int hst_CmdBrand(void)
+int hexc_Brand(void)
 {
 	char m[0xf8];
 
@@ -2433,7 +2433,7 @@ int hst_CmdBrand(void)
 /* --- hst_HandleWirbelsturm.c --- */
 /* ADDRESS: GOLDDETL 0x0049e4b0 */
 /* ADDRESS: GOLDDE 0x004b0050 */
-int hst_HandleWirbelsturm(void)
+int hexc_Wirbelsturm(void)
 {
 	char m[0xf8];
 
@@ -2455,7 +2455,7 @@ int hst_HandleWirbelsturm(void)
 /* ADDRESS: GOLDTL 0x004b0220 */
 /* ADDRESS: GOLDDETL 0x0049e540 */
 /* ADDRESS: GOLDDE 0x004b00e0 */
-int hst_CmdStadtkasse(int unused1, int unused2, char* argText)
+int hexc_Stadtkasse(int unused1, int unused2, char* argText)
 {
 	if (*argText != '-') {
 		return 0;
@@ -2534,7 +2534,7 @@ int hst_CmdStadtkasse(int unused1, int unused2, char* argText)
 /* --- hst_HandleVermoegenSteuer.c --- */
 /* ADDRESS: GOLDDETL 0x0049e700 */
 /* ADDRESS: GOLDDE 0x004b02a0 */
-int hst_HandleVermoegenSteuer(int sel, int id, char* arg)
+int hexc_VermoegenSteuer(int sel, int id, char* arg)
 {
 	void* city;
 	OBJECT_INSTANCE* obj;
@@ -2573,7 +2573,7 @@ int hst_HandleVermoegenSteuer(int sel, int id, char* arg)
 /* ADDRESS: GOLDTL 0x004b04a0 */
 /* ADDRESS: GOLDDETL 0x0049e7c0 */
 /* ADDRESS: GOLDDE 0x004b0360 */
-int hst_HandleVermoegen(int* entries, int index, char* text)
+int hexc_Vermoegen(int* entries, int index, char* text)
 {
 	int sign[2] = {-1, 1};
 	char names[2][6] = {"MINUS", "PLUS"};
@@ -2622,7 +2622,7 @@ int hst_HandleVermoegen(int* entries, int index, char* text)
 /* ADDRESS: GOLDTL 0x004b05e0 */
 /* ADDRESS: GOLDDETL 0x0049e900 */
 /* ADDRESS: GOLDDE 0x004b04a0 */
-int hst_HandleAnsehenBeiAmtstraegern(int* record, int index, char* text)
+int hexc_AnsehenBeiAmtstraegern(int* record, int index, char* text)
 {
 	ENTITY_SLOT* e;
 	int n;
@@ -2677,7 +2677,7 @@ int hst_HandleAnsehenBeiAmtstraegern(int* record, int index, char* text)
 /* ADDRESS: GOLDTL 0x004b0720 */
 /* ADDRESS: GOLDDETL 0x0049ea40 */
 /* ADDRESS: GOLDDE 0x004b05e0 */
-int hst_HandleKillPlayer(char* record, int index)
+int hexc_KillPlayer(char* record, int index)
 {
 	char* p;
 
@@ -2697,7 +2697,7 @@ int hst_HandleKillPlayer(char* record, int index)
 /* ADDRESS: GOLDTL 0x004b0780 */
 /* ADDRESS: GOLDDETL 0x0049eaa0 */
 /* ADDRESS: GOLDDE 0x004b0640 */
-int hst_HandleStrafeHinrichtung(int* pairs, int idx, char* text)
+int hexc_StrafeHinrichtung(int* pairs, int idx, char* text)
 {
 	int n;
 	ENTITY_SLOT* e;
@@ -2781,7 +2781,7 @@ int hst_HandleStrafeHinrichtung(int* pairs, int idx, char* text)
 /* ADDRESS: GOLDTL 0x004b0a20 */
 /* ADDRESS: GOLDDETL 0x0049ed40 */
 /* ADDRESS: GOLDDE 0x004b08e0 */
-int hst_HandleStrafeKerker(int* record, int slot, char* arg)
+int hexc_StrafeKerker(int* record, int slot, char* arg)
 {
 	char c = 0;
 	char* e;
@@ -2807,7 +2807,7 @@ int hst_HandleStrafeKerker(int* record, int slot, char* arg)
 /* ADDRESS: GOLDDETL 0x0049edb0 */
 /* ADDRESS: GOLDDE 0x004b0950 */
 /* ADDRESS: GOLD 0x004b0950 */
-int hst_CmdAmtstraegerInventarPlus(int unused0, int unused1, char* arg)
+int hexc_AmtstraegerInventarPlus(int unused0, int unused1, char* arg)
 {
 	char* s;
 	int objId;
@@ -2843,7 +2843,7 @@ int hst_CmdAmtstraegerInventarPlus(int unused0, int unused1, char* arg)
 /* ADDRESS: GOLDDETL 0x0049ee50 */
 /* ADDRESS: GOLDDE 0x004b09f0 */
 /* ADDRESS: GOLD 0x004b09f0 */
-int hst_HandleGesetz(int unused1, int unused2, char* arg)
+int hexc_Gesetz(int unused1, int unused2, char* arg)
 {
 	int ids[2];
 	int i;
@@ -2895,7 +2895,7 @@ int hst_HandleGesetz(int unused1, int unused2, char* arg)
 /* ADDRESS: GOLDDETL 0x0049efb0 */
 /* ADDRESS: GOLDDE 0x004b0b50 */
 /* ADDRESS: GOLD 0x004b0b50 */
-int hst_HandleGesetzRel(int unused1, int unused2, char* text)
+int hexc_GesetzRel(int unused1, int unused2, char* text)
 {
 	int ids[2];
 	int i;
@@ -2959,7 +2959,7 @@ int hst_HandleGesetzRel(int unused1, int unused2, char* text)
 /* ADDRESS: GOLDTL 0x004b0e80 */
 /* ADDRESS: GOLDDETL 0x0049f1a0 */
 /* ADDRESS: GOLDDE 0x004b0d40 */
-int hst_HandleFaithChange(int unused_arg1, int unused_arg2, char* argumentText)
+int hexc_Glaubenwechsel(int unused_arg1, int unused_arg2, char* argumentText)
 {
 	char message_bytes[0xf8];
 	char denomination_names[2][16] = {"KATHOLISCH", "EVANGELISCH"};
@@ -3060,7 +3060,7 @@ int hst_HandleFaithChange(int unused_arg1, int unused_arg2, char* argumentText)
 /* ADDRESS: GOLDDE 0x004b0fd0 */
 /* ADDRESS: GOLD 0x004b0fd0 */
 /* ADDRESS: GOLDTL 0x004b1110 */
-int hst_HandleAufruhr(void)
+int hexc_Aufruhr(void)
 {
 	char msg[0xf8];
 
@@ -3081,7 +3081,7 @@ int hst_HandleAufruhr(void)
 /* ADDRESS: GOLDTL 0x004b11a0 */
 /* ADDRESS: GOLDDETL 0x0049f4c0 */
 /* ADDRESS: GOLDDE 0x004b1060 */
-int hst_HandleGildensitzeBrach(int unused1, int unused2, char* arg)
+int hexc_GildensitzeBrach(int unused1, int unused2, char* arg)
 {
 	struct slot_4b11a0 s;
 	char m[0xf8];
@@ -3119,7 +3119,7 @@ int hst_HandleGildensitzeBrach(int unused1, int unused2, char* arg)
 /* ADDRESS: GOLDDETL 0x0049f640 */
 /* ADDRESS: GOLD 0x004b11e0 */
 /* ADDRESS: GOLDDE 0x004b11e0 */
-int hst_AdjustMarketCategoryPrices(int unused1, int unused2, char* argumentText)
+int hexc_Nachfrage(int unused1, int unused2, char* argumentText)
 {
 	float f;
 	float factor;
@@ -3243,7 +3243,7 @@ int hst_AdjustMarketCategoryPrices(int unused1, int unused2, char* argumentText)
 /* ADDRESS: GOLDDETL 0x0049fa60 */
 /* ADDRESS: GOLDDE 0x004b1600 */
 /* ADDRESS: GOLD 0x004b1600 */
-int hst_HandleMercenaryPlunder(void)
+int hexc_SoeldnerPluendern(void)
 {
 	char msg[0xf8];
 	GAME_TIMESTAMP stamp;
@@ -3285,7 +3285,7 @@ int hst_HandleMercenaryPlunder(void)
 /* ADDRESS: GOLDDE 0x004b16e0 */
 /* ADDRESS: GOLD 0x004b16e0 */
 /* ADDRESS: GOLDTL 0x004b1820 */
-int hst_CmdSoeldnerMarodieren(void)
+int hexc_SoeldnerMarodieren(void)
 {
 	GAME_TIMESTAMP st;
 	char m[0xf8];
@@ -3315,7 +3315,7 @@ int hst_CmdSoeldnerMarodieren(void)
 /* ADDRESS: GOLDTL 0x004b1900 */
 /* ADDRESS: GOLDDETL 0x0049fc20 */
 /* ADDRESS: GOLDDE 0x004b17c0 */
-int hst_CmdFernhandelRaubritter(int unused1, int unused2, char* s)
+int hexc_FernhandelRaubritter(int unused1, int unused2, char* s)
 {
 	char msg[0xf8];
 	char c;
@@ -3604,7 +3604,7 @@ int hst_TriggerDueEvent(void)
 /* ADDRESS: GOLDDE 0x004b1bd0 */
 /* ADDRESS: GOLD 0x004b1bd0 */
 /* ADDRESS: GOLDTL 0x004b1d10 */
-int gm_ParsePlagueCommand(int unused1, int unused2, char* s)
+int hexc_Pest(int unused1, int unused2, char* s)
 {
 	char buf[0xf8];
 	int v;
@@ -3633,7 +3633,7 @@ int gm_ParsePlagueCommand(int unused1, int unused2, char* s)
 /* ADDRESS: GOLDDE 0x004b1c90 */
 /* ADDRESS: GOLD 0x004b1c90 */
 /* ADDRESS: GOLDTL 0x004b1dd0 */
-int hst_CmdInventarPlus(char* tbl, int idx, char* arg)
+int hexc_InventarPlus(char* tbl, int idx, char* arg)
 {
 	ENTITY_SLOT* e;
 	char* s;

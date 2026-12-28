@@ -5,7 +5,7 @@
     "reason": "Creates a text element through d2_ShowTxt, clears its value, sets the wrap width and font; no state is kept."
   },
   {
-    "functions": ["d2_ShutdownOverlayState"],
+    "functions": ["io_Close"],
     "verdict": "stateless",
     "reason": "Shutdown cleanup: releases the cursor surface and the three overlay texture slots plus the large one and resets their keys to -1; no machine tracks these slots."
   },
@@ -122,7 +122,7 @@
     "reason": "Replaces a control's image, dropping the old resource refcount and taking one on the new resource for kinds below 0x40, and resets its size and clip fields."
   },
   {
-    "functions": ["d2_AllocHudRectSlot", "d2_FreeHudRectSlot"],
+    "functions": ["io_OpenMouseWatch", "io_CloseMouseWatch"],
     "verdict": "machine",
     "machine": "ui-d2-hud-rect-slots"
   },

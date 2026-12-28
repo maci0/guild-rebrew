@@ -296,7 +296,7 @@ instruction, and edition differences.
 
 ### [Countdown action, kind 0x80](machines/actions/action-countdown.md)
 
-- The counter is the number of days the guild seats lie fallow. The only creator is hst_HandleGildensitzeBrach (history command GILDENSITZE_BRACH with a '-' argument, RELOC): it removes the holders of the four Zunft offices 0x1e to 0x21 and requests a kind 0x80 record owned by the town with +0xac = 4, due today at 8:00 (hst_HandleGildensitzeBrach:7-31). The readers only test whether such a record exists: the office reconcile pass skips amt_calc_zuenfte for the four guild kinds while it lives (amt_UpdateAllOffices:78, amt_UpdateAllOffices:78), while amt_CheckZunftTaxLaw runs amt_calc_zuenfte for them and returns 0 when such a record exists (amt_CheckZunftTaxLaw:6).
+- The counter is the number of days the guild seats lie fallow. The only creator is hexc_GildensitzeBrach (history command GILDENSITZE_BRACH with a '-' argument, RELOC): it removes the holders of the four Zunft offices 0x1e to 0x21 and requests a kind 0x80 record owned by the town with +0xac = 4, due today at 8:00 (hexc_GildensitzeBrach:7-31). The readers only test whether such a record exists: the office reconcile pass skips amt_calc_zuenfte for the four guild kinds while it lives (amt_UpdateAllOffices:78, amt_UpdateAllOffices:78), while amt_CheckZunftTaxLaw runs amt_calc_zuenfte for them and returns 0 when such a record exists (amt_CheckZunftTaxLaw:6).
 - The handler does not test pending_command_id.
 - GOLD 0x00552770 and GOLDDETL 0x00540b50 are the same function (119 bytes each).
 
@@ -4389,7 +4389,7 @@ instruction, and edition differences.
 - The handler table (GOLDTL 0x00680798, 27 pointers) was read from the binary and matched to function names.
 - Names are compared by prefix in table order. VERMOEGEN_STEUER stands before VERMOEGEN, so it is found. GESETZ stands before GESETZ_REL, so the word GESETZ_REL-... matches GESETZ first, whose handler rejects it because the next character is not a dash. STRAFE_KERKER and AMTSTRAEGER_INVENTAR_PLUS are not affected.
 - The event kinds 0x7d, 0x7f, 0x80 and 0x81 have no entry in the 115 entry name table he_ActionNames. he_RegisterEventHandlers:256-280 (GOLDTL 0x0055b3e0, RELOC) registers them as kind 125 he_InitOfficeAudit/he_RunOfficeAudit (machine action-office-audit, the variant byte +0x36 is the audit kind), kind 127 he_AllocAction0x7f/he_RunAction0x7f (action-0x7f-offer), kind 128 he_StartCountdownAction/he_RunCountdownAction (action-countdown) and kind 129 he_StartSideChange/he_RunSideChange (he-run-side-change). cm_ExCreateEvent (0x004c9160) passes the request to he_CreateEventFromRequest (0x00545fe0), which indexes these tables with byte +4.
-- hst_HandleStadtkasse is not this command: it fills the STADTKASSE placeholder in texts (see history-context-dispatch).
+- hchk_Stadtkasse is not this command: it fills the STADTKASSE placeholder in texts (see history-context-dispatch).
 - This machine has 30 states because the table has 27 handlers.
 - A word without the _USE tag at characters 1 to 4 is compared from its third character on (start = buf + 2) and gets slot 8; a tagged word is compared from its ninth character (hst_ParseCommandline_1st_Pass:132).
 
@@ -4406,7 +4406,7 @@ instruction, and edition differences.
 ### [Chronicle execution](machines/events/history-execution-command.md)
 
 - SHAUFEN is the spelling in the program (short for Scheiterhaufen).
-- The handler adds 0x18 hours with gm_AddTime(&when, 0x18, 0, 0) and then sets the hour to 10 (hst_HandleStrafeHinrichtung:73-74, GOLDTL 0x004b0780, RELOC). The second argument of gm_AddTime (GOLDTL 0x00500bb0, EXACT) is hours, and 24 hours roll the day forward by one, so the execution is due at 10:00 on the next day.
+- The handler adds 0x18 hours with gm_AddTime(&when, 0x18, 0, 0) and then sets the hour to 10 (hexc_StrafeHinrichtung:73-74, GOLDTL 0x004b0780, RELOC). The second argument of gm_AddTime (GOLDTL 0x00500bb0, EXACT) is hours, and 24 hours roll the day forward by one, so the execution is due at 10:00 on the next day.
 
 ### [Chronicle gain or loss of a person](machines/events/history-signed-person-command.md)
 
@@ -4443,15 +4443,15 @@ instruction, and edition differences.
 ### [One of the five richest](machines/events/history-top-five-pick.md)
 
 - The draw always uses five places. With fewer than five candidates an empty place (index 0xffff) can be drawn, which addresses a record far outside the people table. The code has no check for it.
-- hst_HandleRndReich has the option digit 0 any, 1 computer characters, 2 players; a missing or out of range digit selects 1 (hst_HandleRndReich:80-82). hst_HandleRndHandelsherr only accepts professions 0x13 to 0x45 without 0x1f to 0x21, 0x28 to 0x2d and 0x34 to 0x39.
+- hchk_RndReich has the option digit 0 any, 1 computer characters, 2 players; a missing or out of range digit selects 1 (hchk_RndReich:80-82). hchk_RndHandelsherr only accepts professions 0x13 to 0x45 without 0x1f to 0x21, 0x28 to 0x2d and 0x34 to 0x39.
 
 ### [Random office holder or cleric](machines/events/history-random-person.md)
 
-- Line references point at hst_HandleRndGildenmeister; the other four handlers repeat the same search with another test.
+- Line references point at hchk_RndGildenmeister; the other four handlers repeat the same search with another test.
 - Tests: guild master office field +0x169 in 0x1e to 0x21; office holders field +0x166 above 0 and not 0xf, 0x15 or 0x1a, plus sex 1 (Amtstraegerin) or 0 (Amtstraeger); church professions class 0xd to 0x12.
-- hst_HandleRndGildenmeister does not test whether the person is already in a group; the other four handlers do.
-- hst_HandleRndAmtsperson returns 0 for mode 2; the other four handlers search for mode 2 as for a pick without remembering.
-- For _USE, hst_HandleRndKirchenberuf only checks that the remembered person is still active, not that he still has a church profession (hst_HandleRndKirchenberuf:60); the others test the office byte (+0x169 or +0x166).
+- hchk_RndGildenmeister does not test whether the person is already in a group; the other four handlers do.
+- hchk_RndAmtsperson returns 0 for mode 2; the other four handlers search for mode 2 as for a pick without remembering.
+- For _USE, hchk_RndKirchenberuf only checks that the remembered person is still active, not that he still has a church profession (hchk_RndKirchenberuf:60); the others test the office byte (+0x169 or +0x166).
 
 ### [Script call frame stack](machines/events/script-call-frame-stack.md)
 
@@ -4892,7 +4892,7 @@ instruction, and edition differences.
 - All four clients record the crime through gm_TryRecordCrime.
 - The command queue is flushed whenever more than 64 commands are queued (gm_ApplyFaithLaw:41,91).
 - The comment above the function in the C file describes an object animation tick and does not match the code.
-- Faith byte +0xc value 0 is Catholic and 1 Protestant: gm_CreateReligiousJudges (GoldTL 0x005117e0, RELOC) writes 0 into +0xc of gm_RichterKatholisch and 1 into gm_RichterEvangelisch (gm_CreateReligiousJudges:19-25). The church debug command agrees: -KATHOLISCH counts the people of faith 1 as the ones to convert (hst_HandleFaithChange:4-23).
+- Faith byte +0xc value 0 is Catholic and 1 Protestant: gm_CreateReligiousJudges (GoldTL 0x005117e0, RELOC) writes 0 into +0xc of gm_RichterKatholisch and 1 into gm_RichterEvangelisch (gm_CreateReligiousJudges:19-25). The church debug command agrees: -KATHOLISCH counts the people of faith 1 as the ones to convert (hexc_Glaubenwechsel:4-23).
 
 ### [Fights and movement](machines/game-rules/map-game-rules-combat.md)
 
@@ -6643,7 +6643,7 @@ instruction, and edition differences.
 - d2_DrawCursorAndCounters draws up to 6 held slots in rows of 3 beside the cursor, skipping it all while d2_SuppressOverlay is set.
 - Which callers own which keys (goods ids, worker ids) is not modelled here; see the dialog machines that test CountDisplayCounters, such as ui-d2-equipment-dialog.
 - ResetDisplayCounters: GOLD 0x00476c60, GOLDDE 0x00476c70, GOLDTL 0x004737c0 and GOLDDETL 0x004664c0.
-- d2_InitOverlayState:44 also clears all slots at overlay start.
+- io_Open:44 also clears all slots at overlay start.
 
 ### [Dependency diagram node state](machines/ui/ui-d2-dependency-node-state.md)
 
@@ -7030,7 +7030,7 @@ instruction, and edition differences.
 ### [Held right button hover latch](machines/ui/ui-d2-hover-latch.md)
 
 - io_MiddleButtonHeld is misnamed: ctr_MouseButtonEvent sets this flag (input state index 10) when the right button (index 9) stays down for more than 0xf ticks or moves more than 3 pixels.
-- d2_HoverStartTime (0x0100f1c8) records when the latch was last dropped. It has two writes in d2_UpdateMouseHoverAndScroll (0x00473b7f, 0x00473beb) and no read anywhere in GoldTL, so it has no effect.
+- d2_HoverStartTime (0x0100f1c8) records when the latch was last dropped. It has two writes in io_WindowHandler (0x00473b7f, 0x00473beb) and no read anywhere in GoldTL, so it has no effect.
 
 ### [Hide and restore the controls of open forms](machines/ui/ui-d2-dialog-controls-mark.md)
 
@@ -7081,7 +7081,7 @@ instruction, and edition differences.
 
 - Slot 0 is never handed out: the first allocation returns 1.
 - d2_ProcessMouseInput:134 hit-tests only slots 0..31, so slots 32..0x40 accepted by the allocator are never reported as hovered or pressed.
-- The allocator writes the new count into sv_ActiveSceneDialogId (d2_AllocHudRectSlot:12). What that global means here is not established.
+- The allocator writes the new count into sv_ActiveSceneDialogId (io_OpenMouseWatch:12). What that global means here is not established.
 
 ### [HUD visibility switch](machines/ui/ui-d2-hud-visible-flag.md)
 
@@ -7936,7 +7936,7 @@ instruction, and edition differences.
 - Element resolution (0x0059075e to 0x00590883): the control's associated object pointer (+0x2f0) is classified by address range: 0x7f4ca0 to 0x85a09f person (dropped when its first word is 0xffff), the Gebaeude instance block (0xa900 bytes, type byte below 0x58), the Gebaeude prototype block (0xca78 bytes, index = offset / 0x24d), the Objekt instance block (0x14f218 bytes, type word below 0x2dc) and the Objekt prototype block (0xb9dc bytes, index = offset / 0x41). Without a pointer the hover id range decides.
 - Item tooltips: prototype kind bytes 0x20, 0x17, 0x25 and 0x27 use d2_ShowObjectTooltip, all others d2_OpenObjektUpgradeTooltip (0x005908e7).
 - The close path at 0x005906b7 calls d2_DestroyForm even when the form id is already -1 (hover ended while no form was open but 0x6a99ec was still set).
-- Mouse hover code outside this file (d2_UpdateMouseHoverAndScroll and others) writes d2_HoverLatchedFlag.
+- Mouse hover code outside this file (io_WindowHandler and others) writes d2_HoverLatchedFlag.
 - GOLD calls d2_CreatePersonTooltip instead of d2_ShowPersonTooltip and uses a 684 byte form stride (700 on GOLDTL and GOLDDETL).
 - The code name io_MiddleButtonHeld is misleading: ctr_MouseButtonEvent sets it when the right button stays down for more than 0xf ticks or moves more than 3 pixels.
 

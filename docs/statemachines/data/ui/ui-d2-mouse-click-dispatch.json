@@ -121,7 +121,7 @@
       "calls": [
         "d2_HitTestGui",
         "d2_UpdateSelectedControl",
-        "d2_UpdateMouseHoverAndScroll"
+        "io_WindowHandler"
       ],
       "doc": "A new frame starts. The cursor position is tested against all controls and the child index inside the hit window is looked up.",
       "src": "0x00474e80"

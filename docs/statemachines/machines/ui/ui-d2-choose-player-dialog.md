@@ -70,7 +70,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not open | open |  | 0 First name | The game calls the function, which starts this dialog. | `ret = 0` | `GetPrivateProfileStringA` `GetPrivateProfileIntA` `d2_LoadForm` `d2_CreateButtonRow` `d2_CreateRadioGroup` `d2_ResetSelectionAndInput` | `0x0053d490` |
-| 1 | 0 First name | key-enter |  | 1 Family name | The player confirms the first name and goes on to the family name. The edit text is copied to d2_PlayerFirstName and the scancode is cleared. |  | `d2_GetControlValue` `d2_SelectControl` | `0x0053d8d0` |
+| 1 | 0 First name | key-enter |  | 1 Family name | The player confirms the first name and goes on to the family name. The edit text is copied to d2_PlayerFirstName and the scancode is cleared. |  | `d2_GetControlValue` `io_SetCurrentInput` | `0x0053d8d0` |
 | 2 | 1 Family name | key-enter |  | 2 Gender | The player confirms the family name and goes on to the gender. The edit text is copied to d2_PlayerFamilyName and the scancode is cleared. |  | `d2_GetControlValue` | `0x0053d90c` |
 | 3 | 2 Gender | click-first |  | 3 Faith | The player picks the first gender button. | `gender = 0` |  | `0x0053d979` |
 | 4 | 2 Gender | click-second |  | 3 Faith | The player picks the second gender button. | `gender = 1` |  | `0x0053d992` |

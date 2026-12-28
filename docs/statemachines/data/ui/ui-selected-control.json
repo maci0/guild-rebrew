@@ -233,7 +233,7 @@
       ],
       "calls": [
         "d2_UpdateSelectedControlDrag",
-        "d2_UpdateSpinValue"
+        "io_GetDigitInputValue"
       ],
       "doc": "Drag continues. d2_UpdateSelectedControlDrag returns 1 while the button is held and the value is not -1, and the function returns 1 before the cycle and tooltip code.",
       "src": "0x00474c2d"
@@ -287,7 +287,7 @@
       ],
       "calls": [
         "d2_GetValueStep",
-        "d2_UpdateSpinValue"
+        "io_GetDigitInputValue"
       ],
       "doc": "Button held on a selected spin field: d2_UpdateSelectedControlDrag starts the drag, saves the mouse bounds and the start value, and the function returns 1.",
       "src": "d2_UpdateSelectedControlDrag:20"

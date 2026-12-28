@@ -65,7 +65,7 @@ stateDiagram-v2
 | 6 | 3D engine started | automatic | `windowed == 0` | Mouse set up | Full screen: the mouse is opened with mode value 1 and sensitivity 0x50. | `mouse_mode = 1` | `ctr_Init` `ctr_SetMouseSpeed` | `main_CreateGameWindowAndDevice:108` |
 | 7 | 3D engine started | automatic |  | Mouse set up | Windowed: the mouse is opened with mode value 6, so other windows keep working. | `mouse_mode = 6` | `ctr_Init` | `main_CreateGameWindowAndDevice:112` |
 | 8 | Mouse set up | automatic | `!d2_ok` | Setup failed | The interface graphics cannot be opened. The function returns 0. |  | `gm_ApplyGameSettings` `d3_ApplyGraphicsOptions` `d2_Open` | `main_CreateGameWindowAndDevice:124` |
-| 9 | Mouse set up | automatic |  | Interface open | The interface is open for the language folder named in the INI file. Mouse limits are the viewport width minus 8 and the screen height. | `ret = 1` | `gm_ApplyGameSettings` `d3_ApplyGraphicsOptions` `d2_Open` `d2_InitOverlayState` `main_PumpWindowMessages` | `main_CreateGameWindowAndDevice:126` |
+| 9 | Mouse set up | automatic |  | Interface open | The interface is open for the language folder named in the INI file. Mouse limits are the viewport width minus 8 and the screen height. | `ret = 1` | `gm_ApplyGameSettings` `d3_ApplyGraphicsOptions` `d2_Open` `io_Open` `main_PumpWindowMessages` | `main_CreateGameWindowAndDevice:126` |
 
 ## Events
 

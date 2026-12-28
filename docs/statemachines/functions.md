@@ -867,8 +867,6 @@ Game functions cited as the source of a machine.
 | `d2_AddDisplayCounter` | [Trade and inventory dialogs](machines/ui/map-ui-goods.md) | source | EXACT |
 | `d2_AddDisplayCounter` | [User interface overview](machines/ui/ui-overview.md) | source | EXACT |
 | `d2_AddRefcount` | [2D resource reference count](machines/ui/ui-d2-resource-refcount.md) | source | EXACT |
-| `d2_AllocHudRectSlot` | [HUD click rectangle slots](machines/ui/ui-d2-hud-rect-slots.md) | source | EXACT |
-| `d2_AllocHudRectSlot` | [Town view and HUD](machines/ui/map-ui-hud.md) | source | EXACT |
 | `d2_AppendShapeNode` | [Shared texture surface reference count](machines/ui/ui-d2-texture-surface-refcount.md) | source | EXACT |
 | `d2_AppendShapeNode` | [Windows and controls](machines/ui/map-ui-widgets.md) | source | EXACT |
 | `d2_AttemptThiefRescue` | [Breakout attempt of the captive player](machines/ui/ui-d2-thief-rescue-attempt.md) | source | EXACT |
@@ -944,7 +942,6 @@ Game functions cited as the source of a machine.
 | `d2_FrameTimerCallback` | [Rendered frame counter](machines/ui/ui-d2-frame-rate-counter.md) | source | EXACT |
 | `d2_FrameTimerCallback` | [Surfaces, shapes and start-up](machines/ui/map-ui-drawing.md) | source | EXACT |
 | `d2_FreeAnimTrackList` | [2D resource cache entry](machines/ui/ui-d2-resource-cache.md) | source | EXACT |
-| `d2_FreeHudRectSlot` | [HUD click rectangle slots](machines/ui/ui-d2-hud-rect-slots.md) | source | EXACT |
 | `d2_GetResourceData` | [2D resource cache entry](machines/ui/ui-d2-resource-cache.md) | source | EXACT |
 | `d2_GetTutSubStepIndex` | [Tutorial lesson sub-step counter](machines/ui/ui-d2-tutorial-substep.md) | source | EXACT |
 | `d2_HandleEntityChooser` | [City map building chooser](machines/ui/ui-d2-entity-chooser.md) | source | EXACT |
@@ -958,7 +955,6 @@ Game functions cited as the source of a machine.
 | `d2_HandleSliderInput` | [Slider control input](machines/ui/ui-d2-slider-input.md) | source | EXACT |
 | `d2_HandleSliderInput` | [Windows and controls](machines/ui/map-ui-widgets.md) | source | EXACT |
 | `d2_HandleTextInput` | [Input field key handling](machines/ui/ui-d2-text-input-keys.md) | source | EXACT |
-| `d2_InitOverlayState` | [Mouse cursor shape bank](machines/ui/ui-d2-cursor-shape-bank.md) | source | EXACT |
 | `d2_InitPlayerBar` | [Player bar form for person pick dialogs](machines/ui/ui-d2-player-bar-form.md) | source | EXACT |
 | `d2_InitPlayerBar` | [Player bar open](machines/ui/ui-d2-player-bar-open.md) | source | EXACT |
 | `d2_InitPlayerBar` | [Town view and HUD](machines/ui/map-ui-hud.md) | source | EXACT |
@@ -1496,9 +1492,6 @@ Game functions cited as the source of a machine.
 | `d2_UpdateKanoneCamera` | [Kanone view pull-back key ramp](machines/ui/ui-d2-kanone-shift-ramp.md) | source | EXACT |
 | `d2_UpdateKanoneDialog` | [Kanone dialog control gates](machines/ui/ui-d2-kanone-dialog-controls.md) | source | EXACT |
 | `d2_UpdateKanoneDialog` | [Kanone view pull-back key ramp](machines/ui/ui-d2-kanone-shift-ramp.md) | source | EXACT |
-| `d2_UpdateMouseHoverAndScroll` | [Held right button hover latch](machines/ui/ui-d2-hover-latch.md) | source | EXACT |
-| `d2_UpdateMouseHoverAndScroll` | [Scroll arrows and mouse wheel](machines/ui/ui-d2-window-scroll-input.md) | source | EXACT |
-| `d2_UpdateMouseHoverAndScroll` | [Windows and controls](machines/ui/map-ui-widgets.md) | source | EXACT |
 | `d2_UpdatePagedPanel` | [Book style paged panel](machines/ui/ui-d2-paged-panel.md) | source | EXACT |
 | `d2_UpdatePagedPanel` | [Books and lists](machines/ui/map-ui-books.md) | source | EXACT |
 | `d2_UpdateProduktionPanels` | [Produktion panel elements](machines/ui/ui-d2-produktion-panel.md) | native | EXACT |
@@ -2276,7 +2269,6 @@ Game functions cited as the source of a machine.
 | `gm_Open` | [gm_Open load sequence](machines/game-core/gm-open-load-sequence.md) | source | EXACT |
 | `gm_Open` | [World records overview](machines/game-core/game-core-overview.md) | source | EXACT |
 | `gm_PackGameTime` | [Game clock and season](machines/game-core/gm-game-clock.md) | source | EXACT |
-| `gm_ParsePlagueCommand` | [Chronicle command line](machines/events/history-command-dispatch.md) | native | EXACT |
 | `gm_PrivilegeHandlers` | [Privileg handler dispatch](machines/game-rules/privilege-dispatch.md) | native | UNKNOWN |
 | `gm_RemoveLinkedNodeById` | [Objekt (object) record lifecycle](machines/game-core/gm-objekt-lifecycle.md) | source | EXACT |
 | `gm_RemoveObjectByType` | [Objekt (object) record lifecycle](machines/game-core/gm-objekt-lifecycle.md) | source | EXACT |
@@ -2422,6 +2414,28 @@ Game functions cited as the source of a machine.
 | `gv_UpdateGraveyardPlots` | [Grave plot upkeep decision](machines/crafts/graveyard-plot-round-update.md) | native | EXACT |
 | `gv_UpdateGraveyardPlots` | [Graveyard (Friedhof) plot upkeep pass](machines/crafts/graveyard-round-update.md) | native | EXACT |
 | `gv_UpdateGraveyardPlots` | [Graveyard upkeep command throttle](machines/crafts/graveyard-command-batch.md) | native | EXACT |
+| `hchk_BestesWirtshaus` | [Chronicle text placeholder](machines/events/history-context-dispatch.md) | source | EXACT |
+| `hchk_Bischof` | [Chronicle text placeholder](machines/events/history-context-dispatch.md) | source | EXACT |
+| `hchk_Buergermeister` | [Chronicle text placeholder](machines/events/history-context-dispatch.md) | source | EXACT |
+| `hchk_Geld` | [Chronicle text placeholder](machines/events/history-context-dispatch.md) | source | EXACT |
+| `hchk_ReichsterEinwohner` | [Chronicle text placeholder](machines/events/history-context-dispatch.md) | source | EXACT |
+| `hchk_RndAmtsperson` | [Chronicle text placeholder](machines/events/history-context-dispatch.md) | source | EXACT |
+| `hchk_RndAmtsperson` | [Random office holder or cleric](machines/events/history-random-person.md) | source | EXACT |
+| `hchk_RndAmtstraeger` | [Chronicle text placeholder](machines/events/history-context-dispatch.md) | source | EXACT |
+| `hchk_RndAmtstraeger` | [Random office holder or cleric](machines/events/history-random-person.md) | source | EXACT |
+| `hchk_RndAmtstraegerin` | [Chronicle text placeholder](machines/events/history-context-dispatch.md) | source | EXACT |
+| `hchk_RndAmtstraegerin` | [Random office holder or cleric](machines/events/history-random-person.md) | source | EXACT |
+| `hchk_RndGildenmeister` | [Chronicle text placeholder](machines/events/history-context-dispatch.md) | source | EXACT |
+| `hchk_RndGildenmeister` | [Random office holder or cleric](machines/events/history-random-person.md) | source | EXACT |
+| `hchk_RndHandelsherr` | [Chronicle text placeholder](machines/events/history-context-dispatch.md) | source | EXACT |
+| `hchk_RndHandelsherr` | [One of the five richest](machines/events/history-top-five-pick.md) | source | EXACT |
+| `hchk_RndKirchenberuf` | [Chronicle text placeholder](machines/events/history-context-dispatch.md) | source | EXACT |
+| `hchk_RndKirchenberuf` | [Random office holder or cleric](machines/events/history-random-person.md) | source | EXACT |
+| `hchk_RndNPCEinwohner` | [Chronicle text placeholder](machines/events/history-context-dispatch.md) | source | EXACT |
+| `hchk_RndReich` | [Chronicle text placeholder](machines/events/history-context-dispatch.md) | source | EXACT |
+| `hchk_RndReich` | [One of the five richest](machines/events/history-top-five-pick.md) | source | EXACT |
+| `hchk_RndSpieler` | [Chronicle text placeholder](machines/events/history-context-dispatch.md) | source | EXACT |
+| `hchk_Stadtkasse` | [Chronicle text placeholder](machines/events/history-context-dispatch.md) | source | EXACT |
 | `he_AbortActionIfFlag2` | [Geliebte (lover) relationship, kind 0x6f (HE_GELIEBTE)](machines/actions/action-0x6f-geliebte.md) | source | EXACT |
 | `he_AcceptDeathPactPayment` | [Pakt mit dem Tod (death pact) collector walk, action 0x8a](machines/actions/action-death-pact.md) | source | EXACT |
 | `he_AcceptDeathPactPayment` | [Pakt mit dem Tod (death pact) payment prompt, action 0x8b](machines/actions/action-death-pact-prompt.md) | source | EXACT |
@@ -2858,60 +2872,40 @@ Game functions cited as the source of a machine.
 | `he_UpdateFest` | [Fest (dinner party) action](machines/actions/he-update-fest.md) | source | EXACT |
 | `he_UpdateNecromancerFog` | [Necromancer fog effect keeper](machines/actions/he-update-necromancer-fog.md) | source | EXACT |
 | `he_UpdateTutorialEvent` | [Tutorial event action](machines/actions/he-update-tutorial-event.md) | source | EXACT |
+| `hexc_AmtstraegerInventarPlus` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
+| `hexc_AnsehenBeiAmtstraegern` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
+| `hexc_AnsehenBeiAmtstraegern` | [Chronicle gain or loss of a person](machines/events/history-signed-person-command.md) | source | EXACT |
+| `hexc_Aufruhr` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
+| `hexc_Aufstand` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
+| `hexc_BelagerungStart` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
+| `hexc_Brand` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
+| `hexc_FernhandelRaubritter` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
+| `hexc_Fest` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
+| `hexc_Gesetz` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
+| `hexc_Gesetz` | [Chronicle law change](machines/events/history-law-command.md) | source | EXACT |
+| `hexc_GesetzRel` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
+| `hexc_GesetzRel` | [Chronicle law change](machines/events/history-law-command.md) | source | EXACT |
+| `hexc_GildensitzeBrach` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
+| `hexc_Glaubenwechsel` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
+| `hexc_InventarPlus` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
+| `hexc_KillPlayer` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
+| `hexc_Nachfrage` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
+| `hexc_Nachfrage` | [Chronicle demand change](machines/events/history-demand-command.md) | source | EXACT |
+| `hexc_Pest` | [Chronicle command line](machines/events/history-command-dispatch.md) | native | EXACT |
+| `hexc_SoeldnerMarodieren` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
+| `hexc_SoeldnerPluendern` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
+| `hexc_SoeldnerPluendern` | [Mercenary plunder action, kind 0x57](machines/actions/action-0x57-soeldner-pluendern.md) | source | EXACT |
+| `hexc_Stadtkasse` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
+| `hexc_StrafeHinrichtung` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
+| `hexc_StrafeHinrichtung` | [Chronicle execution](machines/events/history-execution-command.md) | source | EXACT |
+| `hexc_StrafeKerker` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
+| `hexc_Vermoegen` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
+| `hexc_Vermoegen` | [Chronicle gain or loss of a person](machines/events/history-signed-person-command.md) | source | EXACT |
+| `hexc_VermoegenSteuer` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
+| `hexc_Wirbelsturm` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
 | `hp_LookupProdEntry` | [Workshop production share update](machines/runtime/runtime-hp-prod-share-normalize.md) | source | EXACT |
 | `hp_UpdateProdSetting` | [Runtime services overview](machines/runtime/runtime-overview.md) | source | EXACT |
 | `hp_UpdateProdSetting` | [Workshop production share update](machines/runtime/runtime-hp-prod-share-normalize.md) | source | EXACT |
-| `hst_AdjustMarketCategoryPrices` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
-| `hst_AdjustMarketCategoryPrices` | [Chronicle demand change](machines/events/history-demand-command.md) | source | EXACT |
-| `hst_CmdAmtstraegerInventarPlus` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
-| `hst_CmdBrand` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
-| `hst_CmdFernhandelRaubritter` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
-| `hst_CmdInventarPlus` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
-| `hst_CmdSoeldnerMarodieren` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
-| `hst_CmdStadtkasse` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
-| `hst_HandleAnsehenBeiAmtstraegern` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
-| `hst_HandleAnsehenBeiAmtstraegern` | [Chronicle gain or loss of a person](machines/events/history-signed-person-command.md) | source | EXACT |
-| `hst_HandleAufruhr` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
-| `hst_HandleAufstand` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
-| `hst_HandleBelagerungStart` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
-| `hst_HandleBestesWirtshaus` | [Chronicle text placeholder](machines/events/history-context-dispatch.md) | source | EXACT |
-| `hst_HandleBischof` | [Chronicle text placeholder](machines/events/history-context-dispatch.md) | source | EXACT |
-| `hst_HandleBuergermeister` | [Chronicle text placeholder](machines/events/history-context-dispatch.md) | source | EXACT |
-| `hst_HandleFaithChange` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
-| `hst_HandleFest` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
-| `hst_HandleGeld` | [Chronicle text placeholder](machines/events/history-context-dispatch.md) | source | EXACT |
-| `hst_HandleGesetz` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
-| `hst_HandleGesetz` | [Chronicle law change](machines/events/history-law-command.md) | source | EXACT |
-| `hst_HandleGesetzRel` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
-| `hst_HandleGesetzRel` | [Chronicle law change](machines/events/history-law-command.md) | source | EXACT |
-| `hst_HandleGildensitzeBrach` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
-| `hst_HandleKillPlayer` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
-| `hst_HandleMercenaryPlunder` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
-| `hst_HandleMercenaryPlunder` | [Mercenary plunder action, kind 0x57](machines/actions/action-0x57-soeldner-pluendern.md) | source | EXACT |
-| `hst_HandleRndAmtsperson` | [Chronicle text placeholder](machines/events/history-context-dispatch.md) | source | EXACT |
-| `hst_HandleRndAmtsperson` | [Random office holder or cleric](machines/events/history-random-person.md) | source | EXACT |
-| `hst_HandleRndAmtstraeger` | [Chronicle text placeholder](machines/events/history-context-dispatch.md) | source | EXACT |
-| `hst_HandleRndAmtstraeger` | [Random office holder or cleric](machines/events/history-random-person.md) | source | EXACT |
-| `hst_HandleRndAmtstraegerin` | [Chronicle text placeholder](machines/events/history-context-dispatch.md) | source | EXACT |
-| `hst_HandleRndAmtstraegerin` | [Random office holder or cleric](machines/events/history-random-person.md) | source | EXACT |
-| `hst_HandleRndGildenmeister` | [Chronicle text placeholder](machines/events/history-context-dispatch.md) | source | EXACT |
-| `hst_HandleRndGildenmeister` | [Random office holder or cleric](machines/events/history-random-person.md) | source | EXACT |
-| `hst_HandleRndHandelsherr` | [Chronicle text placeholder](machines/events/history-context-dispatch.md) | source | EXACT |
-| `hst_HandleRndHandelsherr` | [One of the five richest](machines/events/history-top-five-pick.md) | source | EXACT |
-| `hst_HandleRndKirchenberuf` | [Chronicle text placeholder](machines/events/history-context-dispatch.md) | source | EXACT |
-| `hst_HandleRndKirchenberuf` | [Random office holder or cleric](machines/events/history-random-person.md) | source | EXACT |
-| `hst_HandleRndNpcEinwohner` | [Chronicle text placeholder](machines/events/history-context-dispatch.md) | source | EXACT |
-| `hst_HandleRndReich` | [Chronicle text placeholder](machines/events/history-context-dispatch.md) | source | EXACT |
-| `hst_HandleRndReich` | [One of the five richest](machines/events/history-top-five-pick.md) | source | EXACT |
-| `hst_HandleRndSpieler` | [Chronicle text placeholder](machines/events/history-context-dispatch.md) | source | EXACT |
-| `hst_HandleStadtkasse` | [Chronicle text placeholder](machines/events/history-context-dispatch.md) | source | EXACT |
-| `hst_HandleStrafeHinrichtung` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
-| `hst_HandleStrafeHinrichtung` | [Chronicle execution](machines/events/history-execution-command.md) | source | EXACT |
-| `hst_HandleStrafeKerker` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
-| `hst_HandleVermoegen` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
-| `hst_HandleVermoegen` | [Chronicle gain or loss of a person](machines/events/history-signed-person-command.md) | source | EXACT |
-| `hst_HandleVermoegenSteuer` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
-| `hst_HandleWirbelsturm` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
 | `hst_LoadHistoryText` | [Event scripts overview](machines/events/events-overview.md) | source | EXACT |
 | `hst_LoadHistoryText` | [Town chronicle reader](machines/events/history-text-reader.md) | source | EXACT |
 | `hst_ParseCommandline_1st_Pass` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
@@ -2921,7 +2915,6 @@ Game functions cited as the source of a machine.
 | `hst_ParseTextPasses` | [Town chronicle reader](machines/events/history-text-reader.md) | source | EXACT |
 | `hst_ReadDueText` | [Town chronicle reader](machines/events/history-text-reader.md) | source | EXACT |
 | `hst_ReadNextChronicleEntry` | [Town chronicle reader](machines/events/history-text-reader.md) | native | EXACT |
-| `hst_SelectRichestPerson` | [Chronicle text placeholder](machines/events/history-context-dispatch.md) | source | EXACT |
 | `hst_SendPlayerRoundNotice` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
 | `hst_SetHistoryScrollModeFlag` | [Town chronicle reader](machines/events/history-text-reader.md) | source | EXACT |
 | `hst_TriggerDueEvent` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
@@ -2934,8 +2927,12 @@ Game functions cited as the source of a machine.
 | `init_SetPflanzenMap` | [Plant model load (init_SetPflanzenMap)](machines/plants/plant-model-select.md) | native | EXACT |
 | `InvalidateObject` | [Object world and camera matrix cache](machines/engine3d/d3-object-view-matrix-cache.md) | source | EXACT |
 | `io_AcquireKeyboard` | [DirectInput device setup and acquisition](machines/app/app-io-directinput-devices.md) | source | EXACT |
+| `io_CloseMouseWatch` | [HUD click rectangle slots](machines/ui/ui-d2-hud-rect-slots.md) | source | EXACT |
 | `io_CloseText` | [Text bank slot](machines/runtime/runtime-txt-text-bank-slot.md) | source | EXACT |
 | `io_FreeTextFile` | [Text bank slot](machines/runtime/runtime-txt-text-bank-slot.md) | source | EXACT |
+| `io_Open` | [Mouse cursor shape bank](machines/ui/ui-d2-cursor-shape-bank.md) | source | EXACT |
+| `io_OpenMouseWatch` | [HUD click rectangle slots](machines/ui/ui-d2-hud-rect-slots.md) | source | EXACT |
+| `io_OpenMouseWatch` | [Town view and HUD](machines/ui/map-ui-hud.md) | source | EXACT |
 | `io_PollDirectInputMouse` | [Per-frame input polling order](machines/app/app-io-input-frame-poll.md) | source | EXACT |
 | `io_ResetInputToCursor` | [Per-frame input polling order](machines/app/app-io-input-frame-poll.md) | source | EXACT |
 | `io_SetMessageFilterMask` | [Message filter mask bits](machines/ui/ui-d2-message-filter-mask.md) | source | EXACT |
@@ -2949,6 +2946,9 @@ Game functions cited as the source of a machine.
 | `io_Text` | [Dialog text directives (io_Text)](machines/app/app-io-append-text-directives.md) | native | EXACT |
 | `io_TextFake` | [Text placeholder expansion](machines/ui/ui-d2-placeholder-markup-dispatch.md) | native | EXACT |
 | `io_TextFake` | [Windows and controls](machines/ui/map-ui-widgets.md) | native | EXACT |
+| `io_WindowHandler` | [Held right button hover latch](machines/ui/ui-d2-hover-latch.md) | source | EXACT |
+| `io_WindowHandler` | [Scroll arrows and mouse wheel](machines/ui/ui-d2-window-scroll-input.md) | source | EXACT |
+| `io_WindowHandler` | [Windows and controls](machines/ui/map-ui-widgets.md) | source | EXACT |
 | `IsRandomSecondChoice` | [Computer decisions in court](machines/cutscenes/cut-prozess-ai-choice.md) | source | EXACT |
 | `lb_AppendChatLog` | [Lobby chat routing](machines/lobby/lb-route-command.md) | source | EXACT |
 | `lb_AppendChatLog` | [Network lobby chat log ring](machines/ui/ui-d2-lobby-chat-log.md) | source | EXACT |

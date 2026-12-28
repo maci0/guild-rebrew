@@ -283,7 +283,7 @@
         "gm_ApplyGameSettings",
         "d3_ApplyGraphicsOptions",
         "d2_Open",
-        "d2_InitOverlayState",
+        "io_Open",
         "main_PumpWindowMessages"
       ],
       "doc": "The interface is open for the language folder named in the INI file. Mouse limits are the viewport width minus 8 and the screen height.",

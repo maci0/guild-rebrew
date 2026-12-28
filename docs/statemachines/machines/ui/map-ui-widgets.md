@@ -224,7 +224,7 @@ stateDiagram-v2
 | `d2_LoadForm` | native disassembly | EXACT | GOLDTL `0x00470820` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
 | `d2_DestroyElement` | C source | EXACT | GOLDTL `0x0046b2b0` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
 | `d2_CreateWindow` | native disassembly | EXACT | GOLDTL `0x0046e940` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
-| `d2_UpdateMouseHoverAndScroll` | C source | EXACT | GOLDTL `0x00473b10` | [`d2_mouse.c`](../../../../src/Develop/Units/d2.v1/d2_mouse.c) |
+| `io_WindowHandler` | C source | EXACT | GOLDTL `0x00473b10` | [`d2_mouse.c`](../../../../src/Develop/Units/d2.v1/d2_mouse.c) |
 | `d2_MarkDialogFormControls` | C source | EXACT | GOLDTL `0x00533cf0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 | `d2_OpenInputIcon` | C source | EXACT | GOLDTL `0x00467240` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
 | `d2_ToggleMessageFilterFlag` | C source | EXACT | GOLDTL `0x0057df50` | [`message_filter.c`](../../../../src/Develop/DieGildeAddOn/messages/message_filter.c) |

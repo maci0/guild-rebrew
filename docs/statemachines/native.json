@@ -606,7 +606,7 @@
   "size": 1280,
   "verdict": "twin",
   "twin": "GOLDTL 0x004b1320",
-  "function": "hst_AdjustMarketCategoryPrices",
+  "function": "hexc_Nachfrage",
   "reason": "Same calls, constants and texts."
  },
  {

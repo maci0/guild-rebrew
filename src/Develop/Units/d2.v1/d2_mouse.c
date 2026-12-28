@@ -800,7 +800,7 @@ void d2_SetOverlayAnimation(int unused_arg, int resource_id)
 #ifdef REBREW_GOLD
 /* ADDRESS: GOLD 0x00476ff0 */
 /* ADDRESS: GOLDDE 0x00477000 */
-void d2_UpdateMouseHoverAndScroll(void)
+void io_WindowHandler(void)
 {
 	register int ay;
 	int sel;
@@ -897,7 +897,7 @@ done:
 
 #else
 /* ADDRESS: GOLDDETL 0x00466810 */
-void d2_UpdateMouseHoverAndScroll(void)
+void io_WindowHandler(void)
 {
 	int sel;
 	int btn;
@@ -996,7 +996,7 @@ done:
 /* ADDRESS: GOLDTL 0x00473df0 */
 /* ADDRESS: GOLDDETL 0x00466af0 */
 /* ADDRESS: GOLDDE 0x00477320 */
-void d2_InitOverlayState(void)
+void io_Open(void)
 {
 	TexDesc d;
 	int i;
@@ -1048,7 +1048,7 @@ void d2_InitOverlayState(void)
 /* ADDRESS: GOLDTL 0x00473ed0 */
 /* ADDRESS: GOLDDETL 0x00466bd0 */
 /* ADDRESS: GOLDDE 0x00477420 */
-void d2_ShutdownOverlayState(void)
+void io_Close(void)
 {
 	int i;
 
@@ -1073,7 +1073,7 @@ void d2_ShutdownOverlayState(void)
 /* ADDRESS: GOLDTL 0x00473f50 */
 /* ADDRESS: GOLDDETL 0x00466c50 */
 /* ADDRESS: GOLDDE 0x004774a0 */
-void d2_UpdateSpinValue(Spin* p, int start_value, int start_mouse_y, int current_mouse_y)
+void io_GetDigitInputValue(Spin* p, int start_value, int start_mouse_y, int current_mouse_y)
 {
 	int step;
 
@@ -1336,7 +1336,7 @@ void d2_HandleSliderDrag(void)
 		}
 		spin->pos = (d2_SliderDragStartValue - spin->min) * 4 / step + d2_SliderDragStartMouseY;
 	}
-	d2_UpdateSpinValue(
+	io_GetDigitInputValue(
 		(Spin*) ((D2_SLIDER_STATE*) tp_d2_SelectedControl),
 		d2_SliderDragStartValue,
 		d2_SliderDragStartMouseY,
@@ -1725,7 +1725,7 @@ int d2_UpdateSelectedControlDrag(void)
 		}
 		p->pos = (d2_SliderDragStartValue - p->min) * 4 / step + d2_SliderDragStartMouseY;
 	}
-	d2_UpdateSpinValue(
+	io_GetDigitInputValue(
 		(Spin*) (*(Spin_d2_UpdateSelectedControlDrag**) &tp_d2_SelectedControl),
 		d2_SliderDragStartValue,
 		d2_SliderDragStartMouseY,
@@ -1970,7 +1970,7 @@ handle_slider_and_tooltip:
 #ifdef REBREW_GOLD
 /* ADDRESS: GOLD 0x00478310 */
 /* ADDRESS: GOLDDE 0x00478320 */
-void d2_SelectControl(int slot)
+void io_SetCurrentInput(int slot)
 {
 	Item* it;
 	Item* cur;
@@ -2042,7 +2042,7 @@ void d2_SelectControl(int slot)
 /* Selects one GUI pool record */
 /* ADDRESS: GOLDTL 0x00474cf0 */
 /* ADDRESS: GOLDDETL 0x004679f0 */
-void d2_SelectControl(int slot)
+void io_SetCurrentInput(int slot)
 {
 	Item0474cf0* it;
 	Item0474cf0* p;
@@ -2174,7 +2174,7 @@ void d2_ProcessMouseInput(void)
 	else {
 		d2_mouse_TailRegistry.d2_HoveredWindow = -1;
 	}
-	d2_UpdateMouseHoverAndScroll();
+	io_WindowHandler();
 	if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x18)) != 0) {
 		ctrlId = d2_CurrentElementId;
 		if (d2_mouse_TailRegistry.d2_HoveredControlId != -1) {
@@ -2342,7 +2342,7 @@ void d2_DrawHoverText(int fontId)
 /* ADDRESS: GOLDTL 0x00475290 */
 /* ADDRESS: GOLDDETL 0x00467f40 */
 /* ADDRESS: GOLDDE 0x00478890 */
-int d2_AllocHudRectSlot(int a, int b, int c, int d, int e)
+int io_OpenMouseWatch(int a, int b, int c, int d, int e)
 {
 	int n;
 #ifdef REBREW_GOLD
@@ -2375,7 +2375,7 @@ int d2_AllocHudRectSlot(int a, int b, int c, int d, int e)
 /* ADDRESS: GOLDTL 0x004752e0 */
 /* ADDRESS: GOLDDETL 0x00467f90 */
 /* ADDRESS: GOLDDE 0x004788f0 */
-void d2_FreeHudRectSlot(int i)
+void io_CloseMouseWatch(int i)
 {
 	if (d2_mouse_TailRegistry.d2_HudRectSlotCount >= 1 && i >= 0) {
 #ifdef REBREW_GOLD

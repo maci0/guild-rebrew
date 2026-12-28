@@ -428,7 +428,7 @@ char d3_CreateGraphicsDevice(HWND, void*, unsigned char, unsigned char);
 void err_Inform(const char*);
 char d3_Init(void*, HWND, int);
 void ctr_Init(HWND, int, int);
-void d2_InitOverlayState(void);
+void io_Open(void);
 float eval_ObjektPreis2Credits(int, int);
 int main_PreloadSound(char*);
 void hmt_CreateBinaryFile(void);
@@ -831,7 +831,7 @@ void main_ShutdownSubsystems(void)
 {
 	main_WindowActivated = 0;
 	d2_SuppressOverlay = 1;
-	d2_ShutdownOverlayState();
+	io_Close();
 	io_SaveIniSettings();
 	vfs_ShutdownResources();
 	d3_SelectSceneContext(0, 1);
@@ -1430,7 +1430,7 @@ int main_CreateGameWindowAndDevice(int mode)
 				d2_PathTables.d2_MainHwnd = (int) main_GameWindow;
 				io_MouseRightBound = d2_ViewportWidth - 8;
 				io_MouseBottomBound = (*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight));
-				d2_InitOverlayState();
+				io_Open();
 				main_PumpWindowMessages();
 				return 1;
 			}
@@ -1571,7 +1571,7 @@ int main_CreateGameWindowAndDevice(int topmost)
 	d2_PathTables.d2_MainHwnd = (int) main_GameWindow;
 	io_MouseRightBound = d2_ViewportWidth - 8;
 	io_MouseBottomBound = (*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight));
-	d2_InitOverlayState();
+	io_Open();
 	main_PumpWindowMessages();
 	return 1;
 }
@@ -4889,10 +4889,10 @@ int d2_RunChoosePlayerDialog(int flags, int is_mission)
 				}
 			}
 			if (wizard_step == 0) {
-				d2_SelectControl(firstNameField);
+				io_SetCurrentInput(firstNameField);
 			}
 			else if (wizard_step == 1) {
-				d2_SelectControl(surnameField);
+				io_SetCurrentInput(surnameField);
 			}
 			redraw = 0;
 		}

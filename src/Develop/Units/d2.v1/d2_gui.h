@@ -265,7 +265,7 @@ void d2_OpenBeichteDialog(unsigned char* e);
 #endif
 int d2_ConfirmTextIdMessageBox(int arg, unsigned int flags);
 void d2_DrawLawCandidateStatus(int* o);
-void d2_SelectControl(int slot);
+void io_SetCurrentInput(int slot);
 void d2_SetBildArgument(int i, int v);
 
 #ifndef REBREW_SERVER
@@ -298,7 +298,7 @@ int d2_AddWindowImage(D2_GUI_COORD x, D2_GUI_COORD y, int image, int window_id, 
 int d2_AddWindowInputIcon(int x, int y, int width, int height, unsigned char flags, int win);
 void d2_AddWindowScrollButtons(int x, int y, int win, int target, int id);
 int d2_AllocGuiElement(void);
-int d2_AllocHudRectSlot(int a, int b, int c, int d, int e);
+int io_OpenMouseWatch(int a, int b, int c, int d, int e);
 int d2_AllocateElement(void);
 /* Text table names below are unused. Their number decides operand order in d2_CreateTutorialChapter2. */
 extern int d2_AlternLassenTitleTextId;
@@ -446,7 +446,7 @@ void d2_FormatWorkerFullName(void* record, void* output);
 extern char d2_FormsPath[256];
 void d2_FreeAllSprites(void);
 void d2_ClearAnimationSlot(int index);
-void d2_FreeHudRectSlot(int i);
+void io_CloseMouseWatch(int i);
 void d2_ReleaseOverlaySprite(void* node);
 void d2_FreeSpriteRemapLut(void);
 void d2_DestroyForm(int index);
@@ -471,7 +471,7 @@ void d2_InitCombatUnitCards(void);
 void d2_InitDefaultBookmarks(void);
 void d2_InitDefaultMenueProfile(void);
 void d2_InitNetLobbyButtons(void);
-void d2_InitOverlayState(void);
+void io_Open(void);
 void d2_InitWorkerOverlaySlots(char* window_context, char* building);
 int d2_IsTutorialActionAllowed(int mask);
 int d2_IsTutorialInactive(void);
@@ -722,7 +722,7 @@ void d2_ShowTutorialInlineForm(void);
 int d2_ShowTutorialPage(void);
 void d2_ShowTutorialStepMessage(void);
 void d2_ShowUseObjDialog(char* text);
-void d2_ShutdownOverlayState(void);
+void io_Close(void);
 void d2_ShutdownTutorial(void);
 void d2_StartGrabpflege(int a);
 int d2_StartLocalSessionSetup(void);
@@ -748,7 +748,7 @@ void d2_UpdateGauge(unsigned char* e, void* g, int full);
 void d2_UpdateHudVisibility(int show);
 void d2_UpdateKanoneCamera(char* o, float dt);
 void d2_UpdateMouseCursorOffset(void);
-void d2_UpdateMouseHoverAndScroll(void);
+void io_WindowHandler(void);
 int d2_UpdateProgressBar(int h, int total, int reset);
 void sv_HandleLoadingProgress(int phase, int cur, int max);
 int d2_UpdateRentGraveOptions(char* building, int unlockedCount, int unused, int* controlIds, int* selectedIndex);

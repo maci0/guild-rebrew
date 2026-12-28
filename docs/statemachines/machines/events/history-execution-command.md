@@ -44,10 +44,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Check the sentence | automatic | `!person_ok \|\| method > 3` | No execution | The sentence cannot be carried out. | returns `0` | `gm_LookupEntityRecordById` | `hst_HandleStrafeHinrichtung:22` |
-| 1 | Check the sentence | automatic |  | Gather participants | The method word is turned into the number the execution scene understands. | `code = method == 0 ? 3 : (method == 1 ? 0 : (method == 2 ? 2 : 4))` |  | `hst_HandleStrafeHinrichtung:42` |
-| 2 | Gather participants | automatic | `official_found` | Execution scheduled | The last office holder found in the list attends as the official and the execution is queued. | `count = min(4 + players, 16)`<br>returns `1` | `gm_AddTime` `cm_EnqueueStagedPacket` | `hst_HandleStrafeHinrichtung:70` |
-| 3 | Gather participants | automatic |  | Execution scheduled | No computer character holds an office, so the last entry of the list takes the official's place: the last player found, or the Protestant judge when no player was added, who then appears only once. | `count = min(4 + players, 16) - 1`<br>returns `1` | `gm_AddTime` `cm_EnqueueStagedPacket` | `hst_HandleStrafeHinrichtung:61` |
+| 0 | Check the sentence | automatic | `!person_ok \|\| method > 3` | No execution | The sentence cannot be carried out. | returns `0` | `gm_LookupEntityRecordById` | `hexc_StrafeHinrichtung:22` |
+| 1 | Check the sentence | automatic |  | Gather participants | The method word is turned into the number the execution scene understands. | `code = method == 0 ? 3 : (method == 1 ? 0 : (method == 2 ? 2 : 4))` |  | `hexc_StrafeHinrichtung:42` |
+| 2 | Gather participants | automatic | `official_found` | Execution scheduled | The last office holder found in the list attends as the official and the execution is queued. | `count = min(4 + players, 16)`<br>returns `1` | `gm_AddTime` `cm_EnqueueStagedPacket` | `hexc_StrafeHinrichtung:70` |
+| 3 | Gather participants | automatic |  | Execution scheduled | No computer character holds an office, so the last entry of the list takes the official's place: the last player found, or the Protestant judge when no player was added, who then appears only once. | `count = min(4 + players, 16) - 1`<br>returns `1` | `gm_AddTime` `cm_EnqueueStagedPacket` | `hexc_StrafeHinrichtung:61` |
 
 ## Variables
 
@@ -64,9 +64,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `hst_HandleStrafeHinrichtung` | C source | EXACT | GOLDTL `0x004b0780` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hexc_StrafeHinrichtung` | C source | EXACT | GOLDTL `0x004b0780` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
 
 ## Notes
 
 - SHAUFEN is the spelling in the program (short for Scheiterhaufen).
-- The handler adds 0x18 hours with gm_AddTime(&when, 0x18, 0, 0) and then sets the hour to 10 (hst_HandleStrafeHinrichtung:73-74, GOLDTL 0x004b0780, RELOC). The second argument of gm_AddTime (GOLDTL 0x00500bb0, EXACT) is hours, and 24 hours roll the day forward by one, so the execution is due at 10:00 on the next day.
+- The handler adds 0x18 hours with gm_AddTime(&when, 0x18, 0, 0) and then sets the hour to 10 (hexc_StrafeHinrichtung:73-74, GOLDTL 0x004b0780, RELOC). The second argument of gm_AddTime (GOLDTL 0x00500bb0, EXACT) is hours, and 24 hours roll the day forward by one, so the execution is due at 10:00 on the next day.

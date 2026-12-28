@@ -14,91 +14,91 @@
       "basis": "native"
     },
     {
-      "function": "hst_HandleBuergermeister",
+      "function": "hchk_Buergermeister",
       "module": "GOLDTL",
       "va": "0x004ae2a0",
       "basis": "source"
     },
     {
-      "function": "hst_HandleBischof",
+      "function": "hchk_Bischof",
       "module": "GOLDTL",
       "va": "0x004ae3c0",
       "basis": "source"
     },
     {
-      "function": "hst_HandleRndGildenmeister",
+      "function": "hchk_RndGildenmeister",
       "module": "GOLDTL",
       "va": "0x004ae4e0",
       "basis": "source"
     },
     {
-      "function": "hst_HandleRndAmtstraegerin",
+      "function": "hchk_RndAmtstraegerin",
       "module": "GOLDTL",
       "va": "0x004ae740",
       "basis": "source"
     },
     {
-      "function": "hst_HandleRndAmtstraeger",
+      "function": "hchk_RndAmtstraeger",
       "module": "GOLDTL",
       "va": "0x004aea40",
       "basis": "source"
     },
     {
-      "function": "hst_HandleRndAmtsperson",
+      "function": "hchk_RndAmtsperson",
       "module": "GOLDTL",
       "va": "0x004aed40",
       "basis": "source"
     },
     {
-      "function": "hst_SelectRichestPerson",
+      "function": "hchk_ReichsterEinwohner",
       "module": "GOLDTL",
       "va": "0x004af050",
       "basis": "source"
     },
     {
-      "function": "hst_HandleBestesWirtshaus",
+      "function": "hchk_BestesWirtshaus",
       "module": "GOLDTL",
       "va": "0x004af1d0",
       "basis": "source"
     },
     {
-      "function": "hst_HandleGeld",
+      "function": "hchk_Geld",
       "module": "GOLDTL",
       "va": "0x004af2f0",
       "basis": "source"
     },
     {
-      "function": "hst_HandleStadtkasse",
+      "function": "hchk_Stadtkasse",
       "module": "GOLDTL",
       "va": "0x004af400",
       "basis": "source"
     },
     {
-      "function": "hst_HandleRndKirchenberuf",
+      "function": "hchk_RndKirchenberuf",
       "module": "GOLDTL",
       "va": "0x004af530",
       "basis": "source"
     },
     {
-      "function": "hst_HandleRndReich",
+      "function": "hchk_RndReich",
       "module": "GOLDTL",
       "va": "0x004af800",
       "basis": "source"
     },
     {
-      "function": "hst_HandleRndNpcEinwohner",
+      "function": "hchk_RndNPCEinwohner",
       "module": "GOLDTL",
       "va": "0x004afa10",
       "basis": "source"
     },
     {
-      "function": "hst_HandleRndHandelsherr",
+      "function": "hchk_RndHandelsherr",
       "module": "GOLDTL",
       "va": "0x004afb60",
       "basis": "source"
     },
     {
-      "function": "hst_HandleRndSpieler",
+      "function": "hchk_RndSpieler",
       "module": "GOLDTL",
       "va": "0x004afd70",
       "basis": "source"
@@ -294,7 +294,7 @@
       "id": "rnd-npc-einwohner",
       "label": "RND_NPC_EINWOHNER",
       "value": "12",
-      "doc": "An inhabitant who is not yet in any group, optionally of a given sex. Despite the RND in the name the handler takes the first such slot in table order that also passes gm_IsLivingPersonKind0, with no random draw (hst_HandleRndNpcEinwohner).",
+      "doc": "An inhabitant who is not yet in any group, optionally of a given sex. Despite the RND in the name the handler takes the first such slot in table order that also passes gm_IsLivingPersonKind0, with no random draw (hchk_RndNPCEinwohner).",
       "kind": "choice"
     },
     {
@@ -364,150 +364,150 @@
       "to": "buergermeister",
       "guard": "token == 0",
       "calls": [
-        "hst_HandleBuergermeister"
+        "hchk_Buergermeister"
       ],
       "doc": "The placeholder BUERGERMEISTER asks its handler for a pick.",
-      "src": "hst_HandleBuergermeister:1"
+      "src": "hchk_Buergermeister:1"
     },
     {
       "from": "route",
       "to": "bischof",
       "guard": "token == 1",
       "calls": [
-        "hst_HandleBischof"
+        "hchk_Bischof"
       ],
       "doc": "The placeholder BISCHOF asks its handler for a pick.",
-      "src": "hst_HandleBischof:1"
+      "src": "hchk_Bischof:1"
     },
     {
       "from": "route",
       "to": "rnd-gildenmeister",
       "guard": "token == 2",
       "calls": [
-        "hst_HandleRndGildenmeister"
+        "hchk_RndGildenmeister"
       ],
       "doc": "The placeholder RND_GILDENMEISTER asks its handler for a pick.",
-      "src": "hst_HandleRndGildenmeister:1"
+      "src": "hchk_RndGildenmeister:1"
     },
     {
       "from": "route",
       "to": "rnd-amtstraegerin",
       "guard": "token == 3",
       "calls": [
-        "hst_HandleRndAmtstraegerin"
+        "hchk_RndAmtstraegerin"
       ],
       "doc": "The placeholder RND_AMTSTRAEGERIN asks its handler for a pick.",
-      "src": "hst_HandleRndAmtstraegerin:1"
+      "src": "hchk_RndAmtstraegerin:1"
     },
     {
       "from": "route",
       "to": "rnd-amtstraeger",
       "guard": "token == 4",
       "calls": [
-        "hst_HandleRndAmtstraeger"
+        "hchk_RndAmtstraeger"
       ],
       "doc": "The placeholder RND_AMTSTRAEGER asks its handler for a pick.",
-      "src": "hst_HandleRndAmtstraeger:1"
+      "src": "hchk_RndAmtstraeger:1"
     },
     {
       "from": "route",
       "to": "rnd-amtsperson",
       "guard": "token == 5",
       "calls": [
-        "hst_HandleRndAmtsperson"
+        "hchk_RndAmtsperson"
       ],
       "doc": "The placeholder RND_AMTSPERSON asks its handler for a pick.",
-      "src": "hst_HandleRndAmtsperson:1"
+      "src": "hchk_RndAmtsperson:1"
     },
     {
       "from": "route",
       "to": "reichster",
       "guard": "token == 6",
       "calls": [
-        "hst_SelectRichestPerson"
+        "hchk_ReichsterEinwohner"
       ],
       "doc": "The placeholder REICHSTER_EINWOHNER asks its handler for a pick.",
-      "src": "hst_SelectRichestPerson:1"
+      "src": "hchk_ReichsterEinwohner:1"
     },
     {
       "from": "route",
       "to": "bestes-wirtshaus",
       "guard": "token == 7",
       "calls": [
-        "hst_HandleBestesWirtshaus"
+        "hchk_BestesWirtshaus"
       ],
       "doc": "The placeholder BESTES_WIRTSHAUS asks its handler for a pick.",
-      "src": "hst_HandleBestesWirtshaus:1"
+      "src": "hchk_BestesWirtshaus:1"
     },
     {
       "from": "route",
       "to": "geld",
       "guard": "token == 8",
       "calls": [
-        "hst_HandleGeld"
+        "hchk_Geld"
       ],
       "doc": "The placeholder GELD asks its handler for a pick.",
-      "src": "hst_HandleGeld:1"
+      "src": "hchk_Geld:1"
     },
     {
       "from": "route",
       "to": "stadtkasse",
       "guard": "token == 9",
       "calls": [
-        "hst_HandleStadtkasse"
+        "hchk_Stadtkasse"
       ],
       "doc": "The placeholder STADTKASSE asks its handler for a pick.",
-      "src": "hst_HandleStadtkasse:1"
+      "src": "hchk_Stadtkasse:1"
     },
     {
       "from": "route",
       "to": "rnd-kirchenberuf",
       "guard": "token == 10",
       "calls": [
-        "hst_HandleRndKirchenberuf"
+        "hchk_RndKirchenberuf"
       ],
       "doc": "The placeholder RND_KIRCHENBERUF asks its handler for a pick.",
-      "src": "hst_HandleRndKirchenberuf:1"
+      "src": "hchk_RndKirchenberuf:1"
     },
     {
       "from": "route",
       "to": "rnd-reich",
       "guard": "token == 11",
       "calls": [
-        "hst_HandleRndReich"
+        "hchk_RndReich"
       ],
       "doc": "The placeholder RND_REICH asks its handler for a pick.",
-      "src": "hst_HandleRndReich:1"
+      "src": "hchk_RndReich:1"
     },
     {
       "from": "route",
       "to": "rnd-npc-einwohner",
       "guard": "token == 12",
       "calls": [
-        "hst_HandleRndNpcEinwohner"
+        "hchk_RndNPCEinwohner"
       ],
       "doc": "The placeholder RND_NPC_EINWOHNER asks its handler for a pick.",
-      "src": "hst_HandleRndNpcEinwohner:1"
+      "src": "hchk_RndNPCEinwohner:1"
     },
     {
       "from": "route",
       "to": "rnd-handelsherr",
       "guard": "token == 13",
       "calls": [
-        "hst_HandleRndHandelsherr"
+        "hchk_RndHandelsherr"
       ],
       "doc": "The placeholder RND_HANDELSHERR asks its handler for a pick.",
-      "src": "hst_HandleRndHandelsherr:1"
+      "src": "hchk_RndHandelsherr:1"
     },
     {
       "from": "route",
       "to": "rnd-spieler",
       "guard": "token == 14",
       "calls": [
-        "hst_HandleRndSpieler"
+        "hchk_RndSpieler"
       ],
       "doc": "The placeholder RND_SPIELER asks its handler for a pick.",
-      "src": "hst_HandleRndSpieler:1"
+      "src": "hchk_RndSpieler:1"
     },
     {
       "from": "buergermeister",

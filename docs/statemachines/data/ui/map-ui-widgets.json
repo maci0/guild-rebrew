@@ -51,7 +51,7 @@
       "basis": "native"
     },
     {
-      "function": "d2_UpdateMouseHoverAndScroll",
+      "function": "io_WindowHandler",
       "module": "GOLDTL",
       "va": "0x00473b10",
       "basis": "source"

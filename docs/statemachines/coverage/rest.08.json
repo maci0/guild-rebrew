@@ -78,7 +78,7 @@
     "reason": "On a left click over an own combat worker that may join the current group, sets the worker's selected byte at 0x188, plays a click voice and records the hovered object in sv_ClickedObjekt."
   },
   {
-    "functions": ["d2_SelectControl"],
+    "functions": ["io_SetCurrentInput"],
     "verdict": "part-of",
     "machine": "ui-selected-control",
     "reason": "Makes the given control tp_d2_SelectedControl, moves the active mark to it, records its index in the parent combo list and creates, moves or destroys the text caret element."
