@@ -80,7 +80,7 @@ stateDiagram-v2
 | 6 | Guild house found? | automatic |  | Repair needed? | This test is passed and the evaluation moves on to the next question. |  | `gm_ff_Objekt` `gm_SumQueryEntryValues` | `ai_StartUpgradeZunft:49` |
 | 7 | Repair needed? | automatic | `needs_repair && repair_ret != 0` | Selected (returns 0x39 or sub-method id) | The repair method accepts the job, paid from the guild fund. | `action = 1`<br>`ret = repair_ret` | `ai_SelectBestMethod` | `ai_StartUpgradeZunft:67` |
 | 8 | Repair needed? | automatic | `needs_repair && repair_cost > funds` | Donate for repair or furnishing? | The guild fund cannot pay the repair, so the master considers donating the amount. | `need = repair_cost` | `amt_CalcBuildingRepairCost` | `ai_StartUpgradeZunft:74` |
-| 9 | Repair needed? | automatic |  | Missing furnishing? | No repair is needed, or it could not be arranged. The master looks at the furnishings. |  | `ai_FindMissingBuildingUpgrade` | `ai_StartUpgradeZunft:94` |
+| 9 | Repair needed? | automatic |  | Missing furnishing? | No repair is needed, or it could not be arranged. The master looks at the furnishings. |  | `amt_GetUpgrade` | `ai_StartUpgradeZunft:94` |
 | 10 | Missing furnishing? | automatic | `!upgrade_found` | Enlarge the guild house? | Nothing is missing, so the master considers enlarging the guild house. |  |  | `ai_StartUpgradeZunft:126` |
 | 11 | Missing furnishing? | automatic | `item_price < funds` | Donate for repair or furnishing? | The code donates when the item price is below the fund value (comparison t >= price at ai_StartUpgradeZunft:115 fails). This is the branch as matched; the intent looks inverted. | `need = item_price` | `gm_GetSeasonPrice` | `ai_StartUpgradeZunft:124` |
 | 12 | Missing furnishing? | automatic | `sub_ret != 0` | Selected (returns 0x39 or sub-method id) | A purchase method takes the request for the missing furnishing. | `action = 2`<br>`ret = sub_ret` | `ai_SelectBestMethod` | `ai_StartUpgradeZunft:116` |
@@ -114,7 +114,7 @@ stateDiagram-v2
 | `needs_repair` | input | bool | 0 |  | Condition is below gm_RandomMod(0x10)+0x32 percent and flag 4 at +0x5a is clear. |
 | `repair_ret` | input | int | 0 |  | Return value of ai_SelectBestMethod(0xf, entity, 0, ...). |
 | `repair_cost` | input | int | 1000 |  | amt_CalcBuildingRepairCost(building, percent). |
-| `upgrade_found` | input | bool | 0 |  | ai_FindMissingBuildingUpgrade returns nonzero. |
+| `upgrade_found` | input | bool | 0 |  | amt_GetUpgrade returns nonzero. |
 | `item_price` | input | int | 1000 |  | gm_GetSeasonPrice(missing item, active town). |
 | `sub_ret` | input | int | 11 |  | Return value of ai_SelectBestMethod(0x39, entity, 1, ...). |
 | `flags_45` | input | bool | 0 |  | Building flag bits 0x45 at +0x5a. |

@@ -589,7 +589,7 @@ void cut_WaitForScript(int a);
 void d2_InitWindowBounds(int index);
 void d2_SetElementEnabled(int idx, int flag);
 int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
-int d2_RunChooseMissionDialog(void);
+int mis_ChooseMissionLevel(void);
 int d2_RunChooseCharacterIntroDialog(void);
 int d2_RunChooseHistoryMenu(void);
 int d2_ShowChooseProfessionDialog(int flags);
@@ -712,7 +712,7 @@ int gm_RunRoundPostActionsNoop(void);
 void* cm_GetCommandResult(int);
 int cm_RequestAllocSpieler(int, int, int, short, int, unsigned char, int, int);
 void sim_GetCharacterInfo(int);
-void* gm_AllocMissionJob(int, int, ...);
+void* mis_CreateMission(int, int, ...);
 void srv_InitBuildingTypeTable(void);
 void bc_Init(int);
 int d2_RunNetLobbySetup(void);
@@ -4546,7 +4546,7 @@ int d2_RunChooseMissionWarning(void)
 	int h;
 
 	app_RuntimeRecords.gm_RandomSeed = timeGetTime();
-	r = gm_PickRandomMissionEntry(gm_SelectedMissionIndex);
+	r = mis_GetRandMissionType(gm_SelectedMissionIndex);
 	if (gm_PlayerCount > 1) {
 		h = d2_LoadForm(0, 0, "Menu\\GET_MISSION_WARNING");
 		d2_CenterDialogWindows(h);
@@ -4571,7 +4571,7 @@ int d2_RunChooseMissionWarning(void)
 		}
 	}
 	if (r != 0) {
-		d2_ShowMissionSpecDialog(r, 0xc6);
+		mis_ShowMission(r, 0xc6);
 	}
 	(*(int*) ((char*) d2_NewGameSlots.d2_MenuPlayerSetup + 0x4c)) = r;
 	return r;
@@ -5101,7 +5101,7 @@ int d2_RunChooseHistoryDialog(void)
 					d2_SelectRadioGroup(radio_group, 1);
 				}
 				d2_SetFormVisibility(obj, 0);
-				mission = d2_RunChooseMissionDialog();
+				mission = mis_ChooseMissionLevel();
 				d2_SetFormVisibility(obj, 1);
 			}
 			d2_SetFormVisibility(obj, 0);
@@ -8883,7 +8883,7 @@ void gm_CreateSetupFamily(void)
 	cm_RequestMoveCredits(spouse->id, -1, ((char) gm_ActiveTownIndex), (gm_RandomMod(0x200) + 0x1f4) << 5);
 	cm_RequestMoveCredits(child->id, -1, ((char) gm_ActiveTownIndex), (gm_RandomMod(0x200) + 0x1f4) << 5);
 	if (gm_SelectedMissionIndex > -1) {
-		gm_AllocMissionJob(p->id, (*(Setup*) d2_NewGameSlots.d2_MenuPlayerSetup).dynasty, 0);
+		mis_CreateMission(p->id, (*(Setup*) d2_NewGameSlots.d2_MenuPlayerSetup).dynasty, 0);
 	}
 	for (i = 0; i < 5; i++) {
 		p->skills[i] = (*(Setup*) d2_NewGameSlots.d2_MenuPlayerSetup).skills[i];

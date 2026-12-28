@@ -852,7 +852,7 @@ void he_RunDeathPact(char* event)
 					gm_AddTime(event + 0x52, 0, 10, 0);
 					return;
 				}
-				if (((int (*)(char*, int, int, char*, int, int, unsigned int*)) gm_FindFilteredEntity)(
+				if (((int (*)(char*, int, int, char*, int, int, unsigned int*)) amt_SelectPlayerFiltered)(
 						(char*) ((((HE_ACTION_RECORD*) event)->house) * 0x21c +
 								 (unsigned long) ((char (*)[])(&spiel_ActorSlots.gm_EntitySlotTable))),
 						0x700408,

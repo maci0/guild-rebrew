@@ -915,8 +915,8 @@
         "ret = 0x400"
       ],
       "returns": "0x400",
-      "doc": "The event does not fit and is declined with code 0x400. It only happens when ai_FindEntityInFavorRange finds another person, whom the message names, and gm_ResolveEntityById resolves it.",
-      "src": "rndm_ExLieder:23"
+      "doc": "The event does not fit and is declined with code 0x400. It only happens when amt_SelectBuilding finds another person, whom the message names, and gm_ResolveEntityById resolves it.",
+      "src": "rndm_ExLieder:22"
     },
     {
       "from": "op-11",
@@ -1001,7 +1001,7 @@
         "ret = 0x400"
       ],
       "returns": "0x400",
-      "doc": "The event does not fit and is declined with code 0x400. It only happens when gm_FindEntityCandidatesInRange finds one other person.",
+      "doc": "The event does not fit and is declined with code 0x400. It only happens when amt_SelectPlayer finds one other person.",
       "src": "rndm_ExAnschlag:15"
     },
     {
@@ -1044,7 +1044,7 @@
         "ret = 0x400"
       ],
       "returns": "0x400",
-      "doc": "The event does not fit and is declined with code 0x400. It only happens when gm_FindEntityCandidatesInRange finds a person whose favor is between 33 and 100.",
+      "doc": "The event does not fit and is declined with code 0x400. It only happens when amt_SelectPlayer finds a person whose favor is between 33 and 100.",
       "src": "rndm_ExBeinkleid:15"
     },
     {
@@ -1087,7 +1087,7 @@
         "ret = 0x400"
       ],
       "returns": "0x400",
-      "doc": "The event does not fit and is declined with code 0x400. It only happens when gm_FindEntityCandidatesInRange finds a person whose favor is between 33 and 100.",
+      "doc": "The event does not fit and is declined with code 0x400. It only happens when amt_SelectPlayer finds a person whose favor is between 33 and 100.",
       "src": "rndm_ExUeberfall:15"
     },
     {
@@ -1251,7 +1251,7 @@
         "ret = 0x400"
       ],
       "returns": "0x400",
-      "doc": "The event does not fit and is declined with code 0x400. It only happens when gm_FindEntityCandidatesInRange finds one other person.",
+      "doc": "The event does not fit and is declined with code 0x400. It only happens when amt_SelectPlayer finds one other person.",
       "src": "rndm_ExKleidung:22"
     },
     {
@@ -1305,7 +1305,7 @@
         "ret = 0x400"
       ],
       "returns": "0x400",
-      "doc": "The event does not fit and is declined with code 0x400. It only happens when gm_FindEntityCandidatesInRange finds one other person whose record resolves.",
+      "doc": "The event does not fit and is declined with code 0x400. It only happens when amt_SelectPlayer finds one other person whose record resolves.",
       "src": "rndm_ExTomate:18"
     },
     {

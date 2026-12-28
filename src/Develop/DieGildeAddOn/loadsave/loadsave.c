@@ -158,7 +158,7 @@ extern int g_6f1bcc;
 int ls_SaveFiguresAndAnimQueue(void* stream);
 int ls_SaveMarketsAndSeasons(void* stream);
 int ls_SaveAvatarStatesThunk(void* stream);
-int ls_SaveMissionJobs(void* stream);
+int gs_fio_SaveMissions(void* stream);
 int ls_SaveCameraBookmarks(void* stream);
 int ls_SaveProdSettings(void* stream);
 
@@ -326,7 +326,7 @@ int ls_SaveGame(char* name, char* slot, int flags)
 																		return 0;
 																	}
 																	else {
-																		if (ls_SaveMissionJobs(stream) == 0) {
+																		if (gs_fio_SaveMissions(stream) == 0) {
 																			vfs_fclose(stream);
 																			ls_RebindSavedSceneRefs();
 																			return 0;
@@ -2828,7 +2828,7 @@ int ls_LoadGame(char* savegamePath)
 	}
 	gm_RichterKatholisch = (char*) gm_LookupEntityRecordById((unsigned int) gm_RichterKatholisch);
 	gm_RichterEvangelisch = (char*) gm_LookupEntityRecordById((unsigned int) gm_RichterEvangelisch);
-	if (ls_LoadMissionJobs(stream) == 0) {
+	if (gs_fio_LoadMissions(stream) == 0) {
 		vfs_fclose(stream);
 		m_free_debug(command_StatusBlock.cm_LoadBuf);
 		command_StatusBlock.cm_LoadBuf = 0;

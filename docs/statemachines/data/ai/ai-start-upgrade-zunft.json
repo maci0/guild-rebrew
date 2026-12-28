@@ -90,7 +90,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "ai_FindMissingBuildingUpgrade returns nonzero."
+      "doc": "amt_GetUpgrade returns nonzero."
     },
     {
       "name": "item_price",
@@ -327,7 +327,7 @@
       "from": "c-repair",
       "to": "c-upgrade",
       "calls": [
-        "ai_FindMissingBuildingUpgrade"
+        "amt_GetUpgrade"
       ],
       "doc": "No repair is needed, or it could not be arranged. The master looks at the furnishings.",
       "src": "ai_StartUpgradeZunft:94"

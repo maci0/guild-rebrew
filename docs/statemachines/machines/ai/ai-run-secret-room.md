@@ -4,7 +4,7 @@ Generated from [`data/ai/ai-run-secret-room.json`](../../data/ai/ai-run-secret-r
 
 [Atlas](../../README.md) / [ai](README.md) / [All systems of the game](../app/game-systems.md) / [Computer players overview](ai-overview.md) / [AI decision: choose and run one method](ai-decision-cycle.md)
 
-Executes method 0x41, the actions of the secret room (Geheimraum) in the Domizil. Field +0x10 of the first order selects one of four actions. All send action message 0x99 with a mode number; they differ in what the plotter pays (money, action points) and in how the place of the deed is found: the victim's current building, else its home, else a random building found by ai_FindEntityInFavorRange.
+Executes method 0x41, the actions of the secret room (Geheimraum) in the Domizil. Field +0x10 of the first order selects one of four actions. All send action message 0x99 with a mode number; they differ in what the plotter pays (money, action points) and in how the place of the deed is found: the victim's current building, else its home, else a random building found by amt_SelectBuilding.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ai-run-secret-room)
 
@@ -52,10 +52,10 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | any state | run | `action > 3` | Rejected | The order names no known secret room action. | `ret = 0`<br>`mode = -1`<br>`place = -1`<br>returns `0` |  | `ai_RunSecretRoom:13` |
 | 1 | any state | run | `action != 3 && !victim_ok` | Rejected | The victim died or left before the plot could start. | `ret = 0`<br>`mode = -1`<br>`place = -1`<br>returns `0` |  | `ai_RunSecretRoomDomizilAttack:9` |
-| 2 | any state | run | `action == 0` | Attack on a Domizil | The plotter orders an attack on the rival's residence. | `mode = 4`<br>`place = where`<br>`pays_money = 1`<br>`ap_cost = 1`<br>`ret = 0x41`<br>returns `0x41` | `cm_RequestTransferCurrencyNoKill` `gm_ModifyHealth` `ai_FindEntityInFavorRange` `cm_SendCopyEntityData` | `ai_RunSecretRoomDomizilAttack:12` |
-| 3 | any state | run | `action == 1` | Assassin sent | The plotter sends an assassin after the victim. | `mode = 1`<br>`place = where`<br>`pays_money = 0`<br>`ap_cost = 1`<br>`ret = 0x41`<br>returns `0x41` | `gm_ModifyHealth` `ai_FindEntityInFavorRange` `cm_SendCopyEntityData` | `ai_RunSecretRoomMode1:12` |
-| 4 | any state | run | `action == 2` | Evidence collector sent | The plotter has evidence collected against the victim. | `mode = 2`<br>`place = where`<br>`pays_money = 1`<br>`ap_cost = 1`<br>`ret = 0x41`<br>returns `0x41` | `cm_RequestTransferCurrencyNoKill` `gm_ModifyHealth` `ai_FindEntityInFavorRange` `cm_SendCopyEntityData` | `ai_RunSecretRoomMode2:12` |
-| 5 | any state | run |  | Spy killer | The plotter hires a spy killer. | `mode = 3`<br>`place = 2`<br>`pays_money = 1`<br>`ap_cost = 0`<br>`ret = 0x41`<br>returns `0x41` | `cm_RequestTransferCurrencyNoKill` `ai_FindEntityInFavorRange` `cm_SendCopyEntityData` | `ai_RunSecretRoomSpyKiller:7` |
+| 2 | any state | run | `action == 0` | Attack on a Domizil | The plotter orders an attack on the rival's residence. | `mode = 4`<br>`place = where`<br>`pays_money = 1`<br>`ap_cost = 1`<br>`ret = 0x41`<br>returns `0x41` | `cm_RequestTransferCurrencyNoKill` `gm_ModifyHealth` `amt_SelectBuilding` `cm_SendCopyEntityData` | `ai_RunSecretRoomDomizilAttack:12` |
+| 3 | any state | run | `action == 1` | Assassin sent | The plotter sends an assassin after the victim. | `mode = 1`<br>`place = where`<br>`pays_money = 0`<br>`ap_cost = 1`<br>`ret = 0x41`<br>returns `0x41` | `gm_ModifyHealth` `amt_SelectBuilding` `cm_SendCopyEntityData` | `ai_RunSecretRoomMode1:12` |
+| 4 | any state | run | `action == 2` | Evidence collector sent | The plotter has evidence collected against the victim. | `mode = 2`<br>`place = where`<br>`pays_money = 1`<br>`ap_cost = 1`<br>`ret = 0x41`<br>returns `0x41` | `cm_RequestTransferCurrencyNoKill` `gm_ModifyHealth` `amt_SelectBuilding` `cm_SendCopyEntityData` | `ai_RunSecretRoomMode2:12` |
+| 5 | any state | run |  | Spy killer | The plotter hires a spy killer. | `mode = 3`<br>`place = 2`<br>`pays_money = 1`<br>`ap_cost = 0`<br>`ret = 0x41`<br>returns `0x41` | `cm_RequestTransferCurrencyNoKill` `amt_SelectBuilding` `cm_SendCopyEntityData` | `ai_RunSecretRoomSpyKiller:7` |
 
 ## Events
 
@@ -91,4 +91,4 @@ stateDiagram-v2
 - The four sub routines return 1; ai_RunSecretRoom converts that to 0x41.
 - The meaning of the modes comes from the handler of action kind 0x99 (Assassin), documented in the actions slice.
 - The random building search uses category mask 0x7b4c4a0 and favor range 0..100 (ai_RunSecretRoomDomizilAttack:36).
-- The cast call to ai_FindEntityInFavorRange (ai_RunSecretRoomDomizilAttack:38) pushes the same seven dwords as the definition: at GOLDTL 0x0048e1f2..0x0048e202 the native pushes the victim record (esi, from gm_LookupEntityRecordById), kind 0, filterLo 0x7b4c4a0, filterHi 0, minimum 0.0, maximum 100.0 and &found. With minimum 0 and maximum 100 the favor test is off (ai_FindEntityInFavorRange checks favor only when minimum > 0 or maximum < 100), so the search returns a random building matching category mask 0x7b4c4a0.
+- The cast call to amt_SelectBuilding (ai_RunSecretRoomDomizilAttack:38) pushes the same seven dwords as the definition: at GOLDTL 0x0048e1f2..0x0048e202 the native pushes the victim record (esi, from gm_LookupEntityRecordById), kind 0, filterLo 0x7b4c4a0, filterHi 0, minimum 0.0, maximum 100.0 and &found. With minimum 0 and maximum 100 the favor test is off (amt_SelectBuilding checks favor only when minimum > 0 or maximum < 100), so the search returns a random building matching category mask 0x7b4c4a0.

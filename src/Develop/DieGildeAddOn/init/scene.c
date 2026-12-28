@@ -3573,7 +3573,7 @@ int ls_StartNetworkGame(char* path)
 		if (*(unsigned char*) &gm_SelectedMissionIndex != 5) {
 			app_RuntimeRecords.gm_RandomSeed = timeGetTime();
 		}
-		gm_AllocRandomMissionJob(*(int*) (player_entity_record + 4), *&gm_SelectedMissionIndex, 1);
+		mis_GetRandMission(*(int*) (player_entity_record + 4), *&gm_SelectedMissionIndex, 1);
 	}
 	if (main_PostInitMenuFlag != 0) {
 		cm_RequestMoveCredits(
@@ -3624,7 +3624,7 @@ int ls_StartNetworkGame(char* path)
 		session = d3t_GetFreeUniverse();
 		d3_SelectUniverse(session, 0);
 		d3_LoadScene("scenes/*network.ed3", 0, 0);
-		d2_ShowMissionForEntity(*(int*) (player_entity_record + 4));
+		mis_ShowMissionForPlayer(*(int*) (player_entity_record + 4));
 		d3_KickScene();
 		d3_SelectUniverse(previous_scene_context_index, 0);
 	}

@@ -515,7 +515,7 @@ int RegisterStatusText(char*, int, int);
 void d2_OpenTransportPanel(int);
 void* d2_OpenTargetPicker(void*, char*, int, int);
 /* SIZE 0x8 */
-int ai_FindEntityInFavorRange(
+int amt_SelectBuilding(
 	unsigned short* entity,
 	int kind,
 	int filterLo,
@@ -3025,7 +3025,7 @@ void d2_ShowHauntingDialog(char* subject)
 						flag = -1;
 						f.mask = 0x7b4c4a0;
 						f.b = 0;
-						((int (*)(char*, int, F8, int, float, int*)) ai_FindEntityInFavorRange)(
+						((int (*)(char*, int, F8, int, float, int*)) amt_SelectBuilding)(
 							((char*) &(
 								(ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable)
 							)[gm_LocalPlayerSlot]),
@@ -3154,7 +3154,7 @@ void d2_RunAlternLassenDialog(const unsigned char* entity)
 							selected = -1;
 							f.mask = 0x7b4c4a0;
 							f.b = 0;
-							((int (*)(unsigned short*, int, struct f8_s, int, float, int*)) ai_FindEntityInFavorRange)(
+							((int (*)(unsigned short*, int, struct f8_s, int, float, int*)) amt_SelectBuilding)(
 								(unsigned short*) ((int) ((char*) spiel_ActorSlots.gm_EntitySlotTable) +
 												   gm_LocalPlayerSlot * 0x21c),
 								0,

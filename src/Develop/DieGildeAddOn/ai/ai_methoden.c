@@ -498,7 +498,7 @@ typedef struct Small3i {
 	int meeting_entity_id;
 } Small3i;
 
-/* SIZE 0xb4; recipe calculation record (see ai_EvalRecipePriceRatios). */
+/* SIZE 0xb4; recipe calculation record (see amt_CalcPriceInfo). */
 typedef struct Calc {
 	int id;
 	int count;
@@ -621,7 +621,7 @@ void* gm_LookupEntityRecordById(int id);
 float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);
 void* he_fn_Handlung(void);
 float gm_RandomFloat01(void);
-int ai_SelectRankedCandidates(unsigned short*, unsigned int, unsigned int*, float, float, unsigned short*);
+int amt_SelectPlayerCsh(unsigned short*, unsigned int, unsigned int*, float, float, unsigned short*);
 int amt_CollectOfficeCandidates(int, int, void*);
 void cm_RequestMoveCredits(int, int, unsigned char, int);
 void cm_RequestChangeBits(int, int, int, int, int);
@@ -639,10 +639,10 @@ int gm_BuyBuilding(int, int, int, char*, int);
 int gm_CalcBuildingCost(short*, int);
 int amt_ExecGebaeudeBauen(int actor, char* building_spec, char* site_spec);
 /* SIZE 0x18 */
-unsigned int ai_FindMissingBuildingUpgrade(unsigned int* outItem, unsigned int* outContainer, unsigned char* building);
+unsigned int amt_GetUpgrade(unsigned int* outItem, unsigned int* outContainer, unsigned char* building);
 int gm_MapBuildingCatToGuildSlot(int);
 /* SIZE 0x8 */
-int ai_FindEntityInFavorRange(
+int amt_SelectBuilding(
 	unsigned short* entity,
 	int kind,
 	int filterLo,
@@ -678,7 +678,7 @@ int gm_SumQueryEntryValues(int, unsigned char);
 extern int gm_GenerateLoanOffers(char*, short*, int, int*);
 int gm_GetRangeStatId(int, int);
 void cm_RequestRegularsTableAction(Small3i* actor);
-int ai_EvalRecipePriceRatios(Calc*);
+int amt_CalcPriceInfo(Calc*);
 int amt_CanUpgradeBuildingTier2(char* e);
 void gm_ExecZunftAufruhr(int, int*);
 int amt_CollectOfficeSlotsByGroup(int k, int max, void* out);
@@ -1496,7 +1496,7 @@ int am_PssblBestechung(int targetSlot, short* ent, int mode, Cmd* out1, Cmd* out
 				return 0;
 			}
 			selFlags = 0x10000500;
-			if (ai_SelectRankedCandidates(
+			if (amt_SelectPlayerCsh(
 					(unsigned short*) ent,
 					1,
 					(unsigned int*) &selFlags,
@@ -2632,8 +2632,7 @@ int am_PssblUpgradeWohnsitzCredits(int unused, char* e, int y, Msg* out1, Msg* o
 	int r;
 
 	if (e[2] != 3 && (y || out1->type == 0) && *(char**) (e + 0x170) && out1->type == 0 &&
-		((int (*)(int* x, int* y, void* home, int a4))
-			 ai_FindMissingBuildingUpgrade)(&x, &y, *(char**) (e + 0x170), 0)) {
+		((int (*)(int* x, int* y, void* home, int a4)) amt_GetUpgrade)(&x, &y, *(char**) (e + 0x170), 0)) {
 		b.type = 2;
 		b.a = x;
 		b.b = 1;
@@ -3064,12 +3063,12 @@ int am_PssblUpgradeBetriebCredits(int actionKind, char* actor, int busy, Blk24* 
 	f.mask = 0xa07d7bb0;
 	f.b = one;
 	if (((int (*)(char* p, int kind, F8 f, int c, float r, int* out))
-			 ai_FindEntityInFavorRange)(actor, 4, f, 0, 100.0f, &found) == 0) {
+			 amt_SelectBuilding)(actor, 4, f, 0, 100.0f, &found) == 0) {
 		return 0;
 	}
 	gm_ResolveEntityById((void**) (&building), 0, 0, found);
 	if (((int (*)(int* a, int* b, char* q, int c))
-			 ai_FindMissingBuildingUpgrade)(&upgrade_item_id, &upgrade_container_id, building, 0) == 0) {
+			 amt_GetUpgrade)(&upgrade_item_id, &upgrade_container_id, building, 0) == 0) {
 		return 0;
 	}
 	b1.kind = 2;
@@ -3223,12 +3222,11 @@ int ai_StartSabotieren(int who, char* entity, int busy, Msg_ai_StartSabotieren* 
 		id = -1;
 		if (ai_FeudTargetEntity != 0) {
 			((int (*)(char* p, int kind, SABOTAGE_TARGET_FILTER f, int c, float r, int* out))
-				 ai_FindEntityInFavorRange)(ai_FeudTargetEntity, 4, target_filter, 0, 100.0f, &id);
+				 amt_SelectBuilding)(ai_FeudTargetEntity, 4, target_filter, 0, 100.0f, &id);
 		}
 		if (id != -1 ||
-			((
-				int (*)(char* p, int kind, SABOTAGE_TARGET_FILTER f, int c, float r, int* out)
-			) ai_FindEntityInFavorRange)(entity, 6, target_filter, 0, (float) gm_RandomMod(0x20) + 19.0f, &id) != 0) {
+			((int (*)(char* p, int kind, SABOTAGE_TARGET_FILTER f, int c, float r, int* out))
+				 amt_SelectBuilding)(entity, 6, target_filter, 0, (float) gm_RandomMod(0x20) + 19.0f, &id) != 0) {
 			gm_ResolveEntityById((void**) &targetRec, 0, 0, id);
 			if (targetRec != 0) {
 				if (((BUILDING_RECORD*) targetRec)->slot_index.u16 != 0xffff) {
@@ -3447,7 +3445,7 @@ int am_PssblVerpruegeln(int unused0, char* e, int busy, AI_BEATUP_MSG* out1, AI_
 		mask = 0xf00500;
 		limit = (float) (gm_RandomMod(0x20) & 0xffff) + 32.0f;
 		if (((int (*)(char*, int, int*, int, float, unsigned short*))
-				 ai_SelectRankedCandidates)(e, 1, &mask, 0, limit, (unsigned short*) &idx) == 0) {
+				 amt_SelectPlayerCsh)(e, 1, &mask, 0, limit, (unsigned short*) &idx) == 0) {
 			return 0;
 		}
 		entry = (char*) ((char*) spiel_ActorSlots.gm_EntitySlotTable) + (idx & 0xffff) * sizeof(ENTITY_SLOT);
@@ -3727,7 +3725,7 @@ int am_PssblUseObjMilitary(int methodKindArg, char* e, int busy, Pos* out1, Pos*
 		f.mask = 0x90010;
 		f.b = 0;
 		if (((int (*)(char* p, int kind, F8_ai_StartUseObjectMilitary f, int c, float r, int* out))
-				 ai_FindEntityInFavorRange)(e, 4, f, 0, 100.0f, &found) != 0) {
+				 amt_SelectBuilding)(e, 4, f, 0, 100.0f, &found) != 0) {
 			((void (*)(char**, int, int, int)) gm_ResolveEntityById)(&p, 0, 0, found);
 			if (p != 0) {
 				count = 0;
@@ -3925,7 +3923,7 @@ pick_used:
 		unsigned short picked;
 		int mask;
 		mask = (((Ent*) entity)->gender ? 1 : 2) | 0xf00500;
-		if (ai_SelectRankedCandidates(
+		if (amt_SelectPlayerCsh(
 				(unsigned short*) entity,
 				1,
 				&mask,
@@ -3943,7 +3941,7 @@ pick_used:
 		int mask;
 		unsigned short picked;
 		mask = (((Ent*) entity)->gender == 1 ? 2 : 1) | 0xf00500;
-		if (ai_SelectRankedCandidates(
+		if (amt_SelectPlayerCsh(
 				(unsigned short*) entity,
 				1,
 				&mask,
@@ -4640,17 +4638,17 @@ int ai_StartUseObjectGemeinheit(
 		f.filterHi = 1;
 		found = -1;
 		if (ai_FeudTargetEntity == 0 || (((int (*)(char* p, int kind, ENTITY_FAVOR_FILTER f, int c, float r, int* out))
-											  ai_FindEntityInFavorRange)(ai_FeudTargetEntity, 4, f, 0, 100.0f, &found),
+											  amt_SelectBuilding)(ai_FeudTargetEntity, 4, f, 0, 100.0f, &found),
 										 found == -1)) {
 			if (((int (*)(char* p, int kind, ENTITY_FAVOR_FILTER f, int c, float r, int* out))
-					 ai_FindEntityInFavorRange)(e, 6, f, 0, (float) gm_RandomMod(0x40), &found) == 0) {
+					 amt_SelectBuilding)(e, 6, f, 0, (float) gm_RandomMod(0x40), &found) == 0) {
 				return 0;
 			}
 		}
 	}
 	else {
 		if (((int (*)(char*, int, unsigned int*, int, float, unsigned short*))
-				 ai_SelectRankedCandidates)(e, ncolors, colors, 0, (float) gm_RandomMod(0x40), ids) == 0) {
+				 amt_SelectPlayerCsh)(e, ncolors, colors, 0, (float) gm_RandomMod(0x40), ids) == 0) {
 			return 0;
 		}
 	}
@@ -5085,9 +5083,8 @@ int am_PssblSpionage(int code, short* target, int zero, char* out1, char* out2)
 	if (zero != 0) {
 		return 0;
 	}
-	if (((
-			int (*)(short*, int, int*, int, float, int*)
-		) ai_SelectRankedCandidates)(target, 1, &mask, 0, ((double) (gm_RandomMod(0x19) & 0xffff) + 10.0), &idx) == 0) {
+	if (((int (*)(short*, int, int*, int, float, int*))
+			 amt_SelectPlayerCsh)(target, 1, &mask, 0, ((double) (gm_RandomMod(0x19) & 0xffff) + 10.0), &idx) == 0) {
 		return 0;
 	}
 	p = (ENTITY_SLOT*) &((ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[(unsigned short) idx];
@@ -6125,11 +6122,10 @@ int am_PssblBuergermeisterUpgrade(int kind, char* e, int busy, Blk24* o1, Blk24*
 	f.b = 0;
 	do {
 		if (((int (*)(char* p, int kind, F8 f, int c, float r, int* out))
-				 ai_FindEntityInFavorRange)(e, 2, f, 0, 100.0f, &found) != 0) {
+				 amt_SelectBuilding)(e, 2, f, 0, 100.0f, &found) != 0) {
 			gm_ResolveEntityById((void**) (&target), 0, 0, found);
 			if (target != 0 &&
-				((int (*)(int* a, int* b, char* q, int c)) ai_FindMissingBuildingUpgrade)(&v[0], &v[1], target, 0) !=
-					0) {
+				((int (*)(int* a, int* b, char* q, int c)) amt_GetUpgrade)(&v[0], &v[1], target, 0) != 0) {
 				b1.kind = 2;
 				b1.a = v[0];
 				b1.b = 1;
@@ -6195,7 +6191,7 @@ int am_PssblBuergermeisterRathaus(
 		return 0;
 	}
 	if (((int (*)(char* p, int kind, F8 f, int c, float r, int* out))
-			 ai_FindEntityInFavorRange)(actor, 2, building_filter, 0, 100.0f, &method_or_building_id) == 0) {
+			 amt_SelectBuilding)(actor, 2, building_filter, 0, 100.0f, &method_or_building_id) == 0) {
 		return 0;
 	}
 	gm_ResolveEntityById((void**) &q, 0, 0, method_or_building_id);
@@ -6228,8 +6224,8 @@ int am_PssblBuergermeisterRathaus(
 			}
 		}
 	}
-	if (((int (*)(int* a, int* b, char* q, int c))
-			 ai_FindMissingBuildingUpgrade)(&upgrade_item_type, &upgrade_container_id, q, 0) != 0) {
+	if (((int (*)(int* a, int* b, char* q, int c)) amt_GetUpgrade)(&upgrade_item_type, &upgrade_container_id, q, 0) !=
+		0) {
 		primary_method_input.kind = 2;
 		primary_method_input.a = upgrade_item_type;
 		primary_method_input.b = 1;
@@ -6365,7 +6361,7 @@ int am_PssblBuergermeisterKerker(
 		return 0;
 	}
 	if (((int (*)(unsigned short* p, int kind, F8_49dd90 f, int c, float r, int* out))
-			 ai_FindEntityInFavorRange)(actor, 2, building_filter, 0, 100.0f, &target_entity_id) == 0) {
+			 amt_SelectBuilding)(actor, 2, building_filter, 0, 100.0f, &target_entity_id) == 0) {
 		return 0;
 	}
 	gm_ResolveEntityById((void**) &targetEntity, 0, 0, target_entity_id);
@@ -6401,7 +6397,7 @@ int am_PssblBuergermeisterKerker(
 		}
 	}
 	if (((int (*)(int* out_item, int* out_container, char* building, int flags))
-			 ai_FindMissingBuildingUpgrade)(&upgrade_item_type, &upgrade_container_id, (char*) targetEntity, 0) != 0) {
+			 amt_GetUpgrade)(&upgrade_item_type, &upgrade_container_id, (char*) targetEntity, 0) != 0) {
 		primary_method_input.type = 2;
 		primary_method_input.a = upgrade_item_type;
 		primary_method_input.b = 1;
@@ -7514,7 +7510,7 @@ unsigned int am_PssblZunftPreismanipulation(
 			have = 0xf;
 		}
 		matched[i] = have;
-		if (count > 0 && ai_EvalRecipePriceRatios(&calc[i])) {
+		if (count > 0 && amt_CalcPriceInfo(&calc[i])) {
 			score = ((float) total[i] + 1.0f - (float) matched[i]) / (float) total[i] *
 					((16.0f - (float) matched[i]) * 0.06666667f) * calc[i].avg;
 			scores[i] = score;
@@ -7610,7 +7606,7 @@ int am_PssblZunftAufruhr(int hasTarget, char* e, int phaseFlag, char* out)
 	f.filterLo = 0x807d4190;
 	f.filterHi = 1;
 	if (((int (*)(char* p, int kind, ENTITY_FAVOR_FILTER_ai_RunZunftPreismanipulation f, int c, float r, int* out))
-			 ai_FindEntityInFavorRange)(e, 6, f, 0, (gm_RandomMod(0x20) + 0x20), &targetId) == 0) {
+			 amt_SelectBuilding)(e, 6, f, 0, (gm_RandomMod(0x20) + 0x20), &targetId) == 0) {
 		return 0;
 	}
 	gm_ResolveEntityById((void**) (&target), 0, 0, targetId);
@@ -7721,7 +7717,7 @@ ENTITY_RECORD* am_CalcZunftLevel3ForParfuemer(ENTITY_RECORD* subject)
 
 			mask = 0xc00;
 			if (((int (*)(ENTITY_RECORD*, int, int*, int, float, int*))
-					 ai_SelectRankedCandidates)(subject, 1, &mask, 0, 25.0f, &idx) != 0) {
+					 amt_SelectPlayerCsh)(subject, 1, &mask, 0, 25.0f, &idx) != 0) {
 				return ((ENTITY_RECORD*) &(
 					(ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable)
 				)[(unsigned short) idx]);
@@ -8107,7 +8103,7 @@ int ai_StartUpgradeZunft(
 		}
 	}
 	if (((int (*)(int* a, int* b, char* q, int c))
-			 ai_FindMissingBuildingUpgrade)(&item_id, &container_id, (char*) guild_building, 0)) {
+			 amt_GetUpgrade)(&item_id, &container_id, (char*) guild_building, 0)) {
 		flag = 1;
 		c.kind = 2;
 		c.a = item_id;

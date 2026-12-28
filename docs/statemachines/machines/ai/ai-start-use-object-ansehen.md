@@ -86,8 +86,8 @@ stateDiagram-v2
 | 13 | Which object to buy? | automatic |  | Delegate: buy the object | High office: start at object 0x159. | `buy_from = 4` |  | `am_PssblUseObjAnsehen:66` |
 | 14 | Delegate: buy the object | automatic | `sub_ret != 0` | Selected (returns 0x1c or sub-method id) | A purchase method takes the request and is returned in place of 0x1c. | `ret = sub_ret` | `ai_SelectBestMethod` | `am_PssblUseObjAnsehen:79` |
 | 15 | Delegate: buy the object | automatic |  | Rejected (returns 0) | No method can buy the object now. | returns `0` | `ai_SelectBestMethod` | `am_PssblUseObjAnsehen:84` |
-| 16 | Target by slot | automatic | `(idx == 9 \|\| idx == 10) && !person_found` | Rejected (returns 0) | Nobody of the wanted gender is liked enough. | returns `0` | `ai_SelectRankedCandidates` `gm_RandomMod` | `am_PssblUseObjAnsehen:110` |
-| 17 | Target by slot | automatic | `idx == 9 \|\| idx == 10` | Selected (returns 0x1c or sub-method id) | The object is used on the chosen person. Slot 9 filters by the actor's gender byte, slot 10 by the opposite test (am_PssblUseObjAnsehen:101,119). | `ret = 0x1c`<br>returns `0x1c` | `ai_SelectRankedCandidates` `gm_RandomMod` | `am_PssblUseObjAnsehen:112` |
+| 16 | Target by slot | automatic | `(idx == 9 \|\| idx == 10) && !person_found` | Rejected (returns 0) | Nobody of the wanted gender is liked enough. | returns `0` | `amt_SelectPlayerCsh` `gm_RandomMod` | `am_PssblUseObjAnsehen:110` |
+| 17 | Target by slot | automatic | `idx == 9 \|\| idx == 10` | Selected (returns 0x1c or sub-method id) | The object is used on the chosen person. Slot 9 filters by the actor's gender byte, slot 10 by the opposite test (am_PssblUseObjAnsehen:101,119). | `ret = 0x1c`<br>returns `0x1c` | `amt_SelectPlayerCsh` `gm_RandomMod` | `am_PssblUseObjAnsehen:112` |
 | 18 | Target by slot | automatic | `idx == 8 && sub_ret != 0` | Selected (returns 0x1c or sub-method id) | Object 0x170 is offered to the method table with request code 3 and a method takes it. | `ret = sub_ret` | `ai_SelectBestMethod` | `am_PssblUseObjAnsehen:135` |
 | 19 | Target by slot | automatic | `idx == 8` | Rejected (returns 0) | No method takes the use request for object 0x170. | returns `0` | `ai_SelectBestMethod` | `am_PssblUseObjAnsehen:140` |
 | 20 | Target by slot | automatic |  | Selected (returns 0x1c or sub-method id) | The object is used on the actor itself. | `ret = 0x1c`<br>returns `0x1c` |  | `am_PssblUseObjAnsehen:142` |
@@ -110,7 +110,7 @@ stateDiagram-v2
 | `has_role` | input | bool | 0 |  | amt_GetAmtProtByAmtType finds the actor's role template. |
 | `role_level` | input | int | 0 | 0.. | Role level from the template. |
 | `idx` | input | int | 0 | 0..11 | Use path: slot index of the owned object reached from the random start. |
-| `person_found` | input | bool | 1 |  | Slots 9 and 10: ai_SelectRankedCandidates(score 10..gm_RandomMod(0x20)+40) finds a person of the wanted gender. |
+| `person_found` | input | bool | 1 |  | Slots 9 and 10: amt_SelectPlayerCsh(score 10..gm_RandomMod(0x20)+40) finds a person of the wanted gender. |
 | `sub_ret` | input | int | 11 |  | Return value of ai_SelectBestMethod. |
 | `buy_from` | output | int | 0 | 0 = 0 (role level below 4), 2 = 2 (role level 4..6), 4 = 4 (role level 7 and above), 7 = 7 (no role) | Buy path: slot index the linear probe starts at. |
 | `ret` | output | int | 0 |  | Return value of am_PssblUseObjAnsehen. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |

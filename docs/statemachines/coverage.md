@@ -55,5 +55,5 @@ game behaviour.
 | [plants](machines/plants/README.md) | 5 | 24 | 45 | 1 | 73 | 100.0% | 18 | 43 | 0 | 1 | 11 | 0 |
 | [runtime](machines/runtime/README.md) | 43 | 198 | 580 | 14 | 804 | 100.0% | 260 | 293 | 0 | 7 | 244 | 0 |
 | [server](machines/server/README.md) | 21 | 126 | 234 | 0 | 18 | 100.0% | 18 | 0 | 0 | 0 | 0 | 0 |
-| [ui](machines/ui/README.md) | 441 | 2235 | 4525 | 105 | 1116 | 100.0% | 445 | 413 | 0 | 29 | 229 | 0 |
-| unassigned | 0 | 0 | 0 | 0 | 1386 | 100.0% | 453 | 747 | 0 | 22 | 164 | 0 |
+| [ui](machines/ui/README.md) | 441 | 2235 | 4525 | 105 | 1102 | 100.0% | 434 | 410 | 0 | 29 | 229 | 0 |
+| unassigned | 0 | 0 | 0 | 0 | 1400 | 100.0% | 464 | 750 | 0 | 22 | 164 | 0 |

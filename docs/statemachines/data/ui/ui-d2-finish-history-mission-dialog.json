@@ -8,7 +8,7 @@
   "summary": "Runs when the local player's history mission job ends. It shows the mission debriefing and the outro movie, then lets the player play on without a mission, quit to the main loop, or take the next mission level. System message 10 reports the choice to the game.",
   "sources": [
     {
-      "function": "d2_FinishHistoryMissionDialog",
+      "function": "mis_MissionCompleteSingleplayer",
       "module": "GOLDTL",
       "va": "0x004b62e0",
       "basis": "native"
@@ -20,7 +20,7 @@
       "role": "input",
       "type": "int",
       "init": 1,
-      "doc": "Return value of d2_RunChooseHistoryLevelDialog.",
+      "doc": "Return value of mis_ChooseMissionContinueLevel.",
       "values": {
         "0": "0 play on",
         "255": "0xff quit",
@@ -48,13 +48,13 @@
       "role": "output",
       "type": "bool",
       "init": 0,
-      "doc": "gm_AllocMissionJob created the next mission job."
+      "doc": "mis_CreateMission created the next mission job."
     }
   ],
   "events": [
     {
       "id": "finish",
-      "label": "d2_FinishHistoryMissionDialog(flags)",
+      "label": "mis_MissionCompleteSingleplayer(flags)",
       "doc": "The game logic found that the local player's history mission is over, won or lost."
     },
     {
@@ -111,7 +111,7 @@
       ],
       "calls": [
         "gm_LookupMissionSpec",
-        "d2_ShowMissionSuccessCongrats",
+        "mis_ShowMissionOutro",
         "main_PlayOutroMovie"
       ],
       "doc": "The mission ended. The frame mask for the following dialogs gets mask 9 cleared and mask 0x100 set. If no job of the local player is found in the job table (0x004b6326), nothing is removed, the debriefing gets a null mission spec and the level dialog is offered level -1 instead of the finished level plus one.",
@@ -122,7 +122,7 @@
       "to": "choose",
       "event": "next",
       "calls": [
-        "d2_RunChooseHistoryLevelDialog"
+        "mis_ChooseMissionContinueLevel"
       ],
       "doc": "After the movie the player is asked what to do next. The offered level is the finished level plus one.",
       "src": "0x004b636e"
@@ -173,7 +173,7 @@
         "new_job = 1"
       ],
       "calls": [
-        "gm_AllocMissionJob",
+        "mis_CreateMission",
         "cm_RequestSysMessage",
         "cm_GetCommandStatus",
         "cm_StepCommandQueue"
@@ -184,7 +184,7 @@
   ],
   "notes": [
     "The body has 394 bytes in every client: GOLD 0x004b6110, GOLDDE 0x004b6110, GOLDTL 0x004b62e0 and GOLDDETL 0x004a4570. The three result branches and all calls were read from the GOLDTL listing and match the C body.",
-    "d2_RunMissionDialog (GOLD 0x004b5c20, GOLDDE 0x004b5c20, GOLDTL 0x004b5df0 and GOLDDETL 0x004a4080) shows the three choices as buttons of form special\\mission; see ui-d2-mission-dialog.",
-    "Receiver: case 10 of cm_ExSysMessage (GOLDTL native 0x004c975c) acts only if the sender id equals gm_ActiveMissionEntityId (otherwise status 2). It sets gm_ActiveMissionEntityId to -1, and a flag of 1 sets main_ExitGameLoopFlag, so every machine leaves the game loop. When gm_SelectedMissionIndex is 5 it also calls gm_SetFirstMissionJob for the local player with the message dword at +0x20."
+    "mis_ShowMasterNoncooperative (GOLD 0x004b5c20, GOLDDE 0x004b5c20, GOLDTL 0x004b5df0 and GOLDDETL 0x004a4080) shows the three choices as buttons of form special\\mission; see ui-d2-mission-dialog.",
+    "Receiver: case 10 of cm_ExSysMessage (GOLDTL native 0x004c975c) acts only if the sender id equals gm_ActiveMissionEntityId (otherwise status 2). It sets gm_ActiveMissionEntityId to -1, and a flag of 1 sets main_ExitGameLoopFlag, so every machine leaves the game loop. When gm_SelectedMissionIndex is 5 it also calls mis_SetCooperativeMission for the local player with the message dword at +0x20."
   ]
 }

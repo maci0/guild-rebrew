@@ -38846,7 +38846,7 @@
   {
     "va": 4863280,
     "size": 2951,
-    "name": "fcn.004a3530",
+    "name": "amt_GenTargets4Plr",
     "extent_history": [
       {
         "old_size": 2960,
@@ -38860,7 +38860,7 @@
   {
     "va": 4866240,
     "size": 316,
-    "name": "fcn.004a40c0",
+    "name": "amt_CalcPriceInfo",
     "extent_history": [
       {
         "old_size": 320,
@@ -39026,7 +39026,7 @@
   {
     "va": 4870064,
     "size": 533,
-    "name": "fcn.004a4fb0",
+    "name": "amt_GetUpgrade",
     "extent_history": [
       {
         "old_size": 544,
@@ -39075,7 +39075,7 @@
   {
     "va": 4870976,
     "size": 350,
-    "name": "fcn.004a5340",
+    "name": "amt_SelectPlayerCsh",
     "extent_history": [
       {
         "old_size": 352,
@@ -39103,7 +39103,7 @@
   {
     "va": 4871328,
     "size": 286,
-    "name": "fcn.004a54a0",
+    "name": "amt_SelectPlayerFilteredCsh",
     "extent_history": [
       {
         "old_size": 288,
@@ -39117,7 +39117,7 @@
   {
     "va": 4871616,
     "size": 471,
-    "name": "fcn.004a55c0",
+    "name": "amt_SelectPlayer",
     "extent_history": [
       {
         "old_size": 480,
@@ -39145,7 +39145,7 @@
   {
     "va": 4872096,
     "size": 444,
-    "name": "fcn.004a57a0",
+    "name": "amt_SelectPlayerFiltered",
     "extent_history": [
       {
         "old_size": 448,
@@ -39173,7 +39173,7 @@
   {
     "va": 4872544,
     "size": 729,
-    "name": "fcn.004a5960",
+    "name": "amt_SelectPlayerWerbung",
     "extent_history": [
       {
         "old_size": 729,
@@ -39215,7 +39215,7 @@
   {
     "va": 4873824,
     "size": 375,
-    "name": "fcn.004a5e60",
+    "name": "amt_SelectBuilding",
     "extent_history": [
       {
         "old_size": 384,
@@ -42404,7 +42404,7 @@
   {
     "va": 4930352,
     "size": 11,
-    "name": "fcn.004b3b30",
+    "name": "mis_Win",
     "extent_history": [
       {
         "old_size": 11,
@@ -42488,7 +42488,7 @@
   {
     "va": 4930496,
     "size": 58,
-    "name": "fcn.004b3bc0",
+    "name": "mis_FindActiveMission",
     "extent_history": [
       {
         "old_size": 64,
@@ -42502,7 +42502,7 @@
   {
     "va": 4930560,
     "size": 72,
-    "name": "fcn.004b3c00",
+    "name": "mis_Invalidate",
     "extent_history": [
       {
         "old_size": 72,
@@ -42537,7 +42537,7 @@
   {
     "va": 4930688,
     "size": 39,
-    "name": "fcn.004b3c80",
+    "name": "mis_MissionExists",
     "extent_history": [
       {
         "old_size": 48,
@@ -42551,7 +42551,7 @@
   {
     "va": 4930736,
     "size": 41,
-    "name": "fcn.004b3cb0",
+    "name": "mis_CountMissionsOfLevel",
     "extent_history": [
       {
         "old_size": 48,
@@ -42565,7 +42565,7 @@
   {
     "va": 4930784,
     "size": 92,
-    "name": "fcn.004b3ce0",
+    "name": "mis_IterateMissionsOfLevel",
     "extent_history": [
       {
         "old_size": 96,
@@ -42593,7 +42593,7 @@
   {
     "va": 4930880,
     "size": 56,
-    "name": "fcn.004b3d40",
+    "name": "mis_SetCooperativeMission",
     "extent_history": [
       {
         "old_size": 56,
@@ -42614,7 +42614,7 @@
   {
     "va": 4930944,
     "size": 33,
-    "name": "fcn.004b3d80",
+    "name": "mis_GetRandMission",
     "extent_history": [
       {
         "old_size": 33,
@@ -42635,7 +42635,7 @@
   {
     "va": 4930992,
     "size": 85,
-    "name": "fcn.004b3db0",
+    "name": "mis_GetRandMissionType",
     "extent_history": [
       {
         "old_size": 96,
@@ -42649,7 +42649,7 @@
   {
     "va": 4931088,
     "size": 165,
-    "name": "fcn.004b3e10",
+    "name": "mis_CreateMission",
     "extent_history": [
       {
         "old_size": 176,
@@ -42663,7 +42663,7 @@
   {
     "va": 4931264,
     "size": 274,
-    "name": "fcn.004b3ec0",
+    "name": "mis_PreviewMission",
     "extent_history": [
       {
         "old_size": 274,
@@ -42684,7 +42684,7 @@
   {
     "va": 4931552,
     "size": 450,
-    "name": "fcn.004b3fe0",
+    "name": "mis_ChooseMission",
     "extent_history": [
       {
         "old_size": 450,
@@ -42705,12 +42705,12 @@
   {
     "va": 4932016,
     "size": 576,
-    "name": "fcn.004b41b0"
+    "name": "mis_ChooseMissionLevel"
   },
   {
     "va": 4932592,
     "size": 603,
-    "name": "fcn.004b43f0",
+    "name": "mis_ChooseMissionContinueLevel",
     "extent_history": [
       {
         "old_size": 603,
@@ -42731,7 +42731,7 @@
   {
     "va": 4933200,
     "size": 102,
-    "name": "fcn.004b4650",
+    "name": "mis_Notify",
     "extent_history": [
       {
         "old_size": 112,
@@ -42843,7 +42843,7 @@
   {
     "va": 4933600,
     "size": 73,
-    "name": "fcn.004b47e0",
+    "name": "mis_ChkTalente",
     "extent_history": [
       {
         "old_size": 73,
@@ -42885,7 +42885,7 @@
   {
     "va": 4933728,
     "size": 97,
-    "name": "fcn.004b4860",
+    "name": "mis_ChkBauherr",
     "extent_history": [
       {
         "old_size": 112,
@@ -42899,7 +42899,7 @@
   {
     "va": 4933840,
     "size": 208,
-    "name": "fcn.004b48d0"
+    "name": "mis_ChkExpansion"
   },
   {
     "va": 4934048,
@@ -42946,7 +42946,7 @@
   {
     "va": 4934240,
     "size": 111,
-    "name": "fcn.004b4a60",
+    "name": "mis_ChkGlaube",
     "extent_history": [
       {
         "old_size": 112,
@@ -42960,7 +42960,7 @@
   {
     "va": 4934352,
     "size": 154,
-    "name": "fcn.004b4ad0",
+    "name": "mis_ChkMilitaerHerr",
     "extent_history": [
       {
         "old_size": 160,
@@ -42974,7 +42974,7 @@
   {
     "va": 4934512,
     "size": 151,
-    "name": "fcn.004b4b70",
+    "name": "mis_ChkMonopol",
     "extent_history": [
       {
         "old_size": 160,
@@ -42988,7 +42988,7 @@
   {
     "va": 4934672,
     "size": 79,
-    "name": "fcn.004b4c10",
+    "name": "mis_ChkGraf",
     "extent_history": [
       {
         "old_size": 80,
@@ -43002,7 +43002,7 @@
   {
     "va": 4934752,
     "size": 341,
-    "name": "fcn.004b4c60",
+    "name": "mis_ChkMonopol_Handwerk",
     "extent_history": [
       {
         "old_size": 352,
@@ -43016,7 +43016,7 @@
   {
     "va": 4935104,
     "size": 241,
-    "name": "fcn.004b4dc0",
+    "name": "mis_ChkMonopolUmland",
     "extent_history": [
       {
         "old_size": 256,
@@ -43058,7 +43058,7 @@
   {
     "va": 4935472,
     "size": 98,
-    "name": "fcn.004b4f30",
+    "name": "mis_ChkExitus",
     "extent_history": [
       {
         "old_size": 112,
@@ -43072,7 +43072,7 @@
   {
     "va": 4935584,
     "size": 115,
-    "name": "fcn.004b4fa0",
+    "name": "mis_ChkAnarchie",
     "extent_history": [
       {
         "old_size": 128,
@@ -43086,7 +43086,7 @@
   {
     "va": 4935712,
     "size": 68,
-    "name": "fcn.004b5020",
+    "name": "mis_ChkNPCGebs",
     "extent_history": [
       {
         "old_size": 80,
@@ -43100,7 +43100,7 @@
   {
     "va": 4935792,
     "size": 605,
-    "name": "fcn.004b5070",
+    "name": "mis_CheckSuccess",
     "extent_history": [
       {
         "old_size": 608,
@@ -43114,7 +43114,7 @@
   {
     "va": 4936400,
     "size": 140,
-    "name": "fcn.004b52d0",
+    "name": "mis_UpdateTime",
     "extent_history": [
       {
         "old_size": 144,
@@ -43142,7 +43142,7 @@
   {
     "va": 4936640,
     "size": 125,
-    "name": "fcn.004b53c0",
+    "name": "mis_CheckGebaeudeBesitzerSingle",
     "extent_history": [
       {
         "old_size": 128,
@@ -43156,7 +43156,7 @@
   {
     "va": 4936768,
     "size": 149,
-    "name": "fcn.004b5440",
+    "name": "mis_CheckGebaeudeBesitzerCooperative",
     "extent_history": [
       {
         "old_size": 160,
@@ -43170,7 +43170,7 @@
   {
     "va": 4936928,
     "size": 65,
-    "name": "fcn.004b54e0",
+    "name": "mis_ShowMissionForPlayer",
     "extent_history": [
       {
         "old_size": 65,
@@ -43191,7 +43191,7 @@
   {
     "va": 4937008,
     "size": 245,
-    "name": "fcn.004b5530",
+    "name": "mis_ShowMission",
     "extent_history": [
       {
         "old_size": 245,
@@ -43212,7 +43212,7 @@
   {
     "va": 4937264,
     "size": 1095,
-    "name": "fcn.004b5630",
+    "name": "mis_ShowMissionOutro",
     "extent_history": [
       {
         "old_size": 1104,
@@ -43261,7 +43261,7 @@
   {
     "va": 4938368,
     "size": 155,
-    "name": "fcn.004b5a80",
+    "name": "mis_ShowContinueNoMission",
     "extent_history": [
       {
         "old_size": 155,
@@ -43303,7 +43303,7 @@
   {
     "va": 4938560,
     "size": 684,
-    "name": "fcn.004b5b40",
+    "name": "mis_ShowMasterCooperative",
     "extent_history": [
       {
         "old_size": null,
@@ -43331,7 +43331,7 @@
   {
     "va": 4939248,
     "size": 711,
-    "name": "fcn.004b5df0",
+    "name": "mis_ShowMasterNoncooperative",
     "extent_history": [
       {
         "old_size": 720,
@@ -43359,7 +43359,7 @@
   {
     "va": 4940000,
     "size": 296,
-    "name": "fcn.004b60e0",
+    "name": "mis_ShowSlaveCooperative",
     "extent_history": [
       {
         "old_size": null,
@@ -43387,7 +43387,7 @@
   {
     "va": 4940304,
     "size": 168,
-    "name": "fcn.004b6210",
+    "name": "mis_ShowSlaveNoncooperative",
     "extent_history": [
       {
         "old_size": 168,
@@ -43422,7 +43422,7 @@
   {
     "va": 4940512,
     "size": 394,
-    "name": "fcn.004b62e0",
+    "name": "mis_MissionCompleteSingleplayer",
     "extent_history": [
       {
         "old_size": null,
@@ -43443,7 +43443,7 @@
   {
     "va": 4940912,
     "size": 57,
-    "name": "fcn.004b6470",
+    "name": "mis_MissionComplete",
     "extent_history": [
       {
         "old_size": 272,
@@ -43464,7 +43464,7 @@
   {
     "va": 4940976,
     "size": 204,
-    "name": "fcn.004b64b0",
+    "name": "gs_fio_SaveMissions",
     "extent_history": [
       {
         "old_size": null,
@@ -43492,7 +43492,7 @@
   {
     "va": 4941184,
     "size": 197,
-    "name": "fcn.004b6580",
+    "name": "gs_fio_LoadMissions",
     "extent_history": [
       {
         "old_size": 208,

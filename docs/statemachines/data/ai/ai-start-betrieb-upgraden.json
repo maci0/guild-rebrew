@@ -5,7 +5,7 @@
   "parent": "ai-decision-cycle",
   "subsystem": "ai",
   "kind": "sequence",
-  "summary": "Pick callback of computer player method 0x15: upgrade a workshop (Betrieb) with money. It finds an own building through the favor filter, asks ai_FindMissingBuildingUpgrade for a missing upgrade and delegates the purchase to a sub-method.",
+  "summary": "Pick callback of computer player method 0x15: upgrade a workshop (Betrieb) with money. It finds an own building through the favor filter, asks amt_GetUpgrade for a missing upgrade and delegates the purchase to a sub-method.",
   "sources": [
     {
       "function": "am_PssblUpgradeBetriebCredits",
@@ -42,21 +42,21 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "ai_FindEntityInFavorRange(kind 4, filter 0xa07d7bb0/1, 0..100) finds a building."
+      "doc": "amt_SelectBuilding(kind 4, filter 0xa07d7bb0/1, 0..100) finds a building."
     },
     {
       "name": "upgrade_found",
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "ai_FindMissingBuildingUpgrade returns nonzero."
+      "doc": "amt_GetUpgrade returns nonzero."
     },
     {
       "name": "container",
       "role": "input",
       "type": "int",
       "init": -1,
-      "doc": "Container id from ai_FindMissingBuildingUpgrade. -1 means none."
+      "doc": "Container id from amt_GetUpgrade. -1 means none."
     },
     {
       "name": "sub_ret",
@@ -205,7 +205,7 @@
       "to": "rejected",
       "guard": "!building_found",
       "calls": [
-        "ai_FindEntityInFavorRange"
+        "amt_SelectBuilding"
       ],
       "returns": "0",
       "src": "am_PssblUpgradeBetriebCredits:25",
@@ -215,7 +215,7 @@
       "from": "c-building",
       "to": "c-upgrade",
       "calls": [
-        "ai_FindEntityInFavorRange"
+        "amt_SelectBuilding"
       ],
       "src": "am_PssblUpgradeBetriebCredits:25",
       "doc": "This test is passed and the evaluation moves on to the next question."
@@ -226,7 +226,7 @@
       "guard": "!upgrade_found",
       "calls": [
         "gm_ResolveEntityById",
-        "ai_FindMissingBuildingUpgrade"
+        "amt_GetUpgrade"
       ],
       "returns": "0",
       "src": "am_PssblUpgradeBetriebCredits:30",
@@ -237,7 +237,7 @@
       "to": "c-target",
       "calls": [
         "gm_ResolveEntityById",
-        "ai_FindMissingBuildingUpgrade"
+        "amt_GetUpgrade"
       ],
       "src": "am_PssblUpgradeBetriebCredits:33",
       "doc": "An upgrade is missing. A purchase request for it is built."

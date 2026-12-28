@@ -241,10 +241,10 @@
         "gm_GetEntityTableEntry",
         "cm_RequestTransferCurrencyNoKill",
         "gm_ModifyHealth",
-        "ai_FindEntityInFavorRange",
+        "amt_SelectBuilding",
         "cm_SendCopyEntityData"
       ],
-      "doc": "The player accepts and can afford it: the price is paid, the deed costs 16 action points, and the poisoning order is sent for the victim's location. Checks at 0x58a86f, 0x58a89b and 0x58a8ac. Adds the price to field +0x28 of the entity table entry, moves the money (0x58a8fd), lowers the action points by 0x10 (0x58a91d) and sends the message (0x58aa3c). The message target building is the victim's field +0x170, else +0x16c, else an ai_FindEntityInFavorRange result."
+      "doc": "The player accepts and can afford it: the price is paid, the deed costs 16 action points, and the poisoning order is sent for the victim's location. Checks at 0x58a86f, 0x58a89b and 0x58a8ac. Adds the price to field +0x28 of the entity table entry, moves the money (0x58a8fd), lowers the action points by 0x10 (0x58a91d) and sends the message (0x58aa3c). The message target building is the victim's field +0x170, else +0x16c, else an amt_SelectBuilding result."
     },
     {
       "from": "open",

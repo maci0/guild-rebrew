@@ -8,7 +8,7 @@
   "summary": "Modal text dialog for a special mission. It shows text 0x1b99 'Continue without assignment' and one button, text 0x7d 'Continue' (both read from the game's text data) and closes on a right click or when d2_DialogButtonAction is 2.",
   "sources": [
     {
-      "function": "d2_RunSpecialMissionDialog",
+      "function": "mis_ShowContinueNoMission",
       "module": "GOLDTL",
       "va": "0x004b5a80",
       "status": "RELOC",
@@ -27,7 +27,7 @@
   "events": [
     {
       "id": "enter",
-      "label": "d2_RunSpecialMissionDialog(flags)",
+      "label": "mis_ShowContinueNoMission(flags)",
       "doc": "The game shows the special mission notice."
     },
     {
@@ -73,7 +73,7 @@
       "actions": [
         "close_requested = 0"
       ],
-      "src": "d2_RunSpecialMissionDialog:5",
+      "src": "mis_ShowContinueNoMission:5",
       "calls": [
         "d2_LoadForm",
         "d2_CenterDialogWindows",
@@ -89,7 +89,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunSpecialMissionDialog:15",
+      "src": "mis_ShowContinueNoMission:15",
       "doc": "The player dismisses the notice with the right mouse button."
     },
     {
@@ -99,7 +99,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunSpecialMissionDialog:18",
+      "src": "mis_ShowContinueNoMission:18",
       "doc": "The player dismisses the notice with its button."
     },
     {
@@ -107,7 +107,7 @@
       "to": "closed",
       "event": "frame",
       "guard": "close_requested",
-      "src": "d2_RunSpecialMissionDialog:22",
+      "src": "mis_ShowContinueNoMission:22",
       "calls": [
         "d2_DestroyForm"
       ],
@@ -117,7 +117,7 @@
       "from": "open",
       "to": "open",
       "event": "frame",
-      "src": "d2_RunSpecialMissionDialog:13",
+      "src": "mis_ShowContinueNoMission:13",
       "doc": "Nothing was decided this frame; the dialog stays on screen."
     }
   ],

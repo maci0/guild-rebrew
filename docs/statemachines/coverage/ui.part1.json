@@ -295,7 +295,7 @@
     "reason": "Primary source of ui-d2-enter-objekt-interior."
   },
   {
-    "functions": ["d2_FinishHistoryMissionDialog"],
+    "functions": ["mis_MissionCompleteSingleplayer"],
     "verdict": "machine",
     "machine": "ui-d2-finish-history-mission-dialog",
     "reason": "Primary source of ui-d2-finish-history-mission-dialog."

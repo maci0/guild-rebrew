@@ -75,7 +75,7 @@
       "calls": [
         "io_sprintf",
         "gm_RandomMod",
-        "ai_FindEntityInFavorRange",
+        "amt_SelectBuilding",
         "gm_ResolveEntityById",
         "he_PostEntityMessage",
         "gm_CalcPersonWealth",

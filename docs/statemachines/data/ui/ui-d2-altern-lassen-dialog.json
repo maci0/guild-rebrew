@@ -187,10 +187,10 @@
         "sent = 1"
       ],
       "calls": [
-        "ai_FindEntityInFavorRange",
+        "amt_SelectBuilding",
         "cm_SendCopyEntityData"
       ],
-      "doc": "The player presses OK with enough action points and a worker selected. The kind 0x89 message carries the building owner and building as actor (+8, +0xc), the selected worker (+0x60, +0x38), the picked target (+0x5c), the value 4 (+0x64) and a second person (+0x58): the entity at target record +0x170, else the one at +0x16c, and only when both are empty the person ai_FindEntityInFavorRange finds for the local player (0x0058f8d7..0x0058f95e).",
+      "doc": "The player presses OK with enough action points and a worker selected. The kind 0x89 message carries the building owner and building as actor (+8, +0xc), the selected worker (+0x60, +0x38), the picked target (+0x5c), the value 4 (+0x64) and a second person (+0x58): the entity at target record +0x170, else the one at +0x16c, and only when both are empty the person amt_SelectBuilding finds for the local player (0x0058f8d7..0x0058f95e).",
       "src": "0x0058f96a"
     },
     {

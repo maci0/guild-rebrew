@@ -664,7 +664,7 @@
     "reason": "Walks a plan row and its ingredient rows recursively, counting raw goods (kind 0x17 or 0x25) and other goods once each and marking counted rows with flag bit 0."
   },
   {
-    "functions": ["ai_EvalRecipePriceRatios"],
+    "functions": ["amt_CalcPriceInfo"],
     "verdict": "part-of",
     "machine": "ai-method-zunft-preismanipulation",
     "reason": "Fills a price calculation for one of 0x25 recipes: season price over base value for each good, the best, worst and average ratio."
@@ -820,7 +820,7 @@
     "reason": "Mission condition test that is true when the entity's money (+0x38, in town units) exceeds the threshold at +0x14 of the condition."
   },
   {
-    "functions": ["gm_CheckMissionHoldDuration"],
+    "functions": ["mis_UpdateTime"],
     "verdict": "part-of",
     "machine": "mission-condition-check",
     "reason": "Keeps a start timestamp in the holder: stamps the game time when the flag first holds, reports whether at least limit minutes have passed since, and clears the stamp when the flag is false."
@@ -829,7 +829,7 @@
     "functions": ["ai_FilterRankCandidateLimit"],
     "verdict": "part-of",
     "machine": "mission-condition-check",
-    "reason": "Mission condition that runs the minute timer of gm_CheckMissionHoldDuration with the flag \"rank byte +0xd at least spec[5]\" and limit spec[6]."
+    "reason": "Mission condition that runs the minute timer of mis_UpdateTime with the flag \"rank byte +0xd at least spec[5]\" and limit spec[6]."
   },
   {
     "functions": ["ai_FindDunkleEckeStraftat"],
@@ -850,7 +850,7 @@
     "reason": "Needs 4 action points, object 0x1fc in the graveyard, an idle worker and no action 0x88 there, then picks a ranked victim and fills the two target blocks with its home building."
   },
   {
-    "functions": ["ai_FindMissingBuildingUpgrade"],
+    "functions": ["amt_GetUpgrade"],
     "verdict": "part-of",
     "machine": "ai-start-betrieb-upgraden",
     "reason": "Walks the building prototype's component list and returns the first component not present whose two prerequisites are present, with its parent container or -1. Native GOLDTL 0x004a4fb0 checked: matches the C."

@@ -11,8 +11,8 @@
     "title": "A shared monopoly",
     "category": "exploit",
     "machine": "mission-condition-check",
-    "text": "In a game with several human players, the building monopoly mission goal counts all their buildings together. gm_HasBuildingGroupMonopoly ignores the player it is asked about, and the ownership count accepts any building owned by a human player (kind 6 or 7), so humans who split the six building classes between them all meet the goal.",
-    "evidence": ["gm_HasBuildingGroupMonopoly:1", "gm_SummarizeBuildingOwnership:21"],
+    "text": "In a game with several human players, the building monopoly mission goal counts all their buildings together. mis_ChkMonopol_Handwerk ignores the player it is asked about, and the ownership count accepts any building owned by a human player (kind 6 or 7), so humans who split the six building classes between them all meet the goal.",
+    "evidence": ["mis_ChkMonopol_Handwerk:1", "mis_CheckGebaeudeBesitzerCooperative:21"],
     "basis": "source"
   },
   {
@@ -149,7 +149,7 @@
     "category": "bug",
     "machine": "ai-start-cannon-tower",
     "text": "When a computer player searches for a target within a favour range, for example a building of someone it likes at most 32 to 63 for a cannon tower shot, the search compares each favour with an uninitialised local variable for both bounds. A candidate passes only if its favour equals that stale value.",
-    "evidence": ["ai_FindEntityInFavorRange:38", "GOLDTL 0x004a5f6d", "ai_StartCannonTower:47"],
+    "evidence": ["amt_SelectBuilding:38", "GOLDTL 0x004a5f6d", "ai_StartCannonTower:47"],
     "basis": "source"
   },
   {
@@ -1186,7 +1186,7 @@
     "category": "odd",
     "machine": "ui-d2-finish-history-mission-dialog",
     "text": "The history mission dialog clears the completed mission and allocates the selected continuation on the local machine. Its follow-up system message carries the player ID and a stop flag, so that message alone does not identify the selected continuation.",
-    "evidence": ["GOLDTL 0x004b6425", "GOLDTL 0x004b643c", "d2_FinishHistoryMissionDialog:48"],
+    "evidence": ["GOLDTL 0x004b6425", "GOLDTL 0x004b643c", "mis_MissionCompleteSingleplayer:48"],
     "basis": "native"
   },
   {

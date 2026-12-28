@@ -96,12 +96,12 @@
     "machine": "ui-d2-mine-interior-hud"
   },
   {
-    "functions": ["d2_ShowMissionSuccessCongrats"],
+    "functions": ["mis_ShowMissionOutro"],
     "verdict": "machine",
     "machine": "ui-d2-mission-briefing-dialog"
   },
   {
-    "functions": ["d2_RunMissionDialog"],
+    "functions": ["mis_ShowMasterNoncooperative"],
     "verdict": "machine",
     "machine": "ui-d2-mission-dialog"
   },
@@ -355,7 +355,7 @@
     "machine": "ui-d2-social-actions-hud"
   },
   {
-    "functions": ["d2_RunSpecialMissionDialog"],
+    "functions": ["mis_ShowContinueNoMission"],
     "verdict": "machine",
     "machine": "ui-d2-special-mission-dialog"
   },

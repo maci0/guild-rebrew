@@ -131,7 +131,7 @@ int amt_FindOfficeSlotsByKind(int, int, void*);
 void* gm_StartFilteredEntitySearch(int, int, int);
 void* gm_FindNextFilteredEntity(void);
 int gm_HasActiveSpecialObject(void*, int);
-int ai_FindEntityInFavorRange(
+int amt_SelectBuilding(
 	unsigned short* entity,
 	int kind,
 	int filterLo,
@@ -140,7 +140,7 @@ int ai_FindEntityInFavorRange(
 	float maximum,
 	int* resultId
 );
-unsigned int gm_FindEntityCandidatesInRange(
+unsigned int amt_SelectPlayer(
 	void* actor,
 	unsigned int requestedCount,
 	unsigned int* queryFlags,
@@ -951,8 +951,8 @@ int rndm_ExLieder(int* request)
 	}
 	f.mask = 0x400000;
 	f.b = 0;
-	if (((int (*)(char* p, int kind, F8 f, int c, float r, int* out))
-			 ai_FindEntityInFavorRange)(h, 6, f, 0, 100.0f, &x) == 0) {
+	if (((int (*)(char* p, int kind, F8 f, int c, float r, int* out)) amt_SelectBuilding)(h, 6, f, 0, 100.0f, &x) ==
+		0) {
 		return 0x400;
 	}
 	if (gm_ResolveEntityById((void**) &y, 0, 0, x) == 0) {
@@ -1065,7 +1065,7 @@ int rndm_ExAnschlag(int* request)
 		return 1;
 	}
 	frame[1] = 0x600c00;
-	if (gm_FindEntityCandidatesInRange(ent, 1, &frame[1], 0.0f, 100.0f, &frame[0]) == 0) {
+	if (amt_SelectPlayer(ent, 1, &frame[1], 0.0f, 100.0f, &frame[0]) == 0) {
 		return 0x400;
 	}
 	slot = (ENTITY_SLOT*) ((int) ((char (*)[])(&spiel_ActorSlots.gm_EntitySlotTable)) + (frame[0] & 0xffff) * 0x21c);
@@ -1093,7 +1093,7 @@ int rndm_ExBeinkleid(void* request)
 		return 1;
 	}
 	d2 = 0x600c00;
-	if (gm_FindEntityCandidatesInRange(p, 1, &d2, 33.0f, 100.0f, &w1) == 0) {
+	if (amt_SelectPlayer(p, 1, &d2, 33.0f, 100.0f, &w1) == 0) {
 		return 0x400;
 	}
 	e = (void*) ((int) ((char*) spiel_ActorSlots.gm_EntitySlotTable) + 540 * w1);
@@ -1120,7 +1120,7 @@ int rndm_ExUeberfall(void* request)
 		return 1;
 	}
 	d2 = 0x600c01;
-	if (gm_FindEntityCandidatesInRange(p, 1, &d2, 33.0f, 100.0f, &w1) == 0) {
+	if (amt_SelectPlayer(p, 1, &d2, 33.0f, 100.0f, &w1) == 0) {
 		return 0x400;
 	}
 	e = (void*) ((int) ((char*) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[w1]));
@@ -1291,7 +1291,7 @@ int rndm_ExKleidung(int* obj)
 		return 0x400;
 	}
 	b = 0x600c00;
-	if (gm_FindEntityCandidatesInRange((char*) h, 1, &b, 0, 100.0f, &a) == 0) {
+	if (amt_SelectPlayer((char*) h, 1, &b, 0, 100.0f, &a) == 0) {
 		return 0x400;
 	}
 	type = a & 0xffff;
@@ -1333,7 +1333,7 @@ int rndm_ExTomate(void* request)
 		return 0x400;
 	}
 	mask = 0x600c00;
-	if (gm_FindEntityCandidatesInRange(entity, 1, &mask, 0.0f, 100.0f, &index) == 0) {
+	if (amt_SelectPlayer(entity, 1, &mask, 0.0f, 100.0f, &index) == 0) {
 		return 0x400;
 	}
 	target = (void*) (((char*) spiel_ActorSlots.gm_EntitySlotTable) + 540 * index);
@@ -1368,7 +1368,7 @@ int rndm_ExGestank(void* msg)
 		return 0x400;
 	}
 	d2 = 0x600c00;
-	if (gm_FindEntityCandidatesInRange(actor, 1, &d2, 0.0f, 100.0f, &w1) == 0) {
+	if (amt_SelectPlayer(actor, 1, &d2, 0.0f, 100.0f, &w1) == 0) {
 		return 0x400;
 	}
 	target = (void*) (((char*) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[w1]));

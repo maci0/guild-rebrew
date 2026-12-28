@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-choose-mission-dialog-gold.json`](../../data/ui/u
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Windows and controls](map-ui-widgets.md) / [Modal dialog run loop](ui-dialog-loop.md)
 
-History mission menu of the GOLD edition (form Menu\CHOOSEHISTORY). Under the heading "Your Assignments" (text 0x1ac5) a radio group holds "Free Game" and five assignment levels from "Very Easy Assignments" to "Very Hard Assignments" (texts 0x1ac7 to 0x1acc), plus "Multiplayer Assignments" (0x1acd) when more than one player takes part. Picking an entry stores gm_SelectedMissionIndex and runs d2_ChooseMission. The dialog stays open when that call returns 0xff.
+History mission menu of the GOLD edition (form Menu\CHOOSEHISTORY). Under the heading "Your Assignments" (text 0x1ac5) a radio group holds "Free Game" and five assignment levels from "Very Easy Assignments" to "Very Hard Assignments" (texts 0x1ac7 to 0x1acc), plus "Multiplayer Assignments" (0x1acd) when more than one player takes part. Picking an entry stores gm_SelectedMissionIndex and runs mis_ChooseMission. The dialog stays open when that call returns 0xff.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-choose-mission-dialog-gold)
 
@@ -43,18 +43,18 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Menu loop | The mission menu appears with the free game entry preselected. | `result = 0`<br>`close_requested = 0` | `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetForm` `io_Text` `d2_GetWindowListItem` `d2_CreateRadioGroup` `d2_SelectRadioGroup` `d2_AddToRadioGroup` | `GOLD.d2_RunChooseMissionDialog:17` |
-| 1 | Menu loop | cancel |  | Menu loop | The player backs out of the mission menu. The caller receives 0xff, which means no choice. | `result = 0xff`<br>`close_requested = 1` |  | `GOLD.d2_RunChooseMissionDialog:47` |
-| 2 | Menu loop | pick-free-game |  | Menu loop | The player picks the free game without a mission. Mission index -1 stands for no mission. | `selected_mission = -1`<br>`result = 0`<br>`close_requested = 1` |  | `GOLD.d2_RunChooseMissionDialog:53` |
-| 3 | Menu loop | pick-mission | `mission_slot < 5 \|\| multiplayer` | Menu loop | The player picks a mission. The mission briefing (d2_ChooseMission) runs; if the player backs out the menu stays open, otherwise it closes with the briefing result. | `selected_mission = mission_slot`<br>`result = choose_result`<br>`close_requested = choose_result != 0xff` | `d2_SelectRadioGroup` `d2_ChooseMission` | `GOLD.d2_RunChooseMissionDialog:58` |
-| 4 | Menu loop | frame | `close_requested` | Closed | The menu closes and its radio group and window are released. |  | `d2_ClearRadioGroup` `d2_DestroyForm` | `GOLD.d2_RunChooseMissionDialog:87` |
-| 5 | Menu loop | frame |  | Menu loop | A frame without a decision. The highlighted entry follows mouse and keyboard. |  | `d2_UpdateRadioGroup` | `GOLD.d2_RunChooseMissionDialog:85` |
+| 0 | Not running | enter |  | Menu loop | The mission menu appears with the free game entry preselected. | `result = 0`<br>`close_requested = 0` | `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetForm` `io_Text` `d2_GetWindowListItem` `d2_CreateRadioGroup` `d2_SelectRadioGroup` `d2_AddToRadioGroup` | `GOLD.mis_ChooseMissionLevel:17` |
+| 1 | Menu loop | cancel |  | Menu loop | The player backs out of the mission menu. The caller receives 0xff, which means no choice. | `result = 0xff`<br>`close_requested = 1` |  | `GOLD.mis_ChooseMissionLevel:47` |
+| 2 | Menu loop | pick-free-game |  | Menu loop | The player picks the free game without a mission. Mission index -1 stands for no mission. | `selected_mission = -1`<br>`result = 0`<br>`close_requested = 1` |  | `GOLD.mis_ChooseMissionLevel:53` |
+| 3 | Menu loop | pick-mission | `mission_slot < 5 \|\| multiplayer` | Menu loop | The player picks a mission. The mission briefing (mis_ChooseMission) runs; if the player backs out the menu stays open, otherwise it closes with the briefing result. | `selected_mission = mission_slot`<br>`result = choose_result`<br>`close_requested = choose_result != 0xff` | `d2_SelectRadioGroup` `mis_ChooseMission` | `GOLD.mis_ChooseMissionLevel:58` |
+| 4 | Menu loop | frame | `close_requested` | Closed | The menu closes and its radio group and window are released. |  | `d2_ClearRadioGroup` `d2_DestroyForm` | `GOLD.mis_ChooseMissionLevel:87` |
+| 5 | Menu loop | frame |  | Menu loop | A frame without a decision. The highlighted entry follows mouse and keyboard. |  | `d2_UpdateRadioGroup` | `GOLD.mis_ChooseMissionLevel:85` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `enter` | d2_RunChooseMissionDialog() | The GOLD new game flow asks the player which mission to play. |
+| `enter` | mis_ChooseMissionLevel() | The GOLD new game flow asks the player which mission to play. |
 | `cancel` | Right button released, Escape, or button action 1 | The player backs out with a right click, Escape or the cancel button. |
 | `pick-free-game` | Button action 0 on the first entry | The player accepts with the first list entry selected, which stands for a game without a mission. |
 | `pick-mission` | Button action 0 on a mission entry | The player accepts with one of the assignment level entries selected. |
@@ -66,7 +66,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `multiplayer` | input | bool | 0 |  | gm_PlayerCount > 1: the entry for index 5, "Multiplayer Assignments", exists. |
 | `mission_slot` | input | int | 0 | 0..5 | Assignment entry under the cursor, 0 to 5: 0 Very Easy, 1 Easy, 2 Medium, 3 Hard, 4 Very Hard, 5 Multiplayer Assignments. |
-| `choose_result` | input | int | 1 |  | Return value of d2_ChooseMission. 0xff means the player backed out. |
+| `choose_result` | input | int | 1 |  | Return value of mis_ChooseMission. 0xff means the player backed out. |
 | `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested as seen by this loop. |
 | `selected_mission` | output | int | -1 |  | gm_SelectedMissionIndex. -1 is the free game. |
 | `result` | output | int | 0 |  | Return value. 0xff means cancelled. |
@@ -75,10 +75,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunChooseMissionDialog` | C source | EXACT | GOLD `0x004b4040` | [`gm_mission.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_mission.c) |
+| `mis_ChooseMissionLevel` | C source | EXACT | GOLD `0x004b4040` | [`gm_mission.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_mission.c) |
 
 ## Notes
 
-- GOLD only (0x004b4040, RELOC). The add-on editions use d2_RunChooseMissionDialog (machine ui-d2-choose-mission-dialog).
+- GOLD only (0x004b4040, RELOC). The add-on editions use mis_ChooseMissionLevel (machine ui-d2-choose-mission-dialog).
 - The back entry is text 0x7e "%in[Back]", read from the game's text data, so its action comes from the text markup and not from the form: the form Menu\CHOOSEHISTORY in the game's form data holds only a background picture and a font. The markup letter n sets flag 0x10 on the inline text button (d2_TextOut:332-334), and in GOLD d2_UpdateRadioGroup turns that flag into action 1 for such a button (d2_UpdateRadioGroup:2), while the a entries of 0x1ac5/0x1ac6 give action 0. So the back entry cancels, as the machine models. This rests on the C bodies of both functions; it agrees with the combat start dialog, where the %ia answer is action 0 in GOLD and 2 in the add-on editions and %in is action 1.
-- If button action 0 arrives on a control that matches none of the seven ids, the else branch at GOLD.d2_RunChooseMissionDialog:57 still calls d2_ChooseMission with the previous gm_SelectedMissionIndex.
+- If button action 0 arrives on a control that matches none of the seven ids, the else branch at GOLD.mis_ChooseMissionLevel:57 still calls mis_ChooseMission with the previous gm_SelectedMissionIndex.

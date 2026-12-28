@@ -39,7 +39,7 @@ Prefix witnesses in the current source tree:
 | --- | --- |
 | `ain_` | Base `Develop/F3/f3_ai_instant.c` dice callbacks, retained in Gold `DieGildeAddOn/ai/ai_entscheidungen.c` |
 | `am_` | `am_Open1` score, start and execution callback registrations in Base `Develop/F3/f3_ai_method1.c` and Gold `DieGildeAddOn/ai/ai_methoden.c` |
-| `amt_` | Base `Develop/F3/f3_ai_mtools.c` method tools, including the shared score callback in Gold `DieGildeAddOn/ai/ai_objekte.c` |
+| `amt_` | Base `Develop/F3/f3_ai_mtools.c` method tools. Match the candidate ring and distinguish one-output selectors from multi-output collectors in Gold `ai/ai_objekte.c`. |
 | `amt_` | Base `Develop/F3/f3_amt.c` office requests and slot lookups, retained in Gold `DieGildeAddOn/game/aemter.c` |
 | `sim_` | Base `Develop/F3/f3_sim.c` names simulation and tax routines retained in Gold `DieGildeAddOn/game/sim.c`. Match the disaster tags, tax dispatcher and residence fields across editions. Preserve spellings such as `sim_GetDesasterInfo` and `sim_ExSimDesaster`. |
 | `msg_` | Base `Develop/F3/f3_messages.c` names 18 notifications. Gold retains their order and format-ID families in `DieGildeAddOn/windows/notify.c`. |
@@ -74,6 +74,7 @@ Prefix witnesses in the current source tree:
 | `d2_` | Base `Units/d2/d2.c` names the paintbox, buttons and markup renderer. Gold retains their call relationships in `Units/d2.v1/d2.c`. |
 | `lc_` | Base `F3/f3_locations.c` and `f3_locations2.c` name church dialogs, production UI, site callbacks and opening-hours checks. Match Gold form IDs, calls and callback operands in `windows/produktion.c`. Keep both renderer bodies of `lc_KircheTop5`. |
 | `ls_` | Base `F3/loadsave.c` names save dispatch and record readers. Match the stream fields and callers in Gold. Preserve the archive spelling `ls_memread`. |
+| `mis_`, `gs_fio_` | Base `F3/f3_mission.c` names follow the condition slots, dialog paths and job records into Gold `ai/gm_mission.c`. Keep both bodies of `mis_ChooseMissionLevel` and the wider Gold save IDs. |
 | `dd_`, `d3d_` | Base `Units/dd_vesa/dd_vesa.c` and Gold display setup, buffer locks and pixel conversions. Preserve attested exceptions such as `mDDEnumCallback`. Check the renderer before binding a shared name. |
 | `d3d_`, `can_mipmap` | Base `Units/d3/d3_d3d.c` names the DirectDraw device callbacks, texture routines and render-state setters. Match their COM calls and arguments in Gold. `can_mipmap` is the one-byte capability set from the mip filter and read by the texture loaders. |
 | `d3_`, `d3io_` | Base `Units/d3/d3_io.c` names the mesh and stock operations. Confirm shared roles from Gold call order, directory writes and reference counts. Preserve `d3_AnimDir` for the animation directory buffer and attested exceptions including `CalculateObjectSize` and `CalculatePointNormals`. |

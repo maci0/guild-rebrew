@@ -75,7 +75,7 @@
     "functions": ["ai_SelectAnschwaerzenTargets"],
     "verdict": "part-of",
     "machine": "ai-social-cooldown-flags",
-    "reason": "Target picker of am_PssblAnschwaerzen: needs level 3 at +0x194, finds a low-favor accuser source and a high-favor victim with gm_FindEntityCandidate, and accepts only if a skill duel roll succeeds."
+    "reason": "Target picker of am_PssblAnschwaerzen: needs level 3 at +0x194, finds a low-favor accuser source and a high-favor victim with amt_SelectPlayerFilteredCsh, and accepts only if a skill duel roll succeeds."
   },
   {
     "functions": ["ai_SelectDrohenTarget"],
@@ -102,7 +102,7 @@
     "reason": "Returns a random torture instrument index 0 to 6, which cut_HandleProzessEvent stores as the computer accuser's choice at context +0x94."
   },
   {
-    "functions": ["ai_SelectRankedCandidates"],
+    "functions": ["amt_SelectPlayerCsh"],
     "verdict": "part-of",
     "machine": "ai-candidate-ring",
     "reason": "Fills up to three target slots: first the feud target when it passes the filter, then for each slot steps the candidate ring until a candidate within the score range passes gm_MatchesTargetFilter."

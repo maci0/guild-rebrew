@@ -113,7 +113,7 @@ stateDiagram-v2
 | 7 store dword 0x14cbcb4 | `7` | normal | Stores the dword at +0x11. |  |
 | 8 begin mission entity | `8` | normal | Accepted only when gm_ActiveMissionEntityId is -1 and the entity exists. Stores the id. |  |
 | 9 store mode byte 0x6a3440 | `9` | normal | Stores bits 8..15 at 0x6a3440 and the dword +0x15 at 0x7e1f60. |  |
-| 10 end mission entity | `10` | normal | Accepted only when the id equals gm_ActiveMissionEntityId. Resets it to -1. +0x21 == 1 sets main_ExitGameLoopFlag. Mode byte 5 calls gm_SetFirstMissionJob. |  |
+| 10 end mission entity | `10` | normal | Accepted only when the id equals gm_ActiveMissionEntityId. Resets it to -1. +0x21 == 1 sets main_ExitGameLoopFlag. Mode byte 5 calls mis_SetCooperativeMission. |  |
 | 11 no client action | `11` | normal | Sub type 11 does nothing on the client. Its purpose is unknown. |  |
 | 12 rebuild scene | `12` | normal | Selects scene context 0, calls d3sm_Update, restores the context and clears the pointer at 0x6b5c54. |  |
 | 13 refresh Wimpel textures | `13` | normal | sv_ChangeWappen with +0x11. Wimpel is the building pennant. |  |
@@ -152,7 +152,7 @@ stateDiagram-v2
 | 17 | 8 begin mission entity | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |
 | 18 | Idle | exec-client | `sub == 9` | 9 store mode byte 0x6a3440 | A mode byte and a value are distributed. Mode 5 is tested when a mission ends; the rest is unknown. | `status = 1` |  | `0x004c9747` |
 | 19 | 9 store mode byte 0x6a3440 | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |
-| 20 | Idle | exec-client | `sub == 10 && id_match` | 10 end mission entity | The active mission ends. It can also end the running game. | `status = 1` | `gm_SetFirstMissionJob` | `0x004c975c` |
+| 20 | Idle | exec-client | `sub == 10 && id_match` | 10 end mission entity | The active mission ends. It can also end the running game. | `status = 1` | `mis_SetCooperativeMission` | `0x004c975c` |
 | 21 | 10 end mission entity | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |
 | 22 | Idle | exec-client | `sub == 11` | 11 no client action | Sub type 11 has no client code. Jump table slot points at the common exit 0x004c98e9. | `status = 1` |  | `0x004c994c` |
 | 23 | 11 no client action | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |

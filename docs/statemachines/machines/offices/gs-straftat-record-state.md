@@ -49,7 +49,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Free | add | `free_slot` | 1 Active | The crime is stored with a new id, the neighbourhood's crime level rises, and every character whose running action of type 0x18 targets the offender (target_id) receives evidence, until gs_AddBeweis fails. When the command has an output buffer, each witness of type 6 or 7 also gets a message naming the offender. |  | `cm_FindFreeCrimeSlot` `gm_IncrementMissionActionCount` `gm_AddNeighborhoodLawEffect` `he_StartHandlungSearch` `gs_AddBeweis` `msg_Beweise` | `cm_ExAddStraftat:26` |
+| 0 | 0 Free | add | `free_slot` | 1 Active | The crime is stored with a new id, the neighbourhood's crime level rises, and every character whose running action of type 0x18 targets the offender (target_id) receives evidence, until gs_AddBeweis fails. When the command has an output buffer, each witness of type 6 or 7 also gets a message naming the offender. |  | `cm_FindFreeCrimeSlot` `mis_Notify` `gm_AddNeighborhoodLawEffect` `he_StartHandlungSearch` `gs_AddBeweis` `msg_Beweise` | `cm_ExAddStraftat:26` |
 | 1 | 0 Free | add |  | 0 Free | All 512 records are in use, so the crime is not recorded. |  |  | `cm_ExAddStraftat:21` |
 | 2 | 1 Active | hold |  | Held by a court action | A trial starts: the crimes of the accused for which the accuser holds evidence are reserved for this trial. |  |  | `cm_UpdateStraftatState:17` |
 | 3 | Held by a court action | unhold |  | 1 Active | The trial released the crime without a verdict on it, so it is on file again. |  |  | `cm_UpdateStraftatState:29` |

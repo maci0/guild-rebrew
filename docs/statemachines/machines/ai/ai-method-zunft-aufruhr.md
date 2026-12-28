@@ -86,8 +86,8 @@ stateDiagram-v2
 | 9 | Guild rank allows it? | automatic |  | Cost within 22% of treasury? | The rank is sufficient. Next is the price. |  | `amt_CanUpgradeBuildingTier2` | `am_PssblZunftAufruhr:16` |
 | 10 | Cost within 22% of treasury? | automatic | `max(wealth / 100, 160) > treasury * 22 / 100` | Rejected (returns 0) | The riot would cost more than the actor is willing to spend. | returns `0` | `gm_CalcPersonWealth` `gm_GetSeasonTreasury` | `am_PssblZunftAufruhr:20` |
 | 11 | Cost within 22% of treasury? | automatic |  | Target found? | The actor can afford it and looks for a target. |  | `gm_CalcPersonWealth` `gm_GetSeasonTreasury` | `am_PssblZunftAufruhr:20` |
-| 12 | Target found? | automatic | `!target_found` | Rejected (returns 0) | No suitable target exists among the entities the actor knows, so the plan is dropped. | returns `0` | `ai_FindEntityInFavorRange` `gm_RandomMod` | `am_PssblZunftAufruhr:26` |
-| 13 | Target found? | automatic |  | Target record resolved? | A target id was found and is now resolved to its record. |  | `ai_FindEntityInFavorRange` `gm_RandomMod` | `am_PssblZunftAufruhr:26` |
+| 12 | Target found? | automatic | `!target_found` | Rejected (returns 0) | No suitable target exists among the entities the actor knows, so the plan is dropped. | returns `0` | `amt_SelectBuilding` `gm_RandomMod` | `am_PssblZunftAufruhr:26` |
+| 13 | Target found? | automatic |  | Target record resolved? | A target id was found and is now resolved to its record. |  | `amt_SelectBuilding` `gm_RandomMod` | `am_PssblZunftAufruhr:26` |
 | 14 | Target record resolved? | automatic | `!target_resolved` | Rejected (returns 0) | The target no longer exists. | returns `0` | `gm_ResolveEntityById` | `am_PssblZunftAufruhr:30` |
 | 15 | Target record resolved? | automatic |  | Any entity belongs to the target? | The target exists. The actor checks that someone belongs to it. |  | `gm_ResolveEntityById` | `am_PssblZunftAufruhr:30` |
 | 16 | Any entity belongs to the target? | automatic | `members == 0` | Rejected (returns 0) | Nobody belongs to the target, so a riot would hit no one. | returns `0` |  | `am_PssblZunftAufruhr:39` |
@@ -111,7 +111,7 @@ stateDiagram-v2
 | `tier2_ok` | input | bool | 1 |  | amt_CanUpgradeBuildingTier2(entity) == 1: the actor byte +0x169 is 0x1e..0x21, the matching guild building (kind 0x17..0x1a) exists, is not flagged (mask 1 at +0x5a) and has level 2 or more, the actor has no mask 0x8000000 at +0x1c8, and its value at +0x194 is at least 5. The results 0, -1 and -2 all reject. |
 | `wealth` | input | int | 20000 |  | gm_CalcPersonWealth(entity). |
 | `treasury` | input | int | 5000 |  | gm_GetSeasonTreasury(entity, active town). |
-| `target_found` | input | bool | 1 |  | ai_FindEntityInFavorRange(kind 6, filter 0x807d4190/1, range 0..gm_RandomMod(0x20)+0x20) finds an entity. |
+| `target_found` | input | bool | 1 |  | amt_SelectBuilding(kind 6, filter 0x807d4190/1, range 0..gm_RandomMod(0x20)+0x20) finds an entity. |
 | `target_resolved` | input | bool | 1 |  | gm_ResolveEntityById returns a record. |
 | `members` | input | int | 1 | 0.. | Number of entity slots whose +0x16c pointer equals the target. |
 | `rec_type` | input | int | 4 |  | First byte of the stored argument record at run time. |

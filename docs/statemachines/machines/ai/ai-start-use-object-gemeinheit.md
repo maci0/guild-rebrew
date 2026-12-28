@@ -78,10 +78,10 @@ stateDiagram-v2
 | 7 | Owns a Gemeinheit object? | automatic | `cnt_total < 6 && cnt_free == 0` | Delegate to sub-method | The character has nothing to play a mean trick with, so it first wants to buy a random missing object. a = {type 2, object id, 1, f 0.05}, b = {type 7, actor id, 1}. | `request_code = 2`<br>`target_kind = 7` | `gm_RandomMod` | `0x0049b1f0` |
 | 8 | Owns a Gemeinheit object? | automatic | `cnt_free != 0` | Which victim does the object need? | The actor owns at least one and picks one at random, starting from a random slot. |  | `gm_RandomMod` | `0x0049b1f0` |
 | 9 | Owns a Gemeinheit object? | automatic |  | Rejected (returns 0) | The inventory is full and none of the twelve objects is in it. | returns `0` |  | `0x0049b1f0` |
-| 10 | Which victim does the object need? | automatic | `idx == 3 && feud_target_ok` | How is the object used? | The feud enemy owns a suitable building, which becomes the target of object 0x178. | `target_kind = 4` | `ai_FindEntityInFavorRange` | `0x0049b1f0` |
-| 11 | Which victim does the object need? | automatic | `idx == 3 && victim_found` | How is the object used? | Without a feud target the actor looks for a building of anyone it dislikes, with a random favor limit below 64. | `target_kind = 4` | `ai_FindEntityInFavorRange` `gm_RandomMod` | `0x0049b1f0` |
-| 12 | Which victim does the object need? | automatic | `idx == 2 && victim_found` | How is the object used? | Object 0x177 is aimed at the home building (pointer at +0x16c) of the chosen rival character. | `target_kind = 4` | `ai_SelectRankedCandidates` `gm_RandomMod` | `0x0049b1f0` |
-| 13 | Which victim does the object need? | automatic | `idx != 3 && victim_found` | How is the object used? | A rival character is chosen from the ranked candidate list (two for objects 0x169 and 0x16d). Object 0x29a uses the candidate filter 0xf00d00, the others 0xf00500. | `target_kind = 7` | `ai_SelectRankedCandidates` `gm_RandomMod` | `0x0049b1f0` |
+| 10 | Which victim does the object need? | automatic | `idx == 3 && feud_target_ok` | How is the object used? | The feud enemy owns a suitable building, which becomes the target of object 0x178. | `target_kind = 4` | `amt_SelectBuilding` | `0x0049b1f0` |
+| 11 | Which victim does the object need? | automatic | `idx == 3 && victim_found` | How is the object used? | Without a feud target the actor looks for a building of anyone it dislikes, with a random favor limit below 64. | `target_kind = 4` | `amt_SelectBuilding` `gm_RandomMod` | `0x0049b1f0` |
+| 12 | Which victim does the object need? | automatic | `idx == 2 && victim_found` | How is the object used? | Object 0x177 is aimed at the home building (pointer at +0x16c) of the chosen rival character. | `target_kind = 4` | `amt_SelectPlayerCsh` `gm_RandomMod` | `0x0049b1f0` |
+| 13 | Which victim does the object need? | automatic | `idx != 3 && victim_found` | How is the object used? | A rival character is chosen from the ranked candidate list (two for objects 0x169 and 0x16d). Object 0x29a uses the candidate filter 0xf00d00, the others 0xf00500. | `target_kind = 7` | `amt_SelectPlayerCsh` `gm_RandomMod` | `0x0049b1f0` |
 | 14 | Which victim does the object need? | automatic |  | Rejected (returns 0) | No suitable victim exists, so the mean turn is dropped for this turn. | returns `0` |  | `0x0049b1f0` |
 | 15 | How is the object used? | automatic | `idx <= 1` | Selected (returns 0x21 or sub-method id) | The character will play the mean trick on its victim with its own object. out1 = {type 1, object entity id, 1, f 0.05}, out2 = {victim record, d 0x21}. | `request_code = 0`<br>`ret = 0x21`<br>returns `0x21` |  | `0x0049b1f0` |
 | 16 | How is the object used? | automatic |  | Delegate to sub-method | The use is offered to the method table so that a helper method can deliver the object. | `request_code = 4` |  | `0x0049b1f0` |
@@ -104,8 +104,8 @@ stateDiagram-v2
 | `cnt_blocked` | input | int | 0 | 0..12 | Counts.blocked over the 12 slots. |
 | `cnt_free` | input | int | 1 |  | Counts.free: owned usable objects. |
 | `idx` | input | int | 5 | 0..11 | Slot index of the owned object reached from the random start. |
-| `feud_target_ok` | input | bool | 0 |  | ai_FeudTargetEntity is set and ai_FindEntityInFavorRange finds a building of it (kind 4 search). |
-| `victim_found` | input | bool | 1 |  | The victim search for the chosen object succeeds: ai_SelectRankedCandidates for characters, ai_FindEntityInFavorRange (kind 6 search) for object 0x178. |
+| `feud_target_ok` | input | bool | 0 |  | ai_FeudTargetEntity is set and amt_SelectBuilding finds a building of it (kind 4 search). |
+| `victim_found` | input | bool | 1 |  | The victim search for the chosen object succeeds: amt_SelectPlayerCsh for characters, amt_SelectBuilding (kind 6 search) for object 0x178. |
 | `sub_ret` | input | int | 11 |  | Return value of ai_SelectBestMethod. |
 | `request_code` | output | int | 0 | 2 = buy, 4 = use, code 4 | Request code passed to ai_SelectBestMethod, 0 for direct use. |
 | `target_kind` | output | int | 0 | 4 = building, 7 = character(s) | Type byte of the second request record. |

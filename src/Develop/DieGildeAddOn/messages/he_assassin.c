@@ -54,7 +54,7 @@ char* gm_LookupEntityRecordById(int);
 char* gm_StartFilteredEntitySearch(int, int, int);
 int gm_GetElapsedMinutes(char*, char*);
 int ch_StartMovement(int, int, int, char*, int, char*);
-int ai_FindEntityInFavorRange(
+int amt_SelectBuilding(
 	unsigned short* entity,
 	int kind,
 	int filterLo,
@@ -331,7 +331,7 @@ void he_RunAssassinAction(char* e)
 		f.mask = 0xa7f4c7a0;
 		f.b = 1;
 		((int (*)(unsigned short*, int, F8, float, float, int*))
-			 ai_FindEntityInFavorRange)((unsigned short*) h, 0, f, 0.0f, 100.0f, (int*) (e + 0xac));
+			 amt_SelectBuilding)((unsigned short*) h, 0, f, 0.0f, 100.0f, (int*) (e + 0xac));
 		((HE_ACTION_RECORD*) e)->f_c4.s32 = -1;
 		((HE_ACTION_RECORD*) e)->f_c8.s32 = 0;
 		cm_SendCancelCharacterActions(q->entity_id.s32);

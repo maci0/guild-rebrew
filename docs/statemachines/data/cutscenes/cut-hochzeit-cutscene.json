@@ -127,7 +127,7 @@
       "event": "play",
       "guard": "both_found",
       "calls": [
-        "gm_IncrementMissionActionCount",
+        "mis_Notify",
         "cm_RequestChangeBits",
         "sb_LoadLocalizedSampleBankIfAllowed",
         "cut_StartSceneCutscene",

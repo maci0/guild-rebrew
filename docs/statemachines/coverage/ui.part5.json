@@ -367,7 +367,7 @@
     "reason": "Primary source of ui-d2-loan-dialog."
   },
   {
-    "functions": ["d2_ShowMissionDialog"],
+    "functions": ["mis_ShowSlaveNoncooperative"],
     "verdict": "machine",
     "machine": "ui-d2-show-mission-dialog",
     "reason": "Primary source of ui-d2-show-mission-dialog."

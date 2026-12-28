@@ -928,11 +928,11 @@
         "ret = 0"
       ],
       "calls": [
-        "ls_LoadMissionJobs",
+        "gs_fio_LoadMissions",
         "vfs_fclose",
         "m_free_debug"
       ],
-      "doc": "The mission goals cannot be read, so the game does not load, although the scene was already rebuilt. ls_LoadMissionJobs failed and the file is closed.",
+      "doc": "The mission goals cannot be read, so the game does not load, although the scene was already rebuilt. gs_fio_LoadMissions failed and the file is closed.",
       "src": "ls_LoadGame:143"
     },
     {
@@ -940,7 +940,7 @@
       "to": "camera",
       "event": "step",
       "calls": [
-        "ls_LoadMissionJobs"
+        "gs_fio_LoadMissions"
       ],
       "doc": "The block was read and the next one follows.",
       "src": "ls_LoadGame:142"

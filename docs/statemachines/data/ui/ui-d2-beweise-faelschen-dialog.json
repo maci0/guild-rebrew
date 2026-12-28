@@ -172,10 +172,10 @@
         "gm_GetEntityTableEntry",
         "cm_RequestTransferCurrencyNoKill",
         "gm_ModifyHealth",
-        "ai_FindEntityInFavorRange",
+        "amt_SelectBuilding",
         "cm_SendCopyEntityData"
       ],
-      "doc": "The player confirms, can pay money and action points, and no forgery order from this building is still running. The price is added to field +0x28 of the player's entity table entry and paid, the action points are taken and the order is sent. Its second person (+0x58) comes from target +0x170, else +0x16c, else an ai_FindEntityInFavorRange search around the player.",
+      "doc": "The player confirms, can pay money and action points, and no forgery order from this building is still running. The price is added to field +0x28 of the player's entity table entry and paid, the action points are taken and the order is sent. Its second person (+0x58) comes from target +0x170, else +0x16c, else an amt_SelectBuilding search around the player.",
       "src": "d2_RunBeweiseFaelschenDialog:81"
     },
     {

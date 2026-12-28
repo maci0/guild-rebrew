@@ -167,7 +167,7 @@
     "machine": "ui-d2-choose-history-dialog"
   },
   {
-    "functions": ["d2_RunChooseMissionDialog"],
+    "functions": ["mis_ChooseMissionLevel"],
     "verdict": "machine",
     "machine": "ui-d2-choose-mission-dialog"
   },
@@ -182,7 +182,7 @@
     "machine": "ui-d2-choose-history-menu"
   },
   {
-    "functions": ["d2_RunChooseHistoryLevelDialog"],
+    "functions": ["mis_ChooseMissionContinueLevel"],
     "verdict": "machine",
     "machine": "ui-d2-choose-history-level-dialog"
   },

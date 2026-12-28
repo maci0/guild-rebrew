@@ -60,12 +60,12 @@ stateDiagram-v2
 | 2 | Selected (returns sub-method id) | start |  | Not kind 3, home set, empty request? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `am_PssblUpgradeWohnsitzCredits:1` |
 | 3 | Not kind 3, home set, empty request? | automatic | `kind3 \|\| !has_home \|\| out1_type != 0` | Rejected (returns 0) | The actor is of kind 3, has no residence, or the caller preset a request, so the method is refused. | returns `0` |  | `am_PssblUpgradeWohnsitzCredits:8` |
 | 4 | Not kind 3, home set, empty request? | automatic |  | Missing upgrade found? | This test is passed and the evaluation moves on to the next question. |  |  | `am_PssblUpgradeWohnsitzCredits:8` |
-| 5 | Missing upgrade found? | automatic | `!upgrade_found` | Rejected (returns 0) | The residence lacks nothing the search looks for, so nothing is bought. | returns `0` | `ai_FindMissingBuildingUpgrade` | `am_PssblUpgradeWohnsitzCredits:10` |
-| 6 | Missing upgrade found? | automatic |  | Build request | Something is missing. A purchase request for it is built. |  | `ai_FindMissingBuildingUpgrade` | `am_PssblUpgradeWohnsitzCredits:11` |
-| 7 | Build request | automatic | `container != -1` | Delegate purchase | The item belongs into a known container (room) of the residence, so the request names that container. | `target_type = 1` |  | `am_PssblUpgradeWohnsitzCredits:15` |
-| 8 | Build request | automatic |  | Delegate purchase | The missing item has no container (-1), so the request names the home building itself (record type 4). | `target_type = 4` |  | `am_PssblUpgradeWohnsitzCredits:19` |
-| 9 | Delegate purchase | automatic | `sub_ret != 0` | Selected (returns sub-method id) | The missing piece for the residence will be bought by the method that answered the request. The order records are out1 = b and out2 = a. | `ret = sub_ret` | `ai_SelectBestMethod` | `am_PssblUpgradeWohnsitzCredits:24` |
-| 10 | Delegate purchase | automatic |  | Rejected (returns 0) | No method can provide the prerequisite right now, so the plan is dropped for this turn. | returns `0` | `ai_SelectBestMethod` | `am_PssblUpgradeWohnsitzCredits:31` |
+| 5 | Missing upgrade found? | automatic | `!upgrade_found` | Rejected (returns 0) | The residence lacks nothing the search looks for, so nothing is bought. | returns `0` | `amt_GetUpgrade` | `am_PssblUpgradeWohnsitzCredits:9` |
+| 6 | Missing upgrade found? | automatic |  | Build request | Something is missing. A purchase request for it is built. |  | `amt_GetUpgrade` | `am_PssblUpgradeWohnsitzCredits:10` |
+| 7 | Build request | automatic | `container != -1` | Delegate purchase | The item belongs into a known container (room) of the residence, so the request names that container. | `target_type = 1` |  | `am_PssblUpgradeWohnsitzCredits:14` |
+| 8 | Build request | automatic |  | Delegate purchase | The missing item has no container (-1), so the request names the home building itself (record type 4). | `target_type = 4` |  | `am_PssblUpgradeWohnsitzCredits:18` |
+| 9 | Delegate purchase | automatic | `sub_ret != 0` | Selected (returns sub-method id) | The missing piece for the residence will be bought by the method that answered the request. The order records are out1 = b and out2 = a. | `ret = sub_ret` | `ai_SelectBestMethod` | `am_PssblUpgradeWohnsitzCredits:23` |
+| 10 | Delegate purchase | automatic |  | Rejected (returns 0) | No method can provide the prerequisite right now, so the plan is dropped for this turn. | returns `0` | `ai_SelectBestMethod` | `am_PssblUpgradeWohnsitzCredits:30` |
 
 ## Events
 
@@ -81,8 +81,8 @@ stateDiagram-v2
 | `y` | input | int | 0 |  | Third argument (request code). |
 | `out1_type` | input | int | 0 |  | Type byte of the incoming first record. |
 | `has_home` | input | bool | 1 |  | entity+0x170 (home building pointer) is set. |
-| `upgrade_found` | input | bool | 1 |  | ai_FindMissingBuildingUpgrade returns nonzero and fills the item id and container id. |
-| `container` | input | int | -1 |  | Container id returned by ai_FindMissingBuildingUpgrade. -1 means none. |
+| `upgrade_found` | input | bool | 1 |  | amt_GetUpgrade returns nonzero and fills the item id and container id. |
+| `container` | input | int | -1 |  | Container id returned by amt_GetUpgrade. -1 means none. |
 | `sub_ret` | input | int | 11 |  | Return value of ai_SelectBestMethod(0x15, entity, 1, ...). |
 | `target_type` | output | int | 0 |  | Type of the second request record: 1 = container id, 4 = home building id. |
 | `ret` | output | int | 0 |  | Return value of am_PssblUpgradeWohnsitzCredits. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |

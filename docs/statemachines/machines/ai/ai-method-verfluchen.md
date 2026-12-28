@@ -87,8 +87,8 @@ stateDiagram-v2
 | 10 | Top-level, has stat 0xe, not kind 3? | automatic |  | Building with object 0x28a? | The actor is able to curse. It now needs a place to do it. |  | `gm_CheckStatLevel` | `ai_StartVerfluchen:25` |
 | 11 | Building with object 0x28a? | automatic | `capacity == 0` | Rejected (returns 0) | The actor owns no building with the curse object 0x28a, so it cannot curse. | returns `0` | `gm_ff_Objekt` `gm_GetBuildingSlotCapacity` | `ai_StartVerfluchen:46` |
 | 12 | Building with object 0x28a? | automatic |  | Rival found? | A suitable building exists. Its slot capacity limits the curse strength. |  | `gm_ff_Objekt` `gm_GetBuildingSlotCapacity` | `ai_StartVerfluchen:46` |
-| 13 | Rival found? | automatic | `!rival_found` | Rejected (returns 0) | No suitable target exists among the entities the actor knows, so the plan is dropped. | returns `0` | `ai_SelectRankedCandidates` `gm_RandomMod` | `ai_StartVerfluchen:50` |
-| 14 | Rival found? | automatic |  | Lower tier until affordable | A victim is chosen. The strength is now lowered until the actor can pay for it. | `n = capacity - 1` | `ai_SelectRankedCandidates` `gm_RandomMod` `gm_SumQueryEntryValues` `gm_CalcPersonWealth` | `ai_StartVerfluchen:56` |
+| 13 | Rival found? | automatic | `!rival_found` | Rejected (returns 0) | No suitable target exists among the entities the actor knows, so the plan is dropped. | returns `0` | `amt_SelectPlayerCsh` `gm_RandomMod` | `ai_StartVerfluchen:50` |
+| 14 | Rival found? | automatic |  | Lower tier until affordable | A victim is chosen. The strength is now lowered until the actor can pay for it. | `n = capacity - 1` | `amt_SelectPlayerCsh` `gm_RandomMod` `gm_SumQueryEntryValues` `gm_CalcPersonWealth` | `ai_StartVerfluchen:56` |
 | 15 | Lower tier until affordable | automatic | `n <= 0` | Rejected (returns 0) | Even the weakest curse is too expensive, so the plan is dropped. | returns `0` |  | `ai_StartVerfluchen:62` |
 | 16 | Lower tier until affordable | automatic | `money > max(n, 1) * 32000` | Roll final strength | A quarter of the actor's stock value covers this strength (32000 per tier). |  |  | `ai_StartVerfluchen:57` |
 | 17 | Lower tier until affordable | automatic |  | Lower tier until affordable | Too expensive at this strength, so the actor tries one tier lower. | `n--` |  | `ai_StartVerfluchen:56` |
@@ -112,7 +112,7 @@ stateDiagram-v2
 | `stat_level` | input | int | 1 |  | gm_CheckStatLevel(entity, 0xe). |
 | `kind3` | input | bool | 0 |  | entity+2 == 3. |
 | `capacity` | input | int | 3 | 0..40 | Largest gm_GetBuildingSlotCapacity over the entity's category 0x1f buildings that contain object 0x28a. 0 when there is no such building. |
-| `rival_found` | input | bool | 1 |  | ai_SelectRankedCandidates(mask 0xf00500, threshold gm_RandomMod(0x20)+25) finds a target. |
+| `rival_found` | input | bool | 1 |  | amt_SelectPlayerCsh(mask 0xf00500, threshold gm_RandomMod(0x20)+25) finds a target. |
 | `money` | input | int | 100000 |  | 0.25 * gm_SumQueryEntryValues(entity+0x178, active town). |
 | `rnd` | input | int | 1 | 0.. | gm_RandomMod(n + 1) for the final strength. |
 | `n` | internal | int | 0 |  | Curse strength tier. |

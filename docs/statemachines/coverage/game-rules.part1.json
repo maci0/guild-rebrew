@@ -98,7 +98,7 @@
     "reason": "Sets the visited building's current room and asks the room loop of gebaeude-visit to close and reload. Also a source of d3-camera-edge-preset-view: resets both view indices to 0."
   },
   {
-    "functions": ["gm_CheckMissionCondition"],
+    "functions": ["mis_CheckSuccess"],
     "verdict": "machine",
     "machine": "mission-condition-check"
   },
@@ -173,17 +173,17 @@
     "reason": "The file also holds ai_EvaluateCardGameFold, the main source of the machine."
   },
   {
-    "functions": ["gm_FindEntityCandidatesInRange"],
+    "functions": ["amt_SelectPlayer"],
     "verdict": "stateless",
     "reason": "Random search over the entity table with a favor range filter. Its counters are locals."
   },
   {
-    "functions": ["gm_FindFilteredEntity"],
+    "functions": ["amt_SelectPlayerFiltered"],
     "verdict": "stateless",
     "reason": "Random search over the entity table with a filter mask. Its counters are locals."
   },
   {
-    "functions": ["gm_FindSimilarEntities"],
+    "functions": ["amt_SelectPlayerWerbung"],
     "verdict": "stateless",
     "reason": "Random search for entities similar to a given one. Its counters are locals."
   },

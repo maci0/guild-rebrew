@@ -59,9 +59,9 @@ stateDiagram-v2
 | 4 | Mayor with empty request? | automatic |  | Nested call only with drive 6 or 9? | This test is passed and the evaluation moves on to the next question. |  |  | `am_PssblBuergermeisterUpgrade:12` |
 | 5 | Nested call only with drive 6 or 9? | automatic | `kind != 0 && drive != 6 && drive != 9` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `am_PssblBuergermeisterUpgrade:15` |
 | 6 | Nested call only with drive 6 or 9? | automatic |  | Try a building | This test is passed and the evaluation moves on to the next question. | `tries = 4` |  | `am_PssblBuergermeisterUpgrade:19` |
-| 7 | Try a building | automatic | `try_ok && sub_ret != 0` | Selected (returns sub-method id) | A category 1 building (filter kind 2: any owner, mask 2) lacks an upgrade and a method can buy it. | `ret = sub_ret` | `ai_FindEntityInFavorRange` `gm_ResolveEntityById` `ai_FindMissingBuildingUpgrade` `ai_SelectBestMethod` | `am_PssblBuergermeisterUpgrade:42` |
-| 8 | Try a building | automatic | `tries > 1` | Try a building | This attempt found nothing, so another building is tried. | `tries--` | `ai_FindEntityInFavorRange` `gm_ResolveEntityById` `ai_FindMissingBuildingUpgrade` `ai_SelectBestMethod` | `am_PssblBuergermeisterUpgrade:50` |
-| 9 | Try a building | automatic |  | Rejected (returns 0) | Four attempts found nothing to buy. | returns `0` | `ai_FindEntityInFavorRange` `gm_ResolveEntityById` `ai_FindMissingBuildingUpgrade` `ai_SelectBestMethod` | `am_PssblBuergermeisterUpgrade:51` |
+| 7 | Try a building | automatic | `try_ok && sub_ret != 0` | Selected (returns sub-method id) | A category 1 building (filter kind 2: any owner, mask 2) lacks an upgrade and a method can buy it. | `ret = sub_ret` | `amt_SelectBuilding` `gm_ResolveEntityById` `amt_GetUpgrade` `ai_SelectBestMethod` | `am_PssblBuergermeisterUpgrade:41` |
+| 8 | Try a building | automatic | `tries > 1` | Try a building | This attempt found nothing, so another building is tried. | `tries--` | `amt_SelectBuilding` `gm_ResolveEntityById` `amt_GetUpgrade` `ai_SelectBestMethod` | `am_PssblBuergermeisterUpgrade:49` |
+| 9 | Try a building | automatic |  | Rejected (returns 0) | Four attempts found nothing to buy. | returns `0` | `amt_SelectBuilding` `gm_ResolveEntityById` `amt_GetUpgrade` `ai_SelectBestMethod` | `am_PssblBuergermeisterUpgrade:50` |
 
 ## Events
 
@@ -91,5 +91,5 @@ stateDiagram-v2
 
 ## Notes
 
-- In the simulator try_ok is constant during one call, so a failing call runs all four tries. In the game each try calls ai_FindEntityInFavorRange again and can return a different building.
+- In the simulator try_ok is constant during one call, so a failing call runs all four tries. In the game each try calls amt_SelectBuilding again and can return a different building.
 - The callback is registered as method 0x30 (am_Open1:2501) and never returns its own id.

@@ -35,7 +35,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "ai_FindEntityInFavorRange(kind 4, filter 0x90010/0, 0..100) finds a building that resolves."
+      "doc": "amt_SelectBuilding(kind 4, filter 0x90010/0, 0..100) finds a building that resolves."
     },
     {
       "name": "avg_x59",
@@ -198,7 +198,7 @@
       "to": "rejected",
       "guard": "!building_found",
       "calls": [
-        "ai_FindEntityInFavorRange",
+        "amt_SelectBuilding",
         "gm_ResolveEntityById"
       ],
       "returns": "0",
@@ -209,7 +209,7 @@
       "from": "c-building",
       "to": "c-need",
       "calls": [
-        "ai_FindEntityInFavorRange",
+        "amt_SelectBuilding",
         "gm_ResolveEntityById"
       ],
       "src": "am_PssblUseObjMilitary:23",

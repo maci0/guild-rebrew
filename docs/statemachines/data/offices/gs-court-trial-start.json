@@ -248,7 +248,7 @@
         "ret = 0x40"
       ],
       "calls": [
-        "gm_FindFilteredEntity"
+        "amt_SelectPlayerFiltered"
       ],
       "returns": "0x40",
       "doc": "Too few characters are near the accuser to hold a trial.",
@@ -261,7 +261,7 @@
         "ret = 0x10"
       ],
       "calls": [
-        "gm_FindFilteredEntity",
+        "amt_SelectPlayerFiltered",
         "cm_SendCopyEntityData"
       ],
       "returns": "0x10",

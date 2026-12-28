@@ -74,21 +74,21 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not open | open |  | Speed options | The wizard starts with the game speed question. | `again = 0`<br>`ret = 0` | `d2_LoadForm` `main_GetLanguage` `d2_CreateRadioGroup` `d2_SelectRadioGroup` | `0x0053dc20` |
-| 1 | Speed options | accept |  | Mission dialog | The player confirms a game speed and moves on to the mission choice. | `scroll_mode = option == 0 ? 1 : (option == 1 ? 2 : 0)` | `hst_SetHistoryScrollModeFlag` `d2_SelectRadioGroup` `d2_SetFormVisibility` `d2_RunChooseMissionDialog` | `0x0053de0b` |
+| 1 | Speed options | accept |  | Mission dialog | The player confirms a game speed and moves on to the mission choice. | `scroll_mode = option == 0 ? 1 : (option == 1 ? 2 : 0)` | `hst_SetHistoryScrollModeFlag` `d2_SelectRadioGroup` `d2_SetFormVisibility` `mis_ChooseMissionLevel` | `0x0053de0b` |
 | 2 | Speed options | click-cancel |  | Return value? | The player presses the cancel button. |  |  | `0x0053ddd1` |
 | 3 | Speed options | key-esc |  | Return value? | The player presses Esc to leave the dialog. |  |  | `0x0053dd9f` |
 | 4 | Speed options | right-click |  | Return value? | The player right clicks, which dismisses the dialog. |  |  | `0x0053dd9f` |
 | 5 | Mission dialog | mission-set |  | Player data wizard | The mission value goes to g_7e242c. Script Startmenu/B_Persoenliches.esc plays with loop flags 0x12d6. |  | `cut_PlayEventScript` `cut_WaitForScript` `d2_RunChoosePlayerDialog` | `0x0053de80` |
 | 6 | Mission dialog | mission-back |  | Speed options | The player backed out of the mission list. |  | `d2_SetFormVisibility` | `0x0053de7a` |
 | 7 | Player data wizard | player-ok |  | Creation mode dialog | The player data is complete. | `again = 1` | `d2_RunChooseCharacterIntroDialog` | `0x0053def0` |
-| 8 | Player data wizard | player-back |  | Mission dialog | Script Startmenu/A_Stadtwahl.esc plays and retry is set, so the next frame runs the accept path again without input. | `again = 0` | `cut_PlayEventScript` `cut_WaitForScript` `hst_SetHistoryScrollModeFlag` `d2_RunChooseMissionDialog` | `0x0053dec7` |
+| 8 | Player data wizard | player-back |  | Mission dialog | Script Startmenu/A_Stadtwahl.esc plays and retry is set, so the next frame runs the accept path again without input. | `again = 0` | `cut_PlayEventScript` `cut_WaitForScript` `hst_SetHistoryScrollModeFlag` `mis_ChooseMissionLevel` | `0x0053dec7` |
 | 9 | Creation mode dialog | intro-parents |  | Parent profession selection | The player wants to choose parents. |  | `sv_AlertBox` `d2_RunParentProfessionSelection` | `0x0053defd` |
 | 10 | Creation mode dialog | intro-profession |  | Profession dialog | The player wants to pick a profession directly. |  | `d2_ShowChooseProfessionDialog` | `0x0053df33` |
 | 11 | Creation mode dialog | intro-back |  | Speed options, resume pending | The player steps back from the creation mode question. | `again = 0` |  | `0x0053dfac` |
 | 12 | Parent profession selection | parents-ok |  | Returned nonzero | Parents and profession are chosen; the setup is complete. | `ret = 1` |  | `0x0053df85` |
 | 13 | Parent profession selection | parents-back |  | Speed options, resume pending | again keeps the nonzero player result. |  | `d3_SelectUniverse` | `0x0053df25` |
 | 14 | Profession dialog | profession-ok |  | Returned nonzero | The player chose a profession and the new character is complete. The profession stat record is copied to the menu player setup and the head icon is set to patrizier_MANN2 + 0x639. | `ret = 1` | `gm_GetStatRecord` `gm_FindHeadIconIndex` | `0x0053df4a` |
-| 15 | Profession dialog | profession-back |  | Mission dialog | The player backed out of the profession choice, so the wizard starts over at the mission choice. Sets retry like player-back. | `again = 0` | `d3_SelectUniverse` `hst_SetHistoryScrollModeFlag` `d2_RunChooseMissionDialog` | `0x0053df96` |
+| 15 | Profession dialog | profession-back |  | Mission dialog | The player backed out of the profession choice, so the wizard starts over at the mission choice. Sets retry like player-back. | `again = 0` | `d3_SelectUniverse` `hst_SetHistoryScrollModeFlag` `mis_ChooseMissionLevel` | `0x0053df96` |
 | 16 | Speed options, resume pending | frame |  | Player data wizard | In the next frame the wizard reopens the player data dialog on its own, whatever the player did; the mission value is kept and no script plays. again then takes the new player result. |  | `d2_SetFormVisibility` `d2_RunChoosePlayerDialog` | `0x0053ddbc` |
 | 17 | Return value? | automatic | `again` | Returned nonzero | A complete player record exists, so the wizard reports success. | `ret = 1` |  | `0x0053dfea` |
 | 18 | Return value? | automatic |  | Returned 0 | Nothing was completed, so the wizard reports a cancel. | `ret = 0` |  | `0x0053e004` |
@@ -103,8 +103,8 @@ stateDiagram-v2
 | `key-esc` | Esc (scancode 1) | The player presses Esc. |
 | `right-click` | Right mouse button released | The player releases the right mouse button, the usual way to dismiss a dialog. |
 | `frame` | Next frame | One more pass of the frame loop without player input. |
-| `mission-set` | d2_RunChooseMissionDialog returns a value other than 0xff | The nested dialog ends with this result and control comes back to this dialog. |
-| `mission-back` | d2_RunChooseMissionDialog returns 0xff | The nested dialog ends with this result and control comes back to this dialog. |
+| `mission-set` | mis_ChooseMissionLevel returns a value other than 0xff | The nested dialog ends with this result and control comes back to this dialog. |
+| `mission-back` | mis_ChooseMissionLevel returns 0xff | The nested dialog ends with this result and control comes back to this dialog. |
 | `player-ok` | d2_RunChoosePlayerDialog returns nonzero | The nested dialog ends with this result and control comes back to this dialog. |
 | `player-back` | d2_RunChoosePlayerDialog returns 0 | The nested dialog ends with this result and control comes back to this dialog. |
 | `intro-parents` | d2_RunChooseCharacterIntroDialog returns 1 | The nested dialog ends with this result and control comes back to this dialog. |
@@ -133,7 +133,7 @@ stateDiagram-v2
 ## Sub-machines
 
 - [Character creation mode dialog](ui-d2-choose-character-intro-dialog.md): New game step that shows two radio options for how the character is created. The radio choice is never read: the result depends only on the button, 1 on accept or Enter, 0 on the cancel button and -1 on Esc or right click.
-- [New game: mission list](ui-d2-choose-mission-dialog.md): Radio list of the free game and the missions. Accept on a mission calls d2_ChooseMission; the dialog closes once a result other than 0xff exists.
+- [New game: mission list](ui-d2-choose-mission-dialog.md): Radio list of the free game and the missions. Accept on a mission calls mis_ChooseMission; the dialog closes once a result other than 0xff exists.
 - [New game: player data wizard](ui-d2-choose-player-dialog.md): Six step wizard for first name, family name, gender, faith and coat of arms. A local step counter reveals one more form section per step; back input steps down or closes at step 0.
 
 ## Notes

@@ -212,7 +212,7 @@
         "gs_CollectEvidenceForTarget",
         "gm_GenerateShuffledIndices",
         "cm_RequestClearEvidenceLink",
-        "gm_IncrementMissionActionCount",
+        "mis_Notify",
         "cm_RequestChangeBits",
         "cm_RequestModifyHealth"
       ],

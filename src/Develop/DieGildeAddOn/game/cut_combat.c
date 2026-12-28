@@ -5755,7 +5755,7 @@ int gm_SearchTable67(int);
 int gm_CalcEntityInventoryStats(char*, int*);
 int d2_GetWindowListItem(int, int, int);
 void d2_DestroyForm(int);
-void gm_IncrementMissionActionCount(char*, int);
+void mis_Notify(char*, int);
 void cm_SendSetGebBesitzer(int, int, int);
 int gm_MapEntityStatRange(int);
 void cm_RequestCopyEntityData(int, int, int, int);
@@ -6534,7 +6534,7 @@ void d2_ShowCombatEndCutscene(COMBAT_CUTSCENE_DLG* ctx)
 		if (choice == 1) {
 			proto = (BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT + (unsigned char) *entity;
 			if (proto->category == 4 || proto->category == 0x10) {
-				gm_IncrementMissionActionCount((char*) cut_CombatDefenderEntity, 0x1c);
+				mis_Notify((char*) cut_CombatDefenderEntity, 0x1c);
 			}
 			cm_SendSetGebBesitzer(
 				*(int*) (entity + 1),

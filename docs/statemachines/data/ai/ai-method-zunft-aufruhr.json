@@ -63,7 +63,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "ai_FindEntityInFavorRange(kind 6, filter 0x807d4190/1, range 0..gm_RandomMod(0x20)+0x20) finds an entity."
+      "doc": "amt_SelectBuilding(kind 6, filter 0x807d4190/1, range 0..gm_RandomMod(0x20)+0x20) finds an entity."
     },
     {
       "name": "target_resolved",
@@ -316,7 +316,7 @@
       "to": "rejected",
       "guard": "!target_found",
       "calls": [
-        "ai_FindEntityInFavorRange",
+        "amt_SelectBuilding",
         "gm_RandomMod"
       ],
       "returns": "0",
@@ -327,7 +327,7 @@
       "from": "c-target",
       "to": "c-resolve",
       "calls": [
-        "ai_FindEntityInFavorRange",
+        "amt_SelectBuilding",
         "gm_RandomMod"
       ],
       "src": "am_PssblZunftAufruhr:26",

@@ -84,7 +84,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "Slots 9 and 10: ai_SelectRankedCandidates(score 10..gm_RandomMod(0x20)+40) finds a person of the wanted gender."
+      "doc": "Slots 9 and 10: amt_SelectPlayerCsh(score 10..gm_RandomMod(0x20)+40) finds a person of the wanted gender."
     },
     {
       "name": "sub_ret",
@@ -334,7 +334,7 @@
       "to": "rejected",
       "guard": "(idx == 9 || idx == 10) && !person_found",
       "calls": [
-        "ai_SelectRankedCandidates",
+        "amt_SelectPlayerCsh",
         "gm_RandomMod"
       ],
       "returns": "0",
@@ -349,7 +349,7 @@
         "ret = 0x1c"
       ],
       "calls": [
-        "ai_SelectRankedCandidates",
+        "amt_SelectPlayerCsh",
         "gm_RandomMod"
       ],
       "returns": "0x1c",

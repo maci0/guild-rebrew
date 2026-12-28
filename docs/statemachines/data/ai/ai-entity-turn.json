@@ -237,7 +237,7 @@
       "from": "c-feud",
       "to": "c-select",
       "calls": [
-        "ai_BuildActionCandidates"
+        "amt_GenTargets4Plr"
       ],
       "doc": "With the feud target known the action candidates are rebuilt.",
       "src": "ai_UpdateEntityTurn:75"

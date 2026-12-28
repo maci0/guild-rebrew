@@ -443,7 +443,7 @@
       ],
       "calls": [
         "gm_LookupEntityRecordById",
-        "gm_ResetMissionEntry",
+        "mis_Invalidate",
         "gm_AssignBuildingOwner",
         "gm_CalcPersonWealth",
         "he_FreeActionsByKind",

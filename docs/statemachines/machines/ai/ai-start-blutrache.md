@@ -70,8 +70,8 @@ stateDiagram-v2
 | 4 | Preconditions | automatic |  | Building with object 0x27c? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartBlutrache:32` |
 | 5 | Building with object 0x27c? | automatic | `extensions == 0` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_ff_Objekt` `gm_CountBuildingExtensions` | `ai_StartBlutrache:54` |
 | 6 | Building with object 0x27c? | automatic |  | Rival found? | This test is passed and the evaluation moves on to the next question. |  | `gm_ff_Objekt` `gm_CountBuildingExtensions` | `ai_StartBlutrache:54` |
-| 7 | Rival found? | automatic | `!rival_found` | Rejected (returns 0) | No entity passes the filter and the score limit, so the plan is dropped. | returns `0` | `ai_SelectRankedCandidates` `gm_RandomMod` | `ai_StartBlutrache:58` |
-| 8 | Rival found? | automatic |  | Target cost + 2 within action points? | This test is passed and the evaluation moves on to the next question. |  | `ai_SelectRankedCandidates` `gm_RandomMod` | `ai_StartBlutrache:58` |
+| 7 | Rival found? | automatic | `!rival_found` | Rejected (returns 0) | No entity passes the filter and the score limit, so the plan is dropped. | returns `0` | `amt_SelectPlayerCsh` `gm_RandomMod` | `ai_StartBlutrache:58` |
+| 8 | Rival found? | automatic |  | Target cost + 2 within action points? | This test is passed and the evaluation moves on to the next question. |  | `amt_SelectPlayerCsh` `gm_RandomMod` | `ai_StartBlutrache:58` |
 | 9 | Target cost + 2 within action points? | automatic | `target_cost + 2 > x194` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `amt_GetRoleLevel` | `ai_StartBlutrache:70` |
 | 10 | Target cost + 2 within action points? | automatic |  | Eligible allies? | This test is passed and the evaluation moves on to the next question. |  | `amt_GetRoleLevel` | `ai_StartBlutrache:70` |
 | 11 | Eligible allies? | automatic | `eligible == 0` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `ai_CollectEligibleEntities` | `ai_StartBlutrache:82` |
@@ -96,7 +96,7 @@ stateDiagram-v2
 | `stat_level` | input | int | 1 |  | gm_CheckStatLevel(entity, 0xe). |
 | `kind3` | input | bool | 0 |  | entity+2 == 3. |
 | `extensions` | input | int | 2 | 0.. | Largest gm_CountBuildingExtensions over own category 0x1f buildings that hold object 0x27c. 0 when none. Passed to ai_CollectEligibleEntities as the largest allowed office level difference between actor and ally. |
-| `rival_found` | input | bool | 1 |  | ai_SelectRankedCandidates(mask 0xf00500, gm_RandomMod(0x20)+25) finds a target. |
+| `rival_found` | input | bool | 1 |  | amt_SelectPlayerCsh(mask 0xf00500, gm_RandomMod(0x20)+25) finds a target. |
 | `target_cost` | input | int | 3 |  | amt_GetRoleLevel(target office byte +0x166) / 3 + 2. |
 | `eligible` | input | int | 2 | 0..4 | Result count of ai_CollectEligibleEntities(4, filter, favor 25..75, extensions): up to 4 entities with gm_CalcEntityFavor(candidate, actor) in 25..75 and an office level at most extensions away from the actor's. The current feud target comes first when it passes the filter. |
 | `joined` | input | int | 1 | 0..4 | Number of eligible entities whose cost plus the running total is >= the action points at +0x194. |

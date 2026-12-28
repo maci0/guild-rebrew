@@ -245,7 +245,7 @@
     "machine": "privilege-action-handler"
   },
   {
-    "functions": ["gm_IncrementMissionActionCount"],
+    "functions": ["mis_Notify"],
     "verdict": "machine",
     "machine": "mission-action-counter"
   },

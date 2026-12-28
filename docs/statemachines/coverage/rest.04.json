@@ -90,7 +90,7 @@
   {
     "functions": ["gm_MatchesTargetFilter"],
     "verdict": "stateless",
-    "reason": "Candidate filter for ai_SelectRankedCandidates: rejects a target by slot, office, kind, gender, family, age, flag bits and a favor window given in the query."
+    "reason": "Candidate filter for amt_SelectPlayerCsh: rejects a target by slot, office, kind, gender, family, age, flag bits and a favor window given in the query."
   },
   {
     "functions": ["gm_MissionRandomMod"],
@@ -330,7 +330,7 @@
     "reason": "Returns portrait id 0x639 or 0x63a at random."
   },
   {
-    "functions": ["gm_PickRandomMissionEntry"],
+    "functions": ["mis_GetRandMissionType"],
     "verdict": "part-of",
     "machine": "ui-d2-choose-mission-warning",
     "reason": "Draws one of the gm_MissionSpecs entries with the given key using the mission LCG and returns its id, or 0xff when none exist."
@@ -451,7 +451,7 @@
     "reason": "Session start reset of the disaster state (head set to -1), tax history, city stats, crime grid, history samples and population."
   },
   {
-    "functions": ["gm_ResetMissionEntry"],
+    "functions": ["mis_Invalidate"],
     "verdict": "part-of",
     "machine": "mission-action-counter",
     "reason": "Restamps the entity's mission record with the current time and clears its counters at +0x18 and +0x1c and flag +0x20."
@@ -549,7 +549,7 @@
     "reason": "Data setter used by amt_InitOfficeHolders: writes a new age to +10 and rescales the health float at +0x1c for the added years."
   },
   {
-    "functions": ["gm_SetFirstMissionJob"],
+    "functions": ["mis_SetCooperativeMission"],
     "verdict": "part-of",
     "machine": "action-mission-check",
     "reason": "Writes the first gm_MissionJobs entry (mission op, entity id, cleared sync fields) that the mission supervisor action polls; called from system message 10 in mission mode 5."
@@ -560,7 +560,7 @@
     "reason": "Clamps a law value to its entry's range and sends cm_RequestSetLaw for the entity or -1."
   },
   {
-    "functions": ["gm_SetMissionOverrideFlag"],
+    "functions": ["mis_Win"],
     "verdict": "part-of",
     "machine": "runtime-d2-debug-hotkey-dispatch",
     "reason": "Debug hotkey action that sets the word at 0x7728d8 to 1; no reader of that word is known in the C sources."
@@ -601,12 +601,12 @@
     "reason": "Fills an ambient animal slot with a sheep (kind 4) created at a random dummy_SHEEP point, unpickable and running action 0x38."
   },
   {
-    "functions": ["gm_SummarizeBuildingOwnership"],
+    "functions": ["mis_CheckGebaeudeBesitzerCooperative"],
     "verdict": "stateless",
     "reason": "Counts buildings of a kind (or all) and how many belong to dynasty members, with the share as a float."
   },
   {
-    "functions": ["gm_SummarizeEntityOwnership"],
+    "functions": ["mis_CheckGebaeudeBesitzerSingle"],
     "verdict": "stateless",
     "reason": "Counts buildings of a kind (or all) and how many belong to the given entity slot, with the share as a float."
   },
@@ -653,7 +653,7 @@
     "reason": "Guard for a trial charge: -1 without an accused, -3 for charge kind 10 or more, -4 for kind 5 without an office or kind 7 without a title, else 0."
   },
   {
-    "functions": ["gm_HasMatureCategory2Building", "gm_HasThreeFullyEquippedBuildings"],
+    "functions": ["mis_ChkBauherr", "mis_ChkExpansion"],
     "verdict": "part-of",
     "machine": "mission-condition-check",
     "reason": "Mission condition helpers: whether the person owns a mature (age beyond the threshold) category 2 building, and whether three buildings of the person's trade hold every component."

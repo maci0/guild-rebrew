@@ -1747,7 +1747,7 @@ int cm_RequestTransferCurrencyNoKill(
 int gm_HasActiveSpecialObject(int a, int b);
 void cut_FormatProzessPunishment(int a, int b, char* s);
 void cut_ExecuteProzessPunishment(int a, int b, int c, int d, int e);
-void gm_IncrementMissionActionCount(int a, int b);
+void mis_Notify(int a, int b);
 
 void d3_SelectUniverse(int a, int b);
 
@@ -2520,7 +2520,7 @@ void cut_RunProzess(char* event_arg)
 		}
 		urteil = *(int*) (((char*) cutscene_Workspace.cut_ParticipantSlots + 0x94) + i * 0x35c);
 		if ((unsigned int) urteil >= 4 && anklaeger->entity_state.c == 6 && angeklagter->f_166.c != 0) {
-			gm_IncrementMissionActionCount((int) anklaeger, 0x13);
+			mis_Notify((int) anklaeger, 0x13);
 		}
 		d2_SetFormVisibilityIfAllowed(cut_DuelHudFormId, 1);
 		d2_SetForm(cut_DuelHudFormId, 0);
@@ -4361,10 +4361,10 @@ void cut_PlayHochzeitCutscene(char* event_arg)
 		return;
 	}
 	if (((char*) entity1)[2] == 6) {
-		gm_IncrementMissionActionCount((int) entity1, 0x28);
+		mis_Notify((int) entity1, 0x28);
 	}
 	if (((char*) entity2)[2] == 6) {
-		gm_IncrementMissionActionCount((int) entity2, 0x28);
+		mis_Notify((int) entity2, 0x28);
 	}
 	cut_EventLoopFlags = 0x702c6;
 	d2_SuppressOverlay = 1;

@@ -56,14 +56,14 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "ai_FindMissingBuildingUpgrade returns nonzero and fills the item id and container id."
+      "doc": "amt_GetUpgrade returns nonzero and fills the item id and container id."
     },
     {
       "name": "container",
       "role": "input",
       "type": "int",
       "init": -1,
-      "doc": "Container id returned by ai_FindMissingBuildingUpgrade. -1 means none."
+      "doc": "Container id returned by amt_GetUpgrade. -1 means none."
     },
     {
       "name": "sub_ret",
@@ -186,19 +186,19 @@
       "to": "rejected",
       "guard": "!upgrade_found",
       "calls": [
-        "ai_FindMissingBuildingUpgrade"
+        "amt_GetUpgrade"
       ],
       "returns": "0",
-      "src": "am_PssblUpgradeWohnsitzCredits:10",
+      "src": "am_PssblUpgradeWohnsitzCredits:9",
       "doc": "The residence lacks nothing the search looks for, so nothing is bought."
     },
     {
       "from": "c-upgrade",
       "to": "c-target",
       "calls": [
-        "ai_FindMissingBuildingUpgrade"
+        "amt_GetUpgrade"
       ],
-      "src": "am_PssblUpgradeWohnsitzCredits:11",
+      "src": "am_PssblUpgradeWohnsitzCredits:10",
       "doc": "Something is missing. A purchase request for it is built."
     },
     {
@@ -208,7 +208,7 @@
       "actions": [
         "target_type = 1"
       ],
-      "src": "am_PssblUpgradeWohnsitzCredits:15",
+      "src": "am_PssblUpgradeWohnsitzCredits:14",
       "doc": "The item belongs into a known container (room) of the residence, so the request names that container."
     },
     {
@@ -217,7 +217,7 @@
       "actions": [
         "target_type = 4"
       ],
-      "src": "am_PssblUpgradeWohnsitzCredits:19",
+      "src": "am_PssblUpgradeWohnsitzCredits:18",
       "doc": "The missing item has no container (-1), so the request names the home building itself (record type 4)."
     },
     {
@@ -231,7 +231,7 @@
         "ai_SelectBestMethod"
       ],
       "doc": "The missing piece for the residence will be bought by the method that answered the request. The order records are out1 = b and out2 = a.",
-      "src": "am_PssblUpgradeWohnsitzCredits:24"
+      "src": "am_PssblUpgradeWohnsitzCredits:23"
     },
     {
       "from": "c-sub",
@@ -240,7 +240,7 @@
         "ai_SelectBestMethod"
       ],
       "returns": "0",
-      "src": "am_PssblUpgradeWohnsitzCredits:31",
+      "src": "am_PssblUpgradeWohnsitzCredits:30",
       "doc": "No method can provide the prerequisite right now, so the plan is dropped for this turn."
     }
   ],

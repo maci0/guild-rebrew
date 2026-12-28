@@ -175,7 +175,7 @@
       "guard": "free_slot",
       "calls": [
         "cm_FindFreeCrimeSlot",
-        "gm_IncrementMissionActionCount",
+        "mis_Notify",
         "gm_AddNeighborhoodLawEffect",
         "he_StartHandlungSearch",
         "gs_AddBeweis",

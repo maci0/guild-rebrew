@@ -292,7 +292,7 @@
       "guard": "!pair_found",
       "calls": [
         "gm_MapBuildingCatToGuildSlot",
-        "ai_EvalRecipePriceRatios"
+        "amt_CalcPriceInfo"
       ],
       "returns": "0",
       "src": "0x0049f6d0",
@@ -306,7 +306,7 @@
       ],
       "calls": [
         "gm_MapBuildingCatToGuildSlot",
-        "ai_EvalRecipePriceRatios"
+        "amt_CalcPriceInfo"
       ],
       "src": "0x0049f6d0",
       "doc": "This test is passed and the evaluation moves on to the next question."

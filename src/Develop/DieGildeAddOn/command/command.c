@@ -866,7 +866,7 @@ int tb_FunctionPaused(void* fn);
 int tb_PauseFunction(void* fn, int flag);
 void d3sm_Update(int a, int b);
 void d2_ShowStatusBanner(char* a);
-void gm_IncrementMissionActionCount(char*, int);
+void mis_Notify(char*, int);
 void gm_AddNeighborhoodLawEffect(int, char, unsigned int*, unsigned int*);
 void cm_CrimeGridCellToWorld(unsigned int, unsigned int, Area*);
 HE_ACTION* he_fn_Handlung(void);
@@ -10469,7 +10469,7 @@ int cm_ExSysMessage(char* pkt, char* out)
 					main_ExitGameLoopFlag = 1;
 				}
 				if (gm_SelectedMissionIndex == 5) {
-					gm_SetFirstMissionJob(
+					mis_SetCooperativeMission(
 						*(int*) (((int) ((char*) spiel_ActorSlots.gm_EntitySlotTable) + 0x4) +
 								 (unsigned int) *(unsigned short*) ((int) &gm_LocalPlayerSlot) * 0x21c),
 						*(int*) ((char*) &packet + 0x31)
@@ -10647,7 +10647,7 @@ int cm_ExAddStraftat(char* src, char* out)
 	if (idx != -1) {
 		ent = (Straftat*) gm_LookupEntityRecordById(*(int*) (src + 0x26));
 		if (ent != 0 && *(char*) ((char*) ent + 2) == 6) {
-			gm_IncrementMissionActionCount((char*) ent, 0x17);
+			mis_Notify((char*) ent, 0x17);
 		}
 		rec = &gesetz_Storage.cm_CrimeRecords[idx];
 		memcpy(rec, src + 0x10, 0x2d);

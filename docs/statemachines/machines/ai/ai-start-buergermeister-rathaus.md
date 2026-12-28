@@ -56,7 +56,7 @@ stateDiagram-v2
 | Rejected (returns 0) |  | normal | The method is not a candidate this turn. |  |
 | Mayor with empty request? |  | choice | Only the mayor (office code 0xf) acts here, and only when no request was preset. |  |
 | Nested call only with drive 6 or 7? |  | choice | When another method asks, the mayor only cooperates while one of two drives (6 or 7) is the current one. The drive names are not established. |  |
-| Town hall found? |  | choice | A random building of category 15 (mask 0x8000) that has an owner, is not flagged 1 at +0x5a and has a scene object is picked by ai_FindEntityInFavorRange; the method name says this is the town hall (Rathaus). |  |
+| Town hall found? |  | choice | A random building of category 15 (mask 0x8000) that has an owner, is not flagged 1 at +0x5a and has a scene object is picked by amt_SelectBuilding; the method name says this is the town hall (Rathaus). |  |
 | Repair needed? |  | choice | Building without flag 4 at +0x5a and condition below gm_RandomMod(0x40)+0x25. Request: {type 4, building id, 1, d 50/30/10 for condition < 0x21, < 0x42, else} and {type 1, treasury object id, treasury value, d 1}. |  |
 | Missing upgrade? |  | choice | Request {type 2, item, 1} and {type 1 container or type 4 building, 1, f 0.44}. |  |
 | Extend to next type? |  | choice | With nothing to repair or furnish the mayor may enlarge the building to its next size when the town is large enough and the town funds (object 0x115) cover 40% of the price. |  |
@@ -73,10 +73,10 @@ stateDiagram-v2
 | 4 | Mayor with empty request? | automatic |  | Nested call only with drive 6 or 7? | This test is passed and the evaluation moves on to the next question. |  |  | `am_PssblBuergermeisterRathaus:20` |
 | 5 | Nested call only with drive 6 or 7? | automatic | `a0 != 0 && drive != 7 && drive != 6` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `am_PssblBuergermeisterRathaus:23` |
 | 6 | Nested call only with drive 6 or 7? | automatic |  | Town hall found? | This test is passed and the evaluation moves on to the next question. |  |  | `am_PssblBuergermeisterRathaus:23` |
-| 7 | Town hall found? | automatic | `!target_found` | Rejected (returns 0) | No owned category 15 building (filter kind 2, mask 0x8000) was found, or its id does not resolve, so the plan is dropped. | returns `0` | `ai_FindEntityInFavorRange` `gm_ResolveEntityById` | `am_PssblBuergermeisterRathaus:28` |
-| 8 | Town hall found? | automatic |  | Repair needed? | The town hall exists and its funds are read. |  | `gm_ff_Objekt` `gm_SumQueryEntryValues` `ai_FindEntityInFavorRange` `gm_ResolveEntityById` | `am_PssblBuergermeisterRathaus:35` |
+| 7 | Town hall found? | automatic | `!target_found` | Rejected (returns 0) | No owned category 15 building (filter kind 2, mask 0x8000) was found, or its id does not resolve, so the plan is dropped. | returns `0` | `amt_SelectBuilding` `gm_ResolveEntityById` | `am_PssblBuergermeisterRathaus:28` |
+| 8 | Town hall found? | automatic |  | Repair needed? | The town hall exists and its funds are read. |  | `gm_ff_Objekt` `gm_SumQueryEntryValues` `amt_SelectBuilding` `gm_ResolveEntityById` | `am_PssblBuergermeisterRathaus:35` |
 | 9 | Repair needed? | automatic | `needs_repair && repair_ret != 0` | Selected (returns 0x31 or sub-method id) | Sub-method under parent id 0xf, request code 0. | `ret = repair_ret` | `gm_RandomMod` `ai_SelectBestMethod` | `am_PssblBuergermeisterRathaus:53` |
-| 10 | Repair needed? | automatic |  | Missing upgrade? | No repair is due, or the repair method refused it. The building is checked for a missing upgrade next. |  | `ai_FindMissingBuildingUpgrade` `gm_RandomMod` `ai_SelectBestMethod` | `am_PssblBuergermeisterRathaus:61` |
+| 10 | Repair needed? | automatic |  | Missing upgrade? | No repair is due, or the repair method refused it. The building is checked for a missing upgrade next. |  | `amt_GetUpgrade` `gm_RandomMod` `ai_SelectBestMethod` | `am_PssblBuergermeisterRathaus:61` |
 | 11 | Missing upgrade? | automatic | `upgrade_found && upgrade_ret != 0` | Selected (returns 0x31 or sub-method id) | Sub-method under parent id 0x15, request code 1. | `ret = upgrade_ret` | `ai_SelectBestMethod` | `am_PssblBuergermeisterRathaus:77` |
 | 12 | Missing upgrade? | automatic |  | Extend to next type? | No upgrade is missing, or the purchase method refused it. Enlarging the building is considered next. |  | `ai_SelectBestMethod` | `am_PssblBuergermeisterRathaus:84` |
 | 13 | Extend to next type? | automatic | `flags_41` | Rejected (returns 0) | The building has flags 0x41 at +0x5a set (meaning not established) and is not enlarged. | returns `0` |  | `am_PssblBuergermeisterRathaus:113` |
@@ -100,10 +100,10 @@ stateDiagram-v2
 | `out1_type` | input | int | 0 |  | Type byte of the incoming first record. Must be 0. |
 | `a0` | input | int | 0 |  | First argument (parent method id). |
 | `drive` | input | int | 7 |  | entity.current_drive_id. |
-| `target_found` | input | bool | 1 |  | ai_FindEntityInFavorRange(kind 2, filter 0x8000/0, 0..100) finds the building and it resolves. |
+| `target_found` | input | bool | 1 |  | amt_SelectBuilding(kind 2, filter 0x8000/0, 0..100) finds the building and it resolves. |
 | `needs_repair` | input | bool | 0 |  | Target building lacks flag 4 at +0x5a and its condition byte is below gm_RandomMod(0x40)+0x25. |
 | `repair_ret` | input | int | 15 |  | Return value of ai_SelectBestMethod(0xf, actor, 0, ...). |
-| `upgrade_found` | input | bool | 0 |  | ai_FindMissingBuildingUpgrade returns nonzero. |
+| `upgrade_found` | input | bool | 0 |  | amt_GetUpgrade returns nonzero. |
 | `upgrade_ret` | input | int | 11 |  | Return value of ai_SelectBestMethod(0x15, actor, 1, ...). |
 | `flags_41` | input | bool | 0 |  | Target building has flag bits 0x41 at +0x5a. |
 | `btype` | input | int | 36 | 36 = 0x24, 37 = 0x25 | Target building type byte. |

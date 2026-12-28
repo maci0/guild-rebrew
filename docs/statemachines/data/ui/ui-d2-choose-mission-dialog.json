@@ -5,10 +5,10 @@
  "parent": "ui-d2-choose-history-dialog",
  "subsystem": "ui",
  "kind": "sequence",
- "summary": "Radio list of the free game and the missions. Accept on a mission calls d2_ChooseMission; the dialog closes once a result other than 0xff exists.",
+ "summary": "Radio list of the free game and the missions. Accept on a mission calls mis_ChooseMission; the dialog closes once a result other than 0xff exists.",
  "sources": [
   {
-   "function": "d2_RunChooseMissionDialog",
+   "function": "mis_ChooseMissionLevel",
    "module": "GOLDTL",
    "va": "0x004b41b0",
    "status": "RELOC",
@@ -30,7 +30,7 @@
    "role": "input",
    "type": "int",
    "init": 1,
-   "doc": "d2_ChooseMission result. 0xff means the player backed out."
+   "doc": "mis_ChooseMission result. 0xff means the player backed out."
   },
   {
    "name": "mission_index",
@@ -50,7 +50,7 @@
  "events": [
   {
    "id": "open",
-   "label": "d2_RunChooseMissionDialog()",
+   "label": "mis_ChooseMissionLevel()",
    "doc": "The game calls this function."
   },
   {
@@ -119,14 +119,14 @@
     "d2_AddToRadioGroup"
    ],
    "doc": "The game calls the function, which starts this dialog.",
-   "src": "d2_RunChooseMissionDialog:18"
+   "src": "mis_ChooseMissionLevel:18"
   },
   {
    "from": "open",
    "to": "c-pick",
    "event": "click-accept",
    "doc": "The player confirms the highlighted entry.",
-   "src": "d2_RunChooseMissionDialog:41"
+   "src": "mis_ChooseMissionLevel:41"
   },
   {
    "from": "c-pick",
@@ -137,7 +137,7 @@
     "ret = 0"
    ],
    "doc": "The player chose the free game without a mission.",
-   "src": "d2_RunChooseMissionDialog:43"
+   "src": "mis_ChooseMissionLevel:43"
   },
   {
    "from": "c-pick",
@@ -149,10 +149,10 @@
    ],
    "calls": [
     "d2_SelectRadioGroup",
-    "d2_ChooseMission"
+    "mis_ChooseMission"
    ],
    "doc": "The player chose a mission and confirmed its description.",
-   "src": "d2_RunChooseMissionDialog:67"
+   "src": "mis_ChooseMissionLevel:67"
   },
   {
    "from": "c-pick",
@@ -163,10 +163,10 @@
    ],
    "calls": [
     "d2_SelectRadioGroup",
-    "d2_ChooseMission"
+    "mis_ChooseMission"
    ],
-   "doc": "The mission dialog was left without a choice; the list stays open with the free game item selected, because d2_SelectRadioGroup(lst, 0) runs before d2_ChooseMission.",
-   "src": "d2_RunChooseMissionDialog:69"
+   "doc": "The mission dialog was left without a choice; the list stays open with the free game item selected, because d2_SelectRadioGroup(lst, 0) runs before mis_ChooseMission.",
+   "src": "mis_ChooseMissionLevel:69"
   },
   {
    "from": "open",
@@ -176,7 +176,7 @@
     "ret = 0xff"
    ],
    "doc": "The player presses the cancel button.",
-   "src": "d2_RunChooseMissionDialog:36"
+   "src": "mis_ChooseMissionLevel:36"
   },
   {
    "from": "open",
@@ -186,7 +186,7 @@
     "ret = 0xff"
    ],
    "doc": "The player presses Esc to leave the dialog.",
-   "src": "d2_RunChooseMissionDialog:36"
+   "src": "mis_ChooseMissionLevel:36"
   },
   {
    "from": "open",
@@ -196,13 +196,13 @@
     "ret = 0xff"
    ],
    "doc": "The player right clicks, which dismisses the dialog.",
-   "src": "d2_RunChooseMissionDialog:36"
+   "src": "mis_ChooseMissionLevel:36"
   }
  ],
  "notes": [
   "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
   "The loop passes main_LoopFlags unchanged to main_RunFrameLoop.",
   "The file also holds 63138 bytes of layout padding data after the function; it is not code.",
-  "d2_RunChooseHistoryLevelDialog registers this function's address as its frame loop key."
+  "mis_ChooseMissionContinueLevel registers this function's address as its frame loop key."
  ]
 }

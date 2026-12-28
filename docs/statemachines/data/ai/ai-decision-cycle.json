@@ -88,7 +88,7 @@
     {
       "id": "candidates",
       "label": "List people to act on",
-      "doc": "The character thinks about whom it could help or harm. ai_BuildActionCandidates fills ai_ActionCandidates with up to 32 people, each with a relation score.",
+      "doc": "The character thinks about whom it could help or harm. amt_GenTargets4Plr fills ai_ActionCandidates with up to 32 people, each with a relation score.",
       "machine": "ai-action-candidates"
     },
     {
@@ -113,7 +113,7 @@
         "executed = 0"
       ],
       "calls": [
-        "ai_BuildActionCandidates"
+        "amt_GenTargets4Plr"
       ],
       "doc": "The character's turn reaches the decision part; the list of possible target persons is rebuilt.",
       "src": "ai_UpdateEntityTurn:75"

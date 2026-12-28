@@ -16,9 +16,9 @@ Machine: [Auction of a lease (Auktion)](machines/cutscenes/cut-auction.md) · Ev
 
 ### A shared monopoly
 
-In a game with several human players, the building monopoly mission goal counts all their buildings together. gm_HasBuildingGroupMonopoly ignores the player it is asked about, and the ownership count accepts any building owned by a human player (kind 6 or 7), so humans who split the six building classes between them all meet the goal.
+In a game with several human players, the building monopoly mission goal counts all their buildings together. mis_ChkMonopol_Handwerk ignores the player it is asked about, and the ownership count accepts any building owned by a human player (kind 6 or 7), so humans who split the six building classes between them all meet the goal.
 
-Machine: [Mission condition check](machines/game-rules/mission-condition-check.md) · Evidence: `gm_HasBuildingGroupMonopoly:1`, `gm_SummarizeBuildingOwnership:21` · Basis: byte-verified C source
+Machine: [Mission condition check](machines/game-rules/mission-condition-check.md) · Evidence: `mis_ChkMonopol_Handwerk:1`, `mis_CheckGebaeudeBesitzerCooperative:21` · Basis: byte-verified C source
 
 ## Bugs (112)
 
@@ -86,7 +86,7 @@ Machine: [Action 0x0c (HE_OBJEKT_BAUEN) object creation](machines/actions/action
 
 When a computer player searches for a target within a favour range, for example a building of someone it likes at most 32 to 63 for a cannon tower shot, the search compares each favour with an uninitialised local variable for both bounds. A candidate passes only if its favour equals that stale value.
 
-Machine: [AI method 0x42 Cannon Tower (pick)](machines/ai/ai-start-cannon-tower.md) · Evidence: `ai_FindEntityInFavorRange:38`, `GOLDTL 0x004a5f6d`, `ai_StartCannonTower:47` · Basis: byte-verified C source
+Machine: [AI method 0x42 Cannon Tower (pick)](machines/ai/ai-start-cannon-tower.md) · Evidence: `amt_SelectBuilding:38`, `GOLDTL 0x004a5f6d`, `ai_StartCannonTower:47` · Basis: byte-verified C source
 
 ### A blood feud curse for five coins
 
@@ -1104,7 +1104,7 @@ Machine: [Daily lamp fade stage](machines/engine3d/d3-daylight-lamp-stage.md) ·
 
 The history mission dialog clears the completed mission and allocates the selected continuation on the local machine. Its follow-up system message carries the player ID and a stop flag, so that message alone does not identify the selected continuation.
 
-Machine: [History mission wrap up](machines/ui/ui-d2-finish-history-mission-dialog.md) · Evidence: `GOLDTL 0x004b6425`, `GOLDTL 0x004b643c`, `d2_FinishHistoryMissionDialog:48` · Basis: read in the shipped program's code
+Machine: [History mission wrap up](machines/ui/ui-d2-finish-history-mission-dialog.md) · Evidence: `GOLDTL 0x004b6425`, `GOLDTL 0x004b643c`, `mis_MissionCompleteSingleplayer:48` · Basis: read in the shipped program's code
 
 ### The patrol's caught-offender state travels as zero
 

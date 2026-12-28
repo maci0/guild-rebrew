@@ -66,8 +66,8 @@ stateDiagram-v2
 | 2 | Selected (returns 0x1b or sub-method id) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `am_PssblUseObjMilitary:1` |
 | 3 | Top-level call? | automatic | `busy != 0 \|\| kind != 0` | Rejected (returns 0) | The callback was reached as a nested request (nonzero request code or parent method id), so the method is refused. | returns `0` |  | `am_PssblUseObjMilitary:19` |
 | 4 | Top-level call? | automatic |  | Own building found? | This test is passed and the evaluation moves on to the next question. |  |  | `am_PssblUseObjMilitary:19` |
-| 5 | Own building found? | automatic | `!building_found` | Rejected (returns 0) | No own building (owner filter kind 4, category mask 0x90010) was found, or its id does not resolve. | returns `0` | `ai_FindEntityInFavorRange` `gm_ResolveEntityById` | `am_PssblUseObjMilitary:23` |
-| 6 | Own building found? | automatic |  | Need high enough? | This test is passed and the evaluation moves on to the next question. |  | `ai_FindEntityInFavorRange` `gm_ResolveEntityById` | `am_PssblUseObjMilitary:23` |
+| 5 | Own building found? | automatic | `!building_found` | Rejected (returns 0) | No own building (owner filter kind 4, category mask 0x90010) was found, or its id does not resolve. | returns `0` | `amt_SelectBuilding` `gm_ResolveEntityById` | `am_PssblUseObjMilitary:23` |
+| 6 | Own building found? | automatic |  | Need high enough? | This test is passed and the evaluation moves on to the next question. |  | `amt_SelectBuilding` `gm_ResolveEntityById` | `am_PssblUseObjMilitary:23` |
 | 7 | Need high enough? | automatic | `rnd4 + avg_x59 < 6` | Rejected (returns 0) | The attached entities average too low a byte +0x59 even with the random bonus of 0..3, so the object is not used. | returns `0` | `gm_RandomMod` | `am_PssblUseObjMilitary:37` |
 | 8 | Need high enough? | automatic |  | Inventory usable? | This test is passed and the evaluation moves on to the next question. |  | `gm_RandomMod` | `am_PssblUseObjMilitary:37` |
 | 9 | Inventory usable? | automatic | `(cnt_total == 6 && cnt_free == 0) \|\| cnt_blocked == 1` | Rejected (returns 0) | The inventory is full without object 0x161, or the object is blocked, so the method is refused. | returns `0` | `amt_GetPlayerInventoryInfo` | `am_PssblUseObjMilitary:41` |
@@ -89,7 +89,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `kind` | input | int | 0 |  | First argument (parent method id). Must be 0. |
 | `busy` | input | int | 0 |  | Third argument (request code). Must be 0. |
-| `building_found` | input | bool | 1 |  | ai_FindEntityInFavorRange(kind 4, filter 0x90010/0, 0..100) finds a building that resolves. |
+| `building_found` | input | bool | 1 |  | amt_SelectBuilding(kind 4, filter 0x90010/0, 0..100) finds a building that resolves. |
 | `avg_x59` | input | int | 6 |  | Mean of byte +0x59 over the entities whose first pointer field equals the building. |
 | `rnd4` | input | int | 0 | 0..3 | gm_RandomMod(4). |
 | `cnt_total` | input | int | 0 | 0..6 | Counts.total. |

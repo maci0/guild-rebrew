@@ -4320,7 +4320,7 @@ typedef struct Query {
 } Query;
 /* SIZE 0x220 */
 
-int ai_FindEntityInFavorRange(
+int amt_SelectBuilding(
 	unsigned short* entity,
 	int kind,
 	int filterLo,
@@ -4377,7 +4377,7 @@ void he_AllocSpionage(char* u)
 	}
 	gm_ResolveEntityById((void**) (&o), 0, 0, ((HE_ACTION_RECORD*) u)->f_ac.s32);
 	if (o == 0) {
-		((int (*)(House* h, int kind, __int64 f, int c, float r, int* out)) ai_FindEntityInFavorRange)(
+		((int (*)(House* h, int kind, __int64 f, int c, float r, int* out)) amt_SelectBuilding)(
 			&((House*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[((HE_ACTION_RECORD*) u)->house],
 			6,
 			gm_TargetPersonTypeMask,
@@ -4617,7 +4617,7 @@ typedef struct F8 {
 } F8;
 
 int cm_SendAllocCharacter(int, int, int, int, int, int, char*);
-int ai_FindEntityInFavorRange(
+int amt_SelectBuilding(
 	unsigned short* entity,
 	int kind,
 	int filterLo,
@@ -4653,7 +4653,7 @@ void he_AllocPruegel(char* action)
 		target = gm_StartFilteredEntitySearch(1, 4, actor->entity_index.u16);
 	}
 	if (target == 0) {
-		if (((int (*)(ENTITY_RECORD* p, int kind, F8 f, int c, float r, int* out)) ai_FindEntityInFavorRange)(
+		if (((int (*)(ENTITY_RECORD* p, int kind, F8 f, int c, float r, int* out)) amt_SelectBuilding)(
 				((ENTITY_RECORD*) &(
 					(ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable)
 				)[*(unsigned short*) (action + 8)]),

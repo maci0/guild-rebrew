@@ -561,7 +561,7 @@
   "size": 533,
   "verdict": "twin",
   "twin": "GOLDTL 0x004a4fb0",
-  "function": "ai_FindMissingBuildingUpgrade",
+  "function": "amt_GetUpgrade",
   "reason": "Same calls and constants."
  },
  {
@@ -570,7 +570,7 @@
   "size": 471,
   "verdict": "twin",
   "twin": "GOLDTL 0x004a55c0",
-  "function": "gm_FindEntityCandidatesInRange",
+  "function": "amt_SelectPlayer",
   "reason": "Same calls and constants."
  },
  {
@@ -579,7 +579,7 @@
   "size": 375,
   "verdict": "twin",
   "twin": "GOLDTL 0x004a5e60",
-  "function": "ai_FindEntityInFavorRange",
+  "function": "amt_SelectBuilding",
   "reason": "Same calls and constants."
  },
  {
@@ -633,7 +633,7 @@
   "size": 165,
   "verdict": "twin",
   "twin": "GOLDTL 0x004b3e10",
-  "function": "gm_AllocMissionJob",
+  "function": "mis_CreateMission",
   "reason": "Same calls and constants."
  },
  {
@@ -642,7 +642,7 @@
   "size": 602,
   "verdict": "twin",
   "twin": "GOLDTL 0x004b43f0",
-  "function": "d2_RunChooseHistoryLevelDialog",
+  "function": "mis_ChooseMissionContinueLevel",
   "reason": "Same calls, constants and texts."
  },
  {

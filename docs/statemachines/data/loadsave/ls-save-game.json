@@ -730,11 +730,11 @@
         "ret = 0"
       ],
       "calls": [
-        "ls_SaveMissionJobs",
+        "gs_fio_SaveMissions",
         "vfs_fclose",
         "ls_RebindSavedSceneRefs"
       ],
-      "doc": "The mission goals cannot be written, so the game is not saved. ls_SaveMissionJobs reported a write error and the file is closed.",
+      "doc": "The mission goals cannot be written, so the game is not saved. gs_fio_SaveMissions reported a write error and the file is closed.",
       "src": "ls_SaveGame:128"
     },
     {
@@ -742,7 +742,7 @@
       "to": "camera",
       "event": "step",
       "calls": [
-        "ls_SaveMissionJobs"
+        "gs_fio_SaveMissions"
       ],
       "doc": "The block is written and the next one follows.",
       "src": "ls_SaveGame:128"

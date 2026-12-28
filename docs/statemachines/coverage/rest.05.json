@@ -957,7 +957,7 @@
     "reason": "Load block that reads the current and next historical office and ruler ids and the selected special office, setting all five to -1 if any read fails."
   },
   {
-    "functions": ["ls_LoadMissionJobs"],
+    "functions": ["gs_fio_LoadMissions"],
     "verdict": "part-of",
     "machine": "ls-load-savegame",
     "reason": "Load block that reads the selected mission index and the 128 mission job records with their condition-satisfied flags."

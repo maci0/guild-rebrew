@@ -639,19 +639,19 @@
     "reason": "Debug window opened from the scene checker that rewrites, every frame, the memory used by scene objects, textures, terrain, animations and the counts of characters and entities, until a right click."
   },
   {
-    "functions": ["d2_ShowMissionBriefingDialog"],
+    "functions": ["mis_PreviewMission"],
     "verdict": "machine",
     "machine": "ui-d2-mission-assignment-dialog",
     "reason": "Primary source of ui-d2-mission-assignment-dialog."
   },
   {
-    "functions": ["d2_ShowMissionForEntity"],
+    "functions": ["mis_ShowMissionForPlayer"],
     "verdict": "part-of",
     "machine": "ls-start-network-game",
-    "reason": "Shows d2_ShowMissionSpecDialog for every entry of gm_MissionJobs whose key matches, with frame flag 0x80 added."
+    "reason": "Shows mis_ShowMission for every entry of gm_MissionJobs whose key matches, with frame flag 0x80 added."
   },
   {
-    "functions": ["d2_ShowMissionSpecDialog"],
+    "functions": ["mis_ShowMission"],
     "verdict": "part-of",
     "machine": "ui-d2-mission-dialog",
     "reason": "Shows a mission's description text in form special\\mission and plays its voice line, closing on a right click or button 2 and stopping the voice."

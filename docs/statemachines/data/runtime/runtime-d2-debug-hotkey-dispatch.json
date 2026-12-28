@@ -285,9 +285,9 @@
         "action = 8"
       ],
       "calls": [
-        "gm_SetMissionOverrideFlag"
+        "mis_Win"
       ],
-      "doc": "I sets the mission override flag, a tail jump into gm_SetMissionOverrideFlag.",
+      "doc": "I sets the mission override flag, a tail jump into mis_Win.",
       "src": "0x00536204"
     },
     {

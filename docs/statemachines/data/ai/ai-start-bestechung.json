@@ -111,7 +111,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "Without an office: ai_SelectRankedCandidates(mask 0x10000500, gm_RandomMod(0x19)+10) finds a target."
+      "doc": "Without an office: amt_SelectPlayerCsh(mask 0x10000500, gm_RandomMod(0x19)+10) finds a target."
     },
     {
       "name": "preset_ok",
@@ -385,7 +385,7 @@
       "from": "c-target",
       "to": "c-ranked",
       "calls": [
-        "ai_SelectRankedCandidates",
+        "amt_SelectPlayerCsh",
         "gm_RandomMod"
       ],
       "src": "am_PssblBestechung:85",

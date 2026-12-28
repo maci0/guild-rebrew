@@ -9972,12 +9972,12 @@
   {
     "va": 4792160,
     "size": 2960,
-    "name": "fcn.00491f60"
+    "name": "amt_GenTargets4Plr"
   },
   {
     "va": 4795120,
     "size": 320,
-    "name": "fcn.00492af0"
+    "name": "amt_CalcPriceInfo"
   },
   {
     "va": 4795440,
@@ -10022,7 +10022,7 @@
   {
     "va": 4798896,
     "size": 544,
-    "name": "fcn.004939b0"
+    "name": "amt_GetUpgrade"
   },
   {
     "va": 4799440,
@@ -10032,27 +10032,27 @@
   {
     "va": 4799808,
     "size": 352,
-    "name": "fcn.00493d40"
+    "name": "amt_SelectPlayerCsh"
   },
   {
     "va": 4800160,
     "size": 288,
-    "name": "fcn.00493ea0"
+    "name": "amt_SelectPlayerFilteredCsh"
   },
   {
     "va": 4800448,
     "size": 480,
-    "name": "fcn.00493fc0"
+    "name": "amt_SelectPlayer"
   },
   {
     "va": 4800928,
     "size": 448,
-    "name": "fcn.004941a0"
+    "name": "amt_SelectPlayerFiltered"
   },
   {
     "va": 4801376,
     "size": 729,
-    "name": "fcn.00494360"
+    "name": "amt_SelectPlayerWerbung"
   },
   {
     "va": 4802112,
@@ -10062,7 +10062,7 @@
   {
     "va": 4802656,
     "size": 384,
-    "name": "fcn.00494860"
+    "name": "amt_SelectBuilding"
   },
   {
     "va": 4803040,
@@ -11020,12 +11020,12 @@
   {
     "va": 4857520,
     "size": 64,
-    "name": "fcn.004a1eb0"
+    "name": "mis_FindActiveMission"
   },
   {
     "va": 4857584,
     "size": 72,
-    "name": "fcn.004a1ef0"
+    "name": "mis_Invalidate"
   },
   {
     "va": 4857664,
@@ -11035,62 +11035,62 @@
   {
     "va": 4857712,
     "size": 48,
-    "name": "fcn.004a1f70"
+    "name": "mis_MissionExists"
   },
   {
     "va": 4857760,
     "size": 48,
-    "name": "fcn.004a1fa0"
+    "name": "mis_CountMissionsOfLevel"
   },
   {
     "va": 4857808,
     "size": 96,
-    "name": "fcn.004a1fd0"
+    "name": "mis_IterateMissionsOfLevel"
   },
   {
     "va": 4857904,
     "size": 56,
-    "name": "fcn.004a2030"
+    "name": "mis_SetCooperativeMission"
   },
   {
     "va": 4857968,
     "size": 33,
-    "name": "fcn.004a2070"
+    "name": "mis_GetRandMission"
   },
   {
     "va": 4858016,
     "size": 96,
-    "name": "fcn.004a20a0"
+    "name": "mis_GetRandMissionType"
   },
   {
     "va": 4858112,
     "size": 176,
-    "name": "fcn.004a2100"
+    "name": "mis_CreateMission"
   },
   {
     "va": 4858288,
     "size": 274,
-    "name": "fcn.004a21b0"
+    "name": "mis_PreviewMission"
   },
   {
     "va": 4858576,
     "size": 450,
-    "name": "fcn.004a22d0"
+    "name": "mis_ChooseMission"
   },
   {
     "va": 4859040,
     "size": 576,
-    "name": "fcn.004a24a0"
+    "name": "mis_ChooseMissionLevel"
   },
   {
     "va": 4859616,
     "size": 603,
-    "name": "fcn.004a26e0"
+    "name": "mis_ChooseMissionContinueLevel"
   },
   {
     "va": 4860224,
     "size": 112,
-    "name": "fcn.004a2940"
+    "name": "mis_Notify"
   },
   {
     "va": 4860336,
@@ -11120,7 +11120,7 @@
   {
     "va": 4860624,
     "size": 73,
-    "name": "fcn.004a2ad0"
+    "name": "mis_ChkTalente"
   },
   {
     "va": 4860704,
@@ -11130,12 +11130,12 @@
   {
     "va": 4860752,
     "size": 112,
-    "name": "fcn.004a2b50"
+    "name": "mis_ChkBauherr"
   },
   {
     "va": 4860864,
     "size": 208,
-    "name": "fcn.004a2bc0"
+    "name": "mis_ChkExpansion"
   },
   {
     "va": 4861072,
@@ -11155,32 +11155,32 @@
   {
     "va": 4861264,
     "size": 112,
-    "name": "fcn.004a2d50"
+    "name": "mis_ChkGlaube"
   },
   {
     "va": 4861376,
     "size": 160,
-    "name": "fcn.004a2dc0"
+    "name": "mis_ChkMilitaerHerr"
   },
   {
     "va": 4861536,
     "size": 160,
-    "name": "fcn.004a2e60"
+    "name": "mis_ChkMonopol"
   },
   {
     "va": 4861696,
     "size": 80,
-    "name": "fcn.004a2f00"
+    "name": "mis_ChkGraf"
   },
   {
     "va": 4861776,
     "size": 352,
-    "name": "fcn.004a2f50"
+    "name": "mis_ChkMonopol_Handwerk"
   },
   {
     "va": 4862128,
     "size": 256,
-    "name": "fcn.004a30b0"
+    "name": "mis_ChkMonopolUmland"
   },
   {
     "va": 4862384,
@@ -11195,57 +11195,57 @@
   {
     "va": 4862496,
     "size": 112,
-    "name": "fcn.004a3220"
+    "name": "mis_ChkExitus"
   },
   {
     "va": 4862608,
     "size": 128,
-    "name": "fcn.004a3290"
+    "name": "mis_ChkAnarchie"
   },
   {
     "va": 4862736,
     "size": 80,
-    "name": "fcn.004a3310"
+    "name": "mis_ChkNPCGebs"
   },
   {
     "va": 4862816,
     "size": 608,
-    "name": "fcn.004a3360"
+    "name": "mis_CheckSuccess"
   },
   {
     "va": 4863424,
     "size": 144,
-    "name": "fcn.004a35c0"
+    "name": "mis_UpdateTime"
   },
   {
     "va": 4863568,
     "size": 128,
-    "name": "fcn.004a3650"
+    "name": "mis_CheckGebaeudeBesitzerSingle"
   },
   {
     "va": 4863696,
     "size": 160,
-    "name": "fcn.004a36d0"
+    "name": "mis_CheckGebaeudeBesitzerCooperative"
   },
   {
     "va": 4863856,
     "size": 65,
-    "name": "fcn.004a3770"
+    "name": "mis_ShowMissionForPlayer"
   },
   {
     "va": 4863936,
     "size": 245,
-    "name": "fcn.004a37c0"
+    "name": "mis_ShowMission"
   },
   {
     "va": 4864192,
     "size": 1104,
-    "name": "fcn.004a38c0"
+    "name": "mis_ShowMissionOutro"
   },
   {
     "va": 4865296,
     "size": 155,
-    "name": "fcn.004a3d10"
+    "name": "mis_ShowContinueNoMission"
   },
   {
     "va": 4865456,
@@ -11264,7 +11264,7 @@
   {
     "va": 4865488,
     "size": 684,
-    "name": "fcn.004a3dd0",
+    "name": "mis_ShowMasterCooperative",
     "extent_history": [
       {
         "old_size": null,
@@ -11278,7 +11278,7 @@
   {
     "va": 4866176,
     "size": 720,
-    "name": "fcn.004a4080"
+    "name": "mis_ShowMasterNoncooperative"
   },
   {
     "va": 4866896,
@@ -11288,12 +11288,12 @@
   {
     "va": 4866928,
     "size": 296,
-    "name": "fcn.004a4370"
+    "name": "mis_ShowSlaveCooperative"
   },
   {
     "va": 4867232,
     "size": 168,
-    "name": "fcn.004a44a0"
+    "name": "mis_ShowSlaveNoncooperative"
   },
   {
     "va": 4867408,
@@ -11303,22 +11303,22 @@
   {
     "va": 4867440,
     "size": 400,
-    "name": "fcn.004a4570"
+    "name": "mis_MissionCompleteSingleplayer"
   },
   {
     "va": 4867840,
     "size": 64,
-    "name": "fcn.004a4700"
+    "name": "mis_MissionComplete"
   },
   {
     "va": 4867904,
     "size": 204,
-    "name": "fcn.004a4740"
+    "name": "gs_fio_SaveMissions"
   },
   {
     "va": 4868112,
     "size": 208,
-    "name": "fcn.004a4810"
+    "name": "gs_fio_LoadMissions"
   },
   {
     "va": 4868320,

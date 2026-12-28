@@ -1814,7 +1814,7 @@ void cm_RequestFreeEntity(int);
 void d2_ResetTrainingRows(char*);
 void d2_UpdateTrainingRows(int, int);
 #endif
-int ai_FindEntityInFavorRange(
+int amt_SelectBuilding(
 	unsigned short* entity,
 	int kind,
 	int filterLo,
@@ -18837,7 +18837,7 @@ int d2_RunEntfuehrungDialog(void* target_entity)
 			f.mask = 0x4080a0;
 			f.b = 0;
 			if (((int (*)(char* p, int kind, F8 f, int c, float r, int* out))
-					 ai_FindEntityInFavorRange)(target_entity, 0, f, 0, 100.0f, &found) == 0) {
+					 amt_SelectBuilding)(target_entity, 0, f, 0, 100.0f, &found) == 0) {
 				return 0;
 			}
 			p = gm_StartFilteredEntitySearch(1, 1, found);

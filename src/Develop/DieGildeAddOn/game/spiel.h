@@ -297,7 +297,7 @@ float gm_AgeAndUpdateEntity(char* entity);
 int sim_BillKirchenzehnt(unsigned short id, unsigned char* s, unsigned char flags);
 void gm_CollectAllTaxes(void);
 void gm_DispatchDebugActionKeys(void);
-int gm_FindEntityCandidate(
+int amt_SelectPlayerFilteredCsh(
 	unsigned short* actor,
 	int queryFlags,
 	unsigned int excludedCount,
@@ -307,8 +307,8 @@ int gm_FindEntityCandidate(
 	unsigned short* outId
 );
 void he_RunLoesegeld(char* action);
-int gm_HasEntityTypes13AndOptionalOwnership(int key);
-int gm_HasNoType5Owner(void);
+int mis_ChkMilitaerHerr(int key);
+int mis_ChkNPCGebs(void);
 int gm_HasZeroWeightedLawFactor(const void*, const void*);
 unsigned int gm_NextRandMod(unsigned int n);
 void gm_PushCityHistorySample(void);
@@ -330,7 +330,7 @@ void d3_TriggerFriedhofChatScript(void);
 void d3_UpdateSeasonTextures(void);
 int gm_HasMinBuildingOwnershipShare(int unused, char* spec);
 int gm_CalcTrialTortureRounds(char* trial);
-unsigned int gm_FindFilteredEntity(
+unsigned int amt_SelectPlayerFiltered(
 	unsigned short* entity,
 	int filterFlags,
 	int excludeCount,
@@ -339,8 +339,8 @@ unsigned int gm_FindFilteredEntity(
 	float maxFavor,
 	unsigned short* out
 );
-int gm_CheckMissionOwnsAllCrafts(int ownerRef);
-unsigned int gm_FindSimilarEntities(
+int mis_ChkMonopol(int ownerRef);
+unsigned int amt_SelectPlayerWerbung(
 	unsigned short* e,
 	unsigned int max,
 	int a2,
@@ -398,7 +398,7 @@ void* ahm_PickRandomUnknownRecipe(int player);
 #endif
 
 #ifndef REBREW_SERVER
-int gm_CheckMissionHoldDuration(void* p, int flag, int limit);
+int mis_UpdateTime(void* p, int flag, int limit);
 #endif
 
 #ifndef REBREW_SERVER
@@ -419,7 +419,7 @@ struct Ent* ai_PickIdleGraveyardWorker(int owner);
 
 #ifndef REBREW_SERVER
 struct Cmd;
-int gm_CheckMissionCondition(struct Cmd* c);
+int mis_CheckSuccess(struct Cmd* c);
 #endif
 
 #ifndef REBREW_SERVER
@@ -431,7 +431,7 @@ int gm_FindCardHighStraight(struct Hand* in, struct Hand* out, int disabled);
 struct Cmd;
 struct Ent;
 int gm_UseSpecialObject(struct Ent* ent, struct Cmd* cmd);
-char* gm_FindMissionByEntityId(int* query);
+char* mis_FindActiveMission(int* query);
 int gm_HandleGegenspionage(unsigned char* e);
 #endif
 

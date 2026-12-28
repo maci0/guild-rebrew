@@ -44,8 +44,6 @@ Game functions cited as the source of a machine.
 | `ahm_SlotClearMatch` | [Alchemy command dispatcher](machines/crafts/alchemy-command-dispatch.md) | source | EXACT |
 | `ahm_SlotClearMatch` | [Alchemy recipe slot](machines/crafts/alchemy-recipe-slot.md) | source | EXACT |
 | `ahm_UnlockSlotRecipe` | [Alchemy recipe slot](machines/crafts/alchemy-recipe-slot.md) | source | EXACT |
-| `ai_BuildActionCandidates` | [Candidate persons for AI actions](machines/ai/ai-action-candidates.md) | native | EXACT |
-| `ai_BuildActionCandidates` | [Candidate ring start and step](machines/ai/ai-candidate-ring.md) | native | EXACT |
 | `ai_CalcAngriff` | [Attack calculation of a guard master (ai_CalcAngriff)](machines/ai/ai-attack-calculation.md) | native | EXACT |
 | `ai_CalcMeister` | [Computer players overview](machines/ai/ai-overview.md) | source | EXACT |
 | `ai_CalcMeister` | [Meister production planning pass](machines/ai/ai-master-production.md) | source | EXACT |
@@ -78,7 +76,6 @@ Game functions cited as the source of a machine.
 | `ai_DispatchMeisterAction` | [Meister action dispatch (ai_DispatchMeisterAction)](machines/ai/ai-meister-action-dispatch.md) | native | EXACT |
 | `ai_EvaluateCardGameFold` | [Card game AI fold decision](machines/game-rules/card-game-ai-fold.md) | source | EXACT |
 | `ai_ExecuteAmtAction` | [AI office action dispatch (ai_ExecuteAmtAction)](machines/ai/ai-amt-action-dispatch.md) | source | EXACT |
-| `ai_FindEntityInFavorRange` | [Building filter for AI searches](machines/ai/ai-building-filter.md) | source | EXACT |
 | `ai_FireCannonVolley` | [Cannon shot solution cache](machines/game-rules/cannon-shot-solution.md) | native | EXACT |
 | `ai_FlagWorkerTrainingNeeded` | [Meister sends workers to training](machines/ai/ai-worker-training.md) | source | EXACT |
 | `ai_GetMaxActiveTradeActions` | [Trade message gate and per tick counter](machines/ai/ai-meister-trade-dispatch-counter.md) | source | EXACT |
@@ -366,6 +363,8 @@ Game functions cited as the source of a machine.
 | `amt_fio_LoadAemter` | [Office table lifecycle (reset, populate, save, load)](machines/offices/amt-office-table-lifecycle.md) | source | EXACT |
 | `amt_fio_LoadAemter` | [Offices and court overview](machines/offices/offices-overview.md) | source | EXACT |
 | `amt_fio_SaveAemter` | [Office table lifecycle (reset, populate, save, load)](machines/offices/amt-office-table-lifecycle.md) | source | EXACT |
+| `amt_GenTargets4Plr` | [Candidate persons for AI actions](machines/ai/ai-action-candidates.md) | native | EXACT |
+| `amt_GenTargets4Plr` | [Candidate ring start and step](machines/ai/ai-candidate-ring.md) | native | EXACT |
 | `amt_GetOfficeGroupHumanFlags` | [Daily office election round](machines/offices/amt-office-election-round.md) | native | EXACT |
 | `amt_GetOfficeOverlord` | [Title offices 0x23 to 0x25: nominate, vacate, assign](machines/offices/amt-title-office-cycle.md) | source | EXACT |
 | `amt_GetRankLimits` | [Outside candidates for unwanted offices](machines/offices/amt-office-npc-candidate.md) | source | EXACT |
@@ -407,6 +406,7 @@ Game functions cited as the source of a machine.
 | `amt_ResolveOfficeApplications` | [AI vote on a dismissal motion](machines/offices/amt-office-dismissal-vote.md) | native | EXACT |
 | `amt_RetireExpiredRulers` | [Historical rulers of slots 0x26 and 0x27](machines/offices/amt-historical-ruler-lifecycle.md) | source | EXACT |
 | `amt_ScoreOfficeCandidate` | [Title offices 0x23 to 0x25: nominate, vacate, assign](machines/offices/amt-title-office-cycle.md) | source | EXACT |
+| `amt_SelectBuilding` | [Building filter for AI searches](machines/ai/ai-building-filter.md) | source | EXACT |
 | `amt_SendAndWaitOfficeCommand` | [Office swap between two holders](machines/offices/amt-office-swap.md) | source | EXACT |
 | `amt_SendSpecialOfficeSlot` | [Title offices 0x23 to 0x25: nominate, vacate, assign](machines/offices/amt-title-office-cycle.md) | source | EXACT |
 | `amt_SetOfficeType0x27Handle` | [Historical rulers of slots 0x26 and 0x27](machines/offices/amt-historical-ruler-lifecycle.md) | source | EXACT |
@@ -935,7 +935,6 @@ Game functions cited as the source of a machine.
 | `d2_EnterMenuScreen` | [Town view and HUD](machines/ui/map-ui-hud.md) | source | EXACT |
 | `d2_EnterObjektInterior` | [Room visit inside a building](machines/ui/ui-d2-enter-objekt-interior.md) | source | EXACT |
 | `d2_FindLinkedRecordIndex` | [Stop number on the trade route map](machines/ui/ui-d2-trade-route-stop-number.md) | source | EXACT |
-| `d2_FinishHistoryMissionDialog` | [History mission wrap up](machines/ui/ui-d2-finish-history-mission-dialog.md) | native | EXACT |
 | `d2_FlushDirtyRects` | [Interface repair list per screen page (GOLD)](machines/ui/ui-d2-gold-dirty-rect-pages.md) | source | RELOC |
 | `d2_FlushQueuedQuads` | [2D textured quad queue](machines/ui/ui-d2-quad-queue.md) | native | EXACT |
 | `d2_FrameTimerCallback` | [Rendered frame counter](machines/ui/ui-d2-frame-rate-counter.md) | source | EXACT |
@@ -1047,8 +1046,6 @@ Game functions cited as the source of a machine.
 | `d2_RestoreHudAfterPause` | [Options menu fade transition](machines/ui/ui-d2-town-view-fade.md) | source | EXACT |
 | `d2_RunAction0x35Dialog` | [Orders and intrigue dialogs](machines/ui/map-ui-intrigue.md) | source | EXACT |
 | `d2_RunAction0x35Dialog` | [Pamphlet (smear campaign) order dialog, action 0x35](machines/ui/ui-d2-action-0x35-dialog.md) | source | EXACT |
-| `d2_RunActiveHistoryMissionDialog` | [History mission end dialog](machines/ui/ui-d2-active-history-mission-dialog.md) | source | EXACT |
-| `d2_RunActiveHistoryMissionDialog` | [New game, mission and network screens](machines/ui/map-ui-session.md) | source | EXACT |
 | `d2_RunAdvancedGfxOptionsDialog` | [Advanced graphics options dialog](machines/ui/ui-d2-advanced-gfx-options-dialog.md) | source | EXACT |
 | `d2_RunAlchemistCreatureHud` | [Alchemist building hotspot menu](machines/ui/ui-d2-alchemist-menu.md) | source | EXACT |
 | `d2_RunAlchemistMenu` | [Alchemist building hotspot menu](machines/ui/ui-d2-alchemist-menu.md) | source | EXACT |
@@ -1094,11 +1091,8 @@ Game functions cited as the source of a machine.
 | `d2_RunChooseCharacterIntroDialog` | [Character creation mode dialog](machines/ui/ui-d2-choose-character-intro-dialog.md) | source | EXACT |
 | `d2_RunChooseCityDialog` | [New game: choose city](machines/ui/ui-d2-choose-city-dialog.md) | native | EXACT |
 | `d2_RunChooseHistoryDialog` | [New game: history wizard](machines/ui/ui-d2-choose-history-dialog.md) | native | EXACT |
-| `d2_RunChooseHistoryLevelDialog` | [Next mission level dialog](machines/ui/ui-d2-choose-history-level-dialog.md) | source | EXACT |
 | `d2_RunChooseHistoryMenu` | [Mission start menu](machines/ui/ui-d2-choose-history-menu.md) | source | EXACT |
 | `d2_RunChooseIntroMenu` | [New game: difficulty menu](machines/ui/ui-d2-choose-intro-menu.md) | source | EXACT |
-| `d2_RunChooseMissionDialog` | [Mission choice dialog (GOLD)](machines/ui/ui-d2-choose-mission-dialog-gold.md) | source | EXACT |
-| `d2_RunChooseMissionDialog` | [New game: mission list](machines/ui/ui-d2-choose-mission-dialog.md) | source | EXACT |
 | `d2_RunChooseMissionWarning` | [Mission pick with multiplayer warning](machines/ui/ui-d2-choose-mission-warning.md) | source | EXACT |
 | `d2_RunChooseOpponentsDialog` | [New game: opponent starting bonus](machines/ui/ui-d2-choose-opponents-dialog.md) | source | EXACT |
 | `d2_RunChoosePlayerDialog` | [New game: player data wizard](machines/ui/ui-d2-choose-player-dialog.md) | native | EXACT |
@@ -1195,7 +1189,6 @@ Game functions cited as the source of a machine.
 | `d2_RunMeisterpruefungDialog` | [Meisterpruefung dialog](machines/ui/ui-d2-meisterpruefung-dialog.md) | source | EXACT |
 | `d2_RunMessageFilterDialog` | [Message filter dialog](machines/ui/ui-d2-message-filter-dialog.md) | source | EXACT |
 | `d2_RunMineInteriorHud` | [Mine interior HUD loop](machines/ui/ui-d2-mine-interior-hud.md) | source | EXACT |
-| `d2_RunMissionDialog` | [Mission end dialog](machines/ui/ui-d2-mission-dialog.md) | source | EXACT |
 | `d2_RunNetLobbySetup` | [Lobby chat input toggle](machines/ui/ui-d2-net-lobby-setup-chat-input.md) | native | EXACT |
 | `d2_RunNetLobbySetup` | [Lobby chat target selection](machines/ui/ui-d2-net-lobby-setup-chat-target.md) | native | EXACT |
 | `d2_RunNetLobbySetup` | [Network lobby setup screen](machines/ui/ui-d2-net-lobby-setup.md) | native | EXACT |
@@ -1254,7 +1247,6 @@ Game functions cited as the source of a machine.
 | `d2_RunSocialActionsHud` | [Social actions HUD loop](machines/ui/ui-d2-social-actions-hud.md) | source | EXACT |
 | `d2_RunSoeldnerbuchDialog` | [Soeldnerbuch dialog](machines/ui/ui-d2-soeldnerbuch-dialog.md) | native | EXACT |
 | `d2_RunSoeldnerbuchDialog` | [Soeldnerbuch row state](machines/ui/ui-d2-soeldnerbuch-dialog-row.md) | native | EXACT |
-| `d2_RunSpecialMissionDialog` | [Special mission dialog](machines/ui/ui-d2-special-mission-dialog.md) | source | EXACT |
 | `d2_RunSpionageDialog` | [Spionage dialog](machines/ui/ui-d2-spionage-dialog.md) | native | EXACT |
 | `d2_RunSpyCabinetDialog` | [Spy cabinet dialog](machines/ui/ui-d2-spy-cabinet-dialog.md) | source | EXACT |
 | `d2_RunStadtBauenDialog` | [Stadt bauen dialog](machines/ui/ui-d2-stadt-bauen-dialog.md) | native | EXACT |
@@ -1368,11 +1360,6 @@ Game functions cited as the source of a machine.
 | `d2_ShowLoadingScreen` | [New game, mission and network screens](machines/ui/map-ui-session.md) | source | EXACT |
 | `d2_ShowLoanDialog` | [Geldleihe (money lender) loan dialog](machines/ui/ui-d2-loan-dialog.md) | native | EXACT |
 | `d2_ShowMessageBox` | [Message box dialog](machines/ui/ui-message-box.md) | source | EXACT |
-| `d2_ShowMissionBriefingDialog` | [Mission assignment dialog](machines/ui/ui-d2-mission-assignment-dialog.md) | source | EXACT |
-| `d2_ShowMissionDialog` | [Mission dialog](machines/ui/ui-d2-show-mission-dialog.md) | source | EXACT |
-| `d2_ShowMissionDoneDialog` | [Mission turn end dialog routing](machines/ui/ui-d2-mission-turn-end-dialogs.md) | source | EXACT |
-| `d2_ShowMissionDoneDialog` | [New game, mission and network screens](machines/ui/map-ui-session.md) | source | EXACT |
-| `d2_ShowMissionSuccessCongrats` | [Mission briefing dialog](machines/ui/ui-d2-mission-briefing-dialog.md) | source | EXACT |
 | `d2_ShowNetworkLoadStatus` | [Loading screen form](machines/ui/ui-d2-loading-screen.md) | source | EXACT |
 | `d2_ShowNewCartDialog` | [New cart purchase dialog](machines/ui/ui-d2-new-cart-dialog.md) | source | EXACT |
 | `d2_ShowPersonalbuch` | [Worker roster book](machines/ui/ui-d2-worker-roster-book.md) | native | EXACT |
@@ -1513,7 +1500,6 @@ Game functions cited as the source of a machine.
 | `d2_UpdateWindowScroll` | [Windows and controls](machines/ui/map-ui-widgets.md) | native | EXACT |
 | `d2_UpdateWorkerOverlaySlots` | [Personalbuch worker location link](machines/ui/ui-d2-worker-overlay-slot.md) | source | EXACT |
 | `d2_UpdateWorkerOverlaySlots` | [Workshop and guard rooms](machines/ui/map-ui-workshops.md) | source | EXACT |
-| `d2_WaitHistoryMissionDialog` | [Mission turn end dialog routing](machines/ui/ui-d2-mission-turn-end-dialogs.md) | source | EXACT |
 | `d3_AcquireCachedSurface` | [GOLD render surface cache](machines/engine3d/d3-gold-surface-cache.md) | native | RELOC |
 | `d3_AcquireSlot170` | [Cannon tower volley slots](machines/engine3d/d3-cannon-projectile-slots.md) | source | EXACT |
 | `d3_AddPaletteColor` | [GOLD hicolor palette pool](machines/engine3d/d3-gold-hicolor-palette-pool.md) | native | RELOC |
@@ -2049,8 +2035,6 @@ Game functions cited as the source of a machine.
 | `gm_ChangePlayerIdentityImpl` | [Heir takes over (gm_ChangePlayerIdentityImpl)](machines/game-core/gm-change-player-identity.md) | source | EXACT |
 | `gm_ChangePlayerIdentityImpl` | [Spieler (character) slot lifecycle](machines/game-core/gm-spieler-slot-lifecycle.md) | source | EXACT |
 | `gm_CheckCombatGearWear` | [Combat gear wear](machines/cutscenes/combat-gear-wear.md) | source | EXACT |
-| `gm_CheckMissionCondition` | [Mission condition check](machines/game-rules/mission-condition-check.md) | source | EXACT |
-| `gm_CheckMissionCondition` | [Missions, scripts and debug keys](machines/game-rules/map-game-rules-missions.md) | source | EXACT |
 | `gm_CheckZunftPreismanipulation` | [Guild master privileges (three tiers)](machines/offices/amt-zunft-privileges.md) | source | EXACT |
 | `gm_CheckZunftPreismanipulation` | [Offices and court overview](machines/offices/offices-overview.md) | source | EXACT |
 | `gm_CheckZunftPreismanipulation` | [Used marks of the guild privileges](machines/offices/amt-zunft-privilege-used-flags.md) | source | EXACT |
@@ -2136,8 +2120,6 @@ Game functions cited as the source of a machine.
 | `gm_HandleVerhoerMode2Privilege` | [Office privilege handler with per round use flag](machines/game-rules/privilege-action-handler.md) | source | EXACT |
 | `gm_HandleVerhoerPrivilege` | [Office privilege handler with per round use flag](machines/game-rules/privilege-action-handler.md) | source | EXACT |
 | `gm_HandleWunder` | [Wunder (miracle) action](machines/game-rules/wunder-action.md) | source | EXACT |
-| `gm_IncrementMissionActionCount` | [Mission deed counter](machines/game-rules/mission-action-counter.md) | source | EXACT |
-| `gm_IncrementMissionActionCount` | [Missions, scripts and debug keys](machines/game-rules/map-game-rules-missions.md) | source | EXACT |
 | `gm_InitCardGame` | [Tavern card game session](machines/game-rules/card-game-session.md) | source | EXACT |
 | `gm_InitCardGame` | [Tavern games](machines/game-rules/map-game-rules-games.md) | source | EXACT |
 | `gm_InitDisasterState` | [Random disaster scheduler](machines/game-rules/disaster-scheduler.md) | source | EXACT |
@@ -2998,6 +2980,24 @@ Game functions cited as the source of a machine.
 | `main_WindowProc` | [Window focus and device recovery](machines/app/app-window-activation.md) | source | EXACT |
 | `MakeAnimCacheSpace` | [Animation cache](machines/engine3d/d3-anim-cache.md) | source | EXACT |
 | `mDDEnumCallback` | [DirectDraw driver enumeration limit (Gold)](machines/engine3d/dd-driver-enumeration.md) | native | RELOC |
+| `mis_CheckSuccess` | [Mission condition check](machines/game-rules/mission-condition-check.md) | source | EXACT |
+| `mis_CheckSuccess` | [Missions, scripts and debug keys](machines/game-rules/map-game-rules-missions.md) | source | EXACT |
+| `mis_ChooseMissionContinueLevel` | [Next mission level dialog](machines/ui/ui-d2-choose-history-level-dialog.md) | source | EXACT |
+| `mis_ChooseMissionLevel` | [Mission choice dialog (GOLD)](machines/ui/ui-d2-choose-mission-dialog-gold.md) | source | EXACT |
+| `mis_ChooseMissionLevel` | [New game: mission list](machines/ui/ui-d2-choose-mission-dialog.md) | source | EXACT |
+| `mis_MissionComplete` | [Mission turn end dialog routing](machines/ui/ui-d2-mission-turn-end-dialogs.md) | source | EXACT |
+| `mis_MissionComplete` | [New game, mission and network screens](machines/ui/map-ui-session.md) | source | EXACT |
+| `mis_MissionCompleteSingleplayer` | [History mission wrap up](machines/ui/ui-d2-finish-history-mission-dialog.md) | native | EXACT |
+| `mis_Notify` | [Mission deed counter](machines/game-rules/mission-action-counter.md) | source | EXACT |
+| `mis_Notify` | [Missions, scripts and debug keys](machines/game-rules/map-game-rules-missions.md) | source | EXACT |
+| `mis_PreviewMission` | [Mission assignment dialog](machines/ui/ui-d2-mission-assignment-dialog.md) | source | EXACT |
+| `mis_ShowContinueNoMission` | [Special mission dialog](machines/ui/ui-d2-special-mission-dialog.md) | source | EXACT |
+| `mis_ShowMasterCooperative` | [History mission end dialog](machines/ui/ui-d2-active-history-mission-dialog.md) | source | EXACT |
+| `mis_ShowMasterCooperative` | [New game, mission and network screens](machines/ui/map-ui-session.md) | source | EXACT |
+| `mis_ShowMasterNoncooperative` | [Mission end dialog](machines/ui/ui-d2-mission-dialog.md) | source | EXACT |
+| `mis_ShowMissionOutro` | [Mission briefing dialog](machines/ui/ui-d2-mission-briefing-dialog.md) | source | EXACT |
+| `mis_ShowSlaveCooperative` | [Mission turn end dialog routing](machines/ui/ui-d2-mission-turn-end-dialogs.md) | source | EXACT |
+| `mis_ShowSlaveNoncooperative` | [Mission dialog](machines/ui/ui-d2-show-mission-dialog.md) | source | EXACT |
 | `msg_SesselVertauschen` | [Office swap between two holders](machines/offices/amt-office-swap.md) | source | EXACT |
 | `msx_CloseWaveStreams` | [Stream handle slot](machines/audio/msx-stream-handle.md) | source | EXACT |
 | `msx_Exit` | [Music drivers and update thread](machines/audio/music-driver-lifecycle.md) | source | EXACT |

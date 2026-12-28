@@ -81,12 +81,12 @@
     },
     {
       "id": "mission-set",
-      "label": "d2_RunChooseMissionDialog returns a value other than 0xff",
+      "label": "mis_ChooseMissionLevel returns a value other than 0xff",
       "doc": "The nested dialog ends with this result and control comes back to this dialog."
     },
     {
       "id": "mission-back",
-      "label": "d2_RunChooseMissionDialog returns 0xff",
+      "label": "mis_ChooseMissionLevel returns 0xff",
       "doc": "The nested dialog ends with this result and control comes back to this dialog."
     },
     {
@@ -228,7 +228,7 @@
         "hst_SetHistoryScrollModeFlag",
         "d2_SelectRadioGroup",
         "d2_SetFormVisibility",
-        "d2_RunChooseMissionDialog"
+        "mis_ChooseMissionLevel"
       ],
       "doc": "The player confirms a game speed and moves on to the mission choice.",
       "src": "0x0053de0b"
@@ -300,7 +300,7 @@
         "cut_PlayEventScript",
         "cut_WaitForScript",
         "hst_SetHistoryScrollModeFlag",
-        "d2_RunChooseMissionDialog"
+        "mis_ChooseMissionLevel"
       ],
       "doc": "Script Startmenu/A_Stadtwahl.esc plays and retry is set, so the next frame runs the accept path again without input.",
       "src": "0x0053dec7"
@@ -380,7 +380,7 @@
       "calls": [
         "d3_SelectUniverse",
         "hst_SetHistoryScrollModeFlag",
-        "d2_RunChooseMissionDialog"
+        "mis_ChooseMissionLevel"
       ],
       "doc": "The player backed out of the profession choice, so the wizard starts over at the mission choice. Sets retry like player-back.",
       "src": "0x0053df96"

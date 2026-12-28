@@ -56,7 +56,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "ai_FindEntityInFavorRange(kind 2, filter 0x40/0, 0..100) finds the building and it resolves."
+      "doc": "amt_SelectBuilding(kind 2, filter 0x40/0, 0..100) finds the building and it resolves."
     },
     {
       "name": "treasury_found",
@@ -84,7 +84,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "ai_FindMissingBuildingUpgrade returns nonzero."
+      "doc": "amt_GetUpgrade returns nonzero."
     },
     {
       "name": "upgrade_ret",
@@ -179,7 +179,7 @@
       "id": "c-target",
       "label": "Target building found?",
       "kind": "choice",
-      "doc": "A random building of category 6 (mask 0x40) that has an owner, is not flagged 1 at +0x5a and has a scene object is picked by ai_FindEntityInFavorRange; the method name says this is the dungeon (Kerker)."
+      "doc": "A random building of category 6 (mask 0x40) that has an owner, is not flagged 1 at +0x5a and has a scene object is picked by amt_SelectBuilding; the method name says this is the dungeon (Kerker)."
     },
     {
       "id": "c-treasury",
@@ -281,7 +281,7 @@
       "to": "rejected",
       "guard": "!target_found",
       "calls": [
-        "ai_FindEntityInFavorRange",
+        "amt_SelectBuilding",
         "gm_ResolveEntityById"
       ],
       "returns": "0",
@@ -292,7 +292,7 @@
       "from": "c-target",
       "to": "c-treasury",
       "calls": [
-        "ai_FindEntityInFavorRange",
+        "amt_SelectBuilding",
         "gm_ResolveEntityById"
       ],
       "src": "am_PssblBuergermeisterKerker:33",
@@ -338,7 +338,7 @@
       "from": "c-repair",
       "to": "c-upgrade",
       "calls": [
-        "ai_FindMissingBuildingUpgrade",
+        "amt_GetUpgrade",
         "gm_RandomMod",
         "ai_SelectBestMethod"
       ],

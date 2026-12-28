@@ -10297,7 +10297,7 @@ extern char* lpObjektePROT;
 
 #include <string.h>
 
-extern void* gm_ResetMissionEntry(void* entity);
+extern void* mis_Invalidate(void* entity);
 extern void he_FreeActionsByKind(void* entity);
 extern char* sim_GetCharacterInfoDirect(int a, int b);
 
@@ -10330,7 +10330,7 @@ int gm_TransferDynastyEstate(int sourceId, int targetId)
 	if (p == 0) {
 		return -1;
 	}
-	gm_ResetMissionEntry(p);
+	mis_Invalidate(p);
 
 	i = 0;
 	counter = 0x100;

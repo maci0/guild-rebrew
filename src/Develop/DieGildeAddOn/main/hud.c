@@ -238,7 +238,7 @@ extern void d2_ShowInventoryDialog();
 #if !defined(REBREW_GOLD)
 extern void d2_ShowInventoryPanel(void);
 #endif
-extern void d2_ShowMissionDoneDialog();
+extern void mis_MissionComplete();
 extern void d2_ShowPrivilegien();
 extern void d2_ShowStatusBanner(char*);
 extern void d2_ShowTutorialOptionsDialog(void);
@@ -13405,7 +13405,7 @@ int ch_GetUp(char*, char*);
 void ch_AttachObject(char*, int, char*);
 /* removed conflicting: int gm_RandomMod(int); */
 /* removed conflicting: void d3_DestroyObject(int); */
-void gm_SetMissionOverrideFlag(void);
+void mis_Win(void);
 /* removed conflicting: void cm_SendCopyEntityData(void*); */
 /* removed conflicting: int cm_RequestSysMessage(int, void*); */
 char* cm_GetCommandResult(int);
@@ -13540,7 +13540,7 @@ void d2_DispatchDebugHotkey(void)
 		return;
 	}
 	case 0x17:
-		gm_SetMissionOverrideFlag();
+		mis_Win();
 		return;
 	case 0x11: {
 		char* p;
@@ -14882,7 +14882,7 @@ int main_RunFrameLoop(int handler_fn, unsigned int flags)
 		gm_InWorldHud != 0) {
 		main_HudOverlayTriggered = 1;
 		tb_PauseFunction((void*) gm_AdvanceGameClock, 1);
-		d2_ShowMissionDoneDialog(0x65fff);
+		mis_MissionComplete(0x65fff);
 		tb_PauseFunction((void*) gm_AdvanceGameClock, 0);
 		main_HudOverlayTriggered = 0;
 	}

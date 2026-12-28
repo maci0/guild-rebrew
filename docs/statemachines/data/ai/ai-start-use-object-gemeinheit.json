@@ -69,14 +69,14 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "ai_FeudTargetEntity is set and ai_FindEntityInFavorRange finds a building of it (kind 4 search)."
+      "doc": "ai_FeudTargetEntity is set and amt_SelectBuilding finds a building of it (kind 4 search)."
     },
     {
       "name": "victim_found",
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "The victim search for the chosen object succeeds: ai_SelectRankedCandidates for characters, ai_FindEntityInFavorRange (kind 6 search) for object 0x178."
+      "doc": "The victim search for the chosen object succeeds: amt_SelectPlayerCsh for characters, amt_SelectBuilding (kind 6 search) for object 0x178."
     },
     {
       "name": "sub_ret",
@@ -277,7 +277,7 @@
         "target_kind = 4"
       ],
       "calls": [
-        "ai_FindEntityInFavorRange"
+        "amt_SelectBuilding"
       ],
       "doc": "The feud enemy owns a suitable building, which becomes the target of object 0x178.",
       "src": "0x0049b1f0"
@@ -290,7 +290,7 @@
         "target_kind = 4"
       ],
       "calls": [
-        "ai_FindEntityInFavorRange",
+        "amt_SelectBuilding",
         "gm_RandomMod"
       ],
       "doc": "Without a feud target the actor looks for a building of anyone it dislikes, with a random favor limit below 64.",
@@ -304,7 +304,7 @@
         "target_kind = 4"
       ],
       "calls": [
-        "ai_SelectRankedCandidates",
+        "amt_SelectPlayerCsh",
         "gm_RandomMod"
       ],
       "doc": "Object 0x177 is aimed at the home building (pointer at +0x16c) of the chosen rival character.",
@@ -318,7 +318,7 @@
         "target_kind = 7"
       ],
       "calls": [
-        "ai_SelectRankedCandidates",
+        "amt_SelectPlayerCsh",
         "gm_RandomMod"
       ],
       "doc": "A rival character is chosen from the ranked candidate list (two for objects 0x169 and 0x16d). Object 0x29a uses the candidate filter 0xf00d00, the others 0xf00500.",

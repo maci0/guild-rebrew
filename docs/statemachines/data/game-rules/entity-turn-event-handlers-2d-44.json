@@ -223,7 +223,7 @@
       "label": "0x1c Toilet water",
       "value": "0x1c",
       "kind": "choice",
-      "doc": "Random event that needs: gm_FindEntityCandidatesInRange finds one person matching query flags 0x600c00 (the feud target ai_FeudTargetEntity first when it matches); the favor bounds 0 and 100 switch the favor filter off. Effect: Favor of the found person toward the entity drops by 2 * rand(8) + 4."
+      "doc": "Random event that needs: amt_SelectPlayer finds one person matching query flags 0x600c00 (the feud target ai_FeudTargetEntity first when it matches); the favor bounds 0 and 100 switch the favor filter off. Effect: Favor of the found person toward the entity drops by 2 * rand(8) + 4."
     },
     {
       "id": "op-2e",
@@ -429,7 +429,7 @@
         "ret = 0x400"
       ],
       "returns": "0x400",
-      "doc": "The event does not fit the situation and is declined. Required: gm_FindEntityCandidatesInRange finds a person matching query flags 0x600c00; with bounds 0 and 100 no favor test is made.",
+      "doc": "The event does not fit the situation and is declined. Required: amt_SelectPlayer finds a person matching query flags 0x600c00; with bounds 0 and 100 no favor test is made.",
       "src": "rndm_ExGestank:18"
     },
     {
@@ -439,7 +439,7 @@
         "ret = 0"
       ],
       "calls": [
-        "gm_FindEntityCandidatesInRange",
+        "amt_SelectPlayer",
         "cm_RequestCopyEntityData",
         "he_PostEntityMessage"
       ],

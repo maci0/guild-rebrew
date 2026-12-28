@@ -319,7 +319,7 @@
         "fate = 1"
       ],
       "calls": [
-        "gm_IncrementMissionActionCount",
+        "mis_Notify",
         "cm_SendSetGebBesitzer",
         "d2_ShowMessageBox"
       ],

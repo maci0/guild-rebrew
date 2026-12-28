@@ -491,7 +491,7 @@
     "reason": "Writes the current and next historical office and ruler ids and the selected special office."
   },
   {
-    "functions": ["ls_SaveMissionJobs"],
+    "functions": ["gs_fio_SaveMissions"],
     "verdict": "part-of",
     "machine": "ls-save-game",
     "reason": "Writes the selected mission index and all 128 mission job records."

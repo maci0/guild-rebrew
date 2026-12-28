@@ -73,7 +73,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "ai_SelectRankedCandidates(mask 0xf00500, threshold gm_RandomMod(0x20)+25) finds a target."
+      "doc": "amt_SelectPlayerCsh(mask 0xf00500, threshold gm_RandomMod(0x20)+25) finds a target."
     },
     {
       "name": "money",
@@ -330,7 +330,7 @@
       "to": "rejected",
       "guard": "!rival_found",
       "calls": [
-        "ai_SelectRankedCandidates",
+        "amt_SelectPlayerCsh",
         "gm_RandomMod"
       ],
       "returns": "0",
@@ -344,7 +344,7 @@
         "n = capacity - 1"
       ],
       "calls": [
-        "ai_SelectRankedCandidates",
+        "amt_SelectPlayerCsh",
         "gm_RandomMod",
         "gm_SumQueryEntryValues",
         "gm_CalcPersonWealth"

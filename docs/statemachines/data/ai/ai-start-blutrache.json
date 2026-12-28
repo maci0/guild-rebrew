@@ -71,7 +71,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "ai_SelectRankedCandidates(mask 0xf00500, gm_RandomMod(0x20)+25) finds a target."
+      "doc": "amt_SelectPlayerCsh(mask 0xf00500, gm_RandomMod(0x20)+25) finds a target."
     },
     {
       "name": "target_cost",
@@ -250,7 +250,7 @@
       "to": "rejected",
       "guard": "!rival_found",
       "calls": [
-        "ai_SelectRankedCandidates",
+        "amt_SelectPlayerCsh",
         "gm_RandomMod"
       ],
       "returns": "0",
@@ -261,7 +261,7 @@
       "from": "c-rival",
       "to": "c-cost",
       "calls": [
-        "ai_SelectRankedCandidates",
+        "amt_SelectPlayerCsh",
         "gm_RandomMod"
       ],
       "src": "ai_StartBlutrache:58",

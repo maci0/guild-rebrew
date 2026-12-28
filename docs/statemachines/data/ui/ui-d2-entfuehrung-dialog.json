@@ -35,7 +35,7 @@
    "role": "input",
    "type": "bool",
    "init": 1,
-   "doc": "Target field +0x170 is set or ai_FindEntityInFavorRange finds a building."
+   "doc": "Target field +0x170 is set or amt_SelectBuilding finds a building."
   },
   {
    "name": "henchmen",
@@ -149,7 +149,7 @@
    "to": "refused",
    "guard": "!hideout",
    "calls": [
-    "ai_FindEntityInFavorRange"
+    "amt_SelectBuilding"
    ],
    "doc": "The target has no building at +0x170 and none is found within range 100, so there is nowhere to take the victim; the function returns without a message.",
    "src": "d2_RunEntfuehrungDialog:31"

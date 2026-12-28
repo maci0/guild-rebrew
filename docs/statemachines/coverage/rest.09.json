@@ -78,12 +78,12 @@
     "reason": "Empty callback for a window scroll change."
   },
   {
-    "functions": ["d2_WaitHistoryMissionDialog"],
+    "functions": ["mis_ShowSlaveCooperative"],
     "verdict": "machine",
     "machine": "ui-d2-mission-turn-end-dialogs"
   },
   {
-    "functions": ["d2_DispatchMissionBriefing", "d2_DispatchMissionDialog", "d2_ShowMissionDoneDialog"],
+    "functions": ["d2_DispatchMissionBriefing", "d2_DispatchMissionDialog", "mis_MissionComplete"],
     "verdict": "machine",
     "machine": "ui-d2-mission-turn-end-dialogs"
   },

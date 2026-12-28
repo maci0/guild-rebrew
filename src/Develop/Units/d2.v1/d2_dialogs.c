@@ -6878,7 +6878,7 @@ struct d2_daterec {
 	short rest;
 };
 
-int gm_HasActiveMission(int);
+int mis_MissionExists(int);
 void cm_SendChangePlayerIdentity(int, int);
 float gm_GetEntityAge(unsigned short);
 void gm_GetEntityDate(char*, char*);
@@ -7231,7 +7231,7 @@ void d2_ShowSpielerInfoDialog(void* raw_person, int read_only)
 		else if (
 			*(int*) (((char*) spiel_ActorSlots.gm_EntitySlotTable) + 540 * gm_LocalPlayerSlot + 4) ==
 				*(int*) ((char*) person + 4) &&
-			gm_HasActiveMission(*(int*) ((char*) person + 4)) != 0
+			mis_MissionExists(*(int*) ((char*) person + 4)) != 0
 		) {
 			d2_SetForm(h, 4);
 			r3 = d2_GetWindowListItem(h, 4, io_Text((char*) (0x1f49)));
@@ -7296,7 +7296,7 @@ run_dialog_event_loop:
 				}
 			}
 			else if (d2_CurrentElementId == r3) {
-				d2_ShowMissionForEntity(*(int*) ((char*) person + 4));
+				mis_ShowMissionForPlayer(*(int*) ((char*) person + 4));
 			}
 			d2_SetFormVisibility(h, 1);
 		}
@@ -7424,7 +7424,7 @@ void gm_FindWerbungCandidates(char* e, int* count, int* out)
 	int type;
 
 	type = (e[9] != 0 ? -1 : 0) + 0xc0540a;
-	*count = gm_FindSimilarEntities((unsigned short*) e, 9, type, 0, 100.0f, ids);
+	*count = amt_SelectPlayerWerbung((unsigned short*) e, 9, type, 0, 100.0f, ids);
 	for (i = 0; i < *count; i++) {
 		out[i] = *&((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[ids[i]].entity_id;
 	}
@@ -11695,7 +11695,7 @@ typedef struct gm_MiracleOfficeRecord {
 	int v[6];
 } gm_MiracleOfficeRecord;
 /* SIZE 0x18 */
-int ai_FindEntityInFavorRange(
+int amt_SelectBuilding(
 	unsigned short* entity,
 	int kind,
 	int filterLo,
@@ -11704,7 +11704,7 @@ int ai_FindEntityInFavorRange(
 	float maximum,
 	int* resultId
 );
-unsigned int gm_FindEntityCandidatesInRange(
+unsigned int amt_SelectPlayer(
 	unsigned short* actor,
 	unsigned int requestedCount,
 	unsigned int* queryFlags,
@@ -11743,7 +11743,7 @@ void gm_ApplyMiracleEffect(char* actor, int mode)
 		f.mask = 0x80;
 		f.b = 0;
 		if (((int (*)(void*, int, gm_MiracleF8, float, float, int*))
-				 ai_FindEntityInFavorRange)(e, 2, f, 0.0f, 100.0f, &found) == 0) {
+				 amt_SelectBuilding)(e, 2, f, 0.0f, 100.0f, &found) == 0) {
 			return;
 		}
 		gm_ResolveEntityById((void**) &ent, 0, 0, found);
@@ -11805,7 +11805,7 @@ void gm_ApplyMiracleEffect(char* actor, int mode)
 		f.mask = 0xa07c43b0;
 		f.b = 1;
 		if (((int (*)(void*, int, gm_MiracleF8, float, float, int*))
-				 ai_FindEntityInFavorRange)(e, 2, f, 0.0f, 100.0f, &found) == 0) {
+				 amt_SelectBuilding)(e, 2, f, 0.0f, 100.0f, &found) == 0) {
 			return;
 		}
 		gm_ResolveEntityById((void**) &ent, 0, 0, found);
@@ -11828,7 +11828,7 @@ void gm_ApplyMiracleEffect(char* actor, int mode)
 		unsigned short b;
 
 		a = 0x400800;
-		if (gm_FindEntityCandidatesInRange((unsigned short*) e, 1, &a, 0.0f, 100.0f, &b) == 0) {
+		if (amt_SelectPlayer((unsigned short*) e, 1, &a, 0.0f, 100.0f, &b) == 0) {
 			return;
 		}
 		best = &((ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[b];
@@ -11847,7 +11847,7 @@ void gm_ApplyMiracleEffect(char* actor, int mode)
 
 		a = 0x300000;
 		delta = gm_RandomMod(0x15);
-		if (gm_FindEntityCandidatesInRange((unsigned short*) e, 1, &a, 0.0f, 100.0f, &b) == 0) {
+		if (amt_SelectPlayer((unsigned short*) e, 1, &a, 0.0f, 100.0f, &b) == 0) {
 			return;
 		}
 		best = &((ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[b];
@@ -11899,7 +11899,7 @@ void gm_ApplyMiracleEffect(char* actor, int mode)
 		f.mask = 0xb07d43b4;
 		f.b = 1;
 		if (((int (*)(void*, int, gm_MiracleF8, float, float, int*))
-				 ai_FindEntityInFavorRange)(best, 4, f, 0.0f, 100.0f, &id) == 0) {
+				 amt_SelectBuilding)(best, 4, f, 0.0f, 100.0f, &id) == 0) {
 			return;
 		}
 		v = gm_RandomMod(5) + 3;
@@ -12270,7 +12270,7 @@ int gs_StartCourtTrial(gs_CourtTrialEnt* ent, gs_CourtTrialEnt* other, int count
 			}
 		}
 	}
-	if (!gm_FindFilteredEntity((unsigned short*) ent, 0xc00, 4, (char*) ids, 0, 100.0f, (unsigned short*) &out)) {
+	if (!amt_SelectPlayerFiltered((unsigned short*) ent, 0xc00, 4, (char*) ids, 0, 100.0f, (unsigned short*) &out)) {
 		return 0x40;
 	}
 	if (ids[2] == 0xffff) {
@@ -12280,7 +12280,7 @@ int gs_StartCourtTrial(gs_CourtTrialEnt* ent, gs_CourtTrialEnt* other, int count
 		ids[3] = out;
 	}
 	msg.who[1] = ((gs_CourtTrialEnt*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[out & 0xffff].handle;
-	if (!gm_FindFilteredEntity((unsigned short*) ent, 0xc00, 4, (char*) ids, 0, 100.0f, (unsigned short*) &out)) {
+	if (!amt_SelectPlayerFiltered((unsigned short*) ent, 0xc00, 4, (char*) ids, 0, 100.0f, (unsigned short*) &out)) {
 		return 0x40;
 	}
 	msg.who[2] = ((gs_CourtTrialEnt*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[out & 0xffff].handle;

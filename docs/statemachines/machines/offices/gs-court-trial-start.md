@@ -67,8 +67,8 @@ stateDiagram-v2
 | 5 | Pick the judge | automatic |  | Holder of office 0x11 | In the alternative mode the church judge follows the accuser's byte at +0xc: 0 gives the catholic judge, otherwise the protestant one. The C body names the byte female. Its use here suggests confession. | `judge = 3` |  | `gs_StartCourtTrial:55` |
 | 6 | Holder of office 0x11 | automatic | `!party_holds_0x11 && office_0x11_held && evidence_count > 2` | Find two participants | With more than two charges the holder of office 0x11 gets the fourth seat of the trial. | `extra_seat = 1` |  | `gs_StartCourtTrial:63` |
 | 7 | Holder of office 0x11 | automatic |  | Find two participants | The holder of office 0x11, if any and not a party, is only excluded from the participant search and gets no seat. |  |  | `gs_StartCourtTrial:61` |
-| 8 | Find two participants | automatic | `!first_found \|\| !second_found` | Not enough participants | Too few characters are near the accuser to hold a trial. | `ret = 0x40`<br>returns `0x40` | `gm_FindFilteredEntity` | `gs_StartCourtTrial:72` |
-| 9 | Find two participants | automatic |  | Trial requested | Two participants were found and the trial request goes out. | `ret = 0x10`<br>returns `0x10` | `gm_FindFilteredEntity` `cm_SendCopyEntityData` | `gs_StartCourtTrial:85` |
+| 8 | Find two participants | automatic | `!first_found \|\| !second_found` | Not enough participants | Too few characters are near the accuser to hold a trial. | `ret = 0x40`<br>returns `0x40` | `amt_SelectPlayerFiltered` | `gs_StartCourtTrial:72` |
+| 9 | Find two participants | automatic |  | Trial requested | Two participants were found and the trial request goes out. | `ret = 0x10`<br>returns `0x10` | `amt_SelectPlayerFiltered` `cm_SendCopyEntityData` | `gs_StartCourtTrial:85` |
 
 ## Events
 

@@ -85,7 +85,7 @@ stateDiagram-v2
 | 9 | Present | automatic | `modal == 0 && (flags & 0x80)` | Keys and HUD buttons | The frame is complete and is shown to the player. | `presented = 1` | `d3_PresentFrame` | `main_RunFrameLoop:384` |
 | 10 | Present | automatic |  | Keys and HUD buttons | Drawing was blocked or not requested, so the screen keeps its old picture. | `presented = 0` |  | `main_RunFrameLoop:383` |
 | 11 | Keys and HUD buttons | step |  | Round end and mission checks | Keyboard shortcuts and HUD button clicks were handled. | `hotkeys_ran = (flags & 0x2000) != 0 && (flags & 0x100000) == 0` | `d2_RunPauseOptionsMenu` `d2_UpdateQuickChatOverlay` `d2_RunChatConsole` `main_RunAdvanceGameDialog` `d2_PauseGameLoop` `main_HandleHotkeyAction` `main_ProcessGameHotkeys` | `main_RunFrameLoop:387` |
-| 12 | Round end and mission checks | step |  | Pending saves | The frame counter went up and the checks for round end and mission end ran. |  | `tb_PauseFunction` `sv_MessageBoxMaster` `main_ExitToFrameHandler` `d2_ShowMissionDoneDialog` | `main_RunFrameLoop:502` |
+| 12 | Round end and mission checks | step |  | Pending saves | The frame counter went up and the checks for round end and mission end ran. |  | `tb_PauseFunction` `sv_MessageBoxMaster` `main_ExitToFrameHandler` `mis_MissionComplete` | `main_RunFrameLoop:502` |
 | 13 | Pending saves | step |  | Return result | Pending saves were written and the caller learns whether its loop goes on. | `modal = modal > 0 ? modal - 1 : 0` | `ls_SaveNetworkGame` `cm_SaveGameAndWait` | `main_RunFrameLoop:533` |
 
 ## Events
@@ -132,4 +132,4 @@ stateDiagram-v2
 
 - Addresses: GOLD 0x005309d0, GOLDDE 0x005309a0, GOLDTL 0x005373e0 and GOLDDETL 0x0051ed60. main_RunFrameLoop holds one body with small REBREW_GOLD branches.
 - hotkeys_ran also needs d2_HudThemeResourceId != -1 and main_FrameLoopDepth == main_BaseFrameLoopDepth (main_RunFrameLoop:438); the simulator output shows the flag part only.
-- The mission overlay check at main_RunFrameLoop:525 runs d2_ShowMissionDoneDialog(0x65fff) once per frame while gm_ActiveMissionEntityId != -1 in the world HUD, guarded against re-entry by main_HudOverlayTriggered.
+- The mission overlay check at main_RunFrameLoop:525 runs mis_MissionComplete(0x65fff) once per frame while gm_ActiveMissionEntityId != -1 in the world HUD, guarded against re-entry by main_HudOverlayTriggered.

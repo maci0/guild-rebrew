@@ -148734,11 +148734,11 @@ kind = "FUNCTION"
 ["GOLD.0x004a3af0"]
 size = 2951
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_objekte.c"
-name = "ai_BuildActionCandidates"
-symbol = "_ai_BuildActionCandidates"
+name = "amt_GenTargets4Plr"
+symbol = "_amt_GenTargets4Plr"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_BuildActionCandidates.c"
@@ -148840,12 +148840,12 @@ updated_by = "test"
 ["GOLD.0x004a4680"]
 size = 316
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_objekte.c"
-symbol = "_ai_EvalRecipePriceRatios"
+symbol = "_amt_CalcPriceInfo"
 kind = "FUNCTION"
-name = "ai_EvalRecipePriceRatios"
+name = "amt_CalcPriceInfo"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvalRecipePriceRatios.c"
 
@@ -149581,11 +149581,11 @@ updated_by = "test"
 ["GOLD.0x004a5540"]
 size = 533
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_objekte.c"
-name = "ai_FindMissingBuildingUpgrade"
-symbol = "_ai_FindMissingBuildingUpgrade"
+name = "amt_GetUpgrade"
+symbol = "_amt_GetUpgrade"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_FindMissingBuildingUpgrade.c"
@@ -149786,11 +149786,11 @@ kind = "FUNCTION"
 ["GOLD.0x004a58d0"]
 size = 350
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_objekte.c"
-name = "ai_SelectRankedCandidates"
-symbol = "_ai_SelectRankedCandidates"
+name = "amt_SelectPlayerCsh"
+symbol = "_amt_SelectPlayerCsh"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_SelectRankedCandidates.c"
@@ -149886,12 +149886,12 @@ kind = "FUNCTION"
 ["GOLD.0x004a5a30"]
 size = 286
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_objekte.c"
-symbol = "_gm_FindEntityCandidate"
+symbol = "_amt_SelectPlayerFilteredCsh"
 kind = "FUNCTION"
-name = "gm_FindEntityCandidate"
+name = "amt_SelectPlayerFilteredCsh"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_FindEntityCandidate.c"
 
@@ -149920,11 +149920,11 @@ measured_at = "2026-12-26T17:04:28+00:00"
 ["GOLD.0x004a5b50"]
 size = 471
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_objekte.c"
-name = "gm_FindEntityCandidatesInRange"
-symbol = "_gm_FindEntityCandidatesInRange"
+name = "amt_SelectPlayer"
+symbol = "_amt_SelectPlayer"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_FindEntityCandidatesInRange.c"
@@ -150020,11 +150020,11 @@ kind = "FUNCTION"
 ["GOLD.0x004a5d30"]
 size = 444
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_objekte.c"
-name = "gm_FindFilteredEntity"
-symbol = "_gm_FindFilteredEntity"
+name = "amt_SelectPlayerFiltered"
+symbol = "_amt_SelectPlayerFiltered"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_FindFilteredEntity.c"
@@ -150126,11 +150126,11 @@ updated_by = "test"
 ["GOLD.0x004a5ef0"]
 size = 729
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_objekte.c"
-name = "gm_FindSimilarEntities"
-symbol = "_gm_FindSimilarEntities"
+name = "amt_SelectPlayerWerbung"
+symbol = "_amt_SelectPlayerWerbung"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_FindSimilarEntities.c"
@@ -150361,11 +150361,11 @@ kind = "FUNCTION"
 ["GOLD.0x004a63f0"]
 size = 375
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_objekte.c"
-name = "ai_FindEntityInFavorRange"
-symbol = "_ai_FindEntityInFavorRange"
+name = "amt_SelectBuilding"
+symbol = "_amt_SelectBuilding"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_FindEntityInFavorRange.c"
@@ -164429,12 +164429,12 @@ kind = "FUNCTION"
 ["GOLD.0x004b3a50"]
 size = 58
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-symbol = "_gm_FindMissionByEntityId"
+symbol = "_mis_FindActiveMission"
 kind = "FUNCTION"
-name = "gm_FindMissionByEntityId"
+name = "mis_FindActiveMission"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_FindMissionByEntityId.c"
 
@@ -164463,11 +164463,11 @@ measured_at = "2026-12-27T14:12:26+00:00"
 ["GOLD.0x004b3a90"]
 size = 72
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "gm_ResetMissionEntry"
-symbol = "_gm_ResetMissionEntry"
+name = "mis_Invalidate"
+symbol = "_mis_Invalidate"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ResetMissionEntry.c"
@@ -164596,12 +164596,12 @@ measured_at = "2026-12-27T14:12:26+00:00"
 ["GOLD.0x004b3b10"]
 size = 39
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-symbol = "_gm_HasActiveMission"
+symbol = "_mis_MissionExists"
 kind = "FUNCTION"
-name = "gm_HasActiveMission"
+name = "mis_MissionExists"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HasActiveMission.c"
 
@@ -164630,12 +164630,12 @@ measured_at = "2026-12-27T14:12:26+00:00"
 ["GOLD.0x004b3b40"]
 size = 41
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-symbol = "_gm_CountMissionEntriesByKey"
+symbol = "_mis_CountMissionsOfLevel"
 kind = "FUNCTION"
-name = "gm_CountMissionEntriesByKey"
+name = "mis_CountMissionsOfLevel"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_CountMissionEntriesByKey.c"
 
@@ -164676,11 +164676,11 @@ updated_by = "test"
 ["GOLD.0x004b3b70"]
 size = 92
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "gm_FindNextMissionSpec"
-symbol = "_gm_FindNextMissionSpec"
+name = "mis_IterateMissionsOfLevel"
+symbol = "_mis_IterateMissionsOfLevel"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_FindNextMissionSpec.c"
@@ -164799,11 +164799,11 @@ updated_by = "test"
 ["GOLD.0x004b3bd0"]
 size = 56
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "gm_SetFirstMissionJob"
-symbol = "_gm_SetFirstMissionJob"
+name = "mis_SetCooperativeMission"
+symbol = "_mis_SetCooperativeMission"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_SetFirstMissionJob.c"
@@ -164904,11 +164904,11 @@ kind = "FUNCTION"
 ["GOLD.0x004b3c10"]
 size = 33
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "gm_AllocRandomMissionJob"
-symbol = "_gm_AllocRandomMissionJob"
+name = "mis_GetRandMission"
+symbol = "_mis_GetRandMission"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_AllocRandomMissionJob.c"
@@ -165003,11 +165003,11 @@ kind = "FUNCTION"
 ["GOLD.0x004b3c40"]
 size = 85
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "gm_PickRandomMissionEntry"
-symbol = "_gm_PickRandomMissionEntry"
+name = "mis_GetRandMissionType"
+symbol = "_mis_GetRandMissionType"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_PickRandomMissionEntry.c"
@@ -165102,11 +165102,11 @@ kind = "FUNCTION"
 ["GOLD.0x004b3ca0"]
 size = 165
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "gm_AllocMissionJob"
-symbol = "_gm_AllocMissionJob"
+name = "mis_CreateMission"
+symbol = "_mis_CreateMission"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_AllocMissionJob.c"
@@ -165201,11 +165201,11 @@ kind = "FUNCTION"
 ["GOLD.0x004b3d50"]
 size = 273
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "d2_ShowMissionBriefingDialog"
-symbol = "_d2_ShowMissionBriefingDialog"
+name = "mis_PreviewMission"
+symbol = "_mis_PreviewMission"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ShowMissionBriefingDialog.c"
@@ -165301,11 +165301,11 @@ kind = "FUNCTION"
 ["GOLD.0x004b3e70"]
 size = 457
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "d2_ChooseMission"
-symbol = "_d2_ChooseMission"
+name = "mis_ChooseMission"
+symbol = "_mis_ChooseMission"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ChooseMission.c"
@@ -165407,11 +165407,11 @@ updated_by = "test"
 ["GOLD.0x004b4040"]
 size = 574
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T13:56:04+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "d2_RunChooseMissionDialog"
-symbol = "_d2_RunChooseMissionDialog"
+name = "mis_ChooseMissionLevel"
+symbol = "_mis_ChooseMissionLevel"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunChooseMissionDialogGold.c"
@@ -165507,11 +165507,11 @@ kind = "FUNCTION"
 ["GOLD.0x004b4280"]
 size = 602
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "d2_RunChooseHistoryLevelDialog"
-symbol = "_d2_RunChooseHistoryLevelDialog"
+name = "mis_ChooseMissionContinueLevel"
+symbol = "_mis_ChooseMissionContinueLevel"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunChooseHistoryLevelDialog.c"
@@ -165607,12 +165607,12 @@ kind = "FUNCTION"
 ["GOLD.0x004b44e0"]
 size = 102
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-symbol = "_gm_IncrementMissionActionCount"
+symbol = "_mis_Notify"
 kind = "FUNCTION"
-name = "gm_IncrementMissionActionCount"
+name = "mis_Notify"
 similarity = 82.352941
 moved_from = "src/Develop/DieGildeAddOn/game/gm_IncrementMissionActionCount.c"
 
@@ -166018,11 +166018,11 @@ kind = "FUNCTION"
 ["GOLD.0x004b4670"]
 size = 73
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "gm_HasSkillThreshold"
-symbol = "_gm_HasSkillThreshold"
+name = "mis_ChkTalente"
+symbol = "_mis_ChkTalente"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HasSkillThreshold.c"
@@ -166151,12 +166151,12 @@ measured_at = "2026-12-27T14:12:26+00:00"
 ["GOLD.0x004b46f0"]
 size = 97
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-symbol = "_gm_HasMatureCategory2Building"
+symbol = "_mis_ChkBauherr"
 kind = "FUNCTION"
-name = "gm_HasMatureCategory2Building"
+name = "mis_ChkBauherr"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_building_requirements.c"
 
@@ -166185,12 +166185,12 @@ measured_at = "2026-12-27T14:12:26+00:00"
 ["GOLD.0x004b4760"]
 size = 208
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-symbol = "_gm_HasThreeFullyEquippedBuildings"
+symbol = "_mis_ChkExpansion"
 kind = "FUNCTION"
-name = "gm_HasThreeFullyEquippedBuildings"
+name = "mis_ChkExpansion"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_building_requirements.c"
 
@@ -166452,11 +166452,11 @@ kind = "FUNCTION"
 size = 111
 status = "RELOC"
 updated_by = "rename"
-updated_at = "2026-12-26T04:47:38+00:00"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-symbol = "_gm_CheckMissionSameFaithPercent"
+symbol = "_mis_ChkGlaube"
 kind = "FUNCTION"
-name = "gm_CheckMissionSameFaithPercent"
+name = "mis_ChkGlaube"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HasMinOwnedEntityPercent.c"
 
@@ -166497,12 +166497,12 @@ updated_by = "verify"
 ["GOLD.0x004b4960"]
 size = 154
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-symbol = "_gm_HasEntityTypes13AndOptionalOwnership"
+symbol = "_mis_ChkMilitaerHerr"
 kind = "FUNCTION"
-name = "gm_HasEntityTypes13AndOptionalOwnership"
+name = "mis_ChkMilitaerHerr"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HasEntityTypes13AndOptionalOwnership.c"
 
@@ -166544,11 +166544,11 @@ updated_by = "test"
 size = 151
 status = "RELOC"
 updated_by = "rename"
-updated_at = "2026-12-26T04:47:45+00:00"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-symbol = "_gm_CheckMissionOwnsAllCrafts"
+symbol = "_mis_ChkMonopol"
 kind = "FUNCTION"
-name = "gm_CheckMissionOwnsAllCrafts"
+name = "mis_ChkMonopol"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HasThreeEntityHoldings.c"
 
@@ -166577,11 +166577,11 @@ measured_at = "2026-12-27T14:12:26+00:00"
 ["GOLD.0x004b4aa0"]
 size = 79
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "gm_HasThreeType7Entities"
-symbol = "_gm_HasThreeType7Entities"
+name = "mis_ChkGraf"
+symbol = "_mis_ChkGraf"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HasThreeType7Entities.c"
@@ -166676,11 +166676,11 @@ kind = "FUNCTION"
 ["GOLD.0x004b4af0"]
 size = 341
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "gm_HasBuildingGroupMonopoly"
-symbol = "_gm_HasBuildingGroupMonopoly"
+name = "mis_ChkMonopol_Handwerk"
+symbol = "_mis_ChkMonopol_Handwerk"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HasBuildingGroupMonopoly.c"
@@ -166775,11 +166775,11 @@ kind = "FUNCTION"
 ["GOLD.0x004b4c50"]
 size = 241
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "gm_HasAllCategoryBuildings"
-symbol = "_gm_HasAllCategoryBuildings"
+name = "mis_ChkMonopolUmland"
+symbol = "_mis_ChkMonopolUmland"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HasAllCategoryBuildings.c"
@@ -167019,12 +167019,12 @@ updated_by = "test"
 ["GOLD.0x004b4dc0"]
 size = 98
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-symbol = "_gm_CheckEconomyCandidateLimit"
+symbol = "_mis_ChkExitus"
 kind = "FUNCTION"
-name = "gm_CheckEconomyCandidateLimit"
+name = "mis_ChkExitus"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_CheckEconomyCandidateLimit.c"
 
@@ -167053,12 +167053,12 @@ measured_at = "2026-12-27T14:12:26+00:00"
 ["GOLD.0x004b4e30"]
 size = 115
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-symbol = "_gm_CheckCityStatThresholds"
+symbol = "_mis_ChkAnarchie"
 kind = "FUNCTION"
-name = "gm_CheckCityStatThresholds"
+name = "mis_ChkAnarchie"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_CheckCityStatThresholds.c"
 
@@ -167099,11 +167099,11 @@ updated_by = "test"
 ["GOLD.0x004b4eb0"]
 size = 68
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "gm_HasNoType5Owner"
-symbol = "_gm_HasNoType5Owner"
+name = "mis_ChkNPCGebs"
+symbol = "_mis_ChkNPCGebs"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HasNoType5Owner.c"
@@ -167210,12 +167210,12 @@ kind = "FUNCTION"
 ["GOLD.0x004b4f00"]
 size = 605
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-symbol = "_gm_CheckMissionCondition"
+symbol = "_mis_CheckSuccess"
 kind = "FUNCTION"
-name = "gm_CheckMissionCondition"
+name = "mis_CheckSuccess"
 similarity = 82.311733
 moved_from = "src/Develop/DieGildeAddOn/game/gm_CheckMissionCondition.c"
 
@@ -167257,11 +167257,11 @@ updated_by = "test"
 size = 140
 status = "RELOC"
 updated_by = "rename"
-updated_at = "2026-12-26T04:47:52+00:00"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-symbol = "_gm_CheckMissionHoldDuration"
+symbol = "_mis_UpdateTime"
 kind = "FUNCTION"
-name = "gm_CheckMissionHoldDuration"
+name = "mis_UpdateTime"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_FilterCandidateLimit.c"
 
@@ -167290,12 +167290,12 @@ measured_at = "2026-12-27T14:12:26+00:00"
 ["GOLD.0x004b51f0"]
 size = 125
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-symbol = "_gm_SummarizeEntityOwnership"
+symbol = "_mis_CheckGebaeudeBesitzerSingle"
 kind = "FUNCTION"
-name = "gm_SummarizeEntityOwnership"
+name = "mis_CheckGebaeudeBesitzerSingle"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_SummarizeEntityOwnership.c"
 
@@ -167324,12 +167324,12 @@ measured_at = "2026-12-27T14:12:26+00:00"
 ["GOLD.0x004b5270"]
 size = 149
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-symbol = "_gm_SummarizeBuildingOwnership"
+symbol = "_mis_CheckGebaeudeBesitzerCooperative"
 kind = "FUNCTION"
-name = "gm_SummarizeBuildingOwnership"
+name = "mis_CheckGebaeudeBesitzerCooperative"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_SummarizeBuildingOwnership.c"
 
@@ -167358,12 +167358,12 @@ measured_at = "2026-12-27T14:12:26+00:00"
 ["GOLD.0x004b5310"]
 size = 65
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-symbol = "_d2_ShowMissionForEntity"
+symbol = "_mis_ShowMissionForPlayer"
 kind = "FUNCTION"
-name = "d2_ShowMissionForEntity"
+name = "mis_ShowMissionForPlayer"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ShowMissionForEntity.c"
 
@@ -167392,11 +167392,11 @@ measured_at = "2026-12-27T14:12:26+00:00"
 ["GOLD.0x004b5360"]
 size = 245
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-symbol = "_d2_ShowMissionSpecDialog"
-name = "d2_ShowMissionSpecDialog"
+symbol = "_mis_ShowMission"
+name = "mis_ShowMission"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ShowMissionSpecDialog.c"
@@ -167433,10 +167433,10 @@ updated_by = "test"
 size = 1095
 status = "RELOC"
 updated_by = "rename"
-updated_at = "2026-12-26T04:48:05+00:00"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "d2_ShowMissionSuccessCongrats"
-symbol = "_d2_ShowMissionSuccessCongrats"
+name = "mis_ShowMissionOutro"
+symbol = "_mis_ShowMissionOutro"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunMissionBriefingDialog.c"
@@ -167538,12 +167538,12 @@ updated_by = "test"
 ["GOLD.0x004b58b0"]
 size = 155
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-symbol = "_d2_RunSpecialMissionDialog"
+symbol = "_mis_ShowContinueNoMission"
 kind = "FUNCTION"
-name = "d2_RunSpecialMissionDialog"
+name = "mis_ShowContinueNoMission"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunSpecialMissionDialog.c"
 
@@ -167672,13 +167672,13 @@ kind = "FUNCTION"
 ["GOLD.0x004b5970"]
 size = 684
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 similarity = 100.0
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "d2_RunActiveHistoryMissionDialog"
+name = "mis_ShowMasterCooperative"
 kind = "FUNCTION"
-symbol = "_d2_RunActiveHistoryMissionDialog"
+symbol = "_mis_ShowMasterCooperative"
 moved_from = "src/Develop/Units/d2.v1/d2_RunActiveHistoryMissionDialog.c"
 
 ["GOLD.0x004b5970".verification]
@@ -167706,11 +167706,11 @@ measured_at = "2026-12-27T14:12:26+00:00"
 ["GOLD.0x004b5c20"]
 size = 711
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "d2_RunMissionDialog"
-symbol = "_d2_RunMissionDialog"
+name = "mis_ShowMasterNoncooperative"
+symbol = "_mis_ShowMasterNoncooperative"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunMissionDialog.c"
@@ -167904,12 +167904,12 @@ kind = "FUNCTION"
 ["GOLD.0x004b5f10"]
 size = 296
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "d2_WaitHistoryMissionDialog"
+name = "mis_ShowSlaveCooperative"
 kind = "FUNCTION"
-symbol = "_d2_WaitHistoryMissionDialog"
+symbol = "_mis_ShowSlaveCooperative"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_WaitHistoryMissionDialog.c"
 
@@ -167938,12 +167938,12 @@ measured_at = "2026-12-27T14:12:26+00:00"
 ["GOLD.0x004b6040"]
 size = 168
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-symbol = "_d2_ShowMissionDialog"
+symbol = "_mis_ShowSlaveNoncooperative"
 kind = "FUNCTION"
-name = "d2_ShowMissionDialog"
+name = "mis_ShowSlaveNoncooperative"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ShowMissionDialog.c"
 
@@ -168071,12 +168071,12 @@ kind = "FUNCTION"
 ["GOLD.0x004b6110"]
 size = 394
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "d2_FinishHistoryMissionDialog"
+name = "mis_MissionCompleteSingleplayer"
 kind = "FUNCTION"
-symbol = "_d2_FinishHistoryMissionDialog"
+symbol = "_mis_MissionCompleteSingleplayer"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_FinishHistoryMissionDialog.c"
 
@@ -168117,10 +168117,10 @@ updated_by = "test"
 size = 57
 status = "RELOC"
 updated_by = "rename"
-updated_at = "2026-12-26T04:48:12+00:00"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "d2_ShowMissionDoneDialog"
-symbol = "_d2_ShowMissionDoneDialog"
+name = "mis_MissionComplete"
+symbol = "_mis_MissionComplete"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_mission_dialogs.c"
@@ -168215,12 +168215,12 @@ kind = "FUNCTION"
 ["GOLD.0x004b62e0"]
 size = 204
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "ls_SaveMissionJobs"
+name = "gs_fio_SaveMissions"
 kind = "FUNCTION"
-symbol = "_ls_SaveMissionJobs"
+symbol = "_gs_fio_SaveMissions"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ls_SaveMissionJobs.c"
 
@@ -168249,12 +168249,12 @@ measured_at = "2026-12-27T14:12:26+00:00"
 ["GOLD.0x004b63b0"]
 size = 197
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-symbol = "_ls_LoadMissionJobs"
+symbol = "_gs_fio_LoadMissions"
 kind = "FUNCTION"
-name = "ls_LoadMissionJobs"
+name = "gs_fio_LoadMissions"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ls_LoadMissionJobs.c"
 
@@ -434651,12 +434651,12 @@ measured_at = "2026-12-26T17:05:12+00:00"
 ["GOLDDE.0x004a3af0"]
 size = 2951
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_objekte.c"
-name = "ai_BuildActionCandidates"
+name = "amt_GenTargets4Plr"
 kind = "FUNCTION"
-symbol = "_ai_BuildActionCandidates"
+symbol = "_amt_GenTargets4Plr"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_BuildActionCandidates.c"
 
@@ -434691,12 +434691,12 @@ updated_by = "test"
 ["GOLDDE.0x004a4680"]
 size = 316
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_objekte.c"
-name = "ai_EvalRecipePriceRatios"
+name = "amt_CalcPriceInfo"
 kind = "FUNCTION"
-symbol = "_ai_EvalRecipePriceRatios"
+symbol = "_amt_CalcPriceInfo"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvalRecipePriceRatios.c"
 
@@ -435003,12 +435003,12 @@ updated_by = "test"
 ["GOLDDE.0x004a5540"]
 size = 533
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_objekte.c"
-name = "ai_FindMissingBuildingUpgrade"
+name = "amt_GetUpgrade"
 kind = "FUNCTION"
-symbol = "_ai_FindMissingBuildingUpgrade"
+symbol = "_amt_GetUpgrade"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_FindMissingBuildingUpgrade.c"
 
@@ -435071,12 +435071,12 @@ measured_at = "2026-12-26T17:05:12+00:00"
 ["GOLDDE.0x004a58d0"]
 size = 350
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_objekte.c"
-name = "ai_SelectRankedCandidates"
+name = "amt_SelectPlayerCsh"
 kind = "FUNCTION"
-symbol = "_ai_SelectRankedCandidates"
+symbol = "_amt_SelectPlayerCsh"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_SelectRankedCandidates.c"
 
@@ -435105,12 +435105,12 @@ measured_at = "2026-12-26T17:05:12+00:00"
 ["GOLDDE.0x004a5a30"]
 size = 286
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_objekte.c"
-name = "gm_FindEntityCandidate"
+name = "amt_SelectPlayerFilteredCsh"
 kind = "FUNCTION"
-symbol = "_gm_FindEntityCandidate"
+symbol = "_amt_SelectPlayerFilteredCsh"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_FindEntityCandidate.c"
 
@@ -435139,12 +435139,12 @@ measured_at = "2026-12-26T17:05:12+00:00"
 ["GOLDDE.0x004a5b50"]
 size = 471
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_objekte.c"
-name = "gm_FindEntityCandidatesInRange"
+name = "amt_SelectPlayer"
 kind = "FUNCTION"
-symbol = "_gm_FindEntityCandidatesInRange"
+symbol = "_amt_SelectPlayer"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_FindEntityCandidatesInRange.c"
 
@@ -435173,12 +435173,12 @@ measured_at = "2026-12-26T17:05:12+00:00"
 ["GOLDDE.0x004a5d30"]
 size = 444
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_objekte.c"
-name = "gm_FindFilteredEntity"
+name = "amt_SelectPlayerFiltered"
 kind = "FUNCTION"
-symbol = "_gm_FindFilteredEntity"
+symbol = "_amt_SelectPlayerFiltered"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_FindFilteredEntity.c"
 
@@ -435207,12 +435207,12 @@ measured_at = "2026-12-26T17:05:12+00:00"
 ["GOLDDE.0x004a5ef0"]
 size = 729
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_objekte.c"
-name = "gm_FindSimilarEntities"
+name = "amt_SelectPlayerWerbung"
 kind = "FUNCTION"
-symbol = "_gm_FindSimilarEntities"
+symbol = "_amt_SelectPlayerWerbung"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_FindSimilarEntities.c"
 
@@ -435275,12 +435275,12 @@ measured_at = "2026-12-26T17:05:12+00:00"
 ["GOLDDE.0x004a63f0"]
 size = 375
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_objekte.c"
-name = "ai_FindEntityInFavorRange"
+name = "amt_SelectBuilding"
 kind = "FUNCTION"
-symbol = "_ai_FindEntityInFavorRange"
+symbol = "_amt_SelectBuilding"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_FindEntityInFavorRange.c"
 
@@ -441268,12 +441268,12 @@ measured_at = "2026-12-27T14:14:26+00:00"
 ["GOLDDE.0x004b3a50"]
 size = 58
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "gm_FindMissionByEntityId"
+name = "mis_FindActiveMission"
 kind = "FUNCTION"
-symbol = "_gm_FindMissionByEntityId"
+symbol = "_mis_FindActiveMission"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_FindMissionByEntityId.c"
 
@@ -441302,12 +441302,12 @@ measured_at = "2026-12-27T14:14:26+00:00"
 ["GOLDDE.0x004b3a90"]
 size = 72
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "gm_ResetMissionEntry"
+name = "mis_Invalidate"
 kind = "FUNCTION"
-symbol = "_gm_ResetMissionEntry"
+symbol = "_mis_Invalidate"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ResetMissionEntry.c"
 
@@ -441370,12 +441370,12 @@ measured_at = "2026-12-27T14:14:26+00:00"
 ["GOLDDE.0x004b3b10"]
 size = 39
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "gm_HasActiveMission"
+name = "mis_MissionExists"
 kind = "FUNCTION"
-symbol = "_gm_HasActiveMission"
+symbol = "_mis_MissionExists"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HasActiveMission.c"
 
@@ -441404,12 +441404,12 @@ measured_at = "2026-12-27T14:14:26+00:00"
 ["GOLDDE.0x004b3b40"]
 size = 41
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "gm_CountMissionEntriesByKey"
+name = "mis_CountMissionsOfLevel"
 kind = "FUNCTION"
-symbol = "_gm_CountMissionEntriesByKey"
+symbol = "_mis_CountMissionsOfLevel"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_CountMissionEntriesByKey.c"
 
@@ -441438,12 +441438,12 @@ measured_at = "2026-12-27T14:14:26+00:00"
 ["GOLDDE.0x004b3b70"]
 size = 92
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "gm_FindNextMissionSpec"
+name = "mis_IterateMissionsOfLevel"
 kind = "FUNCTION"
-symbol = "_gm_FindNextMissionSpec"
+symbol = "_mis_IterateMissionsOfLevel"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_FindNextMissionSpec.c"
 
@@ -441483,12 +441483,12 @@ updated_by = "test"
 ["GOLDDE.0x004b3bd0"]
 size = 56
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "gm_SetFirstMissionJob"
+name = "mis_SetCooperativeMission"
 kind = "FUNCTION"
-symbol = "_gm_SetFirstMissionJob"
+symbol = "_mis_SetCooperativeMission"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_SetFirstMissionJob.c"
 
@@ -441517,12 +441517,12 @@ measured_at = "2026-12-27T14:14:26+00:00"
 ["GOLDDE.0x004b3c10"]
 size = 33
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "gm_AllocRandomMissionJob"
+name = "mis_GetRandMission"
 kind = "FUNCTION"
-symbol = "_gm_AllocRandomMissionJob"
+symbol = "_mis_GetRandMission"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_AllocRandomMissionJob.c"
 
@@ -441551,12 +441551,12 @@ measured_at = "2026-12-27T14:14:26+00:00"
 ["GOLDDE.0x004b3c40"]
 size = 85
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "gm_PickRandomMissionEntry"
+name = "mis_GetRandMissionType"
 kind = "FUNCTION"
-symbol = "_gm_PickRandomMissionEntry"
+symbol = "_mis_GetRandMissionType"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_PickRandomMissionEntry.c"
 
@@ -441585,12 +441585,12 @@ measured_at = "2026-12-27T14:14:26+00:00"
 ["GOLDDE.0x004b3ca0"]
 size = 165
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "gm_AllocMissionJob"
+name = "mis_CreateMission"
 kind = "FUNCTION"
-symbol = "_gm_AllocMissionJob"
+symbol = "_mis_CreateMission"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_AllocMissionJob.c"
 
@@ -441619,12 +441619,12 @@ measured_at = "2026-12-27T14:14:26+00:00"
 ["GOLDDE.0x004b3d50"]
 size = 273
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "d2_ShowMissionBriefingDialog"
+name = "mis_PreviewMission"
 kind = "FUNCTION"
-symbol = "_d2_ShowMissionBriefingDialog"
+symbol = "_mis_PreviewMission"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ShowMissionBriefingDialog.c"
 
@@ -441653,12 +441653,12 @@ measured_at = "2026-12-27T14:14:26+00:00"
 ["GOLDDE.0x004b3e70"]
 size = 457
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "d2_ChooseMission"
+name = "mis_ChooseMission"
 kind = "FUNCTION"
-symbol = "_d2_ChooseMission"
+symbol = "_mis_ChooseMission"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ChooseMission.c"
 
@@ -441687,12 +441687,12 @@ measured_at = "2026-12-27T14:14:26+00:00"
 ["GOLDDE.0x004b4040"]
 size = 574
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T13:56:09+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "d2_RunChooseMissionDialog"
+name = "mis_ChooseMissionLevel"
 kind = "FUNCTION"
-symbol = "_d2_RunChooseMissionDialog"
+symbol = "_mis_ChooseMissionLevel"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunChooseMissionDialogGold.c"
 
@@ -441721,12 +441721,12 @@ measured_at = "2026-12-27T14:14:26+00:00"
 ["GOLDDE.0x004b4280"]
 size = 602
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "d2_RunChooseHistoryLevelDialog"
+name = "mis_ChooseMissionContinueLevel"
 kind = "FUNCTION"
-symbol = "_d2_RunChooseHistoryLevelDialog"
+symbol = "_mis_ChooseMissionContinueLevel"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunChooseHistoryLevelDialog.c"
 
@@ -441755,12 +441755,12 @@ measured_at = "2026-12-27T14:14:26+00:00"
 ["GOLDDE.0x004b44e0"]
 size = 102
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "gm_IncrementMissionActionCount"
+name = "mis_Notify"
 kind = "FUNCTION"
-symbol = "_gm_IncrementMissionActionCount"
+symbol = "_mis_Notify"
 similarity = 82.352941
 moved_from = "src/Develop/DieGildeAddOn/game/gm_IncrementMissionActionCount.c"
 
@@ -441959,12 +441959,12 @@ measured_at = "2026-12-27T14:14:26+00:00"
 ["GOLDDE.0x004b4670"]
 size = 73
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "gm_HasSkillThreshold"
+name = "mis_ChkTalente"
 kind = "FUNCTION"
-symbol = "_gm_HasSkillThreshold"
+symbol = "_mis_ChkTalente"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HasSkillThreshold.c"
 
@@ -442027,12 +442027,12 @@ measured_at = "2026-12-27T14:14:26+00:00"
 ["GOLDDE.0x004b46f0"]
 size = 97
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "gm_HasMatureCategory2Building"
+name = "mis_ChkBauherr"
 kind = "FUNCTION"
-symbol = "_gm_HasMatureCategory2Building"
+symbol = "_mis_ChkBauherr"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_building_requirements.c"
 
@@ -442061,12 +442061,12 @@ measured_at = "2026-12-27T14:14:26+00:00"
 ["GOLDDE.0x004b4760"]
 size = 208
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "gm_HasThreeFullyEquippedBuildings"
+name = "mis_ChkExpansion"
 kind = "FUNCTION"
-symbol = "_gm_HasThreeFullyEquippedBuildings"
+symbol = "_mis_ChkExpansion"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_building_requirements.c"
 
@@ -442198,11 +442198,11 @@ measured_at = "2026-12-27T14:14:26+00:00"
 size = 111
 status = "RELOC"
 updated_by = "rename"
-updated_at = "2026-12-26T04:47:38+00:00"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "gm_CheckMissionSameFaithPercent"
+name = "mis_ChkGlaube"
 kind = "FUNCTION"
-symbol = "_gm_CheckMissionSameFaithPercent"
+symbol = "_mis_ChkGlaube"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HasMinOwnedEntityPercent.c"
 
@@ -442231,12 +442231,12 @@ measured_at = "2026-12-27T14:14:26+00:00"
 ["GOLDDE.0x004b4960"]
 size = 154
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "gm_HasEntityTypes13AndOptionalOwnership"
+name = "mis_ChkMilitaerHerr"
 kind = "FUNCTION"
-symbol = "_gm_HasEntityTypes13AndOptionalOwnership"
+symbol = "_mis_ChkMilitaerHerr"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HasEntityTypes13AndOptionalOwnership.c"
 
@@ -442266,11 +442266,11 @@ measured_at = "2026-12-27T14:14:26+00:00"
 size = 151
 status = "RELOC"
 updated_by = "rename"
-updated_at = "2026-12-26T04:47:45+00:00"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "gm_CheckMissionOwnsAllCrafts"
+name = "mis_ChkMonopol"
 kind = "FUNCTION"
-symbol = "_gm_CheckMissionOwnsAllCrafts"
+symbol = "_mis_ChkMonopol"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HasThreeEntityHoldings.c"
 
@@ -442299,12 +442299,12 @@ measured_at = "2026-12-27T14:14:26+00:00"
 ["GOLDDE.0x004b4aa0"]
 size = 79
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "gm_HasThreeType7Entities"
+name = "mis_ChkGraf"
 kind = "FUNCTION"
-symbol = "_gm_HasThreeType7Entities"
+symbol = "_mis_ChkGraf"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HasThreeType7Entities.c"
 
@@ -442333,12 +442333,12 @@ measured_at = "2026-12-27T14:14:26+00:00"
 ["GOLDDE.0x004b4af0"]
 size = 341
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "gm_HasBuildingGroupMonopoly"
+name = "mis_ChkMonopol_Handwerk"
 kind = "FUNCTION"
-symbol = "_gm_HasBuildingGroupMonopoly"
+symbol = "_mis_ChkMonopol_Handwerk"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HasBuildingGroupMonopoly.c"
 
@@ -442367,12 +442367,12 @@ measured_at = "2026-12-27T14:14:26+00:00"
 ["GOLDDE.0x004b4c50"]
 size = 241
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "gm_HasAllCategoryBuildings"
+name = "mis_ChkMonopolUmland"
 kind = "FUNCTION"
-symbol = "_gm_HasAllCategoryBuildings"
+symbol = "_mis_ChkMonopolUmland"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HasAllCategoryBuildings.c"
 
@@ -442469,12 +442469,12 @@ measured_at = "2026-12-27T14:14:26+00:00"
 ["GOLDDE.0x004b4dc0"]
 size = 98
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "gm_CheckEconomyCandidateLimit"
+name = "mis_ChkExitus"
 kind = "FUNCTION"
-symbol = "_gm_CheckEconomyCandidateLimit"
+symbol = "_mis_ChkExitus"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_CheckEconomyCandidateLimit.c"
 
@@ -442503,12 +442503,12 @@ measured_at = "2026-12-27T14:14:26+00:00"
 ["GOLDDE.0x004b4e30"]
 size = 115
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "gm_CheckCityStatThresholds"
+name = "mis_ChkAnarchie"
 kind = "FUNCTION"
-symbol = "_gm_CheckCityStatThresholds"
+symbol = "_mis_ChkAnarchie"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_CheckCityStatThresholds.c"
 
@@ -442537,12 +442537,12 @@ measured_at = "2026-12-27T14:14:26+00:00"
 ["GOLDDE.0x004b4eb0"]
 size = 68
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "gm_HasNoType5Owner"
+name = "mis_ChkNPCGebs"
 kind = "FUNCTION"
-symbol = "_gm_HasNoType5Owner"
+symbol = "_mis_ChkNPCGebs"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HasNoType5Owner.c"
 
@@ -442571,12 +442571,12 @@ measured_at = "2026-12-27T14:14:26+00:00"
 ["GOLDDE.0x004b4f00"]
 size = 605
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "gm_CheckMissionCondition"
+name = "mis_CheckSuccess"
 kind = "FUNCTION"
-symbol = "_gm_CheckMissionCondition"
+symbol = "_mis_CheckSuccess"
 similarity = 82.311733
 moved_from = "src/Develop/DieGildeAddOn/game/gm_CheckMissionCondition.c"
 
@@ -442606,11 +442606,11 @@ measured_at = "2026-12-27T14:14:26+00:00"
 size = 140
 status = "RELOC"
 updated_by = "rename"
-updated_at = "2026-12-26T04:47:52+00:00"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "gm_CheckMissionHoldDuration"
+name = "mis_UpdateTime"
 kind = "FUNCTION"
-symbol = "_gm_CheckMissionHoldDuration"
+symbol = "_mis_UpdateTime"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_FilterCandidateLimit.c"
 
@@ -442639,12 +442639,12 @@ measured_at = "2026-12-27T14:14:26+00:00"
 ["GOLDDE.0x004b51f0"]
 size = 125
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "gm_SummarizeEntityOwnership"
+name = "mis_CheckGebaeudeBesitzerSingle"
 kind = "FUNCTION"
-symbol = "_gm_SummarizeEntityOwnership"
+symbol = "_mis_CheckGebaeudeBesitzerSingle"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_SummarizeEntityOwnership.c"
 
@@ -442673,12 +442673,12 @@ measured_at = "2026-12-27T14:14:26+00:00"
 ["GOLDDE.0x004b5270"]
 size = 149
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "gm_SummarizeBuildingOwnership"
+name = "mis_CheckGebaeudeBesitzerCooperative"
 kind = "FUNCTION"
-symbol = "_gm_SummarizeBuildingOwnership"
+symbol = "_mis_CheckGebaeudeBesitzerCooperative"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_SummarizeBuildingOwnership.c"
 
@@ -442707,12 +442707,12 @@ measured_at = "2026-12-27T14:14:26+00:00"
 ["GOLDDE.0x004b5310"]
 size = 65
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "d2_ShowMissionForEntity"
+name = "mis_ShowMissionForPlayer"
 kind = "FUNCTION"
-symbol = "_d2_ShowMissionForEntity"
+symbol = "_mis_ShowMissionForPlayer"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ShowMissionForEntity.c"
 
@@ -442741,12 +442741,12 @@ measured_at = "2026-12-27T14:14:26+00:00"
 ["GOLDDE.0x004b5360"]
 size = 245
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "d2_ShowMissionSpecDialog"
+name = "mis_ShowMission"
 kind = "FUNCTION"
-symbol = "_d2_ShowMissionSpecDialog"
+symbol = "_mis_ShowMission"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ShowMissionSpecDialog.c"
 
@@ -442776,11 +442776,11 @@ measured_at = "2026-12-27T14:14:26+00:00"
 size = 1095
 status = "RELOC"
 updated_by = "rename"
-updated_at = "2026-12-26T04:48:05+00:00"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "d2_ShowMissionSuccessCongrats"
+name = "mis_ShowMissionOutro"
 kind = "FUNCTION"
-symbol = "_d2_ShowMissionSuccessCongrats"
+symbol = "_mis_ShowMissionOutro"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunMissionBriefingDialog.c"
 
@@ -442809,12 +442809,12 @@ measured_at = "2026-12-27T14:14:26+00:00"
 ["GOLDDE.0x004b58b0"]
 size = 155
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "d2_RunSpecialMissionDialog"
+name = "mis_ShowContinueNoMission"
 kind = "FUNCTION"
-symbol = "_d2_RunSpecialMissionDialog"
+symbol = "_mis_ShowContinueNoMission"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunSpecialMissionDialog.c"
 
@@ -442877,12 +442877,12 @@ measured_at = "2026-12-27T14:14:26+00:00"
 ["GOLDDE.0x004b5970"]
 size = 684
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "d2_RunActiveHistoryMissionDialog"
+name = "mis_ShowMasterCooperative"
 kind = "FUNCTION"
-symbol = "_d2_RunActiveHistoryMissionDialog"
+symbol = "_mis_ShowMasterCooperative"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunActiveHistoryMissionDialog.c"
 
@@ -442911,12 +442911,12 @@ measured_at = "2026-12-27T14:14:26+00:00"
 ["GOLDDE.0x004b5c20"]
 size = 711
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "d2_RunMissionDialog"
+name = "mis_ShowMasterNoncooperative"
 kind = "FUNCTION"
-symbol = "_d2_RunMissionDialog"
+symbol = "_mis_ShowMasterNoncooperative"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunMissionDialog.c"
 
@@ -442979,12 +442979,12 @@ measured_at = "2026-12-27T14:14:26+00:00"
 ["GOLDDE.0x004b5f10"]
 size = 296
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "d2_WaitHistoryMissionDialog"
+name = "mis_ShowSlaveCooperative"
 kind = "FUNCTION"
-symbol = "_d2_WaitHistoryMissionDialog"
+symbol = "_mis_ShowSlaveCooperative"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_WaitHistoryMissionDialog.c"
 
@@ -443013,12 +443013,12 @@ measured_at = "2026-12-27T14:14:26+00:00"
 ["GOLDDE.0x004b6040"]
 size = 168
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "d2_ShowMissionDialog"
+name = "mis_ShowSlaveNoncooperative"
 kind = "FUNCTION"
-symbol = "_d2_ShowMissionDialog"
+symbol = "_mis_ShowSlaveNoncooperative"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ShowMissionDialog.c"
 
@@ -443081,12 +443081,12 @@ measured_at = "2026-12-27T14:14:26+00:00"
 ["GOLDDE.0x004b6110"]
 size = 394
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "d2_FinishHistoryMissionDialog"
+name = "mis_MissionCompleteSingleplayer"
 kind = "FUNCTION"
-symbol = "_d2_FinishHistoryMissionDialog"
+symbol = "_mis_MissionCompleteSingleplayer"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_FinishHistoryMissionDialog.c"
 
@@ -443127,11 +443127,11 @@ updated_by = "test"
 size = 57
 status = "RELOC"
 updated_by = "rename"
-updated_at = "2026-12-26T04:48:12+00:00"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "d2_ShowMissionDoneDialog"
+name = "mis_MissionComplete"
 kind = "FUNCTION"
-symbol = "_d2_ShowMissionDoneDialog"
+symbol = "_mis_MissionComplete"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_mission_dialogs.c"
 
@@ -443160,12 +443160,12 @@ measured_at = "2026-12-27T14:14:26+00:00"
 ["GOLDDE.0x004b62e0"]
 size = 204
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "ls_SaveMissionJobs"
+name = "gs_fio_SaveMissions"
 kind = "FUNCTION"
-symbol = "_ls_SaveMissionJobs"
+symbol = "_gs_fio_SaveMissions"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ls_SaveMissionJobs.c"
 
@@ -443194,12 +443194,12 @@ measured_at = "2026-12-27T14:14:26+00:00"
 ["GOLDDE.0x004b63b0"]
 size = 197
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "ls_LoadMissionJobs"
+name = "gs_fio_LoadMissions"
 kind = "FUNCTION"
-symbol = "_ls_LoadMissionJobs"
+symbol = "_gs_fio_LoadMissions"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ls_LoadMissionJobs.c"
 
@@ -600681,12 +600681,12 @@ measured_at = "2026-12-26T17:05:52+00:00"
 ["GOLDDETL.0x00491f60"]
 size = 2951
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_objekte.c"
-name = "ai_BuildActionCandidates"
+name = "amt_GenTargets4Plr"
 kind = "FUNCTION"
-symbol = "_ai_BuildActionCandidates"
+symbol = "_amt_GenTargets4Plr"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_BuildActionCandidates.c"
 
@@ -600721,12 +600721,12 @@ updated_by = "test"
 ["GOLDDETL.0x00492af0"]
 size = 316
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_objekte.c"
-name = "ai_EvalRecipePriceRatios"
+name = "amt_CalcPriceInfo"
 kind = "FUNCTION"
-symbol = "_ai_EvalRecipePriceRatios"
+symbol = "_amt_CalcPriceInfo"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvalRecipePriceRatios.c"
 
@@ -601039,12 +601039,12 @@ updated_by = "test"
 ["GOLDDETL.0x004939b0"]
 size = 533
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_objekte.c"
-name = "ai_FindMissingBuildingUpgrade"
+name = "amt_GetUpgrade"
 kind = "FUNCTION"
-symbol = "_ai_FindMissingBuildingUpgrade"
+symbol = "_amt_GetUpgrade"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_FindMissingBuildingUpgrade.c"
 
@@ -601119,12 +601119,12 @@ measured_at = "2026-12-26T17:05:52+00:00"
 ["GOLDDETL.0x00493d40"]
 size = 350
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_objekte.c"
-name = "ai_SelectRankedCandidates"
+name = "amt_SelectPlayerCsh"
 kind = "FUNCTION"
-symbol = "_ai_SelectRankedCandidates"
+symbol = "_amt_SelectPlayerCsh"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_SelectRankedCandidates.c"
 
@@ -601153,12 +601153,12 @@ measured_at = "2026-12-26T17:05:52+00:00"
 ["GOLDDETL.0x00493ea0"]
 size = 286
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_objekte.c"
-name = "gm_FindEntityCandidate"
+name = "amt_SelectPlayerFilteredCsh"
 kind = "FUNCTION"
-symbol = "_gm_FindEntityCandidate"
+symbol = "_amt_SelectPlayerFilteredCsh"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_FindEntityCandidate.c"
 
@@ -601187,12 +601187,12 @@ measured_at = "2026-12-26T17:05:52+00:00"
 ["GOLDDETL.0x00493fc0"]
 size = 471
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_objekte.c"
-name = "gm_FindEntityCandidatesInRange"
+name = "amt_SelectPlayer"
 kind = "FUNCTION"
-symbol = "_gm_FindEntityCandidatesInRange"
+symbol = "_amt_SelectPlayer"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_FindEntityCandidatesInRange.c"
 
@@ -601233,12 +601233,12 @@ updated_by = "test"
 ["GOLDDETL.0x004941a0"]
 size = 444
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_objekte.c"
-name = "gm_FindFilteredEntity"
+name = "amt_SelectPlayerFiltered"
 kind = "FUNCTION"
-symbol = "_gm_FindFilteredEntity"
+symbol = "_amt_SelectPlayerFiltered"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_FindFilteredEntity.c"
 
@@ -601279,12 +601279,12 @@ updated_by = "test"
 ["GOLDDETL.0x00494360"]
 size = 729
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_objekte.c"
-name = "gm_FindSimilarEntities"
+name = "amt_SelectPlayerWerbung"
 kind = "FUNCTION"
-symbol = "_gm_FindSimilarEntities"
+symbol = "_amt_SelectPlayerWerbung"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_FindSimilarEntities.c"
 
@@ -601347,12 +601347,12 @@ measured_at = "2026-12-26T17:05:52+00:00"
 ["GOLDDETL.0x00494860"]
 size = 375
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_objekte.c"
-name = "ai_FindEntityInFavorRange"
+name = "amt_SelectBuilding"
 kind = "FUNCTION"
-symbol = "_ai_FindEntityInFavorRange"
+symbol = "_amt_SelectBuilding"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_FindEntityInFavorRange.c"
 
@@ -607476,12 +607476,12 @@ measured_at = "2026-12-27T14:09:35+00:00"
 ["GOLDDETL.0x004a1eb0"]
 size = 58
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "gm_FindMissionByEntityId"
+name = "mis_FindActiveMission"
 kind = "FUNCTION"
-symbol = "_gm_FindMissionByEntityId"
+symbol = "_mis_FindActiveMission"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_FindMissionByEntityId.c"
 
@@ -607510,12 +607510,12 @@ measured_at = "2026-12-27T14:09:35+00:00"
 ["GOLDDETL.0x004a1ef0"]
 size = 72
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "gm_ResetMissionEntry"
+name = "mis_Invalidate"
 kind = "FUNCTION"
-symbol = "_gm_ResetMissionEntry"
+symbol = "_mis_Invalidate"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ResetMissionEntry.c"
 
@@ -607578,12 +607578,12 @@ measured_at = "2026-12-27T14:09:35+00:00"
 ["GOLDDETL.0x004a1f70"]
 size = 39
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "gm_HasActiveMission"
+name = "mis_MissionExists"
 kind = "FUNCTION"
-symbol = "_gm_HasActiveMission"
+symbol = "_mis_MissionExists"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HasActiveMission.c"
 
@@ -607612,12 +607612,12 @@ measured_at = "2026-12-27T14:09:35+00:00"
 ["GOLDDETL.0x004a1fa0"]
 size = 41
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "gm_CountMissionEntriesByKey"
+name = "mis_CountMissionsOfLevel"
 kind = "FUNCTION"
-symbol = "_gm_CountMissionEntriesByKey"
+symbol = "_mis_CountMissionsOfLevel"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_CountMissionEntriesByKey.c"
 
@@ -607646,12 +607646,12 @@ measured_at = "2026-12-27T14:09:35+00:00"
 ["GOLDDETL.0x004a1fd0"]
 size = 92
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "gm_FindNextMissionSpec"
+name = "mis_IterateMissionsOfLevel"
 kind = "FUNCTION"
-symbol = "_gm_FindNextMissionSpec"
+symbol = "_mis_IterateMissionsOfLevel"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_FindNextMissionSpec.c"
 
@@ -607709,12 +607709,12 @@ updated_by = "test"
 ["GOLDDETL.0x004a2030"]
 size = 56
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "gm_SetFirstMissionJob"
+name = "mis_SetCooperativeMission"
 kind = "FUNCTION"
-symbol = "_gm_SetFirstMissionJob"
+symbol = "_mis_SetCooperativeMission"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_SetFirstMissionJob.c"
 
@@ -607743,12 +607743,12 @@ measured_at = "2026-12-27T14:09:35+00:00"
 ["GOLDDETL.0x004a2070"]
 size = 33
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "gm_AllocRandomMissionJob"
+name = "mis_GetRandMission"
 kind = "FUNCTION"
-symbol = "_gm_AllocRandomMissionJob"
+symbol = "_mis_GetRandMission"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_AllocRandomMissionJob.c"
 
@@ -607777,12 +607777,12 @@ measured_at = "2026-12-27T14:09:35+00:00"
 ["GOLDDETL.0x004a20a0"]
 size = 85
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "gm_PickRandomMissionEntry"
+name = "mis_GetRandMissionType"
 kind = "FUNCTION"
-symbol = "_gm_PickRandomMissionEntry"
+symbol = "_mis_GetRandMissionType"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_PickRandomMissionEntry.c"
 
@@ -607811,12 +607811,12 @@ measured_at = "2026-12-27T14:09:35+00:00"
 ["GOLDDETL.0x004a2100"]
 size = 165
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "gm_AllocMissionJob"
+name = "mis_CreateMission"
 kind = "FUNCTION"
-symbol = "_gm_AllocMissionJob"
+symbol = "_mis_CreateMission"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_AllocMissionJob.c"
 
@@ -607845,12 +607845,12 @@ measured_at = "2026-12-27T14:09:35+00:00"
 ["GOLDDETL.0x004a21b0"]
 size = 274
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "d2_ShowMissionBriefingDialog"
+name = "mis_PreviewMission"
 kind = "FUNCTION"
-symbol = "_d2_ShowMissionBriefingDialog"
+symbol = "_mis_PreviewMission"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ShowMissionBriefingDialog.c"
 
@@ -607879,12 +607879,12 @@ measured_at = "2026-12-27T14:09:35+00:00"
 ["GOLDDETL.0x004a22d0"]
 size = 450
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "d2_ChooseMission"
+name = "mis_ChooseMission"
 kind = "FUNCTION"
-symbol = "_d2_ChooseMission"
+symbol = "_mis_ChooseMission"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ChooseMission.c"
 
@@ -607913,12 +607913,12 @@ measured_at = "2026-12-27T14:09:35+00:00"
 ["GOLDDETL.0x004a24a0"]
 size = 576
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "d2_RunChooseMissionDialog"
+name = "mis_ChooseMissionLevel"
 kind = "FUNCTION"
-symbol = "_d2_RunChooseMissionDialog"
+symbol = "_mis_ChooseMissionLevel"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunChooseMissionDialog.c"
 
@@ -607947,12 +607947,12 @@ measured_at = "2026-12-27T14:09:35+00:00"
 ["GOLDDETL.0x004a26e0"]
 size = 603
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "d2_RunChooseHistoryLevelDialog"
+name = "mis_ChooseMissionContinueLevel"
 kind = "FUNCTION"
-symbol = "_d2_RunChooseHistoryLevelDialog"
+symbol = "_mis_ChooseMissionContinueLevel"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunChooseHistoryLevelDialog.c"
 
@@ -607981,12 +607981,12 @@ measured_at = "2026-12-27T14:09:35+00:00"
 ["GOLDDETL.0x004a2940"]
 size = 102
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "gm_IncrementMissionActionCount"
+name = "mis_Notify"
 kind = "FUNCTION"
-symbol = "_gm_IncrementMissionActionCount"
+symbol = "_mis_Notify"
 similarity = 81.395348
 moved_from = "src/Develop/DieGildeAddOn/game/gm_IncrementMissionActionCount.c"
 
@@ -608185,12 +608185,12 @@ measured_at = "2026-12-27T14:09:35+00:00"
 ["GOLDDETL.0x004a2ad0"]
 size = 73
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "gm_HasSkillThreshold"
+name = "mis_ChkTalente"
 kind = "FUNCTION"
-symbol = "_gm_HasSkillThreshold"
+symbol = "_mis_ChkTalente"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HasSkillThreshold.c"
 
@@ -608253,12 +608253,12 @@ measured_at = "2026-12-27T14:09:35+00:00"
 ["GOLDDETL.0x004a2b50"]
 size = 97
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "gm_HasMatureCategory2Building"
+name = "mis_ChkBauherr"
 kind = "FUNCTION"
-symbol = "_gm_HasMatureCategory2Building"
+symbol = "_mis_ChkBauherr"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_building_requirements.c"
 
@@ -608287,12 +608287,12 @@ measured_at = "2026-12-27T14:09:35+00:00"
 ["GOLDDETL.0x004a2bc0"]
 size = 208
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "gm_HasThreeFullyEquippedBuildings"
+name = "mis_ChkExpansion"
 kind = "FUNCTION"
-symbol = "_gm_HasThreeFullyEquippedBuildings"
+symbol = "_mis_ChkExpansion"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_building_requirements.c"
 
@@ -608424,11 +608424,11 @@ measured_at = "2026-12-27T14:09:35+00:00"
 size = 111
 status = "RELOC"
 updated_by = "rename"
-updated_at = "2026-12-26T04:47:38+00:00"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "gm_CheckMissionSameFaithPercent"
+name = "mis_ChkGlaube"
 kind = "FUNCTION"
-symbol = "_gm_CheckMissionSameFaithPercent"
+symbol = "_mis_ChkGlaube"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HasMinOwnedEntityPercent.c"
 
@@ -608457,12 +608457,12 @@ measured_at = "2026-12-27T14:09:35+00:00"
 ["GOLDDETL.0x004a2dc0"]
 size = 154
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "gm_HasEntityTypes13AndOptionalOwnership"
+name = "mis_ChkMilitaerHerr"
 kind = "FUNCTION"
-symbol = "_gm_HasEntityTypes13AndOptionalOwnership"
+symbol = "_mis_ChkMilitaerHerr"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HasEntityTypes13AndOptionalOwnership.c"
 
@@ -608492,11 +608492,11 @@ measured_at = "2026-12-27T14:09:35+00:00"
 size = 151
 status = "RELOC"
 updated_by = "rename"
-updated_at = "2026-12-26T04:47:45+00:00"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "gm_CheckMissionOwnsAllCrafts"
+name = "mis_ChkMonopol"
 kind = "FUNCTION"
-symbol = "_gm_CheckMissionOwnsAllCrafts"
+symbol = "_mis_ChkMonopol"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HasThreeEntityHoldings.c"
 
@@ -608525,12 +608525,12 @@ measured_at = "2026-12-27T14:09:35+00:00"
 ["GOLDDETL.0x004a2f00"]
 size = 79
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "gm_HasThreeType7Entities"
+name = "mis_ChkGraf"
 kind = "FUNCTION"
-symbol = "_gm_HasThreeType7Entities"
+symbol = "_mis_ChkGraf"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HasThreeType7Entities.c"
 
@@ -608559,12 +608559,12 @@ measured_at = "2026-12-27T14:09:35+00:00"
 ["GOLDDETL.0x004a2f50"]
 size = 341
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "gm_HasBuildingGroupMonopoly"
+name = "mis_ChkMonopol_Handwerk"
 kind = "FUNCTION"
-symbol = "_gm_HasBuildingGroupMonopoly"
+symbol = "_mis_ChkMonopol_Handwerk"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HasBuildingGroupMonopoly.c"
 
@@ -608593,12 +608593,12 @@ measured_at = "2026-12-27T14:09:35+00:00"
 ["GOLDDETL.0x004a30b0"]
 size = 241
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "gm_HasAllCategoryBuildings"
+name = "mis_ChkMonopolUmland"
 kind = "FUNCTION"
-symbol = "_gm_HasAllCategoryBuildings"
+symbol = "_mis_ChkMonopolUmland"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HasAllCategoryBuildings.c"
 
@@ -608695,12 +608695,12 @@ measured_at = "2026-12-27T14:09:35+00:00"
 ["GOLDDETL.0x004a3220"]
 size = 98
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "gm_CheckEconomyCandidateLimit"
+name = "mis_ChkExitus"
 kind = "FUNCTION"
-symbol = "_gm_CheckEconomyCandidateLimit"
+symbol = "_mis_ChkExitus"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_CheckEconomyCandidateLimit.c"
 
@@ -608729,12 +608729,12 @@ measured_at = "2026-12-27T14:09:35+00:00"
 ["GOLDDETL.0x004a3290"]
 size = 115
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "gm_CheckCityStatThresholds"
+name = "mis_ChkAnarchie"
 kind = "FUNCTION"
-symbol = "_gm_CheckCityStatThresholds"
+symbol = "_mis_ChkAnarchie"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_CheckCityStatThresholds.c"
 
@@ -608763,12 +608763,12 @@ measured_at = "2026-12-27T14:09:35+00:00"
 ["GOLDDETL.0x004a3310"]
 size = 68
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "gm_HasNoType5Owner"
+name = "mis_ChkNPCGebs"
 kind = "FUNCTION"
-symbol = "_gm_HasNoType5Owner"
+symbol = "_mis_ChkNPCGebs"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HasNoType5Owner.c"
 
@@ -608797,12 +608797,12 @@ measured_at = "2026-12-27T14:09:35+00:00"
 ["GOLDDETL.0x004a3360"]
 size = 605
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "gm_CheckMissionCondition"
+name = "mis_CheckSuccess"
 kind = "FUNCTION"
-symbol = "_gm_CheckMissionCondition"
+symbol = "_mis_CheckSuccess"
 similarity = 83.539823
 moved_from = "src/Develop/DieGildeAddOn/game/gm_CheckMissionCondition.c"
 
@@ -608832,11 +608832,11 @@ measured_at = "2026-12-27T14:09:35+00:00"
 size = 140
 status = "RELOC"
 updated_by = "rename"
-updated_at = "2026-12-26T04:47:52+00:00"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "gm_CheckMissionHoldDuration"
+name = "mis_UpdateTime"
 kind = "FUNCTION"
-symbol = "_gm_CheckMissionHoldDuration"
+symbol = "_mis_UpdateTime"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_FilterCandidateLimit.c"
 
@@ -608865,12 +608865,12 @@ measured_at = "2026-12-27T14:09:35+00:00"
 ["GOLDDETL.0x004a3650"]
 size = 125
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "gm_SummarizeEntityOwnership"
+name = "mis_CheckGebaeudeBesitzerSingle"
 kind = "FUNCTION"
-symbol = "_gm_SummarizeEntityOwnership"
+symbol = "_mis_CheckGebaeudeBesitzerSingle"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_SummarizeEntityOwnership.c"
 
@@ -608899,12 +608899,12 @@ measured_at = "2026-12-27T14:09:35+00:00"
 ["GOLDDETL.0x004a36d0"]
 size = 149
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "gm_SummarizeBuildingOwnership"
+name = "mis_CheckGebaeudeBesitzerCooperative"
 kind = "FUNCTION"
-symbol = "_gm_SummarizeBuildingOwnership"
+symbol = "_mis_CheckGebaeudeBesitzerCooperative"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_SummarizeBuildingOwnership.c"
 
@@ -608933,12 +608933,12 @@ measured_at = "2026-12-27T14:09:35+00:00"
 ["GOLDDETL.0x004a3770"]
 size = 65
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "d2_ShowMissionForEntity"
+name = "mis_ShowMissionForPlayer"
 kind = "FUNCTION"
-symbol = "_d2_ShowMissionForEntity"
+symbol = "_mis_ShowMissionForPlayer"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ShowMissionForEntity.c"
 
@@ -608967,12 +608967,12 @@ measured_at = "2026-12-27T14:09:35+00:00"
 ["GOLDDETL.0x004a37c0"]
 size = 245
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "d2_ShowMissionSpecDialog"
+name = "mis_ShowMission"
 kind = "FUNCTION"
-symbol = "_d2_ShowMissionSpecDialog"
+symbol = "_mis_ShowMission"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ShowMissionSpecDialog.c"
 
@@ -609002,11 +609002,11 @@ measured_at = "2026-12-27T14:09:35+00:00"
 size = 1095
 status = "RELOC"
 updated_by = "rename"
-updated_at = "2026-12-26T04:48:05+00:00"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "d2_ShowMissionSuccessCongrats"
+name = "mis_ShowMissionOutro"
 kind = "FUNCTION"
-symbol = "_d2_ShowMissionSuccessCongrats"
+symbol = "_mis_ShowMissionOutro"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunMissionBriefingDialog.c"
 
@@ -609047,12 +609047,12 @@ updated_by = "test"
 ["GOLDDETL.0x004a3d10"]
 size = 155
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "d2_RunSpecialMissionDialog"
+name = "mis_ShowContinueNoMission"
 kind = "FUNCTION"
-symbol = "_d2_RunSpecialMissionDialog"
+symbol = "_mis_ShowContinueNoMission"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunSpecialMissionDialog.c"
 
@@ -609115,12 +609115,12 @@ measured_at = "2026-12-27T14:09:35+00:00"
 ["GOLDDETL.0x004a3dd0"]
 size = 684
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "d2_RunActiveHistoryMissionDialog"
+name = "mis_ShowMasterCooperative"
 kind = "FUNCTION"
-symbol = "_d2_RunActiveHistoryMissionDialog"
+symbol = "_mis_ShowMasterCooperative"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunActiveHistoryMissionDialog.c"
 
@@ -609155,12 +609155,12 @@ updated_by = "test"
 ["GOLDDETL.0x004a4080"]
 size = 711
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "d2_RunMissionDialog"
+name = "mis_ShowMasterNoncooperative"
 kind = "FUNCTION"
-symbol = "_d2_RunMissionDialog"
+symbol = "_mis_ShowMasterNoncooperative"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunMissionDialog.c"
 
@@ -609223,12 +609223,12 @@ measured_at = "2026-12-27T14:09:35+00:00"
 ["GOLDDETL.0x004a4370"]
 size = 296
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "d2_WaitHistoryMissionDialog"
+name = "mis_ShowSlaveCooperative"
 kind = "FUNCTION"
-symbol = "_d2_WaitHistoryMissionDialog"
+symbol = "_mis_ShowSlaveCooperative"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_WaitHistoryMissionDialog.c"
 
@@ -609257,12 +609257,12 @@ measured_at = "2026-12-27T14:09:35+00:00"
 ["GOLDDETL.0x004a44a0"]
 size = 168
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "d2_ShowMissionDialog"
+name = "mis_ShowSlaveNoncooperative"
 kind = "FUNCTION"
-symbol = "_d2_ShowMissionDialog"
+symbol = "_mis_ShowSlaveNoncooperative"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ShowMissionDialog.c"
 
@@ -609325,12 +609325,12 @@ measured_at = "2026-12-27T14:09:35+00:00"
 ["GOLDDETL.0x004a4570"]
 size = 394
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "d2_FinishHistoryMissionDialog"
+name = "mis_MissionCompleteSingleplayer"
 kind = "FUNCTION"
-symbol = "_d2_FinishHistoryMissionDialog"
+symbol = "_mis_MissionCompleteSingleplayer"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_FinishHistoryMissionDialog.c"
 
@@ -609365,11 +609365,11 @@ updated_by = "test"
 size = 57
 status = "RELOC"
 updated_by = "rename"
-updated_at = "2026-12-26T04:48:12+00:00"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "d2_ShowMissionDoneDialog"
+name = "mis_MissionComplete"
 kind = "FUNCTION"
-symbol = "_d2_ShowMissionDoneDialog"
+symbol = "_mis_MissionComplete"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_mission_dialogs.c"
 
@@ -609398,12 +609398,12 @@ measured_at = "2026-12-27T14:09:35+00:00"
 ["GOLDDETL.0x004a4740"]
 size = 204
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "ls_SaveMissionJobs"
+name = "gs_fio_SaveMissions"
 kind = "FUNCTION"
-symbol = "_ls_SaveMissionJobs"
+symbol = "_gs_fio_SaveMissions"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ls_SaveMissionJobs.c"
 
@@ -609432,12 +609432,12 @@ measured_at = "2026-12-27T14:09:35+00:00"
 ["GOLDDETL.0x004a4810"]
 size = 197
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "ls_LoadMissionJobs"
+name = "gs_fio_LoadMissions"
 kind = "FUNCTION"
-symbol = "_ls_LoadMissionJobs"
+symbol = "_gs_fio_LoadMissions"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ls_LoadMissionJobs.c"
 
@@ -840376,11 +840376,11 @@ updated_by = "verify"
 ["GOLDTL.0x004a3530"]
 size = 2951
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_objekte.c"
-symbol = "_ai_BuildActionCandidates"
-name = "ai_BuildActionCandidates"
+symbol = "_amt_GenTargets4Plr"
+name = "amt_GenTargets4Plr"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/ai_BuildActionCandidates.c"
 
@@ -840423,12 +840423,12 @@ updated_by = "verify"
 ["GOLDTL.0x004a40c0"]
 size = 316
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_objekte.c"
-symbol = "_ai_EvalRecipePriceRatios"
+symbol = "_amt_CalcPriceInfo"
 kind = "FUNCTION"
-name = "ai_EvalRecipePriceRatios"
+name = "amt_CalcPriceInfo"
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvalRecipePriceRatios.c"
 
 ["GOLDTL.0x004a40c0".verification]
@@ -840804,11 +840804,11 @@ updated_by = "verify"
 ["GOLDTL.0x004a4fb0"]
 size = 533
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_objekte.c"
-symbol = "_ai_FindMissingBuildingUpgrade"
-name = "ai_FindMissingBuildingUpgrade"
+symbol = "_amt_GetUpgrade"
+name = "amt_GetUpgrade"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/ai_FindMissingBuildingUpgrade.c"
 
@@ -840892,11 +840892,11 @@ updated_by = "verify"
 ["GOLDTL.0x004a5340"]
 size = 350
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_objekte.c"
-symbol = "_ai_SelectRankedCandidates"
-name = "ai_SelectRankedCandidates"
+symbol = "_amt_SelectPlayerCsh"
+name = "amt_SelectPlayerCsh"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/ai_SelectRankedCandidates.c"
 
@@ -840939,12 +840939,12 @@ updated_by = "verify"
 ["GOLDTL.0x004a54a0"]
 size = 286
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_objekte.c"
-symbol = "_gm_FindEntityCandidate"
+symbol = "_amt_SelectPlayerFilteredCsh"
 kind = "FUNCTION"
-name = "gm_FindEntityCandidate"
+name = "amt_SelectPlayerFilteredCsh"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_FindEntityCandidate.c"
 
 ["GOLDTL.0x004a54a0".verification]
@@ -840974,11 +840974,11 @@ updated_by = "verify"
 ["GOLDTL.0x004a55c0"]
 size = 471
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_objekte.c"
-symbol = "_gm_FindEntityCandidatesInRange"
-name = "gm_FindEntityCandidatesInRange"
+symbol = "_amt_SelectPlayer"
+name = "amt_SelectPlayer"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_FindEntityCandidatesInRange.c"
 
@@ -841027,11 +841027,11 @@ updated_by = "verify"
 ["GOLDTL.0x004a57a0"]
 size = 444
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_objekte.c"
-symbol = "_gm_FindFilteredEntity"
-name = "gm_FindFilteredEntity"
+symbol = "_amt_SelectPlayerFiltered"
+name = "amt_SelectPlayerFiltered"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_FindFilteredEntity.c"
 
@@ -841092,12 +841092,12 @@ updated_by = "verify"
 ["GOLDTL.0x004a5960"]
 size = 729
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_objekte.c"
-symbol = "_gm_FindSimilarEntities"
+symbol = "_amt_SelectPlayerWerbung"
 kind = "FUNCTION"
-name = "gm_FindSimilarEntities"
+name = "amt_SelectPlayerWerbung"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_FindSimilarEntities.c"
 
 ["GOLDTL.0x004a5960".verification]
@@ -841174,11 +841174,11 @@ updated_by = "verify"
 ["GOLDTL.0x004a5e60"]
 size = 375
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_objekte.c"
-symbol = "_ai_FindEntityInFavorRange"
-name = "ai_FindEntityInFavorRange"
+symbol = "_amt_SelectBuilding"
+name = "amt_SelectBuilding"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/ai_FindEntityInFavorRange.c"
 
@@ -848925,12 +848925,12 @@ updated_by = "verify"
 ["GOLDTL.0x004b3b30"]
 size = 11
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-symbol = "_gm_SetMissionOverrideFlag"
+symbol = "_mis_Win"
 kind = "FUNCTION"
-name = "gm_SetMissionOverrideFlag"
+name = "mis_Win"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_SetMissionOverrideFlag.c"
 
 ["GOLDTL.0x004b3b30".verification]
@@ -849077,12 +849077,12 @@ updated_by = "verify"
 ["GOLDTL.0x004b3bc0"]
 size = 58
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-symbol = "_gm_FindMissionByEntityId"
+symbol = "_mis_FindActiveMission"
 kind = "FUNCTION"
-name = "gm_FindMissionByEntityId"
+name = "mis_FindActiveMission"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_FindMissionByEntityId.c"
 
 ["GOLDTL.0x004b3bc0".verification]
@@ -849112,12 +849112,12 @@ updated_by = "verify"
 ["GOLDTL.0x004b3c00"]
 size = 72
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-symbol = "_gm_ResetMissionEntry"
+symbol = "_mis_Invalidate"
 kind = "FUNCTION"
-name = "gm_ResetMissionEntry"
+name = "mis_Invalidate"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ResetMissionEntry.c"
 
 ["GOLDTL.0x004b3c00".verification]
@@ -849182,12 +849182,12 @@ updated_by = "verify"
 ["GOLDTL.0x004b3c80"]
 size = 39
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-symbol = "_gm_HasActiveMission"
+symbol = "_mis_MissionExists"
 kind = "FUNCTION"
-name = "gm_HasActiveMission"
+name = "mis_MissionExists"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HasActiveMission.c"
 
 ["GOLDTL.0x004b3c80".verification]
@@ -849217,12 +849217,12 @@ updated_by = "verify"
 ["GOLDTL.0x004b3cb0"]
 size = 41
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-symbol = "_gm_CountMissionEntriesByKey"
+symbol = "_mis_CountMissionsOfLevel"
 kind = "FUNCTION"
-name = "gm_CountMissionEntriesByKey"
+name = "mis_CountMissionsOfLevel"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_CountMissionEntriesByKey.c"
 
 ["GOLDTL.0x004b3cb0".verification]
@@ -849252,11 +849252,11 @@ updated_by = "verify"
 ["GOLDTL.0x004b3ce0"]
 size = 92
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-symbol = "_gm_FindNextMissionSpec"
-name = "gm_FindNextMissionSpec"
+symbol = "_mis_IterateMissionsOfLevel"
+name = "mis_IterateMissionsOfLevel"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_FindNextMissionSpec.c"
 
@@ -849323,12 +849323,12 @@ updated_by = "verify"
 ["GOLDTL.0x004b3d40"]
 size = 56
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-symbol = "_gm_SetFirstMissionJob"
+symbol = "_mis_SetCooperativeMission"
 kind = "FUNCTION"
-name = "gm_SetFirstMissionJob"
+name = "mis_SetCooperativeMission"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_SetFirstMissionJob.c"
 
 ["GOLDTL.0x004b3d40".verification]
@@ -849358,12 +849358,12 @@ updated_by = "verify"
 ["GOLDTL.0x004b3d80"]
 size = 33
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-symbol = "_gm_AllocRandomMissionJob"
+symbol = "_mis_GetRandMission"
 kind = "FUNCTION"
-name = "gm_AllocRandomMissionJob"
+name = "mis_GetRandMission"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_AllocRandomMissionJob.c"
 
 ["GOLDTL.0x004b3d80".verification]
@@ -849393,12 +849393,12 @@ updated_by = "verify"
 ["GOLDTL.0x004b3db0"]
 size = 85
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-symbol = "_gm_PickRandomMissionEntry"
+symbol = "_mis_GetRandMissionType"
 kind = "FUNCTION"
-name = "gm_PickRandomMissionEntry"
+name = "mis_GetRandMissionType"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_PickRandomMissionEntry.c"
 
 ["GOLDTL.0x004b3db0".verification]
@@ -849428,12 +849428,12 @@ updated_by = "verify"
 ["GOLDTL.0x004b3e10"]
 size = 165
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-symbol = "_gm_AllocMissionJob"
+symbol = "_mis_CreateMission"
 kind = "FUNCTION"
-name = "gm_AllocMissionJob"
+name = "mis_CreateMission"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_AllocMissionJob.c"
 
 ["GOLDTL.0x004b3e10".verification]
@@ -849463,12 +849463,12 @@ updated_by = "verify"
 ["GOLDTL.0x004b3ec0"]
 size = 274
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-symbol = "_d2_ShowMissionBriefingDialog"
+symbol = "_mis_PreviewMission"
 kind = "FUNCTION"
-name = "d2_ShowMissionBriefingDialog"
+name = "mis_PreviewMission"
 moved_from = "src/Develop/Units/d2.v1/d2_ShowMissionBriefingDialog.c"
 
 ["GOLDTL.0x004b3ec0".verification]
@@ -849498,12 +849498,12 @@ updated_by = "verify"
 ["GOLDTL.0x004b3fe0"]
 size = 450
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-symbol = "_d2_ChooseMission"
+symbol = "_mis_ChooseMission"
 kind = "FUNCTION"
-name = "d2_ChooseMission"
+name = "mis_ChooseMission"
 moved_from = "src/Develop/Units/d2.v1/d2_ChooseMission.c"
 
 ["GOLDTL.0x004b3fe0".verification]
@@ -849533,12 +849533,12 @@ updated_by = "verify"
 ["GOLDTL.0x004b41b0"]
 size = 576
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-symbol = "_d2_RunChooseMissionDialog"
+symbol = "_mis_ChooseMissionLevel"
 kind = "FUNCTION"
-name = "d2_RunChooseMissionDialog"
+name = "mis_ChooseMissionLevel"
 moved_from = "src/Develop/Units/d2.v1/d2_RunChooseMissionDialog.c"
 
 ["GOLDTL.0x004b41b0".verification]
@@ -849568,12 +849568,12 @@ updated_by = "verify"
 ["GOLDTL.0x004b43f0"]
 size = 603
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-symbol = "_d2_RunChooseHistoryLevelDialog"
+symbol = "_mis_ChooseMissionContinueLevel"
 kind = "FUNCTION"
-name = "d2_RunChooseHistoryLevelDialog"
+name = "mis_ChooseMissionContinueLevel"
 moved_from = "src/Develop/Units/d2.v1/d2_RunChooseHistoryLevelDialog.c"
 
 ["GOLDTL.0x004b43f0".verification]
@@ -849603,12 +849603,12 @@ updated_by = "verify"
 ["GOLDTL.0x004b4650"]
 size = 102
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-symbol = "_gm_IncrementMissionActionCount"
+symbol = "_mis_Notify"
 kind = "FUNCTION"
-name = "gm_IncrementMissionActionCount"
+name = "mis_Notify"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_IncrementMissionActionCount.c"
 
 ["GOLDTL.0x004b4650".verification]
@@ -849825,12 +849825,12 @@ updated_by = "verify"
 ["GOLDTL.0x004b47e0"]
 size = 73
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-symbol = "_gm_HasSkillThreshold"
+symbol = "_mis_ChkTalente"
 kind = "FUNCTION"
-name = "gm_HasSkillThreshold"
+name = "mis_ChkTalente"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HasSkillThreshold.c"
 
 ["GOLDTL.0x004b47e0".verification]
@@ -849895,12 +849895,12 @@ updated_by = "verify"
 ["GOLDTL.0x004b4860"]
 size = 97
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-symbol = "_gm_HasMatureCategory2Building"
+symbol = "_mis_ChkBauherr"
 kind = "FUNCTION"
-name = "gm_HasMatureCategory2Building"
+name = "mis_ChkBauherr"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_building_requirements.c"
 
 ["GOLDTL.0x004b4860".verification]
@@ -849930,12 +849930,12 @@ updated_by = "verify"
 ["GOLDTL.0x004b48d0"]
 size = 208
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-symbol = "_gm_HasThreeFullyEquippedBuildings"
+symbol = "_mis_ChkExpansion"
 kind = "FUNCTION"
-name = "gm_HasThreeFullyEquippedBuildings"
+name = "mis_ChkExpansion"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_building_requirements.c"
 
 ["GOLDTL.0x004b48d0".verification]
@@ -850070,12 +850070,12 @@ updated_by = "verify"
 ["GOLDTL.0x004b4a60"]
 size = 111
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-symbol = "_gm_CheckMissionSameFaithPercent"
+symbol = "_mis_ChkGlaube"
 kind = "FUNCTION"
-name = "gm_CheckMissionSameFaithPercent"
+name = "mis_ChkGlaube"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HasMinOwnedEntityPercent.c"
 
 ["GOLDTL.0x004b4a60".verification]
@@ -850105,12 +850105,12 @@ updated_by = "verify"
 ["GOLDTL.0x004b4ad0"]
 size = 154
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-symbol = "_gm_HasEntityTypes13AndOptionalOwnership"
+symbol = "_mis_ChkMilitaerHerr"
 kind = "FUNCTION"
-name = "gm_HasEntityTypes13AndOptionalOwnership"
+name = "mis_ChkMilitaerHerr"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HasEntityTypes13AndOptionalOwnership.c"
 
 ["GOLDTL.0x004b4ad0".verification]
@@ -850140,12 +850140,12 @@ updated_by = "verify"
 ["GOLDTL.0x004b4b70"]
 size = 151
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-symbol = "_gm_CheckMissionOwnsAllCrafts"
+symbol = "_mis_ChkMonopol"
 kind = "FUNCTION"
-name = "gm_CheckMissionOwnsAllCrafts"
+name = "mis_ChkMonopol"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HasThreeEntityHoldings.c"
 
 ["GOLDTL.0x004b4b70".verification]
@@ -850175,12 +850175,12 @@ updated_by = "verify"
 ["GOLDTL.0x004b4c10"]
 size = 79
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-symbol = "_gm_HasThreeType7Entities"
+symbol = "_mis_ChkGraf"
 kind = "FUNCTION"
-name = "gm_HasThreeType7Entities"
+name = "mis_ChkGraf"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HasThreeType7Entities.c"
 
 ["GOLDTL.0x004b4c10".verification]
@@ -850222,12 +850222,12 @@ updated_by = "verify"
 ["GOLDTL.0x004b4c60"]
 size = 341
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-symbol = "_gm_HasBuildingGroupMonopoly"
+symbol = "_mis_ChkMonopol_Handwerk"
 kind = "FUNCTION"
-name = "gm_HasBuildingGroupMonopoly"
+name = "mis_ChkMonopol_Handwerk"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HasBuildingGroupMonopoly.c"
 
 ["GOLDTL.0x004b4c60".verification]
@@ -850257,12 +850257,12 @@ updated_by = "verify"
 ["GOLDTL.0x004b4dc0"]
 size = 241
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-symbol = "_gm_HasAllCategoryBuildings"
+symbol = "_mis_ChkMonopolUmland"
 kind = "FUNCTION"
-name = "gm_HasAllCategoryBuildings"
+name = "mis_ChkMonopolUmland"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HasAllCategoryBuildings.c"
 
 ["GOLDTL.0x004b4dc0".verification]
@@ -850362,12 +850362,12 @@ updated_by = "verify"
 ["GOLDTL.0x004b4f30"]
 size = 98
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-symbol = "_gm_CheckEconomyCandidateLimit"
+symbol = "_mis_ChkExitus"
 kind = "FUNCTION"
-name = "gm_CheckEconomyCandidateLimit"
+name = "mis_ChkExitus"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_CheckEconomyCandidateLimit.c"
 
 ["GOLDTL.0x004b4f30".verification]
@@ -850397,12 +850397,12 @@ updated_by = "verify"
 ["GOLDTL.0x004b4fa0"]
 size = 115
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-symbol = "_gm_CheckCityStatThresholds"
+symbol = "_mis_ChkAnarchie"
 kind = "FUNCTION"
-name = "gm_CheckCityStatThresholds"
+name = "mis_ChkAnarchie"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_CheckCityStatThresholds.c"
 
 ["GOLDTL.0x004b4fa0".verification]
@@ -850432,12 +850432,12 @@ updated_by = "verify"
 ["GOLDTL.0x004b5020"]
 size = 68
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-symbol = "_gm_HasNoType5Owner"
+symbol = "_mis_ChkNPCGebs"
 kind = "FUNCTION"
-name = "gm_HasNoType5Owner"
+name = "mis_ChkNPCGebs"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HasNoType5Owner.c"
 
 ["GOLDTL.0x004b5020".verification]
@@ -850479,12 +850479,12 @@ updated_by = "verify"
 ["GOLDTL.0x004b5070"]
 size = 605
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-symbol = "_gm_CheckMissionCondition"
+symbol = "_mis_CheckSuccess"
 kind = "FUNCTION"
-name = "gm_CheckMissionCondition"
+name = "mis_CheckSuccess"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_CheckMissionCondition.c"
 
 ["GOLDTL.0x004b5070".verification]
@@ -850526,12 +850526,12 @@ updated_by = "verify"
 ["GOLDTL.0x004b52d0"]
 size = 140
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-symbol = "_gm_CheckMissionHoldDuration"
+symbol = "_mis_UpdateTime"
 kind = "FUNCTION"
-name = "gm_CheckMissionHoldDuration"
+name = "mis_UpdateTime"
 moved_from = "src/Develop/DieGildeAddOn/game/ai_FilterCandidateLimit.c"
 
 ["GOLDTL.0x004b52d0".verification]
@@ -850608,12 +850608,12 @@ updated_by = "verify"
 ["GOLDTL.0x004b53c0"]
 size = 125
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-symbol = "_gm_SummarizeEntityOwnership"
+symbol = "_mis_CheckGebaeudeBesitzerSingle"
 kind = "FUNCTION"
-name = "gm_SummarizeEntityOwnership"
+name = "mis_CheckGebaeudeBesitzerSingle"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_SummarizeEntityOwnership.c"
 
 ["GOLDTL.0x004b53c0".verification]
@@ -850643,12 +850643,12 @@ updated_by = "verify"
 ["GOLDTL.0x004b5440"]
 size = 149
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-symbol = "_gm_SummarizeBuildingOwnership"
+symbol = "_mis_CheckGebaeudeBesitzerCooperative"
 kind = "FUNCTION"
-name = "gm_SummarizeBuildingOwnership"
+name = "mis_CheckGebaeudeBesitzerCooperative"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_SummarizeBuildingOwnership.c"
 
 ["GOLDTL.0x004b5440".verification]
@@ -850678,12 +850678,12 @@ updated_by = "verify"
 ["GOLDTL.0x004b54e0"]
 size = 65
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-symbol = "_d2_ShowMissionForEntity"
+symbol = "_mis_ShowMissionForPlayer"
 kind = "FUNCTION"
-name = "d2_ShowMissionForEntity"
+name = "mis_ShowMissionForPlayer"
 moved_from = "src/Develop/Units/d2.v1/d2_ShowMissionForEntity.c"
 
 ["GOLDTL.0x004b54e0".verification]
@@ -850713,12 +850713,12 @@ updated_by = "verify"
 ["GOLDTL.0x004b5530"]
 size = 245
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-symbol = "_d2_ShowMissionSpecDialog"
+symbol = "_mis_ShowMission"
 kind = "FUNCTION"
-name = "d2_ShowMissionSpecDialog"
+name = "mis_ShowMission"
 moved_from = "src/Develop/Units/d2.v1/d2_ShowMissionSpecDialog.c"
 
 ["GOLDTL.0x004b5530".verification]
@@ -850748,11 +850748,11 @@ updated_by = "verify"
 ["GOLDTL.0x004b5630"]
 size = 1095
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-symbol = "_d2_ShowMissionSuccessCongrats"
-name = "d2_ShowMissionSuccessCongrats"
+symbol = "_mis_ShowMissionOutro"
+name = "mis_ShowMissionOutro"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d2.v1/d2_RunMissionBriefingDialog.c"
 
@@ -850851,12 +850851,12 @@ measured_at = "2026-10-23T09:43:40+00:00"
 ["GOLDTL.0x004b5a80"]
 size = 155
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-symbol = "_d2_RunSpecialMissionDialog"
+symbol = "_mis_ShowContinueNoMission"
 kind = "FUNCTION"
-name = "d2_RunSpecialMissionDialog"
+name = "mis_ShowContinueNoMission"
 moved_from = "src/Develop/Units/d2.v1/d2_RunSpecialMissionDialog.c"
 
 ["GOLDTL.0x004b5a80".verification]
@@ -850922,12 +850922,12 @@ updated_by = "verify"
 size = 684
 status = "EXACT"
 note = "Inferred address-only identity for an inventory start admitted by the coverage repair; the stub body is an unreconstructed work item, not a match."
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 kind = "FUNCTION"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "d2_RunActiveHistoryMissionDialog"
-symbol = "_d2_RunActiveHistoryMissionDialog"
+name = "mis_ShowMasterCooperative"
+symbol = "_mis_ShowMasterCooperative"
 moved_from = "src/Develop/Units/d2.v1/d2_RunActiveHistoryMissionDialog.c"
 
 [["GOLDTL.0x004b5b40".status_history]]
@@ -850981,12 +850981,12 @@ measured_at = "2026-12-27T14:07:00+00:00"
 ["GOLDTL.0x004b5df0"]
 size = 711
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-symbol = "_d2_RunMissionDialog"
+symbol = "_mis_ShowMasterNoncooperative"
 kind = "FUNCTION"
-name = "d2_RunMissionDialog"
+name = "mis_ShowMasterNoncooperative"
 moved_from = "src/Develop/Units/d2.v1/d2_RunMissionDialog.c"
 
 ["GOLDTL.0x004b5df0".verification]
@@ -851051,11 +851051,11 @@ updated_by = "verify"
 ["GOLDTL.0x004b60e0"]
 size = 296
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-symbol = "_d2_WaitHistoryMissionDialog"
-name = "d2_WaitHistoryMissionDialog"
+symbol = "_mis_ShowSlaveCooperative"
+name = "mis_ShowSlaveCooperative"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d2.v1/d2_WaitHistoryMissionDialog.c"
 
@@ -851092,12 +851092,12 @@ updated_by = "verify"
 ["GOLDTL.0x004b6210"]
 size = 168
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-symbol = "_d2_ShowMissionDialog"
+symbol = "_mis_ShowSlaveNoncooperative"
 kind = "FUNCTION"
-name = "d2_ShowMissionDialog"
+name = "mis_ShowSlaveNoncooperative"
 moved_from = "src/Develop/Units/d2.v1/d2_ShowMissionDialog.c"
 
 ["GOLDTL.0x004b6210".verification]
@@ -851162,11 +851162,11 @@ updated_by = "verify"
 ["GOLDTL.0x004b62e0"]
 size = 394
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-symbol = "_d2_FinishHistoryMissionDialog"
-name = "d2_FinishHistoryMissionDialog"
+symbol = "_mis_MissionCompleteSingleplayer"
+name = "mis_MissionCompleteSingleplayer"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d2.v1/d2_FinishHistoryMissionDialog.c"
 
@@ -851209,12 +851209,12 @@ updated_by = "verify"
 ["GOLDTL.0x004b6470"]
 size = 57
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-symbol = "_d2_ShowMissionDoneDialog"
+symbol = "_mis_MissionComplete"
 kind = "FUNCTION"
-name = "d2_ShowMissionDoneDialog"
+name = "mis_MissionComplete"
 moved_from = "src/Develop/Units/d2.v1/d2_mission_dialogs.c"
 
 ["GOLDTL.0x004b6470".verification]
@@ -851244,11 +851244,11 @@ updated_by = "verify"
 ["GOLDTL.0x004b64b0"]
 size = 204
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "ls_SaveMissionJobs"
-symbol = "_ls_SaveMissionJobs"
+name = "gs_fio_SaveMissions"
+symbol = "_gs_fio_SaveMissions"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/ls_SaveMissionJobs.c"
 
@@ -851405,12 +851405,12 @@ updated_by = "verify"
 ["GOLDTL.0x004b6580"]
 size = 197
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:15:22+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-symbol = "_ls_LoadMissionJobs"
+symbol = "_gs_fio_LoadMissions"
 kind = "FUNCTION"
-name = "ls_LoadMissionJobs"
+name = "gs_fio_LoadMissions"
 moved_from = "src/Develop/DieGildeAddOn/game/ls_LoadMissionJobs.c"
 
 ["GOLDTL.0x004b6580".verification]

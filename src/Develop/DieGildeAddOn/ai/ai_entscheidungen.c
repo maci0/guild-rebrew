@@ -146,7 +146,7 @@ void* gm_LookupEntityRecordById(int id);
 int amt_GetAmtProtByAmtType(int kind, int* out);
 int amt_FindOfficeSlotsByKind(int kind, int max, void* out);
 float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);
-unsigned int gm_FindEntityCandidatesInRange(
+unsigned int amt_SelectPlayer(
 	unsigned short* actor,
 	unsigned int requestedCount,
 	unsigned int* queryFlags,
@@ -876,7 +876,7 @@ int ai_SelectThemaPredigt(char* actorEntity, char* sermonObj)
 		unsigned int pos;
 
 		code = 0xc00;
-		if (gm_FindEntityCandidatesInRange(
+		if (amt_SelectPlayer(
 				(unsigned short*) actorEntity,
 				1,
 				&code,

@@ -93,7 +93,7 @@ stateDiagram-v2
 | 13 | Target source | automatic | `out1_kind != 0` | Rejected (returns 0) | The caller passed a request this method does not understand. | returns `0` |  | `am_PssblBestechung:132` |
 | 14 | Target source | automatic | `office != 0` | Office rival found? | The actor is applying for an office and looks at its competitors. |  | `amt_CollectOfficeCandidates` `gm_CalcEntityFavor` | `am_PssblBestechung:59` |
 | 15 | Target source | automatic | `flags_1c000` | Rejected (returns 0) | Flag bits 0x1c000 at +0x1cc are set (meaning not established), which forbids a free bribe. | returns `0` |  | `am_PssblBestechung:82` |
-| 16 | Target source | automatic |  | Ranked candidate found? | No application is running. A candidate is chosen from the actor's relations. |  | `ai_SelectRankedCandidates` `gm_RandomMod` | `am_PssblBestechung:85` |
+| 16 | Target source | automatic |  | Ranked candidate found? | No application is running. A candidate is chosen from the actor's relations. |  | `amt_SelectPlayerCsh` `gm_RandomMod` | `am_PssblBestechung:85` |
 | 17 | Office rival found? | automatic | `!rival_found` | Rejected (returns 0) | amt_CollectOfficeCandidates returned no candidate, or every candidate is the feud target or has a favor value of 100 or more, so the plan is dropped. | returns `0` |  | `am_PssblBestechung:74` |
 | 18 | Office rival found? | automatic |  | Minimum within strength? | A competitor is chosen. Next is the amount. |  |  | `am_PssblBestechung:101` |
 | 19 | Ranked candidate found? | automatic | `!ranked_found` | Rejected (returns 0) | No suitable target exists among the entities the actor knows, so the plan is dropped. | returns `0` |  | `am_PssblBestechung:93` |
@@ -125,7 +125,7 @@ stateDiagram-v2
 | `office` | input | int | 0 |  | Entity byte +0x168 (office applied for). |
 | `rival_found` | input | bool | 1 |  | With an office: amt_CollectOfficeCandidates(office, 6) has a candidate other than the feud target; the lowest favor below 100 wins. |
 | `flags_1c000` | input | bool | 0 |  | Bits 0x1c000 of entity+0x1cc. |
-| `ranked_found` | input | bool | 1 |  | Without an office: ai_SelectRankedCandidates(mask 0x10000500, gm_RandomMod(0x19)+10) finds a target. |
+| `ranked_found` | input | bool | 1 |  | Without an office: amt_SelectPlayerCsh(mask 0x10000500, gm_RandomMod(0x19)+10) finds a target. |
 | `preset_ok` | input | bool | 1 |  | Preset target resolves and is not the feud target. |
 | `strength` | input | int | 20000 |  | 0.33 * gm_GetSeasonTreasury(entity, active town). |
 | `minimum` | input | int | 1600 |  | max(\|wealth(actor) + wealth(target)\| * 0.0007843137, 1600). |

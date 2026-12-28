@@ -723,13 +723,13 @@
       "to": "s6",
       "event": "tick",
       "calls": [
-        "ai_FindEntityInFavorRange",
+        "amt_SelectBuilding",
         "cm_SendCancelCharacterActions",
         "ch_StartMovement",
         "gm_AddTime",
         "cm_SendSetHE"
       ],
-      "doc": "No spy found: picks a place with ai_FindEntityInFavorRange, walks there, due time = now + 15 minutes, cm_SendSetHE(6).",
+      "doc": "No spy found: picks a place with amt_SelectBuilding, walks there, due time = now + 15 minutes, cm_SendSetHE(6).",
       "src": "he_RunAssassinAction:204"
     },
     {

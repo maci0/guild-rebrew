@@ -99,7 +99,7 @@ stateDiagram-v2
 | 10 | Wait for player character | step | `!alloc_done` | Wait for player character | The server has not answered yet. |  | `cm_GetCommandStatus` `main_PumpWindowMessages` `cm_StepCommandQueue` | `ls_StartNetworkGame:85` |
 | 11 | Wait for player character | step |  | Wait for mission | The player character exists. The host announces the mission setting and the random seed. |  | `cm_GetCommandResult` `cm_RequestSysMessage` | `ls_StartNetworkGame:89` |
 | 12 | Wait for mission | step | `mission == 0xfe` | Wait for mission | The mission announcement has not arrived. |  | `main_PumpWindowMessages` `cm_StepCommandQueue` | `ls_StartNetworkGame:98` |
-| 13 | Wait for mission | step | `mission != 0xff` | Mission job and start money | A mission is set: the player character gets a mission job. |  | `timeGetTime` `gm_AllocRandomMissionJob` | `ls_StartNetworkGame:102` |
+| 13 | Wait for mission | step | `mission != 0xff` | Mission job and start money | A mission is set: the player character gets a mission job. |  | `timeGetTime` `mis_GetRandMission` | `ls_StartNetworkGame:102` |
 | 14 | Wait for mission | step |  | Mission job and start money | No mission (0xff, which the host itself announces): no mission job. |  |  | `ls_StartNetworkGame:102` |
 | 15 | Mission job and start money | step | `cheat_money` | Wait for go | The cheat start flag is set: the dynasty is given 500000 units. |  | `cm_RequestMoveCredits` `gm_ConvertUnitsToAmount` | `ls_StartNetworkGame:108` |
 | 16 | Mission job and start money | step |  | Wait for go | Normal start: the dynasty is given 2000 units. |  | `cm_RequestMoveCredits` `gm_ConvertUnitsToAmount` | `ls_StartNetworkGame:117` |
@@ -110,8 +110,8 @@ stateDiagram-v2
 | 21 | First sync | step |  | Local data and second sync | All clients are at the same point and build their local data. |  | `d2_ShowNetworkLoadStatus` `init_LocalData` | `ls_StartNetworkGame:133` |
 | 22 | Local data and second sync | step | `!synced` | Local data and second sync | Not every client finished its local data. |  | `sv_WaitForNetworkSync` | `ls_StartNetworkGame:135` |
 | 23 | Local data and second sync | step |  | Host stocks the markets | All clients are ready to play. |  |  | `ls_StartNetworkGame:136` |
-| 24 | Host stocks the markets | automatic | `is_host` | Game started | The host fills everybody's markets, sets the game speed to 2, then shows the mission briefing when the mission index is 0 to 5. | `ret = 0` | `gm_RestockTownMarket` `gm_UpdateMarketStockSlots` `cm_SendRandomMarktSlotDelta` `cm_SetGameSpeedSetting` `d2_ShowMissionForEntity` | `ls_StartNetworkGame:136` |
-| 25 | Host stocks the markets | automatic |  | Game started | A joining client has nothing more to prepare and shows the mission briefing when the mission index is 0 to 5. | `ret = 0` | `d2_ShowMissionForEntity` | `ls_StartNetworkGame:151` |
+| 24 | Host stocks the markets | automatic | `is_host` | Game started | The host fills everybody's markets, sets the game speed to 2, then shows the mission briefing when the mission index is 0 to 5. | `ret = 0` | `gm_RestockTownMarket` `gm_UpdateMarketStockSlots` `cm_SendRandomMarktSlotDelta` `cm_SetGameSpeedSetting` `mis_ShowMissionForPlayer` | `ls_StartNetworkGame:136` |
+| 25 | Host stocks the markets | automatic |  | Game started | A joining client has nothing more to prepare and shows the mission briefing when the mission index is 0 to 5. | `ret = 0` | `mis_ShowMissionForPlayer` | `ls_StartNetworkGame:151` |
 
 ## Events
 

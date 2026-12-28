@@ -217,7 +217,7 @@ int gm_SendCannonVolleys(
 );
 
 #if !defined(REBREW_GOLD)
-unsigned int gm_FindEntityCandidatesInRange(
+unsigned int amt_SelectPlayer(
 	unsigned short* actor,
 	unsigned int requestedCount,
 	unsigned int* queryFlags,
@@ -301,7 +301,7 @@ ENTITY_CANDIDATE* gm_StepEntityCandidateRing(void)
 /* ADDRESS: GOLDTL 0x004a3530 */
 /* ADDRESS: GOLDDETL 0x00491f60 */
 /* ADDRESS: GOLDDE 0x004a3af0 */
-void ai_BuildActionCandidates(AI_TURN_ENTITY* subjectArg)
+void amt_GenTargets4Plr(AI_TURN_ENTITY* subjectArg)
 {
 	ENTITY_SLOT* subjekt;
 	char* entity_zeiger;
@@ -640,7 +640,7 @@ void ai_BuildActionCandidates(AI_TURN_ENTITY* subjectArg)
 
 /* ADDRESS: GOLDDETL 0x00492af0 */
 /* ADDRESS: GOLDDE 0x004a4680 */
-int ai_EvalRecipePriceRatios(Calc* price_calculation)
+int amt_CalcPriceInfo(Calc* price_calculation)
 {
 	int recipe_index;
 	int goods_index;
@@ -1243,7 +1243,7 @@ no_group:
 /* ADDRESS: GOLDDETL 0x004939b0 */
 /* ADDRESS: GOLD 0x004a5540 */
 /* ADDRESS: GOLDDE 0x004a5540 */
-unsigned int ai_FindMissingBuildingUpgrade(unsigned int* outItem, unsigned int* outContainer, unsigned char* building)
+unsigned int amt_GetUpgrade(unsigned int* outItem, unsigned int* outContainer, unsigned char* building)
 {
 	unsigned int result;
 	unsigned char* rec;
@@ -1401,7 +1401,7 @@ void amt_GetPlayerInventoryInfo(char* entity, int slotCount, Slot* slots, Counts
 /* ADDRESS: GOLDTL 0x004a5340 */
 /* ADDRESS: GOLDDETL 0x00493d40 */
 /* ADDRESS: GOLDDE 0x004a58d0 */
-int ai_SelectRankedCandidates(
+int amt_SelectPlayerCsh(
 	unsigned short* actor,
 	unsigned int requested_count,
 	unsigned int* filter_flags,
@@ -1470,7 +1470,7 @@ int ai_SelectRankedCandidates(
 
 /* ADDRESS: GOLDDETL 0x00493ea0 */
 /* ADDRESS: GOLDDE 0x004a5a30 */
-int gm_FindEntityCandidate(
+int amt_SelectPlayerFilteredCsh(
 	unsigned short* actor,
 	int queryFlags,
 	unsigned int excludedCount,
@@ -1517,7 +1517,7 @@ int gm_FindEntityCandidate(
 /* ADDRESS: GOLDDE 0x004a5b50 */
 /* ADDRESS: GOLDTL 0x004a55c0 */
 /* ADDRESS: GOLDDETL 0x00493fc0 */
-unsigned int gm_FindEntityCandidatesInRange(
+unsigned int amt_SelectPlayer(
 	unsigned short* actor,
 	unsigned int requestedCount,
 	unsigned int* queryFlags,
@@ -1587,7 +1587,7 @@ unsigned int gm_FindEntityCandidatesInRange(
 /* ADDRESS: GOLDTL 0x004a57a0 */
 /* ADDRESS: GOLDDETL 0x004941a0 */
 /* ADDRESS: GOLDDE 0x004a5d30 */
-unsigned int gm_FindFilteredEntity(
+unsigned int amt_SelectPlayerFiltered(
 	unsigned short* entity,
 	int filterFlags,
 	int excludeCount,
@@ -1655,7 +1655,7 @@ unsigned int gm_FindFilteredEntity(
 /* ADDRESS: GOLDTL 0x004a5960 */
 /* ADDRESS: GOLDDETL 0x00494360 */
 /* ADDRESS: GOLDDE 0x004a5ef0 */
-unsigned int gm_FindSimilarEntities(
+unsigned int amt_SelectPlayerWerbung(
 	unsigned short* e,
 	unsigned int max,
 	int flagsOrRank,
@@ -1809,7 +1809,7 @@ unsigned int ai_CollectEligibleEntities(
 /* ADDRESS: GOLDDETL 0x00494860 */
 /* ADDRESS: GOLD 0x004a63f0 */
 /* ADDRESS: GOLDDE 0x004a63f0 */
-int ai_FindEntityInFavorRange(
+int amt_SelectBuilding(
 	unsigned short* entity,
 	int kind,
 	int filterLo,

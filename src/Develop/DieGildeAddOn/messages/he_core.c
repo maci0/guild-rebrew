@@ -2870,7 +2870,7 @@ void he_RunMissionCheck(char* u)
 	case 0:
 		if (((rec24*) gm_mission_Storage.gm_MissionJobs)[i].f20 == 0 &&
 			(unsigned short) gm_ClockTimestampNow.b < 0x16 &&
-			gm_CheckMissionCondition((struct Cmd*) &((rec24*) gm_mission_Storage.gm_MissionJobs)[i]) != 0) {
+			mis_CheckSuccess((struct Cmd*) &((rec24*) gm_mission_Storage.gm_MissionJobs)[i]) != 0) {
 			((rec24*) gm_mission_Storage.gm_MissionJobs)[i].f20 = 1;
 			gm_AddTime((pos14_7f4c00*) (u + 0x52), 0, 1, 0);
 			((HE_ACTION_RECORD*) u)->action_state = 1;

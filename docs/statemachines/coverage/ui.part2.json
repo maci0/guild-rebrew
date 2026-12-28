@@ -100,7 +100,7 @@
     "machine": "ui-d2-action-0x35-dialog"
   },
   {
-    "functions": ["d2_RunActiveHistoryMissionDialog"],
+    "functions": ["mis_ShowMasterCooperative"],
     "verdict": "machine",
     "machine": "ui-d2-active-history-mission-dialog"
   },

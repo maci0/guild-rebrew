@@ -97,7 +97,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "Slots 0..5: ai_SelectRankedCandidates(mask 0xf00500, gm_RandomMod(0x20)+10) finds a target."
+      "doc": "Slots 0..5: amt_SelectPlayerCsh(mask 0xf00500, gm_RandomMod(0x20)+10) finds a target."
     },
     {
       "name": "favor_found",
@@ -343,7 +343,7 @@
         "ret = 0x48"
       ],
       "calls": [
-        "ai_SelectRankedCandidates",
+        "amt_SelectPlayerCsh",
         "gm_RandomMod"
       ],
       "returns": "0x48",
@@ -355,7 +355,7 @@
       "to": "rejected",
       "guard": "idx < 6",
       "returns": "0",
-      "src": "ai_StartAlchemistryItems:115",
+      "src": "ai_StartAlchemistryItems:114",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -368,11 +368,11 @@
         "ret = 0x48"
       ],
       "calls": [
-        "ai_FindEntityInFavorRange",
+        "amt_SelectBuilding",
         "gm_RandomMod"
       ],
       "returns": "0x48",
-      "src": "ai_StartAlchemistryItems:100",
+      "src": "ai_StartAlchemistryItems:99",
       "doc": "Object 0x2bd is used on a building: that of the feud target, or one found through the favor filter."
     },
     {
@@ -380,7 +380,7 @@
       "to": "rejected",
       "guard": "idx == 6",
       "returns": "0",
-      "src": "ai_StartAlchemistryItems:106",
+      "src": "ai_StartAlchemistryItems:105",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -388,7 +388,7 @@
       "to": "rejected",
       "guard": "idx == 7 && x194 < 3",
       "returns": "0",
-      "src": "ai_StartAlchemistryItems:109",
+      "src": "ai_StartAlchemistryItems:108",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -400,7 +400,7 @@
         "ret = 0x48"
       ],
       "returns": "0x48",
-      "src": "ai_StartAlchemistryItems:111",
+      "src": "ai_StartAlchemistryItems:110",
       "doc": "The remaining objects need no target and are used."
     }
   ],

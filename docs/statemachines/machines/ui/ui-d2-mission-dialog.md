@@ -50,10 +50,10 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Not running |  | initial | The dialog is not on screen and the function has not been called. |  |
 | Scan gm_MissionJobs |  | choice | The game looks for the local player's mission job to learn which mission just ended. A found job is zeroed with memset (0x24 bytes). |  |
-| Briefing replay |  | choice | The finished mission's briefing is shown once more before the player decides how to go on. d2_ShowMissionSuccessCongrats(spec, (flags & ~9) \| 0x100) completes before the form is loaded. |  |
+| Briefing replay |  | choice | The finished mission's briefing is shown once more before the player decides how to go on. mis_ShowMissionOutro(spec, (flags & ~9) \| 0x100) completes before the form is loaded. |  |
 | Dialog loop |  | normal | The player sees the mission result dialog and must choose: take a follow-up mission, keep playing, or leave the game. Form special\mission, frame mask flags \| 0x80. d2_DialogButtonAction is reset to -1 before the loop. |  |
 | After loop |  | choice | The dialog window is gone and the game acts on the player's choice. d2_DestroyForm has run. |  |
-| Next mission started |  | final | A follow-up mission one level higher has been assigned and its description is shown to the player. gm_AllocRandomMissionJob(entity_id, level, 1), sys message 10 with x10 = 0, wait for the command, d2_ShowMissionSpecDialog. |  |
+| Next mission started |  | final | A follow-up mission one level higher has been assigned and its description is shown to the player. mis_GetRandMission(entity_id, level, 1), sys message 10 with x10 = 0, wait for the command, mis_ShowMission. |  |
 | Exit to game loop |  | final | The player quit, so the running game is left. main_ExitToGameLoop(flags). |  |
 | Closed |  | final | The player chose to keep playing; the dialog is gone and the current game goes on without a new mission. |  |
 
@@ -61,24 +61,24 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Scan gm_MissionJobs | The game opens the mission result dialog for the local player. | `level = -1`<br>`done = 0`<br>`cancel = 0`<br>`close_requested = 0`<br>`sysmsg_x10 = -1`<br>`outcome = 0` |  | `d2_RunMissionDialog:19` |
-| 1 | Scan gm_MissionJobs | automatic | `job_found` | Briefing replay | The player's mission job is found. Its level decides whether a follow-up mission can be offered, and the job entry is erased so it is not reported twice. | `level = spec_level + 1` | `gm_LookupMissionSpec` `memset` | `d2_RunMissionDialog:28` |
-| 2 | Scan gm_MissionJobs | automatic |  | Briefing replay | The player has no mission job, so no follow-up mission can be offered: the spec pointer stays 0 and level stays -1. |  |  | `d2_RunMissionDialog:25` |
-| 3 | Briefing replay | automatic |  | Dialog loop | The briefing is replayed, then the choice dialog appears. Text 0x1b94 is the heading 'Your assignment' with the player's name and the line that the assignment is completed. Texts 0x1b98 'Accept new assignment', 0x1b99 'Continue without assignment' and 0x1b9a 'End Game' label the three buttons (read from the game's text data, keys _M5_MASTER and _M5_SPIEL_ENDE). |  | `d2_ShowMissionSuccessCongrats` `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetForm` `io_Text` `d2_GetWindowListItem` | `d2_RunMissionDialog:35` |
-| 4 | Dialog loop | press-next | `level > -1 && level < 4` | Dialog loop | The player accepts a follow-up mission. The dialog closes and the new mission is set up after the loop. | `done = 1`<br>`close_requested = 1` |  | `d2_RunMissionDialog:49` |
-| 5 | Dialog loop | press-back |  | Dialog loop | The player keeps playing without a new mission. The server is told through system message 10 with x10 = 0; the field's exact meaning is unknown beyond 0 for go on and 1 for quit. Sets gm_SelectedMissionIndex to -1 and blocks on the command queue until the request has a status. | `sysmsg_x10 = 0`<br>`close_requested = 1` | `cm_RequestSysMessage` `cm_GetCommandStatus` `cm_StepCommandQueue` | `d2_RunMissionDialog:53` |
-| 6 | Dialog loop | press-quit |  | Dialog loop | The player leaves the game. The server is told through system message 10 with x10 = 1 and the game exits after the dialog closes. | `sysmsg_x10 = 1`<br>`cancel = 1`<br>`close_requested = 1` | `cm_RequestSysMessage` `cm_GetCommandStatus` `cm_StepCommandQueue` | `d2_RunMissionDialog:63` |
-| 7 | Dialog loop | frame | `close_requested` | After loop | A choice was made, so the dialog window is removed. |  | `d2_DestroyForm` | `d2_RunMissionDialog:75` |
-| 8 | Dialog loop | frame |  | Dialog loop | No button was pressed this frame; the dialog stays on screen. |  |  | `d2_RunMissionDialog:75` |
-| 9 | After loop | automatic | `done` | Next mission started | A random mission of the next level is allocated for the player, announced to the server and its description shown. | `sysmsg_x10 = 0`<br>`outcome = 2` | `gm_AllocRandomMissionJob` `cm_RequestSysMessage` `cm_StepCommandQueue` `d2_ShowMissionSpecDialog` | `d2_RunMissionDialog:77` |
-| 10 | After loop | automatic | `cancel` | Exit to game loop | The player chose to quit, so control returns to the outer game loop. | `outcome = 3` | `main_ExitToGameLoop` | `d2_RunMissionDialog:88` |
-| 11 | After loop | automatic |  | Closed | The player chose to keep playing; the function returns to the running game. | `outcome = 1` |  | `d2_RunMissionDialog:91` |
+| 0 | Not running | enter |  | Scan gm_MissionJobs | The game opens the mission result dialog for the local player. | `level = -1`<br>`done = 0`<br>`cancel = 0`<br>`close_requested = 0`<br>`sysmsg_x10 = -1`<br>`outcome = 0` |  | `mis_ShowMasterNoncooperative:19` |
+| 1 | Scan gm_MissionJobs | automatic | `job_found` | Briefing replay | The player's mission job is found. Its level decides whether a follow-up mission can be offered, and the job entry is erased so it is not reported twice. | `level = spec_level + 1` | `gm_LookupMissionSpec` `memset` | `mis_ShowMasterNoncooperative:28` |
+| 2 | Scan gm_MissionJobs | automatic |  | Briefing replay | The player has no mission job, so no follow-up mission can be offered: the spec pointer stays 0 and level stays -1. |  |  | `mis_ShowMasterNoncooperative:25` |
+| 3 | Briefing replay | automatic |  | Dialog loop | The briefing is replayed, then the choice dialog appears. Text 0x1b94 is the heading 'Your assignment' with the player's name and the line that the assignment is completed. Texts 0x1b98 'Accept new assignment', 0x1b99 'Continue without assignment' and 0x1b9a 'End Game' label the three buttons (read from the game's text data, keys _M5_MASTER and _M5_SPIEL_ENDE). |  | `mis_ShowMissionOutro` `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetForm` `io_Text` `d2_GetWindowListItem` | `mis_ShowMasterNoncooperative:35` |
+| 4 | Dialog loop | press-next | `level > -1 && level < 4` | Dialog loop | The player accepts a follow-up mission. The dialog closes and the new mission is set up after the loop. | `done = 1`<br>`close_requested = 1` |  | `mis_ShowMasterNoncooperative:49` |
+| 5 | Dialog loop | press-back |  | Dialog loop | The player keeps playing without a new mission. The server is told through system message 10 with x10 = 0; the field's exact meaning is unknown beyond 0 for go on and 1 for quit. Sets gm_SelectedMissionIndex to -1 and blocks on the command queue until the request has a status. | `sysmsg_x10 = 0`<br>`close_requested = 1` | `cm_RequestSysMessage` `cm_GetCommandStatus` `cm_StepCommandQueue` | `mis_ShowMasterNoncooperative:53` |
+| 6 | Dialog loop | press-quit |  | Dialog loop | The player leaves the game. The server is told through system message 10 with x10 = 1 and the game exits after the dialog closes. | `sysmsg_x10 = 1`<br>`cancel = 1`<br>`close_requested = 1` | `cm_RequestSysMessage` `cm_GetCommandStatus` `cm_StepCommandQueue` | `mis_ShowMasterNoncooperative:63` |
+| 7 | Dialog loop | frame | `close_requested` | After loop | A choice was made, so the dialog window is removed. |  | `d2_DestroyForm` | `mis_ShowMasterNoncooperative:75` |
+| 8 | Dialog loop | frame |  | Dialog loop | No button was pressed this frame; the dialog stays on screen. |  |  | `mis_ShowMasterNoncooperative:75` |
+| 9 | After loop | automatic | `done` | Next mission started | A random mission of the next level is allocated for the player, announced to the server and its description shown. | `sysmsg_x10 = 0`<br>`outcome = 2` | `mis_GetRandMission` `cm_RequestSysMessage` `cm_StepCommandQueue` `mis_ShowMission` | `mis_ShowMasterNoncooperative:77` |
+| 10 | After loop | automatic | `cancel` | Exit to game loop | The player chose to quit, so control returns to the outer game loop. | `outcome = 3` | `main_ExitToGameLoop` | `mis_ShowMasterNoncooperative:88` |
+| 11 | After loop | automatic |  | Closed | The player chose to keep playing; the function returns to the running game. | `outcome = 1` |  | `mis_ShowMasterNoncooperative:91` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `enter` | d2_RunMissionDialog(flags) | The game calls the function and the screen or dialog opens. |
+| `enter` | mis_ShowMasterNoncooperative(flags) | The game calls the function and the screen or dialog opens. |
 | `press-next` | 0x1b98 'Accept new assignment' pressed | The player presses the follow-up mission button. It only exists while the finished mission's level allows another one. d2_CurrentElementId equals b_ok. |
 | `press-back` | 0x1b99 'Continue without assignment' pressed | The player presses the button that returns to the running game. d2_CurrentElementId equals b_back. |
 | `press-quit` | 0x1b9a 'End Game' pressed | The player presses the button that ends the game. d2_CurrentElementId equals b_quit. |
@@ -95,17 +95,17 @@ stateDiagram-v2
 | `done` | internal | bool | 0 |  | Next mission was chosen. |
 | `cancel` | internal | bool | 0 |  | Quit was chosen. |
 | `sysmsg_x10` | output | int | -1 | 0 = 0, 1 = 1, -1 = none sent | Field x10 of the last cm_RequestSysMessage(10) request. |
-| `outcome` | output | int | 0 | 0 = none, 1 = plain return, 2 = gm_AllocRandomMissionJob and d2_ShowMissionSpecDialog, 3 = main_ExitToGameLoop | What ran after the loop. |
+| `outcome` | output | int | 0 | 0 = none, 1 = plain return, 2 = mis_GetRandMission and mis_ShowMission, 3 = main_ExitToGameLoop | What ran after the loop. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunMissionDialog` | C source | EXACT | GOLDTL `0x004b5df0` | [`gm_mission.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_mission.c) |
+| `mis_ShowMasterNoncooperative` | C source | EXACT | GOLDTL `0x004b5df0` | [`gm_mission.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_mission.c) |
 
 ## Notes
 
-- When no job is found the code still calls d2_ShowMissionSuccessCongrats with a null spec.
+- When no job is found the code still calls mis_ShowMissionOutro with a null spec.
 - b_ok starts at -1 and is only assigned when level is 0 to 3, so the next mission button cannot match otherwise.
 - Addresses: GOLD 0x004b5c20, GOLDDE 0x004b5c20, GOLDTL 0x004b5df0 and GOLDDETL 0x004a4080, 711 bytes each.
 - The exit condition of main_RunFrameLoop is modeled as d2_DialogCloseRequested being set. The loop can also end for reasons inside main_RunFrameLoop that this file does not show.

@@ -89,7 +89,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_FindFilteredEntity(owner slot +8, 0x700408, 4, +0xc8, 0, 100.0) found a person: a random walk over all 0x300 entity slots for one that matches filter 0x700408 relative to the owner (or the current ai_FeudTargetEntity if it matches), skipping the first four ids already in the list at +0xc8. Position plays no part; the favor range 0 to 100 sets no limit."
+      "doc": "amt_SelectPlayerFiltered(owner slot +8, 0x700408, 4, +0xc8, 0, 100.0) found a person: a random walk over all 0x300 entity slots for one that matches filter 0x700408 relative to the owner (or the current ai_FeudTargetEntity if it matches), skipping the first four ids already in the list at +0xc8. Position plays no part; the favor range 0 to 100 sets no limit."
     },
     {
       "name": "victim_can_pay",
@@ -190,7 +190,7 @@
       "id": "s2",
       "label": "2 Arrive and demand payment",
       "value": "2",
-      "doc": "The actor walks to the building. On arrival one person matching the pact filter is chosen from anywhere in the game (gm_FindFilteredEntity does not look at positions) and the pact payment is demanded."
+      "doc": "The actor walks to the building. On arrival one person matching the pact filter is chosen from anywhere in the game (amt_SelectPlayerFiltered does not look at positions) and the pact payment is demanded."
     },
     {
       "id": "next-target",
@@ -437,7 +437,7 @@
       "event": "tick",
       "guard": "!victim_found",
       "calls": [
-        "gm_FindFilteredEntity"
+        "amt_SelectPlayerFiltered"
       ],
       "src": "0x00579054",
       "doc": "No further person matching the pact filter was found, so the round is ended early."

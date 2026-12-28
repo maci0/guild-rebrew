@@ -169,7 +169,7 @@ int msg_RevengeWarning(void*, void*);
 void* msg_RevengeWar(void*, void*);
 void msg_RevengePeace(void*, void*);
 int cm_RequestAssignWorker(int player, char assignment_flag, int role_id, int worker_kind);
-void ai_BuildActionCandidates(AI_TURN_ENTITY* subjectArg);
+void amt_GenTargets4Plr(AI_TURN_ENTITY* subjectArg);
 int gm_GetElapsedMinutes(GAME_TIMESTAMP* a, GAME_TIMESTAMP* b);
 void ai_RepairMeisterObjects(char* e);
 #endif
@@ -701,7 +701,7 @@ void ai_UpdateEntityTurn(AI_TURN_ENTITY* entity)
 		return;
 	}
 	ai_FeudTargetEntity = (char*) ai_UpdateEntityFeud(entity);
-	ai_BuildActionCandidates(entity);
+	amt_GenTargets4Plr(entity);
 	state = *(unsigned char*) ((char*) entity + 0x132);
 	if (!*(unsigned char*) ((char*) entity + 0x1b1) && ai_SelectEntityMethod(*(unsigned short*) ((char*) entity))) {
 		if (*(unsigned char*) ((char*) entity + 0x132) != state ||

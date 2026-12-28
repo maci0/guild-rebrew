@@ -4,7 +4,7 @@ Generated from [`data/ai/ai-start-betrieb-upgraden.json`](../../data/ai/ai-start
 
 [Atlas](../../README.md) / [ai](README.md) / [All systems of the game](../app/game-systems.md) / [Computer players overview](ai-overview.md) / [AI decision: choose and run one method](ai-decision-cycle.md)
 
-Pick callback of computer player method 0x15: upgrade a workshop (Betrieb) with money. It finds an own building through the favor filter, asks ai_FindMissingBuildingUpgrade for a missing upgrade and delegates the purchase to a sub-method.
+Pick callback of computer player method 0x15: upgrade a workshop (Betrieb) with money. It finds an own building through the favor filter, asks amt_GetUpgrade for a missing upgrade and delegates the purchase to a sub-method.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ai-start-betrieb-upgraden)
 
@@ -70,10 +70,10 @@ stateDiagram-v2
 | 4 | Top-level, not kind 3? | automatic |  | Incoming request empty? | This test is passed and the evaluation moves on to the next question. |  |  | `am_PssblUpgradeBetriebCredits:12` |
 | 5 | Incoming request empty? | automatic | `out1_kind != 0` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `am_PssblUpgradeBetriebCredits:15` |
 | 6 | Incoming request empty? | automatic |  | Building found? | This test is passed and the evaluation moves on to the next question. |  |  | `am_PssblUpgradeBetriebCredits:15` |
-| 7 | Building found? | automatic | `!building_found` | Rejected (returns 0) | The actor does not own the building this action needs. | returns `0` | `ai_FindEntityInFavorRange` | `am_PssblUpgradeBetriebCredits:25` |
-| 8 | Building found? | automatic |  | Missing upgrade? | This test is passed and the evaluation moves on to the next question. |  | `ai_FindEntityInFavorRange` | `am_PssblUpgradeBetriebCredits:25` |
-| 9 | Missing upgrade? | automatic | `!upgrade_found` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_ResolveEntityById` `ai_FindMissingBuildingUpgrade` | `am_PssblUpgradeBetriebCredits:30` |
-| 10 | Missing upgrade? | automatic |  | Build request | An upgrade is missing. A purchase request for it is built. |  | `gm_ResolveEntityById` `ai_FindMissingBuildingUpgrade` | `am_PssblUpgradeBetriebCredits:33` |
+| 7 | Building found? | automatic | `!building_found` | Rejected (returns 0) | The actor does not own the building this action needs. | returns `0` | `amt_SelectBuilding` | `am_PssblUpgradeBetriebCredits:25` |
+| 8 | Building found? | automatic |  | Missing upgrade? | This test is passed and the evaluation moves on to the next question. |  | `amt_SelectBuilding` | `am_PssblUpgradeBetriebCredits:25` |
+| 9 | Missing upgrade? | automatic | `!upgrade_found` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_ResolveEntityById` `amt_GetUpgrade` | `am_PssblUpgradeBetriebCredits:30` |
+| 10 | Missing upgrade? | automatic |  | Build request | An upgrade is missing. A purchase request for it is built. |  | `gm_ResolveEntityById` `amt_GetUpgrade` | `am_PssblUpgradeBetriebCredits:33` |
 | 11 | Build request | automatic | `container != -1` | Delegate purchase | The item belongs into a known container of the building, so the request names that container. | `target_type = 1` |  | `am_PssblUpgradeBetriebCredits:38` |
 | 12 | Build request | automatic |  | Delegate purchase | The missing item has no container, so the request names the building itself (type 4, building id). | `target_type = 4` |  | `am_PssblUpgradeBetriebCredits:44` |
 | 13 | Delegate purchase | automatic | `sub_ret != 0` | Selected (returns sub-method id) | Another method can provide the prerequisite. That method and its request records are returned in place of this one. | `ret = sub_ret` | `ai_SelectBestMethod` | `am_PssblUpgradeBetriebCredits:53` |
@@ -92,9 +92,9 @@ stateDiagram-v2
 | `action_kind` | input | int | 0 |  | First argument (parent method id). Must be 0. |
 | `kind3` | input | bool | 0 |  | entity+2 == 3. |
 | `out1_kind` | input | int | 0 |  | Type byte of the incoming first record. Must be 0. |
-| `building_found` | input | bool | 1 |  | ai_FindEntityInFavorRange(kind 4, filter 0xa07d7bb0/1, 0..100) finds a building. |
-| `upgrade_found` | input | bool | 1 |  | ai_FindMissingBuildingUpgrade returns nonzero. |
-| `container` | input | int | -1 |  | Container id from ai_FindMissingBuildingUpgrade. -1 means none. |
+| `building_found` | input | bool | 1 |  | amt_SelectBuilding(kind 4, filter 0xa07d7bb0/1, 0..100) finds a building. |
+| `upgrade_found` | input | bool | 1 |  | amt_GetUpgrade returns nonzero. |
+| `container` | input | int | -1 |  | Container id from amt_GetUpgrade. -1 means none. |
 | `sub_ret` | input | int | 11 |  | Return value of ai_SelectBestMethod(0x15, entity, 1, ...). |
 | `target_type` | output | int | 0 |  | Type of the second request record: 1 = container id, 4 = building id. |
 | `ret` | output | int | 0 |  | Return value of am_PssblUpgradeBetriebCredits. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |

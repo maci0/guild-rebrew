@@ -148,7 +148,7 @@
       "id": "t10",
       "label": "10 end mission entity",
       "value": "10",
-      "doc": "Accepted only when the id equals gm_ActiveMissionEntityId. Resets it to -1. +0x21 == 1 sets main_ExitGameLoopFlag. Mode byte 5 calls gm_SetFirstMissionJob."
+      "doc": "Accepted only when the id equals gm_ActiveMissionEntityId. Resets it to -1. +0x21 == 1 sets main_ExitGameLoopFlag. Mode byte 5 calls mis_SetCooperativeMission."
     },
     {
       "id": "t11",
@@ -436,7 +436,7 @@
         "status = 1"
       ],
       "calls": [
-        "gm_SetFirstMissionJob"
+        "mis_SetCooperativeMission"
       ],
       "src": "0x004c975c",
       "doc": "The active mission ends. It can also end the running game."

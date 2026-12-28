@@ -829,7 +829,7 @@ CUTSCENE_RECORD* cut_FindCutsceneById(int);
 int gm_GetBuildingTechEffect(void*, int, int);
 int cut_GetBuildingCombatType(char*);
 void* cm_GetCommandResult(int);
-int gm_IncrementMissionActionCount(char* entity_id, int kind);
+int mis_Notify(char* entity_id, int kind);
 int srv_GetEntityOfficeSlot(unsigned char*, void*, void*);
 void amt_AdjustOfficeHoldersFavor(unsigned char*, int, int);
 
@@ -838,7 +838,7 @@ void sb_PlayByName(char*, char*, int, int, int, int, int);
 int d2_BuildPersonStatusDesc(DUELL_PERSON_SLOT*);
 int gm_AdvanceGameTime(char* clock, int unused, int hours, int minutes, int seconds);
 int cm_RequestAssignWorker(void* player, char assignment_flag, int role_id, int worker_kind);
-int ai_FindEntityInFavorRange(
+int amt_SelectBuilding(
 	unsigned short* entity,
 	int kind,
 	int filterLo,
@@ -887,7 +887,7 @@ void d3t_SetObject(void*, float*, float*, int, int);
 void msx_StartMusicIfAllowed(char* name);
 void gm_RankPlayers(int*, char*);
 int gm_AmountToUnits(int, unsigned char);
-unsigned int gm_FindEntityCandidatesInRange(
+unsigned int amt_SelectPlayer(
 	unsigned short* actor,
 	unsigned int requestedCount,
 	unsigned int* queryFlags,
@@ -3944,7 +3944,7 @@ void he_StartDuellChallenge(char* t)
 			cm_RequestClearEvidenceLink(ids[pick[i]], firstEntity->entity_id.s32, 0);
 		}
 		if (firstEntity->entity_state.c == 6) {
-			gm_IncrementMissionActionCount((char*) firstEntity, 0xb);
+			mis_Notify((char*) firstEntity, 0xb);
 		}
 	}
 	cm_RequestChangeBits(firstEntity->entity_id.s32, 0x1c8, 4, 0x100, 0);
@@ -4618,7 +4618,7 @@ void he_RunEvent053(int a)
 		p = q - 2;
 		if (*(unsigned short*) p != 0xffff && *(unsigned char*) (p + 8) >= 2 && (p[2] == 6 || p[2] == 7 || p[2] == 5)) {
 			if (((int (*)(unsigned short*, int, HE_FAVOR_FILTER, int, float, int*))
-					 ai_FindEntityInFavorRange)((unsigned short*) p, 4, f, 0, 100.0f, &found)) {
+					 amt_SelectBuilding)((unsigned short*) p, 4, f, 0, 100.0f, &found)) {
 				gm_ResolveEntityById((void**) &id, 0, 0, found);
 			}
 			if (p[2] == 6 || p[2] == 7) {
@@ -9893,7 +9893,7 @@ int he_TryDispatchNpcAction(char* s, int n, int m)
 		flt[0] = 0x402c20;
 		flt[1] = 0x20a0;
 	}
-	if (gm_FindEntityCandidatesInRange(
+	if (amt_SelectPlayer(
 			(unsigned short*) &(
 				(struct house_he_TryDispatchNpcAction*) ((char*) spiel_ActorSlots.gm_EntitySlotTable)
 			)[gm_LocalPlayerSlot],
@@ -9903,7 +9903,7 @@ int he_TryDispatchNpcAction(char* s, int n, int m)
 			100.0f,
 			(unsigned short*) &x
 		) == 0 &&
-		gm_FindEntityCandidatesInRange(
+		amt_SelectPlayer(
 			(unsigned short*) &(
 				(struct house_he_TryDispatchNpcAction*) ((char*) spiel_ActorSlots.gm_EntitySlotTable)
 			)[gm_LocalPlayerSlot],
@@ -9922,7 +9922,7 @@ int he_TryDispatchNpcAction(char* s, int n, int m)
 		tgt = *(int*) (h->who + 1);
 	}
 	else {
-		if (((int (*)(struct house_he_TryDispatchNpcAction*, int, F8, int, float, int*)) ai_FindEntityInFavorRange)(
+		if (((int (*)(struct house_he_TryDispatchNpcAction*, int, F8, int, float, int*)) amt_SelectBuilding)(
 				&(
 					(struct house_he_TryDispatchNpcAction*) ((char*) spiel_ActorSlots.gm_EntitySlotTable)
 				)[gm_LocalPlayerSlot],

@@ -68,7 +68,7 @@ stateDiagram-v2
 | 5 | Hire missing Meisters | automatic |  | Alive? | For each unmanned workshop a Meister is requested with the two prototype values at +0x230 and +0x223. The log line '%s stellt Meister fuer '%s' ein' (hires a Meister for) is formatted but not shown. | `hired = unmanned` | `gm_GetBuildingTypeCategory` `cm_RequestAssignWorker` | `ai_UpdateEntityTurn:56` |
 | 6 | Alive? | automatic | `health <= 0` | Not this entity's turn | The character is dead, so it feuds with nobody and plans no deed. Missing masters were still requested before. |  |  | `ai_UpdateEntityTurn:72` |
 | 7 | Alive? | automatic |  | Update feud target | The entity lives and reviews its feud. |  | `ai_UpdateEntityFeud` | `ai_UpdateEntityTurn:74` |
-| 8 | Update feud target | automatic |  | Select a method | With the feud target known the action candidates are rebuilt. |  | `ai_BuildActionCandidates` | `ai_UpdateEntityTurn:75` |
+| 8 | Update feud target | automatic |  | Select a method | With the feud target known the action candidates are rebuilt. |  | `amt_GenTargets4Plr` | `ai_UpdateEntityTurn:75` |
 | 9 | Select a method | automatic | `busy != 0` | Not this entity's turn | The entity is busy with something, so no method is scored at all. The feud global is cleared. |  |  | `ai_UpdateEntityTurn:77` |
 | 10 | Select a method | automatic | `picked == 0` | Not this entity's turn | No method is worth doing. The feud global is cleared. |  | `ai_SelectEntityMethod` | `ai_UpdateEntityTurn:77` |
 | 11 | Select a method | automatic |  | Run it now? | The character has found a deed worth doing. The last test is whether it differs from the deed of the turn before. |  | `ai_SelectEntityMethod` | `ai_UpdateEntityTurn:78` |

@@ -73,7 +73,7 @@ stateDiagram-v2
 | 1 | Returns 0 | call |  | Mode | The routine is called and its outputs are reset. | `ret = 0`<br>`tier = -1`<br>`threshold = 0`<br>`n = role_level / 3 + 2` |  | `ai_StartSecretRoom:33` |
 | 2 | Returns 1 | call |  | Mode | The routine is called and its outputs are reset. | `ret = 0`<br>`tier = -1`<br>`threshold = 0`<br>`n = role_level / 3 + 2` |  | `ai_StartSecretRoom:33` |
 | 3 | Mode | automatic | `mode == 3` | Mode 3: tier from stock value | The secret plan is aimed at nobody in particular. Mode 3 is priced only from the actor's own wealth and stock value. |  | `gm_CalcPersonWealth` `gm_SumQueryEntryValues` | `ai_SetupSecretRoomMode3:9` |
-| 4 | Mode | automatic | `!target_found` | Returns 0 | No disliked rival exists for a targeted secret room action. | returns `0` | `ai_SelectRankedCandidates` `gm_RandomMod` | `ai_SetupSecretRoomMode1:12` |
+| 4 | Mode | automatic | `!target_found` | Returns 0 | No disliked rival exists for a targeted secret room action. | returns `0` | `amt_SelectPlayerCsh` `gm_RandomMod` | `ai_SetupSecretRoomMode1:12` |
 | 5 | Mode | automatic | `mode == 1` | Mode 1: tier from action points | The secret plan is aimed at a disliked rival; a higher office costs more. Mode 1 is paid from the actor's action points (+0x194). |  | `amt_GetRoleLevel` | `ai_SetupSecretRoomMode1:15` |
 | 6 | Mode | automatic |  | Mode 2: tier from action points | The secret plan is aimed at a disliked rival and costs more when the two are rich. In mode 2 the price depends on the target's office level and on both parties' wealth. |  | `amt_GetRoleLevel` | `ai_SetupSecretRoomMode2:21` |
 | 7 | Mode 1: tier from action points | automatic | `x194 >= n + 8` | Returns 1 | The actor can pay the highest tier (tier 2). | `tier = 2`<br>`threshold = n + 8`<br>`ret = 1`<br>returns `1` |  | `ai_SetupSecretRoomMode1:20` |
@@ -104,7 +104,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `mode` | input | int | 1 | 1..3 | Which routine is called. |
-| `target_found` | input | bool | 1 |  | Modes 1 and 2: ai_SelectRankedCandidates(mask 0xf00500) finds a target. Threshold is gm_RandomMod(0x20)+25 in mode 1 and +32 in mode 2. |
+| `target_found` | input | bool | 1 |  | Modes 1 and 2: amt_SelectPlayerCsh(mask 0xf00500) finds a target. Threshold is gm_RandomMod(0x20)+25 in mode 1 and +32 in mode 2. |
 | `role_level` | input | int | 3 | 0.. | amt_GetRoleLevel(target.role_flags[1]). |
 | `x194` | input | int | 10 |  | Action points of the actor (field +0x194). |
 | `wealth` | input | int | 10000 |  | Mode 2: gm_CalcPersonWealth(actor) + gm_CalcPersonWealth(target). Mode 3: gm_CalcPersonWealth(actor). |

@@ -57,7 +57,7 @@ stateDiagram-v2
 | 0 | Not open | open |  | Checks | The player chooses a victim. | `ret = 0` | `sv_CompareSpielerAps` | `d2_RunEntfuehrungDialog:17` |
 | 1 | Checks | automatic | `!allowed` | Returned 0 without dialog | No target, too few action points, or the target is inside a building it owns; the function returns without a message. |  |  | `d2_RunEntfuehrungDialog:17` |
 | 2 | Checks | automatic | `protected` | Returned 0 without dialog | The target is protected; message 0x19ba with the target's name says so. |  | `sv_MessageBox` | `d2_RunEntfuehrungDialog:26` |
-| 3 | Checks | automatic | `!hideout` | Returned 0 without dialog | The target has no building at +0x170 and none is found within range 100, so there is nowhere to take the victim; the function returns without a message. |  | `ai_FindEntityInFavorRange` | `d2_RunEntfuehrungDialog:31` |
+| 3 | Checks | automatic | `!hideout` | Returned 0 without dialog | The target has no building at +0x170 and none is found within range 100, so there is nowhere to take the victim; the function returns without a message. |  | `amt_SelectBuilding` | `d2_RunEntfuehrungDialog:31` |
 | 4 | Checks | automatic |  | Confirmation shown | All checks passed, so the player is asked to confirm. |  | `gm_StartFilteredEntitySearch` `d2_LoadForm` | `d2_RunEntfuehrungDialog:43` |
 | 5 | Confirmation shown | click-confirm | `henchmen > 0` | Returned 1 | Message 0x3c goes out with the victim, the hideout and the henchmen. Crime type 0x1a is recorded. The close request is 3, which also ends the two enclosing frame loops. | `ret = 1` | `cm_SendCopyEntityData` `cm_RequestModifyHealth` `gm_TryRecordCrime` `d3snd_PlayWorkerOrderVoice` `sv_ClearObjectSelection` | `d2_RunEntfuehrungDialog:85` |
 | 6 | Confirmation shown | click-confirm |  | Confirmation shown | No henchman is available; a message box says so and the dialog stays. |  | `sv_MessageBox` | `d2_RunEntfuehrungDialog:81` |
@@ -79,7 +79,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `allowed` | input | bool | 1 |  | A target exists, sv_CompareSpielerAps(player, 3) passes and the target is not inside a building it owns. |
 | `protected` | input | bool | 0 |  | Target byte +0x1b1 is nonzero. |
-| `hideout` | input | bool | 1 |  | Target field +0x170 is set or ai_FindEntityInFavorRange finds a building. |
+| `hideout` | input | bool | 1 |  | Target field +0x170 is set or amt_SelectBuilding finds a building. |
 | `henchmen` | input | int | 1 | 0..8 | Persons with the selection mark (entity byte +0x188) set, scanned over all 768 slots; their ids fill the message slots from +0x38. |
 | `ret` | output | int | 0 |  | Return value: 1 when the kidnapping was ordered. |
 

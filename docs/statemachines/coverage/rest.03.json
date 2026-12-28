@@ -274,16 +274,16 @@
     "reason": "Yearly aging of a person: halves every affliction level packed in +0x2c, applies the dying or age health loss, kills the person at zero health and otherwise raises the age at +0xa."
   },
   {
-    "functions": ["gm_AllocMissionJob"],
+    "functions": ["mis_CreateMission"],
     "verdict": "part-of",
     "machine": "action-mission-check",
     "reason": "Fills the first free entry of the 128 mission jobs in gm_MissionJobs (slot 0 when mission index 5 is selected) with mission and entity id and a cleared sync timer, the job that action kind 0x4c later polls."
   },
   {
-    "functions": ["gm_AllocRandomMissionJob"],
+    "functions": ["mis_GetRandMission"],
     "verdict": "part-of",
     "machine": "action-mission-check",
-    "reason": "Picks a random mission entry and allocates a mission job for it through gm_AllocMissionJob."
+    "reason": "Picks a random mission entry and allocates a mission job for it through mis_CreateMission."
   },
   {
     "functions": ["gm_AlwaysAllowSpecialObjectUse"],
@@ -513,7 +513,7 @@
     "reason": "GOLDTL card hand test with no caller in the C sources: a flush that is also a high straight."
   },
   {
-    "functions": ["gm_CheckCityStatThresholds"],
+    "functions": ["mis_ChkAnarchie"],
     "verdict": "part-of",
     "machine": "mission-condition-check",
     "reason": "Mission condition test: true when the city stats summary is at most 0.1 and stats 1, 2 and 3 are each at least 0.3."
@@ -531,7 +531,7 @@
     "reason": "When the hit duelist's health ratio is below 0.2, spawns blood, makes him sink to the ground, clears his scene kind and sets cut_DuelFinishedFlag, which ends the duel."
   },
   {
-    "functions": ["gm_CheckEconomyCandidateLimit"],
+    "functions": ["mis_ChkExitus"],
     "verdict": "part-of",
     "machine": "mission-condition-check",
     "reason": "Mission condition helper: from game time 10 on, filters the candidate count with limit mode 0 or 1 depending on whether the spec value is below city stat 6."
@@ -679,7 +679,7 @@
     "reason": "GOLDTL helper with no caller in the C sources: counts the cards of a hand that share the suit of its first (or third) card."
   },
   {
-    "functions": ["gm_CountMissionEntriesByKey"],
+    "functions": ["mis_CountMissionsOfLevel"],
     "verdict": "stateless",
     "reason": "Counts the mission specs with the given key 0 to 5, or returns -1 for another key."
   },
@@ -801,7 +801,7 @@
     "reason": "Returns the entity's first inventory item with a weapon spec, or none when that weapon is of class 1 or 2 and its ammunition count at +0x20 is used up."
   },
   {
-    "functions": ["gm_FindEntityCandidate"],
+    "functions": ["amt_SelectPlayerFilteredCsh"],
     "verdict": "part-of",
     "machine": "ai-action-candidates",
     "reason": "Picks a target for the AI: the current feud target if it passes the filter, else the first entry of the scored candidate ring whose score lies within the given range and passes gm_MatchesTargetFilter."
@@ -840,7 +840,7 @@
     "reason": "For a live, idle, locally simulated entity, finds the tavern simulation table entry whose character id matches and whose seat id is set."
   },
   {
-    "functions": ["gm_FindMissionByEntityId"],
+    "functions": ["mis_FindActiveMission"],
     "verdict": "part-of",
     "machine": "mission-action-counter",
     "reason": "Returns the first used 0x24-byte mission job whose entity id equals query[1]."
@@ -858,7 +858,7 @@
     "reason": "Searches diamond rings of radius up to 0x40 around a tile for the first walkable map tile and writes its coordinates."
   },
   {
-    "functions": ["gm_FindNextMissionSpec"],
+    "functions": ["mis_IterateMissionsOfLevel"],
     "verdict": "stateless",
     "reason": "Walks the 0x1c-byte mission spec table and returns the first spec with the given key, or the next one after a previous spec, for the mission choice dialog."
   },
@@ -1066,7 +1066,7 @@
     "reason": "Returns the weapon spec of the unit's first weapon item, or spec 0 when it carries none."
   },
   {
-    "functions": ["gm_HasActiveMission"],
+    "functions": ["mis_MissionExists"],
     "verdict": "stateless",
     "reason": "Reports whether any used mission job carries the given key, for the player info dialog."
   },
@@ -1083,19 +1083,19 @@
     "reason": "Reports whether a placed special object with the given id is active (+0x21 set) and targets the given building at +0x25, checked by the production action."
   },
   {
-    "functions": ["gm_HasAllCategoryBuildings"],
+    "functions": ["mis_ChkMonopolUmland"],
     "verdict": "part-of",
     "machine": "mission-condition-check",
     "reason": "Mission test: if any of building groups 0xb, 0xc or 0xd is not fully owned it checks the candidate limit alone, else also requires the spec value at +0x14 to be at most 3."
   },
   {
-    "functions": ["gm_HasBuildingGroupMonopoly"],
+    "functions": ["mis_ChkMonopol_Handwerk"],
     "verdict": "part-of",
     "machine": "mission-condition-check",
     "reason": "Mission test: fails when any of building groups 0x15, 0x14, 0x12, 0x16, 8 or 9 is not fully owned, else compares the summed group values with the threshold at +0x14."
   },
   {
-    "functions": ["gm_HasEntityTypes13AndOptionalOwnership"],
+    "functions": ["mis_ChkMilitaerHerr"],
     "verdict": "part-of",
     "machine": "mission-condition-check",
     "reason": "Mission test: the owner must hold all buildings of group 0x13, and all of groups 4 and 0x10 where such buildings exist."
@@ -1124,7 +1124,7 @@
     "reason": "Mission test: the entity's cash in town currency units must reach the spec value at +0x14."
   },
   {
-    "functions": ["gm_CheckMissionSameFaithPercent"],
+    "functions": ["mis_ChkGlaube"],
     "verdict": "part-of",
     "machine": "mission-condition-check",
     "reason": "Mission test: the share of live persons whose byte +8 equals the entity's byte +0xc must reach the spec percentage at +0x14."
@@ -1133,28 +1133,28 @@
     "functions": ["gm_HasMissionOfficeWithinLimit"],
     "verdict": "part-of",
     "machine": "mission-condition-check",
-    "reason": "Mission test that calls gm_CheckMissionHoldDuration with whether the office class +0x166 equals spec[5] and the limit spec[6]. The C is declared void, but native GOLDTL 0x004b4830 (RELOC) returns straight after that call, so eax holds gm_CheckMissionHoldDuration's result, which gm_CheckMissionCondition uses as the condition."
+    "reason": "Mission test that calls mis_UpdateTime with whether the office class +0x166 equals spec[5] and the limit spec[6]. The C is declared void, but native GOLDTL 0x004b4830 (RELOC) returns straight after that call, so eax holds mis_UpdateTime's result, which mis_CheckSuccess uses as the condition."
   },
   {
-    "functions": ["gm_HasNoType5Owner"],
+    "functions": ["mis_ChkNPCGebs"],
     "verdict": "part-of",
     "machine": "mission-condition-check",
     "reason": "Mission test: true when no building is owned by a slot of kind 5."
   },
   {
-    "functions": ["gm_HasSkillThreshold"],
+    "functions": ["mis_ChkTalente"],
     "verdict": "part-of",
     "machine": "mission-condition-check",
     "reason": "Mission test: counts the five skills whose scaled value reaches the spec level at +0x18 and compares the count with +0x14."
   },
   {
-    "functions": ["gm_CheckMissionOwnsAllCrafts"],
+    "functions": ["mis_ChkMonopol"],
     "verdict": "part-of",
     "machine": "mission-condition-check",
     "reason": "Mission test: the owner must fully hold at least three buildings each of groups 0x15, 0x14 and 0x12."
   },
   {
-    "functions": ["gm_HasThreeType7Entities"],
+    "functions": ["mis_ChkGraf"],
     "verdict": "part-of",
     "machine": "mission-condition-check",
     "reason": "Mission test: after the rank candidate limit check, the owner must hold at least three entities of type 7."

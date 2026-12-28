@@ -181,7 +181,7 @@ int d2_GetControlValue(int);
 int sv_CompareSpielerWaehrung(char*, int, char);
 ENTITY_TABLE_ENTRY_d2_ShowCabinetSpyDialog* gm_GetEntityTableEntry(char*);
 void cm_RequestTransferCurrencyNoKill(int, int, char, int);
-int ai_FindEntityInFavorRange(unsigned short*, int, int, int, float, float, int*);
+int amt_SelectBuilding(unsigned short*, int, int, int, float, float, int*);
 int cm_SendCopyEntityData(void*);
 int main_RunFrameLoop(void*, int);
 void d3snd_PlaySoundEffect(int, int, char*, int);
@@ -329,7 +329,7 @@ void d2_ShowCabinetSpyDialog(char* building)
 					m.target_copy = target;
 					filter.mask = 0x7b4c4a0;
 					filter.b = 0;
-					((int (*)(unsigned short*, int, FAVOR_MASK_FILTER, int, float, int*)) ai_FindEntityInFavorRange)(
+					((int (*)(unsigned short*, int, FAVOR_MASK_FILTER, int, float, int*)) amt_SelectBuilding)(
 						(unsigned short*) &(
 							(ENTITY_RECORD_d2_ShowCabinetSpyDialog*) ((char*) spiel_ActorSlots.gm_EntitySlotTable)
 						)[gm_LocalPlayerSlot],
@@ -497,7 +497,7 @@ void d2_RunBeweiseFaelschenDialog(FORGE_BUILDING* building)
 								f.mask = 0x7b4c4a0;
 								f.b = 0;
 								((int (*)(unsigned short*, int, FAVOR_MASK_FILTER, int, float, int*))
-									 ai_FindEntityInFavorRange)(
+									 amt_SelectBuilding)(
 									(unsigned short*) (((char*) spiel_ActorSlots.gm_EntitySlotTable) +
 													   (unsigned int) gm_LocalPlayerSlot * 0x21c),
 									0,
@@ -653,7 +653,7 @@ void d2_RunSpyCabinetDialog(int building)
 							tmp = -1;
 							f.mask = 0x7b4c4a0;
 							f.b = 0;
-							((int (*)(unsigned short*, int, F8, int, float, int*)) ai_FindEntityInFavorRange)(
+							((int (*)(unsigned short*, int, F8, int, float, int*)) amt_SelectBuilding)(
 								(unsigned short*) (((char*) spiel_ActorSlots.gm_EntitySlotTable) +
 												   gm_LocalPlayerSlot * 0x21c),
 								0,
@@ -806,7 +806,7 @@ void d2_RunSchleichendeLaehmungDialog(int gebaeudeArg)
 							f.mask = 0x7b4c4a0;
 							f.b = 0;
 							((int (*)(KABINETT_ENTITY_SLOT* p, int kind, F8 f, int c, float r, int* out))
-								 ai_FindEntityInFavorRange)(
+								 amt_SelectBuilding)(
 								&(
 									(KABINETT_ENTITY_SLOT*) ((char*) spiel_ActorSlots.gm_EntitySlotTable)
 								)[gm_LocalPlayerSlot],

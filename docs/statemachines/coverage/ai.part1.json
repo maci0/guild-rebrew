@@ -1,6 +1,6 @@
 [
   {
-    "functions": ["ai_BuildActionCandidates"],
+    "functions": ["amt_GenTargets4Plr"],
     "verdict": "machine",
     "machine": "ai-action-candidates"
   },
@@ -73,7 +73,7 @@
     "machine": "ai-amt-action-dispatch"
   },
   {
-    "functions": ["ai_FindEntityInFavorRange"],
+    "functions": ["amt_SelectBuilding"],
     "verdict": "part-of",
     "machine": "ai-building-filter"
   },

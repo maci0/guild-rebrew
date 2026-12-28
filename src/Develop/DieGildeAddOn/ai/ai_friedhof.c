@@ -62,8 +62,8 @@ typedef struct Msg {
 unsigned short gm_RandomMod(int n);
 int gm_ff_Objekt(int, int, int, int, int);
 int he_StartHandlungSearch(int, int, int, int, int);
-int ai_SelectRankedCandidates(char* e, int a, int* p, float lo, float hi, unsigned short* out);
-int ai_FindEntityInFavorRange(
+int amt_SelectPlayerCsh(char* e, int a, int* p, float lo, float hi, unsigned short* out);
+int amt_SelectBuilding(
 	unsigned short* entity,
 	int kind,
 	int filterLo,
@@ -143,7 +143,7 @@ int ai_FindGraveyardTargets(char* e, BUILDING_RECORD* q, Blk24* b1, Blk24* b2)
 		return 0;
 	}
 	t = 0xf00500;
-	if (ai_SelectRankedCandidates(e, 1, &t, 0, gm_RandomMod(0x20) + 32.0f, &idx) == 0) {
+	if (amt_SelectPlayerCsh(e, 1, &t, 0, gm_RandomMod(0x20) + 32.0f, &idx) == 0) {
 		return 0;
 	}
 	p = ((char*) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[idx]);
@@ -163,7 +163,7 @@ int ai_FindGraveyardTargets(char* e, BUILDING_RECORD* q, Blk24* b1, Blk24* b2)
 			f.mask = 0x7b4c4a0;
 			f.b = 0;
 			((int (*)(char* p, int kind, F8 f, int c, float r, int* out))
-				 ai_FindEntityInFavorRange)(e, 0, f, 0, 100.0f, &found);
+				 amt_SelectBuilding)(e, 0, f, 0, 100.0f, &found);
 			if (found == -1) {
 				return 0;
 			}
@@ -228,12 +228,11 @@ int ai_PlanGraveyardAction0x90(char* actor, BUILDING_RECORD* building, char* req
 	target_entity_id = -1;
 	f.filterLo = 0xa07c43b4;
 	f.filterHi = 1;
-	if (ai_FeudTargetEntity == 0 ||
-		(((int (*)(char* p, int kind, ENTITY_FAVOR_FILTER f, int c, float r, int* out))
-			  ai_FindEntityInFavorRange)(ai_FeudTargetEntity, 4, f, 0, 100.0f, &target_entity_id),
-		 target_entity_id == -1)) {
+	if (ai_FeudTargetEntity == 0 || (((int (*)(char* p, int kind, ENTITY_FAVOR_FILTER f, int c, float r, int* out))
+										  amt_SelectBuilding)(ai_FeudTargetEntity, 4, f, 0, 100.0f, &target_entity_id),
+									 target_entity_id == -1)) {
 		if (!((int (*)(char* p, int kind, ENTITY_FAVOR_FILTER f, int c, float r, int* out))
-				  ai_FindEntityInFavorRange)(actor, 6, f, 0, (float) gm_RandomMod(0x20) + 19.0f, &target_entity_id)) {
+				  amt_SelectBuilding)(actor, 6, f, 0, (float) gm_RandomMod(0x20) + 19.0f, &target_entity_id)) {
 			return 0;
 		}
 	}
@@ -293,7 +292,7 @@ int ai_PlanHauchDesVerfalls(char* e, BUILDING_RECORD* q, Blk24* b1, Blk24* b2)
 		return 0;
 	}
 	t = 0xf00500;
-	if (ai_SelectRankedCandidates(e, 1, &t, 0, gm_RandomMod(0x20) + 32.0f, &idx) == 0) {
+	if (amt_SelectPlayerCsh(e, 1, &t, 0, gm_RandomMod(0x20) + 32.0f, &idx) == 0) {
 		return 0;
 	}
 	p = ((ENTITY_SLOT*) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[idx]);
@@ -317,7 +316,7 @@ int ai_PlanHauchDesVerfalls(char* e, BUILDING_RECORD* q, Blk24* b1, Blk24* b2)
 		f.mask = 0x7b4c4a0;
 		f.b = 0;
 		out = -1;
-		((int (*)(char* p, int kind, F8 f, int c, float r, int* out)) ai_FindEntityInFavorRange)(
+		((int (*)(char* p, int kind, F8 f, int c, float r, int* out)) amt_SelectBuilding)(
 			((char*) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[gm_LocalPlayerSlot]),
 			0,
 			f,
@@ -440,7 +439,7 @@ int ai_StartGraveyardOwner(int action, char* e, int busy, Blk24* o1, Blk24* o2)
 		return 0;
 	}
 	if (((int (*)(char* p, int kind, F8 f, int c, float r, int* out))
-			 ai_FindEntityInFavorRange)(e, 4, f, 0, 100.0f, &targetId) == 0) {
+			 amt_SelectBuilding)(e, 4, f, 0, 100.0f, &targetId) == 0) {
 		return 0;
 	}
 	gm_ResolveEntityById((void**) (&target), 0, 0, targetId);

@@ -105,12 +105,12 @@ void cm_SendCopyEntityData(char* msg);
 int amt_ExecGebaeudeBauen(int actor, char* building_spec, char* site_spec);
 OBJECT_INSTANCE* gm_ff_Objekt(int, int, int, int, int);
 unsigned short gm_RandomMod(int n);
-int ai_SelectRankedCandidates(char* e, int a, int* b, int c, float r, int* out);
+int amt_SelectPlayerCsh(char* e, int a, int* b, int c, float r, int* out);
 ENTITY_SLOT* gm_LookupEntityRecordById(int id);
 void cm_RequestTransferCurrencyNoKill(int, int, char, int);
 void gm_ModifyHealth(int, int);
 /* SIZE 0x8 */
-int ai_FindEntityInFavorRange(
+int amt_SelectBuilding(
 	unsigned short* entity,
 	int kind,
 	int filterLo,
@@ -366,7 +366,7 @@ int ai_PrepareSecretRoomAction0(char* actor, char* action_out, char* target_out)
 		return 0;
 	}
 	mask = 0xf00500;
-	if (ai_SelectRankedCandidates(actor, 1, &mask, 0, gm_RandomMod(0x20) + 25.0f, &idx) == 0) {
+	if (amt_SelectPlayerCsh(actor, 1, &mask, 0, gm_RandomMod(0x20) + 25.0f, &idx) == 0) {
 		return 0;
 	}
 	t = ((ENTITY_RECORD*) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[(unsigned short) idx]);
@@ -396,7 +396,7 @@ int ai_SetupSecretRoomMode1(char* e, char* action, char* target)
 	int k;
 
 	mask = 0xf00500;
-	if (ai_SelectRankedCandidates(e, 1, &mask, 0, gm_RandomMod(0x20) + 25.0f, &idx) == 0) {
+	if (amt_SelectPlayerCsh(e, 1, &mask, 0, gm_RandomMod(0x20) + 25.0f, &idx) == 0) {
 		return 0;
 	}
 	t = ((ENTITY_RECORD*) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[(unsigned short) idx]);
@@ -440,7 +440,7 @@ int ai_SetupSecretRoomMode2(char* actor, char* thresholdOut, char* resultOut)
 	mask = 0xf00500;
 	{
 		int idx;
-		if (ai_SelectRankedCandidates(actor, 1, &mask, 0, gm_RandomMod(0x20) + 32.0f, &idx) == 0) {
+		if (amt_SelectPlayerCsh(actor, 1, &mask, 0, gm_RandomMod(0x20) + 32.0f, &idx) == 0) {
 			return 0;
 		}
 		target = ((ENTITY_RECORD*) &(
@@ -589,7 +589,7 @@ int ai_RunSecretRoomDomizilAttack(char* actor, char* ctx, char* entry)
 		f.mask = 0x7b4c4a0;
 		f.b = 0;
 		((int (*)(char* p, int kind, F8 f, int c, float r, int* out))
-			 ai_FindEntityInFavorRange)((char*) p, 0, f, 0, 100.0f, &found);
+			 amt_SelectBuilding)((char*) p, 0, f, 0, 100.0f, &found);
 		((HE_MESSAGE_99*) msg)->f_58 = found;
 	}
 	cm_SendCopyEntityData(msg);
@@ -637,7 +637,7 @@ int ai_RunSecretRoomMode1(char* entity, char* request, char* params)
 		f.mask = 0x7b4c4a0;
 		f.b = 0;
 		((int (*)(char* p, int kind, F8 f, int c, float r, int* out))
-			 ai_FindEntityInFavorRange)((char*) p, 0, f, 0, 100.0f, &found);
+			 amt_SelectBuilding)((char*) p, 0, f, 0, 100.0f, &found);
 		((HE_MESSAGE_99*) msg)->f_58 = found;
 	}
 	cm_SendCopyEntityData(msg);
@@ -686,7 +686,7 @@ int ai_RunSecretRoomMode2(char* entity, char* request, char* params)
 		f.mask = 0x7b4c4a0;
 		f.b = 0;
 		((int (*)(char* p, int kind, F8 f, int c, float r, int* out))
-			 ai_FindEntityInFavorRange)((char*) p, 0, f, 0, 100.0f, &found);
+			 amt_SelectBuilding)((char*) p, 0, f, 0, 100.0f, &found);
 		((HE_MESSAGE_99*) msg)->f_58 = found;
 	}
 	cm_SendCopyEntityData(msg);
@@ -722,7 +722,7 @@ int ai_RunSecretRoomSpyKiller(char* entity, char* request, char* params)
 	filter.mask = 0x7b4c4a0;
 	filter.b = 0;
 	((int (*)(char* p, int kind, F8 f, int c, float r, int* out))
-		 ai_FindEntityInFavorRange)(entity, 0, filter, 0, 100.0f, &found);
+		 amt_SelectBuilding)(entity, 0, filter, 0, 100.0f, &found);
 	((HE_MESSAGE_99*) msg)->f_58 = found;
 	cm_SendCopyEntityData(msg);
 	return 1;
@@ -779,7 +779,7 @@ int ai_StartCannonTower(int action, char* actor, int busy, char* firstAction, ch
 	f.mask = 0xe07c43b4;
 	f.b = 1;
 	if (((int (*)(char*, int, F8, int, float, int*))
-			 ai_FindEntityInFavorRange)(p, 6, f, 0, ((gm_RandomMod(0x20) & 0xffff) + 0x20), &out) == 0) {
+			 amt_SelectBuilding)(p, 6, f, 0, ((gm_RandomMod(0x20) & 0xffff) + 0x20), &out) == 0) {
 		return 0;
 	}
 	gm_ResolveEntityById((void**) &actor, 0, 0, out);
@@ -1049,7 +1049,7 @@ int ai_StartAlchemistryItems(int kind, char* e, int busy, Msg* a, Msg* b)
 			int picked;
 			int mask;
 			mask = 0xf00500;
-			if (ai_SelectRankedCandidates(e, 1, &mask, 0, (float) gm_RandomMod(0x20) + 10.0f, &picked)) {
+			if (amt_SelectPlayerCsh(e, 1, &mask, 0, (float) gm_RandomMod(0x20) + 10.0f, &picked)) {
 				b->type = 7;
 				b->a = *(int*) (((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4) + (picked & 0xffff) * 0x21c);
 				b->b = -1;
@@ -1066,11 +1066,10 @@ int ai_StartAlchemistryItems(int kind, char* e, int busy, Msg* a, Msg* b)
 				out = -1;
 				if (ai_FeudTargetEntity != 0) {
 					((int (*)(char* p, int kind, F8 f, int c, float r, int* out))
-						 ai_FindEntityInFavorRange)(ai_FeudTargetEntity, 4, f, 0, 100.0f, &out);
+						 amt_SelectBuilding)(ai_FeudTargetEntity, 4, f, 0, 100.0f, &out);
 				}
-				if (out != -1 || ((
-									 int (*)(char* p, int kind, F8 f, int c, float r, int* out)
-								 ) ai_FindEntityInFavorRange)(e, 6, f, 0, (float) gm_RandomMod(0x20) + 16.0f, &out)) {
+				if (out != -1 || ((int (*)(char* p, int kind, F8 f, int c, float r, int* out))
+									  amt_SelectBuilding)(e, 6, f, 0, (float) gm_RandomMod(0x20) + 16.0f, &out)) {
 					b->type = 4;
 					b->a = out;
 					b->b = -1;

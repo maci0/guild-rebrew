@@ -193,12 +193,12 @@
         "ret = sub_ret"
       ],
       "calls": [
-        "ai_FindEntityInFavorRange",
+        "amt_SelectBuilding",
         "gm_ResolveEntityById",
-        "ai_FindMissingBuildingUpgrade",
+        "amt_GetUpgrade",
         "ai_SelectBestMethod"
       ],
-      "src": "am_PssblBuergermeisterUpgrade:42",
+      "src": "am_PssblBuergermeisterUpgrade:41",
       "doc": "A category 1 building (filter kind 2: any owner, mask 2) lacks an upgrade and a method can buy it."
     },
     {
@@ -209,30 +209,30 @@
         "tries--"
       ],
       "calls": [
-        "ai_FindEntityInFavorRange",
+        "amt_SelectBuilding",
         "gm_ResolveEntityById",
-        "ai_FindMissingBuildingUpgrade",
+        "amt_GetUpgrade",
         "ai_SelectBestMethod"
       ],
-      "src": "am_PssblBuergermeisterUpgrade:50",
+      "src": "am_PssblBuergermeisterUpgrade:49",
       "doc": "This attempt found nothing, so another building is tried."
     },
     {
       "from": "c-try",
       "to": "rejected",
       "calls": [
-        "ai_FindEntityInFavorRange",
+        "amt_SelectBuilding",
         "gm_ResolveEntityById",
-        "ai_FindMissingBuildingUpgrade",
+        "amt_GetUpgrade",
         "ai_SelectBestMethod"
       ],
       "returns": "0",
-      "src": "am_PssblBuergermeisterUpgrade:51",
+      "src": "am_PssblBuergermeisterUpgrade:50",
       "doc": "Four attempts found nothing to buy."
     }
   ],
   "notes": [
-    "In the simulator try_ok is constant during one call, so a failing call runs all four tries. In the game each try calls ai_FindEntityInFavorRange again and can return a different building.",
+    "In the simulator try_ok is constant during one call, so a failing call runs all four tries. In the game each try calls amt_SelectBuilding again and can return a different building.",
     "The callback is registered as method 0x30 (am_Open1:2501) and never returns its own id."
   ]
 }

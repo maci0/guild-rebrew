@@ -40,7 +40,7 @@ int ls_LoadCrimeRecords(void* f);
 int ls_LoadCuts(void* fp);
 int ls_LoadHistory(void* file);
 int ls_LoadProdSettings(void* fh);
-int ls_LoadMissionJobs(void* stream);
+int gs_fio_LoadMissions(void* stream);
 int ls_LoadNetworkSaveHeader(void);
 int ls_LoadRenderSlots(void* file, int version);
 int ls_LoadRoutePoints(int n);

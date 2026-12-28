@@ -767,7 +767,7 @@ instruction, and edition differences.
 
 ### [Mission check action (0x4c)](machines/actions/action-mission-check.md)
 
-- job_flag is never reset in this function. Byte +0x20 of the job record returns to 0 when gm_AllocMissionJob:11/35 creates a job, when gm_ResetMissionEntry (RELOC, GOLDTL 0x004b3c00) runs from gm_TransferDynastyEstate for cm_ExChangePlayerIdentity (the player continues as another character), and when the whole job is zeroed by d2_FinishHistoryMissionDialog:21 (single player mission end, through d2_ShowMissionDoneDialog) or by gm_ClearMissionJobs and gm_ClearMissionTable. ls_LoadMissionJobs restores it from a save game.
+- job_flag is never reset in this function. Byte +0x20 of the job record returns to 0 when mis_CreateMission:11/35 creates a job, when mis_Invalidate (RELOC, GOLDTL 0x004b3c00) runs from gm_TransferDynastyEstate for cm_ExChangePlayerIdentity (the player continues as another character), and when the whole job is zeroed by mis_MissionCompleteSingleplayer:21 (single player mission end, through mis_MissionComplete) or by gm_ClearMissionJobs and gm_ClearMissionTable. gs_fio_LoadMissions restores it from a save game.
 - Nothing in this function writes -1 or -2; the cancel event stands for an outside writer.
 - GOLD 0x0056d0e0 and GOLDDETL 0x0055b440 have the same size (524 bytes).
 
@@ -1271,7 +1271,7 @@ instruction, and edition differences.
 
 ### [AI Ehrerbietung (pick)](machines/ai/ai-start-ehrerbietung.md)
 
-- The callback returns 0x45, the id of Verfluchen, while it accepts parent id 0x47 (ai_StartEhrerbietung:19 against ai_StartEhrerbietung:48). ai_RegisterSocialMethods:207 registers it with ai_RunEhrerbietung. With saved_method 0x45 am_ExecMethod would call the run callback of method 0x45. The matched code does this.
+- The callback returns 0x45, the id of Verfluchen, while it accepts parent id 0x47 (ai_StartEhrerbietung:19 against ai_StartEhrerbietung:47). ai_RegisterSocialMethods:207 registers it with ai_RunEhrerbietung. With saved_method 0x45 am_ExecMethod would call the run callback of method 0x45. The matched code does this.
 - The target search runs for the first matching building only; a failed search returns 0 without trying other buildings.
 
 ### [AI entity decision turn](machines/ai/ai-entity-turn.md)
@@ -1445,7 +1445,7 @@ instruction, and edition differences.
 
 ### [AI method 0x30 Buergermeister upgrade (pick)](machines/ai/ai-start-buergermeister-upgrade.md)
 
-- In the simulator try_ok is constant during one call, so a failing call runs all four tries. In the game each try calls ai_FindEntityInFavorRange again and can return a different building.
+- In the simulator try_ok is constant during one call, so a failing call runs all four tries. In the game each try calls amt_SelectBuilding again and can return a different building.
 - The callback is registered as method 0x30 (am_Open1:2501) and never returns its own id.
 
 ### [AI method 0x31 Buergermeister Rathaus (pick)](machines/ai/ai-start-buergermeister-rathaus.md)
@@ -1625,20 +1625,20 @@ instruction, and edition differences.
 - ai_MatchesBuildingFilter: GOLD 0x005c38f0, GOLDTL 0x005cfb00, GOLDDETL 0x005b1520. The whole GOLDTL body (512 bytes, jump table at 0x005cfce0) was read and agrees with the C reconstruction.
 - Natively the three results (category, ownership, exclusion) are computed in that order and combined at the end; the model tests them in an order that gives the same result.
 - Rule 7 compares the owner against the first word of *gm_CityEntity, the town entity's own id (0x005cfc70-0x005cfc76).
-- Both search helpers compare the favor against the same float, filter word 17, for the lower and upper bound (ai_CollectMatchingBuildings:48, ai_FindEntityInFavorRange:38; GOLDTL 0x004a6102 and 0x004a6110 both read [esp+0x5c] with the filter at esp+0x18). Neither helper writes that word, so it holds stale stack data; the minimum and maximum arguments only decide whether the test runs. With a favor window active only a favor equal to that stale value passes. Both helpers are RELOC matched.
-- ai_CollectMatchingBuildings returns up to maxCount building ids; ai_FindEntityInFavorRange stops at the first. About 27 routines call them, among them he_StartDeathPact, he_RunAssassinAction, he_AllocSpionage, the secret room run routines and many ai_Start* action planners.
+- Both search helpers compare the favor against the same float, filter word 17, for the lower and upper bound (ai_CollectMatchingBuildings:48, amt_SelectBuilding:38; GOLDTL 0x004a6102 and 0x004a6110 both read [esp+0x5c] with the filter at esp+0x18). Neither helper writes that word, so it holds stale stack data; the minimum and maximum arguments only decide whether the test runs. With a favor window active only a favor equal to that stale value passes. Both helpers are RELOC matched.
+- ai_CollectMatchingBuildings returns up to maxCount building ids; amt_SelectBuilding stops at the first. About 27 routines call them, among them he_StartDeathPact, he_RunAssassinAction, he_AllocSpionage, the secret room run routines and many ai_Start* action planners.
 
 ### [Candidate persons for AI actions](machines/ai/ai-action-candidates.md)
 
 - GOLD 0x004a3af0, GOLDTL 0x004a3530, GOLDDETL 0x00491f60. The block order, the flag constants (0x40, 0x10, 1, 0x80, 2), the level tests (3, 6, 4, 7) and the callee order were confirmed in the GOLDTL disassembly; src refs are native addresses.
-- The group numbers of the partner and neighbour blocks were checked in the GOLDTL disassembly (0x004a378f-0x004a381f); they match ai_BuildActionCandidates:81-113.
-- In the voter block the score of a new voter entry is gm_CalcEntityFavor(id of the last record looked up by an earlier block, subject id, 1), not the voter's own id. GOLDTL 0x004a3e9a pushes word [esi], and esi still holds the record from the last gm_LookupEntityRecordById of the preceding block (for example 0x004a3dae); the voter pointer is only stored as the entry's entity at 0x004a3eb4. The C (ai_BuildActionCandidates:254) does the same, so this is original behaviour.
-- Flag meanings (maintainer's reading of the native code, consistent with the blocks above): 0x10 holder in the own office group; 0x01 holder in the neighbouring groups, or any dynasty member (kinds 5 to 7) when the searcher is kind 5; 0x40 next level up, also used for a searcher without office; 0x80 next level down; 0x02 voter for the office applied for; 0x04 person whose held office equals the one applied for. Their consumers (ai_SelectRankedCandidates and the privilege target pickers) belong to part 2.
+- The group numbers of the partner and neighbour blocks were checked in the GOLDTL disassembly (0x004a378f-0x004a381f); they match amt_GenTargets4Plr:81-113.
+- In the voter block the score of a new voter entry is gm_CalcEntityFavor(id of the last record looked up by an earlier block, subject id, 1), not the voter's own id. GOLDTL 0x004a3e9a pushes word [esi], and esi still holds the record from the last gm_LookupEntityRecordById of the preceding block (for example 0x004a3dae); the voter pointer is only stored as the entry's entity at 0x004a3eb4. The C (amt_GenTargets4Plr:254) does the same, so this is original behaviour.
+- Flag meanings (maintainer's reading of the native code, consistent with the blocks above): 0x10 holder in the own office group; 0x01 holder in the neighbouring groups, or any dynasty member (kinds 5 to 7) when the searcher is kind 5; 0x40 next level up, also used for a searcher without office; 0x80 next level down; 0x02 voter for the office applied for; 0x04 person whose held office equals the one applied for. Their consumers (amt_SelectPlayerCsh and the privilege target pickers) belong to part 2.
 - In the no office branch the native loops have no test against 32 entries; three groups of at most 6 holders cannot overflow the table.
 
 ### [Candidate ring start and step](machines/ai/ai-candidate-ring.md)
 
-- The three gm_RandomMod calls and the two exits were confirmed natively (0x004a4019, 0x004a4036, 0x004a4071, 0x004a40a5). The search for the largest usable table index (from g_664440, the last of 11 entries, down to the first entry below the count) and the divisibility test were checked in the disassembly (0x004a4002-0x004a4087) and match ai_BuildActionCandidates:312-336. Table values read from the GOLDTL image at 0x00664418.
+- The three gm_RandomMod calls and the two exits were confirmed natively (0x004a4019, 0x004a4036, 0x004a4071, 0x004a40a5). The search for the largest usable table index (from g_664440, the last of 11 entries, down to the first entry below the count) and the divisibility test were checked in the disassembly (0x004a4002-0x004a4087) and match amt_GenTargets4Plr:312-336. Table values read from the GOLDTL image at 0x00664418.
 
 ### [Computer character feud (Fehde) life cycle](machines/ai/ai-entity-feud.md)
 
@@ -2006,7 +2006,7 @@ instruction, and edition differences.
 - The four sub routines return 1; ai_RunSecretRoom converts that to 0x41.
 - The meaning of the modes comes from the handler of action kind 0x99 (Assassin), documented in the actions slice.
 - The random building search uses category mask 0x7b4c4a0 and favor range 0..100 (ai_RunSecretRoomDomizilAttack:36).
-- The cast call to ai_FindEntityInFavorRange (ai_RunSecretRoomDomizilAttack:38) pushes the same seven dwords as the definition: at GOLDTL 0x0048e1f2..0x0048e202 the native pushes the victim record (esi, from gm_LookupEntityRecordById), kind 0, filterLo 0x7b4c4a0, filterHi 0, minimum 0.0, maximum 100.0 and &found. With minimum 0 and maximum 100 the favor test is off (ai_FindEntityInFavorRange checks favor only when minimum > 0 or maximum < 100), so the search returns a random building matching category mask 0x7b4c4a0.
+- The cast call to amt_SelectBuilding (ai_RunSecretRoomDomizilAttack:38) pushes the same seven dwords as the definition: at GOLDTL 0x0048e1f2..0x0048e202 the native pushes the victim record (esi, from gm_LookupEntityRecordById), kind 0, filterLo 0x7b4c4a0, filterHi 0, minimum 0.0, maximum 100.0 and &found. With minimum 0 and maximum 100 the favor test is off (amt_SelectBuilding checks favor only when minimum > 0 or maximum < 100), so the search returns a random building matching category mask 0x7b4c4a0.
 
 ### [Run: social attacks and office powers (thin wrappers)](machines/ai/ai-run-social-methods.md)
 
@@ -2167,7 +2167,7 @@ instruction, and edition differences.
 
 - Addresses: GOLD 0x005309d0, GOLDDE 0x005309a0, GOLDTL 0x005373e0 and GOLDDETL 0x0051ed60. main_RunFrameLoop holds one body with small REBREW_GOLD branches.
 - hotkeys_ran also needs d2_HudThemeResourceId != -1 and main_FrameLoopDepth == main_BaseFrameLoopDepth (main_RunFrameLoop:438); the simulator output shows the flag part only.
-- The mission overlay check at main_RunFrameLoop:525 runs d2_ShowMissionDoneDialog(0x65fff) once per frame while gm_ActiveMissionEntityId != -1 in the world HUD, guarded against re-entry by main_HudOverlayTriggered.
+- The mission overlay check at main_RunFrameLoop:525 runs mis_MissionComplete(0x65fff) once per frame while gm_ActiveMissionEntityId != -1 in the world HUD, guarded against re-entry by main_HudOverlayTriggered.
 
 ### [Frame loop key dispatch](machines/app/app-frame-hotkeys.md)
 
@@ -5004,9 +5004,9 @@ instruction, and edition differences.
 ### [Mission condition check](machines/game-rules/mission-condition-check.md)
 
 - All test functions are RELOC in GoldTL and were read; the docs give what each one compares. The dynasty record fields are money totals: +0x2c crime, +0x30 fights, +0x34 ransom, +0x38 production, +0x3c trade. The game names of the building classes and of the town summary entries are not established.
-- gm_MissionCheckTriggerFlag is only read and cleared here (gm_CheckMissionCondition:10-12). No C file in the repository sets it.
+- gm_MissionCheckTriggerFlag is only read and cleared here (mis_CheckSuccess:10-12). No C file in the repository sets it.
 - Condition numbers without a case (0, 42 and above 49) return 0. Cases 8, 12, 27, 31, 33, 38, 39 and 41 to 49 are written with the names of mission_ids.h.
-- gm_HasMissionOfficeWithinLimit and ai_FilterRankCandidateLimit are declared void, but native GOLDTL 0x004b4830 and 0x004b4730 (both RELOC) end right after gm_CheckMissionHoldDuration, so the callers (gm_CheckMissionCondition:31,49, gm_HasThreeType7Entities) receive that call's result in eax; pred is that result.
+- gm_HasMissionOfficeWithinLimit and ai_FilterRankCandidateLimit are declared void, but native GOLDTL 0x004b4830 and 0x004b4730 (both RELOC) end right after mis_UpdateTime, so the callers (mis_CheckSuccess:31,49, mis_ChkGraf) receive that call's result in eax; pred is that result.
 
 ### [Mission deed counter](machines/game-rules/mission-action-counter.md)
 
@@ -5291,8 +5291,8 @@ instruction, and edition differences.
 
 - The file holds two bodies. GOLD confirms on d2_DialogButtonAction 0, GoldTL and GOLDDETL on 2. Line references point at the non GOLD body.
 - The source names the cost call cm_RequestModifyHealth, but the command changes the action points at +0x194, which the AI branch tests against 4.
-- gm_ApplyMiracleEffect (GoldTL 0x005d9000; the listing was read and has the same calls and constants as the C body) picks by mode: 0 a person found by ai_FindEntityInFavorRange (mask 0x80) receives 2 to 4 percent of his wealth from nobody (text 0x1df8); 1 every person whose int +0x24 is below -20 has a 50 percent chance that +0x24 rises by half its size, and players are told (texts 0x1df9 to 0x1dfb); 2 a building of a person found with mask 0xa07c43b0 loses 10 to 25 from byte +0x5c if that stays above 0 (text 0x1dfc); 3 a person found with mask 0x400800 is removed from his office seat through amt_RequestSetAmtInst(seat, 0, 0, 4, 0xff) (text 0x1dfd); 4 a person found with mask 0x300000 gets one of the five values +0x80 to +0x84 that is below 0xe7 set to a roll 0 to 20 (text 0x1dfe, value name text 0x16b7 plus index); 5 the poorest of up to 8 dynasty persons (state 5, 6, 7) receives 3 to 7 percent of his wealth (text 0x1dff). Every mode except 1 then posts the result to all human players. The texts, read from the game's text data (keys _PA_UNIQUE_WUNDER_WIRKEN_*), name the six miracles: 0 weeping Madonna, pilgrims give money (0x1df8); 1 better health for many residents (0x1df9, with 0x1dfa or 0x1dfb telling the player whether he is among them), so int +0x24 is health; 2 bolt of lightning on a building (0x1dfc); 3 sudden madness, the victim loses his office (0x1dfd); 4 blessing of knowledge, one talent improves (0x1dfe; 0x16b7 to 0x16bb are Negotiation, Handicraft, Stealth, Combat, Rhetoric); 5 rain of coins (0x1dff). All begin with heading 0x1df7 'A miracle occurs!'. Text 0x1e00 (the Great Reaper omen) follows in the same group but gm_ApplyMiracleEffect does not use it.
-- Mode 5 of gm_ApplyMiracleEffect pays only when ai_FindEntityInFavorRange(poorest person, 4, mask 0xb07d43b4) finds an entity, whose name goes into text 0x1dff; otherwise nothing happens and no message is posted (gm_ApplyMiracleEffect, mode 5 branch). Modes 0, 2, 3 and 4 likewise end silently when their search finds no one.
+- gm_ApplyMiracleEffect (GoldTL 0x005d9000; the listing was read and has the same calls and constants as the C body) picks by mode: 0 a person found by amt_SelectBuilding (mask 0x80) receives 2 to 4 percent of his wealth from nobody (text 0x1df8); 1 every person whose int +0x24 is below -20 has a 50 percent chance that +0x24 rises by half its size, and players are told (texts 0x1df9 to 0x1dfb); 2 a building of a person found with mask 0xa07c43b0 loses 10 to 25 from byte +0x5c if that stays above 0 (text 0x1dfc); 3 a person found with mask 0x400800 is removed from his office seat through amt_RequestSetAmtInst(seat, 0, 0, 4, 0xff) (text 0x1dfd); 4 a person found with mask 0x300000 gets one of the five values +0x80 to +0x84 that is below 0xe7 set to a roll 0 to 20 (text 0x1dfe, value name text 0x16b7 plus index); 5 the poorest of up to 8 dynasty persons (state 5, 6, 7) receives 3 to 7 percent of his wealth (text 0x1dff). Every mode except 1 then posts the result to all human players. The texts, read from the game's text data (keys _PA_UNIQUE_WUNDER_WIRKEN_*), name the six miracles: 0 weeping Madonna, pilgrims give money (0x1df8); 1 better health for many residents (0x1df9, with 0x1dfa or 0x1dfb telling the player whether he is among them), so int +0x24 is health; 2 bolt of lightning on a building (0x1dfc); 3 sudden madness, the victim loses his office (0x1dfd); 4 blessing of knowledge, one talent improves (0x1dfe; 0x16b7 to 0x16bb are Negotiation, Handicraft, Stealth, Combat, Rhetoric); 5 rain of coins (0x1dff). All begin with heading 0x1df7 'A miracle occurs!'. Text 0x1e00 (the Great Reaper omen) follows in the same group but gm_ApplyMiracleEffect does not use it.
+- Mode 5 of gm_ApplyMiracleEffect pays only when amt_SelectBuilding(poorest person, 4, mask 0xb07d43b4) finds an entity, whose name goes into text 0x1dff; otherwise nothing happens and no message is posted (gm_ApplyMiracleEffect, mode 5 branch). Modes 0, 2, 3 and 4 likewise end silently when their search finds no one.
 
 ### [Yearly town price update](machines/game-rules/town-season-price-update.md)
 
@@ -7051,8 +7051,8 @@ instruction, and edition differences.
 ### [History mission wrap up](machines/ui/ui-d2-finish-history-mission-dialog.md)
 
 - The body has 394 bytes in every client: GOLD 0x004b6110, GOLDDE 0x004b6110, GOLDTL 0x004b62e0 and GOLDDETL 0x004a4570. The three result branches and all calls were read from the GOLDTL listing and match the C body.
-- d2_RunMissionDialog (GOLD 0x004b5c20, GOLDDE 0x004b5c20, GOLDTL 0x004b5df0 and GOLDDETL 0x004a4080) shows the three choices as buttons of form special\mission; see ui-d2-mission-dialog.
-- Receiver: case 10 of cm_ExSysMessage (GOLDTL native 0x004c975c) acts only if the sender id equals gm_ActiveMissionEntityId (otherwise status 2). It sets gm_ActiveMissionEntityId to -1, and a flag of 1 sets main_ExitGameLoopFlag, so every machine leaves the game loop. When gm_SelectedMissionIndex is 5 it also calls gm_SetFirstMissionJob for the local player with the message dword at +0x20.
+- mis_ShowMasterNoncooperative (GOLD 0x004b5c20, GOLDDE 0x004b5c20, GOLDTL 0x004b5df0 and GOLDDETL 0x004a4080) shows the three choices as buttons of form special\mission; see ui-d2-mission-dialog.
+- Receiver: case 10 of cm_ExSysMessage (GOLDTL native 0x004c975c) acts only if the sender id equals gm_ActiveMissionEntityId (otherwise status 2). It sets gm_ActiveMissionEntityId to -1, and a flag of 1 sets main_ExitGameLoopFlag, so every machine leaves the game loop. When gm_SelectedMissionIndex is 5 it also calls mis_SetCooperativeMission for the local player with the message dword at +0x20.
 
 ### [Hit result log box](machines/ui/ui-d2-deal-summary-log.md)
 
@@ -7342,13 +7342,13 @@ instruction, and edition differences.
 
 ### [Mission choice dialog (GOLD)](machines/ui/ui-d2-choose-mission-dialog-gold.md)
 
-- GOLD only (0x004b4040, RELOC). The add-on editions use d2_RunChooseMissionDialog (machine ui-d2-choose-mission-dialog).
+- GOLD only (0x004b4040, RELOC). The add-on editions use mis_ChooseMissionLevel (machine ui-d2-choose-mission-dialog).
 - The back entry is text 0x7e "%in[Back]", read from the game's text data, so its action comes from the text markup and not from the form: the form Menu\CHOOSEHISTORY in the game's form data holds only a background picture and a font. The markup letter n sets flag 0x10 on the inline text button (d2_TextOut:332-334), and in GOLD d2_UpdateRadioGroup turns that flag into action 1 for such a button (d2_UpdateRadioGroup:2), while the a entries of 0x1ac5/0x1ac6 give action 0. So the back entry cancels, as the machine models. This rests on the C bodies of both functions; it agrees with the combat start dialog, where the %ia answer is action 0 in GOLD and 2 in the add-on editions and %in is action 1.
-- If button action 0 arrives on a control that matches none of the seven ids, the else branch at GOLD.d2_RunChooseMissionDialog:57 still calls d2_ChooseMission with the previous gm_SelectedMissionIndex.
+- If button action 0 arrives on a control that matches none of the seven ids, the else branch at GOLD.mis_ChooseMissionLevel:57 still calls mis_ChooseMission with the previous gm_SelectedMissionIndex.
 
 ### [Mission end dialog](machines/ui/ui-d2-mission-dialog.md)
 
-- When no job is found the code still calls d2_ShowMissionSuccessCongrats with a null spec.
+- When no job is found the code still calls mis_ShowMissionOutro with a null spec.
 - b_ok starts at -1 and is only assigned when level is 0 to 3, so the next mission button cannot match otherwise.
 - Addresses: GOLD 0x004b5c20, GOLDDE 0x004b5c20, GOLDTL 0x004b5df0 and GOLDDETL 0x004a4080, 711 bytes each.
 - The exit condition of main_RunFrameLoop is modeled as d2_DialogCloseRequested being set. The loop can also end for reasons inside main_RunFrameLoop that this file does not show.
@@ -7370,8 +7370,8 @@ instruction, and edition differences.
 ### [Mission turn end dialog routing](machines/ui/ui-d2-mission-turn-end-dialogs.md)
 
 - The frame loop condition is main_RunFrameLoop:525: gm_ActiveMissionEntityId != -1, gm_InWorldHud set and main_HudOverlayTriggered clear; it passes 0x65fff as flags.
-- d2_WaitHistoryMissionDialog clears masks 1 and 8 of the flags and sets 0x100 for the briefing and follow up dialogs (d2_WaitHistoryMissionDialog:16), and adds 0x80 for its own frame loop (d2_WaitHistoryMissionDialog:31).
-- For mission index 5 d2_DispatchMissionBriefing calls d2_WaitHistoryMissionDialog in every client (GOLD 0x004b5f10, GOLDDE 0x004b5f10, GOLDTL 0x004b60e0 and GOLDDETL 0x004a4370).
+- mis_ShowSlaveCooperative clears masks 1 and 8 of the flags and sets 0x100 for the briefing and follow up dialogs (mis_ShowSlaveCooperative:16), and adds 0x80 for its own frame loop (mis_ShowSlaveCooperative:31).
+- For mission index 5 d2_DispatchMissionBriefing calls mis_ShowSlaveCooperative in every client (GOLD 0x004b5f10, GOLDDE 0x004b5f10, GOLDTL 0x004b60e0 and GOLDDETL 0x004a4370).
 
 ### [Modal dialog run loop](machines/ui/ui-dialog-loop.md)
 
@@ -7478,7 +7478,7 @@ instruction, and edition differences.
 - A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
 - The loop passes main_LoopFlags unchanged to main_RunFrameLoop.
 - The file also holds 63138 bytes of layout padding data after the function; it is not code.
-- d2_RunChooseHistoryLevelDialog registers this function's address as its frame loop key.
+- mis_ChooseMissionContinueLevel registers this function's address as its frame loop key.
 
 ### [New game: opponent starting bonus](machines/ui/ui-d2-choose-opponents-dialog.md)
 
@@ -7505,9 +7505,9 @@ instruction, and edition differences.
 
 - A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
 - No right click, Esc or cancel handling exists in this loop.
-- The frame loop key is the address of d2_RunChooseMissionDialog, not of this function (d2_RunChooseHistoryLevelDialog:51,88).
+- The frame loop key is the address of mis_ChooseMissionLevel, not of this function (mis_ChooseMissionContinueLevel:51,88).
 - The simulator does not block disabled items; the game disables their controls with d2_SetElementEnabled.
-- Addresses: GOLD 0x004b4280, GOLDDE 0x004b4280, GOLDTL 0x004b43f0 and GOLDDETL 0x004a26e0. The GOLD body has the same flow, with accept action 0 (test eax, eax at 0x004b43f4) and the loop key 0x4b4040 (d2_RunChooseMissionDialog).
+- Addresses: GOLD 0x004b4280, GOLDDE 0x004b4280, GOLDTL 0x004b43f0 and GOLDDETL 0x004a26e0. The GOLD body has the same flow, with accept action 0 (test eax, eax at 0x004b43f4) and the loop key 0x4b4040 (mis_ChooseMissionLevel).
 
 ### [Office candidate vote prompt](machines/ui/ui-d2-office-candidate-election.md)
 
