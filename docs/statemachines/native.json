@@ -660,7 +660,7 @@
   "size": 448,
   "verdict": "twin",
   "twin": "GOLDTL 0x004b7f70",
-  "function": "gm_HandleEntityMsg18",
+  "function": "rndm_ExWaisenhaus",
   "reason": "Same calls and constants."
  },
  {
@@ -669,7 +669,7 @@
   "size": 751,
   "verdict": "twin",
   "twin": "GOLDTL 0x004b9030",
-  "function": "gm_SabotageHandlungShipment",
+  "function": "rndm_ExFernBrichtZusammen",
   "reason": "Same calls and constants."
  },
  {
@@ -678,7 +678,7 @@
   "size": 352,
   "verdict": "twin",
   "twin": "GOLDTL 0x004bb0b0",
-  "function": "gm_HandleEntityMsg38",
+  "function": "rndm_TaschendiebGelungen",
   "reason": "Same calls and constants."
  },
  {
@@ -687,7 +687,7 @@
   "size": 259,
   "verdict": "twin",
   "twin": "GOLDTL 0x004bb210",
-  "function": "gm_HandleMsg39DebitWealth",
+  "function": "rndm_TaschendiebMisslungen",
   "reason": "Same instructions; only the addresses of globals differ."
  },
  {
@@ -2932,7 +2932,7 @@
   "size": 352,
   "verdict": "twin",
   "twin": "GOLD 0x004bacc0",
-  "function": "gm_HandleEntityMsg38",
+  "function": "rndm_TaschendiebGelungen",
   "reason": "Same size and same code; only absolute addresses and external call targets differ."
  },
  {

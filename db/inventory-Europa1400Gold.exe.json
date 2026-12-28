@@ -6871,7 +6871,7 @@
       {
         "old_size": null,
         "new_size": 6,
-        "reason": "mov eax, imm32; ret. Referenced from gm_EntityTurnEventHandlers and d3e_EventHandlerResolver",
+        "reason": "mov eax, imm32; ret. Referenced from rndv_ExFunc and d3e_EventHandlerResolver",
         "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
         "changed_at": "2026-12-24T20:59:36.654051+00:00"
       }
@@ -17540,7 +17540,7 @@
       {
         "old_size": null,
         "new_size": 6,
-        "reason": "mov eax, imm32; ret. Referenced from gm_EntityTurnEventHandlers and d3e_EventHandlerResolver",
+        "reason": "mov eax, imm32; ret. Referenced from rndv_ExFunc and d3e_EventHandlerResolver",
         "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
         "changed_at": "2026-12-24T20:59:36.654051+00:00"
       }

@@ -9,97 +9,97 @@
   "stateVar": "msg->op",
   "sources": [
     {
-      "function": "gm_DispatchEntityMessage",
+      "function": "rndv_ExecEvent",
       "module": "GOLDTL",
       "va": "0x004bbbd0",
       "basis": "source"
     },
     {
-      "function": "gm_HandleDrainWorkerHealthMsg",
+      "function": "rndm_ExPersonalUnfall",
       "module": "GOLDTL",
       "va": "0x004b8670",
       "basis": "source"
     },
     {
-      "function": "gm_HandleMsg1eDamageWorker",
+      "function": "rndm_ExPersonalTod",
       "module": "GOLDTL",
       "va": "0x004b8860",
       "basis": "source"
     },
     {
-      "function": "gm_HandleMsg1fDrainHealth",
+      "function": "rndm_ExSpielerUnfall",
       "module": "GOLDTL",
       "va": "0x004b8a70",
       "basis": "source"
     },
     {
-      "function": "gm_HandleMsg20SpendActionPts",
+      "function": "rndm_ExSpielerApMinus",
       "module": "GOLDTL",
       "va": "0x004b8c20",
       "basis": "source"
     },
     {
-      "function": "gm_HandleMsg21ModifyHealth",
+      "function": "rndm_ExSpielerApPlus",
       "module": "GOLDTL",
       "va": "0x004b8d00",
       "basis": "source"
     },
     {
-      "function": "gm_HandleMsg24PostHandlungNews",
+      "function": "rndm_ExFernBauern",
       "module": "GOLDTL",
       "va": "0x004b9320",
       "basis": "source"
     },
     {
-      "function": "gm_HandleMsg24FineWorkshop",
+      "function": "rndm_ExFernAchsenbruch",
       "module": "GOLDTL",
       "va": "0x004b9530",
       "basis": "source"
     },
     {
-      "function": "gm_HandleEntityMsg26",
+      "function": "rndm_ExUmlandRadbruch",
       "module": "GOLDTL",
       "va": "0x004b97d0",
       "basis": "source"
     },
     {
-      "function": "gm_HandleMsg27PostTradeNews",
+      "function": "rndm_ExUmlandGuteWege",
       "module": "GOLDTL",
       "va": "0x004b99e0",
       "basis": "source"
     },
     {
-      "function": "gm_HandleLostLongDistanceTransport",
+      "function": "rndm_ExFernVerfahren",
       "module": "GOLDTL",
       "va": "0x004b9bd0",
       "basis": "source"
     },
     {
-      "function": "gm_HandleMsg2aSendAction31",
+      "function": "rndm_ExPersonalVerlaesst",
       "module": "GOLDTL",
       "va": "0x004ba080",
       "basis": "source"
     },
     {
-      "function": "gm_HandleMsg2cPostWorkerNews",
+      "function": "rndm_ExPersonalGeschenk",
       "module": "GOLDTL",
       "va": "0x004ba2e0",
       "basis": "source"
     },
     {
-      "function": "gm_DamageRandomBuilding",
+      "function": "rndm_ExKarrenPlus",
       "module": "GOLDTL",
       "va": "0x004ba9f0",
       "basis": "source"
     },
     {
-      "function": "gm_HandleEntityMsg38",
+      "function": "rndm_TaschendiebGelungen",
       "module": "GOLDTL",
       "va": "0x004bb0b0",
       "basis": "source"
     },
     {
-      "function": "gm_HandleLocalTransportTheft",
+      "function": "rndm_ExUmlandDiebstahl",
       "module": "GOLDTL",
       "va": "0x004b9bc0",
       "basis": "source"
@@ -117,15 +117,15 @@
       "basis": "source"
     },
     {
-      "function": "gm_SabotageHandlungItem",
+      "function": "rndm_ExFernUnwetter",
       "basis": "source"
     },
     {
-      "function": "gm_SabotageHandlungShipment",
+      "function": "rndm_ExFernBrichtZusammen",
       "basis": "source"
     },
     {
-      "function": "gm_PostRepairBuildingMessage",
+      "function": "rndm_ExFernWinde",
       "basis": "source"
     }
   ],
@@ -184,7 +184,7 @@
     {
       "id": "handle",
       "label": "handler(msg)",
-      "doc": "gm_DispatchEntityMessage calls the table entry."
+      "doc": "rndv_ExecEvent calls the table entry."
     }
   ],
   "initial": "idle",
@@ -337,20 +337,20 @@
       "to": "route",
       "event": "handle",
       "doc": "A random turn event arrives for one entity.",
-      "src": "gm_DispatchEntityMessage:16"
+      "src": "rndv_ExecEvent:16"
     },
     {
       "from": "done",
       "to": "route",
       "event": "handle",
       "doc": "The next random turn event arrives.",
-      "src": "gm_DispatchEntityMessage:16"
+      "src": "rndv_ExecEvent:16"
     },
     {
       "from": "route",
       "to": "op-1d",
       "guard": "op == 0x1d",
-      "doc": "Event 0x1d is handled by gm_HandleDrainWorkerHealthMsg. An accident or illness hits a worker in one of the entity's workshops.",
+      "doc": "Event 0x1d is handled by rndm_ExPersonalUnfall. An accident or illness hits a worker in one of the entity's workshops.",
       "src": "0x0068122c"
     },
     {
@@ -362,7 +362,7 @@
       ],
       "returns": "1",
       "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
-      "src": "gm_HandleDrainWorkerHealthMsg:20"
+      "src": "rndm_ExPersonalUnfall:20"
     },
     {
       "from": "op-1d",
@@ -373,7 +373,7 @@
       ],
       "returns": "0x400",
       "doc": "The entity owns the active special object 0x290, the Crystal Ball, which wards off harmful random events. Code 0x400 tells the sender the event did not happen.",
-      "src": "gm_HandleDrainWorkerHealthMsg:23"
+      "src": "rndm_ExPersonalUnfall:23"
     },
     {
       "from": "op-1d",
@@ -384,7 +384,7 @@
       ],
       "returns": "0x400",
       "doc": "The event does not fit and is declined with code 0x400. It only happens when the entity owns a workshop or raw material site (category 1 or 2) and a worker lives in the randomly chosen one.",
-      "src": "gm_HandleDrainWorkerHealthMsg:34"
+      "src": "rndm_ExPersonalUnfall:34"
     },
     {
       "from": "op-1d",
@@ -399,13 +399,13 @@
       ],
       "returns": "0",
       "doc": "On one coin side (rand(2) nonzero) the message is posted and the chosen worker loses rand(30 percent of his health, field +0x1c) plus 10 percent of it; on the other side nothing is posted or changed. Both sides return 0.",
-      "src": "gm_HandleDrainWorkerHealthMsg:53"
+      "src": "rndm_ExPersonalUnfall:53"
     },
     {
       "from": "route",
       "to": "op-1e",
       "guard": "op == 0x1e",
-      "doc": "gm_HandleMsg1eDamageWorker handles event 0x1e. A colleague's blow kills a worker in one of the entity's workshops.",
+      "doc": "rndm_ExPersonalTod handles event 0x1e. A colleague's blow kills a worker in one of the entity's workshops.",
       "src": "0x00681230"
     },
     {
@@ -417,7 +417,7 @@
       ],
       "returns": "1",
       "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
-      "src": "gm_HandleMsg1eDamageWorker:20"
+      "src": "rndm_ExPersonalTod:20"
     },
     {
       "from": "op-1e",
@@ -428,7 +428,7 @@
       ],
       "returns": "0x400",
       "doc": "The entity owns the active special object 0x290, the Crystal Ball, which wards off harmful random events. Code 0x400 tells the sender the event did not happen.",
-      "src": "gm_HandleMsg1eDamageWorker:23"
+      "src": "rndm_ExPersonalTod:23"
     },
     {
       "from": "op-1e",
@@ -439,7 +439,7 @@
       ],
       "returns": "0x400",
       "doc": "The event does not fit and is declined with code 0x400. It only happens when the entity owns a workshop or raw material site (category 1 or 2) and more than 2 workers live in the chosen one.",
-      "src": "gm_HandleMsg1eDamageWorker:33"
+      "src": "rndm_ExPersonalTod:33"
     },
     {
       "from": "op-1e",
@@ -454,13 +454,13 @@
       ],
       "returns": "0",
       "doc": "The event happens. Two different workers of the workshop are picked. On one coin side (rand(2) nonzero) the message is posted and the first worker loses his health plus 1, which kills him; on the other nothing is posted or changed.",
-      "src": "gm_HandleMsg1eDamageWorker:59"
+      "src": "rndm_ExPersonalTod:59"
     },
     {
       "from": "route",
       "to": "op-1f",
       "guard": "op == 0x1f",
-      "doc": "Event 0x1f is handled by gm_HandleMsg1fDrainHealth. An incident in the entity's workshop that can cost the owner health.",
+      "doc": "Event 0x1f is handled by rndm_ExSpielerUnfall. An incident in the entity's workshop that can cost the owner health.",
       "src": "0x00681234"
     },
     {
@@ -472,7 +472,7 @@
       ],
       "returns": "1",
       "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
-      "src": "gm_HandleMsg1fDrainHealth:18"
+      "src": "rndm_ExSpielerUnfall:18"
     },
     {
       "from": "op-1f",
@@ -483,7 +483,7 @@
       ],
       "returns": "0x400",
       "doc": "The entity owns the active special object 0x290, the Crystal Ball, which wards off harmful random events. Code 0x400 tells the sender the event did not happen.",
-      "src": "gm_HandleMsg1fDrainHealth:21"
+      "src": "rndm_ExSpielerUnfall:21"
     },
     {
       "from": "op-1f",
@@ -494,7 +494,7 @@
       ],
       "returns": "0x400",
       "doc": "The event does not fit and is declined with code 0x400. It only happens when the entity owns a workshop or raw material site (category 1 or 2) with a worker in the chosen one.",
-      "src": "gm_HandleMsg1fDrainHealth:31"
+      "src": "rndm_ExSpielerUnfall:31"
     },
     {
       "from": "op-1f",
@@ -508,13 +508,13 @@
       ],
       "returns": "0",
       "doc": "On one coin side (rand(2) nonzero) the message is posted and the entity itself loses rand(25 percent of its health, field +0x1c) plus 5 percent of it; on the other side nothing is posted or changed. Both sides return 0.",
-      "src": "gm_HandleMsg1fDrainHealth:45"
+      "src": "rndm_ExSpielerUnfall:45"
     },
     {
       "from": "route",
       "to": "op-20",
       "guard": "op == 0x20",
-      "doc": "Event 0x20 is handled by gm_HandleMsg20SpendActionPts. Something costs the entity 2 to 4 action points this round.",
+      "doc": "Event 0x20 is handled by rndm_ExSpielerApMinus. Something costs the entity 2 to 4 action points this round.",
       "src": "0x00681238"
     },
     {
@@ -526,7 +526,7 @@
       ],
       "returns": "1",
       "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
-      "src": "gm_HandleMsg20SpendActionPts:9"
+      "src": "rndm_ExSpielerApMinus:9"
     },
     {
       "from": "op-20",
@@ -537,7 +537,7 @@
       ],
       "returns": "0x400",
       "doc": "The entity owns the active special object 0x290, the Crystal Ball, which wards off harmful random events. Code 0x400 tells the sender the event did not happen.",
-      "src": "gm_HandleMsg20SpendActionPts:12"
+      "src": "rndm_ExSpielerApMinus:12"
     },
     {
       "from": "op-20",
@@ -548,7 +548,7 @@
       ],
       "returns": "0x400",
       "doc": "The event does not fit and is declined with code 0x400. It only happens when the entity has at least rand(3) + 2 action points (field +0x194).",
-      "src": "gm_HandleMsg20SpendActionPts:15"
+      "src": "rndm_ExSpielerApMinus:15"
     },
     {
       "from": "op-20",
@@ -562,13 +562,13 @@
       ],
       "returns": "0",
       "doc": "The event happens. The entity loses the rolled 2 to 4 action points. The entity is told by a message.",
-      "src": "gm_HandleMsg20SpendActionPts:19"
+      "src": "rndm_ExSpielerApMinus:19"
     },
     {
       "from": "route",
       "to": "op-21",
       "guard": "op == 0x21",
-      "doc": "Event 0x21 is handled by gm_HandleMsg21ModifyHealth. The entity prays at a wayside cross and gains 3 to 5 action points (gm_ModifyHealth, field +0x194).",
+      "doc": "Event 0x21 is handled by rndm_ExSpielerApPlus. The entity prays at a wayside cross and gains 3 to 5 action points (gm_ModifyHealth, field +0x194).",
       "src": "0x0068123c"
     },
     {
@@ -580,7 +580,7 @@
       ],
       "returns": "1",
       "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
-      "src": "gm_HandleMsg21ModifyHealth:8"
+      "src": "rndm_ExSpielerApPlus:8"
     },
     {
       "from": "op-21",
@@ -595,13 +595,13 @@
       ],
       "returns": "0",
       "doc": "The event happens. The entity gains rand(3) + 3 action points. The text names one currency unit (gm_ConvertUnitsToAmount(1)) as the offering, but no money is moved. The entity is told by a message.",
-      "src": "gm_HandleMsg21ModifyHealth:17"
+      "src": "rndm_ExSpielerApPlus:17"
     },
     {
       "from": "route",
       "to": "op-24",
       "guard": "op == 0x24",
-      "doc": "Event 0x24 is handled by gm_HandleMsg24PostHandlungNews. A fugitive hides under one of the entity's carts on a trade route; the text says he hands over his possessions, but only the message is posted.",
+      "doc": "Event 0x24 is handled by rndm_ExFernBauern. A fugitive hides under one of the entity's carts on a trade route; the text says he hands over his possessions, but only the message is posted.",
       "src": "0x00681248"
     },
     {
@@ -613,7 +613,7 @@
       ],
       "returns": "1",
       "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
-      "src": "gm_HandleMsg24PostHandlungNews:22"
+      "src": "rndm_ExFernBauern:22"
     },
     {
       "from": "op-24",
@@ -624,7 +624,7 @@
       ],
       "returns": "0x400",
       "doc": "The event does not fit and is declined with code 0x400. It only happens when a trade transport (action type 0x0f) of the entity has an endpoint of type 'G'.",
-      "src": "gm_HandleMsg24PostHandlungNews:47"
+      "src": "rndm_ExFernBauern:47"
     },
     {
       "from": "op-24",
@@ -638,13 +638,13 @@
       ],
       "returns": "0",
       "doc": "The event happens. News of kind 0x5ef tells the entity the town of the chosen trade route. Nothing else changes, although the text speaks of a gift.",
-      "src": "gm_HandleMsg24PostHandlungNews:78"
+      "src": "rndm_ExFernBauern:78"
     },
     {
       "from": "route",
       "to": "op-25",
       "guard": "op == 0x25",
-      "doc": "Event 0x25 is handled by gm_HandleMsg24FineWorkshop. An axle breaks on a trade transport and the blacksmith charges 1 or 2 percent of the entity's wealth.",
+      "doc": "Event 0x25 is handled by rndm_ExFernAchsenbruch. An axle breaks on a trade transport and the blacksmith charges 1 or 2 percent of the entity's wealth.",
       "src": "0x0068124c"
     },
     {
@@ -656,7 +656,7 @@
       ],
       "returns": "1",
       "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
-      "src": "gm_HandleMsg24FineWorkshop:18"
+      "src": "rndm_ExFernAchsenbruch:18"
     },
     {
       "from": "op-25",
@@ -667,7 +667,7 @@
       ],
       "returns": "0x400",
       "doc": "The entity owns the active special object 0x290, the Crystal Ball, which wards off harmful random events. Code 0x400 tells the sender the event did not happen.",
-      "src": "gm_HandleMsg24FineWorkshop:21"
+      "src": "rndm_ExFernAchsenbruch:21"
     },
     {
       "from": "op-25",
@@ -678,7 +678,7 @@
       ],
       "returns": "0x400",
       "doc": "The event does not fit and is declined with code 0x400. It only happens when a trade transport (action type 0x0f) of the entity has an endpoint of type 'G'.",
-      "src": "gm_HandleMsg24FineWorkshop:41"
+      "src": "rndm_ExFernAchsenbruch:41"
     },
     {
       "from": "op-25",
@@ -694,13 +694,13 @@
       ],
       "returns": "0",
       "doc": "The event happens. The entity loses (rand(2) + 1) percent of its wealth. News of kind 0x5ef follows only when both ends of the chosen trip still resolve; the money is taken either way.",
-      "src": "gm_HandleMsg24FineWorkshop:46"
+      "src": "rndm_ExFernAchsenbruch:46"
     },
     {
       "from": "route",
       "to": "op-26",
       "guard": "op == 0x26",
-      "doc": "gm_HandleEntityMsg26 handles event 0x26. A cart wheel breaks on a regional transport; the message names a repair time of 2 to 4 hours. No effect beyond the message was found in this handler.",
+      "doc": "rndm_ExUmlandRadbruch handles event 0x26. A cart wheel breaks on a regional transport; the message names a repair time of 2 to 4 hours. No effect beyond the message was found in this handler.",
       "src": "0x00681250"
     },
     {
@@ -712,7 +712,7 @@
       ],
       "returns": "1",
       "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
-      "src": "gm_HandleEntityMsg26:17"
+      "src": "rndm_ExUmlandRadbruch:17"
     },
     {
       "from": "op-26",
@@ -723,7 +723,7 @@
       ],
       "returns": "0x400",
       "doc": "The entity owns the active special object 0x290, the Crystal Ball, which wards off harmful random events. Code 0x400 tells the sender the event did not happen.",
-      "src": "gm_HandleEntityMsg26:20"
+      "src": "rndm_ExUmlandRadbruch:20"
     },
     {
       "from": "op-26",
@@ -734,7 +734,7 @@
       ],
       "returns": "0x400",
       "doc": "The event does not fit and is declined with code 0x400. It only happens when a trade transport of the entity matches the endpoint filter.",
-      "src": "gm_HandleEntityMsg26:37"
+      "src": "rndm_ExUmlandRadbruch:37"
     },
     {
       "from": "op-26",
@@ -748,13 +748,13 @@
       ],
       "returns": "0",
       "doc": "The event happens. News of kind 0x5ef with the repair time rand(3) + 2 hours is posted. The entity is told by a message.",
-      "src": "gm_HandleEntityMsg26:48"
+      "src": "rndm_ExUmlandRadbruch:48"
     },
     {
       "from": "route",
       "to": "op-27",
       "guard": "op == 0x27",
-      "doc": "gm_HandleMsg27PostTradeNews handles event 0x27. Good road conditions: the message says a regional transport arrives 2 to 4 hours early.",
+      "doc": "rndm_ExUmlandGuteWege handles event 0x27. Good road conditions: the message says a regional transport arrives 2 to 4 hours early.",
       "src": "0x00681254"
     },
     {
@@ -766,7 +766,7 @@
       ],
       "returns": "1",
       "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
-      "src": "gm_HandleMsg27PostTradeNews:17"
+      "src": "rndm_ExUmlandGuteWege:17"
     },
     {
       "from": "op-27",
@@ -777,7 +777,7 @@
       ],
       "returns": "0x400",
       "doc": "The event does not fit and is declined with code 0x400. It only happens when a trade transport of the entity matches the endpoint filter.",
-      "src": "gm_HandleMsg27PostTradeNews:34"
+      "src": "rndm_ExUmlandGuteWege:34"
     },
     {
       "from": "op-27",
@@ -791,13 +791,13 @@
       ],
       "returns": "0",
       "doc": "The event happens. News of kind 0x5ef tells the entity that the transport arrives rand(3) + 2 hours early.",
-      "src": "gm_HandleMsg27PostTradeNews:45"
+      "src": "rndm_ExUmlandGuteWege:45"
     },
     {
       "from": "route",
       "to": "op-29",
       "guard": "op == 0x29",
-      "doc": "Event 0x29 is handled by gm_HandleLostLongDistanceTransport. The drivers of a long distance transport lose their way; the message gives the later arrival date.",
+      "doc": "Event 0x29 is handled by rndm_ExFernVerfahren. The drivers of a long distance transport lose their way; the message gives the later arrival date.",
       "src": "0x0068125c"
     },
     {
@@ -809,7 +809,7 @@
       ],
       "returns": "1",
       "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
-      "src": "gm_HandleLostLongDistanceTransport:17"
+      "src": "rndm_ExFernVerfahren:17"
     },
     {
       "from": "op-29",
@@ -820,7 +820,7 @@
       ],
       "returns": "0x400",
       "doc": "The entity owns the active special object 0x290, the Crystal Ball, which wards off harmful random events. Code 0x400 tells the sender the event did not happen.",
-      "src": "gm_HandleLostLongDistanceTransport:20"
+      "src": "rndm_ExFernVerfahren:20"
     },
     {
       "from": "op-29",
@@ -831,7 +831,7 @@
       ],
       "returns": "0x400",
       "doc": "The event does not fit and is declined with code 0x400. It only happens when a trade transport of the entity has an endpoint of type 'G'.",
-      "src": "gm_HandleLostLongDistanceTransport:37"
+      "src": "rndm_ExFernVerfahren:37"
     },
     {
       "from": "op-29",
@@ -845,13 +845,13 @@
       ],
       "returns": "0",
       "doc": "The event happens. For a random matching route the message (kind 0x5ef) names the date one unit after the current game time as the new arrival; it is posted only when both ends of the trip resolve. Nothing else changes.",
-      "src": "gm_HandleLostLongDistanceTransport:68"
+      "src": "rndm_ExFernVerfahren:68"
     },
     {
       "from": "route",
       "to": "op-2b",
       "guard": "op == 0x2b",
-      "doc": "gm_HandleMsg2aSendAction31 handles event 0x2b. A workshop loses a worker who dislikes the owner: he is dismissed (action 0x31, HE_ENTLASSEN).",
+      "doc": "rndm_ExPersonalVerlaesst handles event 0x2b. A workshop loses a worker who dislikes the owner: he is dismissed (action 0x31, HE_ENTLASSEN).",
       "src": "0x00681264"
     },
     {
@@ -863,7 +863,7 @@
       ],
       "returns": "1",
       "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
-      "src": "gm_HandleMsg2aSendAction31:17"
+      "src": "rndm_ExPersonalVerlaesst:17"
     },
     {
       "from": "op-2b",
@@ -874,7 +874,7 @@
       ],
       "returns": "0x400",
       "doc": "The entity owns the active special object 0x290, the Crystal Ball, which wards off harmful random events. Code 0x400 tells the sender the event did not happen.",
-      "src": "gm_HandleMsg2aSendAction31:20"
+      "src": "rndm_ExPersonalVerlaesst:20"
     },
     {
       "from": "op-2b",
@@ -885,7 +885,7 @@
       ],
       "returns": "0x400",
       "doc": "The event does not fit this entity and is declined with code 0x400. It only happens when the entity owns a workshop (category 1), more than 2 workers live in the chosen one, and rand(50) exceeds the favor of a random worker toward the owner.",
-      "src": "gm_HandleMsg2aSendAction31:24"
+      "src": "rndm_ExPersonalVerlaesst:24"
     },
     {
       "from": "op-2b",
@@ -900,13 +900,13 @@
       ],
       "returns": "0",
       "doc": "The event happens. The owner gets a message and action 0x31 (HE_ENTLASSEN) is started for the building with the worker's id, so he leaves.",
-      "src": "gm_HandleMsg2aSendAction31:70"
+      "src": "rndm_ExPersonalVerlaesst:70"
     },
     {
       "from": "route",
       "to": "op-2c",
       "guard": "op == 0x2c",
-      "doc": "Event 0x2c is handled by gm_HandleMsg2cPostWorkerNews. News about the workers of one of the entity's workshops.",
+      "doc": "Event 0x2c is handled by rndm_ExPersonalGeschenk. News about the workers of one of the entity's workshops.",
       "src": "0x00681268"
     },
     {
@@ -918,7 +918,7 @@
       ],
       "returns": "1",
       "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
-      "src": "gm_HandleMsg2cPostWorkerNews:19"
+      "src": "rndm_ExPersonalGeschenk:19"
     },
     {
       "from": "op-2c",
@@ -929,7 +929,7 @@
       ],
       "returns": "0x400",
       "doc": "The event does not fit and is declined with code 0x400. It only happens when the entity owns a workshop or raw material site (category 1 or 2) and more than one worker lives in the chosen one.",
-      "src": "gm_HandleMsg2cPostWorkerNews:29"
+      "src": "rndm_ExPersonalGeschenk:29"
     },
     {
       "from": "op-2c",
@@ -943,13 +943,13 @@
       ],
       "returns": "0",
       "doc": "The event happens. The entity gets a news message about the workers. Nothing else changes.",
-      "src": "gm_HandleMsg2cPostWorkerNews:58"
+      "src": "rndm_ExPersonalGeschenk:58"
     },
     {
       "from": "route",
       "to": "op-31",
       "guard": "op == 0x31",
-      "doc": "Event 0x31 is handled by gm_DamageRandomBuilding. The entity wins a cart in a bet: a Cart (object 0x134) or Trading Cart (0x135) is added to one of its workshops.",
+      "doc": "Event 0x31 is handled by rndm_ExKarrenPlus. The entity wins a cart in a bet: a Cart (object 0x134) or Trading Cart (0x135) is added to one of its workshops.",
       "src": "0x0068127c"
     },
     {
@@ -961,7 +961,7 @@
       ],
       "returns": "1",
       "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
-      "src": "gm_DamageRandomBuilding:22"
+      "src": "rndm_ExKarrenPlus:22"
     },
     {
       "from": "op-31",
@@ -972,7 +972,7 @@
       ],
       "returns": "0x400",
       "doc": "The event is declined with code 0x400 when the entity owns no workshop or raw material site (category 1 or 2) or no character is found. The search covers slots 0 to 0x17f or 0x180 to 0x2ff and skips kinds 6, 7 and 10 and above. A second rand(2) picks a downward search (start 0x180, end 0, step -1) half of the time, but the loop runs only while the index is below the end, so that search finds nobody and the event is always declined.",
-      "src": "gm_DamageRandomBuilding:75"
+      "src": "rndm_ExKarrenPlus:75"
     },
     {
       "from": "op-31",
@@ -986,13 +986,13 @@
       ],
       "returns": "0",
       "doc": "The event happens. One Cart (0x134) or Trading Cart (0x135) is delivered to the chosen building (cm_SendSellObjekt with source -1) and the owner gets a message with a jump to the place.",
-      "src": "gm_DamageRandomBuilding:77"
+      "src": "rndm_ExKarrenPlus:77"
     },
     {
       "from": "route",
       "to": "op-38",
       "guard": "op == 0x38",
-      "doc": "Event 0x38 is handled by gm_HandleEntityMsg38. The entity loses one of the objects it carries.",
+      "doc": "Event 0x38 is handled by rndm_TaschendiebGelungen. The entity loses one of the objects it carries.",
       "src": "0x00681298"
     },
     {
@@ -1004,7 +1004,7 @@
       ],
       "returns": "1",
       "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
-      "src": "gm_HandleEntityMsg38:11"
+      "src": "rndm_TaschendiebGelungen:11"
     },
     {
       "from": "op-38",
@@ -1015,7 +1015,7 @@
       ],
       "returns": "0x400",
       "doc": "The event does not fit and is declined with code 0x400. It only happens when rand(0x100) is not below byte 2 of the slot name field (a per entity chance value) and the entity carries a matching object.",
-      "src": "gm_HandleEntityMsg38:14"
+      "src": "rndm_TaschendiebGelungen:14"
     },
     {
       "from": "op-38",
@@ -1026,7 +1026,7 @@
       ],
       "returns": "0x400",
       "doc": "The entity owns the active special object 0x290, the Crystal Ball, which wards off harmful random events. Code 0x400 tells the sender the event did not happen.",
-      "src": "gm_HandleEntityMsg38:17"
+      "src": "rndm_TaschendiebGelungen:17"
     },
     {
       "from": "op-38",
@@ -1040,13 +1040,13 @@
       ],
       "returns": "0",
       "doc": "The event happens. The entity loses one random matching object (buyer -1) and is told by a message.",
-      "src": "gm_HandleEntityMsg38:32"
+      "src": "rndm_TaschendiebGelungen:32"
     },
     {
       "from": "route",
       "to": "op-28",
       "guard": "op == 0x28",
-      "doc": "Event 0x28 is handled by gm_HandleLocalTransportTheft, a stub.. Strangers steal part of a regional transport's load. The handler is an empty stub, so this event never happens in this build.",
+      "doc": "Event 0x28 is handled by rndm_ExUmlandDiebstahl, a stub.. Strangers steal part of a regional transport's load. The handler is an empty stub, so this event never happens in this build.",
       "src": "0x00681258"
     },
     {
@@ -1057,7 +1057,7 @@
       ],
       "returns": "0x400",
       "doc": "The stub always declines with code 0x400, so the sender never sees this event applied.",
-      "src": "gm_HandleLocalTransportTheft:3"
+      "src": "rndm_ExUmlandDiebstahl:3"
     },
     {
       "from": "route",
@@ -1097,7 +1097,7 @@
       "from": "route",
       "to": "op-22",
       "guard": "op == 0x22",
-      "doc": "Event 0x22 is handled by gm_SabotageHandlungItem. A cart of the entity is damaged on the way between two towns.",
+      "doc": "Event 0x22 is handled by rndm_ExFernUnwetter. A cart of the entity is damaged on the way between two towns.",
       "src": "0x00681240"
     },
     {
@@ -1109,7 +1109,7 @@
       ],
       "returns": "1",
       "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
-      "src": "gm_SabotageHandlungItem:18"
+      "src": "rndm_ExFernUnwetter:18"
     },
     {
       "from": "op-22",
@@ -1120,7 +1120,7 @@
       ],
       "returns": "0x400",
       "doc": "The entity owns the active special object 0x290, which wards off harmful random events. Code 0x400 tells the sender the event did not happen.",
-      "src": "gm_SabotageHandlungItem:21"
+      "src": "rndm_ExFernUnwetter:21"
     },
     {
       "from": "op-22",
@@ -1131,7 +1131,7 @@
       ],
       "returns": "0x400",
       "doc": "The event does not fit and is declined with code 0x400. It only happens when a transport action (kind 0xf) with a cart of this entity is on the way and at least one end of the trip is of type 0x47, the type whose text argument is another town's name.",
-      "src": "gm_SabotageHandlungItem:38"
+      "src": "rndm_ExFernUnwetter:38"
     },
     {
       "from": "op-22",
@@ -1147,13 +1147,13 @@
       ],
       "returns": "0",
       "doc": "The event happens. One of up to 8 such carts is chosen at random and its condition byte at +0x12 falls to 60 to 94 percent of its value. The message names the two ends of the trip.",
-      "src": "gm_SabotageHandlungItem:48"
+      "src": "rndm_ExFernUnwetter:48"
     },
     {
       "from": "route",
       "to": "op-23",
       "guard": "op == 0x23",
-      "doc": "gm_SabotageHandlungShipment handles event 0x23. A cart of the entity is lost with its whole load on the way between two towns.",
+      "doc": "rndm_ExFernBrichtZusammen handles event 0x23. A cart of the entity is lost with its whole load on the way between two towns.",
       "src": "0x00681244"
     },
     {
@@ -1165,7 +1165,7 @@
       ],
       "returns": "1",
       "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
-      "src": "gm_SabotageHandlungShipment:20"
+      "src": "rndm_ExFernBrichtZusammen:20"
     },
     {
       "from": "op-23",
@@ -1176,7 +1176,7 @@
       ],
       "returns": "0x400",
       "doc": "The entity owns the active special object 0x290, which wards off harmful random events. Code 0x400 tells the sender the event did not happen.",
-      "src": "gm_SabotageHandlungShipment:23"
+      "src": "rndm_ExFernBrichtZusammen:23"
     },
     {
       "from": "op-23",
@@ -1187,7 +1187,7 @@
       ],
       "returns": "0x400",
       "doc": "The event does not fit and is declined with code 0x400. It only happens when a transport action (kind 0xf) with a cart of this entity is on the way and at least one end of the trip is of type 0x47, the type whose text argument is another town's name.",
-      "src": "gm_SabotageHandlungShipment:40"
+      "src": "rndm_ExFernBrichtZusammen:40"
     },
     {
       "from": "op-23",
@@ -1203,13 +1203,13 @@
       ],
       "returns": "0",
       "doc": "The event happens. One of up to 8 such carts is chosen at random and removed from the world. Its transport action becomes due at once. The message (kind 0x5ef) names the two ends of the trip and the value of cart and load.",
-      "src": "gm_SabotageHandlungShipment:54"
+      "src": "rndm_ExFernBrichtZusammen:54"
     },
     {
       "from": "route",
       "to": "op-2a",
       "guard": "op == 0x2a",
-      "doc": "gm_PostRepairBuildingMessage handles event 0x2a. News about a trip of one of the entity's carts. Nothing in the world changes.",
+      "doc": "rndm_ExFernWinde handles event 0x2a. News about a trip of one of the entity's carts. Nothing in the world changes.",
       "src": "0x00681260"
     },
     {
@@ -1221,7 +1221,7 @@
       ],
       "returns": "1",
       "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
-      "src": "gm_PostRepairBuildingMessage:18"
+      "src": "rndm_ExFernWinde:18"
     },
     {
       "from": "op-2a",
@@ -1232,7 +1232,7 @@
       ],
       "returns": "0x400",
       "doc": "The event does not fit and is declined with code 0x400. It only happens when a transport action (kind 0xf) with a cart of this entity is on the way and at least one end of the trip is of type 0x47, the type whose text argument is another town's name.",
-      "src": "gm_PostRepairBuildingMessage:35"
+      "src": "rndm_ExFernWinde:35"
     },
     {
       "from": "op-2a",
@@ -1245,7 +1245,7 @@
       ],
       "returns": "0",
       "doc": "The entity only receives a message (kind 0x5ef) that the transport arrives rand(3) + 2 hours early thanks to a tail wind. The handler changes nothing else, despite its name.",
-      "src": "gm_PostRepairBuildingMessage:63"
+      "src": "rndm_ExFernWinde:63"
     },
     {
       "from": "route",
@@ -1260,7 +1260,7 @@
         "ret = other_ret"
       ],
       "doc": "The other handler's answer is passed through unchanged.",
-      "src": "gm_DispatchEntityMessage:16"
+      "src": "rndv_ExecEvent:16"
     }
   ],
   "notes": [
@@ -1269,8 +1269,8 @@
     "cm_RequestTransferCurrencyNoKill takes (destination, source, town, amount). The docs state the direction from that argument order. Several function names in the repository (DebitWealth, GrantBonus) read the other way round. In this range only handlers of harmful events test the protective object 0x290 (0x1d to 0x20, 0x22, 0x23, 0x25, 0x26, 0x29, 0x2b, 0x38); the handlers of good or neutral events (0x21, 0x24, 0x27, 0x2a, 0x2c, 0x31) do not, which fits this reading.",
     "Where a handler has several decline tests they are folded into cond; the transition cites the first one.",
     "Building categories come from gm_GetBuildingTypeCategory (gm_GetBuildingTypeCategory:1), which maps the class byte (+0) of the building type prototype. With the names from the building prototype data and the game's text data: category 1 = production businesses (classes 8 Tinctury line, 0xe Boilery line, 0x12 Foundry line, 0x14 Bricklayer line, 0x15 Joiner line, 0x16 Tavern line, 0x1d Graveyard line, 0x1f Vagabonds' Camp line, 0x20 Sewing-Room line); category 2 = raw material sites (0xb Woodland Area, 0xc Quarry, 0xd Mine). Search filter 5 compares the class byte directly: class 7 is Church, Abbey, Cathedral and class 0x16 is Tavern, Public House, Inn. Object 0x290, the protective object, is named Crystal Ball (Kristallkugel, prototype kind 0); the Crystal Ball sold at the occult market stall is the separate object 0x29b (Kristallkugel_Objekt).",
-    "gm_DamageRandomBuilding has a separate Gold body (GOLD.gm_DamageRandomBuilding) with the same tests; the references cite the GoldTL body.",
-    "The names gm_HandleMsg24FineWorkshop (handler of opcode 0x25) and gm_HandleMsg2aSendAction31 (handler of opcode 0x2b) carry the wrong opcode.",
+    "rndm_ExKarrenPlus has a separate Gold body (GOLD.gm_DamageRandomBuilding) with the same tests; the references cite the GoldTL body.",
+    "The names rndm_ExFernAchsenbruch (handler of opcode 0x25) and rndm_ExPersonalVerlaesst (handler of opcode 0x2b) carry the wrong opcode.",
     "Opcode 0x1c and the remaining opcodes from 0x2d are in entity-turn-event-handlers-2d-44."
   ]
 }

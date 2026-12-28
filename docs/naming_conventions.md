@@ -19,6 +19,7 @@ prefix is attested. A `fio_` infix identifies module file I/O, as in
 | `ch_`, `ai_`, `he_`, `cut_` | Characters, AI, events, cutscenes |
 | `pf_` | Grid pathfinding |
 | `tb_` | Timebase and multimedia timer callbacks |
+| `rndm_`, `rndu_`, `rndv_` | Random event handlers, inventory helper, and dispatch |
 | `d2_`, `d3_`, `d3q_`, `txt_`, `lc_`, `rd_` | UI, renderer, scene quadtree, text, location, records |
 | `sv_`, `io_`, `init_`, `main_`, `nt_`, `ob_`, `gs_`, `am_` | Client state, I/O, startup, main loop, network, objects, court, method registry |
 | `evt_`, `ecmd_`, `hst_`, `msx_`, `sb_`, `sbs_`, `d3snd_` | Event scripts, event commands, script host, MSX audio, sample banks, D3 sound |
@@ -40,6 +41,7 @@ Prefix witnesses in the current source tree:
 | `tb_` | Base `Units/timebase/timebase.c` names all seven timer routines. Gold retains their order and the 32-slot callback table. |
 | `shp_` | Base `Units/d2/shapes/` assembly records name `shp_ShowShapeBit16`, `shp_ShowShapeBit8` and related blitters. The [assembly audit](handwritten-asm.md#gold-directdraw-rle-blitters) records each historical label alongside its Gold function. |
 | `BFGet*` | Base `Units/d3/d3_io_binary.c` names the binary scene handlers. Confirm inherited callbacks by their tag and behavior in Gold. Preserve the spelling of the handlers and their parser helpers, including `LoadBF` and `GetBFTagID`. |
+| `rndm_`, `rndu_`, `rndv_` | Base `F3/f3_randomevents.c` names the 69-entry `rndv_ExFunc` table and its routines. Check the event ID, callback behavior, and shared entries in each Gold edition. |
 
 ## Function naming
 
@@ -66,7 +68,7 @@ not make it a game routine or prove a selected archive provider.
   Preserve the Gold layout and extent. `pf_TTCstTable` grew from five rows to
   six in Gold and changed one inherited cost.
 - Keep attested table names and case, including `BFtextable`, `BFmattable`,
-  `BFfacetable`, `BFmeshtable`, `BFobjtable` and `bgftable`.
+  `BFfacetable`, `BFmeshtable`, `BFobjtable`, `bgftable` and `rndv_ExFunc`.
 - Inferred module globals use `<module>_CamelCase`. Heap table pointers use `lp`
   plus a German noun and PROT/INST where supported; typed pointers use `tp_`.
 - Actual file statics use `s_`. Packet/struct fields use German snake_case.

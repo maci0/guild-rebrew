@@ -2080,13 +2080,9 @@ Game functions cited as the source of a machine.
 | `gm_AllocSpieler` | [gm_AllocSpieler creation sequence](machines/game-core/gm-alloc-spieler-sequence.md) | source | EXACT |
 | `gm_AllocSpieler` | [Spieler (character) slot lifecycle](machines/game-core/gm-spieler-slot-lifecycle.md) | source | EXACT |
 | `gm_AllocSpieler` | [World records overview](machines/game-core/game-core-overview.md) | source | EXACT |
-| `gm_ApplyEntityPercentCredit` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
-| `gm_ApplyEntityPercentDebit` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
 | `gm_ApplyFaithLaw` | [Faith law tick](machines/game-rules/faith-law-tick.md) | source | EXACT |
-| `gm_ApplyOfficePercentCredit` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
 | `gm_ApplyRandomEntityDefect` | [Entity defect levels](machines/game-rules/entity-defect-flags.md) | source | EXACT |
 | `gm_ApplyRandomEntityDefect` | [People and dynasties](machines/game-rules/map-game-rules-people.md) | source | EXACT |
-| `gm_ApplyType16PercentDebit` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
 | `gm_ApplyWealthPercentCredit` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
 | `gm_ApplyWealthPercentDebit` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
 | `gm_AssignBuildingOwner` | [Character flag +0x1b4 bit 0: master active, assistant idling](machines/game-rules/character-script-flag.md) | source | EXACT |
@@ -2099,7 +2095,6 @@ Game functions cited as the source of a machine.
 | `gm_BeginPlayerTurn` | [Rounds, time and weather](machines/game-rules/map-game-rules-time.md) | native | EXACT |
 | `gm_BeginPlayerTurn` | [Wirtshaus dice partner chance](machines/ui/ui-d2-wirtshaus-dice-partner-chance.md) | native | EXACT |
 | `gm_BindBuildingSceneObjects` | [Gebaeude (building) record lifecycle](machines/game-core/gm-gebaeude-lifecycle.md) | source | EXACT |
-| `gm_BoostRandomBuildingLevel` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
 | `gm_CalcProzessBasePenalty` | [Court trial (Prozess)](machines/cutscenes/cut-prozess-trial.md) | source | EXACT |
 | `gm_CalcTrialTortureRounds` | [Torture during a trial (Folter)](machines/cutscenes/cut-prozess-torture.md) | source | EXACT |
 | `gm_CanCourtEntity` | [Werbung (courtship) action 0x41](machines/actions/action-courtship.md) | source | EXACT |
@@ -2124,7 +2119,6 @@ Game functions cited as the source of a machine.
 | `gm_ComputeCannonShot` | [Cannon shot solution cache](machines/game-rules/cannon-shot-solution.md) | source | EXACT |
 | `gm_ComputeCannonShot` | [Fights and movement](machines/game-rules/map-game-rules-combat.md) | source | EXACT |
 | `gm_ConsumeRandomEntitySlotBit` | [Entity defect levels](machines/game-rules/entity-defect-flags.md) | source | EXACT |
-| `gm_DamageRandomBuilding` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | EXACT |
 | `gm_DaytimeMinutesBetween` | [Game clock and season](machines/game-core/gm-game-clock.md) | source | UNKNOWN |
 | `gm_DealInitialCards` | [Card deck slot owner](machines/game-rules/card-deck-slot.md) | source | EXACT |
 | `gm_DestroyAmbientAnimal` | [Ambient animal slot](machines/game-rules/ambient-animal-slot.md) | source | EXACT |
@@ -2137,16 +2131,9 @@ Game functions cited as the source of a machine.
 | `gm_DispatchDebugMode` | [Missions, scripts and debug keys](machines/game-rules/map-game-rules-missions.md) | source | EXACT |
 | `gm_DispatchDebugSubsystemKeys` | [Debug subsystem toggles](machines/game-rules/debug-subsystem-toggles.md) | source | EXACT |
 | `gm_DispatchDisasterCommand` | [Random disaster scheduler](machines/game-rules/disaster-scheduler.md) | source | EXACT |
-| `gm_DispatchEntityMessage` | [Random turn event dispatcher](machines/game-rules/entity-turn-event-dispatch.md) | source | EXACT |
-| `gm_DispatchEntityMessage` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
-| `gm_DispatchEntityMessage` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
-| `gm_DispatchEntityMessage` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | EXACT |
-| `gm_DispatchEntityMessage` | [Rounds, time and weather](machines/game-rules/map-game-rules-time.md) | source | EXACT |
 | `gm_DispatchVerhoerAction` | [Privileg request protocol](machines/game-rules/privilege-request.md) | source | EXACT |
 | `gm_DrawCard` | [Card deck slot owner](machines/game-rules/card-deck-slot.md) | source | EXACT |
 | `gm_EnableDisasterState` | [Random disaster scheduler](machines/game-rules/disaster-scheduler.md) | source | EXACT |
-| `gm_EntityTurnEventHandlers` | [Random turn event dispatcher](machines/game-rules/entity-turn-event-dispatch.md) | native | UNKNOWN |
-| `gm_EntityTurnEventHandlers` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | native | UNKNOWN |
 | `gm_EvaluateCardGameBoard` | [Card game AI hand rating](machines/game-rules/card-game-ai-hand-rating.md) | native | EXACT |
 | `gm_ExecuteDiceStage` | [Dice game player stage](machines/game-rules/dice-game-player-stage.md) | source | EXACT |
 | `gm_ExecZunftAufruhr` | [Guild unrest (Aufruhr)](machines/offices/amt-zunft-aufruhr.md) | source | EXACT |
@@ -2191,15 +2178,9 @@ Game functions cited as the source of a machine.
 | `gm_HandleDebitPercentMsg` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
 | `gm_HandleDrainTargetAP` | [Interrogate someone privilege (drain target points)](machines/game-rules/drain-target-ap-action.md) | source | EXACT |
 | `gm_HandleDrainTargetApPrivilege` | [Privileg request protocol](machines/game-rules/privilege-request.md) | source | EXACT |
-| `gm_HandleDrainWorkerHealthMsg` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | EXACT |
 | `gm_HandleDuelChallengeCommand` | [Privileg request protocol](machines/game-rules/privilege-request.md) | source | EXACT |
 | `gm_HandleEntityMsg06` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
 | `gm_HandleEntityMsg08` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
-| `gm_HandleEntityMsg0c` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
-| `gm_HandleEntityMsg17` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
-| `gm_HandleEntityMsg18` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
-| `gm_HandleEntityMsg26` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | EXACT |
-| `gm_HandleEntityMsg38` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | EXACT |
 | `gm_HandleErpressung` | [Erpressung (blackmail) confirmation dialog](machines/ui/ui-d2-erpressung-victim-dialog.md) | source | EXACT |
 | `gm_HandleFriedenStiften` | [Frieden stiften action](machines/game-rules/frieden-stiften-action.md) | source | EXACT |
 | `gm_HandleFriedenStiftenPrivilege` | [Privileg request protocol](machines/game-rules/privilege-request.md) | source | EXACT |
@@ -2216,56 +2197,15 @@ Game functions cited as the source of a machine.
 | `gm_HandleKerkermeisterSecondaryPrivilege` | [Privileg request protocol](machines/game-rules/privilege-request.md) | source | EXACT |
 | `gm_HandleLeisureBuildingStockEvent` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | EXACT |
 | `gm_HandleLoanCapRank6Privilege` | [Privileg request protocol](machines/game-rules/privilege-request.md) | source | EXACT |
-| `gm_HandleLocalTransportTheft` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | EXACT |
 | `gm_HandleLoesegeld` | [Crimes, privileges and laws](machines/game-rules/map-game-rules-law.md) | source | EXACT |
 | `gm_HandleLoesegeld` | [Loesegeld ransom action](machines/game-rules/loesegeld-action.md) | source | EXACT |
-| `gm_HandleLostLongDistanceTransport` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | EXACT |
-| `gm_HandleMsg00DebitWealth` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
-| `gm_HandleMsg01DebitWealth` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
-| `gm_HandleMsg02PayOfficeHolder` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
-| `gm_HandleMsg03DebitWealth` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
-| `gm_HandleMsg04DebitWealth` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
-| `gm_HandleMsg0aGrantBonus` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
-| `gm_HandleMsg0bGrantBonus` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
-| `gm_HandleMsg0dGrantBonus` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
-| `gm_HandleMsg0eGrantBonus` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
-| `gm_HandleMsg11GrantBonus` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
-| `gm_HandleMsg14FineEntity` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
-| `gm_HandleMsg15BoostFavor` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
-| `gm_HandleMsg16BoostFavor` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
-| `gm_HandleMsg19GrantBonusAndFavor` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
-| `gm_HandleMsg1aDropFavor` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
-| `gm_HandleMsg1bDropFavor` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
-| `gm_HandleMsg1eDamageWorker` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | EXACT |
-| `gm_HandleMsg1fDrainHealth` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | EXACT |
-| `gm_HandleMsg20SpendActionPts` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | EXACT |
-| `gm_HandleMsg21ModifyHealth` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | EXACT |
-| `gm_HandleMsg24FineWorkshop` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | EXACT |
-| `gm_HandleMsg24PostHandlungNews` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | EXACT |
-| `gm_HandleMsg27PostTradeNews` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | EXACT |
-| `gm_HandleMsg2aSendAction31` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | EXACT |
-| `gm_HandleMsg2cPostWorkerNews` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | EXACT |
-| `gm_HandleMsg2eSendAction4a` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
-| `gm_HandleMsg30DamageWorker` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
-| `gm_HandleMsg32DeductGood` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
-| `gm_HandleMsg33DeductBuildingGood` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
-| `gm_HandleMsg39DebitWealth` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
-| `gm_HandleMsg3aBoostSkill` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
-| `gm_HandleMsg3bReduceSkill` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
-| `gm_HandleMsg3eGrantBonus` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
-| `gm_HandleMsg3fCheckState` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
-| `gm_HandleMsg40ConsumeSlotBit` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
-| `gm_HandleMsg41ClearSickness` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
 | `gm_HandleMsg42PostNews` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
 | `gm_HandleMsg43PostNews` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
-| `gm_HandleMsg44PostNews` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
-| `gm_HandleMsgGrantPercentWealth` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
 | `gm_HandleMsgReturnUnsupported` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
 | `gm_HandleOffice0x0bPrivilege` | [Information only privilege handler](machines/game-rules/privilege-info-handler.md) | source | EXACT |
 | `gm_HandleOfficeAppealPrivilege` | [Information only privilege handler](machines/game-rules/privilege-info-handler.md) | source | EXACT |
 | `gm_HandleOfficeIncomePrivilege` | [Information only privilege handler](machines/game-rules/privilege-info-handler.md) | source | EXACT |
 | `gm_HandleOfficeSupportPrivilege` | [Office privilege handler with per round use flag](machines/game-rules/privilege-action-handler.md) | source | EXACT |
-| `gm_HandlePostSpouseSeasonMsg` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
 | `gm_HandlePrimaryLawPrivilege` | [Office privilege handler with per round use flag](machines/game-rules/privilege-action-handler.md) | source | EXACT |
 | `gm_HandlePrivilege24` | [Information only privilege handler](machines/game-rules/privilege-info-handler.md) | source | EXACT |
 | `gm_HandlePrivilege25` | [Information only privilege handler](machines/game-rules/privilege-info-handler.md) | source | EXACT |
@@ -2285,7 +2225,6 @@ Game functions cited as the source of a machine.
 | `gm_HandleSkill3Rank5Privilege` | [Information only privilege handler](machines/game-rules/privilege-info-handler.md) | source | EXACT |
 | `gm_HandleSpionageDurationPrivilege` | [Information only privilege handler](machines/game-rules/privilege-info-handler.md) | source | EXACT |
 | `gm_HandleStaffRiot` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
-| `gm_HandleStenchFavorLoss` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
 | `gm_HandleTrialImmunityPrivilege` | [Information only privilege handler](machines/game-rules/privilege-info-handler.md) | source | EXACT |
 | `gm_HandleUnterschlagungPrivilege` | [Office privilege handler with per round use flag](machines/game-rules/privilege-action-handler.md) | source | EXACT |
 | `gm_HandleVerhoer` | [Per round character flag reset](machines/game-rules/round-entity-flag-reset.md) | source | EXACT |
@@ -2320,7 +2259,6 @@ Game functions cited as the source of a machine.
 | `gm_NextEntityQueryMatch` | [Object query traversal stack](machines/game-core/gm-objekt-query-traversal.md) | source | EXACT |
 | `gm_NextQueryItemMatch` | [gm_QueryEntities object query iterator](machines/game-core/gm-objekt-query-iterator.md) | source | UNKNOWN |
 | `gm_NextRandMod` | [Random turn event dispatcher](machines/game-rules/entity-turn-event-dispatch.md) | source | EXACT |
-| `gm_NotifyEntityEventTarget` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
 | `gm_NotifyGeburt` | [Birth event and cutscene (Geburt)](machines/cutscenes/cut-birth-cutscene.md) | source | EXACT |
 | `gm_ObjectsAvailble` | [Market availability refresh (gm_ObjectsAvailble)](machines/game-core/gm-market-availability-refresh.md) | source | EXACT |
 | `gm_ObjectsAvailble` | [Market availability refresh (gm_ObjectsAvailble)](machines/game-core/gm-market-availability-refresh.md) | source | EXACT |
@@ -2330,7 +2268,6 @@ Game functions cited as the source of a machine.
 | `gm_Open` | [World records overview](machines/game-core/game-core-overview.md) | source | EXACT |
 | `gm_PackGameTime` | [Game clock and season](machines/game-core/gm-game-clock.md) | source | EXACT |
 | `gm_ParsePlagueCommand` | [Chronicle command line](machines/events/history-command-dispatch.md) | native | EXACT |
-| `gm_PostRepairBuildingMessage` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | EXACT |
 | `gm_PrivilegeHandlers` | [Privileg handler dispatch](machines/game-rules/privilege-dispatch.md) | native | UNKNOWN |
 | `gm_QueryEntities` | [Buildings, goods and the market](machines/game-rules/map-game-rules-economy.md) | source | EXACT |
 | `gm_QueryEntities` | [gm_QueryEntities filter tag dispatcher](machines/game-core/gm-objekt-query-filter-args.md) | source | EXACT |
@@ -2368,14 +2305,11 @@ Game functions cited as the source of a machine.
 | `gm_RunRoundUpdate` | [Upkeep purchase done bit (f_1c8 bit 8)](machines/ai/ai-buy-stall-goods-done-flag.md) | source | EXACT |
 | `gm_RunRoundUpdate` | [Used marks of the guild privileges](machines/offices/amt-zunft-privilege-used-flags.md) | source | EXACT |
 | `gm_RunRoundUpdate` | [Verhoer (interrogation) action](machines/game-rules/verhoer-action.md) | source | EXACT |
-| `gm_SabotageHandlungItem` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | EXACT |
-| `gm_SabotageHandlungShipment` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | EXACT |
 | `gm_SearchStruct` | [Gebaeude (building) record lifecycle](machines/game-core/gm-gebaeude-lifecycle.md) | source | EXACT |
 | `gm_SelectEntityHeadSet` | [Characters overview](machines/characters/characters-overview.md) | native | EXACT |
 | `gm_SelectEntityHeadSet` | [Custom portrait head set ring](machines/characters/gm-portrait-scratch-ring.md) | native | EXACT |
 | `gm_SelectEntityHeadSet` | [Custom portrait head set ring](machines/characters/gm-portrait-scratch-ring.md) | native | EXACT |
 | `gm_SendPlayerMorningEvents` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
-| `gm_SendRandomTurnEvents` | [Random turn event dispatcher](machines/game-rules/entity-turn-event-dispatch.md) | source | EXACT |
 | `gm_SetBuildingWorkerLimits` | [gm_AllocGebaeude setup sequence](machines/game-core/gm-alloc-gebaeude-sequence.md) | source | EXACT |
 | `gm_SettleCardGameRound` | [Card deck slot owner](machines/game-rules/card-deck-slot.md) | source | EXACT |
 | `gm_SettleCardGameRound` | [Tavern card game session](machines/game-rules/card-game-session.md) | source | EXACT |
@@ -3280,6 +3214,72 @@ Game functions cited as the source of a machine.
 | `ReportFatalError` | [Error report dispatch](machines/runtime/runtime-err-report-dispatch.md) | source | EXACT |
 | `ReportMessage` | [Error report dispatch](machines/runtime/runtime-err-report-dispatch.md) | source | EXACT |
 | `ResetDisplayCounters` | [Cursor display counter slots](machines/ui/ui-d2-display-counter-slots.md) | source | EXACT |
+| `rndm_ExAnschlag` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
+| `rndm_ExBeinkleid` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
+| `rndm_ExBestechung` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
+| `rndm_ExErbschaft` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
+| `rndm_ExFernAchsenbruch` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | EXACT |
+| `rndm_ExFernBauern` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | EXACT |
+| `rndm_ExFernBrichtZusammen` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | EXACT |
+| `rndm_ExFernUnwetter` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | EXACT |
+| `rndm_ExFernVerfahren` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | EXACT |
+| `rndm_ExFernWinde` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | EXACT |
+| `rndm_ExGammel` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
+| `rndm_ExGeselleKommt` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
+| `rndm_ExGestank` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
+| `rndm_ExGildenausstellung` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
+| `rndm_ExGluecksspiel` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
+| `rndm_ExKarrenPlus` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | EXACT |
+| `rndm_ExKirchenzehntMin` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
+| `rndm_ExKirchenzehntPlus` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
+| `rndm_ExKleidung` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
+| `rndm_ExLaendereien` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
+| `rndm_ExLieder` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
+| `rndm_ExMallorca` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
+| `rndm_ExMeisterTalentMinus` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
+| `rndm_ExMeisterTalentPlus` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
+| `rndm_ExMilitaerzwecke` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
+| `rndm_ExPersonalGeschenk` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | EXACT |
+| `rndm_ExPersonalTod` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | EXACT |
+| `rndm_ExPersonalUnfall` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | EXACT |
+| `rndm_ExPersonalVerlaesst` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | EXACT |
+| `rndm_ExScherben` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
+| `rndm_ExSchmuggel` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
+| `rndm_ExSpekulationmin` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
+| `rndm_ExSpekulationplus` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
+| `rndm_ExSpielerApMinus` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | EXACT |
+| `rndm_ExSpielerApPlus` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | EXACT |
+| `rndm_ExSpielerUnfall` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | EXACT |
+| `rndm_ExSteuermin` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
+| `rndm_ExSteuerplus` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
+| `rndm_ExTaschendieb` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
+| `rndm_ExTomate` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
+| `rndm_ExUeberfall` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
+| `rndm_ExUmlandDiebstahl` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | EXACT |
+| `rndm_ExUmlandGuteWege` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | EXACT |
+| `rndm_ExUmlandRadbruch` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | EXACT |
+| `rndm_ExWaisenhaus` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
+| `rndm_ExWarendiebstahl` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
+| `rndm_ExWohltat` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
+| `rndm_GesundheitPlus1` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
+| `rndm_GesundheitPlus2` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
+| `rndm_Gesundung1` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
+| `rndm_Gesundung2` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
+| `rndm_Kaesetoast` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
+| `rndm_Krankheit1` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
+| `rndm_Krankheit2` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
+| `rndm_TalentMinus` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
+| `rndm_TalentPlus` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
+| `rndm_TaschendiebGelungen` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | EXACT |
+| `rndm_TaschendiebMisslungen` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
+| `rndv_AllocRandomEvents` | [Random turn event dispatcher](machines/game-rules/entity-turn-event-dispatch.md) | source | EXACT |
+| `rndv_ExecEvent` | [Random turn event dispatcher](machines/game-rules/entity-turn-event-dispatch.md) | source | EXACT |
+| `rndv_ExecEvent` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
+| `rndv_ExecEvent` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
+| `rndv_ExecEvent` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | EXACT |
+| `rndv_ExecEvent` | [Rounds, time and weather](machines/game-rules/map-game-rules-time.md) | source | EXACT |
+| `rndv_ExFunc` | [Random turn event dispatcher](machines/game-rules/entity-turn-event-dispatch.md) | native | UNKNOWN |
+| `rndv_ExFunc` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | native | UNKNOWN |
 | `RunForwardPathSearch` | [Grid path search](machines/game-rules/grid-path-search.md) | source | EXACT |
 | `RunSimKrankheiten` | [Accident and illness sweep, kinds 0x66 and 0x70](machines/actions/action-sim-unfall-krankheiten.md) | source | EXACT |
 | `RunSimUnfall` | [Accident and illness sweep, kinds 0x66 and 0x70](machines/actions/action-sim-unfall-krankheiten.md) | source | EXACT |

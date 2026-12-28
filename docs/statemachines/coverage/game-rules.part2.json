@@ -1,56 +1,56 @@
 [
   {
-    "functions": ["gm_HandleMsg2eSendAction4a"],
+    "functions": ["rndm_ExGeselleKommt"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-2d-44"
   },
   {
-    "functions": ["gm_HandleMsg30DamageWorker"],
+    "functions": ["rndm_ExMeisterTalentMinus"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-2d-44"
   },
   {
-    "functions": ["gm_HandleMsg32DeductGood"],
+    "functions": ["rndm_ExMilitaerzwecke"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-2d-44"
   },
   {
-    "functions": ["gm_HandleMsg33DeductBuildingGood"],
+    "functions": ["rndm_ExGammel"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-2d-44"
   },
   {
-    "functions": ["gm_HandleMsg39DebitWealth"],
+    "functions": ["rndm_TaschendiebMisslungen"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-2d-44"
   },
   {
-    "functions": ["gm_HandleMsg3aBoostSkill"],
+    "functions": ["rndm_TalentPlus"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-2d-44"
   },
   {
-    "functions": ["gm_HandleMsg3bReduceSkill"],
+    "functions": ["rndm_TalentMinus"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-2d-44"
   },
   {
-    "functions": ["gm_HandleMsg3eGrantBonus"],
+    "functions": ["rndm_Krankheit1"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-2d-44"
   },
   {
-    "functions": ["gm_HandleMsg3fCheckState"],
+    "functions": ["rndm_Krankheit2"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-2d-44"
   },
   {
-    "functions": ["gm_HandleMsg40ConsumeSlotBit"],
+    "functions": ["rndm_Gesundung1"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-2d-44"
   },
   {
-    "functions": ["gm_HandleMsg41ClearSickness"],
+    "functions": ["rndm_Gesundung2"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-2d-44"
   },
@@ -65,12 +65,12 @@
     "machine": "entity-turn-event-handlers-2d-44"
   },
   {
-    "functions": ["gm_HandleMsg44PostNews"],
+    "functions": ["rndm_Kaesetoast"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-2d-44"
   },
   {
-    "functions": ["gm_HandleMsgGrantPercentWealth"],
+    "functions": ["rndm_GesundheitPlus1"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-2d-44"
   },
@@ -100,7 +100,7 @@
     "machine": "privilege-action-handler"
   },
   {
-    "functions": ["gm_HandlePostSpouseSeasonMsg"],
+    "functions": ["rndm_GesundheitPlus2"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-2d-44"
   },
@@ -200,7 +200,7 @@
     "machine": "entity-turn-event-handlers-2d-44"
   },
   {
-    "functions": ["gm_HandleStenchFavorLoss"],
+    "functions": ["rndm_ExGestank"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-2d-44"
   },
@@ -537,7 +537,7 @@
     "machine": "disaster-scheduler"
   },
   {
-    "functions": ["gm_DispatchEntityMessage", "gm_NextRandMod", "gm_SendRandomTurnEvents"],
+    "functions": ["rndv_ExecEvent", "gm_NextRandMod", "rndv_AllocRandomEvents"],
     "verdict": "machine",
     "machine": "entity-turn-event-dispatch",
     "reason": "Primary source of entity-turn-event-dispatch."
@@ -560,7 +560,7 @@
     "machine": "ambient-animal-slot"
   },
   {
-    "functions": ["gm_BoostRandomBuildingLevel"],
+    "functions": ["rndm_ExMeisterTalentPlus"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-2d-44"
   },
@@ -580,7 +580,7 @@
     "machine": "card-deck-slot"
   },
   {
-    "functions": ["gm_NotifyEntityEventTarget"],
+    "functions": ["rndm_ExWarendiebstahl"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-2d-44"
   },

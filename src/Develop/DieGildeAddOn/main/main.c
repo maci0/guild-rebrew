@@ -7051,7 +7051,7 @@ void gm_BeginPlayerTurn(void)
 		gm_ActiveTownIndex,
 		-he_SumEventCostsForSubject(*(unsigned int*) &(*(int*) &gm_LocalPlayerSlot) & 0xffff)
 	);
-	gm_SendRandomTurnEvents(3, SLOT4((*(int*) &gm_LocalPlayerSlot) & 0xffff));
+	rndv_AllocRandomEvents(3, SLOT4((*(int*) &gm_LocalPlayerSlot) & 0xffff));
 	cm_RequestSysMessage(1, 0);
 	if (gm_ClientModeFlags & 4) {
 		sv_WaitForNetworkSync(0x24087);

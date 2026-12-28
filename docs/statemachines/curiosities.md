@@ -110,7 +110,7 @@ Machine: [Background music scheduler](machines/audio/music-scheduler.md) · Evid
 
 Random event 0x31, in which a dynasty wins a cart in a bet, silently fails half the time. A coin toss picks a downward search for the person to name in the message, but that loop only runs while the index is below its end, which is never true when counting down, so nobody is found and the event is declined.
 
-Machine: [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) · Evidence: `gm_DamageRandomBuilding:41`, `gm_DamageRandomBuilding:58`, `GOLDTL 0x0068127c`, `GOLDTL 0x004ba9f0` · Basis: byte-verified C source
+Machine: [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) · Evidence: `rndm_ExKarrenPlus:41`, `rndm_ExKarrenPlus:58`, `GOLDTL 0x0068127c`, `GOLDTL 0x004ba9f0` · Basis: byte-verified C source
 
 ### A blood feud that hits one ally
 
@@ -888,7 +888,7 @@ Machine: [Kerkermeister bestechen (bribe the jailer), kind 0x39 (HE_KERKER_MEIST
 
 The turn-event routine draws the number of extra events from its current private random state. It then seeds the generator from GetTickCount before drawing each event's payload value.
 
-Machine: [Random turn event dispatcher](machines/game-rules/entity-turn-event-dispatch.md) · Evidence: `GOLDTL 0x004bbc30`, `gm_SendRandomTurnEvents:7`, `gm_SendRandomTurnEvents:16` · Basis: byte-verified C source
+Machine: [Random turn event dispatcher](machines/game-rules/entity-turn-event-dispatch.md) · Evidence: `GOLDTL 0x004bbc30`, `rndv_AllocRandomEvents:7`, `rndv_AllocRandomEvents:16` · Basis: byte-verified C source
 
 ### The trial timer leaves the preset sentence selected
 

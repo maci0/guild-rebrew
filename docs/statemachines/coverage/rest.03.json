@@ -315,13 +315,13 @@
     "reason": "Applies a health change to a person (age curve plus bonus, or a servant's flat health) and at zero health clears the alive byte and sends kill message 0x72, which starts the death action."
   },
   {
-    "functions": ["gm_ApplyEntityPercentCredit"],
+    "functions": ["rndm_ExKirchenzehntMin"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-00-1b",
     "reason": "Turn event handler that pays a person 1 to 4 percent of his wealth from the town and messages him, skipped (0x400) when he holds object 0x290 or has stat range 7."
   },
   {
-    "functions": ["gm_ApplyEntityPercentDebit"],
+    "functions": ["rndm_ExErbschaft"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-00-1b",
     "reason": "Turn event handler that takes 2 to 5 percent of a person's wealth and messages him."
@@ -351,7 +351,7 @@
     "reason": "Applies one of six miracle effects (the listing has the same calls and constants): a wealth gift of 2 to 4 percent, a coin flip per person below -20 health that raises health by half its size, lightning that takes 10 to 25 off byte +0x5c of a building (text 0x1dfc), loss of an office seat, a talent set to 0 to 20, or money to the poorest dynasty, then messages all players."
   },
   {
-    "functions": ["gm_ApplyOfficePercentCredit"],
+    "functions": ["rndm_ExWohltat"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-00-1b",
     "reason": "Turn event handler that pays an office holder or graded person 1 to 4 percent of his wealth, skipped (0x400) for others or holders of object 0x290."
@@ -369,7 +369,7 @@
     "reason": "Fills the next free tax slot with law 0x0a's percentage of the person's value at +0x19c, pays it to the guild hall treasury when flag 1 is set and adds it to a running total when flag 2 is set."
   },
   {
-    "functions": ["gm_ApplyType16PercentDebit"],
+    "functions": ["rndm_ExMallorca"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-00-1b",
     "reason": "Turn event handler that needs at least one type 0x16 building, picks one of up to twelve at random and takes 2 to 6 percent of the person's wealth, else returns 0x400."
@@ -730,7 +730,7 @@
     "reason": "Draws the fourth card for each of the three seats, marks it dealt and counts it in the card counter at +0xb5."
   },
   {
-    "functions": ["gm_DeductRandomBuildingGood"],
+    "functions": ["rndu_HandleLagerMinus"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-2d-44",
     "reason": "Helper of turn events 0x32 and 0x33: picks one of the person's first eight shops or workshops at random and sells off the given share of every stocked good in its store."
@@ -738,7 +738,7 @@
   {
     "functions": ["gm_EntityMessageNoop"],
     "verdict": "stateless",
-    "reason": "Empty body, called by gm_HandleEntityMsg0c."
+    "reason": "Empty body, called by rndm_ExSteuermin."
   },
   {
     "functions": ["gm_EquipDuelist"],

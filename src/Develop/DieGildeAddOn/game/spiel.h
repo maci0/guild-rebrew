@@ -312,7 +312,7 @@ int gm_HasNoType5Owner(void);
 int gm_HasZeroWeightedLawFactor(const void*, const void*);
 unsigned int gm_NextRandMod(unsigned int n);
 void gm_PushCityHistorySample(void);
-int gm_SendRandomTurnEvents(int maxExtra, int entityId);
+int rndv_AllocRandomEvents(int maxExtra, int entityId);
 void gm_UpdateActiveEntities(void);
 int gv_RequestActivateSection(char* owner, char* entity, int fieldType);
 void he_InitDunkleEcke(char* u);

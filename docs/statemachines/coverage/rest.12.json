@@ -739,7 +739,7 @@
   {
     "functions": [
       "BFfacetable",
-      "d3_FlInfoChunkTable",
+      "bgftable",
       "BFtextable",
       "BFmattable",
       "BFmeshtable",

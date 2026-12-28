@@ -816,7 +816,7 @@ void he_NotifyAction0x35Success(void* recipient);
 void cm_RequestChangeFloat(int, int, float);
 int gv_FindEntityGraveSlot(int, unsigned char**, void**);
 int gv_SendSetGraveOwner(int*, char*, int, int);
-int gm_DispatchEntityMessage(void*);
+int rndv_ExecEvent(void*);
 void* gm_StartFilteredEntitySearch(int, int, int);
 char* gm_AddObjekt(void);
 void* gm_FindNextFilteredEntity(void);
@@ -3182,7 +3182,7 @@ void he_StartRandomEvent(char* e)
 void he_RunAction0x42EntityMsg(char* action)
 {
 	if (((HE_ACTION_RECORD*) action)->action_state != -2) {
-		gm_DispatchEntityMessage(action + 0xac);
+		rndv_ExecEvent(action + 0xac);
 	}
 	((int (*)(int)) he_FreeAction)((int) action);
 }

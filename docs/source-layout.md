@@ -164,6 +164,20 @@ Gold material-index and version tags share skip helpers in some editions.
 Mesh completion has edition-specific callbacks. Keep those identities tied
 to the later behavior.
 
+### Random turn events
+
+Base v1.01 `F3/f3_randomevents.c` contains `rndv_ExecEvent`,
+`rndv_AllocRandomEvents`, and `rndv_ExFunc`. The base and all four Gold clients
+dispatch the same 69 event IDs. Matching sequences include the shipment
+handlers' action search and the stock handlers' calls to `rndu_HandleLagerMinus`.
+The base table supplies the actual callback addresses, including entries whose
+catalog addresses are displaced. `DieGildeAddOn/ai/gm_zufall_ereignisse.c`
+holds the Gold run. Its original Gold path remains open.
+
+Gold shares callbacks for `0x06`/`0x08`, `0x12`/`0x13`, and
+`0x42`–`0x44` in some editions. It also replaces some of the base return-only
+entries. Use the native table in each edition to establish callback ownership.
+
 ### Order of the clients
 
 Each client links the engine units first, then the game units. Every cited

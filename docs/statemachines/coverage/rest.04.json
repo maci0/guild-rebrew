@@ -377,7 +377,7 @@
     "reason": "From year 8 on, every fourth year averages the last four city samples and the justice rating and posts the city mood report to every player."
   },
   {
-    "functions": ["gm_PostRepairBuildingMessage"],
+    "functions": ["rndm_ExFernWinde"],
     "verdict": "machine",
     "machine": "entity-turn-event-handlers-1d-38",
     "reason": "Event handler that finds up to 8 kind 0xf actions on the entity's buildings involving a 'G' record and posts a repair message naming the towns and a 2 to 4 count."
@@ -504,13 +504,13 @@
     "reason": "Daily step (he_RunDailyActionMaintenance) for the kind 0x16 taverns: tells the dynasty owner whether the use ratio +0x6b/+0x69 fell below one half, then moves +0x65 to +0x6d and clears +0x65, +0x69 and +0x6b."
   },
   {
-    "functions": ["gm_SabotageHandlungItem"],
+    "functions": ["rndm_ExFernUnwetter"],
     "verdict": "machine",
     "machine": "entity-turn-event-handlers-1d-38",
     "reason": "Event handler that, unless object 0x290 protects the victim, cuts the quality of one of the victim's trade goods to 60 to 94 percent and reports it."
   },
   {
-    "functions": ["gm_SabotageHandlungShipment"],
+    "functions": ["rndm_ExFernBrichtZusammen"],
     "verdict": "machine",
     "machine": "entity-turn-event-handlers-1d-38",
     "reason": "Event handler that, unless object 0x290 protects the victim, destroys one of the victim's trade shipments, restamps its action and reports the lost value."
@@ -665,10 +665,10 @@
     "reason": "AI social method executors: pamphlet (message 0x35 against a person), threaten (skill 4 duel roll, message 0x2e, costs 2) and denounce (message 0x2f, costs 3)."
   },
   {
-    "functions": ["RandomMoneyTransfer", "gm_HandleEntityMsg06", "gm_HandleEntityMsg08", "gm_HandleEntityMsg0b"],
+    "functions": ["RandomMoneyTransfer", "gm_HandleEntityMsg06", "gm_HandleEntityMsg08"],
     "verdict": "machine",
     "machine": "entity-turn-event-handlers-00-1b",
-    "reason": "Entity message handlers 0x06 and 0x08 (and GOLD 0x0b): grant 1 to 3 percent (GOLD 0x08 and 0x0b differ) of the person's wealth and post the message text."
+    "reason": "Percentage transfer helper and its handlers for 0x06, 0x08 and DirectDraw 0x09. DirectDraw also uses the helper for 0x0b."
   },
   {
     "functions": ["gm_LoadHistoricalTable", "gm_LookupHistoricalEntry", "gm_ResetHistoricalCursors"],

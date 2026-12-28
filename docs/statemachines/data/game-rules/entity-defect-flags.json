@@ -80,7 +80,7 @@
     {
       "id": "afflict",
       "label": "gm_ApplyRandomEntityDefect(entity)",
-      "doc": "A random turn event (message 0x3e, gm_HandleMsg3eGrantBonus) inflicts a lasting defect on a person, unless the person has special object 0x290."
+      "doc": "A random turn event (message 0x3e, rndm_Krankheit1) inflicts a lasting defect on a person, unless the person has special object 0x290."
     },
     {
       "id": "cure",

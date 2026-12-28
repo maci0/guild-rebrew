@@ -9,37 +9,37 @@
   "stateVar": "msg->op",
   "sources": [
     {
-      "function": "gm_DispatchEntityMessage",
+      "function": "rndv_ExecEvent",
       "module": "GOLDTL",
       "va": "0x004bbbd0",
       "basis": "source"
     },
     {
-      "function": "gm_HandleMsg00DebitWealth",
+      "function": "rndm_ExSteuerplus",
       "module": "GOLDTL",
       "va": "0x004b6650",
       "basis": "source"
     },
     {
-      "function": "gm_HandleMsg01DebitWealth",
+      "function": "rndm_ExSpekulationplus",
       "module": "GOLDTL",
       "va": "0x004b6740",
       "basis": "source"
     },
     {
-      "function": "gm_HandleMsg02PayOfficeHolder",
+      "function": "rndm_ExBestechung",
       "module": "GOLDTL",
       "va": "0x004b6830",
       "basis": "source"
     },
     {
-      "function": "gm_HandleMsg03DebitWealth",
+      "function": "rndm_ExGluecksspiel",
       "module": "GOLDTL",
       "va": "0x004b6a00",
       "basis": "source"
     },
     {
-      "function": "gm_HandleMsg04DebitWealth",
+      "function": "rndm_ExKirchenzehntPlus",
       "module": "GOLDTL",
       "va": "0x004b6af0",
       "basis": "source"
@@ -51,91 +51,91 @@
       "basis": "source"
     },
     {
-      "function": "gm_HandleMsg0aGrantBonus",
+      "function": "rndm_ExSchmuggel",
       "module": "GOLDTL",
       "va": "0x004b70c0",
       "basis": "source"
     },
     {
-      "function": "gm_HandleMsg0bGrantBonus",
+      "function": "rndm_ExScherben",
       "module": "GOLDTL",
       "va": "0x004b71a0",
       "basis": "source"
     },
     {
-      "function": "gm_HandleEntityMsg0c",
+      "function": "rndm_ExSteuermin",
       "module": "GOLDTL",
       "va": "0x004b7280",
       "basis": "source"
     },
     {
-      "function": "gm_HandleMsg0dGrantBonus",
+      "function": "rndm_ExSpekulationmin",
       "module": "GOLDTL",
       "va": "0x004b73b0",
       "basis": "source"
     },
     {
-      "function": "gm_HandleMsg0eGrantBonus",
+      "function": "rndm_ExTaschendieb",
       "module": "GOLDTL",
       "va": "0x004b74b0",
       "basis": "source"
     },
     {
-      "function": "gm_HandleMsg11GrantBonus",
+      "function": "rndm_ExLieder",
       "module": "GOLDTL",
       "va": "0x004b7800",
       "basis": "source"
     },
     {
-      "function": "gm_HandleMsg14FineEntity",
+      "function": "rndm_ExLaendereien",
       "module": "GOLDTL",
       "va": "0x004b7b60",
       "basis": "source"
     },
     {
-      "function": "gm_HandleMsg15BoostFavor",
+      "function": "rndm_ExAnschlag",
       "module": "GOLDTL",
       "va": "0x004b7c70",
       "basis": "source"
     },
     {
-      "function": "gm_HandleMsg16BoostFavor",
+      "function": "rndm_ExBeinkleid",
       "module": "GOLDTL",
       "va": "0x004b7d70",
       "basis": "source"
     },
     {
-      "function": "gm_HandleEntityMsg17",
+      "function": "rndm_ExUeberfall",
       "module": "GOLDTL",
       "va": "0x004b7e70",
       "basis": "source"
     },
     {
-      "function": "gm_HandleEntityMsg18",
+      "function": "rndm_ExWaisenhaus",
       "module": "GOLDTL",
       "va": "0x004b7f70",
       "basis": "source"
     },
     {
-      "function": "gm_HandleMsg19GrantBonusAndFavor",
+      "function": "rndm_ExGildenausstellung",
       "module": "GOLDTL",
       "va": "0x004b8130",
       "basis": "source"
     },
     {
-      "function": "gm_HandleMsg1aDropFavor",
+      "function": "rndm_ExKleidung",
       "module": "GOLDTL",
       "va": "0x004b82f0",
       "basis": "source"
     },
     {
-      "function": "gm_HandleMsg1bDropFavor",
+      "function": "rndm_ExTomate",
       "module": "GOLDTL",
       "va": "0x004b8410",
       "basis": "source"
     },
     {
-      "function": "gm_ApplyEntityPercentDebit",
+      "function": "rndm_ExErbschaft",
       "basis": "source"
     },
     {
@@ -143,7 +143,7 @@
       "basis": "source"
     },
     {
-      "function": "gm_ApplyType16PercentDebit",
+      "function": "rndm_ExMallorca",
       "basis": "source"
     },
     {
@@ -151,11 +151,11 @@
       "basis": "source"
     },
     {
-      "function": "gm_ApplyEntityPercentCredit",
+      "function": "rndm_ExKirchenzehntMin",
       "basis": "source"
     },
     {
-      "function": "gm_ApplyOfficePercentCredit",
+      "function": "rndm_ExWohltat",
       "basis": "source"
     },
     {
@@ -226,7 +226,7 @@
     {
       "id": "handle",
       "label": "handler(msg)",
-      "doc": "gm_DispatchEntityMessage calls the table entry."
+      "doc": "rndv_ExecEvent calls the table entry."
     }
   ],
   "initial": "idle",
@@ -427,20 +427,20 @@
       "to": "route",
       "event": "handle",
       "doc": "A random turn event arrives for one entity.",
-      "src": "gm_DispatchEntityMessage:16"
+      "src": "rndv_ExecEvent:16"
     },
     {
       "from": "done",
       "to": "route",
       "event": "handle",
       "doc": "The next random turn event arrives.",
-      "src": "gm_DispatchEntityMessage:16"
+      "src": "rndv_ExecEvent:16"
     },
     {
       "from": "route",
       "to": "op-00",
       "guard": "op == 0x00",
-      "doc": "Event 0x00 is handled by gm_HandleMsg00DebitWealth. A windfall: the entity gains 1 to 3 percent of its wealth.",
+      "doc": "Event 0x00 is handled by rndm_ExSteuerplus. A windfall: the entity gains 1 to 3 percent of its wealth.",
       "src": "0x006811b8"
     },
     {
@@ -452,7 +452,7 @@
       ],
       "returns": "1",
       "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
-      "src": "gm_HandleMsg00DebitWealth:9"
+      "src": "rndm_ExSteuerplus:9"
     },
     {
       "from": "op-00",
@@ -466,13 +466,13 @@
       ],
       "returns": "0",
       "doc": "The event happens. The entity receives (rand(3) + 1) percent of its own wealth from nowhere (source -1). The entity is told by a message.",
-      "src": "gm_HandleMsg00DebitWealth:15"
+      "src": "rndm_ExSteuerplus:15"
     },
     {
       "from": "route",
       "to": "op-01",
       "guard": "op == 0x01",
-      "doc": "Event 0x01 is handled by gm_HandleMsg01DebitWealth. A money gain that holders of office 0x0e never get.",
+      "doc": "Event 0x01 is handled by rndm_ExSpekulationplus. A money gain that holders of office 0x0e never get.",
       "src": "0x006811bc"
     },
     {
@@ -484,7 +484,7 @@
       ],
       "returns": "1",
       "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
-      "src": "gm_HandleMsg01DebitWealth:10"
+      "src": "rndm_ExSpekulationplus:10"
     },
     {
       "from": "op-01",
@@ -495,7 +495,7 @@
       ],
       "returns": "0x400",
       "doc": "The event does not fit and is declined with code 0x400. It only happens when the entity does not hold office 0x0e (Amt byte +0x166).",
-      "src": "gm_HandleMsg01DebitWealth:13"
+      "src": "rndm_ExSpekulationplus:13"
     },
     {
       "from": "op-01",
@@ -509,13 +509,13 @@
       ],
       "returns": "0",
       "doc": "The event happens. The entity receives (rand(3) + 2) percent of its wealth, 2 to 4 percent, from nowhere (source -1). The entity is told by a message.",
-      "src": "gm_HandleMsg01DebitWealth:21"
+      "src": "rndm_ExSpekulationplus:21"
     },
     {
       "from": "route",
       "to": "op-02",
       "guard": "op == 0x02",
-      "doc": "Event 0x02 is handled by gm_HandleMsg02PayOfficeHolder. An applicant for an office (the rank 3 holder of the entity's office group) gives the entity money and asks for its vote.",
+      "doc": "Event 0x02 is handled by rndm_ExBestechung. An applicant for an office (the rank 3 holder of the entity's office group) gives the entity money and asks for its vote.",
       "src": "0x006811c0"
     },
     {
@@ -527,7 +527,7 @@
       ],
       "returns": "1",
       "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
-      "src": "gm_HandleMsg02PayOfficeHolder:18"
+      "src": "rndm_ExBestechung:18"
     },
     {
       "from": "op-02",
@@ -538,7 +538,7 @@
       ],
       "returns": "0x400",
       "doc": "The event does not fit this entity and is declined with code 0x400. It only happens when the entity holds an office of group 1 to 6 and a person of kind 3 or 4 holds a rank 3 office of that group.",
-      "src": "gm_HandleMsg02PayOfficeHolder:21"
+      "src": "rndm_ExBestechung:21"
     },
     {
       "from": "op-02",
@@ -554,13 +554,13 @@
       ],
       "returns": "0",
       "doc": "The event happens. The rank 3 office holder of the entity's office group pays the entity (rand(4) + 2) percent of the holder's wealth. The entity is told by a message.",
-      "src": "gm_HandleMsg02PayOfficeHolder:74"
+      "src": "rndm_ExBestechung:74"
     },
     {
       "from": "route",
       "to": "op-03",
       "guard": "op == 0x03",
-      "doc": "Event 0x03 is handled by gm_HandleMsg03DebitWealth. A second money gain that holders of office 0x0e never get.",
+      "doc": "Event 0x03 is handled by rndm_ExGluecksspiel. A second money gain that holders of office 0x0e never get.",
       "src": "0x006811c4"
     },
     {
@@ -572,7 +572,7 @@
       ],
       "returns": "1",
       "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
-      "src": "gm_HandleMsg03DebitWealth:11"
+      "src": "rndm_ExGluecksspiel:11"
     },
     {
       "from": "op-03",
@@ -583,7 +583,7 @@
       ],
       "returns": "0x400",
       "doc": "The event does not fit and is declined with code 0x400. It only happens when the entity does not hold office 0x0e.",
-      "src": "gm_HandleMsg03DebitWealth:14"
+      "src": "rndm_ExGluecksspiel:14"
     },
     {
       "from": "op-03",
@@ -597,13 +597,13 @@
       ],
       "returns": "0",
       "doc": "The event happens. The entity receives (rand(3) + 1) percent of its wealth, 1 to 3 percent, from nowhere (source -1); the 1 is the double dbl_1_0_alt at GoldTL 0x006629c8. The entity is told by a message.",
-      "src": "gm_HandleMsg03DebitWealth:22"
+      "src": "rndm_ExGluecksspiel:22"
     },
     {
       "from": "route",
       "to": "op-04",
       "guard": "op == 0x04",
-      "doc": "Event 0x04 is handled by gm_HandleMsg04DebitWealth. A money gain for every occupation group except group 7.",
+      "doc": "Event 0x04 is handled by rndm_ExKirchenzehntPlus. A money gain for every occupation group except group 7.",
       "src": "0x006811c8"
     },
     {
@@ -615,7 +615,7 @@
       ],
       "returns": "1",
       "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
-      "src": "gm_HandleMsg04DebitWealth:9"
+      "src": "rndm_ExKirchenzehntPlus:9"
     },
     {
       "from": "op-04",
@@ -626,7 +626,7 @@
       ],
       "returns": "0x400",
       "doc": "The event does not fit and is declined with code 0x400. It only happens when the entity's occupation is not in stat range 7 (gm_MapEntityStatRange).",
-      "src": "gm_HandleMsg04DebitWealth:12"
+      "src": "rndm_ExKirchenzehntPlus:12"
     },
     {
       "from": "op-04",
@@ -640,7 +640,7 @@
       ],
       "returns": "0",
       "doc": "The event happens. The entity receives (rand(4) + 1) percent of its wealth, 1 to 4 percent, from nowhere (source -1). The entity is told by a message.",
-      "src": "gm_HandleMsg04DebitWealth:19"
+      "src": "rndm_ExKirchenzehntPlus:19"
     },
     {
       "from": "route",
@@ -678,7 +678,7 @@
       "from": "route",
       "to": "op-0a",
       "guard": "op == 0x0a",
-      "doc": "Event 0x0a is handled by gm_HandleMsg0aGrantBonus. A small bonus of 1.25 or 2.5 percent of the entity's wealth.",
+      "doc": "Event 0x0a is handled by rndm_ExSchmuggel. A small bonus of 1.25 or 2.5 percent of the entity's wealth.",
       "src": "0x006811e0"
     },
     {
@@ -690,7 +690,7 @@
       ],
       "returns": "1",
       "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
-      "src": "gm_HandleMsg0aGrantBonus:10"
+      "src": "rndm_ExSchmuggel:10"
     },
     {
       "from": "op-0a",
@@ -704,13 +704,13 @@
       ],
       "returns": "0",
       "doc": "The event happens. The entity receives (rand(2) + 1) * 1.25 percent of its wealth (source -1). The entity is told by a message.",
-      "src": "gm_HandleMsg0aGrantBonus:17"
+      "src": "rndm_ExSchmuggel:17"
     },
     {
       "from": "route",
       "to": "op-0b",
       "guard": "op == 0x0b",
-      "doc": "Event 0x0b is handled by gm_HandleMsg0bGrantBonus. A small bonus of a few 120ths of the entity's wealth.",
+      "doc": "Event 0x0b is handled by rndm_ExScherben. A small bonus of a few 120ths of the entity's wealth.",
       "src": "0x006811e4"
     },
     {
@@ -722,7 +722,7 @@
       ],
       "returns": "1",
       "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
-      "src": "gm_HandleMsg0bGrantBonus:10"
+      "src": "rndm_ExScherben:10"
     },
     {
       "from": "op-0b",
@@ -736,13 +736,13 @@
       ],
       "returns": "0",
       "doc": "The event happens. The entity receives wealth * (rand(3) + 2) / 120, 2 to 4 120ths of its wealth (source -1). The entity is told by a message.",
-      "src": "gm_HandleMsg0bGrantBonus:17"
+      "src": "rndm_ExScherben:17"
     },
     {
       "from": "route",
       "to": "op-0c",
       "guard": "op == 0x0c",
-      "doc": "gm_HandleEntityMsg0c handles event 0x0c. A loss of 1 to 3 percent of wealth that holders of office 0x0e never suffer.",
+      "doc": "rndm_ExSteuermin handles event 0x0c. A loss of 1 to 3 percent of wealth that holders of office 0x0e never suffer.",
       "src": "0x006811e8"
     },
     {
@@ -754,7 +754,7 @@
       ],
       "returns": "1",
       "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
-      "src": "gm_HandleEntityMsg0c:10"
+      "src": "rndm_ExSteuermin:10"
     },
     {
       "from": "op-0c",
@@ -765,7 +765,7 @@
       ],
       "returns": "0x400",
       "doc": "The event does not fit and is declined with code 0x400. It only happens when the entity does not hold office 0x0e.",
-      "src": "gm_HandleEntityMsg0c:13"
+      "src": "rndm_ExSteuermin:13"
     },
     {
       "from": "op-0c",
@@ -776,7 +776,7 @@
       ],
       "returns": "0x400",
       "doc": "The entity owns the active special object 0x290, the Crystal Ball, which wards off harmful random events. Code 0x400 tells the sender the event did not happen.",
-      "src": "gm_HandleEntityMsg0c:16"
+      "src": "rndm_ExSteuermin:16"
     },
     {
       "from": "op-0c",
@@ -790,13 +790,13 @@
       ],
       "returns": "0",
       "doc": "The event happens. The entity loses (rand(3) + 1) percent of its wealth (destination -1). The entity is told by a message.",
-      "src": "gm_HandleEntityMsg0c:28"
+      "src": "rndm_ExSteuermin:28"
     },
     {
       "from": "route",
       "to": "op-0d",
       "guard": "op == 0x0d",
-      "doc": "Event 0x0d is handled by gm_HandleMsg0dGrantBonus. A money loss.",
+      "doc": "Event 0x0d is handled by rndm_ExSpekulationmin. A money loss.",
       "src": "0x006811ec"
     },
     {
@@ -808,7 +808,7 @@
       ],
       "returns": "1",
       "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
-      "src": "gm_HandleMsg0dGrantBonus:10"
+      "src": "rndm_ExSpekulationmin:10"
     },
     {
       "from": "op-0d",
@@ -819,7 +819,7 @@
       ],
       "returns": "0x400",
       "doc": "The entity owns the active special object 0x290, the Crystal Ball, which wards off harmful random events. Code 0x400 tells the sender the event did not happen.",
-      "src": "gm_HandleMsg0dGrantBonus:13"
+      "src": "rndm_ExSpekulationmin:13"
     },
     {
       "from": "op-0d",
@@ -833,13 +833,13 @@
       ],
       "returns": "0",
       "doc": "The event happens. The entity loses (rand(3) + 2) percent of its wealth, 2 to 4 percent (destination -1). The entity is told by a message.",
-      "src": "gm_HandleMsg0dGrantBonus:20"
+      "src": "rndm_ExSpekulationmin:20"
     },
     {
       "from": "route",
       "to": "op-0e",
       "guard": "op == 0x0e",
-      "doc": "Event 0x0e is handled by gm_HandleMsg0eGrantBonus. A loss of 1 or 2 percent of wealth.",
+      "doc": "Event 0x0e is handled by rndm_ExTaschendieb. A loss of 1 or 2 percent of wealth.",
       "src": "0x006811f0"
     },
     {
@@ -851,7 +851,7 @@
       ],
       "returns": "1",
       "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
-      "src": "gm_HandleMsg0eGrantBonus:8"
+      "src": "rndm_ExTaschendieb:8"
     },
     {
       "from": "op-0e",
@@ -862,7 +862,7 @@
       ],
       "returns": "0x400",
       "doc": "The entity owns the active special object 0x290, the Crystal Ball, which wards off harmful random events. Code 0x400 tells the sender the event did not happen.",
-      "src": "gm_HandleMsg0eGrantBonus:11"
+      "src": "rndm_ExTaschendieb:11"
     },
     {
       "from": "op-0e",
@@ -875,14 +875,14 @@
         "he_PostEntityMessage"
       ],
       "returns": "0",
-      "doc": "The event happens. The entity loses (rand(2) + 1) percent of its wealth and is told by a message. If the amount exceeds the wealth (possible only with negative wealth) it returns 0 without transfer or message (gm_HandleMsg0eGrantBonus:15).",
-      "src": "gm_HandleMsg0eGrantBonus:19"
+      "doc": "The event happens. The entity loses (rand(2) + 1) percent of its wealth and is told by a message. If the amount exceeds the wealth (possible only with negative wealth) it returns 0 without transfer or message (rndm_ExTaschendieb:15).",
+      "src": "rndm_ExTaschendieb:19"
     },
     {
       "from": "route",
       "to": "op-11",
       "guard": "op == 0x11",
-      "doc": "gm_HandleMsg11GrantBonus handles event 0x11. A loss of 1 to 3 percent of wealth in a story that involves another person.",
+      "doc": "rndm_ExLieder handles event 0x11. A loss of 1 to 3 percent of wealth in a story that involves another person.",
       "src": "0x006811fc"
     },
     {
@@ -894,7 +894,7 @@
       ],
       "returns": "1",
       "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
-      "src": "gm_HandleMsg11GrantBonus:14"
+      "src": "rndm_ExLieder:14"
     },
     {
       "from": "op-11",
@@ -905,7 +905,7 @@
       ],
       "returns": "0x400",
       "doc": "The entity owns the active special object 0x290, the Crystal Ball, which wards off harmful random events. Code 0x400 tells the sender the event did not happen.",
-      "src": "gm_HandleMsg11GrantBonus:17"
+      "src": "rndm_ExLieder:17"
     },
     {
       "from": "op-11",
@@ -916,7 +916,7 @@
       ],
       "returns": "0x400",
       "doc": "The event does not fit and is declined with code 0x400. It only happens when ai_FindEntityInFavorRange finds another person, whom the message names, and gm_ResolveEntityById resolves it.",
-      "src": "gm_HandleMsg11GrantBonus:23"
+      "src": "rndm_ExLieder:23"
     },
     {
       "from": "op-11",
@@ -930,13 +930,13 @@
       ],
       "returns": "0",
       "doc": "The event happens. The entity loses (rand(3) + 1) percent of its wealth. The entity is told by a message.",
-      "src": "gm_HandleMsg11GrantBonus:33"
+      "src": "rndm_ExLieder:33"
     },
     {
       "from": "route",
       "to": "op-14",
       "guard": "op == 0x14",
-      "doc": "Event 0x14 is handled by gm_HandleMsg14FineEntity. A travelling salesman sells the entity estates in Atlantis: it loses 1 to 3 percent of its wealth for 2 to 16 hectares.",
+      "doc": "Event 0x14 is handled by rndm_ExLaendereien. A travelling salesman sells the entity estates in Atlantis: it loses 1 to 3 percent of its wealth for 2 to 16 hectares.",
       "src": "0x00681208"
     },
     {
@@ -948,7 +948,7 @@
       ],
       "returns": "1",
       "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
-      "src": "gm_HandleMsg14FineEntity:8"
+      "src": "rndm_ExLaendereien:8"
     },
     {
       "from": "op-14",
@@ -959,7 +959,7 @@
       ],
       "returns": "0x400",
       "doc": "The entity owns the active special object 0x290, the Crystal Ball, which wards off harmful random events. Code 0x400 tells the sender the event did not happen.",
-      "src": "gm_HandleMsg14FineEntity:11"
+      "src": "rndm_ExLaendereien:11"
     },
     {
       "from": "op-14",
@@ -973,13 +973,13 @@
       ],
       "returns": "0",
       "doc": "The event happens. The entity loses (rand(3) + 1) percent of its wealth. The text also gets rand(15) + 2, the hectares bought. The entity is told by a message.",
-      "src": "gm_HandleMsg14FineEntity:16"
+      "src": "rndm_ExLaendereien:16"
     },
     {
       "from": "route",
       "to": "op-15",
       "guard": "op == 0x15",
-      "doc": "Event 0x15 is handled by gm_HandleMsg15BoostFavor. A random person comes to like the entity more.",
+      "doc": "Event 0x15 is handled by rndm_ExAnschlag. A random person comes to like the entity more.",
       "src": "0x0068120c"
     },
     {
@@ -991,7 +991,7 @@
       ],
       "returns": "1",
       "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
-      "src": "gm_HandleMsg15BoostFavor:11"
+      "src": "rndm_ExAnschlag:11"
     },
     {
       "from": "op-15",
@@ -1002,7 +1002,7 @@
       ],
       "returns": "0x400",
       "doc": "The event does not fit and is declined with code 0x400. It only happens when gm_FindEntityCandidatesInRange finds one other person.",
-      "src": "gm_HandleMsg15BoostFavor:15"
+      "src": "rndm_ExAnschlag:15"
     },
     {
       "from": "op-15",
@@ -1016,13 +1016,13 @@
       ],
       "returns": "0",
       "doc": "The event happens. The favor between the entity and that person rises by rand(4) * 2 + 4. A message tells the entity.",
-      "src": "gm_HandleMsg15BoostFavor:20"
+      "src": "rndm_ExAnschlag:20"
     },
     {
       "from": "route",
       "to": "op-16",
       "guard": "op == 0x16",
-      "doc": "Event 0x16 is handled by gm_HandleMsg16BoostFavor. Someone already friendly comes to like the entity more.",
+      "doc": "Event 0x16 is handled by rndm_ExBeinkleid. Someone already friendly comes to like the entity more.",
       "src": "0x00681210"
     },
     {
@@ -1034,7 +1034,7 @@
       ],
       "returns": "1",
       "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
-      "src": "gm_HandleMsg16BoostFavor:11"
+      "src": "rndm_ExBeinkleid:11"
     },
     {
       "from": "op-16",
@@ -1045,7 +1045,7 @@
       ],
       "returns": "0x400",
       "doc": "The event does not fit and is declined with code 0x400. It only happens when gm_FindEntityCandidatesInRange finds a person whose favor is between 33 and 100.",
-      "src": "gm_HandleMsg16BoostFavor:15"
+      "src": "rndm_ExBeinkleid:15"
     },
     {
       "from": "op-16",
@@ -1059,13 +1059,13 @@
       ],
       "returns": "0",
       "doc": "The event happens. The favor between the two rises by 2 * rand(5) + 6. A message tells the entity.",
-      "src": "gm_HandleMsg16BoostFavor:20"
+      "src": "rndm_ExBeinkleid:20"
     },
     {
       "from": "route",
       "to": "op-17",
       "guard": "op == 0x17",
-      "doc": "gm_HandleEntityMsg17 handles event 0x17. Someone already friendly comes to like the entity more, by a wider random amount.",
+      "doc": "rndm_ExUeberfall handles event 0x17. Someone already friendly comes to like the entity more, by a wider random amount.",
       "src": "0x00681214"
     },
     {
@@ -1077,7 +1077,7 @@
       ],
       "returns": "1",
       "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
-      "src": "gm_HandleEntityMsg17:11"
+      "src": "rndm_ExUeberfall:11"
     },
     {
       "from": "op-17",
@@ -1088,7 +1088,7 @@
       ],
       "returns": "0x400",
       "doc": "The event does not fit and is declined with code 0x400. It only happens when gm_FindEntityCandidatesInRange finds a person whose favor is between 33 and 100.",
-      "src": "gm_HandleEntityMsg17:15"
+      "src": "rndm_ExUeberfall:15"
     },
     {
       "from": "op-17",
@@ -1102,13 +1102,13 @@
       ],
       "returns": "0",
       "doc": "The event happens. The favor between the two rises by 2 * rand(7) + 6. A message tells the entity.",
-      "src": "gm_HandleEntityMsg17:20"
+      "src": "rndm_ExUeberfall:20"
     },
     {
       "from": "route",
       "to": "op-18",
       "guard": "op == 0x18",
-      "doc": "Event 0x18 is handled by gm_HandleEntityMsg18. The entity donates to the orphanage and wins the favor of the clergy, the owners of all class 7 buildings (Church, Abbey, Cathedral).",
+      "doc": "Event 0x18 is handled by rndm_ExWaisenhaus. The entity donates to the orphanage and wins the favor of the clergy, the owners of all class 7 buildings (Church, Abbey, Cathedral).",
       "src": "0x00681218"
     },
     {
@@ -1120,7 +1120,7 @@
       ],
       "returns": "1",
       "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
-      "src": "gm_HandleEntityMsg18:17"
+      "src": "rndm_ExWaisenhaus:17"
     },
     {
       "from": "op-18",
@@ -1131,7 +1131,7 @@
       ],
       "returns": "0x400",
       "doc": "The entity owns the active special object 0x290, the Crystal Ball, which wards off harmful random events. Code 0x400 tells the sender the event did not happen.",
-      "src": "gm_HandleEntityMsg18:20"
+      "src": "rndm_ExWaisenhaus:20"
     },
     {
       "from": "op-18",
@@ -1142,7 +1142,7 @@
       ],
       "returns": "0x400",
       "doc": "The event does not fit and is declined with code 0x400. It only happens when at least one church (class 7: Church, Abbey, Cathedral) has an owner.",
-      "src": "gm_HandleEntityMsg18:37"
+      "src": "rndm_ExWaisenhaus:37"
     },
     {
       "from": "op-18",
@@ -1157,13 +1157,13 @@
       ],
       "returns": "0",
       "doc": "The event happens. Favor with each distinct owner of a church (class 7) rises by rand(4) * 2 + 6; the entity pays (rand(4) + 2) percent of its wealth and is told by a message.",
-      "src": "gm_HandleEntityMsg18:51"
+      "src": "rndm_ExWaisenhaus:51"
     },
     {
       "from": "route",
       "to": "op-19",
       "guard": "op == 0x19",
-      "doc": "Event 0x19 is handled by gm_HandleMsg19GrantBonusAndFavor. A person of imperial rank spends money and wins favor with everyone of the same occupation group.",
+      "doc": "Event 0x19 is handled by rndm_ExGildenausstellung. A person of imperial rank spends money and wins favor with everyone of the same occupation group.",
       "src": "0x0068121c"
     },
     {
@@ -1175,7 +1175,7 @@
       ],
       "returns": "1",
       "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
-      "src": "gm_HandleMsg19GrantBonusAndFavor:15"
+      "src": "rndm_ExGildenausstellung:15"
     },
     {
       "from": "op-19",
@@ -1186,7 +1186,7 @@
       ],
       "returns": "0x400",
       "doc": "The event does not fit and is declined with code 0x400. It only happens when byte +0x169 is in 0x1e to 0x21 (the range the imperial rank privilege tests) and the occupation maps to a stat range.",
-      "src": "gm_HandleMsg19GrantBonusAndFavor:18"
+      "src": "rndm_ExGildenausstellung:18"
     },
     {
       "from": "op-19",
@@ -1197,7 +1197,7 @@
       ],
       "returns": "0x400",
       "doc": "The entity owns the active special object 0x290, the Crystal Ball, which wards off harmful random events. Code 0x400 tells the sender the event did not happen.",
-      "src": "gm_HandleMsg19GrantBonusAndFavor:25"
+      "src": "rndm_ExGildenausstellung:25"
     },
     {
       "from": "op-19",
@@ -1212,13 +1212,13 @@
       ],
       "returns": "0",
       "doc": "The event happens. Favor with every AI person of the same occupation group rises by rand(8) + 1, and the entity pays (rand(4) + 1) percent of its wealth, 1 to 4 percent; the 1 is the double dbl_1_0_alt at GoldTL 0x006629c8. The entity is told by a message.",
-      "src": "gm_HandleMsg19GrantBonusAndFavor:34"
+      "src": "rndm_ExGildenausstellung:34"
     },
     {
       "from": "route",
       "to": "op-1a",
       "guard": "op == 0x1a",
-      "doc": "Event 0x1a is handled by gm_HandleMsg1aDropFavor. A random person comes to like the entity less.",
+      "doc": "Event 0x1a is handled by rndm_ExKleidung. A random person comes to like the entity less.",
       "src": "0x00681220"
     },
     {
@@ -1230,7 +1230,7 @@
       ],
       "returns": "1",
       "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
-      "src": "gm_HandleMsg1aDropFavor:15"
+      "src": "rndm_ExKleidung:15"
     },
     {
       "from": "op-1a",
@@ -1241,7 +1241,7 @@
       ],
       "returns": "0x400",
       "doc": "The entity owns the active special object 0x290, the Crystal Ball, which wards off harmful random events. Code 0x400 tells the sender the event did not happen.",
-      "src": "gm_HandleMsg1aDropFavor:18"
+      "src": "rndm_ExKleidung:18"
     },
     {
       "from": "op-1a",
@@ -1252,7 +1252,7 @@
       ],
       "returns": "0x400",
       "doc": "The event does not fit and is declined with code 0x400. It only happens when gm_FindEntityCandidatesInRange finds one other person.",
-      "src": "gm_HandleMsg1aDropFavor:22"
+      "src": "rndm_ExKleidung:22"
     },
     {
       "from": "op-1a",
@@ -1266,13 +1266,13 @@
       ],
       "returns": "0",
       "doc": "The event happens. The favor between the entity and that person drops by rand(5) * 2 + 6. A message tells the entity.",
-      "src": "gm_HandleMsg1aDropFavor:29"
+      "src": "rndm_ExKleidung:29"
     },
     {
       "from": "route",
       "to": "op-1b",
       "guard": "op == 0x1b",
-      "doc": "Event 0x1b is handled by gm_HandleMsg1bDropFavor. A random person comes to like the entity much less.",
+      "doc": "Event 0x1b is handled by rndm_ExTomate. A random person comes to like the entity much less.",
       "src": "0x00681224"
     },
     {
@@ -1284,7 +1284,7 @@
       ],
       "returns": "1",
       "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
-      "src": "gm_HandleMsg1bDropFavor:11"
+      "src": "rndm_ExTomate:11"
     },
     {
       "from": "op-1b",
@@ -1295,7 +1295,7 @@
       ],
       "returns": "0x400",
       "doc": "The entity owns the active special object 0x290, the Crystal Ball, which wards off harmful random events. Code 0x400 tells the sender the event did not happen.",
-      "src": "gm_HandleMsg1bDropFavor:14"
+      "src": "rndm_ExTomate:14"
     },
     {
       "from": "op-1b",
@@ -1306,7 +1306,7 @@
       ],
       "returns": "0x400",
       "doc": "The event does not fit and is declined with code 0x400. It only happens when gm_FindEntityCandidatesInRange finds one other person whose record resolves.",
-      "src": "gm_HandleMsg1bDropFavor:18"
+      "src": "rndm_ExTomate:18"
     },
     {
       "from": "op-1b",
@@ -1320,13 +1320,13 @@
       ],
       "returns": "0",
       "doc": "The event happens. The favor between the entity and that person drops by 2 * rand(15) + 10. A message tells the entity.",
-      "src": "gm_HandleMsg1bDropFavor:26"
+      "src": "rndm_ExTomate:26"
     },
     {
       "from": "route",
       "to": "op-05",
       "guard": "op == 0x05",
-      "doc": "gm_ApplyEntityPercentDebit handles event 0x05. An inheritance from a distant relative: the entity gains 2 to 5 percent of its wealth.",
+      "doc": "rndm_ExErbschaft handles event 0x05. An inheritance from a distant relative: the entity gains 2 to 5 percent of its wealth.",
       "src": "0x006811cc"
     },
     {
@@ -1338,7 +1338,7 @@
       ],
       "returns": "1",
       "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
-      "src": "gm_ApplyEntityPercentDebit:12"
+      "src": "rndm_ExErbschaft:12"
     },
     {
       "from": "op-05",
@@ -1352,7 +1352,7 @@
       ],
       "returns": "0",
       "doc": "The event happens. The entity receives (rand(4) + 2) percent of its own wealth from nowhere (source -1). The message also names a number from 3 to 8, the degree of kinship of the relative (\"%i time removed\").",
-      "src": "gm_ApplyEntityPercentDebit:19"
+      "src": "rndm_ExErbschaft:19"
     },
     {
       "from": "route",
@@ -1390,7 +1390,7 @@
       "from": "route",
       "to": "op-07",
       "guard": "op == 0x07",
-      "doc": "Event 0x07 is handled by gm_ApplyType16PercentDebit. A drunkard at the market drops a purse; it needs a tavern (class 0x16: Tavern, Public House, Inn) in town. The entity gains 2 to 6 percent of its wealth.",
+      "doc": "Event 0x07 is handled by rndm_ExMallorca. A drunkard at the market drops a purse; it needs a tavern (class 0x16: Tavern, Public House, Inn) in town. The entity gains 2 to 6 percent of its wealth.",
       "src": "0x006811d4"
     },
     {
@@ -1402,7 +1402,7 @@
       ],
       "returns": "1",
       "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
-      "src": "gm_ApplyType16PercentDebit:16"
+      "src": "rndm_ExMallorca:16"
     },
     {
       "from": "op-07",
@@ -1413,7 +1413,7 @@
       ],
       "returns": "0x400",
       "doc": "The event does not fit and is declined with code 0x400. It only happens when the town has a tavern (class 0x16: Tavern, Public House, Inn; search filter 5).",
-      "src": "gm_ApplyType16PercentDebit:30"
+      "src": "rndm_ExMallorca:30"
     },
     {
       "from": "op-07",
@@ -1427,7 +1427,7 @@
       ],
       "returns": "0",
       "doc": "The event happens. One of up to 12 taverns (class 0x16) is looked up at random and its result is not used. The entity receives (rand(5) + 2) percent of its own wealth from nowhere (source -1) and is told by a message.",
-      "src": "gm_ApplyType16PercentDebit:39"
+      "src": "rndm_ExMallorca:39"
     },
     {
       "from": "route",
@@ -1465,7 +1465,7 @@
       "from": "route",
       "to": "op-0f",
       "guard": "op == 0x0f",
-      "doc": "gm_ApplyEntityPercentCredit handles event 0x0f. A loss that spares one group of occupations: the entity loses 1 to 4 percent of its wealth.",
+      "doc": "rndm_ExKirchenzehntMin handles event 0x0f. A loss that spares one group of occupations: the entity loses 1 to 4 percent of its wealth.",
       "src": "0x006811f4"
     },
     {
@@ -1477,7 +1477,7 @@
       ],
       "returns": "1",
       "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
-      "src": "gm_ApplyEntityPercentCredit:11"
+      "src": "rndm_ExKirchenzehntMin:11"
     },
     {
       "from": "op-0f",
@@ -1488,7 +1488,7 @@
       ],
       "returns": "0x400",
       "doc": "The entity owns the active special object 0x290, which wards off harmful random events. Code 0x400 tells the sender the event did not happen.",
-      "src": "gm_ApplyEntityPercentCredit:14"
+      "src": "rndm_ExKirchenzehntMin:14"
     },
     {
       "from": "op-0f",
@@ -1499,7 +1499,7 @@
       ],
       "returns": "0x400",
       "doc": "The event does not fit and is declined with code 0x400. It only happens when gm_MapEntityStatRange of the occupation is not 7.",
-      "src": "gm_ApplyEntityPercentCredit:17"
+      "src": "rndm_ExKirchenzehntMin:17"
     },
     {
       "from": "op-0f",
@@ -1513,13 +1513,13 @@
       ],
       "returns": "0",
       "doc": "The event happens. The entity loses (rand(4) + 1) percent of its own wealth to nobody (destination -1) and is told by a message.",
-      "src": "gm_ApplyEntityPercentCredit:23"
+      "src": "rndm_ExKirchenzehntMin:23"
     },
     {
       "from": "route",
       "to": "op-10",
       "guard": "op == 0x10",
-      "doc": "gm_ApplyOfficePercentCredit handles event 0x10. A loss that only hits office holders: the entity loses 1 to 4 percent of its wealth.",
+      "doc": "rndm_ExWohltat handles event 0x10. A loss that only hits office holders: the entity loses 1 to 4 percent of its wealth.",
       "src": "0x006811f8"
     },
     {
@@ -1531,7 +1531,7 @@
       ],
       "returns": "1",
       "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
-      "src": "gm_ApplyOfficePercentCredit:11"
+      "src": "rndm_ExWohltat:11"
     },
     {
       "from": "op-10",
@@ -1542,7 +1542,7 @@
       ],
       "returns": "0x400",
       "doc": "The event does not fit and is declined with code 0x400. It only happens when the entity holds an office (byte +0x166 or the grade byte is not 0).",
-      "src": "gm_ApplyOfficePercentCredit:14"
+      "src": "rndm_ExWohltat:14"
     },
     {
       "from": "op-10",
@@ -1553,7 +1553,7 @@
       ],
       "returns": "0x400",
       "doc": "The entity owns the active special object 0x290, which wards off harmful random events. Code 0x400 tells the sender the event did not happen.",
-      "src": "gm_ApplyOfficePercentCredit:17"
+      "src": "rndm_ExWohltat:17"
     },
     {
       "from": "op-10",
@@ -1567,7 +1567,7 @@
       ],
       "returns": "0",
       "doc": "The event happens. The office holder loses (rand(4) + 1) percent of its own wealth to nobody (destination -1) and is told by a message.",
-      "src": "gm_ApplyOfficePercentCredit:23"
+      "src": "rndm_ExWohltat:23"
     },
     {
       "from": "route",
@@ -1668,7 +1668,7 @@
         "ret = other_ret"
       ],
       "doc": "The other handler's answer is passed through unchanged.",
-      "src": "gm_DispatchEntityMessage:16"
+      "src": "rndv_ExecEvent:16"
     }
   ],
   "notes": [

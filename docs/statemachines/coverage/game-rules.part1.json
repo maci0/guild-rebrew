@@ -113,7 +113,7 @@
     "machine": "cannon-shot-solution"
   },
   {
-    "functions": ["gm_DamageRandomBuilding"],
+    "functions": ["rndm_ExKarrenPlus"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-1d-38",
     "reason": "Handler of turn event 0x31."
@@ -288,7 +288,7 @@
     "reason": "Privilege handler variant of the shared request protocol; its test, tooltip and action are listed in the notes."
   },
   {
-    "functions": ["gm_HandleDrainWorkerHealthMsg"],
+    "functions": ["rndm_ExPersonalUnfall"],
     "verdict": "machine",
     "machine": "entity-turn-event-handlers-1d-38",
     "reason": "First of the handlers the machine covers."
@@ -300,31 +300,31 @@
     "reason": "Privilege handler variant of the shared request protocol; its test, tooltip and action are listed in the notes."
   },
   {
-    "functions": ["gm_HandleEntityMsg0c"],
+    "functions": ["rndm_ExSteuermin"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-00-1b",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "functions": ["gm_HandleEntityMsg17"],
+    "functions": ["rndm_ExUeberfall"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-00-1b",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "functions": ["gm_HandleEntityMsg18"],
+    "functions": ["rndm_ExWaisenhaus"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-00-1b",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "functions": ["gm_HandleEntityMsg26"],
+    "functions": ["rndm_ExUmlandRadbruch"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-1d-38",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "functions": ["gm_HandleEntityMsg38"],
+    "functions": ["rndm_TaschendiebGelungen"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-1d-38",
     "reason": "Handler of one random turn event; one op state of the machine."
@@ -399,7 +399,7 @@
     "reason": "Privilege handler variant of the shared request protocol; its test, tooltip and action are listed in the notes."
   },
   {
-    "functions": ["gm_HandleLocalTransportTheft"],
+    "functions": ["rndm_ExUmlandDiebstahl"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-1d-38",
     "reason": "Handler of one random turn event; one op state of the machine."
@@ -410,157 +410,157 @@
     "machine": "loesegeld-action"
   },
   {
-    "functions": ["gm_HandleLostLongDistanceTransport"],
+    "functions": ["rndm_ExFernVerfahren"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-1d-38",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "functions": ["gm_HandleMsg00DebitWealth"],
+    "functions": ["rndm_ExSteuerplus"],
     "verdict": "machine",
     "machine": "entity-turn-event-handlers-00-1b",
     "reason": "First of the handlers the machine covers."
   },
   {
-    "functions": ["gm_HandleMsg01DebitWealth"],
+    "functions": ["rndm_ExSpekulationplus"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-00-1b",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "functions": ["gm_HandleMsg02PayOfficeHolder"],
+    "functions": ["rndm_ExBestechung"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-00-1b",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "functions": ["gm_HandleMsg03DebitWealth"],
+    "functions": ["rndm_ExGluecksspiel"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-00-1b",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "functions": ["gm_HandleMsg04DebitWealth"],
+    "functions": ["rndm_ExKirchenzehntPlus"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-00-1b",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "functions": ["gm_HandleMsg0aGrantBonus"],
+    "functions": ["rndm_ExSchmuggel"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-00-1b",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "functions": ["gm_HandleMsg0bGrantBonus"],
+    "functions": ["rndm_ExScherben"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-00-1b",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "functions": ["gm_HandleMsg0dGrantBonus"],
+    "functions": ["rndm_ExSpekulationmin"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-00-1b",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "functions": ["gm_HandleMsg0eGrantBonus"],
+    "functions": ["rndm_ExTaschendieb"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-00-1b",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "functions": ["gm_HandleMsg11GrantBonus"],
+    "functions": ["rndm_ExLieder"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-00-1b",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "functions": ["gm_HandleMsg14FineEntity"],
+    "functions": ["rndm_ExLaendereien"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-00-1b",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "functions": ["gm_HandleMsg15BoostFavor"],
+    "functions": ["rndm_ExAnschlag"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-00-1b",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "functions": ["gm_HandleMsg16BoostFavor"],
+    "functions": ["rndm_ExBeinkleid"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-00-1b",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "functions": ["gm_HandleMsg19GrantBonusAndFavor"],
+    "functions": ["rndm_ExGildenausstellung"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-00-1b",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "functions": ["gm_HandleMsg1aDropFavor"],
+    "functions": ["rndm_ExKleidung"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-00-1b",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "functions": ["gm_HandleMsg1bDropFavor"],
+    "functions": ["rndm_ExTomate"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-00-1b",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "functions": ["gm_HandleMsg1eDamageWorker"],
+    "functions": ["rndm_ExPersonalTod"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-1d-38",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "functions": ["gm_HandleMsg1fDrainHealth"],
+    "functions": ["rndm_ExSpielerUnfall"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-1d-38",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "functions": ["gm_HandleMsg20SpendActionPts"],
+    "functions": ["rndm_ExSpielerApMinus"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-1d-38",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "functions": ["gm_HandleMsg21ModifyHealth"],
+    "functions": ["rndm_ExSpielerApPlus"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-1d-38",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "functions": ["gm_HandleMsg24FineWorkshop"],
+    "functions": ["rndm_ExFernAchsenbruch"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-1d-38",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "functions": ["gm_HandleMsg24PostHandlungNews"],
+    "functions": ["rndm_ExFernBauern"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-1d-38",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "functions": ["gm_HandleMsg27PostTradeNews"],
+    "functions": ["rndm_ExUmlandGuteWege"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-1d-38",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "functions": ["gm_HandleMsg2aSendAction31"],
+    "functions": ["rndm_ExPersonalVerlaesst"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-1d-38",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "functions": ["gm_HandleMsg2cPostWorkerNews"],
+    "functions": ["rndm_ExPersonalGeschenk"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-1d-38",
     "reason": "Handler of one random turn event; one op state of the machine."

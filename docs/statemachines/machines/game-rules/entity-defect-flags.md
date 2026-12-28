@@ -67,7 +67,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `afflict` | gm_ApplyRandomEntityDefect(entity) | A random turn event (message 0x3e, gm_HandleMsg3eGrantBonus) inflicts a lasting defect on a person, unless the person has special object 0x290. |
+| `afflict` | gm_ApplyRandomEntityDefect(entity) | A random turn event (message 0x3e, rndm_Krankheit1) inflicts a lasting defect on a person, unless the person has special object 0x290. |
 | `cure` | gm_ConsumeRandomEntitySlotBit(entity) or gm_CureRandomAffliction(entity) | A cure clears one nonzero field completely. gm_ConsumeRandomEntitySlotBit picks one of these four (turn event message 0x40); gm_CureRandomAffliction, used by the Medicus (physician) dialog, picks one of all eight fields of the word, which may be one of these four. |
 | `age` | gm_AgeAndUpdateEntity(entity) | The aging update of a living person halves the level in every field of the word; a level of 1 drops to 0. |
 

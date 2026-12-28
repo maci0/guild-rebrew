@@ -83529,11 +83529,11 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x00602550"]
 type = "GM_ENTITY_MESSAGE_HANDLER[69]"
-name = "gm_EntityTurnEventHandlers"
+name = "rndv_ExFunc"
 size = 276
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T05:24:42+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_entity_turn_events.c"
 
@@ -106561,11 +106561,11 @@ placement_method = "identical-image"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x006811b8"]
 type = "GM_ENTITY_MESSAGE_HANDLER[69]"
-name = "gm_EntityTurnEventHandlers"
+name = "rndv_ExFunc"
 size = 276
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T05:27:26+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_entity_turn_events.c"
 status = "EXACT"
@@ -130696,11 +130696,11 @@ updated_at = "2026-12-04T15:20:31+00:00"
 
 ["GOLDDETL.0x0062b808"]
 type = "GM_ENTITY_MESSAGE_HANDLER[69]"
-name = "gm_EntityTurnEventHandlers"
+name = "rndv_ExFunc"
 size = 276
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T05:24:42+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_entity_turn_events.c"
 
@@ -178685,12 +178685,12 @@ updated_by = "data"
 updated_at = "2026-12-22T13:02:14+00:00"
 
 ["GOLDDE.0x00602570"]
-name = "gm_EntityTurnEventHandlers"
+name = "rndv_ExFunc"
 type = "GM_ENTITY_MESSAGE_HANDLER[69]"
 size = 276
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T05:24:42+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_entity_turn_events.c"
 

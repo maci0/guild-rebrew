@@ -352,7 +352,7 @@
       "calls": [
         "he_SumEventCostsForSubject",
         "cm_RequestTransferCurrencyNoKill",
-        "gm_SendRandomTurnEvents",
+        "rndv_AllocRandomEvents",
         "cm_RequestSysMessage",
         "sv_WaitForNetworkSync"
       ],
@@ -365,7 +365,7 @@
       "calls": [
         "he_SumEventCostsForSubject",
         "cm_RequestTransferCurrencyNoKill",
-        "gm_SendRandomTurnEvents",
+        "rndv_AllocRandomEvents",
         "cm_RequestSysMessage"
       ],
       "doc": "The player pays the summed costs of pending events, up to 3 random events are drawn and the host gets the second round message.",

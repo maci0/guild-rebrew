@@ -38,7 +38,7 @@
       "basis": "native"
     },
     {
-      "function": "gm_DispatchEntityMessage",
+      "function": "rndv_ExecEvent",
       "module": "GOLDTL",
       "va": "0x004bbbd0",
       "basis": "source"
@@ -166,7 +166,7 @@
     {
       "id": "entity-turn-event-dispatch",
       "label": "Random turn event dispatcher",
-      "doc": "Routes one random turn event (Zufallsereignis) for an entity to one of 69 handlers. gm_SendRandomTurnEvents queues the events as action 0x42 packets and gm_DispatchEntityMessage runs the handler when the action fires.",
+      "doc": "Routes one random turn event (Zufallsereignis) for an entity to one of 69 handlers. rndv_AllocRandomEvents queues the events as action 0x42 packets and rndv_ExecEvent runs the handler when the action fires.",
       "machine": "entity-turn-event-dispatch"
     },
     {
