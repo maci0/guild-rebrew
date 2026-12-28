@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/he-start-entfuehren.json`](../../data/actions/he-start-entfuehren.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md) / [Entfuehren (kidnapping) action, kind 0x3c](action-entfuehren.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md) / [Entfuehren (kidnapping) action, kind 0x3c](action-entfuehren.md)
 
 Create handler of the Entfuehren (kidnapping) action, kind 0x3c, HE_ENTFUEHREN (kidnap) in he_ActionNames. The record is marked cancelled when the victim or the holding building is already used by another kidnapping, when the hideout already holds a captive (building field +0x65 not -1), or when the victim is already held or jailed (hours-blocked byte +0x1b1 nonzero). Create step of action-entfuehren.
 

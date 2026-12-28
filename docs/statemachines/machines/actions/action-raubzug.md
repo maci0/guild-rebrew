@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-raubzug.json`](../../data/actions/action-raubzug.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Runs action kind 0x75, Raubzug: up to eight actors (ids at +0x8c) walk from their home building (+0xb0) to the target building (+0xac). If a patrol is near they are caught, held and fined. Otherwise they threaten the occupants for 15 minutes and then loot 35 percent of the inventory value plus part of the stored goods, unless the victim is protected. Each he_RunRaubzug call handles the current action_state.
 

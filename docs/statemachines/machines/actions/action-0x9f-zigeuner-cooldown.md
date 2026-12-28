@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-0x9f-zigeuner-cooldown.json`](../../data/actions/action-0x9f-zigeuner-cooldown.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Kind 0x9f, registered by he_RegisterZigeunerHandlers. The create handler writes action_state = -1 at once and sets due_time 24 hours ahead, so the record only marks its house for one day (he_HasZigeunerAction0x9f searches kind 0x9f by house). The first dispatch frees it.
 

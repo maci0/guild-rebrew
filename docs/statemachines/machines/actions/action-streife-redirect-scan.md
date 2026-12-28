@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-streife-redirect-scan.json`](../../data/actions/action-streife-redirect-scan.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 One pass over the 768 entity rows that redirects the selected patrol members to the group in he_StreifeTargetGroup. A local scan state starts at 0 and switches to 0x43 at the first selected row with an assigned action and a group. From then on only rows of that group and action are handled. Members already in the target group are sent walking to it; members of another group are collected, up to four, into one kind 0x43 request (Streife; HE_STREIFE, patrol, in he_ActionNames).
 

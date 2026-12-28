@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-countdown.json`](../../data/actions/action-countdown.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 A repeat counter at +0xac that the driving peer decrements once per dispatch, moving the due time 24 hours ahead and broadcasting the record with cm_SendSetHE(0). The record is freed on the first dispatch that finds the counter at zero or below, or a negative action_state. The record stands for the days during which the guild seats lie fallow (history command GILDENSITZE_BRACH).
 

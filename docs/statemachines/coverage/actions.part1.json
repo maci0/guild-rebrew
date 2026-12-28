@@ -629,7 +629,7 @@
     "functions": ["he_Update"],
     "verdict": "machine",
     "machine": "action-record-lifecycle",
-    "reason": "Timed dispatch pass over he_ActionSlots."
+    "reason": "Timed dispatch pass over he_State.he_ActionSlots."
   },
   {
     "functions": ["he_RunDuellChallenge"],

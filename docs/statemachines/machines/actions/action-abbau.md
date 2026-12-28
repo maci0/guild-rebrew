@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-abbau.json`](../../data/actions/action-abbau.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Runs HE_ABBAU (kind 3, mining a resource in a Betrieb, a workshop). While workers are assigned it burns down a work counter in steps of 5 game seconds and books one batch of the mined ware each time the counter reaches zero. When the last worker leaves it moves to state 2 and frees itself on the next dispatch unless a worker came back; it also frees itself when the building or the deposit is gone.
 

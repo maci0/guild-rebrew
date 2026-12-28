@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-grabpflege.json`](../../data/actions/action-grabpflege.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Runs action kind 0x8d, Grabpflege (tend a grave on the Friedhof, the cemetery). While action_state is 0 and the cemetery is open, each call adds care progress for the elapsed minutes and reduces the time budget at +0xb8. When the budget is used up, the grave is full, or a participant is missing, the same call writes -1, books the progress, informs the house and frees the record.
 

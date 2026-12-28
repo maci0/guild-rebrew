@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-0x90-building-aura.json`](../../data/actions/action-0x90-building-aura.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Runs kind 0x90, the cemetery's "fog of horror", registered by he_RegisterFriedhofHandlers (Friedhof: cemetery). The request carries the target building (+0x58), the radius (+0x5c) and the intensity (+0x60). On creation it costs the owner action points, spawns a kind 0x91 companion action (necromancer fog) and then applies he_ApplyBuildingAura to the target building four times, 30 minutes apart. The dispatch 30 minutes after the fourth pulse sets state -1 and the record lingers 22 more hours before it ends, which blocks a second 0x90 on the same building for that time.
 

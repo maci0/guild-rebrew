@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/he-trigger-ahm-lab-event.json`](../../data/actions/he-trigger-ahm-lab-event.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Called from he_RunAhmAction0x98 for a building of category 0x1e (alchemist domicile). Marks which of four outcomes are possible, picks one starting at a random index, runs it and stores the chosen number in the calling action's +0xac field.
 

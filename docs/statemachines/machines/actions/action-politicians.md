@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-politicians.json`](../../data/actions/action-politicians.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Action kind 122. A permanent action that runs every 5 minutes over ten politician job slots at +0xac (16 bytes each). Before 17:00 it simulates each slot and dispatches at most one NPC action per tick; from 17:00 on it only calls the politicians back, and once none is still on the way it moves its due time to the next day. action_state stays 0; the phase is the hour word of the due time (+0x56), read after the tick has set the due time to now + 5 minutes.
 

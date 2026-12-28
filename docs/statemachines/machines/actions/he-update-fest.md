@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/he-update-fest.json`](../../data/actions/he-update-fest.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Action kind 55. he_AllocFest schedules the Fest (feast) 24 hours ahead and, when +0xc0 is 1, sends an invitation (kind 0x36) to each of the four guests. he_RunFest then resolves the party with gm_ResolveDinnerParty, reports the result to a player host and asks for the end of the action. Kind 0x37 is HE_FEST (feast) in he_ActionNames.
 

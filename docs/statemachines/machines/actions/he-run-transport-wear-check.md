@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/he-run-transport-wear-check.json`](../../data/actions/he-run-transport-wear-check.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md) / [Transport action (kind 0x0f)](he-run-transport.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md) / [Transport action (kind 0x0f)](he-run-transport.md)
 
 After each travel tick he_RunTransport increments the counter at +0xd4. On tick 5 the transporter can be lost. From tick 5 on, a one-time roll stored in byte +0xf1 decides whether the transporter takes 10 points of condition damage. Kind 0x0f is HE_TRANSPORT (transport) in he_ActionNames.
 

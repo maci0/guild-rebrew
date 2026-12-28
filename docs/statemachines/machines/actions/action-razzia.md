@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-razzia.json`](../../data/actions/action-razzia.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Runs action kind 68 (0x44), Razzia: up to eight actors from the building at +0xb0 march to the target building at +0xac, a roll decides whether they get in, a fight cutscene or an uncontested seizure follows, and the actors walk home. Only the instance with flag mask 2 (bit 1) at +0x78 drives the action; most state changes are sent as SetHE commands (cm_SendSetHE), whose execution (cm_ExSetHE) writes action_state on every client. Kind 0x44 is HE_RAZZIA (raid by the guards) in he_ActionNames.
 

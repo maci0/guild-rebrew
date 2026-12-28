@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/he-start-handlung-search.json`](../../data/actions/he-start-handlung-search.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Global iterator that action handlers use to find other action records (Handlungen) by kind, serial, house or target. he_StartHandlungSearch sets the filters and the cursor, each he_fn_Handlung call advances the cursor to the next match, and the cursor is cleared when the last used slot has been passed.
 

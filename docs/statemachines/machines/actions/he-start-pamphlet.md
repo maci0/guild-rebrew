@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/he-start-pamphlet.json`](../../data/actions/he-start-pamphlet.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md) / [Action 0x35 (HE_PAMPHLET) smear campaign](action-0x35-pamphlet.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md) / [Action 0x35 (HE_PAMPHLET) smear campaign](action-0x35-pamphlet.md)
 
 Create handler of the pamphlet (smear) action, kind 0x35, HE_PAMPHLET (pamphlet) in he_ActionNames. It rejects a missing target, a fifth concurrent pamphlet and a protected target; otherwise it charges the actor, records the crime and arms the record. Create step of action-0x35-pamphlet.
 

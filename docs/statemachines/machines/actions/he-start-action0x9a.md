@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/he-start-action0x9a.json`](../../data/actions/he-start-action0x9a.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Create handler of action kind 0x9a. When he_HasNoActiveAction0x9a allows it the record is first requested into state 0 one day ahead; a cancel request is sent in every case.
 

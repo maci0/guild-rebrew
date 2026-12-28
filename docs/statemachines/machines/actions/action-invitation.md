@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-invitation.json`](../../data/actions/action-invitation.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Runs event kind 54, the invitation one house receives to another house's Fest (feast). State 0 opens the invitation popup for a player guest, state 1 waits up to the deadline at +0x52 for the accept or decline button, state 2 lets ai_CheckFavorRankAcceptance answer. A non-player guest is forced into state 2 on every call. Accepting notifies the host; declining also removes the guest from the guest list. Kind 0x36 is HE_FEST_MSG (feast message) in he_ActionNames.
 

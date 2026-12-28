@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-lager-erweitern.json`](../../data/actions/action-lager-erweitern.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Runs the Lager erweitern (extend warehouse) action. After one setup call it adds one capacity unit to the warehouse object every 15 minutes until the counter at +0xb0 runs out, then reports completion to the owning house and frees the record. Kind 0x13 is HE_LAGER_ERWEITERN (extend the warehouse) in he_ActionNames.
 

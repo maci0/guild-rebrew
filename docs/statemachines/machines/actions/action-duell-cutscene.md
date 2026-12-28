@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-duell-cutscene.json`](../../data/actions/action-duell-cutscene.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 A character insults another, and the two may fight a Duell (duel). Kind 0x47, HE_BELEIDIGUNG (insult) in he_ActionNames. The create handler records crime 4 and decides the answer: a player target gets a prompt action (kind 0x46, HE_BELEIDIGUNG_MSG) and the record waits in state 1, an AI target accepts (state 2) or declines (state -1) on a skill roll. In state 2 the record waits for its due time, then the driving peer queues the duel cutscene packet and ends the action. Bit 0x400 in entity field +0x1c8 marks both duelists while the duel is pending.
 

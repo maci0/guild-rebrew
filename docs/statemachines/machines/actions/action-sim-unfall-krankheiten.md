@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-sim-unfall-krankheiten.json`](../../data/actions/action-sim-unfall-krankheiten.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Two standing actions, kind 0x66 HE_SIM_UNFALL (accidents) and kind 0x70 HE_SIM_KRANKHEITEN (illnesses), walk the 768 person slots with the same cursor. Every 30 game minutes between 10:00 and 17:30 one run rolls an accident or an illness for the next 12 slots, stepping the slot index by a random stride. After 768 visits the sweep restarts the next day at 10:00 with a new start slot and stride.
 

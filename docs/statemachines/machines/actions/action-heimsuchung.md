@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-heimsuchung.json`](../../data/actions/action-heimsuchung.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Runs action kind 0x88, Heimsuchung (a Friedhof character haunts a building). State changes go through cm_SendSetHE and each call first waits for the pending command. The haunter walks to the target building (0 to 2), the haunting is announced and a wait is scheduled (2 to 3), the haunter walks home (3 to 4), is released (4 to 5) and the action ends (5 to -1).
 

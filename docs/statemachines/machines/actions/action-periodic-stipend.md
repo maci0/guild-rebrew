@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-periodic-stipend.json`](../../data/actions/action-periodic-stipend.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 A convicted house pays a fine in daily instalments. Kind 0x5b (91), HE_GELDSTRAFE (fine) in he_ActionNames. Every 24 hours it takes f_ac credits from the house, f_b0 times, then frees itself. cm_RequestMoveCredits(-1, house, town, f_ac) names nobody as receiver, so the money leaves the game. The first payment is due 5 minutes after creation.
 

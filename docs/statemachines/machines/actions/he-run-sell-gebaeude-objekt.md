@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/he-run-sell-gebaeude-objekt.json`](../../data/actions/he-run-sell-gebaeude-objekt.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 A building gets a new fitting or room upgrade five hours after the player orders it. Runs action kind 0x1f, HE_GEB_RAUM_UPGRADEN (upgrade a building room) in he_ActionNames. The create handler marks the building busy (state flag 0x80), state 0 gives the building one object of the ordered type (+0xb0) through cm_SendSellObjekt and clears the flag, state 1 reports the new object to the owner and frees the record. The C function name says sell because the delivery uses the sell command.
 

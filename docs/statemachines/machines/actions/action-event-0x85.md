@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-event-0x85.json`](../../data/actions/action-event-0x85.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 A town tour for a demo. Runs while the global he_Event0x85Enabled (0x007747f0) is nonzero; nothing in the shipped game writes that flag, so the action ends at once. When enabled it waits for the world HUD, sets the entity_type byte of its dynasty slot to 5, then on each call before hour 0x16 enters a random building of that dynasty or the market (d2_EnterBuildingObjekt). At hour 0x16 it sets the slot type to 6 and frees itself. Clearing the global forces state -1 on the next call.
 

@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/he-start-courtship.json`](../../data/actions/he-start-courtship.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md) / [Werbung (courtship) action 0x41](action-courtship.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md) / [Werbung (courtship) action 0x41](action-courtship.md)
 
 Create handler of the courtship (Werbung) action, kind 0x41, HE_WERBUNG (courtship) in he_ActionNames. It checks the pair, clears existing spouse links, rejects a suitor who is already being courted and seeds the step counters. Create step of action-courtship.
 

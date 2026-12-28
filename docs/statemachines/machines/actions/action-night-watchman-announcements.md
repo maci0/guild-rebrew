@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-night-watchman-announcements.json`](../../data/actions/action-night-watchman-announcements.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Action kind 0x73. One record lives for one game day and steps through three announcements: the season's opening hour, the season's closing hour, and the night call at hour 22 or later with minutes 30 to 49. Outside the awaited window a tick sets the due time to now and calls gm_AddTime(&gm_GameTime, 0, 0, 1).
 

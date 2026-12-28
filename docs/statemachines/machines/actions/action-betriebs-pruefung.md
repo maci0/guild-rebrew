@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-betriebs-pruefung.json`](../../data/actions/action-betriebs-pruefung.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Runs a Betriebspruefung (business inspection), kind 0x64, HE_BETRIEBS_PRUEFUNG in he_ActionNames. The inspector entity (+0xac) walks to the building (+0xb0), which is checked for bad mood and for a matching object with condition below 0x50. When the check fails, a fine goes from the building owner to the action owner. The inspector walks back.
 

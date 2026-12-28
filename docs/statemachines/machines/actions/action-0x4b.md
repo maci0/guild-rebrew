@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-0x4b.json`](../../data/actions/action-0x4b.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 One character (+0xac) instills fear in another (+0xb0). Kind 0x4b, HE_FURCHT_EINFLOESSEN (to instill fear) in he_ActionNames. The create handler sets the due time 24 hours ahead and posts message 0x1d64 with that time to the affected character. When the time comes the dispatch handler cancels the record with a delay of 2 minutes and the next dispatch frees it. The record marks the 24 hours; what the fear changes is not in these handlers.
 

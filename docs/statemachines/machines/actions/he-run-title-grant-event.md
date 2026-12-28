@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/he-run-title-grant-event.json`](../../data/actions/he-run-title-grant-event.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Runs action kind 105 (0x69, HE_TITEL_VERGABE, granting of a title, in he_ActionNames) on the client of the receiving house only. Announces a new title or citizenship of character f_b0 in a popup with speech, frees the record when the player confirms and, when the character is the player's own, plays a fanfare and applies the title byte once. Read from native code.
 

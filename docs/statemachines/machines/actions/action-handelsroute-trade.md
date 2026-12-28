@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-handelsroute-trade.json`](../../data/actions/action-handelsroute-trade.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Runs action kind 0xb, a Handelsroute (trade route) for one cart. action_state stays 0; progress is held in the order lists of the record (up to three sell orders at +0xd0 with stops at +0xb8, up to three buy orders at +0xd6 with stops at +0xc4), the current stop at +0xb0, two pending command ids (+0xe8, +0xec) and a buy retry counter (+0xf0). Each call that finds the cart idle at its stop sells, or buys once all sell orders are done, then sends the cart to the stop of the next open order. With no orders left it unloads the cart and frees the record. Kind 0x0b is HE_AI_WATCH_TRANSPORT (the computer player watches a transport) in he_ActionNames.
 

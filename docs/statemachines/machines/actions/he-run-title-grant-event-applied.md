@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/he-run-title-grant-event-applied.json`](../../data/actions/he-run-title-grant-event-applied.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md) / [Title grant announcement (Titel = title)](he-run-title-grant-event.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md) / [Title grant announcement (Titel = title)](he-run-title-grant-event.md)
 
 f_b4 of the title grant action guards the write of the new title byte to the player's own character, so that rebuilding the popup (state 1 back to state 0) does not send the change twice. Kind 0x69 is HE_TITEL_VERGABE (granting of a title) in he_ActionNames.
 

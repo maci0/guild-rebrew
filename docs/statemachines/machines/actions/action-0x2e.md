@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-0x2e.json`](../../data/actions/action-0x2e.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 One character (+0xb0) threatens another (+0xac). Kind 0x2e, HE_DROHEN (to threaten) in he_ActionNames. The create handler lowers the victim's favor toward the threatener by 20, tells a player victim (text 0x175a), records crime 0x13 by the threatener against the victim and sets the due time 48 hours ahead. The dispatch handler then posts message 0x175d to the threatener and cancels the record, which is freed on the following dispatch.
 

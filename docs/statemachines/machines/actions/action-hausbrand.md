@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-hausbrand.json`](../../data/actions/action-hausbrand.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Runs action kind 0x4f, Hausbrand (a building burns). State 0 lights one fire stage per call (three effect scripts, sounds, and on stage 1 the residents run for water) and then moves to state 1. State 1 burns: on the instance with flags bit 2 each call lowers the building condition and the fire budget at +0xb0 and steers the helpers. The fire ends through cm_SendSetHE(-1); the ending state sends helpers back, stops scripts and sound and frees the record. Kind 0x4f is HE_EVT_BRAND (event: fire) in he_ActionNames.
 

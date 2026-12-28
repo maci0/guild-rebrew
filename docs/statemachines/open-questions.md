@@ -143,7 +143,7 @@ instruction, and edition differences.
 - The 'stale' state follows from the code: d3_FreeEventGfxSlot (also called from d3_PruneEventGfxSlots 0x00546b40 and d3_ReleaseSceneSlotById) resets the marker entry but never the record, and he_CheckForNewGfxInfo:9 returns while event_gfx_slot is nonzero. Only he_RunBarde:87-93/143-145 and he_RunProduktion:331-333 read the field, and only to free it and zero it, so no handler depends on the stale pointer. A record of any other kind left stale gets no new icon until it is freed.
 - Marker entry layout (16 bytes): +0 record serial, +4 record pointer, +8 parent object, +0xc icon object.
 
-### [Action record lifecycle (he_ActionSlots)](machines/actions/action-record-lifecycle.md)
+### [Action record lifecycle (he_State.he_ActionSlots)](machines/actions/action-record-lifecycle.md)
 
 - Handlers are registered per kind by he_Register(kind, create, run) from he_Open and the he_Register*Handlers functions; kinds run from 0 to 0xa6.
 - Most run handlers start with the same three checks, modelled in the child machines: free the record when action_state is -1 or -2; return while cm_GetCommandStatus(pending_command_id) is 0 (the last SetHE has not come back yet); skip the deciding work when record flag 4 is set. cm_ExCreateEvent turns request flag 2 into flag 4 when the command did not originate locally (cm_ExCreateEvent:19), so flag 2 marks the driving peer and flag 4 a follower copy.

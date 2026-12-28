@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-death-pact-prompt.json`](../../data/actions/action-death-pact-prompt.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Asks a human player whether to pay the death pact demand raised by action 0x8a. The request carries flags 9, so the record sits in the popup list (flags & 8) and is stepped by he_UpdateRealTime without a due time gate. The first step opens a popup, later steps wait for a button or for the deadline at +0x52 set by the create handler. Accept transfers the amount and marks the player as having paid, decline and timeout only post a message. The record is freed in every outcome.
 

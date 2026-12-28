@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/he-run-schutzgeld-dialog.json`](../../data/actions/he-run-schutzgeld-dialog.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Runs action kind 99, the message box that asks a human building owner to pay or refuse a Schutzgeld (protection money) demand. State 0 opens the popup and sets a three hour deadline, state 1 waits for the button and writes the answer into the demanding Schutzgeld action (kind 98). Kind 0x63 is HE_SCHUTZGELD_MSG (protection money message) in he_ActionNames.
 

@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-0x5a-eskorte-verhindern.json`](../../data/actions/action-0x5a-eskorte-verhindern.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Kind 0x5a, HE_ESKORTE_VERHINDERN (prevent escort). The record is a timed marker: the create handler sets due_time 96 hours ahead, the first dispatch on the creating peer ends it with cm_SendSetHE(-1) two minutes later, and the next dispatch frees it.
 

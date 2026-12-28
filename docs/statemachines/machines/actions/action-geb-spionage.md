@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-geb-spionage.json`](../../data/actions/action-geb-spionage.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Sends up to 8 spies (entity ids at +0x8c) from their own building (+0xb0) to the target building (+0xac). State 0 starts the walk, state 1 waits for arrival and computes the observation time from the target's protection level and the spies' average skill 2, state 2 sends them home, reports the target's wealth and stock value as a war event (cm_RequestAllocWarEvent) and frees the record. Failed building lookups write -1; the -1 / -2 handler recalls the spies. Kind 0x40 is HE_GEB_SPIONAGE (building espionage) in he_ActionNames.
 

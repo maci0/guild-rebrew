@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-election-campaign.json`](../../data/actions/action-election-campaign.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Keeps a Stammtisch (regulars' table, the campaign meeting) session alive for the building named by +0xac. The phase is the int at +0xc0: 1 means a new session must be opened, 0 means a session is running. Each call waits for the pending network command, checks the building, its room object 0x12d and the owning dynasty, then sends the alliance command 'new ', 'exec' or the leave request 'cler' and reschedules itself. action_state is only tested for -1 and -2. Kind 0x2a is HE_STAMMTISCH (regulars' table) in he_ActionNames.
 

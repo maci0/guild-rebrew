@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/he-run-worker-bonus.json`](../../data/actions/he-run-worker-bonus.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 A house pays for a feast and its workers like it better for it. Runs action kind 0x38, HE_GELAGE (feast, drinking party) in he_ActionNames, due 4 hours after creation. On its first call it raises the favor of every worker of the Gebaeude (building) at +0x10 toward the paying house by an amount derived from the sum at +0xac, tells the player and frees the record.
 

@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-trade-cart-route-step.json`](../../data/actions/action-trade-cart-route-step.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md) / [Trade cart route supervisor (action 0xa6)](action-route-supervisor.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md) / [Trade cart route supervisor (action 0xa6)](action-route-supervisor.md)
 
 Decides what one routed trade cart does on each supervisor sweep. The cart's route index (+0x2d) walks the route points in a ring. At point 0 the cart first dwells for a number of sweeps set by its step pattern. A cart at the door of its target building advances to the next point; otherwise it is sent a Transport action toward the target. A worn cart is sent to repair first.
 

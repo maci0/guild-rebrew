@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/he-update-robbery-action-waypoints.json`](../../data/actions/he-update-robbery-action-waypoints.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md) / [Streife (patrol) action, kind 0x43 (HE_STREIFE)](he-update-robbery-action.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md) / [Streife (patrol) action, kind 0x43 (HE_STREIFE)](he-update-robbery-action.md)
 
 Cursor +0xd8 into the four waypoint ids at +0xb4 of a Streife action (kind 0x43, HE_STREIFE, patrol, in he_ActionNames). State 3 of the patrol sends the members to the cursor's waypoint and advances it; when the cursor passes the last valid waypoint it is reset and the lap counter at +0xdc goes up.
 

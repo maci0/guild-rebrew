@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-0x42-random-event.json`](../../data/actions/action-0x42-random-event.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Runs kind 0x42, HE_RANDOM_EVENT. The create handler schedules the record for today between 10:00 and 19:58. The single dispatch delivers the entity message stored in the payload at +0xac with rndv_ExecEvent, unless the owner became invalid, and frees the record.
 

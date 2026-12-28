@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-gebaeude-kaufangebot.json`](../../data/actions/action-gebaeude-kaufangebot.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Handles an offer of the amount at +0xb0 by the bidder (+0xb4) for the building at +0xac. If the building owner is a player (slot state 6 or 7) a popup asks for accept or reject and state 1 waits for the button. For other owners the decision is computed once the time at +0x52 has passed: the offer is accepted when it exceeds the building value times a factor that depends on the building category, the owner's other buildings and the favor between both parties. On acceptance the bidder pays the owner and becomes the new owner.
 

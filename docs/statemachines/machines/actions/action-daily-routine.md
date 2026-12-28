@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-daily-routine.json`](../../data/actions/action-daily-routine.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Moves employed characters between home and workplace once per day. The record is created with a due time of 06:15. In state 0 (morning) it sends workers to their workplace, one walking character per dispatch before opening time, workers of workplaces without a 3D object (or of the kind gm_CheckEntityType accepts) by direct placement at any hour, and everyone else by direct placement once the buildings open. In state 1 (evening, first due at closing time) it sends them home or to a Wirtshaus (tavern), and frees itself in the first dispatch more than two hours after closing. Each character is marked in its flag word +0x1c8 so it is handled once, see action-daily-routine-worker-flags.
 

@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/he-start-assassin-action.json`](../../data/actions/he-start-assassin-action.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md) / [Assassin action (kind 0x99)](action-assassin.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md) / [Assassin action (kind 0x99)](action-assassin.md)
 
 Create handler of the assassin action. A house may run one assassin at a time; otherwise the action requests an ASSASSIN character and is armed. Create step of action-assassin.
 

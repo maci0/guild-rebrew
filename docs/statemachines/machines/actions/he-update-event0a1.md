@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/he-update-event0a1.json`](../../data/actions/he-update-event0a1.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 A begging tour ordered at contact_BETTELN (begging) in the camp of the Zigeuner (travelling people). Run handler of action kind 0xa1. Up to four actors walk to a target building, perform there, collect a yield and move on while the time budget in +0xb0 lasts, then walk home and the yield is paid out.
 

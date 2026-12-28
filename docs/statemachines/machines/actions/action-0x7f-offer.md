@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-0x7f-offer.json`](../../data/actions/action-0x7f-offer.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 A character receives an offer and has 8 hours to take it: whoever accepts earns money and loses health. Runs kind 0x7f, which has no name in he_ActionNames and no known original name. Between 9:00 and 11:45 it creates a kind 0x7e action, the question box for a waiting 0x7f record (he_StartMeisterpruefungNotice, he_RunMeisterpruefungNoticePrompt), for the entity at +0xac that carries this record's serial. If the player answers yes, the box sets the accept flag at +0xb0, the owner of the record loses health and the entity at +0xac receives 6 percent of the owner's wealth scaled by skill 3. Otherwise a refusal message is posted.
 

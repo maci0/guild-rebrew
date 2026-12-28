@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-markt-supervisor.json`](../../data/actions/action-markt-supervisor.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Action kind 0x3b. Runs the city market once per hour of game time between its start and hour 0x14: refills and sells stock, moves the price pressure of every market slot and reprices slots. A negative state (-1 or -2) is not a cancel here: it binds the action to the city entity and switches to state 0. Kind 0x3b is HE_MARKT_SUPERVISOR (market supervisor) in he_ActionNames.
 

@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/he-run-worker-quit-action.json`](../../data/actions/he-run-worker-quit-action.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 One-shot action. A worker whose relation to the employer is -26 or worse leaves the workplace: the workplace link is cleared, the worker walks to a public building and the employer is told. The Start handler drops the action when the person is gone or of class 0x14.
 

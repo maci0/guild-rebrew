@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-building-damage-event.json`](../../data/actions/action-building-damage-event.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Mercenaries maraud and damage a building of a house. One-shot event, kind 0x58, HE_EVT_SOELDNER_MARODIEREN (marauding mercenaries) in he_ActionNames. The create handler drops the event with probability 1/2. Otherwise, when due, it picks one random building of category 6 owned by the house, lowers its condition by 50 and tells the owner if the owner slot has entity state 6.
 

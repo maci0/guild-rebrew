@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/he-run-set-geb-upgrade.json`](../../data/actions/he-run-set-geb-upgrade.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 A building grows to its next stage when its building time is over. Runs action kind 0x1e, HE_GEB_UPGRADEN (upgrade a building) in he_ActionNames. he_StartAction0x1e sets the due time: (value at prototype +0x243 of the next stage minus that of the current one) * 24 hours, at least 24 hours, or 30 minutes when gm_AllEntitiesControllable is set. Then cm_SendSetGebUpgrade applies the upgrade, the owner and the other human players are told, the building's upgrade bit 0x40 is cleared and the record is freed. A cancel only clears the bit.
 

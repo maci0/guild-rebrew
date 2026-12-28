@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-captive-release-offer.json`](../../data/actions/action-captive-release-offer.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 A prisoner A (+0xac) offers the jailer B (+0xb0) the amount at +0xb4 to be let go. Kind 0x39, HE_KERKER_MEISTER_BESTECHEN (bribe the jailer) in he_ActionNames. A player B (entity state 6 or 7) gets a popup and answers with a button. For any other B the outcome is rolled with gm_RollFavorRatioCheck once the due time has passed. If the bribe is accepted, A gets text 0x19b3 and is released: cm_SendBlockCharacter(A, -f_1b1) brings the block counter +0x1b1 to 0. If it is refused, A gets text 0x19b4 and stays locked up.
 

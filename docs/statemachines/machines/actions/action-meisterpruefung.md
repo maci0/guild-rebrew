@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-meisterpruefung.json`](../../data/actions/action-meisterpruefung.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 The lease of a grave plot is ending and its holder is asked whether to renew it. Action kind 0x92, registered with the Friedhof (graveyard) handlers. The code calls it Meisterpruefung (master craftsman exam), but it shares only the popup Berufe\Messagebox_Meisterpruefung with that exam. The popup shows text 0x411c and waits for a button or the deadline at +0x52. Button 2 renews the lease through gv_SendExtendProductionTime. Button 1 or the deadline gives the plot back: gv_SendSetGraveOwner with no owner. The round update in graveyard-plot-round-update creates the request.
 

@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-event-gfx-marker.json`](../../data/actions/action-event-gfx-marker.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Controls the small animated icon shown in the town view over the object an action concerns (coin for a sale, hammer for repair or upgrade, spyglass for spying, exclamation mark for a notice). The timed dispatch pass creates the icon once per record when the building info option is on; a prune pass and the action handlers remove it.
 

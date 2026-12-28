@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-0x9d-zigeuner-visit.json`](../../data/actions/action-0x9d-zigeuner-visit.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Runs kind 0x9d, registered by he_RegisterZigeunerHandlers (Zigeuner: the travelling fortune teller of the add-on). Creation records crime 0x1c against the target (+0xb0). The first dispatch delivers the chosen service (+0xac) with he_DispatchZigeunerEvent, the second, next day between 6:05 and 6:50, runs he_ChargeOrCurseZigeuner and ends the action.
 

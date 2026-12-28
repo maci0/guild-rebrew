@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-heilen.json`](../../data/actions/action-heilen.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Runs action kind 0x6c, Heilen (heal a character in a building; HE_HEILEN, heal, in he_ActionNames). State 0 heals the patient in steps proportional to elapsed time until the budget at +0xb0 is used up or health would reach 100 percent. State 1 releases the patient, posts the result message and frees the record.
 

@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-hire-worker-job.json`](../../data/actions/action-hire-worker-job.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Runs action kind 6, which hires workers into the building at +0x10. Twelve counters at +0xb0 hold how many hires are still wanted. The action loops through wait and request (1), wait for the new character and send it into the building (2), pay the wage and report (3), then back to 1 until all counters are zero. Kind 0x06 is HE_ARBEITER_EINSTELLEN (hire workers) in he_ActionNames.
 

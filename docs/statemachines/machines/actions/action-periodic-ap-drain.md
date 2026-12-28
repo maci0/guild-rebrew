@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-periodic-ap-drain.json`](../../data/actions/action-periodic-ap-drain.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 A convicted character stands in the pillory and has fewer action points every day. Kind 0x5c (92), HE_PRANGER (pillory) in he_ActionNames. Every 24 hours he_RegisterApEvent books a loss of f_ac action points for the house, f_b0 times, then the record is freed. The first loss comes 5 minutes after creation.
 

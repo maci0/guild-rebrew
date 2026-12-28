@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-office-audit.json`](../../data/actions/action-office-audit.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Action kind 125. Announces an audit of the city's offices to all player houses, then works through the six office kinds in a shuffled order, one per hour. Every character that depends on an office holder loses favor toward the holder; in audit kind 1 holders of role rank 6 or 9 can also be removed from office.
 

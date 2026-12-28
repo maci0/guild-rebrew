@@ -168,6 +168,10 @@ not make it a game routine or prove a selected archive provider.
 - Match `nt_Conn` through connection initialization and field accesses, and
   `nt_CommandTraffic` through the clear and count routines. Gold keeps a
   24-byte client connection and 106 traffic rows of four dwords in `net.c`.
+- Use `he_State` and `message_filter_Storage` for the Gold backing allocations.
+  Qualify offset-zero fields such as `he_State.he_ActionSlots` in the atlas.
+  Base `he_Handlung`, `he_RealTimeHandlung`, `he_RoundEvent`, `he_GfxInfo` and
+  `he_ApEvent` establish lineage. Keep `he_ApEvents` as separate Gold storage.
 - Match `shadow_supermap` through the destroy-and-clear sequence in each Gold
   client. Keep its four-byte pointer in `d3_supermap.c`.
 - Keep attested table names and case, including `BFtextable`, `BFmattable`,

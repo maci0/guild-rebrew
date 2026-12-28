@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-0x95-ahm-unlock-recipe.json`](../../data/actions/action-0x95-ahm-unlock-recipe.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Runs kind 0x95, registered as erforschen (research) by he_RegisterAhmHandlers. The alchemist at +0xac researches a random unknown recipe (+0xb0). Work time (+0xb4) counts down only during opening hours and while the lab object 0x24b is free; when it reaches zero the recipe is unlocked and the owner is told.
 

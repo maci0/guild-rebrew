@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-courtship-steps.json`](../../data/actions/action-courtship-steps.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md) / [Werbung (courtship) action 0x41](action-courtship.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md) / [Werbung (courtship) action 0x41](action-courtship.md)
 
 Counter pair at +0xb8 (completed) and +0xb9 (required) of the courtship record. Each daily check may add steps; the courtship leaves state 0 once completed >= required. Kind 0x41 is HE_WERBUNG (courtship) in he_ActionNames.
 

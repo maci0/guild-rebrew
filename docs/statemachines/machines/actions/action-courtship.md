@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-courtship.json`](../../data/actions/action-courtship.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Courtship (Werbung) of one character for another. Once per day at 08:00 the handler checks eligibility and advances a step counter. When the counter reaches the required steps the couple is engaged (mutual partner ids, bit 0x40000), then the wedding cutscene is scheduled and the record cancels itself after the cutscene time. Kind 0x41 is HE_WERBUNG (courtship) in he_ActionNames.
 

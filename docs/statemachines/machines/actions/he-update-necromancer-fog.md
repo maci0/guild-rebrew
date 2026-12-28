@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/he-update-necromancer-fog.json`](../../data/actions/he-update-necromancer-fog.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Action kind 0x91. Keeps the fog gfx script of a Nekromantenturm (necromancer tower) alive while the parent action exists: loads the script when none is running, restarts it when it disappears and stops it when the parent action or the building is gone.
 

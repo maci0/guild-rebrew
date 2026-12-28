@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-assassin.json`](../../data/actions/action-assassin.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Runs a hired assassin, kind 0x99. An assassin character is spawned at the home building (+0xb0). In modes 1, 2 and 4 he walks to the target building (+0xac), waits an hour, performs the job on the victim (+0xb4) and walks home. In mode 3 he hunts spies: he looks for kind 0x18 (Spionage) records and runs he_RunSpyKillerCheck on them for up to 0x5a0 minutes. At the end the character is removed and the record cancels itself.
 

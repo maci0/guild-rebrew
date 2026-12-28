@@ -37,7 +37,7 @@
     {
       "id": "to-action-record-lifecycle",
       "label": "Action record lifecycle",
-      "doc": "An order or a world event creates, runs or ends an action record: Action record lifecycle (he_ActionSlots)."
+      "doc": "An order or a world event creates, runs or ends an action record: Action record lifecycle (he_State.he_ActionSlots)."
     },
     {
       "id": "to-action-request-mode-dispatch",
@@ -70,7 +70,7 @@
     {
       "id": "action-record-lifecycle",
       "label": "Action record lifecycle",
-      "doc": "Life of one HE_ACTION record (Handlung/Ereignis: a character action or world event) in the 1024 entry table he_ActionSlots.",
+      "doc": "Life of one HE_ACTION record (Handlung/Ereignis: a character action or world event) in the 1024 entry table he_State.he_ActionSlots.",
       "machine": "action-record-lifecycle"
     },
     {

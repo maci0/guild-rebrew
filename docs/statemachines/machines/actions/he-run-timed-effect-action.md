@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/he-run-timed-effect-action.json`](../../data/actions/he-run-timed-effect-action.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Runs action kind 118. Spawns a particle effect on a building (0x177 Rauch = smoke, 0x178 Punkte = points), lets it run until the end time at +0xb4, then stops the emitter, waits for the effect object to finish and frees the record.
 

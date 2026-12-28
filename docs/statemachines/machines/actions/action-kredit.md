@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-kredit.json`](../../data/actions/action-kredit.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Runs action kind 0x23, Kredit (a loan from a lender building to a borrower). While action_state is 0 each call collects one interest payment when the loan is flagged active (bit 2 of flags) and counts down the term at +0xbc. When the term runs out the principal is collected and the record is freed. A missing borrower ends the loan through cm_SendSetHE(-1). Kind 0x23 is HE_KREDIT (loan) in he_ActionNames.
 

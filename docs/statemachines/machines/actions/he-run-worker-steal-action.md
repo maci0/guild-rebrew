@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/he-run-worker-steal-action.json`](../../data/actions/he-run-worker-steal-action.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 One-shot action. A worker whose relation to the employer is -26 or worse removes one random item from the workplace storage and the house is told what was taken and its price. Kind 0x34 is HE_PERSONAL_STEHLEN (staff steals) in he_ActionNames.
 

@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/he-run-umland-patrol.json`](../../data/actions/he-run-umland-patrol.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Up to 6 patrol members walk to a patrol point named at +0xac, patrol there for 24 hours and then return. During the patrol an ambush action (kind 0x48, HE_UEBERFALL) of another house at the same point can trigger a fight cutscene. Kind 0x65 is HE_UMLAND_PATROL (countryside patrol) in he_ActionNames.
 

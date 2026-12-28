@@ -1,12 +1,12 @@
 {
   "id": "action-record-lifecycle",
-  "title": "Action record lifecycle (he_ActionSlots)",
+  "title": "Action record lifecycle (he_State.he_ActionSlots)",
   "level": 2,
   "parent": "actions-overview",
   "subsystem": "actions",
   "kind": "lifecycle",
-  "summary": "Life of one HE_ACTION record (Handlung/Ereignis: a character action or world event) in the 1024 entry table he_ActionSlots. A create command fills a free slot and runs the kind's create handler; three dispatch passes then call the kind's run handler (by due time, every frame, or every round); the handler moves action_state forward, usually by broadcasting cm_SendSetHE; a negative action_state means cancelled and makes the handler free the record. Each action kind has its own child machine over action_state.",
-  "stateVar": "he_ActionSlots[i].kind and he_ActionSlots[i].action_state",
+  "summary": "Life of one HE_ACTION record (Handlung/Ereignis: a character action or world event) in the 1024 entry table he_State.he_ActionSlots. A create command fills a free slot and runs the kind's create handler; three dispatch passes then call the kind's run handler (by due time, every frame, or every round); the handler moves action_state forward, usually by broadcasting cm_SendSetHE; a negative action_state means cancelled and makes the handler free the record. Each action kind has its own child machine over action_state.",
+  "stateVar": "he_State.he_ActionSlots[i].kind and he_State.he_ActionSlots[i].action_state",
   "sources": [
     {
       "function": "he_AllocHandlungsEinheit",

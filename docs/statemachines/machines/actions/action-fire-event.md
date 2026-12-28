@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-fire-event.json`](../../data/actions/action-fire-event.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Spreads a town fire over the building ids stored at +0xac (16 slots). State 0 plays the sound Brand_Beginn. State 1 picks the listed building nearest to the current one (+0xec). State 2 removes it from the list and queues a house fire action 0x4f for it, waits 10 minutes and returns to state 1. When no candidate is left, state 3 waits until no 0x4f action with this action's serial remains, plays Brand_Ende and frees the record. Kind 0x4e is HE_EVT_GROSS_BRAND (event: great fire) in he_ActionNames.
 

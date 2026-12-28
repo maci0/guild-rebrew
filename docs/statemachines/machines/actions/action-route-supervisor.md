@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-route-supervisor.json`](../../data/actions/action-route-supervisor.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Runs action kind 0xa6, the supervisor of player trade cart routes. It stays in state 0 for the whole game: each dispatch hands every cart that has a route to he_ProcessTradeCartRoute, then reschedules itself. A cancel value frees it.
 

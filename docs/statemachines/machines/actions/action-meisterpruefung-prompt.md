@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-meisterpruefung-prompt.json`](../../data/actions/action-meisterpruefung-prompt.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 The city asks a house for a donation of 3 percent of its wealth. Kind 0x54 (84), HE_EVT_SPENDE (donation) in he_ActionNames; the function name he_RunMeisterpruefungPrompt does not fit. From the start time at +0x44 on it shows a popup with text 0x10b1. Accept moves the credits from the house to the city and raises the office holders' favor by 8; decline lowers it by 6.
 

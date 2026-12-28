@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/he-update-ernten.json`](../../data/actions/he-update-ernten.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Action kind 0x28, HE_ERNTEN (harvest) in he_ActionNames: a worker harvests one plant of a building's plant map. he_AllocErnten claims the plant and binds the worker; he_RunErnten then steps action_state 0 to 3, one state per call, with the due time at +0x52 setting the waits.
 

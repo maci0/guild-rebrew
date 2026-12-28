@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-0x82-skill-modifier.json`](../../data/actions/action-0x82-skill-modifier.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Runs action kind 0x82. The create handler schedules the record +0xb8 hours ahead. On the first dispatch after that time the handler cancels the record, and the next dispatch frees it. The handlers themselves apply no modifier: while the record lives, gm_GetEntitySkill adds its two bonuses (+0xb0 to skill +0xac, +0xb4 to skill +0xad) to the owner's skills, so the record marks the duration of an item effect.
 

@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-objekt-reparatur.json`](../../data/actions/action-objekt-reparatur.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Action kind 0x10, HE_REPARATUR (repair) in he_ActionNames. Repairs one object in steps: while the object's condition byte (+0x12) is below the target in f_b4 it adds condition in proportion to the elapsed minutes and reschedules; then it writes the target condition, clears the object's busy bit 0x20 (field 0x13) and frees itself.
 

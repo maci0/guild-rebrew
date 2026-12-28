@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-dunkle-ecke.json`](../../data/actions/action-dunkle-ecke.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Evidence hunt bought at a Dunkle Ecke (dark corner of a tavern). An informant character is spawned, walks to several buildings, returns to the home building and hands up to three crime records to the building owner as evidence. If the informant cannot be spawned the result is rolled directly one day later.
 

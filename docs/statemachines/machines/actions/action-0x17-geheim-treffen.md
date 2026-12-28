@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-0x17-geheim-treffen.json`](../../data/actions/action-0x17-geheim-treffen.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Dispatch handler of kind 0x17, named HE_GEHEIM_TREFFEN (secret meeting) in he_ActionNames. The handler itself never writes action_state. It only keeps the record alive one more minute while the state is 3 and frees it when the state is 9. All state values arrive from other code through cm_ExSetHE.
 

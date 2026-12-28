@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-sabotage.json`](../../data/actions/action-sabotage.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Runs action kind 0x19. A hired saboteur character is created, walks to the target building and, unless a patrol catches him, a skill duel between the two houses decides whether the building is damaged. Each call first waits for the pending command at +0xc8 (character creation, movement, crime record), then runs the step for action_state. Kind 0x19 is HE_SABOTAGE (sabotage) in he_ActionNames.
 

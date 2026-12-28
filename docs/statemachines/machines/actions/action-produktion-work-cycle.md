@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-produktion-work-cycle.json`](../../data/actions/action-produktion-work-cycle.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md) / [Produktion (workshop production) action](action-produktion.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md) / [Produktion (workshop production) action](action-produktion.md)
 
 Details state 1 of the Produktion action. The stall flag at +0xc8 says whether production is blocked by the store (no room for the product or missing ingredients); +0xc4 holds the id of the last ProdObjekt or SellObjekt command. While working, each due call advances the progress per game minute and may send a command. While stalled, the action retries every 5 minutes and tells a human owner once. Kind 0x04 is HE_PRODUKTION (production) in he_ActionNames.
 

@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-city-population-event.json`](../../data/actions/action-city-population-event.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Daily population balancing of the active town. Kind 0x6d, HE_SIM_EINWANDERUNG (simulate immigration) in he_ActionNames. Each cycle reads the city statistics, then either rolls hourly for a new inhabitant (immigration), rolls hourly for the death of a non-player character without a workplace (+0x16c), or goes straight to the evening rehousing pass. The record never finishes by itself: after the rehousing pass it returns to state 0.
 

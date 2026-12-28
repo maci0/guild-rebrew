@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/he-run-talent-boost.json`](../../data/actions/he-run-talent-boost.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Runs action kind 96. One shot: when due in state 0 it raises one talent byte of the house's character by f_ac byte 0 minus a random part, capped at 252, notifies a human player and frees the record. Kind 0x60 is HE_TALENT_SPIELER (talent of a player character) in he_ActionNames.
 

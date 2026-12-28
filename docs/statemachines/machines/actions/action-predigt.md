@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-predigt.json`](../../data/actions/action-predigt.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Action kind 43, one per church building (+0x10). Each morning at 7 it checks whether a Predigt (sermon) is set up on the building's sermon object (object type 0x1b5): for a player church the flag byte +0x22 of that object, for an AI church the result of ai_SelectThemaPredigt. One hour later the sermon starts, lasts 1 or 2 hours, and then the collection is paid out and the sermon object is reset. Kind 0x2b is HE_GOTTESDIENST (church service) in he_ActionNames.
 

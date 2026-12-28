@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-gebaeude-reparieren.json`](../../data/actions/action-gebaeude-reparieren.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Runs action kind 0x1c, Gebaeude reparieren (repair a building). While action_state is 0 each call converts the minutes since the last call into condition points, adds them to the building and subtracts them from the remaining work at +0xb0. When the work is used up it posts a message and sets action_state to -1; the next call clears the building's repair bit and frees the record. Kind 0x1c is HE_GEB_RENOVIEREN (renovate a building) in he_ActionNames.
 

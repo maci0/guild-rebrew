@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-0x97-ahm-boost-essence.json`](../../data/actions/action-0x97-ahm-boost-essence.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Runs kind 0x97, registered by he_RegisterAhmHandlers. The alchemist at +0xac strengthens essence component +0xb0 by the amount at +0xb4 (taken from the essence capacity at creation). Work time (+0xb8) counts down only during opening hours and while the lab object 0x24b is free; then the component value is raised and the owner is told.
 

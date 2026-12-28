@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-duell-intro.json`](../../data/actions/action-duell-intro.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md) / [Beleidigung (insult) and duel, kind 0x47 (HE_BELEIDIGUNG)](action-duell-cutscene.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md) / [Beleidigung (insult) and duel, kind 0x47 (HE_BELEIDIGUNG)](action-duell-cutscene.md)
 
 Action kind 0x46, HE_BELEIDIGUNG_MSG (message about an insult) in he_ActionNames, created by he_StartDuellCutscene for a player target. It opens an action popup that asks the target to accept or decline the Duell (duel), waits up to 2 game hours for a button, and reports the answer to the kind 0x47 record whose serial it carries at +0xac. The record has flags 9, so he_UpdateRealTime steps it on every pass instead of he_Update.
 

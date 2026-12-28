@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-gamble-bet.json`](../../data/actions/action-gamble-bet.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 A player has put money into a venture and now learns the result. Kind 0x56 (86), HE_EVT_BETEILIGUNG (taking a share) in he_ActionNames, created by the prompt of kind 0x55 when the player accepts. The first call comes 24 hours after creation. The byte at +0xac counts down one per call (the prompt sets 4). When it is 0 the result is rolled: gm_RandomMod(0x100) < slot byte (unk_07c[4]) * 0.5 + 64 pays twice the stake at +0xb0 (text 0x10b5), otherwise half the stake is paid back (text 0x10b6). The record is then freed.
 

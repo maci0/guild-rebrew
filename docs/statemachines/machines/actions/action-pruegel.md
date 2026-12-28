@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-pruegel.json`](../../data/actions/action-pruegel.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Runs action kind 0x1a, Pruegel (pay a thug to beat up a person). The record waits for the thug character to be allocated, walks him to the victim's building, checks for a nearby patrol and resolves the beating by a skill check, then removes him. Only a thug released by a patrol (state 9) is sent home first; after a beating no walk is started, so state 5 normally finds him standing and ends the action. Each he_RunPruegel call handles the current action_state. Kind 0x1a is HE_PRUEGEL (beating) in he_ActionNames.
 

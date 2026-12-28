@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-entity-fatigue.json`](../../data/actions/action-entity-fatigue.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Checks regularly whether a player character has been in its rank long enough to train for the next one. Runs action kind 0x7c, one record per dynasty slot (house); the kind has no name in he_ActionNames. While bit 31 of the slot field +0x1c8 is clear it polls gm_CalcActionCompletionTime every 20 minutes. When that reaches 1.0 it queues kind 0x25, HE_MEISTER_PRUEFUNG_MSG (master's exam message), for the dynasty and sets the bit. While the bit is set it only checks again every 4 hours. The function name EntityFatigue does not fit this behavior.
 

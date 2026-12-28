@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/he-run-skill-duel-event.json`](../../data/actions/he-run-skill-duel-event.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 One character speaks ill of another in front of a third, and the third decides whether to believe it. Runs action kind 47 (0x2f), HE_ANSCHWAERZEN_MSG (message about denigrating someone) in he_ActionNames. f_b0 is the denigrator (called attacker here), f_ac the denigrated (defender), f_b4 the decider. A human decider gets a popup with a 24 hour deadline; otherwise or after a timeout the result is rolled from gm_CalcSkillDuelScore. The result is posted to the denigrator and applied as favor changes with cm_RequestCopyEntityData.
 

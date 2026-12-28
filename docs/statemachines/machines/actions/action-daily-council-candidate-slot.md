@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-daily-council-candidate-slot.json`](../../data/actions/action-daily-council-candidate-slot.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md) / [Daily office candidate event (action 0x86)](action-daily-council-event.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md) / [Daily office candidate event (action 0x86)](action-daily-council-event.md)
 
 One of the two candidate command slots (+0xb4, +0xb8) of the daily office candidate event. A slot holds the id of an amt_SpawnOfficeCandidate command until the command finishes, then files the application and returns to -1.
 

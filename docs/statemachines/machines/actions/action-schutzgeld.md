@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-schutzgeld.json`](../../data/actions/action-schutzgeld.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Runs action kind 98. A collector walks to a target building and demands 6.5 percent of its value. A computer owner decides by a roll, a human owner gets a dialog (action kind 99) and three hours to answer. A paid demand sets the building's protection bit for 0x30 hours. Every state change is sent with cm_SendSetHE and the handler waits for that command before the next step. Kind 0x62 is HE_SCHUTZGELD (protection money) in he_ActionNames.
 

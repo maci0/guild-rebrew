@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/he-start-razzia.json`](../../data/actions/he-start-razzia.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md) / [Razzia (raid on a building) action](action-razzia.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md) / [Razzia (raid on a building) action](action-razzia.md)
 
 Create handler of the Razzia (raid) action, kind 0x44, HE_RAZZIA (raid by the guards) in he_ActionNames. A record with flags & 2 requests state 0 one second ahead; a missing target building also sends a cancel first. Create step of action-razzia.
 

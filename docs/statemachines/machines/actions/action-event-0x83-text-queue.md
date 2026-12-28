@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-event-0x83-text-queue.json`](../../data/actions/action-event-0x83-text-queue.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Plays the help event script loaded into he_HelpEvents (16-byte steps: when, dur, arg, msg). Each call posts the text of the current step to the local player when the help option is on, advances the step index at +0xac and schedules itself for the next step's time. When the next step has msg 0 the action parks in state 1.
 

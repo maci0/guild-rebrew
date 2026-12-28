@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-hauch-des-verfalls.json`](../../data/actions/action-hauch-des-verfalls.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Runs action kind 0x89, Hauch des Verfalls (a Friedhof character curses a victim). The agent at +0xb4 is bound to the action (0), walks to the building at +0xac (1), on arrival a skill duel against the victim at +0xb0 decides whether the curse lands (2), the agent walks home (3) and on arrival a second roll decides whether the house is identified, then the result is reported (4). The function writes -1 itself; the next call releases the agent and frees the record.
 

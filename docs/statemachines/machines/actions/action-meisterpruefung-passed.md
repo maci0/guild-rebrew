@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-meisterpruefung-passed.json`](../../data/actions/action-meisterpruefung-passed.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Action kind 0x26. Runs only on the client of the owning house while the world HUD is shown and after the time at +0x44. Opens the diploma popup Berufe\Meisterpruefung_BESTANDEN, sets the character's new job level, tells the other player houses, plays the spoken diploma, then waits for the popup to be closed. Kind 0x26 is HE_MEISTER_BESTANDEN (master exam passed) in he_ActionNames.
 

@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/he-update-robbery-action.json`](../../data/actions/he-update-robbery-action.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 A Streife (patrol) guards a building and its surroundings. Kind 0x43 (67), HE_STREIFE (patrol) in he_ActionNames, started by he_AllocStreife. Up to four members walk from their start building to a target, then around up to four nearby waypoints, lap after lap, until 480 minutes (8 hours) have passed. They then walk home and the house earns money for the shift. State changes go through cm_SendSetHE.
 

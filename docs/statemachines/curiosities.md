@@ -578,7 +578,7 @@ Machine: [Person tooltip dialog](machines/ui/ui-d2-person-dialog.md) · Evidence
 
 When an action carries the active-list flag, the free routine searches the UI list first. If the pointer check fails it returns before clearing the action or decrementing the active count.
 
-Machine: [Action record lifecycle (he_ActionSlots)](machines/actions/action-record-lifecycle.md) · Evidence: `GOLDTL 0x00546190`, `he_FreeHandlungsEinheit:13`, `he_FreeHandlungsEinheit:19`, `he_FreeHandlungsEinheit:36` · Basis: byte-verified C source
+Machine: [Action record lifecycle (he_State.he_ActionSlots)](machines/actions/action-record-lifecycle.md) · Evidence: `GOLDTL 0x00546190`, `he_FreeHandlungsEinheit:13`, `he_FreeHandlungsEinheit:19`, `he_FreeHandlungsEinheit:36` · Basis: byte-verified C source
 
 ### A width before %i builds an extra percent into the format
 
@@ -1176,7 +1176,7 @@ Machine: [Night watchman announcements (action 0x73)](machines/actions/action-ni
 
 When the bar is full, its allocator closes and frees the oldest popup that started before the current time. If every popup started at the current time, the new message is left without a popup.
 
-Machine: [Action record lifecycle (he_ActionSlots)](machines/actions/action-record-lifecycle.md) · Evidence: `GOLDTL 0x005455b0`, `GOLDTL 0x00545670`, `d2_EvictOldestActionPopupSlot:13-22`, `d2_CreateActionPopupSlot:20` · Basis: byte-verified C source
+Machine: [Action record lifecycle (he_State.he_ActionSlots)](machines/actions/action-record-lifecycle.md) · Evidence: `GOLDTL 0x005455b0`, `GOLDTL 0x00545670`, `d2_EvictOldestActionPopupSlot:13-22`, `d2_CreateActionPopupSlot:20` · Basis: byte-verified C source
 
 ### Binding room equipment clears two effect flags locally
 

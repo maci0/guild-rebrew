@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/he-update-event09e.json`](../../data/actions/he-update-event09e.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Run handler of action kind 0x9e. Each call increments action_state, moves the source entity's field +0x194 to the receiver as action points (source loses all of it, receiver gains half, at least 2) and reschedules. After the second call the record is freed.
 

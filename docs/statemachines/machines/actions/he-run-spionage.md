@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/he-run-spionage.json`](../../data/actions/he-run-spionage.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Runs action kind 0x18, HE_SPIONAGE (espionage) in he_ActionNames. A hired spy is spawned, walks from building to building in the town and, when the job time is over, walks to the watched house and delivers a report. Every state change is requested with cm_SendSetHE and the handler waits for that command before the next step.
 

@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-zigeuner-event-dispatch.json`](../../data/actions/action-zigeuner-event-dispatch.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md) / [Action 0x9d Zigeuner service](action-0x9d-zigeuner-visit.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md) / [Action 0x9d Zigeuner service](action-0x9d-zigeuner-visit.md)
 
 Routes the effect number of a Zigeuner (gypsy) service to one of six effect functions. Called when a Zigeuner visit action delivers its service and when a charge or curse is applied directly. Every effect posts its line inside text 0x41dc "You have been cursed!" to the target, or 0x41dd "A curse falls back on you! The spirits are enraged because you cannot pay the tribute ..." when actor and target are the same (he_ChargeOrCurseZigeuner:30 passes the payer as both).
 

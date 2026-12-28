@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-ap-trait-rounds.json`](../../data/actions/action-ap-trait-rounds.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md) / [Studium (university study), kind 0x5f (HE_UNI)](action-ap-trait.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md) / [Studium (university study), kind 0x5f (HE_UNI)](action-ap-trait.md)
 
 Counts the days of study of action kind 0x5f (HE_UNI, university) in the byte at +0xba. he_AllocUni clears it, each state 0 dispatch increments it, and the fifth increment moves the action to state 1.
 

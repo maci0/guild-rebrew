@@ -606,7 +606,7 @@ Game functions cited as the source of a machine.
 | `cm_ExAddStraftat` | [Server assigned ids for created records](machines/commands/cm-server-id-assignment.md) | source | EXACT |
 | `cm_ExAddStraftat` | [Server assigned ids for created records](machines/commands/cm-server-id-assignment.md) | source | EXACT |
 | `cm_ExAddStraftat` | [Straftat (crime) record state](machines/commands/cm-straftat-record-state.md) | source | EXACT |
-| `cm_ExAdvanceGameTick` | [Action record lifecycle (he_ActionSlots)](machines/actions/action-record-lifecycle.md) | source | EXACT |
+| `cm_ExAdvanceGameTick` | [Action record lifecycle (he_State.he_ActionSlots)](machines/actions/action-record-lifecycle.md) | source | EXACT |
 | `cm_ExAdvanceGameTick` | [Trade message gate and per tick counter](machines/ai/ai-meister-trade-dispatch-counter.md) | source | EXACT |
 | `cm_ExAllocGraveyardWorker` | [Graveyard worker allocation result](machines/commands/cm-graveyard-worker-allocation.md) | source | EXACT |
 | `cm_ExAllocObjekt` | [Placeholder ids for records created in the same batch](machines/commands/cm-last-created-id-slots.md) | source | EXACT |
@@ -621,7 +621,7 @@ Game functions cited as the source of a machine.
 | `cm_ExChangePlayerHe` | [Character to action assignment (he_AssignActionSlot)](machines/actions/action-slot-assignment.md) | source | EXACT |
 | `cm_ExChrSetPos` | [Command status slot](machines/commands/cm-command-status-slot.md) | source | EXACT |
 | `cm_ExCopyEntityData` | [Relation matrix update (command 0x1b)](machines/commands/cm-relation-matrix-update.md) | source | EXACT |
-| `cm_ExCreateEvent` | [Action record lifecycle (he_ActionSlots)](machines/actions/action-record-lifecycle.md) | source | EXACT |
+| `cm_ExCreateEvent` | [Action record lifecycle (he_State.he_ActionSlots)](machines/actions/action-record-lifecycle.md) | source | EXACT |
 | `cm_ExCutsceneReady` | [Cutscene participant reservation (command 0x59)](machines/commands/cm-cutscene-entity-lock.md) | source | EXACT |
 | `cm_ExDispatchCutsceneAction` | [Cutscene action dispatch (command 0x55)](machines/commands/cm-ex-dispatch-cutscene-action.md) | source | EXACT |
 | `cm_ExecCommand` | [Batch completion window](machines/commands/cm-command-sync-window.md) | source | EXACT |
@@ -652,7 +652,7 @@ Game functions cited as the source of a machine.
 | `cm_ExSetAttribute` | [Apply attribute descriptors](machines/commands/cm-apply-field-delta.md) | source | EXACT |
 | `cm_ExSetGebUpgrade` | [Building upgrade step (command 0x3a)](machines/commands/cm-building-upgrade-level.md) | source | EXACT |
 | `cm_ExSetHE` | [Action 0x17 (HE_GEHEIM_TREFFEN) dispatch step](machines/actions/action-0x17-geheim-treffen.md) | source | EXACT |
-| `cm_ExSetHE` | [Action record lifecycle (he_ActionSlots)](machines/actions/action-record-lifecycle.md) | source | EXACT |
+| `cm_ExSetHE` | [Action record lifecycle (he_State.he_ActionSlots)](machines/actions/action-record-lifecycle.md) | source | EXACT |
 | `cm_ExSetHE` | [Angriff (attack on a building) action (kind 0x49)](machines/actions/action-angriff.md) | source | EXACT |
 | `cm_ExSetHE` | [Assassin action (kind 0x99)](machines/actions/action-assassin.md) | source | EXACT |
 | `cm_ExSetHE` | [Barde (bard) event (kind 0x6b)](machines/actions/action-barde-event.md) | source | EXACT |
@@ -735,7 +735,7 @@ Game functions cited as the source of a machine.
 | `cm_SendCutCommand55` | [Cutscene action dispatch (command 0x55)](machines/commands/cm-ex-dispatch-cutscene-action.md) | source | EXACT |
 | `cm_SendDecreaseGameSpeed` | [Game speed index](machines/commands/cm-game-speed.md) | source | EXACT |
 | `cm_SendSetAttribute` | [Attribute packet builder](machines/commands/cm-attribute-delta-packet.md) | source | EXACT |
-| `cm_SendSetHE` | [Action record lifecycle (he_ActionSlots)](machines/actions/action-record-lifecycle.md) | source | EXACT |
+| `cm_SendSetHE` | [Action record lifecycle (he_State.he_ActionSlots)](machines/actions/action-record-lifecycle.md) | source | EXACT |
 | `cm_SendSetHE` | [Razzia (raid on a building) action](machines/actions/action-razzia.md) | source | EXACT |
 | `cm_SetGameSpeedSetting` | [Game speed index](machines/commands/cm-game-speed.md) | source | EXACT |
 | `cm_StageRawPacketPayload` | [Raw payload staging buffer](machines/commands/cm-raw-payload-staging.md) | source | EXACT |
@@ -2278,7 +2278,7 @@ Game functions cited as the source of a machine.
 | `he_AllocGeliebte` | [Geliebte (lover) relationship, kind 0x6f (HE_GELIEBTE)](machines/actions/action-0x6f-geliebte.md) | source | EXACT |
 | `he_AllocGeliebte` | [Geliebte: create decision (kind 0x6f)](machines/actions/he-start-alloc-geliebte.md) | source | EXACT |
 | `he_AllocGottesdienst` | [Gottesdienst (church service) with Predigt (sermon)](machines/actions/action-predigt.md) | source | EXACT |
-| `he_AllocHandlungsEinheit` | [Action record lifecycle (he_ActionSlots)](machines/actions/action-record-lifecycle.md) | source | EXACT |
+| `he_AllocHandlungsEinheit` | [Action record lifecycle (he_State.he_ActionSlots)](machines/actions/action-record-lifecycle.md) | source | EXACT |
 | `he_AllocHandlungsEinheit` | [Actions (Handlungen) overview](machines/actions/actions-overview.md) | source | EXACT |
 | `he_AllocHandlungsEinheit` | [All systems of the game](machines/app/game-systems.md) | source | EXACT |
 | `he_AllocHeilen` | [Heilen (healing) action](machines/actions/action-heilen.md) | source | EXACT |
@@ -2309,7 +2309,7 @@ Game functions cited as the source of a machine.
 | `he_AllocWerbung` | [Courtship step counter](machines/actions/action-courtship-steps.md) | source | EXACT |
 | `he_AllocWerbung` | [Courtship: create decision (kind 0x41)](machines/actions/he-start-courtship.md) | source | EXACT |
 | `he_AllocWerbung` | [Werbung (courtship) action 0x41](machines/actions/action-courtship.md) | source | EXACT |
-| `he_AssignActionSlot` | [Action record lifecycle (he_ActionSlots)](machines/actions/action-record-lifecycle.md) | native | EXACT |
+| `he_AssignActionSlot` | [Action record lifecycle (he_State.he_ActionSlots)](machines/actions/action-record-lifecycle.md) | native | EXACT |
 | `he_AssignActionSlot` | [Character to action assignment (he_AssignActionSlot)](machines/actions/action-slot-assignment.md) | native | EXACT |
 | `he_CancelInvalidBuildingAction` | [Abbau (mining) action](machines/actions/action-abbau.md) | source | EXACT |
 | `he_CancelInvalidBuildingAction` | [Action 0x0c (HE_OBJEKT_BAUEN) object creation](machines/actions/action-0x0c-objekt-bauen.md) | source | EXACT |
@@ -2326,7 +2326,7 @@ Game functions cited as the source of a machine.
 | `he_CancelInvalidBuildingAction` | [Action 0x98 alchemist daily lab roll](machines/actions/action-0x98-ahm-daily-lab.md) | source | EXACT |
 | `he_CancelInvalidBuildingAction` | [Action 0x9b: skills halved for 48 hours](machines/actions/action-0x9b-delayed-notice.md) | source | EXACT |
 | `he_CancelInvalidBuildingAction` | [Action 0x9d Zigeuner service](machines/actions/action-0x9d-zigeuner-visit.md) | source | EXACT |
-| `he_CancelInvalidBuildingAction` | [Action record lifecycle (he_ActionSlots)](machines/actions/action-record-lifecycle.md) | source | EXACT |
+| `he_CancelInvalidBuildingAction` | [Action record lifecycle (he_State.he_ActionSlots)](machines/actions/action-record-lifecycle.md) | source | EXACT |
 | `he_CancelInvalidBuildingAction` | [Active action list dispatch (he_UpdateRealTime)](machines/actions/action-queued-dispatch.md) | source | EXACT |
 | `he_CancelInvalidBuildingAction` | [Angriff (attack on a building) action (kind 0x49)](machines/actions/action-angriff.md) | source | EXACT |
 | `he_CancelInvalidBuildingAction` | [Assassin action (kind 0x99)](machines/actions/action-assassin.md) | source | EXACT |
@@ -2378,8 +2378,8 @@ Game functions cited as the source of a machine.
 | `he_DispatchEntityInteractReturn` | [Character flag +0x1b4 bit 0: master active, assistant idling](machines/game-rules/character-script-flag.md) | source | EXACT |
 | `he_DispatchZigeunerEvent` | [Zigeuner effect dispatch (he_DispatchZigeunerEvent)](machines/actions/action-zigeuner-event-dispatch.md) | source | EXACT |
 | `he_fn_Handlung` | [Handlung search: filtered iterator over the action slots](machines/actions/he-start-handlung-search.md) | native | EXACT |
-| `he_FreeActionsByKind` | [Action record lifecycle (he_ActionSlots)](machines/actions/action-record-lifecycle.md) | source | EXACT |
-| `he_FreeHandlungsEinheit` | [Action record lifecycle (he_ActionSlots)](machines/actions/action-record-lifecycle.md) | source | EXACT |
+| `he_FreeActionsByKind` | [Action record lifecycle (he_State.he_ActionSlots)](machines/actions/action-record-lifecycle.md) | source | EXACT |
+| `he_FreeHandlungsEinheit` | [Action record lifecycle (he_State.he_ActionSlots)](machines/actions/action-record-lifecycle.md) | source | EXACT |
 | `he_HandleAction0x2e` | [Drohen (threaten), kind 0x2e (HE_DROHEN)](machines/actions/action-0x2e.md) | source | EXACT |
 | `he_HandleAction0x4b` | [Furcht einfloessen (instill fear), kind 0x4b (HE_FURCHT_EINFLOESSEN)](machines/actions/action-0x4b.md) | source | EXACT |
 | `he_HandleAction0x82SkillModifier` | [Action 0x82 (timed skill modifier expiry)](machines/actions/action-0x82-skill-modifier.md) | source | EXACT |
@@ -2416,7 +2416,7 @@ Game functions cited as the source of a machine.
 | `he_NotifyHeimsuchung` | [Heimsuchung (haunting) action](machines/actions/action-heimsuchung.md) | source | EXACT |
 | `he_ProcessTradeCartRoute` | [Trade cart route step](machines/actions/action-trade-cart-route-step.md) | native | EXACT |
 | `he_RedirectStreifeSelection` | [Streife (patrol) selection redirect scan](machines/actions/action-streife-redirect-scan.md) | native | EXACT |
-| `he_Register` | [Action record lifecycle (he_ActionSlots)](machines/actions/action-record-lifecycle.md) | source | EXACT |
+| `he_Register` | [Action record lifecycle (he_State.he_ActionSlots)](machines/actions/action-record-lifecycle.md) | source | EXACT |
 | `he_ResetActionEndTime` | [Meisterpruefung (master craftsman exam), kind 0x24 (HE_MEISTER_PRUEFUNG): delayed promotion](machines/actions/action-delayed-entity-demotion.md) | source | EXACT |
 | `he_RunAbbau` | [Abbau (mining) action](machines/actions/action-abbau.md) | source | EXACT |
 | `he_RunAction0x17` | [Action 0x17 (HE_GEHEIM_TREFFEN) dispatch step](machines/actions/action-0x17-geheim-treffen.md) | source | EXACT |
@@ -2666,8 +2666,8 @@ Game functions cited as the source of a machine.
 | `he_TransportStadtStadt` | [Transport stepper, Stadt to Stadt (type 3)](machines/actions/he-transport-stadt-stadt.md) | native | EXACT |
 | `he_TriggerAhmLabEvent` | [Alchemist laboratory event picker](machines/actions/he-trigger-ahm-lab-event.md) | source | EXACT |
 | `he_Update` | [Action info marker over a building (event_gfx_slot)](machines/actions/action-event-gfx-marker.md) | source | EXACT |
-| `he_Update` | [Action record lifecycle (he_ActionSlots)](machines/actions/action-record-lifecycle.md) | source | EXACT |
-| `he_UpdateAtRoundsEnd` | [Action record lifecycle (he_ActionSlots)](machines/actions/action-record-lifecycle.md) | source | EXACT |
+| `he_Update` | [Action record lifecycle (he_State.he_ActionSlots)](machines/actions/action-record-lifecycle.md) | source | EXACT |
+| `he_UpdateAtRoundsEnd` | [Action record lifecycle (he_State.he_ActionSlots)](machines/actions/action-record-lifecycle.md) | source | EXACT |
 | `he_UpdateBuildingSide` | [Construction site stage meshes](machines/engine3d/d3-build-stage-meshes.md) | source | EXACT |
 | `he_UpdateBuildingSide` | [Scene objects](machines/engine3d/map-engine3d-objects.md) | source | EXACT |
 | `he_UpdateEvent09e` | [Zigeuner event 0x9e: two-step transfer of action points](machines/actions/he-update-event09e.md) | source | EXACT |
@@ -2676,7 +2676,7 @@ Game functions cited as the source of a machine.
 | `he_UpdateEvent0a3` | [Zigeuner event 0xa3: recurring loss of action points](machines/actions/he-update-event0a3.md) | source | EXACT |
 | `he_UpdateEvent0a4` | [Zigeuner event 0xa4: random reward](machines/actions/he-update-event0a4.md) | source | EXACT |
 | `he_UpdateNecromancerFog` | [Necromancer fog effect keeper](machines/actions/he-update-necromancer-fog.md) | source | EXACT |
-| `he_UpdateRealTime` | [Action record lifecycle (he_ActionSlots)](machines/actions/action-record-lifecycle.md) | source | EXACT |
+| `he_UpdateRealTime` | [Action record lifecycle (he_State.he_ActionSlots)](machines/actions/action-record-lifecycle.md) | source | EXACT |
 | `he_UpdateRealTime` | [Active action list dispatch (he_UpdateRealTime)](machines/actions/action-queued-dispatch.md) | source | EXACT |
 | `he_UpdateRealTime` | [Pakt mit dem Tod (death pact) payment prompt, action 0x8b](machines/actions/action-death-pact-prompt.md) | source | EXACT |
 | `he_UpdateTutorialEvent` | [Tutorial event action](machines/actions/he-update-tutorial-event.md) | source | EXACT |

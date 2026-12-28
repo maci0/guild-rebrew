@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-duell-challenge.json`](../../data/actions/action-duell-challenge.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 A blackmailer (+0xac) puts a victim (+0xb0) under pressure for a limited time. Kind 0x45, HE_ERPRESSUNG (blackmail) in he_ActionNames; the code calls the handlers Duell challenge, but no duel follows. amt_SendAction0x45 creates it with a mode. In mode 0 the victim's favor toward the blackmailer rises by 52 for 96 hours and then falls by 104, the crime goes on record and up to three pieces of the blackmailer's evidence are used up. Modes 1 and 2 come from the Verhoer (interrogation) dialogs and last 24 hours. The create handler also costs the blackmailer action points, sets bit 0x100 on him and bit 0x200 on the victim in entity field +0x1c8 and parks the record in state 2. When due, the driving peer clears both bits, posts the follow-up messages of the mode and ends the action with cm_SendSetHE(-1).
 

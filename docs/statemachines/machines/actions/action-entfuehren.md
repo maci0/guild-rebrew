@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-entfuehren.json`](../../data/actions/action-entfuehren.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Runs a kidnapping by up to 8 henchmen (entity ids at +0x8c). State 0 sends them to the staging building (+0xb0), state 1 waits until all of them are there, state 2 rolls the attempt against the victim (+0xac) and either locks the victim into the hideout building (+0xb4) and spawns the hostage action 0x3d, or hurts the henchmen. Any failed lookup writes -1, and the -1 / -2 handler sends the henchmen home and frees the record. Kind 0x3c is HE_ENTFUEHREN (kidnap) in he_ActionNames.
 

@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/he-run-upgrade-dummy.json`](../../data/actions/he-run-upgrade-dummy.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Waits for the due time, then delivers one item of the upgrade type (+0xac) to the object +0xb0 of a Gebaeude through cm_SendSellObjekt with no seller (-1) and price 0, waits for that command and applies the result: a section of the building is activated or an entity data copy is sent, and the owner gets a message. Kind 0x02 is HE_UPGRADE_DUMMY (upgrade placeholder) in he_ActionNames.
 

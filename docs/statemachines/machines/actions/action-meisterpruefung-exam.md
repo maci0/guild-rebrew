@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-meisterpruefung-exam.json`](../../data/actions/action-meisterpruefung-exam.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 The player is asked to put 5 percent of the house's wealth into a venture. Kind 0x55 (85), HE_EVT_BETEILIGUNG_MSG (message about taking a share) in he_ActionNames. The code calls the handler Meisterpruefung (master craftsman exam), but the exam runs in kinds 0x24 to 0x26. Once the start time at +0x44 is reached it shows the popup Berufe\Messagebox_Meisterpruef with text 0x10b4. Accept moves the stake from the house to the city and creates the kind 0x56 action that later pays out twice or half the stake. Decline or the deadline at +0x52 (start + 3 hours) ends the action without payment.
 

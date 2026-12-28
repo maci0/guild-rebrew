@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-produktion-efficiency-refresh.json`](../../data/actions/action-produktion-efficiency-refresh.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md) / [Produktion (workshop production) action](action-produktion.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md) / [Produktion (workshop production) action](action-produktion.md)
 
 A byte counter at +0xd0 of the Produktion record adds up worked minutes. When it has reached 60 at the start of a state 1 pass, the action recomputes the average worker efficiency (+0xd4) and the favor bonus (+0xcc), recounts the workers and resets the counter. Kind 0x04 is HE_PRODUKTION (production) in he_ActionNames.
 

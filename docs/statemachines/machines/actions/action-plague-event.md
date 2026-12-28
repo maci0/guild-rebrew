@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-plague-event.json`](../../data/actions/action-plague-event.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Action kind 89 (0x59), the Pest (plague), HE_EVT_PEST (event: plague) in he_ActionNames. At the start time it picks a random building of category 7 as the origin, announces the outbreak and spawns four PEST characters there. The group walks from building to building; at each stop residents can be infected. After f_ac stops it walks back to the origin and the event ends.
 

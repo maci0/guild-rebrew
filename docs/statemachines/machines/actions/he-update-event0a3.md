@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/he-update-event0a3.json`](../../data/actions/he-update-event0a3.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Run handler of action kind 0xa3. Four calls, three to five hours apart, each take one or two action points from the owner. action_state counts the calls; the record is freed once it exceeds 3 or the owner is gone.
 

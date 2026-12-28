@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-death-pact-collection.json`](../../data/actions/action-death-pact-collection.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Collects the death pact debt from the owner when the record comes due. The request comes from the third seance (d2_RunSeanceTreasureDialog, GOLDTL 0x0058e790): the player receives a quarter of his wealth (0.25 at 0x006628bc), held to 160000..800000, and this action collects the same amount 72 hours later. On the first dispatch the owner either pays the amount at +0xac from the treasury of the active town, or his living children (up to five ids at owner +0x68) take a health delta of -1001; without any children he takes it himself. The record is freed in the same call.
 

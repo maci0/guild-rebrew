@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-pacht.json`](../../data/actions/action-pacht.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Action kind 103 (0x67), HE_PACHT (lease) in he_ActionNames. One day after creation it announces a building for Pacht (lease) to all player houses (text 0x11be with the minimum in f_b0), then at 13:30 of the next day collects up to eight candidate houses that can afford it, stages one packet (kind 0xa, code 0x22) that starts the bidding, and ends.
 

@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/he-run-trainieren-skill.json`](../../data/actions/he-run-trainieren-skill.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Runs action kind 0x16. A character trains one talent in a building. Every 30 minutes state 0 adds the gain for the work minutes since the last tick, capped at 252. When the end time at +0xb8 is reached or the talent is full, state 1 tells the owner and releases the character. Kind 0x16 is HE_SPIELER_TRAINIEREN (train the player character) in he_ActionNames.
 

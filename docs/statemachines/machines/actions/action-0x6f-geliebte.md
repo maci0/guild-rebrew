@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-0x6f-geliebte.json`](../../data/actions/action-0x6f-geliebte.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Runs kind 0x6f, HE_GELIEBTE (lover). One record exists per relationship between the owner (+0xac) and the lover (+0xb0, marked with bit 0x800000 at +0x1c8). Every 24 hours the affair costs the owner f_b8 (2) action points and the day is counted. The detail dialog can end the affair (state 1) or use the lover for an action (state 3). The relationship ends when either party is gone.
 

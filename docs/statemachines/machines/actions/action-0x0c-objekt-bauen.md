@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-0x0c-objekt-bauen.json`](../../data/actions/action-0x0c-objekt-bauen.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Runs kind 0x0c, named HE_OBJEKT_BAUEN (build object) in he_ActionNames. It requests one object with cm_SendSellObjekt, waits for the command result to learn the new object id, then polls once per minute until the progress counter at +0xc4 passes the limit at +0xc0 and binds the scene object.
 

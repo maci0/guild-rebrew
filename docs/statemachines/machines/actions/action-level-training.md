@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-level-training.json`](../../data/actions/action-level-training.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 A character learns a profession in three daily sessions. Kind 0x5e, HE_BERUFSAUSBILDUNG (vocational training) in he_ActionNames. Each session books the fee at +0xb4 as a money entry for the entity at +0xac. After the third the trainee (the house of the record) gains 16 to 31 in two job attributes, receives the new rank and the action ends. Every tick is gated by the suspend flag and by the pending command.
 

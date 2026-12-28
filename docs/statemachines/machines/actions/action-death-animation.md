@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-death-animation.json`](../../data/actions/action-death-animation.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Plays the death of a player character (he_AllocDiePlayer / he_RunDiePlayer). The steps stop the character's script, wait until it has exited, clear the character's action and home, queue the animation bewegung/zu_boden_sinken (sink to the ground), wait one hour and then request the kill of the player. Kind 0x71 is HE_DIE_PLAYER (the player character dies) in he_ActionNames.
 

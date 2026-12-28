@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-angriff.json`](../../data/actions/action-angriff.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Runs an Angriff (armed attack on a building), kind 0x49. Up to 8 attacker entities (+0x8c) walk to the target building (+0xac). When all have arrived a roll of attack strength against the target's defence decides: repelled, plundered at once when one side has no fighters, or a fight cutscene. Afterwards the attackers walk back to their home building (+0xb0) and the record is freed. Kind 0x49 is HE_ANGRIFF (attack) in he_ActionNames.
 

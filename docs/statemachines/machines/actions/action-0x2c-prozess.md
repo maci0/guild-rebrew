@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-0x2c-prozess.json`](../../data/actions/action-0x2c-prozess.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Runs kind 0x2c, HE_PROZESS (lawsuit). The create handler picks a trial date at least 24 hours ahead and files the charge with cm_RequestUpdateStraftatState. The handler waits for that command, announces the trial date to accuser, accused, judges and witnesses, then stages a court trial cutscene (cutscene type 2) and ends.
 

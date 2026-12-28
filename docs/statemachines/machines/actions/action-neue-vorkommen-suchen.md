@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-neue-vorkommen-suchen.json`](../../data/actions/action-neue-vorkommen-suchen.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Action kind 0xa. Shows the popup Misc\EventMessagebox with a placeholder text ("HE_NEUE_VORKOMMEN_SUCHEN_MSG: Ich bin ein Bug !!! %s gefunden!!"), passing the integer (+0xac) * 2 + 0x9a8 for %s, and waits for the dismiss button.
 

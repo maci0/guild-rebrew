@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-daily-council-event.json`](../../data/actions/action-daily-council-event.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Runs every day at 17:00. While an Amt (public office) still wants applicants it spawns one or two candidate characters, waits for both spawn commands, files their applications and looks for the next office 5 minutes later. When no office is left it sleeps until 17:00 of the next day. The record never finishes by itself.
 

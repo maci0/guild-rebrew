@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-0x98-ahm-daily-lab.json`](../../data/actions/action-0x98-ahm-daily-lab.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Runs kind 0x98, registered by he_RegisterAhmHandlers (Ahm: the alchemist profession of the add-on) and re-created by he_EnsureAhmAction0x98. Once per day, at a random minute inside the opening hours, it either triggers a lab event (he_TriggerAhmLabEvent) or drifts the owner's lab value by a random amount that depends on the progress class from he_GetActionProgress. The state stays 0; a flag at +0xac requests a reset roll instead.
 

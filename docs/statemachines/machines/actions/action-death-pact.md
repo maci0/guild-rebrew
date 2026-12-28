@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-death-pact.json`](../../data/actions/action-death-pact.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Runs the Pakt mit dem Tod (pact with death) action of a graveyard character. The create handler collects up to five target buildings. The actor then walks to each building in turn, then picks one person (a random entity slot that matches filter 0x700408 relative to the owner, not someone at that building) and demands a payment: a human player gets a prompt action 0x8b, an AI character accepts or declines by a coin flip. After the last building the actor walks home and the record is freed.
 

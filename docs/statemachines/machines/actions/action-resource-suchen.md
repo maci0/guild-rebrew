@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-resource-suchen.json`](../../data/actions/action-resource-suchen.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Runs action kind 9 (registered with the name string str_Suchen). The start handler sets the due time 7 hours and 30 to 59 minutes after the request time. When it is due, the run handler looks in the storage object for an item of kind 0x17 with quantity 1, moves it and every recipe that can now be made out of the storage, credits a random amount of that item to the object at +0xb4, tells the building owner and frees the record. Kind 0x09 is HE_NEUE_VORKOMMEN_SUCHEN (search for new deposits) in he_ActionNames.
 

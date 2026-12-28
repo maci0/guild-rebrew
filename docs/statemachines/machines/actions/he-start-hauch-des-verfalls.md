@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/he-start-hauch-des-verfalls.json`](../../data/actions/he-start-hauch-des-verfalls.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md) / [Hauch des Verfalls (breath of decay) action](action-hauch-des-verfalls.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md) / [Hauch des Verfalls (breath of decay) action](action-hauch-des-verfalls.md)
 
 Create handler of the Hauch des Verfalls (breath of decay) action. A duplicate cast by the same house on the same target is cancelled and freed; a missing f_b4 entity frees the record; otherwise the house pays action points and the crime is recorded. Create step of action-hauch-des-verfalls.
 

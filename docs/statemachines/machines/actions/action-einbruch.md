@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-einbruch.json`](../../data/actions/action-einbruch.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Action kind 0x3f, Einbruch (burglary). Up to eight thieves (actor ids at +0x8c) walk from their home building (+0xb0) to the target building (+0xac). Once all have arrived the action checks for a patrol (Streife) within 5000 units. A patrol leads to the caught branch (states 3 and 4: crime evidence, a payment, injured thieves). Without a patrol the break-in takes 15 minutes and state 5 rolls for success, moves money and goods and reports to both owners. States -1 and -2 send the thieves home and free the record.
 

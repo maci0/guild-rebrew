@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-hausbrand-stage.json`](../../data/actions/action-hausbrand-stage.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md) / [Hausbrand (house fire) action](action-hausbrand.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md) / [Hausbrand (house fire) action](action-hausbrand.md)
 
 Byte +0xb4 of a Hausbrand action counts the fire stages lit so far. Each call of he_RunEvtBrand in action_state 0 lights the next stage on the building and increments the byte; at 3 the action moves on to burning. Kind 0x4f is HE_EVT_BRAND (event: fire) in he_ActionNames.
 

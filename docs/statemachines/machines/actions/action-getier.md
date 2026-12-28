@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-getier.json`](../../data/actions/action-getier.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Runs action kind 0x15, Getier. State 0 sends every listed worker to its home building and picks a random delay. State 1 waits for the delay, then sells a random quantity of the goods at +0xae into the building and tells the owner. The function sets action_state to -1 itself; the next call releases the workers and frees the record. Kind 0x15 is HE_GETIER_FANGEN (catch small animals) in he_ActionNames.
 

@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/he-run-upgraden.json`](../../data/actions/he-run-upgraden.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Raises one skill byte of a character (offset +0xb0 + 0x80 in the entity record) in steps while the character trains in a Gebaeude. It re-runs every 30 minutes until the skill reaches 252 or the deadline at +0xb8 passes, then reports to the house and frees the record.
 

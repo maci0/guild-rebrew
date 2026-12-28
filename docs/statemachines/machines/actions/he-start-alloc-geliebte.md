@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/he-start-alloc-geliebte.json`](../../data/actions/he-start-alloc-geliebte.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md) / [Geliebte (lover) relationship, kind 0x6f (HE_GELIEBTE)](action-0x6f-geliebte.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md) / [Geliebte (lover) relationship, kind 0x6f (HE_GELIEBTE)](action-0x6f-geliebte.md)
 
 Create handler of the Geliebte (lover) action (kind 0x6f, HE_GELIEBTE, lover, in he_ActionNames). It rejects a missing or already taken target, otherwise marks the target and requests state 2. Create step of action-0x6f-geliebte.
 

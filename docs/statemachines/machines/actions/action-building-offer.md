@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-building-offer.json`](../../data/actions/action-building-offer.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Runs action kind 0x1b, a building offered for sale (he_AllocGebVerkaufen). The building (+0xac) is marked with bit 2 at +0x5a and the other players are told. Every 4 to 6 hours the handler retries; from the third try on a random roll scaled by asking price over building value decides whether a kind 0x6e event request is sent for the record's owner entity, after which the offer cancels itself and clears the mark. Kind 0x1b is HE_GEB_VERKAUFEN (sell a building) in he_ActionNames.
 

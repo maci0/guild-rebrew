@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-event-0x84-rumors.json`](../../data/actions/action-event-0x84-rumors.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Posts the 27 hint texts (indices 0 to 0x1a of the shuffled order in he_RumorMessageOrder) to the local player, one every 8 to 11 hours (gm_RandomMod(4) + 8), while the hints option is on. With hints off it only checks once per hour. After the last text the action parks in state 1.
 

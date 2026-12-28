@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-friedhof-steal.json`](../../data/actions/action-friedhof-steal.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 One-shot action. If the target entity (+0xac) has a home building and its relation to the building's dynasty is -26 or lower, one random item is taken from the building's storage object (type 0x2a, else 0x116) through cm_SendSellObjekt and the acting dynasty gets text 0x414b. The record is freed in the same call in every case.
 

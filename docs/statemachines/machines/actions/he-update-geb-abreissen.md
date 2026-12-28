@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/he-update-geb-abreissen.json`](../../data/actions/he-update-geb-abreissen.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Action kind 0x20, HE_GEB_ABREISSEN (demolish a building) in he_ActionNames. The start handler marks the building, state 0 sends everyone who has it as home to a fallback public building, state 1 informs the other players and requests the demolition.
 

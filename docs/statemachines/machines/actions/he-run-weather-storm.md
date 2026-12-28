@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/he-run-weather-storm.json`](../../data/actions/he-run-weather-storm.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Forces storm weather for the next three hours (hourly slots hour + 1 to hour + 3), then at hour + 2, while that storm still lasts, damages the condition of up to 16 Gebaeude around the storm center and frees the record. Kind 0x50 is HE_EVT_WIRBELSTURM (event: whirlwind) in he_ActionNames.
 

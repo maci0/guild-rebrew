@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-slot-assignment.json`](../../data/actions/action-slot-assignment.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Tracks which action record a character (entity slot) is currently working on. he_AssignActionSlot detaches the character from the old action, lets the old action react (recount workers, cancel, or free), attaches the character to the new action and syncs the new action kind to all peers.
 

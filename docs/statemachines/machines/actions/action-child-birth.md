@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-child-birth.json`](../../data/actions/action-child-birth.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Runs the recurring pregnancy cycle of a married entity, kind 0x5d. In state 0 each dispatch raises a conception value (float at +0xac) and rolls against it; the chance shrinks with the number of living children and stops at 5. In state 1 a counter in the same float runs to 3, then a child is requested with cm_RequestAllocSpieler and the cycle restarts. The record ends when either spouse is missing or dead. Kind 0x5d is HE_NACHWUCHS (offspring) in he_ActionNames.
 

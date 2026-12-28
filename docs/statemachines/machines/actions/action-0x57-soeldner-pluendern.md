@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-0x57-soeldner-pluendern.json`](../../data/actions/action-0x57-soeldner-pluendern.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Action kind 0x57, HE_EVT_SOELDNER_PLUENDERN (mercenaries plunder) in he_ActionNames. The history word SOELDNER_PLUENDERN creates one record per living person, due between 10:00 and 13:00. Half of the records are dropped at creation. When a remaining record comes due, mercenaries take a quarter of every ware from the storage of one random building of that person, the owner of a player character is told the value lost, and the record is freed.
 

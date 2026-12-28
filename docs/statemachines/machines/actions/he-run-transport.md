@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/he-run-transport.json`](../../data/actions/he-run-transport.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Moves one transporter (cart or carrier) from an origin Gebaeude (building) to a destination. State 1 ticks a travel stepper chosen by the transport type at +0xc8 until it reports arrival, states 3 to 5 handle arrival, unloading and buying at a trade route stop, and -1 cleans up and frees the record. Kind 0x0f is HE_TRANSPORT (transport) in he_ActionNames.
 

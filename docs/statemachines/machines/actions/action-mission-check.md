@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-mission-check.json`](../../data/actions/action-mission-check.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Action kind 0x4c, HE_MISSION_SUPERVISOR (mission supervisor) in he_ActionNames. Polls the mission job of the action's house in gm_MissionJobs. When the mission condition holds it marks the job, asks for system message 8 (the mission result) once no other mission message is active, and follows the command status of that request.
 

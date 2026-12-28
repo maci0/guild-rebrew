@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-character-death.json`](../../data/actions/action-character-death.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Runs the death of an entity (+0xac), kind 0x72, created by he_AllocKillPlayer. The character stops its script and collapses, a player entity gets a staged death cutscene, then the buildings pass to the heir chosen by gm_SelectEntityHeir or to the city and cm_RequestKillSpieler removes the entity. Kind 0x72 is HE_KILL_PLAYER (kill a player character) in he_ActionNames.
 

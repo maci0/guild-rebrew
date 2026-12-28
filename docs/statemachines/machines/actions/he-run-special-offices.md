@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/he-run-special-offices.json`](../../data/actions/he-run-special-offices.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Runs action kind 0xa2, a permanent record that walks the special office routine in five timed steps and wraps around. Each step calls one amt_ routine, sets the next due time and requests the next state with cm_SendSetHE.
 

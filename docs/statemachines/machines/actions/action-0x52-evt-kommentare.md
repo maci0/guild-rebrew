@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-0x52-evt-kommentare.json`](../../data/actions/action-0x52-evt-kommentare.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Kind 0x52, HE_EVT_KOMMENTARE (comment event). The record carries no behavior of its own: it exists for 24 hours and other code tests for its presence (sv_HandleCitizenComments searches kind 0x52). The dispatch frees it when the state is 0 or -2 and leaves any other state alone.
 

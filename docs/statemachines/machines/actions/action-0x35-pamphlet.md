@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-0x35-pamphlet.json`](../../data/actions/action-0x35-pamphlet.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Runs kind 0x35 (decimal 53), HE_PAMPHLET: a pamphlet against the target at +0xbc. For 24 hours it walks the entity table (768 slots, at most 16 per dispatch, one dispatch per hour after the first) and lowers each living person's favor toward the target by an amount that grows with the owner's advantage in skill 4. When the 24 hours are over it ends.
 

@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/he-start-death-pact.json`](../../data/actions/he-start-death-pact.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md) / [Pakt mit dem Tod (death pact) collector walk, action 0x8a](action-death-pact.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md) / [Pakt mit dem Tod (death pact) collector walk, action 0x8a](action-death-pact.md)
 
 Create handler of the death pact action. It collects up to five buildings of the acting house into the record and frees the record when none is found. Create step of action-death-pact.
 

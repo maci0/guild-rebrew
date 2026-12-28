@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/he-start-court-trial.json`](../../data/actions/he-start-court-trial.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md) / [Action 0x2c (HE_PROZESS) court trial filing](action-0x2c-prozess.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md) / [Action 0x2c (HE_PROZESS) court trial filing](action-0x2c-prozess.md)
 
 Create handler of the court trial (Prozess) action, kind 0x2c, HE_PROZESS (trial) in he_ActionNames. It dates the trial one day ahead, rejects a second accusation by the same accuser at the same court and queues the trial behind trials already scheduled there. Create step of action-0x2c-prozess.
 

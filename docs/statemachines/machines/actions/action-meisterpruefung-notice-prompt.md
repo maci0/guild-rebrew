@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-meisterpruefung-notice-prompt.json`](../../data/actions/action-meisterpruefung-notice-prompt.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Asks a player whether to take the offer made by an action of kind 0x7f (machine action-0x7f-offer): money in exchange for health. Runs action kind 126 (0x7e), which has no name in he_ActionNames. It opens the popup Berufe\Messagebox_Meisterpruefung with text 0x10b9 (city name and house) and waits up to the deadline at +0x52 (creation + 2 hours). Accept looks up the kind 0x7f record by its serial with he_StartHandlungSearch(2, 2, house, 1, f_b0) and sets its f_b0 to 1. What the offer is about in the game is unknown. The Meisterpruefung (master's exam) in the function and popup names does not fit: kinds 0x24 to 0x26 run that exam.
 

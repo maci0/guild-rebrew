@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/he-update-event0a0.json`](../../data/actions/he-update-event0a0.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Run handler of action kind 0xa0. State 0 announces the performance at the Zirkuszelt (circus tent) and starts its gfx script, state 1 awards the bonus and asks for the end of the action.
 

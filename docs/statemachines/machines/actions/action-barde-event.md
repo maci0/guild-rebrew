@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-barde-event.json`](../../data/actions/action-barde-event.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Runs the Barde (bard) town event, kind 0x6b. It picks a Gedicht (poem), waits some days, announces the performance to every player entity, keeps the bard scene script alive until hour 20, then cleans up and starts the next cycle. The cycle repeats until the record is cancelled. Kind 0x6b is HE_BARDE (bard) in he_ActionNames.
 

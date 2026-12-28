@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/he-update-event0a4.json`](../../data/actions/he-update-event0a4.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Run handler of action kind 0xa4. The single call rolls gm_RandomFloat01 and routes to one of three reward functions for the owner, then frees the record.
 

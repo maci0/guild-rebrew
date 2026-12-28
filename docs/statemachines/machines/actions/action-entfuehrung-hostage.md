@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-entfuehrung-hostage.json`](../../data/actions/action-entfuehrung-hostage.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Lives as long as a kidnap victim (+0xac) is held in the hideout building (+0xb0). While the victim's hostage counter (entity byte +0x1b1) is above 0 each call takes 2 action points from the hideout owner (he_RegisterApEvent), posts text 0x19c2 and, when the building owner has flag bit 0 at +0x1b4, queues a Loesegeld (ransom) action 0x3e sized from the victim's wealth. When the counter is 0 the victim is told (0x19da), sent home and the building's hostage field +0x65 is cleared. Kind 0x3d is HE_SPIELER_ENTFUEHRT (player character kidnapped) in he_ActionNames.
 

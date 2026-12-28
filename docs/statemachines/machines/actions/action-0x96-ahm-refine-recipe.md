@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-0x96-ahm-refine-recipe.json`](../../data/actions/action-0x96-ahm-refine-recipe.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Runs kind 0x96, registered as erforschen (research) by he_RegisterAhmHandlers. The alchemist at +0xac improves a known recipe (+0xb0) by the step stored at +0xb4. Work time (+0xb8) counts down only during opening hours and while the lab object 0x24b is free; then the recipe slot value is raised and the owner is told.
 

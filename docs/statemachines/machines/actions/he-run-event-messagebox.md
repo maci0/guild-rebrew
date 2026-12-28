@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/he-run-event-messagebox.json`](../../data/actions/he-run-event-messagebox.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Action kind 0x11: one message box shown to the local player. State 0 opens the popup from one of seven templates chosen by the flag byte +0xf0, state 1 waits for a button, a timeout or, for cutscene invitations, the cutscene start. The handler runs only for the local player's house while the world HUD is active. Kind 0x11 is HE_MESSAGEBOX (message box) in he_ActionNames.
 

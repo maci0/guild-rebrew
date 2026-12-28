@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-ap-trait.json`](../../data/actions/action-ap-trait.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 A character studies at the university for five days. Kind 0x5f, HE_UNI (university) in he_ActionNames. Once per 24 hours two skills of the student (the house of the record, skill ids at +0xb8 and +0xb9) go up and the fee at +0xb4 is booked as a money entry for the person at +0xac. After 5 rounds it posts a closing message to that person and cancels itself with cm_SendSetHE(-1).
 

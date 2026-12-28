@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-hire-journeyman.json`](../../data/actions/action-hire-journeyman.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Runs action kind 74. he_AllocRndGeselle requests a new worker for the building at +0xb0 and stores the command id at +0xbc. Each call of he_RunRandomGeselle reschedules itself 4 minutes ahead and, while action_state is 0, waits for that command. When it completes the new journeyman walks to the building, the house gets message 0x5ec and the record is freed. Kind 0x4a is HE_RANDOM_GESELLE (random journeyman) in he_ActionNames.
 

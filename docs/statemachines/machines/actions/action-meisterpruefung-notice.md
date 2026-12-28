@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-meisterpruefung-notice.json`](../../data/actions/action-meisterpruefung-notice.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Action kind 0x25. When the time at +0x52 is reached it opens a popup (text 0x159a) with a spoken line that tells the player a character can train for the next job level. Accept enters the character's current building (object 0x13); decline closes the popup. Kind 0x25 is HE_MEISTER_PRUEFUNG_MSG (master's exam message) in he_ActionNames.
 

@@ -1,20 +1,20 @@
-# Action record lifecycle (he_ActionSlots)
+# Action record lifecycle (he_State.he_ActionSlots)
 
 Generated from [`data/actions/action-record-lifecycle.json`](../../data/actions/action-record-lifecycle.json). Do not edit.
 
 [Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md)
 
-Life of one HE_ACTION record (Handlung/Ereignis: a character action or world event) in the 1024 entry table he_ActionSlots. A create command fills a free slot and runs the kind's create handler; three dispatch passes then call the kind's run handler (by due time, every frame, or every round); the handler moves action_state forward, usually by broadcasting cm_SendSetHE; a negative action_state means cancelled and makes the handler free the record. Each action kind has its own child machine over action_state.
+Life of one HE_ACTION record (Handlung/Ereignis: a character action or world event) in the 1024 entry table he_State.he_ActionSlots. A create command fills a free slot and runs the kind's create handler; three dispatch passes then call the kind's run handler (by due time, every frame, or every round); the handler moves action_state forward, usually by broadcasting cm_SendSetHE; a negative action_state means cancelled and makes the handler free the record. Each action kind has its own child machine over action_state.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/action-record-lifecycle)
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| lifecycle | 2 (Feature) | 6 | 26 | `he_ActionSlots[i].kind and he_ActionSlots[i].action_state` |
+| lifecycle | 2 (Feature) | 6 | 26 | `he_State.he_ActionSlots[i].kind and he_State.he_ActionSlots[i].action_state` |
 
 Reviewed: a second reader compared every transition with the code.
 
-![Action record lifecycle (he_ActionSlots)](../../svg/actions/action-record-lifecycle.svg)
+![Action record lifecycle (he_State.he_ActionSlots)](../../svg/actions/action-record-lifecycle.svg)
 
 ```mermaid
 stateDiagram-v2
