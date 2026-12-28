@@ -665,8 +665,6 @@ float d3_CalcFloorFogDistance(float* floor, float* camPos, float* camRot);
 #endif
 
 #if defined(REBREW_GOLD)
-unsigned char d3_FloorNoise[256][256];
-
 /* ADDRESS: GOLD 0x005fb970 */
 /* ADDRESS: GOLDDE 0x005fb970 */
 void* d3_BlitWeightedFloorRowsProc = (void*) d3_BlitWeightedFloorRows16NoMMX;
