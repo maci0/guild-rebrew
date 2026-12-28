@@ -251,7 +251,7 @@ const char d3_TerrainSurfaceNames[15][9] = {
 	""
 };
 int d3_TerrainLayerSurfaceTypes[8] = {0};
-int* d3_InteriorSupermap = 0;
+int* shadow_supermap = 0;
 int* d3_CachedTerrainMap = 0;
 
 #if defined(REBREW_GOLD)

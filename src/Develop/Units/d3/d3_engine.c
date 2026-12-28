@@ -6354,7 +6354,7 @@ void d3_InflateObject(char* object)
 
 /* --- d3_InflateUniverse.c --- */
 
-extern int* d3_InteriorSupermap;
+extern int* shadow_supermap;
 
 #ifdef REBREW_GOLD
 void d3fl_Inflate(D3_FLOOR_GOLD* floor);
@@ -6398,8 +6398,8 @@ char d3_InflateUniverse(int flags)
 	}
 #endif
 	d3_UniverseStateFlags = ~flags & 3;
-	if (d3_UniverseStateFlags == 0 && d3_InteriorSupermap != 0 && d3_CurrentFloor == 0) {
-		d3sm_Update((int) d3_InteriorSupermap, 0);
+	if (d3_UniverseStateFlags == 0 && shadow_supermap != 0 && d3_CurrentFloor == 0) {
+		d3sm_Update((int) shadow_supermap, 0);
 	}
 	return 1;
 }

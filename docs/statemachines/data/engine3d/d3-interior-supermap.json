@@ -6,7 +6,7 @@
   "subsystem": "engine3d",
   "kind": "fsm",
   "summary": "The interior supermap (shadow height map used when the selected context has no floor) is created, rebuilt or freed on every non-quiet context switch and after every scene load, depending on whether the scene has a floor. Engine shutdown frees it.",
-  "stateVar": "d3_InteriorSupermap",
+  "stateVar": "shadow_supermap",
   "sources": [
     {
       "function": "d3_SelectUniverse",
@@ -81,12 +81,12 @@
       "id": "absent",
       "label": "No supermap",
       "value": "0",
-      "doc": "d3_InteriorSupermap is 0."
+      "doc": "shadow_supermap is 0."
     },
     {
       "id": "present",
       "label": "Supermap allocated",
-      "doc": "d3_InteriorSupermap points at a map."
+      "doc": "shadow_supermap points at a map."
     }
   ],
   "transitions": [
@@ -192,6 +192,6 @@
     }
   ],
   "notes": [
-    "GOLD keeps the same test in d3_InflateUniverse with d3_InteriorSupermap and d3sm_Update (d3_InflateUniverse:30)."
+    "GOLD keeps the same test in d3_InflateUniverse with shadow_supermap and d3sm_Update (d3_InflateUniverse:30)."
   ]
 }

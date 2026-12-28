@@ -624,7 +624,7 @@ extern unsigned int d3s_ShadowGridSize;
 extern void* d3s_BuildingPolyBuffer;
 extern char* d3_FlaggedObjects[];
 extern int d3_FlaggedObjectCount;
-extern int* d3_InteriorSupermap;
+extern int* shadow_supermap;
 extern void* d3s_BuildingPointBuffer;
 extern void* g_633448;
 extern char d3s_ShadowsInitialized;
@@ -951,9 +951,9 @@ void d3s_Done(void)
 	m_free_debug(d3s_BuildingPointBuffer);
 	d3s_BuildingPointBuffer = 0;
 	d3s_FreeCache();
-	if (d3_InteriorSupermap != 0) {
-		((void (*)(void*)) d3sm_Destroy)(d3_InteriorSupermap);
-		d3_InteriorSupermap = 0;
+	if (shadow_supermap != 0) {
+		((void (*)(void*)) d3sm_Destroy)(shadow_supermap);
+		shadow_supermap = 0;
 	}
 }
 
@@ -2196,9 +2196,9 @@ void d3s_ReleaseCache(void)
 	(*(int*) &d3_shadow_Globals.d3_ShadowMaxTextureSize) = 0;
 	(*(int*) &d3_ShadowTextureSize) = 0;
 	d3s_FreeCache();
-	if (((int*) d3_InteriorSupermap) != 0) {
-		d3sm_Destroy((char*) d3_InteriorSupermap);
-		(*(int**) &d3_InteriorSupermap) = 0;
+	if (((int*) shadow_supermap) != 0) {
+		d3sm_Destroy((char*) shadow_supermap);
+		(*(int**) &shadow_supermap) = 0;
 	}
 }
 
@@ -3384,25 +3384,25 @@ void d3_RenderProjectedShadow(
 				maxz = (float) rec[0x1b] * map->cellYAxisZ.f32 + map->floorOriginZ.f32;
 			}
 		}
-		else if (((float*) d3_InteriorSupermap) != 0 && *(unsigned char*) &rec[0x26] == 0) {
-			rec[0x18] = ((minx - ((float*) d3_InteriorSupermap)[0]) / ((float*) d3_InteriorSupermap)[4]);
-			rec[0x19] = ((maxx - ((float*) d3_InteriorSupermap)[0]) / ((float*) d3_InteriorSupermap)[4] + 1.0);
-			rec[0x1a] = ((maxz - ((float*) d3_InteriorSupermap)[2]) / ((float*) d3_InteriorSupermap)[6]);
-			rec[0x1b] = ((minz - ((float*) d3_InteriorSupermap)[2]) / ((float*) d3_InteriorSupermap)[6] + 1.0);
-			if (rec[0x18] < *(int*) &((float*) d3_InteriorSupermap)[8] && rec[0x19] > 0 &&
-				rec[0x1a] < *(int*) &((float*) d3_InteriorSupermap)[8] && rec[0x1b] > 0) {
-				rec[4] = *(int*) &((float*) d3_InteriorSupermap)[10];
-				rec[5] = *(int*) &((float*) d3_InteriorSupermap)[8];
-				rec[0xb] = *(int*) &((float*) d3_InteriorSupermap)[4];
-				rec[0xc] = *(int*) &((float*) d3_InteriorSupermap)[5];
-				rec[0xd] = *(int*) &((float*) d3_InteriorSupermap)[6];
-				rec[0xf] = *(int*) &((float*) d3_InteriorSupermap)[0];
-				rec[0x10] = *(int*) &((float*) d3_InteriorSupermap)[1];
-				rec[0x11] = *(int*) &((float*) d3_InteriorSupermap)[2];
-				minx = (float) rec[0x18] * ((float*) d3_InteriorSupermap)[4] + ((float*) d3_InteriorSupermap)[0];
-				maxx = (float) rec[0x19] * ((float*) d3_InteriorSupermap)[4] + ((float*) d3_InteriorSupermap)[0];
-				minz = (float) rec[0x1a] * ((float*) d3_InteriorSupermap)[6] + ((float*) d3_InteriorSupermap)[2];
-				maxz = (float) rec[0x1b] * ((float*) d3_InteriorSupermap)[6] + ((float*) d3_InteriorSupermap)[2];
+		else if (((float*) shadow_supermap) != 0 && *(unsigned char*) &rec[0x26] == 0) {
+			rec[0x18] = ((minx - ((float*) shadow_supermap)[0]) / ((float*) shadow_supermap)[4]);
+			rec[0x19] = ((maxx - ((float*) shadow_supermap)[0]) / ((float*) shadow_supermap)[4] + 1.0);
+			rec[0x1a] = ((maxz - ((float*) shadow_supermap)[2]) / ((float*) shadow_supermap)[6]);
+			rec[0x1b] = ((minz - ((float*) shadow_supermap)[2]) / ((float*) shadow_supermap)[6] + 1.0);
+			if (rec[0x18] < *(int*) &((float*) shadow_supermap)[8] && rec[0x19] > 0 &&
+				rec[0x1a] < *(int*) &((float*) shadow_supermap)[8] && rec[0x1b] > 0) {
+				rec[4] = *(int*) &((float*) shadow_supermap)[10];
+				rec[5] = *(int*) &((float*) shadow_supermap)[8];
+				rec[0xb] = *(int*) &((float*) shadow_supermap)[4];
+				rec[0xc] = *(int*) &((float*) shadow_supermap)[5];
+				rec[0xd] = *(int*) &((float*) shadow_supermap)[6];
+				rec[0xf] = *(int*) &((float*) shadow_supermap)[0];
+				rec[0x10] = *(int*) &((float*) shadow_supermap)[1];
+				rec[0x11] = *(int*) &((float*) shadow_supermap)[2];
+				minx = (float) rec[0x18] * ((float*) shadow_supermap)[4] + ((float*) shadow_supermap)[0];
+				maxx = (float) rec[0x19] * ((float*) shadow_supermap)[4] + ((float*) shadow_supermap)[0];
+				minz = (float) rec[0x1a] * ((float*) shadow_supermap)[6] + ((float*) shadow_supermap)[2];
+				maxz = (float) rec[0x1b] * ((float*) shadow_supermap)[6] + ((float*) shadow_supermap)[2];
 			}
 		}
 	}

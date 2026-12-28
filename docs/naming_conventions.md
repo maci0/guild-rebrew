@@ -136,6 +136,8 @@ not make it a game routine or prove a selected archive provider.
 - Match an earlier global to Gold through its operands and owning storage.
   Preserve the Gold layout and extent. `pf_TTCstTable` grew from five rows to
   six in Gold and changed one inherited cost.
+- Match `shadow_supermap` through the destroy-and-clear sequence in each Gold
+  client. Keep its four-byte pointer in `d3_supermap.c`.
 - Keep attested table names and case, including `BFtextable`, `BFmattable`,
   `BFfacetable`, `BFmeshtable`, `BFobjtable`, `bgftable` and `rndv_ExFunc`.
 - Inferred module globals use `<module>_CamelCase`. Heap table pointers use `lp`

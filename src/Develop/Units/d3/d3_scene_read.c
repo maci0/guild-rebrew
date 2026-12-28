@@ -1113,7 +1113,7 @@ done:
 
 struct VFS_DIR;
 
-extern int* d3_InteriorSupermap;
+extern int* shadow_supermap;
 
 #if !defined(REBREW_GOLD)
 int bio_rd_byte(void* stream, void* dst);
@@ -1326,16 +1326,16 @@ char d3_LoadScene(const char* filename, void* stream, SCENE_PROGRESS progress)
 		}
 	}
 	if (d3_CurrentFloor == 0) {
-		if (d3_InteriorSupermap != 0) {
-			d3sm_Update((char*) d3_InteriorSupermap, 0);
+		if (shadow_supermap != 0) {
+			d3sm_Update((char*) shadow_supermap, 0);
 		}
 		else {
-			d3_InteriorSupermap = (int*) d3sm_Create(0, -d3_ShadowSupermapDepth, 1);
+			shadow_supermap = (int*) d3sm_Create(0, -d3_ShadowSupermapDepth, 1);
 		}
 	}
-	else if (d3_InteriorSupermap != 0) {
-		d3sm_Destroy((char*) d3_InteriorSupermap);
-		d3_InteriorSupermap = 0;
+	else if (shadow_supermap != 0) {
+		d3sm_Destroy((char*) shadow_supermap);
+		shadow_supermap = 0;
 	}
 	universe = (char*) d3_ActiveScene;
 	if (*(int*) (universe + 0xb4) == 0) {

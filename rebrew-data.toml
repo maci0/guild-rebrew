@@ -26169,12 +26169,12 @@ placement_method = "link-symbol"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x006b89e4"]
 type = "int *"
-name = "d3_InteriorSupermap"
+name = "shadow_supermap"
 section = ".bss"
-file = "src/Develop/Units/d3/d3_InitUniverse.c"
+file = "src/Develop/Units/d3/d3_supermap.c"
 note = "Type conflict canonicalized: majority .c declaration 'int *' (2 of 3 .c files)."
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T15:49:42+00:00"
 size = 4
 status = "EXACT"
 
@@ -36318,12 +36318,12 @@ note = "Name inherited from GOLDTL 0x6b8484. German camera-state paths load and 
 
 ["GOLDDETL.0x00661d04"]
 kind = "GLOBAL"
-name = "d3_InteriorSupermap"
+name = "shadow_supermap"
 type = "int *"
 section = ".data"
 size = 4
-updated_by = "data"
-updated_at = "2026-12-08T01:17:43+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:45:26+00:00"
 
 ["GOLDDETL.0x00fe81a8"]
 kind = "GLOBAL"
@@ -197002,11 +197002,11 @@ updated_by = "data"
 updated_at = "2026-12-23T22:52:44+00:00"
 
 ["GOLD.0x00633df8"]
-name = "d3_InteriorSupermap"
+name = "shadow_supermap"
 type = "int"
 size = 4
-updated_by = "data"
-updated_at = "2026-12-24T20:51:35+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:45:26+00:00"
 
 ["GOLD.0x00633f08"]
 name = "d3_SurfaceCacheSlots"
@@ -209262,11 +209262,11 @@ updated_by = "data"
 updated_at = "2026-12-23T22:53:48+00:00"
 
 ["GOLDDE.0x00633df8"]
-name = "d3_InteriorSupermap"
+name = "shadow_supermap"
 type = "int"
 size = 4
-updated_by = "data"
-updated_at = "2026-12-24T20:51:38+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:45:26+00:00"
 
 ["GOLDDE.0x00633f08"]
 name = "d3_SurfaceCacheSlots"

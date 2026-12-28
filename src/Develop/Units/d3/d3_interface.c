@@ -766,7 +766,7 @@ void d3_SetObjectAngle(void* object, void* rotation);
 void d3_DisposeObject(void* object);
 void d3_ChangeObjectTransparency(int, char*, D3_RELEASE_COL);
 extern VECTOR3 d3_SceneLightingVec;
-extern int* d3_InteriorSupermap;
+extern int* shadow_supermap;
 void d3sm_Update(void*, int);
 char d3_GetObjectRadius(char*, char*, float*, float*);
 void d3r_Cam(char* object, char* camera, Vec3_d3_GetObjectScreenRect* position, Vec3_d3_GetObjectScreenRect* out);
@@ -1831,17 +1831,17 @@ char d3_SelectUniverse(int index, char force)
 		}
 		if (force == 0) {
 			if (d3_CurrentFloor == 0) {
-				if (d3_InteriorSupermap != 0) {
-					d3sm_Update((void*) d3_InteriorSupermap, 0);
+				if (shadow_supermap != 0) {
+					d3sm_Update((void*) shadow_supermap, 0);
 				}
 				else {
-					d3_InteriorSupermap = (int*) d3sm_Create(0, -d3_ShadowSupermapDepth, 1);
+					shadow_supermap = (int*) d3sm_Create(0, -d3_ShadowSupermapDepth, 1);
 					d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 0xc0, (void*) d3s_Invalidate);
 				}
 			}
-			else if (d3_InteriorSupermap != 0) {
-				d3sm_Destroy((void*) d3_InteriorSupermap);
-				d3_InteriorSupermap = 0;
+			else if (shadow_supermap != 0) {
+				d3sm_Destroy((void*) shadow_supermap);
+				shadow_supermap = 0;
 			}
 #ifdef REBREW_GOLD
 			d3_PolyListWritePtr = (int) d3_PolyList1;

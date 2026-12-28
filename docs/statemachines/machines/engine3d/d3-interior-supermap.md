@@ -10,7 +10,7 @@ The interior supermap (shadow height map used when the selected context has no f
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| fsm | 4 (Micro) | 2 | 10 | `d3_InteriorSupermap` |
+| fsm | 4 (Micro) | 2 | 10 | `shadow_supermap` |
 
 Reviewed: a second reader compared every transition with the code.
 
@@ -37,8 +37,8 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| No supermap | `0` | initial | d3_InteriorSupermap is 0. |  |
-| Supermap allocated |  | normal | d3_InteriorSupermap points at a map. |  |
+| No supermap | `0` | initial | shadow_supermap is 0. |  |
+| Supermap allocated |  | normal | shadow_supermap points at a map. |  |
 
 ## Transitions
 
@@ -82,4 +82,4 @@ stateDiagram-v2
 
 ## Notes
 
-- GOLD keeps the same test in d3_InflateUniverse with d3_InteriorSupermap and d3sm_Update (d3_InflateUniverse:30).
+- GOLD keeps the same test in d3_InflateUniverse with shadow_supermap and d3sm_Update (d3_InflateUniverse:30).

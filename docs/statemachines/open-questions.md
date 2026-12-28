@@ -3794,7 +3794,7 @@ instruction, and edition differences.
 
 ### [Interior supermap presence](machines/engine3d/d3-interior-supermap.md)
 
-- GOLD keeps the same test in d3_InflateUniverse with d3_InteriorSupermap and d3sm_Update (d3_InflateUniverse:30).
+- GOLD keeps the same test in d3_InflateUniverse with shadow_supermap and d3sm_Update (d3_InflateUniverse:30).
 
 ### [Lightning flash and thunder](machines/engine3d/d3-lightning-flash.md)
 

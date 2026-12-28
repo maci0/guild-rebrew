@@ -569,7 +569,7 @@
     "functions": ["d3_LoadScene"],
     "verdict": "part-of",
     "machine": "d3-interior-supermap",
-    "reason": "Reads a scene file under the scene render lock (lighting presets, fog, objects, floor, camera, events) and then creates, rebuilds or frees d3_InteriorSupermap depending on whether the scene has a floor, before reloading texture surfaces."
+    "reason": "Reads a scene file under the scene render lock (lighting presets, fog, objects, floor, camera, events) and then creates, rebuilds or frees shadow_supermap depending on whether the scene has a floor, before reloading texture surfaces."
   },
   {
     "functions": ["d3_LoadTextureFromFile"],
