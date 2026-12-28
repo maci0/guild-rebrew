@@ -36,6 +36,8 @@ The Gold and AddOn layout governs this tree. The AddOn v2.00 server cites
 `DieGildeAddOn/` and `DieGildeAddOnServer/` and names `alchemistry_logic.c`,
 `friedhof_logic.c` and `lobbycommands.c`. The German base v1.01 catalog
 records their lineage in the earlier `Develop/F3/` tree.
+All 23 full source paths cited in the Gold and AddOn binaries resolve in
+the tree with Windows case folding.
 The base catalog supplies `Units/d3/d3_quad.c`
 for the eleven-routine quadtree run corroborated in all four Gold clients.
 Base `Units/pathfind/pathfind.c` supplies the four inherited pathfinding names.
@@ -423,15 +425,15 @@ In the game part the attested folders follow each other in alphabetical order,
 and so do the files inside a folder. Stretches with a file name end at the first
 and last function proven for it, so they are lower bounds:
 
-| Stretch, GOLDTL | Folder | Evidence |
+| Stretch, GOLDTL | Native folder | Evidence |
 | --- | --- | --- |
-| 0x47cf30 to 0x4bcb20 | `DieGildeAddOn/game/`, unit open | mostly `ai_`; before `auxillary/plant.c`, so not `game/` by path order; no string names the folder |
+| 0x47cf30 to 0x4bcb20 | Unresolved | mostly `ai_`, before `auxillary/plant.c` |
 | 0x4bcb80 to 0x4bccf0 | `DieGildeAddOn/auxillary/` | `plant.c` |
-| 0x4bcf20 to 0x4c3a10 | `DieGildeAddOn/game/`, unit open | routes, roads, music and voice selection between `plant.c` and `command.c` |
+| 0x4bcf20 to 0x4c3a10 | Unresolved | routes, roads, music and voice selection between `plant.c` and `command.c` |
 | 0x4c4d30 to 0x4cda90 | `DieGildeAddOn/command/` | `command.c` |
 | 0x4e7f20 to 0x510260 | `DieGildeAddOn/game/` | `aemter.c`, `alchemistry_logic.c`, `friedhof_logic.c`, `sim.c`, `spiel.c` |
 | 0x5218f0 to 0x524040 | `DieGildeAddOn/loadsave/` | `loadsave.c` |
-| 0x524610 to 0x5e9da0 | `DieGildeAddOn/game/`, unit open | mostly `he_` and dialogs; behind `loadsave.c`, so not `game/` by path order; no string names the folder |
+| 0x524610 to 0x5e9da0 | Unresolved | mostly `he_` and dialogs, after `loadsave.c` |
 
 The base catalog names `Units/character/character.c`. Gold's `ch:` and `ch_t:`
 allocation tags corroborate the unit from `0x4022e0` to `0x40b8a0`. Queue
@@ -486,9 +488,11 @@ in any string, so their files stay where they are:
 | 0x42c3b0 to 0x42e7b0 | texts (`txt_`) | the Miles calls and the timers |
 | 0x42e7b0 to 0x42eca0 | timers (`tb_`), trace buffer (`tr_`), random numbers | the texts and `vfs.c` |
 
-Behind `vfs.c` come the animation functions (0x4315c0 to 0x4359f0) and
-`d3_d3d.c`, so the animation functions are a unit of `Units/d3/` whose file name
-sorts before `d3_d3d.c`. No string names it.
+In GOLD, the animation run (0x4315c0 to 0x4359f0) lies between `vfs.c`
+and `d3_d3d.c`, consistent with an earlier-sorting unit in `Units/d3/`.
+The reconstruction keeps it in `Units/d3/d3_core.c`.
+Base v1.01 names the earlier unit `Units/d3/d3_anim.c`. Gold's native
+filename remains unresolved.
 
 ### Units of the game part
 
