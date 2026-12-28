@@ -95,7 +95,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | In the building's main room | enter |  | Save view, find the room scene | A room object was chosen inside a building. The base frame depth is raised for the room's dialogs. |  | `sv_ResetSelectionState` `sv_ClearObjectSelection` | `d2_EnterObjektInterior:12` |
+| 0 | In the building's main room | enter |  | Save view, find the room scene | A room object was chosen inside a building. The base frame depth is raised for the room's dialogs. |  | `sv_DeselectAllObjects` `sv_ClearObjectSelection` | `d2_EnterObjektInterior:12` |
 | 1 | Save view, find the room scene | automatic | `scene_index == 0xfe` | Pick the room screen | Scene index 0xfe marks a room without a scene of its own. Its screen runs over the current scene. |  |  | `d2_EnterObjektInterior:27` |
 | 2 | Save view, find the room scene | automatic | `scene_index == 0xff \|\| slot_dirty` | Switch to the room scene | The room scene is not in memory (0xff) or must be reloaded, so it is loaded first with overlays suppressed. |  | `init_LoadObjektScene` | `d2_EnterObjektInterior:29` |
 | 3 | Save view, find the room scene | automatic |  | Switch to the room scene | The room scene is already loaded. |  |  | `d2_EnterObjektInterior:34` |

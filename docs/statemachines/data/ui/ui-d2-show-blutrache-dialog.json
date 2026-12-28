@@ -122,7 +122,7 @@
     {
       "id": "closed",
       "label": "Form destroyed",
-      "doc": "d2_DestroyForm and d3_EndCameraAndUiMode.",
+      "doc": "d2_DestroyForm and sv_ZoomOut.",
       "kind": "final"
     }
   ],
@@ -268,7 +268,7 @@
         "gm_ModifyHealth",
         "cm_SendCopyEntityData",
         "d2_DestroyForm",
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The player books the play. Charges cost action points and sends command 0xa0 with flag 2, the building id and the option index.",
       "src": "d2_ShowBlutracheDialog:120"
@@ -279,7 +279,7 @@
       "event": "btn-cancel",
       "calls": [
         "d2_DestroyForm",
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "src": "d2_ShowBlutracheDialog:135",
       "doc": "The player cancels with the second button."
@@ -290,7 +290,7 @@
       "event": "rmb",
       "calls": [
         "d2_DestroyForm",
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "src": "d2_ShowBlutracheDialog:114",
       "doc": "The player right clicks to leave the dialog."

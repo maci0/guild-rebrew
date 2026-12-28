@@ -116,7 +116,7 @@ stateDiagram-v2
 | 10 end mission entity | `10` | normal | Accepted only when the id equals gm_ActiveMissionEntityId. Resets it to -1. +0x21 == 1 sets main_ExitGameLoopFlag. Mode byte 5 calls gm_SetFirstMissionJob. |  |
 | 11 no client action | `11` | normal | Sub type 11 does nothing on the client. Its purpose is unknown. |  |
 | 12 rebuild scene | `12` | normal | Selects scene context 0, calls d3sm_Update, restores the context and clears the pointer at 0x6b5c54. |  |
-| 13 refresh Wimpel textures | `13` | normal | d3_UpdateBuildingWimpelTextures with +0x11. Wimpel is the building pennant. |  |
+| 13 refresh Wimpel textures | `13` | normal | sv_ChangeWappen with +0x11. Wimpel is the building pennant. |  |
 | 14 sync marker, no client action | `14` | normal | The server sets flag 0x40 of the sender's slot and keeps the packet instead of relaying it. |  |
 | 15 store id and text | `15` | normal | Dword +0x11 to 0x774980, zero terminated string +0x15 to 0x774988. |  |
 | 16 append id pair | `16` | normal | A player reports during a network save that his client has its save header ready. The entity id (+0x11) and the header checksum (+0x15) go into the first free entry (first dword -1) of the 8 entry table at 0x7f3ac0; ls_SaveNetworkGame waits until all players are in it. |  |
@@ -158,7 +158,7 @@ stateDiagram-v2
 | 23 | 11 no client action | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |
 | 24 | Idle | exec-client | `sub == 12` | 12 rebuild scene | The 3D scene is rebuilt, for example after a load. | `status = 1` | `d3_SelectUniverse` `d3sm_Update` | `0x004c97c6` |
 | 25 | 12 rebuild scene | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |
-| 26 | Idle | exec-client | `sub == 13` | 13 refresh Wimpel textures | The pennants on a player's buildings get new textures, for example after a change of coat of arms. | `status = 1` | `d3_UpdateBuildingWimpelTextures` | `0x004c9801` |
+| 26 | Idle | exec-client | `sub == 13` | 13 refresh Wimpel textures | The pennants on a player's buildings get new textures, for example after a change of coat of arms. | `status = 1` | `sv_ChangeWappen` | `0x004c9801` |
 | 27 | 13 refresh Wimpel textures | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |
 | 28 | Idle | exec-client | `sub == 14` | 14 sync marker, no client action | The sync report is for the server only. Clients ignore it. Jump table slot points at the common exit 0x004c98e9. | `status = 1` |  | `0x004c9958` |
 | 29 | 14 sync marker, no client action | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |

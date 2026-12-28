@@ -227,7 +227,7 @@ stateDiagram-v2
 | `d2_UpdateFloatingStatTexts` | C source | EXACT | GOLDTL `0x004cfca0` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
 | `io_OpenMouseWatch` | C source | EXACT | GOLDTL `0x00475290` | [`d2_mouse.c`](../../../../src/Develop/Units/d2.v1/d2_mouse.c) |
 | `d2_UpdateHudVisibility` | C source | EXACT | GOLDTL `0x005270c0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
-| `d2_OpenBuildingInfoPanel` | C source | EXACT | GOLDTL `0x0052e5a0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `sv_InfopanelStandard` | C source | EXACT | GOLDTL `0x0052e5a0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 | `d2_UpdateActiveItemSlots` | C source | EXACT | GOLDTL `0x005c5e70` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
 | `sv_HandleLoadingProgress` | C source | EXACT | GOLDTL `0x00526bf0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 | `d2_HandleMarketSquareObjects` | C source | EXACT | GOLD `0x0059a950` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
@@ -236,11 +236,11 @@ stateDiagram-v2
 | `d2_InitPlayerBar` | C source | EXACT | GOLDTL `0x0052a0c0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 | `d2_InitPlayerBar` | C source | EXACT | GOLD `0x00525260` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 | `d2_UpdateQuickChatOverlay` | C source | EXACT | GOLDTL `0x00536b10` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
-| `d2_UpdateBuildingCameraAndUi` | native disassembly | EXACT | GOLDTL `0x00533090` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `sv_GameInterface` | native disassembly | EXACT | GOLDTL `0x00533090` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 | `d2_UpdateSceneTooltip` | native disassembly | EXACT | GOLDTL `0x00590670` | [`tooltip.c`](../../../../src/Develop/DieGildeAddOn/windows/tooltip.c) |
-| `d2_UpdateSelectionPanels` | native disassembly | EXACT | GOLDTL `0x0052f7b0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `sv_HandleInfoForm` | native disassembly | EXACT | GOLDTL `0x0052f7b0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 | `d2_ShowStatusBanner` | C source | EXACT | GOLDTL `0x00533a40` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
-| `d2_UpdateHoverTooltip` | C source | EXACT | GOLDTL `0x00531d20` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `sv_HandleCitizenComments` | C source | EXACT | GOLDTL `0x00531d20` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 | `d2_RunWorldHudLoop` | C source | EXACT | GOLDTL `0x0059a340` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 
 ## Sub-machines
@@ -255,7 +255,7 @@ stateDiagram-v2
 - [Floating stat text over a character](ui-floating-stat-text.md): Sixteen slots hold numbers that float up over a character during fights and cutscenes. A slot is filled by d3_ScheduleActionTimer, gets a text element on the first update while the character is on screen, rises by half a pixel per update, and is released after 128 updates.
 - [HUD click rectangle slots](ui-d2-hud-rect-slots.md): Counter-based allocator for d2_HudRectSlots, screen rectangles that d2_ProcessMouseInput hit-tests each frame to report a hovered or pressed HUD area. The reconstruction allocates only the 48x48 clock rectangle, created and freed with the HUD panels. Allocation always uses slot count + 1; freeing clears the given slot and decrements the count without checking that it was the last one.
 - [HUD visibility switch](ui-d2-hud-visible-flag.md): Shows or hides the whole world HUD at once: info panel, event bar, the row of HUD buttons, treasury label, top bar and the floor plan elements.
-- [Info panel slot (right side panel)](ui-d2-info-panel-open.md): The right edge of the HUD has one info panel slot. d2_InfoPanelFormId holds the form shown there or -1. The three open functions modelled here fill the slot only while it is empty; d2_DestroySelectionPanel empties it. d2_ShowBuildingInfoPanel and d2_ShowGebaeudeItemInfoPanel, not modelled here, also load panel\infopanel_gebaeude into the empty slot.
+- [Info panel slot (right side panel)](ui-d2-info-panel-open.md): The right edge of the HUD has one info panel slot. d2_InfoPanelFormId holds the form shown there or -1. The three open functions modelled here fill the slot only while it is empty; sv_CloseInfoForm empties it. sv_InfopanelGebaeude and sv_InfopanelObjekte, not modelled here, also load panel\infopanel_gebaeude into the empty slot.
 - [Inventory panel item slot](ui-d2-inventory-item-slot.md): One of six item buttons of the inventory panel. A slot binds to an item instance the shown person carries, shows its count, greys out while a special item is in use, and disappears with the item.
 - [Loading progress overlay](ui-d2-progress-overlay.md): The loading bar shown while a scene is built. The first call hides the HUD, clears the screen and creates a 400 unit gauge near the bottom. Phase 0 fills the first half, phase 1 the second. When phase 1 reaches its end the gauge is removed and the screen fades in from black.
 - [Market square object clicks](ui-d2-market-square-objects.md): Per frame handler of the market square (Marktplatz) scene. It registers the hover names of the clickable objects and opens the clicked one's screen: seven market stall panels, the notice board, the bard poem, and in Nuernberg three contact stalls.

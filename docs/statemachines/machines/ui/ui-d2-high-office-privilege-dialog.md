@@ -64,10 +64,10 @@ stateDiagram-v2
 | 4 | Which title? | automatic | `grade == 0x1e` | d2_OpenTargetPicker | This master may dismiss an office holder. |  | `d2_OpenTargetPicker` | `d2_RunHighOfficePrivilegeDialog:29` |
 | 5 | Which title? | automatic | `grade == 0x1f \|\| grade == 0x21` | d2_RunAmtChamberMenu (discord) | These masters may sow discord in an office chamber. |  | `d2_RunAmtChamberMenu` | `d2_RunHighOfficePrivilegeDialog:35` |
 | 6 | Which title? | automatic | `grade == 0x20` | d2_RunAmtChamberMenu (feud) | This master may try to win the favour of an office group. The callee name d2_RunOfficeFeudDialog says feud, but the action raises relations. |  | `d2_RunAmtChamberMenu` | `d2_RunHighOfficePrivilegeDialog:38` |
-| 7 | Which title? | automatic |  | Returned | Any other grade has no privilege; only the camera mode is ended. Not reachable in practice: eligibility 1 requires a grade from 0x1e to 0x21. |  | `d3_EndCameraAndUiMode` | `d2_RunHighOfficePrivilegeDialog:40` |
-| 8 | d2_OpenTargetPicker | sub-closed |  | Returned | The privilege dialog has returned; camera and UI mode end and control goes back to the caller. |  | `d3_EndCameraAndUiMode` | `d2_RunHighOfficePrivilegeDialog:40` |
-| 9 | d2_RunAmtChamberMenu (discord) | sub-closed |  | Returned | The privilege dialog has returned; camera and UI mode end and control goes back to the caller. |  | `d3_EndCameraAndUiMode` | `d2_RunHighOfficePrivilegeDialog:40` |
-| 10 | d2_RunAmtChamberMenu (feud) | sub-closed |  | Returned | The privilege dialog has returned; camera and UI mode end and control goes back to the caller. |  | `d3_EndCameraAndUiMode` | `d2_RunHighOfficePrivilegeDialog:40` |
+| 7 | Which title? | automatic |  | Returned | Any other grade has no privilege; only the camera mode is ended. Not reachable in practice: eligibility 1 requires a grade from 0x1e to 0x21. |  | `sv_ZoomOut` | `d2_RunHighOfficePrivilegeDialog:40` |
+| 8 | d2_OpenTargetPicker | sub-closed |  | Returned | The privilege dialog has returned; camera and UI mode end and control goes back to the caller. |  | `sv_ZoomOut` | `d2_RunHighOfficePrivilegeDialog:40` |
+| 9 | d2_RunAmtChamberMenu (discord) | sub-closed |  | Returned | The privilege dialog has returned; camera and UI mode end and control goes back to the caller. |  | `sv_ZoomOut` | `d2_RunHighOfficePrivilegeDialog:40` |
+| 10 | d2_RunAmtChamberMenu (feud) | sub-closed |  | Returned | The privilege dialog has returned; camera and UI mode end and control goes back to the caller. |  | `sv_ZoomOut` | `d2_RunHighOfficePrivilegeDialog:40` |
 
 ## Events
 

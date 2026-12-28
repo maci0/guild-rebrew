@@ -82,7 +82,7 @@ stateDiagram-v2
 | 13 | Dismiss confirmation | sub-closed | `fire_confirmed` | Workshop panel open | The player confirmed firing the alchemist. The contract panel has nothing left to show and closes. | `close_requested = 1` | `d2_SetFormVisibility` | `d2_RunAlchemistryWorkshopDialog:268` |
 | 14 | Dismiss confirmation | sub-closed |  | Workshop panel open | The player kept the alchemist. The contract panel is shown again. |  | `d2_SetFormVisibility` | `d2_RunAlchemistryWorkshopDialog:271` |
 | 15 | Workshop panel open | right-click |  | Workshop panel open | The player right-clicks to dismiss the contract panel. | `close_requested = 1` |  | `d2_RunAlchemistryWorkshopDialog:249` |
-| 16 | Workshop panel open | automatic | `close_requested` | Closed | The contract panel is removed and the camera returns to the room. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunAlchemistryWorkshopDialog:274` |
+| 16 | Workshop panel open | automatic | `close_requested` | Closed | The contract panel is removed and the camera returns to the room. |  | `d2_DestroyForm` `sv_ZoomOut` | `d2_RunAlchemistryWorkshopDialog:274` |
 
 ## Events
 

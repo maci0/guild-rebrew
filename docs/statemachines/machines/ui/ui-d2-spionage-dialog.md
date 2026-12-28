@@ -46,7 +46,7 @@ stateDiagram-v2
 | Not running |  | initial | The dialog is not on screen; the game runs normally. |  |
 | Running action check |  | choice | The game checks the player's spy missions that are already running. |  |
 | Dialog loop |  | normal | The player chooses one of three spying intensities and sees the price, which grows with the wealth of both persons. Form locations\wohnsitz\spy, frame mask 0x677c7. Each frame recomputes the price (int)((wealth(self) * 0.005 + wealth(target) * 0.005) truncated, times the factor) and shows text 0x42b8. |  |
-| Closed |  | final | The spy dialog is gone; the caller learns whether a spy was hired. d2_DestroyForm and d3_EndCameraAndUiMode, returns ret. |  |
+| Closed |  | final | The spy dialog is gone; the caller learns whether a spy was hired. d2_DestroyForm and sv_ZoomOut, returns ret. |  |
 | Rejected |  | final | No spy dialog was shown because of the running missions. Returns 0 without loading the form. |  |
 
 ## Transitions
@@ -62,7 +62,7 @@ stateDiagram-v2
 | 6 | Dialog loop | confirm | `target_valid && !can_pay` | Dialog loop | The player cannot afford the price. sv_CompareSpielerWaehrung shows text 0x75 ("You do not have sufficient %w!") with the currency item and returns 0; nothing is sent and the dialog stays open. |  | `sv_CompareSpielerWaehrung` `sv_MessageBox` | `0x005bf8bc` |
 | 7 | Dialog loop | confirm | `!target_valid` | Dialog loop | The target person no longer exists, so the dialog is closed instead. | `close_requested = 1` |  | `0x005bf7bf` |
 | 8 | Dialog loop | cancel |  | Dialog loop | The player aborts without hiring a spy. | `close_requested = 1` |  | `0x005bf991` |
-| 9 | Dialog loop | frame | `close_requested \|\| !target_valid` | Closed | The dialog closes after an order, an abort or the loss of the target. An invalid target sets d2_DialogCloseRequested at 0x005bf995 in the frame, the next main_RunFrameLoop call returns 0. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `0x005bf9ba` |
+| 9 | Dialog loop | frame | `close_requested \|\| !target_valid` | Closed | The dialog closes after an order, an abort or the loss of the target. An invalid target sets d2_DialogCloseRequested at 0x005bf995 in the frame, the next main_RunFrameLoop call returns 0. |  | `d2_DestroyForm` `sv_ZoomOut` | `0x005bf9ba` |
 | 10 | Dialog loop | frame |  | Dialog loop | Nothing was decided this frame; the dialog stays on screen. |  |  | `0x005bf9a9` |
 
 ## Events

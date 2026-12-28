@@ -195,7 +195,7 @@
       "from": "check",
       "to": "prepare",
       "calls": [
-        "sv_ResetSelectionState",
+        "sv_DeselectAllObjects",
         "sv_ClearObjectSelection",
         "init_AllocateGebaeudeSceneSlot"
       ],

@@ -71739,7 +71739,7 @@
   {
     "va": 5416912,
     "size": 182,
-    "name": "fcn.0052a7d0",
+    "name": "sv_ExchangeLightSet",
     "extent_history": [
       {
         "old_size": 182,
@@ -71795,7 +71795,7 @@
   {
     "va": 5417312,
     "size": 767,
-    "name": "fcn.0052a960",
+    "name": "sv_SetLightByTime",
     "extent_history": [
       {
         "old_size": 768,
@@ -71809,7 +71809,7 @@
   {
     "va": 5418080,
     "size": 266,
-    "name": "fcn.0052ac60",
+    "name": "sv_InitCityCam",
     "extent_history": [
       {
         "old_size": 266,
@@ -71928,7 +71928,7 @@
   {
     "va": 5423200,
     "size": 2376,
-    "name": "fcn.0052c060",
+    "name": "sv_HandleRotation",
     "extent_history": [
       {
         "old_size": 2384,
@@ -71963,7 +71963,7 @@
   {
     "va": 5425584,
     "size": 508,
-    "name": "fcn.0052c9b0",
+    "name": "sv_HandleScrolling",
     "extent_history": [
       {
         "old_size": 512,
@@ -72096,7 +72096,7 @@
   {
     "va": 5429280,
     "size": 64,
-    "name": "fcn.0052d820",
+    "name": "sv_SetStandardCamera",
     "extent_history": [
       {
         "old_size": 336,
@@ -72110,7 +72110,7 @@
   {
     "va": 5429344,
     "size": 263,
-    "name": "fcn.0052d860",
+    "name": "sv_CreateFlag",
     "extent_history": [
       {
         "old_size": null,
@@ -72159,12 +72159,12 @@
   {
     "va": 5429712,
     "size": 160,
-    "name": "fcn.0052d9d0"
+    "name": "sv_SetBuildingFlags"
   },
   {
     "va": 5429872,
     "size": 243,
-    "name": "fcn.0052da70",
+    "name": "sv_ChangeWappen",
     "extent_history": [
       {
         "old_size": 243,
@@ -72234,7 +72234,7 @@
   {
     "va": 5430656,
     "size": 195,
-    "name": "fcn.0052dd80",
+    "name": "sv_ClearBuildingFlags",
     "extent_history": [
       {
         "old_size": 195,
@@ -72255,7 +72255,7 @@
   {
     "va": 5430864,
     "size": 142,
-    "name": "fcn.0052de50",
+    "name": "sv_SetAllBuildingFlags",
     "extent_history": [
       {
         "old_size": 142,
@@ -72297,7 +72297,7 @@
   {
     "va": 5431104,
     "size": 780,
-    "name": "fcn.0052df40",
+    "name": "sv_InfopanelGebaeude",
     "extent_history": [
       {
         "old_size": 784,
@@ -72325,7 +72325,7 @@
   {
     "va": 5431888,
     "size": 505,
-    "name": "fcn.0052e250",
+    "name": "sv_InfopanelObjekte",
     "extent_history": [
       {
         "old_size": 505,
@@ -72346,7 +72346,7 @@
   {
     "va": 5432400,
     "size": 322,
-    "name": "fcn.0052e450",
+    "name": "sv_InfopanelTransporter",
     "extent_history": [
       {
         "old_size": 322,
@@ -72367,7 +72367,7 @@
   {
     "va": 5432736,
     "size": 513,
-    "name": "fcn.0052e5a0",
+    "name": "sv_InfopanelStandard",
     "extent_history": [
       {
         "old_size": 528,
@@ -72381,12 +72381,12 @@
   {
     "va": 5433264,
     "size": 640,
-    "name": "fcn.0052e7b0"
+    "name": "sv_InfopanelPersonen"
   },
   {
     "va": 5433904,
     "size": 3289,
-    "name": "fcn.0052ea30",
+    "name": "sv_UpdateInfoForm",
     "extent_history": [
       {
         "old_size": 3296,
@@ -72456,7 +72456,7 @@
   {
     "va": 5437200,
     "size": 130,
-    "name": "fcn.0052f710",
+    "name": "sv_CloseInfoForm",
     "extent_history": [
       {
         "old_size": 130,
@@ -72491,7 +72491,7 @@
   {
     "va": 5437360,
     "size": 1574,
-    "name": "fcn.0052f7b0",
+    "name": "sv_HandleInfoForm",
     "extent_history": [
       {
         "old_size": 1584,
@@ -72519,7 +72519,7 @@
   {
     "va": 5438944,
     "size": 1830,
-    "name": "fcn.0052fde0",
+    "name": "sv_HandleCursorAnis",
     "extent_history": [
       {
         "old_size": 1840,
@@ -72547,7 +72547,7 @@
   {
     "va": 5440784,
     "size": 135,
-    "name": "fcn.00530510",
+    "name": "sv_DeselectAllObjects",
     "extent_history": [
       {
         "old_size": 135,
@@ -72673,7 +72673,7 @@
   {
     "va": 5442656,
     "size": 1646,
-    "name": "fcn.00530c60",
+    "name": "sv_HandleScripts",
     "extent_history": [
       {
         "old_size": 1646,
@@ -72806,7 +72806,7 @@
   {
     "va": 5446944,
     "size": 2348,
-    "name": "fcn.00531d20",
+    "name": "sv_HandleCitizenComments",
     "extent_history": [
       {
         "old_size": 2352,
@@ -72960,7 +72960,7 @@
   {
     "va": 5451504,
     "size": 409,
-    "name": "fcn.00532ef0",
+    "name": "sv_ZoomOut",
     "extent_history": [
       {
         "old_size": 409,
@@ -72981,7 +72981,7 @@
   {
     "va": 5451920,
     "size": 1798,
-    "name": "fcn.00533090",
+    "name": "sv_GameInterface",
     "extent_history": [
       {
         "old_size": 1808,

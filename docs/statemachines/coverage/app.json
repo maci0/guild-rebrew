@@ -235,7 +235,7 @@
     "reason": "Selection box, move and gate orders, recount."
   },
   {
-    "functions": ["sv_UpdateSceneHover"],
+    "functions": ["sv_HandleCursorAnis"],
     "verdict": "machine",
     "machine": "app-sv-scene-hover",
     "reason": "Hover target kind and cursor shape."

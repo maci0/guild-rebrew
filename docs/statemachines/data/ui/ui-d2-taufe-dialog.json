@@ -242,7 +242,7 @@
       "event": "pick-no",
       "calls": [
         "d2_DestroyForm",
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "src": "d2_RunTaufeDialog:85",
       "doc": "The player declines. The dialog closes without doing anything."
@@ -253,7 +253,7 @@
       "event": "pick-no",
       "calls": [
         "d2_DestroyForm",
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "src": "d2_RunTaufeDialog:143",
       "doc": "The player declines. The dialog closes without doing anything."
@@ -264,7 +264,7 @@
       "event": "rmb",
       "calls": [
         "d2_DestroyForm",
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "src": "d2_RunTaufeDialog:40",
       "doc": "The player right clicks to back out. The dialog closes and nothing is sent or changed."
@@ -275,7 +275,7 @@
       "event": "rmb",
       "calls": [
         "d2_DestroyForm",
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "src": "d2_RunTaufeDialog:115",
       "doc": "The player right clicks to back out. The dialog closes and nothing is sent or changed."
@@ -286,7 +286,7 @@
       "event": "ok",
       "calls": [
         "d2_DestroyForm",
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "src": "d2_RunTaufeDialog:81",
       "doc": "The player closes the confirmation and leaves the church dialog."
@@ -295,6 +295,6 @@
   "notes": [
     "When the player cannot pay, the first entry does nothing and the form stays open.",
     "The confession name text is 0x197a or 0x197c plus the confession value, chosen by whether the year value is at least 0x75.",
-    "d3_EndCameraAndUiMode is not reached on the two early returns or after message 0x1970."
+    "sv_ZoomOut is not reached on the two early returns or after message 0x1970."
   ]
 }

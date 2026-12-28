@@ -499,7 +499,7 @@
     "reason": "Scene visitor that selects texture set id on every object except kinds 2 to 4 and names starting with pfl or vg."
   },
   {
-    "functions": ["d3_ApplySceneLightingPreset"],
+    "functions": ["sv_ExchangeLightSet"],
     "verdict": "part-of",
     "machine": "weather-day",
     "reason": "Applies the summer or winter lighting preset (by snow_mode) to every object and copies the seven ambient colors into the scene, the global ambient and d3_CurrentLightingPreset."
@@ -949,7 +949,7 @@
     "reason": "Releases the previous texture in the output slot and creates a square Direct3D texture with the given mip levels."
   },
   {
-    "functions": ["d3_CreateEntityFlagPennant"],
+    "functions": ["sv_SetBuildingFlags"],
     "verdict": "part-of",
     "machine": "gm-assign-building-owner",
     "reason": "Creates the owner's pennants on the flag dummies of a building whose owner is of kind 5, 6 or 7."
@@ -971,7 +971,7 @@
     "reason": "Creates a D3DX mesh for an object and copies its face indices and vertex data into it."
   },
   {
-    "functions": ["d3_CreatePennantAtFlagDummy"],
+    "functions": ["sv_CreateFlag"],
     "verdict": "part-of",
     "machine": "gm-assign-building-owner",
     "reason": "Scene visitor that puts an animated sp_WIMPEL pennant in the owner's color on every dummy_FAHNE of a building."
@@ -1010,7 +1010,7 @@
     "reason": "GOLD shutdown helper that destroys effects from the head of the scene render list until the list is empty."
   },
   {
-    "functions": ["d3_DestroyEntityWimpelNodes"],
+    "functions": ["sv_ClearBuildingFlags"],
     "verdict": "part-of",
     "machine": "gm-assign-building-owner",
     "reason": "Collects all pennant nodes under an entity's scene object, removes each from the scene cell tree and destroys it."

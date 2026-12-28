@@ -166,7 +166,7 @@
       "id": "t13",
       "label": "13 refresh Wimpel textures",
       "value": "13",
-      "doc": "d3_UpdateBuildingWimpelTextures with +0x11. Wimpel is the building pennant."
+      "doc": "sv_ChangeWappen with +0x11. Wimpel is the building pennant."
     },
     {
       "id": "t14",
@@ -497,7 +497,7 @@
         "status = 1"
       ],
       "calls": [
-        "d3_UpdateBuildingWimpelTextures"
+        "sv_ChangeWappen"
       ],
       "src": "0x004c9801",
       "doc": "The pennants on a player's buildings get new textures, for example after a change of coat of arms."

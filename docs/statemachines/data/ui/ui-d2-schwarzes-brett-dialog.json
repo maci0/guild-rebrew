@@ -130,7 +130,7 @@
       "id": "closed",
       "label": "Closed",
       "kind": "final",
-      "doc": "The notice board is removed and the camera and UI return to normal play. d2_DestroyForm and d3_EndCameraAndUiMode."
+      "doc": "The notice board is removed and the camera and UI return to normal play. d2_DestroyForm and sv_ZoomOut."
     }
   ],
   "transitions": [
@@ -236,7 +236,7 @@
       "src": "0x005c146f",
       "calls": [
         "d2_DestroyForm",
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The close request takes effect: the form is removed and the caller continues."
     },

@@ -192,7 +192,7 @@
       "guard": "script_found",
       "calls": [
         "d3_UpdateWeatherAndSkyBlend",
-        "d3_UpdateDaylightPhase",
+        "sv_SetLightByTime",
         "evt_OpenScript",
         "evt_RunScript"
       ],
@@ -210,7 +210,7 @@
       "doc": "The script is missing, so the flight is skipped.",
       "calls": [
         "d3_UpdateWeatherAndSkyBlend",
-        "d3_UpdateDaylightPhase",
+        "sv_SetLightByTime",
         "evt_OpenScript"
       ]
     },

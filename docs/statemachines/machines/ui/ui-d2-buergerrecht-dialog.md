@@ -45,7 +45,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Not open |  | initial | The function has not been called yet, so nothing of it is on screen. |  |
 | Wealth check |  | choice | Decides whether the player is rich enough to be offered citizenship. |  |
-| Too poor |  | final | Message box with text 0x1a00, then d3_EndCameraAndUiMode. No form is loaded. |  |
+| Too poor |  | final | Message box with text 0x1a00, then sv_ZoomOut. No form is loaded. |  |
 | Offer shown |  | normal | Form str_Locations_Rathaus_Buergerrecht with text 0x19fe. d2_DialogButtonAction is reset to -1. |  |
 | Accept pressed |  | choice | The player wants to buy; the money is checked once more. |  |
 | Closed, right granted |  | final | After d2_DestroyForm the tutorial input 0x2e is dispatched a second time with argument 1. |  |
@@ -56,13 +56,13 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not open | open |  | Wealth check | The game calls the function, which starts this dialog. | `granted = 0` | `gm_AccumulateTyped2` `gm_ff_Objekt` | `d2_RunBuergerrechtDialog:12` |
-| 1 | Wealth check | automatic | `!wealth_ok` | Too poor | The player owns too little, so only a refusal message appears. |  | `io_sprintf` `sv_MessageBox` `d3_EndCameraAndUiMode` | `d2_RunBuergerrechtDialog:15` |
+| 1 | Wealth check | automatic | `!wealth_ok` | Too poor | The player owns too little, so only a refusal message appears. |  | `io_sprintf` `sv_MessageBox` `sv_ZoomOut` | `d2_RunBuergerrechtDialog:15` |
 | 2 | Wealth check | automatic |  | Offer shown | The town hall shows the offer with its price. |  | `d2_LoadForm` `d2_SetOverlayAnimation` `d2_CenterDialogWindows` | `d2_RunBuergerrechtDialog:23` |
 | 3 | Offer shown | click-accept |  | Accept pressed | The player agrees to buy the citizenship. |  |  | `d2_RunBuergerrechtDialog:39` |
 | 4 | Accept pressed | automatic | `can_pay` | Closed, right granted | Sends message type 0x69 for the buyer and for the other entities of type 6 or 7 (slots 0 to 767, at most gm_PlayerCount of them), moves 0x3e80 (slot kind 0) from the player to the town hall entity and clears mask 0x4000 in the flags at +0x1c8. Confirmation text 0x19ff and tutorial input 0x2e follow. | `granted = 1` | `sv_CompareSpielerWaehrung` `d2_IsTutorialInactive` `gm_AddTime` `gm_RandomMod` `cm_SendCopyEntityData` `cm_RequestTransferCurrencyNoKill` `cm_RequestChangeBits` `io_sprintf` `d2_DispatchTutorialInput` `sv_MessageBox` | `d2_RunBuergerrechtDialog:39` |
 | 5 | Accept pressed | automatic |  | Closed without purchase | The player holds less than 0x3e80 of the town currency. sv_CompareSpielerWaehrung shows text 0x75 (not enough money) and the dialog closes without a purchase. |  | `sv_CompareSpielerWaehrung` `sv_MessageBox` | `d2_RunBuergerrechtDialog:170` |
 | 6 | Offer shown | click-other |  | Closed without purchase | The player declines with another button. |  |  | `d2_RunBuergerrechtDialog:170` |
-| 7 | Offer shown | right-click |  | Closed without purchase | The player right clicks, which dismisses the dialog. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunBuergerrechtDialog:35` |
+| 7 | Offer shown | right-click |  | Closed without purchase | The player right clicks, which dismisses the dialog. |  | `d2_DestroyForm` `sv_ZoomOut` | `d2_RunBuergerrechtDialog:35` |
 
 ## Events
 

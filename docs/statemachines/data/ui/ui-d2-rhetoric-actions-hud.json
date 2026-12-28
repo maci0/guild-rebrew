@@ -117,7 +117,7 @@
       "src": "d2_RunRhetoricActionsHud:21",
       "calls": [
         "d2_OpenStraftatAccusePicker",
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "To send a threat letter the player is taken to the picker the code names accuse picker. The camera and UI mode are ended afterwards."
     },

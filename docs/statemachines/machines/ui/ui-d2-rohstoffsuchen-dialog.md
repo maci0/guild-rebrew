@@ -53,7 +53,7 @@ stateDiagram-v2
 | Dialog loop |  | normal | The player sees the building's stock and one button per raw material that workers can be sent for, with the number already searching for it. Each frame: d2_SyncWareProduktionSlotGrid, d2_RefreshWorkshopInventoryGrids, recount per good of the worker id slots other than -1 in this building's action 0x8c records, button labels from the counts (one, several, none). |  |
 | Build order |  | choice | The player picked a raw material and the game looks for workers to send. Packet: type 0x8c, flag 1, owner entity id, building id, game time, good id, up to four worker ids. The padding loop writes -1 to every second free slot (i += 2), so with one or two workers one free slot stays 0. |  |
 | Wait for command status |  | normal | The dialog is frozen until the server acknowledges the order. Inner loop main_RunFrameLoop(0, 0x20007) until cm_GetCommandStatus is nonzero. |  |
-| Closed |  | final | The dialog is gone and the normal building view and HUD are back. sv_ClearObjectSelection, d2_RestoreHudAfterDialog, d2_DestroyForm, then a tail jump to d3_EndCameraAndUiMode. |  |
+| Closed |  | final | The dialog is gone and the normal building view and HUD are back. sv_ClearObjectSelection, d2_RestoreHudAfterDialog, d2_DestroyForm, then a tail jump to sv_ZoomOut. |  |
 | Rejected |  | final | The player may not give orders here, so the function returns before a form is loaded. |  |
 
 ## Transitions
@@ -72,7 +72,7 @@ stateDiagram-v2
 | 9 | Wait for command status | frame | `cmd_done` | Dialog loop | The server acknowledged the order and the player can use the dialog again. main_LoopFlags is set back to 0x677c7. |  | `cm_GetCommandStatus` `sv_ClearObjectSelection` | `0x0058db3d` |
 | 10 | Wait for command status | frame |  | Wait for command status | The acknowledgement is still missing, so the game keeps running frames without dialog input. |  | `cm_GetCommandStatus` `main_RunFrameLoop` | `0x0058db45` |
 | 11 | Dialog loop | right-click |  | Dialog loop | The player dismisses the dialog. | `close_requested = 1` |  | `0x0058db7f` |
-| 12 | Dialog loop | frame | `close_requested` | Closed | The dialog is destroyed, the HUD is restored and the camera mode ends. |  | `sv_ClearObjectSelection` `d2_RestoreHudAfterDialog` `d2_DestroyForm` `d3_EndCameraAndUiMode` | `0x0058dba3` |
+| 12 | Dialog loop | frame | `close_requested` | Closed | The dialog is destroyed, the HUD is restored and the camera mode ends. |  | `sv_ClearObjectSelection` `d2_RestoreHudAfterDialog` `d2_DestroyForm` `sv_ZoomOut` | `0x0058dba3` |
 | 13 | Dialog loop | frame |  | Dialog loop | Nothing asked for a close, so the dialog stays on screen for another frame. |  |  | `0x0058dba3` |
 
 ## Events

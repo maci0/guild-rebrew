@@ -42,7 +42,7 @@ stateDiagram-v2
 | Not running |  | initial | The function has not been called yet, so nothing of this dialog is on screen. |  |
 | Board loop |  | normal | The player sees up to four pamphlets, each with a button to take it down. Form misc\pamphlet_brett, header text 0x1912, frame mask 0x677c7. Each entry uses two windows: description text 0x1913 with variant 0x1916 + n, and button text 0x1914. Unused rows are hidden. |  |
 | Waiting for command status |  | normal | The player takes down a pamphlet; the game waits for the server to confirm it. Frames with mask 0x677c7 until cm_GetCommandStatus is nonzero. |  |
-| Closed |  | final | The notice board is removed and the camera and UI return to normal play. d2_DestroyForm and d3_EndCameraAndUiMode. |  |
+| Closed |  | final | The notice board is removed and the camera and UI return to normal play. d2_DestroyForm and sv_ZoomOut. |  |
 
 ## Transitions
 
@@ -55,7 +55,7 @@ stateDiagram-v2
 | 4 | Board loop | accept |  | Board loop | The pamphlet is gone in the meantime, so nothing happens, or the player lacks the 2 action points, in which case sv_CompareSpielerAps shows its message box (text 0x74). Nothing is sent and the board stays open. |  | `he_StartHandlungSearch` `sv_CompareSpielerAps` `sv_MessageBox` | `0x005c139c` |
 | 5 | Waiting for command status | command-done | `cmd_ok` | Board loop | The server accepted. Taking down the pamphlet costs the player 2 action points: gm_ModifyHealth(local entity, -2) at 0x5c1449. The refresh time is set to the current tick, so the next pass rebuilds the list. | `accepted++` | `cm_GetCommandStatus` `gm_ModifyHealth` | `0x005c142c` |
 | 6 | Waiting for command status | command-done |  | Board loop | The server refused. The board is refreshed and nothing is charged. |  |  | `0x005c142c` |
-| 7 | Board loop | frame | `close_requested` | Closed | The close request takes effect: the form is removed and the caller continues. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `0x005c146f` |
+| 7 | Board loop | frame | `close_requested` | Closed | The close request takes effect: the form is removed and the caller continues. |  | `d2_DestroyForm` `sv_ZoomOut` | `0x005c146f` |
 | 8 | Board loop | frame |  | Board loop | Nothing was decided in this frame, so the dialog stays open. |  |  | `0x005c1465` |
 
 ## Events

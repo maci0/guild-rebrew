@@ -53,12 +53,12 @@ stateDiagram-v2
 | 0 | Not running | enter |  | Action already running? | The player chose the graveyard action. The game first looks for an action of the same kind that is still running. |  |  | `d2_OpenFriedhofFogDialog:19` |
 | 1 | Action already running? | automatic | `already_running` | Closed | The graveyard already runs this action. A sound plays, a message box tells the player, and no dialog opens. |  | `d3snd_QueueSound` `sv_MessageBox` | `d2_OpenFriedhofFogDialog:19` |
 | 2 | Action already running? | automatic |  | City map target picker | No such action is running. The city map opens so the player can pick the target building. |  | `d2_RunCityScrollMapDialog` | `d2_OpenFriedhofFogDialog:71` |
-| 3 | City map target picker | automatic | `!target_picked` | Closed | The player left the city map without picking a building. The camera returns to normal and nothing is ordered. |  | `d3_EndCameraAndUiMode` | `d2_OpenFriedhofFogDialog:72` |
+| 3 | City map target picker | automatic | `!target_picked` | Closed | The player left the city map without picking a building. The camera returns to normal and nothing is ordered. |  | `sv_ZoomOut` | `d2_OpenFriedhofFogDialog:72` |
 | 4 | City map target picker | automatic |  | Gauge dialog open | The player picked a target building. The gauge dialog opens and shows the cost for the default gauge settings. | `cost = (gauge2 + 2) * (gauge1 + 2)` | `d2_LoadForm` `d2_AddWindowValueGauge` `d2_GetWindowListItem` | `d2_OpenFriedhofFogDialog:76` |
 | 5 | Gauge dialog open | order | `blocker_ok` | Gauge dialog open | The player presses the order button and can afford the cost. The order with both gauge values is sent and the dialog closes. | `cost = (gauge2 + 2) * (gauge1 + 2)`<br>`sent = 1`<br>`close_requested = 1` | `cm_SendCopyEntityData` | `d2_OpenFriedhofFogDialog:120` |
 | 6 | Gauge dialog open | cancel |  | Gauge dialog open | The player presses the cancel button. Nothing is ordered and the dialog closes at the end of this frame. | `close_requested = 1` |  | `d2_OpenFriedhofFogDialog:144` |
 | 7 | Gauge dialog open | right-click |  | Gauge dialog open | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_OpenFriedhofFogDialog:116` |
-| 8 | Gauge dialog open | automatic | `close_requested` | Closed | The frame loop sees the close request. The dialog is removed and control returns to the caller. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_OpenFriedhofFogDialog:148` |
+| 8 | Gauge dialog open | automatic | `close_requested` | Closed | The frame loop sees the close request. The dialog is removed and control returns to the caller. |  | `d2_DestroyForm` `sv_ZoomOut` | `d2_OpenFriedhofFogDialog:148` |
 
 ## Events
 

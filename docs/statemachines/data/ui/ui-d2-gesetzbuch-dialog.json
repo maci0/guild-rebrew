@@ -145,7 +145,7 @@
    "event": "right-click",
    "calls": [
     "sv_CloseBook",
-    "d3_EndCameraAndUiMode"
+    "sv_ZoomOut"
    ],
    "doc": "The player right clicks, which dismisses the dialog.",
    "src": "d2_RunGesetzbuchDialog:90"

@@ -55,10 +55,10 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not open | open |  | Allowed? | The player clicks the homage contact. | `favour = 0` |  | `d2_RunEhrerbietungDialog:20` |
-| 1 | Allowed? | automatic | `!has_owner` | Not opened | The building has no owner, so the action ends silently and the camera mode ends. |  | `d3_EndCameraAndUiMode` | `d2_RunEhrerbietungDialog:20` |
+| 1 | Allowed? | automatic | `!has_owner` | Not opened | The building has no owner, so the action ends silently and the camera mode ends. |  | `sv_ZoomOut` | `d2_RunEhrerbietungDialog:20` |
 | 2 | Allowed? | automatic | `already_done` | Not opened | The player has paid homage already; a green message box says so. The camera mode is not ended on this path. |  | `sv_MessageBoxGreen` | `d2_RunEhrerbietungDialog:24` |
 | 3 | Allowed? | automatic |  | Target picked? | The player is asked to pick a person. |  | `d2_OpenTargetPicker` | `d2_RunEhrerbietungDialog:36` |
-| 4 | Target picked? | automatic | `!target_picked` | Not opened | The player picked nobody to pay homage to, so the dialog does not open. |  | `d3_EndCameraAndUiMode` | `d2_RunEhrerbietungDialog:37` |
+| 4 | Target picked? | automatic | `!target_picked` | Not opened | The player picked nobody to pay homage to, so the dialog does not open. |  | `sv_ZoomOut` | `d2_RunEhrerbietungDialog:37` |
 | 5 | Target picked? | automatic |  | Gauge shown | The player picked a person and now sets how many points to spend on the homage. |  | `d2_LoadForm` `d2_AddWindowValueGauge` `d2_CreateButtonRow` | `d2_RunEhrerbietungDialog:41` |
 | 6 | Gauge shown | click-ok | `can_pay` | Closed | The player spends the points. The used flag is set and a player controlled target gets message 0x420e. | `favour = amount * 5` | `sv_CompareSpielerAps` `cm_RequestChangeBits` `gm_ModifyHealth` `cm_RequestCopyEntityData` `he_PostEntityMessage` | `d2_RunEhrerbietungDialog:68` |
 | 7 | Gauge shown | click-ok |  | Gauge shown | The player lacks the points; the dialog stays. |  |  | `d2_RunEhrerbietungDialog:68` |

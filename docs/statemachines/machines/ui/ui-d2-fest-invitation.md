@@ -62,19 +62,19 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Look for a planned feast | call | `planned` | Feast summary | A feast is already planned, so the player only sees who is invited and what was ordered. |  | `he_StartHandlungSearch` `gm_LookupEntityRecordById` `gm_ResolveDinnerParty` | `0x005c2264` |
 | 1 | Look for a planned feast | call |  | Choose first feast option | No feast is planned yet, so planning starts with the first choice. |  | `he_StartHandlungSearch` `gm_ff_Objekt` `d2_LoadForm` | `0x005c19eb` |
-| 2 | Choose first feast option | rmb |  | Dialog closed | The player right clicks and gives up planning the feast. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `0x005c1adc` |
+| 2 | Choose first feast option | rmb |  | Dialog closed | The player right clicks and gives up planning the feast. |  | `d2_DestroyForm` `sv_ZoomOut` | `0x005c1adc` |
 | 3 | Choose first feast option | pick-option | `hasExtra` | Choose second feast option | The first choice is stored on the invitation record and the second list is offered. | `opt1 = choice` | `cm_RequestChangeAttribute` | `0x005c1b31` |
 | 4 | Choose first feast option | pick-option |  | Guest list | The first choice is stored. The residence lacks the object for the second list, so the second option is fixed to its last value (5) and the guest list opens. | `opt1 = choice`<br>`opt2 = 5` | `cm_RequestChangeAttribute` `d2_DestroyForm` `d2_LoadForm` | `0x005c1cff` |
-| 5 | Choose second feast option | rmb |  | Dialog closed | The player right clicks and gives up planning the feast. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `0x005c1c48` |
+| 5 | Choose second feast option | rmb |  | Dialog closed | The player right clicks and gives up planning the feast. |  | `d2_DestroyForm` `sv_ZoomOut` | `0x005c1c48` |
 | 6 | Choose second feast option | pick-option |  | Guest list | The second choice is stored and the guest list opens. | `opt2 = choice` | `cm_RequestChangeAttribute` `d2_DestroyForm` `d2_LoadForm` | `0x005c1c9d` |
 | 7 | Guest list | add-guest | `guests < 4` | In d2_OpenTargetPicker | The player wants to add a guest and picks a person. |  | `d2_OpenTargetPicker` | `0x005c1fac` |
 | 8 | In d2_OpenTargetPicker | returned | `pickOk` | Guest list | The person is put on the guest list and the party forecast is recalculated. | `guests++` | `gm_ResolveDinnerParty` | `0x005c1e53` |
 | 9 | In d2_OpenTargetPicker | returned | `!pickOk` | Guest list | Nobody was picked; the guest list is unchanged. |  |  | `0x005c1fac` |
 | 10 | Guest list | remove-guest | `guests > 0` | Guest list | The clicked guest is taken off the list and the forecast is recalculated. | `guests--` | `gm_ResolveDinnerParty` | `0x005c1e53` |
 | 11 | Guest list | btn-invite | `guests > 0` | Feast summary | The feast is scheduled (action 0x37 on the residence) and every guest gets an invitation (action 0x36 with the feast time). Guests that are player families (type 6 or 7) get the invitation as a decision (flag 9), others accept by rule (flag 1). Unused guest slots are cleared, then the summary is shown. | `invited = 1` | `cm_SendCopyEntityData` `cm_RequestChangeAttribute` `d2_DestroyForm` `d2_LoadForm` | `0x005c2041` |
-| 12 | Guest list | btn-cancel |  | Dialog closed | The player drops the guest list; no feast is scheduled, although the option choices were already stored. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `0x005c2174` |
-| 13 | Guest list | rmb |  | Dialog closed | A right click closes the guest list without scheduling a feast, but only in a frame where a dialog button action is also pending: the right button test sits inside that branch (0x005c1f2e). |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `0x005c1f49` |
-| 14 | Feast summary | rmb |  | Dialog closed | The player right clicks to put the feast summary away. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `0x005c2369` |
+| 12 | Guest list | btn-cancel |  | Dialog closed | The player drops the guest list; no feast is scheduled, although the option choices were already stored. |  | `d2_DestroyForm` `sv_ZoomOut` | `0x005c2174` |
+| 13 | Guest list | rmb |  | Dialog closed | A right click closes the guest list without scheduling a feast, but only in a frame where a dialog button action is also pending: the right button test sits inside that branch (0x005c1f2e). |  | `d2_DestroyForm` `sv_ZoomOut` | `0x005c1f49` |
+| 14 | Feast summary | rmb |  | Dialog closed | The player right clicks to put the feast summary away. |  | `d2_DestroyForm` `sv_ZoomOut` | `0x005c2369` |
 
 ## Events
 

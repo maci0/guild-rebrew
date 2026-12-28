@@ -354,7 +354,7 @@ void d2_ShowCabinetSpyDialog(char* building)
 		}
 	} while (main_RunFrameLoop((void*) d2_ShowCabinetSpyDialog, 0x677c7));
 	d2_DestroyForm(dlg);
-	d3_EndCameraAndUiMode();
+	sv_ZoomOut();
 }
 
 /* ADDRESS: GOLDTL 0x00589d00 */
@@ -529,7 +529,7 @@ void d2_RunBeweiseFaelschenDialog(FORGE_BUILDING* building)
 		}
 	} while (main_RunFrameLoop((void*) d2_RunBeweiseFaelschenDialog, 0x677c7) != 0);
 	d2_DestroyForm(dlg);
-	d3_EndCameraAndUiMode();
+	sv_ZoomOut();
 }
 
 #define d3snd_PlaySoundEffect ((int (*)(int, int, char*, int)) d3snd_PlaySoundEffect)
@@ -568,7 +568,7 @@ void d2_RunSpyCabinetDialog(int building)
 	q[4] = 6;
 	targetEntity = d2_OpenTargetPicker(q, txt_TextTable.txt_TextEntries[0x3ffc], 0, 0);
 	if (targetEntity == 0) {
-		d3_EndCameraAndUiMode();
+		sv_ZoomOut();
 		return;
 	}
 	n = amt_GetRoleLevel(((ENTITY_SLOT*) targetEntity)->f_166.u8) / 3 + 2;
@@ -679,7 +679,7 @@ void d2_RunSpyCabinetDialog(int building)
 		}
 	} while (main_RunFrameLoop((void*) d2_RunSpyCabinetDialog, 0x677c7) != 0);
 	d2_DestroyForm(dlg);
-	d3_EndCameraAndUiMode();
+	sv_ZoomOut();
 }
 #undef d3snd_PlaySoundEffect
 /* ADDRESS: GOLDTL 0x0058a6b0 */
@@ -833,7 +833,7 @@ void d2_RunSchleichendeLaehmungDialog(int gebaeudeArg)
 		}
 	} while (main_RunFrameLoop((void*) d2_RunSchleichendeLaehmungDialog, 0x677c7) != 0);
 	d2_DestroyForm(dlg);
-	d3_EndCameraAndUiMode();
+	sv_ZoomOut();
 }
 
 /* ADDRESS: GOLDDETL 0x00570790 */
@@ -967,7 +967,7 @@ void d2_RunDomizilKabinettDialog(int unused, char* p)
 		}
 	} while (main_RunFrameLoop(d2_RunDomizilKabinettDialog, 0x677c7) != 0);
 	d2_DestroyForm(h);
-	d3_EndCameraAndUiMode();
+	sv_ZoomOut();
 }
 
 /* ADDRESS: GOLDTL 0x0058ae60 */

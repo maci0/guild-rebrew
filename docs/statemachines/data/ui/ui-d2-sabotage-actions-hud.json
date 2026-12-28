@@ -121,7 +121,7 @@
       "calls": [
         "io_sprintf",
         "d2_OpenTargetPicker",
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The player picks a person to have beaten up and continues in the beat up dialog. Person request: size = 0x400, kind = 6, mask from gm_TargetPersonTypeMask and gm_TargetPersonFilter, id = 0x727, prompt text 0x1707."
     },

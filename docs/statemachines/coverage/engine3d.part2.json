@@ -261,7 +261,7 @@
     "machine": "d3-building-interior-room-switch"
   },
   {
-    "functions": ["d3_UpdateBuildingSceneScripts"],
+    "functions": ["sv_HandleScripts"],
     "verdict": "machine",
     "machine": "d3-building-scene-scripts"
   },
@@ -276,7 +276,7 @@
     "machine": "d3-scene-view-context"
   },
   {
-    "functions": ["d3_UpdateBuildingWimpelTextures"],
+    "functions": ["sv_ChangeWappen"],
     "verdict": "stateless",
     "reason": "Applies the owner colour texture set to the Wimpel (pennant) objects of a player and their buildings in one pass; derived from the dynasty record each call."
   },
@@ -291,12 +291,12 @@
     "machine": "d3-camera-edge-preset-view"
   },
   {
-    "functions": ["d3_UpdateCameraController"],
+    "functions": ["sv_HandleScrolling"],
     "verdict": "machine",
     "machine": "d3-camera-controller"
   },
   {
-    "functions": ["d3_UpdateCameraFromMouse"],
+    "functions": ["sv_HandleRotation"],
     "verdict": "machine",
     "machine": "d3-camera-mouse-drag"
   },
@@ -334,7 +334,7 @@
     "machine": "d3-conquer-flag"
   },
   {
-    "functions": ["d3_UpdateDaylightPhase"],
+    "functions": ["sv_SetLightByTime"],
     "verdict": "machine",
     "machine": "d3-daylight-phase"
   },

@@ -61,8 +61,8 @@ stateDiagram-v2
 | 6 | Open with penance slider | cancel |  | Open with penance slider | The player presses the cancel button. Nothing is ordered and the dialog closes at the end of this frame. | `close_requested = 1` |  | `d2_OpenBeichteDialog:76` |
 | 7 | Open with penance slider | right-click |  | Open with penance slider | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_OpenBeichteDialog:41` |
 | 8 | Open, nothing to confess | right-click |  | Open, nothing to confess | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_OpenBeichteDialog:41` |
-| 9 | Open with penance slider | automatic | `close_requested` | Closed | The frame loop sees the close request. The dialog is removed and control returns to the caller. |  | `d3_EndCameraAndUiMode` `d2_DestroyForm` | `d2_OpenBeichteDialog:80` |
-| 10 | Open, nothing to confess | automatic | `close_requested` | Closed | The frame loop sees the close request. The dialog is removed and control returns to the caller. |  | `d3_EndCameraAndUiMode` `d2_DestroyForm` | `d2_OpenBeichteDialog:80` |
+| 9 | Open with penance slider | automatic | `close_requested` | Closed | The frame loop sees the close request. The dialog is removed and control returns to the caller. |  | `sv_ZoomOut` `d2_DestroyForm` | `d2_OpenBeichteDialog:80` |
+| 10 | Open, nothing to confess | automatic | `close_requested` | Closed | The frame loop sees the close request. The dialog is removed and control returns to the caller. |  | `sv_ZoomOut` `d2_DestroyForm` | `d2_OpenBeichteDialog:80` |
 
 ## Events
 

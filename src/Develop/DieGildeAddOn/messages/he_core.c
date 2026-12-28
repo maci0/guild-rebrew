@@ -277,7 +277,7 @@ void sim_PriorityUpdate(void*, int);
 int gm_GetSeason(int);
 int gm_DebitCityTreasury(int);
 void d3_ApplySeasonTextureSet(int);
-void d3_CreateEntityFlagPennant(void*);
+void sv_SetBuildingFlags(void*);
 void d3_UpdateBuildStageMeshes(int);
 int d3_CountBuildStageMeshes(char*);
 int __ftol(void);
@@ -2629,7 +2629,7 @@ void gm_HandleHausbau(char* action_record)
 					.kind;
 			if (owner_kind_or_building_type == 6 || owner_kind_or_building_type == 5 ||
 				owner_kind_or_building_type == 7) {
-				d3_CreateEntityFlagPennant(construction_building);
+				sv_SetBuildingFlags(construction_building);
 			}
 			d3_ReleaseUnusedSceneObjects();
 #if defined(REBREW_GOLD)

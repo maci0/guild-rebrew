@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1146 1288" width="1146" height="1288" role="img" aria-labelledby="t d" data-machine="ui-d2-worker-roster-book" data-key="5e30813f12df" data-body="0 74 1146 1214">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1146 1288" width="1146" height="1288" role="img" aria-labelledby="t d" data-machine="ui-d2-worker-roster-book" data-key="d86b0f83d547" data-body="0 74 1146 1214">
 <title id="t">Worker roster book</title><desc id="d">The book in which the player hires and fires a building's workers, sets wages and can hire Soeldner (mercenaries). It is a modal loop over a 3D book whose pages turn with the arrow keys or the page buttons. On exit the wage gauges are sent to the server and the book closes.</desc>
 <style>
 .fa-bg{fill:#0a1130}

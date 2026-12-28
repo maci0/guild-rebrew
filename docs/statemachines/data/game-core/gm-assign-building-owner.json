@@ -234,8 +234,8 @@
         "pennant = placed && slot_is_dynasty"
       ],
       "calls": [
-        "d3_DestroyEntityWimpelNodes",
-        "d3_CreateEntityFlagPennant"
+        "sv_ClearBuildingFlags",
+        "sv_SetBuildingFlags"
       ],
       "doc": "The building's old pennant is always removed. A new pennant in the owner's colours is raised only for a placed building owned by a slot in state 5, 6 or 7 that is not the town entity (gm_CityEntity). The model approximates the state test with slot_is_dynasty and does not model the town entity test.",
       "src": "gm_AssignBuildingOwner:82"

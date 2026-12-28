@@ -140,7 +140,7 @@
       "id": "done",
       "label": "Returned",
       "kind": "final",
-      "doc": "d3_EndCameraAndUiMode."
+      "doc": "The dialog returned and the interior camera and UI mode ended."
     },
     {
       "id": "ignored",
@@ -296,7 +296,7 @@
       "to": "done",
       "event": "dialog-returns",
       "calls": [
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The request dialog returned. The interior camera and UI mode end.",
       "src": "d2_OpenMeisterbriefDialog:57"
@@ -306,7 +306,7 @@
       "to": "done",
       "event": "dialog-returns",
       "calls": [
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The request dialog returned. The interior camera and UI mode end.",
       "src": "d2_OpenMeisterbriefDialog:57"
@@ -316,7 +316,7 @@
       "to": "done",
       "event": "dialog-returns",
       "calls": [
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The production settings returned. The interior camera and UI mode end.",
       "src": "d2_OpenMeisterbriefDialog:57"
@@ -326,7 +326,7 @@
       "to": "done",
       "event": "dialog-returns",
       "calls": [
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The information screen returned. The interior camera and UI mode end.",
       "src": "d2_OpenMeisterbriefDialog:57"
@@ -336,7 +336,7 @@
       "to": "done",
       "event": "dialog-returns",
       "calls": [
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The pending notice returned. The interior camera and UI mode end.",
       "src": "d2_OpenMeisterbriefDialog:57"

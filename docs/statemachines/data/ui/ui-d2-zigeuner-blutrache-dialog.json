@@ -225,7 +225,7 @@
       "event": "rmb",
       "calls": [
         "d2_DestroyForm",
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "src": "d2_RunZigeunerBlutracheDialog:100",
       "doc": "The player right clicks to leave."
@@ -254,7 +254,7 @@
       "event": "ok",
       "calls": [
         "d2_DestroyForm",
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "src": "d2_RunZigeunerBlutracheDialog:146",
       "doc": "The player closes the confirmation and leaves the camp dialog."
@@ -265,7 +265,7 @@
       "event": "btn-cancel",
       "calls": [
         "d2_DestroyForm",
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "src": "d2_RunZigeunerBlutracheDialog:149",
       "doc": "The player cancels, so no Blutrache (blood feud) is started."

@@ -5,7 +5,7 @@
   "parent": "map-engine3d-camera",
   "subsystem": "engine3d",
   "kind": "fsm",
-  "summary": "The world camera is either under player control or flying along a scripted transform animation. d3_ActiveCameraAnimation and d3_CameraAnimating mark the flight; edge scrolling and new flights are refused while it runs. d3_EndCameraAndUiMode ends a camera focus mode and sends the camera back to its stored place.",
+  "summary": "The world camera is either under player control or flying along a scripted transform animation. d3_ActiveCameraAnimation and d3_CameraAnimating mark the flight; edge scrolling and new flights are refused while it runs. sv_ZoomOut ends a camera focus mode and sends the camera back to its stored place.",
   "stateVar": "d3_ActiveCameraAnimation, d3_CameraAnimating",
   "sources": [
     {
@@ -16,7 +16,7 @@
       "basis": "source"
     },
     {
-      "function": "d3_EndCameraAndUiMode",
+      "function": "sv_ZoomOut",
       "module": "GOLDTL",
       "va": "0x00532ef0",
       "status": "RELOC",
@@ -30,7 +30,7 @@
       "basis": "source"
     },
     {
-      "function": "d3_AnimateCameraToStoredTransform",
+      "function": "sv_SetStandardCamera",
       "module": "GOLDTL",
       "va": "0x0052d820",
       "status": "RELOC",
@@ -108,7 +108,7 @@
     },
     {
       "id": "end-ui-mode",
-      "label": "d3_EndCameraAndUiMode()",
+      "label": "sv_ZoomOut()",
       "doc": "A dialog or focus mode that moved the camera closes and gives the camera back."
     }
   ],
@@ -203,10 +203,10 @@
         "d3a_DeleteObject",
         "d3_SetObjectPosition",
         "d3_SetObjectAngle",
-        "sv_ResetSelectionState"
+        "sv_DeselectAllObjects"
       ],
       "doc": "The running flight was already heading for the stored place, so it is cut short: the track is freed, the camera is put exactly on the stored position and target rotation, and a selected item is deselected.",
-      "src": "d3_EndCameraAndUiMode:8"
+      "src": "sv_ZoomOut:8"
     },
     {
       "from": "animating",
@@ -216,41 +216,41 @@
         "d3a_DeleteObject"
       ],
       "doc": "A flight to some other place is cancelled where it is and both flags are cleared.",
-      "src": "d3_EndCameraAndUiMode:18"
+      "src": "sv_ZoomOut:18"
     },
     {
       "from": "free",
       "to": "return",
       "event": "end-ui-mode",
       "doc": "No flight was running; the function goes on to check whether the camera has to return.",
-      "src": "d3_EndCameraAndUiMode:22"
+      "src": "sv_ZoomOut:22"
     },
     {
       "from": "return",
       "to": "animating",
       "guard": "nested ? ui_owner : !at_stored",
       "calls": [
-        "d3_AnimateCameraToStoredTransform",
+        "sv_SetStandardCamera",
         "d3t_SetObjectDirect",
         "d3a_CreateObject",
-        "sv_ResetSelectionState"
+        "sv_DeselectAllObjects"
       ],
       "doc": "The camera flies back to the stored transform over d3_CameraAnimDuration. The scene object the camera was focused on gets its callback at +0x18c with code 3 and is forgotten, and a selected item is deselected. Inside a nested dialog loop this happens only when that loop owns the camera focus.",
-      "src": "d3_EndCameraAndUiMode:24"
+      "src": "sv_ZoomOut:24"
     },
     {
       "from": "return",
       "to": "free",
       "calls": [
-        "sv_ResetSelectionState"
+        "sv_DeselectAllObjects"
       ],
       "doc": "The camera is already at its stored place, or a nested loop that does not own the focus is closing. Only a selected item is deselected.",
-      "src": "d3_EndCameraAndUiMode:52"
+      "src": "sv_ZoomOut:52"
     }
   ],
   "notes": [
-    "d3t_SetObject and d3_AnimateCameraToStoredTransform both forward to d3t_SetObjectDirect (GOLDTL 0x00412b10, RELOC). It does not call StartObjectTransformAnimation but has the same steps: it returns 0 when d3_CameraAnimating is set and the object is the active camera (d3t_SetObjectDirect:22), turns the object at once to the wrapped target rotation when flag 8 is given (d3t_SetObjectDirect:75), records the camera target in d3_CameraTargetPos and d3_SavedCameraRotation, creates the two keyframe track, and for the active camera sets d3_CameraAnimating, d3_ActiveCameraAnimation and bit 0x08 of byte +0x2d of the track (d3t_SetObjectDirect:105-107).",
-    "The normal end of a flight is in d3t_Update (frees the track and clears both flags once track byte +0x2d has mask 0x20), modelled in d3-camera-animation together with d3t_CameraFly, StopCameraFlight and StopCameraFlight. Other code also clears both flags and is not modelled here: d3_FocusCameraOnEntity, d3_SnapCameraToEntity, d3_AnimateCameraToObject, d3_UpdateCameraAtScreenEdges, d2_UpdateBuildingCameraAndUi, cut_CleanupCutscene, ch_MoveCamera, gm_ShutdownGameRuntime and d2_RunParentProfessionSelection (found by grep).",
+    "d3t_SetObject and sv_SetStandardCamera both forward to d3t_SetObjectDirect (GOLDTL 0x00412b10, RELOC). It does not call StartObjectTransformAnimation but has the same steps: it returns 0 when d3_CameraAnimating is set and the object is the active camera (d3t_SetObjectDirect:22), turns the object at once to the wrapped target rotation when flag 8 is given (d3t_SetObjectDirect:75), records the camera target in d3_CameraTargetPos and d3_SavedCameraRotation, creates the two keyframe track, and for the active camera sets d3_CameraAnimating, d3_ActiveCameraAnimation and bit 0x08 of byte +0x2d of the track (d3t_SetObjectDirect:105-107).",
+    "The normal end of a flight is in d3t_Update (frees the track and clears both flags once track byte +0x2d has mask 0x20), modelled in d3-camera-animation together with d3t_CameraFly, StopCameraFlight and StopCameraFlight. Other code also clears both flags and is not modelled here: d3_FocusCameraOnEntity, d3_SnapCameraToEntity, d3_AnimateCameraToObject, d3_UpdateCameraAtScreenEdges, sv_GameInterface, cut_CleanupCutscene, ch_MoveCamera, gm_ShutdownGameRuntime and d2_RunParentProfessionSelection (found by grep).",
     "main_RunFrameLoop:328,361 also test d3_ActiveCameraAnimation before handling world clicks (seen by grep only)."
   ]
 }

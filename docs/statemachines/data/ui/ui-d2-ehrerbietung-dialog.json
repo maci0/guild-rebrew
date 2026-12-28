@@ -136,7 +136,7 @@
       "to": "refused",
       "guard": "!has_owner",
       "calls": [
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The building has no owner, so the action ends silently and the camera mode ends.",
       "src": "d2_RunEhrerbietungDialog:20"
@@ -165,7 +165,7 @@
       "to": "refused",
       "guard": "!target_picked",
       "calls": [
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The player picked nobody to pay homage to, so the dialog does not open.",
       "src": "d2_RunEhrerbietungDialog:37"

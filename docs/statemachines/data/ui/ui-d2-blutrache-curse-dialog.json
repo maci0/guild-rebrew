@@ -162,7 +162,7 @@
       "to": "closed",
       "guard": "!picked",
       "calls": [
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The player left the picker without a target. The camera returns to normal and nothing is ordered.",
       "src": "0x005e5b06"
@@ -239,7 +239,7 @@
       "guard": "close_requested",
       "calls": [
         "d2_DestroyForm",
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The dialog is removed and the camera returns to the fortune teller's room.",
       "src": "0x005e5e7d"

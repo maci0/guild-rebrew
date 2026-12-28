@@ -96,14 +96,14 @@ stateDiagram-v2
 | Hire manager offered |  | normal | The building has no manager and the book offers to hire one, showing the wage and profession (text 0x1a22). |  |
 | Fire manager offered |  | normal | The book offers to fire the employed manager by name (text 0x1a21). |  |
 | Worker selected |  | normal | A worker is selected and the book offers to dismiss that worker by name (text 0x413f). |  |
-| Closed |  | final | The staff book is closed. Radio group cleared, book closed with sv_CloseBook, tail jump to d3_EndCameraAndUiMode. |  |
+| Closed |  | final | The staff book is closed. Radio group cleared, book closed with sv_CloseBook, tail jump to sv_ZoomOut. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not running | enter |  | No action offered | The player opens the staff book of a workshop. Builds up to 12 worker rows (prototype bytes +0x231 plus +0x232), four per page on pages 2 to 4 of the book, and the manager gauge on page 1. | `close_requested = 0`<br>`bonus_paid = 0`<br>`hire_sent = 0`<br>`fire_sent = 0`<br>`worker_removed = 0` | `sv_OpenBook` `d2_UpdatePagedPanel` `io_SpielerName` `gm_FindBuildingOwner` `d2_AddElementToWindow` `d2_CreateRadioGroup` `d2_AddToRadioGroup` `d2_ShowTxt` `d2_CreateGauge` `d2_InitWorkerOverlaySlots` `d2_SetOverlayAnimation` | `0x005b88b0` |
-| 1 | any state | frame | `close_requested` | Closed | The book closes and the camera and UI return to the normal building view. |  | `d2_ClearRadioGroup` `sv_CloseBook` `d3_EndCameraAndUiMode` | `0x005b9948` |
+| 1 | any state | frame | `close_requested` | Closed | The book closes and the camera and UI return to the normal building view. |  | `d2_ClearRadioGroup` `sv_CloseBook` `sv_ZoomOut` | `0x005b9948` |
 | 2 | No action offered | right-click |  | No action offered | The player closes the staff book with the right mouse button; nothing is sent. | `close_requested = 1` |  | `0x005b8d50` |
 | 3 | No action offered | key-right |  | No action offered | The player leafs forward through the book with the right arrow key. |  | `sv_NextBookPage` | `0x005b8d85` |
 | 4 | No action offered | key-left |  | No action offered | The player leafs back through the book with the left arrow key. |  | `sv_PrevBookPage` | `0x005b8d97` |

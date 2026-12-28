@@ -61,7 +61,7 @@ stateDiagram-v2
 | 5 | Storage options open | btn-capacity | `!multi && capLevel < 3 && !capPending && money12800` | Yes/no box 0x113 | The player wants a larger storage and can afford it, so the price is put to a yes/no question. |  | `sv_CompareSpielerWaehrung` `io_sprintf` `sv_MessageBox` | `0x005be82b` |
 | 6 | Yes/no box 0x113 | answer | `yes && paid` | Storage options open | The player pays 0x3200 and the capacity upgrade (building action 0x13) is ordered. The button then shows the in progress text. | `capOrders++`<br>`capPending = 1` | `cm_RequestMoveCredits` `gm_GetEntityTableEntry` `cm_SendCopyEntityData` | `0x005be862` |
 | 7 | Yes/no box 0x113 | answer |  | Storage options open | The player declined or the payment failed. |  |  | `0x005be82b` |
-| 8 | Storage options open | rmb | `tutClose` | Dialog closed | The player right clicks to leave the storage, unless the tutorial currently forbids closing windows. |  | `d2_CanCloseWindowDuringTutorial` `d3_EndCameraAndUiMode` `d2_DestroyForm` `d2_DispatchTutorialInput` | `0x005beb6c` |
+| 8 | Storage options open | rmb | `tutClose` | Dialog closed | The player right clicks to leave the storage, unless the tutorial currently forbids closing windows. |  | `d2_CanCloseWindowDuringTutorial` `sv_ZoomOut` `d2_DestroyForm` `d2_DispatchTutorialInput` | `0x005beb6c` |
 
 ## Events
 

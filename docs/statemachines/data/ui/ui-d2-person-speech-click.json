@@ -8,7 +8,7 @@
   "summary": "A person the player clicks in the street says something: a hint about the job they are doing (crimes included), a comment on the state of the town, or a remark on a recent event. The function picks one text and hands it to the label above the character.",
   "sources": [
     {
-      "function": "d2_UpdateHoverTooltip",
+      "function": "sv_HandleCitizenComments",
       "module": "GOLDTL",
       "va": "0x00531d20",
       "basis": "source"

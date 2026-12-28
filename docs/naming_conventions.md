@@ -104,6 +104,11 @@ call `io_Text` to write to the active window. Gold retains those calls.
 `io_sprintf` formats into a caller-supplied buffer. Keep Gold-attested
 diagnostic spellings such as `txt_ParseRandomText`.
 
+Match archived `sv_` camera and HUD names by native call order and panel
+lookups. `sv_HandleRotation` keeps the mouse and camera transform calls,
+and `sv_HandleCursorAnis` keeps the `tp_TUER` and `contact_gate_` lookups.
+Keep renderer-specific declarations and Gold diagnostic literals.
+
 For history callbacks, use the native table slot and token to map Base
 context checks to `hchk_` and commands to `hexc_`. Preserve attested
 spellings such as `hchk_RndNPCEinwohner` and `hexc_Glaubenwechsel`.

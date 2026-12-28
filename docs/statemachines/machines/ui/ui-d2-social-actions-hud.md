@@ -46,7 +46,7 @@ stateDiagram-v2
 | 0 | Not running | enter |  | Menu loop | The old status texts are cleared and the three hotspots appear. | `opened = 0`<br>`ui_mode_ended = 0` | `d2_ClearStatusTextSlots` | `d2_RunSocialActionsHud:7` |
 | 1 | Menu loop | click-festgeben |  | Menu loop | The player invites this person to a feast; the invitation screen opens. | `opened = 1` | `d2_ShowFestInvitation` | `d2_RunSocialActionsHud:14` |
 | 2 | Menu loop | click-kampf |  | Menu loop | The Talente (talents) dialog opens on page 3 for this person, used here for the Kampf (fight) talents. The click itself starts no fight. | `opened = 2` | `d2_RunTalenteDialog` | `d2_RunSocialActionsHud:17` |
-| 3 | Menu loop | click-anschwaerzen |  | Menu loop | The player denounces this person; the Anschwaerzen dialog opens and the camera and UI mode ends afterwards. | `opened = 3`<br>`ui_mode_ended = 1` | `d2_ShowAnschwaerzenDialog` `d3_EndCameraAndUiMode` | `d2_RunSocialActionsHud:20` |
+| 3 | Menu loop | click-anschwaerzen |  | Menu loop | The player denounces this person; the Anschwaerzen dialog opens and the camera and UI mode ends afterwards. | `opened = 3`<br>`ui_mode_ended = 1` | `d2_ShowAnschwaerzenDialog` `sv_ZoomOut` | `d2_RunSocialActionsHud:20` |
 | 4 | Menu loop | loop-end |  | Closed | The player leaves the social actions. |  |  | `d2_RunSocialActionsHud:8` |
 
 ## Events
@@ -64,7 +64,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `opened` | output | int | 0 | 0 = none, 1 = d2_ShowFestInvitation, 2 = d2_RunTalenteDialog(entity, mode, 3), 3 = d2_ShowAnschwaerzenDialog | Last sub dialog started. |
-| `ui_mode_ended` | output | bool | 0 |  | d3_EndCameraAndUiMode ran after the Anschwaerzen dialog. |
+| `ui_mode_ended` | output | bool | 0 |  | sv_ZoomOut ran after the Anschwaerzen dialog. |
 
 ## Sources
 

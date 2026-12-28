@@ -265,7 +265,7 @@
       "event": "advance",
       "calls": [
         "d3_SetLightSet",
-        "d3_UpdateDaylightPhase",
+        "sv_SetLightByTime",
         "cut_RunCombatStartDialog"
       ],
       "src": "cut_RunCombatCutscene:57",

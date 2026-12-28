@@ -49,11 +49,11 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not open | enter |  | Owner or guest | The game looks up the Stammtisch (regulars' table) object of this room. |  | `gm_ff_Objekt` `he_StartHandlungSearch` | `d2_OpenStammtischDialog:5` |
-| 1 | Owner or guest | automatic | `!spot_found` | Back in the room | The room has no usable Stammtisch (regulars' table) right now. Only the camera mode is ended. |  | `d3_EndCameraAndUiMode` | `d2_OpenStammtischDialog:15` |
+| 1 | Owner or guest | automatic | `!spot_found` | Back in the room | The room has no usable Stammtisch (regulars' table) right now. Only the camera mode is ended. |  | `sv_ZoomOut` | `d2_OpenStammtischDialog:15` |
 | 2 | Owner or guest | automatic | `own_building` | Owner dialog | The player owns the tavern and gets the owner's dialog. |  | `d2_RunStammtischDialog` | `d2_OpenStammtischDialog:9` |
 | 3 | Owner or guest | automatic |  | Guest dialog | The player is a guest in a foreign tavern and gets the guest dialog. |  | `d2_RunPlayerStammtischDialog` | `d2_OpenStammtischDialog:12` |
-| 4 | Owner dialog | dialog-closed |  | Back in the room | The owner dialog closed. The camera returns to the room. |  | `d3_EndCameraAndUiMode` | `d2_OpenStammtischDialog:15` |
-| 5 | Guest dialog | dialog-closed |  | Back in the room | The guest dialog closed. The camera returns to the room. |  | `d3_EndCameraAndUiMode` | `d2_OpenStammtischDialog:15` |
+| 4 | Owner dialog | dialog-closed |  | Back in the room | The owner dialog closed. The camera returns to the room. |  | `sv_ZoomOut` | `d2_OpenStammtischDialog:15` |
+| 5 | Guest dialog | dialog-closed |  | Back in the room | The guest dialog closed. The camera returns to the room. |  | `sv_ZoomOut` | `d2_OpenStammtischDialog:15` |
 
 ## Events
 

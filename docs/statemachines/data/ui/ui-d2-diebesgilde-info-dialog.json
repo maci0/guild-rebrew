@@ -136,7 +136,7 @@
    "event": "right-click",
    "calls": [
     "d2_ClearRadioGroup",
-    "d3_EndCameraAndUiMode",
+    "sv_ZoomOut",
     "d2_DestroyForm"
    ],
    "doc": "The player right clicks, which dismisses the dialog.",
@@ -147,7 +147,7 @@
    "to": "closed",
    "event": "right-click",
    "calls": [
-    "d3_EndCameraAndUiMode",
+    "sv_ZoomOut",
     "d2_DestroyForm"
    ],
    "doc": "The player right clicks, which dismisses the dialog.",

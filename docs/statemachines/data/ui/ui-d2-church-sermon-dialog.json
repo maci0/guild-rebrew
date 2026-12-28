@@ -158,7 +158,7 @@
       "id": "closed",
       "label": "Closed",
       "kind": "final",
-      "doc": "d2_DestroyForm and d3_EndCameraAndUiMode."
+      "doc": "d2_DestroyForm and sv_ZoomOut."
     }
   ],
   "transitions": [

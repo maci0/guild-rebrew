@@ -157,7 +157,7 @@
         "d2_DestroyForm",
         "d2_RestoreHudAfterDialog",
         "sv_ClearObjectSelection",
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The frame loop sees the close request. The dialog is removed and control returns to the caller.",
       "src": "d2_OpenBlutracheDialog:67"

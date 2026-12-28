@@ -9,7 +9,7 @@
   "stateVar": "d2_InfoPanelSlotIconIds[0]",
   "sources": [
     {
-      "function": "d2_UpdateSelectionPanel",
+      "function": "sv_UpdateInfoForm",
       "module": "GOLDTL",
       "va": "0x0052ea30",
       "basis": "native"
@@ -69,13 +69,13 @@
   "events": [
     {
       "id": "refresh",
-      "label": "Building branch of d2_UpdateSelectionPanel()",
+      "label": "Building branch of sv_UpdateInfoForm()",
       "doc": "See ui-d2-selection-panel-refresh."
     },
     {
       "id": "cleared",
       "label": "Another branch or panel teardown",
-      "doc": "The person, Transporter and empty branches and d2_DestroySelectionPanel destroy all four slot icons."
+      "doc": "The person, Transporter and empty branches and sv_CloseInfoForm destroy all four slot icons."
     }
   ],
   "initial": "absent",

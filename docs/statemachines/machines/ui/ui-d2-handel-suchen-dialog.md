@@ -59,7 +59,7 @@ stateDiagram-v2
 | 4 | Anyone to send? | automatic | `marked > 0` | Waiting for command | The marked people acknowledge with a voice line and the order is sent. | `sent++` | `d3snd_PlayWorkerOrderVoice` `sv_ClearObjectSelection` `cm_SendCopyEntityData` | `0x0059f0e7` |
 | 5 | Anyone to send? | automatic |  | Three goods shown | Nobody is marked; a message box (text pointer 0x14ab324) says so. |  | `sv_MessageBox` | `0x0059f127` |
 | 6 | Waiting for command | command-done |  | Three goods shown | The order is registered and the dialog continues. |  | `cm_GetCommandResult` | `0x0059f115` |
-| 7 | Three goods shown | right-click |  | Closed | The player right clicks, which dismisses the dialog. |  | `sv_ClearObjectSelection` `d2_RestoreHudAfterDialog` `d2_DestroyForm` `d3_EndCameraAndUiMode` | `0x0059f13a` |
+| 7 | Three goods shown | right-click |  | Closed | The player right clicks, which dismisses the dialog. |  | `sv_ClearObjectSelection` `d2_RestoreHudAfterDialog` `d2_DestroyForm` `sv_ZoomOut` | `0x0059f13a` |
 
 ## Events
 

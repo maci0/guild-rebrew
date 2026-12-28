@@ -300,7 +300,7 @@
    "guard": "tutClose",
    "calls": [
     "d2_CanCloseWindowDuringTutorial",
-    "d3_EndCameraAndUiMode",
+    "sv_ZoomOut",
     "d2_DestroyForm",
     "d2_DispatchTutorialInput"
    ],

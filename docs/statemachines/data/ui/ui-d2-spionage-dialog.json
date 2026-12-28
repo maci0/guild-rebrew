@@ -142,7 +142,7 @@
       "id": "closed",
       "label": "Closed",
       "kind": "final",
-      "doc": "The spy dialog is gone; the caller learns whether a spy was hired. d2_DestroyForm and d3_EndCameraAndUiMode, returns ret."
+      "doc": "The spy dialog is gone; the caller learns whether a spy was hired. d2_DestroyForm and sv_ZoomOut, returns ret."
     },
     {
       "id": "rejected",
@@ -284,7 +284,7 @@
       "src": "0x005bf9ba",
       "calls": [
         "d2_DestroyForm",
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The dialog closes after an order, an abort or the loss of the target. An invalid target sets d2_DialogCloseRequested at 0x005bf995 in the frame, the next main_RunFrameLoop call returns 0."
     },

@@ -19082,7 +19082,7 @@
   {
     "va": 5323232,
     "size": 182,
-    "name": "fcn.005139e0"
+    "name": "sv_ExchangeLightSet"
   },
   {
     "va": 5323424,
@@ -19097,12 +19097,12 @@
   {
     "va": 5323632,
     "size": 768,
-    "name": "fcn.00513b70"
+    "name": "sv_SetLightByTime"
   },
   {
     "va": 5324400,
     "size": 266,
-    "name": "fcn.00513e70"
+    "name": "sv_InitCityCam"
   },
   {
     "va": 5324672,
@@ -19122,12 +19122,12 @@
   {
     "va": 5328256,
     "size": 2384,
-    "name": "fcn.00514d80"
+    "name": "sv_HandleRotation"
   },
   {
     "va": 5330640,
     "size": 512,
-    "name": "fcn.005156d0"
+    "name": "sv_HandleScrolling"
   },
   {
     "va": 5331152,
@@ -19156,12 +19156,12 @@
   {
     "va": 5333424,
     "size": 64,
-    "name": "fcn.005161b0"
+    "name": "sv_SetStandardCamera"
   },
   {
     "va": 5333488,
     "size": 263,
-    "name": "fcn.005161f0"
+    "name": "sv_CreateFlag"
   },
   {
     "va": 5333760,
@@ -19171,12 +19171,12 @@
   {
     "va": 5333856,
     "size": 160,
-    "name": "fcn.00516360"
+    "name": "sv_SetBuildingFlags"
   },
   {
     "va": 5334016,
     "size": 243,
-    "name": "fcn.00516400"
+    "name": "sv_ChangeWappen"
   },
   {
     "va": 5334272,
@@ -19191,12 +19191,12 @@
   {
     "va": 5334800,
     "size": 195,
-    "name": "fcn.00516710"
+    "name": "sv_ClearBuildingFlags"
   },
   {
     "va": 5335008,
     "size": 142,
-    "name": "fcn.005167e0"
+    "name": "sv_SetAllBuildingFlags"
   },
   {
     "va": 5335152,
@@ -19206,52 +19206,52 @@
   {
     "va": 5335248,
     "size": 784,
-    "name": "fcn.005168d0"
+    "name": "sv_InfopanelGebaeude"
   },
   {
     "va": 5336032,
     "size": 505,
-    "name": "fcn.00516be0"
+    "name": "sv_InfopanelObjekte"
   },
   {
     "va": 5336544,
     "size": 322,
-    "name": "fcn.00516de0"
+    "name": "sv_InfopanelTransporter"
   },
   {
     "va": 5336880,
     "size": 528,
-    "name": "fcn.00516f30"
+    "name": "sv_InfopanelStandard"
   },
   {
     "va": 5337408,
     "size": 640,
-    "name": "fcn.00517140"
+    "name": "sv_InfopanelPersonen"
   },
   {
     "va": 5338048,
     "size": 3296,
-    "name": "fcn.005173c0"
+    "name": "sv_UpdateInfoForm"
   },
   {
     "va": 5341344,
     "size": 130,
-    "name": "fcn.005180a0"
+    "name": "sv_CloseInfoForm"
   },
   {
     "va": 5341488,
     "size": 1584,
-    "name": "fcn.00518130"
+    "name": "sv_HandleInfoForm"
   },
   {
     "va": 5343072,
     "size": 1840,
-    "name": "fcn.00518760"
+    "name": "sv_HandleCursorAnis"
   },
   {
     "va": 5344912,
     "size": 135,
-    "name": "fcn.00518e90"
+    "name": "sv_DeselectAllObjects"
   },
   {
     "va": 5345056,
@@ -19286,7 +19286,7 @@
   {
     "va": 5346784,
     "size": 1646,
-    "name": "fcn.005195e0"
+    "name": "sv_HandleScripts"
   },
   {
     "va": 5348432,
@@ -19321,7 +19321,7 @@
   {
     "va": 5351072,
     "size": 2352,
-    "name": "fcn.0051a6a0"
+    "name": "sv_HandleCitizenComments"
   },
   {
     "va": 5353424,
@@ -19360,12 +19360,12 @@
   {
     "va": 5355488,
     "size": 409,
-    "name": "fcn.0051b7e0"
+    "name": "sv_ZoomOut"
   },
   {
     "va": 5355904,
     "size": 1808,
-    "name": "fcn.0051b980"
+    "name": "sv_GameInterface"
   },
   {
     "va": 5357712,

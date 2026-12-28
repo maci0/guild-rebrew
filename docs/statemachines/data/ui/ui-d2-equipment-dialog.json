@@ -269,7 +269,7 @@
       "event": "right-click",
       "calls": [
         "d2_DestroyForm",
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "With nothing ticked the right click closes the dialog.",
       "src": "d2_RunEquipmentDialog:231"

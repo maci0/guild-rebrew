@@ -8,7 +8,7 @@
   "summary": "Routes the per frame content refresh of the open info panel by selection: a building, a person or a Transporter (cart). Each branch rewrites the panel text and owns the four slot icon elements.",
   "sources": [
     {
-      "function": "d2_UpdateSelectionPanel",
+      "function": "sv_UpdateInfoForm",
       "module": "GOLDTL",
       "va": "0x0052ea30",
       "basis": "native"
@@ -66,8 +66,8 @@
   "events": [
     {
       "id": "refresh",
-      "label": "d2_UpdateSelectionPanel()",
-      "doc": "Called by d2_UpdateSelectionPanels each frame and after each opener."
+      "label": "sv_UpdateInfoForm()",
+      "doc": "Called by sv_HandleInfoForm each frame and after each opener."
     }
   ],
   "initial": "no-form",

@@ -5415,7 +5415,7 @@ void d3_SetupInteriorScene(Player_d3_SetupInteriorScene* p, void* unit)
 	d3_UpdateSceneDetailLevel((char*) d3_CurrentFloor, 0);
 	d3_UpdateTerrainSeasonTextures();
 	d3_PrecacheTextures(0);
-	d3_ApplySceneLightingPreset();
+	sv_ExchangeLightSet();
 }
 
 #if defined(REBREW_GOLD)
@@ -5602,12 +5602,12 @@ void d3_ResetWorldSceneState(void)
 	);
 	if (view != 0 && view->zoom != -1.0f) {
 		d3_SetObjectPosition((char*) ((Camera*) d3_ActiveCamera), (float*) view->pos);
-		d3_SetCameraHeightFraction(view->zoom);
+		sv_InitCityCam(view->zoom);
 		((Camera*) d3_ActiveCamera)->angle = view->angle;
 		d3_SetObjectAngle((char*) ((Camera*) d3_ActiveCamera), (float*) ((Camera*) d3_ActiveCamera)->pos);
 	}
 	else {
-		d3_SetCameraHeightFraction(0.33f);
+		sv_InitCityCam(0.33f);
 	}
 	for (i = 0; i < 768; i++) {
 		if (((Entity_d3_ResetWorldSceneState*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].obj != 0 &&
@@ -5676,7 +5676,7 @@ void d3_ResetWorldSceneState(void)
 	d3_FloorFogClampEnabled = 1;
 	evt_ActiveContextId = 0;
 	d3_FogDistanceScale = 1.0f - (unsigned char) (*(int*) (&io_GameOptions.d3_FogDensitySetting)) * 0.01f;
-	d3_UpdateDaylightPhase(&(*(char*) &gm_ClockTimestampNow));
+	sv_SetLightByTime(&(*(char*) &gm_ClockTimestampNow));
 	if (d3_SceneContextSwitched != 0) {
 		d3_PrecacheTextures(0);
 	}

@@ -2679,7 +2679,7 @@ int d3_LoadSceneAndTerrain(void* stream);
 void d3_RebuildWorldScene(void);
 void d3_ClearAllSceneContexts(void);
 unsigned int ls_LoadStatsAndCrimeGrid(unsigned int stream);
-void d3_RefreshBuildingPennants(void);
+void sv_SetAllBuildingFlags(void);
 void d3_ResetWorldSceneState(void);
 void d3_UpdateSceneDetailLevel(char* scene, unsigned char force);
 
@@ -2865,7 +2865,7 @@ int ls_LoadGame(char* savegamePath)
 		return 0;
 	}
 	vfs_fclose(stream);
-	d3_RefreshBuildingPennants();
+	sv_SetAllBuildingFlags();
 	d3_RebuildWorldScene();
 	d3_ResetWorldSceneState();
 	d3_UpdateSceneDetailLevel((char*) d3_CurrentFloor, 1);

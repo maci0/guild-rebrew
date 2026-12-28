@@ -1093,7 +1093,7 @@
       ],
       "calls": [
         "vfs_fclose",
-        "d3_RefreshBuildingPennants",
+        "sv_SetAllBuildingFlags",
         "d3_RebuildWorldScene",
         "d3_ResetWorldSceneState",
         "d3_UpdateSceneDetailLevel"
@@ -1122,7 +1122,7 @@
       "calls": [
         "ls_LoadRoutePoints",
         "vfs_fclose",
-        "d3_RefreshBuildingPennants",
+        "sv_SetAllBuildingFlags",
         "d3_RebuildWorldScene",
         "d3_ResetWorldSceneState",
         "d3_UpdateSceneDetailLevel"

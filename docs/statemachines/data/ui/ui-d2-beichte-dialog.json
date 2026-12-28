@@ -203,7 +203,7 @@
       "to": "closed",
       "guard": "close_requested",
       "calls": [
-        "d3_EndCameraAndUiMode",
+        "sv_ZoomOut",
         "d2_DestroyForm"
       ],
       "doc": "The frame loop sees the close request. The dialog is removed and control returns to the caller.",
@@ -214,7 +214,7 @@
       "to": "closed",
       "guard": "close_requested",
       "calls": [
-        "d3_EndCameraAndUiMode",
+        "sv_ZoomOut",
         "d2_DestroyForm"
       ],
       "doc": "The frame loop sees the close request. The dialog is removed and control returns to the caller.",

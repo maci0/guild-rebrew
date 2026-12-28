@@ -141,7 +141,7 @@
       "event": "picker-closed",
       "calls": [
         "d2_RestoreHudAfterDialog",
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The HUD is restored and camera and UI mode end.",
       "src": "d2_StartEntfuehrungDialog:37"

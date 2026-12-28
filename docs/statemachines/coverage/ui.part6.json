@@ -213,7 +213,7 @@
     "machine": "ui-d2-animation-slot"
   },
   {
-    "functions": ["d2_UpdateBuildingCameraAndUi"],
+    "functions": ["sv_GameInterface"],
     "verdict": "machine",
     "machine": "ui-d2-building-view-right-click"
   },
@@ -266,7 +266,7 @@
     "reason": "GOLD build of d2_UpdateActionPopupFocus."
   },
   {
-    "functions": ["d2_UpdateHoverTooltip"],
+    "functions": ["sv_HandleCitizenComments"],
     "verdict": "machine",
     "machine": "ui-d2-person-speech-click"
   },
@@ -375,13 +375,13 @@
     "reason": "Starts and continues the spin drag (d2_ActiveDragState)."
   },
   {
-    "functions": ["d2_UpdateSelectionPanel"],
+    "functions": ["sv_UpdateInfoForm"],
     "verdict": "machine",
     "machine": "ui-d2-selection-panel-refresh",
     "reason": "Native evidence, GOLDTL 0x0052ea30. Also primary source of ui-d2-building-panel-work-icon."
   },
   {
-    "functions": ["d2_UpdateSelectionPanels"],
+    "functions": ["sv_HandleInfoForm"],
     "verdict": "machine",
     "machine": "ui-d2-selection-info-panel",
     "reason": "Native evidence, GOLDTL 0x0052f7b0. Also primary source of ui-d2-selection-panel-buttons."

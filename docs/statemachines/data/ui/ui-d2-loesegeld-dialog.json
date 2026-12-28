@@ -150,7 +150,7 @@
       "id": "closed",
       "label": "Closed",
       "kind": "final",
-      "doc": "The ransom dialog is gone and the camera returns to normal play. d3_EndCameraAndUiMode then d2_DestroyForm."
+      "doc": "The ransom dialog is gone and the camera returns to normal play. sv_ZoomOut then d2_DestroyForm."
     },
     {
       "id": "rejected",
@@ -308,7 +308,7 @@
       "guard": "close_requested",
       "src": "d2_RunLoesegeldDialog:122",
       "calls": [
-        "d3_EndCameraAndUiMode",
+        "sv_ZoomOut",
         "d2_DestroyForm"
       ],
       "doc": "The frame loop sees the close request and ends. The form is removed and the player is back in the game view."

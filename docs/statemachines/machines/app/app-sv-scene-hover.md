@@ -1,4 +1,4 @@
-# Scene hover target and cursor (sv_UpdateSceneHover)
+# Scene hover target and cursor (sv_HandleCursorAnis)
 
 Generated from [`data/app/app-sv-scene-hover.json`](../../data/app/app-sv-scene-hover.json). Do not edit.
 
@@ -14,7 +14,7 @@ Each frame the object under the mouse in the 3D view is found and classified by 
 
 Reviewed: a second reader compared every transition with the code.
 
-![Scene hover target and cursor (sv_UpdateSceneHover)](../../svg/app/app-sv-scene-hover.svg)
+![Scene hover target and cursor (sv_HandleCursorAnis)](../../svg/app/app-sv-scene-hover.svg)
 
 ```mermaid
 stateDiagram-v2
@@ -75,7 +75,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `frame` | sv_UpdateSceneHover() | The frame loop updates the hover target once per frame from the current mouse position. |
+| `frame` | sv_HandleCursorAnis() | The frame loop updates the hover target once per frame from the current mouse position. |
 
 ## Variables
 
@@ -94,11 +94,11 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `sv_UpdateSceneHover` | C source | EXACT | GOLDTL `0x0052fde0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `sv_HandleCursorAnis` | C source | EXACT | GOLDTL `0x0052fde0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 
 ## Sub-machines
 
-- [Interior hotspot status text slots](../ui/ui-d2-status-text-hotspot-cache.md): d2_StatusTextObjectCache holds 32 slots of 0xc8 bytes, each binding a named 3D scene object of a building interior to a hover text and a cursor shape. RegisterStatusText fills a slot and makes the object pickable, sv_UpdateSceneHover shows the slot's text and cursor while the mouse is over the object, d2_DrawBuildingUpgradeLabels draws the text above it, and d2_ClearStatusTextSlots or d3_ClearSceneObjectCache empties all slots when an interior menu closes. The model follows one slot.
+- [Interior hotspot status text slots](../ui/ui-d2-status-text-hotspot-cache.md): d2_StatusTextObjectCache holds 32 slots of 0xc8 bytes, each binding a named 3D scene object of a building interior to a hover text and a cursor shape. RegisterStatusText fills a slot and makes the object pickable, sv_HandleCursorAnis shows the slot's text and cursor while the mouse is over the object, d2_DrawBuildingUpgradeLabels draws the text above it, and d2_ClearStatusTextSlots or d3_ClearSceneObjectCache empties all slots when an interior menu closes. The model follows one slot.
 
 ## Notes
 

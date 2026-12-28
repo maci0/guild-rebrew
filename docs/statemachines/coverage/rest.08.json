@@ -392,7 +392,7 @@
     "reason": "Bestechung (bribery) dialog for the building picked by d2_SelectBriberyTarget: refuses while the target has an action 0x62 or the robber camp's capacity is used up, otherwise on confirm sends a 0x40 command with up to eight selected own units."
   },
   {
-    "functions": ["d2_ShowBuildingInfoPanel"],
+    "functions": ["sv_InfopanelGebaeude"],
     "verdict": "part-of",
     "machine": "ui-d2-info-panel-open",
     "reason": "Fills the HUD info panel slot with form panel_infopanel_gebaeude only while d2_InfoPanelFormId is -1 (native 0x0052df40 tests the same), adding the building icon, mood gauge, owner or visitor button and a transport button for trade buildings."
@@ -497,7 +497,7 @@
     "reason": "Arbeiter ausweisen (expel workers) privilege dialog for an office holder: returns 0x20 for non persons and 0x40 without an office slot; confirm sends the office command with hour code 3 (0xff after hour 13) and returns 0x90, cancel returns 0x22."
   },
   {
-    "functions": ["d2_ShowGebaeudeItemInfoPanel"],
+    "functions": ["sv_InfopanelObjekte"],
     "verdict": "part-of",
     "machine": "ui-d2-info-panel-open",
     "reason": "Fills the empty HUD info panel slot (d2_InfoPanelFormId -1) for a building item, skipping item types 0x92..0x97 and 0x2db, with the item name and icon and, for item kinds 2 and 6 inside a building, the use and picker buttons depending on ownership."

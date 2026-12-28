@@ -41,7 +41,7 @@ stateDiagram-v2
 | Not running |  | initial | The dialog is not on screen and the function has not been called. |  |
 | Build list |  | choice | The game groups the evidence (Beweise) the player holds by accused person. gm_CollectEntityCrimesByGroup fills ids and two counters per group. Each found record gets a card at y = 10 + i * 0x69 and a right aligned text "%i (%i) %s". |  |
 | Dialog loop |  | normal | The player sees one card per accused person with the amount of evidence, and can open the details of any of them. Form privillegien\Beweise_Sichten with scroll buttons, frame mask 0x657c7. |  |
-| Closed |  | final | The evidence list is gone and the camera and interface return to normal play. d2_DestroyForm and d3_EndCameraAndUiMode. |  |
+| Closed |  | final | The evidence list is gone and the camera and interface return to normal play. d2_DestroyForm and sv_ZoomOut. |  |
 
 ## Transitions
 
@@ -53,7 +53,7 @@ stateDiagram-v2
 | 3 | Dialog loop | right-click |  | Dialog loop | The player closes the list with the right mouse button. | `close_requested = 1` |  | `d2_RunOwnBeweiseSichtenDialog:78` |
 | 4 | Dialog loop | press | `card > -1 && card < count` | Dialog loop | The player presses a person card and the detailed evidence against that person opens. | `details_for = card` | `d2_ShowBeweiseDetails` | `d2_RunOwnBeweiseSichtenDialog:90` |
 | 5 | Dialog loop | press |  | Dialog loop | The player pressed something other than a person card, for example a scroll button; no details open. The pressed element is not a card. |  |  | `d2_RunOwnBeweiseSichtenDialog:83` |
-| 6 | Dialog loop | frame | `close_requested` | Closed | The player asked to close, so the list window is removed. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunOwnBeweiseSichtenDialog:97` |
+| 6 | Dialog loop | frame | `close_requested` | Closed | The player asked to close, so the list window is removed. |  | `d2_DestroyForm` `sv_ZoomOut` | `d2_RunOwnBeweiseSichtenDialog:97` |
 | 7 | Dialog loop | frame |  | Dialog loop | Nothing closed the list this frame; it stays on screen. |  |  | `d2_RunOwnBeweiseSichtenDialog:97` |
 
 ## Events

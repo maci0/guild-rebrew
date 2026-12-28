@@ -65,7 +65,7 @@ stateDiagram-v2
 | 1 Prepared, no target | `1` | normal | Text 0x19a0 and the choose target button. |  |
 | 2 Target chosen | `2` | normal | Text 0x198e with two random phrase indexes and the person card of the target. Withdraw button. |  |
 | 3 Object lost | `3` | choice | The sermon object is gone or the church no longer belongs to the local player, so the dialog has nothing left to show. Set at refresh; the same frame requests the close. |  |
-| Closed |  | final | d2_DestroyForm and d3_EndCameraAndUiMode. |  |
+| Closed |  | final | d2_DestroyForm and sv_ZoomOut. |  |
 
 ## Transitions
 

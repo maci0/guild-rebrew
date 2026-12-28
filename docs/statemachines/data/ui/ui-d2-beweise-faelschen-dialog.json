@@ -217,14 +217,14 @@
       "guard": "close_requested",
       "calls": [
         "d2_DestroyForm",
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The dialog is removed and the camera returns to the cabinet room.",
       "src": "d2_RunBeweiseFaelschenDialog:167"
     }
   ],
   "notes": [
-    "The early return without a target does not call d3_EndCameraAndUiMode (d2_RunBeweiseFaelschenDialog:27).",
+    "The early return without a target does not call sv_ZoomOut (d2_RunBeweiseFaelschenDialog:27).",
     "A failed check leaves the dialog open. The checks show their own message boxes: sv_CompareSpielerWaehrung text 0x75, sv_CompareSpielerAps text 0x74, he_HasNoActiveAssassinAction he_AssassinActionActiveMessage.",
     "The target picker state links to ui-d2-target-picker, which keeps its own parent."
   ]

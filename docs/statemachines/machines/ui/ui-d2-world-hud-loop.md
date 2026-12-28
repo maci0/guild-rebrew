@@ -48,7 +48,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Setup |  | initial | Resets the world scene, rebuilds floor geometry if dirty, saves mouse bounds. With client mode bit 4 it may open d2_ChooseWappen; with bit 1 on turn tick 1 it snaps the camera to the first own building that is not the residence. |  |
-| Town view frame loop |  | normal | Loop flags 0x67fff. Calls lc_PlayerInJail while the jail byte is positive, d3_UpdateCameraController, d3_HandleCameraLevelKey and d2_HandleMarketSquareObjects each frame. | [World HUD chimney smoke phase](ui-d2-world-hud-smoke-phase.md) |
+| Town view frame loop |  | normal | Loop flags 0x67fff. Calls lc_PlayerInJail while the jail byte is positive, sv_HandleScrolling, d3_HandleCameraLevelKey and d2_HandleMarketSquareObjects each frame. | [World HUD chimney smoke phase](ui-d2-world-hud-smoke-phase.md) |
 | In d2_ShowBuildingMenu |  | normal | The player is choosing a building to construct. | [Building menu (construct a new building)](ui-d2-building-menu.md) |
 | In d2_EnterGebaeudeInterior |  | normal | Building interior screen. |  |
 | In gm_RunGebaeudeVisit |  | normal | Visit of a building without an own interior HUD. |  |
@@ -72,7 +72,7 @@ stateDiagram-v2
 | 11 | Town view frame loop | dbl-click |  | Town view frame loop | Needs the right button up and no active camera animation. |  | `d3_FocusCameraOnEntity` | `d2_RunWorldHudLoop:130` |
 | 12 | In d2_EnterGebaeudeInterior | returned |  | Town view frame loop | The player has left the building interior. |  |  | `d2_RunWorldHudLoop:192` |
 | 13 | In gm_RunGebaeudeVisit | returned |  | Town view frame loop | The building visit has ended. |  |  | `d2_RunWorldHudLoop:192` |
-| 14 | Town view frame loop | exit |  | Teardown | The town view frame loop reports that it is finished; this function does not show why. | `inHud = 0` | `snd_StopMarketAmbient` `d2_SetMouseTooltip` `d2_ShowStatusBanner` `sv_ResetSelectionState` `ctr_SetMouse` `main_RunFrameLoop` | `d2_RunWorldHudLoop:194` |
+| 14 | Town view frame loop | exit |  | Teardown | The town view frame loop reports that it is finished; this function does not show why. | `inHud = 0` | `snd_StopMarketAmbient` `d2_SetMouseTooltip` `d2_ShowStatusBanner` `sv_DeselectAllObjects` `ctr_SetMouse` `main_RunFrameLoop` | `d2_RunWorldHudLoop:194` |
 
 ## Events
 

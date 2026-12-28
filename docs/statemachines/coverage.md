@@ -44,7 +44,7 @@ game behaviour.
 | [commands](machines/commands/README.md) | 46 | 374 | 835 | 8 | 287 | 100.0% | 283 | 4 | 0 | 0 | 0 | 0 |
 | [crafts](machines/crafts/README.md) | 16 | 76 | 239 | 5 | 121 | 100.0% | 107 | 1 | 0 | 1 | 12 | 0 |
 | [cutscenes](machines/cutscenes/README.md) | 47 | 289 | 482 | 10 | 48 | 100.0% | 18 | 27 | 0 | 3 | 0 | 0 |
-| [engine3d](machines/engine3d/README.md) | 160 | 636 | 1361 | 65 | 859 | 100.0% | 203 | 339 | 0 | 16 | 301 | 0 |
+| [engine3d](machines/engine3d/README.md) | 160 | 636 | 1361 | 65 | 846 | 100.0% | 198 | 332 | 0 | 16 | 300 | 0 |
 | [events](machines/events/README.md) | 21 | 143 | 300 | 8 | 23 | 100.0% | 2 | 18 | 0 | 2 | 1 | 0 |
 | [game-core](machines/game-core/README.md) | 32 | 209 | 365 | 9 | 389 | 100.0% | 324 | 34 | 0 | 13 | 18 | 0 |
 | [game-rules](machines/game-rules/README.md) | 87 | 552 | 1419 | 27 | 227 | 100.0% | 39 | 158 | 0 | 10 | 20 | 0 |
@@ -55,5 +55,5 @@ game behaviour.
 | [plants](machines/plants/README.md) | 5 | 24 | 45 | 1 | 73 | 100.0% | 18 | 43 | 0 | 1 | 11 | 0 |
 | [runtime](machines/runtime/README.md) | 43 | 198 | 580 | 14 | 804 | 100.0% | 260 | 293 | 0 | 7 | 244 | 0 |
 | [server](machines/server/README.md) | 21 | 126 | 234 | 0 | 18 | 100.0% | 18 | 0 | 0 | 0 | 0 | 0 |
-| [ui](machines/ui/README.md) | 441 | 2235 | 4525 | 105 | 1145 | 100.0% | 462 | 425 | 0 | 29 | 229 | 0 |
-| unassigned | 0 | 0 | 0 | 0 | 1340 | 100.0% | 430 | 727 | 0 | 22 | 161 | 0 |
+| [ui](machines/ui/README.md) | 441 | 2235 | 4525 | 105 | 1135 | 100.0% | 457 | 420 | 0 | 29 | 229 | 0 |
+| unassigned | 0 | 0 | 0 | 0 | 1363 | 100.0% | 440 | 739 | 0 | 22 | 162 | 0 |

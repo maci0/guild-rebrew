@@ -4075,7 +4075,7 @@ void d2_RunAmtCandidatesDialog(int office);
 void d2_RunAmtCandidatesMenu(void)
 {
 	d2_RunAmtChamberMenu((void*) d2_RunAmtCandidatesDialog, (int) txt_TextTable.txt_TextEntries[140], 1);
-	d3_EndCameraAndUiMode();
+	sv_ZoomOut();
 }
 
 /* --- d2_RunAmtChamberMenu.c --- */
@@ -4181,7 +4181,7 @@ void d2_RunAmtChamberMenu(void*, int, int);
 void d2_OpenTagesordnungDialog(void)
 {
 	d2_RunAmtChamberMenu((void*) d2_RunTagesordnungDialog, (int) txt_TextTable.txt_TextEntries[5020], 1);
-	d3_EndCameraAndUiMode();
+	sv_ZoomOut();
 }
 
 /* --- d2_RunTagesordnungDialog.c --- */
@@ -4588,7 +4588,7 @@ void d2_RunGesetzbuchDialog(int cmd)
 		}
 	} while (main_RunFrameLoop((int) d2_RunGesetzbuchDialog, 0x677c7) != 0);
 	sv_CloseBook(w);
-	d3_EndCameraAndUiMode();
+	sv_ZoomOut();
 }
 
 /* --- d2_RunGesetzbuchInfoDialog.c --- */
@@ -5457,7 +5457,7 @@ void d2_OpenMeisterbriefDialog(unsigned char* obj)
 		((void (*)(unsigned char*)) d2_ShowMeisterbriefPendingDialog)(obj);
 		break;
 	}
-	d3_EndCameraAndUiMode();
+	sv_ZoomOut();
 }
 
 /* --- gm_MatchesTargetFilter.c --- */

@@ -131,7 +131,7 @@
       "id": "closed",
       "label": "Closed",
       "kind": "final",
-      "doc": "The dialog is gone and the camera returns to normal play. d2_DestroyForm and d3_EndCameraAndUiMode."
+      "doc": "The dialog is gone and the camera returns to normal play. d2_DestroyForm and sv_ZoomOut."
     }
   ],
   "transitions": [
@@ -271,7 +271,7 @@
       "src": "d2_RunMeisterpruefungDialog:105",
       "calls": [
         "d2_DestroyForm",
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The frame loop sees the close request and ends. The form is removed and the player is back in the game view."
     },

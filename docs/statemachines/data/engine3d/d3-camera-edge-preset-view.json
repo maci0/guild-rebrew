@@ -88,7 +88,7 @@
     {
       "id": "reset",
       "label": "Indices reset",
-      "doc": "gm_ChangeBuildingRoom, gm_RunGebaeudeVisit, d2_EnterGebaeudeInterior, d2_EnterObjektInterior and d2_UpdateBuildingCameraAndUi write 0 to both indices."
+      "doc": "gm_ChangeBuildingRoom, gm_RunGebaeudeVisit, d2_EnterGebaeudeInterior, d2_EnterObjektInterior and sv_GameInterface write 0 to both indices."
     }
   ],
   "initial": "center",

@@ -225,7 +225,7 @@
       "id": "closed",
       "label": "Closed",
       "kind": "final",
-      "doc": "The staff book is closed. Radio group cleared, book closed with sv_CloseBook, tail jump to d3_EndCameraAndUiMode."
+      "doc": "The staff book is closed. Radio group cleared, book closed with sv_CloseBook, tail jump to sv_ZoomOut."
     }
   ],
   "transitions": [
@@ -265,7 +265,7 @@
       "calls": [
         "d2_ClearRadioGroup",
         "sv_CloseBook",
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The book closes and the camera and UI return to the normal building view."
     },

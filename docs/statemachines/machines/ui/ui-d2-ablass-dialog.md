@@ -58,8 +58,8 @@ stateDiagram-v2
 | 4 | Open with buy button | right-click |  | Open with buy button | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_RunAblassDialog:56` |
 | 5 | Open, nothing to absolve | right-click |  | Open, nothing to absolve | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_RunAblassDialog:56` |
 | 6 | Open with buy button | automatic | `close_requested && bought` | Kirche top five screen | The indulgence was bought. The dialog is replaced by the church's top five donor screen. |  | `d2_DestroyForm` `d2_ShowKircheTop5` | `d2_RunAblassDialog:105` |
-| 7 | Open with buy button | automatic | `close_requested` | Closed | The player left without buying. The dialog disappears and the camera returns to the church interior. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunAblassDialog:109` |
-| 8 | Open, nothing to absolve | automatic | `close_requested` | Closed | The player dismissed the text. The dialog disappears and the camera returns to the church interior. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunAblassDialog:109` |
+| 7 | Open with buy button | automatic | `close_requested` | Closed | The player left without buying. The dialog disappears and the camera returns to the church interior. |  | `d2_DestroyForm` `sv_ZoomOut` | `d2_RunAblassDialog:109` |
+| 8 | Open, nothing to absolve | automatic | `close_requested` | Closed | The player dismissed the text. The dialog disappears and the camera returns to the church interior. |  | `d2_DestroyForm` `sv_ZoomOut` | `d2_RunAblassDialog:109` |
 
 ## Events
 

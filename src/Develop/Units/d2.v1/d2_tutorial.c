@@ -445,7 +445,7 @@ int d2_StepTutorialStateMachine(void)
 			d2_HideTutorialHint();
 		}
 		if (((unsigned int) gm_GameTicks) > *(int*) (d2_TutorialState[6] + 0x44) + d2_TutorialState[3]) {
-			d3_EndCameraAndUiMode();
+			sv_ZoomOut();
 			d2_DialogCloseRequested = main_FrameLoopDepth - main_BaseFrameLoopDepth;
 			d2_TutorialState[0] = 0xb;
 			d2_TutorialState[1] = 0xb;
@@ -477,7 +477,7 @@ int d2_StepTutorialStateMachine(void)
 			d2_HideTutorialHint();
 		}
 		if (((unsigned int) gm_GameTicks) > *(int*) (d2_TutorialState[6] + 0x30) + d2_TutorialState[3]) {
-			d3_EndCameraAndUiMode();
+			sv_ZoomOut();
 			d2_DialogCloseRequested = main_FrameLoopDepth - main_BaseFrameLoopDepth;
 			d2_TutorialState[0] = 0xc;
 			d2_TutorialState[1] = 0xc;

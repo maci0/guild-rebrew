@@ -37,7 +37,7 @@ stateDiagram-v2
 | Not open |  | initial | The function has not been called yet, so nothing of it is on screen. |  |
 | Rows pending |  | normal | The refresh flag (esi) starts at 1. Form locations\geldleihe\geldleihe_kreditaufnehmen is loaded. |  |
 | Rows shown |  | normal | Refresh flag is 0. Each row shows texts 0x18e0, 0x18e1 and 0x18e2 of one loan. |  |
-| Closed |  | final | d2_DestroyForm, then d3_EndCameraAndUiMode. |  |
+| Closed |  | final | d2_DestroyForm, then sv_ZoomOut. |  |
 
 ## Transitions
 
@@ -45,8 +45,8 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not open | open |  | Rows pending | The game calls the function, which starts this dialog. |  | `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetOverlayAnimation` | `0x005a4993` |
 | 1 | Rows pending | frame |  | Rows shown | The first frame fills the list with the borrower's running loans. | `rows = loans` | `d2_CloseWindow` `d2_DestroyElement` `he_GetActiveKrediteByBorrower` `d2_AddElementToWindow` `d2_CreateChildWindow` | `0x005a4a19` |
-| 2 | Rows shown | right-click |  | Closed | The player right clicks, which dismisses the dialog. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `0x005a4b65` |
-| 3 | Rows pending | right-click |  | Closed | The player right clicks during the first frame. The rows are still built, then the close request ends the loop at the next frame. | `rows = loans` | `he_GetActiveKrediteByBorrower` `d2_AddElementToWindow` `d2_CreateChildWindow` `d2_DestroyForm` `d3_EndCameraAndUiMode` | `0x005a4b65` |
+| 2 | Rows shown | right-click |  | Closed | The player right clicks, which dismisses the dialog. |  | `d2_DestroyForm` `sv_ZoomOut` | `0x005a4b65` |
+| 3 | Rows pending | right-click |  | Closed | The player right clicks during the first frame. The rows are still built, then the close request ends the loop at the next frame. | `rows = loans` | `he_GetActiveKrediteByBorrower` `d2_AddElementToWindow` `d2_CreateChildWindow` `d2_DestroyForm` `sv_ZoomOut` | `0x005a4b65` |
 
 ## Events
 

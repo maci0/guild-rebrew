@@ -900,7 +900,7 @@ Machine: [Questions to a human in court](machines/cutscenes/cut-prozess-prompt.m
 
 The person-remark handler makes a random draw and discards the result before picking a topic. Topic and text selection can draw again from the same game random stream.
 
-Machine: [What a clicked person says](machines/ui/ui-d2-person-speech-click.md) · Evidence: `GOLDTL 0x00531d20`, `GOLDTL 0x0042e410`, `d2_UpdateHoverTooltip:30`, `d2_UpdateHoverTooltip:57`, `d2_UpdateHoverTooltip:81`, `d2_UpdateHoverTooltip:255`, `gm_RandomMod:1` · Basis: byte-verified C source
+Machine: [What a clicked person says](machines/ui/ui-d2-person-speech-click.md) · Evidence: `GOLDTL 0x00531d20`, `GOLDTL 0x0042e410`, `sv_HandleCitizenComments:30`, `sv_HandleCitizenComments:57`, `sv_HandleCitizenComments:81`, `sv_HandleCitizenComments:255`, `gm_RandomMod:1` · Basis: byte-verified C source
 
 ### Employee deaths and accidents share a message filter
 
@@ -1098,7 +1098,7 @@ Machine: [Transport stepper, Stadt to Stadt (type 3)](machines/actions/he-transp
 
 When the daylight stage changes, the frame update visits the lamps and draws their offsets from the game's random-float helper. It chooses a positive offset from 0.3 to 0.9 for one stage and a negative offset in the same range for the other.
 
-Machine: [Daily lamp fade stage](machines/engine3d/d3-daylight-lamp-stage.md) · Evidence: `GOLDTL 0x0052a910`, `GOLDTL 0x0052a960`, `d3_ToggleSceneObjFlag:6`, `d3_UpdateDaylightPhase:83` · Basis: byte-verified C source
+Machine: [Daily lamp fade stage](machines/engine3d/d3-daylight-lamp-stage.md) · Evidence: `GOLDTL 0x0052a910`, `GOLDTL 0x0052a960`, `d3_ToggleSceneObjFlag:6`, `sv_SetLightByTime:83` · Basis: byte-verified C source
 
 ### The mission continuation is picked outside the completion message
 
@@ -1200,7 +1200,7 @@ Machine: [Friedhof bystander chat cooldown](machines/ui/ui-friedhof-chat-cooldow
 
 The selection reset clears the selected item and building, then scans objects in the relevant building. It directly clears mask 2 on each cart record it finds.
 
-Machine: [Scene click handling (sv_HandleObjects)](machines/app/app-sv-click-target.md) · Evidence: `GOLDTL 0x00530510`, `sv_ResetSelectionState:9`, `sv_ResetSelectionState:37` · Basis: byte-verified C source
+Machine: [Scene click handling (sv_HandleObjects)](machines/app/app-sv-click-target.md) · Evidence: `GOLDTL 0x00530510`, `sv_DeselectAllObjects:9`, `sv_DeselectAllObjects:37` · Basis: byte-verified C source
 
 ### Dying workers lose their workplace before the death animation ends
 

@@ -121,7 +121,7 @@
         "d2_DestroyForm",
         "ResetDisplayCounters",
         "d2_SetFormVisibility",
-        "d2_UpdateSelectionPanels"
+        "sv_HandleInfoForm"
       ],
       "doc": "The pick dialog ends. The bar is destroyed, the info panel returns and the selection panels are refreshed.",
       "src": "d2_RestoreHudAfterDialog:3"
@@ -137,7 +137,7 @@
         "d2_DestroyForm",
         "ResetDisplayCounters",
         "d2_SetFormVisibility",
-        "d2_UpdateSelectionPanels"
+        "sv_HandleInfoForm"
       ],
       "doc": "Restore without a bar still runs the same calls. d2_DestroyForm receives -1.",
       "src": "d2_RestoreHudAfterDialog:3"

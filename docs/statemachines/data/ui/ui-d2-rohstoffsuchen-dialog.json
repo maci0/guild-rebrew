@@ -154,7 +154,7 @@
       "id": "closed",
       "label": "Closed",
       "kind": "final",
-      "doc": "The dialog is gone and the normal building view and HUD are back. sv_ClearObjectSelection, d2_RestoreHudAfterDialog, d2_DestroyForm, then a tail jump to d3_EndCameraAndUiMode."
+      "doc": "The dialog is gone and the normal building view and HUD are back. sv_ClearObjectSelection, d2_RestoreHudAfterDialog, d2_DestroyForm, then a tail jump to sv_ZoomOut."
     },
     {
       "id": "rejected",
@@ -325,7 +325,7 @@
         "sv_ClearObjectSelection",
         "d2_RestoreHudAfterDialog",
         "d2_DestroyForm",
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The dialog is destroyed, the HUD is restored and the camera mode ends."
     },

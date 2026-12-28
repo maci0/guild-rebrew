@@ -69,7 +69,7 @@
    "id": "closed",
    "label": "Closed",
    "kind": "final",
-   "doc": "d2_DestroyForm, d2_RestoreHudAfterDialog, sv_ClearObjectSelection, d3_EndCameraAndUiMode."
+   "doc": "d2_DestroyForm, d2_RestoreHudAfterDialog, sv_ClearObjectSelection, sv_ZoomOut."
   }
  ],
  "transitions": [

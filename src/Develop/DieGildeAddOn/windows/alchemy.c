@@ -282,7 +282,7 @@ void d2_RunAlchemyDialog(char* building)
 	if (count == 0) {
 		io_sprintf(msg, 0x404a, gm_ActiveTownIndex * 0x2f4 + ((int) gm_TownBaseBlock.gm_TownTable));
 		sv_MessageBoxGreen(*(void**) ((int) txt_TextTable.txt_TextEntries + 0x100e4), msg, 0);
-		d3_EndCameraAndUiMode();
+		sv_ZoomOut();
 		return;
 	}
 	dlg.form = d2_LoadForm(0, 0, (void*) ((int) "Locations\\Domizil\\Alchemistry1"));
@@ -400,7 +400,7 @@ void d2_RunAlchemyDialog(char* building)
 	} while (main_RunFrameLoop((int) d2_RunAlchemyDialog, 0x677c7));
 	d2_ClearRadioGroup(dlg.group);
 	d2_DestroyForm((int) dlg.form);
-	d3_EndCameraAndUiMode();
+	sv_ZoomOut();
 }
 #if defined(REBREW_GOLD)
 #endif
@@ -647,7 +647,7 @@ void d2_ShowAlchemyFormulaBook(int alchemyObjectArg)
 	} while (main_RunFrameLoop((int) d2_ShowAlchemyFormulaBook, 0x677c7) != 0);
 	d2_ClearRadioGroup(ids[4]);
 	d2_DestroyForm(ids[0]);
-	d3_EndCameraAndUiMode();
+	sv_ZoomOut();
 }
 #if defined(REBREW_GOLD)
 #undef d2_AddElementToWindow
@@ -989,7 +989,7 @@ void d2_RunAlchemistryWorkshopDialog(char* e)
 		}
 	} while (main_RunFrameLoop((int) d2_RunAlchemistryWorkshopDialog, 0x677c7) != 0);
 	d2_DestroyForm(ids[0]);
-	d3_EndCameraAndUiMode();
+	sv_ZoomOut();
 }
 #if defined(REBREW_GOLD)
 #undef d2_AddElementToWindow

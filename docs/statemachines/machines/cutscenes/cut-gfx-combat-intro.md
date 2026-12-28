@@ -58,8 +58,8 @@ stateDiagram-v2
 | 4 | Pick music | automatic | `roll < 60` | Weather and light | Roll 40 to 59: Flucht. | `track = 3` | `gm_RandomMod` `msx_OverrideMusicTrack` | `cut_RunGfxCutscene:15` |
 | 5 | Pick music | automatic | `roll < 80` | Weather and light | Roll 60 to 79: Der Seuchenzug. | `track = 4` | `gm_RandomMod` `msx_OverrideMusicTrack` | `cut_RunGfxCutscene:18` |
 | 6 | Pick music | automatic |  | Weather and light | Roll 80 to 99: Am kuehlen Grabe. | `track = 5` | `gm_RandomMod` `msx_OverrideMusicTrack` | `cut_RunGfxCutscene:21` |
-| 7 | Weather and light | advance | `script_found` | Intro flight | The intro script was loaded and starts. |  | `d3_UpdateWeatherAndSkyBlend` `d3_UpdateDaylightPhase` `evt_OpenScript` `evt_RunScript` | `cut_RunGfxCutscene:28` |
-| 8 | Weather and light | advance |  | Overlay back | The script is missing, so the flight is skipped. | `overlay_hidden = 0` | `d3_UpdateWeatherAndSkyBlend` `d3_UpdateDaylightPhase` `evt_OpenScript` | `cut_RunGfxCutscene:29` |
+| 7 | Weather and light | advance | `script_found` | Intro flight | The intro script was loaded and starts. |  | `d3_UpdateWeatherAndSkyBlend` `sv_SetLightByTime` `evt_OpenScript` `evt_RunScript` | `cut_RunGfxCutscene:28` |
+| 8 | Weather and light | advance |  | Overlay back | The script is missing, so the flight is skipped. | `overlay_hidden = 0` | `d3_UpdateWeatherAndSkyBlend` `sv_SetLightByTime` `evt_OpenScript` | `cut_RunGfxCutscene:29` |
 | 9 | Intro flight | advance |  | Overlay back | The flight ended or was cancelled. | `overlay_hidden = 0` | `evt_WaitAndCancelScript` | `cut_RunGfxCutscene:31` |
 
 ## Events

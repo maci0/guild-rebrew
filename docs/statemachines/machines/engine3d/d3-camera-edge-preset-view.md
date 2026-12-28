@@ -127,7 +127,7 @@ stateDiagram-v2
 | Event | Label | Notes |
 | --- | --- | --- |
 | `frame` | d3_UpdateCameraAtScreenEdges() | Called every frame from the building interior UI and the battle loops. |
-| `reset` | Indices reset | gm_ChangeBuildingRoom, gm_RunGebaeudeVisit, d2_EnterGebaeudeInterior, d2_EnterObjektInterior and d2_UpdateBuildingCameraAndUi write 0 to both indices. |
+| `reset` | Indices reset | gm_ChangeBuildingRoom, gm_RunGebaeudeVisit, d2_EnterGebaeudeInterior, d2_EnterObjektInterior and sv_GameInterface write 0 to both indices. |
 
 ## Variables
 

@@ -389,7 +389,7 @@
         "d3_SetObjectAngle",
         "d2_ShowStatusBanner",
         "d3t_HighlightObjectTreeColored",
-        "d3_UpdateCameraController",
+        "sv_HandleScrolling",
         "d3sm_Screen2SuperMap",
         "d3sm_SuperMap23D",
         "d3t_DropObject",
@@ -411,7 +411,7 @@
         "d3_FindNearestSceneObject",
         "d2_ShowStatusBanner",
         "d3t_HighlightObjectTreeColored",
-        "d3_UpdateCameraController",
+        "sv_HandleScrolling",
         "d3sm_Screen2SuperMap",
         "d3sm_SuperMap23D",
         "d3_SetObjectPosition",
@@ -511,6 +511,6 @@
     "Right release, a refused cost and a first map close all only set d2_DialogCloseRequested; the rest of the frame still runs before main_RunFrameLoop (handler 0x005988b0, flags 0x657c7) returns 0.",
     "io_LastKeyScancode (0x014cf950) is set to 0 at the start of each input drain (ctr_GetKeys, 0x004124b3), so no key stays set across drains and the city map does not reopen every frame.",
     "The placing states of ui-d2-stadt-bauen-dialog and ui-d2-building-menu both link here; the parent is the first of the two.",
-    "Each frame the ghost follows the mouse only when d3_UpdateCameraController returns 0 (0x005990ea); while the camera controller handles the input the raycast and repositioning are skipped."
+    "Each frame the ghost follows the mouse only when sv_HandleScrolling returns 0 (0x005990ea); while the camera controller handles the input the raycast and repositioning are skipped."
   ]
 }

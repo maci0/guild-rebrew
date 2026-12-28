@@ -42,7 +42,7 @@ stateDiagram-v2
 | Form geldleihe_kreditaufnehmen open |  | initial | Loop flags 0x677c7. The second button is enabled only while count > 0 and a radio row is selected. |  |
 | In d2_ChooseNewLoan (form hidden) |  | normal | The player is choosing the terms of a new loan in a separate dialog while this list is hidden. |  |
 | In d2_AcceptLoanOffer (form hidden) |  | normal | The player is asked whether to pay back the selected credit in full. d2_AcceptLoanOffer gets the lender and the selected row's credit record; the credit list is hidden meanwhile. |  |
-| Form destroyed |  | final | The radio group is cleared and d3_EndCameraAndUiMode runs. |  |
+| Form destroyed |  | final | The radio group is cleared and sv_ZoomOut runs. |  |
 
 ## Transitions
 
@@ -56,7 +56,7 @@ stateDiagram-v2
 | 5 | In d2_ChooseNewLoan (form hidden) | returned |  | Form geldleihe_kreditaufnehmen open | The new loan dialog is done; the credit list is rebuilt to show the result. | `refresh = 1` | `d2_SetFormVisibility` | `0x005a48c2` |
 | 6 | Form geldleihe_kreditaufnehmen open | btn-row | `count > 0 && radioSel` | In d2_AcceptLoanOffer (form hidden) | The player acts on the credit selected in the list. |  | `d2_SetFormVisibility` `d2_AcceptLoanOffer` | `0x005a4905` |
 | 7 | In d2_AcceptLoanOffer (form hidden) | returned |  | Form geldleihe_kreditaufnehmen open | That step is done; the credit list is rebuilt. | `refresh = 1` | `d2_SetFormVisibility` | `0x005a4911` |
-| 8 | Form geldleihe_kreditaufnehmen open | rmb |  | Form destroyed | The player right clicks to leave the money lender's desk. |  | `d2_DestroyForm` `d2_ClearRadioGroup` `d3_EndCameraAndUiMode` | `0x005a4845` |
+| 8 | Form geldleihe_kreditaufnehmen open | rmb |  | Form destroyed | The player right clicks to leave the money lender's desk. |  | `d2_DestroyForm` `d2_ClearRadioGroup` `sv_ZoomOut` | `0x005a4845` |
 
 ## Events
 

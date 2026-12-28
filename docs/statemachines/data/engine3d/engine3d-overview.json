@@ -22,7 +22,7 @@
       "basis": "source"
     },
     {
-      "function": "d3_UpdateDaylightPhase",
+      "function": "sv_SetLightByTime",
       "module": "GOLDTL",
       "va": "0x0052a960",
       "basis": "source"

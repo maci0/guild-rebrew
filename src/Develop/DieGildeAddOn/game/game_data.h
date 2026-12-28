@@ -1128,7 +1128,7 @@ char* rd_object(void* stream, char* parent, unsigned int version, unsigned char 
 extern char str_NACHRICHTEN_HS_22[];
 void sv_ClearObjectSelection(void);
 extern char sv_EntityGreyTintFlags[];
-void sv_ResetSelectionState(void);
+void sv_DeselectAllObjects(void);
 extern char* txt_NoEntityName;
 struct path_421350;
 unsigned short pf_FindPath(struct path_421350* path, char* map, int x0, int y0, int x1, int y1, int flags);

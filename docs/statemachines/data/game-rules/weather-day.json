@@ -188,8 +188,8 @@
       ],
       "calls": [
         "d3t_CreateRain",
-        "d3_ApplySceneLightingPreset",
-        "d3_UpdateDaylightPhase"
+        "sv_ExchangeLightSet",
+        "sv_SetLightByTime"
       ],
       "doc": "The stored day is applied again: effects, the three sky layers and every loaded scene's lighting are rebuilt.",
       "src": "gm_UpdateWeatherAndSky:143"
@@ -204,8 +204,8 @@
       ],
       "calls": [
         "d3t_CreateSnow",
-        "d3_ApplySceneLightingPreset",
-        "d3_UpdateDaylightPhase"
+        "sv_ExchangeLightSet",
+        "sv_SetLightByTime"
       ],
       "doc": "The stored snow day is applied again.",
       "src": "gm_UpdateWeatherAndSky:112"
@@ -221,8 +221,8 @@
       "calls": [
         "d3t_CreateRain",
         "d3t_CreateSnow",
-        "d3_ApplySceneLightingPreset",
-        "d3_UpdateDaylightPhase"
+        "sv_ExchangeLightSet",
+        "sv_SetLightByTime"
       ],
       "doc": "The stored mixed day is applied again.",
       "src": "gm_UpdateWeatherAndSky:120"

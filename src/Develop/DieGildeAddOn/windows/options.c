@@ -1937,7 +1937,7 @@ void d3_ApplyGraphicsOptions(void)
 	*(CameraPair*) &d3_CameraMaxHeight = *(CameraPair*) ((char*) d3_CameraDirPresets + cameraIndex);
 
 	if (gm_InWorldHud != 0) {
-		d3_SetCameraHeightFraction(d3_CameraPitchFraction);
+		sv_InitCityCam(d3_CameraPitchFraction);
 	}
 
 	if (d3_FloorMipmapEnabled != (*(Byte*) &io_GameOptions.d3_OptFloorMipmapping)) {
@@ -2021,7 +2021,7 @@ void d3_ApplyGraphicsOptions(void)
 	(*(CameraPreset*) &d3_CameraMinHeight) = d3_CameraPosPresets[io_GameOptions.d3_OptCameraLimits];
 	(*(CameraPreset*) &d3_CameraMaxHeight) = d3_CameraDirPresets[io_GameOptions.d3_OptCameraLimits];
 	if ((*(unsigned char*) &gm_InWorldHud)) {
-		((void (*)(int)) d3_SetCameraHeightFraction)((*(int*) &d3_CameraPitchFraction));
+		((void (*)(int)) sv_InitCityCam)((*(int*) &d3_CameraPitchFraction));
 	}
 	if (d3_FloorMipmapEnabled != io_GameOptions.d3_OptFloorMipmapping) {
 		d3_SetFloorMipmapping(io_GameOptions.d3_OptFloorMipmapping);

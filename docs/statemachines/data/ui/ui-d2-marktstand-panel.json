@@ -53,7 +53,7 @@
     {
       "id": "lookup",
       "label": "Find the stall",
-      "doc": "The old selection and its panel are dropped before the stall lookup. d2_DestroySelectionPanel has already set d2_InfoPanelFormId to -1, so the following hide test finds no panel and hides nothing.",
+      "doc": "The old selection and its panel are dropped before the stall lookup. sv_CloseInfoForm has already set d2_InfoPanelFormId to -1, so the following hide test finds no panel and hides nothing.",
       "kind": "choice"
     },
     {
@@ -74,7 +74,7 @@
       "to": "lookup",
       "event": "enter",
       "calls": [
-        "d2_DestroySelectionPanel",
+        "sv_CloseInfoForm",
         "sv_ClearObjectSelection",
         "d2_SetFormVisibility",
         "gm_ff_Objekt"

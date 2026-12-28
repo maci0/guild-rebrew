@@ -240,7 +240,7 @@
       "id": "closed",
       "label": "Closed",
       "kind": "final",
-      "doc": "The book is closed. d2_ClearRadioGroup when a group exists, sv_CloseBook, tail jump to d3_EndCameraAndUiMode."
+      "doc": "The book is closed. d2_ClearRadioGroup when a group exists, sv_CloseBook, tail jump to sv_ZoomOut."
     }
   ],
   "transitions": [
@@ -487,7 +487,7 @@
       "calls": [
         "d2_ClearRadioGroup",
         "sv_CloseBook",
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The book closes after a right click."
     },

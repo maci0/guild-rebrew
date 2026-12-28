@@ -65,11 +65,11 @@ stateDiagram-v2
 | 4 | Message 0x1970: same confession already | ok |  | Returned without a form | The player closes the notice. |  |  | `d2_RunTaufeDialog:99` |
 | 5 | Own church: offer to flip confession | pick-yes | `canPay` | Confirmation message box | The price is paid to nobody (transfer target -1). Also writes the new confession to the entities in ref_table[3..7] and posts text 0x1978 to every other record of type 6 or 7. | `confession = 1 - confession`<br>`textId = 0x1979` | `cm_RequestTransferCurrencyNoKill` `cm_RequestChangeAttribute` `he_PostEntityMessage` `sv_MessageBox` | `d2_RunTaufeDialog:49` |
 | 6 | Foreign church: offer to convert | pick-yes | `canPay` | Confirmation message box | The price goes to the owner. An owner of type 6 or 7 gets message 0x1974. | `confession = ownerConfession`<br>`textId = 0x1973` | `cm_RequestTransferCurrencyNoKill` `cm_RequestChangeAttribute` `he_PostEntityMessage` `sv_MessageBox` | `d2_RunTaufeDialog:124` |
-| 7 | Own church: offer to flip confession | pick-no |  | Form destroyed | The player declines. The dialog closes without doing anything. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunTaufeDialog:85` |
-| 8 | Foreign church: offer to convert | pick-no |  | Form destroyed | The player declines. The dialog closes without doing anything. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunTaufeDialog:143` |
-| 9 | Own church: offer to flip confession | rmb |  | Form destroyed | The player right clicks to back out. The dialog closes and nothing is sent or changed. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunTaufeDialog:40` |
-| 10 | Foreign church: offer to convert | rmb |  | Form destroyed | The player right clicks to back out. The dialog closes and nothing is sent or changed. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunTaufeDialog:115` |
-| 11 | Confirmation message box | ok |  | Form destroyed | The player closes the confirmation and leaves the church dialog. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunTaufeDialog:81` |
+| 7 | Own church: offer to flip confession | pick-no |  | Form destroyed | The player declines. The dialog closes without doing anything. |  | `d2_DestroyForm` `sv_ZoomOut` | `d2_RunTaufeDialog:85` |
+| 8 | Foreign church: offer to convert | pick-no |  | Form destroyed | The player declines. The dialog closes without doing anything. |  | `d2_DestroyForm` `sv_ZoomOut` | `d2_RunTaufeDialog:143` |
+| 9 | Own church: offer to flip confession | rmb |  | Form destroyed | The player right clicks to back out. The dialog closes and nothing is sent or changed. |  | `d2_DestroyForm` `sv_ZoomOut` | `d2_RunTaufeDialog:40` |
+| 10 | Foreign church: offer to convert | rmb |  | Form destroyed | The player right clicks to back out. The dialog closes and nothing is sent or changed. |  | `d2_DestroyForm` `sv_ZoomOut` | `d2_RunTaufeDialog:115` |
+| 11 | Confirmation message box | ok |  | Form destroyed | The player closes the confirmation and leaves the church dialog. |  | `d2_DestroyForm` `sv_ZoomOut` | `d2_RunTaufeDialog:81` |
 
 ## Events
 
@@ -104,4 +104,4 @@ stateDiagram-v2
 
 - When the player cannot pay, the first entry does nothing and the form stays open.
 - The confession name text is 0x197a or 0x197c plus the confession value, chosen by whether the year value is at least 0x75.
-- d3_EndCameraAndUiMode is not reached on the two early returns or after message 0x1970.
+- sv_ZoomOut is not reached on the two early returns or after message 0x1970.

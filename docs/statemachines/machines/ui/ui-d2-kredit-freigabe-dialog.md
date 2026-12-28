@@ -80,4 +80,4 @@ stateDiagram-v2
 ## Notes
 
 - Addresses: GOLD 0x0059b9d0, GOLDDE 0x0059b880, GOLDTL 0x005a4bb0 and GOLDDETL 0x005898c0. GOLD and GOLDDE accept on button action 0 instead of 2 (FREIGABE_ACCEPT).
-- This dialog does not call d3_EndCameraAndUiMode. Its caller d2_RunKreditGeberDialog keeps running.
+- This dialog does not call sv_ZoomOut. Its caller d2_RunKreditGeberDialog keeps running.

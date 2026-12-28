@@ -181,7 +181,7 @@
       "event": "rmb",
       "calls": [
         "d2_DestroyForm",
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "src": "d2_RunZunftPreismanipulationDialog:63",
       "doc": "The player right clicks to leave."
@@ -192,7 +192,7 @@
       "event": "btn-cancel",
       "calls": [
         "d2_DestroyForm",
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "src": "d2_RunZunftPreismanipulationDialog:68",
       "doc": "The player cancels, so no price is changed."
@@ -208,7 +208,7 @@
       "calls": [
         "gm_ExecZunftPreismanipulation",
         "d2_DestroyForm",
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "src": "d2_RunZunftPreismanipulationDialog:71",
       "doc": "The player manipulates the price of the selected good in the positive direction."
@@ -224,7 +224,7 @@
       "calls": [
         "gm_ExecZunftPreismanipulation",
         "d2_DestroyForm",
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "src": "d2_RunZunftPreismanipulationDialog:79",
       "doc": "The player manipulates the price of the selected good in the negative direction."

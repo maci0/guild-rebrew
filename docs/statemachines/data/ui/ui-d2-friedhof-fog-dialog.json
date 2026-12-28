@@ -163,7 +163,7 @@
       "to": "closed",
       "guard": "!target_picked",
       "calls": [
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The player left the city map without picking a building. The camera returns to normal and nothing is ordered.",
       "src": "d2_OpenFriedhofFogDialog:72"
@@ -224,7 +224,7 @@
       "guard": "close_requested",
       "calls": [
         "d2_DestroyForm",
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The frame loop sees the close request. The dialog is removed and control returns to the caller.",
       "src": "d2_OpenFriedhofFogDialog:148"

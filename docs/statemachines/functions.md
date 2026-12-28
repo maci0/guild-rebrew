@@ -905,7 +905,6 @@ Game functions cited as the source of a machine.
 | `d2_DestroyForm` | [Form slot](machines/ui/ui-d2-form-slot.md) | source | EXACT |
 | `d2_DestroyHudForm` | [Combat command popup form](machines/ui/ui-d2-combat-command-form.md) | source | EXACT |
 | `d2_DestroyHudOverlay` | [HUD city coat of arms button](machines/ui/ui-d2-hud-city-arms-button.md) | source | EXACT |
-| `d2_DestroySelectionPanel` | [Info panel slot (right side panel)](machines/ui/ui-d2-info-panel-open.md) | source | EXACT |
 | `d2_DispatchAlchemyOrder` | [Alchemist hiring confirmation](machines/ui/ui-d2-alchemy-order.md) | source | EXACT |
 | `d2_DispatchDebugHotkey` | [Debug hotkey dispatch](machines/runtime/runtime-d2-debug-hotkey-dispatch.md) | native | EXACT |
 | `d2_DispatchDebugHotkey` | [Debug sit toggle (A key)](machines/runtime/runtime-debug-sit-toggle.md) | native | EXACT |
@@ -977,8 +976,6 @@ Game functions cited as the source of a machine.
 | `d2_OpenAngriffDialog` | [Angriff (attack) order dialog from the city map](machines/ui/ui-d2-taschendiebstahl-order-dialog.md) | source | EXACT |
 | `d2_OpenBeichteDialog` | [Beichte (confession) dialog](machines/ui/ui-d2-beichte-dialog.md) | source | EXACT |
 | `d2_OpenBlutracheDialog` | [Betteln (begging tour) order dialog, action 0xa1](machines/ui/ui-d2-blutrache-order-dialog.md) | source | EXACT |
-| `d2_OpenBuildingInfoPanel` | [Info panel slot (right side panel)](machines/ui/ui-d2-info-panel-open.md) | source | EXACT |
-| `d2_OpenBuildingInfoPanel` | [Town view and HUD](machines/ui/map-ui-hud.md) | source | EXACT |
 | `d2_OpenContactEinkaufPanel` | [Einkauf (purchase) hotspot of foreign buildings](machines/ui/ui-d2-contact-einkauf-hotspot.md) | source | EXACT |
 | `d2_OpenContactEinkaufPanel` | [Public places and guild houses](machines/ui/map-ui-places.md) | source | EXACT |
 | `d2_OpenContactEinkaufPanel` | [User interface overview](machines/ui/ui-overview.md) | source | EXACT |
@@ -993,7 +990,6 @@ Game functions cited as the source of a machine.
 | `d2_OpenInputIcon` | [Windows and controls](machines/ui/map-ui-widgets.md) | source | EXACT |
 | `d2_OpenMarktstandPanel` | [Marktstand (market stall) trade panel loop](machines/ui/ui-d2-marktstand-panel.md) | source | EXACT |
 | `d2_OpenMeisterbriefDialog` | [Meisterbrief dialog dispatch](machines/ui/ui-d2-open-meisterbrief-dialog.md) | source | EXACT |
-| `d2_OpenPersonInfoPanel` | [Info panel slot (right side panel)](machines/ui/ui-d2-info-panel-open.md) | source | EXACT |
 | `d2_OpenPlayerStats` | [Player statistics panel tabs](machines/ui/ui-d2-player-stats-tabs.md) | source | EXACT |
 | `d2_OpenPokerDialog` | [Poker dialog form slot](machines/ui/ui-d2-poker-dialog-open.md) | source | EXACT |
 | `d2_OpenRathausGebInfo` | [Rathaus (town hall) building sale list](machines/ui/ui-d2-rathaus-geb-info.md) | source | EXACT |
@@ -1005,7 +1001,6 @@ Game functions cited as the source of a machine.
 | `d2_OpenTagesordnungDialog` | [Amt (office) chamber overview menu](machines/ui/ui-d2-amt-chamber-menu.md) | source | EXACT |
 | `d2_OpenTargetPicker` | [Office overview target picker](machines/ui/ui-d2-target-picker.md) | source | EXACT |
 | `d2_OpenTaschendiebstahlDialog` | [Angriff (attack) order dialog from the city map](machines/ui/ui-d2-taschendiebstahl-order-dialog.md) | source | EXACT |
-| `d2_OpenTransporterInfoPanel` | [Info panel slot (right side panel)](machines/ui/ui-d2-info-panel-open.md) | source | EXACT |
 | `d2_OpenTutorialMainDialog` | [New game, mission and network screens](machines/ui/map-ui-session.md) | source | EXACT |
 | `d2_OpenTutorialMainDialog` | [Tutorial main dialog: open and wait for continue](machines/ui/ui-d2-tutorial-main-dialog.md) | source | EXACT |
 | `d2_OpenUeberfallDialog` | [City map order launchers (Razzia, Ueberfall, Friedhof Gehilfen)](machines/ui/ui-d2-city-map-order-launcher.md) | source | EXACT |
@@ -1462,8 +1457,6 @@ Game functions cited as the source of a machine.
 | `d2_UpdateAnimations` | [2D animation slot playback](machines/ui/ui-d2-animation-slot.md) | source | EXACT |
 | `d2_UpdateAnimations` | [User interface overview](machines/ui/ui-overview.md) | source | EXACT |
 | `d2_UpdateAnimations` | [Windows and controls](machines/ui/map-ui-widgets.md) | source | EXACT |
-| `d2_UpdateBuildingCameraAndUi` | [Right click and Enter handling in the world and building views](machines/ui/ui-d2-building-view-right-click.md) | native | EXACT |
-| `d2_UpdateBuildingCameraAndUi` | [Town view and HUD](machines/ui/map-ui-hud.md) | native | EXACT |
 | `d2_UpdateBuildingGroundplan` | [Building floor plan widget](machines/ui/ui-d2-building-groundplan.md) | native | EXACT |
 | `d2_UpdateBuildingGroundplan` | [Town view and HUD](machines/ui/map-ui-hud.md) | native | EXACT |
 | `d2_UpdateBuildingWorkerSlots` | [Building panel worker row](machines/ui/ui-d2-building-worker-row.md) | native | EXACT |
@@ -1485,8 +1478,6 @@ Game functions cited as the source of a machine.
 | `d2_UpdateFloatingStatTexts` | [Town view and HUD](machines/ui/map-ui-hud.md) | source | EXACT |
 | `d2_UpdateGauge` | [Person relation gauge widget](machines/ui/ui-relation-gauge.md) | source | EXACT |
 | `d2_UpdateHoverSlotDialogs` | [Action popup focus](machines/ui/ui-d2-action-popup-focus.md) | source | RELOC |
-| `d2_UpdateHoverTooltip` | [Town view and HUD](machines/ui/map-ui-hud.md) | source | EXACT |
-| `d2_UpdateHoverTooltip` | [What a clicked person says](machines/ui/ui-d2-person-speech-click.md) | source | EXACT |
 | `d2_UpdateHudVisibility` | [HUD visibility switch](machines/ui/ui-d2-hud-visible-flag.md) | source | EXACT |
 | `d2_UpdateHudVisibility` | [Town view and HUD](machines/ui/map-ui-hud.md) | source | EXACT |
 | `d2_UpdateKanoneCamera` | [Kanone camera mouse drag latch](machines/ui/ui-d2-kanone-camera-drag.md) | source | EXACT |
@@ -1518,11 +1509,6 @@ Game functions cited as the source of a machine.
 | `d2_UpdateSelectedControl` | [Text caret element](machines/ui/ui-text-caret-element.md) | source | EXACT |
 | `d2_UpdateSelectedControl` | [Windows and controls](machines/ui/map-ui-widgets.md) | source | EXACT |
 | `d2_UpdateSelectedControlDrag` | [Selected field control (text input, spin value, cycle field)](machines/ui/ui-selected-control.md) | source | EXACT |
-| `d2_UpdateSelectionPanel` | [Building panel work icon](machines/ui/ui-d2-building-panel-work-icon.md) | native | EXACT |
-| `d2_UpdateSelectionPanel` | [Selection info panel content refresh](machines/ui/ui-d2-selection-panel-refresh.md) | native | EXACT |
-| `d2_UpdateSelectionPanels` | [Selection info panel](machines/ui/ui-d2-selection-info-panel.md) | native | EXACT |
-| `d2_UpdateSelectionPanels` | [Selection info panel buttons](machines/ui/ui-d2-selection-panel-buttons.md) | native | EXACT |
-| `d2_UpdateSelectionPanels` | [Town view and HUD](machines/ui/map-ui-hud.md) | native | EXACT |
 | `d2_UpdateTrainingRows` | [Training dialog unit row](machines/ui/ui-d2-training-row.md) | source | EXACT |
 | `d2_UpdateTrainingRows` | [Training row item button](machines/ui/ui-d2-training-row-item-button.md) | source | EXACT |
 | `d2_UpdateTrainingRows` | [Workshop and guard rooms](machines/ui/map-ui-workshops.md) | source | EXACT |
@@ -1558,7 +1544,6 @@ Game functions cited as the source of a machine.
 | `d3_AllocateTexturePalette` | [GOLD hicolor palette pool](machines/engine3d/d3-gold-hicolor-palette-pool.md) | native | RELOC |
 | `d3_AllocRenderVertexBuffer` | [Particle vertex buffer write cursor](machines/engine3d/d3-render-vertex-buffer-cursor.md) | source | EXACT |
 | `d3_AnimateBuildStage` | [Hausbau construction action](machines/game-rules/hausbau-action.md) | source | EXACT |
-| `d3_AnimateCameraToStoredTransform` | [Camera animation ownership](machines/engine3d/d3-camera-control.md) | source | EXACT |
 | `d3_ApplyGraphicsOptions` | [Apply graphics options to the engine](machines/engine3d/d3-graphics-options-apply.md) | source | EXACT |
 | `d3_ApplyGraphicsOptions` | [Display device and options](machines/engine3d/map-engine3d-device.md) | source | EXACT |
 | `d3_ApplyGraphicsOptions` | [Model LOD mode](machines/engine3d/d3-lod-mode.md) | source | EXACT |
@@ -1600,7 +1585,6 @@ Game functions cited as the source of a machine.
 | `d3_Draw` | [Scene render lock counter](machines/engine3d/d3-scene-render-lock.md) | native | EXACT |
 | `d3_DrawDragSelectionBox` | [Drag selection box](machines/engine3d/d3-selection-box.md) | source | RELOC |
 | `d3_DrawPolys` | [Textured face batches (GOLD)](machines/engine3d/d3-gold-face-batch-render.md) | source | RELOC |
-| `d3_EndCameraAndUiMode` | [Camera animation ownership](machines/engine3d/d3-camera-control.md) | source | EXACT |
 | `d3_EndScenePass` | [Direct3D scene pass bracket](machines/engine3d/d3-scene-pass.md) | source | EXACT |
 | `d3_EnsureTextureSurface` | [GOLD render surface cache](machines/engine3d/d3-gold-surface-cache.md) | source | RELOC |
 | `d3_EntangleObject` | [Scene object unlink and teardown](machines/engine3d/d3-object-teardown.md) | source | EXACT |
@@ -1722,17 +1706,12 @@ Game functions cited as the source of a machine.
 | `d3_TriggerFriedhofChatScript` | [Friedhof bystander chat cooldown](machines/ui/ui-friedhof-chat-cooldown.md) | source | EXACT |
 | `d3_UnregisterObject` | [Scene object unlink and teardown](machines/engine3d/d3-object-teardown.md) | source | EXACT |
 | `d3_UpdateBuildingInteriorState` | [Building interior room switch](machines/engine3d/d3-building-interior-room-switch.md) | source | EXACT |
-| `d3_UpdateBuildingSceneScripts` | [Character work animation scripts in buildings](machines/engine3d/d3-building-scene-scripts.md) | source | EXACT |
 | `d3_UpdateBuildingSlotVisibility` | [Building furniture slot visibility](machines/engine3d/d3-building-slot-visibility.md) | source | EXACT |
 | `d3_UpdateBuildingView` | [World and building view setup](machines/engine3d/d3-scene-view-context.md) | source | EXACT |
 | `d3_UpdateBuildStageMeshes` | [Construction site stage meshes](machines/engine3d/d3-build-stage-meshes.md) | source | EXACT |
 | `d3_UpdateBuildStageMeshes` | [Scene objects](machines/engine3d/map-engine3d-objects.md) | source | EXACT |
 | `d3_UpdateCameraAtScreenEdges` | [Screen edge preset camera views](machines/engine3d/d3-camera-edge-preset-view.md) | native | EXACT |
 | `d3_UpdateCameraAtScreenEdges` | [Scripted camera animation](machines/engine3d/d3-camera-animation.md) | native | EXACT |
-| `d3_UpdateCameraController` | [Camera and view](machines/engine3d/map-engine3d-camera.md) | source | EXACT |
-| `d3_UpdateCameraController` | [Player camera controller](machines/engine3d/d3-camera-controller.md) | source | EXACT |
-| `d3_UpdateCameraController` | [Player camera controller](machines/engine3d/d3-camera-controller.md) | source | EXACT |
-| `d3_UpdateCameraFromMouse` | [Right button camera drag](machines/engine3d/d3-camera-mouse-drag.md) | native | EXACT |
 | `d3_UpdateCannonAimCamera` | [Cannon aiming view recoil](machines/engine3d/d3-cannon-aim-recoil.md) | native | EXACT |
 | `d3_UpdateCannonAimCamera` | [Kanone (cannon) fire trigger](machines/ui/ui-d2-kanone-fire-input.md) | native | EXACT |
 | `d3_UpdateCannonAimMatrices` | [Cannon aiming view recoil](machines/engine3d/d3-cannon-aim-recoil.md) | source | EXACT |
@@ -1743,11 +1722,6 @@ Game functions cited as the source of a machine.
 | `d3_UpdateCharacterBoxSelection` | [Rubber band character selection mark](machines/engine3d/d3-character-box-selection.md) | source | EXACT |
 | `d3_UpdateConquerFlag` | [Battle flag point marker](machines/engine3d/d3-conquer-flag.md) | native | EXACT |
 | `d3_UpdateConquerFlag` | [Scene objects](machines/engine3d/map-engine3d-objects.md) | native | EXACT |
-| `d3_UpdateDaylightPhase` | [3D engine overview](machines/engine3d/engine3d-overview.md) | source | EXACT |
-| `d3_UpdateDaylightPhase` | [Daily lamp fade stage](machines/engine3d/d3-daylight-lamp-stage.md) | source | EXACT |
-| `d3_UpdateDaylightPhase` | [Daylight phase and scene lighting](machines/engine3d/d3-daylight-phase.md) | source | EXACT |
-| `d3_UpdateDaylightPhase` | [Lightning flash and thunder](machines/engine3d/d3-lightning-flash.md) | source | EXACT |
-| `d3_UpdateDaylightPhase` | [Terrain, sky and light](machines/engine3d/map-engine3d-terrain.md) | source | EXACT |
 | `d3_UpdateFloorVisibility` | [Scene frame render pass order](machines/engine3d/d3-render-scene-frame.md) | native | EXACT |
 | `d3_UpdateFreeCameraInput` | [Scene editor free camera input](machines/engine3d/d3-free-camera-input.md) | native | EXACT |
 | `d3_UpdateLensFlareParticles` | [Spark burst particles](machines/engine3d/d3-lens-flare-particles.md) | native | EXACT |
@@ -3406,10 +3380,28 @@ Game functions cited as the source of a machine.
 | `sv_ClearObjectSelection` | [Scene click handling (sv_HandleObjects)](machines/app/app-sv-click-target.md) | source | EXACT |
 | `sv_ClearObjectSelection` | [Selected people, selection box and move orders](machines/app/app-sv-person-selection.md) | source | EXACT |
 | `sv_CloseBook` | [3D book open and close (GOLD body)](machines/ui/ui-d2-book-lifecycle.md) | source | EXACT |
+| `sv_CloseInfoForm` | [Info panel slot (right side panel)](machines/ui/ui-d2-info-panel-open.md) | source | EXACT |
+| `sv_GameInterface` | [Right click and Enter handling in the world and building views](machines/ui/ui-d2-building-view-right-click.md) | native | EXACT |
+| `sv_GameInterface` | [Town view and HUD](machines/ui/map-ui-hud.md) | native | EXACT |
+| `sv_HandleCitizenComments` | [Town view and HUD](machines/ui/map-ui-hud.md) | source | EXACT |
+| `sv_HandleCitizenComments` | [What a clicked person says](machines/ui/ui-d2-person-speech-click.md) | source | EXACT |
+| `sv_HandleCursorAnis` | [Scene hover target and cursor (sv_HandleCursorAnis)](machines/app/app-sv-scene-hover.md) | source | EXACT |
+| `sv_HandleInfoForm` | [Selection info panel](machines/ui/ui-d2-selection-info-panel.md) | native | EXACT |
+| `sv_HandleInfoForm` | [Selection info panel buttons](machines/ui/ui-d2-selection-panel-buttons.md) | native | EXACT |
+| `sv_HandleInfoForm` | [Town view and HUD](machines/ui/map-ui-hud.md) | native | EXACT |
 | `sv_HandleLoadingProgress` | [Loading progress overlay](machines/ui/ui-d2-progress-overlay.md) | source | EXACT |
 | `sv_HandleLoadingProgress` | [Town view and HUD](machines/ui/map-ui-hud.md) | source | EXACT |
 | `sv_HandleObjects` | [Scene click handling (sv_HandleObjects)](machines/app/app-sv-click-target.md) | native | EXACT |
 | `sv_HandleObjects` | [Selected people, selection box and move orders](machines/app/app-sv-person-selection.md) | native | EXACT |
+| `sv_HandleRotation` | [Right button camera drag](machines/engine3d/d3-camera-mouse-drag.md) | native | EXACT |
+| `sv_HandleScripts` | [Character work animation scripts in buildings](machines/engine3d/d3-building-scene-scripts.md) | source | EXACT |
+| `sv_HandleScrolling` | [Camera and view](machines/engine3d/map-engine3d-camera.md) | source | EXACT |
+| `sv_HandleScrolling` | [Player camera controller](machines/engine3d/d3-camera-controller.md) | source | EXACT |
+| `sv_HandleScrolling` | [Player camera controller](machines/engine3d/d3-camera-controller.md) | source | EXACT |
+| `sv_InfopanelPersonen` | [Info panel slot (right side panel)](machines/ui/ui-d2-info-panel-open.md) | source | EXACT |
+| `sv_InfopanelStandard` | [Info panel slot (right side panel)](machines/ui/ui-d2-info-panel-open.md) | source | EXACT |
+| `sv_InfopanelStandard` | [Town view and HUD](machines/ui/map-ui-hud.md) | source | EXACT |
+| `sv_InfopanelTransporter` | [Info panel slot (right side panel)](machines/ui/ui-d2-info-panel-open.md) | source | EXACT |
 | `sv_MessageBox` | [Modal message box](machines/ui/ui-d2-modal-message-box.md) | source | EXACT |
 | `sv_MessageBoxGreen` | [Green message box](machines/ui/ui-d2-green-message-box.md) | source | EXACT |
 | `sv_MessageBoxMaster` | [Message box reentry lock](machines/ui/ui-d2-message-box-active-lock.md) | source | EXACT |
@@ -3419,9 +3411,17 @@ Game functions cited as the source of a machine.
 | `sv_OpenBook` | [Books and lists](machines/ui/map-ui-books.md) | source | EXACT |
 | `sv_OpenBook` | [Books and lists](machines/ui/map-ui-books.md) | source | EXACT |
 | `sv_OpenBook` | [User interface overview](machines/ui/ui-overview.md) | source | EXACT |
+| `sv_SetLightByTime` | [3D engine overview](machines/engine3d/engine3d-overview.md) | source | EXACT |
+| `sv_SetLightByTime` | [Daily lamp fade stage](machines/engine3d/d3-daylight-lamp-stage.md) | source | EXACT |
+| `sv_SetLightByTime` | [Daylight phase and scene lighting](machines/engine3d/d3-daylight-phase.md) | source | EXACT |
+| `sv_SetLightByTime` | [Lightning flash and thunder](machines/engine3d/d3-lightning-flash.md) | source | EXACT |
+| `sv_SetLightByTime` | [Terrain, sky and light](machines/engine3d/map-engine3d-terrain.md) | source | EXACT |
+| `sv_SetStandardCamera` | [Camera animation ownership](machines/engine3d/d3-camera-control.md) | source | EXACT |
+| `sv_UpdateInfoForm` | [Building panel work icon](machines/ui/ui-d2-building-panel-work-icon.md) | native | EXACT |
+| `sv_UpdateInfoForm` | [Selection info panel content refresh](machines/ui/ui-d2-selection-panel-refresh.md) | native | EXACT |
 | `sv_UpdateObjectSelection` | [Selected people, selection box and move orders](machines/app/app-sv-person-selection.md) | native | EXACT |
-| `sv_UpdateSceneHover` | [Scene hover target and cursor (sv_UpdateSceneHover)](machines/app/app-sv-scene-hover.md) | source | EXACT |
 | `sv_WaitForNetworkSync` | [ls_StartNetworkGame: client start of a new network game](machines/loadsave/ls-start-network-game.md) | source | EXACT |
+| `sv_ZoomOut` | [Camera animation ownership](machines/engine3d/d3-camera-control.md) | source | EXACT |
 | `tb_Close` | [Time base timer lifecycle](machines/runtime/runtime-tb-timer-lifecycle.md) | source | EXACT |
 | `tb_CloseFunction` | [Time base callback slot](machines/runtime/runtime-tb-callback-slots.md) | source | EXACT |
 | `tb_FunctionPaused` | [Time base callback slot](machines/runtime/runtime-tb-callback-slots.md) | source | EXACT |

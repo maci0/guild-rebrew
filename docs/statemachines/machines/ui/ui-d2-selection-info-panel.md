@@ -64,11 +64,11 @@ stateDiagram-v2
 | -1 No panel | `-1` | initial | d2_InfoPanelFormId is -1: no info panel is shown. |  |
 | Standard panel |  | normal | Form panel_infopanel_standard with the build and target picker buttons. Nothing is selected and the player is outside. | [Selection info panel buttons](ui-d2-selection-panel-buttons.md) |
 | Gebaeude (building) panel |  | normal | Form panel_infopanel_gebaeude for the selected building or the building the player is inside. | [Selection info panel content refresh](ui-d2-selection-panel-refresh.md) |
-| Item panel |  | normal | Form panel_infopanel_gebaeude filled by d2_ShowGebaeudeItemInfoPanel for the selected item or the sv_SelectedBuilding record. |  |
+| Item panel |  | normal | Form panel_infopanel_gebaeude filled by sv_InfopanelObjekte for the selected item or the sv_SelectedBuilding record. |  |
 | Person panel |  | normal | Form panel_infopanel_personen for one person. |  |
-| Person group panel |  | normal | d2_OpenPersonInfoPanel(0) for more than one selected person. |  |
+| Person group panel |  | normal | sv_InfopanelPersonen(0) for more than one selected person. |  |
 | Transporter (cart) panel |  | normal | Form panel_infopanel_transporter. |  |
-| Destroy and pick opener |  | choice | d2_DestroySelectionPanel has run. Entry: `form = 0`. |  |
+| Destroy and pick opener |  | choice | sv_CloseInfoForm has run. Entry: `form = 0`. |  |
 | Store snapshots, second opener |  | choice | Transient: all snapshots take the current values, then the item and building openers are tried. Entry: `p_item = item`, `p_person = person`, `p_count = count`, `p_guard = guard_flag`, `p_sv = sv_building`, `p_sel = selected_building`, `p_int = interior`, `p_vis = visited`, `dirty = 0`. |  |
 | Result |  | choice | Transient: enter the state of the panel this rebuild opened. |  |
 
@@ -76,25 +76,25 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | -1 No panel | frame | `hud_ok && (dirty \|\| item != p_item \|\| person != p_person \|\| count != p_count \|\| guard_flag != p_guard \|\| sv_building != p_sv \|\| selected_building != p_sel \|\| interior != p_int \|\| visited != p_vis)` | Destroy and pick opener | A snapshot differs or the dirty flag is set: clear the flag and destroy the panel. |  | `d2_UpdateSelectionPanel` `d2_DestroySelectionPanel` | `0x0052fbad` |
-| 1 | Standard panel | frame | `hud_ok && (dirty \|\| item != p_item \|\| person != p_person \|\| count != p_count \|\| guard_flag != p_guard \|\| sv_building != p_sv \|\| selected_building != p_sel \|\| interior != p_int \|\| visited != p_vis)` | Destroy and pick opener | A snapshot differs or the dirty flag is set: clear the flag and destroy the panel. |  | `d2_UpdateSelectionPanel` `d2_DestroySelectionPanel` | `0x0052fbad` |
-| 2 | Gebaeude (building) panel | frame | `hud_ok && (dirty \|\| item != p_item \|\| person != p_person \|\| count != p_count \|\| guard_flag != p_guard \|\| sv_building != p_sv \|\| selected_building != p_sel \|\| interior != p_int \|\| visited != p_vis)` | Destroy and pick opener | A snapshot differs or the dirty flag is set: clear the flag and destroy the panel. |  | `d2_UpdateSelectionPanel` `d2_DestroySelectionPanel` | `0x0052fbad` |
-| 3 | Item panel | frame | `hud_ok && (dirty \|\| item != p_item \|\| person != p_person \|\| count != p_count \|\| guard_flag != p_guard \|\| sv_building != p_sv \|\| selected_building != p_sel \|\| interior != p_int \|\| visited != p_vis)` | Destroy and pick opener | A snapshot differs or the dirty flag is set: clear the flag and destroy the panel. |  | `d2_UpdateSelectionPanel` `d2_DestroySelectionPanel` | `0x0052fbad` |
-| 4 | Person panel | frame | `hud_ok && (dirty \|\| item != p_item \|\| person != p_person \|\| count != p_count \|\| guard_flag != p_guard \|\| sv_building != p_sv \|\| selected_building != p_sel \|\| interior != p_int \|\| visited != p_vis)` | Destroy and pick opener | A snapshot differs or the dirty flag is set: clear the flag and destroy the panel. |  | `d2_UpdateSelectionPanel` `d2_DestroySelectionPanel` | `0x0052fbad` |
-| 5 | Person group panel | frame | `hud_ok && (dirty \|\| item != p_item \|\| person != p_person \|\| count != p_count \|\| guard_flag != p_guard \|\| sv_building != p_sv \|\| selected_building != p_sel \|\| interior != p_int \|\| visited != p_vis)` | Destroy and pick opener | A snapshot differs or the dirty flag is set: clear the flag and destroy the panel. |  | `d2_UpdateSelectionPanel` `d2_DestroySelectionPanel` | `0x0052fbad` |
-| 6 | Transporter (cart) panel | frame | `hud_ok && (dirty \|\| item != p_item \|\| person != p_person \|\| count != p_count \|\| guard_flag != p_guard \|\| sv_building != p_sv \|\| selected_building != p_sel \|\| interior != p_int \|\| visited != p_vis)` | Destroy and pick opener | A snapshot differs or the dirty flag is set: clear the flag and destroy the panel. |  | `d2_UpdateSelectionPanel` `d2_DestroySelectionPanel` | `0x0052fbad` |
-| 7 | Destroy and pick opener | automatic | `item == 1 && count == 0 && person == 0` | Store snapshots, second opener | A Transporter item alone is selected: open the cart panel. | `form = 6` | `d2_OpenTransporterInfoPanel` | `0x0052fbe9` |
-| 8 | Destroy and pick opener | automatic | `!focused && !guard_flag && count == 0 && !sv_building && person == 0` | Store snapshots, second opener | d2_OpenBuildingInfoPanel opens the standard panel outside, the Gebaeude panel inside an own building and nothing inside a foreign or visited building. | `form = interior == 0 ? (visited ? 0 : 1) : (interior == 1 ? 2 : 0)` | `d2_OpenBuildingInfoPanel` | `0x0052fc15` |
+| 0 | -1 No panel | frame | `hud_ok && (dirty \|\| item != p_item \|\| person != p_person \|\| count != p_count \|\| guard_flag != p_guard \|\| sv_building != p_sv \|\| selected_building != p_sel \|\| interior != p_int \|\| visited != p_vis)` | Destroy and pick opener | A snapshot differs or the dirty flag is set: clear the flag and destroy the panel. |  | `sv_UpdateInfoForm` `sv_CloseInfoForm` | `0x0052fbad` |
+| 1 | Standard panel | frame | `hud_ok && (dirty \|\| item != p_item \|\| person != p_person \|\| count != p_count \|\| guard_flag != p_guard \|\| sv_building != p_sv \|\| selected_building != p_sel \|\| interior != p_int \|\| visited != p_vis)` | Destroy and pick opener | A snapshot differs or the dirty flag is set: clear the flag and destroy the panel. |  | `sv_UpdateInfoForm` `sv_CloseInfoForm` | `0x0052fbad` |
+| 2 | Gebaeude (building) panel | frame | `hud_ok && (dirty \|\| item != p_item \|\| person != p_person \|\| count != p_count \|\| guard_flag != p_guard \|\| sv_building != p_sv \|\| selected_building != p_sel \|\| interior != p_int \|\| visited != p_vis)` | Destroy and pick opener | A snapshot differs or the dirty flag is set: clear the flag and destroy the panel. |  | `sv_UpdateInfoForm` `sv_CloseInfoForm` | `0x0052fbad` |
+| 3 | Item panel | frame | `hud_ok && (dirty \|\| item != p_item \|\| person != p_person \|\| count != p_count \|\| guard_flag != p_guard \|\| sv_building != p_sv \|\| selected_building != p_sel \|\| interior != p_int \|\| visited != p_vis)` | Destroy and pick opener | A snapshot differs or the dirty flag is set: clear the flag and destroy the panel. |  | `sv_UpdateInfoForm` `sv_CloseInfoForm` | `0x0052fbad` |
+| 4 | Person panel | frame | `hud_ok && (dirty \|\| item != p_item \|\| person != p_person \|\| count != p_count \|\| guard_flag != p_guard \|\| sv_building != p_sv \|\| selected_building != p_sel \|\| interior != p_int \|\| visited != p_vis)` | Destroy and pick opener | A snapshot differs or the dirty flag is set: clear the flag and destroy the panel. |  | `sv_UpdateInfoForm` `sv_CloseInfoForm` | `0x0052fbad` |
+| 5 | Person group panel | frame | `hud_ok && (dirty \|\| item != p_item \|\| person != p_person \|\| count != p_count \|\| guard_flag != p_guard \|\| sv_building != p_sv \|\| selected_building != p_sel \|\| interior != p_int \|\| visited != p_vis)` | Destroy and pick opener | A snapshot differs or the dirty flag is set: clear the flag and destroy the panel. |  | `sv_UpdateInfoForm` `sv_CloseInfoForm` | `0x0052fbad` |
+| 6 | Transporter (cart) panel | frame | `hud_ok && (dirty \|\| item != p_item \|\| person != p_person \|\| count != p_count \|\| guard_flag != p_guard \|\| sv_building != p_sv \|\| selected_building != p_sel \|\| interior != p_int \|\| visited != p_vis)` | Destroy and pick opener | A snapshot differs or the dirty flag is set: clear the flag and destroy the panel. |  | `sv_UpdateInfoForm` `sv_CloseInfoForm` | `0x0052fbad` |
+| 7 | Destroy and pick opener | automatic | `item == 1 && count == 0 && person == 0` | Store snapshots, second opener | A Transporter item alone is selected: open the cart panel. | `form = 6` | `sv_InfopanelTransporter` | `0x0052fbe9` |
+| 8 | Destroy and pick opener | automatic | `!focused && !guard_flag && count == 0 && !sv_building && person == 0` | Store snapshots, second opener | sv_InfopanelStandard opens the standard panel outside, the Gebaeude panel inside an own building and nothing inside a foreign or visited building. | `form = interior == 0 ? (visited ? 0 : 1) : (interior == 1 ? 2 : 0)` | `sv_InfopanelStandard` | `0x0052fc15` |
 | 9 | Destroy and pick opener | automatic | `!focused && !guard_flag && count == 0` | Store snapshots, second opener | A person or building record is set but the count is 0: nothing opens in the first phase. |  |  | `0x0052fc0f` |
 | 10 | Destroy and pick opener | automatic | `count == 0` | Store snapshots, second opener | Guard flag or focus set and the count is 0: skip the first phase. |  |  | `0x0052fc1e` |
 | 11 | Destroy and pick opener | automatic | `person == p_person && count == p_count` | Store snapshots, second opener | Same person and count as the snapshot: no person panel is opened. |  |  | `0x0052fc2e` |
-| 12 | Destroy and pick opener | automatic | `count > 1` | Store snapshots, second opener | Several persons selected: open the group panel. | `form = 5` | `d2_OpenPersonInfoPanel` | `0x0052fc36` |
-| 13 | Destroy and pick opener | automatic |  | Store snapshots, second opener | One person selected: open its panel, store the person snapshot and refresh once. | `form = 4` | `d2_OpenPersonInfoPanel` `d2_UpdateSelectionPanel` | `0x0052fc41` |
+| 12 | Destroy and pick opener | automatic | `count > 1` | Store snapshots, second opener | Several persons selected: open the group panel. | `form = 5` | `sv_InfopanelPersonen` | `0x0052fc36` |
+| 13 | Destroy and pick opener | automatic |  | Store snapshots, second opener | One person selected: open its panel, store the person snapshot and refresh once. | `form = 4` | `sv_InfopanelPersonen` `sv_UpdateInfoForm` | `0x0052fc41` |
 | 14 | Store snapshots, second opener | automatic | `!focused && interior == 0 && !visited` | Result | Outside any building and nothing focused: the snapshots are stored and the function returns. |  |  | `0x0052fca4` |
-| 15 | Store snapshots, second opener | automatic | `(item != 0 \|\| sv_building) && form == 0` | Result | The item is used when set, otherwise the sv_SelectedBuilding record (0x0052fd64). | `form = 3` | `d2_ShowGebaeudeItemInfoPanel` `d2_UpdateSelectionPanel` | `0x0052fd41` |
+| 15 | Store snapshots, second opener | automatic | `(item != 0 \|\| sv_building) && form == 0` | Result | The item is used when set, otherwise the sv_SelectedBuilding record (0x0052fd64). | `form = 3` | `sv_InfopanelObjekte` `sv_UpdateInfoForm` | `0x0052fd41` |
 | 16 | Store snapshots, second opener | automatic | `!selected_building && interior == 0` | Result | No selected or interior building: the function returns. |  |  | `0x0052fd82` |
-| 17 | Store snapshots, second opener | automatic | `form == 0` | Result | Argument is d2_SelectedBuilding when set, otherwise d2_InteriorBuilding. | `form = 2` | `d2_ShowBuildingInfoPanel` `d2_UpdateSelectionPanel` | `0x0052fdc2` |
-| 18 | Store snapshots, second opener | automatic |  | Result | A form already exists; the opener keeps it. |  | `d2_ShowBuildingInfoPanel` `d2_UpdateSelectionPanel` | `0x0052fdc2` |
+| 17 | Store snapshots, second opener | automatic | `form == 0` | Result | Argument is d2_SelectedBuilding when set, otherwise d2_InteriorBuilding. | `form = 2` | `sv_InfopanelGebaeude` `sv_UpdateInfoForm` | `0x0052fdc2` |
+| 18 | Store snapshots, second opener | automatic |  | Result | A form already exists; the opener keeps it. |  | `sv_InfopanelGebaeude` `sv_UpdateInfoForm` | `0x0052fdc2` |
 | 19 | Result | automatic | `form == 0` | -1 No panel | Enter the state of the opened panel. |  |  | `0x0052fcd4` |
 | 20 | Result | automatic | `form == 1` | Standard panel | Enter the state of the opened panel. |  |  | `0x0052fc58` |
 | 21 | Result | automatic | `form == 2` | Gebaeude (building) panel | Enter the state of the opened panel. |  |  | `0x0052fc58` |
@@ -107,7 +107,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `frame` | d2_UpdateSelectionPanels() | One HUD frame (d2_UpdateBuildingCameraAndUi) or the call from d2_RestoreHudAfterDialog. |
+| `frame` | sv_HandleInfoForm() | One HUD frame (sv_GameInterface) or the call from d2_RestoreHudAfterDialog. |
 
 ## Variables
 
@@ -138,7 +138,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_UpdateSelectionPanels` | native disassembly | EXACT | GOLDTL `0x0052f7b0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `sv_HandleInfoForm` | native disassembly | EXACT | GOLDTL `0x0052f7b0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 
 ## Sub-machines
 
@@ -148,9 +148,9 @@ stateDiagram-v2
 ## Notes
 
 - The compare chain (0x0052fb1d to 0x0052fba1), the opener choice (0x0052fbb2 to 0x0052fc53) and the snapshot stores (0x0052fc6a to 0x0052fdd1) in the GOLDTL bytes agree with the C.
-- Every opener returns at once when d2_InfoPanelFormId is not -1, so only the first successful opener of a rebuild creates the form. The first phase's form values follow d2_OpenBuildingInfoPanel:6-28.
-- Openers can decline for reasons not modelled here: d2_OpenTransporterInfoPanel needs gm_ResolveParentEntity to succeed, d2_ShowGebaeudeItemInfoPanel skips item types 0x92 to 0x97 and 0x2db. The panel then stays closed, or the second phase opens another one.
+- Every opener returns at once when d2_InfoPanelFormId is not -1, so only the first successful opener of a rebuild creates the form. The first phase's form values follow sv_InfopanelStandard:6-28.
+- Openers can decline for reasons not modelled here: sv_InfopanelTransporter needs gm_ResolveParentEntity to succeed, sv_InfopanelObjekte skips item types 0x92 to 0x97 and 0x2db. The panel then stays closed, or the second phase opens another one.
 - When the rebuild is caused by the dirty flag alone and a person is still selected, the person branch at 0x0052fc2e opens nothing because person and count equal their snapshots. d2_DestroyAllHudPanels (0x00527420) sets the dirty flag 0x6a2524 but does not reset the snapshots; the GOLDTL image references the person snapshot 0x77478c and the count snapshot 0x774794 only inside this function.
 - All snapshot stores write the current values. The path at 0x0052fca4 writes 0 to the interior and visited snapshots, which equals their current values on that path. d2_LastFocusedEntityObject (0x774648) is stored but never compared in this function.
-- Only this function calls the five openers. A selected building reaches d2_ShowBuildingInfoPanel only through the second phase, which needs d3_FocusedEntityObject, an interior building or a visited building; otherwise the first phase opens the standard panel.
+- Only this function calls the five openers. A selected building reaches sv_InfopanelGebaeude only through the second phase, which needs d3_FocusedEntityObject, an interior building or a visited building; otherwise the first phase opens the standard panel.
 - The model applies the second phase test at 0x0052fd0d with the first phase result; natively it reads d2_InfoPanelFormId == -1.

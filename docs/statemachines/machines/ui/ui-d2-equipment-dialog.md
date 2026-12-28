@@ -67,7 +67,7 @@ stateDiagram-v2
 | 8 | Selection pending | click-worker |  | Selection pending | One piece moves from the first ticked store slot to the worker and that slot's count drops by one. The same click then also scans the trade cart slots and can hand out one more piece from the first ticked cart slot, without the armed check. The worker model is updated once the server has answered. | `handed_out++` | `cm_BeginCommandSync` `cm_SendSellObjekt` `d2_SetElementValue` `cm_EndCommandSync` `ch_UpdateHeldObjectAttachment` | `d2_RunEquipmentDialog:91` |
 | 9 | Selection pending | click-take-back |  | Selection pending | Every ticked gear slot of every worker goes back to the store. | `taken_back++` | `cm_BeginCommandSync` `cm_SendSellObjekt` `cm_EndCommandSync` `ch_UpdateHeldObjectAttachment` | `d2_RunEquipmentDialog:186` |
 | 10 | Selection pending | right-click |  | Nothing selected | The first right click only clears all ticks. |  | `CountDisplayCounters` `ResetDisplayCounters` `d2_SetElementValue` | `d2_RunEquipmentDialog:235` |
-| 11 | Nothing selected | right-click |  | Closed | With nothing ticked the right click closes the dialog. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunEquipmentDialog:231` |
+| 11 | Nothing selected | right-click |  | Closed | With nothing ticked the right click closes the dialog. |  | `d2_DestroyForm` `sv_ZoomOut` | `d2_RunEquipmentDialog:231` |
 
 ## Events
 

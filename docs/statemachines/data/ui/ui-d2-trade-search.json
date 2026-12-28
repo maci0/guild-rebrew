@@ -208,7 +208,7 @@
         "sv_ClearObjectSelection",
         "d2_RestoreHudAfterDialog",
         "d2_DestroyForm",
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The dialog is removed, the worker selection is cleared and the normal HUD and camera come back.",
       "src": "d2_RunRohstoffsuchenDialog:96"

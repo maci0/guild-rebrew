@@ -496,7 +496,7 @@
         "evt_ExitScript",
         "gm_GetSeason",
         "d3_ApplySeasonTextureSet",
-        "d3_CreateEntityFlagPennant",
+        "sv_SetBuildingFlags",
         "d3_ReleaseUnusedSceneObjects",
         "rd_ConnectBuildingToSupermap",
         "cm_RequestChangeBits",

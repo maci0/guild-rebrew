@@ -5886,7 +5886,7 @@ typedef void (*CutsceneUiCallback)(char*, int, char*, int);
 
 int d3t_GetFreeUniverse(void);
 
-void d3_ApplySceneLightingPreset(void);
+void sv_ExchangeLightSet(void);
 
 /* ADDRESS: GOLDTL 0x004e4730 */
 /* ADDRESS: GOLD 0x004e2e60 */
@@ -5959,7 +5959,7 @@ void cut_StartSceneCutscene(char* sceneName)
 #endif
 	}
 	if (gm_GetSeason(&(*(int*) &gm_ClockTimestampNow)) == 3) {
-		d3_ApplySceneLightingPreset();
+		sv_ExchangeLightSet();
 	}
 	evt_ActiveContextId = -2;
 	cut_SceneCutsceneDepth++;

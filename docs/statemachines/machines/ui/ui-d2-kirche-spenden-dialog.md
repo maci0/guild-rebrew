@@ -52,7 +52,7 @@ stateDiagram-v2
 | Prechecks |  | choice | The game checks that the church belongs to another player and has a recipient for the money. |  |
 | Refusal text shown |  | normal | The player is too poor to donate and can only dismiss an explanation (text 0x1987). No slider and no buttons exist, the element ids stay -1. |  |
 | Amount slider shown |  | normal | The player picks how much to donate to the church owner. Text 0x1988 with a slider from 1 percent of combined wealth up to the clamped balance, buttons from text 0x1989. |  |
-| Closed |  | final | The donation dialog is gone and the camera returns to normal play. d2_DestroyForm and d3_EndCameraAndUiMode. |  |
+| Closed |  | final | The donation dialog is gone and the camera returns to normal play. d2_DestroyForm and sv_ZoomOut. |  |
 | Rejected |  | final | Donating is not possible here, so no dialog appeared. Returned before any form was loaded. |  |
 
 ## Transitions
@@ -66,13 +66,13 @@ stateDiagram-v2
 | 4 | Prechecks | automatic | `!can_afford` | Refusal text shown | The player's funds are below the minimum donation of 1 percent of both players' wealth. The form shows a refusal text only. |  | `d2_LoadForm` `d2_CenterDialogWindows` `io_Text` | `d2_RunKircheSpendenDialog:64` |
 | 5 | Prechecks | automatic |  | Amount slider shown | The player can afford the minimum. The form shows the amount slider and the donate and cancel buttons. |  | `d2_LoadForm` `d2_CenterDialogWindows` `io_Text` `d2_ClampAmountToRange` `d2_SetElementValue` | `d2_RunKircheSpendenDialog:72` |
 | 6 | Refusal text shown | right-click |  | Refusal text shown | The player right clicks to dismiss the dialog. Nothing is sent; the loop ends on the next frame. | `close_requested = 1` |  | `d2_RunKircheSpendenDialog:94` |
-| 7 | Refusal text shown | frame | `close_requested` | Closed | The frame loop sees the close request and ends. The form is removed and the player is back in the game view. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunKircheSpendenDialog:144` |
+| 7 | Refusal text shown | frame | `close_requested` | Closed | The frame loop sees the close request and ends. The form is removed and the player is back in the game view. |  | `d2_DestroyForm` `sv_ZoomOut` | `d2_RunKircheSpendenDialog:144` |
 | 8 | Refusal text shown | frame |  | Refusal text shown | A frame passes with no close request. The dialog stays on screen. |  |  | `d2_RunKircheSpendenDialog:144` |
 | 9 | Amount slider shown | right-click |  | Amount slider shown | The player right clicks to dismiss the dialog. Nothing is sent; the loop ends on the next frame. | `close_requested = 1` |  | `d2_RunKircheSpendenDialog:94` |
 | 10 | Amount slider shown | donate | `stock_ok` | Amount slider shown | The player donates. The money moves to the church object, the owner's opinion of the player rises with the size of the gift, every other person of the owner's faith (byte +0xc, 0 Catholic, 1 Protestant) is pleased a little, and a thank you box (text 0x198a) is shown. Favor value is amount * 255 / combined wealth for the owner and 0.2 of that for each of the 0x300 slots with a valid id and the owner's faith, except the player and the owner. | `donated = 1`<br>`close_requested = 1` | `d2_GetControlValue` `gm_ConvertUnitsToAmount` `sv_CompareSpielerWaehrung` `cm_RequestMoveCredits` `cm_RequestCopyEntityData` `io_sprintf` `sv_MessageBox` | `d2_RunKircheSpendenDialog:101` |
 | 11 | Amount slider shown | donate |  | Amount slider shown | The player pressed donate but holds less money than chosen. sv_CompareSpielerWaehrung shows text 0x75 in a message box; nothing is sent and the dialog stays open. |  | `d2_GetControlValue` `gm_ConvertUnitsToAmount` `sv_CompareSpielerWaehrung` | `d2_RunKircheSpendenDialog:101` |
 | 12 | Amount slider shown | cancel |  | Amount slider shown | The player presses cancel and leaves without donating. | `close_requested = 1` |  | `d2_RunKircheSpendenDialog:140` |
-| 13 | Amount slider shown | frame | `close_requested` | Closed | The frame loop sees the close request and ends. The form is removed and the player is back in the game view. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunKircheSpendenDialog:144` |
+| 13 | Amount slider shown | frame | `close_requested` | Closed | The frame loop sees the close request and ends. The form is removed and the player is back in the game view. |  | `d2_DestroyForm` `sv_ZoomOut` | `d2_RunKircheSpendenDialog:144` |
 | 14 | Amount slider shown | frame |  | Amount slider shown | A frame passes with no close request. The dialog stays on screen. |  |  | `d2_RunKircheSpendenDialog:144` |
 
 ## Events

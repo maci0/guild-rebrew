@@ -56,7 +56,7 @@ stateDiagram-v2
 | 4 | Wait for the command | command-done |  | Level dialog open | The server processed the order. A sound confirms it and the dialog closes. | `close_requested = 1` | `d3snd_PlaySoundEffect` | `d2_RunBeweiseFaelschenDialog:159` |
 | 5 | Level dialog open | cancel |  | Level dialog open | The player presses the cancel button. Nothing is ordered and the dialog closes at the end of this frame. | `close_requested = 1` |  | `d2_RunBeweiseFaelschenDialog:163` |
 | 6 | Level dialog open | right-click |  | Level dialog open | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_RunBeweiseFaelschenDialog:73` |
-| 7 | Level dialog open | automatic | `close_requested` | Closed | The dialog is removed and the camera returns to the cabinet room. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunBeweiseFaelschenDialog:167` |
+| 7 | Level dialog open | automatic | `close_requested` | Closed | The dialog is removed and the camera returns to the cabinet room. |  | `d2_DestroyForm` `sv_ZoomOut` | `d2_RunBeweiseFaelschenDialog:167` |
 
 ## Events
 
@@ -88,6 +88,6 @@ stateDiagram-v2
 
 ## Notes
 
-- The early return without a target does not call d3_EndCameraAndUiMode (d2_RunBeweiseFaelschenDialog:27).
+- The early return without a target does not call sv_ZoomOut (d2_RunBeweiseFaelschenDialog:27).
 - A failed check leaves the dialog open. The checks show their own message boxes: sv_CompareSpielerWaehrung text 0x75, sv_CompareSpielerAps text 0x74, he_HasNoActiveAssassinAction he_AssassinActionActiveMessage.
 - The target picker state links to ui-d2-target-picker, which keeps its own parent.

@@ -139,7 +139,7 @@
     {
       "id": "picking",
       "label": "Hover and click picking",
-      "doc": "The game finds out what is under the cursor in the 3D scene and what the player clicked. Calls sv_UpdateSceneHover (not in alternate selection mode, bit 0x8000), then sv_HandleObjects (bit 0x10) and sv_UpdateObjectSelection (bit 0x20). The last two, and the tooltip and hover reset done without bit 0x10, are skipped while the player drags with the right button, that is while the right-drag latch (symbol io_MiddleButtonHeld) is set.",
+      "doc": "The game finds out what is under the cursor in the 3D scene and what the player clicked. Calls sv_HandleCursorAnis (not in alternate selection mode, bit 0x8000), then sv_HandleObjects (bit 0x10) and sv_UpdateObjectSelection (bit 0x20). The last two, and the tooltip and hover reset done without bit 0x10, are skipped while the player drags with the right button, that is while the right-drag latch (symbol io_MiddleButtonHeld) is set.",
       "machine": "app-sv-scene-hover"
     },
     {
@@ -196,7 +196,7 @@
         "cut_FindCutsceneById",
         "d2_ShowStatusBanner",
         "d2_ProcessMouseInput",
-        "d2_UpdateBuildingCameraAndUi"
+        "sv_GameInterface"
       ],
       "doc": "Windows messages and the oldest queued mouse snapshot are taken in, so the frame works on fresh input.",
       "src": "main_RunFrameLoop:19"
@@ -249,7 +249,7 @@
         "scene_drawn = modal == 0 && (flags & 0x40) != 0"
       ],
       "calls": [
-        "d3_UpdateDaylightPhase",
+        "sv_SetLightByTime",
         "d3q_MarkHidden",
         "d3t_Update",
         "d3_Update"
@@ -263,7 +263,7 @@
       "event": "step",
       "calls": [
         "ch_CollectContextCharacters",
-        "d3_UpdateBuildingSceneScripts",
+        "sv_HandleScripts",
         "d2_UpdateBuildingWorkerSlots",
         "ch_RestorePosition",
         "ch_Update",
@@ -295,12 +295,12 @@
         "picked = !close_req && (flags & 0x100000) == 0"
       ],
       "calls": [
-        "sv_UpdateSceneHover",
+        "sv_HandleCursorAnis",
         "d2_SetMouseTooltip",
         "d2_SetOverlayAnimation",
         "sv_HandleObjects",
         "sv_UpdateObjectSelection",
-        "d2_UpdateHoverTooltip",
+        "sv_HandleCitizenComments",
         "d2_UpdateSceneTooltip"
       ],
       "doc": "The object under the mouse was determined and clicks on the scene were handled.",

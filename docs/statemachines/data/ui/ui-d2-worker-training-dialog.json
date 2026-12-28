@@ -123,7 +123,7 @@
     {
       "id": "closed",
       "label": "Form destroyed",
-      "doc": "d2_RestoreHudAfterDialog, d2_DestroyForm, d3_EndCameraAndUiMode, then the selection is cleared.",
+      "doc": "d2_RestoreHudAfterDialog, d2_DestroyForm, sv_ZoomOut, then the selection is cleared.",
       "kind": "final"
     }
   ],
@@ -150,7 +150,7 @@
       "calls": [
         "d2_RestoreHudAfterDialog",
         "d2_DestroyForm",
-        "d3_EndCameraAndUiMode",
+        "sv_ZoomOut",
         "sv_ClearObjectSelection"
       ],
       "src": "0x005c7bf0",

@@ -176,7 +176,7 @@
       "to": "prepare",
       "event": "enter",
       "calls": [
-        "sv_ResetSelectionState",
+        "sv_DeselectAllObjects",
         "sv_ClearObjectSelection"
       ],
       "doc": "A room object was chosen inside a building. The base frame depth is raised for the room's dialogs.",

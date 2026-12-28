@@ -66,7 +66,7 @@ stateDiagram-v2
 | 0x30 Production settings | `0x30` | normal | d2_RunProdSettingsDialog(building, owner record). | [Production settings dialog](ui-d2-prod-settings-dialog.md) |
 | 0x40 Meisterbrief info | `0x40` | normal | d2_ShowMeisterbriefDialog(building). |  |
 | 0x50 Request pending | `0x50` | normal | d2_ShowMeisterbriefPendingDialog(building). |  |
-| Returned |  | final | d3_EndCameraAndUiMode. |  |
+| Returned |  | final | The dialog returned and the interior camera and UI mode ended. |  |
 | Ignored |  | final | The building does not belong to the local player. Nothing opens. |  |
 
 ## Transitions
@@ -86,11 +86,11 @@ stateDiagram-v2
 | 10 | Route by mode | automatic | `mode == 0x30` | 0x30 Production settings | Opens the production settings of the workshop. |  | `d2_RunProdSettingsDialog` | `d2_OpenMeisterbriefDialog:47` |
 | 11 | Route by mode | automatic | `mode == 0x40` | 0x40 Meisterbrief info | Opens the Meisterbrief information screen. |  | `d2_ShowMeisterbriefDialog` | `d2_OpenMeisterbriefDialog:50` |
 | 12 | Route by mode | automatic |  | 0x50 Request pending | Opens the notice that the request is still pending. |  | `d2_ShowMeisterbriefPendingDialog` | `d2_OpenMeisterbriefDialog:53` |
-| 13 | 0x10 Confirm, level reached | dialog-returns |  | Returned | The request dialog returned. The interior camera and UI mode end. |  | `d3_EndCameraAndUiMode` | `d2_OpenMeisterbriefDialog:57` |
-| 14 | 0x20 Confirm, level not listed | dialog-returns |  | Returned | The request dialog returned. The interior camera and UI mode end. |  | `d3_EndCameraAndUiMode` | `d2_OpenMeisterbriefDialog:57` |
-| 15 | 0x30 Production settings | dialog-returns |  | Returned | The production settings returned. The interior camera and UI mode end. |  | `d3_EndCameraAndUiMode` | `d2_OpenMeisterbriefDialog:57` |
-| 16 | 0x40 Meisterbrief info | dialog-returns |  | Returned | The information screen returned. The interior camera and UI mode end. |  | `d3_EndCameraAndUiMode` | `d2_OpenMeisterbriefDialog:57` |
-| 17 | 0x50 Request pending | dialog-returns |  | Returned | The pending notice returned. The interior camera and UI mode end. |  | `d3_EndCameraAndUiMode` | `d2_OpenMeisterbriefDialog:57` |
+| 13 | 0x10 Confirm, level reached | dialog-returns |  | Returned | The request dialog returned. The interior camera and UI mode end. |  | `sv_ZoomOut` | `d2_OpenMeisterbriefDialog:57` |
+| 14 | 0x20 Confirm, level not listed | dialog-returns |  | Returned | The request dialog returned. The interior camera and UI mode end. |  | `sv_ZoomOut` | `d2_OpenMeisterbriefDialog:57` |
+| 15 | 0x30 Production settings | dialog-returns |  | Returned | The production settings returned. The interior camera and UI mode end. |  | `sv_ZoomOut` | `d2_OpenMeisterbriefDialog:57` |
+| 16 | 0x40 Meisterbrief info | dialog-returns |  | Returned | The information screen returned. The interior camera and UI mode end. |  | `sv_ZoomOut` | `d2_OpenMeisterbriefDialog:57` |
+| 17 | 0x50 Request pending | dialog-returns |  | Returned | The pending notice returned. The interior camera and UI mode end. |  | `sv_ZoomOut` | `d2_OpenMeisterbriefDialog:57` |
 
 ## Events
 

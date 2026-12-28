@@ -2253,7 +2253,7 @@ instruction, and edition differences.
 
 - RELOC in GoldTL (0x5186c0), GoldDETL (0x503130) and Gold (0x514ec0).
 - The range test rejects index 0xfffe first, so the placeholder branch for 0xfffe that follows it cannot be reached.
-- No C source calls this function by name. In GoldTL it is called at 0x0052dfa9 (d2_ShowBuildingInfoPanel), 0x0052e68b (d2_OpenBuildingInfoPanel), 0x0052e865 (d2_OpenPersonInfoPanel), 0x0052eab7 and 0x0052ef09 (d2_UpdateSelectionPanel area), the building and person panels.
+- No C source calls this function by name. In GoldTL it is called at 0x0052dfa9 (sv_InfopanelGebaeude), 0x0052e68b (sv_InfopanelStandard), 0x0052e865 (sv_InfopanelPersonen), 0x0052eab7 and 0x0052ef09 (sv_UpdateInfoForm area), the building and person panels.
 - The text bank base numbers come in pairs selected by byte +9 of the slot (sex). In the game's text data the lower base of each pair is the male bank (keys _TITEL_MAENNLICH 0x114, _BERUFE_MAENNLICH 0x130, _PERSONAL_MAENNLICH 0x20d, _AEMTER_MAENNLICH 0x253) and the higher the female bank (0x11e, 0x18f, 0x230, 0x27b), so byte +9 is 0 for men and nonzero for women.
 
 ### [Queued mouse snapshots](machines/app/app-io-input-snapshot-queue.md)
@@ -2303,7 +2303,7 @@ instruction, and edition differences.
 - With addresses masked, GoldDETL 0x518f50 is instruction for instruction equal to GoldTL. Gold 0x52aea0 is equal except for the flag test of the camera flight: Gold tests bit 1 of +0x211 (0x0052b0fb) where GoldTL tests bit 0x40 of +0x214 (0x0053082b).
 - The building-entry path (d2_InsideBuildingActive with d2_EnteredBuilding.entity, d2_EnteredBuilding.objekt and its name) looks up the entrance object by name with d3_FindObject(0, 0x60, 0, name) and clears the flag.
 
-### [Scene hover target and cursor (sv_UpdateSceneHover)](machines/app/app-sv-scene-hover.md)
+### [Scene hover target and cursor (sv_HandleCursorAnis)](machines/app/app-sv-scene-hover.md)
 
 - Read from the GoldTL bytes at 0x52fde0. The native control flow agrees with the C source.
 - The pick tries object class mask 0x20 first and 0x40 second (d3_GetObject).
@@ -3481,8 +3481,8 @@ instruction, and edition differences.
 
 ### [Camera animation ownership](machines/engine3d/d3-camera-control.md)
 
-- d3t_SetObject and d3_AnimateCameraToStoredTransform both forward to d3t_SetObjectDirect (GOLDTL 0x00412b10, RELOC). It does not call StartObjectTransformAnimation but has the same steps: it returns 0 when d3_CameraAnimating is set and the object is the active camera (d3t_SetObjectDirect:22), turns the object at once to the wrapped target rotation when flag 8 is given (d3t_SetObjectDirect:75), records the camera target in d3_CameraTargetPos and d3_SavedCameraRotation, creates the two keyframe track, and for the active camera sets d3_CameraAnimating, d3_ActiveCameraAnimation and bit 0x08 of byte +0x2d of the track (d3t_SetObjectDirect:105-107).
-- The normal end of a flight is in d3t_Update (frees the track and clears both flags once track byte +0x2d has mask 0x20), modelled in d3-camera-animation together with d3t_CameraFly, StopCameraFlight and StopCameraFlight. Other code also clears both flags and is not modelled here: d3_FocusCameraOnEntity, d3_SnapCameraToEntity, d3_AnimateCameraToObject, d3_UpdateCameraAtScreenEdges, d2_UpdateBuildingCameraAndUi, cut_CleanupCutscene, ch_MoveCamera, gm_ShutdownGameRuntime and d2_RunParentProfessionSelection (found by grep).
+- d3t_SetObject and sv_SetStandardCamera both forward to d3t_SetObjectDirect (GOLDTL 0x00412b10, RELOC). It does not call StartObjectTransformAnimation but has the same steps: it returns 0 when d3_CameraAnimating is set and the object is the active camera (d3t_SetObjectDirect:22), turns the object at once to the wrapped target rotation when flag 8 is given (d3t_SetObjectDirect:75), records the camera target in d3_CameraTargetPos and d3_SavedCameraRotation, creates the two keyframe track, and for the active camera sets d3_CameraAnimating, d3_ActiveCameraAnimation and bit 0x08 of byte +0x2d of the track (d3t_SetObjectDirect:105-107).
+- The normal end of a flight is in d3t_Update (frees the track and clears both flags once track byte +0x2d has mask 0x20), modelled in d3-camera-animation together with d3t_CameraFly, StopCameraFlight and StopCameraFlight. Other code also clears both flags and is not modelled here: d3_FocusCameraOnEntity, d3_SnapCameraToEntity, d3_AnimateCameraToObject, d3_UpdateCameraAtScreenEdges, sv_GameInterface, cut_CleanupCutscene, ch_MoveCamera, gm_ShutdownGameRuntime and d2_RunParentProfessionSelection (found by grep).
 - main_RunFrameLoop:328,361 also test d3_ActiveCameraAnimation before handling world clicks (seen by grep only).
 
 ### [Camera edge scrolling and scroll cursor](machines/engine3d/d3-camera-edge-pan.md)
@@ -3515,11 +3515,11 @@ instruction, and edition differences.
 
 ### [Character work animation scripts in buildings](machines/engine3d/d3-building-scene-scripts.md)
 
-- Job name selection (d3_UpdateBuildingSceneScripts:50-128): he_FindActionMetaName gives the name of the current action; without one, category 0x16 buildings use besucher for the selected visitor, category 1 buildings use bewohner for residents, and employees of the building without a script use meister, faulenzen or pause. A character with action 0x1c and mask 1 of +0x1b4 gets faulenzen whenever it has no script yet (d3_UpdateBuildingSceneScripts:124-128).
-- The scene name is Training_Allgemein for character type 0x16, else the building scene name or the selected object's name (d3_UpdateBuildingSceneScripts:160-170). The script path root is x:\engine\gfx\scripts\.
-- The free variant scan (d3_UpdateBuildingSceneScripts:140-159) stops at the first other character whose script name has a non-digit after the job name, so later characters are not checked; a digit 8 or 9 is written past the 8 entry flag array; with all 8 variants taken k is 8. A missing variant file falls back to variant 0 even when that spot is in use.
-- Every 500 game ticks the function also notifies the scene hook with code 6 (d3_UpdateBuildingSceneScripts:35-42).
-- A stored script id whose script no longer exists is neither restarted nor cleared by this function (d3_UpdateBuildingSceneScripts:131-134).
+- Job name selection (sv_HandleScripts:50-128): he_FindActionMetaName gives the name of the current action; without one, category 0x16 buildings use besucher for the selected visitor, category 1 buildings use bewohner for residents, and employees of the building without a script use meister, faulenzen or pause. A character with action 0x1c and mask 1 of +0x1b4 gets faulenzen whenever it has no script yet (sv_HandleScripts:124-128).
+- The scene name is Training_Allgemein for character type 0x16, else the building scene name or the selected object's name (sv_HandleScripts:160-170). The script path root is x:\engine\gfx\scripts\.
+- The free variant scan (sv_HandleScripts:140-159) stops at the first other character whose script name has a non-digit after the job name, so later characters are not checked; a digit 8 or 9 is written past the 8 entry flag array; with all 8 variants taken k is 8. A missing variant file falls back to variant 0 even when that spot is in use.
+- Every 500 game ticks the function also notifies the scene hook with code 6 (sv_HandleScripts:35-42).
+- A stored script id whose script no longer exists is neither restarted nor cleared by this function (sv_HandleScripts:131-134).
 - GOLD 0x0052b530 and GOLDDETL 0x005195e0 are RELOC twins.
 
 ### [Construction site stage meshes](machines/engine3d/d3-build-stage-meshes.md)
@@ -3545,9 +3545,9 @@ instruction, and edition differences.
 
 ### [Daylight phase and scene lighting](machines/engine3d/d3-daylight-phase.md)
 
-- Timeline thresholds are the six second-of-day values gm_DaylightPhaseSchedule[0..5].v (d3_UpdateDaylightPhase:24-55), read in d3_UpdateDaylightPhase (0x0052a983 to 0x0052aa27). Each 10 byte record also holds the hour and the minute. The client images start them at 4:00, 6:00, 12:00, 16:00, 18:00 and 19:00. gm_UpdateDaylightSchedule replaces them from gm_DaylightScheduleTable at each player turn (gm_BeginPlayerTurn) and after main_RunGameLoop loads a network savegame: spring 6:30, 8:30, 10:30, 17:30, 19:30, 21:30; summer 5:00, 7:00, 9:00, 19:00, 21:00, 23:00; autumn 7:00, 9:00, 11:00, 17:00, 19:00, 21:00; winter 8:00, 10:00, 11:30, 16:00, 17:00, 19:00.
-- The blend is flagged as a hard change when the cloud factor moved by more than 0.2, the timeline jumped by 100 or more, or the scene context changed (d3_UpdateDaylightPhase:67-72).
-- The cloud cover value is the current alpha of d3_CloudSkyLayer divided by 255 (d3_UpdateDaylightPhase:43); see d3-sky-layer-alpha-fade.
+- Timeline thresholds are the six second-of-day values gm_DaylightPhaseSchedule[0..5].v (sv_SetLightByTime:24-55), read in sv_SetLightByTime (0x0052a983 to 0x0052aa27). Each 10 byte record also holds the hour and the minute. The client images start them at 4:00, 6:00, 12:00, 16:00, 18:00 and 19:00. gm_UpdateDaylightSchedule replaces them from gm_DaylightScheduleTable at each player turn (gm_BeginPlayerTurn) and after main_RunGameLoop loads a network savegame: spring 6:30, 8:30, 10:30, 17:30, 19:30, 21:30; summer 5:00, 7:00, 9:00, 19:00, 21:00, 23:00; autumn 7:00, 9:00, 11:00, 17:00, 19:00, 21:00; winter 8:00, 10:00, 11:30, 16:00, 17:00, 19:00.
+- The blend is flagged as a hard change when the cloud factor moved by more than 0.2, the timeline jumped by 100 or more, or the scene context changed (sv_SetLightByTime:67-72).
+- The cloud cover value is the current alpha of d3_CloudSkyLayer divided by 255 (sv_SetLightByTime:43); see d3-sky-layer-alpha-fade.
 - gm_UpdateWeatherAndSky sets d3_LastDaylightTimelinePos to -100 before calling, which forces a full update (gm_UpdateWeatherAndSky:215).
 - GOLD 0x00525b10 and GOLDDETL 0x00513b70 are RELOC twins; GOLD uses its own scene visit helper.
 
@@ -3911,10 +3911,10 @@ instruction, and edition differences.
 
 ### [Player camera controller](machines/engine3d/d3-camera-controller.md)
 
-- d3_UpdateCameraFromMouse is skipped while main_LoopFlags has mask 0x8000 set (d3_UpdateCameraController:10), and d3_AdjustCameraHeight runs only when cut_CameraUpdateEnabled is set and Tab is not held (d3_UpdateCameraController:13).
-- The camera pose is saved to the player's entity only in the outermost frame loop and outside buildings (d3_UpdateCameraController:16).
+- sv_HandleRotation is skipped while main_LoopFlags has mask 0x8000 set (sv_HandleScrolling:10), and d3_AdjustCameraHeight runs only when cut_CameraUpdateEnabled is set and Tab is not held (sv_HandleScrolling:13).
+- The camera pose is saved to the player's entity only in the outermost frame loop and outside buildings (sv_HandleScrolling:16).
 - CursorOsBypass is the shared cursor capture flag. Inside this part it is cleared by d3-camera-mouse-drag (0x0052c0f6) and d3-free-camera-input (0x0044923f, 0x00449311) and set again when those drags end and by the suspended branch here.
-- GOLD (0x00527680) uses its own viewport size globals and cursor variable in the suspended branch (d3_UpdateCameraController:44-56). GOLDDETL twin at 0x005156d0.
+- GOLD (0x00527680) uses its own viewport size globals and cursor variable in the suspended branch (sv_HandleScrolling:44-56). GOLDDETL twin at 0x005156d0.
 - The flag read here, 0x14ce8e8 (C name io_MiddleButtonHeld), is the right button drag latch: ctr_MouseButtonEvent sets its source (input state index 10, 0x14ce948) while DirectInput button 1 (the right button, swapped with the left when 0x6b5c94 is set) is down for more than 0x0f ticks or has moved more than 3 pixels (0x00411d2a, 0x00411d6b), and ctr_Update copies it to 0x14ce8e8 (0x00412709). The middle button (DirectInput button 2) feeds state indices 12 to 15 only.
 
 ### [Positional sound source voice](machines/engine3d/d3snd-positional-source-voice.md)
@@ -3984,8 +3984,8 @@ instruction, and edition differences.
 ### [Right button camera drag](machines/engine3d/d3-camera-mouse-drag.md)
 
 - GOLD 0x00526d30, GOLDDETL 0x00514d80. Read from GOLDTL bytes: the early return at 0x0052c07f, pan flag 0x00774774 set at 0x0052c0ec with CursorOsBypass cleared at 0x0052c0f6, orbit flag 0x0077475c set at 0x0052c154 and cleared at 0x0052c211, pan end at 0x0052c2b3 to 0x0052c2de, the height call at 0x0052c55f and the moved flag at 0x0052c976.
-- The motion arithmetic from 0x0052c308 to 0x0052c976 was compared with d3_UpdateCameraFromMouse:100-256 instruction by instruction and agrees, including the constants 5.0 (0x00662a98), 0.0015 (0x00665e04), 0.0035 (0x00665e00), 0.1 (0x00662a3c), 2/33 (0x00665df8) and 20.0 (0x0066430c) and the tolerances 0.1 and 0.001. The both-buttons branch calls d3_SetObjectPosition and d3_SetObjectAngle (0x0052c439, 0x0052c44a) and changes yaw, pitch and height; the right-button-only branch calls only d3_SetObjectPosition (0x0052c8b3) and slides the camera. The z clamp keeps z at or above the far bound ((cells - 20) * +0x18) and below the near bound (20 * +0x18) as written (0x0052c87b to 0x0052c89f), which is a clamp only when the cell size +0x18 is negative; the value of +0x18 was not read.
-- The return value is moved flag - wheel up + wheel down + orbit flag (d3_UpdateCameraFromMouse:253).
+- The motion arithmetic from 0x0052c308 to 0x0052c976 was compared with sv_HandleRotation:100-256 instruction by instruction and agrees, including the constants 5.0 (0x00662a98), 0.0015 (0x00665e04), 0.0035 (0x00665e00), 0.1 (0x00662a3c), 2/33 (0x00665df8) and 20.0 (0x0066430c) and the tolerances 0.1 and 0.001. The both-buttons branch calls d3_SetObjectPosition and d3_SetObjectAngle (0x0052c439, 0x0052c44a) and changes yaw, pitch and height; the right-button-only branch calls only d3_SetObjectPosition (0x0052c8b3) and slides the camera. The z clamp keeps z at or above the far bound ((cells - 20) * +0x18) and below the near bound (20 * +0x18) as written (0x0052c87b to 0x0052c89f), which is a clamp only when the cell size +0x18 is negative; the value of +0x18 was not read.
+- The return value is moved flag - wheel up + wheel down + orbit flag (sv_HandleRotation:253).
 - The flag read here, 0x14ce8e8 (C name io_MiddleButtonHeld), is the right button drag latch: ctr_MouseButtonEvent sets its source (input state index 10, 0x14ce948) while DirectInput button 1 (the right button, swapped with the left when 0x6b5c94 is set) is down for more than 0x0f ticks or has moved more than 3 pixels (0x00411d2a, 0x00411d6b), and ctr_Update copies it to 0x14ce8e8 (0x00412709). The middle button (DirectInput button 2) feeds state indices 12 to 15 only.
 
 ### [Right button drag latch of d3_UpdateMouseDragCamera](machines/engine3d/d3-camera-debug-drag.md)
@@ -4011,7 +4011,7 @@ instruction, and edition differences.
 
 - d3_SetObjectEvent (+0x1d4) and d3e_RegisterSceneEvent (+0x3c8) have identical logic; the src lines refer to the scene version.
 - The loaders d3e_ReadSceneEvents and d3_ReadObjectEvents read a count and then name/value string pairs; d3_WriteEventTable writes the count of set slots followed by d3_FindEventName(i) and the stored name for each.
-- Slot 4 (+0x210) is fired on entering a building view in gm_RunGebaeudeVisit:86, slot 5 (+0x294) when the visit ends (gm_RunGebaeudeVisit:266) and in cut_CleanupCutscene:21, slot 6 (+0x318) every 500 ticks in d3_UpdateBuildingSceneScripts:39.
+- Slot 4 (+0x210) is fired on entering a building view in gm_RunGebaeudeVisit:86, slot 5 (+0x294) when the visit ends (gm_RunGebaeudeVisit:266) and in cut_CleanupCutscene:21, slot 6 (+0x318) every 500 ticks in sv_HandleScripts:39.
 - d3e_EventHandlerResolver is set to evt_DefaultGetHandlerFunc in main_OpenEngine.
 - The object table is freed in d3_DisposeObject, see d3-object-dispose.
 
@@ -4205,7 +4205,7 @@ instruction, and edition differences.
 
 - The same frame step also scrolls the layer: U offset at +4 advances by the scroll rate at +8 times elapsed ticks, modulo 1.
 - GOLD stores the same fields three or four bytes lower (start 0x24, target 0x25, alpha 0x26, flags 0x22); see SKY_LAYER.
-- d3_UpdateDaylightPhase reads the current alpha of d3_CloudSkyLayer as the cloud cover factor.
+- sv_SetLightByTime reads the current alpha of d3_CloudSkyLayer as the cloud cover factor.
 
 ### [Smoke puff activity window](machines/engine3d/d3-smoke-particle-window.md)
 
@@ -4811,8 +4811,8 @@ instruction, and edition differences.
 
 ### [Character flag +0x1b4 bit 0: master active, assistant idling](machines/game-rules/character-script-flag.md)
 
-- Readers, all of the bit on the character: as master test through gm_FindBuildingOwner, sv_MeisterAktiv (blocks d2_OpenFriedhofGehilfenDialog, d2_RunProductionTradeDialog, d2_RunRohstoffsuchenDialog, d2_ShowLagerOptions, d2_RunFriedhofUpgradeWorkerDialog, d2_OpenRazziaDialog with text 0x78), ai_CalcMeister and ai_RepairMeisterObjects (the AI master only works while the bit is set), he_RunArbeiterEinstellen, he_RunEntfuehrungHostage, he_RunSpielerTrainieren, he_RunUpgradeDummy, he_RunSellGebaeudeObjekt, he_RunProduktion:63,129,394, he_RunGebSpionage, he_RunTaschendieb, he_RunUpgraden, he_RunGetierFangen, he_RunBuildingExpansion, he_RunGrabpflege:79, he_RunLagerErweitern, he_RunGebUpgraden, he_RunKraeuter, he_RunGebRenovieren, he_RunRohstoffsuchen:151,177, he_RunAction0x93 state 1. As assistant test on the character itself: d3_UpdateBuildingSceneScripts (faulenzen), sv_UpdateSceneHover (text 0x414c 'Clout X one...', cursor 0x2e), sv_HandleObjects (an idling role 0x1c character cannot be selected), he_DispatchEntityInteractReturn, he_RunProduktion:219 (work rate 0.01), he_RunGrabpflege:45 (grave care at a quarter), he_RunRohstoffsuchen:46 (not counted as a contributor), ai_ClearWorkerAiFlag.
-- The C of he_RunEntfuehrungHostage, he_RunRohstoffsuchen, he_RunProduktion, he_RunGebSpionage, sv_HandleObjects, sv_UpdateSceneHover, gm_UpdateOwnerBuildings, he_RunAction0x93 and he_RunKraeuter is not proven equal to the program. Each of their bit 0 tests was checked in GOLDTL native code (test byte ptr [reg + 0x1b4], 1 with the branch sense of the C), so the reader list holds.
+- Readers, all of the bit on the character: as master test through gm_FindBuildingOwner, sv_MeisterAktiv (blocks d2_OpenFriedhofGehilfenDialog, d2_RunProductionTradeDialog, d2_RunRohstoffsuchenDialog, d2_ShowLagerOptions, d2_RunFriedhofUpgradeWorkerDialog, d2_OpenRazziaDialog with text 0x78), ai_CalcMeister and ai_RepairMeisterObjects (the AI master only works while the bit is set), he_RunArbeiterEinstellen, he_RunEntfuehrungHostage, he_RunSpielerTrainieren, he_RunUpgradeDummy, he_RunSellGebaeudeObjekt, he_RunProduktion:63,129,394, he_RunGebSpionage, he_RunTaschendieb, he_RunUpgraden, he_RunGetierFangen, he_RunBuildingExpansion, he_RunGrabpflege:79, he_RunLagerErweitern, he_RunGebUpgraden, he_RunKraeuter, he_RunGebRenovieren, he_RunRohstoffsuchen:151,177, he_RunAction0x93 state 1. As assistant test on the character itself: sv_HandleScripts (faulenzen), sv_HandleCursorAnis (text 0x414c 'Clout X one...', cursor 0x2e), sv_HandleObjects (an idling role 0x1c character cannot be selected), he_DispatchEntityInteractReturn, he_RunProduktion:219 (work rate 0.01), he_RunGrabpflege:45 (grave care at a quarter), he_RunRohstoffsuchen:46 (not counted as a contributor), ai_ClearWorkerAiFlag.
+- The C of he_RunEntfuehrungHostage, he_RunRohstoffsuchen, he_RunProduktion, he_RunGebSpionage, sv_HandleObjects, sv_HandleCursorAnis, gm_UpdateOwnerBuildings, he_RunAction0x93 and he_RunKraeuter is not proven equal to the program. Each of their bit 0 tests was checked in GOLDTL native code (test byte ptr [reg + 0x1b4], 1 with the branch sense of the C), so the reader list holds.
 - The two meanings share one bit because gm_FindBuildingOwner only returns kind 1, 2, 6 or 7 characters while the assistant tests look at role 0x1b or 0x1c characters. Whether one character can be both was not checked.
 - ls_SaveEntities writes the 16 bytes at +0x1b4; its native code was not read.
 
@@ -4926,7 +4926,7 @@ instruction, and edition differences.
 
 - The scene load is also forced when the context byte is 0xff or the per context flag at VISIT_FLAGS is set.
 - VISIT_MSG, VISIT_FLAGS and VISIT_STRIDE differ per edition (GoldTL 0x7746d0, 0x1043695, 0x3dc; GOLDDETL 0x71d7ec, 0xfe8595, 0x3dc; GOLD 0x6f2314, 0xfd7f75, 0x3e0).
-- gm_ChangeBuildingRoom is called while the menu runs, by d2_UpdateBuildingCameraAndUi and by the ground plan (d2_UpdateBuildingGroundplan). It takes either a room type or the number of a state 2 room object, and leaves the menu by setting d2_DialogCloseRequested to the current frame loop depth.
+- gm_ChangeBuildingRoom is called while the menu runs, by sv_GameInterface and by the ground plan (d2_UpdateBuildingGroundplan). It takes either a room type or the number of a state 2 room object, and leaves the menu by setting d2_DialogCloseRequested to the current frame loop depth.
 - Called from d2_RunWorldHudLoop.
 
 ### [Gegenspionage action](machines/game-rules/gegenspionage-action.md)
@@ -6305,7 +6305,7 @@ instruction, and edition differences.
 ### [Amt (office) chamber overview menu](machines/ui/ui-d2-amt-chamber-menu.md)
 
 - Button 0 gets its clickable fields only when enableFirst is nonzero (d2_RunAmtChamberMenu:34). d2_RunAmtCandidatesMenu, d2_OpenTagesordnungDialog and d2_ShowAmtInfo pass 1; d2_RunHighOfficePrivilegeDialog passes 0 with d2_RunOfficeDiscordDialog (levels 0x1f, 0x21) or d2_RunOfficeFeudDialog as callback (d2_RunHighOfficePrivilegeDialog:35-38). The title text is the second argument, or text 0xa2 when it is 0 (d2_RunAmtChamberMenu:19).
-- d2_RunAmtCandidatesMenu (d2_RunAmtCandidatesMenu:3) and d2_OpenTagesordnungDialog (d2_OpenTagesordnungDialog:3) call d3_EndCameraAndUiMode after the menu returns.
+- d2_RunAmtCandidatesMenu (d2_RunAmtCandidatesMenu:3) and d2_OpenTagesordnungDialog (d2_OpenTagesordnungDialog:3) call sv_ZoomOut after the menu returns.
 - The callback state links to the candidates dialog. With d2_RunTagesordnungDialog as callback another dialog runs in that state.
 
 ### [Amtsbewerbung (office application) dialog](machines/ui/ui-d2-amtsbewerbung-dialog.md)
@@ -6348,7 +6348,7 @@ instruction, and edition differences.
 
 ### [Beweise faelschen (forge evidence) dialog](machines/ui/ui-d2-beweise-faelschen-dialog.md)
 
-- The early return without a target does not call d3_EndCameraAndUiMode (d2_RunBeweiseFaelschenDialog:27).
+- The early return without a target does not call sv_ZoomOut (d2_RunBeweiseFaelschenDialog:27).
 - A failed check leaves the dialog open. The checks show their own message boxes: sv_CompareSpielerWaehrung text 0x75, sv_CompareSpielerAps text 0x74, he_HasNoActiveAssassinAction he_AssassinActionActiveMessage.
 - The target picker state links to ui-d2-target-picker, which keeps its own parent.
 
@@ -6477,7 +6477,7 @@ instruction, and edition differences.
 - Right release, a refused cost and a first map close all only set d2_DialogCloseRequested; the rest of the frame still runs before main_RunFrameLoop (handler 0x005988b0, flags 0x657c7) returns 0.
 - io_LastKeyScancode (0x014cf950) is set to 0 at the start of each input drain (ctr_GetKeys, 0x004124b3), so no key stays set across drains and the city map does not reopen every frame.
 - The placing states of ui-d2-stadt-bauen-dialog and ui-d2-building-menu both link here; the parent is the first of the two.
-- Each frame the ghost follows the mouse only when d3_UpdateCameraController returns 0 (0x005990ea); while the camera controller handles the input the raycast and repositioning are skipped.
+- Each frame the ghost follows the mouse only when sv_HandleScrolling returns 0 (0x005990ea); while the camera controller handles the input the raycast and repositioning are skipped.
 
 ### [Building upgrade effects dialog](machines/ui/ui-d2-tech-tree-effects-dialog.md)
 
@@ -6552,8 +6552,8 @@ instruction, and edition differences.
 
 - d2_OpenRazziaDialog:5-23: map mode 1 with callback d2_RunStadtwacheDispatchDialog.
 - d2_OpenUeberfallDialog (d2_OpenUeberfallDialog:3-8): map mode 4 without a query, callback d2_ConfirmUeberfall.
-- d2_OpenFriedhofGehilfenDialog (d2_OpenFriedhofGehilfenDialog:3-12): runs d2_RunGraveyardPickerDialog with callback d2_ShowFriedhofGehilfenDialog, does not open the player bar and ends with d3_EndCameraAndUiMode instead of restoring the HUD.
-- Exits differ per launcher: only d2_OpenRazziaDialog tests the building pointer (d2_OpenRazziaDialog:10); d2_OpenUeberfallDialog:3 and d2_OpenFriedhofGehilfenDialog:3-12 test only the owner, and the graveyard helper launcher calls d3_EndCameraAndUiMode on every exit, blocked or not. The check->closed transition lists that call for the graveyard variant.
+- d2_OpenFriedhofGehilfenDialog (d2_OpenFriedhofGehilfenDialog:3-12): runs d2_RunGraveyardPickerDialog with callback d2_ShowFriedhofGehilfenDialog, does not open the player bar and ends with sv_ZoomOut instead of restoring the HUD.
+- Exits differ per launcher: only d2_OpenRazziaDialog tests the building pointer (d2_OpenRazziaDialog:10); d2_OpenUeberfallDialog:3 and d2_OpenFriedhofGehilfenDialog:3-12 test only the owner, and the graveyard helper launcher calls sv_ZoomOut on every exit, blocked or not. The check->closed transition lists that call for the graveyard variant.
 
 ### [City map scrolling and person lookup](machines/ui/ui-d2-city-map-scroll-input.md)
 
@@ -6887,7 +6887,7 @@ instruction, and edition differences.
 
 - A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
 - Scroll arrows (button actions 3 and 4) move the town and store lists by 0x4c pixels; they appear only with more than four rows (d2_RunGeldleiheWechselDialog:159-201).
-- GOLD 0x0059d730 was read: the dialog ends at 0x0059dd44 (tail jump to d3_EndCameraAndUiMode); the 2339 byte inventory extent also covers the next function at 0x0059dd50 (the geldleihe_info dialog). Up to 0x0059dd44 the call order matches GOLDTL 0x005a6880. The differences are the control record layout (32 byte stride, word fields) and the accept test: GOLD tests button action 0 (0x0059dcd3, global 0xf8a668), GOLDTL compares with 2 (0x005a6e18, global 0x100f1dc), as the WECHSEL_ACCEPT macro says.
+- GOLD 0x0059d730 was read: the dialog ends at 0x0059dd44 (tail jump to sv_ZoomOut); the 2339 byte inventory extent also covers the next function at 0x0059dd50 (the geldleihe_info dialog). Up to 0x0059dd44 the call order matches GOLDTL 0x005a6880. The differences are the control record layout (32 byte stride, word fields) and the accept test: GOLD tests button action 0 (0x0059dcd3, global 0xf8a668), GOLDTL compares with 2 (0x005a6e18, global 0x100f1dc), as the WECHSEL_ACCEPT macro says.
 - Loop flags 0x677c7.
 
 ### [Geliebte (lover) detail dialog](machines/ui/ui-d2-geliebte-detail-dialog.md)
@@ -7097,7 +7097,7 @@ instruction, and edition differences.
 ### [Info panel slot (right side panel)](machines/ui/ui-d2-info-panel-open.md)
 
 - The four panel states all store a form id in d2_InfoPanelFormId. Which panel it is follows from the function that created it.
-- References to d2_OpenPersonInfoPanel are for the GOLDTL body.
+- References to sv_InfopanelPersonen are for the GOLDTL body.
 
 ### [Input field creation](machines/ui/ui-d2-input-field-open.md)
 
@@ -7118,9 +7118,9 @@ instruction, and edition differences.
 
 ### [Interior hotspot status text slots](machines/ui/ui-d2-status-text-hotspot-cache.md)
 
-- RegisterStatusText's local struct names the field at +0x44 arg and the one at +0x48 path. sv_UpdateSceneHover copies +0x48 into d2_HoverTextBuffer and +0x44 into d2_CursorStateId, so they are the hover text and the cursor shape.
+- RegisterStatusText's local struct names the field at +0x44 arg and the one at +0x48 path. sv_HandleCursorAnis copies +0x48 into d2_HoverTextBuffer and +0x44 into d2_CursorStateId, so they are the hover text and the cursor shape.
 - d2_DrawBuildingUpgradeLabels draws the slot text only when the object field +0x1cc is nonzero or +0x218 is zero and the object has a screen rectangle; the GOLD build also marks the text rectangle dirty. The meaning of those two object fields is not established.
-- The loop of sv_UpdateSceneHover over the 32 slots was read from C only.
+- The loop of sv_HandleCursorAnis over the 32 slots was read from C only.
 
 ### [Interrogation privilege, mode 2](machines/ui/ui-d2-verhoer-mode2.md)
 
@@ -7178,7 +7178,7 @@ instruction, and edition differences.
 ### [Kerkerplan dialog](machines/ui/ui-d2-kerkerplan-dialog.md)
 
 - The GOLDTL decompile of 0x005aceb0 shows the same control flow as the C body: slot walk from 0x7f4ca0 to 0x85a0a0 in steps of 0x21c.
-- GOLD 0x005a3b90 has the same flow: gm_ff_Objekt(list, 1, 0, 0xba) at 0x005a3ba3, form "locations\kerker\kerkerplan" (0x62bffc) at 0x005a3bb5, texts 0x19ad, 0x19ae per entry and 0x19af when none, slot walk 0x770b80..0x7d5f80 in steps of 0x21c (0x005a3be6..0x005a3c1d), loop flags 0x677c7, then d3_EndCameraAndUiMode and d2_DestroyForm (the GOLD name of the form destroy call, 0x005a3c5f).
+- GOLD 0x005a3b90 has the same flow: gm_ff_Objekt(list, 1, 0, 0xba) at 0x005a3ba3, form "locations\kerker\kerkerplan" (0x62bffc) at 0x005a3bb5, texts 0x19ad, 0x19ae per entry and 0x19af when none, slot walk 0x770b80..0x7d5f80 in steps of 0x21c (0x005a3be6..0x005a3c1d), loop flags 0x677c7, then sv_ZoomOut and d2_DestroyForm (the GOLD name of the form destroy call, 0x005a3c5f).
 
 ### [Kidnapping action start](machines/ui/ui-d2-entfuehrung-start.md)
 
@@ -7197,7 +7197,7 @@ instruction, and edition differences.
 ### [Kreditfreigabe dialog](machines/ui/ui-d2-kredit-freigabe-dialog.md)
 
 - Addresses: GOLD 0x0059b9d0, GOLDDE 0x0059b880, GOLDTL 0x005a4bb0 and GOLDDETL 0x005898c0. GOLD and GOLDDE accept on button action 0 instead of 2 (FREIGABE_ACCEPT).
-- This dialog does not call d3_EndCameraAndUiMode. Its caller d2_RunKreditGeberDialog keeps running.
+- This dialog does not call sv_ZoomOut. Its caller d2_RunKreditGeberDialog keeps running.
 
 ### [Kreditgeber dialog](machines/ui/ui-d2-kredit-geber-dialog.md)
 
@@ -7848,11 +7848,11 @@ instruction, and edition differences.
 ### [Right click and Enter handling in the world and building views](machines/ui/ui-d2-building-view-right-click.md)
 
 - GOLDTL 0x00533090 has 1798 bytes. Verified from the native body: the popup type compares 0x11, 0x26, 0x69, 0x87 and their three outcomes, the Enter scancode 0x1c, the 0x800, 0x100 and 8 flag tests, the tutorial event ids 0x1a and 0x1c, the room change call, the close request writes and the call order.
-- Camera branch, read from 0x005333ba to 0x0053358e: a running camera animation (d3_ActiveCameraAnimation) is freed first; if the camera target already equals d3_SavedCameraPos within 0.1 the camera is also snapped to the stored position and rotation, so the leave logic below runs in the same click. With a nested frame loop and no snap, d2_DialogCloseRequested = 1; if d2_CameraUiFrameLoopDepth >= depth - 1 the camera flies back (d3_AnimateCameraToStoredTransform), d2_CameraUiFrameLoopDepth becomes depth - 1 and the scene object callback +0x18c is called with 3. Otherwise, when both the rotation and the position differ from the stored transform by more than 0.1, the camera only flies back; if either is within 0.1 the leave logic runs. Only with the camera at home does the leave logic at 0x00533548 run. A running animation with neither building pointer set ends the handler without action.
+- Camera branch, read from 0x005333ba to 0x0053358e: a running camera animation (d3_ActiveCameraAnimation) is freed first; if the camera target already equals d3_SavedCameraPos within 0.1 the camera is also snapped to the stored position and rotation, so the leave logic below runs in the same click. With a nested frame loop and no snap, d2_DialogCloseRequested = 1; if d2_CameraUiFrameLoopDepth >= depth - 1 the camera flies back (sv_SetStandardCamera), d2_CameraUiFrameLoopDepth becomes depth - 1 and the scene object callback +0x18c is called with 3. Otherwise, when both the rotation and the position differ from the stored transform by more than 0.1, the camera only flies back; if either is within 0.1 the leave logic runs. Only with the camera at home does the leave logic at 0x00533548 run. A running animation with neither building pointer set ends the handler without action.
 - Not modelled: a right click on a popup's own button writes -1 to the popup record field +0x70 and clears the modal flag (0x005331bd); room object 0xf2 leads to gm_SetupEntityQuery and a room change instead of leaving (0x0053361b); the scene object callback at +0x18c is called with 3 when the view is left (0x005334ce).
 - After the input part the function refreshes the selection panels (flag 0x100), scrolls the camera at the screen edges for own buildings (flag 8) and recomputes d2_SelectedEntityUiFlags when the shown building or room changed.
 - The frame handler address compared at 0x005330a8 is 0x59a340 in GOLDTL, 0x57f660 in GOLDDETL and 0x591600 in GOLD.
-- The leave logic at 0x00533548 ends by placing the camera on the stored transform and jumps to the panel refresh at 0x005336bf; it does not call sv_ResetSelectionState or d3_AnimateCameraToStoredTransform.
+- The leave logic at 0x00533548 ends by placing the camera on the stored transform and jumps to the panel refresh at 0x005336bf; it does not call sv_DeselectAllObjects or sv_SetStandardCamera.
 - While an action popup is open the handler returns at 0x00533792 after the popup branch, so the selection panels, edge scrolling and UI flag refresh are skipped in those frames.
 
 ### [Right click dismiss loop](machines/ui/ui-d2-right-click-dismiss-loop.md)
@@ -8020,11 +8020,11 @@ instruction, and edition differences.
 ### [Selection info panel](machines/ui/ui-d2-selection-info-panel.md)
 
 - The compare chain (0x0052fb1d to 0x0052fba1), the opener choice (0x0052fbb2 to 0x0052fc53) and the snapshot stores (0x0052fc6a to 0x0052fdd1) in the GOLDTL bytes agree with the C.
-- Every opener returns at once when d2_InfoPanelFormId is not -1, so only the first successful opener of a rebuild creates the form. The first phase's form values follow d2_OpenBuildingInfoPanel:6-28.
-- Openers can decline for reasons not modelled here: d2_OpenTransporterInfoPanel needs gm_ResolveParentEntity to succeed, d2_ShowGebaeudeItemInfoPanel skips item types 0x92 to 0x97 and 0x2db. The panel then stays closed, or the second phase opens another one.
+- Every opener returns at once when d2_InfoPanelFormId is not -1, so only the first successful opener of a rebuild creates the form. The first phase's form values follow sv_InfopanelStandard:6-28.
+- Openers can decline for reasons not modelled here: sv_InfopanelTransporter needs gm_ResolveParentEntity to succeed, sv_InfopanelObjekte skips item types 0x92 to 0x97 and 0x2db. The panel then stays closed, or the second phase opens another one.
 - When the rebuild is caused by the dirty flag alone and a person is still selected, the person branch at 0x0052fc2e opens nothing because person and count equal their snapshots. d2_DestroyAllHudPanels (0x00527420) sets the dirty flag 0x6a2524 but does not reset the snapshots; the GOLDTL image references the person snapshot 0x77478c and the count snapshot 0x774794 only inside this function.
 - All snapshot stores write the current values. The path at 0x0052fca4 writes 0 to the interior and visited snapshots, which equals their current values on that path. d2_LastFocusedEntityObject (0x774648) is stored but never compared in this function.
-- Only this function calls the five openers. A selected building reaches d2_ShowBuildingInfoPanel only through the second phase, which needs d3_FocusedEntityObject, an interior building or a visited building; otherwise the first phase opens the standard panel.
+- Only this function calls the five openers. A selected building reaches sv_InfopanelGebaeude only through the second phase, which needs d3_FocusedEntityObject, an interior building or a visited building; otherwise the first phase opens the standard panel.
 - The model applies the second phase test at 0x0052fd0d with the first phase result; natively it reads d2_InfoPanelFormId == -1.
 
 ### [Selection info panel buttons](machines/ui/ui-d2-selection-panel-buttons.md)
@@ -8034,7 +8034,7 @@ instruction, and edition differences.
 - With no visited, interior or selected building the top button does nothing (0x0052f8d5).
 - The inventory handler stores gm_GetEntityUiFlags of the selected building in d2_SelectedEntityUiFlags (0x7746d8) before opening the panel.
 - The query options are 6 (search child containers too) and 0 with an object type id (spiel.c). 0x2a and 0x116 are the two kinds of goods store object in a building: gm_CollectBuildingStock (0x0050cce0, RELOC) reads the stock from the 0x2a object, else from the 0x116 object, and for 0x116 lists every good. he_RunRaubzug:259,345 show the text "Leider besitzt Ihr keinen Lagerraum" (no storage room) when the raider's home has no 0x116 object. So the inventory button is enabled only for a building with a goods store.
-- After any handler the function continues with d2_UpdateSelectionPanel and the snapshot compare of ui-d2-selection-info-panel.
+- After any handler the function continues with sv_UpdateInfoForm and the snapshot compare of ui-d2-selection-info-panel.
 
 ### [Selection info panel content refresh](machines/ui/ui-d2-selection-panel-refresh.md)
 
@@ -8256,7 +8256,7 @@ instruction, and edition differences.
 
 - When the player cannot pay, the first entry does nothing and the form stays open.
 - The confession name text is 0x197a or 0x197c plus the confession value, chosen by whether the year value is at least 0x75.
-- d3_EndCameraAndUiMode is not reached on the two early returns or after message 0x1970.
+- sv_ZoomOut is not reached on the two early returns or after message 0x1970.
 
 ### [Tavern card game dialog](machines/ui/ui-d2-card-game-dialog.md)
 
@@ -8404,7 +8404,7 @@ instruction, and edition differences.
 ### [Tutorial chapter 2 visit lesson filter](machines/ui/ui-d2-tutorial-ch2-visit-filter.md)
 
 - d2_UpdateTutCh2Node13Step:5,12 are the same two writes for room type 0x13.
-- Event ids are confirmed by their raisers: 0x19 in d2_UpdateBuildingGroundplan (room click), 0x1a and 0x1c in d2_UpdateBuildingCameraAndUi (right click leaves room or building). Of the 60 GOLDTL calls to d2_DispatchTutorialInput, the only raiser of 0x1b is d2_RunSchmiedeInteriorHud (RELOC), (0x1b, building, 0, 0) at 0x0059c822 when the smithy interior HUD opens; the same function also raises 0x1c at 0x0059c987 when its loop ends.
+- Event ids are confirmed by their raisers: 0x19 in d2_UpdateBuildingGroundplan (room click), 0x1a and 0x1c in sv_GameInterface (right click leaves room or building). Of the 60 GOLDTL calls to d2_DispatchTutorialInput, the only raiser of 0x1b is d2_RunSchmiedeInteriorHud (RELOC), (0x1b, building, 0, 0) at 0x0059c822 when the smithy interior HUD opens; the same function also raises 0x1c at 0x0059c987 when its loop ends.
 - An enter event in a state other than 4 falls through to the leave test in the C, which cannot match because the event id differs.
 
 ### [Tutorial chapter 4 building action lesson filter](machines/ui/ui-d2-tutorial-ch4-action-filter.md)
@@ -8599,7 +8599,7 @@ instruction, and edition differences.
 ### [Worker roster book](machines/ui/ui-d2-worker-roster-book.md)
 
 - Read from the GOLD code of d2_ShowPersonalbuch; the instruction addresses are those of GOLD. One body serves all four clients: GOLD 0x005aacd0, GOLDDE 0x005aab80, GOLDTL 0x005b6300 and GOLDDETL 0x00598b00.
-- Verified natively: the loop frame 0x005ab218 to 0x005ac1b4 (right button test with d2_CanCloseWindowDuringTutorial, the calls d2_UpdateWorkerOverlaySlots, d2_UpdatePagedPanel and d2_HandleBookPageButton, scancodes 0xcd and 0xcb, the button action global 0xf8a668 and current element 0x5fe710), the call of d2_PromptSoeldnerAmountDialog at 0x005ab4f7, the calls of d2_PopulateBookActionGauge at 0x005abb12 and 0x005abb33, and the exit sequence from 0x005ac1ba to the tail jump into d3_EndCameraAndUiMode after sv_CloseBook at 0x005ac247.
+- Verified natively: the loop frame 0x005ab218 to 0x005ac1b4 (right button test with d2_CanCloseWindowDuringTutorial, the calls d2_UpdateWorkerOverlaySlots, d2_UpdatePagedPanel and d2_HandleBookPageButton, scancodes 0xcd and 0xcb, the button action global 0xf8a668 and current element 0x5fe710), the call of d2_PromptSoeldnerAmountDialog at 0x005ab4f7, the calls of d2_PopulateBookActionGauge at 0x005abb12 and 0x005abb33, and the exit sequence from 0x005ac1ba to the tail jump into sv_ZoomOut after sv_CloseBook at 0x005ac247.
 - Verified natively since: the handlers 0x005ab275 to 0x005ab97e (field +0x3d update, pay button with stock check and per worker share, kind 7 request, master dismissal with kind 0x31) and the person slot rebuild 0x005ab97e to 0x005abb33. Despite the prompt function's name, the amount is a bonus paid to the listed workers and the master (log actions pay_worker and pay_meister), not a mercenary hire. The set up code 0x005aacd0 to 0x005ab218 and the slot handlers 0x005abba3 to 0x005ac16d were read since and are modelled by the enter, slot-click, search-click, dismiss-click and promote-click transitions.
 - While byte +0x270 of the book record is nonzero (a page turn is running), the frame skips every button handler from 0x005ab275 to 0x005ab97e, including the master and pay buttons; the person slot handlers after 0x005ab97e still run.
 - On exit the five step setting (field +0x41) and the wage gauge (field +0x3d) are read with d2_GetControlValue and appended with cm_AppendPacketFieldDelta before cm_RequestChangeAttribute (0x005ac1d0 to 0x005ac230).

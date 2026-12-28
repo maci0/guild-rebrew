@@ -34,7 +34,7 @@
       "role": "output",
       "type": "bool",
       "init": 0,
-      "doc": "d3_EndCameraAndUiMode ran after the Anschwaerzen dialog."
+      "doc": "sv_ZoomOut ran after the Anschwaerzen dialog."
     }
   ],
   "events": [
@@ -135,7 +135,7 @@
       "src": "d2_RunSocialActionsHud:20",
       "calls": [
         "d2_ShowAnschwaerzenDialog",
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The player denounces this person; the Anschwaerzen dialog opens and the camera and UI mode ends afterwards."
     },

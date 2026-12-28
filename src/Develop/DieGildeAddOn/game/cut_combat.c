@@ -4050,7 +4050,7 @@ void cut_RunGfxCutscene(void)
 	}
 	hud_State.main_LoopFlags = 0x7d6c6;
 	d3_UpdateWeatherAndSkyBlend();
-	d3_UpdateDaylightPhase(((char*) &gm_ClockTimestampNow));
+	sv_SetLightByTime(((char*) &gm_ClockTimestampNow));
 	p = evt_OpenScript("cutscenes\\kampf\\Kampf_Intro_Fluege.esc");
 	if (p != 0) {
 		evt_RunScript(p);
@@ -7004,7 +7004,7 @@ void cut_RunCombatCutscene(char* event)
 			d3_SetLightSet(2, 0, 1.0f, 1);
 		}
 		else {
-			d3_UpdateDaylightPhase((char*) &gm_ClockTimestampNow);
+			sv_SetLightByTime((char*) &gm_ClockTimestampNow);
 		}
 		*&cut_CombatCancelledEntity = 0;
 		*&cut_CombatResolved = 0;

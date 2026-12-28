@@ -710,7 +710,7 @@ void d3_SetObjectAngle(int h, void* p);
 void d3q_RemoveObjectTree(int, int*);
 EVT_SCRIPT_RECORD* evt_OpenScript(int);
 void evt_RunScriptWithCommandline(char*, int, ...);
-void d3_CreateEntityFlagPennant(void* p);
+void sv_SetBuildingFlags(void* p);
 int gm_GetSeason(char*);
 void d3_ApplySeasonTextureSet(int);
 char d3_EnumObjectsUniverseNoUserData(char*, char*, unsigned int, void (*)(char*));
@@ -10488,7 +10488,7 @@ int cm_ExSysMessage(char* pkt, char* out)
 			*(char**) &ch_PathGridSceneCache = 0;
 			break;
 		case 13:
-			d3_UpdateBuildingWimpelTextures(*(int*) ((char*) &packet + 0x11));
+			sv_ChangeWappen(*(int*) ((char*) &packet + 0x11));
 			break;
 		case 15:
 			*(int*) &cm_SaveRequestSlot = *(int*) ((char*) &packet + 0x11);
@@ -12234,7 +12234,7 @@ int cm_ExUpgradeBuilding(char* upgradeCmd, char* replyData)
 			}
 		}
 		d3_BindEntitySceneObject((char*) obj, (unsigned char*) upgradeBuilding, 2);
-		d3_CreateEntityFlagPennant(upgradeBuilding);
+		sv_SetBuildingFlags(upgradeBuilding);
 		h = upgradeBuilding->scene_object.s32;
 		if (h != 0) {
 			float f;
@@ -12405,7 +12405,7 @@ int cm_ExGebUpgrade(char* upgradeCmd, char* replyData)
 			}
 		}
 		d3_BindEntitySceneObject((char*) obj, (unsigned char*) upgradeBuilding, 2);
-		d3_CreateEntityFlagPennant(upgradeBuilding);
+		sv_SetBuildingFlags(upgradeBuilding);
 		h = upgradeBuilding->scene_object.s32;
 		if (h != 0) {
 			float f;
@@ -12612,7 +12612,7 @@ int cm_ExDestroyBuilding(int cmd, char* result)
 
 #if !defined(REBREW_SERVER)
 	if ((char*) building == hud_State.d2_SelectedBuilding) {
-		sv_ResetSelectionState();
+		sv_DeselectAllObjects();
 	}
 #endif
 
@@ -13725,7 +13725,7 @@ load:
 	else {
 		err_Inform("cm_ExCreateGeb(): could not lc_GetGebaeudeBauplatz()...");
 	}
-	d3_CreateEntityFlagPennant(geb);
+	sv_SetBuildingFlags(geb);
 	rd_ConnectBuildingToSupermap(*(int*) (geb + 0x61), *geb);
 destroy:
 	d3_SelectUniverse(saved, 1);

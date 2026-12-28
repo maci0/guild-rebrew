@@ -186,7 +186,7 @@
         "sv_ClearObjectSelection",
         "d2_RestoreHudAfterDialog",
         "d2_DestroyForm",
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The player right clicks, which dismisses the dialog.",
       "src": "0x0059f13a"

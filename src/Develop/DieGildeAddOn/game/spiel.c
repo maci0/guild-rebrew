@@ -6215,8 +6215,8 @@ void gm_UpdateResidenceOwnerDecor(unsigned char* building);
 char* gm_FindBuildingOwner(int building);
 int d3t_GetUniverseByPtr(int);
 void ch_InflateCharacter(char*);
-void d3_DestroyEntityWimpelNodes(char* e);
-void d3_CreateEntityFlagPennant(Estate*);
+void sv_ClearBuildingFlags(char* e);
+void sv_SetBuildingFlags(Estate*);
 
 /* ADDRESS: GOLDTL 0x00505840 */
 /* ADDRESS: GOLDDETL 0x004f0bc0 */
@@ -6370,14 +6370,14 @@ void gm_AssignBuildingOwner(Estate* building, unsigned short owner, int slot)
 		(slot_ent->type == 6 || slot_ent->type == 7 || slot_ent->type == 5)) {
 		saved = d3_CurrentContextIndex;
 		d3_SelectUniverse(0, 1);
-		d3_DestroyEntityWimpelNodes((char*) building);
-		d3_CreateEntityFlagPennant(building);
+		sv_ClearBuildingFlags((char*) building);
+		sv_SetBuildingFlags(building);
 		d3_SelectUniverse(saved, 1);
 		return;
 	}
 	saved = d3_CurrentContextIndex;
 	d3_SelectUniverse(0, 1);
-	d3_DestroyEntityWimpelNodes((char*) building);
+	sv_ClearBuildingFlags((char*) building);
 	d3_SelectUniverse(saved, 1);
 }
 

@@ -142,13 +142,13 @@
       "id": "closed",
       "label": "Closed",
       "kind": "final",
-      "doc": "The cabinet dialog is removed and the camera and UI return to normal play. d2_DestroyForm and d3_EndCameraAndUiMode."
+      "doc": "The cabinet dialog is removed and the camera and UI return to normal play. d2_DestroyForm and sv_ZoomOut."
     },
     {
       "id": "rejected",
       "label": "Rejected",
       "kind": "final",
-      "doc": "No order was placed: either no victim was chosen or the victim is already under this action. No form was loaded and d3_EndCameraAndUiMode is not called."
+      "doc": "No order was placed: either no victim was chosen or the victim is already under this action. No form was loaded and sv_ZoomOut is not called."
     }
   ],
   "transitions": [
@@ -291,7 +291,7 @@
       "src": "0x0058aaa5",
       "calls": [
         "d2_DestroyForm",
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The close request takes effect: the form is removed and the caller continues."
     },

@@ -796,7 +796,7 @@
         "resume = 11"
       ],
       "calls": [
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The countdown ran out. Camera and UI modes end, open dialogs are asked to close and the lesson lingers.",
       "src": "0x0057e597"
@@ -865,7 +865,7 @@
         "resume = 12"
       ],
       "calls": [
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The linger time ran out. Camera and UI modes end and open dialogs are asked to close.",
       "src": "0x0057e6a8"

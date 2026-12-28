@@ -2067,7 +2067,7 @@ void d2_RunRohstoffsuchenDialog(unsigned char* gebaeude)
 	sv_ClearObjectSelection();
 	d2_RestoreHudAfterDialog();
 	d2_DestroyForm(menu);
-	d3_EndCameraAndUiMode();
+	sv_ZoomOut();
 }
 #if !defined(REBREW_GOLD)
 #endif
@@ -2147,7 +2147,7 @@ void d2_OpenFriedhofFogDialog(int building)
 	query[0x13] = 0x727;
 	rec = d2_RunCityScrollMapDialog(1, query, (int) txt_TextTable.txt_TextEntries[16566], 0, 0);
 	if (!rec) {
-		d3_EndCameraAndUiMode();
+		sv_ZoomOut();
 		return;
 	}
 	dialogId = (int) d2_LoadForm(0, 0, (char*) "Locations\\Friedhof\\Fog");
@@ -2224,7 +2224,7 @@ void d2_OpenFriedhofFogDialog(int building)
 		}
 	} while (main_RunFrameLoop((int) d2_OpenFriedhofFogDialog, 0x677c7));
 	d2_DestroyForm(dialogId);
-	d3_EndCameraAndUiMode();
+	sv_ZoomOut();
 }
 
 /* ADDRESS: GOLDDETL 0x00573c70 */
@@ -2755,7 +2755,7 @@ void d2_RunSeanceAction(char* e)
 		dlg.rec_state = v;
 		io_sprintf(text, 0x4107, he_GraveSlotTextIds[rec->f_0]);
 		if (!d2_CreateRentAGraveDialog((int*) &dlg, (int) txt_TextTable.txt_TextEntries[16588])) {
-			d3_EndCameraAndUiMode();
+			sv_ZoomOut();
 			return;
 		}
 		r = d2_RunSeanceMenu((int) e, (char*) &dlg, (int) &result);
@@ -2786,7 +2786,7 @@ void d2_RunSeanceAction(char* e)
 				break;
 			}
 		}
-		d3_EndCameraAndUiMode();
+		sv_ZoomOut();
 	}
 	else {
 		sv_MessageBox(txt_TextTable.txt_TextEntries[16597], 0);
@@ -2951,7 +2951,7 @@ void d2_ShowHauntingDialog(char* subject)
 	q[4] = 6;
 	v = d2_OpenTargetPicker(q, txt_TextTable.txt_TextEntries[16533], 0, 0);
 	if (v == 0) {
-		d3_EndCameraAndUiMode();
+		sv_ZoomOut();
 		return;
 	}
 	d2_InitPlayerBar(subject, 0);
@@ -3054,7 +3054,7 @@ void d2_ShowHauntingDialog(char* subject)
 	d2_DestroyForm(h);
 	d2_RestoreHudAfterDialog();
 	sv_ClearObjectSelection();
-	d3_EndCameraAndUiMode();
+	sv_ZoomOut();
 }
 #undef d2_SetElementValue
 
@@ -3085,7 +3085,7 @@ void d2_RunAlternLassenDialog(const unsigned char* entity)
 	hdl = (struct hand_s*)
 		d2_OpenTargetPicker((char*) query, txt_TextTable.txt_TextEntries[TXT_ALTERN_LASSEN_TITLE], 0, 0);
 	if (hdl == 0) {
-		d3_EndCameraAndUiMode();
+		sv_ZoomOut();
 		return;
 	}
 	d2_InitPlayerBar((char*) entity, 0);
@@ -3184,7 +3184,7 @@ void d2_RunAlternLassenDialog(const unsigned char* entity)
 	d2_DestroyForm(dlg);
 	d2_RestoreHudAfterDialog();
 	sv_ClearObjectSelection();
-	d3_EndCameraAndUiMode();
+	sv_ZoomOut();
 }
 
 /* ADDRESS: GOLD 0x00587480 */
@@ -3194,7 +3194,7 @@ void d2_RunAlternLassenDialog(const unsigned char* entity)
 void d2_RunLiegeplanDialog(int p)
 {
 	d2_RunGraveyardPickerDialog(0, (char*) p, (int) txt_TextTable.txt_TextEntries[16644], 0, 0);
-	d3_EndCameraAndUiMode();
+	sv_ZoomOut();
 }
 
 /* ADDRESS: GOLD 0x005874a0 */
@@ -3224,7 +3224,7 @@ void d2_RunGraveyardDialog(unsigned char* input)
 		if (d2_CreateRentAGraveDialog((int*) &view, (int) text) != 0) {
 			d2_RunRentAGraveMenu((char*) input, (Req*) &view);
 			d2_DestroyForm(view.x0);
-			d3_EndCameraAndUiMode();
+			sv_ZoomOut();
 			return;
 		}
 		return;
@@ -3236,7 +3236,7 @@ void d2_RunGraveyardDialog(unsigned char* input)
 			&obj
 		) == 0) {
 		d2_OpenRentAGraveDialog(input);
-		d3_EndCameraAndUiMode();
+		sv_ZoomOut();
 		return;
 	}
 	sv_MessageBox(txt_TextTable.txt_TextEntries[17144], 0);
@@ -3254,7 +3254,7 @@ void d2_StartGrabpflege(int a)
 			1,
 			(void (*)(char*, PickResult*)) d2_ConfirmGrabpflege
 		);
-		d3_EndCameraAndUiMode();
+		sv_ZoomOut();
 	}
 }
 
@@ -3272,7 +3272,7 @@ void d2_OpenFriedhofGehilfenDialog(char* e)
 			(void (*)(char*, PickResult*)) d2_ShowFriedhofGehilfenDialog
 		);
 	}
-	d3_EndCameraAndUiMode();
+	sv_ZoomOut();
 }
 
 /* ADDRESS: GOLDTL 0x0058fbd0 */
@@ -3349,7 +3349,7 @@ void d2_RunDeathPactDialog(char* gebaeude)
 	d2_DestroyForm(dlg);
 	d2_RestoreHudAfterDialog();
 	sv_ClearObjectSelection();
-	d3_EndCameraAndUiMode();
+	sv_ZoomOut();
 }
 
 /* ADDRESS: GOLD 0x00587820 */
@@ -3477,13 +3477,13 @@ void d2_RunFriedhofUpgradeWorkerDialog(char* who)
 	if (gm_AllEntitiesControllable == 0 && st != 2) {
 		io_sprintf(buf, 0x413b);
 		sv_MessageBox(buf, 4);
-		d3_EndCameraAndUiMode();
+		sv_ZoomOut();
 		return;
 	}
 	if (he_StartHandlungSearch(2, 0, 0x8f, 3, *(int*) (who + 1)) != 0) {
 		io_sprintf(buf, 0x413c);
 		sv_MessageBox(buf, 4);
-		d3_EndCameraAndUiMode();
+		sv_ZoomOut();
 		return;
 	}
 	h = (int) d2_LoadForm(0, 0, "Locations\\Friedhof\\UpgradeWorker");
@@ -3553,7 +3553,7 @@ void d2_RunFriedhofUpgradeWorkerDialog(char* who)
 	d2_DestroyForm(h);
 	d2_RestoreHudAfterDialog();
 	sv_ClearObjectSelection();
-	d3_EndCameraAndUiMode();
+	sv_ZoomOut();
 }
 
 /* ADDRESS: GOLDDETL 0x00575ff0 */

@@ -5,7 +5,7 @@
   "parent": "action-record-lifecycle",
   "subsystem": "actions",
   "kind": "lifecycle",
-  "summary": "Kind 0x52, HE_EVT_KOMMENTARE (comment event). The record carries no behavior of its own: it exists for 24 hours and other code tests for its presence (d2_UpdateHoverTooltip searches kind 0x52). The dispatch frees it when the state is 0 or -2 and leaves any other state alone.",
+  "summary": "Kind 0x52, HE_EVT_KOMMENTARE (comment event). The record carries no behavior of its own: it exists for 24 hours and other code tests for its presence (sv_HandleCitizenComments searches kind 0x52). The dispatch frees it when the state is 0 or -2 and leaves any other state alone.",
   "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
   "sources": [
     {

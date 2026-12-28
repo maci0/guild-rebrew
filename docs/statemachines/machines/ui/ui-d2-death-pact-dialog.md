@@ -36,7 +36,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Not open |  | initial | The function has not been called yet, so nothing of it is on screen. |  |
 | Offer shown |  | normal | Form Locations\Friedhof\Friedhof with text 0x40f6. |  |
-| Closed |  | final | d2_DestroyForm, d2_RestoreHudAfterDialog, sv_ClearObjectSelection, d3_EndCameraAndUiMode. |  |
+| Closed |  | final | d2_DestroyForm, d2_RestoreHudAfterDialog, sv_ClearObjectSelection, sv_ZoomOut. |  |
 
 ## Transitions
 

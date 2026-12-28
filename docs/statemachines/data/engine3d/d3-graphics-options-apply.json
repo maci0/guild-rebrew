@@ -107,7 +107,7 @@
       "role": "output",
       "type": "bool",
       "init": 0,
-      "doc": "d3_SetCameraHeightFraction was called in this call, which happens only in the world view."
+      "doc": "sv_InitCityCam was called in this call, which happens only in the world view."
     }
   ],
   "events": [
@@ -220,7 +220,7 @@
       "to": "camera",
       "event": "step",
       "calls": [
-        "d3_SetCameraHeightFraction",
+        "sv_InitCityCam",
         "d3_SetFloorMipmapping"
       ],
       "doc": "Camera height presets are copied for the chosen limit option; in the world view the camera height is re-evaluated. Floor mipmapping is switched only if it differs.",

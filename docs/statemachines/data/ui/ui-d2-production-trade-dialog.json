@@ -313,7 +313,7 @@
       ],
       "src": "0x0059be72",
       "calls": [
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "With nobody picked, the right click closes the dialog and ends the camera and UI mode."
     },

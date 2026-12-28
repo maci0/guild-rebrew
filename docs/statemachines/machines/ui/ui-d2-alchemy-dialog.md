@@ -49,14 +49,14 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not running | enter |  | Any active recipe? | The player opens the alchemy order. The game collects the three recipe slots and scores each recipe. |  | `gm_FindOrAllocHeadSet` `ahm_GetDrawSlot` `ahm_CalcRecipeScore` | `0x005848de` |
-| 1 | Any active recipe? | automatic | `active_recipes == 0` | Closed | No recipe is active. A green message box says so and the camera returns to the room. |  | `io_sprintf` `sv_MessageBoxGreen` `d3_EndCameraAndUiMode` | `0x0058490b` |
+| 1 | Any active recipe? | automatic | `active_recipes == 0` | Closed | No recipe is active. A green message box says so and the camera returns to the room. |  | `io_sprintf` `sv_MessageBoxGreen` `sv_ZoomOut` | `0x0058490b` |
 | 2 | Any active recipe? | automatic |  | Recipe list open | At least one recipe is active. The list with radio buttons, essence bars and OK and cancel buttons appears. |  | `d2_LoadForm` `d2_CreateRadioGroup` `d2_AddElementToWindow` `d2_DrawSegmentedBar` `d2_CreateButtonRow` | `0x0058495f` |
 | 3 | Recipe list open | frame |  | Recipe list open | Each frame the OK button is enabled only while a recipe is selected. |  |  | `0x00584e2a` |
 | 4 | Recipe list open | ok | `radio_sel >= 0 && order_ok` | Recipe list open | The player presses OK with a recipe selected and the order is accepted. The alchemist starts on that recipe and the dialog closes. | `ordered = 1`<br>`close_requested = 1` | `d2_DispatchAlchemyOrder` | `0x00584e87` |
 | 5 | Recipe list open | ok |  | Recipe list open | The player presses OK but no recipe is selected or the order was refused. The dialog stays open. |  |  | `0x00584e6a` |
 | 6 | Recipe list open | cancel |  | Recipe list open | The player presses the cancel button. Nothing is ordered and the dialog closes at the end of this frame. | `close_requested = 1` |  | `0x00584ea5` |
 | 7 | Recipe list open | right-click |  | Recipe list open | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `0x00584e4c` |
-| 8 | Recipe list open | automatic | `close_requested` | Closed | The dialog is removed, its radio group is released and the camera returns to the room. |  | `d2_ClearRadioGroup` `d2_DestroyForm` `d3_EndCameraAndUiMode` | `0x00584ec9` |
+| 8 | Recipe list open | automatic | `close_requested` | Closed | The dialog is removed, its radio group is released and the camera returns to the room. |  | `d2_ClearRadioGroup` `d2_DestroyForm` `sv_ZoomOut` | `0x00584ec9` |
 
 ## Events
 

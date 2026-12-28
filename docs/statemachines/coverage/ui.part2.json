@@ -215,24 +215,24 @@
     "machine": "ui-d2-open-init"
   },
   {
-    "functions": ["d2_OpenBuildingInfoPanel"],
+    "functions": ["sv_InfopanelStandard"],
     "verdict": "machine",
     "machine": "ui-d2-info-panel-open"
   },
   {
-    "functions": ["d2_OpenPersonInfoPanel"],
+    "functions": ["sv_InfopanelPersonen"],
     "verdict": "part-of",
     "machine": "ui-d2-info-panel-open",
     "reason": "Fills the info panel slot with the person panel."
   },
   {
-    "functions": ["d2_OpenTransporterInfoPanel"],
+    "functions": ["sv_InfopanelTransporter"],
     "verdict": "part-of",
     "machine": "ui-d2-info-panel-open",
     "reason": "Fills the info panel slot with the cart panel."
   },
   {
-    "functions": ["d2_DestroySelectionPanel"],
+    "functions": ["sv_CloseInfoForm"],
     "verdict": "part-of",
     "machine": "ui-d2-info-panel-open",
     "reason": "Empties the info panel slot."

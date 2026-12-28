@@ -59,7 +59,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Between frames |  | initial | The engine has nothing to draw or load. |  |
-| Daylight phase and scene lighting |  | normal | d3_UpdateDaylightPhase turns the game clock into a position on a 0 to 600 timeline with six thresholds between night, dawn, day, dusk and night. The position selects one of seven lighting presets and a blend fraction toward the next one. | [Daylight phase and scene lighting](d3-daylight-phase.md) |
+| Daylight phase and scene lighting |  | normal | sv_SetLightByTime turns the game clock into a position on a 0 to 600 timeline with six thresholds between night, dawn, day, dusk and night. The position selects one of seven lighting presets and a blend fraction toward the next one. | [Daylight phase and scene lighting](d3-daylight-phase.md) |
 | Flickering lights |  | normal | Torches and fires flicker: every light of this kind fades between two random brightness values. When its period is over, the reached value becomes the start and a new random target is drawn. | [Flickering lights](d3-light-flicker.md) |
 | Floor chunk LOD step with hysteresis |  | normal | Each of the 64 floor chunks draws at LOD step 1, 2 or 4. rd2s derives the wanted step from the chunk's view distance, but a chunk that already has a step keeps it until the new step was wanted for more than eight calls. | [Floor chunk LOD step with hysteresis](d3-floor-chunk-lod.md) |
 | Floor tile texture build |  | normal | GOLD d3fl_Precache prepares the ground textures of the terrain tiles. A texture is drawn into its surface once (built flag at description +0x40) and handed to the texture cache once (bit 0x80 of resource +0x68). | [Floor tile texture build (GOLD)](d3-gold-floor-tile-texture-build.md) |
@@ -119,7 +119,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_UpdateDaylightPhase` | C source | EXACT | GOLDTL `0x0052a960` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `sv_SetLightByTime` | C source | EXACT | GOLDTL `0x0052a960` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 | `AdvanceRandomLight` | native disassembly | RELOC | GOLD `0x00451f00` | [`d3_light.c`](../../../../src/Develop/Units/d3/d3_light.c) |
 | `rd2s` | C source | EXACT | GOLDTL `0x0043bc30` | [`d3_floor.c`](../../../../src/Develop/Units/d3/d3_floor.c) |
 | `d3fl_Precache` | native disassembly | RELOC | GOLD `0x00446180` | [`d3_floor.c`](../../../../src/Develop/Units/d3/d3_floor.c) |
@@ -133,7 +133,7 @@ stateDiagram-v2
 
 ## Sub-machines
 
-- [Daylight phase and scene lighting](d3-daylight-phase.md): d3_UpdateDaylightPhase turns the game clock into a position on a 0 to 600 timeline with six thresholds between night, dawn, day, dusk and night. The position selects one of seven lighting presets and a blend fraction toward the next one. Small changes are skipped to save work, and during a lightning flash the normal lighting is frozen so the flash is not overwritten.
+- [Daylight phase and scene lighting](d3-daylight-phase.md): sv_SetLightByTime turns the game clock into a position on a 0 to 600 timeline with six thresholds between night, dawn, day, dusk and night. The position selects one of seven lighting presets and a blend fraction toward the next one. Small changes are skipped to save work, and during a lightning flash the normal lighting is frozen so the flash is not overwritten.
 - [Flickering lights](d3-light-flicker.md): Torches and fires flicker: every light of this kind fades between two random brightness values. When its period is over, the reached value becomes the start and a new random target is drawn.
 - [Floor chunk LOD step with hysteresis](d3-floor-chunk-lod.md): Each of the 64 floor chunks draws at LOD step 1, 2 or 4. rd2s derives the wanted step from the chunk's view distance, but a chunk that already has a step keeps it until the new step was wanted for more than eight calls.
 - [Floor tile texture build (GOLD)](d3-gold-floor-tile-texture-build.md): GOLD d3fl_Precache prepares the ground textures of the terrain tiles. A texture is drawn into its surface once (built flag at description +0x40) and handed to the texture cache once (bit 0x80 of resource +0x68).

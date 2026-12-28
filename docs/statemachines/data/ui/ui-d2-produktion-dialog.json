@@ -325,7 +325,7 @@
       "src": "0x00594aa3",
       "calls": [
         "d2_CanCloseWindowDuringTutorial",
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "With nobody picked, the right click closes the dialog and ends the camera and UI mode."
     },

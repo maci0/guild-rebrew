@@ -160,7 +160,7 @@
       "calls": [
         "d2_ResetUiInputAndBounds",
         "main_RunFrameLoop",
-        "sv_ResetSelectionState",
+        "sv_DeselectAllObjects",
         "sv_ClearObjectSelection",
         "sb_PlayByName",
         "gm_ff_Objekt",
@@ -252,7 +252,7 @@
         "door_sound = 3"
       ],
       "calls": [
-        "sv_ResetSelectionState",
+        "sv_DeselectAllObjects",
         "sv_ClearObjectSelection",
         "d3snd_FreeObjectSoundBanks",
         "d3_SelectUniverse",
@@ -266,7 +266,7 @@
   "notes": [
     "The scene load is also forced when the context byte is 0xff or the per context flag at VISIT_FLAGS is set.",
     "VISIT_MSG, VISIT_FLAGS and VISIT_STRIDE differ per edition (GoldTL 0x7746d0, 0x1043695, 0x3dc; GOLDDETL 0x71d7ec, 0xfe8595, 0x3dc; GOLD 0x6f2314, 0xfd7f75, 0x3e0).",
-    "gm_ChangeBuildingRoom is called while the menu runs, by d2_UpdateBuildingCameraAndUi and by the ground plan (d2_UpdateBuildingGroundplan). It takes either a room type or the number of a state 2 room object, and leaves the menu by setting d2_DialogCloseRequested to the current frame loop depth.",
+    "gm_ChangeBuildingRoom is called while the menu runs, by sv_GameInterface and by the ground plan (d2_UpdateBuildingGroundplan). It takes either a room type or the number of a state 2 room object, and leaves the menu by setting d2_DialogCloseRequested to the current frame loop depth.",
     "Called from d2_RunWorldHudLoop."
   ]
 }

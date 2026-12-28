@@ -180,7 +180,7 @@
     "machine": "d3-scene-context"
   },
   {
-    "functions": ["d3_EndCameraAndUiMode"],
+    "functions": ["sv_ZoomOut"],
     "verdict": "machine",
     "machine": "d3-camera-control"
   },
@@ -354,7 +354,7 @@
     "machine": "d3-camera-control"
   },
   {
-    "functions": ["d3_AnimateCameraToStoredTransform"],
+    "functions": ["sv_SetStandardCamera"],
     "verdict": "part-of",
     "machine": "d3-camera-control"
   },

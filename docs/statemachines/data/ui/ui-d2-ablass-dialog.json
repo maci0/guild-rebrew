@@ -201,7 +201,7 @@
       "guard": "close_requested",
       "calls": [
         "d2_DestroyForm",
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The player left without buying. The dialog disappears and the camera returns to the church interior.",
       "src": "d2_RunAblassDialog:109"
@@ -212,7 +212,7 @@
       "guard": "close_requested",
       "calls": [
         "d2_DestroyForm",
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The player dismissed the text. The dialog disappears and the camera returns to the church interior.",
       "src": "d2_RunAblassDialog:109"

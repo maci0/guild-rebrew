@@ -167,7 +167,7 @@
       "guard": "!season_ok || running",
       "calls": [
         "sv_MessageBox",
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "Wrong season (message 0x413b, skipped when gm_AllEntitiesControllable is set) or an upgrade action 0x8f already runs for this building (message 0x413c). The message is shown and the camera mode ends.",
       "src": "d2_RunFriedhofUpgradeWorkerDialog:19"

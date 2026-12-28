@@ -46,7 +46,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not running | enter |  | Menu loop | Old status texts are cleared so the three action texts can be registered. | `opened = 0` | `d2_ClearStatusTextSlots` | `d2_RunRhetoricActionsHud:7` |
-| 1 | Menu loop | click-drohbrief |  | Menu loop | To send a threat letter the player is taken to the picker the code names accuse picker. The camera and UI mode are ended afterwards. | `opened = 1` | `d2_OpenStraftatAccusePicker` `d3_EndCameraAndUiMode` | `d2_RunRhetoricActionsHud:21` |
+| 1 | Menu loop | click-drohbrief |  | Menu loop | To send a threat letter the player is taken to the picker the code names accuse picker. The camera and UI mode are ended afterwards. | `opened = 1` | `d2_OpenStraftatAccusePicker` `sv_ZoomOut` | `d2_RunRhetoricActionsHud:21` |
 | 2 | Menu loop | click-pamphlet |  | Menu loop | The player wants to publish a pamphlet and is taken to the picker that the code names duel target picker. | `opened = 2` | `d2_OpenDuelTargetPicker` | `d2_RunRhetoricActionsHud:25` |
 | 3 | Menu loop | click-rhetorik |  | Menu loop | The talents dialog opens on page 4, which this menu uses for rhetoric. | `opened = 3` | `d2_RunTalenteDialog` | `d2_RunRhetoricActionsHud:28` |
 | 4 | Menu loop | key-19 | `cheat` | Menu loop | With the debug switch that makes all entities controllable, the key opens the same picker as the Pamphlet entry. | `opened = 2` | `d2_OpenDuelTargetPicker` | `d2_RunRhetoricActionsHud:13` |

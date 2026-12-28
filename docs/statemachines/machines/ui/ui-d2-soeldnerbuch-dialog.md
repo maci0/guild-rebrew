@@ -66,7 +66,7 @@ stateDiagram-v2
 | Empty row selected |  | normal | A free position is chosen and the player can hire. Shows text 0x1a22 with the hire wage and the hire button. |  |
 | Staff row selected |  | normal | An employed mercenary is chosen; the player can dismiss him or, for a fitting kind, promote him. Shows text 0x1a21 with the dismiss button, plus the promote button (text 0x1a25) when special_kind holds. |  |
 | Dismiss question |  | choice | The player is asked whether the mercenary should really be dismissed. |  |
-| Closed |  | final | The book is closed. d2_ClearRadioGroup when a group exists, sv_CloseBook, tail jump to d3_EndCameraAndUiMode. |  |
+| Closed |  | final | The book is closed. d2_ClearRadioGroup when a group exists, sv_CloseBook, tail jump to sv_ZoomOut. |  |
 
 ## Transitions
 
@@ -89,7 +89,7 @@ stateDiagram-v2
 | 14 | No row selected | click-bonus | `!page_busy && staff_count > 0 && bonus_amount > 0 && can_pay` | No row selected | The player pays a bonus that is split evenly among all staff. share = amount / staff_count. For every row with an entity: cm_RequestMoveCredits(entity id, -1, town, converted share) and cm_RequestCopyEntityData(local id, entity id, share / 3, 0) inside a pay_worker log bracket. Then cm_RequestMoveCredits(-1, local id, town, converted amount) at 0x005b7e35. When the player cannot pay, sv_CompareSpielerWaehrung shows its not enough money message (text 0x75) and nothing is paid; a cancelled prompt (amount 0) also pays nothing. | `sent = 2` | `d2_PromptSoeldnerAmountDialog` `gm_ConvertUnitsToAmount` `sv_CompareSpielerWaehrung` `cm_SendLogAction` `cm_RequestMoveCredits` `cm_RequestCopyEntityData` `cm_SendTraceEnd` | `0x005b7d10` |
 | 15 | Empty row selected | click-bonus | `!page_busy && staff_count > 0 && bonus_amount > 0 && can_pay` | Empty row selected | The bonus is paid while a free position is chosen. | `sent = 2` |  | `0x005b7d10` |
 | 16 | Staff row selected | click-bonus | `!page_busy && staff_count > 0 && bonus_amount > 0 && can_pay` | Staff row selected | The bonus is paid while a mercenary is chosen. | `sent = 2` |  | `0x005b7d10` |
-| 17 | any state | frame | `close_requested` | Closed | The book closes after a right click. |  | `d2_ClearRadioGroup` `sv_CloseBook` `d3_EndCameraAndUiMode` | `0x005b8727` |
+| 17 | any state | frame | `close_requested` | Closed | The book closes after a right click. |  | `d2_ClearRadioGroup` `sv_CloseBook` `sv_ZoomOut` | `0x005b8727` |
 | 18 | any state | key-right |  | same state | The book turns one page forward. The row selection stays as it is. |  | `sv_NextBookPage` | `0x005b7cb9` |
 | 19 | any state | key-left |  | same state | The book turns one page back. The row selection stays as it is. |  | `sv_PrevBookPage` | `0x005b7cc6` |
 | 20 | any state | click-page-forward |  | same state | The book turns one page forward. The row selection stays as it is. |  | `d2_HandleBookPageButton` `sv_NextBookPage` | `0x005b7cac` |

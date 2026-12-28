@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1323 410" width="1323" height="410" role="img" aria-labelledby="t d" data-machine="ui-d2-loan-dialog" data-key="9241d92b5692" data-body="0 74 1323 336">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1323 410" width="1323" height="410" role="img" aria-labelledby="t d" data-machine="ui-d2-loan-dialog" data-key="93e2e6929717" data-body="0 74 1323 336">
 <title id="t">Geldleihe (money lender) loan dialog</title><desc id="d">Lists the local player's active credits with this lender, up to three as radio rows, and offers a new loan while fewer than 3 exist. The list is rebuilt after each nested dialog.</desc>
 <style>
 .fa-bg{fill:#0a1130}

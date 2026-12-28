@@ -867,7 +867,7 @@
     "reason": "Per-slot update handlers for ambient cats or dogs and sheep: when the animal is idle they mostly queue a standing, barking or grazing clip, otherwise queue walk actions (kind 0x2d) to one to three nearby walkable points."
   },
   {
-    "functions": ["sv_ResetSelectionState"],
+    "functions": ["sv_DeselectAllObjects"],
     "verdict": "part-of",
     "machine": "app-sv-click-target",
     "reason": "Clears the selected item, building, focused object and selection-cleared flag, resets the selection guard and clears bit 1 at +0x20 of every category 0x1d object in the current interior."

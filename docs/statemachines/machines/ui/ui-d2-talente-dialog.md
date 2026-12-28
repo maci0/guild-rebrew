@@ -69,15 +69,15 @@ stateDiagram-v2
 | 3 | Cost computed | automatic | `value >= 0xfc` | Open: talent at maximum | The talent is at its maximum and cannot be trained further. | `textId = 0x16b2` |  | `d2_RunTalenteDialog:93` |
 | 4 | Cost computed | automatic | `points >= cost` | Open: training affordable | The player has enough action points, so training is offered. | `textId = privilege ? 0x16b0 : 0x16b1` |  | `d2_RunTalenteDialog:102` |
 | 5 | Cost computed | automatic |  | Open: not enough action points | The player lacks the action points for this training. | `textId = 0x16b4` |  | `d2_RunTalenteDialog:155` |
-| 6 | Open: training affordable | btn2 |  | Form destroyed | Charges the cost, sends command 0x60 with the talent index and reports tutorial input 0x2c. | `started = 1` | `cm_RequestModifyHealth` `cm_SendCopyEntityData` `d2_DispatchTutorialInput` `d3_EndCameraAndUiMode` `d2_DestroyForm` | `d2_RunTalenteDialog:171` |
-| 7 | Open: training in progress | btn1 |  | Form destroyed | The player closes the sheet. |  | `d3_EndCameraAndUiMode` `d2_DestroyForm` | `d2_RunTalenteDialog:196` |
-| 8 | Open: talent at maximum | btn1 |  | Form destroyed | The player closes the sheet. |  | `d3_EndCameraAndUiMode` `d2_DestroyForm` | `d2_RunTalenteDialog:196` |
-| 9 | Open: training affordable | btn1 |  | Form destroyed | The player closes the sheet without training. |  | `d3_EndCameraAndUiMode` `d2_DestroyForm` | `d2_RunTalenteDialog:196` |
-| 10 | Open: not enough action points | btn1 |  | Form destroyed | The player closes the sheet. |  | `d3_EndCameraAndUiMode` `d2_DestroyForm` | `d2_RunTalenteDialog:196` |
-| 11 | Open: training in progress | rmb | `!dragging` | Form destroyed | A right click closes the sheet unless a control is being dragged. |  | `d3_EndCameraAndUiMode` `d2_DestroyForm` | `d2_RunTalenteDialog:168` |
-| 12 | Open: talent at maximum | rmb | `!dragging` | Form destroyed | A right click closes the sheet unless a control is being dragged. |  | `d3_EndCameraAndUiMode` `d2_DestroyForm` | `d2_RunTalenteDialog:168` |
-| 13 | Open: training affordable | rmb | `!dragging` | Form destroyed | A right click closes the sheet unless a control is being dragged. |  | `d3_EndCameraAndUiMode` `d2_DestroyForm` | `d2_RunTalenteDialog:168` |
-| 14 | Open: not enough action points | rmb | `!dragging` | Form destroyed | A right click closes the sheet unless a control is being dragged. |  | `d3_EndCameraAndUiMode` `d2_DestroyForm` | `d2_RunTalenteDialog:168` |
+| 6 | Open: training affordable | btn2 |  | Form destroyed | Charges the cost, sends command 0x60 with the talent index and reports tutorial input 0x2c. | `started = 1` | `cm_RequestModifyHealth` `cm_SendCopyEntityData` `d2_DispatchTutorialInput` `sv_ZoomOut` `d2_DestroyForm` | `d2_RunTalenteDialog:171` |
+| 7 | Open: training in progress | btn1 |  | Form destroyed | The player closes the sheet. |  | `sv_ZoomOut` `d2_DestroyForm` | `d2_RunTalenteDialog:196` |
+| 8 | Open: talent at maximum | btn1 |  | Form destroyed | The player closes the sheet. |  | `sv_ZoomOut` `d2_DestroyForm` | `d2_RunTalenteDialog:196` |
+| 9 | Open: training affordable | btn1 |  | Form destroyed | The player closes the sheet without training. |  | `sv_ZoomOut` `d2_DestroyForm` | `d2_RunTalenteDialog:196` |
+| 10 | Open: not enough action points | btn1 |  | Form destroyed | The player closes the sheet. |  | `sv_ZoomOut` `d2_DestroyForm` | `d2_RunTalenteDialog:196` |
+| 11 | Open: training in progress | rmb | `!dragging` | Form destroyed | A right click closes the sheet unless a control is being dragged. |  | `sv_ZoomOut` `d2_DestroyForm` | `d2_RunTalenteDialog:168` |
+| 12 | Open: talent at maximum | rmb | `!dragging` | Form destroyed | A right click closes the sheet unless a control is being dragged. |  | `sv_ZoomOut` `d2_DestroyForm` | `d2_RunTalenteDialog:168` |
+| 13 | Open: training affordable | rmb | `!dragging` | Form destroyed | A right click closes the sheet unless a control is being dragged. |  | `sv_ZoomOut` `d2_DestroyForm` | `d2_RunTalenteDialog:168` |
+| 14 | Open: not enough action points | rmb | `!dragging` | Form destroyed | A right click closes the sheet unless a control is being dragged. |  | `sv_ZoomOut` `d2_DestroyForm` | `d2_RunTalenteDialog:168` |
 
 ## Events
 

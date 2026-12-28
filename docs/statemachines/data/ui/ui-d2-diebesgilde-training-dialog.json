@@ -182,7 +182,7 @@
    "event": "right-click",
    "calls": [
     "d2_DestroyForm",
-    "d3_EndCameraAndUiMode"
+    "sv_ZoomOut"
    ],
    "doc": "With nothing selected the right click leaves the dialog.",
    "src": "d2_RunDiebesgildeTraining:13"

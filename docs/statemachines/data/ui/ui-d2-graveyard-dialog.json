@@ -143,7 +143,7 @@
       "event": "sub-closed",
       "calls": [
         "d2_DestroyForm",
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The grave menu has ended; the grave form is destroyed, camera and UI mode end and the function returns.",
       "src": "d2_RunGraveyardDialog:23"
@@ -153,7 +153,7 @@
       "to": "done",
       "event": "sub-closed",
       "calls": [
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The rent offer has ended; camera and UI mode end and the function returns.",
       "src": "d2_RunGraveyardDialog:36"

@@ -27988,7 +27988,7 @@
   {
     "va": 5396864,
     "size": 182,
-    "name": "fcn.00525980"
+    "name": "sv_ExchangeLightSet"
   },
   {
     "va": 5397056,
@@ -28012,7 +28012,7 @@
   {
     "va": 5397264,
     "size": 761,
-    "name": "fcn.00525b10",
+    "name": "sv_SetLightByTime",
     "extent_history": [
       {
         "old_size": 768,
@@ -28026,7 +28026,7 @@
   {
     "va": 5398032,
     "size": 266,
-    "name": "fcn.00525e10"
+    "name": "sv_InitCityCam"
   },
   {
     "va": 5398304,
@@ -28064,7 +28064,7 @@
   {
     "va": 5401904,
     "size": 2379,
-    "name": "fcn.00526d30",
+    "name": "sv_HandleRotation",
     "extent_history": [
       {
         "old_size": 2384,
@@ -28078,7 +28078,7 @@
   {
     "va": 5404288,
     "size": 510,
-    "name": "fcn.00527680",
+    "name": "sv_HandleScrolling",
     "extent_history": [
       {
         "old_size": 512,
@@ -28125,7 +28125,7 @@
   {
     "va": 5407104,
     "size": 64,
-    "name": "fcn.00528180",
+    "name": "sv_SetStandardCamera",
     "extent_history": [
       {
         "old_size": 336,
@@ -28139,7 +28139,7 @@
   {
     "va": 5407168,
     "size": 263,
-    "name": "fcn.005281c0",
+    "name": "sv_CreateFlag",
     "extent_history": [
       {
         "old_size": null,
@@ -28158,12 +28158,12 @@
   {
     "va": 5407536,
     "size": 160,
-    "name": "fcn.00528330"
+    "name": "sv_SetBuildingFlags"
   },
   {
     "va": 5407696,
     "size": 243,
-    "name": "fcn.005283d0"
+    "name": "sv_ChangeWappen"
   },
   {
     "va": 5407952,
@@ -28187,12 +28187,12 @@
   {
     "va": 5408480,
     "size": 195,
-    "name": "fcn.005286e0"
+    "name": "sv_ClearBuildingFlags"
   },
   {
     "va": 5408688,
     "size": 142,
-    "name": "fcn.005287b0"
+    "name": "sv_SetAllBuildingFlags"
   },
   {
     "va": 5408832,
@@ -28202,7 +28202,7 @@
   {
     "va": 5408928,
     "size": 788,
-    "name": "fcn.005288a0",
+    "name": "sv_InfopanelGebaeude",
     "extent_history": [
       {
         "old_size": 800,
@@ -28216,17 +28216,17 @@
   {
     "va": 5409728,
     "size": 515,
-    "name": "fcn.00528bc0"
+    "name": "sv_InfopanelObjekte"
   },
   {
     "va": 5410256,
     "size": 331,
-    "name": "fcn.00528dd0"
+    "name": "sv_InfopanelTransporter"
   },
   {
     "va": 5410592,
     "size": 520,
-    "name": "fcn.00528f20",
+    "name": "sv_InfopanelStandard",
     "extent_history": [
       {
         "old_size": 528,
@@ -28240,7 +28240,7 @@
   {
     "va": 5411120,
     "size": 655,
-    "name": "fcn.00529130",
+    "name": "sv_InfopanelPersonen",
     "extent_history": [
       {
         "old_size": 656,
@@ -28254,7 +28254,7 @@
   {
     "va": 5411776,
     "size": 3113,
-    "name": "fcn.005293c0",
+    "name": "sv_UpdateInfoForm",
     "extent_history": [
       {
         "old_size": 3120,
@@ -28268,12 +28268,12 @@
   {
     "va": 5414896,
     "size": 130,
-    "name": "fcn.00529ff0"
+    "name": "sv_CloseInfoForm"
   },
   {
     "va": 5415040,
     "size": 1574,
-    "name": "fcn.0052a080",
+    "name": "sv_HandleInfoForm",
     "extent_history": [
       {
         "old_size": 1584,
@@ -28287,7 +28287,7 @@
   {
     "va": 5416624,
     "size": 1833,
-    "name": "fcn.0052a6b0",
+    "name": "sv_HandleCursorAnis",
     "extent_history": [
       {
         "old_size": 1840,
@@ -28301,7 +28301,7 @@
   {
     "va": 5418464,
     "size": 135,
-    "name": "fcn.0052ade0"
+    "name": "sv_DeselectAllObjects"
   },
   {
     "va": 5418608,
@@ -28345,7 +28345,7 @@
   {
     "va": 5420336,
     "size": 1646,
-    "name": "fcn.0052b530"
+    "name": "sv_HandleScripts"
   },
   {
     "va": 5421984,
@@ -28380,7 +28380,7 @@
   {
     "va": 5424624,
     "size": 2348,
-    "name": "fcn.0052c5f0",
+    "name": "sv_HandleCitizenComments",
     "extent_history": [
       {
         "old_size": 2352,
@@ -28428,12 +28428,12 @@
   {
     "va": 5429200,
     "size": 409,
-    "name": "fcn.0052d7d0"
+    "name": "sv_ZoomOut"
   },
   {
     "va": 5429616,
     "size": 1801,
-    "name": "fcn.0052d970",
+    "name": "sv_GameInterface",
     "extent_history": [
       {
         "old_size": 1808,

@@ -51,8 +51,8 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `refresh` | Building branch of d2_UpdateSelectionPanel() | See ui-d2-selection-panel-refresh. |
-| `cleared` | Another branch or panel teardown | The person, Transporter and empty branches and d2_DestroySelectionPanel destroy all four slot icons. |
+| `refresh` | Building branch of sv_UpdateInfoForm() | See ui-d2-selection-panel-refresh. |
+| `cleared` | Another branch or panel teardown | The person, Transporter and empty branches and sv_CloseInfoForm destroy all four slot icons. |
 
 ## Variables
 
@@ -69,7 +69,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_UpdateSelectionPanel` | native disassembly | EXACT | GOLDTL `0x0052ea30` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `sv_UpdateInfoForm` | native disassembly | EXACT | GOLDTL `0x0052ea30` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 
 ## Notes
 

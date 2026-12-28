@@ -47,7 +47,7 @@ stateDiagram-v2
 | Not running |  | initial | The screen is not open. The player has not triggered it yet. |  |
 | Prechecks |  | choice | The game checks that the player may act here and that the prisoner is a kidnap victim without a ransom demand. |  |
 | Dialog loop |  | normal | The kidnapper sees the victim and three choices: demand ransom, release, or keep waiting. Form locations\diebesgilde\diebesgilde_loesegeld, frame mask 0x677c7. The ransom base is the victim's wealth unless a first roll (rand * 0.5 + 0.75) * 1600000 is below it; then a second, independent roll of the same formula is the base, which can exceed the wealth. The ransom is the base times the weight. |  |
-| Closed |  | final | The ransom dialog is gone and the camera returns to normal play. d3_EndCameraAndUiMode then d2_DestroyForm. |  |
+| Closed |  | final | The ransom dialog is gone and the camera returns to normal play. sv_ZoomOut then d2_DestroyForm. |  |
 | Rejected |  | final | No ransom can be demanded. At most a message box explained why. No form was loaded. |  |
 
 ## Transitions
@@ -64,7 +64,7 @@ stateDiagram-v2
 | 7 | Dialog loop | demand |  | Dialog loop | The kidnapper demands the ransom. A ransom action with the sum is sent and a confirmation (text 0x19c5) is shown. Packet type 0x3e, field +0x36 = 9, amount at +0x60. | `outcome = 1`<br>`msgbox = 4`<br>`close_requested = 1` | `cm_SendCopyEntityData` `sv_MessageBox` | `d2_RunLoesegeldDialog:92` |
 | 8 | Dialog loop | release |  | Dialog loop | The kidnapper lets the prisoner go. The cell is emptied, the prisoner is unblocked and text 0x19c6 confirms it. Writes -1 to building field +0x65 and sends cm_SendBlockCharacter with minus field +0x1b1. | `outcome = 2`<br>`msgbox = 5`<br>`close_requested = 1` | `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` `cm_SendBlockCharacter` `sv_MessageBox` | `d2_RunLoesegeldDialog:106` |
 | 9 | Dialog loop | keep |  | Dialog loop | The kidnapper decides to keep the prisoner for now. Text 0x19c7 is shown and nothing changes. | `msgbox = 6`<br>`close_requested = 1` | `sv_MessageBox` | `d2_RunLoesegeldDialog:116` |
-| 10 | Dialog loop | frame | `close_requested` | Closed | The frame loop sees the close request and ends. The form is removed and the player is back in the game view. |  | `d3_EndCameraAndUiMode` `d2_DestroyForm` | `d2_RunLoesegeldDialog:122` |
+| 10 | Dialog loop | frame | `close_requested` | Closed | The frame loop sees the close request and ends. The form is removed and the player is back in the game view. |  | `sv_ZoomOut` `d2_DestroyForm` | `d2_RunLoesegeldDialog:122` |
 | 11 | Dialog loop | frame |  | Dialog loop | A frame passes with no close request. The dialog stays on screen. |  |  | `d2_RunLoesegeldDialog:122` |
 
 ## Events

@@ -139,7 +139,7 @@
     "functions": ["d3_FocusObjectAndRunInterior"],
     "verdict": "part-of",
     "machine": "d3-camera-control",
-    "reason": "Animates the camera toward the clicked object, runs frame loops while d3_CameraAnimating is set, runs the default building interior, then restores the saved camera transform with d3_AnimateCameraToStoredTransform."
+    "reason": "Animates the camera toward the clicked object, runs frame loops while d3_CameraAnimating is set, runs the default building interior, then restores the saved camera transform with sv_SetStandardCamera."
   },
   {
     "functions": ["d3_GetObjLODName"],
@@ -468,7 +468,7 @@
     "functions": ["d3_SetFogSet"],
     "verdict": "part-of",
     "machine": "d3-daylight-phase",
-    "reason": "Blends fog color and near/far distance between two of the six fog palette entries, applies it with d3_SetFogMode and records slotA in d3_ActiveFogPaletteIndex; d3_UpdateDaylightPhase calls it every phase step."
+    "reason": "Blends fog color and near/far distance between two of the six fog palette entries, applies it with d3_SetFogMode and records slotA in d3_ActiveFogPaletteIndex; sv_SetLightByTime calls it every phase step."
   },
   {
     "functions": ["d3fl_ForceRedraw"],
@@ -1056,7 +1056,7 @@
     "reason": "Reduce step: merges the heap's smallest octree node into its parent until no more than the limit of colors remain."
   },
   {
-    "functions": ["d3_RefreshBuildingPennants"],
+    "functions": ["sv_SetAllBuildingFlags"],
     "verdict": "part-of",
     "machine": "gm-assign-building-owner",
     "reason": "In the town context, destroys and recreates the ownership pennant of every building whose owner slot is a kind 5, 6 or 7 entity other than the city."

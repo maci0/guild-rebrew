@@ -100,7 +100,7 @@
         "interior_light = 0"
       ],
       "calls": [
-        "d3_SetCameraHeightFraction",
+        "sv_InitCityCam",
         "ch_InflateCharacter",
         "ch_SetVisible",
         "d3_UpdateEntityTextureVariant",
@@ -108,7 +108,7 @@
         "d3_SetExteriorLightingDefaults",
         "d3_UpdateTerrainSeasonTextures",
         "d3_UpdateSceneDetailLevel",
-        "d3_UpdateDaylightPhase",
+        "sv_SetLightByTime",
         "d3_PrecacheTextures"
       ],
       "doc": "The town view is restored. The camera returns to the player's saved pose (or a default height of one third), the season is applied to plants and terrain, and fog density follows the options.",

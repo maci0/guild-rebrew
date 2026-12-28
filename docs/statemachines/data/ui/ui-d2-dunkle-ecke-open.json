@@ -90,7 +90,7 @@
       "to": "closed",
       "guard": "!spot_found",
       "calls": [
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The room has no usable Dunkle Ecke (dark corner) right now. Only the camera mode is ended.",
       "src": "d2_OpenDunkleEcke:14"
@@ -119,7 +119,7 @@
       "to": "closed",
       "event": "dialog-closed",
       "calls": [
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The owner dialog closed. The camera returns to the room.",
       "src": "d2_OpenDunkleEcke:14"
@@ -129,7 +129,7 @@
       "to": "closed",
       "event": "dialog-closed",
       "calls": [
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The guest dialog closed. The camera returns to the room.",
       "src": "d2_OpenDunkleEcke:14"

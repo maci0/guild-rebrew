@@ -51,8 +51,8 @@ stateDiagram-v2
 | Target checks |  | choice | The game checks that a victim was chosen and is not already being poisoned. |  |
 | Dialog loop |  | normal | The player can accept or decline poisoning the chosen victim. Form Locations\Domizil\kabinett, frame mask 0x677c7. Text 0x402e shows the price and the target. |  |
 | Waiting for command status |  | normal | The order was paid and sent; the game waits for the server to confirm it. Frames with mask 0x20007 until cm_GetCommandStatus is nonzero. |  |
-| Closed |  | final | The cabinet dialog is removed and the camera and UI return to normal play. d2_DestroyForm and d3_EndCameraAndUiMode. |  |
-| Rejected |  | final | No order was placed: either no victim was chosen or the victim is already under this action. No form was loaded and d3_EndCameraAndUiMode is not called. |  |
+| Closed |  | final | The cabinet dialog is removed and the camera and UI return to normal play. d2_DestroyForm and sv_ZoomOut. |  |
+| Rejected |  | final | No order was placed: either no victim was chosen or the victim is already under this action. No form was loaded and sv_ZoomOut is not called. |  |
 
 ## Transitions
 
@@ -68,7 +68,7 @@ stateDiagram-v2
 | 7 | Dialog loop | confirm |  | Dialog loop | The player accepts but lacks money or action points, or an assassination is already running from this building. Nothing is paid or sent and the dialog stays open. Each failed check shows its own message box from inside the checker: sv_CompareSpielerWaehrung text 0x75, sv_CompareSpielerAps text 0x74, he_HasNoActiveAssassinAction the text at he_AssassinActionActiveMessage. |  | `sv_CompareSpielerWaehrung` `sv_CompareSpielerAps` `he_HasNoActiveAssassinAction` `sv_MessageBox` | `0x0058a86f` |
 | 8 | Dialog loop | cancel |  | Dialog loop | The player declines the offer. | `close_requested = 1` |  | `0x0058aa81` |
 | 9 | Waiting for command status | command-done |  | Dialog loop | The order is confirmed. Plays the comment sound KOMMENTARE at 0x58aa77 and sets d2_DialogCloseRequested at 0x58aa87. | `close_requested = 1` | `cm_GetCommandStatus` `d3snd_PlaySoundEffect` | `0x0058aa57` |
-| 10 | Dialog loop | frame | `close_requested` | Closed | The close request takes effect: the form is removed and the caller continues. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `0x0058aaa5` |
+| 10 | Dialog loop | frame | `close_requested` | Closed | The close request takes effect: the form is removed and the caller continues. |  | `d2_DestroyForm` `sv_ZoomOut` | `0x0058aaa5` |
 | 11 | Dialog loop | frame |  | Dialog loop | Nothing was decided in this frame, so the dialog stays open. |  |  | `0x0058aa9b` |
 
 ## Events

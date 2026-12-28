@@ -4,7 +4,7 @@ Generated from [`data/engine3d/d3-lightning-flash.json`](../../data/engine3d/d3-
 
 [Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Terrain, sky and light](map-engine3d-terrain.md) / [Daylight phase and scene lighting](d3-daylight-phase.md)
 
-During hours marked as stormy in the hourly table gm_HourlyWeatherSlots.samples.weather_variant_by_hour, d3_UpdateLightningAndThunder rolls for a lightning strike every frame. A strike records the start tick and a length of 8 to 15 ticks and plays the thunder sample DonnerMittel_s. While the flash lasts, d3_UpdateDaylightPhase freezes the normal lighting, but only in a daylit scene context; the roll and the thunder run in every context, interiors included.
+During hours marked as stormy in the hourly table gm_HourlyWeatherSlots.samples.weather_variant_by_hour, d3_UpdateLightningAndThunder rolls for a lightning strike every frame. A strike records the start tick and a length of 8 to 15 ticks and plays the thunder sample DonnerMittel_s. While the flash lasts, sv_SetLightByTime freezes the normal lighting, but only in a daylit scene context; the roll and the thunder run in every context, interiors included.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/d3-lightning-flash)
 
@@ -43,9 +43,9 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | any state | frame | `storm != 0 && (roll300 \|\| (storm == 3 && roll100))` | Flash | Lightning strikes: a 1 in 300 chance per frame in any storm hour, plus 1 in 100 at storm level 3. A strike during a flash restarts it. | `elapsed = 0`<br>`length = 8`<br>`thunder++` | `gm_RandomMod` `sb_PlayByName` | `d3_UpdateLightningAndThunder:15` |
-| 1 | Flash | tick | `elapsed + 1 >= length` | No flash | The flash length has passed. The next daylight update unfreezes the lighting. | `elapsed = length` |  | `d3_UpdateDaylightPhase:48` |
-| 2 | Flash | tick |  | Flash | The flash still lights up the sky and the town. | `elapsed++` |  | `d3_UpdateDaylightPhase:48` |
-| 3 | No flash | tick |  | No flash | No flash is running, so time passing changes nothing. |  |  | `d3_UpdateDaylightPhase:48` |
+| 1 | Flash | tick | `elapsed + 1 >= length` | No flash | The flash length has passed. The next daylight update unfreezes the lighting. | `elapsed = length` |  | `sv_SetLightByTime:48` |
+| 2 | Flash | tick |  | Flash | The flash still lights up the sky and the town. | `elapsed++` |  | `sv_SetLightByTime:48` |
+| 3 | No flash | tick |  | No flash | No flash is running, so time passing changes nothing. |  |  | `sv_SetLightByTime:48` |
 | 4 | No flash | frame |  | No flash | Calm hour or no luck on the roll: no strike this frame. |  |  | `d3_UpdateLightningAndThunder:10` |
 | 5 | Flash | frame |  | Flash | No new strike; the running flash continues. |  |  | `d3_UpdateLightningAndThunder:10` |
 | 6 | any state | reset |  | No flash | New weather is set up and any flash is cancelled. | `length = 0` |  | `gm_UpdateWeatherAndSky:100` |
@@ -74,7 +74,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `d3_UpdateLightningAndThunder` | C source | EXACT | GOLDTL `0x00537080` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
-| `d3_UpdateDaylightPhase` | C source | EXACT | GOLDTL `0x0052a960` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `sv_SetLightByTime` | C source | EXACT | GOLDTL `0x0052a960` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 | `gm_UpdateWeatherAndSky` | C source | EXACT | GOLDTL `0x0052a3a0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 
 ## Notes

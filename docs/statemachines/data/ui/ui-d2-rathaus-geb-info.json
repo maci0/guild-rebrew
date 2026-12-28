@@ -177,7 +177,7 @@
         "close_requested = 1"
       ],
       "calls": [
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The player right-clicks to leave. The camera and UI mode are restored and the list closes at the end of this frame.",
       "src": "d2_OpenRathausGebInfo:68"

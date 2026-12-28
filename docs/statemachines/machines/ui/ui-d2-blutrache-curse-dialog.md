@@ -54,13 +54,13 @@ stateDiagram-v2
 | 0 | Not running | enter |  | Player flag check | The player asks the Zigeuner (fortune teller) for a Blutrache curse. |  |  | `0x005e5a69` |
 | 1 | Player flag check | automatic | `flag_0x10` | Closed | The player already has a curse running. A sound plays and a green message box refuses the request. |  | `d3snd_PlaySoundEffect` `sv_MessageBoxGreen` | `0x005e5a71` |
 | 2 | Player flag check | automatic |  | Target picker | No curse is running. The target picker opens. |  | `d2_OpenTargetPicker` | `0x005e5afa` |
-| 3 | Target picker | automatic | `!picked` | Closed | The player left the picker without a target. The camera returns to normal and nothing is ordered. |  | `d3_EndCameraAndUiMode` | `0x005e5b06` |
+| 3 | Target picker | automatic | `!picked` | Closed | The player left the picker without a target. The camera returns to normal and nothing is ordered. |  | `sv_ZoomOut` | `0x005e5b06` |
 | 4 | Target picker | automatic |  | Curse level dialog open | A target was picked. The dialog appears with a six step gauge for the strength of the curse. |  | `d2_LoadForm` `d2_AddWindowValueGauge` `d2_SetValueGaugeStepLabels` `d2_CreateButtonRow` | `0x005e5b20` |
 | 5 | Curse level dialog open | ok | `stock_ok` | Curse level dialog open | The player confirms and the currency check passes. The player gets mask 0x10, a foreign building is paid max(level, 1) * 32000, the curse is sent and the fortune teller speaks it. | `price = foreign ? max(level, 1) * 32000 : 0`<br>`sent = 1`<br>`close_requested = 1` | `sv_CompareSpielerWaehrung` `cm_RequestChangeBits` `cm_RequestTransferCurrencyNoKill` `cm_SendCopyEntityData` `io_sprintf` `d3snd_PlaySoundEffect` `sv_MessageBox` | `0x005e5cf8` |
 | 6 | Curse level dialog open | ok | `!stock_ok` | Curse level dialog open | The player holds fewer currency units than the level. sv_CompareSpielerWaehrung shows text 0x75 (not enough money) and the dialog stays open with nothing ordered. |  | `sv_CompareSpielerWaehrung` `sv_MessageBox` | `0x005e5cf8` |
 | 7 | Curse level dialog open | cancel |  | Curse level dialog open | The player presses the cancel button. Nothing is ordered and the dialog closes at the end of this frame. | `close_requested = 1` |  | `0x005e5e5d` |
 | 8 | Curse level dialog open | right-click |  | Curse level dialog open | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `0x005e5ca9` |
-| 9 | Curse level dialog open | automatic | `close_requested` | Closed | The dialog is removed and the camera returns to the fortune teller's room. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `0x005e5e7d` |
+| 9 | Curse level dialog open | automatic | `close_requested` | Closed | The dialog is removed and the camera returns to the fortune teller's room. |  | `d2_DestroyForm` `sv_ZoomOut` | `0x005e5e7d` |
 
 ## Events
 

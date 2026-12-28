@@ -329,7 +329,7 @@
       "guard": "close_requested",
       "calls": [
         "d2_DestroyForm",
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The contract panel is removed and the camera returns to the room.",
       "src": "d2_RunAlchemistryWorkshopDialog:274"

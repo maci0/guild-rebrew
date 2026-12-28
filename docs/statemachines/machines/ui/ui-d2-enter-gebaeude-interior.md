@@ -94,7 +94,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Outside | enter |  | May the building be entered? | The HUD loop asks to go inside a building. |  | `gm_CanEnterGebaeude` | `0x005a80e1` |
 | 1 | May the building be entered? | automatic | `!can_enter` | Entry refused | Entry is not allowed for this player right now. |  |  | `0x005a80e1` |
-| 2 | May the building be entered? | automatic |  | Save view and claim a scene slot | Entry is allowed. The base frame depth is raised so that dialogs opened inside count from here. |  | `sv_ResetSelectionState` `sv_ClearObjectSelection` `init_AllocateGebaeudeSceneSlot` | `0x005a8118` |
+| 2 | May the building be entered? | automatic |  | Save view and claim a scene slot | Entry is allowed. The base frame depth is raised so that dialogs opened inside count from here. |  | `sv_DeselectAllObjects` `sv_ClearObjectSelection` `init_AllocateGebaeudeSceneSlot` | `0x005a8118` |
 | 3 | Save view and claim a scene slot | automatic | `context == 0` | Pick the interior loop | Scene slot 0 means the building has no interior scene of its own. The interior loop runs over the current scene. This path skips the store of d2_InteriorBuilding (0x005a81f7), so the interior loop and the teardown get whatever d2_InteriorBuilding held before. |  |  | `0x005a819e` |
 | 4 | Save view and claim a scene slot | automatic | `context == -1 \|\| slot_dirty` | Load the interior scene | The building's voices are loaded and the scene must be read from disk first. |  | `sb_LoadBuildingVoiceBanks` `main_RunFrameLoop` | `0x005a81b5` |
 | 5 | Save view and claim a scene slot | automatic |  | Switch to the interior | The scene is still in memory from an earlier visit. |  | `sb_LoadBuildingVoiceBanks` | `0x005a81ad` |

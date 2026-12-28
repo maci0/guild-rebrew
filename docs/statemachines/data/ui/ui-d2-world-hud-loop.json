@@ -124,7 +124,7 @@
     {
       "id": "town",
       "label": "Town view frame loop",
-      "doc": "Loop flags 0x67fff. Calls lc_PlayerInJail while the jail byte is positive, d3_UpdateCameraController, d3_HandleCameraLevelKey and d2_HandleMarketSquareObjects each frame.",
+      "doc": "Loop flags 0x67fff. Calls lc_PlayerInJail while the jail byte is positive, sv_HandleScrolling, d3_HandleCameraLevelKey and d2_HandleMarketSquareObjects each frame.",
       "machine": "ui-d2-world-hud-smoke-phase"
     },
     {
@@ -321,7 +321,7 @@
         "snd_StopMarketAmbient",
         "d2_SetMouseTooltip",
         "d2_ShowStatusBanner",
-        "sv_ResetSelectionState",
+        "sv_DeselectAllObjects",
         "ctr_SetMouse",
         "main_RunFrameLoop"
       ],

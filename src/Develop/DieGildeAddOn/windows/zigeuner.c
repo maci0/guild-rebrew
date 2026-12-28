@@ -322,7 +322,7 @@ void d2_SelectPlauschTarget(void)
 		req.kind = 6;
 		d2_OpenTargetPicker(&req, txt_TextTable.txt_TextEntries[16938], (int) "", d2_ShowSchneidereiPlauschDialog);
 	}
-	d3_EndCameraAndUiMode();
+	sv_ZoomOut();
 }
 
 /* ADDRESS: GOLDDETL 0x005c64b0 */
@@ -587,7 +587,7 @@ void d2_RunZigeunerBlutracheDialog(void* arg)
 		}
 	} while (main_RunFrameLoop(d2_RunZigeunerBlutracheDialog, 0x677c7));
 	d2_DestroyForm(window);
-	d3_EndCameraAndUiMode();
+	sv_ZoomOut();
 }
 
 /* ADDRESS: GOLDTL 0x005e5a50 */
@@ -620,7 +620,7 @@ void d2_RunBlutracheDialog(char* entity)
 	query[3] = ((int*) &gm_TargetPersonTypeMask)[1];
 	target = (char*) d2_OpenTargetPicker(query, (void*) txt_TextTable.txt_TextEntries[16835], 0, 0);
 	if (target == 0) {
-		d3_EndCameraAndUiMode();
+		sv_ZoomOut();
 		return;
 	}
 	dialog = d2_LoadForm(0, 0, "Locations\\zigeuner\\blutrache");
@@ -715,7 +715,7 @@ void d2_RunBlutracheDialog(char* entity)
 		}
 	} while (main_RunFrameLoop((void*) d2_RunBlutracheDialog, 0x677c7) != 0);
 	d2_DestroyForm(dialog);
-	d3_EndCameraAndUiMode();
+	sv_ZoomOut();
 }
 
 /* ADDRESS: GOLDTL 0x005e5ea0 */
@@ -864,7 +864,7 @@ void d2_ShowBlutracheDialog(char* participant)
 		}
 	}
 	d2_DestroyForm(dlg);
-	d3_EndCameraAndUiMode();
+	sv_ZoomOut();
 }
 
 #if defined(REBREW_GOLD)
@@ -890,7 +890,7 @@ void d2_RunEhrerbietungDialog(char* entity)
 	int amount;
 
 	if (*(unsigned short*) (entity + 0x27) == 0xffff) {
-		d3_EndCameraAndUiMode();
+		sv_ZoomOut();
 		return;
 	}
 	if (*(unsigned char*) (spiel_ActorSlots.gm_EntitySlotTable + (int) gm_LocalPlayerSlot * 0x21c + 0x1cc) & 0x20) {
@@ -906,7 +906,7 @@ void d2_RunEhrerbietungDialog(char* entity)
 	query.filter = ((int*) &gm_TargetPersonTypeMask)[1];
 	target = (char*) d2_OpenTargetPicker(&query, (void*) txt_TextTable.txt_TextEntries[16905], 0, 0);
 	if (target == 0) {
-		d3_EndCameraAndUiMode();
+		sv_ZoomOut();
 		return;
 	}
 	dialog = d2_LoadForm(0, 0, "Locations\\zigeuner\\blutrache");
@@ -970,7 +970,7 @@ void d2_RunEhrerbietungDialog(char* entity)
 		}
 	} while (main_RunFrameLoop((void*) d2_RunEhrerbietungDialog, 0x677c7) != 0);
 	d2_DestroyForm(dialog);
-	d3_EndCameraAndUiMode();
+	sv_ZoomOut();
 }
 #else
 /* ADDRESS: GOLDTL 0x005e6360 */
@@ -995,7 +995,7 @@ void d2_RunEhrerbietungDialog(char* entity)
 	int amount;
 
 	if (*(unsigned short*) (entity + 0x27) == 0xffff) {
-		d3_EndCameraAndUiMode();
+		sv_ZoomOut();
 		return;
 	}
 	if (*(unsigned char*) &((ENTITY_RECORD*) spiel_ActorSlots.gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_flags &
@@ -1012,7 +1012,7 @@ void d2_RunEhrerbietungDialog(char* entity)
 	query.filter = ((int*) &gm_TargetPersonTypeMask)[1];
 	target = (char*) d2_OpenTargetPicker((char*) &query, (void*) txt_TextTable.txt_TextEntries[16905], 0, 0);
 	if (target == 0) {
-		d3_EndCameraAndUiMode();
+		sv_ZoomOut();
 		return;
 	}
 	dialog = d2_LoadForm(0, 0, "Locations\\zigeuner\\blutrache");
@@ -1083,7 +1083,7 @@ void d2_RunEhrerbietungDialog(char* entity)
 		}
 	} while (main_RunFrameLoop((void*) d2_RunEhrerbietungDialog, 0x677c7) != 0);
 	d2_DestroyForm(dialog);
-	d3_EndCameraAndUiMode();
+	sv_ZoomOut();
 }
 
 #endif
@@ -1159,7 +1159,7 @@ void d2_OpenBlutracheDialog(char* e)
 	d2_DestroyForm(dlg);
 	d2_RestoreHudAfterDialog();
 	sv_ClearObjectSelection();
-	d3_EndCameraAndUiMode();
+	sv_ZoomOut();
 }
 
 /* ADDRESS: GOLDTL 0x005e6840 */

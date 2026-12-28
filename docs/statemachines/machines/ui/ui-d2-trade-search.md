@@ -56,7 +56,7 @@ stateDiagram-v2
 | 4 | Dialog open | pick-good |  | Dialog open | The player picks a good without any worker selected. A message box says so and the dialog stays open. | `msgbox = 1` | `sv_MessageBox` `sv_ClearObjectSelection` | `d2_RunRohstoffsuchenDialog:193` |
 | 5 | Wait for the command | command-done |  | Dialog open | The server processed the search order. The worker selection is cleared and the dialog takes input again. |  | `sv_ClearObjectSelection` | `d2_RunRohstoffsuchenDialog:184` |
 | 6 | Dialog open | right-click |  | Dialog open | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_RunRohstoffsuchenDialog:199` |
-| 7 | Dialog open | automatic | `close_requested` | Closed | The dialog is removed, the worker selection is cleared and the normal HUD and camera come back. |  | `sv_ClearObjectSelection` `d2_RestoreHudAfterDialog` `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunRohstoffsuchenDialog:96` |
+| 7 | Dialog open | automatic | `close_requested` | Closed | The dialog is removed, the worker selection is cleared and the normal HUD and camera come back. |  | `sv_ClearObjectSelection` `d2_RestoreHudAfterDialog` `d2_DestroyForm` `sv_ZoomOut` | `d2_RunRohstoffsuchenDialog:96` |
 
 ## Events
 

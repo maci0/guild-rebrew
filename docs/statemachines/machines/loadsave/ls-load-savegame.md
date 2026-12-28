@@ -242,9 +242,9 @@ stateDiagram-v2
 | 65 | High office targets | step | `version < 0x10052` | Route points | The file is older than version 0x10052 and does not contain this block. |  |  | `ls_LoadGame:166` |
 | 66 | High office targets | step | `!ok` | Load failed after rebuild | The targets of the highest offices cannot be read, so the game does not load. ls_LoadHighOfficeTargets failed and the file is closed. | `ret = 0` | `ls_LoadHighOfficeTargets` `vfs_fclose` `m_free_debug` | `ls_LoadGame:167` |
 | 67 | High office targets | step |  | Route points | The block was read and the next one follows. |  | `ls_LoadHighOfficeTargets` | `ls_LoadGame:166` |
-| 68 | Route points | step | `version < 0x10053` | Loaded | The file is older than version 0x10053 and does not contain this block. | `ret = 1` | `vfs_fclose` `d3_RefreshBuildingPennants` `d3_RebuildWorldScene` `d3_ResetWorldSceneState` `d3_UpdateSceneDetailLevel` | `ls_LoadGame:172` |
+| 68 | Route points | step | `version < 0x10053` | Loaded | The file is older than version 0x10053 and does not contain this block. | `ret = 1` | `vfs_fclose` `sv_SetAllBuildingFlags` `d3_RebuildWorldScene` `d3_ResetWorldSceneState` `d3_UpdateSceneDetailLevel` | `ls_LoadGame:172` |
 | 69 | Route points | step | `!ok` | Load failed after rebuild | The trade routes, the last block, cannot be read, so the game does not load. ls_LoadRoutePoints failed and the file is closed. | `ret = 0` | `ls_LoadRoutePoints` `vfs_fclose` `m_free_debug` | `ls_LoadGame:173` |
-| 70 | Route points | step |  | Loaded | The last block was read. The file is closed and the world is shown. | `ret = 1` | `ls_LoadRoutePoints` `vfs_fclose` `d3_RefreshBuildingPennants` `d3_RebuildWorldScene` `d3_ResetWorldSceneState` `d3_UpdateSceneDetailLevel` | `ls_LoadGame:172` |
+| 70 | Route points | step |  | Loaded | The last block was read. The file is closed and the world is shown. | `ret = 1` | `ls_LoadRoutePoints` `vfs_fclose` `sv_SetAllBuildingFlags` `d3_RebuildWorldScene` `d3_ResetWorldSceneState` `d3_UpdateSceneDetailLevel` | `ls_LoadGame:172` |
 
 ## Events
 

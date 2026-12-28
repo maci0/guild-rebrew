@@ -52,7 +52,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not running | enter |  | Target picker | The player chose the aging action in the Friedhof (graveyard). The target picker opens. |  | `d2_OpenTargetPicker` | `0x0058f6eb` |
-| 1 | Target picker | automatic | `!picked` | Closed | The player left the picker without a target. The camera returns to normal and nothing is ordered. |  | `d3_EndCameraAndUiMode` | `0x0058f6f7` |
+| 1 | Target picker | automatic | `!picked` | Closed | The player left the picker without a target. The camera returns to normal and nothing is ordered. |  | `sv_ZoomOut` | `0x0058f6f7` |
 | 2 | Target picker | automatic |  | Confirm dialog open | A target was picked. The HUD switches to the player bar so a worker can be selected, and the confirm scroll appears. |  | `d2_InitPlayerBar` `d2_LoadForm` `d2_GetWindowListItem` | `0x0058f706` |
 | 3 | Confirm dialog open | ok | `!blocker_ok` | Confirm dialog open | The player presses OK without the 4 action points the order costs. The blocker check shows its own message and the dialog stays open. |  | `sv_CompareSpielerAps` | `0x0058f836` |
 | 4 | Confirm dialog open | ok | `!worker_selected` | Confirm dialog open | The player presses OK without a selected worker. A message box says nobody is selected and the dialog stays open. | `msgbox = 1` | `sv_MessageBox` | `0x0058f83e` |
@@ -60,7 +60,7 @@ stateDiagram-v2
 | 6 | Wait for the command | command-done |  | Confirm dialog open | The server processed the order. A message box confirms it to the player and the dialog closes. | `msgbox = 2`<br>`close_requested = 1` | `io_sprintf` `sv_MessageBox` | `0x0058f996` |
 | 7 | Confirm dialog open | cancel |  | Confirm dialog open | The player presses the cancel button. Nothing is ordered and the dialog closes at the end of this frame. | `close_requested = 1` |  | `0x0058f9d6` |
 | 8 | Confirm dialog open | right-click |  | Confirm dialog open | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `0x0058f7b5` |
-| 9 | Confirm dialog open | automatic | `close_requested` | Closed | The dialog is removed, the worker selection is cleared and the normal HUD and camera come back. |  | `d2_DestroyForm` `d2_RestoreHudAfterDialog` `sv_ClearObjectSelection` `d3_EndCameraAndUiMode` | `0x0058f9f6` |
+| 9 | Confirm dialog open | automatic | `close_requested` | Closed | The dialog is removed, the worker selection is cleared and the normal HUD and camera come back. |  | `d2_DestroyForm` `d2_RestoreHudAfterDialog` `sv_ClearObjectSelection` `sv_ZoomOut` | `0x0058f9f6` |
 
 ## Events
 

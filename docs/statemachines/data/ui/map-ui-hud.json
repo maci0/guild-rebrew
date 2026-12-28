@@ -69,7 +69,7 @@
       "basis": "source"
     },
     {
-      "function": "d2_OpenBuildingInfoPanel",
+      "function": "sv_InfopanelStandard",
       "module": "GOLDTL",
       "va": "0x0052e5a0",
       "status": "RELOC",
@@ -125,7 +125,7 @@
       "basis": "source"
     },
     {
-      "function": "d2_UpdateBuildingCameraAndUi",
+      "function": "sv_GameInterface",
       "module": "GOLDTL",
       "va": "0x00533090",
       "basis": "native"
@@ -137,7 +137,7 @@
       "basis": "native"
     },
     {
-      "function": "d2_UpdateSelectionPanels",
+      "function": "sv_HandleInfoForm",
       "module": "GOLDTL",
       "va": "0x0052f7b0",
       "basis": "native"
@@ -149,7 +149,7 @@
       "basis": "source"
     },
     {
-      "function": "d2_UpdateHoverTooltip",
+      "function": "sv_HandleCitizenComments",
       "module": "GOLDTL",
       "va": "0x00531d20",
       "basis": "source"

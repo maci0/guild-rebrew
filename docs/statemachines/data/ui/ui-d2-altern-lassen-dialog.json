@@ -138,7 +138,7 @@
       "to": "closed",
       "guard": "!picked",
       "calls": [
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The player left the picker without a target. The camera returns to normal and nothing is ordered.",
       "src": "0x0058f6f7"
@@ -236,7 +236,7 @@
         "d2_DestroyForm",
         "d2_RestoreHudAfterDialog",
         "sv_ClearObjectSelection",
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The dialog is removed, the worker selection is cleared and the normal HUD and camera come back.",
       "src": "0x0058f9f6"

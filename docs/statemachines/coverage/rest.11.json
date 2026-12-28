@@ -199,7 +199,7 @@
     "reason": "DirectDraw setter that stores the VFS directory node for the object base path."
   },
   {
-    "functions": ["d3_SetCameraHeightFraction"],
+    "functions": ["sv_InitCityCam"],
     "verdict": "part-of",
     "machine": "d3-camera-mouse-drag",
     "reason": "In the main view sets the camera height and pitch fractions, places the camera at that fraction between its height limits above the terrain, pitches it and copies the result into the saved camera target position and rotation."
