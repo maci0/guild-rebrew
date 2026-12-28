@@ -3104,20 +3104,20 @@ Game functions cited as the source of a machine.
 | `msx_Fade` | [Music master volume fade](machines/audio/music-master-fade.md) | source | EXACT |
 | `msx_Fade` | [Sound and music overview](machines/audio/audio-overview.md) | source | EXACT |
 | `msx_FadeMasterVolumeIfTrackActive` | [Music master volume fade](machines/audio/music-master-fade.md) | source | EXACT |
-| `msx_FadeTrack` | [Music track channel (msx_Tracks slot)](machines/audio/music-track-channel.md) | source | EXACT |
+| `msx_FadeTrack` | [Music track channel (msx_trackCache slot)](machines/audio/music-track-channel.md) | source | EXACT |
 | `msx_FadeTrack` | [Music track fade ramp](machines/audio/music-track-fade.md) | source | EXACT |
 | `msx_FindActiveGroup` | [Track group active flag and score](machines/audio/music-group-score.md) | source | EXACT |
 | `msx_Init` | [Music drivers and update thread](machines/audio/music-driver-lifecycle.md) | source | EXACT |
 | `msx_Init` | [Sound and music overview](machines/audio/audio-overview.md) | source | EXACT |
 | `msx_OverrideMusicTrack` | [Music override for cutscenes](machines/audio/music-override.md) | source | EXACT |
-| `msx_PlayAmbient` | [Music track channel (msx_Tracks slot)](machines/audio/music-track-channel.md) | source | EXACT |
+| `msx_PlayAmbient` | [Music track channel (msx_trackCache slot)](machines/audio/music-track-channel.md) | source | EXACT |
 | `msx_PlayOrFadeTrack` | [Music override for cutscenes](machines/audio/music-override.md) | source | EXACT |
-| `msx_PlayTrackByHandle` | [Music track channel (msx_Tracks slot)](machines/audio/music-track-channel.md) | source | EXACT |
+| `msx_PlayTrackByHandle` | [Music track channel (msx_trackCache slot)](machines/audio/music-track-channel.md) | source | EXACT |
 | `msx_PlayTrackByHandle` | [Music track fade ramp](machines/audio/music-track-fade.md) | source | EXACT |
-| `msx_PlayTrackByName` | [Music track channel (msx_Tracks slot)](machines/audio/music-track-channel.md) | source | EXACT |
+| `msx_PlayTrackByName` | [Music track channel (msx_trackCache slot)](machines/audio/music-track-channel.md) | source | EXACT |
 | `msx_PlayTrackByName` | [Sound and music overview](machines/audio/audio-overview.md) | source | EXACT |
 | `msx_PositionTracker` | [Music master volume fade](machines/audio/music-master-fade.md) | native | EXACT |
-| `msx_PositionTracker` | [Music track channel (msx_Tracks slot)](machines/audio/music-track-channel.md) | native | EXACT |
+| `msx_PositionTracker` | [Music track channel (msx_trackCache slot)](machines/audio/music-track-channel.md) | native | EXACT |
 | `msx_PositionTracker` | [Music track fade ramp](machines/audio/music-track-fade.md) | native | EXACT |
 | `msx_RestoreMusicVolume` | [Music override for cutscenes](machines/audio/music-override.md) | source | EXACT |
 | `msx_SelectOutdoorTrack` | [Background music scheduler](machines/audio/music-scheduler.md) | source | EXACT |
@@ -3130,12 +3130,12 @@ Game functions cited as the source of a machine.
 | `msx_StartLocationTrack` | [Location track start](machines/audio/music-location-track-start.md) | source | EXACT |
 | `msx_StartLocationTrack` | [Track group active flag and score](machines/audio/music-group-score.md) | source | EXACT |
 | `msx_StopActiveSample` | [Sample bank preview sample](machines/audio/sbs-preview-sample.md) | source | EXACT |
-| `msx_StopAmbient` | [Music track channel (msx_Tracks slot)](machines/audio/music-track-channel.md) | source | EXACT |
+| `msx_StopAmbient` | [Music track channel (msx_trackCache slot)](machines/audio/music-track-channel.md) | source | EXACT |
 | `msx_StopOutdoorTrackOnSeason` | [All systems of the game](machines/app/game-systems.md) | source | EXACT |
 | `msx_StopOutdoorTrackOnSeason` | [Background music scheduler](machines/audio/music-scheduler.md) | source | EXACT |
 | `msx_StopOutdoorTrackOnSeason` | [Sound and music overview](machines/audio/audio-overview.md) | source | EXACT |
 | `msx_StopOutdoorTrackOnSeason` | [Track group active flag and score](machines/audio/music-group-score.md) | source | EXACT |
-| `msx_StopTrackByHandle` | [Music track channel (msx_Tracks slot)](machines/audio/music-track-channel.md) | source | EXACT |
+| `msx_StopTrackByHandle` | [Music track channel (msx_trackCache slot)](machines/audio/music-track-channel.md) | source | EXACT |
 | `msx_ThreadFunc` | [Music drivers and update thread](machines/audio/music-driver-lifecycle.md) | source | EXACT |
 | `nt_ClearTraffic` | [Client packet statistics counters](machines/network/net-packet-stats.md) | source | EXACT |
 | `nt_CountTraffic` | [Client packet statistics counters](machines/network/net-packet-stats.md) | source | EXACT |

@@ -61,6 +61,12 @@ splash tick used in elapsed-time comparisons. The second holds the previous
 scene and keeps a separate definition in Gold. The water sample-name table
 uses six 25-byte entries. Preserve the Gold padding and slot extents.
 
+Base v1.01 `err_Path` names the 260-byte log directory in `Units/Error/Error.c`.
+Keep `err_LogPath` in the shared source. The archive spelling moves Gold and
+German Gold COMMON storage from `0x01463460` to `0x01461440`, Gold T&L from
+`0x014ce620` to `0x014cc600`, and German Gold T&L from `0x01473520` to
+`0x01471500`. Both servers keep their initialized `bss_late.c` allocations.
+
 ## Placement evidence
 
 Strongest first (weaker evidence never overrides stronger):

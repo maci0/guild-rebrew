@@ -75,7 +75,7 @@
     {
       "id": "to-music-track-channel",
       "label": "Music track channel",
-      "doc": "A music track is started, queued, faded or stopped: Music track channel (msx_Tracks slot)."
+      "doc": "A music track is started, queued, faded or stopped: Music track channel (msx_trackCache slot)."
     },
     {
       "id": "to-voice-playback",
@@ -127,7 +127,7 @@
     {
       "id": "music-track-channel",
       "label": "Music track channel",
-      "doc": "One of the 10 music track slots in msx_Tracks. A slot is started by name, may wait behind the track still playing, fades in or out, and is closed when its stream ends or its fade out finishes.",
+      "doc": "One of the 10 music track slots in msx_trackCache. A slot is started by name, may wait behind the track still playing, fades in or out, and is closed when its stream ends or its fade out finishes.",
       "machine": "music-track-channel"
     },
     {

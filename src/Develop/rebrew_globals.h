@@ -82,9 +82,9 @@ extern char g_office_slots[0x3f0];                  /* 0x101DE5A0 */
 extern int srv_ListenSocket;                        /* 0x101DEAEC, listen socket */
 extern unsigned char srv_ConnectionSlots[22566276]; /* 0x101DEB00, 9 slots, stride 0x264264, end 0x11764084 */
 /* ADDRESS: SERVER 0x11764088 */
-extern int srv_ListenPort;     /* 0x11764088 */
-extern char err_LogPath[260];  /* 0x11766100, MAX_PATH; ends at err_OutputHandle 0x11766204 */
-extern void* err_OutputHandle; /* 0x11766204 */
+extern int srv_ListenPort;    /* 0x11764088 */
+extern char err_LogPath[260]; /* 0x11766100, MAX_PATH; ends at err_conout 0x11766204 */
+extern void* err_conout;      /* 0x11766204 */
 
 /* .rdata */
 /* ADDRESS: SERVER 0x100241a0 */

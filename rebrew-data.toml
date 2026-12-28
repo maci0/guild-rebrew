@@ -2383,15 +2383,15 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x006325d0"]
 file = "src/Develop/Units/Msx/msx.c"
-name = "msx_Tracks"
+name = "msx_trackCache"
 kind = "GLOBAL"
 type = "Chan_14cc460[10]"
 size = 2960
 section = ".bss"
 storage_kind = "object"
 note = "Native accessed track view. Ten-record table extent follows native296-byte stride and bound; dummy record extent follows native acquisition pointer and296-byte clear. Backing allocation and original storage owner remain unresolved. Declaration only; no new storage or data verdict."
-updated_by = "data"
-updated_at = "2026-12-24T23:38:51+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:40:26+00:00"
 
 ["GOLD.0x006325d0".verification]
 status = "DISPLACED"
@@ -2409,20 +2409,20 @@ type = "char[]"
 size = 1
 section = ".data"
 storage_kind = "alias"
-backing = "msx_Tracks"
+backing = "msx_trackCache"
 note = "First track active byte at table-view offset0x104; non-owning one-byte view, no new allocation or byte verdict. The table view does not establish the ultimate allocation owner. Reviewed name ledger GOLDTL.0x006b72b4: src/Develop/Units/Msx/msx.h: alias at msx_Tracks[0]+0x104 tracking active playback flag in msx.h."
 updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_at = "2026-12-28T12:42:10+00:00"
+status = "EXACT"
 
 ["GOLD.0x006326d4".verification]
-status = "DISPLACED"
+status = "EXACT"
 writer = "verify"
-input_hash = "ae0299d2913b466692430dbe5506d42476a23e8c67df8dde6b65791a0caf9e0a"
-definition_hash = "1ac9f73d63c8c5e1ae246c1dbe6fadcb931b2fcec2cc2e4e7e74d3ded97dc8f5"
-built_va = "0x769338"
+input_hash = "dd806d36b4ddb1400a9a402a60f6a120b7d872141c8c2cdb830bd82493574490"
+definition_hash = "29f0c6598f738fa70725c5b92d7e89771c8364cec0dd69cbbb373055240a9b1b"
+built_va = "0x6326d4"
 placement_method = "backing-offset"
-measured_at = "2026-12-17T23:57:07+00:00"
+measured_at = "2026-12-28T12:42:10+00:00"
 ["GOLD.0x00633160"]
 file = "src/Develop/Units/net/net.c"
 name = "nt_WsaInitialized"
@@ -4839,14 +4839,14 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x014611a0"]
 file = "src/Develop/Units/Msx/msx.c"
-name = "msx_TrackPath"
+name = "msx_rootPath"
 kind = "GLOBAL"
 type = "char[256]"
 section = ".bss"
 storage_kind = "object"
 note = "Native MSX path-buffer view used by GOLD4243d0 setter and GOLD423b30 start helper. Does not alias the unrelated f8aae0 game buffer. Complete extent and allocation owner unresolved; declaration only."
-updated_by = "data"
-updated_at = "2026-12-24T23:38:51+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:40:26+00:00"
 size = 256
 
 ["GOLD.0x014611a0".verification]
@@ -4859,15 +4859,15 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x014612a0"]
 file = "src/Develop/Units/Msx/msx.c"
-name = "msx_NullTrack"
+name = "msx_DummyTrack"
 kind = "GLOBAL"
 type = "Chan_14cc460"
 size = 296
 section = ".bss"
 storage_kind = "object"
 note = "Native accessed track view. Ten-record table extent follows native296-byte stride and bound; dummy record extent follows native acquisition pointer and296-byte clear. Backing allocation and original storage owner remain unresolved. Declaration only; no new storage or data verdict."
-updated_by = "data"
-updated_at = "2026-12-24T23:38:51+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:40:26+00:00"
 
 ["GOLD.0x014612a0".verification]
 status = "DISPLACED"
@@ -4879,15 +4879,15 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x014613e0"]
 file = "src/Develop/Units/Msx/msx.c"
-name = "msx_CritSec"
+name = "msx_cs"
 kind = "GLOBAL"
 type = "CRITICAL_SECTION"
 size = 24
 section = ".bss"
 storage_kind = "object"
 note = "Native accessed declaration view; no new storage or data verdict. Original global/type spelling and complete backing allocation owner unresolved."
-updated_by = "data"
-updated_at = "2026-12-24T23:38:51+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:40:26+00:00"
 
 ["GOLD.0x014613e0".verification]
 status = "DISPLACED"
@@ -7322,7 +7322,7 @@ placement_method = "link-symbol"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x006b71b0"]
 file = "src/Develop/Units/Msx/msx.c"
-name = "msx_Tracks"
+name = "msx_trackCache"
 kind = "GLOBAL"
 type = "Chan_14cc460[10]"
 size = 2960
@@ -7330,7 +7330,7 @@ section = ".bss"
 storage_kind = "object"
 note = "Native accessed track view. Ten-record table extent follows native 296-byte stride and bound; ends at nt_WsaInitialized (0x6b7d40). Backing allocation and original storage owner remain unresolved. Declaration only; no new storage or data verdict."
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T12:42:10+00:00"
 status = "EXACT"
 
 ["GOLDTL.0x006b71b0".verification]
@@ -7349,20 +7349,20 @@ type = "char[]"
 size = 1
 section = ".data"
 storage_kind = "alias"
-backing = "msx_Tracks"
+backing = "msx_trackCache"
 note = "First track active byte at table-view offset0x104; non-owning one-byte view, no new allocation or byte verdict. The table view does not establish the ultimate allocation owner."
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T12:42:10+00:00"
 status = "EXACT"
 
 ["GOLDTL.0x006b72b4".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "4e8c702cc67d36a11b50af9b47d1f1e60934bdae70463159005d0b5aa25ec071"
-definition_hash = "b83036647b7d75a31219785a482ad00d1c4d7a37e0c1a1f1d043e2ed6f062f54"
+input_hash = "473d3b9f04ced2e16be45f894e61280ef103731c69831859f37432b75105a229"
+definition_hash = "2258fa365cc136157383cb0f3c8454151f93e6dfeb0d37a7694359413fd04c4f"
 built_va = "0x6b72b4"
 placement_method = "backing-offset"
-measured_at = "2026-12-27T09:46:26+00:00"
+measured_at = "2026-12-28T12:42:10+00:00"
 ["GOLDTL.0x006b7d7c"]
 file = "src/Develop/Units/sfx/sb.c"
 name = "sb_WaveDriver"
@@ -22925,7 +22925,7 @@ type = "char[260]"
 size = 260
 section = ".bss"
 updated_by = "verify"
-updated_at = "2026-12-24T23:23:00+00:00"
+updated_at = "2026-12-28T12:42:10+00:00"
 storage_kind = "object"
 status = "EXACT"
 
@@ -22940,13 +22940,13 @@ measured_at = "2026-12-15T10:53:25+00:00"
 
 ["SERVER.0x11766204"]
 file = "src/bss_layout/bss_late.c"
-name = "err_OutputHandle"
+name = "err_conout"
 kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".bss"
 updated_by = "verify"
-updated_at = "2026-12-24T23:23:00+00:00"
+updated_at = "2026-12-28T12:42:10+00:00"
 storage_kind = "object"
 status = "EXACT"
 
@@ -25261,12 +25261,12 @@ placement_method = "identical-image"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x014cc5a0"]
 type = "CRITICAL_SECTION"
-name = "msx_CritSec"
+name = "msx_cs"
 section = ".bss"
 file = "src/Develop/Units/Msx/msx.c"
 note = "Type conflict canonicalized: majority .c declaration 'CRITICAL_SECTION' (4 of 6 .c files)."
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T12:42:10+00:00"
 size = 24
 moved_from = "src/Develop/Units/Msx/msx_thread.c"
 storage_kind = "object"
@@ -33021,14 +33021,14 @@ placement_method = "link-symbol"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x014cc460"]
 kind = "GLOBAL"
-name = "msx_NullTrack"
+name = "msx_DummyTrack"
 size = 296
 type = "Chan_14cc460"
 section = ".bss"
 storage_kind = "object"
 file = "src/Develop/Units/Msx/msx.c"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T12:42:10+00:00"
 status = "EXACT"
 
 ["GOLDTL.0x014cc460".verification]
@@ -33041,12 +33041,12 @@ placement_method = "link-symbol"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x014cc360"]
 kind = "GLOBAL"
-name = "msx_TrackPath"
+name = "msx_rootPath"
 type = "char[256]"
 section = ".bss"
 size = 256
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T12:42:10+00:00"
 storage_kind = "object"
 file = "src/Develop/Units/Msx/msx.c"
 status = "EXACT"
@@ -35785,12 +35785,12 @@ updated_at = "2026-12-24T23:38:18+00:00"
 
 ["GOLDDETL.0x014714a0"]
 kind = "GLOBAL"
-name = "msx_CritSec"
+name = "msx_cs"
 type = "CRITICAL_SECTION"
 section = ".bss"
 size = 24
-updated_by = "data"
-updated_at = "2026-12-24T23:38:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:40:26+00:00"
 storage_kind = "object"
 file = "src/Develop/Units/Msx/msx.c"
 
@@ -35840,26 +35840,26 @@ updated_at = "2026-12-24T23:38:57+00:00"
 
 ["GOLDDETL.0x006604d0"]
 file = "src/Develop/Units/Msx/msx.c"
-name = "msx_Tracks"
+name = "msx_trackCache"
 kind = "GLOBAL"
 type = "Chan_14cc460[10]"
 size = 2960
 section = ".bss"
 storage_kind = "object"
 note = "Native accessed track view. Ten-record table extent follows native 296-byte stride and bound; ends at nt_WsaInitialized (0x661060). Backing allocation and original storage owner remain unresolved. Declaration only; no new storage or data verdict."
-updated_by = "data"
-updated_at = "2026-12-24T23:38:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:40:26+00:00"
 
 ["GOLDDETL.0x01471360"]
 kind = "GLOBAL"
-name = "msx_NullTrack"
+name = "msx_DummyTrack"
 size = 296
 type = "Chan_14cc460"
 section = ".bss"
 storage_kind = "object"
 file = "src/Develop/Units/Msx/msx.c"
-updated_by = "data"
-updated_at = "2026-12-24T23:38:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:40:26+00:00"
 
 ["GOLDDETL.0x00623018"]
 kind = "GLOBAL"
@@ -81980,11 +81980,11 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x005f74bc"]
 type = "int"
-name = "msx_AmbientVolume"
+name = "msx_CurAmbientMasterVolume"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-24T23:38:51+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:40:26+00:00"
 file = "src/Develop/Units/Msx/msx.c"
 storage_kind = "object"
 
@@ -100057,8 +100057,8 @@ type = "char[260]"
 name = "err_LogPath"
 size = 260
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-24T22:59:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:41:05+00:00"
 storage_kind = "object"
 file = "src/Develop/Units/Error/Error.c"
 
@@ -100072,11 +100072,11 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x01463564"]
 type = "HANDLE"
-name = "err_OutputHandle"
+name = "err_conout"
 size = 4
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-24T22:59:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:40:26+00:00"
 storage_kind = "object"
 file = "src/Develop/Units/Error/Error.c"
 
@@ -104058,11 +104058,11 @@ placement_method = "link-symbol"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x00678164"]
 type = "int"
-name = "msx_AmbientVolume"
+name = "msx_CurAmbientMasterVolume"
 size = 4
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T12:42:10+00:00"
 file = "src/Develop/Units/Msx/msx.c"
 storage_kind = "object"
 status = "EXACT"
@@ -127103,7 +127103,7 @@ name = "err_LogPath"
 size = 260
 section = ".bss"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T12:42:10+00:00"
 storage_kind = "object"
 file = "src/Develop/Units/Error/Error.c"
 status = "EXACT"
@@ -127118,11 +127118,11 @@ placement_method = "link-symbol"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x014ce724"]
 type = "HANDLE"
-name = "err_OutputHandle"
+name = "err_conout"
 size = 4
 section = ".bss"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T12:42:10+00:00"
 storage_kind = "object"
 file = "src/Develop/Units/Error/Error.c"
 status = "EXACT"
@@ -129493,11 +129493,11 @@ link_symbol = "??_C@_0FA@KCAA@?$CK?5?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9
 
 ["GOLDDETL.0x00622f7c"]
 type = "int"
-name = "msx_AmbientVolume"
+name = "msx_CurAmbientMasterVolume"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-24T23:38:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:40:26+00:00"
 file = "src/Develop/Units/Msx/msx.c"
 storage_kind = "object"
 
@@ -140255,18 +140255,18 @@ type = "char[260]"
 name = "err_LogPath"
 size = 260
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-24T23:00:11+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:41:05+00:00"
 storage_kind = "object"
 file = "src/Develop/Units/Error/Error.c"
 
 ["GOLDDETL.0x01473624"]
 type = "HANDLE"
-name = "err_OutputHandle"
+name = "err_conout"
 size = 4
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-24T23:00:11+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:40:26+00:00"
 storage_kind = "object"
 file = "src/Develop/Units/Error/Error.c"
 
@@ -141850,44 +141850,44 @@ name = "err_LogPath"
 size = 260
 section = ".bss"
 updated_by = "verify"
-updated_at = "2026-12-24T23:23:04+00:00"
+updated_at = "2026-12-28T12:42:10+00:00"
 storage_kind = "object"
-link_symbol = "_g_log_buffer"
+link_symbol = "_err_LogPath"
 file = "src/bss_layout/bss_late.c"
 kind = "GLOBAL"
-note = "Evidenced game .bss global placed at 0x11762ce0 (_g_log_buffer in src/bss_layout/bss_late.c)."
+note = "German server map places _err_LogPath at 0x11762ce0 from bss_late.c.obj."
 status = "EXACT"
 
 ["SERVERDE.0x11762ce0".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "c25515a4535cd611c8d7bfba40c3c4d961e379bc989f6a6b1c429ea6046fa4c5"
-definition_hash = "3ead67496c1490c269506f89eb09553d6484f3cf6f2f92fad2173f5b3482877d"
+input_hash = "44458f9d27104de3fce7a21f18a4578781df0c68b38a2cfa79dcb2c41ad33f83"
+definition_hash = "9d3eb55d081ea5741346f19c5f60b0d84b50d635d5d332d480784d5ba7007e6a"
 built_va = "0x11762ce0"
-placement_method = "identical-image"
-measured_at = "2026-12-24T23:23:04+00:00"
+placement_method = "link-symbol"
+measured_at = "2026-12-28T12:42:10+00:00"
 ["SERVERDE.0x11762de4"]
 type = "int"
-name = "err_OutputHandle"
+name = "err_conout"
 size = 4
 section = ".bss"
 updated_by = "verify"
-updated_at = "2026-12-24T23:23:04+00:00"
+updated_at = "2026-12-28T12:42:10+00:00"
 storage_kind = "object"
-link_symbol = "_g_log_file_handle"
+link_symbol = "_err_conout"
 file = "src/bss_layout/bss_late.c"
 kind = "GLOBAL"
-note = "Evidenced game .bss global placed at 0x11762de4 (_g_log_file_handle in src/bss_layout/bss_late.c)."
+note = "German server map places _err_conout at 0x11762de4 from bss_late.c.obj."
 status = "EXACT"
 
 ["SERVERDE.0x11762de4".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "ed8acabe442d0c9a8ef2777f1765d69aebb1b9e9d5bec8b982682b481dcce582"
-definition_hash = "9a2a93b38f408cfb7782ca8dc43ec6a1443a764fb3480f8150824605c53e4dec"
+input_hash = "36631073097ffc5396fc46453a52d67b212998b8106f080b3031c76396057052"
+definition_hash = "084631779385e15ad4da0ac03c016ad93dcb6ad2daf8ab527dc174bf60911488"
 built_va = "0x11762de4"
-placement_method = "identical-image"
-measured_at = "2026-12-24T23:23:04+00:00"
+placement_method = "link-symbol"
+measured_at = "2026-12-28T12:42:10+00:00"
 ["GOLD.0x006f0758"]
 storage_kind = "object"
 type = "ROUTING_NODE *"
@@ -176495,12 +176495,12 @@ file = "src/Develop/Units/Msx/msx.c"
 storage_kind = "object"
 
 ["GOLDDE.0x005f74bc"]
-name = "msx_AmbientVolume"
+name = "msx_CurAmbientMasterVolume"
 type = "int"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-24T23:38:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:40:26+00:00"
 file = "src/Develop/Units/Msx/msx.c"
 storage_kind = "object"
 
@@ -185715,14 +185715,14 @@ updated_at = "2026-12-24T23:38:54+00:00"
 file = "src/Develop/Units/Msx/msx.c"
 
 ["GOLDDE.0x006325d0"]
-name = "msx_Tracks"
+name = "msx_trackCache"
 type = "Chan_14cc460[10]"
 size = 2960
 section = ".bss"
 kind = "GLOBAL"
 storage_kind = "object"
-updated_by = "data"
-updated_at = "2026-12-24T23:38:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:40:26+00:00"
 file = "src/Develop/Units/Msx/msx.c"
 
 ["GOLDDE.0x006326d4"]
@@ -185732,9 +185732,9 @@ size = 1
 section = ".data"
 kind = "GLOBAL"
 storage_kind = "alias"
-backing = "msx_Tracks"
+backing = "msx_trackCache"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-28T12:41:41+00:00"
 
 ["GOLDDE.0x00633160"]
 name = "nt_WsaInitialized"
@@ -193560,36 +193560,36 @@ updated_at = "2026-12-24T23:34:36+00:00"
 file = "src/Develop/Units/net/net.c"
 
 ["GOLDDE.0x014611a0"]
-name = "msx_TrackPath"
+name = "msx_rootPath"
 type = "char[256]"
 size = 256
 section = ".bss"
 kind = "GLOBAL"
 storage_kind = "object"
-updated_by = "data"
-updated_at = "2026-12-24T23:38:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:40:26+00:00"
 file = "src/Develop/Units/Msx/msx.c"
 
 ["GOLDDE.0x014612a0"]
-name = "msx_NullTrack"
+name = "msx_DummyTrack"
 type = "Chan_14cc460"
 size = 296
 section = ".bss"
 kind = "GLOBAL"
 storage_kind = "object"
-updated_by = "data"
-updated_at = "2026-12-24T23:38:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:40:26+00:00"
 file = "src/Develop/Units/Msx/msx.c"
 
 ["GOLDDE.0x014613e0"]
-name = "msx_CritSec"
+name = "msx_cs"
 type = "CRITICAL_SECTION"
 size = 24
 section = ".bss"
 kind = "GLOBAL"
 storage_kind = "object"
-updated_by = "data"
-updated_at = "2026-12-24T23:38:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:40:26+00:00"
 file = "src/Develop/Units/Msx/msx.c"
 
 ["GOLDDE.0x014613f8"]
@@ -193643,18 +193643,18 @@ name = "err_LogPath"
 type = "char[260]"
 size = 260
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-24T23:00:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:41:05+00:00"
 storage_kind = "object"
 file = "src/Develop/Units/Error/Error.c"
 
 ["GOLDDE.0x01463564"]
-name = "err_OutputHandle"
+name = "err_conout"
 type = "HANDLE"
 size = 4
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-24T23:00:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:40:26+00:00"
 storage_kind = "object"
 file = "src/Develop/Units/Error/Error.c"
 
@@ -220089,14 +220089,14 @@ updated_by = "data"
 updated_at = "2026-12-24T23:34:39+00:00"
 
 ["GOLDDETL.0x01471260"]
-name = "msx_TrackPath"
+name = "msx_rootPath"
 type = "char[256]"
 storage_kind = "object"
 size = 256
 section = ".bss"
 file = "src/Develop/Units/Msx/msx.c"
-updated_by = "data"
-updated_at = "2026-12-24T23:38:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:40:26+00:00"
 
 ["GOLDDETL.0x014714c4"]
 name = "g_alloc_root_name_4"

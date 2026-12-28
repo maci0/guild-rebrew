@@ -1,10 +1,10 @@
-# Music track channel (msx_Tracks slot)
+# Music track channel (msx_trackCache slot)
 
 Generated from [`data/audio/music-track-channel.json`](../../data/audio/music-track-channel.json). Do not edit.
 
 [Atlas](../../README.md) / [audio](README.md) / [All systems of the game](../app/game-systems.md) / [Sound and music overview](audio-overview.md)
 
-One of the 10 music track slots in msx_Tracks. A slot is started by name, may wait behind the track that is still playing, fades in or out, and is closed when its stream ends or its fade out finishes. The music thread advances it every 50 ms through msx_PositionTracker.
+One of the 10 music track slots in msx_trackCache. A slot is started by name, may wait behind the track that is still playing, fades in or out, and is closed when its stream ends or its fade out finishes. The music thread advances it every 50 ms through msx_PositionTracker.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/music-track-channel)
 
@@ -14,7 +14,7 @@ One of the 10 music track slots in msx_Tracks. A slot is started by name, may wa
 
 Reviewed: a second reader compared every transition with the code.
 
-![Music track channel (msx_Tracks slot)](../../svg/audio/music-track-channel.svg)
+![Music track channel (msx_trackCache slot)](../../svg/audio/music-track-channel.svg)
 
 ```mermaid
 stateDiagram-v2
@@ -132,4 +132,4 @@ stateDiagram-v2
 - msx_PlayTrackByName passes restart 0, which sets loop count 1. msx_PlayAmbient passes 1, which sets loop count 0.
 - When no free slot exists msx_PlayTrackByName writes is_ambient through a null pointer. The code has no check.
 - GOLD 0x00423a90 and GOLDDETL 0x0041cd80 carry the same functions.
-- Driver checks: msx_PlayTrackByName returns msx_NullTrack without msx_TrackDriver and msx_PlayAmbient returns it without msx_AmbientDriver. msx_PlayTrackByHandle returns 0 and changes nothing when either driver is missing (msx_PlayTrackByHandle:7), so with only the ambient driver missing a music start leaves the slot idle and msx_PlayTrackByName still returns the track.
+- Driver checks: msx_PlayTrackByName returns msx_DummyTrack without msx_TrackDriver and msx_PlayAmbient returns it without msx_AmbientDriver. msx_PlayTrackByHandle returns 0 and changes nothing when either driver is missing (msx_PlayTrackByHandle:7), so with only the ambient driver missing a music start leaves the slot idle and msx_PlayTrackByName still returns the track.

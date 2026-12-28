@@ -2392,7 +2392,7 @@ instruction, and edition differences.
 - msx_StartMusicIfAllowed (GOLDTL 0x004e4e90, RELOC) also starts the override: when cut_SkipMode (0x00772f3c) is 0 it calls d3snd_StopTrackedVoices and then jumps to msx_OverrideMusicTrack, which receives the caller's track argument unchanged (0x004e4e9e). While a cutscene is being skipped it does nothing. Its callers are cutscenes: cut_RunProzess, cut_PlayHinrichtung, cut_RunAuction (track 0, so only the volume is ducked), cut_birth_death_events, cut_MainDuell, cut_PlayHochzeitCutscene, cut_RunPleiteCutscene, cut_PlayDeathCutscene, he_RunSensenmann, and with track 0 he_salon_scenes and cut_RunOfficeSessions.
 - The scheduler skips its location check while tp_msx_CurrentTrack == tp_msx_MusicTrack.
 
-### [Music track channel (msx_Tracks slot)](machines/audio/music-track-channel.md)
+### [Music track channel (msx_trackCache slot)](machines/audio/music-track-channel.md)
 
 - The transitions of msx_PositionTracker were read from GOLDTL 0x00420210 and agree branch for branch with the C body.
 - An active slot whose handle is 0 is deactivated by the update (0x00420239), and its queued successor is started if that successor has a handle.
@@ -2401,7 +2401,7 @@ instruction, and edition differences.
 - msx_PlayTrackByName passes restart 0, which sets loop count 1. msx_PlayAmbient passes 1, which sets loop count 0.
 - When no free slot exists msx_PlayTrackByName writes is_ambient through a null pointer. The code has no check.
 - GOLD 0x00423a90 and GOLDDETL 0x0041cd80 carry the same functions.
-- Driver checks: msx_PlayTrackByName returns msx_NullTrack without msx_TrackDriver and msx_PlayAmbient returns it without msx_AmbientDriver. msx_PlayTrackByHandle returns 0 and changes nothing when either driver is missing (msx_PlayTrackByHandle:7), so with only the ambient driver missing a music start leaves the slot idle and msx_PlayTrackByName still returns the track.
+- Driver checks: msx_PlayTrackByName returns msx_DummyTrack without msx_TrackDriver and msx_PlayAmbient returns it without msx_AmbientDriver. msx_PlayTrackByHandle returns 0 and changes nothing when either driver is missing (msx_PlayTrackByHandle:7), so with only the ambient driver missing a music start leaves the slot idle and msx_PlayTrackByName still returns the track.
 
 ### [Music track fade ramp](machines/audio/music-track-fade.md)
 

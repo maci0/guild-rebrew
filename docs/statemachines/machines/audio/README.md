@@ -21,7 +21,7 @@ Generated. Do not edit.
       - [Stream handle slot](msx-stream-handle.md) (lifecycle, level 4, 3 states)
   - [Music drivers and update thread](music-driver-lifecycle.md) (lifecycle, level 2, 5 states)
   - [Music master volume fade](music-master-fade.md) (fsm, level 2, 2 states)
-  - [Music track channel (msx_Tracks slot)](music-track-channel.md) (fsm, level 2, 5 states)
+  - [Music track channel (msx_trackCache slot)](music-track-channel.md) (fsm, level 2, 5 states)
     - [Music track fade ramp](music-track-fade.md) (fsm, level 3, 8 states)
   - [Sample voice playback](voice-playback.md) (fsm, level 2, 8 states)
     - [sb_Play start sequence](voice-start.md) (sequence, level 3, 10 states)
@@ -39,7 +39,7 @@ Generated. Do not edit.
 | [Music drivers and update thread](music-driver-lifecycle.md) | lifecycle | 2 | 5 | 9 | source | msx_Init opens the track driver and the ambient driver and starts msx_ThreadFunc. The thread wakes every 23 ms and calls msx_PositionTracker when more than 1/20 s has passed. msx_Exit sets the stop flag and releases both drivers. |
 | [Music master volume fade](music-master-fade.md) | fsm | 2 | 2 | 7 | native | Scales the music master volume by msx_MasterFadeScale (0.0 to 1.0). msx_Fade arms a linear ramp toward a target scale and msx_PositionTracker advances it until the duration has passed. msx_MasterFadeTarget is -1.0 while no ramp runs. |
 | [Music override for cutscenes](music-override.md) | fsm | 3 | 3 | 9 | source | msx_OverrideMusicTrack replaces the background music with a fixed track or ducks the master volume, and switches the 3D ambient sound off. msx_RestoreMusicVolume ends the override. cut_RunGfxCutscene and cut_CleanupCombatScene are the callers found. |
-| [Music track channel (msx_Tracks slot)](music-track-channel.md) | fsm | 2 | 5 | 21 | native | One of the 10 music track slots in msx_Tracks. A slot is started by name, may wait behind the track that is still playing, fades in or out, and is closed when its stream ends or its fade out finishes. The music thread advances it every 50 ms through msx_PositionTracker. |
+| [Music track channel (msx_trackCache slot)](music-track-channel.md) | fsm | 2 | 5 | 21 | native | One of the 10 music track slots in msx_trackCache. A slot is started by name, may wait behind the track that is still playing, fades in or out, and is closed when its stream ends or its fade out finishes. The music thread advances it every 50 ms through msx_PositionTracker. |
 | [Music track fade ramp](music-track-fade.md) | fsm | 3 | 8 | 19 | native | Volume ramp of one music track. fade_mode 1 raises current_volume from 0 to target_volume, fade_mode 2 lowers it to 0 and closes the stream. Each update derives the volume from the stream position, not from wall time. |
 | [Outdoor track selection by season](music-outdoor-track-select.md) | dispatcher | 3 | 11 | 27 | source | msx_SelectOutdoorTrack starts the outdoor music. It resumes the remembered outdoor track when the outdoor group (id 0x2694) still has a name. Otherwise it draws a track for the current season and repeats the draw while the result equals the last outdoor track. |
 | [Sample bank preview sample](sbs-preview-sample.md) | lifecycle | 3 | 3 | 12 | source | The sample bank functions play one sample file at a time for preview. sbs_ActivePreviewSample holds a sample handle allocated on first use and kept until sb_ShutdownAudio; sbs_PreviewSampleData holds the loaded file bytes, replaced on every play. A set name plays a random member of the set. |

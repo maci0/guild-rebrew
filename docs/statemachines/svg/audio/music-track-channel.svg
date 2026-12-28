@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1175 1042" width="1175" height="1042" role="img" aria-labelledby="t d" data-machine="music-track-channel" data-key="16f3b658ad2a" data-body="0 74 1175 968">
-<title id="t">Music track channel (msx_Tracks slot)</title><desc id="d">One of the 10 music track slots in msx_Tracks. A slot is started by name, may wait behind the track that is still playing, fades in or out, and is closed when its stream ends or its fade out finishes. The music thread advances it every 50 ms through msx_PositionTracker.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1175 1042" width="1175" height="1042" role="img" aria-labelledby="t d" data-machine="music-track-channel" data-key="eb43727a294e" data-body="0 74 1175 968">
+<title id="t">Music track channel (msx_trackCache slot)</title><desc id="d">One of the 10 music track slots in msx_trackCache. A slot is started by name, may wait behind the track that is still playing, fades in or out, and is closed when its stream ends or its fade out finishes. The music thread advances it every 50 ms through msx_PositionTracker.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
@@ -27,7 +27,7 @@
 <defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="fa-bg" width="1175" height="1042" rx="10"/>
 <g class="fa-header"><text class="fa-sub" x="24" y="27">State machine · level 2 · audio · 5 states · 21 transitions</text>
-<text class="fa-title" x="24" y="53">Music track channel (msx_Tracks slot)</text>
+<text class="fa-title" x="24" y="53">Music track channel (msx_trackCache slot)</text>
 <line class="fa-rule" x1="24" y1="66" x2="571.5" y2="66"/><line class="fa-rule" x1="603.5" y1="66" x2="1151" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="587.5" cy="66.0" r="7"/><circle cx="587.5" cy="66.0" r="2.4"/><line x1="594.5" y1="66.0" x2="597.5" y2="66.0"/><line x1="592.4" y1="70.9" x2="594.6" y2="73.1"/><line x1="587.5" y1="73.0" x2="587.5" y2="76.0"/><line x1="582.6" y1="70.9" x2="580.4" y2="73.1"/><line x1="580.5" y1="66.0" x2="577.5" y2="66.0"/><line x1="582.6" y1="61.1" x2="580.4" y2="58.9"/><line x1="587.5" y1="59.0" x2="587.5" y2="56.0"/><line x1="592.4" y1="61.1" x2="594.6" y2="58.9"/></g></g>
 <g class="fa-body" transform="translate(0.0,74)">
 <g class="fa-edge" data-init="1">

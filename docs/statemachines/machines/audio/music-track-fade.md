@@ -2,7 +2,7 @@
 
 Generated from [`data/audio/music-track-fade.json`](../../data/audio/music-track-fade.json). Do not edit.
 
-[Atlas](../../README.md) / [audio](README.md) / [All systems of the game](../app/game-systems.md) / [Sound and music overview](audio-overview.md) / [Music track channel (msx_Tracks slot)](music-track-channel.md)
+[Atlas](../../README.md) / [audio](README.md) / [All systems of the game](../app/game-systems.md) / [Sound and music overview](audio-overview.md) / [Music track channel (msx_trackCache slot)](music-track-channel.md)
 
 Volume ramp of one music track. fade_mode 1 raises current_volume from 0 to target_volume, fade_mode 2 lowers it to 0 and closes the stream. Each update derives the volume from the stream position, not from wall time.
 

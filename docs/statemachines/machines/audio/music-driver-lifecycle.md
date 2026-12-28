@@ -42,9 +42,9 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Not initialised |  | initial | The music system has not been started. No music can play. |  |
 | Init failed |  | normal | The music system could not be started (return value -1). The game has no music. |  |
-| Thread running |  | normal | Both sound drivers are open and the background thread keeps the music tracks updated about 20 times per second. | [Music track channel (msx_Tracks slot)](music-track-channel.md) |
+| Thread running |  | normal | Both sound drivers are open and the background thread keeps the music tracks updated about 20 times per second. | [Music track channel (msx_trackCache slot)](music-track-channel.md) |
 | Stop flag set |  | normal | Drivers are released. The thread has not yet seen the flag. |  |
-| Thread ended |  | final | The thread deleted msx_CritSec and returned. |  |
+| Thread ended |  | final | The thread deleted msx_cs and returned. |  |
 
 ## Transitions
 

@@ -22,7 +22,7 @@ extern void* g_crash_callback;
 extern unsigned int err_LogOutputFlags;
 extern char g_crash_dump_all_frames;
 extern char err_LogPath[260];
-extern HANDLE err_OutputHandle;
+extern HANDLE err_conout;
 #else
 void (*err_PanicCallback)(void) = 0;
 void* g_crash_callback = 0;
@@ -32,7 +32,7 @@ char g_crash_dump_all_frames = 0;
 ERROR_STORAGE Error_Storage;
 #endif
 char err_LogPath[260];
-HANDLE err_OutputHandle;
+HANDLE err_conout;
 int WINAPI err_CrashHandler(EXCEPTION_POINTERS* pExceptionPointers);
 #endif
 
@@ -115,8 +115,8 @@ void err_DoOut(const char* msg, int flags, int level)
 	}
 
 	if (flags & 8) {
-		WriteConsoleA(err_OutputHandle, msg, strlen(msg), &written, 0);
-		WriteConsoleA(err_OutputHandle, "\n", 1, &written, 0);
+		WriteConsoleA(err_conout, msg, strlen(msg), &written, 0);
+		WriteConsoleA(err_conout, "\n", 1, &written, 0);
 	}
 }
 #else
@@ -171,8 +171,8 @@ void err_DoOut(const char* msg, int flags_arg, int level)
 	}
 
 	if (flags & 8) {
-		WriteConsoleA(err_OutputHandle, msg, strlen(msg), &written, 0);
-		WriteConsoleA(err_OutputHandle, "\n", 1, &written, 0);
+		WriteConsoleA(err_conout, msg, strlen(msg), &written, 0);
+		WriteConsoleA(err_conout, "\n", 1, &written, 0);
 	}
 }
 #endif
@@ -1116,7 +1116,7 @@ void err_Init(int a, int b, unsigned int c, unsigned int d)
 	}
 	if (err_LogOutputFlags & 8) {
 		AllocConsole();
-		err_OutputHandle = GetStdHandle((DWORD) -0xb);
+		err_conout = GetStdHandle((DWORD) -0xb);
 	}
 	string_cursor = (char*) err_Channels;
 	do {
@@ -1172,7 +1172,7 @@ void err_Init(int a, int b, unsigned int c, unsigned int d)
 	}
 	if (err_LogOutputFlags & 8) {
 		AllocConsole();
-		err_OutputHandle = GetStdHandle(STD_OUTPUT_HANDLE);
+		err_conout = GetStdHandle(STD_OUTPUT_HANDLE);
 	}
 	string_cursor = (char*) err_Channels;
 	do {
@@ -1196,7 +1196,7 @@ void err_Close(void)
 	}
 	if (err_LogOutputFlags & 8) {
 		FreeConsole();
-		err_OutputHandle = 0;
+		err_conout = 0;
 	}
 	err_PanicCallback = 0;
 	(*(HWND*) (&Error_Storage.err_MainWindow)) = 0;
@@ -1215,7 +1215,7 @@ void err_Close(void)
 	}
 	if (err_LogOutputFlags & 8) {
 		FreeConsole();
-		err_OutputHandle = 0;
+		err_conout = 0;
 	}
 	err_PanicCallback = 0;
 	(*(HWND*) (&Error_Storage.err_MainWindow)) = 0;

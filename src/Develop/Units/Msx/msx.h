@@ -17,12 +17,12 @@ typedef char MSX_OFFSET_CURRENT_VOLUME[(offsetof(Chan_14cc460, current_volume) =
 typedef char MSX_OFFSET_FADE_START_VOLUME[(offsetof(Chan_14cc460, fade_start_volume) == 0x120) ? 1 : -1];
 typedef char MSX_OFFSET_NEXT[(offsetof(Chan_14cc460, next) == 0x124) ? 1 : -1];
 
-extern Chan_14cc460 msx_Tracks[10];
-extern Chan_14cc460 msx_NullTrack;
-extern char msx_TrackPath[];
+extern Chan_14cc460 msx_trackCache[10];
+extern Chan_14cc460 msx_DummyTrack;
+extern char msx_rootPath[];
 extern int msx_TrackDriver;
 extern int msx_AmbientDriver;
-extern CRITICAL_SECTION msx_CritSec;
+extern CRITICAL_SECTION msx_cs;
 
 int sfx_GetStreamMsPosition(int streamHandle, int* outMsPos);
 int sfx_PauseStream(int handle, int mode);
@@ -156,7 +156,7 @@ int getSampleSlotByHandle(int key);
 #ifndef REBREW_SERVER
 void msx_SetMasterVolume(int vol);
 extern int msx_ActiveAmbientTrackIdx;
-extern int msx_AmbientVolume;
+extern int msx_CurAmbientMasterVolume;
 extern int msx_Initialized;
 extern int msx_LastLocationCheckTick;
 extern int msx_LastMusicSeason;
