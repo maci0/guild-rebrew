@@ -33,6 +33,8 @@ Function counts use the catalogue without libraries; data counts use `rebrew dat
 uv run --frozen python scripts/refresh_readme_status.py
 ```
 
+[scripts/gen_decompilati_report.py](../scripts/gen_decompilati_report.py) reads the committed reconstruction-status figure and writes a combined `report.json` for the six binaries. The [decompilati.onl report](../.github/workflows/decompilati-report.yml) workflow uploads that file on `main`.
+
 The pre-push hook does this on every branch push and stops the push when the figures need committing. Install it once per checkout:
 
 ```sh
