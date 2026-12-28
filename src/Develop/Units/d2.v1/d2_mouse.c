@@ -428,8 +428,6 @@ int d2_ActiveDragState = 0;
 
 #if defined(REBREW_GOLD)
 D2_MOUSE_STATE d2_MouseState;
-short d2_CursorScreenX;
-short d2_CursorScreenY;
 #else
 #if !defined(REBREW_GOLDDETL)
 D2_MOUSEINPUTTABLES d2_MouseInputTables;

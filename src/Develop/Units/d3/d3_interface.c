@@ -792,7 +792,9 @@ void* __stdcall D3DXMatrixMultiply(void* out, void* in, D3_MAT44* m);
 int d3_LastLightingPresetSlot = -1;
 int d3_ActiveFogPaletteIndex = -1;
 float d3_FogDistanceScale = 1.0f;
-#if !defined(REBREW_GOLD)
+#if defined(REBREW_GOLD)
+Ctx d3_ScreenPickContext = {0};
+#else
 Ctx_d3_FindObjectsAtScreenPoint d3_ScreenPickContext = {0};
 #endif
 /* 264 bytes no function names in any client; type, number and names are unknown. */

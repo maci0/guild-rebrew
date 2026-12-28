@@ -90,7 +90,7 @@
 char d3_GroupsPath[256];
 #if defined(REBREW_GOLD)
 Chan_14cc460* d2_MenuMusicTrack;
-unsigned char d3_HardwareRendering = 0;
+extern unsigned char d3_HardwareRendering;
 int ahm_ReloadProtoParam_2;
 #endif
 
@@ -5442,21 +5442,30 @@ int d2_ChooseHistory(void)
 }
 
 /* 13. d3_CreateMapTableTowerMarker (GOLDTL 0x0053e660) */
-#if !defined(REBREW_GOLD)
 
 char* d3_CreateMapTableTowerMarker(float tx, float tz)
 {
 	struct vec4 v;
+#if defined(REBREW_GOLD)
+	char* p;
+	char* q;
+#else
 	D3_OBJECT_VIEW_TL* p;
 	D3_OBJECT_VIEW_TL* q;
+#endif
 	char* r;
 
 	v.x = 0.0f;
 	v.y = 0.0f;
 	v.z = 0.0f;
 	v.w = 0.0f;
+#if defined(REBREW_GOLD)
+	p = d3_FindSceneObject(0, 0x140, 0, "dummy_Kartentisch_LINKS_OBEN");
+	q = d3_FindSceneObject(0, 0x140, 0, "dummy_Kartentisch_RECHTS_UNTEN");
+#else
 	p = (D3_OBJECT_VIEW_TL*) d3_FindSceneObject(0, 0x140, 0, "dummy_Kartentisch_LINKS_OBEN");
 	q = (D3_OBJECT_VIEW_TL*) d3_FindSceneObject(0, 0x140, 0, "dummy_Kartentisch_RECHTS_UNTEN");
+#endif
 	if (p == 0 || q == 0) {
 		return 0;
 	}
@@ -5465,6 +5474,17 @@ char* d3_CreateMapTableTowerMarker(float tx, float tz)
 		double dz;
 		double pz;
 
+#if defined(REBREW_GOLD)
+		dx = *(float*) (q + 0x4c) - *(float*) (p + 0x4c);
+		dz = *(float*) (q + 0x54) - *(float*) (p + 0x54);
+		v.x = 0.0f;
+		v.y = 0.0f;
+		v.z = 0.0f;
+		v.w = 0.0f;
+		v.x = *(float*) (p + 0x4c);
+		v.y = *(float*) (p + 0x50);
+		pz = *(float*) (p + 0x54);
+#else
 		dx = q->positionX.f32 - p->positionX.f32;
 		dz = q->positionZ.f32 - p->positionZ.f32;
 		v.x = 0.0f;
@@ -5474,20 +5494,26 @@ char* d3_CreateMapTableTowerMarker(float tx, float tz)
 		v.x = p->positionX.f32;
 		v.y = p->positionY.f32;
 		pz = p->positionZ.f32;
+#endif
 		v.x = (v.x + tx * (1.0f / 700.0f) * dx);
 		v.z = (tz * (1.0f / 750.0f) * dz + pz);
 	}
 	r = (char*) d3_CreateSceneModelObject(0, &v, ((char*) p) + 0x84, "sp_STADTTURM");
 	r[0x215] |= 1;
+#if defined(REBREW_GOLD)
+	*(int*) (r + 0x220) = 4;
+	r[0x216] = (r[0x216] & 0xfd) | 1;
+	*(int*) (r + 0x224) = 1;
+#else
 	((D3_OBJECT_VIEW_TL*) r)->scene_kind = 4;
 	r[0x216] = (r[0x216] & 0xfd) | 1;
 	((D3_OBJECT_VIEW_TL*) r)->pick_mask.s32 = 1;
+#endif
 	d3_ApplyObjectAnimation(r, "sonstiges\\wimpel_STADTTURM.baf", 1);
 	return r;
 }
 
 /* 14. d3_SpawnCityMapMarker (GOLDTL 0x0053e7a0) */
-#endif
 
 /* ADDRESS: GOLDDETL 0x005252c0 */
 char* d3_SpawnCityMapMarker(char* name)

@@ -119,6 +119,9 @@ int d3_ObjectsUnused1 = 0;
 int d3_CurrentContextIndex = 0;
 #if defined(REBREW_GOLD)
 char* d3_ActiveCamera;
+void* g_633448 = 0;
+void* d3_MirrorObject = 0;
+unsigned char d3_HardwareRendering = 0;
 #else
 char* d3_ActiveCamera = 0;
 #endif
@@ -133,23 +136,29 @@ unsigned char d3_TexturingDisabled = 0;
 int d3_ClippedTriangleCount = 0;
 int d3_LastRenderedFaceCount = 0;
 int d3_LastFrameFaceCount = 0;
-#if !defined(REBREW_GOLD)
+#if defined(REBREW_GOLD)
+int d3_LastFrameShadowFaceCount = 0;
+#else
 int d3_AuxiliaryFrameStat = 0;
 int d3_LastSceneAuxStat = 0;
 int d3_LastSceneStat = 0;
 #endif
 int d3_LastFramePolyCount = 0;
-#if !defined(REBREW_GOLD)
+#if defined(REBREW_GOLD)
+int d3_LastFrameTextureBytes = 0;
+int d3_LastFrameVertexCount = 0;
+int d3_LastFrameVisibleVertexCount = 0;
+#else
 int d3_LastRenderedVertexCount = 0;
 #endif
 unsigned int d3_SceneFrameRate = 0;
 unsigned int d3_SceneShortFrameRate = 0;
 #if defined(REBREW_GOLD)
 extern int d3_FrameUpdatedObjectCount;
+int d3_FrameTestedObjectCount = 0;
+int d3_FrameVisibleObjectCount = 0;
 #else
 int d3_FrameUpdatedObjectCount = 0;
-#endif
-#if !defined(REBREW_GOLD)
 int d3_RenderedRootObjectCount = 0;
 #endif
 int d3_UniverseStateFlags = 0;
@@ -682,11 +691,7 @@ extern void* d3_PolyList1;
 extern void* d3_PolyList2;
 #endif
 extern char d3_HardwareAvailable;
-#if defined(REBREW_GOLD)
-void* g_633448 = 0;
-#else
 extern void* g_633448;
-#endif
 
 /* ADDRESS: GOLD 0x00438f60 */
 /* ADDRESS: GOLDDE 0x00438f60 */
@@ -1936,8 +1941,8 @@ void d3_UpdateObjectShadowMaps(char* object);
 void d3_PrepareObjectMaterialClipPlane(char* object, char* context);
 
 #if defined(REBREW_GOLD)
-int d3_FrameTestedObjectCount;
-int d3_FrameVisibleObjectCount;
+extern int d3_FrameTestedObjectCount;
+extern int d3_FrameVisibleObjectCount;
 extern int d3_SineTableReady;
 int d3_FrameSubmittedVertexCount;
 int* d3_PolyListWritePtr;
@@ -6646,10 +6651,10 @@ void d3_FlushRenderQueues(void);
 extern unsigned char d3_MirrorRenderFlags;
 extern void* d3_MirrorObject;
 #if defined(REBREW_GOLD)
-int d3_LastFrameVisibleVertexCount;
-int d3_LastFrameShadowFaceCount;
-int d3_LastFrameTextureBytes;
-int d3_LastFrameVertexCount;
+extern int d3_LastFrameVisibleVertexCount;
+extern int d3_LastFrameShadowFaceCount;
+extern int d3_LastFrameTextureBytes;
+extern int d3_LastFrameVertexCount;
 #else
 extern int d3_LastFrameVisibleVertexCount, d3_LastFrameShadowFaceCount, d3_LastFrameTextureBytes;
 #endif
