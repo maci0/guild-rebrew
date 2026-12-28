@@ -4409,9 +4409,18 @@ int d2_RunParentProfessionSelection(void)
 
 /* 6. d2_ShowChooseProfessionDialog (GOLDTL 0x0053cd40) */
 
+#if defined(REBREW_GOLDDE)
+/* /OPT:REF-discarded literal-placement evidence: in GOLDDE orig,
+ * d2_ShowChooseProfessionDialog lives in lobby.c (0x0058b880), while
+ * "Menu\\CHOOSEPROFESSION" (0x6250b8) stays in main.c.obj at this
+ * position. */
+int d2_ChooseProfessionStringDiscarded(void)
+{
+	return d2_LoadForm(0, 0, "Menu\\CHOOSEPROFESSION");
+}
+#else
 /* ADDRESS: GOLDDETL 0x00524540 */
 /* ADDRESS: GOLD 0x00536240 */
-/* ADDRESS: GOLDDE 0x0058b880 */
 int d2_ShowChooseProfessionDialog(int flags)
 {
 #if defined(REBREW_GOLD)
@@ -4542,6 +4551,7 @@ int d2_ShowChooseProfessionDialog(int flags)
 	return result;
 #endif
 }
+#endif
 
 #if !defined(REBREW_GOLD)
 /* 7. d2_RunChooseMissionWarning (GOLDTL 0x0053cf30) */
