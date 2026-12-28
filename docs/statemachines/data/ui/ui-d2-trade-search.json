@@ -146,7 +146,7 @@
       "calls": [
         "d2_LoadForm",
         "d2_InitPlayerBar",
-        "d2_ResetBuildingUiSlots",
+        "lc_InitSlotInfo",
         "d2_AddElementToWindow"
       ],
       "doc": "The dialog appears with one button per raw good, and the HUD switches to the player bar so workers can be selected.",

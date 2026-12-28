@@ -38,7 +38,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Not running |  | initial | The dialog is not on screen. The game waits for the caller to open it. |  |
-| Stock check |  | choice | Hiring Soeldner (mercenaries) needs at least 0x140 (320) units of the goods id passed as gm_ActiveTownIndex in the player's store list. d2_RunAblassDialog passes the same id with its price to sv_CompareSpielerWaehrung and to cm_RequestMoveCredits, so it is the stock the game pays prices from. |  |
+| Stock check |  | choice | Hiring Soeldner (mercenaries) needs at least 0x140 (320) units of the goods id passed as gm_ActiveTownIndex in the player's store list. lc_KircheAblass passes the same id with its price to sv_CompareSpielerWaehrung and to cm_RequestMoveCredits, so it is the stock the game pays prices from. |  |
 | Prompt open |  | normal | The player sees a value control to choose how much to spend on mercenaries, with accept and cancel buttons. |  |
 | Returned |  | final | The dialog is gone and control is back with the caller. |  |
 

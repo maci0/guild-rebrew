@@ -89555,7 +89555,7 @@
   {
     "va": 5849920,
     "size": 393,
-    "name": "fcn.00594340",
+    "name": "lc_InitSlotInfo",
     "extent_history": [
       {
         "old_size": 393,
@@ -89576,7 +89576,7 @@
   {
     "va": 5850320,
     "size": 2311,
-    "name": "fcn.005944d0",
+    "name": "lc_HandleProduktion",
     "extent_history": [
       {
         "old_size": 2311,
@@ -89618,7 +89618,7 @@
   {
     "va": 5854000,
     "size": 2795,
-    "name": "fcn.00595330",
+    "name": "lc_DrawProdSlotInfo",
     "extent_history": [
       {
         "old_size": 2795,
@@ -89835,7 +89835,7 @@
   {
     "va": 5865152,
     "size": 264,
-    "name": "fcn.00597ec0",
+    "name": "lc_HandleEinkauf",
     "extent_history": [
       {
         "old_size": 264,
@@ -89877,7 +89877,7 @@
   {
     "va": 5865456,
     "size": 83,
-    "name": "fcn.00597ff0",
+    "name": "lc_GetGebaeudeBauklasse",
     "extent_history": [
       {
         "old_size": 96,
@@ -89891,7 +89891,7 @@
   {
     "va": 5865552,
     "size": 250,
-    "name": "fcn.00598050",
+    "name": "lc_GetBauplatzObjectsHelper",
     "extent_history": [
       {
         "old_size": 256,
@@ -89905,7 +89905,7 @@
   {
     "va": 5865808,
     "size": 369,
-    "name": "fcn.00598150",
+    "name": "lc_GetBauplatzObjects",
     "extent_history": [
       {
         "old_size": 369,
@@ -89926,7 +89926,7 @@
   {
     "va": 5866192,
     "size": 86,
-    "name": "fcn.005982d0",
+    "name": "lc_GetBauplatzVegetationHelper",
     "extent_history": [
       {
         "old_size": 86,
@@ -89947,7 +89947,7 @@
   {
     "va": 5866288,
     "size": 146,
-    "name": "fcn.00598330",
+    "name": "lc_SetBauplatzVegetationVisible",
     "extent_history": [
       {
         "old_size": 146,
@@ -89968,7 +89968,7 @@
   {
     "va": 5866448,
     "size": 310,
-    "name": "fcn.005983d0",
+    "name": "lc_ValidateBauplatz",
     "extent_history": [
       {
         "old_size": 320,
@@ -89982,7 +89982,7 @@
   {
     "va": 5866768,
     "size": 62,
-    "name": "fcn.00598510",
+    "name": "lc_ValidateBauplatzAll",
     "extent_history": [
       {
         "old_size": 224,
@@ -90010,7 +90010,7 @@
   {
     "va": 5866832,
     "size": 148,
-    "name": "fcn.00598550",
+    "name": "lc_GetGebaeudeBauplatzHelper",
     "extent_history": [
       {
         "old_size": null,
@@ -92166,7 +92166,7 @@
   {
     "va": 5927712,
     "size": 203,
-    "name": "fcn.005a7320",
+    "name": "lc_ZimmerWechseln",
     "extent_history": [
       {
         "old_size": 203,
@@ -92208,7 +92208,7 @@
   {
     "va": 5927936,
     "size": 150,
-    "name": "fcn.005a7400",
+    "name": "lc_BetriebOffen",
     "extent_history": [
       {
         "old_size": 160,
@@ -92222,7 +92222,7 @@
   {
     "va": 5928096,
     "size": 517,
-    "name": "fcn.005a74a0",
+    "name": "lc_CheckOeffnungszeiten",
     "extent_history": [
       {
         "old_size": 528,
@@ -92675,7 +92675,7 @@
   {
     "va": 5943136,
     "size": 1141,
-    "name": "fcn.005aaf60",
+    "name": "lc_KircheSpenden",
     "extent_history": [
       {
         "old_size": 1141,
@@ -92696,7 +92696,7 @@
   {
     "va": 5944288,
     "size": 1063,
-    "name": "fcn.005ab3e0",
+    "name": "lc_KircheAblass",
     "extent_history": [
       {
         "old_size": 2432,
@@ -92731,7 +92731,7 @@
   {
     "va": 5945360,
     "size": 1360,
-    "name": "fcn.005ab810",
+    "name": "lc_KircheTaufe",
     "extent_history": [
       {
         "old_size": null,
@@ -92745,7 +92745,7 @@
   {
     "va": 5946720,
     "size": 617,
-    "name": "fcn.005abd60",
+    "name": "lc_KircheTop5",
     "extent_history": [
       {
         "old_size": 617,
@@ -92766,7 +92766,7 @@
   {
     "va": 5947344,
     "size": 625,
-    "name": "fcn.005abfd0",
+    "name": "lc_KircheBeichte",
     "extent_history": [
       {
         "old_size": 625,
@@ -92787,12 +92787,12 @@
   {
     "va": 5947984,
     "size": 128,
-    "name": "fcn.005ac250"
+    "name": "lc_KircheBeichtstuhlraum"
   },
   {
     "va": 5948112,
     "size": 2137,
-    "name": "fcn.005ac2d0",
+    "name": "lc_KirchePredigtInit",
     "extent_history": [
       {
         "old_size": 2137,
@@ -92813,7 +92813,7 @@
   {
     "va": 5950256,
     "size": 330,
-    "name": "fcn.005acb30",
+    "name": "lc_KircheScriptorium",
     "extent_history": [
       {
         "old_size": 330,
@@ -92834,7 +92834,7 @@
   {
     "va": 5950592,
     "size": 412,
-    "name": "fcn.005acc80",
+    "name": "lc_KircheInnenraum",
     "extent_history": [
       {
         "old_size": 412,
@@ -92855,7 +92855,7 @@
   {
     "va": 5951008,
     "size": 141,
-    "name": "fcn.005ace20",
+    "name": "lc_KircheAltarRaum",
     "extent_history": [
       {
         "old_size": 141,

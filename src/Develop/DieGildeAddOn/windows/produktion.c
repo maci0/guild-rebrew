@@ -1561,7 +1561,7 @@ int d2_RunMetalProduktionDialog(char* building);
 /* SIZE 0x38 */
 int sv_MeisterAktiv(int);
 void d2_InitPlayerBar(char*, int);
-void d2_ResetBuildingUiSlots(void);
+void lc_InitSlotInfo(void);
 int gm_ff_Objekt(int, int, ...);
 int he_StartHandlungSearch(int, ...);
 int he_fn_Handlung(void);
@@ -1673,7 +1673,7 @@ void d2_OpenMeisterbriefDialog(int);
 void d2_ShowPersonalbuch(int, char*);
 void d2_RunSoeldnerbuchDialog();
 void d2_RunEquipmentDialog(int);
-unsigned int d2_RunProduktionDialog();
+unsigned int lc_HandleProduktion();
 void d2_UpdateProduktionPanels(int, int, int, char*);
 void d2_ShowLagerOptions(unsigned char* buildingRecord, int ownerEntityId);
 void d2_RunWorkerTrainingDialog(unsigned char* obj);
@@ -1767,7 +1767,7 @@ void d2_RunSchneiderMenu(int, void*);
 void d2_RunDomizilKabinettMenu(int, void*);
 void d2_RunDomizilKanoneMenu(int, void*);
 extern int gm_VisitMessage;
-int gm_CanEnterGebaeude(unsigned char* building);
+int lc_CheckOeffnungszeiten(unsigned char* building);
 int init_AllocateGebaeudeSceneSlot(unsigned char* building);
 void d3_HideSubtreeEntries(int slots);
 void d2_RunFriedhofKapelleMenu(void*);
@@ -1838,7 +1838,7 @@ void d2_UpdateProduktionSlotTile(int dialog, int form, void* rArg, int makeIcon,
 #if !defined(REBREW_GOLD)
 int d2_SyncProduktionSlotGrid(int market_context, char* storage_panel);
 void d2_RunDefaultBuildingInterior(void);
-void d3_CollectUnusedSceneObjects(int name_prefix, char** list);
+void lc_GetBauplatzObjects(int name_prefix, char** list);
 void d2_ShowWirtshausDialog(void);
 #endif
 int gm_RunGebaeudeVisit(char* o, int p2);
@@ -1848,10 +1848,10 @@ void d2_RunRathausMenu(void);
 void d2_RunRathausCouncilMenu(int building);
 void d2_RunZunftMenu(char* e);
 void d2_RunZunftPreismanipMenu(int a);
-void d2_RunBeichtstuhlMenu(int building);
-void d2_RunSchreibstubeMenu(char* e);
-void d2_RunKircheMenu(char* e, int msg);
-void d2_RunKircheAltarMenu(int building, int msg);
+void lc_KircheBeichtstuhlraum(int building);
+void lc_KircheScriptorium(char* e);
+void lc_KircheInnenraum(char* e, int msg);
+void lc_KircheAltarRaum(int building, int msg);
 void d2_RunKerkermeisterMenu(char* obj);
 void d2_RunIdleBuildingInterior0xbb(void);
 void d2_RunRaeuberlagerMenu(unsigned char* building);
@@ -1895,7 +1895,7 @@ PRODUKTION_STORAGE produktion_Storage;
 
 /* ADDRESS: GOLDDETL 0x00579e00 */
 /* ADDRESS: GOLDDE 0x0058bbd0 */
-void d2_ResetBuildingUiSlots(void)
+void lc_InitSlotInfo(void)
 {
 	int i;
 	int j;
@@ -1974,7 +1974,7 @@ void d2_ResetBuildingUiSlots(void)
 /* ADDRESS: GOLD 0x0058be40 */
 /* ADDRESS: GOLDDE 0x0058bd60 */
 /* ADDRESS: GOLDDETL 0x00579f90 */
-unsigned int d2_RunProduktionDialog(unsigned char* building)
+unsigned int lc_HandleProduktion(unsigned char* building)
 {
 	int window;
 	int item;
@@ -2009,7 +2009,7 @@ unsigned int d2_RunProduktionDialog(unsigned char* building)
 	}
 	d2_SetForm(window, 3);
 	io_Text((char*) (0xb7));
-	d2_ResetBuildingUiSlots();
+	lc_InitSlotInfo();
 	count = 0;
 	d2_SetForm(window, 0);
 	id = 0x70b;
@@ -2384,7 +2384,7 @@ unsigned int d2_RunProduktionDialog(unsigned char* building)
 			d2_SetLabelText(listControl, (char*) list);
 			((D2_GUI_CONTROL*) d2_GuiElementTable)[listControl].value_06c = 1;
 			((D2_GUI_CONTROL*) d2_GuiElementTable)[listControl].width = 0x30;
-			d2_RenderProduktionStockRows(window, 2, count, entry, 0);
+			lc_DrawProdSlotInfo(window, 2, count, entry, 0);
 			if (idx) {
 				d2_SetForm(window, 2);
 				(((PRODUCTION_WINDOW*) (*(char (*)[1])((Win_1015f40*) d2_FramePool.d2_Windows)))[(d2_CurrentWindowId)])
@@ -2398,7 +2398,7 @@ unsigned int d2_RunProduktionDialog(unsigned char* building)
 			d2_SyncWareProduktionSlotGrid((char*) building, (char*) entry);
 			d2_RefreshWorkshopInventoryGrids(window, 1, 0, (unsigned int) building);
 		}
-	} while (main_RunFrameLoop((int) d2_RunProduktionDialog, 0x677c7));
+	} while (main_RunFrameLoop((int) lc_HandleProduktion, 0x677c7));
 	d2_SetForm(window, 2);
 	building[0x59] =
 		((((PRODUCTION_WINDOW*) (*(char (*)[1])((Win_1015f40*) d2_FramePool.d2_Windows)))[(d2_CurrentWindowId)])
@@ -2665,7 +2665,7 @@ void d2_UpdateProduktionPanels(int formIdArg, int formTabArg, int panelCountArg,
 /* ADDRESS: GOLD 0x0058ccf0 */
 /* ADDRESS: GOLDDE 0x0058cc10 */
 /* ADDRESS: GOLDDETL 0x0057adf0 */
-void d2_RenderProduktionStockRows(int windowId, int formId, int rowCount, int filterId, int mode)
+void lc_DrawProdSlotInfo(int windowId, int formId, int rowCount, int filterId, int mode)
 {
 	char numbuf[32];
 	Stock_d2_RenderProduktionStockRows stock;
@@ -4349,7 +4349,7 @@ int d2_UpdateProduktionSlotGrid(char* ep)
 #endif
 /* ADDRESS: GOLDDETL 0x0057d670 */
 /* ADDRESS: GOLDDE 0x0058f510 */
-void d2_OpenContactEinkaufPanel(char* e)
+void lc_HandleEinkauf(char* e)
 {
 	int r;
 
@@ -4389,7 +4389,7 @@ void d2_RunDefaultBuildingInterior(void)
 }
 /* ADDRESS: GOLDDETL 0x0057d7a0 */
 /* ADDRESS: GOLDDE 0x0058f640 */
-int lc_GetBauplatzPrefix(int key, char* out)
+int lc_GetGebaeudeBauklasse(int key, char* out)
 {
 	int i;
 	int j;
@@ -4408,7 +4408,7 @@ int lc_GetBauplatzPrefix(int key, char* out)
 
 /* ADDRESS: GOLDDETL 0x0057d800 */
 /* ADDRESS: GOLDDE 0x0058f6a0 */
-char d3_CollectPrefixSceneObjects(char* e, char* pfx)
+char lc_GetBauplatzObjectsHelper(char* e, char* pfx)
 {
 	float pa[4];
 	float pb[4];
@@ -4445,7 +4445,7 @@ char d3_CollectPrefixSceneObjects(char* e, char* pfx)
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0058f880 */
 /* ADDRESS: GOLDDE 0x0058f7a0 */
-void d3_CollectUnusedSceneObjects(int name_prefix, char** list)
+void lc_GetBauplatzObjects(int name_prefix, char** list)
 {
 	float pa[4];
 	float pb[4];
@@ -4457,7 +4457,7 @@ void d3_CollectUnusedSceneObjects(int name_prefix, char** list)
 
 	d3_PrefixObjectCount = 0;
 	(*(char***) (&produktion_Storage.d3_PrefixObjectList)) = list;
-	d3_EnumObjectsUniverse((int) d3_ActiveScene, 0, 0x180, (void*) d3_CollectPrefixSceneObjects, name_prefix);
+	d3_EnumObjectsUniverse((int) d3_ActiveScene, 0, 0x180, (void*) lc_GetBauplatzObjectsHelper, name_prefix);
 	for (i = 0; i < d3_PrefixObjectCount; i++) {
 		e = (*(char***) (&produktion_Storage.d3_PrefixObjectList))[i];
 		if (e == 0) {
@@ -4503,7 +4503,7 @@ void d3_CollectUnusedSceneObjects(int name_prefix, char** list)
 #else
 /* ADDRESS: GOLDTL 0x00598150 */
 /* ADDRESS: GOLDDETL 0x0057d900 */
-void d3_CollectUnusedSceneObjects(int name_prefix, char** list)
+void lc_GetBauplatzObjects(int name_prefix, char** list)
 {
 	float pa[4];
 	float pb[4];
@@ -4515,7 +4515,7 @@ void d3_CollectUnusedSceneObjects(int name_prefix, char** list)
 
 	d3_PrefixObjectCount = 0;
 	(*(char***) (&produktion_Storage.d3_PrefixObjectList)) = list;
-	d3_EnumObjectsUniverse(d3_ActiveScene, 0, 0x180, (void*) d3_CollectPrefixSceneObjects, name_prefix);
+	d3_EnumObjectsUniverse(d3_ActiveScene, 0, 0x180, (void*) lc_GetBauplatzObjectsHelper, name_prefix);
 	for (i = 0; i < d3_PrefixObjectCount; i++) {
 		e = (*(char***) (&produktion_Storage.d3_PrefixObjectList))[i];
 		if (e == 0) {
@@ -4562,7 +4562,7 @@ void d3_CollectUnusedSceneObjects(int name_prefix, char** list)
 /* ADDRESS: GOLDDETL 0x0057da80 */
 /* ADDRESS: GOLD 0x0058fa00 */
 /* ADDRESS: GOLDDE 0x0058f920 */
-char lc_CollectVegetationObjects(char* obj, void* list)
+char lc_GetBauplatzVegetationHelper(char* obj, void* list)
 {
 	D3_OBJECT* parent;
 
@@ -4578,14 +4578,14 @@ char lc_CollectVegetationObjects(char* obj, void* list)
 
 /* ADDRESS: GOLDDETL 0x0057dae0 */
 /* ADDRESS: GOLDDE 0x0058f980 */
-void lc_SetVegetationVisible(char* node, int flag)
+void lc_SetBauplatzVegetationVisible(char* node, int flag)
 {
 	LC_OBJECT_LIST list;
 	int i;
 	char* object;
 
 	memset(&list, 0, sizeof(list));
-	d3_EnumObjectsUniverse((int) d3_ActiveScene, (int) node, 0x2c0, lc_CollectVegetationObjects, (int) &list);
+	d3_EnumObjectsUniverse((int) d3_ActiveScene, (int) node, 0x2c0, lc_GetBauplatzVegetationHelper, (int) &list);
 	for (i = 0; i < list.count; i++) {
 		object = list.objects[i];
 		if (flag != 0 && (i < ((*(int*) (&io_GameOptions.d3_GfxDetails)) & 0xff) ||
@@ -4602,7 +4602,7 @@ void lc_SetVegetationVisible(char* node, int flag)
 /* ADDRESS: GOLDDETL 0x0057db80 */
 /* ADDRESS: GOLD 0x0058fb00 */
 /* ADDRESS: GOLDDE 0x0058fa20 */
-void lc_UpdateBuildingVegetation(char* e)
+void lc_ValidateBauplatz(char* e)
 {
 	float pa[4];
 	float pb[4];
@@ -4647,21 +4647,21 @@ void lc_UpdateBuildingVegetation(char* e)
 		}
 	}
 done:
-	lc_SetVegetationVisible(e, ok);
+	lc_SetBauplatzVegetationVisible(e, ok);
 }
 
 /* ADDRESS: GOLDDETL 0x0057dcc0 */
 /* ADDRESS: GOLDDE 0x0058fb60 */
-void d3_ReleaseUnusedSceneObjects(void)
+void lc_ValidateBauplatzAll(void)
 {
 	int ids[0x100];
 	int n;
 	int i;
 
-	n = ((int (*)(int, int*)) d3_CollectUnusedSceneObjects)(0, ids);
+	n = ((int (*)(int, int*)) lc_GetBauplatzObjects)(0, ids);
 	for (i = 0; i < n; i++) {
 		if (ids[i] != 0) {
-			lc_UpdateBuildingVegetation((char*) ids[i]);
+			lc_ValidateBauplatz((char*) ids[i]);
 		}
 	}
 }
@@ -4669,7 +4669,7 @@ void d3_ReleaseUnusedSceneObjects(void)
 /* ADDRESS: GOLDTL 0x00598550 */
 /* ADDRESS: GOLDDETL 0x0057dd00 */
 /* ADDRESS: GOLDDE 0x0058fba0 */
-char lc_MatchGebaeudeBauplatzNode(char* object, void* context)
+char lc_GetGebaeudeBauplatzHelper(char* object, void* context)
 {
 	float position[4];
 	LC_GEBAEUDE_BAUPLATZ* result;
@@ -4703,7 +4703,7 @@ int lc_GetGebaeudeBauplatz(LC_GEBAEUDE_BAUPLATZ* out, unsigned char* obj)
 	old = d3_CurrentContextIndex;
 	d3_SelectUniverse(0, 1);
 	*(int*) out->name = 0;
-	if (lc_GetBauplatzPrefix(obj[0], out->name) == 0) {
+	if (lc_GetGebaeudeBauklasse(obj[0], out->name) == 0) {
 		d3_SelectUniverse(old, 1);
 		return 0;
 	}
@@ -4716,7 +4716,7 @@ int lc_GetGebaeudeBauplatz(LC_GEBAEUDE_BAUPLATZ* out, unsigned char* obj)
 		out->position[2]
 	);
 	out->node = 0;
-	d3_EnumObjectsUniverse((int) d3_ActiveScene, 0, 0x180, lc_MatchGebaeudeBauplatzNode, (int) out);
+	d3_EnumObjectsUniverse((int) d3_ActiveScene, 0, 0x180, lc_GetGebaeudeBauplatzHelper, (int) out);
 	if (out->node == 0) {
 		d3_SelectUniverse(old, 1);
 		return 0;
@@ -4941,10 +4941,10 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 		iKennung =
 			(*(unsigned char*) (((char*) spiel_ActorSlots.gm_EntitySlotTable) + 9 + gm_LocalPlayerSlot * 0x21c) != 1);
 	}
-	if (lc_GetBauplatzPrefix(gebaeudetyp, cOgrName) == 0) {
+	if (lc_GetGebaeudeBauklasse(gebaeudetyp, cOgrName) == 0) {
 		goto ret0_5988b0;
 	}
-	iTreffer = ((int (*)(char*, void**)) d3_CollectUnusedSceneObjects)(cOgrName, (void**) pListe);
+	iTreffer = ((int (*)(char*, void**)) lc_GetBauplatzObjects)(cOgrName, (void**) pListe);
 	fObjektPos[0] = 0.0f;
 	fObjektPos[1] = 0.0f;
 	fObjektPos[2] = 0.0f;
@@ -5720,7 +5720,7 @@ void d3_UpdateBuildingInteriorState(void)
 	r = (char*) &((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[*e];
 	if (*e == 0x20 || *e == 0x1f || *e == 0x1e || ((char) ((BUILDING_PROTOTYPE*) r)->category) == 0x1f ||
 		((char) ((BUILDING_PROTOTYPE*) r)->category) == 0x1d) {
-		d2_OpenContactEinkaufPanel(e);
+		lc_HandleEinkauf(e);
 	}
 }
 
@@ -6335,7 +6335,7 @@ int d2_ShowProductionDialog(char* building)
 	d2_InitPlayerBar(building, 0);
 	d2_SetForm(form_id, 3);
 	io_Text((char*) (0xc7));
-	d2_ResetBuildingUiSlots();
+	lc_InitSlotInfo();
 	produktion_Storage.d2_ProductionPanels[0].product_id = 0;
 	panel_count = 1;
 	d2_SetForm(form_id, 0);
@@ -6634,7 +6634,7 @@ int d2_ShowProductionDialog(char* building)
 		d2_UpdateProduktionPanels(form_id, 2, panel_count, p3);
 		d2_SyncWareProduktionSlotGrid(building, p2);
 		d2_RefreshWorkshopInventoryGrids(form_id, 1, 0, (int) building);
-	} while (main_RunFrameLoop((int) d2_RunProduktionDialog, 0x677c7) != 0);
+	} while (main_RunFrameLoop((int) lc_HandleProduktion, 0x677c7) != 0);
 	d2_DestroyForm(form_id);
 	d2_RestoreHudAfterDialog();
 	return 0;
@@ -6673,7 +6673,7 @@ int d2_RunProductionTradeDialog(char* building)
 	d2_InitPlayerBar(building, 0);
 	d2_SetForm(form_id, 3);
 	io_Text((char*) (0xca));
-	d2_ResetBuildingUiSlots();
+	lc_InitSlotInfo();
 	panel_count = 0;
 	d2_SetForm(form_id, 0);
 	*(int*) (d2_CurrentWindowId * D2_WINDOW_SIZE +
@@ -6905,7 +6905,7 @@ int d2_RunProductionTradeDialog(char* building)
 		}
 		itoa(panel_count, buf, 10);
 		d2_SetLabelText(count_label_id, buf);
-		d2_RenderProduktionStockRows(form_id, 2, panel_count, r, 1);
+		lc_DrawProdSlotInfo(form_id, 2, panel_count, r, 1);
 		d2_SyncWareProduktionSlotGrid(building, (char*) r);
 		d2_RefreshWorkshopInventoryGrids(form_id, 1, 0, (unsigned int) building);
 	} while (main_RunFrameLoop((int) d2_RunProductionTradeDialog, 0x677c7));
@@ -6956,7 +6956,7 @@ int d2_RunMetalProduktionDialog(char* building)
 	d2_InitPlayerBar(building, 0);
 	d2_SetForm(form_id, 3);
 	io_Text((char*) (0xcb));
-	d2_ResetBuildingUiSlots();
+	lc_InitSlotInfo();
 	panel_count = 0;
 	d2_SetForm(form_id, 0);
 #if defined(REBREW_GOLD)
@@ -7222,7 +7222,7 @@ int d2_RunMetalProduktionDialog(char* building)
 		}
 		itoa(panel_count, count_text, 10);
 		d2_SetLabelText(count_label_id, count_text);
-		d2_RenderProduktionStockRows(form_id, 2, panel_count, q, 2);
+		lc_DrawProdSlotInfo(form_id, 2, panel_count, q, 2);
 		d2_SyncWareProduktionSlotGrid(building, (char*) q);
 		d2_RefreshWorkshopInventoryGrids(form_id, 1, 0, (unsigned int) building);
 	} while (main_RunFrameLoop(((int) d2_RunMetalProduktionDialog), 0x677c7));
@@ -8346,7 +8346,7 @@ void d2_RunTransportDialog(char* b)
 			((D2_CONTROL_TL*) d2_GuiElementTable)[a].value_060 = sel;
 			((D2_CONTROL_TL*) d2_GuiElementTable)[c].disabled = sel == 0;
 			((D2_CONTROL_TL*) d2_GuiElementTable)[c].value_060 = sel == 0;
-			d2_ResetBuildingUiSlots();
+			lc_InitSlotInfo();
 			shown = sel;
 		}
 		d = (*(unsigned int*) &gm_GameTicks - t0) * 0.0013333333333333333;
@@ -8400,7 +8400,7 @@ void d2_RunKontorTradeHud(int a)
 /* ADDRESS: GOLDTL 0x0059e420 */
 int d2_OpenProduktionDialog(void)
 {
-	return ((unsigned int (*)()) d2_RunProduktionDialog)();
+	return ((unsigned int (*)()) lc_HandleProduktion)();
 }
 
 #endif
@@ -8468,7 +8468,7 @@ void d2_RunTutorialSchmiedeHud(char* e)
 				d2_ShowLagerOptions(e, *(int*) (e + 0x5d));
 			}
 			else if (sv_ClickedObjekt == prod) {
-				d2_RunProduktionDialog(e);
+				lc_HandleProduktion(e);
 			}
 			else if (sv_ClickedObjekt == transport) {
 				d2_OpenTransportPanel(e);
@@ -8480,7 +8480,7 @@ void d2_RunTutorialSchmiedeHud(char* e)
 				d2_OpenMeisterbriefDialog((int) e);
 			}
 		}
-		d2_OpenContactEinkaufPanel(e);
+		lc_HandleEinkauf(e);
 	}
 	d2_ClearStatusTextSlots();
 }
@@ -8516,10 +8516,10 @@ void d2_RunTischlereiInteriorHud(char* e)
 			personal =
 				RegisterStatusText("ob_PERSONALBUCH", (int) txt_TextTable.txt_TextEntries[TXT_PERSONALBUCH], 0xc);
 		}
-		d2_OpenContactEinkaufPanel(e);
+		lc_HandleEinkauf(e);
 		if (sv_ClickedObjekt != 0) {
 			if (sv_ClickedObjekt == prod) {
-				d2_RunProduktionDialog(e);
+				lc_HandleProduktion(e);
 			}
 			else if (sv_ClickedObjekt == transport) {
 				d2_OpenTransportPanel(e);
@@ -8623,7 +8623,7 @@ void d2_ShowHandelSearch(unsigned char* targetBuilding, unsigned char* searchMsg
 	d2_SetForm(dlg, 3);
 	io_Text((char*) (0x17fe));
 	d2_InitPlayerBar(targetBuilding, 0);
-	d2_ResetBuildingUiSlots();
+	lc_InitSlotInfo();
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, i);
 	i = 0;
@@ -8802,7 +8802,7 @@ void d2_RunHandelSuchenDialog(int gebaeude, int searchMsg)
 	d2_SetForm(total, 3);
 	io_Text((char*) 0x1806);
 	((void (*)(int, char)) d2_InitPlayerBar)(gebaeude, 0);
-	d2_ResetBuildingUiSlots();
+	lc_InitSlotInfo();
 	d2_CenterDialogWindows(total);
 	d2_SetForm(total, 2);
 	x = *(short*) ((unsigned char*) d2_FramePool.d2_Windows + 0x8 + d2_CurrentWindowId * 0x3c4) / 2 - 0xa8;
@@ -8966,7 +8966,7 @@ void d2_RunHandelSuchenDialog(int gebaeude, int searchMsg)
 	d2_SetForm(total, 3);
 	io_Text((char*) (0x1806));
 	d2_InitPlayerBar((char*) gebaeude, 0);
-	d2_ResetBuildingUiSlots();
+	lc_InitSlotInfo();
 	d2_CenterDialogWindows(total);
 	d2_SetForm(total, 2);
 	x = (*(int*) ((char*) ((s_1015f4c*) ((char*) d2_FramePool.d2_Windows + 0xc)) + (d2_CurrentWindowId) * 0x3cc)) / 2 -
@@ -9117,10 +9117,10 @@ void d2_RunParfumerieProductionMenu(char* building, int searchArg)
 			personal =
 				RegisterStatusText("ob_PERSONALBUCH", (int) txt_TextTable.txt_TextEntries[TXT_PERSONALBUCH], 0xc);
 		}
-		d2_OpenContactEinkaufPanel(building);
+		lc_HandleEinkauf(building);
 		if (sv_ClickedObjekt != 0) {
 			if (sv_ClickedObjekt == prod) {
-				d2_RunProduktionDialog(building);
+				lc_HandleProduktion(building);
 			}
 			else if (sv_ClickedObjekt == transport) {
 				d2_OpenTransportPanel(building);
@@ -9207,10 +9207,10 @@ void d2_RunMixingProductionMenu(char* e, int searchMsg)
 				0x15
 			);
 		}
-		d2_OpenContactEinkaufPanel(e);
+		lc_HandleEinkauf(e);
 		if (sv_ClickedObjekt != 0) {
 			if (sv_ClickedObjekt == prod) {
-				d2_RunProduktionDialog(e);
+				lc_HandleProduktion(e);
 			}
 			else if (sv_ClickedObjekt == transport) {
 				d2_OpenTransportPanel(e);
@@ -9248,7 +9248,7 @@ void d2_RunSteinmetzMenu(char* e)
 	personal = 0;
 	d2_ClearStatusTextSlots();
 	while (main_RunFrameLoop((int) d2_RunSteinmetzMenu, 0x67fff) != 0) {
-		d2_OpenContactEinkaufPanel(e);
+		lc_HandleEinkauf(e);
 		if (d2_SelectedEntityUiFlags & 0x200) {
 			prod = RegisterStatusText("contact_PRODUKTION_STEINMETZ", (int) txt_TextTable.txt_TextEntries[8148], 0x13);
 		}
@@ -9266,7 +9266,7 @@ void d2_RunSteinmetzMenu(char* e)
 		}
 		if (sv_ClickedObjekt != 0) {
 			if (sv_ClickedObjekt == prod) {
-				d2_RunProduktionDialog(e);
+				lc_HandleProduktion(e);
 			}
 			else if (sv_ClickedObjekt == transport) {
 				d2_OpenTransportPanel(e);
@@ -11957,7 +11957,7 @@ void d2_RunWirtshausContactMenu(char* target, char* actor)
 
 	d2_ClearStatusTextSlots();
 	while (main_RunFrameLoop((int) d2_RunWirtshausContactMenu, 0x67fff)) {
-		d2_OpenContactEinkaufPanel(target);
+		lc_HandleEinkauf(target);
 		p1 = (char*) RegisterStatusText("contact_WUERFELSPIEL", (int) txt_TextTable.txt_TextEntries[6259], 0x16);
 		p2 = (char*) RegisterStatusText("contact_STAMMTISCH", (int) txt_TextTable.txt_TextEntries[6283], 0x16);
 		p3 = (char*) RegisterStatusText("ob_DUNKLE_ECKE", (int) txt_TextTable.txt_TextEntries[6315], 0x16);
@@ -12064,7 +12064,7 @@ void d2_RunBrauenMenu(char* e)
 			);
 			lager = RegisterStatusText("contact_LAGER", (int) txt_TextTable.txt_TextEntries[TXT_CONTACT_LAGER], 0xe);
 		}
-		d2_OpenContactEinkaufPanel(e);
+		lc_HandleEinkauf(e);
 		if (sv_ClickedObjekt != 0) {
 			if (sv_ClickedObjekt == personal) {
 				d2_ShowPersonalbuch((int) e, "ob_PERSONALBUCH");
@@ -12076,7 +12076,7 @@ void d2_RunBrauenMenu(char* e)
 				d2_OpenMeisterbriefDialog((int) e);
 			}
 			else if (sv_ClickedObjekt == prod) {
-				d2_RunProduktionDialog(e);
+				lc_HandleProduktion(e);
 			}
 			else if (sv_ClickedObjekt == transport) {
 				d2_OpenTransportPanel(e);
@@ -12449,7 +12449,7 @@ ready:
 	}
 
 	for (;;) {
-		d2_OpenContactEinkaufPanel(app);
+		lc_HandleEinkauf(app);
 		if ((d2_SelectedEntityUiFlags & 0x200) != 0) {
 			first = (char*) RegisterStatusText(
 				"contact_TRANSPORT",
@@ -14616,7 +14616,7 @@ void d2_RunBankContactMenu(char* subject)
 
 /* ADDRESS: GOLDDETL 0x0058c030 */
 /* ADDRESS: GOLDDE 0x0059e0a0 */
-void gm_ChangeBuildingRoom(int n, short v)
+void lc_ZimmerWechseln(int n, short v)
 {
 	short* r;
 	int i;
@@ -14654,7 +14654,7 @@ void gm_InitGebaeudeVisitsNoop(void)
 #endif
 /* ADDRESS: GOLDDETL 0x0058c100 */
 /* ADDRESS: GOLDDE 0x0059e170 */
-int gm_IsGebaeudeOpen(unsigned char* p, int* lo, int* hi)
+int lc_BetriebOffen(unsigned char* p, int* lo, int* hi)
 {
 	BUILDING_PROTOTYPE* t;
 	int i;
@@ -14684,7 +14684,7 @@ int gm_IsGebaeudeOpen(unsigned char* p, int* lo, int* hi)
 /* ADDRESS: GOLD 0x0059e360 */
 /* ADDRESS: GOLDDETL 0x0058c1a0 */
 /* ADDRESS: GOLDDE 0x0059e210 */
-int gm_CanEnterGebaeude(unsigned char* p)
+int lc_CheckOeffnungszeiten(unsigned char* p)
 {
 	int a;
 	int b;
@@ -14713,7 +14713,7 @@ int gm_CanEnterGebaeude(unsigned char* p)
 				if ((r & 1) == 0) {
 					return 0;
 				}
-				if (gm_IsGebaeudeOpen(p, &a, &b) == 0) {
+				if (lc_BetriebOffen(p, &a, &b) == 0) {
 					strcpy(title, txt_TextTable.txt_TextEntries[8277]);
 					x = a;
 					if (((*(int*) ((char*) &gm_ClockTimestampNow + 0x4)) & 0xffff) < x) {
@@ -14761,7 +14761,7 @@ int gm_RunGebaeudeVisit(char* o, int p2)
 	u8 c;
 
 	r = -1;
-	if (gm_CanEnterGebaeude(o) == 0) {
+	if (lc_CheckOeffnungszeiten(o) == 0) {
 		*&d2_InsideBuildingActive.active = 0;
 		return 0;
 	}
@@ -14911,10 +14911,10 @@ int gm_RunGebaeudeVisit(char* o, int p2)
 				break;
 			case 0xe5:
 			case 0xe6:
-				d2_RunKircheMenu((char*) (*(int*) &d2_VisitedBuilding), (int) msg);
+				lc_KircheInnenraum((char*) (*(int*) &d2_VisitedBuilding), (int) msg);
 				break;
 			case 0xf0:
-				d2_RunKircheAltarMenu(*(int*) &d2_VisitedBuilding, (int) msg);
+				lc_KircheAltarRaum(*(int*) &d2_VisitedBuilding, (int) msg);
 				break;
 			case 0xb7:
 				d2_RunKerkerplanHotspot(*(int*) &d2_VisitedBuilding, msg);
@@ -14941,7 +14941,7 @@ int gm_RunGebaeudeVisit(char* o, int p2)
 				d2_RunKerkerZelleMenu(*(char**) &d2_VisitedBuilding, msg);
 				break;
 			case 0xf2:
-				((void (*)(int, void*)) d2_RunBeichtstuhlMenu)(*(int*) &d2_VisitedBuilding, msg);
+				((void (*)(int, void*)) lc_KircheBeichtstuhlraum)(*(int*) &d2_VisitedBuilding, msg);
 				break;
 			case 0x118:
 				d2_RunParfumerieProductionMenu((char*) (*(int*) &d2_VisitedBuilding), (int) msg);
@@ -14965,7 +14965,7 @@ int gm_RunGebaeudeVisit(char* o, int p2)
 				((void (*)(int, void*)) d2_RunZunftLevel2Menu)(*(int*) &d2_VisitedBuilding, msg);
 				break;
 			case 0xf7:
-				((void (*)(int, void*)) d2_RunSchreibstubeMenu)(*(int*) &d2_VisitedBuilding, msg);
+				((void (*)(int, void*)) lc_KircheScriptorium)(*(int*) &d2_VisitedBuilding, msg);
 				break;
 			case 0x138:
 				((void (*)(int, void*)) d2_RunZunftPreismanipMenu)(*(int*) &d2_VisitedBuilding, msg);
@@ -15076,7 +15076,7 @@ void d2_EnterGebaeudeInterior(unsigned char* building)
 
 	buildingPtr = building;
 	graphics_script_id = -1;
-	can_enter = gm_CanEnterGebaeude(buildingPtr);
+	can_enter = lc_CheckOeffnungszeiten(buildingPtr);
 	if (can_enter == 0) {
 		*&d2_InsideBuildingActive.active = 0;
 		return;
@@ -16760,7 +16760,7 @@ void d2_RunZunftPreismanipMenu(int a)
 /* ADDRESS: GOLDTL 0x005aaf60 */
 /* ADDRESS: GOLDDETL 0x0058fa70 */
 /* ADDRESS: GOLDDE 0x005a1af0 */
-void d2_RunKircheSpendenDialog(char* gebaeude)
+void lc_KircheSpenden(char* gebaeude)
 {
 	char buf[512];
 	int ok;
@@ -16903,7 +16903,7 @@ void d2_RunKircheSpendenDialog(char* gebaeude)
 				d2_DialogCloseRequested = 1;
 			}
 		}
-	} while (main_RunFrameLoop((int) d2_RunKircheSpendenDialog, 0x677c7) != 0);
+	} while (main_RunFrameLoop((int) lc_KircheSpenden, 0x677c7) != 0);
 	d2_DestroyForm(controls.dlg);
 	sv_ZoomOut();
 }
@@ -16914,7 +16914,7 @@ void d2_RunKircheSpendenDialog(char* gebaeude)
 /* ADDRESS: GOLDTL 0x005ab3e0 */
 /* ADDRESS: GOLDDETL 0x0058fef0 */
 /* ADDRESS: GOLDDE 0x005a1f70 */
-void d2_RunAblassDialog(int churchBuilding, int message)
+void lc_KircheAblass(int churchBuilding, int message)
 {
 	char text[0x200];
 	ENTITY_SLOT* rec;
@@ -17016,10 +17016,10 @@ void d2_RunAblassDialog(int churchBuilding, int message)
 			changed = 1;
 			d2_DialogCloseRequested = 1;
 		}
-	} while (main_RunFrameLoop((int) d2_RunAblassDialog, 0x677c7) != 0);
+	} while (main_RunFrameLoop((int) lc_KircheAblass, 0x677c7) != 0);
 	d2_DestroyForm(dlg);
 	if (changed) {
-		d2_ShowKircheTop5();
+		lc_KircheTop5();
 	}
 	else {
 		sv_ZoomOut();
@@ -17030,7 +17030,7 @@ void d2_RunAblassDialog(int churchBuilding, int message)
 /* ADDRESS: GOLDDETL 0x00590320 */
 /* ADDRESS: GOLD 0x005a24f0 */
 /* ADDRESS: GOLDDE 0x005a23a0 */
-void d2_RunTaufeDialog(char* e, int unused)
+void lc_KircheTaufe(char* e, int unused)
 {
 	struct house* p;
 	struct house* q;
@@ -17117,7 +17117,7 @@ void d2_RunTaufeDialog(char* e, int unused)
 					d2_DialogCloseRequested = 1;
 				}
 			}
-		} while (main_RunFrameLoop((int) d2_RunTaufeDialog, 0x677c7) != 0);
+		} while (main_RunFrameLoop((int) lc_KircheTaufe, 0x677c7) != 0);
 		((int (*)(int)) d2_DestroyForm)((int) dlg);
 	}
 	else {
@@ -17175,7 +17175,7 @@ void d2_RunTaufeDialog(char* e, int unused)
 					d2_DialogCloseRequested = 1;
 				}
 			}
-		} while (main_RunFrameLoop((int) d2_RunTaufeDialog, 0x677c7) != 0);
+		} while (main_RunFrameLoop((int) lc_KircheTaufe, 0x677c7) != 0);
 		((int (*)(int)) d2_DestroyForm)((int) dlg);
 	}
 	sv_ZoomOut();
@@ -17184,7 +17184,7 @@ void d2_RunTaufeDialog(char* e, int unused)
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x005a2a40 */
 /* ADDRESS: GOLDDE 0x005a28f0 */
-void d2_ShowKircheTop5(void)
+void lc_KircheTop5(void)
 {
 	int dlg;
 	int b[5];
@@ -17249,14 +17249,14 @@ void d2_ShowKircheTop5(void)
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 			d2_DialogCloseRequested = 1;
 		}
-	} while (main_RunFrameLoop((int) d2_ShowKircheTop5, 0x677c7) != 0);
+	} while (main_RunFrameLoop((int) lc_KircheTop5, 0x677c7) != 0);
 	sv_ZoomOut();
 	d2_DestroyForm(dlg);
 }
 
 #else
 /* ADDRESS: GOLDDETL 0x00590870 */
-void d2_ShowKircheTop5(void)
+void lc_KircheTop5(void)
 {
 	int dlg;
 	int b[5];
@@ -17320,7 +17320,7 @@ void d2_ShowKircheTop5(void)
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 			d2_DialogCloseRequested = 1;
 		}
-	} while (main_RunFrameLoop((int) d2_ShowKircheTop5, 0x677c7) != 0);
+	} while (main_RunFrameLoop((int) lc_KircheTop5, 0x677c7) != 0);
 	sv_ZoomOut();
 	d2_DestroyForm(dlg);
 }
@@ -17328,7 +17328,7 @@ void d2_ShowKircheTop5(void)
 #endif
 /* ADDRESS: GOLDDETL 0x00590ae0 */
 /* ADDRESS: GOLDDE 0x005a2b60 */
-void d2_OpenBeichteDialog(unsigned char* e)
+void lc_KircheBeichte(unsigned char* e)
 {
 	int flag;
 	int btnA;
@@ -17407,25 +17407,25 @@ void d2_OpenBeichteDialog(unsigned char* e)
 				d2_DialogCloseRequested = 1;
 			}
 		}
-	} while (main_RunFrameLoop((int) d2_OpenBeichteDialog, 0x677c7) != 0);
+	} while (main_RunFrameLoop((int) lc_KircheBeichte, 0x677c7) != 0);
 	sv_ZoomOut();
 	d2_DestroyForm(dlg);
 }
 
 /* ADDRESS: GOLDDETL 0x00590d60 */
 /* ADDRESS: GOLDDE 0x005a2de0 */
-void d2_RunBeichtstuhlMenu(int building)
+void lc_KircheBeichtstuhlraum(int building)
 {
 	int x;
 
 	x = 0;
 	d2_ClearStatusTextSlots();
-	while (main_RunFrameLoop((int) d2_RunBeichtstuhlMenu, 0x67fff) != 0) {
+	while (main_RunFrameLoop((int) lc_KircheBeichtstuhlraum, 0x67fff) != 0) {
 		if (!(d2_SelectedEntityUiFlags & 0x200)) {
 			x = RegisterStatusText("contact_BEICHTE", (int) txt_TextTable.txt_TextEntries[6526], 0x16);
 		}
 		if (sv_ClickedObjekt != 0 && !(d2_SelectedEntityUiFlags & 0x200) && sv_ClickedObjekt == x) {
-			d2_OpenBeichteDialog((unsigned char*) building);
+			lc_KircheBeichte((unsigned char*) building);
 		}
 	}
 }
@@ -17434,7 +17434,7 @@ void d2_RunBeichtstuhlMenu(int building)
 /* ADDRESS: GOLDTL 0x005ac2d0 */
 /* ADDRESS: GOLDDETL 0x00590de0 */
 /* ADDRESS: GOLDDE 0x005a2e60 */
-void d2_RunChurchSermonDialog(char* building)
+void lc_KirchePredigtInit(char* building)
 {
 	SERMON_ACTION_PKT pkt;
 	char text[0x20];
@@ -17686,14 +17686,14 @@ void d2_RunChurchSermonDialog(char* building)
 				d2_DialogCloseRequested = 1;
 			}
 		}
-	} while (main_RunFrameLoop((int) d2_RunChurchSermonDialog, 0x677c7) != 0);
+	} while (main_RunFrameLoop((int) lc_KirchePredigtInit, 0x677c7) != 0);
 	d2_DestroyForm(dlg);
 	sv_ZoomOut();
 }
 
 /* ADDRESS: GOLDDETL 0x00591640 */
 /* ADDRESS: GOLDDE 0x005a36c0 */
-void d2_RunSchreibstubeMenu(char* e)
+void lc_KircheScriptorium(char* e)
 {
 	int meister;
 	int lager;
@@ -17707,8 +17707,8 @@ void d2_RunSchreibstubeMenu(char* e)
 	personal = 0;
 	transport = 0;
 	d2_ClearStatusTextSlots();
-	while (main_RunFrameLoop((int) d2_RunSchreibstubeMenu, 0x67fff) != 0) {
-		d2_OpenContactEinkaufPanel(e);
+	while (main_RunFrameLoop((int) lc_KircheScriptorium, 0x67fff) != 0) {
+		lc_HandleEinkauf(e);
 		if (d2_SelectedEntityUiFlags & 0x200) {
 			prod = RegisterStatusText("contact_PRODUKTION_SCHREIBEN", (int) txt_TextTable.txt_TextEntries[8110], 0x13);
 			lager = RegisterStatusText("contact_LAGER", (int) txt_TextTable.txt_TextEntries[TXT_CONTACT_LAGER], 0xe);
@@ -17729,7 +17729,7 @@ void d2_RunSchreibstubeMenu(char* e)
 				d2_ShowLagerOptions(e, *(int*) (e + 0x5d));
 			}
 			else if (sv_ClickedObjekt == prod) {
-				d2_RunProduktionDialog(e);
+				lc_HandleProduktion(e);
 			}
 			else if (sv_ClickedObjekt == transport) {
 				d2_OpenTransportPanel(e);
@@ -17743,7 +17743,7 @@ void d2_RunSchreibstubeMenu(char* e)
 
 /* ADDRESS: GOLDDETL 0x00591790 */
 /* ADDRESS: GOLDDE 0x005a3810 */
-void d2_RunKircheMenu(char* e, int msg)
+void lc_KircheInnenraum(char* e, int msg)
 {
 	int predigt;
 	int weih;
@@ -17755,7 +17755,7 @@ void d2_RunKircheMenu(char* e, int msg)
 	predigt = 0;
 	weih = 0;
 	d2_ClearStatusTextSlots();
-	while (main_RunFrameLoop((int) d2_RunKircheMenu, 0x67fff) != 0) {
+	while (main_RunFrameLoop((int) lc_KircheInnenraum, 0x67fff) != 0) {
 		if (d2_SelectedEntityUiFlags & 0x200) {
 			predigt = RegisterStatusText("contact_PREDIGT", (int) txt_TextTable.txt_TextEntries[6541], 0x16);
 			weih = RegisterStatusText("ob_WEIHWASSERBECKEN", (int) txt_TextTable.txt_TextEntries[6517], 0x16);
@@ -17774,47 +17774,47 @@ void d2_RunKircheMenu(char* e, int msg)
 		if (sv_ClickedObjekt != 0) {
 			if (d2_SelectedEntityUiFlags & 0x200) {
 				if (sv_ClickedObjekt == predigt) {
-					d2_RunChurchSermonDialog(e);
+					lc_KirchePredigtInit(e);
 				}
 				else if (sv_ClickedObjekt == weih) {
-					d2_RunTaufeDialog(e, msg);
+					lc_KircheTaufe(e, msg);
 				}
 			}
 			if (*(unsigned short*) (e + 0x27) != gm_LocalPlayerSlot) {
 				if (sv_ClickedObjekt == beicht) {
-					d2_OpenBeichteDialog(e);
+					lc_KircheBeichte(e);
 				}
 				if (sv_ClickedObjekt == spende) {
-					d2_RunKircheSpendenDialog(e);
+					lc_KircheSpenden(e);
 				}
 				if (sv_ClickedObjekt == weih) {
-					d2_RunTaufeDialog(e, msg);
+					lc_KircheTaufe(e, msg);
 				}
 			}
 		}
 		else if (io_LastKeyCode == 0x30 && gm_AllEntitiesControllable != 0) {
-			d2_OpenBeichteDialog(e);
+			lc_KircheBeichte(e);
 		}
 	}
 }
 
 /* ADDRESS: GOLDDETL 0x00591930 */
 /* ADDRESS: GOLDDE 0x005a39b0 */
-void d2_RunKircheAltarMenu(int building, int msg)
+void lc_KircheAltarRaum(int building, int msg)
 {
 	int x;
 	int y;
 
 	d2_ClearStatusTextSlots();
-	while (main_RunFrameLoop((int) d2_RunKircheAltarMenu, 0x67fff) != 0) {
+	while (main_RunFrameLoop((int) lc_KircheAltarRaum, 0x67fff) != 0) {
 		x = RegisterStatusText("contact_TOP5", (int) txt_TextTable.txt_TextEntries[6506], 0x16);
 		y = RegisterStatusText("contact_ABLASS", (int) txt_TextTable.txt_TextEntries[6495], 0x16);
 		if (sv_ClickedObjekt != 0) {
 			if (sv_ClickedObjekt == x) {
-				d2_ShowKircheTop5();
+				lc_KircheTop5();
 			}
 			else if (sv_ClickedObjekt == y) {
-				d2_RunAblassDialog(building, msg);
+				lc_KircheAblass(building, msg);
 			}
 		}
 	}

@@ -2392,7 +2392,7 @@ void he_RunTransport(char* action)
 		if (r == 0) {
 			goto ret_minus1;
 		}
-		if (gm_IsGebaeudeOpen(r, 0, 0) != 0) {
+		if (lc_BetriebOffen(r, 0, 0) != 0) {
 			kind = *r;
 			(*(char*) &q) = (gm_ActiveTownIndex);
 			if (kind == 'G') {

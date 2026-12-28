@@ -80,7 +80,7 @@
       "id": "check",
       "label": "Stock check",
       "kind": "choice",
-      "doc": "Hiring Soeldner (mercenaries) needs at least 0x140 (320) units of the goods id passed as gm_ActiveTownIndex in the player's store list. d2_RunAblassDialog passes the same id with its price to sv_CompareSpielerWaehrung and to cm_RequestMoveCredits, so it is the stock the game pays prices from."
+      "doc": "Hiring Soeldner (mercenaries) needs at least 0x140 (320) units of the goods id passed as gm_ActiveTownIndex in the player's store list. lc_KircheAblass passes the same id with its price to sv_CompareSpielerWaehrung and to cm_RequestMoveCredits, so it is the stock the game pays prices from."
     },
     {
       "id": "open",

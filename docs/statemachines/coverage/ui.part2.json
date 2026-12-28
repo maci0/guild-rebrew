@@ -1,6 +1,6 @@
 [
   {
-    "functions": ["d2_OpenBeichteDialog"],
+    "functions": ["lc_KircheBeichte"],
     "verdict": "machine",
     "machine": "ui-d2-beichte-dialog"
   },
@@ -90,7 +90,7 @@
     "machine": "ui-d2-soeldner-amount-prompt"
   },
   {
-    "functions": ["d2_RunAblassDialog"],
+    "functions": ["lc_KircheAblass"],
     "verdict": "machine",
     "machine": "ui-d2-ablass-dialog"
   },
@@ -173,7 +173,7 @@
     "machine": "ui-d2-beatup-dialog"
   },
   {
-    "functions": ["d2_RunBeichtstuhlMenu"],
+    "functions": ["lc_KircheBeichtstuhlraum"],
     "verdict": "machine",
     "machine": "ui-d2-beichtstuhl-menu"
   },
@@ -258,7 +258,7 @@
     "machine": "ui-d2-marktstand-panel"
   },
   {
-    "functions": ["d2_OpenContactEinkaufPanel"],
+    "functions": ["lc_HandleEinkauf"],
     "verdict": "machine",
     "machine": "ui-d2-contact-einkauf-hotspot"
   },
@@ -348,7 +348,7 @@
     "machine": "ui-d2-markup-line-tokens"
   },
   {
-    "functions": ["d2_RenderProduktionStockRows"],
+    "functions": ["lc_DrawProdSlotInfo"],
     "verdict": "machine",
     "machine": "ui-d2-produktion-stock-row-icon"
   },
@@ -406,7 +406,7 @@
   {
     "functions": ["d2_OpenProduktionDialog"],
     "verdict": "stateless",
-    "reason": "One line wrapper: returns d2_RunProduktionDialog()."
+    "reason": "One line wrapper: returns lc_HandleProduktion()."
   },
   {
     "functions": ["d2_OpenEntityPicker"],

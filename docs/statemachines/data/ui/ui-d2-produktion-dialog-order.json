@@ -8,7 +8,7 @@
   "summary": "Decision chain run when a ware row button is pressed while workers are selected in the Produktion dialog. It checks storage room and the four ingredients, looks for a running type 4 action for the ware, otherwise asks the tutorial and sends a new production request and waits for its result, then assigns the selected workers.",
   "sources": [
     {
-      "function": "d2_RunProduktionDialog",
+      "function": "lc_HandleProduktion",
       "module": "GOLDTL",
       "va": "0x005944d0",
       "status": "RELOC",

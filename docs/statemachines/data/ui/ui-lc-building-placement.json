@@ -43,7 +43,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "lc_GetBauplatzPrefix knows the construction site object prefix for this building type."
+      "doc": "lc_GetGebaeudeBauklasse knows the construction site object prefix for this building type."
     },
     {
       "name": "sites",
@@ -51,7 +51,7 @@
       "type": "int",
       "init": 3,
       "min": 0,
-      "doc": "Unused construction site objects with that prefix in the scene, as collected by d3_CollectUnusedSceneObjects; each gets a BAU_WIMPEL pennant."
+      "doc": "Unused construction site objects with that prefix in the scene, as collected by lc_GetBauplatzObjects; each gets a BAU_WIMPEL pennant."
     },
     {
       "name": "load_ok",
@@ -271,7 +271,7 @@
       "to": "cancelled",
       "guard": "!prefix_ok",
       "calls": [
-        "lc_GetBauplatzPrefix"
+        "lc_GetGebaeudeBauklasse"
       ],
       "doc": "The building type has no construction site kind; the function returns 0 without a message.",
       "src": "0x00598b94"
@@ -281,7 +281,7 @@
       "to": "no-sites",
       "guard": "prefix_ok && sites <= 0",
       "calls": [
-        "d3_CollectUnusedSceneObjects",
+        "lc_GetBauplatzObjects",
         "sv_MessageBox"
       ],
       "doc": "Every site of this kind is taken, so the player is told there is no room.",
@@ -292,7 +292,7 @@
       "to": "load-ghost",
       "guard": "prefix_ok && sites > 0",
       "calls": [
-        "d3_CollectUnusedSceneObjects",
+        "lc_GetBauplatzObjects",
         "d3r_World",
         "d3_LoadObjectGroup",
         "d3_ChangeObjectTransparency",

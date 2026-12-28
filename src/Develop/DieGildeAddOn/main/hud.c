@@ -2596,7 +2596,7 @@ void* d2_QueueTexturedQuad(int x, int y, int w, int h, int tex, Rect47bf* src);
 /* removed dup */
 /* removed dup OBJECT_INSTANCE* gm_fn_Objekt */
 int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short* object, int actor);
-void gm_ChangeBuildingRoom(int n, int v);
+void lc_ZimmerWechseln(int n, int v);
 void d2_SetMouseTooltip(char* a);
 void d2_EnterBuildingObjekt(char* buildingRecord, int objektId, char* entryText);
 char* strupr(char*);
@@ -2771,7 +2771,7 @@ void d2_UpdateBuildingGroundplan(unsigned int inputFlags)
 										int (*)(int a, int b, void* c, int d)
 									) gm_GetEntityUiFlags)(gm_LocalPlayerSlot, (int) d2_VisitedBuilding, obj_inst, 0) &
 									0x4000) {
-									gm_ChangeBuildingRoom(-1, obj_inst->type.u16);
+									lc_ZimmerWechseln(-1, obj_inst->type.u16);
 								}
 								goto update_interior_selection;
 							}
@@ -10780,7 +10780,7 @@ int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short
 void sv_DeselectAllObjects(void);
 void d2_HighlightSelectedControl(int);
 void d2_StepTutorialStateMachine(void);
-void gm_ChangeBuildingRoom(int n, int v);
+void lc_ZimmerWechseln(int n, int v);
 
 /* ADDRESS: GOLD 0x0052d970 */
 /* ADDRESS: GOLDDE 0x0052d940 */
@@ -10985,7 +10985,7 @@ void sv_GameInterface(unsigned int flags)
 							query_result = (char*) gm_SetupEntityQuery(p);
 						}
 						if (d2_VisitedBuilding != 0 && query_result != 0 && query_result != sv_SelectedBuilding) {
-							gm_ChangeBuildingRoom(-1, *(unsigned short*) query_result);
+							lc_ZimmerWechseln(-1, *(unsigned short*) query_result);
 						}
 						else {
 							sv_SelectedBuilding = 0;

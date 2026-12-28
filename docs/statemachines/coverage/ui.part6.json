@@ -30,10 +30,10 @@
     "reason": "Draws and expires the labels."
   },
   {
-    "functions": ["d2_ResetBuildingUiSlots", "d2_RunMetalProduktionDialog"],
+    "functions": ["lc_InitSlotInfo", "d2_RunMetalProduktionDialog"],
     "verdict": "part-of",
     "machine": "ui-d2-produktion-stock-slot",
-    "reason": "Resets the 16 stock slots (d2_ResetBuildingUiSlots:46-59). The rest of the file was not ruled on."
+    "reason": "Resets the 16 stock slots (lc_InitSlotInfo:46-59). The rest of the file was not ruled on."
   },
   {
     "functions": ["d2_ResetTrainingRows"],

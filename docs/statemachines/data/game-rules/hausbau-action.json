@@ -106,7 +106,7 @@
       "init": 2,
       "min": 0,
       "max": 32,
-      "doc": "Vegetation objects that lc_CollectVegetationObjects finds on the lot and whose field +0x218 is not 1; each gets one clearing script. Objects with +0x218 equal to 1 are not counted."
+      "doc": "Vegetation objects that lc_GetBauplatzVegetationHelper finds on the lot and whose field +0x218 is not 1; each gets one clearing script. Objects with +0x218 equal to 1 are not counted."
     },
     {
       "name": "clearing",
@@ -497,7 +497,7 @@
         "gm_GetSeason",
         "d3_ApplySeasonTextureSet",
         "sv_SetBuildingFlags",
-        "d3_ReleaseUnusedSceneObjects",
+        "lc_ValidateBauplatzAll",
         "rd_ConnectBuildingToSupermap",
         "cm_RequestChangeBits",
         "cm_RequestChangeAttribute",

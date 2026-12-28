@@ -62,7 +62,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not running | enter |  | Owner check | The dialog starts and looks up the building's storage. | `good = -1`<br>`sent = 0`<br>`msgbox = 0`<br>`close_requested = 0` | `gm_ff_Objekt` | `0x0058d5f0` |
 | 1 | Owner check | automatic | `owner_blocked` | Rejected | The owner check failed, for example because the building is not under the player's control. |  | `sv_MeisterAktiv` | `0x0058d69d` |
-| 2 | Owner check | automatic |  | Dialog loop | The dialog opens with two or three raw material buttons, depending on the building level. |  | `he_StartHandlungSearch` `he_fn_Handlung` `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetForm` `d2_DrawPanelFrame` `io_Text` `d2_InitPlayerBar` `d2_ResetBuildingUiSlots` `d2_AddElementToWindow` `d2_SetControlText` `d2_SetElementEnabled` `d2_SetOverlayAnimation` | `0x0058d713` |
+| 2 | Owner check | automatic |  | Dialog loop | The dialog opens with two or three raw material buttons, depending on the building level. |  | `he_StartHandlungSearch` `he_fn_Handlung` `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetForm` `d2_DrawPanelFrame` `io_Text` `d2_InitPlayerBar` `lc_InitSlotInfo` `d2_AddElementToWindow` `d2_SetControlText` `d2_SetElementEnabled` `d2_SetOverlayAnimation` | `0x0058d713` |
 | 3 | Dialog loop | press-good-0 |  | Build order | The player orders a search for the first raw material. | `good = 0` |  | `0x0058da56` |
 | 4 | Dialog loop | press-good-1 |  | Build order | The player orders a search for the second raw material. | `good = 1` |  | `0x0058da56` |
 | 5 | Dialog loop | press-good-2 | `level_ge_2` | Build order | The player orders a search for the third raw material. | `good = 2` |  | `0x0058da56` |

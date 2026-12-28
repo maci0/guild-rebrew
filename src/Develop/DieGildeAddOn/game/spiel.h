@@ -378,7 +378,7 @@ void he_RunBuildingDamageEvent(char* u);
 void gm_UpdateAllTownSeasonPrices(void);
 void he_RunMeisterpruefungExam(char* u);
 void he_RunMeisterpruefungPrompt(char* u);
-int gm_IsGebaeudeOpen(unsigned char* p, int* lo, int* hi);
+int lc_BetriebOffen(unsigned char* p, int* lo, int* hi);
 #endif
 
 #ifndef REBREW_SERVER

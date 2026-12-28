@@ -44,18 +44,18 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Hotspot loop | The player enters the confessional view. The status texts are cleared. |  | `d2_ClearStatusTextSlots` | `d2_RunBeichtstuhlMenu:6` |
-| 1 | Hotspot loop | click-beichte | `!ui_flag_200` | Confession dialog | The player clicks the confessional as a visitor. The confession dialog opens. |  | `d2_OpenBeichteDialog` | `d2_RunBeichtstuhlMenu:11` |
-| 2 | Confession dialog | dialog-closed |  | Hotspot loop | The confession dialog closed. The room becomes clickable again. |  |  | `d2_RunBeichtstuhlMenu:12` |
-| 3 | Hotspot loop | frame | `!frame_loop_alive` | Left | The frame loop ended, for example because the player left the room. The confessional view closes. |  |  | `d2_RunBeichtstuhlMenu:7` |
+| 0 | Not running | enter |  | Hotspot loop | The player enters the confessional view. The status texts are cleared. |  | `d2_ClearStatusTextSlots` | `lc_KircheBeichtstuhlraum:6` |
+| 1 | Hotspot loop | click-beichte | `!ui_flag_200` | Confession dialog | The player clicks the confessional as a visitor. The confession dialog opens. |  | `lc_KircheBeichte` | `lc_KircheBeichtstuhlraum:11` |
+| 2 | Confession dialog | dialog-closed |  | Hotspot loop | The confession dialog closed. The room becomes clickable again. |  |  | `lc_KircheBeichtstuhlraum:12` |
+| 3 | Hotspot loop | frame | `!frame_loop_alive` | Left | The frame loop ended, for example because the player left the room. The confessional view closes. |  |  | `lc_KircheBeichtstuhlraum:7` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `enter` | d2_RunBeichtstuhlMenu(building) | Another part of the game calls this function, which starts the dialog or menu. |
+| `enter` | lc_KircheBeichtstuhlraum(building) | Another part of the game calls this function, which starts the dialog or menu. |
 | `click-beichte` | contact_BEICHTE clicked | The player clicks the 3D hotspot of that name inside the room. |
-| `dialog-closed` | d2_OpenBeichteDialog returns | The nested dialog ended and control is back in this loop. |
+| `dialog-closed` | lc_KircheBeichte returns | The nested dialog ended and control is back in this loop. |
 | `frame` | Frame loop poll | One pass of the frame loop while the dialog or menu is on screen. |
 
 ## Variables
@@ -63,13 +63,13 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `ui_flag_200` | input | bool | 0 |  | d2_SelectedEntityUiFlags & 0x200. |
-| `frame_loop_alive` | input | bool | 1 |  | main_RunFrameLoop(d2_RunBeichtstuhlMenu, 0x67fff) returns nonzero. |
+| `frame_loop_alive` | input | bool | 1 |  | main_RunFrameLoop(lc_KircheBeichtstuhlraum, 0x67fff) returns nonzero. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunBeichtstuhlMenu` | C source | EXACT | GOLDTL `0x005ac250` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
+| `lc_KircheBeichtstuhlraum` | C source | EXACT | GOLDTL `0x005ac250` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 
 ## Sub-machines
 

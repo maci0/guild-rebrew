@@ -79,7 +79,7 @@ stateDiagram-v2
 | 3 | Level limit? | automatic |  | May build next level? | The normal case: the permission for the next level is checked. |  | `gm_GetBuildingTypeCategory` | `0x005c314c` |
 | 4 | May build next level? | automatic | `!can_build` | Refused: not allowed | The player may not build the next level yet. |  | `gm_CanBuildBuildingType` `sv_MessageBox` | `0x005c3182` |
 | 5 | May build next level? | automatic |  | Site fits? | The player is allowed to build the next level. |  |  | `0x005c318d` |
-| 6 | Site fits? | automatic | `!site_ok` | Refused: site not suitable | The building site does not suit the next building type. |  | `lc_GetGebaeudeBauplatz` `lc_GetBauplatzPrefix` `sv_MessageBox` | `0x005c3212` |
+| 6 | Site fits? | automatic | `!site_ok` | Refused: site not suitable | The building site does not suit the next building type. |  | `lc_GetGebaeudeBauplatz` `lc_GetGebaeudeBauklasse` `sv_MessageBox` | `0x005c3212` |
 | 7 | Site fits? | automatic |  | Who pays? | The plot fits, so the price is worked out and shown. |  | `gm_GetTypeProductValue` `io_sprintf` | `0x005c3302` |
 | 8 | Who pays? | automatic | `kind == 3 \|\| kind == 5` | Guild or treasury pays | Guild houses and public buildings are paid from their own funds. |  |  | `0x005c3348` |
 | 9 | Who pays? | automatic |  | Player pays | All other buildings are paid by the player. |  |  | `0x005c3364` |

@@ -1378,7 +1378,7 @@
   "size": 2335,
   "verdict": "twin",
   "twin": "GOLDTL 0x005944d0",
-  "function": "d2_RunProduktionDialog",
+  "function": "lc_HandleProduktion",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -1396,7 +1396,7 @@
   "size": 2827,
   "verdict": "twin",
   "twin": "GOLDTL 0x00595330",
-  "function": "d2_RenderProduktionStockRows",
+  "function": "lc_DrawProdSlotInfo",
   "reason": "Same calls and texts in the same order. Some code differs between the editions."
  },
  {
@@ -1567,7 +1567,7 @@
   "size": 620,
   "verdict": "twin",
   "twin": "GOLDTL 0x005abd60",
-  "function": "d2_ShowKircheTop5",
+  "function": "lc_KircheTop5",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -3263,7 +3263,7 @@
   "size": 2335,
   "verdict": "twin",
   "twin": "GOLD 0x0058be40",
-  "function": "d2_RunProduktionDialog",
+  "function": "lc_HandleProduktion",
   "reason": "Same size and same code; only absolute addresses and external call targets differ."
  },
  {
@@ -3281,7 +3281,7 @@
   "size": 2827,
   "verdict": "twin",
   "twin": "GOLD 0x0058ccf0",
-  "function": "d2_RenderProduktionStockRows",
+  "function": "lc_DrawProdSlotInfo",
   "reason": "Same size and same code; only absolute addresses and external call targets differ."
  },
  {

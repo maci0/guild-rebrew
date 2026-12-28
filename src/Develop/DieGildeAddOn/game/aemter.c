@@ -319,8 +319,8 @@ void d3_ComputeObjectYawToTarget(float* out, int obj);
 void cm_SendCopyEntityData(int packet);
 int d3_SelectUniverse(int, int);
 int d3r_World(char*, char*, int*);
-void lc_GetBauplatzPrefix(int, char*);
-int d3_CollectUnusedSceneObjects(char*, int*);
+void lc_GetGebaeudeBauklasse(int, char*);
+int lc_GetBauplatzObjects(char*, int*);
 int ai_SelectOfficeCandidate(int, unsigned short*, int*, int*);
 void amt_ResolveOfficeApplications(int, int, OFFICE_SLOT*);
 int gm_GetRangeStatId(int, int);
@@ -4344,8 +4344,8 @@ void amt_calc_zuenfte(unsigned int kind)
 #else
 				rowbase = (char*) &((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[row];
 #endif
-				lc_GetBauplatzPrefix(row, names);
-				n = d3_CollectUnusedSceneObjects(names, ids);
+				lc_GetGebaeudeBauklasse(row, names);
+				n = lc_GetBauplatzObjects(names, ids);
 				rec = (char*) ids[gm_RandomMod(n) & 0xffff];
 				i = 0;
 				while (rec == 0) {

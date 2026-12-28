@@ -3077,7 +3077,7 @@ instruction, and edition differences.
 ### [Building site vegetation visibility](machines/crafts/bauplatz-vegetation-visibility.md)
 
 - The state is recomputed on every call; the persistent part is the visible flag of each vegetation object in the scene.
-- lc_SetVegetationVisible shows object i when i is less than the detail byte or the detail byte is 2.
+- lc_SetBauplatzVegetationVisible shows object i when i is less than the detail byte or the detail byte is 2.
 
 ### [Command packet length by command id](machines/crafts/command-payload-size.md)
 
@@ -3467,7 +3467,7 @@ instruction, and edition differences.
 ### [Building interior room switch](machines/engine3d/d3-building-interior-room-switch.md)
 
 - The three checks are separate if statements, so one call can run more than one; the simulator takes the first.
-- d2_OpenContactEinkaufPanel runs for building types 0x1e, 0x1f, 0x20 and categories 0x1d and 0x1f (d3_UpdateBuildingInteriorState:40).
+- lc_HandleEinkauf runs for building types 0x1e, 0x1f, 0x20 and categories 0x1d and 0x1f (d3_UpdateBuildingInteriorState:40).
 - GOLD 0x005913a0 and GOLDDETL 0x0057f400 are RELOC twins.
 
 ### [Cached AGF model reference count](machines/engine3d/d3-cached-model-refcount.md)
@@ -4926,7 +4926,7 @@ instruction, and edition differences.
 
 - The scene load is also forced when the context byte is 0xff or the per context flag at VISIT_FLAGS is set.
 - VISIT_MSG, VISIT_FLAGS and VISIT_STRIDE differ per edition (GoldTL 0x7746d0, 0x1043695, 0x3dc; GOLDDETL 0x71d7ec, 0xfe8595, 0x3dc; GOLD 0x6f2314, 0xfd7f75, 0x3e0).
-- gm_ChangeBuildingRoom is called while the menu runs, by sv_GameInterface and by the ground plan (d2_UpdateBuildingGroundplan). It takes either a room type or the number of a state 2 room object, and leaves the menu by setting d2_DialogCloseRequested to the current frame loop depth.
+- lc_ZimmerWechseln is called while the menu runs, by sv_GameInterface and by the ground plan (d2_UpdateBuildingGroundplan). It takes either a room type or the number of a state 2 room object, and leaves the menu by setting d2_DialogCloseRequested to the current frame loop depth.
 - Called from d2_RunWorldHudLoop.
 
 ### [Gegenspionage action](machines/game-rules/gegenspionage-action.md)
@@ -5573,7 +5573,7 @@ instruction, and edition differences.
 
 - gs_RemoveStraftat lowers a positive count first. A nonzero count without force returns 2. Then a state other than 1 returns 1 unless the removal is forced and the state is not 0.
 - The state value of a new record is copied from the add request with the other 0x2d bytes. Every new record starts as active (1): the only sender, gm_TryRecordCrime (GOLDTL 0x004f4f60), writes 1 to request field +0x25 before cm_SendAddStraftat (gm_TryRecordCrime:71, GoldTL 0x004f50ce), and cm_SendAddStraftat has no other caller in GoldTL (0x004f50da). The sweep and the pardon functions treat 1 as active.
-- Forced removals: gs_ClearTargetStraftaten (pardons: gm_HandleAbbitte, am_ExecAblassKaufen, d2_RunAblassDialog, d2_OpenBeichteDialog) erases up to a given number of active crimes of one culprit. gs_ClearStraftatenByIds erases the crimes tried in cut_RunProzess. gs_RemoveEntityStraftaten erases every crime found by gm_FindStraftatId for one key. The first two tell up to 8 other players who held evidence that it expired.
+- Forced removals: gs_ClearTargetStraftaten (pardons: gm_HandleAbbitte, am_ExecAblassKaufen, lc_KircheAblass, lc_KircheBeichte) erases up to a given number of active crimes of one culprit. gs_ClearStraftatenByIds erases the crimes tried in cut_RunProzess. gs_RemoveEntityStraftaten erases every crime found by gm_FindStraftatId for one key. The first two tell up to 8 other players who held evidence that it expired.
 - cm_ExKillStraftat maps the result: 0 sets the output byte to 1 and returns 0; 1, 2 and 3 are returned unchanged.
 - cm_PruneCompletedStraftaten waits for the last command after every 32 removals.
 - gs_CollectStraftatenByState(state, out) lists up to 32 record indexes with a given state. cut_RunProzess uses it with the action id to get the crimes of a trial.
@@ -6249,7 +6249,7 @@ instruction, and edition differences.
 ### [Ablass (indulgence) dialog](machines/ui/ui-d2-ablass-dialog.md)
 
 - foreign_owner only changes which credit moves are sent. It is listed for the reader and has no guard.
-- Price: severity * factor * wealth * 0.005, then a tenth of that clamped to 3200..320000. factor is 1.5 in the player's own church, else (200 - favor) * 0.01 (d2_RunAblassDialog:20-37).
+- Price: severity * factor * wealth * 0.005, then a tenth of that clamped to 3200..320000. factor is 1.5 in the player's own church, else (200 - favor) * 0.01 (lc_KircheAblass:20-37).
 
 ### [Action popup focus](machines/ui/ui-d2-action-popup-focus.md)
 
@@ -6398,7 +6398,7 @@ instruction, and edition differences.
 
 ### [Brauerei contact menu](machines/ui/ui-d2-brauen-menu.md)
 
-- d2_OpenContactEinkaufPanel runs every frame before the click test (d2_RunBrauenMenu:31).
+- lc_HandleEinkauf runs every frame before the click test (d2_RunBrauenMenu:31).
 - A contact never registered keeps handle 0, so a click cannot match it. The handles are locals kept across frames, so a contact registered once stays clickable for the rest of the loop even if its mask clears; the guards model only the current flags.
 
 ### [Breakout attempt of the captive player](machines/ui/ui-d2-thief-rescue-attempt.md)
@@ -6421,7 +6421,7 @@ instruction, and edition differences.
 
 - The C body has 585 bytes in GOLDTL and GOLDDETL. Branch order and the writes to 0x7e2700 (flag), 0x774654 (close counter) and 0x7746cc (selected room) were read from the GOLDTL listing.
 - GOLDDETL (0x0050fbe0) has no test of main_LoopFlags & 0x10000: its listing goes from the pending flag test at 0x0050fbef straight to the local player slot load at 0x0050fbf5, where GOLDTL tests the flag at 0x00526935. In GOLDDETL an entry request is therefore also accepted during a cutscene frame mask.
-- Code in other slices also clears the flag: gm_RunGebaeudeVisit, gm_IsGebaeudeOpen, sv_HandleObjects, cut_UpdateCutscenes, d3_UpdateBuildingInteriorState, d2_RunKanoneUI and d2_RunRoundSummaryDialog.
+- Code in other slices also clears the flag: gm_RunGebaeudeVisit, lc_BetriebOffen, sv_HandleObjects, cut_UpdateCutscenes, d3_UpdateBuildingInteriorState, d2_RunKanoneUI and d2_RunRoundSummaryDialog.
 - d2_HandleEntityChooser is one caller: it picks a building on the city map and requests the entry (machine ui-d2-entity-chooser).
 
 ### [Building floor plan widget](machines/ui/ui-d2-building-groundplan.md)
@@ -6539,7 +6539,7 @@ instruction, and edition differences.
 ### [Church sermon dialog](machines/ui/ui-d2-church-sermon-dialog.md)
 
 - A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
-- The refresh has no branch for a prepared object without a target (d2_RunChurchSermonDialog:93-104), so state 2 is not left by the refresh when the target fields are cleared elsewhere; the withdraw click sets state 1 itself.
+- The refresh has no branch for a prepared object without a target (lc_KirchePredigtInit:93-104), so state 2 is not left by the refresh when the target fields are cleared elsewhere; the withdraw click sets state 1 itself.
 - A redraw flag rebuilds the two text windows after each state change or refresh.
 - GOLD uses an absolute form address and other helper names. Loop flags 0x677c7.
 
@@ -7191,7 +7191,7 @@ instruction, and edition differences.
 
 ### [Kirche menu loop](machines/ui/ui-d2-kirche-menu.md)
 
-- The click dispatch at d2_RunKircheMenu:38 only tests e+0x27 against gm_LocalPlayerSlot, while registration at d2_RunKircheMenu:18 also needs e+0x27 != 0xffff. For an unowned church the handles keep their old values. The guards model the registered case.
+- The click dispatch at lc_KircheInnenraum:38 only tests e+0x27 against gm_LocalPlayerSlot, while registration at lc_KircheInnenraum:18 also needs e+0x27 != 0xffff. For an unowned church the handles keep their old values. The guards model the registered case.
 - Addresses: GOLD 0x005a3960, GOLDDE 0x005a3810, GOLDTL 0x005acc80 and GOLDDETL 0x00591790.
 
 ### [Kreditfreigabe dialog](machines/ui/ui-d2-kredit-freigabe-dialog.md)
@@ -7655,7 +7655,7 @@ instruction, and edition differences.
 ### [Player bar form for person pick dialogs](machines/ui/ui-d2-player-bar-form.md)
 
 - d2_InitPlayerBar: GOLD 0x00525260, GOLDDE 0x00525220, GOLDTL 0x0052a0c0 and GOLDDETL 0x005132d0. d2_RestoreHudAfterDialog: GOLD 0x00525480, GOLDDE 0x00525440, GOLDTL 0x0052a2d0 and GOLDDETL 0x005134e0.
-- d2_PlayerBarEntityFilterMode selects which workers of the building d2_UpdateBuildingWorkerSlots lists (GOLDTL 0x005299b7..0x00529a17, read natively). Mode 0 lists workers whose kind byte (entity +0x165) equals one of the two worker kinds of the building prototype (+0x22f, +0x230). Mode 1, passed by d2_ShowTrainingDialog and d2_RunWorkerTrainingDialog (GOLDTL 0x005c7a18), lists workers whose kind gm_MapEntityToCategorySlot maps to slot 10, 11 or 12 (kinds 19-20, 1-2, 15-16). Both modes skip workers whose byte +0x164 is set. d2_RunProduktionDialog passes mode 2 for buildings of prototype category 0x1e (GOLDTL 0x00594539); any mode other than 0 and 1 lists every worker of the building, with no kind or +0x164 test (0x005299e9). The other callers pass 0.
+- d2_PlayerBarEntityFilterMode selects which workers of the building d2_UpdateBuildingWorkerSlots lists (GOLDTL 0x005299b7..0x00529a17, read natively). Mode 0 lists workers whose kind byte (entity +0x165) equals one of the two worker kinds of the building prototype (+0x22f, +0x230). Mode 1, passed by d2_ShowTrainingDialog and d2_RunWorkerTrainingDialog (GOLDTL 0x005c7a18), lists workers whose kind gm_MapEntityToCategorySlot maps to slot 10, 11 or 12 (kinds 19-20, 1-2, 15-16). Both modes skip workers whose byte +0x164 is set. lc_HandleProduktion passes mode 2 for buildings of prototype category 0x1e (GOLDTL 0x00594539); any mode other than 0 and 1 lists every worker of the building, with no kind or +0x164 test (0x005299e9). The other callers pass 0.
 - The slots are filled by other code after the form exists; that code is not covered by this machine.
 
 ### [Player bar open](machines/ui/ui-d2-player-bar-open.md)
@@ -7769,8 +7769,8 @@ instruction, and edition differences.
 ### [Produktion stock row status icon](machines/ui/ui-d2-produktion-stock-row-icon.md)
 
 - GOLDTL native code agrees with the C body: the two action searches at 0x005957a6 to 0x00595810, the amount test at 0x005958e2, the opening hours test at 0x005958f4 to 0x00595933 (open hour <= hour < close hour), icon 0x4fc at 0x00595945, 0x50b at 0x00595954, 0x50c at 0x0059595f, the compare of the existing icon's resource id and its removal at 0x0059597d to 0x0059598c, the add at 0x005959ac, the progress writes at 0x005959c8 to 0x00595a2b and the no icon path at 0x00595812 to 0x00595856. Row layout, slot icons and texts of the function belong to other machines.
-- An action of another kind than 3 or 4 would add an icon with resource id 0 (d2_RenderProduktionStockRows:181). The two searches only return types 4 and 3, so this is not modeled.
-- Progress: type 4 uses 1 - f_b4 / f_b8, type 3 uses 1 - f_b0 / f_b4 (d2_RenderProduktionStockRows:204-211).
+- An action of another kind than 3 or 4 would add an icon with resource id 0 (lc_DrawProdSlotInfo:181). The two searches only return types 4 and 3, so this is not modeled.
+- Progress: type 4 uses 1 - f_b4 / f_b8, type 3 uses 1 - f_b0 / f_b4 (lc_DrawProdSlotInfo:204-211).
 - The slot states of the same list are documented by another machine (ui-d2-produktion-stock-slot).
 
 ### [Profession select dialog](machines/ui/ui-d2-profession-select-dialog.md)
@@ -8190,7 +8190,7 @@ instruction, and edition differences.
 ### [Steinmetz (stonemason) menu](machines/ui/ui-d2-steinmetz-menu.md)
 
 - The locals holding hotspot handles start at 0 and keep the last registered handle. A click only matches a handle registered in this or an earlier frame, so the guards here use the flag test of the registering frame.
-- d2_OpenContactEinkaufPanel(e) runs at the top of every frame.
+- lc_HandleEinkauf(e) runs at the top of every frame.
 
 ### [Stop number on the trade route map](machines/ui/ui-d2-trade-route-stop-number.md)
 
@@ -8325,7 +8325,7 @@ instruction, and edition differences.
 ### [Tischlerei (joinery) interior HUD](machines/ui/ui-d2-tischlerei-interior-hud.md)
 
 - The locals holding hotspot handles start at 0 and keep the last registered handle. A click only matches a handle registered in this or an earlier frame, so the guards here use the flag test of the registering frame.
-- d2_OpenContactEinkaufPanel(e) runs every frame after the hotspots are registered.
+- lc_HandleEinkauf(e) runs every frame after the hotspots are registered.
 
 ### [Title award popup](machines/ui/ui-d2-title-award-popup.md)
 
@@ -8466,7 +8466,7 @@ instruction, and edition differences.
 ### [Tutorial Schmiede (smithy) HUD](machines/ui/ui-d2-tutorial-schmiede-hud.md)
 
 - d2_ClearStatusTextSlots runs again after the loop ends (d2_RunTutorialSchmiedeHud:77).
-- d2_OpenContactEinkaufPanel(e) runs at the end of every frame.
+- lc_HandleEinkauf(e) runs at the end of every frame.
 
 ### [Tutorial step input dispatch](machines/ui/ui-d2-tutorial-input-dispatch.md)
 
@@ -8516,7 +8516,7 @@ instruction, and edition differences.
 ### [Ware lane header of the stock grid](machines/ui/ui-d2-produktion-ware-lane-header.md)
 
 - The input lane pass in d2_DrawProduktionSlotGrid and d2_LayoutProduktionSlotGrid uses a row pitch of resource height + 0x23 and + 0x16; d2_RefreshWorkshopInventoryGrids uses + 0x16 and places the output lanes 0xb6 pixels lower.
-- d2_ResetBuildingUiSlots sets the shown count of output lanes to 0 and of input lanes to -1, so a new output header with a wanted count of 0 keeps image 0x743 while an input header is re-imaged to 0x741.
+- lc_InitSlotInfo sets the shown count of output lanes to 0 and of input lanes to -1, so a new output header with a wanted count of 0 keeps image 0x743 while an input header is re-imaged to 0x741.
 - The reset only overwrites the header id; destroying the old element is left to the form teardown. That the form teardown destroys it was not traced.
 - The tile placement after the lane pass walks the 16 stock tiles lane by lane, skipping lanes with fewer than one slot (d2_DrawProduktionSlotGrid:74).
 
@@ -8573,7 +8573,7 @@ instruction, and edition differences.
 
 ### [Wirtshaus (tavern) contact menu](machines/ui/ui-d2-wirtshaus-contact-menu.md)
 
-- d2_OpenContactEinkaufPanel(target) runs at the top of every frame.
+- lc_HandleEinkauf(target) runs at the top of every frame.
 
 ### [Wirtshaus (tavern) table menu](machines/ui/ui-d2-wirtshaus-table-menu.md)
 

@@ -83,7 +83,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | any state | frame | `cooldown && edge == 0` | same state | The cursor is back inside the screen after a view change, which re-arms the edges. Without this the view would keep stepping while the cursor rests on an edge. | `cooldown = 0` |  | `0x0052af01` |
 | 1 | any state | frame | `cooldown` | same state | The cursor is still on an edge after a view change. Nothing happens until it has been moved back in. |  |  | `0x0052aea7` |
-| 2 | any state | reset |  | Main view | Entering a building or changing room starts from the room's main view again. |  |  | `gm_ChangeBuildingRoom:25` |
+| 2 | any state | reset |  | Main view | Entering a building or changing room starts from the room's main view again. |  |  | `lc_ZimmerWechseln:25` |
 | 3 | Main view | frame | `edge == 1 && has_left` | Left view | The cursor touched the left edge and the scene defines a view on that side: the camera glides to it over d3_CameraAnimDuration. | `cooldown = 1`<br>`moves++` | `d3a_DeleteObject` `d3t_SetObject` | `0x0052b214` |
 | 4 | Main view | frame | `edge == 1` | Left view | The scene has no view on that side (its stored position is all zero). The index has already been stepped, so the on-screen arrows change, but the camera stays put and the edge is not latched. |  |  | `0x0052af5a` |
 | 5 | Main view | frame | `edge == 2 && has_right` | Right view | The cursor touched the right edge and the scene has a view there: the camera glides to it over d3_CameraAnimDuration. | `cooldown = 1`<br>`moves++` | `d3a_DeleteObject` `d3t_SetObject` | `0x0052b214` |
@@ -127,7 +127,7 @@ stateDiagram-v2
 | Event | Label | Notes |
 | --- | --- | --- |
 | `frame` | d3_UpdateCameraAtScreenEdges() | Called every frame from the building interior UI and the battle loops. |
-| `reset` | Indices reset | gm_ChangeBuildingRoom, gm_RunGebaeudeVisit, d2_EnterGebaeudeInterior, d2_EnterObjektInterior and sv_GameInterface write 0 to both indices. |
+| `reset` | Indices reset | lc_ZimmerWechseln, gm_RunGebaeudeVisit, d2_EnterGebaeudeInterior, d2_EnterObjektInterior and sv_GameInterface write 0 to both indices. |
 
 ## Variables
 
@@ -146,7 +146,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `d3_UpdateCameraAtScreenEdges` | native disassembly | EXACT | GOLDTL `0x0052ae80` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
-| `gm_ChangeBuildingRoom` | C source | EXACT |  | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
+| `lc_ZimmerWechseln` | C source | EXACT |  | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 
 ## Notes
 

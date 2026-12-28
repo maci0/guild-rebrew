@@ -15,7 +15,7 @@
       "basis": "source"
     },
     {
-      "function": "gm_ChangeBuildingRoom",
+      "function": "lc_ZimmerWechseln",
       "module": "GOLDTL",
       "va": "0x005a7320",
       "basis": "source"
@@ -27,7 +27,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_CanEnterGebaeude(building) allows entry."
+      "doc": "lc_CheckOeffnungszeiten(building) allows entry."
     },
     {
       "name": "own_building",
@@ -112,7 +112,7 @@
       "id": "check",
       "label": "May the player enter?",
       "kind": "choice",
-      "doc": "Entry can be refused by gm_CanEnterGebaeude, for example for a closed building."
+      "doc": "Entry can be refused by lc_CheckOeffnungszeiten, for example for a closed building."
     },
     {
       "id": "loop",
@@ -228,11 +228,11 @@
       "to": "tick",
       "event": "menu-returns",
       "calls": [
-        "gm_ChangeBuildingRoom",
+        "lc_ZimmerWechseln",
         "evt_ExitScript",
         "d3_CleanupBuildingScene"
       ],
-      "doc": "The player went to another room: gm_ChangeBuildingRoom stored the new room type in building +0x29, closed the menu and played the RaumWechseln sound; then room scripts are stopped and the scene is cleaned up.",
+      "doc": "The player went to another room: lc_ZimmerWechseln stored the new room type in building +0x29, closed the menu and played the RaumWechseln sound; then room scripts are stopped and the scene is cleaned up.",
       "src": "gm_RunGebaeudeVisit:274"
     },
     {
@@ -266,7 +266,7 @@
   "notes": [
     "The scene load is also forced when the context byte is 0xff or the per context flag at VISIT_FLAGS is set.",
     "VISIT_MSG, VISIT_FLAGS and VISIT_STRIDE differ per edition (GoldTL 0x7746d0, 0x1043695, 0x3dc; GOLDDETL 0x71d7ec, 0xfe8595, 0x3dc; GOLD 0x6f2314, 0xfd7f75, 0x3e0).",
-    "gm_ChangeBuildingRoom is called while the menu runs, by sv_GameInterface and by the ground plan (d2_UpdateBuildingGroundplan). It takes either a room type or the number of a state 2 room object, and leaves the menu by setting d2_DialogCloseRequested to the current frame loop depth.",
+    "lc_ZimmerWechseln is called while the menu runs, by sv_GameInterface and by the ground plan (d2_UpdateBuildingGroundplan). It takes either a room type or the number of a state 2 room object, and leaves the menu by setting d2_DialogCloseRequested to the current frame loop depth.",
     "Called from d2_RunWorldHudLoop."
   ]
 }

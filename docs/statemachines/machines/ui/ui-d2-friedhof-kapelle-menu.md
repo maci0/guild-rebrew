@@ -21,7 +21,7 @@ stateDiagram-v2
     direction LR
     state "Not running" as s0
     state "Menu loop" as s1
-    state "d2_RunProduktionDialog" as s2
+    state "lc_HandleProduktion" as s2
     state "d2_OpenTransportPanel" as s3
     state "d2_OpenMeisterbriefDialog" as s4
     state "d2_RunPersonalbuchDialog" as s5
@@ -49,7 +49,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Not running |  | initial | The function has not been called yet, so nothing of it is on screen. |  |
 | Menu loop |  | normal | Each frame registers the contact texts, then tests sv_ClickedObjekt. |  |
-| d2_RunProduktionDialog |  | normal | Nested call. The menu loop resumes when it returns. |  |
+| lc_HandleProduktion |  | normal | Nested call. The menu loop resumes when it returns. |  |
 | d2_OpenTransportPanel |  | normal | Nested call. The menu loop resumes when it returns. |  |
 | d2_OpenMeisterbriefDialog |  | normal | Nested call. The menu loop resumes when it returns. |  |
 | d2_RunPersonalbuchDialog |  | normal | Nested call. The menu loop resumes when it returns. |  |
@@ -61,12 +61,12 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not running | open |  | Menu loop | The game calls the function, which starts this dialog. |  | `d2_ClearStatusTextSlots` | `d2_RunFriedhofKapelleMenu:15` |
-| 1 | Menu loop | click-produktion | `ui_flags & 0x200` | d2_RunProduktionDialog | The player clicks this contact in the room and its dialog opens. |  | `d2_RunProduktionDialog` | `d2_RunFriedhofKapelleMenu:35` |
+| 1 | Menu loop | click-produktion | `ui_flags & 0x200` | lc_HandleProduktion | The player clicks this contact in the room and its dialog opens. |  | `lc_HandleProduktion` | `d2_RunFriedhofKapelleMenu:35` |
 | 2 | Menu loop | click-transport | `ui_flags & 0x200` | d2_OpenTransportPanel | The player clicks this contact in the room and its dialog opens. |  | `d2_OpenTransportPanel` | `d2_RunFriedhofKapelleMenu:38` |
 | 3 | Menu loop | click-meisterbrief | `ui_flags & 0x200` | d2_OpenMeisterbriefDialog | The player clicks this contact in the room and its dialog opens. |  | `d2_OpenMeisterbriefDialog` | `d2_RunFriedhofKapelleMenu:41` |
 | 4 | Menu loop | click-gehilfenbuch | `ui_flags & 0x200` | d2_RunPersonalbuchDialog | The player clicks this contact in the room and its dialog opens. |  | `d2_RunPersonalbuchDialog` | `d2_RunFriedhofKapelleMenu:44` |
 | 5 | Menu loop | click-lager | `ui_flags & 0x200` | d2_ShowLagerOptions | The player clicks this contact in the room and its dialog opens. |  | `d2_ShowLagerOptions` | `d2_RunFriedhofKapelleMenu:47` |
-| 6 | d2_RunProduktionDialog | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunFriedhofKapelleMenu:15` |
+| 6 | lc_HandleProduktion | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunFriedhofKapelleMenu:15` |
 | 7 | d2_OpenTransportPanel | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunFriedhofKapelleMenu:15` |
 | 8 | d2_OpenMeisterbriefDialog | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunFriedhofKapelleMenu:15` |
 | 9 | d2_RunPersonalbuchDialog | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunFriedhofKapelleMenu:15` |

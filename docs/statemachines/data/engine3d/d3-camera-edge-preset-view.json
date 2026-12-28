@@ -14,7 +14,7 @@
       "basis": "native"
     },
     {
-      "function": "gm_ChangeBuildingRoom",
+      "function": "lc_ZimmerWechseln",
       "module": "GOLDTL",
       "basis": "source"
     }
@@ -88,7 +88,7 @@
     {
       "id": "reset",
       "label": "Indices reset",
-      "doc": "gm_ChangeBuildingRoom, gm_RunGebaeudeVisit, d2_EnterGebaeudeInterior, d2_EnterObjektInterior and sv_GameInterface write 0 to both indices."
+      "doc": "lc_ZimmerWechseln, gm_RunGebaeudeVisit, d2_EnterGebaeudeInterior, d2_EnterObjektInterior and sv_GameInterface write 0 to both indices."
     }
   ],
   "initial": "center",
@@ -149,7 +149,7 @@
       "to": "center",
       "event": "reset",
       "doc": "Entering a building or changing room starts from the room's main view again.",
-      "src": "gm_ChangeBuildingRoom:25"
+      "src": "lc_ZimmerWechseln:25"
     },
     {
       "from": "center",

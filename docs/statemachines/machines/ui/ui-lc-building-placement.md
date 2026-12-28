@@ -84,9 +84,9 @@ stateDiagram-v2
 | 1 | Duplicate check | automatic | `!owns_same_type2 \|\| confirm_dup` | Find variants | No duplicate, or the player wants a second one anyway. |  |  | `0x0059898c` |
 | 2 | Find variants | automatic | `groups == 0` | Model missing | Neither the base model file nor the first lettered variant (_A) exists. A missing base file alone does not stop the search (0x00598ac7). |  | `vfs_TFindFileName` `err_Inform` | `0x00598afd` |
 | 3 | Find variants | automatic | `groups > 0` | Collect sites | The variant paths are stored and the result variant is chosen. |  | `vfs_TFindFileName` `gm_RandomMod` | `0x00598b36` |
-| 4 | Collect sites | automatic | `!prefix_ok` | Cancelled | The building type has no construction site kind; the function returns 0 without a message. |  | `lc_GetBauplatzPrefix` | `0x00598b94` |
-| 5 | Collect sites | automatic | `prefix_ok && sites <= 0` | No free site | Every site of this kind is taken, so the player is told there is no room. |  | `d3_CollectUnusedSceneObjects` `sv_MessageBox` | `0x00598be3` |
-| 6 | Collect sites | automatic | `prefix_ok && sites > 0` | Load ghost | Pennants appear over all free sites and the site list is handed to the city map through d2_CityScrollMapObjects. |  | `d3_CollectUnusedSceneObjects` `d3r_World` `d3_LoadObjectGroup` `d3_ChangeObjectTransparency` `d3t_HighlightObjectTreeColored` `d3t_StartAnimation` | `0x00598be9` |
+| 4 | Collect sites | automatic | `!prefix_ok` | Cancelled | The building type has no construction site kind; the function returns 0 without a message. |  | `lc_GetGebaeudeBauklasse` | `0x00598b94` |
+| 5 | Collect sites | automatic | `prefix_ok && sites <= 0` | No free site | Every site of this kind is taken, so the player is told there is no room. |  | `lc_GetBauplatzObjects` `sv_MessageBox` | `0x00598be3` |
+| 6 | Collect sites | automatic | `prefix_ok && sites > 0` | Load ghost | Pennants appear over all free sites and the site list is handed to the city map through d2_CityScrollMapObjects. |  | `lc_GetBauplatzObjects` `d3r_World` `d3_LoadObjectGroup` `d3_ChangeObjectTransparency` `d3t_HighlightObjectTreeColored` `d3t_StartAnimation` | `0x00598be9` |
 | 7 | Load ghost | automatic | `!load_ok` | Model missing | The chosen variant model fails to load; the pennants are removed. |  | `err_Inform` `d3_KillObject` | `0x00598dc0` |
 | 8 | Load ghost | automatic | `load_ok` | City scroll map | The ghost appears and the first frame goes straight to the city map because of the preset scancode. | `colour = near_site ? 1 : 2` | `d3l_Calc` `io_ClearInputButtonFlags` `gm_RandomMod` `d3_LoadObjectGroup` `d3t_DropObject` `d3_FindNearestSceneObject` `d3t_HighlightObjectTreeColored` `d3_ComputeObjectWorldBounds` | `0x00598ee5` |
 | 9 | City scroll map | automatic | `map_pick` | Placing ghost | The camera flies to the site picked on the map and the ghost is set down there. | `first_map = 0` | `d2_RunCityScrollMapDialog` `d3_AnimateCameraToObject` `d3_SetObjectGroundPosition` | `0x00598f2a` |
@@ -119,8 +119,8 @@ stateDiagram-v2
 | `owns_same_type2` | input | bool | 0 |  | The building type has prototype class 2 and the local player already owns a building of this type. |
 | `confirm_dup` | input | bool | 1 |  | The player answers yes to text 0x17f2, which warns about building a second one of this type. |
 | `groups` | input | int | 2 | 0..128 | Number of 3D variant files gebaeude/*gb_<NAME>.ogr, then gebaeude/*gb_<NAME>_A.ogr, _B and so on, that resolve in the file system; the search stops at the first missing lettered file. |
-| `prefix_ok` | input | bool | 1 |  | lc_GetBauplatzPrefix knows the construction site object prefix for this building type. |
-| `sites` | input | int | 3 | 0.. | Unused construction site objects with that prefix in the scene, as collected by d3_CollectUnusedSceneObjects; each gets a BAU_WIMPEL pennant. |
+| `prefix_ok` | input | bool | 1 |  | lc_GetGebaeudeBauklasse knows the construction site object prefix for this building type. |
+| `sites` | input | int | 3 | 0.. | Unused construction site objects with that prefix in the scene, as collected by lc_GetBauplatzObjects; each gets a BAU_WIMPEL pennant. |
 | `load_ok` | input | bool | 1 |  | The randomly picked variant model loads (d3_LoadObjectGroup returns an object). |
 | `map_pick` | input | bool | 1 |  | The player clicks a site in the city scroll map dialog instead of closing it. |
 | `near_site` | input | bool | 1 |  | d3_FindNearestSceneObject finds a free site close to the ghost's position this frame. |

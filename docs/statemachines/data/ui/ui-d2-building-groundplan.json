@@ -144,7 +144,7 @@
       "calls": [
         "d2_DispatchTutorialEvent",
         "gm_GetEntityUiFlags",
-        "gm_ChangeBuildingRoom",
+        "lc_ZimmerWechseln",
         "d2_EnterBuildingObjekt"
       ],
       "doc": "The player clicked another room that may be entered: in a visited building the room is changed, in an own interior the room object is entered.",

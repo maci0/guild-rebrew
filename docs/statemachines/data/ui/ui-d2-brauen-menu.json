@@ -96,7 +96,7 @@
     },
     {
       "id": "in-produktion",
-      "label": "d2_RunProduktionDialog",
+      "label": "lc_HandleProduktion",
       "doc": "Nested call. The menu loop resumes when it returns."
     },
     {
@@ -161,7 +161,7 @@
       "event": "click-produktion",
       "guard": "ui_flags & 0x200",
       "calls": [
-        "d2_RunProduktionDialog"
+        "lc_HandleProduktion"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
       "src": "d2_RunBrauenMenu:43"
@@ -221,7 +221,7 @@
     }
   ],
   "notes": [
-    "d2_OpenContactEinkaufPanel runs every frame before the click test (d2_RunBrauenMenu:31).",
+    "lc_HandleEinkauf runs every frame before the click test (d2_RunBrauenMenu:31).",
     "A contact never registered keeps handle 0, so a click cannot match it. The handles are locals kept across frames, so a contact registered once stays clickable for the rest of the loop even if its mask clears; the guards model only the current flags."
   ]
 }

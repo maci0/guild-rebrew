@@ -138,7 +138,7 @@ extern int d2_SelectedEntityUiFlags;
 extern int sv_ClickedObjekt;
 int RegisterStatusText(char*, int, int);
 void d2_ShowLagerOptions(unsigned char* buildingRecord, int ownerEntityId);
-unsigned int d2_RunProduktionDialog();
+unsigned int lc_HandleProduktion();
 void d2_OpenTransportPanel(char*);
 void d2_ShowPersonalbuch(char*, char*);
 void d2_OpenMeisterbriefDialog(char*);
@@ -370,7 +370,7 @@ void d2_RunSchneiderMenu(char* obj, int arg)
 				d2_ShowLagerOptions(obj, *(int*) (obj + 0x5d));
 			}
 			else if (sv_ClickedObjekt == info) {
-				d2_RunProduktionDialog(obj);
+				lc_HandleProduktion(obj);
 			}
 			else if (sv_ClickedObjekt == family) {
 				d2_OpenTransportPanel(obj);
@@ -388,7 +388,7 @@ void d2_RunSchneiderMenu(char* obj, int arg)
 				((void (*)(char*, int)) d2_SelectPlauschTarget)(obj, arg);
 			}
 		}
-		d2_OpenContactEinkaufPanel(obj);
+		lc_HandleEinkauf(obj);
 	}
 	d2_ClearStatusTextSlots();
 }
@@ -1275,7 +1275,7 @@ void d2_RunZigeunerInteriorHud(int a)
 					d2_OpenTransportPanel((char*) a);
 				}
 				else if (sv_ClickedObjekt == prod) {
-					d2_RunProduktionDialog(a);
+					lc_HandleProduktion(a);
 				}
 				else if (sv_ClickedObjekt == lager) {
 					d2_ShowLagerOptions((unsigned char*) a, 0);

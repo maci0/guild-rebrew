@@ -8,7 +8,7 @@
   "summary": "Modal confession dialog in the church. With open Straftaten (crimes) the player picks a penance amount and confirms, which costs action points, clears crimes and closes. Without crimes only a text is shown until right click.",
   "sources": [
     {
-      "function": "d2_OpenBeichteDialog",
+      "function": "lc_KircheBeichte",
       "module": "GOLDTL",
       "va": "0x005abfd0",
       "status": "RELOC",
@@ -56,7 +56,7 @@
   "events": [
     {
       "id": "enter",
-      "label": "d2_OpenBeichteDialog(building)",
+      "label": "lc_KircheBeichte(building)",
       "doc": "Another part of the game calls this function, which starts the dialog or menu."
     },
     {
@@ -111,14 +111,14 @@
       "to": "check",
       "event": "enter",
       "doc": "The player clicks a church's confessional. Before drawing anything the game checks the church owner and the player's crime count.",
-      "src": "d2_OpenBeichteDialog:16"
+      "src": "lc_KircheBeichte:16"
     },
     {
       "from": "check",
       "to": "closed",
       "guard": "!has_owner",
       "doc": "The church has no owner, so nobody can hear the confession and no dialog appears.",
-      "src": "d2_OpenBeichteDialog:16"
+      "src": "lc_KircheBeichte:16"
     },
     {
       "from": "check",
@@ -129,13 +129,13 @@
         "d2_GetWindowListItem"
       ],
       "doc": "The player has open crimes. The dialog appears with a penance slider plus confess and cancel buttons.",
-      "src": "d2_OpenBeichteDialog:29"
+      "src": "lc_KircheBeichte:29"
     },
     {
       "from": "check",
       "to": "open-clean",
       "doc": "The player has no crimes. The dialog only says there is nothing to confess.",
-      "src": "d2_OpenBeichteDialog:37"
+      "src": "lc_KircheBeichte:37"
     },
     {
       "from": "open-penance",
@@ -155,7 +155,7 @@
         "sv_MessageBox"
       ],
       "doc": "The player confesses and passes the action blocker check for the chosen penance. Action points are spent, half the penance value in crimes is cleared, and a foreign church owner gains 1 action point and is notified.",
-      "src": "d2_OpenBeichteDialog:45"
+      "src": "lc_KircheBeichte:45"
     },
     {
       "from": "open-penance",
@@ -166,7 +166,7 @@
         "sv_CompareSpielerAps"
       ],
       "doc": "The player has fewer action points (+0x194) than the chosen penance. sv_CompareSpielerAps shows message 0x74 and the dialog stays open; nothing is spent or cleared.",
-      "src": "d2_OpenBeichteDialog:50"
+      "src": "lc_KircheBeichte:50"
     },
     {
       "from": "open-penance",
@@ -176,7 +176,7 @@
         "close_requested = 1"
       ],
       "doc": "The player presses the cancel button. Nothing is ordered and the dialog closes at the end of this frame.",
-      "src": "d2_OpenBeichteDialog:76"
+      "src": "lc_KircheBeichte:76"
     },
     {
       "from": "open-penance",
@@ -186,7 +186,7 @@
         "close_requested = 1"
       ],
       "doc": "The player right-clicks to dismiss the dialog. It closes at the end of this frame.",
-      "src": "d2_OpenBeichteDialog:41"
+      "src": "lc_KircheBeichte:41"
     },
     {
       "from": "open-clean",
@@ -196,7 +196,7 @@
         "close_requested = 1"
       ],
       "doc": "The player right-clicks to dismiss the dialog. It closes at the end of this frame.",
-      "src": "d2_OpenBeichteDialog:41"
+      "src": "lc_KircheBeichte:41"
     },
     {
       "from": "open-penance",
@@ -207,7 +207,7 @@
         "d2_DestroyForm"
       ],
       "doc": "The frame loop sees the close request. The dialog is removed and control returns to the caller.",
-      "src": "d2_OpenBeichteDialog:80"
+      "src": "lc_KircheBeichte:80"
     },
     {
       "from": "open-clean",
@@ -218,7 +218,7 @@
         "d2_DestroyForm"
       ],
       "doc": "The frame loop sees the close request. The dialog is removed and control returns to the caller.",
-      "src": "d2_OpenBeichteDialog:80"
+      "src": "lc_KircheBeichte:80"
     }
   ]
 }

@@ -58,7 +58,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not open | open |  | May open? | The owner opens the equipment view of a building. |  | `sv_MeisterAktiv` `gm_ff_Objekt` | `d2_RunEquipmentDialog:20` |
 | 1 | May open? | automatic | `owner_blocked \|\| !has_store` | Not opened | The owner is blocked, or there is no store and message txt_TextEntries[0x19de] says so. |  | `sv_MessageBox` | `d2_RunEquipmentDialog:29` |
-| 2 | May open? | automatic |  | Nothing selected | The dialog opens with header text 0x19db. |  | `d2_LoadForm` `d2_ResetTrainingRows` `d2_ResetBuildingUiSlots` `d2_CreateWindowScrollbar` | `d2_RunEquipmentDialog:33` |
+| 2 | May open? | automatic |  | Nothing selected | The dialog opens with header text 0x19db. |  | `d2_LoadForm` `d2_ResetTrainingRows` `lc_InitSlotInfo` `d2_CreateWindowScrollbar` | `d2_RunEquipmentDialog:33` |
 | 3 | Nothing selected | mark-item |  | Selection pending | The player ticks a weapon in the store or a worker's gear slot. The next click decides who gets it or where it goes. |  | `d2_SyncProduktionSlotGrid` `d2_UpdateTrainingRows` | `d2_RunEquipmentDialog:63` |
 | 4 | Selection pending | mark-item |  | Selection pending | The player ticks something else as well. |  | `d2_UpdateTrainingRows` | `d2_RunEquipmentDialog:184` |
 | 5 | Selection pending | click-worker | `!item_is_weapon` | Selection pending | The ticked item is not a weapon; message txt_TextEntries[0x19dd]. |  | `sv_MessageBox` | `d2_RunEquipmentDialog:116` |

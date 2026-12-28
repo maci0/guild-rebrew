@@ -72,6 +72,7 @@ Prefix witnesses in the current source tree:
 | `shp_` | Base `Units/d2/shapes/` names the shape converters, bank operations and blitters. Check bank offsets, call targets and renderer-specific ownership. [Assembly audit](handwritten-asm.md#gold-directdraw-rle-blitters) |
 | `gfx_` | Base `Units/d2/gfx.c` surface and bitmap routines. Gold cites the later `Units/d2.v1/GFX.C` path in `gfx_CreateSurface`. |
 | `d2_` | Base `Units/d2/d2.c` names the paintbox, buttons and markup renderer. Gold retains their call relationships in `Units/d2.v1/d2.c`. |
+| `lc_` | Base `F3/f3_locations.c` and `f3_locations2.c` name church dialogs, production UI, site callbacks and opening-hours checks. Match Gold form IDs, calls and callback operands in `windows/produktion.c`. Keep both renderer bodies of `lc_KircheTop5`. |
 | `ls_` | Base `F3/loadsave.c` names save dispatch and record readers. Match the stream fields and callers in Gold. Preserve the archive spelling `ls_memread`. |
 | `dd_`, `d3d_` | Base `Units/dd_vesa/dd_vesa.c` and Gold display setup, buffer locks and pixel conversions. Preserve attested exceptions such as `mDDEnumCallback`. Check the renderer before binding a shared name. |
 | `d3d_`, `can_mipmap` | Base `Units/d3/d3_d3d.c` names the DirectDraw device callbacks, texture routines and render-state setters. Match their COM calls and arguments in Gold. `can_mipmap` is the one-byte capability set from the mip filter and read by the texture loaders. |

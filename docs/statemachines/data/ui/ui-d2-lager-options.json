@@ -211,7 +211,7 @@
     "d2_DispatchTutorialInput",
     "d2_LoadForm",
     "d2_CreateButtonRow",
-    "d2_ResetBuildingUiSlots"
+    "lc_InitSlotInfo"
    ],
    "doc": "The storage dialog opens and the tutorial is told so (input 0x1d).",
    "src": "0x005be20b"

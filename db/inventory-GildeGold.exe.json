@@ -23949,12 +23949,12 @@
   {
     "va": 5815248,
     "size": 393,
-    "name": "fcn.0058bbd0"
+    "name": "lc_InitSlotInfo"
   },
   {
     "va": 5815648,
     "size": 2335,
-    "name": "d2_RunProduktionDialog"
+    "name": "lc_HandleProduktion"
   },
   {
     "va": 5817984,
@@ -23964,7 +23964,7 @@
   {
     "va": 5819408,
     "size": 2827,
-    "name": "d2_RenderProduktionStockRows"
+    "name": "lc_DrawProdSlotInfo"
   },
   {
     "va": 5822240,
@@ -24004,7 +24004,7 @@
   {
     "va": 5829904,
     "size": 264,
-    "name": "fcn.0058f510"
+    "name": "lc_HandleEinkauf"
   },
   {
     "va": 5830176,
@@ -24014,42 +24014,42 @@
   {
     "va": 5830208,
     "size": 96,
-    "name": "fcn.0058f640"
+    "name": "lc_GetGebaeudeBauklasse"
   },
   {
     "va": 5830304,
     "size": 250,
-    "name": "fcn.0058f6a0"
+    "name": "lc_GetBauplatzObjectsHelper"
   },
   {
     "va": 5830560,
     "size": 369,
-    "name": "fcn.0058f7a0"
+    "name": "lc_GetBauplatzObjects"
   },
   {
     "va": 5830944,
     "size": 86,
-    "name": "fcn.0058f920"
+    "name": "lc_GetBauplatzVegetationHelper"
   },
   {
     "va": 5831040,
     "size": 146,
-    "name": "fcn.0058f980"
+    "name": "lc_SetBauplatzVegetationVisible"
   },
   {
     "va": 5831200,
     "size": 320,
-    "name": "fcn.0058fa20"
+    "name": "lc_ValidateBauplatz"
   },
   {
     "va": 5831520,
     "size": 62,
-    "name": "fcn.0058fb60"
+    "name": "lc_ValidateBauplatzAll"
   },
   {
     "va": 5831584,
     "size": 148,
-    "name": "fcn.0058fba0"
+    "name": "lc_GetGebaeudeBauplatzHelper"
   },
   {
     "va": 5831744,
@@ -24717,17 +24717,17 @@
   {
     "va": 5890208,
     "size": 203,
-    "name": "fcn.0059e0a0"
+    "name": "lc_ZimmerWechseln"
   },
   {
     "va": 5890416,
     "size": 150,
-    "name": "fcn.0059e170"
+    "name": "lc_BetriebOffen"
   },
   {
     "va": 5890576,
     "size": 517,
-    "name": "fcn.0059e210"
+    "name": "lc_CheckOeffnungszeiten"
   },
   {
     "va": 5891104,
@@ -24842,52 +24842,52 @@
   {
     "va": 5905136,
     "size": 1141,
-    "name": "fcn.005a1af0"
+    "name": "lc_KircheSpenden"
   },
   {
     "va": 5906288,
     "size": 1063,
-    "name": "fcn.005a1f70"
+    "name": "lc_KircheAblass"
   },
   {
     "va": 5907360,
     "size": 1360,
-    "name": "fcn.005a23a0"
+    "name": "lc_KircheTaufe"
   },
   {
     "va": 5908720,
     "size": 620,
-    "name": "fcn.005a28f0"
+    "name": "lc_KircheTop5"
   },
   {
     "va": 5909344,
     "size": 625,
-    "name": "fcn.005a2b60"
+    "name": "lc_KircheBeichte"
   },
   {
     "va": 5909984,
     "size": 128,
-    "name": "fcn.005a2de0"
+    "name": "lc_KircheBeichtstuhlraum"
   },
   {
     "va": 5910112,
     "size": 2138,
-    "name": "fcn.005a2e60"
+    "name": "lc_KirchePredigtInit"
   },
   {
     "va": 5912256,
     "size": 330,
-    "name": "fcn.005a36c0"
+    "name": "lc_KircheScriptorium"
   },
   {
     "va": 5912592,
     "size": 412,
-    "name": "fcn.005a3810"
+    "name": "lc_KircheInnenraum"
   },
   {
     "va": 5913008,
     "size": 141,
-    "name": "fcn.005a39b0"
+    "name": "lc_KircheAltarRaum"
   },
   {
     "va": 5913152,

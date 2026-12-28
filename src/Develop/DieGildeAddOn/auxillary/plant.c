@@ -148,10 +148,10 @@ int d3_LoadObjectGroup(char* path, void* stream, char* parent);
 void d3_SetObjectPosition(void*, float*);
 void d3_SetObjectTreeVisible(void*, int);
 char* d3sm_Create(int* floor, int n, int mode);
-int lc_GetBauplatzPrefix(int key, char* out);
+int lc_GetGebaeudeBauklasse(int key, char* out);
 int d3r_World(char* object, char* pos, float* result);
 char d3_EnumObjectsUniverse(char* scene, char* node, unsigned int flags, char (*cb)(char*, char*), char* ctx);
-int d3_CollectUnusedSceneObjects(int, int*);
+int lc_GetBauplatzObjects(int, int*);
 void d3_ShowPflanzenMapEntries(D3_PFLANZEN_MAP_ENTRY* tab);
 #endif
 
@@ -863,7 +863,7 @@ int rd_ConnectBuildingToSupermap(int sceneObjectArg, int typeIdArg)
 		SUPERMAP->nodeKindB = 2;
 	}
 	rd_AddUnusedBauplatzToSupermap((int) &rd_SupermapState.rd_SupermapScenePtr);
-	if (lc_GetBauplatzPrefix(typeIdArg, ctx) == 0) {
+	if (lc_GetGebaeudeBauklasse(typeIdArg, ctx) == 0) {
 		d3sm_Destroy(SUPERMAP->map);
 		return 0;
 	}
@@ -1072,7 +1072,7 @@ void rd_AddUnusedBauplatzToSupermap(int ctx)
 	int i;
 
 	memset(list, 0, sizeof(list));
-	n = d3_CollectUnusedSceneObjects(0, list);
+	n = lc_GetBauplatzObjects(0, list);
 	if (n != 0) {
 		for (i = 0; i < n; i++) {
 			if (list[i] != 0) {

@@ -71,7 +71,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Outside |  | initial | The player is in the town view. No building interior is loaded for viewing. |  |
-| May the building be entered? |  | choice | The player wants to go inside and the game decides whether that is allowed. gm_CanEnterGebaeude decides, for example by ownership, opening state or legal status. |  |
+| May the building be entered? |  | choice | The player wants to go inside and the game decides whether that is allowed. lc_CheckOeffnungszeiten decides, for example by ownership, opening state or legal status. |  |
 | Entry refused |  | final | The building cannot be entered. The pending entry flag is cleared and nothing changes on screen. |  |
 | Save view and claim a scene slot |  | choice | The town camera is remembered, selections are cleared, footstep sounds switch to the indoor set and a scene context is assigned to the building. |  |
 | Load the interior scene |  | normal | The scene is not in memory. Two frames are drawn with overlays suppressed (mask 0x603c7), then the scene file is loaded. |  |
@@ -92,7 +92,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Outside | enter |  | May the building be entered? | The HUD loop asks to go inside a building. |  | `gm_CanEnterGebaeude` | `0x005a80e1` |
+| 0 | Outside | enter |  | May the building be entered? | The HUD loop asks to go inside a building. |  | `lc_CheckOeffnungszeiten` | `0x005a80e1` |
 | 1 | May the building be entered? | automatic | `!can_enter` | Entry refused | Entry is not allowed for this player right now. |  |  | `0x005a80e1` |
 | 2 | May the building be entered? | automatic |  | Save view and claim a scene slot | Entry is allowed. The base frame depth is raised so that dialogs opened inside count from here. |  | `sv_DeselectAllObjects` `sv_ClearObjectSelection` `init_AllocateGebaeudeSceneSlot` | `0x005a8118` |
 | 3 | Save view and claim a scene slot | automatic | `context == 0` | Pick the interior loop | Scene slot 0 means the building has no interior scene of its own. The interior loop runs over the current scene. This path skips the store of d2_InteriorBuilding (0x005a81f7), so the interior loop and the teardown get whatever d2_InteriorBuilding held before. |  |  | `0x005a819e` |
@@ -131,7 +131,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `can_enter` | input | bool | 1 |  | gm_CanEnterGebaeude(building) is nonzero. |
+| `can_enter` | input | bool | 1 |  | lc_CheckOeffnungszeiten(building) is nonzero. |
 | `context` | input | int | 1 |  | Scene context index from init_AllocateGebaeudeSceneSlot. 0 none, -1 not loaded. |
 | `slot_dirty` | input | bool | 0 |  | The context's reload flag is set. |
 | `building_type` | input | int | 32 |  | First byte of the building record. |

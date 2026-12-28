@@ -97,8 +97,8 @@
     },
     {
       "id": "in-prod",
-      "label": "In d2_RunProduktionDialog",
-      "doc": "The player is inside the screen opened by d2_RunProduktionDialog. The room HUD is suspended until that screen ends."
+      "label": "In lc_HandleProduktion",
+      "doc": "The player is inside the screen opened by lc_HandleProduktion. The room HUD is suspended until that screen ends."
     },
     {
       "id": "in-lager",
@@ -179,9 +179,9 @@
         "opened = 3"
       ],
       "calls": [
-        "d2_RunProduktionDialog"
+        "lc_HandleProduktion"
       ],
-      "doc": "The player clicked contact_PRODUKTION_ZIGEUNER while it is offered, so the game opens d2_RunProduktionDialog on top of the room view.",
+      "doc": "The player clicked contact_PRODUKTION_ZIGEUNER while it is offered, so the game opens lc_HandleProduktion on top of the room view.",
       "src": "d2_RunZigeunerInteriorHud:47"
     },
     {

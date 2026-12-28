@@ -62,7 +62,7 @@ stateDiagram-v2
 | 0 | Not running | call | `!has_scene` | Not running | No city scene is loaded, so no path is built. | `ret = 0` |  | `0x004bd4e0` |
 | 1 | Not running | call | `!map_ok` | Not running | The temporary path map could not be created, so no path is built. | `ret = 0` | `d3sm_Create` | `0x004bd502` |
 | 2 | Not running | call |  | Temporary map created | Node kinds default to 1 (PRUNK_WEG) and 2 (EINFACHER_WEG) when the texture names are missing. | `ret = 0`<br>`floor_dirty = 0` | `d3sm_Create` `rd_AddUnusedBauplatzToSupermap` | `0x004bd5ca` |
-| 3 | Temporary map created | next | `!prefix_ok` | Not running | The name prefix of the building plot is unknown, so no path is built. | `ret = 0` | `lc_GetBauplatzPrefix` `d3sm_Destroy` | `0x004bd5ef` |
+| 3 | Temporary map created | next | `!prefix_ok` | Not running | The name prefix of the building plot is unknown, so no path is built. | `ret = 0` | `lc_GetGebaeudeBauklasse` `d3sm_Destroy` | `0x004bd5ef` |
 | 4 | Temporary map created | next | `!plot_found \|\| !size_ok` | Not running | The plot object or its size was not found in the scene, so no path is built. | `ret = 0` | `d3_EnumObjectsUniverse` `rd_GetBKSize` `d3sm_Destroy` | `0x004bd685` |
 | 5 | Temporary map created | next |  | Plot object and size known | The plot was found and its corners are projected onto the city map. |  | `d3r_WorldMember` `d3_EnumObjectsUniverse` `rd_GetBKSize` `rd_ProjectWorldToSupermap` | `0x004bd6d6` |
 | 6 | Plot object and size known | next | `!path_a_ok` | Not running | No path leads from the first corner to the streets, so the building stays unconnected. | `ret = 0` | `ai_FindPathFromNearestWalkable` `d3sm_Destroy` | `0x004bd74a` |
@@ -88,7 +88,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `has_scene` | input | bool | 1 |  | rd_SupermapSceneSource is not null. |
 | `map_ok` | input | bool | 1 |  | d3sm_Create returned a map. |
-| `prefix_ok` | input | bool | 1 |  | lc_GetBauplatzPrefix knows the building type. |
+| `prefix_ok` | input | bool | 1 |  | lc_GetGebaeudeBauklasse knows the building type. |
 | `plot_found` | input | bool | 1 |  | d3_EnumObjectsUniverse found the plot object by name and position. |
 | `size_ok` | input | bool | 1 |  | rd_GetBKSize returned the plot's box. |
 | `path_a_ok` | input | bool | 1 |  | ai_FindPathFromNearestWalkable succeeded from the first corner. |

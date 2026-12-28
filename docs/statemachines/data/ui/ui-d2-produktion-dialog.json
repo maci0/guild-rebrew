@@ -9,7 +9,7 @@
   "stateVar": "worker table 0x7e30d0, selected field +0x10",
   "sources": [
     {
-      "function": "d2_RunProduktionDialog",
+      "function": "lc_HandleProduktion",
       "module": "GOLDTL",
       "va": "0x005944d0",
       "status": "RELOC",
@@ -102,7 +102,7 @@
   "events": [
     {
       "id": "enter",
-      "label": "d2_RunProduktionDialog(building)",
+      "label": "lc_HandleProduktion(building)",
       "doc": "The game opens this screen for the player. The call blocks until the screen is closed."
     },
     {
@@ -231,7 +231,7 @@
         "d2_InitPlayerBar",
         "d2_SetForm",
         "io_Text",
-        "d2_ResetBuildingUiSlots",
+        "lc_InitSlotInfo",
         "d2_DrawPanelFrame",
         "d2_CreateWindowScrollbar",
         "d2_SetOverlayAnimation"

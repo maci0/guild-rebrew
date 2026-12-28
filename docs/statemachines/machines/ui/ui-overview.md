@@ -128,7 +128,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `d2_UpdateActionPopupFocus` | C source | EXACT | GOLDTL `0x00545aa0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
 | `d2_RunBrauenMenu` | C source | EXACT | GOLDTL `0x005a2f70` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
-| `d2_OpenContactEinkaufPanel` | C source | EXACT | GOLDTL `0x00597ec0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
+| `lc_HandleEinkauf` | C source | EXACT | GOLDTL `0x00597ec0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 | `d2_RunBuildingUpgradeDialog` | native disassembly | EXACT | GOLDTL `0x005c30e0` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
 | `d2_RunAlternLassenDialog` | native disassembly | EXACT | GOLDTL `0x0058f6a0` | [`friedhof.c`](../../../../src/Develop/DieGildeAddOn/windows/friedhof.c) |
 | `d2_RunAmtsbewerbungDialog` | C source | EXACT | GOLDTL `0x005a96a0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |

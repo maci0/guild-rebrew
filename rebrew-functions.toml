@@ -312703,12 +312703,12 @@ kind = "FUNCTION"
 ["GOLD.0x0058bcb0"]
 size = 393
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-symbol = "_d2_ResetBuildingUiSlots"
+symbol = "_lc_InitSlotInfo"
 kind = "FUNCTION"
-name = "d2_ResetBuildingUiSlots"
+name = "lc_InitSlotInfo"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ResetBuildingUiSlots.c"
 
@@ -312749,11 +312749,11 @@ updated_by = "test"
 ["GOLD.0x0058be40"]
 size = 2335
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-name = "d2_RunProduktionDialog"
-symbol = "_d2_RunProduktionDialog"
+name = "lc_HandleProduktion"
+symbol = "_lc_HandleProduktion"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunProduktionDialog.c"
@@ -313177,11 +313177,11 @@ updated_by = "test"
 ["GOLD.0x0058ccf0"]
 size = 2827
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-name = "d2_RenderProduktionStockRows"
-symbol = "_d2_RenderProduktionStockRows"
+name = "lc_DrawProdSlotInfo"
+symbol = "_lc_DrawProdSlotInfo"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RenderProduktionStockRows.c"
@@ -314433,12 +314433,12 @@ kind = "FUNCTION"
 ["GOLD.0x0058f5f0"]
 size = 264
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-symbol = "_d2_OpenContactEinkaufPanel"
+symbol = "_lc_HandleEinkauf"
 kind = "FUNCTION"
-name = "d2_OpenContactEinkaufPanel"
+name = "lc_HandleEinkauf"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_OpenContactEinkaufPanel.c"
 
@@ -314501,12 +314501,12 @@ measured_at = "2026-12-27T14:12:37+00:00"
 ["GOLD.0x0058f720"]
 size = 83
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-symbol = "_lc_GetBauplatzPrefix"
+symbol = "_lc_GetGebaeudeBauklasse"
 kind = "FUNCTION"
-name = "lc_GetBauplatzPrefix"
+name = "lc_GetGebaeudeBauklasse"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/lc_GetBauplatzPrefix.c"
 
@@ -314535,12 +314535,12 @@ measured_at = "2026-12-27T14:12:37+00:00"
 ["GOLD.0x0058f780"]
 size = 250
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-symbol = "_d3_CollectPrefixSceneObjects"
+symbol = "_lc_GetBauplatzObjectsHelper"
 kind = "FUNCTION"
-name = "d3_CollectPrefixSceneObjects"
+name = "lc_GetBauplatzObjectsHelper"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_CollectPrefixSceneObjects.c"
 
@@ -314581,12 +314581,12 @@ updated_by = "test"
 ["GOLD.0x0058f880"]
 size = 369
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-symbol = "_d3_CollectUnusedSceneObjects"
+symbol = "_lc_GetBauplatzObjects"
 kind = "FUNCTION"
-name = "d3_CollectUnusedSceneObjects"
+name = "lc_GetBauplatzObjects"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_CollectUnusedSceneObjects.c"
 
@@ -314615,11 +314615,11 @@ measured_at = "2026-12-27T14:12:37+00:00"
 ["GOLD.0x0058fa00"]
 size = 86
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-name = "lc_CollectVegetationObjects"
-symbol = "_lc_CollectVegetationObjects"
+name = "lc_GetBauplatzVegetationHelper"
+symbol = "_lc_GetBauplatzVegetationHelper"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/lc_CollectVegetationObjects.c"
@@ -314714,12 +314714,12 @@ kind = "FUNCTION"
 ["GOLD.0x0058fa60"]
 size = 146
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-symbol = "_lc_SetVegetationVisible"
+symbol = "_lc_SetBauplatzVegetationVisible"
 kind = "FUNCTION"
-name = "lc_SetVegetationVisible"
+name = "lc_SetBauplatzVegetationVisible"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/lc_SetVegetationVisible.c"
 
@@ -314748,12 +314748,12 @@ measured_at = "2026-12-27T14:12:37+00:00"
 ["GOLD.0x0058fb00"]
 size = 310
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-symbol = "_lc_UpdateBuildingVegetation"
+symbol = "_lc_ValidateBauplatz"
 kind = "FUNCTION"
-name = "lc_UpdateBuildingVegetation"
+name = "lc_ValidateBauplatz"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/lc_UpdateBuildingVegetation.c"
 
@@ -314782,12 +314782,12 @@ measured_at = "2026-12-27T14:12:37+00:00"
 ["GOLD.0x0058fc40"]
 size = 62
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-symbol = "_d3_ReleaseUnusedSceneObjects"
+symbol = "_lc_ValidateBauplatzAll"
 kind = "FUNCTION"
-name = "d3_ReleaseUnusedSceneObjects"
+name = "lc_ValidateBauplatzAll"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ReleaseUnusedSceneObjects.c"
 
@@ -314816,11 +314816,11 @@ measured_at = "2026-12-27T14:12:37+00:00"
 ["GOLD.0x0058fc80"]
 size = 148
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-name = "lc_MatchGebaeudeBauplatzNode"
-symbol = "_lc_MatchGebaeudeBauplatzNode"
+name = "lc_GetGebaeudeBauplatzHelper"
+symbol = "_lc_GetGebaeudeBauplatzHelper"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/lc_MatchGebaeudeBauplatzNode.c"
@@ -321064,12 +321064,12 @@ measured_at = "2026-12-27T14:12:37+00:00"
 ["GOLD.0x0059e1f0"]
 size = 203
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-symbol = "_gm_ChangeBuildingRoom"
+symbol = "_lc_ZimmerWechseln"
 kind = "FUNCTION"
-name = "gm_ChangeBuildingRoom"
+name = "lc_ZimmerWechseln"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ChangeBuildingRoom.c"
 
@@ -321098,12 +321098,12 @@ measured_at = "2026-12-27T14:12:37+00:00"
 ["GOLD.0x0059e2c0"]
 size = 150
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-symbol = "_gm_IsGebaeudeOpen"
+symbol = "_lc_BetriebOffen"
 kind = "FUNCTION"
-name = "gm_IsGebaeudeOpen"
+name = "lc_BetriebOffen"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_IsGebaeudeOpen.c"
 
@@ -321144,12 +321144,12 @@ updated_by = "test"
 ["GOLD.0x0059e360"]
 size = 517
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-symbol = "_gm_CanEnterGebaeude"
+symbol = "_lc_CheckOeffnungszeiten"
 kind = "FUNCTION"
-name = "gm_CanEnterGebaeude"
+name = "lc_CheckOeffnungszeiten"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_IsGebaeudeOpen.c"
 
@@ -322859,11 +322859,11 @@ kind = "FUNCTION"
 ["GOLD.0x005a1c40"]
 size = 1141
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-name = "d2_RunKircheSpendenDialog"
-symbol = "_d2_RunKircheSpendenDialog"
+name = "lc_KircheSpenden"
+symbol = "_lc_KircheSpenden"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunKircheSpendenDialog.c"
@@ -322965,11 +322965,11 @@ updated_by = "test"
 ["GOLD.0x005a20c0"]
 size = 1063
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-name = "d2_RunAblassDialog"
-symbol = "_d2_RunAblassDialog"
+name = "lc_KircheAblass"
+symbol = "_lc_KircheAblass"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunAblassDialog.c"
@@ -323071,11 +323071,11 @@ updated_by = "test"
 ["GOLD.0x005a24f0"]
 size = 1360
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-name = "d2_RunTaufeDialog"
-symbol = "_d2_RunTaufeDialog"
+name = "lc_KircheTaufe"
+symbol = "_lc_KircheTaufe"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunTaufeDialog.c"
@@ -323135,11 +323135,11 @@ measured_at = "2026-12-27T14:12:37+00:00"
 ["GOLD.0x005a2a40"]
 size = 620
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-name = "d2_ShowKircheTop5"
-symbol = "_d2_ShowKircheTop5"
+name = "lc_KircheTop5"
+symbol = "_lc_KircheTop5"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ShowKircheTop5.c"
@@ -323235,12 +323235,12 @@ kind = "FUNCTION"
 ["GOLD.0x005a2cb0"]
 size = 625
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-symbol = "_d2_OpenBeichteDialog"
+symbol = "_lc_KircheBeichte"
 kind = "FUNCTION"
-name = "d2_OpenBeichteDialog"
+name = "lc_KircheBeichte"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_OpenBeichteDialog.c"
 
@@ -323269,12 +323269,12 @@ measured_at = "2026-12-27T14:12:37+00:00"
 ["GOLD.0x005a2f30"]
 size = 128
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-symbol = "_d2_RunBeichtstuhlMenu"
+symbol = "_lc_KircheBeichtstuhlraum"
 kind = "FUNCTION"
-name = "d2_RunBeichtstuhlMenu"
+name = "lc_KircheBeichtstuhlraum"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunBeichtstuhlMenu.c"
 
@@ -323303,11 +323303,11 @@ measured_at = "2026-12-27T14:12:37+00:00"
 ["GOLD.0x005a2fb0"]
 size = 2138
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-name = "d2_RunChurchSermonDialog"
-symbol = "_d2_RunChurchSermonDialog"
+name = "lc_KirchePredigtInit"
+symbol = "_lc_KirchePredigtInit"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunChurchSermonDialog.c"
@@ -323415,12 +323415,12 @@ updated_by = "test"
 ["GOLD.0x005a3810"]
 size = 330
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-symbol = "_d2_RunSchreibstubeMenu"
+symbol = "_lc_KircheScriptorium"
 kind = "FUNCTION"
-name = "d2_RunSchreibstubeMenu"
+name = "lc_KircheScriptorium"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunSchreibstubeMenu.c"
 
@@ -323449,12 +323449,12 @@ measured_at = "2026-12-27T14:12:37+00:00"
 ["GOLD.0x005a3960"]
 size = 412
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-symbol = "_d2_RunKircheMenu"
+symbol = "_lc_KircheInnenraum"
 kind = "FUNCTION"
-name = "d2_RunKircheMenu"
+name = "lc_KircheInnenraum"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunKircheMenu.c"
 
@@ -323483,12 +323483,12 @@ measured_at = "2026-12-27T14:12:37+00:00"
 ["GOLD.0x005a3b00"]
 size = 141
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-symbol = "_d2_RunKircheAltarMenu"
+symbol = "_lc_KircheAltarRaum"
 kind = "FUNCTION"
-name = "d2_RunKircheAltarMenu"
+name = "lc_KircheAltarRaum"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunKircheAltarMenu.c"
 
@@ -517657,12 +517657,12 @@ measured_at = "2026-12-27T14:14:32+00:00"
 ["GOLDDE.0x0058bbd0"]
 size = 393
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-name = "d2_ResetBuildingUiSlots"
+name = "lc_InitSlotInfo"
 kind = "FUNCTION"
-symbol = "_d2_ResetBuildingUiSlots"
+symbol = "_lc_InitSlotInfo"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ResetBuildingUiSlots.c"
 
@@ -517691,12 +517691,12 @@ measured_at = "2026-12-27T14:14:32+00:00"
 ["GOLDDE.0x0058bd60"]
 size = 2335
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-name = "d2_RunProduktionDialog"
+name = "lc_HandleProduktion"
 kind = "FUNCTION"
-symbol = "_d2_RunProduktionDialog"
+symbol = "_lc_HandleProduktion"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunProduktionDialog.c"
 
@@ -517771,12 +517771,12 @@ updated_by = "test"
 ["GOLDDE.0x0058cc10"]
 size = 2827
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-name = "d2_RenderProduktionStockRows"
+name = "lc_DrawProdSlotInfo"
 kind = "FUNCTION"
-symbol = "_d2_RenderProduktionStockRows"
+symbol = "_lc_DrawProdSlotInfo"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RenderProduktionStockRows.c"
 
@@ -518073,12 +518073,12 @@ measured_at = "2026-12-27T14:14:32+00:00"
 ["GOLDDE.0x0058f510"]
 size = 264
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-name = "d2_OpenContactEinkaufPanel"
+name = "lc_HandleEinkauf"
 kind = "FUNCTION"
-symbol = "_d2_OpenContactEinkaufPanel"
+symbol = "_lc_HandleEinkauf"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_OpenContactEinkaufPanel.c"
 
@@ -518141,12 +518141,12 @@ measured_at = "2026-12-27T14:14:32+00:00"
 ["GOLDDE.0x0058f640"]
 size = 83
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-name = "lc_GetBauplatzPrefix"
+name = "lc_GetGebaeudeBauklasse"
 kind = "FUNCTION"
-symbol = "_lc_GetBauplatzPrefix"
+symbol = "_lc_GetGebaeudeBauklasse"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/lc_GetBauplatzPrefix.c"
 
@@ -518175,12 +518175,12 @@ measured_at = "2026-12-27T14:14:32+00:00"
 ["GOLDDE.0x0058f6a0"]
 size = 250
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-name = "d3_CollectPrefixSceneObjects"
+name = "lc_GetBauplatzObjectsHelper"
 kind = "FUNCTION"
-symbol = "_d3_CollectPrefixSceneObjects"
+symbol = "_lc_GetBauplatzObjectsHelper"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_CollectPrefixSceneObjects.c"
 
@@ -518209,12 +518209,12 @@ measured_at = "2026-12-27T14:14:32+00:00"
 ["GOLDDE.0x0058f7a0"]
 size = 369
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-name = "d3_CollectUnusedSceneObjects"
+name = "lc_GetBauplatzObjects"
 kind = "FUNCTION"
-symbol = "_d3_CollectUnusedSceneObjects"
+symbol = "_lc_GetBauplatzObjects"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_CollectUnusedSceneObjects.c"
 
@@ -518243,12 +518243,12 @@ measured_at = "2026-12-27T14:14:32+00:00"
 ["GOLDDE.0x0058f920"]
 size = 86
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-name = "lc_CollectVegetationObjects"
+name = "lc_GetBauplatzVegetationHelper"
 kind = "FUNCTION"
-symbol = "_lc_CollectVegetationObjects"
+symbol = "_lc_GetBauplatzVegetationHelper"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/lc_CollectVegetationObjects.c"
 
@@ -518277,12 +518277,12 @@ measured_at = "2026-12-27T14:14:32+00:00"
 ["GOLDDE.0x0058f980"]
 size = 146
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-name = "lc_SetVegetationVisible"
+name = "lc_SetBauplatzVegetationVisible"
 kind = "FUNCTION"
-symbol = "_lc_SetVegetationVisible"
+symbol = "_lc_SetBauplatzVegetationVisible"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/lc_SetVegetationVisible.c"
 
@@ -518311,12 +518311,12 @@ measured_at = "2026-12-27T14:14:32+00:00"
 ["GOLDDE.0x0058fa20"]
 size = 310
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-name = "lc_UpdateBuildingVegetation"
+name = "lc_ValidateBauplatz"
 kind = "FUNCTION"
-symbol = "_lc_UpdateBuildingVegetation"
+symbol = "_lc_ValidateBauplatz"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/lc_UpdateBuildingVegetation.c"
 
@@ -518345,12 +518345,12 @@ measured_at = "2026-12-27T14:14:32+00:00"
 ["GOLDDE.0x0058fb60"]
 size = 62
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-name = "d3_ReleaseUnusedSceneObjects"
+name = "lc_ValidateBauplatzAll"
 kind = "FUNCTION"
-symbol = "_d3_ReleaseUnusedSceneObjects"
+symbol = "_lc_ValidateBauplatzAll"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ReleaseUnusedSceneObjects.c"
 
@@ -518379,12 +518379,12 @@ measured_at = "2026-12-27T14:14:32+00:00"
 ["GOLDDE.0x0058fba0"]
 size = 148
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-name = "lc_MatchGebaeudeBauplatzNode"
+name = "lc_GetGebaeudeBauplatzHelper"
 kind = "FUNCTION"
-symbol = "_lc_MatchGebaeudeBauplatzNode"
+symbol = "_lc_GetGebaeudeBauplatzHelper"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/lc_MatchGebaeudeBauplatzNode.c"
 
@@ -521855,12 +521855,12 @@ measured_at = "2026-12-27T14:14:32+00:00"
 ["GOLDDE.0x0059e0a0"]
 size = 203
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-name = "gm_ChangeBuildingRoom"
+name = "lc_ZimmerWechseln"
 kind = "FUNCTION"
-symbol = "_gm_ChangeBuildingRoom"
+symbol = "_lc_ZimmerWechseln"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ChangeBuildingRoom.c"
 
@@ -521889,12 +521889,12 @@ measured_at = "2026-12-27T14:14:32+00:00"
 ["GOLDDE.0x0059e170"]
 size = 150
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-name = "gm_IsGebaeudeOpen"
+name = "lc_BetriebOffen"
 kind = "FUNCTION"
-symbol = "_gm_IsGebaeudeOpen"
+symbol = "_lc_BetriebOffen"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_IsGebaeudeOpen.c"
 
@@ -521923,12 +521923,12 @@ measured_at = "2026-12-27T14:14:32+00:00"
 ["GOLDDE.0x0059e210"]
 size = 517
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-name = "gm_CanEnterGebaeude"
+name = "lc_CheckOeffnungszeiten"
 kind = "FUNCTION"
-symbol = "_gm_CanEnterGebaeude"
+symbol = "_lc_CheckOeffnungszeiten"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_IsGebaeudeOpen.c"
 
@@ -522718,12 +522718,12 @@ measured_at = "2026-12-27T14:14:33+00:00"
 ["GOLDDE.0x005a1af0"]
 size = 1141
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-name = "d2_RunKircheSpendenDialog"
+name = "lc_KircheSpenden"
 kind = "FUNCTION"
-symbol = "_d2_RunKircheSpendenDialog"
+symbol = "_lc_KircheSpenden"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunKircheSpendenDialog.c"
 
@@ -522752,12 +522752,12 @@ measured_at = "2026-12-27T14:14:33+00:00"
 ["GOLDDE.0x005a1f70"]
 size = 1063
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-name = "d2_RunAblassDialog"
+name = "lc_KircheAblass"
 kind = "FUNCTION"
-symbol = "_d2_RunAblassDialog"
+symbol = "_lc_KircheAblass"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunAblassDialog.c"
 
@@ -522786,12 +522786,12 @@ measured_at = "2026-12-27T14:14:33+00:00"
 ["GOLDDE.0x005a23a0"]
 size = 1360
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-name = "d2_RunTaufeDialog"
+name = "lc_KircheTaufe"
 kind = "FUNCTION"
-symbol = "_d2_RunTaufeDialog"
+symbol = "_lc_KircheTaufe"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunTaufeDialog.c"
 
@@ -522820,12 +522820,12 @@ measured_at = "2026-12-27T14:14:33+00:00"
 ["GOLDDE.0x005a28f0"]
 size = 620
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-name = "d2_ShowKircheTop5"
+name = "lc_KircheTop5"
 kind = "FUNCTION"
-symbol = "_d2_ShowKircheTop5"
+symbol = "_lc_KircheTop5"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ShowKircheTop5.c"
 
@@ -522854,12 +522854,12 @@ measured_at = "2026-12-27T14:14:33+00:00"
 ["GOLDDE.0x005a2b60"]
 size = 625
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-name = "d2_OpenBeichteDialog"
+name = "lc_KircheBeichte"
 kind = "FUNCTION"
-symbol = "_d2_OpenBeichteDialog"
+symbol = "_lc_KircheBeichte"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_OpenBeichteDialog.c"
 
@@ -522888,12 +522888,12 @@ measured_at = "2026-12-27T14:14:33+00:00"
 ["GOLDDE.0x005a2de0"]
 size = 128
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-name = "d2_RunBeichtstuhlMenu"
+name = "lc_KircheBeichtstuhlraum"
 kind = "FUNCTION"
-symbol = "_d2_RunBeichtstuhlMenu"
+symbol = "_lc_KircheBeichtstuhlraum"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunBeichtstuhlMenu.c"
 
@@ -522922,12 +522922,12 @@ measured_at = "2026-12-27T14:14:33+00:00"
 ["GOLDDE.0x005a2e60"]
 size = 2138
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-name = "d2_RunChurchSermonDialog"
+name = "lc_KirchePredigtInit"
 kind = "FUNCTION"
-symbol = "_d2_RunChurchSermonDialog"
+symbol = "_lc_KirchePredigtInit"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunChurchSermonDialog.c"
 
@@ -522956,12 +522956,12 @@ measured_at = "2026-12-27T14:14:33+00:00"
 ["GOLDDE.0x005a36c0"]
 size = 330
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-name = "d2_RunSchreibstubeMenu"
+name = "lc_KircheScriptorium"
 kind = "FUNCTION"
-symbol = "_d2_RunSchreibstubeMenu"
+symbol = "_lc_KircheScriptorium"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunSchreibstubeMenu.c"
 
@@ -522990,12 +522990,12 @@ measured_at = "2026-12-27T14:14:33+00:00"
 ["GOLDDE.0x005a3810"]
 size = 412
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-name = "d2_RunKircheMenu"
+name = "lc_KircheInnenraum"
 kind = "FUNCTION"
-symbol = "_d2_RunKircheMenu"
+symbol = "_lc_KircheInnenraum"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunKircheMenu.c"
 
@@ -523024,12 +523024,12 @@ measured_at = "2026-12-27T14:14:33+00:00"
 ["GOLDDE.0x005a39b0"]
 size = 141
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-name = "d2_RunKircheAltarMenu"
+name = "lc_KircheAltarRaum"
 kind = "FUNCTION"
-symbol = "_d2_RunKircheAltarMenu"
+symbol = "_lc_KircheAltarRaum"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunKircheAltarMenu.c"
 
@@ -686610,12 +686610,12 @@ measured_at = "2026-12-27T14:09:57+00:00"
 ["GOLDDETL.0x00579e00"]
 size = 393
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-name = "d2_ResetBuildingUiSlots"
+name = "lc_InitSlotInfo"
 kind = "FUNCTION"
-symbol = "_d2_ResetBuildingUiSlots"
+symbol = "_lc_InitSlotInfo"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ResetBuildingUiSlots.c"
 
@@ -686656,12 +686656,12 @@ updated_by = "test"
 ["GOLDDETL.0x00579f90"]
 size = 2311
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-name = "d2_RunProduktionDialog"
+name = "lc_HandleProduktion"
 kind = "FUNCTION"
-symbol = "_d2_RunProduktionDialog"
+symbol = "_lc_HandleProduktion"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunProduktionDialog.c"
 
@@ -686742,12 +686742,12 @@ updated_by = "test"
 ["GOLDDETL.0x0057adf0"]
 size = 2795
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-name = "d2_RenderProduktionStockRows"
+name = "lc_DrawProdSlotInfo"
 kind = "FUNCTION"
-symbol = "_d2_RenderProduktionStockRows"
+symbol = "_lc_DrawProdSlotInfo"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RenderProduktionStockRows.c"
 
@@ -687050,12 +687050,12 @@ measured_at = "2026-12-27T14:09:57+00:00"
 ["GOLDDETL.0x0057d670"]
 size = 264
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-name = "d2_OpenContactEinkaufPanel"
+name = "lc_HandleEinkauf"
 kind = "FUNCTION"
-symbol = "_d2_OpenContactEinkaufPanel"
+symbol = "_lc_HandleEinkauf"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_OpenContactEinkaufPanel.c"
 
@@ -687118,12 +687118,12 @@ measured_at = "2026-12-27T14:09:57+00:00"
 ["GOLDDETL.0x0057d7a0"]
 size = 83
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-name = "lc_GetBauplatzPrefix"
+name = "lc_GetGebaeudeBauklasse"
 kind = "FUNCTION"
-symbol = "_lc_GetBauplatzPrefix"
+symbol = "_lc_GetGebaeudeBauklasse"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/lc_GetBauplatzPrefix.c"
 
@@ -687152,12 +687152,12 @@ measured_at = "2026-12-27T14:09:57+00:00"
 ["GOLDDETL.0x0057d800"]
 size = 250
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-name = "d3_CollectPrefixSceneObjects"
+name = "lc_GetBauplatzObjectsHelper"
 kind = "FUNCTION"
-symbol = "_d3_CollectPrefixSceneObjects"
+symbol = "_lc_GetBauplatzObjectsHelper"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_CollectPrefixSceneObjects.c"
 
@@ -687186,12 +687186,12 @@ measured_at = "2026-12-27T14:09:57+00:00"
 ["GOLDDETL.0x0057d900"]
 size = 369
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-name = "d3_CollectUnusedSceneObjects"
+name = "lc_GetBauplatzObjects"
 kind = "FUNCTION"
-symbol = "_d3_CollectUnusedSceneObjects"
+symbol = "_lc_GetBauplatzObjects"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_CollectUnusedSceneObjects.c"
 
@@ -687220,12 +687220,12 @@ measured_at = "2026-12-27T14:09:57+00:00"
 ["GOLDDETL.0x0057da80"]
 size = 86
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-name = "lc_CollectVegetationObjects"
+name = "lc_GetBauplatzVegetationHelper"
 kind = "FUNCTION"
-symbol = "_lc_CollectVegetationObjects"
+symbol = "_lc_GetBauplatzVegetationHelper"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/lc_CollectVegetationObjects.c"
 
@@ -687254,12 +687254,12 @@ measured_at = "2026-12-27T14:09:57+00:00"
 ["GOLDDETL.0x0057dae0"]
 size = 146
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-name = "lc_SetVegetationVisible"
+name = "lc_SetBauplatzVegetationVisible"
 kind = "FUNCTION"
-symbol = "_lc_SetVegetationVisible"
+symbol = "_lc_SetBauplatzVegetationVisible"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/lc_SetVegetationVisible.c"
 
@@ -687288,12 +687288,12 @@ measured_at = "2026-12-27T14:09:57+00:00"
 ["GOLDDETL.0x0057db80"]
 size = 310
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-name = "lc_UpdateBuildingVegetation"
+name = "lc_ValidateBauplatz"
 kind = "FUNCTION"
-symbol = "_lc_UpdateBuildingVegetation"
+symbol = "_lc_ValidateBauplatz"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/lc_UpdateBuildingVegetation.c"
 
@@ -687322,12 +687322,12 @@ measured_at = "2026-12-27T14:09:57+00:00"
 ["GOLDDETL.0x0057dcc0"]
 size = 62
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-name = "d3_ReleaseUnusedSceneObjects"
+name = "lc_ValidateBauplatzAll"
 kind = "FUNCTION"
-symbol = "_d3_ReleaseUnusedSceneObjects"
+symbol = "_lc_ValidateBauplatzAll"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ReleaseUnusedSceneObjects.c"
 
@@ -687356,12 +687356,12 @@ measured_at = "2026-12-27T14:09:57+00:00"
 ["GOLDDETL.0x0057dd00"]
 size = 148
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-name = "lc_MatchGebaeudeBauplatzNode"
+name = "lc_GetGebaeudeBauplatzHelper"
 kind = "FUNCTION"
-symbol = "_lc_MatchGebaeudeBauplatzNode"
+symbol = "_lc_GetGebaeudeBauplatzHelper"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/lc_MatchGebaeudeBauplatzNode.c"
 
@@ -690902,12 +690902,12 @@ updated_by = "test"
 ["GOLDDETL.0x0058c030"]
 size = 203
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-name = "gm_ChangeBuildingRoom"
+name = "lc_ZimmerWechseln"
 kind = "FUNCTION"
-symbol = "_gm_ChangeBuildingRoom"
+symbol = "_lc_ZimmerWechseln"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ChangeBuildingRoom.c"
 
@@ -690936,12 +690936,12 @@ measured_at = "2026-12-27T14:09:58+00:00"
 ["GOLDDETL.0x0058c100"]
 size = 150
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-name = "gm_IsGebaeudeOpen"
+name = "lc_BetriebOffen"
 kind = "FUNCTION"
-symbol = "_gm_IsGebaeudeOpen"
+symbol = "_lc_BetriebOffen"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_IsGebaeudeOpen.c"
 
@@ -690970,12 +690970,12 @@ measured_at = "2026-12-27T14:09:58+00:00"
 ["GOLDDETL.0x0058c1a0"]
 size = 517
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-name = "gm_CanEnterGebaeude"
+name = "lc_CheckOeffnungszeiten"
 kind = "FUNCTION"
-symbol = "_gm_CanEnterGebaeude"
+symbol = "_lc_CheckOeffnungszeiten"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_IsGebaeudeOpen.c"
 
@@ -691802,12 +691802,12 @@ measured_at = "2026-12-27T14:09:58+00:00"
 ["GOLDDETL.0x0058fa70"]
 size = 1141
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-name = "d2_RunKircheSpendenDialog"
+name = "lc_KircheSpenden"
 kind = "FUNCTION"
-symbol = "_d2_RunKircheSpendenDialog"
+symbol = "_lc_KircheSpenden"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunKircheSpendenDialog.c"
 
@@ -691842,12 +691842,12 @@ updated_by = "test"
 ["GOLDDETL.0x0058fef0"]
 size = 1063
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-name = "d2_RunAblassDialog"
+name = "lc_KircheAblass"
 kind = "FUNCTION"
-symbol = "_d2_RunAblassDialog"
+symbol = "_lc_KircheAblass"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunAblassDialog.c"
 
@@ -691882,12 +691882,12 @@ updated_by = "test"
 ["GOLDDETL.0x00590320"]
 size = 1360
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-name = "d2_RunTaufeDialog"
+name = "lc_KircheTaufe"
 kind = "FUNCTION"
-symbol = "_d2_RunTaufeDialog"
+symbol = "_lc_KircheTaufe"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunTaufeDialog.c"
 
@@ -691922,12 +691922,12 @@ updated_by = "test"
 ["GOLDDETL.0x00590870"]
 size = 617
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-name = "d2_ShowKircheTop5"
+name = "lc_KircheTop5"
 kind = "FUNCTION"
-symbol = "_d2_ShowKircheTop5"
+symbol = "_lc_KircheTop5"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ShowKircheTop5.c"
 
@@ -691956,12 +691956,12 @@ measured_at = "2026-12-27T14:09:58+00:00"
 ["GOLDDETL.0x00590ae0"]
 size = 625
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-name = "d2_OpenBeichteDialog"
+name = "lc_KircheBeichte"
 kind = "FUNCTION"
-symbol = "_d2_OpenBeichteDialog"
+symbol = "_lc_KircheBeichte"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_OpenBeichteDialog.c"
 
@@ -691990,12 +691990,12 @@ measured_at = "2026-12-27T14:09:58+00:00"
 ["GOLDDETL.0x00590d60"]
 size = 128
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-name = "d2_RunBeichtstuhlMenu"
+name = "lc_KircheBeichtstuhlraum"
 kind = "FUNCTION"
-symbol = "_d2_RunBeichtstuhlMenu"
+symbol = "_lc_KircheBeichtstuhlraum"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunBeichtstuhlMenu.c"
 
@@ -692024,12 +692024,12 @@ measured_at = "2026-12-27T14:09:58+00:00"
 ["GOLDDETL.0x00590de0"]
 size = 2137
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-name = "d2_RunChurchSermonDialog"
+name = "lc_KirchePredigtInit"
 kind = "FUNCTION"
-symbol = "_d2_RunChurchSermonDialog"
+symbol = "_lc_KirchePredigtInit"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunChurchSermonDialog.c"
 
@@ -692064,12 +692064,12 @@ updated_by = "test"
 ["GOLDDETL.0x00591640"]
 size = 330
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-name = "d2_RunSchreibstubeMenu"
+name = "lc_KircheScriptorium"
 kind = "FUNCTION"
-symbol = "_d2_RunSchreibstubeMenu"
+symbol = "_lc_KircheScriptorium"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunSchreibstubeMenu.c"
 
@@ -692098,12 +692098,12 @@ measured_at = "2026-12-27T14:09:58+00:00"
 ["GOLDDETL.0x00591790"]
 size = 412
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-name = "d2_RunKircheMenu"
+name = "lc_KircheInnenraum"
 kind = "FUNCTION"
-symbol = "_d2_RunKircheMenu"
+symbol = "_lc_KircheInnenraum"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunKircheMenu.c"
 
@@ -692132,12 +692132,12 @@ measured_at = "2026-12-27T14:09:58+00:00"
 ["GOLDDETL.0x00591930"]
 size = 141
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-name = "d2_RunKircheAltarMenu"
+name = "lc_KircheAltarRaum"
 kind = "FUNCTION"
-symbol = "_d2_RunKircheAltarMenu"
+symbol = "_lc_KircheAltarRaum"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunKircheAltarMenu.c"
 
@@ -955038,12 +955038,12 @@ updated_by = "verify"
 ["GOLDTL.0x00594340"]
 size = 393
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-symbol = "_d2_ResetBuildingUiSlots"
+symbol = "_lc_InitSlotInfo"
 kind = "FUNCTION"
-name = "d2_ResetBuildingUiSlots"
+name = "lc_InitSlotInfo"
 moved_from = "src/Develop/Units/d2.v1/d2_ResetBuildingUiSlots.c"
 
 ["GOLDTL.0x00594340".verification]
@@ -955085,11 +955085,11 @@ updated_by = "verify"
 ["GOLDTL.0x005944d0"]
 size = 2311
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-symbol = "_d2_RunProduktionDialog"
-name = "d2_RunProduktionDialog"
+symbol = "_lc_HandleProduktion"
+name = "lc_HandleProduktion"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d2.v1/d2_RunProduktionDialog.c"
 
@@ -955179,11 +955179,11 @@ updated_by = "verify"
 ["GOLDTL.0x00595330"]
 size = 2795
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-symbol = "_d2_RenderProduktionStockRows"
-name = "d2_RenderProduktionStockRows"
+symbol = "_lc_DrawProdSlotInfo"
+name = "lc_DrawProdSlotInfo"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d2.v1/d2_RenderProduktionStockRows.c"
 
@@ -955603,12 +955603,12 @@ updated_by = "verify"
 ["GOLDTL.0x00597ec0"]
 size = 264
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-symbol = "_d2_OpenContactEinkaufPanel"
+symbol = "_lc_HandleEinkauf"
 kind = "FUNCTION"
-name = "d2_OpenContactEinkaufPanel"
+name = "lc_HandleEinkauf"
 moved_from = "src/Develop/Units/d2.v1/d2_OpenContactEinkaufPanel.c"
 
 ["GOLDTL.0x00597ec0".verification]
@@ -955673,12 +955673,12 @@ updated_by = "verify"
 ["GOLDTL.0x00597ff0"]
 size = 83
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-symbol = "_lc_GetBauplatzPrefix"
+symbol = "_lc_GetGebaeudeBauklasse"
 kind = "FUNCTION"
-name = "lc_GetBauplatzPrefix"
+name = "lc_GetGebaeudeBauklasse"
 moved_from = "src/Develop/DieGildeAddOn/game/lc_GetBauplatzPrefix.c"
 
 ["GOLDTL.0x00597ff0".verification]
@@ -955708,12 +955708,12 @@ updated_by = "verify"
 ["GOLDTL.0x00598050"]
 size = 250
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-symbol = "_d3_CollectPrefixSceneObjects"
+symbol = "_lc_GetBauplatzObjectsHelper"
 kind = "FUNCTION"
-name = "d3_CollectPrefixSceneObjects"
+name = "lc_GetBauplatzObjectsHelper"
 moved_from = "src/Develop/Units/d3/d3_CollectPrefixSceneObjects.c"
 
 ["GOLDTL.0x00598050".verification]
@@ -955767,12 +955767,12 @@ updated_by = "verify"
 ["GOLDTL.0x00598150"]
 size = 369
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-symbol = "_d3_CollectUnusedSceneObjects"
+symbol = "_lc_GetBauplatzObjects"
 kind = "FUNCTION"
-name = "d3_CollectUnusedSceneObjects"
+name = "lc_GetBauplatzObjects"
 moved_from = "src/Develop/Units/d3/d3_CollectUnusedSceneObjects.c"
 
 ["GOLDTL.0x00598150".verification]
@@ -955814,12 +955814,12 @@ updated_by = "verify"
 ["GOLDTL.0x005982d0"]
 size = 86
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-symbol = "_lc_CollectVegetationObjects"
+symbol = "_lc_GetBauplatzVegetationHelper"
 kind = "FUNCTION"
-name = "lc_CollectVegetationObjects"
+name = "lc_GetBauplatzVegetationHelper"
 moved_from = "src/Develop/DieGildeAddOn/game/lc_CollectVegetationObjects.c"
 
 ["GOLDTL.0x005982d0".verification]
@@ -955849,12 +955849,12 @@ updated_by = "verify"
 ["GOLDTL.0x00598330"]
 size = 146
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-symbol = "_lc_SetVegetationVisible"
+symbol = "_lc_SetBauplatzVegetationVisible"
 kind = "FUNCTION"
-name = "lc_SetVegetationVisible"
+name = "lc_SetBauplatzVegetationVisible"
 moved_from = "src/Develop/DieGildeAddOn/game/lc_SetVegetationVisible.c"
 
 ["GOLDTL.0x00598330".verification]
@@ -955884,12 +955884,12 @@ updated_by = "verify"
 ["GOLDTL.0x005983d0"]
 size = 310
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-symbol = "_lc_UpdateBuildingVegetation"
+symbol = "_lc_ValidateBauplatz"
 kind = "FUNCTION"
-name = "lc_UpdateBuildingVegetation"
+name = "lc_ValidateBauplatz"
 moved_from = "src/Develop/DieGildeAddOn/game/lc_UpdateBuildingVegetation.c"
 
 ["GOLDTL.0x005983d0".verification]
@@ -955943,12 +955943,12 @@ updated_by = "verify"
 ["GOLDTL.0x00598510"]
 size = 62
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-symbol = "_d3_ReleaseUnusedSceneObjects"
+symbol = "_lc_ValidateBauplatzAll"
 kind = "FUNCTION"
-name = "d3_ReleaseUnusedSceneObjects"
+name = "lc_ValidateBauplatzAll"
 moved_from = "src/Develop/Units/d3/d3_ReleaseUnusedSceneObjects.c"
 
 ["GOLDTL.0x00598510".verification]
@@ -955978,12 +955978,12 @@ updated_by = "verify"
 ["GOLDTL.0x00598550"]
 size = 148
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-name = "lc_MatchGebaeudeBauplatzNode"
+name = "lc_GetGebaeudeBauplatzHelper"
 kind = "FUNCTION"
-symbol = "_lc_MatchGebaeudeBauplatzNode"
+symbol = "_lc_GetGebaeudeBauplatzHelper"
 moved_from = "src/Develop/DieGildeAddOn/game/lc_MatchGebaeudeBauplatzNode.c"
 
 ["GOLDTL.0x00598550".verification]
@@ -960395,12 +960395,12 @@ updated_by = "verify"
 ["GOLDTL.0x005a7320"]
 size = 203
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-symbol = "_gm_ChangeBuildingRoom"
+symbol = "_lc_ZimmerWechseln"
 kind = "FUNCTION"
-name = "gm_ChangeBuildingRoom"
+name = "lc_ZimmerWechseln"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ChangeBuildingRoom.c"
 
 ["GOLDTL.0x005a7320".verification]
@@ -960482,12 +960482,12 @@ measured_at = "2026-12-27T14:07:19+00:00"
 ["GOLDTL.0x005a7400"]
 size = 150
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-symbol = "_gm_IsGebaeudeOpen"
+symbol = "_lc_BetriebOffen"
 kind = "FUNCTION"
-name = "gm_IsGebaeudeOpen"
+name = "lc_BetriebOffen"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_IsGebaeudeOpen.c"
 
 ["GOLDTL.0x005a7400".verification]
@@ -960517,12 +960517,12 @@ updated_by = "verify"
 ["GOLDTL.0x005a74a0"]
 size = 517
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-symbol = "_gm_CanEnterGebaeude"
+symbol = "_lc_CheckOeffnungszeiten"
 kind = "FUNCTION"
-name = "gm_CanEnterGebaeude"
+name = "lc_CheckOeffnungszeiten"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_IsGebaeudeOpen.c"
 
 ["GOLDTL.0x005a74a0".verification]
@@ -961497,11 +961497,11 @@ updated_by = "verify"
 ["GOLDTL.0x005aaf60"]
 size = 1141
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-symbol = "_d2_RunKircheSpendenDialog"
-name = "d2_RunKircheSpendenDialog"
+symbol = "_lc_KircheSpenden"
+name = "lc_KircheSpenden"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d2.v1/d2_RunKircheSpendenDialog.c"
 
@@ -961550,11 +961550,11 @@ updated_by = "verify"
 ["GOLDTL.0x005ab3e0"]
 size = 1063
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-symbol = "_d2_RunAblassDialog"
-name = "d2_RunAblassDialog"
+symbol = "_lc_KircheAblass"
+name = "lc_KircheAblass"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d2.v1/d2_RunAblassDialog.c"
 
@@ -961597,11 +961597,11 @@ updated_by = "verify"
 ["GOLDTL.0x005ab810"]
 size = 1360
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-symbol = "_d2_RunTaufeDialog"
-name = "d2_RunTaufeDialog"
+symbol = "_lc_KircheTaufe"
+name = "lc_KircheTaufe"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d2.v1/d2_RunTaufeDialog.c"
 
@@ -961644,12 +961644,12 @@ updated_by = "verify"
 ["GOLDTL.0x005abd60"]
 size = 617
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-symbol = "_d2_ShowKircheTop5"
+symbol = "_lc_KircheTop5"
 kind = "FUNCTION"
-name = "d2_ShowKircheTop5"
+name = "lc_KircheTop5"
 moved_from = "src/Develop/Units/d2.v1/d2_ShowKircheTop5.c"
 
 ["GOLDTL.0x005abd60".verification]
@@ -961679,12 +961679,12 @@ updated_by = "verify"
 ["GOLDTL.0x005abfd0"]
 size = 625
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-symbol = "_d2_OpenBeichteDialog"
+symbol = "_lc_KircheBeichte"
 kind = "FUNCTION"
-name = "d2_OpenBeichteDialog"
+name = "lc_KircheBeichte"
 moved_from = "src/Develop/Units/d2.v1/d2_OpenBeichteDialog.c"
 
 ["GOLDTL.0x005abfd0".verification]
@@ -961714,12 +961714,12 @@ updated_by = "verify"
 ["GOLDTL.0x005ac250"]
 size = 128
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-symbol = "_d2_RunBeichtstuhlMenu"
+symbol = "_lc_KircheBeichtstuhlraum"
 kind = "FUNCTION"
-name = "d2_RunBeichtstuhlMenu"
+name = "lc_KircheBeichtstuhlraum"
 moved_from = "src/Develop/Units/d2.v1/d2_RunBeichtstuhlMenu.c"
 
 ["GOLDTL.0x005ac250".verification]
@@ -961749,11 +961749,11 @@ updated_by = "verify"
 ["GOLDTL.0x005ac2d0"]
 size = 2137
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-symbol = "_d2_RunChurchSermonDialog"
-name = "d2_RunChurchSermonDialog"
+symbol = "_lc_KirchePredigtInit"
+name = "lc_KirchePredigtInit"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d2.v1/d2_RunChurchSermonDialog.c"
 
@@ -961802,12 +961802,12 @@ updated_by = "verify"
 ["GOLDTL.0x005acb30"]
 size = 330
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-symbol = "_d2_RunSchreibstubeMenu"
+symbol = "_lc_KircheScriptorium"
 kind = "FUNCTION"
-name = "d2_RunSchreibstubeMenu"
+name = "lc_KircheScriptorium"
 moved_from = "src/Develop/Units/d2.v1/d2_RunSchreibstubeMenu.c"
 
 ["GOLDTL.0x005acb30".verification]
@@ -961837,12 +961837,12 @@ updated_by = "verify"
 ["GOLDTL.0x005acc80"]
 size = 412
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-symbol = "_d2_RunKircheMenu"
+symbol = "_lc_KircheInnenraum"
 kind = "FUNCTION"
-name = "d2_RunKircheMenu"
+name = "lc_KircheInnenraum"
 moved_from = "src/Develop/Units/d2.v1/d2_RunKircheMenu.c"
 
 ["GOLDTL.0x005acc80".verification]
@@ -961872,12 +961872,12 @@ updated_by = "verify"
 ["GOLDTL.0x005ace20"]
 size = 141
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:03:22+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
-symbol = "_d2_RunKircheAltarMenu"
+symbol = "_lc_KircheAltarRaum"
 kind = "FUNCTION"
-name = "d2_RunKircheAltarMenu"
+name = "lc_KircheAltarRaum"
 moved_from = "src/Develop/Units/d2.v1/d2_RunKircheAltarMenu.c"
 
 ["GOLDTL.0x005ace20".verification]

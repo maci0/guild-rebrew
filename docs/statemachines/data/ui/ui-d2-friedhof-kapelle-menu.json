@@ -81,7 +81,7 @@
     },
     {
       "id": "in-produktion",
-      "label": "d2_RunProduktionDialog",
+      "label": "lc_HandleProduktion",
       "doc": "Nested call. The menu loop resumes when it returns."
     },
     {
@@ -128,7 +128,7 @@
       "event": "click-produktion",
       "guard": "ui_flags & 0x200",
       "calls": [
-        "d2_RunProduktionDialog"
+        "lc_HandleProduktion"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
       "src": "d2_RunFriedhofKapelleMenu:35"

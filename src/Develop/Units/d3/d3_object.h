@@ -286,7 +286,7 @@ void d3_ClearSelectionBox(void);
 void d3_CollectCombatArenaMarkers(void);
 void d3s_FillSLights(void);
 int d3_CollectMatchingSceneObjects(char* name, int* list);
-char d3_CollectPrefixSceneObjects(char* e, char* pfx);
+char lc_GetBauplatzObjectsHelper(char* e, char* pfx);
 void d3_CollectSceneRenderLists(int ctx, unsigned char mask);
 int d3_CompareLightWeightDesc(float* lhs, float* rhs);
 char d3t_GetObjectRadius(char* obj, char* cam, float* center, float* radius);
@@ -462,7 +462,7 @@ int d3_ReleaseSlot170(int id);
 void d3_ReleaseTexture(int obj);
 #endif
 void d3_ReleaseTextureInterface(char* p);
-void d3_ReleaseUnusedSceneObjects(void);
+void lc_ValidateBauplatzAll(void);
 void d3_ReleaseVertexBufferPtr(void);
 char d3_ReloadTexture(char* a);
 void d3a_Detach(char* o, char* name);

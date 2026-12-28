@@ -180,7 +180,7 @@
         "d2_SetSlotVisibility",
         "gm_ff_Objekt",
         "io_Text",
-        "d2_ResetBuildingUiSlots",
+        "lc_InitSlotInfo",
         "d2_SyncProduktionSlotGrid",
         "d2_DrawProduktionSlotGrid"
       ],
@@ -206,7 +206,7 @@
         "d2_SetSlotVisibility",
         "gm_ff_Objekt",
         "io_Text",
-        "d2_ResetBuildingUiSlots",
+        "lc_InitSlotInfo",
         "d2_SyncProduktionSlotGrid",
         "d2_DrawProduktionSlotGrid"
       ],

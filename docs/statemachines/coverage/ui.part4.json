@@ -20,17 +20,17 @@
     "machine": "ui-d2-kerkerplan-dialog"
   },
   {
-    "functions": ["d2_RunKircheAltarMenu"],
+    "functions": ["lc_KircheAltarRaum"],
     "verdict": "machine",
     "machine": "ui-d2-kirche-altar-menu"
   },
   {
-    "functions": ["d2_RunKircheMenu"],
+    "functions": ["lc_KircheInnenraum"],
     "verdict": "machine",
     "machine": "ui-d2-kirche-menu"
   },
   {
-    "functions": ["d2_RunKircheSpendenDialog"],
+    "functions": ["lc_KircheSpenden"],
     "verdict": "machine",
     "machine": "ui-d2-kirche-spenden-dialog"
   },
@@ -183,7 +183,7 @@
     "machine": "ui-d2-production-trade-dialog"
   },
   {
-    "functions": ["d2_RunProduktionDialog"],
+    "functions": ["lc_HandleProduktion"],
     "verdict": "machine",
     "machine": "ui-d2-produktion-dialog",
     "reason": "Primary source of ui-d2-produktion-dialog. Also a source of ui-d2-produktion-dialog-order."
@@ -300,7 +300,7 @@
     "machine": "ui-d2-schneider-menu"
   },
   {
-    "functions": ["d2_RunSchreibstubeMenu"],
+    "functions": ["lc_KircheScriptorium"],
     "verdict": "machine",
     "machine": "ui-d2-schreibstube-menu"
   },

@@ -54,7 +54,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Entry checks | call | `ownerBlocked \|\| !haveStorage` | Returned without a form | The owner check fails or no storage object exists. |  | `sv_MeisterAktiv` `gm_ff_Objekt` | `0x005be151` |
-| 1 | Entry checks | call |  | Storage options open | The storage dialog opens and the tutorial is told so (input 0x1d). |  | `d2_DispatchTutorialInput` `d2_LoadForm` `d2_CreateButtonRow` `d2_ResetBuildingUiSlots` | `0x005be20b` |
+| 1 | Entry checks | call |  | Storage options open | The storage dialog opens and the tutorial is told so (input 0x1d). |  | `d2_DispatchTutorialInput` `d2_LoadForm` `d2_CreateButtonRow` `lc_InitSlotInfo` | `0x005be20b` |
 | 2 | Storage options open | btn-slots | `!slotsMax` | In d2_RunRoomSlotDialog | The player wants more storage slots and is shown the room plan with built and pending slots. |  | `d2_RunRoomSlotDialog` | `0x005be4a5` |
 | 3 | In d2_RunRoomSlotDialog | returned | `axis != 0 && money8000 && paid` | Storage options open | The player chose a direction and paid 8000. If an expansion order for that direction is already running its count is raised, otherwise a new building action 0x12 with one extra slot in that direction is sent. | `slotOrders++` | `gm_SumQueryEntryValues` `sv_CompareSpielerWaehrung` `cm_RequestMoveCredits` `cm_StepCommandQueue` `gm_GetEntityTableEntry` `cm_SendCopyEntityData` | `0x005be539` |
 | 4 | In d2_RunRoomSlotDialog | returned |  | Storage options open | The player cancelled, lacks 8000 or the payment failed, so nothing is ordered. |  | `gm_SumQueryEntryValues` | `0x005be4cc` |

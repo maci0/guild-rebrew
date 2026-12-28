@@ -70,7 +70,7 @@
         "1": "d2_OpenTransportPanel",
         "2": "d2_ShowLagerOptions",
         "3": "d2_RunDomizilKabinettDialog",
-        "4": "d2_RunProduktionDialog",
+        "4": "lc_HandleProduktion",
         "5": "message box txt_TextEntries[0x41ac + progress]",
         "6": "d2_ShowAlchemyFormulaBook",
         "7": "d2_RunAlchemistryWorkshopDialog",
@@ -260,7 +260,7 @@
       ],
       "calls": [
         "he_GetActionProgress",
-        "d2_RunProduktionDialog"
+        "lc_HandleProduktion"
       ],
       "doc": "The player clicks the production spot and the alchemist is free. The production dialog opens.",
       "src": "d2_RunAlchemistMenu:55"

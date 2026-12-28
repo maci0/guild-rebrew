@@ -59,27 +59,27 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Prechecks | The player clicked the donation box in a church. | `donated = 0`<br>`close_requested = 0` |  | `d2_RunKircheSpendenDialog:30` |
-| 1 | Prechecks | automatic | `!building_ok` | Rejected | There is no church record or owner, so there is nobody to donate to. |  |  | `d2_RunKircheSpendenDialog:34` |
-| 2 | Prechecks | automatic | `!foreign` | Rejected | The church belongs to the player. Donating to yourself is not allowed. |  |  | `d2_RunKircheSpendenDialog:40` |
-| 3 | Prechecks | automatic | `!priest_found` | Rejected | No object of type 0xe8 was found in the church to receive the money (its exact role is unknown). |  |  | `d2_RunKircheSpendenDialog:44` |
-| 4 | Prechecks | automatic | `!can_afford` | Refusal text shown | The player's funds are below the minimum donation of 1 percent of both players' wealth. The form shows a refusal text only. |  | `d2_LoadForm` `d2_CenterDialogWindows` `io_Text` | `d2_RunKircheSpendenDialog:64` |
-| 5 | Prechecks | automatic |  | Amount slider shown | The player can afford the minimum. The form shows the amount slider and the donate and cancel buttons. |  | `d2_LoadForm` `d2_CenterDialogWindows` `io_Text` `d2_ClampAmountToRange` `d2_SetElementValue` | `d2_RunKircheSpendenDialog:72` |
-| 6 | Refusal text shown | right-click |  | Refusal text shown | The player right clicks to dismiss the dialog. Nothing is sent; the loop ends on the next frame. | `close_requested = 1` |  | `d2_RunKircheSpendenDialog:94` |
-| 7 | Refusal text shown | frame | `close_requested` | Closed | The frame loop sees the close request and ends. The form is removed and the player is back in the game view. |  | `d2_DestroyForm` `sv_ZoomOut` | `d2_RunKircheSpendenDialog:144` |
-| 8 | Refusal text shown | frame |  | Refusal text shown | A frame passes with no close request. The dialog stays on screen. |  |  | `d2_RunKircheSpendenDialog:144` |
-| 9 | Amount slider shown | right-click |  | Amount slider shown | The player right clicks to dismiss the dialog. Nothing is sent; the loop ends on the next frame. | `close_requested = 1` |  | `d2_RunKircheSpendenDialog:94` |
-| 10 | Amount slider shown | donate | `stock_ok` | Amount slider shown | The player donates. The money moves to the church object, the owner's opinion of the player rises with the size of the gift, every other person of the owner's faith (byte +0xc, 0 Catholic, 1 Protestant) is pleased a little, and a thank you box (text 0x198a) is shown. Favor value is amount * 255 / combined wealth for the owner and 0.2 of that for each of the 0x300 slots with a valid id and the owner's faith, except the player and the owner. | `donated = 1`<br>`close_requested = 1` | `d2_GetControlValue` `gm_ConvertUnitsToAmount` `sv_CompareSpielerWaehrung` `cm_RequestMoveCredits` `cm_RequestCopyEntityData` `io_sprintf` `sv_MessageBox` | `d2_RunKircheSpendenDialog:101` |
-| 11 | Amount slider shown | donate |  | Amount slider shown | The player pressed donate but holds less money than chosen. sv_CompareSpielerWaehrung shows text 0x75 in a message box; nothing is sent and the dialog stays open. |  | `d2_GetControlValue` `gm_ConvertUnitsToAmount` `sv_CompareSpielerWaehrung` | `d2_RunKircheSpendenDialog:101` |
-| 12 | Amount slider shown | cancel |  | Amount slider shown | The player presses cancel and leaves without donating. | `close_requested = 1` |  | `d2_RunKircheSpendenDialog:140` |
-| 13 | Amount slider shown | frame | `close_requested` | Closed | The frame loop sees the close request and ends. The form is removed and the player is back in the game view. |  | `d2_DestroyForm` `sv_ZoomOut` | `d2_RunKircheSpendenDialog:144` |
-| 14 | Amount slider shown | frame |  | Amount slider shown | A frame passes with no close request. The dialog stays on screen. |  |  | `d2_RunKircheSpendenDialog:144` |
+| 0 | Not running | enter |  | Prechecks | The player clicked the donation box in a church. | `donated = 0`<br>`close_requested = 0` |  | `lc_KircheSpenden:30` |
+| 1 | Prechecks | automatic | `!building_ok` | Rejected | There is no church record or owner, so there is nobody to donate to. |  |  | `lc_KircheSpenden:34` |
+| 2 | Prechecks | automatic | `!foreign` | Rejected | The church belongs to the player. Donating to yourself is not allowed. |  |  | `lc_KircheSpenden:40` |
+| 3 | Prechecks | automatic | `!priest_found` | Rejected | No object of type 0xe8 was found in the church to receive the money (its exact role is unknown). |  |  | `lc_KircheSpenden:44` |
+| 4 | Prechecks | automatic | `!can_afford` | Refusal text shown | The player's funds are below the minimum donation of 1 percent of both players' wealth. The form shows a refusal text only. |  | `d2_LoadForm` `d2_CenterDialogWindows` `io_Text` | `lc_KircheSpenden:64` |
+| 5 | Prechecks | automatic |  | Amount slider shown | The player can afford the minimum. The form shows the amount slider and the donate and cancel buttons. |  | `d2_LoadForm` `d2_CenterDialogWindows` `io_Text` `d2_ClampAmountToRange` `d2_SetElementValue` | `lc_KircheSpenden:72` |
+| 6 | Refusal text shown | right-click |  | Refusal text shown | The player right clicks to dismiss the dialog. Nothing is sent; the loop ends on the next frame. | `close_requested = 1` |  | `lc_KircheSpenden:94` |
+| 7 | Refusal text shown | frame | `close_requested` | Closed | The frame loop sees the close request and ends. The form is removed and the player is back in the game view. |  | `d2_DestroyForm` `sv_ZoomOut` | `lc_KircheSpenden:144` |
+| 8 | Refusal text shown | frame |  | Refusal text shown | A frame passes with no close request. The dialog stays on screen. |  |  | `lc_KircheSpenden:144` |
+| 9 | Amount slider shown | right-click |  | Amount slider shown | The player right clicks to dismiss the dialog. Nothing is sent; the loop ends on the next frame. | `close_requested = 1` |  | `lc_KircheSpenden:94` |
+| 10 | Amount slider shown | donate | `stock_ok` | Amount slider shown | The player donates. The money moves to the church object, the owner's opinion of the player rises with the size of the gift, every other person of the owner's faith (byte +0xc, 0 Catholic, 1 Protestant) is pleased a little, and a thank you box (text 0x198a) is shown. Favor value is amount * 255 / combined wealth for the owner and 0.2 of that for each of the 0x300 slots with a valid id and the owner's faith, except the player and the owner. | `donated = 1`<br>`close_requested = 1` | `d2_GetControlValue` `gm_ConvertUnitsToAmount` `sv_CompareSpielerWaehrung` `cm_RequestMoveCredits` `cm_RequestCopyEntityData` `io_sprintf` `sv_MessageBox` | `lc_KircheSpenden:101` |
+| 11 | Amount slider shown | donate |  | Amount slider shown | The player pressed donate but holds less money than chosen. sv_CompareSpielerWaehrung shows text 0x75 in a message box; nothing is sent and the dialog stays open. |  | `d2_GetControlValue` `gm_ConvertUnitsToAmount` `sv_CompareSpielerWaehrung` | `lc_KircheSpenden:101` |
+| 12 | Amount slider shown | cancel |  | Amount slider shown | The player presses cancel and leaves without donating. | `close_requested = 1` |  | `lc_KircheSpenden:140` |
+| 13 | Amount slider shown | frame | `close_requested` | Closed | The frame loop sees the close request and ends. The form is removed and the player is back in the game view. |  | `d2_DestroyForm` `sv_ZoomOut` | `lc_KircheSpenden:144` |
+| 14 | Amount slider shown | frame |  | Amount slider shown | A frame passes with no close request. The dialog stays on screen. |  |  | `lc_KircheSpenden:144` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `enter` | d2_RunKircheSpendenDialog(gebaeude) | The game calls this function to open the screen. |
+| `enter` | lc_KircheSpenden(gebaeude) | The game calls this function to open the screen. |
 | `right-click` | Right mouse button released | The player releases the right mouse button, the common way to dismiss a dialog. io_RightButtonReleased is nonzero. |
 | `donate` | Donate button | d2_DialogButtonAction is not -1 and d2_CurrentElementId is the first item of text 0x1989. |
 | `cancel` | Cancel button | d2_CurrentElementId is the second item of text 0x1989. |
@@ -101,7 +101,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunKircheSpendenDialog` | C source | EXACT | GOLDTL `0x005aaf60` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
+| `lc_KircheSpenden` | C source | EXACT | GOLDTL `0x005aaf60` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 
 ## Notes
 

@@ -203,7 +203,7 @@
         "d2_DrawPanelFrame",
         "io_Text",
         "d2_InitPlayerBar",
-        "d2_ResetBuildingUiSlots",
+        "lc_InitSlotInfo",
         "d2_AddElementToWindow",
         "d2_SetControlText",
         "d2_SetElementEnabled",

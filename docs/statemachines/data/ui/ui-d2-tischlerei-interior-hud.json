@@ -77,8 +77,8 @@
     },
     {
       "id": "in-prod",
-      "label": "In d2_RunProduktionDialog",
-      "doc": "The player is inside the screen opened by d2_RunProduktionDialog. The room HUD is suspended until that screen ends."
+      "label": "In lc_HandleProduktion",
+      "doc": "The player is inside the screen opened by lc_HandleProduktion. The room HUD is suspended until that screen ends."
     },
     {
       "id": "in-transport",
@@ -118,10 +118,10 @@
       ],
       "calls": [
         "RegisterStatusText",
-        "d2_OpenContactEinkaufPanel",
-        "d2_RunProduktionDialog"
+        "lc_HandleEinkauf",
+        "lc_HandleProduktion"
       ],
-      "doc": "The player clicked contact_PRODUKTION_TISCHLER while it is offered, so the game opens d2_RunProduktionDialog on top of the room view.",
+      "doc": "The player clicked contact_PRODUKTION_TISCHLER while it is offered, so the game opens lc_HandleProduktion on top of the room view.",
       "src": "d2_RunTischlereiInteriorHud:33"
     },
     {
@@ -141,7 +141,7 @@
       ],
       "calls": [
         "RegisterStatusText",
-        "d2_OpenContactEinkaufPanel",
+        "lc_HandleEinkauf",
         "d2_OpenTransportPanel"
       ],
       "doc": "The player clicked contact_TRANSPORT while it is offered, so the game opens d2_OpenTransportPanel on top of the room view.",
@@ -164,7 +164,7 @@
       ],
       "calls": [
         "RegisterStatusText",
-        "d2_OpenContactEinkaufPanel",
+        "lc_HandleEinkauf",
         "d2_ShowPersonalbuch"
       ],
       "doc": "The player clicked ob_PERSONALBUCH (staff book) while it is offered, so the game opens d2_ShowPersonalbuch on top of the room view.",
@@ -187,7 +187,7 @@
       ],
       "calls": [
         "RegisterStatusText",
-        "d2_OpenContactEinkaufPanel",
+        "lc_HandleEinkauf",
         "d2_ShowLagerOptions"
       ],
       "doc": "The player clicked contact_LAGER (storage) while it is offered, so the game opens d2_ShowLagerOptions on top of the room view.",
@@ -210,7 +210,7 @@
       ],
       "calls": [
         "RegisterStatusText",
-        "d2_OpenContactEinkaufPanel",
+        "lc_HandleEinkauf",
         "d2_OpenMeisterbriefDialog"
       ],
       "doc": "The player clicked ob_MEISTERBRIEF (master certificate) while it is offered, so the game opens d2_OpenMeisterbriefDialog on top of the room view.",
@@ -233,6 +233,6 @@
   ],
   "notes": [
     "The locals holding hotspot handles start at 0 and keep the last registered handle. A click only matches a handle registered in this or an earlier frame, so the guards here use the flag test of the registering frame.",
-    "d2_OpenContactEinkaufPanel(e) runs every frame after the hotspots are registered."
+    "lc_HandleEinkauf(e) runs every frame after the hotspots are registered."
   ]
 }

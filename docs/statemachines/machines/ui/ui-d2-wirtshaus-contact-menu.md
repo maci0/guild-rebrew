@@ -97,4 +97,4 @@ stateDiagram-v2
 
 ## Notes
 
-- d2_OpenContactEinkaufPanel(target) runs at the top of every frame.
+- lc_HandleEinkauf(target) runs at the top of every frame.

@@ -4,7 +4,7 @@ Generated. Do not edit.
 
 [Atlas](../../README.md) · [Coverage](../../coverage.md)
 
-441 machines, 2235 states, 4525 transitions. 1130 of 1130 functions ruled on.
+441 machines, 2235 states, 4525 transitions. 1116 of 1116 functions ruled on.
 
 ## Hierarchy
 
@@ -760,8 +760,8 @@ Generated. Do not edit.
 | [Scene checker debug dialog](ui-d2-scene-checker.md) | dispatcher | 3 | 3 | 11 | source | Developer dialog misc\scenechecker. Seven buttons open diagnostic views. Every 128th frame it redraws a map of the active scene's cell types. A right click closes it. |
 | [Schleichende Laehmung dialog](ui-d2-schleichende-laehmung-dialog.md) | sequence | 3 | 7 | 12 | native | Orders the cabinet action Schleichende Laehmung (creeping paralysis poison) against a picked target. A target picker runs first. The kabinett form then shows the price, 2 percent of the combined wealth of player and target. Confirm checks money, action points and the assassin action limit, pays, sends a type 0x99 action message, waits for the command status and closes. |
 | [Schmiede interior menu loop](ui-d2-schmiede-interior-hud.md) | dispatcher | 3 | 3 | 8 | source | Modal click menu inside the Schmiede (smithy). With d2_SelectedEntityUiFlags bit 0x200 it registers production, transport, storage, Gelage (feast) and the two training objects, and routes clicks to their dialogs. Tutorial inputs 0x1b and 0x1c mark entry and exit. |
-| [Schneider menu loop](ui-d2-schneider-menu.md) | dispatcher | 3 | 3 | 9 | source | Modal click menu in the Schneider (tailor) workshop. Bit 0x200 of d2_SelectedEntityUiFlags enables production, raw material search and Plausch (chat), bit 0x400 enables storage, transport, Personalbuch and Meisterbrief. d2_OpenContactEinkaufPanel runs every frame. |
-| [Schreibstube menu loop](ui-d2-schreibstube-menu.md) | dispatcher | 3 | 3 | 7 | source | Modal click menu in the Schreibstube (scriptorium). With d2_SelectedEntityUiFlags bit 0x200 it offers writing production, storage, transport, Personalbuch and Meisterbrief. d2_OpenContactEinkaufPanel runs every frame. |
+| [Schneider menu loop](ui-d2-schneider-menu.md) | dispatcher | 3 | 3 | 9 | source | Modal click menu in the Schneider (tailor) workshop. Bit 0x200 of d2_SelectedEntityUiFlags enables production, raw material search and Plausch (chat), bit 0x400 enables storage, transport, Personalbuch and Meisterbrief. lc_HandleEinkauf runs every frame. |
+| [Schreibstube menu loop](ui-d2-schreibstube-menu.md) | dispatcher | 3 | 3 | 7 | source | Modal click menu in the Schreibstube (scriptorium). With d2_SelectedEntityUiFlags bit 0x200 it offers writing production, storage, transport, Personalbuch and Meisterbrief. lc_HandleEinkauf runs every frame. |
 | [Schwarzes Brett (notice board) dialog: take down a pamphlet](ui-d2-schwarzes-brett-dialog.md) | sequence | 3 | 4 | 9 | native | The player reads the Schwarzes Brett (public notice board) and can take down pamphlets. It lists up to 4 running pamphlet campaigns (action kind 0x35, HE_PAMPHLET) with a button each. Pressing a button costs 2 action points: the action gets the current game time as its due time and is sent with cm_SendSetHE and state -1, which ends it. The list is rebuilt every 500 game ticks. A right click closes. |
 | [Scroll arrows and mouse wheel](ui-d2-window-scroll-input.md) | dispatcher | 4 | 3 | 8 | source | Turns a list window's two scroll arrow buttons and the mouse wheel into scroll steps of one line. |
 | [Scroll parchment loop](ui-d2-scroll-perga.md) | lifecycle | 3 | 3 | 4 | source | Modal loop that creates the scrolling parchment (Perga), updates it every frame and destroys it after a right click ends the frame loop. |

@@ -1148,7 +1148,7 @@
     "reason": "Frees the least recently used unreferenced animations until the cached bytes fit the budget; fails when none is left to free."
   },
   {
-    "functions": ["d3_ReleaseUnusedSceneObjects"],
+    "functions": ["lc_ValidateBauplatzAll"],
     "verdict": "part-of",
     "machine": "bauplatz-vegetation-visibility",
     "reason": "Collects up to 256 unused scene object ids and reruns the building site vegetation check for each."

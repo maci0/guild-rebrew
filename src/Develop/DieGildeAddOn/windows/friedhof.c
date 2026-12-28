@@ -478,7 +478,7 @@ int gm_ff_Objekt(int, int, ...);
 int sv_MeisterAktiv(int);
 int he_StartHandlungSearch(int, int, int, int, int);
 int he_fn_Handlung(void);
-void d2_ResetBuildingUiSlots(void);
+void lc_InitSlotInfo(void);
 void d2_SetControlText(int, int);
 void d2_SyncWareProduktionSlotGrid(int, int);
 void d2_RefreshWorkshopInventoryGrids(int, int, int, int);
@@ -527,7 +527,7 @@ int ai_FindEntityInFavorRange(
 int gv_FindEntityGraveSlot(int a, unsigned char** out1, void** out2);
 int d2_ShowFriedhofGehilfenDialog();
 extern void d2_RunFriedhofKapelleMenu(char* e);
-unsigned int d2_RunProduktionDialog();
+unsigned int lc_HandleProduktion();
 void d2_ShowLagerOptions(unsigned char* buildingRecord, int ownerEntityId);
 void d2_OpenMeisterbriefDialog(char*);
 int gm_GetSeason(pos14_7f4c00*);
@@ -1935,7 +1935,7 @@ void d2_RunRohstoffsuchenDialog(unsigned char* gebaeude)
 		io_Text((char*) (0x4128));
 	}
 	d2_InitPlayerBar((char*) gebaeude, 0);
-	d2_ResetBuildingUiSlots();
+	lc_InitSlotInfo();
 	d2_CenterDialogWindows(menu);
 	d2_SetForm(menu, 2);
 #if defined(REBREW_GOLD)
@@ -3390,7 +3390,7 @@ void d2_RunFriedhofKapelleMenu(char* e)
 		}
 		if (sv_ClickedObjekt != 0) {
 			if (sv_ClickedObjekt == r1) {
-				d2_RunProduktionDialog(e);
+				lc_HandleProduktion(e);
 			}
 			else if (sv_ClickedObjekt == r2) {
 				d2_OpenTransportPanel((int) e);

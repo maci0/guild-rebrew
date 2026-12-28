@@ -269,7 +269,7 @@
       "to": "open",
       "event": "frame",
       "calls": [
-        "gm_IsGebaeudeOpen",
+        "lc_BetriebOffen",
         "d2_UpdateActiveItemSlots",
         "d2_CalcTradeCartCost",
         "main_RunFrameLoop"

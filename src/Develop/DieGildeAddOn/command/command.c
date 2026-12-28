@@ -873,7 +873,7 @@ HE_ACTION* he_fn_Handlung(void);
 void msg_Beweise(char*, char*);
 /* Execution handler: resolves a building by ID, deallocates its contents with gm_FreeGebaeude and
  * removes it from the game world. */
-void lc_GetBauplatzPrefix(int id, char* dst);
+void lc_GetGebaeudeBauklasse(int id, char* dst);
 int lc_GetGebaeudeBauplatz(char* name, void* p);
 int rd_ConnectBuildingToSupermap(int sceneObjectArg, int typeIdArg);
 #endif
@@ -13693,7 +13693,7 @@ load:
 	d3_SetObjectAngle(handle, request + 0x29);
 	d3_SetObjectGroundPosition((char*) handle, (float*) pos);
 	d3_BindEntitySceneObject((char*) handle, (unsigned char*) geb, 2);
-	lc_GetBauplatzPrefix(*geb, tmp);
+	lc_GetGebaeudeBauklasse(*geb, tmp);
 #if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
 	strcpy(shortname, tmp);
 #else
@@ -13709,7 +13709,7 @@ load:
 			d3_ActiveScene,
 			*(int*) (shortname + 0x50),
 			0x2c0,
-			(int) lc_CollectVegetationObjects,
+			(int) lc_GetBauplatzVegetationHelper,
 			&list
 		);
 		for (i = 0; i < list.count; i++) {

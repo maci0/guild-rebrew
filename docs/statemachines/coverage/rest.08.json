@@ -593,7 +593,7 @@
     "reason": "GOLD twin of d2_ShowInventoryDialog: same inventory panel loop with item use, counter reset on right click and close when no counters are held."
   },
   {
-    "functions": ["d2_ShowKircheTop5"],
+    "functions": ["lc_KircheTop5"],
     "verdict": "part-of",
     "machine": "ui-d2-kirche-altar-menu",
     "reason": "Church top five donors list: polls gm_GetKircheTop5 every frame and redraws the five person tiles with names and amounts when a rank changes, until a right click."

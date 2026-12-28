@@ -5,7 +5,7 @@
   "parent": "ui-dialog-loop",
   "subsystem": "ui",
   "kind": "dispatcher",
-  "summary": "Modal click menu in the Schneider (tailor) workshop. Bit 0x200 of d2_SelectedEntityUiFlags enables production, raw material search and Plausch (chat), bit 0x400 enables storage, transport, Personalbuch and Meisterbrief. d2_OpenContactEinkaufPanel runs every frame.",
+  "summary": "Modal click menu in the Schneider (tailor) workshop. Bit 0x200 of d2_SelectedEntityUiFlags enables production, raw material search and Plausch (chat), bit 0x400 enables storage, transport, Personalbuch and Meisterbrief. lc_HandleEinkauf runs every frame.",
   "sources": [
     {
       "function": "d2_RunSchneiderMenu",
@@ -38,7 +38,7 @@
       "values": {
         "0": "none",
         "1": "d2_ShowLagerOptions",
-        "2": "d2_RunProduktionDialog",
+        "2": "lc_HandleProduktion",
         "3": "d2_OpenTransportPanel",
         "4": "d2_ShowPersonalbuch",
         "5": "d2_OpenMeisterbriefDialog",
@@ -152,7 +152,7 @@
       ],
       "src": "d2_RunSchneiderMenu:44",
       "calls": [
-        "d2_RunProduktionDialog"
+        "lc_HandleProduktion"
       ],
       "doc": "Opens the production dialog to plan what the tailor makes."
     },

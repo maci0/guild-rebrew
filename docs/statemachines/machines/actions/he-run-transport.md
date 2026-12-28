@@ -89,7 +89,7 @@ stateDiagram-v2
 | 13 | 3 Arrived | step | `authority && cmd_done && !on_route` | -1 Cleanup | A single delivery is complete and the transport ends. |  | `cm_SendSetHE` | `0x0055f11e` |
 | 14 | 4 Unload at stop | step | `authority && cmd_done` | 5 Buy at stop | The transporter sells or drops its cargo at the stop. Unloads with the town index of the destination (byte +0x65 when the destination record type is 'G', else the active town). |  | `he_UnloadTransportCargoAtStop` `cm_SendSetHE` | `0x0055efef` |
 | 15 | 5 Buy at stop | step | `authority && cmd_done && !stop_found` | -1 Cleanup | The trade route no longer has a valid next stop, so the transport ends. |  | `gm_GetChainNodeAtIndex` `gm_SearchTable67` `cm_SendSetHE` | `0x0055f02c` |
-| 16 | 5 Buy at stop | step | `authority && cmd_done && stop_open` | -1 Cleanup | The stop is open: the transporter buys its next cargo, then this transport ends with cm_SendSetHE(-1); the route continues with a new one. |  | `gm_IsGebaeudeOpen` `he_BuyTransportCargoAtStop` `cm_SendSetHE` | `0x0055f076` |
+| 16 | 5 Buy at stop | step | `authority && cmd_done && stop_open` | -1 Cleanup | The stop is open: the transporter buys its next cargo, then this transport ends with cm_SendSetHE(-1); the route continues with a new one. |  | `lc_BetriebOffen` `he_BuyTransportCargoAtStop` `cm_SendSetHE` | `0x0055f076` |
 | 17 | 5 Buy at stop | step | `authority && cmd_done` | 5 Buy at stop | The stop is closed, so the transporter tries again later: due = now + 15 minutes. |  | `gm_AddTime` | `0x0055f097` |
 | 18 | -2 Interrupted | step | `(!authority \|\| cmd_done) && (resume_at == 1 \|\| resume_at == 3)` | 1 Travel | The transporter is still at the origin or in transit, so the journey resumes. +0xc4 is the transit Gebaeude or the origin: cm_SendSetHE(1). |  | `he_SetActionSubject` `cm_SendSetHE` | `0x0055f0fc` |
 | 19 | -2 Interrupted | step | `(!authority \|\| cmd_done) && resume_at == 2` | -1 Cleanup | The transporter is already booked into the destination, so the transport ends. +0xc4 is the destination: cm_SendSetHE(-1). |  | `he_SetActionSubject` `cm_SendSetHE` | `0x0055f11d` |
@@ -118,7 +118,7 @@ stateDiagram-v2
 | `lost_roll` | input | bool | 0 |  | gm_RandomMod(0x1e) > byte +0x12 of the transporter, evaluated only on tick 5. |
 | `on_route` | input | bool | 0 |  | Byte +0xf2 is nonzero: the transport belongs to a trade route and continues with unload and buy. |
 | `stop_found` | input | bool | 1 |  | The current route node and its Gebaeude resolve (gm_GetChainNodeAtIndex, gm_SearchTable67). |
-| `stop_open` | input | bool | 1 |  | gm_IsGebaeudeOpen for the route stop. |
+| `stop_open` | input | bool | 1 |  | lc_BetriebOffen for the route stop. |
 | `resume_at` | input | int | 1 | 0 = none of them, 1 = transit Gebaeude, 2 = destination, 3 = origin | Which Gebaeude id +0xc4 equals when -2 is handled. |
 | `ticks` | internal | int | 0 |  | +0xd4, travel ticks counted in state 1. he_AllocTransport seeds 0. |
 | `result` | output | int | 0 | 0 = running, 1 = freed after -1 cleanup, 2 = freed because the transporter is gone | How the action ended. |

@@ -77,8 +77,8 @@
     },
     {
       "id": "in-prod",
-      "label": "In d2_RunProduktionDialog",
-      "doc": "The player is inside the screen opened by d2_RunProduktionDialog. The room HUD is suspended until that screen ends."
+      "label": "In lc_HandleProduktion",
+      "doc": "The player is inside the screen opened by lc_HandleProduktion. The room HUD is suspended until that screen ends."
     },
     {
       "id": "in-transport",
@@ -117,11 +117,11 @@
         "opened = 1"
       ],
       "calls": [
-        "d2_OpenContactEinkaufPanel",
+        "lc_HandleEinkauf",
         "RegisterStatusText",
-        "d2_RunProduktionDialog"
+        "lc_HandleProduktion"
       ],
-      "doc": "The player clicked contact_PRODUKTION_STEINMETZ while it is offered, so the game opens d2_RunProduktionDialog on top of the room view.",
+      "doc": "The player clicked contact_PRODUKTION_STEINMETZ while it is offered, so the game opens lc_HandleProduktion on top of the room view.",
       "src": "d2_RunSteinmetzMenu:34"
     },
     {
@@ -140,7 +140,7 @@
         "opened = 2"
       ],
       "calls": [
-        "d2_OpenContactEinkaufPanel",
+        "lc_HandleEinkauf",
         "RegisterStatusText",
         "d2_OpenTransportPanel"
       ],
@@ -163,7 +163,7 @@
         "opened = 3"
       ],
       "calls": [
-        "d2_OpenContactEinkaufPanel",
+        "lc_HandleEinkauf",
         "RegisterStatusText",
         "d2_ShowPersonalbuch"
       ],
@@ -186,7 +186,7 @@
         "opened = 4"
       ],
       "calls": [
-        "d2_OpenContactEinkaufPanel",
+        "lc_HandleEinkauf",
         "RegisterStatusText",
         "d2_ShowLagerOptions"
       ],
@@ -209,7 +209,7 @@
         "opened = 5"
       ],
       "calls": [
-        "d2_OpenContactEinkaufPanel",
+        "lc_HandleEinkauf",
         "RegisterStatusText",
         "d2_OpenMeisterbriefDialog"
       ],
@@ -233,6 +233,6 @@
   ],
   "notes": [
     "The locals holding hotspot handles start at 0 and keep the last registered handle. A click only matches a handle registered in this or an earlier frame, so the guards here use the flag test of the registering frame.",
-    "d2_OpenContactEinkaufPanel(e) runs at the top of every frame."
+    "lc_HandleEinkauf(e) runs at the top of every frame."
   ]
 }

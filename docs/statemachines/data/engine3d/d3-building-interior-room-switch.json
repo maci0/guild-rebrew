@@ -92,7 +92,7 @@
         "d2_EnterObjektInterior",
         "d3_UpdateBuildingView",
         "d3_SetupInteriorScene",
-        "d2_OpenContactEinkaufPanel"
+        "lc_HandleEinkauf"
       ],
       "doc": "The player clicked a door or room object that may be entered: the view moves into that room and the frame loop depth is recorded as the new base.",
       "src": "d3_UpdateBuildingInteriorState:12"
@@ -109,7 +109,7 @@
         "d2_EnterObjektInterior",
         "d3_UpdateBuildingView",
         "d3_SetupInteriorScene",
-        "d2_OpenContactEinkaufPanel"
+        "lc_HandleEinkauf"
       ],
       "doc": "An entry was requested earlier, for example by a script or by entering from the map, and the room is not the current one yet: switch to it.",
       "src": "d3_UpdateBuildingInteriorState:22"
@@ -133,7 +133,7 @@
         "d2_EnterObjektInterior",
         "d3_UpdateBuildingView",
         "d3_SetupInteriorScene",
-        "d2_OpenContactEinkaufPanel"
+        "lc_HandleEinkauf"
       ],
       "doc": "An interior item was selected without a person: the view goes to the room that holds it.",
       "src": "d3_UpdateBuildingInteriorState:34"
@@ -142,7 +142,7 @@
       "from": "check",
       "to": "idle",
       "calls": [
-        "d2_OpenContactEinkaufPanel"
+        "lc_HandleEinkauf"
       ],
       "doc": "The player asked for no other room, so the same room stays on screen.",
       "src": "d3_UpdateBuildingInteriorState:38"
@@ -150,7 +150,7 @@
   ],
   "notes": [
     "The three checks are separate if statements, so one call can run more than one; the simulator takes the first.",
-    "d2_OpenContactEinkaufPanel runs for building types 0x1e, 0x1f, 0x20 and categories 0x1d and 0x1f (d3_UpdateBuildingInteriorState:40).",
+    "lc_HandleEinkauf runs for building types 0x1e, 0x1f, 0x20 and categories 0x1d and 0x1f (d3_UpdateBuildingInteriorState:40).",
     "GOLD 0x005913a0 and GOLDDETL 0x0057f400 are RELOC twins."
   ]
 }

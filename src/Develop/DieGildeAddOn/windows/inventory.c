@@ -2968,7 +2968,7 @@ void d2_OpenShopTradePanel(void* p)
 int d2_CreateButtonRow(int, int, int*, int, ...);
 
 void d2_DrawPanelFrame(int, int, int);
-void d2_ResetBuildingUiSlots(void);
+void lc_InitSlotInfo(void);
 int d2_AddElementToWindow(D2_COORD, D2_COORD, int, int);
 void d2_OpenEntityQuickSlots(int, int, int, unsigned short, int);
 int gm_HasActiveSpecialObject(char*, int);
@@ -3484,7 +3484,7 @@ int d2_RunTradeInventoryPanel(int buildingArg, int modeFlags)
 			}
 
 			d2_SetForm(PANEL_FORM_ID, 2);
-			d2_ResetBuildingUiSlots();
+			lc_InitSlotInfo();
 			d2_SetOverlayAnimation(0, 0);
 			d2_SetForm(PANEL_FORM_ID, 0);
 
@@ -3511,7 +3511,7 @@ int d2_RunTradeInventoryPanel(int buildingArg, int modeFlags)
 			do {
 				/* 0x5bb193: entity gate, then the trade-row lookup for the status code */
 				if ((*(int*) ((int) &d2_SelectedEntityUiFlags) & 0x200) == 0 &&
-					gm_IsGebaeudeOpen((unsigned char*) trade_building, 0, 0) == 0) {
+					lc_BetriebOffen((unsigned char*) trade_building, 0, 0) == 0) {
 					if (*(short*) ((int) &gm_LocalPlayerSlot) != *(short*) (trade_building + 0x27)) {
 						s1.v40 = 0;
 						s1.v3c = 0;
@@ -5439,7 +5439,7 @@ void d2_ShowLagerOptions(unsigned char* buildingRecord, int ownerEntityId)
 	if (gm_ClientModeFlags & 0x80) {
 		d2_SetElementEnabled(capacity_button, 0);
 	}
-	d2_ResetBuildingUiSlots();
+	lc_InitSlotInfo();
 	d2_SetOverlayAnimation(0, 0);
 	do {
 		pending_y = he_StartHandlungSearch(2, 0, 0x12, 3, ((BUILDING_RECORD*) buildingRecord)->entity_id.s32);
@@ -8516,7 +8516,7 @@ void d2_RunBuildingUpgradeDialog(BUILDING_RECORD* buildingEntry)
 	}
 	lc_GetGebaeudeBauplatz(&bp, (unsigned char*) buildingEntry);
 	if (bp.node != 0) {
-		lc_GetBauplatzPrefix(buildingEntry->type.u8 + 1, (char*) &msg);
+		lc_GetGebaeudeBauklasse(buildingEntry->type.u8 + 1, (char*) &msg);
 		if (strstr((char*) &msg, bp.node) == 0) {
 			io_sprintf(buf, 0x17d8, buildingEntry->type.u8 * 14 + 0x49c);
 			sv_MessageBox((int) buf, 0);
@@ -8524,7 +8524,7 @@ void d2_RunBuildingUpgradeDialog(BUILDING_RECORD* buildingEntry)
 		}
 	}
 	else {
-		lc_GetBauplatzPrefix(buildingEntry->type.u8 + 1, (char*) &msg);
+		lc_GetGebaeudeBauklasse(buildingEntry->type.u8 + 1, (char*) &msg);
 		if (strcmpi((char*) &msg, bp.name) != 0) {
 			io_sprintf(buf, 0x17d8, buildingEntry->type.u8 * 14 + 0x49c);
 			sv_MessageBox((int) buf, 0);
@@ -11591,7 +11591,7 @@ void d2_RunEquipmentDialog(int building_record)
 	io_Text((char*) (0x19db));
 	((void (*)(int)) d2_ResetTrainingRows)(record_index_or_result);
 	d2_SetOverlayAnimation(0, 0);
-	d2_ResetBuildingUiSlots();
+	lc_InitSlotInfo();
 	d2_SetForm(dialog_id, 0);
 	d2_DrawPanelFrame(d2_CurrentWindowId, 0x72f, 0);
 	d2_CreateWindowScrollbar(

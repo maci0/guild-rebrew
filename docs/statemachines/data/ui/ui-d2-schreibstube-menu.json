@@ -5,10 +5,10 @@
   "parent": "ui-dialog-loop",
   "subsystem": "ui",
   "kind": "dispatcher",
-  "summary": "Modal click menu in the Schreibstube (scriptorium). With d2_SelectedEntityUiFlags bit 0x200 it offers writing production, storage, transport, Personalbuch and Meisterbrief. d2_OpenContactEinkaufPanel runs every frame.",
+  "summary": "Modal click menu in the Schreibstube (scriptorium). With d2_SelectedEntityUiFlags bit 0x200 it offers writing production, storage, transport, Personalbuch and Meisterbrief. lc_HandleEinkauf runs every frame.",
   "sources": [
     {
-      "function": "d2_RunSchreibstubeMenu",
+      "function": "lc_KircheScriptorium",
       "module": "GOLDTL",
       "va": "0x005acb30",
       "status": "RELOC",
@@ -32,7 +32,7 @@
         "0": "none",
         "1": "d2_ShowPersonalbuch",
         "2": "d2_ShowLagerOptions",
-        "3": "d2_RunProduktionDialog",
+        "3": "lc_HandleProduktion",
         "4": "d2_OpenTransportPanel",
         "5": "d2_OpenMeisterbriefDialog"
       },
@@ -42,7 +42,7 @@
   "events": [
     {
       "id": "enter",
-      "label": "d2_RunSchreibstubeMenu(e)",
+      "label": "lc_KircheScriptorium(e)",
       "doc": "The player enters the Schreibstube (scriptorium) menu."
     },
     {
@@ -103,7 +103,7 @@
       "actions": [
         "opened = 0"
       ],
-      "src": "d2_RunSchreibstubeMenu:14",
+      "src": "lc_KircheScriptorium:14",
       "calls": [
         "d2_ClearStatusTextSlots"
       ],
@@ -117,7 +117,7 @@
       "actions": [
         "opened = 1"
       ],
-      "src": "d2_RunSchreibstubeMenu:31",
+      "src": "lc_KircheScriptorium:31",
       "calls": [
         "d2_ShowPersonalbuch"
       ],
@@ -131,7 +131,7 @@
       "actions": [
         "opened = 2"
       ],
-      "src": "d2_RunSchreibstubeMenu:34",
+      "src": "lc_KircheScriptorium:34",
       "calls": [
         "d2_ShowLagerOptions"
       ],
@@ -145,9 +145,9 @@
       "actions": [
         "opened = 3"
       ],
-      "src": "d2_RunSchreibstubeMenu:37",
+      "src": "lc_KircheScriptorium:37",
       "calls": [
-        "d2_RunProduktionDialog"
+        "lc_HandleProduktion"
       ],
       "doc": "Opens the production dialog to plan what the scriptorium writes."
     },
@@ -159,7 +159,7 @@
       "actions": [
         "opened = 4"
       ],
-      "src": "d2_RunSchreibstubeMenu:40",
+      "src": "lc_KircheScriptorium:40",
       "calls": [
         "d2_OpenTransportPanel"
       ],
@@ -173,7 +173,7 @@
       "actions": [
         "opened = 5"
       ],
-      "src": "d2_RunSchreibstubeMenu:43",
+      "src": "lc_KircheScriptorium:43",
       "calls": [
         "d2_OpenMeisterbriefDialog"
       ],
@@ -183,7 +183,7 @@
       "from": "menu",
       "to": "closed",
       "event": "loop-end",
-      "src": "d2_RunSchreibstubeMenu:15",
+      "src": "lc_KircheScriptorium:15",
       "doc": "The player leaves the scriptorium menu."
     }
   ]

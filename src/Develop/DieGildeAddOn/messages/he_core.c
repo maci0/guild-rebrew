@@ -237,7 +237,7 @@ float gm_GetSeasonPrice(int, unsigned char);
 int gm_GetStorageSlotCapacity(char*, int);
 int gm_GetSeasonTreasury(char*, unsigned char);
 char* cm_GetCommandResult(int);
-int d3_CollectUnusedSceneObjects(char*, char*);
+int lc_GetBauplatzObjects(char*, char*);
 int d3_FindNearestSceneObject(char*, char*);
 void d3_SelectUniverse(int, int);
 /* SIZE 0xc */
@@ -1857,14 +1857,14 @@ void he_AllocGebaeudeBauen(char* u)
 	gm_AddTime((struct pos14*) (u + 0x52), 0, 1, 0);
 	((HE_ACTION_RECORD*) u)->f_c4.s32 = 0;
 	((HE_ACTION_RECORD*) u)->f_c8.s32 = 0;
-	if (lc_GetBauplatzPrefix(((HE_ACTION_RECORD*) u)->f_b0, text) == 0) {
+	if (lc_GetGebaeudeBauklasse(((HE_ACTION_RECORD*) u)->f_b0, text) == 0) {
 		he_FreeHandlungsEinheit(u);
 		return;
 	}
 	saved = d3_CurrentContextIndex;
 	memset(list, 0, sizeof(list));
 	d3_SelectUniverse(0, 1);
-	n = d3_CollectUnusedSceneObjects(text, list);
+	n = lc_GetBauplatzObjects(text, list);
 	if (n == 0) {
 		d3_SelectUniverse(saved, 1);
 		he_FreeHandlungsEinheit(u);
@@ -2412,7 +2412,7 @@ void gm_HandleHausbau(char* action_record)
 			d3_ActiveScene,
 			*(int*) (lot_geometry + 0x50),
 			0x2c0,
-			((int) lc_CollectVegetationObjects),
+			((int) lc_GetBauplatzVegetationHelper),
 			lot_scene_objects
 		);
 		((HE_ACTION_RECORD*) buildAction)->f_d0.u8[0] = 0;
@@ -2466,7 +2466,7 @@ void gm_HandleHausbau(char* action_record)
 			d3_ActiveScene,
 			command_id_or_scene_selection,
 			0x2c0,
-			((int) lc_CollectVegetationObjects),
+			((int) lc_GetBauplatzVegetationHelper),
 			lot_scene_objects
 		);
 		for (stage_count_or_loop_cursor = 0; stage_count_or_loop_cursor < lot_scene_objects[32];
@@ -2631,7 +2631,7 @@ void gm_HandleHausbau(char* action_record)
 				owner_kind_or_building_type == 7) {
 				sv_SetBuildingFlags(construction_building);
 			}
-			d3_ReleaseUnusedSceneObjects();
+			lc_ValidateBauplatzAll();
 #if defined(REBREW_GOLD)
 			if (*(int*) (((BUILDING_RECORD*) construction_building)->scene_object.s32 + 0x1cc) == 0) {
 				d3_InflateObject((char*) ((BUILDING_RECORD*) construction_building)->scene_object.s32);

@@ -208,7 +208,7 @@
         "d2_InitPlayerBar",
         "d2_SetForm",
         "io_Text",
-        "d2_ResetBuildingUiSlots",
+        "lc_InitSlotInfo",
         "d2_DrawPanelFrame",
         "d2_CreateWindowScrollbar"
       ],

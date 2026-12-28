@@ -8,7 +8,7 @@
   "summary": "Public places and guild houses: the 15 machines of this part of the game and what activates them. The player enters a public building, and the matching machine takes over.",
   "sources": [
     {
-      "function": "d2_OpenContactEinkaufPanel",
+      "function": "lc_HandleEinkauf",
       "module": "GOLDTL",
       "va": "0x00597ec0",
       "status": "RELOC",

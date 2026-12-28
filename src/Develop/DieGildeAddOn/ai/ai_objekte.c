@@ -186,7 +186,7 @@ void amt_NotifyOfficeAppointed(void*, unsigned int);
 void amt_NotifyOfficeLost(void*, unsigned int);
 char* gm_StartFilteredEntitySearch(int, int, int);
 char* gm_FindNextFilteredEntity(void);
-int d3_CollectUnusedSceneObjects(char*, void*);
+int lc_GetBauplatzObjects(char*, void*);
 int gm_CalculateGebaeudeValue(int, int);
 float gm_RandomFloat01(void);
 /* SIZE 0x220 */
@@ -1039,9 +1039,9 @@ char* amt_FindBauplatz(char* u, int key)
 
 	saved = d3_CurrentContextIndex;
 	d3_SelectUniverse(0, 1);
-	if (lc_GetBauplatzPrefix(key, text) != 0) {
+	if (lc_GetGebaeudeBauklasse(key, text) != 0) {
 		memset(list, 0, sizeof(list));
-		n = d3_CollectUnusedSceneObjects(text, list);
+		n = lc_GetBauplatzObjects(text, list);
 		if (n != 0) {
 			if (*(char**) (u + 0x170) != 0 && *(char**) (*(char**) (u + 0x170) + 0x61) != 0 && gm_RandomMod(3) != 0) {
 				ref = *(char**) (*(char**) (u + 0x170) + 0x61);

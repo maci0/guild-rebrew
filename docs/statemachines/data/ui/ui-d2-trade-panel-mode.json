@@ -51,7 +51,7 @@
    "role": "input",
    "type": "bool",
    "init": 1,
-   "doc": "gm_IsGebaeudeOpen reports the building open, or UI flag 0x200 is set."
+   "doc": "lc_BetriebOffen reports the building open, or UI flag 0x200 is set."
   },
   {
    "name": "permit",
@@ -214,7 +214,7 @@
     "deliver = permit ? 1 : deliver"
    ],
    "calls": [
-    "gm_IsGebaeudeOpen",
+    "lc_BetriebOffen",
     "gm_HasActiveSpecialObject"
    ],
    "doc": "The own building is always usable, open or not. The test for special object 0x299 runs after the owner test in every case (0x005bb21d), so its holder also gets the delivery right here.",
@@ -231,7 +231,7 @@
     "free = 0"
    ],
    "calls": [
-    "gm_IsGebaeudeOpen",
+    "lc_BetriebOffen",
     "gm_HasActiveSpecialObject"
    ],
    "doc": "A foreign building that closed for the night stops all trade while the panel is up. Only the holder of special object 0x299 may still deliver.",
@@ -247,7 +247,7 @@
     "deliver = 1"
    ],
    "calls": [
-    "gm_IsGebaeudeOpen",
+    "lc_BetriebOffen",
     "gm_HasActiveSpecialObject"
    ],
    "doc": "The open market keeps priced trade in both directions.",
@@ -261,7 +261,7 @@
     "deliver = 1"
    ],
    "calls": [
-    "gm_IsGebaeudeOpen"
+    "lc_BetriebOffen"
    ],
    "doc": "The open counter is a foreign building, so the per frame test adds the delivery right to the import setup.",
    "src": "0x005bb193"
@@ -274,7 +274,7 @@
     "deliver = 1"
    ],
    "calls": [
-    "gm_IsGebaeudeOpen"
+    "lc_BetriebOffen"
    ],
    "doc": "An open foreign building accepts deliveries.",
    "src": "0x005bb193"

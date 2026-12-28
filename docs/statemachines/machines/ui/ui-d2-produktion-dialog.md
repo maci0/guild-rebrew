@@ -74,7 +74,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not running | enter |  | Owner check | The player opens the production dialog of a workshop to tell workers what to make. | `rows = 0`<br>`first_frame = 1`<br>`close_requested = 0`<br>`page_saved = 0`<br>`orders = 0` | `sv_MeisterAktiv` | `0x005944ea` |
 | 1 | Owner check | automatic | `owner_blocked` | Rejected | The owner may not act right now, so the dialog does not open. |  |  | `0x005944f4` |
-| 2 | Owner check | automatic |  | Room lookups | The dialog appears with the player bar, the list of producible wares and its scrollbar. The tutorial is told that dialog 0x1f opened. d2_InitPlayerBar mode is 2 for building category 0x1e, else 0. Header text 0xb7. The panel frame id depends on the category: 0x72f for 0x13, 4, 0x10. 0x70f for 8, 0xe. 0x713 for 6. 0x717 for 0x16, 0xd, 0xc, 0xb. 0x70b otherwise. |  | `d2_DispatchTutorialInput` `d2_LoadForm` `d2_CenterDialogWindows` `d2_InitPlayerBar` `d2_SetForm` `io_Text` `d2_ResetBuildingUiSlots` `d2_DrawPanelFrame` `d2_CreateWindowScrollbar` `d2_SetOverlayAnimation` | `0x0059450d` |
+| 2 | Owner check | automatic |  | Room lookups | The dialog appears with the player bar, the list of producible wares and its scrollbar. The tutorial is told that dialog 0x1f opened. d2_InitPlayerBar mode is 2 for building category 0x1e, else 0. Header text 0xb7. The panel frame id depends on the category: 0x72f for 0x13, 4, 0x10. 0x70f for 8, 0xe. 0x713 for 6. 0x717 for 0x16, 0xd, 0xc, 0xb. 0x70b otherwise. |  | `d2_DispatchTutorialInput` `d2_LoadForm` `d2_CenterDialogWindows` `d2_InitPlayerBar` `d2_SetForm` `io_Text` `lc_InitSlotInfo` `d2_DrawPanelFrame` `d2_CreateWindowScrollbar` `d2_SetOverlayAnimation` | `0x0059450d` |
 | 3 | Room lookups | automatic | `!rooms_ok` | Aborted | The building lost its workshop or store room, for example because it was destroyed. The function gives up at once. Exits at 0x0059467b or 0x0059469b. |  |  | `0x0059467b` |
 | 4 | Room lookups | automatic |  | Open, no worker selected | The building still has its rooms, so the frame goes on to handle input. |  |  | `0x005946a1` |
 | 5 | Open, no worker selected | select-worker |  | Open, workers selected | The player picked a worker portrait. From now on a ware click means a production order. |  |  | `0x005946d6` |
@@ -98,7 +98,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `enter` | d2_RunProduktionDialog(building) | The game opens this screen for the player. The call blocks until the screen is closed. |
+| `enter` | lc_HandleProduktion(building) | The game opens this screen for the player. The call blocks until the screen is closed. |
 | `select-worker` | A worker gets selected | Set outside this function. The loop only reads the selected field of the worker table. |
 | `press-ware` | Ware row button pressed | d2_DialogButtonAction is not -1, he_ActivePromptActorId equals the form id and d2_CurrentElementId equals field +0x34 of a row. |
 | `order-assigned` | Order sub machine ends in assigned | The order checks passed and the picked workers now produce the ware. |
@@ -127,7 +127,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunProduktionDialog` | native disassembly | EXACT | GOLDTL `0x005944d0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
+| `lc_HandleProduktion` | native disassembly | EXACT | GOLDTL `0x005944d0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 
 ## Sub-machines
 

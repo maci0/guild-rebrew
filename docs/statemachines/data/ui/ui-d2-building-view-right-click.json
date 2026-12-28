@@ -399,7 +399,7 @@
         "d3_SetObjectPosition",
         "d3_SetObjectAngle"
       ],
-      "doc": "In a d2_VisitedBuilding view, clearing the room also clears d2_VisitedBuilding, so one right click leaves room and building for the town. A room of type 0xf2 instead changes room through gm_ChangeBuildingRoom (not modelled).",
+      "doc": "In a d2_VisitedBuilding view, clearing the room also clears d2_VisitedBuilding, so one right click leaves room and building for the town. A room of type 0xf2 instead changes room through lc_ZimmerWechseln (not modelled).",
       "src": "0x00533688"
     },
     {

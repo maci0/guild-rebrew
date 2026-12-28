@@ -238,7 +238,7 @@
       ],
       "calls": [
         "d3_SelectUniverse",
-        "d3_ReleaseUnusedSceneObjects",
+        "lc_ValidateBauplatzAll",
         "d3_SetHighlightMode"
       ],
       "doc": "In context 0 unused scene objects are released and object highlighting is enabled only with graphic details on.",

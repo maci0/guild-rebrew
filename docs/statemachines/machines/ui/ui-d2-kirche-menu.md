@@ -45,19 +45,19 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Menu loop | The player enters the church and the hotspot list is cleared. | `opened = 0` | `d2_ClearStatusTextSlots` | `d2_RunKircheMenu:12` |
-| 1 | Menu loop | click-predigt | `ui_flag_200` | Menu loop | The player clicks the pulpit hotspot and the Predigt (sermon) dialog opens. Bit 0x200 is read as: the player controls this building. | `opened = 1` | `d2_RunChurchSermonDialog` | `d2_RunKircheMenu:32` |
-| 2 | Menu loop | click-weihwasser | `ui_flag_200 \|\| (foreign && owned)` | Menu loop | The player clicks the holy water font and the Taufe (baptism) dialog opens. With both conditions true it is called from d2_RunKircheMenu:35 and again from d2_RunKircheMenu:46. | `opened = 2` | `d2_RunTaufeDialog` | `d2_RunKircheMenu:35` |
-| 3 | Menu loop | click-beichtstuhl | `foreign && owned && beicht_ok` | Menu loop | A visitor clicks the confessional. It is only offered when the church has a confessional object (type 0xf2). | `opened = 3` | `d2_OpenBeichteDialog` | `d2_RunKircheMenu:40` |
-| 4 | Menu loop | click-spende | `foreign && owned` | Menu loop | A visitor clicks the donation box and the Spenden (donation) dialog opens. | `opened = 4` | `d2_RunKircheSpendenDialog` | `d2_RunKircheMenu:43` |
-| 5 | Menu loop | key-30 | `cheat` | Menu loop | With the all entities controllable cheat active, key 0x30 opens the confession dialog directly. | `opened = 3` | `d2_OpenBeichteDialog` | `d2_RunKircheMenu:51` |
-| 6 | Menu loop | loop-end |  | Closed | The player leaves the room or the frame loop is ended from outside. The menu function returns to its caller. |  |  | `d2_RunKircheMenu:13` |
+| 0 | Not running | enter |  | Menu loop | The player enters the church and the hotspot list is cleared. | `opened = 0` | `d2_ClearStatusTextSlots` | `lc_KircheInnenraum:12` |
+| 1 | Menu loop | click-predigt | `ui_flag_200` | Menu loop | The player clicks the pulpit hotspot and the Predigt (sermon) dialog opens. Bit 0x200 is read as: the player controls this building. | `opened = 1` | `lc_KirchePredigtInit` | `lc_KircheInnenraum:32` |
+| 2 | Menu loop | click-weihwasser | `ui_flag_200 \|\| (foreign && owned)` | Menu loop | The player clicks the holy water font and the Taufe (baptism) dialog opens. With both conditions true it is called from lc_KircheInnenraum:35 and again from lc_KircheInnenraum:46. | `opened = 2` | `lc_KircheTaufe` | `lc_KircheInnenraum:35` |
+| 3 | Menu loop | click-beichtstuhl | `foreign && owned && beicht_ok` | Menu loop | A visitor clicks the confessional. It is only offered when the church has a confessional object (type 0xf2). | `opened = 3` | `lc_KircheBeichte` | `lc_KircheInnenraum:40` |
+| 4 | Menu loop | click-spende | `foreign && owned` | Menu loop | A visitor clicks the donation box and the Spenden (donation) dialog opens. | `opened = 4` | `lc_KircheSpenden` | `lc_KircheInnenraum:43` |
+| 5 | Menu loop | key-30 | `cheat` | Menu loop | With the all entities controllable cheat active, key 0x30 opens the confession dialog directly. | `opened = 3` | `lc_KircheBeichte` | `lc_KircheInnenraum:51` |
+| 6 | Menu loop | loop-end |  | Closed | The player leaves the room or the frame loop is ended from outside. The menu function returns to its caller. |  |  | `lc_KircheInnenraum:13` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `enter` | d2_RunKircheMenu(e, msg) | The game calls this function to open the screen. |
+| `enter` | lc_KircheInnenraum(e, msg) | The game calls this function to open the screen. |
 | `click-predigt` | Click contact_PREDIGT | The player clicks the pulpit hotspot (contact_PREDIGT). |
 | `click-weihwasser` | Click ob_WEIHWASSERBECKEN | The player clicks the holy water font. |
 | `click-beichtstuhl` | Click ob_KIRCHE_BEICHTSTUHLRAUM | The player clicks the confessional. |
@@ -74,13 +74,13 @@ stateDiagram-v2
 | `owned` | input | bool | 1 |  | Word e+0x27 is not 0xffff. |
 | `beicht_ok` | input | bool | 1 |  | gm_ff_Objekt(e+0x5d, 2, 6, 0, 0xf2) is nonzero, so ob_KIRCHE_BEICHTSTUHLRAUM is registered. |
 | `cheat` | input | bool | 0 |  | gm_AllEntitiesControllable is nonzero. |
-| `opened` | output | int | 0 | 0 = none, 1 = d2_RunChurchSermonDialog, 2 = d2_RunTaufeDialog, 3 = d2_OpenBeichteDialog, 4 = d2_RunKircheSpendenDialog | Last sub dialog started. |
+| `opened` | output | int | 0 | 0 = none, 1 = lc_KirchePredigtInit, 2 = lc_KircheTaufe, 3 = lc_KircheBeichte, 4 = lc_KircheSpenden | Last sub dialog started. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunKircheMenu` | C source | EXACT | GOLDTL `0x005acc80` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
+| `lc_KircheInnenraum` | C source | EXACT | GOLDTL `0x005acc80` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 
 ## Sub-machines
 
@@ -88,5 +88,5 @@ stateDiagram-v2
 
 ## Notes
 
-- The click dispatch at d2_RunKircheMenu:38 only tests e+0x27 against gm_LocalPlayerSlot, while registration at d2_RunKircheMenu:18 also needs e+0x27 != 0xffff. For an unowned church the handles keep their old values. The guards model the registered case.
+- The click dispatch at lc_KircheInnenraum:38 only tests e+0x27 against gm_LocalPlayerSlot, while registration at lc_KircheInnenraum:18 also needs e+0x27 != 0xffff. For an unowned church the handles keep their old values. The guards model the registered case.
 - Addresses: GOLD 0x005a3960, GOLDDE 0x005a3810, GOLDTL 0x005acc80 and GOLDDETL 0x00591790.

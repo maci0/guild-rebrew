@@ -1946,7 +1946,7 @@ void d3_ApplyGraphicsOptions(void)
 
 	context = d3_CurrentContextIndex;
 	d3_SelectUniverse(0, 1);
-	d3_ReleaseUnusedSceneObjects();
+	lc_ValidateBauplatzAll();
 	if ((*(unsigned char*) &(*(int*) &io_GameOptions.d3_GfxDetails)) == 0) {
 		d3_SetHighlightMode(0);
 	}
@@ -2028,7 +2028,7 @@ void d3_ApplyGraphicsOptions(void)
 	}
 	saved = d3_CurrentContextIndex;
 	d3_SelectUniverse(0, 1);
-	d3_ReleaseUnusedSceneObjects();
+	lc_ValidateBauplatzAll();
 	if ((*(unsigned char*) &(*(int*) &io_GameOptions.d3_GfxDetails)) == 0) {
 		d3_SetHighlightMode(0);
 	}

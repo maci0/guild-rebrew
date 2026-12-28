@@ -20,7 +20,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_CanEnterGebaeude(building) is nonzero."
+      "doc": "lc_CheckOeffnungszeiten(building) is nonzero."
     },
     {
       "name": "context",
@@ -77,7 +77,7 @@
       "id": "check",
       "label": "May the building be entered?",
       "kind": "choice",
-      "doc": "The player wants to go inside and the game decides whether that is allowed. gm_CanEnterGebaeude decides, for example by ownership, opening state or legal status."
+      "doc": "The player wants to go inside and the game decides whether that is allowed. lc_CheckOeffnungszeiten decides, for example by ownership, opening state or legal status."
     },
     {
       "id": "refused",
@@ -179,7 +179,7 @@
       "to": "check",
       "event": "enter",
       "calls": [
-        "gm_CanEnterGebaeude"
+        "lc_CheckOeffnungszeiten"
       ],
       "doc": "The HUD loop asks to go inside a building.",
       "src": "0x005a80e1"

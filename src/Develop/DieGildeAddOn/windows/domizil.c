@@ -194,7 +194,7 @@ extern int sv_ClickedObjekt;
 int RegisterStatusText(char*, int, int);
 void d2_OpenTransportPanel(char*);
 void d2_ShowLagerOptions(unsigned char* buildingRecord, int ownerEntityId);
-unsigned int d2_RunProduktionDialog();
+unsigned int lc_HandleProduktion();
 void cm_AppendPacketFieldDelta(int, int, int, int*);
 int cm_RequestChangeAttribute(void);
 void d2_RunDomizilKabinettDialog(int unused, char* p);
@@ -892,7 +892,7 @@ void d2_RunAlchemistMenu(char* a, char* b)
 					sv_MessageBox((int) txt_TextTable.txt_TextEntries[16812 + r], 0x100);
 				}
 				else {
-					d2_RunProduktionDialog(a);
+					lc_HandleProduktion(a);
 				}
 			}
 			else if (sv_ClickedObjekt == alch) {

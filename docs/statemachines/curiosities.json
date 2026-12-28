@@ -584,7 +584,7 @@
     "text": "When selected workers are assigned to a product, the dialog searches existing orders against a slot field initialized to zero. A running order for a nonzero product therefore fails the comparison, and the dialog can submit a new order for that product.",
     "evidence": [
       "GOLDTL 0x0059c000",
-      "d2_ResetBuildingUiSlots:33",
+      "lc_InitSlotInfo:33",
       "d2_RunMetalProduktionDialog:117",
       "d2_RunMetalProduktionDialog:146"
     ],
@@ -875,7 +875,7 @@
       "GOLDTL 0x0050e670",
       "gm_GetKircheRank:13",
       "gm_GetKircheTop5:12",
-      "d2_RunAblassDialog:98"
+      "lc_KircheAblass:98"
     ],
     "basis": "source"
   },
@@ -892,7 +892,7 @@
     "category": "odd",
     "machine": "ui-d2-ablass-dialog",
     "text": "The dialog calculates the price using the church owner at opening. It keeps that price and crime count while open, then reads the current owner again to decide who receives the proceeds.",
-    "evidence": ["GOLDTL 0x005ab3e0", "d2_RunAblassDialog:23", "d2_RunAblassDialog:67"],
+    "evidence": ["GOLDTL 0x005ab3e0", "lc_KircheAblass:23", "lc_KircheAblass:67"],
     "basis": "source"
   },
   {

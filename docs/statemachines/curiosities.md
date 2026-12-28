@@ -248,7 +248,7 @@ Machine: [Method selection for one entity](machines/ai/ai-method-selection.md) �
 
 When selected workers are assigned to a product, the dialog searches existing orders against a slot field initialized to zero. A running order for a nonzero product therefore fails the comparison, and the dialog can submit a new order for that product.
 
-Machine: [Holzfaeller interior HUD](machines/ui/ui-d2-holzfaeller-interior-hud.md) · Evidence: `GOLDTL 0x0059c000`, `d2_ResetBuildingUiSlots:33`, `d2_RunMetalProduktionDialog:117`, `d2_RunMetalProduktionDialog:146` · Basis: byte-verified C source
+Machine: [Holzfaeller interior HUD](machines/ui/ui-d2-holzfaeller-interior-hud.md) · Evidence: `GOLDTL 0x0059c000`, `lc_InitSlotInfo:33`, `d2_RunMetalProduktionDialog:117`, `d2_RunMetalProduktionDialog:146` · Basis: byte-verified C source
 
 ### The last rumor reads past the shuffled order
 
@@ -966,7 +966,7 @@ Machine: [Gebaeude (building) visit](machines/game-rules/gebaeude-visit.md) · E
 
 The rank shown after an indulgence purchase counts every other eligible person whose total is at least as large. The church's top-five list inserts with a strict greater-than comparison, so it still shows tied people in separate positions.
 
-Machine: [Ablass (indulgence) dialog](machines/ui/ui-d2-ablass-dialog.md) · Evidence: `GOLDTL 0x0050e600`, `GOLDTL 0x0050e670`, `gm_GetKircheRank:13`, `gm_GetKircheTop5:12`, `d2_RunAblassDialog:98` · Basis: byte-verified C source
+Machine: [Ablass (indulgence) dialog](machines/ui/ui-d2-ablass-dialog.md) · Evidence: `GOLDTL 0x0050e600`, `GOLDTL 0x0050e670`, `gm_GetKircheRank:13`, `gm_GetKircheTop5:12`, `lc_KircheAblass:98` · Basis: byte-verified C source
 
 ### Only an outstanding master advertisement blocks another
 
@@ -978,7 +978,7 @@ Machine: [Meisterbrief request dialog](machines/ui/ui-d2-confirm-meisterbrief-di
 
 The dialog calculates the price using the church owner at opening. It keeps that price and crime count while open, then reads the current owner again to decide who receives the proceeds.
 
-Machine: [Ablass (indulgence) dialog](machines/ui/ui-d2-ablass-dialog.md) · Evidence: `GOLDTL 0x005ab3e0`, `d2_RunAblassDialog:23`, `d2_RunAblassDialog:67` · Basis: byte-verified C source
+Machine: [Ablass (indulgence) dialog](machines/ui/ui-d2-ablass-dialog.md) · Evidence: `GOLDTL 0x005ab3e0`, `lc_KircheAblass:23`, `lc_KircheAblass:67` · Basis: byte-verified C source
 
 ### Workshop product locks reset on loading a save
 

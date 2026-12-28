@@ -41,7 +41,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | In the city |  | initial | The player is in the city view and no building is being visited. |  |
-| May the player enter? |  | choice | Entry can be refused by gm_CanEnterGebaeude, for example for a closed building. |  |
+| May the player enter? |  | choice | Entry can be refused by lc_CheckOeffnungszeiten, for example for a closed building. |  |
 | Find the current room |  | choice | Top of the visit loop: the room object for the current room type is looked up in the building. |  |
 | Room menu running |  | normal | The interior scene is shown and the menu of this room type runs until the player moves on. The child machine lists the room menus. | [Room menu dispatcher](gebaeude-visit-room-dispatch.md) |
 | Between rooms |  | normal | The room was cleaned up; the loop waits for the frame loop to say whether the visit goes on. |  |
@@ -57,7 +57,7 @@ stateDiagram-v2
 | 4 | Find the current room | automatic | `room_found` | Room menu running | The room becomes current: its object scene is loaded only when the context byte is 0xff or the per context flag at VISIT_FLAGS is set, otherwise the loaded scene is reused. The universe is rebuilt for the room's context, d2_VisitedBuilding is set, the camera is placed, and in a foreign building of category 1 or 8 the visitor camera spot is used when it is defined. Then the menu starts. | `inside = 1` | `gm_ff_Objekt` `init_LoadObjektScene` `d3_DeflateUniverse` `d3_SelectUniverse` `d3_InflateUniverse` `ch_PreloadBuildingMotions` `d3_UpdateBuildingView` `d3_SetupInteriorScene` `d2_DispatchTutorialInput` | `gm_RunGebaeudeVisit:54` |
 | 5 | Find the current room | automatic |  | Between rooms | No room of the wanted type exists; the loop idles for a frame. |  |  | `gm_RunGebaeudeVisit:50` |
 | 6 | Room menu running | menu-returns | `visited_cleared` | Between rooms | The player chose to leave: room scripts are stopped, the scene is cleaned up and the dialog loop is asked to close. | `inside = 0` | `evt_ExitScript` `d3_CleanupBuildingScene` `d3_DeflateUniverse` | `gm_RunGebaeudeVisit:277` |
-| 7 | Room menu running | menu-returns |  | Between rooms | The player went to another room: gm_ChangeBuildingRoom stored the new room type in building +0x29, closed the menu and played the RaumWechseln sound; then room scripts are stopped and the scene is cleaned up. |  | `gm_ChangeBuildingRoom` `evt_ExitScript` `d3_CleanupBuildingScene` | `gm_RunGebaeudeVisit:274` |
+| 7 | Room menu running | menu-returns |  | Between rooms | The player went to another room: lc_ZimmerWechseln stored the new room type in building +0x29, closed the menu and played the RaumWechseln sound; then room scripts are stopped and the scene is cleaned up. |  | `lc_ZimmerWechseln` `evt_ExitScript` `d3_CleanupBuildingScene` | `gm_RunGebaeudeVisit:274` |
 | 8 | Between rooms | frame | `loop_alive` | Find the current room | The visit continues with the next room. |  |  | `gm_RunGebaeudeVisit:281` |
 | 9 | Between rooms | frame |  | In the city | The visit ends: the city scene and the saved camera are restored and the leaving sound plays. | `inside = 0`<br>`door_sound = 3` | `sv_DeselectAllObjects` `sv_ClearObjectSelection` `d3snd_FreeObjectSoundBanks` `d3_SelectUniverse` `d3_ResetWorldSceneState` `sb_PlayByName` | `gm_RunGebaeudeVisit:301` |
 
@@ -73,7 +73,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `can_enter` | input | bool | 1 |  | gm_CanEnterGebaeude(building) allows entry. |
+| `can_enter` | input | bool | 1 |  | lc_CheckOeffnungszeiten(building) allows entry. |
 | `own_building` | input | bool | 1 |  | The building owner slot +0x27 is the local player. |
 | `room_found` | input | bool | 1 |  | The building has a room object of the type stored at building +0x29. |
 | `scene_ready` | input | bool | 0 |  | The room's byte in init_SceneContextIndices is 0xfe. Then the whole scene setup of gm_RunGebaeudeVisit:52-118 is skipped, including the write of d2_VisitedBuilding and the camera placement; what 0xfe stands for is not established. |
@@ -87,7 +87,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `gm_RunGebaeudeVisit` | C source | EXACT | GOLDTL `0x005a76b0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
-| `gm_ChangeBuildingRoom` | C source | EXACT | GOLDTL `0x005a7320` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
+| `lc_ZimmerWechseln` | C source | EXACT | GOLDTL `0x005a7320` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 
 ## Sub-machines
 
@@ -97,5 +97,5 @@ stateDiagram-v2
 
 - The scene load is also forced when the context byte is 0xff or the per context flag at VISIT_FLAGS is set.
 - VISIT_MSG, VISIT_FLAGS and VISIT_STRIDE differ per edition (GoldTL 0x7746d0, 0x1043695, 0x3dc; GOLDDETL 0x71d7ec, 0xfe8595, 0x3dc; GOLD 0x6f2314, 0xfd7f75, 0x3e0).
-- gm_ChangeBuildingRoom is called while the menu runs, by sv_GameInterface and by the ground plan (d2_UpdateBuildingGroundplan). It takes either a room type or the number of a state 2 room object, and leaves the menu by setting d2_DialogCloseRequested to the current frame loop depth.
+- lc_ZimmerWechseln is called while the menu runs, by sv_GameInterface and by the ground plan (d2_UpdateBuildingGroundplan). It takes either a room type or the number of a state 2 room object, and leaves the menu by setting d2_DialogCloseRequested to the current frame loop depth.
 - Called from d2_RunWorldHudLoop.

@@ -147,7 +147,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_OpenContactEinkaufPanel` | C source | EXACT | GOLDTL `0x00597ec0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
+| `lc_HandleEinkauf` | C source | EXACT | GOLDTL `0x00597ec0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 | `d2_RunFortuneTellerHud` | C source | EXACT | GOLDTL `0x005e68e0` | [`zigeuner.c`](../../../../src/Develop/DieGildeAddOn/windows/zigeuner.c) |
 | `d2_RunGildeInfoHud` | C source | EXACT | GOLDTL `0x0059cd20` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 | `d2_StartZunftLevel2Action` | C source | EXACT | GOLDTL `0x005aa390` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |

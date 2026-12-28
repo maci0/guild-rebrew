@@ -587,7 +587,7 @@
     "reason": "Writes a NUL terminated REG_SZ registry value."
   },
   {
-    "functions": ["lc_CollectVegetationObjects"],
+    "functions": ["lc_GetBauplatzVegetationHelper"],
     "verdict": "part-of",
     "machine": "bauplatz-vegetation-visibility",
     "reason": "Scene visitor that collects up to 32 'vg' vegetation objects of a building site (skipping children of scene kind 1) for cm_ExCreateGeb to destroy when a building is placed."
@@ -598,7 +598,7 @@
     "machine": "ui-lc-building-placement"
   },
   {
-    "functions": ["lc_GetBauplatzPrefix"],
+    "functions": ["lc_GetGebaeudeBauklasse"],
     "verdict": "lookup",
     "reason": "Returns the Bauplatz (building site) name prefix of the first of 15 lc_BauplatzPrefixes entries whose 12 building type ids contain key."
   },
@@ -609,7 +609,7 @@
     "reason": "Finds the bk_ site marker within 100 units of a building's scene object and stores its node, name and position, used when a building is constructed or upgraded."
   },
   {
-    "functions": ["lc_MatchGebaeudeBauplatzNode"],
+    "functions": ["lc_GetGebaeudeBauplatzHelper"],
     "verdict": "part-of",
     "machine": "hausbau-action",
     "reason": "Scene visitor for lc_GetGebaeudeBauplatz: stops at the first 'bk_' or '!bk_' node within 100 units of the building position and copies its name."

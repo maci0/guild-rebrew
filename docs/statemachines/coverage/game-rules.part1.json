@@ -92,7 +92,7 @@
     "reason": "Returns a strength figure computed from fields of one entity record."
   },
   {
-    "functions": ["gm_ChangeBuildingRoom"],
+    "functions": ["lc_ZimmerWechseln"],
     "verdict": "part-of",
     "machine": "gebaeude-visit",
     "reason": "Sets the visited building's current room and asks the room loop of gebaeude-visit to close and reload. Also a source of d3-camera-edge-preset-view: resets both view indices to 0."

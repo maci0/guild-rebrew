@@ -46,7 +46,7 @@ stateDiagram-v2
 | 2 | Floor plan | update | `!in_building` | City coat of arms | The building was left. The plan elements are destroyed and the coat of arms returns. |  | `d2_DestroyElement` `d2_DrawSpriteFromSet` | `0x00527a46` |
 | 3 | Floor plan | update |  | Floor plan | The plan is drawn. Over a room the mouse tooltip shows the room's name. |  | `d2_QueueTexturedQuad` `gfx_GetPixel` `d2_SetMouseTooltip` | `0x00527daa` |
 | 4 | City coat of arms | update |  | City coat of arms | The player is in the town, so the corner of the HUD shows the city's coat of arms. |  | `d2_FindResourceByName` `d2_DrawSpriteFromSet` | `0x00527b39` |
-| 5 | Floor plan | left-press | `room_hit && may_enter` | Floor plan | The player clicked another room that may be entered: in a visited building the room is changed, in an own interior the room object is entered. |  | `d2_DispatchTutorialEvent` `gm_GetEntityUiFlags` `gm_ChangeBuildingRoom` `d2_EnterBuildingObjekt` | `0x00527d8f` |
+| 5 | Floor plan | left-press | `room_hit && may_enter` | Floor plan | The player clicked another room that may be entered: in a visited building the room is changed, in an own interior the room object is entered. |  | `d2_DispatchTutorialEvent` `gm_GetEntityUiFlags` `lc_ZimmerWechseln` `d2_EnterBuildingObjekt` | `0x00527d8f` |
 | 6 | Floor plan | left-press |  | Floor plan | The click hit no room, the current room, or a room that may not be entered. Nothing changes. |  |  | `0x00527d4e` |
 
 ## Events

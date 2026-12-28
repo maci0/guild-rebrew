@@ -109,7 +109,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_IsGebaeudeOpen for the route stop."
+      "doc": "lc_BetriebOffen for the route stop."
     },
     {
       "name": "resume_at",
@@ -427,7 +427,7 @@
       "event": "step",
       "guard": "authority && cmd_done && stop_open",
       "calls": [
-        "gm_IsGebaeudeOpen",
+        "lc_BetriebOffen",
         "he_BuyTransportCargoAtStop",
         "cm_SendSetHE"
       ],

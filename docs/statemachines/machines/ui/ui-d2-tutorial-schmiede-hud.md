@@ -21,7 +21,7 @@ stateDiagram-v2
     direction LR
     state "Frame loop∶ hotspots registered" as s0
     state "In d2_ShowLagerOptions" as s1
-    state "In d2_RunProduktionDialog" as s2
+    state "In lc_HandleProduktion" as s2
     state "In d2_OpenTransportPanel" as s3
     state "In d2_ShowPersonalbuch" as s4
     state "In d2_OpenMeisterbriefDialog" as s5
@@ -47,7 +47,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Frame loop: hotspots registered |  | initial | The player can click the room's labelled objects and contact points. Each frame registers the status text hotspots and compares sv_ClickedObjekt with the returned handles. Loop flags 0x67fff. |  |
 | In d2_ShowLagerOptions |  | normal | The player is inside the screen opened by d2_ShowLagerOptions. The room HUD is suspended until that screen ends. |  |
-| In d2_RunProduktionDialog |  | normal | The player is inside the screen opened by d2_RunProduktionDialog. The room HUD is suspended until that screen ends. |  |
+| In lc_HandleProduktion |  | normal | The player is inside the screen opened by lc_HandleProduktion. The room HUD is suspended until that screen ends. |  |
 | In d2_OpenTransportPanel |  | normal | The player is inside the screen opened by d2_OpenTransportPanel. The room HUD is suspended until that screen ends. |  |
 | In d2_ShowPersonalbuch |  | normal | The player is inside the screen opened by d2_ShowPersonalbuch. The room HUD is suspended until that screen ends. |  |
 | In d2_OpenMeisterbriefDialog |  | normal | The player is inside the screen opened by d2_OpenMeisterbriefDialog. The room HUD is suspended until that screen ends. |  |
@@ -59,8 +59,8 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Frame loop: hotspots registered | click-lager | `(uiFlags & 0x400) != 0 && (allowed & 0x10) != 0` | In d2_ShowLagerOptions | The player clicked contact_LAGER (storage) while it is offered, so the game opens d2_ShowLagerOptions on top of the room view. | `opened = 1` | `d2_IsTutorialActionAllowed` `RegisterStatusText` `d2_ShowLagerOptions` | `d2_RunTutorialSchmiedeHud:60` |
 | 1 | In d2_ShowLagerOptions | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunTutorialSchmiedeHud:60` |
-| 2 | Frame loop: hotspots registered | click-prod | `(uiFlags & 0x200) != 0 && (allowed & 0x20) != 0` | In d2_RunProduktionDialog | The player clicked contact_PRODUKTION_SCHMIEDEN while it is offered, so the game opens d2_RunProduktionDialog on top of the room view. | `opened = 2` | `d2_IsTutorialActionAllowed` `RegisterStatusText` `d2_RunProduktionDialog` | `d2_RunTutorialSchmiedeHud:63` |
-| 3 | In d2_RunProduktionDialog | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunTutorialSchmiedeHud:63` |
+| 2 | Frame loop: hotspots registered | click-prod | `(uiFlags & 0x200) != 0 && (allowed & 0x20) != 0` | In lc_HandleProduktion | The player clicked contact_PRODUKTION_SCHMIEDEN while it is offered, so the game opens lc_HandleProduktion on top of the room view. | `opened = 2` | `d2_IsTutorialActionAllowed` `RegisterStatusText` `lc_HandleProduktion` | `d2_RunTutorialSchmiedeHud:63` |
+| 3 | In lc_HandleProduktion | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunTutorialSchmiedeHud:63` |
 | 4 | Frame loop: hotspots registered | click-transport | `(uiFlags & 0x400) != 0 && (allowed & 0x100) != 0` | In d2_OpenTransportPanel | The player clicked contact_TRANSPORT while it is offered, so the game opens d2_OpenTransportPanel on top of the room view. | `opened = 3` | `d2_IsTutorialActionAllowed` `RegisterStatusText` `d2_OpenTransportPanel` | `d2_RunTutorialSchmiedeHud:66` |
 | 5 | In d2_OpenTransportPanel | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunTutorialSchmiedeHud:66` |
 | 6 | Frame loop: hotspots registered | click-personal | `(uiFlags & 0x400) != 0 && (allowed & 0x40) != 0` | In d2_ShowPersonalbuch | The player clicked ob_PERSONALBUCH (staff book) while it is offered, so the game opens d2_ShowPersonalbuch on top of the room view. | `opened = 4` | `d2_IsTutorialActionAllowed` `RegisterStatusText` `d2_ShowPersonalbuch` | `d2_RunTutorialSchmiedeHud:69` |
@@ -98,4 +98,4 @@ stateDiagram-v2
 ## Notes
 
 - d2_ClearStatusTextSlots runs again after the loop ends (d2_RunTutorialSchmiedeHud:77).
-- d2_OpenContactEinkaufPanel(e) runs at the end of every frame.
+- lc_HandleEinkauf(e) runs at the end of every frame.

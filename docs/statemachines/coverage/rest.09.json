@@ -812,7 +812,7 @@
     "reason": "GOLD: computes one point light's contribution to an object's vertices and appends the lit vertices with their clamped colors to the light's contribution list."
   },
   {
-    "functions": ["d3_CollectPrefixSceneObjects"],
+    "functions": ["lc_GetBauplatzObjectsHelper"],
     "verdict": "stateless",
     "reason": "Scene visitor that lists bk_ (or prefixed) objects that do not lie within 100 units of an existing building."
   },
@@ -837,7 +837,7 @@
     "reason": "Scene visitor that lists slate tower roofs (icon 0x16) for the map, up to 128."
   },
   {
-    "functions": ["d3_CollectUnusedSceneObjects"],
+    "functions": ["lc_GetBauplatzObjects"],
     "verdict": "stateless",
     "reason": "Lists prefixed scene objects and drops those whose parent or bk_ children lie within 100 units of an existing building."
   },

@@ -22,7 +22,7 @@ stateDiagram-v2
     state "Frame loop∶ hotspots registered" as s0
     state "In d2_RunRohstoffsuchenDialog" as s1
     state "In d2_OpenTransportPanel" as s2
-    state "In d2_RunProduktionDialog" as s3
+    state "In lc_HandleProduktion" as s3
     state "In d2_ShowLagerOptions" as s4
     state "In d2_OpenMeisterbriefDialog" as s5
     state "In d2_OpenBlutracheDialog" as s6
@@ -54,7 +54,7 @@ stateDiagram-v2
 | Frame loop: hotspots registered |  | initial | The player can click the room's labelled objects and contact points. Each frame registers the status text hotspots and compares sv_ClickedObjekt with the returned handles. Loop flags 0x67fff. |  |
 | In d2_RunRohstoffsuchenDialog |  | normal | The player is inside the screen opened by d2_RunRohstoffsuchenDialog. The room HUD is suspended until that screen ends. |  |
 | In d2_OpenTransportPanel |  | normal | The player is inside the screen opened by d2_OpenTransportPanel. The room HUD is suspended until that screen ends. |  |
-| In d2_RunProduktionDialog |  | normal | The player is inside the screen opened by d2_RunProduktionDialog. The room HUD is suspended until that screen ends. |  |
+| In lc_HandleProduktion |  | normal | The player is inside the screen opened by lc_HandleProduktion. The room HUD is suspended until that screen ends. |  |
 | In d2_ShowLagerOptions |  | normal | The player is inside the screen opened by d2_ShowLagerOptions. The room HUD is suspended until that screen ends. |  |
 | In d2_OpenMeisterbriefDialog |  | normal | The player is inside the screen opened by d2_OpenMeisterbriefDialog. The room HUD is suspended until that screen ends. |  |
 | In d2_OpenBlutracheDialog |  | normal | The player is inside the screen opened by d2_OpenBlutracheDialog. The room HUD is suspended until that screen ends. |  |
@@ -69,8 +69,8 @@ stateDiagram-v2
 | 1 | In d2_RunRohstoffsuchenDialog | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunZigeunerInteriorHud:41` |
 | 2 | Frame loop: hotspots registered | click-transport | `(uiFlags & 0x200) != 0` | In d2_OpenTransportPanel | The player clicked contact_TRANSPORT while it is offered, so the game opens d2_OpenTransportPanel on top of the room view. | `opened = 2` | `d2_OpenTransportPanel` | `d2_RunZigeunerInteriorHud:44` |
 | 3 | In d2_OpenTransportPanel | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunZigeunerInteriorHud:44` |
-| 4 | Frame loop: hotspots registered | click-prod | `(uiFlags & 0x200) != 0` | In d2_RunProduktionDialog | The player clicked contact_PRODUKTION_ZIGEUNER while it is offered, so the game opens d2_RunProduktionDialog on top of the room view. | `opened = 3` | `d2_RunProduktionDialog` | `d2_RunZigeunerInteriorHud:47` |
-| 5 | In d2_RunProduktionDialog | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunZigeunerInteriorHud:47` |
+| 4 | Frame loop: hotspots registered | click-prod | `(uiFlags & 0x200) != 0` | In lc_HandleProduktion | The player clicked contact_PRODUKTION_ZIGEUNER while it is offered, so the game opens lc_HandleProduktion on top of the room view. | `opened = 3` | `lc_HandleProduktion` | `d2_RunZigeunerInteriorHud:47` |
+| 5 | In lc_HandleProduktion | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunZigeunerInteriorHud:47` |
 | 6 | Frame loop: hotspots registered | click-lager | `(uiFlags & 0x200) != 0` | In d2_ShowLagerOptions | The player clicked contact_LAGER (storage) while it is offered, so the game opens d2_ShowLagerOptions on top of the room view. | `opened = 4` | `d2_ShowLagerOptions` | `d2_RunZigeunerInteriorHud:50` |
 | 7 | In d2_ShowLagerOptions | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunZigeunerInteriorHud:50` |
 | 8 | Frame loop: hotspots registered | click-meister | `(uiFlags & 0x200) != 0 && (uiFlags & 0x400) != 0` | In d2_OpenMeisterbriefDialog | The player clicked contact_MEISTERBRIEF (master certificate) while it is offered, so the game opens d2_OpenMeisterbriefDialog on top of the room view. | `opened = 5` | `d2_OpenMeisterbriefDialog` | `d2_RunZigeunerInteriorHud:53` |

@@ -33,10 +33,10 @@
     "reason": "Scans all 768 entity slots and returns 0 when any dynasty member (kind 6 or 7) lists this entity as parent, spouse or one of fewer than five children."
   },
   {
-    "functions": ["gm_CanEnterGebaeude", "gm_IsGebaeudeOpen"],
+    "functions": ["lc_CheckOeffnungszeiten", "lc_BetriebOffen"],
     "verdict": "part-of",
     "machine": "gebaeude-visit",
-    "reason": "Holds the opening-hours test against gm_BuildingHoursTable and gm_CanEnterGebaeude, the entry guard that refuses locked or closed foreign buildings and shows the closed-hours message."
+    "reason": "Holds the opening-hours test against gm_BuildingHoursTable and lc_CheckOeffnungszeiten, the entry guard that refuses locked or closed foreign buildings and shows the closed-hours message."
   },
   {
     "functions": ["gm_IsLocalSimEntity"],

@@ -212,7 +212,7 @@
     "machine": "ui-d2-compare-dialog"
   },
   {
-    "functions": ["d2_RunChurchSermonDialog"],
+    "functions": ["lc_KirchePredigtInit"],
     "verdict": "machine",
     "machine": "ui-d2-church-sermon-dialog"
   },

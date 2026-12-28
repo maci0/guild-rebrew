@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1551 464" width="1551" height="464" role="img" aria-labelledby="t d" data-machine="ui-d2-tutorial-schmiede-hud" data-key="9e00d7551c12" data-body="0 74 1551 390">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1551 464" width="1551" height="464" role="img" aria-labelledby="t d" data-machine="ui-d2-tutorial-schmiede-hud" data-key="fb5037038aed" data-body="0 74 1551 390">
 <title id="t">Tutorial Schmiede (smithy) HUD</title><desc id="d">Frame loop of the smithy used by the tutorial. Every hotspot is registered only when d2_IsTutorialActionAllowed returns 1 for its mask bit; otherwise its handle is reset to 0 in that frame.</desc>
 <style>
 .fa-bg{fill:#0a1130}
@@ -118,8 +118,8 @@
 <text x="149.5" y="96" text-anchor="middle">In d2_ShowLagerOptions</text>
 </g>
 <g class="fa-state" data-id="in-prod">
-<rect x="1259" y="106" width="244" height="44" rx="22"/>
-<text x="1381" y="133" text-anchor="middle">In d2_RunProduktionDialog</text>
+<rect x="1259" y="106" width="221" height="44" rx="22"/>
+<text x="1369.5" y="133" text-anchor="middle">In lc_HandleProduktion</text>
 </g>
 <g class="fa-state" data-id="in-transport">
 <rect x="24" y="292" width="236" height="44" rx="22"/>

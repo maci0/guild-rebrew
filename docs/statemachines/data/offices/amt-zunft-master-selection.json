@@ -258,8 +258,8 @@
         "outcome = 1"
       ],
       "calls": [
-        "lc_GetBauplatzPrefix",
-        "d3_CollectUnusedSceneObjects",
+        "lc_GetGebaeudeBauklasse",
+        "lc_GetBauplatzObjects",
         "cm_SendCopyEntityData"
       ],
       "doc": "A random unused plot is taken, falling back to the first nonzero entry. A message of type 0xd asks to build the prototype for the city character at the plot position and yaw.",

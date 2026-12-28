@@ -537,8 +537,8 @@ int cm_RequestCreateGeb(int entity_id, int building_kind, char* position, float*
 void gm_UpdateEconomyStats(void);
 int gm_FindNearestEligibleEntity(unsigned char*, int);
 int gm_CalculateGebaeudeValue(unsigned char*, int);
-int lc_GetBauplatzPrefix(int, char*);
-int d3_CollectUnusedSceneObjects(char*, char**);
+int lc_GetGebaeudeBauklasse(int, char*);
+int lc_GetBauplatzObjects(char*, char**);
 void d3_ComputeObjectYawToTarget(float*, int);
 void d3_RegisterObject(char* o);
 void d3_SetObjectPosition(char* o, float* pos);
@@ -2800,8 +2800,8 @@ void gm_InitStartingEntitiesAndRelations(void)
 			} while (building_instance_offset < 0xa900);
 			if (!done) {
 				building_kind = gm_JobToBuildingType(*(unsigned char*) (entity_zeiger + 0x164));
-				if (lc_GetBauplatzPrefix(building_kind, building_lot_prefix) &&
-					(res = d3_CollectUnusedSceneObjects(building_lot_prefix, (char**) scene_object_candidates)) != 0) {
+				if (lc_GetGebaeudeBauklasse(building_kind, building_lot_prefix) &&
+					(res = lc_GetBauplatzObjects(building_lot_prefix, (char**) scene_object_candidates)) != 0) {
 					j = 0;
 					while (j < res) {
 						if (scene_object_candidates[j]) {
@@ -3890,7 +3890,7 @@ void d3_RebuildWorldScene(void)
 	}
 	d3_EnumObjectsUniverse((int) d3_ActiveScene, 0, 0x40, (void*) d3_ClassifyBuildingSceneObject, 0);
 	d3_RebuildSceneQuadtreeAndLighting();
-	d3_ReleaseUnusedSceneObjects();
+	lc_ValidateBauplatzAll();
 	d3sm_Update((char*) *(int*) (((char*) d3_ActiveScene) + 0xb0), d3_CurrentFloor);
 }
 
