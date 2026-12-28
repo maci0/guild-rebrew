@@ -228,7 +228,7 @@
     "reason": "Copies the cell types of the path grid or of the active scene's grid into backup layer A or B, as called from ch_Update."
   },
   {
-    "functions": ["ch_BuildWalkPathBuffer"],
+    "functions": ["ch_TrackEnemy"],
     "verdict": "part-of",
     "machine": "ch-walk-waypoint-advance",
     "reason": "Converts the walker's and the target's positions to supermap cells, runs pf_FindPath, replaces the walk entry's waypoint buffer (+0xf4, count +0xf0), resets the waypoint index +0xf8 to 0 and +0xfc to -1, and stores the target position."
@@ -243,7 +243,7 @@
     "functions": ["ch_KillAllCharacter"],
     "verdict": "part-of",
     "machine": "ch-character-slot-lifecycle",
-    "reason": "Destroys every character in the 768 entries of ch_CharacterSlots and zeroes each slot."
+    "reason": "Destroys every character in the 768 entries of ch_CharacterStock and zeroes each slot."
   },
   {
     "functions": ["ch_KillCallbacks"],

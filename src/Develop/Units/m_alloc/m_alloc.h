@@ -26,7 +26,7 @@ int SetEmitterMaxTrigger(char** a, int* c);
 void ch_FreeMap(int allocation);
 int SetEmitterVelocity(char** obj, int* x, int* y, int* z);
 int SetParticlePos(char** a, int* x, int* y, int* z);
-unsigned int ch_BuildWalkPathBuffer(int self);
+unsigned int ch_TrackEnemy(int self);
 
 char* d2_LoadObj(int idx, const char* path);
 

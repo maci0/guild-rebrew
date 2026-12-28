@@ -93,7 +93,7 @@ stateDiagram-v2
 | `attach_ok` | input | bool | 1 |  | ch_AttachAni returned bewegung/gehen or bewegung/karren_ziehen. |
 | `foreign_clip` | input | bool | 0 |  | A clip other than the walk clip is in +0x70 and has not finished (+0x6d mask 0x20 clear) while +0x104 is 0. |
 | `cancel` | input | bool | 0 |  | cancel_requested byte (+0x190). |
-| `block_elapsed` | input | bool | 0 |  | ch_UpdateTime reached the block time stamp (+0x154) plus 200. |
+| `block_elapsed` | input | bool | 0 |  | ch_Timer reached the block time stamp (+0x154) plus 200. |
 | `anim_arrived` | input | bool | 0 |  | Bit 0x8 at +0x74 of the walk animation. |
 | `has_waypoint` | input | bool | 0 |  | A non-zero waypoint exists within the next 32 buffer entries. |
 | `index` | internal | int | 0 | 0.. | Waypoint index (+0xf8). |

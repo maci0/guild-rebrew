@@ -342,7 +342,7 @@
   {
     "functions": ["SetCharacterStepSample"],
     "verdict": "stateless",
-    "reason": "Copies the given name into ch_StepSampleName, the footstep sample used for characters."
+    "reason": "Copies the given name into ch_cur_stepsample, the footstep sample used for characters."
   },
   {
     "functions": ["SetCharacterToDummy"],

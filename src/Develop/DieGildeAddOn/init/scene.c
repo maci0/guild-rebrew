@@ -1337,7 +1337,7 @@ void init_LoadObjektScene(int objectTypeIndex)
 					6,
 					(void*) d3_InitBuildingSceneAnimRates
 				);
-				characterSlot = ch_Storage.ch_CharacterSlots;
+				characterSlot = ch_Storage.ch_CharacterStock;
 				do {
 					character = *characterSlot;
 					if (character != 0 &&
@@ -1365,7 +1365,7 @@ void init_LoadObjektScene(int objectTypeIndex)
 						}
 					}
 					characterSlot++;
-				} while ((int) characterSlot < ((int) (ch_Storage.ch_CharacterSlots + 0x300)));
+				} while ((int) characterSlot < ((int) (ch_Storage.ch_CharacterStock + 0x300)));
 				contextIndex = ((signed char*) init_SceneContextIndices)[objectTypeIndex];
 				d3_SceneCtxData.d3_Universes[contextIndex * 0xf8 * 4 + 0x3d5] = 0;
 				d3_SelectSceneContext(savedContext, 0);
@@ -1461,7 +1461,7 @@ void init_LoadObjektScene(int objectTypeIndex)
 					(void (*)(void)) d3_ResolveSceneObjectProtoId
 				);
 				d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 6, (void (*)(void)) d3_InitBuildingSceneAnimRates);
-				characterSlot = ch_Storage.ch_CharacterSlots;
+				characterSlot = ch_Storage.ch_CharacterStock;
 				do {
 					character = *characterSlot;
 					if (character != 0 &&
@@ -1489,7 +1489,7 @@ void init_LoadObjektScene(int objectTypeIndex)
 						}
 					}
 					characterSlot++;
-				} while ((int) characterSlot < ((int) (ch_Storage.ch_CharacterSlots + 0x300)));
+				} while ((int) characterSlot < ((int) (ch_Storage.ch_CharacterStock + 0x300)));
 				contextIndex = (signed char) init_SceneContextIndices[objectTypeIndex];
 				d3_SceneCtxData.d3_Universes[contextIndex * 0xf7 * 4 + 0x3d5] = 0;
 				d3_SelectSceneContext(savedContext, 0);
@@ -1643,7 +1643,7 @@ void init_LoadGebaeudeScene(int prototypeIndex)
 	((void (*)(int, int)) d3sm_Rebuild)(*(int*) (d3_ActiveScene + 0xb0), (int) (*(char**) &d3_CurrentFloor));
 	d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 0x160, (void*) ((int) d3_ResolveSceneObjectProtoId));
 	d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 6, (void*) ((int) d3_InitBuildingSceneAnimRates));
-	for (v = ((int) ch_Storage.ch_CharacterSlots); v < ((int) ch_Storage.ch_CharacterSlots + 0xc00); v += 4) {
+	for (v = ((int) ch_Storage.ch_CharacterStock); v < ((int) ch_Storage.ch_CharacterStock + 0xc00); v += 4) {
 		char* e = *(char**) v;
 
 		if (e != 0 && *(int*) (e + 0x88) == obj * 0x3e0 + (int) d3_SceneCtxData.d3_Universes) {
@@ -1791,7 +1791,7 @@ void init_LoadGebaeudeScene(int prototypeIndex)
 	((void (*)(int, int)) d3sm_Rebuild)(*(int*) (d3_ActiveScene + 0xb0), (int) (*(char**) &d3_CurrentFloor));
 	d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 0x160, (void*) ((int) d3_ResolveSceneObjectProtoId));
 	d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 6, (void*) ((int) d3_InitBuildingSceneAnimRates));
-	for (v = ((int) ch_Storage.ch_CharacterSlots); v < ((int) ch_Storage.ch_CharacterSlots + 0xc00); v += 4) {
+	for (v = ((int) ch_Storage.ch_CharacterStock); v < ((int) ch_Storage.ch_CharacterStock + 0xc00); v += 4) {
 		char* e = *(char**) v;
 
 		if (e != 0 && *(int*) (e + 0x88) == obj * 0x3dc + (int) d3_SceneCtxData.d3_Universes) {
@@ -5280,7 +5280,7 @@ void d3_UpdateBuildingView(unsigned char* building, int queryId)
 	else {
 		count = (rec->category == 1) ? 4 : 8;
 	}
-	p = (unsigned char**) ch_Storage.ch_CharacterSlots;
+	p = (unsigned char**) ch_Storage.ch_CharacterStock;
 	do {
 		obj = *p;
 		if (obj != 0 && d3t_GetUniverseByPtr(*(int*) (obj + 0x88)) == type) {
@@ -5293,7 +5293,7 @@ void d3_UpdateBuildingView(unsigned char* building, int queryId)
 			}
 		}
 		p++;
-	} while ((int) p < ((int) &ch_Storage.ch_CharacterSlots + 0xc00));
+	} while ((int) p < ((int) &ch_Storage.ch_CharacterStock + 0xc00));
 	p = (unsigned char**) (((char*) spiel_ActorSlots.gm_EntitySlotTable) + 0x184);
 	do {
 		obj = *p;

@@ -5,7 +5,7 @@
   "parent": "characters-overview",
   "subsystem": "characters",
   "kind": "dispatcher",
-  "summary": "Each character owns a linked queue of action entries. ch_UpdateAction runs the handler of the head entry once per ch_Update pass. ch_Open registers one handler per action kind in ch_ActionDefinitions.",
+  "summary": "Each character owns a linked queue of action entries. ch_UpdateAction runs the handler of the head entry once per ch_Update pass. ch_Open registers one handler per action kind in ch_Functions.",
   "sources": [
     {
       "function": "ch_UpdateAction",

@@ -442,10 +442,10 @@ Game functions cited as the source of a machine.
 | `ch_CheckAniMorph` | [Action completion callback latch](machines/characters/ch-action-completion-latch.md) | source | EXACT |
 | `ch_CheckAniMorph` | [Animation slots and morph transitions](machines/characters/ch-ani-morph.md) | source | EXACT |
 | `ch_CheckAniMorph` | [Idle noise animation](machines/characters/ch-idle-noise-animation.md) | source | EXACT |
-| `ch_Close` | [Character slot table (ch_CharacterSlots)](machines/characters/ch-character-slot-lifecycle.md) | source | EXACT |
-| `ch_Create` | [Character slot table (ch_CharacterSlots)](machines/characters/ch-character-slot-lifecycle.md) | source | EXACT |
+| `ch_Close` | [Character slot table (ch_CharacterStock)](machines/characters/ch-character-slot-lifecycle.md) | source | EXACT |
+| `ch_Create` | [Character slot table (ch_CharacterStock)](machines/characters/ch-character-slot-lifecycle.md) | source | EXACT |
 | `ch_Create` | [Characters overview](machines/characters/characters-overview.md) | source | EXACT |
-| `ch_CreateByHandle` | [Character slot table (ch_CharacterSlots)](machines/characters/ch-character-slot-lifecycle.md) | source | EXACT |
+| `ch_CreateByHandle` | [Character slot table (ch_CharacterStock)](machines/characters/ch-character-slot-lifecycle.md) | source | EXACT |
 | `ch_CreateCharacterAtSceneObject` | [Characters overview](machines/characters/characters-overview.md) | source | EXACT |
 | `ch_CreateCharacterAtSceneObject` | [Create character at scene object](machines/characters/ch-create-at-scene-object.md) | source | EXACT |
 | `ch_CreateMesh` | [Character flag word (+0x8c)](machines/characters/ch-character-flags.md) | source | EXACT |
@@ -470,10 +470,10 @@ Game functions cited as the source of a machine.
 | `ch_HandleFades` | [Character flag word (+0x8c)](machines/characters/ch-character-flags.md) | source | EXACT |
 | `ch_HandleFades` | [Global fade slots](machines/characters/ch-fade-slots.md) | source | EXACT |
 | `ch_InsertAction` | [Action queue entry lifecycle](machines/characters/ch-action-entry-lifecycle.md) | source | EXACT |
-| `ch_Kill` | [Character slot table (ch_CharacterSlots)](machines/characters/ch-character-slot-lifecycle.md) | source | EXACT |
-| `ch_KillAllCharacter` | [Character slot table (ch_CharacterSlots)](machines/characters/ch-character-slot-lifecycle.md) | source | EXACT |
+| `ch_Kill` | [Character slot table (ch_CharacterStock)](machines/characters/ch-character-slot-lifecycle.md) | source | EXACT |
+| `ch_KillAllCharacter` | [Character slot table (ch_CharacterStock)](machines/characters/ch-character-slot-lifecycle.md) | source | EXACT |
 | `ch_LeaveLowPolyUnchanged` | [Low poly model switch](machines/characters/ch-lowpoly-switch.md) | source | EXACT |
-| `ch_Load` | [Character slot table (ch_CharacterSlots)](machines/characters/ch-character-slot-lifecycle.md) | source | EXACT |
+| `ch_Load` | [Character slot table (ch_CharacterStock)](machines/characters/ch-character-slot-lifecycle.md) | source | EXACT |
 | `ch_Open` | [Character action dispatch](machines/characters/ch-action-queue.md) | source | EXACT |
 | `ch_Pause` | [Wait action (kind 59)](machines/characters/ch-wait-action.md) | source | EXACT |
 | `ch_PauseCharacter` | [Animation pause toggle](machines/characters/ch-animation-pause.md) | source | EXACT |
@@ -487,7 +487,7 @@ Game functions cited as the source of a machine.
 | `ch_SetVisible` | [Low poly model switch](machines/characters/ch-lowpoly-switch.md) | source | EXACT |
 | `ch_SittingDown` | [Character flag word (+0x8c)](machines/characters/ch-character-flags.md) | source | EXACT |
 | `ch_SittingDown` | [Sit down animation event (kind 47)](machines/characters/ch-animation-event.md) | source | EXACT |
-| `ch_SpawnEntityCharacter` | [Character slot table (ch_CharacterSlots)](machines/characters/ch-character-slot-lifecycle.md) | source | EXACT |
+| `ch_SpawnEntityCharacter` | [Character slot table (ch_CharacterStock)](machines/characters/ch-character-slot-lifecycle.md) | source | EXACT |
 | `ch_StandUp` | [Character flag word (+0x8c)](machines/characters/ch-character-flags.md) | source | EXACT |
 | `ch_StandUp` | [Stand up animation (kind 48)](machines/characters/ch-stand-up-animation.md) | source | EXACT |
 | `ch_StartFade` | [Character flag word (+0x8c)](machines/characters/ch-character-flags.md) | source | EXACT |

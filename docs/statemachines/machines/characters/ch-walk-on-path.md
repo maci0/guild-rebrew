@@ -87,7 +87,7 @@ stateDiagram-v2
 | 13 | Walking along waypoints | tick | `rebuild_flag && !path_ok` | Entry removed | A new path was requested but none was found, so the walk ends. |  | `ch_WalkOnPathInit` | `ch_WalkOnPathInit:125` |
 | 14 | Walking along waypoints | tick | `rebuild_flag && !attach_ok` | Entry removed | A new path was found but the walk animation could not be restarted, so the walk ends. |  | `ch_WalkOnPathAttachAni` | `ch_WalkOnPathAttachAni:35` |
 | 15 | Walking along waypoints | tick | `rebuild_flag` | Walking along waypoints | Flag 0x20 resets the call counter to 0, which rebuilds the path. | `rebuild_flag = 0` | `ch_WalkOnPathInit` `ch_WalkOnPathAttachAni` | `ch_WalkOnPath:56` |
-| 16 | Walking along waypoints | tick | `step_result == 1` | Blocked, waiting 225 ticks | Animation speed drops to 0.01 and +0x154 takes ch_UpdateTime. |  | `ch_GetNewPath` | `ch_WalkOnPathHandlePath:83` |
+| 16 | Walking along waypoints | tick | `step_result == 1` | Blocked, waiting 225 ticks | Animation speed drops to 0.01 and +0x154 takes ch_Timer. |  | `ch_GetNewPath` | `ch_WalkOnPathHandlePath:83` |
 | 17 | Walking along waypoints | tick | `step_result == 2` | Entry removed | The waypoint step reported that the path is finished, so the animation is ended and the action removed. |  | `ch_CreateMorph` `ch_DeleteAction` | `ch_WalkOnPathHandlePath:168` |
 | 18 | Walking along waypoints | tick | `step_result == 4` | Entry removed | The waypoint step reported a dead end, so the path buffer is freed and the action removed. |  | `ch_CreateMorph` `m_free_debug` `ch_DeleteAction` | `ch_WalkOnPathHandlePath:95` |
 | 19 | Walking along waypoints | tick | `step_result == 3` | Path used up, walking to the exact end position | The waypoint buffer is freed and the animation is aimed at the exact end position (+0x144). |  |  | `ch_WalkOnPathHandlePath:159` |
@@ -113,7 +113,7 @@ stateDiagram-v2
 | `scene_locked` | input | bool | 0 |  | Byte +0x3d5 of the character's scene. |
 | `path_ok` | input | bool | 1 |  | ch_WalkOnPathInit found a path. It removes the entry itself on every failure. |
 | `attach_ok` | input | bool | 1 |  | ch_WalkOnPathAttachAni attached bewegung/gehen or bewegung/karren_ziehen. |
-| `block_elapsed` | input | bool | 0 |  | ch_UpdateTime reached the block time stamp plus 225. |
+| `block_elapsed` | input | bool | 0 |  | ch_Timer reached the block time stamp plus 225. |
 | `turn_anim` | input | int | 0 | 0 = none, 1 = running, 2 = finished | Animation in +0x70 while flag 0x40 is set. |
 | `step_result` | input | int | 0 | 0 = continue, 1 = blocked, wait, 2 = path finished, 3 = retarget exact end position, 4 = replan found no way | Outcome of ch_WalkOnPathHandlePath in this call. |
 | `anim_arrived` | input | bool | 0 |  | Bit 0x8 at +0x74 of the walk animation: the target point is reached. |

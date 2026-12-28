@@ -1105,7 +1105,7 @@
     "reason": "Reads a size word, allocates that many bytes under the caller's tag and reads the buffer into it."
   },
   {
-    "functions": ["ch_AllocMap"],
+    "functions": ["ch_CreateMap"],
     "verdict": "stateless",
     "reason": "Allocates a 0x14 byte ch_map record and stores the map value at +0x10."
   },
@@ -1113,7 +1113,7 @@
     "functions": ["ch_CreateByHandle"],
     "verdict": "machine",
     "machine": "ch-character-slot-lifecycle",
-    "reason": "Allocates a zeroed 0x244 byte character and installs it in ch_CharacterSlots at the given index unless that slot is taken; the record's first word is its index."
+    "reason": "Allocates a zeroed 0x244 byte character and installs it in ch_CharacterStock at the given index unless that slot is taken; the record's first word is its index."
   },
   {
     "functions": ["ch_AttachTransport"],
@@ -1125,7 +1125,7 @@
     "functions": ["ch_Create"],
     "verdict": "machine",
     "machine": "ch-character-slot-lifecycle",
-    "reason": "Allocates a zeroed 0x244 byte character and installs it in the first free of the 0x300 ch_CharacterSlots, or frees it and reports too many characters."
+    "reason": "Allocates a zeroed 0x244 byte character and installs it in the first free of the 0x300 ch_CharacterStock, or frees it and reports too many characters."
   },
   {
     "functions": ["ch_FreeAuxData"],

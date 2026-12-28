@@ -14788,7 +14788,7 @@ int gm_RunGebaeudeVisit(char* o, int p2)
 	else {
 		sb_PlayByName(d3snd_DoorRoomSampleBank, "FremdesGeschaeftBetreten_s", 1, 0x3f, 0x7f, 0, 0);
 	}
-	strcpy(ch_StepSampleName, "normal_s");
+	strcpy(ch_cur_stepsample, "normal_s");
 
 	gm_ff_Objekt(*(int*) (o + 0x5d), 1, 0, *(u16*) (o + 0x29));
 	sb_LoadBuildingVoiceBanks(o);
@@ -15093,7 +15093,7 @@ void d2_EnterGebaeudeInterior(unsigned char* building)
 	saved.rotation[0] = *(float*) &hud_State.d3_CameraTargetRotation;
 	saved.rotation[1] = (*(float*) ((char*) hud_State.d3_CameraTargetRotation + 0x4));
 	saved.rotation[2] = (*(float*) ((char*) hud_State.d3_CameraTargetRotation + 0x8));
-	strcpy(ch_StepSampleName, "normal_s");
+	strcpy(ch_cur_stepsample, "normal_s");
 	context_index = init_AllocateGebaeudeSceneSlot(buildingPtr);
 	context_offset = context_index * SCENE_CONTEXT_STRIDE;
 	*(int*) (context_offset + ((int) &d3_SceneCtxData.d3_Universes + 0xb8)) =

@@ -4,7 +4,7 @@ Generated from [`data/characters/ch-action-entry-lifecycle.json`](../../data/cha
 
 [Atlas](../../README.md) / [characters](README.md) / [All systems of the game](../app/game-systems.md) / [Characters overview](characters-overview.md) / [Character action dispatch](ch-action-queue.md)
 
-One of the 2000 entries of ch_ActionQueuePool. ch_InsertAction links an entry in front of an existing one, ch_UpdateAction runs it while it is the head, and ch_DeleteAction unlinks and clears it.
+One of the 2000 entries of ch_ActionQueue. ch_InsertAction links an entry in front of an existing one, ch_UpdateAction runs it while it is the head, and ch_DeleteAction unlinks and clears it.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ch-action-entry-lifecycle)
 

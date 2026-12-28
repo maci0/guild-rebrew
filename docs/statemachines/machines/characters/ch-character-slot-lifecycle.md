@@ -1,20 +1,20 @@
-# Character slot table (ch_CharacterSlots)
+# Character slot table (ch_CharacterStock)
 
 Generated from [`data/characters/ch-character-slot-lifecycle.json`](../../data/characters/ch-character-slot-lifecycle.json). Do not edit.
 
 [Atlas](../../README.md) / [characters](README.md) / [All systems of the game](../app/game-systems.md) / [Characters overview](characters-overview.md)
 
-ch_CharacterSlots holds 768 pointers to 0x244 byte character records. ch_Create takes the first empty slot and writes its index into the record; a save game load claims a given slot with ch_CreateByHandle. ch_Kill empties the slot, marks the record with -1 and frees it together with its action queue entries and 3D objects. Clear and shutdown destroy every occupied slot.
+ch_CharacterStock holds 768 pointers to 0x244 byte character records. ch_Create takes the first empty slot and writes its index into the record; a save game load claims a given slot with ch_CreateByHandle. ch_Kill empties the slot, marks the record with -1 and frees it together with its action queue entries and 3D objects. Clear and shutdown destroy every occupied slot.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ch-character-slot-lifecycle)
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| lifecycle | 3 (Component) | 3 | 19 | `ch_CharacterSlots[i] (0 = free)` |
+| lifecycle | 3 (Component) | 3 | 19 | `ch_CharacterStock[i] (0 = free)` |
 
 Reviewed: a second reader compared every transition with the code.
 
-![Character slot table (ch_CharacterSlots)](../../svg/characters/ch-character-slot-lifecycle.svg)
+![Character slot table (ch_CharacterStock)](../../svg/characters/ch-character-slot-lifecycle.svg)
 
 ```mermaid
 stateDiagram-v2
@@ -90,7 +90,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `used` | internal | int | 0 | 0..768 | Number of occupied entries in ch_CharacterSlots. |
+| `used` | internal | int | 0 | 0..768 | Number of occupied entries in ch_CharacterStock. |
 | `slot_free` | input | bool | 1 |  | The slot index requested by a save game load is empty. |
 | `mesh_ok` | input | bool | 1 |  | ch_CreateMesh loaded the character's model at the requested position. |
 

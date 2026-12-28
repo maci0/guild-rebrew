@@ -904,7 +904,7 @@ void d2_UpdateCityScrollMap(int* state)
 	d2_CurrentWindowId = state[2];
 	for (i = 0; i < 0x300; i++) {
 		slot = state + 0x637 + i;
-		obj = (int) ch_Storage.ch_CharacterSlots[i];
+		obj = (int) ch_Storage.ch_CharacterStock[i];
 		if (obj == 0) {
 			goto next;
 		}

@@ -72,7 +72,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "ch_UpdateTime reached the block time stamp plus 225."
+      "doc": "ch_Timer reached the block time stamp plus 225."
     },
     {
       "name": "turn_anim",
@@ -380,7 +380,7 @@
       "calls": [
         "ch_GetNewPath"
       ],
-      "doc": "Animation speed drops to 0.01 and +0x154 takes ch_UpdateTime.",
+      "doc": "Animation speed drops to 0.01 and +0x154 takes ch_Timer.",
       "src": "ch_WalkOnPathHandlePath:83"
     },
     {

@@ -887,16 +887,16 @@ char* DummyBlocked(char** dummy, int* range)
 	slot_index = 0;
 	d3r_World(*dummy, *dummy + 0x4c, dummy_position);
 	for (; slot_index < 0x300; slot_index++) {
-		character = ((char**) ch_Storage.ch_CharacterSlots)[slot_index];
+		character = ((char**) ch_Storage.ch_CharacterStock)[slot_index];
 		if (character != 0 && *(char**) (character + 0x88) == ((char*) d3_ActiveScene) &&
 			*(int*) (character + 0x2c) == evt_ActiveContextId) {
 			if (vCmp((float*) (*(char**) (character + 0x34) + 0x4c), dummy_position, *range)) {
-				blocking_character = ((char**) ch_Storage.ch_CharacterSlots)[slot_index];
+				blocking_character = ((char**) ch_Storage.ch_CharacterStock)[slot_index];
 				break;
 			}
-			action = *(char**) (((char**) ch_Storage.ch_CharacterSlots)[slot_index] + 0x128);
+			action = *(char**) (((char**) ch_Storage.ch_CharacterStock)[slot_index] + 0x128);
 			if (action != 0 && action[9] == 0x2d && vCmp((float*) (action + 0x134), dummy_position, *range)) {
-				blocking_character = ((char**) ch_Storage.ch_CharacterSlots)[slot_index];
+				blocking_character = ((char**) ch_Storage.ch_CharacterStock)[slot_index];
 				break;
 			}
 		}
@@ -916,7 +916,7 @@ int CharacterCount(void)
 	int find;
 	find = d3_ActiveScene;
 	n = 0;
-	for (i = (int) ch_Storage.ch_CharacterSlots; i < (int) ch_Storage.ch_CharacterSlots + 0xc00; i += 4) {
+	for (i = (int) ch_Storage.ch_CharacterStock; i < (int) ch_Storage.ch_CharacterStock + 0xc00; i += 4) {
 		int p;
 		p = *(int*) i;
 		if (p != 0 && *(int*) (p + 0x88) == find) {
@@ -1052,7 +1052,7 @@ int GetCharacterSubObjectHandle(char** character, int* selector)
 /* ADDRESS: GOLDDE 0x0040d060 */
 int SetCharacterStepSample(char** sample_name)
 {
-	strcpy(ch_StepSampleName, *sample_name);
+	strcpy(ch_cur_stepsample, *sample_name);
 	return 1;
 }
 

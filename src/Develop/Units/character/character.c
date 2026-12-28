@@ -35,12 +35,12 @@
 /* clang-format on */
 
 char ch_AnimationPath[256] = "x:\\gfx\\engine\\animations\\character";
-char ch_WalkPathCells[1024];
+char ch_PE[1024];
 unsigned int ch_ReservedTime = 0xffffffff;
 unsigned int ch_LastUpdateTime = 0xffffffff;
 unsigned int ch_ReservedFlag = 1;
 unsigned char ch_DefaultMirrorFlag = 1;
-char ch_StepSampleName[96] = "normal_s";
+char ch_cur_stepsample[96] = "normal_s";
 float ch_GameWalkSpeedScale = 1.0f;
 int ch_RenderSceneId = -1;
 int ch_RenderSectorId = -1;
@@ -49,8 +49,8 @@ int ch_AttachFrameValue = 2;
 int ch_SkipUpdateFlag = 1;
 int ch_DirtyGridMinX = 256;
 int ch_DirtyGridMinY = 256;
-char* ch_ActionQueuePool = 0;
-int ch_UpdateTime = 0;
+char* ch_ActionQueue = 0;
+int ch_Timer = 0;
 char ch_SceneDebugSwitch = 0;
 int d3snd_FootstepSampleBank = 0;
 int ch_FootstepVoicesThisFrame = 0;
@@ -195,10 +195,10 @@ void ch_HandleFades(void)
 	int i;
 
 	for (i = 0; i < 16; i++) {
-		obj = ((Fade_4027b0*) ch_Storage.ch_FadeSlots)[i].obj;
+		obj = ((Fade_4027b0*) ch_Storage.ch_FadeInfo)[i].obj;
 		if (obj != 0) {
-			t = ((float) ch_UpdateTime - ((Fade_4027b0*) ch_Storage.ch_FadeSlots)[i].start) * 0.02f;
-			if (!((Fade_4027b0*) ch_Storage.ch_FadeSlots)[i].fade_in) {
+			t = ((float) ch_Timer - ((Fade_4027b0*) ch_Storage.ch_FadeInfo)[i].start) * 0.02f;
+			if (!((Fade_4027b0*) ch_Storage.ch_FadeInfo)[i].fade_in) {
 				t = 1.0f - t;
 			}
 			if (!(t > 0.0f)) {
@@ -238,7 +238,7 @@ void ch_HandleFades(void)
 				else if (a == 255.0f) {
 					ch_SetVisible(obj, 1);
 				}
-				((Fade_4027b0*) ch_Storage.ch_FadeSlots)[i].obj = 0;
+				((Fade_4027b0*) ch_Storage.ch_FadeInfo)[i].obj = 0;
 			}
 		}
 	}
@@ -271,16 +271,16 @@ void ch_StartFade(char* e, char b)
 	char* o;
 
 	for (i = 0; i < 16; i++) {
-		if (((E402950*) ch_Storage.ch_FadeSlots)[i].e == 0) {
+		if (((E402950*) ch_Storage.ch_FadeInfo)[i].e == 0) {
 			break;
 		}
 	}
 	if (i >= 16) {
 		return;
 	}
-	((E402950*) ch_Storage.ch_FadeSlots)[i].e = e;
-	((E402950*) ch_Storage.ch_FadeSlots)[i].b = b;
-	((E402950*) ch_Storage.ch_FadeSlots)[i].c = ch_UpdateTime - 1;
+	((E402950*) ch_Storage.ch_FadeInfo)[i].e = e;
+	((E402950*) ch_Storage.ch_FadeInfo)[i].b = b;
+	((E402950*) ch_Storage.ch_FadeInfo)[i].c = ch_Timer - 1;
 	ch_SetVisible(e, 1);
 	*(int*) &v = 0;
 	v.r = 0xff;
@@ -491,7 +491,7 @@ int ch_CountOccupiedQueueSlots(void)
 	int count;
 	int i;
 
-	base = (CH_QUEUE_SLOT*) ch_ActionQueuePool;
+	base = (CH_QUEUE_SLOT*) ch_ActionQueue;
 	count = 0;
 	for (i = 0; i < 2000; i++) {
 		if ((base++)->belegt != 0) {
@@ -515,7 +515,7 @@ int ch_GetCharacterCount(int contextIndexArg, int includeTypeOne)
 	void* e;
 
 	count = 0;
-	p = ch_Storage.ch_CharacterSlots;
+	p = ch_Storage.ch_CharacterStock;
 	do {
 		e = *p;
 		if (e != 0) {
@@ -527,7 +527,7 @@ int ch_GetCharacterCount(int contextIndexArg, int includeTypeOne)
 			}
 		}
 		p++;
-	} while ((int) p < ((int) &ch_Storage.ch_CharacterSlots + 0xc00));
+	} while ((int) p < ((int) &ch_Storage.ch_CharacterStock + 0xc00));
 	return count;
 }
 
@@ -543,7 +543,7 @@ int ch_GetCharacterCountRadius(int universe_index, int include_stationary, float
 	void* e;
 
 	count = 0;
-	p = ch_Storage.ch_CharacterSlots;
+	p = ch_Storage.ch_CharacterStock;
 	do {
 		e = *p;
 		if (e != 0) {
@@ -557,7 +557,7 @@ int ch_GetCharacterCountRadius(int universe_index, int include_stationary, float
 			}
 		}
 		p++;
-	} while ((int) p < ((int) ch_Storage.ch_CharacterSlots + 0xc00));
+	} while ((int) p < ((int) ch_Storage.ch_CharacterStock + 0xc00));
 	return count;
 }
 #else
@@ -570,7 +570,7 @@ int ch_GetCharacterCountRadius(int universe_index, int include_stationary, float
 	void* obj;
 
 	count = 0;
-	cursor = ch_Storage.ch_CharacterSlots;
+	cursor = ch_Storage.ch_CharacterStock;
 	do {
 		obj = *cursor;
 		if (obj != 0) {
@@ -584,7 +584,7 @@ int ch_GetCharacterCountRadius(int universe_index, int include_stationary, float
 			}
 		}
 		cursor++;
-	} while ((int) cursor < ((int) &ch_Storage.ch_CharacterSlots + 0xc00));
+	} while ((int) cursor < ((int) &ch_Storage.ch_CharacterStock + 0xc00));
 	return count;
 }
 #endif
@@ -600,7 +600,7 @@ int ch_CountActiveCharacters(int context, int includeHidden)
 	void* e;
 
 	count = 0;
-	p = ch_Storage.ch_CharacterSlots;
+	p = ch_Storage.ch_CharacterStock;
 	do {
 		e = *p;
 		if (e != 0 && *(int*) ((char*) e + 0x124) != 0) {
@@ -612,7 +612,7 @@ int ch_CountActiveCharacters(int context, int includeHidden)
 			}
 		}
 		p++;
-	} while ((int) p < ((int) ch_Storage.ch_CharacterSlots + 0xc00));
+	} while ((int) p < ((int) ch_Storage.ch_CharacterStock + 0xc00));
 	return count;
 }
 #endif
@@ -657,7 +657,7 @@ void ch_ApplyCharacterSeparation(char* character)
 		if (i >= 0xf) {
 			break;
 		}
-		e = ((char**) ch_Storage.ch_CharacterSlots)[j];
+		e = ((char**) ch_Storage.ch_CharacterStock)[j];
 		if (e != 0 && character != e && *(int*) (character + 0x2c) == *(int*) (e + 0x2c) &&
 			*(int*) (character + 0x30) == *(int*) (e + 0x30) && (*(unsigned short*) (character + 0x8c) & 8) == 0 &&
 			(*(unsigned short*) (character + 0x8c) & 0x10) == 0 && *(int*) (character + 0x124) == 0) {
@@ -671,7 +671,7 @@ void ch_ApplyCharacterSeparation(char* character)
 				}
 			}
 			if (vCmp((float*) (*(char**) (character + 0x34) + 0x4c), (float*) (s + 0x4c), limit) != 0) {
-				list[i] = (int) ((char**) ch_Storage.ch_CharacterSlots)[j];
+				list[i] = (int) ((char**) ch_Storage.ch_CharacterStock)[j];
 				i++;
 			}
 		}
@@ -730,14 +730,14 @@ void ch_SetNewPosition(void)
 	void** p;
 	void* e;
 
-	p = ch_Storage.ch_CharacterSlots;
+	p = ch_Storage.ch_CharacterStock;
 	do {
 		e = *p;
 		if (e != 0 && (*(unsigned char*) ((char*) e + 0x8c) & 1) != 0 && *(int*) ((char*) e + 0x88) == d3_ActiveScene) {
 			d3_SetObjectPostCenter((char*) *(int*) ((char*) e + 0x34), (int*) ((char*) e + 0x54));
 		}
 		p++;
-	} while ((int) p < (int) (ch_Storage.ch_CharacterSlots + 0x300));
+	} while ((int) p < (int) (ch_Storage.ch_CharacterStock + 0x300));
 }
 
 /* --- ch_RestorePosition.c --- */
@@ -754,7 +754,7 @@ void ch_RestorePosition(void)
 	float position[4];
 	float value;
 
-	p = (char**) ch_Storage.ch_CharacterSlots;
+	p = (char**) ch_Storage.ch_CharacterStock;
 	do {
 		obj = *p;
 		if (obj != 0 && (obj[0x8c] & 1) != 0 && *(int*) (obj + 0x88) == d3_ActiveScene) {
@@ -776,7 +776,7 @@ void ch_RestorePosition(void)
 			obj[0x8c] &= ~1;
 		}
 		p++;
-	} while ((int) p < (int) ((char**) ch_Storage.ch_CharacterSlots + 0x300));
+	} while ((int) p < (int) ((char**) ch_Storage.ch_CharacterStock + 0x300));
 }
 
 /* --- ch_Kill.c --- */
@@ -794,11 +794,11 @@ int ch_Kill(char* obj)
 	int saved;
 
 	if (obj != 0) {
-		while (((char**) ch_Storage.ch_CharacterSlots)[i] != obj && i < 0x300) {
+		while (((char**) ch_Storage.ch_CharacterStock)[i] != obj && i < 0x300) {
 			i++;
 		}
 		if (i < 0x300) {
-			((char**) ch_Storage.ch_CharacterSlots)[i] = 0;
+			((char**) ch_Storage.ch_CharacterStock)[i] = 0;
 			*(int*) obj = -1;
 			ch_DeleteActionQueue(obj);
 			if (*(int*) (obj + 0x34) != 0) {
@@ -846,12 +846,12 @@ void* ch_Create(void)
 
 	p = m_alloc(0x244, "ch:Create:Character");
 	memset(p, 0, 0x244);
-	if (ch_Storage.ch_CharacterSlots[i] != 0) {
-		while (i < 0x300 && ch_Storage.ch_CharacterSlots[++i] != 0) {
+	if (ch_Storage.ch_CharacterStock[i] != 0) {
+		while (i < 0x300 && ch_Storage.ch_CharacterStock[++i] != 0) {
 		}
 	}
 	if (i < 0x300) {
-		ch_Storage.ch_CharacterSlots[i] = p;
+		ch_Storage.ch_CharacterStock[i] = p;
 		((CH_CHARACTER_RECORD*) p)->f_0 = i;
 		return p;
 	}
@@ -872,10 +872,10 @@ void* ch_CreateByHandle(int index)
 
 	p = (void*) m_alloc(0x244, "ch:Create:Character");
 	memset(p, 0, 0x244);
-	if (ch_Storage.ch_CharacterSlots[index] != 0) {
+	if (ch_Storage.ch_CharacterStock[index] != 0) {
 		return 0;
 	}
-	ch_Storage.ch_CharacterSlots[index] = p;
+	ch_Storage.ch_CharacterStock[index] = p;
 	*(int*) p = index;
 	return p;
 }
@@ -895,7 +895,7 @@ void* ch_FindCharacter(int name)
 
 	i = 0;
 	do {
-		e = ch_Storage.ch_CharacterSlots[i];
+		e = ch_Storage.ch_CharacterStock[i];
 		if (e != 0) {
 			if (strcmpi((char*) *(int*) ((char*) e + 0x34), (char*) name) == 0) {
 				break;
@@ -904,7 +904,7 @@ void* ch_FindCharacter(int name)
 		i++;
 	} while (i < 0x300);
 	if (i < 0x300) {
-		return ch_Storage.ch_CharacterSlots[i];
+		return ch_Storage.ch_CharacterStock[i];
 	}
 	return 0;
 }
@@ -919,9 +919,9 @@ void* ch_FindCharacterByObj(int key)
 	void* p;
 
 	for (i = 0; i < 0x300; i++) {
-		p = ch_Storage.ch_CharacterSlots[i];
+		p = ch_Storage.ch_CharacterStock[i];
 		if (p != 0 && *(int*) ((char*) p + 0x34) == key) {
-			return ch_Storage.ch_CharacterSlots[i];
+			return ch_Storage.ch_CharacterStock[i];
 		}
 	}
 	return 0;
@@ -945,7 +945,7 @@ void ch_SetCharacterDetail(unsigned char mode)
 	char* e;
 
 	saved = d3_CurrentContextIndex;
-	p = ((char**) ch_Storage.ch_CharacterSlots);
+	p = ((char**) ch_Storage.ch_CharacterStock);
 	do {
 		e = *p;
 		if (e != 0) {
@@ -963,7 +963,7 @@ void ch_SetCharacterDetail(unsigned char mode)
 			}
 		}
 		p++;
-	} while ((int) p < (int) (((char**) ch_Storage.ch_CharacterSlots) + 0x300));
+	} while ((int) p < (int) (((char**) ch_Storage.ch_CharacterStock) + 0x300));
 	ch_LowPolyMode = 2 - mode;
 	d3_SelectSceneContext(saved, 1);
 }
@@ -1654,10 +1654,10 @@ char* ch_AttachMotion(char* obj, int kind)
 		path,
 		"character/%s/%s_%s.baf",
 		obj + 0x130,
-		((struct kind_404150*) ch_Storage.ch_ActionDefinitions)[kind].name,
+		((struct kind_404150*) ch_Storage.ch_Functions)[kind].name,
 		obj + 0x130
 	);
-	sprintf(ani, "%s_%s", ((struct kind_404150*) ch_Storage.ch_ActionDefinitions)[kind].name, obj + 0x130);
+	sprintf(ani, "%s_%s", ((struct kind_404150*) ch_Storage.ch_Functions)[kind].name, obj + 0x130);
 	vfs_ConvertSlashes(ani);
 	if (path[0] != 0) {
 		memset(&opt, 0, sizeof(opt));
@@ -2263,14 +2263,14 @@ CH_QUEUE_SLOT* ch_GetFreeQueueEntry(void)
 	int i;
 
 	for (i = 0; i < 2000;) {
-		if (((CH_QUEUE_SLOT*) ch_ActionQueuePool)[i++].belegt == 0) {
+		if (((CH_QUEUE_SLOT*) ch_ActionQueue)[i++].belegt == 0) {
 			break;
 		}
 	}
 	if (i >= 2000) {
 		return 0;
 	}
-	return &((CH_QUEUE_SLOT*) ch_ActionQueuePool)[i - 1];
+	return &((CH_QUEUE_SLOT*) ch_ActionQueue)[i - 1];
 }
 
 /* ADDRESS: GOLDDETL 0x004044d0 */
@@ -2410,7 +2410,7 @@ char* ch_InsertAction(char* object, char* position, int kind, ...)
 	if (position == 0) {
 		return 0;
 	}
-	if (ch_Storage.ch_ActionDefinitions[kind].handler == 0) {
+	if (ch_Storage.ch_Functions[kind].handler == 0) {
 		original_kind = kind;
 		kind = 0;
 	}
@@ -2429,12 +2429,12 @@ char* ch_InsertAction(char* object, char* position, int kind, ...)
 	else {
 		*(char**) (*(char**) (position + 0x14) + 0x128) = (char*) action;
 	}
-	action->ausfuehren.s32 = ch_Storage.ch_ActionDefinitions[kind].handler;
+	action->ausfuehren.s32 = ch_Storage.ch_Functions[kind].handler;
 	action->besitzer = object;
 	action->art.c = kind;
 	action->zustand = 0;
 	va_start(arguments, kind);
-	for (i = 0; i < ch_Storage.ch_ActionDefinitions[(unsigned char) action->art.c].param; i++) {
+	for (i = 0; i < ch_Storage.ch_Functions[(unsigned char) action->art.c].param; i++) {
 		((int*) (((char*) action) + 0x30))[i] = va_arg(arguments, int);
 	}
 	va_end(arguments);
@@ -2757,10 +2757,10 @@ void ch_BackupSupermap(Grid* grid_view)
 	int row;
 
 	if ((*(Grid**) ((char*) d3_SceneCtxData.d3_Universes + 0xb0)) == grid_view) {
-		backup_layer = ch_Storage.ch_GridBackupLayerA;
+		backup_layer = ch_Storage.ch_SmapBackupCity;
 	}
 	else if (*(Grid**) (((char*) d3_ActiveScene) + 0xb0) == grid_view) {
-		backup_layer = ch_Storage.ch_GridBackupLayerB;
+		backup_layer = ch_Storage.ch_SmapBackupScene;
 	}
 	else {
 		return;
@@ -2784,10 +2784,10 @@ void ch_RestoreSupermap(Grid* grid_view)
 	int row;
 
 	if ((*(Grid**) ((char*) d3_SceneCtxData.d3_Universes + 0xb0)) == grid_view) {
-		backup_layer = ch_Storage.ch_GridBackupLayerA;
+		backup_layer = ch_Storage.ch_SmapBackupCity;
 	}
 	else if (*(Grid**) (((char*) d3_ActiveScene) + 0xb0) == grid_view) {
-		backup_layer = ch_Storage.ch_GridBackupLayerB;
+		backup_layer = ch_Storage.ch_SmapBackupScene;
 	}
 	else {
 		return;
@@ -2961,7 +2961,7 @@ int ch_CheckForSamePosition(char* self, char** out, float range)
 	char* n;
 
 	count = 0;
-	p = ((char**) ch_Storage.ch_CharacterSlots);
+	p = ((char**) ch_Storage.ch_CharacterStock);
 	do {
 		if (count >= 16) {
 			break;
@@ -2982,7 +2982,7 @@ int ch_CheckForSamePosition(char* self, char** out, float range)
 			}
 		}
 		p++;
-	} while ((int) p < (int) (((char**) ch_Storage.ch_CharacterSlots) + 0x300));
+	} while ((int) p < (int) (((char**) ch_Storage.ch_CharacterStock) + 0x300));
 	return count;
 }
 
@@ -3003,7 +3003,7 @@ int ch_Update(void)
 	float pos[4];
 	char* list[32];
 
-	ch_UpdateTime = gm_GameTicks;
+	ch_Timer = gm_GameTicks;
 	ch_FootstepVoicesThisFrame = 0;
 	if (ch_SkipUpdateFlag == 0) {
 		return 0;
@@ -3020,7 +3020,7 @@ int ch_Update(void)
 			ch_RenderContextSceneCache = (char*) d3_ActiveScene;
 		}
 	}
-	for (p = (char**) ch_Storage.ch_CharacterSlots; (int) p < (int) (ch_Storage.ch_CharacterSlots + 0x300); p++) {
+	for (p = (char**) ch_Storage.ch_CharacterStock; (int) p < (int) (ch_Storage.ch_CharacterStock + 0x300); p++) {
 		if (*p == 0 || (*(*p + 0x8c) & 4) != 0) {
 			continue;
 		}
@@ -3169,14 +3169,14 @@ int ch_DeclareFunction(int idx, void* handler, unsigned char kind, const char* n
 	if (idx > 0x3f) {
 		return 0;
 	}
-	if (ch_Storage.ch_ActionDefinitions[idx].handler != 0) {
+	if (ch_Storage.ch_Functions[idx].handler != 0) {
 		err_Inform("ch_DeclareAction:Function already declared!");
 		return 0;
 	}
-	ch_Storage.ch_ActionDefinitions[idx].handler = (int) handler;
-	ch_Storage.ch_ActionDefinitions[idx].kind = kind;
-	ch_Storage.ch_ActionDefinitions[idx].param = param;
-	strcpy(ch_Storage.ch_ActionDefinitions[idx].name, name);
+	ch_Storage.ch_Functions[idx].handler = (int) handler;
+	ch_Storage.ch_Functions[idx].kind = kind;
+	ch_Storage.ch_Functions[idx].param = param;
+	strcpy(ch_Storage.ch_Functions[idx].name, name);
 	return 1;
 }
 
@@ -4412,7 +4412,7 @@ int ch_CheckForCollision(char* self, char** out)
 	char* n;
 
 	count = 0;
-	p = ((char**) ch_Storage.ch_CharacterSlots);
+	p = ((char**) ch_Storage.ch_CharacterStock);
 	do {
 		if (count >= 16) {
 			break;
@@ -4430,7 +4430,7 @@ int ch_CheckForCollision(char* self, char** out)
 			}
 		}
 		p++;
-	} while ((int) p < (int) (((char**) ch_Storage.ch_CharacterSlots) + 0x300));
+	} while ((int) p < (int) (((char**) ch_Storage.ch_CharacterStock) + 0x300));
 	return count;
 }
 
@@ -4571,13 +4571,13 @@ char ch_FindUnblocked(
 	return 0;
 }
 
-/* --- ch_AllocMap.c --- */
-/* ch_AllocMap: e=m_alloc(0x14, 0x5f1a48); *(int*)(e+0x10)=a; return e. */
+/* --- ch_CreateMap.c --- */
+/* ch_CreateMap: e=m_alloc(0x14, 0x5f1a48); *(int*)(e+0x10)=a; return e. */
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00407690 */
 /* ADDRESS: GOLDDE 0x00407690 */
-int ch_AllocMap(float mapValue)
+int ch_CreateMap(float mapValue)
 {
 	char* e;
 	e = m_alloc(0x14, (void*) "ch_map");
@@ -4587,7 +4587,7 @@ int ch_AllocMap(float mapValue)
 #else
 /* ADDRESS: GOLDTL 0x00408220 */
 /* ADDRESS: GOLDDETL 0x004073c0 */
-int ch_AllocMap(float mapValue)
+int ch_CreateMap(float mapValue)
 {
 	void* p;
 
@@ -5135,8 +5135,8 @@ int ch_GetNewPath(int character, int blocker_count, int* blockers)
 				}
 				x = free_x;
 				y = free_y;
-				ch_Storage.ch_WalkPathState.cells = (unsigned char*) ch_WalkPathCells;
-				ch_Storage.ch_WalkPathState.max = 0x200;
+				ch_Storage.ch_Path.cells = (unsigned char*) ch_PE;
+				ch_Storage.ch_Path.max = 0x200;
 				if (map->cells[map->size * goal_y + goal_x].type == 0xd) {
 					if (self->universe == d3_SceneCtxData.d3_Universes || d3_CurrentFloor) {
 						blocked = 5;
@@ -5159,23 +5159,18 @@ int ch_GetNewPath(int character, int blocker_count, int* blockers)
 						goal_y = free_y;
 					}
 				}
-				if (pf_FindPath(&ch_Storage.ch_WalkPathState, (char*) map, goal_x, goal_y, x, y, self->path_flags) ==
-					0xffff) {
+				if (pf_FindPath(&ch_Storage.ch_Path, (char*) map, goal_x, goal_y, x, y, self->path_flags) == 0xffff) {
 					ch_RestoreSupermap((Grid*) map);
 					return -1;
 				}
-				k = ch_Storage.ch_WalkPathState.n;
+				k = ch_Storage.ch_Path.n;
 				if (walk->points) {
 					m_free_debug(walk->points);
 					walk->points = 0;
 				}
 				walk->points = m_alloc((k + tail_count) * sizeof(PATH_POINT), "ch:GetNewPath");
-				count = ch_GetWaypoints(
-					(char*) self,
-					(PairRun*) &ch_Storage.ch_WalkPathState,
-					(PathPt*) walk->points,
-					(char*) map
-				);
+				count =
+					ch_GetWaypoints((char*) self, (PairRun*) &ch_Storage.ch_Path, (PathPt*) walk->points, (char*) map);
 				for (j = 0; j < tail_count; j++) {
 					walk->points[count + j].x = tail[j].x;
 					walk->points[count + j].y = tail[j].y;
@@ -5244,7 +5239,7 @@ int ch_IsNextPathSegmentClear(char* walk_object)
 }
 #endif
 
-/* --- ch_BuildWalkPathBuffer.c --- */
+/* --- ch_TrackEnemy.c --- */
 /* Project a walk order to screen cells and build the path buffer. */
 
 typedef struct PairRun PairRun;
@@ -5255,7 +5250,7 @@ int ch_GetWaypoints(char* flags, PairRun* src, PathPt* dst, char* scale);
 /* ADDRESS: GOLDDETL 0x004081c0 */
 /* ADDRESS: GOLD 0x00408490 */
 /* ADDRESS: GOLDDE 0x00408490 */
-unsigned int ch_BuildWalkPathBuffer(int walk_action)
+unsigned int ch_TrackEnemy(int walk_action)
 {
 	char* obj;
 	char* tex;
@@ -5315,9 +5310,9 @@ unsigned int ch_BuildWalkPathBuffer(int walk_action)
 	);
 	destX = tempX;
 	destY = tempY;
-	ch_Storage.ch_WalkPathState.cells = (unsigned char*) ch_WalkPathCells;
-	ch_Storage.ch_WalkPathState.max = 0x200;
-	if (pf_FindPath(&ch_Storage.ch_WalkPathState, tex, startX, startY, destX, destY, *(unsigned char*) (obj + 0x240)) ==
+	ch_Storage.ch_Path.cells = (unsigned char*) ch_PE;
+	ch_Storage.ch_Path.max = 0x200;
+	if (pf_FindPath(&ch_Storage.ch_Path, tex, startX, startY, destX, destY, *(unsigned char*) (obj + 0x240)) ==
 		0xffff) {
 		return 0;
 	}
@@ -5325,7 +5320,7 @@ unsigned int ch_BuildWalkPathBuffer(int walk_action)
 		m_free_debug((void*) *(int*) (walk_action + 0xf4));
 		*(int*) (walk_action + 0xf4) = 0;
 	}
-	if ((*(int*) (walk_action + 0xf4) = (int) m_alloc(ch_Storage.ch_WalkPathState.n * 2, "ch_t:waypoints")) == 0) {
+	if ((*(int*) (walk_action + 0xf4) = (int) m_alloc(ch_Storage.ch_Path.n * 2, "ch_t:waypoints")) == 0) {
 #ifdef NOASM
 		{
 			__declspec(dllimport) void __stdcall DebugBreak(void);
@@ -5341,7 +5336,7 @@ unsigned int ch_BuildWalkPathBuffer(int walk_action)
 #endif
 	}
 	*(int*) (walk_action + 0xf0) =
-		ch_GetWaypoints(obj, (PairRun*) &ch_Storage.ch_WalkPathState, (PathPt*) *(int*) (walk_action + 0xf4), tex);
+		ch_GetWaypoints(obj, (PairRun*) &ch_Storage.ch_Path, (PathPt*) *(int*) (walk_action + 0xf4), tex);
 	*(int*) (walk_action + 0xf8) = 0;
 	*(int*) (walk_action + 0xfc) = -1;
 	*(int*) (walk_action + 0x134) = *(int*) (*(int*) (*(int*) (walk_action + 0x110) + 0x34) + 0x4c);
@@ -5548,10 +5543,10 @@ unsigned int ch_WalkOnPathInit(int rec, int gridContext)
 				*(unsigned int*) (rec + 0x160)
 			);
 		}
-		ch_Storage.ch_WalkPathState.cells = (unsigned char*) &ch_WalkPathCells;
-		ch_Storage.ch_WalkPathState.max = 0x200;
+		ch_Storage.ch_Path.cells = (unsigned char*) &ch_PE;
+		ch_Storage.ch_Path.max = 0x200;
 		if ((short) pf_FindPath(
-				(void*) &ch_Storage.ch_WalkPathState,
+				(void*) &ch_Storage.ch_Path,
 				(char*) gridContext,
 				start_column,
 				start_row,
@@ -5574,10 +5569,10 @@ unsigned int ch_WalkOnPathInit(int rec, int gridContext)
 			ch_DeleteAction((char*) rec);
 			return 0;
 		}
-		*(int*) (rec + 0xf4) = (int) m_alloc(ch_Storage.ch_WalkPathState.n * 2, "ch_t:waypoints");
+		*(int*) (rec + 0xf4) = (int) m_alloc(ch_Storage.ch_Path.n * 2, "ch_t:waypoints");
 		*(int*) (rec + 0xf0) = ch_GetWaypoints(
 			(char*) obj,
-			(void*) &ch_Storage.ch_WalkPathState,
+			(void*) &ch_Storage.ch_Path,
 			(void*) *(int*) (rec + 0xf4),
 			(char*) gridContext
 		);
@@ -5621,7 +5616,7 @@ unsigned int ch_WalkOnPathInit(int rec, int gridContext)
  * material name from the step type and remembers the step type on the object. */
 
 extern int d3snd_FootstepSampleBank;
-extern char ch_StepSampleName[];
+extern char ch_cur_stepsample[];
 extern int ch_FootstepVoicesThisFrame;
 
 /* Surface name pools referenced by the reference body. */
@@ -5683,7 +5678,7 @@ void ch_WalkOnPathSound(char* obj, int surface)
 			r = sb_GetHandle(d3snd_FootstepSampleBank, (int) name);
 		}
 		else {
-			r = sb_GetHandle(d3snd_FootstepSampleBank, (int) ch_StepSampleName);
+			r = sb_GetHandle(d3snd_FootstepSampleBank, (int) ch_cur_stepsample);
 		}
 		if (r != 0) {
 			d3snd_PlayOnce(r, *(void**) (e + 0x34), 0x28, 500.0f);
@@ -5778,7 +5773,7 @@ int ch_WalkOnPathAttachAni(char* ev, char* step)
 }
 
 /* --- ch_WalkOnPathHandlePath.c --- */
-extern int ch_UpdateTime;
+extern int ch_Timer;
 
 /* Keep the native declaration order. */
 int vCmp(float* a, float* b, float eps);
@@ -5868,7 +5863,7 @@ unsigned int ch_WalkOnPathHandlePath(int walk_action, int supermap)
 		if (*(int*) (character + 0x70)) {
 			*(int*) (*(int*) (character + 0x70) + 0x60) = 0x3c23d70a;
 		}
-		*(int*) (eventEntry + 0x154) = *(int*) &ch_UpdateTime;
+		*(int*) (eventEntry + 0x154) = *(int*) &ch_Timer;
 		return 0;
 	}
 	else if (nearby_count_or_replan_result_or_scene_object == -2) {
@@ -5895,7 +5890,7 @@ Lafter:
 					(void*) (*(int*) (*(int*) (eventEntry + 0x110) + 0x34) + 0x4c),
 					70.0f
 				)) {
-				ch_BuildWalkPathBuffer((int) eventEntry);
+				ch_TrackEnemy((int) eventEntry);
 			}
 		}
 	}
@@ -6050,7 +6045,7 @@ void ch_WalkOnPathRotation(char* obj)
 			*(int*) (obj + 0x108) = 0;
 		}
 		else {
-			ticks = ch_UpdateTime - ch_LastUpdateTime;
+			ticks = ch_Timer - ch_LastUpdateTime;
 			turnStep = ticks * 0.9090909f;
 			if (*(int*) (inst + 4) & 8) {
 				turnStep *= 0.4f;
@@ -6096,7 +6091,7 @@ void ch_WalkOnPathRotation(char* obj)
 			*(int*) (obj + 0x108) = 0;
 		}
 		else {
-			ticks = ch_UpdateTime - ch_LastUpdateTime;
+			ticks = ch_Timer - ch_LastUpdateTime;
 			turnStep = ticks * 0.9090909f;
 			if (*(int*) (inst + 4) & 8) {
 				turnStep *= 0.4f;
@@ -6214,7 +6209,7 @@ void ch_WalkOnPath(char* obj)
 	}
 	else {
 		if (*(int*) (obj + 0x154) != -1) {
-			if (ch_UpdateTime < *(int*) (obj + 0x154) + 225) {
+			if (ch_Timer < *(int*) (obj + 0x154) + 225) {
 				return;
 			}
 			anim = *(char**) (inst + 0x70);
@@ -6370,7 +6365,7 @@ void ch_WalkOnPathRC(char* obj)
 	v = ch_GetSupermap(*(char**) (obj + 0x14));
 	inst = *(char**) (obj + 0x14);
 	if (*(int*) (obj + 0x154) != -1) {
-		if (ch_UpdateTime < *(int*) (obj + 0x154) + 200) {
+		if (ch_Timer < *(int*) (obj + 0x154) + 200) {
 			return;
 		}
 		if (*(int*) (inst + 0x70) != 0) {
@@ -6560,7 +6555,7 @@ void ch_WalkOnPathRC(char* obj)
 				r = (int) sb_GetHandle(d3snd_FootstepSampleBank, (int) buf);
 			}
 			else {
-				r = (int) sb_GetHandle(d3snd_FootstepSampleBank, (int) ch_StepSampleName);
+				r = (int) sb_GetHandle(d3snd_FootstepSampleBank, (int) ch_cur_stepsample);
 			}
 			if (r != 0) {
 				d3snd_PlayOnce((char*) r, *(char**) (inst + 0x34), 0x28, 500.0f);
@@ -6664,7 +6659,7 @@ void ch_WalkOnPathRC(char* obj)
 			*(int*) (obj + 0x108) = 0;
 		}
 		else {
-			t = ch_UpdateTime - ch_LastUpdateTime;
+			t = ch_Timer - ch_LastUpdateTime;
 			f = t * 0.9090908765792847f;
 			if (*(int*) (inst + 4) & 8) {
 				f *= 0.4f;
@@ -6707,7 +6702,7 @@ void ch_WalkOnPathRC(char* obj)
 			*(int*) (obj + 0x108) = 0;
 		}
 		else {
-			t = ch_UpdateTime - ch_LastUpdateTime;
+			t = ch_Timer - ch_LastUpdateTime;
 			f = t * 0.9090908765792847f;
 			if (*(int*) (inst + 4) & 8) {
 				f *= 0.4f;
@@ -7009,10 +7004,10 @@ void ch_Fade(Fade* f)
 				*(Key4_4027b0*) &col
 			);
 		}
-		f->start = (ch_UpdateTime - 1);
+		f->start = (ch_Timer - 1);
 		*(unsigned short*) (e + 0x8c) = (*(unsigned short*) (e + 0x8c) & 0xbfff) | 0x40;
 	}
-	alpha = f->fade_in == 0 ? 1.0f - (ch_UpdateTime - f->start) * 0.02f : (ch_UpdateTime - f->start) * 0.02f;
+	alpha = f->fade_in == 0 ? 1.0f - (ch_Timer - f->start) * 0.02f : (ch_Timer - f->start) * 0.02f;
 	if (!(alpha > 0.0f)) {
 		alpha = 0.0f;
 	}
@@ -7021,7 +7016,7 @@ void ch_Fade(Fade* f)
 	}
 	if (*(int*) (e + 0x88) == d3_ActiveScene && f->fade_in != 0 && (*(unsigned short*) (e + 0x8c) & 0x4000) == 0 &&
 		alpha < 0.1 && ch_CheckForSamePosition(e, &hit.ent, 30.0f) != 0) {
-		f->start = (ch_UpdateTime - 1);
+		f->start = (ch_Timer - 1);
 		*(unsigned short*) (hit.ent + 0x8c) |= 0x4000;
 		ch_InsertAction(e, (char*) f, 0x3b, 0x4b);
 		return;
@@ -7126,12 +7121,12 @@ void ch_Drehen(char* task);
 /* ADDRESS: GOLDDE 0x0040afb0 */
 int ch_Open(void)
 {
-	ch_ActionQueuePool = m_alloc(0xc5440, "ch:Open:ActionQueue");
-	if (ch_ActionQueuePool == 0) {
+	ch_ActionQueue = m_alloc(0xc5440, "ch:Open:ActionQueue");
+	if (ch_ActionQueue == 0) {
 		return 0;
 	}
-	memset(((int*) ch_Storage.ch_ActionDefinitions), 0, sizeof(int[0x4c0]));
-	memset(((int*) ch_Storage.ch_CharacterSlots), 0, sizeof(int[0x300]));
+	memset(((int*) ch_Storage.ch_Functions), 0, sizeof(int[0x4c0]));
+	memset(((int*) ch_Storage.ch_CharacterStock), 0, sizeof(int[0x300]));
 	ch_DeclareFunction(7, ch_Drehen, 1, "bewegung/dreh_90_rechts", 2);
 	ch_DeclareFunction(0, ch_Null, 1, "", 0);
 	ch_DeclareFunction(23, ch_PlayAni, 1, "", 0);
@@ -7150,8 +7145,8 @@ int ch_Open(void)
 	ch_DeclareFunction(56, ch_Fade, 1, "", 1);
 	ch_DeclareFunction(59, ch_Pause, 1, "", 1);
 	ch_DeclareFunction(52, ch_UsingGate, 1, "", 5);
-	memset(ch_Storage.ch_FadeSlots, 0, sizeof(ch_Storage.ch_FadeSlots));
-	(*(int*) &ch_PathGridMap) = ch_AllocMap(60.0f);
+	memset(ch_Storage.ch_FadeInfo, 0, sizeof(ch_Storage.ch_FadeInfo));
+	(*(int*) &ch_PathGridMap) = ch_CreateMap(60.0f);
 	return 1;
 }
 
@@ -7176,25 +7171,25 @@ void ch_Close(void)
 	if (ch_PathGridMap != 0) {
 		ch_FreeMap((int) ch_PathGridMap);
 	}
-	if ((*(Slot**) &ch_ActionQueuePool) != 0) {
+	if ((*(Slot**) &ch_ActionQueue) != 0) {
 		for (i = 0; i < 2000; i++) {
-			if ((*(Slot**) &ch_ActionQueuePool)[i].kind == 0x2d && (*(Slot**) &ch_ActionQueuePool)[i].data != 0) {
-				d = &(*(Slot**) &ch_ActionQueuePool)[i].data;
+			if ((*(Slot**) &ch_ActionQueue)[i].kind == 0x2d && (*(Slot**) &ch_ActionQueue)[i].data != 0) {
+				d = &(*(Slot**) &ch_ActionQueue)[i].data;
 				m_free_debug(*d);
 				*d = 0;
 			}
 		}
 	}
-	p = ((char**) ch_Storage.ch_CharacterSlots);
+	p = ((char**) ch_Storage.ch_CharacterStock);
 	do {
 		if (*p != 0) {
 			ch_Kill(*p);
 		}
 		p++;
-	} while ((int) p < (int) &((char**) ch_Storage.ch_CharacterSlots)[0x300]);
-	if ((*(Slot**) &ch_ActionQueuePool) != 0) {
-		m_free_debug((*(Slot**) &ch_ActionQueuePool));
-		(*(Slot**) &ch_ActionQueuePool) = 0;
+	} while ((int) p < (int) &((char**) ch_Storage.ch_CharacterStock)[0x300]);
+	if ((*(Slot**) &ch_ActionQueue) != 0) {
+		m_free_debug((*(Slot**) &ch_ActionQueue));
+		(*(Slot**) &ch_ActionQueue) = 0;
 	}
 }
 
@@ -7207,7 +7202,7 @@ void ch_KillAllCharacter(void)
 	int a;
 	int v;
 
-	for (a = (int) &ch_Storage.ch_CharacterSlots; a < ((int) &ch_Storage.ch_CharacterSlots + 0xc00); a += 4) {
+	for (a = (int) &ch_Storage.ch_CharacterStock; a < ((int) &ch_Storage.ch_CharacterStock + 0xc00); a += 4) {
 		v = *(int*) a;
 		if (v != 0) {
 			ch_Kill((char*) v);
@@ -7276,19 +7271,19 @@ char* ch_Action(char* e, int kind, ...)
 	if (e == 0) {
 		return 0;
 	}
-	if (((ChActionEntry*) ch_Storage.ch_ActionDefinitions)[kind].handler == 0) {
+	if (((ChActionEntry*) ch_Storage.ch_Functions)[kind].handler == 0) {
 		kind = 0;
 	}
 	t = ch_CreateAction(e);
 	if (t == 0) {
 		return 0;
 	}
-	t->ausfuehren = ((ChActionEntry*) ch_Storage.ch_ActionDefinitions)[kind].handler;
+	t->ausfuehren = ((ChActionEntry*) ch_Storage.ch_Functions)[kind].handler;
 	t->art = kind;
 	t->besitzer = e;
 	t->zustand = 0;
 	va_start(ap, kind);
-	for (i = 0; i < ((ChActionEntry*) ch_Storage.ch_ActionDefinitions)[(unsigned char) t->art].nargs; i++) {
+	for (i = 0; i < ((ChActionEntry*) ch_Storage.ch_Functions)[(unsigned char) t->art].nargs; i++) {
 		(&t->parameter)[i] = va_arg(ap, int);
 	}
 	va_end(ap);
@@ -7341,19 +7336,19 @@ char* ch_ActionCallback(char* e, void (*done)(CH_ACTION* t), unsigned char level
 	if (e == 0) {
 		return 0;
 	}
-	if (((ChActionEntry*) ch_Storage.ch_ActionDefinitions)[kind].handler == 0) {
+	if (((ChActionEntry*) ch_Storage.ch_Functions)[kind].handler == 0) {
 		kind = 0;
 	}
 	t = ch_CreateAction(e);
 	if (t == 0) {
 		return 0;
 	}
-	t->ausfuehren = ((ChActionEntry*) ch_Storage.ch_ActionDefinitions)[kind].handler;
+	t->ausfuehren = ((ChActionEntry*) ch_Storage.ch_Functions)[kind].handler;
 	t->art = kind;
 	t->besitzer = e;
 	t->zustand = 0;
 	va_start(ap, kind);
-	for (i = 0; i < ((ChActionEntry*) ch_Storage.ch_ActionDefinitions)[(unsigned char) t->art].nargs; i++) {
+	for (i = 0; i < ((ChActionEntry*) ch_Storage.ch_Functions)[(unsigned char) t->art].nargs; i++) {
 		(&t->parameter)[i] = va_arg(ap, int);
 	}
 	va_end(ap);
@@ -7386,11 +7381,10 @@ void ch_KillCallbacks(int key)
 	int i;
 
 	for (i = 0; i < 2000; i++) {
-		if (((T40c300*) ch_ActionQueuePool)[i].on != 0 && ((T40c300*) ch_ActionQueuePool)[i].a != 0 &&
-			((T40c300*) ch_ActionQueuePool)[i].owner != 0 &&
-			*(int*) (((T40c300*) ch_ActionQueuePool)[i].owner + 0x88) == key &&
-			((T40c300*) ch_ActionQueuePool)[i].b != 0) {
-			((T40c300*) ch_ActionQueuePool)[i].b = 0;
+		if (((T40c300*) ch_ActionQueue)[i].on != 0 && ((T40c300*) ch_ActionQueue)[i].a != 0 &&
+			((T40c300*) ch_ActionQueue)[i].owner != 0 && *(int*) (((T40c300*) ch_ActionQueue)[i].owner + 0x88) == key &&
+			((T40c300*) ch_ActionQueue)[i].b != 0) {
+			((T40c300*) ch_ActionQueue)[i].b = 0;
 		}
 	}
 }

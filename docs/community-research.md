@@ -126,8 +126,8 @@ has none of these strings. [Naming](naming_conventions.md) owns adoption rules.
   spelling, including the missing space, when reviewing the GoldTL `0x00403200`
   name. The current definition is `ch_Create` in `src/Develop/Units/character/character.c`
   and reports the string through `ReportMessage`.
-- GoldTL `0x004050c0` and Gold `0x004047a0` are named `ch_RemoveQueueEntry`.
-  That name describes the body. No original spelling is attested for it.
+- GoldTL `0x004050c0` and Gold `0x004047a0` use `ch_DeleteAction`, attested by
+  the base catalog.
 - Both client images contain
   `gs_AddBeweis(): Executed---- owner = %i, st_id = %i, slot = %i`. Keep
   `Beweis`. The shared definition is `gs_AddBeweis` in

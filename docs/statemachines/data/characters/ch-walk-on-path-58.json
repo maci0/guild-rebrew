@@ -60,7 +60,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "ch_UpdateTime reached the block time stamp (+0x154) plus 200."
+      "doc": "ch_Timer reached the block time stamp (+0x154) plus 200."
     },
     {
       "name": "anim_arrived",

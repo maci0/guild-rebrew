@@ -431,11 +431,11 @@ void ch_ValidateQueueTable(void)
 	int o;
 	char* base;
 
-	base = ch_ActionQueuePool;
+	base = ch_ActionQueue;
 	for (o = 0; o < 0xc5440; o += 0x194) {
 		if (*(unsigned char*) (base + o + 9) != 0) {
 			tr_Character((struct VAL_OBJ*) *(int*) (base + o + 0x14));
-			base = ch_ActionQueuePool;
+			base = ch_ActionQueue;
 		}
 	}
 }
@@ -445,7 +445,7 @@ void ch_ValidateCharacterTable(void)
 	int a;
 	int v;
 
-	for (a = (int) ch_Storage.ch_CharacterSlots; a < ((int) ch_Storage.ch_CharacterSlots + 0xc00); a += 4) {
+	for (a = (int) ch_Storage.ch_CharacterStock; a < ((int) ch_Storage.ch_CharacterStock + 0xc00); a += 4) {
 		v = *(int*) a;
 		if (v != 0) {
 			tr_Character((struct VAL_OBJ*) v);

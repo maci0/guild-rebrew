@@ -5,7 +5,7 @@
   "parent": "ch-update-frame",
   "subsystem": "characters",
   "kind": "lifecycle",
-  "summary": "ch_FadeSlots holds 16 fades that run outside the action queue. ch_StartFade claims the first free slot, ch_HandleFades steps every used slot at the end of ch_Update and frees it when alpha reaches 0 or 255.",
+  "summary": "ch_FadeInfo holds 16 fades that run outside the action queue. ch_StartFade claims the first free slot, ch_HandleFades steps every used slot at the end of ch_Update and frees it when alpha reaches 0 or 255.",
   "sources": [
     {
       "function": "ch_StartFade",
@@ -42,7 +42,7 @@
       "init": 0,
       "min": 0,
       "max": 100,
-      "doc": "(ch_UpdateTime - start) * 2 in percent."
+      "doc": "(ch_Timer - start) * 2 in percent."
     },
     {
       "name": "visible",
@@ -107,7 +107,7 @@
         "ch_SetVisible",
         "d3_ChangeObjectTransparency"
       ],
-      "doc": "Start time is ch_UpdateTime - 1 and alpha starts at 0xff.",
+      "doc": "Start time is ch_Timer - 1 and alpha starts at 0xff.",
       "src": "ch_StartFade:15"
     },
     {

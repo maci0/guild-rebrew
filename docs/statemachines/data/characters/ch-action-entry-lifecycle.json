@@ -5,7 +5,7 @@
   "parent": "ch-action-queue",
   "subsystem": "characters",
   "kind": "lifecycle",
-  "summary": "One of the 2000 entries of ch_ActionQueuePool. ch_InsertAction links an entry in front of an existing one, ch_UpdateAction runs it while it is the head, and ch_DeleteAction unlinks and clears it.",
+  "summary": "One of the 2000 entries of ch_ActionQueue. ch_InsertAction links an entry in front of an existing one, ch_UpdateAction runs it while it is the head, and ch_DeleteAction unlinks and clears it.",
   "sources": [
     {
       "function": "ch_InsertAction",

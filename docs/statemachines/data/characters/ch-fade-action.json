@@ -50,7 +50,7 @@
       "init": 0,
       "min": 0,
       "max": 100,
-      "doc": "Elapsed part of the fade in percent: (ch_UpdateTime - start) * 2."
+      "doc": "Elapsed part of the fade in percent: (ch_Timer - start) * 2."
     },
     {
       "name": "crowd_near",
@@ -167,7 +167,7 @@
         "ch_SetVisible",
         "d3_ChangeObjectTransparency"
       ],
-      "doc": "Start time is ch_UpdateTime - 1. Flag 0x4000 is cleared. The first alpha step follows in the same call.",
+      "doc": "Start time is ch_Timer - 1. Flag 0x4000 is cleared. The first alpha step follows in the same call.",
       "src": "ch_Fade:24"
     },
     {

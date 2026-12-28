@@ -7065,11 +7065,11 @@ updated_by = "test"
 size = 23
 status = "RELOC"
 updated_by = "rename"
-updated_at = "2026-12-28T11:09:03+00:00"
+updated_at = "2026-12-28T11:43:31+00:00"
 file = "src/Develop/Units/character/character.c"
-symbol = "_ch_AllocMap"
+symbol = "_ch_CreateMap"
 kind = "FUNCTION"
-name = "ch_AllocMap"
+name = "ch_CreateMap"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ch_AllocMap.c"
 
@@ -7624,10 +7624,10 @@ updated_by = "test"
 size = 511
 status = "RELOC"
 updated_by = "rename"
-updated_at = "2026-12-28T11:09:03+00:00"
+updated_at = "2026-12-28T11:43:40+00:00"
 file = "src/Develop/Units/character/character.c"
-name = "ch_BuildWalkPathBuffer"
-symbol = "_ch_BuildWalkPathBuffer"
+name = "ch_TrackEnemy"
+symbol = "_ch_TrackEnemy"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ch_BuildWalkPathBuffer.c"
@@ -375258,11 +375258,11 @@ updated_by = "test"
 size = 23
 status = "RELOC"
 updated_by = "rename"
-updated_at = "2026-12-28T11:09:03+00:00"
+updated_at = "2026-12-28T11:43:31+00:00"
 file = "src/Develop/Units/character/character.c"
-name = "ch_AllocMap"
+name = "ch_CreateMap"
 kind = "FUNCTION"
-symbol = "_ch_AllocMap"
+symbol = "_ch_CreateMap"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ch_AllocMap.c"
 
@@ -375507,11 +375507,11 @@ updated_by = "test"
 size = 511
 status = "RELOC"
 updated_by = "rename"
-updated_at = "2026-12-28T11:09:03+00:00"
+updated_at = "2026-12-28T11:43:40+00:00"
 file = "src/Develop/Units/character/character.c"
-name = "ch_BuildWalkPathBuffer"
+name = "ch_TrackEnemy"
 kind = "FUNCTION"
-symbol = "_ch_BuildWalkPathBuffer"
+symbol = "_ch_TrackEnemy"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ch_BuildWalkPathBuffer.c"
 
@@ -542614,11 +542614,11 @@ updated_by = "test"
 size = 23
 status = "RELOC"
 updated_by = "rename"
-updated_at = "2026-12-28T11:09:03+00:00"
+updated_at = "2026-12-28T11:43:31+00:00"
 file = "src/Develop/Units/character/character.c"
-name = "ch_AllocMap"
+name = "ch_CreateMap"
 kind = "FUNCTION"
-symbol = "_ch_AllocMap"
+symbol = "_ch_CreateMap"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ch_AllocMap.c"
 
@@ -542875,11 +542875,11 @@ updated_by = "test"
 size = 511
 status = "RELOC"
 updated_by = "rename"
-updated_at = "2026-12-28T11:09:03+00:00"
+updated_at = "2026-12-28T11:43:40+00:00"
 file = "src/Develop/Units/character/character.c"
-name = "ch_BuildWalkPathBuffer"
+name = "ch_TrackEnemy"
 kind = "FUNCTION"
-symbol = "_ch_BuildWalkPathBuffer"
+symbol = "_ch_TrackEnemy"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ch_BuildWalkPathBuffer.c"
 
@@ -732403,11 +732403,11 @@ updated_by = "verify"
 size = 23
 status = "EXACT"
 updated_by = "rename"
-updated_at = "2026-12-28T11:09:03+00:00"
+updated_at = "2026-12-28T11:43:31+00:00"
 file = "src/Develop/Units/character/character.c"
-symbol = "_ch_AllocMap"
+symbol = "_ch_CreateMap"
 kind = "FUNCTION"
-name = "ch_AllocMap"
+name = "ch_CreateMap"
 moved_from = "src/Develop/DieGildeAddOn/game/ch_AllocMap.c"
 
 ["GOLDTL.0x00408220".verification]
@@ -732814,10 +732814,10 @@ updated_by = "verify"
 size = 511
 status = "EXACT"
 updated_by = "rename"
-updated_at = "2026-12-28T11:09:03+00:00"
+updated_at = "2026-12-28T11:43:40+00:00"
 file = "src/Develop/Units/character/character.c"
-symbol = "_ch_BuildWalkPathBuffer"
-name = "ch_BuildWalkPathBuffer"
+symbol = "_ch_TrackEnemy"
+name = "ch_TrackEnemy"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/ch_BuildWalkPathBuffer.c"
 
@@ -1399216,22 +1399216,6 @@ evidence = "Inference: very likely original inline assembly at the reviewed nati
 source_hash = "1af0eb674c5f14f3ee2a6a80ec053185d23d64c754a5839c27919575dbf24976"
 evidence = "The German GildeGold.exe body at 0x00425bc0 equals Gold 0x00425bc0 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x425c58. The reviewed GOLD evidence for this definition applies. Rehashed 2026-12-21 after a formatting-only change. Reviewed 2026-12-28 after the sample-bank move and rename. Fixed registers, alignment and all REP passes checked against the native sites and intact in the moved definition."
 
-[source.definitions."src/Develop/Units/character/character.c".ch_BuildWalkPathBuffer.GOLD]
-source_hash = "fde9e00352a37d5f7ddd0746f31aeb8604ace093ee6c0bfbfba56bc16a4b10aa"
-evidence = "The native Gold body has int3 after failed waypoint allocation. Kept the reviewed original instruction while integrating the surrounding C changes. Rechecked 2026-12-17 after the GOLDDETL rename, formatting and the Gold duplicate merges: no __asm instruction changed. Rehashed 2026-12-21 after a formatting-only change. Reviewed after the character unit move on 2026-12-28. The original native INT3 instructions at 0x00408628 remain in their assertion branches and the source assembly blocks are unchanged."
-
-[source.definitions."src/Develop/Units/character/character.c".ch_BuildWalkPathBuffer.GOLDDE]
-source_hash = "fde9e00352a37d5f7ddd0746f31aeb8604ace093ee6c0bfbfba56bc16a4b10aa"
-evidence = "The German GildeGold.exe body at 0x00408490 equals Gold 0x00408490 once relocated operands are masked (docs/de/map-en-de-gold.csv). The reviewed GOLD evidence for this definition applies. Rehashed 2026-12-21 after a formatting-only change. Reviewed after the character unit move on 2026-12-28. The original native INT3 instructions at 0x00408628 remain in their assertion branches and the source assembly blocks are unchanged."
-
-[source.definitions."src/Develop/Units/character/character.c".ch_BuildWalkPathBuffer.GOLDDETL]
-source_hash = "fde9e00352a37d5f7ddd0746f31aeb8604ace093ee6c0bfbfba56bc16a4b10aa"
-evidence = "The native GOLDDETL body contains the breakpoint instruction int 3 (0xcc) at 0x408358, inside the function. No C statement of MSVC 6 emits it. Reviewed after the character unit move on 2026-12-28. The original native INT3 instructions at 0x00408358 remain in their assertion branches and the source assembly blocks are unchanged."
-
-[source.definitions."src/Develop/Units/character/character.c".ch_BuildWalkPathBuffer.GOLDTL]
-source_hash = "fde9e00352a37d5f7ddd0746f31aeb8604ace093ee6c0bfbfba56bc16a4b10aa"
-evidence = "The native GOLDTL body contains the breakpoint instruction int 3 (0xcc) at 0x409268, inside the function. No C statement of MSVC 6 emits it. Reviewed after the character unit move on 2026-12-28. The original native INT3 instructions at 0x00409268 remain in their assertion branches and the source assembly blocks are unchanged."
-
 [source.definitions."src/Develop/Units/character/character.c".ch_CheckActionDependencies.GOLD]
 source_hash = "cc788f75983d097033555a330fc38000f39af44c7aa409226224fb07a0e67964"
 evidence = "Reviewed original GOLD 0x404860: three conditional bare INT3 debug traps at 0x404877, 0x404884, 0x40489b; existing C has the same three assertion branches. Bare INT3 is explicitly present in the native instruction stream and VC6 requires __asm { int 3 } for this debug instruction. No byte dump or added assembly; the native body and source are preserved. Reviewed after the character unit move on 2026-12-28. The original native INT3 instructions at 0x00404877, 0x00404884, 0x0040489b remain in their assertion branches and the source assembly blocks are unchanged."
@@ -1399249,12 +1399233,28 @@ source_hash = "cc788f75983d097033555a330fc38000f39af44c7aa409226224fb07a0e67964"
 evidence = "The German GildeGold.exe body at 0x00404860 equals Gold 0x00404860 once relocated operands are masked (docs/de/map-en-de-gold.csv). The reviewed GOLD evidence for this definition applies. Reviewed after the character unit move on 2026-12-28. The original native INT3 instructions at 0x00404877, 0x00404884, 0x0040489b remain in their assertion branches and the source assembly blocks are unchanged."
 
 [source.definitions."src/Develop/Units/character/character.c".ch_WalkOnPathRC.GOLD]
-source_hash = "6fa3fbf598e565f12f088d762150aeaf71675de6e1d2afca90ec06cd7970c916"
+source_hash = "e4202454c474f1b3ef315c4e025e162699662f846f469b79771bf7da21b8f562"
 evidence = "Native Gold 0x00409bd0 carries int3 at 0x00409d09 when waypoint allocation returns 0; the __asm block reproduces that trap in place of the former null dereference. Rechecked 2026-12-22 after rebrew-sr sweep round 7 statement edits in this file: no __asm instruction changed. Reviewed after the character unit move on 2026-12-28. The original native INT3 instructions at 0x00409d09 remain in their assertion branches and the source assembly blocks are unchanged."
 
 [source.definitions."src/Develop/Units/character/character.c".ch_WalkOnPathRC.GOLDDE]
-source_hash = "6fa3fbf598e565f12f088d762150aeaf71675de6e1d2afca90ec06cd7970c916"
+source_hash = "e4202454c474f1b3ef315c4e025e162699662f846f469b79771bf7da21b8f562"
 evidence = "The German GildeGold.exe body at 0x00409bd0 equals Gold 0x00409bd0 once relocated operands are masked (docs/de/map-en-de-gold.csv). The reviewed GOLD evidence for this definition applies. Rechecked 2026-12-22 after rebrew-sr sweep round 7 statement edits in this file: no __asm instruction changed. Reviewed after the character unit move on 2026-12-28. The original native INT3 instructions at 0x00409d09 remain in their assertion branches and the source assembly blocks are unchanged."
+
+[source.definitions."src/Develop/Units/character/character.c".ch_TrackEnemy.GOLD]
+source_hash = "3505cf9a1fe07d5d9e5e1188c068b03b1d8199b1ab9dc135009c2a0b78f0f5dd"
+evidence = "The native Gold body has int3 after failed waypoint allocation. Kept the reviewed original instruction while integrating the surrounding C changes. Rechecked 2026-12-17 after the GOLDDETL rename, formatting and the Gold duplicate merges: no __asm instruction changed. Rehashed 2026-12-21 after a formatting-only change. Reviewed after the character unit move on 2026-12-28. The original native INT3 instructions at 0x00408628 remain in their assertion branches and the source assembly blocks are unchanged."
+
+[source.definitions."src/Develop/Units/character/character.c".ch_TrackEnemy.GOLDDE]
+source_hash = "3505cf9a1fe07d5d9e5e1188c068b03b1d8199b1ab9dc135009c2a0b78f0f5dd"
+evidence = "The German GildeGold.exe body at 0x00408490 equals Gold 0x00408490 once relocated operands are masked (docs/de/map-en-de-gold.csv). The reviewed GOLD evidence for this definition applies. Rehashed 2026-12-21 after a formatting-only change. Reviewed after the character unit move on 2026-12-28. The original native INT3 instructions at 0x00408628 remain in their assertion branches and the source assembly blocks are unchanged."
+
+[source.definitions."src/Develop/Units/character/character.c".ch_TrackEnemy.GOLDDETL]
+source_hash = "3505cf9a1fe07d5d9e5e1188c068b03b1d8199b1ab9dc135009c2a0b78f0f5dd"
+evidence = "The native GOLDDETL body contains the breakpoint instruction int 3 (0xcc) at 0x408358, inside the function. No C statement of MSVC 6 emits it. Reviewed after the character unit move on 2026-12-28. The original native INT3 instructions at 0x00408358 remain in their assertion branches and the source assembly blocks are unchanged."
+
+[source.definitions."src/Develop/Units/character/character.c".ch_TrackEnemy.GOLDTL]
+source_hash = "3505cf9a1fe07d5d9e5e1188c068b03b1d8199b1ab9dc135009c2a0b78f0f5dd"
+evidence = "The native GOLDTL body contains the breakpoint instruction int 3 (0xcc) at 0x409268, inside the function. No C statement of MSVC 6 emits it. Reviewed after the character unit move on 2026-12-28. The original native INT3 instructions at 0x00409268 remain in their assertion branches and the source assembly blocks are unchanged."
 
 [source.definitions."src/Develop/Units/basic_io/basic_io.c".vfs_CopyBytes.GOLD]
 source_hash = "99fbf81bd38dd2e6a24ad731bb1ec12a7a2e7c8fd62e08533e1abc8025c2cf2e"

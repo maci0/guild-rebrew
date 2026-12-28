@@ -874,12 +874,12 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x005f1230"]
 file = "src/Develop/Units/character/character.c"
-name = "ch_StepSampleName"
+name = "ch_cur_stepsample"
 kind = "GLOBAL"
 type = "char[96]"
 section = ".data"
 updated_by = "rename"
-updated_at = "2026-12-28T11:09:04+00:00"
+updated_at = "2026-12-28T11:44:43+00:00"
 size = 96
 
 ["GOLD.0x005f1230".verification]
@@ -5055,12 +5055,12 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x01468ae0"]
 file = "src/Develop/Units/character/character.c"
-name = "ch_CharacterSlots"
+name = "ch_CharacterStock"
 kind = "GLOBAL"
 type = "void *[768]"
 section = ".data"
-updated_by = "rename"
-updated_at = "2026-12-28T11:09:04+00:00"
+updated_by = "data"
+updated_at = "2026-12-28T11:44:35+00:00"
 storage_kind = "object"
 size = 3072
 moved_from = "src/Develop/DieGildeAddOn/game/ch_character_lookup.c"
@@ -9388,12 +9388,12 @@ placement_method = "identical-image"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x014d0020"]
 file = "src/Develop/Units/character/character.c"
-name = "ch_CharacterSlots"
+name = "ch_CharacterStock"
 kind = "GLOBAL"
 type = "void *[768]"
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-28T11:19:51+00:00"
+updated_at = "2026-12-28T11:46:44+00:00"
 storage_kind = "object"
 size = 3072
 moved_from = "src/Develop/DieGildeAddOn/game/ch_character_lookup.c"
@@ -23539,7 +23539,7 @@ placement_method = "link-symbol"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLD.0x01469700"]
 file = "src/Develop/DieGildeAddOn/game/ch_queue.h"
-name = "ch_ActionDefinitions"
+name = "ch_Functions"
 kind = "GLOBAL"
 type = "CH_ACTION_DECLARATION[64]"
 storage_kind = "object"
@@ -23547,17 +23547,15 @@ size = 4864
 section = ".data"
 note = "64 x 0x4c action dispatch table; native 0x40afcd/0x40afd4/0x40afd9 clear 0x4c0 DWORDs and paired setter 0x405670. Zero-filled virtual .data tail. Extern-only header: source owner and raw-link provider unresolved. Handler retains existing opaque DWORD access view, not a reconciled callback signature."
 updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_at = "2026-12-28T11:46:44+00:00"
+status = "VERIFIED"
 
 ["GOLD.0x01469700".verification]
-status = "DISPLACED"
+status = "VERIFIED"
 writer = "verify"
-input_hash = "336342bc1d8ac625cfd4777c8a9a08700986bc7cc7c9905d0efa71b7ffc0f47b"
+input_hash = "ab194f5323b67f2d38f78449ab66489873f7f88459d172210e93923b681ff62e"
 definition_hash = "d640ec36ad9258ffab608b20e2ad327a07da20b022f9223114b232e9fe1ddadf"
-built_va = "0x61f3d8"
-placement_method = "link-symbol"
-measured_at = "2026-12-17T23:57:07+00:00"
+measured_at = "2026-12-28T11:46:44+00:00"
 ["GOLD.0x00fe7a20"]
 file = "src/Develop/Units/d3/d3_d3d.c"
 name = "d3d_PrecacheBuffer"
@@ -24779,12 +24777,12 @@ built_va = "0x1cf08b4"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x00631050"]
-name = "ch_ActionQueuePool"
+name = "ch_ActionQueue"
 section = ".data"
 kind = "GLOBAL"
-note = "Four-byte queue pointer defined in ch_ShutdownCharacters.c. Native accesses are dword loads and stores; the next named slot is ch_UpdateTime at +4."
-updated_by = "rename"
-updated_at = "2026-12-28T11:09:04+00:00"
+note = "Four-byte queue pointer. Native accesses are dword loads and stores. ch_Timer follows at +4."
+updated_by = "data"
+updated_at = "2026-12-28T11:47:18+00:00"
 storage_kind = "object"
 type = "char *"
 size = 4
@@ -29562,12 +29560,12 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLDTL.0x006b5c24"]
 type = "int"
-name = "ch_UpdateTime"
+name = "ch_Timer"
 size = 4
 section = ".data"
 kind = "GLOBAL"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T11:46:44+00:00"
 status = "EXACT"
 
 ["GOLDTL.0x006b5c24".verification]
@@ -29599,31 +29597,31 @@ placement_method = "link-symbol"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLD.0x00631054"]
 type = "int"
-name = "ch_UpdateTime"
+name = "ch_Timer"
 size = 4
 section = ".data"
 kind = "GLOBAL"
 updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_at = "2026-12-28T11:46:44+00:00"
+status = "EXACT"
 
 ["GOLD.0x00631054".verification]
-status = "DISPLACED"
+status = "EXACT"
 writer = "verify"
-input_hash = "e03bb9eabfce7513f031ab0ef285ea194f2655311742156a3757784ee23dab4e"
+input_hash = "3a9ee9f61c089cae4eae2d92331dc056b11495913f2a2f52ae7f731ecf830a4d"
 definition_hash = "b45aa5ecad86401d6c9736f1380c0d2f2624dd7a4cf2f0ccb4f1bcd270c8bcf4"
-built_va = "0x61f6a0"
+built_va = "0x631054"
 placement_method = "link-symbol"
-measured_at = "2026-12-17T23:57:07+00:00"
+measured_at = "2026-12-28T11:46:44+00:00"
 ["GOLD.0x005f1224"]
 type = "unsigned int"
 name = "ch_LastUpdateTime"
 size = 4
 section = ".data"
 kind = "GLOBAL"
-updated_by = "rename"
-updated_at = "2026-12-28T11:09:04+00:00"
-note = "Reviewed name ledger GOLDTL.0x0067529c: Previous g_6b7fac tick timestamp saved in ch_Update.c and subtracted from ch_UpdateTime in ch_WalkOnPath58.c."
+updated_by = "data"
+updated_at = "2026-12-28T11:47:18+00:00"
+note = "Matches GOLDTL.0x0067529c. ch_Update saves the previous tick, and ch_WalkOnPathRC subtracts it from ch_Timer."
 file = "src/Develop/Units/character/character.c"
 
 ["GOLD.0x005f1224".verification]
@@ -32352,10 +32350,10 @@ placement_method = "identical-image"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x006b5c20"]
 kind = "GLOBAL"
-name = "ch_ActionQueuePool"
+name = "ch_ActionQueue"
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-28T11:19:51+00:00"
+updated_at = "2026-12-28T11:46:44+00:00"
 storage_kind = "object"
 type = "char *"
 size = 4
@@ -32426,13 +32424,13 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLDTL.0x006752a8"]
 kind = "GLOBAL"
-name = "ch_StepSampleName"
+name = "ch_cur_stepsample"
 type = "char[96]"
 section = ".data"
 size = 96
 file = "src/Develop/Units/character/character.c"
 updated_by = "verify"
-updated_at = "2026-12-28T11:19:51+00:00"
+updated_at = "2026-12-28T11:46:44+00:00"
 status = "EXACT"
 
 ["GOLDTL.0x006752a8".verification]
@@ -35011,10 +35009,12 @@ updated_at = "2026-12-24T22:06:17+00:00"
 
 ["GOLDDETL.0x0065ef44"]
 kind = "GLOBAL"
-name = "ch_UpdateTime"
+name = "ch_Timer"
 size = 4
 type = "int"
 section = ".data"
+updated_by = "rename"
+updated_at = "2026-12-28T11:44:53+00:00"
 
 ["GOLDDETL.0x006157c0"]
 kind = "GLOBAL"
@@ -35051,13 +35051,13 @@ moved_from = "src/Develop/Units/d3/d3_initial_state.c"
 
 ["GOLDDETL.0x01474f20"]
 kind = "GLOBAL"
-name = "ch_CharacterSlots"
+name = "ch_CharacterStock"
 type = "void *[768]"
 section = ".data"
 storage_kind = "object"
 size = 3072
 updated_by = "data"
-updated_at = "2026-12-14T12:20:05+00:00"
+updated_at = "2026-12-28T11:44:35+00:00"
 
 ["GOLDDETL.0x00661334"]
 kind = "GLOBAL"
@@ -35159,13 +35159,13 @@ updated_at = "2026-12-08T01:17:43+00:00"
 
 ["GOLDDETL.0x00620220"]
 kind = "GLOBAL"
-name = "ch_StepSampleName"
+name = "ch_cur_stepsample"
 type = "char[96]"
 section = ".data"
 size = 96
 file = "src/Develop/Units/character/character.c"
 updated_by = "rename"
-updated_at = "2026-12-28T11:09:04+00:00"
+updated_at = "2026-12-28T11:44:43+00:00"
 
 ["GOLDDETL.0x00615850"]
 kind = "GLOBAL"
@@ -35210,10 +35210,10 @@ link_symbol = "__real@3c23d70a"
 
 ["GOLDDETL.0x0065ef40"]
 kind = "GLOBAL"
-name = "ch_ActionQueuePool"
+name = "ch_ActionQueue"
 section = ".data"
 updated_by = "rename"
-updated_at = "2026-12-28T11:09:04+00:00"
+updated_at = "2026-12-28T11:45:01+00:00"
 storage_kind = "object"
 type = "char *"
 size = 4
@@ -100446,11 +100446,11 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x014696e0"]
 type = "struct path_421350"
-name = "ch_WalkPathState"
+name = "ch_Path"
 size = 12
 section = ".data"
-updated_by = "rename"
-updated_at = "2026-12-28T11:09:04+00:00"
+updated_by = "data"
+updated_at = "2026-12-28T11:44:35+00:00"
 storage_kind = "object"
 file = "src/Develop/Units/character/character.c"
 moved_from = "src/Develop/DieGildeAddOn/game/ch_BuildWalkPath.c"
@@ -100465,55 +100465,49 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x0146aa00"]
 type = "int[65536]"
-name = "ch_GridBackupLayerA"
+name = "ch_SmapBackupCity"
 size = 262144
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_at = "2026-12-28T11:46:44+00:00"
+status = "VERIFIED"
 
 ["GOLD.0x0146aa00".verification]
-status = "DISPLACED"
+status = "VERIFIED"
 writer = "verify"
-input_hash = "8d73b873fa5ecb5ab5f66540c43e41a7d2cdf7f296969b4faabfa9ea79a76312"
+input_hash = "234b2c665307c7440d993c2a19d2bd42943d0c0bf047b8dd8fa136227dd825f5"
 definition_hash = "badddc6f8c4da7a88c3144c489c6f75709c63f17e2cd354ca8bd709a2e14ed6f"
-built_va = "0x61f64c"
-placement_method = "link-symbol"
-measured_at = "2026-12-17T23:57:08+00:00"
+measured_at = "2026-12-28T11:46:44+00:00"
 ["GOLD.0x014aaa20"]
 type = "int[65536]"
-name = "ch_GridBackupLayerB"
+name = "ch_SmapBackupScene"
 size = 262144
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_at = "2026-12-28T11:46:44+00:00"
+status = "VERIFIED"
 
 ["GOLD.0x014aaa20".verification]
-status = "DISPLACED"
+status = "VERIFIED"
 writer = "verify"
-input_hash = "af1ae8d9ac666b6bf3601871c972bcb67496798b13d2fa8dda253a79a1eec3f2"
+input_hash = "bb376867ac18674c22313bf2c26ffc65866aafcdc73a72823b8519acbec72ed4"
 definition_hash = "934ec722517beae4f19207f0a71bf1f83ddc65d4fd8a5130d117575f73e0b5e8"
-built_va = "0x61f650"
-placement_method = "link-symbol"
-measured_at = "2026-12-17T23:57:08+00:00"
+measured_at = "2026-12-28T11:46:44+00:00"
 ["GOLD.0x014eaa20"]
 type = "E402950[12]"
-name = "ch_FadeSlots"
+name = "ch_FadeInfo"
 size = 192
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_at = "2026-12-28T11:46:44+00:00"
+status = "VERIFIED"
 
 ["GOLD.0x014eaa20".verification]
-status = "DISPLACED"
+status = "VERIFIED"
 writer = "verify"
-input_hash = "6e308d28bced44641ab5fa1a58c6c2c95d1efbfeb5d2316b954cb90390ca07ef"
+input_hash = "f9e18f3878f189a4eb07ddbfaf90d08942a28772504c825a5a2fb13ea716a62e"
 definition_hash = "1930df296d68687edf07e8868c5fd024fcd1782c3c4a06a760af9169e14efca4"
-built_va = "0x61f580"
-placement_method = "link-symbol"
-measured_at = "2026-12-17T23:57:08+00:00"
+measured_at = "2026-12-28T11:46:44+00:00"
 ["GOLD.0x014eaaf0"]
 type = "struct NT_SOCKADDR_IN"
 name = "bc_saUdpCli"
@@ -127672,11 +127666,11 @@ placement_method = "link-symbol"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x014cfc20"]
 type = "unsigned char[1024]"
-name = "ch_WalkPathCells"
+name = "ch_PE"
 size = 1024
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T11:46:44+00:00"
 status = "EXACT"
 
 ["GOLDTL.0x014cfc20".verification]
@@ -127689,11 +127683,11 @@ placement_method = "link-symbol"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x014d0c20"]
 type = "struct path_421350"
-name = "ch_WalkPathState"
+name = "ch_Path"
 size = 12
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-28T11:19:52+00:00"
+updated_at = "2026-12-28T11:46:44+00:00"
 storage_kind = "object"
 file = "src/Develop/Units/character/character.c"
 moved_from = "src/Develop/DieGildeAddOn/game/ch_BuildWalkPath.c"
@@ -127709,11 +127703,11 @@ placement_method = "identical-image"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x014d0c40"]
 type = "CH_ACTION_DECLARATION[64]"
-name = "ch_ActionDefinitions"
+name = "ch_Functions"
 size = 4864
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T11:46:44+00:00"
 status = "EXACT"
 
 ["GOLDTL.0x014d0c40".verification]
@@ -127726,11 +127720,11 @@ placement_method = "identical-image"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x014d1f40"]
 type = "int[65536]"
-name = "ch_GridBackupLayerA"
+name = "ch_SmapBackupCity"
 size = 262144
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T11:46:44+00:00"
 status = "EXACT"
 
 ["GOLDTL.0x014d1f40".verification]
@@ -127743,11 +127737,11 @@ placement_method = "identical-image"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x01511f40"]
 type = "int[65536]"
-name = "ch_GridBackupLayerB"
+name = "ch_SmapBackupScene"
 size = 262144
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T11:46:44+00:00"
 status = "EXACT"
 
 ["GOLDTL.0x01511f40".verification]
@@ -127760,11 +127754,11 @@ placement_method = "identical-image"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x01551f40"]
 type = "E402950[12]"
-name = "ch_FadeSlots"
+name = "ch_FadeInfo"
 size = 192
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T11:46:44+00:00"
 status = "EXACT"
 
 ["GOLDTL.0x01551f40".verification]
@@ -140531,46 +140525,46 @@ updated_at = "2026-12-04T15:20:32+00:00"
 
 ["GOLDDETL.0x01475b20"]
 type = "struct path_421350"
-name = "ch_WalkPathState"
+name = "ch_Path"
 size = 12
 section = ".data"
-updated_by = "rename"
-updated_at = "2026-12-28T11:09:04+00:00"
+updated_by = "data"
+updated_at = "2026-12-28T11:44:35+00:00"
 storage_kind = "object"
 file = "src/Develop/Units/character/character.c"
 moved_from = "src/Develop/DieGildeAddOn/game/ch_BuildWalkPath.c"
 
 ["GOLDDETL.0x01475b40"]
 type = "CH_ACTION_DECLARATION[64]"
-name = "ch_ActionDefinitions"
+name = "ch_Functions"
 size = 4864
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:28+00:00"
+updated_at = "2026-12-28T11:44:35+00:00"
 
 ["GOLDDETL.0x01476e40"]
 type = "int[65536]"
-name = "ch_GridBackupLayerA"
+name = "ch_SmapBackupCity"
 size = 262144
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-28T11:44:35+00:00"
 
 ["GOLDDETL.0x014b6e60"]
 type = "int[65536]"
-name = "ch_GridBackupLayerB"
+name = "ch_SmapBackupScene"
 size = 262144
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-28T11:44:35+00:00"
 
 ["GOLDDETL.0x014f6e60"]
 type = "E402950[12]"
-name = "ch_FadeSlots"
+name = "ch_FadeInfo"
 size = 192
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-28T11:44:35+00:00"
 
 ["GOLDDETL.0x014f6f30"]
 type = "struct NT_SOCKADDR_IN"
@@ -175130,12 +175124,12 @@ updated_at = "2026-12-28T11:09:04+00:00"
 file = "src/Develop/Units/character/character.c"
 
 ["GOLDDE.0x005f1230"]
-name = "ch_StepSampleName"
+name = "ch_cur_stepsample"
 type = "char[96]"
 section = ".data"
 kind = "GLOBAL"
 updated_by = "rename"
-updated_at = "2026-12-28T11:09:04+00:00"
+updated_at = "2026-12-28T11:44:43+00:00"
 size = 96
 file = "src/Develop/Units/character/character.c"
 
@@ -185013,23 +185007,23 @@ updated_by = "data"
 updated_at = "2026-12-22T13:02:14+00:00"
 
 ["GOLDDE.0x00631050"]
-name = "ch_ActionQueuePool"
+name = "ch_ActionQueue"
 type = "char *"
 size = 4
 section = ".data"
 kind = "GLOBAL"
 storage_kind = "object"
-updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:45:01+00:00"
 
 ["GOLDDE.0x00631054"]
-name = "ch_UpdateTime"
+name = "ch_Timer"
 type = "int"
 size = 4
 section = ".data"
 kind = "GLOBAL"
-updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:44:53+00:00"
 
 ["GOLDDE.0x00631058"]
 name = "ch_SceneDebugSwitch"
@@ -194183,59 +194177,59 @@ updated_by = "data"
 updated_at = "2026-12-22T13:02:14+00:00"
 
 ["GOLDDE.0x01468ae0"]
-name = "ch_CharacterSlots"
+name = "ch_CharacterStock"
 type = "void *[768]"
 size = 3072
 section = ".data"
 kind = "GLOBAL"
 storage_kind = "object"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-28T11:44:35+00:00"
 
 ["GOLDDE.0x014696e0"]
-name = "ch_WalkPathState"
+name = "ch_Path"
 type = "struct path_421350"
 size = 12
 section = ".data"
-updated_by = "rename"
-updated_at = "2026-12-28T11:09:04+00:00"
+updated_by = "data"
+updated_at = "2026-12-28T11:44:35+00:00"
 storage_kind = "object"
 file = "src/Develop/Units/character/character.c"
 moved_from = "src/Develop/DieGildeAddOn/game/ch_BuildWalkPath.c"
 
 ["GOLDDE.0x01469700"]
-name = "ch_ActionDefinitions"
+name = "ch_Functions"
 type = "CH_ACTION_DECLARATION[64]"
 size = 4864
 section = ".data"
 kind = "GLOBAL"
 storage_kind = "object"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-28T11:44:35+00:00"
 
 ["GOLDDE.0x0146aa00"]
-name = "ch_GridBackupLayerA"
+name = "ch_SmapBackupCity"
 type = "int[65536]"
 size = 262144
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-28T11:44:35+00:00"
 
 ["GOLDDE.0x014aaa20"]
-name = "ch_GridBackupLayerB"
+name = "ch_SmapBackupScene"
 type = "int[65536]"
 size = 262144
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-28T11:44:35+00:00"
 
 ["GOLDDE.0x014eaa20"]
-name = "ch_FadeSlots"
+name = "ch_FadeInfo"
 type = "E402950[12]"
 size = 192
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-28T11:44:35+00:00"
 
 ["GOLDDE.0x014eaae0"]
 name = "bc_saUdpServ"
@@ -202599,26 +202593,30 @@ updated_by = "data"
 updated_at = "2026-12-28T09:37:52+00:00"
 
 ["GOLD.0x014686e0"]
-name = "ch_WalkPathCells"
+name = "ch_PE"
 type = "unsigned char[1024]"
 size = 1024
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-23T22:53:11+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:45:08+00:00"
 
 ["GOLD.0x014696e4"]
 name = "g_14696e4"
 storage_kind = "alias"
-backing = "ch_WalkPathState"
+backing = "ch_Path"
 type = "unsigned int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-28T11:44:35+00:00"
 
 ["GOLD.0x014696e8"]
 name = "g_14696e8"
 storage_kind = "alias"
-backing = "ch_WalkPathState"
+backing = "ch_Path"
 type = "int *"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-28T11:44:35+00:00"
 
 ["GOLDTL.0x00662a00"]
 name = "g_5eb8e0"
@@ -208301,16 +208299,20 @@ updated_at = "2026-12-28T09:37:52+00:00"
 ["GOLDTL.0x014d0c24"]
 name = "g_14d0c24"
 storage_kind = "alias"
-backing = "ch_WalkPathState"
+backing = "ch_Path"
 type = "unsigned int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-28T11:44:35+00:00"
 
 ["GOLDTL.0x014d0c28"]
 name = "g_14d0c28"
 storage_kind = "alias"
-backing = "ch_WalkPathState"
+backing = "ch_Path"
 type = "int *"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-28T11:44:35+00:00"
 
 ["GOLDDE.0x005eb8e0"]
 name = "g_5eb8e0"
@@ -214843,26 +214845,30 @@ updated_by = "data"
 updated_at = "2026-12-28T09:37:52+00:00"
 
 ["GOLDDE.0x014686e0"]
-name = "ch_WalkPathCells"
+name = "ch_PE"
 type = "unsigned char[1024]"
 size = 1024
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-23T22:54:15+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:45:08+00:00"
 
 ["GOLDDE.0x014696e4"]
 name = "g_14696e4"
 storage_kind = "alias"
-backing = "ch_WalkPathState"
+backing = "ch_Path"
 type = "unsigned int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-28T11:44:35+00:00"
 
 ["GOLDDE.0x014696e8"]
 name = "g_14696e8"
 storage_kind = "alias"
-backing = "ch_WalkPathState"
+backing = "ch_Path"
 type = "int *"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-28T11:44:35+00:00"
 
 ["GOLDDETL.0x00615920"]
 name = "g_5eb8e0"
@@ -220230,26 +220236,30 @@ updated_by = "data"
 updated_at = "2026-12-28T09:37:52+00:00"
 
 ["GOLDDETL.0x01474b20"]
-name = "ch_WalkPathCells"
+name = "ch_PE"
 type = "unsigned char[1024]"
 size = 1024
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-23T22:53:30+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:45:08+00:00"
 
 ["GOLDDETL.0x01475b24"]
 name = "g_1475b24"
 storage_kind = "alias"
-backing = "ch_WalkPathState"
+backing = "ch_Path"
 type = "unsigned int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-28T11:44:35+00:00"
 
 ["GOLDDETL.0x01475b28"]
 name = "g_1475b28"
 storage_kind = "alias"
-backing = "ch_WalkPathState"
+backing = "ch_Path"
 type = "int *"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-28T11:44:35+00:00"
 
 ["GOLDDETL.0x014f6f40"]
 name = "d2_QueuedQuads"

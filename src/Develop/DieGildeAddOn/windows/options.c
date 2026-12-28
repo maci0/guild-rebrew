@@ -1921,7 +1921,7 @@ void d3_ApplyGraphicsOptions(void)
 		d3_FogDistanceScale = 1.0 - (float) ((*(int*) (&io_GameOptions.d3_FogDensitySetting)) & 255) * 0.01;
 	}
 
-	slot = (*(Object * (*) [768]) ch_Storage.ch_CharacterSlots);
+	slot = (*(Object * (*) [768]) ch_Storage.ch_CharacterStock);
 	do {
 		object = *slot;
 		if (object != 0 && object->universe == d3_SceneCtxData.d3_Universes) {
@@ -1929,7 +1929,7 @@ void d3_ApplyGraphicsOptions(void)
 			visual->flags ^= (((*(Byte*) &ch_DefaultMirrorFlag) << 3) ^ visual->flags) & 8;
 		}
 		++slot;
-	} while ((long) slot < (long) ((*(Object * (*) [768]) ch_Storage.ch_CharacterSlots) + 768));
+	} while ((long) slot < (long) ((*(Object * (*) [768]) ch_Storage.ch_CharacterStock) + 768));
 
 	ch_SetCharacterDetail((*(Byte*) &io_GameOptions.d3_OptCharacterDetail));
 	cameraIndex = (unsigned int) (*(Byte*) &io_GameOptions.d3_OptCameraLimits) << 3;
@@ -2012,9 +2012,9 @@ void d3_ApplyGraphicsOptions(void)
 		d3_FogDistanceScale = (1.0 - ((*(int*) (&io_GameOptions.d3_FogDensitySetting)) & 0xff) * 0.01);
 	}
 	for (i = 0; i < 768; i++) {
-		if (((Node**) ch_Storage.ch_CharacterSlots)[i] != 0 &&
-			((Node**) ch_Storage.ch_CharacterSlots)[i]->owner == &(*d3_SceneCtxData.d3_Universes)) {
-			((Node**) ch_Storage.ch_CharacterSlots)[i]->flags->mirror = ch_DefaultMirrorFlag;
+		if (((Node**) ch_Storage.ch_CharacterStock)[i] != 0 &&
+			((Node**) ch_Storage.ch_CharacterStock)[i]->owner == &(*d3_SceneCtxData.d3_Universes)) {
+			((Node**) ch_Storage.ch_CharacterStock)[i]->flags->mirror = ch_DefaultMirrorFlag;
 		}
 	}
 	ch_SetCharacterDetail(io_GameOptions.d3_OptCharacterDetail);

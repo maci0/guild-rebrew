@@ -220,7 +220,7 @@
       "actions": [
         "ret = 0"
       ],
-      "doc": "All persons stand still, because character updates are switched off. ch_UpdateTime is stamped and ch_FootstepVoicesThisFrame reset before the test.",
+      "doc": "All persons stand still, because character updates are switched off. ch_Timer is stamped and ch_FootstepVoicesThisFrame reset before the test.",
       "src": "ch_Update:15"
     },
     {

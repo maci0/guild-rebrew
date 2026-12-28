@@ -247,33 +247,33 @@ typedef char check_io_KeyUpBlock_ctr_KeyUp_off[offsetof(IO_KEYUPBLOCK, ctr_KeyUp
 extern IO_KEYUPBLOCK io_KeyUpBlock;
 
 typedef struct CH_STORAGE {
-	void* ch_CharacterSlots[768];
-	struct path_421350 ch_WalkPathState;
+	void* ch_CharacterStock[768];
+	struct path_421350 ch_Path;
 	unsigned char reserved_c0c[20];
-	CH_ACTION_DECLARATION ch_ActionDefinitions[64];
-	int ch_GridBackupLayerA[65536];
+	CH_ACTION_DECLARATION ch_Functions[64];
+	int ch_SmapBackupCity[65536];
 #if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
 	unsigned char reserved_de_41f20[32];
 #endif
-	int ch_GridBackupLayerB[65536];
-	int ch_FadeSlots[48];
+	int ch_SmapBackupScene[65536];
+	int ch_FadeInfo[48];
 } CH_STORAGE;
 #if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
 typedef char check_ch_Storage_size[sizeof(CH_STORAGE) == 532480 ? 1 : -1];
-typedef char check_ch_Storage_ch_CharacterSlots_off[offsetof(CH_STORAGE, ch_CharacterSlots) == 0 ? 1 : -1];
-typedef char check_ch_Storage_ch_WalkPathState_off[offsetof(CH_STORAGE, ch_WalkPathState) == 3072 ? 1 : -1];
-typedef char check_ch_Storage_ch_ActionDefinitions_off[offsetof(CH_STORAGE, ch_ActionDefinitions) == 3104 ? 1 : -1];
-typedef char check_ch_Storage_ch_GridBackupLayerA_off[offsetof(CH_STORAGE, ch_GridBackupLayerA) == 7968 ? 1 : -1];
-typedef char check_ch_Storage_ch_GridBackupLayerB_off[offsetof(CH_STORAGE, ch_GridBackupLayerB) == 270144 ? 1 : -1];
-typedef char check_ch_Storage_ch_FadeSlots_off[offsetof(CH_STORAGE, ch_FadeSlots) == 532288 ? 1 : -1];
+typedef char check_ch_Storage_ch_CharacterStock_off[offsetof(CH_STORAGE, ch_CharacterStock) == 0 ? 1 : -1];
+typedef char check_ch_Storage_ch_Path_off[offsetof(CH_STORAGE, ch_Path) == 3072 ? 1 : -1];
+typedef char check_ch_Storage_ch_Functions_off[offsetof(CH_STORAGE, ch_Functions) == 3104 ? 1 : -1];
+typedef char check_ch_Storage_ch_SmapBackupCity_off[offsetof(CH_STORAGE, ch_SmapBackupCity) == 7968 ? 1 : -1];
+typedef char check_ch_Storage_ch_SmapBackupScene_off[offsetof(CH_STORAGE, ch_SmapBackupScene) == 270144 ? 1 : -1];
+typedef char check_ch_Storage_ch_FadeInfo_off[offsetof(CH_STORAGE, ch_FadeInfo) == 532288 ? 1 : -1];
 #else
 typedef char check_ch_Storage_size[sizeof(CH_STORAGE) == 532448 ? 1 : -1];
-typedef char check_ch_Storage_ch_CharacterSlots_off[offsetof(CH_STORAGE, ch_CharacterSlots) == 0 ? 1 : -1];
-typedef char check_ch_Storage_ch_WalkPathState_off[offsetof(CH_STORAGE, ch_WalkPathState) == 3072 ? 1 : -1];
-typedef char check_ch_Storage_ch_ActionDefinitions_off[offsetof(CH_STORAGE, ch_ActionDefinitions) == 3104 ? 1 : -1];
-typedef char check_ch_Storage_ch_GridBackupLayerA_off[offsetof(CH_STORAGE, ch_GridBackupLayerA) == 7968 ? 1 : -1];
-typedef char check_ch_Storage_ch_GridBackupLayerB_off[offsetof(CH_STORAGE, ch_GridBackupLayerB) == 270112 ? 1 : -1];
-typedef char check_ch_Storage_ch_FadeSlots_off[offsetof(CH_STORAGE, ch_FadeSlots) == 532256 ? 1 : -1];
+typedef char check_ch_Storage_ch_CharacterStock_off[offsetof(CH_STORAGE, ch_CharacterStock) == 0 ? 1 : -1];
+typedef char check_ch_Storage_ch_Path_off[offsetof(CH_STORAGE, ch_Path) == 3072 ? 1 : -1];
+typedef char check_ch_Storage_ch_Functions_off[offsetof(CH_STORAGE, ch_Functions) == 3104 ? 1 : -1];
+typedef char check_ch_Storage_ch_SmapBackupCity_off[offsetof(CH_STORAGE, ch_SmapBackupCity) == 7968 ? 1 : -1];
+typedef char check_ch_Storage_ch_SmapBackupScene_off[offsetof(CH_STORAGE, ch_SmapBackupScene) == 270112 ? 1 : -1];
+typedef char check_ch_Storage_ch_FadeInfo_off[offsetof(CH_STORAGE, ch_FadeInfo) == 532256 ? 1 : -1];
 #endif
 extern CH_STORAGE ch_Storage;
 

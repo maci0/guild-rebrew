@@ -2549,7 +2549,7 @@ instruction, and edition differences.
 - GOLD ch_SetVisible also refreshes object lighting when showing.
 - ch_ApplyCharacterSeparation (0x00402d00), the only setter of bit 0x0001 listed here, has no call, jump or data reference in GoldTL (byte scan; a computed pointer is not ruled out), so it is probably unused in the shipped game.
 
-### [Character slot table (ch_CharacterSlots)](machines/characters/ch-character-slot-lifecycle.md)
+### [Character slot table (ch_CharacterStock)](machines/characters/ch-character-slot-lifecycle.md)
 
 - ch_Kill returns 0 and does nothing when the pointer is null or not found in the table.
 - ch_Kill calls the record's callback at +0x228 before destroying the model, and switches to the record's scene context (+0x88) while it destroys the 3D objects when that is not the active scene.
@@ -2607,7 +2607,7 @@ instruction, and edition differences.
 ### [Finish animation helper](machines/characters/ch-finish-animation.md)
 
 - Also used by ch_GettingUp (ch-stand-up-animation).
-- ch_AttachMotion builds the clip name from the kind's name in ch_ActionDefinitions and the character's model name (+0x130), and loads the stream as looping when it is not loaded yet.
+- ch_AttachMotion builds the clip name from the kind's name in ch_Functions and the character's model name (+0x130), and loads the stream as looping when it is not loaded yet.
 
 ### [Footstep sound latch](machines/characters/ch-footstep-sound.md)
 
@@ -2750,7 +2750,7 @@ instruction, and edition differences.
 
 ### [Waypoint advance (ch_WalkOnPathHandlePath)](machines/characters/ch-walk-waypoint-advance.md)
 
-- With flag 0x8 of +0x160 (follow a named character) the path is rebuilt every fourth waypoint when the followed character moved more than 70 units (ch_WalkOnPathHandlePath:103). The native code of ch_BuildWalkPathBuffer (GOLDTL 0x004090d0..0x004092ce) was read: it returns 0 and changes nothing when either position does not project onto the supermap (0x00409113, 0x00409145) or pf_FindPath returns -1 (0x0040921f); otherwise it replaces the buffer at +0xf4 (0x0040925e), writes the ch_GetWaypoints count to +0xf0 (0x0040927c), sets +0xf8 to 0 and +0xfc to -1 (0x00409288, 0x00409292) and stores the followed character's position at +0x134..+0x13c. This matches ch_BuildWalkPathBuffer:67-92. The caller then advances the index to 1. The model leaves out a rebuilt or replanned path of 1 waypoint, which ends the walk in the same step.
+- With flag 0x8 of +0x160 (follow a named character) the path is rebuilt every fourth waypoint when the followed character moved more than 70 units (ch_WalkOnPathHandlePath:103). The native code of ch_TrackEnemy (GOLDTL 0x004090d0..0x004092ce) was read: it returns 0 and changes nothing when either position does not project onto the supermap (0x00409113, 0x00409145) or pf_FindPath returns -1 (0x0040921f); otherwise it replaces the buffer at +0xf4 (0x0040925e), writes the ch_GetWaypoints count to +0xf0 (0x0040927c), sets +0xf8 to 0 and +0xfc to -1 (0x00409288, 0x00409292) and stores the followed character's position at +0x134..+0x13c. This matches ch_TrackEnemy:67-92. The caller then advances the index to 1. The model leaves out a rebuilt or replanned path of 1 waypoint, which ends the walk in the same step.
 - When the cooldown byte reaches 0 the blocker cache (+0x90, 0x80 bytes) is cleared (ch_WalkOnPathHandlePath:117).
 - In the city (scene d3_Universes) more than 4 retargets clear flag 0x10 (ch_WalkOnPathHandlePath:127).
 - Target speed (+0x5c) per waypoint: 45 or 75 or 15 by walker class, and for the last waypoint 24 or 64 or 8; tripled when the scene has a floor object (+0xac).

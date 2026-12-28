@@ -2253,7 +2253,7 @@
   {
     "va": 4227616,
     "size": 23,
-    "name": "fcn.00408220",
+    "name": "ch_CreateMap",
     "extent_history": [
       {
         "old_size": 23,
@@ -2421,7 +2421,7 @@
   {
     "va": 4231376,
     "size": 511,
-    "name": "fcn.004090d0",
+    "name": "ch_TrackEnemy",
     "extent_history": [
       {
         "old_size": 1008,

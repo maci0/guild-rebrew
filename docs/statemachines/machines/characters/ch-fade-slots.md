@@ -4,7 +4,7 @@ Generated from [`data/characters/ch-fade-slots.json`](../../data/characters/ch-f
 
 [Atlas](../../README.md) / [characters](README.md) / [All systems of the game](../app/game-systems.md) / [Characters overview](characters-overview.md) / [Character update pass (ch_Update)](ch-update-frame.md)
 
-ch_FadeSlots holds 16 fades that run outside the action queue. ch_StartFade claims the first free slot, ch_HandleFades steps every used slot at the end of ch_Update and frees it when alpha reaches 0 or 255.
+ch_FadeInfo holds 16 fades that run outside the action queue. ch_StartFade claims the first free slot, ch_HandleFades steps every used slot at the end of ch_Update and frees it when alpha reaches 0 or 255.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ch-fade-slots)
 
@@ -39,7 +39,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Slot free | start | `!slot_available` | Slot free | The request is dropped silently. |  |  | `ch_StartFade:12` |
-| 1 | Slot free | start |  | Slot fading | Start time is ch_UpdateTime - 1 and alpha starts at 0xff. | `visible = 1`<br>`fading_flag = 1` | `ch_SetVisible` `d3_ChangeObjectTransparency` | `ch_StartFade:15` |
+| 1 | Slot free | start |  | Slot fading | Start time is ch_Timer - 1 and alpha starts at 0xff. | `visible = 1`<br>`fading_flag = 1` | `ch_SetVisible` `d3_ChangeObjectTransparency` | `ch_StartFade:15` |
 | 2 | Slot fading | update | `progress >= 100` | Slot free | The fade reached its end, the model is fully shown or hidden and the slot is released. | `fading_flag = 0`<br>`visible = fade_in` | `d3_ChangeObjectTransparency` `ch_SetVisible` | `ch_HandleFades:36` |
 | 3 | Slot fading | update |  | Slot fading | One fade step: the model's transparency moves toward the target. |  | `d3_ChangeObjectTransparency` | `ch_HandleFades:26` |
 
@@ -56,7 +56,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `slot_available` | input | bool | 1 |  | One of the 16 slots has a null character pointer. |
 | `fade_in` | input | bool | 1 |  | Direction byte of the slot. |
-| `progress` | input | int | 0 | 0..100 | (ch_UpdateTime - start) * 2 in percent. |
+| `progress` | input | int | 0 | 0..100 | (ch_Timer - start) * 2 in percent. |
 | `visible` | output | bool | 0 |  | Argument of the last ch_SetVisible call. |
 | `fading_flag` | output | bool | 0 |  | Character flag 0x40. |
 

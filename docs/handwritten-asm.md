@@ -68,7 +68,7 @@ routine. Its three short shape entry points have separate implementations.
 
 ## d3_FloatToInt
 
-- 64 sites in 12 Gold functions, 20 in 3 GoldTL functions (e.g., `d3_RenderFloor` Gold `0x4439e0` x30, `d3_UpdateFloorLighting` GoldTL `0x43ef20` x13, `d3_ApplyLightFlicker` Gold `0x451f00` x7).
+- 64 sites in 12 Gold functions, 20 in 3 GoldTL functions (e.g., `d3_RenderFloor` Gold `0x4439e0` x30, `d3_UpdateFloorLighting` GoldTL `0x43ef20` x13, `AdvanceRandomLight` Gold `0x451f00` x7).
 - Native: `fld value; mov edx, out; fistp dword ptr [edx]` (stack-homed; same functions call `_ftol` elsewhere, ruling out cast/`/QIfist`; rounds to nearest).
 - Inline helper in `src/Develop/Units/d3/d3_float_to_int.h` (34 call sites across 5 files: `d3_light.c` x20, `d3_floor.c` x6, `d3_engine.c` x6, `d3_floor_chunk.h` x1, `d3_scan.c` x1; plus 1 inline `fistp` in `d3_floor.c:4247`). `NOASM`: half-to-even via `floor`.
 

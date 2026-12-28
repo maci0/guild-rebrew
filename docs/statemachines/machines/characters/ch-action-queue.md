@@ -4,7 +4,7 @@ Generated from [`data/characters/ch-action-queue.json`](../../data/characters/ch
 
 [Atlas](../../README.md) / [characters](README.md) / [All systems of the game](../app/game-systems.md) / [Characters overview](characters-overview.md)
 
-Each character owns a linked queue of action entries. ch_UpdateAction runs the handler of the head entry once per ch_Update pass. ch_Open registers one handler per action kind in ch_ActionDefinitions.
+Each character owns a linked queue of action entries. ch_UpdateAction runs the handler of the head entry once per ch_Update pass. ch_Open registers one handler per action kind in ch_Functions.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ch-action-queue)
 
@@ -170,7 +170,7 @@ stateDiagram-v2
 ## Sub-machines
 
 - [Action completion callback latch](ch-action-completion-latch.md): Byte +0x85 of the character remembers the started byte (+0x6c) of the animation whose action completion callback already ran. ch_UpdateAction calls the callback once per attached animation, when the animation frame reaches the entry's threshold.
-- [Action queue entry lifecycle](ch-action-entry-lifecycle.md): One of the 2000 entries of ch_ActionQueuePool. ch_InsertAction links an entry in front of an existing one, ch_UpdateAction runs it while it is the head, and ch_DeleteAction unlinks and clears it.
+- [Action queue entry lifecycle](ch-action-entry-lifecycle.md): One of the 2000 entries of ch_ActionQueue. ch_InsertAction links an entry in front of an existing one, ch_UpdateAction runs it while it is the head, and ch_DeleteAction unlinks and clears it.
 - [Fade action (kind 56)](ch-fade-action.md): Handler of action kind 56. It fades a character and its attached and low poly models in or out over 50 update ticks. A character that is not in the rendered scene and sector is switched at once. A fade in next to another character is postponed by a wait action.
 - [Sit down animation event (kind 47)](ch-animation-event.md): Handler of action kind 47. The first call attaches the named clip and marks the character as owned by an animation event (flag 0x2). When the clip is finished the character gets the sitting flag (0x10) and the entry is removed.
 - [Stand up animation (kind 48)](ch-stand-up-animation.md): Handler of action kind 48 (0x30). It waits until the character has no clip and no morph, plays the stand up clip named in the entry and clears the sitting flag when the clip ended. ch_Abort queues it with sitzend/aufstehen for a sitting character.

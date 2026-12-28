@@ -1423,7 +1423,7 @@ unsigned int ch_GetQueueEntryIndex(unsigned int action)
 	unsigned int idx;
 
 	if (action != 0) {
-		idx = (action - (unsigned int) ch_ActionQueuePool) / 0x194u;
+		idx = (action - (unsigned int) ch_ActionQueue) / 0x194u;
 	}
 	else {
 		idx = 0xffffffffu;
@@ -1440,7 +1440,7 @@ CH_QUEUE_SLOT* ch_GetQueueEntryByIndex(int index)
 	if (index == -1) {
 		return 0;
 	}
-	return &((CH_QUEUE_SLOT*) ch_ActionQueuePool)[index];
+	return &((CH_QUEUE_SLOT*) ch_ActionQueue)[index];
 }
 
 #endif
@@ -1641,7 +1641,7 @@ int ls_SaveFiguresAndAnimQueue(void* handle)
 		}
 	}
 	for (i = 0; i < 0x7d0; i++) {
-		src = ch_ActionQueuePool + i * 0x194;
+		src = ch_ActionQueue + i * 0x194;
 		if (src[9] != 0) {
 			*(int*) (src + 0x14) = *(int*) *(int*) (src + 0x14);
 			*(int*) (src + 0x24) = ch_GetQueueEntryIndex(*(int*) (src + 0x24));
@@ -1654,10 +1654,10 @@ int ls_SaveFiguresAndAnimQueue(void* handle)
 	for (i = 0; i < 0x7d0; i++) {
 		flag = 0;
 		memset(&rec, 0, 0x194);
-		src = ch_ActionQueuePool + i * 0x194;
+		src = ch_ActionQueue + i * 0x194;
 		idx = *(int*) (src + 0x14);
 		if (idx >= 0 && idx < 0x300) {
-			object = *(char**) ((char*) ch_Storage.ch_CharacterSlots + idx * 4);
+			object = *(char**) ((char*) ch_Storage.ch_CharacterStock + idx * 4);
 			if (!m_is_valid_ptr(object)) {
 #ifdef NOASM
 				{
@@ -1712,9 +1712,9 @@ int ls_SaveFiguresAndAnimQueue(void* handle)
 		}
 	}
 	for (i = 0; i < 0x7d0; i++) {
-		src = ch_ActionQueuePool + i * 0x194;
+		src = ch_ActionQueue + i * 0x194;
 		if (src[9] != 0) {
-			*(int*) (src + 0x14) = *(int*) ((char*) ch_Storage.ch_CharacterSlots + *(int*) (src + 0x14) * 4);
+			*(int*) (src + 0x14) = *(int*) ((char*) ch_Storage.ch_CharacterStock + *(int*) (src + 0x14) * 4);
 			*(int*) (src + 0x24) = (int) ch_GetQueueEntryByIndex(*(int*) (src + 0x24));
 			*(int*) (src + 0x28) = (int) ch_GetQueueEntryByIndex(*(int*) (src + 0x28));
 		}
@@ -4351,7 +4351,7 @@ int ls_LoadCharacter(void* stream)
 			i++;
 		} while (i < count);
 	}
-	list = (unsigned int**) ch_Storage.ch_CharacterSlots;
+	list = (unsigned int**) ch_Storage.ch_CharacterStock;
 	do {
 		rec = (char*) *list;
 		if (rec != 0) {
@@ -4464,10 +4464,10 @@ int ls_LoadCharacter(void* stream)
 			}
 		}
 		list++;
-	} while ((int) list < (int) (ch_Storage.ch_CharacterSlots + 0x300));
+	} while ((int) list < (int) (ch_Storage.ch_CharacterStock + 0x300));
 	d3_SelectSceneContext(total, 1);
 	{
-		*(unsigned int*) ch_ActionQueuePool = 0;
+		*(unsigned int*) ch_ActionQueue = 0;
 		n = 0;
 		if (ls_FileVersion < 0x10044) {
 			count = 0x300;
@@ -4480,7 +4480,7 @@ int ls_LoadCharacter(void* stream)
 		}
 		i = 0;
 		do {
-			u = (unsigned int*) (ch_ActionQueuePool + i);
+			u = (unsigned int*) (ch_ActionQueue + i);
 			memset(u, 0, 0x194);
 			if (!ls_ReadVfsDataChecked(&t, 1, 1, stream)) {
 				return 0;
@@ -4516,15 +4516,15 @@ int ls_LoadCharacter(void* stream)
 	}
 	i = 0;
 	do {
-		u = (unsigned int*) (ch_ActionQueuePool + i * 0x194);
+		u = (unsigned int*) (ch_ActionQueue + i * 0x194);
 		if (*((unsigned char*) u + 9) != 0) {
-			v = ((unsigned int*) ch_Storage.ch_CharacterSlots)[u[5]];
+			v = ((unsigned int*) ch_Storage.ch_CharacterStock)[u[5]];
 			u[5] = v;
 			if (v != 0) {
 				v = (int) ch_GetQueueEntryByIndex(u[9]);
 				u[9] = v;
 				u[10] = (int) ch_GetQueueEntryByIndex(u[10]);
-				*u = ((unsigned int*) ch_Storage.ch_ActionDefinitions)[*((unsigned char*) u + 9) * 19];
+				*u = ((unsigned int*) ch_Storage.ch_Functions)[*((unsigned char*) u + 9) * 19];
 				u[3] = 0;
 				if (v == 0) {
 					if (u[5] != 0) {
@@ -4581,11 +4581,11 @@ int ls_LoadCharacter(void* stream)
 			u[10] = 0;
 			n = 0;
 			do {
-				if (*(unsigned int*) (ch_ActionQueuePool + n * 0x194 + 0x28) == (unsigned int) u) {
-					*(unsigned int*) (ch_ActionQueuePool + n * 0x194 + 0x28) = 0;
+				if (*(unsigned int*) (ch_ActionQueue + n * 0x194 + 0x28) == (unsigned int) u) {
+					*(unsigned int*) (ch_ActionQueue + n * 0x194 + 0x28) = 0;
 				}
-				if (*(unsigned int*) (ch_ActionQueuePool + n * 0x194 + 0x24) == (unsigned int) u) {
-					*(unsigned int*) (ch_ActionQueuePool + n * 0x194 + 0x24) = 0;
+				if (*(unsigned int*) (ch_ActionQueue + n * 0x194 + 0x24) == (unsigned int) u) {
+					*(unsigned int*) (ch_ActionQueue + n * 0x194 + 0x24) = 0;
 				}
 				n++;
 			} while (n < 2000);

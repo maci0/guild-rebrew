@@ -1,12 +1,12 @@
 {
   "id": "ch-character-slot-lifecycle",
-  "title": "Character slot table (ch_CharacterSlots)",
+  "title": "Character slot table (ch_CharacterStock)",
   "level": 3,
   "parent": "characters-overview",
   "subsystem": "characters",
   "kind": "lifecycle",
-  "summary": "ch_CharacterSlots holds 768 pointers to 0x244 byte character records. ch_Create takes the first empty slot and writes its index into the record; a save game load claims a given slot with ch_CreateByHandle. ch_Kill empties the slot, marks the record with -1 and frees it together with its action queue entries and 3D objects. Clear and shutdown destroy every occupied slot.",
-  "stateVar": "ch_CharacterSlots[i] (0 = free)",
+  "summary": "ch_CharacterStock holds 768 pointers to 0x244 byte character records. ch_Create takes the first empty slot and writes its index into the record; a save game load claims a given slot with ch_CreateByHandle. ch_Kill empties the slot, marks the record with -1 and frees it together with its action queue entries and 3D objects. Clear and shutdown destroy every occupied slot.",
+  "stateVar": "ch_CharacterStock[i] (0 = free)",
   "sources": [
     {
       "function": "ch_Create",
@@ -59,7 +59,7 @@
       "init": 0,
       "min": 0,
       "max": 768,
-      "doc": "Number of occupied entries in ch_CharacterSlots."
+      "doc": "Number of occupied entries in ch_CharacterStock."
     },
     {
       "name": "slot_free",

@@ -79,4 +79,4 @@ stateDiagram-v2
 ## Notes
 
 - Also used by ch_GettingUp (ch-stand-up-animation).
-- ch_AttachMotion builds the clip name from the kind's name in ch_ActionDefinitions and the character's model name (+0x130), and loads the stream as looping when it is not loaded yet.
+- ch_AttachMotion builds the clip name from the kind's name in ch_Functions and the character's model name (+0x130), and loads the stream as looping when it is not loaded yet.

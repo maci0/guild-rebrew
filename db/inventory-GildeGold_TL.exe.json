@@ -567,7 +567,7 @@
   {
     "va": 4223936,
     "size": 23,
-    "name": "fcn.004073c0"
+    "name": "ch_CreateMap"
   },
   {
     "va": 4223968,
@@ -611,7 +611,7 @@
   {
     "va": 4227520,
     "size": 1008,
-    "name": "fcn.004081c0"
+    "name": "ch_TrackEnemy"
   },
   {
     "va": 4228032,

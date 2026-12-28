@@ -6850,7 +6850,7 @@ void cut_PauseWorldAndCharacters(void)
 	char** p;
 
 	tb_PauseFunction(gm_AdvanceGameClock, 1);
-	for (p = ((char**) ch_Storage.ch_CharacterSlots); (int) p < (int) (((char**) ch_Storage.ch_CharacterSlots) + 0x300);
+	for (p = ((char**) ch_Storage.ch_CharacterStock); (int) p < (int) (((char**) ch_Storage.ch_CharacterStock) + 0x300);
 		 p++) {
 		if (*p != 0 && (*(unsigned char*) (*p + 0x8c) & 4) == 0) {
 			ch_PauseCharacter(*p, 1);
@@ -6868,7 +6868,7 @@ void gm_PauseGameSimulation(void)
 	int p;
 
 	tb_PauseFunction(gm_AdvanceGameClock, 1);
-	for (p = (int) ch_Storage.ch_CharacterSlots; p < ((int) ch_Storage.ch_CharacterSlots + 0xc00); p += 4) {
+	for (p = (int) ch_Storage.ch_CharacterStock; p < ((int) ch_Storage.ch_CharacterStock + 0xc00); p += 4) {
 		int n;
 
 		n = *(int*) p;
@@ -6888,7 +6888,7 @@ void gm_ResumeGame(void)
 	char** p;
 
 	tb_PauseFunction(gm_AdvanceGameClock, 0);
-	for (p = ((char**) ch_Storage.ch_CharacterSlots); (int) p < (int) (((char**) ch_Storage.ch_CharacterSlots) + 0x300);
+	for (p = ((char**) ch_Storage.ch_CharacterStock); (int) p < (int) (((char**) ch_Storage.ch_CharacterStock) + 0x300);
 		 p++) {
 		if (*p != 0 && (*(unsigned char*) (*p + 0x8c) & 4) != 0) {
 			ch_PauseCharacter(*p, 0);
@@ -6903,7 +6903,7 @@ void gm_ResumeGameSimulation(void)
 	int p;
 
 	tb_PauseFunction(gm_AdvanceGameClock, 0);
-	for (p = (int) ch_Storage.ch_CharacterSlots; p < ((int) ch_Storage.ch_CharacterSlots + 0xc00); p += 4) {
+	for (p = (int) ch_Storage.ch_CharacterStock; p < ((int) ch_Storage.ch_CharacterStock + 0xc00); p += 4) {
 		int n;
 
 		n = *(int*) p;

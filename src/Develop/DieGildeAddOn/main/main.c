@@ -6557,7 +6557,7 @@ void gm_ShutdownGameRuntime(void)
 	gm_KillAllSpieler();
 	gm_ResetAllEntities();
 	gm_CleanupObjectEntities();
-	for (entry = (int*) &ch_Storage.ch_CharacterSlots; (int) entry < ((int) &ch_Storage.ch_CharacterSlots + 0xc00);
+	for (entry = (int*) &ch_Storage.ch_CharacterStock; (int) entry < ((int) &ch_Storage.ch_CharacterStock + 0xc00);
 		 entry++) {
 		if (*entry != 0) {
 			ch_Kill((char*) *entry);

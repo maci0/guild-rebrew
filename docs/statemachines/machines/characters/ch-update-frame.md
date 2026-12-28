@@ -73,7 +73,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Between passes | update | `!update_enabled` | Between passes | All persons stand still, because character updates are switched off. ch_UpdateTime is stamped and ch_FootstepVoicesThisFrame reset before the test. | `ret = 0` |  | `ch_Update:15` |
+| 0 | Between passes | update | `!update_enabled` | Between passes | All persons stand still, because character updates are switched off. ch_Timer is stamped and ch_FootstepVoicesThisFrame reset before the test. | `ret = 0` |  | `ch_Update:15` |
 | 1 | Between passes | update |  | Slot check | Backs up the path grid and the render context grid when their cached scene differs from d3_ActiveScene. |  | `ch_BackupSupermap` | `ch_Update:18` |
 | 2 | Slot check | next | `!slot_used \|\| paused` | Next slot | Empty slots and paused characters are skipped. |  |  | `ch_Update:31` |
 | 3 | Slot check | next |  | Animation morph check | A live character starts its frame with the animation and morph check. |  | `ch_CheckAniMorph` | `ch_Update:35` |
@@ -134,7 +134,7 @@ stateDiagram-v2
 
 - [Animation slots and morph transitions](ch-ani-morph.md): A character has three animation slots: the current clip (+0x70), the morph clip that blends between two clips (+0x7c) and the pending animation stream (+0x80). ch_CheckAniMorph runs once per ch_Update pass and moves a pending stream through a morph into the current slot. ch_CreateMorph starts a morph back to the standing pose.
 - [Attached model follow (cart)](ch-attached-model-follow.md): A character can pull an attached model, referenced by the record at +0x124, which caches the character's last position. Whenever the character left that position, ch_UpdateTransport moves the model behind it at a distance of 70 units and eases its height to the ground.
-- [Global fade slots](ch-fade-slots.md): ch_FadeSlots holds 16 fades that run outside the action queue. ch_StartFade claims the first free slot, ch_HandleFades steps every used slot at the end of ch_Update and frees it when alpha reaches 0 or 255.
+- [Global fade slots](ch-fade-slots.md): ch_FadeInfo holds 16 fades that run outside the action queue. ch_StartFade claims the first free slot, ch_HandleFades steps every used slot at the end of ch_Update and frees it when alpha reaches 0 or 255.
 - [Idle noise animation](ch-idle-noise-animation.md): ch_Update plays a looping idle animation on a character without action or animation. Flag 0x1000 of the flag word arms the feature and flag 0x2000 records that the idle animation is attached.
 - [Low poly model switch](ch-lowpoly-switch.md): A character can carry a second, low poly model (+0x22c). ch_Updatelowpoly decides on every call which of the two models is shown: by the global low poly mode, the force flag, the camera distance in the city and whether the character is in the rendered sector.
 
