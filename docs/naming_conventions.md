@@ -152,10 +152,11 @@ recorded name or address.
 ## Source file names
 
 Sources are consolidated into subsystem translation units under
-`src/Develop/DieGildeAddOn/` and `src/Develop/Units/`. Prefer a Gold path
-attested by native references. Use an earlier path where the inherited unit
-is established and no later path is attested. Builds select sources through
-`rebrew build cmake-sources`, so filenames carry no target suffix. Use a
+`src/Develop/DieGildeAddOn/` and `src/Develop/Units/`. Follow the Gold and
+AddOn layout and keep their translation-unit boundaries. Change a path when
+later native evidence establishes it. Use earlier paths to document lineage.
+Builds select sources through `rebrew build cmake-sources`, so filenames
+carry no target suffix. Use a
 reviewed `rebrew source rename --file` or follow `git mv` with
 `rebrew source rehome --from OLD --to NEW`. Rebind affected stable type IDs
 with `rebrew types bind`.

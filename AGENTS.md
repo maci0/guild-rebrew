@@ -418,4 +418,6 @@ Native evidence stays here; tooling repairs go upstream.
 
 [docs/naming_conventions.md](docs/naming_conventions.md) governs functions, globals, locals, types, constants, and files (preserve attested spellings, mark inferred names, use evidenced module prefixes, keep compiler literals, layout spans, and source-owned objects distinct).
 
+Keep the Gold and AddOn layout and translation-unit boundaries. Use earlier catalog paths to trace lineage and later native evidence to settle source placement.
+
 D3 definitions live in `src/Develop/Units/d3/d3_object.h`. Bindings keep stable IDs in `rebrew-types.toml`; after source/header edits, review native evidence and rebind the same IDs with `rebrew types bind`.

@@ -32,10 +32,11 @@ Reconstructed filenames and private headers may be inferred even when the parent
 unit is attested. Native paths, diagnostics, counterparts and dependencies provide
 placement evidence; automatic address clustering alone does not.
 
-The German base v1.01 symbol catalog records the earlier `Develop/F3/` tree.
-The AddOn v2.00 server already cites `DieGildeAddOn/` and `DieGildeAddOnServer/`
-and names `alchemistry_logic.c`, `friedhof_logic.c` and `lobbycommands.c`.
-Use later paths for those units. The base catalog supplies `Units/d3/d3_quad.c`
+The Gold and AddOn layout governs this tree. The AddOn v2.00 server cites
+`DieGildeAddOn/` and `DieGildeAddOnServer/` and names `alchemistry_logic.c`,
+`friedhof_logic.c` and `lobbycommands.c`. The German base v1.01 catalog
+records their lineage in the earlier `Develop/F3/` tree.
+The base catalog supplies `Units/d3/d3_quad.c`
 for the eleven-routine quadtree run corroborated in all four Gold clients.
 Base `Units/pathfind/pathfind.c` supplies the four inherited pathfinding names.
 Gold keeps the separate `RunForwardPathSearch` in that unit alongside them.
