@@ -243,12 +243,15 @@ typedef struct D2_NEWGAMESLOTS {
 	char ls_CurrentSaveTitle[96];
 	unsigned char reserved_100[32];
 	int nt_ServerDllHandle;
-#if !defined(REBREW_GOLD)
+#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 	unsigned char reserved_124[12];
 #endif
 	short nt_ServerPort;
 #if defined(REBREW_GOLD)
 	unsigned char reserved_126[26];
+#elif defined(REBREW_GOLDDETL)
+	unsigned char reserved_126[12];
+	unsigned char reserved_132[14];
 #else
 	unsigned char reserved_132[14];
 #endif
@@ -262,7 +265,7 @@ typedef char
 	check_d2_NewGameSlots_ls_CurrentSaveTitle_off[offsetof(D2_NEWGAMESLOTS, ls_CurrentSaveTitle) == 160 ? 1 : -1];
 typedef char
 	check_d2_NewGameSlots_nt_ServerDllHandle_off[offsetof(D2_NEWGAMESLOTS, nt_ServerDllHandle) == 288 ? 1 : -1];
-#if defined(REBREW_GOLD)
+#if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
 typedef char check_d2_NewGameSlots_nt_ServerPort_off[offsetof(D2_NEWGAMESLOTS, nt_ServerPort) == 292 ? 1 : -1];
 #else
 typedef char check_d2_NewGameSlots_nt_ServerPort_off[offsetof(D2_NEWGAMESLOTS, nt_ServerPort) == 304 ? 1 : -1];
