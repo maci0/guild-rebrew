@@ -1006,6 +1006,83 @@ int d2_RunPlayerEditorDialog(int msg, int param)
 	}
 }
 
+#if defined(REBREW_GOLDDE)
+/* ADDRESS: GOLDDE 0x0058b880 */
+int d2_ShowChooseProfessionDialog(int flags)
+{
+	int list;
+	int result;
+	int window;
+	int entries[22];
+	int i;
+	int profession;
+	int id;
+	char* src;
+	char* dst;
+	char ch;
+	int columns = 3;
+
+	result = 0;
+	entries[0] = 1;
+	entries[1] = 2;
+	entries[2] = columns;
+	entries[3] = 4;
+	entries[4] = 5;
+	entries[5] = 6;
+	entries[6] = 7;
+	entries[7] = 11;
+	entries[8] = 13;
+	entries[9] = 14;
+	entries[10] = 15;
+	window = d2_LoadForm(0, 0, "Menu\\CHOOSEPROFESSION");
+	d2_CenterDialogWindows(window);
+	d2_SetForm(window, 0);
+	io_AppendText((char*) 0x1afa);
+	list = d2_CreateRadioGroup(0);
+
+	i = 0;
+	do {
+		profession = entries[i];
+		id = d2_AddElementToWindow(
+			(i % columns) * 96 + 100,
+			(i / columns * 5 + 5) * 16,
+			profession + 0x5a1,
+			d2_CurrentWindowId
+		);
+		entries[i + 11] = id;
+		CONTROL(id).value_05c = 1;
+		CONTROL(id).flags_1d0 = columns;
+		src = txt_TextTable.txt_TextEntries[494 + profession];
+		dst = (char*) &CONTROL(id).payload.bytes[0x40];
+		do {
+			ch = *src++;
+			*dst++ = ch;
+		} while (ch != 0);
+		CONTROL(id).value_1cc = 0x56;
+		d2_AddToRadioGroup(list, id);
+	} while (++i < 11);
+
+	d2_MouseInputTables.d2_DialogButtonAction = -1;
+	while (main_RunFrameLoop((void*) d2_ShowChooseProfessionDialog, flags) != 0) {
+		d2_UpdateRadioGroup(list);
+		if (d2_MouseInputTables.d2_DialogButtonAction != -1) {
+			i = 0;
+			do {
+				if (d2_CurrentElementId == entries[i + 11]) {
+					((unsigned char*) d2_NewGameSlots.d2_MenuPlayerSetup)[3] = gm_GetRangeStatId(entries[i], 1);
+					d2_DialogCloseRequested = 1;
+					result = 1;
+					break;
+				}
+			} while (++i < 11);
+		}
+	}
+	d2_ClearRadioGroup(list);
+	d2_DestroyForm(window);
+	return result;
+}
+#endif
+
 #if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00593ff0 */
 int d2_ChooseProfession(int flags)
