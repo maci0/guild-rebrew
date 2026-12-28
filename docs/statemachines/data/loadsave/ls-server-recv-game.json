@@ -128,7 +128,7 @@
     {
       "id": "demote",
       "label": "Players become computer controlled",
-      "doc": "Every used entity slot of kind 6 becomes kind 5. Kind 6 marks a human player in ls_SaveNetworkGame's player count, so loaded human players start without a client until one allocates them. The code does not name the kinds."
+      "doc": "Every used entity slot of kind 6 becomes kind 5. Kind 6 marks a human player in opt_MakeNetworkSave's player count, so loaded human players start without a client until one allocates them. The code does not name the kinds."
     },
     {
       "id": "towns",

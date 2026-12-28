@@ -55,7 +55,7 @@
     "reason": "Selects the texture sets for all levels of a building prototype on one object; a loop over levels with name prefix filters, no retained state."
   },
   {
-    "functions": ["d3_ApplyGraphicsOptions"],
+    "functions": ["opt_SetGfxOptions"],
     "verdict": "machine",
     "machine": "d3-graphics-options-apply"
   },

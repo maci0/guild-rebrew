@@ -100,7 +100,7 @@
       "basis": "source"
     },
     {
-      "function": "d2_EnterMenuScreen",
+      "function": "opt_CreateOptionBackground",
       "module": "GOLD",
       "va": "0x005d70f0",
       "basis": "source"
@@ -394,7 +394,7 @@
     {
       "id": "ui-d2-town-view-fade",
       "label": "Options menu fade transition",
-      "doc": "Screen transition between the 3D world HUD and the in-game options menu (the only callers are d2_RunPauseOptionsMenu and d2_ShowGameOptions).",
+      "doc": "Screen transition between the 3D world HUD and the in-game options menu (the only callers are opt_InGameOptions and opt_GameOptions).",
       "machine": "ui-d2-town-view-fade"
     },
     {

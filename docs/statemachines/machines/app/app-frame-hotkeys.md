@@ -55,7 +55,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | No key handled |  | initial | No shortcut is being handled; the game waits for the next key. |  |
-| Pause and options menu | `0x01` | normal | Music and effects volume drop to one third while d2_RunPauseOptionsMenu runs. |  |
+| Pause and options menu | `0x01` | normal | Music and effects volume drop to one third while opt_InGameOptions runs. |  |
 | Chat console | `0x1c` | normal | In a network game Enter opens the chat line so the player can type a message. |  |
 | End round or fast-forward | `0xcf` | normal | Also triggered by a left click on the HUD clock (sv_ActiveSceneDialogId == d2_HudClockRectSlot). See app-round-end-request. | [Fast-forward dialog (main_RunAdvanceGameDialog)](app-advance-game-dialog.md) |
 | Pause game loop | `0x39` | normal | Space freezes the single player game until the player resumes. |  |
@@ -69,12 +69,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No key handled | key-pressed | `key == 1 && (flags & 0x2000)` | Pause and options menu | Esc opens the pause and options menu; the sound is turned down while it is open. |  | `msx_SetMasterVolume` `sb_SetMasterVolume` `d2_RunPauseOptionsMenu` | `main_RunFrameLoop:387` |
+| 0 | No key handled | key-pressed | `key == 1 && (flags & 0x2000)` | Pause and options menu | Esc opens the pause and options menu; the sound is turned down while it is open. |  | `msx_SetMasterVolume` `sb_SetMasterVolume` `opt_InGameOptions` | `main_RunFrameLoop:387` |
 | 1 | No key handled | key-pressed | `key == 0x1c && in_world_hud && network && chat_field_free && (flags & 0x2000)` | Chat console | Enter opens the chat console, only in a network game and when no text field has the focus. |  | `d2_RunChatConsole` | `main_RunFrameLoop:410` |
 | 2 | No key handled | key-pressed | `key == 0xcf && in_world_hud && !(flags & 0x10000) && !network` | End round or fast-forward | End (or a click on the HUD clock) ends the round or starts the fast-forward. Not available in network games, and ignored while the fast-forward dialog is already open (main_AdvanceDialogActive). |  | `main_RunAdvanceGameDialog` `main_ExitToFrameHandler` | `main_RunFrameLoop:414` |
 | 3 | No key handled | key-pressed | `key == 0x39 && in_world_hud && !pause_open && !network && !(flags & 0x8000)` | Pause game loop | Space pauses a single player game, unless the pause menu is already open. |  | `d2_PauseGameLoop` | `main_RunFrameLoop:428` |
 | 4 | No key handled | key-pressed | `key == 0x1f && in_world_hud && !(flags & 0x300000) && !inside_building` | Screenshot | S takes a screenshot while in the world view. |  | `d2_SaveScreenshot` | `main_HandleHotkeyAction:9` |
-| 5 | No key handled | key-pressed | `key == 0x10 && in_world_hud && !(flags & 0x310000) && !inside_building && chat_field_free` | Quick save | Q quick saves, unless a text field has the focus or saving is suppressed by the loop flags. |  | `ls_QuickSave` | `main_HandleHotkeyAction:12` |
+| 5 | No key handled | key-pressed | `key == 0x10 && in_world_hud && !(flags & 0x310000) && !inside_building && chat_field_free` | Quick save | Q quick saves, unless a text field has the focus or saving is suppressed by the loop flags. |  | `opt_MakeQuicksave` | `main_HandleHotkeyAction:12` |
 | 6 | No key handled | key-pressed | `(key == 0x4e \|\| key == 0x4a) && in_world_hud && !(flags & 0x300000) && !inside_building` | Game speed | Numpad plus or minus changes the game speed. |  | `cm_RequestIncreaseGameSpeed` `cm_SendDecreaseGameSpeed` | `main_HandleHotkeyAction:15` |
 | 7 | No key handled | key-pressed | `key == 0x58 && in_world_hud && at_base_depth && (flags & 0x2000) && !(flags & 0x100000) && !inside_building` | Building hotkeys dialog | F12 shows the list of building shortcuts. |  | `d2_RunGebHotkeysDialog` `d2_FocusBookmarkSlot` | `main_ProcessGameHotkeys:9` |
 | 8 | No key handled | key-pressed | `key != 0 && in_world_hud && at_base_depth && (flags & 0x2000) && !(flags & 0x100000) && !inside_building` | Camera bookmark | Any other key is tried as a camera bookmark: it jumps to the stored view, or stores the view when Shift is held. |  | `d2_FocusBookmarkSlot` `d2_SaveBookmarkSlot` | `main_ProcessGameHotkeys:12` |

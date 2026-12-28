@@ -5,7 +5,7 @@
   "parent": "app-frame-loop",
   "subsystem": "app",
   "kind": "fsm",
-  "summary": "Two save requests are parked until a frame runs without flag 0x200000 in main_LoopFlags. A nonempty title in cm_SaveRequestTitle with cm_SaveRequestSlot triggers ls_SaveNetworkGame; a positive main_FrameCountdownTicks triggers cm_SaveGameAndWait once per frame.",
+  "summary": "Two save requests are parked until a frame runs without flag 0x200000 in main_LoopFlags. A nonempty title in cm_SaveRequestTitle with cm_SaveRequestSlot triggers opt_MakeNetworkSave; a positive main_FrameCountdownTicks triggers cm_SaveGameAndWait once per frame.",
   "sources": [
     {
       "function": "main_RunFrameLoop",
@@ -155,7 +155,7 @@
         "waits++"
       ],
       "calls": [
-        "ls_SaveNetworkGame",
+        "opt_MakeNetworkSave",
         "cm_SaveGameAndWait"
       ],
       "doc": "Saving is allowed: the named save is written and the countdown continues.",
@@ -172,7 +172,7 @@
         "countdown = 0"
       ],
       "calls": [
-        "ls_SaveNetworkGame",
+        "opt_MakeNetworkSave",
         "cm_SaveGameAndWait"
       ],
       "doc": "The title is copied and cm_SaveRequestTitle[0] is zeroed before the save.",

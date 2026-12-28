@@ -88,7 +88,7 @@ stateDiagram-v2
 
 ## Sub-machines
 
-- [Action point change with clamp (command 0x5a)](cm-health-clamp.md): Command 0x5a adds a signed amount to a character's action points at +0x194 and clamps the result to 0..50. The names cmdt_MODIFY_HEALTH, cm_ExModifyHealth and cm_RequestModifyHealth say health, but the life of a character is a different value (gm_ApplyEntityHealthDelta). The server handlers for 0x5b and 0x5d do the same for a 0..0xff byte and for one of five stat bytes.
+- [Action point change with clamp (command 0x5a)](cm-health-clamp.md): Command 0x5a adds a signed amount to a character's action points at +0x194 and clamps the result to 0..50. The names cmdt_MODIFY_HEALTH, cm_ExChangePlayerAp and cm_RequestModifyHealth say health, but the life of a character is a different value (gm_ApplyEntityHealthDelta). The server handlers for 0x5b and 0x5d do the same for a 0..0xff byte and for one of five stat bytes.
 - [Alchemist action dispatch (command 0x64)](cm-sim-special-action-dispatch.md): Command 0x64 carries a four character action code at +0x10 and an entity id at +0x14. After the entity and its flag test pass, the code selects one of six alchemist operations on the entity's workplace data.
 - [Apply attribute descriptors](cm-apply-field-delta.md): Handler loop of commands 0x16 and 0x17. Resolves the target record, then walks the descriptor list and switches on the element width. Command 0x16 adds each value to the field, command 0x17 overwrites the field.
 - [Building upgrade step (command 0x3a)](cm-building-upgrade-level.md): Command 0x3a raises a building by one level. Incrementing the building's type id selects the next level's type entry, and half of the missing condition is restored. A building at its highest level is refused.

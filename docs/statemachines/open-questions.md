@@ -2319,7 +2319,7 @@ instruction, and edition differences.
 
 - A minimized window sets the counter to 1 at the start of every frame, so nothing is drawn while minimized.
 - init_LoadGebaeudeScene and init_LoadObjektScene read the counter to decide whether to fade the screen.
-- Other writers, not modelled as events: gm_RunGebaeudeVisit:275 and sv_HandleLoadingProgress:50,108 set 1, d2_RestoreHudAfterPause:21,23 sets 3 (German clients) or 6 (English clients), and d2_EnterBuildingObjekt:56-63 saves the count, sets it to 0 for a load and restores it.
+- Other writers, not modelled as events: gm_RunGebaeudeVisit:275 and sv_HandleLoadingProgress:50,108 set 1, opt_ReleaseOptionBackground:21,23 sets 3 (German clients) or 6 (English clients), and d2_EnterBuildingObjekt:56-63 saves the count, sets it to 0 for a load and restores it.
 
 ### [Selected people, selection box and move orders](machines/app/app-sv-person-selection.md)
 
@@ -2758,7 +2758,7 @@ instruction, and edition differences.
 
 ### [Action point change with clamp (command 0x5a)](machines/commands/cm-health-clamp.md)
 
-- An unknown entity id returns 1 without a change (SERVER.cm_ExModifyHealth:8).
+- An unknown entity id returns 1 without a change (SERVER.cm_ExChangePlayerAp:8).
 - Server 0x5b (cm_ExModifyStamina, cm_ExModifyStamina:1): byte +0x1b1 plus delta, clamped to 0..0xff, then amt_ReleaseEntityOffices. Server 0x5d (cm_ExModifyStat, cm_ExModifyStat:1): stat index 0..4 at +0x80, clamped to 0..gm_CharacterStatScale.
 - The client handlers in those slots are cm_ExBlockCharacter (0x5b, GOLDTL 0x004cd690) and cm_ExModifyEntityLevel (0x5d, GOLDTL 0x004cd7a0), both RELOC. For 0x5b the client name fits and the server name cm_ExModifyStamina does not: byte +0x1b1 counts the terms a character is blocked (jailed). cut_ExecuteProzessPunishment sends +1, +2 and +3 for sentences 4, 6 and 8 and 0xff with office release for the death sentence (cut_ExecuteProzessPunishment:72-91), he_RunCaptiveReleaseOffer sends minus the current value to free a captive, and the office code skips characters whose +0x1b1 is nonzero (amt_HasIdleSuperior:18). For 0x5d the server name fits better: both handlers add a delta to one of the five skill bytes at +0x80 (senders gm_IncreaseEntitySkill, rndm_TalentPlus, rndm_TalentMinus); the client clamps to 0..252, the server to 0..gm_CharacterStatScale.
 - Reading +0x194 as action points follows from main_RundenBeginn:118-119, which adds 4 plus a bonus plus the event values each round, and from sv_CompareSpielerAps, which compares the same field with the cost of an action.
@@ -2890,10 +2890,10 @@ instruction, and edition differences.
 
 ### [Election candidate list (command 0x54)](machines/commands/cm-election-join-leave.md)
 
-- Check twins: client cm_ChkJoinLeaveElection at cm_ChkJoinLeaveElection:1, server at SERVER.cm_ChkJoinLeaveElection:1. They return the same verdicts without writing.
+- Check twins: client cm_ChkHandleStammtisch at cm_ChkHandleStammtisch:1, server at SERVER.cm_ChkHandleStammtisch:1. They return the same verdicts without writing.
 - The client handler for slot 0x54 is cm_ClientExJoinLeaveElection in command.c (GOLDTL 0x004cd090). The transitions cite the server handler.
 - The handler presets status 2 and writes status 1 on the accepting paths.
-- For 'cler' the check returns 1 when the election object is missing, the handler likewise (cm_ChkJoinLeaveElection:81, cm_ExJoinLeaveElection:95).
+- For 'cler' the check returns 1 when the election object is missing, the handler likewise (cm_ChkHandleStammtisch:81, cm_ExJoinLeaveElection:95).
 
 ### [Employ worker (command 0x3d)](machines/commands/cm-employ-worker.md)
 
@@ -2942,7 +2942,7 @@ instruction, and edition differences.
 ### [Group check handler dispatch](machines/commands/cm-chain-check-dispatch.md)
 
 - The client table address 0x0068ab88 comes from the call at GOLDTL 0x004c4d4e inside cm_CheckCommandGroup. Its ten non-default slots are the same ids as the server table.
-- cm_ChkOfficeCandidate (0x44) and cm_ValidateGeneric (0x45) return 1 when the amt_ validator returns 0.
+- cm_ChkOfficeCandidate (0x44) and cm_ChkSetAmt (0x45) return 1 when the amt_ validator returns 0.
 
 ### [Object 0x12c slot commands (command 0x53)](machines/commands/cm-election-or-trade.md)
 
@@ -3735,7 +3735,7 @@ instruction, and edition differences.
 
 ### [GOLD floor texture mode switch](machines/engine3d/d3-floor-texture-mode.md)
 
-- Callers: d3_ChangeDetailSettings and d3_ApplyGraphicsOptions (d3_OptFloorMipmapping). Only a GOLD address is listed.
+- Callers: d3_ChangeDetailSettings and opt_SetGfxOptions (d3_OptFloorMipmapping). Only a GOLD address is listed.
 
 ### [GOLD floor tile texture cache](machines/engine3d/d3-gold-floor-tile-cache.md)
 
@@ -3837,7 +3837,7 @@ instruction, and edition differences.
 
 ### [Node kind 5 and 6 switch](machines/engine3d/d3-object-highlight-mode.md)
 
-- The function name comes from the reconstruction. d3_ApplyGraphicsOptions:73-77 passes the d3_GfxDetails option, so with details on the r named lights flicker and with details off they shine steadily. d3_ApplyGraphicsOptions also calls it.
+- The function name comes from the reconstruction. opt_SetGfxOptions:73-77 passes the d3_GfxDetails option, so with details on the r named lights flicker and with details off they shine steadily. opt_SetGfxOptions also calls it.
 - GOLD 0x0043e180 and GOLDDETL 0x00433aa0 are RELOC twins of d3_SetHighlightMode. GOLD passes d3_ToggleObjectHighlightCallback (0x0043e110, pushed at 0x0043e190) as the callback, which on switching off also frees the light nodes with d3l_FreeRandomData (d3_ToggleObjectHighlightCallback:14).
 
 ### [Object LOD and bounds refresh](machines/engine3d/d3-object-lod-bounds-refresh.md)
@@ -4605,7 +4605,7 @@ instruction, and edition differences.
 - Type specific init, Gold jump table at 0x00501ad8 indexed by type - 4: 4..7 store the game time in +0x69 and the owner's entity id (or -1) in +0x65; 0x0b..0x0d set +0x65 to -1; 0x0e..0x10 set +0x65, +0x69, +0x6d to 10, 3, 5; 0x14..0x16 add object 0x1b5; 0x1e allocates a 0x600 byte plant map and falls into 0x1f, 0x20 (+0x30 = 100, price factor 0.8); 0x35..0x37 clear +0x65..+0x6d; 0x47 sets +0x30 to 80000; 0x48..0x4a allocate the graveyard field and assign 3 residents; 0x4b..0x4d allocate AHM_INFO.
 - gm_BindBuildingSceneObjects was read from GoldTL 0x005109f0. A scene object with +0x218 == 0 and a parent in +0x1fc copies the parent's building pointer (0x00510af4).
 - gm_FreeGebaeude returns -1 for a null pointer and -2 for a record that is already free (gm_FreeGebaeude:5-9). It frees the plant map of type 0x1e, the graveyard fields of 0x48..0x4a and AHM_INFO of 0x4b..0x4d, and clears home and work pointers of all 768 entities.
-- No transition models construction. The server construction handlers were read (command.c, both EXACT in SERVER): cm_ExAllocRaum (0x1000d350, cm_ExAllocRaum:1) stamps gm_NextEntityId, resolves the owner id to a character slot (0xffff without owner, a log and failure for an unknown owner), calls gm_AllocGebaeude(type, slot), copies the flag word +0x5a from the request and, when the request says so, 12 dwords into +0x65. cm_ExDestroyBuilding (0x1000f680, cm_ExDestroyBuilding:1) looks the building up, removes the links of every kind 0x1d object of class 4 that points at it, clears the workplace pointer +0x16c of all characters and frees the record through gm_FreeGebaeude; the clients do so after removing the scene object and script.
+- No transition models construction. The server construction handlers were read (command.c, both EXACT in SERVER): cm_ExAllocRaum (0x1000d350, cm_ExAllocRaum:1) stamps gm_NextEntityId, resolves the owner id to a character slot (0xffff without owner, a log and failure for an unknown owner), calls gm_AllocGebaeude(type, slot), copies the flag word +0x5a from the request and, when the request says so, 12 dwords into +0x65. cm_ExGebDestroy (0x1000f680, cm_ExGebDestroy:1) looks the building up, removes the links of every kind 0x1d object of class 4 that points at it, clears the workplace pointer +0x16c of all characters and frees the record through gm_FreeGebaeude; the clients do so after removing the scene object and script.
 
 ### [gm_AllocGebaeude per type init](machines/game-core/gm-alloc-gebaeude-type-init.md)
 
@@ -5324,7 +5324,7 @@ instruction, and edition differences.
 
 ### [ls_LoadNetworkGame: client continues a saved network game](machines/loadsave/ls-load-network-game.md)
 
-- ls_SaveNetworkGame writes the .SRV and .SAV files as a pair with flags 6 and 5 (ls-save-network-game). Flag 4 in the uploaded header makes the server skip the relay (ServerMainThread:232).
+- opt_MakeNetworkSave writes the .SRV and .SAV files as a pair with flags 6 and 5 (ls-save-network-game). Flag 4 in the uploaded header makes the server skip the relay (ServerMainThread:232).
 - GOLD 0x00511300 and GOLDDETL 0x004ff4c0 build the same body, status RELOC.
 
 ### [ls_LoadNetworkSaveHeader: host picks a saved network game](machines/loadsave/ls-load-network-save-header.md)
@@ -5347,13 +5347,6 @@ instruction, and edition differences.
 - Block meanings come from the writer names and ls_RecvGame's log texts for the matching loaders.
 - GOLD 0x005190e0 and GOLDDETL 0x00507350 build the same body, status RELOC.
 
-### [ls_SaveNetworkGame: saving a network game](machines/loadsave/ls-save-network-game.md)
-
-- Every client of the network game runs this function: system message 15 (cm_ExSysMessage:117) stores the save slot and title on all machines, and each main loop then calls ls_SaveNetworkGame (main_RunFrameLoop:548). Each client sends system message 0x10 with its own entity id and header CRC and waits for one per player. The handler of message 0x10 (cm_ExSysMessage:131, GOLDTL 0x004c9830 to 0x004c985f) only stores the pair in the first free slot of ls_NetSavePeerChecksums and writes no file. Each client then writes its own .SRV and .SAV files, and ls_SaveHeader stores the eight collected CRCs in the header (ls_SaveHeader:168).
-- The results of both ls_SaveGame calls and of ls_SaveHeader in the header probe are not checked. When the probe file cannot be opened for writing or reading, that step is skipped and the CRC sent stays 0 (ls_SaveNetworkGame:31,36).
-- The answer wait loop has no timeout and does not pump window messages (ls_SaveNetworkGame:47).
-- GOLD 0x005d7680 and GOLDDETL 0x005c55c0 build the same body, status RELOC.
-
 ### [ls_SendGame: host uploads the savegame](machines/loadsave/ls-send-game.md)
 
 - The sleep follows the count before the increment, so it comes on the 1st, 17th, 33rd chunk and so on. If the final chunk is one of them it also sleeps, which the model omits for brevity (ls_SendGame:37).
@@ -5366,6 +5359,13 @@ instruction, and edition differences.
 - The server side of these waits: command 4 with payload 9 or 2 (ServerMainThread:170) sets the role bits, command 4 with payload 4 (ServerMainThread:363) sets the go bit. See server-main-thread-phases.
 - System message meanings read in the client handler: 6 stores one byte in a global (cm_ExSysMessage:72), 9 stores the mission index byte and a dword (cm_ExSysMessage:60). That the byte of message 6 is the player count follows from the sender (ls_StartNetworkGame:56).
 - Status text ids 7348 to 7352 index txt_TextEntries. Their wording was read from the game's text data (keys _OPTIONEN_NETZWERK_STATUS_SEND, _RECIEVE, _INIT, _INIT_LOCAL and _WAIT_CLIENTS). The English 7352 has no format field, so the player count passed by sprintf is not shown.
+
+### [opt_MakeNetworkSave: saving a network game](machines/loadsave/ls-save-network-game.md)
+
+- Every client of the network game runs this function: system message 15 (cm_ExSysMessage:117) stores the save slot and title on all machines, and each main loop then calls opt_MakeNetworkSave (main_RunFrameLoop:548). Each client sends system message 0x10 with its own entity id and header CRC and waits for one per player. The handler of message 0x10 (cm_ExSysMessage:131, GOLDTL 0x004c9830 to 0x004c985f) only stores the pair in the first free slot of ls_NetSavePeerChecksums and writes no file. Each client then writes its own .SRV and .SAV files, and ls_SaveHeader stores the eight collected CRCs in the header (ls_SaveHeader:168).
+- The results of both ls_SaveGame calls and of ls_SaveHeader in the header probe are not checked. When the probe file cannot be opened for writing or reading, that step is skipped and the CRC sent stays 0 (opt_MakeNetworkSave:31,36).
+- The answer wait loop has no timeout and does not pump window messages (opt_MakeNetworkSave:47).
+- GOLD 0x005d7680 and GOLDDETL 0x005c55c0 build the same body, status RELOC.
 
 ### [Preset character slot state on load](machines/loadsave/ls-avatar-slot-restore.md)
 
@@ -5658,7 +5658,7 @@ instruction, and edition differences.
 
 - Wrappers: amt_VacateOfficeSlot(id) sends status 3 with mode 0xff. amt_RequestSetNewAmtstraeger(id, character, mode) sends status 1. amt_RequestKickAmtstraeger(holder, challenger) looks up the holder's slot and sends status 2 with mode 1, which is the dismissal motion.
 - Senders that need the result loop on cm_GetCommandStatus(handle) and call cm_StepCommandQueue until the status is nonzero. This pattern appears in amt_ResolveOfficeApplications, amt_ProcessOfficeElections, amt_SyncAllOfficeSlots, amt_UpdateAllOffices and amt_InitOfficeHolders.
-- cm_ValidateGeneric (cm_ValidateGeneric:3) is the client validation entry that calls amt_ChkSetAmtInst. The server uses amt_ValidateCommand with the same tests (amt_ValidateCommand:1).
+- cm_ChkSetAmt (cm_ChkSetAmt:3) is the client validation entry that calls amt_ChkSetAmtInst. The server uses amt_ValidateCommand with the same tests (amt_ValidateCommand:1).
 - The validation tests the mode first, so a system command is accepted even for an unknown slot id. The apply step then fails on the slot lookup.
 
 ### [Office slot status](machines/offices/amt-office-slot-status.md)
@@ -6761,7 +6761,7 @@ instruction, and edition differences.
 ### [File selector dialog](machines/ui/ui-d2-file-selector.md)
 
 - The loop tests main_RunFrameLoop before the body, so inputs are read one frame after they occur.
-- GOLD (0x005d3600, GOLD.d2_OpenFileSelector) has the same flow. It centers with d2_CenterDialogWindows, reads g_14673a0 for the right button and frees the form with d2_DestroyForm.
+- GOLD (0x005d3600, GOLD.opt_OpenFileSelector) has the same flow. It centers with d2_CenterDialogWindows, reads g_14673a0 for the right button and frees the form with d2_DestroyForm.
 
 ### [Fire extinguish dialog](machines/ui/ui-d2-fire-extinguish-dialog.md)
 
@@ -6894,7 +6894,7 @@ instruction, and edition differences.
 
 - A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
 - The second button is disabled while the action record's f_bc is not in the past (d2_RunGeliebteDetailDialog:65-70). d2_SetElementEnabled(id, 0) sets control field +0x4c, and d2_HitTestGui (GOLDTL 0x0046aee0, RELOC) sets d2_CurrentElementId to -1 for a control with +0x4c set, so a click on the disabled button never matches id_b.
-- gm_ModifyHealth(-2) sends cmdt_MODIFY_HEALTH; cm_ExModifyHealth (GOLDTL 0x004cd620, RELOC) adds the delta to entity field +0x194 clamped to 0..50, the field sv_CompareSpielerAps(player, 2) tests. cm_RequestCopyEntityData(target, lover, -33, 1) sends command 0x1b; the server handler cm_ExCopyEntityData (SERVER 0x1000ec00, EXACT), mode 1, adds -33 to g_relationship_matrix_primary[target slot * 0x300 + lover slot] clamped to -127..127, then adds that result to the same entry of g_relationship_matrix_secondary, clamped the same way.
+- gm_ModifyHealth(-2) sends cmdt_MODIFY_HEALTH; cm_ExChangePlayerAp (GOLDTL 0x004cd620, RELOC) adds the delta to entity field +0x194 clamped to 0..50, the field sv_CompareSpielerAps(player, 2) tests. cm_RequestCopyEntityData(target, lover, -33, 1) sends command 0x1b; the server handler cm_ExCopyEntityData (SERVER 0x1000ec00, EXACT), mode 1, adds -33 to g_relationship_matrix_primary[target slot * 0x300 + lover slot] clamped to -127..127, then adds that result to the same entry of g_relationship_matrix_secondary, clamped the same way.
 - Loop flags 0x677c7.
 
 ### [Geliebte (lover) room HUD](machines/ui/ui-d2-geliebte-hud.md)
@@ -7561,8 +7561,8 @@ instruction, and edition differences.
 
 ### [Options menu fade transition](machines/ui/ui-d2-town-view-fade.md)
 
-- d2_EnterMenuScreen: GOLD 0x005d70f0, GOLDDE 0x005d6fa0, GOLDTL 0x005e3b70 and GOLDDETL 0x005c50c0. d2_RestoreHudAfterPause: GOLD 0x005d71d0, GOLDDE 0x005d7080, GOLDTL 0x005e3c40 and GOLDDETL 0x005c5190. The instruction addresses on this page are those of GOLD.
-- The function names come from the reconstruction. GOLD has only two callers: the in-game options menu function 0x005d78c0 (fade in at 0x005d78e5, return at 0x005d7c72, so it pairs the two halves) and d2_ShowGameOptions (fade in only, at 0x005d7060). So the options menu over backdrop sprite 0x794 is between the fades, not a separate town overview.
+- opt_CreateOptionBackground: GOLD 0x005d70f0, GOLDDE 0x005d6fa0, GOLDTL 0x005e3b70 and GOLDDETL 0x005c50c0. opt_ReleaseOptionBackground: GOLD 0x005d71d0, GOLDDE 0x005d7080, GOLDTL 0x005e3c40 and GOLDDETL 0x005c5190. The instruction addresses on this page are those of GOLD.
+- Base v1.01 supplies both fade names. GOLD has only two callers: opt_InGameOptions at 0x005d78c0 (fade in at 0x005d78e5, return at 0x005d7c72, so it pairs the two halves) and opt_GameOptions (fade in only, at 0x005d7060). So the options menu over backdrop sprite 0x794 is between the fades, not a separate town overview.
 - d2_StartScreenFade (GOLD 0x004767c0, RELOC) stores the sixth argument as the duration in timer ticks (+0x54) and the seventh as the flags word (+0). The GOLD per frame update at 0x00476890 computes v = elapsed / duration for flag 1 (fade to black over 0x1e = 30 ticks) and 1 - elapsed / duration for flag 2, sets flag 4 when v reaches 1.0 or 0.0, and frees the sprite once flags 4 and 8 are both set (0x004769b2..0x00476a4d). So (0x32, 10) fades the black overlay out over 50 ticks and frees itself.
 
 ### [Orders and intrigue dialogs](machines/ui/map-ui-intrigue.md)
@@ -7594,7 +7594,7 @@ instruction, and edition differences.
 
 ### [Pause options menu](machines/ui/ui-d2-pause-options-menu.md)
 
-- main_ExitToFrameHandler (GOLDTL 0x005356b0, RELOC) returns to this function: it only sets d2_DialogCloseRequested to the number of frame loops above main_RunGameLoop on the handler stack. The next main_RunFrameLoop call of this menu then returns 0, so the cleanup (d2_RunPauseOptionsMenu:129-146) always runs, here with main_ExitGameLoopFlag set; the final test then skips d2_ResumeTutorialUpdates.
+- main_ExitToFrameHandler (GOLDTL 0x005356b0, RELOC) returns to this function: it only sets d2_DialogCloseRequested to the number of frame loops above main_RunGameLoop on the handler stack. The next main_RunFrameLoop call of this menu then returns 0, so the cleanup (opt_InGameOptions:129-146) always runs, here with main_ExitGameLoopFlag set; the final test then skips d2_ResumeTutorialUpdates.
 - GOLDTL and GOLDDETL share one body. The file holds a second body for GOLD and GOLDDE with the same control flow, buttons, flag tests and exits. Addresses: GOLD 0x005d78c0, GOLDDE 0x005d7770, GOLDTL 0x005e43f0 and GOLDDETL 0x005c5800.
 - Button index 6 is not used: the buttons are created with indexes 0 to 5 and 7.
 - Bit 0x10 of gm_ClientModeFlags marks the hosting side. Only d2_StartLocalSessionSetup, which sets the host name to 127.0.0.1 and publishes the local session, and ls_LoadNetworkSaveHeader (0x50), when a network save is loaded for hosting, set it. With bit 4 (network game) set, the save button stays enabled only for the host.
@@ -7922,7 +7922,7 @@ instruction, and edition differences.
 
 ### [Savegame slot list fill](machines/ui/ui-d2-save-slot-list.md)
 
-- Preview pictures are only drawn when ls_FileVersion is 0x10028 or newer (d2_PopulateSaveSlotList:48).
+- Preview pictures are only drawn when ls_FileVersion is 0x10028 or newer (opt_CreateSlotList:48).
 - GOLD (0x005d3c00) has the same control flow and constants; only the window and control table layouts differ.
 - The savegame dialog that uses this list is documented by another machine (ui-d2-save-game-dialog).
 

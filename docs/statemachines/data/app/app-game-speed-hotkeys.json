@@ -211,7 +211,7 @@
       ],
       "calls": [
         "cm_RequestIncreaseGameSpeed",
-        "gm_ApplyGameSettings"
+        "opt_SetGameOptions"
       ],
       "doc": "Single player: the game runs one step faster.",
       "src": "main_HandleHotkeyAction:17"
@@ -226,7 +226,7 @@
       ],
       "calls": [
         "cm_RequestIncreaseGameSpeed",
-        "gm_ApplyGameSettings"
+        "opt_SetGameOptions"
       ],
       "doc": "Single player: the game runs one step faster.",
       "src": "main_HandleHotkeyAction:17"
@@ -241,7 +241,7 @@
       ],
       "calls": [
         "cm_RequestIncreaseGameSpeed",
-        "gm_ApplyGameSettings"
+        "opt_SetGameOptions"
       ],
       "doc": "Single player: the game runs one step faster.",
       "src": "main_HandleHotkeyAction:17"
@@ -256,7 +256,7 @@
       ],
       "calls": [
         "cm_RequestIncreaseGameSpeed",
-        "gm_ApplyGameSettings"
+        "opt_SetGameOptions"
       ],
       "doc": "Single player: the game reaches its fastest speed.",
       "src": "main_HandleHotkeyAction:17"
@@ -282,7 +282,7 @@
       ],
       "calls": [
         "cm_SendDecreaseGameSpeed",
-        "gm_ApplyGameSettings"
+        "opt_SetGameOptions"
       ],
       "doc": "Single player: the game runs one step slower.",
       "src": "main_HandleHotkeyAction:25"
@@ -297,7 +297,7 @@
       ],
       "calls": [
         "cm_SendDecreaseGameSpeed",
-        "gm_ApplyGameSettings"
+        "opt_SetGameOptions"
       ],
       "doc": "Single player: the game runs one step slower.",
       "src": "main_HandleHotkeyAction:25"
@@ -312,7 +312,7 @@
       ],
       "calls": [
         "cm_SendDecreaseGameSpeed",
-        "gm_ApplyGameSettings"
+        "opt_SetGameOptions"
       ],
       "doc": "Single player: the game runs one step slower.",
       "src": "main_HandleHotkeyAction:25"
@@ -327,7 +327,7 @@
       ],
       "calls": [
         "cm_SendDecreaseGameSpeed",
-        "gm_ApplyGameSettings"
+        "opt_SetGameOptions"
       ],
       "doc": "Single player: the game reaches its slowest speed.",
       "src": "main_HandleHotkeyAction:25"

@@ -1882,8 +1882,8 @@
   "size": 448,
   "verdict": "twin",
   "twin": "GOLDTL 0x005e3d20",
-  "function": "ls_CaptureSavePreview",
-  "reason": "Called at the same place by ls_QuickSave and d2_RunPauseOptionsMenu in both editions."
+  "function": "opt_CreateScreenshot",
+  "reason": "Called at the same place by opt_MakeQuicksave and opt_InGameOptions in both editions."
  },
  {
   "module": "GOLD",
@@ -1891,7 +1891,7 @@
   "size": 1061,
   "verdict": "twin",
   "twin": "GOLDTL 0x005e43f0",
-  "function": "d2_RunPauseOptionsMenu",
+  "function": "opt_InGameOptions",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -3623,7 +3623,7 @@
   "size": 448,
   "verdict": "twin",
   "twin": "GOLD 0x005d72b0",
-  "function": "ls_CaptureSavePreview",
+  "function": "opt_CreateScreenshot",
   "reason": "Same size and same code; only absolute addresses and external call targets differ."
  },
  {

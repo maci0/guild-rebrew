@@ -44,7 +44,7 @@ int gs_fio_LoadMissions(void* stream);
 int ls_LoadNetworkSaveHeader(void);
 int ls_LoadRenderSlots(void* file, int version);
 int ls_LoadRoutePoints(int n);
-void ls_LoadSavePreview(char* name);
+void opt_LoadScreenshot(char* name);
 int ls_LoadCameraBookmarks(void* fh);
 int ls_LoadTabAndWeatherState(void* x);
 int ls_LoadWeatherState(void* fh);

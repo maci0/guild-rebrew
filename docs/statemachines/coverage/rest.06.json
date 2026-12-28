@@ -890,7 +890,7 @@
     "reason": "Modal rent-a-grave confirm from d2_RefreshRentAGraveOptions: checks funds, requests the grave, waits for the command status and shows a failure text."
   },
   {
-    "functions": ["d2_ConfirmTextIdMessageBox"],
+    "functions": ["opt_MessageBox"],
     "verdict": "part-of",
     "machine": "ui-d2-pause-options-menu",
     "reason": "Generic modal message box picked by size flags with a radio group over its buttons and an optional 500-tick timeout; d2_ConfirmTextMsgBoxLock blocks reentry."

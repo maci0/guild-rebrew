@@ -370,7 +370,7 @@
         "hotkeys_ran = (flags & 0x2000) != 0 && (flags & 0x100000) == 0"
       ],
       "calls": [
-        "d2_RunPauseOptionsMenu",
+        "opt_InGameOptions",
         "d2_UpdateQuickChatOverlay",
         "d2_RunChatConsole",
         "main_RunAdvanceGameDialog",
@@ -402,7 +402,7 @@
         "modal = modal > 0 ? modal - 1 : 0"
       ],
       "calls": [
-        "ls_SaveNetworkGame",
+        "opt_MakeNetworkSave",
         "cm_SaveGameAndWait"
       ],
       "doc": "Pending saves were written and the caller learns whether its loop goes on.",

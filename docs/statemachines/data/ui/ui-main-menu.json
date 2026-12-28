@@ -416,7 +416,7 @@
       ],
       "calls": [
         "d2_SetSlotVisibility",
-        "d2_ShowLoadGameMenu"
+        "opt_LoadGame"
       ],
       "src": "main_Menue:257",
       "doc": "A save was loaded: request the close. The menu window is made visible again first."
@@ -430,7 +430,7 @@
       ],
       "calls": [
         "d2_SetSlotVisibility",
-        "d2_ShowLoadGameMenu"
+        "opt_LoadGame"
       ],
       "src": "main_Menue:260",
       "doc": "The player backed out of the load dialog and sees the menu again."
@@ -475,7 +475,7 @@
       ],
       "calls": [
         "d2_SetSlotVisibility",
-        "d2_ShowGameOptions"
+        "opt_GameOptions"
       ],
       "src": "main_Menue:286",
       "doc": "Open the game options dialog, then show the menu again."
@@ -492,7 +492,7 @@
       ],
       "calls": [
         "d2_SetSlotVisibility",
-        "d2_ShowGraphicsOptions"
+        "opt_GfxOptions"
       ],
       "doc": "A pending graphics change closes the menu so the caller can apply it.",
       "src": "main_Menue:277"
@@ -508,7 +508,7 @@
       ],
       "calls": [
         "d2_SetSlotVisibility",
-        "d2_ShowGraphicsOptions",
+        "opt_GfxOptions",
         "d2_SetBackdropResource"
       ],
       "doc": "The flag is set here and cleared at the top of the next frame, which reloads backdrop 0x797.",
@@ -524,7 +524,7 @@
       ],
       "calls": [
         "d2_SetSlotVisibility",
-        "d2_ShowSoundOptions"
+        "opt_SfxOptions"
       ],
       "src": "main_Menue:281",
       "doc": "Open the sound options dialog, then show the menu again."
@@ -568,7 +568,7 @@
       ],
       "calls": [
         "d2_SetSlotVisibility",
-        "d2_OpenFileSelector",
+        "opt_OpenFileSelector",
         "GetPrivateProfileStringA",
         "main_LoadCitySelectionScene"
       ],
@@ -585,7 +585,7 @@
       ],
       "calls": [
         "d2_SetSlotVisibility",
-        "d2_OpenFileSelector",
+        "opt_OpenFileSelector",
         "GetPrivateProfileStringA",
         "main_LoadCitySelectionScene"
       ],

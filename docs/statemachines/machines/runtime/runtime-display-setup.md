@@ -64,8 +64,8 @@ stateDiagram-v2
 | 5 | 3D engine started | automatic | `windowed == 0 && !is_nt && screensaver_on` | Mouse set up | Full screen on Windows 9x with an active screen saver: the saver is switched off so it cannot interrupt the game, then the mouse is taken. | `mouse_mode = 1`<br>`screensaver_disabled = 1` | `main_IsScreensaverActive` `main_SetScreensaverActive` `ctr_Init` `ctr_SetMouseSpeed` | `main_CreateGameWindowAndDevice:105` |
 | 6 | 3D engine started | automatic | `windowed == 0` | Mouse set up | Full screen: the mouse is opened with mode value 1 and sensitivity 0x50. | `mouse_mode = 1` | `ctr_Init` `ctr_SetMouseSpeed` | `main_CreateGameWindowAndDevice:108` |
 | 7 | 3D engine started | automatic |  | Mouse set up | Windowed: the mouse is opened with mode value 6, so other windows keep working. | `mouse_mode = 6` | `ctr_Init` | `main_CreateGameWindowAndDevice:112` |
-| 8 | Mouse set up | automatic | `!d2_ok` | Setup failed | The interface graphics cannot be opened. The function returns 0. |  | `gm_ApplyGameSettings` `d3_ApplyGraphicsOptions` `d2_Open` | `main_CreateGameWindowAndDevice:124` |
-| 9 | Mouse set up | automatic |  | Interface open | The interface is open for the language folder named in the INI file. Mouse limits are the viewport width minus 8 and the screen height. | `ret = 1` | `gm_ApplyGameSettings` `d3_ApplyGraphicsOptions` `d2_Open` `io_Open` `main_PumpWindowMessages` | `main_CreateGameWindowAndDevice:126` |
+| 8 | Mouse set up | automatic | `!d2_ok` | Setup failed | The interface graphics cannot be opened. The function returns 0. |  | `opt_SetGameOptions` `opt_SetGfxOptions` `d2_Open` | `main_CreateGameWindowAndDevice:124` |
+| 9 | Mouse set up | automatic |  | Interface open | The interface is open for the language folder named in the INI file. Mouse limits are the viewport width minus 8 and the screen height. | `ret = 1` | `opt_SetGameOptions` `opt_SetGfxOptions` `d2_Open` `io_Open` `main_PumpWindowMessages` | `main_CreateGameWindowAndDevice:126` |
 
 ## Events
 

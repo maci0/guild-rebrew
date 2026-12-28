@@ -43,7 +43,7 @@
       "status": "EXACT"
     },
     {
-      "function": "cm_ExSimCommand",
+      "function": "cm_ExSwapAemter",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004cd750",
@@ -112,7 +112,7 @@
     {
       "id": "execute",
       "label": "amt_ExSwapAemter(request)",
-      "doc": "The swap command executes through cm_ExSimCommand."
+      "doc": "The swap command executes through cm_ExSwapAemter."
     }
   ],
   "initial": "idle",

@@ -174,7 +174,7 @@
       ],
       "calls": [
         "io_SaveIniSettings",
-        "d3_ApplyGraphicsOptions",
+        "opt_SetGfxOptions",
         "d2_DestroyForm"
       ],
       "doc": "The dialog closes after OK. The twelve values are stored, written to the ini file and applied to the display.",
@@ -185,7 +185,7 @@
       "to": "closed",
       "guard": "close_requested",
       "calls": [
-        "d3_ApplyGraphicsOptions",
+        "opt_SetGfxOptions",
         "d2_DestroyForm"
       ],
       "doc": "The dialog closes without OK. The stored graphics options are applied again, which undoes the preview.",

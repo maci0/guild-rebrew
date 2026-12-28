@@ -68,7 +68,7 @@ stateDiagram-v2
 | Event | Label | Notes |
 | --- | --- | --- |
 | `request` | amt_SendAndWaitOfficeCommand(initiator, a, b) | Called from d2_RunGegenspionageDialog for the player and for AI characters. |
-| `execute` | amt_ExSwapAemter(request) | The swap command executes through cm_ExSimCommand. |
+| `execute` | amt_ExSwapAemter(request) | The swap command executes through cm_ExSwapAemter. |
 
 ## Variables
 
@@ -91,7 +91,7 @@ stateDiagram-v2
 | `amt_SendAndWaitOfficeCommand` | C source | EXACT | GOLDTL `0x005d75d0` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
 | `msg_SesselVertauschen` | C source | EXACT | GOLDTL `0x005b2900` | [`notify.c`](../../../../src/Develop/DieGildeAddOn/windows/notify.c) |
 | `amt_SwapOfficeHolders` | C source | EXACT | SERVER `0x1000b880` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
-| `cm_ExSimCommand` | C source | EXACT | GOLDTL `0x004cd750` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_ExSwapAemter` | C source | EXACT | GOLDTL `0x004cd750` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Notes
 

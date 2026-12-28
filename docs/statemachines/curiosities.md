@@ -164,7 +164,7 @@ Machine: [Cannon tower volley slots](machines/engine3d/d3-cannon-projectile-slot
 
 Dragging a slider in GoldTL immediately previews the music and effects levels. Cancel and Esc close the dialog without restoring those live levels. Only OK saves the settings.
 
-Machine: [Sound options dialog](machines/ui/ui-d2-sound-options-dialog.md) · Evidence: `GOLDTL 0x005e3150`, `d2_ShowSoundOptions:73`, `d2_ShowSoundOptions:86`, `d2_ShowSoundOptions:98` · Basis: byte-verified C source
+Machine: [Sound options dialog](machines/ui/ui-d2-sound-options-dialog.md) · Evidence: `GOLDTL 0x005e3150`, `opt_SfxOptions:73`, `opt_SfxOptions:86`, `opt_SfxOptions:98` · Basis: byte-verified C source
 
 ### A cancelled hire still checks a command ticket
 
@@ -470,7 +470,7 @@ Machine: [AI proposal for the tax rate laws 9 and 10](machines/ai/ai-law-rate-pr
 
 The standard audio apply routine multiplies the effects volume by the master volume scale before applying it to ambient sound. The pause-menu exit sends the raw effects byte instead.
 
-Machine: [Pause options menu](machines/ui/ui-d2-pause-options-menu.md) · Evidence: `GOLDTL 0x005e2590`, `GOLDTL 0x005e43f0`, `msx_ApplyAudioSettings:6`, `d2_RunPauseOptionsMenu:138` · Basis: byte-verified C source
+Machine: [Pause options menu](machines/ui/ui-d2-pause-options-menu.md) · Evidence: `GOLDTL 0x005e2590`, `GOLDTL 0x005e43f0`, `opt_SetSfxOptions:6`, `opt_InGameOptions:138` · Basis: byte-verified C source
 
 ### The divorce confirmation closes as it is written
 
@@ -870,7 +870,7 @@ Machine: [Script expression evaluator](machines/events/script-expression-eval.md
 
 GoldTL command 0x5a adds a signed change to a character's action-point total and clamps it to 0 through 50. A character with 46 points who gains 14 ends up with 50.
 
-Machine: [Action point change with clamp (command 0x5a)](machines/commands/cm-health-clamp.md) · Evidence: `GOLDTL 0x004cd620`, `cm_ExModifyHealth:15`, `main_RundenBeginn:118` · Basis: byte-verified C source
+Machine: [Action point change with clamp (command 0x5a)](machines/commands/cm-health-clamp.md) · Evidence: `GOLDTL 0x004cd620`, `cm_ExChangePlayerAp:15`, `main_RundenBeginn:118` · Basis: byte-verified C source
 
 ### The cannon window has no Esc exit
 
@@ -1128,7 +1128,7 @@ Machine: [Terrain, sky and light](machines/engine3d/map-engine3d-terrain.md) · 
 
 After a successful profession change, the AI issues a positive eight-point adjustment. The action-point command applies that delta subject to the normal cap.
 
-Machine: [Run: change profession](machines/ai/ai-run-change-profession.md) · Evidence: `GOLDTL 0x0049f230`, `GOLDTL 0x004cd620`, `am_ExecChangeProfession:6`, `cm_ExModifyHealth:9` · Basis: byte-verified C source
+Machine: [Run: change profession](machines/ai/ai-run-change-profession.md) · Evidence: `GOLDTL 0x0049f230`, `GOLDTL 0x004cd620`, `am_ExecChangeProfession:6`, `cm_ExChangePlayerAp:9` · Basis: byte-verified C source
 
 ### A guild hall with enough cash can choose the donation path
 

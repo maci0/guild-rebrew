@@ -266,8 +266,8 @@
       "to": "failed",
       "guard": "!d2_ok",
       "calls": [
-        "gm_ApplyGameSettings",
-        "d3_ApplyGraphicsOptions",
+        "opt_SetGameOptions",
+        "opt_SetGfxOptions",
         "d2_Open"
       ],
       "doc": "The interface graphics cannot be opened. The function returns 0.",
@@ -280,8 +280,8 @@
         "ret = 1"
       ],
       "calls": [
-        "gm_ApplyGameSettings",
-        "d3_ApplyGraphicsOptions",
+        "opt_SetGameOptions",
+        "opt_SetGfxOptions",
         "d2_Open",
         "io_Open",
         "main_PumpWindowMessages"

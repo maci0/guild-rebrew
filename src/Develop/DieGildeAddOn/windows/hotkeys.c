@@ -600,7 +600,7 @@ void main_HandleHotkeyAction(void)
 		d2_SaveScreenshot();
 	}
 	if (io_LastKeyCode == 0x10 && tp_d2_SelectedControl == 0 && (hud_State.main_LoopFlags & 0x10000) == 0) {
-		ls_QuickSave();
+		opt_MakeQuicksave();
 	}
 	if ((gm_ClientModeFlags & 4) == 0) {
 		if (io_LastKeyCode == 0x4e) {
@@ -608,14 +608,14 @@ void main_HandleHotkeyAction(void)
 			if (lvl < 4) {
 				lvl++;
 				io_GameOptions.io_OptGameSpeed = lvl * 40;
-				gm_ApplyGameSettings();
+				opt_SetGameOptions();
 			}
 		}
 		if (io_LastKeyCode == 0x4a) {
 			cm_SendDecreaseGameSpeed();
 			if (lvl > 0) {
 				io_GameOptions.io_OptGameSpeed = (lvl - 1) * 40;
-				gm_ApplyGameSettings();
+				opt_SetGameOptions();
 			}
 		}
 	}

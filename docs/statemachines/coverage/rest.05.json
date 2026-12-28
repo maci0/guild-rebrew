@@ -975,7 +975,7 @@
     "reason": "Load block that reads the saved route points and rebuilds each owner object's route point list in order."
   },
   {
-    "functions": ["ls_LoadSavePreview"],
+    "functions": ["opt_LoadScreenshot"],
     "verdict": "stateless",
     "reason": "Reads a 160x120 RGB preview file and converts it into ls_SavePreviewPixels in the screen pixel format."
   },
@@ -1079,7 +1079,7 @@
     "reason": "Script command that stops a voice immediately through sb_Stop and returns 0."
   },
   {
-    "functions": ["msx_ApplyAudioSettings"],
+    "functions": ["opt_SetSfxOptions"],
     "verdict": "part-of",
     "machine": "ui-d2-sound-options-dialog",
     "reason": "Applies the stored volume bytes: master scale for effect, music and ambient volume, voice scale for d3snd_VoiceVolumeScale and the music frequency from the extra settings byte."

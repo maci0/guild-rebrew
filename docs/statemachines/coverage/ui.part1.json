@@ -6,7 +6,7 @@
     "reason": "Primary source of ui-d2-open-meisterbrief-dialog."
   },
   {
-    "functions": ["d2_EnterMenuScreen"],
+    "functions": ["opt_CreateOptionBackground"],
     "verdict": "machine",
     "machine": "ui-d2-town-view-fade",
     "reason": "Primary source of ui-d2-town-view-fade."

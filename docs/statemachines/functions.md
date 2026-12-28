@@ -569,11 +569,10 @@ Game functions cited as the source of a machine.
 | `cm_ChkChangeAttribute` | [Group check for CHANGE_ATTRIBUTE](machines/commands/cm-validate-attribute-delta.md) | source | EXACT |
 | `cm_ChkChangeBits` | [CHANGE_BITS check and apply](machines/commands/cm-modify-entity-field-bits.md) | source | EXACT |
 | `cm_ChkChangeBits` | [CHANGE_BITS check and apply](machines/commands/cm-modify-entity-field-bits.md) | source | EXACT |
-| `cm_ChkCommandType` | [Command status slot](machines/commands/cm-command-status-slot.md) | source | EXACT |
 | `cm_ChkCutsceneReady` | [Cutscene participant reservation (command 0x59)](machines/commands/cm-cutscene-entity-lock.md) | source | EXACT |
 | `cm_ChkElectionOrTrade` | [Object 0x12c slot commands (command 0x53)](machines/commands/cm-election-or-trade.md) | source | EXACT |
-| `cm_ChkJoinLeaveElection` | [Election candidate list (command 0x54)](machines/commands/cm-election-join-leave.md) | source | EXACT |
-| `cm_ChkJoinLeaveElection` | [Election candidate list (command 0x54)](machines/commands/cm-election-join-leave.md) | source | EXACT |
+| `cm_ChkHandleStammtisch` | [Election candidate list (command 0x54)](machines/commands/cm-election-join-leave.md) | source | EXACT |
+| `cm_ChkHandleStammtisch` | [Election candidate list (command 0x54)](machines/commands/cm-election-join-leave.md) | source | EXACT |
 | `cm_ChkSellObjekt` | [Object sale and transfer (command 0x11)](machines/commands/cm-sell-objekt.md) | source | EXACT |
 | `cm_ClientExEmployWorker` | [Character flag +0x1b4 bit 0: master active, assistant idling](machines/game-rules/character-script-flag.md) | source | EXACT |
 | `cm_ClientExEmployWorker` | [Employ worker (command 0x3d)](machines/commands/cm-employ-worker.md) | source | EXACT |
@@ -613,15 +612,15 @@ Game functions cited as the source of a machine.
 | `cm_ExAllocSpieler` | [Placeholder ids for records created in the same batch](machines/commands/cm-last-created-id-slots.md) | source | EXACT |
 | `cm_ExAllocThemaPredigt` | [Server assigned ids for created records](machines/commands/cm-server-id-assignment.md) | source | EXACT |
 | `cm_ExAllocWarEvent` | [War event record create or update (command 0x5e)](machines/commands/cm-war-event-upsert.md) | source | EXACT |
-| `cm_ExAssignOffice` | [Office application (Amtsbewerbung)](machines/offices/amt-office-application.md) | source | EXACT |
+| `cm_ExAmtsbewerbung` | [Office application (Amtsbewerbung)](machines/offices/amt-office-application.md) | source | EXACT |
 | `cm_ExChangeAttribute` | [Apply attribute descriptors](machines/commands/cm-apply-field-delta.md) | source | EXACT |
 | `cm_ExChangeBits` | [CHANGE_BITS check and apply](machines/commands/cm-modify-entity-field-bits.md) | source | EXACT |
+| `cm_ExChangePlayerAp` | [Action point change with clamp (command 0x5a)](machines/commands/cm-health-clamp.md) | source | EXACT |
 | `cm_ExChangePlayerHe` | [Character to action assignment (he_AssignActionSlot)](machines/actions/action-slot-assignment.md) | source | EXACT |
 | `cm_ExChrSetPos` | [Command status slot](machines/commands/cm-command-status-slot.md) | source | EXACT |
 | `cm_ExCopyEntityData` | [Relation matrix update (command 0x1b)](machines/commands/cm-relation-matrix-update.md) | source | EXACT |
 | `cm_ExCreateEvent` | [Action record lifecycle (he_ActionSlots)](machines/actions/action-record-lifecycle.md) | source | EXACT |
 | `cm_ExCutsceneReady` | [Cutscene participant reservation (command 0x59)](machines/commands/cm-cutscene-entity-lock.md) | source | EXACT |
-| `cm_ExDestroyBuilding` | [Workshop chimney smoke](machines/game-rules/building-smoke-effect.md) | source | EXACT |
 | `cm_ExDispatchCutsceneAction` | [Cutscene action dispatch (command 0x55)](machines/commands/cm-ex-dispatch-cutscene-action.md) | source | EXACT |
 | `cm_ExecCommand` | [Batch completion window](machines/commands/cm-command-sync-window.md) | source | EXACT |
 | `cm_ExecCommand` | [Command group hold and all-or-nothing check](machines/commands/cm-command-group-check.md) | source | EXACT |
@@ -636,14 +635,15 @@ Game functions cited as the source of a machine.
 | `cm_ExElectionOrTrade` | [Object 0x12c slot commands (command 0x53)](machines/commands/cm-election-or-trade.md) | source | EXACT |
 | `cm_ExEmployWorker` | [Citizen reserved for hiring flag](machines/game-core/gm-spieler-reserved-flag.md) | source | EXACT |
 | `cm_ExEmployWorker` | [Employ worker (command 0x3d)](machines/commands/cm-employ-worker.md) | source | EXACT |
+| `cm_ExGebDestroy` | [Workshop chimney smoke](machines/game-rules/building-smoke-effect.md) | source | EXACT |
 | `cm_ExJoinLeaveElection` | [Election candidate list (command 0x54)](machines/commands/cm-election-join-leave.md) | source | EXACT |
 | `cm_ExKillBeweis` | [Evidence link slot (Beweis)](machines/offices/gs-evidence-link-slot.md) | source | EXACT |
 | `cm_ExKillStraftat` | [Crime record state (Straftat)](machines/offices/gs-straftat-record-state.md) | source | EXACT |
 | `cm_ExKillStraftat` | [Straftat (crime) record state](machines/commands/cm-straftat-record-state.md) | source | EXACT |
 | `cm_ExModifyEntityFieldBits` | [CHANGE_BITS check and apply](machines/commands/cm-modify-entity-field-bits.md) | source | EXACT |
-| `cm_ExModifyHealth` | [Action point change with clamp (command 0x5a)](machines/commands/cm-health-clamp.md) | source | EXACT |
 | `cm_ExModifyStamina` | [Action point change with clamp (command 0x5a)](machines/commands/cm-health-clamp.md) | source | EXACT |
 | `cm_ExModifyStat` | [Action point change with clamp (command 0x5a)](machines/commands/cm-health-clamp.md) | source | EXACT |
+| `cm_ExNone` | [Command status slot](machines/commands/cm-command-status-slot.md) | source | EXACT |
 | `cm_ExProdObjekt` | [Production step (command 0x12)](machines/commands/cm-prod-objekt.md) | source | EXACT |
 | `cm_ExSellObjekt` | [Object sale and transfer (command 0x11)](machines/commands/cm-sell-objekt.md) | source | EXACT |
 | `cm_ExSetAttribute` | [Apply attribute descriptors](machines/commands/cm-apply-field-delta.md) | source | EXACT |
@@ -670,10 +670,10 @@ Game functions cited as the source of a machine.
 | `cm_ExSetHE` | [Werbung (courtship) action 0x41](machines/actions/action-courtship.md) | source | EXACT |
 | `cm_ExSetWohnsitz` | [Character home building link](machines/game-core/gm-spieler-residence-link.md) | source | EXACT |
 | `cm_ExSetWohnsitz` | [Residence occupant counter (command 0x39)](machines/commands/cm-residence-occupancy.md) | source | EXACT |
-| `cm_ExSimCommand` | [Office swap between two holders](machines/offices/amt-office-swap.md) | source | EXACT |
 | `cm_ExSimSpecialAction` | [Alchemist action dispatch (command 0x64)](machines/commands/cm-sim-special-action-dispatch.md) | source | EXACT |
 | `cm_ExStartCutscene` | [Server assigned ids for created records](machines/commands/cm-server-id-assignment.md) | source | EXACT |
 | `cm_ExStartCutscene` | [Server assigned ids for created records](machines/commands/cm-server-id-assignment.md) | source | EXACT |
+| `cm_ExSwapAemter` | [Office swap between two holders](machines/offices/amt-office-swap.md) | source | EXACT |
 | `cm_ExSysMessage` | [Client network sync flags (nt_NetSyncFlags)](machines/loadsave/ls-net-sync-flags.md) | native | EXACT |
 | `cm_ExSysMessage` | [Deferred save requests in the frame loop](machines/app/app-pending-save.md) | source | EXACT |
 | `cm_ExSysMessage` | [Game speed index](machines/commands/cm-game-speed.md) | source | EXACT |
@@ -931,8 +931,6 @@ Game functions cited as the source of a machine.
 | `d2_EnterBuildingObjekt` | [Town view and HUD](machines/ui/map-ui-hud.md) | native | EXACT |
 | `d2_EnterGebaeudeInterior` | [Building interior visit](machines/ui/ui-d2-enter-gebaeude-interior.md) | native | EXACT |
 | `d2_EnterGebaeudeInterior` | [Town view and HUD](machines/ui/map-ui-hud.md) | native | EXACT |
-| `d2_EnterMenuScreen` | [Options menu fade transition](machines/ui/ui-d2-town-view-fade.md) | source | EXACT |
-| `d2_EnterMenuScreen` | [Town view and HUD](machines/ui/map-ui-hud.md) | source | EXACT |
 | `d2_EnterObjektInterior` | [Room visit inside a building](machines/ui/ui-d2-enter-objekt-interior.md) | source | EXACT |
 | `d2_FindLinkedRecordIndex` | [Stop number on the trade route map](machines/ui/ui-d2-trade-route-stop-number.md) | source | EXACT |
 | `d2_FlushDirtyRects` | [Interface repair list per screen page (GOLD)](machines/ui/ui-d2-gold-dirty-rect-pages.md) | source | RELOC |
@@ -977,7 +975,6 @@ Game functions cited as the source of a machine.
 | `d2_OpenDunkleEcke` | [Dunkle Ecke (dark corner) entry](machines/ui/ui-d2-dunkle-ecke-open.md) | source | EXACT |
 | `d2_OpenEntityStatusPopup` | [Entity status popup slot](machines/ui/ui-d2-entity-status-popup-open.md) | source | EXACT |
 | `d2_OpenEntityStatusPopup` | [Town view and HUD](machines/ui/map-ui-hud.md) | source | EXACT |
-| `d2_OpenFileSelector` | [File selector dialog](machines/ui/ui-d2-file-selector.md) | source | EXACT |
 | `d2_OpenFriedhofFogDialog` | [Friedhof (graveyard) fog order dialog](machines/ui/ui-d2-friedhof-fog-dialog.md) | source | EXACT |
 | `d2_OpenFriedhofGehilfenDialog` | [City map order launchers (Razzia, Ueberfall, Friedhof Gehilfen)](machines/ui/ui-d2-city-map-order-launcher.md) | source | EXACT |
 | `d2_OpenInputIcon` | [Input field creation](machines/ui/ui-d2-input-field-open.md) | source | EXACT |
@@ -1010,7 +1007,6 @@ Game functions cited as the source of a machine.
 | `d2_PopulateHireCandidateRows` | [Graveyard helper picker: info pane refresh](machines/ui/ui-d2-hire-candidate-rows.md) | native | EXACT |
 | `d2_PopulateInventoryGrid` | [Goods list row](machines/ui/ui-d2-goods-list-row.md) | source | EXACT |
 | `d2_PopulateInventoryGrid` | [Trade and inventory dialogs](machines/ui/map-ui-goods.md) | source | EXACT |
-| `d2_PopulateSaveSlotList` | [Savegame slot list fill](machines/ui/ui-d2-save-slot-list.md) | source | EXACT |
 | `d2_PositionControl` | [Control move by kind](machines/ui/ui-d2-position-control.md) | source | EXACT |
 | `d2_PositionControl` | [Windows and controls](machines/ui/map-ui-widgets.md) | source | EXACT |
 | `d2_ProcessMouseInput` | [Dialog button action latch](machines/ui/ui-dialog-button-action.md) | source | EXACT |
@@ -1043,7 +1039,6 @@ Game functions cited as the source of a machine.
 | `d2_ResetSelectionAndInput` | [Dialog button action latch](machines/ui/ui-dialog-button-action.md) | source | EXACT |
 | `d2_ResetTrainingRows` | [Training dialog unit row](machines/ui/ui-d2-training-row.md) | source | EXACT |
 | `d2_RestoreHudAfterDialog` | [Player bar form for person pick dialogs](machines/ui/ui-d2-player-bar-form.md) | source | EXACT |
-| `d2_RestoreHudAfterPause` | [Options menu fade transition](machines/ui/ui-d2-town-view-fade.md) | source | EXACT |
 | `d2_RunAction0x35Dialog` | [Orders and intrigue dialogs](machines/ui/map-ui-intrigue.md) | source | EXACT |
 | `d2_RunAction0x35Dialog` | [Pamphlet (smear campaign) order dialog, action 0x35](machines/ui/ui-d2-action-0x35-dialog.md) | source | EXACT |
 | `d2_RunAdvancedGfxOptionsDialog` | [Advanced graphics options dialog](machines/ui/ui-d2-advanced-gfx-options-dialog.md) | source | EXACT |
@@ -1182,7 +1177,6 @@ Game functions cited as the source of a machine.
 | `d2_RunKreditFreigabeDialog` | [Kreditfreigabe dialog](machines/ui/ui-d2-kredit-freigabe-dialog.md) | source | EXACT |
 | `d2_RunKreditGeberDialog` | [Kreditgeber dialog](machines/ui/ui-d2-kredit-geber-dialog.md) | source | EXACT |
 | `d2_RunLawTargetSelectDialog` | [Law target select dialog](machines/ui/ui-d2-law-target-select-dialog.md) | source | EXACT |
-| `d2_RunLoadNetworkGameDialog` | [Load network game dialog](machines/ui/ui-d2-load-network-game-dialog.md) | source | EXACT |
 | `d2_RunLoesegeldDialog` | [Loesegeld dialog](machines/ui/ui-d2-loesegeld-dialog.md) | source | EXACT |
 | `d2_RunMeisterListeDialog` | [Books and lists](machines/ui/map-ui-books.md) | source | EXACT |
 | `d2_RunMeisterListeDialog` | [Meisterliste form builder](machines/ui/ui-d2-meister-liste-dialog.md) | source | EXACT |
@@ -1199,7 +1193,6 @@ Game functions cited as the source of a machine.
 | `d2_RunOfficeListDialog` | [Office list row status icons](machines/ui/ui-d2-office-list-dialog-row-status.md) | native | EXACT |
 | `d2_RunOwnBeweiseSichtenDialog` | [Own Beweise sichten dialog](machines/ui/ui-d2-own-beweise-sichten-dialog.md) | source | EXACT |
 | `d2_RunParentProfessionSelection` | [Parent profession selection scene](machines/ui/ui-d2-parent-profession-selection.md) | native | EXACT |
-| `d2_RunPauseOptionsMenu` | [Pause options menu](machines/ui/ui-d2-pause-options-menu.md) | source | EXACT |
 | `d2_RunPaymentTargetDialog` | [Payment to a person dialog](machines/ui/ui-d2-payment-target-dialog.md) | native | EXACT |
 | `d2_RunPersonalbuchDialog` | [Personalbuch dialog](machines/ui/ui-d2-personalbuch-dialog.md) | native | EXACT |
 | `d2_RunPersonalbuchDialog` | [Personalbuch worker row state](machines/ui/ui-d2-personalbuch-dialog-row-state.md) | native | EXACT |
@@ -1230,7 +1223,6 @@ Game functions cited as the source of a machine.
 | `d2_RunRoutingSettingsDialog` | [Route settings dialog](machines/ui/ui-d2-routing-settings-dialog.md) | source | EXACT |
 | `d2_RunSabotageActionsHud` | [Sabotage actions menu loop](machines/ui/ui-d2-sabotage-actions-hud.md) | source | EXACT |
 | `d2_RunSabotageDialog` | [Sabotage order dialog](machines/ui/ui-d2-sabotage-dialog.md) | source | EXACT |
-| `d2_RunSaveGameDialog` | [Save game dialog](machines/ui/ui-d2-save-game-dialog.md) | source | EXACT |
 | `d2_RunSceneChecker` | [Scene checker debug dialog](machines/ui/ui-d2-scene-checker.md) | source | EXACT |
 | `d2_RunSchleichendeLaehmungDialog` | [Schleichende Laehmung dialog](machines/ui/ui-d2-schleichende-laehmung-dialog.md) | native | EXACT |
 | `d2_RunSchmiedeInteriorHud` | [Schmiede interior menu loop](machines/ui/ui-d2-schmiede-interior-hud.md) | source | EXACT |
@@ -1352,9 +1344,7 @@ Game functions cited as the source of a machine.
 | `d2_ShowExpelWorkerDialog` | [Arbeiter ausweisen (expel a worker) privilege dialog](machines/ui/ui-d2-expel-worker-dialog.md) | source | EXACT |
 | `d2_ShowFestInvitation` | [Fest (feast at the residence) invitation](machines/ui/ui-d2-fest-invitation.md) | native | EXACT |
 | `d2_ShowFriedhofGehilfenDialog` | [Friedhof Gehilfe (graveyard helper) hire dialog](machines/ui/ui-d2-friedhof-gehilfen-dialog.md) | source | EXACT |
-| `d2_ShowGameOptions` | [Game options screen](machines/ui/ui-d2-game-options.md) | source | EXACT |
 | `d2_ShowGesetzDialog` | [Gesetz (law change) dialog](machines/ui/ui-d2-gesetz-dialog.md) | source | EXACT |
-| `d2_ShowGraphicsOptions` | [Graphics options screen](machines/ui/ui-d2-graphics-options.md) | native | EXACT |
 | `d2_ShowLagerOptions` | [Lageroptionen (storage options) dialog](machines/ui/ui-d2-lager-options.md) | native | EXACT |
 | `d2_ShowLoadingScreen` | [Loading screen form](machines/ui/ui-d2-loading-screen.md) | source | EXACT |
 | `d2_ShowLoadingScreen` | [New game, mission and network screens](machines/ui/map-ui-session.md) | source | EXACT |
@@ -1366,7 +1356,6 @@ Game functions cited as the source of a machine.
 | `d2_ShowPrivilegien` | [Privilegien (office privileges) list](machines/ui/ui-d2-privilegien-dialog.md) | source | EXACT |
 | `d2_ShowServerBrowser` | [LAN server browser (multiplayer join)](machines/ui/ui-d2-server-browser.md) | native | EXACT |
 | `d2_ShowServerBrowser` | [New game, mission and network screens](machines/ui/map-ui-session.md) | native | EXACT |
-| `d2_ShowSoundOptions` | [Sound options dialog](machines/ui/ui-d2-sound-options-dialog.md) | source | EXACT |
 | `d2_ShowStatusBanner` | [Status banner text](machines/ui/ui-d2-status-banner.md) | source | EXACT |
 | `d2_ShowStatusBanner` | [Town view and HUD](machines/ui/map-ui-hud.md) | source | EXACT |
 | `d2_ShowSupermap` | [Supermap debug view](machines/ui/ui-d2-supermap-dialog.md) | source | EXACT |
@@ -1511,9 +1500,6 @@ Game functions cited as the source of a machine.
 | `d3_AdvanceMatSlot` | [Binary model chunk dispatcher](machines/engine3d/d3-binary-chunk-dispatch.md) | source | EXACT |
 | `d3_AllocateTexturePalette` | [GOLD hicolor palette pool](machines/engine3d/d3-gold-hicolor-palette-pool.md) | native | RELOC |
 | `d3_AllocRenderVertexBuffer` | [Particle vertex buffer write cursor](machines/engine3d/d3-render-vertex-buffer-cursor.md) | source | EXACT |
-| `d3_ApplyGraphicsOptions` | [Apply graphics options to the engine](machines/engine3d/d3-graphics-options-apply.md) | source | EXACT |
-| `d3_ApplyGraphicsOptions` | [Display device and options](machines/engine3d/map-engine3d-device.md) | source | EXACT |
-| `d3_ApplyGraphicsOptions` | [Model LOD mode](machines/engine3d/d3-lod-mode.md) | source | EXACT |
 | `d3_AttachStockHelper` | [Cached AGF model reference count](machines/engine3d/d3-cached-model-refcount.md) | source | EXACT |
 | `d3_BeginScenePass` | [3D engine overview](machines/engine3d/engine3d-overview.md) | source | EXACT |
 | `d3_BeginScenePass` | [All systems of the game](machines/app/game-systems.md) | source | EXACT |
@@ -2906,10 +2892,8 @@ Game functions cited as the source of a machine.
 | `ls_RecvGame` | [Server download state (DOWNLOAD_STATE)](machines/network/net-download-state.md) | source | EXACT |
 | `ls_SaveEntities` | [ls_SaveGame write sequence](machines/loadsave/ls-save-game.md) | source | EXACT |
 | `ls_SaveGame` | [ls_SaveGame write sequence](machines/loadsave/ls-save-game.md) | source | EXACT |
-| `ls_SaveGame` | [ls_SaveNetworkGame: saving a network game](machines/loadsave/ls-save-network-game.md) | source | EXACT |
+| `ls_SaveGame` | [opt_MakeNetworkSave: saving a network game](machines/loadsave/ls-save-network-game.md) | source | EXACT |
 | `ls_SaveGame` | [Saving and loading overview](machines/loadsave/loadsave-overview.md) | source | EXACT |
-| `ls_SaveNetworkGame` | [ls_SaveNetworkGame: saving a network game](machines/loadsave/ls-save-network-game.md) | source | EXACT |
-| `ls_SaveNetworkGame` | [Saving and loading overview](machines/loadsave/loadsave-overview.md) | source | EXACT |
 | `ls_SendGame` | [ls_SendGame: host uploads the savegame](machines/loadsave/ls-send-game.md) | source | EXACT |
 | `ls_SendGame` | [Savegame upload from the host](machines/server/server-save-upload.md) | source | EXACT |
 | `ls_StartNetworkGame` | [Client network sync flags (nt_NetSyncFlags)](machines/loadsave/ls-net-sync-flags.md) | source | EXACT |
@@ -3057,6 +3041,22 @@ Game functions cited as the source of a machine.
 | `OpenMovieWindow` | [Movie playback client](machines/ui/ui-video-client-lifecycle.md) | native | EXACT |
 | `OpenMovieWindow` | [Surfaces, shapes and start-up](machines/ui/map-ui-drawing.md) | native | EXACT |
 | `OpenVideo` | [Movie playback client](machines/ui/ui-video-client-lifecycle.md) | native | EXACT |
+| `opt_CreateOptionBackground` | [Options menu fade transition](machines/ui/ui-d2-town-view-fade.md) | source | EXACT |
+| `opt_CreateOptionBackground` | [Town view and HUD](machines/ui/map-ui-hud.md) | source | EXACT |
+| `opt_CreateSlotList` | [Savegame slot list fill](machines/ui/ui-d2-save-slot-list.md) | source | EXACT |
+| `opt_GameOptions` | [Game options screen](machines/ui/ui-d2-game-options.md) | source | EXACT |
+| `opt_GfxOptions` | [Graphics options screen](machines/ui/ui-d2-graphics-options.md) | native | EXACT |
+| `opt_InGameOptions` | [Pause options menu](machines/ui/ui-d2-pause-options-menu.md) | source | EXACT |
+| `opt_LoadGameNetwork` | [Load network game dialog](machines/ui/ui-d2-load-network-game-dialog.md) | source | EXACT |
+| `opt_MakeNetworkSave` | [opt_MakeNetworkSave: saving a network game](machines/loadsave/ls-save-network-game.md) | source | EXACT |
+| `opt_MakeNetworkSave` | [Saving and loading overview](machines/loadsave/loadsave-overview.md) | source | EXACT |
+| `opt_OpenFileSelector` | [File selector dialog](machines/ui/ui-d2-file-selector.md) | source | EXACT |
+| `opt_ReleaseOptionBackground` | [Options menu fade transition](machines/ui/ui-d2-town-view-fade.md) | source | EXACT |
+| `opt_SaveGame` | [Save game dialog](machines/ui/ui-d2-save-game-dialog.md) | source | EXACT |
+| `opt_SetGfxOptions` | [Apply graphics options to the engine](machines/engine3d/d3-graphics-options-apply.md) | source | EXACT |
+| `opt_SetGfxOptions` | [Display device and options](machines/engine3d/map-engine3d-device.md) | source | EXACT |
+| `opt_SetGfxOptions` | [Model LOD mode](machines/engine3d/d3-lod-mode.md) | source | EXACT |
+| `opt_SfxOptions` | [Sound options dialog](machines/ui/ui-d2-sound-options-dialog.md) | source | EXACT |
 | `PauseVideo` | [Movie playback client](machines/ui/ui-video-client-lifecycle.md) | source | EXACT |
 | `pf_DoFindPath` | [Fights and movement](machines/game-rules/map-game-rules-combat.md) | source | EXACT |
 | `pf_DoFindPath` | [Grid path search](machines/game-rules/grid-path-search.md) | source | EXACT |

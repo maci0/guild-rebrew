@@ -8,7 +8,7 @@
   "summary": "Options page for resolution, detail levels, shadows, fog distance and camera limits. Accept stores the values, saves the ini file and applies them; a changed resolution also schedules a display restart. GOLDTL has a third button that opens the advanced graphics dialog.",
   "sources": [
     {
-      "function": "d2_ShowGraphicsOptions",
+      "function": "opt_GfxOptions",
       "module": "GOLDTL",
       "va": "0x005e2b60",
       "basis": "native"
@@ -34,7 +34,7 @@
       "role": "output",
       "type": "bool",
       "init": 0,
-      "doc": "Settings were written and d3_ApplyGraphicsOptions ran."
+      "doc": "Settings were written and opt_SetGfxOptions ran."
     },
     {
       "name": "restart",
@@ -175,7 +175,7 @@
       "calls": [
         "d2_GetControlValue",
         "io_SaveIniSettings",
-        "d3_ApplyGraphicsOptions",
+        "opt_SetGfxOptions",
         "io_LoadIniSettings",
         "d2_DestroyForm"
       ],
@@ -191,7 +191,7 @@
       "calls": [
         "d2_GetControlValue",
         "io_SaveIniSettings",
-        "d3_ApplyGraphicsOptions",
+        "opt_SetGfxOptions",
         "d2_DestroyForm"
       ],
       "doc": "The settings are saved to the ini file and applied to the renderer.",

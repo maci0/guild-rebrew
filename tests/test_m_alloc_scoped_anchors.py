@@ -181,7 +181,7 @@ EXPECTED = {
         "sbs_AddSampleToSet": [("GOLDTL", "0x00424270")],
     },
     "DieGildeAddOn/windows/options.c": {
-        "ls_CaptureSavePreview": [
+        "opt_CreateScreenshot": [
             ("GOLD", "0x005d72b0"),
             ("GOLDDE", "0x005d7160"),
             ("GOLDTL", "0x005e3d20"),

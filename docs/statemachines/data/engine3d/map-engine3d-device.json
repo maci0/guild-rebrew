@@ -15,7 +15,7 @@
       "basis": "source"
     },
     {
-      "function": "d3_ApplyGraphicsOptions",
+      "function": "opt_SetGfxOptions",
       "module": "GOLDTL",
       "va": "0x005e22a0",
       "status": "RELOC",
@@ -158,7 +158,7 @@
     {
       "id": "d3-graphics-options-apply",
       "label": "Apply graphics options to the engine",
-      "doc": "d3_ApplyGraphicsOptions pushes the option screen settings into the engine: shadow detail, model LOD mode, texture scale, fog density, character mirror flag, low poly characters, camera limits, floor mipmapping, highlight mode and gamma.",
+      "doc": "opt_SetGfxOptions pushes the option screen settings into the engine: shadow detail, model LOD mode, texture scale, fog density, character mirror flag, low poly characters, camera limits, floor mipmapping, highlight mode and gamma.",
       "machine": "d3-graphics-options-apply"
     },
     {

@@ -213,7 +213,7 @@
     "reason": "Word wraps and draws text (with hyphen splitting, centering, right alignment and an optional dark backdrop) and decrements d2_DrawDepthIndex after each queued glyph so all glyphs of a text share one depth (native dec at 0x46c217)."
   },
   {
-    "functions": ["d2_EditSlotTextInput"],
+    "functions": ["opt_EnterSaveGameName"],
     "verdict": "part-of",
     "machine": "ui-d2-save-game-dialog",
     "reason": "Opens a one line text field over the save slot row and runs a frame loop until Enter (copies the text, returns 1), a right click or loss of focus (returns 0), then destroys the field."

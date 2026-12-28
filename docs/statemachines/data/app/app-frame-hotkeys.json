@@ -128,7 +128,7 @@
       "id": "pause-menu",
       "label": "Pause and options menu",
       "value": "0x01",
-      "doc": "Music and effects volume drop to one third while d2_RunPauseOptionsMenu runs."
+      "doc": "Music and effects volume drop to one third while opt_InGameOptions runs."
     },
     {
       "id": "chat",
@@ -189,7 +189,7 @@
       "calls": [
         "msx_SetMasterVolume",
         "sb_SetMasterVolume",
-        "d2_RunPauseOptionsMenu"
+        "opt_InGameOptions"
       ],
       "doc": "Esc opens the pause and options menu; the sound is turned down while it is open.",
       "src": "main_RunFrameLoop:387"
@@ -245,7 +245,7 @@
       "event": "key-pressed",
       "guard": "key == 0x10 && in_world_hud && !(flags & 0x310000) && !inside_building && chat_field_free",
       "calls": [
-        "ls_QuickSave"
+        "opt_MakeQuicksave"
       ],
       "doc": "Q quick saves, unless a text field has the focus or saving is suppressed by the loop flags.",
       "src": "main_HandleHotkeyAction:12"

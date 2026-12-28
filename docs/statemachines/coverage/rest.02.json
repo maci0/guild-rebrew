@@ -1015,9 +1015,9 @@
     "reason": "Releases the three shadow render textures, zeroes the shadow texture size limits, frees the shadow cache and the interior supermap."
   },
   {
-    "functions": ["ls_QuickSave"],
+    "functions": ["opt_MakeQuicksave"],
     "verdict": "part-of",
     "machine": "ls-save-game",
-    "reason": "ls_QuickSave saves to Quicksave.SAV in single player or asks the server with system message 0xf in a network game (refused with a banner when saving is not allowed); d2_EnterMenuScreen fades to black, sets the menu frame flags and draws the menu backdrop 0x794."
+    "reason": "opt_MakeQuicksave saves to Quicksave.SAV in single player or asks the server with system message 0xf in a network game (refused with a banner when saving is not allowed); opt_CreateOptionBackground fades to black, sets the menu frame flags and draws the menu backdrop 0x794."
   }
 ]

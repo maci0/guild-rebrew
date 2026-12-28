@@ -398,7 +398,7 @@
     "category": "odd",
     "machine": "cm-health-clamp",
     "text": "GoldTL command 0x5a adds a signed change to a character's action-point total and clamps it to 0 through 50. A character with 46 points who gains 14 ends up with 50.",
-    "evidence": ["GOLDTL 0x004cd620", "cm_ExModifyHealth:15", "main_RundenBeginn:118"],
+    "evidence": ["GOLDTL 0x004cd620", "cm_ExChangePlayerAp:15", "main_RundenBeginn:118"],
     "basis": "source"
   },
   {
@@ -406,7 +406,7 @@
     "category": "bug",
     "machine": "ui-d2-sound-options-dialog",
     "text": "Dragging a slider in GoldTL immediately previews the music and effects levels. Cancel and Esc close the dialog without restoring those live levels. Only OK saves the settings.",
-    "evidence": ["GOLDTL 0x005e3150", "d2_ShowSoundOptions:73", "d2_ShowSoundOptions:86", "d2_ShowSoundOptions:98"],
+    "evidence": ["GOLDTL 0x005e3150", "opt_SfxOptions:73", "opt_SfxOptions:86", "opt_SfxOptions:98"],
     "basis": "source"
   },
   {
@@ -1233,7 +1233,7 @@
     "category": "odd",
     "machine": "ai-run-change-profession",
     "text": "After a successful profession change, the AI issues a positive eight-point adjustment. The action-point command applies that delta subject to the normal cap.",
-    "evidence": ["GOLDTL 0x0049f230", "GOLDTL 0x004cd620", "am_ExecChangeProfession:6", "cm_ExModifyHealth:9"],
+    "evidence": ["GOLDTL 0x0049f230", "GOLDTL 0x004cd620", "am_ExecChangeProfession:6", "cm_ExChangePlayerAp:9"],
     "basis": "source"
   },
   {
@@ -1294,7 +1294,7 @@
     "category": "bug",
     "machine": "ui-d2-pause-options-menu",
     "text": "The standard audio apply routine multiplies the effects volume by the master volume scale before applying it to ambient sound. The pause-menu exit sends the raw effects byte instead.",
-    "evidence": ["GOLDTL 0x005e2590", "GOLDTL 0x005e43f0", "msx_ApplyAudioSettings:6", "d2_RunPauseOptionsMenu:138"],
+    "evidence": ["GOLDTL 0x005e2590", "GOLDTL 0x005e43f0", "opt_SetSfxOptions:6", "opt_InGameOptions:138"],
     "basis": "source"
   },
   {

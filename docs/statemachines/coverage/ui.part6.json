@@ -53,7 +53,7 @@
     "machine": "ui-d2-person-speech-label"
   },
   {
-    "functions": ["d2_ShowSoundOptions"],
+    "functions": ["opt_SfxOptions"],
     "verdict": "machine",
     "machine": "ui-d2-sound-options-dialog"
   },

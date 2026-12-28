@@ -4,7 +4,7 @@ Generated from [`data/engine3d/d3-graphics-options-apply.json`](../../data/engin
 
 [Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Display device and options](map-engine3d-device.md)
 
-d3_ApplyGraphicsOptions pushes the option screen settings into the engine: shadow detail, model LOD mode, texture scale, fog density, character mirror flag, low poly characters, camera limits, floor mipmapping, highlight mode and gamma. Each step event is the next block of the one call.
+opt_SetGfxOptions pushes the option screen settings into the engine: shadow detail, model LOD mode, texture scale, fog density, character mirror flag, low poly characters, camera limits, floor mipmapping, highlight mode and gamma. Each step event is the next block of the one call.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/d3-graphics-options-apply)
 
@@ -51,19 +51,19 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Options not being applied | apply |  | Shadow detail mapped | Shadow detail 0 means no shadows, 1 means 0x20 pixel shadow textures, 2 means 0x40 pixel ones. Levels 0 and 1 also set the default mirror flag for characters; level 2 clears it. | `shadow_size = opt_shadow == 0 ? 0 : (opt_shadow == 2 ? 0x40 : 0x20)`<br>`mirror = opt_shadow != 2` | `d3_UpdateSceneDetailLevel` | `d3_ApplyGraphicsOptions:16` |
-| 1 | Shadow detail mapped | step |  | Model LOD mode applied | LOD option 0 selects mode 2 (low detail models), option 1 mode 4 (high detail), anything else 0. When the mode changes, context 0 is selected and d3_ReloadSceneResources(0x40, 3, 0) swaps the models. | `reloaded = (opt_lod == 0 ? 2 : (opt_lod == 1 ? 4 : 0)) != lod_mode`<br>`lod_mode = opt_lod == 0 ? 2 : (opt_lod == 1 ? 4 : 0)` | `d3_SelectUniverse` `d3_ReloadSceneResources` | `d3_ApplyGraphicsOptions:32` |
-| 2 | Model LOD mode applied | step |  | Render quality and fog set | The renderer gets floor mipmapping, texture reduction (2 minus the texture scale option) and the shadow size. Outside buildings the fog distance scale becomes 1 minus fog density percent. | `fog_set = !in_building` | `d3_ConfigureSceneRenderQuality` | `d3_ApplyGraphicsOptions:45` |
-| 3 | Render quality and fog set | step |  | Character detail applied | All 768 character slots that live in the world scene get the mirror flag, then the low poly mode is set from the character detail option. |  | `ch_SetCharacterDetail` | `d3_ApplyGraphicsOptions:55` |
-| 4 | Character detail applied | step |  | Camera limits and floor mipmapping set | Camera height presets are copied for the chosen limit option; in the world view the camera height is re-evaluated. Floor mipmapping is switched only if it differs. | `height_reevaluated = in_world_hud` | `sv_InitCityCam` `d3_SetFloorMipmapping` | `d3_ApplyGraphicsOptions:62` |
-| 5 | Camera limits and floor mipmapping set | step |  | Unused objects released, highlight set | In context 0 unused scene objects are released and object highlighting is enabled only with graphic details on. | `highlight = gfx_details` | `d3_SelectUniverse` `lc_ValidateBauplatzAll` `d3_SetHighlightMode` | `d3_ApplyGraphicsOptions:70` |
-| 6 | Unused objects released, highlight set | step |  | Options not being applied | Brightness, contrast and gamma are computed per color channel from the master and channel sliders and sent to the device. |  | `d3_SetGammaParams` | `d3_ApplyGraphicsOptions:80` |
+| 0 | Options not being applied | apply |  | Shadow detail mapped | Shadow detail 0 means no shadows, 1 means 0x20 pixel shadow textures, 2 means 0x40 pixel ones. Levels 0 and 1 also set the default mirror flag for characters; level 2 clears it. | `shadow_size = opt_shadow == 0 ? 0 : (opt_shadow == 2 ? 0x40 : 0x20)`<br>`mirror = opt_shadow != 2` | `d3_UpdateSceneDetailLevel` | `opt_SetGfxOptions:16` |
+| 1 | Shadow detail mapped | step |  | Model LOD mode applied | LOD option 0 selects mode 2 (low detail models), option 1 mode 4 (high detail), anything else 0. When the mode changes, context 0 is selected and d3_ReloadSceneResources(0x40, 3, 0) swaps the models. | `reloaded = (opt_lod == 0 ? 2 : (opt_lod == 1 ? 4 : 0)) != lod_mode`<br>`lod_mode = opt_lod == 0 ? 2 : (opt_lod == 1 ? 4 : 0)` | `d3_SelectUniverse` `d3_ReloadSceneResources` | `opt_SetGfxOptions:32` |
+| 2 | Model LOD mode applied | step |  | Render quality and fog set | The renderer gets floor mipmapping, texture reduction (2 minus the texture scale option) and the shadow size. Outside buildings the fog distance scale becomes 1 minus fog density percent. | `fog_set = !in_building` | `d3_ConfigureSceneRenderQuality` | `opt_SetGfxOptions:45` |
+| 3 | Render quality and fog set | step |  | Character detail applied | All 768 character slots that live in the world scene get the mirror flag, then the low poly mode is set from the character detail option. |  | `ch_SetCharacterDetail` | `opt_SetGfxOptions:55` |
+| 4 | Character detail applied | step |  | Camera limits and floor mipmapping set | Camera height presets are copied for the chosen limit option; in the world view the camera height is re-evaluated. Floor mipmapping is switched only if it differs. | `height_reevaluated = in_world_hud` | `sv_InitCityCam` `d3_SetFloorMipmapping` | `opt_SetGfxOptions:62` |
+| 5 | Camera limits and floor mipmapping set | step |  | Unused objects released, highlight set | In context 0 unused scene objects are released and object highlighting is enabled only with graphic details on. | `highlight = gfx_details` | `d3_SelectUniverse` `lc_ValidateBauplatzAll` `d3_SetHighlightMode` | `opt_SetGfxOptions:70` |
+| 6 | Unused objects released, highlight set | step |  | Options not being applied | Brightness, contrast and gamma are computed per color channel from the master and channel sliders and sent to the device. |  | `d3_SetGammaParams` | `opt_SetGfxOptions:80` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `apply` | d3_ApplyGraphicsOptions() | The player confirmed the graphics options screen, or saved options are applied after loading. |
+| `apply` | opt_SetGfxOptions() | The player confirmed the graphics options screen, or saved options are applied after loading. |
 | `step` | next block | The same call continues with its next block; no outside stimulus is involved. |
 
 ## Variables
@@ -87,7 +87,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_ApplyGraphicsOptions` | C source | EXACT | GOLDTL `0x005e22a0` | [`options.c`](../../../../src/Develop/DieGildeAddOn/windows/options.c) |
+| `opt_SetGfxOptions` | C source | EXACT | GOLDTL `0x005e22a0` | [`options.c`](../../../../src/Develop/DieGildeAddOn/windows/options.c) |
 
 ## Sub-machines
 

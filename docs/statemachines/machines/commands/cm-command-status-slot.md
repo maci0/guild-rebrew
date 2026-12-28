@@ -49,7 +49,7 @@ stateDiagram-v2
 | 0 | 1 Done (or never used) | enqueue |  | 0 Pending | A new request takes this handle. |  |  | `cm_EnqueueClientPacket:45` |
 | 1 | 2 Failed or executing | enqueue |  | 0 Pending | A new request takes the handle number again after 0x8000 requests. Slots are reused after 0x8000 ticks. |  |  | `cm_EnqueueClientPacket:45` |
 | 2 | 0 Pending | exec-begin |  | 2 Failed or executing | The command has come back from the server and is about to run. Failure is assumed until the handler says otherwise. | `kind = 0`<br>`has_result = 0` |  | `cm_ExecCommand:83` |
-| 3 | 2 Failed or executing | handler-ok |  | 1 Done (or never used) | The handler applied the change and reports success, with a pointer to what it created if anything. Each handler writes result[0] = 1 itself. The cited line is the simplest case, cm_ChkCommandType. | `kind = result_kind`<br>`has_result = result_kind != 0 && result_kind != 8` |  | `cm_ChkCommandType:10` |
+| 3 | 2 Failed or executing | handler-ok |  | 1 Done (or never used) | The handler applied the change and reports success, with a pointer to what it created if anything. Each handler writes result[0] = 1 itself. The cited line is the simplest case, cm_ExNone. | `kind = result_kind`<br>`has_result = result_kind != 0 && result_kind != 8` |  | `cm_ExNone:10` |
 | 4 | 2 Failed or executing | handler-fail |  | 2 Failed or executing | The handler refused the command. The handle keeps the failure mark. Some handlers set a kind byte on failure, for example cm_ExProdObjekt writes 8 or 6 into byte 1. |  |  | `cm_ExecCommand:117` |
 | 5 | 2 Failed or executing | handler-ok-2 |  | 2 Failed or executing | The handler succeeded but writes status 2, kind and result itself, so the slot looks the same as a refusal and cm_AreQueuedCommandsDone reports -1. Handlers doing this: commands 0x2e, 0x30, 0x31, 0x32, 0x33, 0x34 (kind 7), 0x36, 0x37 and 0x3e (kind 1). | `kind = result_kind`<br>`has_result = result_kind != 0` |  | `cm_ExChrSetPos:13` |
 | 6 | 0 Pending | connection-closed |  | 2 Failed or executing | The connection broke while the request was under way. It will never be answered, so it counts as failed. | `kind = 0`<br>`has_result = 0` |  | `cm_ExecCommand:21` |
@@ -88,7 +88,7 @@ stateDiagram-v2
 | `cm_GetCommandResult` | C source | EXACT | GOLDTL `0x004c4480` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 | `cm_AreQueuedCommandsDone` | C source | EXACT | GOLDTL `0x004c44c0` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 | `cm_FlushPendingDataPackets` | C source | EXACT | GOLDTL `0x004c4090` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
-| `cm_ChkCommandType` | C source | EXACT | GOLDTL `0x004c75b0` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_ExNone` | C source | EXACT | GOLDTL `0x004c75b0` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 | `cm_ExChrSetPos` | C source | EXACT | GOLDTL `0x004ca830` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Notes

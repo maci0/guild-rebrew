@@ -48,16 +48,16 @@ stateDiagram-v2
 | 0 | any state | registry | `reg_mode == 1` | 1 d3io_LOD_SWITCH | The registry asks for distance based switching. | `mode = 1` |  | `d3_ReadRegistryConfig:75` |
 | 1 | any state | registry | `reg_mode == 2` | 2 d3io_LOD_LOW | The registry asks for low detail models. | `mode = 2` |  | `d3_ReadRegistryConfig:78` |
 | 2 | any state | registry | `reg_mode == 4` | 4 d3io_LOD_HIGH | The registry asks for high detail models. | `mode = 4` |  | `d3_ReadRegistryConfig:81` |
-| 3 | any state | options | `opt_lod == 0` | 2 d3io_LOD_LOW | The player chose the low model detail option. On a change the world scene reloads its models. | `reloads += mode != 2`<br>`mode = 2` | `d3_SelectUniverse` `d3_ReloadSceneResources` | `d3_ApplyGraphicsOptions:33` |
-| 4 | any state | options | `opt_lod == 1` | 4 d3io_LOD_HIGH | The player chose the high model detail option. On a change the world scene reloads its models. | `reloads += mode != 4`<br>`mode = 4` | `d3_SelectUniverse` `d3_ReloadSceneResources` | `d3_ApplyGraphicsOptions:36` |
-| 5 | any state | options |  | 0 No LOD selection | Any other option value leaves the local default 0, which is stored like the others. | `reloads += mode != 0`<br>`mode = 0` | `d3_SelectUniverse` `d3_ReloadSceneResources` | `d3_ApplyGraphicsOptions:38` |
+| 3 | any state | options | `opt_lod == 0` | 2 d3io_LOD_LOW | The player chose the low model detail option. On a change the world scene reloads its models. | `reloads += mode != 2`<br>`mode = 2` | `d3_SelectUniverse` `d3_ReloadSceneResources` | `opt_SetGfxOptions:33` |
+| 4 | any state | options | `opt_lod == 1` | 4 d3io_LOD_HIGH | The player chose the high model detail option. On a change the world scene reloads its models. | `reloads += mode != 4`<br>`mode = 4` | `d3_SelectUniverse` `d3_ReloadSceneResources` | `opt_SetGfxOptions:36` |
+| 5 | any state | options |  | 0 No LOD selection | Any other option value leaves the local default 0, which is stored like the others. | `reloads += mode != 0`<br>`mode = 0` | `d3_SelectUniverse` `d3_ReloadSceneResources` | `opt_SetGfxOptions:38` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
 | `registry` | d3_ReadRegistryConfig reads the key | At engine setup the registry settings are read and may name a LOD mode. |
-| `options` | d3_ApplyGraphicsOptions | The graphics options are applied with the player's model detail choice. |
+| `options` | opt_SetGfxOptions | The graphics options are applied with the player's model detail choice. |
 
 ## Variables
 
@@ -73,7 +73,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `d3_ReadRegistryConfig` | C source | EXACT | GOLDTL `0x0044c940` | [`d3_io.c`](../../../../src/Develop/Units/d3/d3_io.c) |
-| `d3_ApplyGraphicsOptions` | C source | EXACT | GOLDTL `0x005e22a0` | [`options.c`](../../../../src/Develop/DieGildeAddOn/windows/options.c) |
+| `opt_SetGfxOptions` | C source | EXACT | GOLDTL `0x005e22a0` | [`options.c`](../../../../src/Develop/DieGildeAddOn/windows/options.c) |
 
 ## Notes
 

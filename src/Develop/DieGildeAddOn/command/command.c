@@ -583,7 +583,7 @@ int gm_ChangePlayerIdentityImpl(int, int);
 int gm_GetStorageSlotCapacity(char*, int);
 int gm_RemoveObjectWrapper(int, uint);
 char* gm_AllocRaum(char*, int);
-int cm_ChkCommandType();
+int cm_ExNone();
 int cm_MarkAndReturn();
 #if defined(REBREW_GOLDDETL)
 int gm_AlwaysAllowSpecialObjectUse(void);
@@ -615,15 +615,15 @@ int cm_ExSysMessage();
 int cm_ExRemoveSpieler(char*, char*);
 int cm_ExAddStraftat();
 int cm_ExStartCutscene();
-int cm_ExRemoveLinkedObject();
+int cm_ExKillObjekt();
 int cm_ChainRecordLookup();
 int cm_ExAllocThemaPredigt();
 int cm_ExSetGebBesitzer();
 int cm_ExSetWohnsitz();
 int cm_ExSetGebUpgrade();
-int cm_ExDestroyBuilding();
+int cm_ExGebDestroy();
 int cm_ExEmployWorker();
-int cm_ExAssignOffice();
+int cm_ExAmtsbewerbung();
 int cm_ExExecuteOffice();
 int cm_ExAllocCharacter();
 int cm_ExKillTransporter();
@@ -635,9 +635,9 @@ int cm_ExJoinLeaveElection();
 int cm_ExCondWrite2();
 int cm_ChkEntityLookup();
 int cm_ExCutsceneReady();
-int cm_ExModifyHealth();
+int cm_ExChangePlayerAp();
 int cm_ExModifyStamina();
-int cm_ExSimCommand();
+int cm_ExSwapAemter();
 int cm_ExModifyStat();
 int cm_ExAllocWarEvent();
 int cm_DispatchProduction();
@@ -747,9 +747,9 @@ int cm_ChkChangeAttribute();
 int cm_ChkChangeBits();
 int cm_ChkSetGebBesitzer();
 int cm_ChkOfficeCandidate();
-int cm_ValidateGeneric();
+int cm_ChkSetAmt();
 int cm_ChkElectionOrTrade();
-int cm_ChkJoinLeaveElection();
+int cm_ChkHandleStammtisch();
 
 #if !defined(REBREW_SERVER)
 /* The client runs its own handler for each packet. */
@@ -2593,14 +2593,14 @@ int cm_SessionQuitEntityId = -1;
 
 #if defined(REBREW_SERVER)
 int (*cm_CommandDispatchTable[106])(unsigned char* pkt, int param) = {
-	(int (*)(unsigned char*, int)) cm_ChkCommandType,
+	(int (*)(unsigned char*, int)) cm_ExNone,
 	(int (*)(unsigned char*, int)) cm_MarkAndReturn,
 	(int (*)(unsigned char*, int)) cm_RejectCommand,
-	(int (*)(unsigned char*, int)) cm_ChkCommandType,
+	(int (*)(unsigned char*, int)) cm_ExNone,
 	(int (*)(unsigned char*, int)) cm_MarkAndReturn,
-	(int (*)(unsigned char*, int)) cm_ChkCommandType,
-	(int (*)(unsigned char*, int)) cm_ChkCommandType,
-	(int (*)(unsigned char*, int)) cm_ChkCommandType,
+	(int (*)(unsigned char*, int)) cm_ExNone,
+	(int (*)(unsigned char*, int)) cm_ExNone,
+	(int (*)(unsigned char*, int)) cm_ExNone,
 	(int (*)(unsigned char*, int)) cm_MarkAndReturn,
 	(int (*)(unsigned char*, int)) cm_MarkAndReturn,
 	(int (*)(unsigned char*, int)) cm_ExAllocRaum,
@@ -2636,7 +2636,7 @@ int (*cm_CommandDispatchTable[106])(unsigned char* pkt, int param) = {
 	(int (*)(unsigned char*, int)) cm_ChainNoop,
 	(int (*)(unsigned char*, int)) cm_ChainNoop,
 	(int (*)(unsigned char*, int)) cm_ChainNoop,
-	(int (*)(unsigned char*, int)) cm_ExRemoveLinkedObject,
+	(int (*)(unsigned char*, int)) cm_ExKillObjekt,
 	(int (*)(unsigned char*, int)) cm_ChainRecordLookup,
 	(int (*)(unsigned char*, int)) cm_ExAllocThemaPredigt,
 	(int (*)(unsigned char*, int)) cm_ChainNoop,
@@ -2652,7 +2652,7 @@ int (*cm_CommandDispatchTable[106])(unsigned char* pkt, int param) = {
 	(int (*)(unsigned char*, int)) cm_ExSetGebBesitzer,
 	(int (*)(unsigned char*, int)) cm_ExSetWohnsitz,
 	(int (*)(unsigned char*, int)) cm_ExSetGebUpgrade,
-	(int (*)(unsigned char*, int)) cm_ExDestroyBuilding,
+	(int (*)(unsigned char*, int)) cm_ExGebDestroy,
 	(int (*)(unsigned char*, int)) cm_ChainNoop,
 	(int (*)(unsigned char*, int)) cm_ExEmployWorker,
 	(int (*)(unsigned char*, int)) cm_ChainNoop,
@@ -2661,7 +2661,7 @@ int (*cm_CommandDispatchTable[106])(unsigned char* pkt, int param) = {
 	(int (*)(unsigned char*, int)) cm_ChainNoop,
 	(int (*)(unsigned char*, int)) cm_ChainNoop,
 	(int (*)(unsigned char*, int)) cm_ChainNoop,
-	(int (*)(unsigned char*, int)) cm_ExAssignOffice,
+	(int (*)(unsigned char*, int)) cm_ExAmtsbewerbung,
 	(int (*)(unsigned char*, int)) cm_ExExecuteOffice,
 	(int (*)(unsigned char*, int)) cm_ChainNoop,
 	(int (*)(unsigned char*, int)) cm_ChainNoop,
@@ -2683,9 +2683,9 @@ int (*cm_CommandDispatchTable[106])(unsigned char* pkt, int param) = {
 	(int (*)(unsigned char*, int)) cm_ChkEntityLookup,
 	(int (*)(unsigned char*, int)) cm_ChainNoop,
 	(int (*)(unsigned char*, int)) cm_ExCutsceneReady,
-	(int (*)(unsigned char*, int)) cm_ExModifyHealth,
+	(int (*)(unsigned char*, int)) cm_ExChangePlayerAp,
 	(int (*)(unsigned char*, int)) cm_ExModifyStamina,
-	(int (*)(unsigned char*, int)) cm_ExSimCommand,
+	(int (*)(unsigned char*, int)) cm_ExSwapAemter,
 	(int (*)(unsigned char*, int)) cm_ExModifyStat,
 	(int (*)(unsigned char*, int)) cm_ExAllocWarEvent,
 	(int (*)(unsigned char*, int)) cm_ChainNoop,
@@ -2704,18 +2704,18 @@ int (*cm_CommandDispatchTable[106])(unsigned char* pkt, int param) = {
 
 #if !defined(REBREW_SERVER)
 int (*cm_CommandDispatchTable[106])(unsigned char* pkt, int param) = {
-	(int (*)(unsigned char*, int)) cm_ChkCommandType,
+	(int (*)(unsigned char*, int)) cm_ExNone,
 	(int (*)(unsigned char*, int)) cm_MarkAndReturn,
 #if defined(REBREW_GOLDDETL)
 	(int (*)(unsigned char*, int)) gm_AlwaysAllowSpecialObjectUse,
 #else
 	(int (*)(unsigned char*, int)) cm_RejectCommand,
 #endif
-	(int (*)(unsigned char*, int)) cm_ChkCommandType,
+	(int (*)(unsigned char*, int)) cm_ExNone,
 	(int (*)(unsigned char*, int)) cm_OrCommandFlags,
-	(int (*)(unsigned char*, int)) cm_ChkCommandType,
-	(int (*)(unsigned char*, int)) cm_ChkCommandType,
-	(int (*)(unsigned char*, int)) cm_ChkCommandType,
+	(int (*)(unsigned char*, int)) cm_ExNone,
+	(int (*)(unsigned char*, int)) cm_ExNone,
+	(int (*)(unsigned char*, int)) cm_ExNone,
 	(int (*)(unsigned char*, int)) cm_AllocateLoadBuffer,
 	(int (*)(unsigned char*, int)) cm_AppendLoadChunk,
 	(int (*)(unsigned char*, int)) cm_CreateGebaeude,
@@ -2755,7 +2755,7 @@ int (*cm_CommandDispatchTable[106])(unsigned char* pkt, int param) = {
 	(int (*)(unsigned char*, int)) cm_ExAllocCutscene,
 	(int (*)(unsigned char*, int)) cm_ExAddPlayerToCutscene,
 	(int (*)(unsigned char*, int)) cm_ExDelPlayerInCutscene,
-	(int (*)(unsigned char*, int)) cm_ExRemoveLinkedObject,
+	(int (*)(unsigned char*, int)) cm_ExKillObjekt,
 	(int (*)(unsigned char*, int)) plt_ExecutePlantSlotCommand,
 	(int (*)(unsigned char*, int)) cm_ExAllocThemaPredigt,
 	(int (*)(unsigned char*, int)) cm_ExWalkToDummyAction,
@@ -2775,7 +2775,7 @@ int (*cm_CommandDispatchTable[106])(unsigned char* pkt, int param) = {
 #else
 	(int (*)(unsigned char*, int)) cm_ExGebUpgrade,
 #endif
-	(int (*)(unsigned char*, int)) cm_ExDestroyBuilding,
+	(int (*)(unsigned char*, int)) cm_ExGebDestroy,
 	(int (*)(unsigned char*, int)) cm_ExUpdateStraftatState,
 	(int (*)(unsigned char*, int)) cm_ClientExEmployWorker,
 #if defined(REBREW_GOLD)
@@ -2788,7 +2788,7 @@ int (*cm_CommandDispatchTable[106])(unsigned char* pkt, int param) = {
 	(int (*)(unsigned char*, int)) cm_ExUpdateCityEconomy,
 	(int (*)(unsigned char*, int)) cm_ExUpdateSmoke,
 	(int (*)(unsigned char*, int)) cm_ExUpdateResidenceDecor,
-	(int (*)(unsigned char*, int)) cm_ExAssignOffice,
+	(int (*)(unsigned char*, int)) cm_ExAmtsbewerbung,
 	(int (*)(unsigned char*, int)) cm_ClientExExecuteOffice,
 	(int (*)(unsigned char*, int)) cm_ExSetGesetz,
 	(int (*)(unsigned char*, int)) cm_ExChangePlayerHe,
@@ -2810,9 +2810,9 @@ int (*cm_CommandDispatchTable[106])(unsigned char* pkt, int param) = {
 	(int (*)(unsigned char*, int)) cm_ExDestroyEntityCharacter,
 	(int (*)(unsigned char*, int)) cm_ExKillCutscene,
 	(int (*)(unsigned char*, int)) cm_ExCutsceneReady,
-	(int (*)(unsigned char*, int)) cm_ExModifyHealth,
+	(int (*)(unsigned char*, int)) cm_ExChangePlayerAp,
 	(int (*)(unsigned char*, int)) cm_ExBlockCharacter,
-	(int (*)(unsigned char*, int)) cm_ExSimCommand,
+	(int (*)(unsigned char*, int)) cm_ExSwapAemter,
 	(int (*)(unsigned char*, int)) cm_ExModifyEntityLevel,
 	(int (*)(unsigned char*, int)) cm_ExUpdateWarEvent,
 	(int (*)(unsigned char*, int)) lb_DispatchLobbyCommand,
@@ -2831,111 +2831,41 @@ int (*cm_CommandDispatchTable[106])(unsigned char* pkt, int param) = {
 
 #if defined(REBREW_SERVER)
 dispatch_fn cm_CommandChainHandlerTable[106] = {
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChkMoveCredits,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChkSellObjekt,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChkChangeAttribute,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChkChangeBits,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChkSetGebBesitzer,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChkOfficeCandidate,
-	(dispatch_fn) cm_ValidateGeneric,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChkElectionOrTrade,
-	(dispatch_fn) cm_ChkJoinLeaveElection,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChkCutsceneReady,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,           (dispatch_fn) cm_ChainNoop,          (dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,           (dispatch_fn) cm_ChainNoop,          (dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,           (dispatch_fn) cm_ChainNoop,          (dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,           (dispatch_fn) cm_ChainNoop,          (dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,           (dispatch_fn) cm_ChainNoop,          (dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChkMoveCredits,      (dispatch_fn) cm_ChainNoop,          (dispatch_fn) cm_ChkSellObjekt,
+	(dispatch_fn) cm_ChainNoop,           (dispatch_fn) cm_ChainNoop,          (dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,           (dispatch_fn) cm_ChkChangeAttribute, (dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,           (dispatch_fn) cm_ChkChangeBits,      (dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,           (dispatch_fn) cm_ChainNoop,          (dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,           (dispatch_fn) cm_ChainNoop,          (dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,           (dispatch_fn) cm_ChainNoop,          (dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,           (dispatch_fn) cm_ChainNoop,          (dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,           (dispatch_fn) cm_ChainNoop,          (dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,           (dispatch_fn) cm_ChainNoop,          (dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,           (dispatch_fn) cm_ChainNoop,          (dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,           (dispatch_fn) cm_ChainNoop,          (dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,           (dispatch_fn) cm_ChainNoop,          (dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,           (dispatch_fn) cm_ChainNoop,          (dispatch_fn) cm_ChkSetGebBesitzer,
+	(dispatch_fn) cm_ChainNoop,           (dispatch_fn) cm_ChainNoop,          (dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,           (dispatch_fn) cm_ChainNoop,          (dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,           (dispatch_fn) cm_ChainNoop,          (dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,           (dispatch_fn) cm_ChainNoop,          (dispatch_fn) cm_ChkOfficeCandidate,
+	(dispatch_fn) cm_ChkSetAmt,           (dispatch_fn) cm_ChainNoop,          (dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,           (dispatch_fn) cm_ChainNoop,          (dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,           (dispatch_fn) cm_ChainNoop,          (dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,           (dispatch_fn) cm_ChainNoop,          (dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,           (dispatch_fn) cm_ChainNoop,          (dispatch_fn) cm_ChkElectionOrTrade,
+	(dispatch_fn) cm_ChkHandleStammtisch, (dispatch_fn) cm_ChainNoop,          (dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,           (dispatch_fn) cm_ChainNoop,          (dispatch_fn) cm_ChkCutsceneReady,
+	(dispatch_fn) cm_ChainNoop,           (dispatch_fn) cm_ChainNoop,          (dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,           (dispatch_fn) cm_ChainNoop,          (dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,           (dispatch_fn) cm_ChainNoop,          (dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,           (dispatch_fn) cm_ChainNoop,          (dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,           (dispatch_fn) cm_ChainNoop,          (dispatch_fn) cm_ChainNoop,
 	(dispatch_fn) cm_ChainNoop,
 };
 #endif
@@ -3015,7 +2945,7 @@ dispatch_fn cm_CommandChainHandlerTable[106] = {
 #else
 	(dispatch_fn) cm_ValidateOfficeCandidateCmd,
 #endif
-	(dispatch_fn) cm_ValidateGeneric,
+	(dispatch_fn) cm_ChkSetAmt,
 	(dispatch_fn) cm_ExNoop,
 	(dispatch_fn) cm_ExNoop,
 	(dispatch_fn) cm_ExNoop,
@@ -3030,7 +2960,7 @@ dispatch_fn cm_CommandChainHandlerTable[106] = {
 	(dispatch_fn) cm_ExNoop,
 	(dispatch_fn) cm_ExNoop,
 	(dispatch_fn) cm_ChkClientElectionOrTrade,
-	(dispatch_fn) cm_ChkJoinLeaveElection,
+	(dispatch_fn) cm_ChkHandleStammtisch,
 	(dispatch_fn) cm_ExNoop,
 	(dispatch_fn) cm_ExNoop,
 	(dispatch_fn) cm_ExNoop,
@@ -6567,7 +6497,7 @@ int cm_ChkOfficeCandidate(void* obj)
 
 /* Validation handler: delegates to amt_ValidateCommand with the payload at cmd+0x10. Returns 1 if
  * validation failed, 0 on success. */
-int cm_ValidateGeneric(void* cmd, char* result)
+int cm_ChkSetAmt(void* cmd, char* result)
 {
 	int validate_result;
 
@@ -6586,7 +6516,7 @@ int cm_ValidateGeneric(void* cmd, char* result)
 /* ADDRESS: GOLD 0x004c67a0 */
 /* ADDRESS: GOLDDETL 0x004b4b20 */
 /* ADDRESS: GOLDDE 0x004c67a0 */
-int cm_ValidateGeneric(char* p)
+int cm_ChkSetAmt(char* p)
 {
 	return amt_ChkSetAmtInst(p + 0x10) == 0;
 }
@@ -6674,7 +6604,7 @@ int cm_ChkElectionOrTrade(int cmd)
  * in the election slots and an empty slot exists. For 'leav',
  * verifies the player is in a slot. */
 /* ADDRESS: SERVERDE 0x1000c300 */
-int cm_ChkJoinLeaveElection(int* cmd)
+int cm_ChkHandleStammtisch(int* cmd)
 {
 	int action;
 	char* query_result;
@@ -6767,7 +6697,7 @@ cler_query:
 /* ADDRESS: GOLD 0x004c6870 */
 /* ADDRESS: GOLDDETL 0x004b4bf0 */
 /* ADDRESS: GOLDDE 0x004c6870 */
-int cm_ChkJoinLeaveElection(int* cmd)
+int cm_ChkHandleStammtisch(int* cmd)
 {
 	int action;
 	char* query_result;
@@ -6909,7 +6839,7 @@ int cm_ChkCutsceneReady(char* command)
 #if defined(REBREW_SERVER)
 /* Validation handler: checks that the first command byte is a valid command type (0x00, 0x05, 0x06,
  * or 0x07). Otherwise logs an error and returns 1. */
-int cm_ChkCommandType(char* cmd, char* result)
+int cm_ExNone(char* cmd, char* result)
 {
 	char cmd_type;
 
@@ -6934,7 +6864,7 @@ int cm_ChkCommandType(char* cmd, char* result)
 /* ADDRESS: GOLDTL 0x004c75b0 */
 /* ADDRESS: GOLDDETL 0x004b4da0 */
 /* ADDRESS: GOLDDE 0x004c6a20 */
-int cm_ChkCommandType(char* p, char* out)
+int cm_ExNone(char* p, char* out)
 {
 	char c;
 
@@ -10529,7 +10459,7 @@ int cm_ExSysMessage(char* pkt, char* out)
 			cm_GameSpeedIndex = *(int*) (pkt + 0x11) < 4 ? *(int*) (pkt + 0x11) : 4;
 			cm_SimulationTickIntervalMs = cm_GameSpeedTickMs[cm_GameSpeedIndex];
 			d2_ShowStatusBanner(txt_TextTable.txt_TextEntries[0x1c82 + cm_GameSpeedIndex]);
-			gm_ApplyGameSettings();
+			opt_SetGameOptions();
 			break;
 		case 19:
 			*(int*) &cm_SessionQuitEntityId = *(int*) ((char*) &packet + 0x11);
@@ -10966,7 +10896,7 @@ int cm_ExDelPlayerInCutscene(CM_CUTSCENE_PARTICIPANT_CMD* request, char* output)
 /* ADDRESS: GOLDDETL 0x004b77d0 */
 /* ADDRESS: SERVERDE 0x1000dfe0 */
 /* ADDRESS: GOLDDE 0x004c9450 */
-int cm_ExRemoveLinkedObject(int cmd, char* status_ptr)
+int cm_ExKillObjekt(int cmd, char* status_ptr)
 {
 	char* statusOut;
 	int result;
@@ -12582,7 +12512,7 @@ int cm_ExSetGebUpgrade(int cmd, char* result)
 /* ADDRESS: GOLDDETL 0x004b9470 */
 /* ADDRESS: SERVERDE 0x1000e510 */
 /* ADDRESS: GOLDDE 0x004cb100 */
-int cm_ExDestroyBuilding(int cmd, char* result)
+int cm_ExGebDestroy(int cmd, char* result)
 {
 #if !defined(REBREW_SERVER)
 	int saved_mode;
@@ -13172,7 +13102,7 @@ int cm_ExEmployWorker(int cmd, char* result)
  * payload at offset 0x10 to the requesting player. Returns 1 on
  * success, 0 on failure. */
 /* ADDRESS: SERVERDE 0x1000e7a0 */
-int cm_ExAssignOffice(void* obj)
+int cm_ExAmtsbewerbung(void* obj)
 {
 	return amt_ValidateAndAssignOffice((unsigned int*) obj + 4) == 0;
 }
@@ -13184,7 +13114,7 @@ int cm_ExAssignOffice(void* obj)
 /* ADDRESS: GOLDTL 0x004cc410 */
 /* ADDRESS: GOLDDETL 0x004b9bf0 */
 /* ADDRESS: GOLDDE 0x004cb890 */
-int cm_ExAssignOffice(char* command, char* result)
+int cm_ExAmtsbewerbung(char* command, char* result)
 {
 	CM_ASSIGN_OFFICE_BODY* body;
 	int validation_result;
@@ -14614,7 +14544,7 @@ int cm_ExCutsceneReady(int* a, unsigned char* result)
 #if defined(REBREW_SERVER)
 /* Execution handler: applies the payload's health delta to the entity whose ID is at cmd+0x10. */
 /* ADDRESS: SERVERDE 0x1000ede0 */
-int cm_ExModifyHealth(int cmd)
+int cm_ExChangePlayerAp(int cmd)
 {
 	int entity;
 	uint health;
@@ -14639,7 +14569,7 @@ int cm_ExModifyHealth(int cmd)
 /* ADDRESS: GOLDTL 0x004cd620 */
 /* ADDRESS: GOLDDETL 0x004bae00 */
 /* ADDRESS: GOLDDE 0x004ccaa0 */
-int cm_ExModifyHealth(CM_MODIFY_HEALTH_CMD* cmd, char* result)
+int cm_ExChangePlayerAp(CM_MODIFY_HEALTH_CMD* cmd, char* result)
 {
 	ENTITY_SLOT* entity_slot;
 	int candidate_health;
@@ -14723,7 +14653,7 @@ int cm_ExModifyStamina(int cmd)
 
 /* Execution handler: processes a simulation command via amt_SwapOfficeHolders. Returns 1 if the
  * swap failed (result == 0), 0 on success. */
-int cm_ExSimCommand(void* cmd, char* result)
+int cm_ExSwapAemter(void* cmd, char* result)
 {
 	int swap_result;
 
@@ -14742,7 +14672,7 @@ int cm_ExSimCommand(void* cmd, char* result)
 /* ADDRESS: GOLDTL 0x004cd750 */
 /* ADDRESS: GOLDDETL 0x004baf30 */
 /* ADDRESS: GOLDDE 0x004ccbd0 */
-int cm_ExSimCommand(char* input, char* response)
+int cm_ExSwapAemter(char* input, char* response)
 {
 	int r;
 

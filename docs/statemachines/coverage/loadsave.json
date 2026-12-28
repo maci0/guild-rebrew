@@ -90,7 +90,7 @@
     "machine": "ls-load-network-game"
   },
   {
-    "functions": ["ls_SaveNetworkGame"],
+    "functions": ["opt_MakeNetworkSave"],
     "verdict": "machine",
     "machine": "ls-save-network-game"
   },

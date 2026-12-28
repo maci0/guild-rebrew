@@ -503,7 +503,7 @@
         "d3_RebuildWorldScene",
         "d3_RebuildSceneQuadtree",
         "d2_InitDefaultBookmarks",
-        "gm_ApplyGameSettings",
+        "opt_SetGameOptions",
         "d3_SetViewVolume",
         "gm_UpdateWeatherAndSky",
         "init_LoadObjektScene",

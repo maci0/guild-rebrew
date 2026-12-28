@@ -1177,7 +1177,7 @@
   {
     "va": 268488768,
     "size": 22,
-    "name": "fcn.1000d040"
+    "name": "cm_ChkSetAmt"
   },
   {
     "va": 268488790,
@@ -1192,7 +1192,7 @@
   {
     "va": 268488976,
     "size": 333,
-    "name": "fcn.1000d110"
+    "name": "cm_ChkHandleStammtisch"
   },
   {
     "va": 268489312,
@@ -1207,7 +1207,7 @@
   {
     "va": 268489440,
     "size": 77,
-    "name": "fcn.1000d2e0",
+    "name": "cm_ExNone",
     "extent_history": [
       {
         "old_size": 80,
@@ -1440,7 +1440,7 @@
   {
     "va": 268497104,
     "size": 197,
-    "name": "fcn.1000f0d0",
+    "name": "cm_ExKillObjekt",
     "extent_history": [
       {
         "old_size": 208,
@@ -1525,7 +1525,7 @@
   {
     "va": 268498560,
     "size": 171,
-    "name": "fcn.1000f680"
+    "name": "cm_ExGebDestroy"
   },
   {
     "va": 268498736,
@@ -1544,7 +1544,7 @@
   {
     "va": 268499264,
     "size": 22,
-    "name": "fcn.1000f940"
+    "name": "cm_ExAmtsbewerbung"
   },
   {
     "va": 268499286,
@@ -1664,7 +1664,7 @@
   {
     "va": 268500928,
     "size": 70,
-    "name": "fcn.1000ffc0"
+    "name": "cm_ExChangePlayerAp"
   },
   {
     "va": 268500998,
@@ -1679,7 +1679,7 @@
   {
     "va": 268501120,
     "size": 22,
-    "name": "fcn.10010080",
+    "name": "cm_ExSwapAemter",
     "extent_history": [
       {
         "old_size": null,

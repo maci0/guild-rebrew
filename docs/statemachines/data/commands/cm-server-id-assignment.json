@@ -130,7 +130,7 @@
         "packet_id = server_next",
         "server_next++"
       ],
-      "doc": "The server handles the request and assigns the next free id. Crime id. Same pattern: action chain id (SERVER.cm_ExSetHE:5), cutscene id with timeGetTime stamp (SERVER.cm_ExStartCutscene:7), object ids from gm_NextEntityId (for example cm_ExAllocRaum:7, SERVER.cm_ExSetAttribute:17, cm_ExAddPlayerToCutscene:3, SERVER.cm_ExAssignOffice:4).",
+      "doc": "The server handles the request and assigns the next free id. Crime id. Same pattern: action chain id (SERVER.cm_ExSetHE:5), cutscene id with timeGetTime stamp (SERVER.cm_ExStartCutscene:7), object ids from gm_NextEntityId (for example cm_ExAllocRaum:7, SERVER.cm_ExSetAttribute:17, cm_ExAddPlayerToCutscene:3, SERVER.cm_ExAmtsbewerbung:4).",
       "src": "SERVER.cm_ExAddStraftat:5"
     },
     {

@@ -241,7 +241,7 @@ void d3t_ZoomOnObject(char* node, int duration);
 void d3_AnimateCameraToObject(char* entity);
 void sv_SetStandardCamera(void);
 void d3a_UpdateObject(char* node, char* anim, int from, int to, int flags);
-void d3_ApplyGraphicsOptions(void);
+void opt_SetGfxOptions(void);
 char d3_ApplyLightingVectorsToObject(char* e);
 int lb_ExLobbyClientCommand(char* rec, char* out);
 void sv_ExchangeLightSet(void);

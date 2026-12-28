@@ -43,7 +43,7 @@
       "status": "RELOC"
     },
     {
-      "function": "cm_ExAssignOffice",
+      "function": "cm_ExAmtsbewerbung",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004cc410",
@@ -126,7 +126,7 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Reply code of cm_ExAssignOffice: 1 accepted, 2 refused."
+      "doc": "Reply code of cm_ExAmtsbewerbung: 1 accepted, 2 refused."
     }
   ],
   "events": [
@@ -137,7 +137,7 @@
     },
     {
       "id": "validate",
-      "label": "cm_ExAssignOffice()",
+      "label": "cm_ExAmtsbewerbung()",
       "doc": "The assign office command is executed and checked on all machines."
     },
     {
@@ -271,7 +271,7 @@
         "amt_ExecBewerbung"
       ],
       "doc": "The application command reaches execution.",
-      "src": "cm_ExAssignOffice:7"
+      "src": "cm_ExAmtsbewerbung:7"
     },
     {
       "from": "check",

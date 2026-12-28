@@ -225,7 +225,7 @@ extern void d2_RunCompareDialog(void);
 #endif
 extern int sv_MessageBoxMaster(int parent, int flags);
 extern void d2_RunMessageFilterDialog();
-extern void d2_RunPauseOptionsMenu();
+extern void opt_InGameOptions();
 extern void d2_RunPlayerRankingDialog();
 extern void d2_RunStadtStatistikDialog();
 extern int d2_SceneTooltipFormId;
@@ -297,7 +297,7 @@ extern void he_UpdateRealTime();
 extern char* he_StartHandlungSearch(int, ...);
 extern int init_AllocateGebaeudeSceneSlot(unsigned char*);
 extern float d3_CameraReservedHeight;
-extern void ls_SaveNetworkGame(char*, char*);
+extern void opt_MakeNetworkSave(char*, char*);
 extern int main_D2TickEnabled;
 extern void main_FrameLoopNoop();
 extern HWND main_GameWindow;
@@ -14752,7 +14752,7 @@ int main_RunFrameLoop(int handler_fn, unsigned int flags)
 					master_volume_factor) *
 				   0.33333334f)
 		);
-		d2_RunPauseOptionsMenu();
+		opt_InGameOptions();
 		master_volume_factor = (float) ((*(int*) (&io_GameOptions.msx_AudioVolumeSettings)) & 0xff) * 0.007874016f;
 		msx_SetMasterVolume(
 			(int) ((float) *((unsigned char*) &(*(int*) (&io_GameOptions.msx_AudioVolumeSettings)) + 2) *
@@ -14901,7 +14901,7 @@ int main_RunFrameLoop(int handler_fn, unsigned int flags)
 			save_title[title_index] = cm_SaveRequestTitle[title_index];
 		} while (cm_SaveRequestTitle[title_index++] != 0);
 		cm_SaveRequestTitle[0] = 0;
-		ls_SaveNetworkGame(save_name, save_title);
+		opt_MakeNetworkSave(save_name, save_title);
 	}
 	if (main_FrameCountdownTicks > 0 && !(hud_State.main_LoopFlags & 0x200000)) {
 		main_FrameCountdownTicks--;

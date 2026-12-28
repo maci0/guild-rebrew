@@ -6,7 +6,7 @@
     "reason": "Blits the textures named at form offsets 0x1ac and 0x1ec back onto the book page surface and then clears both names, as part of closing a book."
   },
   {
-    "functions": ["d2_RestoreHudAfterPause"],
+    "functions": ["opt_ReleaseOptionBackground"],
     "verdict": "part-of",
     "machine": "ui-d2-pause-options-menu",
     "reason": "Fades to black and waits for the fade; on a pending game exit it clears the screen and sets d2_SceneOverlayModalCount to 6 (3 in GOLDDETL), otherwise it restores the dirty rectangle, HUD and panels and fades back in."
@@ -605,7 +605,7 @@
     "reason": "Debug window that rewrites, every frame, each town's active market stock slots with base, price factor, price, credit value and four stock statistics, until a right click."
   },
   {
-    "functions": ["d2_ShowLoadGameMenu"],
+    "functions": ["opt_LoadGame"],
     "verdict": "part-of",
     "machine": "ui-main-menu",
     "reason": "Load game list (form menu\\loadgame_new) of up to 16 saves; a left click on a save (confirmed first while in the world HUD) stores its Gamedata\\Saves path in ls_NetworkSavePath, sets gm_ClientModeFlags to 10 and returns 1."
@@ -669,7 +669,7 @@
     "reason": "Network load submenu (form Menu_CHOOSENETWORK): the host button loads the network save header, the join button opens the server browser in load mode, and either returns 1 when it succeeds."
   },
   {
-    "functions": ["d2_ShowNetworkLoadGame"],
+    "functions": ["opt_SaveGameNetwork"],
     "verdict": "part-of",
     "machine": "ui-d2-pause-options-menu",
     "reason": "Network save slot list (form menu\\loadgame_new, gamedata\\network): a click on slots 2 to 15 edits the save name, asks before overwriting an existing file, and sends system message 0xf with slot and name when saving is allowed; always returns 0."
@@ -687,7 +687,7 @@
     "reason": "Office application at the town hall: refuses below rank 2, goes straight to the application dialog when the player already applies, otherwise lists up to six available offices (redrawn when the number changes) and opens d2_RunAmtsbewerbungDialog for the chosen one."
   },
   {
-    "functions": ["d2_ShowOptionsMenu"],
+    "functions": ["opt_MenuOptions"],
     "verdict": "part-of",
     "machine": "ui-main-menu",
     "reason": "Options submenu (form menu\\options) with three radio buttons that hide it and open the game, graphics or sound options; closes on right click or Escape. No caller is in the source."

@@ -334,7 +334,7 @@
       "to": "world-hud",
       "event": "step",
       "calls": [
-        "ls_LoadSavePreview",
+        "opt_LoadScreenshot",
         "ls_SaveGame",
         "cm_RequestSysMessage",
         "d2_ToggleActionPopupBar",

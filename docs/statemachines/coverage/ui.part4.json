@@ -60,7 +60,7 @@
     "reason": "Only calls d2_RunGraveyardPickerDialog(0, p, g_14b5730, 0, 0) and sv_ZoomOut, two lines without loop, branch or state of its own."
   },
   {
-    "functions": ["d2_RunLoadNetworkGameDialog"],
+    "functions": ["opt_LoadGameNetwork"],
     "verdict": "machine",
     "machine": "ui-d2-load-network-game-dialog"
   },
@@ -143,7 +143,7 @@
     "machine": "ui-d2-parent-profession-selection"
   },
   {
-    "functions": ["d2_RunPauseOptionsMenu"],
+    "functions": ["opt_InGameOptions"],
     "verdict": "machine",
     "machine": "ui-d2-pause-options-menu"
   },
@@ -275,7 +275,7 @@
     "machine": "ui-d2-sabotage-dialog"
   },
   {
-    "functions": ["d2_RunSaveGameDialog"],
+    "functions": ["opt_SaveGame"],
     "verdict": "machine",
     "machine": "ui-d2-save-game-dialog"
   },

@@ -4,7 +4,7 @@ Generated. Do not edit.
 
 [Atlas](../../README.md) · [Coverage](../../coverage.md)
 
-441 machines, 2235 states, 4525 transitions. 1102 of 1102 functions ruled on.
+441 machines, 2235 states, 4525 transitions. 1087 of 1087 functions ruled on.
 
 ## Hierarchy
 
@@ -695,7 +695,7 @@ Generated. Do not edit.
 | [Office list row status icons](ui-d2-office-list-dialog-row-status.md) | dispatcher | 4 | 7 | 6 | native | For each listed person the rebuild picks the fourth status icon (row field +0x28, drawn in the lower right corner of the portrait tile): icon 0x6cb when the local player has a running action 0x45, HE_ERPRESSUNG (blackmail), against the person, otherwise one of four icons by sim_GetPlayerHealth thresholds. |
 | [Office overview target picker](ui-d2-target-picker.md) | sequence | 3 | 6 | 9 | source | Modal overview of nine office buildings (form special\amt1) for picking a person as the target of an action. A picture button opens that building's office list, the text button the tabbed list of all persons. The picker closes once a sub dialog returned a target, unless a callback or query flag 4 keeps it open. |
 | [Office, title and council screens](map-ui-office.md) | dispatcher | 2 | 5 | 8 | native | Office, title and council screens: the 4 machines of this part of the game and what activates them. The player uses an office or takes part in a session, and the matching machine takes over. |
-| [Options menu fade transition](ui-d2-town-view-fade.md) | sequence | 3 | 5 | 5 | source | Screen transition between the 3D world HUD and the in-game options menu (called only by d2_RunPauseOptionsMenu and d2_ShowGameOptions). Each direction creates a full screen BLACK overlay sprite, runs frames until its fade is done (flag 4), swaps the screen content, then starts the opposite fade. |
+| [Options menu fade transition](ui-d2-town-view-fade.md) | sequence | 3 | 5 | 5 | source | Screen transition between the 3D world HUD and the in-game options menu (called only by opt_InGameOptions and opt_GameOptions). Each direction creates a full screen BLACK overlay sprite, runs frames until its fade is done (flag 4), swaps the screen content, then starts the opposite fade. |
 | [Orders and intrigue dialogs](map-ui-intrigue.md) | dispatcher | 2 | 13 | 24 | native | Orders and intrigue dialogs: the 12 machines of this part of the game and what activates them. The player opens an order against or for another person, and the matching machine takes over. |
 | [Own Beweise sichten dialog](ui-d2-own-beweise-sichten-dialog.md) | sequence | 3 | 4 | 8 | source | Modal list of the Beweise (evidence) the local player holds, one card per accused person. Pressing a card opens the evidence details for that person. A right click closes the dialog. |
 | [Paintbox plot brush](ui-d2-plot-brush.md) | dispatcher | 4 | 5 | 9 | source | Draws one point into a paintbox window, a window with its own pixel surface used for charts. The global d2_PlotRadius selects the brush: a single pixel, a plus of 5 pixels or a diamond of 13 pixels. |

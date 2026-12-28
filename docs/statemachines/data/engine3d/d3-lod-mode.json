@@ -16,7 +16,7 @@
       "basis": "source"
     },
     {
-      "function": "d3_ApplyGraphicsOptions",
+      "function": "opt_SetGfxOptions",
       "module": "GOLDTL",
       "va": "0x005e22a0",
       "status": "RELOC",
@@ -69,7 +69,7 @@
     },
     {
       "id": "options",
-      "label": "d3_ApplyGraphicsOptions",
+      "label": "opt_SetGfxOptions",
       "doc": "The graphics options are applied with the player's model detail choice."
     }
   ],
@@ -148,7 +148,7 @@
         "d3_ReloadSceneResources"
       ],
       "doc": "The player chose the low model detail option. On a change the world scene reloads its models.",
-      "src": "d3_ApplyGraphicsOptions:33"
+      "src": "opt_SetGfxOptions:33"
     },
     {
       "from": "*",
@@ -164,7 +164,7 @@
         "d3_ReloadSceneResources"
       ],
       "doc": "The player chose the high model detail option. On a change the world scene reloads its models.",
-      "src": "d3_ApplyGraphicsOptions:36"
+      "src": "opt_SetGfxOptions:36"
     },
     {
       "from": "*",
@@ -179,7 +179,7 @@
         "d3_ReloadSceneResources"
       ],
       "doc": "Any other option value leaves the local default 0, which is stored like the others.",
-      "src": "d3_ApplyGraphicsOptions:38"
+      "src": "opt_SetGfxOptions:38"
     }
   ],
   "notes": [

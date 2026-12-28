@@ -148,7 +148,7 @@ through `IDirect3DDevice8`.
 | `d2_RenderAndPresentFrame` | Gold flushes dirty rectangles and locks the screen surface; T&L renders everything and presents |
 | `d2_RestoreHudPanels` | Gold redraws the theme, copies surfaces and fades; T&L clears, recentres the view and places the top bar |
 | `d2_SetBackdropResource` | Gold draws the resource to both surfaces; T&L stores the resource and counts the reference |
-| `d3_ApplyGraphicsOptions` | Gold changes the shadow texture size itself; T&L passes it on and sets the gamma ramp |
+| `opt_SetGfxOptions` | Gold changes the shadow texture size itself; T&L passes it on and sets the gamma ramp |
 | `d3_CloseBookPagerDialog` | T&L first restores the page textures in the materials of the book |
 | `d3_DestroySnowEffect` | Gold then renews colour keys, floor tiles and floor mipmaps |
 | `d3_InflateObjectTree` | empty in T&L |

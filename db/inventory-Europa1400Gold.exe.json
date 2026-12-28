@@ -19207,7 +19207,7 @@
   {
     "va": 5007264,
     "size": 22,
-    "name": "fcn.004c67a0"
+    "name": "cm_ChkSetAmt"
   },
   {
     "va": 5007296,
@@ -19217,7 +19217,7 @@
   {
     "va": 5007472,
     "size": 333,
-    "name": "fcn.004c6870",
+    "name": "cm_ChkHandleStammtisch",
     "extent_history": [
       {
         "old_size": 336,
@@ -19236,7 +19236,7 @@
   {
     "va": 5007904,
     "size": 48,
-    "name": "fcn.004c6a20"
+    "name": "cm_ExNone"
   },
   {
     "va": 5007952,
@@ -19606,7 +19606,7 @@
   {
     "va": 5018704,
     "size": 197,
-    "name": "fcn.004c9450",
+    "name": "cm_ExKillObjekt",
     "extent_history": [
       {
         "old_size": 208,
@@ -19776,7 +19776,7 @@
   {
     "va": 5026048,
     "size": 272,
-    "name": "fcn.004cb100"
+    "name": "cm_ExGebDestroy"
   },
   {
     "va": 5026320,
@@ -19848,7 +19848,7 @@
   {
     "va": 5027984,
     "size": 53,
-    "name": "fcn.004cb890",
+    "name": "cm_ExAmtsbewerbung",
     "extent_history": [
       {
         "old_size": null,
@@ -20053,7 +20053,7 @@
   {
     "va": 5032608,
     "size": 112,
-    "name": "fcn.004ccaa0"
+    "name": "cm_ExChangePlayerAp"
   },
   {
     "va": 5032720,
@@ -20063,7 +20063,7 @@
   {
     "va": 5032912,
     "size": 80,
-    "name": "fcn.004ccbd0"
+    "name": "cm_ExSwapAemter"
   },
   {
     "va": 5032992,
@@ -38872,17 +38872,17 @@
   {
     "va": 6108416,
     "size": 256,
-    "name": "fcn.005d3500"
+    "name": "opt_GetFiles"
   },
   {
     "va": 6108672,
     "size": 849,
-    "name": "fcn.005d3600"
+    "name": "opt_OpenFileSelector"
   },
   {
     "va": 6109536,
     "size": 481,
-    "name": "fcn.005d3960",
+    "name": "opt_MessageBox",
     "extent_history": [
       {
         "old_size": 496,
@@ -38910,32 +38910,32 @@
   {
     "va": 6110208,
     "size": 1477,
-    "name": "fcn.005d3c00"
+    "name": "opt_CreateSlotList"
   },
   {
     "va": 6111696,
     "size": 558,
-    "name": "fcn.005d41d0"
+    "name": "opt_LoadGame"
   },
   {
     "va": 6112256,
     "size": 520,
-    "name": "fcn.005d4400"
+    "name": "opt_LoadGameNetwork"
   },
   {
     "va": 6112784,
     "size": 261,
-    "name": "fcn.005d4610"
+    "name": "opt_EnterSaveGameName"
   },
   {
     "va": 6113056,
     "size": 839,
-    "name": "fcn.005d4720"
+    "name": "opt_SaveGame"
   },
   {
     "va": 6113904,
     "size": 836,
-    "name": "fcn.005d4a70"
+    "name": "opt_SaveGameNetwork"
   },
   {
     "va": 6114752,
@@ -38950,32 +38950,32 @@
   {
     "va": 6118800,
     "size": 588,
-    "name": "fcn.005d5d90"
+    "name": "opt_SetGfxOptions"
   },
   {
     "va": 6119392,
     "size": 125,
-    "name": "fcn.005d5fe0"
+    "name": "opt_SetGameOptions"
   },
   {
     "va": 6119520,
     "size": 184,
-    "name": "fcn.005d6060"
+    "name": "opt_SetSfxOptions"
   },
   {
     "va": 6119712,
     "size": 1454,
-    "name": "fcn.005d6120"
+    "name": "opt_GfxOptions"
   },
   {
     "va": 6121168,
     "size": 974,
-    "name": "fcn.005d66d0"
+    "name": "opt_SfxOptions"
   },
   {
     "va": 6122144,
     "size": 1514,
-    "name": "fcn.005d6aa0"
+    "name": "opt_GameOptions"
   },
   {
     "va": 6123664,
@@ -38985,12 +38985,12 @@
   {
     "va": 6123760,
     "size": 211,
-    "name": "fcn.005d70f0"
+    "name": "opt_CreateOptionBackground"
   },
   {
     "va": 6123984,
     "size": 216,
-    "name": "fcn.005d71d0",
+    "name": "opt_ReleaseOptionBackground",
     "extent_history": [
       {
         "old_size": 224,
@@ -39004,12 +39004,12 @@
   {
     "va": 6124208,
     "size": 448,
-    "name": "ls_CaptureSavePreview"
+    "name": "opt_CreateScreenshot"
   },
   {
     "va": 6124656,
     "size": 182,
-    "name": "fcn.005d7470"
+    "name": "opt_LoadScreenshot"
   },
   {
     "va": 6124848,
@@ -39019,17 +39019,17 @@
   {
     "va": 6124928,
     "size": 256,
-    "name": "fcn.005d7580"
+    "name": "opt_MakeQuicksave"
   },
   {
     "va": 6125184,
     "size": 567,
-    "name": "fcn.005d7680"
+    "name": "opt_MakeNetworkSave"
   },
   {
     "va": 6125760,
     "size": 1061,
-    "name": "fcn.005d78c0"
+    "name": "opt_InGameOptions"
   },
   {
     "va": 6126832,

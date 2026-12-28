@@ -194,7 +194,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `call` | ls_SaveGame(name, title, flags) | A save is requested by the save dialog, the autosave, the quicksave, main_LoadCitySelectionScene or ls_SaveNetworkGame. |
+| `call` | ls_SaveGame(name, title, flags) | A save is requested by the save dialog, the autosave, the quicksave, main_LoadCitySelectionScene or opt_MakeNetworkSave. |
 | `step` | Next block | The next writer function runs. |
 
 ## Variables
@@ -203,7 +203,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `open_ok` | input | bool | 1 |  | vfs_Tfopen(name, "wb") returned a stream. |
 | `ok` | input | bool | 1 |  | The writer called in the current step returned non zero. |
-| `flags` | input | int | 1 | 0..7 | Third argument, also written into the header. Mask 2 selects the short save. Callers pass 1 (save dialog, autosave, quicksave), 2 (city start file .CTY or .NET from main_LoadCitySelectionScene), and ls_SaveNetworkGame passes 6 for the .SRV file and 5 for the .SAV file. |
+| `flags` | input | int | 1 | 0..7 | Third argument, also written into the header. Mask 2 selects the short save. Callers pass 1 (save dialog, autosave, quicksave), 2 (city start file .CTY or .NET from main_LoadCitySelectionScene), and opt_MakeNetworkSave passes 6 for the .SRV file and 5 for the .SAV file. |
 | `ret` | output | int | 0 | 0 = failed, 1 = saved | Return value. |
 
 ## Sources

@@ -596,7 +596,7 @@ int d2_ShowChooseProfessionDialog(int flags);
 int d2_RunParentProfessionSelection(void);
 int d2_RunChoosePlayerDialog(int flags, int is_mission);
 
-int vfs_ListFilesByExtension(char*, char*, CITY_MAP_FILE_SLOT*);
+int opt_GetFiles(char*, char*, CITY_MAP_FILE_SLOT*);
 int txt_FindEntryIndex(char*);
 
 void d2_LoadingScreenTimerCallback(void);
@@ -747,7 +747,7 @@ void d2_LoadCityMapImage(void);
 void d2_InitDefaultBookmarks(void);
 void d3_RebuildWorldScene(void);
 void d3_RebuildSceneQuadtree(void);
-void gm_ApplyGameSettings(void);
+void opt_SetGameOptions(void);
 int gm_FindRecordById(int);
 void init_LoadObjektScene(int);
 void init_LoadGebaeudeScene(int);
@@ -1417,14 +1417,14 @@ int main_CreateGameWindowAndDevice(int mode)
 			else {
 				ctr_Init(main_GameWindow, *(int*) app_RuntimeRecords.main_AppInstance, 6);
 			}
-			gm_ApplyGameSettings();
+			opt_SetGameOptions();
 			d3_SetTextureRootPath((int) "textures/");
 			strcpy(d3_AnimDir, "animations/");
 			d3_InitObjectDir((int) "objects/");
 			strcpy(d3_GroupsPath, "groups/");
 			strcpy(evt_Path, "scripts/");
 			sprintf(d2_FormsPath, "forms\\");
-			d3_ApplyGraphicsOptions();
+			opt_SetGfxOptions();
 			sprintf(text, "gilde_add_on_%s.gfx", main_IniLanguage);
 			if (d2_Open((int) main_GameWindow, main_ScreenWidth, main_ScreenHeight, main_GamePath, text)) {
 				d2_PathTables.d2_MainHwnd = (int) main_GameWindow;
@@ -1556,14 +1556,14 @@ int main_CreateGameWindowAndDevice(int topmost)
 	else {
 		ctr_Init((HWND) main_GameWindow, (*(int*) (&app_RuntimeRecords.main_AppInstance)), 6);
 	}
-	gm_ApplyGameSettings();
+	opt_SetGameOptions();
 	d3_SetTextureRootPath((int) "textures/");
 	strcpy(d3_AnimDir, "animations/");
 	d3_SetObjectBasePath((int) "objects/");
 	strcpy(d3_GroupsPath, "groups/");
 	strcpy(evt_Path, "scripts/");
 	sprintf(d2_FormsPath, "forms\\");
-	d3_ApplyGraphicsOptions();
+	opt_SetGfxOptions();
 	sprintf(text, "gilde_add_on_%s.gfx", main_IniLanguage);
 	if (!d2_Open((int) main_GameWindow, main_ScreenWidth, main_ScreenHeight, main_GamePath, text)) {
 		return 0;
@@ -1655,7 +1655,7 @@ int main_OpenEngine(void)
 		sprintf(path, "%smsx\\", main_GamePath);
 		msx_SetRootPath(path);
 	}
-	msx_ApplyAudioSettings();
+	opt_SetSfxOptions();
 	main_InitFrameRateTimer();
 	d3_ResetSceneContextIndices();
 	ch_Open();
@@ -1730,7 +1730,7 @@ int main_OpenEngine(void)
 	ecmd_sfx_Open();
 	d3e_EventHandlerResolver = (int) evt_DefaultGetHandlerFunc;
 	d3_AnimCacheBudget = 0x400000;
-	gm_ApplyGameSettings();
+	opt_SetGameOptions();
 	main_PumpWindowMessages();
 	return 1;
 }
@@ -1812,7 +1812,7 @@ int main_OpenEngine(void)
 		sprintf(path, "%smsx\\", main_GamePath);
 		msx_SetRootPath(path);
 	}
-	msx_ApplyAudioSettings();
+	opt_SetSfxOptions();
 	main_InitFrameProfile();
 	d3_ResetSceneContextIndices();
 	ch_Open();
@@ -1887,7 +1887,7 @@ int main_OpenEngine(void)
 	ecmd_sfx_Open();
 	d3e_EventHandlerResolver = (int) evt_DefaultGetHandlerFunc;
 	(*(int*) &d3_AnimCacheBudget) = 0x400000;
-	gm_ApplyGameSettings();
+	opt_SetGameOptions();
 	main_PumpWindowMessages();
 	return 1;
 }
@@ -2131,7 +2131,7 @@ int ls_LoadNetworkSaveHeader(void)
 	unsigned int stringIndex;
 	char copiedCharacter;
 
-	if (d2_RunLoadNetworkGameDialog()) {
+	if (opt_LoadGameNetwork()) {
 		sprintf(networkSavePath, "gamedata/network/%s.SAV", io_SaveRegistry.ls_NetworkSavePath);
 		saveStream = vfs_Tfopen(networkSavePath, "rb", vfs_RootDir);
 		if (saveStream != 0) {
@@ -2856,7 +2856,7 @@ void main_Menue(void)
 			}
 			else if (d2_CurrentElementId == menu_button_ids[1]) {
 				d2_SetSlotVisibility(menu_window_id, 0);
-				if (d2_OpenFileSelector(
+				if (opt_OpenFileSelector(
 						0x24087,
 						1,
 						(int) "$Z$[Load INI$]",
@@ -2872,7 +2872,7 @@ void main_Menue(void)
 			}
 			else if (d2_CurrentElementId == menu_button_ids[4]) {
 				d2_SetSlotVisibility(menu_window_id, 0);
-				if (d2_OpenFileSelector(
+				if (opt_OpenFileSelector(
 						0x24087,
 						1,
 						(int) "$Z$[Load INI$]",
@@ -2888,7 +2888,7 @@ void main_Menue(void)
 			}
 			else if (d2_CurrentElementId == menu_button_ids[6]) {
 				d2_SetSlotVisibility(menu_window_id, 0);
-				if (d2_ShowLoadGameMenu()) {
+				if (opt_LoadGame()) {
 					d2_DialogCloseRequested = 1;
 				}
 				d2_SetSlotVisibility(menu_window_id, 1);
@@ -2905,7 +2905,7 @@ void main_Menue(void)
 			}
 			else if (d2_CurrentElementId == menu_button_ids[8]) {
 				d2_SetSlotVisibility(menu_window_id, 0);
-				d2_ShowGraphicsOptions();
+				opt_GfxOptions();
 				d2_SetSlotVisibility(menu_window_id, 1);
 				restore_backdrop = 1;
 				if (main_PendingGfxApply != 0) {
@@ -2914,12 +2914,12 @@ void main_Menue(void)
 			}
 			else if (d2_CurrentElementId == menu_button_ids[0]) {
 				d2_SetSlotVisibility(menu_window_id, 0);
-				d2_ShowSoundOptions();
+				opt_SfxOptions();
 				d2_SetSlotVisibility(menu_window_id, 1);
 			}
 			else if (d2_CurrentElementId == menu_button_ids[7]) {
 				d2_SetSlotVisibility(menu_window_id, 0);
-				d2_ShowGameOptions();
+				opt_GameOptions();
 				d2_SetSlotVisibility(menu_window_id, 1);
 			}
 			else if (d2_CurrentElementId == menu_button_ids[5]) {
@@ -3214,7 +3214,7 @@ void main_Menue(void)
 			}
 			else if (d2_CurrentElementId == menu_button_ids[MENU_BUTTON_CREATE_SINGLE_SAVE]) {
 				d2_SetSlotVisibility(menu_window_id, 0);
-				if (d2_OpenFileSelector(
+				if (opt_OpenFileSelector(
 						0x24087,
 						1,
 						(int) "$Z$[Load INI$]",
@@ -3230,7 +3230,7 @@ void main_Menue(void)
 			}
 			else if (d2_CurrentElementId == menu_button_ids[MENU_BUTTON_CREATE_NETWORK_SAVE]) {
 				d2_SetSlotVisibility(menu_window_id, 0);
-				if (d2_OpenFileSelector(
+				if (opt_OpenFileSelector(
 						0x24087,
 						1,
 						(int) "$Z$[Load INI$]",
@@ -3246,7 +3246,7 @@ void main_Menue(void)
 			}
 			else if (d2_CurrentElementId == menu_button_ids[MENU_BUTTON_LOAD_GAME]) {
 				d2_SetSlotVisibility(menu_window_id, 0);
-				if (d2_ShowLoadGameMenu()) {
+				if (opt_LoadGame()) {
 					d2_DialogCloseRequested = 1;
 				}
 				d2_SetSlotVisibility(menu_window_id, 1);
@@ -3263,7 +3263,7 @@ void main_Menue(void)
 			}
 			else if (d2_CurrentElementId == menu_button_ids[MENU_BUTTON_GRAPHICS_OPTIONS]) {
 				d2_SetSlotVisibility(menu_window_id, 0);
-				d2_ShowGraphicsOptions();
+				opt_GfxOptions();
 				d2_SetSlotVisibility(menu_window_id, 1);
 				restore_backdrop = 1;
 				if (main_PendingGfxApply != 0) {
@@ -3272,12 +3272,12 @@ void main_Menue(void)
 			}
 			else if (d2_CurrentElementId == menu_button_ids[MENU_BUTTON_SOUND_OPTIONS]) {
 				d2_SetSlotVisibility(menu_window_id, 0);
-				d2_ShowSoundOptions();
+				opt_SfxOptions();
 				d2_SetSlotVisibility(menu_window_id, 1);
 			}
 			else if (d2_CurrentElementId == menu_button_ids[MENU_BUTTON_GAME_OPTIONS]) {
 				d2_SetSlotVisibility(menu_window_id, 0);
-				d2_ShowGameOptions();
+				opt_GameOptions();
 				d2_SetSlotVisibility(menu_window_id, 1);
 			}
 			else if (d2_CurrentElementId == menu_button_ids[MENU_BUTTON_QUIT]) {
@@ -5760,10 +5760,10 @@ int d2_RunChooseCityDialog(int unused, int network)
 	d3_SetObjectAngle(d3_ActiveCamera, (float*) (d3_ActiveCamera + 0x90));
 	d3_SetLightSet(0, 0, 1.0f, 0);
 	if (network == 0) {
-		count = vfs_ListFilesByExtension(main_CitiesDataPath, ".CTY", names);
+		count = opt_GetFiles(main_CitiesDataPath, ".CTY", names);
 	}
 	else {
-		count = vfs_ListFilesByExtension(main_CitiesDataPath, ".NET", names);
+		count = opt_GetFiles(main_CitiesDataPath, ".NET", names);
 	}
 	for (i = 0; i < count; i++) {
 		h = (int) vfs_Tfopen(names[i].path, "rb", vfs_RootDir);
@@ -5982,10 +5982,10 @@ int d2_RunChooseCityDialog(int unused, int network)
 	d3_SetObjectAngle(d3_ActiveCamera, (float*) (d3_ActiveCamera + 0x90));
 	d3_SetLightSet(0, 0, 1.0f, 0);
 	if (network == 0) {
-		count = vfs_ListFilesByExtension(main_CitiesDataPath, (char*) ((int) ".CTY"), names);
+		count = opt_GetFiles(main_CitiesDataPath, (char*) ((int) ".CTY"), names);
 	}
 	else {
-		count = vfs_ListFilesByExtension(main_CitiesDataPath, (char*) ((int) ".NET"), names);
+		count = opt_GetFiles(main_CitiesDataPath, (char*) ((int) ".NET"), names);
 	}
 	for (i = 0; i < count; i++) {
 		h = (int) vfs_Tfopen(names[i].path, "rb", vfs_RootDir);
@@ -9168,7 +9168,7 @@ void main_RunGameLoop(int skipBuildingInit)
 		d3_RebuildSceneQuadtree();
 		d2_InitDefaultBookmarks();
 	}
-	gm_ApplyGameSettings();
+	opt_SetGameOptions();
 	d3_SetViewVolume(
 		(d3_ViewportRight_2 - d3_ViewportLeft_2),
 		(d3_ViewportBottom_2 - d3_ViewportTop_2),
@@ -9332,7 +9332,7 @@ void main_RunGameLoop(int skipBuildingInit)
 					fclose(fp);
 				}
 				sprintf(name, "%s/standard.scr", main_CitiesDataPath);
-				ls_LoadSavePreview(name);
+				opt_LoadScreenshot(name);
 				ls_SaveGame("Gamedata\\Saves\\Autosave.SAV", "Autosave", 1);
 			}
 			else {

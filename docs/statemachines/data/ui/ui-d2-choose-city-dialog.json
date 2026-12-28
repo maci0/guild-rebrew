@@ -172,7 +172,7 @@
       "calls": [
         "d3_ClearSceneObjectCache",
         "d2_ClearStatusTextSlots",
-        "vfs_ListFilesByExtension",
+        "opt_GetFiles",
         "ls_LoadHeader",
         "d3_SpawnCityMapMarker",
         "RegisterStatusText"

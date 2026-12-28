@@ -233,7 +233,7 @@
     {
       "from": "header",
       "to": "globals",
-      "doc": "The host's save carries header flag mask 2 and is not from a newer version, so its content is read. What mask 2 stands for is not established here; ls_SaveNetworkGame sets it in the .SRV copy (flags 6) and not in the .SAV copy (flags 5).",
+      "doc": "The host's save carries header flag mask 2 and is not from a newer version, so its content is read. What mask 2 stands for is not established here; opt_MakeNetworkSave sets it in the .SRV copy (flags 6) and not in the .SAV copy (flags 5).",
       "src": "ls_WaitAndLoadNetSave:27"
     },
     {

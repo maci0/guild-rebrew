@@ -12920,7 +12920,7 @@
   {
     "va": 4934432,
     "size": 22,
-    "name": "fcn.004b4b20"
+    "name": "cm_ChkSetAmt"
   },
   {
     "va": 4934464,
@@ -12930,7 +12930,7 @@
   {
     "va": 4934640,
     "size": 336,
-    "name": "fcn.004b4bf0"
+    "name": "cm_ChkHandleStammtisch"
   },
   {
     "va": 4934976,
@@ -12940,7 +12940,7 @@
   {
     "va": 4935072,
     "size": 48,
-    "name": "fcn.004b4da0"
+    "name": "cm_ExNone"
   },
   {
     "va": 4935120,
@@ -13175,7 +13175,7 @@
   {
     "va": 4945872,
     "size": 197,
-    "name": "fcn.004b77d0"
+    "name": "cm_ExKillObjekt"
   },
   {
     "va": 4946080,
@@ -13255,7 +13255,7 @@
   {
     "va": 4953200,
     "size": 265,
-    "name": "fcn.004b9470"
+    "name": "cm_ExGebDestroy"
   },
   {
     "va": 4953472,
@@ -13300,7 +13300,7 @@
   {
     "va": 4955120,
     "size": 53,
-    "name": "fcn.004b9bf0"
+    "name": "cm_ExAmtsbewerbung"
   },
   {
     "va": 4955184,
@@ -13466,7 +13466,7 @@
   {
     "va": 4959744,
     "size": 101,
-    "name": "fcn.004bae00"
+    "name": "cm_ExChangePlayerAp"
   },
   {
     "va": 4959856,
@@ -13476,7 +13476,7 @@
   {
     "va": 4960048,
     "size": 80,
-    "name": "fcn.004baf30"
+    "name": "cm_ExSwapAemter"
   },
   {
     "va": 4960128,
@@ -26808,17 +26808,17 @@
   {
     "va": 6033360,
     "size": 256,
-    "name": "fcn.005c0fd0"
+    "name": "opt_GetFiles"
   },
   {
     "va": 6033616,
     "size": 825,
-    "name": "fcn.005c10d0"
+    "name": "opt_OpenFileSelector"
   },
   {
     "va": 6034448,
     "size": 478,
-    "name": "fcn.005c1410",
+    "name": "opt_MessageBox",
     "extent_history": [
       {
         "old_size": 528,
@@ -26837,7 +26837,7 @@
   {
     "va": 6035104,
     "size": 1462,
-    "name": "fcn.005c16a0",
+    "name": "opt_CreateSlotList",
     "extent_history": [
       {
         "old_size": 1472,
@@ -26851,27 +26851,27 @@
   {
     "va": 6036576,
     "size": 551,
-    "name": "fcn.005c1c60"
+    "name": "opt_LoadGame"
   },
   {
     "va": 6037136,
     "size": 513,
-    "name": "fcn.005c1e90"
+    "name": "opt_LoadGameNetwork"
   },
   {
     "va": 6037664,
     "size": 259,
-    "name": "fcn.005c20a0"
+    "name": "opt_EnterSaveGameName"
   },
   {
     "va": 6037936,
     "size": 823,
-    "name": "fcn.005c21b0"
+    "name": "opt_SaveGame"
   },
   {
     "va": 6038768,
     "size": 820,
-    "name": "fcn.005c24f0"
+    "name": "opt_SaveGameNetwork"
   },
   {
     "va": 6039600,
@@ -26886,17 +26886,17 @@
   {
     "va": 6043648,
     "size": 621,
-    "name": "fcn.005c3800"
+    "name": "opt_SetGfxOptions"
   },
   {
     "va": 6044272,
     "size": 125,
-    "name": "fcn.005c3a70"
+    "name": "opt_SetGameOptions"
   },
   {
     "va": 6044400,
     "size": 184,
-    "name": "fcn.005c3af0"
+    "name": "opt_SetSfxOptions"
   },
   {
     "va": 6044592,
@@ -26906,17 +26906,17 @@
   {
     "va": 6045872,
     "size": 1517,
-    "name": "fcn.005c40b0"
+    "name": "opt_GfxOptions"
   },
   {
     "va": 6047392,
     "size": 974,
-    "name": "fcn.005c46a0"
+    "name": "opt_SfxOptions"
   },
   {
     "va": 6048368,
     "size": 1514,
-    "name": "fcn.005c4a70"
+    "name": "opt_GameOptions"
   },
   {
     "va": 6049888,
@@ -26926,22 +26926,22 @@
   {
     "va": 6049984,
     "size": 203,
-    "name": "fcn.005c50c0"
+    "name": "opt_CreateOptionBackground"
   },
   {
     "va": 6050192,
     "size": 210,
-    "name": "fcn.005c5190"
+    "name": "opt_ReleaseOptionBackground"
   },
   {
     "va": 6050416,
     "size": 316,
-    "name": "fcn.005c5270"
+    "name": "opt_CreateScreenshot"
   },
   {
     "va": 6050736,
     "size": 182,
-    "name": "fcn.005c53b0"
+    "name": "opt_LoadScreenshot"
   },
   {
     "va": 6050928,
@@ -26951,17 +26951,17 @@
   {
     "va": 6051008,
     "size": 256,
-    "name": "fcn.005c54c0"
+    "name": "opt_MakeQuicksave"
   },
   {
     "va": 6051264,
     "size": 567,
-    "name": "fcn.005c55c0"
+    "name": "opt_MakeNetworkSave"
   },
   {
     "va": 6051840,
     "size": 1061,
-    "name": "fcn.005c5800"
+    "name": "opt_InGameOptions"
   },
   {
     "va": 6052912,

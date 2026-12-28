@@ -96,13 +96,13 @@
       "id": "c44",
       "label": "0x44 cmdt_ASSIGN_OFFICE",
       "value": "0x44",
-      "doc": "Puts a character into an Amt (public office). Client handler: cm_ExAssignOffice. Server handler: cm_ExAssignOffice. Group check: cm_ValidateOfficeCandidateCmd (client), cm_ChkOfficeCandidate (server)."
+      "doc": "Puts a character into an Amt (public office). Client handler: cm_ExAmtsbewerbung. Server handler: cm_ExAmtsbewerbung. Group check: cm_ValidateOfficeCandidateCmd (client), cm_ChkOfficeCandidate (server)."
     },
     {
       "id": "c45",
       "label": "0x45 cmdt_EXECUTE_OFFICE",
       "value": "0x45",
-      "doc": "Uses the power of an office the character holds. Client handler: cm_ClientExExecuteOffice. Server handler: cm_ExExecuteOffice. Group check: cm_ValidateGeneric (client), cm_ValidateGeneric (server)."
+      "doc": "Uses the power of an office the character holds. Client handler: cm_ClientExExecuteOffice. Server handler: cm_ExExecuteOffice. Group check: cm_ChkSetAmt (client), cm_ChkSetAmt (server)."
     },
     {
       "id": "c46",
@@ -192,7 +192,7 @@
       "id": "c54",
       "label": "0x54 cmdt_JOIN_LEAVE_ELECTION",
       "value": "0x54",
-      "doc": "Enters or withdraws a candidate in an office election. Client handler: cm_ClientExJoinLeaveElection. Server handler: cm_ExJoinLeaveElection. Group check: cm_ChkJoinLeaveElection (client), cm_ChkJoinLeaveElection (server)."
+      "doc": "Enters or withdraws a candidate in an office election. Client handler: cm_ClientExJoinLeaveElection. Server handler: cm_ExJoinLeaveElection. Group check: cm_ChkHandleStammtisch (client), cm_ChkHandleStammtisch (server)."
     },
     {
       "id": "c55",
@@ -228,7 +228,7 @@
       "id": "c5a",
       "label": "0x5a cmdt_MODIFY_HEALTH",
       "value": "0x5a",
-      "doc": "Changes a character's action points (+0x194); the word Health in the name is wrong. Client handler: cm_ExModifyHealth. Server handler: cm_ExModifyHealth."
+      "doc": "Changes a character's action points (+0x194); the word Health in the name is wrong. Client handler: cm_ExChangePlayerAp. Server handler: cm_ExChangePlayerAp."
     },
     {
       "id": "c5b",
@@ -240,7 +240,7 @@
       "id": "c5c",
       "label": "0x5c cmdt_SIM_COMMAND",
       "value": "0x5c",
-      "doc": "Runs an office holder swap: the server calls amt_SwapOfficeHolders and the client amt_ExSwapAemter with the payload at +0x10 (meaning taken from those names). A failed swap returns 1. Client handler: cm_ExSimCommand. Server handler: cm_ExSimCommand."
+      "doc": "Runs an office holder swap: the server calls amt_SwapOfficeHolders and the client amt_ExSwapAemter with the payload at +0x10 (meaning taken from those names). A failed swap returns 1. Client handler: cm_ExSwapAemter. Server handler: cm_ExSwapAemter."
     },
     {
       "id": "c5d",
@@ -384,7 +384,7 @@
       "event": "exec-client",
       "guard": "cmd == 0x44",
       "calls": [
-        "cm_ExAssignOffice"
+        "cm_ExAmtsbewerbung"
       ],
       "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Puts a character into an Amt (public office).",
       "src": "0x0068aaf0"
@@ -395,9 +395,9 @@
       "event": "exec-server",
       "guard": "cmd == 0x44",
       "calls": [
-        "cm_ExAssignOffice"
+        "cm_ExAmtsbewerbung"
       ],
-      "doc": "The server first applies the command to its own copy of the world (cm_ExAssignOffice), filling in ids or random seeds where clients must agree, and relays it only if that worked. Puts a character into an Amt (public office).",
+      "doc": "The server first applies the command to its own copy of the world (cm_ExAmtsbewerbung), filling in ids or random seeds where clients must agree, and relays it only if that worked. Puts a character into an Amt (public office).",
       "src": "SERVER.cm_CommandDispatchTable:70"
     },
     {
@@ -1022,7 +1022,7 @@
       "event": "exec-client",
       "guard": "cmd == 0x5a",
       "calls": [
-        "cm_ExModifyHealth"
+        "cm_ExChangePlayerAp"
       ],
       "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Changes a character's action points (+0x194); the word Health in the name is wrong.",
       "src": "0x0068ab48"
@@ -1033,9 +1033,9 @@
       "event": "exec-server",
       "guard": "cmd == 0x5a",
       "calls": [
-        "cm_ExModifyHealth"
+        "cm_ExChangePlayerAp"
       ],
-      "doc": "The server first applies the command to its own copy of the world (cm_ExModifyHealth), filling in ids or random seeds where clients must agree, and relays it only if that worked. Changes a character's action points (+0x194); the word Health in the name is wrong.",
+      "doc": "The server first applies the command to its own copy of the world (cm_ExChangePlayerAp), filling in ids or random seeds where clients must agree, and relays it only if that worked. Changes a character's action points (+0x194); the word Health in the name is wrong.",
       "src": "SERVER.cm_CommandDispatchTable:92"
     },
     {
@@ -1080,7 +1080,7 @@
       "event": "exec-client",
       "guard": "cmd == 0x5c",
       "calls": [
-        "cm_ExSimCommand"
+        "cm_ExSwapAemter"
       ],
       "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Runs an office holder swap: the server calls amt_SwapOfficeHolders and the client amt_ExSwapAemter with the payload at +0x10 (meaning taken from those names). A failed swap returns 1.",
       "src": "0x0068ab50"
@@ -1091,9 +1091,9 @@
       "event": "exec-server",
       "guard": "cmd == 0x5c",
       "calls": [
-        "cm_ExSimCommand"
+        "cm_ExSwapAemter"
       ],
-      "doc": "The server first applies the command to its own copy of the world (cm_ExSimCommand), filling in ids or random seeds where clients must agree, and relays it only if that worked. Runs an office holder swap: the server calls amt_SwapOfficeHolders and the client amt_ExSwapAemter with the payload at +0x10 (meaning taken from those names). A failed swap returns 1.",
+      "doc": "The server first applies the command to its own copy of the world (cm_ExSwapAemter), filling in ids or random seeds where clients must agree, and relays it only if that worked. Runs an office holder swap: the server calls amt_SwapOfficeHolders and the client amt_ExSwapAemter with the payload at +0x10 (meaning taken from those names). A failed swap returns 1.",
       "src": "SERVER.cm_CommandDispatchTable:94"
     },
     {

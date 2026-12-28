@@ -331,7 +331,7 @@
     "reason": "Primary source of ui-d2-friedhof-gehilfen-dialog."
   },
   {
-    "functions": ["d2_ShowGameOptions"],
+    "functions": ["opt_GameOptions"],
     "verdict": "machine",
     "machine": "ui-d2-game-options",
     "reason": "Primary source of ui-d2-game-options."
@@ -343,7 +343,7 @@
     "reason": "Primary source of ui-d2-gesetz-dialog."
   },
   {
-    "functions": ["d2_ShowGraphicsOptions"],
+    "functions": ["opt_GfxOptions"],
     "verdict": "machine",
     "machine": "ui-d2-graphics-options",
     "reason": "Primary source of ui-d2-graphics-options."

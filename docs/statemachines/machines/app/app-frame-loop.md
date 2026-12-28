@@ -84,9 +84,9 @@ stateDiagram-v2
 | 8 | Poll mouse | step |  | Present | New mouse movement and button events were read from DirectInput for the next frame. |  | `ctr_GetMouse` `d2_UpdateViewportCenter` | `main_RunFrameLoop:377` |
 | 9 | Present | automatic | `modal == 0 && (flags & 0x80)` | Keys and HUD buttons | The frame is complete and is shown to the player. | `presented = 1` | `d3_PresentFrame` | `main_RunFrameLoop:384` |
 | 10 | Present | automatic |  | Keys and HUD buttons | Drawing was blocked or not requested, so the screen keeps its old picture. | `presented = 0` |  | `main_RunFrameLoop:383` |
-| 11 | Keys and HUD buttons | step |  | Round end and mission checks | Keyboard shortcuts and HUD button clicks were handled. | `hotkeys_ran = (flags & 0x2000) != 0 && (flags & 0x100000) == 0` | `d2_RunPauseOptionsMenu` `d2_UpdateQuickChatOverlay` `d2_RunChatConsole` `main_RunAdvanceGameDialog` `d2_PauseGameLoop` `main_HandleHotkeyAction` `main_ProcessGameHotkeys` | `main_RunFrameLoop:387` |
+| 11 | Keys and HUD buttons | step |  | Round end and mission checks | Keyboard shortcuts and HUD button clicks were handled. | `hotkeys_ran = (flags & 0x2000) != 0 && (flags & 0x100000) == 0` | `opt_InGameOptions` `d2_UpdateQuickChatOverlay` `d2_RunChatConsole` `main_RunAdvanceGameDialog` `d2_PauseGameLoop` `main_HandleHotkeyAction` `main_ProcessGameHotkeys` | `main_RunFrameLoop:387` |
 | 12 | Round end and mission checks | step |  | Pending saves | The frame counter went up and the checks for round end and mission end ran. |  | `tb_PauseFunction` `sv_MessageBoxMaster` `main_ExitToFrameHandler` `mis_MissionComplete` | `main_RunFrameLoop:502` |
-| 13 | Pending saves | step |  | Return result | Pending saves were written and the caller learns whether its loop goes on. | `modal = modal > 0 ? modal - 1 : 0` | `ls_SaveNetworkGame` `cm_SaveGameAndWait` | `main_RunFrameLoop:533` |
+| 13 | Pending saves | step |  | Return result | Pending saves were written and the caller learns whether its loop goes on. | `modal = modal > 0 ? modal - 1 : 0` | `opt_MakeNetworkSave` `cm_SaveGameAndWait` | `main_RunFrameLoop:533` |
 
 ## Events
 
@@ -118,7 +118,7 @@ stateDiagram-v2
 
 ## Sub-machines
 
-- [Deferred save requests in the frame loop](app-pending-save.md): Two save requests are parked until a frame runs without flag 0x200000 in main_LoopFlags. A nonempty title in cm_SaveRequestTitle with cm_SaveRequestSlot triggers ls_SaveNetworkGame; a positive main_FrameCountdownTicks triggers cm_SaveGameAndWait once per frame.
+- [Deferred save requests in the frame loop](app-pending-save.md): Two save requests are parked until a frame runs without flag 0x200000 in main_LoopFlags. A nonempty title in cm_SaveRequestTitle with cm_SaveRequestSlot triggers opt_MakeNetworkSave; a positive main_FrameCountdownTicks triggers cm_SaveGameAndWait once per frame.
 - [Frame handler stack and loop unwinding](app-frame-handler-stack.md): Every modal loop passes its own function address to main_RunFrameLoop. The addresses are kept on a stack (main_FrameHandlerStack, 8 bytes per level, depth main_FrameLoopDepth). d2_DialogCloseRequested holds the number of levels that must still unwind: while it is positive each frame call from the top handler pops one level and returns 0, so that loop ends.
 - [Frame loop key dispatch](app-frame-hotkeys.md): Routes io_LastKeyScancode (a DirectInput scan code) to its handler at the end of a frame. The keys are spread over main_RunFrameLoop, main_HandleHotkeyAction and main_ProcessGameHotkeys; several handlers can match in one frame, the machine shows them one at a time.
 - [Round end request flag](app-round-end-request.md): main_RoundEndRequested (0x774960) latches the end of the playable part of a round. The frame loop sets it when the clock reaches 23:00 offline, when the server announced the round end, or when the player ends the round with the End key or the HUD clock. While set, the world HUD loop is told to close. main_RunGameLoop clears it before the next world HUD loop.

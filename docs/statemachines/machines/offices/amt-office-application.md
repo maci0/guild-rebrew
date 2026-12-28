@@ -62,7 +62,7 @@ stateDiagram-v2
 | 4 | Pick seats | automatic | `twin_role` | No application | Neither seat of this office is open, so the character cannot apply. | `ret = -1`<br>returns `-1` |  | `amt_RequestBewerbung:56` |
 | 5 | Pick seats | automatic | `seat_a_open` | Command sent | The office has one seat and it is vacant and open, so the application is sent. | `alt_named = 0`<br>`primary_b = 0`<br>`ret = 1` | `cm_SendAssignOffice` | `amt_RequestBewerbung:67` |
 | 6 | Pick seats | automatic |  | No application | The seat is held, closed or already has 4 applicants, so the application is not sent. | `ret = -1`<br>returns `-1` |  | `amt_RequestBewerbung:56` |
-| 7 | Command sent | validate |  | Check on execution | The application command reaches execution. |  | `amt_ExecBewerbung` | `cm_ExAssignOffice:7` |
+| 7 | Command sent | validate |  | Check on execution | The application command reaches execution. |  | `amt_ExecBewerbung` | `cm_ExAmtsbewerbung:7` |
 | 8 | Check on execution | automatic | `!record_ok \|\| applied` | No application | The applicant vanished or applied elsewhere in the meantime, so the application is refused. | `reply = 2`<br>`seats_counted = 0` |  | `0x004e8008` |
 | 9 | Check on execution | automatic | `alt_named && seat_a_open && seat_b_open` | Applicant registered | With an alternate seat: both seats must share the role, the template id must equal the role and its two seat flag must be set. Primary: holder -1, status 3, count below 4. Alternate: holder -1 and count below 4, its status is not tested. Both counts are raised. | `applied = 1`<br>`seats_counted = 2`<br>`reply = 1` |  | `0x004e8125` |
 | 10 | Check on execution | automatic | `alt_named` | No application | An alternate seat was named but one of the two seats no longer passes its test, so the whole application is refused, with no fallback to the seat still open. | `reply = 2`<br>`seats_counted = 0` |  | `0x004e8038` |
@@ -76,7 +76,7 @@ stateDiagram-v2
 | Event | Label | Notes |
 | --- | --- | --- |
 | `apply` | amt_RequestBewerbung(character, role) | A player picks an office in the application dialog, or an AI character decides to apply. |
-| `validate` | cm_ExAssignOffice() | The assign office command is executed and checked on all machines. |
+| `validate` | cm_ExAmtsbewerbung() | The assign office command is executed and checked on all machines. |
 | `appointed` | Appointed to the applied role | The applicant wins the seat in the election. |
 | `dropped` | Released or daily synchronisation | The application ends without appointment: the applicant is released or the daily clean-up clears it. |
 
@@ -94,7 +94,7 @@ stateDiagram-v2
 | `primary_b` | internal | bool | 0 |  | The sent command's primary seat is the second seat of a two seat role, because only that seat was open when the client picked it. |
 | `ret` | output | int | 0 |  | Return value of amt_RequestBewerbung: -1 or the command handle (shown as 1). |
 | `seats_counted` | output | int | 0 |  | Number of seats whose applicant count was raised. |
-| `reply` | output | int | 0 |  | Reply code of cm_ExAssignOffice: 1 accepted, 2 refused. |
+| `reply` | output | int | 0 |  | Reply code of cm_ExAmtsbewerbung: 1 accepted, 2 refused. |
 
 ## Sources
 
@@ -105,7 +105,7 @@ stateDiagram-v2
 | `amt_RequestBewerbung` | C source | EXACT | GOLD `0x004e6180` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `amt_ValidateAndAssignOffice` | C source | EXACT | SERVER `0x1000b290` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `amt_ChkAmtsbewerbung` | C source | EXACT | GOLDTL `0x004e7f20` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
-| `cm_ExAssignOffice` | C source | EXACT | GOLDTL `0x004cc410` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_ExAmtsbewerbung` | C source | EXACT | GOLDTL `0x004cc410` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Sub-machines
 

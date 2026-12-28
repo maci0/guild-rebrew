@@ -89,7 +89,7 @@ void sb_SetLoopCount(int* p, int value);
 
 #ifndef REBREW_SERVER
 void msx_Fade(float fade, int time);
-void msx_ApplyAudioSettings(void);
+void opt_SetSfxOptions(void);
 int msx_CountActiveWaveDrivers(void);
 int sfx_EndSample(int sampleHandle);
 void msx_FadeMasterVolumeIfTrackActive(float volume, int duration);

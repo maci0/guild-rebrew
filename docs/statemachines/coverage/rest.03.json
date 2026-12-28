@@ -322,7 +322,7 @@
     "reason": "Turn event handler that takes 2 to 5 percent of a person's wealth and messages him."
   },
   {
-    "functions": ["gm_ApplyGameSettings"],
+    "functions": ["opt_SetGameOptions"],
     "verdict": "part-of",
     "machine": "ui-d2-game-options",
     "reason": "Applied after the options are accepted: derives the walk speed scale from the game speed, sets mouse sensitivity and the camera animation duration from the option values."

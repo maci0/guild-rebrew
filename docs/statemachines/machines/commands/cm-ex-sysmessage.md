@@ -119,7 +119,7 @@ stateDiagram-v2
 | 13 refresh Wimpel textures | `13` | normal | sv_ChangeWappen with +0x11. Wimpel is the building pennant. |  |
 | 14 sync marker, no client action | `14` | normal | The server sets flag 0x40 of the sender's slot and keeps the packet instead of relaying it. |  |
 | 15 store id and text | `15` | normal | Dword +0x11 to 0x774980, zero terminated string +0x15 to 0x774988. |  |
-| 16 append id pair | `16` | normal | A player reports during a network save that his client has its save header ready. The entity id (+0x11) and the header checksum (+0x15) go into the first free entry (first dword -1) of the 8 entry table at 0x7f3ac0; ls_SaveNetworkGame waits until all players are in it. |  |
+| 16 append id pair | `16` | normal | A player reports during a network save that his client has its save header ready. The entity id (+0x11) and the header checksum (+0x15) go into the first free entry (first dword -1) of the 8 entry table at 0x7f3ac0; opt_MakeNetworkSave waits until all players are in it. |  |
 | 17 count foreign event | `17` | normal | If a local player slot exists and its field +0x20c differs from +0x11, or +0x11 is -1, increments the counter at 0x772e84. |  |
 | 18 game speed | `18` | normal | Clamps +0x11 to 4, stores the index at 0x68a9cc and the tick interval from the table at 0x664ea8 at 0x68a9c8, shows a banner and applies the settings. |  |
 | 19 store dword 0x68a9dc | `19` | normal | Stores the dword at +0x11. |  |
@@ -164,11 +164,11 @@ stateDiagram-v2
 | 29 | 14 sync marker, no client action | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |
 | 30 | Idle | exec-client | `sub == 15` | 15 store id and text | An id and a text are stored for later display. Where they are shown is unknown. | `status = 1` |  | `0x004c9810` |
 | 31 | 15 store id and text | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |
-| 32 | Idle | exec-client | `sub == 16` | 16 append id pair | A player's save header report (entity id and checksum) goes into the first free entry of the eight entry table that ls_SaveNetworkGame waits on. When all are used, nothing is stored. | `status = 1` |  | `0x004c9830` |
+| 32 | Idle | exec-client | `sub == 16` | 16 append id pair | A player's save header report (entity id and checksum) goes into the first free entry of the eight entry table that opt_MakeNetworkSave waits on. When all are used, nothing is stored. | `status = 1` |  | `0x004c9830` |
 | 33 | 16 append id pair | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |
 | 34 | Idle | exec-client | `sub == 17` | 17 count foreign event | Counts an event that concerns another player's cutscene. The exact use is unknown. | `status = 1` |  | `0x004c9864` |
 | 35 | 17 count foreign event | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |
-| 36 | Idle | exec-client | `sub == 18` | 18 game speed | The game speed changes for everybody. The player sees a banner with the new speed. | `status = 1` | `d2_ShowStatusBanner` `gm_ApplyGameSettings` | `0x004c989a` |
+| 36 | Idle | exec-client | `sub == 18` | 18 game speed | The game speed changes for everybody. The player sees a banner with the new speed. | `status = 1` | `d2_ShowStatusBanner` `opt_SetGameOptions` | `0x004c989a` |
 | 37 | 18 game speed | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |
 | 38 | Idle | exec-client | `sub == 19` | 19 store dword 0x68a9dc | A four byte value is distributed. Its game meaning is unknown. | `status = 1` |  | `0x004c98d0` |
 | 39 | 19 store dword 0x68a9dc | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |

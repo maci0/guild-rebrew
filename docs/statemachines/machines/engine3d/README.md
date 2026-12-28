@@ -4,7 +4,7 @@ Generated. Do not edit.
 
 [Atlas](../../README.md) · [Coverage](../../coverage.md)
 
-160 machines, 636 states, 1361 transitions. 840 of 840 functions ruled on.
+160 machines, 636 states, 1361 transitions. 839 of 839 functions ruled on.
 
 ## Hierarchy
 
@@ -182,7 +182,7 @@ Generated. Do not edit.
 | [Animation slot node follow window](d3-anim-slot-node-follow.md) | fsm | 4 | 3 | 7 | native | While the frame cursor is inside the window slot+0x14 (start) to slot+0x18 (end), the node at slot+0x30 is moved along animation track slot+0x1c: its new position is the position it had on entering the window plus the track point's offset since the start frame, turned by the animated object's and the node's matrices. Entering the window stores the node position in slot+0x20..0x28 and sets mask 0x40 of slot+0x74. Reaching the end frame clears the mask, the node and all three indexes. |
 | [Animation stream preload and attach](d3-anim-stream-preload.md) | lifecycle | 3 | 4 | 7 | source | Helpers that make sure a .baf animation stream is in the animation cache and attach it to a model. ecmd_PreloadAnim and ch_AniPreloadLowPoly attach and immediately remove it again, which leaves the stream cached for later use; ecmd_AttachAnimLoopedToAllHelper leaves it playing. |
 | [Animation weight blend start](d3-anim-weight-blend-start.md) | fsm | 4 | 4 | 4 | source | d3_StartAnimWeightBlend stores a weight ramp (from, to, start tick, end tick) on an animation record and sets the current weight for the present tick: the start weight before the ramp, a linear mix inside it, the end weight after it. |
-| [Apply graphics options to the engine](d3-graphics-options-apply.md) | sequence | 2 | 7 | 7 | source | d3_ApplyGraphicsOptions pushes the option screen settings into the engine: shadow detail, model LOD mode, texture scale, fog density, character mirror flag, low poly characters, camera limits, floor mipmapping, highlight mode and gamma. Each step event is the next block of the one call. |
+| [Apply graphics options to the engine](d3-graphics-options-apply.md) | sequence | 2 | 7 | 7 | source | opt_SetGfxOptions pushes the option screen settings into the engine: shadow detail, model LOD mode, texture scale, fog density, character mirror flag, low poly characters, camera limits, floor mipmapping, highlight mode and gamma. Each step event is the next block of the one call. |
 | [Attach point binding and child pose](d3-child-anim-pose.md) | fsm | 3 | 2 | 7 | native | A child object can follow a named attach point of its parent model (for example d3_LeftHand, d3_RightHand, d3_Head). d3_LinkSubObject2Dummy binds the name, and d3a_UpdateDummies places every bound child from the blended animation tracks or from the rest pose. |
 | [Battle flag point marker](d3-conquer-flag.md) | fsm | 2 | 2 | 5 | native | In battles a flag point is a scene object named in an order record. d3_UpdateConquerFlag keeps its flag model in step with the unit holding the point: a new holder gets a fresh ub_FLUCHTFLAGGE (Fluchtflagge, escape flag) model with a waving animation and the holder's home building colours; a point without holder loses its flag. |
 | [Binary model chunk dispatcher](d3-binary-chunk-dispatch.md) | dispatcher | 3 | 2 | 6 | source | LoadBFHelper reads tokens from a binary model stream and calls the handler registered for each token in a table of (token, handler, sub count) triples. Entries without a leaf handler open a nested block that is read by a recursive call. |

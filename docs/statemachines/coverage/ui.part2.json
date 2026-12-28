@@ -10,7 +10,7 @@
     "machine": "ui-d2-blutrache-order-dialog"
   },
   {
-    "functions": ["d2_OpenFileSelector"],
+    "functions": ["opt_OpenFileSelector"],
     "verdict": "machine",
     "machine": "ui-d2-file-selector"
   },
@@ -316,7 +316,7 @@
     "reason": "Loads the form tutorial\\progress, centers it and adds one gauge of 400 steps. No branch and no state besides the two stored ids."
   },
   {
-    "functions": ["d2_PopulateSaveSlotList"],
+    "functions": ["opt_CreateSlotList"],
     "verdict": "machine",
     "machine": "ui-d2-save-slot-list"
   },

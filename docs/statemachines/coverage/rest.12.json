@@ -310,7 +310,7 @@
     "reason": "hp_AddProdSetting creates a building's production plan on first use (random seed, factor 1.0) and normalizes it with hp_UpdateProdSetting; hp_FindProdSetting looks it up."
   },
   {
-    "functions": ["ls_CaptureSavePreview"],
+    "functions": ["opt_CreateScreenshot"],
     "verdict": "part-of",
     "machine": "ui-d2-pause-options-menu",
     "reason": "Scales the current screen into a 160x120 surface and copies it into ls_SavePreviewPixels, which ls_SaveHeader later writes into the save."
@@ -553,7 +553,7 @@
     "reason": "txt_FindLabelIndex maps a label to its first entry; txt_GenerateTextIndexHeader writes f3_textindex.h with #define lines for the ob_ names of a_obj.h and a_geb.h."
   },
   {
-    "functions": ["vfs_ListFilesByExtension"],
+    "functions": ["opt_GetFiles"],
     "verdict": "stateless",
     "reason": "Lists the files of a directory node whose extension matches, returning names without extension and full paths."
   },

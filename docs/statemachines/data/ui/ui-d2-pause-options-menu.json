@@ -8,7 +8,7 @@
   "summary": "In game pause menu (form menu_options). It builds seven option buttons, pauses the timer in single player and mutes the ambient sound, then routes button clicks to the load, save, options and quit paths. Right click, Escape or the resume button close it. Load and confirmed quit leave the game loop through main_ExitToFrameHandler.",
   "sources": [
     {
-      "function": "d2_RunPauseOptionsMenu",
+      "function": "opt_InGameOptions",
       "module": "GOLDTL",
       "va": "0x005e43f0",
       "status": "RELOC",
@@ -42,7 +42,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "The player loaded a save in the load screen (d2_ShowLoadGameMenu returned nonzero)."
+      "doc": "The player loaded a save in the load screen (opt_LoadGame returned nonzero)."
     },
     {
       "name": "quit_confirmed",
@@ -107,12 +107,12 @@
       "init": 0,
       "values": {
         "0": "none",
-        "1": "d2_ShowLoadGameMenu",
-        "2": "d2_RunSaveGameDialog",
-        "3": "d2_ShowNetworkLoadGame",
-        "4": "d2_ShowGameOptions",
-        "5": "d2_ShowGraphicsOptions",
-        "6": "d2_ShowSoundOptions",
+        "1": "opt_LoadGame",
+        "2": "opt_SaveGame",
+        "3": "opt_SaveGameNetwork",
+        "4": "opt_GameOptions",
+        "5": "opt_GfxOptions",
+        "6": "opt_SfxOptions",
         "7": "quit confirmation"
       },
       "doc": "Which sub screen the player opened last."
@@ -121,7 +121,7 @@
   "events": [
     {
       "id": "enter",
-      "label": "d2_RunPauseOptionsMenu()",
+      "label": "opt_InGameOptions()",
       "doc": "The player opens the pause menu during a game."
     },
     {
@@ -208,10 +208,10 @@
         "save_enabled = (!net_game || net_host) && !tutorial",
         "timer_paused = !net_game"
       ],
-      "src": "d2_RunPauseOptionsMenu:8",
+      "src": "opt_InGameOptions:8",
       "calls": [
-        "ls_CaptureSavePreview",
-        "d2_EnterMenuScreen",
+        "opt_CreateScreenshot",
+        "opt_CreateOptionBackground",
         "d2_LoadForm",
         "d2_AddMenuOptionButton",
         "d2_SetElementEnabled",
@@ -229,7 +229,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunPauseOptionsMenu:61",
+      "src": "opt_InGameOptions:61",
       "doc": "The player dismisses the menu with the right mouse button or Escape and returns to the game."
     },
     {
@@ -242,10 +242,10 @@
         "quit_app = 1",
         "exit_game_loop = 1"
       ],
-      "src": "d2_RunPauseOptionsMenu:69",
+      "src": "opt_InGameOptions:69",
       "calls": [
         "d2_SetFormVisibility",
-        "d2_ShowLoadGameMenu",
+        "opt_LoadGame",
         "main_ExitToFrameHandler"
       ],
       "doc": "The player picked a save in the load screen. The current game is abandoned and control returns to the game loop entry to start it."
@@ -257,10 +257,10 @@
       "actions": [
         "opened = 1"
       ],
-      "src": "d2_RunPauseOptionsMenu:75",
+      "src": "opt_InGameOptions:75",
       "calls": [
         "d2_SetFormVisibility",
-        "d2_ShowLoadGameMenu"
+        "opt_LoadGame"
       ],
       "doc": "The player opened the load screen and cancelled it. The pause menu is shown again."
     },
@@ -272,10 +272,10 @@
       "actions": [
         "opened = 2"
       ],
-      "src": "d2_RunPauseOptionsMenu:81",
+      "src": "opt_InGameOptions:81",
       "calls": [
         "d2_SetFormVisibility",
-        "d2_RunSaveGameDialog"
+        "opt_SaveGame"
       ],
       "doc": "Single player save: the save game dialog runs with the preview picture captured on entry, then the pause menu returns."
     },
@@ -286,12 +286,12 @@
       "actions": [
         "opened = 3"
       ],
-      "src": "d2_RunPauseOptionsMenu:84",
+      "src": "opt_InGameOptions:84",
       "calls": [
         "d2_SetFormVisibility",
-        "d2_ShowNetworkLoadGame"
+        "opt_SaveGameNetwork"
       ],
-      "doc": "Network game save: the network save screen (d2_ShowNetworkLoadGame) runs instead of the normal save dialog, then the pause menu returns."
+      "doc": "Network game save: the network save screen (opt_SaveGameNetwork) runs instead of the normal save dialog, then the pause menu returns."
     },
     {
       "from": "menu",
@@ -302,10 +302,10 @@
         "opened = 7",
         "exit_game_loop = 1"
       ],
-      "src": "d2_RunPauseOptionsMenu:91",
+      "src": "opt_InGameOptions:91",
       "calls": [
         "io_sprintf",
-        "d2_ConfirmTextIdMessageBox",
+        "opt_MessageBox",
         "cm_SendQuitGameCommand",
         "cm_GetCommandStatus",
         "cm_StepCommandQueue",
@@ -320,9 +320,9 @@
       "actions": [
         "opened = 7"
       ],
-      "src": "d2_RunPauseOptionsMenu:103",
+      "src": "opt_InGameOptions:103",
       "calls": [
-        "d2_ConfirmTextIdMessageBox",
+        "opt_MessageBox",
         "d2_SetFormVisibility"
       ],
       "doc": "The player answered no to the quit question. The pause menu is shown again."
@@ -334,9 +334,9 @@
       "actions": [
         "opened = 4"
       ],
-      "src": "d2_RunPauseOptionsMenu:108",
+      "src": "opt_InGameOptions:108",
       "calls": [
-        "d2_ShowGameOptions"
+        "opt_GameOptions"
       ],
       "doc": "The game options screen runs on top of the hidden pause menu and returns to it."
     },
@@ -347,9 +347,9 @@
       "actions": [
         "opened = 5"
       ],
-      "src": "d2_RunPauseOptionsMenu:113",
+      "src": "opt_InGameOptions:113",
       "calls": [
-        "d2_ShowGraphicsOptions"
+        "opt_GfxOptions"
       ],
       "doc": "The graphics options screen runs on top of the hidden pause menu and returns to it."
     },
@@ -360,9 +360,9 @@
       "actions": [
         "opened = 6"
       ],
-      "src": "d2_RunPauseOptionsMenu:118",
+      "src": "opt_InGameOptions:118",
       "calls": [
-        "d2_ShowSoundOptions"
+        "opt_SfxOptions"
       ],
       "doc": "The sound options screen runs on top of the hidden pause menu and returns to it."
     },
@@ -373,7 +373,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunPauseOptionsMenu:122",
+      "src": "opt_InGameOptions:122",
       "doc": "The player chose to continue playing; the menu closes on the next frame."
     },
     {
@@ -385,9 +385,9 @@
         "pause_menu_open = 0",
         "timer_paused = net_game ? timer_paused : 0"
       ],
-      "src": "d2_RunPauseOptionsMenu:127",
+      "src": "opt_InGameOptions:127",
       "calls": [
-        "d2_RestoreHudAfterPause",
+        "opt_ReleaseOptionBackground",
         "d2_ClearRadioGroup",
         "d2_DestroyForm",
         "msx_SetAmbientMasterVolume",
@@ -400,7 +400,7 @@
       "from": "menu",
       "to": "menu",
       "event": "frame",
-      "src": "d2_RunPauseOptionsMenu:60",
+      "src": "opt_InGameOptions:60",
       "calls": [
         "d2_UpdateRadioGroup"
       ],
@@ -408,7 +408,7 @@
     }
   ],
   "notes": [
-    "main_ExitToFrameHandler (GOLDTL 0x005356b0, RELOC) returns to this function: it only sets d2_DialogCloseRequested to the number of frame loops above main_RunGameLoop on the handler stack. The next main_RunFrameLoop call of this menu then returns 0, so the cleanup (d2_RunPauseOptionsMenu:129-146) always runs, here with main_ExitGameLoopFlag set; the final test then skips d2_ResumeTutorialUpdates.",
+    "main_ExitToFrameHandler (GOLDTL 0x005356b0, RELOC) returns to this function: it only sets d2_DialogCloseRequested to the number of frame loops above main_RunGameLoop on the handler stack. The next main_RunFrameLoop call of this menu then returns 0, so the cleanup (opt_InGameOptions:129-146) always runs, here with main_ExitGameLoopFlag set; the final test then skips d2_ResumeTutorialUpdates.",
     "GOLDTL and GOLDDETL share one body. The file holds a second body for GOLD and GOLDDE with the same control flow, buttons, flag tests and exits. Addresses: GOLD 0x005d78c0, GOLDDE 0x005d7770, GOLDTL 0x005e43f0 and GOLDDETL 0x005c5800.",
     "Button index 6 is not used: the buttons are created with indexes 0 to 5 and 7.",
     "Bit 0x10 of gm_ClientModeFlags marks the hosting side. Only d2_StartLocalSessionSetup, which sets the host name to 127.0.0.1 and publishes the local session, and ls_LoadNetworkSaveHeader (0x50), when a network save is loaded for hosting, set it. With bit 4 (network game) set, the save button stays enabled only for the host."

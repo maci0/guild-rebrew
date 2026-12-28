@@ -127,7 +127,7 @@ extern int d3_LightBufferResetSlot;
 void gm_AllocAmbientAnimals(void);
 void gm_FreeAmbientAnimalSlots(void);
 void hp_SyncProdSetting(char* p);
-void ls_CaptureSavePreview(void);
+void opt_CreateScreenshot(void);
 struct HP_PROD_ENTRY;
 void ls_FreeProdNodes(struct HP_PROD_ENTRY* p);
 int m_UnlinkAndFreeNode(char* a);

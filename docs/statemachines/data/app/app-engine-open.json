@@ -249,7 +249,7 @@
       "calls": [
         "msx_Init",
         "msx_SetRootPath",
-        "msx_ApplyAudioSettings"
+        "opt_SetSfxOptions"
       ],
       "doc": "Music is enabled; the music drivers start and the track path is set.",
       "src": "main_OpenEngine:71"
@@ -258,7 +258,7 @@
       "from": "music",
       "to": "subsystems",
       "calls": [
-        "msx_ApplyAudioSettings"
+        "opt_SetSfxOptions"
       ],
       "doc": "No music; only the stored volume settings are applied.",
       "src": "main_OpenEngine:76"
@@ -318,7 +318,7 @@
         "ecmd_d3_Open",
         "ecmd_ch_Open",
         "ecmd_sfx_Open",
-        "gm_ApplyGameSettings",
+        "opt_SetGameOptions",
         "main_PumpWindowMessages"
       ],
       "doc": "Script commands are registered and settings applied; the function reports success.",

@@ -44,7 +44,7 @@
       "init": 1,
       "min": 0,
       "max": 7,
-      "doc": "Third argument, also written into the header. Mask 2 selects the short save. Callers pass 1 (save dialog, autosave, quicksave), 2 (city start file .CTY or .NET from main_LoadCitySelectionScene), and ls_SaveNetworkGame passes 6 for the .SRV file and 5 for the .SAV file."
+      "doc": "Third argument, also written into the header. Mask 2 selects the short save. Callers pass 1 (save dialog, autosave, quicksave), 2 (city start file .CTY or .NET from main_LoadCitySelectionScene), and opt_MakeNetworkSave passes 6 for the .SRV file and 5 for the .SAV file."
     },
     {
       "name": "ret",
@@ -62,7 +62,7 @@
     {
       "id": "call",
       "label": "ls_SaveGame(name, title, flags)",
-      "doc": "A save is requested by the save dialog, the autosave, the quicksave, main_LoadCitySelectionScene or ls_SaveNetworkGame."
+      "doc": "A save is requested by the save dialog, the autosave, the quicksave, main_LoadCitySelectionScene or opt_MakeNetworkSave."
     },
     {
       "id": "step",

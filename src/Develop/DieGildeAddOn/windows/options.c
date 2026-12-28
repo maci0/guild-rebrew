@@ -1,6 +1,6 @@
 /* clang-format off */
 #if defined(REBREW_GOLD)
-#define d2_OpenFileSelector d2_OpenFileSelector_in_header
+#define opt_OpenFileSelector d2_OpenFileSelector_in_header
 #include "Develop/Units/d2.v1/d2_gauge_calls.h"
 #else
 #include "Develop/DieGildeAddOn/game/client_game_tables.h"
@@ -39,7 +39,7 @@
 #include "Develop/Units/dd_vesa/dd_vesa.h"
 #include <windows.h>
 #if defined(REBREW_GOLD)
-#undef d2_OpenFileSelector
+#undef opt_OpenFileSelector
 #endif
 /* clang-format on */
 
@@ -392,8 +392,8 @@ void gfx_CopySurface(int src_x, int src_y, int width, int height, int src, int d
 long __stdcall D3DXLoadSurfaceFromSurface(void*, void*, Rect*, void*, void*, Rect*, int, unsigned int);
 void gfx_LockSurface(Tex*);
 void gfx_KillSurface(Tex*);
-void d2_PopulateSaveSlotList(int a, int b, void* slots, void* files, char* path, int mode);
-void d2_RunPauseOptionsMenu(void);
+void opt_CreateSlotList(int a, int b, void* slots, void* files, char* path, int mode);
+void opt_InGameOptions(void);
 #endif
 
 struct VFS_DIR* vfs_TFindDir(char* path, struct VFS_DIR* root);
@@ -489,7 +489,7 @@ GTL_OPTIONS io_GameOptions;
 
 /* ADDRESS: GOLDDETL 0x005c0fd0 */
 /* ADDRESS: GOLDDE 0x005d33b0 */
-int vfs_ListFilesByExtension(char* dir, char* ext, void* output_slot_ptr)
+int opt_GetFiles(char* dir, char* ext, void* output_slot_ptr)
 {
 	FileSlot* output_slot = (FileSlot*) output_slot_ptr;
 	int match_count;
@@ -527,7 +527,7 @@ int vfs_ListFilesByExtension(char* dir, char* ext, void* output_slot_ptr)
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x005d3600 */
 /* ADDRESS: GOLDDE 0x005d34b0 */
-int d2_OpenFileSelector(int wait, int mode, int title, char* dir, char* ext, char* out)
+int opt_OpenFileSelector(int wait, int mode, int title, char* dir, char* ext, char* out)
 {
 	int list;
 	int field;
@@ -554,7 +554,7 @@ int d2_OpenFileSelector(int wait, int mode, int title, char* dir, char* ext, cha
 	d2_SetForm(dlg, 0);
 	d2_CreateWindowScrollbar(0x140, 0x100, d2_CurrentWindowId, d2_GetFormWindow(dlg, 1), 0x18, &w, &h, &field);
 	memset(recs, 0, sizeof(recs));
-	count = vfs_ListFilesByExtension(dir, ext, recs);
+	count = opt_GetFiles(dir, ext, recs);
 	flag = mode & 1;
 	if (!flag) {
 		d2_SetForm(dlg, 3);
@@ -575,7 +575,7 @@ int d2_OpenFileSelector(int wait, int mode, int title, char* dir, char* ext, cha
 	itoa(count, buf, 10);
 	d2_SetLabelText(field, buf);
 	d2_SetElementFont(field, 0x54);
-	while (main_RunFrameLoop((int) d2_OpenFileSelector, wait) != 0) {
+	while (main_RunFrameLoop((int) opt_OpenFileSelector, wait) != 0) {
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 			d2_DialogCloseRequested = 1;
 		}
@@ -607,7 +607,7 @@ int d2_OpenFileSelector(int wait, int mode, int title, char* dir, char* ext, cha
 }
 #else
 /* ADDRESS: GOLDDETL 0x005c10d0 */
-int d2_OpenFileSelector(int wait, int mode, int title, int dir, int ext, char* out)
+int opt_OpenFileSelector(int wait, int mode, int title, int dir, int ext, char* out)
 {
 	int list;
 	int field;
@@ -634,7 +634,7 @@ int d2_OpenFileSelector(int wait, int mode, int title, int dir, int ext, char* o
 	d2_SetForm(dlg, 0);
 	d2_CreateWindowScrollbar(0x140, 0x100, d2_CurrentWindowId, d2_GetFormWindow(dlg, 1), 0x18, &w, &h, &field);
 	memset(recs, 0, sizeof(recs));
-	count = ((int (*)(int, int, Rec*)) vfs_ListFilesByExtension)(dir, ext, recs);
+	count = ((int (*)(int, int, Rec*)) opt_GetFiles)(dir, ext, recs);
 	flag = mode & 1;
 	if (!flag) {
 		d2_SetForm(dlg, 3);
@@ -654,7 +654,7 @@ int d2_OpenFileSelector(int wait, int mode, int title, int dir, int ext, char* o
 	itoa(count, buf, 10);
 	d2_SetLabelText(field, buf);
 	d2_SetElementFont(field, 0x54);
-	while (main_RunFrameLoop((int) d2_OpenFileSelector, wait) != 0) {
+	while (main_RunFrameLoop((int) opt_OpenFileSelector, wait) != 0) {
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 			d2_DialogCloseRequested = 1;
 		}
@@ -687,7 +687,7 @@ int d2_OpenFileSelector(int wait, int mode, int title, int dir, int ext, char* o
 #endif
 /* ADDRESS: GOLDDETL 0x005c1410 */
 /* ADDRESS: GOLDDE 0x005d3810 */
-int d2_ConfirmTextIdMessageBox(int arg, unsigned int flags)
+int opt_MessageBox(int arg, unsigned int flags)
 {
 	int h;
 	int wflags;
@@ -735,7 +735,7 @@ int d2_ConfirmTextIdMessageBox(int arg, unsigned int flags)
 			d2_AddToRadioGroup(ctx, ids[i]);
 		}
 	}
-	while (main_RunFrameLoop((int) d2_ConfirmTextIdMessageBox, wflags)) {
+	while (main_RunFrameLoop((int) opt_MessageBox, wflags)) {
 		d2_UpdateRadioGroup(ctx);
 		if (flags & 0x40) {
 			d2_BringFormToFront(h);
@@ -749,7 +749,7 @@ int d2_ConfirmTextIdMessageBox(int arg, unsigned int flags)
 			d2_AddToRadioGroup(ctx, ids[i]);
 		}
 	}
-	while (main_RunFrameLoop((int) d2_ConfirmTextIdMessageBox, wflags)) {
+	while (main_RunFrameLoop((int) opt_MessageBox, wflags)) {
 		d2_UpdateRadioGroup(ctx);
 		if (flags & 0x40) {
 			d2_BringFormToFront(h);
@@ -855,7 +855,7 @@ done:
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x005d3c00 */
 /* ADDRESS: GOLDDE 0x005d3ab0 */
-void d2_PopulateSaveSlotList(int a, int b, void* slots, void* files, char* path, int mode)
+void opt_CreateSlotList(int a, int b, void* slots, void* files, char* path, int mode)
 {
 	SaveSlotItem* items = (SaveSlotItem*) slots;
 	SaveFileRec* records = (SaveFileRec*) files;
@@ -868,7 +868,7 @@ void d2_PopulateSaveSlotList(int a, int b, void* slots, void* files, char* path,
 		items[i].txt_id = -1;
 		items[i].win_id = -1;
 	}
-	count = vfs_ListFilesByExtension(path, ".SAV", records);
+	count = opt_GetFiles(path, ".SAV", records);
 	if (count > 16) {
 		count = 16;
 	}
@@ -992,7 +992,7 @@ void d2_PopulateSaveSlotList(int a, int b, void* slots, void* files, char* path,
 #else
 /* ADDRESS: GOLDTL 0x005e0140 */
 /* ADDRESS: GOLDDETL 0x005c16a0 */
-void d2_PopulateSaveSlotList(int a, int b, void* slots, void* files, char* path, int mode)
+void opt_CreateSlotList(int a, int b, void* slots, void* files, char* path, int mode)
 {
 	SaveSlotItem* items = (SaveSlotItem*) slots;
 	SaveFileRec* records = (SaveFileRec*) files;
@@ -1005,7 +1005,7 @@ void d2_PopulateSaveSlotList(int a, int b, void* slots, void* files, char* path,
 		items[i].txt_id = -1;
 		items[i].win_id = -1;
 	}
-	count = vfs_ListFilesByExtension(path, ".SAV", records);
+	count = opt_GetFiles(path, ".SAV", records);
 	if (count > 16) {
 		count = 16;
 	}
@@ -1130,7 +1130,7 @@ void d2_PopulateSaveSlotList(int a, int b, void* slots, void* files, char* path,
 /* ADDRESS: GOLDDETL 0x005c1c60 */
 /* ADDRESS: GOLD 0x005d41d0 */
 /* ADDRESS: GOLDDE 0x005d4080 */
-int d2_ShowLoadGameMenu(void)
+int opt_LoadGame(void)
 {
 	int result;
 	int style;
@@ -1155,9 +1155,9 @@ int d2_ShowLoadGameMenu(void)
 	io_Text((char*) (0x1c57));
 	d2_SetForm(0, 0);
 	d2_CreateWindowScrollbar(0x214, 0x168, d2_CurrentWindowId, d2_GetFormWindow(h, 1), 0x82, &b, &c, &a);
-	d2_PopulateSaveSlotList(h, 1, items, buf, "gamedata/saves", 0);
+	opt_CreateSlotList(h, 1, items, buf, "gamedata/saves", 0);
 #if defined(REBREW_GOLD)
-	while (main_RunFrameLoop((int) d2_ShowLoadGameMenu, style) != 0) {
+	while (main_RunFrameLoop((int) opt_LoadGame, style) != 0) {
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 			d2_DialogCloseRequested = 1;
 		}
@@ -1180,8 +1180,7 @@ int d2_ShowLoadGameMenu(void)
 			}
 			continue;
 		found:
-			if (gm_InWorldHud == 0 ||
-				d2_ConfirmTextIdMessageBox((int) txt_TextTable.txt_TextEntries[7369], 0x101) != 0) {
+			if (gm_InWorldHud == 0 || opt_MessageBox((int) txt_TextTable.txt_TextEntries[7369], 0x101) != 0) {
 				sprintf(text, "Gamedata\\Saves\\%s.SAV", items[i].name);
 				strcpy(io_SaveRegistry.ls_NetworkSavePath, text);
 				(*(int*) &gm_ClientModeFlags) = 10;
@@ -1191,7 +1190,7 @@ int d2_ShowLoadGameMenu(void)
 		}
 	}
 #else
-	while (main_RunFrameLoop((int) d2_ShowLoadGameMenu, style) != 0) {
+	while (main_RunFrameLoop((int) opt_LoadGame, style) != 0) {
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 			d2_DialogCloseRequested = 1;
 		}
@@ -1211,8 +1210,7 @@ int d2_ShowLoadGameMenu(void)
 			}
 			continue;
 		found:
-			if (gm_InWorldHud == 0 ||
-				d2_ConfirmTextIdMessageBox((int) txt_TextTable.txt_TextEntries[7369], 0x101) != 0) {
+			if (gm_InWorldHud == 0 || opt_MessageBox((int) txt_TextTable.txt_TextEntries[7369], 0x101) != 0) {
 				sprintf(text, "Gamedata\\Saves\\%s.SAV", items[i].name);
 				strcpy(io_SaveRegistry.ls_NetworkSavePath, text);
 				(*(int*) &gm_ClientModeFlags) = 0xa;
@@ -1228,7 +1226,7 @@ int d2_ShowLoadGameMenu(void)
 
 /* ADDRESS: GOLDDETL 0x005c1e90 */
 /* ADDRESS: GOLDDE 0x005d42b0 */
-int d2_RunLoadNetworkGameDialog(void)
+int opt_LoadGameNetwork(void)
 {
 	int result;
 	int style;
@@ -1261,8 +1259,8 @@ int d2_RunLoadNetworkGameDialog(void)
 		&up_button_id,
 		&count_label_id
 	);
-	d2_PopulateSaveSlotList(h, 1, items, buf, "gamedata/network", 1);
-	while (main_RunFrameLoop((int) d2_RunLoadNetworkGameDialog, style) != 0) {
+	opt_CreateSlotList(h, 1, items, buf, "gamedata/network", 1);
+	while (main_RunFrameLoop((int) opt_LoadGameNetwork, style) != 0) {
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 			d2_DialogCloseRequested = 1;
 		}
@@ -1290,8 +1288,7 @@ int d2_RunLoadNetworkGameDialog(void)
 			}
 			continue;
 		found:
-			if (gm_InWorldHud == 0 ||
-				d2_ConfirmTextIdMessageBox((int) txt_TextTable.txt_TextEntries[7369], 0x101) != 0) {
+			if (gm_InWorldHud == 0 || opt_MessageBox((int) txt_TextTable.txt_TextEntries[7369], 0x101) != 0) {
 				strcpy(io_SaveRegistry.ls_NetworkSavePath, items[i].name);
 				d2_DialogCloseRequested = 1;
 				result = 1;
@@ -1304,7 +1301,7 @@ int d2_RunLoadNetworkGameDialog(void)
 
 /* ADDRESS: GOLDDETL 0x005c20a0 */
 /* ADDRESS: GOLDDE 0x005d44c0 */
-int d2_EditSlotTextInput(int input_x, int input_y, char* text)
+int opt_EnterSaveGameName(int input_x, int input_y, char* text)
 {
 	int result;
 	int input_control;
@@ -1330,7 +1327,7 @@ int d2_EditSlotTextInput(int input_x, int input_y, char* text)
 	}
 #endif
 	d2_SetBildArgument(input_control, 0x1f);
-	while (main_RunFrameLoop((int) d2_EditSlotTextInput, hud_State.main_LoopFlags) != 0) {
+	while (main_RunFrameLoop((int) opt_EnterSaveGameName, hud_State.main_LoopFlags) != 0) {
 		if ((*(unsigned char*) &io_LastKeyCode) == 0x1c) {
 			strcpy(text, ((char* (*)(int) ) d2_GetControlValue)(input_control));
 			d2_DialogCloseRequested = 1;
@@ -1347,7 +1344,7 @@ int d2_EditSlotTextInput(int input_x, int input_y, char* text)
 /* ADDRESS: GOLDDETL 0x005c21b0 */
 /* ADDRESS: GOLD 0x005d4720 */
 /* ADDRESS: GOLDDE 0x005d45d0 */
-int d2_RunSaveGameDialog(void* src_ptr)
+int opt_SaveGame(void* src_ptr)
 {
 	Blob* src = (Blob*) src_ptr;
 	int i;
@@ -1385,11 +1382,11 @@ int d2_RunSaveGameDialog(void* src_ptr)
 		&up_button_id,
 		&count_label_id
 	);
-	d2_PopulateSaveSlotList(form_id, 1, slots, recs, "gamedata/saves", 0);
+	opt_CreateSlotList(form_id, 1, slots, recs, "gamedata/saves", 0);
 	d2_SetElementEnabled(slots[0].h, 0);
 	d2_SetElementEnabled(slots[1].h, 0);
 	slot_list_window = D2_GET_FORM_WINDOW(form_id, 1);
-	while (main_RunFrameLoop((int) d2_RunSaveGameDialog, wait) != 0) {
+	while (main_RunFrameLoop((int) opt_SaveGame, wait) != 0) {
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 			d2_DialogCloseRequested = 1;
 		}
@@ -1415,7 +1412,7 @@ int d2_RunSaveGameDialog(void* src_ptr)
 					flag = 1;
 				}
 				d2_SetSlotVisibility(slots[i].h, 0);
-				if (!d2_EditSlotTextInput(
+				if (!opt_EnterSaveGameName(
 						d2_GuiElementTable[slots[i].h].x,
 						d2_GuiElementTable[slots[i].h].y,
 						slots[i].rec.text
@@ -1423,7 +1420,7 @@ int d2_RunSaveGameDialog(void* src_ptr)
 					d2_SetSlotVisibility(slots[i].h, 1);
 					break;
 				}
-				if (!flag || d2_ConfirmTextIdMessageBox((int) txt_TextTable.txt_TextEntries[7371], 0x101)) {
+				if (!flag || opt_MessageBox((int) txt_TextTable.txt_TextEntries[7371], 0x101)) {
 					sprintf(buf, "Gamedata/saves/GILDE_SAVEGAME_%i.SAV", i);
 					(*(Blob*) ls_SavePreviewPixels) = *(src);
 					ls_SaveSlotIndex = i;
@@ -1457,7 +1454,7 @@ int d2_RunSaveGameDialog(void* src_ptr)
 					flag = 1;
 				}
 				d2_SetSlotVisibility(slots[i].h, 0);
-				if (!d2_EditSlotTextInput(
+				if (!opt_EnterSaveGameName(
 						((Ctl*) d2_GuiElementTable)[slots[i].h].f10,
 						((Ctl*) d2_GuiElementTable)[slots[i].h].f14,
 						slots[i].rec.text
@@ -1465,7 +1462,7 @@ int d2_RunSaveGameDialog(void* src_ptr)
 					d2_SetSlotVisibility(slots[i].h, 1);
 					break;
 				}
-				if (!flag || d2_ConfirmTextIdMessageBox((int) txt_TextTable.txt_TextEntries[7371], 0x101)) {
+				if (!flag || opt_MessageBox((int) txt_TextTable.txt_TextEntries[7371], 0x101)) {
 					sprintf(buf, "Gamedata/saves/GILDE_SAVEGAME_%i.SAV", i);
 					(*(Blob*) ls_SavePreviewPixels) = *(src);
 					ls_SaveSlotIndex = i;
@@ -1485,7 +1482,7 @@ int d2_RunSaveGameDialog(void* src_ptr)
 
 /* ADDRESS: GOLDDETL 0x005c24f0 */
 /* ADDRESS: GOLDDE 0x005d4920 */
-int d2_ShowNetworkLoadGame(const char* preview)
+int opt_SaveGameNetwork(const char* preview)
 {
 	int i;
 	int form_id;
@@ -1523,10 +1520,10 @@ int d2_ShowNetworkLoadGame(const char* preview)
 		&up_button_id,
 		&count_label_id
 	);
-	d2_PopulateSaveSlotList(form_id, 1, slots, recs, "gamedata/network", 1);
+	opt_CreateSlotList(form_id, 1, slots, recs, "gamedata/network", 1);
 	d2_SetElementEnabled(slots[0].h, 0);
 	slot_list_window = D2_GET_FORM_WINDOW(form_id, 1);
-	while (main_RunFrameLoop((int) d2_ShowNetworkLoadGame, wait) != 0) {
+	while (main_RunFrameLoop((int) opt_SaveGameNetwork, wait) != 0) {
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 			d2_DialogCloseRequested = 1;
 		}
@@ -1553,7 +1550,7 @@ int d2_ShowNetworkLoadGame(const char* preview)
 					flag = 1;
 				}
 				d2_SetSlotVisibility(slots[i].h, 0);
-				if (!d2_EditSlotTextInput(
+				if (!opt_EnterSaveGameName(
 						d2_GuiElementTable[slots[i].h].x,
 						d2_GuiElementTable[slots[i].h].y,
 						slots[i].rec.text
@@ -1584,7 +1581,7 @@ int d2_ShowNetworkLoadGame(const char* preview)
 					flag = 1;
 				}
 				d2_SetSlotVisibility(slots[i].h, 0);
-				if (!d2_EditSlotTextInput(
+				if (!opt_EnterSaveGameName(
 						((D2_CONTROL_TL*) d2_GuiElementTable)[slots[i].h].x,
 						((D2_CONTROL_TL*) d2_GuiElementTable)[slots[i].h].y,
 						slots[i].rec.text
@@ -1593,7 +1590,7 @@ int d2_ShowNetworkLoadGame(const char* preview)
 					break;
 				}
 #endif
-				if (!flag || d2_ConfirmTextIdMessageBox((int) txt_TextTable.txt_TextEntries[7371], 0x101)) {
+				if (!flag || opt_MessageBox((int) txt_TextTable.txt_TextEntries[7371], 0x101)) {
 					if (!ls_CanSaveGame()) {
 						d2_ShowStatusBanner(txt_TextTable.txt_TextEntries[7353]);
 					}
@@ -1847,7 +1844,7 @@ void io_LoadIniSettings(void)
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x005d5d90 */
 /* ADDRESS: GOLDDE 0x005d5c40 */
-void d3_ApplyGraphicsOptions(void)
+void opt_SetGfxOptions(void)
 {
 	Byte shadowOption;
 	unsigned int oldSize;
@@ -1957,7 +1954,7 @@ void d3_ApplyGraphicsOptions(void)
 }
 #else
 /* ADDRESS: GOLDDETL 0x005c3800 */
-void d3_ApplyGraphicsOptions(void)
+void opt_SetGfxOptions(void)
 {
 	unsigned char hi;
 	float c[3];
@@ -2047,7 +2044,7 @@ void d3_ApplyGraphicsOptions(void)
 #endif
 /* ADDRESS: GOLDDETL 0x005c3a70 */
 /* ADDRESS: GOLDDE 0x005d5e90 */
-void gm_ApplyGameSettings(void)
+void opt_SetGameOptions(void)
 {
 	ctr_SwapMouseButtons = 0;
 	if (gm_ClientModeFlags & 4) {
@@ -2064,7 +2061,7 @@ void gm_ApplyGameSettings(void)
 /* ADDRESS: GOLD 0x005d6060 */
 /* ADDRESS: GOLDTL 0x005e2590 */
 /* ADDRESS: GOLDDE 0x005d5f10 */
-void msx_ApplyAudioSettings(void)
+void opt_SetSfxOptions(void)
 {
 	float master_volume_scale;
 
@@ -2089,9 +2086,9 @@ void msx_ApplyAudioSettings(void)
 #if !defined(REBREW_GOLD)
 void main_ApplyAllSettings(void)
 {
-	d3_ApplyGraphicsOptions();
-	msx_ApplyAudioSettings();
-	gm_ApplyGameSettings();
+	opt_SetGfxOptions();
+	opt_SetSfxOptions();
+	opt_SetGameOptions();
 }
 
 #endif
@@ -2188,7 +2185,7 @@ void d2_RunAdvancedGfxOptionsDialog(void)
 		io_GameOptions.io_OptGfxGammaMaster = d2_GetControlValue(c[3]) * 0.01f;
 		io_SaveIniSettings();
 	}
-	d3_ApplyGraphicsOptions();
+	opt_SetGfxOptions();
 	d2_DestroyForm(dialog);
 }
 #endif
@@ -2197,7 +2194,7 @@ void d2_RunAdvancedGfxOptionsDialog(void)
 /* ADDRESS: GOLDDETL 0x005c40b0 */
 /* ADDRESS: GOLD 0x005d6120 */
 /* ADDRESS: GOLDDE 0x005d5fd0 */
-void d2_ShowGraphicsOptions(void)
+void opt_GfxOptions(void)
 {
 	int apply_settings, button_ids[4];
 	unsigned char selected_resolution_index, fog_slider_value;
@@ -2391,7 +2388,7 @@ void d2_ShowGraphicsOptions(void)
 #endif
 	accept_button_id = button_ids[0];
 	cancel_button_id = button_ids[1];
-	if (main_RunFrameLoop((int) d2_ShowGraphicsOptions, frame_flags_or_resolution)) {
+	if (main_RunFrameLoop((int) opt_GfxOptions, frame_flags_or_resolution)) {
 		do {
 #if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
 			if ((*(unsigned int*) &(*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20))) ||
@@ -2423,7 +2420,7 @@ void d2_ShowGraphicsOptions(void)
 				}
 #endif
 			}
-		} while (main_RunFrameLoop((int) d2_ShowGraphicsOptions, frame_flags_or_resolution));
+		} while (main_RunFrameLoop((int) opt_GfxOptions, frame_flags_or_resolution));
 		if (apply_settings) {
 			*(unsigned char*) (*(char (*)[1]) & io_GameOptions.d3_GfxDetails) = d2_GetControlValue(detail_control);
 			*(unsigned char*) ((int) (*(char (*)[1]) & io_GameOptions.d3_GfxDetails) + 0x1) =
@@ -2439,7 +2436,7 @@ void d2_ShowGraphicsOptions(void)
 			fog_slider_value = d2_GetControlValue(fog_control);
 			*(unsigned char*) &(*(int*) (&io_GameOptions.d3_FogDensitySetting)) = 100 - fog_slider_value;
 			io_SaveIniSettings();
-			d3_ApplyGraphicsOptions();
+			opt_SetGfxOptions();
 		}
 	}
 	if ((d2_GetControlValue(resolution_control) != (*(unsigned int*) &main_ResolutionIndex & 0xff)) &&
@@ -2457,7 +2454,7 @@ void d2_ShowGraphicsOptions(void)
 
 /* ADDRESS: GOLDDETL 0x005c46a0 */
 /* ADDRESS: GOLDDE 0x005d6580 */
-void d2_ShowSoundOptions(void)
+void opt_SfxOptions(void)
 {
 	int s2;
 	int s0;
@@ -2528,7 +2525,7 @@ void d2_ShowSoundOptions(void)
 	);
 	ok = btn[0];
 	cancel = btn[1];
-	while (main_RunFrameLoop((int) d2_ShowSoundOptions, wait) != 0) {
+	while (main_RunFrameLoop((int) opt_SfxOptions, wait) != 0) {
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0 || io_LastKeyCode == 1) {
 			d2_DialogCloseRequested = 1;
 		}
@@ -2561,7 +2558,7 @@ void d2_ShowSoundOptions(void)
 		io_GameOptions.msx_AudioVolumeSettings[3] = d2_GetControlValue(s3);
 		io_GameOptions.msx_AudioExtraSettings[0] = d2_GetControlValue(s4);
 		io_SaveIniSettings();
-		msx_ApplyAudioSettings();
+		opt_SetSfxOptions();
 	}
 	d2_DestroyForm(dlg);
 }
@@ -2570,7 +2567,7 @@ void d2_ShowSoundOptions(void)
 /* ADDRESS: GOLD 0x005d6aa0 */
 /* ADDRESS: GOLDDETL 0x005c4a70 */
 /* ADDRESS: GOLDDE 0x005d6950 */
-void d2_ShowGameOptions(void)
+void opt_GameOptions(void)
 {
 	int apply_settings, accept_button_id, cancel_button_id, button_ids[2];
 	unsigned int dialog_id, game_speed_control, mouse_speed_control, scroll_speed_control, camera_speed_control,
@@ -2723,7 +2720,7 @@ void d2_ShowGameOptions(void)
 	);
 	accept_button_id = button_ids[0];
 	cancel_button_id = button_ids[1];
-	if (main_RunFrameLoop((int) d2_ShowGameOptions, frame_flags_or_panel_mode)) {
+	if (main_RunFrameLoop((int) opt_GameOptions, frame_flags_or_panel_mode)) {
 		do {
 			if ((*(unsigned int*) &(*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20))) ||
 				(*(unsigned char*) &io_LastKeyCode == 1)) {
@@ -2739,7 +2736,7 @@ void d2_ShowGameOptions(void)
 					*(unsigned int*) &d2_DialogCloseRequested = 1;
 				}
 			}
-		} while (main_RunFrameLoop((int) d2_ShowGameOptions, frame_flags_or_panel_mode));
+		} while (main_RunFrameLoop((int) opt_GameOptions, frame_flags_or_panel_mode));
 		if (apply_settings) {
 			gameOptions.gameSpeed = d2_GetControlValue(game_speed_control);
 			io_GameOptions.io_OptCameraSpeed = d2_GetControlValue(camera_speed_control);
@@ -2758,12 +2755,12 @@ void d2_ShowGameOptions(void)
 				if (*(unsigned char*) &gm_InWorldHud) {
 					d2_DestroyAllHudPanels();
 					((void (*)(int)) sv_OpenPanel)(d2_GetHudThemeResourceId());
-					d2_EnterMenuScreen();
+					opt_CreateOptionBackground();
 					*(unsigned int*) &d2_GroundplanDirtyFlag = 1;
 				}
 			}
 			io_SaveIniSettings();
-			gm_ApplyGameSettings();
+			opt_SetGameOptions();
 		}
 	}
 	d2_DestroyForm(dialog_id);
@@ -2786,7 +2783,7 @@ int d2_AddMenuOptionButton(int option, int text, int window)
 /* ADDRESS: GOLDTL 0x005e3b70 */
 /* ADDRESS: GOLDDETL 0x005c50c0 */
 /* ADDRESS: GOLDDE 0x005d6fa0 */
-void d2_EnterMenuScreen(void)
+void opt_CreateOptionBackground(void)
 {
 	void* node;
 	int flags;
@@ -2828,7 +2825,7 @@ void d2_EnterMenuScreen(void)
 /* ADDRESS: GOLD 0x005d71d0 */
 /* ADDRESS: GOLDDETL 0x005c5190 */
 /* ADDRESS: GOLDDE 0x005d7080 */
-void d2_RestoreHudAfterPause(void)
+void opt_ReleaseOptionBackground(void)
 {
 	unsigned char* fade;
 
@@ -2879,7 +2876,7 @@ void d2_RestoreHudAfterPause(void)
 /* ADDRESS: GOLDDE 0x005d7160 */
 /* ADDRESS: GOLDTL 0x005e3d20 */
 /* ADDRESS: GOLDDETL 0x005c5270 */
-void ls_CaptureSavePreview(void)
+void opt_CreateScreenshot(void)
 {
 #if defined(REBREW_GOLD)
 	SurfaceDesc dst;
@@ -3093,7 +3090,7 @@ void ls_WriteSavePreviewPixels(int previewMode, char* name)
 
 	pixelIndex = 0;
 	d2_SetBackdropResource(previewMode);
-	ls_CaptureSavePreview();
+	opt_CreateScreenshot();
 	previewStream = vfs_Tfopen(name, "wb", vfs_RootDir);
 	if (previewStream != 0) {
 		rgbBuffer = m_alloc(0xe100, "ls:tmp");
@@ -3121,7 +3118,7 @@ void ls_WriteSavePreviewPixels(int previewMode, char* name)
 /* ADDRESS: GOLDTL 0x005e3fa0 */
 /* ADDRESS: GOLDDETL 0x005c53b0 */
 /* ADDRESS: GOLDDE 0x005d7320 */
-void ls_LoadSavePreview(char* name)
+void opt_LoadScreenshot(char* name)
 {
 	void* previewStream;
 	unsigned char* rgbBuffer;
@@ -3179,7 +3176,7 @@ int ls_CanSaveGame(void)
 /* ADDRESS: GOLDTL 0x005e40b0 */
 /* ADDRESS: GOLDDETL 0x005c54c0 */
 /* ADDRESS: GOLDDE 0x005d7430 */
-void ls_QuickSave(void)
+void opt_MakeQuicksave(void)
 {
 	SaveReq s;
 	int r;
@@ -3204,7 +3201,7 @@ void ls_QuickSave(void)
 	else if (!(gm_ClientModeFlags & 0x80)) {
 		d2_ShowStatusBanner("Quicksave");
 		main_RunFrameLoop(0, 0x657c7);
-		ls_CaptureSavePreview();
+		opt_CreateScreenshot();
 		ls_SaveSlotIndex = 1;
 		ls_SaveGame("Gamedata\\Saves\\Quicksave.SAV", "Quicksave", 1);
 		d2_ShowStatusBanner("");
@@ -3213,7 +3210,7 @@ void ls_QuickSave(void)
 
 /* ADDRESS: GOLDDETL 0x005c55c0 */
 /* ADDRESS: GOLDDE 0x005d7530 */
-void ls_SaveNetworkGame(char* saveName, char* saveTitle)
+void opt_MakeNetworkSave(char* saveName, char* saveTitle)
 {
 	unsigned int saveHeaderCrc;
 	Hello saveHello;
@@ -3240,7 +3237,7 @@ void ls_SaveNetworkGame(char* saveName, char* saveTitle)
 		}
 		strcpy(d2_NewGameSlots.ls_CurrentSaveTitle, saveTitle);
 		ls_SaveSlotIndex = (*(char*) &cm_SaveRequestSlot);
-		ls_LoadSavePreview("Gamedata/cities/standard.scr");
+		opt_LoadScreenshot("Gamedata/cities/standard.scr");
 		sprintf(networkSavePath, "Gamedata\\network\\%s.SAV", saveName);
 		saveStream = vfs_Tfopen(networkSavePath, "wb", vfs_RootDir);
 		if (saveStream != 0) {
@@ -3281,20 +3278,20 @@ void ls_SaveNetworkGame(char* saveName, char* saveTitle)
 /* ADDRESS: GOLDDE 0x005d7770 */
 /* ADDRESS: GOLDTL 0x005e43f0 */
 /* ADDRESS: GOLDDETL 0x005c5800 */
-void d2_RunPauseOptionsMenu(void)
+void opt_InGameOptions(void)
 {
 	char message[0x200], preview[0x9600];
 	int dialog, load_button, save_button, game_options_button, graphics_options_button, sound_options_button,
 		quit_button, resume_button, radio_group_id, clicked_element_id, quit_command;
 	int ambient_was_enabled;
 
-	ls_CaptureSavePreview();
+	opt_CreateScreenshot();
 #if defined(REBREW_GOLD)
 	memcpy(preview, (*(unsigned char (*)[1]) ls_SavePreviewPixels), 0x9600);
 #else
 	memcpy(preview, (void*) ls_SavePreviewPixels, 0x9600);
 #endif
-	d2_EnterMenuScreen();
+	opt_CreateOptionBackground();
 	dialog = d2_LoadForm(0, 0, "menu\\options");
 	d2_UpdateViewportCenter(0x24087);
 	d2_PositionFormWindows(dialog, 1);
@@ -3339,7 +3336,7 @@ void d2_RunPauseOptionsMenu(void)
 	ambient_was_enabled = d3snd_AmbientEnabled;
 	d3snd_AmbientEnabled = 0;
 	snd_StopMarketAmbient();
-	while (main_RunFrameLoop((int) d2_RunPauseOptionsMenu, 0x24087)) {
+	while (main_RunFrameLoop((int) opt_InGameOptions, 0x24087)) {
 		d2_UpdateRadioGroup(radio_group_id);
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) || *(unsigned char*) &io_LastKeyCode == 1) {
 			d2_DialogCloseRequested = 1;
@@ -3349,7 +3346,7 @@ void d2_RunPauseOptionsMenu(void)
 			if (clicked_element_id != -1) {
 				if (clicked_element_id == load_button) {
 					d2_SetFormVisibility(dialog, 0);
-					if (d2_ShowLoadGameMenu()) {
+					if (opt_LoadGame()) {
 						main_QuitAppFlag = 1;
 						main_ExitGameLoopFlag = 1;
 						main_ExitToFrameHandler((int) main_RunGameLoop);
@@ -3361,17 +3358,17 @@ void d2_RunPauseOptionsMenu(void)
 				else if (clicked_element_id == save_button) {
 					d2_SetFormVisibility(dialog, 0);
 					if (!(gm_ClientModeFlags & 4)) {
-						d2_RunSaveGameDialog(preview);
+						opt_SaveGame(preview);
 					}
 					else {
-						d2_ShowNetworkLoadGame(preview);
+						opt_SaveGameNetwork(preview);
 					}
 					d2_SetFormVisibility(dialog, 1);
 				}
 				else if (clicked_element_id == quit_button) {
 					d2_SetFormVisibility(dialog, 0);
 					io_sprintf(message, 0x1ca4);
-					if (d2_ConfirmTextIdMessageBox((int) message, 1)) {
+					if (opt_MessageBox((int) message, 1)) {
 						quit_command = cm_SendQuitGameCommand();
 						while (quit_command != -1) {
 							if (cm_GetCommandStatus(quit_command)) {
@@ -3388,17 +3385,17 @@ void d2_RunPauseOptionsMenu(void)
 				}
 				else if (clicked_element_id == game_options_button) {
 					d2_SetFormVisibility(dialog, 0);
-					d2_ShowGameOptions();
+					opt_GameOptions();
 					d2_SetFormVisibility(dialog, 1);
 				}
 				else if (clicked_element_id == graphics_options_button) {
 					d2_SetFormVisibility(dialog, 0);
-					d2_ShowGraphicsOptions();
+					opt_GfxOptions();
 					d2_SetFormVisibility(dialog, 1);
 				}
 				else if (clicked_element_id == sound_options_button) {
 					d2_SetFormVisibility(dialog, 0);
-					d2_ShowSoundOptions();
+					opt_SfxOptions();
 					d2_SetFormVisibility(dialog, 1);
 				}
 				else if (clicked_element_id == resume_button) {
@@ -3407,7 +3404,7 @@ void d2_RunPauseOptionsMenu(void)
 			}
 		}
 	}
-	d2_RestoreHudAfterPause();
+	opt_ReleaseOptionBackground();
 	if (!(gm_ClientModeFlags & 4)) {
 		tb_TimerPaused = 0;
 	}
@@ -3429,7 +3426,7 @@ void d2_RunPauseOptionsMenu(void)
 }
 
 #if !defined(REBREW_GOLD)
-void d2_ShowOptionsMenu(void)
+void opt_MenuOptions(void)
 {
 	int h;
 	int b1;
@@ -3445,7 +3442,7 @@ void d2_ShowOptionsMenu(void)
 	b2 = d2_AddMenuOptionButton(2, (int) txt_TextTable.txt_TextEntries[7263], d2_CurrentWindowId);
 	b3 = d2_AddMenuOptionButton(3, (int) txt_TextTable.txt_TextEntries[7264], d2_CurrentWindowId);
 	p = d2_CreateRadioGroup(3, b1, b2, b3);
-	while (main_RunFrameLoop((int) d2_ShowOptionsMenu, 0x24087) != 0) {
+	while (main_RunFrameLoop((int) opt_MenuOptions, 0x24087) != 0) {
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0 ||
 			(*(unsigned char*) &io_LastKeyCode) == 1) {
 			d2_DialogCloseRequested = 1;
@@ -3454,17 +3451,17 @@ void d2_ShowOptionsMenu(void)
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x18)) != 0 && d2_CurrentElementId != -1) {
 			if (d2_CurrentElementId == b1) {
 				d2_SetFormVisibility(h, 0);
-				d2_ShowGameOptions();
+				opt_GameOptions();
 				d2_SetFormVisibility(h, 1);
 			}
 			else if (d2_CurrentElementId == b2) {
 				d2_SetFormVisibility(h, 0);
-				d2_ShowGraphicsOptions();
+				opt_GfxOptions();
 				d2_SetFormVisibility(h, 1);
 			}
 			else if (d2_CurrentElementId == b3) {
 				d2_SetFormVisibility(h, 0);
-				d2_ShowSoundOptions();
+				opt_SfxOptions();
 				d2_SetFormVisibility(h, 1);
 			}
 		}

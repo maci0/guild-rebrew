@@ -10,7 +10,7 @@ Runs the load network game dialog and reads the chosen save's header to set up t
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| sequence | 2 (Feature) | 6 | 7 | `result of d2_RunLoadNetworkGameDialog; nt_PublishedSessionSlot` |
+| sequence | 2 (Feature) | 6 | 7 | `result of opt_LoadGameNetwork; nt_PublishedSessionSlot` |
 
 Reviewed: a second reader compared every transition with the code.
 
@@ -51,7 +51,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Menu | call |  | Load dialog | The host wants to continue a saved network game and sees the list of saves. |  | `d2_RunLoadNetworkGameDialog` | `ls_LoadNetworkSaveHeader:9` |
+| 0 | Menu | call |  | Load dialog | The host wants to continue a saved network game and sees the list of saves. |  | `opt_LoadGameNetwork` | `ls_LoadNetworkSaveHeader:9` |
 | 1 | Load dialog | automatic | `!picked` | Nothing chosen | The player closed the list without choosing a save. | `ret = 0` |  | `ls_LoadNetworkSaveHeader:64` |
 | 2 | Load dialog | automatic |  | Open save | The player chose a save, whose header is read next. |  | `vfs_Tfopen` | `ls_LoadNetworkSaveHeader:10` |
 | 3 | Open save | automatic | `!open_ok` | Nothing chosen | The chosen file cannot be opened. | `ret = 0` |  | `ls_LoadNetworkSaveHeader:64` |
@@ -69,7 +69,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `picked` | input | bool | 1 |  | d2_RunLoadNetworkGameDialog returned non zero. |
+| `picked` | input | bool | 1 |  | opt_LoadGameNetwork returned non zero. |
 | `open_ok` | input | bool | 1 |  | Gamedata/network/<name>.SAV could be opened. |
 | `version` | input | int | 65626 | 65536..65632 | First dword of the header. |
 | `slot_state` | output | int | 0 | 127 = 0x7f: long session record | nt_PublishedSessionSlot.slot_state. |

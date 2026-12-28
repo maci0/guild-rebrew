@@ -32,7 +32,7 @@
       "basis": "source"
     },
     {
-      "function": "ls_SaveNetworkGame",
+      "function": "opt_MakeNetworkSave",
       "module": "GOLDTL",
       "va": "0x005e41b0",
       "basis": "source"
@@ -74,8 +74,8 @@
     },
     {
       "id": "to-ls-save-network-game",
-      "label": "ls_SaveNetworkGame: saving a network game",
-      "doc": "A network game is saved: ls_SaveNetworkGame: saving a network game."
+      "label": "opt_MakeNetworkSave: saving a network game",
+      "doc": "A network game is saved: opt_MakeNetworkSave: saving a network game."
     },
     {
       "id": "to-ls-start-network-game",
@@ -126,7 +126,7 @@
     },
     {
       "id": "ls-save-network-game",
-      "label": "ls_SaveNetworkGame: saving a network game",
+      "label": "opt_MakeNetworkSave: saving a network game",
       "doc": "Saving in a network game.",
       "machine": "ls-save-network-game"
     },
@@ -202,7 +202,7 @@
       "from": "ls-save-network-game",
       "to": "idle",
       "event": "done",
-      "doc": "ls_SaveNetworkGame: saving a network game has finished its step and control returns to the caller."
+      "doc": "opt_MakeNetworkSave: saving a network game has finished its step and control returns to the caller."
     },
     {
       "from": "idle",
