@@ -43159,3 +43159,5 @@ Decision owner: user. Since 1.63.0: merged `wip/units` (130 of 154 client units 
 - Verification: Atlas refs, check, build, typecheck and browser bundling passed. The graph test exceeded its 30-second limit; 52 other tests passed.
 
 - 2026-12-28. Integrated the archive names, atlas cover and navigation, launcher, and progress reporting on the release branch. Kept the published graph design where generated figures conflicted. Decision owner is the user. Baseline raw links matched for both servers and Gold T&L. The all-target lint gate reported a lobby binding conflict and warnings, so main remains at the published baseline.
+
+- 2026-12-28. Regenerated the published figure design from the integrated counts for the push hook. Decision owner is the user. All 358 script tests passed on the merged tree.
