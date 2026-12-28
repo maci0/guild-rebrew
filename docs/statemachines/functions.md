@@ -1852,7 +1852,6 @@ Game functions cited as the source of a machine.
 | `d3_UpdateFloorLighting` | [Scene relight request (GOLD)](machines/engine3d/d3-gold-scene-lighting-update.md) | source | EXACT |
 | `d3_UpdateFloorVisibility` | [Scene frame render pass order](machines/engine3d/d3-render-scene-frame.md) | native | EXACT |
 | `d3_UpdateFreeCameraInput` | [Scene editor free camera input](machines/engine3d/d3-free-camera-input.md) | native | EXACT |
-| `d3_UpdateFrustumCellVisibility` | [Scene cell tree frustum walk](machines/engine3d/d3-frustum-cell-visibility.md) | source | EXACT |
 | `d3_UpdateLensFlareParticles` | [Spark burst particles](machines/engine3d/d3-lens-flare-particles.md) | native | EXACT |
 | `d3_UpdateLightFlicker` | [Flickering lights](machines/engine3d/d3-light-flicker.md) | source | EXACT |
 | `d3_UpdateLightningAndThunder` | [Lightning flash and thunder](machines/engine3d/d3-lightning-flash.md) | source | EXACT |
@@ -1921,6 +1920,7 @@ Game functions cited as the source of a machine.
 | `d3e_ReadSceneEvents` | [Scene and object script event table](machines/engine3d/d3-scene-event-table.md) | source | EXACT |
 | `d3e_RegisterSceneEvent` | [Scene and object script event table](machines/engine3d/d3-scene-event-table.md) | source | EXACT |
 | `d3e_RegisterSceneEvent` | [Scene objects](machines/engine3d/map-engine3d-objects.md) | source | EXACT |
+| `d3q_MarkHidden` | [Scene cell tree frustum walk](machines/engine3d/d3-frustum-cell-visibility.md) | source | EXACT |
 | `d3s_ReleaseCache` | [Interior supermap presence](machines/engine3d/d3-interior-supermap.md) | source | EXACT |
 | `d3sm_DrawMeshTriangles` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | native | EXACT |
 | `d3sm_DrawMeshTriangles` | [Software height viewport: mesh and triangle gates](machines/engine3d/d3sm-mesh-draw-gate.md) | native | EXACT |

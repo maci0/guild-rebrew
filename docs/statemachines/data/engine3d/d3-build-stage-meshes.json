@@ -91,7 +91,7 @@
       "guard": "stage == -1 && has_site",
       "calls": [
         "d3_VisitSceneObjects",
-        "d3_RemoveSubTreeFromCellTree",
+        "d3q_RemoveObjectTree",
         "d3_SetSubtreeVisible"
       ],
       "doc": "Construction has not begun. All parts are switched to scene kind 5, taken out of the cell tree and hidden.",

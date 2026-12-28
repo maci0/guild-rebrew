@@ -3222,7 +3222,7 @@ instruction, and edition differences.
 
 ### [Cutscene random seed](machines/cutscenes/cut-random-seed.md)
 
-- Callers that seed: cut_ExecuteCutscene:238 (from cutscene record +0x78); cut_RunTurnRound:199 and cut_RunCombatCutscene:67 restore a saved seed.
+- Callers that seed: cut_ExecuteCutscene:242 (from cutscene record +0x78); cut_RunTurnRound:199 and cut_RunCombatCutscene:67 restore a saved seed.
 - Every draw and the seed calls format a debug string with sprintf into a local buffer that is never shown.
 - cut_SetRandSeed: GOLD 0x004e52a0, GOLDDE 0x004e52a0, GOLDTL 0x004e6c60 and GOLDDETL 0x004d3480.
 
@@ -3295,7 +3295,7 @@ instruction, and edition differences.
 
 ### [Playing one cutscene](machines/cutscenes/cut-execute-cutscene.md)
 
-- The shipped code at 0x004e5b86 (cut_ExecuteCutscene:126) tests (flags == 0) & 2, which is never true, so the early return for events without a human player cannot happen. Such an event without flag 2 is therefore shown.
+- The shipped code at 0x004e5b86 (cut_ExecuteCutscene:130) tests (flags == 0) & 2, which is never true, so the early return for events without a human player cannot happen. Such an event without flag 2 is therefore shown.
 - The handler table is filled in cut_InitCutsceneRegistry:9-49.
 - cut_SkipMode and the turn counter are reset at 0x004e5a84 to 0x004e5abc, before the decision.
 
@@ -3811,7 +3811,7 @@ instruction, and edition differences.
 ### [Low poly character mode](machines/engine3d/ch-low-poly-mode.md)
 
 - The function loops over all 0x300 character slots, quietly selects each character's scene context and finally restores the previous one.
-- ch_LowPolyMode (0x006b5c34) lies in the initialized part of .data with the value 0, so before the first call characters have no stand-ins. Besides ch_SetLowPolyMode only cut_ExecuteCutscene writes it: 0 at 0x004e5cbf (cut_ExecuteCutscene:158) and the value read at entry back at 0x004e5ee3 (cut_ExecuteCutscene:248), skipped when the cutscene leaves through the jump at 0x004e5ed5.
+- ch_LowPolyMode (0x006b5c34) lies in the initialized part of .data with the value 0, so before the first call characters have no stand-ins. Besides ch_SetLowPolyMode only cut_ExecuteCutscene writes it: 0 at 0x004e5cbf (cut_ExecuteCutscene:162) and the value read at entry back at 0x004e5ee3 (cut_ExecuteCutscene:252), skipped when the cutscene leaves through the jump at 0x004e5ed5.
 - For an argument above 2 no stand-in work is done but 2 - mode is still stored.
 
 ### [Model animation slot playback](machines/engine3d/d3-anim-slot-playback.md)

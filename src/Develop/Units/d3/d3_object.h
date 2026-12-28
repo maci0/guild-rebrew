@@ -290,7 +290,7 @@ char d3_CollectPrefixSceneObjects(char* e, char* pfx);
 void d3_CollectSceneRenderLists(int ctx, unsigned char mask);
 int d3_CompareLightWeightDesc(float* lhs, float* rhs);
 char d3_ComputeObjectBoundingSphere(char* obj, char* cam, float* center, float* radius);
-char d3_ComputeObjectBounds(char* e, float* lo, float* hi);
+char d3q_GetObjectExtents(char* e, float* lo, float* hi);
 int d3_ComputeObjectFootprintCorners(
 	char* obj,
 	float height_limit,

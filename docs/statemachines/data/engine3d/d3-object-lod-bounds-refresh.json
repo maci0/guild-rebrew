@@ -5,7 +5,7 @@
   "parent": "map-engine3d-objects",
   "subsystem": "engine3d",
   "kind": "flags",
-  "summary": "Per object bookkeeping done by d3_UpdateSceneObjectLodAndBounds when an object is visited for drawing. It selects the LOD draw part, moves the transform dirty bit (0x04 of object+0x214) into bit 0x08, and recomputes the camera transform, the frustum result and the bounds centre only when the object was dirty or has bit 0x10 set. An object stamped with the current tick by d3_UpdateFrustumCellVisibility (its scene cell lies wholly outside the view) only gets mask 0x40, outside the view, added to its visibility byte.",
+  "summary": "Per object bookkeeping done by d3_UpdateSceneObjectLodAndBounds when an object is visited for drawing. It selects the LOD draw part, moves the transform dirty bit (0x04 of object+0x214) into bit 0x08, and recomputes the camera transform, the frustum result and the bounds centre only when the object was dirty or has bit 0x10 set. An object stamped with the current tick by d3q_MarkHidden (its scene cell lies wholly outside the view) only gets mask 0x40, outside the view, added to its visibility byte.",
   "stateVar": "object+0x214 bits 0x04, 0x08",
   "sources": [
     {
@@ -29,7 +29,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "Draw data field +0xb0 equals d3_CurrentTick: d3_UpdateFrustumCellVisibility stamped the object this frame because its scene cell lies wholly outside the camera view."
+      "doc": "Draw data field +0xb0 equals d3_CurrentTick: d3q_MarkHidden stamped the object this frame because its scene cell lies wholly outside the camera view."
     },
     {
       "name": "always",

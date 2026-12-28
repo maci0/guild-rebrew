@@ -92639,10 +92639,11 @@ type = "Corner[8]"
 name = "d3_TransformedBoundsCorners"
 size = 640
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-24T23:49:06+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-28T03:36:54+00:00"
 storage_kind = "object"
-file = "src/Develop/Units/d3/d3_quadtree.c"
+file = "src/Develop/Units/d3/d3_quad.c"
+moved_from = "src/Develop/Units/d3/d3_quadtree.c"
 
 ["GOLD.0x00633b30".verification]
 status = "DISPLACED"
@@ -92657,10 +92658,11 @@ type = "char[4]"
 name = "d3_QuadtreeNodePool"
 size = 4
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-24T23:49:06+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-28T03:36:54+00:00"
 storage_kind = "object"
-file = "src/Develop/Units/d3/d3_quadtree.c"
+file = "src/Develop/Units/d3/d3_quad.c"
+moved_from = "src/Develop/Units/d3/d3_quadtree.c"
 
 ["GOLD.0x00633db0".verification]
 status = "DISPLACED"
@@ -92675,10 +92677,11 @@ type = "char[4]"
 name = "d3_QuadtreeLinkPool"
 size = 4
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-24T23:49:06+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-28T03:36:54+00:00"
 storage_kind = "object"
-file = "src/Develop/Units/d3/d3_quadtree.c"
+file = "src/Develop/Units/d3/d3_quad.c"
+moved_from = "src/Develop/Units/d3/d3_quadtree.c"
 
 ["GOLD.0x00633db4".verification]
 status = "DISPLACED"
@@ -118043,11 +118046,11 @@ type = "Corner[8]"
 name = "d3_TransformedBoundsCorners"
 size = 640
 section = ".bss"
-updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-28T03:36:54+00:00"
 storage_kind = "object"
-file = "src/Develop/Units/d3/d3_quadtree.c"
-status = "EXACT"
+file = "src/Develop/Units/d3/d3_quad.c"
+moved_from = "src/Develop/Units/d3/d3_quadtree.c"
 
 ["GOLDTL.0x006b8720".verification]
 status = "EXACT"
@@ -118062,11 +118065,11 @@ type = "char[4]"
 name = "d3_QuadtreeNodePool"
 size = 4
 section = ".bss"
-updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-28T03:36:54+00:00"
 storage_kind = "object"
-file = "src/Develop/Units/d3/d3_quadtree.c"
-status = "EXACT"
+file = "src/Develop/Units/d3/d3_quad.c"
+moved_from = "src/Develop/Units/d3/d3_quadtree.c"
 
 ["GOLDTL.0x006b89a0".verification]
 status = "EXACT"
@@ -118081,11 +118084,11 @@ type = "char[4]"
 name = "d3_QuadtreeLinkPool"
 size = 4
 section = ".bss"
-updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-28T03:36:54+00:00"
 storage_kind = "object"
-file = "src/Develop/Units/d3/d3_quadtree.c"
-status = "EXACT"
+file = "src/Develop/Units/d3/d3_quad.c"
+moved_from = "src/Develop/Units/d3/d3_quadtree.c"
 
 ["GOLDTL.0x006b89a4".verification]
 status = "EXACT"
@@ -135942,30 +135945,33 @@ type = "Corner[8]"
 name = "d3_TransformedBoundsCorners"
 size = 640
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-24T23:49:12+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-28T03:36:54+00:00"
 storage_kind = "object"
-file = "src/Develop/Units/d3/d3_quadtree.c"
+file = "src/Develop/Units/d3/d3_quad.c"
+moved_from = "src/Develop/Units/d3/d3_quadtree.c"
 
 ["GOLDDETL.0x00661cc0"]
 type = "char[4]"
 name = "d3_QuadtreeNodePool"
 size = 4
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-24T23:49:12+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-28T03:36:54+00:00"
 storage_kind = "object"
-file = "src/Develop/Units/d3/d3_quadtree.c"
+file = "src/Develop/Units/d3/d3_quad.c"
+moved_from = "src/Develop/Units/d3/d3_quadtree.c"
 
 ["GOLDDETL.0x00661cc4"]
 type = "char[4]"
 name = "d3_QuadtreeLinkPool"
 size = 4
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-24T23:49:12+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-28T03:36:54+00:00"
 storage_kind = "object"
-file = "src/Develop/Units/d3/d3_quadtree.c"
+file = "src/Develop/Units/d3/d3_quad.c"
+moved_from = "src/Develop/Units/d3/d3_quadtree.c"
 
 ["GOLDDETL.0x00661cd0"]
 type = "int"
@@ -186420,20 +186426,22 @@ name = "d3_TransformedBoundsCorners"
 type = "Corner[8]"
 size = 640
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-24T23:49:08+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-28T03:36:54+00:00"
 storage_kind = "object"
-file = "src/Develop/Units/d3/d3_quadtree.c"
+file = "src/Develop/Units/d3/d3_quad.c"
+moved_from = "src/Develop/Units/d3/d3_quadtree.c"
 
 ["GOLDDE.0x00633db0"]
 name = "d3_QuadtreeNodePool"
 type = "char[4]"
 size = 4
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-24T23:49:08+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-28T03:36:54+00:00"
 storage_kind = "object"
-file = "src/Develop/Units/d3/d3_quadtree.c"
+file = "src/Develop/Units/d3/d3_quad.c"
+moved_from = "src/Develop/Units/d3/d3_quadtree.c"
 
 ["GOLDDE.0x00633db4"]
 name = "d3_QuadtreeLinkPool"
@@ -186441,9 +186449,10 @@ type = "char[4]"
 size = 4
 section = ".bss"
 storage_kind = "object"
-updated_by = "data"
-updated_at = "2026-12-24T23:49:08+00:00"
-file = "src/Develop/Units/d3/d3_quadtree.c"
+updated_by = "rehome"
+updated_at = "2026-12-28T03:36:54+00:00"
+file = "src/Develop/Units/d3/d3_quad.c"
+moved_from = "src/Develop/Units/d3/d3_quadtree.c"
 
 ["GOLDDE.0x00633db8"]
 name = "d3s_ShadowCacheCapacity"

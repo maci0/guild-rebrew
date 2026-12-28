@@ -112,7 +112,7 @@ char d3_MoveObjectToScene(struct D3_SCENE_OBJ* o, struct D3_SCENE_CTX* from, str
 #ifndef REBREW_SERVER
 struct Box;
 struct Corner;
-struct Corner* d3_TransformBoundsCorners(struct Box* b, float* o, float* m);
+struct Corner* d3q_GetBBox(struct Box* b, float* o, float* m);
 #endif
 
 int d3_FreeRenderVertexBuffers(void);

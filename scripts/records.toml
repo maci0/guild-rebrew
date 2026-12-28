@@ -2148,8 +2148,8 @@ header = "src/Develop/Units/d3/d3_quadtree_record.h"
 include = "Develop/Units/d3/d3_quadtree_record.h"
 stride = 0x48
 access_views = true
-producer_functions = ["d3_BuildSceneQuadtree", "d3_CollectObjectsInBounds"]
-seed_locals = ["d3_BuildSceneQuadtree:ctx", "d3_CollectObjectsInBounds:ctx"]
+producer_functions = ["d3q_Create", "d3q_AddAllInside"]
+seed_locals = ["d3q_Create:ctx", "d3q_AddAllInside:ctx"]
 [records.d3_quadtree_record.field_names]
 "0x30" = "object_count"
 "0x34" = "split_limit"
@@ -2157,16 +2157,16 @@ seed_locals = ["d3_BuildSceneQuadtree:ctx", "d3_CollectObjectsInBounds:ctx"]
 "0x44" = "scene_object_mask"
 
 [[records.d3_quadtree_record.consumer_params]]
-function = "d3_SplitQuadtreeNode"
+function = "d3q_SplitNode"
 param_index = 0
 [[records.d3_quadtree_record.consumer_params]]
-function = "d3_FreeQuadtreeNode"
+function = "d3q_Delete"
 param_index = 0
 [[records.d3_quadtree_record.consumer_params]]
-function = "d3_PopulateQuadtreeNode"
+function = "d3q_AddObjectTree"
 param_index = 1
 [[records.d3_quadtree_record.consumer_params]]
-function = "d3_CollectActiveMeshObjects"
+function = "d3q_AddObject2Node"
 param_index = 1
 
 [records.d2_control_gold]

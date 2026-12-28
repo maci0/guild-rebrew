@@ -470,7 +470,7 @@
         "gm_ResolveEntityById",
         "lc_GetGebaeudeBauplatz",
         "d3_VisitSceneObjects",
-        "d3_RemoveSubTreeFromCellTree",
+        "d3q_RemoveObjectTree",
         "d3_DestroyObject"
       ],
       "doc": "The lot is clear. The plant objects are deleted, the work clock (+0x60) starts at the current time with no carried minutes (+0xb4 = 0), and the state advances locally. The next check is due in 10 minutes.",

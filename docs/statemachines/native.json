@@ -253,7 +253,7 @@
   "size": 161,
   "verdict": "twin",
   "twin": "GOLDTL 0x00455000",
-  "function": "d3_RemoveObjectFromCellTree",
+  "function": "d3q_RemoveObject",
   "reason": "Same calls and constants."
  },
  {
@@ -2756,7 +2756,7 @@
   "size": 161,
   "verdict": "twin",
   "twin": "GOLD 0x004586c0",
-  "function": "d3_RemoveObjectFromCellTree",
+  "function": "d3q_RemoveObject",
   "reason": "Same size and same code; only absolute addresses and external call targets differ."
  },
  {

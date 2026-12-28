@@ -4,7 +4,7 @@ Generated from [`data/engine3d/d3-object-lod-bounds-refresh.json`](../../data/en
 
 [Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Scene objects](map-engine3d-objects.md)
 
-Per object bookkeeping done by d3_UpdateSceneObjectLodAndBounds when an object is visited for drawing. It selects the LOD draw part, moves the transform dirty bit (0x04 of object+0x214) into bit 0x08, and recomputes the camera transform, the frustum result and the bounds centre only when the object was dirty or has bit 0x10 set. An object stamped with the current tick by d3_UpdateFrustumCellVisibility (its scene cell lies wholly outside the view) only gets mask 0x40, outside the view, added to its visibility byte.
+Per object bookkeeping done by d3_UpdateSceneObjectLodAndBounds when an object is visited for drawing. It selects the LOD draw part, moves the transform dirty bit (0x04 of object+0x214) into bit 0x08, and recomputes the camera transform, the frustum result and the bounds centre only when the object was dirty or has bit 0x10 set. An object stamped with the current tick by d3q_MarkHidden (its scene cell lies wholly outside the view) only gets mask 0x40, outside the view, added to its visibility byte.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/d3-object-lod-bounds-refresh)
 
@@ -61,7 +61,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `has_lod` | input | bool | 1 |  | d3_SelectObjectLod returned a draw part. |
-| `same_tick` | input | bool | 0 |  | Draw data field +0xb0 equals d3_CurrentTick: d3_UpdateFrustumCellVisibility stamped the object this frame because its scene cell lies wholly outside the camera view. |
+| `same_tick` | input | bool | 0 |  | Draw data field +0xb0 equals d3_CurrentTick: d3q_MarkHidden stamped the object this frame because its scene cell lies wholly outside the camera view. |
 | `always` | input | bool | 0 |  | Bit 0x10 of object+0x214. |
 | `recomputed` | output | bool | 0 |  | Camera transform and frustum test were redone. |
 | `vis40` | output | bool | 0 |  | Mask 0x40 (outside the view) was ORed into the visibility byte at draw data +0x163d. |

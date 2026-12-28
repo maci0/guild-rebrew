@@ -84893,13 +84893,13 @@ updated_by = "test"
 size = 81
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T23:46:56+00:00"
-file = "src/Develop/Units/d3/d3_quadtree.c"
-name = "d3_FreeQuadtreeNode"
-symbol = "_d3_FreeQuadtreeNode"
+updated_at = "2026-12-28T03:36:49+00:00"
+file = "src/Develop/Units/d3/d3_quad.c"
+name = "d3q_Delete"
+symbol = "_d3q_Delete"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_FreeQuadtreeNode.c"
+moved_from = "src/Develop/Units/d3/d3_quadtree.c"
 
 ["GOLD.0x00457c20".verification]
 source_hash = "be047b836562527d02158df7f18a94ca3712b5e37bbb4e23da3b3d148a30eb75"
@@ -84992,13 +84992,13 @@ kind = "FUNCTION"
 size = 97
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T23:46:56+00:00"
-file = "src/Develop/Units/d3/d3_quadtree.c"
-symbol = "_d3_CollectActiveMeshObjects"
+updated_at = "2026-12-28T03:36:49+00:00"
+file = "src/Develop/Units/d3/d3_quad.c"
+symbol = "_d3q_AddObject2Node"
 kind = "FUNCTION"
-name = "d3_CollectActiveMeshObjects"
+name = "d3q_AddObject2Node"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_CollectActiveMeshObjects.c"
+moved_from = "src/Develop/Units/d3/d3_quadtree.c"
 
 ["GOLD.0x00457c80".verification]
 source_hash = "be047b836562527d02158df7f18a94ca3712b5e37bbb4e23da3b3d148a30eb75"
@@ -85026,13 +85026,13 @@ measured_at = "2026-12-26T17:04:27+00:00"
 size = 167
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:08:58+00:00"
-file = "src/Develop/Units/d3/d3_quadtree.c"
-symbol = "_d3_CollectObjectsInBounds"
+updated_at = "2026-12-28T03:36:49+00:00"
+file = "src/Develop/Units/d3/d3_quad.c"
+symbol = "_d3q_AddAllInside"
 kind = "FUNCTION"
-name = "d3_CollectObjectsInBounds"
+name = "d3q_AddAllInside"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d3_quadtree.c"
+moved_from = "src/Develop/Units/d3/d3_quadtree.c"
 
 ["GOLD.0x00457cf0".verification]
 source_hash = "be047b836562527d02158df7f18a94ca3712b5e37bbb4e23da3b3d148a30eb75"
@@ -85072,13 +85072,13 @@ updated_by = "verify"
 size = 364
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T23:46:56+00:00"
-file = "src/Develop/Units/d3/d3_quadtree.c"
-name = "d3_ComputeObjectBounds"
-symbol = "_d3_ComputeObjectBounds"
+updated_at = "2026-12-28T03:36:49+00:00"
+file = "src/Develop/Units/d3/d3_quad.c"
+name = "d3q_GetObjectExtents"
+symbol = "_d3q_GetObjectExtents"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_ComputeObjectBounds.c"
+moved_from = "src/Develop/Units/d3/d3_quadtree.c"
 
 ["GOLD.0x00457da0".verification]
 source_hash = "be047b836562527d02158df7f18a94ca3712b5e37bbb4e23da3b3d148a30eb75"
@@ -85172,13 +85172,13 @@ kind = "FUNCTION"
 size = 940
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:08:58+00:00"
-file = "src/Develop/Units/d3/d3_quadtree.c"
-name = "d3_SplitQuadtreeNode"
-symbol = "_d3_SplitQuadtreeNode"
+updated_at = "2026-12-28T03:36:49+00:00"
+file = "src/Develop/Units/d3/d3_quad.c"
+name = "d3q_SplitNode"
+symbol = "_d3q_SplitNode"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d3_quadtree.c"
+moved_from = "src/Develop/Units/d3/d3_quadtree.c"
 
 ["GOLD.0x00457f10".verification]
 source_hash = "be047b836562527d02158df7f18a94ca3712b5e37bbb4e23da3b3d148a30eb75"
@@ -85278,13 +85278,13 @@ updated_by = "test"
 size = 141
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T23:46:56+00:00"
-file = "src/Develop/Units/d3/d3_quadtree.c"
-symbol = "_d3_BuildSceneQuadtree"
+updated_at = "2026-12-28T03:36:49+00:00"
+file = "src/Develop/Units/d3/d3_quad.c"
+symbol = "_d3q_Create"
 kind = "FUNCTION"
-name = "d3_BuildSceneQuadtree"
+name = "d3q_Create"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_BuildSceneQuadtree.c"
+moved_from = "src/Develop/Units/d3/d3_quadtree.c"
 
 ["GOLD.0x004582c0".verification]
 source_hash = "be047b836562527d02158df7f18a94ca3712b5e37bbb4e23da3b3d148a30eb75"
@@ -85312,13 +85312,13 @@ measured_at = "2026-12-26T17:04:27+00:00"
 size = 743
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T23:46:56+00:00"
-file = "src/Develop/Units/d3/d3_quadtree.c"
-symbol = "_d3_TransformBoundsCorners"
-name = "d3_TransformBoundsCorners"
+updated_at = "2026-12-28T03:36:49+00:00"
+file = "src/Develop/Units/d3/d3_quad.c"
+symbol = "_d3q_GetBBox"
+name = "d3q_GetBBox"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_TransformBoundsCorners.c"
+moved_from = "src/Develop/Units/d3/d3_quadtree.c"
 
 ["GOLD.0x00458350".verification]
 source_hash = "be047b836562527d02158df7f18a94ca3712b5e37bbb4e23da3b3d148a30eb75"
@@ -85346,13 +85346,13 @@ measured_at = "2026-12-26T17:04:27+00:00"
 size = 128
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T23:46:56+00:00"
-file = "src/Develop/Units/d3/d3_quadtree.c"
-symbol = "_d3_UpdateFrustumCellVisibility"
+updated_at = "2026-12-28T03:36:49+00:00"
+file = "src/Develop/Units/d3/d3_quad.c"
+symbol = "_d3q_MarkHidden"
 kind = "FUNCTION"
-name = "d3_UpdateFrustumCellVisibility"
+name = "d3q_MarkHidden"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_UpdateFrustumCellVisibility.c"
+moved_from = "src/Develop/Units/d3/d3_quadtree.c"
 
 ["GOLD.0x00458640".verification]
 source_hash = "be047b836562527d02158df7f18a94ca3712b5e37bbb4e23da3b3d148a30eb75"
@@ -85380,13 +85380,13 @@ measured_at = "2026-12-26T17:04:27+00:00"
 size = 161
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T23:46:56+00:00"
-file = "src/Develop/Units/d3/d3_quadtree.c"
-name = "d3_RemoveObjectFromCellTree"
-symbol = "_d3_RemoveObjectFromCellTree"
+updated_at = "2026-12-28T03:36:49+00:00"
+file = "src/Develop/Units/d3/d3_quad.c"
+name = "d3q_RemoveObject"
+symbol = "_d3q_RemoveObject"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_RemoveObjectFromCellTree.c"
+moved_from = "src/Develop/Units/d3/d3_quadtree.c"
 
 ["GOLD.0x004586c0".verification]
 source_hash = "be047b836562527d02158df7f18a94ca3712b5e37bbb4e23da3b3d148a30eb75"
@@ -85491,13 +85491,13 @@ kind = "FUNCTION"
 size = 48
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T23:46:56+00:00"
-file = "src/Develop/Units/d3/d3_quadtree.c"
-symbol = "_d3_RemoveSubTreeFromCellTree"
+updated_at = "2026-12-28T03:36:49+00:00"
+file = "src/Develop/Units/d3/d3_quad.c"
+symbol = "_d3q_RemoveObjectTree"
 kind = "FUNCTION"
-name = "d3_RemoveSubTreeFromCellTree"
+name = "d3q_RemoveObjectTree"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_RemoveSubTreeFromCellTree.c"
+moved_from = "src/Develop/Units/d3/d3_quadtree.c"
 
 ["GOLD.0x00458770".verification]
 source_hash = "be047b836562527d02158df7f18a94ca3712b5e37bbb4e23da3b3d148a30eb75"
@@ -85525,13 +85525,13 @@ measured_at = "2026-12-26T17:04:27+00:00"
 size = 81
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T23:46:56+00:00"
-file = "src/Develop/Units/d3/d3_quadtree.c"
-name = "d3_PopulateQuadtreeNode"
-symbol = "_d3_PopulateQuadtreeNode"
+updated_at = "2026-12-28T03:36:49+00:00"
+file = "src/Develop/Units/d3/d3_quad.c"
+name = "d3q_AddObjectTree"
+symbol = "_d3q_AddObjectTree"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_PopulateQuadtreeNode.c"
+moved_from = "src/Develop/Units/d3/d3_quadtree.c"
 
 ["GOLD.0x004587a0".verification]
 source_hash = "be047b836562527d02158df7f18a94ca3712b5e37bbb4e23da3b3d148a30eb75"
@@ -410058,13 +410058,13 @@ updated_by = "test"
 size = 81
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T23:47:00+00:00"
-file = "src/Develop/Units/d3/d3_quadtree.c"
-name = "d3_FreeQuadtreeNode"
+updated_at = "2026-12-28T03:36:49+00:00"
+file = "src/Develop/Units/d3/d3_quad.c"
+name = "d3q_Delete"
 kind = "FUNCTION"
-symbol = "_d3_FreeQuadtreeNode"
+symbol = "_d3q_Delete"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_FreeQuadtreeNode.c"
+moved_from = "src/Develop/Units/d3/d3_quadtree.c"
 
 ["GOLDDE.0x00457c30".verification]
 source_hash = "be047b836562527d02158df7f18a94ca3712b5e37bbb4e23da3b3d148a30eb75"
@@ -410092,13 +410092,13 @@ measured_at = "2026-12-26T17:05:11+00:00"
 size = 97
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T23:47:00+00:00"
-file = "src/Develop/Units/d3/d3_quadtree.c"
-name = "d3_CollectActiveMeshObjects"
+updated_at = "2026-12-28T03:36:49+00:00"
+file = "src/Develop/Units/d3/d3_quad.c"
+name = "d3q_AddObject2Node"
 kind = "FUNCTION"
-symbol = "_d3_CollectActiveMeshObjects"
+symbol = "_d3q_AddObject2Node"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_CollectActiveMeshObjects.c"
+moved_from = "src/Develop/Units/d3/d3_quadtree.c"
 
 ["GOLDDE.0x00457c90".verification]
 source_hash = "be047b836562527d02158df7f18a94ca3712b5e37bbb4e23da3b3d148a30eb75"
@@ -410126,13 +410126,13 @@ measured_at = "2026-12-26T17:05:11+00:00"
 size = 167
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:54:27+00:00"
-file = "src/Develop/Units/d3/d3_quadtree.c"
-name = "d3_CollectObjectsInBounds"
+updated_at = "2026-12-28T03:36:49+00:00"
+file = "src/Develop/Units/d3/d3_quad.c"
+name = "d3q_AddAllInside"
 kind = "FUNCTION"
-symbol = "_d3_CollectObjectsInBounds"
+symbol = "_d3q_AddAllInside"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d3_quadtree.c"
+moved_from = "src/Develop/Units/d3/d3_quadtree.c"
 
 ["GOLDDE.0x00457d00".verification]
 source_hash = "be047b836562527d02158df7f18a94ca3712b5e37bbb4e23da3b3d148a30eb75"
@@ -410160,13 +410160,13 @@ measured_at = "2026-12-26T17:05:11+00:00"
 size = 364
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T23:47:00+00:00"
-file = "src/Develop/Units/d3/d3_quadtree.c"
-name = "d3_ComputeObjectBounds"
+updated_at = "2026-12-28T03:36:49+00:00"
+file = "src/Develop/Units/d3/d3_quad.c"
+name = "d3q_GetObjectExtents"
 kind = "FUNCTION"
-symbol = "_d3_ComputeObjectBounds"
+symbol = "_d3q_GetObjectExtents"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_ComputeObjectBounds.c"
+moved_from = "src/Develop/Units/d3/d3_quadtree.c"
 
 ["GOLDDE.0x00457db0".verification]
 source_hash = "be047b836562527d02158df7f18a94ca3712b5e37bbb4e23da3b3d148a30eb75"
@@ -410194,13 +410194,13 @@ measured_at = "2026-12-26T17:05:11+00:00"
 size = 940
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:54:27+00:00"
-file = "src/Develop/Units/d3/d3_quadtree.c"
-name = "d3_SplitQuadtreeNode"
+updated_at = "2026-12-28T03:36:49+00:00"
+file = "src/Develop/Units/d3/d3_quad.c"
+name = "d3q_SplitNode"
 kind = "FUNCTION"
-symbol = "_d3_SplitQuadtreeNode"
+symbol = "_d3q_SplitNode"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d3_quadtree.c"
+moved_from = "src/Develop/Units/d3/d3_quadtree.c"
 
 ["GOLDDE.0x00457f20".verification]
 source_hash = "be047b836562527d02158df7f18a94ca3712b5e37bbb4e23da3b3d148a30eb75"
@@ -410228,13 +410228,13 @@ measured_at = "2026-12-26T17:05:11+00:00"
 size = 141
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T23:47:00+00:00"
-file = "src/Develop/Units/d3/d3_quadtree.c"
-name = "d3_BuildSceneQuadtree"
+updated_at = "2026-12-28T03:36:49+00:00"
+file = "src/Develop/Units/d3/d3_quad.c"
+name = "d3q_Create"
 kind = "FUNCTION"
-symbol = "_d3_BuildSceneQuadtree"
+symbol = "_d3q_Create"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_BuildSceneQuadtree.c"
+moved_from = "src/Develop/Units/d3/d3_quadtree.c"
 
 ["GOLDDE.0x004582d0".verification]
 source_hash = "be047b836562527d02158df7f18a94ca3712b5e37bbb4e23da3b3d148a30eb75"
@@ -410262,13 +410262,13 @@ measured_at = "2026-12-26T17:05:11+00:00"
 size = 743
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T23:47:00+00:00"
-file = "src/Develop/Units/d3/d3_quadtree.c"
-name = "d3_TransformBoundsCorners"
+updated_at = "2026-12-28T03:36:49+00:00"
+file = "src/Develop/Units/d3/d3_quad.c"
+name = "d3q_GetBBox"
 kind = "FUNCTION"
-symbol = "_d3_TransformBoundsCorners"
+symbol = "_d3q_GetBBox"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_TransformBoundsCorners.c"
+moved_from = "src/Develop/Units/d3/d3_quadtree.c"
 
 ["GOLDDE.0x00458360".verification]
 source_hash = "be047b836562527d02158df7f18a94ca3712b5e37bbb4e23da3b3d148a30eb75"
@@ -410296,13 +410296,13 @@ measured_at = "2026-12-26T17:05:11+00:00"
 size = 128
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T23:47:00+00:00"
-file = "src/Develop/Units/d3/d3_quadtree.c"
-name = "d3_UpdateFrustumCellVisibility"
+updated_at = "2026-12-28T03:36:49+00:00"
+file = "src/Develop/Units/d3/d3_quad.c"
+name = "d3q_MarkHidden"
 kind = "FUNCTION"
-symbol = "_d3_UpdateFrustumCellVisibility"
+symbol = "_d3q_MarkHidden"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_UpdateFrustumCellVisibility.c"
+moved_from = "src/Develop/Units/d3/d3_quadtree.c"
 
 ["GOLDDE.0x00458650".verification]
 source_hash = "be047b836562527d02158df7f18a94ca3712b5e37bbb4e23da3b3d148a30eb75"
@@ -410330,13 +410330,13 @@ measured_at = "2026-12-26T17:05:11+00:00"
 size = 161
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T23:47:00+00:00"
-file = "src/Develop/Units/d3/d3_quadtree.c"
-name = "d3_RemoveObjectFromCellTree"
+updated_at = "2026-12-28T03:36:49+00:00"
+file = "src/Develop/Units/d3/d3_quad.c"
+name = "d3q_RemoveObject"
 kind = "FUNCTION"
-symbol = "_d3_RemoveObjectFromCellTree"
+symbol = "_d3q_RemoveObject"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_RemoveObjectFromCellTree.c"
+moved_from = "src/Develop/Units/d3/d3_quadtree.c"
 
 ["GOLDDE.0x004586d0".verification]
 source_hash = "be047b836562527d02158df7f18a94ca3712b5e37bbb4e23da3b3d148a30eb75"
@@ -410370,13 +410370,13 @@ updated_by = "test"
 size = 48
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T23:47:00+00:00"
-file = "src/Develop/Units/d3/d3_quadtree.c"
-name = "d3_RemoveSubTreeFromCellTree"
+updated_at = "2026-12-28T03:36:49+00:00"
+file = "src/Develop/Units/d3/d3_quad.c"
+name = "d3q_RemoveObjectTree"
 kind = "FUNCTION"
-symbol = "_d3_RemoveSubTreeFromCellTree"
+symbol = "_d3q_RemoveObjectTree"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_RemoveSubTreeFromCellTree.c"
+moved_from = "src/Develop/Units/d3/d3_quadtree.c"
 
 ["GOLDDE.0x00458780".verification]
 source_hash = "be047b836562527d02158df7f18a94ca3712b5e37bbb4e23da3b3d148a30eb75"
@@ -410404,13 +410404,13 @@ measured_at = "2026-12-26T17:05:11+00:00"
 size = 81
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T23:47:00+00:00"
-file = "src/Develop/Units/d3/d3_quadtree.c"
-name = "d3_PopulateQuadtreeNode"
+updated_at = "2026-12-28T03:36:49+00:00"
+file = "src/Develop/Units/d3/d3_quad.c"
+name = "d3q_AddObjectTree"
 kind = "FUNCTION"
-symbol = "_d3_PopulateQuadtreeNode"
+symbol = "_d3q_AddObjectTree"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_PopulateQuadtreeNode.c"
+moved_from = "src/Develop/Units/d3/d3_quadtree.c"
 
 ["GOLDDE.0x004587b0".verification]
 source_hash = "be047b836562527d02158df7f18a94ca3712b5e37bbb4e23da3b3d148a30eb75"
@@ -575073,13 +575073,13 @@ measured_at = "2026-12-27T14:09:30+00:00"
 size = 81
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T23:47:04+00:00"
-file = "src/Develop/Units/d3/d3_quadtree.c"
-name = "d3_FreeQuadtreeNode"
+updated_at = "2026-12-28T03:36:49+00:00"
+file = "src/Develop/Units/d3/d3_quad.c"
+name = "d3q_Delete"
 kind = "FUNCTION"
-symbol = "_d3_FreeQuadtreeNode"
+symbol = "_d3q_Delete"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_FreeQuadtreeNode.c"
+moved_from = "src/Develop/Units/d3/d3_quadtree.c"
 
 ["GOLDDETL.0x00449e10".verification]
 source_hash = "be047b836562527d02158df7f18a94ca3712b5e37bbb4e23da3b3d148a30eb75"
@@ -575107,13 +575107,13 @@ measured_at = "2026-12-26T17:05:51+00:00"
 size = 97
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T23:47:04+00:00"
-file = "src/Develop/Units/d3/d3_quadtree.c"
-name = "d3_CollectActiveMeshObjects"
+updated_at = "2026-12-28T03:36:49+00:00"
+file = "src/Develop/Units/d3/d3_quad.c"
+name = "d3q_AddObject2Node"
 kind = "FUNCTION"
-symbol = "_d3_CollectActiveMeshObjects"
+symbol = "_d3q_AddObject2Node"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_CollectActiveMeshObjects.c"
+moved_from = "src/Develop/Units/d3/d3_quadtree.c"
 
 ["GOLDDETL.0x00449e70".verification]
 source_hash = "be047b836562527d02158df7f18a94ca3712b5e37bbb4e23da3b3d148a30eb75"
@@ -575141,13 +575141,13 @@ measured_at = "2026-12-26T17:05:51+00:00"
 size = 167
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:09:03+00:00"
-file = "src/Develop/Units/d3/d3_quadtree.c"
-name = "d3_CollectObjectsInBounds"
+updated_at = "2026-12-28T03:36:49+00:00"
+file = "src/Develop/Units/d3/d3_quad.c"
+name = "d3q_AddAllInside"
 kind = "FUNCTION"
-symbol = "_d3_CollectObjectsInBounds"
+symbol = "_d3q_AddAllInside"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d3_quadtree.c"
+moved_from = "src/Develop/Units/d3/d3_quadtree.c"
 
 ["GOLDDETL.0x00449ee0".verification]
 source_hash = "be047b836562527d02158df7f18a94ca3712b5e37bbb4e23da3b3d148a30eb75"
@@ -575175,13 +575175,13 @@ measured_at = "2026-12-26T17:05:51+00:00"
 size = 363
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T23:47:04+00:00"
-file = "src/Develop/Units/d3/d3_quadtree.c"
-name = "d3_ComputeObjectBounds"
+updated_at = "2026-12-28T03:36:49+00:00"
+file = "src/Develop/Units/d3/d3_quad.c"
+name = "d3q_GetObjectExtents"
 kind = "FUNCTION"
-symbol = "_d3_ComputeObjectBounds"
+symbol = "_d3q_GetObjectExtents"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_ComputeObjectBounds.c"
+moved_from = "src/Develop/Units/d3/d3_quadtree.c"
 
 ["GOLDDETL.0x00449f90".verification]
 source_hash = "be047b836562527d02158df7f18a94ca3712b5e37bbb4e23da3b3d148a30eb75"
@@ -575209,13 +575209,13 @@ measured_at = "2026-12-26T17:05:51+00:00"
 size = 940
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:09:03+00:00"
-file = "src/Develop/Units/d3/d3_quadtree.c"
-name = "d3_SplitQuadtreeNode"
+updated_at = "2026-12-28T03:36:49+00:00"
+file = "src/Develop/Units/d3/d3_quad.c"
+name = "d3q_SplitNode"
 kind = "FUNCTION"
-symbol = "_d3_SplitQuadtreeNode"
+symbol = "_d3q_SplitNode"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d3_quadtree.c"
+moved_from = "src/Develop/Units/d3/d3_quadtree.c"
 
 ["GOLDDETL.0x0044a100".verification]
 source_hash = "be047b836562527d02158df7f18a94ca3712b5e37bbb4e23da3b3d148a30eb75"
@@ -575249,13 +575249,13 @@ updated_by = "test"
 size = 141
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T23:47:04+00:00"
-file = "src/Develop/Units/d3/d3_quadtree.c"
-name = "d3_BuildSceneQuadtree"
+updated_at = "2026-12-28T03:36:49+00:00"
+file = "src/Develop/Units/d3/d3_quad.c"
+name = "d3q_Create"
 kind = "FUNCTION"
-symbol = "_d3_BuildSceneQuadtree"
+symbol = "_d3q_Create"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_BuildSceneQuadtree.c"
+moved_from = "src/Develop/Units/d3/d3_quadtree.c"
 
 ["GOLDDETL.0x0044a4b0".verification]
 source_hash = "be047b836562527d02158df7f18a94ca3712b5e37bbb4e23da3b3d148a30eb75"
@@ -575283,13 +575283,13 @@ measured_at = "2026-12-26T17:05:51+00:00"
 size = 743
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T23:47:04+00:00"
-file = "src/Develop/Units/d3/d3_quadtree.c"
-name = "d3_TransformBoundsCorners"
+updated_at = "2026-12-28T03:36:49+00:00"
+file = "src/Develop/Units/d3/d3_quad.c"
+name = "d3q_GetBBox"
 kind = "FUNCTION"
-symbol = "_d3_TransformBoundsCorners"
+symbol = "_d3q_GetBBox"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_TransformBoundsCorners.c"
+moved_from = "src/Develop/Units/d3/d3_quadtree.c"
 
 ["GOLDDETL.0x0044a540".verification]
 source_hash = "be047b836562527d02158df7f18a94ca3712b5e37bbb4e23da3b3d148a30eb75"
@@ -575317,13 +575317,13 @@ measured_at = "2026-12-26T17:05:51+00:00"
 size = 128
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T23:47:04+00:00"
-file = "src/Develop/Units/d3/d3_quadtree.c"
-name = "d3_UpdateFrustumCellVisibility"
+updated_at = "2026-12-28T03:36:49+00:00"
+file = "src/Develop/Units/d3/d3_quad.c"
+name = "d3q_MarkHidden"
 kind = "FUNCTION"
-symbol = "_d3_UpdateFrustumCellVisibility"
+symbol = "_d3q_MarkHidden"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_UpdateFrustumCellVisibility.c"
+moved_from = "src/Develop/Units/d3/d3_quadtree.c"
 
 ["GOLDDETL.0x0044a830".verification]
 source_hash = "be047b836562527d02158df7f18a94ca3712b5e37bbb4e23da3b3d148a30eb75"
@@ -575351,13 +575351,13 @@ measured_at = "2026-12-26T17:05:51+00:00"
 size = 161
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T23:47:04+00:00"
-file = "src/Develop/Units/d3/d3_quadtree.c"
-name = "d3_RemoveObjectFromCellTree"
+updated_at = "2026-12-28T03:36:49+00:00"
+file = "src/Develop/Units/d3/d3_quad.c"
+name = "d3q_RemoveObject"
 kind = "FUNCTION"
-symbol = "_d3_RemoveObjectFromCellTree"
+symbol = "_d3q_RemoveObject"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_RemoveObjectFromCellTree.c"
+moved_from = "src/Develop/Units/d3/d3_quadtree.c"
 
 ["GOLDDETL.0x0044a8b0".verification]
 source_hash = "be047b836562527d02158df7f18a94ca3712b5e37bbb4e23da3b3d148a30eb75"
@@ -575385,13 +575385,13 @@ measured_at = "2026-12-26T17:05:51+00:00"
 size = 48
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T23:47:04+00:00"
-file = "src/Develop/Units/d3/d3_quadtree.c"
-name = "d3_RemoveSubTreeFromCellTree"
+updated_at = "2026-12-28T03:36:49+00:00"
+file = "src/Develop/Units/d3/d3_quad.c"
+name = "d3q_RemoveObjectTree"
 kind = "FUNCTION"
-symbol = "_d3_RemoveSubTreeFromCellTree"
+symbol = "_d3q_RemoveObjectTree"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_RemoveSubTreeFromCellTree.c"
+moved_from = "src/Develop/Units/d3/d3_quadtree.c"
 
 ["GOLDDETL.0x0044a960".verification]
 source_hash = "be047b836562527d02158df7f18a94ca3712b5e37bbb4e23da3b3d148a30eb75"
@@ -575419,13 +575419,13 @@ measured_at = "2026-12-26T17:05:51+00:00"
 size = 81
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T23:47:04+00:00"
-file = "src/Develop/Units/d3/d3_quadtree.c"
-name = "d3_PopulateQuadtreeNode"
+updated_at = "2026-12-28T03:36:49+00:00"
+file = "src/Develop/Units/d3/d3_quad.c"
+name = "d3q_AddObjectTree"
 kind = "FUNCTION"
-symbol = "_d3_PopulateQuadtreeNode"
+symbol = "_d3q_AddObjectTree"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_PopulateQuadtreeNode.c"
+moved_from = "src/Develop/Units/d3/d3_quadtree.c"
 
 ["GOLDDETL.0x0044a990".verification]
 source_hash = "be047b836562527d02158df7f18a94ca3712b5e37bbb4e23da3b3d148a30eb75"
@@ -795206,21 +795206,20 @@ updated_by = "verify"
 ["GOLDTL.0x00454560"]
 size = 81
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
-file = "src/Develop/Units/d3/d3_quadtree.c"
-symbol = "_d3_FreeQuadtreeNode"
+updated_by = "rehome"
+updated_at = "2026-12-28T03:36:49+00:00"
+file = "src/Develop/Units/d3/d3_quad.c"
+symbol = "_d3q_Delete"
 kind = "FUNCTION"
-name = "d3_FreeQuadtreeNode"
-moved_from = "src/Develop/Units/d3/d3_FreeQuadtreeNode.c"
-similarity = 100.0
+name = "d3q_Delete"
+moved_from = "src/Develop/Units/d3/d3_quadtree.c"
 
 ["GOLDTL.0x00454560".verification]
-source_hash = "be047b836562527d02158df7f18a94ca3712b5e37bbb4e23da3b3d148a30eb75"
+source_hash = "448adfa206ab5c315e423f50d6b4dd1d8d709d7a38327f8d076bd6ffc0d4531e"
 reference_hash = "109c4bb198e0e8e000a5c14ebd4951dbc30eea89ab1d92240fbdd4b83416c97f"
 reference_size = "81"
-headers_hash = "1dcc19aba09cd00d8b85fc74e232e926bb38d5f357a6e660018a200ae6366d64"
-compiler_hash = "afab40e53a3f46a3e454103df0d73ece5b149061d71e684d74c3cb93ccee667b"
+headers_hash = "5d1a864224da34e3981d92cdb2f3bb4b731041d12ddb60373cdef70ebd5fb88c"
+compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
@@ -795229,15 +795228,10 @@ context_hash = ""
 defines = "(none)"
 linked_image = "build/consolidation-baseline-pp/Europa1400Gold_TL.exe"
 linked_image_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
-input_hash = "b25e035450aac523b1cc4d9d978f88fff7521251c6fb800b8eabb1c995330701"
-aligned_pairs = 33
-target_instructions = 33
-candidate_instructions = 33
-hunks = 0
-similarity = 100.0
-writer = "verify"
+input_hash = "a59a494c333908899407dbc56360e64695d26a0922f219f4e9f629dc85031f22"
 status = "EXACT"
-measured_at = "2026-12-27T10:12:06+00:00"
+writer = "verify"
+measured_at = "2026-12-28T03:42:43+00:00"
 
 [["GOLDTL.0x00454560".status_history]]
 old_status = "RELOC"
@@ -795247,21 +795241,20 @@ updated_by = "verify"
 ["GOLDTL.0x004545c0"]
 size = 97
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
-file = "src/Develop/Units/d3/d3_quadtree.c"
-symbol = "_d3_CollectActiveMeshObjects"
+updated_by = "rehome"
+updated_at = "2026-12-28T03:36:49+00:00"
+file = "src/Develop/Units/d3/d3_quad.c"
+symbol = "_d3q_AddObject2Node"
 kind = "FUNCTION"
-name = "d3_CollectActiveMeshObjects"
-moved_from = "src/Develop/Units/d3/d3_CollectActiveMeshObjects.c"
-similarity = 100.0
+name = "d3q_AddObject2Node"
+moved_from = "src/Develop/Units/d3/d3_quadtree.c"
 
 ["GOLDTL.0x004545c0".verification]
-source_hash = "be047b836562527d02158df7f18a94ca3712b5e37bbb4e23da3b3d148a30eb75"
+source_hash = "448adfa206ab5c315e423f50d6b4dd1d8d709d7a38327f8d076bd6ffc0d4531e"
 reference_hash = "344b523ae7d1ca1a0f04fa8c603e6213db075d5789a5c47714ce74e5d206c559"
 reference_size = "97"
-headers_hash = "1dcc19aba09cd00d8b85fc74e232e926bb38d5f357a6e660018a200ae6366d64"
-compiler_hash = "afab40e53a3f46a3e454103df0d73ece5b149061d71e684d74c3cb93ccee667b"
+headers_hash = "5d1a864224da34e3981d92cdb2f3bb4b731041d12ddb60373cdef70ebd5fb88c"
+compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
@@ -795270,15 +795263,10 @@ context_hash = ""
 defines = "(none)"
 linked_image = "build/consolidation-baseline-pp/Europa1400Gold_TL.exe"
 linked_image_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
-input_hash = "05d039213c4224215e32b7ef8927a18f38ea334c86e4638489ba4b1f232c0b12"
-aligned_pairs = 36
-target_instructions = 36
-candidate_instructions = 36
-hunks = 0
-similarity = 100.0
-writer = "verify"
+input_hash = "1926a1d4cff403dfd48bdc46deaeb2c1afeacb46bf7df9da221828c1ad4d28a0"
 status = "EXACT"
-measured_at = "2026-12-27T10:12:06+00:00"
+writer = "verify"
+measured_at = "2026-12-28T03:42:43+00:00"
 
 [["GOLDTL.0x004545c0".status_history]]
 old_status = "RELOC"
@@ -795288,21 +795276,20 @@ updated_by = "verify"
 ["GOLDTL.0x00454630"]
 size = 167
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
-file = "src/Develop/Units/d3/d3_quadtree.c"
-symbol = "_d3_CollectObjectsInBounds"
+updated_by = "rehome"
+updated_at = "2026-12-28T03:36:49+00:00"
+file = "src/Develop/Units/d3/d3_quad.c"
+symbol = "_d3q_AddAllInside"
 kind = "FUNCTION"
-name = "d3_CollectObjectsInBounds"
-moved_from = "src/Develop/Units/m_alloc/d3_quadtree.c"
-similarity = 100.0
+name = "d3q_AddAllInside"
+moved_from = "src/Develop/Units/d3/d3_quadtree.c"
 
 ["GOLDTL.0x00454630".verification]
-source_hash = "be047b836562527d02158df7f18a94ca3712b5e37bbb4e23da3b3d148a30eb75"
+source_hash = "448adfa206ab5c315e423f50d6b4dd1d8d709d7a38327f8d076bd6ffc0d4531e"
 reference_hash = "6b683eb0bee1f338e0e67cd930666bad4384690464ad3ab5255891e5748d4dd0"
 reference_size = "167"
-headers_hash = "1dcc19aba09cd00d8b85fc74e232e926bb38d5f357a6e660018a200ae6366d64"
-compiler_hash = "afab40e53a3f46a3e454103df0d73ece5b149061d71e684d74c3cb93ccee667b"
+headers_hash = "5d1a864224da34e3981d92cdb2f3bb4b731041d12ddb60373cdef70ebd5fb88c"
+compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
@@ -795311,15 +795298,10 @@ context_hash = ""
 defines = "(none)"
 linked_image = "build/consolidation-baseline-pp/Europa1400Gold_TL.exe"
 linked_image_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
-input_hash = "3ccb02274d6db2211d43ac619472506ebe10fee9258e242c1b84fb146ae45f1a"
-aligned_pairs = 62
-target_instructions = 62
-candidate_instructions = 62
-hunks = 0
-similarity = 100.0
-writer = "verify"
+input_hash = "579f31d517914ded02db050b9ac6eb41f514b8792ce2f3a8d26a20a4923af98e"
 status = "EXACT"
-measured_at = "2026-12-27T10:12:06+00:00"
+writer = "verify"
+measured_at = "2026-12-28T03:42:43+00:00"
 
 [["GOLDTL.0x00454630".status_history]]
 old_status = "RELOC"
@@ -795329,21 +795311,20 @@ updated_by = "verify"
 ["GOLDTL.0x004546e0"]
 size = 363
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
-file = "src/Develop/Units/d3/d3_quadtree.c"
-symbol = "_d3_ComputeObjectBounds"
-name = "d3_ComputeObjectBounds"
+updated_by = "rehome"
+updated_at = "2026-12-28T03:36:49+00:00"
+file = "src/Develop/Units/d3/d3_quad.c"
+symbol = "_d3q_GetObjectExtents"
+name = "d3q_GetObjectExtents"
 kind = "FUNCTION"
-moved_from = "src/Develop/Units/d3/d3_ComputeObjectBounds.c"
-similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_quadtree.c"
 
 ["GOLDTL.0x004546e0".verification]
-source_hash = "be047b836562527d02158df7f18a94ca3712b5e37bbb4e23da3b3d148a30eb75"
+source_hash = "448adfa206ab5c315e423f50d6b4dd1d8d709d7a38327f8d076bd6ffc0d4531e"
 reference_hash = "b20576f92078342c76e7b750c37543d21802e2690d7a750681a0584720bcb1df"
 reference_size = "363"
-headers_hash = "1dcc19aba09cd00d8b85fc74e232e926bb38d5f357a6e660018a200ae6366d64"
-compiler_hash = "afab40e53a3f46a3e454103df0d73ece5b149061d71e684d74c3cb93ccee667b"
+headers_hash = "5d1a864224da34e3981d92cdb2f3bb4b731041d12ddb60373cdef70ebd5fb88c"
+compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
@@ -795352,15 +795333,10 @@ context_hash = ""
 defines = "(none)"
 linked_image = "build/consolidation-baseline-pp/Europa1400Gold_TL.exe"
 linked_image_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
-input_hash = "8f23213a585c866b81a24e0b9670dc3c05ac679774b291d42bf3f84885499ba9"
-aligned_pairs = 121
-target_instructions = 121
-candidate_instructions = 121
-hunks = 0
-similarity = 100.0
-writer = "verify"
+input_hash = "c5af892b671ff8da03c90144b3823b06fbbae438fb82da32b8cec51867f885e1"
 status = "EXACT"
-measured_at = "2026-12-27T10:12:06+00:00"
+writer = "verify"
+measured_at = "2026-12-28T03:42:43+00:00"
 
 [["GOLDTL.0x004546e0".status_history]]
 old_status = "STUB"
@@ -795388,21 +795364,20 @@ updated_by = "verify"
 ["GOLDTL.0x00454850"]
 size = 940
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
-file = "src/Develop/Units/d3/d3_quadtree.c"
-symbol = "_d3_SplitQuadtreeNode"
-name = "d3_SplitQuadtreeNode"
+updated_by = "rehome"
+updated_at = "2026-12-28T03:36:49+00:00"
+file = "src/Develop/Units/d3/d3_quad.c"
+symbol = "_d3q_SplitNode"
+name = "d3q_SplitNode"
 kind = "FUNCTION"
-moved_from = "src/Develop/Units/m_alloc/d3_quadtree.c"
-similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_quadtree.c"
 
 ["GOLDTL.0x00454850".verification]
-source_hash = "be047b836562527d02158df7f18a94ca3712b5e37bbb4e23da3b3d148a30eb75"
+source_hash = "448adfa206ab5c315e423f50d6b4dd1d8d709d7a38327f8d076bd6ffc0d4531e"
 reference_hash = "2b6aa6a6895f9e5d411968c4f21944d4309ff5403a7c66dd9ddc86d73df33a6e"
 reference_size = "940"
-headers_hash = "1dcc19aba09cd00d8b85fc74e232e926bb38d5f357a6e660018a200ae6366d64"
-compiler_hash = "afab40e53a3f46a3e454103df0d73ece5b149061d71e684d74c3cb93ccee667b"
+headers_hash = "5d1a864224da34e3981d92cdb2f3bb4b731041d12ddb60373cdef70ebd5fb88c"
+compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
@@ -795411,15 +795386,10 @@ context_hash = ""
 defines = "(none)"
 linked_image = "build/consolidation-baseline-pp/Europa1400Gold_TL.exe"
 linked_image_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
-input_hash = "6aa487bffcc1eb1a1c932931938257dae7922d1fc48cfbfd34517047aea96ea2"
-aligned_pairs = 300
-target_instructions = 300
-candidate_instructions = 300
-hunks = 0
-similarity = 100.0
-writer = "verify"
+input_hash = "9ce88c338964346d645349890226a9932e85182ab29b9404e7d77d87b77a9eae"
 status = "EXACT"
-measured_at = "2026-12-27T10:12:06+00:00"
+writer = "verify"
+measured_at = "2026-12-28T03:42:43+00:00"
 
 [["GOLDTL.0x00454850".status_history]]
 old_status = "STUB"
@@ -795441,21 +795411,20 @@ updated_by = "verify"
 ["GOLDTL.0x00454c00"]
 size = 141
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
-file = "src/Develop/Units/d3/d3_quadtree.c"
-symbol = "_d3_BuildSceneQuadtree"
+updated_by = "rehome"
+updated_at = "2026-12-28T03:36:49+00:00"
+file = "src/Develop/Units/d3/d3_quad.c"
+symbol = "_d3q_Create"
 kind = "FUNCTION"
-name = "d3_BuildSceneQuadtree"
-moved_from = "src/Develop/Units/d3/d3_BuildSceneQuadtree.c"
-similarity = 100.0
+name = "d3q_Create"
+moved_from = "src/Develop/Units/d3/d3_quadtree.c"
 
 ["GOLDTL.0x00454c00".verification]
-source_hash = "be047b836562527d02158df7f18a94ca3712b5e37bbb4e23da3b3d148a30eb75"
+source_hash = "448adfa206ab5c315e423f50d6b4dd1d8d709d7a38327f8d076bd6ffc0d4531e"
 reference_hash = "38365a827e018058a9aa22a106d15d7fc0df2e6a399d5caf4b4f026410e0e7c9"
 reference_size = "141"
-headers_hash = "1dcc19aba09cd00d8b85fc74e232e926bb38d5f357a6e660018a200ae6366d64"
-compiler_hash = "afab40e53a3f46a3e454103df0d73ece5b149061d71e684d74c3cb93ccee667b"
+headers_hash = "5d1a864224da34e3981d92cdb2f3bb4b731041d12ddb60373cdef70ebd5fb88c"
+compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
@@ -795464,15 +795433,10 @@ context_hash = ""
 defines = "(none)"
 linked_image = "build/consolidation-baseline-pp/Europa1400Gold_TL.exe"
 linked_image_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
-input_hash = "e5b2e914b0a948a1f1f079acf7f0a6fbcc7d416b11bd5d8cd3868285b1a91b5c"
-aligned_pairs = 55
-target_instructions = 55
-candidate_instructions = 55
-hunks = 0
-similarity = 100.0
-writer = "verify"
+input_hash = "7de22a73d74a744edddbdc809bfdd6ac4e77c7c7a42391c201c16413d020d66d"
 status = "EXACT"
-measured_at = "2026-12-27T10:12:06+00:00"
+writer = "verify"
+measured_at = "2026-12-28T03:42:43+00:00"
 
 [["GOLDTL.0x00454c00".status_history]]
 old_status = "RELOC"
@@ -795482,21 +795446,20 @@ updated_by = "verify"
 ["GOLDTL.0x00454c90"]
 size = 743
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
-file = "src/Develop/Units/d3/d3_quadtree.c"
-symbol = "_d3_TransformBoundsCorners"
+updated_by = "rehome"
+updated_at = "2026-12-28T03:36:49+00:00"
+file = "src/Develop/Units/d3/d3_quad.c"
+symbol = "_d3q_GetBBox"
 kind = "FUNCTION"
-name = "d3_TransformBoundsCorners"
-moved_from = "src/Develop/Units/d3/d3_TransformBoundsCorners.c"
-similarity = 100.0
+name = "d3q_GetBBox"
+moved_from = "src/Develop/Units/d3/d3_quadtree.c"
 
 ["GOLDTL.0x00454c90".verification]
-source_hash = "be047b836562527d02158df7f18a94ca3712b5e37bbb4e23da3b3d148a30eb75"
+source_hash = "448adfa206ab5c315e423f50d6b4dd1d8d709d7a38327f8d076bd6ffc0d4531e"
 reference_hash = "693622abdb943e871be242223ff2f1b6319f51da9095bcea421e32832bc06f2a"
 reference_size = "743"
-headers_hash = "1dcc19aba09cd00d8b85fc74e232e926bb38d5f357a6e660018a200ae6366d64"
-compiler_hash = "afab40e53a3f46a3e454103df0d73ece5b149061d71e684d74c3cb93ccee667b"
+headers_hash = "5d1a864224da34e3981d92cdb2f3bb4b731041d12ddb60373cdef70ebd5fb88c"
+compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
@@ -795505,15 +795468,10 @@ context_hash = ""
 defines = "(none)"
 linked_image = "build/consolidation-baseline-pp/Europa1400Gold_TL.exe"
 linked_image_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
-input_hash = "bf145a319c2124a9b49f215ed5dead74bfbf86f5ac9294e15c5940bf0d86779d"
-aligned_pairs = 241
-target_instructions = 241
-candidate_instructions = 241
-hunks = 0
-similarity = 100.0
-writer = "verify"
+input_hash = "db91e560a8e25ff58dbf97d45b7213cbf1e8174225155fd4610f55b40530b659"
 status = "EXACT"
-measured_at = "2026-12-27T10:12:06+00:00"
+writer = "verify"
+measured_at = "2026-12-28T03:42:43+00:00"
 
 [["GOLDTL.0x00454c90".status_history]]
 old_status = "RELOC"
@@ -795523,21 +795481,20 @@ updated_by = "verify"
 ["GOLDTL.0x00454f80"]
 size = 128
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
-file = "src/Develop/Units/d3/d3_quadtree.c"
-symbol = "_d3_UpdateFrustumCellVisibility"
+updated_by = "rehome"
+updated_at = "2026-12-28T03:36:49+00:00"
+file = "src/Develop/Units/d3/d3_quad.c"
+symbol = "_d3q_MarkHidden"
 kind = "FUNCTION"
-name = "d3_UpdateFrustumCellVisibility"
-moved_from = "src/Develop/Units/d3/d3_UpdateFrustumCellVisibility.c"
-similarity = 100.0
+name = "d3q_MarkHidden"
+moved_from = "src/Develop/Units/d3/d3_quadtree.c"
 
 ["GOLDTL.0x00454f80".verification]
-source_hash = "be047b836562527d02158df7f18a94ca3712b5e37bbb4e23da3b3d148a30eb75"
+source_hash = "448adfa206ab5c315e423f50d6b4dd1d8d709d7a38327f8d076bd6ffc0d4531e"
 reference_hash = "6dea96f3ebc9b4d4dcc916e3f2fbb38731283bdb5edacffe2669d4e3ba288970"
 reference_size = "128"
-headers_hash = "1dcc19aba09cd00d8b85fc74e232e926bb38d5f357a6e660018a200ae6366d64"
-compiler_hash = "afab40e53a3f46a3e454103df0d73ece5b149061d71e684d74c3cb93ccee667b"
+headers_hash = "5d1a864224da34e3981d92cdb2f3bb4b731041d12ddb60373cdef70ebd5fb88c"
+compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
@@ -795546,15 +795503,10 @@ context_hash = ""
 defines = "(none)"
 linked_image = "build/consolidation-baseline-pp/Europa1400Gold_TL.exe"
 linked_image_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
-input_hash = "f05c9c0015881816d314c2e58946e58378cce070092c3ad9c92137a45589e854"
-aligned_pairs = 56
-target_instructions = 56
-candidate_instructions = 56
-hunks = 0
-similarity = 100.0
-writer = "verify"
+input_hash = "e271e5b7f4fd07e35f2b257f8d423929083920b13b4e36c1569c9a9816eda11f"
 status = "EXACT"
-measured_at = "2026-12-27T10:12:06+00:00"
+writer = "verify"
+measured_at = "2026-12-28T03:42:43+00:00"
 
 [["GOLDTL.0x00454f80".status_history]]
 old_status = "RELOC"
@@ -795588,21 +795540,20 @@ updated_by = "verify"
 ["GOLDTL.0x00455000"]
 size = 161
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
-file = "src/Develop/Units/d3/d3_quadtree.c"
-symbol = "_d3_RemoveObjectFromCellTree"
+updated_by = "rehome"
+updated_at = "2026-12-28T03:36:49+00:00"
+file = "src/Develop/Units/d3/d3_quad.c"
+symbol = "_d3q_RemoveObject"
 kind = "FUNCTION"
-name = "d3_RemoveObjectFromCellTree"
-moved_from = "src/Develop/Units/d3/d3_RemoveObjectFromCellTree.c"
-similarity = 100.0
+name = "d3q_RemoveObject"
+moved_from = "src/Develop/Units/d3/d3_quadtree.c"
 
 ["GOLDTL.0x00455000".verification]
-source_hash = "be047b836562527d02158df7f18a94ca3712b5e37bbb4e23da3b3d148a30eb75"
+source_hash = "448adfa206ab5c315e423f50d6b4dd1d8d709d7a38327f8d076bd6ffc0d4531e"
 reference_hash = "d8b7a5e64eb8365624305896082121f938778861e7f28ac23f15953c7fefbb62"
 reference_size = "161"
-headers_hash = "1dcc19aba09cd00d8b85fc74e232e926bb38d5f357a6e660018a200ae6366d64"
-compiler_hash = "afab40e53a3f46a3e454103df0d73ece5b149061d71e684d74c3cb93ccee667b"
+headers_hash = "5d1a864224da34e3981d92cdb2f3bb4b731041d12ddb60373cdef70ebd5fb88c"
+compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
@@ -795611,15 +795562,10 @@ context_hash = ""
 defines = "(none)"
 linked_image = "build/consolidation-baseline-pp/Europa1400Gold_TL.exe"
 linked_image_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
-input_hash = "e33d6af24f61967a71a856c15fdf15e2291903152ded195bc225ceabc2f14fff"
-aligned_pairs = 64
-target_instructions = 64
-candidate_instructions = 64
-hunks = 0
-similarity = 100.0
-writer = "verify"
+input_hash = "7c9c04969529b320ceb720c333533a82ab7c9e8a2ae74d0bbbc915e337a18f83"
 status = "EXACT"
-measured_at = "2026-12-27T10:12:06+00:00"
+writer = "verify"
+measured_at = "2026-12-28T03:42:43+00:00"
 
 [["GOLDTL.0x00455000".status_history]]
 old_status = "RELOC"
@@ -795629,21 +795575,20 @@ updated_by = "verify"
 ["GOLDTL.0x004550b0"]
 size = 48
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
-file = "src/Develop/Units/d3/d3_quadtree.c"
-symbol = "_d3_RemoveSubTreeFromCellTree"
+updated_by = "rehome"
+updated_at = "2026-12-28T03:36:49+00:00"
+file = "src/Develop/Units/d3/d3_quad.c"
+symbol = "_d3q_RemoveObjectTree"
 kind = "FUNCTION"
-name = "d3_RemoveSubTreeFromCellTree"
-moved_from = "src/Develop/Units/d3/d3_RemoveSubTreeFromCellTree.c"
-similarity = 100.0
+name = "d3q_RemoveObjectTree"
+moved_from = "src/Develop/Units/d3/d3_quadtree.c"
 
 ["GOLDTL.0x004550b0".verification]
-source_hash = "be047b836562527d02158df7f18a94ca3712b5e37bbb4e23da3b3d148a30eb75"
+source_hash = "448adfa206ab5c315e423f50d6b4dd1d8d709d7a38327f8d076bd6ffc0d4531e"
 reference_hash = "9a7f3c35fa3daf58cf1238231711aca74ee83766ca660da24baefedcfdf4ee27"
 reference_size = "48"
-headers_hash = "1dcc19aba09cd00d8b85fc74e232e926bb38d5f357a6e660018a200ae6366d64"
-compiler_hash = "afab40e53a3f46a3e454103df0d73ece5b149061d71e684d74c3cb93ccee667b"
+headers_hash = "5d1a864224da34e3981d92cdb2f3bb4b731041d12ddb60373cdef70ebd5fb88c"
+compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
@@ -795652,15 +795597,10 @@ context_hash = ""
 defines = "(none)"
 linked_image = "build/consolidation-baseline-pp/Europa1400Gold_TL.exe"
 linked_image_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
-input_hash = "0debcced83ec35d730dbc1b74e9f6f16788bd3d15380d807ba8343b69656b89e"
-aligned_pairs = 17
-target_instructions = 17
-candidate_instructions = 17
-hunks = 0
-similarity = 100.0
-writer = "verify"
+input_hash = "b0624055df147a4d07ebdeaf346889745349ceec0285d4e5f5fcd1e56f48a735"
 status = "EXACT"
-measured_at = "2026-12-27T10:12:06+00:00"
+writer = "verify"
+measured_at = "2026-12-28T03:42:43+00:00"
 
 [["GOLDTL.0x004550b0".status_history]]
 old_status = "RELOC"
@@ -795670,21 +795610,20 @@ updated_by = "verify"
 ["GOLDTL.0x004550e0"]
 size = 81
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
-file = "src/Develop/Units/d3/d3_quadtree.c"
-symbol = "_d3_PopulateQuadtreeNode"
+updated_by = "rehome"
+updated_at = "2026-12-28T03:36:49+00:00"
+file = "src/Develop/Units/d3/d3_quad.c"
+symbol = "_d3q_AddObjectTree"
 kind = "FUNCTION"
-name = "d3_PopulateQuadtreeNode"
-moved_from = "src/Develop/Units/d3/d3_PopulateQuadtreeNode.c"
-similarity = 100.0
+name = "d3q_AddObjectTree"
+moved_from = "src/Develop/Units/d3/d3_quadtree.c"
 
 ["GOLDTL.0x004550e0".verification]
-source_hash = "be047b836562527d02158df7f18a94ca3712b5e37bbb4e23da3b3d148a30eb75"
+source_hash = "448adfa206ab5c315e423f50d6b4dd1d8d709d7a38327f8d076bd6ffc0d4531e"
 reference_hash = "1b79e681c27beb7ab56b1207b61ef69d8a9c9f50c8b8c2005b82b7907a63a98e"
 reference_size = "81"
-headers_hash = "1dcc19aba09cd00d8b85fc74e232e926bb38d5f357a6e660018a200ae6366d64"
-compiler_hash = "afab40e53a3f46a3e454103df0d73ece5b149061d71e684d74c3cb93ccee667b"
+headers_hash = "5d1a864224da34e3981d92cdb2f3bb4b731041d12ddb60373cdef70ebd5fb88c"
+compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
@@ -795693,15 +795632,10 @@ context_hash = ""
 defines = "(none)"
 linked_image = "build/consolidation-baseline-pp/Europa1400Gold_TL.exe"
 linked_image_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
-input_hash = "cc0861f01580b220bb1bfba23d780d4f9be1e926e9de3a3db4533f5a1d4d2573"
-aligned_pairs = 34
-target_instructions = 34
-candidate_instructions = 34
-hunks = 0
-similarity = 100.0
-writer = "verify"
+input_hash = "b029665a50e8c25eed1a8aa43644f7d5c6f1ebcb3cc84e545a8bf06c2a1590da"
 status = "EXACT"
-measured_at = "2026-12-27T10:12:06+00:00"
+writer = "verify"
+measured_at = "2026-12-28T03:42:43+00:00"
 
 [["GOLDTL.0x004550e0".status_history]]
 old_status = "RELOC"

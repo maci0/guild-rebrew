@@ -882,7 +882,7 @@
     "reason": "Computes an object's bounding sphere center and radius from its eight transformed bound corners."
   },
   {
-    "functions": ["d3_ComputeObjectBounds"],
+    "functions": ["d3q_GetObjectExtents"],
     "verdict": "stateless",
     "reason": "Computes an object's world min and max from its bound corners and stores them in its draw data at +0x90 and +0xa0."
   },

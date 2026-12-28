@@ -32,6 +32,12 @@ Reconstructed filenames and private headers may be inferred even when the parent
 unit is attested. Native paths, diagnostics, counterparts and dependencies provide
 placement evidence; automatic address clustering alone does not.
 
+The German base v1.01 symbol catalog records the earlier `Develop/F3/` tree.
+The AddOn v2.00 server already cites `DieGildeAddOn/` and `DieGildeAddOnServer/`
+and names `alchemistry_logic.c`, `friedhof_logic.c` and `lobbycommands.c`.
+Use later paths for those units. The base catalog supplies `Units/d3/d3_quad.c`
+for the eleven-routine quadtree run corroborated in all four Gold clients.
+
 ## Placement evidence
 
 Strongest first (weaker evidence never overrides stronger):
@@ -133,6 +139,12 @@ Native paths attested in the binaries' strings: `DieGildeAddOn\auxillary\plant.c
 `Units\d3\{d3_d3d,d3_engine,d3_interface,d3_sky,ts_texture}.c`,
 `Units\d3_tools\d3_tools.c`, `Units\dd_vesa\Dd_vesa.c`, `Units\Error\Error.c`, `Units\m_alloc\m_alloc.c`,
 `Units\Msx\msx.c`, `Units\net\{broadcast,net}.c`, `Units\vfs\vfs.c`.
+
+Both Gold DirectDraw clients reference `Units/d3/d3_engine.c` at `0x0043A939`
+inside `d3_RenderSortedTrianglesHW` (`0x0043A7D0`), now in `d3_objects.c`.
+Seven same-name routines from the base D3 engine also occur there in native
+order. The path attests the drawing routine. The rest of the consolidated file
+requires separate boundary evidence before a move.
 
 ### Order of the clients
 
@@ -247,6 +259,7 @@ its translation unit ([prefixes](naming_conventions.md#module-prefix-system)).
 | `dd_` | `Units/dd_vesa/` | attested display driver unit |
 | `d2_`, `gfx_`, `shp_` | `Units/d2.v1/` | attested 2D unit; `shp_` inferred |
 | `d3_`, `d3snd_`, `d3sm_`, `d3e_`, `d3d_` | `Units/d3/` | attested D3 engine; `d3sm_`, `d3e_` inferred; voice selection of the game part (`d3snd_`) is in `DieGildeAddOn/game/` |
+| `d3q_` | `Units/d3/d3_quad.c` | base symbols and matching Gold call graph and order |
 | `d3s_`, `d3sndw_` | `Units/d3/` | inferred from the shadow cache in `d3_shadow_textures.h` and water sound slots in `d3_object.h` |
 | none: `d3_CreateRain` to `d3_InitSnowMipMaps` (GOLD 0x413b30 to 0x417142) | `Units/d3_tools/d3_tools.c` | rain, snow and particle effects: `d3_RenderRainLines`, `d3_RenderSnowLines` and `d3_InitSnowMipMaps` cite `d3_tools.c`, `d3t:` allocation tags |
 | `m_`, `hp_` | `Units/m_alloc/` | attested allocation unit; `hp_` inferred |

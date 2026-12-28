@@ -488,7 +488,7 @@ typedef struct {
 } Scene_d3_ResetWorldSceneState;
 
 /* d3_DetachEntitySceneSubtree -- notify the helper while a global handle is live. */
-void d3_RemoveSubTreeFromCellTree(int, int);
+void d3q_RemoveObjectTree(int, int);
 void d3_SetSubtreeVisible(char*, int);
 void d3_SelectSceneContext(int, int);
 int gm_AllocGebaeude(int geb_type, int owner);
@@ -561,7 +561,7 @@ void cm_RequestSysMessage(char id, char* args);
 void cm_SetGameSpeedSetting(int speed);
 Player_gm_InitCityAndTradeState* gm_GetGuildHall(int);
 void cm_RequestTransferCurrencyNoKill(int, int, char, int);
-int d3_BuildSceneQuadtree(int, int, int, int);
+int d3q_Create(int, int, int, int);
 void gm_UpdateBuildingSmokeEffect(char*);
 char* gm_FindCityItemHolder(int id);
 void init_LoadObjektScene(int object_type);
@@ -597,7 +597,7 @@ extern unsigned char* gm_CityEntity;
 #if defined(REBREW_GOLD)
 extern signed char gm_SelectedMissionIndex;
 extern unsigned char d3_FloorTextureMipLevel;
-void d3_FreeQuadtreeNode(int);
+void d3q_Delete(int);
 int main_RunFrameLoop(int, int);
 unsigned char* d2_StartScreenFade(int, int, int, int, int, int, int);
 int tb_IsCallbackPaused(int);
@@ -985,7 +985,7 @@ void d3_DetachEntitySceneSubtree(int sceneSlotId)
 	d3_ReleaseSceneSlotById(sceneSlotId);
 	handle = *&d3_SceneCellTree;
 	if (handle != 0) {
-		d3_RemoveSubTreeFromCellTree(sceneSlotId, handle);
+		d3q_RemoveObjectTree(sceneSlotId, handle);
 	}
 }
 
@@ -1052,7 +1052,7 @@ void d3_ClearAllSceneContexts(void)
 
 	d3_SelectSceneContext(0, 0);
 	if (d3_SceneCellTree != 0) {
-		d3_FreeQuadtreeNode(d3_SceneCellTree);
+		d3q_Delete(d3_SceneCellTree);
 		d3_SceneCellTree = 0;
 	}
 	d3_ClearSceneState();
@@ -1088,7 +1088,7 @@ void d3_ClearAllSceneContexts(void)
 
 	d3_SelectSceneContext(0, 0);
 	if (d3_SceneCellTree != 0) {
-		((void (*)(int)) d3_FreeQuadtreeNode)(d3_SceneCellTree);
+		((void (*)(int)) d3q_Delete)(d3_SceneCellTree);
 		d3_SceneCellTree = 0;
 	}
 	d3_ClearSceneState();
@@ -3815,8 +3815,8 @@ void d3_RebuildSceneQuadtreeAndLighting(void)
 {
 	d3_TraverseSceneObjects(d3_ActiveScene, 0, 0xc0, (void (*)(void)) d3_ReparentFackelLights);
 	if (d3_SceneCellTree) {
-		((void (*)(int)) d3_FreeQuadtreeNode)(d3_SceneCellTree);
-		d3_SceneCellTree = d3_BuildSceneQuadtree(0, 0x40, 8, 7);
+		((void (*)(int)) d3q_Delete)(d3_SceneCellTree);
+		d3_SceneCellTree = d3q_Create(0, 0x40, 8, 7);
 	}
 	UpdateSceneLighting(1);
 }
@@ -3899,11 +3899,11 @@ void d3_MarkSceneObjectForQuadtree(char* a)
 void d3_RebuildSceneQuadtree(void)
 {
 	if (d3_SceneCellTree) {
-		((void (*)(int)) d3_FreeQuadtreeNode)(d3_SceneCellTree);
+		((void (*)(int)) d3q_Delete)(d3_SceneCellTree);
 		d3_SceneCellTree = 0;
 	}
 	d3_TraverseSceneObjects(d3_ActiveScene, 0, 0x40, d3_MarkSceneObjectForQuadtree);
-	d3_SceneCellTree = d3_BuildSceneQuadtree(0, 0x40, 8, 7);
+	d3_SceneCellTree = d3q_Create(0, 0x40, 8, 7);
 }
 
 /* ADDRESS: GOLDTL 0x00515010 */

@@ -250,7 +250,7 @@
       ],
       "calls": [
         "d3_UpdateDaylightPhase",
-        "d3_UpdateFrustumCellVisibility",
+        "d3q_MarkHidden",
         "d3_UpdateCameraAnimAndSunRays",
         "d3_RenderDefaultFrame"
       ],

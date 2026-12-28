@@ -843,7 +843,7 @@
     "reason": "City load step: for bk_ names records the bounding box once in the append-only gm_AuxEntityBuffer list, then replaces every matching scene object with a freshly spawned proxy object that takes over its parent, pose and children."
   },
   {
-    "functions": ["d3_PopulateQuadtreeNode"],
+    "functions": ["d3q_AddObjectTree"],
     "verdict": "part-of",
     "machine": "d3-frustum-cell-visibility",
     "reason": "Frees a quad tree node's four children, collects the active mesh objects under it and splits it again (cell tree used by the frustum walk)."
@@ -1235,13 +1235,13 @@
     "reason": "Frees every animation slot playing the named animation, clears the animated flag when no slot is left and rebinds the track nodes and pose."
   },
   {
-    "functions": ["d3_RemoveObjectFromCellTree"],
+    "functions": ["d3q_RemoveObject"],
     "verdict": "part-of",
     "machine": "d3-frustum-cell-visibility",
     "reason": "Unlinks the object from a quad tree cell and its children, frees emptied child cells and clears the in-tree bit 0 of +0x217."
   },
   {
-    "functions": ["d3_RemoveSubTreeFromCellTree"],
+    "functions": ["d3q_RemoveObjectTree"],
     "verdict": "part-of",
     "machine": "d3-frustum-cell-visibility",
     "reason": "Visits the node's subtree with the tree's object mask and removes each object from the quad tree."

@@ -707,7 +707,7 @@ int d3_LoadObjectFile(char* path, void* stream, char* parent);
 void d3_TransformDirection(char*, float*, float*);
 void d3_SetNodePosition(int h, void* p);
 void d3_SetObjectRotation(int h, void* p);
-void d3_RemoveSubTreeFromCellTree(int, int*);
+void d3q_RemoveObjectTree(int, int*);
 EVT_SCRIPT_RECORD* evt_LoadGfxScript(int);
 void evt_CallScriptFunction(char*, int, ...);
 void d3_CreateEntityFlagPennant(void* p);
@@ -12277,7 +12277,7 @@ int cm_ExUpgradeBuilding(char* upgradeCmd, char* replyData)
 		d3_SetObjectRotation(obj, (int*) angles);
 		d3_SetObjectGroundPosition((char*) obj, vec);
 		if (d3_SceneCellTree != 0) {
-			d3_RemoveSubTreeFromCellTree(upgradeBuilding->scene_object.s32, (int*) d3_SceneCellTree);
+			d3q_RemoveObjectTree(upgradeBuilding->scene_object.s32, (int*) d3_SceneCellTree);
 		}
 		d3_DestroyObject((D3_OBJECT*) upgradeBuilding->scene_object.p);
 		if (*(int*) (obj + 0x1cc) == 0) {
@@ -12443,7 +12443,7 @@ int cm_ExGebUpgrade(char* upgradeCmd, char* replyData)
 		d3_SetObjectRotation((int) (char*) obj, (int*) angles);
 		d3_SetObjectGroundPosition((char*) obj, vec);
 		if (d3_SceneCellTree != 0) {
-			d3_RemoveSubTreeFromCellTree(upgradeBuilding->scene_object.s32, (int*) d3_SceneCellTree);
+			d3q_RemoveObjectTree(upgradeBuilding->scene_object.s32, (int*) d3_SceneCellTree);
 		}
 		d3_DestroyObject((D3_OBJECT*) upgradeBuilding->scene_object.p);
 		if (*(int*) (obj + 0x1ec) != 0 &&
@@ -12690,7 +12690,7 @@ int cm_ExDestroyBuilding(int cmd, char* result)
 #if !defined(REBREW_SERVER)
 	d3_SelectSceneContext(0, 1);
 	if (d3_SceneCellTree != 0) {
-		d3_RemoveSubTreeFromCellTree(*(int*) ((char*) building + 0x61), (int*) d3_SceneCellTree);
+		d3q_RemoveObjectTree(*(int*) ((char*) building + 0x61), (int*) d3_SceneCellTree);
 	}
 	d3_DestroyObject((D3_OBJECT*) (*(void**) ((char*) building + 0x61)));
 	if (*(int*) ((char*) building + 0x95) != -1) {
@@ -13771,7 +13771,7 @@ load:
 		);
 		for (i = 0; i < list.count; i++) {
 			if (d3_SceneCellTree != 0) {
-				d3_RemoveSubTreeFromCellTree(list.items[i], (int*) d3_SceneCellTree);
+				d3q_RemoveObjectTree(list.items[i], (int*) d3_SceneCellTree);
 			}
 			sprintf(msg, "cm_ExCreateGeb(): killing objectptr: %s", list.items[i]);
 			sprintf(msg, "cm_ExCreateGeb(): killing objectname: %s", list.items[i]);

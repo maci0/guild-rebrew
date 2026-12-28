@@ -365,7 +365,7 @@
     "machine": "d3-free-camera-input"
   },
   {
-    "functions": ["d3_UpdateFrustumCellVisibility"],
+    "functions": ["d3q_MarkHidden"],
     "verdict": "machine",
     "machine": "d3-frustum-cell-visibility"
   },

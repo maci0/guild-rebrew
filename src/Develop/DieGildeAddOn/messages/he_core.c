@@ -247,7 +247,7 @@ void d3_AnimateObjectTransform(char*, char*, D3_VEC3_BUILD*, int, int);
 void d3_VisitSceneObjects(int scene, int node, int flags, int callback, void* context);
 #endif
 void d3_SetSubtreeVisible(int, int);
-void d3_RemoveSubTreeFromCellTree(int, int);
+void d3q_RemoveObjectTree(int, int);
 int d3_LoadObjectFile(char* path, void* stream, char* parent);
 void d3_SetNodePosition(char*, struct vec3*);
 void d3_SetObjectRotation(char*, float*);
@@ -263,7 +263,7 @@ int evt_LoadGfxScript(char*);
 void evt_CallScriptFunction(int, int, ...);
 int evt_RequestScriptExit(int);
 void evt_RunGfxScript(int);
-void d3_PopulateQuadtreeNode(int, int);
+void d3q_AddObjectTree(int, int);
 void d3_TransformPoint(char*, char*, float*);
 int rd_ConnectBuildingToSupermap(int sceneObjectArg, int typeIdArg);
 void cm_BeginPacketFieldDelta(char* base, int entity_id);
@@ -1965,7 +1965,7 @@ void d3_UpdateBuildStageMeshes(int action)
 			((D3_OBJECT*) slot)->scene_kind = 5;
 			slot = (int) list.items[idx];
 			if ((*(unsigned char*) (slot + BUILD_MESH_FLAG_OFFSET) & BUILD_MESH_FLAG_MASK) && d3_SceneCellTree != 0) {
-				d3_RemoveSubTreeFromCellTree(slot, d3_SceneCellTree);
+				d3q_RemoveObjectTree(slot, d3_SceneCellTree);
 			}
 			slot = (int) list.items[idx];
 			*(unsigned char*) (slot + BUILD_MESH_FLAG_OFFSET) &= BUILD_MESH_CLEAR_MASK;
@@ -1992,7 +1992,7 @@ void d3_UpdateBuildStageMeshes(int action)
 		if (((D3_OBJECT*) item)->scene_kind != 5 ||
 			(*(unsigned char*) (item + BUILD_MESH_FLAG_OFFSET) & BUILD_MESH_FLAG_MASK)) {
 			if ((*(unsigned char*) (item + BUILD_MESH_FLAG_OFFSET) & BUILD_MESH_FLAG_MASK) && d3_SceneCellTree != 0) {
-				d3_RemoveSubTreeFromCellTree(item, d3_SceneCellTree);
+				d3q_RemoveObjectTree(item, d3_SceneCellTree);
 			}
 			item = (int) list.items[idx];
 			((D3_OBJECT*) item)->scene_kind = 5;
@@ -2055,7 +2055,7 @@ release:
 	}
 	if (obj != 0) {
 		if (d3_SceneCellTree != 0) {
-			d3_RemoveSubTreeFromCellTree(obj, d3_SceneCellTree);
+			d3q_RemoveObjectTree(obj, d3_SceneCellTree);
 		}
 		d3_DestroyObject((D3_OBJECT*) obj);
 	}
@@ -2478,7 +2478,7 @@ void gm_HandleHausbau(char* action_record)
 		for (stage_count_or_loop_cursor = 0; stage_count_or_loop_cursor < lot_scene_objects[32];
 			 stage_count_or_loop_cursor++) {
 			if (d3_SceneCellTree) {
-				d3_RemoveSubTreeFromCellTree(lot_scene_objects[stage_count_or_loop_cursor], d3_SceneCellTree);
+				d3q_RemoveObjectTree(lot_scene_objects[stage_count_or_loop_cursor], d3_SceneCellTree);
 			}
 			d3_DestroyObject((D3_OBJECT*) lot_scene_objects[stage_count_or_loop_cursor]);
 		}
@@ -2623,7 +2623,7 @@ void gm_HandleHausbau(char* action_record)
 				d3_ApplySeasonTextureSet(((BUILDING_RECORD*) construction_building)->scene_object.s32);
 			}
 			if (d3_SceneCellTree) {
-				d3_PopulateQuadtreeNode(((BUILDING_RECORD*) construction_building)->scene_object.s32, d3_SceneCellTree);
+				d3q_AddObjectTree(((BUILDING_RECORD*) construction_building)->scene_object.s32, d3_SceneCellTree);
 			}
 			state_or_stage_result = ((BUILDING_RECORD*) construction_building)->scene_object.s32;
 			if (state_or_stage_result && *(int*) (state_or_stage_result + 0x218) == 1) {

@@ -75,7 +75,7 @@
     "reason": "Looks up cached model variants by formatted name and attaches the base part, the extra part and, in LOD mode 1, up to two more LOD parts to the object's draw data."
   },
   {
-    "functions": ["d3_BuildSceneQuadtree"],
+    "functions": ["d3q_Create"],
     "verdict": "part-of",
     "machine": "d3-frustum-cell-visibility",
     "reason": "Collects the active mesh objects of the scene into a root cell, splits it into the quad tree that the frustum walk visits and resets each object's cell stamp at +0xb0 to -1."
@@ -91,7 +91,7 @@
     "reason": "Computes per-frame face and vertex normals, bounds and radius offset for a morph animation."
   },
   {
-    "functions": ["d3_CollectActiveMeshObjects"],
+    "functions": ["d3q_AddObject2Node"],
     "verdict": "part-of",
     "machine": "d3-frustum-cell-visibility",
     "reason": "Visitor that appends an object with draw data, an enabled mesh and flag bit 1 at +0x217 to the object list of the quad tree cell being built."
@@ -120,7 +120,7 @@
     "reason": "Unlinks a finished particle effect from the scene render list (fixing the scene's head and tail), releases its texture and frees its particle arrays and record."
   },
   {
-    "functions": ["d3_FreeQuadtreeNode"],
+    "functions": ["d3q_Delete"],
     "verdict": "part-of",
     "machine": "d3-frustum-cell-visibility",
     "reason": "Recursively returns a quad tree cell, its four children and its object links to their pools."
@@ -198,10 +198,10 @@
     "reason": "Reads a floor description whose optional blocks depend on the scene file version (0x3a6c0009 to 0x3a6c00bb); GOLD's body was checked at 0x0044b920 and branches on the same version constants."
   },
   {
-    "functions": ["d3_CollectObjectsInBounds", "d3_SplitQuadtreeNode"],
+    "functions": ["d3q_AddAllInside", "d3q_SplitNode"],
     "verdict": "part-of",
     "machine": "d3-frustum-cell-visibility",
-    "reason": "d3_CollectObjectsInBounds gathers a cell's objects inside a box and d3_SplitQuadtreeNode computes cell bounds and splits cells into four children down to the depth limit, building the tree the frustum walk visits."
+    "reason": "d3q_AddAllInside gathers a cell's objects inside a box and d3q_SplitNode computes cell bounds and splits cells into four children down to the depth limit, building the tree the frustum walk visits."
   },
   {
     "functions": ["d3s_AllocCache"],

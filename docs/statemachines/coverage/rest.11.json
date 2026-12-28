@@ -517,7 +517,7 @@
     "reason": "Returns whether a triangle's bounding box overlaps an axis aligned box."
   },
   {
-    "functions": ["d3_TransformBoundsCorners"],
+    "functions": ["d3q_GetBBox"],
     "verdict": "stateless",
     "reason": "Transforms the eight corners of an axis aligned box by a matrix into a shared corner buffer and returns it."
   },

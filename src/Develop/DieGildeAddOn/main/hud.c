@@ -266,7 +266,7 @@ extern void d3_UpdateCameraAnimAndSunRays();
 extern void d3_UpdateCannonProjectiles();
 extern void d3_UpdateCharacterBoxSelection();
 extern void d3_UpdateControllableBoxHighlights(void);
-extern void d3_UpdateFrustumCellVisibility(void*, char*, int);
+extern void d3q_MarkHidden(void*, char*, int);
 extern void d3_UpdateLightningAndThunder();
 extern void d3_UpdateSelectionBoxCharacters();
 extern void d3_UpdateSelectionBoxHighlights(void);
@@ -6882,7 +6882,7 @@ struct D3_WIMPEL_NODE_LIST {
 
 /* removed conflicting: void d3_VisitSceneObjects(int scene, char* node, int flags, void* callback, struct D3_WIMPEL_NODE_LIST* context); */
 /* removed conflicting: char d3_CollectWimpelNodes(char*, struct D3_WIMPEL_NODE_LIST*); */
-void d3_RemoveSubTreeFromCellTree(char*, int);
+void d3q_RemoveObjectTree(char*, int);
 
 /* ADDRESS: GOLD 0x005286e0 */
 /* ADDRESS: GOLDDETL 0x00516710 */
@@ -6914,7 +6914,7 @@ void d3_DestroyEntityWimpelNodes(char* e)
 		}
 		for (i = 0; i < l.n; i++) {
 			if (d3_SceneCellTree != 0) {
-				d3_RemoveSubTreeFromCellTree(l.a[i], d3_SceneCellTree);
+				d3q_RemoveObjectTree(l.a[i], d3_SceneCellTree);
 			}
 			d3_DestroyObject((D3_OBJECT*) (l.a[i]));
 		}
@@ -14570,7 +14570,7 @@ int main_RunFrameLoop(int handler_fn, unsigned int flags)
 				d3_UpdateDaylightPhase((char*) &gm_ClockTimestampNow);
 			}
 			if (d3_CurrentContextIndex == 0) {
-				d3_UpdateFrustumCellVisibility((void*) d3_SceneCellTree, (char*) d3_ActiveCamera, d3_CurrentTick);
+				d3q_MarkHidden((void*) d3_SceneCellTree, (char*) d3_ActiveCamera, d3_CurrentTick);
 			}
 			d3_UpdateCameraAnimAndSunRays();
 			d3_RenderDefaultFrame();

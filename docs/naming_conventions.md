@@ -17,7 +17,7 @@ prefix is attested. A `fio_` infix identifies module file I/O, as in
 | `ahm_`, `gv_`, `sim_`, `amt_`, `ls_`, `plt_` | Alchemy, graveyards, simulation, offices, persistence, plants |
 | `m_`, `vfs_`, `srv_` | Allocation, virtual files, server |
 | `ch_`, `ai_`, `he_`, `cut_` | Characters, AI, events, cutscenes |
-| `d2_`, `d3_`, `txt_`, `lc_`, `rd_` | UI, renderer, text, location, records |
+| `d2_`, `d3_`, `d3q_`, `txt_`, `lc_`, `rd_` | UI, renderer, scene quadtree, text, location, records |
 | `sv_`, `io_`, `init_`, `main_`, `nt_`, `ob_`, `gs_`, `am_` | Client state, I/O, startup, main loop, network, objects, court, method registry |
 | `evt_`, `ecmd_`, `hst_`, `msx_`, `sb_`, `sbs_`, `d3snd_` | Event scripts, event commands, script host, MSX audio, sample banks, D3 sound |
 
@@ -33,6 +33,7 @@ Prefix witnesses in the current source tree:
 | `msx_` | `src/Develop/Units/Msx/msx.c`, assertion path `D:\develop\units\Msx\msx.c`; attests the unit, not a function spelling |
 | `sbs_` | `sbs:CreateSB` witness for `sbs_CreateSB`; definition in `src/Develop/Units/sb/sb.c` |
 | `d3snd_` | `src/Develop/Units/d3_tools/d3snd.c`, allocation tags `d3snd_Init` and `d3sndw_Init` |
+| `d3q_` | German base v1.01 `gilde.dbg` names all eleven routines in `Units/d3/d3_quad.c`. Gold retains their order and call relationships. |
 
 ## Function naming
 
@@ -40,6 +41,13 @@ Use `prefix_VerbNoun` for inferred function names, with the original module styl
 Keep English verbs and German game nouns where the binary uses them.
 `cm_Chk*` usually validates and `cm_Ex*` executes, but recover each actual contract;
 the names do not prove its signature or return values.
+
+Use an earlier build's symbol spelling after matching the routine by behavior,
+call relationships and native order. Prefer an attested Gold spelling when it
+differs. Strip Watcom name decoration and resolve the Gold address independently.
+`d3q_Delete_` supplies `d3q_Delete` for the Gold routine that frees the object
+links and four child nodes recursively. Keep the catalog and validated
+base addresses distinct in the evidence record.
 
 Use CRT headers for library functions. A private runtime helper's identity does
 not make it a game routine or prove a selected archive provider.
