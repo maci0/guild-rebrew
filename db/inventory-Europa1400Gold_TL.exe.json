@@ -23247,12 +23247,12 @@
   {
     "va": 4547984,
     "size": 160,
-    "name": "fcn.00456590"
+    "name": "d3s_CacheReturn"
   },
   {
     "va": 4548144,
     "size": 275,
-    "name": "fcn.00456630",
+    "name": "d3s_CacheGet",
     "extent_history": [
       {
         "old_size": 288,
@@ -23271,12 +23271,12 @@
   {
     "va": 4549392,
     "size": 112,
-    "name": "fcn.00456b10"
+    "name": "d3s_DeleteTexture"
   },
   {
     "va": 4549504,
     "size": 133,
-    "name": "fcn.00456b80",
+    "name": "d3s_DeleteAllTextures",
     "extent_history": [
       {
         "old_size": 133,
@@ -23374,7 +23374,7 @@
   {
     "va": 4549968,
     "size": 154,
-    "name": "fcn.00456d50",
+    "name": "d3s_RemoveLightHelper",
     "extent_history": [
       {
         "old_size": null,
@@ -23402,7 +23402,7 @@
   {
     "va": 4550128,
     "size": 90,
-    "name": "fcn.00456df0",
+    "name": "d3s_Invalidate",
     "extent_history": [
       {
         "old_size": 90,
@@ -23444,7 +23444,7 @@
   {
     "va": 4550384,
     "size": 581,
-    "name": "fcn.00456ef0",
+    "name": "d3s_CalculateMaybeHelper",
     "extent_history": [
       {
         "old_size": 581,
@@ -23465,7 +23465,7 @@
   {
     "va": 4550976,
     "size": 323,
-    "name": "fcn.00457140",
+    "name": "GetShadowLevel",
     "extent_history": [
       {
         "old_size": 336,
@@ -23479,7 +23479,7 @@
   {
     "va": 4551312,
     "size": 914,
-    "name": "fcn.00457290",
+    "name": "CalculateShadow",
     "extent_history": [
       {
         "old_size": 928,

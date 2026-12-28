@@ -87860,11 +87860,11 @@ updated_by = "test"
 ["GOLD.0x0045abb0"]
 size = 150
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:04:32+00:00"
 file = "src/Develop/Units/d3/d3_shadow.c"
-name = "d3_BindShadowMapTexture"
-symbol = "_d3_BindShadowMapTexture"
+name = "d3s_CacheReturn"
+symbol = "_d3s_CacheReturn"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_shadow_textures.c"
@@ -87972,11 +87972,11 @@ kind = "FUNCTION"
 ["GOLD.0x0045ac50"]
 size = 275
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:04:32+00:00"
 file = "src/Develop/Units/d3/d3_shadow.c"
-name = "d3_AcquireCachedShadowTexture"
-symbol = "_d3_AcquireCachedShadowTexture"
+name = "d3s_CacheGet"
+symbol = "_d3s_CacheGet"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_shadow_textures.c"
@@ -88147,11 +88147,11 @@ kind = "FUNCTION"
 ["GOLD.0x0045ad70"]
 size = 342
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:04:32+00:00"
 file = "src/Develop/Units/d3/d3_shadow.c"
-name = "d3_InitShadowSystem"
-symbol = "_d3_InitShadowSystem"
+name = "d3s_Init"
+symbol = "_d3s_Init"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_shadow_textures.c"
@@ -88252,11 +88252,11 @@ updated_by = "test"
 ["GOLD.0x0045aed0"]
 size = 108
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:04:32+00:00"
 file = "src/Develop/Units/d3/d3_shadow.c"
-name = "d3_ShutdownShadowSystem"
-symbol = "_d3_ShutdownShadowSystem"
+name = "d3s_Done"
+symbol = "_d3s_Done"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_shadow_textures.c"
@@ -88358,11 +88358,11 @@ updated_by = "test"
 ["GOLD.0x0045af40"]
 size = 1470
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:04:32+00:00"
 file = "src/Develop/Units/d3/d3_shadow.c"
-name = "d3_BuildShadowLodMesh"
-symbol = "_d3_BuildShadowLodMesh"
+name = "GenerateFloorShadow"
+symbol = "_GenerateFloorShadow"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_shadow_textures.c"
@@ -88463,11 +88463,11 @@ updated_by = "test"
 ["GOLD.0x0045b500"]
 size = 960
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:04:32+00:00"
 file = "src/Develop/Units/d3/d3_shadow.c"
-name = "d3_BuildShadowGridMesh"
-symbol = "_d3_BuildShadowGridMesh"
+name = "GenerateSupermapShadow"
+symbol = "_GenerateSupermapShadow"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_shadow_textures.c"
@@ -88568,11 +88568,11 @@ updated_by = "test"
 ["GOLD.0x0045b8c0"]
 size = 1015
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:04:32+00:00"
 file = "src/Develop/Units/d3/d3_shadow.c"
-name = "d3_SubmitShadowDecal"
-symbol = "_d3_SubmitShadowDecal"
+name = "GenerateShadowPolys"
+symbol = "_GenerateShadowPolys"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_shadow_textures.c"
@@ -88674,12 +88674,12 @@ updated_by = "test"
 ["GOLD.0x0045bcc0"]
 size = 317
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:04:32+00:00"
 file = "src/Develop/Units/d3/d3_shadow.c"
-symbol = "_d3_GetShadowPlaneHeight"
+symbol = "_GetShadowLevel"
 kind = "FUNCTION"
-name = "d3_GetShadowPlaneHeight"
+name = "GetShadowLevel"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_GetShadowPlaneHeight.c"
 
@@ -88708,11 +88708,11 @@ measured_at = "2026-12-27T14:12:23+00:00"
 ["GOLD.0x0045be00"]
 size = 2059
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:04:32+00:00"
 file = "src/Develop/Units/d3/d3_shadow.c"
-name = "d3_RenderObjectShadowMap"
-symbol = "_d3_RenderObjectShadowMap"
+name = "RecalcShadowTexture"
+symbol = "_RecalcShadowTexture"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_GetShadowPlaneHeight.c"
@@ -88813,11 +88813,11 @@ updated_by = "test"
 ["GOLD.0x0045c610"]
 size = 928
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:04:32+00:00"
 file = "src/Develop/Units/d3/d3_shadow.c"
-name = "d3_UpdateNodeShadowMap"
-symbol = "_d3_UpdateNodeShadowMap"
+name = "CalculateShadow"
+symbol = "_CalculateShadow"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_UpdateNodeShadowMap.c"
@@ -88925,12 +88925,12 @@ updated_by = "test"
 ["GOLD.0x0045c9b0"]
 size = 48
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:04:32+00:00"
 file = "src/Develop/Units/d3/d3_shadow.c"
-name = "d3_CollectFlaggedObjectCallback"
+name = "d3s_FillSLightHelper"
 kind = "FUNCTION"
-symbol = "_d3_CollectFlaggedObjectCallback"
+symbol = "_d3s_FillSLightHelper"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_CollectFlaggedObjectCallback.c"
 
@@ -88965,12 +88965,12 @@ updated_by = "test"
 ["GOLD.0x0045c9e0"]
 size = 36
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:04:32+00:00"
 file = "src/Develop/Units/d3/d3_shadow.c"
-symbol = "_d3_CollectFlaggedObjects"
+symbol = "_d3s_FillSLights"
 kind = "FUNCTION"
-name = "d3_CollectFlaggedObjects"
+name = "d3s_FillSLights"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_CollectFlaggedObjects.c"
 
@@ -89005,11 +89005,11 @@ updated_by = "test"
 ["GOLD.0x0045ca10"]
 size = 62
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:04:32+00:00"
 file = "src/Develop/Units/d3/d3_shadow.c"
-name = "d3_UpdateObjectShadowMaps"
-symbol = "_d3_UpdateObjectShadowMaps"
+name = "d3s_CalculateHelper"
+symbol = "_d3s_CalculateHelper"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_UpdateObjectShadowMaps.c"
@@ -89104,11 +89104,11 @@ kind = "FUNCTION"
 ["GOLD.0x0045ca50"]
 size = 553
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:04:32+00:00"
 file = "src/Develop/Units/d3/d3_shadow.c"
-name = "d3_ProjectNodeShadows"
-symbol = "_d3_ProjectNodeShadows"
+name = "d3s_CalculateMaybeHelper"
+symbol = "_d3s_CalculateMaybeHelper"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ProjectNodeShadows.c"
@@ -89210,11 +89210,11 @@ updated_by = "test"
 ["GOLD.0x0045cc80"]
 size = 63
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:04:32+00:00"
 file = "src/Develop/Units/d3/d3_shadow.c"
-name = "d3_ReleaseMeshSlotTextures"
-symbol = "_d3_ReleaseMeshSlotTextures"
+name = "d3s_DeleteTexture"
+symbol = "_d3s_DeleteTexture"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_texture_release.c"
@@ -89315,12 +89315,12 @@ updated_by = "test"
 ["GOLD.0x0045ccc0"]
 size = 133
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:04:32+00:00"
 file = "src/Develop/Units/d3/d3_shadow.c"
-symbol = "_d3_CleanupObjectAuxSlots"
+symbol = "_d3s_DeleteAllTextures"
 kind = "FUNCTION"
-name = "d3_CleanupObjectAuxSlots"
+name = "d3s_DeleteAllTextures"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_object.c"
 
@@ -89349,11 +89349,11 @@ measured_at = "2026-12-27T14:12:23+00:00"
 ["GOLD.0x0045cd50"]
 size = 154
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:04:32+00:00"
 file = "src/Develop/Units/d3/d3_shadow.c"
-name = "d3_ClearMatchingAuxSlot"
-symbol = "_d3_ClearMatchingAuxSlot"
+name = "d3s_RemoveLightHelper"
+symbol = "_d3s_RemoveLightHelper"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ClearMatchingAuxSlot.c"
@@ -89454,11 +89454,11 @@ kind = "FUNCTION"
 ["GOLD.0x0045cdf0"]
 size = 90
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:04:32+00:00"
 file = "src/Develop/Units/d3/d3_shadow.c"
-name = "d3_ClearAuxSlotState"
-symbol = "_d3_ClearAuxSlotState"
+name = "d3s_Invalidate"
+symbol = "_d3s_Invalidate"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ClearAuxSlotState.c"
@@ -411353,12 +411353,12 @@ measured_at = "2026-12-27T14:14:24+00:00"
 ["GOLDDE.0x0045abc0"]
 size = 150
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:04:32+00:00"
 file = "src/Develop/Units/d3/d3_shadow.c"
-name = "d3_BindShadowMapTexture"
+name = "d3s_CacheReturn"
 kind = "FUNCTION"
-symbol = "_d3_BindShadowMapTexture"
+symbol = "_d3s_CacheReturn"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_shadow_textures.c"
 
@@ -411387,12 +411387,12 @@ measured_at = "2026-12-27T14:14:24+00:00"
 ["GOLDDE.0x0045ac60"]
 size = 275
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:04:32+00:00"
 file = "src/Develop/Units/d3/d3_shadow.c"
-name = "d3_AcquireCachedShadowTexture"
+name = "d3s_CacheGet"
 kind = "FUNCTION"
-symbol = "_d3_AcquireCachedShadowTexture"
+symbol = "_d3s_CacheGet"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_shadow_textures.c"
 
@@ -411421,12 +411421,12 @@ measured_at = "2026-12-27T14:14:24+00:00"
 ["GOLDDE.0x0045ad80"]
 size = 342
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:04:32+00:00"
 file = "src/Develop/Units/d3/d3_shadow.c"
-name = "d3_InitShadowSystem"
+name = "d3s_Init"
 kind = "FUNCTION"
-symbol = "_d3_InitShadowSystem"
+symbol = "_d3s_Init"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_shadow_textures.c"
 
@@ -411460,12 +411460,12 @@ updated_by = "test"
 ["GOLDDE.0x0045aee0"]
 size = 108
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:04:32+00:00"
 file = "src/Develop/Units/d3/d3_shadow.c"
-name = "d3_ShutdownShadowSystem"
+name = "d3s_Done"
 kind = "FUNCTION"
-symbol = "_d3_ShutdownShadowSystem"
+symbol = "_d3s_Done"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_shadow_textures.c"
 
@@ -411494,12 +411494,12 @@ measured_at = "2026-12-27T14:14:24+00:00"
 ["GOLDDE.0x0045af50"]
 size = 1470
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:04:32+00:00"
 file = "src/Develop/Units/d3/d3_shadow.c"
-name = "d3_BuildShadowLodMesh"
+name = "GenerateFloorShadow"
 kind = "FUNCTION"
-symbol = "_d3_BuildShadowLodMesh"
+symbol = "_GenerateFloorShadow"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_shadow_textures.c"
 
@@ -411533,12 +411533,12 @@ updated_by = "test"
 ["GOLDDE.0x0045b510"]
 size = 960
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:04:32+00:00"
 file = "src/Develop/Units/d3/d3_shadow.c"
-name = "d3_BuildShadowGridMesh"
+name = "GenerateSupermapShadow"
 kind = "FUNCTION"
-symbol = "_d3_BuildShadowGridMesh"
+symbol = "_GenerateSupermapShadow"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_shadow_textures.c"
 
@@ -411572,12 +411572,12 @@ updated_by = "test"
 ["GOLDDE.0x0045b8d0"]
 size = 1015
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:04:32+00:00"
 file = "src/Develop/Units/d3/d3_shadow.c"
-name = "d3_SubmitShadowDecal"
+name = "GenerateShadowPolys"
 kind = "FUNCTION"
-symbol = "_d3_SubmitShadowDecal"
+symbol = "_GenerateShadowPolys"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_shadow_textures.c"
 
@@ -411612,12 +411612,12 @@ updated_by = "test"
 ["GOLDDE.0x0045bcd0"]
 size = 317
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:04:32+00:00"
 file = "src/Develop/Units/d3/d3_shadow.c"
-name = "d3_GetShadowPlaneHeight"
+name = "GetShadowLevel"
 kind = "FUNCTION"
-symbol = "_d3_GetShadowPlaneHeight"
+symbol = "_GetShadowLevel"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_GetShadowPlaneHeight.c"
 
@@ -411646,12 +411646,12 @@ measured_at = "2026-12-27T14:14:24+00:00"
 ["GOLDDE.0x0045be10"]
 size = 2059
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:04:32+00:00"
 file = "src/Develop/Units/d3/d3_shadow.c"
-name = "d3_RenderObjectShadowMap"
+name = "RecalcShadowTexture"
 kind = "FUNCTION"
-symbol = "_d3_RenderObjectShadowMap"
+symbol = "_RecalcShadowTexture"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_GetShadowPlaneHeight.c"
 
@@ -411685,12 +411685,12 @@ updated_by = "test"
 ["GOLDDE.0x0045c620"]
 size = 928
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:04:32+00:00"
 file = "src/Develop/Units/d3/d3_shadow.c"
-name = "d3_UpdateNodeShadowMap"
+name = "CalculateShadow"
 kind = "FUNCTION"
-symbol = "_d3_UpdateNodeShadowMap"
+symbol = "_CalculateShadow"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_UpdateNodeShadowMap.c"
 
@@ -411719,12 +411719,12 @@ measured_at = "2026-12-27T14:14:24+00:00"
 ["GOLDDE.0x0045c9c0"]
 size = 48
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:04:32+00:00"
 file = "src/Develop/Units/d3/d3_shadow.c"
-name = "d3_CollectFlaggedObjectCallback"
+name = "d3s_FillSLightHelper"
 kind = "FUNCTION"
-symbol = "_d3_CollectFlaggedObjectCallback"
+symbol = "_d3s_FillSLightHelper"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_CollectFlaggedObjectCallback.c"
 
@@ -411759,12 +411759,12 @@ updated_by = "test"
 ["GOLDDE.0x0045c9f0"]
 size = 36
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:04:32+00:00"
 file = "src/Develop/Units/d3/d3_shadow.c"
-name = "d3_CollectFlaggedObjects"
+name = "d3s_FillSLights"
 kind = "FUNCTION"
-symbol = "_d3_CollectFlaggedObjects"
+symbol = "_d3s_FillSLights"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_CollectFlaggedObjects.c"
 
@@ -411799,12 +411799,12 @@ updated_by = "test"
 ["GOLDDE.0x0045ca20"]
 size = 62
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:04:32+00:00"
 file = "src/Develop/Units/d3/d3_shadow.c"
-name = "d3_UpdateObjectShadowMaps"
+name = "d3s_CalculateHelper"
 kind = "FUNCTION"
-symbol = "_d3_UpdateObjectShadowMaps"
+symbol = "_d3s_CalculateHelper"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_UpdateObjectShadowMaps.c"
 
@@ -411833,12 +411833,12 @@ measured_at = "2026-12-27T14:14:24+00:00"
 ["GOLDDE.0x0045ca60"]
 size = 553
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:04:32+00:00"
 file = "src/Develop/Units/d3/d3_shadow.c"
-name = "d3_ProjectNodeShadows"
+name = "d3s_CalculateMaybeHelper"
 kind = "FUNCTION"
-symbol = "_d3_ProjectNodeShadows"
+symbol = "_d3s_CalculateMaybeHelper"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ProjectNodeShadows.c"
 
@@ -411867,12 +411867,12 @@ measured_at = "2026-12-27T14:14:24+00:00"
 ["GOLDDE.0x0045cc90"]
 size = 63
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:04:32+00:00"
 file = "src/Develop/Units/d3/d3_shadow.c"
-name = "d3_ReleaseMeshSlotTextures"
+name = "d3s_DeleteTexture"
 kind = "FUNCTION"
-symbol = "_d3_ReleaseMeshSlotTextures"
+symbol = "_d3s_DeleteTexture"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_texture_release.c"
 
@@ -411901,12 +411901,12 @@ measured_at = "2026-12-27T14:14:24+00:00"
 ["GOLDDE.0x0045ccd0"]
 size = 133
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:04:32+00:00"
 file = "src/Develop/Units/d3/d3_shadow.c"
-name = "d3_CleanupObjectAuxSlots"
+name = "d3s_DeleteAllTextures"
 kind = "FUNCTION"
-symbol = "_d3_CleanupObjectAuxSlots"
+symbol = "_d3s_DeleteAllTextures"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_object.c"
 
@@ -411935,12 +411935,12 @@ measured_at = "2026-12-27T14:14:24+00:00"
 ["GOLDDE.0x0045cd60"]
 size = 154
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:04:32+00:00"
 file = "src/Develop/Units/d3/d3_shadow.c"
-name = "d3_ClearMatchingAuxSlot"
+name = "d3s_RemoveLightHelper"
 kind = "FUNCTION"
-symbol = "_d3_ClearMatchingAuxSlot"
+symbol = "_d3s_RemoveLightHelper"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ClearMatchingAuxSlot.c"
 
@@ -411969,12 +411969,12 @@ measured_at = "2026-12-27T14:14:24+00:00"
 ["GOLDDE.0x0045ce00"]
 size = 90
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:04:32+00:00"
 file = "src/Develop/Units/d3/d3_shadow.c"
-name = "d3_ClearAuxSlotState"
+name = "d3s_Invalidate"
 kind = "FUNCTION"
-symbol = "_d3_ClearAuxSlotState"
+symbol = "_d3s_Invalidate"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ClearAuxSlotState.c"
 
@@ -576175,12 +576175,12 @@ measured_at = "2026-12-27T14:09:30+00:00"
 ["GOLDDETL.0x0044bd50"]
 size = 160
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:04:32+00:00"
 file = "src/Develop/Units/d3/d3_shadow.c"
-name = "d3_BindShadowMapTexture"
+name = "d3s_CacheReturn"
 kind = "FUNCTION"
-symbol = "_d3_BindShadowMapTexture"
+symbol = "_d3s_CacheReturn"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_shadow_textures.c"
 
@@ -576209,12 +576209,12 @@ measured_at = "2026-12-27T14:09:30+00:00"
 ["GOLDDETL.0x0044bdf0"]
 size = 275
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:04:32+00:00"
 file = "src/Develop/Units/d3/d3_shadow.c"
-name = "d3_AcquireCachedShadowTexture"
+name = "d3s_CacheGet"
 kind = "FUNCTION"
-symbol = "_d3_AcquireCachedShadowTexture"
+symbol = "_d3s_CacheGet"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_shadow_textures.c"
 
@@ -576283,12 +576283,12 @@ updated_by = "test"
 ["GOLDDETL.0x0044c2d0"]
 size = 112
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:04:32+00:00"
 file = "src/Develop/Units/d3/d3_shadow.c"
-name = "d3_ReleaseMeshSlotTextures"
+name = "d3s_DeleteTexture"
 kind = "FUNCTION"
-symbol = "_d3_ReleaseMeshSlotTextures"
+symbol = "_d3s_DeleteTexture"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_texture_release.c"
 
@@ -576317,12 +576317,12 @@ measured_at = "2026-12-27T14:09:30+00:00"
 ["GOLDDETL.0x0044c340"]
 size = 133
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:04:32+00:00"
 file = "src/Develop/Units/d3/d3_shadow.c"
-name = "d3_CleanupObjectAuxSlots"
+name = "d3s_DeleteAllTextures"
 kind = "FUNCTION"
-symbol = "_d3_CleanupObjectAuxSlots"
+symbol = "_d3s_DeleteAllTextures"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_object.c"
 
@@ -576487,12 +576487,12 @@ measured_at = "2026-12-27T14:09:30+00:00"
 ["GOLDDETL.0x0044c510"]
 size = 154
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:04:32+00:00"
 file = "src/Develop/Units/d3/d3_shadow.c"
-name = "d3_ClearMatchingAuxSlot"
+name = "d3s_RemoveLightHelper"
 kind = "FUNCTION"
-symbol = "_d3_ClearMatchingAuxSlot"
+symbol = "_d3s_RemoveLightHelper"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ClearMatchingAuxSlot.c"
 
@@ -576521,12 +576521,12 @@ measured_at = "2026-12-27T14:09:30+00:00"
 ["GOLDDETL.0x0044c5b0"]
 size = 90
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:04:32+00:00"
 file = "src/Develop/Units/d3/d3_shadow.c"
-name = "d3_ClearAuxSlotState"
+name = "d3s_Invalidate"
 kind = "FUNCTION"
-symbol = "_d3_ClearAuxSlotState"
+symbol = "_d3s_Invalidate"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ClearAuxSlotState.c"
 
@@ -576589,12 +576589,12 @@ measured_at = "2026-12-27T14:09:30+00:00"
 ["GOLDDETL.0x0044c6b0"]
 size = 581
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:04:32+00:00"
 file = "src/Develop/Units/d3/d3_shadow.c"
-name = "d3_ProjectNodeShadows"
+name = "d3s_CalculateMaybeHelper"
 kind = "FUNCTION"
-symbol = "_d3_ProjectNodeShadows"
+symbol = "_d3s_CalculateMaybeHelper"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ProjectNodeShadows.c"
 
@@ -576623,12 +576623,12 @@ measured_at = "2026-12-27T14:09:30+00:00"
 ["GOLDDETL.0x0044c900"]
 size = 323
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:04:32+00:00"
 file = "src/Develop/Units/d3/d3_shadow.c"
-name = "d3_GetShadowPlaneHeight"
+name = "GetShadowLevel"
 kind = "FUNCTION"
-symbol = "_d3_GetShadowPlaneHeight"
+symbol = "_GetShadowLevel"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_GetShadowPlaneHeight.c"
 
@@ -576657,12 +576657,12 @@ measured_at = "2026-12-27T14:09:30+00:00"
 ["GOLDDETL.0x0044ca50"]
 size = 914
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:04:32+00:00"
 file = "src/Develop/Units/d3/d3_shadow.c"
-name = "d3_UpdateNodeShadowMap"
+name = "CalculateShadow"
 kind = "FUNCTION"
-symbol = "_d3_UpdateNodeShadowMap"
+symbol = "_CalculateShadow"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_UpdateNodeShadowMap.c"
 
@@ -796659,12 +796659,12 @@ updated_by = "verify"
 ["GOLDTL.0x00456590"]
 size = 160
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:04:32+00:00"
 file = "src/Develop/Units/d3/d3_shadow.c"
-symbol = "_d3_BindShadowMapTexture"
+symbol = "_d3s_CacheReturn"
 kind = "FUNCTION"
-name = "d3_BindShadowMapTexture"
+name = "d3s_CacheReturn"
 moved_from = "src/Develop/Units/d3/d3_shadow_textures.c"
 
 ["GOLDTL.0x00456590".verification]
@@ -796694,12 +796694,12 @@ updated_by = "verify"
 ["GOLDTL.0x00456630"]
 size = 275
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:04:32+00:00"
 file = "src/Develop/Units/d3/d3_shadow.c"
-symbol = "_d3_AcquireCachedShadowTexture"
+symbol = "_d3s_CacheGet"
 kind = "FUNCTION"
-name = "d3_AcquireCachedShadowTexture"
+name = "d3s_CacheGet"
 moved_from = "src/Develop/Units/d3/d3_shadow_textures.c"
 
 ["GOLDTL.0x00456630".verification]
@@ -796782,12 +796782,12 @@ updated_by = "verify"
 ["GOLDTL.0x00456b10"]
 size = 112
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:04:32+00:00"
 file = "src/Develop/Units/d3/d3_shadow.c"
-symbol = "_d3_ReleaseMeshSlotTextures"
+symbol = "_d3s_DeleteTexture"
 kind = "FUNCTION"
-name = "d3_ReleaseMeshSlotTextures"
+name = "d3s_DeleteTexture"
 moved_from = "src/Develop/Units/d3/d3_texture_release.c"
 
 ["GOLDTL.0x00456b10".verification]
@@ -796817,12 +796817,12 @@ updated_by = "verify"
 ["GOLDTL.0x00456b80"]
 size = 133
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:04:32+00:00"
 file = "src/Develop/Units/d3/d3_shadow.c"
-symbol = "_d3_CleanupObjectAuxSlots"
+symbol = "_d3s_DeleteAllTextures"
 kind = "FUNCTION"
-name = "d3_CleanupObjectAuxSlots"
+name = "d3s_DeleteAllTextures"
 moved_from = "src/Develop/Units/d3/d3_object.c"
 
 ["GOLDTL.0x00456b80".verification]
@@ -797016,11 +797016,11 @@ updated_by = "verify"
 ["GOLDTL.0x00456d50"]
 size = 154
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:04:32+00:00"
 file = "src/Develop/Units/d3/d3_shadow.c"
-name = "d3_ClearMatchingAuxSlot"
-symbol = "_d3_ClearMatchingAuxSlot"
+name = "d3s_RemoveLightHelper"
+symbol = "_d3s_RemoveLightHelper"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d3/d3_ClearMatchingAuxSlot.c"
 
@@ -797057,12 +797057,12 @@ updated_by = "verify"
 ["GOLDTL.0x00456df0"]
 size = 90
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:04:32+00:00"
 file = "src/Develop/Units/d3/d3_shadow.c"
-symbol = "_d3_ClearAuxSlotState"
+symbol = "_d3s_Invalidate"
 kind = "FUNCTION"
-name = "d3_ClearAuxSlotState"
+name = "d3s_Invalidate"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ClearAuxSlotState.c"
 
@@ -797126,11 +797126,11 @@ updated_by = "verify"
 ["GOLDTL.0x00456ef0"]
 size = 581
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:04:32+00:00"
 file = "src/Develop/Units/d3/d3_shadow.c"
-symbol = "_d3_ProjectNodeShadows"
-name = "d3_ProjectNodeShadows"
+symbol = "_d3s_CalculateMaybeHelper"
+name = "d3s_CalculateMaybeHelper"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d3/d3_ProjectNodeShadows.c"
 
@@ -797173,12 +797173,12 @@ updated_by = "verify"
 ["GOLDTL.0x00457140"]
 size = 323
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:04:32+00:00"
 file = "src/Develop/Units/d3/d3_shadow.c"
-symbol = "_d3_GetShadowPlaneHeight"
+symbol = "_GetShadowLevel"
 kind = "FUNCTION"
-name = "d3_GetShadowPlaneHeight"
+name = "GetShadowLevel"
 moved_from = "src/Develop/Units/d3/d3_GetShadowPlaneHeight.c"
 
 ["GOLDTL.0x00457140".verification]
@@ -797220,11 +797220,11 @@ updated_by = "verify"
 ["GOLDTL.0x00457290"]
 size = 914
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:04:32+00:00"
 file = "src/Develop/Units/d3/d3_shadow.c"
-symbol = "_d3_UpdateNodeShadowMap"
-name = "d3_UpdateNodeShadowMap"
+symbol = "_CalculateShadow"
+name = "CalculateShadow"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d3/d3_UpdateNodeShadowMap.c"
 
@@ -1399144,11 +1399144,11 @@ source_hash = "1f76fb3c0cc8f215d75e254a6c03db561b64008e91475f9fb332a98197a1ff00"
 evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x455217, 0x455312, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/Units/d3/d3_engine.c".d3_Init.GOLD]
-source_hash = "d11f5972ef74bc250c685f580c68d950545508b5a4c6bf04168ad2158f8976c3"
+source_hash = "5276be8132e42ab28fc4506b0281c1fd9819c28e7f4bd5cf87f9a88d662bb256"
 evidence = "German base v1.01 uses the 11-instruction copy at 0x005a64bb and the 11-instruction fill at 0x005a69d1. Both Gold DirectDraw clients preserve the same LEA alignment and REP MOVS/STOS operations at 0x0043bc49 and 0x0043c140."
 
 [source.definitions."src/Develop/Units/d3/d3_engine.c".d3_Init.GOLDDE]
-source_hash = "d11f5972ef74bc250c685f580c68d950545508b5a4c6bf04168ad2158f8976c3"
+source_hash = "5276be8132e42ab28fc4506b0281c1fd9819c28e7f4bd5cf87f9a88d662bb256"
 evidence = "German base v1.01 uses the 11-instruction copy at 0x005a64bb and the 11-instruction fill at 0x005a69d1. Both Gold DirectDraw clients preserve the same LEA alignment and REP MOVS/STOS operations at 0x0043bc49 and 0x0043c140."
 
 [source.definitions."src/Develop/Units/d3/d3_engine.c".DrawPolys_Software.GOLD]

@@ -14818,7 +14818,7 @@ int gm_RunGebaeudeVisit(char* o, int p2)
 				*(u16*) (o + 0x29) = *(u16*) msg;
 				d3_SelectSceneContext((signed char) ((u8*) &init_SceneContextIndices)[*(u16*) msg], 0);
 				d3_InflateUniverse(3);
-				d3_EnumObjectsUniverseNoUserData((void*) *&d3_ActiveScene, 0, 0xe0, (void*) d3_ClearAuxSlotState);
+				d3_EnumObjectsUniverseNoUserData((void*) *&d3_ActiveScene, 0, 0xe0, (void*) d3s_Invalidate);
 				ch_PreloadBuildingMotions(o);
 				t = *(int*) &d2_VisitedBuilding;
 				d3_UpdateBuildingView((char*) t, *(u16*) (t + 0x29));

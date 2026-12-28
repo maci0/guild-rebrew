@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 332" width="420" height="332" role="img" aria-labelledby="t d" data-machine="d3-shadow-system-lifecycle" data-key="b2f84ed09a5f" data-body="0 74 420 258">
-<title id="t">Shadow system start and stop (Gold)</title><desc id="d">Gold only: d3_InitShadowSystem allocates the shadow working buffers and the texture cache, d3_ShutdownShadowSystem frees them. The texture size range is clamped to what the device supports.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 332" width="420" height="332" role="img" aria-labelledby="t d" data-machine="d3-shadow-system-lifecycle" data-key="43b50a332076" data-body="0 74 420 258">
+<title id="t">Shadow system start and stop (Gold)</title><desc id="d">Gold only: d3s_Init allocates the shadow working buffers and the texture cache, d3s_Done frees them. The texture size range is clamped to what the device supports.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

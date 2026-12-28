@@ -427,6 +427,7 @@ Game functions cited as the source of a machine.
 | `bc_LookupServer` | [LAN server discovery](machines/network/net-server-discovery.md) | source | EXACT |
 | `bc_LookupServer` | [Network overview](machines/network/network-overview.md) | source | EXACT |
 | `bc_Send` | [Client UDP broadcast socket](machines/network/net-broadcast-socket.md) | source | EXACT |
+| `CalculateShadow` | [Shadow map slot per object and light](machines/engine3d/d3-shadow-map-slot.md) | source | EXACT |
 | `cfg_CloseConfig` | [Registry key handle for display settings](machines/app/app-io-registry-key.md) | source | EXACT |
 | `cfg_OpenConfig` | [Client program overview](machines/app/app-overview.md) | source | EXACT |
 | `cfg_OpenConfig` | [Registry key handle for display settings](machines/app/app-io-registry-key.md) | source | EXACT |
@@ -1538,7 +1539,6 @@ Game functions cited as the source of a machine.
 | `d2_UpdateWorkerOverlaySlots` | [Personalbuch worker location link](machines/ui/ui-d2-worker-overlay-slot.md) | source | EXACT |
 | `d2_UpdateWorkerOverlaySlots` | [Workshop and guard rooms](machines/ui/map-ui-workshops.md) | source | EXACT |
 | `d2_WaitHistoryMissionDialog` | [Mission turn end dialog routing](machines/ui/ui-d2-mission-turn-end-dialogs.md) | source | EXACT |
-| `d3_AcquireCachedShadowTexture` | [Shadow texture cache slot](machines/engine3d/d3-shadow-texture-cache-slot.md) | source | EXACT |
 | `d3_AcquireCachedSurface` | [GOLD render surface cache](machines/engine3d/d3-gold-surface-cache.md) | native | RELOC |
 | `d3_AcquireModel` | [Cached AGF model reference count](machines/engine3d/d3-cached-model-refcount.md) | source | EXACT |
 | `d3_AcquireModel` | [Model, scene and texture files](machines/engine3d/map-engine3d-loading.md) | source | EXACT |
@@ -1571,7 +1571,6 @@ Game functions cited as the source of a machine.
 | `d3_BeginSelectionBox` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | source | EXACT |
 | `d3_BindEntitySceneObject` | [Scene object binding to a game entity](machines/engine3d/d3-bind-entity-scene-object.md) | source | EXACT |
 | `d3_BindEntitySceneObject` | [Scene objects](machines/engine3d/map-engine3d-objects.md) | source | EXACT |
-| `d3_BindShadowMapTexture` | [Shadow texture cache slot](machines/engine3d/d3-shadow-texture-cache-slot.md) | source | EXACT |
 | `d3_BuildTextureMipMaps` | [Model, scene and texture files](machines/engine3d/map-engine3d-loading.md) | native | RELOC |
 | `d3_BuildTextureMipMaps` | [Texture mip chain build (GOLD)](machines/engine3d/d3-gold-mip-chain-build.md) | native | RELOC |
 | `d3_CalculateFogValues` | [Scene fog and far plane cutoff](machines/engine3d/d3-fog-enable.md) | source | EXACT |
@@ -1580,7 +1579,6 @@ Game functions cited as the source of a machine.
 | `d3_ChangeObjectTransparency` | [Scene objects](machines/engine3d/map-engine3d-objects.md) | source | EXACT |
 | `d3_CheckObjectHasActiveSlot` | [Scene scan for an active light slot](machines/engine3d/d3-scene-slot-scan.md) | source | EXACT |
 | `d3_ClassifyBuildingSceneObject` | [Scene object supermap flags (GOLD)](machines/engine3d/d3-object-supermap-flags.md) | source | EXACT |
-| `d3_CleanupObjectAuxSlots` | [Scene object unlink and teardown](machines/engine3d/d3-object-teardown.md) | source | EXACT |
 | `d3_ClearActionTimers` | [Floating stat text over a character](machines/ui/ui-floating-stat-text.md) | source | EXACT |
 | `d3_ClearSceneObjectCache` | [Interior hotspot status text slots](machines/ui/ui-d2-status-text-hotspot-cache.md) | source | EXACT |
 | `d3_ClearSceneState` | [Scene and object script event table](machines/engine3d/d3-scene-event-table.md) | source | EXACT |
@@ -1649,8 +1647,6 @@ Game functions cited as the source of a machine.
 | `d3_InitRenderVertexBuffer` | [Particle vertex buffer write cursor](machines/engine3d/d3-render-vertex-buffer-cursor.md) | source | EXACT |
 | `d3_InitSceneLevel` | [d3_SelectSceneContext call phases](machines/engine3d/d3-select-scene-context-steps.md) | source | EXACT |
 | `d3_InitSceneLevel` | [Scene context (universe) slot lifecycle](machines/engine3d/d3-scene-context.md) | source | EXACT |
-| `d3_InitShadowSystem` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | native | RELOC |
-| `d3_InitShadowSystem` | [Shadow system start and stop (Gold)](machines/engine3d/d3-shadow-system-lifecycle.md) | native | RELOC |
 | `d3_InitSurfaceCache` | [GOLD render surface cache](machines/engine3d/d3-gold-surface-cache.md) | source | RELOC |
 | `d3_InitTextures` | [GOLD hicolor palette pool](machines/engine3d/d3-gold-hicolor-palette-pool.md) | source | EXACT |
 | `d3_InvalidateAll` | [Floor geometry dirty bit](machines/engine3d/d3-floor-geometry-dirty.md) | source | EXACT |
@@ -1721,7 +1717,6 @@ Game functions cited as the source of a machine.
 | `d3_SetZEnableMode` | [W-buffer depth mode switch](machines/engine3d/d3-wbuffer-mode.md) | source | EXACT |
 | `d3_ShowDisplaySetupDialog` | [Direct3D device creation with fallbacks](machines/engine3d/d3-graphics-device-create.md) | source | EXACT |
 | `d3_ShowPflanzenMapEntries` | [Plant slot lifecycle (Pflanzen map)](machines/plants/plant-slot-lifecycle.md) | source | EXACT |
-| `d3_ShutdownShadowSystem` | [Shadow system start and stop (Gold)](machines/engine3d/d3-shadow-system-lifecycle.md) | source | RELOC |
 | `d3_ShutdownSurfaceCache` | [GOLD render surface cache](machines/engine3d/d3-gold-surface-cache.md) | source | RELOC |
 | `d3_ShutdownTextures` | [Texture bank reload and shutdown](machines/engine3d/d3-texture-bank-reload.md) | source | EXACT |
 | `d3_SpawnBombObject` | [Thrown bomb slot](machines/engine3d/cut-active-bombs.md) | source | EXACT |
@@ -1780,11 +1775,9 @@ Game functions cited as the source of a machine.
 | `d3_UpdateMineExplosions` | [Effects and battle objects](machines/engine3d/map-engine3d-effects.md) | native | EXACT |
 | `d3_UpdateMineExplosions` | [Pot grenade slot fuse and explosion](machines/engine3d/d3-mine-explosion.md) | native | EXACT |
 | `d3_UpdateMouseDragCamera` | [Right button drag latch of d3_UpdateMouseDragCamera](machines/engine3d/d3-camera-debug-drag.md) | native | EXACT |
-| `d3_UpdateNodeShadowMap` | [Shadow map slot per object and light](machines/engine3d/d3-shadow-map-slot.md) | source | EXACT |
 | `d3_UpdateObjectAnimPose` | [Attach point binding and child pose](machines/engine3d/d3-child-anim-pose.md) | native | EXACT |
 | `d3_UpdateObjectAnimPose` | [Attach point binding and child pose](machines/engine3d/d3-child-anim-pose.md) | native | EXACT |
 | `d3_UpdateObjectMatrices` | [Object world and camera matrix cache](machines/engine3d/d3-object-view-matrix-cache.md) | source | EXACT |
-| `d3_UpdateObjectShadowMaps` | [Shadow map slot per object and light](machines/engine3d/d3-shadow-map-slot.md) | source | RELOC |
 | `d3_UpdateParticleEmitter` | [Continuous spark particle respawn](machines/engine3d/d3-spark-particle-respawn.md) | source | EXACT |
 | `d3_UpdateSceneDetailLevel` | [Terrain mesh detail step](machines/engine3d/d3-floor-detail-level.md) | source | EXACT |
 | `d3_UpdateSceneDetailLevel` | [Terrain, sky and light](machines/engine3d/map-engine3d-terrain.md) | source | EXACT |
@@ -1854,6 +1847,13 @@ Game functions cited as the source of a machine.
 | `d3ps_UpdEmitterSphere` | [Emitter particle phase oscillators](machines/engine3d/d3-emitter-particle-phase.md) | source | EXACT |
 | `d3ps_UpdEmitterSphere` | [Particle emitter lifecycle](machines/engine3d/d3-particle-emitter-lifecycle.md) | source | EXACT |
 | `d3q_MarkHidden` | [Scene cell tree frustum walk](machines/engine3d/d3-frustum-cell-visibility.md) | source | EXACT |
+| `d3s_CacheGet` | [Shadow texture cache slot](machines/engine3d/d3-shadow-texture-cache-slot.md) | source | EXACT |
+| `d3s_CacheReturn` | [Shadow texture cache slot](machines/engine3d/d3-shadow-texture-cache-slot.md) | source | EXACT |
+| `d3s_CalculateHelper` | [Shadow map slot per object and light](machines/engine3d/d3-shadow-map-slot.md) | source | RELOC |
+| `d3s_DeleteAllTextures` | [Scene object unlink and teardown](machines/engine3d/d3-object-teardown.md) | source | EXACT |
+| `d3s_Done` | [Shadow system start and stop (Gold)](machines/engine3d/d3-shadow-system-lifecycle.md) | source | RELOC |
+| `d3s_Init` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | native | RELOC |
+| `d3s_Init` | [Shadow system start and stop (Gold)](machines/engine3d/d3-shadow-system-lifecycle.md) | native | RELOC |
 | `d3s_ReleaseCache` | [Interior supermap presence](machines/engine3d/d3-interior-supermap.md) | source | EXACT |
 | `d3sky_Draw` | [Scene render lock counter](machines/engine3d/d3-scene-render-lock.md) | source | EXACT |
 | `d3sky_Draw` | [Scene render lock counter](machines/engine3d/d3-scene-render-lock.md) | source | EXACT |

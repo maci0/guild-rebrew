@@ -1837,7 +1837,7 @@ char d3_SelectSceneContext(int index, char force)
 				}
 				else {
 					d3_InteriorSupermap = (int*) d3sm_Create(0, -d3_ShadowSupermapDepth, 1);
-					d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 0xc0, (void*) d3_ClearAuxSlotState);
+					d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 0xc0, (void*) d3s_Invalidate);
 				}
 			}
 			else if (d3_InteriorSupermap != 0) {

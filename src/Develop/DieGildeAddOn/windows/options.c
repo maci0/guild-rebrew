@@ -1883,8 +1883,8 @@ void d3_ApplyGraphicsOptions(void)
 	}
 
 	if (shadowSize != d3_ShadowTextureSize) {
-		d3_EnumObjectsUniverseNoUserData((char*) d3_ActiveScene, 0, 64, (void (*)(void)) d3_ClearAuxSlotState);
-		d3_EnumObjectsUniverseNoUserData((char*) d3_ActiveScene, 0, 64, (void (*)(void)) d3_CleanupObjectAuxSlots);
+		d3_EnumObjectsUniverseNoUserData((char*) d3_ActiveScene, 0, 64, (void (*)(void)) d3s_Invalidate);
+		d3_EnumObjectsUniverseNoUserData((char*) d3_ActiveScene, 0, 64, (void (*)(void)) d3s_DeleteAllTextures);
 		d3_ShadowTextureSize = shadowSize;
 		if (shadowSize >= d3_shadow_Globals.d3_ShadowMaxTextureSize) {
 			d3_ShadowTextureSize = d3_shadow_Globals.d3_ShadowMaxTextureSize;

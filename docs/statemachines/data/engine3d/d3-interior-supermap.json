@@ -99,7 +99,7 @@
         "d3sm_Create",
         "d3_EnumObjectsUniverseNoUserData"
       ],
-      "doc": "d3sm_Create(0, -d3_ShadowSupermapDepth, 1), then every object matching mask 0xc0 gets d3_ClearAuxSlotState.",
+      "doc": "d3sm_Create(0, -d3_ShadowSupermapDepth, 1), then every object matching mask 0xc0 gets d3s_Invalidate.",
       "src": "d3_SelectSceneContext:297"
     },
     {
@@ -149,7 +149,7 @@
       "calls": [
         "d3sm_Create"
       ],
-      "doc": "The loaded scene has no floor. d3sm_Create(0, -d3_ShadowSupermapDepth, 1); no d3_ClearAuxSlotState pass here.",
+      "doc": "The loaded scene has no floor. d3sm_Create(0, -d3_ShadowSupermapDepth, 1); no d3s_Invalidate pass here.",
       "src": "d3_LoadScene:170"
     },
     {

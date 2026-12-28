@@ -9035,37 +9035,37 @@
   {
     "va": 4565936,
     "size": 150,
-    "name": "fcn.0045abb0"
+    "name": "d3s_CacheReturn"
   },
   {
     "va": 4566096,
     "size": 288,
-    "name": "fcn.0045ac50"
+    "name": "d3s_CacheGet"
   },
   {
     "va": 4566384,
     "size": 342,
-    "name": "fcn.0045ad70"
+    "name": "d3s_Init"
   },
   {
     "va": 4566736,
     "size": 108,
-    "name": "fcn.0045aed0"
+    "name": "d3s_Done"
   },
   {
     "va": 4566848,
     "size": 1470,
-    "name": "fcn.0045af40"
+    "name": "GenerateFloorShadow"
   },
   {
     "va": 4568320,
     "size": 960,
-    "name": "fcn.0045b500"
+    "name": "GenerateSupermapShadow"
   },
   {
     "va": 4569280,
     "size": 1015,
-    "name": "fcn.0045b8c0",
+    "name": "GenerateShadowPolys",
     "extent_history": [
       {
         "old_size": 1024,
@@ -9079,17 +9079,17 @@
   {
     "va": 4570304,
     "size": 320,
-    "name": "fcn.0045bcc0"
+    "name": "GetShadowLevel"
   },
   {
     "va": 4570624,
     "size": 2059,
-    "name": "fcn.0045be00"
+    "name": "RecalcShadowTexture"
   },
   {
     "va": 4572688,
     "size": 928,
-    "name": "fcn.0045c610",
+    "name": "CalculateShadow",
     "extent_history": [
       {
         "old_size": 976,
@@ -9103,7 +9103,7 @@
   {
     "va": 4573616,
     "size": 48,
-    "name": "d3_CollectFlaggedObjectCallback",
+    "name": "d3s_FillSLightHelper",
     "extent_history": [
       {
         "old_size": null,
@@ -9117,37 +9117,37 @@
   {
     "va": 4573664,
     "size": 36,
-    "name": "fcn.0045c9e0"
+    "name": "d3s_FillSLights"
   },
   {
     "va": 4573712,
     "size": 62,
-    "name": "fcn.0045ca10"
+    "name": "d3s_CalculateHelper"
   },
   {
     "va": 4573776,
     "size": 553,
-    "name": "fcn.0045ca50"
+    "name": "d3s_CalculateMaybeHelper"
   },
   {
     "va": 4574336,
     "size": 63,
-    "name": "fcn.0045cc80"
+    "name": "d3s_DeleteTexture"
   },
   {
     "va": 4574400,
     "size": 133,
-    "name": "fcn.0045ccc0"
+    "name": "d3s_DeleteAllTextures"
   },
   {
     "va": 4574544,
     "size": 154,
-    "name": "fcn.0045cd50"
+    "name": "d3s_RemoveLightHelper"
   },
   {
     "va": 4574704,
     "size": 90,
-    "name": "fcn.0045cdf0"
+    "name": "d3s_Invalidate"
   },
   {
     "va": 4574800,

@@ -709,13 +709,13 @@
     "reason": "Clears the main scene, every building and category scene context (index set to -1) and frees the 64 path grid slots."
   },
   {
-    "functions": ["d3_ClearAuxSlotState"],
+    "functions": ["d3s_Invalidate"],
     "verdict": "part-of",
     "machine": "d3-object-teardown",
     "reason": "Zeroes the overlay coordinates of each used aux slot of an object with the aux flag; also run on every object when the interior supermap is rebuilt."
   },
   {
-    "functions": ["d3_ClearMatchingAuxSlot"],
+    "functions": ["d3s_RemoveLightHelper"],
     "verdict": "part-of",
     "machine": "d3-object-teardown",
     "reason": "Scene visitor that releases every aux slot of an object bound to a given id and clears the slot's id and coordinates."
@@ -775,7 +775,7 @@
     "reason": "Scene visitor that lists up to 32 ub_FACKEL_ (torch) objects."
   },
   {
-    "functions": ["d3_CollectFlaggedObjects"],
+    "functions": ["d3s_FillSLights"],
     "verdict": "stateless",
     "reason": "GOLD: zeroes the collected count at 0xfb9264 and runs the collector at 0x45c9b0 over scene objects of mask 0x10 for this frame."
   },

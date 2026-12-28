@@ -293,8 +293,8 @@
   "va": "0x0045c9b0",
   "size": 48,
   "verdict": "stateless",
-  "function": "d3_CollectFlaggedObjectCallback",
-  "reason": "Callback of d3_CollectFlaggedObjects: appends an object with flag 4 at +0x211 to a list of at most 4 entries."
+  "function": "d3s_FillSLightHelper",
+  "reason": "Callback of d3s_FillSLights: appends an object with flag 4 at +0x211 to a list of at most 4 entries."
  },
  {
   "module": "GOLD",

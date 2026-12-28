@@ -1630,7 +1630,7 @@ char d3_HandleDebugCameraHotkeys(void)
 				d3_shadow_Storage.d3_ShadowRenderEnabled = 0;
 				flags[0] = (flags[0] & 0xe7) | 4;
 			}
-			d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 0x1ff, d3_ClearAuxSlotState);
+			d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 0x1ff, d3s_Invalidate);
 			redraw = 1;
 			break;
 		case 0x14:

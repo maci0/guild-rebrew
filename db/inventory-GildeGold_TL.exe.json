@@ -6173,12 +6173,12 @@
   {
     "va": 4504912,
     "size": 160,
-    "name": "fcn.0044bd50"
+    "name": "d3s_CacheReturn"
   },
   {
     "va": 4505072,
     "size": 288,
-    "name": "fcn.0044bdf0"
+    "name": "d3s_CacheGet"
   },
   {
     "va": 4505360,
@@ -6188,12 +6188,12 @@
   {
     "va": 4506320,
     "size": 112,
-    "name": "fcn.0044c2d0"
+    "name": "d3s_DeleteTexture"
   },
   {
     "va": 4506432,
     "size": 133,
-    "name": "fcn.0044c340"
+    "name": "d3s_DeleteAllTextures"
   },
   {
     "va": 4506576,
@@ -6218,7 +6218,7 @@
   {
     "va": 4506896,
     "size": 154,
-    "name": "fcn.0044c510",
+    "name": "d3s_RemoveLightHelper",
     "extent_history": [
       {
         "old_size": null,
@@ -6232,7 +6232,7 @@
   {
     "va": 4507056,
     "size": 90,
-    "name": "fcn.0044c5b0"
+    "name": "d3s_Invalidate"
   },
   {
     "va": 4507152,
@@ -6242,17 +6242,17 @@
   {
     "va": 4507312,
     "size": 581,
-    "name": "fcn.0044c6b0"
+    "name": "d3s_CalculateMaybeHelper"
   },
   {
     "va": 4507904,
     "size": 336,
-    "name": "fcn.0044c900"
+    "name": "GetShadowLevel"
   },
   {
     "va": 4508240,
     "size": 928,
-    "name": "fcn.0044ca50"
+    "name": "CalculateShadow"
   },
   {
     "va": 4509168,

@@ -87,7 +87,7 @@
       "basis": "source"
     },
     {
-      "function": "d3_InitShadowSystem",
+      "function": "d3s_Init",
       "module": "GOLD",
       "va": "0x0045ad70",
       "status": "RELOC",
@@ -272,7 +272,7 @@
     {
       "id": "d3-shadow-system-lifecycle",
       "label": "Shadow system start and stop",
-      "doc": "Gold only: d3_InitShadowSystem allocates the shadow working buffers and the texture cache, d3_ShutdownShadowSystem frees them. The texture size range is clamped to what the device supports.",
+      "doc": "Gold only: d3s_Init allocates the shadow working buffers and the texture cache, d3s_Done frees them. The texture size range is clamped to what the device supports.",
       "machine": "d3-shadow-system-lifecycle"
     },
     {

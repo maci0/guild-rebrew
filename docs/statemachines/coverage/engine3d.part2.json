@@ -386,7 +386,7 @@
     "machine": "d3-camera-debug-drag"
   },
   {
-    "functions": ["d3_UpdateNodeShadowMap"],
+    "functions": ["CalculateShadow"],
     "verdict": "machine",
     "machine": "d3-shadow-map-slot"
   },
@@ -424,7 +424,7 @@
     "reason": "Stores the selected LOD page on the object, the update-mesh event."
   },
   {
-    "functions": ["d3_UpdateObjectShadowMaps"],
+    "functions": ["d3s_CalculateHelper"],
     "verdict": "part-of",
     "machine": "d3-shadow-map-slot",
     "reason": "GOLD caller that fires the slot update for every active light."

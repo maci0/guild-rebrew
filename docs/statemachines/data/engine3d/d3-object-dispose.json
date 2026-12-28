@@ -181,7 +181,7 @@
       "calls": [
         "d3_UnregisterObject",
         "d3_EnumObjectsUniverse",
-        "d3_CleanupObjectAuxSlots",
+        "d3s_DeleteAllTextures",
         "m_free_debug"
       ],
       "doc": "List removal needs in_list. Scene kind 8 clears matching aux slots on all objects matching visit mask 0xc0. Mask 0x1 of zusatz_flag cleans the object's own aux slots. The +0x1e8 block is freed.",

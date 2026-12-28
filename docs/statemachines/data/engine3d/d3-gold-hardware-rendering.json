@@ -77,7 +77,7 @@
         "hw = 1"
       ],
       "calls": [
-        "d3_EnumObjectsUniverseNoUserData(d3_CleanupObjectAuxSlots)",
+        "d3_EnumObjectsUniverseNoUserData(d3s_DeleteAllTextures)",
         "fltx_CacheInvalidate",
         "d3sky_Invalidate",
         "d3_InvalidateAll",
@@ -93,7 +93,7 @@
       "event": "set",
       "guard": "device && enabled",
       "calls": [
-        "d3_EnumObjectsUniverseNoUserData(d3_CleanupObjectAuxSlots)",
+        "d3_EnumObjectsUniverseNoUserData(d3s_DeleteAllTextures)",
         "fltx_CacheInvalidate",
         "d3sky_Invalidate"
       ],

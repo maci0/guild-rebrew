@@ -210,9 +210,9 @@
     "reason": "Iterator step: returns the next node; only when the node's +0x1f8 mode is 0 does it skip nodes whose bit 0 of +0x210 is clear. No state besides the list position passed in."
   },
   {
-    "functions": ["d3_GetShadowPlaneHeight", "d3_RenderObjectShadowMap"],
+    "functions": ["GetShadowLevel", "RecalcShadowTexture"],
     "verdict": "stateless",
-    "reason": "d3_GetShadowPlaneHeight returns the ground height under an object. The GOLD d3_RenderObjectShadowMap in the same file (native 0x0045be00 checked) rasterizes the shadow: it increments 0x633dc0, which d3_AddObject2DrawingQueue zeroes right before the call and tests right after (a result passed through a global), sets bit 0x10 of +0x210 and holds the locked surface in 0x1463590 only while rasterizing. Neither keeps a mode or status."
+    "reason": "GetShadowLevel returns the ground height under an object. The GOLD RecalcShadowTexture in the same file (native 0x0045be00 checked) rasterizes the shadow: it increments 0x633dc0, which d3_AddObject2DrawingQueue zeroes right before the call and tests right after (a result passed through a global), sets bit 0x10 of +0x210 and holds the locked surface in 0x1463590 only while rasterizing. Neither keeps a mode or status."
   },
   {
     "functions": ["d3_HandleCameraLevelKey"],

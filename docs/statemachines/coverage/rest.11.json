@@ -77,7 +77,7 @@
     "functions": ["d3_ResetSceneAuxSlots"],
     "verdict": "part-of",
     "machine": "d3-object-teardown",
-    "reason": "Runs d3_CleanupObjectAuxSlots over every object of the active scene with traversal flags 0xc0."
+    "reason": "Runs d3s_DeleteAllTextures over every object of the active scene with traversal flags 0xc0."
   },
   {
     "functions": ["d3_ResetSceneContextIndices"],
@@ -736,10 +736,10 @@
     "reason": "Checks that a texture bitmap exists, is square and has power of two sides."
   },
   {
-    "functions": ["d3_ReleaseAllShadowTextures", "d3_ReleaseMeshSlotTextures"],
+    "functions": ["d3_ReleaseAllShadowTextures", "d3s_DeleteTexture"],
     "verdict": "part-of",
     "machine": "d3-shadow-map-slot",
-    "reason": "d3_ReleaseMeshSlotTextures frees a shadow slot's texture, cache link and vertex and index buffers and zeroes its capacities; d3_ReleaseAllShadowTextures releases the up to three shadow render target surfaces."
+    "reason": "d3s_DeleteTexture frees a shadow slot's texture, cache link and vertex and index buffers and zeroes its capacities; d3_ReleaseAllShadowTextures releases the up to three shadow render target surfaces."
   },
   {
     "functions": ["d3_IsBBoxVisible", "SetupClippingPlanes"],

@@ -25,7 +25,7 @@ prefix is attested. A `fio_` infix identifies module file I/O, as in
 | `tb_` | Timebase and multimedia timer callbacks |
 | `rndm_`, `rndu_`, `rndv_` | Random event handlers, inventory helper, and dispatch |
 | `d2_`, `d3_`, `d3q_`, `txt_`, `lc_`, `rd_` | UI, renderer, scene quadtree, text, location, records |
-| `d3sm_`, `d3ps_` | Supermaps, particle systems |
+| `d3sm_`, `d3ps_`, `d3s_` | Supermaps, particle systems, shadows |
 | `sv_`, `io_`, `init_`, `main_`, `nt_`, `ob_`, `gs_`, `am_` | Client state, I/O, startup, main loop, network, objects, court, method registry |
 | `evt_`, `ecmd_`, `hst_`, `msx_`, `sfx_`, `sb_`, `sbs_`, `d3snd_` | Event scripts, event commands, script host, MSX, sound effects, sample banks, D3 sound |
 

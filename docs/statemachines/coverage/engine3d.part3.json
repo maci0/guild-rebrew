@@ -81,7 +81,7 @@
   },
   {
     "functions": [
-      "d3_CleanupObjectAuxSlots",
+      "d3s_DeleteAllTextures",
       "FreeObjectMemory",
       "ClipPoly2ArbPlanes",
       "d3_DestroyObject",
@@ -105,13 +105,13 @@
   },
   {
     "functions": [
-      "d3_AcquireCachedShadowTexture",
-      "d3_BindShadowMapTexture",
-      "d3_BuildShadowGridMesh",
-      "d3_BuildShadowLodMesh",
-      "d3_InitShadowSystem",
-      "d3_ShutdownShadowSystem",
-      "d3_SubmitShadowDecal"
+      "d3s_CacheGet",
+      "d3s_CacheReturn",
+      "GenerateSupermapShadow",
+      "GenerateFloorShadow",
+      "d3s_Init",
+      "d3s_Done",
+      "GenerateShadowPolys"
     ],
     "verdict": "machine",
     "machine": "d3-shadow-texture-cache-slot"

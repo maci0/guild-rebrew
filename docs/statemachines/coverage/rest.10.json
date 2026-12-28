@@ -855,7 +855,7 @@
     "reason": "Transforms the eight corners of one floor cell's height box into the static corner array and returns it."
   },
   {
-    "functions": ["d3_ProjectNodeShadows"],
+    "functions": ["d3s_CalculateMaybeHelper"],
     "verdict": "part-of",
     "machine": "d3-shadow-map-slot",
     "reason": "Clears the node's shadow-visible bit (+0x216 bit 0x80, GOLD +0x213 bit 2), projects its box onto the ground for each shadow light and, when the result is in the frustum, sets the bit and updates the node's shadow map."
@@ -1311,7 +1311,7 @@
     "reason": "Writes one weighted 16 bit floor tile; no state is kept."
   },
   {
-    "functions": ["d3_CollectFlaggedObjectCallback"],
+    "functions": ["d3s_FillSLightHelper"],
     "verdict": "stateless",
     "reason": "Visitor callback: appends flagged objects to a list of four."
   },

@@ -6438,92 +6438,92 @@
   {
     "va": 4565952,
     "size": 150,
-    "name": "fcn.0045abc0"
+    "name": "d3s_CacheReturn"
   },
   {
     "va": 4566112,
     "size": 288,
-    "name": "fcn.0045ac60"
+    "name": "d3s_CacheGet"
   },
   {
     "va": 4566400,
     "size": 342,
-    "name": "fcn.0045ad80"
+    "name": "d3s_Init"
   },
   {
     "va": 4566752,
     "size": 108,
-    "name": "fcn.0045aee0"
+    "name": "d3s_Done"
   },
   {
     "va": 4566864,
     "size": 1470,
-    "name": "fcn.0045af50"
+    "name": "GenerateFloorShadow"
   },
   {
     "va": 4568336,
     "size": 960,
-    "name": "fcn.0045b510"
+    "name": "GenerateSupermapShadow"
   },
   {
     "va": 4569296,
     "size": 1015,
-    "name": "fcn.0045b8d0"
+    "name": "GenerateShadowPolys"
   },
   {
     "va": 4570320,
     "size": 320,
-    "name": "fcn.0045bcd0"
+    "name": "GetShadowLevel"
   },
   {
     "va": 4570640,
     "size": 2059,
-    "name": "fcn.0045be10"
+    "name": "RecalcShadowTexture"
   },
   {
     "va": 4572704,
     "size": 928,
-    "name": "fcn.0045c620"
+    "name": "CalculateShadow"
   },
   {
     "va": 4573632,
     "size": 48,
-    "name": "d3_CollectFlaggedObjectCallback"
+    "name": "d3s_FillSLightHelper"
   },
   {
     "va": 4573680,
     "size": 36,
-    "name": "fcn.0045c9f0"
+    "name": "d3s_FillSLights"
   },
   {
     "va": 4573728,
     "size": 62,
-    "name": "fcn.0045ca20"
+    "name": "d3s_CalculateHelper"
   },
   {
     "va": 4573792,
     "size": 553,
-    "name": "fcn.0045ca60"
+    "name": "d3s_CalculateMaybeHelper"
   },
   {
     "va": 4574352,
     "size": 63,
-    "name": "fcn.0045cc90"
+    "name": "d3s_DeleteTexture"
   },
   {
     "va": 4574416,
     "size": 133,
-    "name": "fcn.0045ccd0"
+    "name": "d3s_DeleteAllTextures"
   },
   {
     "va": 4574560,
     "size": 154,
-    "name": "fcn.0045cd60"
+    "name": "d3s_RemoveLightHelper"
   },
   {
     "va": 4574720,
     "size": 90,
-    "name": "fcn.0045ce00"
+    "name": "d3s_Invalidate"
   },
   {
     "va": 4574816,
