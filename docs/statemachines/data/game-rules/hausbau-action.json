@@ -505,7 +505,7 @@
         "he_MessageBoxQuickjump",
         "sb_PlayByName",
         "cm_RequestSysMessage",
-        "sim_PriorityUpdate",
+        "sim_SetResidence",
         "he_FreeHandlungsEinheit"
       ],
       "doc": "The building is finished: the crane script stops, the building gets its final look with season textures, a pennant when the owner is kind 5, 6 or 7, and the geb_bauen effect, and it is joined to the road map. Only the authoritative side clears mask 1 of the 2-byte field +0x5a (under construction), stamps residences (types 4 to 7) with the current time at +0x69, sends news 0x1c2f or 0x1c27 with sound NeuesGebaeude_s to an owner of kind 6, sends news 0x1c30 to every other kind 6 or 7 character when the owner is kind 5 or 6, and requests system message 0xc. On every side a residence becomes the owner's home when the owner has none or the current home's type byte is not higher.",

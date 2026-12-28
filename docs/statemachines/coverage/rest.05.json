@@ -459,7 +459,7 @@
     "reason": "Game-start setup of one business: gives starting goods (0x134 or 0x136) and credits, requests a worker or graveyard field, busy-waits on the command queue for it, moves the new character to the entrance dummy and calls init_Betrieb."
   },
   {
-    "functions": ["init_SpawnBuildingCharacter"],
+    "functions": ["sim_CreateCharacter"],
     "verdict": "part-of",
     "machine": "app-init-scene-context",
     "reason": "Ensures the scene context of the target building or object, spawns the person's character at a random or entrance dummy there, stores building type and object at +0x2c and +0x30 and hides it when the player views another interior."

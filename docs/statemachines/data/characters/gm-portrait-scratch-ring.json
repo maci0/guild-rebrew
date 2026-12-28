@@ -5,17 +5,17 @@
   "parent": "characters-overview",
   "subsystem": "characters",
   "kind": "sequence",
-  "summary": "Characters with a custom portrait name (entity +0x1f4 and portrait id +0x18c) get a head set built on the fly. gm_SelectEntityHeadSet keeps eight scratch head sets and a cursor; each request advances the cursor modulo 8 and overwrites that entry with the name and four copies of the portrait id minus 0x639, so up to eight are valid at once.",
+  "summary": "Characters with a custom portrait name (entity +0x1f4 and portrait id +0x18c) get a head set built on the fly. sim_GetCharacterInfo keeps eight scratch head sets and a cursor; each request advances the cursor modulo 8 and overwrites that entry with the name and four copies of the portrait id minus 0x639, so up to eight are valid at once.",
   "stateVar": "portrait ring cursor (GOLDTL 0x773d60, GOLD 0x6f1bb0)",
   "sources": [
     {
-      "function": "gm_SelectEntityHeadSet",
+      "function": "sim_GetCharacterInfo",
       "module": "GOLDTL",
       "va": "0x004fda30",
       "basis": "native"
     },
     {
-      "function": "gm_SelectEntityHeadSet",
+      "function": "sim_GetCharacterInfo",
       "module": "GOLD",
       "va": "0x004fb390",
       "basis": "native"
@@ -42,7 +42,7 @@
   "events": [
     {
       "id": "select",
-      "label": "gm_SelectEntityHeadSet(entity)",
+      "label": "sim_GetCharacterInfo(entity)",
       "doc": "Code that draws or spawns a character asks for its head set."
     }
   ],
@@ -65,7 +65,7 @@
       "from": "idle",
       "to": "pick",
       "event": "select",
-      "src": "gm_SelectEntityHeadSet:13",
+      "src": "sim_GetCharacterInfo:13",
       "doc": "Code that draws or spawns a character asks for its head set."
     },
     {
@@ -81,12 +81,12 @@
     {
       "from": "pick",
       "to": "idle",
-      "src": "gm_SelectEntityHeadSet:44",
+      "src": "sim_GetCharacterInfo:44",
       "doc": "Characters of kind 0x11 get one of three fixed head sets at random; characters selected by the entity bytes +0x164 or +0x165 and all others get an entry of the fixed head set tables, and the ring is not touched. What the bytes +0x164 and +0x165 stand for is not named in the code."
     }
   ],
   "notes": [
-    "The cursor update in gm_SelectEntityHeadSet was checked in GOLDTL native code at 0x004fdaa8..0x004fdac0 (load 0x773d60, add 1, signed modulo 8, store).",
-    "GOLD names the function gm_SelectEntityHeadSet and keeps the cursor at 0x6f1bb0 and the entries at 0x91ac40; the cursor update was checked in GOLD native code at 0x004fb408..0x004fb420."
+    "The cursor update in sim_GetCharacterInfo was checked in GOLDTL native code at 0x004fdaa8..0x004fdac0 (load 0x773d60, add 1, signed modulo 8, store).",
+    "GOLD names the function sim_GetCharacterInfo and keeps the cursor at 0x6f1bb0 and the entries at 0x91ac40; the cursor update was checked in GOLD native code at 0x004fb408..0x004fb420."
   ]
 }

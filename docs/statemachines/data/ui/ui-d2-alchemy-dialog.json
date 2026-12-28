@@ -124,7 +124,7 @@
       "to": "check",
       "event": "enter",
       "calls": [
-        "gm_FindOrAllocHeadSet",
+        "sim_GetCharacterInfoDirect",
         "ahm_GetDrawSlot",
         "ahm_CalcRecipeScore"
       ],

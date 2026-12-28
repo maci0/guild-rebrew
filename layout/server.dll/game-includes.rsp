@@ -174,9 +174,9 @@
 /INCLUDE:_plt_FindCoveringPlant
 /INCLUDE:_plt_CheckZoneAvailability
 /INCLUDE:_plt_SetPlantMap
-/INCLUDE:_gm_GetBuildingSlotLimits
+/INCLUDE:_sim_GetGBSpec
 /INCLUDE:_sim_FindAndMatchParents
-/INCLUDE:_sim_PriorityUpdate
+/INCLUDE:_sim_SetResidence
 /INCLUDE:_sim_StartEntityQueryByType
 /INCLUDE:_sim_CreateCitizen
 /INCLUDE:_sim_AdvanceGameClock

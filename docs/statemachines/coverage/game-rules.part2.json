@@ -412,7 +412,7 @@
     "machine": "crime-report-attempt"
   },
   {
-    "functions": ["gm_UpdateActiveEntities"],
+    "functions": ["sim_UpdateHealth"],
     "verdict": "machine",
     "machine": "entity-kind-lifecycle"
   },
@@ -433,7 +433,7 @@
     "machine": "ambient-audio"
   },
   {
-    "functions": ["gm_UpdateBuildingGridStats"],
+    "functions": ["sim_UpdateTileStats"],
     "verdict": "part-of",
     "machine": "round-update",
     "reason": "First step of the round change."
@@ -529,7 +529,7 @@
   {
     "functions": [
       "gm_DisableDisasterState",
-      "gm_DispatchDisasterCommand",
+      "sim_ExSimDesaster",
       "gm_EnableDisasterState",
       "gm_InitDisasterState"
     ],

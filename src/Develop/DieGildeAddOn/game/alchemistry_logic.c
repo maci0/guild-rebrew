@@ -163,7 +163,7 @@ int ahm_CountActiveSlots(char* entity);
 #endif
 unsigned short* gm_ff_Objekt(int, int, ...);
 extern void gm_RemoveObjectByType(int*, int);
-void init_SpawnBuildingCharacter(int, int, int, int, int);
+void sim_CreateCharacter(int, int, int, int, int);
 void ch_AssignHeadIcon(unsigned short*);
 
 #if !defined(REBREW_SERVER)
@@ -1450,7 +1450,7 @@ unsigned int ahm_ExAllocAlchemist(int cmd_payload)
 	 * releases the query record; the server reference has neither the query nor
 	 * the two calls, and its body is 80 bytes shorter. */
 	query_result = (int*) gm_ff_Objekt(*(int*) ((char*) dynamic + 0x5d), 1, 0, 0x24b);
-	init_SpawnBuildingCharacter(
+	sim_CreateCharacter(
 		*(int*) (slot + 4),
 		*(int*) ((char*) dynamic + 1),
 		query_result != 0 ? *(int*) ((char*) query_result + 2) : -1,

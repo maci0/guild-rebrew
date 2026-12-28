@@ -89,7 +89,7 @@ stateDiagram-v2
 | 10 | Hour >= 13? | automatic |  | Byte +0x168 clear? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartAmtsbewerbung:71` |
 | 11 | Byte +0x168 clear? | automatic | `x168 != 0` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartAmtsbewerbung:74` |
 | 12 | Byte +0x168 clear? | automatic |  | At least 3 years to live? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartAmtsbewerbung:74` |
-| 13 | At least 3 years to live? | automatic | `years_left < 3` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_EstimateEntityDeathAge` | `ai_StartAmtsbewerbung:77` |
+| 13 | At least 3 years to live? | automatic | `years_left < 3` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `sim_GetPlayersMaxAge` | `ai_StartAmtsbewerbung:77` |
 | 14 | At least 3 years to live? | automatic |  | Office candidates? | This test is passed and the evaluation moves on to the next question. |  | `amt_SelectOfficeCandidates` | `ai_StartAmtsbewerbung:80` |
 | 15 | Office candidates? | automatic | `candidates != 0` | Office type in 1..0x1b? | At least one office is open to the actor. |  | `gm_RandomMod` | `ai_StartAmtsbewerbung:101` |
 | 16 | Office candidates? | automatic | `rnd4 != 0` | Rejected (returns 0) | No office is open and the one in four roll for the privilege fallback failed. | returns `0` | `gm_RandomMod` | `ai_StartAmtsbewerbung:83` |
@@ -114,7 +114,7 @@ stateDiagram-v2
 | `sub_ret` | input | int | 25 |  | Return value of ai_SelectBestMethod(10, entity, 1, ...). |
 | `hour` | input | int | 14 |  | gm_GameTimeHour. |
 | `x168` | input | int | 0 |  | Entity byte +0x168. Nonzero rejects. |
-| `years_left` | input | int | 20 |  | gm_EstimateEntityDeathAge(actor) - age at +0xa. |
+| `years_left` | input | int | 20 |  | sim_GetPlayersMaxAge(actor) - age at +0xa. |
 | `candidates` | input | int | 1 | 0..2 | amt_SelectOfficeCandidates(actor, 2, ...) result count. |
 | `rnd4` | input | int | 0 | 0..3 | gm_RandomMod(4), read when there is no candidate. |
 | `priv_ok` | input | bool | 1 |  | ai_SelectPrivilegeAction with preset id 0x12 returns nonzero. |

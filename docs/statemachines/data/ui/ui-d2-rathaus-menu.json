@@ -54,7 +54,7 @@
         "1": "d2_OpenRathausGebInfo",
         "2": "d2_OpenTagesordnungDialog",
         "3": "d2_RunAmtCandidatesMenu",
-        "4": "d2_ShowTaxStatistics"
+        "4": "sim_ViewTaxes"
       },
       "doc": "Last dialog started."
     }
@@ -134,7 +134,7 @@
       ],
       "src": "d2_RunRathausMenu:28",
       "calls": [
-        "d2_ShowTaxStatistics"
+        "sim_ViewTaxes"
       ],
       "doc": "Developer shortcut: with the all entities controllable cheat on, the key with scancode 0x14 opens the tax statistics."
     },

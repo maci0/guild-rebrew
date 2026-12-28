@@ -1152,7 +1152,7 @@ Machine: [ls_LoadGame read sequence](machines/loadsave/ls-load-savegame.md) · E
 
 The portrait selector chooses one of three head sets with a new game random draw each time it handles an espionage agent. Callers that query it again can get a different head set.
 
-Machine: [Custom portrait head set ring](machines/characters/gm-portrait-scratch-ring.md) · Evidence: `GOLDTL 0x004fdb0d`, `GOLDTL 0x004fdb18`, `gm_SelectEntityHeadSet:44` · Basis: read in the shipped program's code
+Machine: [Custom portrait head set ring](machines/characters/gm-portrait-scratch-ring.md) · Evidence: `GOLDTL 0x004fdb0d`, `GOLDTL 0x004fdb18`, `sim_GetCharacterInfo:44` · Basis: read in the shipped program's code
 
 ### Script logic evaluates both sides and combines the bits
 

@@ -101,7 +101,7 @@ void* cut_FindLowestIdFlaggedCutscene(void);
 
 int d3snd_QueueSoundIfAllowed(int, int, char*, int, int);
 int evt_StartGfxScript(const char*, const char*);
-char* gm_SelectEntityHeadSet(int);
+char* sim_GetCharacterInfo(int);
 void* gm_SearchTable67(int);
 unsigned short* gm_StartFilteredEntitySearch(int, ...);
 #if !defined(REBREW_GOLD)
@@ -250,7 +250,7 @@ char* cut_SpawnCutsceneSpectator(unsigned short* entity, char* prefix, int idx)
 		goto fail;
 	}
 	d3r_World(w, w + 0x4c, pos);
-	r = gm_SelectEntityHeadSet(*entity);
+	r = sim_GetCharacterInfo(*entity);
 	if (r == 0) {
 		k = cut_rnd(3);
 		if (k == 1) {
@@ -676,7 +676,7 @@ void cut_RunOfficeSessions(char* event)
 					ambient_handle = (int) msx_PlayAmbient("Athmos\\Athmo_sitzung.mp3", 0x40);
 				}
 				for (i = 0; i < teilnehmer_zahl; i++) {
-					kopf_set = gm_SelectEntityHeadSet(teilnehmer[i]->index);
+					kopf_set = sim_GetCharacterInfo(teilnehmer[i]->index);
 					if (kopf_set != 0) {
 						sprintf(text, "%i %s", sitz_index[i], kopf_set + 4);
 					}
@@ -928,7 +928,7 @@ void cut_RunOfficeSessions(char* event)
 					ambient_handle = (int) msx_PlayAmbient("Athmos\\Athmo_sitzung.mp3", 0x40);
 				}
 				for (i = 0; i < teilnehmer_zahl; i++) {
-					kopf_set = gm_SelectEntityHeadSet(teilnehmer[i]->index);
+					kopf_set = sim_GetCharacterInfo(teilnehmer[i]->index);
 					if (kopf_set != 0) {
 						sprintf(text, "%i %s", sitz_index[i], kopf_set + 4);
 					}
@@ -1923,15 +1923,15 @@ void cut_RunProzess(char* event_arg)
 	}
 	prozess_bank = sb_LoadLocalizedSampleBankIfAllowed("ADDON\\PROZESS_NEU.sbf", 0);
 	msg.pad[0] = gm_CalcTrialCourtFee((unsigned short*) anklaeger, (unsigned short*) angeklagter);
-	sprintf(namen_buf, "%s ", (char*) gm_SelectEntityHeadSet(richter->entity_index.u16) + 4);
+	sprintf(namen_buf, "%s ", (char*) sim_GetCharacterInfo(richter->entity_index.u16) + 4);
 	ketten_ende = namen_buf + strlen(namen_buf);
-	sprintf(ketten_ende, "%s ", (char*) gm_SelectEntityHeadSet(anklaeger->entity_index.u16) + 4);
+	sprintf(ketten_ende, "%s ", (char*) sim_GetCharacterInfo(anklaeger->entity_index.u16) + 4);
 	ketten_ende = namen_buf + strlen(namen_buf);
-	sprintf(ketten_ende, "%s ", (char*) gm_SelectEntityHeadSet(angeklagter->entity_index.u16) + 4);
+	sprintf(ketten_ende, "%s ", (char*) sim_GetCharacterInfo(angeklagter->entity_index.u16) + 4);
 	ketten_ende = namen_buf + strlen(namen_buf);
-	sprintf(ketten_ende, "%s ", (char*) gm_SelectEntityHeadSet(zeuge_a->entity_index.u16) + 4);
+	sprintf(ketten_ende, "%s ", (char*) sim_GetCharacterInfo(zeuge_a->entity_index.u16) + 4);
 	ketten_ende = namen_buf + strlen(namen_buf);
-	sprintf(ketten_ende, "%s", (char*) gm_SelectEntityHeadSet(zeuge_b->entity_index.u16) + 4);
+	sprintf(ketten_ende, "%s", (char*) sim_GetCharacterInfo(zeuge_b->entity_index.u16) + 4);
 	evt_StartGfxScript("cutscenes\\prozess\\prozess-create2.esc", namen_buf);
 	evt_StartGfxScript("cutscenes\\prozess\\prozess-richter.esc", "2");
 	evt_StartGfxScript("cutscenes\\prozess\\prozess-beisitzer1.esc", "2");
@@ -2274,7 +2274,7 @@ void cut_RunProzess(char* event_arg)
 			}
 			msg.pad[5] = *(int*) (((char*) cutscene_Workspace.cut_ParticipantSlots + 0x94) + i * 0x35c);
 			ketten_ende = namen_buf + strlen(namen_buf);
-			name_zeiger = (char*) gm_SelectEntityHeadSet(((ENTITY_SLOT*) beisitzer_rec)->entity_index.u16);
+			name_zeiger = (char*) sim_GetCharacterInfo(((ENTITY_SLOT*) beisitzer_rec)->entity_index.u16);
 			if (name_zeiger != 0) {
 				sprintf(ketten_ende, " %s", name_zeiger + 4);
 			}
@@ -3078,7 +3078,7 @@ int cut_TriggerUnitCollapse(char* e)
 {
 	char* o;
 
-	if (gm_GetEntityHealthRatio(e) < 0.1) {
+	if (sim_GetPlayerHealthRatio(e) < 0.1) {
 		((void (*)(char*, int, float, float, float, float))
 			 d3t_PartCreateBlut)(*(char**) (*(char**) (e + 0x184) + 0x34), 0x40, 0.25f, 0.1f, 0.14f, 55.0f);
 		ch_Abort(*(char**) (e + 0x184));
@@ -3114,7 +3114,7 @@ int gm_CheckDuelKnockout(char* e)
 {
 	char* o;
 
-	if (gm_GetEntityHealthRatio(e) < 0.2) {
+	if (sim_GetPlayerHealthRatio(e) < 0.2) {
 		((void (*)(char*, int, float, float, float, float))
 			 d3t_PartCreateBlut)(*(char**) (*(char**) (e + 0x184) + 0x34), 0x40, 0.25f, 0.1f, 0.14f, 55.0f);
 		ch_Abort(*(char**) (e + 0x184));
@@ -3673,7 +3673,7 @@ void cut_MainDuell(char* event_slot)
 			j++;
 		}
 		if (cut_DuelFinishedFlag != 0) {
-			if (gm_GetEntityHealthRatio((char*) &sB) > gm_GetEntityHealthRatio((char*) &sA)) {
+			if (sim_GetPlayerHealthRatio((char*) &sB) > sim_GetPlayerHealthRatio((char*) &sA)) {
 				loser = (char*) &sA;
 			}
 			else {
@@ -3861,7 +3861,7 @@ int cut_NotifyDuell(char* event)
 		}
 		return 0;
 	}
-	if (gm_GetEntityHealthRatio((char*) a) <= 0.0f) {
+	if (sim_GetPlayerHealthRatio((char*) a) <= 0.0f) {
 		if (b->kind == 6 || b->kind == 7) {
 			he_PostEntityMessage(
 				(*&((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[b->id].entity_id),
@@ -3874,7 +3874,7 @@ int cut_NotifyDuell(char* event)
 		}
 		return 0;
 	}
-	if (gm_GetEntityHealthRatio((char*) b) <= 0.0f) {
+	if (sim_GetPlayerHealthRatio((char*) b) <= 0.0f) {
 		if (a->kind == 6 || a->kind == 7) {
 			he_PostEntityMessage(
 				(*&((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[a->id].entity_id),
@@ -4129,7 +4129,7 @@ char d3_SetFogSet(unsigned int, unsigned int, float);
 void d3_InitSkyLayer(char*);
 void d3_CreateSceneRain(int);
 
-HEAD_SET* gm_FindOrAllocHeadSet(int, int);
+HEAD_SET* sim_GetCharacterInfoDirect(int, int);
 float gm_ApplyEntityHealthDelta(unsigned short, int);
 void cut_WaitMilliseconds(int);
 void d3_DestroySceneRain(void);
@@ -4185,31 +4185,31 @@ void cut_PlayHinrichtung(char* eventRecord_arg)
 		d3_CreateSceneRain(500);
 	}
 	if (q != 0) {
-		id = (int) gm_SelectEntityHeadSet(q->entity_index.u16);
+		id = (int) sim_GetCharacterInfo(q->entity_index.u16);
 	}
 	else {
-		id = (int) gm_FindOrAllocHeadSet(gm_RandomMod(2) & 0xffff, (gm_RandomMod(0x5e) & 0xffff) + 1);
+		id = (int) sim_GetCharacterInfoDirect(gm_RandomMod(2) & 0xffff, (gm_RandomMod(0x5e) & 0xffff) + 1);
 	}
 	sprintf(buf, "%s ", id + 4);
 
 	r_dst = buf + strlen(buf);
-	sprintf(r_dst, "%s ", (int) gm_SelectEntityHeadSet(p->entity_index.u16) + 4);
+	sprintf(r_dst, "%s ", (int) sim_GetCharacterInfo(p->entity_index.u16) + 4);
 
 	r_dst = buf + strlen(buf);
 	if (r != 0) {
-		id = (int) gm_SelectEntityHeadSet(r->entity_index.u16);
+		id = (int) sim_GetCharacterInfo(r->entity_index.u16);
 	}
 	else {
-		id = (int) gm_FindOrAllocHeadSet(gm_RandomMod(2) & 0xffff, (gm_RandomMod(0x5e) & 0xffff) + 1);
+		id = (int) sim_GetCharacterInfoDirect(gm_RandomMod(2) & 0xffff, (gm_RandomMod(0x5e) & 0xffff) + 1);
 	}
 	sprintf(r_dst, "%s ", id + 4);
 
 	s_dst = buf + strlen(buf);
 	if (s != 0) {
-		id = (int) gm_SelectEntityHeadSet(s->entity_index.u16);
+		id = (int) sim_GetCharacterInfo(s->entity_index.u16);
 	}
 	else {
-		id = (int) gm_FindOrAllocHeadSet(gm_RandomMod(2) & 0xffff, (gm_RandomMod(0x5e) & 0xffff) + 1);
+		id = (int) sim_GetCharacterInfoDirect(gm_RandomMod(2) & 0xffff, (gm_RandomMod(0x5e) & 0xffff) + 1);
 	}
 	sprintf(s_dst, str_fmt_s, id + 4);
 	evt_StartGfxScript("cutscenes\\hinrichtung\\hinrichtung-create.esc", buf);
@@ -4370,8 +4370,8 @@ void cut_PlayHochzeitCutscene(char* event_arg)
 	d2_SuppressOverlay = 1;
 	cm_RequestChangeBits(entity1->entity_id.s32, 0x1c8, 4, 0, 0x40000);
 	cm_RequestChangeBits(entity2->entity_id.s32, 0x1c8, 4, 0, 0x40000);
-	value = (int) gm_SelectEntityHeadSet(entity1->entity_index.u16);
-	otherName = (int) gm_SelectEntityHeadSet(entity2->entity_index.u16);
+	value = (int) sim_GetCharacterInfo(entity1->entity_index.u16);
+	otherName = (int) sim_GetCharacterInfo(entity2->entity_index.u16);
 	if (((char*) entity1)[9] == 0) {
 		sprintf(text, "%s %s %i", (char*) (value + 4), (char*) (otherName + 4), 1);
 	}
@@ -4533,7 +4533,7 @@ int cut_PlayEventScript(const char*);
 
 void d2_CenterDialogWindows(int);
 
-float gm_GetEntityHealth(char*);
+float sim_GetPlayerHealth(char*);
 
 /* ADDRESS: GOLD 0x004e0e90 */
 /* ADDRESS: GOLDTL 0x004e27b0 */
@@ -4665,7 +4665,7 @@ void cut_PlayBirthCutscene(char* event)
 /* ADDRESS: GOLDDE 0x004e1220 */
 int cut_CheckDeathCutscene(char* event)
 {
-	if (gm_GetEntityHealth(gm_LookupEntityRecordById(*(int*) (event + 0x34))) > 0.0f) {
+	if (sim_GetPlayerHealth(gm_LookupEntityRecordById(*(int*) (event + 0x34))) > 0.0f) {
 		return 0;
 	}
 	return 1;
@@ -5142,7 +5142,7 @@ void cut_RunAuction(char* arg_c)
 			d3r_World((char*) npc2, (char*) ((int) npc2 + 0x4c), bid);
 		}
 		who = bidders[i];
-		if (who != 0 && (foundName = (int) gm_SelectEntityHeadSet(*(unsigned short*) who)) != 0) {
+		if (who != 0 && (foundName = (int) sim_GetCharacterInfo(*(unsigned short*) who)) != 0) {
 			sprintf(temp, str_fmt_s, (char*) (foundName + 4));
 		}
 		else {

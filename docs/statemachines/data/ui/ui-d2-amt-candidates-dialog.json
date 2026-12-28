@@ -167,7 +167,7 @@
         "amt_FindOfficeSlotsByKind",
         "amt_CollectOfficeGroup7",
         "he_StartHandlungSearch",
-        "gm_GetEntityHealth",
+        "sim_GetPlayerHealth",
         "d2_DrawOfficeCandidateGrid",
         "d2_DrawPersonCardGrid"
       ],

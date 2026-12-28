@@ -50,7 +50,7 @@
       "role": "internal",
       "type": "int",
       "init": 50,
-      "doc": "gm_GetEntityHealthRatio(patient) * 100. Raised by gm_ApplyEntityHealthDelta; 50 is a simulator default.",
+      "doc": "sim_GetPlayerHealthRatio(patient) * 100. Raised by gm_ApplyEntityHealthDelta; 50 is a simulator default.",
       "min": 0,
       "max": 100
     },
@@ -132,7 +132,7 @@
       ],
       "calls": [
         "gm_GetElapsedMinutes",
-        "gm_GetEntityHealthRatio",
+        "sim_GetPlayerHealthRatio",
         "gm_ApplyEntityHealthDelta",
         "gm_AddTime"
       ],

@@ -386,7 +386,7 @@ instruction, and edition differences.
 - All transitions were checked against the GOLDTL disassembly at 0x00556170 (jump table at 0x00556a00). The C body in he_RunSimEinwanderung shows the same states and cm_SendSetHE modes.
 - States 4 and 5 are jump table entries that return without action. No writer of 4 or 5 was found in this function.
 - This handler does not gate on pending_command_id. It only stores the cm_SendSetHE result there.
-- gm_GetCityStatsSummary copies gm_CityStatsBuffer, which gm_UpdateEconomyStats fills each round from gm_CollectOccupancyStats (checked in GOLDTL 0x004faed0): int 4 (+0x10) is the number of inhabitant slots of kind 0 or 1 (0x004fb15f), int 8 (+0x20) the sum of gm_GetBuildingSlotLimits over all buildings, at least twice the word at 0x696180 (0x004fb126 to 0x004fb162), float 1 (+0x4) is 1 - (inhabitants with a workplace +0x16c) / inhabitants, the unemployment rate (0x004fb1b5), float 3 (+0xc) is 1 - (inhabitants with a Wohnsitz +0x170) / inhabitants, the homelessness rate (0x004fb1a4), and float 9 (+0x24) the satisfaction value. The town statistics dialog shows them with texts 0x1f21 (unemployment), 0x1f22 (inhabitants sleeping in the streets) and 0x1f15 (satisfaction). So f = (int 8 - int 4) / int 8 is the free share of those building slots, and an unhappy town (low float 9) raises the threshold that the hourly roll must beat, so fewer people move in.
+- gm_GetCityStatsSummary copies gm_CityStatsBuffer, which gm_UpdateEconomyStats fills each round from gm_CollectOccupancyStats (checked in GOLDTL 0x004faed0): int 4 (+0x10) is the number of inhabitant slots of kind 0 or 1 (0x004fb15f), int 8 (+0x20) the sum of sim_GetGBSpec over all buildings, at least twice the word at 0x696180 (0x004fb126 to 0x004fb162), float 1 (+0x4) is 1 - (inhabitants with a workplace +0x16c) / inhabitants, the unemployment rate (0x004fb1b5), float 3 (+0xc) is 1 - (inhabitants with a Wohnsitz +0x170) / inhabitants, the homelessness rate (0x004fb1a4), and float 9 (+0x24) the satisfaction value. The town statistics dialog shows them with texts 0x1f21 (unemployment), 0x1f22 (inhabitants sleeping in the streets) and 0x1f15 (satisfaction). So f = (int 8 - int 4) / int 8 is the free share of those building slots, and an unhappy town (low float 9) raises the threshold that the hourly roll must beat, so fewer people move in.
 - due_minutes is a simulation aid. The code compares the hour word of the due time at +0x56; the minute part is approximated.
 - GOLDDETL uses different addresses for the entity slot fields (0x79cd48, 0x79ceac, 0x79ceb0); the logic is the same per the shared C source.
 
@@ -1574,7 +1574,7 @@ instruction, and edition differences.
 
 - Transitions were read from the GOLDTL decompile at 0x00495a80; am_PssblBildung agrees with it.
 - The point pool is the actor's action points at +0x194.
-- The loop also computes talent / city average ratios (gm_GetCitySkillAverage, 0xfc when the average is 0). They are not used for the choice.
+- The loop also computes talent / city average ratios (sim_GetAverageTalent, 0xfc when the average is 0). They are not used for the choice.
 
 ### [AI method 5 Bildung (Beruf) (pick)](machines/ai/ai-start-bildung-beruf.md)
 
@@ -1605,7 +1605,7 @@ instruction, and edition differences.
 
 ### [AI proposal for the tax rate laws 9 and 10](machines/ai/ai-law-rate-proposal.md)
 
-- Law 9 is the Sales Tax (Umsatzsteuer) and law 10 the Guild Tax (Gildensteuer), both in percent of field +0x19c of a person. gm_FormatLawName (RELOC, GOLDTL 0x004f5110) names law n with text id n * 5 + 0x13fd, and in the English textbin_english.bin archive (Gesetze/Text_G1_Gesetze_Stadt.res) 0x142a is _STADTGESETZE_UMSATZSTEUER_NAME "Sales Tax" ("must be paid on every sale if the seller is not a member of a guild or fraternity") and 0x142f is _STADTGESETZE_GILDENSTEUER_NAME "Guild Tax" ("levied against all revenue earned through guild or fraternity trade"). This matches the code: gm_CalcEntityTaxSlots charges law 10 (gm_ApplySteuerLaw0aToSlots) when amt_CheckZunftTaxLaw accepts the person's class and law 9 (gm_CollectCityTaxOffers) otherwise, and the taxes go into the town treasury (object 0x115). Both are the first entries of the Gesetzbuch tax book (laws 9 to 0x10, d2_RunGesetzbuchDialog:26).
+- Law 9 is the Sales Tax (Umsatzsteuer) and law 10 the Guild Tax (Gildensteuer), both in percent of field +0x19c of a person. gm_FormatLawName (RELOC, GOLDTL 0x004f5110) names law n with text id n * 5 + 0x13fd, and in the English textbin_english.bin archive (Gesetze/Text_G1_Gesetze_Stadt.res) 0x142a is _STADTGESETZE_UMSATZSTEUER_NAME "Sales Tax" ("must be paid on every sale if the seller is not a member of a guild or fraternity") and 0x142f is _STADTGESETZE_GILDENSTEUER_NAME "Guild Tax" ("levied against all revenue earned through guild or fraternity trade"). This matches the code: sim_BillPlayerTaxes charges law 10 (sim_BillGildenSteuer) when amt_CheckZunftTaxLaw accepts the person's class and law 9 (sim_BillTax) otherwise, and the taxes go into the town treasury (object 0x115). Both are the first entries of the Gesetzbuch tax book (laws 9 to 0x10, d2_RunGesetzbuchDialog:26).
 - The class shift has opposite sign in the two functions: law 9 lowers the target by 1 for classes other than 1, 2, 3, 5; law 10 lowers it by 1 for exactly those classes.
 - The guard and the proposal use separate random draws in the code; the model uses one input.
 - Callers: the two functions are the check pointers (+0x20) of rows 9 and 10 of the law table gm_LawEntries (GOLDTL 0x0068ff68, rows of 0x24 bytes; pointers stored at 0x006900cc and 0x006900f0). ai_CheckLawActionPredicate (GOLDTL 0x004a8b70, RELOC) copies the row with gm_GetLawEntry and calls st.check(actor, st.id, &value); a proposal is made when the returned value differs from the current one and lies within the row's minimum and maximum. No direct call exists.
@@ -2596,8 +2596,8 @@ instruction, and edition differences.
 
 ### [Custom portrait head set ring](machines/characters/gm-portrait-scratch-ring.md)
 
-- The cursor update in gm_SelectEntityHeadSet was checked in GOLDTL native code at 0x004fdaa8..0x004fdac0 (load 0x773d60, add 1, signed modulo 8, store).
-- GOLD names the function gm_SelectEntityHeadSet and keeps the cursor at 0x6f1bb0 and the entries at 0x91ac40; the cursor update was checked in GOLD native code at 0x004fb408..0x004fb420.
+- The cursor update in sim_GetCharacterInfo was checked in GOLDTL native code at 0x004fdaa8..0x004fdac0 (load 0x773d60, add 1, signed modulo 8, store).
+- GOLD names the function sim_GetCharacterInfo and keeps the cursor at 0x6f1bb0 and the entries at 0x91ac40; the cursor update was checked in GOLD native code at 0x004fb408..0x004fb420.
 
 ### [Fade action (kind 56)](machines/characters/ch-fade-action.md)
 
@@ -3051,7 +3051,7 @@ instruction, and edition differences.
 
 ### [Alchemist laboratory lifecycle](machines/crafts/alchemy-lab-lifecycle.md)
 
-- ahm_ExAllocAlchemist: SERVER 0x1000bdf0, GOLDTL 0x004ee290, GOLDDETL 0x004da6d0. The model follows the shared C body verified by the SERVER match. The client only blocks under #if !defined(REBREW_SERVER) were checked against client disassembly and match the C body: GOLDTL copies the name from the table at 0x14b5908 indexed by command field +0x18 to +0x30 and the second string from 0x14b596c indexed by +0x1c to +0x40 (0x004ee454..0x004ee480), then queries the building's object list for object 0x24b (A_Obj.dat Alchimistenkammer, "Alchemist's Chamber"), passes its id or -1 to init_SpawnBuildingCharacter and calls ch_AssignHeadIcon (0x004ee551..0x004ee58a). GOLDDETL 0x004da6d0 has the same blocks with tables 0x145a868 and 0x145a8cc (0x004da897, 0x004da8b1, 0x004da995..0x004da9ca).
+- ahm_ExAllocAlchemist: SERVER 0x1000bdf0, GOLDTL 0x004ee290, GOLDDETL 0x004da6d0. The model follows the shared C body verified by the SERVER match. The client only blocks under #if !defined(REBREW_SERVER) were checked against client disassembly and match the C body: GOLDTL copies the name from the table at 0x14b5908 indexed by command field +0x18 to +0x30 and the second string from 0x14b596c indexed by +0x1c to +0x40 (0x004ee454..0x004ee480), then queries the building's object list for object 0x24b (A_Obj.dat Alchimistenkammer, "Alchemist's Chamber"), passes its id or -1 to sim_CreateCharacter and calls ch_AssignHeadIcon (0x004ee551..0x004ee58a). GOLDDETL 0x004da6d0 has the same blocks with tables 0x145a868 and 0x145a8cc (0x004da897, 0x004da8b1, 0x004da995..0x004da9ca).
 - The simulator sets recipes to 1 after a load because the saved slot contents are not modelled.
 - ahm_HandleFireCommand returns 0 and changes nothing when the alchemist character named in the record no longer exists.
 
@@ -3128,7 +3128,7 @@ instruction, and edition differences.
 
 ### [Hire alchemist command (ahm_ExAllocAlchemist)](machines/crafts/alchemy-alloc-alchemist.md)
 
-- Evidence is the C body that matches the SERVER build byte for byte (0x1000bdf0, EXACT). GOLDTL 0x004ee290, GOLDDETL 0x004da6d0, SERVERDE 0x1000b0d0. The client only blocks under #if !defined(REBREW_SERVER) were checked against client disassembly and match the C body: GOLDTL copies the name from the table at 0x14b5908 indexed by command field +0x18 to +0x30 and the second string from 0x14b596c indexed by +0x1c to +0x40 (0x004ee454..0x004ee480), then queries the building's object list for object 0x24b (A_Obj.dat Alchimistenkammer, "Alchemist's Chamber"), passes its id or -1 to init_SpawnBuildingCharacter and calls ch_AssignHeadIcon (0x004ee551..0x004ee58a). GOLDDETL 0x004da6d0 has the same blocks with tables 0x145a868 and 0x145a8cc (0x004da897, 0x004da8b1, 0x004da995..0x004da9ca).
+- Evidence is the C body that matches the SERVER build byte for byte (0x1000bdf0, EXACT). GOLDTL 0x004ee290, GOLDDETL 0x004da6d0, SERVERDE 0x1000b0d0. The client only blocks under #if !defined(REBREW_SERVER) were checked against client disassembly and match the C body: GOLDTL copies the name from the table at 0x14b5908 indexed by command field +0x18 to +0x30 and the second string from 0x14b596c indexed by +0x1c to +0x40 (0x004ee454..0x004ee480), then queries the building's object list for object 0x24b (A_Obj.dat Alchimistenkammer, "Alchemist's Chamber"), passes its id or -1 to sim_CreateCharacter and calls ch_AssignHeadIcon (0x004ee551..0x004ee58a). GOLDDETL 0x004da6d0 has the same blocks with tables 0x145a868 and 0x145a8cc (0x004da897, 0x004da8b1, 0x004da995..0x004da9ca).
 - The SERVERDE build returns 0xffff for a wrong building type without the log call.
 - The skill factor is ((essence3 / 252) + 1) * 0.5.
 
@@ -3167,7 +3167,7 @@ instruction, and edition differences.
 
 ### [Birth event and cutscene (Geburt)](machines/cutscenes/cut-birth-cutscene.md)
 
-- cut_CheckDeathCutscene returns 1 when gm_GetEntityHealth of the event's first entity is 0 or less, else 0 (cut_CheckDeathCutscene:3). It has no state of its own.
+- cut_CheckDeathCutscene returns 1 when sim_GetPlayerHealth of the event's first entity is 0 or less, else 0 (cut_CheckDeathCutscene:3). It has no state of its own.
 - The waits in the scene part pass no callback, so a right click only makes them return 1; the code then skips to the naming form instead of tearing down.
 - The name edit field gets limit argument 15 through d2_SetBildArgument, matching the 16 byte buffer.
 - When the frame loop ends or he_Event0x85Enabled is set before a name was confirmed, the name buffer holds an empty string if an empty name was tried before, otherwise uninitialised stack bytes, and that buffer is sent as the child's name (cut_PlayBirthCutscene:67-79).
@@ -4818,12 +4818,12 @@ instruction, and edition differences.
 
 ### [Character kind changes](machines/game-rules/entity-kind-lifecycle.md)
 
-- Native checks (GoldTL): gm_UpdateActiveEntities 0x004ff0f0 writes kind 8 over 0x12 through a field delta and ages records with kind below 10 or equal to 0x14 whose alive byte is set. gm_TransferEntityBuildings 0x005099e0 computes the new kind as 4 + (kind of deceased == 5) at 0x00509c49 and applies it only if buildings were transferred and the heir kind is 3, 8 or 9. gm_TransferDynastyEstate 0x00509620 writes kind 9 into the copy at 0x00509891, sets the action points (+0x194) to 4 and +0x1c8 to 0 at 0x005099b0 and calls gm_KillSpieler at 0x005099c4.
+- Native checks (GoldTL): sim_UpdateHealth 0x004ff0f0 writes kind 8 over 0x12 through a field delta and ages records with kind below 10 or equal to 0x14 whose alive byte is set. gm_TransferEntityBuildings 0x005099e0 computes the new kind as 4 + (kind of deceased == 5) at 0x00509c49 and applies it only if buildings were transferred and the heir kind is 3, 8 or 9. gm_TransferDynastyEstate 0x00509620 writes kind 9 into the copy at 0x00509891, sets the action points (+0x194) to 4 and +0x1c8 to 0 at 0x005099b0 and calls gm_KillSpieler at 0x005099c4.
 - The create event relies on the Gold edition body of gm_AllocClientSpieler (0x00507690): at 0x00507772 the kind argument is written to byte +2 of the new record. The rest of that function is documented in character-entity-create and was not re-read here. GoldTL allocates through cm_RequestAllocSpieler with the kind as first argument.
 - Kind names follow the maintainer's reading of the native code: 0 worker, 1 master or foreman, 2 house owner outside the dynasties (inference), 3 adult citizen, 4 immigrant, 5 computer dynasty, 6 local human player, 7 another human player, 8 child of a family, 0x0A the town, 0x0B cart escort fighter, 0x0C the two judges and 0x0D hired agent (both seen in running games), 0x0E the dark corner's rogue, 0x0F dead, 0x10 hired person, 0x11 agent, 0x12 newborn, 0x13 council applicant, 0x14 churchyard helper (seen in running games). Kind 9 is the replaced record of this machine. gm_IsNpcEntityState counts 2, 3, 4 and 5 as AI driven.
 - gm_TransferEntityBuildings also returns category 2 buildings to the city, moves the treasury, and writes the news texts 0x1c4a to 0x1c4e. When the city inherits a workshop, action 0x1b (HE_GEB_VERKAUFEN) offers it for sale and employees get action 0x31 (HE_ENTLASSEN).
 - In gm_ResetDynastySlot the second inner loop compares against the kill list instead of the keep list (kill[i] == u->kind under the keep loop bound), so action_state = -1 is applied to kinds 0x5d (HE_NACHWUCHS) and 0x11 (HE_MESSAGEBOX) only if they survived the first loop, which they do not. This is as written in the source.
-- gm_TransferDynastyEstate returns -1 without changes when the deceased record is missing (GoldTL 0x0050963b) and -2 when the heir is missing (0x005096cd); by then the deceased's mission entry was reset, his category 2 buildings went to the city and nothing else changed. gm_UpdateActiveEntities ends with gm_MaintainNpcPopulation (0x004ff1fa).
+- gm_TransferDynastyEstate returns -1 without changes when the deceased record is missing (GoldTL 0x0050963b) and -2 when the heir is missing (0x005096cd); by then the deceased's mission entry was reset, his category 2 buildings went to the city and nothing else changed. sim_UpdateHealth ends with gm_MaintainNpcPopulation (0x004ff1fa).
 
 ### [City population drift](machines/game-rules/city-population.md)
 
@@ -4891,7 +4891,7 @@ instruction, and edition differences.
 
 - Human players (kinds 6 and 7) and kind 8 are never touched by either branch.
 - All four clients record the crime through gm_TryRecordCrime.
-- The command queue is flushed whenever more than 64 commands are queued (gm_ApplyFaithLaw:41,91).
+- The command queue is flushed whenever more than 64 commands are queued (sim_Religion:41,91).
 - The comment above the function in the C file describes an object animation tick and does not match the code.
 - Faith byte +0xc value 0 is Catholic and 1 Protestant: gm_CreateReligiousJudges (GoldTL 0x005117e0, RELOC) writes 0 into +0xc of gm_RichterKatholisch and 1 into gm_RichterEvangelisch (gm_CreateReligiousJudges:19-25). The church debug command agrees: -KATHOLISCH counts the people of faith 1 as the ones to convert (hexc_Glaubenwechsel:4-23).
 
@@ -5118,7 +5118,7 @@ instruction, and edition differences.
 ### [Random disaster scheduler](machines/game-rules/disaster-scheduler.md)
 
 - gm_UpdateDisasterState was SIZE_MISMATCH at the time in every edition. The GoldTL native code at 0x004fb7a0 (1253 bytes) was read in full and agrees with the C body on every branch used here.
-- The state is nine ints at gm_DisasterState (GoldTL 0x0099f5a0): [0] enabled, [1] count, [2] time of last start, [3] base step, [4] random scale, [5] meter, [6] threshold, [7] phase, [8] last kind. It is never written directly on the host: every change goes out through cm_SendRandomEventState and comes back through gm_DispatchDisasterCommand, which copies 0x24 bytes for tags "init" and "set " and sets [0] for "enbl" and "dsbl".
+- The state is nine ints at gm_DisasterState (GoldTL 0x0099f5a0): [0] enabled, [1] count, [2] time of last start, [3] base step, [4] random scale, [5] meter, [6] threshold, [7] phase, [8] last kind. It is never written directly on the host: every change goes out through cm_SendRandomEventState and comes back through sim_ExSimDesaster, which copies 0x24 bytes for tags "init" and "set " and sets [0] for "enbl" and "dsbl".
 - Weight table (index from gm_RandomMod(16)): entries 0 and 1 plague; 2 to 6 fire after a plague, else plague; 7 and 8 fire; 9 to 13 storm after a plague or fire, else fire; 14 and 15 storm.
 - The kind names come from the action machines action-plague-event (0x59), action-fire-event (0x4e) and he-run-weather-storm (0x50) of the actions slice.
 - Disabling while a disaster runs is possible; the diagram shows it from the charging state only. enable and disable have no caller in this file set.
@@ -5181,7 +5181,7 @@ instruction, and edition differences.
 
 - Sleep(100) and cm_StepCommandQueue run between the host passes so queued commands reach the clients in order.
 - gm_UpdateOwnerBuildings runs for every character slot with a valid id and a nonzero alive byte. Its body was checked against native code; see owner-building-round-pass.
-- gm_UpdateActiveEntities (GoldTL 0x004ff0f0) was checked against native code: it turns newborn state 0x12 into 8 and ages active characters. See entity-kind-lifecycle.
+- sim_UpdateHealth (GoldTL 0x004ff0f0) was checked against native code: it turns newborn state 0x12 into 8 and ages active characters. See entity-kind-lifecycle.
 - gm_UpdateEconomyStats (GoldTL 0x004fb390) was checked against native code; see city-population.
 - gm_UpdateAllTownSeasonPrices calls gm_UpdateTownSeasonPrices per town; see town-season-price-update.
 - The Gold edition closes the final scroll on dialog button 0, GoldTL and GOLDDETL on button 2.
@@ -5190,8 +5190,8 @@ instruction, and edition differences.
 
 ### [Round counters advance](machines/game-rules/round-counters-advance.md)
 
-- The five history arrays (GoldTL 0x0099f6a0, 0x0099f6e4, 0x0099f728, 0x0099f76c, 0x0099f7b0; the C names g_91b580 and so on are placeholders) hold 17 yearly tax totals each, the newest at the end. During the year the tax functions add to the newest entry when bit 2 of their flag is set: law 9 gm_CollectCityTaxOffers (0x004fc6ea), law 0x0a gm_ApplySteuerLaw0aToSlots (0x004fc7ea), law 0x0d gm_CalcLaw0x0dTaxSlot (0x004fc92d), law 0x0c gm_CalcLaw0x0cTaxSlot (0x004fca51), law 0x0b gm_ApplyLaw0x0bTaxSlot (0x004fcb3d). d2_ShowTaxStatistics (0x004fc490) lists the first array by round, and ls_SaveCityStatsAndCrimeGrid and ls_LoadStatsAndCrimeGrid store them. Building field +0x4d sums the money taken by crimes and fights credited to that building: ransom (he_RunLoesegeld:100), robbery (he_RunAngriff:157), burglary (he_RunEinbruch:380), pickpocketing (he_RunTaschendieb:239) and combat loot (d2_ShowCombatEndCutscene:222,426,552).
-- The building scan at gm_AdvanceRoundCounters:67-83 fills two local arrays that are never read.
+- The five history arrays (GoldTL 0x0099f6a0, 0x0099f6e4, 0x0099f728, 0x0099f76c, 0x0099f7b0; the C names g_91b580 and so on are placeholders) hold 17 yearly tax totals each, the newest at the end. During the year the tax functions add to the newest entry when bit 2 of their flag is set: law 9 sim_BillTax (0x004fc6ea), law 0x0a sim_BillGildenSteuer (0x004fc7ea), law 0x0d sim_BillErbschaftSteuer (0x004fc92d), law 0x0c sim_BillZoll (0x004fca51), law 0x0b sim_BillKirchenzehnt (0x004fcb3d). sim_ViewTaxes (0x004fc490) lists the first array by round, and ls_SaveCityStatsAndCrimeGrid and ls_LoadStatsAndCrimeGrid store them. Building field +0x4d sums the money taken by crimes and fights credited to that building: ransom (he_RunLoesegeld:100), robbery (he_RunAngriff:157), burglary (he_RunEinbruch:380), pickpocketing (he_RunTaschendieb:239) and combat loot (d2_ShowCombatEndCutscene:222,426,552).
+- The building scan at sim_BillTaxes:67-83 fills two local arrays that are never read.
 
 ### [Round pass over the buildings of one owner](machines/game-rules/owner-building-round-pass.md)
 
@@ -5304,7 +5304,7 @@ instruction, and edition differences.
 
 ### [Client network sync flags (nt_NetSyncFlags)](machines/loadsave/ls-net-sync-flags.md)
 
-- Bit 8 marks the client that runs the shared world simulation for the whole session; a single player game (nt_ClientSocket == -1) takes the same paths. A scan of every GOLDTL reference to nt_NetSyncFlags (0x77494c) finds these duties: the round end world update in gm_RunRoundUpdate (0x543313; crime pruning, owner buildings, taxes, offices, daily actions, titles, economy, disasters, immigrants; other clients only call gm_AdvanceRoundCounters(2), gm_RunRoundUpdate:103-159), office elections and the office session cutscene in main_RunGameLoop (0x005445b9), the day start actions he_PersonalSupervisor, he_MarktSupervisor and he_RestartAction0xa6 (0x00544200), taking over cutscenes that have no host yet (cut_UpdateCutscenes 0x004e66b6) and sending system message 5 with its tick count before a history scroll (hst_ShowDueHistoryScroll 0x004b3aa0). The bit is set and cleared by cm_OrCommandFlags and by the round end system message (cm_ExSysMessage 0x004c95dc to 0x004c95ff).
+- Bit 8 marks the client that runs the shared world simulation for the whole session; a single player game (nt_ClientSocket == -1) takes the same paths. A scan of every GOLDTL reference to nt_NetSyncFlags (0x77494c) finds these duties: the round end world update in gm_RunRoundUpdate (0x543313; crime pruning, owner buildings, taxes, offices, daily actions, titles, economy, disasters, immigrants; other clients only call sim_BillTaxes(2), gm_RunRoundUpdate:103-159), office elections and the office session cutscene in main_RunGameLoop (0x005445b9), the day start actions he_PersonalSupervisor, he_MarktSupervisor and he_RestartAction0xa6 (0x00544200), taking over cutscenes that have no host yet (cut_UpdateCutscenes 0x004e66b6) and sending system message 5 with its tick count before a history scroll (hst_ShowDueHistoryScroll 0x004b3aa0). The bit is set and cleared by cm_OrCommandFlags and by the round end system message (cm_ExSysMessage 0x004c95dc to 0x004c95ff).
 - The server's type 4 command reaches cm_OrCommandFlags: cm_ExecCommand dispatches through the table at GOLDTL 0x68a9e0 indexed by the command type byte (0x004c4d01 to 0x004c4d04), and entry 4 (0x68a9f0) holds 0x004c7600, cm_OrCommandFlags.
 - The round end message is sent by the server at hour 23 (ServerMainThread:478). See server-game-loop-tick.
 
@@ -5708,7 +5708,7 @@ instruction, and edition differences.
 
 - amt_UpdateAllOffices (GOLD 0x004e9260) is the Gold body of the same routine with the same switch and call order.
 - The switch on the role (amt_UpdateAllOffices:24) is a pure range table. Its default case skips roles outside 0x1c to 0x22.
-- amt_CheckZunftTaxLaw (amt_CheckZunftTaxLaw:1, called from gm_CalcEntityTaxSlots) triggers the guild master step under the opposite condition: when an action of type 0x80 is running it calls amt_calc_zuenfte for the four guild roles and returns 0. Otherwise it maps its argument to a guild house category (1 to 0x18, 2 to 0x19, 3 to 0x1a, 4 to 0x17, 5 returns 0) and returns 1 when such a building exists and mask 1 of its byte +0x5a is clear. In Gold the cases 4 and 5 are exchanged.
+- amt_CheckZunftTaxLaw (amt_CheckZunftTaxLaw:1, called from sim_BillPlayerTaxes) triggers the guild master step under the opposite condition: when an action of type 0x80 is running it calls amt_calc_zuenfte for the four guild roles and returns 0. Otherwise it maps its argument to a guild house category (1 to 0x18, 2 to 0x19, 3 to 0x1a, 4 to 0x17, 5 returns 0) and returns 1 when such a building exists and mask 1 of its byte +0x5a is clear. In Gold the cases 4 and 5 are exchanged.
 - amt_NotifyOfficeLost is called even when the holder record is missing. It returns at once for a null pointer.
 
 ### [Start of a court trial (Prozess)](machines/offices/gs-court-trial-start.md)
@@ -8543,7 +8543,7 @@ instruction, and edition differences.
 - Action kinds were named from the actions slice and from the handler registration in he_RegisterEventHandlers. The spoken lines were read from the game's text data (Text_U_EwKommentare, keys _EINWOHNERKOMMENTARE_*): small talk bases 0x11f8 ARBEITSLOSIGKEIT (unemployment), 0x1207 ARMUT (poverty), 0x1216 KRIMINALITAET (crime), 0x1225 STEUERRATE (tax rate); job lines _TAETIGKEIT_* match the action kinds, for example 0x124a ANGRIFF_GEBAEUDE, 0x1250 EINBRUCH, 0x124d BAUM_FAELLEN for Ernten, 0x127d VERSICHERUNG (pact with Death) and 0x1280 BETTELN for action 0xa1. The base 0x11e9 itself (subject 0) holds lines on the citizens' distrust of the player (MISSTRAUEN_GEGENUEBER_SPIELER); the random roll gives only subjects 1 to 4. The ids 0x11e4..0x1228 are also used by Text_I3_Spezial_Meisterpruefung, which the text definition file does not load.
 - The town value is multiplied by 15 before truncation, so wordings of neighbouring quality steps overlap and a full value of 1.0 reaches into the next subject's lines.
 - When the event remark is chosen but no event is current, the native code keeps the planned line; for small talk that is the first text of the subject (line = topic * 0xf + 0x11e9).
-- City statistics 0, 1 and 2 of gm_GetCityStatsSummary are named by the lines they select: tax rate, unemployment, crime. Subject 2 uses gm_GetBuildingLevelRatio but its lines speak of poverty and prosperity.
+- City statistics 0, 1 and 2 of gm_GetCityStatsSummary are named by the lines they select: tax rate, unemployment, crime. Subject 2 uses sim_eval_StadtAusbau but its lines speak of poverty and prosperity.
 - The function name says hover, but it acts only on a left click (io_LeftButtonClicked).
 
 ### [Window content drag with the right mouse button](machines/ui/ui-window-drag.md)

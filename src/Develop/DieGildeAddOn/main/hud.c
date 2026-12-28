@@ -4159,7 +4159,7 @@ void d2_UpdateBuildingWorkerSlots(char* building)
 				}
 				d2_SetForm(d2_PlayerBarFormId, 1);
 				if (((PlayerBarRow*) hud_State.d2_PlayerBarWorkerSlots)[i].label != -1) {
-					pct = gm_GetEntityHealthRatio((char*) &(
+					pct = sim_GetPlayerHealthRatio((char*) &(
 							  (WorkerEntity*) ((char*) spiel_ActorSlots.gm_EntitySlotTable)
 						  )[((PlayerBarRow*) hud_State.d2_PlayerBarWorkerSlots)[i].entity]) *
 						  100.0;
@@ -7412,7 +7412,7 @@ void sv_InfopanelPersonen(char* e)
 		if (*(unsigned char*) (e + 0x165) != 0) {
 			kind = gm_MapEntityToCategorySlot(*(unsigned char*) (e + 0x165));
 		}
-		pct = (int) (gm_GetEntityHealthRatio(e) * 100.0);
+		pct = (int) (sim_GetPlayerHealthRatio(e) * 100.0);
 		io_SpielerNameMitUmbruch(*(unsigned short*) e, 1, 4, buf);
 		io_Text("%s %i%%", buf, pct);
 		d2_SetForm(d2_InfoPanelFormId, 0);
@@ -7456,7 +7456,7 @@ void sv_InfopanelPersonen(char* e)
 		if (*(unsigned char*) (e + 0x165) != 0) {
 			kind = gm_MapEntityToCategorySlot(*(unsigned char*) (e + 0x165));
 		}
-		pct = (gm_GetEntityHealthRatio(e) * 100.0);
+		pct = (sim_GetPlayerHealthRatio(e) * 100.0);
 		io_SpielerNameMitUmbruch(*(unsigned short*) e, 1, 4, buf);
 		io_Text("%s %i%%", buf, pct);
 		d2_SetForm(d2_InfoPanelFormId, 0);
@@ -7661,7 +7661,7 @@ void sv_UpdateInfoForm(void)
 		s = (char*) hud_PersonMainStore.d2_SelectedPerson;
 		if (sv_SelectedPersonCount < 2 && s != 0) {
 			d2_SetForm(d2_InfoPanelFormId, 1);
-			pct = (gm_GetEntityHealthRatio(s) * 100.0);
+			pct = (sim_GetPlayerHealthRatio(s) * 100.0);
 			io_SpielerNameMitUmbruch(*(unsigned short*) s, 1, 4, name);
 			io_Text("$C%s %i%%", name, pct);
 		}
@@ -9762,7 +9762,7 @@ int gm_MapEntityStatRange(int a);
 BUILDING_RECORD* gm_SearchTable67(int a);
 ENTITY_SLOT* gm_LookupEntityRecordById(int a);
 float gm_GetCityStatsSummary(char* p);
-float gm_GetBuildingLevelRatio(void);
+float sim_eval_StadtAusbau(void);
 
 struct Building_531d20 {
 	unsigned char class_id;
@@ -10028,7 +10028,7 @@ void sv_HandleCitizenComments(void)
 		obj += gm_RandomMod(3) & 0xffff;
 		break;
 	case 2:
-		obj = ((gm_GetBuildingLevelRatio() * 5.0) * 3.0 + id);
+		obj = ((sim_eval_StadtAusbau() * 5.0) * 3.0 + id);
 		obj += gm_RandomMod(3) & 0xffff;
 		break;
 	case 3:

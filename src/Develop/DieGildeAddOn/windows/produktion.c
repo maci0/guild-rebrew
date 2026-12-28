@@ -15645,7 +15645,7 @@ void d2_RunRathausMenu(void)
 			amt = 0;
 		}
 		if (gm_AllEntitiesControllable != 0 && io_LastKeyCode == 0x14) {
-			d2_ShowTaxStatistics();
+			sim_ViewTaxes();
 		}
 		if (sv_ClickedObjekt != 0) {
 			if (sv_ClickedObjekt == kauf) {

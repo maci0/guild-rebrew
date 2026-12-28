@@ -10144,7 +10144,7 @@ int gm_IsEligibleHeir(char* a, char* b)
 			first = 2;
 		}
 		else {
-			if (gm_CheckEntityAgeLimit(*(unsigned short*) b) == 0) {
+			if (sim_NPCIsChild(*(unsigned short*) b) == 0) {
 				goto allow;
 			}
 			return 0;
@@ -10161,7 +10161,7 @@ int gm_IsEligibleHeir(char* a, char* b)
 			continue;
 		}
 		other = (ENTITY_SLOT*) gm_LookupEntityRecordById(*p);
-		if (other != 0 && gm_CheckEntityAgeLimit(other->entity_index.u16) == 0 && (unsigned char) other->health.c > 0) {
+		if (other != 0 && sim_NPCIsChild(other->entity_index.u16) == 0 && (unsigned char) other->health.c > 0) {
 			break;
 		}
 	}
@@ -10299,7 +10299,7 @@ extern char* lpObjektePROT;
 
 extern void* gm_ResetMissionEntry(void* entity);
 extern void he_FreeActionsByKind(void* entity);
-extern char* gm_FindOrAllocHeadSet(int a, int b);
+extern char* sim_GetCharacterInfoDirect(int a, int b);
 
 /* ADDRESS: GOLDTL 0x00509620 */
 /* ADDRESS: GOLD 0x005064d0 */
@@ -10396,7 +10396,7 @@ int gm_TransferDynastyEstate(int sourceId, int targetId)
 	}
 	else {
 		*((char*) &rec_a + 0x1f4) = 0;
-		item = gm_FindOrAllocHeadSet(rec_a.gender & 0xff, rec_a.age & 0xff);
+		item = sim_GetCharacterInfoDirect(rec_a.gender & 0xff, rec_a.age & 0xff);
 		if (item != 0) {
 			strcpy((char*) &rec_a + 0x1f4, item + 4);
 			rec_a.target_id = *(int*) (item + 0x34) + 0x639;
@@ -17048,7 +17048,7 @@ float gm_CalcBuildingProductivity(unsigned char* buildingData, int countArg, int
 			if (((int*) idsAddress)[i] != -1) {
 				ent = (char*) gm_LookupEntityRecordById(((int*) idsAddress)[i]);
 				if (ent != 0) {
-					sum = (gm_GetEntityHealthRatio(ent) + sum);
+					sum = (sim_GetPlayerHealthRatio(ent) + sum);
 					if (typePrototype[0x22f] == ent[0x165]) {
 						bonus = (bonus + 0.3);
 					}

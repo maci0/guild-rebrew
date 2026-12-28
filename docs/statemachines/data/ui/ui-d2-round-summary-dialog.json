@@ -225,7 +225,7 @@
         "gm_FindNextFilteredEntity",
         "he_GetActiveKrediteByLender",
         "amt_ProcessPrivilegeIncome",
-        "gm_CalcEntityTaxSlots",
+        "sim_BillPlayerTaxes",
         "he_GetActiveKrediteByBorrower",
         "gm_AccumulateTyped2",
         "d2_ToggleActionPopupBar",

@@ -229841,12 +229841,12 @@ measured_at = "2026-12-27T14:12:28+00:00"
 ["GOLD.0x004f8300"]
 size = 85
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:19:25+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-symbol = "_gm_PosToStatsGrid"
+symbol = "_sim_Supermap2Tile"
 kind = "FUNCTION"
-name = "gm_PosToStatsGrid"
+name = "sim_Supermap2Tile"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_city_stats.c"
 
@@ -229875,11 +229875,11 @@ measured_at = "2026-12-27T14:12:28+00:00"
 ["GOLD.0x004f8360"]
 size = 248
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:19:25+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-name = "gm_UpdateBuildingGridStats"
-symbol = "_gm_UpdateBuildingGridStats"
+name = "sim_UpdateTileStats"
+symbol = "_sim_UpdateTileStats"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_city_stats.c"
@@ -230123,12 +230123,12 @@ updated_by = "test"
 ["GOLD.0x004f8890"]
 size = 41
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-23T15:56:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-symbol = "_gm_GetBuildingSlotLimits"
+symbol = "_sim_GetGBSpec"
 kind = "FUNCTION"
-name = "gm_GetBuildingSlotLimits"
+name = "sim_GetGBSpec"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/auxillary/plant_pairs.c"
 
@@ -230698,11 +230698,11 @@ updated_by = "test"
 ["GOLD.0x004f9170"]
 size = 21
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T23:13:36+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-name = "gm_GetDisasterState"
-symbol = "_gm_GetDisasterState"
+name = "sim_GetDesasterInfo"
+symbol = "_sim_GetDesasterInfo"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_GetDisasterState.c"
@@ -230967,11 +230967,11 @@ updated_by = "test"
 ["GOLD.0x004f9710"]
 size = 143
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T23:13:42+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:29:34+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-name = "gm_DispatchDisasterCommand"
-symbol = "_gm_DispatchDisasterCommand"
+name = "sim_ExSimDesaster"
+symbol = "_sim_ExSimDesaster"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_disaster_state.c"
@@ -231078,11 +231078,11 @@ kind = "FUNCTION"
 ["GOLD.0x004f97a0"]
 size = 19
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T23:14:00+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-name = "gm_GetCitySkillAverage"
-symbol = "_gm_GetCitySkillAverage"
+name = "sim_GetAverageTalent"
+symbol = "_sim_GetAverageTalent"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_GetCitySkillAverage.c"
@@ -231201,12 +231201,12 @@ kind = "FUNCTION"
 ["GOLD.0x004f97c0"]
 size = 137
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T23:14:05+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-symbol = "_gm_GetBuildingLevelRatio"
+symbol = "_sim_eval_StadtAusbau"
 kind = "FUNCTION"
-name = "gm_GetBuildingLevelRatio"
+name = "sim_eval_StadtAusbau"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_GetBuildingLevelRatio.c"
 
@@ -231669,12 +231669,12 @@ updated_by = "test"
 ["GOLD.0x004f9e30"]
 size = 138
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T23:15:07+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-symbol = "_d2_ShowTaxStatistics"
+symbol = "_sim_ViewTaxes"
 kind = "FUNCTION"
-name = "d2_ShowTaxStatistics"
+name = "sim_ViewTaxes"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ShowTaxStatistics.c"
 
@@ -231737,12 +231737,12 @@ measured_at = "2026-12-27T14:12:28+00:00"
 ["GOLD.0x004f9f60"]
 size = 253
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T23:15:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-symbol = "_gm_CollectCityTaxOffers"
+symbol = "_sim_BillTax"
 kind = "FUNCTION"
-name = "gm_CollectCityTaxOffers"
+name = "sim_BillTax"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_CollectCityTaxOffers.c"
 
@@ -231783,12 +231783,12 @@ updated_by = "test"
 ["GOLD.0x004fa060"]
 size = 253
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T23:15:31+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-symbol = "_gm_ApplySteuerLaw0aToSlots"
+symbol = "_sim_BillGildenSteuer"
 kind = "FUNCTION"
-name = "gm_ApplySteuerLaw0aToSlots"
+name = "sim_BillGildenSteuer"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ApplySteuerLaw0aToSlots.c"
 
@@ -231829,12 +231829,12 @@ updated_by = "test"
 ["GOLD.0x004fa160"]
 size = 319
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T23:15:37+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-symbol = "_gm_CalcLaw0x0dTaxSlot"
+symbol = "_sim_BillErbschaftSteuer"
 kind = "FUNCTION"
-name = "gm_CalcLaw0x0dTaxSlot"
+name = "sim_BillErbschaftSteuer"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_CalcLaw0x0dTaxSlot.c"
 
@@ -231875,12 +231875,12 @@ updated_by = "test"
 ["GOLD.0x004fa2a0"]
 size = 292
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T23:15:43+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-symbol = "_gm_CalcLaw0x0cTaxSlot"
+symbol = "_sim_BillZoll"
 kind = "FUNCTION"
-name = "gm_CalcLaw0x0cTaxSlot"
+name = "sim_BillZoll"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_CalcLaw0x0cTaxSlot.c"
 
@@ -231921,12 +231921,12 @@ updated_by = "test"
 ["GOLD.0x004fa3d0"]
 size = 224
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T23:15:48+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-symbol = "_gm_ApplyLaw0x0bTaxSlot"
+symbol = "_sim_BillKirchenzehnt"
 kind = "FUNCTION"
-name = "gm_ApplyLaw0x0bTaxSlot"
+name = "sim_BillKirchenzehnt"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ApplyLaw0x0bTaxSlot.c"
 
@@ -231955,11 +231955,11 @@ measured_at = "2026-12-27T14:12:28+00:00"
 ["GOLD.0x004fa4b0"]
 size = 197
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T23:15:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-name = "gm_CalcEntityTaxSlots"
-symbol = "_gm_CalcEntityTaxSlots"
+name = "sim_BillPlayerTaxes"
+symbol = "_sim_BillPlayerTaxes"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_CalcEntityTaxSlots.c"
@@ -232464,11 +232464,11 @@ updated_by = "test"
 ["GOLD.0x004fabe0"]
 size = 371
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T23:16:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-name = "gm_AdvanceRoundCounters"
-symbol = "_gm_AdvanceRoundCounters"
+name = "sim_BillTaxes"
+symbol = "_sim_BillTaxes"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_AdvanceRoundCounters.c"
@@ -232640,11 +232640,11 @@ updated_by = "test"
 ["GOLD.0x004fad60"]
 size = 232
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T23:16:29+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-name = "gm_FindRichestEntity"
-symbol = "_gm_FindRichestEntity"
+name = "sim_eval_ReichsterEinwohner"
+symbol = "_sim_eval_ReichsterEinwohner"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_FindRichestEntity.c"
@@ -233050,11 +233050,11 @@ updated_by = "test"
 ["GOLD.0x004fb0e0"]
 size = 579
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T23:16:41+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-name = "gm_ApplyFaithLaw"
-symbol = "_gm_ApplyFaithLaw"
+name = "sim_Religion"
+symbol = "_sim_Religion"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ApplyFaithLaw.c"
@@ -233220,12 +233220,12 @@ updated_by = "test"
 ["GOLD.0x004fb330"]
 size = 96
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T23:16:46+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-symbol = "_gm_FindOrAllocHeadSet"
+symbol = "_sim_GetCharacterInfoDirect"
 kind = "FUNCTION"
-name = "gm_FindOrAllocHeadSet"
+name = "sim_GetCharacterInfoDirect"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_FindOrAllocHeadSet.c"
 
@@ -233254,11 +233254,11 @@ measured_at = "2026-12-27T14:12:28+00:00"
 ["GOLD.0x004fb390"]
 size = 518
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T23:16:52+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-symbol = "_gm_SelectEntityHeadSet"
-name = "gm_SelectEntityHeadSet"
+symbol = "_sim_GetCharacterInfo"
+name = "sim_GetCharacterInfo"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_SelectEntityHeadSet.c"
@@ -233813,12 +233813,12 @@ kind = "FUNCTION"
 ["GOLD.0x004fbd10"]
 size = 379
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T23:17:34+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-symbol = "_init_SpawnBuildingCharacter"
+symbol = "_sim_CreateCharacter"
 kind = "FUNCTION"
-name = "init_SpawnBuildingCharacter"
+name = "sim_CreateCharacter"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/init_SpawnBuildingCharacter.c"
 
@@ -233971,11 +233971,11 @@ updated_by = "test"
 ["GOLD.0x004fc6f0"]
 size = 167
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T23:17:46+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-name = "gm_SetEntityAge"
-symbol = "_gm_SetEntityAge"
+name = "sim_SetPlayersAge"
+symbol = "_sim_SetPlayersAge"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_SetEntityAge.c"
@@ -234070,11 +234070,11 @@ kind = "FUNCTION"
 ["GOLD.0x004fc7a0"]
 size = 125
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T23:17:52+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-name = "gm_EstimateEntityDeathAge"
-symbol = "_gm_EstimateEntityDeathAge"
+name = "sim_GetPlayersMaxAge"
+symbol = "_sim_GetPlayersMaxAge"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_EstimateEntityDeathAge.c"
@@ -234169,12 +234169,12 @@ kind = "FUNCTION"
 ["GOLD.0x004fc820"]
 size = 104
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-21T06:11:42+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-symbol = "_gm_GetEntityHealth"
+symbol = "_sim_GetPlayerHealth"
 kind = "FUNCTION"
-name = "gm_GetEntityHealth"
+name = "sim_GetPlayerHealth"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_entity_health.c"
 
@@ -234203,12 +234203,12 @@ measured_at = "2026-12-27T14:12:28+00:00"
 ["GOLD.0x004fc890"]
 size = 77
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-21T06:11:42+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-symbol = "_gm_GetEntityMaxHealth"
+symbol = "_sim_GetPlayerVitality"
 kind = "FUNCTION"
-name = "gm_GetEntityMaxHealth"
+name = "sim_GetPlayerVitality"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_entity_health.c"
 
@@ -234237,11 +234237,11 @@ measured_at = "2026-12-27T14:12:28+00:00"
 ["GOLD.0x004fc8e0"]
 size = 56
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-21T06:11:42+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-name = "gm_GetEntityHealthRatio"
-symbol = "_gm_GetEntityHealthRatio"
+name = "sim_GetPlayerHealthRatio"
+symbol = "_sim_GetPlayerHealthRatio"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_entity_health.c"
@@ -234348,11 +234348,11 @@ kind = "FUNCTION"
 ["GOLD.0x004fc920"]
 size = 282
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T23:39:52+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-name = "gm_UpdateActiveEntities"
-symbol = "_gm_UpdateActiveEntities"
+name = "sim_UpdateHealth"
+symbol = "_sim_UpdateHealth"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_UpdateActiveEntities.c"
@@ -234863,12 +234863,12 @@ updated_by = "test"
 ["GOLD.0x004fd7e0"]
 size = 60
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-11-27T05:22:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-symbol = "_gm_CheckEntityAgeLimit"
+symbol = "_sim_NPCIsChild"
 kind = "FUNCTION"
-name = "gm_CheckEntityAgeLimit"
+name = "sim_NPCIsChild"
 similarity = 100.0
 
 ["GOLD.0x004fd7e0".verification]
@@ -234908,11 +234908,11 @@ updated_by = "test"
 ["GOLD.0x004fd820"]
 size = 484
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T03:04:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-name = "gm_FindAvailableResidence"
-symbol = "_gm_FindAvailableResidence"
+name = "sim_LookForResidence"
+symbol = "_sim_LookForResidence"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_SelectAvailableResidence.c"
@@ -235014,12 +235014,12 @@ updated_by = "test"
 ["GOLD.0x004fda10"]
 size = 83
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-09-25T19:47:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-symbol = "_sim_PriorityUpdate"
+symbol = "_sim_SetResidence"
 kind = "FUNCTION"
-name = "sim_PriorityUpdate"
+name = "sim_SetResidence"
 similarity = 100.0
 
 ["GOLD.0x004fda10".verification]
@@ -235341,11 +235341,11 @@ measured_at = "2026-12-27T14:12:28+00:00"
 ["GOLD.0x004fdfd0"]
 size = 354
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T11:55:17+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-name = "gm_CollectPopulationStats"
-symbol = "_gm_CollectPopulationStats"
+name = "sim_UpdateSimStats"
+symbol = "_sim_UpdateSimStats"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_RebuildPopulationStats.c"
@@ -474897,12 +474897,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004f8300"]
 size = 85
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:19:25+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-name = "gm_PosToStatsGrid"
+name = "sim_Supermap2Tile"
 kind = "FUNCTION"
-symbol = "_gm_PosToStatsGrid"
+symbol = "_sim_Supermap2Tile"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_city_stats.c"
 
@@ -474931,12 +474931,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004f8360"]
 size = 248
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:19:25+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-name = "gm_UpdateBuildingGridStats"
+name = "sim_UpdateTileStats"
 kind = "FUNCTION"
-symbol = "_gm_UpdateBuildingGridStats"
+symbol = "_sim_UpdateTileStats"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_city_stats.c"
 
@@ -475101,12 +475101,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004f8890"]
 size = 41
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-23T15:57:11+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-name = "gm_GetBuildingSlotLimits"
+name = "sim_GetGBSpec"
 kind = "FUNCTION"
-symbol = "_gm_GetBuildingSlotLimits"
+symbol = "_sim_GetGBSpec"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/auxillary/plant_pairs.c"
 
@@ -475329,12 +475329,12 @@ updated_by = "test"
 ["GOLDDE.0x004f9170"]
 size = 21
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T23:13:36+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-name = "gm_GetDisasterState"
+name = "sim_GetDesasterInfo"
 kind = "FUNCTION"
-symbol = "_gm_GetDisasterState"
+symbol = "_sim_GetDesasterInfo"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_GetDisasterState.c"
 
@@ -475437,12 +475437,12 @@ updated_by = "test"
 ["GOLDDE.0x004f9710"]
 size = 143
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T23:13:42+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:29:34+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-name = "gm_DispatchDisasterCommand"
+name = "sim_ExSimDesaster"
 kind = "FUNCTION"
-symbol = "_gm_DispatchDisasterCommand"
+symbol = "_sim_ExSimDesaster"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_disaster_state.c"
 
@@ -475471,12 +475471,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004f97a0"]
 size = 19
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T23:14:00+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-name = "gm_GetCitySkillAverage"
+name = "sim_GetAverageTalent"
 kind = "FUNCTION"
-symbol = "_gm_GetCitySkillAverage"
+symbol = "_sim_GetAverageTalent"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_GetCitySkillAverage.c"
 
@@ -475505,12 +475505,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004f97c0"]
 size = 137
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T23:14:05+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-name = "gm_GetBuildingLevelRatio"
+name = "sim_eval_StadtAusbau"
 kind = "FUNCTION"
-symbol = "_gm_GetBuildingLevelRatio"
+symbol = "_sim_eval_StadtAusbau"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_GetBuildingLevelRatio.c"
 
@@ -475709,12 +475709,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004f9e30"]
 size = 138
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T23:15:07+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-name = "d2_ShowTaxStatistics"
+name = "sim_ViewTaxes"
 kind = "FUNCTION"
-symbol = "_d2_ShowTaxStatistics"
+symbol = "_sim_ViewTaxes"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ShowTaxStatistics.c"
 
@@ -475777,12 +475777,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004f9f60"]
 size = 253
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T23:15:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-name = "gm_CollectCityTaxOffers"
+name = "sim_BillTax"
 kind = "FUNCTION"
-symbol = "_gm_CollectCityTaxOffers"
+symbol = "_sim_BillTax"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_CollectCityTaxOffers.c"
 
@@ -475811,12 +475811,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004fa060"]
 size = 253
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T23:15:31+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-name = "gm_ApplySteuerLaw0aToSlots"
+name = "sim_BillGildenSteuer"
 kind = "FUNCTION"
-symbol = "_gm_ApplySteuerLaw0aToSlots"
+symbol = "_sim_BillGildenSteuer"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ApplySteuerLaw0aToSlots.c"
 
@@ -475845,12 +475845,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004fa160"]
 size = 319
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T23:15:37+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-name = "gm_CalcLaw0x0dTaxSlot"
+name = "sim_BillErbschaftSteuer"
 kind = "FUNCTION"
-symbol = "_gm_CalcLaw0x0dTaxSlot"
+symbol = "_sim_BillErbschaftSteuer"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_CalcLaw0x0dTaxSlot.c"
 
@@ -475879,12 +475879,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004fa2a0"]
 size = 292
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T23:15:43+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-name = "gm_CalcLaw0x0cTaxSlot"
+name = "sim_BillZoll"
 kind = "FUNCTION"
-symbol = "_gm_CalcLaw0x0cTaxSlot"
+symbol = "_sim_BillZoll"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_CalcLaw0x0cTaxSlot.c"
 
@@ -475913,12 +475913,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004fa3d0"]
 size = 224
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T23:15:48+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-name = "gm_ApplyLaw0x0bTaxSlot"
+name = "sim_BillKirchenzehnt"
 kind = "FUNCTION"
-symbol = "_gm_ApplyLaw0x0bTaxSlot"
+symbol = "_sim_BillKirchenzehnt"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ApplyLaw0x0bTaxSlot.c"
 
@@ -475947,12 +475947,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004fa4b0"]
 size = 197
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T23:15:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-name = "gm_CalcEntityTaxSlots"
+name = "sim_BillPlayerTaxes"
 kind = "FUNCTION"
-symbol = "_gm_CalcEntityTaxSlots"
+symbol = "_sim_BillPlayerTaxes"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_CalcEntityTaxSlots.c"
 
@@ -476117,12 +476117,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004fabe0"]
 size = 371
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T23:16:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-name = "gm_AdvanceRoundCounters"
+name = "sim_BillTaxes"
 kind = "FUNCTION"
-symbol = "_gm_AdvanceRoundCounters"
+symbol = "_sim_BillTaxes"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_AdvanceRoundCounters.c"
 
@@ -476151,12 +476151,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004fad60"]
 size = 232
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T23:16:29+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-name = "gm_FindRichestEntity"
+name = "sim_eval_ReichsterEinwohner"
 kind = "FUNCTION"
-symbol = "_gm_FindRichestEntity"
+symbol = "_sim_eval_ReichsterEinwohner"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_FindRichestEntity.c"
 
@@ -476231,12 +476231,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004fb0e0"]
 size = 579
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T23:16:41+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-name = "gm_ApplyFaithLaw"
+name = "sim_Religion"
 kind = "FUNCTION"
-symbol = "_gm_ApplyFaithLaw"
+symbol = "_sim_Religion"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ApplyFaithLaw.c"
 
@@ -476265,12 +476265,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004fb330"]
 size = 96
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T23:16:46+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-name = "gm_FindOrAllocHeadSet"
+name = "sim_GetCharacterInfoDirect"
 kind = "FUNCTION"
-symbol = "_gm_FindOrAllocHeadSet"
+symbol = "_sim_GetCharacterInfoDirect"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_FindOrAllocHeadSet.c"
 
@@ -476299,12 +476299,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004fb390"]
 size = 518
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T23:16:52+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-name = "gm_SelectEntityHeadSet"
+name = "sim_GetCharacterInfo"
 kind = "FUNCTION"
-symbol = "_gm_SelectEntityHeadSet"
+symbol = "_sim_GetCharacterInfo"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_SelectEntityHeadSet.c"
 
@@ -476521,12 +476521,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004fbd10"]
 size = 379
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T23:17:34+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-name = "init_SpawnBuildingCharacter"
+name = "sim_CreateCharacter"
 kind = "FUNCTION"
-symbol = "_init_SpawnBuildingCharacter"
+symbol = "_sim_CreateCharacter"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/init_SpawnBuildingCharacter.c"
 
@@ -476589,12 +476589,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004fc6f0"]
 size = 167
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T23:17:46+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-name = "gm_SetEntityAge"
+name = "sim_SetPlayersAge"
 kind = "FUNCTION"
-symbol = "_gm_SetEntityAge"
+symbol = "_sim_SetPlayersAge"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_SetEntityAge.c"
 
@@ -476623,12 +476623,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004fc7a0"]
 size = 125
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T23:17:52+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-name = "gm_EstimateEntityDeathAge"
+name = "sim_GetPlayersMaxAge"
 kind = "FUNCTION"
-symbol = "_gm_EstimateEntityDeathAge"
+symbol = "_sim_GetPlayersMaxAge"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_EstimateEntityDeathAge.c"
 
@@ -476657,12 +476657,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004fc820"]
 size = 104
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-name = "gm_GetEntityHealth"
+name = "sim_GetPlayerHealth"
 kind = "FUNCTION"
-symbol = "_gm_GetEntityHealth"
+symbol = "_sim_GetPlayerHealth"
 similarity = 100.0
 
 ["GOLDDE.0x004fc820".verification]
@@ -476690,12 +476690,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004fc890"]
 size = 77
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-name = "gm_GetEntityMaxHealth"
+name = "sim_GetPlayerVitality"
 kind = "FUNCTION"
-symbol = "_gm_GetEntityMaxHealth"
+symbol = "_sim_GetPlayerVitality"
 similarity = 100.0
 
 ["GOLDDE.0x004fc890".verification]
@@ -476723,12 +476723,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004fc8e0"]
 size = 56
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-name = "gm_GetEntityHealthRatio"
+name = "sim_GetPlayerHealthRatio"
 kind = "FUNCTION"
-symbol = "_gm_GetEntityHealthRatio"
+symbol = "_sim_GetPlayerHealthRatio"
 similarity = 100.0
 
 ["GOLDDE.0x004fc8e0".verification]
@@ -476756,12 +476756,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004fc920"]
 size = 282
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T23:39:52+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-name = "gm_UpdateActiveEntities"
+name = "sim_UpdateHealth"
 kind = "FUNCTION"
-symbol = "_gm_UpdateActiveEntities"
+symbol = "_sim_UpdateHealth"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_UpdateActiveEntities.c"
 
@@ -476965,12 +476965,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004fd7e0"]
 size = 60
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-name = "gm_CheckEntityAgeLimit"
+name = "sim_NPCIsChild"
 kind = "FUNCTION"
-symbol = "_gm_CheckEntityAgeLimit"
+symbol = "_sim_NPCIsChild"
 similarity = 100.0
 
 ["GOLDDE.0x004fd7e0".verification]
@@ -476998,12 +476998,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004fd820"]
 size = 484
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T03:07:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-name = "gm_FindAvailableResidence"
+name = "sim_LookForResidence"
 kind = "FUNCTION"
-symbol = "_gm_FindAvailableResidence"
+symbol = "_sim_LookForResidence"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_SelectAvailableResidence.c"
 
@@ -477038,12 +477038,12 @@ updated_by = "test"
 ["GOLDDE.0x004fda10"]
 size = 83
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-name = "sim_PriorityUpdate"
+name = "sim_SetResidence"
 kind = "FUNCTION"
-symbol = "_sim_PriorityUpdate"
+symbol = "_sim_SetResidence"
 similarity = 100.0
 
 ["GOLDDE.0x004fda10".verification]
@@ -477269,12 +477269,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004fdfd0"]
 size = 354
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T11:55:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-name = "gm_CollectPopulationStats"
+name = "sim_UpdateSimStats"
 kind = "FUNCTION"
-symbol = "_gm_CollectPopulationStats"
+symbol = "_sim_UpdateSimStats"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_RebuildPopulationStats.c"
 
@@ -642170,12 +642170,12 @@ measured_at = "2026-12-27T14:09:41+00:00"
 ["GOLDDETL.0x004e64d0"]
 size = 85
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:19:25+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-name = "gm_PosToStatsGrid"
+name = "sim_Supermap2Tile"
 kind = "FUNCTION"
-symbol = "_gm_PosToStatsGrid"
+symbol = "_sim_Supermap2Tile"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_city_stats.c"
 
@@ -642204,12 +642204,12 @@ measured_at = "2026-12-27T14:09:41+00:00"
 ["GOLDDETL.0x004e6530"]
 size = 248
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:19:25+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-name = "gm_UpdateBuildingGridStats"
+name = "sim_UpdateTileStats"
 kind = "FUNCTION"
-symbol = "_gm_UpdateBuildingGridStats"
+symbol = "_sim_UpdateTileStats"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_city_stats.c"
 
@@ -642374,12 +642374,12 @@ measured_at = "2026-12-27T14:09:41+00:00"
 ["GOLDDETL.0x004e6a60"]
 size = 41
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-23T15:57:45+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-name = "gm_GetBuildingSlotLimits"
+name = "sim_GetGBSpec"
 kind = "FUNCTION"
-symbol = "_gm_GetBuildingSlotLimits"
+symbol = "_sim_GetGBSpec"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/auxillary/plant_pairs.c"
 
@@ -642626,12 +642626,12 @@ updated_by = "test"
 ["GOLDDETL.0x004e7340"]
 size = 21
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T23:13:36+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-name = "gm_GetDisasterState"
+name = "sim_GetDesasterInfo"
 kind = "FUNCTION"
-symbol = "_gm_GetDisasterState"
+symbol = "_sim_GetDesasterInfo"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_GetDisasterState.c"
 
@@ -642736,12 +642736,12 @@ updated_by = "test"
 size = 143
 status = "RELOC"
 blocker = "Shared definition; GOLDTL blocker of the same definition applies: inline-asm block-fill prelude (codegen-walls 6b): no msvc6 C spelling emits it"
-updated_by = "rehome"
-updated_at = "2026-12-25T23:13:42+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:29:34+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-name = "gm_DispatchDisasterCommand"
+name = "sim_ExSimDesaster"
 kind = "FUNCTION"
-symbol = "_gm_DispatchDisasterCommand"
+symbol = "_sim_ExSimDesaster"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_disaster_state.c"
 
@@ -642770,12 +642770,12 @@ measured_at = "2026-12-27T14:09:41+00:00"
 ["GOLDDETL.0x004e7970"]
 size = 19
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T23:14:00+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-name = "gm_GetCitySkillAverage"
+name = "sim_GetAverageTalent"
 kind = "FUNCTION"
-symbol = "_gm_GetCitySkillAverage"
+symbol = "_sim_GetAverageTalent"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_GetCitySkillAverage.c"
 
@@ -642816,12 +642816,12 @@ updated_by = "test"
 ["GOLDDETL.0x004e7990"]
 size = 137
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T23:14:05+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-name = "gm_GetBuildingLevelRatio"
+name = "sim_eval_StadtAusbau"
 kind = "FUNCTION"
-symbol = "_gm_GetBuildingLevelRatio"
+symbol = "_sim_eval_StadtAusbau"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_GetBuildingLevelRatio.c"
 
@@ -643020,12 +643020,12 @@ measured_at = "2026-12-27T14:09:41+00:00"
 ["GOLDDETL.0x004e8000"]
 size = 138
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T23:15:07+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-name = "d2_ShowTaxStatistics"
+name = "sim_ViewTaxes"
 kind = "FUNCTION"
-symbol = "_d2_ShowTaxStatistics"
+symbol = "_sim_ViewTaxes"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ShowTaxStatistics.c"
 
@@ -643088,12 +643088,12 @@ measured_at = "2026-12-27T14:09:41+00:00"
 ["GOLDDETL.0x004e8130"]
 size = 253
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T23:15:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-name = "gm_CollectCityTaxOffers"
+name = "sim_BillTax"
 kind = "FUNCTION"
-symbol = "_gm_CollectCityTaxOffers"
+symbol = "_sim_BillTax"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_CollectCityTaxOffers.c"
 
@@ -643122,12 +643122,12 @@ measured_at = "2026-12-27T14:09:41+00:00"
 ["GOLDDETL.0x004e8230"]
 size = 253
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T23:15:31+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-name = "gm_ApplySteuerLaw0aToSlots"
+name = "sim_BillGildenSteuer"
 kind = "FUNCTION"
-symbol = "_gm_ApplySteuerLaw0aToSlots"
+symbol = "_sim_BillGildenSteuer"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ApplySteuerLaw0aToSlots.c"
 
@@ -643156,12 +643156,12 @@ measured_at = "2026-12-27T14:09:41+00:00"
 ["GOLDDETL.0x004e8330"]
 size = 319
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T23:15:37+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-name = "gm_CalcLaw0x0dTaxSlot"
+name = "sim_BillErbschaftSteuer"
 kind = "FUNCTION"
-symbol = "_gm_CalcLaw0x0dTaxSlot"
+symbol = "_sim_BillErbschaftSteuer"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_CalcLaw0x0dTaxSlot.c"
 
@@ -643190,12 +643190,12 @@ measured_at = "2026-12-27T14:09:41+00:00"
 ["GOLDDETL.0x004e8470"]
 size = 292
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T23:15:43+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-name = "gm_CalcLaw0x0cTaxSlot"
+name = "sim_BillZoll"
 kind = "FUNCTION"
-symbol = "_gm_CalcLaw0x0cTaxSlot"
+symbol = "_sim_BillZoll"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_CalcLaw0x0cTaxSlot.c"
 
@@ -643224,12 +643224,12 @@ measured_at = "2026-12-27T14:09:41+00:00"
 ["GOLDDETL.0x004e85a0"]
 size = 224
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T23:15:48+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-name = "gm_ApplyLaw0x0bTaxSlot"
+name = "sim_BillKirchenzehnt"
 kind = "FUNCTION"
-symbol = "_gm_ApplyLaw0x0bTaxSlot"
+symbol = "_sim_BillKirchenzehnt"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ApplyLaw0x0bTaxSlot.c"
 
@@ -643258,12 +643258,12 @@ measured_at = "2026-12-27T14:09:41+00:00"
 ["GOLDDETL.0x004e8680"]
 size = 197
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T23:15:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-name = "gm_CalcEntityTaxSlots"
+name = "sim_BillPlayerTaxes"
 kind = "FUNCTION"
-symbol = "_gm_CalcEntityTaxSlots"
+symbol = "_sim_BillPlayerTaxes"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_CalcEntityTaxSlots.c"
 
@@ -643434,12 +643434,12 @@ updated_by = "test"
 ["GOLDDETL.0x004e8db0"]
 size = 371
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T23:16:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-name = "gm_AdvanceRoundCounters"
+name = "sim_BillTaxes"
 kind = "FUNCTION"
-symbol = "_gm_AdvanceRoundCounters"
+symbol = "_sim_BillTaxes"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_AdvanceRoundCounters.c"
 
@@ -643486,12 +643486,12 @@ updated_by = "test"
 ["GOLDDETL.0x004e8f30"]
 size = 232
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T23:16:29+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-name = "gm_FindRichestEntity"
+name = "sim_eval_ReichsterEinwohner"
 kind = "FUNCTION"
-symbol = "_gm_FindRichestEntity"
+symbol = "_sim_eval_ReichsterEinwohner"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_FindRichestEntity.c"
 
@@ -643572,12 +643572,12 @@ updated_by = "test"
 ["GOLDDETL.0x004e92b0"]
 size = 579
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T23:16:41+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-name = "gm_ApplyFaithLaw"
+name = "sim_Religion"
 kind = "FUNCTION"
-symbol = "_gm_ApplyFaithLaw"
+symbol = "_sim_Religion"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ApplyFaithLaw.c"
 
@@ -643612,12 +643612,12 @@ updated_by = "test"
 ["GOLDDETL.0x004e9500"]
 size = 96
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T23:16:46+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-name = "gm_FindOrAllocHeadSet"
+name = "sim_GetCharacterInfoDirect"
 kind = "FUNCTION"
-symbol = "_gm_FindOrAllocHeadSet"
+symbol = "_sim_GetCharacterInfoDirect"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_FindOrAllocHeadSet.c"
 
@@ -643646,12 +643646,12 @@ measured_at = "2026-12-27T14:09:41+00:00"
 ["GOLDDETL.0x004e9560"]
 size = 518
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T23:16:52+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-name = "gm_SelectEntityHeadSet"
+name = "sim_GetCharacterInfo"
 kind = "FUNCTION"
-symbol = "_gm_SelectEntityHeadSet"
+symbol = "_sim_GetCharacterInfo"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_SelectEntityHeadSet.c"
 
@@ -643874,12 +643874,12 @@ updated_by = "test"
 ["GOLDDETL.0x004e9ef0"]
 size = 379
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T23:17:34+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-name = "init_SpawnBuildingCharacter"
+name = "sim_CreateCharacter"
 kind = "FUNCTION"
-symbol = "_init_SpawnBuildingCharacter"
+symbol = "_sim_CreateCharacter"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/init_SpawnBuildingCharacter.c"
 
@@ -643954,12 +643954,12 @@ updated_by = "test"
 ["GOLDDETL.0x004ea8d0"]
 size = 167
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T23:17:46+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-name = "gm_SetEntityAge"
+name = "sim_SetPlayersAge"
 kind = "FUNCTION"
-symbol = "_gm_SetEntityAge"
+symbol = "_sim_SetPlayersAge"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_SetEntityAge.c"
 
@@ -643988,12 +643988,12 @@ measured_at = "2026-12-27T14:09:41+00:00"
 ["GOLDDETL.0x004ea980"]
 size = 125
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T23:17:52+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-name = "gm_EstimateEntityDeathAge"
+name = "sim_GetPlayersMaxAge"
 kind = "FUNCTION"
-symbol = "_gm_EstimateEntityDeathAge"
+symbol = "_sim_GetPlayersMaxAge"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_EstimateEntityDeathAge.c"
 
@@ -644022,12 +644022,12 @@ measured_at = "2026-12-27T14:09:41+00:00"
 ["GOLDDETL.0x004eaa00"]
 size = 104
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-21T06:11:42+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-name = "gm_GetEntityHealth"
+name = "sim_GetPlayerHealth"
 kind = "FUNCTION"
-symbol = "_gm_GetEntityHealth"
+symbol = "_sim_GetPlayerHealth"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_entity_health.c"
 
@@ -644056,12 +644056,12 @@ measured_at = "2026-12-27T14:09:41+00:00"
 ["GOLDDETL.0x004eaa70"]
 size = 77
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-21T06:11:42+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-name = "gm_GetEntityMaxHealth"
+name = "sim_GetPlayerVitality"
 kind = "FUNCTION"
-symbol = "_gm_GetEntityMaxHealth"
+symbol = "_sim_GetPlayerVitality"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_entity_health.c"
 
@@ -644090,12 +644090,12 @@ measured_at = "2026-12-27T14:09:41+00:00"
 ["GOLDDETL.0x004eaac0"]
 size = 56
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-21T06:11:42+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-name = "gm_GetEntityHealthRatio"
+name = "sim_GetPlayerHealthRatio"
 kind = "FUNCTION"
-symbol = "_gm_GetEntityHealthRatio"
+symbol = "_sim_GetPlayerHealthRatio"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_entity_health.c"
 
@@ -644124,12 +644124,12 @@ measured_at = "2026-12-27T14:09:41+00:00"
 ["GOLDDETL.0x004eab00"]
 size = 282
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T23:39:52+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-name = "gm_UpdateActiveEntities"
+name = "sim_UpdateHealth"
 kind = "FUNCTION"
-symbol = "_gm_UpdateActiveEntities"
+symbol = "_sim_UpdateHealth"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_UpdateActiveEntities.c"
 
@@ -644369,12 +644369,12 @@ measured_at = "2026-12-27T14:09:41+00:00"
 ["GOLDDETL.0x004eb9c0"]
 size = 60
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-name = "gm_CheckEntityAgeLimit"
+name = "sim_NPCIsChild"
 kind = "FUNCTION"
-symbol = "_gm_CheckEntityAgeLimit"
+symbol = "_sim_NPCIsChild"
 similarity = 100.0
 
 ["GOLDDETL.0x004eb9c0".verification]
@@ -644402,12 +644402,12 @@ measured_at = "2026-12-27T14:09:41+00:00"
 ["GOLDDETL.0x004eba00"]
 size = 484
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T16:04:08+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-name = "gm_FindAvailableResidence"
+name = "sim_LookForResidence"
 kind = "FUNCTION"
-symbol = "_gm_FindAvailableResidence"
+symbol = "_sim_LookForResidence"
 similarity = 100.0
 
 ["GOLDDETL.0x004eba00".verification]
@@ -644441,12 +644441,12 @@ updated_by = "test"
 ["GOLDDETL.0x004ebbf0"]
 size = 83
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-name = "sim_PriorityUpdate"
+name = "sim_SetResidence"
 kind = "FUNCTION"
-symbol = "_sim_PriorityUpdate"
+symbol = "_sim_SetResidence"
 similarity = 100.0
 
 ["GOLDDETL.0x004ebbf0".verification]
@@ -644672,12 +644672,12 @@ measured_at = "2026-12-27T14:09:41+00:00"
 ["GOLDDETL.0x004ec1b0"]
 size = 354
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-21T06:18:04+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-name = "gm_CollectPopulationStats"
+name = "sim_UpdateSimStats"
 kind = "FUNCTION"
-symbol = "_gm_CollectPopulationStats"
+symbol = "_sim_UpdateSimStats"
 similarity = 100.0
 
 ["GOLDDETL.0x004ec1b0".verification]
@@ -895031,12 +895031,12 @@ updated_by = "verify"
 ["GOLDTL.0x004fa6f0"]
 size = 85
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:19:25+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-symbol = "_gm_PosToStatsGrid"
+symbol = "_sim_Supermap2Tile"
 kind = "FUNCTION"
-name = "gm_PosToStatsGrid"
+name = "sim_Supermap2Tile"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_city_stats.c"
 
 ["GOLDTL.0x004fa6f0".verification]
@@ -895066,11 +895066,11 @@ updated_by = "verify"
 ["GOLDTL.0x004fa750"]
 size = 248
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:19:25+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-symbol = "_gm_UpdateBuildingGridStats"
-name = "gm_UpdateBuildingGridStats"
+symbol = "_sim_UpdateTileStats"
+name = "sim_UpdateTileStats"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_city_stats.c"
 
@@ -895277,12 +895277,12 @@ updated_by = "verify"
 ["GOLDTL.0x004fac80"]
 size = 41
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-symbol = "_gm_GetBuildingSlotLimits"
+symbol = "_sim_GetGBSpec"
 kind = "FUNCTION"
-name = "gm_GetBuildingSlotLimits"
+name = "sim_GetGBSpec"
 moved_from = "src/Develop/DieGildeAddOn/auxillary/plant_pairs.c"
 
 ["GOLDTL.0x004fac80".verification]
@@ -895618,11 +895618,11 @@ updated_by = "verify"
 ["GOLDTL.0x004fb630"]
 size = 21
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-symbol = "_gm_GetDisasterState"
-name = "gm_GetDisasterState"
+symbol = "_sim_GetDesasterInfo"
+name = "sim_GetDesasterInfo"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_GetDisasterState.c"
 
@@ -895815,12 +895815,12 @@ updated_by = "verify"
 size = 143
 status = "EXACT"
 blocker = "inline-asm block-fill prelude (codegen-walls 6b): no msvc6 C spelling emits it"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:29:34+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-symbol = "_gm_DispatchDisasterCommand"
+symbol = "_sim_ExSimDesaster"
 kind = "FUNCTION"
-name = "gm_DispatchDisasterCommand"
+name = "sim_ExSimDesaster"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_disaster_state.c"
 
 ["GOLDTL.0x004fbc90".verification]
@@ -895850,12 +895850,12 @@ updated_by = "verify"
 ["GOLDTL.0x004fbd20"]
 size = 19
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-symbol = "_gm_GetCitySkillAverage"
+symbol = "_sim_GetAverageTalent"
 kind = "FUNCTION"
-name = "gm_GetCitySkillAverage"
+name = "sim_GetAverageTalent"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_GetCitySkillAverage.c"
 
 ["GOLDTL.0x004fbd20".verification]
@@ -895903,12 +895903,12 @@ updated_by = "verify"
 ["GOLDTL.0x004fbd40"]
 size = 137
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-symbol = "_gm_GetBuildingLevelRatio"
+symbol = "_sim_eval_StadtAusbau"
 kind = "FUNCTION"
-name = "gm_GetBuildingLevelRatio"
+name = "sim_eval_StadtAusbau"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_GetBuildingLevelRatio.c"
 
 ["GOLDTL.0x004fbd40".verification]
@@ -896289,12 +896289,12 @@ updated_by = "verify"
 ["GOLDTL.0x004fc490"]
 size = 138
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-symbol = "_d2_ShowTaxStatistics"
+symbol = "_sim_ViewTaxes"
 kind = "FUNCTION"
-name = "d2_ShowTaxStatistics"
+name = "sim_ViewTaxes"
 moved_from = "src/Develop/Units/d2.v1/d2_ShowTaxStatistics.c"
 
 ["GOLDTL.0x004fc490".verification]
@@ -896394,12 +896394,12 @@ updated_by = "verify"
 ["GOLDTL.0x004fc600"]
 size = 253
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-symbol = "_gm_CollectCityTaxOffers"
+symbol = "_sim_BillTax"
 kind = "FUNCTION"
-name = "gm_CollectCityTaxOffers"
+name = "sim_BillTax"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_CollectCityTaxOffers.c"
 
 ["GOLDTL.0x004fc600".verification]
@@ -896441,12 +896441,12 @@ updated_by = "verify"
 ["GOLDTL.0x004fc700"]
 size = 253
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-symbol = "_gm_ApplySteuerLaw0aToSlots"
+symbol = "_sim_BillGildenSteuer"
 kind = "FUNCTION"
-name = "gm_ApplySteuerLaw0aToSlots"
+name = "sim_BillGildenSteuer"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ApplySteuerLaw0aToSlots.c"
 
 ["GOLDTL.0x004fc700".verification]
@@ -896488,12 +896488,12 @@ updated_by = "verify"
 ["GOLDTL.0x004fc800"]
 size = 319
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-symbol = "_gm_CalcLaw0x0dTaxSlot"
+symbol = "_sim_BillErbschaftSteuer"
 kind = "FUNCTION"
-name = "gm_CalcLaw0x0dTaxSlot"
+name = "sim_BillErbschaftSteuer"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_CalcLaw0x0dTaxSlot.c"
 
 ["GOLDTL.0x004fc800".verification]
@@ -896535,12 +896535,12 @@ updated_by = "verify"
 ["GOLDTL.0x004fc940"]
 size = 292
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-symbol = "_gm_CalcLaw0x0cTaxSlot"
+symbol = "_sim_BillZoll"
 kind = "FUNCTION"
-name = "gm_CalcLaw0x0cTaxSlot"
+name = "sim_BillZoll"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_CalcLaw0x0cTaxSlot.c"
 
 ["GOLDTL.0x004fc940".verification]
@@ -896582,12 +896582,12 @@ updated_by = "verify"
 ["GOLDTL.0x004fca70"]
 size = 224
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-symbol = "_gm_ApplyLaw0x0bTaxSlot"
+symbol = "_sim_BillKirchenzehnt"
 kind = "FUNCTION"
-name = "gm_ApplyLaw0x0bTaxSlot"
+name = "sim_BillKirchenzehnt"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ApplyLaw0x0bTaxSlot.c"
 
 ["GOLDTL.0x004fca70".verification]
@@ -896617,12 +896617,12 @@ updated_by = "verify"
 ["GOLDTL.0x004fcb50"]
 size = 197
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-symbol = "_gm_CalcEntityTaxSlots"
+symbol = "_sim_BillPlayerTaxes"
 kind = "FUNCTION"
-name = "gm_CalcEntityTaxSlots"
+name = "sim_BillPlayerTaxes"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_CalcEntityTaxSlots.c"
 
 ["GOLDTL.0x004fcb50".verification]
@@ -896822,11 +896822,11 @@ updated_by = "verify"
 ["GOLDTL.0x004fd280"]
 size = 371
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-symbol = "_gm_AdvanceRoundCounters"
-name = "gm_AdvanceRoundCounters"
+symbol = "_sim_BillTaxes"
+name = "sim_BillTaxes"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_AdvanceRoundCounters.c"
 
@@ -896881,11 +896881,11 @@ updated_by = "verify"
 ["GOLDTL.0x004fd400"]
 size = 232
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-symbol = "_gm_FindRichestEntity"
-name = "gm_FindRichestEntity"
+symbol = "_sim_eval_ReichsterEinwohner"
+name = "sim_eval_ReichsterEinwohner"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_FindRichestEntity.c"
 
@@ -896981,11 +896981,11 @@ updated_by = "verify"
 ["GOLDTL.0x004fd780"]
 size = 579
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-symbol = "_gm_ApplyFaithLaw"
-name = "gm_ApplyFaithLaw"
+symbol = "_sim_Religion"
+name = "sim_Religion"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ApplyFaithLaw.c"
 
@@ -897028,12 +897028,12 @@ updated_by = "verify"
 ["GOLDTL.0x004fd9d0"]
 size = 96
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-symbol = "_gm_FindOrAllocHeadSet"
+symbol = "_sim_GetCharacterInfoDirect"
 kind = "FUNCTION"
-name = "gm_FindOrAllocHeadSet"
+name = "sim_GetCharacterInfoDirect"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_FindOrAllocHeadSet.c"
 
 ["GOLDTL.0x004fd9d0".verification]
@@ -897063,11 +897063,11 @@ updated_by = "verify"
 ["GOLDTL.0x004fda30"]
 size = 518
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-symbol = "_gm_SelectEntityHeadSet"
-name = "gm_SelectEntityHeadSet"
+symbol = "_sim_GetCharacterInfo"
+name = "sim_GetCharacterInfo"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_SelectEntityHeadSet.c"
 
@@ -897464,12 +897464,12 @@ updated_by = "verify"
 ["GOLDTL.0x004fe470"]
 size = 379
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-symbol = "_init_SpawnBuildingCharacter"
+symbol = "_sim_CreateCharacter"
 kind = "FUNCTION"
-name = "init_SpawnBuildingCharacter"
+name = "sim_CreateCharacter"
 moved_from = "src/Develop/DieGildeAddOn/game/init_SpawnBuildingCharacter.c"
 
 ["GOLDTL.0x004fe470".verification]
@@ -897570,11 +897570,11 @@ updated_by = "verify"
 ["GOLDTL.0x004fee50"]
 size = 167
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-symbol = "_gm_SetEntityAge"
-name = "gm_SetEntityAge"
+symbol = "_sim_SetPlayersAge"
+name = "sim_SetPlayersAge"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_SetEntityAge.c"
 
@@ -897611,12 +897611,12 @@ updated_by = "verify"
 ["GOLDTL.0x004fef00"]
 size = 125
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-symbol = "_gm_EstimateEntityDeathAge"
+symbol = "_sim_GetPlayersMaxAge"
 kind = "FUNCTION"
-name = "gm_EstimateEntityDeathAge"
+name = "sim_GetPlayersMaxAge"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_EstimateEntityDeathAge.c"
 
 ["GOLDTL.0x004fef00".verification]
@@ -897646,12 +897646,12 @@ updated_by = "verify"
 ["GOLDTL.0x004fef80"]
 size = 104
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-symbol = "_gm_GetEntityHealth"
+symbol = "_sim_GetPlayerHealth"
 kind = "FUNCTION"
-name = "gm_GetEntityHealth"
+name = "sim_GetPlayerHealth"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_entity_health.c"
 
 ["GOLDTL.0x004fef80".verification]
@@ -897681,12 +897681,12 @@ updated_by = "verify"
 ["GOLDTL.0x004feff0"]
 size = 77
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-symbol = "_gm_GetEntityMaxHealth"
+symbol = "_sim_GetPlayerVitality"
 kind = "FUNCTION"
-name = "gm_GetEntityMaxHealth"
+name = "sim_GetPlayerVitality"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_entity_health.c"
 
 ["GOLDTL.0x004feff0".verification]
@@ -897716,12 +897716,12 @@ updated_by = "verify"
 ["GOLDTL.0x004ff040"]
 size = 56
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-symbol = "_gm_GetEntityHealthRatio"
+symbol = "_sim_GetPlayerHealthRatio"
 kind = "FUNCTION"
-name = "gm_GetEntityHealthRatio"
+name = "sim_GetPlayerHealthRatio"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_entity_health.c"
 
 ["GOLDTL.0x004ff040".verification]
@@ -897786,11 +897786,11 @@ updated_by = "verify"
 ["GOLDTL.0x004ff0f0"]
 size = 282
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-symbol = "_gm_UpdateActiveEntities"
-name = "gm_UpdateActiveEntities"
+symbol = "_sim_UpdateHealth"
+name = "sim_UpdateHealth"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_UpdateActiveEntities.c"
 
@@ -898085,12 +898085,12 @@ updated_by = "verify"
 ["GOLDTL.0x004fffb0"]
 size = 60
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-symbol = "_gm_CheckEntityAgeLimit"
+symbol = "_sim_NPCIsChild"
 kind = "FUNCTION"
-name = "gm_CheckEntityAgeLimit"
+name = "sim_NPCIsChild"
 
 ["GOLDTL.0x004fffb0".verification]
 source_hash = "e4f07c31ab90203783d9087bcebe8df30c2202c8462cfc87b668604577d8be99"
@@ -898119,11 +898119,11 @@ updated_by = "verify"
 ["GOLDTL.0x004ffff0"]
 size = 484
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-symbol = "_gm_FindAvailableResidence"
-name = "gm_FindAvailableResidence"
+symbol = "_sim_LookForResidence"
+name = "sim_LookForResidence"
 kind = "FUNCTION"
 
 ["GOLDTL.0x004ffff0".verification]
@@ -898177,12 +898177,12 @@ updated_by = "verify"
 ["GOLDTL.0x005001e0"]
 size = 83
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-symbol = "_sim_PriorityUpdate"
+symbol = "_sim_SetResidence"
 kind = "FUNCTION"
-name = "sim_PriorityUpdate"
+name = "sim_SetResidence"
 
 ["GOLDTL.0x005001e0".verification]
 source_hash = "e4f07c31ab90203783d9087bcebe8df30c2202c8462cfc87b668604577d8be99"
@@ -898553,11 +898553,11 @@ updated_by = "verify"
 ["GOLDTL.0x00500a40"]
 size = 354
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-symbol = "_gm_CollectPopulationStats"
-name = "gm_CollectPopulationStats"
+symbol = "_sim_UpdateSimStats"
+name = "sim_UpdateSimStats"
 kind = "FUNCTION"
 
 ["GOLDTL.0x00500a40".verification]
@@ -1280228,12 +1280228,12 @@ updated_by = "verify"
 size = 41
 status = "EXACT"
 ghidra = "GetStatPair"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:04:12+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-symbol = "_gm_GetBuildingSlotLimits"
+symbol = "_sim_GetGBSpec"
 kind = "FUNCTION"
-name = "gm_GetBuildingSlotLimits"
+name = "sim_GetGBSpec"
 moved_from = "src/Develop/DieGildeAddOn/auxillary/plant_pairs.c"
 
 ["SERVER.0x100151b0".verification]
@@ -1282329,12 +1282329,12 @@ size = 83
 status = "EXACT"
 note = "Updates priority tracking for dynamic entity dispatch/update lists. Limits simultaneous update weight using GetStatPair constraints."
 analysis = "Updates priority tracking for dynamic entity dispatch/update lists. Limits simultaneous update weight using GetStatPair constraints."
-updated_by = "verify"
-updated_at = "2026-12-23T17:02:37+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-symbol = "_sim_PriorityUpdate"
+symbol = "_sim_SetResidence"
 kind = "FUNCTION"
-name = "sim_PriorityUpdate"
+name = "sim_SetResidence"
 
 ["SERVER.0x10015400".verification]
 source_hash = "e4f07c31ab90203783d9087bcebe8df30c2202c8462cfc87b668604577d8be99"
@@ -1389636,12 +1389636,12 @@ updated_by = "verify"
 ["SERVERDE.0x10013c30"]
 size = 41
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T17:03:52+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-name = "gm_GetBuildingSlotLimits"
+name = "sim_GetGBSpec"
 kind = "FUNCTION"
-symbol = "_gm_GetBuildingSlotLimits"
+symbol = "_sim_GetGBSpec"
 moved_from = "src/Develop/DieGildeAddOn/auxillary/plant_pairs.c"
 
 ["SERVERDE.0x10013c30".verification]
@@ -1389747,12 +1389747,12 @@ measured_at = "2026-12-27T14:01:02+00:00"
 ["SERVERDE.0x10013e80"]
 size = 83
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T17:03:52+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:28:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-name = "sim_PriorityUpdate"
+name = "sim_SetResidence"
 kind = "FUNCTION"
-symbol = "_sim_PriorityUpdate"
+symbol = "_sim_SetResidence"
 
 ["SERVERDE.0x10013e80".verification]
 source_hash = "e4f07c31ab90203783d9087bcebe8df30c2202c8462cfc87b668604577d8be99"
@@ -1398692,14 +1398692,6 @@ evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+ed
 source_hash = "ce708dd76d50425fde19defcfef8d3096dd296edaa70a8aa5caa87dd8304185b"
 evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4340ed, 0x43419a, 0x434972, 0x4349d0, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
-[source.definitions."src/Develop/DieGildeAddOn/game/sim.c".gm_DispatchDisasterCommand.GOLD]
-source_hash = "662bdd29497a44ba23f8d9f357c78ae2d7fc99e502eb5d1eb93b8c750294b1a5"
-evidence = "Inference: very likely original inline assembly at the reviewed native GOLD core sites 0x4f9779. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md. The later formatting change leaves the reviewed instruction block intact."
-
-[source.definitions."src/Develop/DieGildeAddOn/game/sim.c".gm_DispatchDisasterCommand.GOLDDE]
-source_hash = "662bdd29497a44ba23f8d9f357c78ae2d7fc99e502eb5d1eb93b8c750294b1a5"
-evidence = "The German GildeGold.exe body at 0x004f9710 equals Gold 0x004f9710 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX copy core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x4f9779. The reviewed GOLD evidence for this definition applies."
-
 [source.definitions."src/Develop/DieGildeAddOn/game/sim.c".gm_InitDisasterState.GOLD]
 source_hash = "b5f9b257c811090890c7c533dffd3a3997ba882b573431d3269c85901b3d34e4"
 evidence = "Inference: very likely original inline assembly at the reviewed native GOLD core sites 0x4f91b1. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md. The later formatting change leaves the reviewed instruction block intact."
@@ -1398723,6 +1398715,14 @@ evidence = "Original fixed-EBX inline copy core at GOLDDE native 0x004f96c1..0x0
 [source.definitions."src/Develop/DieGildeAddOn/game/sim.c".gm_UpdateDisasterState.GOLDDETL]
 source_hash = "504d7f1f5841248aa8fdf5ac4de21299389bbc437a901db8b818f26962770f5c"
 evidence = "Original fixed-EBX inline copy core at GOLDDETL native 0x004e7891..0x004e78b2: the C locals copyInfo[1], copyInfo[0] and copyInfo[2] are homed to [ebp-0x6c], [ebp-0x70] and [ebp-0x68] and reloaded into EDI, ESI and EBX, then LEA ECX,[EDI+EDI*2]; AND ECX,3; SUB EBX,ECX; JLE and REP MOVSB/MOVSD/MOVSB, the block-copy prelude of docs/handwritten-asm.md. No MSVC 6 memcpy spelling emits this sequence. Rechecked 2026-12-22 after rebrew-sr sweep round 7 statement edits in this file: no __asm instruction changed."
+
+[source.definitions."src/Develop/DieGildeAddOn/game/sim.c".sim_ExSimDesaster.GOLD]
+source_hash = "662bdd29497a44ba23f8d9f357c78ae2d7fc99e502eb5d1eb93b8c750294b1a5"
+evidence = "Inference: very likely original inline assembly at the reviewed native GOLD core sites 0x4f9779. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md. The later formatting change leaves the reviewed instruction block intact."
+
+[source.definitions."src/Develop/DieGildeAddOn/game/sim.c".sim_ExSimDesaster.GOLDDE]
+source_hash = "662bdd29497a44ba23f8d9f357c78ae2d7fc99e502eb5d1eb93b8c750294b1a5"
+evidence = "The German GildeGold.exe body at 0x004f9710 equals Gold 0x004f9710 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX copy core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x4f9779. The reviewed GOLD evidence for this definition applies."
 
 [source.definitions."src/Develop/Units/d2.v1/d2_tutorial_ch1_2.c".d2_CreateTutorialChapter1.GOLDTL]
 source_hash = "0e39b1a6207aee0dd4f7b991eaac37ab3dbc0d76a5e8c3cb2075ac8c4d2e9676"

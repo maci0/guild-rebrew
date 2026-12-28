@@ -87,7 +87,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Round running | round-end |  | Per round reset | The round is over; the reset loop walks all 768 character slots. |  | `gm_UpdateBuildingGridStats` `srv_FormatStatEntity` `he_UpdateAtRoundsEnd` | `gm_RunRoundUpdate:17` |
+| 0 | Round running | round-end |  | Per round reset | The round is over; the reset loop walks all 768 character slots. |  | `sim_UpdateTileStats` `srv_FormatStatEntity` `he_UpdateAtRoundsEnd` | `gm_RunRoundUpdate:17` |
 | 1 | Per round reset | automatic |  | Copy protection roll | Flagged events are dispatched and the disc check decides how to go on. |  |  | `gm_RunRoundUpdate:30` |
 | 2 | Copy protection roll | automatic | `!multiplayer && disc_roll > 6 && !disc_ok` | Insert disc prompt | The disc is missing, so the player is asked to insert it. |  | `CheckGameDisc` `io_sprintf` `sv_MessageBox` | `gm_RunRoundUpdate:32` |
 | 3 | Copy protection roll | automatic |  | Pending cutscenes and round form | No check this round, or the disc is present. In a network game the machines wait for each other first (sync 0x24087). The round start form is shown only when the round forms may be shown. |  | `sv_WaitForNetworkSync` `cut_ResetEventSlots` `cut_RunPendingCutscenes` `gfx_Clear` `d2_SetBackdropResource` `he_TickEventDeals` `he_DeleteApEvents` `d2_LoadForm` `io_Text` `gm_PackGameTime` `d2_DestroyForm` | `gm_RunRoundUpdate:51` |
@@ -96,13 +96,13 @@ stateDiagram-v2
 | 6 | Insert disc prompt | box-closed |  | Insert disc prompt | Still no disc: wait one second and ask again. |  |  | `gm_RunRoundUpdate:43` |
 | 7 | Town prices and plants | automatic |  | Host or client? | A sample of the city figures is stored for the history charts. |  | `gm_PushCityHistorySample` | `gm_RunRoundUpdate:102` |
 | 8 | Pending cutscenes and round form | automatic |  | Town prices and plants | The year turns on the farms and in the markets. Fields of every farm (building type 0x1e) grow one stage, category 7 buildings get their field +0x69 cleared, and town prices follow the season. |  | `gm_StartFilteredEntitySearch` `init_AllocateGebaeudeSceneSlot` `d3_SelectUniverse` `d3_InflateUniverse` `plt_UpdatePlantStages` `d3_DeflateUniverse` `gm_FindNextFilteredEntity` `gm_UpdateAllTownSeasonPrices` | `gm_RunRoundUpdate:75` |
-| 9 | Building pass for every owner | automatic |  | Ageing and kinship | All owners are settled; now the characters themselves are updated. |  | `gm_UpdateActiveEntities` `gm_RefreshEntityChainStats` | `gm_RunRoundUpdate:117` |
-| 10 | Ageing and kinship | automatic |  | Advance round counters | The yearly statistics are closed after ageing is done. |  | `gm_AdvanceRoundCounters` | `gm_RunRoundUpdate:123` |
+| 9 | Building pass for every owner | automatic |  | Ageing and kinship | All owners are settled; now the characters themselves are updated. |  | `sim_UpdateHealth` `gm_RefreshEntityChainStats` | `gm_RunRoundUpdate:117` |
+| 10 | Ageing and kinship | automatic |  | Advance round counters | The yearly statistics are closed after ageing is done. |  | `sim_BillTaxes` | `gm_RunRoundUpdate:123` |
 | 11 | Advance round counters | automatic |  | Remaining yearly passes on the host | With the counters advanced, money, offices and titles are settled. |  | `gm_UpdateBuildingSubsidies` `gm_CollectAllTaxes` `amt_UpdateAllOffices` `he_RunDailyActionMaintenance` `gm_UpdateAllTitles` `ai_RollNpcActionFlags` `gm_UpdateEconomyStats` | `gm_RunRoundUpdate:124` |
 | 12 | Host or client? | automatic | `is_host` | Building pass for every owner | The host starts the yearly passes. Settled Straftaten (crimes) are pruned first. |  | `cm_PruneCompletedStraftaten` `gm_UpdateOwnerBuildings` | `gm_RunRoundUpdate:104` |
-| 13 | Host or client? | automatic |  | Advance round counters on a client | A client only advances its round counters (mode 2) and waits for the data of the host. |  | `gm_AdvanceRoundCounters` | `gm_RunRoundUpdate:161` |
+| 13 | Host or client? | automatic |  | Advance round counters on a client | A client only advances its round counters (mode 2) and waits for the data of the host. |  | `sim_BillTaxes` | `gm_RunRoundUpdate:161` |
 | 14 | Advance round counters on a client | automatic |  | Wrap up | The client has nothing more to compute. |  |  | `gm_RunRoundUpdate:161` |
-| 15 | Remaining yearly passes on the host | automatic |  | Disaster scheduler | After the economy pass the disaster scheduler gets its turn. |  | `gm_GetDisasterState` | `gm_RunRoundUpdate:142` |
+| 15 | Remaining yearly passes on the host | automatic |  | Disaster scheduler | After the economy pass the disaster scheduler gets its turn. |  | `sim_GetDesasterInfo` | `gm_RunRoundUpdate:142` |
 | 16 | Disaster scheduler | automatic |  | Immigrants and sync | Immigrants are spawned and the full character table is sent to the clients (copy mode 3 per slot, mode 4 as end marker). |  | `he_SupervisorEvolution` `cm_RequestCopyEntityData` `gm_ReplenishOfficeCandidates` | `gm_RunRoundUpdate:149` |
 | 17 | Immigrants and sync | automatic |  | Wrap up | The host has finished the yearly changes for buildings, people and offices, and everybody has the new state. The round is wrapped up. |  |  | `gm_RunRoundUpdate:158` |
 | 18 | Wrap up | automatic | `show_ui && game_won && !multiplayer` | End of game scroll | The single player game is over: the final scroll opens with the fanfare FanfarePositivHeldenhaftLang. |  | `sv_OpenScrollPerga` `d3snd_QueueSound` | `gm_RunRoundUpdate:175` |
@@ -137,10 +137,10 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `gm_RunRoundUpdate` | C source | EXACT | GOLDTL `0x00543080` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
 | `gm_UpdateOwnerBuildings` | native disassembly | EXACT | GOLDTL `0x005422c0` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
-| `gm_UpdateActiveEntities` | native disassembly | EXACT | GOLDTL `0x004ff0f0` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
+| `sim_UpdateHealth` | native disassembly | EXACT | GOLDTL `0x004ff0f0` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
 | `gm_UpdateEconomyStats` | C source | EXACT | GOLDTL `0x004fb390` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
 | `gm_UpdateBuildingSubsidies` | C source | EXACT | GOLDTL `0x004fcc20` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
-| `gm_UpdateBuildingGridStats` | C source | EXACT | GOLDTL `0x004fa750` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
+| `sim_UpdateTileStats` | C source | EXACT | GOLDTL `0x004fa750` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
 | `gm_UpdateAllTownSeasonPrices` | C source | EXACT | GOLDTL `0x005016c0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 
 ## Sub-machines
@@ -148,7 +148,7 @@ stateDiagram-v2
 - [City population drift](city-population.md): The shown city population moves toward a target. In the round update gm_UpdateEconomyStats sets the target from the occupancy statistics and sends target, population and slope to all clients (cm_ExUpdateCityEconomy, gm_UpdateCityEconomyStats); gm_StepCityPopulation moves the population along the slope during the day hours.
 - [Per round character flag reset](round-entity-flag-reset.md): At each round change gm_RunRoundUpdate masks two flag words of every character. The cleared bits are once per round latches: a privilege or action sets its bit when used and can be used again after the round change.
 - [Random disaster scheduler](disaster-scheduler.md): Once per round the host adds a random amount to a disaster meter. When the meter passes its threshold a city wide disaster action is started: Pest (plague, kind 0x59), Brand (fire, kind 0x4e) or a storm (kind 0x50). While that action runs the scheduler waits, then starts over.
-- [Round counters advance](round-counters-advance.md): gm_AdvanceRoundCounters runs inside the yearly round update. It shifts five statistic histories by one year, recomputes the tax slots of all 768 persons, applies the faith law and clears the per round counters of all 256 buildings.
+- [Round counters advance](round-counters-advance.md): sim_BillTaxes runs inside the yearly round update. It shifts five statistic histories by one year, recomputes the tax slots of all 768 persons, applies the faith law and clears the per round counters of all 256 buildings.
 - [Round pass over the buildings of one owner](owner-building-round-pass.md): Once per round the host runs gm_UpdateOwnerBuildings for every living character. It resets his buildings' counters, lets the buildings decay, hands ownerless ones to the city, pays the workers' wages, shifts their mood, sends unhappy workers into quitting or stealing, and finally empties the cash boxes into his purse.
 - [Yearly town price update](town-season-price-update.md): gm_UpdateTownSeasonPrices refreshes one town's goods table. It reads the town's size for the current date from a curve of yearly points, then moves basis stock, supply and price of all 85 goods, and on the host refreshes what is on offer.
 
@@ -156,7 +156,7 @@ stateDiagram-v2
 
 - Sleep(100) and cm_StepCommandQueue run between the host passes so queued commands reach the clients in order.
 - gm_UpdateOwnerBuildings runs for every character slot with a valid id and a nonzero alive byte. Its body was checked against native code; see owner-building-round-pass.
-- gm_UpdateActiveEntities (GoldTL 0x004ff0f0) was checked against native code: it turns newborn state 0x12 into 8 and ages active characters. See entity-kind-lifecycle.
+- sim_UpdateHealth (GoldTL 0x004ff0f0) was checked against native code: it turns newborn state 0x12 into 8 and ages active characters. See entity-kind-lifecycle.
 - gm_UpdateEconomyStats (GoldTL 0x004fb390) was checked against native code; see city-population.
 - gm_UpdateAllTownSeasonPrices calls gm_UpdateTownSeasonPrices per town; see town-season-price-update.
 - The Gold edition closes the final scroll on dialog button 0, GoldTL and GOLDDETL on button 2.

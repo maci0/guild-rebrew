@@ -95,7 +95,7 @@ stateDiagram-v2
 
 ## Notes
 
-- cut_CheckDeathCutscene returns 1 when gm_GetEntityHealth of the event's first entity is 0 or less, else 0 (cut_CheckDeathCutscene:3). It has no state of its own.
+- cut_CheckDeathCutscene returns 1 when sim_GetPlayerHealth of the event's first entity is 0 or less, else 0 (cut_CheckDeathCutscene:3). It has no state of its own.
 - The waits in the scene part pass no callback, so a right click only makes them return 1; the code then skips to the naming form instead of tearing down.
 - The name edit field gets limit argument 15 through d2_SetBildArgument, matching the 16 byte buffer.
 - When the frame loop ends or he_Event0x85Enabled is set before a name was confirmed, the name buffer holds an empty string if an empty name was tried before, otherwise uninitialised stack bytes, and that buffer is sent as the child's name (cut_PlayBirthCutscene:67-79).

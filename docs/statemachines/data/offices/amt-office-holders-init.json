@@ -180,7 +180,7 @@
         "amt_GetAmtProtByAmtType",
         "cm_RequestMoveCredits",
         "cm_RequestChangeAttribute",
-        "gm_SetEntityAge",
+        "sim_SetPlayersAge",
         "amt_RequestSetNewAmtstraeger",
         "cm_RequestChangeBits",
         "amt_GetAmtInstByType"

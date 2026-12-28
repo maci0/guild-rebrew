@@ -81,7 +81,7 @@ stateDiagram-v2
 | 4 | Meeting at dawn | step |  | Turn around early? | Back to back, each thinks about honour. |  | `cut_RunTurnRound` | `0x004e0afb` |
 | 5 | Turn around early? | chosen |  | Walking the paces | Both start walking. | `round = 0` | `ch_WalkToDummy` `ch_ActionCallback` | `0x004e0b12` |
 | 6 | Walking the paces | step |  | Choose an action | The paces are done. The finished flag is cleared here, so the first round is always asked for, even after a cheater's early shot. |  | `cut_RunTurnRound` | `0x004e0d04` |
-| 7 | Still standing? | automatic | `knockout` | Result | One man is down. | `loser = first_healthier ? 2 : 1` | `gm_GetEntityHealthRatio` | `0x004e0e62` |
+| 7 | Still standing? | automatic | `knockout` | Result | One man is down. | `loser = first_healthier ? 2 : 1` | `sim_GetPlayerHealthRatio` | `0x004e0e62` |
 | 8 | Still standing? | automatic | `round >= 3` | Result | Three rounds are over and both still stand. The duel ends without a loser. |  |  | `0x004e0ecc` |
 | 9 | Still standing? | automatic |  | Choose an action | Both still stand and the next round begins. |  | `cut_RunTurnRound` | `0x004e0d20` |
 | 10 | Choose an action | chosen |  | Actions play out | Both have chosen. | `round++` | `cut_RunDuelTurn` | `0x004e0d4e` |

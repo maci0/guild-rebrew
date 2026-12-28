@@ -23,7 +23,7 @@
       "init": 2,
       "min": 0,
       "max": 255,
-      "doc": "First limit from gm_GetBuildingSlotLimits for the building type."
+      "doc": "First limit from sim_GetGBSpec for the building type."
     },
     {
       "name": "counted",

@@ -399,7 +399,7 @@ void cm_SendCopyEntityData(void*);
 void cm_RequestCopyEntityData(int, int, int, int);
 void cm_RequestTransferCurrencyNoKill(int, int, int, int);
 int gm_AccumulateTyped2(char*);
-float gm_GetEntityHealth(char*);
+float sim_GetPlayerHealth(char*);
 void cm_AppendPacketFieldValue(int, int, int, char*);
 void cm_RequestChangeAttribute(void);
 int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
@@ -2684,7 +2684,7 @@ int hexc_KillPlayer(char* record, int index)
 	if (record != 0 && index < 8) {
 		p = gm_LookupEntityRecordById(*(int*) (record + index * 8 + 4));
 		if (p != 0) {
-			gm_ApplyEntityHealthDelta(((ENTITY_SLOT*) p)->entity_index.s16, -(gm_GetEntityHealth(p) + 1.0f));
+			gm_ApplyEntityHealthDelta(((ENTITY_SLOT*) p)->entity_index.s16, -(sim_GetPlayerHealth(p) + 1.0f));
 			return 1;
 		}
 	}

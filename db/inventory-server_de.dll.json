@@ -2807,7 +2807,7 @@
   {
     "va": 268516400,
     "size": 41,
-    "name": "fcn.10013c30"
+    "name": "sim_GetGBSpec"
   },
   {
     "va": 268516448,
@@ -2826,7 +2826,7 @@
   {
     "va": 268516992,
     "size": 83,
-    "name": "fcn.10013e80"
+    "name": "sim_SetResidence"
   },
   {
     "va": 268517088,

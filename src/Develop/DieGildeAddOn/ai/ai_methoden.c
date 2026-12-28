@@ -950,7 +950,7 @@ int am_PssblBildung(int unused, char* actorEntity, int mode, char* out1, char* o
 		memset(buf, 0, sizeof(buf));
 		buf[0] = 1;
 		used[i] = 1;
-		u.arr.count[i] = gm_GetCitySkillAverage(i);
+		u.arr.count[i] = sim_GetAverageTalent(i);
 		if (u.arr.count[i] == 0) {
 			u.arr.count[i] = 0xfc;
 		}
@@ -1172,7 +1172,7 @@ int am_PssblBildungBeruf(int unused, char* obj, int busy, int* action_request, i
 			indices.score = skills.stats.values[loop];
 		}
 		checks.eligible[loop] = 1;
-		u.arr.values[loop] = gm_GetCitySkillAverage(loop) & 0xff;
+		u.arr.values[loop] = sim_GetAverageTalent(loop) & 0xff;
 		if (u.arr.values[loop] == 0) {
 			u.arr.values[loop] = 0xfc;
 		}
@@ -1733,7 +1733,7 @@ int ai_StartAmtsbewerbung(int actorKind, char* actor, int busy, Msg* out1, Msg* 
 	if (*(unsigned char*) (actor + 0x168)) {
 		return 0;
 	}
-	if (gm_EstimateEntityDeathAge(actor) - *(unsigned short*) (actor + 0xa) < 3) {
+	if (sim_GetPlayersMaxAge(actor) - *(unsigned short*) (actor + 0xa) < 3) {
 		return 0;
 	}
 	selection_result = amt_SelectOfficeCandidates(actor, 2, selection.office_candidates);

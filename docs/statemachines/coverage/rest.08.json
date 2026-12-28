@@ -771,7 +771,7 @@
     "reason": "Thieves' guild pickpocket order: on button 2 collects up to six selected characters and sends action message kind 0x61 for the building, or shows a message when none is selected; refuses when the owner is blocked."
   },
   {
-    "functions": ["d2_ShowTaxStatistics"],
+    "functions": ["sim_ViewTaxes"],
     "verdict": "part-of",
     "machine": "ui-d2-rathaus-menu",
     "reason": "Town hall tax statistics: lists the 17 entries of gm_RoundTaxStatHistory with their round numbers and closes on right click."

@@ -575,7 +575,7 @@ int gm_RemoveLinkedNodeById(int*, int);
 char* sim_CreateCitizen(char, unsigned int, int, unsigned char, unsigned char, unsigned short*);
 ushort* sim_StartEntityQueryByType(uchar*);
 int* gm_GetEquippedCombatGear(int);
-int sim_PriorityUpdate(char*, char*);
+int sim_SetResidence(char*, char*);
 int ahm_ResetEntityState(char*);
 extern int gm_eval_SlotVoll(char*, int, int);
 int amt_ValidateCommand(char*);
@@ -659,7 +659,7 @@ int gm_CompareGameTime(pos14_7f4c00* first_time, pos14_7f4c00* second_time);
 #if !defined(REBREW_SERVER)
 void main_ExitToFrameHandler(int);
 int gm_FindAndReserveEntity(int a, int b, int c);
-void* gm_FindAvailableResidence(int a, int b);
+void* sim_LookForResidence(int a, int b);
 extern ENTITY_SLOT* gm_LookupEntityRecordIn32SlotTable(int id);
 extern int cm_PolledCommandCount;
 int cm_PollCommandQueue(void);
@@ -684,7 +684,7 @@ int init_EnsureObjektSceneContext(char*);
 int init_AllocateGebaeudeSceneSlot(char*);
 void d3_UpdateEntityTextureVariant(char*);
 void d3r_World(char*, char*, char*);
-char* init_SpawnBuildingCharacter(int, int, int, int, int);
+char* sim_CreateCharacter(int, int, int, int, int);
 int d3t_GetUniverseByPtr(int);
 char* ch_UseGate(char*, char*, char*, int, int, int);
 char* d3_FindObjectInSensitive(char*, int, int, char*);
@@ -726,7 +726,7 @@ void msg_DunkleEckeKauf(ENTITY_SLOT*, ENTITY_SLOT*, int, int);
 void gm_HandleAllianceCommand(int a, int b, int c, int d);
 void cut_SyncEntityTransform(ENTITY_SLOT*, float*, float*, int);
 void cut_CancelActorActions(void*);
-int gm_DispatchDisasterCommand(void*);
+int sim_ExSimDesaster(void*);
 int cm_ChkCutsceneReady();
 #endif
 void amt_ReleaseEntityOffices(int, int);
@@ -838,7 +838,7 @@ int plt_ExecutePlantSlotCommand();
 #endif
 __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 void gm_AssignBuildingOwner(char*, uint, uint);
-int gm_GetBuildingSlotLimits(int, int*);
+int sim_GetGBSpec(int, int*);
 void gm_AllocBuildingDefaults(uchar*);
 void gm_ObjectsAvailble(int);
 int amt_ApplyOfficeAssignment(char*);
@@ -5241,7 +5241,7 @@ int cm_RequestAssignWorker(int player, char assignment_flag, int role_id, int wo
 	if (worker_record != 0) {
 		buf_record->worker_id = *(int*) (worker_record + 4);
 		if (*(int*) (worker_record + 0x170) == 0) {
-			available_residence = gm_FindAvailableResidence(*(unsigned short*) worker_record, player);
+			available_residence = sim_LookForResidence(*(unsigned short*) worker_record, player);
 		}
 		else {
 			goto skip;
@@ -5249,7 +5249,7 @@ int cm_RequestAssignWorker(int player, char assignment_flag, int role_id, int wo
 	}
 	else {
 		buf_record->worker_id = -1;
-		available_residence = gm_FindAvailableResidence(0xffff, player);
+		available_residence = sim_LookForResidence(0xffff, player);
 	}
 	if (available_residence != 0) {
 		buf_record->residence_id = *(int*) (available_residence + 1);
@@ -10282,7 +10282,7 @@ int cm_ExAdvanceGameTick(char* packet, char* result)
 		if (gm_PopulationTickEnabled != 0) {
 			gm_StepCityPopulation();
 			if ((*(GAME_TIMESTAMP*) &gm_ClockTimestampNow).minute % 6 == 0) {
-				gm_CollectPopulationStats();
+				sim_UpdateSimStats();
 			}
 		}
 		if (ai_TickEnabled != 0) {
@@ -11567,8 +11567,7 @@ int cm_ExSpawnBuildingCharacter(char* params, char* out)
 {
 	char* result;
 
-	result =
-		init_SpawnBuildingCharacter(*(int*) (params + 0x10), *(int*) (params + 0x14), *(int*) (params + 0x18), 0, 0);
+	result = sim_CreateCharacter(*(int*) (params + 0x10), *(int*) (params + 0x14), *(int*) (params + 0x18), 0, 0);
 	if (result == 0) {
 		return 1;
 	}
@@ -12094,7 +12093,7 @@ int cm_ExAssignResidence(CM_ASSIGN_RESIDENCE_CMD* request, char* result)
 		return 1;
 	}
 	if (((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[new_building[0]].category == 1) {
-		gm_GetBuildingSlotLimits(new_building[0], (int*) &slot_limits);
+		sim_GetGBSpec(new_building[0], (int*) &slot_limits);
 		if (new_building[0x65] >= slot_limits.capacity) {
 			return 1;
 		}
@@ -12498,7 +12497,7 @@ int cm_ExSetWohnsitz(int cmd, char* result)
 
 	type_id = (uint) * (uchar*) building;
 	if (*(char*) (((char*) gm_QueryBaseRegistry.lpGebaeudePROT) + type_id * 0x24d) == '\x01') {
-		gm_GetBuildingSlotLimits(type_id, (int*) caps);
+		sim_GetGBSpec(type_id, (int*) caps);
 		if ((ushort) * (uchar*) ((int) building + 0x65) >= caps[0]) {
 			err_DoLog(
 				"D:\\Develop\\DieGildeAddOn\\command\\command.c",
@@ -12752,7 +12751,7 @@ int cm_ClientExEmployWorker(CM_EMPLOY_WORKER_CMD* cmd, char* result)
 		if (workplace_entity != (ushort*) 0) {
 			q = (char*) sim_StartEntityQueryByType((uchar*) workplace_entity);
 			if (q != 0 && *(int*) (q + 2) != -1) {
-				init_SpawnBuildingCharacter(
+				sim_CreateCharacter(
 					citizen_entity->entity_id.s32,
 					*(int*) ((char*) workplace_entity + 1),
 					*(int*) (q + 2),
@@ -12764,7 +12763,7 @@ int cm_ClientExEmployWorker(CM_EMPLOY_WORKER_CMD* cmd, char* result)
 		else {
 			q = gm_FindBuildingPrimarySlot(building_entity);
 			if (q != 0 && *(int*) (q + 2) != -1) {
-				init_SpawnBuildingCharacter(
+				sim_CreateCharacter(
 					citizen_entity->entity_id.s32,
 					*(int*) ((char*) building_entity + 1),
 					*(int*) (q + 2),
@@ -12792,7 +12791,7 @@ int cm_ClientExEmployWorker(CM_EMPLOY_WORKER_CMD* cmd, char* result)
 	}
 	citizen_entity->home_building.u16p = building_entity;
 	if (workplace_entity != (ushort*) 0) {
-		sim_PriorityUpdate((char*) citizen_entity, (char*) workplace_entity);
+		sim_SetResidence((char*) citizen_entity, (char*) workplace_entity);
 	}
 	*(int*) ((char*) citizen_entity + 0x174) = 0;
 	citizen_entity->f_1c8.u32 = citizen_entity->f_1c8.u32 & 0xffffdfff;
@@ -13152,7 +13151,7 @@ int cm_ExEmployWorker(int cmd, char* result)
 	}
 	*(ushort**) (citizen_entity + 0x16c) = building_entity;
 	if (workplace_entity != (ushort*) 0) {
-		sim_PriorityUpdate(citizen_entity, (char*) workplace_entity);
+		sim_SetResidence(citizen_entity, (char*) workplace_entity);
 	}
 	*(int*) (citizen_entity + 0x174) = 0;
 	*(uint*) (citizen_entity + 0x1c8) = *(uint*) (citizen_entity + 0x1c8) & 0xffffdfff;
@@ -13425,7 +13424,7 @@ int cm_ExAllocCharacter(unsigned char* request, char* response)
 		return 1;
 	}
 	if (*(int*) (request + 0x1b) != -1 && (r = (OBJECT_INSTANCE*) gm_FindRecordById(*(int*) (request + 0x1b))) != 0) {
-		init_SpawnBuildingCharacter(
+		sim_CreateCharacter(
 			(*&((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[id].entity_id),
 			e->entity_id.s32,
 			r->entity_id.s32,
@@ -13434,7 +13433,7 @@ int cm_ExAllocCharacter(unsigned char* request, char* response)
 		);
 	}
 	else {
-		init_SpawnBuildingCharacter(
+		sim_CreateCharacter(
 			(*&((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[id].entity_id),
 			e->entity_id.s32,
 			-1,
@@ -14234,7 +14233,7 @@ int cm_ExSimDesaster(void* command, char* result)
 		((CM_COMMAND_REPLY*) result)->subcode = 0;
 		((CM_COMMAND_REPLY*) result)->result = 0;
 	}
-	if (gm_DispatchDisasterCommand(((char*) command + 0x10)) == 0) {
+	if (sim_ExSimDesaster(((char*) command + 0x10)) == 0) {
 		return 1;
 	}
 	if (result != 0) {

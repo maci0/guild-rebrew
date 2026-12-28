@@ -281,7 +281,7 @@
         "loser = first_healthier ? 2 : 1"
       ],
       "calls": [
-        "gm_GetEntityHealthRatio"
+        "sim_GetPlayerHealthRatio"
       ],
       "src": "0x004e0e62",
       "doc": "One man is down."

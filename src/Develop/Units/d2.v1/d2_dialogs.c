@@ -1240,7 +1240,7 @@ typedef struct {
 HE_ACTION_RECORD* he_StartHandlungSearch(int, ...);
 HE_ACTION_RECORD* he_fn_Handlung(void);
 int CountMatchingStraftatEntries(int, unsigned short);
-float gm_GetEntityHealth(char*);
+float sim_GetPlayerHealth(char*);
 
 /* ADDRESS: GOLDDETL 0x005abff0 */
 /* ADDRESS: GOLDDE 0x005be1d0 */
@@ -1290,7 +1290,7 @@ int d2_BuildPersonStatusDesc(DLG_11_Sel* s)
 		}
 	}
 	if (s->x28 == 0) {
-		v = gm_GetEntityHealth(s->e);
+		v = sim_GetPlayerHealth(s->e);
 		if (v < 100.0f) {
 			s->x28 = 0x6d2;
 			return 1;
@@ -1746,7 +1746,7 @@ char* d2_RunOfficeListDialog(int officeKind, int arg1, int titleId, int fallback
 					}
 				}
 				if (!*(int*) (q + 0x28)) {
-					f = gm_GetEntityHealth(ent);
+					f = sim_GetPlayerHealth(ent);
 					if (f < 100.0f) {
 						*(int*) (q + 0x28) = 0x6d2;
 					}
@@ -3925,7 +3925,7 @@ void d2_RunAmtCandidatesDialog(int office)
 				}
 			check4:
 				if (!candidate->text4) {
-					health = gm_GetEntityHealth(candidateEntity);
+					health = sim_GetPlayerHealth(candidateEntity);
 					if (health < 100.0f) {
 						candidate->text4 = 0x6d2;
 					}
@@ -5565,10 +5565,10 @@ int gm_MatchesTargetFilter(unsigned short self, unsigned short candidate, unsign
 			!spiel_ActorSlots.gm_EntitySlotTable[off + 0x169]) {
 			goto ret0;
 		}
-		if ((flags & 0x200) && !gm_CheckEntityAgeLimit(cand)) {
+		if ((flags & 0x200) && !sim_NPCIsChild(cand)) {
 			goto ret0;
 		}
-		if ((*(unsigned int*) (pp + 4) & 0x400) && gm_CheckEntityAgeLimit(cand)) {
+		if ((*(unsigned int*) (pp + 4) & 0x400) && sim_NPCIsChild(cand)) {
 			goto ret0;
 		}
 		flags = *(unsigned int*) (p + 4);

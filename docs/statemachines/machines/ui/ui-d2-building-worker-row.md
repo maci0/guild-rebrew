@@ -51,8 +51,8 @@ stateDiagram-v2
 | 3 | Worker selected | update | `!worker_exists` | Row free | The worker died or was removed. All elements of the row are destroyed. | `enabled = 0`<br>`selected = 0` | `d2_DestroyElement` `d2_CloseWindow` | `0x0052991c` |
 | 4 | Worker listed | toggle-click | `enabled` | Worker selected | The player marks the worker. The worker's click sound plays. | `selected = 1` | `d3snd_PlayObjectClickSound` | `0x00529cdb` |
 | 5 | Worker selected | toggle-click |  | Worker listed | The player unmarks the worker. | `selected = 0` |  | `0x00529cc0` |
-| 6 | Worker listed | update |  | Worker listed | Health text, gear icons and the toggle's enabled state are refreshed. Workers who are away or busy cannot be toggled. | `enabled = at_work` | `d2_SetElementEnabled` `gm_GetEntityHealthRatio` `d2_GetEntityGearIcons` | `0x00529d36` |
-| 7 | Worker selected | update |  | Worker selected | The row is refreshed and the worker's portrait is counted in the display counter. | `enabled = at_work` | `d2_AddDisplayCounter` `d2_SetElementValue` `d2_SetElementEnabled` `gm_GetEntityHealthRatio` `d2_GetEntityGearIcons` | `0x00529d92` |
+| 6 | Worker listed | update |  | Worker listed | Health text, gear icons and the toggle's enabled state are refreshed. Workers who are away or busy cannot be toggled. | `enabled = at_work` | `d2_SetElementEnabled` `sim_GetPlayerHealthRatio` `d2_GetEntityGearIcons` | `0x00529d36` |
+| 7 | Worker selected | update |  | Worker selected | The row is refreshed and the worker's portrait is counted in the display counter. | `enabled = at_work` | `d2_AddDisplayCounter` `d2_SetElementValue` `d2_SetElementEnabled` `sim_GetPlayerHealthRatio` `d2_GetEntityGearIcons` | `0x00529d92` |
 | 8 | Worker selected | assign-click |  | Worker listed | Every selected worker is assigned to the building's action slot, then the whole selection is cleared. | `selected = 0` | `he_AssignActionSlot` `sv_ClearObjectSelection` | `0x0052a080` |
 
 ## Events

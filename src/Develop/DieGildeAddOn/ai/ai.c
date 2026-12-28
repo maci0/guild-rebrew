@@ -193,7 +193,7 @@ int cm_RequestAhmCommand(AHM_COMMAND_MSG* message);
 #endif
 int ahm_CountActiveSlots(char* entity);
 unsigned short* gm_ff_Objekt(int, int, ...);
-void init_SpawnBuildingCharacter(int, int, int, int, int);
+void sim_CreateCharacter(int, int, int, int, int);
 void ch_AssignHeadIcon(unsigned short*);
 
 #if !defined(REBREW_SERVER)

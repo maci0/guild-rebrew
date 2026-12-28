@@ -56,7 +56,7 @@
       "role": "input",
       "type": "int",
       "init": 20,
-      "doc": "gm_EstimateEntityDeathAge(actor) - age at +0xa."
+      "doc": "sim_GetPlayersMaxAge(actor) - age at +0xa."
     },
     {
       "name": "candidates",
@@ -289,7 +289,7 @@
       "to": "rejected",
       "guard": "years_left < 3",
       "calls": [
-        "gm_EstimateEntityDeathAge"
+        "sim_GetPlayersMaxAge"
       ],
       "returns": "0",
       "src": "ai_StartAmtsbewerbung:77",

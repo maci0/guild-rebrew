@@ -717,7 +717,7 @@ int d2_ShowServerBrowser(int a0);
 void d2_ShowSmapDiagnostics(void);
 void d2_ShowSoundOptions(void);
 void d2_ShowSpielerInfoDialog(void* raw_person, int read_only);
-void d2_ShowTaxStatistics(void);
+void sim_ViewTaxes(void);
 void d2_ShowTutorialInlineForm(void);
 int d2_ShowTutorialPage(void);
 void d2_ShowTutorialStepMessage(void);

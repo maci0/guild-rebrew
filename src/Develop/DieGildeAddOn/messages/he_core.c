@@ -273,7 +273,7 @@ int cm_RequestMoveCredits(int, int, char, int);
 void cm_RequestChangeAttribute();
 void cm_RequestChangeBits(int, int, int, int, int);
 void cm_RequestSysMessage(int, void*);
-void sim_PriorityUpdate(void*, int);
+void sim_SetResidence(void*, int);
 int gm_GetSeason(int);
 int gm_DebitCityTreasury(int);
 void d3_ApplySeasonTextureSet(int);
@@ -846,7 +846,7 @@ void he_RunProduktion(char* action)
 						}
 						arbeiter = gm_LookupEntityRecordById(*arbeiter_id);
 						if (arbeiter != 0) {
-							arbeitsleistung = gm_GetEntityHealthRatio(arbeiter);
+							arbeitsleistung = sim_GetPlayerHealthRatio(arbeiter);
 							if (arbeiter[0x165] == 27 || arbeiter[0x165] == 28) {
 								dauer = gm_GetEntitySkill(arbeiter, 1);
 								arbeitsleistung = (dauer + 0.5) * arbeitsleistung;
@@ -2774,7 +2774,7 @@ void gm_HandleHausbau(char* action_record)
 						.current_building_ptr = (char*) construction_building;
 				}
 			}
-			sim_PriorityUpdate(
+			sim_SetResidence(
 				(void*) ((int) &(
 					(ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable)
 				)[((BUILDING_RECORD*) construction_building)->slot_index.u16]),

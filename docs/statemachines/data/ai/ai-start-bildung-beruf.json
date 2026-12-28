@@ -276,7 +276,7 @@
       "to": "c-key",
       "calls": [
         "gm_RandomMod",
-        "gm_GetCitySkillAverage",
+        "sim_GetAverageTalent",
         "prv_EvalPriv",
         "gm_GetStatRecord",
         "he_StartHandlungSearch"

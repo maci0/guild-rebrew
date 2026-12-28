@@ -160,7 +160,7 @@
       "calls": [
         "d2_LoadForm",
         "gm_GetEntityRelation",
-        "gm_GetEntityHealthRatio",
+        "sim_GetPlayerHealthRatio",
         "d2_AddWindowValueGauge",
         "d2_AddElementToWindow"
       ],

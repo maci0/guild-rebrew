@@ -267,7 +267,7 @@
       "from": "c-home",
       "to": "c-talents",
       "calls": [
-        "gm_GetCitySkillAverage",
+        "sim_GetAverageTalent",
         "prv_EvalPriv",
         "he_StartHandlungSearch"
       ],
@@ -370,6 +370,6 @@
   "notes": [
     "Transitions were read from the GOLDTL decompile at 0x00495a80; am_PssblBildung agrees with it.",
     "The point pool is the actor's action points at +0x194.",
-    "The loop also computes talent / city average ratios (gm_GetCitySkillAverage, 0xfc when the average is 0). They are not used for the choice."
+    "The loop also computes talent / city average ratios (sim_GetAverageTalent, 0xfc when the average is 0). They are not used for the choice."
   ]
 }

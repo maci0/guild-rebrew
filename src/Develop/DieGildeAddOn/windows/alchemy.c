@@ -189,7 +189,7 @@ struct msg {
 	char pad6c[0x8c];
 };
 
-HEAD_SET* gm_FindOrAllocHeadSet(int, int);
+HEAD_SET* sim_GetCharacterInfoDirect(int, int);
 void* d2_LoadForm(int, int, void*);
 void d2_SetOverlayAnimation(int, int);
 void d2_SetForm(void*, int);
@@ -270,7 +270,7 @@ void d2_RunAlchemyDialog(char* building)
 	rec[0] = 0;
 	rec[1] = 0;
 	rec[2] = 0;
-	heads = gm_FindOrAllocHeadSet(0, 0x52);
+	heads = sim_GetCharacterInfoDirect(0, 0x52);
 	for (i = 0; i < 3; i++) {
 		r = ahm_GetDrawSlot(i);
 		if (((ALCHEMY_DRAW_SLOT*) r)->is_active != 0) {

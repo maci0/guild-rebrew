@@ -11415,7 +11415,7 @@ void he_RunHeilen(char* u)
 		}
 		x = gm_GetElapsedMinutes((pos14_7f4c00*) (u + 0x60), &gm_ClockTimestampNow) * 0.1f;
 		x *= 5.0f;
-		r = gm_GetEntityHealthRatio((char*) h) * 100.0;
+		r = sim_GetPlayerHealthRatio((char*) h) * 100.0;
 		if (*(unsigned int*) (u + 0xb0) > 0 && x + r < 100.0f) {
 			gm_ApplyEntityHealthDelta(h->entity_index.u16, x);
 			*(unsigned int*) (u + 0xb0) = (*(unsigned int*) (u + 0xb0) - x);

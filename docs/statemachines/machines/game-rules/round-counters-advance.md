@@ -4,7 +4,7 @@ Generated from [`data/game-rules/round-counters-advance.json`](../../data/game-r
 
 [Atlas](../../README.md) / [game-rules](README.md) / [All systems of the game](../app/game-systems.md) / [Game rules overview](game-rules-overview.md) / [Rounds, time and weather](map-game-rules-time.md) / [Round change update](round-update.md)
 
-gm_AdvanceRoundCounters runs inside the yearly round update. It shifts five statistic histories by one year, recomputes the tax slots of all 768 persons, applies the faith law and clears the per round counters of all 256 buildings.
+sim_BillTaxes runs inside the yearly round update. It shifts five statistic histories by one year, recomputes the tax slots of all 768 persons, applies the faith law and clears the per round counters of all 256 buildings.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/round-counters-advance)
 
@@ -49,19 +49,19 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | call |  | Shift histories | The yearly counter step starts. | `batch = 0` |  | `gm_AdvanceRoundCounters:13` |
-| 1 | Done | call |  | Shift histories | The counter step of the next round starts. | `batch = 0` |  | `gm_AdvanceRoundCounters:13` |
-| 2 | Shift histories | automatic |  | Recompute tax slots | The five yearly tax histories (GoldTL 0x0099f6a0 to 0x0099f7f0) are shifted and their newest entry zeroed. Then the taxes of all 768 entity slots are computed; whenever more than 64 commands are queued the queue is flushed. |  | `memcpy` `gm_CalcEntityTaxSlots` `cm_StepCommandQueue` | `gm_AdvanceRoundCounters:51` |
-| 3 | Recompute tax slots | automatic | `(flag & 1) != 0` | Faith law | With mask 1 of the flag set the faith law runs. The function also collects up to 8 owned buildings of category 7 with their prototype level, but nothing uses that list afterwards. |  | `gm_ApplyFaithLaw` `gm_StartFilteredEntitySearch` `gm_FindNextFilteredEntity` | `gm_AdvanceRoundCounters:64` |
-| 4 | Recompute tax slots | automatic |  | Reset building counters | Without mask 1 the faith law step is skipped. |  |  | `gm_AdvanceRoundCounters:86` |
-| 5 | Faith law | automatic |  | Reset building counters | The faith law pass is finished. |  |  | `gm_AdvanceRoundCounters:86` |
-| 6 | Reset building counters | automatic |  | Done | For all 256 buildings the crime takings counter at +0x4d is zeroed. Buildings of type 0x0b to 0x0d also get field +0x69 zeroed. |  |  | `gm_AdvanceRoundCounters:88` |
+| 0 | Idle | call |  | Shift histories | The yearly counter step starts. | `batch = 0` |  | `sim_BillTaxes:13` |
+| 1 | Done | call |  | Shift histories | The counter step of the next round starts. | `batch = 0` |  | `sim_BillTaxes:13` |
+| 2 | Shift histories | automatic |  | Recompute tax slots | The five yearly tax histories (GoldTL 0x0099f6a0 to 0x0099f7f0) are shifted and their newest entry zeroed. Then the taxes of all 768 entity slots are computed; whenever more than 64 commands are queued the queue is flushed. |  | `memcpy` `sim_BillPlayerTaxes` `cm_StepCommandQueue` | `sim_BillTaxes:51` |
+| 3 | Recompute tax slots | automatic | `(flag & 1) != 0` | Faith law | With mask 1 of the flag set the faith law runs. The function also collects up to 8 owned buildings of category 7 with their prototype level, but nothing uses that list afterwards. |  | `sim_Religion` `gm_StartFilteredEntitySearch` `gm_FindNextFilteredEntity` | `sim_BillTaxes:64` |
+| 4 | Recompute tax slots | automatic |  | Reset building counters | Without mask 1 the faith law step is skipped. |  |  | `sim_BillTaxes:86` |
+| 5 | Faith law | automatic |  | Reset building counters | The faith law pass is finished. |  |  | `sim_BillTaxes:86` |
+| 6 | Reset building counters | automatic |  | Done | For all 256 buildings the crime takings counter at +0x4d is zeroed. Buildings of type 0x0b to 0x0d also get field +0x69 zeroed. |  |  | `sim_BillTaxes:88` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `call` | gm_AdvanceRoundCounters(flag) | The round update reaches its counter step. |
+| `call` | sim_BillTaxes(flag) | The round update reaches its counter step. |
 
 ## Variables
 
@@ -74,13 +74,13 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_AdvanceRoundCounters` | C source | EXACT | GOLDTL `0x004fd280` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
+| `sim_BillTaxes` | C source | EXACT | GOLDTL `0x004fd280` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
 
 ## Sub-machines
 
-- [Faith law tick](faith-law-tick.md): gm_ApplyFaithLaw enforces law 2, the law on religion, every fourth game year. With a state religion every adult townsman of the wrong faith is reported for a crime. With free choice of faith, townspeople of low piety switch faith at random.
+- [Faith law tick](faith-law-tick.md): sim_Religion enforces law 2, the law on religion, every fourth game year. With a state religion every adult townsman of the wrong faith is reported for a crime. With free choice of faith, townspeople of low piety switch faith at random.
 
 ## Notes
 
-- The five history arrays (GoldTL 0x0099f6a0, 0x0099f6e4, 0x0099f728, 0x0099f76c, 0x0099f7b0; the C names g_91b580 and so on are placeholders) hold 17 yearly tax totals each, the newest at the end. During the year the tax functions add to the newest entry when bit 2 of their flag is set: law 9 gm_CollectCityTaxOffers (0x004fc6ea), law 0x0a gm_ApplySteuerLaw0aToSlots (0x004fc7ea), law 0x0d gm_CalcLaw0x0dTaxSlot (0x004fc92d), law 0x0c gm_CalcLaw0x0cTaxSlot (0x004fca51), law 0x0b gm_ApplyLaw0x0bTaxSlot (0x004fcb3d). d2_ShowTaxStatistics (0x004fc490) lists the first array by round, and ls_SaveCityStatsAndCrimeGrid and ls_LoadStatsAndCrimeGrid store them. Building field +0x4d sums the money taken by crimes and fights credited to that building: ransom (he_RunLoesegeld:100), robbery (he_RunAngriff:157), burglary (he_RunEinbruch:380), pickpocketing (he_RunTaschendieb:239) and combat loot (d2_ShowCombatEndCutscene:222,426,552).
-- The building scan at gm_AdvanceRoundCounters:67-83 fills two local arrays that are never read.
+- The five history arrays (GoldTL 0x0099f6a0, 0x0099f6e4, 0x0099f728, 0x0099f76c, 0x0099f7b0; the C names g_91b580 and so on are placeholders) hold 17 yearly tax totals each, the newest at the end. During the year the tax functions add to the newest entry when bit 2 of their flag is set: law 9 sim_BillTax (0x004fc6ea), law 0x0a sim_BillGildenSteuer (0x004fc7ea), law 0x0d sim_BillErbschaftSteuer (0x004fc92d), law 0x0c sim_BillZoll (0x004fca51), law 0x0b sim_BillKirchenzehnt (0x004fcb3d). sim_ViewTaxes (0x004fc490) lists the first array by round, and ls_SaveCityStatsAndCrimeGrid and ls_LoadStatsAndCrimeGrid store them. Building field +0x4d sums the money taken by crimes and fights credited to that building: ransom (he_RunLoesegeld:100), robbery (he_RunAngriff:157), burglary (he_RunEinbruch:380), pickpocketing (he_RunTaschendieb:239) and combat loot (d2_ShowCombatEndCutscene:222,426,552).
+- The building scan at sim_BillTaxes:67-83 fills two local arrays that are never read.

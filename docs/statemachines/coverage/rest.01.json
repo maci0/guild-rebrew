@@ -1,8 +1,8 @@
 [
   {
-    "functions": ["gm_GetBuildingSlotLimits"],
+    "functions": ["sim_GetGBSpec"],
     "verdict": "lookup",
-    "reason": "gm_GetBuildingSlotLimits copies entry `index` of the 0x58-pair table plt_PairTable to the caller and returns 0 for an index of 0x58 or more."
+    "reason": "sim_GetGBSpec copies entry `index` of the 0x58-pair table plt_PairTable to the caller and returns 0 for an index of 0x58 or more."
   },
   {
     "functions": ["cm_ChkOfficeCandidateGold"],

@@ -49,7 +49,7 @@
     "machine": "historical-entry-cursor"
   },
   {
-    "functions": ["gm_AdvanceRoundCounters"],
+    "functions": ["sim_BillTaxes"],
     "verdict": "machine",
     "machine": "round-counters-advance"
   },
@@ -65,7 +65,7 @@
     "machine": "title-rank-advance"
   },
   {
-    "functions": ["gm_ApplyFaithLaw"],
+    "functions": ["sim_Religion"],
     "verdict": "machine",
     "machine": "faith-law-tick"
   },

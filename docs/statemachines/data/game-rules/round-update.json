@@ -20,7 +20,7 @@
       "basis": "native"
     },
     {
-      "function": "gm_UpdateActiveEntities",
+      "function": "sim_UpdateHealth",
       "module": "GOLDTL",
       "va": "0x004ff0f0",
       "basis": "native"
@@ -38,7 +38,7 @@
       "basis": "source"
     },
     {
-      "function": "gm_UpdateBuildingGridStats",
+      "function": "sim_UpdateTileStats",
       "module": "GOLDTL",
       "va": "0x004fa750",
       "basis": "source"
@@ -239,7 +239,7 @@
       "to": "reset",
       "event": "round-end",
       "calls": [
-        "gm_UpdateBuildingGridStats",
+        "sim_UpdateTileStats",
         "srv_FormatStatEntity",
         "he_UpdateAtRoundsEnd"
       ],
@@ -341,7 +341,7 @@
       "from": "owner-pass",
       "to": "people-pass",
       "calls": [
-        "gm_UpdateActiveEntities",
+        "sim_UpdateHealth",
         "gm_RefreshEntityChainStats"
       ],
       "doc": "All owners are settled; now the characters themselves are updated.",
@@ -351,7 +351,7 @@
       "from": "people-pass",
       "to": "counters",
       "calls": [
-        "gm_AdvanceRoundCounters"
+        "sim_BillTaxes"
       ],
       "doc": "The yearly statistics are closed after ageing is done.",
       "src": "gm_RunRoundUpdate:123"
@@ -386,7 +386,7 @@
       "from": "host-check",
       "to": "client-counters",
       "calls": [
-        "gm_AdvanceRoundCounters"
+        "sim_BillTaxes"
       ],
       "doc": "A client only advances its round counters (mode 2) and waits for the data of the host.",
       "src": "gm_RunRoundUpdate:161"
@@ -401,7 +401,7 @@
       "from": "host-passes",
       "to": "disaster",
       "calls": [
-        "gm_GetDisasterState"
+        "sim_GetDesasterInfo"
       ],
       "doc": "After the economy pass the disaster scheduler gets its turn.",
       "src": "gm_RunRoundUpdate:142"
@@ -463,7 +463,7 @@
   "notes": [
     "Sleep(100) and cm_StepCommandQueue run between the host passes so queued commands reach the clients in order.",
     "gm_UpdateOwnerBuildings runs for every character slot with a valid id and a nonzero alive byte. Its body was checked against native code; see owner-building-round-pass.",
-    "gm_UpdateActiveEntities (GoldTL 0x004ff0f0) was checked against native code: it turns newborn state 0x12 into 8 and ages active characters. See entity-kind-lifecycle.",
+    "sim_UpdateHealth (GoldTL 0x004ff0f0) was checked against native code: it turns newborn state 0x12 into 8 and ages active characters. See entity-kind-lifecycle.",
     "gm_UpdateEconomyStats (GoldTL 0x004fb390) was checked against native code; see city-population.",
     "gm_UpdateAllTownSeasonPrices calls gm_UpdateTownSeasonPrices per town; see town-season-price-update.",
     "The Gold edition closes the final scroll on dialog button 0, GoldTL and GOLDDETL on button 2.",

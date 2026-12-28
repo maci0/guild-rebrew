@@ -119,7 +119,7 @@ stateDiagram-v2
 
 ## Sub-machines
 
-- [Office list row status icons](ui-d2-office-list-dialog-row-status.md): For each listed person the rebuild picks the fourth status icon (row field +0x28, drawn in the lower right corner of the portrait tile): icon 0x6cb when the local player has a running action 0x45, HE_ERPRESSUNG (blackmail), against the person, otherwise one of four icons by gm_GetEntityHealth thresholds.
+- [Office list row status icons](ui-d2-office-list-dialog-row-status.md): For each listed person the rebuild picks the fourth status icon (row field +0x28, drawn in the lower right corner of the portrait tile): icon 0x6cb when the local player has a running action 0x45, HE_ERPRESSUNG (blackmail), against the person, otherwise one of four icons by sim_GetPlayerHealth thresholds.
 
 ## Notes
 

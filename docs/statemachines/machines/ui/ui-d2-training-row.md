@@ -41,7 +41,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | 0 Free | refresh | `listed` | Row shown | Created in the second loop, after the row count for this call was taken. | `rows = 0` | `d2_SetForm` `d2_AddElementToWindow` `d2_CreateChildWindow` `d2_SetElementFont` `io_Text` `gm_MapEntityToCategorySlot` | `d2_UpdateTrainingRows:119` |
 | 1 | Row shown | refresh | `!listed` | 0 Free | Portrait, row element and window are destroyed. The row was already counted for this call. | `rows = 1` | `d2_DestroyElement` | `d2_UpdateTrainingRows:29` |
-| 2 | Row shown | refresh |  | Row shown | Refresh the name, health and bars and sync the item buttons. | `rows = 1` | `io_Text` `d2_DrawSegmentedBar` `gm_ff_Objekt` `gm_GetEntityHealthRatio` `d2_DestroyElement` `d2_SetForm` `d2_AddWindowField` `d2_GetControlValue` `d2_SetElementValue` `gm_fn_Objekt` `d2_AddDisplayCounter` | `d2_UpdateTrainingRows:59` |
+| 2 | Row shown | refresh |  | Row shown | Refresh the name, health and bars and sync the item buttons. | `rows = 1` | `io_Text` `d2_DrawSegmentedBar` `gm_ff_Objekt` `sim_GetPlayerHealthRatio` `d2_DestroyElement` `d2_SetForm` `d2_AddWindowField` `d2_GetControlValue` `d2_SetElementValue` `gm_fn_Objekt` `d2_AddDisplayCounter` | `d2_UpdateTrainingRows:59` |
 | 3 | Row shown | reset |  | 0 Free | All rows are cleared without destroying elements. | `rows = 0` |  | `d2_ResetTrainingRows:9` |
 | 4 | 0 Free | refresh |  | 0 Free | A free row is skipped by the refresh. | `rows = 0` |  | `d2_UpdateTrainingRows:18` |
 

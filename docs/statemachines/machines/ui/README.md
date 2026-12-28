@@ -4,7 +4,7 @@ Generated. Do not edit.
 
 [Atlas](../../README.md) · [Coverage](../../coverage.md)
 
-441 machines, 2235 states, 4525 transitions. 1131 of 1131 functions ruled on.
+441 machines, 2235 states, 4525 transitions. 1130 of 1130 functions ruled on.
 
 ## Hierarchy
 
@@ -692,7 +692,7 @@ Generated. Do not edit.
 | [Office dismissal dialog](ui-d2-office-dismissal-dialog.md) | sequence | 3 | 3 | 6 | source | Modal confirmation for dismissing an office holder. Accept sends office action 1 with the target id (target+4), closes with code 3 and makes the function return 1. Cancel or a right click closes with code 1 and returns 0. |
 | [Office feud dialog](ui-d2-office-feud-dialog.md) | sequence | 3 | 3 | 6 | source | Modal confirmation for winning the favour of an office group (Amt). The function name says feud, but the action it sends raises the relation between the player and the holders of the group. Accept sends office action 4 with the argument and closes with code 2. Cancel or a right click closes with code 1. |
 | [Office list dialog](ui-d2-office-list-dialog.md) | sequence | 3 | 6 | 20 | native | Modal person picker for an office kind (Amt). Each rebuild collects up to 8 rows for the office kind, computes four status texts per person and draws the grid. The loop has a list mode and a detail mode (sel) that is active while the input flag at 0x14ce8e8 is held on a row. A left click on a row returns the person, or runs the caller's callback when one was passed. |
-| [Office list row status icons](ui-d2-office-list-dialog-row-status.md) | dispatcher | 4 | 7 | 6 | native | For each listed person the rebuild picks the fourth status icon (row field +0x28, drawn in the lower right corner of the portrait tile): icon 0x6cb when the local player has a running action 0x45, HE_ERPRESSUNG (blackmail), against the person, otherwise one of four icons by gm_GetEntityHealth thresholds. |
+| [Office list row status icons](ui-d2-office-list-dialog-row-status.md) | dispatcher | 4 | 7 | 6 | native | For each listed person the rebuild picks the fourth status icon (row field +0x28, drawn in the lower right corner of the portrait tile): icon 0x6cb when the local player has a running action 0x45, HE_ERPRESSUNG (blackmail), against the person, otherwise one of four icons by sim_GetPlayerHealth thresholds. |
 | [Office overview target picker](ui-d2-target-picker.md) | sequence | 3 | 6 | 9 | source | Modal overview of nine office buildings (form special\amt1) for picking a person as the target of an action. A picture button opens that building's office list, the text button the tabbed list of all persons. The picker closes once a sub dialog returned a target, unless a callback or query flag 4 keeps it open. |
 | [Office, title and council screens](map-ui-office.md) | dispatcher | 2 | 5 | 8 | native | Office, title and council screens: the 4 machines of this part of the game and what activates them. The player uses an office or takes part in a session, and the matching machine takes over. |
 | [Options menu fade transition](ui-d2-town-view-fade.md) | sequence | 3 | 5 | 5 | source | Screen transition between the 3D world HUD and the in-game options menu (called only by d2_RunPauseOptionsMenu and d2_ShowGameOptions). Each direction creates a full screen BLACK overlay sprite, runs frames until its fade is done (flag 4), swaps the screen content, then starts the opposite fade. |

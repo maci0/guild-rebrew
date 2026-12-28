@@ -121,7 +121,7 @@ int gm_GetStorageSlotCapacity(void* pkt, int item_id);
 WEAPON_SPEC* gm_LookupWeaponSpec(int);
 #endif
 void* gm_fn_Objekt(void);
-int gm_PosToStatsGrid(int, int*, int*);
+int sim_Supermap2Tile(int, int*, int*);
 void* gm_ff_Objekt(int container_id, int arg_count, ...);
 #if !defined(REBREW_GOLDDETL)
 int gm_QueryEntitySum(int, char);
@@ -1984,7 +1984,7 @@ void ai_CalcMeisterWache(Master47de* master)
 		building = gm_StartFilteredEntitySearch(1, 6);
 		while (building != 0) {
 			if (*(int*) (building + 0x61) != 0 &&
-				gm_PosToStatsGrid(*(int*) (building + 0x61) + 0x4c, &coord_y, &coord_x) != 0 &&
+				sim_Supermap2Tile(*(int*) (building + 0x61) + 0x4c, &coord_y, &coord_x) != 0 &&
 				quarter == (char*) &sim_Globals.gm_CrimeGrid[coord_y][coord_x]) {
 				if (target == 0) {
 					target = building;
@@ -2104,7 +2104,7 @@ void ai_CalcMeisterWache(Master47de* master)
 		building = gm_StartFilteredEntitySearch(1, 6);
 		while (building != 0) {
 			if (*(int*) (building + 0x61) != 0 &&
-				gm_PosToStatsGrid(*(int*) (building + 0x61) + 0x4c, &coord_y, &coord_x) != 0 &&
+				sim_Supermap2Tile(*(int*) (building + 0x61) + 0x4c, &coord_y, &coord_x) != 0 &&
 				quarter == (char*) ((coord_y * 8 + coord_x) * 0x18 +
 									((int) ((CRIME_GRID_CELL(*)[8])(&sim_Globals.gm_CrimeGrid))))) {
 				if (target == 0) {
@@ -2355,7 +2355,7 @@ int ai_CalcAngriff(ENTITY_SLOT* attackerRec, int free_hits)
 			if (he_HasNoActiveAction0x62(p) == 0) {
 				continue;
 			}
-			if (*(int*) (p + 0x61) != 0 && gm_PosToStatsGrid(*(int*) (p + 0x61) + 0x4c, &a, &b) != 0) {
+			if (*(int*) (p + 0x61) != 0 && sim_Supermap2Tile(*(int*) (p + 0x61) + 0x4c, &a, &b) != 0) {
 				r = (b + a * 8) * 0x18;
 				w = 1.0f -
 					((float) *(unsigned short*) ((char*) &((CRIME_GRID_CELL(*)[8])(&sim_Globals.gm_CrimeGrid))[0] + r) *
@@ -2745,7 +2745,7 @@ void ai_CalcMeisterDiebe(ENTITY_SLOT* meister)
 							!gm_CheckEntityType(gebaeude) && prototyp->category != 0x21 &&
 							he_HasNoActiveAction0x62(gebaeude)) {
 							if (gebaeude->scene_object.p &&
-								gm_PosToStatsGrid(gebaeude->scene_object.s32 + 0x4c, &zentrum_x, &zentrum_y)) {
+								sim_Supermap2Tile(gebaeude->scene_object.s32 + 0x4c, &zentrum_x, &zentrum_y)) {
 								faktor =
 									1.0f - ((unsigned short) ((CRIME_GRID_CELL*)
 																  sim_Globals.gm_CrimeGrid)[zentrum_y + zentrum_x * 8]
@@ -2945,7 +2945,7 @@ void ai_CalcMeisterDiebe(ENTITY_SLOT* meister)
 							 HOME->slot_index.u16) &&
 						ENTITIES[gebaeude->slot_index.u16].entity_state.u8 <= 7) {
 						if (gebaeude->scene_object.p &&
-							gm_PosToStatsGrid(gebaeude->scene_object.s32 + 0x4c, &zentrum_x, &zentrum_y)) {
+							sim_Supermap2Tile(gebaeude->scene_object.s32 + 0x4c, &zentrum_x, &zentrum_y)) {
 							faktor = 1.0f - ((unsigned short) ((CRIME_GRID_CELL(*)[8])(
 												 &sim_Globals.gm_CrimeGrid
 											 ))[zentrum_x][zentrum_y]
@@ -3294,7 +3294,7 @@ void ai_CalcMeisterRaeuber(Master47de* master)
 				if (*(unsigned char*) prot == 0x21) {
 					continue;
 				}
-				if (*(int*) (p + 0x61) != 0 && gm_PosToStatsGrid(*(int*) (p + 0x61) + 0x4c, &coord_y, &coord_x) != 0) {
+				if (*(int*) (p + 0x61) != 0 && sim_Supermap2Tile(*(int*) (p + 0x61) + 0x4c, &coord_y, &coord_x) != 0) {
 					r = (coord_y * 8 + coord_x) * 0x18;
 					weight = 1.0f - ((float) (*(unsigned short*) ((char*) ai_CRIME_GRID_BASE + r)) * 0.125f +
 									 (float) (*(unsigned short*) ((char*) ai_CRIME_GRID_BASE + r + 2))) /

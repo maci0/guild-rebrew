@@ -103,7 +103,7 @@
       "calls": [
         "cm_RequestCopyEntityData",
         "gm_LookupEntityRecordById",
-        "gm_GetEntityHealthRatio",
+        "sim_GetPlayerHealthRatio",
         "gm_GetEntitySkill",
         "ahm_CalcRecipeProductivityBonus",
         "gm_HasActiveSpecialObject",
@@ -127,7 +127,7 @@
       "calls": [
         "cm_RequestCopyEntityData",
         "gm_LookupEntityRecordById",
-        "gm_GetEntityHealthRatio",
+        "sim_GetPlayerHealthRatio",
         "gm_GetEntitySkill",
         "ahm_CalcRecipeProductivityBonus",
         "gm_HasActiveSpecialObject",

@@ -367,7 +367,7 @@
     "reason": "Empty function; native GOLDTL 0x005758f0 is a single ret."
   },
   {
-    "functions": ["gm_PosToStatsGrid"],
+    "functions": ["sim_Supermap2Tile"],
     "verdict": "stateless",
     "reason": "Maps a world position to an 8 by 8 statistics grid cell through the path grid."
   },
@@ -516,7 +516,7 @@
     "reason": "Event handler that, unless object 0x290 protects the victim, destroys one of the victim's trade shipments, restamps its action and reports the lost value."
   },
   {
-    "functions": ["gm_SelectEntityHeadSet"],
+    "functions": ["sim_GetCharacterInfo"],
     "verdict": "machine",
     "machine": "gm-portrait-scratch-ring",
     "reason": "Picks a character's head set from the child, spy, office, worker or default tables, or fills the next of eight scratch head sets for a custom portrait by advancing the ring cursor at 0x773d60."
@@ -544,7 +544,7 @@
     "reason": "Empty function; native GOLDTL 0x005c80c0 is a single ret."
   },
   {
-    "functions": ["gm_SetEntityAge"],
+    "functions": ["sim_SetPlayersAge"],
     "verdict": "stateless",
     "reason": "Data setter used by amt_InitOfficeHolders: writes a new age to +10 and rescales the health float at +0x1c for the added years."
   },

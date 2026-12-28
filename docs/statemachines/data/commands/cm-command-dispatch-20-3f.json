@@ -192,7 +192,7 @@
       "id": "c34",
       "label": "0x34 cm_ExSpawnBuildingCharacter",
       "value": "0x34",
-      "doc": "Creates the 3D character of a person in a building (init_SpawnBuildingCharacter); a person that already has a character is refused. Client handler: cm_ExSpawnBuildingCharacter. Server handler: cm_ChainNoop."
+      "doc": "Creates the 3D character of a person in a building (sim_CreateCharacter); a person that already has a character is refused. Client handler: cm_ExSpawnBuildingCharacter. Server handler: cm_ChainNoop."
     },
     {
       "id": "c35",

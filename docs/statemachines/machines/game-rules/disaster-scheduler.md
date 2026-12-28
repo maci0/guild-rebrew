@@ -73,8 +73,8 @@ stateDiagram-v2
 | 10 | 2 Brand (fire) running | round |  | 0 Meter charging | The fire is over and the meter starts from zero. | `meter = 0` | `cm_SendRandomEventState` | `0x004fb80a` |
 | 11 | 3 Storm running | round | `running` | 3 Storm running | The storm still rages; nothing new is scheduled. |  |  | `0x004fb7fa` |
 | 12 | 3 Storm running | round |  | 0 Meter charging | The storm is over and the meter starts from zero. | `meter = 0` | `cm_SendRandomEventState` | `0x004fb80a` |
-| 13 | 0 Meter charging | disable |  | Disabled | Disasters are switched off on every machine. | `enabled = 0` |  | `gm_DispatchDisasterCommand:10` |
-| 14 | Disabled | enable |  | 0 Meter charging | Disasters are switched on again; the meter keeps its old value. | `enabled = 1` |  | `gm_DispatchDisasterCommand:7` |
+| 13 | 0 Meter charging | disable |  | Disabled | Disasters are switched off on every machine. | `enabled = 0` |  | `sim_ExSimDesaster:10` |
+| 14 | Disabled | enable |  | 0 Meter charging | Disasters are switched on again; the meter keeps its old value. | `enabled = 1` |  | `sim_ExSimDesaster:7` |
 | 15 | Disabled | round |  | Disabled | The round update leaves a disabled scheduler alone. |  |  | `0x004fb7b4` |
 
 ## Events
@@ -108,13 +108,13 @@ stateDiagram-v2
 | `gm_InitDisasterState` | C source | EXACT | GOLDTL `0x004fb650` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
 | `gm_EnableDisasterState` | C source | EXACT | GOLDTL `0x004fb6e0` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
 | `gm_DisableDisasterState` | C source | EXACT | GOLDTL `0x004fb740` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
-| `gm_DispatchDisasterCommand` | C source | EXACT | GOLDTL `0x004fbc90` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
+| `sim_ExSimDesaster` | C source | EXACT | GOLDTL `0x004fbc90` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
 | `gm_RunRoundUpdate` | C source | EXACT | GOLDTL `0x00543080` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
 
 ## Notes
 
 - gm_UpdateDisasterState was SIZE_MISMATCH at the time in every edition. The GoldTL native code at 0x004fb7a0 (1253 bytes) was read in full and agrees with the C body on every branch used here.
-- The state is nine ints at gm_DisasterState (GoldTL 0x0099f5a0): [0] enabled, [1] count, [2] time of last start, [3] base step, [4] random scale, [5] meter, [6] threshold, [7] phase, [8] last kind. It is never written directly on the host: every change goes out through cm_SendRandomEventState and comes back through gm_DispatchDisasterCommand, which copies 0x24 bytes for tags "init" and "set " and sets [0] for "enbl" and "dsbl".
+- The state is nine ints at gm_DisasterState (GoldTL 0x0099f5a0): [0] enabled, [1] count, [2] time of last start, [3] base step, [4] random scale, [5] meter, [6] threshold, [7] phase, [8] last kind. It is never written directly on the host: every change goes out through cm_SendRandomEventState and comes back through sim_ExSimDesaster, which copies 0x24 bytes for tags "init" and "set " and sets [0] for "enbl" and "dsbl".
 - Weight table (index from gm_RandomMod(16)): entries 0 and 1 plague; 2 to 6 fire after a plague, else plague; 7 and 8 fire; 9 to 13 storm after a plague or fire, else fire; 14 and 15 storm.
 - The kind names come from the action machines action-plague-event (0x59), action-fire-event (0x4e) and he-run-weather-storm (0x50) of the actions slice.
 - Disabling while a disaster runs is possible; the diagram shows it from the charging state only. enable and disable have no caller in this file set.

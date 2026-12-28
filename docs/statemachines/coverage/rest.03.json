@@ -334,7 +334,7 @@
     "reason": "Hourly pass over the 768 persons: runs aging and training for those with a trade, takes health from debtors who cannot pay and counts down the hostage byte +0x1b1."
   },
   {
-    "functions": ["gm_ApplyLaw0x0bTaxSlot"],
+    "functions": ["sim_BillKirchenzehnt"],
     "verdict": "part-of",
     "machine": "round-counters-advance",
     "reason": "Fills the next free tax slot with law 0x0b's percentage of the person's value at +0x19c, transfers it to the town when flag 1 is set and adds it to the running total when flag 2 is set."
@@ -358,7 +358,7 @@
     "reason": "Collection of a sermon: every eligible person donates by a roll weighted by rank, faith side and the church's tech level, his mood moves by 0.05 toward or away, and the totals go to the result record."
   },
   {
-    "functions": ["gm_ApplySteuerLaw0aToSlots"],
+    "functions": ["sim_BillGildenSteuer"],
     "verdict": "part-of",
     "machine": "round-counters-advance",
     "reason": "Fills the next free tax slot with law 0x0a's percentage of the person's value at +0x19c, pays it to the guild hall treasury when flag 1 is set and adds it to a running total when flag 2 is set."
@@ -434,13 +434,13 @@
     "reason": "Returns a factor combined from the levels of laws 0 and 1."
   },
   {
-    "functions": ["gm_CalcLaw0x0cTaxSlot"],
+    "functions": ["sim_BillZoll"],
     "verdict": "part-of",
     "machine": "round-counters-advance",
     "reason": "Fills the next free tax slot with law 0x0c's percentage of the person's values at +0x1a0 and +0x1a4, pays it to the guild hall treasury on flag 1 and adds it to a running total on flag 2."
   },
   {
-    "functions": ["gm_CalcLaw0x0dTaxSlot"],
+    "functions": ["sim_BillErbschaftSteuer"],
     "verdict": "part-of",
     "machine": "round-counters-advance",
     "reason": "Fills the next free tax slot with law 0x0d's percentage of the person's counter at +0x1a8, pays it to the guild hall treasury on flag 1 when he can afford it, and on flag 2 adds it to a running total and resets the counter to 0."
@@ -613,7 +613,7 @@
     "reason": "Bet step of the card game: every seat still in the round adds the current bet to the pot at +0xa0 and to its own stake, and the local player's bet is paid to the town."
   },
   {
-    "functions": ["gm_CollectCityTaxOffers"],
+    "functions": ["sim_BillTax"],
     "verdict": "part-of",
     "machine": "round-counters-advance",
     "reason": "Fills the next free tax slot with law 9's percentage of the person's value at +0x19c, pays it to the guild hall treasury on flag 1 and adds it to a running total on flag 2."
@@ -742,7 +742,7 @@
     "reason": "Arms the fighters of an ambush: stores the mode at +0x110 and, for mode 1 (two items 0x156) or modes 2 and 3 (items 0x158 and 0x160), fills free fighter slots from gm_DuelistEquippedItems, consumes the items, takes their health cost and sets byte +0x83."
   },
   {
-    "functions": ["gm_EstimateEntityDeathAge"],
+    "functions": ["sim_GetPlayersMaxAge"],
     "verdict": "stateless",
     "reason": "Estimates the age at which a person dies from his health decay values, used by the AI office application."
   },
@@ -863,7 +863,7 @@
     "reason": "Walks the 0x1c-byte mission spec table and returns the first spec with the given key, or the next one after a previous spec, for the mission choice dialog."
   },
   {
-    "functions": ["gm_FindOrAllocHeadSet"],
+    "functions": ["sim_GetCharacterInfoDirect"],
     "verdict": "part-of",
     "machine": "gm-head-set-icon-cache",
     "reason": "Finds the male or female head set with the given key, resolving its portrait icons, or returns the first empty slot of the 0x5f-entry table."
@@ -881,7 +881,7 @@
     "reason": "Returns the 0x35c-byte combat participant record whose id at +0x10 matches, among the 16 participant records."
   },
   {
-    "functions": ["gm_CalcEntityTaxSlots"],
+    "functions": ["sim_BillPlayerTaxes"],
     "verdict": "part-of",
     "machine": "round-counters-advance",
     "reason": "Fills the 14 tax slots of a live adult entity from the Steuer law or the city tax offers, then the 0x0b, 0x0d (when +0x1a8 is positive) and 0x0c law slots."
@@ -944,7 +944,7 @@
     "reason": "Returns the address of the 0x30-byte bard event entry for indices below 0x33, else 0."
   },
   {
-    "functions": ["gm_GetBuildingLevelRatio"],
+    "functions": ["sim_eval_StadtAusbau"],
     "verdict": "stateless",
     "reason": "Divides the summed prototype levels of the 32 building instances by their summed level limits."
   },
@@ -982,7 +982,7 @@
     "reason": "Returns the relative city population change (previous minus current over current) clamped to -1..1; no caller in the C sources."
   },
   {
-    "functions": ["gm_GetCitySkillAverage"],
+    "functions": ["sim_GetAverageTalent"],
     "verdict": "lookup",
     "reason": "Returns the city's average for skill index 0 to 4 from gm_CitySkillAverages, 0x7e for other indices."
   },
@@ -1018,7 +1018,7 @@
     "reason": "RELOC GOLDTL stub that returns the float constant 0.0; no caller in the C sources."
   },
   {
-    "functions": ["gm_GetDisasterState"],
+    "functions": ["sim_GetDesasterInfo"],
     "verdict": "part-of",
     "machine": "disaster-scheduler",
     "reason": "Copies the gm_DisasterState record to the caller, read by the round update."
@@ -1225,7 +1225,7 @@
     "reason": "At combat end, for a fighter with the fought bit 0x20000000 set, rolls 0..9 against wear byte +0x1c5: below it removes all weapon items, resets the wear and messages a player owner; otherwise adds one wear and clears the fought bit."
   },
   {
-    "functions": ["gm_FindRichestEntity"],
+    "functions": ["sim_eval_ReichsterEinwohner"],
     "verdict": "machine",
     "machine": "richest-person-cache",
     "reason": "Returns the richest living person from a cache that is rescanned only when the game year advances or the cached person is gone."

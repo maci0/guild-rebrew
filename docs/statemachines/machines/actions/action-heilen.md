@@ -48,7 +48,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | 0 Healing | tick | `!patient_found` | Freed | The patient no longer exists, so the treatment is dropped without a message. |  | `gm_LookupEntityRecordById` `he_FreeHandlungsEinheit` | `he_RunHeilen:13` |
-| 1 | 0 Healing | tick | `patient_found && budget > 0 && step + health < 100` | 0 Healing | Heal, reduce the budget, schedule the next call 10 minutes later and store now in +0x60. | `health += step`<br>`budget -= step` | `gm_GetElapsedMinutes` `gm_GetEntityHealthRatio` `gm_ApplyEntityHealthDelta` `gm_AddTime` | `he_RunHeilen:19` |
+| 1 | 0 Healing | tick | `patient_found && budget > 0 && step + health < 100` | 0 Healing | Heal, reduce the budget, schedule the next call 10 minutes later and store now in +0x60. | `health += step`<br>`budget -= step` | `gm_GetElapsedMinutes` `sim_GetPlayerHealthRatio` `gm_ApplyEntityHealthDelta` `gm_AddTime` | `he_RunHeilen:19` |
 | 2 | 0 Healing | tick | `patient_found && (budget <= 0 \|\| step + health >= 100)` | 1 Finish | Budget used up or patient would be fully healed: action_state++. No heal is applied in this call. |  |  | `he_RunHeilen:25` |
 | 3 | 1 Finish | tick | `!patient_found \|\| !building_found` | Freed | The patient or the building is gone, so the record is freed without the result message. |  | `gm_LookupEntityRecordById` `gm_SearchTable67` `he_FreeHandlungsEinheit` | `he_RunHeilen:33` |
 | 4 | 1 Finish | tick | `patient_found && building_found` | Freed | The treatment is over, the patient may leave and the house is told. he_AssignActionSlot(building, 0, patient, 0) releases the patient from the action; message 0x5f2; free. | `message_shown = 1` | `he_AssignActionSlot` `io_sprintf` `he_MessageBoxQuickjump` `he_FreeHandlungsEinheit` | `he_RunHeilen:49` |
@@ -70,7 +70,7 @@ stateDiagram-v2
 | `patient_found` | input | bool | 1 |  | gm_LookupEntityRecordById(+0xac) finds the patient. |
 | `building_found` | input | bool | 1 |  | gm_SearchTable67(+0x10) finds the building. Read in state 1 only. |
 | `step` | input | int | 5 | 0..100 | Heal amount for this call: elapsed minutes since +0x60 * 0.1 * 5.0 (a float in the code). |
-| `health` | internal | int | 50 | 0..100 | gm_GetEntityHealthRatio(patient) * 100. Raised by gm_ApplyEntityHealthDelta; 50 is a simulator default. |
+| `health` | internal | int | 50 | 0..100 | sim_GetPlayerHealthRatio(patient) * 100. Raised by gm_ApplyEntityHealthDelta; 50 is a simulator default. |
 | `budget` | internal | int | 200 |  | +0xb0 read as unsigned. he_AllocHeilen sets it to 200. |
 | `message_shown` | output | bool | 0 |  | Message 0x5f2 with text 0x1a18 (sound _NACHRICHTEN_HS_80) was shown to the house entity. |
 

@@ -493,7 +493,7 @@ int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue,
 void d2_SetValueGaugeLabel(int, int);
 #endif
 int sv_CompareSpielerAps(int, int);
-char* gm_FindOrAllocHeadSet(int, int);
+char* sim_GetCharacterInfoDirect(int, int);
 void evt_ParseCommandline(int, char*);
 int sb_IsSamplePlaying(int);
 unsigned short gm_RandomMod(int);
@@ -2344,19 +2344,19 @@ char* d2_RunSeance(char* unused, char* scriptSubjectArg)
 	h = evt_OpenScript("LOCATIONS\\KRYPTA\\SEANCE_KRYPTA.esc");
 	if (h != 0) {
 		subjectFields = &((S58*) scriptSubjectArg)->x48;
-		p = gm_FindOrAllocHeadSet(
+		p = sim_GetCharacterInfoDirect(
 			((d2_RunSeance_Ent*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[gm_LocalPlayerSlot].b9,
 			((d2_RunSeance_Ent*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[gm_LocalPlayerSlot].b164
 		);
 		if (p == 0) {
-			gm_FindOrAllocHeadSet(
+			sim_GetCharacterInfoDirect(
 				((d2_RunSeance_Ent*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[gm_LocalPlayerSlot].b9,
 				0
 			);
 		}
-		q = gm_FindOrAllocHeadSet(subjectFields[1], subjectFields[0]);
+		q = sim_GetCharacterInfoDirect(subjectFields[1], subjectFields[0]);
 		if (q == 0) {
-			q = gm_FindOrAllocHeadSet(subjectFields[1], 0);
+			q = sim_GetCharacterInfoDirect(subjectFields[1], 0);
 		}
 		sprintf(text, "%s %s", p + 4, q + 4);
 		evt_ParseCommandline(h, text);

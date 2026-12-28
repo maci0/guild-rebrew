@@ -11126,7 +11126,7 @@ int d2_CreateChildWindow(int, int, int, int, int, int);
 void d2_SetElementFont(int, int);
 int gm_MapEntityToCategorySlot(int);
 void d2_AddDisplayCounter(int key, int amt);
-float gm_GetEntityHealthRatio(char*);
+float sim_GetPlayerHealthRatio(char*);
 #endif
 
 /* ADDRESS: GOLD 0x005bafa0 */
@@ -11194,7 +11194,7 @@ unsigned int d2_UpdateTrainingRows(unsigned int dialog, unsigned int form)
 		io_Text(
 			(char*) ("$C%1N2 %i%%"),
 			*(unsigned short*) inventory_Context.d2_TrainingRows[i].entity,
-			(int) (gm_GetEntityHealthRatio((char*) inventory_Context.d2_TrainingRows[i].entity) * 100.0)
+			(int) (sim_GetPlayerHealthRatio((char*) inventory_Context.d2_TrainingRows[i].entity) * 100.0)
 		);
 		io_Text((char*) (0x16ac));
 		d2_DrawSegmentedBar(0x50, 0x16, *(unsigned char*) (inventory_Context.d2_TrainingRows[i].entity + 0x83), 0x4f1);

@@ -237,7 +237,7 @@
       ],
       "calls": [
         "sim_StartEntityQueryByType",
-        "init_SpawnBuildingCharacter"
+        "sim_CreateCharacter"
       ],
       "doc": "The figure stands in the building, if a building was given and it has a main object.",
       "src": "sim_CreateCitizen:36"

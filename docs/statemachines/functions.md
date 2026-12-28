@@ -2007,7 +2007,6 @@ Game functions cited as the source of a machine.
 | `gm_AdvanceGameClock` | [Rounds, time and weather](machines/game-rules/map-game-rules-time.md) | source | EXACT |
 | `gm_AdvanceHistoricalEntry` | [Historical entry cursor](machines/game-rules/historical-entry-cursor.md) | source | EXACT |
 | `gm_AdvanceHistoricalEntry` | [People and dynasties](machines/game-rules/map-game-rules-people.md) | source | EXACT |
-| `gm_AdvanceRoundCounters` | [Round counters advance](machines/game-rules/round-counters-advance.md) | source | EXACT |
 | `gm_AdvanceRulerHistoricalEntry` | [Historical entry cursor](machines/game-rules/historical-entry-cursor.md) | source | EXACT |
 | `gm_AdvanceTitle` | [People and dynasties](machines/game-rules/map-game-rules-people.md) | source | EXACT |
 | `gm_AdvanceTitle` | [Title rank advance](machines/game-rules/title-rank-advance.md) | source | EXACT |
@@ -2045,7 +2044,6 @@ Game functions cited as the source of a machine.
 | `gm_AllocSpieler` | [gm_AllocSpieler creation sequence](machines/game-core/gm-alloc-spieler-sequence.md) | source | EXACT |
 | `gm_AllocSpieler` | [Spieler (character) slot lifecycle](machines/game-core/gm-spieler-slot-lifecycle.md) | source | EXACT |
 | `gm_AllocSpieler` | [World records overview](machines/game-core/game-core-overview.md) | source | EXACT |
-| `gm_ApplyFaithLaw` | [Faith law tick](machines/game-rules/faith-law-tick.md) | source | EXACT |
 | `gm_ApplyRandomEntityDefect` | [Entity defect levels](machines/game-rules/entity-defect-flags.md) | source | EXACT |
 | `gm_ApplyRandomEntityDefect` | [People and dynasties](machines/game-rules/map-game-rules-people.md) | source | EXACT |
 | `gm_ApplyWealthPercentCredit` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
@@ -2091,7 +2089,6 @@ Game functions cited as the source of a machine.
 | `gm_DispatchDebugMode` | [Game rules overview](machines/game-rules/game-rules-overview.md) | source | EXACT |
 | `gm_DispatchDebugMode` | [Missions, scripts and debug keys](machines/game-rules/map-game-rules-missions.md) | source | EXACT |
 | `gm_DispatchDebugSubsystemKeys` | [Debug subsystem toggles](machines/game-rules/debug-subsystem-toggles.md) | source | EXACT |
-| `gm_DispatchDisasterCommand` | [Random disaster scheduler](machines/game-rules/disaster-scheduler.md) | source | EXACT |
 | `gm_DispatchVerhoerAction` | [Privileg request protocol](machines/game-rules/privilege-request.md) | source | EXACT |
 | `gm_DrawCard` | [Card deck slot owner](machines/game-rules/card-deck-slot.md) | source | EXACT |
 | `gm_EnableDisasterState` | [Random disaster scheduler](machines/game-rules/disaster-scheduler.md) | source | EXACT |
@@ -2108,8 +2105,6 @@ Game functions cited as the source of a machine.
 | `gm_FindCardRankGroup` | [Card game AI fold decision](machines/game-rules/card-game-ai-fold.md) | source | EXACT |
 | `gm_FindFallbackPublicBuilding` | [Fallback public building cursor](machines/game-core/sim-service-building-cursor.md) | source | EXACT |
 | `gm_FindNextFilteredEntity` | [Building filter search iterator](machines/game-core/gm-gebaeude-filter-search.md) | source | EXACT |
-| `gm_FindRichestEntity` | [People and dynasties](machines/game-rules/map-game-rules-people.md) | native | EXACT |
-| `gm_FindRichestEntity` | [Richest person cache](machines/game-rules/richest-person-cache.md) | native | EXACT |
 | `gm_fn_Objekt` | [gm_ff_Objekt object query iterator](machines/game-core/gm-objekt-query-iterator.md) | source | EXACT |
 | `gm_fn_Objekt` | [Object query traversal stack](machines/game-core/gm-objekt-query-traversal.md) | source | EXACT |
 | `gm_FreeGebaeude` | [Character home building link](machines/game-core/gm-spieler-residence-link.md) | source | EXACT |
@@ -2224,9 +2219,6 @@ Game functions cited as the source of a machine.
 | `gm_RunRoundUpdate` | [Used marks of the guild privileges](machines/offices/amt-zunft-privilege-used-flags.md) | source | EXACT |
 | `gm_RunRoundUpdate` | [Verhoer (interrogation) action](machines/game-rules/verhoer-action.md) | source | EXACT |
 | `gm_SearchStruct` | [Gebaeude (building) record lifecycle](machines/game-core/gm-gebaeude-lifecycle.md) | source | EXACT |
-| `gm_SelectEntityHeadSet` | [Characters overview](machines/characters/characters-overview.md) | native | EXACT |
-| `gm_SelectEntityHeadSet` | [Custom portrait head set ring](machines/characters/gm-portrait-scratch-ring.md) | native | EXACT |
-| `gm_SelectEntityHeadSet` | [Custom portrait head set ring](machines/characters/gm-portrait-scratch-ring.md) | native | EXACT |
 | `gm_SendPlayerMorningEvents` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
 | `gm_SetBuildingWorkerLimits` | [gm_AllocGebaeude setup sequence](machines/game-core/gm-alloc-gebaeude-sequence.md) | source | EXACT |
 | `gm_SettleCardGameRound` | [Card deck slot owner](machines/game-rules/card-deck-slot.md) | source | EXACT |
@@ -2255,9 +2247,6 @@ Game functions cited as the source of a machine.
 | `gm_TryRecordCrime` | [Crime report attempt](machines/game-rules/crime-report-attempt.md) | source | EXACT |
 | `gm_TryRecordCrime` | [Crimes, privileges and laws](machines/game-rules/map-game-rules-law.md) | source | EXACT |
 | `gm_TryRecordCrime` | [Game rules overview](machines/game-rules/game-rules-overview.md) | source | EXACT |
-| `gm_UpdateActiveEntities` | [Character kind changes](machines/game-rules/entity-kind-lifecycle.md) | native | EXACT |
-| `gm_UpdateActiveEntities` | [People and dynasties](machines/game-rules/map-game-rules-people.md) | native | EXACT |
-| `gm_UpdateActiveEntities` | [Round change update](machines/game-rules/round-update.md) | native | EXACT |
 | `gm_UpdateAllTitles` | [Title rank advance](machines/game-rules/title-rank-advance.md) | source | EXACT |
 | `gm_UpdateAllTownSeasonPrices` | [Round change update](machines/game-rules/round-update.md) | source | EXACT |
 | `gm_UpdateAllTownSeasonPrices` | [Yearly town price update](machines/game-rules/town-season-price-update.md) | source | EXACT |
@@ -2268,7 +2257,6 @@ Game functions cited as the source of a machine.
 | `gm_UpdateAmbientAudio` | [Interior ambience track](machines/game-rules/interior-ambient-track.md) | source | EXACT |
 | `gm_UpdateAmbientAudio` | [Outdoor ambient sound](machines/game-rules/ambient-audio.md) | source | EXACT |
 | `gm_UpdateAmbientAudio` | [Rounds, time and weather](machines/game-rules/map-game-rules-time.md) | source | EXACT |
-| `gm_UpdateBuildingGridStats` | [Round change update](machines/game-rules/round-update.md) | source | EXACT |
 | `gm_UpdateBuildingSmokeEffect` | [Buildings, goods and the market](machines/game-rules/map-game-rules-economy.md) | source | EXACT |
 | `gm_UpdateBuildingSmokeEffect` | [Workshop chimney smoke](machines/game-rules/building-smoke-effect.md) | source | EXACT |
 | `gm_UpdateBuildingSubsidies` | [Round change update](machines/game-rules/round-update.md) | source | EXACT |
@@ -3327,16 +3315,28 @@ Game functions cited as the source of a machine.
 | `ShutdownVideo` | [Movie playback client](machines/ui/ui-video-client-lifecycle.md) | source | EXACT |
 | `sim_AdvanceGameClock` | [Game clock and season](machines/game-core/gm-game-clock.md) | source | EXACT |
 | `sim_AdvanceGameClock` | [Server game loop pass (sync and clock)](machines/server/server-game-loop-tick.md) | source | EXACT |
+| `sim_BillTaxes` | [Round counters advance](machines/game-rules/round-counters-advance.md) | source | EXACT |
 | `sim_ClaimResident` | [Citizen reserved for hiring flag](machines/game-core/gm-spieler-reserved-flag.md) | source | UNKNOWN |
 | `sim_CreateCitizen` | [Citizen creation by flags](machines/game-core/sim-create-citizen.md) | source | EXACT |
 | `sim_CreateCitizen` | [Citizen creation by flags](machines/game-core/sim-create-citizen.md) | source | EXACT |
 | `sim_CreateCitizen` | [Citizen creation by flags](machines/game-core/sim-create-citizen.md) | source | EXACT |
+| `sim_eval_ReichsterEinwohner` | [People and dynasties](machines/game-rules/map-game-rules-people.md) | native | EXACT |
+| `sim_eval_ReichsterEinwohner` | [Richest person cache](machines/game-rules/richest-person-cache.md) | native | EXACT |
+| `sim_ExSimDesaster` | [Random disaster scheduler](machines/game-rules/disaster-scheduler.md) | source | EXACT |
 | `sim_FindAndMatchParents` | [Random parent pair search](machines/game-core/sim-find-and-match-parents.md) | source | EXACT |
 | `sim_FindAndMatchParents` | [Random parent pair search](machines/game-core/sim-find-and-match-parents.md) | source | EXACT |
+| `sim_GetCharacterInfo` | [Characters overview](machines/characters/characters-overview.md) | native | EXACT |
+| `sim_GetCharacterInfo` | [Custom portrait head set ring](machines/characters/gm-portrait-scratch-ring.md) | native | EXACT |
+| `sim_GetCharacterInfo` | [Custom portrait head set ring](machines/characters/gm-portrait-scratch-ring.md) | native | EXACT |
 | `sim_LoadBmpShape` | [Character name table lifecycle](machines/game-core/gm-head-icon-table.md) | source | EXACT |
 | `sim_NextServiceBuilding` | [Fallback public building cursor](machines/game-core/sim-service-building-cursor.md) | source | UNKNOWN |
-| `sim_PriorityUpdate` | [Character home building link](machines/game-core/gm-spieler-residence-link.md) | source | EXACT |
+| `sim_Religion` | [Faith law tick](machines/game-rules/faith-law-tick.md) | source | EXACT |
+| `sim_SetResidence` | [Character home building link](machines/game-core/gm-spieler-residence-link.md) | source | EXACT |
 | `sim_SetSyncParams` | [Server game loop pass (sync and clock)](machines/server/server-game-loop-tick.md) | source | EXACT |
+| `sim_UpdateHealth` | [Character kind changes](machines/game-rules/entity-kind-lifecycle.md) | native | EXACT |
+| `sim_UpdateHealth` | [People and dynasties](machines/game-rules/map-game-rules-people.md) | native | EXACT |
+| `sim_UpdateHealth` | [Round change update](machines/game-rules/round-update.md) | native | EXACT |
+| `sim_UpdateTileStats` | [Round change update](machines/game-rules/round-update.md) | source | EXACT |
 | `srv_AcceptConnections` | [Connection slot: from connect to game start](machines/lobby/lb-connection-lobby-state.md) | source | EXACT |
 | `srv_AcceptConnections` | [Game server overview](machines/server/server-overview.md) | source | EXACT |
 | `srv_AcceptConnections` | [Host selection](machines/server/server-host-selection.md) | source | EXACT |

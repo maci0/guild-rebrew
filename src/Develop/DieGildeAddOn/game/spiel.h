@@ -294,7 +294,7 @@ unsigned int d2_ShowExpelWorkerDialog(char* entity, int* action);
 #ifndef REBREW_SERVER
 int d2_ShowMedicusDialog(unsigned char* e);
 float gm_AgeAndUpdateEntity(char* entity);
-int gm_ApplyLaw0x0bTaxSlot(unsigned short id, unsigned char* s, unsigned char flags);
+int sim_BillKirchenzehnt(unsigned short id, unsigned char* s, unsigned char flags);
 void gm_CollectAllTaxes(void);
 void gm_DispatchDebugActionKeys(void);
 int gm_FindEntityCandidate(
@@ -313,7 +313,7 @@ int gm_HasZeroWeightedLawFactor(const void*, const void*);
 unsigned int gm_NextRandMod(unsigned int n);
 void gm_PushCityHistorySample(void);
 int rndv_AllocRandomEvents(int maxExtra, int entityId);
-void gm_UpdateActiveEntities(void);
+void sim_UpdateHealth(void);
 int gv_RequestActivateSection(char* owner, char* entity, int fieldType);
 void he_AllocDunkleEcke(char* u);
 void he_RunUni(char* t);
@@ -384,7 +384,7 @@ int gm_IsGebaeudeOpen(unsigned char* p, int* lo, int* hi);
 #ifndef REBREW_SERVER
 int gm_IncreaseEntitySkill(unsigned char* e, int idx);
 int ahm_CalcWorkshopOutputScore(char* a0);
-int gm_FindRichestEntity(short* out, int* value);
+int sim_eval_ReichsterEinwohner(short* out, int* value);
 int gv_CalcGravePrice(int handle, unsigned char value, int mode, int flag, int* out);
 #endif
 

@@ -262,7 +262,7 @@
         "gm_BuildDealSummary",
         "gm_UpdateDaylightSchedule",
         "gm_QuerySeason",
-        "gm_FindRichestEntity",
+        "sim_eval_ReichsterEinwohner",
         "cm_RequestSysMessage"
       ],
       "doc": "A single player game goes straight on: deal summary, daylight for the season, richest person, and the round start message to the host.",
@@ -276,7 +276,7 @@
         "gm_BuildDealSummary",
         "gm_UpdateDaylightSchedule",
         "gm_QuerySeason",
-        "gm_FindRichestEntity",
+        "sim_eval_ReichsterEinwohner",
         "cm_RequestSysMessage"
       ],
       "doc": "All players are in step. The deal summary, daylight and richest person are computed and the round start message is sent.",

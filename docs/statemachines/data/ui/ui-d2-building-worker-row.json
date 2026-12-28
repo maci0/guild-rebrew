@@ -186,7 +186,7 @@
       ],
       "calls": [
         "d2_SetElementEnabled",
-        "gm_GetEntityHealthRatio",
+        "sim_GetPlayerHealthRatio",
         "d2_GetEntityGearIcons"
       ],
       "doc": "Health text, gear icons and the toggle's enabled state are refreshed. Workers who are away or busy cannot be toggled.",
@@ -203,7 +203,7 @@
         "d2_AddDisplayCounter",
         "d2_SetElementValue",
         "d2_SetElementEnabled",
-        "gm_GetEntityHealthRatio",
+        "sim_GetPlayerHealthRatio",
         "d2_GetEntityGearIcons"
       ],
       "doc": "The row is refreshed and the worker's portrait is counted in the display counter.",

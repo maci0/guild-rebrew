@@ -5,11 +5,11 @@
   "parent": "map-game-rules-people",
   "subsystem": "game-rules",
   "kind": "fsm",
-  "summary": "gm_FindRichestEntity keeps the richest living person in a cached record pointer with the year it was computed and that person's wealth. It rescans all 768 entity slots only when the year has advanced or the cached person is gone, so the turn start, the sermon collection and the chain statistics all see the same person within one year.",
+  "summary": "sim_eval_ReichsterEinwohner keeps the richest living person in a cached record pointer with the year it was computed and that person's wealth. It rescans all 768 entity slots only when the year has advanced or the cached person is gone, so the turn start, the sermon collection and the chain statistics all see the same person within one year.",
   "stateVar": "RICHEST_CACHE (GOLDTL 0x773d5c)",
   "sources": [
     {
-      "function": "gm_FindRichestEntity",
+      "function": "sim_eval_ReichsterEinwohner",
       "module": "GOLDTL",
       "va": "0x004fd400",
       "basis": "native"
@@ -62,7 +62,7 @@
   "events": [
     {
       "id": "query",
-      "label": "gm_FindRichestEntity(&id, &value)",
+      "label": "sim_eval_ReichsterEinwohner(&id, &value)",
       "doc": "Called at the start of a player turn (gm_BeginPlayerTurn:65), by the sermon collection (gm_ApplyPredigtCollection:25), by gm_RefreshEntityChainStats and by gm_CalcBardPoemCost."
     }
   ],

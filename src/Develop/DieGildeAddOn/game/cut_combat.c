@@ -430,7 +430,7 @@ int d2_AddElementToWindow(int x, int y, int a3, int win);
 void d2_SetLabelText(int i, const char* s);
 int d2_DrawSpriteFromSet(int, int, int, int, int);
 void d2_SetSlotVisibility(int slot, int flag);
-float gm_GetEntityHealthRatio(char* ent);
+float sim_GetPlayerHealthRatio(char* ent);
 long _ftol(double);
 #endif
 int gm_GetScaledEntitySkill(char*, int);
@@ -825,7 +825,7 @@ float gm_CalcCombatStrength(char* e)
 			break;
 		}
 	}
-	return gm_GetEntityHealthRatio(e) * base * mult;
+	return sim_GetPlayerHealthRatio(e) * base * mult;
 }
 
 /* ADDRESS: GOLDDETL 0x004bc180 */
@@ -1679,7 +1679,7 @@ void d2_OpenEntityStatusPopup(int owner, Ent21c_ovl* targetEntity)
 			*(D2_POPUP_WINDOW_VALUE_TYPE*) (D2_POPUP_WINDOW_VALUE_ADDRESS +
 											d2_CurrentWindowId * D2_POPUP_WINDOW_STRIDE) = 0x54;
 			d2_DrawSegmentedBar(4, 4, gm_GetScaledEntitySkill((char*) targetEntity, 3), 0x4df);
-			scaledValue = (gm_GetEntityHealthRatio((char*) targetEntity) * 100.0);
+			scaledValue = (sim_GetPlayerHealthRatio((char*) targetEntity) * 100.0);
 			rectValue = d2_AddWindowValueGauge(0, 0xe, 0x40, 0, 0x64, 0x75, 0x442, d2_CurrentWindowId);
 			d2_SetElementValue(rectValue, 0, 0x64, scaledValue);
 			return;
@@ -2472,7 +2472,7 @@ void d2_UpdateCombatUnitHud(void)
 					buf,
 					(int) "%1N1 %i%",
 					*(unsigned short*) ((GUI_ENTRY*) cut_combat_Globals.d2_CombatUnitCards)[i].unit,
-					(int) (gm_GetEntityHealthRatio(((GUI_ENTRY*) cut_combat_Globals.d2_CombatUnitCards)[i].unit) *
+					(int) (sim_GetPlayerHealthRatio(((GUI_ENTRY*) cut_combat_Globals.d2_CombatUnitCards)[i].unit) *
 						   100.0)
 				);
 				d2_SetLabelText(((GUI_ENTRY*) cut_combat_Globals.d2_CombatUnitCards)[i].text, buf);
@@ -2584,7 +2584,7 @@ void d2_UpdateCombatUnitHud(void)
 					buf,
 					(int) "%1N1 %i%",
 					*(unsigned short*) ((GUI_ENTRY*) cut_combat_Globals.d2_CombatUnitCards)[i].unit,
-					(int) (gm_GetEntityHealthRatio(((GUI_ENTRY*) cut_combat_Globals.d2_CombatUnitCards)[i].unit) *
+					(int) (sim_GetPlayerHealthRatio(((GUI_ENTRY*) cut_combat_Globals.d2_CombatUnitCards)[i].unit) *
 						   100.0)
 				);
 				d2_SetLabelText(((GUI_ENTRY*) cut_combat_Globals.d2_CombatUnitCards)[i].text, buf);
@@ -4098,7 +4098,7 @@ unsigned char* cut_FindCombatTarget(char* actor)
 			e = ((unsigned char**) hud_State.ch_ContextCharacters)[i];
 			if (e != 0 && gm_EntitiesDifferByOwnerPtr(actor, (char*) e) != 0 && e[8] != 0) {
 				d = gm_CalcEntityFlatDistance(actor, *(char**) (*(char**) (e + 0x184) + 0x34));
-				if (d * gm_GetEntityHealthRatio((char*) e) < best) {
+				if (d * sim_GetPlayerHealthRatio((char*) e) < best) {
 					best = d;
 					result = ((unsigned char**) hud_State.ch_ContextCharacters)[i];
 				}
@@ -4110,7 +4110,7 @@ unsigned char* cut_FindCombatTarget(char* actor)
 			e = ((unsigned char**) hud_State.ch_ContextCharacters)[i];
 			if (e != 0 && gm_EntitiesDifferByOwnerPtr(actor, (char*) e) != 0 && e[8] != 0) {
 				d = gm_CalcEntityFlatDistance(actor, *(char**) (*(char**) (e + 0x184) + 0x34));
-				if (d * gm_GetEntityHealthRatio((char*) e) < best) {
+				if (d * sim_GetPlayerHealthRatio((char*) e) < best) {
 					best = d;
 					result = ((unsigned char**) hud_State.ch_ContextCharacters)[i];
 				}
@@ -4815,7 +4815,7 @@ float cut_ScoreCombatUnitMode(void* obj, unsigned int mode)
 		if (*((char*) obj + 0x1c4) == 2) {
 			return 0.2f;
 		}
-		return 1.0f / gm_GetEntityHealthRatio(obj);
+		return 1.0f / sim_GetPlayerHealthRatio(obj);
 	case 3:
 		r = 1.0f;
 		break;
@@ -5083,7 +5083,7 @@ void cut_UpdateCombatTeamOrders(COMBAT_TEAM* team)
 		unit = (char*) gm_LookupEntityRecordIn32SlotTable(members[i]);
 		gm_FindOrCreateEntitySlot((int) team, unit);
 		attack = 1;
-		if ((int) (gm_GetEntityHealthRatio(unit) * 100.0) < 20 && (unsigned short) gm_RandomMod(100) > 30) {
+		if ((int) (sim_GetPlayerHealthRatio(unit) * 100.0) < 20 && (unsigned short) gm_RandomMod(100) > 30) {
 			attack = 0;
 		}
 		if (attack) {
@@ -5198,7 +5198,7 @@ int cut_HandleUnitDefeat(char* e)
 	char* q;
 
 	gm_GetEquippedCombatGear(e);
-	if (gm_GetEntityHealthRatio(e) < 0.05) {
+	if (sim_GetPlayerHealthRatio(e) < 0.05) {
 		d3t_PartCreateBlut(
 			*(int*) (*(char**) (e + 0x184) + 0x34),
 			0x40,
@@ -5776,7 +5776,7 @@ void d2_ShowCombatEndCutscene(COMBAT_CUTSCENE_DLG*);
 int gm_TransferAndSellAssets(char* bld1, char* bld2, char* entity, char* otherEntity);
 int cut_PlunderBuildingCarts(int* cutscene, char* building, int* attacker, int unusedDefender, float scale);
 int d2_CreateButtonOnWin(int offsetX, int offsetY, int resourceId, unsigned int text, unsigned int windowId);
-float gm_GetEntityHealthRatio(char* ent);
+float sim_GetPlayerHealthRatio(char* ent);
 void d3r_World(char* node, char* pt, float* out);
 
 #pragma pack(push, 1)
@@ -5912,7 +5912,7 @@ void d2_DrawCombatParticipants(char* ids, int originX, int originY)
 			buf,
 			(int) "%1N1 %i%",
 			((ENTITY_SLOT*) rec)->entity_index.u16,
-			(int) (gm_GetEntityHealthRatio(rec) * 100.0)
+			(int) (sim_GetPlayerHealthRatio(rec) * 100.0)
 		);
 		d2_SetLabelText(h, buf);
 		p = (int*) gm_GetEquippedCombatGear(rec);
@@ -7355,7 +7355,7 @@ void cut_UpdateCombatTeamAI(int ctx, int teamPtr)
 			s = (char*) gm_LookupEntityRecordIn32SlotTable(entityId);
 			slotPtr = (CUT_ENTITY_SLOT*) gm_FindOrCreateEntitySlot((int) rec, s);
 			tmp = *slotPtr;
-			val = gm_GetEntityHealthRatio(s) * 100.0;
+			val = sim_GetPlayerHealthRatio(s) * 100.0;
 			status = val;
 			if (status >= 0x14) {
 				goto attack;

@@ -221,7 +221,7 @@
       "calls": [
         "gm_RandomMod",
         "gm_StartFilteredEntitySearch",
-        "gm_PosToStatsGrid",
+        "sim_Supermap2Tile",
         "gm_FindNextFilteredEntity",
         "gm_GetEntityRelation",
         "cm_SendCopyEntityData"
@@ -241,7 +241,7 @@
       "calls": [
         "gm_RandomMod",
         "gm_StartFilteredEntitySearch",
-        "gm_PosToStatsGrid",
+        "sim_Supermap2Tile",
         "gm_FindNextFilteredEntity",
         "gm_GetEntityRelation",
         "gm_SetupEntityQuery",

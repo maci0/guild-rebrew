@@ -328,7 +328,7 @@ int gm_CalcBardPoemCost(unsigned short* e)
 	int r;
 	int x;
 
-	gm_FindRichestEntity(&s, &n);
+	sim_eval_ReichsterEinwohner(&s, &n);
 	r = gm_AccumulateTyped2(e);
 	x = (int) ((16000.0f <
 				((gm_CalcPersonWealth(*e) * 500.0f / n) < 1600.0f ? 1600.0f : (gm_CalcPersonWealth(*e) * 500.0f / n)))

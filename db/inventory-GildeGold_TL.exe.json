@@ -16552,12 +16552,12 @@
   {
     "va": 5137616,
     "size": 96,
-    "name": "fcn.004e64d0"
+    "name": "sim_Supermap2Tile"
   },
   {
     "va": 5137712,
     "size": 248,
-    "name": "fcn.004e6530"
+    "name": "sim_UpdateTileStats"
   },
   {
     "va": 5137968,
@@ -16582,7 +16582,7 @@
   {
     "va": 5139040,
     "size": 48,
-    "name": "fcn.004e6a60"
+    "name": "sim_GetGBSpec"
   },
   {
     "va": 5139088,
@@ -16621,7 +16621,7 @@
   {
     "va": 5141312,
     "size": 21,
-    "name": "fcn.004e7340",
+    "name": "sim_GetDesasterInfo",
     "extent_history": [
       {
         "old_size": null,
@@ -16645,17 +16645,17 @@
   {
     "va": 5142752,
     "size": 144,
-    "name": "fcn.004e78e0"
+    "name": "sim_ExSimDesaster"
   },
   {
     "va": 5142896,
     "size": 32,
-    "name": "fcn.004e7970"
+    "name": "sim_GetAverageTalent"
   },
   {
     "va": 5142928,
     "size": 144,
-    "name": "fcn.004e7990"
+    "name": "sim_eval_StadtAusbau"
   },
   {
     "va": 5143072,
@@ -16685,7 +16685,7 @@
   {
     "va": 5144576,
     "size": 138,
-    "name": "fcn.004e8000"
+    "name": "sim_ViewTaxes"
   },
   {
     "va": 5144720,
@@ -16695,32 +16695,32 @@
   {
     "va": 5144880,
     "size": 256,
-    "name": "fcn.004e8130"
+    "name": "sim_BillTax"
   },
   {
     "va": 5145136,
     "size": 256,
-    "name": "fcn.004e8230"
+    "name": "sim_BillGildenSteuer"
   },
   {
     "va": 5145392,
     "size": 320,
-    "name": "fcn.004e8330"
+    "name": "sim_BillErbschaftSteuer"
   },
   {
     "va": 5145712,
     "size": 304,
-    "name": "fcn.004e8470"
+    "name": "sim_BillZoll"
   },
   {
     "va": 5146016,
     "size": 224,
-    "name": "fcn.004e85a0"
+    "name": "sim_BillKirchenzehnt"
   },
   {
     "va": 5146240,
     "size": 208,
-    "name": "fcn.004e8680"
+    "name": "sim_BillPlayerTaxes"
   },
   {
     "va": 5146448,
@@ -16745,12 +16745,12 @@
   {
     "va": 5148080,
     "size": 371,
-    "name": "fcn.004e8db0"
+    "name": "sim_BillTaxes"
   },
   {
     "va": 5148464,
     "size": 240,
-    "name": "fcn.004e8f30"
+    "name": "sim_eval_ReichsterEinwohner"
   },
   {
     "va": 5148704,
@@ -16760,17 +16760,17 @@
   {
     "va": 5149360,
     "size": 592,
-    "name": "fcn.004e92b0"
+    "name": "sim_Religion"
   },
   {
     "va": 5149952,
     "size": 96,
-    "name": "fcn.004e9500"
+    "name": "sim_GetCharacterInfoDirect"
   },
   {
     "va": 5150048,
     "size": 528,
-    "name": "fcn.004e9560"
+    "name": "sim_GetCharacterInfo"
   },
   {
     "va": 5150576,
@@ -16800,7 +16800,7 @@
   {
     "va": 5152496,
     "size": 384,
-    "name": "fcn.004e9ef0"
+    "name": "sim_CreateCharacter"
   },
   {
     "va": 5152880,
@@ -16810,32 +16810,32 @@
   {
     "va": 5155024,
     "size": 167,
-    "name": "fcn.004ea8d0"
+    "name": "sim_SetPlayersAge"
   },
   {
     "va": 5155200,
     "size": 125,
-    "name": "fcn.004ea980"
+    "name": "sim_GetPlayersMaxAge"
   },
   {
     "va": 5155328,
     "size": 112,
-    "name": "fcn.004eaa00"
+    "name": "sim_GetPlayerHealth"
   },
   {
     "va": 5155440,
     "size": 80,
-    "name": "fcn.004eaa70"
+    "name": "sim_GetPlayerVitality"
   },
   {
     "va": 5155520,
     "size": 64,
-    "name": "fcn.004eaac0"
+    "name": "sim_GetPlayerHealthRatio"
   },
   {
     "va": 5155584,
     "size": 282,
-    "name": "fcn.004eab00"
+    "name": "sim_UpdateHealth"
   },
   {
     "va": 5155872,
@@ -16865,17 +16865,17 @@
   {
     "va": 5159360,
     "size": 64,
-    "name": "fcn.004eb9c0"
+    "name": "sim_NPCIsChild"
   },
   {
     "va": 5159424,
     "size": 496,
-    "name": "fcn.004eba00"
+    "name": "sim_LookForResidence"
   },
   {
     "va": 5159920,
     "size": 83,
-    "name": "fcn.004ebbf0"
+    "name": "sim_SetResidence"
   },
   {
     "va": 5160016,
@@ -16910,7 +16910,7 @@
   {
     "va": 5161392,
     "size": 354,
-    "name": "fcn.004ec1b0"
+    "name": "sim_UpdateSimStats"
   },
   {
     "va": 5161760,

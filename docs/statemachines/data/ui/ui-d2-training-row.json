@@ -111,7 +111,7 @@
         "io_Text",
         "d2_DrawSegmentedBar",
         "gm_ff_Objekt",
-        "gm_GetEntityHealthRatio",
+        "sim_GetPlayerHealthRatio",
         "d2_DestroyElement",
         "d2_SetForm",
         "d2_AddWindowField",

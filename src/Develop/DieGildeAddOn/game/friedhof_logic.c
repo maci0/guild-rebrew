@@ -198,13 +198,13 @@ int cm_SendAllocGraveyardWorker(GV_WORKER_ALLOC_MSG* m);
 int cm_RequestCopyEntityData(unsigned int targetId, unsigned int sourceId, int value, int mode);
 int cm_SendCopyEntityData(void* msg);
 void he_NotifyFriedhofEvent08(char*, void*, void*, int, int, int);
-char* gm_FindOrAllocHeadSet(int gender, int age);
+char* sim_GetCharacterInfoDirect(int gender, int age);
 int gm_GetSeasonTreasury(char* entity, char season);
 int gm_IsSlotEntryValid();
 int gm_AmountToUnits(int a, unsigned char k);
 int gm_ConvertUnitsToAmount(int a, unsigned char k);
 int gm_SameEntityId(int* wanted, int* entry);
-char* init_SpawnBuildingCharacter(int, int, int, int, int);
+char* sim_CreateCharacter(int, int, int, int, int);
 void ch_AssignHeadIcon(struct Figure*);
 #if defined(REBREW_GOLD)
 #endif
@@ -1006,7 +1006,7 @@ int gm_AssignBuildingResidents(BUILDING_RECORD* building, int count)
 		*(int*) (hit->f_10 + 0x40) = (*(int*) (&gm_ClockTimestampNow)) - (gm_RandomMod(4) & 0xffff) - 1;
 		*(int*) (hit->f_10 + 0x38) = gm_RandomMod(2) & 0xffff;
 		strncpy(hit->f_10 + 0x14, txt_TextTable.txt_TextEntries[1006 + (gm_RandomMod(0x95) & 0xffff)], 0xf);
-		tbl = gm_FindOrAllocHeadSet(*(int*) (hit->f_10 + 0x38), *(int*) (hit->f_10 + 0x34));
+		tbl = sim_GetCharacterInfoDirect(*(int*) (hit->f_10 + 0x38), *(int*) (hit->f_10 + 0x34));
 		*(int*) (hit->f_10 + 0x3c) = 0xff;
 		idx = gm_RandomMod(4) & 0xffff;
 		j = 4;
@@ -3128,7 +3128,7 @@ uint gv_ExAllocGraveyardWorker(void* req)
 		}
 	}
 #if GV_ADDON_CLIENT
-	init_SpawnBuildingCharacter(*(int*) (grave + 4), *(int*) ((char*) entity + 1), -1, 0, 0);
+	sim_CreateCharacter(*(int*) (grave + 4), *(int*) ((char*) entity + 1), -1, 0, 0);
 	ch_AssignHeadIcon((struct Figure*) grave);
 #endif
 	if (*(int*) entry == *(int*) ((char*) slot + 4)) {

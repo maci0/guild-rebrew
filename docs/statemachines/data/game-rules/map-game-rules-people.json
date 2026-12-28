@@ -26,7 +26,7 @@
       "basis": "source"
     },
     {
-      "function": "gm_UpdateActiveEntities",
+      "function": "sim_UpdateHealth",
       "module": "GOLDTL",
       "va": "0x004ff0f0",
       "basis": "native"
@@ -62,7 +62,7 @@
       "basis": "source"
     },
     {
-      "function": "gm_FindRichestEntity",
+      "function": "sim_eval_ReichsterEinwohner",
       "module": "GOLDTL",
       "va": "0x004fd400",
       "basis": "native"
@@ -212,7 +212,7 @@
     {
       "id": "richest-person-cache",
       "label": "Richest person cache",
-      "doc": "gm_FindRichestEntity keeps the richest living person in a cached record pointer with the year it was computed and that person's wealth.",
+      "doc": "sim_eval_ReichsterEinwohner keeps the richest living person in a cached record pointer with the year it was computed and that person's wealth.",
       "machine": "richest-person-cache"
     },
     {

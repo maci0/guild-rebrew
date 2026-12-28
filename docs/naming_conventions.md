@@ -41,6 +41,7 @@ Prefix witnesses in the current source tree:
 | `am_` | `am_Open1` score, start and execution callback registrations in Base `Develop/F3/f3_ai_method1.c` and Gold `DieGildeAddOn/ai/ai_methoden.c` |
 | `amt_` | Base `Develop/F3/f3_ai_mtools.c` method tools, including the shared score callback in Gold `DieGildeAddOn/ai/ai_objekte.c` |
 | `amt_` | Base `Develop/F3/f3_amt.c` office requests and slot lookups, retained in Gold `DieGildeAddOn/game/aemter.c` |
+| `sim_` | Base `Develop/F3/f3_sim.c` names simulation and tax routines retained in Gold `DieGildeAddOn/game/sim.c`. Match the disaster tags, tax dispatcher and residence fields across editions. Preserve spellings such as `sim_GetDesasterInfo` and `sim_ExSimDesaster`. |
 | `msg_` | Base `Develop/F3/f3_messages.c` names 18 notifications. Gold retains their order and format-ID families in `DieGildeAddOn/windows/notify.c`. |
 | `aimp_`, `aip_` | Base `Develop/F3/f3_ai_politician.c` privilege dispatch and purchase helpers in Gold `DieGildeAddOn/ai/ai_privilegien.c` |
 | `prv_`, `prvc_`, `prva_UniqueUnterschlagung` | Base `Develop/F3/f3_privs.c` names the evaluator, panel and 46 dispatch callbacks in Gold `DieGildeAddOn/game/privilegien.c`. Gold adds slots 46–57. |

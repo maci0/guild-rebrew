@@ -788,7 +788,7 @@ void evt_ExitScript(void* a);
 int cm_SendCopyEntityData(void* msg);
 void cm_RequestChangeBits(int entityId, int offset, int size, int setMask, int clearMask);
 int ch_StartMovement(int a, int b, int c, int d, int e, char* text);
-float gm_GetEntityMaxHealth(void* e);
+float sim_GetPlayerVitality(void* e);
 
 void he_FreeHandlungsEinheit(char*);
 void gm_AddTime(void* clock, int arg2, int arg3, int arg4);
@@ -873,7 +873,7 @@ void evt_RunScriptWithCommandline(char*, int, int);
 void d3_SelectUniverse(int, int);
 float gm_GetCityStatsSummary(char*);
 int gm_ApplyRandomDisease(char* entity, unsigned int* selectionOut, float* valueOut);
-float gm_GetEntityHealth(char*);
+float sim_GetPlayerHealth(char*);
 char* gm_LookupSpecialObject(int);
 void d3t_PartCreateSphereFlow(int, char*, int, struct RGBA_COLOR, float*, int, int, float, float, float, float, float);
 void* gm_SearchTable67(int id);
@@ -1085,7 +1085,7 @@ void he_HandleAccidentOutcome(int action, char* subject, char* owner, char* home
 		}
 		return;
 	}
-	f = gm_GetEntityMaxHealth((unsigned short*) p) * 0.5f;
+	f = sim_GetPlayerVitality((unsigned short*) p) * 0.5f;
 	if (health < f && he_GetEntityHomeTarget(p, &home_building_id, &home_object_id, 0) != 0 &&
 		*(int*) (p + 0x184) != 0) {
 		{
@@ -1202,7 +1202,7 @@ void he_ResolveAccidentOutcome(
 		cm_SendCopyEntityData(&m);
 	}
 	else {
-		f = gm_GetEntityMaxHealth(entity) * 0.5f;
+		f = sim_GetPlayerVitality(entity) * 0.5f;
 		if (value < f && he_GetEntityHomeTarget(entity, &x0, &x4, 0) != 0 && *(char**) (entity + 0x184) != 0) {
 			he_AssignActionSlot(0, 0, *(unsigned short*) entity, 0);
 			if (*(int*) (*(char**) (entity + 0x184) + 0x28) != -1) {
@@ -8175,7 +8175,7 @@ void he_RunSimEinwanderung(char* p)
 			ent = (BUILDING_RECORD*) (((int) spiel_BuildingStateData.lpGebaeudeINST) + v * 0xa9);
 			type = ent->type.u8;
 			if ((char) ((BUILDING_PROTOTYPE*) ((int) gm_QueryBaseRegistry.lpGebaeudePROT))[type].category == 1 &&
-				gm_GetBuildingSlotLimits(type, limits) != 0 && ent->f_65.u8 < (unsigned short) limits[0]) {
+				sim_GetGBSpec(type, limits) != 0 && ent->f_65.u8 < (unsigned short) limits[0]) {
 				found = 1;
 			}
 			n--;
@@ -8266,7 +8266,7 @@ void he_RunSimEinwanderung(char* p)
 					type = ent->type.u8;
 					if ((char) ((BUILDING_PROTOTYPE*) ((int) gm_QueryBaseRegistry.lpGebaeudePROT))[type].category ==
 							1 &&
-						gm_GetBuildingSlotLimits(type, limits) != 0 && ent->f_65.u8 < (unsigned short) limits[0]) {
+						sim_GetGBSpec(type, limits) != 0 && ent->f_65.u8 < (unsigned short) limits[0]) {
 						found = 1;
 					}
 					i--;
@@ -8562,7 +8562,7 @@ void RunSimKrankheiten(char* s)
 						he_ResolveAccidentOutcome(s, (char*) p, (char*) q, home2, r, g);
 					}
 					else {
-						if (g < gm_GetEntityHealth((char*) p) &&
+						if (g < sim_GetPlayerHealth((char*) p) &&
 							(((Player_RunSimKrankheiten*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[idx].type ==
 								 6 ||
 							 ((Player_RunSimKrankheiten*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[idx].type ==
@@ -10461,7 +10461,7 @@ void he_RunAction0x7f(char* u)
 			a = gm_CalcPersonWealth(((ENTITY_SLOT*) h)->entity_index.u16);
 			gm_ApplyEntityHealthDelta(
 				((ENTITY_SLOT*) h)->entity_index.u16,
-				-(int) ((int) gm_GetEntityHealth(h) * ((1.0f - f) * 0.5f))
+				-(int) ((int) sim_GetPlayerHealth(h) * ((1.0f - f) * 0.5f))
 			);
 			d = (a * f * 0.06f);
 			cm_RequestTransferCurrencyNoKill(((HE_ACTION_RECORD*) u)->f_ac.s32, -1, gm_ActiveTownIndex, d);

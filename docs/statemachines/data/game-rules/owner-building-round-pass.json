@@ -508,7 +508,7 @@
       ],
       "calls": [
         "gm_GetTypeWageBase",
-        "init_SpawnBuildingCharacter",
+        "sim_CreateCharacter",
         "cm_RequestTransferCurrencyNoKill",
         "gm_GetEntityRelation",
         "cm_RequestCopyEntityData",

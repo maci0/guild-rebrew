@@ -62448,7 +62448,7 @@
   {
     "va": 5220080,
     "size": 85,
-    "name": "fcn.004fa6f0",
+    "name": "sim_Supermap2Tile",
     "extent_history": [
       {
         "old_size": 96,
@@ -62462,7 +62462,7 @@
   {
     "va": 5220176,
     "size": 248,
-    "name": "fcn.004fa750",
+    "name": "sim_UpdateTileStats",
     "extent_history": [
       {
         "old_size": 248,
@@ -62560,7 +62560,7 @@
   {
     "va": 5221504,
     "size": 41,
-    "name": "fcn.004fac80",
+    "name": "sim_GetGBSpec",
     "extent_history": [
       {
         "old_size": 48,
@@ -62721,7 +62721,7 @@
   {
     "va": 5223984,
     "size": 21,
-    "name": "fcn.004fb630",
+    "name": "sim_GetDesasterInfo",
     "extent_history": [
       {
         "old_size": null,
@@ -62833,7 +62833,7 @@
   {
     "va": 5225616,
     "size": 143,
-    "name": "fcn.004fbc90",
+    "name": "sim_ExSimDesaster",
     "extent_history": [
       {
         "old_size": 144,
@@ -62847,7 +62847,7 @@
   {
     "va": 5225760,
     "size": 19,
-    "name": "fcn.004fbd20",
+    "name": "sim_GetAverageTalent",
     "extent_history": [
       {
         "old_size": 32,
@@ -62861,7 +62861,7 @@
   {
     "va": 5225792,
     "size": 137,
-    "name": "fcn.004fbd40",
+    "name": "sim_eval_StadtAusbau",
     "extent_history": [
       {
         "old_size": 144,
@@ -63022,7 +63022,7 @@
   {
     "va": 5227664,
     "size": 138,
-    "name": "fcn.004fc490",
+    "name": "sim_ViewTaxes",
     "extent_history": [
       {
         "old_size": 138,
@@ -63069,7 +63069,7 @@
   {
     "va": 5228032,
     "size": 253,
-    "name": "fcn.004fc600",
+    "name": "sim_BillTax",
     "extent_history": [
       {
         "old_size": 256,
@@ -63083,7 +63083,7 @@
   {
     "va": 5228288,
     "size": 253,
-    "name": "fcn.004fc700",
+    "name": "sim_BillGildenSteuer",
     "extent_history": [
       {
         "old_size": 256,
@@ -63097,7 +63097,7 @@
   {
     "va": 5228544,
     "size": 319,
-    "name": "fcn.004fc800",
+    "name": "sim_BillErbschaftSteuer",
     "extent_history": [
       {
         "old_size": 320,
@@ -63111,7 +63111,7 @@
   {
     "va": 5228864,
     "size": 292,
-    "name": "fcn.004fc940",
+    "name": "sim_BillZoll",
     "extent_history": [
       {
         "old_size": 304,
@@ -63125,12 +63125,12 @@
   {
     "va": 5229168,
     "size": 224,
-    "name": "fcn.004fca70"
+    "name": "sim_BillKirchenzehnt"
   },
   {
     "va": 5229392,
     "size": 197,
-    "name": "fcn.004fcb50",
+    "name": "sim_BillPlayerTaxes",
     "extent_history": [
       {
         "old_size": 208,
@@ -63221,7 +63221,7 @@
   {
     "va": 5231232,
     "size": 371,
-    "name": "fcn.004fd280",
+    "name": "sim_BillTaxes",
     "extent_history": [
       {
         "old_size": 371,
@@ -63242,7 +63242,7 @@
   {
     "va": 5231616,
     "size": 232,
-    "name": "fcn.004fd400",
+    "name": "sim_eval_ReichsterEinwohner",
     "extent_history": [
       {
         "old_size": 240,
@@ -63298,7 +63298,7 @@
   {
     "va": 5232512,
     "size": 579,
-    "name": "fcn.004fd780",
+    "name": "sim_Religion",
     "extent_history": [
       {
         "old_size": 592,
@@ -63326,12 +63326,12 @@
   {
     "va": 5233104,
     "size": 96,
-    "name": "fcn.004fd9d0"
+    "name": "sim_GetCharacterInfoDirect"
   },
   {
     "va": 5233200,
     "size": 518,
-    "name": "fcn.004fda30",
+    "name": "sim_GetCharacterInfo",
     "extent_history": [
       {
         "old_size": 528,
@@ -63471,7 +63471,7 @@
   {
     "va": 5235824,
     "size": 379,
-    "name": "fcn.004fe470",
+    "name": "sim_CreateCharacter",
     "extent_history": [
       {
         "old_size": 384,
@@ -63499,7 +63499,7 @@
   {
     "va": 5238352,
     "size": 167,
-    "name": "fcn.004fee50",
+    "name": "sim_SetPlayersAge",
     "extent_history": [
       {
         "old_size": 167,
@@ -63520,7 +63520,7 @@
   {
     "va": 5238528,
     "size": 125,
-    "name": "fcn.004fef00",
+    "name": "sim_GetPlayersMaxAge",
     "extent_history": [
       {
         "old_size": 125,
@@ -63541,7 +63541,7 @@
   {
     "va": 5238656,
     "size": 104,
-    "name": "fcn.004fef80",
+    "name": "sim_GetPlayerHealth",
     "extent_history": [
       {
         "old_size": 112,
@@ -63555,7 +63555,7 @@
   {
     "va": 5238768,
     "size": 77,
-    "name": "fcn.004feff0",
+    "name": "sim_GetPlayerVitality",
     "extent_history": [
       {
         "old_size": 80,
@@ -63569,7 +63569,7 @@
   {
     "va": 5238848,
     "size": 56,
-    "name": "fcn.004ff040",
+    "name": "sim_GetPlayerHealthRatio",
     "extent_history": [
       {
         "old_size": 64,
@@ -63597,7 +63597,7 @@
   {
     "va": 5239024,
     "size": 282,
-    "name": "fcn.004ff0f0",
+    "name": "sim_UpdateHealth",
     "extent_history": [
       {
         "old_size": 282,
@@ -63716,7 +63716,7 @@
   {
     "va": 5242800,
     "size": 60,
-    "name": "fcn.004fffb0",
+    "name": "sim_NPCIsChild",
     "extent_history": [
       {
         "old_size": 64,
@@ -63730,7 +63730,7 @@
   {
     "va": 5242864,
     "size": 484,
-    "name": "fcn.004ffff0",
+    "name": "sim_LookForResidence",
     "extent_history": [
       {
         "old_size": 496,
@@ -63744,7 +63744,7 @@
   {
     "va": 5243360,
     "size": 83,
-    "name": "fcn.005001e0",
+    "name": "sim_SetResidence",
     "extent_history": [
       {
         "old_size": 83,
@@ -63931,7 +63931,7 @@
   {
     "va": 5245504,
     "size": 354,
-    "name": "fcn.00500a40",
+    "name": "sim_UpdateSimStats",
     "extent_history": [
       {
         "old_size": 354,

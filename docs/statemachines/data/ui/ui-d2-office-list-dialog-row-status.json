@@ -5,7 +5,7 @@
   "parent": "ui-d2-office-list-dialog",
   "subsystem": "ui",
   "kind": "dispatcher",
-  "summary": "For each listed person the rebuild picks the fourth status icon (row field +0x28, drawn in the lower right corner of the portrait tile): icon 0x6cb when the local player has a running action 0x45, HE_ERPRESSUNG (blackmail), against the person, otherwise one of four icons by gm_GetEntityHealth thresholds.",
+  "summary": "For each listed person the rebuild picks the fourth status icon (row field +0x28, drawn in the lower right corner of the portrait tile): icon 0x6cb when the local player has a running action 0x45, HE_ERPRESSUNG (blackmail), against the person, otherwise one of four icons by sim_GetPlayerHealth thresholds.",
   "sources": [
     {
       "function": "d2_RunOfficeListDialog",
@@ -30,7 +30,7 @@
       "init": 500,
       "min": 0,
       "max": 1000,
-      "doc": "gm_GetEntityHealth(person) as an integer. Thresholds are the floats at 0x662cf8 (100.0), 0x664e88 (350.0 per the C source) and 0x6660d4 (650.0 per the C source)."
+      "doc": "sim_GetPlayerHealth(person) as an integer. Thresholds are the floats at 0x662cf8 (100.0), 0x664e88 (350.0 per the C source) and 0x6660d4 (650.0 per the C source)."
     },
     {
       "name": "text4",
@@ -79,7 +79,7 @@
       "label": "0x6d2 below 100",
       "value": "0x6d2",
       "kind": "final",
-      "doc": "The card shows icon 0x6d2, the lowest of four grades of the value gm_GetEntityHealth returns."
+      "doc": "The card shows icon 0x6d2, the lowest of four grades of the value sim_GetPlayerHealth returns."
     },
     {
       "id": "t-6d1",
@@ -137,7 +137,7 @@
       ],
       "src": "0x005cb161",
       "calls": [
-        "gm_GetEntityHealth"
+        "sim_GetPlayerHealth"
       ],
       "doc": "No action is running and the person's value is below 100, the lowest grade."
     },

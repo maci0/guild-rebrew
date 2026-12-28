@@ -166,7 +166,7 @@
         "ret = 1"
       ],
       "calls": [
-        "gm_PosToStatsGrid",
+        "sim_Supermap2Tile",
         "gm_GetBuildingProtLevel",
         "gm_RandomMod",
         "gm_CalcOwnerAndStockValue"

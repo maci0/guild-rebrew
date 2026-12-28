@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 678" width="420" height="678" role="img" aria-labelledby="t d" data-machine="round-counters-advance" data-key="d03aacef2a86" data-body="0 74 420 604">
-<title id="t">Round counters advance</title><desc id="d">gm_AdvanceRoundCounters runs inside the yearly round update. It shifts five statistic histories by one year, recomputes the tax slots of all 768 persons, applies the faith law and clears the per round counters of all 256 buildings.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 678" width="420" height="678" role="img" aria-labelledby="t d" data-machine="round-counters-advance" data-key="cd8d44cb236b" data-body="0 74 420 604">
+<title id="t">Round counters advance</title><desc id="d">sim_BillTaxes runs inside the yearly round update. It shifts five statistic histories by one year, recomputes the tax slots of all 768 persons, applies the faith law and clears the per round counters of all 256 buildings.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

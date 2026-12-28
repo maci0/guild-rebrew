@@ -518,7 +518,7 @@ int cm_RequestCopyEntityData(int, int, int, int);
 int amt_GetAmtProtByAmtType(int i, void* out);
 int amt_GetAmtInstByType(int i, void* out);
 int amt_RequestSetNewAmtstraeger(unsigned char a, void* p, int b);
-void gm_SetEntityAge(void* p, unsigned short h);
+void sim_SetPlayersAge(void* p, unsigned short h);
 int gm_GetRangeStatId(int, int);
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
 unsigned char* gm_AddObjekt(void);
@@ -2223,7 +2223,7 @@ int amt_InitOfficeHolders(void)
 			}
 		}
 		cm_RequestChangeAttribute();
-		gm_SetEntityAge(p, age);
+		sim_SetPlayersAge(p, age);
 		k = amt_RequestSetNewAmtstraeger((unsigned char) shuffledIds[i], p, 0xff);
 		if (k != -1) {
 			while (1) {

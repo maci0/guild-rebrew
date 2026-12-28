@@ -320,15 +320,15 @@
   {
     "functions": [
       "gm_CalcEntityHealthScore",
-      "gm_CheckEntityAgeLimit",
-      "gm_CollectPopulationStats",
+      "sim_NPCIsChild",
+      "sim_UpdateSimStats",
       "gm_FindAndReserveEntity",
-      "gm_FindAvailableResidence",
+      "sim_LookForResidence",
       "gm_FindFallbackPublicBuilding",
       "gm_FreeHeadIconTable",
-      "gm_GetEntityHealth",
-      "gm_GetEntityHealthRatio",
-      "gm_GetEntityMaxHealth",
+      "sim_GetPlayerHealth",
+      "sim_GetPlayerHealthRatio",
+      "sim_GetPlayerVitality",
       "init_LoadCharacterNames",
       "sim_AdvanceGameClock",
       "sim_ClaimResident",
@@ -339,7 +339,7 @@
       "sim_IsUnrelated",
       "sim_LoadBmpShape",
       "sim_NextServiceBuilding",
-      "sim_PriorityUpdate",
+      "sim_SetResidence",
       "sim_SetSyncParams",
       "sim_StartEntityQueryByType",
       "sim_WalkDirectory",
@@ -347,7 +347,7 @@
     ],
     "verdict": "machine",
     "machine": "gm-game-clock",
-    "reason": "Clock carry (gm_AddTime, sim_AdvanceGameClock). Also primary source of sim-create-citizen, sim-find-and-match-parents, sim-service-building-cursor, gm-head-icon-table and gm-spieler-reserved-flag, and of the move-in transitions of gm-spieler-residence-link. gm_FindAvailableResidence, gm_CollectPopulationStats, sim_IsUnrelated and the directory walkers keep no state between calls. Also a source of server-game-loop-tick, which calls sim_AdvanceGameClock and sim_SetSyncParams. Also part of meisterpruefung-trigger through gm_CalcActionCompletionTime, its training-progress guard. The health getters, gm_CompareGameTime and gm_GetElapsedMinutes keep no state."
+    "reason": "Clock carry (gm_AddTime, sim_AdvanceGameClock). Also primary source of sim-create-citizen, sim-find-and-match-parents, sim-service-building-cursor, gm-head-icon-table and gm-spieler-reserved-flag, and of the move-in transitions of gm-spieler-residence-link. sim_LookForResidence, sim_UpdateSimStats, sim_IsUnrelated and the directory walkers keep no state between calls. Also a source of server-game-loop-tick, which calls sim_AdvanceGameClock and sim_SetSyncParams. Also part of meisterpruefung-trigger through gm_CalcActionCompletionTime, its training-progress guard. The health getters, gm_CompareGameTime and gm_GetElapsedMinutes keep no state."
   },
   {
     "functions": ["gm_CanEvaluateMaster"],

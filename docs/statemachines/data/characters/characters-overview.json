@@ -50,7 +50,7 @@
       "basis": "source"
     },
     {
-      "function": "gm_SelectEntityHeadSet",
+      "function": "sim_GetCharacterInfo",
       "module": "GOLDTL",
       "va": "0x004fda30",
       "basis": "native"
@@ -211,7 +211,7 @@
     {
       "id": "gm-portrait-scratch-ring",
       "label": "Custom portrait head set ring",
-      "doc": "Characters with a custom portrait name (entity +0x1f4 and portrait id +0x18c) get a head set built on the fly. gm_SelectEntityHeadSet keeps eight scratch head sets and a cursor; each request advances the cursor modulo 8 and overwrites that entry with the name and four copies of the portrait id minus 0x639, so up to eight are valid at once.",
+      "doc": "Characters with a custom portrait name (entity +0x1f4 and portrait id +0x18c) get a head set built on the fly. sim_GetCharacterInfo keeps eight scratch head sets and a cursor; each request advances the cursor modulo 8 and overwrites that entry with the name and four copies of the portrait id minus 0x639, so up to eight are valid at once.",
       "machine": "gm-portrait-scratch-ring"
     },
     {

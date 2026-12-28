@@ -4239,7 +4239,7 @@ typedef D3_OBJECT_VIEW_TL SCENE_OBJECT_VIEW;
 
 int sprintf(char* buf, const char* fmt, ...);
 unsigned short* gm_ff_Objekt(int, int, ...);
-int gm_SelectEntityHeadSet(int);
+int sim_GetCharacterInfo(int);
 int vfs_TFindFileName(char*, void*, void*, char*);
 int ch_CreateMesh(void*, char*, void*);
 void ch_StartLoopingAnimation(void*, void*);
@@ -4332,7 +4332,7 @@ int ls_LoadCharacter(void* stream)
 			if (vfs_TFindFileName(path, vfs_RootDir, vfs_RootDir, text) == 0) {
 				p = *(char**) (rec + 0x12c);
 				*(p + 0x1f4) = 0;
-				strcpy(rec + 0x170, (char*) (gm_SelectEntityHeadSet(*(unsigned short*) p) + 4));
+				strcpy(rec + 0x170, (char*) (sim_GetCharacterInfo(*(unsigned short*) p) + 4));
 				p = strrchr(rec + 0x170, '_');
 				if (p != 0) {
 					strcpy(rec + 0x130, p + 1);

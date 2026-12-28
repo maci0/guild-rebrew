@@ -659,7 +659,7 @@ int gm_CalcBuildingRoundBalance(void*, int, int*);
 void he_FreeHandlungsEinheit(HE_ACTION*);
 void d3_SetObjectAngle(char*, void*);
 void gm_PackGameTime(void*, void*);
-int gm_CalcEntityTaxSlots(unsigned short, int*, int);
+int sim_BillPlayerTaxes(unsigned short, int*, int);
 void sb_PlayByName(char*, char*, int, int, int, int, int);
 void sv_UpdateScrollPerga(void);
 int gm_CheckAndCollectEntityDebt(void*, int);
@@ -678,7 +678,7 @@ void gm_HasGuildHall(int);
 int gm_CollectBuildingObjectSlots(unsigned char*, void*);
 void* sim_StartEntityQueryByType(unsigned char*);
 unsigned char* gm_FindBuildingPrimarySlot(unsigned char*);
-int init_SpawnBuildingCharacter(int, int, int, int, int);
+int sim_CreateCharacter(int, int, int, int, int);
 int gm_SumQueryEntryValues(int, char);
 int gm_GetEntityRelation(int, int);
 void gm_ReplenishOfficeCandidates(void);
@@ -691,11 +691,11 @@ int srv_FormatStatEntity(void*);
 int amt_UpdateAllOffices(void);
 int gm_UpdateAllTitles(void);
 void gm_UpdateEconomyStats(void);
-void gm_GetDisasterState(void*);
+void sim_GetDesasterInfo(void*);
 void gm_InitDisasterState(int, int, int, float);
 void gm_UpdateDisasterState(void);
 int gm_UpdateBuildingSubsidies(void);
-int gm_AdvanceRoundCounters(int);
+int sim_BillTaxes(int);
 int init_AllocateGebaeudeSceneSlot(unsigned char*);
 int sv_MessageBox(void*, int);
 void gm_ApplyHourlyEntityUpdates(void);
@@ -711,7 +711,7 @@ void he_RunDailyActionMaintenance(void);
 int gm_RunRoundPostActionsNoop(void);
 void* cm_GetCommandResult(int);
 int cm_RequestAllocSpieler(int, int, int, short, int, unsigned char, int, int);
-void gm_SelectEntityHeadSet(int);
+void sim_GetCharacterInfo(int);
 void* gm_AllocMissionJob(int, int, ...);
 void srv_InitBuildingTypeTable(void);
 void bc_Init(int);
@@ -6738,7 +6738,7 @@ typedef struct {
 	pos14_7f4c00 clock;
 	short e;
 	short f;
-	short out; /* +0x12, written by gm_FindRichestEntity */
+	short out; /* +0x12, written by sim_eval_ReichsterEinwohner */
 } Pos;         /* 0x14 */
 #pragma pack()
 
@@ -6853,7 +6853,7 @@ void gm_BeginPlayerTurn(void)
 	gm_BuildDealSummary((*(int*) &gm_LocalPlayerSlot) & 0xffff, zusammenfassung);
 	gm_UpdateDaylightSchedule((int) &uhr_pos);
 	hud_State.gm_CachedSeasonIndex = gm_QuerySeason((int*) &uhr_pos);
-	gm_FindRichestEntity(&uhr_pos.out, &i);
+	sim_eval_ReichsterEinwohner(&uhr_pos.out, &i);
 	i = 0;
 	timer_msg.stamp = uhr_pos.clock.a;
 	timer_msg.now = timeGetTime();
@@ -7754,7 +7754,7 @@ void d2_RunRoundSummaryDialog(void)
 		d1f8 += priv[1] + priv[2];
 		c1fc += priv[1] + priv[2];
 	}
-	n = gm_CalcEntityTaxSlots(((*(int*) &gm_LocalPlayerSlot)), (int*) &revenue, 0);
+	n = sim_BillPlayerTaxes(((*(int*) &gm_LocalPlayerSlot)), (int*) &revenue, 0);
 	if (n != 0) {
 		i = 0;
 		do {
@@ -8289,7 +8289,7 @@ void gm_UpdateOwnerBuildings(unsigned int arg)
 										q = sim_StartEntityQueryByType(((ENTITY_SLOT*) tile2)->current_building.up);
 										if (q != 0 && *(int*) (q + 2) != -1) {
 											anzahl++;
-											init_SpawnBuildingCharacter(
+											sim_CreateCharacter(
 												((ENTITY_SLOT*) tile2)->entity_id.s32,
 												*(int*) (((ENTITY_SLOT*) tile2)->current_building.s32 + 1),
 												*(int*) (q + 2),
@@ -8302,7 +8302,7 @@ void gm_UpdateOwnerBuildings(unsigned int arg)
 										q = gm_FindBuildingPrimarySlot((unsigned char*) p);
 										if (q != 0 && *(int*) (q + 2) != -1) {
 											anzahl++;
-											init_SpawnBuildingCharacter(
+											sim_CreateCharacter(
 												((ENTITY_SLOT*) tile2)->entity_id.s32,
 												p->entity_id.s32,
 												*(int*) (q + 2),
@@ -8554,7 +8554,7 @@ void gm_RunRoundUpdate(void)
 
 	tmpIdx = -1;
 	savedSpeed = *&d3snd_AmbientEnabled;
-	gm_UpdateBuildingGridStats();
+	sim_UpdateTileStats();
 	loopStat = 0;
 	do {
 		srv_FormatStatEntity(&((ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[loopStat]);
@@ -8654,13 +8654,13 @@ void gm_RunRoundUpdate(void)
 		} while ((int) entPtr < ((int) ((char (*)[])((char*) spiel_ActorSlots.g_entity_base + 0x4)) + 0x4));
 		cm_StepCommandQueue();
 		Sleep(100);
-		gm_UpdateActiveEntities();
+		sim_UpdateHealth();
 		cm_StepCommandQueue();
 		Sleep(100);
 		gm_RefreshEntityChainStats();
 		cm_StepCommandQueue();
 		Sleep(100);
-		gm_AdvanceRoundCounters(3);
+		sim_BillTaxes(3);
 		gm_UpdateBuildingSubsidies();
 		cm_StepCommandQueue();
 		Sleep(100);
@@ -8679,7 +8679,7 @@ void gm_RunRoundUpdate(void)
 		cm_StepCommandQueue();
 		Sleep(100);
 		gm_UpdateEconomyStats();
-		gm_GetDisasterState(&st);
+		sim_GetDesasterInfo(&st);
 		if (st.head == -1) {
 			gm_InitDisasterState(1, 0x3f800000, 0x3f000000, (10.0 - (double) (4 - gm_DifficultyLevel) * 2.5));
 		}
@@ -8698,7 +8698,7 @@ void gm_RunRoundUpdate(void)
 		gm_ReplenishOfficeCandidates();
 	}
 	else {
-		gm_AdvanceRoundCounters(2);
+		sim_BillTaxes(2);
 	}
 	ptr = (unsigned int*) ((int) ((char (*)[])((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4)) + 0x1e8);
 	do {
@@ -8860,12 +8860,12 @@ void gm_CreateSetupFamily(void)
 	child->home = p->home;
 	child->parent = p->id;
 	strcpy(child->name, txt_TextTable.txt_TextEntries[TXT_FEMALE_NAMES + gm_RandomMod(0x70)]);
-	gm_SelectEntityHeadSet(child->slot);
+	sim_GetCharacterInfo(child->slot);
 	spouse->look = p->look;
 	spouse->home = p->home;
 	spouse->parent = p->id;
 	strcpy(spouse->name, txt_TextTable.txt_TextEntries[679 + gm_RandomMod(0xbf)]);
-	gm_SelectEntityHeadSet(spouse->slot);
+	sim_GetCharacterInfo(spouse->slot);
 	child->spouse = spouse->id;
 	spouse->spouse = child->id;
 	p->partner = spouse->id;
