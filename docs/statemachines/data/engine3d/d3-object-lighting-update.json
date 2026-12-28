@@ -5,28 +5,28 @@
   "parent": "d3-render-scene-frame",
   "subsystem": "engine3d",
   "kind": "sequence",
-  "summary": "GOLD d3_UpdateObjectLighting recomputes the vertex colours of one object: select the LOD page, refresh the view transform, fill ambient light, collect and accumulate the lights that reach the object, convert to vertex colours and update child lights.",
+  "summary": "GOLD d3l_CalcObject recomputes the vertex colours of one object: select the LOD page, refresh the view transform, fill ambient light, collect and accumulate the lights that reach the object, convert to vertex colours and update child lights.",
   "sources": [
     {
-      "function": "d3_UpdateObjectLighting",
+      "function": "d3l_CalcObject",
       "module": "GOLD",
       "va": "0x00453270",
       "basis": "native"
     },
     {
-      "function": "d3_UpdateObjectLodAndLighting",
+      "function": "d3l_PrepObject",
       "module": "GOLD",
       "va": "0x00452ee0",
       "basis": "source"
     },
     {
-      "function": "d3_UpdateChildObjectLightCallback",
+      "function": "LightCalcRandomHelper",
       "module": "GOLD",
       "va": "0x00452d80",
       "basis": "source"
     },
     {
-      "function": "d3_UpdateObjectHierarchyLighting",
+      "function": "d3l_CalcObjectTree",
       "module": "GOLD",
       "va": "0x00453570",
       "basis": "source"
@@ -54,7 +54,7 @@
       "init": 1,
       "min": 0,
       "max": 16,
-      "doc": "Lights found by d3_CollectAffectingLights."
+      "doc": "Lights found by CreateLightCacheHelper."
     },
     {
       "name": "hardware",
@@ -81,8 +81,8 @@
   "events": [
     {
       "id": "update",
-      "label": "d3_UpdateObjectLighting(o)",
-      "doc": "Visited through d3_UpdateObjectHierarchyLighting with mask 0x240."
+      "label": "d3l_CalcObject(o)",
+      "doc": "Visited through d3l_CalcObjectTree with mask 0x240."
     },
     {
       "id": "step",
@@ -100,17 +100,17 @@
     {
       "id": "prepare",
       "label": "LOD and view",
-      "doc": "Render lock incremented, d3_UpdateObjectLodAndLighting: view position, bounding radius squared, d3_FillCameCoordObject when mask 4 of +0x210 is set, mesh callback +0x1ec when mask 0x20 is set. Ambient colour written to every vertex."
+      "doc": "Render lock incremented, d3l_PrepObject: view position, bounding radius squared, d3_FillCameCoordObject when mask 4 of +0x210 is set, mesh callback +0x1ec when mask 0x20 is set. Ambient colour written to every vertex."
     },
     {
       "id": "collect",
       "label": "Collect lights",
-      "doc": "First pass counts lights with d3_CollectAffectingLights (visit mask 10)."
+      "doc": "First pass counts lights with CreateLightCacheHelper (visit mask 10)."
     },
     {
       "id": "accumulate",
       "label": "Accumulate lights",
-      "doc": "List allocated, second collect pass, d3_AccumulateObjectLights, list freed."
+      "doc": "List allocated, second collect pass, calclight, list freed."
     },
     {
       "id": "colours",
@@ -136,7 +136,7 @@
       "event": "update",
       "calls": [
         "d3_GetActiveLOD",
-        "d3_UpdateObjectLodAndLighting"
+        "d3l_PrepObject"
       ],
       "src": "0x004532c5",
       "doc": "The object needs new vertex colours, for example after it moved or the daylight changed. Scene drawing is locked meanwhile."
@@ -147,7 +147,7 @@
       "event": "step",
       "calls": [
         "d3_EnumObjectsUniverse",
-        "d3_CollectAffectingLights"
+        "CreateLightCacheHelper"
       ],
       "src": "0x00453339",
       "doc": "Mesh detail level and view position are current and every vertex holds the ambient colour; now find the lamps and fires near the object."
@@ -159,7 +159,7 @@
       "guard": "light_count > 0",
       "calls": [
         "m_alloc",
-        "d3_AccumulateObjectLights",
+        "calclight",
         "m_free_debug"
       ],
       "src": "0x0045337e",
@@ -188,10 +188,10 @@
         "ret = 1"
       ],
       "calls": [
-        "d3_ApplyMaterialVertexColors",
-        "d3_UpdateChildObjectLightCallback"
+        "d3l_UpdateAlphaValues",
+        "LightCalcRandomHelper"
       ],
-      "doc": "Hardware rendering: the RGB sums are scaled down so the largest channel is at most 255. Child lights (visit mask 4): light nodes of the pair are freed and, when the light radius at +0x94 is not 0, its view position and squared range are refreshed and d3_CollectObjectPointLighting runs. The object stores gm_GameTicks at +0x44 and LightingUpdateCount in its model. Render lock decremented.",
+      "doc": "Hardware rendering: the RGB sums are scaled down so the largest channel is at most 255. Child lights (visit mask 4): light nodes of the pair are freed and, when the light radius at +0x94 is not 0, its view position and squared range are refreshed and calcrlight runs. The object stores gm_GameTicks at +0x44 and LightingUpdateCount in its model. Render lock decremented.",
       "src": "0x0045352c",
       "guard": "hardware"
     },
@@ -204,16 +204,16 @@
         "ret = 1"
       ],
       "calls": [
-        "d3_ApplyMaterialVertexColors",
-        "d3_UpdateChildObjectLightCallback"
+        "d3l_UpdateAlphaValues",
+        "LightCalcRandomHelper"
       ],
-      "doc": "Software rendering: the luminance 0.3 R + 0.59 G + 0.11 B, clamped to 255, is stored instead. Child lights (visit mask 4): light nodes of the pair are freed and, when the light radius at +0x94 is not 0, its view position and squared range are refreshed and d3_CollectObjectPointLighting runs. The object stores gm_GameTicks at +0x44 and LightingUpdateCount in its model. Render lock decremented.",
+      "doc": "Software rendering: the luminance 0.3 R + 0.59 G + 0.11 B, clamped to 255, is stored instead. Child lights (visit mask 4): light nodes of the pair are freed and, when the light radius at +0x94 is not 0, its view position and squared range are refreshed and calcrlight runs. The object stores gm_GameTicks at +0x44 and LightingUpdateCount in its model. Render lock decremented.",
       "src": "0x0045348d",
       "guard": "!hardware"
     }
   ],
   "notes": [
     "GOLD only (Europa1400Gold.exe). The stage order and guards were read from the bytes at 0x00453270; they agree with the C text.",
-    "The hardware colour loop (0x004533a9 to 0x0045348b) and the software loop (0x0045348d to 0x004534ef) were compared with d3_UpdateObjectLighting:44-80 instruction by instruction and agree: the hardware loop scales R, G and B by 255 / max when the largest channel exceeds 255 (0x005eb784) and stores them in bytes +0x46, +0x45, +0x44 of the vertex; the software loop stores min(0xff, 0.3 R + 0.59 G + 0.11 B) (0x005ebb30, 0x005eb99c, 0x005ebb34) in byte +0x46; both copy +0x44 to +0x40."
+    "The hardware colour loop (0x004533a9 to 0x0045348b) and the software loop (0x0045348d to 0x004534ef) were compared with d3l_CalcObject:44-80 instruction by instruction and agree: the hardware loop scales R, G and B by 255 / max when the largest channel exceeds 255 (0x005eb784) and stores them in bytes +0x46, +0x45, +0x44 of the vertex; the software loop stores min(0xff, 0.3 R + 0.59 G + 0.11 B) (0x005ebb30, 0x005eb99c, 0x005ebb34) in byte +0x46; both copy +0x44 to +0x40."
   ]
 }

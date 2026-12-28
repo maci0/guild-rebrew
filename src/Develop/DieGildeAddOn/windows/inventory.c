@@ -9844,7 +9844,7 @@ void d3_ChangeObjectTreeTransparency(int a, int p);
 void d2_ClearRadioGroup(int a);
 /* Pickable bit of the preview, cleared while its attachments are coloured. */
 #ifdef REBREW_GOLD
-void d3_UpdateObjectLighting(int object);
+void d3l_CalcObject(int object);
 #endif
 
 #if defined(REBREW_GOLD)
@@ -9995,7 +9995,7 @@ void ob_HandleBepflanzung(char* building)
 				can_plant_here = 0;
 			}
 #ifdef REBREW_GOLD
-			d3_UpdateObjectLighting(preview_object);
+			d3l_CalcObject(preview_object);
 #endif
 		}
 		if (can_plant_here) {
@@ -10042,7 +10042,7 @@ void ob_HandleBepflanzung(char* building)
 					d3_SetObjectPosition(tmp, place);
 					d3t_SetObject(tmp, world, tmp + 0x84, 0x32, 0x20);
 #ifdef REBREW_GOLD
-					d3_UpdateObjectLighting(tmp);
+					d3l_CalcObject(tmp);
 #endif
 				}
 			}

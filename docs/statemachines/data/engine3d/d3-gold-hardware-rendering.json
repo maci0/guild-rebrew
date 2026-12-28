@@ -79,10 +79,10 @@
       "calls": [
         "d3_EnumObjectsUniverseNoUserData(d3_CleanupObjectAuxSlots)",
         "d3_ResetFloorTileCache",
-        "d3_InvalidateSkyGrid",
+        "d3sky_Invalidate",
         "d3_InvalidateAll",
         "d3_ReloadAllTextures",
-        "UpdateSceneLighting"
+        "d3l_Calc"
       ],
       "doc": "Hardware rendering is switched on. Object aux slots are cleaned when the engine is up, the floor tile cache and the active sky's dome vertices are reset, and because the value changed the scene cache, textures and lighting are rebuilt when the engine is initialised.",
       "src": "d3_SetHardwareStatus:9"
@@ -95,7 +95,7 @@
       "calls": [
         "d3_EnumObjectsUniverseNoUserData(d3_CleanupObjectAuxSlots)",
         "d3_ResetFloorTileCache",
-        "d3_InvalidateSkyGrid"
+        "d3sky_Invalidate"
       ],
       "doc": "A repeated request still cleans the aux slots and resets the floor tile and sky dome caches, but textures are not reloaded because the value did not change.",
       "src": "d3_SetHardwareStatus:7"
@@ -111,7 +111,7 @@
       "calls": [
         "d3_InvalidateAll",
         "d3_ReloadAllTextures",
-        "UpdateSceneLighting"
+        "d3l_Calc"
       ],
       "doc": "Hardware rendering is switched off, or no device exists. When the engine is initialised the scene cache, textures and lighting are rebuilt for the software path.",
       "src": "d3_SetHardwareStatus:24"

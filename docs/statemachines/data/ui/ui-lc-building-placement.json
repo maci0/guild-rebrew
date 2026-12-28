@@ -321,7 +321,7 @@
         "colour = near_site ? 1 : 2"
       ],
       "calls": [
-        "UpdateSceneLighting",
+        "d3l_Calc",
         "io_ClearInputButtonFlags",
         "gm_RandomMod",
         "d3_LoadObjectFile",

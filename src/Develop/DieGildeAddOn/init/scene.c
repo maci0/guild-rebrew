@@ -3839,7 +3839,7 @@ void d3_RebuildSceneQuadtreeAndLighting(void)
 		((void (*)(int)) d3q_Delete)(d3_SceneCellTree);
 		d3_SceneCellTree = d3q_Create(0, 0x40, 8, 7);
 	}
-	UpdateSceneLighting(1);
+	d3l_Calc(1);
 }
 
 /* ADDRESS: GOLDDETL 0x004ff8f0 */

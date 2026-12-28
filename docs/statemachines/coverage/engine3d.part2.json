@@ -23,7 +23,7 @@
       "d3_LerpRangeInt",
       "d3_LoadAnimatedTextureFrames",
       "d3_LoadOrReuseTexture",
-      "d3_LoadTexturePaletteBmp",
+      "LoadTextureSoft",
       "d3_LoadTextureSurface",
       "d3_PackTextureFlags",
       "d3_ReleaseAllRenderTextures",
@@ -65,21 +65,21 @@
   },
   {
     "functions": [
-      "InitColorTable",
-      "d3_CreateSky",
+      "d3sky_Init",
+      "d3sky_Create",
       "d3_CreateSkyDomeBuffers",
-      "d3_CreateSkyLayer",
-      "d3_DestroySkySystem",
-      "d3_FreeSkyDome",
-      "d3_RebuildSkyDomeMesh",
+      "d3sky_CreateLayer",
+      "d3sky_Done",
+      "d3sky_Delete",
+      "d3sky_RecalcVertices",
       "d3_ReleaseSkyDomeBuffers",
-      "d3_RemoveSkyLayer",
-      "d3_RenderSkyLayer",
-      "d3_InvalidateSkyGrid",
-      "d3_SetSkyLayerScrollSpeed",
-      "d3_SetSkyLayerTexture",
-      "d3_SetSkyLayerTransition",
-      "d3_UpdateAndRenderSky"
+      "d3sky_DeleteLayer",
+      "d3sky_DrawLayer",
+      "d3sky_Invalidate",
+      "d3sky_LayerSetMove",
+      "d3sky_LayerReplaceTexture",
+      "d3sky_LayerSetFade",
+      "d3sky_Draw"
     ],
     "verdict": "machine",
     "machine": "d3-sky-dome-update"
@@ -323,7 +323,7 @@
     "machine": "d3-character-box-selection"
   },
   {
-    "functions": ["d3_UpdateChildObjectLightCallback"],
+    "functions": ["LightCalcRandomHelper"],
     "verdict": "part-of",
     "machine": "d3-object-lighting-update",
     "reason": "Child light refresh in the last stage of GOLD relighting."
@@ -401,18 +401,18 @@
     "machine": "d3-object-view-matrix-cache"
   },
   {
-    "functions": ["d3_UpdateObjectHierarchyLighting"],
+    "functions": ["d3l_CalcObjectTree"],
     "verdict": "part-of",
     "machine": "d3-object-lighting-update",
     "reason": "Visitor that fires the update event for every node with mask 0x240."
   },
   {
-    "functions": ["d3_UpdateObjectLighting"],
+    "functions": ["d3l_CalcObject"],
     "verdict": "machine",
     "machine": "d3-object-lighting-update"
   },
   {
-    "functions": ["d3_UpdateObjectLodAndLighting"],
+    "functions": ["d3l_PrepObject"],
     "verdict": "part-of",
     "machine": "d3-object-lighting-update",
     "reason": "Prepare stage of GOLD relighting: view position, LOD mesh and mesh callback."

@@ -8385,17 +8385,17 @@
   {
     "va": 4529776,
     "size": 135,
-    "name": "fcn.00451e70"
+    "name": "ResetRandomLight"
   },
   {
     "va": 4529920,
     "size": 924,
-    "name": "d3_ApplyLightFlicker"
+    "name": "AdvanceRandomLight"
   },
   {
     "va": 4530848,
     "size": 1673,
-    "name": "fcn.004522a0",
+    "name": "calclight",
     "extent_history": [
       {
         "old_size": 1680,
@@ -8409,22 +8409,22 @@
   {
     "va": 4532528,
     "size": 1098,
-    "name": "fcn.00452930"
+    "name": "calcrlight"
   },
   {
     "va": 4533632,
     "size": 124,
-    "name": "fcn.00452d80"
+    "name": "LightCalcRandomHelper"
   },
   {
     "va": 4533760,
     "size": 45,
-    "name": "fcn.00452e00"
+    "name": "d3l_AdvanceRandom"
   },
   {
     "va": 4533808,
     "size": 166,
-    "name": "fcn.00452e30",
+    "name": "d3l_FreeRandomData",
     "extent_history": [
       {
         "old_size": 176,
@@ -8438,17 +8438,17 @@
   {
     "va": 4533984,
     "size": 167,
-    "name": "fcn.00452ee0"
+    "name": "d3l_PrepObject"
   },
   {
     "va": 4534160,
     "size": 363,
-    "name": "fcn.00452f90"
+    "name": "d3l_UpdateAlphaValues"
   },
   {
     "va": 4534528,
     "size": 353,
-    "name": "fcn.00453100",
+    "name": "CreateLightCacheHelper",
     "extent_history": [
       {
         "old_size": 368,
@@ -8462,7 +8462,7 @@
   {
     "va": 4534896,
     "size": 760,
-    "name": "fcn.00453270",
+    "name": "d3l_CalcObject",
     "extent_history": [
       {
         "old_size": 768,
@@ -8476,27 +8476,27 @@
   {
     "va": 4535664,
     "size": 35,
-    "name": "fcn.00453570"
+    "name": "d3l_CalcObjectTree"
   },
   {
     "va": 4535712,
     "size": 739,
-    "name": "d3_UpdateAnimatedObjectLighting"
+    "name": "d3l_CalcAnimObject"
   },
   {
     "va": 4536464,
     "size": 128,
-    "name": "fcn.00453890"
+    "name": "d3l_Calc"
   },
   {
     "va": 4536592,
     "size": 107,
-    "name": "fcn.00453910"
+    "name": "d3l_Init"
   },
   {
     "va": 4536704,
     "size": 28,
-    "name": "fcn.00453980"
+    "name": "d3l_Done"
   },
   {
     "va": 4536736,
@@ -9152,7 +9152,7 @@
   {
     "va": 4574800,
     "size": 457,
-    "name": "fcn.0045ce50",
+    "name": "d3sky_DrawLayer",
     "extent_history": [
       {
         "old_size": 464,
@@ -9166,12 +9166,12 @@
   {
     "va": 4575264,
     "size": 1217,
-    "name": "fcn.0045d020"
+    "name": "d3sky_RecalcVertices"
   },
   {
     "va": 4576496,
     "size": 392,
-    "name": "fcn.0045d4f0",
+    "name": "d3sky_Draw",
     "extent_history": [
       {
         "old_size": 400,
@@ -9185,17 +9185,17 @@
   {
     "va": 4576896,
     "size": 358,
-    "name": "fcn.0045d680"
+    "name": "d3sky_Invalidate"
   },
   {
     "va": 4577264,
     "size": 128,
-    "name": "fcn.0045d7f0"
+    "name": "d3sky_DeleteLayer"
   },
   {
     "va": 4577392,
     "size": 218,
-    "name": "fcn.0045d870",
+    "name": "d3sky_CreateLayer",
     "extent_history": [
       {
         "old_size": 224,
@@ -9209,12 +9209,12 @@
   {
     "va": 4577616,
     "size": 64,
-    "name": "fcn.0045d950"
+    "name": "d3sky_LayerSetMove"
   },
   {
     "va": 4577680,
     "size": 79,
-    "name": "fcn.0045d990",
+    "name": "d3sky_LayerSetFade",
     "extent_history": [
       {
         "old_size": 80,
@@ -9228,27 +9228,27 @@
   {
     "va": 4577760,
     "size": 61,
-    "name": "fcn.0045d9e0"
+    "name": "d3sky_LayerReplaceTexture"
   },
   {
     "va": 4577824,
     "size": 106,
-    "name": "fcn.0045da20"
+    "name": "d3sky_Create"
   },
   {
     "va": 4577936,
     "size": 50,
-    "name": "fcn.0045da90"
+    "name": "d3sky_Delete"
   },
   {
     "va": 4578000,
     "size": 53,
-    "name": "fcn.0045dad0"
+    "name": "d3sky_Init"
   },
   {
     "va": 4578064,
     "size": 29,
-    "name": "fcn.0045db10"
+    "name": "d3sky_Done"
   },
   {
     "va": 4578096,
@@ -9526,7 +9526,7 @@
   {
     "va": 4588048,
     "size": 338,
-    "name": "fcn.00460210"
+    "name": "LoadTextureSoft"
   },
   {
     "va": 4588400,

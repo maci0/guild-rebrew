@@ -45,6 +45,7 @@ Prefix witnesses in the current source tree:
 | `d3q_` | German base v1.01 `gilde.dbg` names all eleven routines in `Units/d3/d3_quad.c`. Gold retains their order and call relationships. |
 | `d3t_` | Base `Units/d3_tools/d3_tools.c` and Gold's scene-slot, camera, terrain and particle call sequences. Preserve attested helpers such as `iHermite` and `HighlightColoredHelper`. |
 | `d3r_`, `vMat` | Base `Units/d3/d3_rotate.c` and `d3_math.c`. Match coordinate spaces and matrix operations. `vMatInverse` transposes the matrix. `vMatInverseReal` computes the general inverse. |
+| `d3l_`, `d3sky_` | Base `Units/d3/d3_light.c` and `d3_sky.c`. Corroborate lighting updates, sky mesh fields and layer transitions within each renderer. Preserve helper spellings such as `calclight` and `CreateLightCacheHelper`. |
 | `pf_` | Base `Units/pathfind/pathfind.c` names `pf_FindPath`, `pf_DoFindPath`, `pf_EvalFlds` and `pf_InvertPath`. Gold retains their call relationships and adds a separate forward search. |
 | `tb_` | Base `Units/timebase/timebase.c` names all seven timer routines. Gold retains their order and the 32-slot callback table. |
 | `cfg_`, `ctr_` | Base `Units/config/config.c` and `Units/controls/controls.c`. Check registry modes, key translation, queue stride and mouse state against Gold. |
@@ -82,6 +83,8 @@ The engine uses the same rule for `enumcheck`, `DrawPolys_D3D`,
 `ClipPoly2ArbPlanes` and `d3_ElementalDraw`.
 Keep `vMatConcenate`, `FSCalculatePointNormals` and `FSCalculateObjectSize`
 as spelled in the base catalog.
+Keep `LoadTextureSoft` for the DirectDraw palette loader. The T&L texture
+creation path has its own binding.
 
 For script callbacks, check the registered command token, return descriptor
 and argument descriptors in each edition. Preserve the native token and

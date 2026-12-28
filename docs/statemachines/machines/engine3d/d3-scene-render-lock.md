@@ -50,9 +50,9 @@ stateDiagram-v2
 | 0 | Free | scene-begin |  | Held | A negative value is clamped to 0 first (0x0043ad2f). | `lock = 1` |  | `0x0043ad71` |
 | 1 | Held | scene-begin |  | Held | Rejected: the call returns without drawing. |  |  | `0x0043ad44` |
 | 2 | Held | scene-end |  | Lock value? | The frame is finished, so the pass gives back its one level of the lock. | `lock = lock - 1` |  | `0x0043b159` |
-| 3 | Held | sky | `lock <= 1` | Held | GOLD d3_UpdateAndRenderSky also increments the lock around its layers and decrements it after (GOLD.d3_UpdateAndRenderSky:43,50). | `sky_drawn = 1` |  | `d3_UpdateAndRenderSky:42` |
-| 4 | Held | sky |  | Held | Nested deeper than one level: layers are advanced but not drawn. | `sky_drawn = 0` |  | `d3_UpdateAndRenderSky:42` |
-| 5 | Free | sky |  | Free | GOLD can draw the sky outside a scene pass; it takes and releases the lock around its layers itself. | `sky_drawn = 1` |  | `GOLD.d3_UpdateAndRenderSky:42` |
+| 3 | Held | sky | `lock <= 1` | Held | GOLD d3sky_Draw also increments the lock around its layers and decrements it after (GOLD.d3sky_Draw:43,50). | `sky_drawn = 1` |  | `d3sky_Draw:42` |
+| 4 | Held | sky |  | Held | Nested deeper than one level: layers are advanced but not drawn. | `sky_drawn = 0` |  | `d3sky_Draw:42` |
+| 5 | Free | sky |  | Free | GOLD can draw the sky outside a scene pass; it takes and releases the lock around its layers itself. | `sky_drawn = 1` |  | `GOLD.d3sky_Draw:42` |
 | 6 | Free | relight-begin |  | Held | GOLD relighting outside a frame: the object holds the lock so no scene pass reads half written vertex colours. | `lock = lock + 1` |  | `0x004532bf` |
 | 7 | Held | relight-begin |  | Held | GOLD relighting nested inside another holder: the counter goes one level deeper. | `lock = lock + 1` |  | `0x004532bf` |
 | 8 | Held | relight-end |  | Lock value? | Relighting of one object is finished and its level is released. | `lock = lock - 1` |  | `0x00453552` |
@@ -65,9 +65,9 @@ stateDiagram-v2
 | --- | --- | --- |
 | `scene-begin` | d3_Draw entry | A frame driver asks to draw the 3D scene. |
 | `scene-end` | d3_Draw exit | The scene pass reached its end and releases its hold. |
-| `sky` | Sky pass request | d3_UpdateAndRenderSky. |
-| `relight-begin` | GOLD d3_UpdateObjectLighting entry | GOLD only: an object starts recomputing its vertex colours and blocks scene drawing while its buffers change. |
-| `relight-end` | GOLD d3_UpdateObjectLighting exit | GOLD only: the object finished relighting and releases its hold. |
+| `sky` | Sky pass request | The renderer asks d3sky_Draw to advance the sky layers and draw them if the lock permits. |
+| `relight-begin` | GOLD d3l_CalcObject entry | GOLD only: an object starts recomputing its vertex colours and blocks scene drawing while its buffers change. |
+| `relight-end` | GOLD d3l_CalcObject exit | GOLD only: the object finished relighting and releases its hold. |
 
 ## Variables
 
@@ -82,12 +82,12 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `d3_Draw` | native disassembly | EXACT | GOLDTL `0x0043ad20` | [`d3_engine.c`](../../../../src/Develop/Units/d3/d3_engine.c) |
 | `d3_RenderSceneCameras` | C source | EXACT | GOLDTL `0x004441c0` | [`d3_interface.c`](../../../../src/Develop/Units/d3/d3_interface.c) |
-| `d3_UpdateAndRenderSky` | C source | EXACT | GOLD `0x0045d4f0` | [`d3_sky.c`](../../../../src/Develop/Units/d3/d3_sky.c) |
-| `d3_UpdateAndRenderSky` | C source | EXACT | GOLDTL `0x00459530` | [`d3_sky.c`](../../../../src/Develop/Units/d3/d3_sky.c) |
-| `d3_UpdateObjectLighting` | native disassembly | RELOC | GOLD `0x00453270` | [`d3_light.c`](../../../../src/Develop/Units/d3/d3_light.c) |
+| `d3sky_Draw` | C source | EXACT | GOLD `0x0045d4f0` | [`d3_sky.c`](../../../../src/Develop/Units/d3/d3_sky.c) |
+| `d3sky_Draw` | C source | EXACT | GOLDTL `0x00459530` | [`d3_sky.c`](../../../../src/Develop/Units/d3/d3_sky.c) |
+| `d3l_CalcObject` | native disassembly | RELOC | GOLD `0x00453270` | [`d3_light.c`](../../../../src/Develop/Units/d3/d3_light.c) |
 
 ## Notes
 
-- Other files not covered by this machine also change the counter (d3_AttachAnimationToContext, d3_Advance, d3_LoadScene, d3_SelectSceneContext, d3_RenderDefaultFrame, d3_CreateSceneResource, d3_SaveSceneFile, UpdateSceneLighting, d3_InitLightBuffers, d3_ResetLightBuffers). They are not modelled here.
+- Other files not covered by this machine also change the counter (d3_AttachAnimationToContext, d3_Advance, d3_LoadScene, d3_SelectSceneContext, d3_RenderDefaultFrame, d3_CreateSceneResource, d3_SaveSceneFile, d3l_Calc, d3_InitLightBuffers, d3_ResetLightBuffers). They are not modelled here.
 - scene-begin takes the lock only when d3_Initialized is set and a camera is active; otherwise d3_Draw returns before touching it (0x0043ad3c, 0x0043ad50). Those guards are modelled in d3-render-scene-frame.
 - The relight transitions exist only in GOLD (Europa1400Gold.exe 0x00453270, read from bytes).

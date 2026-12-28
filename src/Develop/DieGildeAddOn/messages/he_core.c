@@ -2174,7 +2174,7 @@ char* he_CreateGebaeudeSceneModel(float* rot, struct vec3* pos, unsigned char* k
 	}
 	d3_SetSubtreeVisible((int) h, 0);
 #if defined(REBREW_GOLD)
-	d3_UpdateObjectHierarchyLighting(h);
+	d3l_CalcObjectTree(h);
 #endif
 	((HE_ACTION_RECORD*) u)->f_bc = ((HE_ACTION_RECORD*) u)->f_c8.s32 = -1;
 	d3_UpdateBuildStageMeshes((int) u);

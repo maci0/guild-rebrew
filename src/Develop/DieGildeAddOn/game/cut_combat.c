@@ -456,7 +456,7 @@ int cm_SendSellObjekt(int targetId, int buildingId, int itemId, int amount, unsi
 int cm_AppendPacketFieldDelta(unsigned char size, unsigned char count, unsigned short off, unsigned char* src);
 void cm_RequestChangeAttribute(void);
 void d3_UpdateWeatherAndSkyBlend(void);
-void d3_InvalidateSkyGrid(char*, char);
+void d3sky_Invalidate(char*, char);
 int sb_LoadSampleBank(char*, int);
 unsigned short* gm_StartFilteredEntitySearch(int, ...);
 int d3_AcquireModel(char*, char*);
@@ -3615,7 +3615,7 @@ void cut_SetupBattleArena(COMBAT_CUTSCENE_DLG* arg)
 			*(int*) ((int) &d3_SceneCtxData.d3_Universes + 0xb8);
 		d3_ActiveSky = *(int*) ((int) &d3_SceneCtxData.d3_Universes + 0xb8);
 		d3_UpdateWeatherAndSkyBlend();
-		d3_InvalidateSkyGrid((char*) d3_ActiveSky, 1);
+		d3sky_Invalidate((char*) d3_ActiveSky, 1);
 	}
 	for (p = (int*) ((int) cut_combat_Globals.d2_EntityStatusPopupWinIds), i = 0x20; i != 0; i--) {
 		*p++ = -1;

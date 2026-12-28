@@ -14,7 +14,7 @@
       "basis": "source"
     },
     {
-      "function": "d3_ApplyLightFlicker",
+      "function": "AdvanceRandomLight",
       "module": "GOLD",
       "va": "0x00451f00",
       "basis": "native"
@@ -45,7 +45,7 @@
       "basis": "source"
     },
     {
-      "function": "d3_UpdateAndRenderSky",
+      "function": "d3sky_Draw",
       "module": "GOLDTL",
       "va": "0x00459530",
       "basis": "source"

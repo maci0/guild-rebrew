@@ -127,7 +127,7 @@ stateDiagram-v2
 | 13 | Floor fog? | automatic |  | Begin scene pass | No terrain: the fog settings stay as the scene set them and drawing starts. |  | `d3_BeginScenePass` | `0x0043aec5` |
 | 14 | Floor fog range | step |  | Begin scene pass | Fog range is set; open the Direct3D scene pass. |  | `d3_BeginScenePass` | `0x0043aec5` |
 | 15 | Begin scene pass | step |  | Sky present? | The device is ready to draw; the first thing to consider is the sky. |  |  | `0x0043aeca` |
-| 16 | Sky present? | automatic | `has_sky` | Sky | A sky dome exists: update and draw it behind everything else. |  | `d3_UpdateAndRenderSky` | `0x0043aed7` |
+| 16 | Sky present? | automatic | `has_sky` | Sky | A sky dome exists: update and draw it behind everything else. |  | `d3sky_Draw` | `0x0043aed7` |
 | 17 | Sky present? | automatic |  | Floor present? | No sky in this scene (interior): continue with the ground. |  |  | `0x0043aed4` |
 | 18 | Sky | step |  | Floor present? | Sky is drawn; continue with the ground. |  |  | `0x0043aedf` |
 | 19 | Floor present? | automatic | `has_floor` | Floor terrain | Draw the terrain mesh of the town map. |  | `d3_RenderFloorTerrain` | `0x0043aee9` |
@@ -180,7 +180,7 @@ stateDiagram-v2
 
 ## Sub-machines
 
-- [GOLD per object vertex relighting](d3-object-lighting-update.md): GOLD d3_UpdateObjectLighting recomputes the vertex colours of one object: select the LOD page, refresh the view transform, fill ambient light, collect and accumulate the lights that reach the object, convert to vertex colours and update child lights.
+- [GOLD per object vertex relighting](d3-object-lighting-update.md): GOLD d3l_CalcObject recomputes the vertex colours of one object: select the LOD page, refresh the view transform, fill ambient light, collect and accumulate the lights that reach the object, convert to vertex colours and update child lights.
 - [Render material state cache](d3-render-material-state.md): Caches the Direct3D blend, alpha test, cull and sphere map state so d3_SetRenderMaterialState only issues device calls when a draw node needs a different state. The blend mode is opaque, alpha blended or additive.
 - [Scene cell tree frustum walk](d3-frustum-cell-visibility.md): Walks the scene quad tree once per frame. The frustum test byte of each cell selects one of three actions: stamp every object of the cell, descend into the four children, or stop.
 - [Scene render lock counter](d3-scene-render-lock.md): d3_SceneRenderLock is a re-entrancy counter around scene drawing. d3_Draw takes it only at 0 and gives it back at the end. Sky drawing and object relighting nest inside it by one level.
@@ -190,6 +190,6 @@ stateDiagram-v2
 ## Notes
 
 - GOLDTL and GOLDDETL share this order (GOLDDETL 0x00433ae0). The order was read from the GOLDTL bytes; the call sequence matches the C.
-- GOLD (software and Direct3D 7 path, 0x0043e200, RELOC) uses a different order read from its C body: clear, floor fog and d3_RenderFloor, d3_CollectFlaggedObjects, scene objects through d3_EnumObjectsUniverse, the effect list through d3_UpdateAndRenderEffect, d3_UpdateAndRenderSky, overlay objects, mirrored objects when bit 0x40 of the quality flags and a mirror target are set, then d3_DrawPolys. Its lock is the same counter (0x633b04).
+- GOLD (software and Direct3D 7 path, 0x0043e200, RELOC) uses a different order read from its C body: clear, floor fog and d3_RenderFloor, d3_CollectFlaggedObjects, scene objects through d3_EnumObjectsUniverse, the effect list through d3_UpdateAndRenderEffect, d3sky_Draw, overlay objects, mirrored objects when bit 0x40 of the quality flags and a mirror target are set, then d3_DrawPolys. Its lock is the same counter (0x633b04).
 - GOLD d3_RenderFloor is at 0x004439e0 (10143 bytes). Read natively: it returns at once when the byte at 0x00633450 or the camera at 0x00fc2dec is 0 (0x004439f0, 0x004439fd), and bit 1 of floor+0x1c70 picks full bright light (zero ambient, white diffuse) over the scene ambient and floor colours (0x00443a3b). Its calls in order are d3_UpdateFloorChunkLods, d3_AcquireFloorTileTexture, ClipObject, d3_UpdateAnimatedFloorMaterials, then d3_EnsureTextureSurface, dd_LockSurfaceFlags, d3_BlitFloorTileCells, dd_UnlockSurface and d3_BuildTextureMipMaps for the tile texture, and d3_PrepareFloorWaterBatch. The per vertex and per cell arithmetic between these calls was not reversed; it sets no state this machine uses.
 - d3_UpdateFloorVisibility matches its C in the GOLDTL bytes: per cell it stores the frustum test result at +0x11 (0x00441277) and the visible byte at +0xe (0 when bit 0x40 is set, otherwise 1). For a visible cell it averages the 8 projected corner points (factor 0.125 at 0x00662a34), stores the centre and its distance from the camera (fsqrt at 0x004412f5) and counts the cell; the return value is the number of visible cells.

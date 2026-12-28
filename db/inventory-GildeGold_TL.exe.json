@@ -5825,7 +5825,7 @@
   {
     "va": 4482592,
     "size": 38,
-    "name": "fcn.00446620"
+    "name": "d3l_Calc"
   },
   {
     "va": 4482640,
@@ -6287,47 +6287,47 @@
   {
     "va": 4515264,
     "size": 592,
-    "name": "fcn.0044e5c0"
+    "name": "d3sky_DrawLayer"
   },
   {
     "va": 4515856,
     "size": 1246,
-    "name": "fcn.0044e810"
+    "name": "d3sky_RecalcVertices"
   },
   {
     "va": 4517104,
     "size": 480,
-    "name": "fcn.0044ecf0"
+    "name": "d3sky_Draw"
   },
   {
     "va": 4517584,
     "size": 212,
-    "name": "fcn.0044eed0"
+    "name": "d3sky_Invalidate"
   },
   {
     "va": 4517808,
     "size": 128,
-    "name": "fcn.0044efb0"
+    "name": "d3sky_DeleteLayer"
   },
   {
     "va": 4517936,
     "size": 208,
-    "name": "fcn.0044f030"
+    "name": "d3sky_CreateLayer"
   },
   {
     "va": 4518144,
     "size": 64,
-    "name": "fcn.0044f100"
+    "name": "d3sky_LayerSetMove"
   },
   {
     "va": 4518208,
     "size": 80,
-    "name": "fcn.0044f140"
+    "name": "d3sky_LayerSetFade"
   },
   {
     "va": 4518288,
     "size": 51,
-    "name": "fcn.0044f190"
+    "name": "d3sky_LayerReplaceTexture"
   },
   {
     "va": 4518352,
@@ -6342,22 +6342,22 @@
   {
     "va": 4518560,
     "size": 91,
-    "name": "fcn.0044f2a0"
+    "name": "d3sky_Create"
   },
   {
     "va": 4518656,
     "size": 50,
-    "name": "fcn.0044f300"
+    "name": "d3sky_Delete"
   },
   {
     "va": 4518720,
     "size": 53,
-    "name": "fcn.0044f340"
+    "name": "d3sky_Init"
   },
   {
     "va": 4518784,
     "size": 29,
-    "name": "fcn.0044f380"
+    "name": "d3sky_Done"
   },
   {
     "va": 4518816,

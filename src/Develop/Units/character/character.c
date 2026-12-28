@@ -299,7 +299,7 @@ void ch_StartFade(char* e, char b)
 
 char d3_SetSubtreeVisible(void* model, int visible);
 char d3_SetObjectVisible(void* model, int visible);
-void d3_UpdateObjectLighting(char* model);
+void d3l_CalcObject(char* model);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00402480 */
@@ -315,12 +315,12 @@ void ch_SetVisible(char* character, int visible)
 		d3_SetObjectVisible(*(char**) (character + 0x64), visible);
 	}
 	if (visible != 0) {
-		d3_UpdateObjectLighting((char*) *(int*) (character + 0x34));
+		d3l_CalcObject((char*) *(int*) (character + 0x34));
 	}
 	if (*(int**) (character + 0x124) != 0) {
 		d3_SetSubtreeVisible((void*) **(int**) (character + 0x124), visible);
 		if (visible != 0) {
-			d3_UpdateObjectLighting((char*) **(int**) (character + 0x124));
+			d3l_CalcObject((char*) **(int**) (character + 0x124));
 		}
 	}
 	if (*(char**) (character + 0x22c) != 0) {
@@ -438,7 +438,7 @@ void ch_SetPosition(char* obj, float* pos, int flag)
 	d3_SetObjectPosition(*(char**) (obj + 0x34), (int*) pos);
 #ifdef REBREW_GOLD
 	if (flag != 0) {
-		d3_UpdateObjectLighting(*(char**) (obj + 0x34));
+		d3l_CalcObject(*(char**) (obj + 0x34));
 	}
 #endif
 	ch_UpdateCharacterHeight(obj, 0);
@@ -446,7 +446,7 @@ void ch_SetPosition(char* obj, float* pos, int flag)
 		ch_UpdateTransport(obj, 0);
 #ifdef REBREW_GOLD
 		if (flag != 0) {
-			d3_UpdateObjectLighting(**(char***) (obj + 0x124));
+			d3l_CalcObject(**(char***) (obj + 0x124));
 		}
 #endif
 	}
@@ -1012,7 +1012,7 @@ void ch_Updatelowpoly(char* character)
 			low = *(char**) (character + 0x22c);
 			if (I32(low + 0x218) == 1) {
 				d3_SetObjectVisible(low, 1);
-				d3_UpdateObjectLighting(*(char**) (character + 0x22c));
+				d3l_CalcObject(*(char**) (character + 0x22c));
 			}
 			return;
 		}
@@ -1037,7 +1037,7 @@ void ch_Updatelowpoly(char* character)
 				!I32(character + 0x30)) {
 				if (I32(*(char**) (character + 0x22c) + 0x218) == 1 && !(character[0x8c] & 0x20)) {
 					d3_SetObjectVisible(*(char**) (character + 0x22c), 1);
-					d3_UpdateObjectLighting(*(char**) (character + 0x22c));
+					d3l_CalcObject(*(char**) (character + 0x22c));
 				}
 			}
 			else if (I32(*(char**) (character + 0x22c) + 0x218) != 1) {
@@ -1062,7 +1062,7 @@ void ch_Updatelowpoly(char* character)
 			highpoly_model:
 				if (I32(high + 0x218) == 1 && !(flags & 0x20)) {
 					d3_SetObjectVisible(high, 1);
-					d3_UpdateObjectLighting(*(char**) (character + 0x34));
+					d3l_CalcObject(*(char**) (character + 0x34));
 				}
 				if (I32(*(char**) (character + 0x22c) + 0x218) != 1) {
 					d3_SetObjectVisible(*(char**) (character + 0x22c), 0);
@@ -1117,7 +1117,7 @@ void ch_Updatelowpoly(char* character)
 			!I32(character + 0x30)) {
 			if (I32(*(char**) (character + 0x34) + 0x218) == 1 && !(flags & 0x20)) {
 				d3_SetObjectVisible(*(char**) (character + 0x34), 1);
-				d3_UpdateObjectLighting(*(char**) (character + 0x34));
+				d3l_CalcObject(*(char**) (character + 0x34));
 			}
 		}
 		else if (I32(*(char**) (character + 0x34) + 0x218) != 1) {
@@ -1128,7 +1128,7 @@ void ch_Updatelowpoly(char* character)
 		high = *(char**) (character + 0x34);
 		if (I32(high + 0x218) == 1 && !(character[0x8c] & 0x20)) {
 			d3_SetObjectVisible(high, 1);
-			d3_UpdateObjectLighting(*(char**) (character + 0x34));
+			d3l_CalcObject(*(char**) (character + 0x34));
 		}
 	}
 	low = *(char**) (character + 0x22c);
@@ -1368,7 +1368,7 @@ int ch_CreateMesh(char* model, char* resource, float* position)
 	*(int*) ((char*) *(D3_OBJECT**) (model + 0x34) + 0x48) = 0x3000000;
 	ch_UpdateCharacterHeight(model, 0);
 #ifdef REBREW_GOLD
-	d3_UpdateObjectLighting(*(char**) (model + 0x34));
+	d3l_CalcObject(*(char**) (model + 0x34));
 #endif
 	d3_InvalidateObject(*(char**) (model + 0x34), 1);
 	*(int*) (model + 4) = 1;
@@ -4214,7 +4214,7 @@ void ch_AttachObject(char* e, int mode, char* name)
 #endif
 		((D3_OBJECT*) *slot)->scene_kind = 5;
 #ifdef REBREW_GOLD
-		d3_UpdateObjectLighting(*slot);
+		d3l_CalcObject(*slot);
 #endif
 		if (mode == 1) {
 			d3_LinkSubObject2Dummy(*slot, "d3_LeftHand");

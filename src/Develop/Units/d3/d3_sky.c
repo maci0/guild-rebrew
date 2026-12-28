@@ -143,7 +143,7 @@ struct SKY_DEVICE {
 
 /* ADDRESS: GOLD 0x0045ce50 */
 /* ADDRESS: GOLDDE 0x0045ce60 */
-char d3_RenderSkyLayer(SKY_DOME* dome, SKY_LAYER* layer)
+char d3sky_DrawLayer(SKY_DOME* dome, SKY_LAYER* layer)
 {
 	float scale;
 	unsigned int color;
@@ -287,7 +287,7 @@ struct SKY_DEVICE {
 
 /* ADDRESS: GOLDTL 0x00458e00 */
 /* ADDRESS: GOLDDETL 0x0044e5c0 */
-char d3_RenderSkyLayer(SKY_DOME* dome, SKY_LAYER* layer)
+char d3sky_DrawLayer(SKY_DOME* dome, SKY_LAYER* layer)
 {
 	float x;
 	float y;
@@ -369,7 +369,7 @@ char d3_RenderSkyLayer(SKY_DOME* dome, SKY_LAYER* layer)
 /* ADDRESS: GOLDDE 0x0045d030 */
 /* ADDRESS: GOLDTL 0x00459050 */
 /* ADDRESS: GOLDDETL 0x0044e810 */
-void d3_RebuildSkyDomeMesh(SKY_DOME* dome)
+void d3sky_RecalcVertices(SKY_DOME* dome)
 {
 	float m[16];
 	float v[4];
@@ -500,7 +500,7 @@ void d3_RebuildSkyDomeMesh(SKY_DOME* dome)
 #ifdef REBREW_GOLD
 /* ADDRESS: GOLD 0x0045d4f0 */
 /* ADDRESS: GOLDDE 0x0045d500 */
-unsigned char d3_UpdateAndRenderSky(SKY_DOME* dome)
+unsigned char d3sky_Draw(SKY_DOME* dome)
 {
 	SKY_LAYER* layer;
 	SKY_LAYER* first_visible_layer;
@@ -511,7 +511,7 @@ unsigned char d3_UpdateAndRenderSky(SKY_DOME* dome)
 
 	if (d3d_Device != 0 && d3_HardwareRendering != 0 && dome != 0) {
 		if (dome->vertex_count == -1) {
-			d3_RebuildSkyDomeMesh(dome);
+			d3sky_RecalcVertices(dome);
 		}
 		dome->elapsed_ticks = (float) ((*(unsigned int*) &gm_GameTicks) - dome->last_tick);
 		dome->last_tick = (*(unsigned int*) &gm_GameTicks);
@@ -545,7 +545,7 @@ unsigned char d3_UpdateAndRenderSky(SKY_DOME* dome)
 				d3_SceneRenderLock++;
 				d3d_BeginScene(d3_FogEnabled, d3_FogColor, 0);
 				do {
-					d3_RenderSkyLayer(dome, first_visible_layer);
+					d3sky_DrawLayer(dome, first_visible_layer);
 					first_visible_layer = first_visible_layer->next;
 				} while (first_visible_layer != 0);
 				d3d_EndScene();
@@ -559,7 +559,7 @@ unsigned char d3_UpdateAndRenderSky(SKY_DOME* dome)
 
 /* ADDRESS: GOLD 0x0045d680 */
 /* ADDRESS: GOLDDE 0x0045d690 */
-void d3_InvalidateSkyGrid(char* sky, char flags)
+void d3sky_Invalidate(char* sky, char flags)
 {
 	SKY_DOME* dome = (SKY_DOME*) sky;
 	float direction[4];
@@ -613,7 +613,7 @@ void d3_InvalidateSkyGrid(char* sky, char flags)
 #else
 /* ADDRESS: GOLDTL 0x00459530 */
 /* ADDRESS: GOLDDETL 0x0044ecf0 */
-char d3_UpdateAndRenderSky(SKY_DOME* e)
+char d3sky_Draw(SKY_DOME* e)
 {
 	SKY_LAYER* n;
 	SKY_LAYER* found;
@@ -625,7 +625,7 @@ char d3_UpdateAndRenderSky(SKY_DOME* e)
 
 	if (e) {
 		if (e->vertex_count == -1) {
-			d3_RebuildSkyDomeMesh(e);
+			d3sky_RecalcVertices(e);
 		}
 		e->elapsed_ticks = ((unsigned long) gm_GameTicks - e->last_tick);
 		e->last_tick = gm_GameTicks;
@@ -661,7 +661,7 @@ char d3_UpdateAndRenderSky(SKY_DOME* e)
 				SKY_DEVICE8->vtbl->SetStreamSource(SKY_DEVICE8, 0, e->vertex_buffer, sizeof(SKY_VERTEX));
 				SKY_DEVICE8->vtbl->SetIndices(SKY_DEVICE8, e->index_buffer, 0);
 				do {
-					d3_RenderSkyLayer(e, found);
+					d3sky_DrawLayer(e, found);
 					found = found->next;
 				} while (found);
 				SKY_DEVICE8->vtbl->SetRenderState(SKY_DEVICE8, 0x88, 1);
@@ -681,7 +681,7 @@ char d3_UpdateAndRenderSky(SKY_DOME* e)
 
 /* ADDRESS: GOLDTL 0x00459710 */
 /* ADDRESS: GOLDDETL 0x0044eed0 */
-void d3_InvalidateSkyGrid(char* sky, char flags)
+void d3sky_Invalidate(char* sky, char flags)
 {
 	SKY_DOME* dome = (SKY_DOME*) sky;
 	float direction[4];
@@ -724,7 +724,7 @@ void d3_InvalidateSkyGrid(char* sky, char flags)
 /* ADDRESS: GOLDTL 0x004597f0 */
 /* ADDRESS: GOLDDETL 0x0044efb0 */
 /* ADDRESS: GOLDDE 0x0045d800 */
-void d3_RemoveSkyLayer(char* owner, char* n)
+void d3sky_DeleteLayer(char* owner, char* n)
 {
 	SKY_DOME* dome = (SKY_DOME*) owner;
 	SKY_LAYER* layer = (SKY_LAYER*) n;
@@ -753,7 +753,7 @@ void d3_RemoveSkyLayer(char* owner, char* n)
 /* ADDRESS: GOLDDETL 0x0044f030 */
 /* ADDRESS: GOLD 0x0045d870 */
 /* ADDRESS: GOLDDE 0x0045d880 */
-SKY_LAYER* d3_CreateSkyLayer(
+SKY_LAYER* d3sky_CreateLayer(
 	SKY_DOME* dome,
 	unsigned int insert_at_head,
 	const char* texture_name,
@@ -811,7 +811,7 @@ SKY_LAYER* d3_CreateSkyLayer(
 /* ADDRESS: GOLDTL 0x00459940 */
 /* ADDRESS: GOLDDETL 0x0044f100 */
 /* ADDRESS: GOLDDE 0x0045d960 */
-void d3_SetSkyLayerScrollSpeed(SKY_DOME* dome, SKY_LAYER* layer, float value)
+void d3sky_LayerSetMove(SKY_DOME* dome, SKY_LAYER* layer, float value)
 {
 	if (dome != 0 && layer != 0) {
 		if (value != 0.0f) {
@@ -827,7 +827,7 @@ void d3_SetSkyLayerScrollSpeed(SKY_DOME* dome, SKY_LAYER* layer, float value)
 /* ADDRESS: GOLDTL 0x00459980 */
 /* ADDRESS: GOLDDETL 0x0044f140 */
 /* ADDRESS: GOLDDE 0x0045d9a0 */
-void d3_SetSkyLayerTransition(SKY_DOME* dome, SKY_LAYER* layer, char target_alpha, float duration)
+void d3sky_LayerSetFade(SKY_DOME* dome, SKY_LAYER* layer, char target_alpha, float duration)
 {
 	int zero;
 
@@ -853,7 +853,7 @@ void d3_SetSkyLayerTransition(SKY_DOME* dome, SKY_LAYER* layer, char target_alph
 /* ADDRESS: GOLDTL 0x004599d0 */
 /* ADDRESS: GOLDDETL 0x0044f190 */
 /* ADDRESS: GOLDDE 0x0045d9f0 */
-void d3_SetSkyLayerTexture(void* owner, const char* name)
+void d3sky_LayerReplaceTexture(void* owner, const char* name)
 {
 	SKY_LAYER* layer = (SKY_LAYER*) owner;
 	SKY_TEXTURE* texture;
@@ -918,7 +918,7 @@ void d3_ReleaseSkyDomeBuffers(SKY_DOME* dome)
 /* ADDRESS: GOLDDE 0x0045da30 */
 /* ADDRESS: GOLDTL 0x00459ae0 */
 /* ADDRESS: GOLDDETL 0x0044f2a0 */
-SKY_DOME* d3_CreateSky(float min_height, float fade_height, float fade_scale)
+SKY_DOME* d3sky_Create(float min_height, float fade_height, float fade_scale)
 {
 	SKY_DOME* dome;
 
@@ -934,7 +934,7 @@ SKY_DOME* d3_CreateSky(float min_height, float fade_height, float fade_scale)
 #ifndef REBREW_GOLD
 		d3_CreateSkyDomeBuffers(dome);
 #endif
-		d3_InvalidateSkyGrid((char*) dome, 1);
+		d3sky_Invalidate((char*) dome, 1);
 	}
 	return dome;
 }
@@ -943,7 +943,7 @@ SKY_DOME* d3_CreateSky(float min_height, float fade_height, float fade_scale)
 /* ADDRESS: GOLDDE 0x0045daa0 */
 /* ADDRESS: GOLDTL 0x00459b40 */
 /* ADDRESS: GOLDDETL 0x0044f300 */
-void d3_FreeSkyDome(char* owner)
+void d3sky_Delete(char* owner)
 {
 	SKY_DOME* dome = (SKY_DOME*) owner;
 
@@ -951,7 +951,7 @@ void d3_FreeSkyDome(char* owner)
 		return;
 	}
 	while (dome->layers != 0) {
-		d3_RemoveSkyLayer((char*) dome, (char*) dome->layers);
+		d3sky_DeleteLayer((char*) dome, (char*) dome->layers);
 	}
 #ifndef REBREW_GOLD
 	d3_ReleaseSkyDomeBuffers(dome);
@@ -970,7 +970,7 @@ void d3_FreeSkyDome(char* owner)
 /* ADDRESS: GOLDTL 0x00459b80 */
 /* ADDRESS: GOLDDETL 0x0044f340 */
 /* ADDRESS: GOLDDE 0x0045dae0 */
-void InitColorTable(void)
+void d3sky_Init(void)
 {
 	d3_SceneLightingColors[0] = SKY_COLOR(0x40);
 	d3_SceneLightingColors[1] = SKY_COLOR(0xe08080);
@@ -984,10 +984,10 @@ void InitColorTable(void)
 /* ADDRESS: GOLDDE 0x0045db20 */
 /* ADDRESS: GOLDTL 0x00459bc0 */
 /* ADDRESS: GOLDDETL 0x0044f380 */
-void d3_DestroySkySystem(void)
+void d3sky_Done(void)
 {
 	if (d3_ActiveSky != 0) {
-		d3_FreeSkyDome((char*) d3_ActiveSky);
+		d3sky_Delete((char*) d3_ActiveSky);
 		d3_ActiveSky = 0;
 	}
 }

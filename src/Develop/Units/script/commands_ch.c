@@ -57,7 +57,7 @@ int ch_TakeObject(char* e, char* name, char* src, int param);
 int ch_TakeObjectLeft(char* e, char* name, char* src, int param);
 
 #if defined(REBREW_GOLD)
-void d3_UpdateObjectLighting(char*);
+void d3l_CalcObject(char*);
 #endif
 int d3t_GetUniverseByPtr(void*);
 char* ch_GetSupermap(char*);

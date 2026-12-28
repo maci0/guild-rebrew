@@ -558,7 +558,7 @@ void d3t_SetObject(char*, Vec3*, Vec3*, int, int);
 void d3_DestroySkyLayer(void);
 void d3t_StartAnimation(char*, char*, int);
 void d3_SetObjectPosition(char*, int*);
-void d3_UpdateObjectLighting(char*);
+void d3l_CalcObject(char*);
 char d3_SetObjectVisible(char*, char);
 char* d3_FindSceneObjectAtScreenPoint(float, float, int, int);
 int d3t_KillAnimation(char*, char*);
@@ -5806,7 +5806,7 @@ int d2_RunChooseCityDialog(int unused, int network)
 		obj = (char*) d3_CreateSceneModelObject(0, pos, dir, "sp_STADTTURM");
 		obj[0x211] |= 4;
 		obj[0x212] = (obj[0x212] & 0xf7) | 4;
-		d3_UpdateObjectLighting(obj);
+		d3l_CalcObject(obj);
 		d3t_StartAnimation(obj, "sonstiges\\wimpel_STADTTURM.baf", 1);
 	}
 	d3_SetObjectVisible(city, 0);
@@ -6575,12 +6575,12 @@ void gm_ShutdownGameRuntime(void)
 		int ctx = d3_ActiveSky;
 		for (entry = hud_State.d3_SkyLayers; (int) entry < (int) (hud_State.d3_SkyLayers + 6); entry++) {
 			if (*entry != 0) {
-				d3_RemoveSkyLayer((char*) ctx, (char*) *entry);
+				d3sky_DeleteLayer((char*) ctx, (char*) *entry);
 				ctx = d3_ActiveSky;
 				*entry = 0;
 			}
 		}
-		d3_FreeSkyDome((char*) ctx);
+		d3sky_Delete((char*) ctx);
 		d3_ActiveSky = 0;
 	}
 	d3_FloorFogClampEnabled = 0;

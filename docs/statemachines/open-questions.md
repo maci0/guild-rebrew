@@ -2640,7 +2640,7 @@ instruction, and edition differences.
 ### [Low poly model switch](machines/characters/ch-lowpoly-switch.md)
 
 - Visibility is only switched when the node's field +0x218 shows that a change is needed (1 means currently hidden).
-- GOLD (0x00402ba0, GOLD.ch_Updatelowpoly) also calls d3_UpdateObjectLighting after showing a model and uses model offsets +0x200, +0x84, +0x1c and +0x7c where GOLDTL uses +0x204, +0x390, +0x328 and +0x388.
+- GOLD (0x00402ba0, GOLD.ch_Updatelowpoly) also calls d3l_CalcObject after showing a model and uses model offsets +0x200, +0x84, +0x1c and +0x7c where GOLDTL uses +0x204, +0x390, +0x328 and +0x388.
 - ch_LeaveLowPolyUnchanged (GOLDTL 0x00403870) is a three byte function that returns 0.
 - The low poly walk clip handling (ch-lowpoly-walk-anim, ch_Updatelowpoly:72) runs on every city path, also when the near camera shows the detailed model, but not on the forced path, which returns at ch_Updatelowpoly:25.
 - ch_SetVisible calls ch_Updatelowpoly after changing flag 0x20 (ch_SetVisible:20).
@@ -3366,7 +3366,7 @@ instruction, and edition differences.
 
 - d3_Close (GOLDTL, d3_Close:1-72) was read in full; d3_ShutdownNoop and d3_ShutdownFinalNoop do nothing.
 - GOLD reads the flag under the name d3_GoldInitialized (GOLD.d3_Close:8).
-- GOLD 0x0043bc20 (1564 bytes) is the GOLD engine start; its C body is d3_Init. main_CreateGameWindowAndDevice calls it at 0x00532042 with the graphics config, the game window and the instance handle and calls d3_CreateSceneCameras when it returns nonzero, as GOLDTL main_CreateGameWindowAndDevice does with d3_Init at 0x00538b5b. It sets the byte at 0x00633451 to 1, the flag that GOLD d3_Close (0x0043c240, the next function) tests and clears, and returns 1. Besides the calls d3_Init also makes (ResetObject twice, InitColorTable, texture and viewport setup) it selects the DirectDraw driver and render device, allocates d3:PolyList1 and d3:PolyList2, builds the sine table, the floor tile renderer, the shadow system and the shadow_fake object. Just before it sets d3_Initialized it calls d3_SetHardwareStatus with the byte at 0x0063345c, which holds the result of d3d_SelectRenderDevice when a Direct3D device was chosen and 0 otherwise (d3_Init:84-89,199).
+- GOLD 0x0043bc20 (1564 bytes) is the GOLD engine start; its C body is d3_Init. main_CreateGameWindowAndDevice calls it at 0x00532042 with the graphics config, the game window and the instance handle and calls d3_CreateSceneCameras when it returns nonzero, as GOLDTL main_CreateGameWindowAndDevice does with d3_Init at 0x00538b5b. It sets the byte at 0x00633451 to 1, the flag that GOLD d3_Close (0x0043c240, the next function) tests and clears, and returns 1. Besides the calls d3_Init also makes (ResetObject twice, d3sky_Init, texture and viewport setup) it selects the DirectDraw driver and render device, allocates d3:PolyList1 and d3:PolyList2, builds the sine table, the floor tile renderer, the shadow system and the shadow_fake object. Just before it sets d3_Initialized it calls d3_SetHardwareStatus with the byte at 0x0063345c, which holds the result of d3d_SelectRenderDevice when a Direct3D device was chosen and 0 otherwise (d3_Init:84-89,199).
 
 ### [3D engine overview](machines/engine3d/engine3d-overview.md)
 
@@ -3553,7 +3553,7 @@ instruction, and edition differences.
 
 ### [Debug object mouse drag](machines/engine3d/d3-debug-object-drag.md)
 
-- Read from GoldTL 0x00449630 in full: the four flag writes, both UpdateSceneLighting(1) calls and the transform math agree with d3_HandleDebugObjectInput: rotation delta = cursor delta / screen size * pi (0x006628fc), move scale = min(3.0, (|delta| + 1) * 30 / screen size) times 256 horizontally and -256 vertically (0x00662d00, 0x00662cfc), and the same axis selection by Shift (0x014cf72a) and Control (0x014cf71d). GOLDTL never calls this function (no reference or stored pointer to 0x00449630 in the image).
+- Read from GoldTL 0x00449630 in full: the four flag writes, both d3l_Calc(1) calls and the transform math agree with d3_HandleDebugObjectInput: rotation delta = cursor delta / screen size * pi (0x006628fc), move scale = min(3.0, (|delta| + 1) * 30 / screen size) times 256 horizontally and -256 vertically (0x00662d00, 0x00662cfc), and the same axis selection by Shift (0x014cf72a) and Control (0x014cf71d). GOLDTL never calls this function (no reference or stored pointer to 0x00449630 in the image).
 - Only the release event of its button clears a drag flag, not the button no longer being held.
 - Modifier keys choose the axes: for most nodes Shift maps horizontal rotation to the Y axis and Control to the X axis, both with the vertical move on Z. The camera d3_MegaCamera uses its own mapping (d3_HandleDebugObjectInput:116-133).
 - d3_DebugMouseAxisXEnabled and d3_DebugMouseAxisYEnabled can lock one cursor axis.
@@ -3682,7 +3682,7 @@ instruction, and edition differences.
 
 ### [Flickering lights](machines/engine3d/d3-light-flicker.md)
 
-- GOLDTL only stores the brightness in the light data (+0x1a4). GOLD has no such field write: it changes the corner colours of the lit objects at once, after d3_RestoreItemStates put the plain colours back.
+- GOLDTL only stores the brightness in the light data (+0x1a4). GOLD has no such field write: it changes the corner colours of the lit objects at once, after ResetRandomLight put the plain colours back.
 - The roll is 2 * rand * swing - swing, added to 1.0.
 - The program works with floating point values. The percentages here are rounded.
 
@@ -3764,7 +3764,7 @@ instruction, and edition differences.
 ### [GOLD per object vertex relighting](machines/engine3d/d3-object-lighting-update.md)
 
 - GOLD only (Europa1400Gold.exe). The stage order and guards were read from the bytes at 0x00453270; they agree with the C text.
-- The hardware colour loop (0x004533a9 to 0x0045348b) and the software loop (0x0045348d to 0x004534ef) were compared with d3_UpdateObjectLighting:44-80 instruction by instruction and agree: the hardware loop scales R, G and B by 255 / max when the largest channel exceeds 255 (0x005eb784) and stores them in bytes +0x46, +0x45, +0x44 of the vertex; the software loop stores min(0xff, 0.3 R + 0.59 G + 0.11 B) (0x005ebb30, 0x005eb99c, 0x005ebb34) in byte +0x46; both copy +0x44 to +0x40.
+- The hardware colour loop (0x004533a9 to 0x0045348b) and the software loop (0x0045348d to 0x004534ef) were compared with d3l_CalcObject:44-80 instruction by instruction and agree: the hardware loop scales R, G and B by 255 / max when the largest channel exceeds 255 (0x005eb784) and stores them in bytes +0x46, +0x45, +0x44 of the vertex; the software loop stores min(0xff, 0.3 R + 0.59 G + 0.11 B) (0x005ebb30, 0x005eb99c, 0x005ebb34) in byte +0x46; both copy +0x44 to +0x40.
 
 ### [Gold render option cache](machines/engine3d/d3d-gold-render-options.md)
 
@@ -3838,7 +3838,7 @@ instruction, and edition differences.
 ### [Node kind 5 and 6 switch](machines/engine3d/d3-object-highlight-mode.md)
 
 - The function name comes from the reconstruction. d3_ApplyGraphicsOptions:73-77 passes the d3_GfxDetails option, so with details on the r named lights flicker and with details off they shine steadily. d3_ApplyGraphicsOptions also calls it.
-- GOLD 0x0043e180 and GOLDDETL 0x00433aa0 are RELOC twins of d3_SetHighlightMode. GOLD passes d3_ToggleObjectHighlightCallback (0x0043e110, pushed at 0x0043e190) as the callback, which on switching off also frees the light nodes with d3_FreeObjectLightNodes (d3_ToggleObjectHighlightCallback:14).
+- GOLD 0x0043e180 and GOLDDETL 0x00433aa0 are RELOC twins of d3_SetHighlightMode. GOLD passes d3_ToggleObjectHighlightCallback (0x0043e110, pushed at 0x0043e190) as the callback, which on switching off also frees the light nodes with d3l_FreeRandomData (d3_ToggleObjectHighlightCallback:14).
 
 ### [Object LOD and bounds refresh](machines/engine3d/d3-object-lod-bounds-refresh.md)
 
@@ -3849,7 +3849,7 @@ instruction, and edition differences.
 
 - The simulator fires select and update-mesh separately; in GOLD d3_FillCameCoordObject calls d3_GetActiveLOD itself.
 - GOLD (0x0043a000) has no shortcut for a single LOD and also raises the flag when d3_LightingUpdatePending is set, even for an unchanged page (GOLD.d3_GetActiveLOD:55). GOLD LOD records are 0x198 bytes, GOLDTL 0x4a4.
-- GOLD d3_UpdateObjectLodAndLighting and d3_UpdateObjectLighting store the selected page only when none is stored yet.
+- GOLD d3l_PrepObject and d3l_CalcObject store the selected page only when none is stored yet.
 - GOLDTL stores the page at object +0x1cc in the two callers of d3_GetActiveLOD: d3_UpdateSceneObjectLodAndBounds (0x00438450, store at 0x004384b9 whenever a page is returned, read natively) and d3_AttachModelPart (0x00449ba0, RELOC, store at 0x00449d45 when a part is attached).
 
 ### [Object path animation playback](machines/engine3d/d3-path-anim-playback.md)
@@ -3865,8 +3865,8 @@ instruction, and edition differences.
 
 - The mode test uses the stored style (alpha 0xff and no color key), not the flag bit.
 - A restore request on an object already opaque still runs d3_DetachAndReleaseTexture on each texture; for a texture without a source texture that call returns the texture unchanged.
-- GOLD stores the style at b+0x190 and calls d3_ApplyMaterialVertexColors with 0 on restore and 1 after storing a translucent style (GOLD.d3_ChangeObjectTransparency:39,65); TL has no such call.
-- d3_ApplyMaterialVertexColors in calls is GOLD only; d3_ReleaseTexture is called inside d3_DetachAndReleaseTexture for each clone.
+- GOLD stores the style at b+0x190 and calls d3l_UpdateAlphaValues with 0 on restore and 1 after storing a translucent style (GOLD.d3_ChangeObjectTransparency:39,65); TL has no such call.
+- d3l_UpdateAlphaValues in calls is GOLD only; d3_ReleaseTexture is called inside d3_DetachAndReleaseTexture for each clone.
 
 ### [Object world and camera matrix cache](machines/engine3d/d3-object-view-matrix-cache.md)
 
@@ -4023,7 +4023,7 @@ instruction, and edition differences.
 
 ### [Scene context (universe) slot lifecycle](machines/engine3d/d3-scene-context.md)
 
-- GOLD uses a 0x3e0 byte slot, GOLDTL and GOLDDETL 0x3dc. GOLD d3_DisposeSceneContext is the same code with d3_ClearSceneState, d3_FreeMeshObject, d3_DestroyFloor and d3_FreeSkyDome as callees. GOLD d3_SelectSceneContext (0x004478e0) was read natively. It has the same steps in the same order as GOLDTL: index check against 0x40 (0x004478e9), save of the outgoing slot (stride 0x3e0), d3_InitializeSceneLevel for an empty target (0x00447b6e), MegaCam restore through d3_SetObjectPosition, d3_SetObjectAngle and d3_SetActiveCamera, supermap rebuild (d3sm_Rebuild, d3sm_CreateMap, d3_EnumObjectsUniverseNoUserData, d3sm_Destroy) and d3_SetFogMode (0x00447dde). GOLD adds two things: when the second argument is 0 and the buffer at 0x00fb9908 is in use it is freed with m_free_debug and its three globals zeroed (0x0044791e), and on every 16th switch with hardware rendering, a device and a free render lock it calls EvictManagedTextures (vtable +0x2c, 0x00447e27). Selecting the current index sets the switched flag only when the second argument is 0, as in GOLDTL.
+- GOLD uses a 0x3e0 byte slot, GOLDTL and GOLDDETL 0x3dc. GOLD d3_DisposeSceneContext is the same code with d3_ClearSceneState, d3_FreeMeshObject, d3_DestroyFloor and d3sky_Delete as callees. GOLD d3_SelectSceneContext (0x004478e0) was read natively. It has the same steps in the same order as GOLDTL: index check against 0x40 (0x004478e9), save of the outgoing slot (stride 0x3e0), d3_InitializeSceneLevel for an empty target (0x00447b6e), MegaCam restore through d3_SetObjectPosition, d3_SetObjectAngle and d3_SetActiveCamera, supermap rebuild (d3sm_Rebuild, d3sm_CreateMap, d3_EnumObjectsUniverseNoUserData, d3sm_Destroy) and d3_SetFogMode (0x00447dde). GOLD adds two things: when the second argument is 0 and the buffer at 0x00fb9908 is in use it is freed with m_free_debug and its three globals zeroed (0x0044791e), and on every 16th switch with hardware rendering, a device and a free render lock it calls EvictManagedTextures (vtable +0x2c, 0x00447e27). Selecting the current index sets the switched flag only when the second argument is 0, as in GOLDTL.
 - The bytes at +0x3d4 and +0x3d5 that d3t_GetFreeUniverse tests are written by callers outside this slice part (for example the init_ scene loaders). Only their reset in d3_ClearSceneState is covered here.
 - d3_Close walks all 64 slots and disposes their objects as well; it is listed with d3-engine-init.
 
@@ -4036,7 +4036,7 @@ instruction, and edition differences.
 - Only a GOLDTL address is listed. Read from bytes: the selected node test, CursorOsBypass cleared at 0x0044923f (left drag) and 0x00449311 (right drag) and set at 0x00449455.
 - The whole GOLDTL body 0x00449130 to 0x004495f2 was read against d3_UpdateFreeCameraInput: the wheel branch (rotate z +100 or -100 from 0x00662cf8, 0x0044948c), the Tab key (adds 0x28 to rotate y), the modifier axis selection and the delta scaling agree. d3_StepObjectBasisTransform (0x00448cc0, 1111 bytes) was scanned: it writes no global (its only absolute operands are reads of 0x006b8484, 0x006b85a0 and float constants) and calls only vCmp, d3_ComposeObserverMatrix, D3DXMatrixTranspose, vGetYAngleBetween, vMatCalculateRotation, two math helpers at 0x005eb970 and vMatGetAngle, so it keeps no state; its arithmetic was not compared with the C. GOLDTL never calls d3_UpdateFreeCameraInput (no reference or stored pointer to 0x00449130).
 - The three fixed cameras are the top, front and side views of the four pane layout in d3-render-scene-cameras.
-- After the input, a left click or a right button release calls UpdateSceneLighting(0), and d3_HandleDebugCameraHotkeys runs every frame with a node selected (0x004495ac, 0x004495c2, 0x004495cf).
+- After the input, a left click or a right button release calls d3l_Calc(0), and d3_HandleDebugCameraHotkeys runs every frame with a node selected (0x004495ac, 0x004495c2, 0x004495cf).
 - d3_UpdateFreeCameraInput (0x00449130) has no call, jump or data reference in GoldTL (byte scan; a computed pointer is not ruled out), so it is probably unused in the shipped game.
 
 ### [Scene fog and far plane cutoff](machines/engine3d/d3-fog-enable.md)
@@ -4052,7 +4052,7 @@ instruction, and edition differences.
 ### [Scene frame render pass order](machines/engine3d/d3-render-scene-frame.md)
 
 - GOLDTL and GOLDDETL share this order (GOLDDETL 0x00433ae0). The order was read from the GOLDTL bytes; the call sequence matches the C.
-- GOLD (software and Direct3D 7 path, 0x0043e200, RELOC) uses a different order read from its C body: clear, floor fog and d3_RenderFloor, d3_CollectFlaggedObjects, scene objects through d3_EnumObjectsUniverse, the effect list through d3_UpdateAndRenderEffect, d3_UpdateAndRenderSky, overlay objects, mirrored objects when bit 0x40 of the quality flags and a mirror target are set, then d3_DrawPolys. Its lock is the same counter (0x633b04).
+- GOLD (software and Direct3D 7 path, 0x0043e200, RELOC) uses a different order read from its C body: clear, floor fog and d3_RenderFloor, d3_CollectFlaggedObjects, scene objects through d3_EnumObjectsUniverse, the effect list through d3_UpdateAndRenderEffect, d3sky_Draw, overlay objects, mirrored objects when bit 0x40 of the quality flags and a mirror target are set, then d3_DrawPolys. Its lock is the same counter (0x633b04).
 - GOLD d3_RenderFloor is at 0x004439e0 (10143 bytes). Read natively: it returns at once when the byte at 0x00633450 or the camera at 0x00fc2dec is 0 (0x004439f0, 0x004439fd), and bit 1 of floor+0x1c70 picks full bright light (zero ambient, white diffuse) over the scene ambient and floor colours (0x00443a3b). Its calls in order are d3_UpdateFloorChunkLods, d3_AcquireFloorTileTexture, ClipObject, d3_UpdateAnimatedFloorMaterials, then d3_EnsureTextureSurface, dd_LockSurfaceFlags, d3_BlitFloorTileCells, dd_UnlockSurface and d3_BuildTextureMipMaps for the tile texture, and d3_PrepareFloorWaterBatch. The per vertex and per cell arithmetic between these calls was not reversed; it sets no state this machine uses.
 - d3_UpdateFloorVisibility matches its C in the GOLDTL bytes: per cell it stores the frustum test result at +0x11 (0x00441277) and the visible byte at +0xe (0 when bit 0x40 is set, otherwise 1). For a visible cell it averages the 8 projected corner points (factor 0.125 at 0x00662a34), stores the centre and its distance from the camera (fsqrt at 0x004412f5) and counts the cell; the return value is the number of visible cells.
 
@@ -4070,7 +4070,7 @@ instruction, and edition differences.
 ### [Scene object hide and light kind toggle](machines/engine3d/d3-object-kind-toggle.md)
 
 - d3_SetSubtreeVisible applies d3_SetSubObjectVisibleCallback to every object below the given node with visit mask 0x3ff (d3_SetSubtreeVisible:4).
-- d3_ToggleObjectHighlightCallback is the GOLD callback of d3_SetHighlightMode; the GOLDTL and GOLDDETL counterpart is d3_ToggleObjectHighlightCallback (GOLDTL 0x0043ac80), the same toggle without the d3_FreeObjectLightNodes call (see d3-object-highlight-mode).
+- d3_ToggleObjectHighlightCallback is the GOLD callback of d3_SetHighlightMode; the GOLDTL and GOLDDETL counterpart is d3_ToggleObjectHighlightCallback (GOLDTL 0x0043ac80), the same toggle without the d3l_FreeRandomData call (see d3-object-highlight-mode).
 - The '!' prefix is stripped on show but never added on hide in these functions; where it is added was not traced.
 
 ### [Scene object spawn and node kind](machines/engine3d/d3-object-spawn.md)
@@ -4112,14 +4112,14 @@ instruction, and edition differences.
 
 ### [Scene relight request (GOLD)](machines/engine3d/d3-gold-scene-lighting-update.md)
 
-- d3_LightingUpdatePending (GOLD 0x00633b14, still named g_633b14 in d3_ResetSceneState) is cleared only by GOLD d3_ResetSceneState (store at 0x0043e1c6), whose single caller is the end of d3_Advance (0x0043e662). It is read by d3_GetActiveLOD (0x0043a130) and by d3_AddObject2DrawingQueue (0x0043a291), which calls d3_UpdateObjectLighting for each drawn object while it is set.
+- d3_LightingUpdatePending (GOLD 0x00633b14, still named g_633b14 in d3_ResetSceneState) is cleared only by GOLD d3_ResetSceneState (store at 0x0043e1c6), whose single caller is the end of d3_Advance (0x0043e662). It is read by d3_GetActiveLOD (0x0043a130) and by d3_AddObject2DrawingQueue (0x0043a291), which calls d3l_CalcObject for each drawn object while it is set.
 - The whole call runs with d3_SceneRenderLock raised by one (see d3-scene-render-lock).
 - d3_UpdateFloorLighting (GOLD 0x00441860): its early return when the floor render flags +0x1c70 have mask 2 set or the floor has no light mask (+0x1c null) is checked in native code (0x0044186a-0x0044187c). The rest was read in C only: it invalidates the floor chunks, clears the mask and rebuilds it from the first light found by d3_CollectFloorLightCallback. Its arithmetic is not natively verified.
-- The Direct3D 8 editions have a separate UpdateSceneLighting, not covered by this machine.
+- The Direct3D 8 editions have a separate d3l_Calc, not covered by this machine.
 
 ### [Scene render lock counter](machines/engine3d/d3-scene-render-lock.md)
 
-- Other files not covered by this machine also change the counter (d3_AttachAnimationToContext, d3_Advance, d3_LoadScene, d3_SelectSceneContext, d3_RenderDefaultFrame, d3_CreateSceneResource, d3_SaveSceneFile, UpdateSceneLighting, d3_InitLightBuffers, d3_ResetLightBuffers). They are not modelled here.
+- Other files not covered by this machine also change the counter (d3_AttachAnimationToContext, d3_Advance, d3_LoadScene, d3_SelectSceneContext, d3_RenderDefaultFrame, d3_CreateSceneResource, d3_SaveSceneFile, d3l_Calc, d3_InitLightBuffers, d3_ResetLightBuffers). They are not modelled here.
 - scene-begin takes the lock only when d3_Initialized is set and a camera is active; otherwise d3_Draw returns before touching it (0x0043ad3c, 0x0043ad50). Those guards are modelled in d3-render-scene-frame.
 - The relight transitions exist only in GOLD (Europa1400Gold.exe 0x00453270, read from bytes).
 
@@ -4196,10 +4196,10 @@ instruction, and edition differences.
 
 ### [Sky dome update and draw](machines/engine3d/d3-sky-dome-update.md)
 
-- GOLD d3_UpdateAndRenderSky (0x0045d4f0, RELOC) has the same stages but also requires the device (0x00633418) and hardware flag (0x00633450), wraps the layers in d3d_BeginScene and d3d_EndScene and increments d3_SceneRenderLock while drawing.
-- The invalidate event was read from GOLD bytes (d3_InvalidateSkyGrid): it writes -1 to the vertex count at +0xaa8 and, when its flag argument is nonzero, refills the 6 by 8 grid of screen positions and yaw angles. No GOLDTL address is listed for that function; the GOLDTL dome keeps its count at +0xc.
-- d3_RenderSkyLayer was read in the GOLDTL bytes up to the vertex loop: the argument checks at entry, the return of 1 for a layer with alpha 0 at 0x00458e4b, the texture and d3_SetRenderMaterialState calls, and the colour choice at 0x00458e8e. Flag bit 0 of layer+0x26 scales the dome colour bytes +8 to +0xa by the shade byte +0xb (shift right 8); otherwise the vertex colour is the layer alpha (+0x2a) over the dome colour. The vertex fill loop and the draw call were not compared instruction by instruction; they change no state of this machine.
-- d3_RebuildSkyDomeMesh is not covered by this machine.
+- GOLD d3sky_Draw (0x0045d4f0, RELOC) has the same stages but also requires the device (0x00633418) and hardware flag (0x00633450), wraps the layers in d3d_BeginScene and d3d_EndScene and increments d3_SceneRenderLock while drawing.
+- The invalidate event was read from GOLD bytes (d3sky_Invalidate): it writes -1 to the vertex count at +0xaa8 and, when its flag argument is nonzero, refills the 6 by 8 grid of screen positions and yaw angles. No GOLDTL address is listed for that function; the GOLDTL dome keeps its count at +0xc.
+- d3sky_DrawLayer was read in the GOLDTL bytes up to the vertex loop: the argument checks at entry, the return of 1 for a layer with alpha 0 at 0x00458e4b, the texture and d3_SetRenderMaterialState calls, and the colour choice at 0x00458e8e. Flag bit 0 of layer+0x26 scales the dome colour bytes +8 to +0xa by the shade byte +0xb (shift right 8); otherwise the vertex colour is the layer alpha (+0x2a) over the dome colour. The vertex fill loop and the draw call were not compared instruction by instruction; they change no state of this machine.
+- d3sky_RecalcVertices is not covered by this machine.
 
 ### [Sky layer alpha fade](machines/engine3d/d3-sky-layer-alpha-fade.md)
 

@@ -85,12 +85,12 @@ stateDiagram-v2
 | `d3_GetActiveLOD` | C source | EXACT | GOLDTL `0x004382e0` | [`d3_engine.c`](../../../../src/Develop/Units/d3/d3_engine.c) |
 | `d3_FillCameCoordObject` | C source | RELOC | GOLD `0x0043d7c0` | [`d3_engine.c`](../../../../src/Develop/Units/d3/d3_engine.c) |
 | `d3_FillCameCoord` | C source | RELOC | GOLD `0x0043d840` | [`d3_engine.c`](../../../../src/Develop/Units/d3/d3_engine.c) |
-| `d3_UpdateObjectLodAndLighting` | C source | RELOC | GOLD `0x00452ee0` | [`d3_light.c`](../../../../src/Develop/Units/d3/d3_light.c) |
+| `d3l_PrepObject` | C source | RELOC | GOLD `0x00452ee0` | [`d3_light.c`](../../../../src/Develop/Units/d3/d3_light.c) |
 | `d3_UpdateSceneObjectLodAndBounds` | native disassembly | EXACT | GOLDTL `0x00438450` | [`d3_engine.c`](../../../../src/Develop/Units/d3/d3_engine.c) |
 
 ## Notes
 
 - The simulator fires select and update-mesh separately; in GOLD d3_FillCameCoordObject calls d3_GetActiveLOD itself.
 - GOLD (0x0043a000) has no shortcut for a single LOD and also raises the flag when d3_LightingUpdatePending is set, even for an unchanged page (GOLD.d3_GetActiveLOD:55). GOLD LOD records are 0x198 bytes, GOLDTL 0x4a4.
-- GOLD d3_UpdateObjectLodAndLighting and d3_UpdateObjectLighting store the selected page only when none is stored yet.
+- GOLD d3l_PrepObject and d3l_CalcObject store the selected page only when none is stored yet.
 - GOLDTL stores the page at object +0x1cc in the two callers of d3_GetActiveLOD: d3_UpdateSceneObjectLodAndBounds (0x00438450, store at 0x004384b9 whenever a page is returned, read natively) and d3_AttachModelPart (0x00449ba0, RELOC, store at 0x00449d45 when a part is attached).

@@ -15,7 +15,7 @@
     "machine": "d3-object-lod-bounds-refresh"
   },
   {
-    "functions": ["d3_UpdateSceneOverlayObjects"],
+    "functions": ["d3l_AdvanceRandom"],
     "verdict": "stateless",
     "reason": "Gold 0x00452e00 only runs two fixed scene walks with callbacks. No state variable, no branch."
   },

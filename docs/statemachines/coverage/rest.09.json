@@ -303,7 +303,7 @@
   {
     "functions": ["ecmd_CalcLight"],
     "verdict": "stateless",
-    "reason": "Scene script command wrapper that calls UpdateSceneLighting with its byte argument."
+    "reason": "Scene script command wrapper that calls d3l_Calc with its byte argument."
   },
   {
     "functions": ["ecmd_NewCameraFlight"],
@@ -358,7 +358,7 @@
     "reason": "Scene visitor that widens a bounding box by the eight bound corners of a mesh object."
   },
   {
-    "functions": ["d3_AccumulateObjectLights"],
+    "functions": ["calclight"],
     "verdict": "stateless",
     "reason": "GOLD helper that adds the light of each point light and the sun lights in a query list to the vertex or face colors of one mesh object; nothing persists beyond the colors it adds."
   },
@@ -483,7 +483,7 @@
     "reason": "Copies one of four lighting vector presets into an object's mesh lights, chosen by gm_HourlyWeatherSlots.snow_mode (summer or winter) and the object's flag bit 0x04 at +0x215."
   },
   {
-    "functions": ["d3_ApplyMaterialVertexColors"],
+    "functions": ["d3l_UpdateAlphaValues"],
     "verdict": "stateless",
     "reason": "GOLD: writes material dependent vertex colors and alpha (grey from lighting or a fixed alpha byte) into each face of a mesh."
   },
@@ -556,7 +556,7 @@
     "functions": ["d3_BlendSceneLightingPreset"],
     "verdict": "part-of",
     "machine": "d3-daylight-phase",
-    "reason": "Blends lighting preset slot and slot+1 by t into object lights, ambient color, light vector, fog palette and sky color, calls UpdateSceneLighting and stores the slot at 0x67a95c; rejects slot >= 7 or t outside 0..1."
+    "reason": "Blends lighting preset slot and slot+1 by t into object lights, ambient color, light vector, fog palette and sky color, calls d3l_Calc and stores the slot at 0x67a95c; rejects slot >= 7 or t outside 0..1."
   },
   {
     "functions": ["d3_BlitFloorTileCells"],
@@ -738,7 +738,7 @@
     "reason": "Allocates a copy of a scene object named with a trailing underscore, copying transform, light info, body and flags, adding draw data and model parts, and placing it at the source pose."
   },
   {
-    "functions": ["d3_CollectAffectingLights"],
+    "functions": ["CreateLightCacheHelper"],
     "verdict": "part-of",
     "machine": "d3-object-lighting-update",
     "reason": "GOLD two pass light query: the first pass flags lights (+0x1a8) whose range reaches the object or that are active sun lights and counts them, the second fills the list with the flagged lights."
@@ -806,7 +806,7 @@
     "reason": "Scene visitor that appends every object to a list of up to 64."
   },
   {
-    "functions": ["d3_CollectObjectPointLighting"],
+    "functions": ["calcrlight"],
     "verdict": "part-of",
     "machine": "d3-object-lighting-update",
     "reason": "GOLD: computes one point light's contribution to an object's vertices and appends the lit vertices with their clamped colors to the light's contribution list."

@@ -725,10 +725,10 @@
     "reason": "Finds the first scene node below a root that matches a pointer, a case-sensitive name (ignoring a leading '!') or both, through a visit callback."
   },
   {
-    "functions": ["d3_InitSineTable", "d3_ResetGeometryScratchState"],
+    "functions": ["d3l_Init", "d3l_Done"],
     "verdict": "part-of",
     "machine": "d3-gold-scene-lighting-update",
-    "reason": "Gold d3_InitSineTable fills the 1024 entry arc table and stores two parameters; d3_ResetGeometryScratchState zeroes those parameters, three scratch counters and LightingUpdateCount."
+    "reason": "Gold d3l_Init fills the 1024 entry arc table and stores two parameters; d3l_Done zeroes those parameters, three scratch counters and LightingUpdateCount."
   },
   {
     "functions": ["d3_IsPowerOfTwo", "d3_ValidateTextureDimensions"],

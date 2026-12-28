@@ -1,6 +1,6 @@
 [
   {
-    "functions": ["d3_RestoreItemStates"],
+    "functions": ["ResetRandomLight"],
     "verdict": "stateless",
     "reason": "GOLD helper that walks a list and writes saved item words back into their items; it keeps no state between calls and branches only on list bounds."
   },

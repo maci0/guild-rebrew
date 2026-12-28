@@ -5,22 +5,22 @@
   "parent": "d3-sky-dome-update",
   "subsystem": "engine3d",
   "kind": "fsm",
-  "summary": "Each sky layer blends its alpha from a start value to a target value. d3_SetSkyLayerTransition starts or cancels a fade, the per frame sky update advances it and stops it at progress 1.",
+  "summary": "Each sky layer blends its alpha from a start value to a target value. d3sky_LayerSetFade starts or cancels a fade, the per frame sky update advances it and stops it at progress 1.",
   "sources": [
     {
-      "function": "d3_UpdateAndRenderSky",
+      "function": "d3sky_Draw",
       "module": "GOLDTL",
       "va": "0x00459530",
       "basis": "source"
     },
     {
-      "function": "d3_UpdateAndRenderSky",
+      "function": "d3sky_Draw",
       "module": "GOLD",
       "va": "0x0045d4f0",
       "basis": "source"
     },
     {
-      "function": "d3_SetSkyLayerTransition",
+      "function": "d3sky_LayerSetFade",
       "module": "GOLDTL",
       "va": "0x00459980",
       "basis": "source"
@@ -70,7 +70,7 @@
       "init": 0,
       "min": 0,
       "max": 255,
-      "doc": "Target alpha passed to d3_SetSkyLayerTransition."
+      "doc": "Target alpha passed to d3sky_LayerSetFade."
     },
     {
       "name": "alpha",
@@ -85,12 +85,12 @@
   "events": [
     {
       "id": "start",
-      "label": "d3_SetSkyLayerTransition(target, duration != 0)",
+      "label": "d3sky_LayerSetFade(target, duration != 0)",
       "doc": "The weather or daylight code asks a sky layer (clouds, night sky) to fade to a new opacity over a given time."
     },
     {
       "id": "snap",
-      "label": "d3_SetSkyLayerTransition(target, duration 0)",
+      "label": "d3sky_LayerSetFade(target, duration 0)",
       "doc": "The same call with duration 0, used to stop a running fade at once."
     },
     {
@@ -122,7 +122,7 @@
         "to_alpha = target",
         "progress = 0"
       ],
-      "src": "d3_SetSkyLayerTransition:1",
+      "src": "d3sky_LayerSetFade:1",
       "doc": "A new fade begins from the layer's current opacity, so a fade interrupted halfway does not jump."
     },
     {
@@ -135,7 +135,7 @@
         "progress = 100"
       ],
       "doc": "The target argument is ignored; both ends are set to the current alpha.",
-      "src": "d3_SetSkyLayerTransition:16"
+      "src": "d3sky_LayerSetFade:16"
     },
     {
       "from": "fading",
@@ -146,7 +146,7 @@
         "progress = 100",
         "alpha = to_alpha"
       ],
-      "src": "d3_UpdateAndRenderSky:23",
+      "src": "d3sky_Draw:23",
       "doc": "The fade time is over: the layer sits at its target opacity, for example full cloud cover once rain has set in."
     },
     {
@@ -157,7 +157,7 @@
         "progress = progress + rate",
         "alpha = min(255, from_alpha + (to_alpha - from_alpha) * progress / 100)"
       ],
-      "src": "d3_UpdateAndRenderSky:28",
+      "src": "d3sky_Draw:28",
       "doc": "The fade is under way: the layer opacity moves a little toward the target, which the player sees as clouds drawing in or clearing."
     },
     {
@@ -167,7 +167,7 @@
       "actions": [
         "alpha = to_alpha"
       ],
-      "src": "d3_UpdateAndRenderSky:32",
+      "src": "d3sky_Draw:32",
       "doc": "No fade is running: the layer keeps its opacity."
     }
   ],

@@ -21904,7 +21904,7 @@
   {
     "va": 4524544,
     "size": 38,
-    "name": "fcn.00450a00",
+    "name": "d3l_Calc",
     "extent_history": [
       {
         "old_size": 38,
@@ -23617,7 +23617,7 @@
   {
     "va": 4558336,
     "size": 580,
-    "name": "fcn.00458e00",
+    "name": "d3sky_DrawLayer",
     "extent_history": [
       {
         "old_size": 592,
@@ -23652,7 +23652,7 @@
   {
     "va": 4558928,
     "size": 1246,
-    "name": "fcn.00459050",
+    "name": "d3sky_RecalcVertices",
     "extent_history": [
       {
         "old_size": 1246,
@@ -23673,7 +23673,7 @@
   {
     "va": 4560176,
     "size": 467,
-    "name": "fcn.00459530",
+    "name": "d3sky_Draw",
     "extent_history": [
       {
         "old_size": 480,
@@ -23701,7 +23701,7 @@
   {
     "va": 4560656,
     "size": 212,
-    "name": "fcn.00459710",
+    "name": "d3sky_Invalidate",
     "extent_history": [
       {
         "old_size": 212,
@@ -23722,7 +23722,7 @@
   {
     "va": 4560880,
     "size": 118,
-    "name": "fcn.004597f0",
+    "name": "d3sky_DeleteLayer",
     "extent_history": [
       {
         "old_size": 128,
@@ -23736,7 +23736,7 @@
   {
     "va": 4561008,
     "size": 207,
-    "name": "fcn.00459870",
+    "name": "d3sky_CreateLayer",
     "extent_history": [
       {
         "old_size": 208,
@@ -23764,7 +23764,7 @@
   {
     "va": 4561216,
     "size": 55,
-    "name": "fcn.00459940",
+    "name": "d3sky_LayerSetMove",
     "extent_history": [
       {
         "old_size": 64,
@@ -23778,7 +23778,7 @@
   {
     "va": 4561280,
     "size": 79,
-    "name": "fcn.00459980",
+    "name": "d3sky_LayerSetFade",
     "extent_history": [
       {
         "old_size": 80,
@@ -23806,7 +23806,7 @@
   {
     "va": 4561360,
     "size": 51,
-    "name": "fcn.004599d0",
+    "name": "d3sky_LayerReplaceTexture",
     "extent_history": [
       {
         "old_size": 51,
@@ -23869,7 +23869,7 @@
   {
     "va": 4561632,
     "size": 91,
-    "name": "fcn.00459ae0",
+    "name": "d3sky_Create",
     "extent_history": [
       {
         "old_size": 91,
@@ -23890,7 +23890,7 @@
   {
     "va": 4561728,
     "size": 50,
-    "name": "fcn.00459b40",
+    "name": "d3sky_Delete",
     "extent_history": [
       {
         "old_size": 50,
@@ -23911,7 +23911,7 @@
   {
     "va": 4561792,
     "size": 53,
-    "name": "fcn.00459b80",
+    "name": "d3sky_Init",
     "extent_history": [
       {
         "old_size": 53,
@@ -23932,7 +23932,7 @@
   {
     "va": 4561856,
     "size": 29,
-    "name": "fcn.00459bc0",
+    "name": "d3sky_Done",
     "extent_history": [
       {
         "old_size": 29,

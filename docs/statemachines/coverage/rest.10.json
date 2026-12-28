@@ -165,10 +165,10 @@
     "reason": "GOLD: frees the four inflated geometry banks of an object, restoring opacity first, clears its context, and drops its light nodes; d3_DeflateUniverse runs it on every node when universe flag bit 1 is cleared."
   },
   {
-    "functions": ["d3_FreeObjectLightNodes"],
+    "functions": ["d3l_FreeRandomData"],
     "verdict": "part-of",
     "machine": "d3-gold-scene-lighting-update",
-    "reason": "Frees one light node by id, or the whole list for id 0, from the object's light list; UpdateSceneLighting visits all objects with it before setting d3_LightingUpdatePending."
+    "reason": "Frees one light node by id, or the whole list for id 0, from the object's light list; d3l_Calc visits all objects with it before setting d3_LightingUpdatePending."
   },
   {
     "functions": ["d3_FreeOctreeNodes"],
@@ -1311,7 +1311,7 @@
     "reason": "Builds the clipping planes of a mirror face from the visible outline and the view frustum; no state is kept."
   },
   {
-    "functions": ["d3_ApplyLightFlicker"],
+    "functions": ["AdvanceRandomLight"],
     "verdict": "part-of",
     "machine": "d3-light-flicker",
     "reason": "GOLD applies the flicker strength between the start and target value to the vertex colours and starts the next period."
@@ -1353,7 +1353,7 @@
     "reason": "Rotates the normals of a morph frame into view space; no state is kept."
   },
   {
-    "functions": ["d3_UpdateAnimatedObjectLighting"],
+    "functions": ["d3l_CalcAnimObject"],
     "verdict": "stateless",
     "reason": "Recomputes the vertex colours of an animated object from the ambient and point lights; no state is kept."
   }

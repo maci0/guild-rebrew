@@ -893,7 +893,7 @@ typedef struct WALK_STATE {
 #define PART_STRIDE 0x198
 #define PART_SLOTS_OFFSET 0x110
 void d3_EvaluateAnimationPosition(D3_ANIMATION_CAMERA_STATE*, D3_ANIMATION_PATH_STATE*, int, int, float*);
-void d3_UpdateAnimatedObjectLighting(char* object, char* morph_frame);
+void d3l_CalcAnimObject(char* object, char* morph_frame);
 #define d3_EvalAnimSlotPosition d3_EvaluateAnimationPosition
 #else
 #define PART_COUNT(data) (*(unsigned char*) ((data) + 0x163c))
@@ -1727,7 +1727,7 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 				morph_frame = (char*) &((ANIM_FRAME*) (base->anim)->frame_data)[base->frame];
 			}
 		}
-		d3_UpdateAnimatedObjectLighting(o, morph_frame);
+		d3l_CalcAnimObject(o, morph_frame);
 #endif
 	}
 	return 1;

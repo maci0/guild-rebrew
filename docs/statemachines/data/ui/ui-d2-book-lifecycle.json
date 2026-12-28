@@ -138,7 +138,7 @@
       "calls": [
         "d3_SetObjectVisible",
         "d3_CreateSceneModelObject",
-        "d3_UpdateObjectLighting",
+        "d3l_CalcObject",
         "d2_CreateRenderableForm",
         "d2_CaptureFormPageTextures",
         "d2_RenderFormToTextures",

@@ -42,9 +42,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Base layer shown | update | `sky_active` | Weather layer fading in | A cloud picture matching the weather strength is put on the hidden weather layer, which fades in. Three ints of the table entry (+0x40, +0x44, +0x48) are copied to layer fields 0, 6 and 5. | `tex_class = lim < 0x32 ? 0 : (lim < 0x96 ? 1 : 2)`<br>`target = 0xff` | `gm_RandomMod` `strcmpi` `d3_SetSkyLayerTexture` `d3_SetSkyLayerTransition` | `d3_UpdateWeatherAndSkyBlend:128` |
+| 0 | Base layer shown | update | `sky_active` | Weather layer fading in | A cloud picture matching the weather strength is put on the hidden weather layer, which fades in. Three ints of the table entry (+0x40, +0x44, +0x48) are copied to layer fields 0, 6 and 5. | `tex_class = lim < 0x32 ? 0 : (lim < 0x96 ? 1 : 2)`<br>`target = 0xff` | `gm_RandomMod` `strcmpi` `d3sky_LayerReplaceTexture` `d3sky_LayerSetFade` | `d3_UpdateWeatherAndSkyBlend:128` |
 | 1 | Weather layer fading in | fade-done |  | Weather layer shown | The fade is complete. The weather layer hides the base layer, which is now free for the next picture. |  |  | `d3_UpdateWeatherAndSkyBlend:170` |
-| 2 | Weather layer shown | update | `sky_active` | Weather layer fading out | A cloud picture matching the weather strength is put on the hidden base layer d3_SkyLayers and the weather layer is faded away. | `tex_class = lim < 0x32 ? 0 : (lim < 0x96 ? 1 : 2)`<br>`target = 0` | `gm_RandomMod` `strcmpi` `d3_SetSkyLayerTexture` `d3_SetSkyLayerTransition` | `d3_UpdateWeatherAndSkyBlend:170` |
+| 2 | Weather layer shown | update | `sky_active` | Weather layer fading out | A cloud picture matching the weather strength is put on the hidden base layer d3_SkyLayers and the weather layer is faded away. | `tex_class = lim < 0x32 ? 0 : (lim < 0x96 ? 1 : 2)`<br>`target = 0` | `gm_RandomMod` `strcmpi` `d3sky_LayerReplaceTexture` `d3sky_LayerSetFade` | `d3_UpdateWeatherAndSkyBlend:170` |
 | 3 | Weather layer fading out | fade-done |  | Base layer shown | The fade is complete. Only the base layer is visible and the weather layer is free for the next picture. |  |  | `d3_UpdateWeatherAndSkyBlend:128` |
 
 ## Events
@@ -61,7 +61,7 @@ stateDiagram-v2
 | `lim` | input | int | 120 | 0.. | Weather intensity from d3-weather-sky-blend. |
 | `sky_active` | input | bool | 1 |  | d3_ActiveSky is set, so a sky is shown. Without one the update returns before any picture is chosen. |
 | `tex_class` | output | int | 0 | 0 = lim < 0x32: 4 names, 1 = lim < 0x96: 3 names, 2 = else: 2 names | Texture table used for the swap. |
-| `target` | output | int | 0 |  | Alpha target given to d3_SetSkyLayerTransition. |
+| `target` | output | int | 0 |  | Alpha target given to d3sky_LayerSetFade. |
 
 ## Sources
 

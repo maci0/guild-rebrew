@@ -398,7 +398,7 @@ typedef struct {
 } SNOW_SURFACE_DESC;
 
 void d3_SetObjectPosition(char*, int*);
-void d3_UpdateObjectLighting(void*);
+void d3l_CalcObject(void*);
 unsigned char d3_SetTextureColorKey(SCENE_RESOURCE* texture, unsigned char enabled);
 #else
 typedef struct {
@@ -2174,7 +2174,7 @@ void d3t_HighlightObject(int object_address, int enabled)
 	}
 	else {
 		*(unsigned char*) (object + 0x212) &= ~2;
-		d3_UpdateObjectLighting(object);
+		d3l_CalcObject(object);
 		*(unsigned char*) (object + 0x210) |= 4;
 	}
 }
@@ -2197,7 +2197,7 @@ void d3t_HighlightObjectColored(char* obj, char r, char g, char b)
 	}
 	if (r == 0 && g == 0 && b == 0) {
 		obj[0x212] &= 0xfd;
-		d3_UpdateObjectLighting(obj);
+		d3l_CalcObject(obj);
 		obj[0x210] |= 4;
 		return;
 	}

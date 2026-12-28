@@ -199,7 +199,7 @@
         "right = 0"
       ],
       "calls": [
-        "UpdateSceneLighting",
+        "d3l_Calc",
         "d3_HandleDebugCameraHotkeys"
       ],
       "doc": "Every active drag ended. The lighting is recomputed once per released button so the moved node is lit correctly.",
@@ -213,7 +213,7 @@
         "left = 0"
       ],
       "calls": [
-        "UpdateSceneLighting",
+        "d3l_Calc",
         "d3_HandleDebugCameraHotkeys"
       ],
       "doc": "Only the right drag continues. If the left button was released the lighting is recomputed.",
@@ -227,7 +227,7 @@
         "right = 0"
       ],
       "calls": [
-        "UpdateSceneLighting",
+        "d3l_Calc",
         "d3_HandleDebugCameraHotkeys"
       ],
       "doc": "Only the left drag continues. If the right button was released the lighting is recomputed.",
@@ -244,7 +244,7 @@
     }
   ],
   "notes": [
-    "Read from GoldTL 0x00449630 in full: the four flag writes, both UpdateSceneLighting(1) calls and the transform math agree with d3_HandleDebugObjectInput: rotation delta = cursor delta / screen size * pi (0x006628fc), move scale = min(3.0, (|delta| + 1) * 30 / screen size) times 256 horizontally and -256 vertically (0x00662d00, 0x00662cfc), and the same axis selection by Shift (0x014cf72a) and Control (0x014cf71d). GOLDTL never calls this function (no reference or stored pointer to 0x00449630 in the image).",
+    "Read from GoldTL 0x00449630 in full: the four flag writes, both d3l_Calc(1) calls and the transform math agree with d3_HandleDebugObjectInput: rotation delta = cursor delta / screen size * pi (0x006628fc), move scale = min(3.0, (|delta| + 1) * 30 / screen size) times 256 horizontally and -256 vertically (0x00662d00, 0x00662cfc), and the same axis selection by Shift (0x014cf72a) and Control (0x014cf71d). GOLDTL never calls this function (no reference or stored pointer to 0x00449630 in the image).",
     "Only the release event of its button clears a drag flag, not the button no longer being held.",
     "Modifier keys choose the axes: for most nodes Shift maps horizontal rotation to the Y axis and Control to the X axis, both with the vertical move on Z. The camera d3_MegaCamera uses its own mapping (d3_HandleDebugObjectInput:116-133).",
     "d3_DebugMouseAxisXEnabled and d3_DebugMouseAxisYEnabled can lock one cursor axis.",

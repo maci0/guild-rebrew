@@ -6,6 +6,8 @@ Game functions cited as the source of a machine.
 
 | Function | Machine | Evidence | Byte verdict |
 | --- | --- | --- | --- |
+| `AdvanceRandomLight` | [Flickering lights](machines/engine3d/d3-light-flicker.md) | native | RELOC |
+| `AdvanceRandomLight` | [Terrain, sky and light](machines/engine3d/map-engine3d-terrain.md) | native | RELOC |
 | `ahm_AccumulateClampedValue` | [Alchemy command dispatcher](machines/crafts/alchemy-command-dispatch.md) | source | EXACT |
 | `ahm_AllocAhmInfo` | [Alchemist laboratory lifecycle](machines/crafts/alchemy-lab-lifecycle.md) | source | EXACT |
 | `ahm_AllocateEntitySlot` | [Alchemy command dispatcher](machines/crafts/alchemy-command-dispatch.md) | source | EXACT |
@@ -1571,8 +1573,6 @@ Game functions cited as the source of a machine.
 | `d3_ApplyGraphicsOptions` | [Apply graphics options to the engine](machines/engine3d/d3-graphics-options-apply.md) | source | EXACT |
 | `d3_ApplyGraphicsOptions` | [Display device and options](machines/engine3d/map-engine3d-device.md) | source | EXACT |
 | `d3_ApplyGraphicsOptions` | [Model LOD mode](machines/engine3d/d3-lod-mode.md) | source | EXACT |
-| `d3_ApplyLightFlicker` | [Flickering lights](machines/engine3d/d3-light-flicker.md) | native | RELOC |
-| `d3_ApplyLightFlicker` | [Terrain, sky and light](machines/engine3d/map-engine3d-terrain.md) | native | RELOC |
 | `d3_AttachAnimationToContext` | [Animation cache](machines/engine3d/d3-anim-cache.md) | source | EXACT |
 | `d3_AttachAnimationToContext` | [Animation slot blend weight fade](machines/engine3d/d3-anim-slot-weight-fade.md) | source | EXACT |
 | `d3_AttachAnimationToContext` | [Animation slot node follow window](machines/engine3d/d3-anim-slot-node-follow.md) | source | EXACT |
@@ -1684,7 +1684,6 @@ Game functions cited as the source of a machine.
 | `d3_InitTextures` | [GOLD hicolor palette pool](machines/engine3d/d3-gold-hicolor-palette-pool.md) | source | EXACT |
 | `d3_InvalidateAll` | [Floor geometry dirty bit](machines/engine3d/d3-floor-geometry-dirty.md) | source | EXACT |
 | `d3_InvalidateFloorChunks` | [Floor geometry dirty bit](machines/engine3d/d3-floor-geometry-dirty.md) | source | EXACT |
-| `d3_InvalidateSkyGrid` | [Sky dome update and draw](machines/engine3d/d3-sky-dome-update.md) | native | EXACT |
 | `d3_LinkSubObject2Dummy` | [Attach point binding and child pose](machines/engine3d/d3-child-anim-pose.md) | source | EXACT |
 | `d3_LoadAndRegisterBinaryAnim` | [Animation cache](machines/engine3d/d3-anim-cache.md) | source | EXACT |
 | `d3_LoadCachedModel` | [Cached AGF model reference count](machines/engine3d/d3-cached-model-refcount.md) | source | EXACT |
@@ -1725,7 +1724,6 @@ Game functions cited as the source of a machine.
 | `d3_RenderFloor` | [Scene frame render pass order](machines/engine3d/d3-render-scene-frame.md) | native | RELOC |
 | `d3_RenderSceneCameras` | [Scene render lock counter](machines/engine3d/d3-scene-render-lock.md) | source | EXACT |
 | `d3_RenderSceneCameras` | [Viewport and debug camera dispatch](machines/engine3d/d3-render-scene-cameras.md) | source | EXACT |
-| `d3_RenderSkyLayer` | [Sky dome update and draw](machines/engine3d/d3-sky-dome-update.md) | native | EXACT |
 | `d3_ResetDeviceObjects` | [Blended mesh of an animated model](machines/engine3d/d3-blended-mesh-lifecycle.md) | source | EXACT |
 | `d3_ResetFloorTileCache` | [GOLD floor tile texture cache](machines/engine3d/d3-gold-floor-tile-cache.md) | source | RELOC |
 | `d3_ResetMemoryCountFlags` | [Model, scene and texture files](machines/engine3d/map-engine3d-loading.md) | source | EXACT |
@@ -1756,7 +1754,6 @@ Game functions cited as the source of a machine.
 | `d3_SetObjectVisible` | [Scene object hide and light kind toggle](machines/engine3d/d3-object-kind-toggle.md) | source | EXACT |
 | `d3_SetObjectVisible` | [Scene objects](machines/engine3d/map-engine3d-objects.md) | source | EXACT |
 | `d3_SetRenderMaterialState` | [Render material state cache](machines/engine3d/d3-render-material-state.md) | source | EXACT |
-| `d3_SetSkyLayerTransition` | [Sky layer alpha fade](machines/engine3d/d3-sky-layer-alpha-fade.md) | source | EXACT |
 | `d3_SetSubObjectVisibleCallback` | [Scene object hide and light kind toggle](machines/engine3d/d3-object-kind-toggle.md) | source | EXACT |
 | `d3_SetSubtreeVisible` | [Scene object hide and light kind toggle](machines/engine3d/d3-object-kind-toggle.md) | source | EXACT |
 | `d3_SetZEnable` | [W-buffer depth mode switch](machines/engine3d/d3-wbuffer-mode.md) | source | RELOC |
@@ -1790,13 +1787,6 @@ Game functions cited as the source of a machine.
 | `d3_UpdateAndRenderEffect` | [Effects and battle objects](machines/engine3d/map-engine3d-effects.md) | native | EXACT |
 | `d3_UpdateAndRenderEffect` | [Particle effect object lifecycle](machines/engine3d/d3-particle-effect-lifecycle.md) | native | EXACT |
 | `d3_UpdateAndRenderEffect` | [Particle vertex buffer write cursor](machines/engine3d/d3-render-vertex-buffer-cursor.md) | native | EXACT |
-| `d3_UpdateAndRenderSky` | [Scene render lock counter](machines/engine3d/d3-scene-render-lock.md) | source | EXACT |
-| `d3_UpdateAndRenderSky` | [Scene render lock counter](machines/engine3d/d3-scene-render-lock.md) | source | EXACT |
-| `d3_UpdateAndRenderSky` | [Sky dome update and draw](machines/engine3d/d3-sky-dome-update.md) | source | EXACT |
-| `d3_UpdateAndRenderSky` | [Sky dome update and draw](machines/engine3d/d3-sky-dome-update.md) | source | EXACT |
-| `d3_UpdateAndRenderSky` | [Sky layer alpha fade](machines/engine3d/d3-sky-layer-alpha-fade.md) | source | EXACT |
-| `d3_UpdateAndRenderSky` | [Sky layer alpha fade](machines/engine3d/d3-sky-layer-alpha-fade.md) | source | EXACT |
-| `d3_UpdateAndRenderSky` | [Terrain, sky and light](machines/engine3d/map-engine3d-terrain.md) | source | EXACT |
 | `d3_UpdateAnimatedFloorMaterials` | [Scene frame render pass order](machines/engine3d/d3-render-scene-frame.md) | source | EXACT |
 | `d3_UpdateBuildingInteriorState` | [Building interior room switch](machines/engine3d/d3-building-interior-room-switch.md) | source | EXACT |
 | `d3_UpdateBuildingSceneScripts` | [Character work animation scripts in buildings](machines/engine3d/d3-building-scene-scripts.md) | source | EXACT |
@@ -1818,7 +1808,6 @@ Game functions cited as the source of a machine.
 | `d3_UpdateCannonProjectiles` | [Cannonball flight state](machines/engine3d/d3-projectile-flight.md) | source | EXACT |
 | `d3_UpdateCannonProjectiles` | [Effects and battle objects](machines/engine3d/map-engine3d-effects.md) | source | EXACT |
 | `d3_UpdateCharacterBoxSelection` | [Rubber band character selection mark](machines/engine3d/d3-character-box-selection.md) | source | EXACT |
-| `d3_UpdateChildObjectLightCallback` | [GOLD per object vertex relighting](machines/engine3d/d3-object-lighting-update.md) | source | RELOC |
 | `d3_UpdateConquerFlag` | [Battle flag point marker](machines/engine3d/d3-conquer-flag.md) | native | EXACT |
 | `d3_UpdateConquerFlag` | [Scene objects](machines/engine3d/map-engine3d-objects.md) | native | EXACT |
 | `d3_UpdateDaylightPhase` | [3D engine overview](machines/engine3d/engine3d-overview.md) | source | EXACT |
@@ -1847,11 +1836,6 @@ Game functions cited as the source of a machine.
 | `d3_UpdateNodeShadowMap` | [Shadow map slot per object and light](machines/engine3d/d3-shadow-map-slot.md) | source | EXACT |
 | `d3_UpdateObjectAnimPose` | [Attach point binding and child pose](machines/engine3d/d3-child-anim-pose.md) | native | EXACT |
 | `d3_UpdateObjectAnimPose` | [Attach point binding and child pose](machines/engine3d/d3-child-anim-pose.md) | native | EXACT |
-| `d3_UpdateObjectHierarchyLighting` | [GOLD per object vertex relighting](machines/engine3d/d3-object-lighting-update.md) | source | RELOC |
-| `d3_UpdateObjectLighting` | [GOLD per object vertex relighting](machines/engine3d/d3-object-lighting-update.md) | native | RELOC |
-| `d3_UpdateObjectLighting` | [Scene render lock counter](machines/engine3d/d3-scene-render-lock.md) | native | RELOC |
-| `d3_UpdateObjectLodAndLighting` | [GOLD per object vertex relighting](machines/engine3d/d3-object-lighting-update.md) | source | RELOC |
-| `d3_UpdateObjectLodAndLighting` | [Object LOD page selection](machines/engine3d/d3-object-lod-select.md) | source | RELOC |
 | `d3_UpdateObjectMatrices` | [Object world and camera matrix cache](machines/engine3d/d3-object-view-matrix-cache.md) | source | EXACT |
 | `d3_UpdateObjectShadowMaps` | [Shadow map slot per object and light](machines/engine3d/d3-shadow-map-slot.md) | source | RELOC |
 | `d3_UpdateParticleEmitter` | [Continuous spark particle respawn](machines/engine3d/d3-spark-particle-respawn.md) | source | EXACT |
@@ -1865,7 +1849,6 @@ Game functions cited as the source of a machine.
 | `d3_UpdateSceneObjectLodAndBounds` | [Object LOD and bounds refresh](machines/engine3d/d3-object-lod-bounds-refresh.md) | native | EXACT |
 | `d3_UpdateSceneObjectLodAndBounds` | [Object LOD page selection](machines/engine3d/d3-object-lod-select.md) | native | EXACT |
 | `d3_UpdateSceneObjectLodAndBounds` | [Scene objects](machines/engine3d/map-engine3d-objects.md) | native | EXACT |
-| `d3_UpdateSceneOverlayObjects` | [Flickering lights](machines/engine3d/d3-light-flicker.md) | source | RELOC |
 | `d3_UpdateSeasonTextures` | [Terrain textures by season](machines/engine3d/d3-terrain-season-textures.md) | source | EXACT |
 | `d3_UpdateSelectionBoxCharacters` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | source | EXACT |
 | `d3_UpdateSelectionBoxCharacters` | [Selection box character flag](machines/engine3d/d3-selection-box-character-flag.md) | source | EXACT |
@@ -1891,8 +1874,26 @@ Game functions cited as the source of a machine.
 | `d3e_ReadSceneEvents` | [Scene and object script event table](machines/engine3d/d3-scene-event-table.md) | source | EXACT |
 | `d3e_RegisterSceneEvent` | [Scene and object script event table](machines/engine3d/d3-scene-event-table.md) | source | EXACT |
 | `d3e_RegisterSceneEvent` | [Scene objects](machines/engine3d/map-engine3d-objects.md) | source | EXACT |
+| `d3l_AdvanceRandom` | [Flickering lights](machines/engine3d/d3-light-flicker.md) | source | RELOC |
+| `d3l_Calc` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | source | EXACT |
+| `d3l_Calc` | [Scene relight request (GOLD)](machines/engine3d/d3-gold-scene-lighting-update.md) | source | EXACT |
+| `d3l_CalcObject` | [GOLD per object vertex relighting](machines/engine3d/d3-object-lighting-update.md) | native | RELOC |
+| `d3l_CalcObject` | [Scene render lock counter](machines/engine3d/d3-scene-render-lock.md) | native | RELOC |
+| `d3l_CalcObjectTree` | [GOLD per object vertex relighting](machines/engine3d/d3-object-lighting-update.md) | source | RELOC |
+| `d3l_PrepObject` | [GOLD per object vertex relighting](machines/engine3d/d3-object-lighting-update.md) | source | RELOC |
+| `d3l_PrepObject` | [Object LOD page selection](machines/engine3d/d3-object-lod-select.md) | source | RELOC |
 | `d3q_MarkHidden` | [Scene cell tree frustum walk](machines/engine3d/d3-frustum-cell-visibility.md) | source | EXACT |
 | `d3s_ReleaseCache` | [Interior supermap presence](machines/engine3d/d3-interior-supermap.md) | source | EXACT |
+| `d3sky_Draw` | [Scene render lock counter](machines/engine3d/d3-scene-render-lock.md) | source | EXACT |
+| `d3sky_Draw` | [Scene render lock counter](machines/engine3d/d3-scene-render-lock.md) | source | EXACT |
+| `d3sky_Draw` | [Sky dome update and draw](machines/engine3d/d3-sky-dome-update.md) | source | EXACT |
+| `d3sky_Draw` | [Sky dome update and draw](machines/engine3d/d3-sky-dome-update.md) | source | EXACT |
+| `d3sky_Draw` | [Sky layer alpha fade](machines/engine3d/d3-sky-layer-alpha-fade.md) | source | EXACT |
+| `d3sky_Draw` | [Sky layer alpha fade](machines/engine3d/d3-sky-layer-alpha-fade.md) | source | EXACT |
+| `d3sky_Draw` | [Terrain, sky and light](machines/engine3d/map-engine3d-terrain.md) | source | EXACT |
+| `d3sky_DrawLayer` | [Sky dome update and draw](machines/engine3d/d3-sky-dome-update.md) | native | EXACT |
+| `d3sky_Invalidate` | [Sky dome update and draw](machines/engine3d/d3-sky-dome-update.md) | native | EXACT |
+| `d3sky_LayerSetFade` | [Sky layer alpha fade](machines/engine3d/d3-sky-layer-alpha-fade.md) | source | EXACT |
 | `d3sm_DrawMeshTriangles` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | native | EXACT |
 | `d3sm_DrawMeshTriangles` | [Software height viewport: mesh and triangle gates](machines/engine3d/d3sm-mesh-draw-gate.md) | native | EXACT |
 | `d3sm_GetCellMaterial` | [Terrain surface type cache](machines/engine3d/d3-terrain-surface-type-cache.md) | source | EXACT |
@@ -3004,6 +3005,7 @@ Game functions cited as the source of a machine.
 | `lc_SetVegetationVisible` | [Building site vegetation visibility](machines/crafts/bauplatz-vegetation-visibility.md) | source | EXACT |
 | `lc_UpdateBuildingVegetation` | [Building site vegetation visibility](machines/crafts/bauplatz-vegetation-visibility.md) | source | EXACT |
 | `lc_UpdateBuildingVegetation` | [Crafts overview](machines/crafts/crafts-overview.md) | source | EXACT |
+| `LightCalcRandomHelper` | [GOLD per object vertex relighting](machines/engine3d/d3-object-lighting-update.md) | source | RELOC |
 | `list_unlink_relink` | [Server outgoing command queue of a slot](machines/server/server-outgoing-queue.md) | source | EXACT |
 | `LoadBFHelper` | [3D engine overview](machines/engine3d/engine3d-overview.md) | source | EXACT |
 | `LoadBFHelper` | [Binary model chunk dispatcher](machines/engine3d/d3-binary-chunk-dispatch.md) | source | EXACT |
@@ -3444,8 +3446,6 @@ Game functions cited as the source of a machine.
 | `txt_ReleaseTextBanks` | [Text bank slot](machines/runtime/runtime-txt-text-bank-slot.md) | source | EXACT |
 | `txt_ReloadTextFile` | [Text bank slot](machines/runtime/runtime-txt-text-bank-slot.md) | source | EXACT |
 | `txt_ResetHistoryTextBanks` | [Text bank slot](machines/runtime/runtime-txt-text-bank-slot.md) | source | EXACT |
-| `UpdateSceneLighting` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | source | EXACT |
-| `UpdateSceneLighting` | [Scene relight request (GOLD)](machines/engine3d/d3-gold-scene-lighting-update.md) | source | EXACT |
 | `vfs_Done` | [Virtual file system lifecycle](machines/runtime/runtime-vfs-lifecycle.md) | source | EXACT |
 | `vfs_EvictOldestCacheEntry` | [2D resource cache entry](machines/ui/ui-d2-resource-cache.md) | source | EXACT |
 | `vfs_fclose` | [Stream handle lifecycle](machines/runtime/runtime-vfs-stream-lifecycle.md) | source | EXACT |

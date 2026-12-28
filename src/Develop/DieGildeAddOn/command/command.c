@@ -881,7 +881,7 @@ int rd_ConnectBuildingToSupermap(int sceneObjectArg, int typeIdArg);
 #if defined(REBREW_GOLD)
 /* game_data.h declares this for the other clients only. */
 extern char gm_InWorldHud;
-void d3_UpdateObjectLighting(char*);
+void d3l_CalcObject(char*);
 #endif
 
 #if !defined(REBREW_LEGACY_SERVER_LAYOUT)
@@ -12259,7 +12259,7 @@ int cm_ExUpgradeBuilding(char* upgradeCmd, char* replyData)
 				(int) d3_InterpolateObjectSlotCallback,
 				&f
 			);
-			d3_UpdateObjectHierarchyLighting((char*) upgradeBuilding->scene_object.s32);
+			d3l_CalcObjectTree((char*) upgradeBuilding->scene_object.s32);
 			if (upgradeBuilding->smoke_script_id != -1) {
 				obj = (int) evt_FindScriptById(upgradeBuilding->smoke_script_id);
 				if (obj != 0) {
@@ -12831,7 +12831,7 @@ int cm_ExReplaceCharacterModel(char* cmd, char* result)
 		*(char**) (o->character_instance.p + 0x34) = n;
 		*(int*) (*(char**) (o->character_instance.p + 0x34) + 0x200) = keep;
 		*(int*) (*(char**) (o->character_instance.p + 0x34) + 0x48) = 0x3000000;
-		d3_UpdateObjectLighting(*(char**) (o->character_instance.p + 0x34));
+		d3l_CalcObject(*(char**) (o->character_instance.p + 0x34));
 		*(unsigned char*) (*(char**) (o->character_instance.p + 0x34) + 0x212) =
 			*(unsigned char*) (*(char**) (o->character_instance.p + 0x34) + 0x212) & 0xf7 | 4;
 		((D3_OBJECT*) *(char**) (o->character_instance.p + 0x34))->scene_kind = 2;

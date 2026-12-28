@@ -1664,7 +1664,7 @@ typedef struct OBJECT_STATE_BITS {
 	unsigned char bit7 : 1;
 } OBJECT_STATE_BITS;
 
-char d3_UpdateObjectLighting(char* object);
+char d3l_CalcObject(char* object);
 void d3_UpdateObjectShadowMaps(char* object);
 void d3_PrepareMirrorData(char* object, char* context);
 
@@ -1733,7 +1733,7 @@ char d3_AddObject2DrawingQueue(char* object, void* context)
 				if (*(int*) (object + 0x218) == 4 && object != (char*) D3_FRAME_VERTEX_COUNT &&
 					(*(unsigned int*) (*(char**) (object + 0x1ec) + 0x95c) < (unsigned int) LightingUpdateCount ||
 					 d3_LightingUpdatePending)) {
-					d3_UpdateObjectLighting(object);
+					d3l_CalcObject(object);
 				}
 				((OBJECT_STATE_BITS*) (object + 0x210))->lod_switched = 0;
 			}
@@ -1770,7 +1770,7 @@ char d3_AddObject2DrawingQueue(char* object, void* context)
 				*(unsigned int*) (bounds + 0x95c) < (unsigned int) LightingUpdateCount &&
 				(unsigned int) d3_FrameUpdatedObjectCount < (unsigned int) d3_MaxLightingUpdateVerts) {
 				d3_FrameUpdatedObjectCount += *(int*) (mesh + 8);
-				d3_UpdateObjectLighting(object);
+				d3l_CalcObject(object);
 			}
 			d3_PrepareMirrorData(object, d3_MirrorClipContext);
 			if (object == (char*) D3_FRAME_VERTEX_COUNT || (unsigned char) mesh[0x190] < 0xff || (mesh[0x192] & 1)) {
@@ -1846,7 +1846,7 @@ char d3_AddObject2DrawingQueue(char* object, void* context)
 			(unsigned int) d3_SineTableReady < (unsigned int) d3_MaxGeometryUpdateVerts) {
 			d3_SineTableReady += *(int*) (mesh + 8);
 			object[0x210] |= 4;
-			d3_UpdateObjectLighting(object);
+			d3l_CalcObject(object);
 		}
 	}
 	return 1;
@@ -3228,7 +3228,7 @@ void d3_InvalidateAll(unsigned char a)
 		(void*) (unsigned int) a
 	);
 	if (*(void**) &d3_ActiveSky != 0) {
-		d3_InvalidateSkyGrid(*(void**) &d3_ActiveSky, 0);
+		d3sky_Invalidate(*(void**) &d3_ActiveSky, 0);
 	}
 	if (*(char**) &d3_CurrentFloor != 0) {
 		(*(D3_FLOOR_GOLD**) &d3_CurrentFloor)->renderFlags.c |= 1;
@@ -3260,7 +3260,7 @@ void d3_InvalidateAll(unsigned char a)
 		(void*) (unsigned int) a
 	);
 	if (d3_ActiveSky != 0) {
-		d3_InvalidateSkyGrid((char*) d3_ActiveSky, 0);
+		d3sky_Invalidate((char*) d3_ActiveSky, 0);
 	}
 	if (((char*) d3_CurrentFloor) != 0) {
 		((D3_FLOOR_TL*) d3_CurrentFloor)->renderFlags |= 1;
@@ -3563,8 +3563,8 @@ void d3_SetProjectionDistance(float v)
 /* --- d3_SetHardwareStatus.c --- */
 #ifdef REBREW_GOLD
 void d3_ResetFloorTileCache(void);
-void d3_InvalidateSkyGrid(char*, char);
-void UpdateSceneLighting(unsigned char);
+void d3sky_Invalidate(char*, char);
+void d3l_Calc(unsigned char);
 
 /* Inferred name; switches between hardware and software scene rendering. */
 /* ADDRESS: GOLD 0x0043bb70 */
@@ -3588,7 +3588,7 @@ void d3_SetHardwareStatus(int enabled)
 		}
 		d3_ResetFloorTileCache();
 		if (d3_ActiveSky != 0) {
-			d3_InvalidateSkyGrid((char*) d3_ActiveSky, 1);
+			d3sky_Invalidate((char*) d3_ActiveSky, 1);
 		}
 	}
 	else {
@@ -3597,7 +3597,7 @@ void d3_SetHardwareStatus(int enabled)
 	if (old != (*(unsigned int*) &d3_HardwareRendering & 255) && d3_Initialized != 0) {
 		d3_InvalidateAll(0);
 		d3_ReloadAllTextures(1, 0);
-		UpdateSceneLighting(1);
+		d3l_Calc(1);
 	}
 }
 #endif
@@ -3650,7 +3650,7 @@ int rand(void);
 char dd_CreateDD(int mode, int driver, int a2, int a3);
 char dd_Init(unsigned int w, unsigned int h, int driver, int mode, int a2, int a3, unsigned char flags);
 void dd_SetClippingWindow(int x0, int y0, int x1, int y1);
-void d3_InitSineTable(int count, int lights);
+void d3l_Init(int count, int lights);
 void d3_InitFloorTileRenderer(int a, unsigned int b, unsigned char c, unsigned char d);
 void d3_InitShadowSystem(int bpp, int a, int b, int c, int d, int e, int f);
 void AddObjectDrawData(D3_OBJECT_VIEW_GOLD* o);
@@ -3846,7 +3846,7 @@ char d3_Init(D3C_52_D3_INIT_CONFIG* cfg, int window, int instance)
 	*(int*) &(*(char**) ((char*) d3_AnimListTailSentinel + 0x160)) = (int) d3_SceneCtxData.d3_AnimListSentinel;
 	*(int*) &(*(char**) ((char*) d3_SceneCtxData.d3_AnimListSentinel + 0x164)) = ((int) d3_AnimListTailSentinel);
 	d3_ObjectBasePathDir = 0;
-	d3_InitSineTable(0x200, 1);
+	d3l_Init(0x200, 1);
 	d3_CurrentTick = 0;
 	(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).f20 = 0;
 	d3_InitTextures(
@@ -3884,7 +3884,7 @@ char d3_Init(D3C_52_D3_INIT_CONFIG* cfg, int window, int instance)
 		0x40,
 		0x20
 	);
-	InitColorTable();
+	d3sky_Init();
 	(*(char**) &D3_FRAME_VERTEX_COUNT) = d3_SpawnObject(4, "shadow_fake");
 	*(int*) ((*(char**) &D3_FRAME_VERTEX_COUNT) + 0x214) = 3;
 	*(unsigned char*) ((*(char**) &D3_FRAME_VERTEX_COUNT) + 0x211) |= 0x20;
@@ -4079,7 +4079,7 @@ char d3_Init(D3C_52_D3_INIT_CONFIG* cfg, int window, int instance)
 		1,
 		0x20
 	);
-	InitColorTable();
+	d3sky_Init();
 	d3_Initialized = 1;
 	d3_SetViewVolume(
 		(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).x,
@@ -4155,7 +4155,7 @@ void d3_ReleaseRenderDeviceContext(D3_FLOOR_GOLD* a);
 void d3_DisposeObject(D3_OBJECT_VIEW_TL* obj);
 void d3_ReleaseRenderDeviceContext(D3_FLOOR_TL* a);
 #endif
-/* forward decl removed: d3_FreeSkyDome from d3_object.h */
+/* forward decl removed: d3sky_Delete from d3_object.h */
 
 #if defined(REBREW_GOLD)
 /* /OPT:REF-discarded literal-placement evidence: in GOLD/GOLDDE orig,
@@ -4201,7 +4201,7 @@ void d3_ResetScene(void)
 				d3_CurrentFloor = 0;
 			}
 			if (d3_ActiveSky != 0) {
-				d3_FreeSkyDome((char*) d3_ActiveSky);
+				d3sky_Delete((char*) d3_ActiveSky);
 				d3_ActiveSky = 0;
 			}
 			if (*(void**) (((char*) d3_ActiveScene) + 0x3c8) != 0) {
@@ -4222,7 +4222,7 @@ void d3_ResetScene(void)
 		d3_CurrentFloor = 0;
 	}
 	if (d3_ActiveSky != 0) {
-		d3_FreeSkyDome((char*) d3_ActiveSky);
+		d3sky_Delete((char*) d3_ActiveSky);
 		d3_ActiveSky = 0;
 	}
 	if (*(void**) (((char*) d3_ActiveScene) + 0x3c8) != 0) {
@@ -4261,11 +4261,11 @@ extern void* d3_SceneResourceTable;
 void d3_SelectSceneContext(int, int);
 void d3_FreeMeshObject(char*);
 void d3_DestroyFloor(char*);
-void d3_FreeSkyDome(char*);
+void d3sky_Delete(char*);
 void d3_DestroyAllEffects(void);
-void d3_DestroySkySystem(void);
+void d3sky_Done(void);
 void d3_ShutdownFloorTiles(void);
-void d3_ResetGeometryScratchState(void);
+void d3l_Done(void);
 void d3d_ReleaseRenderDevice(void);
 void dd_Close(void);
 
@@ -4307,7 +4307,7 @@ void d3_Close(void)
 			}
 			temp = (char*) d3_ActiveSky;
 			if (temp != 0) {
-				d3_FreeSkyDome(temp);
+				d3sky_Delete(temp);
 				d3_ActiveSky = 0;
 			}
 			temp = *(char**) (d3_ActiveScene + 0x3c8);
@@ -4333,7 +4333,7 @@ void d3_Close(void)
 	}
 	temp = (char*) d3_ActiveSky;
 	if (temp != 0) {
-		d3_FreeSkyDome(temp);
+		d3sky_Delete(temp);
 		d3_ActiveSky = 0;
 	}
 	d3_DestroyAllEffects();
@@ -4358,11 +4358,11 @@ void d3_Close(void)
 	d3_PolyList1 = 0;
 	m_free_debug(d3_PolyList2);
 	d3_PolyList2 = 0;
-	d3_DestroySkySystem();
+	d3sky_Done();
 	d3_ShutdownShadowSystem();
 	d3_ShutdownFloorTiles();
 	d3_ReleaseAllRenderTextures();
-	d3_ResetGeometryScratchState();
+	d3l_Done();
 	d3_ObjectBasePathDir = 0;
 	if (d3_HardwareAvailable != 0) {
 		d3d_ReleaseRenderDevice();
@@ -4382,7 +4382,7 @@ void d3_SelectSceneContext(int a, int b);
 void d3_FreeMeshObject(char* p);
 void m_free_debug(void* p);
 void d3_ReleaseRenderVertexBuffer(void);
-void d3_DestroySkySystem(void);
+void d3sky_Done(void);
 void d3_ShutdownNoop(void);
 void d3_ReleaseAllRenderTextures(void);
 void d3_ResetLightBuffers(void);
@@ -4417,7 +4417,7 @@ void d3_Close(void)
 				d3_CurrentFloor = 0;
 			}
 			if (d3_ActiveSky != 0) {
-				d3_FreeSkyDome((char*) d3_ActiveSky);
+				d3sky_Delete((char*) d3_ActiveSky);
 				d3_ActiveSky = 0;
 			}
 			if (*(void**) (((char*) d3_ActiveScene) + 0x3c8) != 0) {
@@ -4438,7 +4438,7 @@ void d3_Close(void)
 		d3_CurrentFloor = 0;
 	}
 	if (d3_ActiveSky != 0) {
-		d3_FreeSkyDome((char*) d3_ActiveSky);
+		d3sky_Delete((char*) d3_ActiveSky);
 		d3_ActiveSky = 0;
 	}
 	d3_ReleaseRenderVertexBuffer();
@@ -4454,7 +4454,7 @@ void d3_Close(void)
 		d3_ReleaseAnim((*(char**) ((char*) d3_RootData.d3_AnimListEndSentinel + 0x160)), 1);
 	}
 	m_pool_free_all((void*) &d3_RenderNodePool);
-	d3_DestroySkySystem();
+	d3sky_Done();
 	d3s_ReleaseCache();
 	d3_ShutdownNoop();
 	d3_ReleaseAllRenderTextures();
@@ -4635,7 +4635,7 @@ char* d3_SpawnObject(int kind, char* name)
 
 /* --- d3_ClearObject.c --- */
 #ifdef REBREW_GOLD
-char d3_FreeObjectLightNodes(char*, int);
+char d3l_FreeRandomData(char*, int);
 /* forward decl removed: d3_EnumObjectsUniverse defined above */
 char d3_ClearMatchingAuxSlot(char* this, int id);
 
@@ -4671,9 +4671,9 @@ void d3_ClearObject(D3_OBJECT_VIEW_GOLD* o)
 		}
 	}
 	if (o->f_218.s32 == 6 || (o->f_218.s32 == 5 && o->f_0 == 'r')) {
-		d3_FreeObjectLightNodes((char*) o, 0);
+		d3l_FreeRandomData((char*) o, 0);
 	}
-	d3_EnumObjectsUniverse(scene, 0, 7, (char (*)(char*, void*)) d3_FreeObjectLightNodes, o);
+	d3_EnumObjectsUniverse(scene, 0, 7, (char (*)(char*, void*)) d3l_FreeRandomData, o);
 	if (o->f_218.s32 == 8) {
 		d3_EnumObjectsUniverse(scene, 0, 0x40, (char (*)(char*, void*)) d3_ClearMatchingAuxSlot, o);
 	}
@@ -4785,9 +4785,9 @@ void d3_DisposeObject(D3_OBJECT_VIEW_GOLD* obj)
 	}
 	state = obj->f_218.s32;
 	if (state == 6 || (state == 5 && obj->f_0 == 'r')) {
-		d3_FreeObjectLightNodes((char*) obj, 0);
+		d3l_FreeRandomData((char*) obj, 0);
 	}
-	d3_EnumObjectsUniverse(u, 0, 0x87, (char (*)(char*, void*)) d3_FreeObjectLightNodes, obj);
+	d3_EnumObjectsUniverse(u, 0, 0x87, (char (*)(char*, void*)) d3l_FreeRandomData, obj);
 	if (obj->f_218.s32 == 8) {
 		d3_EnumObjectsUniverse(u, 0, 0xc0, (char (*)(char*, void*)) d3_ClearMatchingAuxSlot, obj);
 	}
@@ -5653,7 +5653,7 @@ int d3_CloneTextureIfOpaque(int h, V43a3f0 c, int flag);
 
 /* forward decl removed: m_alloc from m_alloc.h */
 void m_free_debug(void*);
-void d3_ApplyMaterialVertexColors();
+void d3l_UpdateAlphaValues();
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0043d430 */
 /* ADDRESS: GOLDDE 0x0043d430 */
@@ -5695,7 +5695,7 @@ void d3_ChangeObjectTransparency(char* a, char* b, V43a3f0 c)
 			}
 		}
 		m_free_debug(tbl);
-		d3_ApplyMaterialVertexColors(a, b, 0, c);
+		d3l_UpdateAlphaValues(a, b, 0, c);
 		return;
 	}
 	if (((V43a3f0*) (b + 0x190))->r == 0xff && !((V43a3f0*) (b + 0x190))->f0) {
@@ -5721,7 +5721,7 @@ void d3_ChangeObjectTransparency(char* a, char* b, V43a3f0 c)
 		m_free_debug(tbl);
 	}
 	*(V43a3f0*) (b + 0x190) = c;
-	d3_ApplyMaterialVertexColors(a, b, 1, c);
+	d3l_UpdateAlphaValues(a, b, 1, c);
 }
 #else
 /* ADDRESS: GOLDTL 0x0043a3f0 */
@@ -6080,7 +6080,7 @@ char d3_GetObjectRadius(D3_BOUNDING_OBJ* o, char* arg, D3_SPHERE_VEC4* out, floa
 
 /* --- d3_DeflateObject.c --- */
 #if defined(REBREW_GOLD)
-char d3_FreeObjectLightNodes(char*, int);
+char d3l_FreeRandomData(char*, int);
 
 /* Inferred: release the four inflated geometry banks. */
 /* ADDRESS: GOLD 0x0043da00 */
@@ -6119,13 +6119,7 @@ void d3_DeflateObject(char* object)
 	}
 	((D3_OBJECT*) object)->kontext = 0;
 	if (changed) {
-		d3_EnumObjectsUniverse(
-			(char*) d3_ActiveScene,
-			0,
-			0x86,
-			(char (*)(char*, void*)) d3_FreeObjectLightNodes,
-			object
-		);
+		d3_EnumObjectsUniverse((char*) d3_ActiveScene, 0, 0x86, (char (*)(char*, void*)) d3l_FreeRandomData, object);
 	}
 }
 #endif
@@ -6566,13 +6560,13 @@ void d3_ReloadSceneResources(int mask, int b, SCENE_PROGRESS a)
 	);
 	d3_ReloadAllTextures(a);
 #endif
-	UpdateSceneLighting(1);
+	d3l_Calc(1);
 }
 
 /* --- d3_ToggleObjectHighlightCallback.c --- */
 
 #ifdef REBREW_GOLD
-char d3_FreeObjectLightNodes(char* object, int flags);
+char d3l_FreeRandomData(char* object, int flags);
 #endif
 
 /* ADDRESS: GOLD 0x0043e110 */
@@ -6592,7 +6586,7 @@ char d3_ToggleObjectHighlightCallback(char* object, char on)
 	else if (*(int*) (object + 0x218) == 6) {
 		*(int*) (object + 0x218) = 5;
 #ifdef REBREW_GOLD
-		d3_FreeObjectLightNodes(object, 0);
+		d3l_FreeRandomData(object, 0);
 #endif
 		d3_InvalidateObject((int) object, 0);
 	}
@@ -6614,7 +6608,7 @@ void d3_SetHighlightMode(unsigned char a)
 		(char (*)(char*, void*)) d3_ToggleObjectHighlightCallback,
 		(void*) (unsigned int) a
 	);
-	UpdateSceneLighting(1);
+	d3l_Calc(1);
 }
 
 /* --- d3_ResetSceneState.c --- */
@@ -6670,8 +6664,8 @@ void d3_CollectFlaggedObjects(void);
 char d3_AddObject2DrawingQueue(char*, void*);
 char HandleMirror(char*, void*);
 void d3_UpdateAndRenderEffect(char*);
-void d3_UpdateAndRenderSky(void*);
-void d3_UpdateSceneOverlayObjects(void);
+void d3sky_Draw(void*);
+void d3l_AdvanceRandom(void);
 void d3_DrawPolys(void);
 
 extern unsigned char d3_MirrorRenderFlags;
@@ -6756,10 +6750,10 @@ void d3_Draw(unsigned int pass, int overlay)
 		} while (next != d3_particle_Storage.d3_SceneRenderListTailSentinel);
 	}
 	if (d3_ActiveSky) {
-		d3_UpdateAndRenderSky((void*) d3_ActiveSky);
+		d3sky_Draw((void*) d3_ActiveSky);
 	}
 	if ((unsigned char) overlay) {
-		d3_UpdateSceneOverlayObjects();
+		d3l_AdvanceRandom();
 	}
 	if (d3d_UsedZBufferFormat.applied.mirrors == 1 && d3_MirrorObject && d3_SceneResourceCount &&
 		d3_SceneResourceTable && (d3_MirrorRenderFlags & 1)) {
@@ -6802,7 +6796,7 @@ int d3_RenderPlanarReflections();
 int d3_RenderSceneList();
 int d3_BuildSceneShadows();
 int d3_RenderShadowPatches();
-int d3_UpdateAndRenderSky();
+int d3sky_Draw();
 
 typedef struct D3_SCENE_DEVICE D3_SCENE_DEVICE;
 typedef struct D3_SCENE_DEVICE_VTBL {
@@ -6889,7 +6883,7 @@ void d3_Draw(unsigned int pass, int update_animated_materials)
 		((D3_SCENE_DEVICE*) d3_Direct3DDevice8)->vtbl->SetRenderState((D3_SCENE_DEVICE*) d3_Direct3DDevice8, 0x8b, -1);
 		((BeginPassFn) d3_BeginScenePass)(d3_FogEnabled, d3_FogColor, 1);
 		if (d3_ActiveSky) {
-			d3_UpdateAndRenderSky(d3_ActiveSky);
+			d3sky_Draw(d3_ActiveSky);
 		}
 		if (*(int*) &d3_CurrentFloor) {
 			d3_RenderFloorTerrain((Terrain*) *(int*) &d3_CurrentFloor);
@@ -7178,7 +7172,7 @@ char d3_ResetDeviceObjects(void)
 				d3_SelectSceneContext(i, 1);
 				if (d3_CurrentFloor != 0) {
 					d3_RebuildFloorMeshes((char*) d3_CurrentFloor);
-					UpdateSceneLighting(1);
+					d3l_Calc(1);
 				}
 				if (d3_ActiveSky != 0) {
 					d3_CreateSkyDomeBuffers(d3_ActiveSky);
@@ -7186,7 +7180,7 @@ char d3_ResetDeviceObjects(void)
 			}
 		}
 		d3_SelectSceneContext(saved, 1);
-		UpdateSceneLighting(1);
+		d3l_Calc(1);
 		r = 1;
 	}
 	return r;

@@ -291,7 +291,7 @@ void d3_EnumObjectsUniverse(int scene, int node, int flags, void* cb, void* cont
 
 #if defined(REBREW_GOLD)
 char* d3_CreateSceneModelObject(char* parent, float* pos, float* rot, char* name);
-char d3_UpdateObjectLighting(char* o);
+char d3l_CalcObject(char* o);
 #else
 void d3_CreateSceneModelObject(int, int*, float*, int);
 #endif
@@ -468,7 +468,7 @@ char* ecmd_CreateObject(int* x, int* y, int* z, char** model)
 	rot[2] = 0;
 	createdObject = d3_CreateSceneModelObject(0, (float*) pos, (float*) rot, *model);
 	if (createdObject) {
-		d3_UpdateObjectLighting(createdObject);
+		d3l_CalcObject(createdObject);
 	}
 	return createdObject;
 }
@@ -507,7 +507,7 @@ int ecmd_CreateObjectAtDummy(int* name, char** dummy)
 	createdObject =
 		((int (*)(int, char*, char*, int)) d3_CreateSceneModelObject)(0, transformedPosition, *dummy + 0x84, *name);
 	if (createdObject != 0) {
-		((void (*)(int)) d3_UpdateObjectLighting)(createdObject);
+		((void (*)(int)) d3l_CalcObject)(createdObject);
 	}
 	return createdObject;
 #else
@@ -534,7 +534,7 @@ int CreateObjectGroupAtDummy(char** name, char** a)
 	d3_SetObjectAngle((char*) h, rot);
 #if defined(REBREW_GOLD)
 	if (h != 0) {
-		d3_UpdateObjectHierarchyLighting((char*) h);
+		d3l_CalcObjectTree((char*) h);
 	}
 #endif
 	return h;
@@ -711,7 +711,7 @@ int ecmd_SetAmbiente(int* a, int* b, int* c)
 	d3_SceneAmbientColor.x = *a;
 	d3_SceneAmbientColor.y = *b;
 	d3_SceneAmbientColor.z = *c;
-	UpdateSceneLighting(1);
+	d3l_Calc(1);
 	return 1;
 }
 
@@ -719,7 +719,7 @@ int ecmd_SetAmbiente(int* a, int* b, int* c)
 /* ADDRESS: GOLDDE 0x0040dd90 */
 int ecmd_CalcLight(char* p)
 {
-	UpdateSceneLighting(*p);
+	d3l_Calc(*p);
 	return 1;
 }
 

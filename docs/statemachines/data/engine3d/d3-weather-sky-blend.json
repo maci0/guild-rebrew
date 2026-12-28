@@ -221,8 +221,8 @@
         "cloud_time = 2500"
       ],
       "calls": [
-        "d3_SetSkyLayerScrollSpeed",
-        "d3_SetSkyLayerTransition"
+        "d3sky_LayerSetMove",
+        "d3sky_LayerSetFade"
       ],
       "src": "d3_UpdateWeatherAndSkyBlend:211",
       "doc": "Clear weather: the dark cloud layer is faded away slowly."
@@ -235,8 +235,8 @@
         "cloud_time = 1000"
       ],
       "calls": [
-        "d3_SetSkyLayerScrollSpeed",
-        "d3_SetSkyLayerTransition"
+        "d3sky_LayerSetMove",
+        "d3sky_LayerSetFade"
       ],
       "src": "d3_UpdateWeatherAndSkyBlend:222",
       "doc": "Bad weather: the dark cloud layer becomes more opaque the stronger the weather is."

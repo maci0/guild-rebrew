@@ -4505,10 +4505,10 @@ double sin(double);
 double cos(double);
 #pragma intrinsic(sin, cos)
 
-int* d3_CreateSky(float, float, float);
-int d3_CreateSkyLayer(int, int, int, Col, float, int, float, float);
-void d3_SetSkyLayerScrollSpeed(int, int, float);
-/* removed dup: void d3_RemoveSkyLayer(int, int); */
+int* d3sky_Create(float, float, float);
+int d3sky_CreateLayer(int, int, int, Col, float, int, float, float);
+void d3sky_LayerSetMove(int, int, float);
+/* removed dup: void d3sky_DeleteLayer(int, int); */
 void gm_InitWeatherWave(int, int, Vec24*, Vec24*);
 void d3_SelectSceneContext(int, int);
 void d3t_DeleteRain(int);
@@ -4714,17 +4714,17 @@ void gm_UpdateWeatherAndSky(void* now, int flag)
 		);
 	}
 	if (d3_ActiveSky == 0) {
-		d3_ActiveSky = (int) d3_CreateSky(-0.95f, -0.2f, 600.0f);
+		d3_ActiveSky = (int) d3sky_Create(-0.95f, -0.2f, 600.0f);
 	}
 	for (i = 0; i < 6; i++) {
 		if (hud_State.d3_SkyLayers[i] != 0) {
-			d3_RemoveSkyLayer((char*) d3_ActiveSky, (char*) (int) hud_State.d3_SkyLayers[i]);
+			d3sky_DeleteLayer((char*) d3_ActiveSky, (char*) (int) hud_State.d3_SkyLayers[i]);
 			hud_State.d3_SkyLayers[i] = 0;
 		}
 	}
 	*(int*) &col = 0xff;
 	col.b = 0;
-	hud_State.d3_SkyLayers[0] = d3_CreateSkyLayer(
+	hud_State.d3_SkyLayers[0] = d3sky_CreateLayer(
 		d3_ActiveSky,
 		0,
 		(int) gm_FineSkyPresets[0].texture_name,
@@ -4734,10 +4734,10 @@ void gm_UpdateWeatherAndSky(void* now, int flag)
 		gm_FineSkyPresets[0].v_scale,
 		gm_FineSkyPresets[0].v_offset
 	);
-	d3_SetSkyLayerScrollSpeed(d3_ActiveSky, hud_State.d3_SkyLayers[0], 0);
+	d3sky_LayerSetMove(d3_ActiveSky, hud_State.d3_SkyLayers[0], 0);
 	*(int*) &col = 0;
 	col.b = 0;
-	hud_State.d3_SkyLayers[1] = d3_CreateSkyLayer(
+	hud_State.d3_SkyLayers[1] = d3sky_CreateLayer(
 		d3_ActiveSky,
 		0,
 		(int) gm_FineSkyPresets[1].texture_name,
@@ -4747,10 +4747,10 @@ void gm_UpdateWeatherAndSky(void* now, int flag)
 		gm_FineSkyPresets[1].v_scale,
 		gm_FineSkyPresets[1].v_offset
 	);
-	d3_SetSkyLayerScrollSpeed(d3_ActiveSky, hud_State.d3_SkyLayers[1], 0);
+	d3sky_LayerSetMove(d3_ActiveSky, hud_State.d3_SkyLayers[1], 0);
 	*(int*) &col = 0;
 	col.b = 0;
-	hud_State.d3_SkyLayers[2] = d3_CreateSkyLayer(
+	hud_State.d3_SkyLayers[2] = d3sky_CreateLayer(
 		d3_ActiveSky,
 		0,
 		(int) gm_DarkSkyPresets[2].texture_name,
@@ -4760,7 +4760,7 @@ void gm_UpdateWeatherAndSky(void* now, int flag)
 		gm_DarkSkyPresets[2].v_scale,
 		gm_DarkSkyPresets[2].v_offset
 	);
-	d3_SetSkyLayerScrollSpeed(d3_ActiveSky, hud_State.d3_SkyLayers[2], 0);
+	d3sky_LayerSetMove(d3_ActiveSky, hud_State.d3_SkyLayers[2], 0);
 	player = d3_CurrentContextIndex;
 	for (i = 0; i < 64; i++) {
 		if (((D3_CONTEXT_SLOT*) ((D3_SCENE_CONTEXT_SLOT*) ((char*) d3_SceneCtxData.d3_Universes + 0x80)))[i].f2c != 0) {
@@ -12350,7 +12350,7 @@ void d2_HandleBookPageButton(void* obj)
 /* removed conflicting: int d3t_FindObject(int, int); */
 char d3_SetObjectVisible(char*, char);
 /* removed dup: char* d3_CreateSceneModelObject(char*, float*, float*, char*); */
-void d3_UpdateObjectLighting(char*);
+void d3l_CalcObject(char*);
 int d2_CreateRenderableForm(int, int, int);
 /* removed conflicting: void d2_CaptureFormPageTextures(int, void*, void*); */
 void d2_RenderFormToTextures(int);
@@ -12395,7 +12395,7 @@ char* d2_OpenJournalBook(int model, char* parent, signed char count, ...)
 		book->f_4.s32 = 0;
 	}
 	*(unsigned char*) (book->f_0 + 0x210) &= 0xdf;
-	d3_UpdateObjectLighting(book->f_0);
+	d3l_CalcObject(book->f_0);
 	book->f_271 = count;
 	book->f_270 = 0;
 	book->f_268 = -1;
@@ -12436,7 +12436,7 @@ char* d2_OpenJournalBook(int model, char* parent, signed char count, ...)
 /* removed conflicting: int d3t_FindObject(int, int); */
 char d3_SetObjectVisible(char*, char);
 /* removed dup: char* d3_CreateSceneModelObject(char*, float*, float*, char*); */
-void d3_UpdateObjectLighting(char*);
+void d3l_CalcObject(char*);
 int d2_CreateRenderableForm(int, int, int);
 /* removed conflicting: void d2_CaptureFormPageTextures(int, void*, void*); */
 void d2_RenderFormToTextures(int);
@@ -13952,8 +13952,8 @@ void d2_UpdateQuickChatOverlay(void)
 /* removed conflicting: unsigned short gm_RandomMod(int); */
 /* removed conflicting: void d3t_SetSnow(int, ...); */
 /* removed conflicting: void d3t_SetRain(int, ...); */
-void d3_SetSkyLayerTransition(void*, void*, unsigned char, float);
-/* removed conflicting: void d3_SetSkyLayerScrollSpeed(void*, void*, float); */
+void d3sky_LayerSetFade(void*, void*, unsigned char, float);
+/* removed conflicting: void d3sky_LayerSetMove(void*, void*, float); */
 
 #if defined(REBREW_GOLD)
 #define SKY_STATE 0x26
@@ -14122,11 +14122,11 @@ void d3_UpdateWeatherAndSkyBlend(void)
 			}
 			name = (char*) &gm_DarkSkyPresets[i];
 		}
-		d3_SetSkyLayerTexture((*(unsigned char**) ((char*) hud_State.d3_SkyLayers + 0x4)), name);
+		d3sky_LayerReplaceTexture((*(unsigned char**) ((char*) hud_State.d3_SkyLayers + 0x4)), name);
 		*(int*) (*(unsigned char**) ((char*) hud_State.d3_SkyLayers + 0x4)) = *(int*) (name + 0x40);
 		((int*) (*(unsigned char**) ((char*) hud_State.d3_SkyLayers + 0x4)))[6] = *(int*) (name + 0x44);
 		((int*) (*(unsigned char**) ((char*) hud_State.d3_SkyLayers + 0x4)))[5] = *(int*) (name + 0x48);
-		d3_SetSkyLayerTransition(
+		d3sky_LayerSetFade(
 			(void*) d3_ActiveSky,
 			(*(unsigned char**) ((char*) hud_State.d3_SkyLayers + 0x4)),
 			0xff,
@@ -14160,21 +14160,21 @@ void d3_UpdateWeatherAndSkyBlend(void)
 			}
 			name = (char*) &gm_DarkSkyPresets[i];
 		}
-		d3_SetSkyLayerTexture((void*) hud_State.d3_SkyLayers[0], name);
+		d3sky_LayerReplaceTexture((void*) hud_State.d3_SkyLayers[0], name);
 		*(int*) hud_State.d3_SkyLayers[0] = *(int*) (name + 0x40);
 		((int*) hud_State.d3_SkyLayers[0])[6] = *(int*) (name + 0x44);
 		((int*) hud_State.d3_SkyLayers[0])[5] = *(int*) (name + 0x48);
-		d3_SetSkyLayerTransition(
+		d3sky_LayerSetFade(
 			(void*) d3_ActiveSky,
 			(*(unsigned char**) ((char*) hud_State.d3_SkyLayers + 0x4)),
 			0,
 			1500.0f
 		);
 	}
-	d3_SetSkyLayerScrollSpeed(d3_ActiveSky, (int) hud_State.d3_SkyLayers[0], (f * 0.75));
-	d3_SetSkyLayerScrollSpeed(d3_ActiveSky, (int) (*(unsigned char**) ((char*) hud_State.d3_SkyLayers + 0x4)), f);
+	d3sky_LayerSetMove(d3_ActiveSky, (int) hud_State.d3_SkyLayers[0], (f * 0.75));
+	d3sky_LayerSetMove(d3_ActiveSky, (int) (*(unsigned char**) ((char*) hud_State.d3_SkyLayers + 0x4)), f);
 	if (lim == 0) {
-		d3_SetSkyLayerTransition(
+		d3sky_LayerSetFade(
 			(void*) d3_ActiveSky,
 			(*(unsigned char**) ((char*) hud_State.d3_SkyLayers + 0x8)),
 			0,
@@ -14182,18 +14182,14 @@ void d3_UpdateWeatherAndSkyBlend(void)
 		);
 	}
 	else {
-		d3_SetSkyLayerTransition(
+		d3sky_LayerSetFade(
 			(void*) d3_ActiveSky,
 			(*(unsigned char**) ((char*) hud_State.d3_SkyLayers + 0x8)),
 			((lim << 6) / 1000 + 0x60),
 			1000.0f
 		);
 	}
-	d3_SetSkyLayerScrollSpeed(
-		d3_ActiveSky,
-		(int) (*(unsigned char**) ((char*) hud_State.d3_SkyLayers + 0x8)),
-		(f * 1.5)
-	);
+	d3sky_LayerSetMove(d3_ActiveSky, (int) (*(unsigned char**) ((char*) hud_State.d3_SkyLayers + 0x8)), (f * 1.5));
 }
 
 /* --- d3_UpdateLightningAndThunder.c --- */

@@ -54,8 +54,8 @@ stateDiagram-v2
 | 4 | Rain count | automatic |  | Sky present | No snow effect: the weather value of the hour becomes the rain strength. | `rain_count = slot_cur` | `d3t_SetRain` | `d3_UpdateWeatherAndSkyBlend:55` |
 | 5 | Sky present | automatic | `!sky` | Idle | Indoors there is no sky, so only rain and snow were updated. Before this test each existing effect gets opcode 2 with wind = -c[hour] * lim and -d[hour] * lim, times 2.0 for snow and 0.5 for rain; both exits of this choice share those calls. |  | `d3t_SetSnow` `d3t_SetRain` | `d3_UpdateWeatherAndSkyBlend:123` |
 | 6 | Sky present | automatic |  | Cloud texture swap | A sky exists, so clouds are updated. |  | `d3t_SetSnow` `d3t_SetRain` | `d3_UpdateWeatherAndSkyBlend:126` |
-| 7 | Cloud texture swap | automatic | `lim == 0` | Idle | Clear weather: the dark cloud layer is faded away slowly. | `cloud_alpha = 0`<br>`cloud_time = 2500` | `d3_SetSkyLayerScrollSpeed` `d3_SetSkyLayerTransition` | `d3_UpdateWeatherAndSkyBlend:211` |
-| 8 | Cloud texture swap | automatic |  | Idle | Bad weather: the dark cloud layer becomes more opaque the stronger the weather is. | `cloud_alpha = (lim << 6) / 1000 + 0x60`<br>`cloud_time = 1000` | `d3_SetSkyLayerScrollSpeed` `d3_SetSkyLayerTransition` | `d3_UpdateWeatherAndSkyBlend:222` |
+| 7 | Cloud texture swap | automatic | `lim == 0` | Idle | Clear weather: the dark cloud layer is faded away slowly. | `cloud_alpha = 0`<br>`cloud_time = 2500` | `d3sky_LayerSetMove` `d3sky_LayerSetFade` | `d3_UpdateWeatherAndSkyBlend:211` |
+| 8 | Cloud texture swap | automatic |  | Idle | Bad weather: the dark cloud layer becomes more opaque the stronger the weather is. | `cloud_alpha = (lim << 6) / 1000 + 0x60`<br>`cloud_time = 1000` | `d3sky_LayerSetMove` `d3sky_LayerSetFade` | `d3_UpdateWeatherAndSkyBlend:222` |
 
 ## Events
 

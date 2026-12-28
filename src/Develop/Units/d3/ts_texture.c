@@ -885,7 +885,7 @@ void d3_AddRefTexture(D3_TEXTURE* texture, char include_animation_frames)
 #ifdef REBREW_GOLD
 
 /* ADDRESS: GOLDDE 0x00460220 */
-void d3_LoadTexturePaletteBmp(const char* name, void* tex)
+void LoadTextureSoft(const char* name, void* tex)
 {
 	D3_TEXTURE* texture;
 	unsigned char remap[256];
@@ -1552,7 +1552,7 @@ void d3_LoadTextureSurface(D3_TEXTURE* texture, unsigned char reload)
 				d3_ReleaseTexture(texture);
 			}
 			else if (texture->source != 0) {
-				d3_LoadTexturePaletteBmp(d3_ResolveTexturePath(texture->name), texture);
+				LoadTextureSoft(d3_ResolveTexturePath(texture->name), texture);
 				texture->bits = 8;
 			}
 		}

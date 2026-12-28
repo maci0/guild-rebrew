@@ -1966,11 +1966,11 @@ char d3_UpdateFreeCameraInput(void)
 	}
 check_lighting_and_hotkeys:
 	if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0xc)) != 0) {
-		UpdateSceneLighting(0);
+		d3l_Calc(0);
 		position_or_input_changed = 1;
 	}
 	if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
-		UpdateSceneLighting(0);
+		d3l_Calc(0);
 		position_or_input_changed = 1;
 	}
 	return (d3_HandleDebugCameraHotkeys() | position_or_input_changed) || rotation_changed;
@@ -2177,12 +2177,12 @@ char d3_HandleDebugObjectInput(void)
 	}
 	if (d3_DebugObjLeftDragActive != 0 && (*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0xc)) != 0) {
 		d3_DebugObjLeftDragActive = 0;
-		UpdateSceneLighting(1);
+		d3l_Calc(1);
 		dirty = 1;
 	}
 	if (d3_DebugObjRightDragActive != 0 && (*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 		d3_DebugObjRightDragActive = 0;
-		UpdateSceneLighting(1);
+		d3l_Calc(1);
 		dirty = 1;
 	}
 	return (u8) (d3_HandleDebugCameraHotkeys() | dirty) || changed;

@@ -535,7 +535,7 @@ int d3_EnumObjectsUniverseNoUserData(int, int, int, void*);
 int d3_BuildFloorTileTextures(int);
 void d3_ClearViewport(void*);
 void dd_EraseBack(void*, unsigned char, unsigned char, unsigned char);
-void d3_FreeObjectLightNodes(void);
+void d3l_FreeRandomData(void);
 void* d3sm_CreateMap(int, int, int);
 extern unsigned char d3_HardwareRendering;
 int d3_MirrorClipContext;
@@ -1030,7 +1030,7 @@ char d3_SetObjectVisible(char* o, char on)
 					strcpy(o, buf);
 				}
 				if (*(int*) (o + 0x21c) == 5 || *(int*) (o + 0x21c) == 6) {
-					UpdateSceneLighting(0);
+					d3l_Calc(0);
 				}
 				*(int*) (o + 0x218) = *(int*) (o + 0x21c);
 			}
@@ -1057,7 +1057,7 @@ char d3_SetSubObjectVisibleCallback(char* o, char on)
 				strcpy(o, buf);
 			}
 			if (*(int*) (o + 0x21c) == 5) {
-				UpdateSceneLighting(0);
+				d3l_Calc(0);
 			}
 			*(int*) (o + 0x218) = *(int*) (o + 0x21c);
 		}
@@ -1110,7 +1110,7 @@ char d3_ReplaceObjectModel(char* object, int name)
 	d3_ReloadAllTextures(0, 0);
 	model = *(char**) (object + 0x1ec);
 	if (model != 0 && *(int*) (model + MODEL_LODS) != 0) {
-		d3_UpdateObjectLighting((void*) object);
+		d3l_CalcObject((void*) object);
 		return 1;
 	}
 #else
@@ -1149,7 +1149,7 @@ void d3_ClearSceneState(void)
 		d3_CurrentFloor = 0;
 	}
 	if (d3_ActiveSky != 0) {
-		d3_FreeSkyDome((char*) d3_ActiveSky);
+		d3sky_Delete((char*) d3_ActiveSky);
 		d3_ActiveSky = 0;
 	}
 	if (((Cfg*) d3_ActiveScene)->x3c8 != 0) {
@@ -1924,9 +1924,9 @@ char d3_DisposeSceneContext(int idx)
 				}
 				if (d3_ActiveSky != 0) {
 #ifdef REBREW_GOLD
-					d3_FreeSkyDome((char*) d3_ActiveSky);
+					d3sky_Delete((char*) d3_ActiveSky);
 #else
-					((void (*)(int)) d3_FreeSkyDome)(d3_ActiveSky);
+					((void (*)(int)) d3sky_Delete)(d3_ActiveSky);
 #endif
 					d3_ActiveSky = 0;
 				}
@@ -1966,7 +1966,7 @@ unsigned char d3_RefreshObjectEffects(int obj, int* pair)
 	int p;
 	int n;
 
-	d3_EnumObjectsUniverse((char*) *pair, 0, 7, (char (*)(char*, void*)) d3_FreeObjectLightNodes, (void*) obj);
+	d3_EnumObjectsUniverse((char*) *pair, 0, 7, (char (*)(char*, void*)) d3l_FreeRandomData, (void*) obj);
 	*(int*) (obj + 0x208) = pair[1];
 	p = *(int*) (*pair + 0xa4);
 	while (p != ((int) d3_particle_Storage.d3_SceneRenderListTailSentinel)) {
@@ -3769,7 +3769,7 @@ char d3_BlendSceneLightingPreset(unsigned int slot, float t, float scale, int up
 			((LIGHTING_SLOT*) d3_CurrentLightingPreset)[slot].pal[i].f8 * inv +
 			((LIGHTING_SLOT*) d3_CurrentLightingPreset)[n].pal[i].f8 * t;
 	}
-	UpdateSceneLighting(updateLighting);
+	d3l_Calc(updateLighting);
 	d3_LastLightingPresetSlot = slot;
 	if (d3_ActiveSky != 0) {
 #ifdef REBREW_GOLD

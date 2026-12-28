@@ -697,7 +697,7 @@ void init_SetPflanzenMap(char* slot, int mode)
 		d3_SetObjectPosition(obj, pos);
 	}
 #ifdef REBREW_GOLD
-	d3_UpdateObjectHierarchyLighting(obj);
+	d3l_CalcObjectTree(obj);
 #endif
 }
 

@@ -1628,14 +1628,14 @@ void d3t_StartAnimation(char*, char*, int);
 void d3t_InflateGroup(char*);
 void d3_ChangeObjectTransparency(char*, char*, Key4_5988b0);
 void d2_ShowStatusBanner(char*);
-void UpdateSceneLighting(unsigned char);
+void d3l_Calc(unsigned char);
 int gm_CalcBuildingCost(int, int);
 char d3sm_RaycastScreenPoint(int, int, int, int*, int*);
 char d3_GridPointToWorld(char*, int, int, float*);
 void* d2_RunCityScrollMapDialog(int, char*, int, void*, int);
 
 #if defined(REBREW_GOLD)
-char d3_UpdateObjectLighting(char*);
+char d3l_CalcObject(char*);
 #endif
 int d2_CheckFundsAndNotify(int, int, int, unsigned char);
 int gm_CheckEntityStock(void*, int, unsigned char);
@@ -4982,7 +4982,7 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 			i++;
 		} while (i < iTreffer);
 		if (pCandidate != 0) {
-			UpdateSceneLighting(1);
+			d3l_Calc(1);
 			io_ClearInputButtonFlags(2);
 			io_LastKeyCode = 0x32;
 			for (;;) {
@@ -5135,7 +5135,7 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 						d3_SetObjectPosition(pAktuell, fPos);
 						d3t_DropObject(pAktuell, 1, 0);
 					}
-					d3_UpdateObjectLighting(pAktuell);
+					d3l_CalcObject(pAktuell);
 #else
 					if (d3sm_RaycastScreenPoint(
 							(int) pKontext,
@@ -12296,7 +12296,7 @@ char* d3_SpawnCityMarkerObject(char* name)
 	o->x220 = 4;
 	o->x224 = 1;
 	o->flags_212 = (o->flags_212 & 0xf7) | 4;
-	d3_UpdateObjectLighting((char*) o);
+	d3l_CalcObject((char*) o);
 #else
 	o->a0 = 1;
 	o->x220 = 4;
