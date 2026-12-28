@@ -227,7 +227,7 @@ int d3_SpawnRockDebrisEffect(
 );
 int* d3_CreateExplosionEmitter(int a1, float* pos, int n, float a4, float a5, float a6, float a7, int a8);
 char* sb_PrepareVoice(int bank, char* name);
-void d3snd_PlayObjectSound(int a1, int a2, int a3, float a4);
+void d3snd_PlayOnce(int a1, int a2, int a3, float a4);
 void cm_SendCopyEntityData(char* packet);
 void cm_BeginPacketFieldDelta(char* src, int id);
 int cm_AppendPacketFieldValue(unsigned char type, unsigned char count, short id, void* data);
@@ -996,7 +996,7 @@ void gm_ApplyCannonImpact(int applyDamage, int impactId, char* projectilePtr, in
 	d3_CreateExplosionEmitter(0, cp, 0x96, radial, vertical, shape, 80.0f, 200);
 	p = sb_PrepareVoice(0, "Explosion");
 	if (p != 0) {
-		d3snd_PlayObjectSound((int) p, *(int*) (best + 0x61), 0x6b, 12200.0f);
+		d3snd_PlayOnce((int) p, *(int*) (best + 0x61), 0x6b, 12200.0f);
 	}
 	if (applyDamage) {
 		char* ent;

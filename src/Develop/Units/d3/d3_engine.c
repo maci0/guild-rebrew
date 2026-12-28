@@ -4715,7 +4715,7 @@ typedef void (*dispose_fn_4398d0)(char* obj);
 /* Kept to preserve MSVC6 stack-slot parity in GOLDDETL 0x00433050 (d3_CloneObject). */
 void d3_FreeObjectAnimation(char* obj);
 
-void d3snd_StopSourceVoiceSafe(int a);
+void d3snd_DisposalUpdate(int a);
 
 #ifdef REBREW_GOLD
 
@@ -4804,7 +4804,7 @@ void d3_DisposeObject(D3_OBJECT_VIEW_GOLD* obj)
 	if (obj->f_1f0.p != 0 && !(*(unsigned char*) (obj->f_1f0.p + 0x210) & 1)) {
 		d3_DisposeObject((D3_OBJECT_VIEW_GOLD*) obj->f_1f0.p);
 	}
-	d3snd_StopSourceVoiceSafe(obj->f_20c);
+	d3snd_DisposalUpdate(obj->f_20c);
 	FreeObjectMemory((D3_OBJECT*) obj);
 	m_FreeTracked(obj);
 	if (idx != -1) {
@@ -4873,7 +4873,7 @@ void d3_DisposeObject(D3_OBJECT_VIEW_TL* obj)
 	if (obj->naechstes.p != 0 && !(*(unsigned char*) (obj->naechstes.p + 0x214) & 1)) {
 		d3_DisposeObject((D3_OBJECT_VIEW_TL*) obj->naechstes.p);
 	}
-	d3snd_StopSourceVoiceSafe(obj->f_210.s32);
+	d3snd_DisposalUpdate(obj->f_210.s32);
 	FreeObjectMemory((D3_OBJECT*) (obj));
 	m_FreeTracked(obj);
 	if (idx != -1) {

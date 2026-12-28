@@ -98,7 +98,7 @@ char d3q_AddObject2Node(char* e, char* ctx);
 char* d3q_AddAllInside(char* src, float* lo, float* hi);
 int* d3_CreateRain(int count);
 int d3_EnumerateDisplayAdapters(unsigned int minWidth, unsigned int minHeight, unsigned char windowed);
-void d3snd_FreeSoundSources(void);
+void d3snd_Exit(void);
 void d3_FreeMeshObject(char* o);
 void d3q_Delete(char** n);
 void d3_InitLightBuffers(int nlist, int nactive);
@@ -120,7 +120,7 @@ char* d3sm_CreateMap(int* floor, int n, int mode);
 #endif
 void d3snd_Shutdown(void);
 void d3snd_StopTrackedVoices(void);
-void d3sndw_Shutdown(void);
+void d3sndw_Exit(void);
 int ecmd_SetPos(char** objectRef, int* posX, int* posY, int* posZ);
 int SetEmitterSize(char** objectRef, int* firstValue, int* secondValue, int* thirdValue);
 extern int d3_LightBufferResetSlot;

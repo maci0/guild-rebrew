@@ -586,7 +586,7 @@
       ],
       "calls": [
         "sb_PrepareVoice",
-        "d3snd_PlayObjectSound",
+        "d3snd_PlayOnce",
         "d3_SelectSceneContext",
         "gm_RandomMod",
         "cm_SendCopyEntityData",

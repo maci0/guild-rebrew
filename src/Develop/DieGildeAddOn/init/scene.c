@@ -573,9 +573,9 @@ int evt_LoadScript(char*);
 int evt_FindScriptById(int);
 void evt_RequestScriptExit(int);
 void* sb_PrepareVoice(int, char*);
-int d3snd_AttachSoundSource(void*, void*, int, float);
-int d3snd_PlaySource(int, int, int, int);
-void d3snd_StopSourceVoiceSafe(int);
+int d3snd_AttachSoundH(void*, void*, int, float);
+int d3snd_Play(int, int, int, int);
+void d3snd_DisposalUpdate(int);
 int sb_PlayVoice(int, int, int, int, int, int, int);
 void gm_GetSeason(char*);
 void sb_StopVoice(int, int);
@@ -4813,9 +4813,9 @@ void d3snd_PlayNamedSceneSound(char* scene_object)
 		voice = sb_PrepareVoice(0, sample_name);
 		if (voice != 0) {
 			range = (int) *(float*) (scene_object + 0x68);
-			source = d3snd_AttachSoundSource(voice, scene_object, 0x7f, range + 50);
+			source = d3snd_AttachSoundH(voice, scene_object, 0x7f, range + 50);
 			if (source != 0) {
-				d3snd_PlaySource(source, 0, loop, repeat_interval);
+				d3snd_Play(source, 0, loop, repeat_interval);
 			}
 		}
 	}
@@ -4846,7 +4846,7 @@ void d3snd_StopSceneObjectSfxVoice(char* s)
 	if (strncmp(s, "sfx_", 4) == 0) {
 		p = *(int*) (s + 0x20c);
 		if (p != 0) {
-			d3snd_StopSourceVoiceSafe(p);
+			d3snd_DisposalUpdate(p);
 		}
 	}
 }
@@ -4862,7 +4862,7 @@ void d3snd_StopSceneObjectSfxVoice(int record)
 	if (*(int*) (record + 0x210) == 0) {
 		return;
 	}
-	d3snd_StopSourceVoiceSafe(*(int*) (record + 0x210));
+	d3snd_DisposalUpdate(*(int*) (record + 0x210));
 }
 
 #endif

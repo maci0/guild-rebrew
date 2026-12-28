@@ -82,7 +82,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3snd_UpdateAmbientSources` | native disassembly | EXACT | GOLDTL `0x00419990` | [`d3snd.c`](../../../../src/Develop/Units/d3_tools/d3snd.c) |
+| `d3sndw_WaterUpdate` | native disassembly | EXACT | GOLDTL `0x00419990` | [`d3sound.c`](../../../../src/Develop/Units/d3_sound/d3sound.c) |
 
 ## Notes
 

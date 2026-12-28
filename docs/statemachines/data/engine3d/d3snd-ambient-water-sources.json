@@ -9,7 +9,7 @@
   "stateVar": "d3snd_AmbientVoiceSlotA, d3snd_AmbientVoiceSlotB",
   "sources": [
     {
-      "function": "d3snd_UpdateAmbientSources",
+      "function": "d3sndw_WaterUpdate",
       "module": "GOLDTL",
       "va": "0x00419990",
       "status": "RELOC",
@@ -58,7 +58,7 @@
   "events": [
     {
       "id": "update",
-      "label": "d3snd_UpdateAmbientSources()",
+      "label": "d3sndw_WaterUpdate()",
       "doc": "Called regularly by the game loop."
     }
   ],
@@ -144,10 +144,10 @@
         "voices = 1"
       ],
       "calls": [
-        "d3snd_AcquireAmbientVoice",
+        "d3sndw_GetHandleForWaterSound",
         "sb_SetVoiceVolume",
         "sb_SetVoicePan",
-        "d3snd_PlaySource",
+        "d3snd_Play",
         "sb_StopVoice"
       ],
       "doc": "The single source gets a voice with its volume and pan, and the voice in the other slot is stopped.",
@@ -160,10 +160,10 @@
         "voices = 2"
       ],
       "calls": [
-        "d3snd_AcquireAmbientVoice",
+        "d3sndw_GetHandleForWaterSound",
         "sb_SetVoiceVolume",
         "sb_SetVoicePan",
-        "d3snd_PlaySource"
+        "d3snd_Play"
       ],
       "doc": "Each of the two sources gets one of the two voice slots.",
       "src": "0x0041a204"

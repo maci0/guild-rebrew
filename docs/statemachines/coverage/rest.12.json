@@ -222,7 +222,7 @@
     "reason": "Gold supermap allocation: record, height plane and (for a positive size) cell entries, then builds it with d3sm_Rebuild."
   },
   {
-    "functions": ["d3snd_FreeSoundSources"],
+    "functions": ["d3snd_Exit"],
     "verdict": "part-of",
     "machine": "d3snd-positional-source-voice",
     "reason": "Frees tp_SoundSources, the positional sound source array, and clears the pointer at module shutdown so a later d3snd_Init can allocate again."
@@ -417,7 +417,7 @@
     "reason": "Writes an 8-bit BMP file with a given or grey ramp palette."
   },
   {
-    "functions": ["SetSoundControlValue"],
+    "functions": ["d3snd_LockSample"],
     "verdict": "part-of",
     "machine": "d3snd-positional-source-voice",
     "reason": "Stores the voice retention value (keepVoice, +0x50) of a positional sound source, restarting the source first when the value is nonzero."

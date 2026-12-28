@@ -103,7 +103,7 @@
       ],
       "calls": [
         "sb_PrepareVoice",
-        "d3snd_PlayObjectSound",
+        "d3snd_PlayOnce",
         "d3snd_QueueSound",
         "he_MessageBoxQuickjump",
         "evt_LoadGfxScript"
@@ -120,8 +120,8 @@
       ],
       "calls": [
         "sb_PrepareVoice",
-        "d3snd_AttachSoundSource",
-        "d3snd_PlaySource",
+        "d3snd_AttachSoundH",
+        "d3snd_Play",
         "evt_LoadGfxScript",
         "gm_FindNearestBuildingByKind",
         "ch_StartMovement"

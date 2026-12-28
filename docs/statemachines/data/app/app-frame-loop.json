@@ -280,8 +280,8 @@
         "d3_UpdateSelectionBoxCharacters",
         "d3_UpdateCharacterBoxSelection",
         "d3_DrawSelectionBox",
-        "d3snd_UpdateSoundSources",
-        "d3snd_UpdateAmbientSources",
+        "d3snd_MotionUpdate",
+        "d3sndw_WaterUpdate",
         "sb_UpdateVoices"
       ],
       "doc": "Characters moved, weather and sound were updated.",

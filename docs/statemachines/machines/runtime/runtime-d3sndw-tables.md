@@ -4,7 +4,7 @@ Generated from [`data/runtime/runtime-d3sndw-tables.json`](../../data/runtime/ru
 
 [Atlas](../../README.md) / [runtime](README.md) / [All systems of the game](../app/game-systems.md) / [Runtime services overview](runtime-overview.md)
 
-d3sndw_Init allocates three tables with one entry per sound slot: a sine table over one full turn (d3snd_ProbeSinTable), water ids (d3sndw_SlotWaterIds) and slot states (d3sndw_SlotStates). d3sndw_Shutdown frees them. d3snd_UpdateAmbientSources uses them to look for water in a circle around the camera and play its ambient sound. The files sit under Units/m_alloc by address.
+d3sndw_Init allocates three tables with one entry per sound slot: a sine table over one full turn (d3snd_ProbeSinTable), water ids (d3sndw_SlotWaterIds) and slot states (d3sndw_SlotStates). d3sndw_Exit frees them. d3sndw_WaterUpdate uses them to look for water in a circle around the camera and play its ambient sound. The files sit under Units/m_alloc by address.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/runtime-d3sndw-tables)
 
@@ -52,15 +52,15 @@ stateDiagram-v2
 | 5 | Tables allocated | init | `n > 4 && fail_alloc == 0` | Tables allocated | A second init has no guard: it allocates new tables and the old ones are leaked. | `slots = n`<br>`ret = 1` | `m_alloc` | `d3sndw_Init:14` |
 | 6 | Tables allocated | init | `n <= 4` | Tables allocated | A second init with fewer than five slots is refused and the old tables stay. | `ret = 0` |  | `d3sndw_Init:11` |
 | 7 | Tables allocated | init |  | No tables | A failed second init: the failed m_alloc result (0) overwrites the old table pointer and the cleanup clears the others, so no tables are left and the old ones are leaked. | `slots = n`<br>`ret = 0` | `m_alloc` `m_FreeTracked` | `d3sndw_Init:14` |
-| 8 | Tables allocated | shutdown |  | No tables | The three tables are freed and their pointers cleared. |  | `m_FreeTracked` | `d3sndw_Shutdown:4` |
-| 9 | No tables | shutdown |  | No tables | The water sounds were never set up, so there is nothing to free. |  |  | `d3sndw_Shutdown:3` |
+| 8 | Tables allocated | shutdown |  | No tables | The three tables are freed and their pointers cleared. |  | `m_FreeTracked` | `d3sndw_Exit:4` |
+| 9 | No tables | shutdown |  | No tables | The water sounds were never set up, so there is nothing to free. |  |  | `d3sndw_Exit:3` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
 | `init` | d3sndw_Init(n) | The 3D sound setup asks for n slots. |
-| `shutdown` | d3sndw_Shutdown() | The 3D sound teardown. |
+| `shutdown` | d3sndw_Exit() | The 3D sound teardown. |
 
 ## Variables
 
@@ -75,10 +75,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3sndw_Init` | C source | EXACT | GOLDTL `0x00419480` | [`d3snd.c`](../../../../src/Develop/Units/d3_tools/d3snd.c) |
-| `d3sndw_Shutdown` | C source | EXACT | GOLDTL `0x004195f0` | [`d3snd.c`](../../../../src/Develop/Units/d3_tools/d3snd.c) |
+| `d3sndw_Init` | C source | EXACT | GOLDTL `0x00419480` | [`d3sound.c`](../../../../src/Develop/Units/d3_sound/d3sound.c) |
+| `d3sndw_Exit` | C source | EXACT | GOLDTL `0x004195f0` | [`d3sound.c`](../../../../src/Develop/Units/d3_sound/d3sound.c) |
 
 ## Notes
 
-- d3sndw_Shutdown does not reset d3sndw_SlotCount.
+- d3sndw_Exit does not reset d3sndw_SlotCount.
 - The cleanup after a failed state table allocation writes d3sndw_SlotWaterIds = 0 twice and d3snd_ProbeSinTable = 0 once (d3sndw_Init:102 to d3sndw_Init:105), as in the binary.

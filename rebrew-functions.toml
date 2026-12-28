@@ -24544,8 +24544,8 @@ size = 154
 status = "RELOC"
 blocker = "inline __asm block-fill prelude (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
 updated_by = "rename"
-updated_at = "2026-12-28T07:45:48+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
+updated_at = "2026-12-28T08:05:41+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
 name = "d3snd_Init"
 symbol = "_d3snd_Init"
 kind = "FUNCTION"
@@ -24649,12 +24649,12 @@ updated_by = "test"
 ["GOLD.0x004176f0"]
 size = 29
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
-symbol = "_d3snd_FreeSoundSources"
+updated_by = "rename"
+updated_at = "2026-12-28T08:05:41+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
+symbol = "_d3snd_Exit"
 kind = "FUNCTION"
-name = "d3snd_FreeSoundSources"
+name = "d3snd_Exit"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3snd_FreeSoundSources.c"
 
@@ -24683,11 +24683,11 @@ measured_at = "2026-12-27T14:12:21+00:00"
 ["GOLD.0x00417710"]
 size = 150
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
-name = "d3snd_AttachSoundSource"
-symbol = "_d3snd_AttachSoundSource"
+updated_by = "rename"
+updated_at = "2026-12-28T08:08:10+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
+name = "d3snd_AttachSoundH"
+symbol = "_d3snd_AttachSoundH"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3snd_sound_sources.c"
@@ -24782,11 +24782,11 @@ kind = "FUNCTION"
 ["GOLD.0x004177b0"]
 size = 79
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
-name = "d3snd_StopSourceVoice"
-symbol = "_d3snd_StopSourceVoice"
+updated_by = "rename"
+updated_at = "2026-12-28T08:08:10+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
+name = "d3snd_DestroySample"
+symbol = "_d3snd_DestroySample"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3snd_StopSourceVoice.c"
@@ -24887,12 +24887,12 @@ updated_by = "test"
 ["GOLD.0x00417800"]
 size = 63
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
-symbol = "_d3snd_FindFreeSource"
+updated_by = "rename"
+updated_at = "2026-12-28T08:08:10+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
+symbol = "_d3snd_GetFreeSampleHandle"
 kind = "FUNCTION"
-name = "d3snd_FindFreeSource"
+name = "d3snd_GetFreeSampleHandle"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3snd_sound_sources.c"
 
@@ -24921,11 +24921,11 @@ measured_at = "2026-12-27T14:12:21+00:00"
 ["GOLD.0x00417840"]
 size = 328
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
-name = "d3snd_UpdateSoundSources"
-symbol = "_d3snd_UpdateSoundSources"
+updated_by = "rename"
+updated_at = "2026-12-28T08:08:10+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
+name = "d3snd_MotionUpdate"
+symbol = "_d3snd_MotionUpdate"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3snd_UpdateSoundSources.c"
@@ -25020,12 +25020,12 @@ kind = "FUNCTION"
 ["GOLD.0x00417990"]
 size = 54
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
-symbol = "_d3snd_StopAllObjectSounds"
+updated_by = "rename"
+updated_at = "2026-12-28T08:08:10+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
+symbol = "_d3snd_DestroyAll"
 kind = "FUNCTION"
-name = "d3snd_StopAllObjectSounds"
+name = "d3snd_DestroyAll"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3snd_StopAllObjectSounds.c"
 
@@ -25054,11 +25054,11 @@ measured_at = "2026-12-27T14:12:21+00:00"
 ["GOLD.0x004179d0"]
 size = 18
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
-name = "d3snd_StopSourceVoiceSafe"
-symbol = "_d3snd_StopSourceVoiceSafe"
+updated_by = "rename"
+updated_at = "2026-12-28T08:08:10+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
+name = "d3snd_DisposalUpdate"
+symbol = "_d3snd_DisposalUpdate"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3snd_StopSourceVoiceSafe.c"
@@ -25153,11 +25153,11 @@ kind = "FUNCTION"
 ["GOLD.0x004179f0"]
 size = 283
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
-name = "d3_UpdateSoundSourcePan"
-symbol = "_d3_UpdateSoundSourcePan"
+updated_by = "rename"
+updated_at = "2026-12-28T08:08:10+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
+name = "d3snd_CalcPanning"
+symbol = "_d3snd_CalcPanning"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_UpdateSoundSourcePan.c"
@@ -25258,12 +25258,12 @@ updated_by = "test"
 ["GOLD.0x00417b10"]
 size = 466
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
-symbol = "_d3_UpdateSoundSourceVolume"
+updated_by = "rename"
+updated_at = "2026-12-28T08:08:10+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
+symbol = "_d3snd_CalcVolume"
 kind = "FUNCTION"
-name = "d3_UpdateSoundSourceVolume"
+name = "d3snd_CalcVolume"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_UpdateSoundSourceVolume.c"
 
@@ -25292,12 +25292,12 @@ measured_at = "2026-12-27T14:12:21+00:00"
 ["GOLD.0x00417cf0"]
 size = 192
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
-symbol = "_d3snd_PlaySource"
+updated_by = "rename"
+updated_at = "2026-12-28T08:08:10+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
+symbol = "_d3snd_Play"
 kind = "FUNCTION"
-name = "d3snd_PlaySource"
+name = "d3snd_Play"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3snd_PlaySource.c"
 
@@ -25326,12 +25326,12 @@ measured_at = "2026-12-27T14:12:21+00:00"
 ["GOLD.0x00417db0"]
 size = 25
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
-symbol = "_d3snd_StopObjectVoice"
+updated_by = "rename"
+updated_at = "2026-12-28T08:08:10+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
+symbol = "_d3snd_Stop"
 kind = "FUNCTION"
-name = "d3snd_StopObjectVoice"
+name = "d3snd_Stop"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3snd_StopObjectVoice.c"
 
@@ -25360,12 +25360,12 @@ measured_at = "2026-12-27T14:12:21+00:00"
 ["GOLD.0x00417dd0"]
 size = 44
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
-symbol = "_SetSoundControlValue"
+updated_by = "rename"
+updated_at = "2026-12-28T08:08:10+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
+symbol = "_d3snd_LockSample"
 kind = "FUNCTION"
-name = "SetSoundControlValue"
+name = "d3snd_LockSample"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/SetSoundControlValue.c"
 
@@ -25400,11 +25400,11 @@ updated_by = "verify"
 ["GOLD.0x00417e00"]
 size = 12
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
-name = "d3snd_SetSourceVolume"
-symbol = "_d3snd_SetSourceVolume"
+updated_by = "rename"
+updated_at = "2026-12-28T08:08:10+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
+name = "d3snd_SetSampleBasevolume"
+symbol = "_d3snd_SetSampleBasevolume"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3snd_SetSourceVolume.c"
@@ -25499,9 +25499,9 @@ kind = "FUNCTION"
 ["GOLD.0x00417e10"]
 size = 27
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
+updated_by = "rename"
+updated_at = "2026-12-28T08:05:41+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
 symbol = "_d3snd_GetObjectVoiceStatus"
 kind = "FUNCTION"
 name = "d3snd_GetObjectVoiceStatus"
@@ -25533,12 +25533,12 @@ measured_at = "2026-12-27T14:12:21+00:00"
 ["GOLD.0x00417e30"]
 size = 132
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
-symbol = "_d3snd_PlayObjectSound"
+updated_by = "rename"
+updated_at = "2026-12-28T08:08:10+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
+symbol = "_d3snd_PlayOnce"
 kind = "FUNCTION"
-name = "d3snd_PlayObjectSound"
+name = "d3snd_PlayOnce"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3snd_PlayObjectSound.c"
 
@@ -25567,9 +25567,9 @@ measured_at = "2026-12-27T14:12:21+00:00"
 ["GOLD.0x00417ec0"]
 size = 360
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
+updated_by = "rename"
+updated_at = "2026-12-28T08:05:41+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
 symbol = "_d3sndw_Init"
 kind = "FUNCTION"
 name = "d3sndw_Init"
@@ -25601,11 +25601,11 @@ measured_at = "2026-12-27T14:12:21+00:00"
 ["GOLD.0x00418030"]
 size = 76
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
-name = "d3sndw_Shutdown"
-symbol = "_d3sndw_Shutdown"
+updated_by = "rename"
+updated_at = "2026-12-28T08:08:10+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
+name = "d3sndw_Exit"
+symbol = "_d3sndw_Exit"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3sndw_Shutdown.c"
@@ -25720,11 +25720,11 @@ measured_at = "2026-12-27T14:12:21+00:00"
 ["GOLD.0x00418080"]
 size = 845
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
-name = "d3snd_AcquireAmbientVoice"
-symbol = "_d3snd_AcquireAmbientVoice"
+updated_by = "rename"
+updated_at = "2026-12-28T08:08:10+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
+name = "d3sndw_GetHandleForWaterSound"
+symbol = "_d3sndw_GetHandleForWaterSound"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3snd_UpdateAmbientSources.c"
@@ -25826,11 +25826,11 @@ updated_by = "test"
 ["GOLD.0x004183d0"]
 size = 2319
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
-name = "d3snd_UpdateAmbientSources"
-symbol = "_d3snd_UpdateAmbientSources"
+updated_by = "rename"
+updated_at = "2026-12-28T08:08:10+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
+name = "d3sndw_WaterUpdate"
+symbol = "_d3sndw_WaterUpdate"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3snd_UpdateAmbientSources.c"
@@ -383749,8 +383749,8 @@ size = 154
 status = "RELOC"
 blocker = "Inline __asm block-fill prelude at 0x4176c3 (fixed-EBX LEA/AND/SUB, then REP passes; docs/handwritten-asm.md): MSVC 6 memset/memcpy never emit it."
 updated_by = "rename"
-updated_at = "2026-12-28T07:45:48+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
+updated_at = "2026-12-28T08:05:41+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
 name = "d3snd_Init"
 kind = "FUNCTION"
 symbol = "_d3snd_Init"
@@ -383782,12 +383782,12 @@ measured_at = "2026-12-27T14:14:23+00:00"
 ["GOLDDE.0x004176f0"]
 size = 29
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
-name = "d3snd_FreeSoundSources"
+updated_by = "rename"
+updated_at = "2026-12-28T08:05:41+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
+name = "d3snd_Exit"
 kind = "FUNCTION"
-symbol = "_d3snd_FreeSoundSources"
+symbol = "_d3snd_Exit"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3snd_FreeSoundSources.c"
 
@@ -383816,12 +383816,12 @@ measured_at = "2026-12-27T14:14:23+00:00"
 ["GOLDDE.0x00417710"]
 size = 150
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
-name = "d3snd_AttachSoundSource"
+updated_by = "rename"
+updated_at = "2026-12-28T08:08:10+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
+name = "d3snd_AttachSoundH"
 kind = "FUNCTION"
-symbol = "_d3snd_AttachSoundSource"
+symbol = "_d3snd_AttachSoundH"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3snd_sound_sources.c"
 
@@ -383850,12 +383850,12 @@ measured_at = "2026-12-27T14:14:23+00:00"
 ["GOLDDE.0x004177b0"]
 size = 79
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
-name = "d3snd_StopSourceVoice"
+updated_by = "rename"
+updated_at = "2026-12-28T08:08:10+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
+name = "d3snd_DestroySample"
 kind = "FUNCTION"
-symbol = "_d3snd_StopSourceVoice"
+symbol = "_d3snd_DestroySample"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3snd_StopSourceVoice.c"
 
@@ -383884,12 +383884,12 @@ measured_at = "2026-12-27T14:14:23+00:00"
 ["GOLDDE.0x00417800"]
 size = 63
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
-name = "d3snd_FindFreeSource"
+updated_by = "rename"
+updated_at = "2026-12-28T08:08:10+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
+name = "d3snd_GetFreeSampleHandle"
 kind = "FUNCTION"
-symbol = "_d3snd_FindFreeSource"
+symbol = "_d3snd_GetFreeSampleHandle"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3snd_sound_sources.c"
 
@@ -383918,12 +383918,12 @@ measured_at = "2026-12-27T14:14:23+00:00"
 ["GOLDDE.0x00417840"]
 size = 328
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
-name = "d3snd_UpdateSoundSources"
+updated_by = "rename"
+updated_at = "2026-12-28T08:08:10+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
+name = "d3snd_MotionUpdate"
 kind = "FUNCTION"
-symbol = "_d3snd_UpdateSoundSources"
+symbol = "_d3snd_MotionUpdate"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3snd_UpdateSoundSources.c"
 
@@ -383952,12 +383952,12 @@ measured_at = "2026-12-27T14:14:23+00:00"
 ["GOLDDE.0x00417990"]
 size = 54
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
-name = "d3snd_StopAllObjectSounds"
+updated_by = "rename"
+updated_at = "2026-12-28T08:08:10+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
+name = "d3snd_DestroyAll"
 kind = "FUNCTION"
-symbol = "_d3snd_StopAllObjectSounds"
+symbol = "_d3snd_DestroyAll"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3snd_StopAllObjectSounds.c"
 
@@ -383986,12 +383986,12 @@ measured_at = "2026-12-27T14:14:23+00:00"
 ["GOLDDE.0x004179d0"]
 size = 18
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
-name = "d3snd_StopSourceVoiceSafe"
+updated_by = "rename"
+updated_at = "2026-12-28T08:08:10+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
+name = "d3snd_DisposalUpdate"
 kind = "FUNCTION"
-symbol = "_d3snd_StopSourceVoiceSafe"
+symbol = "_d3snd_DisposalUpdate"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3snd_StopSourceVoiceSafe.c"
 
@@ -384020,12 +384020,12 @@ measured_at = "2026-12-27T14:14:23+00:00"
 ["GOLDDE.0x004179f0"]
 size = 283
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
-name = "d3_UpdateSoundSourcePan"
+updated_by = "rename"
+updated_at = "2026-12-28T08:08:10+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
+name = "d3snd_CalcPanning"
 kind = "FUNCTION"
-symbol = "_d3_UpdateSoundSourcePan"
+symbol = "_d3snd_CalcPanning"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_UpdateSoundSourcePan.c"
 
@@ -384054,12 +384054,12 @@ measured_at = "2026-12-27T14:14:23+00:00"
 ["GOLDDE.0x00417b10"]
 size = 466
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
-name = "d3_UpdateSoundSourceVolume"
+updated_by = "rename"
+updated_at = "2026-12-28T08:08:10+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
+name = "d3snd_CalcVolume"
 kind = "FUNCTION"
-symbol = "_d3_UpdateSoundSourceVolume"
+symbol = "_d3snd_CalcVolume"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_UpdateSoundSourceVolume.c"
 
@@ -384088,12 +384088,12 @@ measured_at = "2026-12-27T14:14:23+00:00"
 ["GOLDDE.0x00417cf0"]
 size = 192
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
-name = "d3snd_PlaySource"
+updated_by = "rename"
+updated_at = "2026-12-28T08:08:10+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
+name = "d3snd_Play"
 kind = "FUNCTION"
-symbol = "_d3snd_PlaySource"
+symbol = "_d3snd_Play"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3snd_PlaySource.c"
 
@@ -384122,12 +384122,12 @@ measured_at = "2026-12-27T14:14:23+00:00"
 ["GOLDDE.0x00417db0"]
 size = 25
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
-name = "d3snd_StopObjectVoice"
+updated_by = "rename"
+updated_at = "2026-12-28T08:08:10+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
+name = "d3snd_Stop"
 kind = "FUNCTION"
-symbol = "_d3snd_StopObjectVoice"
+symbol = "_d3snd_Stop"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3snd_StopObjectVoice.c"
 
@@ -384156,12 +384156,12 @@ measured_at = "2026-12-27T14:14:23+00:00"
 ["GOLDDE.0x00417dd0"]
 size = 44
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
-name = "SetSoundControlValue"
+updated_by = "rename"
+updated_at = "2026-12-28T08:08:10+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
+name = "d3snd_LockSample"
 kind = "FUNCTION"
-symbol = "_SetSoundControlValue"
+symbol = "_d3snd_LockSample"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/SetSoundControlValue.c"
 
@@ -384190,12 +384190,12 @@ measured_at = "2026-12-27T14:14:23+00:00"
 ["GOLDDE.0x00417e00"]
 size = 12
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
-name = "d3snd_SetSourceVolume"
+updated_by = "rename"
+updated_at = "2026-12-28T08:08:10+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
+name = "d3snd_SetSampleBasevolume"
 kind = "FUNCTION"
-symbol = "_d3snd_SetSourceVolume"
+symbol = "_d3snd_SetSampleBasevolume"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3snd_SetSourceVolume.c"
 
@@ -384224,9 +384224,9 @@ measured_at = "2026-12-27T14:14:23+00:00"
 ["GOLDDE.0x00417e10"]
 size = 27
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
+updated_by = "rename"
+updated_at = "2026-12-28T08:05:41+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
 name = "d3snd_GetObjectVoiceStatus"
 kind = "FUNCTION"
 symbol = "_d3snd_GetObjectVoiceStatus"
@@ -384258,12 +384258,12 @@ measured_at = "2026-12-27T14:14:23+00:00"
 ["GOLDDE.0x00417e30"]
 size = 132
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
-name = "d3snd_PlayObjectSound"
+updated_by = "rename"
+updated_at = "2026-12-28T08:08:10+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
+name = "d3snd_PlayOnce"
 kind = "FUNCTION"
-symbol = "_d3snd_PlayObjectSound"
+symbol = "_d3snd_PlayOnce"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3snd_PlayObjectSound.c"
 
@@ -384292,9 +384292,9 @@ measured_at = "2026-12-27T14:14:23+00:00"
 ["GOLDDE.0x00417ec0"]
 size = 360
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
+updated_by = "rename"
+updated_at = "2026-12-28T08:05:41+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
 name = "d3sndw_Init"
 kind = "FUNCTION"
 symbol = "_d3sndw_Init"
@@ -384326,12 +384326,12 @@ measured_at = "2026-12-27T14:14:23+00:00"
 ["GOLDDE.0x00418030"]
 size = 76
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
-name = "d3sndw_Shutdown"
+updated_by = "rename"
+updated_at = "2026-12-28T08:08:10+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
+name = "d3sndw_Exit"
 kind = "FUNCTION"
-symbol = "_d3sndw_Shutdown"
+symbol = "_d3sndw_Exit"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3sndw_Shutdown.c"
 
@@ -384360,12 +384360,12 @@ measured_at = "2026-12-27T14:14:23+00:00"
 ["GOLDDE.0x00418080"]
 size = 845
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
-name = "d3snd_AcquireAmbientVoice"
+updated_by = "rename"
+updated_at = "2026-12-28T08:08:10+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
+name = "d3sndw_GetHandleForWaterSound"
 kind = "FUNCTION"
-symbol = "_d3snd_AcquireAmbientVoice"
+symbol = "_d3sndw_GetHandleForWaterSound"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3snd_UpdateAmbientSources.c"
 
@@ -384394,12 +384394,12 @@ measured_at = "2026-12-27T14:14:23+00:00"
 ["GOLDDE.0x004183d0"]
 size = 2319
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
-name = "d3snd_UpdateAmbientSources"
+updated_by = "rename"
+updated_at = "2026-12-28T08:08:10+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
+name = "d3sndw_WaterUpdate"
 kind = "FUNCTION"
-symbol = "_d3snd_UpdateAmbientSources"
+symbol = "_d3sndw_WaterUpdate"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3snd_UpdateAmbientSources.c"
 
@@ -551533,8 +551533,8 @@ size = 154
 status = "RELOC"
 blocker = "inline __asm block-fill prelude (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
 updated_by = "rename"
-updated_at = "2026-12-28T07:45:48+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
+updated_at = "2026-12-28T08:05:41+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
 name = "d3snd_Init"
 kind = "FUNCTION"
 symbol = "_d3snd_Init"
@@ -551566,12 +551566,12 @@ measured_at = "2026-12-27T14:09:26+00:00"
 ["GOLDDETL.0x004169f0"]
 size = 29
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
-name = "d3snd_FreeSoundSources"
+updated_by = "rename"
+updated_at = "2026-12-28T08:05:41+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
+name = "d3snd_Exit"
 kind = "FUNCTION"
-symbol = "_d3snd_FreeSoundSources"
+symbol = "_d3snd_Exit"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3snd_FreeSoundSources.c"
 
@@ -551600,12 +551600,12 @@ measured_at = "2026-12-27T14:09:26+00:00"
 ["GOLDDETL.0x00416a10"]
 size = 150
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
-name = "d3snd_AttachSoundSource"
+updated_by = "rename"
+updated_at = "2026-12-28T08:08:10+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
+name = "d3snd_AttachSoundH"
 kind = "FUNCTION"
-symbol = "_d3snd_AttachSoundSource"
+symbol = "_d3snd_AttachSoundH"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3snd_sound_sources.c"
 
@@ -551634,12 +551634,12 @@ measured_at = "2026-12-27T14:09:26+00:00"
 ["GOLDDETL.0x00416ab0"]
 size = 79
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
-name = "d3snd_StopSourceVoice"
+updated_by = "rename"
+updated_at = "2026-12-28T08:08:10+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
+name = "d3snd_DestroySample"
 kind = "FUNCTION"
-symbol = "_d3snd_StopSourceVoice"
+symbol = "_d3snd_DestroySample"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3snd_StopSourceVoice.c"
 
@@ -551668,12 +551668,12 @@ measured_at = "2026-12-27T14:09:26+00:00"
 ["GOLDDETL.0x00416b00"]
 size = 63
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
-name = "d3snd_FindFreeSource"
+updated_by = "rename"
+updated_at = "2026-12-28T08:08:10+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
+name = "d3snd_GetFreeSampleHandle"
 kind = "FUNCTION"
-symbol = "_d3snd_FindFreeSource"
+symbol = "_d3snd_GetFreeSampleHandle"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3snd_sound_sources.c"
 
@@ -551702,12 +551702,12 @@ measured_at = "2026-12-27T14:09:26+00:00"
 ["GOLDDETL.0x00416b40"]
 size = 328
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
-name = "d3snd_UpdateSoundSources"
+updated_by = "rename"
+updated_at = "2026-12-28T08:08:10+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
+name = "d3snd_MotionUpdate"
 kind = "FUNCTION"
-symbol = "_d3snd_UpdateSoundSources"
+symbol = "_d3snd_MotionUpdate"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3snd_UpdateSoundSources.c"
 
@@ -551736,12 +551736,12 @@ measured_at = "2026-12-27T14:09:26+00:00"
 ["GOLDDETL.0x00416c90"]
 size = 54
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
-name = "d3snd_StopAllObjectSounds"
+updated_by = "rename"
+updated_at = "2026-12-28T08:08:10+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
+name = "d3snd_DestroyAll"
 kind = "FUNCTION"
-symbol = "_d3snd_StopAllObjectSounds"
+symbol = "_d3snd_DestroyAll"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3snd_StopAllObjectSounds.c"
 
@@ -551770,12 +551770,12 @@ measured_at = "2026-12-27T14:09:26+00:00"
 ["GOLDDETL.0x00416cd0"]
 size = 18
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
-name = "d3snd_StopSourceVoiceSafe"
+updated_by = "rename"
+updated_at = "2026-12-28T08:08:10+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
+name = "d3snd_DisposalUpdate"
 kind = "FUNCTION"
-symbol = "_d3snd_StopSourceVoiceSafe"
+symbol = "_d3snd_DisposalUpdate"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3snd_StopSourceVoiceSafe.c"
 
@@ -551804,12 +551804,12 @@ measured_at = "2026-12-27T14:09:26+00:00"
 ["GOLDDETL.0x00416cf0"]
 size = 281
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
-name = "d3_UpdateSoundSourcePan"
+updated_by = "rename"
+updated_at = "2026-12-28T08:08:10+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
+name = "d3snd_CalcPanning"
 kind = "FUNCTION"
-symbol = "_d3_UpdateSoundSourcePan"
+symbol = "_d3snd_CalcPanning"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_UpdateSoundSourcePan.c"
 
@@ -551838,12 +551838,12 @@ measured_at = "2026-12-27T14:09:26+00:00"
 ["GOLDDETL.0x00416e10"]
 size = 466
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
-name = "d3_UpdateSoundSourceVolume"
+updated_by = "rename"
+updated_at = "2026-12-28T08:08:10+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
+name = "d3snd_CalcVolume"
 kind = "FUNCTION"
-symbol = "_d3_UpdateSoundSourceVolume"
+symbol = "_d3snd_CalcVolume"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_UpdateSoundSourceVolume.c"
 
@@ -551872,12 +551872,12 @@ measured_at = "2026-12-27T14:09:26+00:00"
 ["GOLDDETL.0x00416ff0"]
 size = 192
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
-name = "d3snd_PlaySource"
+updated_by = "rename"
+updated_at = "2026-12-28T08:08:10+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
+name = "d3snd_Play"
 kind = "FUNCTION"
-symbol = "_d3snd_PlaySource"
+symbol = "_d3snd_Play"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3snd_PlaySource.c"
 
@@ -551906,12 +551906,12 @@ measured_at = "2026-12-27T14:09:26+00:00"
 ["GOLDDETL.0x004170b0"]
 size = 25
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
-name = "d3snd_StopObjectVoice"
+updated_by = "rename"
+updated_at = "2026-12-28T08:08:10+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
+name = "d3snd_Stop"
 kind = "FUNCTION"
-symbol = "_d3snd_StopObjectVoice"
+symbol = "_d3snd_Stop"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3snd_StopObjectVoice.c"
 
@@ -551940,12 +551940,12 @@ measured_at = "2026-12-27T14:09:26+00:00"
 ["GOLDDETL.0x004170d0"]
 size = 44
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
-name = "SetSoundControlValue"
+updated_by = "rename"
+updated_at = "2026-12-28T08:08:10+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
+name = "d3snd_LockSample"
 kind = "FUNCTION"
-symbol = "_SetSoundControlValue"
+symbol = "_d3snd_LockSample"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/SetSoundControlValue.c"
 
@@ -551974,12 +551974,12 @@ measured_at = "2026-12-27T14:09:26+00:00"
 ["GOLDDETL.0x00417100"]
 size = 12
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
-name = "d3snd_SetSourceVolume"
+updated_by = "rename"
+updated_at = "2026-12-28T08:08:10+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
+name = "d3snd_SetSampleBasevolume"
 kind = "FUNCTION"
-symbol = "_d3snd_SetSourceVolume"
+symbol = "_d3snd_SetSampleBasevolume"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3snd_SetSourceVolume.c"
 
@@ -552008,9 +552008,9 @@ measured_at = "2026-12-27T14:09:26+00:00"
 ["GOLDDETL.0x00417110"]
 size = 27
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
+updated_by = "rename"
+updated_at = "2026-12-28T08:05:41+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
 name = "d3snd_GetObjectVoiceStatus"
 kind = "FUNCTION"
 symbol = "_d3snd_GetObjectVoiceStatus"
@@ -552042,12 +552042,12 @@ measured_at = "2026-12-27T14:09:26+00:00"
 ["GOLDDETL.0x00417130"]
 size = 132
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
-name = "d3snd_PlayObjectSound"
+updated_by = "rename"
+updated_at = "2026-12-28T08:08:10+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
+name = "d3snd_PlayOnce"
 kind = "FUNCTION"
-symbol = "_d3snd_PlayObjectSound"
+symbol = "_d3snd_PlayOnce"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3snd_PlayObjectSound.c"
 
@@ -552077,9 +552077,9 @@ measured_at = "2026-12-27T14:09:26+00:00"
 size = 360
 status = "RELOC"
 blocker = "Shared definition; GOLDTL blocker of the same definition applies: inline-asm block-fill prelude (codegen-walls 6b): no msvc6 C spelling emits it"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
+updated_by = "rename"
+updated_at = "2026-12-28T08:05:41+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
 name = "d3sndw_Init"
 kind = "FUNCTION"
 symbol = "_d3sndw_Init"
@@ -552111,12 +552111,12 @@ measured_at = "2026-12-27T14:09:26+00:00"
 ["GOLDDETL.0x00417330"]
 size = 76
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
-name = "d3sndw_Shutdown"
+updated_by = "rename"
+updated_at = "2026-12-28T08:08:10+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
+name = "d3sndw_Exit"
 kind = "FUNCTION"
-symbol = "_d3sndw_Shutdown"
+symbol = "_d3sndw_Exit"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3sndw_Shutdown.c"
 
@@ -552145,12 +552145,12 @@ measured_at = "2026-12-27T14:09:26+00:00"
 ["GOLDDETL.0x00417380"]
 size = 845
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
-name = "d3snd_AcquireAmbientVoice"
+updated_by = "rename"
+updated_at = "2026-12-28T08:08:10+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
+name = "d3sndw_GetHandleForWaterSound"
 kind = "FUNCTION"
-symbol = "_d3snd_AcquireAmbientVoice"
+symbol = "_d3sndw_GetHandleForWaterSound"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3snd_UpdateAmbientSources.c"
 
@@ -552185,12 +552185,12 @@ updated_by = "test"
 ["GOLDDETL.0x004176d0"]
 size = 2307
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
-name = "d3snd_UpdateAmbientSources"
+updated_by = "rename"
+updated_at = "2026-12-28T08:08:10+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
+name = "d3sndw_WaterUpdate"
 kind = "FUNCTION"
-symbol = "_d3snd_UpdateAmbientSources"
+symbol = "_d3sndw_WaterUpdate"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3snd_UpdateAmbientSources.c"
 
@@ -747511,18 +747511,19 @@ size = 154
 status = "EXACT"
 blocker = "inline __asm block-fill prelude (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
 updated_by = "rename"
-updated_at = "2026-12-28T07:45:48+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
+updated_at = "2026-12-28T08:05:41+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
 name = "d3snd_Init"
 symbol = "_d3snd_Init"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d3/d3snd_InitSources.c"
+similarity = 100.0
 
 ["GOLDTL.0x00418bc0".verification]
-source_hash = "bdf648e331c9981673395720165b2155c0e0d557b99ebcab01cd2dd1dc03ce98"
+source_hash = "022a70a2d6c4a538c720b0a9aa64547dcae9f03f86b795dd713fc32482d344c7"
 reference_hash = "67d0cac136cf55f55d61098c248bdcf006e580b0e5bac7ee6f15dd91ff4d7df0"
 reference_size = "154"
-headers_hash = "800f82c8cc9d32ef5742b7d1e32ae8ff086e952ae449a76997ebc66aaabb5d33"
+headers_hash = "4e65b12402601e18cc5b39c306c9980b0ff3fddfcf7074dc6bbd4913ff10c6de"
 compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
@@ -747532,10 +747533,15 @@ context_hash = ""
 defines = "(none)"
 linked_image = "build/consolidation-baseline-pp/Europa1400Gold_TL.exe"
 linked_image_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
-input_hash = "ece31a9a06b379b0940622c5952555f140b5e83f46fe665f8e69031728361edf"
-status = "EXACT"
+input_hash = "baf5851f7f648f22642f9f2c028475fcbb3e811e69e11c6259c2a0cb8f9ba41d"
+aligned_pairs = 56
+target_instructions = 56
+candidate_instructions = 56
+hunks = 0
+similarity = 100.0
 writer = "verify"
-measured_at = "2026-12-28T07:57:29+00:00"
+status = "EXACT"
+measured_at = "2026-12-28T08:29:23+00:00"
 
 [["GOLDTL.0x00418bc0".status_history]]
 old_status = "STUB"
@@ -747557,19 +747563,19 @@ updated_by = "verify"
 ["GOLDTL.0x00418c60"]
 size = 29
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
-symbol = "_d3snd_FreeSoundSources"
+updated_by = "rename"
+updated_at = "2026-12-28T08:05:41+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
+symbol = "_d3snd_Exit"
 kind = "FUNCTION"
-name = "d3snd_FreeSoundSources"
+name = "d3snd_Exit"
 moved_from = "src/Develop/Units/d3/d3snd_FreeSoundSources.c"
 
 ["GOLDTL.0x00418c60".verification]
-source_hash = "bdf648e331c9981673395720165b2155c0e0d557b99ebcab01cd2dd1dc03ce98"
+source_hash = "022a70a2d6c4a538c720b0a9aa64547dcae9f03f86b795dd713fc32482d344c7"
 reference_hash = "99016566ffb1de5de37320a4fd223ffb0da346febab363e644fcafb19367efc0"
 reference_size = "29"
-headers_hash = "800f82c8cc9d32ef5742b7d1e32ae8ff086e952ae449a76997ebc66aaabb5d33"
+headers_hash = "4e65b12402601e18cc5b39c306c9980b0ff3fddfcf7074dc6bbd4913ff10c6de"
 compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
@@ -747579,10 +747585,10 @@ context_hash = ""
 defines = "(none)"
 linked_image = "build/consolidation-baseline-pp/Europa1400Gold_TL.exe"
 linked_image_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
-input_hash = "01c04240d352ccaa20fc32c492ceeb970207ecfabbdbc3ffd6639be66538c65c"
+input_hash = "6ce881b9c65bc041b77f702198d0da69e0771046cf796b12033fb226609776ca"
 status = "EXACT"
 writer = "verify"
-measured_at = "2026-12-28T07:57:29+00:00"
+measured_at = "2026-12-28T08:28:52+00:00"
 
 [["GOLDTL.0x00418c60".status_history]]
 old_status = "RELOC"
@@ -747592,19 +747598,19 @@ updated_by = "verify"
 ["GOLDTL.0x00418c80"]
 size = 150
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
-symbol = "_d3snd_AttachSoundSource"
+updated_by = "rename"
+updated_at = "2026-12-28T08:08:10+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
+symbol = "_d3snd_AttachSoundH"
 kind = "FUNCTION"
-name = "d3snd_AttachSoundSource"
+name = "d3snd_AttachSoundH"
 moved_from = "src/Develop/Units/d3/d3snd_sound_sources.c"
 
 ["GOLDTL.0x00418c80".verification]
-source_hash = "bdf648e331c9981673395720165b2155c0e0d557b99ebcab01cd2dd1dc03ce98"
+source_hash = "022a70a2d6c4a538c720b0a9aa64547dcae9f03f86b795dd713fc32482d344c7"
 reference_hash = "145a76335bcac5529dc9fb867cba7d63b9d7ebd8d28617ca4f978b3c86d1981e"
 reference_size = "150"
-headers_hash = "800f82c8cc9d32ef5742b7d1e32ae8ff086e952ae449a76997ebc66aaabb5d33"
+headers_hash = "4e65b12402601e18cc5b39c306c9980b0ff3fddfcf7074dc6bbd4913ff10c6de"
 compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
@@ -747614,10 +747620,10 @@ context_hash = ""
 defines = "(none)"
 linked_image = "build/consolidation-baseline-pp/Europa1400Gold_TL.exe"
 linked_image_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
-input_hash = "269437cb4306e0ae861a523f5d79c055a3c89029a8975366c91b1297bd32f0b2"
+input_hash = "fc424194b39b7d7130e0b5479f47f5d21b2d19ff8cde60c45e584681ef5f9845"
 status = "EXACT"
 writer = "verify"
-measured_at = "2026-12-28T07:57:29+00:00"
+measured_at = "2026-12-28T08:28:52+00:00"
 
 [["GOLDTL.0x00418c80".status_history]]
 old_status = "RELOC"
@@ -747627,19 +747633,19 @@ updated_by = "verify"
 ["GOLDTL.0x00418d20"]
 size = 76
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
+updated_by = "rename"
+updated_at = "2026-12-28T08:05:41+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
 symbol = "_d3snd_AttachNamedObjectSound"
 kind = "FUNCTION"
 name = "d3snd_AttachNamedObjectSound"
 moved_from = "src/Develop/Units/d3/d3snd_AttachNamedObjectSound.c"
 
 ["GOLDTL.0x00418d20".verification]
-source_hash = "bdf648e331c9981673395720165b2155c0e0d557b99ebcab01cd2dd1dc03ce98"
+source_hash = "022a70a2d6c4a538c720b0a9aa64547dcae9f03f86b795dd713fc32482d344c7"
 reference_hash = "22794c28aad2edf8c512903351140c6d4c59e8257d2ea65e7942efdaded8d235"
 reference_size = "76"
-headers_hash = "800f82c8cc9d32ef5742b7d1e32ae8ff086e952ae449a76997ebc66aaabb5d33"
+headers_hash = "4e65b12402601e18cc5b39c306c9980b0ff3fddfcf7074dc6bbd4913ff10c6de"
 compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
@@ -747649,10 +747655,10 @@ context_hash = ""
 defines = "(none)"
 linked_image = "build/consolidation-baseline-pp/Europa1400Gold_TL.exe"
 linked_image_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
-input_hash = "498aa71efdf998ada7e24f9e6bf48192f19bb5113e0ae03c7d164596f500ed07"
+input_hash = "35ca379271cc2489a5455931c673ac8d82df80e22f2a850a50f963ccbae402c3"
 status = "EXACT"
 writer = "verify"
-measured_at = "2026-12-28T07:57:29+00:00"
+measured_at = "2026-12-28T08:28:52+00:00"
 
 [["GOLDTL.0x00418d20".status_history]]
 old_status = "RELOC"
@@ -747663,18 +747669,18 @@ updated_by = "verify"
 size = 79
 status = "EXACT"
 updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
-symbol = "_d3snd_StopSourceVoice"
+updated_at = "2026-12-28T08:28:52+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
+symbol = "_d3snd_DestroySample"
 kind = "FUNCTION"
-name = "d3snd_StopSourceVoice"
+name = "d3snd_DestroySample"
 moved_from = "src/Develop/Units/d3/d3snd_StopSourceVoice.c"
 
 ["GOLDTL.0x00418d70".verification]
-source_hash = "bdf648e331c9981673395720165b2155c0e0d557b99ebcab01cd2dd1dc03ce98"
+source_hash = "022a70a2d6c4a538c720b0a9aa64547dcae9f03f86b795dd713fc32482d344c7"
 reference_hash = "c09e5b97ee84457440bfc570d8d78dec3f6b7defb97f47c3ff4a783220a73bbb"
 reference_size = "79"
-headers_hash = "800f82c8cc9d32ef5742b7d1e32ae8ff086e952ae449a76997ebc66aaabb5d33"
+headers_hash = "4e65b12402601e18cc5b39c306c9980b0ff3fddfcf7074dc6bbd4913ff10c6de"
 compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
@@ -747684,32 +747690,44 @@ context_hash = ""
 defines = "(none)"
 linked_image = "build/consolidation-baseline-pp/Europa1400Gold_TL.exe"
 linked_image_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
-input_hash = "0e5426ec7cda9f55393eebc8c6ade29eceb2ae2039c9272bfe3eaafd3e89711b"
+input_hash = "7342f279d73aacfacace6b4a532943ad858b17af09c5353b06be541b1384d48e"
 status = "EXACT"
 writer = "verify"
-measured_at = "2026-12-28T07:57:29+00:00"
+measured_at = "2026-12-28T08:28:52+00:00"
 
 [["GOLDTL.0x00418d70".status_history]]
 old_status = "RELOC"
 new_status = "EXACT"
 changed_at = "2026-12-26T15:25:54.296868+00:00"
 updated_by = "verify"
+
+[["GOLDTL.0x00418d70".status_history]]
+old_status = "EXACT"
+new_status = "RELOC"
+changed_at = "2026-12-28T08:27:32.055689+00:00"
+updated_by = "verify"
+
+[["GOLDTL.0x00418d70".status_history]]
+old_status = "RELOC"
+new_status = "EXACT"
+changed_at = "2026-12-28T08:28:52.896221+00:00"
+updated_by = "verify"
 ["GOLDTL.0x00418dc0"]
 size = 63
 status = "EXACT"
 updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
-symbol = "_d3snd_FindFreeSource"
+updated_at = "2026-12-28T08:28:52+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
+symbol = "_d3snd_GetFreeSampleHandle"
 kind = "FUNCTION"
-name = "d3snd_FindFreeSource"
+name = "d3snd_GetFreeSampleHandle"
 moved_from = "src/Develop/Units/d3/d3snd_sound_sources.c"
 
 ["GOLDTL.0x00418dc0".verification]
-source_hash = "bdf648e331c9981673395720165b2155c0e0d557b99ebcab01cd2dd1dc03ce98"
+source_hash = "022a70a2d6c4a538c720b0a9aa64547dcae9f03f86b795dd713fc32482d344c7"
 reference_hash = "263c0013b18ef8b5c10e74a53cc5937c15a3bbb54d3a5d8fa845b9f21ff1fe67"
 reference_size = "63"
-headers_hash = "800f82c8cc9d32ef5742b7d1e32ae8ff086e952ae449a76997ebc66aaabb5d33"
+headers_hash = "4e65b12402601e18cc5b39c306c9980b0ff3fddfcf7074dc6bbd4913ff10c6de"
 compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
@@ -747719,32 +747737,44 @@ context_hash = ""
 defines = "(none)"
 linked_image = "build/consolidation-baseline-pp/Europa1400Gold_TL.exe"
 linked_image_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
-input_hash = "d2abe6b28b1b80f49e7faf79d26580e0a5f0e916fcdd19fe2b9cbf82b44992f9"
+input_hash = "207c6f4bdee1554d289003c1d6e3439912f01265e5d1b7b7d7f2fdca07358810"
 status = "EXACT"
 writer = "verify"
-measured_at = "2026-12-28T07:57:29+00:00"
+measured_at = "2026-12-28T08:28:52+00:00"
 
 [["GOLDTL.0x00418dc0".status_history]]
 old_status = "RELOC"
 new_status = "EXACT"
 changed_at = "2026-12-26T15:25:54.297898+00:00"
 updated_by = "verify"
+
+[["GOLDTL.0x00418dc0".status_history]]
+old_status = "EXACT"
+new_status = "RELOC"
+changed_at = "2026-12-28T08:27:32.078599+00:00"
+updated_by = "verify"
+
+[["GOLDTL.0x00418dc0".status_history]]
+old_status = "RELOC"
+new_status = "EXACT"
+changed_at = "2026-12-28T08:28:52.897937+00:00"
+updated_by = "verify"
 ["GOLDTL.0x00418e00"]
 size = 328
 status = "EXACT"
 updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
-symbol = "_d3snd_UpdateSoundSources"
+updated_at = "2026-12-28T08:28:52+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
+symbol = "_d3snd_MotionUpdate"
 kind = "FUNCTION"
-name = "d3snd_UpdateSoundSources"
+name = "d3snd_MotionUpdate"
 moved_from = "src/Develop/Units/d3/d3snd_UpdateSoundSources.c"
 
 ["GOLDTL.0x00418e00".verification]
-source_hash = "bdf648e331c9981673395720165b2155c0e0d557b99ebcab01cd2dd1dc03ce98"
+source_hash = "022a70a2d6c4a538c720b0a9aa64547dcae9f03f86b795dd713fc32482d344c7"
 reference_hash = "9843dda7e3667b332d9e21cc6137c723accabb47304271999dbbe34c57bb6642"
 reference_size = "328"
-headers_hash = "800f82c8cc9d32ef5742b7d1e32ae8ff086e952ae449a76997ebc66aaabb5d33"
+headers_hash = "4e65b12402601e18cc5b39c306c9980b0ff3fddfcf7074dc6bbd4913ff10c6de"
 compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
@@ -747754,32 +747784,44 @@ context_hash = ""
 defines = "(none)"
 linked_image = "build/consolidation-baseline-pp/Europa1400Gold_TL.exe"
 linked_image_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
-input_hash = "3caa923306879d8b2d21c1b1ad3c2c9d2bd995abb98bce07ba6312437ba1314a"
+input_hash = "e50f5a7fe1f3ff02bf7b050a2f7848515663b182564b4668fe48c5e41471d8a7"
 status = "EXACT"
 writer = "verify"
-measured_at = "2026-12-28T07:57:29+00:00"
+measured_at = "2026-12-28T08:28:52+00:00"
 
 [["GOLDTL.0x00418e00".status_history]]
 old_status = "RELOC"
 new_status = "EXACT"
 changed_at = "2026-12-26T15:25:54.299196+00:00"
 updated_by = "verify"
+
+[["GOLDTL.0x00418e00".status_history]]
+old_status = "EXACT"
+new_status = "RELOC"
+changed_at = "2026-12-28T08:27:32.103586+00:00"
+updated_by = "verify"
+
+[["GOLDTL.0x00418e00".status_history]]
+old_status = "RELOC"
+new_status = "EXACT"
+changed_at = "2026-12-28T08:28:52.899376+00:00"
+updated_by = "verify"
 ["GOLDTL.0x00418f50"]
 size = 54
 status = "EXACT"
 updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
-symbol = "_d3snd_StopAllObjectSounds"
+updated_at = "2026-12-28T08:28:52+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
+symbol = "_d3snd_DestroyAll"
 kind = "FUNCTION"
-name = "d3snd_StopAllObjectSounds"
+name = "d3snd_DestroyAll"
 moved_from = "src/Develop/Units/d3/d3snd_StopAllObjectSounds.c"
 
 ["GOLDTL.0x00418f50".verification]
-source_hash = "bdf648e331c9981673395720165b2155c0e0d557b99ebcab01cd2dd1dc03ce98"
+source_hash = "022a70a2d6c4a538c720b0a9aa64547dcae9f03f86b795dd713fc32482d344c7"
 reference_hash = "971c94ae9455e305dba21ccdc5925ac75b74558cd574b1a2c4dcee3b083143eb"
 reference_size = "54"
-headers_hash = "800f82c8cc9d32ef5742b7d1e32ae8ff086e952ae449a76997ebc66aaabb5d33"
+headers_hash = "4e65b12402601e18cc5b39c306c9980b0ff3fddfcf7074dc6bbd4913ff10c6de"
 compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
@@ -747789,32 +747831,44 @@ context_hash = ""
 defines = "(none)"
 linked_image = "build/consolidation-baseline-pp/Europa1400Gold_TL.exe"
 linked_image_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
-input_hash = "a08b0344e69bd06fac916ce408755ab125f2d76ada94025af18e310171d6237d"
+input_hash = "89a2d2c7a7f8f11c6f12ceb442de73fb332b1377259bc4cf4634ea92b0808e75"
 status = "EXACT"
 writer = "verify"
-measured_at = "2026-12-28T07:57:29+00:00"
+measured_at = "2026-12-28T08:28:52+00:00"
 
 [["GOLDTL.0x00418f50".status_history]]
 old_status = "RELOC"
 new_status = "EXACT"
 changed_at = "2026-12-26T15:25:54.299905+00:00"
 updated_by = "verify"
+
+[["GOLDTL.0x00418f50".status_history]]
+old_status = "EXACT"
+new_status = "RELOC"
+changed_at = "2026-12-28T08:27:32.126427+00:00"
+updated_by = "verify"
+
+[["GOLDTL.0x00418f50".status_history]]
+old_status = "RELOC"
+new_status = "EXACT"
+changed_at = "2026-12-28T08:28:52.901228+00:00"
+updated_by = "verify"
 ["GOLDTL.0x00418f90"]
 size = 18
 status = "EXACT"
 updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
-symbol = "_d3snd_StopSourceVoiceSafe"
+updated_at = "2026-12-28T08:28:52+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
+symbol = "_d3snd_DisposalUpdate"
 kind = "FUNCTION"
-name = "d3snd_StopSourceVoiceSafe"
+name = "d3snd_DisposalUpdate"
 moved_from = "src/Develop/Units/d3/d3snd_StopSourceVoiceSafe.c"
 
 ["GOLDTL.0x00418f90".verification]
-source_hash = "bdf648e331c9981673395720165b2155c0e0d557b99ebcab01cd2dd1dc03ce98"
+source_hash = "022a70a2d6c4a538c720b0a9aa64547dcae9f03f86b795dd713fc32482d344c7"
 reference_hash = "b2fc04732c4689a5c3f6192ca1a4362e253d25b1a1a41eae86975d7fbc18aece"
 reference_size = "18"
-headers_hash = "800f82c8cc9d32ef5742b7d1e32ae8ff086e952ae449a76997ebc66aaabb5d33"
+headers_hash = "4e65b12402601e18cc5b39c306c9980b0ff3fddfcf7074dc6bbd4913ff10c6de"
 compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
@@ -747824,32 +747878,44 @@ context_hash = ""
 defines = "(none)"
 linked_image = "build/consolidation-baseline-pp/Europa1400Gold_TL.exe"
 linked_image_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
-input_hash = "605cbff282249cc58997900a79820532f8a297285e4cbc59bd6fcba1dceae421"
+input_hash = "e16031d60a6147f12ec961a1936e3e02fa55a3c02e75d9e7736c2127b885d7b9"
 status = "EXACT"
 writer = "verify"
-measured_at = "2026-12-28T07:57:29+00:00"
+measured_at = "2026-12-28T08:28:52+00:00"
 
 [["GOLDTL.0x00418f90".status_history]]
 old_status = "RELOC"
 new_status = "EXACT"
 changed_at = "2026-12-26T15:25:54.300567+00:00"
 updated_by = "verify"
+
+[["GOLDTL.0x00418f90".status_history]]
+old_status = "EXACT"
+new_status = "RELOC"
+changed_at = "2026-12-28T08:27:32.148188+00:00"
+updated_by = "verify"
+
+[["GOLDTL.0x00418f90".status_history]]
+old_status = "RELOC"
+new_status = "EXACT"
+changed_at = "2026-12-28T08:28:52.902856+00:00"
+updated_by = "verify"
 ["GOLDTL.0x00418fb0"]
 size = 281
 status = "EXACT"
 updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
-symbol = "_d3_UpdateSoundSourcePan"
+updated_at = "2026-12-28T08:28:52+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
+symbol = "_d3snd_CalcPanning"
 kind = "FUNCTION"
-name = "d3_UpdateSoundSourcePan"
+name = "d3snd_CalcPanning"
 moved_from = "src/Develop/Units/d3/d3_UpdateSoundSourcePan.c"
 
 ["GOLDTL.0x00418fb0".verification]
-source_hash = "bdf648e331c9981673395720165b2155c0e0d557b99ebcab01cd2dd1dc03ce98"
+source_hash = "022a70a2d6c4a538c720b0a9aa64547dcae9f03f86b795dd713fc32482d344c7"
 reference_hash = "262eec25100a1887301942daf701f4f7c34e2191df40569fc555defb9dbd19d7"
 reference_size = "281"
-headers_hash = "800f82c8cc9d32ef5742b7d1e32ae8ff086e952ae449a76997ebc66aaabb5d33"
+headers_hash = "4e65b12402601e18cc5b39c306c9980b0ff3fddfcf7074dc6bbd4913ff10c6de"
 compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
@@ -747859,32 +747925,44 @@ context_hash = ""
 defines = "(none)"
 linked_image = "build/consolidation-baseline-pp/Europa1400Gold_TL.exe"
 linked_image_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
-input_hash = "d8e50e3726cdac0d6e39a2fecbfd1a09685a234ee93eae53e069c5534dc2e114"
+input_hash = "f9bf0affb52cb9d3103bfc15e3b86900e4890367e40e3267a5a29e908ab39fa0"
 status = "EXACT"
 writer = "verify"
-measured_at = "2026-12-28T07:57:29+00:00"
+measured_at = "2026-12-28T08:28:52+00:00"
 
 [["GOLDTL.0x00418fb0".status_history]]
 old_status = "RELOC"
 new_status = "EXACT"
 changed_at = "2026-12-26T15:25:54.301190+00:00"
 updated_by = "verify"
+
+[["GOLDTL.0x00418fb0".status_history]]
+old_status = "EXACT"
+new_status = "RELOC"
+changed_at = "2026-12-28T08:27:32.150659+00:00"
+updated_by = "verify"
+
+[["GOLDTL.0x00418fb0".status_history]]
+old_status = "RELOC"
+new_status = "EXACT"
+changed_at = "2026-12-28T08:28:52.904980+00:00"
+updated_by = "verify"
 ["GOLDTL.0x004190d0"]
 size = 466
 status = "EXACT"
 updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
-symbol = "_d3_UpdateSoundSourceVolume"
+updated_at = "2026-12-28T08:28:52+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
+symbol = "_d3snd_CalcVolume"
 kind = "FUNCTION"
-name = "d3_UpdateSoundSourceVolume"
+name = "d3snd_CalcVolume"
 moved_from = "src/Develop/Units/d3/d3_UpdateSoundSourceVolume.c"
 
 ["GOLDTL.0x004190d0".verification]
-source_hash = "bdf648e331c9981673395720165b2155c0e0d557b99ebcab01cd2dd1dc03ce98"
+source_hash = "022a70a2d6c4a538c720b0a9aa64547dcae9f03f86b795dd713fc32482d344c7"
 reference_hash = "2eb735751ab9618ad1025b5dc59c5e19582cc33933716c0900a72225b536bbd6"
 reference_size = "466"
-headers_hash = "800f82c8cc9d32ef5742b7d1e32ae8ff086e952ae449a76997ebc66aaabb5d33"
+headers_hash = "4e65b12402601e18cc5b39c306c9980b0ff3fddfcf7074dc6bbd4913ff10c6de"
 compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
@@ -747894,32 +747972,44 @@ context_hash = ""
 defines = "(none)"
 linked_image = "build/consolidation-baseline-pp/Europa1400Gold_TL.exe"
 linked_image_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
-input_hash = "e42f7867c53a6b24c54bfebc102c971ebac371b89e02fd36031ab9e5f6c7fb6d"
+input_hash = "982bd12d3884d2dfafca0d445dcfffe360dff813973da22e893ac1f143245ae3"
 status = "EXACT"
 writer = "verify"
-measured_at = "2026-12-28T07:57:29+00:00"
+measured_at = "2026-12-28T08:28:52+00:00"
 
 [["GOLDTL.0x004190d0".status_history]]
 old_status = "RELOC"
 new_status = "EXACT"
 changed_at = "2026-12-26T15:25:54.301945+00:00"
 updated_by = "verify"
+
+[["GOLDTL.0x004190d0".status_history]]
+old_status = "EXACT"
+new_status = "RELOC"
+changed_at = "2026-12-28T08:27:32.152807+00:00"
+updated_by = "verify"
+
+[["GOLDTL.0x004190d0".status_history]]
+old_status = "RELOC"
+new_status = "EXACT"
+changed_at = "2026-12-28T08:28:52.906355+00:00"
+updated_by = "verify"
 ["GOLDTL.0x004192b0"]
 size = 192
 status = "EXACT"
 updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
-symbol = "_d3snd_PlaySource"
+updated_at = "2026-12-28T08:28:52+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
+symbol = "_d3snd_Play"
 kind = "FUNCTION"
-name = "d3snd_PlaySource"
+name = "d3snd_Play"
 moved_from = "src/Develop/Units/d3/d3snd_PlaySource.c"
 
 ["GOLDTL.0x004192b0".verification]
-source_hash = "bdf648e331c9981673395720165b2155c0e0d557b99ebcab01cd2dd1dc03ce98"
+source_hash = "022a70a2d6c4a538c720b0a9aa64547dcae9f03f86b795dd713fc32482d344c7"
 reference_hash = "417ba5b490ca39b2a728c1ebe13ed9413978c02955c45fdd3670523f983bce0a"
 reference_size = "192"
-headers_hash = "800f82c8cc9d32ef5742b7d1e32ae8ff086e952ae449a76997ebc66aaabb5d33"
+headers_hash = "4e65b12402601e18cc5b39c306c9980b0ff3fddfcf7074dc6bbd4913ff10c6de"
 compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
@@ -747929,32 +748019,44 @@ context_hash = ""
 defines = "(none)"
 linked_image = "build/consolidation-baseline-pp/Europa1400Gold_TL.exe"
 linked_image_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
-input_hash = "331fdf8c25957eacf0f666dc868f3c2cd6f8b315743eb5aa60746eb4972b00e5"
+input_hash = "154fb8267302d778676dd29147d1e762ac8e9e8a4aade64cfe2f3961da8ea675"
 status = "EXACT"
 writer = "verify"
-measured_at = "2026-12-28T07:57:29+00:00"
+measured_at = "2026-12-28T08:28:52+00:00"
 
 [["GOLDTL.0x004192b0".status_history]]
 old_status = "RELOC"
 new_status = "EXACT"
 changed_at = "2026-12-26T15:25:54.302685+00:00"
 updated_by = "verify"
+
+[["GOLDTL.0x004192b0".status_history]]
+old_status = "EXACT"
+new_status = "RELOC"
+changed_at = "2026-12-28T08:27:32.154783+00:00"
+updated_by = "verify"
+
+[["GOLDTL.0x004192b0".status_history]]
+old_status = "RELOC"
+new_status = "EXACT"
+changed_at = "2026-12-28T08:28:52.907742+00:00"
+updated_by = "verify"
 ["GOLDTL.0x00419370"]
 size = 25
 status = "EXACT"
 updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
-symbol = "_d3snd_StopObjectVoice"
+updated_at = "2026-12-28T08:28:52+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
+symbol = "_d3snd_Stop"
 kind = "FUNCTION"
-name = "d3snd_StopObjectVoice"
+name = "d3snd_Stop"
 moved_from = "src/Develop/Units/d3/d3snd_StopObjectVoice.c"
 
 ["GOLDTL.0x00419370".verification]
-source_hash = "bdf648e331c9981673395720165b2155c0e0d557b99ebcab01cd2dd1dc03ce98"
+source_hash = "022a70a2d6c4a538c720b0a9aa64547dcae9f03f86b795dd713fc32482d344c7"
 reference_hash = "43f37ad516ceec3300ecdb03b56d107b5fcc0463b032e79568b797b594b61182"
 reference_size = "25"
-headers_hash = "800f82c8cc9d32ef5742b7d1e32ae8ff086e952ae449a76997ebc66aaabb5d33"
+headers_hash = "4e65b12402601e18cc5b39c306c9980b0ff3fddfcf7074dc6bbd4913ff10c6de"
 compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
@@ -747964,32 +748066,44 @@ context_hash = ""
 defines = "(none)"
 linked_image = "build/consolidation-baseline-pp/Europa1400Gold_TL.exe"
 linked_image_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
-input_hash = "8914db1c5098175d26fabc12104cb8a1a934de666703a6e0056ad7eae7019e35"
+input_hash = "95e1b26891302329a4dfec1aa63957997ceb6f32810a1a2898fb8a4b816f66f1"
 status = "EXACT"
 writer = "verify"
-measured_at = "2026-12-28T07:57:29+00:00"
+measured_at = "2026-12-28T08:28:52+00:00"
 
 [["GOLDTL.0x00419370".status_history]]
 old_status = "RELOC"
 new_status = "EXACT"
 changed_at = "2026-12-26T15:25:54.303523+00:00"
 updated_by = "verify"
+
+[["GOLDTL.0x00419370".status_history]]
+old_status = "EXACT"
+new_status = "RELOC"
+changed_at = "2026-12-28T08:27:32.156916+00:00"
+updated_by = "verify"
+
+[["GOLDTL.0x00419370".status_history]]
+old_status = "RELOC"
+new_status = "EXACT"
+changed_at = "2026-12-28T08:28:52.909622+00:00"
+updated_by = "verify"
 ["GOLDTL.0x00419390"]
 size = 44
 status = "EXACT"
 updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
-symbol = "_SetSoundControlValue"
+updated_at = "2026-12-28T08:28:52+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
+symbol = "_d3snd_LockSample"
 kind = "FUNCTION"
-name = "SetSoundControlValue"
+name = "d3snd_LockSample"
 moved_from = "src/Develop/Units/d3/SetSoundControlValue.c"
 
 ["GOLDTL.0x00419390".verification]
-source_hash = "bdf648e331c9981673395720165b2155c0e0d557b99ebcab01cd2dd1dc03ce98"
+source_hash = "022a70a2d6c4a538c720b0a9aa64547dcae9f03f86b795dd713fc32482d344c7"
 reference_hash = "bb56e5553c7f8a6b55bd1a9fe9d8cda6e9f2fa967b8945bd91d73e340b2b08e4"
 reference_size = "44"
-headers_hash = "800f82c8cc9d32ef5742b7d1e32ae8ff086e952ae449a76997ebc66aaabb5d33"
+headers_hash = "4e65b12402601e18cc5b39c306c9980b0ff3fddfcf7074dc6bbd4913ff10c6de"
 compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
@@ -747999,10 +748113,10 @@ context_hash = ""
 defines = "(none)"
 linked_image = "build/consolidation-baseline-pp/Europa1400Gold_TL.exe"
 linked_image_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
-input_hash = "4c8663caf8d0aca0da2fa86ba24518ab2919546db3f4df6c1f557d7b7baec54a"
+input_hash = "1415771c8e856b2984d28e3a11f42d3d4446ae7c1679e62e9e5f1f11dc634e7a"
 status = "EXACT"
 writer = "verify"
-measured_at = "2026-12-28T07:57:29+00:00"
+measured_at = "2026-12-28T08:28:52+00:00"
 
 [["GOLDTL.0x00419390".status_history]]
 old_status = "RELOC"
@@ -748273,23 +748387,35 @@ old_status = "RELOC"
 new_status = "EXACT"
 changed_at = "2026-12-26T15:25:54.308865+00:00"
 updated_by = "verify"
+
+[["GOLDTL.0x00419390".status_history]]
+old_status = "EXACT"
+new_status = "RELOC"
+changed_at = "2026-12-28T08:27:32.164796+00:00"
+updated_by = "verify"
+
+[["GOLDTL.0x00419390".status_history]]
+old_status = "RELOC"
+new_status = "EXACT"
+changed_at = "2026-12-28T08:28:52.933933+00:00"
+updated_by = "verify"
 ["GOLDTL.0x004193c0"]
 size = 12
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:14+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
-symbol = "_d3snd_SetSourceVolume"
+updated_by = "rename"
+updated_at = "2026-12-28T08:08:10+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
+symbol = "_d3snd_SetSampleBasevolume"
 kind = "FUNCTION"
-name = "d3snd_SetSourceVolume"
+name = "d3snd_SetSampleBasevolume"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3snd_SetSourceVolume.c"
 
 ["GOLDTL.0x004193c0".verification]
-source_hash = "bdf648e331c9981673395720165b2155c0e0d557b99ebcab01cd2dd1dc03ce98"
+source_hash = "022a70a2d6c4a538c720b0a9aa64547dcae9f03f86b795dd713fc32482d344c7"
 reference_hash = "b5d9d5255e2ded34adfd209ce16ab46e41c1a9a5890f92118d022c1ecd3a6f5a"
 reference_size = "12"
-headers_hash = "800f82c8cc9d32ef5742b7d1e32ae8ff086e952ae449a76997ebc66aaabb5d33"
+headers_hash = "4e65b12402601e18cc5b39c306c9980b0ff3fddfcf7074dc6bbd4913ff10c6de"
 compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
@@ -748297,7 +748423,7 @@ module = "GOLDTL"
 va = "0x4193c0"
 context_hash = ""
 defines = "(none)"
-input_hash = "e502e3c0ad536e086cc4adeb19be80bc79123feb3aa7d3ecb26c8662c83d8e04"
+input_hash = "590e3247bbb32354cad780c7939d900a59a725e69c37319ec4455663e177be17"
 aligned_pairs = 4
 target_instructions = 4
 candidate_instructions = 4
@@ -748305,24 +748431,25 @@ hunks = 0
 similarity = 100.0
 writer = "verify"
 status = "EXACT"
-measured_at = "2026-12-28T07:57:45+00:00"
+measured_at = "2026-12-28T08:27:32+00:00"
 
 ["GOLDTL.0x004193d0"]
 size = 27
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
+updated_by = "rename"
+updated_at = "2026-12-28T08:05:41+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
 symbol = "_d3snd_GetObjectVoiceStatus"
 kind = "FUNCTION"
 name = "d3snd_GetObjectVoiceStatus"
 moved_from = "src/Develop/Units/d3/d3snd_GetObjectVoiceStatus.c"
+similarity = 100.0
 
 ["GOLDTL.0x004193d0".verification]
-source_hash = "bdf648e331c9981673395720165b2155c0e0d557b99ebcab01cd2dd1dc03ce98"
+source_hash = "022a70a2d6c4a538c720b0a9aa64547dcae9f03f86b795dd713fc32482d344c7"
 reference_hash = "fbfb0f53b6abd657816856e4733656c3ebeb2205fb331ddcc04e11abee9cf5b0"
 reference_size = "27"
-headers_hash = "800f82c8cc9d32ef5742b7d1e32ae8ff086e952ae449a76997ebc66aaabb5d33"
+headers_hash = "4e65b12402601e18cc5b39c306c9980b0ff3fddfcf7074dc6bbd4913ff10c6de"
 compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
@@ -748332,10 +748459,15 @@ context_hash = ""
 defines = "(none)"
 linked_image = "build/consolidation-baseline-pp/Europa1400Gold_TL.exe"
 linked_image_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
-input_hash = "a79e0391bd568b053c68668f121be9e849c8d4f1f3f71a116b65bf8bef3fc5db"
-status = "EXACT"
+input_hash = "29f35f1ae451d9356b67b209aababc257a2b11b5dcb780af87385a73d0f16341"
+aligned_pairs = 10
+target_instructions = 10
+candidate_instructions = 10
+hunks = 0
+similarity = 100.0
 writer = "verify"
-measured_at = "2026-12-28T07:57:29+00:00"
+status = "EXACT"
+measured_at = "2026-12-28T08:29:23+00:00"
 
 [["GOLDTL.0x004193d0".status_history]]
 old_status = "RELOC"
@@ -748346,18 +748478,18 @@ updated_by = "verify"
 size = 132
 status = "EXACT"
 updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
-symbol = "_d3snd_PlayObjectSound"
+updated_at = "2026-12-28T08:28:52+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
+symbol = "_d3snd_PlayOnce"
 kind = "FUNCTION"
-name = "d3snd_PlayObjectSound"
+name = "d3snd_PlayOnce"
 moved_from = "src/Develop/Units/d3/d3snd_PlayObjectSound.c"
 
 ["GOLDTL.0x004193f0".verification]
-source_hash = "bdf648e331c9981673395720165b2155c0e0d557b99ebcab01cd2dd1dc03ce98"
+source_hash = "022a70a2d6c4a538c720b0a9aa64547dcae9f03f86b795dd713fc32482d344c7"
 reference_hash = "9a78909c7c423426b5cc90fd448f9cfefdfe91119a0ba17df13199a9e93fd4ac"
 reference_size = "132"
-headers_hash = "800f82c8cc9d32ef5742b7d1e32ae8ff086e952ae449a76997ebc66aaabb5d33"
+headers_hash = "4e65b12402601e18cc5b39c306c9980b0ff3fddfcf7074dc6bbd4913ff10c6de"
 compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
@@ -748367,10 +748499,10 @@ context_hash = ""
 defines = "(none)"
 linked_image = "build/consolidation-baseline-pp/Europa1400Gold_TL.exe"
 linked_image_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
-input_hash = "181d380b2bea1ca245c42dcfcfe55d7a1899b98acf84ab67e960d43e92af76d8"
+input_hash = "7caa84011843153bb698ab9b94921967ca18ffc15e6220c7af45956a29f2bda8"
 status = "EXACT"
 writer = "verify"
-measured_at = "2026-12-28T07:57:29+00:00"
+measured_at = "2026-12-28T08:28:52+00:00"
 
 [["GOLDTL.0x004193f0".status_history]]
 old_status = "NEAR_MATCHING"
@@ -748383,23 +748515,36 @@ old_status = "RELOC"
 new_status = "EXACT"
 changed_at = "2026-12-26T15:25:54.313031+00:00"
 updated_by = "verify"
+
+[["GOLDTL.0x004193f0".status_history]]
+old_status = "EXACT"
+new_status = "RELOC"
+changed_at = "2026-12-28T08:27:32.172854+00:00"
+updated_by = "verify"
+
+[["GOLDTL.0x004193f0".status_history]]
+old_status = "RELOC"
+new_status = "EXACT"
+changed_at = "2026-12-28T08:28:52.942054+00:00"
+updated_by = "verify"
 ["GOLDTL.0x00419480"]
 size = 360
 status = "EXACT"
 blocker = "inline-asm block-fill prelude (codegen-walls 6b): no msvc6 C spelling emits it"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
+updated_by = "rename"
+updated_at = "2026-12-28T08:05:41+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
 symbol = "_d3sndw_Init"
 kind = "FUNCTION"
 name = "d3sndw_Init"
 moved_from = "src/Develop/Units/d3/d3sndw_Init.c"
+similarity = 100.0
 
 ["GOLDTL.0x00419480".verification]
-source_hash = "bdf648e331c9981673395720165b2155c0e0d557b99ebcab01cd2dd1dc03ce98"
+source_hash = "022a70a2d6c4a538c720b0a9aa64547dcae9f03f86b795dd713fc32482d344c7"
 reference_hash = "ff6b0fd041687563f585500073f5bec0e4b25fc1f17e53512e6059467afb5e7f"
 reference_size = "360"
-headers_hash = "800f82c8cc9d32ef5742b7d1e32ae8ff086e952ae449a76997ebc66aaabb5d33"
+headers_hash = "4e65b12402601e18cc5b39c306c9980b0ff3fddfcf7074dc6bbd4913ff10c6de"
 compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
@@ -748409,10 +748554,15 @@ context_hash = ""
 defines = "(none)"
 linked_image = "build/consolidation-baseline-pp/Europa1400Gold_TL.exe"
 linked_image_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
-input_hash = "ed4f5ecc9df0f8203a15f48eeecbc7ef2d9a2fd812a09a456949323f0fe7705f"
-status = "EXACT"
+input_hash = "38fbaa1ce2de9370b01e68815205bf731d94d8c05ebbcaa86660f6e706e7f4c5"
+aligned_pairs = 119
+target_instructions = 119
+candidate_instructions = 119
+hunks = 0
+similarity = 100.0
 writer = "verify"
-measured_at = "2026-12-28T07:57:29+00:00"
+status = "EXACT"
+measured_at = "2026-12-28T08:29:23+00:00"
 
 [["GOLDTL.0x00419480".status_history]]
 old_status = "RELOC"
@@ -748423,18 +748573,18 @@ updated_by = "verify"
 size = 76
 status = "EXACT"
 updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
-symbol = "_d3sndw_Shutdown"
+updated_at = "2026-12-28T08:28:52+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
+symbol = "_d3sndw_Exit"
 kind = "FUNCTION"
-name = "d3sndw_Shutdown"
+name = "d3sndw_Exit"
 moved_from = "src/Develop/Units/d3/d3sndw_Shutdown.c"
 
 ["GOLDTL.0x004195f0".verification]
-source_hash = "bdf648e331c9981673395720165b2155c0e0d557b99ebcab01cd2dd1dc03ce98"
+source_hash = "022a70a2d6c4a538c720b0a9aa64547dcae9f03f86b795dd713fc32482d344c7"
 reference_hash = "85611674685be8dfff3926fad61655f80d58c192eeb3ace63b04b21b2ed06efd"
 reference_size = "76"
-headers_hash = "800f82c8cc9d32ef5742b7d1e32ae8ff086e952ae449a76997ebc66aaabb5d33"
+headers_hash = "4e65b12402601e18cc5b39c306c9980b0ff3fddfcf7074dc6bbd4913ff10c6de"
 compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
@@ -748444,32 +748594,44 @@ context_hash = ""
 defines = "(none)"
 linked_image = "build/consolidation-baseline-pp/Europa1400Gold_TL.exe"
 linked_image_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
-input_hash = "aba563eb81dcd43acc5397e88aad7317b2e030b7b5c68be6dc07dfbce42fd7a3"
+input_hash = "0316048fe0fcf47bcbed83d3d05071f774abb588af2dcfa340cc786af615a664"
 status = "EXACT"
 writer = "verify"
-measured_at = "2026-12-28T07:57:29+00:00"
+measured_at = "2026-12-28T08:28:52+00:00"
 
 [["GOLDTL.0x004195f0".status_history]]
 old_status = "RELOC"
 new_status = "EXACT"
 changed_at = "2026-12-26T15:25:54.315592+00:00"
 updated_by = "verify"
+
+[["GOLDTL.0x004195f0".status_history]]
+old_status = "EXACT"
+new_status = "RELOC"
+changed_at = "2026-12-28T08:27:32.187780+00:00"
+updated_by = "verify"
+
+[["GOLDTL.0x004195f0".status_history]]
+old_status = "RELOC"
+new_status = "EXACT"
+changed_at = "2026-12-28T08:28:52.946865+00:00"
+updated_by = "verify"
 ["GOLDTL.0x00419640"]
 size = 845
 status = "EXACT"
 updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
-symbol = "_d3snd_AcquireAmbientVoice"
-name = "d3snd_AcquireAmbientVoice"
+updated_at = "2026-12-28T08:28:52+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
+symbol = "_d3sndw_GetHandleForWaterSound"
+name = "d3sndw_GetHandleForWaterSound"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d3/d3snd_UpdateAmbientSources.c"
 
 ["GOLDTL.0x00419640".verification]
-source_hash = "bdf648e331c9981673395720165b2155c0e0d557b99ebcab01cd2dd1dc03ce98"
+source_hash = "022a70a2d6c4a538c720b0a9aa64547dcae9f03f86b795dd713fc32482d344c7"
 reference_hash = "6e2484f0fa9abeced1c41202e9da0ee60cc1bd252507ee5675ff97af63837d4a"
 reference_size = "845"
-headers_hash = "800f82c8cc9d32ef5742b7d1e32ae8ff086e952ae449a76997ebc66aaabb5d33"
+headers_hash = "4e65b12402601e18cc5b39c306c9980b0ff3fddfcf7074dc6bbd4913ff10c6de"
 compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
@@ -748479,10 +748641,10 @@ context_hash = ""
 defines = "(none)"
 linked_image = "build/consolidation-baseline-pp/Europa1400Gold_TL.exe"
 linked_image_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
-input_hash = "23b90f9ba30bc0f423119481b9848a12819f757d4ec5284228aaaa0a9ef4337b"
+input_hash = "f841baa157d2d1beeacaac42838391bf9d83f62948cf65e0290131f4d4265274"
 status = "EXACT"
 writer = "verify"
-measured_at = "2026-12-28T07:57:29+00:00"
+measured_at = "2026-12-28T08:28:52+00:00"
 
 [["GOLDTL.0x00419640".status_history]]
 old_status = "STUB"
@@ -748501,22 +748663,34 @@ old_status = "RELOC"
 new_status = "EXACT"
 changed_at = "2026-12-26T15:25:54.316667+00:00"
 updated_by = "verify"
+
+[["GOLDTL.0x00419640".status_history]]
+old_status = "EXACT"
+new_status = "RELOC"
+changed_at = "2026-12-28T08:27:32.201847+00:00"
+updated_by = "verify"
+
+[["GOLDTL.0x00419640".status_history]]
+old_status = "RELOC"
+new_status = "EXACT"
+changed_at = "2026-12-28T08:28:52.953295+00:00"
+updated_by = "verify"
 ["GOLDTL.0x00419990"]
 size = 2307
 status = "EXACT"
 updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
-symbol = "_d3snd_UpdateAmbientSources"
-name = "d3snd_UpdateAmbientSources"
+updated_at = "2026-12-28T08:28:52+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
+symbol = "_d3sndw_WaterUpdate"
+name = "d3sndw_WaterUpdate"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d3/d3snd_UpdateAmbientSources.c"
 
 ["GOLDTL.0x00419990".verification]
-source_hash = "bdf648e331c9981673395720165b2155c0e0d557b99ebcab01cd2dd1dc03ce98"
+source_hash = "022a70a2d6c4a538c720b0a9aa64547dcae9f03f86b795dd713fc32482d344c7"
 reference_hash = "d72dd90386ac30251b45f3d2448d07784f85965d31371edc8388974b13eec614"
 reference_size = "2307"
-headers_hash = "800f82c8cc9d32ef5742b7d1e32ae8ff086e952ae449a76997ebc66aaabb5d33"
+headers_hash = "4e65b12402601e18cc5b39c306c9980b0ff3fddfcf7074dc6bbd4913ff10c6de"
 compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
@@ -748526,10 +748700,10 @@ context_hash = ""
 defines = "(none)"
 linked_image = "build/consolidation-baseline-pp/Europa1400Gold_TL.exe"
 linked_image_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
-input_hash = "e531153c457597a7b397ac40e8853a72b0921edad1281cab169088c07104bcd9"
+input_hash = "903c9a974e526d55d4d4f1e078168ea85450e97eedbb7ab4b801c235980f639b"
 status = "EXACT"
 writer = "verify"
-measured_at = "2026-12-28T07:57:29+00:00"
+measured_at = "2026-12-28T08:28:52+00:00"
 
 [["GOLDTL.0x00419990".status_history]]
 old_status = "STUB"
@@ -748553,6 +748727,18 @@ updated_by = "test"
 old_status = "RELOC"
 new_status = "EXACT"
 changed_at = "2026-12-26T15:25:54.318136+00:00"
+updated_by = "verify"
+
+[["GOLDTL.0x00419990".status_history]]
+old_status = "EXACT"
+new_status = "RELOC"
+changed_at = "2026-12-28T08:27:32.211704+00:00"
+updated_by = "verify"
+
+[["GOLDTL.0x00419990".status_history]]
+old_status = "RELOC"
+new_status = "EXACT"
+changed_at = "2026-12-28T08:28:52.964957+00:00"
 updated_by = "verify"
 ["GOLDTL.0x0041a25c"]
 size = 55
@@ -1398600,15 +1398786,6 @@ evidence = "Inference: original inline assembly fill macro at the native sites 0
 source_hash = "8a37cacd480ef2eaafe17ce19f64a1b2a839a7b6931eec0af5ced813799a8458"
 evidence = "This edition does not compile the assembly: both fills are in the REBREW_GOLD branch of the shared definition. The native T&L body has no block fill and its branch is C only."
 
-[source.definitions."src/Develop/Units/d3_tools/d3snd.c".d3sndw_Init.GOLD]
-source_hash = "3a83ccd6dbd7183188c0a68c9a4a22862f79865b250e7ff8b86c794dd76c9928"
-evidence = "Inference: very likely original inline assembly at the reviewed native GOLD core sites 0x417f2f, 0x417f81. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md. The later formatting change leaves the reviewed instruction block intact. Rehashed 2026-12-21 after a formatting-only change."
-
-[source.definitions."src/Develop/Units/d3_tools/d3snd.c".d3sndw_Init.GOLDDE]
-source_hash = "3a83ccd6dbd7183188c0a68c9a4a22862f79865b250e7ff8b86c794dd76c9928"
-evidence = "The German GildeGold.exe body at 0x00417ec0 equals Gold 0x00417ec0 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x417f2f, 0x417f81. The reviewed GOLD evidence for this definition applies. Rehashed 2026-12-21 after a formatting-only change."
-
-
 [source.definitions."src/Develop/Units/sfx/sfx.c".sfx_OpenDigOutput.GOLD]
 source_hash = "94ee04444931c2774c0c2271207cdf2084034765025eba54cd96b580598f4f95"
 evidence = "Gold native 0x42b8f2 and 0x42b92c are the reviewed fixed-EBX fill core (LEA ECX,[EDI+EDI*2]; AND ECX,3; SUB EBX,ECX; JLE; rep stosb/stosd), which MSVC6 memset never emits; same reviewed inline fill exception as the GOLDTL m_alloc fill cores. Checked 2026-12-17 with rebrew binary asm show on the Gold image after the duplicate merge moved this Gold row onto the shared file."
@@ -1399501,6 +1399678,15 @@ evidence = "The German GildeGold.exe body at 0x0040ef90 equals Gold 0x0040ef90 o
 [source.definitions."src/Develop/Units/script/commands_d3.c".CreateEmitter.GOLDDETL]
 source_hash = "796f8d16d7eaa8fd5734ccd7b7b8cfb33419f5453b975deabbcacee1bc1306e2"
 evidence = "Shared definition with GOLDTL. Its GOLDDETL row measures EXACT/RELOC (rebrew test 2026-11-27), so the German native bytes carry the same instruction core the GOLDTL evidence describes. GOLDTL evidence: Inference: very likely original inline assembly in native GOLDTL parent fcn_0040fea0 at 0x40fea0, core at 0x40feb7. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes, with native operand homing shown in the saved instruction context. The same register-invariant family occurs across independent native contexts; the building-table literal-count spill/reload provides additional family evidence (Goal108). This scoped review checks the complete 26-byte core and rejects site+1. The warning/declaration edit preserves all non-CodeView sections and relocations in this target context. This is a likelihood inference, not proof from failed C searches or matching bytes. No macro name, authorship, whole-function exception, storage owner, raw-link placement or selected provider is established. Replay and hashes: .scratch/goal113-local-completion/assembly-evidence.json; prior family evidence: .scratch/goal108-assembly-provenance/."
+
+[source.definitions."src/Develop/Units/d3_sound/d3sound.c".d3sndw_Init.GOLD]
+source_hash = "3a83ccd6dbd7183188c0a68c9a4a22862f79865b250e7ff8b86c794dd76c9928"
+evidence = "Inference: very likely original inline assembly at the reviewed native GOLD core sites 0x417f2f, 0x417f81. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md. The later formatting change leaves the reviewed instruction block intact. Rehashed 2026-12-21 after a formatting-only change."
+
+[source.definitions."src/Develop/Units/d3_sound/d3sound.c".d3sndw_Init.GOLDDE]
+source_hash = "3a83ccd6dbd7183188c0a68c9a4a22862f79865b250e7ff8b86c794dd76c9928"
+evidence = "The German GildeGold.exe body at 0x00417ec0 equals Gold 0x00417ec0 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x417f2f, 0x417f81. The reviewed GOLD evidence for this definition applies. Rehashed 2026-12-21 after a formatting-only change."
+
 
 [source.files."src/crt_region/data_restore.c".SERVER]
 purpose = "Historical raw .data gap blob for the retired postlink experiment; excluded from the current server build."

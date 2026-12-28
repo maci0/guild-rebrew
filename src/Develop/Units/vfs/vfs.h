@@ -37,7 +37,7 @@ void vfs_ToSlashes(char* p);
 void vfs_exit(char verbose);
 
 #ifndef REBREW_SERVER
-void SetSoundControlValue(int stream, unsigned int value);
+void d3snd_LockSample(int stream, unsigned int value);
 char* StripPathAndExt(char* path);
 int ahm_LoadAlchemyData(void);
 char d3_CheckVfsHeaderFlag(char* name);

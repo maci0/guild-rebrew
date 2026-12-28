@@ -257,7 +257,7 @@
     {
       "id": "runtime-d3sndw-tables",
       "label": "Water sound slot tables",
-      "doc": "d3sndw_Init allocates three tables with one entry per sound slot: a sine table over one full turn (d3snd_ProbeSinTable), water ids (d3sndw_SlotWaterIds) and slot states (d3sndw_SlotStates). d3sndw_Shutdown frees them. d3snd_UpdateAmbientSources uses them to look for water in a circle around the camera and play its ambient sound.",
+      "doc": "d3sndw_Init allocates three tables with one entry per sound slot: a sine table over one full turn (d3snd_ProbeSinTable), water ids (d3sndw_SlotWaterIds) and slot states (d3sndw_SlotStates). d3sndw_Exit frees them. d3sndw_WaterUpdate uses them to look for water in a circle around the camera and play its ambient sound.",
       "machine": "runtime-d3sndw-tables"
     },
     {

@@ -226,7 +226,7 @@
     "machine": "runtime-emitter-mode-flags"
   },
   {
-    "functions": ["d3sndw_Shutdown"],
+    "functions": ["d3sndw_Exit"],
     "verdict": "part-of",
     "machine": "runtime-d3sndw-tables"
   },

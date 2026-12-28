@@ -58,7 +58,7 @@ stateDiagram-v2
 | 3 | Own dispose callback run | step |  | Effects and animation dropped | Every mesh object in the universe render list whose owner (+0x2e4) is this object is freed. The track animation is freed when has_track is set. |  | `d3_FreeMeshObject` `d3_FreeObjectAnimation` | `d3_DisposeObject:31` |
 | 4 | Effects and animation dropped | step |  | Removed from lists and aux slots | List removal needs in_list. Scene kind 8 clears matching aux slots on all objects matching visit mask 0xc0. Mask 0x1 of zusatz_flag cleans the object's own aux slots. The +0x1e8 block is freed. |  | `d3_UnregisterObject` `d3_EnumObjectsUniverse` `d3_CleanupObjectAuxSlots` `m_FreeTracked` | `d3_DisposeObject:40` |
 | 5 | Removed from lists and aux slots | step |  | Children and siblings disposed | Recursive calls for the child (has_child) and for the next sibling (has_free_sibling). |  | `d3_DisposeObject` | `d3_DisposeObject:53` |
-| 6 | Children and siblings disposed | step |  | Memory freed | The sound voice at +0x210 is stopped, draw data is released, the object is freed and the saved context is selected again after a foreign universe. | `switched = 0` | `d3snd_StopSourceVoiceSafe` `FreeObjectMemory` `m_FreeTracked` `d3_SelectSceneContext` | `d3_DisposeObject:59` |
+| 6 | Children and siblings disposed | step |  | Memory freed | The sound voice at +0x210 is stopped, draw data is released, the object is freed and the saved context is selected again after a foreign universe. | `switched = 0` | `d3snd_DisposalUpdate` `FreeObjectMemory` `m_FreeTracked` `d3_SelectSceneContext` | `d3_DisposeObject:59` |
 
 ## Events
 

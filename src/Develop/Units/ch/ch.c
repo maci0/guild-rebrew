@@ -5655,7 +5655,7 @@ extern int ch_FootstepVoicesThisFrame;
 /* Surface name pools referenced by the reference body. */
 
 char* sb_PrepareVoice(int, int);
-void d3snd_PlayObjectSound(char*, void*, unsigned char, float);
+void d3snd_PlayOnce(char*, void*, unsigned char, float);
 
 /* ADDRESS: GOLD 0x00408ab0 */
 /* ADDRESS: GOLDTL 0x004098e0 */
@@ -5714,7 +5714,7 @@ void ch_PlayFootstepSound(char* obj, int surface)
 			r = sb_PrepareVoice(d3snd_FootstepSampleBank, (int) ch_StepSampleName);
 		}
 		if (r != 0) {
-			d3snd_PlayObjectSound(r, *(void**) (e + 0x34), 0x28, 500.0f);
+			d3snd_PlayOnce(r, *(void**) (e + 0x34), 0x28, 500.0f);
 			ch_FootstepVoicesThisFrame++;
 		}
 	}
@@ -6595,7 +6595,7 @@ void ch_WalkOnPath58(char* obj)
 				r = (int) sb_PrepareVoice(d3snd_FootstepSampleBank, (int) ch_StepSampleName);
 			}
 			if (r != 0) {
-				d3snd_PlayObjectSound((char*) r, *(char**) (inst + 0x34), 0x28, 500.0f);
+				d3snd_PlayOnce((char*) r, *(char**) (inst + 0x34), 0x28, 500.0f);
 				ch_FootstepVoicesThisFrame++;
 			}
 		}

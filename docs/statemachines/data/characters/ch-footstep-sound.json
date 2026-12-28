@@ -184,7 +184,7 @@
       ],
       "calls": [
         "sb_PrepareVoice",
-        "d3snd_PlayObjectSound"
+        "d3snd_PlayOnce"
       ],
       "src": "ch_PlayFootstepSound:51",
       "doc": "A foot touches down where no floor surface is known, so the default step sample plays."
@@ -201,7 +201,7 @@
       ],
       "calls": [
         "sb_PrepareVoice",
-        "d3snd_PlayObjectSound"
+        "d3snd_PlayOnce"
       ],
       "src": "ch_PlayFootstepSound:28",
       "doc": "A foot touches down and the sample is chosen by the floor surface under the character."

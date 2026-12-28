@@ -80,7 +80,7 @@ stateDiagram-v2
 | Particle emitter mode bits |  | normal | Four script commands write the mode bits of an emitter object: a 5 bit texture mode, two unnamed flags, the is-trigger bit and the trigger-once bit, plus a scale. | [Particle emitter mode bits (script commands)](runtime-emitter-mode-flags.md) |
 | Sound sample bank compile |  | normal | sbs_Compile turns the loaded sample bank description into one memory block that the sound code plays from. | [Sound sample bank compile](runtime-sbs-compile.md) |
 | Text bank slot |  | normal | txt_TextBanks holds 128 slots of 0x74 bytes, one per compiled text file (.res): the bank name, the first and last text id at +0x60 and +0x64 and the string buffer at +0x68. | [Text bank slot](runtime-txt-text-bank-slot.md) |
-| Water sound slot tables |  | normal | d3sndw_Init allocates three tables with one entry per sound slot: a sine table over one full turn (d3snd_ProbeSinTable), water ids (d3sndw_SlotWaterIds) and slot states (d3sndw_SlotStates). d3sndw_Shutdown frees them. d3snd_UpdateAmbientSources uses them to look for water in a circle around the camera and play its ambient sound. | [Water sound slot tables](runtime-d3sndw-tables.md) |
+| Water sound slot tables |  | normal | d3sndw_Init allocates three tables with one entry per sound slot: a sine table over one full turn (d3snd_ProbeSinTable), water ids (d3sndw_SlotWaterIds) and slot states (d3sndw_SlotStates). d3sndw_Exit frees them. d3sndw_WaterUpdate uses them to look for water in a circle around the camera and play its ambient sound. | [Water sound slot tables](runtime-d3sndw-tables.md) |
 | Workshop production share update |  | normal | hp_UpdateProdSetting keeps a building's production plan valid. A plan holds up to seven goods, each with a share in percent. | [Workshop production share update](runtime-hp-prod-share-normalize.md) |
 
 ## Transitions
@@ -152,7 +152,7 @@ stateDiagram-v2
 | `SetEmitterFlags` | C source | EXACT | GOLDTL `0x004104e0` | [`commands_d3.c`](../../../../src/Develop/Units/script/commands_d3.c) |
 | `sbs_Compile` | native disassembly | EXACT | GOLDTL `0x004248a0` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
 | `txt_loadTextFile` | C source | EXACT | GOLDTL `0x0042d880` | [`text.c`](../../../../src/Develop/Units/text/text.c) |
-| `d3sndw_Init` | C source | EXACT | GOLDTL `0x00419480` | [`d3snd.c`](../../../../src/Develop/Units/d3_tools/d3snd.c) |
+| `d3sndw_Init` | C source | EXACT | GOLDTL `0x00419480` | [`d3sound.c`](../../../../src/Develop/Units/d3_sound/d3sound.c) |
 | `hp_UpdateProdSetting` | C source | EXACT | GOLDTL `0x005b1980` | [`hp.c`](../../../../src/Develop/DieGildeAddOn/windows/hp.c) |
 
 ## Sub-machines
@@ -169,7 +169,7 @@ stateDiagram-v2
 - [Particle emitter mode bits (script commands)](runtime-emitter-mode-flags.md): Four script commands write the mode bits of an emitter object: a 5 bit texture mode, two unnamed flags, the is-trigger bit and the trigger-once bit, plus a scale. Each command first checks that its handle is a live allocator block and logs a script error otherwise. The files sit under Units/m_alloc by address, they are script command handlers.
 - [Sound sample bank compile](runtime-sbs-compile.md): sbs_Compile turns the loaded sample bank description into one memory block that the sound code plays from. It drops the previous bank, measures all sample files, allocates the block, writes a directory with one entry per single sample and per sample set and loads every sample file into the block. The file sits under Units/m_alloc by address, it is sound code.
 - [Text bank slot](runtime-txt-text-bank-slot.md): txt_TextBanks holds 128 slots of 0x74 bytes, one per compiled text file (.res): the bank name, the first and last text id at +0x60 and +0x64 and the string buffer at +0x68. Loading a bank fills its text ids in txt_TextRecords, txt_EntryVariantKinds and txt_TextEntries. History banks are released at engine start and reloaded on demand by name; all banks are freed at shutdown.
-- [Water sound slot tables](runtime-d3sndw-tables.md): d3sndw_Init allocates three tables with one entry per sound slot: a sine table over one full turn (d3snd_ProbeSinTable), water ids (d3sndw_SlotWaterIds) and slot states (d3sndw_SlotStates). d3sndw_Shutdown frees them. d3snd_UpdateAmbientSources uses them to look for water in a circle around the camera and play its ambient sound. The files sit under Units/m_alloc by address.
+- [Water sound slot tables](runtime-d3sndw-tables.md): d3sndw_Init allocates three tables with one entry per sound slot: a sine table over one full turn (d3snd_ProbeSinTable), water ids (d3sndw_SlotWaterIds) and slot states (d3sndw_SlotStates). d3sndw_Exit frees them. d3sndw_WaterUpdate uses them to look for water in a circle around the camera and play its ambient sound. The files sit under Units/m_alloc by address.
 - [Workshop production share update](runtime-hp-prod-share-normalize.md): hp_UpdateProdSetting keeps a building's production plan valid. A plan holds up to seven goods, each with a share in percent. The function adds missing goods the building can make, then shifts the shares one percent at a time until they add up to 100. The file sits under Units/m_alloc by address but is production planning code.
 
 ## Notes

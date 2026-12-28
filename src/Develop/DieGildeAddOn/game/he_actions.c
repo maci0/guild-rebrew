@@ -3906,7 +3906,7 @@ typedef struct {
 	unsigned char a; /* +0x03 */
 } EFFECT_COLOR;      /* SIZE 0x4 */
 
-void d3snd_PlayObjectSound(int, char*, int, float);
+void d3snd_PlayOnce(int, char*, int, float);
 void d3_CreateSmokeEmitter(
 	int attached_scene_object,
 	float* emitter_position,
@@ -4221,7 +4221,7 @@ void he_RunSabotage(HE_ACTION_RECORD* action)
 			if ((((unsigned char*) &(action)->f_c0)[2]) == 0 && d3_CurrentContextIndex == 0) {
 				voice = (int) sb_PrepareVoice(0, "Explosion");
 				if (voice != 0) {
-					d3snd_PlayObjectSound(voice, building->scene_object.p, 0x6b, 12200.0f);
+					d3snd_PlayOnce(voice, building->scene_object.p, 0x6b, 12200.0f);
 				}
 				scale = 3.0f;
 			}
@@ -11049,9 +11049,9 @@ void he_StartHausbrand(char* obj)
 
 int gm_CalcWorkMinutesBetween(int*, int*);
 int evt_FindScriptByName(char*);
-void d3snd_StopSourceVoiceSafe(int);
-int d3snd_AttachSoundSource(int, int, int, float);
-void d3snd_PlaySource(int, int, int, int);
+void d3snd_DisposalUpdate(int);
+int d3snd_AttachSoundH(int, int, int, float);
+void d3snd_Play(int, int, int, int);
 char* evt_LoadGfxScript(char*);
 char* gm_FindNearestBuildingByKind(char*, int);
 void cm_RequestChangePlayerHe(int, int, int);
@@ -11103,14 +11103,14 @@ void he_RunEvtBrand(char* action)
 					if (action[0xb4] == 1) {
 						r = sb_PrepareVoice(0, "Brand_l");
 						if (r != 0 &&
-							(r = (char*) d3snd_AttachSoundSource((int) r, e->scene_object.s32, 0x6b, 2200.0f)) != 0) {
-							d3snd_PlaySource((int) r, 0, 0, 0);
+							(r = (char*) d3snd_AttachSoundH((int) r, e->scene_object.s32, 0x6b, 2200.0f)) != 0) {
+							d3snd_Play((int) r, 0, 0, 0);
 						}
 					}
 					else if (action[0xb4] == 0) {
 						r = sb_PrepareVoice(0, "Stichflamme_s");
 						if (r != 0) {
-							d3snd_PlayObjectSound((int) r, (char*) e->scene_object.s32, 0x6b, 2200.0f);
+							d3snd_PlayOnce((int) r, (char*) e->scene_object.s32, 0x6b, 2200.0f);
 						}
 						if (e->slot_index.u16 == gm_LocalPlayerSlot) {
 							d3snd_QueueSound(-8, 0, "Brand_Betroffen", 0, 100);
@@ -11317,7 +11317,7 @@ void he_RunEvtBrand(char* action)
 			}
 		}
 		if (e != 0 && e->scene_object.s32 != 0 && (n = *(int*) (e->scene_object.s32 + HAUSBRAND_VOICE_FIELD)) != 0) {
-			d3snd_StopSourceVoiceSafe(n);
+			d3snd_DisposalUpdate(n);
 		}
 		he_FreeAction((void*) action);
 		break;

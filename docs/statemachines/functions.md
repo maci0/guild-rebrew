@@ -1876,8 +1876,6 @@ Game functions cited as the source of a machine.
 | `d3_UpdateSmokeParticles` | [Effects and battle objects](machines/engine3d/map-engine3d-effects.md) | source | EXACT |
 | `d3_UpdateSmokeParticles` | [Smoke puff activity window](machines/engine3d/d3-smoke-particle-window.md) | source | EXACT |
 | `d3_UpdateSnowFlakes` | [Snow effect lifecycle](machines/engine3d/d3-snow-effect.md) | native | EXACT |
-| `d3_UpdateSoundSourcePan` | [Positional sound source voice](machines/engine3d/d3snd-positional-source-voice.md) | source | EXACT |
-| `d3_UpdateSoundSourceVolume` | [Positional sound source voice](machines/engine3d/d3snd-positional-source-voice.md) | source | EXACT |
 | `d3_UpdateSunRays` | [Sun rays fade in and out](machines/engine3d/d3-sun-rays-fade.md) | native | EXACT |
 | `d3_UpdateSunRays` | [Terrain, sky and light](machines/engine3d/map-engine3d-terrain.md) | native | EXACT |
 | `d3_UpdateTerrainSeasonTextures` | [Terrain textures by season](machines/engine3d/d3-terrain-season-textures.md) | source | EXACT |
@@ -1908,25 +1906,27 @@ Game functions cited as the source of a machine.
 | `d3sm_GetObjectSuperMap` | [Scene path supermap on demand](machines/engine3d/d3sm-scene-supermap.md) | source | EXACT |
 | `d3sm_GetSceneSuperMap` | [Scene path supermap on demand](machines/engine3d/d3sm-scene-supermap.md) | source | EXACT |
 | `d3sm_GetSceneSuperMap` | [Terrain, sky and light](machines/engine3d/map-engine3d-terrain.md) | source | EXACT |
-| `d3snd_AcquireAmbientVoice` | [Ambient voice slot choice](machines/engine3d/d3snd-ambient-voice-slot.md) | source | EXACT |
+| `d3snd_CalcPanning` | [Positional sound source voice](machines/engine3d/d3snd-positional-source-voice.md) | source | EXACT |
+| `d3snd_CalcVolume` | [Positional sound source voice](machines/engine3d/d3snd-positional-source-voice.md) | source | EXACT |
+| `d3snd_MotionUpdate` | [Positional sound source voice](machines/engine3d/d3snd-positional-source-voice.md) | source | EXACT |
+| `d3snd_MotionUpdate` | [Sounds in the 3D world](machines/engine3d/map-engine3d-sound.md) | source | EXACT |
 | `d3snd_PlayAmbientVoice` | [Interior ambient voice list](machines/engine3d/d3snd-interior-ambient-voices.md) | source | EXACT |
 | `d3snd_PlayAmbientVoice` | [Sounds in the 3D world](machines/engine3d/map-engine3d-sound.md) | source | EXACT |
 | `d3snd_StopAllAmbientVoices` | [Interior ambient voice list](machines/engine3d/d3snd-interior-ambient-voices.md) | source | EXACT |
-| `d3snd_UpdateAmbientSources` | [3D engine overview](machines/engine3d/engine3d-overview.md) | native | EXACT |
-| `d3snd_UpdateAmbientSources` | [Ambient water sound sources](machines/engine3d/d3snd-ambient-water-sources.md) | native | EXACT |
-| `d3snd_UpdateAmbientSources` | [Sounds in the 3D world](machines/engine3d/map-engine3d-sound.md) | native | EXACT |
-| `d3snd_UpdateAmbientSources` | [Water probe direction state](machines/engine3d/d3snd-water-probe-slot.md) | native | EXACT |
-| `d3snd_UpdateAmbientSources` | [Water splash one-shot timer](machines/engine3d/d3snd-water-splash-timer.md) | native | EXACT |
 | `d3snd_UpdateRainSoundTier` | [Rain sound intensity tiers](machines/engine3d/d3snd-rain-sound-tier.md) | source | EXACT |
 | `d3snd_UpdateRainSoundTier` | [Sounds in the 3D world](machines/engine3d/map-engine3d-sound.md) | source | EXACT |
 | `d3snd_UpdateRainSoundTier` | [Wind gust timer](machines/engine3d/d3snd-wind-gust-timer.md) | source | EXACT |
-| `d3snd_UpdateSoundSources` | [Positional sound source voice](machines/engine3d/d3snd-positional-source-voice.md) | source | EXACT |
-| `d3snd_UpdateSoundSources` | [Sounds in the 3D world](machines/engine3d/map-engine3d-sound.md) | source | EXACT |
 | `d3snd_UpdateVoiceQueue` | [Queued voice playback](machines/engine3d/d3snd-voice-queue.md) | source | EXACT |
 | `d3snd_UpdateVoiceQueue` | [Sounds in the 3D world](machines/engine3d/map-engine3d-sound.md) | source | EXACT |
+| `d3sndw_Exit` | [Water sound slot tables](machines/runtime/runtime-d3sndw-tables.md) | source | EXACT |
+| `d3sndw_GetHandleForWaterSound` | [Ambient voice slot choice](machines/engine3d/d3snd-ambient-voice-slot.md) | source | EXACT |
 | `d3sndw_Init` | [Runtime services overview](machines/runtime/runtime-overview.md) | source | EXACT |
 | `d3sndw_Init` | [Water sound slot tables](machines/runtime/runtime-d3sndw-tables.md) | source | EXACT |
-| `d3sndw_Shutdown` | [Water sound slot tables](machines/runtime/runtime-d3sndw-tables.md) | source | EXACT |
+| `d3sndw_WaterUpdate` | [3D engine overview](machines/engine3d/engine3d-overview.md) | native | EXACT |
+| `d3sndw_WaterUpdate` | [Ambient water sound sources](machines/engine3d/d3snd-ambient-water-sources.md) | native | EXACT |
+| `d3sndw_WaterUpdate` | [Sounds in the 3D world](machines/engine3d/map-engine3d-sound.md) | native | EXACT |
+| `d3sndw_WaterUpdate` | [Water probe direction state](machines/engine3d/d3snd-water-probe-slot.md) | native | EXACT |
+| `d3sndw_WaterUpdate` | [Water splash one-shot timer](machines/engine3d/d3snd-water-splash-timer.md) | native | EXACT |
 | `dd_BeginLines` | [2D line batch](machines/runtime/runtime-dd-line-batch.md) | source | EXACT |
 | `dd_BeginLines` | [All systems of the game](machines/app/game-systems.md) | source | EXACT |
 | `dd_BeginLines` | [Runtime services overview](machines/runtime/runtime-overview.md) | source | EXACT |

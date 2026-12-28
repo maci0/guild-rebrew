@@ -2510,67 +2510,67 @@
   {
     "va": 4286960,
     "size": 29,
-    "name": "fcn.004169f0"
+    "name": "d3snd_Exit"
   },
   {
     "va": 4286992,
     "size": 150,
-    "name": "fcn.00416a10"
+    "name": "d3snd_AttachSoundH"
   },
   {
     "va": 4287152,
     "size": 79,
-    "name": "fcn.00416ab0"
+    "name": "d3snd_DestroySample"
   },
   {
     "va": 4287232,
     "size": 64,
-    "name": "fcn.00416b00"
+    "name": "d3snd_GetFreeSampleHandle"
   },
   {
     "va": 4287296,
     "size": 328,
-    "name": "fcn.00416b40"
+    "name": "d3snd_MotionUpdate"
   },
   {
     "va": 4287632,
     "size": 54,
-    "name": "fcn.00416c90"
+    "name": "d3snd_DestroyAll"
   },
   {
     "va": 4287696,
     "size": 18,
-    "name": "fcn.00416cd0"
+    "name": "d3snd_DisposalUpdate"
   },
   {
     "va": 4287728,
     "size": 281,
-    "name": "fcn.00416cf0"
+    "name": "d3snd_CalcPanning"
   },
   {
     "va": 4288016,
     "size": 480,
-    "name": "fcn.00416e10"
+    "name": "d3snd_CalcVolume"
   },
   {
     "va": 4288496,
     "size": 192,
-    "name": "fcn.00416ff0"
+    "name": "d3snd_Play"
   },
   {
     "va": 4288688,
     "size": 25,
-    "name": "fcn.004170b0"
+    "name": "d3snd_Stop"
   },
   {
     "va": 4288720,
     "size": 48,
-    "name": "fcn.004170d0"
+    "name": "d3snd_LockSample"
   },
   {
     "va": 4288768,
     "size": 12,
-    "name": "fcn.00417100"
+    "name": "d3snd_SetSampleBasevolume"
   },
   {
     "va": 4288784,
@@ -2580,7 +2580,7 @@
   {
     "va": 4288816,
     "size": 144,
-    "name": "fcn.00417130"
+    "name": "d3snd_PlayOnce"
   },
   {
     "va": 4288960,
@@ -2590,17 +2590,17 @@
   {
     "va": 4289328,
     "size": 76,
-    "name": "fcn.00417330"
+    "name": "d3sndw_Exit"
   },
   {
     "va": 4289408,
     "size": 848,
-    "name": "fcn.00417380"
+    "name": "d3sndw_GetHandleForWaterSound"
   },
   {
     "va": 4290256,
     "size": 2320,
-    "name": "fcn.004176d0"
+    "name": "d3sndw_WaterUpdate"
   },
   {
     "va": 4292576,

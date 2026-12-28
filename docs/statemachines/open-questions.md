@@ -3375,7 +3375,7 @@ instruction, and edition differences.
 ### [Ambient voice slot choice](machines/engine3d/d3snd-ambient-voice-slot.md)
 
 - Slot records: GoldTL 0x6b5d20 (A) and 0x6b5d74 (B), Gold 0x631148 and 0x63119c, GOLDDETL 0x65f040 and 0x65f094. The first 0x32 bytes hold the sample name, the voice pointer sits at +0x34.
-- The B branch reached from hint -1 is a separate copy in the C text (d3snd_AcquireAmbientVoice:54-73) with the same behaviour as the hint 0 branch.
+- The B branch reached from hint -1 is a separate copy in the C text (d3sndw_GetHandleForWaterSound:54-73) with the same behaviour as the hint 0 branch.
 
 ### [Ambient water sound sources](machines/engine3d/d3snd-ambient-water-sources.md)
 
@@ -3921,10 +3921,10 @@ instruction, and edition differences.
 
 - Volume: distance is scaled by 0.0254. Inside the range the result is the mean of a linear and a quadratic falloff of source->volume, otherwise 0.
 - Pan = sin(angle between camera forward and direction to the object) * 63.5 + 63.
-- Leaving the scene also sets bit 8 in the voice field +0x14 (d3snd_UpdateSoundSources:17). The replay path clears the same bit.
-- The keep flag blocks the idle release in d3snd_UpdateSoundSources:30. In the transition list the guard is simplified: a kept voice stays in the sounding state.
-- The else branch at d3snd_UpdateSoundSources:34 (idle above 500 with playbackControl 0) can only be reached if the idle counter survives the reset in d3_UpdateSoundSourceVolume:31. That was not shown to happen.
-- d3_UpdateSoundSourceVolume: GOLD 0x00417b10, GOLDDE 0x00417b10, GOLDTL 0x004190d0 and GOLDDETL 0x00416e10.
+- Leaving the scene also sets bit 8 in the voice field +0x14 (d3snd_MotionUpdate:17). The replay path clears the same bit.
+- The keep flag blocks the idle release in d3snd_MotionUpdate:30. In the transition list the guard is simplified: a kept voice stays in the sounding state.
+- The else branch at d3snd_MotionUpdate:34 (idle above 500 with playbackControl 0) can only be reached if the idle counter survives the reset in d3snd_CalcVolume:31. That was not shown to happen.
+- d3snd_CalcVolume: GOLD 0x00417b10, GOLDDE 0x00417b10, GOLDTL 0x004190d0 and GOLDDETL 0x00416e10.
 - The object scene pointer is read at object+0x20c (Gold: +0x208).
 
 ### [Pot grenade slot fuse and explosion](machines/engine3d/d3-mine-explosion.md)
@@ -6056,7 +6056,7 @@ instruction, and edition differences.
 
 ### [Water sound slot tables](machines/runtime/runtime-d3sndw-tables.md)
 
-- d3sndw_Shutdown does not reset d3sndw_SlotCount.
+- d3sndw_Exit does not reset d3sndw_SlotCount.
 - The cleanup after a failed state table allocation writes d3sndw_SlotWaterIds = 0 twice and d3snd_ProbeSinTable = 0 once (d3sndw_Init:102 to d3sndw_Init:105), as in the binary.
 
 ### [Workshop production share update](machines/runtime/runtime-hp-prod-share-normalize.md)

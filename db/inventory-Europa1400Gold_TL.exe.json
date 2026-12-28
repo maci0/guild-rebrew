@@ -7507,7 +7507,7 @@
   {
     "va": 4295776,
     "size": 29,
-    "name": "fcn.00418c60",
+    "name": "d3snd_Exit",
     "extent_history": [
       {
         "old_size": 29,
@@ -7528,7 +7528,7 @@
   {
     "va": 4295808,
     "size": 150,
-    "name": "fcn.00418c80",
+    "name": "d3snd_AttachSoundH",
     "extent_history": [
       {
         "old_size": 150,
@@ -7563,7 +7563,7 @@
   {
     "va": 4296048,
     "size": 79,
-    "name": "fcn.00418d70",
+    "name": "d3snd_DestroySample",
     "extent_history": [
       {
         "old_size": 79,
@@ -7584,7 +7584,7 @@
   {
     "va": 4296128,
     "size": 63,
-    "name": "fcn.00418dc0",
+    "name": "d3snd_GetFreeSampleHandle",
     "extent_history": [
       {
         "old_size": 64,
@@ -7598,7 +7598,7 @@
   {
     "va": 4296192,
     "size": 328,
-    "name": "fcn.00418e00",
+    "name": "d3snd_MotionUpdate",
     "extent_history": [
       {
         "old_size": 328,
@@ -7619,7 +7619,7 @@
   {
     "va": 4296528,
     "size": 54,
-    "name": "fcn.00418f50",
+    "name": "d3snd_DestroyAll",
     "extent_history": [
       {
         "old_size": 54,
@@ -7640,7 +7640,7 @@
   {
     "va": 4296592,
     "size": 18,
-    "name": "fcn.00418f90",
+    "name": "d3snd_DisposalUpdate",
     "extent_history": [
       {
         "old_size": 18,
@@ -7661,7 +7661,7 @@
   {
     "va": 4296624,
     "size": 281,
-    "name": "fcn.00418fb0",
+    "name": "d3snd_CalcPanning",
     "extent_history": [
       {
         "old_size": 281,
@@ -7682,7 +7682,7 @@
   {
     "va": 4296912,
     "size": 466,
-    "name": "fcn.004190d0",
+    "name": "d3snd_CalcVolume",
     "extent_history": [
       {
         "old_size": 480,
@@ -7696,12 +7696,12 @@
   {
     "va": 4297392,
     "size": 192,
-    "name": "fcn.004192b0"
+    "name": "d3snd_Play"
   },
   {
     "va": 4297584,
     "size": 25,
-    "name": "fcn.00419370",
+    "name": "d3snd_Stop",
     "extent_history": [
       {
         "old_size": 25,
@@ -7722,7 +7722,7 @@
   {
     "va": 4297616,
     "size": 44,
-    "name": "fcn.00419390",
+    "name": "d3snd_LockSample",
     "extent_history": [
       {
         "old_size": 48,
@@ -7736,7 +7736,7 @@
   {
     "va": 4297664,
     "size": 12,
-    "name": "fcn.004193c0",
+    "name": "d3snd_SetSampleBasevolume",
     "extent_history": [
       {
         "old_size": 12,
@@ -7778,7 +7778,7 @@
   {
     "va": 4297712,
     "size": 132,
-    "name": "fcn.004193f0",
+    "name": "d3snd_PlayOnce",
     "extent_history": [
       {
         "old_size": 144,
@@ -7806,7 +7806,7 @@
   {
     "va": 4298224,
     "size": 76,
-    "name": "fcn.004195f0",
+    "name": "d3sndw_Exit",
     "extent_history": [
       {
         "old_size": 76,
@@ -7827,7 +7827,7 @@
   {
     "va": 4298304,
     "size": 845,
-    "name": "fcn.00419640",
+    "name": "d3sndw_GetHandleForWaterSound",
     "extent_history": [
       {
         "old_size": 848,
@@ -7855,7 +7855,7 @@
   {
     "va": 4299152,
     "size": 2307,
-    "name": "fcn.00419990",
+    "name": "d3sndw_WaterUpdate",
     "extent_history": [
       {
         "old_size": 2320,

@@ -97,7 +97,7 @@ void sb_StopVoice(int* voice, int fade);
 int _ftol(void);
 int ch_CountCharactersNear(int a, int b, char* buf, int d);
 void d3_TransformPoint(int a, int b, char* buf);
-void d3snd_SetSourceVolume(int a, int b);
+void d3snd_SetSampleBasevolume(int a, int b);
 unsigned short* gm_StartFilteredEntitySearch(int, ...);
 unsigned short gm_RandomMod(int);
 int sb_PreparePrioritizedVoice(int bank, char* sample_name, int priority);
@@ -109,7 +109,7 @@ double gm_RandomFloat01(void);
 float gm_CalcEntityFavor(unsigned int entity_id, unsigned int target_id, unsigned int flags);
 int gm_CollectBuildingStock(void*, void*, int);
 int gm_CollectStockEntries(void*, void*, int);
-void d3snd_PlaySource(int, int, int, int);
+void d3snd_Play(int, int, int, int);
 
 float d3snd_VoiceVolumeScale = 1.0f;
 /* Wind gust sample names: three 50-byte slots directly before the wind
@@ -1184,7 +1184,7 @@ void gm_UpdateAmbientAudio(void)
 			if (i >= 0x7f) {
 				i = 0x7f;
 			}
-			d3snd_SetSourceVolume(((int) snd_MarketAmbientVoice), i);
+			d3snd_SetSampleBasevolume(((int) snd_MarketAmbientVoice), i);
 		}
 	}
 	else {
@@ -2332,10 +2332,10 @@ void snd_PlayMarketAmbient(void)
 		h = *(int*) (gm_MarketEntity + 0x61);
 		if (h != 0) {
 			t = sb_PrepareVoice(0, "Athmo_Marktplatz_Mono_4Bit");
-			snd_MarketAmbientVoice = (void*) d3snd_AttachSoundSource((char*) t, (char*) h, 0x7f, 2200.0f);
+			snd_MarketAmbientVoice = (void*) d3snd_AttachSoundH((char*) t, (char*) h, 0x7f, 2200.0f);
 			if (snd_MarketAmbientVoice != 0) {
-				SetSoundControlValue((int) snd_MarketAmbientVoice, 1);
-				d3snd_PlaySource((int) snd_MarketAmbientVoice, 0, 0, 0);
+				d3snd_LockSample((int) snd_MarketAmbientVoice, 1);
+				d3snd_Play((int) snd_MarketAmbientVoice, 0, 0, 0);
 			}
 		}
 	}
@@ -2348,10 +2348,10 @@ void snd_PlayMarketAmbient(void)
 void snd_StopMarketAmbient(void)
 {
 	if (snd_MarketAmbientVoice != 0) {
-		SetSoundControlValue((int) snd_MarketAmbientVoice, 0);
+		d3snd_LockSample((int) snd_MarketAmbientVoice, 0);
 		/* The native call passes a second argument that the callee does not read. */
-		((void (*)(void*, int)) d3snd_StopObjectVoice)(snd_MarketAmbientVoice, 1);
-		d3snd_StopSourceVoice((SOUND_SOURCE*) snd_MarketAmbientVoice);
+		((void (*)(void*, int)) d3snd_Stop)(snd_MarketAmbientVoice, 1);
+		d3snd_DestroySample((SOUND_SOURCE*) snd_MarketAmbientVoice);
 		snd_MarketAmbientVoice = 0;
 	}
 }

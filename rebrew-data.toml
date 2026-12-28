@@ -1244,13 +1244,13 @@ built_va = "0x5e56e0"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x005f38a0"]
-file = "src/Develop/Units/d3_tools/d3snd.c"
+file = "src/Develop/Units/d3_sound/d3sound.c"
 name = "d3snd_SourceCount"
 kind = "GLOBAL"
 type = "int"
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:05:43+00:00"
 size = 4
 moved_from = "src/Develop/Units/d3/d3_initial_state.c"
 
@@ -25888,10 +25888,10 @@ measured_at = "2026-12-27T09:46:26+00:00"
 type = "char *"
 name = "d3sndw_SlotWaterIds"
 section = ".data"
-file = "src/Develop/Units/d3_tools/d3snd.c"
+file = "src/Develop/Units/d3_sound/d3sound.c"
 note = "Type conflict canonicalized: majority .c declaration 'char *' (2 of 3 .c files)."
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T08:31:02+00:00"
 size = 4
 moved_from = "src/Develop/Units/d3/d3sndw_Init.c"
 status = "EXACT"
@@ -25908,10 +25908,10 @@ measured_at = "2026-12-27T09:46:26+00:00"
 type = "char *"
 name = "d3sndw_SlotStates"
 section = ".data"
-file = "src/Develop/Units/d3_tools/d3snd.c"
+file = "src/Develop/Units/d3_sound/d3sound.c"
 note = "Type conflict canonicalized: majority .c declaration 'char *' (2 of 3 .c files)."
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T08:31:02+00:00"
 size = 4
 moved_from = "src/Develop/Units/d3/d3sndw_Init.c"
 status = "EXACT"
@@ -25928,10 +25928,10 @@ measured_at = "2026-12-27T09:46:26+00:00"
 type = "unsigned char"
 name = "d3snd_AmbientEnabled"
 section = ".bss"
-file = "src/Develop/Units/d3_tools/d3snd.c"
+file = "src/Develop/Units/d3_sound/d3sound.c"
 note = "Type conflict canonicalized: majority .c declaration 'unsigned char' (4 of 7 .c files)."
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T08:31:02+00:00"
 size = 1
 moved_from = "src/Develop/Units/d3/d3snd_UpdateAmbientSources.c"
 status = "EXACT"
@@ -32854,8 +32854,8 @@ type = "int"
 section = ".data"
 size = 4
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
+updated_at = "2026-12-28T08:31:02+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
 moved_from = "src/Develop/Units/d3/d3_initial_state.c"
 status = "EXACT"
 
@@ -35636,9 +35636,9 @@ name = "d3snd_SourceCount"
 type = "int"
 section = ".data"
 size = 4
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
+updated_by = "rename"
+updated_at = "2026-12-28T08:05:43+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
 moved_from = "src/Develop/Units/d3/d3_initial_state.c"
 
 ["GOLDDETL.0x00615a40"]
@@ -91811,19 +91811,21 @@ definition_hash = "06bc7fd0c1469a83dc4382e208282cac431c53acf77330cfadcc55dcded27
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x006311f0"]
 type = "int"
-name = "d3snd_AmbientLastUpdateTick"
+name = "d3sndw_LastSplash"
 size = 4
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "VERIFIED"
+updated_at = "2026-12-28T08:33:04+00:00"
+status = "EXACT"
 
 ["GOLD.0x006311f0".verification]
-status = "VERIFIED"
+status = "EXACT"
 writer = "verify"
-input_hash = "ec043e25467e84d3a7f1b00486e9b7ec7806f7c2829b3bef708d7a4228126f22"
+input_hash = "5cf037781e3a6e4664d04faf71173bd5b1eb3aa7b824436147dd218960ce80db"
 definition_hash = "7dbec0980bf330fb214307683e4a92f3d001146c9918d745a4c4858329ec75fb"
-measured_at = "2026-12-17T23:57:08+00:00"
+built_va = "0x6311f0"
+placement_method = "link-symbol"
+measured_at = "2026-12-28T08:33:04+00:00"
 ["GOLD.0x006311f4"]
 type = "int"
 name = "d3snd_AmbientLastScene"
@@ -116557,11 +116559,11 @@ placement_method = "identical-image"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x006b5dc8"]
 type = "int"
-name = "d3snd_AmbientLastUpdateTick"
+name = "d3sndw_LastSplash"
 size = 4
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T08:31:03+00:00"
 status = "EXACT"
 
 ["GOLDTL.0x006b5dc8".verification]
@@ -135288,11 +135290,11 @@ updated_at = "2026-12-04T15:20:32+00:00"
 
 ["GOLDDETL.0x0065f0e8"]
 type = "int"
-name = "d3snd_AmbientLastUpdateTick"
+name = "d3sndw_LastSplash"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:08:17+00:00"
 
 ["GOLDDETL.0x0065f0ec"]
 type = "int"
@@ -176331,9 +176333,9 @@ type = "int"
 size = 4
 section = ".data"
 kind = "GLOBAL"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
+updated_by = "rename"
+updated_at = "2026-12-28T08:05:43+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
 moved_from = "src/Develop/Units/d3/d3_initial_state.c"
 
 ["GOLDDE.0x005f3970"]
@@ -185334,12 +185336,12 @@ updated_by = "data"
 updated_at = "2026-12-22T13:02:14+00:00"
 
 ["GOLDDE.0x006311f0"]
-name = "d3snd_AmbientLastUpdateTick"
+name = "d3sndw_LastSplash"
 type = "int"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:08:17+00:00"
 
 ["GOLDDE.0x006311f4"]
 name = "d3snd_AmbientLastScene"
@@ -202854,13 +202856,13 @@ built_va = "0x677508"
 placement_method = "link-symbol"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x006776b8"]
-name = "d3snd_AmbientSampleNames"
+name = "d3sndw_WaterSounds"
 type = "char[6][25]"
 size = 150
 section = ".data"
-file = "src/Develop/Units/d3_tools/d3snd.c"
+file = "src/Develop/Units/d3_sound/d3sound.c"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T08:31:03+00:00"
 moved_from = "src/Develop/Units/d3/d3_initial_state.c"
 status = "EXACT"
 
@@ -214993,13 +214995,13 @@ updated_at = "2026-12-26T05:28:59+00:00"
 moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
 
 ["GOLDDETL.0x006225a8"]
-name = "d3snd_AmbientSampleNames"
+name = "d3sndw_WaterSounds"
 type = "char[6][25]"
 size = 150
 section = ".data"
-file = "src/Develop/Units/d3_tools/d3snd.c"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
+updated_by = "rename"
+updated_at = "2026-12-28T08:08:17+00:00"
 moved_from = "src/Develop/Units/d3/d3_initial_state.c"
 
 ["GOLDDETL.0x00623a28"]
@@ -221103,32 +221105,32 @@ updated_at = "2026-12-24T10:24:43+00:00"
 
 ["GOLD.0x005f38a4"]
 type = "float[6]"
-name = "d3snd_AmbientRanges"
+name = "d3sndw_WaterRanges"
 size = 24
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
+updated_by = "rename"
+updated_at = "2026-12-28T08:08:17+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
 moved_from = "src/Develop/Units/d3/d3_initial_state.c"
 
 ["GOLD.0x005f38bc"]
 type = "int[7]"
-name = "d3snd_AmbientVolumes"
+name = "d3sndw_WaterVolumes"
 size = 28
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
+updated_by = "rename"
+updated_at = "2026-12-28T08:08:17+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
 moved_from = "src/Develop/Units/d3/d3_initial_state.c"
 
 ["GOLD.0x005f38d8"]
 type = "char[6][25]"
-name = "d3snd_AmbientSampleNames"
+name = "d3sndw_WaterSounds"
 size = 150
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
+updated_by = "rename"
+updated_at = "2026-12-28T08:08:17+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
 moved_from = "src/Develop/Units/d3/d3_initial_state.c"
 
 ["GOLD.0x005f8434"]
@@ -222069,32 +222071,32 @@ updated_at = "2026-12-24T10:24:52+00:00"
 
 ["GOLDDE.0x005f38a4"]
 type = "float[6]"
-name = "d3snd_AmbientRanges"
+name = "d3sndw_WaterRanges"
 size = 24
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
+updated_by = "rename"
+updated_at = "2026-12-28T08:08:17+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
 moved_from = "src/Develop/Units/d3/d3_initial_state.c"
 
 ["GOLDDE.0x005f38bc"]
 type = "int[7]"
-name = "d3snd_AmbientVolumes"
+name = "d3sndw_WaterVolumes"
 size = 28
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
+updated_by = "rename"
+updated_at = "2026-12-28T08:08:17+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
 moved_from = "src/Develop/Units/d3/d3_initial_state.c"
 
 ["GOLDDE.0x005f38d8"]
 type = "char[6][25]"
-name = "d3snd_AmbientSampleNames"
+name = "d3sndw_WaterSounds"
 size = 150
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
-file = "src/Develop/Units/d3_tools/d3snd.c"
+updated_by = "rename"
+updated_at = "2026-12-28T08:08:17+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
 moved_from = "src/Develop/Units/d3/d3_initial_state.c"
 
 ["GOLDDE.0x005f8434"]
@@ -223510,12 +223512,12 @@ placement_method = "identical-image"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x00677684"]
 type = "float[6]"
-name = "d3snd_AmbientRanges"
+name = "d3sndw_WaterRanges"
 size = 24
 section = ".data"
-file = "src/Develop/Units/d3_tools/d3snd.c"
+file = "src/Develop/Units/d3_sound/d3sound.c"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T08:31:04+00:00"
 moved_from = "src/Develop/Units/d3/d3_initial_state.c"
 status = "EXACT"
 
@@ -223529,12 +223531,12 @@ placement_method = "link-symbol"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x0067769c"]
 type = "int[7]"
-name = "d3snd_AmbientVolumes"
+name = "d3sndw_WaterVolumes"
 size = 28
 section = ".data"
-file = "src/Develop/Units/d3_tools/d3snd.c"
+file = "src/Develop/Units/d3_sound/d3sound.c"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T08:31:04+00:00"
 moved_from = "src/Develop/Units/d3/d3_initial_state.c"
 status = "EXACT"
 
@@ -223780,22 +223782,22 @@ moved_from = "src/Develop/Units/d2.v1/d2_initial_state.c"
 
 ["GOLDDETL.0x00622574"]
 type = "float[6]"
-name = "d3snd_AmbientRanges"
+name = "d3sndw_WaterRanges"
 size = 24
 section = ".data"
-file = "src/Develop/Units/d3_tools/d3snd.c"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
+updated_by = "rename"
+updated_at = "2026-12-28T08:08:17+00:00"
 moved_from = "src/Develop/Units/d3/d3_initial_state.c"
 
 ["GOLDDETL.0x0062258c"]
 type = "int[7]"
-name = "d3snd_AmbientVolumes"
+name = "d3sndw_WaterVolumes"
 size = 28
 section = ".data"
-file = "src/Develop/Units/d3_tools/d3snd.c"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+file = "src/Develop/Units/d3_sound/d3sound.c"
+updated_by = "rename"
+updated_at = "2026-12-28T08:08:17+00:00"
 moved_from = "src/Develop/Units/d3/d3_initial_state.c"
 
 ["GOLDDETL.0x00618220"]

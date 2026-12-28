@@ -30,12 +30,12 @@
     "machine": "d3-selection-box-character-flag"
   },
   {
-    "functions": ["d3_UpdateSoundSourcePan"],
+    "functions": ["d3snd_CalcPanning"],
     "verdict": "part-of",
     "machine": "d3snd-positional-source-voice"
   },
   {
-    "functions": ["d3_UpdateSoundSourceVolume"],
+    "functions": ["d3snd_CalcVolume"],
     "verdict": "part-of",
     "machine": "d3snd-positional-source-voice"
   },
@@ -122,7 +122,7 @@
     "machine": "d3sm-mesh-draw-gate"
   },
   {
-    "functions": ["d3snd_AcquireAmbientVoice", "d3snd_UpdateAmbientSources"],
+    "functions": ["d3sndw_GetHandleForWaterSound", "d3sndw_WaterUpdate"],
     "verdict": "machine",
     "machine": "d3snd-ambient-water-sources"
   },
@@ -132,7 +132,7 @@
     "machine": "d3snd-rain-sound-tier"
   },
   {
-    "functions": ["d3snd_UpdateSoundSources"],
+    "functions": ["d3snd_MotionUpdate"],
     "verdict": "machine",
     "machine": "d3snd-positional-source-voice"
   },

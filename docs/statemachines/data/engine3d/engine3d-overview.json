@@ -34,7 +34,7 @@
       "basis": "source"
     },
     {
-      "function": "d3snd_UpdateAmbientSources",
+      "function": "d3sndw_WaterUpdate",
       "module": "GOLDTL",
       "va": "0x00419990",
       "status": "RELOC",

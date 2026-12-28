@@ -215,7 +215,7 @@ void d3_SetObjectPostCenter(char* o, int* v);
 
 /* Client-only callers; declared in server sources these move server code. */
 #ifndef REBREW_SERVER
-void d3snd_StopObjectVoice(char* sound_obj);
+void d3snd_Stop(char* sound_obj);
 #endif
 
 #ifndef REBREW_SERVER
@@ -625,7 +625,7 @@ void d3sm_BuildFromTerrain(int* text, int* fmt);
 void d3sm_Destroy(char* object);
 int d3sm_GetCellMaterial(int x, int y, int* img);
 int d3sm_GetSceneSuperMap(char* scene);
-unsigned int d3snd_AcquireAmbientVoice(int sampleIndex, int* cacheSlot);
+unsigned int d3sndw_GetHandleForWaterSound(int sampleIndex, int* cacheSlot);
 void d3snd_FreeObjectSoundBanks(void);
 void* d3snd_GetLastTrackedVoice(void);
 void* d3snd_GetObjectVoiceStatus(char* sound_obj);
@@ -635,8 +635,8 @@ extern float* d3snd_ProbeSinTable;
 void d3snd_SetVoiceFlag0x10(int* a, int b);
 extern int d3snd_SoundEnabled;
 void d3snd_StopAllAmbientVoices(void);
-void d3snd_StopAllObjectSounds(void);
-extern float d3snd_AmbientRanges[6];
+void d3snd_DestroyAll(void);
+extern float d3sndw_WaterRanges[6];
 extern char* d3sndw_SlotStates;
 extern char* d3sndw_SlotWaterIds;
 extern int dd_ComResult;
@@ -857,7 +857,7 @@ extern int d3_SceneFogFlags;
 extern int d3_SceneFogMode;
 extern const unsigned int d3_TextureFramePeriods[10];
 typedef float D3_RADIANS;
-extern int d3snd_AmbientVolumes[7];
+extern int d3sndw_WaterVolumes[7];
 extern unsigned char d3_SphereEnvMapActive;
 extern float d3_SummerAmbientColorPresets[7][4];
 extern float d3_TerrainTraceClearance;
@@ -896,7 +896,7 @@ extern int d3e_EventHandlerResolver;
 extern int d3snd_ActiveAmbientVoiceCount;
 extern int d3snd_ActiveAmbientVoices[];
 extern int d3snd_AmbientLastScene;
-extern int d3snd_AmbientLastUpdateTick;
+extern int d3sndw_LastSplash;
 extern int d3snd_AmbientVoiceSlotA;
 extern int d3snd_AmbientVoiceSlotB;
 extern float d3snd_AmbientVolumeScale;

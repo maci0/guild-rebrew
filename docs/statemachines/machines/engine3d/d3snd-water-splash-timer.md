@@ -10,7 +10,7 @@ Water ids of 4 and above are not looped. When such a water is found at a shore, 
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| fsm | 4 (Micro) | 2 | 3 | `d3snd_AmbientLastUpdateTick` |
+| fsm | 4 (Micro) | 2 | 3 | `d3sndw_LastSplash` |
 
 Reviewed: a second reader compared every transition with the code.
 
@@ -52,14 +52,14 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `elapsed` | input | int | 0 | 0.. | gm_GameTicks * 13 minus d3snd_AmbientLastUpdateTick. |
+| `elapsed` | input | int | 0 | 0.. | gm_GameTicks * 13 minus d3sndw_LastSplash. |
 | `played` | output | bool | 0 |  | A one-shot was started on the last shore hit. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3snd_UpdateAmbientSources` | native disassembly | EXACT | GOLDTL `0x00419990` | [`d3snd.c`](../../../../src/Develop/Units/d3_tools/d3snd.c) |
+| `d3sndw_WaterUpdate` | native disassembly | EXACT | GOLDTL `0x00419990` | [`d3sound.c`](../../../../src/Develop/Units/d3_sound/d3sound.c) |
 
 ## Notes
 

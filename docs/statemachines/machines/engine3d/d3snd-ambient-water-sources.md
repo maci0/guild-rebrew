@@ -49,14 +49,14 @@ stateDiagram-v2
 | 0 | any state | update | `!gate \|\| scene_changed` | Voices released | Ambience is off, there is no outdoor map, or the player changed scene: water sounds are cut and their voices given back. The new scene is remembered. | `voices = 0` | `sb_StopVoice` `d3snd_SetVoiceFlag0x10` | `0x00419bf9` |
 | 1 | any state | update | `on_floor` | Probe result | The camera is over the map, so water is searched around it. Camera height above ground (capped at 2000) scales all volumes down to zero. |  | `d3_SampleAverageTerrainHeight` `d3_GetFloorHeight` `d3_GetFloorWaterType` | `0x00419a55` |
 | 2 | Probe result | automatic | `found == 0` | No water in range | Nothing to hear: both voices are stopped. | `voices = 0` | `sb_StopVoice` | `0x0041a25c` |
-| 3 | Probe result | automatic | `found == 1` | One water source | The single source gets a voice with its volume and pan, and the voice in the other slot is stopped. | `voices = 1` | `d3snd_AcquireAmbientVoice` `sb_SetVoiceVolume` `sb_SetVoicePan` `d3snd_PlaySource` `sb_StopVoice` | `0x0041a170` |
-| 4 | Probe result | automatic |  | Two water sources | Each of the two sources gets one of the two voice slots. | `voices = 2` | `d3snd_AcquireAmbientVoice` `sb_SetVoiceVolume` `sb_SetVoicePan` `d3snd_PlaySource` | `0x0041a204` |
+| 3 | Probe result | automatic | `found == 1` | One water source | The single source gets a voice with its volume and pan, and the voice in the other slot is stopped. | `voices = 1` | `d3sndw_GetHandleForWaterSound` `sb_SetVoiceVolume` `sb_SetVoicePan` `d3snd_Play` `sb_StopVoice` | `0x0041a170` |
+| 4 | Probe result | automatic |  | Two water sources | Each of the two sources gets one of the two voice slots. | `voices = 2` | `d3sndw_GetHandleForWaterSound` `sb_SetVoiceVolume` `sb_SetVoicePan` `d3snd_Play` | `0x0041a204` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `update` | d3snd_UpdateAmbientSources() | Called regularly by the game loop. |
+| `update` | d3sndw_WaterUpdate() | Called regularly by the game loop. |
 
 ## Variables
 
@@ -72,11 +72,11 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3snd_UpdateAmbientSources` | native disassembly | EXACT | GOLDTL `0x00419990` | [`d3snd.c`](../../../../src/Develop/Units/d3_tools/d3snd.c) |
+| `d3sndw_WaterUpdate` | native disassembly | EXACT | GOLDTL `0x00419990` | [`d3sound.c`](../../../../src/Develop/Units/d3_sound/d3sound.c) |
 
 ## Sub-machines
 
-- [Ambient voice slot choice](d3snd-ambient-voice-slot.md): d3snd_AcquireAmbientVoice hands one of the two ambient voice slots (A and B) to a water sample. The caller's hint says which slot the previous source of the same update used, so two sources never share one. A slot is taken when it is idle (a new voice is prepared for the sample) or already plays the wanted sample.
+- [Ambient voice slot choice](d3snd-ambient-voice-slot.md): d3sndw_GetHandleForWaterSound hands one of the two ambient voice slots (A and B) to a water sample. The caller's hint says which slot the previous source of the same update used, so two sources never share one. A slot is taken when it is idle (a new voice is prepared for the sample) or already plays the wanted sample.
 - [Water probe direction state](d3snd-water-probe-slot.md): The water search looks in d3sndw_SlotCount directions around the camera and walks outward ring by ring. Each direction has a small state that tells whether its probe is still on the map and whether it has just crossed from land into water. Only a direction that has just reached water (state 2) can become a sound source.
 - [Water splash one-shot timer](d3snd-water-splash-timer.md): Water ids of 4 and above are not looped. When such a water is found at a shore, a single sound is played at most once per window: only if between 60 and 120 seconds (in the unit gm_GameTicks * 13) have passed since the last one. A longer gap only restarts the timer.
 

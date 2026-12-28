@@ -77,9 +77,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3snd_UpdateAmbientSources` | native disassembly | EXACT | GOLDTL `0x00419990` | [`d3snd.c`](../../../../src/Develop/Units/d3_tools/d3snd.c) |
+| `d3sndw_WaterUpdate` | native disassembly | EXACT | GOLDTL `0x00419990` | [`d3sound.c`](../../../../src/Develop/Units/d3_sound/d3sound.c) |
 | `d3snd_PlayAmbientVoice` | C source | EXACT | GOLDDETL `0x005009d0` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
-| `d3snd_UpdateSoundSources` | C source | EXACT | GOLDTL `0x00418e00` | [`d3snd.c`](../../../../src/Develop/Units/d3_tools/d3snd.c) |
+| `d3snd_MotionUpdate` | C source | EXACT | GOLDTL `0x00418e00` | [`d3sound.c`](../../../../src/Develop/Units/d3_sound/d3sound.c) |
 | `d3snd_UpdateVoiceQueue` | C source | EXACT | GOLDTL `0x004c0b40` | [`sound_control.c`](../../../../src/Develop/DieGildeAddOn/game/sound_control.c) |
 | `d3snd_UpdateRainSoundTier` | C source | EXACT | GOLDTL `0x004c0cd0` | [`sound_control.c`](../../../../src/Develop/DieGildeAddOn/game/sound_control.c) |
 

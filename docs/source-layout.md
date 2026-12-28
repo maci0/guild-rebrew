@@ -26,7 +26,7 @@ and `src/*.h` holds cross-cutting declaration headers.
 | `DieGildeAddOn/windows/` | 17 | In-game dialogs and UI windows (inferred folder) |
 | `DieGildeAddOn/world/` | 2 | World physics and weather (inferred folder) |
 | `DieGildeAddOnServer/` | 1 | Server entry and shared declarations |
-| `Units/` | 70 | Engine units: attested (`d2.v1/`, `d3/`, `d3_tools/`, `dd_vesa/`, `Error/`, `m_alloc/`, `Msx/`, `net/`, `vfs/`) and organized unit directories (`a_util/`, `bio/`, `bmp/`, `ch/`, `cmd/`, `config/`, `control/`, `d8_vesa/`, `evt/`, `movie/`, `path/`, `sb/`, `script/`, `sfx/`, `text/`, `timer/`, `trace/`, `util/`) |
+| `Units/` | 70 | Engine units: attested (`d2.v1/`, `d3/`, `d3_sound/`, `d3_tools/`, `dd_vesa/`, `Error/`, `m_alloc/`, `Msx/`, `net/`, `vfs/`) and organized unit directories (`a_util/`, `bio/`, `bmp/`, `ch/`, `cmd/`, `config/`, `control/`, `d8_vesa/`, `evt/`, `movie/`, `path/`, `sb/`, `script/`, `sfx/`, `text/`, `timer/`, `trace/`, `util/`) |
 
 Reconstructed filenames and private headers may be inferred even when the parent
 unit is attested. Native paths, diagnostics, counterparts and dependencies provide
@@ -47,6 +47,18 @@ and `tr_Character`. Gold T&L retains the `0x84`-byte stack record stride
 and character pointer checks. `Units/trace/trace.c` also holds the later
 context push/pop functions. The base `tr_ObjectHelper` validates mesh
 pointers. Gold's callback at `0x0042E3C0` returns success without those checks.
+
+Base `Units/d3_sound/d3sound.c` names the positional and water sound unit.
+The Gold run preserves `0x54`-byte source slots, the voice and object fields
+at `+0x34` and `+0x38`, and their use in motion updates and cleanup.
+`d3sndw_WaterUpdate` retains the paired water voice slots and splash timer.
+Keep the renderer-specific object link offsets and the Gold voice-status helper
+in this unit.
+
+The old `d3sndw_LastSplash` catalog range covers two words. The first is the
+splash tick used in elapsed-time comparisons. The second holds the previous
+scene and keeps a separate definition in Gold. The water sample-name table
+uses six 25-byte entries. Preserve the Gold padding and slot extents.
 
 ## Placement evidence
 

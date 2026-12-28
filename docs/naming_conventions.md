@@ -35,7 +35,7 @@ Prefix witnesses in the current source tree:
 | `hst_` | `src/Develop/DieGildeAddOn/game/hst_text.c`, diagnostic naming `hst_ParseText_Fake_1st_Pass` (`hst_ParseCommandline_1st_Pass`) |
 | `msx_` | `src/Develop/Units/Msx/msx.c`, assertion path `D:\develop\units\Msx\msx.c`; attests the unit, not a function spelling |
 | `sbs_` | `sbs:CreateSB` witness for `sbs_CreateSB`; definition in `src/Develop/Units/sb/sb.c` |
-| `d3snd_` | `src/Develop/Units/d3_tools/d3snd.c`, allocation tags `d3snd_Init` and `d3sndw_Init` |
+| `d3snd_`, `d3sndw_` | Base `Units/d3_sound/d3sound.c` and Gold allocation tags `d3snd_Init` and `d3sndw_Init` |
 | `tr_` | Base `Units/tracker/tracker.c`; Gold retains the trace buffer lifecycle, record stride and validation checks |
 | `d3q_` | German base v1.01 `gilde.dbg` names all eleven routines in `Units/d3/d3_quad.c`. Gold retains their order and call relationships. |
 | `pf_` | Base `Units/pathfind/pathfind.c` names `pf_FindPath`, `pf_DoFindPath`, `pf_EvalFlds` and `pf_InvertPath`. Gold retains their call relationships and adds a separate forward search. |

@@ -4,7 +4,7 @@ Generated. Do not edit.
 
 [Atlas](../../README.md) · [Coverage](../../coverage.md)
 
-160 machines, 636 states, 1361 transitions. 946 of 951 functions ruled on.
+160 machines, 636 states, 1361 transitions. 944 of 949 functions ruled on.
 
 ## Hierarchy
 
@@ -175,7 +175,7 @@ Generated. Do not edit.
 | --- | --- | ---: | ---: | ---: | --- | --- |
 | [3D engine initialized flag](d3-engine-init.md) | lifecycle | 3 | 2 | 4 | native | d3_Init brings up the 3D engine once the device exists and sets d3_Initialized; d3_Close clears it. Rendering and scene update entry points test it before any work. |
 | [3D engine overview](engine3d-overview.md) | dispatcher | 1 | 9 | 16 | native | The 3D engine as the game uses it: frame rendering, scene objects, terrain and sky, effects, camera, sound positions, loading and the display device. |
-| [Ambient voice slot choice](d3snd-ambient-voice-slot.md) | dispatcher | 3 | 8 | 18 | source | d3snd_AcquireAmbientVoice hands one of the two ambient voice slots (A and B) to a water sample. The caller's hint says which slot the previous source of the same update used, so two sources never share one. A slot is taken when it is idle (a new voice is prepared for the sample) or already plays the wanted sample. |
+| [Ambient voice slot choice](d3snd-ambient-voice-slot.md) | dispatcher | 3 | 8 | 18 | source | d3sndw_GetHandleForWaterSound hands one of the two ambient voice slots (A and B) to a water sample. The caller's hint says which slot the previous source of the same update used, so two sources never share one. A slot is taken when it is idle (a new voice is prepared for the sample) or already plays the wanted sample. |
 | [Ambient water sound sources](d3snd-ambient-water-sources.md) | fsm | 2 | 5 | 5 | native | Finds water near the camera and plays up to two looping water sounds. The camera cell and rings of probe points around the camera (radius growing by 39.37 units per ring) are tested for water cells. Each kind of water (ids 1 to 3) has a sample, a base volume and a hearing range. Up to two different sources get a voice with volume by distance and camera height and pan by direction. |
 | [Animation cache](d3-anim-cache.md) | lifecycle | 3 | 5 | 11 | source | Life of one loaded .baf animation in the global animation list. Attaching it to an object slot adds a reference and stamps the use tick. When the last reference goes, d3_ReleaseAnim keeps the animation cached as long as all unreferenced animations fit d3_AnimCacheBudget; otherwise d3_ReleaseUnusedAnimations frees the least recently used ones, and if that cannot make room the animation itself is unlinked and freed. Scene reset and shutdown free every animation. |
 | [Animation slot blend weight fade](d3-anim-slot-weight-fade.md) | fsm | 4 | 2 | 4 | native | Linear fade of the slot blend weight at slot+0x40 from slot+0x44 to slot+0x48 between the ticks at slot+0x34 and slot+0x38. When the end tick is reached the weight snaps to the target and both ticks are cleared. A target of exactly 0 stops the slot. |

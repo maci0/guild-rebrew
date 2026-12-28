@@ -4,7 +4,7 @@ Generated. Do not edit.
 
 [Atlas](../../README.md) · [Coverage](../../coverage.md)
 
-43 machines, 198 states, 580 transitions. 726 of 726 functions ruled on.
+43 machines, 198 states, 580 transitions. 728 of 728 functions ruled on.
 
 ## Hierarchy
 
@@ -97,5 +97,5 @@ Generated. Do not edit.
 | [Tracked heap block lifecycle](runtime-m-alloc-block-lifecycle.md) | lifecycle | 4 | 3 | 11 | source | Life of one heap block from m_alloc to m_FreeTracked. A block is tracked when a 16 byte slot holds its pointer, tag, size and group node. The call also maintains the global byte and block counters, their peaks and the per group statistics. |
 | [Unhandled exception crash dump](runtime-err-crash-dump.md) | sequence | 4 | 14 | 21 | source | Top level exception filter of the client. It loads the encrypted .dbg symbol file that sits next to the executable, appends an entry to __crashdump.log with date, exception name and a symbolized stack walk, calls the crash callback and then chains to the default filter. Each resource that fails to open skips the remaining dump steps. |
 | [Virtual file system lifecycle](runtime-vfs-lifecycle.md) | lifecycle | 3 | 3 | 6 | source | vfs_init scans the game data folder and its archives into a directory tree, so that game code can open files by a path relative to that root. vfs_exit frees the tree, reports and closes streams still open and releases the entry pool. |
-| [Water sound slot tables](runtime-d3sndw-tables.md) | lifecycle | 2 | 2 | 10 | source | d3sndw_Init allocates three tables with one entry per sound slot: a sine table over one full turn (d3snd_ProbeSinTable), water ids (d3sndw_SlotWaterIds) and slot states (d3sndw_SlotStates). d3sndw_Shutdown frees them. d3snd_UpdateAmbientSources uses them to look for water in a circle around the camera and play its ambient sound. The files sit under Units/m_alloc by address. |
+| [Water sound slot tables](runtime-d3sndw-tables.md) | lifecycle | 2 | 2 | 10 | source | d3sndw_Init allocates three tables with one entry per sound slot: a sine table over one full turn (d3snd_ProbeSinTable), water ids (d3sndw_SlotWaterIds) and slot states (d3sndw_SlotStates). d3sndw_Exit frees them. d3sndw_WaterUpdate uses them to look for water in a circle around the camera and play its ambient sound. The files sit under Units/m_alloc by address. |
 | [Workshop production share update](runtime-hp-prod-share-normalize.md) | sequence | 2 | 4 | 8 | source | hp_UpdateProdSetting keeps a building's production plan valid. A plan holds up to seven goods, each with a share in percent. The function adds missing goods the building can make, then shifts the shares one percent at a time until they add up to 100. The file sits under Units/m_alloc by address but is production planning code. |

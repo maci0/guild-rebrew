@@ -205,7 +205,7 @@
         "switched = 0"
       ],
       "calls": [
-        "d3snd_StopSourceVoiceSafe",
+        "d3snd_DisposalUpdate",
         "FreeObjectMemory",
         "m_FreeTracked",
         "d3_SelectSceneContext"

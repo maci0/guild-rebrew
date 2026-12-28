@@ -227,8 +227,8 @@
       ],
       "calls": [
         "sb_PrepareVoice",
-        "d3snd_AttachSoundSource",
-        "d3snd_PlayObjectSound",
+        "d3snd_AttachSoundH",
+        "d3snd_PlayOnce",
         "d3snd_QueueSound",
         "he_MessageBoxQuickjump",
         "d3_FindSceneObject",
@@ -343,7 +343,7 @@
         "ch_StartMovement",
         "evt_FindScriptByName",
         "evt_RequestScriptExit",
-        "d3snd_StopSourceVoiceSafe",
+        "d3snd_DisposalUpdate",
         "he_FreeAction"
       ],
       "doc": "On the master instance send every helper back to the building. Request exit of the three brand_he_<serial>_<n> scripts, stop the looped fire voice, free.",

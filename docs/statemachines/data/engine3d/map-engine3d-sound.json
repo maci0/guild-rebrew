@@ -8,7 +8,7 @@
   "summary": "Sounds in the 3D world: the 5 machines of this part of the game and what activates them. The listener or a sound source moves, and the matching machine takes over.",
   "sources": [
     {
-      "function": "d3snd_UpdateAmbientSources",
+      "function": "d3sndw_WaterUpdate",
       "module": "GOLDTL",
       "va": "0x00419990",
       "status": "RELOC",
@@ -21,7 +21,7 @@
       "basis": "source"
     },
     {
-      "function": "d3snd_UpdateSoundSources",
+      "function": "d3snd_MotionUpdate",
       "module": "GOLDTL",
       "va": "0x00418e00",
       "basis": "source"

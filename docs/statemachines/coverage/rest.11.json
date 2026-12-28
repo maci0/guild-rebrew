@@ -854,7 +854,7 @@
     "reason": "Plays a random worker comment or worker click noise for a clicked character from the building's sample banks (always the comment for type 0x14)."
   },
   {
-    "functions": ["d3snd_PlayObjectSound"],
+    "functions": ["d3snd_PlayOnce"],
     "verdict": "stateless",
     "reason": "Plays a voice once with volume and pan computed from an object's position, without keeping a sound source."
   },
@@ -875,7 +875,7 @@
     "reason": "Prepares and starts a voice sample at the voice volume unless sound is off or the head of the voice queue is already playing."
   },
   {
-    "functions": ["d3snd_PlaySource"],
+    "functions": ["d3snd_Play"],
     "verdict": "part-of",
     "machine": "d3snd-positional-source-voice",
     "reason": "Starts or resumes a sound source's voice with the given loop count and repeat interval and resets its idle counter."
@@ -909,7 +909,7 @@
     "reason": "Maps a value to a speaker code: -2 or -1 for mode 1 (female voices), -5..-3 otherwise (male voices)."
   },
   {
-    "functions": ["d3snd_SetSourceVolume"],
+    "functions": ["d3snd_SetSampleBasevolume"],
     "verdict": "stateless",
     "reason": "Stores a sound source's volume at +0x40."
   },
@@ -932,7 +932,7 @@
     "reason": "Stops every recorded interior ambient voice and empties the list."
   },
   {
-    "functions": ["d3snd_StopAllObjectSounds"],
+    "functions": ["d3snd_DestroyAll"],
     "verdict": "part-of",
     "machine": "d3snd-positional-source-voice",
     "reason": "Stops the voice of every sound source that is attached to an object."
@@ -944,22 +944,22 @@
     "reason": "Gold scene visit callback that stops the sound source attached to an sfx node."
   },
   {
-    "functions": ["d3snd_StopObjectVoice"],
+    "functions": ["d3snd_Stop"],
     "verdict": "part-of",
     "machine": "d3snd-positional-source-voice",
     "reason": "Stops a sound source's voice without detaching it."
   },
   {
-    "functions": ["d3snd_StopSourceVoice"],
+    "functions": ["d3snd_DestroySample"],
     "verdict": "part-of",
     "machine": "d3snd-positional-source-voice",
     "reason": "Stops a source's voice, flags it 8 and clears its queue bit, drops the voice and detaches the source from its object."
   },
   {
-    "functions": ["d3snd_StopSourceVoiceSafe"],
+    "functions": ["d3snd_DisposalUpdate"],
     "verdict": "part-of",
     "machine": "d3snd-positional-source-voice",
-    "reason": "Null-checked call of d3snd_StopSourceVoice."
+    "reason": "Null-checked call of d3snd_DestroySample."
   },
   {
     "functions": ["snd_AddToQueue"],
@@ -968,10 +968,10 @@
     "reason": "Appends a voice with a start delay to the end of the voice queue and marks it with bit 0x10."
   },
   {
-    "functions": ["d3snd_AttachSoundSource", "d3snd_FindFreeSource"],
+    "functions": ["d3snd_AttachSoundH", "d3snd_GetFreeSampleHandle"],
     "verdict": "part-of",
     "machine": "d3snd-positional-source-voice",
-    "reason": "d3snd_AttachSoundSource takes the first free source slot (no object), links it both ways with the object, marks the voice as queued, sets volume and range and computes the first volume and pan; d3snd_FindFreeSource is the slot search."
+    "reason": "d3snd_AttachSoundH takes the first free source slot (no object), links it both ways with the object, marks the voice as queued, sets volume and range and computes the first volume and pan; d3snd_GetFreeSampleHandle is the slot search."
   },
   {
     "functions": ["ecmd_KillObject"],

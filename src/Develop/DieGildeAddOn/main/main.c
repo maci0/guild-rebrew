@@ -404,8 +404,8 @@ extern unsigned int d3_AnimCacheBudget;
 void gm_AddTime(void*, int, int, int);
 int d3_SelectSceneContext(int, int);
 void d3snd_Shutdown(void);
-void d3snd_FreeSoundSources(void);
-void d3sndw_Shutdown(void);
+void d3snd_Exit(void);
+void d3sndw_Exit(void);
 void txt_ReleaseTextBanks(void);
 void ahm_FreeAlchemyPrototypes(void);
 #if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
@@ -608,7 +608,7 @@ void d2_ShowStatusBanner(void*);
 void evt_CloseAllScripts(void);
 void d3_ReleaseModelIfUsed(int);
 void d3snd_StopTrackedVoices(void);
-void d3snd_StopAllObjectSounds(void);
+void d3snd_DestroyAll(void);
 void hst_ResetHistoryState(void);
 void gm_ClearMissionJobs(void);
 void gm_ClearMissionTable(void);
@@ -858,14 +858,14 @@ void main_ShutdownGameModules(void)
 	main_CloseFrameRateTimer();
 	if (d3snd_SoundEnabled != 0) {
 		d3snd_Shutdown();
-		d3snd_FreeSoundSources();
+		d3snd_Exit();
 	}
 	if (msx_MusicEnabled != 0) {
 		msx_ShutdownDrivers();
 	}
 	if (d3snd_SoundEnabled != 0) {
 		msx_ShutdownAIL();
-		d3sndw_Shutdown();
+		d3sndw_Exit();
 	}
 	io_SaveMessageFilterMask();
 	txt_ReleaseTextBanks();
@@ -6537,7 +6537,7 @@ void gm_ShutdownGameRuntime(void)
 	}
 	if (d3snd_SoundEnabled != 0) {
 		d3snd_StopTrackedVoices();
-		d3snd_StopAllObjectSounds();
+		d3snd_DestroyAll();
 		if (d3snd_RainSampleBank != 0) {
 			sb_ReleaseSampleBank((char*) d3snd_RainSampleBank);
 			d3snd_RainSampleBank = 0;

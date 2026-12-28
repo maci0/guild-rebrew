@@ -3038,67 +3038,67 @@
   {
     "va": 4290288,
     "size": 29,
-    "name": "fcn.004176f0"
+    "name": "d3snd_Exit"
   },
   {
     "va": 4290320,
     "size": 150,
-    "name": "fcn.00417710"
+    "name": "d3snd_AttachSoundH"
   },
   {
     "va": 4290480,
     "size": 79,
-    "name": "fcn.004177b0"
+    "name": "d3snd_DestroySample"
   },
   {
     "va": 4290560,
     "size": 64,
-    "name": "fcn.00417800"
+    "name": "d3snd_GetFreeSampleHandle"
   },
   {
     "va": 4290624,
     "size": 328,
-    "name": "fcn.00417840"
+    "name": "d3snd_MotionUpdate"
   },
   {
     "va": 4290960,
     "size": 54,
-    "name": "fcn.00417990"
+    "name": "d3snd_DestroyAll"
   },
   {
     "va": 4291024,
     "size": 18,
-    "name": "fcn.004179d0"
+    "name": "d3snd_DisposalUpdate"
   },
   {
     "va": 4291056,
     "size": 283,
-    "name": "fcn.004179f0"
+    "name": "d3snd_CalcPanning"
   },
   {
     "va": 4291344,
     "size": 480,
-    "name": "fcn.00417b10"
+    "name": "d3snd_CalcVolume"
   },
   {
     "va": 4291824,
     "size": 192,
-    "name": "fcn.00417cf0"
+    "name": "d3snd_Play"
   },
   {
     "va": 4292016,
     "size": 25,
-    "name": "fcn.00417db0"
+    "name": "d3snd_Stop"
   },
   {
     "va": 4292048,
     "size": 48,
-    "name": "fcn.00417dd0"
+    "name": "d3snd_LockSample"
   },
   {
     "va": 4292096,
     "size": 12,
-    "name": "fcn.00417e00"
+    "name": "d3snd_SetSampleBasevolume"
   },
   {
     "va": 4292112,
@@ -3108,7 +3108,7 @@
   {
     "va": 4292144,
     "size": 144,
-    "name": "fcn.00417e30"
+    "name": "d3snd_PlayOnce"
   },
   {
     "va": 4292288,
@@ -3118,12 +3118,12 @@
   {
     "va": 4292656,
     "size": 76,
-    "name": "fcn.00418030"
+    "name": "d3sndw_Exit"
   },
   {
     "va": 4292736,
     "size": 845,
-    "name": "fcn.00418080",
+    "name": "d3sndw_GetHandleForWaterSound",
     "extent_history": [
       {
         "old_size": 848,
@@ -3137,7 +3137,7 @@
   {
     "va": 4293584,
     "size": 2319,
-    "name": "fcn.004183d0",
+    "name": "d3sndw_WaterUpdate",
     "extent_history": [
       {
         "old_size": 2320,

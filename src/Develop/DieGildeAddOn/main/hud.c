@@ -271,9 +271,9 @@ extern void d3_UpdateLightningAndThunder();
 extern void d3_UpdateSelectionBoxCharacters();
 extern void d3_UpdateSelectionBoxHighlights(void);
 extern void d3snd_PlayObjectClickSound(char*);
-extern void d3snd_UpdateAmbientSources();
+extern void d3sndw_WaterUpdate();
 extern void d3snd_UpdateRainSoundTier();
-extern void d3snd_UpdateSoundSources();
+extern void d3snd_MotionUpdate();
 extern void d3snd_UpdateVoiceQueue();
 extern int evt_CallScriptFunction(void*, ...);
 extern char* evt_FindScriptById(int);
@@ -14655,9 +14655,9 @@ int main_RunFrameLoop(int handler_fn, unsigned int flags)
 		}
 	}
 	if (d3snd_SoundEnabled != 0) {
-		d3snd_UpdateSoundSources();
+		d3snd_MotionUpdate();
 		if (main_FrameSkipRenderFlag != 0) {
-			d3snd_UpdateAmbientSources();
+			d3sndw_WaterUpdate();
 		}
 		sb_UpdateVoices();
 	}
