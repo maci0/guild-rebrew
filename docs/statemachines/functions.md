@@ -1542,8 +1542,6 @@ Game functions cited as the source of a machine.
 | `d2_UpdateWorkerOverlaySlots` | [Workshop and guard rooms](machines/ui/map-ui-workshops.md) | source | EXACT |
 | `d2_WaitHistoryMissionDialog` | [Mission turn end dialog routing](machines/ui/ui-d2-mission-turn-end-dialogs.md) | source | EXACT |
 | `d3_AcquireCachedSurface` | [GOLD render surface cache](machines/engine3d/d3-gold-surface-cache.md) | native | RELOC |
-| `d3_AcquireModel` | [Cached AGF model reference count](machines/engine3d/d3-cached-model-refcount.md) | source | EXACT |
-| `d3_AcquireModel` | [Model, scene and texture files](machines/engine3d/map-engine3d-loading.md) | source | EXACT |
 | `d3_AcquireSlot170` | [Cannon tower volley slots](machines/engine3d/d3-cannon-projectile-slots.md) | source | EXACT |
 | `d3_AddPaletteColor` | [GOLD hicolor palette pool](machines/engine3d/d3-gold-hicolor-palette-pool.md) | native | RELOC |
 | `d3_AdjustCameraHeight` | [Camera and view](machines/engine3d/map-engine3d-camera.md) | source | EXACT |
@@ -1646,7 +1644,7 @@ Game functions cited as the source of a machine.
 | `d3_InvalidateAll` | [Floor geometry dirty bit](machines/engine3d/d3-floor-geometry-dirty.md) | source | EXACT |
 | `d3_LinkSubObject2Dummy` | [Attach point binding and child pose](machines/engine3d/d3-child-anim-pose.md) | source | EXACT |
 | `d3_LoadAndRegisterBinaryAnim` | [Animation cache](machines/engine3d/d3-anim-cache.md) | source | EXACT |
-| `d3_LoadCachedModel` | [Cached AGF model reference count](machines/engine3d/d3-cached-model-refcount.md) | source | EXACT |
+| `d3_LoadObjHelper` | [Cached AGF model reference count](machines/engine3d/d3-cached-model-refcount.md) | source | EXACT |
 | `d3_LoadSavedDisplayConfig` | [Direct3D device creation with fallbacks](machines/engine3d/d3-graphics-device-create.md) | source | EXACT |
 | `d3_LoadScene` | [Interior supermap presence](machines/engine3d/d3-interior-supermap.md) | source | EXACT |
 | `d3_LoadSceneAndTerrain` | [World scene and terrain load sequence](machines/engine3d/d3-load-scene-and-terrain.md) | source | EXACT |
@@ -1658,6 +1656,8 @@ Game functions cited as the source of a machine.
 | `d3_PrecacheAllSceneTextures` | [Resource visit marks for memory count and precache](machines/engine3d/d3-resource-visit-marks.md) | source | EXACT |
 | `d3_PrecacheAllSceneTextures` | [Resource visit marks for memory count and precache](machines/engine3d/d3-resource-visit-marks.md) | source | EXACT |
 | `d3_PrecacheObjectTextures` | [Resource visit marks for memory count and precache](machines/engine3d/d3-resource-visit-marks.md) | source | EXACT |
+| `d3_PreloadStockObject` | [Cached AGF model reference count](machines/engine3d/d3-cached-model-refcount.md) | source | EXACT |
+| `d3_PreloadStockObject` | [Model, scene and texture files](machines/engine3d/map-engine3d-loading.md) | source | EXACT |
 | `d3_PrepareMirrorData` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | source | RELOC |
 | `d3_PrepareMirrorData` | [Per-frame clip plane object (GOLD)](machines/engine3d/d3-gold-material-clip-plane.md) | source | RELOC |
 | `d3_PruneEventGfxSlots` | [Action info marker over a building (event_gfx_slot)](machines/actions/action-event-gfx-marker.md) | source | EXACT |

@@ -160,7 +160,7 @@
   "size": 29,
   "verdict": "twin",
   "twin": "GOLDTL 0x0044c0c0",
-  "function": "d3_GetModelRadius",
+  "function": "d3io_GetRadius",
   "reason": "Same instructions. GOLD reads the radius pointer at +0x10 of the model, GOLDTL at +0x318."
  },
  {
@@ -2672,7 +2672,7 @@
   "size": 29,
   "verdict": "twin",
   "twin": "GOLD 0x0044df20",
-  "function": "d3_GetModelRadius",
+  "function": "d3io_GetRadius",
   "reason": "Same instructions; only absolute addresses and external call targets differ."
  },
  {

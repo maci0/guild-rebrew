@@ -30,7 +30,7 @@ unsigned int ch_TrackEnemy(int self);
 
 char* d2_LoadObj(int idx, const char* path);
 
-char* d3_LoadCachedModel(char* path, char* name);
+char* d3_LoadObjHelper(char* path, char* name);
 
 void d3_ReleaseAGFMesh(char* e);
 

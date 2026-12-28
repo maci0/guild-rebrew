@@ -601,12 +601,12 @@ int txt_FindEntryIndex(char*);
 
 void d2_LoadingScreenTimerCallback(void);
 void he_TickEventDeals(void);
-int d3_AcquireModel(char*, char*);
+int d3_PreloadStockObject(char*, char*);
 void gm_AdvanceGameClock(void);
 void d2_SetMouseTooltip(void*);
 void d2_ShowStatusBanner(void*);
 void evt_FreeAllScripts(void);
-void d3_ReleaseModelIfUsed(int);
+void d3_UnPreloadStockObject(int);
 void d3snd_StopTrackedVoices(void);
 void d3snd_DestroyAll(void);
 void hst_ResetHistoryState(void);
@@ -1419,7 +1419,7 @@ int main_CreateGameWindowAndDevice(int mode)
 			}
 			gm_ApplyGameSettings();
 			d3_SetTextureRootPath((int) "textures/");
-			strcpy(d3_AnimationBaseDir, "animations/");
+			strcpy(d3_AnimDir, "animations/");
 			d3_SetAnimDir((int) "objects/");
 			strcpy(d3_GroupsPath, "groups/");
 			strcpy(evt_ScriptPath, "scripts/");
@@ -1558,7 +1558,7 @@ int main_CreateGameWindowAndDevice(int topmost)
 	}
 	gm_ApplyGameSettings();
 	d3_SetTextureRootPath((int) "textures/");
-	strcpy(d3_AnimationBaseDir, "animations/");
+	strcpy(d3_AnimDir, "animations/");
 	d3_SetObjectBasePath((int) "objects/");
 	strcpy(d3_GroupsPath, "groups/");
 	strcpy(evt_ScriptPath, "scripts/");
@@ -6477,7 +6477,7 @@ void gm_InitGameSession(void)
 	he_TickEventDeals();
 	cm_InitCrimeRecords();
 	gm_ResetCityStats();
-	gm_BookSceneModelId = d3_AcquireModel("Buch", "Buch");
+	gm_BookSceneModelId = d3_PreloadStockObject("Buch", "Buch");
 	if (d3snd_SoundEnabled != 0) {
 		d3snd_RainSampleBank = sb_LoadSampleBank("natur\\regen.sbf", 0);
 		d2_NewGameSlots.d3snd_WindSampleBank = sb_LoadSampleBank("natur\\wind.sbf", 0);
@@ -6527,7 +6527,7 @@ void gm_ShutdownGameRuntime(void)
 	cut_SkipMode = 0;
 	evt_FreeAllScripts();
 	if (gm_BookSceneModelId != 0) {
-		d3_ReleaseModelIfUsed(gm_BookSceneModelId);
+		d3_UnPreloadStockObject(gm_BookSceneModelId);
 	}
 	if (d3snd_SoundEnabled != 0) {
 		d3snd_StopTrackedVoices();

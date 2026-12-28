@@ -142,7 +142,7 @@
     "reason": "Animates the camera toward the clicked object, runs frame loops while d3_CameraAnimating is set, runs the default building interior, then restores the saved camera transform with d3_AnimateCameraToStoredTransform."
   },
   {
-    "functions": ["d3_FormatModelVariantName"],
+    "functions": ["d3_GetObjLODName"],
     "verdict": "part-of",
     "machine": "d3-lod-mode",
     "reason": "Builds the model file name for a LOD level from d3_LODMode: the _s suffix when bit 0x80 is set, numbered _N variants probed from the highest down in mode 2, the plain name otherwise."
@@ -285,7 +285,7 @@
     "reason": "Returns a mesh's size only when bit 0 of +0x2a1 is clear, then sets that bit so the mesh is counted once per pass."
   },
   {
-    "functions": ["d3_GetModelRadius"],
+    "functions": ["d3io_GetRadius"],
     "verdict": "stateless",
     "reason": "Returns the radius at +0x1d4 of the node's model, 0 when there is none."
   },
@@ -558,7 +558,7 @@
     "functions": ["d3_LoadObj2Stock"],
     "verdict": "part-of",
     "machine": "d3-lod-mode",
-    "reason": "Returns a cached model or loads it, plus its shadow (_s) variant and, in LOD mode 1, the two numbered LOD variants named by d3_FormatModelVariantName."
+    "reason": "Returns a cached model or loads it, plus its shadow (_s) variant and, in LOD mode 1, the two numbered LOD variants named by d3_GetObjLODName."
   },
   {
     "functions": ["d3_LoadObjectAnim"],

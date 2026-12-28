@@ -82553,11 +82553,11 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x005fbf80"]
 type = "char[256]"
-name = "d3_AnimationBaseDir"
+name = "d3_AnimDir"
 size = 256
 section = ".data"
 updated_by = "rename"
-updated_at = "2026-12-28T13:42:34+00:00"
+updated_at = "2026-12-28T14:12:47+00:00"
 file = "src/Develop/Units/d3/d3_io.c"
 moved_from = "src/Develop/Units/d3/d3_initial_state.c"
 
@@ -104997,11 +104997,11 @@ placement_method = "link-symbol"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x0067ac98"]
 type = "char[256]"
-name = "d3_AnimationBaseDir"
+name = "d3_AnimDir"
 size = 256
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-28T13:45:08+00:00"
+updated_at = "2026-12-28T14:16:37+00:00"
 file = "src/Develop/Units/d3/d3_io.c"
 moved_from = "src/Develop/Units/d3/d3_initial_state.c"
 status = "EXACT"
@@ -129931,11 +129931,11 @@ moved_from = "src/Develop/Units/d3/d3_initial_state.c"
 
 ["GOLDDETL.0x00625708"]
 type = "char[256]"
-name = "d3_AnimationBaseDir"
+name = "d3_AnimDir"
 size = 256
 section = ".data"
 updated_by = "rename"
-updated_at = "2026-12-28T13:42:34+00:00"
+updated_at = "2026-12-28T14:12:47+00:00"
 file = "src/Develop/Units/d3/d3_io.c"
 moved_from = "src/Develop/Units/d3/d3_initial_state.c"
 
@@ -177166,12 +177166,12 @@ file = "src/Develop/Units/d3/d3_io.c"
 moved_from = "src/Develop/Units/d3/d3_initial_state.c"
 
 ["GOLDDE.0x005fbf80"]
-name = "d3_AnimationBaseDir"
+name = "d3_AnimDir"
 type = "char[256]"
 size = 256
 section = ".data"
 updated_by = "rename"
-updated_at = "2026-12-28T13:42:34+00:00"
+updated_at = "2026-12-28T14:12:47+00:00"
 file = "src/Develop/Units/d3/d3_io.c"
 moved_from = "src/Develop/Units/d3/d3_initial_state.c"
 

@@ -5327,7 +5327,7 @@
   {
     "va": 4457024,
     "size": 64,
-    "name": "fcn.00440240"
+    "name": "d3_GetStock"
   },
   {
     "va": 4457088,
@@ -5337,12 +5337,12 @@
   {
     "va": 4457616,
     "size": 480,
-    "name": "fcn.00440490"
+    "name": "d3_GetObjLODName"
   },
   {
     "va": 4458096,
     "size": 400,
-    "name": "fcn.00440670"
+    "name": "d3_AttachStockObject"
   },
   {
     "va": 4458496,
@@ -5400,12 +5400,12 @@
   {
     "va": 4466016,
     "size": 32,
-    "name": "fcn.00442560"
+    "name": "d3io_GetRadius"
   },
   {
     "va": 4466048,
     "size": 287,
-    "name": "fcn.00442580"
+    "name": "d3_LoadObjHelper"
   },
   {
     "va": 4466336,
@@ -5415,12 +5415,12 @@
   {
     "va": 4466608,
     "size": 304,
-    "name": "fcn.004427b0"
+    "name": "d3_PreloadStockObject"
   },
   {
     "va": 4466912,
     "size": 28,
-    "name": "fcn.004428e0"
+    "name": "d3_UnPreloadStockObject"
   },
   {
     "va": 4466944,

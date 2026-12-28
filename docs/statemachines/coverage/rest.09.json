@@ -380,7 +380,7 @@
     "reason": "GOLD: returns the cached texture for a terrain patch or fills a reclaimed cache slot with the patch cells, creating the texture on first use and clearing the built flag at slot +0x40 so the build pass draws it again."
   },
   {
-    "functions": ["d3_AcquireModel"],
+    "functions": ["d3_PreloadStockObject"],
     "verdict": "part-of",
     "machine": "d3-lod-mode",
     "reason": "Returns a cached model by variant name or loads it and its shadow variant, bumping their use count at +0x1e0, and in d3_LODMode 1 also loads LOD levels 1 and 2."

@@ -5613,7 +5613,7 @@ Obj* d3_CloneObject(Obj* src)
 			*(int*) (o->ext + CLONE_EXT_A) = *(int*) (src->ext + CLONE_EXT_A);
 			*(int*) (o->ext + CLONE_EXT_B) = *(int*) (src->ext + CLONE_EXT_B);
 			if (*(unsigned char*) (src->ext + CLONE_EXT_PARTS) > 0) {
-				d3_AttachCachedModelParts((char*) o, 0, (char*) *(int*) (src->ext + CLONE_EXT_MODEL));
+				d3_AttachStockObject((char*) o, 0, (char*) *(int*) (src->ext + CLONE_EXT_MODEL));
 			}
 		}
 		{
@@ -6407,7 +6407,7 @@ char d3_InflateUniverse(int flags)
 /* --- EnumChangeLODModeHelper.c --- */
 #if defined(REBREW_GOLD)
 int d3_LoadObj2Stock(char* a, char* b);
-void d3_AttachCachedModelParts(char* o, int a, char* name);
+void d3_AttachStockObject(char* o, int a, char* name);
 /* ADDRESS: GOLD 0x0043df60 */
 /* ADDRESS: GOLDDE 0x0043df60 */
 char EnumChangeLODModeHelper(char* object, int* state)
@@ -6453,7 +6453,7 @@ char EnumChangeLODModeHelper(char* object, int* state)
 	d3_ClearObject((D3_OBJECT_VIEW_GOLD*) object);
 
 	if (d3_LoadObj2Stock(mesh_name, mesh_name) != 0) {
-		d3_AttachCachedModelParts(object, 0, mesh_name);
+		d3_AttachStockObject(object, 0, mesh_name);
 	}
 
 	d3_InvalidateObject((int) object, 1);
@@ -6466,7 +6466,7 @@ char EnumChangeLODModeHelper(char* object, int* state)
 
 /* forward decl removed: d3_ClearObject defined above */
 int d3_LoadObj2Stock(char* a, char* b);
-void d3_AttachCachedModelParts(char* o, int a, char* name);
+void d3_AttachStockObject(char* o, int a, char* name);
 /* forward decl removed: d3_InvalidateObject defined above */
 
 /* ADDRESS: GOLDTL 0x0043aad0 */
@@ -6501,7 +6501,7 @@ char d3_ReloadObjectResourcesCallback(char* o, SCENE_PROGRESS_CONTEXT* cb)
 	}
 	d3_ClearObject((void*) o);
 	if (d3_LoadObj2Stock(buf, buf)) {
-		d3_AttachCachedModelParts(o, 0, buf);
+		d3_AttachStockObject(o, 0, buf);
 	}
 	d3_InvalidateObject((int) o, 1);
 	return 1;

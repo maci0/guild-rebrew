@@ -697,10 +697,10 @@
     "reason": "Every flicker period draws a new random intensity target for each kind 6 light and interpolates the light value between the previous and next target over the period."
   },
   {
-    "functions": ["d3_FindCachedModel"],
+    "functions": ["d3_GetStock"],
     "verdict": "part-of",
     "machine": "d3-spawn-model-object",
-    "reason": "Gold model helpers: d3_FindCachedModel searches the model list, d3_AttachCachedModelParts attaches the base, alternative and LOD texture sets of a model to an object."
+    "reason": "Gold model helpers: d3_GetStock searches the model list, d3_AttachStockObject attaches the base, alternative and LOD texture sets of a model to an object."
   },
   {
     "functions": ["d3_DeleteStockObject"],

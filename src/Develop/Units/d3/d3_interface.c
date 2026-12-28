@@ -834,10 +834,10 @@ MODEL_SCENE_OBJ* d3_CreateSceneModelObject(MODEL_SCENE_OBJ* parent, float* posit
 	if (parent != 0) {
 		d3_AddSubObject(parent, object);
 	}
-	if (d3_FindCachedModel(name) == 0) {
+	if (d3_GetStock(name) == 0) {
 		d3_LoadObj2Stock((const char*) name, (const char*) name);
 	}
-	d3_AttachCachedModelParts((char*) object, 0, name);
+	d3_AttachStockObject((char*) object, 0, name);
 	model = object->model;
 	if (model != 0 && model->lods[0].mesh != 0) {
 		for (i = 0; i < model->count; i++) {
@@ -1105,7 +1105,7 @@ char d3_ReplaceObjectModel(char* object, int name)
 	}
 	FreeObjectMemory((void*) object);
 	d3_LoadObj2Stock((const char*) name, (const char*) name);
-	d3_AttachCachedModelParts(object, 0, (char*) name);
+	d3_AttachStockObject(object, 0, (char*) name);
 #ifdef REBREW_GOLD
 	d3_ReloadAllTextures(0, 0);
 	model = *(char**) (object + 0x1ec);

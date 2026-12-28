@@ -37,8 +37,8 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | 0 No LOD selection | `0` | normal | Models are loaded without a low detail or switching variant. Set when the LOD option is neither 0 nor 1. None of the readers found matches 0. |  |
-| 1 d3io_LOD_SWITCH | `1` | normal | Models are loaded with all detail levels so that the engine can switch by distance (readers test (mode & 0x7f) == 1 in d3_AcquireModel, d3_LoadObj2Stock and d3_AttachCachedModelParts). |  |
-| 2 d3io_LOD_LOW | `2` | initial | Only the low detail model variants are used (d3_FormatModelVariantName tests (mode & 0x7f) == 2). |  |
+| 1 d3io_LOD_SWITCH | `1` | normal | Models are loaded with all detail levels so that the engine can switch by distance (readers test (mode & 0x7f) == 1 in d3_PreloadStockObject, d3_LoadObj2Stock and d3_AttachStockObject). |  |
+| 2 d3io_LOD_LOW | `2` | initial | Only the low detail model variants are used (d3_GetObjLODName tests (mode & 0x7f) == 2). |  |
 | 4 d3io_LOD_HIGH | `4` | normal | Only the high detail model variants are used. |  |
 
 ## Transitions
@@ -79,5 +79,5 @@ stateDiagram-v2
 
 - The start value 2 comes from main_CreateGameWindowAndDevice:84 (seen by grep only; that file is not part of this slice part).
 - A missing or unrecognized registry string leaves the mode unchanged. The registry values are only read when 'd3_registry_version' is 3.
-- Bit 0x80 of the mode is tested by d3_FormatModelVariantName:6; no writer of that bit was found in the files read here.
+- Bit 0x80 of the mode is tested by d3_GetObjLODName:6; no writer of that bit was found in the files read here.
 - d3_ReadRegistryConfig has only a GOLDTL address.

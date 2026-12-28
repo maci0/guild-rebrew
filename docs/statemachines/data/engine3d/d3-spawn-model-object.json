@@ -34,14 +34,14 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "d3_FindCachedModel found the model."
+      "doc": "d3_GetStock found the model."
     },
     {
       "name": "mesh_ok",
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "Model data and its first LOD mesh (+0x104) exist after d3_AttachCachedModelParts."
+      "doc": "Model data and its first LOD mesh (+0x104) exist after d3_AttachStockObject."
     },
     {
       "name": "ret",
@@ -78,7 +78,7 @@
     {
       "id": "meshed",
       "label": "Mesh assigned",
-      "doc": "Model loaded with d3_LoadObj2Stock when it was not cached, then d3_AttachCachedModelParts."
+      "doc": "Model loaded with d3_LoadObj2Stock when it was not cached, then d3_AttachStockObject."
     },
     {
       "id": "placed",
@@ -118,7 +118,7 @@
       "event": "step",
       "guard": "model_cached",
       "calls": [
-        "d3_AttachCachedModelParts"
+        "d3_AttachStockObject"
       ],
       "src": "d3_CreateSceneModelObject:19",
       "doc": "The model file is already in memory from an earlier object, so only the mesh is attached."
@@ -129,7 +129,7 @@
       "event": "step",
       "calls": [
         "d3_LoadObj2Stock",
-        "d3_AttachCachedModelParts"
+        "d3_AttachStockObject"
       ],
       "src": "d3_CreateSceneModelObject:17",
       "doc": "First object of this model: the model file is loaded from disk before the mesh is attached."

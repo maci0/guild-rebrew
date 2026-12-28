@@ -7673,7 +7673,7 @@
   {
     "va": 4507088,
     "size": 60,
-    "name": "fcn.0044c5d0",
+    "name": "d3_GetStock",
     "extent_history": [
       {
         "old_size": 64,
@@ -7692,12 +7692,12 @@
   {
     "va": 4508112,
     "size": 480,
-    "name": "fcn.0044c9d0"
+    "name": "d3_GetObjLODName"
   },
   {
     "va": 4508592,
     "size": 387,
-    "name": "fcn.0044cbb0",
+    "name": "d3_AttachStockObject",
     "extent_history": [
       {
         "old_size": 400,
@@ -7745,7 +7745,7 @@
   {
     "va": 4513568,
     "size": 29,
-    "name": "d3_GetModelRadius",
+    "name": "d3io_GetRadius",
     "extent_history": [
       {
         "old_size": null,
@@ -7759,7 +7759,7 @@
   {
     "va": 4513600,
     "size": 307,
-    "name": "fcn.0044df40"
+    "name": "d3_LoadObjHelper"
   },
   {
     "va": 4513920,
@@ -7769,7 +7769,7 @@
   {
     "va": 4514192,
     "size": 297,
-    "name": "fcn.0044e190",
+    "name": "d3_PreloadStockObject",
     "extent_history": [
       {
         "old_size": 304,
@@ -7783,7 +7783,7 @@
   {
     "va": 4514496,
     "size": 28,
-    "name": "fcn.0044e2c0"
+    "name": "d3_UnPreloadStockObject"
   },
   {
     "va": 4514528,

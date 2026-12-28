@@ -70,7 +70,7 @@
     "reason": "Reads a whole shape bank file into a zeroed buffer and returns it."
   },
   {
-    "functions": ["d3_AttachCachedModelParts"],
+    "functions": ["d3_AttachStockObject"],
     "verdict": "stateless",
     "reason": "Looks up cached model variants by formatted name and attaches the base part, the extra part and, in LOD mode 1, up to two more LOD parts to the object's draw data."
   },

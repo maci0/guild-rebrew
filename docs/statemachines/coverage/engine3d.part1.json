@@ -257,7 +257,7 @@
     "reason": "Empty function."
   },
   {
-    "functions": ["d3_LoadCachedModel"],
+    "functions": ["d3_LoadObjHelper"],
     "verdict": "stateless",
     "reason": "One-shot loader: resolves the model path, loads its texture set and AGF mesh, sets three callbacks and links the model into the model list. The branches only decide who frees the texture set; nothing is read back as a state."
   },

@@ -1,5 +1,5 @@
 /* clang-format off */
-#define d3_AttachCachedModelParts d3_AttachCachedModelParts_in_header
+#define d3_AttachStockObject d3_AttachCachedModelParts_in_header
 #define d3_LoadAnimStream d3_LoadAnimStream_in_header
 #include "Develop/Units/d3/d3_object_animation.h"
 #include "Units/d3/d3_storage.h"
@@ -19,7 +19,7 @@
 #include "Develop/Units/d3/d3_mesh.h"
 #include "Develop/Units/d3/d3_animation.h"
 #include "Develop/Units/Error/error_message.h"
-#undef d3_AttachCachedModelParts
+#undef d3_AttachStockObject
 #undef d3_LoadAnimStream
 /* clang-format on */
 
@@ -596,12 +596,12 @@ int cfg_GetFloatSafe(int h, const char* name, float* out);
 void CalculateObjectSize(void* mArg);
 void d3_GenerateVertexExpandedMesh(void* meshArg);
 int d3_BuildStockObjectMesh(D3_MESH* o);
-void d3_ReleaseModelIfUsed(char* p);
+void d3_UnPreloadStockObject(char* p);
 char* d3_LoadAnimStream(char* name, char* a, int b);
 #endif
 
 unsigned int d3_ModelDetailMode = 2;
-char d3_AnimationBaseDir[256] = "animations/";
+char d3_AnimDir[256] = "animations/";
 char d3_ResolvedAssetPath[256] = {0};
 int d3_ObjectBasePathDir;
 
@@ -638,7 +638,7 @@ void d3_FindObjectOnDisk(char* a, char* b)
 /* ADDRESS: GOLDDETL 0x00440240 */
 /* ADDRESS: GOLD 0x0044c5d0 */
 /* ADDRESS: GOLDDE 0x0044c5d0 */
-char* d3_FindCachedModel(const char* name)
+char* d3_GetStock(const char* name)
 {
 	char* p;
 
@@ -719,7 +719,7 @@ void d3_AttachStockHelper(Ent* e, Obj* o, int id)
 	int j;
 	int k;
 
-	m = (Mesh*) d3_FindCachedModel((char*) id);
+	m = (Mesh*) d3_GetStock((char*) id);
 	if (m == 0) {
 		return;
 	}
@@ -830,7 +830,7 @@ void d3_AttachStockHelper(Ent* e, Obj* o, int id)
 	Mesh* m;
 	int i;
 
-	m = (Mesh*) d3_FindCachedModel((const char*) id);
+	m = (Mesh*) d3_GetStock((const char*) id);
 	if (m == 0) {
 		return;
 	}
@@ -875,7 +875,7 @@ void d3_AttachStockHelper(Ent* e, Obj* o, int id)
 /* ADDRESS: GOLDTL 0x00449db0 */
 /* ADDRESS: GOLDDETL 0x00440490 */
 /* ADDRESS: GOLDDE 0x0044c9d0 */
-char d3_FormatModelVariantName(char* baseName, int altName, int mode, char* key, char* val)
+char d3_GetObjLODName(char* baseName, int altName, int mode, char* key, char* val)
 {
 	int i;
 
@@ -937,14 +937,14 @@ char d3_FormatModelVariantName(char* baseName, int altName, int mode, char* key,
 /* ADDRESS: GOLDDETL 0x00440670 */
 /* ADDRESS: GOLD 0x0044cbb0 */
 /* ADDRESS: GOLDDE 0x0044cbb0 */
-void d3_AttachCachedModelParts(char* o, void* part, char* name)
+void d3_AttachStockObject(char* o, void* part, char* name)
 {
 	int i;
 	int n;
 	char buf[0x100];
 
 	if (part != 0) {
-		if (d3_FindCachedModel(name) == 0) {
+		if (d3_GetStock(name) == 0) {
 			return;
 		}
 		if (*(D3_MODEL_MESH**) (o + 0x1ec) == 0) {
@@ -953,15 +953,15 @@ void d3_AttachCachedModelParts(char* o, void* part, char* name)
 		d3_AttachStockHelper((Ent*) o, (Obj*) part, (int) name);
 		return;
 	}
-	d3_FormatModelVariantName(name, 0, 0, buf, 0);
-	if (d3_FindCachedModel(buf) == 0) {
+	d3_GetObjLODName(name, 0, 0, buf, 0);
+	if (d3_GetStock(buf) == 0) {
 		return;
 	}
 	if (*(D3_MODEL_MESH**) (o + 0x1ec) == 0) {
 		AddObjectDrawData(o);
 	}
 	d3_AttachStockHelper((Ent*) o, (Obj*) &(*(D3_MODEL_MESH**) (o + 0x1ec))->parts[0], (int) buf);
-	if (d3_FormatModelVariantName(name, 0, -1, buf, 0) && d3_FindCachedModel(buf) != 0) {
+	if (d3_GetObjLODName(name, 0, -1, buf, 0) && d3_GetStock(buf) != 0) {
 		d3_AttachStockHelper((Ent*) o, (Obj*) &(*(D3_MODEL_MESH**) (o + 0x1ec))->extra, (int) buf);
 	}
 	if ((d3_ModelDetailMode & 0x7f) == 1) {
@@ -970,7 +970,7 @@ void d3_AttachCachedModelParts(char* o, void* part, char* name)
 			if (n >= 3) {
 				break;
 			}
-			if (d3_FormatModelVariantName(name, 0, i, buf, 0) && d3_FindCachedModel(buf) != 0) {
+			if (d3_GetObjLODName(name, 0, i, buf, 0) && d3_GetStock(buf) != 0) {
 				d3_AttachStockHelper((Ent*) o, (Obj*) &(*(D3_MODEL_MESH**) (o + 0x1ec))->parts[n], (int) buf);
 				n++;
 			}
@@ -2256,7 +2256,7 @@ done:
 /* ADDRESS: GOLD 0x0044df20 */
 /* ADDRESS: GOLDDE 0x0044df20 */
 /* ADDRESS: GOLDDETL 0x00442560 */
-float d3_GetModelRadius(int unused, char* node)
+float d3io_GetRadius(int unused, char* node)
 {
 	if (node != 0) {
 		if (*(int*) (node + NODE_MODEL) != 0) {
@@ -2274,7 +2274,7 @@ void d3r_PNormals(char* object, char* mesh);
 /* ADDRESS: GOLDTL 0x0044c0e0 */
 /* ADDRESS: GOLDDETL 0x00442580 */
 /* ADDRESS: GOLDDE 0x0044df40 */
-char* d3_LoadCachedModel(char* path, char* name)
+char* d3_LoadObjHelper(char* path, char* name)
 {
 	CACHED_MODEL* model;
 	char* file;
@@ -2307,7 +2307,7 @@ char* d3_LoadCachedModel(char* path, char* name)
 			model->blend_vertices = (void*) d3r_Object;
 #endif
 			model->compute_bounds = (void*) d3r_BoundingBox;
-			model->get_radius = (void*) d3_GetModelRadius;
+			model->get_radius = (void*) d3io_GetRadius;
 		}
 		else if (loaded_set != 0) {
 			m_free_debug((void*) loaded_set);
@@ -2333,23 +2333,23 @@ int d3_LoadObj2Stock(int baseName, int altName)
 	char val[0x100];
 	char key[0x100];
 
-	d3_FormatModelVariantName((char*) baseName, altName, 0, key, val);
-	r = (int) d3_FindCachedModel(val);
+	d3_GetObjLODName((char*) baseName, altName, 0, key, val);
+	r = (int) d3_GetStock(val);
 	if (r != 0) {
 		return r;
 	}
-	r = (int) d3_FindCachedModel(key);
+	r = (int) d3_GetStock(key);
 	if (r != 0) {
 		return r;
 	}
-	r = (int) d3_LoadCachedModel(key, val);
-	if (d3_FormatModelVariantName((char*) baseName, altName, -1, key, val)) {
-		d3_LoadCachedModel(key, val);
+	r = (int) d3_LoadObjHelper(key, val);
+	if (d3_GetObjLODName((char*) baseName, altName, -1, key, val)) {
+		d3_LoadObjHelper(key, val);
 	}
 	if ((d3_ModelDetailMode & 0x7f) == 1) {
 		for (i = 1; i < 3; i++) {
-			if (d3_FormatModelVariantName((char*) baseName, altName, i, key, val)) {
-				d3_LoadCachedModel(key, val);
+			if (d3_GetObjLODName((char*) baseName, altName, i, key, val)) {
+				d3_LoadObjHelper(key, val);
 			}
 		}
 		return r;
@@ -2361,7 +2361,7 @@ int d3_LoadObj2Stock(int baseName, int altName)
 /* ADDRESS: GOLDTL 0x0044c310 */
 /* ADDRESS: GOLDDETL 0x004427b0 */
 /* ADDRESS: GOLDDE 0x0044e190 */
-char* d3_AcquireModel(char* name, char* path)
+char* d3_PreloadStockObject(char* name, char* path)
 {
 	int i;
 	char* model;
@@ -2369,29 +2369,29 @@ char* d3_AcquireModel(char* name, char* path)
 	char first[0x100];
 	char second[0x100];
 
-	d3_FormatModelVariantName(name, (int) path, 0, second, first);
-	model = d3_FindCachedModel(first);
+	d3_GetObjLODName(name, (int) path, 0, second, first);
+	model = d3_GetStock(first);
 	if (model != 0) {
 		return model;
 	}
-	model = d3_FindCachedModel(second);
+	model = d3_GetStock(second);
 	if (model != 0) {
 		return model;
 	}
-	model = d3_LoadCachedModel(second, first);
+	model = d3_LoadObjHelper(second, first);
 	if (model != 0) {
 		(*(int*) (model + MODEL_USE_COUNT))++;
 	}
-	if (d3_FormatModelVariantName(name, (int) path, -1, second, first)) {
-		variant = d3_LoadCachedModel(second, first);
+	if (d3_GetObjLODName(name, (int) path, -1, second, first)) {
+		variant = d3_LoadObjHelper(second, first);
 		if (variant != 0) {
 			(*(int*) (variant + MODEL_USE_COUNT))++;
 		}
 	}
 	if ((d3_ModelDetailMode & 0x7f) == 1) {
 		for (i = 1; i < 3; i++) {
-			if (d3_FormatModelVariantName(name, (int) path, i, second, first)) {
-				variant = d3_LoadCachedModel(second, first);
+			if (d3_GetObjLODName(name, (int) path, i, second, first)) {
+				variant = d3_LoadObjHelper(second, first);
 				if (variant != 0) {
 					(*(int*) (variant + MODEL_USE_COUNT))++;
 				}
@@ -2405,7 +2405,7 @@ char* d3_AcquireModel(char* name, char* path)
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0044e2c0 */
 /* ADDRESS: GOLDDE 0x0044e2c0 */
-void d3_ReleaseModelIfUsed(int a)
+void d3_UnPreloadStockObject(int a)
 {
 	if (a != 0 && *(int*) (a + 0x1dc) > 0) {
 		((void (*)(int)) d3_DeleteStockObject)(a);
@@ -2416,7 +2416,7 @@ void d3_ReleaseModelIfUsed(int a)
 
 #if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDDETL 0x004428e0 */
-void d3_ReleaseModelIfUsed(char* p)
+void d3_UnPreloadStockObject(char* p)
 {
 	if (p == 0) {
 		return;
@@ -2499,7 +2499,7 @@ char* d3_LoadAnimStream(char* name, char* a, int b)
 	char buf[0x100];
 	char* o;
 
-	strcpy(buf, d3_AnimationBaseDir);
+	strcpy(buf, d3_AnimDir);
 	strcat(buf, name);
 	o = d3a_Find(a);
 	if (o != 0) {
@@ -2542,7 +2542,7 @@ char* d3_LoadAnimStream(char* name, char* a, int b)
 	char buf[0x100];
 	char* o;
 
-	strcpy(buf, d3_AnimationBaseDir);
+	strcpy(buf, d3_AnimDir);
 	strcat(buf, name);
 	o = d3a_Find(a);
 	if (o != 0) {

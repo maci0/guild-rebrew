@@ -459,7 +459,7 @@ void d3_UpdateWeatherAndSkyBlend(void);
 void d3sky_Invalidate(char*, char);
 int sb_LoadSampleBank(char*, int);
 unsigned short* gm_StartFilteredEntitySearch(int, ...);
-int d3_AcquireModel(char*, char*);
+int d3_PreloadStockObject(char*, char*);
 void cm_StepCommandQueue(void);
 void d3_EnumObjectsUniverseNoUserData(int, int, int, int);
 void gm_ShuffleBytes(unsigned char, unsigned char*);
@@ -469,7 +469,7 @@ void d3_SetObjectPosition(int, void*);
 void d3sm_Update(int, int);
 int gm_GetBuildingTechEffect(int, int, int);
 int gm_CheckEntityType(void*);
-void d3_ReleaseModelIfUsed(int);
+void d3_UnPreloadStockObject(int);
 void d2_SetMouseTooltip(char*);
 extern int ch_FindUnblocked(void*, float*, float*, int, int, int*, int*, int, int);
 extern int d3r_WorldNormal(void*, float*, float*);
@@ -3724,7 +3724,7 @@ void cut_SetupBattleArena(COMBAT_CUTSCENE_DLG* arg)
 		*(int*) ((int) &cut_DefenderTauntSampleBank) = taunt_sample_bank;
 		*(int*) ((int) &cut_DefenderPainSampleBank) = pain_sample_bank;
 	}
-	*(int*) ((int) &cut_BootMarkerModel) = d3_AcquireModel("ub_STIEFEL", "ub_STIEFEL");
+	*(int*) ((int) &cut_BootMarkerModel) = d3_PreloadStockObject("ub_STIEFEL", "ub_STIEFEL");
 	if (cur == 0) {
 		t = *&d3_CurrentFloor;
 		cur = (int) d3sm_Create((int*) t, *(int*) (*&d3_ActiveScene + 0xb4), 2);
@@ -3928,7 +3928,7 @@ void cut_CleanupCombatScene(int dlg)
 	}
 	v = *(int*) ((int) &cut_CombatUnitCount + 0x4);
 	if (v) {
-		d3_ReleaseModelIfUsed(v);
+		d3_UnPreloadStockObject(v);
 		*(int*) ((int) &cut_CombatUnitCount + 0x4) = 0;
 	}
 	q = (int*) ((char (*)[])((char*) cut_combat_Globals.gm_SmallEntityTable + 0x184));

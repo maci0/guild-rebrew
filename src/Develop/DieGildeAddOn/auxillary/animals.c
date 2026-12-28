@@ -69,8 +69,8 @@ unsigned int gm_AmbientAnimalSpawnTick = 0;
 int gm_QueuedAnimalModelCount = 0;
 #endif
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-char* d3_AcquireModel(char* key, char* val);
-void d3_ReleaseModelIfUsed(char*);
+char* d3_PreloadStockObject(char* key, char* val);
+void d3_UnPreloadStockObject(char*);
 void anm_SpawnQueuedAnimals(void);
 char* anm_QueueAnimalModel(char*);
 char* gm_QueuedAnimalModels[32];
@@ -593,7 +593,7 @@ char* d3_PickRandomSceneObjectByName(char* name)
 /* ADDRESS: GOLDTL 0x004bcab0 */
 char* anm_QueueAnimalModel(char* name)
 {
-	gm_QueuedAnimalModels[gm_QueuedAnimalModelCount++] = d3_AcquireModel(name, name);
+	gm_QueuedAnimalModels[gm_QueuedAnimalModelCount++] = d3_PreloadStockObject(name, name);
 	return gm_QueuedAnimalModels[gm_QueuedAnimalModelCount - 1];
 }
 
@@ -604,7 +604,7 @@ void anm_SpawnQueuedAnimals(void)
 
 	for (i = 0; i < gm_QueuedAnimalModelCount; i++) {
 		if (gm_QueuedAnimalModels[i] != 0) {
-			d3_ReleaseModelIfUsed(gm_QueuedAnimalModels[i]);
+			d3_UnPreloadStockObject(gm_QueuedAnimalModels[i]);
 		}
 		gm_QueuedAnimalModels[i] = 0;
 	}

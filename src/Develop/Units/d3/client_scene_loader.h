@@ -55,7 +55,7 @@ void d3_DetachEntitySceneSubtree(int sceneSlotId);
 #endif
 
 #ifndef REBREW_SERVER
-char* d3_FindCachedModel(const char* name);
+char* d3_GetStock(const char* name);
 #endif
 
 #ifndef REBREW_SERVER

@@ -85,13 +85,13 @@
       "id": "m1",
       "label": "1 d3io_LOD_SWITCH",
       "value": "1",
-      "doc": "Models are loaded with all detail levels so that the engine can switch by distance (readers test (mode & 0x7f) == 1 in d3_AcquireModel, d3_LoadObj2Stock and d3_AttachCachedModelParts)."
+      "doc": "Models are loaded with all detail levels so that the engine can switch by distance (readers test (mode & 0x7f) == 1 in d3_PreloadStockObject, d3_LoadObj2Stock and d3_AttachStockObject)."
     },
     {
       "id": "m2",
       "label": "2 d3io_LOD_LOW",
       "value": "2",
-      "doc": "Only the low detail model variants are used (d3_FormatModelVariantName tests (mode & 0x7f) == 2)."
+      "doc": "Only the low detail model variants are used (d3_GetObjLODName tests (mode & 0x7f) == 2)."
     },
     {
       "id": "m4",
@@ -185,7 +185,7 @@
   "notes": [
     "The start value 2 comes from main_CreateGameWindowAndDevice:84 (seen by grep only; that file is not part of this slice part).",
     "A missing or unrecognized registry string leaves the mode unchanged. The registry values are only read when 'd3_registry_version' is 3.",
-    "Bit 0x80 of the mode is tested by d3_FormatModelVariantName:6; no writer of that bit was found in the files read here.",
+    "Bit 0x80 of the mode is tested by d3_GetObjLODName:6; no writer of that bit was found in the files read here.",
     "d3_ReadRegistryConfig has only a GOLDTL address."
   ]
 }
