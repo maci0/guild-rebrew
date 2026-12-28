@@ -8032,7 +8032,7 @@
   {
     "va": 4688176,
     "size": 48,
-    "name": "fcn.00478930"
+    "name": "gfx_CompareRGBPixel"
   },
   {
     "va": 4688224,
@@ -8042,27 +8042,27 @@
   {
     "va": 4688256,
     "size": 128,
-    "name": "fcn.00478980"
+    "name": "gfx_GetBMP24Size"
   },
   {
     "va": 4688384,
     "size": 325,
-    "name": "fcn.00478a00"
+    "name": "gfx_GetBMP24Data"
   },
   {
     "va": 4688720,
     "size": 122,
-    "name": "d2_LoadBmp24Surface"
+    "name": "gfx_LoadBMP24"
   },
   {
     "va": 4688848,
     "size": 122,
-    "name": "fcn.00478bd0"
+    "name": "gfx_Copy24To16"
   },
   {
     "va": 4688976,
     "size": 109,
-    "name": "fcn.00478c50"
+    "name": "gfx_Copy16To24"
   },
   {
     "va": 4689088,
@@ -8072,47 +8072,47 @@
   {
     "va": 4689856,
     "size": 91,
-    "name": "fcn.00478fc0"
+    "name": "gfx_KillSurface"
   },
   {
     "va": 4689952,
     "size": 179,
-    "name": "fcn.00479020"
+    "name": "gfx_LockSurface"
   },
   {
     "va": 4690144,
     "size": 53,
-    "name": "fcn.004790e0"
+    "name": "gfx_UnlockSurface"
   },
   {
     "va": 4690208,
     "size": 48,
-    "name": "fcn.00479120"
+    "name": "gfx_GetSurfaceInfo"
   },
   {
     "va": 4690256,
     "size": 808,
-    "name": "fcn.00479150"
+    "name": "gfx_CopySurfaceFX"
   },
   {
     "va": 4691072,
     "size": 51,
-    "name": "fcn.00479480"
+    "name": "gfx_CopySurface"
   },
   {
     "va": 4691136,
     "size": 324,
-    "name": "fcn.004794c0"
+    "name": "gfx_CopySurface2DD"
   },
   {
     "va": 4691472,
     "size": 176,
-    "name": "fcn.00479610"
+    "name": "gfx_CopyDD2Surface"
   },
   {
     "va": 4691648,
     "size": 178,
-    "name": "fcn.004796c0"
+    "name": "gfx_Clear"
   },
   {
     "va": 4691840,
@@ -8122,37 +8122,37 @@
   {
     "va": 4691920,
     "size": 279,
-    "name": "fcn.004797d0"
+    "name": "gfx_ClearRect"
   },
   {
     "va": 4692208,
     "size": 226,
-    "name": "fcn.004798f0"
+    "name": "gfx_GetPixel"
   },
   {
     "va": 4692448,
     "size": 369,
-    "name": "fcn.004799e0"
+    "name": "gfx_Plot"
   },
   {
     "va": 4692832,
     "size": 36,
-    "name": "fcn.00479b60"
+    "name": "gfx_FastPlot"
   },
   {
     "va": 4692880,
     "size": 96,
-    "name": "fcn.00479b90"
+    "name": "gfx_FastPlotClipped"
   },
   {
     "va": 4692976,
     "size": 216,
-    "name": "fcn.00479bf0"
+    "name": "gfx_DrawBox"
   },
   {
     "va": 4693200,
     "size": 43,
-    "name": "fcn.00479cd0"
+    "name": "gfx_SetClipping"
   },
   {
     "va": 4693248,

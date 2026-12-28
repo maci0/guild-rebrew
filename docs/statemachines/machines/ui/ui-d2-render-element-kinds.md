@@ -88,7 +88,7 @@ stateDiagram-v2
 | 12 | Input field | automatic |  | Between controls | The input field is on the screen surface. The renderer goes on to the next control. |  |  | `0x0046aaac` |
 | 13 | Which kind of control? | automatic | `kind == 0x43` | Text label | The control is of this kind, so the text label routine draws it. |  | `d2_SelectFont` `d2_DrawWordWrappedText` | `0x0046a935` |
 | 14 | Text label | automatic |  | Between controls | The text label is on the screen surface. The renderer goes on to the next control. |  |  | `0x0046aaac` |
-| 15 | Which kind of control? | automatic | `kind == 0x45` | Value gauge | The control is of this kind, so the value gauge routine draws it. |  | `d2_SetSurfaceClipRect` `d2_DrawValueGauge` | `0x0046aa26` |
+| 15 | Which kind of control? | automatic | `kind == 0x45` | Value gauge | The control is of this kind, so the value gauge routine draws it. |  | `gfx_SetClipping` `d2_DrawValueGauge` | `0x0046aa26` |
 | 16 | Value gauge | automatic |  | Between controls | The value gauge is on the screen surface. The renderer goes on to the next control. |  |  | `0x0046aaac` |
 | 17 | Which kind of control? | automatic | `kind == 0x47` | Raw bitmap | The control is of this kind, so the raw bitmap routine draws it. |  | `d2_DrawBitmapElement` | `0x0046aa8d` |
 | 18 | Raw bitmap | automatic |  | Between controls | The raw bitmap is on the screen surface. The renderer goes on to the next control. |  |  | `0x0046aaac` |

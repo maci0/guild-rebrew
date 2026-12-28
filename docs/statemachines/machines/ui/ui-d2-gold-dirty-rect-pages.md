@@ -48,8 +48,8 @@ stateDiagram-v2
 | 1 | Drawing page 0 | note |  | Drawing page 0 | The rectangle is cut to the screen, its left edge is moved to an even pixel and it is stored for later repair. | `count_a++` |  | `GOLD.d2_AddDirtyRect:43` |
 | 2 | Drawing page 1 | note | `count_b >= 768 \|\| empty_rect \|\| inside_view` | Drawing page 1 | The list is full, the part is empty, or it lies in the area that is redrawn anyway. Nothing is noted. |  |  | `GOLD.d2_AddDirtyRect:11` |
 | 3 | Drawing page 1 | note |  | Drawing page 1 | The rectangle is stored for the second page. | `count_b++` |  | `GOLD.d2_AddDirtyRect:43` |
-| 4 | Drawing page 0 | repair |  | Drawing page 0 | Every noted rectangle is copied from the clean interface picture to the screen and the list starts empty. | `repaired = count_a`<br>`count_a = 0` | `d2_BlitSurfaceToSurface` | `d2_FlushDirtyRects:10` |
-| 5 | Drawing page 1 | repair |  | Drawing page 1 | The second page is repaired from the same clean picture and its list starts empty. | `repaired = count_b`<br>`count_b = 0` | `d2_BlitSurfaceToSurface` | `d2_FlushDirtyRects:10` |
+| 4 | Drawing page 0 | repair |  | Drawing page 0 | Every noted rectangle is copied from the clean interface picture to the screen and the list starts empty. | `repaired = count_a`<br>`count_a = 0` | `gfx_CopySurface` | `d2_FlushDirtyRects:10` |
+| 5 | Drawing page 1 | repair |  | Drawing page 1 | The second page is repaired from the same clean picture and its list starts empty. | `repaired = count_b`<br>`count_b = 0` | `gfx_CopySurface` | `d2_FlushDirtyRects:10` |
 | 6 | Drawing page 0 | present | `flips` | Drawing page 1 | The page just drawn becomes visible and the game goes on with the other one. Its list still holds what was painted there two frames ago. |  |  | `0x0041e558` |
 | 7 | Drawing page 1 | present | `flips` | Drawing page 0 | The second page becomes visible and drawing returns to the first. |  |  | `0x0041e558` |
 | 8 | any state | present |  | same state | Window modes and copied fullscreen frames use one page only. |  |  | `0x0041e390` |

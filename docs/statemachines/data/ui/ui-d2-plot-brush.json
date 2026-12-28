@@ -134,7 +134,7 @@
       "from": "check",
       "to": "brush",
       "calls": [
-        "d2_LockSurface"
+        "gfx_LockSurface"
       ],
       "doc": "The point is valid. The window surface is locked for writing.",
       "src": "d2_Plot:17"
@@ -147,8 +147,8 @@
         "pixels = 1"
       ],
       "calls": [
-        "d2_WriteSurfacePixel",
-        "d2_UnlockSurface"
+        "gfx_Plot",
+        "gfx_UnlockSurface"
       ],
       "doc": "Thin brush: exactly the one pixel is colored.",
       "src": "d2_Plot:20"
@@ -161,8 +161,8 @@
         "pixels = 5"
       ],
       "calls": [
-        "d2_WriteSurfacePixel",
-        "d2_UnlockSurface"
+        "gfx_Plot",
+        "gfx_UnlockSurface"
       ],
       "doc": "Medium brush: the pixel and its four direct neighbors are colored.",
       "src": "d2_Plot:23"
@@ -175,8 +175,8 @@
         "pixels = 13"
       ],
       "calls": [
-        "d2_WriteSurfacePixel",
-        "d2_UnlockSurface"
+        "gfx_Plot",
+        "gfx_UnlockSurface"
       ],
       "doc": "Thick brush: a diamond two pixels wide around the point is colored.",
       "src": "d2_Plot:30"
@@ -185,7 +185,7 @@
       "from": "brush",
       "to": "drawn",
       "calls": [
-        "d2_UnlockSurface"
+        "gfx_UnlockSurface"
       ],
       "doc": "Any other radius draws nothing. The surface is only locked and unlocked.",
       "src": "d2_Plot:45"
@@ -194,6 +194,6 @@
   "notes": [
     "References are for the GOLDTL body.",
     "Other code sets d2_PlotRadius; this function only reads it. d2_DrawCityHistoryCharts sets its low byte to 1 or 0 while drawing the city history charts and restores it afterwards (d2_DrawCityHistoryCharts:18-105).",
-    "The result of d2_LockSurface is not checked; the pixels are written even when the lock fails."
+    "The result of gfx_LockSurface is not checked; the pixels are written even when the lock fails."
   ]
 }

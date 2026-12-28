@@ -113,7 +113,7 @@
       "event": "update",
       "calls": [
         "d2_QueueTexturedQuad",
-        "d2_ReadSurfacePixel",
+        "gfx_GetPixel",
         "d2_SetMouseTooltip"
       ],
       "doc": "The plan is drawn. Over a room the mouse tooltip shows the room's name.",

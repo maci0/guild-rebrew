@@ -117,7 +117,7 @@
         "ret = 0"
       ],
       "calls": [
-        "d2_ClearSurface",
+        "gfx_Clear",
         "d2_SetBackdropResource"
       ],
       "doc": "The screen is cleared and the menu backdrop is shown again.",
@@ -144,7 +144,7 @@
         "ret = 0"
       ],
       "calls": [
-        "d2_ClearSurface",
+        "gfx_Clear",
         "d2_SetBackdropResource"
       ],
       "doc": "The screen is cleared and the menu backdrop is shown again.",
@@ -179,7 +179,7 @@
         "ret = 0"
       ],
       "calls": [
-        "d2_ClearSurface",
+        "gfx_Clear",
         "d2_SetBackdropResource"
       ],
       "doc": "The screen is cleared and the menu backdrop is shown again.",

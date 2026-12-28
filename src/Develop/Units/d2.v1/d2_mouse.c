@@ -345,16 +345,16 @@ void d2_SetClipRect(int, int, int, int);
 int d2_FindResourceByName(const char* name);
 int d2_AllocAnimationSlot(short x, short y, void* img, int a4);
 extern int d2_HoverWheelWindow;
-void d2_ReleaseSurface(void* p);
+void gfx_KillSurface(void* p);
 extern int d2_HitWindowResult;
 #ifdef REBREW_GOLD
 void d2_PositionControl(short x, short y, int id);
 int d2_CreateElement(short x, short y, int type);
 int d2_MeasureTextWidth(const char* text, int font);
 extern int d2_HeadlineGoldBigResourceId;
-int d2_LockSurface(char*);
+int gfx_LockSurface(char*);
 int d2_DrawSpriteFromSet(int, int, int, char*, unsigned char);
-int d2_UnlockSurface(void*);
+int gfx_UnlockSurface(void*);
 int d2_SelectFont(int);
 int d2_DrawWordWrappedText(int, int, int, int, char*, char*, int);
 extern int tb_AnimationTicks;
@@ -602,7 +602,7 @@ void d2_DrawSpriteGridSlot(char* obj, int x, int y)
 		return;
 	}
 	had_surface = *(int*) (obj + 0x34);
-	if (had_surface == 0 && d2_LockSurface(obj) == 0) {
+	if (had_surface == 0 && gfx_LockSurface(obj) == 0) {
 		return;
 	}
 	old_x = d2_ClipLeft;
@@ -663,7 +663,7 @@ void d2_DrawSpriteGridSlot(char* obj, int x, int y)
 	d2_SelectFont(old_font);
 	d2_SetClipRect(old_x, old_y, old_width, old_height);
 	if (had_surface == 0) {
-		d2_UnlockSurface(obj);
+		gfx_UnlockSurface(obj);
 	}
 }
 
@@ -1053,18 +1053,18 @@ void d2_ShutdownOverlayState(void)
 	int i;
 
 	if (d2_mouse_TailRegistry.d2_OverlayCursorSurface) {
-		d2_ReleaseSurface(d2_mouse_TailRegistry.d2_OverlayCursorSurface);
+		gfx_KillSurface(d2_mouse_TailRegistry.d2_OverlayCursorSurface);
 		d2_mouse_TailRegistry.d2_OverlayCursorSurface = 0;
 	}
 	for (i = 0; i < 3; i++) {
 		if (((TexSlot*) d2_mouse_TailRegistry.d2_OverlayTexSlots)[i].tex) {
-			d2_ReleaseSurface(((TexSlot*) d2_mouse_TailRegistry.d2_OverlayTexSlots)[i].tex);
+			gfx_KillSurface(((TexSlot*) d2_mouse_TailRegistry.d2_OverlayTexSlots)[i].tex);
 			((TexSlot*) d2_mouse_TailRegistry.d2_OverlayTexSlots)[i].tex = 0;
 			((TexSlot*) d2_mouse_TailRegistry.d2_OverlayTexSlots)[i].a = -1;
 			((TexSlot*) d2_mouse_TailRegistry.d2_OverlayTexSlots)[i].b = -1;
 		}
 	}
-	d2_ReleaseSurface((*(TexSlot*) (&d2_mouse_TailRegistry.d2_OverlayLargeTexSlot)).tex);
+	gfx_KillSurface((*(TexSlot*) (&d2_mouse_TailRegistry.d2_OverlayLargeTexSlot)).tex);
 	(*(TexSlot*) (&d2_mouse_TailRegistry.d2_OverlayLargeTexSlot)).a = -1;
 	(*(TexSlot*) (&d2_mouse_TailRegistry.d2_OverlayLargeTexSlot)).b = -1;
 	(*(TexSlot*) (&d2_mouse_TailRegistry.d2_OverlayLargeTexSlot)).tex = 0;

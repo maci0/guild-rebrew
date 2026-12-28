@@ -186,7 +186,7 @@ void d3_ComputeObjectWorldBounds(float*, float*, char*);
 void d3_TransformPoint(char*, float*, float*);
 char* d3_CreateSceneModelObject(int, const float*, float*, char*);
 int d3_ApplyObjectAnimation(char*, char*, int);
-int d2_ClearSurface(void*);
+int gfx_Clear(void*);
 char d3_SetObjectVisible(char*, char);
 char d3_SetSubtreeVisible(int, unsigned char);
 void he_SetGfxInfoEnabledByKey(int, int);
@@ -522,9 +522,9 @@ void d2_RunKanoneUI(BUILDING_RECORD* obj)
 	*(u8*) (S_record->f_9c + 0x216) |= 0x10;
 	*(u8*) (S_record->f_9c + 0x214) &= 0x7f;
 #endif
-	d2_ClearSurface((void*) d2_ScreenSurface);
+	gfx_Clear((void*) d2_ScreenSurface);
 	main_RunFrameLoop(0, 0x86);
-	d2_ClearSurface((void*) d2_ScreenSurface);
+	gfx_Clear((void*) d2_ScreenSurface);
 	d2_ReleaseOverlaySprite(sp);
 
 	sp = d2_StartScreenFade(

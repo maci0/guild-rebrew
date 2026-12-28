@@ -262,7 +262,7 @@
         "released = kind"
       ],
       "calls": [
-        "d2_ReleaseSurface"
+        "gfx_KillSurface"
       ],
       "doc": "The slider's own surface is destroyed.",
       "src": "GOLD.d2_DestroyElement:39"

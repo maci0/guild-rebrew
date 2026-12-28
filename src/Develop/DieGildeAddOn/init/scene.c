@@ -556,7 +556,7 @@ void main_PumpWindowMessages(void);
 void sv_WaitForNetworkSync(int id);
 void cm_SendRandomMarktSlotDelta(int i);
 int d2_SetFormVisibility(int form_id, int visible);
-int d2_ClearSurface(int surface);
+int gfx_Clear(int surface);
 void cm_RequestSysMessage(char id, char* args);
 void cm_SetGameSpeedSetting(int speed);
 Player_gm_InitCityAndTradeState* gm_GetGuildHall(int);
@@ -3520,7 +3520,7 @@ int ls_StartNetworkGame(char* path)
 	d2_SetFormVisibility(app_RuntimeRecords.d2_LoadingScreenFormId, 1);
 	WritePrivateProfileStringA("Network", "Name", d2_NewGameSlots.d2_MenuPlayerSetup + 0x0a, file);
 	WritePrivateProfileStringA("Network", "Familienname", d2_NewGameSlots.d2_MenuPlayerSetup + 0x2a, file);
-	d2_ClearSurface(*&d2_ScreenSurface);
+	gfx_Clear(*&d2_ScreenSurface);
 	d2_SetBackdropResource(((unsigned short) gm_RandomMod(2) != 1) ? 0x791 : 0x78e);
 	d2_RenderAndPresentFrame();
 	if (*&nt_NetSyncFlags & 1) {

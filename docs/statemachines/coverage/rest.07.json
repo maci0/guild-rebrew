@@ -806,7 +806,7 @@
     "reason": "Queues a textured quad into d2_QueuedQuads, flushing at 0x400 entries, then increments d2_QueuedQuadCount and d2_DrawDepthIndex (native inc of 0x772608 at 0x47bdba)."
   },
   {
-    "functions": ["d2_ReadBmpDimensions"],
+    "functions": ["gfx_GetBMPSize"],
     "verdict": "stateless",
     "reason": "Opens a BMP file, reads the info header and returns height<<16|width for an 8 bit plane with no or RLE8 compression, -2 for other formats and -1 when the file cannot be opened."
   },

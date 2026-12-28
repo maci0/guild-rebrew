@@ -229,7 +229,7 @@
         "he_GetActiveKrediteByBorrower",
         "gm_AccumulateTyped2",
         "d2_ToggleActionPopupBar",
-        "d2_ClearSurface",
+        "gfx_Clear",
         "d2_SetBackdropResource",
         "d2_AddWindowScrollButtons",
         "sb_PlayVoice"

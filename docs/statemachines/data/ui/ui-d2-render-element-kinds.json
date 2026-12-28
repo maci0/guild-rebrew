@@ -253,7 +253,7 @@
       "to": "gauge",
       "guard": "kind == 0x45",
       "calls": [
-        "d2_SetSurfaceClipRect",
+        "gfx_SetClipping",
         "d2_DrawValueGauge"
       ],
       "doc": "The control is of this kind, so the value gauge routine draws it.",

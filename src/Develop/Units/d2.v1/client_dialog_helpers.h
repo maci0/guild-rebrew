@@ -187,7 +187,7 @@ void d2_OpenFriedhofGehilfenDialog(char* e);
 #endif
 
 #ifndef REBREW_SERVER
-int d2_ReadBmpDimensions(const char* name);
+int gfx_GetBMPSize(const char* name);
 #endif
 
 #ifndef REBREW_SERVER

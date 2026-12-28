@@ -21,7 +21,7 @@
     "reason": "Selection sort of the crime record array by the kind byte at +0x1c."
   },
   {
-    "functions": ["d2_SwapWordBytesExceptLast"],
+    "functions": ["SYSTEM_MotorolaToIntel"],
     "verdict": "stateless",
     "reason": "Byte-swaps each 16-bit word of a buffer except the last one and returns 1."
   },

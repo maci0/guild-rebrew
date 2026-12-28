@@ -135,7 +135,7 @@ through `IDirect3DDevice8`.
 | `d2_DrawSpriteFromSet` | Gold checks the frame number and draws from a shape bank; T&L draws a tinted sprite |
 | `d2_InitHudPanels` | Gold cuts one shape for the right bar; T&L creates three tiled surfaces |
 | `d2_OpenJournalBook` | T&L puts the page textures into the materials of the book itself; Gold updates the object lighting |
-| `d2_ReleaseSurface`, `d2_UnlockSurface` | Gold frees the pixel memory and calls the surface functions; T&L calls the texture and its level |
+| `gfx_KillSurface`, `gfx_UnlockSurface` | Gold frees the pixel memory and calls the surface functions; T&L calls the texture and its level |
 | `d2_RenderAndPresentFrame` | Gold flushes dirty rectangles and locks the screen surface; T&L renders everything and presents |
 | `d2_RestoreHudPanels` | Gold redraws the theme, copies surfaces and fades; T&L clears, recentres the view and places the top bar |
 | `d2_SetBackdropResource` | Gold draws the resource to both surfaces; T&L stores the resource and counts the reference |
@@ -161,6 +161,17 @@ Native paths attested in the binaries' strings: `DieGildeAddOn\auxillary\plant.c
 `Units\d3\{d3_d3d,d3_engine,d3_interface,d3_sky,ts_texture}.c`,
 `Units\d3_tools\d3_tools.c`, `Units\dd_vesa\Dd_vesa.c`, `Units\Error\Error.c`, `Units\m_alloc\m_alloc.c`,
 `Units\Msx\msx.c`, `Units\net\{broadcast,net}.c`, `Units\vfs\vfs.c`.
+
+### 2D graphics
+
+Base `Units/d2/gfx.c` names the bitmap readers and surface operations.
+Gold's DirectDraw clients cite `Units/d2.v1/GFX.C` through `gfx_CreateSurface`.
+The reconstructed `GFX.c` uses a lowercase extension for C compilation.
+The base and Gold routines share the default flags in `gfx_CopySurface`,
+the clipped bounds in `gfx_FastPlotClipped` and the byte-swap loop in
+`SYSTEM_MotorolaToIntel`. Gold keeps the renderer-specific surface bodies.
+Base `gfx_SetRGBPixel` operates on a file. Gold's `d2_WritePixelRgb` writes
+three bytes to a supplied buffer.
 
 ### D3 engine
 

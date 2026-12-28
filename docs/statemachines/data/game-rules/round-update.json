@@ -271,7 +271,7 @@
         "sv_WaitForNetworkSync",
         "cut_ResetEventSlots",
         "cut_RunPendingCutscenes",
-        "d2_ClearSurface",
+        "gfx_Clear",
         "d2_SetBackdropResource",
         "he_TickEventDeals",
         "he_TickApEvents",

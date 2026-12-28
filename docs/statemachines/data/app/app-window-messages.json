@@ -155,7 +155,7 @@
       ],
       "calls": [
         "ValidateRect",
-        "d2_ClearSurface"
+        "gfx_Clear"
       ],
       "doc": "The background is not erased by Windows; the game clears its own surface if it exists.",
       "src": "main_WindowProc:15"

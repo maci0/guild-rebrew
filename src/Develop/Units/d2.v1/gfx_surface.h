@@ -87,7 +87,7 @@ typedef struct GFX_SURFACE {
 /* SIZE 0x40 (Gold), 0x5c (T&L) */
 
 GFX_SURFACE* gfx_CreateSurface(GFX_SURFACE* src, int flags);
-int d2_LockSurface(GFX_SURFACE* surface);
-int d2_UnlockSurface(GFX_SURFACE* surface);
+int gfx_LockSurface(GFX_SURFACE* surface);
+int gfx_UnlockSurface(GFX_SURFACE* surface);
 
 #endif

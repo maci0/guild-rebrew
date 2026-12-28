@@ -41,6 +41,7 @@ Prefix witnesses in the current source tree:
 | `pf_` | Base `Units/pathfind/pathfind.c` names `pf_FindPath`, `pf_DoFindPath`, `pf_EvalFlds` and `pf_InvertPath`. Gold retains their call relationships and adds a separate forward search. |
 | `tb_` | Base `Units/timebase/timebase.c` names all seven timer routines. Gold retains their order and the 32-slot callback table. |
 | `shp_` | Base `Units/d2/shapes/` assembly labels corroborated by instruction runs in both Gold DirectDraw clients. [Assembly audit](handwritten-asm.md#gold-directdraw-rle-blitters) |
+| `gfx_` | Base `Units/d2/gfx.c` surface and bitmap routines. Gold cites the later `Units/d2.v1/GFX.C` path in `gfx_CreateSurface`. |
 | `BFGet*` | Base `Units/d3/d3_io_binary.c` names the binary scene handlers. Confirm inherited callbacks by their tag and behavior in Gold. Preserve the spelling of the handlers and their parser helpers, including `LoadBF` and `GetBFTagID`. |
 | `rndm_`, `rndu_`, `rndv_` | Base `F3/f3_randomevents.c` names the 69-entry `rndv_ExFunc` table and its routines. Check the event ID, callback behavior, and shared entries in each Gold edition. |
 
@@ -58,6 +59,7 @@ corroborate each name with its effect or a surviving diagnostic.
 Use an earlier build's symbol spelling after matching the routine by behavior,
 call relationships and native order. Prefer an attested Gold spelling when it
 differs. Strip Watcom name decoration and resolve the Gold address independently.
+Gold diagnostics establish the case of `ch_Updatelowpoly` and `vfs_init`.
 `d3q_Delete_` supplies `d3q_Delete` for the Gold routine that frees the object
 links and four child nodes recursively. Keep the catalog and validated
 base addresses distinct in the evidence record.

@@ -6359,7 +6359,7 @@ instruction, and edition differences.
 
 ### [BMP pixel loader with RLE8 decoder](machines/ui/ui-bmp-rle8-decode.md)
 
-- In d2_GetBMPData end of bitmap sets rowIndex to the signed biHeight while the loop compares against abs(biHeight). For a top-down file (negative height) its loop would not end on that escape. vfs_LoadBmpBuffer uses abs(biHeight) there and ends.
+- In gfx_GetBMPData end of bitmap sets rowIndex to the signed biHeight while the loop compares against abs(biHeight). For a top-down file (negative height) its loop would not end on that escape. vfs_LoadBmpBuffer uses abs(biHeight) there and ends.
 - The decoder does not bound col or row against the buffer size.
 - The open call at 0x004754be goes to 0x0064e2f9, which pushes share mode 0x40 and calls __fsopen 0x0064e2c8; that calls __openfile 0x00656f4b, which parses the mode a byte at a time (0x00656f64). So the call is fopen with a narrow path and the narrow mode "rb" at 0x006750e8 (bytes 72 62 00). The library listing names 0x0064e2f9 __wfopen because fopen and _wfopen have the same bytes apart from the call target.
 - The function has a GOLDTL address only.
@@ -6987,11 +6987,11 @@ instruction, and edition differences.
 - The Z order loop scans indices 0 to capacity - 2, so its test for the last index can never be true.
 - The child list search never fails safely: when the id is not in the parent's list the loop ends with i = n, the decrement makes it n - 1, and the code removes the last child id and decrements the count anyway (d2_DestroyElement:57-65). When the id is found, the memmove copies (n - i) entries, one more than remain after it.
 - The names of kinds 4 and 0x41 are inferred from the teardown calls. control_kinds.h names only 9, 0x40, 0x43, 0x46 and 0x47.
-- Same code in GOLDDETL (0x0045e930). GOLD uses d2_DestroyElement (0x0046e700, RELOC, so its C body is proven), which has the same switch with three differences: kind 0x45 also has a teardown (d2_ReleaseSurface of the surface at +0x98), kind 0x47 frees a buffer at +0x7c with m_FreeTracked and clears it instead of releasing a surface at +0x8c, and the Z order stack holds 0x300 entries (last index 0x2ff, which the loop also cannot reach). The common part (resource reference for kinds below 0x40, child list removal, dirty rectangle, highest id update, slot clear) is the same.
+- Same code in GOLDDETL (0x0045e930). GOLD uses d2_DestroyElement (0x0046e700, RELOC, so its C body is proven), which has the same switch with three differences: kind 0x45 also has a teardown (gfx_KillSurface of the surface at +0x98), kind 0x47 frees a buffer at +0x7c with m_FreeTracked and clears it instead of releasing a surface at +0x8c, and the Z order stack holds 0x300 entries (last index 0x2ff, which the loop also cannot reach). The common part (resource reference for kinds below 0x40, child list removal, dirty rectangle, highest id update, slot clear) is the same.
 
 ### [GUI window slot lifecycle](machines/ui/ui-window-lifecycle.md)
 
-- The call order in d2_CreateWindow (three gfx_CreateSurface calls, d2_ClearSurface, d2_AllocateElement, m_alloc, three d2_AddElementToWindow calls, m_alloc) and the flag tests and field writes were checked in the GOLDTL listing (0x0046e940 to 0x0046ecf5) and match the C body: record fields +4 to +0x24, +0x270, +0x274, +0x288, +0x254 to +0x25c, +0x3a4 = 0.65f, surfaces +0x30, +0x34, +0x38, the kind 0x40 control (+8 = index + 0x400, +0x88 = index, clip, mode 2, data = record), +0x278 to +0x290 (+0x290 is the used flag the free slot scan tests), -1 in +0x398, +0x3b8, +0x3bc, +0x3c0, child storage +0x28 and text storage +0x3c.
+- The call order in d2_CreateWindow (three gfx_CreateSurface calls, gfx_Clear, d2_AllocateElement, m_alloc, three d2_AddElementToWindow calls, m_alloc) and the flag tests and field writes were checked in the GOLDTL listing (0x0046e940 to 0x0046ecf5) and match the C body: record fields +4 to +0x24, +0x270, +0x274, +0x288, +0x254 to +0x25c, +0x3a4 = 0.65f, surfaces +0x30, +0x34, +0x38, the kind 0x40 control (+8 = index + 0x400, +0x88 = index, clip, mode 2, data = record), +0x278 to +0x290 (+0x290 is the used flag the free slot scan tests), -1 in +0x398, +0x3b8, +0x3bc, +0x3c0, child storage +0x28 and text storage +0x3c.
 - Flags seen in the body: 1 translucent (alpha 0.65, plus overlay surface with 0x1000), 4 border resource, 8 icon at the top left, 0x10 text storage, 0x20 two scroll icons at the right edge, 0x200 scrolling content, 0x1000 own background surface, 0x10000 effect surface.
 - Small owners that only close their window and reset the stored id to -1: d2_CloseInventoryPanel (d2_CloseWindow), d2_CloseExpelWorkersWindow (GOLD, through d2_DestroyForm) and d2_CloseAllEntityStatusPopups (32 ids, d2_CloseWindow).
 - d2_CreateWindow returns the window table index, not the control id: eax is the slot index saved at 0x0046e98b and returned at 0x0046ece6, also stored in d2_CurrentWindowId (0x772514). The window's control id is kept in record +0x27c. d2_CloseWindow takes the same index, so callers need no conversion.
@@ -7576,7 +7576,7 @@ instruction, and edition differences.
 
 - References are for the GOLDTL body.
 - Other code sets d2_PlotRadius; this function only reads it. d2_DrawCityHistoryCharts sets its low byte to 1 or 0 while drawing the city history charts and restores it afterwards (d2_DrawCityHistoryCharts:18-105).
-- The result of d2_LockSurface is not checked; the pixels are written even when the lock fails.
+- The result of gfx_LockSurface is not checked; the pixels are written even when the lock fails.
 
 ### [Pamphlet (smear campaign) order dialog, action 0x35](machines/ui/ui-d2-action-0x35-dialog.md)
 
@@ -8068,7 +8068,7 @@ instruction, and edition differences.
 ### [Shared texture surface reference count](machines/ui/ui-d2-texture-surface-refcount.md)
 
 - d2_BuildShapeBank creates the surfaces and raises d2_TextureSurfaceCount and d2_TextureMemoryBytes; it was not read in full for this machine.
-- d2_BuildShapeBank is a second writer of +0x48. When DXT5 textures are on, it copies each finished sheet into a new DXT5 surface, points every node of that sheet at it and raises the new surface's count once per node (native 0x0047b53d..0x0047b55b). The old sheet surface, whose count d2_AppendShapeNode had raised, is then released directly with d2_ReleaseSurface (0x0047b562), outside this count.
+- d2_BuildShapeBank is a second writer of +0x48. When DXT5 textures are on, it copies each finished sheet into a new DXT5 surface, points every node of that sheet at it and raises the new surface's count once per node (native 0x0047b53d..0x0047b55b). The old sheet surface, whose count d2_AppendShapeNode had raised, is then released directly with gfx_KillSurface (0x0047b562), outside this count.
 
 ### [Slider control input](machines/ui/ui-d2-slider-input.md)
 
@@ -8482,7 +8482,7 @@ instruction, and edition differences.
 
 ### [UI surface lock state](machines/ui/ui-d2-surface-lock.md)
 
-- References to d2_LockSurface are for the GOLDTL body. The GOLD body (GOLD.d2_LockSurface) uses DirectDraw Lock with an error report, keeps the lock flag at +0x34, has no open test and no failure path: a failed Lock is only logged and the surface is still marked locked with ret 1 (GOLD.d2_LockSurface:7-40, GOLD RELOC).
+- References to gfx_LockSurface are for the GOLDTL body. The GOLD body (GOLD.d2_LockSurface) uses DirectDraw Lock with an error report, keeps the lock flag at +0x34, has no open test and no failure path: a failed Lock is only logged and the surface is still marked locked with ret 1 (GOLD.gfx_LockSurface:7-40, GOLD RELOC).
 
 ### [Unterschlagung (embezzlement) dialog](machines/ui/ui-d2-unterschlagung-dialog.md)
 

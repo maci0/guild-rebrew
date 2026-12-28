@@ -67,7 +67,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Waiting for a message | message | `msg == 2 \|\| msg == 0x10` | Close or destroy | The window is being closed, so the program is asked to end. | `ret = 0` | `PostQuitMessage` | `main_WindowProc:9` |
 | 1 | Waiting for a message | message | `msg == 0x0f` | Paint | A repaint request is acknowledged without drawing. | `ret = 0` | `ValidateRect` | `main_WindowProc:12` |
-| 2 | Waiting for a message | message | `msg == 0x14` | Message 0x14 | The background is not erased by Windows; the game clears its own surface if it exists. | `ret = 1` | `ValidateRect` `d2_ClearSurface` | `main_WindowProc:15` |
+| 2 | Waiting for a message | message | `msg == 0x14` | Message 0x14 | The background is not erased by Windows; the game clears its own surface if it exists. | `ret = 1` | `ValidateRect` `gfx_Clear` | `main_WindowProc:15` |
 | 3 | Waiting for a message | message | `msg == 0x1c` | Application activated or deactivated | Focus changed; devices, audio and the game timer follow the new focus state. | `ret = 0` |  | `main_WindowProc:20` |
 | 4 | Waiting for a message | message | `msg == 0x20a` | Message 0x20a | The wheel message is consumed so Windows does not process it. | `ret = 1` | `ValidateRect` | `main_WindowProc:82` |
 | 5 | Waiting for a message | message | `msg == 0x218 && wparam == 0` | Power request | A suspend query is refused. 0x424D5144 is BROADCAST_QUERY_DENY. | `ret = 0x424d5144` |  | `main_WindowProc:85` |

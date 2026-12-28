@@ -106,7 +106,7 @@ void* gm_SearchTable67(int);
 unsigned short* gm_StartFilteredEntitySearch(int, ...);
 #if !defined(REBREW_GOLD)
 char* cut_getrandseed(void);
-void d2_ClearSurface();
+void gfx_Clear();
 void d3_BlendSceneLightingPreset(int, int, float, int);
 void* evt_FindScriptById(int);
 void* evt_LoadGfxScript();
@@ -3064,7 +3064,7 @@ void cut_HandleProzessEvent(char* context, int* ev)
 }
 
 #if defined(REBREW_GOLD)
-void d2_ClearSurface();
+void gfx_Clear();
 #endif
 /* --- d3_SpawnBlutlacheEffect.c --- */
 
@@ -5490,10 +5490,10 @@ void cut_WaitTicks(int);
 
 #ifdef REBREW_GOLD
 extern char* d2_GoldUiDrawingSurface;
-void d2_BlitSurfaceToSurface(int src_x, int src_y, int width, int height, int src, int dst_x, int dst_y, int dst);
+void gfx_CopySurface(int src_x, int src_y, int width, int height, int src, int dst_x, int dst_y, int dst);
 /* Shows the cleared screen: copies it to the back surface, runs one frame and copies it back. */
 #define PRESENT_CLEARED_SCREEN()                                                                                       \
-	d2_BlitSurfaceToSurface(                                                                                           \
+	gfx_CopySurface(                                                                                                   \
 		0,                                                                                                             \
 		0,                                                                                                             \
 		d2_ViewportWidth,                                                                                              \
@@ -5504,7 +5504,7 @@ void d2_BlitSurfaceToSurface(int src_x, int src_y, int width, int height, int sr
 		(int) d2_GoldUiDrawingSurface                                                                                  \
 	);                                                                                                                 \
 	main_RunFrameLoop(0, 0x86);                                                                                        \
-	d2_BlitSurfaceToSurface(                                                                                           \
+	gfx_CopySurface(                                                                                                   \
 		0,                                                                                                             \
 		0,                                                                                                             \
 		d2_ViewportWidth,                                                                                              \
@@ -5590,7 +5590,7 @@ void cut_SwitchEntityScene(unsigned char* entity, unsigned int sceneId)
 	if ((d2_VisitedBuilding == entity && ((BUILDING_RECORD*) entity)->interior_object_id == sceneId) ||
 		(d2_InteriorBuilding == entity && ((BUILDING_RECORD*) entity)->interior_object_id == sceneId)) {
 		if (*((unsigned char*) cut_ActiveCutscene + 0x26) & 0x20) {
-			d2_ClearSurface(d2_ScreenSurface);
+			gfx_Clear(d2_ScreenSurface);
 			PRESENT_CLEARED_SCREEN()
 		}
 		if (cut_BlackFadeOverlay) {
@@ -5648,7 +5648,7 @@ void cut_SwitchEntityScene(unsigned char* entity, unsigned int sceneId)
 			he_SalonSceneFlags &= 0xfffffffd;
 		}
 		if (*((unsigned char*) cut_ActiveCutscene + 0x26) & 0x20) {
-			d2_ClearSurface(d2_ScreenSurface);
+			gfx_Clear(d2_ScreenSurface);
 			PRESENT_CLEARED_SCREEN()
 		}
 		if (cut_BlackFadeOverlay) {
@@ -5956,9 +5956,9 @@ void cut_StartSceneCutscene(char* sceneName)
 #endif
 	}
 	if ((((char*) cut_ActiveCutscene)[0x26] & 0x20) != 0) {
-		d2_ClearSurface(d2_ScreenSurface);
+		gfx_Clear(d2_ScreenSurface);
 #ifdef REBREW_GOLD
-		d2_BlitSurfaceToSurface(
+		gfx_CopySurface(
 			0,
 			0,
 			d2_ViewportWidth,
@@ -5969,7 +5969,7 @@ void cut_StartSceneCutscene(char* sceneName)
 			CUT_BACK_SURFACE
 		);
 		main_RunFrameLoop(0, 0x86);
-		d2_BlitSurfaceToSurface(
+		gfx_CopySurface(
 			0,
 			0,
 			d2_ViewportWidth,

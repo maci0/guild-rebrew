@@ -4999,7 +4999,7 @@ int amt_CollectOfficeHolderRecords(int max, int a, int* out)
 extern int d2_CityMapPreviewSurface;
 
 extern float d2_CityMapScale;
-int d2_LoadBmp24Surface(char*);
+int gfx_LoadBMP24(char*);
 int d2_CreateTiledSurface(int, int, int, int, int*, int);
 #ifdef REBREW_GOLD
 typedef struct {
@@ -5010,11 +5010,11 @@ typedef struct {
 	int pixels;
 } D2_BMP24_SURFACE;
 int gfx_CreateSurface(int*, int);
-void d2_LockSurface(int);
-void d2_CopyRgb24ToSurface16(int, int, int, int, int, int, int, int);
-void d2_ReleaseSurface(D2_BMP24_SURFACE*);
+void gfx_LockSurface(int);
+void gfx_Copy24To16(int, int, int, int, int, int, int, int);
+void gfx_KillSurface(D2_BMP24_SURFACE*);
 #else
-void d2_ReleaseSurface(int*);
+void gfx_KillSurface(int*);
 #endif
 /* ADDRESS: GOLD 0x005b21e0 */
 /* ADDRESS: GOLDTL 0x005bd820 */
@@ -5032,7 +5032,7 @@ void d2_LoadCityMapImage(void)
 		d2_PathTables.d2_ResourceBaseDir,
 		gm_TownBaseBlock.gm_TownTable + gm_ActiveTownIndex * 756
 	);
-	img = (D2_BMP24_SURFACE*) d2_LoadBmp24Surface(path);
+	img = (D2_BMP24_SURFACE*) gfx_LoadBMP24(path);
 	if (img != 0) {
 		{
 			int desc[16];
@@ -5040,14 +5040,14 @@ void d2_LoadCityMapImage(void)
 			desc[1] = img->w;
 			desc[2] = img->h;
 			d2_CityMapPreviewSurface = gfx_CreateSurface(desc, 0xb);
-			d2_LockSurface(d2_CityMapPreviewSurface);
-			d2_CopyRgb24ToSurface16(0, 0, img->w, img->h, img->pixels, 0, 0, d2_CityMapPreviewSurface);
+			gfx_LockSurface(d2_CityMapPreviewSurface);
+			gfx_Copy24To16(0, 0, img->w, img->h, img->pixels, 0, 0, d2_CityMapPreviewSurface);
 			citymap_Storage.d2_CityMapWidth = img->w;
 			citymap_Storage.d2_CityMapHeight = img->h;
 		}
 		d2_CityMapScale = (citymap_Storage.d2_CityMapWidth >= 0x780) ? 7.5f : 5.33f;
-		d2_UnlockSurface((void*) d2_CityMapPreviewSurface);
-		d2_ReleaseSurface(img);
+		gfx_UnlockSurface((void*) d2_CityMapPreviewSurface);
+		gfx_KillSurface(img);
 	}
 #else
 	char path[0x104];
@@ -5063,7 +5063,7 @@ void d2_LoadCityMapImage(void)
 		d2_PathTables.d2_ResourceBaseDir,
 		gm_TownBaseBlock.gm_TownTable + gm_ActiveTownIndex * 756
 	);
-	img = (int*) d2_LoadBmp24Surface(path);
+	img = (int*) gfx_LoadBMP24(path);
 	if (img != 0) {
 		d2_CityMapPreviewSurface = d2_CreateTiledSurface(0, 0, img[1], img[2], img, 0x100);
 		citymap_Storage.d2_CityMapWidth = img[1];
@@ -5072,7 +5072,7 @@ void d2_LoadCityMapImage(void)
 		if (citymap_Storage.d2_CityMapWidth < 0x780) {
 			d2_CityMapScale = 5.33f;
 		}
-		d2_ReleaseSurface(img);
+		gfx_KillSurface(img);
 	}
 #endif
 }
@@ -12249,7 +12249,7 @@ void d2_ClearPreviewTexture(void)
 {
 #ifdef REBREW_GOLD
 	if (*&d2_CityMapPreviewSurface != 0) {
-		d2_ReleaseSurface((D2_BMP24_SURFACE*) *&d2_CityMapPreviewSurface);
+		gfx_KillSurface((D2_BMP24_SURFACE*) *&d2_CityMapPreviewSurface);
 	}
 	*&d2_CityMapPreviewSurface = 0;
 #else

@@ -438,7 +438,7 @@ void d2_SetOverlayAnimation(int, int);
 int d2_SetFormVisibility(int, int);
 void d2_ClearBackdropResource(void);
 void d3_SetViewVolume(float, float, float, float, int, int, int, int, int);
-void d2_ClearSurface(int);
+void gfx_Clear(int);
 void d2_SetBackdropResource(int);
 void d2_PositionFormWindows(int, int);
 void d2_CenterForm(int, int);
@@ -503,13 +503,13 @@ void main_LoadCitySelectionScene(char*, int);
 
 #if defined(REBREW_GOLD)
 void d3_FreeSlotBufferTables(void);
-void d2_BlitSurfaceToSurface(int src_x, int src_y, int width, int height, int src, int dst_x, int dst_y, int dst);
+void gfx_CopySurface(int src_x, int src_y, int width, int height, int src, int dst_x, int dst_y, int dst);
 unsigned char dd_RestoreAllSurfacesIfActive(void);
 unsigned char main_ReturnTrue8000(void);
 void d2_FlushDirtyRects(void);
-int d2_LockSurface(char* s);
+int gfx_LockSurface(char* s);
 void d2_RenderAllElements(void);
-int d2_UnlockSurface(void* obj);
+int gfx_UnlockSurface(void* obj);
 void dd_PresentDrawingBuffer(void);
 void msx_ReacquireAllWaveDrivers(int window, int message);
 int msx_ReleaseAllDrivers(void);
@@ -938,7 +938,7 @@ LRESULT CALLBACK main_WindowProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lPa
 		if (d2_GoldUiDrawingSurface == 0) {
 			return 1;
 		}
-		d2_BlitSurfaceToSurface(
+		gfx_CopySurface(
 			0,
 			0,
 			((int*) d2_ScreenSurface)[1],
@@ -962,8 +962,8 @@ LRESULT CALLBACK main_WindowProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lPa
 			while (d3_HardwareRendering && !main_ReturnTrue8000()) {
 			}
 			d2_FlushDirtyRects();
-			if (d2_LockSurface((char*) d2_ScreenSurface)) {
-				d2_BlitSurfaceToSurface(
+			if (gfx_LockSurface((char*) d2_ScreenSurface)) {
+				gfx_CopySurface(
 					0,
 					0,
 					((int*) d2_ScreenSurface)[1],
@@ -974,9 +974,9 @@ LRESULT CALLBACK main_WindowProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lPa
 					d2_ScreenSurface
 				);
 				d2_RenderAllElements();
-				d2_UnlockSurface((void*) d2_ScreenSurface);
+				gfx_UnlockSurface((void*) d2_ScreenSurface);
 				dd_PresentDrawingBuffer();
-				d2_BlitSurfaceToSurface(
+				gfx_CopySurface(
 					0,
 					0,
 					((int*) d2_ScreenSurface)[1],
@@ -1041,7 +1041,7 @@ LRESULT CALLBACK main_WindowProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lPa
 	case WM_GETMINMAXINFO_VALUE:
 		ValidateRect(hWnd, 0);
 		if (d2_ScreenSurface) {
-			d2_ClearSurface(d2_ScreenSurface);
+			gfx_Clear(d2_ScreenSurface);
 		}
 		return 1;
 	case WM_ACTIVATEAPP:
@@ -2114,7 +2114,7 @@ int d2_StartLocalSessionSetup(void)
 			return 1;
 		}
 	}
-	d2_ClearSurface(d2_ScreenSurface);
+	gfx_Clear(d2_ScreenSurface);
 	d2_SetBackdropResource(0x797);
 	return 0;
 }
@@ -6192,7 +6192,7 @@ int d2_StartSinglePlayerChooseCity(void)
 	(*(char*) &gm_PlayerCount) = 1;
 	r = d2_RunChooseCityDialog(1, 0);
 	if (r == 0) {
-		d2_ClearSurface(d2_ScreenSurface);
+		gfx_Clear(d2_ScreenSurface);
 		d2_SetBackdropResource(0x797);
 	}
 	return r;
@@ -6374,7 +6374,7 @@ void main_FadeOutToBlack(void)
 	}
 	d2_DestroyForm(app_RuntimeRecords.d2_LoadingScreenFormId);
 	d2_ClearBackdropResource();
-	d2_ClearSurface(d2_ScreenSurface);
+	gfx_Clear(d2_ScreenSurface);
 	d2_SuppressOverlay = 0;
 	d2_ReleaseOverlaySprite(p);
 }
@@ -7813,7 +7813,7 @@ void d2_RunRoundSummaryDialog(void)
 	)[(((unsigned short) (*(int*) &gm_LocalPlayerSlot)) & 0xffff) * 0x21c]);
 	io_AppendText((char*) (0x2029), ((n - e1ec) - f1e8) - owed);
 	d2_ToggleActionPopupBar(0xffff);
-	d2_ClearSurface(d2_ScreenSurface);
+	gfx_Clear(d2_ScreenSurface);
 	d2_SetBackdropResource(0x79d);
 	gm_RoundSummaryShown = 1;
 	d2_BoundsBlock.d2_DirtyMinX = 0;
@@ -8605,7 +8605,7 @@ void gm_RunRoundUpdate(void)
 		d2_BoundsBlock.d2_DirtyMaxX = d2_ViewportWidth;
 		d2_BoundsBlock.d2_DirtyMaxY = 0;
 		d2_BoundsBlock.d2_DirtyMinY = (*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight));
-		d2_ClearSurface(*&d2_ScreenSurface);
+		gfx_Clear(*&d2_ScreenSurface);
 		d2_SetBackdropResource(0x79d);
 	}
 	he_TickEventDeals();

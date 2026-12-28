@@ -905,8 +905,6 @@ Game functions cited as the source of a machine.
 | `d2_FrameTimerCallback` | [Surfaces, shapes and start-up](machines/ui/map-ui-drawing.md) | source | EXACT |
 | `d2_FreeAnimTrackList` | [2D resource cache entry](machines/ui/ui-d2-resource-cache.md) | source | EXACT |
 | `d2_FreeHudRectSlot` | [HUD click rectangle slots](machines/ui/ui-d2-hud-rect-slots.md) | source | EXACT |
-| `d2_GetBMPData` | [BMP pixel loader with RLE8 decoder](machines/ui/ui-bmp-rle8-decode.md) | source | EXACT |
-| `d2_GetBMPData` | [Surfaces, shapes and start-up](machines/ui/map-ui-drawing.md) | source | EXACT |
 | `d2_GetResourceData` | [2D resource cache entry](machines/ui/ui-d2-resource-cache.md) | source | EXACT |
 | `d2_GetTutSubStepIndex` | [Tutorial lesson sub-step counter](machines/ui/ui-d2-tutorial-substep.md) | source | EXACT |
 | `d2_HandleEntityChooser` | [City map building chooser](machines/ui/ui-d2-entity-chooser.md) | source | EXACT |
@@ -933,8 +931,6 @@ Game functions cited as the source of a machine.
 | `d2_LoadForm` | [Form slot](machines/ui/ui-d2-form-slot.md) | native | EXACT |
 | `d2_LoadForm` | [Windows and controls](machines/ui/map-ui-widgets.md) | native | EXACT |
 | `d2_LoadFormDirect` | [Form slot](machines/ui/ui-d2-form-slot.md) | source | EXACT |
-| `d2_LockSurface` | [Surfaces, shapes and start-up](machines/ui/map-ui-drawing.md) | source | EXACT |
-| `d2_LockSurface` | [UI surface lock state](machines/ui/ui-d2-surface-lock.md) | source | EXACT |
 | `d2_MarkDialogFormControls` | [Hide and restore the controls of open forms](machines/ui/ui-d2-dialog-controls-mark.md) | source | EXACT |
 | `d2_MarkDialogFormControls` | [Windows and controls](machines/ui/map-ui-widgets.md) | source | EXACT |
 | `d2_Open` | [2D UI layer start-up (d2_Open)](machines/ui/ui-d2-open-init.md) | source | EXACT |
@@ -1428,7 +1424,6 @@ Game functions cited as the source of a machine.
 | `d2_ToggleMessageFilterFlag` | [Message filter mask bits](machines/ui/ui-d2-message-filter-mask.md) | source | EXACT |
 | `d2_ToggleMessageFilterFlag` | [Windows and controls](machines/ui/map-ui-widgets.md) | source | EXACT |
 | `d2_TurnBookPages` | [Book style paged panel](machines/ui/ui-d2-paged-panel.md) | source | EXACT |
-| `d2_UnlockSurface` | [UI surface lock state](machines/ui/ui-d2-surface-lock.md) | source | EXACT |
 | `d2_UpdateActionPopupFocus` | [Action popup focus](machines/ui/ui-d2-action-popup-focus.md) | source | EXACT |
 | `d2_UpdateActionPopupFocus` | [All systems of the game](machines/app/game-systems.md) | source | EXACT |
 | `d2_UpdateActionPopupFocus` | [Town view and HUD](machines/ui/map-ui-hud.md) | source | EXACT |
@@ -1528,8 +1523,6 @@ Game functions cited as the source of a machine.
 | `d2_UpdateWorkerOverlaySlots` | [Personalbuch worker location link](machines/ui/ui-d2-worker-overlay-slot.md) | source | EXACT |
 | `d2_UpdateWorkerOverlaySlots` | [Workshop and guard rooms](machines/ui/map-ui-workshops.md) | source | EXACT |
 | `d2_WaitHistoryMissionDialog` | [Mission turn end dialog routing](machines/ui/ui-d2-mission-turn-end-dialogs.md) | source | EXACT |
-| `d2_WriteSurfacePixel` | [Surface pixel write by bit depth](machines/ui/ui-surface-pixel-write.md) | source | EXACT |
-| `d2_WriteSurfacePixel` | [Surfaces, shapes and start-up](machines/ui/map-ui-drawing.md) | source | EXACT |
 | `d3_AcquireCachedShadowTexture` | [Shadow texture cache slot](machines/engine3d/d3-shadow-texture-cache-slot.md) | source | EXACT |
 | `d3_AcquireCachedSurface` | [GOLD render surface cache](machines/engine3d/d3-gold-surface-cache.md) | native | RELOC |
 | `d3_AcquireFloorTextureCacheSlot` | [GOLD floor tile texture cache](machines/engine3d/d3-gold-floor-tile-cache.md) | source | RELOC |
@@ -2022,6 +2015,13 @@ Game functions cited as the source of a machine.
 | `GetTag` | [Fast chunk scan in an asset file](machines/runtime/runtime-vfs-fast-chunk-scan.md) | source | EXACT |
 | `gfx_CreateSurface` | [Surface creation by storage flags and pixel format](machines/ui/ui-gfx-create-surface.md) | native | EXACT |
 | `gfx_CreateSurface` | [Surfaces, shapes and start-up](machines/ui/map-ui-drawing.md) | native | EXACT |
+| `gfx_GetBMPData` | [BMP pixel loader with RLE8 decoder](machines/ui/ui-bmp-rle8-decode.md) | source | EXACT |
+| `gfx_GetBMPData` | [Surfaces, shapes and start-up](machines/ui/map-ui-drawing.md) | source | EXACT |
+| `gfx_LockSurface` | [Surfaces, shapes and start-up](machines/ui/map-ui-drawing.md) | source | EXACT |
+| `gfx_LockSurface` | [UI surface lock state](machines/ui/ui-d2-surface-lock.md) | source | EXACT |
+| `gfx_Plot` | [Surface pixel write by bit depth](machines/ui/ui-surface-pixel-write.md) | source | EXACT |
+| `gfx_Plot` | [Surfaces, shapes and start-up](machines/ui/map-ui-drawing.md) | source | EXACT |
+| `gfx_UnlockSurface` | [UI surface lock state](machines/ui/ui-d2-surface-lock.md) | source | EXACT |
 | `gm_AddObjekt` | [Objekt (object) record lifecycle](machines/game-core/gm-objekt-lifecycle.md) | source | EXACT |
 | `gm_AddTime` | [All systems of the game](machines/app/game-systems.md) | source | EXACT |
 | `gm_AddTime` | [Game clock and season](machines/game-core/gm-game-clock.md) | source | EXACT |

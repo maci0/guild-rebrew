@@ -363,7 +363,7 @@
   "size": 122,
   "verdict": "twin",
   "twin": "GOLDTL 0x00475c10",
-  "function": "d2_LoadBmp24Surface",
+  "function": "gfx_LoadBMP24",
   "reason": "Read in full: same bitmap load into a surface."
  },
  {
@@ -372,7 +372,7 @@
   "size": 51,
   "verdict": "twin",
   "twin": "GOLDTL 0x00476620",
-  "function": "d2_BlitSurfaceToSurface",
+  "function": "gfx_CopySurface",
   "reason": "Same calls and constants."
  },
  {
@@ -2842,7 +2842,7 @@
   "size": 122,
   "verdict": "twin",
   "twin": "GOLD 0x00478b40",
-  "function": "d2_LoadBmp24Surface",
+  "function": "gfx_LoadBMP24",
   "reason": "Same size and same code; only absolute addresses and external call targets differ."
  },
  {

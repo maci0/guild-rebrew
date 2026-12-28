@@ -291,7 +291,7 @@ void d3_ChangeDetailSettings(Byte, int, Byte, Byte, int);
 extern unsigned int dd_RedMask;
 extern unsigned int dd_GreenMask;
 extern unsigned int dd_BlueMask;
-int d2_LockSurface(LockedSurface*);
+int gfx_LockSurface(LockedSurface*);
 #else
 /* SIZE 0x210 */
 typedef struct {
@@ -388,10 +388,10 @@ void d3_UpdateSceneDetailLevel(int, int);
 void d3_SelectSceneContext(int, int);
 void d2_SetValueGaugeLabel(int, char*);
 Tex* gfx_CreateSurface(TexDesc*, int);
-void d2_BlitSurfaceToSurface(int src_x, int src_y, int width, int height, int src, int dst_x, int dst_y, int dst);
+void gfx_CopySurface(int src_x, int src_y, int width, int height, int src, int dst_x, int dst_y, int dst);
 long __stdcall D3DXLoadSurfaceFromSurface(void*, void*, Rect*, void*, void*, Rect*, int, unsigned int);
-void d2_LockSurface(Tex*);
-void d2_ReleaseSurface(Tex*);
+void gfx_LockSurface(Tex*);
+void gfx_KillSurface(Tex*);
 void d2_PopulateSaveSlotList(int a, int b, void* slots, void* files, char* path, int mode);
 void d2_RunPauseOptionsMenu(void);
 #endif
@@ -2896,7 +2896,7 @@ void ls_CaptureSavePreview(void)
 	i = 0;
 	y = 0.0f;
 	step = d2_ViewportWidth * (1.0f / 320.0f);
-	if (d2_LockSurface((LockedSurface*) d2_ScreenSurface) != 0) {
+	if (gfx_LockSurface((LockedSurface*) d2_ScreenSurface) != 0) {
 		pixels = m_alloc(320 * 240 * sizeof(unsigned short), "!f3:ScreenShot");
 		for (row = 0; row < 240; row++) {
 			x = 0.0f;
@@ -2907,7 +2907,7 @@ void ls_CaptureSavePreview(void)
 			}
 			y += step;
 		}
-		d2_UnlockSurface((LockedSurface*) d2_ScreenSurface);
+		gfx_UnlockSurface((LockedSurface*) d2_ScreenSurface);
 		{
 			int fill_size = sizeof(src);
 			SurfaceDesc* fill_to = &src;
@@ -3037,7 +3037,7 @@ void ls_CaptureSavePreview(void)
 	dst.right = 0xa0;
 	dst.top = 0;
 	dst.bottom = 0x78;
-	d2_BlitSurfaceToSurface(
+	gfx_CopySurface(
 		0,
 		0,
 		d2_ViewportWidth,
@@ -3048,16 +3048,16 @@ void ls_CaptureSavePreview(void)
 		(int) big
 	);
 	D3DXLoadSurfaceFromSurface(small->surf, 0, &dst, big->surf, 0, &src, 4, 0xff000000);
-	d2_LockSurface(small);
+	gfx_LockSurface(small);
 	k = 0;
 	for (y = 0; y < 0x78; y++) {
 		for (x = 0; x < 0xa0; x++) {
 			ls_SavePreviewPixels[k++] = small->bits[small->pitch * y + x];
 		}
 	}
-	d2_UnlockSurface(small);
-	d2_ReleaseSurface(small);
-	d2_ReleaseSurface(big);
+	gfx_UnlockSurface(small);
+	gfx_KillSurface(small);
+	gfx_KillSurface(big);
 #endif
 }
 
@@ -3070,7 +3070,7 @@ void ls_DrawSavePreview(int x0, int y0, char* surf)
 	int y;
 
 	n = 0;
-	if (((int (*)(char*)) d2_LockSurface)(surf) != 0) {
+	if (((int (*)(char*)) gfx_LockSurface)(surf) != 0) {
 		for (y = 0; y < 120; y++) {
 			for (x = 0; x < 160; x++) {
 				(*(unsigned short**) (surf + 0x1c))[*(int*) (surf + 0x10) * (y + y0) + x + x0] =
@@ -3078,7 +3078,7 @@ void ls_DrawSavePreview(int x0, int y0, char* surf)
 				n++;
 			}
 		}
-		d2_UnlockSurface(surf);
+		gfx_UnlockSurface(surf);
 	}
 }
 

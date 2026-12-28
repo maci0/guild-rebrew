@@ -70,7 +70,7 @@ stateDiagram-v2
 | 11 | Release by kind | automatic | `kind == 4` | Slot unused | The animation playback slot is given back. | `released = kind` | `d2_ClearAnimationSlot` `d2_SubRefcount` | `GOLD.d2_DestroyElement:22` |
 | 12 | Release by kind | automatic | `kind == 0x40` | Slot unused | The window record this control stands for is released. | `released = kind` | `d2_DestroyElementWindow` | `GOLD.d2_DestroyElement:25` |
 | 13 | Release by kind | automatic | `kind == 0x41` | Slot unused | The input field record is cleared. If it had the keyboard focus the focus is dropped. | `released = kind` | `d2_SubRefcount` | `GOLD.d2_DestroyElement:28` |
-| 14 | Release by kind | automatic | `kind == 0x45` | Slot unused | The slider's own surface is destroyed. | `released = kind` | `d2_ReleaseSurface` | `GOLD.d2_DestroyElement:39` |
+| 14 | Release by kind | automatic | `kind == 0x45` | Slot unused | The slider's own surface is destroyed. | `released = kind` | `gfx_KillSurface` | `GOLD.d2_DestroyElement:39` |
 | 15 | Release by kind | automatic | `kind == 9` | Slot unused | Kind 9 clears the back pointer its parent keeps to it. | `released = kind` | `d2_SubRefcount` | `GOLD.d2_DestroyElement:42` |
 | 16 | Release by kind | automatic | `kind == 0x47` | Slot unused | Kind 0x47 owns a buffer, which is freed. | `released = kind` | `m_FreeTracked` | `GOLD.d2_DestroyElement:47` |
 | 17 | Release by kind | automatic |  | Slot unused | Common tail for every kind: kinds below 0x40 drop their resource reference, the control leaves its parent's child list and the z order, and its screen area is marked for redraw. |  | `d2_SubRefcount` `d2_QueueDirtyRect` `d2_AddDirtyRect` | `GOLD.d2_DestroyElement:54` |

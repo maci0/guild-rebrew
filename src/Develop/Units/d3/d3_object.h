@@ -571,7 +571,7 @@ char* d3_GetNextObject(char* node);
 void d3_UnlinkFromRenderList(char* node);
 void d3_RemoveSkyLayer(char* owner, char* n);
 int d3_UnlockSurface(void* surface);
-int d2_UnlockSurface(void* obj);
+int gfx_UnlockSurface(void* obj);
 char d3_UpdateAnimatedTextures(char* o, unsigned int t);
 void d3_UpdateBuildingInteriorState(void);
 void d3_UpdateBuildingView(unsigned char* building, int queryId);

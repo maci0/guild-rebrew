@@ -42,21 +42,21 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Unlocked | lock | `!open` | Unlocked | The surface does not exist or was never created. The caller must not draw. | `ret = 0` |  | `d2_LockSurface:6` |
-| 1 | Unlocked | lock | `has_texture` | Locked | A texture backed surface is locked and its pixel pointer and size are stored. | `ret = 1` |  | `d2_LockSurface:12` |
-| 2 | Unlocked | lock | `has_plain_surface && !lock_ok` | Unlocked | The device refuses the lock of a plain surface, for example because it is lost. The caller must not draw. | `ret = 0` |  | `d2_LockSurface:19` |
-| 3 | Unlocked | lock |  | Locked | A plain surface is locked, or the surface has no device object at all and is only marked ready. | `ret = 1` |  | `d2_LockSurface:25` |
-| 4 | Locked | lock | `!open` | Locked | The open test comes before the ready test, so a locked surface whose open field was cleared also refuses the call. | `ret = 0` |  | `d2_LockSurface:5` |
-| 5 | Locked | lock |  | Locked | The surface is already locked. The call succeeds without locking twice, so one unlock is enough. | `ret = 1` |  | `d2_LockSurface:9` |
-| 6 | Locked | unlock |  | Unlocked | The device object is unlocked and the pixel pointer and sizes are cleared. | `ret = 1` |  | `d2_UnlockSurface:18` |
-| 7 | Unlocked | unlock |  | Unlocked | Nothing is locked, so there is nothing to release. | `ret = 0` |  | `d2_UnlockSurface:4` |
+| 0 | Unlocked | lock | `!open` | Unlocked | The surface does not exist or was never created. The caller must not draw. | `ret = 0` |  | `gfx_LockSurface:6` |
+| 1 | Unlocked | lock | `has_texture` | Locked | A texture backed surface is locked and its pixel pointer and size are stored. | `ret = 1` |  | `gfx_LockSurface:12` |
+| 2 | Unlocked | lock | `has_plain_surface && !lock_ok` | Unlocked | The device refuses the lock of a plain surface, for example because it is lost. The caller must not draw. | `ret = 0` |  | `gfx_LockSurface:19` |
+| 3 | Unlocked | lock |  | Locked | A plain surface is locked, or the surface has no device object at all and is only marked ready. | `ret = 1` |  | `gfx_LockSurface:25` |
+| 4 | Locked | lock | `!open` | Locked | The open test comes before the ready test, so a locked surface whose open field was cleared also refuses the call. | `ret = 0` |  | `gfx_LockSurface:5` |
+| 5 | Locked | lock |  | Locked | The surface is already locked. The call succeeds without locking twice, so one unlock is enough. | `ret = 1` |  | `gfx_LockSurface:9` |
+| 6 | Locked | unlock |  | Unlocked | The device object is unlocked and the pixel pointer and sizes are cleared. | `ret = 1` |  | `gfx_UnlockSurface:18` |
+| 7 | Unlocked | unlock |  | Unlocked | Nothing is locked, so there is nothing to release. | `ret = 0` |  | `gfx_UnlockSurface:4` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `lock` | d2_LockSurface(surface) | Drawing code asks for direct access to the pixels. |
-| `unlock` | d2_UnlockSurface(surface) | Drawing code is done with the pixels. |
+| `lock` | gfx_LockSurface(surface) | Drawing code asks for direct access to the pixels. |
+| `unlock` | gfx_UnlockSurface(surface) | Drawing code is done with the pixels. |
 
 ## Variables
 
@@ -72,9 +72,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_LockSurface` | C source | EXACT | GOLDTL `0x00475fd0` | [`GFX.c`](../../../../src/Develop/Units/d2.v1/GFX.c) |
-| `d2_UnlockSurface` | C source | EXACT | GOLDTL `0x00476060` | [`GFX.c`](../../../../src/Develop/Units/d2.v1/GFX.c) |
+| `gfx_LockSurface` | C source | EXACT | GOLDTL `0x00475fd0` | [`GFX.c`](../../../../src/Develop/Units/d2.v1/GFX.c) |
+| `gfx_UnlockSurface` | C source | EXACT | GOLDTL `0x00476060` | [`GFX.c`](../../../../src/Develop/Units/d2.v1/GFX.c) |
 
 ## Notes
 
-- References to d2_LockSurface are for the GOLDTL body. The GOLD body (GOLD.d2_LockSurface) uses DirectDraw Lock with an error report, keeps the lock flag at +0x34, has no open test and no failure path: a failed Lock is only logged and the surface is still marked locked with ret 1 (GOLD.d2_LockSurface:7-40, GOLD RELOC).
+- References to gfx_LockSurface are for the GOLDTL body. The GOLD body (GOLD.d2_LockSurface) uses DirectDraw Lock with an error report, keeps the lock flag at +0x34, has no open test and no failure path: a failed Lock is only logged and the surface is still marked locked with ret 1 (GOLD.gfx_LockSurface:7-40, GOLD RELOC).

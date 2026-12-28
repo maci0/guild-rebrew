@@ -155,7 +155,7 @@
         "count_a = 0"
       ],
       "calls": [
-        "d2_BlitSurfaceToSurface"
+        "gfx_CopySurface"
       ],
       "doc": "Every noted rectangle is copied from the clean interface picture to the screen and the list starts empty.",
       "src": "d2_FlushDirtyRects:10"
@@ -169,7 +169,7 @@
         "count_b = 0"
       ],
       "calls": [
-        "d2_BlitSurfaceToSurface"
+        "gfx_CopySurface"
       ],
       "doc": "The second page is repaired from the same clean picture and its list starts empty.",
       "src": "d2_FlushDirtyRects:10"

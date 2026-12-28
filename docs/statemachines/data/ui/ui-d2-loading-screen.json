@@ -285,7 +285,7 @@
         "d2_StartScreenFade",
         "d2_DestroyForm",
         "d2_ClearBackdropResource",
-        "d2_ClearSurface"
+        "gfx_Clear"
       ],
       "doc": "The loading timer stops, the screen fades to black, then the form and the backdrop are removed and the overlay is allowed again.",
       "src": "main_FadeOutToBlack:23"
@@ -299,7 +299,7 @@
         "d2_StartScreenFade",
         "d2_DestroyForm",
         "d2_ClearBackdropResource",
-        "d2_ClearSurface"
+        "gfx_Clear"
       ],
       "doc": "After a failed load the fade still runs and d2_DestroyForm is called with handle -1; the handle stays -1.",
       "src": "main_FadeOutToBlack:23"
@@ -313,7 +313,7 @@
         "d2_StartScreenFade",
         "d2_DestroyForm",
         "d2_ClearBackdropResource",
-        "d2_ClearSurface"
+        "gfx_Clear"
       ],
       "doc": "A second fade without a new loading screen destroys the stale handle again; nothing resets it.",
       "src": "main_FadeOutToBlack:23"

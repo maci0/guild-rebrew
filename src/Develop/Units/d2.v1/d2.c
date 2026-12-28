@@ -198,22 +198,22 @@ extern int d2_ScreenHalfHeight;
 
 int d2_AllocAnimationSlot(int, int, void*, int);
 void* d2_GetResourceBankEntry(void*, unsigned short);
-int d2_ClearSurfaceClippedRect(int, int, int, int, char*);
-void d2_BlitSurfaceToSurface(int, int, int, int, int, int, int, int);
+int gfx_ClearRect(int, int, int, int, char*);
+void gfx_CopySurface(int, int, int, int, int, int, int, int);
 void d2_BlitClippedRegion(int, int, int, int, int);
-void d2_DrawSurfaceRect(int, int, int, int, unsigned char, unsigned char, unsigned char, int);
+void gfx_DrawBox(int, int, int, int, unsigned char, unsigned char, unsigned char, int);
 void d2_SetClipRect(int, int, int, int);
-int d2_BlitSurface(int, int, int, int, int, int, int, int, int);
+int gfx_CopySurfaceFX(int, int, int, int, int, int, int, int, int);
 void m_FreeTracked(void* p);
-void d2_ReleaseSurface(void* surf);
+void gfx_KillSurface(void* surf);
 void ReportMessage(const char* msg);
 void d2_ReorderControlInWindow(int index, void* owner);
 char* d3_FindTextureByName(char* name);
-int d2_BlitSurfaceClipped(int x, int y, int w, int h, char* s, int sx, int sy, int* dds);
+int gfx_CopySurface2DD(int x, int y, int w, int h, char* s, int sx, int sy, int* dds);
 void d2_PositionControl(D2_COORD x, D2_COORD y, int id);
 void d2_SetBlitParams(void* dst, void* src, void* buffer, short width, short height, short mode);
 int d2_DrawSpriteFromSet(int, int, int, void*, int);
-int d2_LockSurface(void* surface);
+int gfx_LockSurface(void* surface);
 char d3_DrawRotatedTextureQuad(char* texture, int x, int y, int a4, float sx, float sy, float alpha);
 #endif
 
@@ -258,7 +258,7 @@ extern char* d2_ExcludedShapeNames;
 void d2_FreeAnimTrackList(void* p);
 
 int d2_CloseWindow(int index);
-void d2_ReleaseSurface(void* o);
+void gfx_KillSurface(void* o);
 
 #if defined(REBREW_GOLD)
 extern void* d2_FrontSurface;
@@ -700,19 +700,19 @@ void vfs_ShutdownResources(void)
 	}
 
 	if (d2_GoldUiDrawingSurface != 0) {
-		d2_ReleaseSurface(d2_GoldUiDrawingSurface);
+		gfx_KillSurface(d2_GoldUiDrawingSurface);
 		d2_GoldUiDrawingSurface = 0;
 	}
 	if (d2_ScreenSurface != 0) {
-		d2_ReleaseSurface((void*) d2_ScreenSurface);
+		gfx_KillSurface((void*) d2_ScreenSurface);
 		d2_ScreenSurface = 0;
 	}
 	if (d2_FrontSurface != 0) {
-		d2_ReleaseSurface(d2_FrontSurface);
+		gfx_KillSurface(d2_FrontSurface);
 		d2_FrontSurface = 0;
 	}
 	if (d2_WhiteSurface != 0) {
-		d2_ReleaseSurface(d2_WhiteSurface);
+		gfx_KillSurface(d2_WhiteSurface);
 		d2_WhiteSurface = 0;
 	}
 	d2_FreeSpriteRemapLut();
@@ -793,11 +793,11 @@ void vfs_ShutdownResources(void)
 		object = *(void**) (d2_ScreenSurface + 0x24);
 		d8_vesa_Storage.d3_LastReleaseRefCount = (*(int(__stdcall**)(void*))(*(int*) object + 8))(object);
 		*(int*) (d2_ScreenSurface + 0x24) = 0;
-		d2_ReleaseSurface((void*) d2_ScreenSurface);
+		gfx_KillSurface((void*) d2_ScreenSurface);
 		d2_ScreenSurface = 0;
 	}
 	if (d2_WhiteSurface != 0) {
-		d2_ReleaseSurface(d2_WhiteSurface);
+		gfx_KillSurface(d2_WhiteSurface);
 		d2_WhiteSurface = 0;
 	}
 	vfs_ResourceShutdownNoop();
@@ -869,7 +869,7 @@ struct D2_DIRTY_SLOT {
 };
 
 #if defined(REBREW_GOLD)
-void d2_BlitSurfaceToSurface(int x, int y, int w, int h, int src, int dx, int dy, int dst);
+void gfx_CopySurface(int x, int y, int w, int h, int src, int dx, int dy, int dst);
 
 /* Inferred name: copies the background back over each queued rectangle of the owner and clears it. */
 /* ADDRESS: GOLD 0x00468c60 */
@@ -888,7 +888,7 @@ void d2_RestoreOwnerDirtyRects(struct D2_DIRTY_OWNER* e)
 	for (i = 0; i < 0x300; i++) {
 		s = &((struct D2_DIRTY_SLOT*) d2_DirtyRects)[i];
 		if (s->owner == e) {
-			d2_BlitSurfaceToSurface(s->f0, s->f4, s->fc, s->f10, e->background_surface, s->f0, s->f4, e->surface);
+			gfx_CopySurface(s->f0, s->f4, s->fc, s->f10, e->background_surface, s->f0, s->f4, e->surface);
 			memset(s, 0, 0x14);
 		}
 	}
@@ -1023,16 +1023,7 @@ void d2_FlushDirtyRects(void)
 	count = d2_DirtyRectCounts[dd_FlipParity];
 	for (i = 0; i < count; i++) {
 		r = &((D2_DIRTY_RECT**) &d2_DirtyRectBuffers)[dd_FlipParity][i];
-		d2_BlitSurfaceToSurface(
-			r->x,
-			r->y,
-			r->w,
-			r->h,
-			(int) d2_GoldUiDrawingSurface,
-			r->x,
-			r->y,
-			(int) d2_ScreenSurface
-		);
+		gfx_CopySurface(r->x, r->y, r->w, r->h, (int) d2_GoldUiDrawingSurface, r->x, r->y, (int) d2_ScreenSurface);
 	}
 	d2_DirtyRectCounts[dd_FlipParity] = 0;
 }
@@ -2622,10 +2613,10 @@ void d2_DestroyInputElement(int id)
 #if defined(REBREW_GOLD)
 
 void* gfx_CreateSurface(int* desc, int mode);
-void d2_ClearSurface(void* surf);
-int d2_LockSurface(void* surf);
+void gfx_Clear(void* surf);
+int gfx_LockSurface(void* surf);
 int d2_DrawSpriteFromSet(int x, int y, int surf, void* res, int frame);
-int d2_UnlockSurface(void* surf);
+int gfx_UnlockSurface(void* surf);
 #endif
 
 /* ADDRESS: GOLDTL 0x004675f0 */
@@ -2712,8 +2703,8 @@ int d2_OpenSlider(int x, int y, int barLength, int value, int maxValue, int reso
 	}
 	res = d2_GetResourceData(resourceId);
 	*(void**) ((char*) &d2_GuiElementTable[id] + 0x0c) = res;
-	d2_ClearSurface(*(void**) ((char*) &d2_GuiElementTable[id] + 0x98));
-	d2_LockSurface(*(void**) ((char*) &d2_GuiElementTable[id] + 0x98));
+	gfx_Clear(*(void**) ((char*) &d2_GuiElementTable[id] + 0x98));
+	gfx_LockSurface(*(void**) ((char*) &d2_GuiElementTable[id] + 0x98));
 	for (i = 0; i < segs; i++) {
 		if (flags & 2) {
 			d2_DrawSpriteFromSet(p1->f_50 * i, 0, (int) *(void**) ((char*) &d2_GuiElementTable[id] + 0x98), res, 2);
@@ -2750,7 +2741,7 @@ int d2_OpenSlider(int x, int y, int barLength, int value, int maxValue, int reso
 			);
 		}
 	}
-	d2_UnlockSurface(*(void**) ((char*) &d2_GuiElementTable[id] + 0x98));
+	gfx_UnlockSurface(*(void**) ((char*) &d2_GuiElementTable[id] + 0x98));
 	return id;
 #else
 	int id;
@@ -2915,11 +2906,11 @@ int d2_ComputeSliderThumbPos(int idx, int* out1, int* out2)
 void* d2_GetResourceBankEntry(void* bank, unsigned short idx);
 int d2_DrawSpriteFromSet(int x, int y, int surf, void* bank, int idx);
 int d2_DrawShapeFrameHighlighted(int x, int y, int surf, char* bank, unsigned char idx);
-void d2_BlitSurfaceToSurface(int src_x, int src_y, int width, int height, int src, int dst_x, int dst_y, int dst);
+void gfx_CopySurface(int src_x, int src_y, int width, int height, int src, int dst_x, int dst_y, int dst);
 void d2_SetClipRect(int x0, int y0, int x1, int y1);
 void d2_DrawDefaultFontText(int x, int y, int surf, char* text, unsigned char flags);
-void d2_WritePixel16(int x, int y, unsigned int D2_25_col, int surf);
-void d2_SetPixel16(int x, int y, unsigned int D2_25_col, int surf);
+void gfx_FastPlot(int x, int y, unsigned int D2_25_col, int surf);
+void gfx_FastPlotClipped(int x, int y, unsigned int D2_25_col, int surf);
 void d2_DrawWrappedText(int slot, int val, char* out);
 int d2_MeasureTextWidth(char* text, int font);
 int sprintf(char* buf, const char* fmt, ...);
@@ -3004,7 +2995,7 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 		/* 0x46ab3a: rest of the bar behind the fill */
 		rest = total - fill;
 		if (rest > 0.0f && !(flags & 8)) {
-			d2_BlitSurfaceToSurface(
+			gfx_CopySurface(
 				(int) fill,
 				tile->f_a.u16,
 				(int) (rest + 1.0f),
@@ -3019,7 +3010,7 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 		if (!(flags & 0x400)) {
 			/* 0x46abe3: the limit run */
 			if ((flags & 0x10) && limit > 0.0f) {
-				d2_BlitSurfaceToSurface(
+				gfx_CopySurface(
 					0,
 					tile->f_a.u16 * 2,
 					(int) limit,
@@ -3033,7 +3024,7 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 			/* 0x46ac4e: filled part */
 			if (fill > 0.0f) {
 				if (!(flags & 8)) {
-					d2_BlitSurfaceToSurface(
+					gfx_CopySurface(
 						0,
 						0,
 						(int) fill,
@@ -3045,7 +3036,7 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 					);
 				}
 				else {
-					d2_BlitSurfaceToSurface(
+					gfx_CopySurface(
 						0,
 						tile->f_a.u16,
 						(int) fill,
@@ -3079,7 +3070,7 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 					for (x = 0; x < fill; x++) {
 						packed = ((unsigned int (*)(unsigned char, unsigned char, unsigned char))
 									  d2_PackColorForPixelFormat)(D2_25_col.r, D2_25_col.g, D2_25_col.b);
-						d2_WritePixel16(
+						gfx_FastPlot(
 							e->x + cap->f_6.u16 + x,
 							e->y + (knob->f_a.u16 - tile->f_a.u16) / 2 + row,
 							packed,
@@ -3093,7 +3084,7 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 					for (x = 0; x < fill; x++) {
 						packed = ((unsigned int (*)(unsigned char, unsigned char, unsigned char))
 									  d2_PackColorForPixelFormat)(D2_25_col.r, D2_25_col.g, D2_25_col.b);
-						d2_SetPixel16(
+						gfx_FastPlotClipped(
 							e->x + cap->f_6.u16 + x,
 							e->y + (knob->f_a.u16 - tile->f_a.u16) / 2 + row,
 							packed,
@@ -3263,7 +3254,7 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 		/* 0x46b6cd: vertical gauge, rest of the bar above the fill */
 		rest = total - fill;
 		if (rest > 0.0f && !(flags & 8)) {
-			d2_BlitSurfaceToSurface(
+			gfx_CopySurface(
 				tile->f_6.u16,
 				0,
 				tile->f_6.u16,
@@ -3276,7 +3267,7 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 		}
 		/* 0x46b755: the limit run */
 		if ((flags & 0x10) && limit > 0.0f) {
-			d2_BlitSurfaceToSurface(
+			gfx_CopySurface(
 				tile->f_6.u16 * 2,
 				(int) (total - limit + 1.0f + 0.5),
 				tile->f_6.u16,
@@ -3290,7 +3281,7 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 		/* 0x46b81d: the filled part */
 		if (fill > 0.0f) {
 			if (!(flags & 8)) {
-				d2_BlitSurfaceToSurface(
+				gfx_CopySurface(
 					0,
 					(int) (rest + 1.0f + 0.5),
 					tile->f_6.u16,
@@ -3302,7 +3293,7 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 				);
 			}
 			else {
-				d2_BlitSurfaceToSurface(
+				gfx_CopySurface(
 					tile->f_6.u16,
 					0,
 					tile->f_6.u16,
@@ -4443,8 +4434,8 @@ typedef struct {
 
 int d2_AllocateElement(void);
 void* gfx_CreateSurface(int*, int);
-int d2_LockSurface(void*);
-int d2_UnlockSurface(void*);
+int gfx_LockSurface(void*);
+int gfx_UnlockSurface(void*);
 __inline static void fill0(char* dst, int size)
 {
 	char* d;
@@ -4520,11 +4511,11 @@ int d2_CreateBitmapElement(int x, int y, int w, int h, char* src)
 	*(Surf**) &((D2_GUI_CONTROL*) d2_GuiElementTable)[idx].payload.fields.value_08c =
 		gfx_CreateSurface((int*) &desc, 0);
 	s = *(Surf**) &((D2_GUI_CONTROL*) d2_GuiElementTable)[idx].payload.fields.value_08c;
-	if (d2_LockSurface(s)) {
+	if (gfx_LockSurface(s)) {
 		for (i = 0; i < h; i++) {
 			memcpy(s->bits + s->pitch * i, src + i * w * 2, w * 2);
 		}
-		d2_UnlockSurface(*(Surf**) &((D2_GUI_CONTROL*) d2_GuiElementTable)[idx].payload.fields.value_08c);
+		gfx_UnlockSurface(*(Surf**) &((D2_GUI_CONTROL*) d2_GuiElementTable)[idx].payload.fields.value_08c);
 	}
 	return idx;
 }
@@ -5406,14 +5397,14 @@ void d2_PositionControl(D2_COORD x, D2_COORD y, int id)
 /* --- d2_SetBackdropResource.c --- */
 #ifdef REBREW_GOLD
 typedef struct D2_SURF_VIEW D2_SURF_VIEW;
-void d2_BlitSurfaceToSurface(int src_x, int src_y, int width, int height, int src, int dst_x, int dst_y, int dst);
+void gfx_CopySurface(int src_x, int src_y, int width, int height, int src, int dst_x, int dst_y, int dst);
 extern void dd_PresentDrawingBuffer(void);
 /* ADDRESS: GOLD 0x0046cfc0 */
 /* ADDRESS: GOLDDE 0x0046cfd0 */
 void d2_SetBackdropResource(int arg)
 {
 	d2_DrawResource(0, 0, arg, d2_ScreenSurface);
-	d2_BlitSurfaceToSurface(
+	gfx_CopySurface(
 		0,
 		0,
 		((int*) (*(D2_SURF_VIEW**) &d2_ScreenSurface))[1],
@@ -5425,7 +5416,7 @@ void d2_SetBackdropResource(int arg)
 	);
 	d2_DrawAllSprites();
 	dd_PresentDrawingBuffer();
-	d2_BlitSurfaceToSurface(
+	gfx_CopySurface(
 		0,
 		0,
 		((int*) (*(D2_SURF_VIEW**) &d2_ScreenSurface))[1],
@@ -5486,8 +5477,8 @@ typedef struct {
 } D2_54_Rec;
 
 extern void* d2_GetResourceData(int);
-extern int d2_LockSurface(void*);
-extern int d2_UnlockSurface(void*);
+extern int gfx_LockSurface(void*);
+extern int gfx_UnlockSurface(void*);
 extern void d2_AddDirtyRect(int, int, int, int);
 extern void d2_NoOp(short, short, int, char*);
 
@@ -5542,7 +5533,7 @@ void d2_DrawResource(short x, short y, int idx, int surface)
 			data = ((D2_54_Rec*) d2_FileObjTable)[idx].data;
 		}
 		type = (base == -1) ? ((D2_54_Rec*) d2_FileObjTable)[idx].type : ((D2_54_Rec*) d2_FileObjTable)[base].type;
-		if (d2_LockSurface((char*) surface)) {
+		if (gfx_LockSurface((char*) surface)) {
 			switch (type) {
 			case 1:
 			case 4:
@@ -5568,7 +5559,7 @@ void d2_DrawResource(short x, short y, int idx, int surface)
 				((D2_54_Rec*) d2_FileObjTable)[idx].width,
 				((D2_54_Rec*) d2_FileObjTable)[idx].height
 			);
-			d2_UnlockSurface((void*) surface);
+			gfx_UnlockSurface((void*) surface);
 		}
 	}
 }
@@ -5622,8 +5613,8 @@ int d2_DrawResource(int x, int y, int idx, int surface)
 
 /* --- d2_DrawElementTooltip.c --- */
 #if defined(REBREW_GOLD)
-int d2_LockSurface(void* s);
-int d2_UnlockSurface(void* obj);
+int gfx_LockSurface(void* s);
+int gfx_UnlockSurface(void* obj);
 char d3_DrawRotatedTextureQuad(char* tex, int x, int y, int a4, float sx, float sy, float alpha);
 #else
 
@@ -5678,7 +5669,7 @@ void d2_DrawElementTooltip(char* e)
 		fnt = *(int*) (e + 0x1bc);
 		d2_SelectFont(fnt != 0 ? fnt : d2_DefaultFontId + 1);
 		if (*(int*) (e + 0x1c0) & backdrop) {
-			d2_UnlockSurface(*(void**) &d2_ScreenSurface);
+			gfx_UnlockSurface(*(void**) &d2_ScreenSurface);
 			d3_DrawRotatedTextureQuad(
 				d2_BlackTexture,
 				*(short*) (e + 0x10) + *(int*) (e + 0x1c4) / 2,
@@ -5688,7 +5679,7 @@ void d2_DrawElementTooltip(char* e)
 				(float) *(int*) (e + 0x1c8) / (float) *(unsigned int*) (d2_BlackTexture + 0x74),
 				0.5f
 			);
-			d2_LockSurface(*(char**) &d2_ScreenSurface);
+			gfx_LockSurface(*(char**) &d2_ScreenSurface);
 		}
 		if (*(int*) (e + 0x1c0) & 4) {
 			d2_DrawWordWrappedText(
@@ -6157,7 +6148,7 @@ void d2_RenderAllElements(void)
 				break;
 			case 0x40:
 				if (e->mode > 0) {
-					d2_SetSurfaceClipRect(left, top, right - left, bottom - top, (char*) d2_ScreenSurface);
+					gfx_SetClipping(left, top, right - left, bottom - top, (char*) d2_ScreenSurface);
 					d2_DrawWindow(e->f_78.s32, d2_ScreenSurface);
 					if ((((GOLD_GUI_WINDOW*) d2_FramePool.d2_Windows)[e->f_78.s32].window_flags & 0x1000) &&
 						*(short*) ((GOLD_GUI_WINDOW*) d2_FramePool.d2_Windows)[e->f_78.s32].unk_268 == 1) {
@@ -6171,7 +6162,7 @@ void d2_RenderAllElements(void)
 							d2_AddDirtyRect(e->x, e->y, e->width, e->height);
 						}
 					}
-					d2_SetSurfaceClipRect(
+					gfx_SetClipping(
 						0,
 						0,
 						d2_ViewportWidth,
@@ -6247,7 +6238,7 @@ void d2_RenderAllElements(void)
 				break;
 			case 0x45:
 				if (e->parent.s32) {
-					d2_SetSurfaceClipRect(
+					gfx_SetClipping(
 						e->clip_left,
 						e->clip_top,
 						((GOLD_GUI_WINDOW*) e->parent.p)->width,
@@ -6259,7 +6250,7 @@ void d2_RenderAllElements(void)
 				if (!e->parent.s32) {
 					d2_AddDirtyRect(e->x, e->y - 4, e->width, e->height + 8);
 				}
-				d2_SetSurfaceClipRect(
+				gfx_SetClipping(
 					0,
 					0,
 					d2_ViewportWidth,
@@ -6311,9 +6302,9 @@ void d2_FlushDirtyRects(void);
 void d2_RenderAndPresentFrame(void)
 {
 	d2_FlushDirtyRects();
-	if (d2_LockSurface((void*) d2_ScreenSurface) != 0) {
+	if (gfx_LockSurface((void*) d2_ScreenSurface) != 0) {
 		d2_RenderAllElements();
-		d2_UnlockSurface(*(void**) &d2_ScreenSurface);
+		gfx_UnlockSurface(*(void**) &d2_ScreenSurface);
 		dd_PresentDrawingBuffer();
 	}
 }
@@ -6674,7 +6665,7 @@ void d2_RenderAllElements(int clearAll)
 				break;
 			case 0x45:
 				if (e->parent) {
-					d2_SetSurfaceClipRect(
+					gfx_SetClipping(
 						e->clip_left,
 						e->clip_top,
 						((D2_WIN_VIEW_TL*) e->parent)->width,
@@ -6683,7 +6674,7 @@ void d2_RenderAllElements(int clearAll)
 					);
 				}
 				d2_DrawValueGauge(e->value_000, d2_ScreenSurface);
-				d2_SetSurfaceClipRect(
+				gfx_SetClipping(
 					0,
 					0,
 					d2_ViewportWidth,
@@ -7373,7 +7364,7 @@ typedef struct Control {
 void d2_ClearAnimationSlot(int);
 int d2_DestroyElementWindow(int);
 void d2_SubRefcount(int);
-void d2_ReleaseSurface(void*);
+void gfx_KillSurface(void*);
 void d2_QueueDirtyRect(int, int, int, int, void*);
 void d2_AddDirtyRect(int, int, int, int);
 void m_FreeTracked(void*);
@@ -7419,7 +7410,7 @@ void d2_DestroyElement(int slot)
 		memset(&d2_FieldData.d2_UiFields[field_index], 0, sizeof(UI_FIELD));
 		break;
 	case 0x45:
-		d2_ReleaseSurface(element->surface);
+		gfx_KillSurface(element->surface);
 		break;
 	case 9:
 		if (element->parent) {
@@ -7482,9 +7473,9 @@ void d2_DestroyElement(int slot)
 }
 
 /* --- d2_ClearScreen.c --- */
-int d2_LockSurface(void* surface);
-void d2_ClearSurface(void* surface);
-int d2_UnlockSurface(void* obj);
+int gfx_LockSurface(void* surface);
+void gfx_Clear(void* surface);
+int gfx_UnlockSurface(void* obj);
 void d2_DrawAllSprites(void);
 
 /* ADDRESS: GOLD 0x0046e980 */
@@ -7493,19 +7484,19 @@ void d2_ClearScreen(void)
 {
 	int surface_locked;
 
-	surface_locked = d2_LockSurface((char*) d2_ScreenSurface);
+	surface_locked = gfx_LockSurface((char*) d2_ScreenSurface);
 	if (surface_locked != 0) {
-		d2_ClearSurface((char*) d2_ScreenSurface);
-		d2_UnlockSurface((char*) d2_ScreenSurface);
+		gfx_Clear((char*) d2_ScreenSurface);
+		gfx_UnlockSurface((char*) d2_ScreenSurface);
 	}
 	d2_DrawAllSprites();
 	dd_PresentDrawingBuffer();
-	surface_locked = d2_LockSurface((char*) d2_ScreenSurface);
+	surface_locked = gfx_LockSurface((char*) d2_ScreenSurface);
 	if (surface_locked != 0) {
-		d2_ClearSurface((char*) d2_ScreenSurface);
-		d2_UnlockSurface((char*) d2_ScreenSurface);
+		gfx_Clear((char*) d2_ScreenSurface);
+		gfx_UnlockSurface((char*) d2_ScreenSurface);
 	}
-	d2_ClearSurface(d2_GoldUiDrawingSurface);
+	gfx_Clear(d2_GoldUiDrawingSurface);
 }
 
 /* --- d2_MeasureTextWidth.c --- */
@@ -7517,7 +7508,7 @@ void d2_ClearScreen(void)
 void* d2_GetResourceBankEntry(void* bank, unsigned short character);
 #else
 
-void d2_ReleaseSurface(void* surf);
+void gfx_KillSurface(void* surf);
 void d2_AddDirtyRect(int x, int y, int w, int h, char* owner);
 
 /* Releases one entity slot: runs the state-specific teardown, detaches it from
@@ -7569,7 +7560,7 @@ void d2_DestroyElement(int id)
 		break;
 	case 0x47:
 		if ((*(D2_CONTROL_TL*) e).payload.fields.value_08c != 0) {
-			d2_ReleaseSurface((void*) (*(D2_CONTROL_TL*) e).payload.fields.value_08c);
+			gfx_KillSurface((void*) (*(D2_CONTROL_TL*) e).payload.fields.value_08c);
 		}
 		break;
 	default:
@@ -8130,7 +8121,7 @@ void* d2_GetResourceBankEntry(void* bank, unsigned short c);
 char d3_DrawRotatedTextureQuad(char* texture, int x, int y, int a4, float sx, float sy, float alpha);
 void shp_ShowShapeFromBankMode2(int x, int y, int surface, void* bank, unsigned char c);
 int shp_ShowShapeFromBankWithMode(int x, int y, int surface, void* bank, unsigned char c);
-int d2_UnlockSurface(void* surface);
+int gfx_UnlockSurface(void* surface);
 #else
 #define WRAP_FONT_HEIGHT 8
 #define WRAP_FRAME int
@@ -8234,7 +8225,7 @@ int d2_DrawWordWrappedText(int x, int y, int width, int height, int surface, voi
 		}
 		if (visible) {
 #ifdef REBREW_GOLD
-			d2_UnlockSurface((void*) surface);
+			gfx_UnlockSurface((void*) surface);
 			d3_DrawRotatedTextureQuad(
 				d2_BlackTexture,
 				bg_width + bg_x / 2,
@@ -8244,7 +8235,7 @@ int d2_DrawWordWrappedText(int x, int y, int width, int height, int surface, voi
 				bg_height / (float) *(unsigned int*) (d2_BlackTexture + 0x74),
 				0.7f
 			);
-			d2_LockSurface((void*) surface);
+			gfx_LockSurface((void*) surface);
 #else
 			d2_DrawTexturedQuad(bg_width, bg_y, bg_x, bg_height, *(int*) (d2_BlackTexture + 0x50), 0.7f);
 #endif
@@ -9709,7 +9700,7 @@ void d2_RenderFormRecord(unsigned char* rec, int surf)
 
 	flags = *(int*) (rec + 0xc);
 	if ((flags & 0x400) != 0) {
-		d2_ClearSurfaceClippedRect(
+		gfx_ClearRect(
 			*(short*) (rec + 4),
 			*(short*) (rec + 6),
 			*(short*) (rec + 8),
@@ -9720,7 +9711,7 @@ void d2_RenderFormRecord(unsigned char* rec, int surf)
 	flags = *(int*) (rec + 0xc);
 	if ((flags & 0x400) == 0 && (flags & 1) == 0 && d2_DirectDrawModeFlag != 1 && *(int*) (rec + 0x270) < 2 &&
 		(flags & 0x1000) != 0) {
-		d2_BlitSurfaceToSurface(
+		gfx_CopySurface(
 			0,
 			0,
 			*(short*) (rec + 8),
@@ -9732,7 +9723,7 @@ void d2_RenderFormRecord(unsigned char* rec, int surf)
 		);
 	}
 	if (*(int*) (rec + 0x270) == 2 && (*(int*) (rec + 0xc) & 0x1000) != 0 && d2_DirectDrawModeFlag != 1) {
-		d2_BlitSurfaceToSurface(
+		gfx_CopySurface(
 			*(short*) (rec + 4),
 			*(short*) (rec + 6),
 			*(short*) (rec + 8),
@@ -9751,7 +9742,7 @@ void d2_RenderFormRecord(unsigned char* rec, int surf)
 
 	if ((*(unsigned char*) (rec + 0xc) & 1) != 0 && *(int*) (rec + 0x270) == 2 && d2_DirectDrawModeFlag != 1) {
 		if (d2_BlackTexture != 0 && surf == d2_ScreenSurface) {
-			d2_UnlockSurface((char*) d2_ScreenSurface);
+			gfx_UnlockSurface((char*) d2_ScreenSurface);
 			d3_DrawRotatedTextureQuad(
 				d2_BlackTexture,
 				a + c / 2,
@@ -9761,7 +9752,7 @@ void d2_RenderFormRecord(unsigned char* rec, int surf)
 				(float) d / (float) *(unsigned int*) (d2_BlackTexture + 0x74),
 				*(float*) (rec + 0x394)
 			);
-			d2_LockSurface((char*) d2_ScreenSurface);
+			gfx_LockSurface((char*) d2_ScreenSurface);
 		}
 		else {
 			d2_BlitClippedRegion(
@@ -9773,7 +9764,7 @@ void d2_RenderFormRecord(unsigned char* rec, int surf)
 			);
 		}
 		if ((*(int*) (rec + 0xc) & 0x1000) != 0) {
-			d2_BlitSurfaceToSurface(
+			gfx_CopySurface(
 				*(short*) (rec + 4),
 				*(short*) (rec + 6),
 				*(short*) (rec + 8),
@@ -9788,7 +9779,7 @@ void d2_RenderFormRecord(unsigned char* rec, int surf)
 
 	if ((*(unsigned char*) (rec + 0xc) & 1) != 0 && d2_DirectDrawModeFlag == 1) {
 		if (d2_BlackTexture != 0 && surf == d2_ScreenSurface) {
-			d2_UnlockSurface((char*) d2_ScreenSurface);
+			gfx_UnlockSurface((char*) d2_ScreenSurface);
 			d3_DrawRotatedTextureQuad(
 				d2_BlackTexture,
 				a + c / 2,
@@ -9798,7 +9789,7 @@ void d2_RenderFormRecord(unsigned char* rec, int surf)
 				(float) d / (float) *(unsigned int*) (d2_BlackTexture + 0x74),
 				*(float*) (rec + 0x394)
 			);
-			d2_LockSurface((char*) d2_ScreenSurface);
+			gfx_LockSurface((char*) d2_ScreenSurface);
 		}
 		else {
 			d2_BlitClippedRegion(
@@ -9812,7 +9803,7 @@ void d2_RenderFormRecord(unsigned char* rec, int surf)
 	}
 
 	if (*(char**) (rec + 0x390) != 0 && surf == d2_ScreenSurface) {
-		d2_UnlockSurface((char*) d2_ScreenSurface);
+		gfx_UnlockSurface((char*) d2_ScreenSurface);
 		d3_DrawRotatedTextureQuad(
 			*(char**) (rec + 0x390),
 			a + c / 2,
@@ -9822,11 +9813,11 @@ void d2_RenderFormRecord(unsigned char* rec, int surf)
 			(float) d / (float) *(unsigned int*) (*(char**) (rec + 0x390) + 0x74),
 			*(float*) (rec + 0x394)
 		);
-		d2_LockSurface((char*) d2_ScreenSurface);
+		gfx_LockSurface((char*) d2_ScreenSurface);
 	}
 
 	if ((*(unsigned char*) (rec + 0xc) & 2) != 0) {
-		d2_DrawSurfaceRect(
+		gfx_DrawBox(
 			*(short*) (rec + 4),
 			*(short*) (rec + 6),
 			*(short*) (rec + 8) - 1,
@@ -9878,7 +9869,7 @@ void d2_RenderFormRecord(unsigned char* rec, int surf)
 	if (((GOLD_GUI_WINDOW*) rec)->map_preview_enabled != 0) {
 		tileH = ((int*) d2_WhiteSurface)[2];
 		tileW = ((int*) d2_WhiteSurface)[1];
-		d2_SetSurfaceClipRect(
+		gfx_SetClipping(
 			*(short*) (rec + 4),
 			*(short*) (rec + 6),
 			*(short*) (rec + 8),
@@ -9901,7 +9892,7 @@ void d2_RenderFormRecord(unsigned char* rec, int surf)
 		cols = *(short*) (rec + 8) / tileW + 2;
 		for (i = 0; i < rows; i++) {
 			for (j = 0; j < cols; j++) {
-				d2_BlitSurfaceToSurface(
+				gfx_CopySurface(
 					0,
 					0,
 					((int*) d2_WhiteSurface)[1],
@@ -9913,12 +9904,12 @@ void d2_RenderFormRecord(unsigned char* rec, int surf)
 				);
 			}
 		}
-		d2_SetSurfaceClipRect(0, 0, d2_ViewportWidth, (*(short*) (&d2_BoundsBlock.d2_ScreenHeight)), (char*) surf);
+		gfx_SetClipping(0, 0, d2_ViewportWidth, (*(short*) (&d2_BoundsBlock.d2_ScreenHeight)), (char*) surf);
 	}
 
 	if (*(int*) (rec + 0x28) != 0) {
 		p = (int*) (*(int*) (rec + 0x28));
-		d2_BlitSurface(
+		gfx_CopySurfaceFX(
 			0,
 			0,
 			*(int*) ((char*) p + 4),
@@ -10654,7 +10645,7 @@ void d2_AddWindowScrollButtons(int x, int y, int win, int target, int id)
 /* --- d2_CreateWindow.c --- */
 
 void* gfx_CreateSurface(int*, int);
-void d2_ClearSurface(void*);
+void gfx_Clear(void*);
 int d2_AddElementToWindow(short, short, int, int);
 
 /* ADDRESS: GOLD 0x00472380 */
@@ -10730,7 +10721,7 @@ found:
 		descriptor[1] = *(short*) (window + 8);
 		descriptor[2] = *(short*) (window + 0xa);
 		(*(int*) (window + 0x28)) = (int) gfx_CreateSurface(descriptor, 0xb);
-		d2_ClearSurface((void*) (*(int*) (window + 0x28)));
+		gfx_Clear((void*) (*(int*) (window + 0x28)));
 		if ((*(int*) (window + 0x28)) == 0) {
 			return 0;
 		}
@@ -10956,7 +10947,7 @@ typedef struct Ent {
 /* SIZE 0x2f4 */
 
 void* gfx_CreateSurface(int* p, int kind);
-void d2_ClearSurface(void* h);
+void gfx_Clear(void* h);
 int d2_AddElementToWindow(int x, int y, int id, int layer);
 
 /* ADDRESS: GOLDTL 0x0046e940 */
@@ -11040,7 +11031,7 @@ found:
 		q[10] = 0x15;
 		h = (int) gfx_CreateSurface(q, 10);
 		rec->effectSurface = h;
-		d2_ClearSurface((void*) h);
+		gfx_Clear((void*) h);
 		if (rec->effectSurface == 0) {
 			return 0;
 		}
@@ -11189,11 +11180,11 @@ typedef struct {
 
 typedef D2_CONTROL_GOLD ResizeControl;
 void* gfx_CreateSurface(int* descriptor, int flags);
-void d2_ReleaseSurface(void* surface);
+void gfx_KillSurface(void* surface);
 
 /* The Gold dirty-rectangle entry takes four arguments. */
 #define RESIZE_CREATE(d) ((D2_SURF_VIEW*) gfx_CreateSurface((int*) (d), 0xb))
-#define RESIZE_RELEASE(surface) d2_ReleaseSurface((void*) (surface))
+#define RESIZE_RELEASE(surface) gfx_KillSurface((void*) (surface))
 #define RESIZE_SIZE(v) ((short) (v))
 #else
 /* SIZE 0x2f4 */
@@ -11247,12 +11238,12 @@ typedef struct {
 } D2_81_D2_WIN_VIEW;
 
 void* gfx_CreateSurface(int* d, int kind);
-void d2_BlitSurfaceToSurface(int src_x, int src_y, int width, int height, int src, int dst_x, int dst_y, int dst);
-void d2_ReleaseSurface(void* s);
+void gfx_CopySurface(int src_x, int src_y, int width, int height, int src, int dst_x, int dst_y, int dst);
+void gfx_KillSurface(void* s);
 typedef D2_CONTROL_TL ResizeControl;
 
 #define RESIZE_CREATE(d) gfx_CreateSurface((d), 0xb)
-#define RESIZE_RELEASE d2_ReleaseSurface
+#define RESIZE_RELEASE gfx_KillSurface
 #define RESIZE_SIZE(v) (v)
 #endif
 
@@ -11305,7 +11296,7 @@ void d2_ResizeWindow(int w, int h, int win)
 		d.w = RESIZE_SIZE(w);
 		d.h = RESIZE_SIZE(h);
 		s = RESIZE_CREATE((int*) &d);
-		d2_BlitSurfaceToSurface(0, 0, p->surf->w, p->surf->h, (int) p->surf, 0, 0, (int) s);
+		gfx_CopySurface(0, 0, p->surf->w, p->surf->h, (int) p->surf, 0, 0, (int) s);
 		RESIZE_RELEASE(p->surf);
 		p->surf = s;
 	}
@@ -11677,7 +11668,7 @@ typedef struct {
 /* SIZE 0x3cc */
 
 void d2_DestroyElement(int id);
-void d2_ReleaseSurface(void* surf);
+void gfx_KillSurface(void* surf);
 
 /* ADDRESS: GOLDTL 0x0046f390 */
 /* ADDRESS: GOLDDETL 0x00462920 */
@@ -11700,13 +11691,13 @@ int d2_DestroyWindow(int win)
 		w->i[0x28 / 4] = 0;
 	}
 	if (w->i[0x30 / 4] != 0) {
-		d2_ReleaseSurface((void*) w->i[0x30 / 4]);
+		gfx_KillSurface((void*) w->i[0x30 / 4]);
 	}
 	if (w->i[0x34 / 4] != 0) {
-		d2_ReleaseSurface((void*) w->i[0x34 / 4]);
+		gfx_KillSurface((void*) w->i[0x34 / 4]);
 	}
 	if (w->i[0x38 / 4] != 0) {
-		d2_ReleaseSurface((void*) w->i[0x38 / 4]);
+		gfx_KillSurface((void*) w->i[0x38 / 4]);
 	}
 	if (w->i[0x3a0 / 4] != 0) {
 		d3_SafeReleaseSceneResource(w->i[0x3a0 / 4]);
@@ -11769,16 +11760,16 @@ int d2_DestroyElementWindow(int win)
 		w->list = 0;
 	}
 	if (w->window_flags & 0x1000) {
-		d2_BlitSurfaceToSurface(0, 0, w->width, w->height, w->background_surface, 0, 0, (int) d2_GoldUiDrawingSurface);
+		gfx_CopySurface(0, 0, w->width, w->height, w->background_surface, 0, 0, (int) d2_GoldUiDrawingSurface);
 	}
 	if (w->background_surface != 0) {
-		d2_ReleaseSurface((void*) w->background_surface);
+		gfx_KillSurface((void*) w->background_surface);
 	}
 	if (w->overlay_surface != 0) {
-		d2_ReleaseSurface((void*) w->overlay_surface);
+		gfx_KillSurface((void*) w->overlay_surface);
 	}
 	if (w->surface != 0) {
-		d2_ReleaseSurface((void*) w->surface);
+		gfx_KillSurface((void*) w->surface);
 	}
 	if ((int) w->background_texture != 0) {
 		d3_ReleaseSceneResource((SCENE_RESOURCE*) w->background_texture);
@@ -12766,9 +12757,9 @@ void __stdcall d2_FrameTimerCallback(int timerId, int msg, int userData, int res
 
 #if defined(REBREW_GOLD)
 
-int d2_LockSurface(void* surface);
-void d2_ClearSurface(void* surface);
-int d2_UnlockSurface(void* surface);
+int gfx_LockSurface(void* surface);
+void gfx_Clear(void* surface);
+int gfx_UnlockSurface(void* surface);
 char* d2_SelectFont(int id);
 
 extern int dd_PixelFormatCode;
@@ -12789,10 +12780,10 @@ void d2_InitQuadVertexBuffer(void);
 int shp_InitRenderState(int windowHandle, int screenWidth);
 void* gfx_CreateSurface(int* info, int kind);
 void d2_GetSurfaceDesc(int win, char* buf);
-int d2_LockSurface(void* win);
-void d2_ClearSurface(void* win);
-int d2_UnlockSurface(void* win);
-int d2_WriteSurfacePixel(int x, int y, unsigned char r, unsigned char g, unsigned char b, void* win);
+int gfx_LockSurface(void* win);
+void gfx_Clear(void* win);
+int gfx_UnlockSurface(void* win);
+int gfx_Plot(int x, int y, unsigned char r, unsigned char g, unsigned char b, void* win);
 char* d2_SelectFont(int handle);
 void* d3_LoadTextureWithDefaultTint(const char* name, int force_full_resolution);
 #endif
@@ -12925,11 +12916,11 @@ int d2_Open(int windowHandle, int screenWidth, int screenHeight, char* projectNa
 	if (d2_FrontSurface == 0) {
 		return 0;
 	}
-	d2_QuerySurfaceDesc((char*) d2_ScreenSurface, screen_info);
-	d2_QuerySurfaceDesc(d2_GoldUiDrawingSurface, temporary_info);
-	if (d2_LockSurface((char*) d2_ScreenSurface)) {
-		d2_ClearSurface((char*) d2_ScreenSurface);
-		d2_UnlockSurface((void*) d2_ScreenSurface);
+	gfx_GetSurfaceInfo((char*) d2_ScreenSurface, screen_info);
+	gfx_GetSurfaceInfo(d2_GoldUiDrawingSurface, temporary_info);
+	if (gfx_LockSurface((char*) d2_ScreenSurface)) {
+		gfx_Clear((char*) d2_ScreenSurface);
+		gfx_UnlockSurface((void*) d2_ScreenSurface);
 	}
 	d2_SelectFont(d2_FindResourceByName("_FONT"));
 	d2_BlackTexture = (char*) d3_CreateSceneResource("BLACK", 0);
@@ -13126,9 +13117,9 @@ int d2_Open(int windowHandle, int screenWidth, int screenHeight, char* projectNa
 		return 0;
 	}
 	d2_GetSurfaceDesc(d2_ScreenSurface, info + 0x5c);
-	if (d2_LockSurface((void*) d2_ScreenSurface)) {
-		d2_ClearSurface((void*) d2_ScreenSurface);
-		d2_UnlockSurface((void*) d2_ScreenSurface);
+	if (gfx_LockSurface((void*) d2_ScreenSurface)) {
+		gfx_Clear((void*) d2_ScreenSurface);
+		gfx_UnlockSurface((void*) d2_ScreenSurface);
 	}
 	for (i = 0; i < 0x17; i++) {
 		((int*) info)[i] = 0;
@@ -13140,13 +13131,13 @@ int d2_Open(int windowHandle, int screenWidth, int screenHeight, char* projectNa
 	if (!d2_WhiteSurface) {
 		return 0;
 	}
-	d2_LockSurface((void*) d2_WhiteSurface);
+	gfx_LockSurface((void*) d2_WhiteSurface);
 	for (i = 0; i < 0x20; i++) {
 		for (j = 0; j < 0x20; j++) {
-			d2_WriteSurfacePixel(j, i, 0xff, 0xff, 0xff, (void*) d2_WhiteSurface);
+			gfx_Plot(j, i, 0xff, 0xff, 0xff, (void*) d2_WhiteSurface);
 		}
 	}
-	d2_UnlockSurface((void*) d2_WhiteSurface);
+	gfx_UnlockSurface((void*) d2_WhiteSurface);
 	d2_SelectFont(d2_FindResourceByName("_FONT"));
 	d2_BlackTexture = d3_LoadTextureWithDefaultTint("BLACK", 0);
 	if (d2_BlackTexture == 0) {
@@ -13912,10 +13903,10 @@ void d2_RestoreFormPageTextures(int slot)
 			if (tex != 0) {
 				size = *(int*) (tex + 0x74);
 				if (i == 0) {
-					d2_BlitSurfaceClipped(0, 0, size, size, *(void**) (form + 0x1a8), 0, 0, *(void**) (tex + 0x60));
+					gfx_CopySurface2DD(0, 0, size, size, *(void**) (form + 0x1a8), 0, 0, *(void**) (tex + 0x60));
 				}
 				else {
-					d2_BlitSurfaceClipped(0, size, size, size, *(void**) (form + 0x1a8), 0, 0, *(void**) (tex + 0x60));
+					gfx_CopySurface2DD(0, size, size, size, *(void**) (form + 0x1a8), 0, 0, *(void**) (tex + 0x60));
 				}
 			}
 		}
@@ -13955,8 +13946,8 @@ typedef struct ObjGold {
 } ObjGold;
 
 void d3_SetTextureColorKey(char* tex, int flag);
-void d2_BlitSurfaceToTexture(int a, int b, int c, int d, int e, int f, int g, char* h);
-void d2_BlitSurfaceToSurface(int src_x, int src_y, int width, int height, int src, int dst_x, int dst_y, int dst);
+void gfx_CopyDD2Surface(int a, int b, int c, int d, int e, int f, int g, char* h);
+void gfx_CopySurface(int src_x, int src_y, int width, int height, int src, int dst_x, int dst_y, int dst);
 
 /* ADDRESS: GOLD 0x00474d80 */
 /* ADDRESS: GOLDDE 0x00474d90 */
@@ -13973,7 +13964,7 @@ void d2_CaptureFormPageTextures(int slot, char* upper, char* lower)
 		upperTex = d3_FindTextureByName(upper);
 		if (upperTex != 0) {
 			d3_SetTextureColorKey(upperTex, 1);
-			d2_BlitSurfaceToTexture(
+			gfx_CopyDD2Surface(
 				0,
 				0,
 				*(int*) (upperTex + 0x74),
@@ -13990,7 +13981,7 @@ void d2_CaptureFormPageTextures(int slot, char* upper, char* lower)
 		lowerTex = d3_FindTextureByName(lower);
 		if (lowerTex != 0) {
 			d3_SetTextureColorKey(lowerTex, 1);
-			d2_BlitSurfaceToTexture(
+			gfx_CopyDD2Surface(
 				0,
 				0,
 				*(int*) (lowerTex + 0x74),
@@ -14002,7 +13993,7 @@ void d2_CaptureFormPageTextures(int slot, char* upper, char* lower)
 			);
 		}
 	}
-	d2_BlitSurfaceToSurface(0, 0, *(int*) (form->h1 + 4), *(int*) (form->h1 + 8), (int) form->h2, 0, 0, (int) form->h1);
+	gfx_CopySurface(0, 0, *(int*) (form->h1 + 4), *(int*) (form->h1 + 8), (int) form->h2, 0, 0, (int) form->h1);
 }
 #else
 /* ADDRESS: GOLDTL 0x004713b0 */
@@ -14077,12 +14068,12 @@ void d2_DrawAnimationSlot(int idx, int surf);
 /* Form record fields */
 
 void d2_RestoreOwnerDirtyRects(struct D2_DIRTY_OWNER* form);
-int d2_LockSurface(void* surface);
-int d2_UnlockSurface(void* surface);
+int gfx_LockSurface(void* surface);
+int gfx_UnlockSurface(void* surface);
 void d2_QueueDirtyRect(int x, int y, int w, int h, void* form);
 void shp_ShowShapeFromBankMode2(int x, int y, int surface, void* bank, unsigned char index);
 char* d3_FindTextureByName(char* name);
-int d2_BlitSurfaceClipped(int x, int y, int w, int h, char* s, int sx, int sy, int* dds);
+int gfx_CopySurface2DD(int x, int y, int w, int h, char* s, int sx, int sy, int* dds);
 
 /* ADDRESS: GOLD 0x00474e70 */
 /* ADDRESS: GOLDDE 0x00474e80 */
@@ -14114,7 +14105,7 @@ void d2_RenderFormToTextures(int slot)
 	}
 	d2_RestoreOwnerDirtyRects((struct D2_DIRTY_OWNER*) form);
 	surf = (*(int*) ((form) + 0x1a4));
-	d2_LockSurface((void*) surf);
+	gfx_LockSurface((void*) surf);
 	for (row = 0; row < (*(int*) ((form) + 0x184)); row++) {
 		win = &((GOLD_GUI_WINDOW*) d2_FramePool.d2_Windows)[(((int*) ((form) + 4))[row])];
 		d2_DrawWindow((((int*) ((form) + 4))[row]), surf);
@@ -14270,7 +14261,7 @@ void d2_RenderFormToTextures(int slot)
 				case 0x45:
 					d2_SetClipRect(obj->clip_left, obj->clip_top, obj->clip_right, obj->clip_bottom);
 					if (obj->parent != 0) {
-						d2_SetSurfaceClipRect(
+						gfx_SetClipping(
 							obj->clip_left,
 							obj->clip_top,
 							((GOLD_GUI_WINDOW*) obj->parent)->width,
@@ -14282,19 +14273,19 @@ void d2_RenderFormToTextures(int slot)
 					if (obj->parent == 0) {
 						d2_QueueDirtyRect(obj->x, obj->y - 4, obj->width, obj->height + 8, (Window*) form);
 					}
-					d2_SetSurfaceClipRect(0, 0, ((int*) surf)[1], ((int*) surf)[2], (char*) surf);
+					gfx_SetClipping(0, 0, ((int*) surf)[1], ((int*) surf)[2], (char*) surf);
 					break;
 				}
 			}
 			d2_SetClipRect(0, 0, d2_ViewportWidth, (*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight)));
 		}
 	}
-	d2_UnlockSurface((void*) surf);
+	gfx_UnlockSurface((void*) surf);
 	if (*((form) + 0x1ac) != 0 || *((form) + 0x1ec) != 0) {
 		if (*((form) + 0x1ac) != 0) {
 			upper = d3_FindTextureByName(((form) + 0x1ac));
 			if (upper != 0) {
-				d2_BlitSurfaceClipped(
+				gfx_CopySurface2DD(
 					0,
 					0,
 					*(int*) (upper + 0x74),
@@ -14309,7 +14300,7 @@ void d2_RenderFormToTextures(int slot)
 		if (*((form) + 0x1ec) != 0) {
 			lower = d3_FindTextureByName(((form) + 0x1ec));
 			if (lower != 0) {
-				d2_BlitSurfaceClipped(
+				gfx_CopySurface2DD(
 					0,
 					*(int*) (upper + 0x74),
 					*(int*) (lower + 0x74),
@@ -14874,7 +14865,7 @@ void d2_PositionFormWindows(int groupIndex, int center)
 #ifdef REBREW_GOLD
 
 int d2_CloseWindow(int);
-void d2_ReleaseSurface(void*);
+void gfx_KillSurface(void*);
 
 /* ADDRESS: GOLD 0x004758e0 */
 /* ADDRESS: GOLDDE 0x004758f0 */
@@ -14896,17 +14887,17 @@ void d2_DestroyForm(int index)
 		d2_CloseWindow(((GuiObj*) d2_TemplatePool.d2_Forms)[index].wins[i]);
 	}
 	if (*(int*) ((char*) object + 0x1a4) != 0) {
-		d2_ReleaseSurface((void*) *(int*) ((char*) object + 0x1a4));
+		gfx_KillSurface((void*) *(int*) ((char*) object + 0x1a4));
 	}
 	if (*(int*) ((char*) object + 0x1a8) != 0) {
-		d2_ReleaseSurface((void*) *(int*) ((char*) object + 0x1a8));
+		gfx_KillSurface((void*) *(int*) ((char*) object + 0x1a8));
 	}
 	memset(object, 0, sizeof(*object));
 }
 #else
 
 extern int d2_CloseWindow(int index);
-extern void d2_ReleaseSurface(void* o);
+extern void gfx_KillSurface(void* o);
 /* ADDRESS: GOLDTL 0x00471e30 */
 /* ADDRESS: GOLDDETL 0x00465330 */
 void d2_DestroyForm(int dialogIndex)
@@ -14932,10 +14923,10 @@ void d2_DestroyForm(int dialogIndex)
 	slot = (int*) base->h;
 	for (i = 0; i < 2; i++) {
 		if (slot[-2] != 0) {
-			d2_ReleaseSurface((void*) slot[-2]);
+			gfx_KillSurface((void*) slot[-2]);
 		}
 		if (slot[0] != 0) {
-			d2_ReleaseSurface((void*) slot[0]);
+			gfx_KillSurface((void*) slot[0]);
 		}
 		slot++;
 	}
@@ -15614,9 +15605,9 @@ void d2_SetBildArgument(int i, int v)
 typedef D2_FORM_RECORD Obj;
 
 void* d3_LoadTextureWithDefaultTint(const char* name, int force_full_resolution);
-int d2_LockSurface(void*);
-int d2_WriteSurfacePixel(int x, int y, unsigned char r, unsigned char g, unsigned char b, void* s);
-int d2_UnlockSurface(void*);
+int gfx_LockSurface(void*);
+int gfx_Plot(int x, int y, unsigned char r, unsigned char g, unsigned char b, void* s);
+int gfx_UnlockSurface(void*);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00475f60 */
@@ -15793,9 +15784,9 @@ void d2_StepFadeOverlay(void* ptr)
 typedef D2_FORM_RECORD Obj;
 
 void ReportMessage(const char*);
-int d2_LockSurface(void*);
-int d2_UnlockSurface(void*);
-int d2_WriteSurfacePixel(int x, int y, unsigned char r, unsigned char g, unsigned char b, void* s);
+int gfx_LockSurface(void*);
+int gfx_UnlockSurface(void*);
+int gfx_Plot(int x, int y, unsigned char r, unsigned char g, unsigned char b, void* s);
 void* d3_LoadTextureWithDefaultTint(const char* name, int force_full_resolution);
 
 #if defined(REBREW_GOLD)
@@ -15819,35 +15810,35 @@ void d2_Plot(int x, int y, unsigned char r, unsigned char g, unsigned char b)
 	if (x < border || x > win->width - border || y < border || y > win->height - border) {
 		return;
 	}
-	d2_LockSurface((void*) win->surface);
+	gfx_LockSurface((void*) win->surface);
 	switch (d2_PlotRadius & 0xff) {
 	case 0:
-		d2_WriteSurfacePixel(x, y, r, g, b, (void*) win->surface);
+		gfx_Plot(x, y, r, g, b, (void*) win->surface);
 		break;
 	case 1:
-		d2_WriteSurfacePixel(x - 1, y, r, g, b, (void*) win->surface);
-		d2_WriteSurfacePixel(x + 1, y, r, g, b, (void*) win->surface);
-		d2_WriteSurfacePixel(x, y + 1, r, g, b, (void*) win->surface);
-		d2_WriteSurfacePixel(x, y - 1, r, g, b, (void*) win->surface);
-		d2_WriteSurfacePixel(x, y, r, g, b, (void*) win->surface);
+		gfx_Plot(x - 1, y, r, g, b, (void*) win->surface);
+		gfx_Plot(x + 1, y, r, g, b, (void*) win->surface);
+		gfx_Plot(x, y + 1, r, g, b, (void*) win->surface);
+		gfx_Plot(x, y - 1, r, g, b, (void*) win->surface);
+		gfx_Plot(x, y, r, g, b, (void*) win->surface);
 		break;
 	case 2:
-		d2_WriteSurfacePixel(x - 1, y, r, g, b, (void*) win->surface);
-		d2_WriteSurfacePixel(x + 1, y, r, g, b, (void*) win->surface);
-		d2_WriteSurfacePixel(x - 2, y, r, g, b, (void*) win->surface);
-		d2_WriteSurfacePixel(x + 2, y, r, g, b, (void*) win->surface);
-		d2_WriteSurfacePixel(x, y, r, g, b, (void*) win->surface);
-		d2_WriteSurfacePixel(x, y + 1, r, g, b, (void*) win->surface);
-		d2_WriteSurfacePixel(x, y - 1, r, g, b, (void*) win->surface);
-		d2_WriteSurfacePixel(x, y + 2, r, g, b, (void*) win->surface);
-		d2_WriteSurfacePixel(x, y - 2, r, g, b, (void*) win->surface);
-		d2_WriteSurfacePixel(x + 1, y + 1, r, g, b, (void*) win->surface);
-		d2_WriteSurfacePixel(x - 1, y - 1, r, g, b, (void*) win->surface);
-		d2_WriteSurfacePixel(x - 1, y + 1, r, g, b, (void*) win->surface);
-		d2_WriteSurfacePixel(x + 1, y - 1, r, g, b, (void*) win->surface);
+		gfx_Plot(x - 1, y, r, g, b, (void*) win->surface);
+		gfx_Plot(x + 1, y, r, g, b, (void*) win->surface);
+		gfx_Plot(x - 2, y, r, g, b, (void*) win->surface);
+		gfx_Plot(x + 2, y, r, g, b, (void*) win->surface);
+		gfx_Plot(x, y, r, g, b, (void*) win->surface);
+		gfx_Plot(x, y + 1, r, g, b, (void*) win->surface);
+		gfx_Plot(x, y - 1, r, g, b, (void*) win->surface);
+		gfx_Plot(x, y + 2, r, g, b, (void*) win->surface);
+		gfx_Plot(x, y - 2, r, g, b, (void*) win->surface);
+		gfx_Plot(x + 1, y + 1, r, g, b, (void*) win->surface);
+		gfx_Plot(x - 1, y - 1, r, g, b, (void*) win->surface);
+		gfx_Plot(x - 1, y + 1, r, g, b, (void*) win->surface);
+		gfx_Plot(x + 1, y - 1, r, g, b, (void*) win->surface);
 		break;
 	}
-	d2_UnlockSurface((void*) win->surface);
+	gfx_UnlockSurface((void*) win->surface);
 }
 #else
 
@@ -15869,35 +15860,35 @@ void d2_Plot(int x, int y, unsigned char r, unsigned char g, unsigned char b)
 		y < (unsigned char) d2_PlotRadius || y > w->height - (unsigned char) d2_PlotRadius) {
 		return;
 	}
-	d2_LockSurface(w->surf);
+	gfx_LockSurface(w->surf);
 	switch ((unsigned char) d2_PlotRadius) {
 	case 0:
-		d2_WriteSurfacePixel(x, y, r, g, b, w->surf);
+		gfx_Plot(x, y, r, g, b, w->surf);
 		break;
 	case 1:
-		d2_WriteSurfacePixel(x - 1, y, r, g, b, w->surf);
-		d2_WriteSurfacePixel(x + 1, y, r, g, b, w->surf);
-		d2_WriteSurfacePixel(x, y + 1, r, g, b, w->surf);
-		d2_WriteSurfacePixel(x, y - 1, r, g, b, w->surf);
-		d2_WriteSurfacePixel(x, y, r, g, b, w->surf);
+		gfx_Plot(x - 1, y, r, g, b, w->surf);
+		gfx_Plot(x + 1, y, r, g, b, w->surf);
+		gfx_Plot(x, y + 1, r, g, b, w->surf);
+		gfx_Plot(x, y - 1, r, g, b, w->surf);
+		gfx_Plot(x, y, r, g, b, w->surf);
 		break;
 	case 2:
-		d2_WriteSurfacePixel(x - 1, y, r, g, b, w->surf);
-		d2_WriteSurfacePixel(x + 1, y, r, g, b, w->surf);
-		d2_WriteSurfacePixel(x - 2, y, r, g, b, w->surf);
-		d2_WriteSurfacePixel(x + 2, y, r, g, b, w->surf);
-		d2_WriteSurfacePixel(x, y, r, g, b, w->surf);
-		d2_WriteSurfacePixel(x, y + 1, r, g, b, w->surf);
-		d2_WriteSurfacePixel(x, y - 1, r, g, b, w->surf);
-		d2_WriteSurfacePixel(x, y + 2, r, g, b, w->surf);
-		d2_WriteSurfacePixel(x, y - 2, r, g, b, w->surf);
-		d2_WriteSurfacePixel(x + 1, y + 1, r, g, b, w->surf);
-		d2_WriteSurfacePixel(x - 1, y - 1, r, g, b, w->surf);
-		d2_WriteSurfacePixel(x - 1, y + 1, r, g, b, w->surf);
-		d2_WriteSurfacePixel(x + 1, y - 1, r, g, b, w->surf);
+		gfx_Plot(x - 1, y, r, g, b, w->surf);
+		gfx_Plot(x + 1, y, r, g, b, w->surf);
+		gfx_Plot(x - 2, y, r, g, b, w->surf);
+		gfx_Plot(x + 2, y, r, g, b, w->surf);
+		gfx_Plot(x, y, r, g, b, w->surf);
+		gfx_Plot(x, y + 1, r, g, b, w->surf);
+		gfx_Plot(x, y - 1, r, g, b, w->surf);
+		gfx_Plot(x, y + 2, r, g, b, w->surf);
+		gfx_Plot(x, y - 2, r, g, b, w->surf);
+		gfx_Plot(x + 1, y + 1, r, g, b, w->surf);
+		gfx_Plot(x - 1, y - 1, r, g, b, w->surf);
+		gfx_Plot(x - 1, y + 1, r, g, b, w->surf);
+		gfx_Plot(x + 1, y - 1, r, g, b, w->surf);
 		break;
 	}
-	d2_UnlockSurface(w->surf);
+	gfx_UnlockSurface(w->surf);
 }
 #endif
 
@@ -16000,12 +15991,12 @@ void d2_DrawLine(int x0, int y0, int x1, int y1, unsigned char r, unsigned char 
 }
 
 /* --- d2_paintbox_drawing.c --- */
-void d2_ClearSurface(void* a);
+void gfx_Clear(void* a);
 
 #if defined(REBREW_GOLD)
 
 void ReportMessage(const char* msg);
-int d2_ClearSurfaceClippedRect(int x, int y, int width, int height, char* surface);
+int gfx_ClearRect(int x, int y, int width, int height, char* surface);
 
 /* ADDRESS: GOLD 0x00476700 */
 /* ADDRESS: GOLDDE 0x00476710 */
@@ -16022,7 +16013,7 @@ void d2_ClearPaintbox(void)
 		ReportMessage("d2_ClearPaintbox:Window has no paintbox!");
 		return;
 	}
-	d2_ClearSurface((void*) m->surface);
+	gfx_Clear((void*) m->surface);
 }
 
 /* ADDRESS: GOLD 0x00476750 */
@@ -16042,7 +16033,7 @@ void d2_ClearPaintboxRect(int x, int y, int width, int height)
 		ReportMessage("d2_ClearPaintbox:Window has no paintbox!");
 		return;
 	}
-	d2_ClearSurfaceClippedRect(x, y, width, height, (char*) paintbox);
+	gfx_ClearRect(x, y, width, height, (char*) paintbox);
 }
 
 #else
@@ -16084,9 +16075,9 @@ typedef struct {
 } D2_PAINTBOX_WIN;
 
 void* d2_GetResourceData(int id);
-int d2_LockSurface(void* surf);
+int gfx_LockSurface(void* surf);
 int d2_DrawSpriteFromSet(int x, int y, int surf, void* src, int mode);
-int d2_UnlockSurface(void* surf);
+int gfx_UnlockSurface(void* surf);
 
 /* ADDRESS: GOLDTL 0x00472e50 */
 /* ADDRESS: GOLDDETL 0x00466010 */
@@ -16103,7 +16094,7 @@ void d2_ClearPaintbox(void)
 		ReportMessage("d2_ClearPaintbox:Window has no paintbox!");
 		return;
 	}
-	d2_ClearSurface((void*) ((D2_WIN_VIEW_TL*) m)->surf.s32);
+	gfx_Clear((void*) ((D2_WIN_VIEW_TL*) m)->surf.s32);
 }
 
 /* ADDRESS: GOLDTL 0x00472ea0 */
@@ -16141,9 +16132,9 @@ void d2_DrawShape(int x, int y, int id)
 	}
 	src = (int) d2_GetResourceData(id);
 	if (src != 0) {
-		d2_LockSurface((void*) w->i[0x38 / 4]);
+		gfx_LockSurface((void*) w->i[0x38 / 4]);
 		d2_DrawSpriteFromSet(x, y, w->i[0x38 / 4], (void*) src, d2_ResourceOffset);
-		d2_UnlockSurface((void*) w->i[0x38 / 4]);
+		gfx_UnlockSurface((void*) w->i[0x38 / 4]);
 	}
 }
 
@@ -16471,7 +16462,7 @@ int d2_DrawAnimatedSprite(void* spriteArg, char* surface)
 	x = sprite->width / 2 + sprite->x;
 	y = sprite->height / 2 + sprite->y;
 	if (*(int*) (surface + 0x34)) {
-		d2_UnlockSurface(surface);
+		gfx_UnlockSurface(surface);
 		unlocked = 1;
 	}
 	d3_DrawRotatedTextureQuad(
@@ -16484,7 +16475,7 @@ int d2_DrawAnimatedSprite(void* spriteArg, char* surface)
 		alpha
 	);
 	if (unlocked) {
-		d2_LockSurface(surface);
+		gfx_LockSurface(surface);
 	}
 	if ((sprite->flags & 4) && (sprite->flags & 8)) {
 		if (sprite->x + sprite->width > d2_BoundsBlock.d2_DirtyMinX) {

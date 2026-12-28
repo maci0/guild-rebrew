@@ -406,13 +406,13 @@ typedef struct Tint {
 
 void ReportMessage(char*);
 char* gfx_CreateSurface(int*, int);
-int d2_LockSurface(char*);
+int gfx_LockSurface(char*);
 void d2_UpdateTextureBytes(char*);
-void d2_ReleaseSurface(char*);
+void gfx_KillSurface(char*);
 long __stdcall D3DXLoadSurfaceFromSurface(int, int, int*, int, int, int*, int, unsigned int);
-void d2_BlitSurfaceToSurface(int src_x, int src_y, int width, int height, int src, int dst_x, int dst_y, int dst);
-void d2_ReadSurfacePixel(int, int, Tex*, RGB_COLOR*);
-void d2_WriteSurfacePixel(int, int, unsigned char, unsigned char, unsigned char, Tex*);
+void gfx_CopySurface(int src_x, int src_y, int width, int height, int src, int dst_x, int dst_y, int dst);
+void gfx_GetPixel(int, int, Tex*, RGB_COLOR*);
+void gfx_Plot(int, int, unsigned char, unsigned char, unsigned char, Tex*);
 int d3_LoadOrReuseTexture(char* name, Tint tint, int flags, int control);
 void d3_LoadTextureSurface(int texture);
 int d2_GetBankEntry(char* p, int i);
@@ -725,7 +725,7 @@ void d2_ReleaseSurfaceGroup(Group* surfaceGroup)
 		surfaceGroup->items[itemIndex]->refs--;
 		if (surfaceGroup->items[itemIndex]->refs <= 0) {
 			d2_TextureMemoryBytes -= surfaceGroup->items[itemIndex]->size;
-			d2_ReleaseSurface((char*) surfaceGroup->items[itemIndex]);
+			gfx_KillSurface((char*) surfaceGroup->items[itemIndex]);
 			d2_TextureSurfaceCount--;
 		}
 	}
@@ -861,9 +861,9 @@ char* d2_BuildShapeBank(char* list)
 			hdr[2] = sz > shape->f_a ? sz : shape->f_a;
 			hdr[0xa] = 0x15;
 			surface = (D2_SURFACE_RECORD*) gfx_CreateSurface(hdr, 0x20);
-			d2_LockSurface((char*) surface);
+			gfx_LockSurface((char*) surface);
 			d2_DrawShapeToArgbSurface(0, 0, (char*) shape, (Surface*) surface);
-			d2_UnlockSurface((char*) surface);
+			gfx_UnlockSurface((char*) surface);
 			y = 0;
 			for (j = 0; j < sheets; j++) {
 				D2_SURFACE_RECORD* surf;
@@ -943,7 +943,7 @@ char* d2_BuildShapeBank(char* list)
 					}
 				}
 			}
-			d2_ReleaseSurface((char*) surface);
+			gfx_KillSurface((char*) surface);
 		}
 	}
 	else {
@@ -968,7 +968,7 @@ char* d2_BuildShapeBank(char* list)
 				m_FreeTracked(bank);
 				return 0;
 			}
-			if (d2_LockSurface((char*) surface) != 0) {
+			if (gfx_LockSurface((char*) surface) != 0) {
 				int cols = sz / bank->width;
 				int rows = sz / bank->height;
 				int cells = rows * cols;
@@ -1000,7 +1000,7 @@ char* d2_BuildShapeBank(char* list)
 					node->f_34.u32 = shape->f_6;
 					d2_AppendShapeNode((D2_SHAPE_NODE*) node, (D2_SHAPE_BANK_d2_AppendShapeNode*) bank);
 				}
-				d2_UnlockSurface((char*) surface);
+				gfx_UnlockSurface((char*) surface);
 				sprintf(path, "d:\\develop\\d2_test\\textures\\surf%02i.bmp", d2_TextureSurfaceCount);
 				if (d2_UseDxt5Textures != 0 && bank->use_dxt5 != 0) {
 					D2_SURFACE_RECORD* base;
@@ -1017,7 +1017,7 @@ char* d2_BuildShapeBank(char* list)
 						*entry->f_28.ip = (int) base;
 						(*(int*) (*entry->f_28.ip + 0x48))++;
 					}
-					d2_ReleaseSurface((char*) surface);
+					gfx_KillSurface((char*) surface);
 					d2_UpdateTextureBytes((char*) base);
 					d2_TextureMemoryBytes += base->f_4c;
 				}
@@ -1102,22 +1102,22 @@ Tiles* d2_CreateTiledSurface(int x, int y, int w, int h, Img* img, int size)
 		d.fmt = img->fmt;
 		t = (Tex*) gfx_CreateSurface((int*) &d, 0);
 		d2_TextureSurfaceCount++;
-		d2_BlitSurfaceToSurface(i % cols * tile + x, i / cols * tile + y, tile, tile, (int) img, 0, 0, (int) t);
+		gfx_CopySurface(i % cols * tile + x, i / cols * tile + y, tile, tile, (int) img, 0, 0, (int) t);
 		if (shp_Storage.shp_KeyColor.r || (unsigned char) (*(unsigned short*) &shp_Storage.shp_KeyColor.g) ||
 			shp_Storage.shp_KeyColor.b) {
 			RGB_COLOR px;
 
-			d2_LockSurface((char*) t);
+			gfx_LockSurface((char*) t);
 			for (px_y = 0; px_y < tile; px_y++) {
 				for (px_x = 0; px_x < tile; px_x++) {
-					d2_ReadSurfacePixel(px_x, px_y, t, &px);
+					gfx_GetPixel(px_x, px_y, t, &px);
 					if (px.r == shp_Storage.shp_KeyColor.r && px.g == shp_Storage.shp_KeyColor.g &&
 						px.b == shp_Storage.shp_KeyColor.b) {
-						d2_WriteSurfacePixel(px_x, px_y, 0, 0, 0, t);
+						gfx_Plot(px_x, px_y, 0, 0, 0, t);
 					}
 				}
 			}
-			d2_UnlockSurface(t);
+			gfx_UnlockSurface(t);
 		}
 		memset(&d, 0, sizeof(d));
 		d.w = tile;
@@ -1130,7 +1130,7 @@ Tiles* d2_CreateTiledSurface(int x, int y, int w, int h, Img* img, int size)
 		}
 		t2 = (Tex*) gfx_CreateSurface((int*) &d, 0);
 		D3DXLoadSurfaceFromSurface((int) t2->surf, 0, 0, (int) t->surf, 0, 0, -1, 0xff000000);
-		d2_ReleaseSurface((char*) t);
+		gfx_KillSurface((char*) t);
 		d2_UpdateTextureBytes((char*) t2);
 		d2_TextureMemoryBytes += t2->bytes;
 		res->tex[i] = t2;

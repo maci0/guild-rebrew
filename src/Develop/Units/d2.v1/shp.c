@@ -468,16 +468,16 @@ unsigned int* shp_GrabBit24(
 	for (y = 0; y < (int) height; y++) {
 		for (x = 0; x < (int) width; x++) {
 			stride = pixels + ((originY + y) * SHP_PITCH(rowStride) + originX + x) * 3;
-			if (d2_CompareRgb((char*) stride, (char*) &SHP_KEY_COLOR) && x > (int) maxx) {
+			if (gfx_CompareRGBPixel((char*) stride, (char*) &SHP_KEY_COLOR) && x > (int) maxx) {
 				maxx = x;
 			}
-			if (d2_CompareRgb((char*) stride, (char*) &SHP_KEY_COLOR) && x < (int) minx) {
+			if (gfx_CompareRGBPixel((char*) stride, (char*) &SHP_KEY_COLOR) && x < (int) minx) {
 				minx = x;
 			}
-			if (d2_CompareRgb((char*) stride, (char*) &SHP_KEY_COLOR) && y > (int) maxy) {
+			if (gfx_CompareRGBPixel((char*) stride, (char*) &SHP_KEY_COLOR) && y > (int) maxy) {
 				maxy = y;
 			}
-			if (d2_CompareRgb((char*) stride, (char*) &SHP_KEY_COLOR) && y < (int) miny) {
+			if (gfx_CompareRGBPixel((char*) stride, (char*) &SHP_KEY_COLOR) && y < (int) miny) {
 				miny = y;
 			}
 		}
@@ -496,12 +496,12 @@ unsigned int* shp_GrabBit24(
 	((SHP_SHAPE_HEADER*) buf)->f_10.u16 = miny;
 	((SHP_SHAPE_HEADER*) buf)->f_12.u16 = (maxx + 1);
 	((SHP_SHAPE_HEADER*) buf)->f_14.u16 = (maxy + 1);
-	if (d2_CompareRgb((char*) &shp_KeyColorRedMask, ref)) {
+	if (gfx_CompareRGBPixel((char*) &shp_KeyColorRedMask, ref)) {
 		for (y = 0; y < (int) height; y++) {
 			for (x = 0; x < (int) width; x++) {
 				stride = pixels + ((originY + y) * SHP_PITCH(rowStride) + originX + x) * 3;
-				if (d2_CompareRgb((char*) shp_KeyColorBlue, ref) &&
-					!d2_CompareRgb((char*) stride, (char*) shp_KeyColorBlue)) {
+				if (gfx_CompareRGBPixel((char*) shp_KeyColorBlue, ref) &&
+					!gfx_CompareRGBPixel((char*) stride, (char*) shp_KeyColorBlue)) {
 					minx = x;
 					miny = y;
 					d2_WritePixelRgb(
@@ -511,7 +511,7 @@ unsigned int* shp_GrabBit24(
 						SHP_KEY_COLOR.b
 					);
 				}
-				if (!d2_CompareRgb((char*) stride, (char*) &shp_KeyColorRedMask)) {
+				if (!gfx_CompareRGBPixel((char*) stride, (char*) &shp_KeyColorRedMask)) {
 					maxx = x;
 					maxy = y;
 					d2_WritePixelRgb(
@@ -539,7 +539,7 @@ unsigned int* shp_GrabBit24(
 			run[0] = 0;
 			run[1] = 0;
 			while (x < (int) ((SHP_SHAPE_HEADER*) buf)->f_6.u16 &&
-				   !d2_CompareRgb(
+				   !gfx_CompareRGBPixel(
 					   (char*) (pixels + (x + (originY + r) * SHP_PITCH(rowStride) + originX) * 3),
 					   (char*) &SHP_KEY_COLOR
 				   )) {
@@ -548,7 +548,7 @@ unsigned int* shp_GrabBit24(
 			}
 			run[0] *= 3;
 			while (run[1] + x < ((SHP_SHAPE_HEADER*) buf)->f_6.u16 &&
-				   d2_CompareRgb(
+				   gfx_CompareRGBPixel(
 					   (char*) (pixels + (run[1] + (originY + r) * SHP_PITCH(rowStride) + x + originX) * 3),
 					   (char*) &SHP_KEY_COLOR
 				   )) {
@@ -606,16 +606,16 @@ unsigned int* shp_GrabBit24NoRS(int x, int y, int width, int height, char* pixel
 	for (row = 0; row < height; row++) {
 		for (col = 0; col < width; col++) {
 			source_pixel = &pixels[((y + row) * SHP_PITCH(stride) + x + col) * 3];
-			if (d2_CompareRgb(source_pixel, (char*) &SHP_KEY_COLOR) && col > (int) xmax) {
+			if (gfx_CompareRGBPixel(source_pixel, (char*) &SHP_KEY_COLOR) && col > (int) xmax) {
 				xmax = col;
 			}
-			if (d2_CompareRgb(source_pixel, (char*) &SHP_KEY_COLOR) && col < (int) xmin) {
+			if (gfx_CompareRGBPixel(source_pixel, (char*) &SHP_KEY_COLOR) && col < (int) xmin) {
 				xmin = col;
 			}
-			if (d2_CompareRgb(source_pixel, (char*) &SHP_KEY_COLOR) && row > (int) ymax) {
+			if (gfx_CompareRGBPixel(source_pixel, (char*) &SHP_KEY_COLOR) && row > (int) ymax) {
 				ymax = row;
 			}
-			if (d2_CompareRgb(source_pixel, (char*) &SHP_KEY_COLOR) && row < (int) ymin) {
+			if (gfx_CompareRGBPixel(source_pixel, (char*) &SHP_KEY_COLOR) && row < (int) ymin) {
 				ymin = row;
 			}
 		}
@@ -634,11 +634,11 @@ unsigned int* shp_GrabBit24NoRS(int x, int y, int width, int height, char* pixel
 	((SHP_SHAPE_HEADER*) working_shape)->f_10.u16 = ymin;
 	((SHP_SHAPE_HEADER*) working_shape)->f_12.u16 = (xmax + 1);
 	((SHP_SHAPE_HEADER*) working_shape)->f_14.u16 = (ymax + 1);
-	if (d2_CompareRgb((char*) &shp_KeyColorRedMask, black)) {
+	if (gfx_CompareRGBPixel((char*) &shp_KeyColorRedMask, black)) {
 		for (row = 0; row < height; row++) {
 			for (col = 0; col < width; col++) {
 				source_pixel = &pixels[((y + row) * SHP_PITCH(stride) + x + col) * 3];
-				if (!d2_CompareRgb(source_pixel, (char*) shp_KeyColorBlue)) {
+				if (!gfx_CompareRGBPixel(source_pixel, (char*) shp_KeyColorBlue)) {
 					xmin = col;
 					ymin = row;
 					d2_WritePixelRgb(
@@ -648,7 +648,7 @@ unsigned int* shp_GrabBit24NoRS(int x, int y, int width, int height, char* pixel
 						SHP_KEY_COLOR.b
 					);
 				}
-				if (!d2_CompareRgb(source_pixel, (char*) &shp_KeyColorRedMask)) {
+				if (!gfx_CompareRGBPixel(source_pixel, (char*) &shp_KeyColorRedMask)) {
 					xmax = col;
 					ymax = row;
 					d2_WritePixelRgb(

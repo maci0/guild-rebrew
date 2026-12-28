@@ -75,7 +75,7 @@ stateDiagram-v2
 | 10 | Pick resolution tier | automatic |  | Create helper surfaces | Any other width keeps the tier that was set before. The UI scale factor still follows the width (width / 800). |  |  | `d2_Open:303` |
 | 11 | Create helper surfaces | automatic | `!screen_surface_ok` | Start-up failed | The screen sized surface cannot be created, usually for lack of video memory. Start-up stops. |  |  | `d2_Open:323` |
 | 12 | Create helper surfaces | automatic | `!white_surface_ok` | Start-up failed | The white helper surface cannot be created. Start-up stops. |  |  | `d2_Open:338` |
-| 13 | Create helper surfaces | automatic |  | UI layer ready | Both surfaces exist. The screen surface is cleared, the white one filled, the default font selected and the standard art ids resolved. | `result = 1` | `d2_ClearSurface` `d2_WriteSurfacePixel` `d2_SelectFont` `d3_LoadTextureWithDefaultTint` `d2_FindResourceByName` | `d2_Open:362` |
+| 13 | Create helper surfaces | automatic |  | UI layer ready | Both surfaces exist. The screen surface is cleared, the white one filled, the default font selected and the standard art ids resolved. | `result = 1` | `gfx_Clear` `gfx_Plot` `d2_SelectFont` `d3_LoadTextureWithDefaultTint` `d2_FindResourceByName` | `d2_Open:362` |
 
 ## Events
 

@@ -7925,12 +7925,12 @@
   {
     "va": 4620240,
     "size": 48,
-    "name": "fcn.00467fd0"
+    "name": "gfx_CompareRGBPixel"
   },
   {
     "va": 4620288,
     "size": 128,
-    "name": "fcn.00468000"
+    "name": "gfx_GetBMP24Size"
   },
   {
     "va": 4620416,
@@ -7940,22 +7940,22 @@
   {
     "va": 4620944,
     "size": 160,
-    "name": "fcn.00468290"
+    "name": "gfx_LoadBMP24"
   },
   {
     "va": 4621104,
     "size": 80,
-    "name": "fcn.00468330"
+    "name": "gfx_KillSurface"
   },
   {
     "va": 4621184,
     "size": 144,
-    "name": "fcn.00468380"
+    "name": "gfx_LockSurface"
   },
   {
     "va": 4621328,
     "size": 96,
-    "name": "fcn.00468410"
+    "name": "gfx_UnlockSurface"
   },
   {
     "va": 4621424,
@@ -7975,12 +7975,12 @@
   {
     "va": 4622224,
     "size": 576,
-    "name": "fcn.00468790"
+    "name": "gfx_CopySurfaceFX"
   },
   {
     "va": 4622800,
     "size": 51,
-    "name": "fcn.004689d0"
+    "name": "gfx_CopySurface"
   },
   {
     "va": 4622864,
@@ -7990,12 +7990,12 @@
   {
     "va": 4623248,
     "size": 144,
-    "name": "fcn.00468b90"
+    "name": "gfx_Clear"
   },
   {
     "va": 4623392,
     "size": 186,
-    "name": "fcn.00468c20",
+    "name": "gfx_GetPixel",
     "extent_history": [
       {
         "old_size": 192,
@@ -8009,12 +8009,12 @@
   {
     "va": 4623584,
     "size": 352,
-    "name": "fcn.00468ce0"
+    "name": "gfx_Plot"
   },
   {
     "va": 4623936,
     "size": 43,
-    "name": "fcn.00468e40"
+    "name": "gfx_SetClipping"
   },
   {
     "va": 4623984,

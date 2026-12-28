@@ -148,7 +148,7 @@
         "depth++"
       ],
       "calls": [
-        "d2_ClearSurface",
+        "gfx_Clear",
         "d3_ApplySceneLightingPreset"
       ],
       "doc": "A cutscene scene without terrain skips the detail step and is armed directly; as on the other path, the screen surface is cleared only when cutscene flag 0x20 at +0x26 is set and the winter lighting preset is applied only when gm_GetSeason returns 3.",
@@ -163,7 +163,7 @@
         "depth++"
       ],
       "calls": [
-        "d2_ClearSurface",
+        "gfx_Clear",
         "d3_ApplySceneLightingPreset"
       ],
       "doc": "The screen surface is cleared when cutscene flag 0x20 at +0x26 is set and the winter lighting preset is applied when gm_GetSeason returns 3.",

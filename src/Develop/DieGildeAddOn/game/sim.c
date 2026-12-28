@@ -724,14 +724,14 @@ typedef struct {
 void d3_TransformPoint(int, int, float*);
 int gm_GetEntityRelation(int a, int i);
 char* init_SpawnBuildingCharacter(int, int, int, int, int);
-int d2_ReadBmp24Dimensions(const char* name);
-int d2_LoadBmp24Surface(char* path);
+int gfx_GetBMP24Size(const char* name);
+int gfx_LoadBMP24(char* path);
 int shp_CreateSpriteFromSurface(int originX, int originY, int width, int height, int surface, int mode, int alpha);
 typedef struct Shape Shape;
 typedef struct Bank Bank;
 int d2_AppendShapeToBank(Shape* shape, Bank* bank);
 void m_FreeTracked(void*);
-void d2_ReleaseSurface(int h);
+void gfx_KillSurface(int h);
 char* m_alloc(int size, char* tag);
 float gm_GetEntityAge(int);
 
@@ -5928,11 +5928,11 @@ void sim_LoadBmpShape(char* path)
 	int sprite;
 	char* extension;
 
-	packed_dimensions = d2_ReadBmp24Dimensions(path);
+	packed_dimensions = gfx_GetBMP24Size(path);
 	if (packed_dimensions == -1) {
 		return;
 	}
-	surface = d2_LoadBmp24Surface(path);
+	surface = gfx_LoadBMP24(path);
 	if (surface == 0) {
 		return;
 	}
@@ -5947,7 +5947,7 @@ void sim_LoadBmpShape(char* path)
 		}
 		gm_HeadIconCount++;
 	}
-	d2_ReleaseSurface(surface);
+	gfx_KillSurface(surface);
 }
 #endif
 

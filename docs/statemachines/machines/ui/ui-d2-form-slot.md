@@ -48,7 +48,7 @@ stateDiagram-v2
 | 3 | Free | load | `file_ok && !slot_free` | Free | All slots up to 0x2f have windows: -1 is returned after the file was already read into the record buffer. |  |  | `d2_LoadForm:57` |
 | 4 | Free | load-direct | `!file_ok` | Free | The raw path is missing: -1 is returned and the direct flag stays set, so the next ordinary load also opens its name as a raw path. The only clear of the flag is on success (0x00471098). | `direct = 1` |  | `0x004708f7` |
 | 5 | Free | load-direct | `file_ok && !slot_free` | Free | All slots up to 0x2f have windows: -1 is returned and the direct flag stays set, with the same effect on the next ordinary load. | `direct = 1` |  | `0x004709c4` |
-| 6 | In use | destroy |  | Free | Windows are closed from last to first, the two page surface pairs are released and the 700 byte record is zeroed. | `used = 0`<br>`windows = 0` | `d2_CloseWindow` `d2_ReleaseSurface` | `d2_DestroyForm:19` |
+| 6 | In use | destroy |  | Free | Windows are closed from last to first, the two page surface pairs are released and the 700 byte record is zeroed. | `used = 0`<br>`windows = 0` | `d2_CloseWindow` `gfx_KillSurface` | `d2_DestroyForm:19` |
 | 7 | Free | destroy |  | Free | The slot is not in use and nothing happens. |  |  | `d2_DestroyForm:14` |
 
 ## Events

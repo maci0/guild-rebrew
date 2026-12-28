@@ -117808,11 +117808,11 @@ kind = "FUNCTION"
 ["GOLD.0x00478920"]
 size = 48
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:46:38+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:35:57+00:00"
 file = "src/Develop/Units/d2.v1/GFX.c"
-name = "d2_CompareRgb"
-symbol = "_d2_CompareRgb"
+name = "gfx_CompareRGBPixel"
+symbol = "_gfx_CompareRGBPixel"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_CompareRgb.c"
@@ -118006,11 +118006,11 @@ kind = "FUNCTION"
 ["GOLD.0x00478970"]
 size = 122
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:46:38+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:35:57+00:00"
 file = "src/Develop/Units/d2.v1/GFX.c"
-name = "d2_ReadBmp24Dimensions"
-symbol = "_d2_ReadBmp24Dimensions"
+name = "gfx_GetBMP24Size"
+symbol = "_gfx_GetBMP24Size"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_bmp24_loader.c"
@@ -118117,11 +118117,11 @@ kind = "FUNCTION"
 ["GOLD.0x004789f0"]
 size = 325
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:46:38+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:35:57+00:00"
 file = "src/Develop/Units/d2.v1/GFX.c"
-name = "d2_ReadBmp24Pixels"
-symbol = "_d2_ReadBmp24Pixels"
+name = "gfx_GetBMP24Data"
+symbol = "_gfx_GetBMP24Data"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ReadBmp24Pixels.c"
@@ -118217,11 +118217,11 @@ kind = "FUNCTION"
 ["GOLD.0x00478b40"]
 size = 122
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:46:38+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:35:57+00:00"
 file = "src/Develop/Units/d2.v1/GFX.c"
-name = "d2_LoadBmp24Surface"
-symbol = "_d2_LoadBmp24Surface"
+name = "gfx_LoadBMP24"
+symbol = "_gfx_LoadBMP24"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_bmp24_loader.c"
@@ -118323,11 +118323,11 @@ updated_by = "test"
 ["GOLD.0x00478bc0"]
 size = 122
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:46:38+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:35:57+00:00"
 file = "src/Develop/Units/d2.v1/GFX.c"
-name = "d2_CopyRgb24ToSurface16"
-symbol = "_d2_CopyRgb24ToSurface16"
+name = "gfx_Copy24To16"
+symbol = "_gfx_Copy24To16"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_CopyRgb24ToSurface16.c"
@@ -118447,11 +118447,11 @@ kind = "FUNCTION"
 ["GOLD.0x00478c40"]
 size = 109
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:46:38+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:35:57+00:00"
 file = "src/Develop/Units/d2.v1/GFX.c"
-name = "d2_CopySurface16ToRgb24"
-symbol = "_d2_CopySurface16ToRgb24"
+name = "gfx_Copy16To24"
+symbol = "_gfx_Copy16To24"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_CopyRgb24ToSurface16.c"
@@ -118659,11 +118659,11 @@ updated_by = "test"
 ["GOLD.0x00478fb0"]
 size = 91
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:46:38+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:35:57+00:00"
 file = "src/Develop/Units/d2.v1/GFX.c"
-name = "d2_ReleaseSurface"
-symbol = "_d2_ReleaseSurface"
+name = "gfx_KillSurface"
+symbol = "_gfx_KillSurface"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ReleaseSurface.c"
@@ -118764,11 +118764,11 @@ updated_by = "test"
 ["GOLD.0x00479010"]
 size = 179
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:46:38+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:35:57+00:00"
 file = "src/Develop/Units/d2.v1/GFX.c"
-name = "d2_LockSurface"
-symbol = "_d2_LockSurface"
+name = "gfx_LockSurface"
+symbol = "_gfx_LockSurface"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_LockSurface.c"
@@ -118875,11 +118875,11 @@ kind = "FUNCTION"
 ["GOLD.0x004790d0"]
 size = 53
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:46:38+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:35:57+00:00"
 file = "src/Develop/Units/d2.v1/GFX.c"
-name = "d2_UnlockSurface"
-symbol = "_d2_UnlockSurface"
+name = "gfx_UnlockSurface"
+symbol = "_gfx_UnlockSurface"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_UnlockSurface.c"
@@ -118974,11 +118974,11 @@ kind = "FUNCTION"
 ["GOLD.0x00479110"]
 size = 40
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:46:38+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:35:57+00:00"
 file = "src/Develop/Units/d2.v1/GFX.c"
-symbol = "_d2_QuerySurfaceDesc"
-name = "d2_QuerySurfaceDesc"
+symbol = "_gfx_GetSurfaceInfo"
+name = "gfx_GetSurfaceInfo"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_QuerySurfaceDesc.c"
@@ -119008,11 +119008,11 @@ measured_at = "2026-12-27T14:12:24+00:00"
 ["GOLD.0x00479140"]
 size = 808
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:46:38+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:35:57+00:00"
 file = "src/Develop/Units/d2.v1/GFX.c"
-name = "d2_BlitSurface"
-symbol = "_d2_BlitSurface"
+name = "gfx_CopySurfaceFX"
+symbol = "_gfx_CopySurfaceFX"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_BlitSurface.c"
@@ -119114,11 +119114,11 @@ updated_by = "test"
 ["GOLD.0x00479470"]
 size = 51
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:46:38+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:35:57+00:00"
 file = "src/Develop/Units/d2.v1/GFX.c"
-name = "d2_BlitSurfaceToSurface"
-symbol = "_d2_BlitSurfaceToSurface"
+name = "gfx_CopySurface"
+symbol = "_gfx_CopySurface"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_BlitSurfaceToSurface.c"
@@ -119213,11 +119213,11 @@ kind = "FUNCTION"
 ["GOLD.0x004794b0"]
 size = 324
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:46:38+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:35:57+00:00"
 file = "src/Develop/Units/d2.v1/GFX.c"
-name = "d2_BlitSurfaceClipped"
-symbol = "_d2_BlitSurfaceClipped"
+name = "gfx_CopySurface2DD"
+symbol = "_gfx_CopySurface2DD"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_BlitSurfaceClipped.c"
@@ -119313,11 +119313,11 @@ kind = "FUNCTION"
 ["GOLD.0x00479600"]
 size = 176
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:46:38+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:35:57+00:00"
 file = "src/Develop/Units/d2.v1/GFX.c"
-name = "d2_BlitSurfaceToTexture"
-symbol = "_d2_BlitSurfaceToTexture"
+name = "gfx_CopyDD2Surface"
+symbol = "_gfx_CopyDD2Surface"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_BlitSurfaceToTexture.c"
@@ -119430,11 +119430,11 @@ kind = "FUNCTION"
 ["GOLD.0x004796b0"]
 size = 178
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:46:38+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:35:57+00:00"
 file = "src/Develop/Units/d2.v1/GFX.c"
-name = "d2_ClearSurface"
-symbol = "_d2_ClearSurface"
+name = "gfx_Clear"
+symbol = "_gfx_Clear"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ClearSurface.c"
@@ -119640,11 +119640,11 @@ kind = "FUNCTION"
 ["GOLD.0x004797c0"]
 size = 279
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:46:38+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:35:57+00:00"
 file = "src/Develop/Units/d2.v1/GFX.c"
-name = "d2_ClearSurfaceClippedRect"
-symbol = "_d2_ClearSurfaceClippedRect"
+name = "gfx_ClearRect"
+symbol = "_gfx_ClearRect"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ClearSurfaceClippedRect.c"
@@ -119740,11 +119740,11 @@ kind = "FUNCTION"
 ["GOLD.0x004798e0"]
 size = 226
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:46:38+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:35:57+00:00"
 file = "src/Develop/Units/d2.v1/GFX.c"
-name = "d2_ReadSurfacePixel"
-symbol = "_d2_ReadSurfacePixel"
+name = "gfx_GetPixel"
+symbol = "_gfx_GetPixel"
 kind = "FUNCTION"
 similarity = 86.624203
 moved_from = "src/Develop/Units/d2.v1/d2_ReadSurfacePixel.c"
@@ -119846,12 +119846,12 @@ updated_by = "test"
 ["GOLD.0x004799d0"]
 size = 369
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:46:38+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:35:57+00:00"
 file = "src/Develop/Units/d2.v1/GFX.c"
-symbol = "_d2_WriteSurfacePixel"
+symbol = "_gfx_Plot"
 kind = "FUNCTION"
-name = "d2_WriteSurfacePixel"
+name = "gfx_Plot"
 similarity = 92.481203
 moved_from = "src/Develop/Units/d2.v1/d2_WriteSurfacePixel.c"
 
@@ -119880,11 +119880,11 @@ measured_at = "2026-12-27T14:12:24+00:00"
 ["GOLD.0x00479b50"]
 size = 36
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:46:38+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:35:57+00:00"
 file = "src/Develop/Units/d2.v1/GFX.c"
-name = "d2_WritePixel16"
-symbol = "_d2_WritePixel16"
+name = "gfx_FastPlot"
+symbol = "_gfx_FastPlot"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_WritePixel16.c"
@@ -119979,11 +119979,11 @@ kind = "FUNCTION"
 ["GOLD.0x00479b80"]
 size = 82
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:46:38+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:35:57+00:00"
 file = "src/Develop/Units/d2.v1/GFX.c"
-name = "d2_SetPixel16"
-symbol = "_d2_SetPixel16"
+name = "gfx_FastPlotClipped"
+symbol = "_gfx_FastPlotClipped"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_SetPixel16.c"
@@ -120078,11 +120078,11 @@ kind = "FUNCTION"
 ["GOLD.0x00479be0"]
 size = 216
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:46:38+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:35:57+00:00"
 file = "src/Develop/Units/d2.v1/GFX.c"
-name = "d2_DrawSurfaceRect"
-symbol = "_d2_DrawSurfaceRect"
+name = "gfx_DrawBox"
+symbol = "_gfx_DrawBox"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_DrawSurfaceRect.c"
@@ -120177,11 +120177,11 @@ kind = "FUNCTION"
 ["GOLD.0x00479cc0"]
 size = 43
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:05:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:35:57+00:00"
 file = "src/Develop/Units/d2.v1/GFX.c"
-name = "d2_SetSurfaceClipRect"
-symbol = "_d2_SetSurfaceClipRect"
+name = "gfx_SetClipping"
+symbol = "_gfx_SetClipping"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/shp_BuildLightTable.c"
@@ -422355,12 +422355,12 @@ measured_at = "2026-12-27T14:14:25+00:00"
 ["GOLDDE.0x00478930"]
 size = 48
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:46:44+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:35:57+00:00"
 file = "src/Develop/Units/d2.v1/GFX.c"
-name = "d2_CompareRgb"
+name = "gfx_CompareRGBPixel"
 kind = "FUNCTION"
-symbol = "_d2_CompareRgb"
+symbol = "_gfx_CompareRGBPixel"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_CompareRgb.c"
 
@@ -422423,12 +422423,12 @@ measured_at = "2026-12-27T14:14:25+00:00"
 ["GOLDDE.0x00478980"]
 size = 122
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:46:44+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:35:57+00:00"
 file = "src/Develop/Units/d2.v1/GFX.c"
-name = "d2_ReadBmp24Dimensions"
+name = "gfx_GetBMP24Size"
 kind = "FUNCTION"
-symbol = "_d2_ReadBmp24Dimensions"
+symbol = "_gfx_GetBMP24Size"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_bmp24_loader.c"
 
@@ -422457,12 +422457,12 @@ measured_at = "2026-12-27T14:14:25+00:00"
 ["GOLDDE.0x00478a00"]
 size = 325
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:46:44+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:35:57+00:00"
 file = "src/Develop/Units/d2.v1/GFX.c"
-name = "d2_ReadBmp24Pixels"
+name = "gfx_GetBMP24Data"
 kind = "FUNCTION"
-symbol = "_d2_ReadBmp24Pixels"
+symbol = "_gfx_GetBMP24Data"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ReadBmp24Pixels.c"
 
@@ -422491,12 +422491,12 @@ measured_at = "2026-12-27T14:14:25+00:00"
 ["GOLDDE.0x00478b50"]
 size = 122
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:46:44+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:35:57+00:00"
 file = "src/Develop/Units/d2.v1/GFX.c"
-name = "d2_LoadBmp24Surface"
+name = "gfx_LoadBMP24"
 kind = "FUNCTION"
-symbol = "_d2_LoadBmp24Surface"
+symbol = "_gfx_LoadBMP24"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_bmp24_loader.c"
 
@@ -422531,12 +422531,12 @@ updated_by = "test"
 ["GOLDDE.0x00478bd0"]
 size = 122
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:46:44+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:35:57+00:00"
 file = "src/Develop/Units/d2.v1/GFX.c"
-name = "d2_CopyRgb24ToSurface16"
+name = "gfx_Copy24To16"
 kind = "FUNCTION"
-symbol = "_d2_CopyRgb24ToSurface16"
+symbol = "_gfx_Copy24To16"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_CopyRgb24ToSurface16.c"
 
@@ -422577,12 +422577,12 @@ updated_by = "test"
 ["GOLDDE.0x00478c50"]
 size = 109
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:46:44+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:35:57+00:00"
 file = "src/Develop/Units/d2.v1/GFX.c"
-name = "d2_CopySurface16ToRgb24"
+name = "gfx_Copy16To24"
 kind = "FUNCTION"
-symbol = "_d2_CopySurface16ToRgb24"
+symbol = "_gfx_Copy16To24"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_CopyRgb24ToSurface16.c"
 
@@ -422651,12 +422651,12 @@ updated_by = "test"
 ["GOLDDE.0x00478fc0"]
 size = 91
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:46:44+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:35:57+00:00"
 file = "src/Develop/Units/d2.v1/GFX.c"
-name = "d2_ReleaseSurface"
+name = "gfx_KillSurface"
 kind = "FUNCTION"
-symbol = "_d2_ReleaseSurface"
+symbol = "_gfx_KillSurface"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ReleaseSurface.c"
 
@@ -422685,12 +422685,12 @@ measured_at = "2026-12-27T14:14:25+00:00"
 ["GOLDDE.0x00479020"]
 size = 179
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:46:44+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:35:57+00:00"
 file = "src/Develop/Units/d2.v1/GFX.c"
-name = "d2_LockSurface"
+name = "gfx_LockSurface"
 kind = "FUNCTION"
-symbol = "_d2_LockSurface"
+symbol = "_gfx_LockSurface"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_LockSurface.c"
 
@@ -422719,12 +422719,12 @@ measured_at = "2026-12-27T14:14:25+00:00"
 ["GOLDDE.0x004790e0"]
 size = 53
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:46:44+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:35:57+00:00"
 file = "src/Develop/Units/d2.v1/GFX.c"
-name = "d2_UnlockSurface"
+name = "gfx_UnlockSurface"
 kind = "FUNCTION"
-symbol = "_d2_UnlockSurface"
+symbol = "_gfx_UnlockSurface"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_UnlockSurface.c"
 
@@ -422753,12 +422753,12 @@ measured_at = "2026-12-27T14:14:25+00:00"
 ["GOLDDE.0x00479120"]
 size = 40
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:46:44+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:35:57+00:00"
 file = "src/Develop/Units/d2.v1/GFX.c"
-name = "d2_QuerySurfaceDesc"
+name = "gfx_GetSurfaceInfo"
 kind = "FUNCTION"
-symbol = "_d2_QuerySurfaceDesc"
+symbol = "_gfx_GetSurfaceInfo"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_QuerySurfaceDesc.c"
 
@@ -422787,12 +422787,12 @@ measured_at = "2026-12-27T14:14:25+00:00"
 ["GOLDDE.0x00479150"]
 size = 808
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:46:44+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:35:57+00:00"
 file = "src/Develop/Units/d2.v1/GFX.c"
-name = "d2_BlitSurface"
+name = "gfx_CopySurfaceFX"
 kind = "FUNCTION"
-symbol = "_d2_BlitSurface"
+symbol = "_gfx_CopySurfaceFX"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_BlitSurface.c"
 
@@ -422821,12 +422821,12 @@ measured_at = "2026-12-27T14:14:25+00:00"
 ["GOLDDE.0x00479480"]
 size = 51
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:46:44+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:35:57+00:00"
 file = "src/Develop/Units/d2.v1/GFX.c"
-name = "d2_BlitSurfaceToSurface"
+name = "gfx_CopySurface"
 kind = "FUNCTION"
-symbol = "_d2_BlitSurfaceToSurface"
+symbol = "_gfx_CopySurface"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_BlitSurfaceToSurface.c"
 
@@ -422855,12 +422855,12 @@ measured_at = "2026-12-27T14:14:25+00:00"
 ["GOLDDE.0x004794c0"]
 size = 324
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:46:44+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:35:57+00:00"
 file = "src/Develop/Units/d2.v1/GFX.c"
-name = "d2_BlitSurfaceClipped"
+name = "gfx_CopySurface2DD"
 kind = "FUNCTION"
-symbol = "_d2_BlitSurfaceClipped"
+symbol = "_gfx_CopySurface2DD"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_BlitSurfaceClipped.c"
 
@@ -422889,12 +422889,12 @@ measured_at = "2026-12-27T14:14:25+00:00"
 ["GOLDDE.0x00479610"]
 size = 176
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:46:44+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:35:57+00:00"
 file = "src/Develop/Units/d2.v1/GFX.c"
-name = "d2_BlitSurfaceToTexture"
+name = "gfx_CopyDD2Surface"
 kind = "FUNCTION"
-symbol = "_d2_BlitSurfaceToTexture"
+symbol = "_gfx_CopyDD2Surface"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_BlitSurfaceToTexture.c"
 
@@ -422923,12 +422923,12 @@ measured_at = "2026-12-27T14:14:25+00:00"
 ["GOLDDE.0x004796c0"]
 size = 178
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:46:44+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:35:57+00:00"
 file = "src/Develop/Units/d2.v1/GFX.c"
-name = "d2_ClearSurface"
+name = "gfx_Clear"
 kind = "FUNCTION"
-symbol = "_d2_ClearSurface"
+symbol = "_gfx_Clear"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ClearSurface.c"
 
@@ -422991,12 +422991,12 @@ measured_at = "2026-12-27T14:14:25+00:00"
 ["GOLDDE.0x004797d0"]
 size = 279
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:46:44+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:35:57+00:00"
 file = "src/Develop/Units/d2.v1/GFX.c"
-name = "d2_ClearSurfaceClippedRect"
+name = "gfx_ClearRect"
 kind = "FUNCTION"
-symbol = "_d2_ClearSurfaceClippedRect"
+symbol = "_gfx_ClearRect"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ClearSurfaceClippedRect.c"
 
@@ -423025,12 +423025,12 @@ measured_at = "2026-12-27T14:14:25+00:00"
 ["GOLDDE.0x004798f0"]
 size = 226
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:46:44+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:35:57+00:00"
 file = "src/Develop/Units/d2.v1/GFX.c"
-name = "d2_ReadSurfacePixel"
+name = "gfx_GetPixel"
 kind = "FUNCTION"
-symbol = "_d2_ReadSurfacePixel"
+symbol = "_gfx_GetPixel"
 similarity = 87.341772
 moved_from = "src/Develop/Units/d2.v1/d2_ReadSurfacePixel.c"
 
@@ -423059,12 +423059,12 @@ measured_at = "2026-12-27T14:14:25+00:00"
 ["GOLDDE.0x004799e0"]
 size = 369
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:46:44+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:35:57+00:00"
 file = "src/Develop/Units/d2.v1/GFX.c"
-name = "d2_WriteSurfacePixel"
+name = "gfx_Plot"
 kind = "FUNCTION"
-symbol = "_d2_WriteSurfacePixel"
+symbol = "_gfx_Plot"
 similarity = 92.988929
 moved_from = "src/Develop/Units/d2.v1/d2_WriteSurfacePixel.c"
 
@@ -423093,12 +423093,12 @@ measured_at = "2026-12-27T14:14:25+00:00"
 ["GOLDDE.0x00479b60"]
 size = 36
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:46:44+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:35:57+00:00"
 file = "src/Develop/Units/d2.v1/GFX.c"
-name = "d2_WritePixel16"
+name = "gfx_FastPlot"
 kind = "FUNCTION"
-symbol = "_d2_WritePixel16"
+symbol = "_gfx_FastPlot"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_WritePixel16.c"
 
@@ -423127,12 +423127,12 @@ measured_at = "2026-12-27T14:14:25+00:00"
 ["GOLDDE.0x00479b90"]
 size = 82
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:46:44+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:35:57+00:00"
 file = "src/Develop/Units/d2.v1/GFX.c"
-name = "d2_SetPixel16"
+name = "gfx_FastPlotClipped"
 kind = "FUNCTION"
-symbol = "_d2_SetPixel16"
+symbol = "_gfx_FastPlotClipped"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_SetPixel16.c"
 
@@ -423161,12 +423161,12 @@ measured_at = "2026-12-27T14:14:25+00:00"
 ["GOLDDE.0x00479bf0"]
 size = 216
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:46:44+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:35:57+00:00"
 file = "src/Develop/Units/d2.v1/GFX.c"
-name = "d2_DrawSurfaceRect"
+name = "gfx_DrawBox"
 kind = "FUNCTION"
-symbol = "_d2_DrawSurfaceRect"
+symbol = "_gfx_DrawBox"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_DrawSurfaceRect.c"
 
@@ -423195,12 +423195,12 @@ measured_at = "2026-12-27T14:14:25+00:00"
 ["GOLDDE.0x00479cd0"]
 size = 43
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:05:25+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:35:57+00:00"
 file = "src/Develop/Units/d2.v1/GFX.c"
-name = "d2_SetSurfaceClipRect"
+name = "gfx_SetClipping"
 kind = "FUNCTION"
-symbol = "_d2_SetSurfaceClipRect"
+symbol = "_gfx_SetClipping"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/shp_BuildLightTable.c"
 
@@ -587753,12 +587753,12 @@ measured_at = "2026-12-27T14:09:32+00:00"
 ["GOLDDETL.0x00467fd0"]
 size = 48
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:46:50+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:35:57+00:00"
 file = "src/Develop/Units/d2.v1/GFX.c"
-name = "d2_CompareRgb"
+name = "gfx_CompareRGBPixel"
 kind = "FUNCTION"
-symbol = "_d2_CompareRgb"
+symbol = "_gfx_CompareRGBPixel"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_CompareRgb.c"
 
@@ -587787,12 +587787,12 @@ measured_at = "2026-12-27T14:09:32+00:00"
 ["GOLDDETL.0x00468000"]
 size = 122
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:46:50+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:35:57+00:00"
 file = "src/Develop/Units/d2.v1/GFX.c"
-name = "d2_ReadBmp24Dimensions"
+name = "gfx_GetBMP24Size"
 kind = "FUNCTION"
-symbol = "_d2_ReadBmp24Dimensions"
+symbol = "_gfx_GetBMP24Size"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_bmp24_loader.c"
 
@@ -587866,12 +587866,12 @@ updated_by = "test"
 ["GOLDDETL.0x00468290"]
 size = 154
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:46:50+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:35:57+00:00"
 file = "src/Develop/Units/d2.v1/GFX.c"
-name = "d2_LoadBmp24Surface"
+name = "gfx_LoadBMP24"
 kind = "FUNCTION"
-symbol = "_d2_LoadBmp24Surface"
+symbol = "_gfx_LoadBMP24"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_bmp24_loader.c"
 
@@ -587900,12 +587900,12 @@ measured_at = "2026-12-27T14:09:32+00:00"
 ["GOLDDETL.0x00468330"]
 size = 78
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:46:50+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:35:57+00:00"
 file = "src/Develop/Units/d2.v1/GFX.c"
-name = "d2_ReleaseSurface"
+name = "gfx_KillSurface"
 kind = "FUNCTION"
-symbol = "_d2_ReleaseSurface"
+symbol = "_gfx_KillSurface"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ReleaseSurface.c"
 
@@ -587934,12 +587934,12 @@ measured_at = "2026-12-27T14:09:32+00:00"
 ["GOLDDETL.0x00468380"]
 size = 143
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:46:50+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:35:57+00:00"
 file = "src/Develop/Units/d2.v1/GFX.c"
-name = "d2_LockSurface"
+name = "gfx_LockSurface"
 kind = "FUNCTION"
-symbol = "_d2_LockSurface"
+symbol = "_gfx_LockSurface"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_LockSurface.c"
 
@@ -587968,12 +587968,12 @@ measured_at = "2026-12-27T14:09:32+00:00"
 ["GOLDDETL.0x00468410"]
 size = 85
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:46:50+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:35:57+00:00"
 file = "src/Develop/Units/d2.v1/GFX.c"
-name = "d2_UnlockSurface"
+name = "gfx_UnlockSurface"
 kind = "FUNCTION"
-symbol = "_d2_UnlockSurface"
+symbol = "_gfx_UnlockSurface"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_UnlockSurface.c"
 
@@ -588122,12 +588122,12 @@ updated_by = "test"
 ["GOLDDETL.0x00468790"]
 size = 570
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:46:50+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:35:57+00:00"
 file = "src/Develop/Units/d2.v1/GFX.c"
-name = "d2_BlitSurface"
+name = "gfx_CopySurfaceFX"
 kind = "FUNCTION"
-symbol = "_d2_BlitSurface"
+symbol = "_gfx_CopySurfaceFX"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_BlitSurface.c"
 
@@ -588156,12 +588156,12 @@ measured_at = "2026-12-27T14:09:32+00:00"
 ["GOLDDETL.0x004689d0"]
 size = 51
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:46:50+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:35:57+00:00"
 file = "src/Develop/Units/d2.v1/GFX.c"
-name = "d2_BlitSurfaceToSurface"
+name = "gfx_CopySurface"
 kind = "FUNCTION"
-symbol = "_d2_BlitSurfaceToSurface"
+symbol = "_gfx_CopySurface"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_BlitSurfaceToSurface.c"
 
@@ -588224,12 +588224,12 @@ measured_at = "2026-12-27T14:09:32+00:00"
 ["GOLDDETL.0x00468b90"]
 size = 141
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:46:50+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:35:57+00:00"
 file = "src/Develop/Units/d2.v1/GFX.c"
-name = "d2_ClearSurface"
+name = "gfx_Clear"
 kind = "FUNCTION"
-symbol = "_d2_ClearSurface"
+symbol = "_gfx_Clear"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ClearSurface.c"
 
@@ -588258,12 +588258,12 @@ measured_at = "2026-12-27T14:09:32+00:00"
 ["GOLDDETL.0x00468c20"]
 size = 186
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:46:50+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:35:57+00:00"
 file = "src/Develop/Units/d2.v1/GFX.c"
-name = "d2_ReadSurfacePixel"
+name = "gfx_GetPixel"
 kind = "FUNCTION"
-symbol = "_d2_ReadSurfacePixel"
+symbol = "_gfx_GetPixel"
 similarity = 85.294117
 moved_from = "src/Develop/Units/d2.v1/d2_ReadSurfacePixel.c"
 
@@ -588298,12 +588298,12 @@ updated_by = "test"
 ["GOLDDETL.0x00468ce0"]
 size = 349
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:46:50+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:35:57+00:00"
 file = "src/Develop/Units/d2.v1/GFX.c"
-name = "d2_WriteSurfacePixel"
+name = "gfx_Plot"
 kind = "FUNCTION"
-symbol = "_d2_WriteSurfacePixel"
+symbol = "_gfx_Plot"
 similarity = 90.76923
 moved_from = "src/Develop/Units/d2.v1/d2_WriteSurfacePixel.c"
 
@@ -588332,12 +588332,12 @@ measured_at = "2026-12-27T14:09:32+00:00"
 ["GOLDDETL.0x00468e40"]
 size = 43
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:46:50+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:35:57+00:00"
 file = "src/Develop/Units/d2.v1/GFX.c"
-name = "d2_SetSurfaceClipRect"
+name = "gfx_SetClipping"
 kind = "FUNCTION"
-symbol = "_d2_SetSurfaceClipRect"
+symbol = "_gfx_SetClipping"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_SetSurfaceClipRect.c"
 
@@ -821707,20 +821707,20 @@ updated_by = "verify"
 ["GOLDTL.0x00475320"]
 size = 54
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-24T23:25:34+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:35:57+00:00"
 file = "src/Develop/Units/d2.v1/GFX.c"
-symbol = "_d2_SwapWordBytesExceptLast"
+symbol = "_SYSTEM_MotorolaToIntel"
 kind = "FUNCTION"
-name = "d2_SwapWordBytesExceptLast"
+name = "SYSTEM_MotorolaToIntel"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_SwapWordBytesExceptLast.c"
 
 ["GOLDTL.0x00475320".verification]
-source_hash = "b471a08e98c84cc12a98b5914ae351227fe7c5ec296636c6369cff4b349a904e"
+source_hash = "9f531c6113674e0f63dc0cb7cb45d45750907ebcf0acd66489ebb476e60b9e87"
 reference_hash = "9ac78a0c5b3c4fabfbe2b5be966f2efc285fabbb07601abb06ce9c571348f32d"
 reference_size = "54"
-headers_hash = "9f00aa0c1076db28a933b5a06356627dd1fe7030da3d7c56234009041f9a4931"
+headers_hash = "ba7575191f907eca8a0a132f3c917291acbd613e4ba3bd97eec149f7a8c3e9be"
 compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
@@ -821728,7 +821728,7 @@ module = "GOLDTL"
 va = "0x475320"
 context_hash = ""
 defines = "(none)"
-input_hash = "4aef98463884555bb46375b915e4b36dabfe5dcae1aa0cf4c66cf8f74c9c0162"
+input_hash = "91a9625e35ab41f47c73db07ca8c29ed18c0e66a09fbab211c52ad97512643ef"
 aligned_pairs = 22
 target_instructions = 22
 candidate_instructions = 22
@@ -821736,24 +821736,24 @@ hunks = 0
 similarity = 100.0
 writer = "verify"
 status = "EXACT"
-measured_at = "2026-12-28T07:55:53+00:00"
+measured_at = "2026-12-28T08:47:44+00:00"
 
 ["GOLDTL.0x00475360"]
 size = 132
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:35:57+00:00"
 file = "src/Develop/Units/d2.v1/GFX.c"
-symbol = "_d2_ReadBmpDimensions"
+symbol = "_gfx_GetBMPSize"
 kind = "FUNCTION"
-name = "d2_ReadBmpDimensions"
+name = "gfx_GetBMPSize"
 moved_from = "src/Develop/Units/d2.v1/d2_ReadBmpDimensions.c"
 
 ["GOLDTL.0x00475360".verification]
-source_hash = "b471a08e98c84cc12a98b5914ae351227fe7c5ec296636c6369cff4b349a904e"
+source_hash = "9f531c6113674e0f63dc0cb7cb45d45750907ebcf0acd66489ebb476e60b9e87"
 reference_hash = "6a97a00bbd0dde9ba7116e257a5c41c2ded5c6b8fce273bf002411743c7f5e78"
 reference_size = "132"
-headers_hash = "9f00aa0c1076db28a933b5a06356627dd1fe7030da3d7c56234009041f9a4931"
+headers_hash = "ba7575191f907eca8a0a132f3c917291acbd613e4ba3bd97eec149f7a8c3e9be"
 compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
@@ -821763,10 +821763,10 @@ context_hash = ""
 defines = "(none)"
 linked_image = "build/consolidation-baseline-pp/Europa1400Gold_TL.exe"
 linked_image_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
-input_hash = "b7eefff8f8edbff99337f94abfa94ac85c4bb2b214bfdc2c8d398b73c6c12a15"
+input_hash = "13be6507e9bd50c3b4c9a5d5ec39b831a63e374a7b744a1421c4f88e235f4372"
 status = "EXACT"
 writer = "verify"
-measured_at = "2026-12-28T07:55:43+00:00"
+measured_at = "2026-12-28T08:47:22+00:00"
 
 [["GOLDTL.0x00475360".status_history]]
 old_status = "RELOC"
@@ -821785,10 +821785,10 @@ name = "d2_LoadBmpPalette"
 moved_from = "src/Develop/Units/d2.v1/d2_LoadBmpPalette.c"
 
 ["GOLDTL.0x004753f0".verification]
-source_hash = "b471a08e98c84cc12a98b5914ae351227fe7c5ec296636c6369cff4b349a904e"
+source_hash = "9f531c6113674e0f63dc0cb7cb45d45750907ebcf0acd66489ebb476e60b9e87"
 reference_hash = "19ecef53d00dcac461374075fd56b331f2db6ec13ed2c904650ee2fbbf4f2a88"
 reference_size = "178"
-headers_hash = "9f00aa0c1076db28a933b5a06356627dd1fe7030da3d7c56234009041f9a4931"
+headers_hash = "ba7575191f907eca8a0a132f3c917291acbd613e4ba3bd97eec149f7a8c3e9be"
 compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
@@ -821798,10 +821798,10 @@ context_hash = ""
 defines = "(none)"
 linked_image = "build/consolidation-baseline-pp/Europa1400Gold_TL.exe"
 linked_image_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
-input_hash = "fe916a1a33fc4690edfe53ecc584573e44e49403a2cd76ce7c07258bb6533b3d"
+input_hash = "205db21ab337dfb60208067cb0e14b106ee27305ee2d99d1789a61710c7c2d32"
 status = "EXACT"
 writer = "verify"
-measured_at = "2026-12-28T07:55:43+00:00"
+measured_at = "2026-12-28T08:47:22+00:00"
 
 [["GOLDTL.0x004753f0".status_history]]
 old_status = "RELOC"
@@ -821811,19 +821811,19 @@ updated_by = "verify"
 ["GOLDTL.0x004754b0"]
 size = 647
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:35:57+00:00"
 file = "src/Develop/Units/d2.v1/GFX.c"
-symbol = "_d2_GetBMPData"
-name = "d2_GetBMPData"
+symbol = "_gfx_GetBMPData"
+name = "gfx_GetBMPData"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d2.v1/d2_GetBMPData.c"
 
 ["GOLDTL.0x004754b0".verification]
-source_hash = "b471a08e98c84cc12a98b5914ae351227fe7c5ec296636c6369cff4b349a904e"
+source_hash = "9f531c6113674e0f63dc0cb7cb45d45750907ebcf0acd66489ebb476e60b9e87"
 reference_hash = "7691ed732b6c8823a1fceff1957bae73193b75caaefe1044b0e661ad1794e171"
 reference_size = "647"
-headers_hash = "9f00aa0c1076db28a933b5a06356627dd1fe7030da3d7c56234009041f9a4931"
+headers_hash = "ba7575191f907eca8a0a132f3c917291acbd613e4ba3bd97eec149f7a8c3e9be"
 compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
@@ -821833,10 +821833,10 @@ context_hash = ""
 defines = "(none)"
 linked_image = "build/consolidation-baseline-pp/Europa1400Gold_TL.exe"
 linked_image_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
-input_hash = "eff264809088ffc6cacd65302aae375d613085a4d6cd53c266944f820120aac9"
+input_hash = "0aeb64fa349219a7b2dfb674e334cb8d6a9d0856e9e3cc6fe56a5b53ca227c77"
 status = "EXACT"
 writer = "verify"
-measured_at = "2026-12-28T07:55:43+00:00"
+measured_at = "2026-12-28T08:47:22+00:00"
 
 [["GOLDTL.0x004754b0".status_history]]
 old_status = "STUB"
@@ -821879,10 +821879,10 @@ name = "d2_LoadBitmap8"
 moved_from = "src/Develop/Units/d2.v1/d2_LoadBitmap8.c"
 
 ["GOLDTL.0x00475740".verification]
-source_hash = "b471a08e98c84cc12a98b5914ae351227fe7c5ec296636c6369cff4b349a904e"
+source_hash = "9f531c6113674e0f63dc0cb7cb45d45750907ebcf0acd66489ebb476e60b9e87"
 reference_hash = "31a5ee28485ce4e32f7b8c6ed678abd68cf598f02f381f9db6244ec4ebfd0044"
 reference_size = "64"
-headers_hash = "9f00aa0c1076db28a933b5a06356627dd1fe7030da3d7c56234009041f9a4931"
+headers_hash = "ba7575191f907eca8a0a132f3c917291acbd613e4ba3bd97eec149f7a8c3e9be"
 compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
@@ -821892,10 +821892,10 @@ context_hash = ""
 defines = "(none)"
 linked_image = "build/consolidation-baseline-pp/Europa1400Gold_TL.exe"
 linked_image_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
-input_hash = "2b339a9420faf08473e26a37e0b226cd72454a918103e43d554a33afe8ac603e"
+input_hash = "15b40ebed4d108fa354a61a38fa4e37bb6a24dedfe46c53b4cfcabae71aca10a"
 status = "EXACT"
 writer = "verify"
-measured_at = "2026-12-28T07:55:43+00:00"
+measured_at = "2026-12-28T08:47:22+00:00"
 
 [["GOLDTL.0x00475740".status_history]]
 old_status = "RELOC"
@@ -821905,20 +821905,20 @@ updated_by = "verify"
 ["GOLDTL.0x00475780"]
 size = 48
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:46:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:35:57+00:00"
 file = "src/Develop/Units/d2.v1/GFX.c"
-symbol = "_d2_CompareRgb"
+symbol = "_gfx_CompareRGBPixel"
 kind = "FUNCTION"
-name = "d2_CompareRgb"
+name = "gfx_CompareRGBPixel"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_CompareRgb.c"
 
 ["GOLDTL.0x00475780".verification]
-source_hash = "b471a08e98c84cc12a98b5914ae351227fe7c5ec296636c6369cff4b349a904e"
+source_hash = "9f531c6113674e0f63dc0cb7cb45d45750907ebcf0acd66489ebb476e60b9e87"
 reference_hash = "dbdf056ee4bc8fe7518934b8e9d0476a5ac4799cd5d30f8c26b8c0265754b9b5"
 reference_size = "48"
-headers_hash = "9f00aa0c1076db28a933b5a06356627dd1fe7030da3d7c56234009041f9a4931"
+headers_hash = "ba7575191f907eca8a0a132f3c917291acbd613e4ba3bd97eec149f7a8c3e9be"
 compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
@@ -821926,7 +821926,7 @@ module = "GOLDTL"
 va = "0x475780"
 context_hash = ""
 defines = "(none)"
-input_hash = "49a2fa943f0e9129cf9c5337183a3b8be9b7282abb40816f107f5ba4152a2c73"
+input_hash = "dc8813e9662fd364527b1fe49de42b5860b685889fce592e3db51b9d3e354851"
 aligned_pairs = 21
 target_instructions = 21
 candidate_instructions = 21
@@ -821934,7 +821934,7 @@ hunks = 0
 similarity = 100.0
 writer = "verify"
 status = "EXACT"
-measured_at = "2026-12-28T07:55:53+00:00"
+measured_at = "2026-12-28T08:47:44+00:00"
 
 ["GOLDTL.0x004757b0"]
 size = 25
@@ -821949,10 +821949,10 @@ similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_WritePixelRgb.c"
 
 ["GOLDTL.0x004757b0".verification]
-source_hash = "b471a08e98c84cc12a98b5914ae351227fe7c5ec296636c6369cff4b349a904e"
+source_hash = "9f531c6113674e0f63dc0cb7cb45d45750907ebcf0acd66489ebb476e60b9e87"
 reference_hash = "bea4b951e17dc94ae8ea694ea84a8e6c956c309d3f290b21c82989b481a93699"
 reference_size = "25"
-headers_hash = "9f00aa0c1076db28a933b5a06356627dd1fe7030da3d7c56234009041f9a4931"
+headers_hash = "ba7575191f907eca8a0a132f3c917291acbd613e4ba3bd97eec149f7a8c3e9be"
 compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
@@ -821960,7 +821960,7 @@ module = "GOLDTL"
 va = "0x4757b0"
 context_hash = ""
 defines = "(none)"
-input_hash = "b7e1571e4eadee58262f835ff6b0e35b45ba5d536b11c430c8c130cdfe88d01c"
+input_hash = "6b6bc6fe1345940c8b198024ec6662683fca492734ca354350526eccf86b8b61"
 aligned_pairs = 8
 target_instructions = 8
 candidate_instructions = 8
@@ -821968,7 +821968,7 @@ hunks = 0
 similarity = 100.0
 writer = "verify"
 status = "EXACT"
-measured_at = "2026-12-28T07:55:53+00:00"
+measured_at = "2026-12-28T08:47:44+00:00"
 
 ["GOLDTL.0x004757d0"]
 size = 84
@@ -821982,10 +821982,10 @@ name = "d2_GetBmpBitDepth"
 moved_from = "src/Develop/Units/d2.v1/d2_GetBmpBitDepth.c"
 
 ["GOLDTL.0x004757d0".verification]
-source_hash = "b471a08e98c84cc12a98b5914ae351227fe7c5ec296636c6369cff4b349a904e"
+source_hash = "9f531c6113674e0f63dc0cb7cb45d45750907ebcf0acd66489ebb476e60b9e87"
 reference_hash = "e3c9746ffc9de55bb9b632721b93d82dce5ab8647032926fab6feeb146391ff5"
 reference_size = "84"
-headers_hash = "9f00aa0c1076db28a933b5a06356627dd1fe7030da3d7c56234009041f9a4931"
+headers_hash = "ba7575191f907eca8a0a132f3c917291acbd613e4ba3bd97eec149f7a8c3e9be"
 compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
@@ -821995,10 +821995,10 @@ context_hash = ""
 defines = "(none)"
 linked_image = "build/consolidation-baseline-pp/Europa1400Gold_TL.exe"
 linked_image_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
-input_hash = "02745e2976875412a4802b69f6b550d5be2b0064a2071271406a1e8294ca4304"
+input_hash = "e2ae407fe3294c4c0a1f0a7aa0ef3e6d811363e5ae49508bdbfc23cb9b905f78"
 status = "EXACT"
 writer = "verify"
-measured_at = "2026-12-28T07:55:43+00:00"
+measured_at = "2026-12-28T08:47:22+00:00"
 
 [["GOLDTL.0x004757d0".status_history]]
 old_status = "RELOC"
@@ -822008,19 +822008,19 @@ updated_by = "verify"
 ["GOLDTL.0x00475830"]
 size = 122
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:35:57+00:00"
 file = "src/Develop/Units/d2.v1/GFX.c"
-symbol = "_d2_ReadBmp24Dimensions"
+symbol = "_gfx_GetBMP24Size"
 kind = "FUNCTION"
-name = "d2_ReadBmp24Dimensions"
+name = "gfx_GetBMP24Size"
 moved_from = "src/Develop/Units/d2.v1/d2_bmp24_loader.c"
 
 ["GOLDTL.0x00475830".verification]
-source_hash = "b471a08e98c84cc12a98b5914ae351227fe7c5ec296636c6369cff4b349a904e"
+source_hash = "9f531c6113674e0f63dc0cb7cb45d45750907ebcf0acd66489ebb476e60b9e87"
 reference_hash = "007278ace545d369a50e0129c528b65dc74b81e515253c2d565bec9dbb0e0409"
 reference_size = "122"
-headers_hash = "9f00aa0c1076db28a933b5a06356627dd1fe7030da3d7c56234009041f9a4931"
+headers_hash = "ba7575191f907eca8a0a132f3c917291acbd613e4ba3bd97eec149f7a8c3e9be"
 compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
@@ -822030,10 +822030,10 @@ context_hash = ""
 defines = "(none)"
 linked_image = "build/consolidation-baseline-pp/Europa1400Gold_TL.exe"
 linked_image_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
-input_hash = "97186ba8a0c14c6475a1e4c46cff7123fde2bb1766e4fbff65288cc46417ec95"
+input_hash = "f544d4a7a7cba0e46f786cf12359d61d62a4367bc8c29c15f7d215e3d50be3c2"
 status = "EXACT"
 writer = "verify"
-measured_at = "2026-12-28T07:55:43+00:00"
+measured_at = "2026-12-28T08:47:22+00:00"
 
 [["GOLDTL.0x00475830".status_history]]
 old_status = "RELOC"
@@ -822043,19 +822043,19 @@ updated_by = "verify"
 ["GOLDTL.0x004758b0"]
 size = 325
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:35:57+00:00"
 file = "src/Develop/Units/d2.v1/GFX.c"
-symbol = "_d2_ReadBmp24Pixels"
-name = "d2_ReadBmp24Pixels"
+symbol = "_gfx_GetBMP24Data"
+name = "gfx_GetBMP24Data"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d2.v1/d2_ReadBmp24Pixels.c"
 
 ["GOLDTL.0x004758b0".verification]
-source_hash = "b471a08e98c84cc12a98b5914ae351227fe7c5ec296636c6369cff4b349a904e"
+source_hash = "9f531c6113674e0f63dc0cb7cb45d45750907ebcf0acd66489ebb476e60b9e87"
 reference_hash = "da9c8ecfb3e63a826985bca62ba87cc6dbea3afb119317ef6920450ce2547aaf"
 reference_size = "325"
-headers_hash = "9f00aa0c1076db28a933b5a06356627dd1fe7030da3d7c56234009041f9a4931"
+headers_hash = "ba7575191f907eca8a0a132f3c917291acbd613e4ba3bd97eec149f7a8c3e9be"
 compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
@@ -822065,10 +822065,10 @@ context_hash = ""
 defines = "(none)"
 linked_image = "build/consolidation-baseline-pp/Europa1400Gold_TL.exe"
 linked_image_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
-input_hash = "a6600332a9b0dbed92cdb65a4c325a232af79ea79d8ea642163012583c426269"
+input_hash = "4d62611f5dd0d77dd75fe1aa39c00a71d9e14be6cfb879d12eb02c5d06074a85"
 status = "EXACT"
 writer = "verify"
-measured_at = "2026-12-28T07:55:43+00:00"
+measured_at = "2026-12-28T08:47:22+00:00"
 
 [["GOLDTL.0x004758b0".status_history]]
 old_status = "STUB"
@@ -822111,10 +822111,10 @@ kind = "FUNCTION"
 moved_from = "src/Develop/Units/d2.v1/d2_LoadBmpToSurface.c"
 
 ["GOLDTL.0x00475a00".verification]
-source_hash = "b471a08e98c84cc12a98b5914ae351227fe7c5ec296636c6369cff4b349a904e"
+source_hash = "9f531c6113674e0f63dc0cb7cb45d45750907ebcf0acd66489ebb476e60b9e87"
 reference_hash = "fc16d42dd7bddeeb042631373da26caf516687f3f87644c6fae970b86278f102"
 reference_size = "521"
-headers_hash = "9f00aa0c1076db28a933b5a06356627dd1fe7030da3d7c56234009041f9a4931"
+headers_hash = "ba7575191f907eca8a0a132f3c917291acbd613e4ba3bd97eec149f7a8c3e9be"
 compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
@@ -822124,10 +822124,10 @@ context_hash = ""
 defines = "(none)"
 linked_image = "build/consolidation-baseline-pp/Europa1400Gold_TL.exe"
 linked_image_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
-input_hash = "00c203a8dcfb9501355e493188bf52233d563e14453acce65fad364d08c35287"
+input_hash = "57b9a62bd2fd04cc15d6c4990269fb25778d2b5c496516702cfe75f56261d54c"
 status = "EXACT"
 writer = "verify"
-measured_at = "2026-12-28T07:55:43+00:00"
+measured_at = "2026-12-28T08:47:22+00:00"
 
 [["GOLDTL.0x00475a00".status_history]]
 old_status = "STUB"
@@ -822155,19 +822155,19 @@ updated_by = "verify"
 ["GOLDTL.0x00475c10"]
 size = 154
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:35:57+00:00"
 file = "src/Develop/Units/d2.v1/GFX.c"
-symbol = "_d2_LoadBmp24Surface"
+symbol = "_gfx_LoadBMP24"
 kind = "FUNCTION"
-name = "d2_LoadBmp24Surface"
+name = "gfx_LoadBMP24"
 moved_from = "src/Develop/Units/d2.v1/d2_bmp24_loader.c"
 
 ["GOLDTL.0x00475c10".verification]
-source_hash = "b471a08e98c84cc12a98b5914ae351227fe7c5ec296636c6369cff4b349a904e"
+source_hash = "9f531c6113674e0f63dc0cb7cb45d45750907ebcf0acd66489ebb476e60b9e87"
 reference_hash = "a0d6784318611ba88d8d905ef2aec900ed0afd095b4a9dae0873cfbadd0fd059"
 reference_size = "154"
-headers_hash = "9f00aa0c1076db28a933b5a06356627dd1fe7030da3d7c56234009041f9a4931"
+headers_hash = "ba7575191f907eca8a0a132f3c917291acbd613e4ba3bd97eec149f7a8c3e9be"
 compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
@@ -822177,10 +822177,10 @@ context_hash = ""
 defines = "(none)"
 linked_image = "build/consolidation-baseline-pp/Europa1400Gold_TL.exe"
 linked_image_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
-input_hash = "0ba06673361795c6711469ea43a3e698e6802b88eae2a245b51c53ea63377d85"
+input_hash = "d3cf1deccb3e2775442b44f7604d4edd7b466237e3d5bc97a3de591788d05774"
 status = "EXACT"
 writer = "verify"
-measured_at = "2026-12-28T07:55:43+00:00"
+measured_at = "2026-12-28T08:47:22+00:00"
 
 [["GOLDTL.0x00475c10".status_history]]
 old_status = "RELOC"
@@ -822199,10 +822199,10 @@ name = "d2_SaveBMP24"
 moved_from = "src/Develop/Units/d2.v1/d2_SaveBMP24.c"
 
 ["GOLDTL.0x00475cb0".verification]
-source_hash = "b471a08e98c84cc12a98b5914ae351227fe7c5ec296636c6369cff4b349a904e"
+source_hash = "9f531c6113674e0f63dc0cb7cb45d45750907ebcf0acd66489ebb476e60b9e87"
 reference_hash = "88aa0fbe7efa907a7c83100f5ef9b69b1fb7fe8834e387b443e27d96e8db165a"
 reference_size = "366"
-headers_hash = "9f00aa0c1076db28a933b5a06356627dd1fe7030da3d7c56234009041f9a4931"
+headers_hash = "ba7575191f907eca8a0a132f3c917291acbd613e4ba3bd97eec149f7a8c3e9be"
 compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
@@ -822212,10 +822212,10 @@ context_hash = ""
 defines = "(none)"
 linked_image = "build/consolidation-baseline-pp/Europa1400Gold_TL.exe"
 linked_image_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
-input_hash = "fb8161d7f72bc9a39edf30ea8907fc7cad0a6fa6c52d42d3e45ab4e7e900b725"
+input_hash = "f1c34367ec5fed6017640e54878caa8a11154d9a1351e3bc4ab221582f7c8803"
 status = "EXACT"
 writer = "verify"
-measured_at = "2026-12-28T07:55:43+00:00"
+measured_at = "2026-12-28T08:47:22+00:00"
 
 [["GOLDTL.0x00475cb0".status_history]]
 old_status = "RELOC"
@@ -822234,10 +822234,10 @@ kind = "FUNCTION"
 moved_from = "src/Develop/Units/d2.v1/d2_WriteBmpFile.c"
 
 ["GOLDTL.0x00475e20".verification]
-source_hash = "b471a08e98c84cc12a98b5914ae351227fe7c5ec296636c6369cff4b349a904e"
+source_hash = "9f531c6113674e0f63dc0cb7cb45d45750907ebcf0acd66489ebb476e60b9e87"
 reference_hash = "b2986e89c87c952640b851f055451f12dada15bab92c894da5720d7fcd8ff11b"
 reference_size = "279"
-headers_hash = "9f00aa0c1076db28a933b5a06356627dd1fe7030da3d7c56234009041f9a4931"
+headers_hash = "ba7575191f907eca8a0a132f3c917291acbd613e4ba3bd97eec149f7a8c3e9be"
 compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
@@ -822247,10 +822247,10 @@ context_hash = ""
 defines = "(none)"
 linked_image = "build/consolidation-baseline-pp/Europa1400Gold_TL.exe"
 linked_image_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
-input_hash = "c56060befb77747ecf24b99a4bb288d34903ee098b3504dd34e9737700e1c33f"
+input_hash = "fd01a6294bacdf5e066f4c0061a97051d5d2831f28748595a66948f607dce230"
 status = "EXACT"
 writer = "verify"
-measured_at = "2026-12-28T07:55:43+00:00"
+measured_at = "2026-12-28T08:47:22+00:00"
 
 [["GOLDTL.0x00475e20".status_history]]
 old_status = "STUB"
@@ -822296,10 +822296,10 @@ similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_FillSurfaceConst.c"
 
 ["GOLDTL.0x00475f40".verification]
-source_hash = "b471a08e98c84cc12a98b5914ae351227fe7c5ec296636c6369cff4b349a904e"
+source_hash = "9f531c6113674e0f63dc0cb7cb45d45750907ebcf0acd66489ebb476e60b9e87"
 reference_hash = "e7847247a4d88ba8a3303c34ccc73643df9a0f27fa1cd99a5bf7fbed1c5f0327"
 reference_size = "61"
-headers_hash = "9f00aa0c1076db28a933b5a06356627dd1fe7030da3d7c56234009041f9a4931"
+headers_hash = "ba7575191f907eca8a0a132f3c917291acbd613e4ba3bd97eec149f7a8c3e9be"
 compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
@@ -822307,7 +822307,7 @@ module = "GOLDTL"
 va = "0x475f40"
 context_hash = ""
 defines = "(none)"
-input_hash = "5fecb98120d7522ae1edbd156c6d18524093a9b6c00d89a3ad2855e4c8cc44e3"
+input_hash = "a2f11b4a8f0d456a336cf2f37758e0d10963a3f737d83c5962b9ff46bf1d7873"
 aligned_pairs = 29
 target_instructions = 29
 candidate_instructions = 29
@@ -822315,24 +822315,24 @@ hunks = 0
 similarity = 100.0
 writer = "verify"
 status = "EXACT"
-measured_at = "2026-12-28T07:55:53+00:00"
+measured_at = "2026-12-28T08:47:44+00:00"
 
 ["GOLDTL.0x00475f80"]
 size = 78
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:35:57+00:00"
 file = "src/Develop/Units/d2.v1/GFX.c"
-symbol = "_d2_ReleaseSurface"
+symbol = "_gfx_KillSurface"
 kind = "FUNCTION"
-name = "d2_ReleaseSurface"
+name = "gfx_KillSurface"
 moved_from = "src/Develop/Units/d2.v1/d2_ReleaseSurface.c"
 
 ["GOLDTL.0x00475f80".verification]
-source_hash = "b471a08e98c84cc12a98b5914ae351227fe7c5ec296636c6369cff4b349a904e"
+source_hash = "9f531c6113674e0f63dc0cb7cb45d45750907ebcf0acd66489ebb476e60b9e87"
 reference_hash = "8d53dace55b5ffc7720433942d4344d9d7c15b5c7eba6e6462a66469bcef9eae"
 reference_size = "78"
-headers_hash = "9f00aa0c1076db28a933b5a06356627dd1fe7030da3d7c56234009041f9a4931"
+headers_hash = "ba7575191f907eca8a0a132f3c917291acbd613e4ba3bd97eec149f7a8c3e9be"
 compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
@@ -822342,10 +822342,10 @@ context_hash = ""
 defines = "(none)"
 linked_image = "build/consolidation-baseline-pp/Europa1400Gold_TL.exe"
 linked_image_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
-input_hash = "a59ce0c8ffbbb8c8f62719b854849d67bad2522ed3b0338f702c5f7479d8d1fa"
+input_hash = "2af75ff96f04d7c32bd78e7ee1a19bd86e771ee5cf0993592e9df7736cf8c91b"
 status = "EXACT"
 writer = "verify"
-measured_at = "2026-12-28T07:55:43+00:00"
+measured_at = "2026-12-28T08:47:22+00:00"
 
 [["GOLDTL.0x00475f80".status_history]]
 old_status = "RELOC"
@@ -822355,20 +822355,20 @@ updated_by = "verify"
 ["GOLDTL.0x00475fd0"]
 size = 143
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:46:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:35:57+00:00"
 file = "src/Develop/Units/d2.v1/GFX.c"
-symbol = "_d2_LockSurface"
+symbol = "_gfx_LockSurface"
 kind = "FUNCTION"
-name = "d2_LockSurface"
+name = "gfx_LockSurface"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_LockSurface.c"
 
 ["GOLDTL.0x00475fd0".verification]
-source_hash = "b471a08e98c84cc12a98b5914ae351227fe7c5ec296636c6369cff4b349a904e"
+source_hash = "9f531c6113674e0f63dc0cb7cb45d45750907ebcf0acd66489ebb476e60b9e87"
 reference_hash = "6fde12998f92a731061285dc56baec6d8801e36aded3e0bb673d8139546608c6"
 reference_size = "143"
-headers_hash = "9f00aa0c1076db28a933b5a06356627dd1fe7030da3d7c56234009041f9a4931"
+headers_hash = "ba7575191f907eca8a0a132f3c917291acbd613e4ba3bd97eec149f7a8c3e9be"
 compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
@@ -822376,7 +822376,7 @@ module = "GOLDTL"
 va = "0x475fd0"
 context_hash = ""
 defines = "(none)"
-input_hash = "ead084f35eea44d47d39219fc56b35132126558e868eb16f6373079617b98664"
+input_hash = "2802393877540ebf79654de1eda479d13f92dc6bd7c5a86e768f9d6b8047a852"
 aligned_pairs = 60
 target_instructions = 60
 candidate_instructions = 60
@@ -822384,7 +822384,7 @@ hunks = 0
 similarity = 100.0
 writer = "verify"
 status = "EXACT"
-measured_at = "2026-12-28T07:55:53+00:00"
+measured_at = "2026-12-28T08:47:44+00:00"
 
 [["GOLDTL.0x00475fd0".status_history]]
 old_status = "EXACT"
@@ -822401,20 +822401,20 @@ updated_by = "verify"
 ["GOLDTL.0x00476060"]
 size = 85
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:46:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:35:57+00:00"
 file = "src/Develop/Units/d2.v1/GFX.c"
-symbol = "_d2_UnlockSurface"
+symbol = "_gfx_UnlockSurface"
 kind = "FUNCTION"
-name = "d2_UnlockSurface"
+name = "gfx_UnlockSurface"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_UnlockSurface.c"
 
 ["GOLDTL.0x00476060".verification]
-source_hash = "b471a08e98c84cc12a98b5914ae351227fe7c5ec296636c6369cff4b349a904e"
+source_hash = "9f531c6113674e0f63dc0cb7cb45d45750907ebcf0acd66489ebb476e60b9e87"
 reference_hash = "c56c53fbb1578b00e7e3b9b01b5b74a70a88c4fbf573265adeae214573627b92"
 reference_size = "85"
-headers_hash = "9f00aa0c1076db28a933b5a06356627dd1fe7030da3d7c56234009041f9a4931"
+headers_hash = "ba7575191f907eca8a0a132f3c917291acbd613e4ba3bd97eec149f7a8c3e9be"
 compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
@@ -822422,7 +822422,7 @@ module = "GOLDTL"
 va = "0x476060"
 context_hash = ""
 defines = "(none)"
-input_hash = "c6b0b151704ca4359c8b6d14f3931db9c41024734d8c2c50814afb4a26855707"
+input_hash = "060f7d207aaf165af97f9ee9ba7fddc35d2f990e019d0df2712f21796727b0d3"
 aligned_pairs = 39
 target_instructions = 39
 candidate_instructions = 39
@@ -822430,7 +822430,7 @@ hunks = 0
 similarity = 100.0
 writer = "verify"
 status = "EXACT"
-measured_at = "2026-12-28T07:55:53+00:00"
+measured_at = "2026-12-28T08:47:44+00:00"
 
 ["GOLDTL.0x004760c0"]
 size = 31
@@ -822445,10 +822445,10 @@ similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_GetSurfaceDesc.c"
 
 ["GOLDTL.0x004760c0".verification]
-source_hash = "b471a08e98c84cc12a98b5914ae351227fe7c5ec296636c6369cff4b349a904e"
+source_hash = "9f531c6113674e0f63dc0cb7cb45d45750907ebcf0acd66489ebb476e60b9e87"
 reference_hash = "1f61cd32143029baab115c03fca5798f0d5b53be20538d17065a6231f5a0a221"
 reference_size = "31"
-headers_hash = "9f00aa0c1076db28a933b5a06356627dd1fe7030da3d7c56234009041f9a4931"
+headers_hash = "ba7575191f907eca8a0a132f3c917291acbd613e4ba3bd97eec149f7a8c3e9be"
 compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
@@ -822456,7 +822456,7 @@ module = "GOLDTL"
 va = "0x4760c0"
 context_hash = ""
 defines = "(none)"
-input_hash = "38f5970c149f51a940d9edec5443854d9c65d9802ebaaa9c3c873fa9c75671fa"
+input_hash = "fb7a4f2ea42cfc8c3e38f2f054af7821fe8fbfec389fb040c16747e7d6a25de7"
 aligned_pairs = 15
 target_instructions = 15
 candidate_instructions = 15
@@ -822464,7 +822464,7 @@ hunks = 0
 similarity = 100.0
 writer = "verify"
 status = "EXACT"
-measured_at = "2026-12-28T07:55:53+00:00"
+measured_at = "2026-12-28T08:47:44+00:00"
 
 ["GOLDTL.0x004760e0"]
 size = 53
@@ -822478,10 +822478,10 @@ name = "d2_UpdateTextureBytes"
 moved_from = "src/Develop/Units/d2.v1/d2_UpdateTextureBytes.c"
 
 ["GOLDTL.0x004760e0".verification]
-source_hash = "b471a08e98c84cc12a98b5914ae351227fe7c5ec296636c6369cff4b349a904e"
+source_hash = "9f531c6113674e0f63dc0cb7cb45d45750907ebcf0acd66489ebb476e60b9e87"
 reference_hash = "46a6cd94566463d94f42a51f3cf0ad025aaea3367c1f0ae16fa86c8e3871671b"
 reference_size = "53"
-headers_hash = "9f00aa0c1076db28a933b5a06356627dd1fe7030da3d7c56234009041f9a4931"
+headers_hash = "ba7575191f907eca8a0a132f3c917291acbd613e4ba3bd97eec149f7a8c3e9be"
 compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
@@ -822491,10 +822491,10 @@ context_hash = ""
 defines = "(none)"
 linked_image = "build/consolidation-baseline-pp/Europa1400Gold_TL.exe"
 linked_image_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
-input_hash = "dcc0b034c0cc51ff6bbe097b2246e522e0cdd961162087988b1d1dc07ec9bac9"
+input_hash = "ff9864ebe91aa93c96d4f372b070d110b8b9bd58c369930403d2a94aeb555828"
 status = "EXACT"
 writer = "verify"
-measured_at = "2026-12-28T07:55:43+00:00"
+measured_at = "2026-12-28T08:47:22+00:00"
 
 [["GOLDTL.0x004760e0".status_history]]
 old_status = "RELOC"
@@ -822513,10 +822513,10 @@ kind = "FUNCTION"
 moved_from = "src/Develop/Units/d2.v1/d2_BlitSurfaceCore.c"
 
 ["GOLDTL.0x00476120".verification]
-source_hash = "b471a08e98c84cc12a98b5914ae351227fe7c5ec296636c6369cff4b349a904e"
+source_hash = "9f531c6113674e0f63dc0cb7cb45d45750907ebcf0acd66489ebb476e60b9e87"
 reference_hash = "d9624e3c35f93407eae8ac98dbb28bd077e0aa1232d7f7d14618c1c5fd36b8ac"
 reference_size = "690"
-headers_hash = "9f00aa0c1076db28a933b5a06356627dd1fe7030da3d7c56234009041f9a4931"
+headers_hash = "ba7575191f907eca8a0a132f3c917291acbd613e4ba3bd97eec149f7a8c3e9be"
 compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
@@ -822526,10 +822526,10 @@ context_hash = ""
 defines = "(none)"
 linked_image = "build/consolidation-baseline-pp/Europa1400Gold_TL.exe"
 linked_image_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
-input_hash = "0d922b287030805cb64aaced7849d3834c0139a34e1e914cf9695dfab1ea5cac"
+input_hash = "fb0089bb5315371de380590877164d17bbd2b6f3e5fee457665bcc6274be8a6a"
 status = "EXACT"
 writer = "verify"
-measured_at = "2026-12-28T07:55:43+00:00"
+measured_at = "2026-12-28T08:47:22+00:00"
 
 [["GOLDTL.0x00476120".status_history]]
 old_status = "STUB"
@@ -822563,19 +822563,19 @@ updated_by = "verify"
 ["GOLDTL.0x004763e0"]
 size = 570
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:35:57+00:00"
 file = "src/Develop/Units/d2.v1/GFX.c"
-symbol = "_d2_BlitSurface"
-name = "d2_BlitSurface"
+symbol = "_gfx_CopySurfaceFX"
+name = "gfx_CopySurfaceFX"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d2.v1/d2_BlitSurface.c"
 
 ["GOLDTL.0x004763e0".verification]
-source_hash = "b471a08e98c84cc12a98b5914ae351227fe7c5ec296636c6369cff4b349a904e"
+source_hash = "9f531c6113674e0f63dc0cb7cb45d45750907ebcf0acd66489ebb476e60b9e87"
 reference_hash = "0c2a56d35aad90c0476b4b98ae060237939cf448bb757404234282acf6f67f69"
 reference_size = "570"
-headers_hash = "9f00aa0c1076db28a933b5a06356627dd1fe7030da3d7c56234009041f9a4931"
+headers_hash = "ba7575191f907eca8a0a132f3c917291acbd613e4ba3bd97eec149f7a8c3e9be"
 compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
@@ -822585,10 +822585,10 @@ context_hash = ""
 defines = "(none)"
 linked_image = "build/consolidation-baseline-pp/Europa1400Gold_TL.exe"
 linked_image_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
-input_hash = "3ea5d2f6a406e26a50a0514574eec05ed275d65ab0f04d7766091008e316628e"
+input_hash = "a51100b0aa20963093410e275470b55728bc16005a31f48012e98343d23c5d39"
 status = "EXACT"
 writer = "verify"
-measured_at = "2026-12-28T07:55:43+00:00"
+measured_at = "2026-12-28T08:47:22+00:00"
 
 [["GOLDTL.0x004763e0".status_history]]
 old_status = "STUB"
@@ -822628,19 +822628,19 @@ updated_by = "verify"
 ["GOLDTL.0x00476620"]
 size = 51
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:35:57+00:00"
 file = "src/Develop/Units/d2.v1/GFX.c"
-symbol = "_d2_BlitSurfaceToSurface"
+symbol = "_gfx_CopySurface"
 kind = "FUNCTION"
-name = "d2_BlitSurfaceToSurface"
+name = "gfx_CopySurface"
 moved_from = "src/Develop/Units/d2.v1/d2_BlitSurfaceToSurface.c"
 
 ["GOLDTL.0x00476620".verification]
-source_hash = "b471a08e98c84cc12a98b5914ae351227fe7c5ec296636c6369cff4b349a904e"
+source_hash = "9f531c6113674e0f63dc0cb7cb45d45750907ebcf0acd66489ebb476e60b9e87"
 reference_hash = "fb1e29572c9239e11f4b12cc8f44e4bebcf7d5c84c21da17de5251a17033d4cf"
 reference_size = "51"
-headers_hash = "9f00aa0c1076db28a933b5a06356627dd1fe7030da3d7c56234009041f9a4931"
+headers_hash = "ba7575191f907eca8a0a132f3c917291acbd613e4ba3bd97eec149f7a8c3e9be"
 compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
@@ -822650,10 +822650,10 @@ context_hash = ""
 defines = "(none)"
 linked_image = "build/consolidation-baseline-pp/Europa1400Gold_TL.exe"
 linked_image_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
-input_hash = "1d48dae922bfa7cccdf3116c62c7ed887920289ae8b12c29a01bee01145a61e3"
+input_hash = "2c4323b3720f2f701997ccf8e218590a63916eb15ac5277460d855038e159a40"
 status = "EXACT"
 writer = "verify"
-measured_at = "2026-12-28T07:55:43+00:00"
+measured_at = "2026-12-28T08:47:22+00:00"
 
 [["GOLDTL.0x00476620".status_history]]
 old_status = "RELOC"
@@ -822663,19 +822663,19 @@ updated_by = "verify"
 ["GOLDTL.0x00476660"]
 size = 396
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:35:57+00:00"
 file = "src/Develop/Units/d2.v1/GFX.c"
-symbol = "_d2_BlitSurfaceToTexture"
+symbol = "_gfx_CopyDD2Surface"
 kind = "FUNCTION"
-name = "d2_BlitSurfaceToTexture"
+name = "gfx_CopyDD2Surface"
 moved_from = "src/Develop/Units/d2.v1/d2_BlitSurfaceToTexture.c"
 
 ["GOLDTL.0x00476660".verification]
-source_hash = "b471a08e98c84cc12a98b5914ae351227fe7c5ec296636c6369cff4b349a904e"
+source_hash = "9f531c6113674e0f63dc0cb7cb45d45750907ebcf0acd66489ebb476e60b9e87"
 reference_hash = "f6947ff42c1f0d784257a710010e7f35b716fe902a608e2f4df2a05b9e2fba74"
 reference_size = "396"
-headers_hash = "9f00aa0c1076db28a933b5a06356627dd1fe7030da3d7c56234009041f9a4931"
+headers_hash = "ba7575191f907eca8a0a132f3c917291acbd613e4ba3bd97eec149f7a8c3e9be"
 compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
@@ -822685,10 +822685,10 @@ context_hash = ""
 defines = "(none)"
 linked_image = "build/consolidation-baseline-pp/Europa1400Gold_TL.exe"
 linked_image_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
-input_hash = "6c55be1dfb4779fc24c0f61fca04357c2e3a81afea0de661e8378118dbeecd3b"
+input_hash = "b4d79a4e7e5bc4ab92bd436a41ebf69b9ed3e0deae4d7fc815c0217c61ff2663"
 status = "EXACT"
 writer = "verify"
-measured_at = "2026-12-28T07:55:43+00:00"
+measured_at = "2026-12-28T08:47:22+00:00"
 
 [["GOLDTL.0x00476660".status_history]]
 old_status = "RELOC"
@@ -822707,10 +822707,10 @@ name = "d2_BlitBufferToSurface"
 moved_from = "src/Develop/Units/d2.v1/d2_BlitBufferToSurface.c"
 
 ["GOLDTL.0x004767f0".verification]
-source_hash = "b471a08e98c84cc12a98b5914ae351227fe7c5ec296636c6369cff4b349a904e"
+source_hash = "9f531c6113674e0f63dc0cb7cb45d45750907ebcf0acd66489ebb476e60b9e87"
 reference_hash = "63601b4bd1d8dd6282aa0749958baf38bf7d8fe829e1b53791755a50fe42f312"
 reference_size = "369"
-headers_hash = "9f00aa0c1076db28a933b5a06356627dd1fe7030da3d7c56234009041f9a4931"
+headers_hash = "ba7575191f907eca8a0a132f3c917291acbd613e4ba3bd97eec149f7a8c3e9be"
 compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
@@ -822720,10 +822720,10 @@ context_hash = ""
 defines = "(none)"
 linked_image = "build/consolidation-baseline-pp/Europa1400Gold_TL.exe"
 linked_image_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
-input_hash = "6718e6e9967046d82eecdc2c25fae29eef8127454a963a642a1de8ae1a119431"
+input_hash = "00b6939ffd57124c3e3b67ecf21e2c7298f287b80725a6dc6a66dc50ac4e0730"
 status = "EXACT"
 writer = "verify"
-measured_at = "2026-12-28T07:55:43+00:00"
+measured_at = "2026-12-28T08:47:22+00:00"
 
 [["GOLDTL.0x004767f0".status_history]]
 old_status = "RELOC"
@@ -822733,19 +822733,19 @@ updated_by = "verify"
 ["GOLDTL.0x00476970"]
 size = 141
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:35:57+00:00"
 file = "src/Develop/Units/d2.v1/GFX.c"
-symbol = "_d2_ClearSurface"
+symbol = "_gfx_Clear"
 kind = "FUNCTION"
-name = "d2_ClearSurface"
+name = "gfx_Clear"
 moved_from = "src/Develop/Units/d2.v1/d2_ClearSurface.c"
 
 ["GOLDTL.0x00476970".verification]
-source_hash = "b471a08e98c84cc12a98b5914ae351227fe7c5ec296636c6369cff4b349a904e"
+source_hash = "9f531c6113674e0f63dc0cb7cb45d45750907ebcf0acd66489ebb476e60b9e87"
 reference_hash = "ffcd4b31aec2eb1fd6ebc8d15dd60e9441184b2acf19394c1de9b20492b6c879"
 reference_size = "141"
-headers_hash = "9f00aa0c1076db28a933b5a06356627dd1fe7030da3d7c56234009041f9a4931"
+headers_hash = "ba7575191f907eca8a0a132f3c917291acbd613e4ba3bd97eec149f7a8c3e9be"
 compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
@@ -822755,10 +822755,10 @@ context_hash = ""
 defines = "(none)"
 linked_image = "build/consolidation-baseline-pp/Europa1400Gold_TL.exe"
 linked_image_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
-input_hash = "7b3cdd41cb9c9572718b185f615bd9dcb2a5e04dabff1f6b8bb7029ae913ccb6"
+input_hash = "be1a1a0754d11f032dc259704290a28771cd807fcdbe6b31c152791b1c976658"
 status = "EXACT"
 writer = "verify"
-measured_at = "2026-12-28T07:55:43+00:00"
+measured_at = "2026-12-28T08:47:22+00:00"
 
 [["GOLDTL.0x00476970".status_history]]
 old_status = "RELOC"
@@ -822777,10 +822777,10 @@ name = "d2_CloneSurface"
 moved_from = "src/Develop/Units/d2.v1/d2_CloneSurface.c"
 
 ["GOLDTL.0x00476a00".verification]
-source_hash = "b471a08e98c84cc12a98b5914ae351227fe7c5ec296636c6369cff4b349a904e"
+source_hash = "9f531c6113674e0f63dc0cb7cb45d45750907ebcf0acd66489ebb476e60b9e87"
 reference_hash = "ec640d2e68bd6a0d62e58de32315408bc5a3581f534c71d94f6950c52a6ca1ea"
 reference_size = "79"
-headers_hash = "9f00aa0c1076db28a933b5a06356627dd1fe7030da3d7c56234009041f9a4931"
+headers_hash = "ba7575191f907eca8a0a132f3c917291acbd613e4ba3bd97eec149f7a8c3e9be"
 compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
@@ -822790,10 +822790,10 @@ context_hash = ""
 defines = "(none)"
 linked_image = "build/consolidation-baseline-pp/Europa1400Gold_TL.exe"
 linked_image_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
-input_hash = "d5d3716642186a42c4de0cd2d23970cb7bc05997d9f1cfb8a694eef10adede75"
+input_hash = "d4696bc5ff73128fbe9e296a9897f7a21bd7293bbdc0401c469c1164d16e26be"
 status = "EXACT"
 writer = "verify"
-measured_at = "2026-12-28T07:55:43+00:00"
+measured_at = "2026-12-28T08:47:22+00:00"
 
 [["GOLDTL.0x00476a00".status_history]]
 old_status = "RELOC"
@@ -822803,19 +822803,19 @@ updated_by = "verify"
 ["GOLDTL.0x00476a50"]
 size = 186
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:35:57+00:00"
 file = "src/Develop/Units/d2.v1/GFX.c"
-symbol = "_d2_ReadSurfacePixel"
-name = "d2_ReadSurfacePixel"
+symbol = "_gfx_GetPixel"
+name = "gfx_GetPixel"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d2.v1/d2_ReadSurfacePixel.c"
 
 ["GOLDTL.0x00476a50".verification]
-source_hash = "b471a08e98c84cc12a98b5914ae351227fe7c5ec296636c6369cff4b349a904e"
+source_hash = "9f531c6113674e0f63dc0cb7cb45d45750907ebcf0acd66489ebb476e60b9e87"
 reference_hash = "180b2e838d65ac5af7236d2303081f4040df7530d583d8e1b2eca116a4b7a5bf"
 reference_size = "186"
-headers_hash = "9f00aa0c1076db28a933b5a06356627dd1fe7030da3d7c56234009041f9a4931"
+headers_hash = "ba7575191f907eca8a0a132f3c917291acbd613e4ba3bd97eec149f7a8c3e9be"
 compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
@@ -822825,10 +822825,10 @@ context_hash = ""
 defines = "(none)"
 linked_image = "build/consolidation-baseline-pp/Europa1400Gold_TL.exe"
 linked_image_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
-input_hash = "8e966739dcf8ff6f812bad2c7d6e6633341c45d47067ef6969e40a289e4d9fc4"
+input_hash = "967c8fff0e6714e3512c1ed900b94c3114aa5c81239ed8f2a1ac03f4836ef475"
 status = "EXACT"
 writer = "verify"
-measured_at = "2026-12-28T07:55:43+00:00"
+measured_at = "2026-12-28T08:47:22+00:00"
 
 [["GOLDTL.0x00476a50".status_history]]
 old_status = "STUB"
@@ -822850,19 +822850,19 @@ updated_by = "verify"
 ["GOLDTL.0x00476b10"]
 size = 349
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:35:57+00:00"
 file = "src/Develop/Units/d2.v1/GFX.c"
-symbol = "_d2_WriteSurfacePixel"
+symbol = "_gfx_Plot"
 kind = "FUNCTION"
-name = "d2_WriteSurfacePixel"
+name = "gfx_Plot"
 moved_from = "src/Develop/Units/d2.v1/d2_WriteSurfacePixel.c"
 
 ["GOLDTL.0x00476b10".verification]
-source_hash = "b471a08e98c84cc12a98b5914ae351227fe7c5ec296636c6369cff4b349a904e"
+source_hash = "9f531c6113674e0f63dc0cb7cb45d45750907ebcf0acd66489ebb476e60b9e87"
 reference_hash = "d1772fd0995a8ec60892908c84768964ff8b8956c4a5db28b42084f067e2e426"
 reference_size = "349"
-headers_hash = "9f00aa0c1076db28a933b5a06356627dd1fe7030da3d7c56234009041f9a4931"
+headers_hash = "ba7575191f907eca8a0a132f3c917291acbd613e4ba3bd97eec149f7a8c3e9be"
 compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
@@ -822872,10 +822872,10 @@ context_hash = ""
 defines = "(none)"
 linked_image = "build/consolidation-baseline-pp/Europa1400Gold_TL.exe"
 linked_image_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
-input_hash = "05158ccd1d6ff6d4a9dca32234ca8d7e7625f019816ff59e275e09b37967911b"
+input_hash = "a300a40bc927df6e5980d45dd28c773cdfdeafa3fccd577ccb8fbfd729a6eeee"
 status = "EXACT"
 writer = "verify"
-measured_at = "2026-12-28T07:55:43+00:00"
+measured_at = "2026-12-28T08:47:22+00:00"
 
 [["GOLDTL.0x00476b10".status_history]]
 old_status = "RELOC"
@@ -822897,20 +822897,20 @@ updated_by = "verify"
 ["GOLDTL.0x00476c70"]
 size = 36
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:46:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:35:57+00:00"
 file = "src/Develop/Units/d2.v1/GFX.c"
-symbol = "_d2_WritePixel16"
+symbol = "_gfx_FastPlot"
 kind = "FUNCTION"
-name = "d2_WritePixel16"
+name = "gfx_FastPlot"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_WritePixel16.c"
 
 ["GOLDTL.0x00476c70".verification]
-source_hash = "b471a08e98c84cc12a98b5914ae351227fe7c5ec296636c6369cff4b349a904e"
+source_hash = "9f531c6113674e0f63dc0cb7cb45d45750907ebcf0acd66489ebb476e60b9e87"
 reference_hash = "61a8bb444cfc6fda7c064e3752a98a87e1b3b1c8e6cfbcaa882e9fd03ab3d30d"
 reference_size = "36"
-headers_hash = "9f00aa0c1076db28a933b5a06356627dd1fe7030da3d7c56234009041f9a4931"
+headers_hash = "ba7575191f907eca8a0a132f3c917291acbd613e4ba3bd97eec149f7a8c3e9be"
 compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
@@ -822918,7 +822918,7 @@ module = "GOLDTL"
 va = "0x476c70"
 context_hash = ""
 defines = "(none)"
-input_hash = "47bb95010eb45fb58ad275d71c673fd487cfa09e610578ff70f3cf3a82d9b399"
+input_hash = "0c02b58d4fdc4e74a519ad0f2963e9aa984a2d831d941afc9b4877ab6ca26fee"
 aligned_pairs = 10
 target_instructions = 10
 candidate_instructions = 10
@@ -822926,25 +822926,25 @@ hunks = 0
 similarity = 100.0
 writer = "verify"
 status = "EXACT"
-measured_at = "2026-12-28T07:55:53+00:00"
+measured_at = "2026-12-28T08:47:44+00:00"
 
 ["GOLDTL.0x00476ca0"]
 size = 82
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:46:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:35:57+00:00"
 file = "src/Develop/Units/d2.v1/GFX.c"
-symbol = "_d2_SetPixel16"
+symbol = "_gfx_FastPlotClipped"
 kind = "FUNCTION"
-name = "d2_SetPixel16"
+name = "gfx_FastPlotClipped"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_SetPixel16.c"
 
 ["GOLDTL.0x00476ca0".verification]
-source_hash = "b471a08e98c84cc12a98b5914ae351227fe7c5ec296636c6369cff4b349a904e"
+source_hash = "9f531c6113674e0f63dc0cb7cb45d45750907ebcf0acd66489ebb476e60b9e87"
 reference_hash = "7f12dfc433ccfdc0e9ad43799ee48e9d46cfecaa647440760e00189d1826fd55"
 reference_size = "82"
-headers_hash = "9f00aa0c1076db28a933b5a06356627dd1fe7030da3d7c56234009041f9a4931"
+headers_hash = "ba7575191f907eca8a0a132f3c917291acbd613e4ba3bd97eec149f7a8c3e9be"
 compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
@@ -822952,7 +822952,7 @@ module = "GOLDTL"
 va = "0x476ca0"
 context_hash = ""
 defines = "(none)"
-input_hash = "365cca861d2ad3ba6b068bf7aa35e22c8c6dc5a72904fcc153edd32547d5136e"
+input_hash = "cfeffc8dec1a01485018ba0a49b1904c65698d6df509d4b79bec748e4b5d89f9"
 aligned_pairs = 32
 target_instructions = 32
 candidate_instructions = 32
@@ -822960,7 +822960,7 @@ hunks = 0
 similarity = 100.0
 writer = "verify"
 status = "EXACT"
-measured_at = "2026-12-28T07:55:53+00:00"
+measured_at = "2026-12-28T08:47:44+00:00"
 
 ["GOLDTL.0x00476d00"]
 size = 69
@@ -822974,10 +822974,10 @@ name = "d2_DrawVerticalLine"
 moved_from = "src/Develop/Units/d2.v1/d2_DrawVerticalLine.c"
 
 ["GOLDTL.0x00476d00".verification]
-source_hash = "b471a08e98c84cc12a98b5914ae351227fe7c5ec296636c6369cff4b349a904e"
+source_hash = "9f531c6113674e0f63dc0cb7cb45d45750907ebcf0acd66489ebb476e60b9e87"
 reference_hash = "13bef331e7fc291c9280cdd7f5e25c122ea5891d07e645f71dcf9bf058bc5f58"
 reference_size = "69"
-headers_hash = "9f00aa0c1076db28a933b5a06356627dd1fe7030da3d7c56234009041f9a4931"
+headers_hash = "ba7575191f907eca8a0a132f3c917291acbd613e4ba3bd97eec149f7a8c3e9be"
 compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
@@ -822987,10 +822987,10 @@ context_hash = ""
 defines = "(none)"
 linked_image = "build/consolidation-baseline-pp/Europa1400Gold_TL.exe"
 linked_image_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
-input_hash = "25dc911d12b8a3f052992bbb0962f2be98c80eed321c9a69dc0c0f0360a236fe"
+input_hash = "892a522b974262219638aa29f6a9ef92869009b53c30152a4ed44d8b17122c28"
 status = "EXACT"
 writer = "verify"
-measured_at = "2026-12-28T07:55:43+00:00"
+measured_at = "2026-12-28T08:47:22+00:00"
 
 [["GOLDTL.0x00476d00".status_history]]
 old_status = "RELOC"
@@ -823009,10 +823009,10 @@ kind = "FUNCTION"
 moved_from = "src/Develop/Units/d2.v1/d2_DrawSurfaceLine.c"
 
 ["GOLDTL.0x00476d50".verification]
-source_hash = "b471a08e98c84cc12a98b5914ae351227fe7c5ec296636c6369cff4b349a904e"
+source_hash = "9f531c6113674e0f63dc0cb7cb45d45750907ebcf0acd66489ebb476e60b9e87"
 reference_hash = "c84565417eaaf027287c9653128ee1d241e9c79f4cf3fbc0db2ba2f025a1fdc7"
 reference_size = "566"
-headers_hash = "9f00aa0c1076db28a933b5a06356627dd1fe7030da3d7c56234009041f9a4931"
+headers_hash = "ba7575191f907eca8a0a132f3c917291acbd613e4ba3bd97eec149f7a8c3e9be"
 compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
@@ -823022,10 +823022,10 @@ context_hash = ""
 defines = "(none)"
 linked_image = "build/consolidation-baseline-pp/Europa1400Gold_TL.exe"
 linked_image_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
-input_hash = "296e8116ee9684c2732f9dcf0d9cebbe6168fb5cd8124e26c66ed356d7b3b70c"
+input_hash = "30bad51c0cf7e0402c59bc767439b64dd126e99a33dbfda10431f97b2977a459"
 status = "EXACT"
 writer = "verify"
-measured_at = "2026-12-28T07:55:43+00:00"
+measured_at = "2026-12-28T08:47:22+00:00"
 
 [["GOLDTL.0x00476d50".status_history]]
 old_status = "STUB"
@@ -823047,19 +823047,19 @@ updated_by = "verify"
 ["GOLDTL.0x00476f90"]
 size = 216
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:35:57+00:00"
 file = "src/Develop/Units/d2.v1/GFX.c"
-symbol = "_d2_DrawSurfaceRect"
-name = "d2_DrawSurfaceRect"
+symbol = "_gfx_DrawBox"
+name = "gfx_DrawBox"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d2.v1/d2_DrawSurfaceRect.c"
 
 ["GOLDTL.0x00476f90".verification]
-source_hash = "b471a08e98c84cc12a98b5914ae351227fe7c5ec296636c6369cff4b349a904e"
+source_hash = "9f531c6113674e0f63dc0cb7cb45d45750907ebcf0acd66489ebb476e60b9e87"
 reference_hash = "9c8b90fd63524f0dcea9a9dcf18948dd35be39238c9849ecc307cbdb22315b39"
 reference_size = "216"
-headers_hash = "9f00aa0c1076db28a933b5a06356627dd1fe7030da3d7c56234009041f9a4931"
+headers_hash = "ba7575191f907eca8a0a132f3c917291acbd613e4ba3bd97eec149f7a8c3e9be"
 compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
@@ -823069,10 +823069,10 @@ context_hash = ""
 defines = "(none)"
 linked_image = "build/consolidation-baseline-pp/Europa1400Gold_TL.exe"
 linked_image_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
-input_hash = "cefa3bc9a767dbf6540f8f77878e2ce343ff73388b940ab30ee887321f7cd764"
+input_hash = "6c6132da40e779d00ebdbb5f9b00124c32762964a3e58acc7d2aa5e301c11927"
 status = "EXACT"
 writer = "verify"
-measured_at = "2026-12-28T07:55:43+00:00"
+measured_at = "2026-12-28T08:47:22+00:00"
 
 [["GOLDTL.0x00476f90".status_history]]
 old_status = "STUB"
@@ -823088,20 +823088,20 @@ updated_by = "verify"
 ["GOLDTL.0x00477070"]
 size = 43
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:46:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:35:57+00:00"
 file = "src/Develop/Units/d2.v1/GFX.c"
-symbol = "_d2_SetSurfaceClipRect"
+symbol = "_gfx_SetClipping"
 kind = "FUNCTION"
-name = "d2_SetSurfaceClipRect"
+name = "gfx_SetClipping"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_SetSurfaceClipRect.c"
 
 ["GOLDTL.0x00477070".verification]
-source_hash = "b471a08e98c84cc12a98b5914ae351227fe7c5ec296636c6369cff4b349a904e"
+source_hash = "9f531c6113674e0f63dc0cb7cb45d45750907ebcf0acd66489ebb476e60b9e87"
 reference_hash = "e6bebf2a2337bd8b04dbccbe2ff767dfa70841ff51f81b9b9925b0000c4beb7e"
 reference_size = "43"
-headers_hash = "9f00aa0c1076db28a933b5a06356627dd1fe7030da3d7c56234009041f9a4931"
+headers_hash = "ba7575191f907eca8a0a132f3c917291acbd613e4ba3bd97eec149f7a8c3e9be"
 compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
@@ -823109,7 +823109,7 @@ module = "GOLDTL"
 va = "0x477070"
 context_hash = ""
 defines = "(none)"
-input_hash = "3931570a0cbfc743fd715c6484b0acac500296d917c4a7c19b67999323cd7a79"
+input_hash = "b8eac1d48cc5b6d5c281060a65b4b078d8568ab743537d472e9ca1ce8f857280"
 aligned_pairs = 16
 target_instructions = 16
 candidate_instructions = 16
@@ -823117,7 +823117,7 @@ hunks = 0
 similarity = 100.0
 writer = "verify"
 status = "EXACT"
-measured_at = "2026-12-28T07:55:53+00:00"
+measured_at = "2026-12-28T08:47:44+00:00"
 
 ["GOLDTL.0x004770a0"]
 size = 565
@@ -823131,10 +823131,10 @@ kind = "FUNCTION"
 moved_from = "src/Develop/Units/d2.v1/d2_CreateSurface.c"
 
 ["GOLDTL.0x004770a0".verification]
-source_hash = "b471a08e98c84cc12a98b5914ae351227fe7c5ec296636c6369cff4b349a904e"
+source_hash = "9f531c6113674e0f63dc0cb7cb45d45750907ebcf0acd66489ebb476e60b9e87"
 reference_hash = "0a59920574e2b1ee57be79e62f988ba72f54f34125dda31ea2b7db71aac998ca"
 reference_size = "565"
-headers_hash = "9f00aa0c1076db28a933b5a06356627dd1fe7030da3d7c56234009041f9a4931"
+headers_hash = "ba7575191f907eca8a0a132f3c917291acbd613e4ba3bd97eec149f7a8c3e9be"
 compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
@@ -823144,10 +823144,10 @@ context_hash = ""
 defines = "(none)"
 linked_image = "build/consolidation-baseline-pp/Europa1400Gold_TL.exe"
 linked_image_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
-input_hash = "a54a735bdbef2383a889da2f72822b0377fb4206f11c4038f61880bb994fe299"
+input_hash = "30f0b739d31e6985d125b302d237367c4b89515473ad7dc06212443defad6b28"
 status = "EXACT"
 writer = "verify"
-measured_at = "2026-12-28T07:55:43+00:00"
+measured_at = "2026-12-28T08:47:22+00:00"
 
 [["GOLDTL.0x004770a0".status_history]]
 old_status = "STUB"
@@ -823184,10 +823184,10 @@ name = "d2_ClearSurfaceRect"
 moved_from = "src/Develop/Units/d2.v1/d2_ClearSurfaceRect.c"
 
 ["GOLDTL.0x004772e0".verification]
-source_hash = "b471a08e98c84cc12a98b5914ae351227fe7c5ec296636c6369cff4b349a904e"
+source_hash = "9f531c6113674e0f63dc0cb7cb45d45750907ebcf0acd66489ebb476e60b9e87"
 reference_hash = "b25e749f0e126a6e969f38a7f5f8e685488d477572a8f792fb30e45bca17fb7a"
 reference_size = "302"
-headers_hash = "9f00aa0c1076db28a933b5a06356627dd1fe7030da3d7c56234009041f9a4931"
+headers_hash = "ba7575191f907eca8a0a132f3c917291acbd613e4ba3bd97eec149f7a8c3e9be"
 compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
@@ -823197,10 +823197,10 @@ context_hash = ""
 defines = "(none)"
 linked_image = "build/consolidation-baseline-pp/Europa1400Gold_TL.exe"
 linked_image_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
-input_hash = "10f14e9dd0a8bcddbef234ac89e15220e015c9bbea914fbde8e6fbaebe421ebe"
+input_hash = "d20728497aa75e3998a0c9f1b5d4f0190ff25941c0e92fb37e4182411bbe8cf1"
 status = "EXACT"
 writer = "verify"
-measured_at = "2026-12-28T07:55:43+00:00"
+measured_at = "2026-12-28T08:47:22+00:00"
 
 [["GOLDTL.0x004772e0".status_history]]
 old_status = "RELOC"
@@ -823238,10 +823238,10 @@ changed_at = "2026-11-02T08:35:46.091446+00:00"
 updated_by = "test"
 
 ["GOLDTL.0x00477410".verification]
-source_hash = "b471a08e98c84cc12a98b5914ae351227fe7c5ec296636c6369cff4b349a904e"
+source_hash = "9f531c6113674e0f63dc0cb7cb45d45750907ebcf0acd66489ebb476e60b9e87"
 reference_hash = "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e"
 reference_size = "1"
-headers_hash = "9f00aa0c1076db28a933b5a06356627dd1fe7030da3d7c56234009041f9a4931"
+headers_hash = "ba7575191f907eca8a0a132f3c917291acbd613e4ba3bd97eec149f7a8c3e9be"
 compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
@@ -823249,7 +823249,7 @@ module = "GOLDTL"
 va = "0x477410"
 context_hash = ""
 defines = "(none)"
-input_hash = "59a2c43b0afdeb59d37a384c607410afd794137f2428ff358df3c081724b4a84"
+input_hash = "70ef130919c7dff259303ce2c5827fa162a360af09192201ac57523144e66fd8"
 aligned_pairs = 1
 target_instructions = 1
 candidate_instructions = 1
@@ -823257,7 +823257,7 @@ hunks = 0
 similarity = 100.0
 writer = "verify"
 status = "EXACT"
-measured_at = "2026-12-28T07:55:53+00:00"
+measured_at = "2026-12-28T08:47:44+00:00"
 
 ["GOLDTL.0x00477420"]
 size = 34
@@ -823272,10 +823272,10 @@ similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_NextPowerOfTwo.c"
 
 ["GOLDTL.0x00477420".verification]
-source_hash = "b471a08e98c84cc12a98b5914ae351227fe7c5ec296636c6369cff4b349a904e"
+source_hash = "9f531c6113674e0f63dc0cb7cb45d45750907ebcf0acd66489ebb476e60b9e87"
 reference_hash = "03d465881911b6043f2656133604d053d1700aea9e5fa8932980f124b7eb2a98"
 reference_size = "34"
-headers_hash = "9f00aa0c1076db28a933b5a06356627dd1fe7030da3d7c56234009041f9a4931"
+headers_hash = "ba7575191f907eca8a0a132f3c917291acbd613e4ba3bd97eec149f7a8c3e9be"
 compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
@@ -823283,7 +823283,7 @@ module = "GOLDTL"
 va = "0x477420"
 context_hash = ""
 defines = "(none)"
-input_hash = "296c3cd903723ee1a7f83db69842ff592bc3594e66a62ba68f39d9c7bca5ab54"
+input_hash = "7f79352174dac888230f835bb22c265ea53d8f0799ab2aceb3fcf7d767230c54"
 aligned_pairs = 15
 target_instructions = 15
 candidate_instructions = 15
@@ -823291,7 +823291,7 @@ hunks = 0
 similarity = 100.0
 writer = "verify"
 status = "EXACT"
-measured_at = "2026-12-28T07:55:53+00:00"
+measured_at = "2026-12-28T08:47:44+00:00"
 
 ["GOLDTL.0x00477450"]
 size = 43
@@ -823305,10 +823305,10 @@ name = "d2_CreateRenderToSurface"
 moved_from = "src/Develop/Units/d2.v1/d2_CreateRenderToSurface.c"
 
 ["GOLDTL.0x00477450".verification]
-source_hash = "b471a08e98c84cc12a98b5914ae351227fe7c5ec296636c6369cff4b349a904e"
+source_hash = "9f531c6113674e0f63dc0cb7cb45d45750907ebcf0acd66489ebb476e60b9e87"
 reference_hash = "cb3ba02eac82502ced2effd34e69264ad746e0fbe6114220f2eb23344ab59f0e"
 reference_size = "43"
-headers_hash = "9f00aa0c1076db28a933b5a06356627dd1fe7030da3d7c56234009041f9a4931"
+headers_hash = "ba7575191f907eca8a0a132f3c917291acbd613e4ba3bd97eec149f7a8c3e9be"
 compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
@@ -823318,10 +823318,10 @@ context_hash = ""
 defines = "(none)"
 linked_image = "build/consolidation-baseline-pp/Europa1400Gold_TL.exe"
 linked_image_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
-input_hash = "d55b28b957743ac138bfbf2148de3823e60abad50f0b8c2f7c708c51d7e57ee0"
+input_hash = "5e8ca1c5914a6b8486660d300ccefa57f5243b90f023214479421d158df0e988"
 status = "EXACT"
 writer = "verify"
-measured_at = "2026-12-28T07:55:43+00:00"
+measured_at = "2026-12-28T08:47:22+00:00"
 
 [["GOLDTL.0x00477450".status_history]]
 old_status = "RELOC"
@@ -823340,10 +823340,10 @@ name = "d2_ReleaseRenderToSurface"
 moved_from = "src/Develop/Units/d2.v1/d2_ReleaseRenderToSurface.c"
 
 ["GOLDTL.0x00477480".verification]
-source_hash = "b471a08e98c84cc12a98b5914ae351227fe7c5ec296636c6369cff4b349a904e"
+source_hash = "9f531c6113674e0f63dc0cb7cb45d45750907ebcf0acd66489ebb476e60b9e87"
 reference_hash = "2cd3cf63844ea251abd7b859a6a50cb1ac42357fb83678e84103025374e7eb64"
 reference_size = "31"
-headers_hash = "9f00aa0c1076db28a933b5a06356627dd1fe7030da3d7c56234009041f9a4931"
+headers_hash = "ba7575191f907eca8a0a132f3c917291acbd613e4ba3bd97eec149f7a8c3e9be"
 compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
@@ -823353,10 +823353,10 @@ context_hash = ""
 defines = "(none)"
 linked_image = "build/consolidation-baseline-pp/Europa1400Gold_TL.exe"
 linked_image_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
-input_hash = "7a71a2b64d8b9cdf3ca47c73c1bd3eff4b572d7a8837654b1ce9c9083c2eb6c2"
+input_hash = "e9af77eb51284f6b369c224dd4ea5f9b9dd9d2d688b6637f324ce0c65b03504f"
 status = "EXACT"
 writer = "verify"
-measured_at = "2026-12-28T07:55:43+00:00"
+measured_at = "2026-12-28T08:47:22+00:00"
 
 [["GOLDTL.0x00477480".status_history]]
 old_status = "EXACT"
@@ -823381,10 +823381,10 @@ name = "d2_OnLostRenderToSurface"
 moved_from = "src/Develop/Units/d2.v1/d2_OnLostRenderToSurface.c"
 
 ["GOLDTL.0x004774a0".verification]
-source_hash = "b471a08e98c84cc12a98b5914ae351227fe7c5ec296636c6369cff4b349a904e"
+source_hash = "9f531c6113674e0f63dc0cb7cb45d45750907ebcf0acd66489ebb476e60b9e87"
 reference_hash = "6e461498bebd98b03c9e65e45c5e3e991bccfb0922923ffc86894471cec90726"
 reference_size = "16"
-headers_hash = "9f00aa0c1076db28a933b5a06356627dd1fe7030da3d7c56234009041f9a4931"
+headers_hash = "ba7575191f907eca8a0a132f3c917291acbd613e4ba3bd97eec149f7a8c3e9be"
 compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
@@ -823394,10 +823394,10 @@ context_hash = ""
 defines = "(none)"
 linked_image = "build/consolidation-baseline-pp/Europa1400Gold_TL.exe"
 linked_image_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
-input_hash = "9367fd6df31b03a97d2b4faffd4e32570fea3c65f5c657b93dc3cd552e3a2666"
+input_hash = "1973a3fa7ab678436f26b819846defebc8a4b8dcbe56a13da90d1dcfb39eeca4"
 status = "EXACT"
 writer = "verify"
-measured_at = "2026-12-28T07:55:43+00:00"
+measured_at = "2026-12-28T08:47:22+00:00"
 
 [["GOLDTL.0x004774a0".status_history]]
 old_status = "RELOC"
@@ -823416,10 +823416,10 @@ name = "d2_ResetRenderToSurface"
 moved_from = "src/Develop/Units/d2.v1/d2_ResetRenderToSurface.c"
 
 ["GOLDTL.0x004774b0".verification]
-source_hash = "b471a08e98c84cc12a98b5914ae351227fe7c5ec296636c6369cff4b349a904e"
+source_hash = "9f531c6113674e0f63dc0cb7cb45d45750907ebcf0acd66489ebb476e60b9e87"
 reference_hash = "ab9023ef3ba0bf67a57145e8a14cbc92274b369b1912b216f93e390593a72812"
 reference_size = "16"
-headers_hash = "9f00aa0c1076db28a933b5a06356627dd1fe7030da3d7c56234009041f9a4931"
+headers_hash = "ba7575191f907eca8a0a132f3c917291acbd613e4ba3bd97eec149f7a8c3e9be"
 compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
@@ -823429,10 +823429,10 @@ context_hash = ""
 defines = "(none)"
 linked_image = "build/consolidation-baseline-pp/Europa1400Gold_TL.exe"
 linked_image_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
-input_hash = "79637c48231908e496d24f0e6dc08a7b553d44d05aa39c9de133d777f9da674e"
+input_hash = "c5cc99712f0a9d5a09ffca3181b26b71ff56a577b659f7812ffa8c9251846d9c"
 status = "EXACT"
 writer = "verify"
-measured_at = "2026-12-28T07:55:43+00:00"
+measured_at = "2026-12-28T08:47:22+00:00"
 
 [["GOLDTL.0x004774b0".status_history]]
 old_status = "EXACT"
@@ -823476,10 +823476,10 @@ changed_at = "2026-11-02T08:36:13.115216+00:00"
 updated_by = "test"
 
 ["GOLDTL.0x004774c0".verification]
-source_hash = "b471a08e98c84cc12a98b5914ae351227fe7c5ec296636c6369cff4b349a904e"
+source_hash = "9f531c6113674e0f63dc0cb7cb45d45750907ebcf0acd66489ebb476e60b9e87"
 reference_hash = "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e"
 reference_size = "1"
-headers_hash = "9f00aa0c1076db28a933b5a06356627dd1fe7030da3d7c56234009041f9a4931"
+headers_hash = "ba7575191f907eca8a0a132f3c917291acbd613e4ba3bd97eec149f7a8c3e9be"
 compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
@@ -823487,7 +823487,7 @@ module = "GOLDTL"
 va = "0x4774c0"
 context_hash = ""
 defines = "(none)"
-input_hash = "8acd2df05a2e81bf150f26147aa2f4df20e9b4558f7b08c64764a2420169a06a"
+input_hash = "c9ca9e5c29640f3ce1540a9e8d897bb6f6c46f81b387ccf544224ecb68460ca1"
 aligned_pairs = 1
 target_instructions = 1
 candidate_instructions = 1
@@ -823495,7 +823495,7 @@ hunks = 0
 similarity = 100.0
 writer = "verify"
 status = "EXACT"
-measured_at = "2026-12-28T07:55:53+00:00"
+measured_at = "2026-12-28T08:47:44+00:00"
 
 ["GOLDTL.0x004774d0"]
 size = 1
@@ -823516,10 +823516,10 @@ changed_at = "2026-11-02T08:36:42.397002+00:00"
 updated_by = "test"
 
 ["GOLDTL.0x004774d0".verification]
-source_hash = "b471a08e98c84cc12a98b5914ae351227fe7c5ec296636c6369cff4b349a904e"
+source_hash = "9f531c6113674e0f63dc0cb7cb45d45750907ebcf0acd66489ebb476e60b9e87"
 reference_hash = "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e"
 reference_size = "1"
-headers_hash = "9f00aa0c1076db28a933b5a06356627dd1fe7030da3d7c56234009041f9a4931"
+headers_hash = "ba7575191f907eca8a0a132f3c917291acbd613e4ba3bd97eec149f7a8c3e9be"
 compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
@@ -823527,7 +823527,7 @@ module = "GOLDTL"
 va = "0x4774d0"
 context_hash = ""
 defines = "(none)"
-input_hash = "1a224c893774849b8b99cb1baa858ffea41f0b8c755c5bb9c057979857e77402"
+input_hash = "f5299e50e9ee0f205847f33cf39e398102d39df2c8be1bfe7ef8f4d4249f4673"
 aligned_pairs = 1
 target_instructions = 1
 candidate_instructions = 1
@@ -823535,7 +823535,7 @@ hunks = 0
 similarity = 100.0
 writer = "verify"
 status = "EXACT"
-measured_at = "2026-12-28T07:55:53+00:00"
+measured_at = "2026-12-28T08:47:44+00:00"
 
 ["GOLDTL.0x004774e0"]
 size = 15

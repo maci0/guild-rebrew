@@ -30446,7 +30446,7 @@
   {
     "va": 4674336,
     "size": 54,
-    "name": "fcn.00475320",
+    "name": "SYSTEM_MotorolaToIntel",
     "extent_history": [
       {
         "old_size": 54,
@@ -30467,7 +30467,7 @@
   {
     "va": 4674400,
     "size": 132,
-    "name": "fcn.00475360",
+    "name": "gfx_GetBMPSize",
     "extent_history": [
       {
         "old_size": 144,
@@ -30502,7 +30502,7 @@
   {
     "va": 4674736,
     "size": 647,
-    "name": "fcn.004754b0",
+    "name": "gfx_GetBMPData",
     "extent_history": [
       {
         "old_size": 656,
@@ -30535,7 +30535,7 @@
   {
     "va": 4675456,
     "size": 48,
-    "name": "fcn.00475780"
+    "name": "gfx_CompareRGBPixel"
   },
   {
     "va": 4675504,
@@ -30575,7 +30575,7 @@
   {
     "va": 4675632,
     "size": 122,
-    "name": "fcn.00475830",
+    "name": "gfx_GetBMP24Size",
     "extent_history": [
       {
         "old_size": 128,
@@ -30589,7 +30589,7 @@
   {
     "va": 4675760,
     "size": 325,
-    "name": "fcn.004758b0",
+    "name": "gfx_GetBMP24Data",
     "extent_history": [
       {
         "old_size": 336,
@@ -30645,7 +30645,7 @@
   {
     "va": 4676624,
     "size": 154,
-    "name": "fcn.00475c10",
+    "name": "gfx_LoadBMP24",
     "extent_history": [
       {
         "old_size": 160,
@@ -30715,7 +30715,7 @@
   {
     "va": 4677504,
     "size": 78,
-    "name": "fcn.00475f80",
+    "name": "gfx_KillSurface",
     "extent_history": [
       {
         "old_size": 80,
@@ -30729,7 +30729,7 @@
   {
     "va": 4677584,
     "size": 143,
-    "name": "fcn.00475fd0",
+    "name": "gfx_LockSurface",
     "extent_history": [
       {
         "old_size": 144,
@@ -30743,7 +30743,7 @@
   {
     "va": 4677728,
     "size": 85,
-    "name": "fcn.00476060",
+    "name": "gfx_UnlockSurface",
     "extent_history": [
       {
         "old_size": 96,
@@ -30813,7 +30813,7 @@
   {
     "va": 4678624,
     "size": 570,
-    "name": "fcn.004763e0",
+    "name": "gfx_CopySurfaceFX",
     "extent_history": [
       {
         "old_size": 576,
@@ -30841,7 +30841,7 @@
   {
     "va": 4679200,
     "size": 51,
-    "name": "fcn.00476620",
+    "name": "gfx_CopySurface",
     "extent_history": [
       {
         "old_size": 51,
@@ -30862,7 +30862,7 @@
   {
     "va": 4679264,
     "size": 396,
-    "name": "fcn.00476660",
+    "name": "gfx_CopyDD2Surface",
     "extent_history": [
       {
         "old_size": 400,
@@ -30890,7 +30890,7 @@
   {
     "va": 4680048,
     "size": 141,
-    "name": "fcn.00476970",
+    "name": "gfx_Clear",
     "extent_history": [
       {
         "old_size": 144,
@@ -30925,12 +30925,12 @@
   {
     "va": 4680272,
     "size": 192,
-    "name": "fcn.00476a50"
+    "name": "gfx_GetPixel"
   },
   {
     "va": 4680464,
     "size": 349,
-    "name": "fcn.00476b10",
+    "name": "gfx_Plot",
     "extent_history": [
       {
         "old_size": 352,
@@ -30944,7 +30944,7 @@
   {
     "va": 4680816,
     "size": 36,
-    "name": "fcn.00476c70",
+    "name": "gfx_FastPlot",
     "extent_history": [
       {
         "old_size": 36,
@@ -30965,7 +30965,7 @@
   {
     "va": 4680864,
     "size": 82,
-    "name": "fcn.00476ca0",
+    "name": "gfx_FastPlotClipped",
     "extent_history": [
       {
         "old_size": 96,
@@ -31028,7 +31028,7 @@
   {
     "va": 4681616,
     "size": 216,
-    "name": "fcn.00476f90",
+    "name": "gfx_DrawBox",
     "extent_history": [
       {
         "old_size": 216,
@@ -31049,7 +31049,7 @@
   {
     "va": 4681840,
     "size": 43,
-    "name": "fcn.00477070",
+    "name": "gfx_SetClipping",
     "extent_history": [
       {
         "old_size": 43,

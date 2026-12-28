@@ -141,7 +141,7 @@ typedef struct {
 /* hud.c unified forward declarations */
 int gm_SumQueryEntryValues(int);
 int d2_DrawMouseCursor(int, int);
-int d2_BlitSurface(int, int, int, int, char*, int, int, int, int);
+int gfx_CopySurfaceFX(int, int, int, int, char*, int, int, int, int);
 #ifndef REBREW_GOLD
 struct popup_slot {
 	char* p;
@@ -1422,10 +1422,10 @@ typedef struct D2_PROGRESS_SURF {
 	int height;
 } D2_PROGRESS_SURF;
 
-void d2_BlitSurfaceToSurface(int src_x, int src_y, int width, int height, int src, int dst_x, int dst_y, int dst);
-int d2_ClearSurface(char* surface);
-/* removed conflicting: int d2_LockSurface(char* s); */
-/* removed conflicting: void d2_UnlockSurface(void* s); */
+void gfx_CopySurface(int src_x, int src_y, int width, int height, int src, int dst_x, int dst_y, int dst);
+int gfx_Clear(char* surface);
+/* removed conflicting: int gfx_LockSurface(char* s); */
+/* removed conflicting: void gfx_UnlockSurface(void* s); */
 void dd_PresentDrawingBuffer(void);
 #else
 void d2_DestroyElement(int h);
@@ -1464,7 +1464,7 @@ void d2_UpdateProgressOverlay(int phase, int cur, int max)
 		);
 		d2_SetElementValue(d2_ProgressOverlayGaugeId, 0, 0x190, 0);
 		back = *(D2_PROGRESS_SURF**) &d2_GoldUiDrawingSurface;
-		d2_BlitSurfaceToSurface(0, 0, back->width, back->height, (int) d2_ScreenSurface, 0, 0, (int) back);
+		gfx_CopySurface(0, 0, back->width, back->height, (int) d2_ScreenSurface, 0, 0, (int) back);
 		if (d2_ProgressOverlayGaugeId == -1) {
 			d2_ProgressOverlayStepCounter++;
 			return;
@@ -1472,7 +1472,7 @@ void d2_UpdateProgressOverlay(int phase, int cur, int max)
 	}
 	if (phase == 0 || d2_ProgressOverlayStepCounter % 10 == 0) {
 		back = *(D2_PROGRESS_SURF**) &d2_GoldUiDrawingSurface;
-		d2_BlitSurfaceToSurface(0, 0, back->width, back->height, (int) back, 0, 0, (int) d2_ScreenSurface);
+		gfx_CopySurface(0, 0, back->width, back->height, (int) back, 0, 0, (int) d2_ScreenSurface);
 	}
 	if (phase == 0) {
 		d2_SetElementValue(d2_ProgressOverlayGaugeId, 0, 0x190, cur * 200 / max);
@@ -1484,22 +1484,22 @@ void d2_UpdateProgressOverlay(int phase, int cur, int max)
 			d2_ProgressOverlayGaugeId = -1;
 			d2_SuppressOverlay = 0;
 			if (d2_HudThemeResourceId != -1) {
-				d2_ClearSurface((char*) d2_ScreenSurface);
+				gfx_Clear((char*) d2_ScreenSurface);
 				d2_DrawResource(0, 0, d2_HudThemeResourceId, d2_ScreenSurface);
-				d2_LockSurface((char*) d2_ScreenSurface);
+				gfx_LockSurface((char*) d2_ScreenSurface);
 				d2_RefreshTownView(1, 0);
-				d2_UnlockSurface((void*) d2_ScreenSurface);
+				gfx_UnlockSurface((void*) d2_ScreenSurface);
 				back = *(D2_PROGRESS_SURF**) &d2_GoldUiDrawingSurface;
-				d2_BlitSurfaceToSurface(0, 0, back->width, back->height, (int) d2_ScreenSurface, 0, 0, (int) back);
+				gfx_CopySurface(0, 0, back->width, back->height, (int) d2_ScreenSurface, 0, 0, (int) back);
 			}
 			d2_SceneOverlayModalCount = 1;
 		}
 	}
 	if (d2_ProgressOverlayStepCounter % 10 == 0 && d2_ProgressOverlayGaugeId != -1) {
-		if (d2_LockSurface((char*) d2_ScreenSurface)) {
+		if (gfx_LockSurface((char*) d2_ScreenSurface)) {
 			d2_DrawValueGauge(d2_ProgressOverlayGaugeId, d2_ScreenSurface);
 			d2_UpdateMouseCursorOffset();
-			d2_UnlockSurface((void*) d2_ScreenSurface);
+			gfx_UnlockSurface((void*) d2_ScreenSurface);
 			dd_PresentDrawingBuffer();
 		}
 	}
@@ -1570,11 +1570,11 @@ int d2_AllocHudRectSlot(int x, int y, int w, int h, int flag);
 /* removed dup: void d2_CenterWindow(int window, int flag); */
 void m_FreeTracked(void* ptr);
 /* removed dup char* d2_GetResourceData */
-/* removed conflicting: int d2_LockSurface(char* surface); */
-int d2_ClearSurface(char* surface);
+/* removed conflicting: int gfx_LockSurface(char* surface); */
+int gfx_Clear(char* surface);
 int d2_DrawSpriteFromSet(int x, int y, int surface, void* shape, unsigned char frame);
 void* shp_CreateShapeFromSurface(int originX, int originY, int width, int height, char* surface, int mode, int alpha);
-/* removed conflicting: int d2_UnlockSurface(void* surface); */
+/* removed conflicting: int gfx_UnlockSurface(void* surface); */
 char* gfx_CreateSurface(int* desc, int type);
 int d2_CreateElement(short a, short b, int c);
 void d2_SetSlotVisibility(int id, int flag);
@@ -1597,8 +1597,8 @@ void d2_InitHudPanels(int resource_id)
 	}
 
 	shape = d2_GetResourceData(resource_id);
-	if (d2_LockSurface(d2_GoldUiDrawingSurface)) {
-		d2_ClearSurface(d2_GoldUiDrawingSurface);
+	if (gfx_LockSurface(d2_GoldUiDrawingSurface)) {
+		gfx_Clear(d2_GoldUiDrawingSurface);
 		d2_DrawSpriteFromSet(0, 0, (int) d2_GoldUiDrawingSurface, shape, 0);
 		SHP_KEY_COLOR.r = 0;
 		SHP_KEY_COLOR.g = 0;
@@ -1612,8 +1612,8 @@ void d2_InitHudPanels(int resource_id)
 			0,
 			1
 		);
-		d2_ClearSurface(d2_GoldUiDrawingSurface);
-		d2_UnlockSurface(d2_GoldUiDrawingSurface);
+		gfx_Clear(d2_GoldUiDrawingSurface);
+		gfx_UnlockSurface(d2_GoldUiDrawingSurface);
 	}
 
 	for (i = 0; i < 15; i++) {
@@ -1634,7 +1634,7 @@ void d2_InitHudPanels(int resource_id)
 	surface_description[2] = 0x6e;
 
 	d2_GoldHudAuxSurface = gfx_CreateSurface(surface_description, 3);
-	d2_ClearSurface(d2_GoldHudAuxSurface);
+	gfx_Clear(d2_GoldHudAuxSurface);
 
 	d2_EventBarToggleButtonId = d2_CreateElement(0x286, 0x23c, 0x544);
 	*(int*) ((char*) ((int*) d2_GuiElementTable + d2_EventBarToggleButtonId * 187) + 0x4c) = 1;
@@ -1672,11 +1672,11 @@ typedef struct {
 void d2_SetClipRect(int, int, int, int);
 /* removed dup: int d2_CreateWindow(int, int, int, int, int); */
 D2_SURFACE_HUD* gfx_CreateSurface(D2_SURFACE_DESC_HUD*, int);
-/* removed conflicting: int d2_LockSurface(D2_SURFACE_HUD*); */
+/* removed conflicting: int gfx_LockSurface(D2_SURFACE_HUD*); */
 void d2_DrawShapeToArgbSurface(int, int, char*, D2_SURFACE_HUD*);
 int d2_CreateTiledSurface(int, int, int, int, D2_SURFACE_HUD*, int);
-void d2_ReleaseSurface(D2_SURFACE_HUD*);
-void d2_ClearSurface(D2_SURFACE_HUD*);
+void gfx_KillSurface(D2_SURFACE_HUD*);
+void gfx_Clear(D2_SURFACE_HUD*);
 int d2_CreateElement(int, int, int);
 void d2_SetSlotVisibility(int, int);
 
@@ -1740,9 +1740,9 @@ void d2_InitHudPanels(char* name)
 	desc.format = 0x15;
 	surface = gfx_CreateSurface(&desc, 0x20);
 	if (surface != 0) {
-		if (d2_LockSurface(surface) != 0) {
+		if (gfx_LockSurface(surface) != 0) {
 			d2_DrawShapeToArgbSurface(0, 0, themeResourceData + *(int*) (themeResourceData + 0x45), surface);
-			d2_UnlockSurface(surface);
+			gfx_UnlockSurface(surface);
 		}
 		d2_HudRightBarSurface =
 			d2_CreateTiledSurface(surface->width - 0x80, 0, 0x80, surface->height - 0x80, surface, 0);
@@ -1750,7 +1750,7 @@ void d2_InitHudPanels(char* name)
 			d2_CreateTiledSurface(surface->width - 0x100, surface->height - 0x80, 0x100, 0x80, surface, 0);
 		d2_HudTopBarSurface =
 			d2_CreateTiledSurface(d2_HudTopBarXOffsets[main_ResolutionIndex], 0, 0x288, 0x40, surface, 0);
-		d2_ReleaseSurface(surface);
+		gfx_KillSurface(surface);
 	}
 	m_FreeTracked(themeResourceData);
 	memset(hud_PersonMainStore.d2_GroundplanElements, 0xff, sizeof(hud_PersonMainStore.d2_GroundplanElements));
@@ -1764,7 +1764,7 @@ void d2_InitHudPanels(char* name)
 	desc2.height = 0x6e;
 	desc2.format = 0x15;
 	(*(D2_SURFACE_HUD**) &tp_d2_GroundplanSurface) = gfx_CreateSurface(&desc2, 3);
-	d2_ClearSurface((*(D2_SURFACE_HUD**) &tp_d2_GroundplanSurface));
+	gfx_Clear((*(D2_SURFACE_HUD**) &tp_d2_GroundplanSurface));
 	d2_EventBarToggleButtonId = d2_CreateElement(0x286, 0x23c, 0x544);
 	((D2_CONTROL_TL*) d2_GuiElementTable)[d2_EventBarToggleButtonId].value_05c = 1;
 	d2_SetSlotVisibility(d2_EventBarToggleButtonId, 0);
@@ -1995,7 +1995,7 @@ void d2_DestroyHudOverlay(void)
 /* --- d2_DestroyAllHudPanels.c --- */
 /* removed dup: extern int tp_d2_GroundplanSurface; */
 
-/* removed dup: void d2_ReleaseSurface(int h); */
+/* removed dup: void gfx_KillSurface(int h); */
 void d2_CloseWindow(int h);
 
 /* ADDRESS: GOLD 0x00522400 */
@@ -2013,11 +2013,11 @@ void d2_DestroyAllHudPanels(void)
 		}
 	}
 	if (d2_GroundplanMaskSurface != 0) {
-		d2_ReleaseSurface((void*) d2_GroundplanMaskSurface);
+		gfx_KillSurface((void*) d2_GroundplanMaskSurface);
 		d2_GroundplanMaskSurface = 0;
 	}
 	if (tp_d2_GroundplanSurface != 0) {
-		d2_ReleaseSurface((void*) tp_d2_GroundplanSurface);
+		gfx_KillSurface((void*) tp_d2_GroundplanSurface);
 		tp_d2_GroundplanSurface = 0;
 	}
 #if defined(REBREW_GOLD)
@@ -2060,16 +2060,16 @@ void d2_DestroyAllHudPanels(void)
 #if defined(REBREW_GOLD)
 
 /* removed dup: extern char* lpGebaeudePROT; */
-/* removed dup: void d2_ReleaseSurface(int); */
-/* removed conflicting: void d2_LockSurface(int); */
-/* removed conflicting: void d2_UnlockSurface(int); */
-int d2_LoadBmp24Surface(char*);
+/* removed dup: void gfx_KillSurface(int); */
+/* removed conflicting: void gfx_LockSurface(int); */
+/* removed conflicting: void gfx_UnlockSurface(int); */
+int gfx_LoadBMP24(char*);
 int gm_GetBuildingTypeCategory(int);
 /* removed dup OBJECT_INSTANCE* gm_QueryEntities */
 /* removed dup OBJECT_INSTANCE* gm_NextEntityQueryMatch */
-/* removed dup: int d2_CompareRgb(void*, void*); */
-void d2_ReadSurfacePixel(int, int, int, void*);
-int d2_WriteSurfacePixel(int, int, unsigned char, unsigned char, unsigned char, int);
+/* removed dup: int gfx_CompareRGBPixel(void*, void*); */
+void gfx_GetPixel(int, int, int, void*);
+int gfx_Plot(int, int, unsigned char, unsigned char, unsigned char, int);
 int gm_GetWareIconId(void*);
 /* removed dup: int d2_CreateElement(short, short, int); */
 
@@ -2106,7 +2106,7 @@ void d2_LoadBuildingGroundplan(void)
 	building_record = d2_VisitedBuilding ? (unsigned char*) d2_VisitedBuilding : d2_InteriorBuilding;
 	surface_or_category_or_y = *(int*) ((int) &d2_GroundplanMaskSurface);
 	if (surface_or_category_or_y) {
-		d2_ReleaseSurface(surface_or_category_or_y);
+		gfx_KillSurface(surface_or_category_or_y);
 		*(int*) ((int) &d2_GroundplanMaskSurface) = 0;
 	}
 	building_prototype =
@@ -2114,7 +2114,7 @@ void d2_LoadBuildingGroundplan(void)
 	category_or_path_or_palette_cursor = building_prototype;
 	prototype_name = category_or_path_or_palette_cursor + 1;
 	sprintf(bitmap_path, "%sbmp\\groundplans\\riss_%s.bmp", resource_root, prototype_name);
-	surface_or_category_or_y = d2_LoadBmp24Surface(bitmap_path);
+	surface_or_category_or_y = gfx_LoadBMP24(bitmap_path);
 	*(int*) ((int) &d2_GroundplanMaskSurface) = surface_or_category_or_y;
 	if (surface_or_category_or_y) {
 		goto have_surface;
@@ -2132,7 +2132,7 @@ void d2_LoadBuildingGroundplan(void)
 		}
 		else {
 			sprintf(bitmap_path, "%sbmp\\groundplans\\riss_%s.bmp", resource_root, prototype_name);
-			surface_or_category_or_y = d2_LoadBmp24Surface(bitmap_path);
+			surface_or_category_or_y = gfx_LoadBMP24(bitmap_path);
 			*(int*) ((int) &d2_GroundplanMaskSurface) = surface_or_category_or_y;
 			if (surface_or_category_or_y) {
 				goto have_surface;
@@ -2168,7 +2168,7 @@ void d2_LoadBuildingGroundplan(void)
 		}
 		else {
 			sprintf(bitmap_path, "%sbmp\\groundplans\\riss_%s.bmp", resource_root, prototype_name);
-			surface_or_category_or_y = d2_LoadBmp24Surface(bitmap_path);
+			surface_or_category_or_y = gfx_LoadBMP24(bitmap_path);
 			*(int*) ((int) &d2_GroundplanMaskSurface) = surface_or_category_or_y;
 			if (surface_or_category_or_y) {
 				goto have_surface;
@@ -2179,21 +2179,21 @@ void d2_LoadBuildingGroundplan(void)
 have_image:
 	surface_or_category_or_y = *(int*) ((int) &d2_GroundplanMaskSurface);
 	if (!surface_or_category_or_y) {
-		surface_or_category_or_y = d2_LoadBmp24Surface(bitmap_path);
+		surface_or_category_or_y = gfx_LoadBMP24(bitmap_path);
 		*(int*) ((int) &d2_GroundplanMaskSurface) = surface_or_category_or_y;
 		if (!surface_or_category_or_y) {
 			return;
 		}
 	}
 have_surface:
-	d2_LockSurface(surface_or_category_or_y);
-	d2_LockSurface(*(int*) ((int) &d2_GoldHudAuxSurface));
+	gfx_LockSurface(surface_or_category_or_y);
+	gfx_LockSurface(*(int*) ((int) &d2_GoldHudAuxSurface));
 	surface_or_category_or_y = *(int*) ((int) &d2_GroundplanMaskSurface);
 	for (pixel_coordinate = 0; pixel_coordinate < *(int*) (surface_or_category_or_y + 8); pixel_coordinate++) {
 		for (pixel_or_color_index = 0; pixel_or_color_index < *(int*) (surface_or_category_or_y + 4);
 			 pixel_or_color_index++) {
-			d2_ReadSurfacePixel(pixel_or_color_index, pixel_coordinate, surface_or_category_or_y, pixel_rgb);
-			d2_WriteSurfacePixel(
+			gfx_GetPixel(pixel_or_color_index, pixel_coordinate, surface_or_category_or_y, pixel_rgb);
+			gfx_Plot(
 				pixel_or_color_index,
 				pixel_coordinate,
 				pixel_rgb[0],
@@ -2204,18 +2204,18 @@ have_surface:
 			surface_or_category_or_y = *(int*) ((int) &d2_GroundplanMaskSurface);
 		}
 	}
-	d2_UnlockSurface((void*) *(int*) ((int) &d2_GoldHudAuxSurface));
+	gfx_UnlockSurface((void*) *(int*) ((int) &d2_GoldHudAuxSurface));
 	surface_or_category_or_y = *(int*) ((int) &d2_GroundplanMaskSurface);
 	if (surface_or_category_or_y) {
-		d2_ReleaseSurface(surface_or_category_or_y);
+		gfx_KillSurface(surface_or_category_or_y);
 		*(int*) ((int) &d2_GroundplanMaskSurface) = 0;
 	}
 	category_or_path_or_palette_cursor = strrchr(bitmap_path, '.');
 	*category_or_path_or_palette_cursor = 0;
 	strcat(bitmap_path, "_C.bmp");
-	*(int*) ((int) &d2_GroundplanMaskSurface) = d2_LoadBmp24Surface(bitmap_path);
+	*(int*) ((int) &d2_GroundplanMaskSurface) = gfx_LoadBMP24(bitmap_path);
 	groundplan_element_count = 0;
-	d2_LockSurface(*(int*) ((int) &d2_GroundplanMaskSurface));
+	gfx_LockSurface(*(int*) ((int) &d2_GroundplanMaskSurface));
 	mask_surface = *(int*) ((int) &d2_GroundplanMaskSurface);
 	surface_or_category_or_y = 0;
 	if (mask_surface) {
@@ -2224,11 +2224,11 @@ have_surface:
 				break;
 			}
 			for (pixel_coordinate = 0; pixel_coordinate < *(int*) (mask_surface + 4); pixel_coordinate++) {
-				d2_ReadSurfacePixel(pixel_coordinate, surface_or_category_or_y, mask_surface, pixel_rgb);
-				if (d2_CompareRgb(pixel_rgb, white)) {
+				gfx_GetPixel(pixel_coordinate, surface_or_category_or_y, mask_surface, pixel_rgb);
+				if (gfx_CompareRGBPixel(pixel_rgb, white)) {
 					goto next_pixel;
 				}
-				d2_ReadSurfacePixel(
+				gfx_GetPixel(
 					pixel_coordinate + 1,
 					surface_or_category_or_y,
 					*(int*) ((int) &d2_GroundplanMaskSurface),
@@ -2238,7 +2238,7 @@ have_surface:
 				category_or_path_or_palette_cursor = (char*) d2_GroundplanMarkerColors;
 				while ((int) category_or_path_or_palette_cursor <
 					   (int) d2_GroundplanMarkerColors + (int) sizeof(d2_GroundplanMarkerColors)) {
-					if (!d2_CompareRgb(pixel_rgb, category_or_path_or_palette_cursor)) {
+					if (!gfx_CompareRGBPixel(pixel_rgb, category_or_path_or_palette_cursor)) {
 						if (pixel_or_color_index >= 0xf) {
 							goto next_pixel;
 						}
@@ -2304,11 +2304,11 @@ have_surface:
 		}
 	}
 	if (d2_GoldHudAuxSurface) {
-		d2_UnlockSurface((void*) d2_GoldHudAuxSurface);
+		gfx_UnlockSurface((void*) d2_GoldHudAuxSurface);
 		mask_surface = *(int*) ((int) &d2_GroundplanMaskSurface);
 	}
 	if (mask_surface) {
-		d2_UnlockSurface((void*) mask_surface);
+		gfx_UnlockSurface((void*) mask_surface);
 	}
 }
 extern void d2_FlushDirtyRects(void);
@@ -2317,15 +2317,15 @@ extern void d2_ShowInventoryPanel(void);
 #else
 
 /* removed dup: extern char* lpGebaeudePROT; */
-/* removed dup: void d2_ReleaseSurface(int); */
-/* removed conflicting: void d2_LockSurface(int); */
-/* removed conflicting: void d2_UnlockSurface(int); */
-int d2_LoadBmp24Surface(char*);
+/* removed dup: void gfx_KillSurface(int); */
+/* removed conflicting: void gfx_LockSurface(int); */
+/* removed conflicting: void gfx_UnlockSurface(int); */
+int gfx_LoadBMP24(char*);
 int gm_GetBuildingTypeCategory(int);
 /* removed dup OBJECT_INSTANCE* gm_QueryEntities */
 /* removed dup OBJECT_INSTANCE* gm_NextEntityQueryMatch */
-/* removed dup: int d2_CompareRgb(void*, void*); */
-void d2_ReadSurfacePixel(int, int, int, void*);
+/* removed dup: int gfx_CompareRGBPixel(void*, void*); */
+void gfx_GetPixel(int, int, int, void*);
 int gm_GetWareIconId(void*);
 int d2_CreateElement(int, int, int);
 
@@ -2371,12 +2371,12 @@ void d2_LoadBuildingGroundplan(void)
 														  : (unsigned char*) *(int*) ((int) &d2_InteriorBuilding);
 	surface_or_category_or_y = (int) d2_GroundplanMaskSurface;
 	if (surface_or_category_or_y) {
-		d2_ReleaseSurface((void*) surface_or_category_or_y);
+		gfx_KillSurface((void*) surface_or_category_or_y);
 		d2_GroundplanMaskSurface = 0;
 	}
 	surface_or_category_or_y = (int) tp_d2_GroundplanSurface;
 	if (surface_or_category_or_y) {
-		d2_ReleaseSurface((void*) surface_or_category_or_y);
+		gfx_KillSurface((void*) surface_or_category_or_y);
 		tp_d2_GroundplanSurface = 0;
 	}
 	building_prototype =
@@ -2384,7 +2384,7 @@ void d2_LoadBuildingGroundplan(void)
 	category_or_path_or_palette_cursor = building_prototype;
 	prototype_name = category_or_path_or_palette_cursor + 1;
 	sprintf(bitmap_path, "%sbmp\\groundplans\\riss_%s.bmp", resource_root, prototype_name);
-	surface_or_category_or_y = d2_LoadBmp24Surface(bitmap_path);
+	surface_or_category_or_y = gfx_LoadBMP24(bitmap_path);
 	d2_GroundplanMaskSurface = (char*) surface_or_category_or_y;
 	if (surface_or_category_or_y) {
 		goto have_surface;
@@ -2402,7 +2402,7 @@ void d2_LoadBuildingGroundplan(void)
 		}
 		else {
 			sprintf(bitmap_path, "%sbmp\\groundplans\\riss_%s.bmp", resource_root, prototype_name);
-			surface_or_category_or_y = d2_LoadBmp24Surface(bitmap_path);
+			surface_or_category_or_y = gfx_LoadBMP24(bitmap_path);
 			d2_GroundplanMaskSurface = (char*) surface_or_category_or_y;
 			if (surface_or_category_or_y) {
 				goto have_surface;
@@ -2438,7 +2438,7 @@ void d2_LoadBuildingGroundplan(void)
 		}
 		else {
 			sprintf(bitmap_path, "%sbmp\\groundplans\\riss_%s.bmp", resource_root, prototype_name);
-			surface_or_category_or_y = d2_LoadBmp24Surface(bitmap_path);
+			surface_or_category_or_y = gfx_LoadBMP24(bitmap_path);
 			d2_GroundplanMaskSurface = (char*) surface_or_category_or_y;
 			if (surface_or_category_or_y) {
 				goto have_surface;
@@ -2449,26 +2449,26 @@ void d2_LoadBuildingGroundplan(void)
 have_image:
 	surface_or_category_or_y = (int) d2_GroundplanMaskSurface;
 	if (!surface_or_category_or_y) {
-		surface_or_category_or_y = d2_LoadBmp24Surface(bitmap_path);
+		surface_or_category_or_y = gfx_LoadBMP24(bitmap_path);
 		d2_GroundplanMaskSurface = (char*) surface_or_category_or_y;
 		if (!surface_or_category_or_y) {
 			return;
 		}
 	}
 have_surface:
-	d2_LockSurface(surface_or_category_or_y);
-	tp_d2_GroundplanSurface = (char*) d2_LoadBmp24Surface(bitmap_path);
+	gfx_LockSurface(surface_or_category_or_y);
+	tp_d2_GroundplanSurface = (char*) gfx_LoadBMP24(bitmap_path);
 	surface_or_category_or_y = (int) d2_GroundplanMaskSurface;
 	if (surface_or_category_or_y) {
-		d2_ReleaseSurface((void*) surface_or_category_or_y);
+		gfx_KillSurface((void*) surface_or_category_or_y);
 		d2_GroundplanMaskSurface = 0;
 	}
 	category_or_path_or_palette_cursor = strrchr(bitmap_path, '.');
 	*category_or_path_or_palette_cursor = 0;
 	strcat(bitmap_path, "_C.bmp");
-	d2_GroundplanMaskSurface = (char*) d2_LoadBmp24Surface(bitmap_path);
+	d2_GroundplanMaskSurface = (char*) gfx_LoadBMP24(bitmap_path);
 	groundplan_element_count = 0;
-	d2_LockSurface((int) d2_GroundplanMaskSurface);
+	gfx_LockSurface((int) d2_GroundplanMaskSurface);
 	mask_surface = (int) d2_GroundplanMaskSurface;
 	surface_or_category_or_y = 0;
 	if (!mask_surface) {
@@ -2480,21 +2480,16 @@ have_surface:
 				break;
 			}
 			for (pixel_coordinate = 0; pixel_coordinate < *(int*) (mask_surface + 4); pixel_coordinate++) {
-				d2_ReadSurfacePixel(pixel_coordinate, surface_or_category_or_y, mask_surface, pixel_rgb);
-				if (d2_CompareRgb(pixel_rgb, white)) {
+				gfx_GetPixel(pixel_coordinate, surface_or_category_or_y, mask_surface, pixel_rgb);
+				if (gfx_CompareRGBPixel(pixel_rgb, white)) {
 					goto next_pixel;
 				}
-				d2_ReadSurfacePixel(
-					pixel_coordinate + 1,
-					surface_or_category_or_y,
-					(int) d2_GroundplanMaskSurface,
-					pixel_rgb
-				);
+				gfx_GetPixel(pixel_coordinate + 1, surface_or_category_or_y, (int) d2_GroundplanMaskSurface, pixel_rgb);
 				pixel_or_color_index = 0;
 				category_or_path_or_palette_cursor = (char*) d2_GroundplanMarkerColors;
 				while ((int) category_or_path_or_palette_cursor <
 					   (int) d2_GroundplanMarkerColors + (int) sizeof(d2_GroundplanMarkerColors)) {
-					if (!d2_CompareRgb(pixel_rgb, category_or_path_or_palette_cursor)) {
+					if (!gfx_CompareRGBPixel(pixel_rgb, category_or_path_or_palette_cursor)) {
 						if (pixel_or_color_index >= 0xf) {
 							goto next_pixel;
 						}
@@ -2559,7 +2554,7 @@ have_surface:
 			surface_or_category_or_y++;
 		}
 	}
-	d2_UnlockSurface((void*) mask_surface);
+	gfx_UnlockSurface((void*) mask_surface);
 }
 #endif
 
@@ -2594,9 +2589,9 @@ int d2_FindResourceByName(const char* name);
 int d2_DrawSpriteFromSet(int x, int y, int unused, D2_SPRITE_SET* s, int idx);
 #endif
 void* d2_QueueTexturedQuad(int x, int y, int w, int h, int tex, Rect47bf* src);
-/* removed conflicting: int d2_LockSurface(void* s); */
-/* removed dup: void d2_ReadSurfacePixel(...); */
-/* removed conflicting: int d2_UnlockSurface(void* o); */
+/* removed conflicting: int gfx_LockSurface(void* s); */
+/* removed dup: void gfx_GetPixel(...); */
+/* removed conflicting: int gfx_UnlockSurface(void* o); */
 /* removed dup */
 /* removed dup OBJECT_INSTANCE* gm_NextEntityQueryMatch */
 int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short* object, int actor);
@@ -2685,7 +2680,7 @@ void d2_UpdateBuildingGroundplan(unsigned int inputFlags)
 	else {
 		if (tp_d2_GroundplanSurface) {
 #if defined(REBREW_GOLD)
-			d2_BlitSurface(
+			gfx_CopySurfaceFX(
 				0,
 				0,
 				*(int*) (tp_d2_GroundplanSurface + 4),
@@ -2716,18 +2711,18 @@ void d2_UpdateBuildingGroundplan(unsigned int inputFlags)
 			y = (*(short*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x2)) - 0x59;
 			if (d2_GroundplanMaskSurface && x >= 0 && x < *(int*) (d2_GroundplanMaskSurface + 4) && y >= 0 &&
 				y < *(int*) (d2_GroundplanMaskSurface + 8)) {
-				d2_LockSurface(d2_GroundplanMaskSurface);
-				d2_ReadSurfacePixel(x, y, (int) d2_GroundplanMaskSurface, (unsigned char*) key);
+				gfx_LockSurface(d2_GroundplanMaskSurface);
+				gfx_GetPixel(x, y, (int) d2_GroundplanMaskSurface, (unsigned char*) key);
 				idx = 0;
 				q = (char*) d2_GroundplanMarkerColors;
 				do {
-					if (!d2_CompareRgb(key, q)) {
+					if (!gfx_CompareRGBPixel(key, q)) {
 						break;
 					}
 					q += 3;
 					idx++;
 				} while ((int) q < (int) d2_GroundplanMarkerColors + (int) sizeof(d2_GroundplanMarkerColors));
-				d2_UnlockSurface(d2_GroundplanMaskSurface);
+				gfx_UnlockSurface(d2_GroundplanMaskSurface);
 				if (idx < 0xf) {
 					if (d2_VisitedBuilding) {
 						obj_inst = 0;
@@ -3403,10 +3398,10 @@ typedef struct D2_SURFACE_DIM {
 	int height;
 } D2_SURFACE_DIM;
 
-int d2_ClearSurface(char* surface);
-/* removed conflicting: int d2_LockSurface(char* s); */
-/* removed conflicting: void d2_UnlockSurface(void* s); */
-void d2_BlitSurfaceToSurface(int src_x, int src_y, int width, int height, int src, int dst_x, int dst_y, int dst);
+int gfx_Clear(char* surface);
+/* removed conflicting: int gfx_LockSurface(char* s); */
+/* removed conflicting: void gfx_UnlockSurface(void* s); */
+void gfx_CopySurface(int src_x, int src_y, int width, int height, int src, int dst_x, int dst_y, int dst);
 void* d2_StartScreenFade(int x, int y, int w, int h, char* textureName, int duration, int flags);
 /* removed conflicting: int main_RunFrameLoop(void* handler_fn, int flags); */
 
@@ -3417,14 +3412,14 @@ void d2_RestoreHudPanels(void)
 	void* sprite;
 	D2_SURFACE_DIM* dst;
 
-	d2_ClearSurface(*(char**) &d2_ScreenSurface);
+	gfx_Clear(*(char**) &d2_ScreenSurface);
 	d2_DrawResource(0, 0, d2_HudThemeResourceId, d2_ScreenSurface);
-	if (d2_LockSurface(*(char**) &d2_ScreenSurface) != 0) {
+	if (gfx_LockSurface(*(char**) &d2_ScreenSurface) != 0) {
 		d2_RefreshTownView(1, 0);
-		d2_UnlockSurface(*(void**) &d2_ScreenSurface);
+		gfx_UnlockSurface(*(void**) &d2_ScreenSurface);
 	}
 	dst = *(D2_SURFACE_DIM**) &d2_GoldUiDrawingSurface;
-	d2_BlitSurfaceToSurface(0, 0, dst->width, dst->height, *(int*) &d2_ScreenSurface, 0, 0, (int) dst);
+	gfx_CopySurface(0, 0, dst->width, dst->height, *(int*) &d2_ScreenSurface, 0, 0, (int) dst);
 	sprite = d2_StartScreenFade(
 		0,
 		0,
@@ -3437,7 +3432,7 @@ void d2_RestoreHudPanels(void)
 	main_RunFrameLoop(0, 0x1c6);
 	d2_ReleaseOverlaySprite(sprite);
 	d2_CenterWindowAxes(d2_HudTopBarWindowId, 1);
-	d2_BlitSurfaceToSurface(
+	gfx_CopySurface(
 		0,
 		0,
 		d2_ViewportWidth,
@@ -3450,13 +3445,13 @@ void d2_RestoreHudPanels(void)
 }
 #else
 
-/* removed dup: void d2_ClearSurface(int); */
+/* removed dup: void gfx_Clear(int); */
 void d2_PositionWindow(int, int);
 
 /* ADDRESS: GOLDDETL 0x005121e0 */
 void d2_RestoreHudPanels(void)
 {
-	d2_ClearSurface((void*) d2_ScreenSurface);
+	gfx_Clear((void*) d2_ScreenSurface);
 	d2_RefreshTownView(1, 0);
 	d2_UpdateViewportCenter(0x140);
 	d2_PositionWindow(d2_HudTopBarWindowId, 1);
@@ -14420,8 +14415,8 @@ void main_PopFrameLoopsToBase(void)
 #if !defined(REBREW_GOLD)
 extern void d2_RenderAllElements(int);
 #else
-/* removed conflicting: extern int d2_LockSurface(char*); */
-/* removed conflicting: extern int d2_UnlockSurface(void*); */
+/* removed conflicting: extern int gfx_LockSurface(char*); */
+/* removed conflicting: extern int gfx_UnlockSurface(void*); */
 #endif
 
 /* ADDRESS: GOLD 0x005309d0 */
@@ -14699,14 +14694,14 @@ int main_RunFrameLoop(int handler_fn, unsigned int flags)
 		d2_UpdateSceneTooltip();
 	}
 #if defined(REBREW_GOLD)
-	if (d2_SceneOverlayModalCount == 0 && (flags & 0x80) && d2_LockSurface((char*) d2_ScreenSurface) != 0) {
+	if (d2_SceneOverlayModalCount == 0 && (flags & 0x80) && gfx_LockSurface((char*) d2_ScreenSurface) != 0) {
 		if (d2_HudThemeResourceId != -1 && (flags & 0x100) && main_RenderHudLayerFlag != 0) {
 			d2_RefreshTownView(2, flags);
 		}
 		if (main_RenderElementsEnabled != 0) {
 			d2_RenderAllElements();
 		}
-		d2_UnlockSurface((void*) d2_ScreenSurface);
+		gfx_UnlockSurface((void*) d2_ScreenSurface);
 		d2_DrawAllSprites();
 	}
 	else if (d2_InsideBuildingActive.active != 0) {
@@ -14719,7 +14714,7 @@ int main_RunFrameLoop(int handler_fn, unsigned int flags)
 	}
 	d2_UpdateViewportCenter(flags);
 	if (d2_SceneOverlayModalCount == 0 && (flags & 0x80)) {
-		if (d2_LockSurface((char*) d2_ScreenSurface) != 0) {
+		if (gfx_LockSurface((char*) d2_ScreenSurface) != 0) {
 			if (cut_StartTick != 0) {
 				d2_DrawElapsedTimer();
 			}
@@ -14747,7 +14742,7 @@ int main_RunFrameLoop(int handler_fn, unsigned int flags)
 			}
 			d2_DrawStatusBannerText();
 			d2_UpdateMouseCursorOffset();
-			d2_UnlockSurface((void*) d2_ScreenSurface);
+			gfx_UnlockSurface((void*) d2_ScreenSurface);
 		}
 		dd_PresentDrawingBuffer();
 	}

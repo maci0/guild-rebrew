@@ -174,8 +174,8 @@ void d2_SetElementFont(int, int);
 #if defined(REBREW_GOLD)
 extern int d2_CityMapPreviewSurface;
 int* d2_CloneSurface(int* surface);
-void d2_ReleaseSurface(int* surface);
-void d2_BlitSurfaceToSurface(int src_x, int src_y, int width, int height, int* src, int dst_x, int dst_y, int* dst);
+void gfx_KillSurface(int* surface);
+void gfx_CopySurface(int src_x, int src_y, int width, int height, int* src, int dst_x, int dst_y, int* dst);
 void d2_DestroyControlPanel(void* dialog);
 #endif
 int d2_CreateRadioGroup(int n, ...);
@@ -1486,7 +1486,7 @@ void d2_RunTradeRouteEditor(char* obj)
 
 		backup = d2_RouteMapBackup;
 		if (backup != 0) {
-			d2_BlitSurfaceToSurface(
+			gfx_CopySurface(
 				0,
 				0,
 				((int*) d2_CityMapPreviewSurface)[1],
@@ -1496,7 +1496,7 @@ void d2_RunTradeRouteEditor(char* obj)
 				0,
 				(void*) d2_CityMapPreviewSurface
 			);
-			d2_ReleaseSurface(d2_RouteMapBackup);
+			gfx_KillSurface(d2_RouteMapBackup);
 			d2_RouteMapBackup = 0;
 		}
 	}

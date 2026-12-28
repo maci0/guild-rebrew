@@ -116,7 +116,7 @@
         "ret = 0"
       ],
       "calls": [
-        "d2_ClearSurface",
+        "gfx_Clear",
         "d2_SetBackdropResource"
       ],
       "doc": "The player count dialog was cancelled.",
@@ -144,7 +144,7 @@
         "ret = 0"
       ],
       "calls": [
-        "d2_ClearSurface",
+        "gfx_Clear",
         "d2_SetBackdropResource"
       ],
       "doc": "The city choice was cancelled.",
