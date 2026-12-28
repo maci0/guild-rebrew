@@ -262,7 +262,7 @@ its translation unit ([prefixes](naming_conventions.md#module-prefix-system)).
 | `txt_` | `Units/text/` | inferred: text-bank loading, parsing, lookup, and release |
 | `tb_` | `Units/timebase/timebase.c` | base symbols corroborated by Gold timer code and callback slots |
 | `dd_` | `Units/dd_vesa/` | attested display driver unit |
-| `d2_`, `gfx_`, `shp_` | `Units/d2.v1/` | attested 2D unit; `shp_` inferred |
+| `d2_`, `gfx_`, `shp_` | `Units/d2.v1/` | attested Gold 2D unit and base `shp_` assembly labels |
 | `d3_`, `d3snd_`, `d3sm_`, `d3e_`, `d3d_` | `Units/d3/` | attested D3 engine; `d3sm_`, `d3e_` inferred; voice selection of the game part (`d3snd_`) is in `DieGildeAddOn/game/` |
 | `d3q_` | `Units/d3/d3_quad.c` | base symbols and matching Gold call graph and order |
 | `d3s_`, `d3sndw_` | `Units/d3/` | inferred from the shadow cache in `d3_shadow_textures.h` and water sound slots in `d3_object.h` |

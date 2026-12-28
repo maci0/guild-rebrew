@@ -26,9 +26,26 @@ Scanned non-library inventories (`db/`) of `Europa1400Gold_TL.exe`, `Europa1400G
 - Native: EBP frame + two row loops (`0x478f02` opaque, `0x478f4c` zero-keyed) reading 8.8 integer via `ch`/`bh`, `shl eax, 1` (`d1 e0`), `cmp ax, 0` (`66 3d 00 00`; C gives `test`), `mul dword ptr [ebp+8]`.
 - Reconstruction: C frame/setup + one `__asm` per branch. `SIZE_MISMATCH` 26/236 -> `EXACT` 236/236. `NOASM`: plain C.
 
-## Gold RLE blitters
+## Gold DirectDraw RLE blitters
 
-`Europa1400Gold.exe`-only; all five share `d2_BlitRleSprite`'s frame (7 manual pushes, `ebp` register, single `__asm` body). Added Gold globals: `d2_ClipBottom` (`0x5fed60`), `d2_RleSpriteDataOffset` (`0x5feee0`), `d2_RleClipCurX`/`Y`/`StartX` (`0xf8a108-0xf8a110`), `d2_RleSpriteRowSkip` (`0xf8a114`), `d2_RleSpriteRows` (`0xf8a118`), `d2_DarkenRectWidth` (`0xf8a634`), `shp_FillColor32` (`0xf8a638`), `shp_HalfPixelMask32` (`0xf8a640`), `shp_PaletteLookup16` (`0xf8a644`), `shp_ColorRemapTable16` (`0x6f0460`). `NOASM` keeps prior compiling C.
+Both Gold DirectDraw clients retain these assembly blocks. The five routines use `d2_BlitRleSprite`'s frame with seven manual saves, `ebp` as a working register and one `__asm` block. Added Gold globals include `d2_ClipBottom` (`0x5fed60`), `d2_RleSpriteDataOffset` (`0x5feee0`), `d2_RleClipCurX`/`Y`/`StartX` (`0xf8a108-0xf8a110`), `d2_RleSpriteRowSkip` (`0xf8a114`), `d2_RleSpriteRows` (`0xf8a118`), `d2_DarkenRectWidth` (`0xf8a634`), `shp_FillColor32` (`0xf8a638`), `shp_HalfPixelMask32` (`0xf8a640`), `shp_PaletteLookup16` (`0xf8a644`) and `shp_ColorRemapTable16` (`0x6f0460`). `NOASM` keeps prior compiling C.
+
+The German base v1.01 `gilde.dbg` names these routines in `Units/d2/shapes/`.
+The verified base entries are `0x180` below the catalog code labels.
+The run lengths count consecutive matching instructions with branch targets
+and absolute image addresses masked. Each run was checked against both Gold
+DirectDraw reference images.
+
+| Base assembly file | Base symbol | Validated base entry | Gold function | Longest run |
+| --- | --- | --- | --- | ---: |
+| `shapes_bit8.asm` | `shp_ShowShapeBit8` | `0x005F26B4` | `d2_BlitRleShape8` | 70 |
+| `shapes_bit16_clipped.asm` | `shp_ShowShapeBit16Clipped` | `0x005F27A0` | `d2_BlitRleShape16Clipped` | 292 |
+| `shapes_bit8onbit16.asm` | `shp_ShowShapeBit8OnBit16` | `0x005F2B64` | `d2_BlitRleShapePal16` | 180 |
+| `shapes_bit16.asm` | `shp_ShowShapeBit16` | `0x005F2D90` | `d2_BlitRleSprite` | 199 |
+| `shadebox.asm` | `shp_ShadeBoxAsm` | `0x005F307C` | `d2_DarkenRect16` | 35 |
+
+Gold T&L `d2_BlitRleSprite` retains a 107-instruction run from the base 16-bit
+routine. Its three short shape entry points have separate implementations.
 
 | Function | Gold VA | Native evidence | Before | After |
 |---|---|---|---|---|

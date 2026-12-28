@@ -38,6 +38,7 @@ Prefix witnesses in the current source tree:
 | `d3q_` | German base v1.01 `gilde.dbg` names all eleven routines in `Units/d3/d3_quad.c`. Gold retains their order and call relationships. |
 | `pf_` | Base `Units/pathfind/pathfind.c` names `pf_FindPath`, `pf_DoFindPath`, `pf_EvalFlds` and `pf_InvertPath`. Gold retains their call relationships and adds a separate forward search. |
 | `tb_` | Base `Units/timebase/timebase.c` names all seven timer routines. Gold retains their order and the 32-slot callback table. |
+| `shp_` | Base `Units/d2/shapes/` assembly records name `shp_ShowShapeBit16`, `shp_ShowShapeBit8` and related blitters. The [assembly audit](handwritten-asm.md#gold-directdraw-rle-blitters) records each historical label alongside its Gold function. |
 
 ## Function naming
 
