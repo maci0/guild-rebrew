@@ -4,7 +4,7 @@ Generated from [`data/characters/ch-footstep-sound.json`](../../data/characters/
 
 [Atlas](../../README.md) / [characters](README.md) / [All systems of the game](../app/game-systems.md) / [Characters overview](characters-overview.md) / [Character action dispatch](ch-action-queue.md) / [Walk on path action (kind 45)](ch-walk-on-path.md)
 
-ch_PlayFootstepSound plays one surface sample when the walk animation enters frame 4, 12, 18 or 24. Byte +0x100 of the walk entry latches the frame so that a frame sounds once, and ch_FootstepVoicesThisFrame limits the game to three footstep voices per ch_Update pass.
+ch_WalkOnPathSound plays one surface sample when the walk animation enters frame 4, 12, 18 or 24. Byte +0x100 of the walk entry latches the frame so that a frame sounds once, and ch_FootstepVoicesThisFrame limits the game to three footstep voices per ch_Update pass.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ch-footstep-sound)
 
@@ -44,19 +44,19 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | any state | new-pass |  | same state | A new character update pass starts, so the limit of three footstep voices per pass is reset. The latch byte +0x100 is not touched. | `voices = 0`<br>`sample = 0` |  | `ch_Update:14` |
-| 1 | Waiting for a footfall frame | walk-step | `gated \|\| frame == last` | Waiting for a footfall frame | The sound is suppressed, or the animation is still on the frame that already sounded. | `sample = 0` |  | `ch_PlayFootstepSound:9` |
-| 2 | Footfall frame latched | walk-step | `gated \|\| frame == last` | Footfall frame latched | The sound is suppressed, or the animation is still on the frame that already sounded. | `sample = 0` |  | `ch_PlayFootstepSound:22` |
-| 3 | Footfall frame latched | walk-step | `frame != 4 && frame != 12 && frame != 18 && frame != 24` | Waiting for a footfall frame | The latch keeps the old frame. | `sample = 0` |  | `ch_PlayFootstepSound:25` |
-| 4 | Waiting for a footfall frame | walk-step | `frame != 4 && frame != 12 && frame != 18 && frame != 24` | Waiting for a footfall frame | The walk animation is between footfalls, so no sound plays. | `sample = 0` |  | `ch_PlayFootstepSound:25` |
-| 5 | any state | walk-step | `audible && voices < 3 && !has_floor` | Footfall frame latched | A foot touches down where no floor surface is known, so the default step sample plays. | `sample = 1`<br>`voices++`<br>`last = frame` | `sb_GetHandle` `d3snd_PlayOnce` | `ch_PlayFootstepSound:51` |
-| 6 | any state | walk-step | `audible && voices < 3` | Footfall frame latched | A foot touches down and the sample is chosen by the floor surface under the character. | `sample = (surface == 6 \|\| surface == 11 \|\| surface == 8) ? 3 : surface == 3 ? 4 : surface == 4 ? 5 : surface == 10 ? 6 : 2`<br>`voices++`<br>`last = frame` | `sb_GetHandle` `d3snd_PlayOnce` | `ch_PlayFootstepSound:28` |
-| 7 | any state | walk-step |  | Footfall frame latched | Inaudible or the voice limit is reached. The frame is latched without a sound. | `sample = 0`<br>`last = frame` |  | `ch_PlayFootstepSound:58` |
+| 1 | Waiting for a footfall frame | walk-step | `gated \|\| frame == last` | Waiting for a footfall frame | The sound is suppressed, or the animation is still on the frame that already sounded. | `sample = 0` |  | `ch_WalkOnPathSound:9` |
+| 2 | Footfall frame latched | walk-step | `gated \|\| frame == last` | Footfall frame latched | The sound is suppressed, or the animation is still on the frame that already sounded. | `sample = 0` |  | `ch_WalkOnPathSound:22` |
+| 3 | Footfall frame latched | walk-step | `frame != 4 && frame != 12 && frame != 18 && frame != 24` | Waiting for a footfall frame | The latch keeps the old frame. | `sample = 0` |  | `ch_WalkOnPathSound:25` |
+| 4 | Waiting for a footfall frame | walk-step | `frame != 4 && frame != 12 && frame != 18 && frame != 24` | Waiting for a footfall frame | The walk animation is between footfalls, so no sound plays. | `sample = 0` |  | `ch_WalkOnPathSound:25` |
+| 5 | any state | walk-step | `audible && voices < 3 && !has_floor` | Footfall frame latched | A foot touches down where no floor surface is known, so the default step sample plays. | `sample = 1`<br>`voices++`<br>`last = frame` | `sb_GetHandle` `d3snd_PlayOnce` | `ch_WalkOnPathSound:51` |
+| 6 | any state | walk-step | `audible && voices < 3` | Footfall frame latched | A foot touches down and the sample is chosen by the floor surface under the character. | `sample = (surface == 6 \|\| surface == 11 \|\| surface == 8) ? 3 : surface == 3 ? 4 : surface == 4 ? 5 : surface == 10 ? 6 : 2`<br>`voices++`<br>`last = frame` | `sb_GetHandle` `d3snd_PlayOnce` | `ch_WalkOnPathSound:28` |
+| 7 | any state | walk-step |  | Footfall frame latched | Inaudible or the voice limit is reached. The frame is latched without a sound. | `sample = 0`<br>`last = frame` |  | `ch_WalkOnPathSound:58` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `walk-step` | ch_PlayFootstepSound() | A walking character's frame update asks whether a footstep sound is due. |
+| `walk-step` | ch_WalkOnPathSound() | A walking character's frame update asks whether a footstep sound is due. |
 | `new-pass` | ch_Update starts | Resets the voice counter. |
 
 ## Variables
@@ -68,7 +68,7 @@ stateDiagram-v2
 | `gated` | input | bool | 0 |  | No animation, no footstep sample bank, character not in the active scene or not in the rendered scene. |
 | `audible` | input | bool | 1 |  | Character field +4 has mask 1 set and its scene has a context index other than 0. |
 | `has_floor` | input | bool | 1 |  | Scene has a floor object (+0xac): surface samples are used. |
-| `surface` | input | int | 0 |  | Cell type from ch_AdjustHeightToGround. |
+| `surface` | input | int | 0 |  | Cell type from ch_SetCharacterHeight. |
 | `voices` | internal | int | 0 | 0..3 | ch_FootstepVoicesThisFrame. |
 | `sample` | output | int | 0 | 0 = none, 1 = normal_s, 2 = Normal_s, 3 = Stein_s, 4 = Erde_s, 5 = Wiese_s, 6 = Pfuetze_s | Sample started in this call. |
 
@@ -76,11 +76,11 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ch_PlayFootstepSound` | C source | EXACT | GOLDTL `0x004098e0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
-| `ch_Update` | C source | EXACT | GOLDTL `0x00405e20` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_WalkOnPathSound` | C source | EXACT | GOLDTL `0x004098e0` | [`character.c`](../../../../src/Develop/Units/character/character.c) |
+| `ch_Update` | C source | EXACT | GOLDTL `0x00405e20` | [`character.c`](../../../../src/Develop/Units/character/character.c) |
 
 ## Notes
 
-- The voice counter only grows when sb_GetHandle returned a voice (ch_PlayFootstepSound:53).
+- The voice counter only grows when sb_GetHandle returned a voice (ch_WalkOnPathSound:53).
 - The sound plays at volume 0x28 with range 500.0.
-- ch_WalkOnPath58 contains an inlined copy of this logic (0x0040ae09 onward).
+- ch_WalkOnPathRC contains an inlined copy of this logic (0x0040ae09 onward).

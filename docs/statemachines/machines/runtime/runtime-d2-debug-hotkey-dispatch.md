@@ -89,8 +89,8 @@ stateDiagram-v2
 | 21 | Switch on the scancode | automatic | `scancode == 0x1f && mode_flag4` | Waiting for a key | S sends system message 0x11 to the server. It only works when mask 4 of gm_ClientModeFlags is set. | `action = 14` | `cm_RequestSysMessage` | `0x00536529` |
 | 22 | Switch on the scancode | automatic | `scancode == 0x1f` | Waiting for a key | S does nothing when mask 4 of gm_ClientModeFlags is clear. | `action = 0` |  | `0x00536530` |
 | 23 | Switch on the scancode | automatic |  | Waiting for a key | Any other key has no debug action. |  |  | `0x0053655f` |
-| 24 | Sit toggle | automatic |  | Waiting for a key | The public office byte +0x166 of the local player's slot is flipped and a selected person has been told to sit down or stand up. |  | `ch_CancelActionQueue` `ch_QueueStandUpAnimation` `CreateAnimationEvent` `ch_QueuePlayAnimation` | `0x00536498` |
-| 25 | Waiting for the spawned character | command-done |  | Waiting for a key | The new character exists. If it has a 3D model it is flagged as seated, gets a beer mug ("ub_BIERKRUG") in its hand, sits down ("sitzend/hinsetzen") and plays the seated writing animation ("sitzend/sitz_schreiben"). |  | `cm_GetCommandResult` `ch_SetBodyAttachment` `CreateAnimationEvent` `ch_QueuePlayAnimation` | `0x0053626f` |
+| 24 | Sit toggle | automatic |  | Waiting for a key | The public office byte +0x166 of the local player's slot is flipped and a selected person has been told to sit down or stand up. |  | `ch_Abort` `ch_GetUp` `ch_SitDown` `ch_PlayAnimation` | `0x00536498` |
+| 25 | Waiting for the spawned character | command-done |  | Waiting for a key | The new character exists. If it has a 3D model it is flagged as seated, gets a beer mug ("ub_BIERKRUG") in its hand, sits down ("sitzend/hinsetzen") and plays the seated writing animation ("sitzend/sitz_schreiben"). |  | `cm_GetCommandResult` `ch_AttachObject` `ch_SitDown` `ch_PlayAnimation` | `0x0053626f` |
 
 ## Events
 

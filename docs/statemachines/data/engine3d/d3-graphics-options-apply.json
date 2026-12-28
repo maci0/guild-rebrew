@@ -210,7 +210,7 @@
       "to": "characters",
       "event": "step",
       "calls": [
-        "ch_SetLowPolyMode"
+        "ch_SetCharacterDetail"
       ],
       "doc": "All 768 character slots that live in the world scene get the mirror flag, then the low poly mode is set from the character detail option.",
       "src": "d3_ApplyGraphicsOptions:55"

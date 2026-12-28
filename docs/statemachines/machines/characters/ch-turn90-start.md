@@ -71,10 +71,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ch_StartTurn90Animation` | native disassembly | EXACT | GOLDTL `0x004092d0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_StartTurn90Animation` | native disassembly | EXACT | GOLDTL `0x004092d0` | [`character.c`](../../../../src/Develop/Units/character/character.c) |
 
 ## Notes
 
 - Native evidence: GOLDTL 0x004092d0, 485 bytes, full disassembly read. The thresholds are the doubles 0.2 at 0x006628f0 and -0.2 at 0x006628e8, read from the image.
 - With a clip the second key's time is the last clip frame's time minus 30 and its rotation is the angle minus the rotation stored in that frame; without a clip the key time is 8 and the rotation is the angle.
-- The function exists as a separate symbol only in GOLDTL. ch_ExecuteTurn90 (action kind 7) is outside this slice's candidate list.
+- The function exists as a separate symbol only in GOLDTL. ch_Drehen (action kind 7) is outside this slice's candidate list.

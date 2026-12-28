@@ -88,8 +88,8 @@
         "anim = 1"
       ],
       "calls": [
-        "ch_CancelActionQueue",
-        "ch_QueueStandUpAnimation"
+        "ch_Abort",
+        "ch_GetUp"
       ],
       "doc": "The marker is set and the seated person stands up.",
       "src": "0x005364d7"
@@ -104,9 +104,9 @@
         "anim = 2"
       ],
       "calls": [
-        "ch_CancelActionQueue",
-        "CreateAnimationEvent",
-        "ch_QueuePlayAnimation"
+        "ch_Abort",
+        "ch_SitDown",
+        "ch_PlayAnimation"
       ],
       "doc": "The marker is set and the standing person sits down and starts the seated writing loop.",
       "src": "0x005364d7"
@@ -132,8 +132,8 @@
         "anim = 1"
       ],
       "calls": [
-        "ch_CancelActionQueue",
-        "ch_QueueStandUpAnimation"
+        "ch_Abort",
+        "ch_GetUp"
       ],
       "doc": "The marker is cleared and the seated person stands up.",
       "src": "0x005364d7"
@@ -148,9 +148,9 @@
         "anim = 2"
       ],
       "calls": [
-        "ch_CancelActionQueue",
-        "CreateAnimationEvent",
-        "ch_QueuePlayAnimation"
+        "ch_Abort",
+        "ch_SitDown",
+        "ch_PlayAnimation"
       ],
       "doc": "The marker is cleared and the standing person sits down.",
       "src": "0x005364d7"

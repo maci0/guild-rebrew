@@ -65,19 +65,19 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Waiting | play | `over` | Action finished | The duel is already over, so nothing happens. |  |  | `cut_RunDuelTurn:9` |
 | 1 | Waiting | play |  | What did he choose? | The duellist acts. |  | `gm_FindPlayerById` | `cut_RunDuelTurn:13` |
-| 2 | What did he choose? | automatic | `choice == 4` | Aiming | He wants to end it. |  | `ch_CreateQueuedAction` | `cut_RunDuelTurn:22` |
-| 3 | What did he choose? | automatic | `choice == 3 && success` | Dodging | He avoids the next bullet. | `dodged = 1` | `gm_GetEntitySkill` | `cut_RunDuelTurn:38` |
-| 4 | What did he choose? | automatic | `choice == 3` | Dodging | He moves clumsily and gains nothing. |  |  | `cut_RunDuelTurn:45` |
-| 5 | What did he choose? | automatic | `choice == 2 && success` | Taunting | The insult hits home and the opponent trembles with rage. | `taunted = 1` | `gm_GetEntitySkill` | `cut_RunDuelTurn:75` |
-| 6 | What did he choose? | automatic | `choice == 2` | Taunting | The opponent only laughs. |  |  | `cut_RunDuelTurn:82` |
-| 7 | What did he choose? | automatic |  | Pause | He made no choice and stands still. |  |  | `cut_RunDuelTurn:93` |
+| 2 | What did he choose? | automatic | `choice == 4` | Aiming | He wants to end it. |  | `ch_ActionCallback` | `cut_RunDuelTurn:21` |
+| 3 | What did he choose? | automatic | `choice == 3 && success` | Dodging | He avoids the next bullet. | `dodged = 1` | `gm_GetEntitySkill` | `cut_RunDuelTurn:37` |
+| 4 | What did he choose? | automatic | `choice == 3` | Dodging | He moves clumsily and gains nothing. |  |  | `cut_RunDuelTurn:44` |
+| 5 | What did he choose? | automatic | `choice == 2 && success` | Taunting | The insult hits home and the opponent trembles with rage. | `taunted = 1` | `gm_GetEntitySkill` | `cut_RunDuelTurn:74` |
+| 6 | What did he choose? | automatic | `choice == 2` | Taunting | The opponent only laughs. |  |  | `cut_RunDuelTurn:81` |
+| 7 | What did he choose? | automatic |  | Pause | He made no choice and stands still. |  |  | `cut_RunDuelTurn:92` |
 | 8 | Aiming | shot |  | Hit or miss | He pulls the trigger. |  | `cut_ResolveDuelShot` | `cut_ResolveDuelShot:22` |
 | 9 | Hit or miss | automatic | `downs` | Pause | The opponent was already below a fifth of his health, so he sinks to the ground and the duel is decided, after a hit or a miss alike. A hit is only added to the doctor's counter; its damage is not taken from his health. | `damage = success ? (opp_dodges ? 5 + roll / 2 : 15 + roll) : 0`<br>`finished = 1` | `gm_CheckDuelKnockout` | `cut_ResolveDuelShot:84` |
 | 10 | Hit or miss | automatic | `success` | Pause | The opponent is wounded and staggers. | `damage = opp_dodges ? 5 + roll / 2 : 15 + roll` | `gm_ApplyEntityHealthDelta` | `cut_ResolveDuelShot:71` |
-| 11 | Hit or miss | automatic |  | Pause | The bullet misses. |  | `ch_QueuePlayAnimation` | `cut_ResolveDuelShot:76` |
-| 12 | Taunting | end |  | Pause | The words have been said. |  |  | `cut_RunDuelTurn:93` |
-| 13 | Dodging | end |  | Pause | He stands still again. |  |  | `cut_RunDuelTurn:93` |
-| 14 | Pause | end |  | Action finished | Four ticks later the next action may begin. |  |  | `cut_RunDuelTurn:93` |
+| 11 | Hit or miss | automatic |  | Pause | The bullet misses. |  | `ch_PlayAnimation` | `cut_ResolveDuelShot:76` |
+| 12 | Taunting | end |  | Pause | The words have been said. |  |  | `cut_RunDuelTurn:92` |
+| 13 | Dodging | end |  | Pause | He stands still again. |  |  | `cut_RunDuelTurn:92` |
+| 14 | Pause | end |  | Action finished | Four ticks later the next action may begin. |  |  | `cut_RunDuelTurn:92` |
 
 ## Events
 

@@ -802,7 +802,7 @@
     "reason": "Recomputes a supermap: bounds from all scene objects (and the terrain when given), cell entries reset, heights from the terrain or cleared, every mesh rasterised into it, matching cells relabelled and the border cells set to type 0x0d."
   },
   {
-    "functions": ["d3sm_GetObjectSuperMap", "d3sm_GetSceneSuperMap"],
+    "functions": ["ch_GetSupermap", "ch_GetSupermapForUniverse"],
     "verdict": "machine",
     "machine": "d3sm-scene-supermap",
     "reason": "Returns the path supermap at scene+0xb0, building it on first use and loading the scene universe temporarily when needed."
@@ -1110,7 +1110,7 @@
     "reason": "Allocates a 0x14 byte ch_map record and stores the map value at +0x10."
   },
   {
-    "functions": ["ch_AllocateCharacterSlot"],
+    "functions": ["ch_CreateByHandle"],
     "verdict": "machine",
     "machine": "ch-character-slot-lifecycle",
     "reason": "Allocates a zeroed 0x244 byte character and installs it in ch_CharacterSlots at the given index unless that slot is taken; the record's first word is its index."

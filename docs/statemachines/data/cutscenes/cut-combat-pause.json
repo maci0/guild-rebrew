@@ -66,7 +66,7 @@
       "event": "space",
       "guard": "network == 0",
       "calls": [
-        "ch_SetAnimationPaused",
+        "ch_PauseCharacter",
         "d2_ShowStatusBanner"
       ],
       "src": "cut_RunTacticalCombat:26",
@@ -78,7 +78,7 @@
       "event": "space",
       "guard": "network == 0",
       "calls": [
-        "ch_SetAnimationPaused",
+        "ch_PauseCharacter",
         "d2_ShowStatusBanner"
       ],
       "src": "cut_RunTacticalCombat:26",

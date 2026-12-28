@@ -89,7 +89,7 @@ void d2_CenterForm(int, int);
 void d2_SetFormVisibility(int, int);
 void cut_RunTurnRound(unsigned char*, int);
 #if defined(REBREW_GOLD)
-char* ch_CreateQueuedAction(char*, void*, int, int, int);
+char* ch_ActionCallback(char*, void*, int, int, int);
 int cm_AppendCommandSyncField(unsigned char, unsigned char, short, void*);
 #endif
 void cm_StepCommandQueue(void);
@@ -228,7 +228,7 @@ void* cut_CreateCharacterIfActive(char*, float*);
 #if !defined(REBREW_GOLDDETL)
 int cut_rnd(int);
 #endif
-void ch_SetToDummy(char*, char*);
+void ch_MoveToDummy(char*, char*);
 
 /* ADDRESS: GOLDTL 0x004da2b0 */
 char* cut_SpawnCutsceneSpectator(unsigned short* entity, char* prefix, int idx)
@@ -273,7 +273,7 @@ char* cut_SpawnCutsceneSpectator(unsigned short* entity, char* prefix, int idx)
 #endif
 	cutscene_Workspace.cut_CutsceneSpectators[idx] = o;
 	if (o != 0) {
-		ch_SetToDummy(o, w);
+		ch_MoveToDummy(o, w);
 		sprintf(name, "sp_%i", *(int*) (entity + 2));
 		strcpy(*(char**) (o + 0x34), name);
 		strcpy(o + 8, name);
@@ -1231,7 +1231,7 @@ void cut_RunOfficeSessions(char* event)
 #undef d2_UpdateVoteTallyIcons
 #undef d2_AddCouncilSeatMarker
 #else
-char* ch_CreateQueuedAction(char*, void*, int, int, int);
+char* ch_ActionCallback(char*, void*, int, int, int);
 int cm_AppendCommandSyncField(unsigned char, unsigned char, short, void*);
 char* cut_FindCutsceneById(int);
 #endif
@@ -3103,8 +3103,8 @@ int cut_TriggerUnitCollapse(char* e)
 	if (gm_GetEntityHealthRatio(e) < 0.1) {
 		((void (*)(char*, int, float, float, float, float))
 			 d3t_PartCreateBlut)(*(char**) (*(char**) (e + 0x184) + 0x34), 0x40, 0.25f, 0.1f, 0.14f, 55.0f);
-		ch_CancelActionQueue(*(char**) (e + 0x184));
-		o = ch_CreateQueuedAction(*(char**) (e + 0x184), d3_SpawnBlutlacheEffect, 0x12, 0x36, 1);
+		ch_Abort(*(char**) (e + 0x184));
+		o = ch_ActionCallback(*(char**) (e + 0x184), d3_SpawnBlutlacheEffect, 0x12, 0x36, 1);
 		*(blk19*) (o + 0xf0) = *(blk19*) "bewegung/zu_boden_sinken";
 		(*(D3_OBJECT_VIEW_TL**) (*(char**) (e + 0x184) + 0x34))->scene_kind = 0;
 		cut_DuelFinishedFlag = 1;
@@ -3139,8 +3139,8 @@ int gm_CheckDuelKnockout(char* e)
 	if (gm_GetEntityHealthRatio(e) < 0.2) {
 		((void (*)(char*, int, float, float, float, float))
 			 d3t_PartCreateBlut)(*(char**) (*(char**) (e + 0x184) + 0x34), 0x40, 0.25f, 0.1f, 0.14f, 55.0f);
-		ch_CancelActionQueue(*(char**) (e + 0x184));
-		o = ch_CreateQueuedAction(*(char**) (e + 0x184), d3_SpawnBlutlacheEffect, 0x12, 0x36, 1);
+		ch_Abort(*(char**) (e + 0x184));
+		o = ch_ActionCallback(*(char**) (e + 0x184), d3_SpawnBlutlacheEffect, 0x12, 0x36, 1);
 		*(blk19*) (o + 0xf0) = *(blk19*) "bewegung/zu_boden_sinken";
 		(*(COMBAT_OBJECT_VIEW**) (*(char**) (e + 0x184) + 0x34))->scene_kind = 0;
 		cut_DuelFinishedFlag = 1;
@@ -3183,7 +3183,7 @@ int gm_NextCyclicShuffledIndex(int a)
 int cut_rnd(int);
 void sb_PlayByName(char*, char*, int, int, int, int, int);
 
-int ch_QueuePlayAnimation(char*, char*, int);
+int ch_PlayAnimation(char*, char*, int);
 int d3snd_PlaySoundEffect(int, int, char*, int);
 void d3_ScheduleActionTimer(char*, int, int);
 
@@ -3248,7 +3248,7 @@ void cut_ResolveDuelShot(char* task)
 			((void (*)(char*, int, float, float, float, float))
 				 d3t_PartCreateBlut)(*(char**) (*(char**) (foe + 0x184) + 0x34), 0x40, 0.25f, 0.1f, 0.14f, 55.0f);
 			if (*(int*) (*(char**) (foe + 0x184) + 0x128) == 0) {
-				ch_QueuePlayAnimation(*(char**) (foe + 0x184), "kampf/taumeln", 1);
+				ch_PlayAnimation(*(char**) (foe + 0x184), "kampf/taumeln", 1);
 			}
 			d2_SetForm(cut_DuelHudFormId, 0);
 			task = (char*) gm_NextCyclicShuffledIndex(6);
@@ -3269,7 +3269,7 @@ void cut_ResolveDuelShot(char* task)
 		}
 		else {
 			if (*(int*) (*(char**) (foe + 0x184) + 0x128) == 0) {
-				ch_QueuePlayAnimation(*(char**) (foe + 0x184), "kampf/stich_ausweichen", 1);
+				ch_PlayAnimation(*(char**) (foe + 0x184), "kampf/stich_ausweichen", 1);
 			}
 			task = (char*) gm_NextCyclicShuffledIndex(9);
 			io_AppendText((char*) ((int) task + 0x1109), *(unsigned short*) foe);
@@ -3314,8 +3314,7 @@ void cut_RunDuelTurn(char* e, char* foe)
 			d3snd_PlaySoundEffect(*(unsigned short*) e, 0, "_DUELL_INTRO_C2_AUSWAHL_SCHIESSEN", t);
 			cut_WaitTicks(2);
 			io_AppendText((char*) ((int) "$N"));
-			o = (CH_ACTION_RECORD*)
-				ch_CreateQueuedAction(*(char**) (e + 0x184), (void*) cut_ResolveDuelShot, 6, 0x2e, 1);
+			o = (CH_ACTION_RECORD*) ch_ActionCallback(*(char**) (e + 0x184), (void*) cut_ResolveDuelShot, 6, 0x2e, 1);
 			o->f_17c.p = foe;
 			o->f_180.p = e;
 			strcpy((char*) o + 0xf0, "kampf/schiessen_pistole");
@@ -3354,7 +3353,7 @@ void cut_RunDuelTurn(char* e, char* foe)
 			io_AppendText((char*) (t + 0x10e9));
 			d3snd_PlaySoundEffect(*(unsigned short*) e, 0, "_DUELL_INTRO_C2_AUSWAHL_LAESTERN", t);
 			io_AppendText((char*) ((int) "$N"));
-			ch_QueuePlayAnimation(*(char**) (e + 0x184), "gestik/abfaellig", 1);
+			ch_PlayAnimation(*(char**) (e + 0x184), "gestik/abfaellig", 1);
 			cut_WaitTicks(2);
 			a = gm_GetEntitySkill(e, 4);
 			b = gm_GetEntitySkill(foe, 4);
@@ -3494,7 +3493,7 @@ int ch_SpawnEntityCharacter(char* entity, int sceneCtx, int* posPtr, int* rotPtr
 
 int d3snd_PlaySoundEffectIfAllowed(int a, int b, char* c, int d);
 
-char* ch_CreateAction(char* e, int kind, int p);
+char* ch_Action(char* e, int kind, int p);
 
 int cut_rnd(int n);
 
@@ -3588,9 +3587,9 @@ void cut_MainDuell(char* event_slot)
 	ch_SpawnEntityCharacter((char*) &sB, d3_CurrentContextIndex, 0, 0, 0, (int*) "dummy_DUELLANT_A_ENTRY");
 	ch_SpawnEntityCharacter((char*) &sA, d3_CurrentContextIndex, 0, 0, 0, (int*) "dummy_DUELLANT_B_ENTRY");
 	if (sB.entity != 0 && sA.entity != 0) {
-		ch_SetBodyAttachment((char*) sB.entity, 2, "ob_PISTOLE");
+		ch_AttachObject((char*) sB.entity, 2, "ob_PISTOLE");
 		*(unsigned char*) (sB.entity + 0x240) = 4;
-		ch_SetBodyAttachment((char*) sA.entity, 2, "ob_PISTOLE");
+		ch_AttachObject((char*) sA.entity, 2, "ob_PISTOLE");
 		*(unsigned char*) (sA.entity + 0x240) = 4;
 
 		i = 0;
@@ -3606,10 +3605,10 @@ void cut_MainDuell(char* event_slot)
 			i++;
 		} while (i < 3);
 
-		ch_QueueWalkToDummy((char*) sB.entity, d3_FindSceneObject(0, 0x100, 0, "dummy_DUELL_START_A"));
-		ch_CreateAction((char*) sB.entity, 0x35, (int) d3_FindSceneObject(0, 0x100, 0, "dummy_DUELL_SCHUSS_A"));
-		ch_QueueWalkToDummy((char*) sA.entity, d3_FindSceneObject(0, 0x100, 0, "dummy_DUELL_START_B"));
-		ch_CreateAction((char*) sA.entity, 0x35, (int) d3_FindSceneObject(0, 0x100, 0, "dummy_DUELL_SCHUSS_B"));
+		ch_WalkToDummy((char*) sB.entity, d3_FindSceneObject(0, 0x100, 0, "dummy_DUELL_START_A"));
+		ch_Action((char*) sB.entity, 0x35, (int) d3_FindSceneObject(0, 0x100, 0, "dummy_DUELL_SCHUSS_A"));
+		ch_WalkToDummy((char*) sA.entity, d3_FindSceneObject(0, 0x100, 0, "dummy_DUELL_START_B"));
+		ch_Action((char*) sA.entity, 0x35, (int) d3_FindSceneObject(0, 0x100, 0, "dummy_DUELL_SCHUSS_B"));
 
 		d2_SetForm(cut_DuelHudFormId, 0);
 		io_AppendText(str_dollar_C);
@@ -3626,15 +3625,15 @@ void cut_MainDuell(char* event_slot)
 		else {
 			p = d3_FindSceneObject(0, 0x100, 0, "dummy_DUELL_SCHUSS_A");
 		}
-		ch_QueueWalkToDummy((char*) sB.entity, p);
-		ch_CreateAction((char*) sB.entity, 0x35, *(int*) (sA.entity + 0x34));
+		ch_WalkToDummy((char*) sB.entity, p);
+		ch_Action((char*) sB.entity, 0x35, *(int*) (sA.entity + 0x34));
 		if (*(unsigned char*) (e + 0x94) == 1) {
 			t = gm_NextCyclicShuffledIndex(6);
 			d2_SetForm(cut_DuelHudFormId, 0);
 			io_AppendText((char*) (t + 0x10df));
 			io_AppendText("$A");
 			d3snd_PlaySoundEffect(sel0, bank, "_DUELL_INTRO_C2_SEKUNDANTEN", t);
-			p = ch_CreateQueuedAction((char*) sB.entity, (void*) cut_ResolveDuelShot, 6, 0x2e, 1);
+			p = ch_ActionCallback((char*) sB.entity, (void*) cut_ResolveDuelShot, 6, 0x2e, 1);
 			*(int*) (p + 0x17c) = (int) &sA;
 			*(int*) (p + 0x180) = (int) &sB;
 			*(Chunk24*) (p + 0xf0) = *(Chunk24*) "kampf/schiessen_pistole";
@@ -3648,14 +3647,14 @@ void cut_MainDuell(char* event_slot)
 		else {
 			p = d3_FindSceneObject(0, 0x100, 0, "dummy_DUELL_SCHUSS_B");
 		}
-		ch_QueueWalkToDummy((char*) sA.entity, p);
-		ch_CreateAction((char*) sA.entity, 0x35, *(int*) (sB.entity + 0x34));
+		ch_WalkToDummy((char*) sA.entity, p);
+		ch_Action((char*) sA.entity, 0x35, *(int*) (sB.entity + 0x34));
 		if (*(unsigned char*) (e + 0x94) == 1) {
 			t = gm_NextCyclicShuffledIndex(6);
 			d2_SetForm(cut_DuelHudFormId, 0);
 			io_AppendText((char*) (t + 0x10df));
 			d3snd_PlaySoundEffect(sel0, bank, "_DUELL_INTRO_C2_SEKUNDANTEN", t);
-			p = ch_CreateQueuedAction((char*) sA.entity, (void*) cut_ResolveDuelShot, 6, 0x2e, 1);
+			p = ch_ActionCallback((char*) sA.entity, (void*) cut_ResolveDuelShot, 6, 0x2e, 1);
 			*(int*) (p + 0x17c) = (int) &sB;
 			*(int*) (p + 0x180) = (int) &sA;
 			*(Chunk24*) (p + 0xf0) = *(Chunk24*) "kampf/schiessen_pistole";
@@ -5154,7 +5153,7 @@ void cut_RunAuction(char* arg_c)
 	}
 	auctioneer = (int) cut_CreateCharacterAtPosition(line, bid);
 	if (auctioneer != 0) {
-		ch_SetToDummy((char*) auctioneer, (char*) npc);
+		ch_MoveToDummy((char*) auctioneer, (char*) npc);
 		strcpy((char*) auctioneer + 8, "Auktionator");
 		strcpy(*(char**) ((char*) auctioneer + 0x34), "Auktionator");
 	}
@@ -5182,7 +5181,7 @@ void cut_RunAuction(char* arg_c)
 		}
 		if (who != 0) {
 			objs[i] = (int) cut_CreateCharacterAtPosition(temp, bid);
-			ch_SetToDummy((char*) objs[i], (char*) npc2);
+			ch_MoveToDummy((char*) objs[i], (char*) npc2);
 		}
 		else {
 			objs[i] = 0;
@@ -6111,7 +6110,7 @@ char* cut_CreateCharacterAtPosition(char* resource, float* position)
 	if (*&cut_SkipMode != 0) {
 		return 0;
 	}
-	return ch_CreateAtPosition(resource, position);
+	return ch_Load(resource, position);
 }
 #else
 /* ADDRESS: GOLD 0x004e3230 */
@@ -6121,7 +6120,7 @@ void* cut_CreateCharacterIfActive(char* resource, float* position)
 	if (cut_SkipMode != 0) {
 		return 0;
 	}
-	return ch_CreateAtPosition(resource, position);
+	return ch_Load(resource, position);
 }
 #endif
 
@@ -6134,7 +6133,7 @@ int cut_DestroyActiveCharacter(int obj)
 	if (cut_SkipMode != 0) {
 		return 1;
 	}
-	return ch_DestroyCharacter((char*) obj);
+	return ch_Kill((char*) obj);
 }
 
 /* --- sb_LoadSampleBankIfAllowed.c --- */
@@ -6843,7 +6842,7 @@ void cut_RunTurnRound(unsigned char* cutscene, int id)
 /* --- cut_PauseWorldAndCharacters.c --- */
 #if !defined(REBREW_GOLD)
 
-void ch_SetAnimationPaused(char*, int);
+void ch_PauseCharacter(char*, int);
 
 /* ADDRESS: GOLDDETL 0x004d21d0 */
 void cut_PauseWorldAndCharacters(void)
@@ -6854,13 +6853,13 @@ void cut_PauseWorldAndCharacters(void)
 	for (p = ((char**) ch_Storage.ch_CharacterSlots); (int) p < (int) (((char**) ch_Storage.ch_CharacterSlots) + 0x300);
 		 p++) {
 		if (*p != 0 && (*(unsigned char*) (*p + 0x8c) & 4) == 0) {
-			ch_SetAnimationPaused(*p, 1);
+			ch_PauseCharacter(*p, 1);
 		}
 	}
 }
 #else
 int tb_PauseFunction(TIMER_CALLBACK callback, int paused);
-int ch_SetAnimationPaused(void*, int);
+int ch_PauseCharacter(void*, int);
 
 /* ADDRESS: GOLD 0x004e3fe0 */
 /* ADDRESS: GOLDDE 0x004e3fe0 */
@@ -6874,7 +6873,7 @@ void gm_PauseGameSimulation(void)
 
 		n = *(int*) p;
 		if (n != 0 && (*(char*) (n + 0x8c) & 4) == 0) {
-			ch_SetAnimationPaused((void*) n, 1);
+			ch_PauseCharacter((void*) n, 1);
 		}
 	}
 }
@@ -6892,7 +6891,7 @@ void gm_ResumeGame(void)
 	for (p = ((char**) ch_Storage.ch_CharacterSlots); (int) p < (int) (((char**) ch_Storage.ch_CharacterSlots) + 0x300);
 		 p++) {
 		if (*p != 0 && (*(unsigned char*) (*p + 0x8c) & 4) != 0) {
-			ch_SetAnimationPaused(*p, 0);
+			ch_PauseCharacter(*p, 0);
 		}
 	}
 }
@@ -6909,7 +6908,7 @@ void gm_ResumeGameSimulation(void)
 
 		n = *(int*) p;
 		if (n != 0 && (*(char*) (n + 0x8c) & 4) != 0) {
-			ch_SetAnimationPaused((void*) n, 0);
+			ch_PauseCharacter((void*) n, 0);
 		}
 	}
 }

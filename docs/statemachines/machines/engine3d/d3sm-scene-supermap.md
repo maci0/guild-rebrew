@@ -4,7 +4,7 @@ Generated from [`data/engine3d/d3sm-scene-supermap.json`](../../data/engine3d/d3
 
 [Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Terrain, sky and light](map-engine3d-terrain.md)
 
-Each scene context keeps its path supermap pointer at scene+0xb0. d3sm_GetSceneSuperMap (or d3sm_GetObjectSuperMap for the scene of an object) returns it and builds it on first use from the scene's floor with resolution scene+0xb4. A scene whose universe is not loaded is selected and initialised for the build and released again afterwards. A map built for the active scene other than the main universe is copied to the character path grid with ch_BackupGrid.
+Each scene context keeps its path supermap pointer at scene+0xb0. ch_GetSupermapForUniverse (or ch_GetSupermap for the scene of an object) returns it and builds it on first use from the scene's floor with resolution scene+0xb4. A scene whose universe is not loaded is selected and initialised for the build and released again afterwards. A map built for the active scene other than the main universe is copied to the character path grid with ch_BackupSupermap.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/d3sm-scene-supermap)
 
@@ -39,17 +39,17 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No map | get | `unloaded && built` | Map built | The scene's universe is loaded temporarily (flags with bit 0x2 cleared), the map is built from its floor, copied to the path grid when the scene is an active sub-scene, and the universe is released and the previous context selected again. | `map = 1` | `d3_SelectSceneContext` `d3_InflateUniverse` `d3sm_CreateMap` `ch_BackupGrid` `d3_DeflateUniverse` | `d3sm_GetSceneSuperMap:16` |
-| 1 | No map | get | `!unloaded && built` | Map built | The universe is already loaded: the map is built from the current floor and, for an active sub-scene, copied to the path grid. | `map = 1` | `d3sm_CreateMap` `ch_BackupGrid` | `d3sm_GetSceneSuperMap:21` |
-| 2 | No map | get | `!built` | No map | d3sm_CreateMap failed; 0 is stored and returned, so the next call tries again. An unloaded universe is still loaded and released around the attempt; ch_BackupGrid is skipped. |  | `d3_SelectSceneContext` `d3_InflateUniverse` `d3sm_CreateMap` `d3_DeflateUniverse` | `d3sm_GetSceneSuperMap:22` |
-| 3 | Map built | get |  | Map built | The stored map is returned without work. |  |  | `d3sm_GetSceneSuperMap:11` |
+| 0 | No map | get | `unloaded && built` | Map built | The scene's universe is loaded temporarily (flags with bit 0x2 cleared), the map is built from its floor, copied to the path grid when the scene is an active sub-scene, and the universe is released and the previous context selected again. | `map = 1` | `d3_SelectSceneContext` `d3_InflateUniverse` `d3sm_CreateMap` `ch_BackupSupermap` `d3_DeflateUniverse` | `ch_GetSupermapForUniverse:16` |
+| 1 | No map | get | `!unloaded && built` | Map built | The universe is already loaded: the map is built from the current floor and, for an active sub-scene, copied to the path grid. | `map = 1` | `d3sm_CreateMap` `ch_BackupSupermap` | `ch_GetSupermapForUniverse:21` |
+| 2 | No map | get | `!built` | No map | d3sm_CreateMap failed; 0 is stored and returned, so the next call tries again. An unloaded universe is still loaded and released around the attempt; ch_BackupSupermap is skipped. |  | `d3_SelectSceneContext` `d3_InflateUniverse` `d3sm_CreateMap` `d3_DeflateUniverse` | `ch_GetSupermapForUniverse:22` |
+| 3 | Map built | get |  | Map built | The stored map is returned without work. |  |  | `ch_GetSupermapForUniverse:11` |
 | 4 | Map built | clear |  | No map | Clearing the scene contexts frees every stored supermap and zeroes the pointer (d3sm_Destroy). | `map = 0` | `d3sm_Destroy` | `0x0050d527` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `get` | d3sm_GetSceneSuperMap(scene) | Path finding or placement code asks for the path map of a scene (or of the scene an object belongs to). |
+| `get` | ch_GetSupermapForUniverse(scene) | Path finding or placement code asks for the path map of a scene (or of the scene an object belongs to). |
 | `clear` | d3_ClearAllSceneContexts() | All scene contexts are cleared and their supermaps freed. |
 
 ## Variables
@@ -65,13 +65,13 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3sm_GetSceneSuperMap` | C source | EXACT | GOLDTL `0x004026f0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
-| `d3sm_GetObjectSuperMap` | C source | EXACT | GOLDTL `0x00402610` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_GetSupermapForUniverse` | C source | EXACT | GOLDTL `0x004026f0` | [`character.c`](../../../../src/Develop/Units/character/character.c) |
+| `ch_GetSupermap` | C source | EXACT | GOLDTL `0x00402610` | [`character.c`](../../../../src/Develop/Units/character/character.c) |
 
 ## Notes
 
-- d3sm_GetObjectSuperMap is the same logic for the scene at obj+0x88 (d3sm_GetObjectSuperMap:1-36).
+- ch_GetSupermap is the same logic for the scene at obj+0x88 (ch_GetSupermap:1-36).
 - gm_LoadCityMap writes scene+0xb0 directly after loading a city, with resolution 0x100 (0x80 for a floor of kind 0x40), so the city map does not go through this lazy path.
-- Other writers of scene+0xb0 for the active scene: cut_CleanupCutscene:38-40 and d2_RunParentProfessionSelection:249-251 free the map with d3sm_Destroy and zero it (ready to none outside the clear event); init_LoadGebaeudeScene:112-115 and init_LoadObjektScene:71-74 free it and rebuild it at once through d3sm_GetSceneSuperMap and d3sm_Rebuild; cut_SetupBattleArena:214-216 builds it directly with d3sm_CreateMap when it is 0.
-- When the universe flags are exactly 2, flags & ~2 is 0: the scene context is selected and d3_InflateUniverse(0) runs, but the release and the reselection of the previous context are skipped (d3sm_GetSceneSuperMap:16-29), so that context stays selected. Whether flags 2 occur was not checked.
+- Other writers of scene+0xb0 for the active scene: cut_CleanupCutscene:38-40 and d2_RunParentProfessionSelection:249-251 free the map with d3sm_Destroy and zero it (ready to none outside the clear event); init_LoadGebaeudeScene:112-115 and init_LoadObjektScene:71-74 free it and rebuild it at once through ch_GetSupermapForUniverse and d3sm_Rebuild; cut_SetupBattleArena:214-216 builds it directly with d3sm_CreateMap when it is 0.
+- When the universe flags are exactly 2, flags & ~2 is 0: the scene context is selected and d3_InflateUniverse(0) runs, but the release and the reselection of the previous context are skipped (ch_GetSupermapForUniverse:16-29), so that context stays selected. Whether flags 2 occur was not checked.
 - The free in Gold d3_ClearAllSceneContexts (0x0050d490) was read from native code only: it walks 0x00fd7c50 in steps of 0x3e0 up to 0x00fe7450, which is scene+0xb0 of every context since d3_Universes is at 0x00fd7ba0, and calls d3sm_Destroy at 0x0050d527.

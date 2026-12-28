@@ -175,7 +175,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not loading | call | `!open_ok` | Load failed | The file cannot be opened. Nothing was changed yet. | `ret = 0` | `vfs_Tfopen` | `ls_LoadSavegame:6` |
-| 1 | Not loading | call |  | Clear world, read header | The running world is thrown away to make room for the saved one. |  | `gm_KillAllSpieler` `ch_ClearCharacters` `d3_ClearAllSceneContexts` | `ls_LoadSavegame:9` |
+| 1 | Not loading | call |  | Clear world, read header | The running world is thrown away to make room for the saved one. |  | `gm_KillAllSpieler` `ch_KillAllCharacter` `d3_ClearAllSceneContexts` | `ls_LoadSavegame:9` |
 | 2 | Clear world, read header | step | `!ok` | Load failed | The header is damaged or from a version below 0x10025. | `ret = 0` | `ls_LoadSavegameHeader` `vfs_fclose` | `ls_LoadSavegame:15` |
 | 3 | Clear world, read header | step |  | Version check | The savegame's header was read, so its version can be checked. |  | `ls_LoadSavegameHeader` | `ls_LoadSavegame:19` |
 | 4 | Version check | automatic | `version > 0x1005a \|\| version < 0x10026` | Load failed | The file comes from a newer or a too old game version. | `ret = 0` | `vfs_fclose` | `ls_LoadSavegame:19` |

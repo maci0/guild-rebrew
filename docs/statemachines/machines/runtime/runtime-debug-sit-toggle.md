@@ -40,11 +40,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Marker clear | press-a | `person_selected && seated` | Marker set | The marker is set and the seated person stands up. | `marker = 15`<br>`anim = 1` | `ch_CancelActionQueue` `ch_QueueStandUpAnimation` | `0x005364d7` |
-| 1 | Marker clear | press-a | `person_selected` | Marker set | The marker is set and the standing person sits down and starts the seated writing loop. | `marker = 15`<br>`anim = 2` | `ch_CancelActionQueue` `CreateAnimationEvent` `ch_QueuePlayAnimation` | `0x005364d7` |
+| 0 | Marker clear | press-a | `person_selected && seated` | Marker set | The marker is set and the seated person stands up. | `marker = 15`<br>`anim = 1` | `ch_Abort` `ch_GetUp` | `0x005364d7` |
+| 1 | Marker clear | press-a | `person_selected` | Marker set | The marker is set and the standing person sits down and starts the seated writing loop. | `marker = 15`<br>`anim = 2` | `ch_Abort` `ch_SitDown` `ch_PlayAnimation` | `0x005364d7` |
 | 2 | Marker clear | press-a |  | Marker set | No person is selected, so only the marker changes. | `marker = 15`<br>`anim = 0` |  | `0x005364b7` |
-| 3 | Marker set | press-a | `person_selected && seated` | Marker clear | The marker is cleared and the seated person stands up. | `marker = 0`<br>`anim = 1` | `ch_CancelActionQueue` `ch_QueueStandUpAnimation` | `0x005364d7` |
-| 4 | Marker set | press-a | `person_selected` | Marker clear | The marker is cleared and the standing person sits down. | `marker = 0`<br>`anim = 2` | `ch_CancelActionQueue` `CreateAnimationEvent` `ch_QueuePlayAnimation` | `0x005364d7` |
+| 3 | Marker set | press-a | `person_selected && seated` | Marker clear | The marker is cleared and the seated person stands up. | `marker = 0`<br>`anim = 1` | `ch_Abort` `ch_GetUp` | `0x005364d7` |
+| 4 | Marker set | press-a | `person_selected` | Marker clear | The marker is cleared and the standing person sits down. | `marker = 0`<br>`anim = 2` | `ch_Abort` `ch_SitDown` `ch_PlayAnimation` | `0x005364d7` |
 | 5 | Marker set | press-a |  | Marker clear | No person is selected, so only the marker changes. | `marker = 0`<br>`anim = 0` |  | `0x005364b7` |
 
 ## Events

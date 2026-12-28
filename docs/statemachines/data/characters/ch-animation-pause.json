@@ -5,10 +5,10 @@
   "parent": "ch-character-flags",
   "subsystem": "characters",
   "kind": "fsm",
-  "summary": "ch_SetAnimationPaused deactivates or reactivates the current clip of a character that has an action, and mirrors the state in flag 0x4. ch_Update skips characters with that flag.",
+  "summary": "ch_PauseCharacter deactivates or reactivates the current clip of a character that has an action, and mirrors the state in flag 0x4. ch_Update skips characters with that flag.",
   "sources": [
     {
-      "function": "ch_SetAnimationPaused",
+      "function": "ch_PauseCharacter",
       "module": "GOLDTL",
       "va": "0x00405540",
       "basis": "source"
@@ -33,12 +33,12 @@
   "events": [
     {
       "id": "pause",
-      "label": "ch_SetAnimationPaused(obj, 1)",
+      "label": "ch_PauseCharacter(obj, 1)",
       "doc": "Game code freezes a character's animation, for example while a camera shot holds the scene."
     },
     {
       "id": "resume",
-      "label": "ch_SetAnimationPaused(obj, 0)",
+      "label": "ch_PauseCharacter(obj, 0)",
       "doc": "Game code lets a frozen character animate again."
     }
   ],
@@ -66,21 +66,21 @@
       "calls": [
         "d3_DeactivateObjectAnimation"
       ],
-      "src": "ch_SetAnimationPaused:13",
+      "src": "ch_PauseCharacter:13",
       "doc": "A character that is busy with an animated action is frozen in place."
     },
     {
       "from": "running",
       "to": "running",
       "event": "pause",
-      "src": "ch_SetAnimationPaused:5",
+      "src": "ch_PauseCharacter:5",
       "doc": "The character has no action or no clip, so there is nothing to freeze."
     },
     {
       "from": "paused",
       "to": "paused",
       "event": "pause",
-      "src": "ch_SetAnimationPaused:17",
+      "src": "ch_PauseCharacter:17",
       "doc": "The character is already frozen."
     },
     {
@@ -91,7 +91,7 @@
       "calls": [
         "d3_SetObjectAnimationActive"
       ],
-      "src": "ch_SetAnimationPaused:20",
+      "src": "ch_PauseCharacter:20",
       "doc": "The frozen clip plays on from where it stopped."
     },
     {
@@ -99,18 +99,18 @@
       "to": "paused",
       "event": "resume",
       "doc": "Without an action or a clip the call returns and the flag stays set.",
-      "src": "ch_SetAnimationPaused:5"
+      "src": "ch_PauseCharacter:5"
     },
     {
       "from": "running",
       "to": "running",
       "event": "resume",
-      "src": "ch_SetAnimationPaused:25",
+      "src": "ch_PauseCharacter:25",
       "doc": "The character was not frozen, so the resume changes nothing."
     }
   ],
   "notes": [
-    "ch_GetCameraView in the same file maps a view index 0 to 3 to a fixed camera offset and rotation, lowered by 15 units for a sitting character. This lookup is not part of this machine.",
-    "GOLD has the same function under the name ch_SetAnimationPaused (0x00404c20, 94 bytes, RELOC), directly before ch_GetCameraView (0x00404c80); its body is identical to the GOLDTL one."
+    "ch_GetCameraPos in the same file maps a view index 0 to 3 to a fixed camera offset and rotation, lowered by 15 units for a sitting character. This lookup is not part of this machine.",
+    "GOLD has the same function under the name ch_PauseCharacter (0x00404c20, 94 bytes, RELOC), directly before ch_GetCameraPos (0x00404c80); its body is identical to the GOLDTL one."
   ]
 }

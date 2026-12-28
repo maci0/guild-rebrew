@@ -64,7 +64,7 @@ stateDiagram-v2
 | `inside` | input | bool | 0 |  | d2_VisitedBuilding is set and ambient sound is enabled. |
 | `place` | input | int | 0 | 0 = none, 1 = tavern: category 0x16, room 0x120, 2 = scriptorium: category 7, room 0xf7, 3 = workshop: category 0x12, 0x14, 8, 0x15 or 0x0e | Which ambience applies. |
 | `producing` | input | bool | 1 |  | Building field +0x95 is not -1. The same field holds the smoke effect id, so it reads as "the workshop is working". |
-| `people` | input | int | 2 | 0..30 | ch_CountCharacters in the current scene. |
+| `people` | input | int | 2 | 0..30 | ch_GetCharacterCount in the current scene. |
 | `volume` | output | int | 0 | 0..64 | Track volume, capped at 64. |
 
 ## Sources

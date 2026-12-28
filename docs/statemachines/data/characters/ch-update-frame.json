@@ -34,7 +34,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "Flag 0x4 of the character flag word (+0x8c), set by ch_SetAnimationPaused."
+      "doc": "Flag 0x4 of the character flag word (+0x8c), set by ch_PauseCharacter."
     },
     {
       "name": "has_action",
@@ -76,7 +76,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "ch_FindNearbyCharacters found a character within 20 units."
+      "doc": "ch_CheckForSamePosition found a character within 20 units."
     },
     {
       "name": "cell_found",
@@ -228,7 +228,7 @@
       "to": "slot-check",
       "event": "update",
       "calls": [
-        "ch_BackupGrid"
+        "ch_BackupSupermap"
       ],
       "doc": "Backs up the path grid and the render context grid when their cached scene differs from d3_ActiveScene.",
       "src": "ch_Update:18"
@@ -262,7 +262,7 @@
       ],
       "calls": [
         "d3_RemoveObjectAnimation",
-        "ch_ExecuteAction"
+        "ch_UpdateAction"
       ],
       "doc": "The idle noise animation is removed before the action runs.",
       "src": "ch_Update:37"
@@ -273,7 +273,7 @@
       "event": "next",
       "guard": "has_action",
       "calls": [
-        "ch_ExecuteAction"
+        "ch_UpdateAction"
       ],
       "src": "ch_Update:45",
       "doc": "The character has a queued action, so its handler runs."
@@ -312,10 +312,10 @@
         "avoid_walk_queued = 1"
       ],
       "calls": [
-        "ch_FindNearbyCharacters",
-        "ch_SelectNearbyPosition",
+        "ch_CheckForSamePosition",
+        "ch_GetNextPosition",
         "d3sm_3D2SuperMap",
-        "ch_CreateAction"
+        "ch_Action"
       ],
       "src": "ch_Update:55",
       "doc": "Other characters stand too close, so the idle character gets a short walk to a free cell nearby."
@@ -325,8 +325,8 @@
       "to": "attached-model",
       "event": "next",
       "calls": [
-        "ch_FindNearbyCharacters",
-        "ch_SelectNearbyPosition",
+        "ch_CheckForSamePosition",
+        "ch_GetNextPosition",
         "d3sm_3D2SuperMap"
       ],
       "src": "ch_Update:51",
@@ -338,7 +338,7 @@
       "event": "next",
       "guard": "has_attached",
       "calls": [
-        "ch_UpdateAttachedModelPosition"
+        "ch_UpdateTransport"
       ],
       "src": "ch_Update:63",
       "doc": "The character carries an object, which is moved along with it."
@@ -409,7 +409,7 @@
       "to": "fades",
       "event": "next",
       "calls": [
-        "ch_UpdateFades"
+        "ch_HandleFades"
       ],
       "src": "ch_Update:101",
       "doc": "All slots were visited, so the pass ends with the global fades."

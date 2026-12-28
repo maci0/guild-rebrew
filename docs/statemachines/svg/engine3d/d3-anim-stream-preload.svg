@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 422 710" width="422" height="710" role="img" aria-labelledby="t d" data-machine="d3-anim-stream-preload" data-key="c45f2284681f" data-body="0 74 422 636">
-<title id="t">Animation stream preload and attach</title><desc id="d">Helpers that make sure a .baf animation stream is in the animation cache and attach it to a model. ecmd_PreloadAnim and d3_PreloadLowPolyAnims attach and immediately remove it again, which leaves the stream cached for later use; d3_AttachMatchingAnimation leaves it playing.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 422 710" width="422" height="710" role="img" aria-labelledby="t d" data-machine="d3-anim-stream-preload" data-key="693cc543a5dc" data-body="0 74 422 636">
+<title id="t">Animation stream preload and attach</title><desc id="d">Helpers that make sure a .baf animation stream is in the animation cache and attach it to a model. ecmd_PreloadAnim and ch_AniPreloadLowPoly attach and immediately remove it again, which leaves the stream cached for later use; d3_AttachMatchingAnimation leaves it playing.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

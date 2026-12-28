@@ -9,7 +9,7 @@
   "stateVar": "task +0xc (zustand) and task +0xf0 (started)",
   "sources": [
     {
-      "function": "ch_ExecuteTurn90",
+      "function": "ch_Drehen",
       "module": "GOLDTL",
       "va": "0x004079f0",
       "basis": "native",
@@ -85,7 +85,7 @@
   "events": [
     {
       "id": "tick",
-      "label": "ch_ExecuteTurn90()",
+      "label": "ch_Drehen()",
       "doc": "The per frame run of this action while it is the head of the character's queue."
     }
   ],
@@ -179,7 +179,7 @@
       ],
       "calls": [
         "d3_FreeObjectAnimation",
-        "ch_RemoveQueueEntry"
+        "ch_DeleteAction"
       ],
       "src": "0x00407cfe",
       "doc": "The rotation without a clip has finished, so the animation is freed and the entry removed."
@@ -196,7 +196,7 @@
         "d3_RemoveObjectAnimation",
         "d3_SetObjectAngle",
         "d3_FreeObjectAnimation",
-        "ch_RemoveQueueEntry"
+        "ch_DeleteAction"
       ],
       "src": "0x00407d0f",
       "doc": "The turn clip has ended: it is removed from the model, the rotation stored in the entry (+0x18..+0x20) is applied, the transform animation is freed and the entry removed. +0x70 is not cleared and still points at the removed clip."
@@ -221,7 +221,7 @@
       "event": "tick",
       "guard": "!clip && !anim",
       "calls": [
-        "ch_RemoveQueueEntry"
+        "ch_DeleteAction"
       ],
       "src": "0x00407d71",
       "doc": "Neither a clip nor a transform animation is left, so the entry is removed."
@@ -239,7 +239,7 @@
     "Native check: GOLDTL 0x004079f0 sets the counter to -1 at 0x00407a17, pushes dreh_90_links at 0x00407b14 for angles of 0.2 and above and dreh_90_rechts at 0x00407b0c for angles below -0.2, sets the started byte at 0x00407b2a and handles later calls from 0x00407cda (clip end at 0x00407d0f, final remove at 0x00407d71), the same branches as the C body. GOLD 0x00406e60 has the same branches.",
     "When parameter +0x34 is zero the target rotation stored in the entry is the current rotation plus the angle; when it is set the entry's rotation fields are not written by this handler.",
     "The direction choice agrees with ch_StartTurn90Animation (see ch-turn90-start).",
-    "After the clip-end removal +0x70 keeps its pointer (no store between 0x00407d0f and 0x00407d51, ch_ExecuteTurn90:108-116), so the next ch_CheckAniMorph pass sees an ended clip there and runs its own delta and removal on it before clearing the slot.",
+    "After the clip-end removal +0x70 keeps its pointer (no store between 0x00407d0f and 0x00407d51, ch_Drehen:108-116), so the next ch_CheckAniMorph pass sees an ended clip there and runs its own delta and removal on it before clearing the slot.",
     "A NaN angle fails both comparisons, so no clip is attached."
   ]
 }

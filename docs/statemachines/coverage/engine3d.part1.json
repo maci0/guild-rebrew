@@ -20,7 +20,7 @@
     "machine": "anm-queued-animal-models"
   },
   {
-    "functions": ["ch_SetLowPolyMode"],
+    "functions": ["ch_SetCharacterDetail"],
     "verdict": "machine",
     "machine": "ch-low-poly-mode"
   },
@@ -282,7 +282,7 @@
     "machine": "d3-text-block-parser"
   },
   {
-    "functions": ["d3_PreloadLowPolyAnims"],
+    "functions": ["ch_AniPreloadLowPoly"],
     "verdict": "part-of",
     "machine": "d3-anim-stream-preload"
   },

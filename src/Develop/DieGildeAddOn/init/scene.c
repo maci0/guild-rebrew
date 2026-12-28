@@ -580,14 +580,14 @@ int sb_PlayByName(int, int, int, int, int, int, int);
 void gm_GetSeason(char*);
 void sb_Stop(int, int);
 int d3_ResolveTexturePath(char*);
-void ch_PreloadCharacterMotions(char* view, int n, ...);
+void ch_AniPreload(char* view, int n, ...);
 void d3_ShowPflanzenMapEntries(int);
 void gm_UpdateResidenceOwnerDecor(char*);
 int d3t_GetUniverseByPtr(int);
 void ch_SetVisible(char*, int);
 void d3_UpdateEntityTextureVariant(char*);
 void ch_AssignHeadIcon(char*);
-void ch_UpdateAttachedModelPosition(char*, int);
+void ch_UpdateTransport(char*, int);
 void d3_UpdateBuildingSlotVisibility();
 void d3_SetObjectVisible(Contact*, int);
 int gm_InitCityAndTradeState(int variant);
@@ -1323,7 +1323,7 @@ void init_LoadObjektScene(int objectTypeIndex)
 				d3_SelectSceneContext(d3_CurrentContextIndex, 0);
 				d3sm_Destroy(*(char**) ((*(char**) &d3_ActiveScene) + 0xb0));
 				*(int*) ((*(char**) &d3_ActiveScene) + 0xb0) = 0;
-				d3sm_GetSceneSuperMap((*(char**) &d3_ActiveScene));
+				ch_GetSupermapForUniverse((*(char**) &d3_ActiveScene));
 				d3sm_Rebuild((char*) *(int*) ((*(char**) &d3_ActiveScene) + 0xb0), d3_CurrentFloor);
 				d3_EnumObjectsUniverseNoUserData(
 					(int) (*(char**) &d3_ActiveScene),
@@ -1346,7 +1346,7 @@ void init_LoadObjektScene(int objectTypeIndex)
 							0) {
 							if ((*(int*) (character + 0x124) != 0 &&
 								 (placementNode = d3_FindSceneObject(0, 0x100, 0, "dummy_TRANSPORTER")) != 0) ||
-								(placementNode = ch_SelectRandomDummy()) != 0 ||
+								(placementNode = ch_GetPossibleEntryDummy()) != 0 ||
 								((placementNode = d3_FindSceneObject(0, 0x100, 0, "dummy_EINGANG")) != 0 ||
 								 (placementNode = d3_FindSceneObject(0, 0x100, 0, "dummy_TRANSPORTER_ENTRY")) != 0)) {
 								{
@@ -1362,7 +1362,7 @@ void init_LoadObjektScene(int objectTypeIndex)
 						}
 						else {
 							ch_SetPosition(character, (float*) (character + 0x38), 1);
-							ch_PlaceOnGround(character, 1);
+							ch_UpdateCharacterHeight(character, 1);
 						}
 					}
 					characterSlot++;
@@ -1453,7 +1453,7 @@ void init_LoadObjektScene(int objectTypeIndex)
 				d3_SelectSceneContext(d3_CurrentContextIndex, 0);
 				d3sm_Destroy(*(char**) (d3_ActiveScene + 0xb0));
 				*(int*) (d3_ActiveScene + 0xb0) = 0;
-				d3sm_GetSceneSuperMap((char*) d3_ActiveScene);
+				ch_GetSupermapForUniverse((char*) d3_ActiveScene);
 				d3sm_Rebuild((char*) *(int*) (d3_ActiveScene + 0xb0), d3_CurrentFloor);
 				d3_EnumObjectsUniverseNoUserData(
 					d3_ActiveScene,
@@ -1470,7 +1470,7 @@ void init_LoadObjektScene(int objectTypeIndex)
 						if (CompareVector3WithinTolerance((float*) (character + 0x38), d3_ZeroVec4, 0.5f) != 0) {
 							if ((*(int*) (character + 0x124) != 0 &&
 								 (placementNode = d3_FindSceneObject(0, 0x100, 0, "dummy_TRANSPORTER")) != 0) ||
-								(placementNode = ch_SelectRandomDummy()) != 0 ||
+								(placementNode = ch_GetPossibleEntryDummy()) != 0 ||
 								((placementNode = d3_FindSceneObject(0, 0x100, 0, "dummy_EINGANG")) != 0 ||
 								 (placementNode = d3_FindSceneObject(0, 0x100, 0, "dummy_TRANSPORTER_ENTRY")) != 0)) {
 								{
@@ -1486,7 +1486,7 @@ void init_LoadObjektScene(int objectTypeIndex)
 						}
 						else {
 							ch_SetPosition(character, (float*) (character + 0x38), 1);
-							ch_PlaceOnGround(character, 1);
+							ch_UpdateCharacterHeight(character, 1);
 						}
 					}
 					characterSlot++;
@@ -1640,7 +1640,7 @@ void init_LoadGebaeudeScene(int prototypeIndex)
 	d3_SelectSceneContext(d3_CurrentContextIndex, 0);
 	d3sm_Destroy(*(char**) (d3_ActiveScene + 0xb0));
 	*(int*) (d3_ActiveScene + 0xb0) = 0;
-	d3sm_GetSceneSuperMap((char*) d3_ActiveScene);
+	ch_GetSupermapForUniverse((char*) d3_ActiveScene);
 	((void (*)(int, int)) d3sm_Rebuild)(*(int*) (d3_ActiveScene + 0xb0), (int) (*(char**) &d3_CurrentFloor));
 	d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 0x160, (void*) ((int) d3_ResolveSceneObjectProtoId));
 	d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 6, (void*) ((int) d3_InitBuildingSceneAnimRates));
@@ -1652,7 +1652,8 @@ void init_LoadGebaeudeScene(int prototypeIndex)
 				char* d;
 
 				if ((*(int*) (e + 0x124) == 0 || (d = d3_FindSceneObject(0, 0x100, 0, "dummy_TRANSPORTER")) == 0) &&
-					(d = ch_SelectRandomDummy()) == 0 && (d = d3_FindSceneObject(0, 0x100, 0, "dummy_EINGANG")) == 0 &&
+					(d = ch_GetPossibleEntryDummy()) == 0 &&
+					(d = d3_FindSceneObject(0, 0x100, 0, "dummy_EINGANG")) == 0 &&
 					(d = d3_FindSceneObject(0, 0x100, 0, "dummy_TRANSPORTER_ENTRY")) == 0) {
 					continue;
 				}
@@ -1787,7 +1788,7 @@ void init_LoadGebaeudeScene(int prototypeIndex)
 	d3_SelectSceneContext(d3_CurrentContextIndex, 0);
 	d3sm_Destroy(*(char**) (d3_ActiveScene + 0xb0));
 	*(int*) (d3_ActiveScene + 0xb0) = 0;
-	d3sm_GetSceneSuperMap((char*) d3_ActiveScene);
+	ch_GetSupermapForUniverse((char*) d3_ActiveScene);
 	((void (*)(int, int)) d3sm_Rebuild)(*(int*) (d3_ActiveScene + 0xb0), (int) (*(char**) &d3_CurrentFloor));
 	d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 0x160, (void*) ((int) d3_ResolveSceneObjectProtoId));
 	d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 6, (void*) ((int) d3_InitBuildingSceneAnimRates));
@@ -1799,7 +1800,8 @@ void init_LoadGebaeudeScene(int prototypeIndex)
 				char* d;
 
 				if ((*(int*) (e + 0x124) == 0 || (d = d3_FindSceneObject(0, 0x100, 0, "dummy_TRANSPORTER")) == 0) &&
-					(d = ch_SelectRandomDummy()) == 0 && (d = d3_FindSceneObject(0, 0x100, 0, "dummy_EINGANG")) == 0 &&
+					(d = ch_GetPossibleEntryDummy()) == 0 &&
+					(d = d3_FindSceneObject(0, 0x100, 0, "dummy_EINGANG")) == 0 &&
 					(d = d3_FindSceneObject(0, 0x100, 0, "dummy_TRANSPORTER_ENTRY")) == 0) {
 					continue;
 				}
@@ -5170,7 +5172,7 @@ void ch_PreloadBuildingMotions(unsigned char* home)
 				 home ||
 			 *(int*) ((*(char**) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].ptr_184) +
 					  0x2c) == *(int*) (home + 1))) {
-			ch_PreloadCharacterMotions(
+			ch_AniPreload(
 				(*(char**) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].ptr_184),
 				0x10,
 				s->names[0],
@@ -5288,7 +5290,7 @@ void d3_UpdateBuildingView(unsigned char* building, int queryId)
 			}
 			else {
 				ch_SetVisible((char*) obj, 1);
-				ch_PlaceOnGround((char*) obj, 0);
+				ch_UpdateCharacterHeight((char*) obj, 0);
 			}
 		}
 		p++;
@@ -5301,7 +5303,7 @@ void d3_UpdateBuildingView(unsigned char* building, int queryId)
 			if ((*(int*) (obj + 0x2c) == *(int*) (building + 1) || *(int*) (obj + 0x30) == entity->entity_id.s32) &&
 				i < count) {
 				ch_SetVisible((char*) obj, 1);
-				ch_PlaceOnGround((char*) *p, 0);
+				ch_UpdateCharacterHeight((char*) *p, 0);
 				d3_UpdateEntityTextureVariant((char*) p - 0x184);
 				ch_AssignHeadIcon((char*) p - 0x184);
 				i++;
@@ -5317,8 +5319,8 @@ void d3_UpdateBuildingView(unsigned char* building, int queryId)
 		obj = ((OBJECT_INSTANCE*) p)->scene_object;
 		if (*(int*) (obj + 0x88) == d3_ActiveScene && *(int*) (obj + 0x2c) == *(int*) (building + 1)) {
 			ch_SetVisible((char*) obj, 1);
-			ch_PlaceOnGround((char*) obj, 0);
-			ch_UpdateAttachedModelPosition((char*) obj, 1);
+			ch_UpdateCharacterHeight((char*) obj, 0);
+			ch_UpdateTransport((char*) obj, 1);
 		}
 		else if (*(int*) (obj + 0x88) == d3_ActiveScene) {
 			ch_SetVisible((char*) obj, 0);
@@ -5582,7 +5584,7 @@ void d3_CleanupBuildingScene(void)
 			evt_ShopIntroScriptId = -1;
 		}
 	}
-	ch_ClearSceneActionFinishCallbacks(d3_ActiveScene);
+	ch_KillCallbacks(d3_ActiveScene);
 	ch_RenderSceneId = -1;
 }
 
@@ -5621,7 +5623,7 @@ void d3_ResetWorldSceneState(void)
 				(((Entity_d3_ResetWorldSceneState*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].obj->rider != 0 &&
 				 ((Entity_d3_ResetWorldSceneState*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i]
 						 .obj->rider->visible == 0)) {
-				ch_EnsureCharacterMeshes(
+				ch_InflateCharacter(
 					(char*) ((Entity_d3_ResetWorldSceneState*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].obj
 				);
 			}

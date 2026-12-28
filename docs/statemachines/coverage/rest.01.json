@@ -123,7 +123,7 @@
   {
     "functions": ["AttachObject"],
     "verdict": "stateless",
-    "reason": "Script command that maps d3_LeftHand, d3_RightHand or d3_Head to body slot 1, 2 or 3 and passes the model to ch_SetBodyAttachment."
+    "reason": "Script command that maps d3_LeftHand, d3_RightHand or d3_Head to body slot 1, 2 or 3 and passes the model to ch_AttachObject."
   },
   {
     "functions": ["ecmd_CameraFlight"],
@@ -151,10 +151,10 @@
     "reason": "Forwards to CloseHandle."
   },
   {
-    "functions": ["CreateAnimationEvent"],
+    "functions": ["ch_SitDown"],
     "verdict": "part-of",
     "machine": "ch-animation-event",
-    "reason": "Allocates a character action of kind 0x2f with state 0, handler ch_RunAnimationEvent and the clip name at +0xf0."
+    "reason": "Allocates a character action of kind 0x2f with state 0, handler ch_SittingDown and the clip name at +0xf0."
   },
   {
     "functions": ["CreateCharacter"],
@@ -230,7 +230,7 @@
   {
     "functions": ["KillCharacter"],
     "verdict": "stateless",
-    "reason": "Script command wrapper around ch_DestroyCharacter."
+    "reason": "Script command wrapper around ch_Kill."
   },
   {
     "functions": ["KillCharacterAnimations"],
@@ -418,7 +418,7 @@
     "functions": ["StopCharacter"],
     "verdict": "part-of",
     "machine": "ch-action-entry-lifecycle",
-    "reason": "Script command that empties a character's action queue with ch_CancelActionQueue."
+    "reason": "Script command that empties a character's action queue with ch_Abort."
   },
   {
     "functions": ["StopScript"],
@@ -438,7 +438,7 @@
     "reason": "Left-hand twin of TakeObject that parks itself in +0xc60 while the take runs."
   },
   {
-    "functions": ["UsingGate"],
+    "functions": ["ch_UsingGate"],
     "verdict": "part-of",
     "machine": "ch-action-queue",
     "reason": "Handler of character action kind 52: unless already in the target room, inserts a walk to the exit door, fade out, room change (0x33) and fade in, then removes itself."

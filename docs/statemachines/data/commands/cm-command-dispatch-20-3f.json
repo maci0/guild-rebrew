@@ -174,7 +174,7 @@
       "id": "c31",
       "label": "0x31 cm_ExChrAbort",
       "value": "0x31",
-      "doc": "Cancels every queued action of a character (ch_CancelActionQueue). Client handler: cm_ExChrAbort. Server handler: cm_ChainNoop."
+      "doc": "Cancels every queued action of a character (ch_Abort). Client handler: cm_ExChrAbort. Server handler: cm_ChainNoop."
     },
     {
       "id": "c32",
@@ -186,7 +186,7 @@
       "id": "c33",
       "label": "0x33 cm_ExCreateAction0x38",
       "value": "0x33",
-      "doc": "Makes a character, found by name, fade in or out: it creates the character action 0x38 with ch_CreateAction (characters/ch-fade-action), not a Handlung of kind 0x38. Client handler: cm_ExCreateAction0x38. Server handler: cm_ChainNoop."
+      "doc": "Makes a character, found by name, fade in or out: it creates the character action 0x38 with ch_Action (characters/ch-fade-action), not a Handlung of kind 0x38. Client handler: cm_ExCreateAction0x38. Server handler: cm_ChainNoop."
     },
     {
       "id": "c34",
@@ -210,7 +210,7 @@
       "id": "c37",
       "label": "0x37 cm_ExChrPlayAni",
       "value": "0x37",
-      "doc": "Queues an animation, named in the packet, on a character (ch_QueuePlayAnimation). Client handler: cm_ExChrPlayAni. Server handler: cm_ChainNoop."
+      "doc": "Queues an animation, named in the packet, on a character (ch_PlayAnimation). Client handler: cm_ExChrPlayAni. Server handler: cm_ChainNoop."
     },
     {
       "id": "c38",
@@ -821,7 +821,7 @@
       "calls": [
         "cm_ExCreateAction0x38"
       ],
-      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Makes a character, found by name, fade in or out: it creates the character action 0x38 with ch_CreateAction (characters/ch-fade-action), not a Handlung of kind 0x38.",
+      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Makes a character, found by name, fade in or out: it creates the character action 0x38 with ch_Action (characters/ch-fade-action), not a Handlung of kind 0x38.",
       "src": "0x0068aaac"
     },
     {

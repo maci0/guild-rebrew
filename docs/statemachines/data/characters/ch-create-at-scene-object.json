@@ -27,7 +27,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "ch_CreateAtPosition returned a character."
+      "doc": "ch_Load returned a character."
     },
     {
       "name": "walker_class",
@@ -80,7 +80,7 @@
       "guard": "!create_ok",
       "calls": [
         "d3_TransformPoint",
-        "ch_CreateAtPosition"
+        "ch_Load"
       ],
       "src": "ch_CreateCharacterAtSceneObject:13",
       "doc": "The marker exists but the character could not be created."
@@ -96,13 +96,13 @@
       "calls": [
         "d3_FindSceneObject",
         "d3_TransformPoint",
-        "ch_CreateAtPosition",
+        "ch_Load",
         "d3_TransformDirection",
         "d3_SignedPlanarAngle",
         "d3_SetObjectAngle",
-        "ch_PlaceOnGround",
+        "ch_UpdateCharacterHeight",
         "d3_InvalidateObject",
-        "ch_PreloadCharacterMotions",
+        "ch_AniPreload",
         "RegisterStatusText"
       ],
       "doc": "The character is turned to the marker's heading, put on the ground and gets its status text. Preloads bewegung/gehen, clears model +0x48, sets speed (+0x1a0) to 0.7 and the target field (+0x23c) to -1.",
@@ -123,6 +123,6 @@
   ],
   "notes": [
     "GOLD stores the owner pointer at model +0x200, GOLDTL and GOLDDETL at +0x204.",
-    "ch_PreloadCharacterMotions loads each named motion that is not loaded yet, attaches it once and removes it again; walking and cart pulling are loaded as looping (ch_PreloadCharacterMotions:18)."
+    "ch_AniPreload loads each named motion that is not loaded yet, attaches it once and removes it again; walking and cart pulling are loaded as looping (ch_AniPreload:18)."
   ]
 }

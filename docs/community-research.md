@@ -121,10 +121,10 @@ has none of these strings. [Naming](naming_conventions.md) owns adoption rules.
 
 - Both client images contain `ch_SetVisible(): invalid character`. GoldTL
   `0x00402a00` and Gold `0x00402480` are both bound to `ch_SetVisible` in the
-  shared `src/Develop/Units/ch/ch.c`.
+  shared `src/Develop/Units/character/character.c`.
 - Both client images contain `ch_Create:Too many characters!`. Keep that
   spelling, including the missing space, when reviewing the GoldTL `0x00403200`
-  name. The current definition is `ch_Create` in `src/Develop/Units/ch/ch.c`
+  name. The current definition is `ch_Create` in `src/Develop/Units/character/character.c`
   and reports the string through `ReportMessage`.
 - GoldTL `0x004050c0` and Gold `0x004047a0` are named `ch_RemoveQueueEntry`.
   That name describes the body. No original spelling is attested for it.

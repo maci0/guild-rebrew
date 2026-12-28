@@ -224,7 +224,7 @@
         "ch_StartMovement",
         "gm_AddTime"
       ],
-      "doc": "Before opening: the scan stops after the first worker it sends walking (\"Go to work\"). That needs hour < open_hour - 1, a workplace not owned by a human player (slot kind not 6 or 7), fewer than 0x20 characters from ch_CountCharacters(0, 0) and workplace and the building the worker is in closer than the float at 0x665ec4. due = now + 5 minutes.",
+      "doc": "Before opening: the scan stops after the first worker it sends walking (\"Go to work\"). That needs hour < open_hour - 1, a workplace not owned by a human player (slot kind not 6 or 7), fewer than 0x20 characters from ch_GetCharacterCount(0, 0) and workplace and the building the worker is in closer than the float at 0x665ec4. due = now + 5 minutes.",
       "src": "0x00567834"
     },
     {

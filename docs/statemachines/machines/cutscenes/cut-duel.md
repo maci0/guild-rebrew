@@ -79,7 +79,7 @@ stateDiagram-v2
 | 2 | Both there? | automatic | `skip` | Computed result | The result is worked out without pictures. |  | `cut_HandleDuellOfficeLoss` | `0x004e07d4` |
 | 3 | Both there? | automatic |  | Meeting at dawn | The scene opens. |  | `cut_StartSceneCutscene` `ch_SpawnEntityCharacter` | `0x004e07fa` |
 | 4 | Meeting at dawn | step |  | Turn around early? | Back to back, each thinks about honour. |  | `cut_RunTurnRound` | `0x004e0afb` |
-| 5 | Turn around early? | chosen |  | Walking the paces | Both start walking. | `round = 0` | `ch_QueueWalkToDummy` `ch_CreateQueuedAction` | `0x004e0b12` |
+| 5 | Turn around early? | chosen |  | Walking the paces | Both start walking. | `round = 0` | `ch_WalkToDummy` `ch_ActionCallback` | `0x004e0b12` |
 | 6 | Walking the paces | step |  | Choose an action | The paces are done. The finished flag is cleared here, so the first round is always asked for, even after a cheater's early shot. |  | `cut_RunTurnRound` | `0x004e0d04` |
 | 7 | Still standing? | automatic | `knockout` | Result | One man is down. | `loser = first_healthier ? 2 : 1` | `gm_GetEntityHealthRatio` | `0x004e0e62` |
 | 8 | Still standing? | automatic | `round >= 3` | Result | Three rounds are over and both still stand. The duel ends without a loser. |  |  | `0x004e0ecc` |

@@ -318,7 +318,7 @@ int gv_RequestActivateSection(char* owner, char* entity, int fieldType);
 void he_AllocDunkleEcke(char* u);
 void he_RunApTraitAction(char* t);
 void he_RunTimedEffectAction(char* action);
-void UsingGate(char* ev);
+void ch_UsingGate(char* ev);
 unsigned int ai_MatchesBuildingFilter(short* requester, int* filterSpec, unsigned char* gebaeude);
 int gm_CollectBuildingSubObjects(unsigned char* s, unsigned short* key, int* out);
 int gm_GetJobTrainingAttributes(int skill, int* first, int* second);

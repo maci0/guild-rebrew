@@ -459,8 +459,8 @@
       "event": "tick",
       "guard": "replica",
       "calls": [
-        "ch_CancelActionQueue",
-        "ch_CreateAction",
+        "ch_Abort",
+        "ch_Action",
         "he_FreeAction"
       ],
       "doc": "A replica plays the collapse animation and frees its copy.",
@@ -471,8 +471,8 @@
       "to": "s3",
       "event": "tick",
       "calls": [
-        "ch_CancelActionQueue",
-        "ch_CreateAction",
+        "ch_Abort",
+        "ch_Action",
         "gm_AddTime"
       ],
       "doc": "Queues character action 0x36 with the animation bewegung zu boden sinken. Due time = now + 30 minutes.",

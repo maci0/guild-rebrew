@@ -103,7 +103,7 @@
         "d3t_PartCreateExp",
         "d3_ScheduleActionTimer",
         "cut_HandleUnitDefeat",
-        "ch_QueuePlayAnimation",
+        "ch_PlayAnimation",
         "d3_DestroyObject"
       ],
       "doc": "The bomb explodes: a sound plays and smoke, debris and a fireball appear. Each active fighter closer than 170 units loses hit points, a random value in the range of weapon spec 0x174 scaled by the fighter's percentage at +0x1c and falling off linearly with distance. Survivors play the 'Explosion_s' animation. The model is destroyed.",

@@ -428,10 +428,10 @@
       "from": "sit-toggle",
       "to": "idle",
       "calls": [
-        "ch_CancelActionQueue",
-        "ch_QueueStandUpAnimation",
-        "CreateAnimationEvent",
-        "ch_QueuePlayAnimation"
+        "ch_Abort",
+        "ch_GetUp",
+        "ch_SitDown",
+        "ch_PlayAnimation"
       ],
       "doc": "The public office byte +0x166 of the local player's slot is flipped and a selected person has been told to sit down or stand up.",
       "src": "0x00536498"
@@ -442,9 +442,9 @@
       "event": "command-done",
       "calls": [
         "cm_GetCommandResult",
-        "ch_SetBodyAttachment",
-        "CreateAnimationEvent",
-        "ch_QueuePlayAnimation"
+        "ch_AttachObject",
+        "ch_SitDown",
+        "ch_PlayAnimation"
       ],
       "doc": "The new character exists. If it has a 3D model it is flagged as seated, gets a beer mug (\"ub_BIERKRUG\") in its hand, sits down (\"sitzend/hinsetzen\") and plays the seated writing animation (\"sitzend/sitz_schreiben\").",
       "src": "0x0053626f"

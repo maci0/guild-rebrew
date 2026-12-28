@@ -2827,7 +2827,7 @@ void vfs_ResourceShutdownNoop(void)
 {
 }
 
-void ch_EnsureCharacterMeshes(char* character)
+void ch_InflateCharacter(char* character)
 {
 }
 

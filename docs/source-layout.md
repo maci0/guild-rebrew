@@ -26,7 +26,7 @@ and `src/*.h` holds cross-cutting declaration headers.
 | `DieGildeAddOn/windows/` | 17 | In-game dialogs and UI windows (inferred folder) |
 | `DieGildeAddOn/world/` | 2 | World physics and weather (inferred folder) |
 | `DieGildeAddOnServer/` | 1 | Server entry and shared declarations |
-| `Units/` | 70 | Engine units: attested (`d2.v1/`, `d3/`, `d3_sound/`, `d3_tools/`, `dd_vesa/`, `Error/`, `m_alloc/`, `Msx/`, `net/`, `sfx/`, `vfs/`) and organized unit directories (`a_util/`, `bio/`, `bmp/`, `ch/`, `cmd/`, `config/`, `control/`, `d8_vesa/`, `evt/`, `movie/`, `path/`, `script/`, `text/`, `timer/`, `trace/`, `util/`) |
+| `Units/` | 70 | Engine units: attested (`character/`, `controls/`, `d2.v1/`, `d3/`, `d3_sound/`, `d3_tools/`, `dd_vesa/`, `Error/`, `m_alloc/`, `Msx/`, `net/`, `sfx/`, `vfs/`) and organized unit directories (`a_util/`, `bio/`, `bmp/`, `cmd/`, `config/`, `d8_vesa/`, `evt/`, `movie/`, `path/`, `script/`, `text/`, `timer/`, `trace/`, `util/`) |
 
 Reconstructed filenames and private headers may be inferred even when the parent
 unit is attested. Native paths, diagnostics, counterparts and dependencies provide
@@ -377,9 +377,15 @@ and last function proven for it, so they are lower bounds:
 | 0x5218f0 to 0x524040 | `DieGildeAddOn/loadsave/` | `loadsave.c` |
 | 0x524610 to 0x5e9da0 | `DieGildeAddOn/game/`, unit open | mostly `he_` and dialogs; behind `loadsave.c`, so not `game/` by path order; no string names the folder |
 
-Allocation tags identify `Units/ch/ch.c` (`ch:`, `ch_t:`, GOLD 0x4022e0 to
-0x40b8a0) and `Units/evt/evt_world.c` (`evt:`, `evt_t:`, GOLD 0x4273d0 to
-0x42b720). Their original Gold folders remain open.
+The base catalog names `Units/character/character.c`. Gold's `ch:` and `ch_t:`
+allocation tags corroborate the unit from `0x4022e0` to `0x40b8a0`. Queue
+allocation and dispatch preserve separate `ch_CreateAction` and `ch_Action`
+bindings. Base `ch_UsingGate` and `ch_DeclareFunction` already emit the
+`UsingGate` and `ch_DeclareAction` diagnostics carried into Gold.
+
+The `evt:` and `evt_t:` tags identify the unit at GOLD `0x4273d0` to
+`0x42b720`, reconstructed as `Units/evt/evt_world.c`. The original Gold
+folder remains open.
 
 Similarly, `DieGildeAddOn/ai/` holds the grouped `ai_` files even though no
 string attests the folder name `ai`:
@@ -446,12 +452,12 @@ its translation unit ([prefixes](naming_conventions.md#module-prefix-system)).
 | `gm_`, `he_`, `hst_`, `ahm_`, `amt_`, `cut_`, `gv_`, `gs_`, `lc_`, `rd_`, `sim_` | `DieGildeAddOn/game/` (and grouped `ai/`, `cutscenes/`, `messages/`, `windows/`) | attested game units and inferred subsystem splits |
 | `ai_` | `DieGildeAddOn/ai/` | inferred folder before `auxillary/plant.c` |
 | `main_`, `init_`, `io_`, `sv_`, `am_`, `ob_` | `DieGildeAddOn/main/`, `init/`, `game/` | inferred: client entry and state; `WinMain` is in `main/main.c` |
-| `ch_` | `Units/ch/` | inferred folder; tag `ch:` / `ch_t:` |
+| `ch_` | `Units/character/` | base catalog path corroborated by Gold's `ch:` and `ch_t:` tags and call sequences |
 | `pf_` | `Units/pathfind/pathfind.c` | base symbols corroborated by Gold callers and search tables |
 | `ecmd_` | `Units/script/` | base unit paths and Gold script registrations |
 | `evt_` | `Units/evt/` | inferred folder; tag `evt:` / `evt_t:` |
 | `msx_` | `Units/Msx/` | attested audio unit; music selection of the game part is in `DieGildeAddOn/game/` |
-| `sb_`, `sbs_` | `Units/sb/` | inferred: sample banks of the audio unit |
+| `sb_`, `sbs_` | `Units/sfx/` | base sample-bank unit and Gold's handle operations |
 | `snd_`, `rt_` | `DieGildeAddOn/game/`, `auxillary/` | game part (`routes.c`, `sound_control.c`) |
 | `srv_` | `DieGildeAddOnServer/` | server prefix (see [naming prefixes](naming_conventions.md#module-prefix-system)); server-named files are not moved by prefix below |
 | `nt_` | `Units/net/` | attested network unit |

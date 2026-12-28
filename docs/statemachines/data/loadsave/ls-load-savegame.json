@@ -290,7 +290,7 @@
       "event": "call",
       "calls": [
         "gm_KillAllSpieler",
-        "ch_ClearCharacters",
+        "ch_KillAllCharacter",
         "d3_ClearAllSceneContexts"
       ],
       "doc": "The running world is thrown away to make room for the saved one.",

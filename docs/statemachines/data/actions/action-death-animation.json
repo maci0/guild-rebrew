@@ -249,8 +249,8 @@
       "event": "tick",
       "calls": [
         "he_AssignActionSlot",
-        "ch_CancelActionQueue",
-        "ch_CreateAction",
+        "ch_Abort",
+        "ch_Action",
         "gm_AddTime"
       ],
       "doc": "The dead character loses its home and sinks to the ground. Clears byte +8 and the home pointer +0x16c. With a character object: cancels its action queue and queues character action 0x36 with animation bewegung/zu_boden_sinken. due = now + 1 hour.",

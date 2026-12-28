@@ -781,8 +781,8 @@ typedef struct {
 
 void* gm_LookupEntityRecordById(int);
 unsigned short gm_RandomMod(int);
-int ch_QueuePlayAnimation(char* e, char* name, int param);
-char* ch_CreateAction(char*, int, int, int, int);
+int ch_PlayAnimation(char* e, char* name, int param);
+char* ch_Action(char*, int, int, int, int);
 void* evt_FindScriptById(int a);
 void evt_RequestScriptExit(void* a);
 int cm_SendCopyEntityData(void* msg);
@@ -992,8 +992,8 @@ void he_CharacterBehavior(char* u, int where)
 		if (gm_RandomMod(100) > 40) {
 			char g[3][0x20] = {"gestik/durch_haar_fahr", "gestik/kopf_kratzen", "gestik/mit_faust_droh"};
 
-			ch_QueuePlayAnimation(e->character_instance.p, g[gm_RandomMod(3)], gm_RandomMod(3) + 1);
-			ch_QueuePlayAnimation(e->character_instance.p, g[gm_RandomMod(3)], gm_RandomMod(3) + 1);
+			ch_PlayAnimation(e->character_instance.p, g[gm_RandomMod(3)], gm_RandomMod(3) + 1);
+			ch_PlayAnimation(e->character_instance.p, g[gm_RandomMod(3)], gm_RandomMod(3) + 1);
 		}
 		else {
 			world = *(int*) (((char*) d3_ActiveScene) + 0xb0);
@@ -1001,7 +1001,7 @@ void he_CharacterBehavior(char* u, int where)
 			n = ch_GenerateNearbyWalkablePoints((float*) where, n, (float*) list);
 			for (i = 0; i < n; i++) {
 				if (d3sm_3D2SuperMap((float*) world, list[i], &b, &a, (float*) &c) != 0) {
-					r = ch_CreateAction(e->character_instance.p, 0x2d, b, a, 0);
+					r = ch_Action(e->character_instance.p, 0x2d, b, a, 0);
 					strcpy(r + 0x70, "he_CharacterBehavior");
 				}
 			}

@@ -490,7 +490,7 @@
   {
     "functions": ["gm_CancelEntityActionQueue"],
     "verdict": "stateless",
-    "reason": "Command helper that, for a set flag and a known person, hands the person's character instance to ch_CancelActionQueue."
+    "reason": "Command helper that, for a set flag and a known person, hands the person's character instance to ch_Abort."
   },
   {
     "functions": ["gm_CheckBuildingCategoryForItem"],

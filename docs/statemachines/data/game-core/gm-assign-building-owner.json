@@ -212,7 +212,7 @@
       "guard": "is_client",
       "calls": [
         "d3_SelectSceneContext",
-        "ch_EnsureCharacterMeshes",
+        "ch_InflateCharacter",
         "SelectTextureSet"
       ],
       "doc": "Carts based at this building now belong to the new owner and are repainted in the owner's colour.",

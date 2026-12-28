@@ -270,7 +270,7 @@
       "calls": [
         "main_InitFrameProfile",
         "d3_ResetSceneContextIndices",
-        "ch_InitActionQueue",
+        "ch_Open",
         "d3_InitRenderVertexBuffers",
         "ai_InitContextAndGoodsLists",
         "ahm_ReloadAlchemyPrototypes",

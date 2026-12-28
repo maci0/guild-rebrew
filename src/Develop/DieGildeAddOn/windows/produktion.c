@@ -19285,7 +19285,7 @@ void d2_RunKerkerZelleMenu(char* record, char* universe)
 	}
 
 	if (created != 0 && entity != 0) {
-		ch_DestroyCharacter((char*) created);
+		ch_Kill((char*) created);
 		*(char**) (entity + 0x184) = 0;
 	}
 }

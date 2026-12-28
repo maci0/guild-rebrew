@@ -39,7 +39,7 @@
       "basis": "source"
     },
     {
-      "function": "d3sm_GetSceneSuperMap",
+      "function": "ch_GetSupermapForUniverse",
       "module": "GOLDTL",
       "va": "0x004026f0",
       "basis": "source"
@@ -180,7 +180,7 @@
     {
       "id": "d3sm-scene-supermap",
       "label": "Scene path supermap on demand",
-      "doc": "Each scene context keeps its path supermap pointer at scene+0xb0. d3sm_GetSceneSuperMap (or d3sm_GetObjectSuperMap for the scene of an object) returns it and builds it on first use from the scene's floor with resolution scene+0xb4.",
+      "doc": "Each scene context keeps its path supermap pointer at scene+0xb0. ch_GetSupermapForUniverse (or ch_GetSupermap for the scene of an object) returns it and builds it on first use from the scene's floor with resolution scene+0xb4.",
       "machine": "d3sm-scene-supermap"
     },
     {

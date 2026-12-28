@@ -95,7 +95,7 @@ int* sb_PlayByName(char* bank, char* name, int loop, int pan, int vol, int a, in
 int sb_SetVolume(int* voice, int vol);
 void sb_Stop(int* voice, int fade);
 int _ftol(void);
-int ch_CountCharactersNear(int a, int b, char* buf, int d);
+int ch_GetCharacterCountRadius(int a, int b, char* buf, int d);
 void d3_TransformPoint(int a, int b, char* buf);
 void d3snd_SetSampleBasevolume(int a, int b);
 unsigned short* gm_StartFilteredEntitySearch(int, ...);
@@ -1172,7 +1172,7 @@ void gm_UpdateAmbientAudio(void)
 		if (((int) snd_MarketAmbientVoice) != 0 && ((int*) gm_MarketEntity) != 0) {
 			i = *(int*) ((char*) ((int*) gm_MarketEntity) + 0x61);
 			d3_TransformPoint(i, i + 0x4c, buf);
-			i = ch_CountCharactersNear(0, 0, buf, 0x44610000) * 0x14;
+			i = ch_GetCharacterCountRadius(0, 0, buf, 0x44610000) * 0x14;
 			if (i >= 0x7f) {
 				i = 0x7f;
 			}
@@ -1222,7 +1222,7 @@ void gm_UpdateAmbientAudio(void)
 				msx_ActiveAmbientTrackIdx = (int) msx_StartAmbientTrack("Athmos\\Athmo_Witshaus.mp3", 5);
 				return;
 			}
-			fv = (float) (ch_CountCharacters(d3_CurrentContextIndex, 0) * 9);
+			fv = (float) (ch_GetCharacterCount(d3_CurrentContextIndex, 0) * 9);
 			fv = flt_64 < fv ? flt_64 : fv;
 			msx_SetTrackVolume((Chan_14cc460*) msx_ActiveAmbientTrackIdx, fv);
 			return;
@@ -1231,7 +1231,7 @@ void gm_UpdateAmbientAudio(void)
 			if (CAT != 7 || p == 0 || *(short*) p != 0xf7) {
 				goto label;
 			}
-			fv = (float) (ch_CountCharacters(d3_CurrentContextIndex, 0) * 6);
+			fv = (float) (ch_GetCharacterCount(d3_CurrentContextIndex, 0) * 6);
 			fv = flt_64 < fv ? flt_64 : fv;
 			if (msx_ActiveAmbientTrackIdx == 0) {
 				msx_ActiveAmbientTrackIdx = (int) msx_StartAmbientTrack("Athmos\\Athmo_Schreibstube.mp3", fv);
@@ -1240,7 +1240,7 @@ void gm_UpdateAmbientAudio(void)
 			msx_SetTrackVolume((Chan_14cc460*) msx_ActiveAmbientTrackIdx, fv);
 			return;
 		}
-		fv = (float) (ch_CountCharacters(d3_CurrentContextIndex, 0) * 6);
+		fv = (float) (ch_GetCharacterCount(d3_CurrentContextIndex, 0) * 6);
 		fv = flt_64 < fv ? flt_64 : fv;
 		if (msx_ActiveAmbientTrackIdx == 0) {
 			if (*(int*) ((char*) d2_VisitedBuilding + 0x95) == -1) {

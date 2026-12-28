@@ -581,7 +581,7 @@
   {
     "va": 4204048,
     "size": 212,
-    "name": "fcn.00402610",
+    "name": "ch_GetSupermap",
     "extent_history": [
       {
         "old_size": 212,
@@ -602,7 +602,7 @@
   {
     "va": 4204272,
     "size": 185,
-    "name": "fcn.004026f0",
+    "name": "ch_GetSupermapForUniverse",
     "extent_history": [
       {
         "old_size": 185,
@@ -623,7 +623,7 @@
   {
     "va": 4204464,
     "size": 404,
-    "name": "fcn.004027b0",
+    "name": "ch_HandleFades",
     "extent_history": [
       {
         "old_size": 404,
@@ -686,7 +686,7 @@
   {
     "va": 4205216,
     "size": 1,
-    "name": "fcn.00402aa0",
+    "name": "ch_InflateCharacter",
     "extent_history": [
       {
         "old_size": null,
@@ -721,7 +721,7 @@
   {
     "va": 4205312,
     "size": 127,
-    "name": "fcn.00402b00",
+    "name": "ch_MoveToDummy",
     "extent_history": [
       {
         "old_size": 160,
@@ -749,7 +749,7 @@
   {
     "va": 4205472,
     "size": 88,
-    "name": "fcn.00402ba0",
+    "name": "ch_GetCharacterCount",
     "extent_history": [
       {
         "old_size": 88,
@@ -770,7 +770,7 @@
   {
     "va": 4205568,
     "size": 136,
-    "name": "fcn.00402c00",
+    "name": "ch_GetCharacterCountRadius",
     "extent_history": [
       {
         "old_size": 136,
@@ -833,7 +833,7 @@
   {
     "va": 4206576,
     "size": 66,
-    "name": "fcn.00402ff0",
+    "name": "ch_SetNewPosition",
     "extent_history": [
       {
         "old_size": 66,
@@ -854,7 +854,7 @@
   {
     "va": 4206656,
     "size": 149,
-    "name": "fcn.00403040",
+    "name": "ch_RestorePosition",
     "extent_history": [
       {
         "old_size": 149,
@@ -875,7 +875,7 @@
   {
     "va": 4206816,
     "size": 284,
-    "name": "fcn.004030e0",
+    "name": "ch_Kill",
     "extent_history": [
       {
         "old_size": 288,
@@ -903,7 +903,7 @@
   {
     "va": 4207216,
     "size": 63,
-    "name": "fcn.00403270",
+    "name": "ch_CreateByHandle",
     "extent_history": [
       {
         "old_size": 64,
@@ -917,7 +917,7 @@
   {
     "va": 4207280,
     "size": 68,
-    "name": "fcn.004032b0",
+    "name": "ch_FindCharacter",
     "extent_history": [
       {
         "old_size": 80,
@@ -931,7 +931,7 @@
   {
     "va": 4207360,
     "size": 42,
-    "name": "fcn.00403300",
+    "name": "ch_FindCharacterByObj",
     "extent_history": [
       {
         "old_size": 48,
@@ -945,7 +945,7 @@
   {
     "va": 4207408,
     "size": 176,
-    "name": "fcn.00403330"
+    "name": "ch_SetCharacterDetail"
   },
   {
     "va": 4207584,
@@ -1027,7 +1027,7 @@
   {
     "va": 4209552,
     "size": 48,
-    "name": "fcn.00403b90"
+    "name": "ch_Load"
   },
   {
     "va": 4209600,
@@ -1088,7 +1088,7 @@
   {
     "va": 4210208,
     "size": 801,
-    "name": "fcn.00403e20",
+    "name": "ch_UpdateTransport",
     "extent_history": [
       {
         "old_size": 801,
@@ -1123,12 +1123,12 @@
   {
     "va": 4211376,
     "size": 80,
-    "name": "fcn.004042b0"
+    "name": "ch_CheckAniEnd"
   },
   {
     "va": 4211456,
     "size": 262,
-    "name": "fcn.00404300",
+    "name": "ch_AttachNextAni",
     "extent_history": [
       {
         "old_size": 272,
@@ -1142,7 +1142,7 @@
   {
     "va": 4211728,
     "size": 334,
-    "name": "fcn.00404410",
+    "name": "ch_CreateMorph",
     "extent_history": [
       {
         "old_size": 334,
@@ -1163,7 +1163,7 @@
   {
     "va": 4212064,
     "size": 89,
-    "name": "fcn.00404560",
+    "name": "ch_KillMorph",
     "extent_history": [
       {
         "old_size": 89,
@@ -1198,7 +1198,7 @@
   {
     "va": 4213248,
     "size": 342,
-    "name": "fcn.00404a00",
+    "name": "ch_AniPreload",
     "extent_history": [
       {
         "old_size": 342,
@@ -1219,7 +1219,7 @@
   {
     "va": 4213600,
     "size": 305,
-    "name": "fcn.00404b60",
+    "name": "ch_AniPreloadLowPoly",
     "extent_history": [
       {
         "old_size": 305,
@@ -1289,7 +1289,7 @@
   {
     "va": 4214624,
     "size": 283,
-    "name": "fcn.00404f60",
+    "name": "ch_UpdateAni",
     "extent_history": [
       {
         "old_size": 288,
@@ -1308,7 +1308,7 @@
   {
     "va": 4214976,
     "size": 110,
-    "name": "fcn.004050c0",
+    "name": "ch_DeleteAction",
     "extent_history": [
       {
         "old_size": 112,
@@ -1336,7 +1336,7 @@
   {
     "va": 4215088,
     "size": 78,
-    "name": "fcn.00405130",
+    "name": "ch_DeleteActionQueue",
     "extent_history": [
       {
         "old_size": 78,
@@ -1357,7 +1357,7 @@
   {
     "va": 4215168,
     "size": 68,
-    "name": "fcn.00405180",
+    "name": "ch_CheckActionDependencies",
     "extent_history": [
       {
         "old_size": 68,
@@ -1406,7 +1406,7 @@
   {
     "va": 4215712,
     "size": 260,
-    "name": "fcn.004053a0",
+    "name": "ch_UpdateCharacterHeight",
     "extent_history": [
       {
         "old_size": 272,
@@ -1420,7 +1420,7 @@
   {
     "va": 4215984,
     "size": 130,
-    "name": "fcn.004054b0",
+    "name": "ch_UpdateAction",
     "extent_history": [
       {
         "old_size": 144,
@@ -1434,7 +1434,7 @@
   {
     "va": 4216128,
     "size": 94,
-    "name": "fcn.00405540",
+    "name": "ch_PauseCharacter",
     "extent_history": [
       {
         "old_size": 96,
@@ -1448,7 +1448,7 @@
   {
     "va": 4216224,
     "size": 248,
-    "name": "fcn.004055a0",
+    "name": "ch_GetCameraPos",
     "extent_history": [
       {
         "old_size": 256,
@@ -1462,7 +1462,7 @@
   {
     "va": 4216480,
     "size": 66,
-    "name": "fcn.004056a0",
+    "name": "ch_SetCamera",
     "extent_history": [
       {
         "old_size": 66,
@@ -1483,7 +1483,7 @@
   {
     "va": 4216560,
     "size": 99,
-    "name": "fcn.004056f0",
+    "name": "ch_MoveCamera",
     "extent_history": [
       {
         "old_size": 99,
@@ -1546,7 +1546,7 @@
   {
     "va": 4217072,
     "size": 102,
-    "name": "fcn.004058f0",
+    "name": "ch_BackupSupermap",
     "extent_history": [
       {
         "old_size": 102,
@@ -1567,7 +1567,7 @@
   {
     "va": 4217184,
     "size": 227,
-    "name": "fcn.00405960",
+    "name": "ch_RestoreSupermap",
     "extent_history": [
       {
         "old_size": 227,
@@ -1588,7 +1588,7 @@
   {
     "va": 4217424,
     "size": 418,
-    "name": "fcn.00405a50",
+    "name": "ch_SetEntryBlocked",
     "extent_history": [
       {
         "old_size": 432,
@@ -1630,7 +1630,7 @@
   {
     "va": 4217968,
     "size": 247,
-    "name": "fcn.00405c70",
+    "name": "ch_GetNextPosition",
     "extent_history": [
       {
         "old_size": 256,
@@ -1644,7 +1644,7 @@
   {
     "va": 4218224,
     "size": 170,
-    "name": "fcn.00405d70",
+    "name": "ch_CheckForSamePosition",
     "extent_history": [
       {
         "old_size": 170,
@@ -1679,7 +1679,7 @@
   {
     "va": 4219168,
     "size": 87,
-    "name": "fcn.00406120",
+    "name": "ch_Abort",
     "extent_history": [
       {
         "old_size": 96,
@@ -1721,7 +1721,7 @@
   {
     "va": 4219408,
     "size": 105,
-    "name": "fcn.00406210",
+    "name": "ch_DeclareFunction",
     "extent_history": [
       {
         "old_size": 112,
@@ -1735,7 +1735,7 @@
   {
     "va": 4219520,
     "size": 187,
-    "name": "fcn.00406280",
+    "name": "ch_PlayAni",
     "extent_history": [
       {
         "old_size": 187,
@@ -1756,7 +1756,7 @@
   {
     "va": 4219712,
     "size": 97,
-    "name": "fcn.00406340",
+    "name": "ch_PlayAnimation",
     "extent_history": [
       {
         "old_size": 112,
@@ -1770,7 +1770,7 @@
   {
     "va": 4219824,
     "size": 91,
-    "name": "fcn.004063b0",
+    "name": "ch_PlayAnimationSpeed",
     "extent_history": [
       {
         "old_size": 96,
@@ -1784,7 +1784,7 @@
   {
     "va": 4219920,
     "size": 248,
-    "name": "fcn.00406410",
+    "name": "ch_SittingDown",
     "extent_history": [
       {
         "old_size": 256,
@@ -1798,7 +1798,7 @@
   {
     "va": 4220176,
     "size": 75,
-    "name": "fcn.00406510",
+    "name": "ch_SitDown",
     "extent_history": [
       {
         "old_size": 80,
@@ -1812,7 +1812,7 @@
   {
     "va": 4220256,
     "size": 87,
-    "name": "fcn.00406560",
+    "name": "ch_StandUp",
     "extent_history": [
       {
         "old_size": 87,
@@ -1833,7 +1833,7 @@
   {
     "va": 4220352,
     "size": 175,
-    "name": "fcn.004065c0",
+    "name": "ch_GettingUp",
     "extent_history": [
       {
         "old_size": 176,
@@ -1847,7 +1847,7 @@
   {
     "va": 4220528,
     "size": 93,
-    "name": "fcn.00406670",
+    "name": "ch_GetUp",
     "extent_history": [
       {
         "old_size": 96,
@@ -1861,7 +1861,7 @@
   {
     "va": 4220624,
     "size": 377,
-    "name": "fcn.004066d0",
+    "name": "ch_UsingGate",
     "extent_history": [
       {
         "old_size": 384,
@@ -1903,7 +1903,7 @@
   {
     "va": 4221456,
     "size": 148,
-    "name": "fcn.00406a10",
+    "name": "ch_TakeObject",
     "extent_history": [
       {
         "old_size": 160,
@@ -1917,7 +1917,7 @@
   {
     "va": 4221616,
     "size": 148,
-    "name": "fcn.00406ab0",
+    "name": "ch_TakeObjectLeft",
     "extent_history": [
       {
         "old_size": 160,
@@ -1945,7 +1945,7 @@
   {
     "va": 4222064,
     "size": 147,
-    "name": "fcn.00406c70",
+    "name": "ch_DropObject",
     "extent_history": [
       {
         "old_size": 160,
@@ -1959,7 +1959,7 @@
   {
     "va": 4222224,
     "size": 147,
-    "name": "fcn.00406d10",
+    "name": "ch_DropObjectLeft",
     "extent_history": [
       {
         "old_size": 160,
@@ -1973,7 +1973,7 @@
   {
     "va": 4222384,
     "size": 191,
-    "name": "fcn.00406db0",
+    "name": "ch_LookAt",
     "extent_history": [
       {
         "old_size": 304,
@@ -1994,7 +1994,7 @@
   {
     "va": 4222576,
     "size": 103,
-    "name": "fcn.00406e70",
+    "name": "ch_ChangeMesh",
     "extent_history": [
       {
         "old_size": null,
@@ -2022,7 +2022,7 @@
   {
     "va": 4222688,
     "size": 1102,
-    "name": "fcn.00406ee0",
+    "name": "ch_GetPossibleEntryDummyHelper",
     "extent_history": [
       {
         "old_size": 1102,
@@ -2043,7 +2043,7 @@
   {
     "va": 4223792,
     "size": 96,
-    "name": "fcn.00407330",
+    "name": "ch_GetPossibleEntryDummy",
     "extent_history": [
       {
         "old_size": 736,
@@ -2085,7 +2085,7 @@
   {
     "va": 4224528,
     "size": 326,
-    "name": "fcn.00407610",
+    "name": "ch_SetCharacterHeight",
     "extent_history": [
       {
         "old_size": 336,
@@ -2099,7 +2099,7 @@
   {
     "va": 4224864,
     "size": 159,
-    "name": "fcn.00407760",
+    "name": "ch_GetWaypoints",
     "extent_history": [
       {
         "old_size": 159,
@@ -2120,7 +2120,7 @@
   {
     "va": 4225024,
     "size": 455,
-    "name": "fcn.00407800",
+    "name": "ch_AttachObject",
     "extent_history": [
       {
         "old_size": 464,
@@ -2148,7 +2148,7 @@
   {
     "va": 4225488,
     "size": 30,
-    "name": "fcn.004079d0",
+    "name": "ch_Null",
     "extent_history": [
       {
         "old_size": 960,
@@ -2176,7 +2176,7 @@
   {
     "va": 4225520,
     "size": 915,
-    "name": "fcn.004079f0",
+    "name": "ch_Drehen",
     "extent_history": [
       {
         "old_size": null,
@@ -2204,7 +2204,7 @@
   {
     "va": 4226448,
     "size": 146,
-    "name": "fcn.00407d90",
+    "name": "ch_CheckForCollision",
     "extent_history": [
       {
         "old_size": 146,
@@ -2225,7 +2225,7 @@
   {
     "va": 4226608,
     "size": 1006,
-    "name": "fcn.00407e30",
+    "name": "ch_FindUnblocked",
     "extent_history": [
       {
         "old_size": 1008,
@@ -2309,7 +2309,7 @@
   {
     "va": 4227696,
     "size": 91,
-    "name": "fcn.00408270",
+    "name": "ch_3DToMap",
     "extent_history": [
       {
         "old_size": 91,
@@ -2344,7 +2344,7 @@
   {
     "va": 4227872,
     "size": 534,
-    "name": "fcn.00408320",
+    "name": "ch_CreateCollisionPoints",
     "extent_history": [
       {
         "old_size": 534,
@@ -2365,7 +2365,7 @@
   {
     "va": 4228416,
     "size": 2776,
-    "name": "fcn.00408540",
+    "name": "ch_GetNewPath",
     "extent_history": [
       {
         "old_size": 2784,
@@ -2470,7 +2470,7 @@
   {
     "va": 4232384,
     "size": 1044,
-    "name": "fcn.004094c0",
+    "name": "ch_WalkOnPathInit",
     "extent_history": [
       {
         "old_size": 1056,
@@ -2498,7 +2498,7 @@
   {
     "va": 4233440,
     "size": 505,
-    "name": "fcn.004098e0",
+    "name": "ch_WalkOnPathSound",
     "extent_history": [
       {
         "old_size": 505,
@@ -2519,7 +2519,7 @@
   {
     "va": 4233952,
     "size": 419,
-    "name": "fcn.00409ae0",
+    "name": "ch_WalkOnPathAttachAni",
     "extent_history": [
       {
         "old_size": 432,
@@ -2533,7 +2533,7 @@
   {
     "va": 4234384,
     "size": 1383,
-    "name": "fcn.00409c90",
+    "name": "ch_WalkOnPathHandlePath",
     "extent_history": [
       {
         "old_size": 1392,
@@ -2610,7 +2610,7 @@
   {
     "va": 4237824,
     "size": 3370,
-    "name": "fcn.0040aa00",
+    "name": "ch_WalkOnPathRC",
     "extent_history": [
       {
         "old_size": null,
@@ -2638,7 +2638,7 @@
   {
     "va": 4241200,
     "size": 188,
-    "name": "fcn.0040b730",
+    "name": "ch_WalkToDummy",
     "extent_history": [
       {
         "old_size": 192,
@@ -2652,7 +2652,7 @@
   {
     "va": 4241392,
     "size": 299,
-    "name": "fcn.0040b7f0",
+    "name": "ch_WalkToRandomDummy",
     "extent_history": [
       {
         "old_size": 304,
@@ -2666,7 +2666,7 @@
   {
     "va": 4241696,
     "size": 219,
-    "name": "fcn.0040b920",
+    "name": "ch_WalkToDummyAndRotate",
     "extent_history": [
       {
         "old_size": 219,
@@ -2687,7 +2687,7 @@
   {
     "va": 4241920,
     "size": 36,
-    "name": "fcn.0040ba00",
+    "name": "ch_ActSetVisible",
     "extent_history": [
       {
         "old_size": 36,
@@ -2708,7 +2708,7 @@
   {
     "va": 4241968,
     "size": 833,
-    "name": "fcn.0040ba30",
+    "name": "ch_Fade",
     "extent_history": [
       {
         "old_size": 848,
@@ -2736,7 +2736,7 @@
   {
     "va": 4242816,
     "size": 58,
-    "name": "fcn.0040bd80",
+    "name": "ch_Pause",
     "extent_history": [
       {
         "old_size": 58,
@@ -2757,7 +2757,7 @@
   {
     "va": 4242880,
     "size": 26,
-    "name": "fcn.0040bdc0",
+    "name": "ch_Init",
     "extent_history": [
       {
         "old_size": 26,
@@ -2778,7 +2778,7 @@
   {
     "va": 4242912,
     "size": 484,
-    "name": "fcn.0040bde0",
+    "name": "ch_Open",
     "extent_history": [
       {
         "old_size": 496,
@@ -2792,7 +2792,7 @@
   {
     "va": 4243408,
     "size": 155,
-    "name": "fcn.0040bfd0",
+    "name": "ch_Close",
     "extent_history": [
       {
         "old_size": 155,
@@ -2813,7 +2813,7 @@
   {
     "va": 4243568,
     "size": 40,
-    "name": "fcn.0040c070",
+    "name": "ch_KillAllCharacter",
     "extent_history": [
       {
         "old_size": 40,
@@ -2834,7 +2834,7 @@
   {
     "va": 4243616,
     "size": 127,
-    "name": "fcn.0040c0a0",
+    "name": "ch_CreateAction",
     "extent_history": [
       {
         "old_size": 128,
@@ -2848,7 +2848,7 @@
   {
     "va": 4243744,
     "size": 264,
-    "name": "fcn.0040c120",
+    "name": "ch_Action",
     "extent_history": [
       {
         "old_size": 272,
@@ -2862,7 +2862,7 @@
   {
     "va": 4244016,
     "size": 198,
-    "name": "fcn.0040c230",
+    "name": "ch_ActionCallback",
     "extent_history": [
       {
         "old_size": 208,
@@ -2876,7 +2876,7 @@
   {
     "va": 4244224,
     "size": 83,
-    "name": "fcn.0040c300",
+    "name": "ch_KillCallbacks",
     "extent_history": [
       {
         "old_size": 83,

@@ -212,8 +212,8 @@
         "d3_FindSceneObject",
         "d3_TransformPoint",
         "gm_RandomMod",
-        "ch_CreateAtPosition",
-        "ch_PreloadCharacterMotions",
+        "ch_Load",
+        "ch_AniPreload",
         "d3_BindEntitySceneObject"
       ],
       "doc": "The puller appears at the building's transporter spot: a random worker type for hand carts, a horse for the large cart.",

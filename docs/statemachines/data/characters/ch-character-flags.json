@@ -14,13 +14,13 @@
       "basis": "source"
     },
     {
-      "function": "ch_RunAnimationEvent",
+      "function": "ch_SittingDown",
       "module": "GOLDTL",
       "va": "0x00406410",
       "basis": "source"
     },
     {
-      "function": "ch_SetAnimationPaused",
+      "function": "ch_PauseCharacter",
       "module": "GOLDTL",
       "va": "0x00405540",
       "basis": "source"
@@ -32,13 +32,13 @@
       "basis": "source"
     },
     {
-      "function": "ch_BuildWalkPath",
+      "function": "ch_WalkOnPathInit",
       "module": "GOLDTL",
       "va": "0x004094c0",
       "basis": "source"
     },
     {
-      "function": "ch_ClearSitting",
+      "function": "ch_StandUp",
       "module": "GOLDTL",
       "va": "0x00406560",
       "basis": "source"
@@ -56,13 +56,13 @@
       "basis": "source"
     },
     {
-      "function": "ch_UpdateFades",
+      "function": "ch_HandleFades",
       "module": "GOLDTL",
       "va": "0x004027b0",
       "basis": "source"
     },
     {
-      "function": "ch_UpdateFade",
+      "function": "ch_Fade",
       "module": "GOLDTL",
       "va": "0x0040ba30",
       "basis": "source"
@@ -74,7 +74,7 @@
       "basis": "source"
     },
     {
-      "function": "ch_UpdatePendingPositions",
+      "function": "ch_RestorePosition",
       "module": "GOLDTL",
       "va": "0x00403040",
       "basis": "source"
@@ -184,7 +184,7 @@
     },
     {
       "id": "separation-applied",
-      "label": "ch_UpdatePendingPositions()",
+      "label": "ch_RestorePosition()",
       "doc": "The stored push was applied to the character's position."
     },
     {
@@ -204,12 +204,12 @@
     },
     {
       "id": "pause",
-      "label": "ch_SetAnimationPaused(1)",
+      "label": "ch_PauseCharacter(1)",
       "doc": "Game code freezes the character's animation."
     },
     {
       "id": "resume",
-      "label": "ch_SetAnimationPaused(0)",
+      "label": "ch_PauseCharacter(0)",
       "doc": "Game code lets the frozen character animate again."
     },
     {
@@ -219,7 +219,7 @@
     },
     {
       "id": "walk-start",
-      "label": "ch_BuildWalkPath()",
+      "label": "ch_WalkOnPathInit()",
       "doc": "A walk action computed its path and starts."
     },
     {
@@ -229,7 +229,7 @@
     },
     {
       "id": "stand-up-done",
-      "label": "ch_ClearSitting()",
+      "label": "ch_StandUp()",
       "doc": "The stand up clip finished and the character is on its feet."
     },
     {
@@ -330,7 +330,7 @@
       "actions": [
         "pending_pos = 0"
       ],
-      "src": "ch_UpdatePendingPositions:28",
+      "src": "ch_RestorePosition:28",
       "doc": "The push was applied, so nothing is waiting any more."
     },
     {
@@ -340,7 +340,7 @@
       "actions": [
         "anim_event = 1"
       ],
-      "src": "ch_RunAnimationEvent:10",
+      "src": "ch_SittingDown:10",
       "doc": "The character belongs to an animation event until its clip ends."
     },
     {
@@ -351,7 +351,7 @@
         "sitting = 1"
       ],
       "doc": "Flag 0x2 is cleared on the next line; fire anim-event-end as well.",
-      "src": "ch_RunAnimationEvent:32"
+      "src": "ch_SittingDown:32"
     },
     {
       "from": "live",
@@ -360,7 +360,7 @@
       "actions": [
         "anim_event = 0"
       ],
-      "src": "ch_RunAnimationEvent:33",
+      "src": "ch_SittingDown:33",
       "doc": "The animation event released the character."
     },
     {
@@ -370,7 +370,7 @@
       "actions": [
         "paused = 1"
       ],
-      "src": "ch_SetAnimationPaused:17",
+      "src": "ch_PauseCharacter:17",
       "doc": "The character is frozen and skipped by the per frame update."
     },
     {
@@ -380,7 +380,7 @@
       "actions": [
         "paused = 0"
       ],
-      "src": "ch_SetAnimationPaused:25",
+      "src": "ch_PauseCharacter:25",
       "doc": "The character animates again."
     },
     {
@@ -400,7 +400,7 @@
       "actions": [
         "walk_debug = 0"
       ],
-      "src": "ch_BuildWalkPath:23",
+      "src": "ch_WalkOnPathInit:23",
       "doc": "A new walk clears the debug marker."
     },
     {
@@ -420,7 +420,7 @@
       "actions": [
         "sitting = 0"
       ],
-      "src": "ch_ClearSitting:19",
+      "src": "ch_StandUp:19",
       "doc": "The character no longer counts as sitting."
     },
     {
@@ -450,7 +450,7 @@
       "actions": [
         "fading = 1"
       ],
-      "doc": "Also ch_UpdateFade:48, which clears flag 0x4000 in the same statement.",
+      "doc": "Also ch_Fade:48, which clears flag 0x4000 in the same statement.",
       "src": "ch_StartFade:28"
     },
     {
@@ -460,8 +460,8 @@
       "actions": [
         "fading = 0"
       ],
-      "doc": "The character is now fully visible or fully gone, so the fade bit is cleared, also in ch_UpdateFade:90.",
-      "src": "ch_UpdateFades:37"
+      "doc": "The character is now fully visible or fully gone, so the fade bit is cleared, also in ch_Fade:90.",
+      "src": "ch_HandleFades:37"
     },
     {
       "from": "live",
@@ -510,7 +510,7 @@
       "actions": [
         "crowd_marked = 1"
       ],
-      "src": "ch_UpdateFade:60",
+      "src": "ch_Fade:60",
       "doc": "Somebody waits to fade in at this character's place."
     },
     {
@@ -520,16 +520,16 @@
       "actions": [
         "crowd_marked = 0"
       ],
-      "src": "ch_UpdateFade:48",
+      "src": "ch_Fade:48",
       "doc": "The waiting mark is cleared."
     }
   ],
   "notes": [
     "Bit 0x0200 forces the low poly model (ch_Updatelowpoly:18) and bit 0x8000 blocks the idle avoidance walk (ch_Update:49). cut_SpawnCombatActor:34 sets 0x8000. The script command SetLowPoly sets 0x0200 (SetLowPoly:11) and clears it (SetLowPoly:14).",
     "Mask 0x0400 is set by d3_UpdateConquerFlag:19 on the character of the entity that conquered a flag; the reconstructed C contains no reader, so its effect is unknown.",
-    "Other writers outside this slice's candidate list: d2_DispatchDebugHotkey:131 sets 0x1000 on a debug-spawned character, d2_ChooseCharacterModel:189 sets 0x0008 on the model shown in the character choice screen, and ch_WalkOnPath58:47 clears 0x0008 when that walk starts.",
-    "Bit 0x0002 is also set and cleared by ch_ExecPlayAnimation:12,18 and set by ch_ExecuteAttachAnimation:11, bit 0x0004 by ch_SetAnimationPaused:17. Those files are outside this slice's candidate list.",
-    "Bit 0x0008 is set at every walk removal path while ch_SceneDebugSwitch is nonzero: ch_WalkOnPath:35,104,133, ch_UpdateWalkOnPath:89,170, ch_StartWalkAnimation:29, ch_BuildWalkPath:48,115, ch_WalkOnPath58:122,164,175,256.",
+    "Other writers outside this slice's candidate list: d2_DispatchDebugHotkey:131 sets 0x1000 on a debug-spawned character, d2_ChooseCharacterModel:189 sets 0x0008 on the model shown in the character choice screen, and ch_WalkOnPathRC:47 clears 0x0008 when that walk starts.",
+    "Bit 0x0002 is also set and cleared by ch_PlayAni:12,18 and set by ch_ChangeMesh:11, bit 0x0004 by ch_PauseCharacter:17. Those files are outside this slice's candidate list.",
+    "Bit 0x0008 is set at every walk removal path while ch_SceneDebugSwitch is nonzero: ch_WalkOnPath:35,104,133, ch_WalkOnPathHandlePath:89,170, ch_WalkOnPathAttachAni:29, ch_WalkOnPathInit:48,115, ch_WalkOnPathRC:122,164,175,256.",
     "In ch_ApplyCharacterSeparation the set (0x00402f62) and clear (0x00402fcd) of bit 0x0001 were read from the disassembly.",
     "GOLD ch_SetVisible also refreshes object lighting when showing.",
     "ch_ApplyCharacterSeparation (0x00402d00), the only setter of bit 0x0001 listed here, has no call, jump or data reference in GoldTL (byte scan; a computed pointer is not ruled out), so it is probably unused in the shipped game."

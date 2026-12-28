@@ -912,9 +912,9 @@
     "reason": "Sets the character node position, places it on the ground and moves its attached and low poly models along (Gold also refreshes lighting)."
   },
   {
-    "functions": ["ch_FindCharacterByKey", "ch_FindCharacterByName"],
+    "functions": ["ch_FindCharacterByObj", "ch_FindCharacter"],
     "verdict": "lookup",
-    "reason": "ch_FindCharacterByName and ch_FindCharacterByKey return the first of the 768 character slots whose model name (case-insensitive) or key at +0x34 matches."
+    "reason": "ch_FindCharacter and ch_FindCharacterByObj return the first of the 768 character slots whose model name (case-insensitive) or key at +0x34 matches."
   },
   {
     "functions": ["ls_AssignSavegameSlot"],

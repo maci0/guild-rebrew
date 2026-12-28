@@ -1931,7 +1931,7 @@ void d3_ApplyGraphicsOptions(void)
 		++slot;
 	} while ((long) slot < (long) ((*(Object * (*) [768]) ch_Storage.ch_CharacterSlots) + 768));
 
-	ch_SetLowPolyMode((*(Byte*) &io_GameOptions.d3_OptCharacterDetail));
+	ch_SetCharacterDetail((*(Byte*) &io_GameOptions.d3_OptCharacterDetail));
 	cameraIndex = (unsigned int) (*(Byte*) &io_GameOptions.d3_OptCameraLimits) << 3;
 	*(CameraPair*) &d3_CameraMinHeight = *(CameraPair*) ((char*) d3_CameraPosPresets + cameraIndex);
 	*(CameraPair*) &d3_CameraMaxHeight = *(CameraPair*) ((char*) d3_CameraDirPresets + cameraIndex);
@@ -2017,7 +2017,7 @@ void d3_ApplyGraphicsOptions(void)
 			((Node**) ch_Storage.ch_CharacterSlots)[i]->flags->mirror = ch_DefaultMirrorFlag;
 		}
 	}
-	ch_SetLowPolyMode(io_GameOptions.d3_OptCharacterDetail);
+	ch_SetCharacterDetail(io_GameOptions.d3_OptCharacterDetail);
 	(*(CameraPreset*) &d3_CameraMinHeight) = d3_CameraPosPresets[io_GameOptions.d3_OptCameraLimits];
 	(*(CameraPreset*) &d3_CameraMaxHeight) = d3_CameraDirPresets[io_GameOptions.d3_OptCameraLimits];
 	if ((*(unsigned char*) &gm_InWorldHud)) {

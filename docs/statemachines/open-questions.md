@@ -2204,7 +2204,7 @@ instruction, and edition differences.
 
 - init_LoadGebaeudeScene is read from C. The branch structure of init_LoadObjektScene was read from the GoldTL bytes at 0x510c90; it agrees with the C source. init_LoadGebaeudeScene: GOLD 0x0050dc30, GOLDDE 0x0050dc30, GOLDTL 0x005110d0 and GOLDDETL 0x004fbda0. init_LoadObjektScene: GOLD 0x0050d7f0, GOLDDE 0x0050d7f0, GOLDTL 0x00510c90 and GOLDDETL 0x004fb960.
 - Both functions pause the game clock callback (gm_AdvanceGameClock) around the load when mode bit 0x08 is set and it was not already paused, and resume it on every exit path.
-- Differences of init_LoadObjektScene: it fades before the cache check with loop flags | 0x100080 (the Gebaeude version uses | 0x80 and, for a first load, also fades when d2_InsideBuildingActive is set), traverses with mask 0x1e0 instead of 0x160, calls ch_PlaceOnGround for characters that keep their position, and on a failed d3_LoadScene jumps straight to the clock resume (0x00510db7 and 0x00510e6b to 0x00511011) without selecting the saved context again.
+- Differences of init_LoadObjektScene: it fades before the cache check with loop flags | 0x100080 (the Gebaeude version uses | 0x80 and, for a first load, also fades when d2_InsideBuildingActive is set), traverses with mask 0x1e0 instead of 0x160, calls ch_UpdateCharacterHeight for characters that keep their position, and on a failed d3_LoadScene jumps straight to the clock resume (0x00510db7 and 0x00510e6b to 0x00511011) without selecting the saved context again.
 - When no free context exists the code reports "init_LoadGebaeudeScene:Could not find a free universe..." and still continues with index -1.
 - No transition back to unloaded exists in these two functions. d3_ResetSceneContextIndices, called from main_OpenEngine, is outside this slice.
 
@@ -2497,28 +2497,28 @@ instruction, and edition differences.
 ### [Action queue entry lifecycle](machines/characters/ch-action-entry-lifecycle.md)
 
 - ch_InsertAction returns 0 without taking an entry when the insert position is null (ch_InsertAction:10). An unregistered kind is stored as kind 0 with the requested kind as its first parameter.
-- ch_ClearActionQueue frees the waypoint buffer (+0xf4) of kind 0x2d entries before removing them (ch_ClearActionQueue:7).
+- ch_DeleteActionQueue frees the waypoint buffer (+0xf4) of kind 0x2d entries before removing them (ch_DeleteActionQueue:7).
 - For kind 0x2d with a supermap on the owner's scene, a target cell beyond the universe size removes the entry passed as insert position, not the new entry (ch_InsertAction:64).
 
 ### [Animation pause toggle](machines/characters/ch-animation-pause.md)
 
-- ch_GetCameraView in the same file maps a view index 0 to 3 to a fixed camera offset and rotation, lowered by 15 units for a sitting character. This lookup is not part of this machine.
-- GOLD has the same function under the name ch_SetAnimationPaused (0x00404c20, 94 bytes, RELOC), directly before ch_GetCameraView (0x00404c80); its body is identical to the GOLDTL one.
+- ch_GetCameraPos in the same file maps a view index 0 to 3 to a fixed camera offset and rotation, lowered by 15 units for a sitting character. This lookup is not part of this machine.
+- GOLD has the same function under the name ch_PauseCharacter (0x00404c20, 94 bytes, RELOC), directly before ch_GetCameraPos (0x00404c80); its body is identical to the GOLDTL one.
 
 ### [Animation slots and morph transitions](machines/characters/ch-ani-morph.md)
 
 - ch_CheckAniMorph has 1082 bytes in GOLD and 1085 in GOLDTL and GOLDDETL. The GOLDDETL body is the evidence.
-- The morph clip is named morph_<character pointer>. ch_FinishAni does nothing when a clip of that name already exists (ch_FinishAni:14).
+- The morph clip is named morph_<character pointer>. ch_CreateMorph does nothing when a clip of that name already exists (ch_CreateMorph:14).
 - The pending stream layer depends on byte +0x84: 1 selects layer 0x18, anything else 0x08; values of 1 or more are also used as attach mode (ch_CheckAniMorph:105).
 - ch_StartLoopingAnimation attaches a clip into the seat slot (+0x74) and clears +0x70 (ch_StartLoopingAnimation:6). The seat slot is not part of this machine.
 - ch_AttachAni loads walking and cart pulling streams as looping; GOLD reads the attach frame from 0x5f12a0.
-- ch_LoadCharacterMotion (ch_LoadCharacterMotion:9-30) is the writer of +0x80 and +0x84. ch_BuildWalkPath (GOLDTL 0x004094c0, ch_BuildWalkPath:10-20) releases the morph and clears +0x70, +0x7c and +0x80 like the walk start; it is not modelled as a separate event.
+- ch_AttachNextAni (ch_AttachNextAni:9-30) is the writer of +0x80 and +0x84. ch_WalkOnPathInit (GOLDTL 0x004094c0, ch_WalkOnPathInit:10-20) releases the morph and clears +0x70, +0x7c and +0x80 like the walk start; it is not modelled as a separate event.
 
 ### [Attached model follow (cart)](machines/characters/ch-attached-model-follow.md)
 
 - The model is turned to face the character.
-- On an overlay scene the floor height replaces the grid height unless it is more than 5 units lower; scenes with context index 0 add 3 units (ch_UpdateAttachedModelPosition:76).
-- The floor height variable is read uninitialized when the scene has no floor object and the cell type is neither 0 nor 13 (ch_UpdateAttachedModelPosition:76); the code is modeled as written.
+- On an overlay scene the floor height replaces the grid height unless it is more than 5 units lower; scenes with context index 0 add 3 units (ch_UpdateTransport:76).
+- The floor height variable is read uninitialized when the scene has no floor object and the cell type is neither 0 nor 13 (ch_UpdateTransport:76); the code is modeled as written.
 
 ### [Bepflanzung (planting) placement loop](machines/characters/ob-bepflanzung-dialog.md)
 
@@ -2532,32 +2532,32 @@ instruction, and edition differences.
 
 ### [Character action dispatch](machines/characters/ch-action-queue.md)
 
-- ch_DeclareAction accepts kinds up to 63 (signed compare) and refuses a slot that already has a handler.
-- After the handler and the counter increment, ch_ExecuteAction runs the entry's completion callback when it is due; see ch-action-completion-latch.
+- ch_DeclareFunction accepts kinds up to 63 (signed compare) and refuses a slot that already has a handler.
+- After the handler and the counter increment, ch_UpdateAction runs the entry's completion callback when it is due; see ch-action-completion-latch.
 - ch_InsertAction replaces a kind without a registered handler by kind 0 and stores the original kind in the first parameter (ch_InsertAction:13, ch_InsertAction:69).
 - Handlers without a child machine here (kinds 7, 0, 23, 46, 49 to 55, 52) live in files outside this slice's candidate list.
-- The third ch_DeclareAction argument is the parameter count copied by ch_InsertAction: 3 for the walk kinds and ch_Move2Universe, 5 for UsingGate, 2 for the turn, 1 or 0 for the rest.
+- The third ch_DeclareFunction argument is the parameter count copied by ch_InsertAction: 3 for the walk kinds and ch_Move2Universe, 5 for ch_UsingGate, 2 for the turn, 1 or 0 for the rest.
 
 ### [Character flag word (+0x8c)](machines/characters/ch-character-flags.md)
 
 - Bit 0x0200 forces the low poly model (ch_Updatelowpoly:18) and bit 0x8000 blocks the idle avoidance walk (ch_Update:49). cut_SpawnCombatActor:34 sets 0x8000. The script command SetLowPoly sets 0x0200 (SetLowPoly:11) and clears it (SetLowPoly:14).
 - Mask 0x0400 is set by d3_UpdateConquerFlag:19 on the character of the entity that conquered a flag; the reconstructed C contains no reader, so its effect is unknown.
-- Other writers outside this slice's candidate list: d2_DispatchDebugHotkey:131 sets 0x1000 on a debug-spawned character, d2_ChooseCharacterModel:189 sets 0x0008 on the model shown in the character choice screen, and ch_WalkOnPath58:47 clears 0x0008 when that walk starts.
-- Bit 0x0002 is also set and cleared by ch_ExecPlayAnimation:12,18 and set by ch_ExecuteAttachAnimation:11, bit 0x0004 by ch_SetAnimationPaused:17. Those files are outside this slice's candidate list.
-- Bit 0x0008 is set at every walk removal path while ch_SceneDebugSwitch is nonzero: ch_WalkOnPath:35,104,133, ch_UpdateWalkOnPath:89,170, ch_StartWalkAnimation:29, ch_BuildWalkPath:48,115, ch_WalkOnPath58:122,164,175,256.
+- Other writers outside this slice's candidate list: d2_DispatchDebugHotkey:131 sets 0x1000 on a debug-spawned character, d2_ChooseCharacterModel:189 sets 0x0008 on the model shown in the character choice screen, and ch_WalkOnPathRC:47 clears 0x0008 when that walk starts.
+- Bit 0x0002 is also set and cleared by ch_PlayAni:12,18 and set by ch_ChangeMesh:11, bit 0x0004 by ch_PauseCharacter:17. Those files are outside this slice's candidate list.
+- Bit 0x0008 is set at every walk removal path while ch_SceneDebugSwitch is nonzero: ch_WalkOnPath:35,104,133, ch_WalkOnPathHandlePath:89,170, ch_WalkOnPathAttachAni:29, ch_WalkOnPathInit:48,115, ch_WalkOnPathRC:122,164,175,256.
 - In ch_ApplyCharacterSeparation the set (0x00402f62) and clear (0x00402fcd) of bit 0x0001 were read from the disassembly.
 - GOLD ch_SetVisible also refreshes object lighting when showing.
 - ch_ApplyCharacterSeparation (0x00402d00), the only setter of bit 0x0001 listed here, has no call, jump or data reference in GoldTL (byte scan; a computed pointer is not ruled out), so it is probably unused in the shipped game.
 
 ### [Character slot table (ch_CharacterSlots)](machines/characters/ch-character-slot-lifecycle.md)
 
-- ch_DestroyCharacter returns 0 and does nothing when the pointer is null or not found in the table.
-- ch_DestroyCharacter calls the record's callback at +0x228 before destroying the model, and switches to the record's scene context (+0x88) while it destroys the 3D objects when that is not the active scene.
-- ch_ClearCharacters also writes 0 into each slot after ch_DestroyCharacter has already cleared it.
+- ch_Kill returns 0 and does nothing when the pointer is null or not found in the table.
+- ch_Kill calls the record's callback at +0x228 before destroying the model, and switches to the record's scene context (+0x88) while it destroys the 3D objects when that is not the active scene.
+- ch_KillAllCharacter also writes 0 into each slot after ch_Kill has already cleared it.
 - When slot 0 is used, the search loop in ch_Create pre-increments the index before the bound test, so with all slots up to 767 in use it reads entry 0x300, one pointer past the end of the 768 entry table (ch_Create:9); the following i < 0x300 test then rejects it.
-- ch_AllocateCharacterSlot allocates and zeroes the record before it checks the slot, and leaks it when the slot is already taken (ch_AllocateCharacterSlot:5-8).
-- ch_SpawnEntityCharacter stores the result of ch_CreateAtPosition at entity +0x184, names the model sp_<entity id> and links the model back to the entity.
-- ch_ClearCharacters: GOLD 0x0040b240, GOLDDE 0x0040b240, GOLDTL 0x0040c070 and GOLDDETL 0x0040af70.
+- ch_CreateByHandle allocates and zeroes the record before it checks the slot, and leaks it when the slot is already taken (ch_CreateByHandle:5-8).
+- ch_SpawnEntityCharacter stores the result of ch_Load at entity +0x184, names the model sp_<entity id> and links the model back to the entity.
+- ch_KillAllCharacter: GOLD 0x0040b240, GOLDDE 0x0040b240, GOLDTL 0x0040c070 and GOLDDETL 0x0040af70.
 
 ### [Character update pass (ch_Update)](machines/characters/ch-update-frame.md)
 
@@ -2592,7 +2592,7 @@ instruction, and edition differences.
 ### [Create character at scene object](machines/characters/ch-create-at-scene-object.md)
 
 - GOLD stores the owner pointer at model +0x200, GOLDTL and GOLDDETL at +0x204.
-- ch_PreloadCharacterMotions loads each named motion that is not loaded yet, attaches it once and removes it again; walking and cart pulling are loaded as looping (ch_PreloadCharacterMotions:18).
+- ch_AniPreload loads each named motion that is not loaded yet, attaches it once and removes it again; walking and cart pulling are loaded as looping (ch_AniPreload:18).
 
 ### [Custom portrait head set ring](machines/characters/gm-portrait-scratch-ring.md)
 
@@ -2602,18 +2602,18 @@ instruction, and edition differences.
 ### [Fade action (kind 56)](machines/characters/ch-fade-action.md)
 
 - Alpha is progress for a fade in and 1 - progress for a fade out, clamped to 0..1 and scaled to 255.
-- The end test is alpha == 0 or alpha == 255, so a fade in whose computed alpha is exactly 0 would also end and hide the character (ch_UpdateFade:112). The start offset of one tick avoids that on the first call.
+- The end test is alpha == 0 or alpha == 255, so a fade in whose computed alpha is exactly 0 would also end and hide the character (ch_Fade:112). The start offset of one tick avoids that on the first call.
 
 ### [Finish animation helper](machines/characters/ch-finish-animation.md)
 
-- Also used by ch_RunStandUpAnimation (ch-stand-up-animation).
+- Also used by ch_GettingUp (ch-stand-up-animation).
 - ch_AttachMotion builds the clip name from the kind's name in ch_ActionDefinitions and the character's model name (+0x130), and loads the stream as looping when it is not loaded yet.
 
 ### [Footstep sound latch](machines/characters/ch-footstep-sound.md)
 
-- The voice counter only grows when sb_GetHandle returned a voice (ch_PlayFootstepSound:53).
+- The voice counter only grows when sb_GetHandle returned a voice (ch_WalkOnPathSound:53).
 - The sound plays at volume 0x28 with range 500.0.
-- ch_WalkOnPath58 contains an inlined copy of this logic (0x0040ae09 onward).
+- ch_WalkOnPathRC contains an inlined copy of this logic (0x0040ae09 onward).
 
 ### [Gear 0x172 visibility](machines/characters/ch-context-stealth-visibility.md)
 
@@ -2624,13 +2624,13 @@ instruction, and edition differences.
 ### [Global fade slots](machines/characters/ch-fade-slots.md)
 
 - ch_StartFade exists as a separate function only in GOLDTL (0x00402950).
-- The intermediate alpha of an attached model is written with the main model's material pointer (ch_UpdateFades:31); the final reset uses the attached model's own pointer (ch_UpdateFades:43).
+- The intermediate alpha of an attached model is written with the main model's material pointer (ch_HandleFades:31); the final reset uses the attached model's own pointer (ch_HandleFades:43).
 - Unlike the fade action, the slots do not touch the low poly model.
 
 ### [Held object attachment](machines/characters/ch-held-object-attachment.md)
 
 - The object name comes from lpObjektePROT, record size 0x41, name at +1. _strupr converts that table entry to upper case in place.
-- When d3_CreateSceneModelObject fails, ch_SetBodyAttachment leaves +0x64 null (ch_SetBodyAttachment:25), so the transitions to attached end in the empty state; this is not modelled.
+- When d3_CreateSceneModelObject fails, ch_AttachObject leaves +0x64 null (ch_AttachObject:25), so the transitions to attached end in the empty state; this is not modelled.
 
 ### [Idle noise animation](machines/characters/ch-idle-noise-animation.md)
 
@@ -2653,9 +2653,9 @@ instruction, and edition differences.
 
 - ch_ApplyCharacterSeparation: GOLDTL 0x00402d00, 744 bytes. Only its flag writes and the three early exits were checked against the disassembly: flag test 0x18 at 0x00402d17 and 0x00402d8c, set at 0x00402f62, clear at 0x00402fcd. The offset computation was later compared with the disassembly (0x00402e06 to 0x00402f79) and matches the C body.
 - Offset per neighbor: direction away from it, length 3 * (limit - 2 * distance) / limit, y = 0. The last neighbor in the list wins.
-- ch_UpdatePendingPositions and ch_UpdateCharacterObjectPositions visit all 768 character slots. ch_ApplyCharacterSeparation stops collecting neighbors after 15.
+- ch_RestorePosition and ch_SetNewPosition visit all 768 character slots. ch_ApplyCharacterSeparation stops collecting neighbors after 15.
 - ch_ApplyCharacterSeparation raises the limit to 100 only when the head task byte +9 is '-', but the same test returns early just before (ch_ApplyCharacterSeparation:28,31, native 0x00402d45 and 0x00402d51), so the limit is always 50.
-- ch_ApplyCharacterSeparation (0x00402d00) has no call, jump or data reference in GoldTL (byte scan; a computed pointer is not ruled out), so it is probably unused in the shipped game. Without it nothing sets flag 0x1, so ch_UpdatePendingPositions finds no pending offset.
+- ch_ApplyCharacterSeparation (0x00402d00) has no call, jump or data reference in GoldTL (byte scan; a computed pointer is not ruled out), so it is probably unused in the shipped game. Without it nothing sets flag 0x1, so ch_RestorePosition finds no pending offset.
 
 ### [Replan around blocking walkers](machines/characters/ch-replan-blocked-path.md)
 
@@ -2676,11 +2676,11 @@ instruction, and edition differences.
 
 ### [Sit down animation event (kind 47)](machines/characters/ch-animation-event.md)
 
-- The name sit down is inferred from the flag 0x10 written at the end and from ch_RunStandUpAnimation, which requires that flag.
+- The name sit down is inferred from the flag 0x10 written at the end and from ch_GettingUp, which requires that flag.
 
 ### [Stand up animation (kind 48)](machines/characters/ch-stand-up-animation.md)
 
-- ch_QueueStandUpAnimation returns 0 without queueing when the character is not sitting.
+- ch_GetUp returns 0 without queueing when the character is not sitting.
 
 ### [Start movement request (packet 0x35)](machines/characters/ch-start-movement-request.md)
 
@@ -2690,11 +2690,11 @@ instruction, and edition differences.
 
 ### [Step to target position counter](machines/characters/ch-step-to-target.md)
 
-- ch_StepToTargetPosition exists as a separate function only in GOLDTL. No caller and no writer that arms the counter was found in the reconstructed C; the only other writer, ch_BuildWalkPath:113, clears it. gm_EquipDuelist:7 writes an int to +0x110 of a different object type. A byte scan of GoldTL finds no call, jump or data reference to 0x00405760 either, so the function is probably unused.
+- ch_StepToTargetPosition exists as a separate function only in GOLDTL. No caller and no writer that arms the counter was found in the reconstructed C; the only other writer, ch_WalkOnPathInit:113, clears it. gm_EquipDuelist:7 writes an int to +0x110 of a different object type. A byte scan of GoldTL finds no call, jump or data reference to 0x00405760 either, so the function is probably unused.
 
 ### [Take and drop object actions (kinds 49 and 50)](machines/characters/ch-take-object-action.md)
 
-- Take and drop share the entry layout: motion name +0xf0, trigger frame +0x30, slot +0x38. Take also uses the object name at +0x130 and stores the motion handle at +0x170; drop stores it at +0x174 and passes a null name to ch_SetBodyAttachment.
+- Take and drop share the entry layout: motion name +0xf0, trigger frame +0x30, slot +0x38. Take also uses the object name at +0x130 and stores the motion handle at +0x170; drop stores it at +0x174 and passes a null name to ch_AttachObject.
 - The take action skips the trigger test once +0x30 holds 99999999. The drop action has no such check, but the frame comparison against 99999999 then fails, so the slot is not changed twice.
 - Both handlers build a diagnostic string with sprintf into a local buffer and never print it.
 - The trigger test compares the first int of the clip structure at +0x70 with the trigger frame; this document reads it as the clip's current frame.
@@ -2705,34 +2705,34 @@ instruction, and edition differences.
 - Native check: GOLDTL 0x004079f0 sets the counter to -1 at 0x00407a17, pushes dreh_90_links at 0x00407b14 for angles of 0.2 and above and dreh_90_rechts at 0x00407b0c for angles below -0.2, sets the started byte at 0x00407b2a and handles later calls from 0x00407cda (clip end at 0x00407d0f, final remove at 0x00407d71), the same branches as the C body. GOLD 0x00406e60 has the same branches.
 - When parameter +0x34 is zero the target rotation stored in the entry is the current rotation plus the angle; when it is set the entry's rotation fields are not written by this handler.
 - The direction choice agrees with ch_StartTurn90Animation (see ch-turn90-start).
-- After the clip-end removal +0x70 keeps its pointer (no store between 0x00407d0f and 0x00407d51, ch_ExecuteTurn90:108-116), so the next ch_CheckAniMorph pass sees an ended clip there and runs its own delta and removal on it before clearing the slot.
+- After the clip-end removal +0x70 keeps its pointer (no store between 0x00407d0f and 0x00407d51, ch_Drehen:108-116), so the next ch_CheckAniMorph pass sees an ended clip there and runs its own delta and removal on it before clearing the slot.
 - A NaN angle fails both comparisons, so no clip is attached.
 
 ### [Turn 90 start (direction choice)](machines/characters/ch-turn90-start.md)
 
 - Native evidence: GOLDTL 0x004092d0, 485 bytes, full disassembly read. The thresholds are the doubles 0.2 at 0x006628f0 and -0.2 at 0x006628e8, read from the image.
 - With a clip the second key's time is the last clip frame's time minus 30 and its rotation is the angle minus the rotation stored in that frame; without a clip the key time is 8 and the rotation is the angle.
-- The function exists as a separate symbol only in GOLDTL. ch_ExecuteTurn90 (action kind 7) is outside this slice's candidate list.
+- The function exists as a separate symbol only in GOLDTL. ch_Drehen (action kind 7) is outside this slice's candidate list.
 
 ### [Wait action (kind 59)](machines/characters/ch-wait-action.md)
 
 - The comparison is unsigned and strict, so a duration of 0 still waits one tick.
-- ch_UpdateFade inserts this action with a duration of 0x4b (75) ticks.
+- ch_Fade inserts this action with a duration of 0x4b (75) ticks.
 
 ### [Walk on path action (kind 45)](machines/characters/ch-walk-on-path.md)
 
 - No reconstructed C file sets flags 0x20 or 0x40 of +0x160. They are modeled as external events.
-- ch_WalkOnPath:101-138 handle +0x104 == 0 after the start attempt: without an animation the entry is removed, with a foreign animation the call returns. ch_BuildWalkPath zeroes +0x70, so this was not reached in the paths traced here.
+- ch_WalkOnPath:101-138 handle +0x104 == 0 after the start attempt: without an animation the entry is removed, with a foreign animation the call returns. ch_WalkOnPathInit zeroes +0x70, so this was not reached in the paths traced here.
 - Walk animation speed (+0x60) per call: speed_scale * +0x1a0 * +0x1a4 * factor, factor 1.7 or 1.9 for slow walkers (flag 0x8 at +4) and 2.2 or 2.5 otherwise; the larger factor applies on cell types 6 and 0xb. Cell types 0 and 0xd leave the speed unchanged.
-- The speed ramp +0x1a4 grows by 0.01 per call up to 1.0. ch_ReplanBlockedPath lowers it near blockers.
+- The speed ramp +0x1a4 grows by 0.01 per call up to 1.0. ch_GetNewPath lowers it near blockers.
 - ch_SceneDebugSwitch makes every removal path set flag 0x8 on the character.
 - GOLD reads the model field at +0x200 where GOLDTL and GOLDDETL read +0x204.
 
 ### [Walk on path action, variant 58](machines/characters/ch-walk-on-path-58.md)
 
-- Native evidence: GOLDTL 0x0040aa00, 3370 bytes, read from the decompiler output and the disassembly. The C body in ch_WalkOnPath58 agrees with it on every branch used here.
+- Native evidence: GOLDTL 0x0040aa00, 3370 bytes, read from the decompiler output and the disassembly. The C body in ch_WalkOnPathRC agrees with it on every branch used here.
 - Nothing in this function writes a non-zero waypoint into the buffer at +0xf4, and the reconstructed C has no other writer. With an all-zero buffer the entry goes from walking to holding and stays there until cancelled. Whether another function fills the buffer is unverified.
-- No writer of the block time stamp (+0x154) for kind 58 was found. ch_ReplanBlockedPath only accepts kind 0x2d.
+- No writer of the block time stamp (+0x154) for kind 58 was found. ch_GetNewPath only accepts kind 0x2d.
 - The missed waypoint check uses 1.2 times the segment length here, 1.4 in ch_WalkOnPathRotation.
 - Unverified remainder: the float constants of the inlined turn and speed code (0x0040b241 to 0x0040b6ff) were compared structurally with the C body, not value by value.
 - GOLD (0x00409bd0) and GOLDDETL (0x00409900) have the same 3370 byte size; only the GOLDTL body was read.
@@ -2745,16 +2745,16 @@ instruction, and edition differences.
 
 ### [Walk to random dummy (kind 57)](machines/characters/ch-walk-to-random-dummy.md)
 
-- A call with a call counter other than 0 returns at once (ch_RunWalkToRandomDummy:13). Every path of the first call removes the entry, so that case was not reached in the traced code.
-- ch_InsertAction can return 0 (no free queue entry, or a target cell it rejects); ch_RunWalkToRandomDummy:29 then writes through the null pointer. That path is not modelled.
+- A call with a call counter other than 0 returns at once (ch_WalkToRandomDummy:13). Every path of the first call removes the entry, so that case was not reached in the traced code.
+- ch_InsertAction can return 0 (no free queue entry, or a target cell it rejects); ch_WalkToRandomDummy:29 then writes through the null pointer. That path is not modelled.
 
-### [Waypoint advance (ch_UpdateWalkOnPath)](machines/characters/ch-walk-waypoint-advance.md)
+### [Waypoint advance (ch_WalkOnPathHandlePath)](machines/characters/ch-walk-waypoint-advance.md)
 
-- With flag 0x8 of +0x160 (follow a named character) the path is rebuilt every fourth waypoint when the followed character moved more than 70 units (ch_UpdateWalkOnPath:103). The native code of ch_BuildWalkPathBuffer (GOLDTL 0x004090d0..0x004092ce) was read: it returns 0 and changes nothing when either position does not project onto the supermap (0x00409113, 0x00409145) or pf_FindPath returns -1 (0x0040921f); otherwise it replaces the buffer at +0xf4 (0x0040925e), writes the ch_DownsamplePath count to +0xf0 (0x0040927c), sets +0xf8 to 0 and +0xfc to -1 (0x00409288, 0x00409292) and stores the followed character's position at +0x134..+0x13c. This matches ch_BuildWalkPathBuffer:67-92. The caller then advances the index to 1. The model leaves out a rebuilt or replanned path of 1 waypoint, which ends the walk in the same step.
-- When the cooldown byte reaches 0 the blocker cache (+0x90, 0x80 bytes) is cleared (ch_UpdateWalkOnPath:117).
-- In the city (scene d3_Universes) more than 4 retargets clear flag 0x10 (ch_UpdateWalkOnPath:127).
+- With flag 0x8 of +0x160 (follow a named character) the path is rebuilt every fourth waypoint when the followed character moved more than 70 units (ch_WalkOnPathHandlePath:103). The native code of ch_BuildWalkPathBuffer (GOLDTL 0x004090d0..0x004092ce) was read: it returns 0 and changes nothing when either position does not project onto the supermap (0x00409113, 0x00409145) or pf_FindPath returns -1 (0x0040921f); otherwise it replaces the buffer at +0xf4 (0x0040925e), writes the ch_GetWaypoints count to +0xf0 (0x0040927c), sets +0xf8 to 0 and +0xfc to -1 (0x00409288, 0x00409292) and stores the followed character's position at +0x134..+0x13c. This matches ch_BuildWalkPathBuffer:67-92. The caller then advances the index to 1. The model leaves out a rebuilt or replanned path of 1 waypoint, which ends the walk in the same step.
+- When the cooldown byte reaches 0 the blocker cache (+0x90, 0x80 bytes) is cleared (ch_WalkOnPathHandlePath:117).
+- In the city (scene d3_Universes) more than 4 retargets clear flag 0x10 (ch_WalkOnPathHandlePath:127).
 - Target speed (+0x5c) per waypoint: 45 or 75 or 15 by walker class, and for the last waypoint 24 or 64 or 8; tripled when the scene has a floor object (+0xac).
-- ch_DownsamplePath keeps every n-th grid point, n = 2 for cart pullers (flag 0x10 at +4), otherwise 12 / cell size rounded, and always appends the last point.
+- ch_GetWaypoints keeps every n-th grid point, n = 2 for cart pullers (flag 0x10 at +4), otherwise 12 / cell size rounded, and always appends the last point.
 
 ### [Action point change with clamp (command 0x5a)](machines/commands/cm-health-clamp.md)
 
@@ -3394,7 +3394,7 @@ instruction, and edition differences.
 - d3_ReleaseUnusedAnimations receives d3_AnimCacheBudget minus the size of the released animation; a negative value makes it return 0 at once, which forces the free.
 - A release without force while refs is already 0 decrements to -1 and runs the budget check again. The initial reference count after loading comes from the new record; that it starts at 0 is assumed and not checked in d3_LoadBinaryAnimStream.
 - GOLD (0x00434b70, 0x00434af0) has the same logic with the list head at 0xfc26e0 and sentinel 0xfe7440.
-- Callers that release without force: d3_RemoveObjectAnimation, FreeOneLOD. With force: d3_ReleaseUnusedAnimations, d3_ResetScene:61, GOLD.d3_Close:76, and for per-character morph animations ch_ReleaseMorphAnimation:10, ch_CheckAniMorph:35, ch_StartWalkAnimation:14, ch_WalkOnPath58:39,106, ch_BuildWalkPath:15.
+- Callers that release without force: d3_RemoveObjectAnimation, FreeOneLOD. With force: d3_ReleaseUnusedAnimations, d3_ResetScene:61, GOLD.d3_Close:76, and for per-character morph animations ch_KillMorph:10, ch_CheckAniMorph:35, ch_WalkOnPathAttachAni:14, ch_WalkOnPathRC:39,106, ch_WalkOnPathInit:15.
 - d3_ReleaseAnim passes d3_ReleaseUnusedAnimations a sum that includes the released animation (reference count already 0), and the eviction loop (d3_ReleaseUnusedAnimations:10-27) does not skip it. If it is the oldest it is freed inside that call; when the call then returns 0, d3_ReleaseAnim:7 decrements the count in the freed record and continues with it (use after free).
 
 ### [Animation slot blend weight fade](machines/engine3d/d3-anim-slot-weight-fade.md)
@@ -3403,10 +3403,10 @@ instruction, and edition differences.
 
 ### [Animation stream preload and attach](machines/engine3d/d3-anim-stream-preload.md)
 
-- ecmd_PreloadAnim and d3_AttachMatchingAnimation do not check the result of d3_LoadAnimStream; only d3_PreloadLowPolyAnims does (native 0x00404c23). The load_ok branch therefore describes the low poly variant.
-- d3_PreloadLowPolyAnims (GOLDTL 0x00404b60 is now RELOC; matches d3_PreloadLowPolyAnims): per name it builds 'lowpolycharacter/<model>/<name>_<model>_LOW.baf', skips empty names and attaches to the low poly object's first mesh group.
+- ecmd_PreloadAnim and d3_AttachMatchingAnimation do not check the result of d3_LoadAnimStream; only ch_AniPreloadLowPoly does (native 0x00404c23). The load_ok branch therefore describes the low poly variant.
+- ch_AniPreloadLowPoly (GOLDTL 0x00404b60 is now RELOC; matches ch_AniPreloadLowPoly): per name it builds 'lowpolycharacter/<model>/<name>_<model>_LOW.baf', skips empty names and attaches to the low poly object's first mesh group.
 - d3_AttachMatchingAnimation only acts when the motion record's name is a substring of the object name (d3_AttachMatchingAnimation:17).
-- d3_PreloadLowPolyAnims loops over a counted list of names (count in its second argument, 0x00404b72-0x00404c80) and runs this cycle once per name; it loads with d3_LoadAnimStream(path, name, 1), the two C helpers pass 0.
+- ch_AniPreloadLowPoly loops over a counted list of names (count in its second argument, 0x00404b72-0x00404c80) and runs this cycle once per name; it loads with d3_LoadAnimStream(path, name, 1), the two C helpers pass 0.
 
 ### [Animation weight blend start](machines/engine3d/d3-anim-weight-blend-start.md)
 
@@ -3482,7 +3482,7 @@ instruction, and edition differences.
 ### [Camera animation ownership](machines/engine3d/d3-camera-control.md)
 
 - d3t_SetObject and d3_AnimateCameraToStoredTransform both forward to d3t_SetObjectDirect (GOLDTL 0x00412b10, RELOC). It does not call StartObjectTransformAnimation but has the same steps: it returns 0 when d3_CameraAnimating is set and the object is the active camera (d3t_SetObjectDirect:22), turns the object at once to the wrapped target rotation when flag 8 is given (d3t_SetObjectDirect:75), records the camera target in d3_CameraTargetPos and d3_SavedCameraRotation, creates the two keyframe track, and for the active camera sets d3_CameraAnimating, d3_ActiveCameraAnimation and bit 0x08 of byte +0x2d of the track (d3t_SetObjectDirect:105-107).
-- The normal end of a flight is in d3t_Update (frees the track and clears both flags once track byte +0x2d has mask 0x20), modelled in d3-camera-animation together with d3t_CameraFly, StopCameraFlight and StopCameraFlight. Other code also clears both flags and is not modelled here: d3_FocusCameraOnEntity, d3_SnapCameraToEntity, d3_AnimateCameraToObject, d3_UpdateCameraAtScreenEdges, d2_UpdateBuildingCameraAndUi, cut_CleanupCutscene, ch_AnimateCameraView, gm_ShutdownGameRuntime and d2_RunParentProfessionSelection (found by grep).
+- The normal end of a flight is in d3t_Update (frees the track and clears both flags once track byte +0x2d has mask 0x20), modelled in d3-camera-animation together with d3t_CameraFly, StopCameraFlight and StopCameraFlight. Other code also clears both flags and is not modelled here: d3_FocusCameraOnEntity, d3_SnapCameraToEntity, d3_AnimateCameraToObject, d3_UpdateCameraAtScreenEdges, d2_UpdateBuildingCameraAndUi, cut_CleanupCutscene, ch_MoveCamera, gm_ShutdownGameRuntime and d2_RunParentProfessionSelection (found by grep).
 - main_RunFrameLoop:328,361 also test d3_ActiveCameraAnimation before handling world clicks (seen by grep only).
 
 ### [Camera edge scrolling and scroll cursor](machines/engine3d/d3-camera-edge-pan.md)
@@ -3811,7 +3811,7 @@ instruction, and edition differences.
 ### [Low poly character mode](machines/engine3d/ch-low-poly-mode.md)
 
 - The function loops over all 0x300 character slots, quietly selects each character's scene context and finally restores the previous one.
-- ch_LowPolyMode (0x006b5c34) lies in the initialized part of .data with the value 0, so before the first call characters have no stand-ins. Besides ch_SetLowPolyMode only cut_ExecuteCutscene writes it: 0 at 0x004e5cbf (cut_ExecuteCutscene:162) and the value read at entry back at 0x004e5ee3 (cut_ExecuteCutscene:252), skipped when the cutscene leaves through the jump at 0x004e5ed5.
+- ch_LowPolyMode (0x006b5c34) lies in the initialized part of .data with the value 0, so before the first call characters have no stand-ins. Besides ch_SetCharacterDetail only cut_ExecuteCutscene writes it: 0 at 0x004e5cbf (cut_ExecuteCutscene:162) and the value read at entry back at 0x004e5ee3 (cut_ExecuteCutscene:252), skipped when the cutscene leaves through the jump at 0x004e5ed5.
 - For an argument above 2 no stand-in work is done but 2 - mode is still stored.
 
 ### [Model animation slot playback](machines/engine3d/d3-anim-slot-playback.md)
@@ -3821,7 +3821,7 @@ instruction, and edition differences.
 - The upper bound is chosen once per update from bit 0x10 as it was on entry. A loop counter that reaches 1 during the update sets bit 0x10 but the new bound applies from the next update.
 - When the loop counter byte at slot+0x6c reaches 1 the slot gets bit 0x10, so the following pass is the last one.
 - Bit 0x20 of slot+0x6d is cleared at the start of every processed update (0x004325b6) and at attach.
-- Restart of a held or paused slot: ch_WalkOnPath58 (GOLDTL 0x0040aa00) sets bit 0x02 of slot+0x74 at 0x0040ad32 and 0x0040b227 and clears bit 0x20 of slot+0x6d at 0x0040ad56 and 0x0040b239; it stops the slot at 0x0040b0eb (bit 0x02 cleared, bit 0x08 and bit 0x20 of slot+0x6d set). A grep of src/Develop for writes to +0x74 of an animation slot found no other writer outside the callback, d3_UpdateSceneObjectAnimCallback and d3_AttachAnimationToContext. d3_ApplyAnimDelta (0x004311a0) and d3_AccumulateAnimDelta (0x00431330) are RELOC, so their C float math is the program's. d3_EvalAnimSlotPosition (0x00431dd0) only feeds the target-reached test; its float math was not read natively.
+- Restart of a held or paused slot: ch_WalkOnPathRC (GOLDTL 0x0040aa00) sets bit 0x02 of slot+0x74 at 0x0040ad32 and 0x0040b227 and clears bit 0x20 of slot+0x6d at 0x0040ad56 and 0x0040b239; it stops the slot at 0x0040b0eb (bit 0x02 cleared, bit 0x08 and bit 0x20 of slot+0x6d set). A grep of src/Develop for writes to +0x74 of an animation slot found no other writer outside the callback, d3_UpdateSceneObjectAnimCallback and d3_AttachAnimationToContext. d3_ApplyAnimDelta (0x004311a0) and d3_AccumulateAnimDelta (0x00431330) are RELOC, so their C float math is the program's. d3_EvalAnimSlotPosition (0x00431dd0) only feeds the target-reached test; its float math was not read natively.
 - Gold stores the slots at context+0x1c instead of context+0x328 and has no blended mesh step in d3_AttachAnimationToContext. GOLDDETL matches GoldTL.
 
 ### [Model LOD mode](machines/engine3d/d3-lod-mode.md)
@@ -3929,7 +3929,7 @@ instruction, and edition differences.
 
 ### [Pot grenade slot fuse and explosion](machines/engine3d/d3-mine-explosion.md)
 
-- GOLD 0x004ce830, GOLDDETL 0x004bcb90. Read from GOLDTL bytes: the weapon spec lookup at 0x004cf6d1, the fuse test at 0x004cf6f9, the three effect calls at 0x004cf79b, 0x004cf7d4 and 0x004cf7fa, the floor rebuild and relight at 0x004cf842 and 0x004cf84e, the sound at 0x004cf86a, the victim loop with cut_rnd, d3_ScheduleActionTimer, cut_HandleUnitDefeat and ch_QueuePlayAnimation from 0x004cf917 to 0x004cf9a8, and d3_DestroyObject at 0x004cf9c3.
+- GOLD 0x004ce830, GOLDDETL 0x004bcb90. Read from GOLDTL bytes: the weapon spec lookup at 0x004cf6d1, the fuse test at 0x004cf6f9, the three effect calls at 0x004cf79b, 0x004cf7d4 and 0x004cf7fa, the floor rebuild and relight at 0x004cf842 and 0x004cf84e, the sound at 0x004cf86a, the victim loop with cut_rnd, d3_ScheduleActionTimer, cut_HandleUnitDefeat and ch_PlayAnimation from 0x004cf917 to 0x004cf9a8, and d3_DestroyObject at 0x004cf9c3.
 - Damage per victim (0x004cf906 to 0x004cf970), with spec the weapon row of gm_LookupWeaponSpec(0x176) (+5 minimum, +6 maximum): n = trunc((cut_rnd(max - min) + min) * (victim +0x1c) * 0.01), damage = trunc(n * (1 - distance * 0.01)) for distances below 100, subtracted from victim +0x24. d3_ScheduleActionTimer gets mode 1 when the victim's +0x16c is cut_CombatDefenderEntity, else 2. There are 32 projectile slots of 16 bytes from 0x009b9ec0 (bound 0x009ba0cc at 0x004cf9d3).
 - The rock debris effect it spawns is the creation path of d3-particle-effect-lifecycle.
 - Item 0x176 is the Topfgranate (pot grenade): it follows Bombe (0x174) and Lebenselexir (0x175) in the object prototype file A_Obj.dat, and cut-combat-hover-cursor names it Pot Grenade from the game's text. The maintainer's answer calls it the stink bomb, but the stink bomb is object 0x178 Unkendunk, the building item of timed-object-expiry.
@@ -4083,7 +4083,7 @@ instruction, and edition differences.
 
 - GOLD only. The comment in d3_ClassifyBuildingSceneObject says the GOLDTL twin (0x514e80) uses bits 0 and 1 of another layout; ecmd_SetBlocked and ecmd_SetTransient have only GOLD addresses.
 - Both script commands log a script error (string 0x5f2968 or 0x5f2988) and return 0 when the object handle is null.
-- Other C writers of the same byte: ch_SetBodyAttachment, he_CreateAnimatedEntityMarker, d3t_CreateSun and d3_UpdateCannonProjectiles set layer 3 (|= 0xc); cm_ExReplaceCharacterModel, d2_RunKanoneUI and d2_RunChooseCityDialog set layer 1. Their target editions were not checked here.
+- Other C writers of the same byte: ch_AttachObject, he_CreateAnimatedEntityMarker, d3t_CreateSun and d3_UpdateCannonProjectiles set layer 3 (|= 0xc); cm_ExReplaceCharacterModel, d2_RunKanoneUI and d2_RunChooseCityDialog set layer 1. Their target editions were not checked here.
 - d3_ExpandObjectBounds (d3_ExpandObjectBounds:8) grows the scene bounds only from objects with layer 0 or the blocked bit.
 - d3_ProjectObjectToSupermap returns 1 at once for an object without a mesh (+0x1cc null, 0x0045e213), whatever its flags; d3_ExpandObjectBounds skips it as well.
 
@@ -4104,10 +4104,10 @@ instruction, and edition differences.
 
 ### [Scene path supermap on demand](machines/engine3d/d3sm-scene-supermap.md)
 
-- d3sm_GetObjectSuperMap is the same logic for the scene at obj+0x88 (d3sm_GetObjectSuperMap:1-36).
+- ch_GetSupermap is the same logic for the scene at obj+0x88 (ch_GetSupermap:1-36).
 - gm_LoadCityMap writes scene+0xb0 directly after loading a city, with resolution 0x100 (0x80 for a floor of kind 0x40), so the city map does not go through this lazy path.
-- Other writers of scene+0xb0 for the active scene: cut_CleanupCutscene:38-40 and d2_RunParentProfessionSelection:249-251 free the map with d3sm_Destroy and zero it (ready to none outside the clear event); init_LoadGebaeudeScene:112-115 and init_LoadObjektScene:71-74 free it and rebuild it at once through d3sm_GetSceneSuperMap and d3sm_Rebuild; cut_SetupBattleArena:214-216 builds it directly with d3sm_CreateMap when it is 0.
-- When the universe flags are exactly 2, flags & ~2 is 0: the scene context is selected and d3_InflateUniverse(0) runs, but the release and the reselection of the previous context are skipped (d3sm_GetSceneSuperMap:16-29), so that context stays selected. Whether flags 2 occur was not checked.
+- Other writers of scene+0xb0 for the active scene: cut_CleanupCutscene:38-40 and d2_RunParentProfessionSelection:249-251 free the map with d3sm_Destroy and zero it (ready to none outside the clear event); init_LoadGebaeudeScene:112-115 and init_LoadObjektScene:71-74 free it and rebuild it at once through ch_GetSupermapForUniverse and d3sm_Rebuild; cut_SetupBattleArena:214-216 builds it directly with d3sm_CreateMap when it is 0.
+- When the universe flags are exactly 2, flags & ~2 is 0: the scene context is selected and d3_InflateUniverse(0) runs, but the release and the reselection of the previous context are skipped (ch_GetSupermapForUniverse:16-29), so that context stays selected. Whether flags 2 occur was not checked.
 - The free in Gold d3_ClearAllSceneContexts (0x0050d490) was read from native code only: it walks 0x00fd7c50 in steps of 0x3e0 up to 0x00fe7450, which is scene+0xb0 of every context since d3_Universes is at 0x00fd7ba0, and calls d3sm_Destroy at 0x0050d527.
 
 ### [Scene relight request (GOLD)](machines/engine3d/d3-gold-scene-lighting-update.md)

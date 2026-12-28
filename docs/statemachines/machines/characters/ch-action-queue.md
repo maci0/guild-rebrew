@@ -4,7 +4,7 @@ Generated from [`data/characters/ch-action-queue.json`](../../data/characters/ch
 
 [Atlas](../../README.md) / [characters](README.md) / [All systems of the game](../app/game-systems.md) / [Characters overview](characters-overview.md)
 
-Each character owns a linked queue of action entries. ch_ExecuteAction runs the handler of the head entry once per ch_Update pass. ch_InitActionQueue registers one handler per action kind in ch_ActionDefinitions.
+Each character owns a linked queue of action entries. ch_UpdateAction runs the handler of the head entry once per ch_Update pass. ch_Open registers one handler per action kind in ch_ActionDefinitions.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ch-action-queue)
 
@@ -82,73 +82,73 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| No handler running |  | initial | Between ch_ExecuteAction calls, or the queue head (+0x128) is null. |  |
-| 7 Turn 90 degrees | `7` | normal | Handler ch_ExecuteTurn90. |  |
-| 0 Finish animation (also fallback for unregistered kinds) | `0` | normal | Handler ch_ExecFinishAnimation. |  |
-| 23 Play animation | `23` | normal | Handler ch_ExecPlayAnimation. |  |
+| No handler running |  | initial | Between ch_UpdateAction calls, or the queue head (+0x128) is null. |  |
+| 7 Turn 90 degrees | `7` | normal | Handler ch_Drehen. |  |
+| 0 Finish animation (also fallback for unregistered kinds) | `0` | normal | Handler ch_Null. |  |
+| 23 Play animation | `23` | normal | Handler ch_PlayAni. |  |
 | 45 Walk on path | `45` | normal | Handler ch_WalkOnPath. | [Walk on path action (kind 45)](ch-walk-on-path.md) |
-| 58 Walk on path, variant 58 | `58` | normal | Handler ch_WalkOnPath58. | [Walk on path action, variant 58](ch-walk-on-path-58.md) |
-| 57 Walk to random dummy | `57` | normal | Handler ch_RunWalkToRandomDummy. | [Walk to random dummy (kind 57)](ch-walk-to-random-dummy.md) |
-| 46 Play animation (kind 46) | `46` | normal | Handler ch_ExecPlayAnimation. |  |
-| 47 Sit down animation event | `47` | normal | Handler ch_RunAnimationEvent. | [Sit down animation event (kind 47)](ch-animation-event.md) |
-| 48 Stand up animation | `48` | normal | Handler ch_RunStandUpAnimation. | [Stand up animation (kind 48)](ch-stand-up-animation.md) |
+| 58 Walk on path, variant 58 | `58` | normal | Handler ch_WalkOnPathRC. | [Walk on path action, variant 58](ch-walk-on-path-58.md) |
+| 57 Walk to random dummy | `57` | normal | Handler ch_WalkToRandomDummy. | [Walk to random dummy (kind 57)](ch-walk-to-random-dummy.md) |
+| 46 Play animation (kind 46) | `46` | normal | Handler ch_PlayAni. |  |
+| 47 Sit down animation event | `47` | normal | Handler ch_SittingDown. | [Sit down animation event (kind 47)](ch-animation-event.md) |
+| 48 Stand up animation | `48` | normal | Handler ch_GettingUp. | [Stand up animation (kind 48)](ch-stand-up-animation.md) |
 | 49 Take object | `49` | normal | Handler ch_TakingObject. |  |
 | 50 Drop object | `50` | normal | Handler ch_DroppingObject. |  |
 | 51 Move to universe | `51` | normal | Handler ch_Move2Universe. |  |
-| 53 Turn towards | `53` | normal | Handler ch_ExecTurnTowards. |  |
-| 54 Attach animation | `54` | normal | Handler ch_ExecuteAttachAnimation. |  |
-| 55 Set visibility | `55` | normal | Handler ch_DequeueIfIdle. |  |
-| 56 Fade in or out | `56` | normal | Handler ch_UpdateFade. | [Fade action (kind 56)](ch-fade-action.md) |
-| 59 Wait | `59` | normal | Handler ch_UpdateWait. | [Wait action (kind 59)](ch-wait-action.md) |
-| 52 Use gate | `52` | normal | Handler UsingGate. |  |
+| 53 Turn towards | `53` | normal | Handler ch_LookAt. |  |
+| 54 Attach animation | `54` | normal | Handler ch_ChangeMesh. |  |
+| 55 Set visibility | `55` | normal | Handler ch_ActSetVisible. |  |
+| 56 Fade in or out | `56` | normal | Handler ch_Fade. | [Fade action (kind 56)](ch-fade-action.md) |
+| 59 Wait | `59` | normal | Handler ch_Pause. | [Wait action (kind 59)](ch-wait-action.md) |
+| 52 Use gate | `52` | normal | Handler ch_UsingGate. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No handler running | execute | `!has_head` | No handler running | The character has nothing queued, so no handler runs this frame. ret is 0 only when +0x128 is null; a head entry without owner or handler also runs nothing but returns 1 (ch_ExecuteAction:10). | `ret = 0` |  | `ch_ExecuteAction:6` |
-| 1 | No handler running | execute | `kind == 7` | 7 Turn 90 degrees | The head action is a quarter turn on the spot. |  | `ch_ExecuteTurn90` | `ch_InitActionQueue:9` |
-| 2 | No handler running | execute | `kind == 0` | 0 Finish animation (also fallback for unregistered kinds) | The head action waits for the current animation to end. |  | `ch_ExecFinishAnimation` | `ch_InitActionQueue:10` |
-| 3 | No handler running | execute | `kind == 23` | 23 Play animation | The head action plays a named animation. |  | `ch_ExecPlayAnimation` | `ch_InitActionQueue:11` |
-| 4 | No handler running | execute | `kind == 45` | 45 Walk on path | The head action walks the character along a path over the map grid. |  | `ch_WalkOnPath` | `ch_InitActionQueue:12` |
-| 5 | No handler running | execute | `kind == 58` | 58 Walk on path, variant 58 | The head action walks the character along a prepared waypoint list. |  | `ch_WalkOnPath58` | `ch_InitActionQueue:13` |
-| 6 | No handler running | execute | `kind == 57` | 57 Walk to random dummy | The head action sends the character to a randomly chosen marker of the scene. |  | `ch_RunWalkToRandomDummy` | `ch_InitActionQueue:14` |
-| 7 | No handler running | execute | `kind == 46` | 46 Play animation (kind 46) | The head action plays a named animation through the second registration of the same handler. |  | `ch_ExecPlayAnimation` | `ch_InitActionQueue:15` |
-| 8 | No handler running | execute | `kind == 47` | 47 Sit down animation event | The head action plays an animation that triggers a game event at a given frame. |  | `ch_RunAnimationEvent` | `ch_InitActionQueue:16` |
-| 9 | No handler running | execute | `kind == 48` | 48 Stand up animation | The head action makes a sitting character stand up. |  | `ch_RunStandUpAnimation` | `ch_InitActionQueue:17` |
-| 10 | No handler running | execute | `kind == 49` | 49 Take object | The head action makes the character pick up an object. |  | `ch_TakingObject` | `ch_InitActionQueue:18` |
-| 11 | No handler running | execute | `kind == 50` | 50 Drop object | The head action makes the character put down an object. |  | `ch_DroppingObject` | `ch_InitActionQueue:19` |
-| 12 | No handler running | execute | `kind == 51` | 51 Move to universe | The head action moves the character into another scene (Universe). |  | `ch_Move2Universe` | `ch_InitActionQueue:20` |
-| 13 | No handler running | execute | `kind == 53` | 53 Turn towards | The head action turns the character toward a target. |  | `ch_ExecTurnTowards` | `ch_InitActionQueue:21` |
-| 14 | No handler running | execute | `kind == 54` | 54 Attach animation | The head action attaches an animation without waiting for it. |  | `ch_ExecuteAttachAnimation` | `ch_InitActionQueue:22` |
-| 15 | No handler running | execute | `kind == 55` | 55 Set visibility | The head action removes itself once the character is idle. |  | `ch_DequeueIfIdle` | `ch_InitActionQueue:23` |
-| 16 | No handler running | execute | `kind == 56` | 56 Fade in or out | The head action fades the character in or out. |  | `ch_UpdateFade` | `ch_InitActionQueue:24` |
-| 17 | No handler running | execute | `kind == 59` | 59 Wait | The head action makes the character wait for a time. |  | `ch_UpdateWait` | `ch_InitActionQueue:25` |
-| 18 | No handler running | execute | `kind == 52` | 52 Use gate | The head action walks the character through a gate. |  | `UsingGate` | `ch_InitActionQueue:26` |
-| 19 | 7 Turn 90 degrees | return |  | No handler running | zustand (+0xc) is incremented after the handler returns. | `ret = 1` |  | `ch_ExecuteAction:12` |
-| 20 | 0 Finish animation (also fallback for unregistered kinds) | return |  | No handler running | zustand (+0xc) is incremented after the handler returns. | `ret = 1` |  | `ch_ExecuteAction:12` |
-| 21 | 23 Play animation | return |  | No handler running | zustand (+0xc) is incremented after the handler returns. | `ret = 1` |  | `ch_ExecuteAction:12` |
-| 22 | 45 Walk on path | return |  | No handler running | zustand (+0xc) is incremented after the handler returns. | `ret = 1` |  | `ch_ExecuteAction:12` |
-| 23 | 58 Walk on path, variant 58 | return |  | No handler running | zustand (+0xc) is incremented after the handler returns. | `ret = 1` |  | `ch_ExecuteAction:12` |
-| 24 | 57 Walk to random dummy | return |  | No handler running | zustand (+0xc) is incremented after the handler returns. | `ret = 1` |  | `ch_ExecuteAction:12` |
-| 25 | 46 Play animation (kind 46) | return |  | No handler running | zustand (+0xc) is incremented after the handler returns. | `ret = 1` |  | `ch_ExecuteAction:12` |
-| 26 | 47 Sit down animation event | return |  | No handler running | zustand (+0xc) is incremented after the handler returns. | `ret = 1` |  | `ch_ExecuteAction:12` |
-| 27 | 48 Stand up animation | return |  | No handler running | zustand (+0xc) is incremented after the handler returns. | `ret = 1` |  | `ch_ExecuteAction:12` |
-| 28 | 49 Take object | return |  | No handler running | zustand (+0xc) is incremented after the handler returns. | `ret = 1` |  | `ch_ExecuteAction:12` |
-| 29 | 50 Drop object | return |  | No handler running | zustand (+0xc) is incremented after the handler returns. | `ret = 1` |  | `ch_ExecuteAction:12` |
-| 30 | 51 Move to universe | return |  | No handler running | zustand (+0xc) is incremented after the handler returns. | `ret = 1` |  | `ch_ExecuteAction:12` |
-| 31 | 53 Turn towards | return |  | No handler running | zustand (+0xc) is incremented after the handler returns. | `ret = 1` |  | `ch_ExecuteAction:12` |
-| 32 | 54 Attach animation | return |  | No handler running | zustand (+0xc) is incremented after the handler returns. | `ret = 1` |  | `ch_ExecuteAction:12` |
-| 33 | 55 Set visibility | return |  | No handler running | zustand (+0xc) is incremented after the handler returns. | `ret = 1` |  | `ch_ExecuteAction:12` |
-| 34 | 56 Fade in or out | return |  | No handler running | zustand (+0xc) is incremented after the handler returns. | `ret = 1` |  | `ch_ExecuteAction:12` |
-| 35 | 59 Wait | return |  | No handler running | zustand (+0xc) is incremented after the handler returns. | `ret = 1` |  | `ch_ExecuteAction:12` |
-| 36 | 52 Use gate | return |  | No handler running | zustand (+0xc) is incremented after the handler returns. | `ret = 1` |  | `ch_ExecuteAction:12` |
+| 0 | No handler running | execute | `!has_head` | No handler running | The character has nothing queued, so no handler runs this frame. ret is 0 only when +0x128 is null; a head entry without owner or handler also runs nothing but returns 1 (ch_UpdateAction:10). | `ret = 0` |  | `ch_UpdateAction:6` |
+| 1 | No handler running | execute | `kind == 7` | 7 Turn 90 degrees | The head action is a quarter turn on the spot. |  | `ch_Drehen` | `ch_Open:9` |
+| 2 | No handler running | execute | `kind == 0` | 0 Finish animation (also fallback for unregistered kinds) | The head action waits for the current animation to end. |  | `ch_Null` | `ch_Open:10` |
+| 3 | No handler running | execute | `kind == 23` | 23 Play animation | The head action plays a named animation. |  | `ch_PlayAni` | `ch_Open:11` |
+| 4 | No handler running | execute | `kind == 45` | 45 Walk on path | The head action walks the character along a path over the map grid. |  | `ch_WalkOnPath` | `ch_Open:12` |
+| 5 | No handler running | execute | `kind == 58` | 58 Walk on path, variant 58 | The head action walks the character along a prepared waypoint list. |  | `ch_WalkOnPathRC` | `ch_Open:13` |
+| 6 | No handler running | execute | `kind == 57` | 57 Walk to random dummy | The head action sends the character to a randomly chosen marker of the scene. |  | `ch_WalkToRandomDummy` | `ch_Open:14` |
+| 7 | No handler running | execute | `kind == 46` | 46 Play animation (kind 46) | The head action plays a named animation through the second registration of the same handler. |  | `ch_PlayAni` | `ch_Open:15` |
+| 8 | No handler running | execute | `kind == 47` | 47 Sit down animation event | The head action plays an animation that triggers a game event at a given frame. |  | `ch_SittingDown` | `ch_Open:16` |
+| 9 | No handler running | execute | `kind == 48` | 48 Stand up animation | The head action makes a sitting character stand up. |  | `ch_GettingUp` | `ch_Open:17` |
+| 10 | No handler running | execute | `kind == 49` | 49 Take object | The head action makes the character pick up an object. |  | `ch_TakingObject` | `ch_Open:18` |
+| 11 | No handler running | execute | `kind == 50` | 50 Drop object | The head action makes the character put down an object. |  | `ch_DroppingObject` | `ch_Open:19` |
+| 12 | No handler running | execute | `kind == 51` | 51 Move to universe | The head action moves the character into another scene (Universe). |  | `ch_Move2Universe` | `ch_Open:20` |
+| 13 | No handler running | execute | `kind == 53` | 53 Turn towards | The head action turns the character toward a target. |  | `ch_LookAt` | `ch_Open:21` |
+| 14 | No handler running | execute | `kind == 54` | 54 Attach animation | The head action attaches an animation without waiting for it. |  | `ch_ChangeMesh` | `ch_Open:22` |
+| 15 | No handler running | execute | `kind == 55` | 55 Set visibility | The head action removes itself once the character is idle. |  | `ch_ActSetVisible` | `ch_Open:23` |
+| 16 | No handler running | execute | `kind == 56` | 56 Fade in or out | The head action fades the character in or out. |  | `ch_Fade` | `ch_Open:24` |
+| 17 | No handler running | execute | `kind == 59` | 59 Wait | The head action makes the character wait for a time. |  | `ch_Pause` | `ch_Open:25` |
+| 18 | No handler running | execute | `kind == 52` | 52 Use gate | The head action walks the character through a gate. |  | `ch_UsingGate` | `ch_Open:26` |
+| 19 | 7 Turn 90 degrees | return |  | No handler running | zustand (+0xc) is incremented after the handler returns. | `ret = 1` |  | `ch_UpdateAction:12` |
+| 20 | 0 Finish animation (also fallback for unregistered kinds) | return |  | No handler running | zustand (+0xc) is incremented after the handler returns. | `ret = 1` |  | `ch_UpdateAction:12` |
+| 21 | 23 Play animation | return |  | No handler running | zustand (+0xc) is incremented after the handler returns. | `ret = 1` |  | `ch_UpdateAction:12` |
+| 22 | 45 Walk on path | return |  | No handler running | zustand (+0xc) is incremented after the handler returns. | `ret = 1` |  | `ch_UpdateAction:12` |
+| 23 | 58 Walk on path, variant 58 | return |  | No handler running | zustand (+0xc) is incremented after the handler returns. | `ret = 1` |  | `ch_UpdateAction:12` |
+| 24 | 57 Walk to random dummy | return |  | No handler running | zustand (+0xc) is incremented after the handler returns. | `ret = 1` |  | `ch_UpdateAction:12` |
+| 25 | 46 Play animation (kind 46) | return |  | No handler running | zustand (+0xc) is incremented after the handler returns. | `ret = 1` |  | `ch_UpdateAction:12` |
+| 26 | 47 Sit down animation event | return |  | No handler running | zustand (+0xc) is incremented after the handler returns. | `ret = 1` |  | `ch_UpdateAction:12` |
+| 27 | 48 Stand up animation | return |  | No handler running | zustand (+0xc) is incremented after the handler returns. | `ret = 1` |  | `ch_UpdateAction:12` |
+| 28 | 49 Take object | return |  | No handler running | zustand (+0xc) is incremented after the handler returns. | `ret = 1` |  | `ch_UpdateAction:12` |
+| 29 | 50 Drop object | return |  | No handler running | zustand (+0xc) is incremented after the handler returns. | `ret = 1` |  | `ch_UpdateAction:12` |
+| 30 | 51 Move to universe | return |  | No handler running | zustand (+0xc) is incremented after the handler returns. | `ret = 1` |  | `ch_UpdateAction:12` |
+| 31 | 53 Turn towards | return |  | No handler running | zustand (+0xc) is incremented after the handler returns. | `ret = 1` |  | `ch_UpdateAction:12` |
+| 32 | 54 Attach animation | return |  | No handler running | zustand (+0xc) is incremented after the handler returns. | `ret = 1` |  | `ch_UpdateAction:12` |
+| 33 | 55 Set visibility | return |  | No handler running | zustand (+0xc) is incremented after the handler returns. | `ret = 1` |  | `ch_UpdateAction:12` |
+| 34 | 56 Fade in or out | return |  | No handler running | zustand (+0xc) is incremented after the handler returns. | `ret = 1` |  | `ch_UpdateAction:12` |
+| 35 | 59 Wait | return |  | No handler running | zustand (+0xc) is incremented after the handler returns. | `ret = 1` |  | `ch_UpdateAction:12` |
+| 36 | 52 Use gate | return |  | No handler running | zustand (+0xc) is incremented after the handler returns. | `ret = 1` |  | `ch_UpdateAction:12` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `execute` | ch_ExecuteAction() | Called from ch_Update for a character with a queue head. |
+| `execute` | ch_UpdateAction() | Called from ch_Update for a character with a queue head. |
 | `return` | handler returns | The handler of the head action returns and the character update goes on with the next step. |
 
 ## Variables
@@ -156,24 +156,24 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `has_head` | input | bool | 1 |  | Queue head (+0x128) is not null and has an owner and a handler. |
-| `kind` | input | int | 45 | 0 = ch_ExecFinishAnimation, 7 = ch_ExecuteTurn90, 23 = ch_ExecPlayAnimation, 45 = ch_WalkOnPath, 46 = ch_ExecPlayAnimation, 47 = ch_RunAnimationEvent, 48 = ch_RunStandUpAnimation, 49 = ch_TakingObject, 50 = ch_DroppingObject, 51 = ch_Move2Universe, 52 = UsingGate, 53 = ch_ExecTurnTowards, 54 = ch_ExecuteAttachAnimation, 55 = ch_DequeueIfIdle, 56 = ch_UpdateFade, 57 = ch_RunWalkToRandomDummy, 58 = ch_WalkOnPath58, 59 = ch_UpdateWait | Action kind byte of the head entry (+0x9). |
-| `ret` | output | int | 0 |  | Return value of ch_ExecuteAction. |
+| `kind` | input | int | 45 | 0 = ch_Null, 7 = ch_Drehen, 23 = ch_PlayAni, 45 = ch_WalkOnPath, 46 = ch_PlayAni, 47 = ch_SittingDown, 48 = ch_GettingUp, 49 = ch_TakingObject, 50 = ch_DroppingObject, 51 = ch_Move2Universe, 52 = ch_UsingGate, 53 = ch_LookAt, 54 = ch_ChangeMesh, 55 = ch_ActSetVisible, 56 = ch_Fade, 57 = ch_WalkToRandomDummy, 58 = ch_WalkOnPathRC, 59 = ch_Pause | Action kind byte of the head entry (+0x9). |
+| `ret` | output | int | 0 |  | Return value of ch_UpdateAction. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ch_ExecuteAction` | C source | EXACT | GOLDTL `0x004054b0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
-| `ch_InitActionQueue` | C source | EXACT | GOLDTL `0x0040bde0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
-| `ch_DeclareAction` | C source | EXACT | GOLDTL `0x00406210` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_UpdateAction` | C source | EXACT | GOLDTL `0x004054b0` | [`character.c`](../../../../src/Develop/Units/character/character.c) |
+| `ch_Open` | C source | EXACT | GOLDTL `0x0040bde0` | [`character.c`](../../../../src/Develop/Units/character/character.c) |
+| `ch_DeclareFunction` | C source | EXACT | GOLDTL `0x00406210` | [`character.c`](../../../../src/Develop/Units/character/character.c) |
 
 ## Sub-machines
 
-- [Action completion callback latch](ch-action-completion-latch.md): Byte +0x85 of the character remembers the started byte (+0x6c) of the animation whose action completion callback already ran. ch_ExecuteAction calls the callback once per attached animation, when the animation frame reaches the entry's threshold.
-- [Action queue entry lifecycle](ch-action-entry-lifecycle.md): One of the 2000 entries of ch_ActionQueuePool. ch_InsertAction links an entry in front of an existing one, ch_ExecuteAction runs it while it is the head, and ch_RemoveQueueEntry unlinks and clears it.
+- [Action completion callback latch](ch-action-completion-latch.md): Byte +0x85 of the character remembers the started byte (+0x6c) of the animation whose action completion callback already ran. ch_UpdateAction calls the callback once per attached animation, when the animation frame reaches the entry's threshold.
+- [Action queue entry lifecycle](ch-action-entry-lifecycle.md): One of the 2000 entries of ch_ActionQueuePool. ch_InsertAction links an entry in front of an existing one, ch_UpdateAction runs it while it is the head, and ch_DeleteAction unlinks and clears it.
 - [Fade action (kind 56)](ch-fade-action.md): Handler of action kind 56. It fades a character and its attached and low poly models in or out over 50 update ticks. A character that is not in the rendered scene and sector is switched at once. A fade in next to another character is postponed by a wait action.
 - [Sit down animation event (kind 47)](ch-animation-event.md): Handler of action kind 47. The first call attaches the named clip and marks the character as owned by an animation event (flag 0x2). When the clip is finished the character gets the sitting flag (0x10) and the entry is removed.
-- [Stand up animation (kind 48)](ch-stand-up-animation.md): Handler of action kind 48 (0x30). It waits until the character has no clip and no morph, plays the stand up clip named in the entry and clears the sitting flag when the clip ended. ch_CancelActionQueue queues it with sitzend/aufstehen for a sitting character.
+- [Stand up animation (kind 48)](ch-stand-up-animation.md): Handler of action kind 48 (0x30). It waits until the character has no clip and no morph, plays the stand up clip named in the entry and clears the sitting flag when the clip ended. ch_Abort queues it with sitzend/aufstehen for a sitting character.
 - [Take and drop object actions (kinds 49 and 50)](ch-take-object-action.md): Handlers of the take object (kind 49) and drop object (kind 50) actions. Each plays an optional motion and attaches or detaches the object in the hand slot when the motion reaches the trigger frame stored in the entry; the trigger field is then overwritten with 99999999 as a done marker. When the motion ends the slot change is made late if the trigger frame was never reached, and the entry is removed.
 - [Turn 90 action (kind 7)](ch-turn90-action.md): Handler of action kind 7. It waits until the character has no clip or morph playing, then on its first run attaches a quarter turn clip chosen by the sign of the angle and starts a two key transform animation that rotates the character. Later runs remove the entry once the clip or the transform animation has finished; when the clip ends the stored target rotation is applied.
 - [Turn 90 start (direction choice)](ch-turn90-start.md): ch_StartTurn90Animation picks the turn clip from the sign of the requested angle, then creates a two key transform animation (+0x78) that rotates the character by the angle. Read from the native body.
@@ -184,8 +184,8 @@ stateDiagram-v2
 
 ## Notes
 
-- ch_DeclareAction accepts kinds up to 63 (signed compare) and refuses a slot that already has a handler.
-- After the handler and the counter increment, ch_ExecuteAction runs the entry's completion callback when it is due; see ch-action-completion-latch.
+- ch_DeclareFunction accepts kinds up to 63 (signed compare) and refuses a slot that already has a handler.
+- After the handler and the counter increment, ch_UpdateAction runs the entry's completion callback when it is due; see ch-action-completion-latch.
 - ch_InsertAction replaces a kind without a registered handler by kind 0 and stores the original kind in the first parameter (ch_InsertAction:13, ch_InsertAction:69).
 - Handlers without a child machine here (kinds 7, 0, 23, 46, 49 to 55, 52) live in files outside this slice's candidate list.
-- The third ch_DeclareAction argument is the parameter count copied by ch_InsertAction: 3 for the walk kinds and ch_Move2Universe, 5 for UsingGate, 2 for the turn, 1 or 0 for the rest.
+- The third ch_DeclareFunction argument is the parameter count copied by ch_InsertAction: 3 for the walk kinds and ch_Move2Universe, 5 for ch_UsingGate, 2 for the turn, 1 or 0 for the rest.

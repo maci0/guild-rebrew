@@ -475,7 +475,7 @@ void d3sndw_Init(int);
 int sb_LoadSampleBank(char*, int);
 void msx_InitDrivers(int, int, int);
 void d3_ResetSceneContextIndices(void);
-void ch_InitActionQueue(void);
+void ch_Open(void);
 void ahm_ReloadAlchemyPrototypes(int);
 unsigned char* d2_StartScreenFade(int, int, int, int, char*, int, int);
 void evt_InitScriptEngine(void);
@@ -564,12 +564,12 @@ char* d3_FindSceneObjectAtScreenPoint(float, float, int, int);
 int d3t_KillAnimation(char*, char*);
 char* d3_SpawnCityMarkerObject(char* name);
 
-void ch_PreloadCharacterMotions(Figure*, int, char*);
+void ch_AniPreload(Figure*, int, char*);
 void RegisterStatusText(Model*, int, int);
 void ch_SetVisible(void* obj, int value);
-void ch_SetToDummy(void* obj, void* dev);
-int ch_DestroyCharacter(char*);
-char* ch_CreateAction(void*, int, ...);
+void ch_MoveToDummy(void* obj, void* dev);
+int ch_Kill(char*);
+char* ch_Action(void*, int, ...);
 
 void* evt_LoadGfxScript(char* script);
 void evt_CallScriptFunction(void* obj, int argc, ...);
@@ -652,7 +652,7 @@ int ai_IsEntityTurnActive(void*);
 int gm_GetEntityMood(void*);
 int gm_CalculateGebaeudeValue(void*, int);
 int gm_CanEvaluateMaster(void*);
-void ch_CancelActionQueue(void*);
+void ch_Abort(void*);
 void amt_NotifyLowRankEligibility(void*);
 void msx_FadeMasterVolumeIfTrackActive(float, int);
 int gm_CalcBuildingRoundBalance(void*, int, int*);
@@ -874,7 +874,7 @@ void main_ShutdownGameModules(void)
 	ahm_FreeAlchemyPrototypes();
 	gm_FreeHistoricalTable();
 	d3_DestroySceneSlotObjects();
-	ch_ShutdownCharacters();
+	ch_Close();
 #if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
 	cm_InitCommandQueue();
 #else
@@ -1658,7 +1658,7 @@ int main_OpenEngine(void)
 	msx_ApplyAudioSettings();
 	main_InitFrameRateTimer();
 	d3_ResetSceneContextIndices();
-	ch_InitActionQueue();
+	ch_Open();
 	d3t_Open();
 	ai_InitGoodsAndContext();
 	ahm_ReloadAlchemyPrototypes(ahm_ReloadProtoParam_2);
@@ -1815,7 +1815,7 @@ int main_OpenEngine(void)
 	msx_ApplyAudioSettings();
 	main_InitFrameProfile();
 	d3_ResetSceneContextIndices();
-	ch_InitActionQueue();
+	ch_Open();
 	d3_InitRenderVertexBuffers();
 	ai_InitContextAndGoodsLists();
 	ahm_ReloadAlchemyPrototypes(ahm_ReloadProtoParam);
@@ -3483,7 +3483,7 @@ Figure* ch_CreateCharacterAtSceneObject(char* res, char* kind, int anim)
 		return 0;
 	}
 	d3_TransformPoint(h, (float*) (h + 0x4c), box);
-	f = (Figure*) ch_CreateAtPosition(kind, box);
+	f = (Figure*) ch_Load(kind, box);
 	if (f != 0) {
 		float pos[3];
 		float at[3];
@@ -3494,7 +3494,7 @@ Figure* ch_CreateCharacterAtSceneObject(char* res, char* kind, int anim)
 		d3_TransformDirection(h, ((char*) d3_UnitAxisVectors), at);
 		pos[1] = d3_SignedPlanarAngle((float*) d3_UnitAxisVectors, at);
 		d3_SetObjectAngle((char*) f->model, pos);
-		ch_PlaceOnGround(f, 0);
+		ch_UpdateCharacterHeight(f, 0);
 #if defined(REBREW_GOLD)
 		/* Gold stores the owner four bytes before the later model layout. */
 		*(Figure**) ((char*) f->model + 0x200) = f;
@@ -3502,7 +3502,7 @@ Figure* ch_CreateCharacterAtSceneObject(char* res, char* kind, int anim)
 		f->model->owner = f;
 #endif
 		d3_InvalidateObject(f->model, 1);
-		ch_PreloadCharacterMotions(f, 1, "bewegung/gehen");
+		ch_AniPreload(f, 1, "bewegung/gehen");
 		f->model->x48 = 0;
 		f->speed = 0.7f;
 		f->target = -1;
@@ -4055,13 +4055,13 @@ unsigned int d2_ChooseCharacterModel(int jobCode)
 				);
 			}
 			if (character != 0) {
-				ch_CreateAction(character, 0x38, 0);
+				ch_Action(character, 0x38, 0);
 				do {
 					if (!main_RunFrameLoop(0, 0x12d6)) {
 						break;
 					}
 				} while (((CH_CHARACTER_RECORD*) character)->f_128.s32 != 0);
-				ch_DestroyCharacter(character);
+				ch_Kill(character);
 			}
 #if defined(REBREW_GOLD)
 			if ((*(char*) ((char*) d2_NewGameSlots.d2_MenuPlayerSetup + 0x8)) == 0) {
@@ -4092,18 +4092,18 @@ unsigned int d2_ChooseCharacterModel(int jobCode)
 #else
 			(*(int*) ((char*) d2_NewGameSlots.d2_MenuPlayerSetup + 0x88)) = gm_FindHeadIconIndex(name) + 0x639;
 #endif
-			character = ch_CreateAtPosition(name, pos);
-			ch_SetToDummy(character, dummy_spieler);
+			character = ch_Load(name, pos);
+			ch_MoveToDummy(character, dummy_spieler);
 			ch_SetVisible(character, 0);
 			*(unsigned char*) (((CH_CHARACTER_RECORD*) character)->scene_object.s32 + MODEL_SELECTION_FLAG_OFFSET) &=
 				MODEL_SELECTION_FLAG_MASK;
 			((CH_CHARACTER_RECORD*) character)->f_8c |= 8;
-			ch_CreateAction(character, 0x38, 1);
+			ch_Action(character, 0x38, 1);
 			prev_idx = idx;
 		}
 	}
 	if (character != 0) {
-		ch_DestroyCharacter(character);
+		ch_Kill(character);
 	}
 	d2_DestroyElement(prev_btn);
 	d2_DestroyElement(next_btn);
@@ -4285,7 +4285,7 @@ int d2_RunParentProfessionSelection(void)
 						obj2->target = i;
 						found = d3_FindSceneObject(0, 0x100, 0, buf[i]);
 						if (found != 0) {
-							ch_QueueWalkToDummyRotate((char*) obj2, found);
+							ch_WalkToDummyAndRotate((char*) obj2, found);
 						}
 					}
 				}
@@ -4340,31 +4340,31 @@ int d2_RunParentProfessionSelection(void)
 		}
 	}
 	if (nnMann != obj2) {
-		ch_DestroyCharacter((char*) nnMann);
+		ch_Kill((char*) nnMann);
 	}
 	if (nnFrau != obj2) {
-		ch_DestroyCharacter((char*) nnFrau);
+		ch_Kill((char*) nnFrau);
 	}
 	if (hwMann != obj2) {
-		ch_DestroyCharacter((char*) hwMann);
+		ch_Kill((char*) hwMann);
 	}
 	if (hwFrau != obj2) {
-		ch_DestroyCharacter((char*) hwFrau);
+		ch_Kill((char*) hwFrau);
 	}
 	if (kampfMann != obj2) {
-		ch_DestroyCharacter((char*) kampfMann);
+		ch_Kill((char*) kampfMann);
 	}
 	if (vhMann != obj2) {
-		ch_DestroyCharacter((char*) vhMann);
+		ch_Kill((char*) vhMann);
 	}
 	if (vhFrau != obj2) {
-		ch_DestroyCharacter((char*) vhFrau);
+		ch_Kill((char*) vhFrau);
 	}
 	if (rhFrau != obj2) {
-		ch_DestroyCharacter((char*) rhFrau);
+		ch_Kill((char*) rhFrau);
 	}
 	if (rhMann != obj2) {
-		ch_DestroyCharacter((char*) rhMann);
+		ch_Kill((char*) rhMann);
 	}
 	if (obj != -1) {
 		d2_DestroyForm(obj);
@@ -6499,7 +6499,7 @@ void gm_InitGameSession(void)
 	(*(int*) &d2_InteriorBuilding) = 0;
 	gm_SessionInitNoop();
 	gm_AllocAmbientAnimals();
-	ch_ResetGridAndUniverseCache();
+	ch_Init();
 	d2_ResetBookmarkSlots();
 	d3_ResetSceneContextIndices();
 	cut_InitCutsceneRegistry();
@@ -6560,7 +6560,7 @@ void gm_ShutdownGameRuntime(void)
 	for (entry = (int*) &ch_Storage.ch_CharacterSlots; (int) entry < ((int) &ch_Storage.ch_CharacterSlots + 0xc00);
 		 entry++) {
 		if (*entry != 0) {
-			ch_DestroyCharacter((char*) *entry);
+			ch_Kill((char*) *entry);
 		}
 	}
 	if ((*(GM_HOURLY_WEATHER_SLOTS*) ((char*) &hud_State.gm_TownWeatherChance + 0x4)).snow_effect != 0) {
@@ -7265,9 +7265,9 @@ void gm_BeginPlayerTurn(void)
 			if (*(int*) (*(char**) (SLOTPTR(i) + 0x184) + 0x28) != -1) {
 				evt_RequestScriptExit(evt_FindScriptById(*(int*) (*(char**) (SLOTPTR(i) + 0x184) + 0x28)));
 			}
-			ch_CancelActionQueue(*(char**) (SLOTPTR(i) + 0x184));
+			ch_Abort(*(char**) (SLOTPTR(i) + 0x184));
 			if (alters_bits != -1) {
-				char* r = ch_CreateAction(*(char**) (SLOTPTR(i) + 0x184), 0x33, verbleibend, kandidat, alters_bits);
+				char* r = ch_Action(*(char**) (SLOTPTR(i) + 0x184), 0x33, verbleibend, kandidat, alters_bits);
 
 				if (r != 0) {
 					strcpy((char*) (r + 0x70), "Beamed home");

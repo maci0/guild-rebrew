@@ -169,7 +169,7 @@
       "to": "mode-check",
       "event": "step",
       "calls": [
-        "ch_DestroyCharacter"
+        "ch_Kill"
       ],
       "doc": "The figure disappears from the town and the house has room for someone else.",
       "src": "gm_KillSpieler:64"

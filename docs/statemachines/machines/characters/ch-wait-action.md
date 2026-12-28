@@ -41,16 +41,16 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | New entry (call counter 0) | tick | `cancel` | Entry removed | The wait was cancelled before it started. |  | `ch_RemoveQueueEntry` | `ch_UpdateWait:7` |
-| 1 | New entry (call counter 0) | tick |  | Waiting | The wait starts and remembers the current game time. |  |  | `ch_UpdateWait:4` |
-| 2 | Waiting | tick | `elapsed \|\| cancel` | Entry removed | The wait time has passed or the wait was cancelled, so the next action can run. |  | `ch_RemoveQueueEntry` | `ch_UpdateWait:6` |
-| 3 | Waiting | tick |  | Waiting | The wait time has not passed yet. |  |  | `ch_UpdateWait:6` |
+| 0 | New entry (call counter 0) | tick | `cancel` | Entry removed | The wait was cancelled before it started. |  | `ch_DeleteAction` | `ch_Pause:7` |
+| 1 | New entry (call counter 0) | tick |  | Waiting | The wait starts and remembers the current game time. |  |  | `ch_Pause:4` |
+| 2 | Waiting | tick | `elapsed \|\| cancel` | Entry removed | The wait time has passed or the wait was cancelled, so the next action can run. |  | `ch_DeleteAction` | `ch_Pause:6` |
+| 3 | Waiting | tick |  | Waiting | The wait time has not passed yet. |  |  | `ch_Pause:6` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `tick` | ch_UpdateWait() | The per frame run of this action while it is the head of the character's queue. |
+| `tick` | ch_Pause() | The per frame run of this action while it is the head of the character's queue. |
 
 ## Variables
 
@@ -63,9 +63,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ch_UpdateWait` | C source | EXACT | GOLDTL `0x0040bd80` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_Pause` | C source | EXACT | GOLDTL `0x0040bd80` | [`character.c`](../../../../src/Develop/Units/character/character.c) |
 
 ## Notes
 
 - The comparison is unsigned and strict, so a duration of 0 still waits one tick.
-- ch_UpdateFade inserts this action with a duration of 0x4b (75) ticks.
+- ch_Fade inserts this action with a duration of 0x4b (75) ticks.

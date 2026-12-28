@@ -3752,7 +3752,7 @@ void ch_AssignHeadIcon(Figure* f)
 #endif
 
 /* --- ch_SpawnEntityCharacter.c --- */
-char* ch_CreateAtPosition(char*, float*);
+char* ch_Load(char*, float*);
 #if defined(REBREW_GOLD)
 int sprintf(char*, const char*, ...);
 #endif
@@ -3808,7 +3808,7 @@ int ch_SpawnEntityCharacter(char* entity, int sceneCtx, int* posPtr, int* rotPtr
 		dummy_or_head_set = (int) gm_SelectEntityHeadSet(*(unsigned short*) entity);
 		if (dummy_or_head_set != 0) {
 			character_asset_name = (char*) (dummy_or_head_set + 4);
-			*(char**) (entity + 0x184) = ch_CreateAtPosition(character_asset_name, opt);
+			*(char**) (entity + 0x184) = ch_Load(character_asset_name, opt);
 			if (*(char**) (entity + 0x184) != 0) {
 				sprintf(*(char**) (*(char**) (entity + 0x184) + 0x34), "sp_%i", *(int*) (entity + 4));
 #if defined(REBREW_GOLD)
@@ -3835,7 +3835,7 @@ char* gm_LookupEntityRecordById(int id);
 int gm_CheckEntityType(char* e);
 int init_AllocateGebaeudeSceneSlot(char* e);
 int init_EnsureObjektSceneContext(char* q);
-void ch_PreloadCharacterMotions(char* v, int n, ...);
+void ch_AniPreload(char* v, int n, ...);
 void ch_SetVisible(char* v, int a);
 
 /* ADDRESS: GOLDDETL 0x004e9ef0 */
@@ -3879,7 +3879,7 @@ char* init_SpawnBuildingCharacter(int id, int type, int sub, int x, int y)
 	}
 	d3_SelectSceneContext(h, 1);
 	if (q != 0) {
-		m = ch_SelectRandomDummy();
+		m = ch_GetPossibleEntryDummy();
 		if (m != 0) {
 			ch_SpawnEntityCharacter((char*) o, h, (int*) x, (int*) y, 0, (int*) m);
 		}
@@ -3891,7 +3891,7 @@ char* init_SpawnBuildingCharacter(int id, int type, int sub, int x, int y)
 		ch_SpawnEntityCharacter((char*) o, h, 0, 0, ((BUILDING_RECORD*) b)->scene_object.s32, (int*) "dummy_TUER");
 	}
 	if (o->character_instance.p != 0) {
-		ch_PreloadCharacterMotions(o->character_instance.p, 1, "bewegung/gehen");
+		ch_AniPreload(o->character_instance.p, 1, "bewegung/gehen");
 	}
 	d3_SelectSceneContext(old, 1);
 	if (o->character_instance.p == 0) {

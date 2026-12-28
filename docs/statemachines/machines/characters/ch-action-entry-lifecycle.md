@@ -4,7 +4,7 @@ Generated from [`data/characters/ch-action-entry-lifecycle.json`](../../data/cha
 
 [Atlas](../../README.md) / [characters](README.md) / [All systems of the game](../app/game-systems.md) / [Characters overview](characters-overview.md) / [Character action dispatch](ch-action-queue.md)
 
-One of the 2000 entries of ch_ActionQueuePool. ch_InsertAction links an entry in front of an existing one, ch_ExecuteAction runs it while it is the head, and ch_RemoveQueueEntry unlinks and clears it.
+One of the 2000 entries of ch_ActionQueuePool. ch_InsertAction links an entry in front of an existing one, ch_UpdateAction runs it while it is the head, and ch_DeleteAction unlinks and clears it.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ch-action-entry-lifecycle)
 
@@ -47,24 +47,24 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Free pool entry | insert | `!pool_free` | Free pool entry | All pool entries are in use, so the new action is dropped and the game reports an error message. | `ret = 0` | `err_Inform` | `ch_InsertAction:18` |
-| 1 | Free pool entry | insert | `beyond_map` | Linked, not run yet | A walk target outside the map removes the entry given as insert position instead of the new one, which stays linked in the queue and will run, but the caller gets 0. | `zustand = 0`<br>`cancel_requested = 0`<br>`ret = 0` | `ch_GetFreeQueueEntry` `ch_RemoveQueueEntry` | `ch_InsertAction:64` |
-| 2 | Free pool entry | insert | `!args_valid` | Free pool entry | The fresh entry is linked first and removed again when the kind specific check fails. Kind 0x33 also reports an error message. | `ret = 0` | `err_Inform` `ch_RemoveQueueEntry` | `ch_InsertAction:41` |
-| 3 | Free pool entry | insert |  | Linked, not run yet | A free pool entry is taken and linked into the character's queue as a new pending action. | `zustand = 0`<br>`cancel_requested = 0`<br>`ret = 1` | `ch_GetFreeQueueEntry` `ch_ValidateActionLinks` | `ch_InsertAction:22` |
-| 4 | Linked, not run yet | execute |  | Linked, handler has run | The action reaches the head of the queue and its handler runs for the first time. | `zustand++` |  | `ch_ExecuteAction:11` |
-| 5 | Linked, handler has run | execute |  | Linked, handler has run | The handler runs again on a later frame because the action is not finished. | `zustand++` |  | `ch_ExecuteAction:12` |
-| 6 | Linked, not run yet | cancel |  | Linked, not run yet | Only the head entry is flagged. All entries behind it are removed. | `cancel_requested = 1`<br>`standup_queued = sitting` | `ch_RemoveQueueEntry` `ch_QueueStandUpAnimation` | `ch_CancelActionQueue:12` |
-| 7 | Linked, handler has run | cancel |  | Linked, handler has run | A cancel marks the running action so that its handler can stop cleanly. A sitting character also gets a stand up action queued. | `cancel_requested = 1`<br>`standup_queued = sitting` | `ch_RemoveQueueEntry` `ch_QueueStandUpAnimation` | `ch_CancelActionQueue:12` |
-| 8 | Linked, not run yet | remove |  | Free pool entry | A queued action is removed before it ever ran and the pool entry becomes free again. | `zustand = 0`<br>`cancel_requested = 0` |  | `ch_RemoveQueueEntry:33` |
-| 9 | Linked, handler has run | remove |  | Free pool entry | The running action finished or was removed and the pool entry becomes free again. | `zustand = 0`<br>`cancel_requested = 0` |  | `ch_RemoveQueueEntry:33` |
+| 1 | Free pool entry | insert | `beyond_map` | Linked, not run yet | A walk target outside the map removes the entry given as insert position instead of the new one, which stays linked in the queue and will run, but the caller gets 0. | `zustand = 0`<br>`cancel_requested = 0`<br>`ret = 0` | `ch_GetFreeQueueEntry` `ch_DeleteAction` | `ch_InsertAction:64` |
+| 2 | Free pool entry | insert | `!args_valid` | Free pool entry | The fresh entry is linked first and removed again when the kind specific check fails. Kind 0x33 also reports an error message. | `ret = 0` | `err_Inform` `ch_DeleteAction` | `ch_InsertAction:41` |
+| 3 | Free pool entry | insert |  | Linked, not run yet | A free pool entry is taken and linked into the character's queue as a new pending action. | `zustand = 0`<br>`cancel_requested = 0`<br>`ret = 1` | `ch_GetFreeQueueEntry` `ch_CheckActionDependencies` | `ch_InsertAction:22` |
+| 4 | Linked, not run yet | execute |  | Linked, handler has run | The action reaches the head of the queue and its handler runs for the first time. | `zustand++` |  | `ch_UpdateAction:11` |
+| 5 | Linked, handler has run | execute |  | Linked, handler has run | The handler runs again on a later frame because the action is not finished. | `zustand++` |  | `ch_UpdateAction:12` |
+| 6 | Linked, not run yet | cancel |  | Linked, not run yet | Only the head entry is flagged. All entries behind it are removed. | `cancel_requested = 1`<br>`standup_queued = sitting` | `ch_DeleteAction` `ch_GetUp` | `ch_Abort:12` |
+| 7 | Linked, handler has run | cancel |  | Linked, handler has run | A cancel marks the running action so that its handler can stop cleanly. A sitting character also gets a stand up action queued. | `cancel_requested = 1`<br>`standup_queued = sitting` | `ch_DeleteAction` `ch_GetUp` | `ch_Abort:12` |
+| 8 | Linked, not run yet | remove |  | Free pool entry | A queued action is removed before it ever ran and the pool entry becomes free again. | `zustand = 0`<br>`cancel_requested = 0` |  | `ch_DeleteAction:33` |
+| 9 | Linked, handler has run | remove |  | Free pool entry | The running action finished or was removed and the pool entry becomes free again. | `zustand = 0`<br>`cancel_requested = 0` |  | `ch_DeleteAction:33` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
 | `insert` | ch_InsertAction() | Game code queues a new action for a character, for example a walk, an animation or a wait. |
-| `execute` | ch_ExecuteAction() | The per frame character update runs the handler of the entry at the head of the queue. |
-| `cancel` | ch_CancelActionQueue() | Game code aborts everything the character is doing, for example when it gets a new order. |
-| `remove` | ch_RemoveQueueEntry() | Called by the handler itself or by ch_ClearActionQueue. |
+| `execute` | ch_UpdateAction() | The per frame character update runs the handler of the entry at the head of the queue. |
+| `cancel` | ch_Abort() | Game code aborts everything the character is doing, for example when it gets a new order. |
+| `remove` | ch_DeleteAction() | Called by the handler itself or by ch_DeleteActionQueue. |
 
 ## Variables
 
@@ -76,22 +76,22 @@ stateDiagram-v2
 | `sitting` | input | bool | 0 |  | Owner flag 0x10. |
 | `zustand` | internal | int | 0 |  | Call counter of the entry (+0xc). 0 means the handler has not run yet. |
 | `cancel_requested` | internal | bool | 0 |  | Byte +0x190 of the entry. Handlers poll it. |
-| `standup_queued` | output | bool | 0 |  | ch_CancelActionQueue queued the stand up action (kind 0x30). |
+| `standup_queued` | output | bool | 0 |  | ch_Abort queued the stand up action (kind 0x30). |
 | `ret` | output | int | 0 |  | 1 when ch_InsertAction returned an entry. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ch_InsertAction` | C source | EXACT | GOLDTL `0x004051d0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
-| `ch_GetFreeQueueEntry` | C source | EXACT | GOLDTL `0x00405080` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
-| `ch_ExecuteAction` | C source | EXACT | GOLDTL `0x004054b0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
-| `ch_RemoveQueueEntry` | C source | EXACT | GOLDTL `0x004050c0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
-| `ch_ClearActionQueue` | C source | EXACT | GOLDTL `0x00405130` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
-| `ch_CancelActionQueue` | C source | EXACT | GOLDTL `0x00406120` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_InsertAction` | C source | EXACT | GOLDTL `0x004051d0` | [`character.c`](../../../../src/Develop/Units/character/character.c) |
+| `ch_GetFreeQueueEntry` | C source | EXACT | GOLDTL `0x00405080` | [`character.c`](../../../../src/Develop/Units/character/character.c) |
+| `ch_UpdateAction` | C source | EXACT | GOLDTL `0x004054b0` | [`character.c`](../../../../src/Develop/Units/character/character.c) |
+| `ch_DeleteAction` | C source | EXACT | GOLDTL `0x004050c0` | [`character.c`](../../../../src/Develop/Units/character/character.c) |
+| `ch_DeleteActionQueue` | C source | EXACT | GOLDTL `0x00405130` | [`character.c`](../../../../src/Develop/Units/character/character.c) |
+| `ch_Abort` | C source | EXACT | GOLDTL `0x00406120` | [`character.c`](../../../../src/Develop/Units/character/character.c) |
 
 ## Notes
 
 - ch_InsertAction returns 0 without taking an entry when the insert position is null (ch_InsertAction:10). An unregistered kind is stored as kind 0 with the requested kind as its first parameter.
-- ch_ClearActionQueue frees the waypoint buffer (+0xf4) of kind 0x2d entries before removing them (ch_ClearActionQueue:7).
+- ch_DeleteActionQueue frees the waypoint buffer (+0xf4) of kind 0x2d entries before removing them (ch_DeleteActionQueue:7).
 - For kind 0x2d with a supermap on the owner's scene, a target cell beyond the universe size removes the entry passed as insert position, not the new entry (ch_InsertAction:64).

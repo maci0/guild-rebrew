@@ -1038,7 +1038,7 @@ Machine: [Weinkeller (wine cellar) money dialog](machines/ui/ui-d2-weinkeller-di
 
 If a figure leaves the current scene or sector before its fade starts, the handler sets its visibility immediately and removes the fade action. Figures in the shown scene normally get a 50-tick transparency ramp.
 
-Machine: [Fade action (kind 56)](machines/characters/ch-fade-action.md) · Evidence: `GOLDTL 0x0040ba30`, `ch_UpdateFade:9`, `ch_UpdateFade:14`, `ch_UpdateFade:50` · Basis: byte-verified C source
+Machine: [Fade action (kind 56)](machines/characters/ch-fade-action.md) · Evidence: `GOLDTL 0x0040ba30`, `ch_Fade:9`, `ch_Fade:14`, `ch_Fade:50` · Basis: byte-verified C source
 
 ### The winter animal spawn check still draws a random number
 

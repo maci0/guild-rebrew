@@ -223,7 +223,7 @@ int CompareVector3WithinTolerance(float* a, float* b, float eps);
 void InitColorTable(void);
 extern int LightingUpdateCount;
 void d3_InitSkyLayer(char* textureName);
-void ch_SetLowPolyMode(unsigned char mode);
+void ch_SetCharacterDetail(unsigned char mode);
 void cut_StartSceneCutscene(char* sceneName);
 int cut_UpdateActiveBombs(void);
 void d3_AccumulateAnimDelta(char* node, char* an, int t, int key, int flags);
@@ -433,7 +433,7 @@ void d3_PlaceBuildingProxyBoxes(char* name);
 void d3_PrecacheAllSceneTextures(int flag);
 #endif
 void d3_PrecacheTexture(void* texture);
-void d3_PreloadLowPolyAnims(char* obj, int n, ...);
+void ch_AniPreloadLowPoly(char* obj, int n, ...);
 void d3_PresentFrame(void);
 void d3_ProjectNodeShadows(char* node);
 void d3_PruneEventGfxSlots(void);
@@ -624,7 +624,7 @@ void d3e_ReadSceneEvents(void* r);
 void d3sm_BuildFromTerrain(int* text, int* fmt);
 void d3sm_Destroy(char* object);
 int d3sm_GetCellMaterial(int x, int y, int* img);
-int d3sm_GetSceneSuperMap(char* scene);
+int ch_GetSupermapForUniverse(char* scene);
 unsigned int d3sndw_GetHandleForWaterSound(int sampleIndex, int* cacheSlot);
 void d3snd_FreeObjectSoundBanks(void);
 void* d3snd_GetLastTrackedVoice(void);
@@ -693,7 +693,7 @@ void dd_UnColword(int wert, unsigned char* ziel_0, unsigned char* ziel_1, unsign
 #endif
 
 #ifndef REBREW_SERVER
-int ch_DestroyCharacter(char* obj);
+int ch_Kill(char* obj);
 extern unsigned short* cut_CombatDefenderEntity;
 void d3_AcquireCachedSurface(void* tex, unsigned int paletteCount, unsigned char* rgb);
 extern int d3_ActiveFogPaletteIndex;

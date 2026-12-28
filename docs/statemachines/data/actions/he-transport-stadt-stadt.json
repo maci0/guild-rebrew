@@ -102,7 +102,7 @@
         "gm_ff_Objekt",
         "gm_FindRecordById",
         "he_ApplyTransportSpeedModifiers",
-        "d3sm_GetObjectSuperMap",
+        "ch_GetSupermap",
         "d3sm_3D2SuperMap",
         "cm_SendCreateAction0x38",
         "cm_RequestWalkOnPath",

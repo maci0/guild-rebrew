@@ -257,8 +257,8 @@
         "round = 0"
       ],
       "calls": [
-        "ch_QueueWalkToDummy",
-        "ch_CreateQueuedAction"
+        "ch_WalkToDummy",
+        "ch_ActionCallback"
       ],
       "src": "0x004e0b12",
       "doc": "Both start walking."

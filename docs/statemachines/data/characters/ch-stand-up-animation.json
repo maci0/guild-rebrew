@@ -5,22 +5,22 @@
   "parent": "ch-action-queue",
   "subsystem": "characters",
   "kind": "fsm",
-  "summary": "Handler of action kind 48 (0x30). It waits until the character has no clip and no morph, plays the stand up clip named in the entry and clears the sitting flag when the clip ended. ch_CancelActionQueue queues it with sitzend/aufstehen for a sitting character.",
+  "summary": "Handler of action kind 48 (0x30). It waits until the character has no clip and no morph, plays the stand up clip named in the entry and clears the sitting flag when the clip ended. ch_Abort queues it with sitzend/aufstehen for a sitting character.",
   "sources": [
     {
-      "function": "ch_RunStandUpAnimation",
+      "function": "ch_GettingUp",
       "module": "GOLDTL",
       "va": "0x004065c0",
       "basis": "source"
     },
     {
-      "function": "ch_QueueStandUpAnimation",
+      "function": "ch_GetUp",
       "module": "GOLDTL",
       "va": "0x00406670",
       "basis": "source"
     },
     {
-      "function": "ch_ClearSitting",
+      "function": "ch_StandUp",
       "module": "GOLDTL",
       "va": "0x00406560",
       "basis": "source"
@@ -57,7 +57,7 @@
         "-1": "finished",
         "0": "running"
       },
-      "doc": "Return value of ch_FinishAnimation."
+      "doc": "Return value of ch_UpdateAni."
     },
     {
       "name": "claimed",
@@ -70,7 +70,7 @@
   "events": [
     {
       "id": "tick",
-      "label": "ch_RunStandUpAnimation()",
+      "label": "ch_GettingUp()",
       "doc": "The per frame run of this action while it is the head of the character's queue."
     }
   ],
@@ -101,7 +101,7 @@
       "to": "waiting",
       "event": "tick",
       "guard": "busy",
-      "src": "ch_RunStandUpAnimation:8",
+      "src": "ch_GettingUp:8",
       "doc": "The character still plays or blends another animation, so standing up has to wait."
     },
     {
@@ -113,9 +113,9 @@
         "claimed = 1"
       ],
       "calls": [
-        "ch_RemoveQueueEntry"
+        "ch_DeleteAction"
       ],
-      "src": "ch_RunStandUpAnimation:14",
+      "src": "ch_GettingUp:14",
       "doc": "The character does not sit, so there is nothing to do."
     },
     {
@@ -128,9 +128,9 @@
       ],
       "calls": [
         "ch_AttachAni",
-        "ch_RemoveQueueEntry"
+        "ch_DeleteAction"
       ],
-      "src": "ch_RunStandUpAnimation:20",
+      "src": "ch_GettingUp:20",
       "doc": "The stand up clip could not be attached, so the action is dropped."
     },
     {
@@ -143,7 +143,7 @@
       "calls": [
         "ch_AttachAni"
       ],
-      "src": "ch_RunStandUpAnimation:17",
+      "src": "ch_GettingUp:17",
       "doc": "The character begins to stand up, because the stand up clip could be attached."
     },
     {
@@ -155,25 +155,25 @@
         "sitting = 0"
       ],
       "calls": [
-        "ch_FinishAnimation",
-        "ch_ClearSitting",
-        "ch_RemoveQueueEntry"
+        "ch_UpdateAni",
+        "ch_StandUp",
+        "ch_DeleteAction"
       ],
-      "doc": "The character has stood up and no longer counts as sitting. ch_ClearSitting also removes the seat clip held in +0x74.",
-      "src": "ch_RunStandUpAnimation:28"
+      "doc": "The character has stood up and no longer counts as sitting. ch_StandUp also removes the seat clip held in +0x74.",
+      "src": "ch_GettingUp:28"
     },
     {
       "from": "playing",
       "to": "playing",
       "event": "tick",
       "calls": [
-        "ch_FinishAnimation"
+        "ch_UpdateAni"
       ],
-      "src": "ch_RunStandUpAnimation:28",
+      "src": "ch_GettingUp:28",
       "doc": "The stand up clip is still playing."
     }
   ],
   "notes": [
-    "ch_QueueStandUpAnimation returns 0 without queueing when the character is not sitting."
+    "ch_GetUp returns 0 without queueing when the character is not sitting."
   ]
 }

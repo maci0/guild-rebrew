@@ -14,7 +14,7 @@
       "basis": "source"
     },
     {
-      "function": "ch_ExecuteAction",
+      "function": "ch_UpdateAction",
       "module": "GOLDTL",
       "va": "0x004054b0",
       "basis": "source"
@@ -169,7 +169,7 @@
     {
       "id": "ch-action-queue",
       "label": "Character action dispatch",
-      "doc": "Each character owns a linked queue of action entries. ch_ExecuteAction runs the handler of the head entry once per ch_Update pass. ch_InitActionQueue registers one handler per action kind in ch_ActionDefinitions.",
+      "doc": "Each character owns a linked queue of action entries. ch_UpdateAction runs the handler of the head entry once per ch_Update pass. ch_Open registers one handler per action kind in ch_ActionDefinitions.",
       "machine": "ch-action-queue"
     },
     {
@@ -181,7 +181,7 @@
     {
       "id": "ch-character-slot-lifecycle",
       "label": "Character slot table",
-      "doc": "ch_CharacterSlots holds 768 pointers to 0x244 byte character records. ch_Create takes the first empty slot and writes its index into the record; a save game load claims a given slot with ch_AllocateCharacterSlot. ch_DestroyCharacter empties the slot, marks the record with -1 and frees it together with its action queue entries and 3D objects.",
+      "doc": "ch_CharacterSlots holds 768 pointers to 0x244 byte character records. ch_Create takes the first empty slot and writes its index into the record; a save game load claims a given slot with ch_CreateByHandle. ch_Kill empties the slot, marks the record with -1 and frees it together with its action queue entries and 3D objects.",
       "machine": "ch-character-slot-lifecycle"
     },
     {

@@ -1,8 +1,11 @@
 # Naming conventions
 
-Attested diagnostic/path spellings win, including original errors such as
-`gm_ObjectsAvailble` and German nouns such as `Objekt`. A semantic role or a
-community label does not establish the original name. Mark inferred names.
+Preserve attested spellings, including original errors such as
+`gm_ObjectsAvailble` and German nouns such as `Objekt`. Use an address-bound
+symbol when it identifies the same native definition as the source. Keep
+diagnostic text verbatim when it uses another name for that definition.
+A semantic role or a community label does not establish the original name.
+Mark inferred names.
 
 ## Module prefix system
 
@@ -44,6 +47,7 @@ Prefix witnesses in the current source tree:
 | `pf_` | Base `Units/pathfind/pathfind.c` names `pf_FindPath`, `pf_DoFindPath`, `pf_EvalFlds` and `pf_InvertPath`. Gold retains their call relationships and adds a separate forward search. |
 | `tb_` | Base `Units/timebase/timebase.c` names all seven timer routines. Gold retains their order and the 32-slot callback table. |
 | `cfg_`, `ctr_` | Base `Units/config/config.c` and `Units/controls/controls.c`. Check registry modes, key translation, queue stride and mouse state against Gold. |
+| `ch_` | Base `Units/character/character.c` and Gold's character queue, movement and animation calls. Match the action allocator and dispatcher by call order and queue fields. |
 | `bc_`, `err_`, `vfs_` | Base broadcast socket roles, error channel tables and virtual stream operations. Check each client's and server's implementation before sharing a name. |
 | `shp_` | Base `Units/d2/shapes/` assembly labels corroborated by instruction runs in both Gold DirectDraw clients. [Assembly audit](handwritten-asm.md#gold-directdraw-rle-blitters) |
 | `gfx_` | Base `Units/d2/gfx.c` surface and bitmap routines. Gold cites the later `Units/d2.v1/GFX.C` path in `gfx_CreateSurface`. |
@@ -127,6 +131,8 @@ must follow the rename too.
 Update affected [atlas descriptions and evidence](statemachines/AUTHORING.md)
 with source renames and moves. Run `bun run refs`, `bun run check`, and
 `bun run build` in `tools/fsm-atlas`. Commit the atlas changes with the source.
+When reusing a spelling for another definition, refresh references to the
+first definition before assigning the spelling again.
 
 Keep the current identifier when its rename changes the raw link. Record the
 attested spelling, backing storage or definition, and the observed drift in

@@ -14,7 +14,7 @@
       "basis": "source"
     },
     {
-      "function": "ch_BuildWalkPath",
+      "function": "ch_WalkOnPathInit",
       "module": "GOLDTL",
       "va": "0x004094c0",
       "basis": "source"
@@ -67,7 +67,7 @@
     },
     {
       "id": "path-fail",
-      "label": "ch_BuildWalkPath() finds no path",
+      "label": "ch_WalkOnPathInit() finds no path",
       "doc": "A walk action of this character asked pf_FindPath for a route and got none."
     }
   ],
@@ -161,11 +161,11 @@
       "calls": [
         "pf_FindPath"
       ],
-      "src": "ch_BuildWalkPath:113",
+      "src": "ch_WalkOnPathInit:113",
       "doc": "When a walk finds no route the glide is cancelled at once. Offset and target position stay unchanged."
     }
   ],
   "notes": [
-    "ch_StepToTargetPosition exists as a separate function only in GOLDTL. No caller and no writer that arms the counter was found in the reconstructed C; the only other writer, ch_BuildWalkPath:113, clears it. gm_EquipDuelist:7 writes an int to +0x110 of a different object type. A byte scan of GoldTL finds no call, jump or data reference to 0x00405760 either, so the function is probably unused."
+    "ch_StepToTargetPosition exists as a separate function only in GOLDTL. No caller and no writer that arms the counter was found in the reconstructed C; the only other writer, ch_WalkOnPathInit:113, clears it. gm_EquipDuelist:7 writes an int to +0x110 of a different object type. A byte scan of GoldTL finds no call, jump or data reference to 0x00405760 either, so the function is probably unused."
   ]
 }

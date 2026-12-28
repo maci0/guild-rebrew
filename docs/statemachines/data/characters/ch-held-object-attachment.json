@@ -76,7 +76,7 @@
         "swapped = 0"
       ],
       "calls": [
-        "ch_SetBodyAttachment"
+        "ch_AttachObject"
       ],
       "src": "ch_UpdateHeldObjectAttachment:23",
       "doc": "The person equipped gear, so its model is attached to the body."
@@ -108,7 +108,7 @@
         "swapped = 1"
       ],
       "calls": [
-        "ch_SetBodyAttachment"
+        "ch_AttachObject"
       ],
       "src": "ch_UpdateHeldObjectAttachment:21",
       "doc": "The person equipped different gear, so the shown model is replaced."
@@ -122,7 +122,7 @@
         "swapped = 0"
       ],
       "calls": [
-        "ch_SetBodyAttachment"
+        "ch_AttachObject"
       ],
       "src": "ch_UpdateHeldObjectAttachment:27",
       "doc": "The person no longer has gear equipped, so the shown model is removed."
@@ -137,6 +137,6 @@
   ],
   "notes": [
     "The object name comes from lpObjektePROT, record size 0x41, name at +1. _strupr converts that table entry to upper case in place.",
-    "When d3_CreateSceneModelObject fails, ch_SetBodyAttachment leaves +0x64 null (ch_SetBodyAttachment:25), so the transitions to attached end in the empty state; this is not modelled."
+    "When d3_CreateSceneModelObject fails, ch_AttachObject leaves +0x64 null (ch_AttachObject:25), so the transitions to attached end in the empty state; this is not modelled."
   ]
 }

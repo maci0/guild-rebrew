@@ -437,13 +437,13 @@
         "he_GetEntityHomeTarget",
         "evt_FindScriptById",
         "evt_RequestScriptExit",
-        "ch_CancelActionQueue",
-        "ch_CreateAction",
+        "ch_Abort",
+        "ch_Action",
         "cm_RequestKillSpieler",
         "amt_NotifyLowRankEligibility",
         "msx_FadeMasterVolumeIfTrackActive"
       ],
-      "doc": "Each AI person may start a paid repair (action 0x1c) on a building whose condition (+0x5c) is below a gm_RandomMod(0x5a) roll, and gets its building budgets refilled. Every person has bits 0x1800 of +0x1c8 cleared. Characters whose home changed walk home (character action kind 0x33 from ch_CreateAction). The player is told about low offices they may apply for, and the music fades.",
+      "doc": "Each AI person may start a paid repair (action 0x1c) on a building whose condition (+0x5c) is below a gm_RandomMod(0x5a) roll, and gets its building budgets refilled. Every person has bits 0x1800 of +0x1c8 cleared. Characters whose home changed walk home (character action kind 0x33 from ch_Action). The player is told about low offices they may apply for, and the music fades.",
       "src": "0x00541107"
     }
   ],

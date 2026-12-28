@@ -299,8 +299,8 @@
       ],
       "calls": [
         "d3t_PartCreateBlut",
-        "ch_CancelActionQueue",
-        "ch_NewAnimationAction",
+        "ch_Abort",
+        "ch_PlayAnimationSpeed",
         "d2_ShowStatusBanner"
       ],
       "doc": "Weapon 0x16e knocks the target out. Blood sprays and a free target first clutches its arm or belly as on a plain hit, then its alive byte becomes 4 and a status banner (text 0x1188) names the victim.",
@@ -315,8 +315,8 @@
       ],
       "calls": [
         "d3t_PartCreateBlut",
-        "ch_CancelActionQueue",
-        "ch_NewAnimationAction"
+        "ch_Abort",
+        "ch_PlayAnimationSpeed"
       ],
       "doc": "Blood sprays and a free target clutches its arm or belly (kampf/arm_greifen or kampf/bauch_greifen).",
       "src": "gm_ResolveDuelHit:114"
@@ -329,7 +329,7 @@
         "reaction = 2"
       ],
       "calls": [
-        "ch_NewAnimationAction"
+        "ch_PlayAnimationSpeed"
       ],
       "doc": "A missed melee blow is parried (kampf_stich_abwehr).",
       "src": "gm_ResolveDuelHit:127"
@@ -342,7 +342,7 @@
         "reaction = 3"
       ],
       "calls": [
-        "ch_NewAnimationAction"
+        "ch_PlayAnimationSpeed"
       ],
       "doc": "A missed shot makes the target dodge sideways (kampf_ausweichen_seite).",
       "src": "gm_ResolveDuelHit:131"

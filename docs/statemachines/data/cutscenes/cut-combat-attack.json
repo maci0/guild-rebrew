@@ -159,7 +159,7 @@
       "to": "bomb",
       "guard": "weapon == 3 && hit",
       "calls": [
-        "ch_CreateQueuedAction",
+        "ch_ActionCallback",
         "d3sm_3D2SuperMap",
         "gm_FindBestBalancedTile",
         "cm_RequestChTalkAction"
@@ -175,8 +175,8 @@
         "order_kept = 0"
       ],
       "calls": [
-        "ch_CreateQueuedAction",
-        "ch_CreateAction",
+        "ch_ActionCallback",
+        "ch_Action",
         "cut_rnd",
         "sb_PlayByName"
       ],
@@ -194,8 +194,8 @@
       "calls": [
         "gm_RandomMod",
         "d3snd_QueueSound",
-        "ch_CreateQueuedAction",
-        "ch_CreateAction",
+        "ch_ActionCallback",
+        "ch_Action",
         "cut_rnd"
       ],
       "src": "cut_StartCombatAttack:56",
@@ -208,8 +208,8 @@
       "calls": [
         "gm_RandomMod",
         "d3snd_QueueSound",
-        "ch_CreateQueuedAction",
-        "ch_CreateAction",
+        "ch_ActionCallback",
+        "ch_Action",
         "cut_rnd"
       ],
       "src": "cut_StartCombatAttack:70",

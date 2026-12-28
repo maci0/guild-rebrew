@@ -853,14 +853,14 @@ built_va = "0x7692a8"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x005f122c"]
-file = "src/Develop/Units/ch/ch.c"
+file = "src/Develop/Units/character/character.c"
 name = "ch_DefaultMirrorFlag"
 kind = "GLOBAL"
 type = "unsigned char"
 size = 1
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-24T21:54:03+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:09:04+00:00"
 storage_kind = "object"
 note = "Provisional native game declaration view used by shared character helpers. Size describes the declared accessed view, not a complete backing allocation. Original name, allocation extent and storage owner unknown; extern only, no data verdict."
 
@@ -873,13 +873,13 @@ built_va = "0x61f568"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x005f1230"]
-file = "src/Develop/Units/ch/ch.c"
+file = "src/Develop/Units/character/character.c"
 name = "ch_StepSampleName"
 kind = "GLOBAL"
 type = "char[96]"
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-24T21:54:03+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:09:04+00:00"
 size = 96
 
 ["GOLD.0x005f1230".verification]
@@ -911,13 +911,13 @@ built_va = "0x5f15a8"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x005f14c4"]
-file = "src/Develop/Units/ch/ch.c"
+file = "src/Develop/Units/character/character.c"
 name = "ch_MorphAnimFmt"
 kind = "GLOBAL"
 type = "char[9]"
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-25T18:35:25+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:09:04+00:00"
 size = 9
 moved_from = "src/Develop/DieGildeAddOn/game/ch_ReleaseMorphAnimation.c"
 
@@ -2797,13 +2797,13 @@ built_va = "0x1d0b37c"
 placement_method = "link-symbol"
 measured_at = "2026-12-21T08:32:18+00:00"
 ["GOLD.0x006333cc"]
-file = "src/Develop/Units/ch/ch.c"
+file = "src/Develop/Units/character/character.c"
 name = "gm_GameTicks"
 kind = "GLOBAL"
 type = "int"
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-25T18:41:29+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:09:04+00:00"
 size = 4
 moved_from = "src/Develop/DieGildeAddOn/game/ch_UpdateWait.c"
 
@@ -5054,13 +5054,13 @@ built_va = "0x7488a8"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x01468ae0"]
-file = "src/Develop/Units/ch/ch.c"
+file = "src/Develop/Units/character/character.c"
 name = "ch_CharacterSlots"
 kind = "GLOBAL"
 type = "void *[768]"
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-25T18:34:07+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:09:04+00:00"
 storage_kind = "object"
 size = 3072
 moved_from = "src/Develop/DieGildeAddOn/game/ch_character_lookup.c"
@@ -5451,13 +5451,13 @@ built_va = "0x662910"
 placement_method = "link-symbol"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x006629c8"]
-file = "src/Develop/Units/ch/ch.c"
+file = "src/Develop/Units/character/character.c"
 name = "dbl_1_0_alt"
 kind = "GLOBAL"
 type = "double"
 section = ".rdata"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T11:19:51+00:00"
 storage_kind = "literal"
 link_symbol = "__real@3ff0000000000000"
 size = 8
@@ -5768,13 +5768,13 @@ built_va = "0x665f78"
 placement_method = "link-symbol"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x0067534c"]
-file = "src/Develop/Units/ch/ch.c"
+file = "src/Develop/Units/character/character.c"
 name = "str_ch_Create_Too_many_characters"
 kind = "GLOBAL"
 type = "char[31]"
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T11:19:51+00:00"
 size = 31
 moved_from = "src/Develop/DieGildeAddOn/game/ch_Create.c"
 status = "EXACT"
@@ -5788,13 +5788,13 @@ built_va = "0x67534c"
 placement_method = "identical-image"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x0067536c"]
-file = "src/Develop/Units/ch/ch.c"
+file = "src/Develop/Units/character/character.c"
 name = "str_ch_Create_Character"
 kind = "GLOBAL"
 type = "char[20]"
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T11:19:51+00:00"
 size = 20
 moved_from = "src/Develop/DieGildeAddOn/game/ch_AllocateCharacterSlot.c"
 status = "EXACT"
@@ -7546,13 +7546,13 @@ built_va = "0x6b7fa8"
 placement_method = "link-symbol"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x006b7fac"]
-file = "src/Develop/Units/ch/ch.c"
+file = "src/Develop/Units/character/character.c"
 name = "gm_GameTicks"
 kind = "GLOBAL"
 type = "int"
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T11:19:51+00:00"
 size = 4
 moved_from = "src/Develop/DieGildeAddOn/game/ch_UpdateWait.c"
 status = "EXACT"
@@ -7626,13 +7626,13 @@ built_va = "0x6b7fdc"
 placement_method = "link-symbol"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x006b8010"]
-file = "src/Develop/Units/ch/ch.c"
+file = "src/Develop/Units/character/character.c"
 name = "d3_CurrentContextIndex"
 kind = "GLOBAL"
 type = "int"
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T11:19:51+00:00"
 size = 4
 moved_from = "src/Develop/DieGildeAddOn/game/ch_CountActiveCharacters.c"
 status = "EXACT"
@@ -9177,13 +9177,13 @@ built_va = "0x10432a8"
 placement_method = "identical-image"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x010432c0"]
-file = "src/Develop/Units/ch/ch.c"
+file = "src/Develop/Units/character/character.c"
 name = "d3_Universes"
 kind = "GLOBAL"
 type = "char[64][988]"
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T11:19:51+00:00"
 size = 63232
 moved_from = "src/Develop/DieGildeAddOn/game/ch_CountCharacters.c"
 status = "EXACT"
@@ -9387,13 +9387,13 @@ built_va = "0x14cf950"
 placement_method = "identical-image"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x014d0020"]
-file = "src/Develop/Units/ch/ch.c"
+file = "src/Develop/Units/character/character.c"
 name = "ch_CharacterSlots"
 kind = "GLOBAL"
 type = "void *[768]"
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T11:19:51+00:00"
 storage_kind = "object"
 size = 3072
 moved_from = "src/Develop/DieGildeAddOn/game/ch_character_lookup.c"
@@ -24783,12 +24783,12 @@ name = "ch_ActionQueuePool"
 section = ".data"
 kind = "GLOBAL"
 note = "Four-byte queue pointer defined in ch_ShutdownCharacters.c. Native accesses are dword loads and stores; the next named slot is ch_UpdateTime at +4."
-updated_by = "rehome"
-updated_at = "2026-12-25T18:41:48+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:09:04+00:00"
 storage_kind = "object"
 type = "char *"
 size = 4
-file = "src/Develop/Units/ch/ch.c"
+file = "src/Develop/Units/character/character.c"
 moved_from = "src/Develop/DieGildeAddOn/game/ch_ShutdownCharacters.c"
 
 ["GOLD.0x00631050".verification]
@@ -24922,10 +24922,10 @@ measured_at = "2026-12-17T23:57:07+00:00"
 name = "ch_AttachFrameValue"
 size = 4
 section = ".data"
-file = "src/Develop/Units/ch/ch.c"
+file = "src/Develop/Units/character/character.c"
 note = "Inferred address-only identity: .data dword read by 0x404dc0 at 0x404f2e; adjacent bytes look like an option-descriptor array (2,1,0x100,0x100) followed by the string ch_SetVisible(): so the full allocation/extent is not proven; only this dword is claimed. Inferred frame value; ch_AttachAni native load at 0x404f2e supplies the attached animation slot at offset 0x3c. Name follows the German counterpart. Only this dword is claimed; backing allocation and extent are unresolved. The GoldTL map supplies the existing comparison symbol."
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T11:19:51+00:00"
 link_symbol = "_ch_AttachFrameValue"
 type = "int"
 status = "EXACT"
@@ -25470,10 +25470,10 @@ measured_at = "2026-12-27T09:46:26+00:00"
 type = "char"
 name = "ch_SceneDebugSwitch"
 section = ".data"
-file = "src/Develop/Units/ch/ch.c"
+file = "src/Develop/Units/character/character.c"
 note = "Type conflict canonicalized: majority .c declaration 'char' (2 of 3 .c files)."
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T11:19:51+00:00"
 size = 1
 moved_from = "src/Develop/DieGildeAddOn/game/ch_WalkOnPath.c"
 status = "EXACT"
@@ -25530,10 +25530,10 @@ measured_at = "2026-12-27T09:46:26+00:00"
 type = "char[]"
 name = "tp_ch_PathGrid"
 section = ".bss"
-file = "src/Develop/Units/ch/ch.c"
+file = "src/Develop/Units/character/character.c"
 note = "Type conflict canonicalized: majority .c declaration 'char[]' (13 of 17 .c files)."
-updated_by = "rehome"
-updated_at = "2026-12-25T18:36:29+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:09:04+00:00"
 moved_from = "src/Develop/DieGildeAddOn/game/ch_BackupGrid.c"
 
 ["GOLDTL.0x01043370".verification]
@@ -25667,10 +25667,10 @@ measured_at = "2026-12-27T09:46:26+00:00"
 type = "int"
 name = "d3_CurrentFloor"
 section = ".bss"
-file = "src/Develop/Units/ch/ch.c"
+file = "src/Develop/Units/character/character.c"
 note = "Type conflict canonicalized: majority .c declaration 'int' (25 of 31 .c files)."
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T11:19:51+00:00"
 size = 4
 moved_from = "src/Develop/Units/d3/d3sm_supermaps.c"
 status = "EXACT"
@@ -29585,8 +29585,8 @@ size = 4
 section = ".data"
 kind = "GLOBAL"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
-file = "src/Develop/Units/ch/ch.c"
+updated_at = "2026-12-28T11:19:51+00:00"
+file = "src/Develop/Units/character/character.c"
 status = "EXACT"
 
 ["GOLDTL.0x0067529c".verification]
@@ -29621,10 +29621,10 @@ name = "ch_LastUpdateTime"
 size = 4
 section = ".data"
 kind = "GLOBAL"
-updated_by = "data"
-updated_at = "2026-12-24T21:54:03+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:09:04+00:00"
 note = "Reviewed name ledger GOLDTL.0x0067529c: Previous g_6b7fac tick timestamp saved in ch_Update.c and subtracted from ch_UpdateTime in ch_WalkOnPath58.c."
-file = "src/Develop/Units/ch/ch.c"
+file = "src/Develop/Units/character/character.c"
 
 ["GOLD.0x005f1224".verification]
 status = "DISPLACED"
@@ -32355,11 +32355,11 @@ kind = "GLOBAL"
 name = "ch_ActionQueuePool"
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T11:19:51+00:00"
 storage_kind = "object"
 type = "char *"
 size = 4
-file = "src/Develop/Units/ch/ch.c"
+file = "src/Develop/Units/character/character.c"
 moved_from = "src/Develop/DieGildeAddOn/game/ch_ShutdownCharacters.c"
 status = "EXACT"
 
@@ -32430,9 +32430,9 @@ name = "ch_StepSampleName"
 type = "char[96]"
 section = ".data"
 size = 96
-file = "src/Develop/Units/ch/ch.c"
+file = "src/Develop/Units/character/character.c"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T11:19:51+00:00"
 status = "EXACT"
 
 ["GOLDTL.0x006752a8".verification]
@@ -35144,9 +35144,9 @@ name = "ch_LastUpdateTime"
 size = 4
 type = "unsigned int"
 section = ".data"
-file = "src/Develop/Units/ch/ch.c"
-updated_by = "data"
-updated_at = "2026-12-24T21:54:11+00:00"
+file = "src/Develop/Units/character/character.c"
+updated_by = "rename"
+updated_at = "2026-12-28T11:09:04+00:00"
 
 ["GOLDDETL.0x0065ef48"]
 kind = "GLOBAL"
@@ -35163,9 +35163,9 @@ name = "ch_StepSampleName"
 type = "char[96]"
 section = ".data"
 size = 96
-file = "src/Develop/Units/ch/ch.c"
-updated_by = "data"
-updated_at = "2026-12-24T21:54:11+00:00"
+file = "src/Develop/Units/character/character.c"
+updated_by = "rename"
+updated_at = "2026-12-28T11:09:04+00:00"
 
 ["GOLDDETL.0x00615850"]
 kind = "GLOBAL"
@@ -35212,12 +35212,12 @@ link_symbol = "__real@3c23d70a"
 kind = "GLOBAL"
 name = "ch_ActionQueuePool"
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-25T18:41:48+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:09:04+00:00"
 storage_kind = "object"
 type = "char *"
 size = 4
-file = "src/Develop/Units/ch/ch.c"
+file = "src/Develop/Units/character/character.c"
 moved_from = "src/Develop/DieGildeAddOn/game/ch_ShutdownCharacters.c"
 
 ["GOLDDETL.0x00ff7b50"]
@@ -69008,9 +69008,9 @@ type = "int"
 name = "ch_AttachFrameValue"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-24T21:54:03+00:00"
-file = "src/Develop/Units/ch/ch.c"
+updated_by = "rename"
+updated_at = "2026-12-28T11:09:04+00:00"
+file = "src/Develop/Units/character/character.c"
 
 ["GOLD.0x005f12a0".verification]
 status = "DISPLACED"
@@ -78140,9 +78140,9 @@ type = "int"
 name = "ch_AttachFrameValue"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-24T21:54:11+00:00"
-file = "src/Develop/Units/ch/ch.c"
+updated_by = "rename"
+updated_at = "2026-12-28T11:09:04+00:00"
+file = "src/Develop/Units/character/character.c"
 
 ["GOLDDETL.0x0071b91c"]
 type = "int"
@@ -81420,9 +81420,9 @@ type = "float"
 name = "ch_GameWalkSpeedScale"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-24T21:54:03+00:00"
-file = "src/Develop/Units/ch/ch.c"
+updated_by = "rename"
+updated_at = "2026-12-28T11:09:04+00:00"
+file = "src/Develop/Units/character/character.c"
 
 ["GOLD.0x005f1290".verification]
 status = "DISPLACED"
@@ -81437,9 +81437,9 @@ type = "int"
 name = "ch_RenderSceneId"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-24T21:54:03+00:00"
-file = "src/Develop/Units/ch/ch.c"
+updated_by = "rename"
+updated_at = "2026-12-28T11:09:04+00:00"
+file = "src/Develop/Units/character/character.c"
 
 ["GOLD.0x005f1294".verification]
 status = "DISPLACED"
@@ -81454,9 +81454,9 @@ type = "int"
 name = "ch_RenderSectorId"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-24T21:54:03+00:00"
-file = "src/Develop/Units/ch/ch.c"
+updated_by = "rename"
+updated_at = "2026-12-28T11:09:04+00:00"
+file = "src/Develop/Units/character/character.c"
 
 ["GOLD.0x005f1298".verification]
 status = "DISPLACED"
@@ -81471,9 +81471,9 @@ type = "int"
 name = "ch_SkipUpdateFlag"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-24T21:54:03+00:00"
-file = "src/Develop/Units/ch/ch.c"
+updated_by = "rename"
+updated_at = "2026-12-28T11:09:04+00:00"
+file = "src/Develop/Units/character/character.c"
 
 ["GOLD.0x005f12a4".verification]
 status = "DISPLACED"
@@ -81488,9 +81488,9 @@ type = "int"
 name = "ch_DirtyGridMinX"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-24T21:54:03+00:00"
-file = "src/Develop/Units/ch/ch.c"
+updated_by = "rename"
+updated_at = "2026-12-28T11:09:04+00:00"
+file = "src/Develop/Units/character/character.c"
 
 ["GOLD.0x005f12a8".verification]
 status = "DISPLACED"
@@ -81505,9 +81505,9 @@ type = "int"
 name = "ch_DirtyGridMinY"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-24T21:54:03+00:00"
-file = "src/Develop/Units/ch/ch.c"
+updated_by = "rename"
+updated_at = "2026-12-28T11:09:04+00:00"
+file = "src/Develop/Units/character/character.c"
 
 ["GOLD.0x005f12ac".verification]
 status = "DISPLACED"
@@ -100449,10 +100449,10 @@ type = "struct path_421350"
 name = "ch_WalkPathState"
 size = 12
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-25T18:40:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:09:04+00:00"
 storage_kind = "object"
-file = "src/Develop/Units/ch/ch.c"
+file = "src/Develop/Units/character/character.c"
 moved_from = "src/Develop/DieGildeAddOn/game/ch_BuildWalkPath.c"
 
 ["GOLD.0x014696e0".verification]
@@ -103436,8 +103436,8 @@ name = "ch_GameWalkSpeedScale"
 size = 4
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
-file = "src/Develop/Units/ch/ch.c"
+updated_at = "2026-12-28T11:19:51+00:00"
+file = "src/Develop/Units/character/character.c"
 status = "EXACT"
 
 ["GOLDTL.0x00675308".verification]
@@ -103454,8 +103454,8 @@ name = "ch_RenderSceneId"
 size = 4
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
-file = "src/Develop/Units/ch/ch.c"
+updated_at = "2026-12-28T11:19:51+00:00"
+file = "src/Develop/Units/character/character.c"
 status = "EXACT"
 
 ["GOLDTL.0x0067530c".verification]
@@ -103472,8 +103472,8 @@ name = "ch_RenderSectorId"
 size = 4
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
-file = "src/Develop/Units/ch/ch.c"
+updated_at = "2026-12-28T11:19:51+00:00"
+file = "src/Develop/Units/character/character.c"
 status = "EXACT"
 
 ["GOLDTL.0x00675310".verification]
@@ -103507,8 +103507,8 @@ name = "ch_SkipUpdateFlag"
 size = 4
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
-file = "src/Develop/Units/ch/ch.c"
+updated_at = "2026-12-28T11:19:51+00:00"
+file = "src/Develop/Units/character/character.c"
 status = "EXACT"
 
 ["GOLDTL.0x0067531c".verification]
@@ -103525,8 +103525,8 @@ name = "ch_DirtyGridMinX"
 size = 4
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
-file = "src/Develop/Units/ch/ch.c"
+updated_at = "2026-12-28T11:19:51+00:00"
+file = "src/Develop/Units/character/character.c"
 status = "EXACT"
 
 ["GOLDTL.0x00675320".verification]
@@ -103543,8 +103543,8 @@ name = "ch_DirtyGridMinY"
 size = 4
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
-file = "src/Develop/Units/ch/ch.c"
+updated_at = "2026-12-28T11:19:51+00:00"
+file = "src/Develop/Units/character/character.c"
 status = "EXACT"
 
 ["GOLDTL.0x00675324".verification]
@@ -127693,9 +127693,9 @@ name = "ch_WalkPathState"
 size = 12
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T11:19:52+00:00"
 storage_kind = "object"
-file = "src/Develop/Units/ch/ch.c"
+file = "src/Develop/Units/character/character.c"
 moved_from = "src/Develop/DieGildeAddOn/game/ch_BuildWalkPath.c"
 status = "EXACT"
 
@@ -129167,63 +129167,63 @@ type = "float"
 name = "ch_GameWalkSpeedScale"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-24T21:54:11+00:00"
-file = "src/Develop/Units/ch/ch.c"
+updated_by = "rename"
+updated_at = "2026-12-28T11:09:04+00:00"
+file = "src/Develop/Units/character/character.c"
 
 ["GOLDDETL.0x00620284"]
 type = "int"
 name = "ch_RenderSceneId"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-24T21:54:11+00:00"
-file = "src/Develop/Units/ch/ch.c"
+updated_by = "rename"
+updated_at = "2026-12-28T11:09:04+00:00"
+file = "src/Develop/Units/character/character.c"
 
 ["GOLDDETL.0x00620288"]
 type = "int"
 name = "ch_RenderSectorId"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-24T21:54:11+00:00"
-file = "src/Develop/Units/ch/ch.c"
+updated_by = "rename"
+updated_at = "2026-12-28T11:09:04+00:00"
+file = "src/Develop/Units/character/character.c"
 
 ["GOLDDETL.0x0062028c"]
 type = "int"
 name = "ch_MorphFrameValue"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-24T21:54:11+00:00"
-file = "src/Develop/Units/ch/ch.c"
+updated_by = "rename"
+updated_at = "2026-12-28T11:09:04+00:00"
+file = "src/Develop/Units/character/character.c"
 
 ["GOLDDETL.0x00620294"]
 type = "int"
 name = "ch_SkipUpdateFlag"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-24T21:54:11+00:00"
-file = "src/Develop/Units/ch/ch.c"
+updated_by = "rename"
+updated_at = "2026-12-28T11:09:04+00:00"
+file = "src/Develop/Units/character/character.c"
 
 ["GOLDDETL.0x00620298"]
 type = "int"
 name = "ch_DirtyGridMinX"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-24T21:54:11+00:00"
-file = "src/Develop/Units/ch/ch.c"
+updated_by = "rename"
+updated_at = "2026-12-28T11:09:04+00:00"
+file = "src/Develop/Units/character/character.c"
 
 ["GOLDDETL.0x0062029c"]
 type = "int"
 name = "ch_DirtyGridMinY"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-24T21:54:11+00:00"
-file = "src/Develop/Units/ch/ch.c"
+updated_by = "rename"
+updated_at = "2026-12-28T11:09:04+00:00"
+file = "src/Develop/Units/character/character.c"
 
 ["GOLDDETL.0x006202a0"]
 type = "char[35]"
@@ -140534,10 +140534,10 @@ type = "struct path_421350"
 name = "ch_WalkPathState"
 size = 12
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-25T18:40:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:09:04+00:00"
 storage_kind = "object"
-file = "src/Develop/Units/ch/ch.c"
+file = "src/Develop/Units/character/character.c"
 moved_from = "src/Develop/DieGildeAddOn/game/ch_BuildWalkPath.c"
 
 ["GOLDDETL.0x01475b40"]
@@ -175114,9 +175114,9 @@ type = "unsigned int"
 size = 4
 section = ".data"
 kind = "GLOBAL"
-updated_by = "data"
-updated_at = "2026-12-24T21:54:16+00:00"
-file = "src/Develop/Units/ch/ch.c"
+updated_by = "rename"
+updated_at = "2026-12-28T11:09:04+00:00"
+file = "src/Develop/Units/character/character.c"
 
 ["GOLDDE.0x005f122c"]
 name = "ch_DefaultMirrorFlag"
@@ -175125,46 +175125,46 @@ size = 1
 section = ".data"
 kind = "GLOBAL"
 storage_kind = "object"
-updated_by = "data"
-updated_at = "2026-12-24T21:54:16+00:00"
-file = "src/Develop/Units/ch/ch.c"
+updated_by = "rename"
+updated_at = "2026-12-28T11:09:04+00:00"
+file = "src/Develop/Units/character/character.c"
 
 ["GOLDDE.0x005f1230"]
 name = "ch_StepSampleName"
 type = "char[96]"
 section = ".data"
 kind = "GLOBAL"
-updated_by = "data"
-updated_at = "2026-12-24T21:54:16+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:09:04+00:00"
 size = 96
-file = "src/Develop/Units/ch/ch.c"
+file = "src/Develop/Units/character/character.c"
 
 ["GOLDDE.0x005f1290"]
 name = "ch_GameWalkSpeedScale"
 type = "float"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-24T21:54:16+00:00"
-file = "src/Develop/Units/ch/ch.c"
+updated_by = "rename"
+updated_at = "2026-12-28T11:09:04+00:00"
+file = "src/Develop/Units/character/character.c"
 
 ["GOLDDE.0x005f1294"]
 name = "ch_RenderSceneId"
 type = "int"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-24T21:54:16+00:00"
-file = "src/Develop/Units/ch/ch.c"
+updated_by = "rename"
+updated_at = "2026-12-28T11:09:04+00:00"
+file = "src/Develop/Units/character/character.c"
 
 ["GOLDDE.0x005f1298"]
 name = "ch_RenderSectorId"
 type = "int"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-24T21:54:16+00:00"
-file = "src/Develop/Units/ch/ch.c"
+updated_by = "rename"
+updated_at = "2026-12-28T11:09:04+00:00"
+file = "src/Develop/Units/character/character.c"
 
 ["GOLDDE.0x005f129c"]
 name = "ch_MorphFrameValue"
@@ -175181,36 +175181,36 @@ name = "ch_AttachFrameValue"
 type = "int"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-24T21:54:16+00:00"
-file = "src/Develop/Units/ch/ch.c"
+updated_by = "rename"
+updated_at = "2026-12-28T11:09:04+00:00"
+file = "src/Develop/Units/character/character.c"
 
 ["GOLDDE.0x005f12a4"]
 name = "ch_SkipUpdateFlag"
 type = "int"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-24T21:54:16+00:00"
-file = "src/Develop/Units/ch/ch.c"
+updated_by = "rename"
+updated_at = "2026-12-28T11:09:04+00:00"
+file = "src/Develop/Units/character/character.c"
 
 ["GOLDDE.0x005f12a8"]
 name = "ch_DirtyGridMinX"
 type = "int"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-24T21:54:16+00:00"
-file = "src/Develop/Units/ch/ch.c"
+updated_by = "rename"
+updated_at = "2026-12-28T11:09:04+00:00"
+file = "src/Develop/Units/character/character.c"
 
 ["GOLDDE.0x005f12ac"]
 name = "ch_DirtyGridMinY"
 type = "int"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-24T21:54:16+00:00"
-file = "src/Develop/Units/ch/ch.c"
+updated_by = "rename"
+updated_at = "2026-12-28T11:09:04+00:00"
+file = "src/Develop/Units/character/character.c"
 
 ["GOLDDE.0x005f12b0"]
 name = "str_ch_SetVisible_invalid_character"
@@ -194197,10 +194197,10 @@ name = "ch_WalkPathState"
 type = "struct path_421350"
 size = 12
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-25T18:40:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:09:04+00:00"
 storage_kind = "object"
-file = "src/Develop/Units/ch/ch.c"
+file = "src/Develop/Units/character/character.c"
 moved_from = "src/Develop/DieGildeAddOn/game/ch_BuildWalkPath.c"
 
 ["GOLDDE.0x01469700"]
@@ -202817,9 +202817,9 @@ name = "ch_DefaultMirrorFlag"
 type = "unsigned char"
 size = 1
 section = ".data"
-file = "src/Develop/Units/ch/ch.c"
+file = "src/Develop/Units/character/character.c"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T11:19:51+00:00"
 status = "EXACT"
 
 ["GOLDTL.0x006752a4".verification]
@@ -214976,9 +214976,9 @@ name = "ch_DefaultMirrorFlag"
 type = "unsigned char"
 size = 1
 section = ".data"
-file = "src/Develop/Units/ch/ch.c"
-updated_by = "data"
-updated_at = "2026-12-24T21:54:11+00:00"
+file = "src/Develop/Units/character/character.c"
+updated_by = "rename"
+updated_at = "2026-12-28T11:09:04+00:00"
 
 ["GOLDDETL.0x006218f0"]
 name = "g_5f2900"

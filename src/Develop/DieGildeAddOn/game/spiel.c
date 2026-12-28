@@ -3748,7 +3748,7 @@ void d3_SelectSceneContext(int, int);
 char* d3_FindSceneObject(char* rootObj, int flags, char* matchPtr, char* matchName);
 void d3_TransformPoint(char*, float*, float*);
 #include "Develop/DieGildeAddOn/game/ch_motion.h"
-void ch_PreloadCharacterMotions(char*, int, ...);
+void ch_AniPreload(char*, int, ...);
 void d3_BindEntitySceneObject(char* obj, unsigned char* ent, int kind);
 #if !defined(REBREW_GOLD)
 D3_OBJECT* d3_CreateSceneModelObject(D3_OBJECT*, float*, float*, char*);
@@ -3993,20 +3993,20 @@ char* gm_AllocObjekt(int parent_id, int type, int amount)
 		if (type != 0x136) {
 			choice = (unsigned short) gm_RandomMod(3);
 			if (choice == 0) {
-				model = ch_CreateAtPosition("arbeiter_KARREN", position);
+				model = ch_Load("arbeiter_KARREN", position);
 			}
 			else if (choice == 1) {
-				model = ch_CreateAtPosition("holzfaeller_KARREN", position);
+				model = ch_Load("holzfaeller_KARREN", position);
 			}
 			else {
-				model = ch_CreateAtPosition("handwerker_KARREN", position);
+				model = ch_Load("handwerker_KARREN", position);
 			}
 		}
 		else {
-			model = ch_CreateAtPosition("pferd_PFERD", position);
+			model = ch_Load("pferd_PFERD", position);
 		}
 		*(char**) (slot + 0x3b) = model;
-		ch_PreloadCharacterMotions(model, 1, "bewegung/karren_ziehen");
+		ch_AniPreload(model, 1, "bewegung/karren_ziehen");
 		d3_BindEntitySceneObject(*(char**) (model + 0x34), (unsigned char*) slot, 1);
 		sprintf(*(char**) (model + 0x34), "sp_%i", *(int*) (slot + 2));
 		scene = NULL;
@@ -6215,7 +6215,7 @@ typedef struct {
 void gm_UpdateResidenceOwnerDecor(unsigned char* building);
 char* gm_FindBuildingOwner(int building);
 int d3t_GetUniverseByPtr(int);
-void ch_EnsureCharacterMeshes(char*);
+void ch_InflateCharacter(char*);
 void d3_DestroyEntityWimpelNodes(char* e);
 void d3_CreateEntityFlagPennant(Estate*);
 
@@ -6359,7 +6359,7 @@ void gm_AssignBuildingOwner(Estate* building, unsigned short owner, int slot)
 			}
 			d3_SelectSceneContext(d3t_GetUniverseByPtr(model->res), 1);
 			if (model->body->visible == 0) {
-				ch_EnsureCharacterMeshes((char*) model);
+				ch_InflateCharacter((char*) model);
 			}
 			SelectTextureSet((D3_OBJECT*) *model->parts, (void*) (*model->parts)->visible, (unsigned char) sc, 1);
 			d3_SelectSceneContext(saved, 1);
@@ -6726,7 +6726,7 @@ void gm_RemoveClientEntityLink(char* p)
 	r = *(char**) (p + 0x3b);
 	if (r != 0) {
 		d3_SelectSceneContext(d3t_GetUniverseByPtr(((CH_CHARACTER_RECORD*) r)->scene_context_handle), 1);
-		ch_DestroyCharacter(r);
+		ch_Kill(r);
 		d3_SelectSceneContext(save, 1);
 	}
 	e = (char*) gm_EntityAccumulate(p);
@@ -7241,7 +7241,7 @@ void gm_KillSpieler(int slotIndex, int removeMode)
 	}
 	gm_FreeObjectListRecursive((LinkedNode**) (ent + 0x178));
 	if (*(int*) (ent + 0x184) != 0) {
-		ch_DestroyCharacter(*(char**) (ent + 0x184));
+		ch_Kill(*(char**) (ent + 0x184));
 		*(int*) (ent + 0x184) = 0;
 	}
 	e2 = *(char**) (ent + 0x170);

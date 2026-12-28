@@ -52,7 +52,7 @@
       "init": 2,
       "min": 0,
       "max": 30,
-      "doc": "ch_CountCharacters in the current scene."
+      "doc": "ch_GetCharacterCount in the current scene."
     },
     {
       "name": "volume",

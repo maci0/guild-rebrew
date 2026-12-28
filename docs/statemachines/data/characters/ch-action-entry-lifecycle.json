@@ -5,7 +5,7 @@
   "parent": "ch-action-queue",
   "subsystem": "characters",
   "kind": "lifecycle",
-  "summary": "One of the 2000 entries of ch_ActionQueuePool. ch_InsertAction links an entry in front of an existing one, ch_ExecuteAction runs it while it is the head, and ch_RemoveQueueEntry unlinks and clears it.",
+  "summary": "One of the 2000 entries of ch_ActionQueuePool. ch_InsertAction links an entry in front of an existing one, ch_UpdateAction runs it while it is the head, and ch_DeleteAction unlinks and clears it.",
   "sources": [
     {
       "function": "ch_InsertAction",
@@ -20,25 +20,25 @@
       "basis": "source"
     },
     {
-      "function": "ch_ExecuteAction",
+      "function": "ch_UpdateAction",
       "module": "GOLDTL",
       "va": "0x004054b0",
       "basis": "source"
     },
     {
-      "function": "ch_RemoveQueueEntry",
+      "function": "ch_DeleteAction",
       "module": "GOLDTL",
       "va": "0x004050c0",
       "basis": "source"
     },
     {
-      "function": "ch_ClearActionQueue",
+      "function": "ch_DeleteActionQueue",
       "module": "GOLDTL",
       "va": "0x00405130",
       "basis": "source"
     },
     {
-      "function": "ch_CancelActionQueue",
+      "function": "ch_Abort",
       "module": "GOLDTL",
       "va": "0x00406120",
       "basis": "source"
@@ -92,7 +92,7 @@
       "role": "output",
       "type": "bool",
       "init": 0,
-      "doc": "ch_CancelActionQueue queued the stand up action (kind 0x30)."
+      "doc": "ch_Abort queued the stand up action (kind 0x30)."
     },
     {
       "name": "ret",
@@ -110,18 +110,18 @@
     },
     {
       "id": "execute",
-      "label": "ch_ExecuteAction()",
+      "label": "ch_UpdateAction()",
       "doc": "The per frame character update runs the handler of the entry at the head of the queue."
     },
     {
       "id": "cancel",
-      "label": "ch_CancelActionQueue()",
+      "label": "ch_Abort()",
       "doc": "Game code aborts everything the character is doing, for example when it gets a new order."
     },
     {
       "id": "remove",
-      "label": "ch_RemoveQueueEntry()",
-      "doc": "Called by the handler itself or by ch_ClearActionQueue."
+      "label": "ch_DeleteAction()",
+      "doc": "Called by the handler itself or by ch_DeleteActionQueue."
     }
   ],
   "initial": "free",
@@ -171,7 +171,7 @@
       ],
       "calls": [
         "ch_GetFreeQueueEntry",
-        "ch_RemoveQueueEntry"
+        "ch_DeleteAction"
       ],
       "doc": "A walk target outside the map removes the entry given as insert position instead of the new one, which stays linked in the queue and will run, but the caller gets 0.",
       "src": "ch_InsertAction:64"
@@ -186,7 +186,7 @@
       ],
       "calls": [
         "err_Inform",
-        "ch_RemoveQueueEntry"
+        "ch_DeleteAction"
       ],
       "doc": "The fresh entry is linked first and removed again when the kind specific check fails. Kind 0x33 also reports an error message.",
       "src": "ch_InsertAction:41"
@@ -202,7 +202,7 @@
       ],
       "calls": [
         "ch_GetFreeQueueEntry",
-        "ch_ValidateActionLinks"
+        "ch_CheckActionDependencies"
       ],
       "src": "ch_InsertAction:22",
       "doc": "A free pool entry is taken and linked into the character's queue as a new pending action."
@@ -214,7 +214,7 @@
       "actions": [
         "zustand++"
       ],
-      "src": "ch_ExecuteAction:11",
+      "src": "ch_UpdateAction:11",
       "doc": "The action reaches the head of the queue and its handler runs for the first time."
     },
     {
@@ -224,7 +224,7 @@
       "actions": [
         "zustand++"
       ],
-      "src": "ch_ExecuteAction:12",
+      "src": "ch_UpdateAction:12",
       "doc": "The handler runs again on a later frame because the action is not finished."
     },
     {
@@ -236,11 +236,11 @@
         "standup_queued = sitting"
       ],
       "calls": [
-        "ch_RemoveQueueEntry",
-        "ch_QueueStandUpAnimation"
+        "ch_DeleteAction",
+        "ch_GetUp"
       ],
       "doc": "Only the head entry is flagged. All entries behind it are removed.",
-      "src": "ch_CancelActionQueue:12"
+      "src": "ch_Abort:12"
     },
     {
       "from": "running",
@@ -251,10 +251,10 @@
         "standup_queued = sitting"
       ],
       "calls": [
-        "ch_RemoveQueueEntry",
-        "ch_QueueStandUpAnimation"
+        "ch_DeleteAction",
+        "ch_GetUp"
       ],
-      "src": "ch_CancelActionQueue:12",
+      "src": "ch_Abort:12",
       "doc": "A cancel marks the running action so that its handler can stop cleanly. A sitting character also gets a stand up action queued."
     },
     {
@@ -265,7 +265,7 @@
         "zustand = 0",
         "cancel_requested = 0"
       ],
-      "src": "ch_RemoveQueueEntry:33",
+      "src": "ch_DeleteAction:33",
       "doc": "A queued action is removed before it ever ran and the pool entry becomes free again."
     },
     {
@@ -276,13 +276,13 @@
         "zustand = 0",
         "cancel_requested = 0"
       ],
-      "src": "ch_RemoveQueueEntry:33",
+      "src": "ch_DeleteAction:33",
       "doc": "The running action finished or was removed and the pool entry becomes free again."
     }
   ],
   "notes": [
     "ch_InsertAction returns 0 without taking an entry when the insert position is null (ch_InsertAction:10). An unregistered kind is stored as kind 0 with the requested kind as its first parameter.",
-    "ch_ClearActionQueue frees the waypoint buffer (+0xf4) of kind 0x2d entries before removing them (ch_ClearActionQueue:7).",
+    "ch_DeleteActionQueue frees the waypoint buffer (+0xf4) of kind 0x2d entries before removing them (ch_DeleteActionQueue:7).",
     "For kind 0x2d with a supermap on the owner's scene, a target cell beyond the universe size removes the entry passed as insert position, not the new entry (ch_InsertAction:64)."
   ]
 }

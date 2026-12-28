@@ -4,7 +4,7 @@ Generated from [`data/characters/ch-finish-animation.json`](../../data/character
 
 [Atlas](../../README.md) / [characters](README.md) / [All systems of the game](../app/game-systems.md) / [Characters overview](characters-overview.md) / [Character action dispatch](ch-action-queue.md) / [Sit down animation event (kind 47)](ch-animation-event.md)
 
-ch_FinishAnimation is polled by animation handlers. On the first call of an entry without a clip it attaches the motion of the entry's kind. Later it returns -1 once the clip ended or the entry was cancelled, and the stage byte (+0x10) while the clip still runs.
+ch_UpdateAni is polled by animation handlers. On the first call of an entry without a clip it attaches the motion of the entry's kind. Later it returns -1 once the clip ended or the entry was cancelled, and the stage byte (+0x10) while the clip still runs.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ch-finish-animation)
 
@@ -42,20 +42,20 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No clip in +0x70 | call | `first_call && attach_ok` | Clip in +0x70 | First call of the action: the motion that belongs to the action kind is attached and starts to play. | `ret = stage` | `ch_AttachMotion` | `ch_FinishAnimation:12` |
-| 1 | No clip in +0x70 | call | `first_call` | No clip in +0x70 | First call of the action, but the motion could not be attached. The caller is told to keep waiting. | `ret = stage` | `ch_AttachMotion` | `ch_FinishAnimation:14` |
-| 2 | No clip in +0x70 | call |  | No clip in +0x70 | Nothing plays any more, so the caller is told that the animation is finished. | `ret = -1` |  | `ch_FinishAnimation:18` |
-| 3 | Clip in +0x70 | call | `ended && anim_event` | No clip in +0x70 | The clip ended during an animation event. The character keeps its end position and the clip stays for the event handler to remove. | `ret = -1` | `d3_ApplyAnimDelta` | `ch_FinishAnimation:27` |
-| 4 | Clip in +0x70 | call | `ended` | No clip in +0x70 | The clip ended. The character keeps its end position and the clip is removed. | `ret = -1` | `d3_ApplyAnimDelta` `d3_RemoveObjectAnimation` | `ch_FinishAnimation:34` |
-| 5 | Clip in +0x70 | call | `cancel && anim_event` | No clip in +0x70 | The action was cancelled during an animation event, so the animation counts as finished. | `ret = -1` | `d3_ApplyAnimDelta` | `ch_FinishAnimation:46` |
-| 6 | Clip in +0x70 | call | `cancel` | No clip in +0x70 | The action was cancelled, so the clip is removed and the animation counts as finished. | `ret = -1` | `d3_ApplyAnimDelta` `d3_RemoveObjectAnimation` | `ch_FinishAnimation:54` |
-| 7 | Clip in +0x70 | call |  | Clip in +0x70 | The clip is still playing and the caller gets the current stage. | `ret = stage` |  | `ch_FinishAnimation:60` |
+| 0 | No clip in +0x70 | call | `first_call && attach_ok` | Clip in +0x70 | First call of the action: the motion that belongs to the action kind is attached and starts to play. | `ret = stage` | `ch_AttachMotion` | `ch_UpdateAni:12` |
+| 1 | No clip in +0x70 | call | `first_call` | No clip in +0x70 | First call of the action, but the motion could not be attached. The caller is told to keep waiting. | `ret = stage` | `ch_AttachMotion` | `ch_UpdateAni:14` |
+| 2 | No clip in +0x70 | call |  | No clip in +0x70 | Nothing plays any more, so the caller is told that the animation is finished. | `ret = -1` |  | `ch_UpdateAni:18` |
+| 3 | Clip in +0x70 | call | `ended && anim_event` | No clip in +0x70 | The clip ended during an animation event. The character keeps its end position and the clip stays for the event handler to remove. | `ret = -1` | `d3_ApplyAnimDelta` | `ch_UpdateAni:27` |
+| 4 | Clip in +0x70 | call | `ended` | No clip in +0x70 | The clip ended. The character keeps its end position and the clip is removed. | `ret = -1` | `d3_ApplyAnimDelta` `d3_RemoveObjectAnimation` | `ch_UpdateAni:34` |
+| 5 | Clip in +0x70 | call | `cancel && anim_event` | No clip in +0x70 | The action was cancelled during an animation event, so the animation counts as finished. | `ret = -1` | `d3_ApplyAnimDelta` | `ch_UpdateAni:46` |
+| 6 | Clip in +0x70 | call | `cancel` | No clip in +0x70 | The action was cancelled, so the clip is removed and the animation counts as finished. | `ret = -1` | `d3_ApplyAnimDelta` `d3_RemoveObjectAnimation` | `ch_UpdateAni:54` |
+| 7 | Clip in +0x70 | call |  | Clip in +0x70 | The clip is still playing and the caller gets the current stage. | `ret = stage` |  | `ch_UpdateAni:60` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `call` | ch_FinishAnimation() | An action handler asks whether its animation is finished. |
+| `call` | ch_UpdateAni() | An action handler asks whether its animation is finished. |
 
 ## Variables
 
@@ -73,10 +73,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ch_FinishAnimation` | C source | EXACT | GOLDTL `0x00404f60` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
-| `ch_AttachMotion` | C source | EXACT | GOLDTL `0x00404150` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_UpdateAni` | C source | EXACT | GOLDTL `0x00404f60` | [`character.c`](../../../../src/Develop/Units/character/character.c) |
+| `ch_AttachMotion` | C source | EXACT | GOLDTL `0x00404150` | [`character.c`](../../../../src/Develop/Units/character/character.c) |
 
 ## Notes
 
-- Also used by ch_RunStandUpAnimation (ch-stand-up-animation).
+- Also used by ch_GettingUp (ch-stand-up-animation).
 - ch_AttachMotion builds the clip name from the kind's name in ch_ActionDefinitions and the character's model name (+0x130), and loads the stream as looping when it is not loaded yet.

@@ -103,7 +103,7 @@ stateDiagram-v2
 | 24 | 3 Respawn character | tick | `!cmd_done` | 3 Respawn character | The last network command sent by this action is not confirmed yet, so the handler waits for it. |  |  | `he_RunBefoerdern:21` |
 | 25 | 3 Respawn character | tick | `other_scene` | 3 Respawn character | The employee's character is in another scene. The promotion waits. |  |  | `he_RunBefoerdern:29` |
 | 26 | 3 Respawn character | tick | `!script_done` | 3 Respawn character | Script still attached: return. |  |  | `he_RunBefoerdern:67` |
-| 27 | 3 Respawn character | tick |  | Record freed | Saves position, rotation, link ids and attachment name, destroys the character, spawns the new one, restores the links and starts the befoerdern effect script. | `respawned = 1`<br>`busy_bit = host ? 0 : busy_bit` | `d3t_GetUniverseByPtr` `d3_SelectSceneContext` `ch_DestroyCharacter` `ch_SpawnEntityCharacter` `ch_SetBodyAttachment` `evt_LoadGfxScript` `evt_CallScriptFunction` `cm_RequestChangeBits` `he_FreeAction` | `he_RunBefoerdern:117` |
+| 27 | 3 Respawn character | tick |  | Record freed | Saves position, rotation, link ids and attachment name, destroys the character, spawns the new one, restores the links and starts the befoerdern effect script. | `respawned = 1`<br>`busy_bit = host ? 0 : busy_bit` | `d3t_GetUniverseByPtr` `d3_SelectSceneContext` `ch_Kill` `ch_SpawnEntityCharacter` `ch_AttachObject` `evt_LoadGfxScript` `evt_CallScriptFunction` `cm_RequestChangeBits` `he_FreeAction` | `he_RunBefoerdern:117` |
 
 ## Events
 

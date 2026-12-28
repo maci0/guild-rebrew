@@ -452,9 +452,9 @@
       "calls": [
         "d3t_GetUniverseByPtr",
         "d3_SelectSceneContext",
-        "ch_DestroyCharacter",
+        "ch_Kill",
         "ch_SpawnEntityCharacter",
-        "ch_SetBodyAttachment",
+        "ch_AttachObject",
         "evt_LoadGfxScript",
         "evt_CallScriptFunction",
         "cm_RequestChangeBits",

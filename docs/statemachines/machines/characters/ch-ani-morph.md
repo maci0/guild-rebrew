@@ -4,7 +4,7 @@ Generated from [`data/characters/ch-ani-morph.json`](../../data/characters/ch-an
 
 [Atlas](../../README.md) / [characters](README.md) / [All systems of the game](../app/game-systems.md) / [Characters overview](characters-overview.md) / [Character update pass (ch_Update)](ch-update-frame.md)
 
-A character has three animation slots: the current clip (+0x70), the morph clip that blends between two clips (+0x7c) and the pending animation stream (+0x80). ch_CheckAniMorph runs once per ch_Update pass and moves a pending stream through a morph into the current slot. ch_FinishAni starts a morph back to the standing pose.
+A character has three animation slots: the current clip (+0x70), the morph clip that blends between two clips (+0x7c) and the pending animation stream (+0x80). ch_CheckAniMorph runs once per ch_Update pass and moves a pending stream through a morph into the current slot. ch_CreateMorph starts a morph back to the standing pose.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ch-ani-morph)
 
@@ -82,27 +82,27 @@ stateDiagram-v2
 | 11 | Morph to standing pose | check | `morph_finished` | No clip | The blend to the standing pose finished and the character is at rest. |  | `d3_RemoveObjectAnimation` `d3_ReleaseAnim` | `ch_CheckAniMorph:31` |
 | 12 | Morph to standing pose | check |  | Morph to standing pose | The blend to the standing pose is still running. |  |  | `ch_CheckAniMorph:40` |
 | 13 | No clip | check |  | No clip | Nothing plays and nothing waits, so the check has nothing to do. |  |  | `ch_CheckAniMorph:99` |
-| 14 | No clip | queue-anim |  | Pending stream waits for attach | An animation is queued for a character that plays nothing. |  |  | `ch_LoadCharacterMotion:21` |
-| 15 | Clip playing | queue-anim |  | Clip playing, next stream pending | An animation is queued while another clip still plays. |  |  | `ch_LoadCharacterMotion:21` |
-| 16 | Morph to standing pose | queue-anim |  | Morph running toward the pending stream | An animation is queued while the character blends back to standing. |  |  | `ch_LoadCharacterMotion:21` |
+| 14 | No clip | queue-anim |  | Pending stream waits for attach | An animation is queued for a character that plays nothing. |  |  | `ch_AttachNextAni:21` |
+| 15 | Clip playing | queue-anim |  | Clip playing, next stream pending | An animation is queued while another clip still plays. |  |  | `ch_AttachNextAni:21` |
+| 16 | Morph to standing pose | queue-anim |  | Morph running toward the pending stream | An animation is queued while the character blends back to standing. |  |  | `ch_AttachNextAni:21` |
 | 17 | No clip | attach | `attach_ok` | Clip playing | Game code attaches a clip directly and the character starts playing it. |  | `d3_LoadAnimStream` `d3_AttachAnimationToContext` | `ch_AttachAni:43` |
 | 18 | No clip | attach |  | No clip | The clip could not be loaded or attached, so the character stays without animation. |  |  | `ch_AttachAni:33` |
-| 19 | Clip playing | finish-ani | `morph_ok` | Morph to standing pose | A morph of length 4 from the current frame to the model's rest stream. |  | `d3_CreateMorphAnimation` `d3_AttachAnimationToContext` `d3_RemoveObjectAnimation` | `ch_FinishAni:39` |
-| 20 | Clip playing | finish-ani |  | No clip | The clip is ended early. The character keeps the position it reached and the clip is removed. |  | `d3_ApplyAnimDelta` `d3_RemoveObjectAnimation` | `ch_FinishAni:55` |
-| 21 | Clip playing, next stream pending | finish-ani | `morph_ok` | Morph running toward the pending stream | The clip is ended while a motion waits: the morph to the rest pose starts and the waiting motion is attached when that morph finishes. |  | `d3_CreateMorphAnimation` `d3_AttachAnimationToContext` `d3_ApplyAnimDelta` `d3_RemoveObjectAnimation` | `ch_FinishAni:39` |
-| 22 | Clip playing, next stream pending | finish-ani |  | Pending stream waits for attach | The clip is ended while a motion waits and no morph could be made, so the waiting motion is attached on the next check. |  | `d3_ApplyAnimDelta` `d3_RemoveObjectAnimation` | `ch_FinishAni:55` |
-| 23 | any state | walk-start | `attach_ok` | Clip playing | Pending stream and morph are dropped before the walk clip is attached. |  | `d3_RemoveObjectAnimation` `d3_ReleaseAnim` `d3t_KillAllAnimations` `ch_AttachAni` | `ch_StartWalkAnimation:9` |
-| 24 | any state | walk-start |  | No clip | The walk clip could not be attached. The slots were already cleared, the walk event loses its path buffer and is removed from the queue, and with ch_SceneDebugSwitch set the character gets flag 0x8. |  |  | `ch_StartWalkAnimation:27` |
+| 19 | Clip playing | finish-ani | `morph_ok` | Morph to standing pose | A morph of length 4 from the current frame to the model's rest stream. |  | `d3_CreateMorphAnimation` `d3_AttachAnimationToContext` `d3_RemoveObjectAnimation` | `ch_CreateMorph:39` |
+| 20 | Clip playing | finish-ani |  | No clip | The clip is ended early. The character keeps the position it reached and the clip is removed. |  | `d3_ApplyAnimDelta` `d3_RemoveObjectAnimation` | `ch_CreateMorph:55` |
+| 21 | Clip playing, next stream pending | finish-ani | `morph_ok` | Morph running toward the pending stream | The clip is ended while a motion waits: the morph to the rest pose starts and the waiting motion is attached when that morph finishes. |  | `d3_CreateMorphAnimation` `d3_AttachAnimationToContext` `d3_ApplyAnimDelta` `d3_RemoveObjectAnimation` | `ch_CreateMorph:39` |
+| 22 | Clip playing, next stream pending | finish-ani |  | Pending stream waits for attach | The clip is ended while a motion waits and no morph could be made, so the waiting motion is attached on the next check. |  | `d3_ApplyAnimDelta` `d3_RemoveObjectAnimation` | `ch_CreateMorph:55` |
+| 23 | any state | walk-start | `attach_ok` | Clip playing | Pending stream and morph are dropped before the walk clip is attached. |  | `d3_RemoveObjectAnimation` `d3_ReleaseAnim` `d3t_KillAllAnimations` `ch_AttachAni` | `ch_WalkOnPathAttachAni:9` |
+| 24 | any state | walk-start |  | No clip | The walk clip could not be attached. The slots were already cleared, the walk event loses its path buffer and is removed from the queue, and with ch_SceneDebugSwitch set the character gets flag 0x8. |  |  | `ch_WalkOnPathAttachAni:27` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
 | `check` | ch_CheckAniMorph() | The per frame character update advances the character's animation slots. |
-| `queue-anim` | ch_LoadCharacterMotion(obj, name, slot) | A handler loads the next motion into +0x80 and its layer byte into +0x84. Refused while a stream is already pending. |
+| `queue-anim` | ch_AttachNextAni(obj, name, slot) | A handler loads the next motion into +0x80 and its layer byte into +0x84. Refused while a stream is already pending. |
 | `attach` | ch_AttachAni() | A handler attached a clip directly. |
-| `finish-ani` | ch_FinishAni() | Game code ends the current clip now, for example at the end of a walk. |
-| `walk-start` | ch_StartWalkAnimation() | A walk action starts its walk animation and takes over the animation slots. |
+| `finish-ani` | ch_CreateMorph() | Game code ends the current clip now, for example at the end of a walk. |
+| `walk-start` | ch_WalkOnPathAttachAni() | A walk action starts its walk animation and takes over the animation slots. |
 
 ## Variables
 
@@ -118,18 +118,18 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ch_CheckAniMorph` | C source | EXACT | GOLDDETL `0x00403af0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
-| `ch_FinishAni` | C source | EXACT | GOLDTL `0x00404410` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
-| `ch_LoadCharacterMotion` | C source | EXACT | GOLDTL `0x00404300` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
-| `ch_AttachAni` | C source | EXACT | GOLDTL `0x00404dc0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
-| `ch_StartWalkAnimation` | C source | EXACT | GOLDTL `0x00409ae0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
-| `ch_StartLoopingAnimation` | C source | EXACT | GOLDTL `0x0040c360` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_CheckAniMorph` | C source | EXACT | GOLDDETL `0x00403af0` | [`character.c`](../../../../src/Develop/Units/character/character.c) |
+| `ch_CreateMorph` | C source | EXACT | GOLDTL `0x00404410` | [`character.c`](../../../../src/Develop/Units/character/character.c) |
+| `ch_AttachNextAni` | C source | EXACT | GOLDTL `0x00404300` | [`character.c`](../../../../src/Develop/Units/character/character.c) |
+| `ch_AttachAni` | C source | EXACT | GOLDTL `0x00404dc0` | [`character.c`](../../../../src/Develop/Units/character/character.c) |
+| `ch_WalkOnPathAttachAni` | C source | EXACT | GOLDTL `0x00409ae0` | [`character.c`](../../../../src/Develop/Units/character/character.c) |
+| `ch_StartLoopingAnimation` | C source | EXACT | GOLDTL `0x0040c360` | [`character.c`](../../../../src/Develop/Units/character/character.c) |
 
 ## Notes
 
 - ch_CheckAniMorph has 1082 bytes in GOLD and 1085 in GOLDTL and GOLDDETL. The GOLDDETL body is the evidence.
-- The morph clip is named morph_<character pointer>. ch_FinishAni does nothing when a clip of that name already exists (ch_FinishAni:14).
+- The morph clip is named morph_<character pointer>. ch_CreateMorph does nothing when a clip of that name already exists (ch_CreateMorph:14).
 - The pending stream layer depends on byte +0x84: 1 selects layer 0x18, anything else 0x08; values of 1 or more are also used as attach mode (ch_CheckAniMorph:105).
 - ch_StartLoopingAnimation attaches a clip into the seat slot (+0x74) and clears +0x70 (ch_StartLoopingAnimation:6). The seat slot is not part of this machine.
 - ch_AttachAni loads walking and cart pulling streams as looping; GOLD reads the attach frame from 0x5f12a0.
-- ch_LoadCharacterMotion (ch_LoadCharacterMotion:9-30) is the writer of +0x80 and +0x84. ch_BuildWalkPath (GOLDTL 0x004094c0, ch_BuildWalkPath:10-20) releases the morph and clears +0x70, +0x7c and +0x80 like the walk start; it is not modelled as a separate event.
+- ch_AttachNextAni (ch_AttachNextAni:9-30) is the writer of +0x80 and +0x84. ch_WalkOnPathInit (GOLDTL 0x004094c0, ch_WalkOnPathInit:10-20) releases the morph and clears +0x70, +0x7c and +0x80 like the walk start; it is not modelled as a separate event.

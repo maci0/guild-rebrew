@@ -53,7 +53,7 @@ stateDiagram-v2
 | 3 | Menu loop | click-kidnap | `ui_flag_200` | Menu loop | The player clicks the kidnap hotspot (text 6583) and the Entfuehrung (kidnapping) dialog opens. | `opened = 1` | `d2_StartEntfuehrungDialog` | `d2_RunKerkerZelleMenu:49` |
 | 4 | Menu loop | click-ransom | `ui_flag_200` | Menu loop | The player clicks the ransom hotspot (text 6595) and the Loesegeld (ransom) dialog opens. | `opened = 2` | `d2_RunLoesegeldDialog` | `d2_RunKerkerZelleMenu:53` |
 | 5 | Menu loop | click-escape | `has_prisoner && own_prisoner` | Menu loop | The player is the prisoner in this cell and clicks the breakout hotspot (text 16367). The game tries to free the prisoner. | `opened = 3` | `d2_AttemptThiefRescue` | `d2_RunKerkerZelleMenu:56` |
-| 6 | Menu loop | loop-end |  | Closed | The player leaves the cell. A figure spawned on entry is destroyed so the prisoner is not left standing there. | `destroyed = spawned && has_prisoner` | `ch_DestroyCharacter` | `d2_RunKerkerZelleMenu:62` |
+| 6 | Menu loop | loop-end |  | Closed | The player leaves the cell. A figure spawned on entry is destroyed so the prisoner is not left standing there. | `destroyed = spawned && has_prisoner` | `ch_Kill` | `d2_RunKerkerZelleMenu:62` |
 
 ## Events
 
@@ -75,7 +75,7 @@ stateDiagram-v2
 | `own_prisoner` | input | bool | 0 |  | The prisoner is the local player's entity and its field +0x1b1 is above 0. Enables AUSBRECHEN. |
 | `spawned` | internal | bool | 0 |  | A character was spawned on entry and must be destroyed on exit. |
 | `opened` | output | int | 0 | 0 = none, 1 = d2_StartEntfuehrungDialog, 2 = d2_RunLoesegeldDialog, 3 = d2_AttemptThiefRescue | Last sub dialog started. |
-| `destroyed` | output | bool | 0 |  | ch_DestroyCharacter ran on exit. |
+| `destroyed` | output | bool | 0 |  | ch_Kill ran on exit. |
 
 ## Sources
 

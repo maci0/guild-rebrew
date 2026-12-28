@@ -71,7 +71,7 @@ int evt_CallScriptFunction(void*, int, ...);
 void* evt_FindScriptById(int);
 int evt_RequestScriptExit(void*);
 extern int tp_d2_ActiveHudSlot;
-void* ch_CreateAction(void*, int, ...);
+void* ch_Action(void*, int, ...);
 int ch_IsEntityNearBuildingDoor(void*, void*);
 int ch_StartMovement(int, int, int, void*, int, void*);
 int cm_AppendCommandSyncField(unsigned char, unsigned char, short, void*);
@@ -1755,7 +1755,7 @@ void he_StepTransportCarrier(char* e)
 
 /* --- he_TransportStadtStadt.c --- */
 
-extern char* d3sm_GetObjectSuperMap(char*);
+extern char* ch_GetSupermap(char*);
 extern void cm_RequestWalkOnPath(int, int, int, int);
 
 /* ADDRESS: GOLDTL 0x0055df80 */
@@ -1821,7 +1821,7 @@ void he_TransportStadtStadt(char* transportEvent)
 		if (transporter) {
 			loc.scene_object = *(int*) (transporter + 0x3b);
 			he_ApplyTransportSpeedModifiers(transportEvent, transporter);
-			scene_object = d3sm_GetObjectSuperMap((char*) loc.scene_object);
+			scene_object = ch_GetSupermap((char*) loc.scene_object);
 			transportEvent[0xd0] = 1;
 			d3sm_3D2SuperMap((float*) scene_object, loc.destination, &path_cell_x, &path_cell_y, &loc.height);
 			((HE_ACTION_RECORD*) transportEvent)->f_d8 = *(int*) &loc.destination[0];
@@ -6986,7 +6986,7 @@ void he_RunBefoerdern(char* action)
 				d = name;
 				while ((*d++ = *s++) != 0)
 					;
-				ch_DestroyCharacter((char*) old_character);
+				ch_Kill((char*) old_character);
 				ent->character_instance.u32 = 0;
 				ent->f_1f4.c = 0;
 				p = ch_SpawnEntityCharacter((char*) ent, character_scene_context, pos, rot, 0, 0);
@@ -6995,7 +6995,7 @@ void he_RunBefoerdern(char* action)
 					*(unsigned int*) (p + 0x2c) = saved_character_link;
 					*(int*) (ent->character_instance.s32 + 0x30) = saved_visitor_id;
 					if (name[0]) {
-						ch_SetBodyAttachment((char*) ent->character_instance.s32, 2, name);
+						ch_AttachObject((char*) ent->character_instance.s32, 2, name);
 					}
 					p = evt_LoadGfxScript("Effekte/befoerdern.esc");
 					if (p != 0) {
@@ -7505,7 +7505,7 @@ out:
 	return 1;
 }
 
-int ch_CountCharacters(int, int);
+int ch_GetCharacterCount(int, int);
 
 /* --- he_GetEntityHomeTarget.c --- */
 int init_EnsureObjektSceneContext(char*);
@@ -7732,7 +7732,7 @@ void he_RunSimPersonal(char* action)
 									[((DAILY_ENTITY*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[idx]
 										 .building->slot_index.u16]
 										.kind != 7 &&
-							ch_CountCharacters(0, 0) < 0x20) {
+							ch_GetCharacterCount(0, 0) < 0x20) {
 							other = gm_SearchTable67(
 								((DAILY_ENTITY*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[idx].instance[11]
 							);
@@ -11675,8 +11675,8 @@ void he_RunDeathAnimation(char* u)
 		he_AssignActionSlot(0, 0, *(unsigned short*) h, 0);
 		*(int*) (h + 0x16c) = 0;
 		if (*(char**) (h + 0x184) != 0) {
-			ch_CancelActionQueue(*(char**) (h + 0x184));
-			h = ch_CreateAction(*(char**) (h + 0x184), 0x36, 1);
+			ch_Abort(*(char**) (h + 0x184));
+			h = ch_Action(*(char**) (h + 0x184), 0x36, 1);
 			strcpy(h + 0xf0, "bewegung/zu_boden_sinken");
 		}
 		*(pos14_7f4c00*) (u + 0x52) = gm_ClockTimestampNow;
@@ -11816,8 +11816,8 @@ void he_RunCharacterDeath(char* eventState)
 	case 2:
 		obj = *(char**) (s + 0x184);
 		if (obj != 0) {
-			ch_CancelActionQueue(obj);
-			p = ch_CreateAction(*(char**) (s + 0x184), 0x36, 1);
+			ch_Abort(obj);
+			p = ch_Action(*(char**) (s + 0x184), 0x36, 1);
 			if (p != 0) {
 				memcpy(p + 0xf0, "bewegung/zu_boden_sinken", 0x19);
 			}

@@ -14,7 +14,7 @@
   "size": 159,
   "verdict": "twin",
   "twin": "GOLDTL 0x00407760",
-  "function": "ch_DownsamplePath",
+  "function": "ch_GetWaypoints",
   "reason": "Same calls and constants."
  },
  {

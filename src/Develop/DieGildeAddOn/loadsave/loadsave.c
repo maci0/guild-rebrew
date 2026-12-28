@@ -2696,7 +2696,7 @@ int ls_LoadSavegame(char* savegamePath)
 		return 0;
 	}
 	gm_KillAllSpieler();
-	ch_ClearCharacters();
+	ch_KillAllCharacter();
 	gm_CityEntity = 0;
 	gm_RichterKatholisch = 0;
 	gm_RichterEvangelisch = 0;
@@ -4217,7 +4217,7 @@ int ls_LoadEntities(void* stream_ctx)
 }
 
 #if !defined(REBREW_SERVER)
-Figure* ch_AllocateCharacterSlot(int);
+Figure* ch_CreateByHandle(int);
 
 /* ADDRESS: GOLDTL 0x00523710 */
 /* ADDRESS: GOLD 0x0051e780 */
@@ -4232,7 +4232,7 @@ Figure* ls_ReadCharacterRecord(void* stream)
 	if (ls_ReadVfsDataChecked(&slot_index_or_linked_entity_id, 4, 1, stream) == 0) {
 		return 0;
 	}
-	figure = ch_AllocateCharacterSlot(slot_index_or_linked_entity_id);
+	figure = ch_CreateByHandle(slot_index_or_linked_entity_id);
 	if (ls_ReadVfsDataChecked(figure->name, 0x20, 1, stream) == 0) {
 		return 0;
 	}
@@ -4397,7 +4397,7 @@ int ls_LoadCharacter(void* stream)
 			}
 			if (*(int*) (rec + 0x34) != 0) {
 				if (rec[0x1a8] != 0) {
-					ch_SetBodyAttachment(rec, 2, rec + 0x1a8);
+					ch_AttachObject(rec, 2, rec + 0x1a8);
 				}
 				if (rec[0x1e8] != 0) {
 					p = strrchr(rec + 0x1e8, '_');
@@ -4529,7 +4529,7 @@ int ls_LoadCharacter(void* stream)
 				if (v == 0) {
 					if (u[5] != 0) {
 						if (*(int*) ((char*) u[5] + 0x128) != 0) {
-							ch_ClearActionQueue((void*) u[5]);
+							ch_DeleteActionQueue((void*) u[5]);
 						}
 						*(unsigned int*) ((char*) u[5] + 0x128) = (unsigned int) u;
 					}

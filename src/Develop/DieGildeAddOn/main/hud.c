@@ -154,10 +154,10 @@ int d2_LoadForm(int, int, char*);
 #endif
 extern void ProcessActiveContexts();
 extern void err_Inform(const char*);
-extern char* ch_CreateAction(char*, int, ...);
+extern char* ch_Action(char*, int, ...);
 extern void ch_Update();
-extern void ch_UpdateCharacterObjectPositions();
-extern void ch_UpdatePendingPositions();
+extern void ch_SetNewPosition();
+extern void ch_RestorePosition();
 extern int cm_AppendCommandSyncField(unsigned char, unsigned char, short, void*);
 extern int cm_ExecCommand();
 extern int cm_RequestSysMessage(int, ...);
@@ -3635,9 +3635,9 @@ void he_AssignActionSlot(BUILDING_RECORD* activeRec, char* sceneObj, int index, 
 			(int) (d3_SceneCtxData.d3_Universes + contextIdx * ch_UNIVERSE_STRIDE) !=
 				((ACTION_CONTEXT_REC*) slot->ptr_184)->field88) {
 			rec = (ACTION_CONTEXT_REC*)
-				ch_CreateAction(slot->ptr_184, 0x33, contextIdx, activeRec->entity_id.s32, *(int*) (sceneObj + 2));
+				ch_Action(slot->ptr_184, 0x33, contextIdx, activeRec->entity_id.s32, *(int*) (sceneObj + 2));
 			strcpy((char*) rec + 0x70, "sv_ChangePlayerHE");
-			rec = (ACTION_CONTEXT_REC*) ch_CreateAction(slot->ptr_184, 0x39, contextIdx);
+			rec = (ACTION_CONTEXT_REC*) ch_Action(slot->ptr_184, 0x39, contextIdx);
 			strcpy((char*) rec + 0x70, "sv_ChangePlayerHE");
 			obj = ((ACTION_CONTEXT_REC*) slot->ptr_184)->object;
 			if (obj != -1) {
@@ -9776,7 +9776,7 @@ typedef D3_OBJECT_VIEW_TL STATUS_TEXT_VIEW;
 /* removed conflicting: unsigned short gm_RandomMod(int a); */
 /* removed dup */
 int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short* object, int actor);
-int ch_FindCharacterByKey(int a, ...);
+int ch_FindCharacterByObj(int a, ...);
 int gm_MapEntityToCategorySlot(int a);
 int gm_MapEntityStatRange(int a);
 BUILDING_RECORD* gm_SearchTable67(int a);
@@ -9836,7 +9836,7 @@ void d2_UpdateHoverTooltip(void)
 	}
 	if (sv_HoveredCharacter == 0 ||
 		(gm_GetEntityUiFlags(gm_LocalPlayerSlot, 0, 0, (int) sv_HoveredCharacter), sv_HoveredCharacter == 0)) {
-		rec = d2_HoveredSceneObject != 0 ? ch_FindCharacterByKey((int) d2_HoveredSceneObject) : 0;
+		rec = d2_HoveredSceneObject != 0 ? ch_FindCharacterByObj((int) d2_HoveredSceneObject) : 0;
 	}
 	else {
 		rec = *(int*) (sv_HoveredCharacter + 0x184);
@@ -10101,7 +10101,7 @@ void d2_UpdateHoverTooltip(void)
 		return;
 	}
 	if (d2_HoveredSceneObject != 0) {
-		d2_SetHoverTooltip((char*) ch_FindCharacterByKey((int) d2_HoveredSceneObject), obj, 0);
+		d2_SetHoverTooltip((char*) ch_FindCharacterByObj((int) d2_HoveredSceneObject), obj, 0);
 	}
 }
 
@@ -13452,10 +13452,10 @@ void gm_DispatchDebugSubsystemKeys(void)
 /* removed conflicting: extern unsigned char* d2_InteriorBuilding; */
 /* removed conflicting: extern char* sv_SelectedBuilding; */
 
-void ch_QueuePlayAnimation(char*, char*, int);
-char* CreateAnimationEvent(char*, char*);
-int ch_QueueStandUpAnimation(char*, char*);
-void ch_SetBodyAttachment(char*, int, char*);
+void ch_PlayAnimation(char*, char*, int);
+char* ch_SitDown(char*, char*);
+int ch_GetUp(char*, char*);
+void ch_AttachObject(char*, int, char*);
 /* removed conflicting: int gm_RandomMod(int); */
 /* removed conflicting: void d3_DestroyObject(int); */
 void gm_SetMissionOverrideFlag(void);
@@ -13619,9 +13619,9 @@ void d2_DispatchDebugHotkey(void)
 		p = cm_GetCommandResult(n);
 		if (*(char**) (p + 0x184) != 0) {
 			*(unsigned short*) (*(char**) (p + 0x184) + 0x8c) |= 0x1000;
-			ch_SetBodyAttachment(*(char**) (p + 0x184), 2, "ub_BIERKRUG");
-			CreateAnimationEvent(*(char**) (p + 0x184), "sitzend/hinsetzen");
-			ch_QueuePlayAnimation(*(char**) (p + 0x184), "sitzend/sitz_schreiben", 4);
+			ch_AttachObject(*(char**) (p + 0x184), 2, "ub_BIERKRUG");
+			ch_SitDown(*(char**) (p + 0x184), "sitzend/hinsetzen");
+			ch_PlayAnimation(*(char**) (p + 0x184), "sitzend/sitz_schreiben", 4);
 		}
 		return;
 	}
@@ -13681,14 +13681,14 @@ void d2_DispatchDebugHotkey(void)
 		if (hud_PersonMainStore.d2_SelectedPerson == 0) {
 			return;
 		}
-		ch_CancelActionQueue(*(char**) (hud_PersonMainStore.d2_SelectedPerson + 0x184));
+		ch_Abort(*(char**) (hud_PersonMainStore.d2_SelectedPerson + 0x184));
 		m = *(char**) (hud_PersonMainStore.d2_SelectedPerson + 0x184);
 		if (*(unsigned char*) (m + 0x8c) & 0x10) {
-			ch_QueueStandUpAnimation(m, "sitzend/aufstehen");
+			ch_GetUp(m, "sitzend/aufstehen");
 			return;
 		}
-		CreateAnimationEvent(m, "sitzend/hinsetzen");
-		ch_QueuePlayAnimation(*(char**) (hud_PersonMainStore.d2_SelectedPerson + 0x184), "sitzend/sitz_schreiben", 6);
+		ch_SitDown(m, "sitzend/hinsetzen");
+		ch_PlayAnimation(*(char**) (hud_PersonMainStore.d2_SelectedPerson + 0x184), "sitzend/sitz_schreiben", 6);
 		return;
 	}
 	case 0x1f: {
@@ -13740,7 +13740,7 @@ void gm_DispatchDebugMode(void)
 void d3_ScheduleActionTimer(char* o, int a, int b);
 /* removed conflicting: void d3t_PartCreateBlut(int h, int n, float a, float b, float c, float d); */
 int cut_rnd(int n);
-void ch_QueuePlayAnimation(char* o, char* anim, int loop);
+void ch_PlayAnimation(char* o, char* anim, int loop);
 
 void cut_PlayHitReaction(char* o)
 {
@@ -13752,7 +13752,7 @@ void cut_PlayHitReaction(char* o)
 		((void (*)(int, int, float, float, float, float))
 			 d3t_PartCreateBlut)(*(int*) (*(char**) (o + 0x184) + 0x34), 0x40, 0.25f, 0.1f, 0.14f, 55.0f);
 		if (*(int*) (*(char**) (o + 0x184) + 0x128) == 0) {
-			ch_QueuePlayAnimation(*(char**) (o + 0x184), anims[cut_rnd(2)], 1);
+			ch_PlayAnimation(*(char**) (o + 0x184), anims[cut_rnd(2)], 1);
 		}
 	}
 }
@@ -14582,9 +14582,9 @@ int main_RunFrameLoop(int handler_fn, unsigned int flags)
 	}
 #endif
 	if (ch_UpdateCharactersEnabled != 0) {
-		ch_UpdatePendingPositions();
+		ch_RestorePosition();
 		ch_Update();
-		ch_UpdateCharacterObjectPositions();
+		ch_SetNewPosition();
 	}
 #if !defined(REBREW_GOLD)
 	if (gm_InWorldHud != 0) {

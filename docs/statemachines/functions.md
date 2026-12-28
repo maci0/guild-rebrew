@@ -428,72 +428,72 @@ Game functions cited as the source of a machine.
 | `cfg_CloseConfig` | [Registry key handle for display settings](machines/app/app-io-registry-key.md) | source | EXACT |
 | `cfg_OpenConfig` | [Client program overview](machines/app/app-overview.md) | source | EXACT |
 | `cfg_OpenConfig` | [Registry key handle for display settings](machines/app/app-io-registry-key.md) | source | EXACT |
-| `ch_AdjustHeightToGround` | [Walk on path action (kind 45)](machines/characters/ch-walk-on-path.md) | source | EXACT |
-| `ch_AllocateCharacterSlot` | [Character slot table (ch_CharacterSlots)](machines/characters/ch-character-slot-lifecycle.md) | source | EXACT |
+| `ch_Abort` | [Action queue entry lifecycle](machines/characters/ch-action-entry-lifecycle.md) | source | EXACT |
+| `ch_AniPreloadLowPoly` | [Animation stream preload and attach](machines/engine3d/d3-anim-stream-preload.md) | source | EXACT |
 | `ch_ApplyCharacterSeparation` | [Character flag word (+0x8c)](machines/characters/ch-character-flags.md) | native | EXACT |
 | `ch_ApplyCharacterSeparation` | [Pending separation offset](machines/characters/ch-pending-position.md) | native | EXACT |
 | `ch_AssignHeadIcon` | [Head set portrait icon cache](machines/game-core/gm-head-set-icon-cache.md) | source | EXACT |
 | `ch_AttachAni` | [Action completion callback latch](machines/characters/ch-action-completion-latch.md) | source | EXACT |
 | `ch_AttachAni` | [Animation slots and morph transitions](machines/characters/ch-ani-morph.md) | source | EXACT |
 | `ch_AttachMotion` | [Finish animation helper](machines/characters/ch-finish-animation.md) | source | EXACT |
-| `ch_BuildWalkPath` | [Character flag word (+0x8c)](machines/characters/ch-character-flags.md) | source | EXACT |
-| `ch_BuildWalkPath` | [Step to target position counter](machines/characters/ch-step-to-target.md) | source | EXACT |
-| `ch_BuildWalkPath` | [Walk on path action (kind 45)](machines/characters/ch-walk-on-path.md) | source | EXACT |
-| `ch_CancelActionQueue` | [Action queue entry lifecycle](machines/characters/ch-action-entry-lifecycle.md) | source | EXACT |
+| `ch_AttachNextAni` | [Animation slots and morph transitions](machines/characters/ch-ani-morph.md) | source | EXACT |
 | `ch_CheckAniMorph` | [Action completion callback latch](machines/characters/ch-action-completion-latch.md) | source | EXACT |
 | `ch_CheckAniMorph` | [Animation slots and morph transitions](machines/characters/ch-ani-morph.md) | source | EXACT |
 | `ch_CheckAniMorph` | [Idle noise animation](machines/characters/ch-idle-noise-animation.md) | source | EXACT |
-| `ch_ClearActionQueue` | [Action queue entry lifecycle](machines/characters/ch-action-entry-lifecycle.md) | source | EXACT |
-| `ch_ClearCharacters` | [Character slot table (ch_CharacterSlots)](machines/characters/ch-character-slot-lifecycle.md) | source | EXACT |
-| `ch_ClearSitting` | [Character flag word (+0x8c)](machines/characters/ch-character-flags.md) | source | EXACT |
-| `ch_ClearSitting` | [Stand up animation (kind 48)](machines/characters/ch-stand-up-animation.md) | source | EXACT |
+| `ch_Close` | [Character slot table (ch_CharacterSlots)](machines/characters/ch-character-slot-lifecycle.md) | source | EXACT |
 | `ch_Create` | [Character slot table (ch_CharacterSlots)](machines/characters/ch-character-slot-lifecycle.md) | source | EXACT |
 | `ch_Create` | [Characters overview](machines/characters/characters-overview.md) | source | EXACT |
-| `ch_CreateAtPosition` | [Character slot table (ch_CharacterSlots)](machines/characters/ch-character-slot-lifecycle.md) | source | EXACT |
+| `ch_CreateByHandle` | [Character slot table (ch_CharacterSlots)](machines/characters/ch-character-slot-lifecycle.md) | source | EXACT |
 | `ch_CreateCharacterAtSceneObject` | [Characters overview](machines/characters/characters-overview.md) | source | EXACT |
 | `ch_CreateCharacterAtSceneObject` | [Create character at scene object](machines/characters/ch-create-at-scene-object.md) | source | EXACT |
 | `ch_CreateMesh` | [Character flag word (+0x8c)](machines/characters/ch-character-flags.md) | source | EXACT |
-| `ch_DeclareAction` | [Character action dispatch](machines/characters/ch-action-queue.md) | source | EXACT |
-| `ch_DestroyCharacter` | [Character slot table (ch_CharacterSlots)](machines/characters/ch-character-slot-lifecycle.md) | source | EXACT |
-| `ch_DownsamplePath` | [Waypoint advance (ch_UpdateWalkOnPath)](machines/characters/ch-walk-waypoint-advance.md) | source | EXACT |
+| `ch_CreateMorph` | [Animation slots and morph transitions](machines/characters/ch-ani-morph.md) | source | EXACT |
+| `ch_DeclareFunction` | [Character action dispatch](machines/characters/ch-action-queue.md) | source | EXACT |
+| `ch_DeleteAction` | [Action queue entry lifecycle](machines/characters/ch-action-entry-lifecycle.md) | source | EXACT |
+| `ch_DeleteActionQueue` | [Action queue entry lifecycle](machines/characters/ch-action-entry-lifecycle.md) | source | EXACT |
+| `ch_Drehen` | [Turn 90 action (kind 7)](machines/characters/ch-turn90-action.md) | native | EXACT |
 | `ch_DroppingObject` | [Take and drop object actions (kinds 49 and 50)](machines/characters/ch-take-object-action.md) | source | EXACT |
-| `ch_ExecuteAction` | [Action completion callback latch](machines/characters/ch-action-completion-latch.md) | source | EXACT |
-| `ch_ExecuteAction` | [Action queue entry lifecycle](machines/characters/ch-action-entry-lifecycle.md) | source | EXACT |
-| `ch_ExecuteAction` | [Character action dispatch](machines/characters/ch-action-queue.md) | source | EXACT |
-| `ch_ExecuteAction` | [Characters overview](machines/characters/characters-overview.md) | source | EXACT |
-| `ch_ExecuteTurn90` | [Turn 90 action (kind 7)](machines/characters/ch-turn90-action.md) | native | EXACT |
-| `ch_FinishAni` | [Animation slots and morph transitions](machines/characters/ch-ani-morph.md) | source | EXACT |
-| `ch_FinishAnimation` | [Finish animation helper](machines/characters/ch-finish-animation.md) | source | EXACT |
+| `ch_Fade` | [Character flag word (+0x8c)](machines/characters/ch-character-flags.md) | source | EXACT |
+| `ch_Fade` | [Fade action (kind 56)](machines/characters/ch-fade-action.md) | source | EXACT |
 | `ch_GetFreeQueueEntry` | [Action queue entry lifecycle](machines/characters/ch-action-entry-lifecycle.md) | source | EXACT |
-| `ch_InitActionQueue` | [Character action dispatch](machines/characters/ch-action-queue.md) | source | EXACT |
+| `ch_GetNewPath` | [Replan around blocking walkers](machines/characters/ch-replan-blocked-path.md) | native | EXACT |
+| `ch_GetNewPath` | [Replan around blocking walkers](machines/characters/ch-replan-blocked-path.md) | native | EXACT |
+| `ch_GetNewPath` | [Replan around blocking walkers](machines/characters/ch-replan-blocked-path.md) | native | EXACT |
+| `ch_GetSupermap` | [Scene path supermap on demand](machines/engine3d/d3sm-scene-supermap.md) | source | EXACT |
+| `ch_GetSupermapForUniverse` | [Scene path supermap on demand](machines/engine3d/d3sm-scene-supermap.md) | source | EXACT |
+| `ch_GetSupermapForUniverse` | [Terrain, sky and light](machines/engine3d/map-engine3d-terrain.md) | source | EXACT |
+| `ch_GettingUp` | [Stand up animation (kind 48)](machines/characters/ch-stand-up-animation.md) | source | EXACT |
+| `ch_GetUp` | [Stand up animation (kind 48)](machines/characters/ch-stand-up-animation.md) | source | EXACT |
+| `ch_GetWaypoints` | [Waypoint advance (ch_WalkOnPathHandlePath)](machines/characters/ch-walk-waypoint-advance.md) | source | EXACT |
+| `ch_HandleFades` | [Character flag word (+0x8c)](machines/characters/ch-character-flags.md) | source | EXACT |
+| `ch_HandleFades` | [Global fade slots](machines/characters/ch-fade-slots.md) | source | EXACT |
 | `ch_InsertAction` | [Action queue entry lifecycle](machines/characters/ch-action-entry-lifecycle.md) | source | EXACT |
+| `ch_Kill` | [Character slot table (ch_CharacterSlots)](machines/characters/ch-character-slot-lifecycle.md) | source | EXACT |
+| `ch_KillAllCharacter` | [Character slot table (ch_CharacterSlots)](machines/characters/ch-character-slot-lifecycle.md) | source | EXACT |
 | `ch_LeaveLowPolyUnchanged` | [Low poly model switch](machines/characters/ch-lowpoly-switch.md) | source | EXACT |
-| `ch_LoadCharacterMotion` | [Animation slots and morph transitions](machines/characters/ch-ani-morph.md) | source | EXACT |
-| `ch_PlayFootstepSound` | [Footstep sound latch](machines/characters/ch-footstep-sound.md) | source | EXACT |
-| `ch_QueueStandUpAnimation` | [Stand up animation (kind 48)](machines/characters/ch-stand-up-animation.md) | source | EXACT |
-| `ch_RemoveQueueEntry` | [Action queue entry lifecycle](machines/characters/ch-action-entry-lifecycle.md) | source | EXACT |
-| `ch_ReplanBlockedPath` | [Replan around blocking walkers](machines/characters/ch-replan-blocked-path.md) | native | EXACT |
-| `ch_ReplanBlockedPath` | [Replan around blocking walkers](machines/characters/ch-replan-blocked-path.md) | native | EXACT |
-| `ch_ReplanBlockedPath` | [Replan around blocking walkers](machines/characters/ch-replan-blocked-path.md) | native | EXACT |
-| `ch_RunAnimationEvent` | [Character flag word (+0x8c)](machines/characters/ch-character-flags.md) | source | EXACT |
-| `ch_RunAnimationEvent` | [Sit down animation event (kind 47)](machines/characters/ch-animation-event.md) | source | EXACT |
-| `ch_RunStandUpAnimation` | [Stand up animation (kind 48)](machines/characters/ch-stand-up-animation.md) | source | EXACT |
-| `ch_RunWalkToRandomDummy` | [Walk to random dummy (kind 57)](machines/characters/ch-walk-to-random-dummy.md) | source | EXACT |
-| `ch_SetAnimationPaused` | [Animation pause toggle](machines/characters/ch-animation-pause.md) | source | EXACT |
-| `ch_SetAnimationPaused` | [Character flag word (+0x8c)](machines/characters/ch-character-flags.md) | source | EXACT |
-| `ch_SetLowPolyMode` | [Low poly character mode](machines/engine3d/ch-low-poly-mode.md) | source | EXACT |
+| `ch_Load` | [Character slot table (ch_CharacterSlots)](machines/characters/ch-character-slot-lifecycle.md) | source | EXACT |
+| `ch_Open` | [Character action dispatch](machines/characters/ch-action-queue.md) | source | EXACT |
+| `ch_Pause` | [Wait action (kind 59)](machines/characters/ch-wait-action.md) | source | EXACT |
+| `ch_PauseCharacter` | [Animation pause toggle](machines/characters/ch-animation-pause.md) | source | EXACT |
+| `ch_PauseCharacter` | [Character flag word (+0x8c)](machines/characters/ch-character-flags.md) | source | EXACT |
+| `ch_RestorePosition` | [Character flag word (+0x8c)](machines/characters/ch-character-flags.md) | source | EXACT |
+| `ch_RestorePosition` | [Pending separation offset](machines/characters/ch-pending-position.md) | source | EXACT |
+| `ch_SetCharacterDetail` | [Low poly character mode](machines/engine3d/ch-low-poly-mode.md) | source | EXACT |
+| `ch_SetCharacterHeight` | [Walk on path action (kind 45)](machines/characters/ch-walk-on-path.md) | source | EXACT |
+| `ch_SetNewPosition` | [Pending separation offset](machines/characters/ch-pending-position.md) | source | EXACT |
 | `ch_SetVisible` | [Character flag word (+0x8c)](machines/characters/ch-character-flags.md) | source | EXACT |
 | `ch_SetVisible` | [Low poly model switch](machines/characters/ch-lowpoly-switch.md) | source | EXACT |
-| `ch_ShutdownCharacters` | [Character slot table (ch_CharacterSlots)](machines/characters/ch-character-slot-lifecycle.md) | source | EXACT |
+| `ch_SittingDown` | [Character flag word (+0x8c)](machines/characters/ch-character-flags.md) | source | EXACT |
+| `ch_SittingDown` | [Sit down animation event (kind 47)](machines/characters/ch-animation-event.md) | source | EXACT |
 | `ch_SpawnEntityCharacter` | [Character slot table (ch_CharacterSlots)](machines/characters/ch-character-slot-lifecycle.md) | source | EXACT |
+| `ch_StandUp` | [Character flag word (+0x8c)](machines/characters/ch-character-flags.md) | source | EXACT |
+| `ch_StandUp` | [Stand up animation (kind 48)](machines/characters/ch-stand-up-animation.md) | source | EXACT |
 | `ch_StartFade` | [Character flag word (+0x8c)](machines/characters/ch-character-flags.md) | source | EXACT |
 | `ch_StartFade` | [Global fade slots](machines/characters/ch-fade-slots.md) | source | EXACT |
 | `ch_StartLoopingAnimation` | [Animation slots and morph transitions](machines/characters/ch-ani-morph.md) | source | EXACT |
 | `ch_StartMovement` | [Characters overview](machines/characters/characters-overview.md) | source | EXACT |
 | `ch_StartMovement` | [Start movement request (packet 0x35)](machines/characters/ch-start-movement-request.md) | source | EXACT |
 | `ch_StartTurn90Animation` | [Turn 90 start (direction choice)](machines/characters/ch-turn90-start.md) | native | EXACT |
-| `ch_StartWalkAnimation` | [Animation slots and morph transitions](machines/characters/ch-ani-morph.md) | source | EXACT |
-| `ch_StartWalkAnimation` | [Walk on path action (kind 45)](machines/characters/ch-walk-on-path.md) | source | EXACT |
 | `ch_StepToTargetPosition` | [Characters overview](machines/characters/characters-overview.md) | source | EXACT |
 | `ch_StepToTargetPosition` | [Step to target position counter](machines/characters/ch-step-to-target.md) | source | EXACT |
 | `ch_TakingObject` | [Take and drop object actions (kinds 49 and 50)](machines/characters/ch-take-object-action.md) | source | EXACT |
@@ -502,30 +502,34 @@ Game functions cited as the source of a machine.
 | `ch_Update` | [Characters overview](machines/characters/characters-overview.md) | source | EXACT |
 | `ch_Update` | [Footstep sound latch](machines/characters/ch-footstep-sound.md) | source | EXACT |
 | `ch_Update` | [Idle noise animation](machines/characters/ch-idle-noise-animation.md) | source | EXACT |
-| `ch_UpdateAttachedModelPosition` | [Attached model follow (cart)](machines/characters/ch-attached-model-follow.md) | source | EXACT |
-| `ch_UpdateCharacterObjectPositions` | [Pending separation offset](machines/characters/ch-pending-position.md) | source | EXACT |
-| `ch_UpdateFade` | [Character flag word (+0x8c)](machines/characters/ch-character-flags.md) | source | EXACT |
-| `ch_UpdateFade` | [Fade action (kind 56)](machines/characters/ch-fade-action.md) | source | EXACT |
-| `ch_UpdateFades` | [Character flag word (+0x8c)](machines/characters/ch-character-flags.md) | source | EXACT |
-| `ch_UpdateFades` | [Global fade slots](machines/characters/ch-fade-slots.md) | source | EXACT |
+| `ch_UpdateAction` | [Action completion callback latch](machines/characters/ch-action-completion-latch.md) | source | EXACT |
+| `ch_UpdateAction` | [Action queue entry lifecycle](machines/characters/ch-action-entry-lifecycle.md) | source | EXACT |
+| `ch_UpdateAction` | [Character action dispatch](machines/characters/ch-action-queue.md) | source | EXACT |
+| `ch_UpdateAction` | [Characters overview](machines/characters/characters-overview.md) | source | EXACT |
+| `ch_UpdateAni` | [Finish animation helper](machines/characters/ch-finish-animation.md) | source | EXACT |
 | `ch_UpdateHeldObjectAttachment` | [Characters overview](machines/characters/characters-overview.md) | source | EXACT |
 | `ch_UpdateHeldObjectAttachment` | [Held object attachment](machines/characters/ch-held-object-attachment.md) | source | EXACT |
 | `ch_Updatelowpoly` | [Character flag word (+0x8c)](machines/characters/ch-character-flags.md) | source | EXACT |
 | `ch_Updatelowpoly` | [Low poly model switch](machines/characters/ch-lowpoly-switch.md) | source | EXACT |
 | `ch_Updatelowpoly` | [Low poly walk clip](machines/characters/ch-lowpoly-walk-anim.md) | source | EXACT |
-| `ch_UpdatePendingPositions` | [Character flag word (+0x8c)](machines/characters/ch-character-flags.md) | source | EXACT |
-| `ch_UpdatePendingPositions` | [Pending separation offset](machines/characters/ch-pending-position.md) | source | EXACT |
-| `ch_UpdateWait` | [Wait action (kind 59)](machines/characters/ch-wait-action.md) | source | EXACT |
-| `ch_UpdateWalkOnPath` | [Walk on path action (kind 45)](machines/characters/ch-walk-on-path.md) | source | EXACT |
-| `ch_UpdateWalkOnPath` | [Walk rotation (ch_WalkOnPathRotation)](machines/characters/ch-walk-rotation.md) | source | EXACT |
-| `ch_UpdateWalkOnPath` | [Waypoint advance (ch_UpdateWalkOnPath)](machines/characters/ch-walk-waypoint-advance.md) | source | EXACT |
+| `ch_UpdateTransport` | [Attached model follow (cart)](machines/characters/ch-attached-model-follow.md) | source | EXACT |
 | `ch_WalkOnPath` | [Character flag word (+0x8c)](machines/characters/ch-character-flags.md) | source | EXACT |
 | `ch_WalkOnPath` | [Walk on path action (kind 45)](machines/characters/ch-walk-on-path.md) | source | EXACT |
-| `ch_WalkOnPath58` | [Model animation slot playback](machines/engine3d/d3-anim-slot-playback.md) | native | EXACT |
-| `ch_WalkOnPath58` | [Walk on path action, variant 58](machines/characters/ch-walk-on-path-58.md) | native | EXACT |
-| `ch_WalkOnPath58` | [Walk on path action, variant 58](machines/characters/ch-walk-on-path-58.md) | native | EXACT |
-| `ch_WalkOnPath58` | [Walk on path action, variant 58](machines/characters/ch-walk-on-path-58.md) | native | EXACT |
+| `ch_WalkOnPathAttachAni` | [Animation slots and morph transitions](machines/characters/ch-ani-morph.md) | source | EXACT |
+| `ch_WalkOnPathAttachAni` | [Walk on path action (kind 45)](machines/characters/ch-walk-on-path.md) | source | EXACT |
+| `ch_WalkOnPathHandlePath` | [Walk on path action (kind 45)](machines/characters/ch-walk-on-path.md) | source | EXACT |
+| `ch_WalkOnPathHandlePath` | [Walk rotation (ch_WalkOnPathRotation)](machines/characters/ch-walk-rotation.md) | source | EXACT |
+| `ch_WalkOnPathHandlePath` | [Waypoint advance (ch_WalkOnPathHandlePath)](machines/characters/ch-walk-waypoint-advance.md) | source | EXACT |
+| `ch_WalkOnPathInit` | [Character flag word (+0x8c)](machines/characters/ch-character-flags.md) | source | EXACT |
+| `ch_WalkOnPathInit` | [Step to target position counter](machines/characters/ch-step-to-target.md) | source | EXACT |
+| `ch_WalkOnPathInit` | [Walk on path action (kind 45)](machines/characters/ch-walk-on-path.md) | source | EXACT |
+| `ch_WalkOnPathRC` | [Model animation slot playback](machines/engine3d/d3-anim-slot-playback.md) | native | EXACT |
+| `ch_WalkOnPathRC` | [Walk on path action, variant 58](machines/characters/ch-walk-on-path-58.md) | native | EXACT |
+| `ch_WalkOnPathRC` | [Walk on path action, variant 58](machines/characters/ch-walk-on-path-58.md) | native | EXACT |
+| `ch_WalkOnPathRC` | [Walk on path action, variant 58](machines/characters/ch-walk-on-path-58.md) | native | EXACT |
 | `ch_WalkOnPathRotation` | [Walk rotation (ch_WalkOnPathRotation)](machines/characters/ch-walk-rotation.md) | source | EXACT |
+| `ch_WalkOnPathSound` | [Footstep sound latch](machines/characters/ch-footstep-sound.md) | source | EXACT |
+| `ch_WalkToRandomDummy` | [Walk to random dummy (kind 57)](machines/characters/ch-walk-to-random-dummy.md) | source | EXACT |
 | `check_memory_protection` | [Unhandled exception crash dump](machines/runtime/runtime-err-crash-dump.md) | source | EXACT |
 | `client command table (data, 106 handler pointers)` | [Command id dispatch (client and server tables)](machines/commands/cm-command-dispatch.md) | native | UNKNOWN |
 | `client command table (data, 106 handler pointers)` | [Command ids 0x00 to 0x1f](machines/commands/cm-command-dispatch-00-1f.md) | native | UNKNOWN |
@@ -1694,7 +1698,6 @@ Game functions cited as the source of a machine.
 | `d3_PrecacheAllSceneTextures` | [Resource visit marks for memory count and precache](machines/engine3d/d3-resource-visit-marks.md) | source | EXACT |
 | `d3_PrecacheAllSceneTextures` | [Resource visit marks for memory count and precache](machines/engine3d/d3-resource-visit-marks.md) | source | EXACT |
 | `d3_PrecacheObjectTextures` | [Resource visit marks for memory count and precache](machines/engine3d/d3-resource-visit-marks.md) | source | EXACT |
-| `d3_PreloadLowPolyAnims` | [Animation stream preload and attach](machines/engine3d/d3-anim-stream-preload.md) | source | EXACT |
 | `d3_PrepareMirrorData` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | source | RELOC |
 | `d3_PrepareMirrorData` | [Per-frame clip plane object (GOLD)](machines/engine3d/d3-gold-material-clip-plane.md) | source | RELOC |
 | `d3_ProjectObjectToSupermap` | [Scene object supermap flags (GOLD)](machines/engine3d/d3-object-supermap-flags.md) | native | RELOC |
@@ -1893,9 +1896,6 @@ Game functions cited as the source of a machine.
 | `d3sm_DrawMeshTriangles` | [Software height viewport: mesh and triangle gates](machines/engine3d/d3sm-mesh-draw-gate.md) | native | EXACT |
 | `d3sm_GetCellMaterial` | [Terrain surface type cache](machines/engine3d/d3-terrain-surface-type-cache.md) | source | EXACT |
 | `d3sm_GetCellMaterial` | [Terrain, sky and light](machines/engine3d/map-engine3d-terrain.md) | source | EXACT |
-| `d3sm_GetObjectSuperMap` | [Scene path supermap on demand](machines/engine3d/d3sm-scene-supermap.md) | source | EXACT |
-| `d3sm_GetSceneSuperMap` | [Scene path supermap on demand](machines/engine3d/d3sm-scene-supermap.md) | source | EXACT |
-| `d3sm_GetSceneSuperMap` | [Terrain, sky and light](machines/engine3d/map-engine3d-terrain.md) | source | EXACT |
 | `d3snd_CalcPanning` | [Positional sound source voice](machines/engine3d/d3snd-positional-source-voice.md) | source | EXACT |
 | `d3snd_CalcVolume` | [Positional sound source voice](machines/engine3d/d3snd-positional-source-voice.md) | source | EXACT |
 | `d3snd_MotionUpdate` | [Positional sound source voice](machines/engine3d/d3snd-positional-source-voice.md) | source | EXACT |
