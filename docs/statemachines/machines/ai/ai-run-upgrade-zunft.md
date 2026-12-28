@@ -53,7 +53,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `run` | ai_RunUpgradeZunft() | ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
+| `run` | ai_RunUpgradeZunft() | am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
 
 ## Variables
 
@@ -64,7 +64,7 @@ stateDiagram-v2
 | `amount_positive` | input | bool | 1 |  | The amount in the second order is nonzero. The compare is unsigned (ai_RunUpgradeZunft:7), so a negative amount also passes. |
 | `resolved` | input | bool | 1 |  | Every object named in the orders resolves. |
 | `msg` | output | int | 0 |  | Kind byte (+4) of the action message sent with cm_SendCopyEntityData, 0 when none was sent. |
-| `ret` | output | int | 0 |  | Value returned to ai_RunSelectedMethod: the id of the method that was executed, or 0 when nothing was done. |
+| `ret` | output | int | 0 |  | Value returned to am_ExecMethod: the id of the method that was executed, or 0 when nothing was done. |
 
 ## Sources
 

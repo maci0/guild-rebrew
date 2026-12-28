@@ -588,7 +588,7 @@
   "size": 328,
   "verdict": "twin",
   "twin": "GOLDTL 0x004aa550",
-  "function": "ai_DispatchPrivilege",
+  "function": "aimp_ExecActivePrivs",
   "reason": "Same calls, constants and texts. The jump table of its switch follows at 0x004aa554."
  },
  {

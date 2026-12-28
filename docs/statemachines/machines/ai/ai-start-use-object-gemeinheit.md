@@ -73,7 +73,7 @@ stateDiagram-v2
 | 2 | Selected (returns 0x21 or sub-method id) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `0x0049b1f0` |
 | 3 | Top-level call? | automatic | `busy != 0 \|\| kind != 0` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `0x0049b1f0` |
 | 4 | Top-level call? | automatic |  | Inventory usable? | This test is passed and the evaluation moves on to the next question. |  |  | `0x0049b1f0` |
-| 5 | Inventory usable? | automatic | `(cnt_total == 6 && cnt_free == 0) \|\| cnt_blocked == 0xc` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_CheckEntityObjectSlots` | `0x0049b1f0` |
+| 5 | Inventory usable? | automatic | `(cnt_total == 6 && cnt_free == 0) \|\| cnt_blocked == 0xc` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `amt_GetPlayerInventoryInfo` | `0x0049b1f0` |
 | 6 | Inventory usable? | automatic |  | Owns a Gemeinheit object? | This test is passed and the evaluation moves on to the next question. |  |  | `0x0049b1f0` |
 | 7 | Owns a Gemeinheit object? | automatic | `cnt_total < 6 && cnt_free == 0` | Delegate to sub-method | The character has nothing to play a mean trick with, so it first wants to buy a random missing object. a = {type 2, object id, 1, f 0.05}, b = {type 7, actor id, 1}. | `request_code = 2`<br>`target_kind = 7` | `gm_RandomMod` | `0x0049b1f0` |
 | 8 | Owns a Gemeinheit object? | automatic | `cnt_free != 0` | Which victim does the object need? | The actor owns at least one and picks one at random, starting from a random slot. |  | `gm_RandomMod` | `0x0049b1f0` |
@@ -100,7 +100,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `kind` | input | int | 0 |  | First argument (parent method id). Must be 0. |
 | `busy` | input | int | 0 |  | Third argument (request code). Must be 0. |
-| `cnt_total` | input | int | 0 | 0..6 | Counts.total from gm_CheckEntityObjectSlots. |
+| `cnt_total` | input | int | 0 | 0..6 | Counts.total from amt_GetPlayerInventoryInfo. |
 | `cnt_blocked` | input | int | 0 | 0..12 | Counts.blocked over the 12 slots. |
 | `cnt_free` | input | int | 1 |  | Counts.free: owned usable objects. |
 | `idx` | input | int | 5 | 0..11 | Slot index of the owned object reached from the random start. |

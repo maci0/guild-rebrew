@@ -631,7 +631,7 @@ void* gm_FindRecordById(unsigned int);
 void* gm_SearchTable67(unsigned int);
 int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 OBJECT_INSTANCE* gm_fn_Objekt(void);
-int gm_CalcBuildingRepairCost(char*, int);
+int amt_CalcBuildingRepairCost(char*, int);
 void* gm_StartFilteredEntitySearch(int, ...);
 void* gm_FindNextFilteredEntity(void);
 int gm_CalculateGebaeudeValue(char*, int);
@@ -657,7 +657,7 @@ int he_HasNoActiveAction0x2e(char* obj, char* e);
 int he_HasNoActiveAction0x62(int* p);
 int gm_SelectRandomEntityCandidate(int e);
 void gm_AddTime(GAME_TIMESTAMP*, int, int, int);
-void gm_CheckEntityObjectSlots(char* e, int n, void* slots, void* cnt);
+void amt_GetPlayerInventoryInfo(char* e, int n, void* slots, void* cnt);
 float* gm_LookupSpecialObject(int id);
 int amt_GetRoleTemplate(int idx, void* out);
 char* gm_FindCityItemHolder(int id);
@@ -1387,7 +1387,7 @@ fallback:
 	if (rec.value != 0) {
 		return ai_ComputeActionScore(firstScore, secondScore, idx, (char*) actor, &rec);
 	}
-	return ai_ComputeBaseActionScore(firstScore, secondScore, idx, actor, 0, firstResult, secondResult);
+	return amt_EvalDesireStd(firstScore, secondScore, idx, actor, 0, firstResult, secondResult);
 calc:
 	for (i = 0; i < 4; i++) {
 		if (method->effects[i].value > 0.0f) {
@@ -1646,7 +1646,7 @@ int ai_ScoreAmtsbewerbung(
 	else {
 		scale = 1.0f;
 	}
-	ai_ComputeBaseActionScore(o1, o2, actionIdx, entity, 0, firstResult, secondResult);
+	amt_EvalDesireStd(o1, o2, actionIdx, entity, 0, firstResult, secondResult);
 	*o1 = scale * *o1;
 	*o2 = scale * *o2;
 	return 1;
@@ -2116,7 +2116,7 @@ int ai_StartRepairBuilding(int unused, char* entity, int unused2, char* repair_r
 		if (selected_building != 0) {
 			repair_budget = gm_GetSeasonTreasury((short*) entity, gm_ActiveTownIndex) * 0.95f;
 			kind = minv < 50 ? 50 : 30;
-			repair_cost = (gm_CalcBuildingRepairCost(selected_building, kind));
+			repair_cost = (amt_CalcBuildingRepairCost(selected_building, kind));
 			if (repair_cost != 0.0f && !(repair_cost > repair_budget)) {
 				repair_request[0] = 4;
 				*(int*) (repair_request + 4) = *(int*) (selected_building + 1);
@@ -2138,7 +2138,7 @@ int ai_StartRepairBuilding(int unused, char* entity, int unused2, char* repair_r
 				if (building[0x5a] & 5) {
 					return 0;
 				}
-				repair_cost = (gm_CalcBuildingRepairCost(building, *(int*) (repair_request + 0x10)));
+				repair_cost = (amt_CalcBuildingRepairCost(building, *(int*) (repair_request + 0x10)));
 				if (repair_cost != 0.0f && !(repair_cost > *(unsigned int*) (treasury_request + 8))) {
 					*(float*) (repair_request + 0x14) = repair_cost;
 					return 0xf;
@@ -2457,7 +2457,7 @@ int ai_StartWohnsitzBauen(int context, short* entity, int phaseFlag, Cmd* reques
 								out.kind = 4;
 								out.f1 = *(int*) (q + 1);
 								out.f2 = 1;
-								if (!ai_PrepareBuildSite(context, entity, phaseFlag, &cmd, &out, 0)) {
+								if (!amt_PssblGebaeudeBauen(context, entity, phaseFlag, &cmd, &out, 0)) {
 									return 0;
 								}
 								v = gm_CalcBuildingCost(entity, cmd.f1);
@@ -2483,7 +2483,7 @@ int ai_StartWohnsitzBauen(int context, short* entity, int phaseFlag, Cmd* reques
 					cmd.kind = 5;
 					cmd.f1 = 6;
 					cmd.f2 = 1;
-					if (ai_PrepareBuildSite(context, entity, phaseFlag, &cmd, &out, 1)) {
+					if (amt_PssblGebaeudeBauen(context, entity, phaseFlag, &cmd, &out, 1)) {
 						need = gm_CalcBuildingCost(entity, cmd.f1);
 						if (p < need) {
 							if ((float) (need - p) / (float) need < 0.25f) {
@@ -2502,7 +2502,7 @@ int ai_StartWohnsitzBauen(int context, short* entity, int phaseFlag, Cmd* reques
 					cmd.kind = 5;
 					cmd.f1 = 4;
 					cmd.f2 = 1;
-					if (!ai_PrepareBuildSite(context, entity, (int) phaseFlag, &cmd, &out, 1)) {
+					if (!amt_PssblGebaeudeBauen(context, entity, (int) phaseFlag, &cmd, &out, 1)) {
 						return 0;
 					}
 					need = gm_CalcBuildingCost(entity, cmd.f1);
@@ -2539,7 +2539,7 @@ int ai_StartWohnsitzBauen(int context, short* entity, int phaseFlag, Cmd* reques
 					out.f1 = *(int*) (q + 1);
 					out.f2 = 1;
 					v = ((float) gm_GetTypeProductValue(cmd.f1) * 0.3f);
-					if (!ai_PrepareBuildSite(context, entity, phaseFlag, &cmd, &out, 0)) {
+					if (!amt_PssblGebaeudeBauen(context, entity, phaseFlag, &cmd, &out, 0)) {
 						return 0;
 					}
 					if (p < v) {
@@ -2559,7 +2559,7 @@ int ai_StartWohnsitzBauen(int context, short* entity, int phaseFlag, Cmd* reques
 					if (((BLD_PROT_TYPE_VIEW*) gm_QueryBaseRegistry.lpGebaeudePROT)[request->f1].type != 2) {
 						return 0;
 					}
-					if (!ai_PrepareBuildSite(context, entity, phaseFlag, &cmd, &out, 1)) {
+					if (!amt_PssblGebaeudeBauen(context, entity, phaseFlag, &cmd, &out, 1)) {
 						return 0;
 					}
 					if (*((char*) entity + 2) != 5) {
@@ -2897,7 +2897,7 @@ int ai_StartBetriebBauen(int target_action, short* ent, int mode, Cmd* out1, Cmd
 	c2.kind = 0;
 	c2.f1 = 0;
 	c2.f2 = 0;
-	act = ai_PrepareBuildSite(0, ent, mode, &c1, &c2, 1);
+	act = amt_PssblGebaeudeBauen(0, ent, mode, &c1, &c2, 1);
 	if (act != 0) {
 		v = gm_CalcBuildingCost(ent, c1.f1);
 		if (ratio >= v) {
@@ -3152,7 +3152,7 @@ int ai_ScoreSabotieren(
 	if (law.value && (entity[2] != 5 || !(entity[0x1c8] & 2))) {
 		return ai_ComputeActionScore(firstScore, secondScore, idx, (char*) entity, &law);
 	}
-	return ai_ComputeBaseActionScore(firstScore, secondScore, idx, entity, extra, firstResult, secondResult);
+	return amt_EvalDesireStd(firstScore, secondScore, idx, entity, extra, firstResult, secondResult);
 }
 
 /* ADDRESS: GOLD 0x00499650 */
@@ -3362,7 +3362,7 @@ int ai_ScoreVerpruegeln(
 	if (actionDef.value && (entity[2] != 5 || !(entity[0x1c8] & 2))) {
 		return ai_ComputeActionScore(outFirst, outSecond, methodIndex, (char*) entity, &actionDef);
 	}
-	return ai_ComputeBaseActionScore(outFirst, outSecond, methodIndex, entity, extra, firstResult, secondResult);
+	return amt_EvalDesireStd(outFirst, outSecond, methodIndex, entity, extra, firstResult, secondResult);
 }
 
 /* ADDRESS: GOLDTL 0x00499640 */
@@ -3744,7 +3744,7 @@ int ai_StartUseObjectMilitary(int methodKindArg, char* e, int busy, Pos* out1, P
 				if (!((float) roll + (float) sum / (float) count < 6.0f)) {
 					memset(&slot, 0, sizeof(slot));
 					slot.id = 0x161;
-					gm_CheckEntityObjectSlots(e, 1, &slot, &cnt);
+					amt_GetPlayerInventoryInfo(e, 1, &slot, &cnt);
 					if (!(cnt.total == 6 && cnt.free == 0) && cnt.blocked != 1) {
 						if (cnt.total < 6 && cnt.free == 0) {
 							Pos a;
@@ -3857,7 +3857,7 @@ int ai_StartUseObjectAnsehen(int kind, char* entity, int busy, Msg* out1, Msg* o
 	slot[9].special_object_id = 0x167;
 	slot[10].special_object_id = 0x229;
 	slot[11].special_object_id = 0x2b6;
-	gm_CheckEntityObjectSlots(entity, 12, slot, &cnt);
+	amt_GetPlayerInventoryInfo(entity, 12, slot, &cnt);
 	total = cnt.total;
 	free = cnt.free;
 	if (total == 6 && free == 0) {
@@ -4034,7 +4034,7 @@ int ai_StartUseObjectAps(
 		memset(slot, 0, sizeof(slot));
 		slot[0].special_object_id = 0x173;
 		slot[1].special_object_id = 0x15b;
-		gm_CheckEntityObjectSlots(actor, 2, slot, &cnt);
+		amt_GetPlayerInventoryInfo(actor, 2, slot, &cnt);
 		if ((cnt.total != 6 || cnt.free != 0) && cnt.blocked != 2) {
 			if (cnt.total < 6 && cnt.free == 0) {
 				i = gm_RandomMod(2);
@@ -4148,7 +4148,7 @@ int ai_StartEducationObject(int kind, char* e, int busy, Msg* out1, Msg* out2)
 		slots[1].special_object_id = 0x16c;
 		slots[2].special_object_id = 0x297;
 		slots[3].special_object_id = 0x2b7;
-		gm_CheckEntityObjectSlots(e, 4, slots, &cnt);
+		amt_GetPlayerInventoryInfo(e, 4, slots, &cnt);
 		if (!(cnt.total == 6 && cnt.free == 0) && cnt.blocked != 4) {
 			if (cnt.total >= 6 || cnt.free != 0) {
 				if (cnt.free != 0) {
@@ -4255,7 +4255,7 @@ int ai_StartUseObjectUnversehrtheit(int kind, char* entity, int busy, Msg* out1,
 		else {
 			return 0;
 		}
-		gm_CheckEntityObjectSlots(entity, 1, &slot, &cnt);
+		amt_GetPlayerInventoryInfo(entity, 1, &slot, &cnt);
 		if ((cnt.total != 6 || cnt.free != 0) && cnt.blocked != 1) {
 			if (cnt.total < 6 && cnt.free == 0) {
 				a.type = 2;
@@ -4410,7 +4410,7 @@ int ai_StartUseDynastyObject(int kind, char* e, int busy, Msg* out1, Msg* out2)
 		goto done;
 	}
 build:
-	gm_CheckEntityObjectSlots(e, n, slots, &cnt);
+	amt_GetPlayerInventoryInfo(e, n, slots, &cnt);
 	if (cnt.total == 6 && cnt.free == 0) {
 		result = 0;
 		goto done;
@@ -4578,7 +4578,7 @@ int ai_StartUseObjectGemeinheit(
 	slot[9].special_object_id = 0x22d;
 	slot[10].special_object_id = 0x29a;
 	slot[11].special_object_id = 0x29c;
-	gm_CheckEntityObjectSlots(e, 12, slot, &cnt);
+	amt_GetPlayerInventoryInfo(e, 12, slot, &cnt);
 	if (cnt.total == 6 && cnt.free == 0) {
 		return 0;
 	}
@@ -4781,7 +4781,7 @@ int ai_StartUseObjectSicherheit(int kind, char* entity, int busy, Msg* out1, Msg
 		slots[7].special_object_id = 0x2b4;
 		slots[8].special_object_id = 0x2b5;
 		slots[9].special_object_id = 0x2b3;
-		gm_CheckEntityObjectSlots(entity, 10, slots, &cnt);
+		amt_GetPlayerInventoryInfo(entity, 10, slots, &cnt);
 		if ((cnt.total != 6 || cnt.free != 0) && cnt.blocked != 10) {
 			if (cnt.total < 6 && cnt.free == 0) {
 				Msg a;
@@ -4908,7 +4908,7 @@ int ai_ScoreUseParfuem(
 	if (st.value) {
 		return ai_ComputeActionScore(first_score, second_score, method_index, entity, &st);
 	}
-	return ai_ComputeBaseActionScore(
+	return amt_EvalDesireStd(
 		first_score,
 		second_score,
 		method_index,
@@ -5003,7 +5003,7 @@ int ai_ScoreUseTrank(
 	if (lawInfo.value != 0) {
 		return ai_ComputeActionScore(firstScore, secondScore, idx, (char*) entity, &lawInfo);
 	}
-	return ai_ComputeBaseActionScore(firstScore, secondScore, idx, entity, extra, firstResult, secondResult);
+	return amt_EvalDesireStd(firstScore, secondScore, idx, entity, extra, firstResult, secondResult);
 }
 
 /* ADDRESS: GOLD 0x0049c3b0 */
@@ -5401,7 +5401,7 @@ int ai_ScoreDrohen(
 	if (law.value != 0) {
 		return ai_ComputeActionScore(firstScore, secondScore, methodIndex, (char*) entity, &law);
 	}
-	return ai_ComputeBaseActionScore(firstScore, secondScore, methodIndex, entity, extra, firstResult, secondResult);
+	return amt_EvalDesireStd(firstScore, secondScore, methodIndex, entity, extra, firstResult, secondResult);
 }
 
 /* ADDRESS: GOLD 0x0049ce40 */
@@ -5531,7 +5531,7 @@ int ai_ScorePamphlete(
 	if (law.value != 0) {
 		return ai_ComputeActionScore(firstScore, secondScore, methodIndex, (char*) entity, &law);
 	}
-	return ai_ComputeBaseActionScore(firstScore, secondScore, methodIndex, entity, 0, firstResult, secondResult);
+	return amt_EvalDesireStd(firstScore, secondScore, methodIndex, entity, 0, firstResult, secondResult);
 }
 
 /* ADDRESS: GOLDTL 0x0049cb20 */
@@ -5714,7 +5714,7 @@ int ai_ScoreBeleidigen(
 	if (st.value) {
 		return ai_ComputeActionScore(first_score, second_score, method_index, entity, &st);
 	}
-	return ai_ComputeBaseActionScore(
+	return amt_EvalDesireStd(
 		first_score,
 		second_score,
 		method_index,
@@ -5755,7 +5755,7 @@ int ai_StartBeleidigen(int parent_method, int entity, int k, Msg* out1, Msg* out
 /* ADDRESS: GOLDDE 0x0049d5e0 */
 int ai_RunBeleidigen(int actor, int request, int context)
 {
-	return ai_DispatchPrivilege((unsigned short*) actor, (char*) request, (char*) context) ? 0x2b : 0;
+	return aimp_ExecActivePrivs((unsigned short*) actor, (char*) request, (char*) context) ? 0x2b : 0;
 }
 
 /* ADDRESS: GOLD 0x0049d5f0 */
@@ -5789,7 +5789,7 @@ int ai_ScoreErpressen(
 	if (law.value != 0) {
 		return ai_ComputeActionScore(firstScore, secondScore, methodIndex, (char*) entity, &law);
 	}
-	return ai_ComputeBaseActionScore(firstScore, secondScore, methodIndex, entity, 0, firstResult, secondResult);
+	return amt_EvalDesireStd(firstScore, secondScore, methodIndex, entity, 0, firstResult, secondResult);
 }
 
 /* ADDRESS: GOLDTL 0x0049d0d0 */
@@ -5821,7 +5821,7 @@ int ai_StartErpressen(int parent_method, int entity, int k, Msg* out1, Msg* out2
 /* ADDRESS: GOLDDE 0x0049d730 */
 int ai_RunErpressen(int actor, int request, int context)
 {
-	return ai_DispatchPrivilege((unsigned short*) actor, (char*) request, (char*) context) ? 0x2c : 0;
+	return aimp_ExecActivePrivs((unsigned short*) actor, (char*) request, (char*) context) ? 0x2c : 0;
 }
 
 /* ADDRESS: GOLD 0x0049d740 */
@@ -5854,7 +5854,7 @@ int ai_StartUsePrivs(int action_kind, int entity, int busy, void* firstOut, void
 /* ADDRESS: GOLDDE 0x0049d7d0 */
 int ai_RunUsePrivs(int actor, int request, int context)
 {
-	return ai_DispatchPrivilege((unsigned short*) actor, (char*) request, (char*) context) ? 0x2d : 0;
+	return aimp_ExecActivePrivs((unsigned short*) actor, (char*) request, (char*) context) ? 0x2d : 0;
 }
 
 /* ADDRESS: GOLDTL 0x0049d220 */
@@ -5898,15 +5898,7 @@ int ai_ScoreBuergermeister(
 		*scoreSecond = t * 3.0f;
 		return 1;
 	}
-	return ai_ComputeBaseActionScore(
-		scoreFirst,
-		scoreSecond,
-		methodIndex,
-		candidateRecord,
-		skip,
-		firstResult,
-		secondResult
-	);
+	return amt_EvalDesireStd(scoreFirst, scoreSecond, methodIndex, candidateRecord, skip, firstResult, secondResult);
 }
 
 /* ADDRESS: GOLDTL 0x0049d300 */
@@ -6015,7 +6007,7 @@ int ai_StartBuergermeister(
 			*(unsigned char*) vals = 0;
 			vals[1] = 0;
 			vals[2] = 0;
-			if (ai_PrepareBuildSite(0, (short*) actor, 1, (Cmd*) ptrs, (Cmd*) vals, 1) == 0) {
+			if (amt_PssblGebaeudeBauen(0, (short*) actor, 1, (Cmd*) ptrs, (Cmd*) vals, 1) == 0) {
 				return 0;
 			}
 			memcpy(primary_order, ptrs, 0x18);
@@ -6610,7 +6602,7 @@ int ai_StartBaumeister(OBJECT_INSTANCE* building, char* e, int phaseFlag, Blk24*
 		b2.kind = 0;
 		b2.a = 0;
 		b2.b = 0;
-		if (ai_PrepareBuildSite(0, (short*) e, 1, (Cmd*) &b1, (Cmd*) &b2, 1) != 0) {
+		if (amt_PssblGebaeudeBauen(0, (short*) e, 1, (Cmd*) &b1, (Cmd*) &b2, 1) != 0) {
 			*o1 = b1;
 			*o2 = b2;
 			return 0x2f;
@@ -6720,7 +6712,7 @@ int ai_ScoreDunkleEcke(
 	if ((*(unsigned short*) ((char*) &gm_ClockTimestampNow + 0x4)) < 0x14) {
 		return 0;
 	}
-	return ai_ComputeBaseActionScore(firstScore, secondScore, method, actor, 0, firstResult, secondResult);
+	return amt_EvalDesireStd(firstScore, secondScore, method, actor, 0, firstResult, secondResult);
 }
 
 /* ADDRESS: GOLDDETL 0x0048d180 */
@@ -6773,7 +6765,7 @@ int ai_RunDunkleEcke(char* e, char* a, char* b)
 	}
 	else if (a[0] == 0x13 && b[0] == 4) {
 		cm_RequestChangeBits(*(int*) (e + 4), 0x1cc, 4, 0x2000000, 0);
-		if (ai_RequestBuyGood(e, a, b)) {
+		if (aip_ExecDunkleEcke(e, a, b)) {
 			return 0x32;
 		}
 	}
@@ -7021,15 +7013,7 @@ int ai_ScoreChangeProfession(
 		if (n >= 3) {
 			if (n < 6) {
 				if (gm_RandomMod(n - 1)) {
-					return ai_ComputeBaseActionScore(
-						firstScore,
-						secondScore,
-						methodIndex,
-						e,
-						0,
-						firstResult,
-						secondResult
-					);
+					return amt_EvalDesireStd(firstScore, secondScore, methodIndex, e, 0, firstResult, secondResult);
 				}
 			}
 			else {
@@ -7127,8 +7111,14 @@ unsigned int ai_StartChangeProfession(int context, char* actor, int phaseFlag, i
 			*(unsigned char*) site_command = 0;
 			site_command[1] = 0;
 			site_command[2] = 0;
-			pending_action_or_site_result =
-				ai_PrepareBuildSite(context, (short*) actor, phaseFlag, (Cmd*) build_command, (Cmd*) site_command, 1);
+			pending_action_or_site_result = amt_PssblGebaeudeBauen(
+				context,
+				(short*) actor,
+				phaseFlag,
+				(Cmd*) build_command,
+				(Cmd*) site_command,
+				1
+			);
 			if (pending_action_or_site_result == 0) {
 				return 0;
 			}
@@ -8016,7 +8006,7 @@ int ai_ScoreUpgradeZunft(
 		*o2 = *o2 * 3.0f;
 		return 1;
 	}
-	return ai_ComputeBaseActionScore(o1, o2, methodIndex, e, skip, firstResult, secondResult);
+	return amt_EvalDesireStd(o1, o2, methodIndex, e, skip, firstResult, secondResult);
 }
 
 /* ADDRESS: GOLDTL 0x004a04b0 */
@@ -8095,7 +8085,7 @@ int ai_StartUpgradeZunft(
 			*order2 = b;
 			return r;
 		}
-		val = gm_CalcBuildingRepairCost((char*) guild_building, repair_pct);
+		val = amt_CalcBuildingRepairCost((char*) guild_building, repair_pct);
 		if (val > price) {
 			t = val;
 			flag = 1;
@@ -8288,7 +8278,7 @@ int ai_ScoreBerufsausbildung(
 	}
 	*s1 = 0;
 	*s2 = 0;
-	ai_ComputeBaseActionScore(s1, s2, idx, actor, 0, firstResult, secondResult);
+	amt_EvalDesireStd(s1, s2, idx, actor, 0, firstResult, secondResult);
 	eligible = best->level + 4 >= best->need;
 	*s1 *= eligible;
 	*s2 *= eligible;
@@ -8574,7 +8564,7 @@ int am_RegisterGameMethods(char* e)
 	}
 	d.type = 0x1;
 	strcpy(d.name, "DummyUnversehrtheit");
-	d.score = ai_ComputeBaseActionScore;
+	d.score = amt_EvalDesireStd;
 	d.start = ai_PlanMethodUnversehrtheit;
 #if defined(REBREW_GOLD)
 	d.run = ai_PrivilegeAction33AlwaysAllowed;
@@ -8632,7 +8622,7 @@ int am_RegisterGameMethods(char* e)
 	}
 	d.type = 0x2;
 	strcpy(d.name, "DummyBeruf");
-	d.score = ai_ComputeBaseActionScore;
+	d.score = amt_EvalDesireStd;
 	d.start = ai_StartDummyBeruf;
 	d.run = cm_RunDummyBeruf;
 	d.flags = 0x1;
@@ -8684,7 +8674,7 @@ int am_RegisterGameMethods(char* e)
 	}
 	d.type = 0x3;
 	strcpy(d.name, "DummyVergnuegen");
-	d.score = ai_ComputeBaseActionScore;
+	d.score = amt_EvalDesireStd;
 	d.start = ai_StartDummyVergnuegen;
 	d.run = ai_RunDummyVergnuegen;
 	d.flags = 0x1;
@@ -8736,7 +8726,7 @@ int am_RegisterGameMethods(char* e)
 	}
 	d.type = 0x4;
 	strcpy(d.name, "Bildung");
-	d.score = ai_ComputeBaseActionScore;
+	d.score = amt_EvalDesireStd;
 	d.start = ai_StartBildung;
 	d.run = ai_RunBildung;
 	d.flags = 0x1;
@@ -8788,7 +8778,7 @@ int am_RegisterGameMethods(char* e)
 	}
 	d.type = 0x5;
 	strcpy(d.name, "Bildung (Beruf)");
-	d.score = ai_ComputeBaseActionScore;
+	d.score = amt_EvalDesireStd;
 	d.start = ai_StartBildungBeruf;
 	d.run = ai_RunBildungBeruf;
 	d.flags = 0x1;
@@ -8840,7 +8830,7 @@ int am_RegisterGameMethods(char* e)
 	}
 	d.type = 0x6;
 	strcpy(d.name, "DummyRechtschaffenheit");
-	d.score = ai_ComputeBaseActionScore;
+	d.score = amt_EvalDesireStd;
 	d.start = am_StartDummyRechtschaffenheit;
 	d.run = am_RunDummyRechtschaffenheit;
 	d.flags = 0x1;
@@ -8892,7 +8882,7 @@ int am_RegisterGameMethods(char* e)
 	}
 	d.type = 0x7;
 	strcpy(d.name, "DummySicherheit");
-	d.score = ai_ComputeBaseActionScore;
+	d.score = amt_EvalDesireStd;
 	d.start = am_StartDummySicherheit;
 	d.run = am_RunDummySicherheit;
 	d.flags = 0x1;
@@ -8944,7 +8934,7 @@ int am_RegisterGameMethods(char* e)
 	}
 	d.type = 0x8;
 	strcpy(d.name, "DummyFortpflanzung");
-	d.score = ai_ComputeBaseActionScore;
+	d.score = amt_EvalDesireStd;
 	d.start = ai_StartDummyFortpflanzung;
 	d.run = am_RunDummyFortpflanzung;
 	d.flags = 0x1;
@@ -9100,7 +9090,7 @@ int am_RegisterGameMethods(char* e)
 	}
 	d.type = 0xb;
 	strcpy(d.name, "Objekt kaufen");
-	d.score = ai_ComputeBaseActionScore;
+	d.score = amt_EvalDesireStd;
 	d.start = ai_StartBuyObjekt;
 	d.run = ai_RunBuyObject;
 	d.flags = 0x1;
@@ -9152,7 +9142,7 @@ int am_RegisterGameMethods(char* e)
 	}
 	d.type = 0xd;
 	strcpy(d.name, "Objekt kaufen (AP)");
-	d.score = ai_ComputeBaseActionScore;
+	d.score = amt_EvalDesireStd;
 	d.start = am_StartBuyObjektAP;
 	d.run = am_RunBuyObjektAP;
 	d.flags = 0x1;
@@ -9204,7 +9194,7 @@ int am_RegisterGameMethods(char* e)
 	}
 	d.type = 0xe;
 	strcpy(d.name, "Raum kaufen");
-	d.score = ai_ComputeBaseActionScore;
+	d.score = amt_EvalDesireStd;
 	d.start = ai_StartRaumKaufen;
 	d.run = ai_RunRaumKaufen;
 	d.flags = 0xff;
@@ -9256,7 +9246,7 @@ int am_RegisterGameMethods(char* e)
 	}
 	d.type = 0xf;
 	strcpy(d.name, "Repair Building");
-	d.score = ai_ComputeBaseActionScore;
+	d.score = amt_EvalDesireStd;
 	d.start = ai_StartRepairBuilding;
 	d.run = ai_RunRepairBuilding;
 	d.flags = 0xff;
@@ -9308,7 +9298,7 @@ int am_RegisterGameMethods(char* e)
 	}
 	d.type = 0x10;
 	strcpy(d.name, "Wohnsitz kaufen");
-	d.score = ai_ComputeBaseActionScore;
+	d.score = amt_EvalDesireStd;
 	d.start = ai_StartWohnsitzKaufen;
 	d.run = ai_RunWohnsitzKaufen;
 	d.flags = 0x3;
@@ -9360,7 +9350,7 @@ int am_RegisterGameMethods(char* e)
 	}
 	d.type = 0x11;
 	strcpy(d.name, "Wohnsitz bauen");
-	d.score = ai_ComputeBaseActionScore;
+	d.score = amt_EvalDesireStd;
 	d.start = ai_StartWohnsitzBauen;
 	d.run = ai_RunWohnsitzBauen;
 	d.flags = 0x3;
@@ -9412,7 +9402,7 @@ int am_RegisterGameMethods(char* e)
 	}
 	d.type = 0x12;
 	strcpy(d.name, "Wohnsitz upgraden (Credits)");
-	d.score = ai_ComputeBaseActionScore;
+	d.score = amt_EvalDesireStd;
 	d.start = ai_StartWohnsitzUpgraden;
 	d.run = ai_RunWohnsitzUpgraden;
 	d.flags = 0x3;
@@ -9464,7 +9454,7 @@ int am_RegisterGameMethods(char* e)
 	}
 	d.type = 0x13;
 	strcpy(d.name, "Betrieb bauen");
-	d.score = ai_ComputeBaseActionScore;
+	d.score = amt_EvalDesireStd;
 	d.start = ai_StartBetriebBauen;
 	d.run = ai_RunBetriebBauen;
 	d.flags = 0x3;
@@ -9516,7 +9506,7 @@ int am_RegisterGameMethods(char* e)
 	}
 	d.type = 0x14;
 	strcpy(d.name, "Betrieb upgraden (AP)");
-	d.score = ai_ComputeBaseActionScore;
+	d.score = amt_EvalDesireStd;
 	d.start = am_StartBetriebUpgradenAP;
 	d.run = ai_RunBetriebUpgradenAP;
 	d.flags = 0x3;
@@ -9568,7 +9558,7 @@ int am_RegisterGameMethods(char* e)
 	}
 	d.type = 0x15;
 	strcpy(d.name, "Betrieb upgraden (Credits)");
-	d.score = ai_ComputeBaseActionScore;
+	d.score = amt_EvalDesireStd;
 	d.start = ai_StartBetriebUpgraden;
 	d.run = ai_RunBetriebUpgraden;
 	d.flags = 0x3;
@@ -9620,7 +9610,7 @@ int am_RegisterGameMethods(char* e)
 	}
 	d.type = 0x16;
 	strcpy(d.name, "Medicus ausfsuchen");
-	d.score = ai_ComputeBaseActionScore;
+	d.score = amt_EvalDesireStd;
 	d.start = ai_StartMedicusAufsuchen;
 	d.run = ai_RunMedicusAufsuchen;
 	d.flags = 0x3b;
@@ -9776,7 +9766,7 @@ int am_RegisterGameMethods(char* e)
 	}
 	d.type = 0x19;
 	strcpy(d.name, "Buergerrecht");
-	d.score = ai_ComputeBaseActionScore;
+	d.score = amt_EvalDesireStd;
 	d.start = PrepareBuergerrecht;
 	d.run = ai_RunBuergerrecht;
 	d.flags = 0x1b;
@@ -9828,7 +9818,7 @@ int am_RegisterGameMethods(char* e)
 	}
 	d.type = 0x1a;
 	strcpy(d.name, "ApsSparen");
-	d.score = ai_ComputeBaseActionScore;
+	d.score = amt_EvalDesireStd;
 	d.start = ai_StartApsSparen;
 	d.run = cm_RunApsSparen;
 	d.flags = 0x1;
@@ -9880,7 +9870,7 @@ int am_RegisterGameMethods(char* e)
 	}
 	d.type = 0x1b;
 	strcpy(d.name, "UseObject (Military)");
-	d.score = ai_ComputeBaseActionScore;
+	d.score = amt_EvalDesireStd;
 	d.start = (int (*)(int, char*, int, void*, void*)) ai_StartUseObjectMilitary;
 	d.run = ai_RunUseObjectMilitary;
 	d.flags = 0x3;
@@ -9932,7 +9922,7 @@ int am_RegisterGameMethods(char* e)
 	}
 	d.type = 0x1c;
 	strcpy(d.name, "UseObject (Ansehen)");
-	d.score = ai_ComputeBaseActionScore;
+	d.score = amt_EvalDesireStd;
 	d.start = ai_StartUseObjectAnsehen;
 	d.run = ai_RunUseObjectAnsehen;
 	d.flags = 0x19;
@@ -9984,7 +9974,7 @@ int am_RegisterGameMethods(char* e)
 	}
 	d.type = 0x1d;
 	strcpy(d.name, "UseObject (APS)");
-	d.score = ai_ComputeBaseActionScore;
+	d.score = amt_EvalDesireStd;
 	d.start = ai_StartUseObjectAps;
 	d.run = ai_RunUseObjectAps;
 	d.flags = 0x39;
@@ -10036,7 +10026,7 @@ int am_RegisterGameMethods(char* e)
 	}
 	d.type = 0x1e;
 	strcpy(d.name, "UseObject (Bildung)");
-	d.score = ai_ComputeBaseActionScore;
+	d.score = amt_EvalDesireStd;
 	d.start = ai_StartEducationObject;
 	d.run = ai_RunEducationObject;
 	d.flags = 0x3b;
@@ -10088,7 +10078,7 @@ int am_RegisterGameMethods(char* e)
 	}
 	d.type = 0x1f;
 	strcpy(d.name, "UseObject (Unversehrtheit)");
-	d.score = ai_ComputeBaseActionScore;
+	d.score = amt_EvalDesireStd;
 	d.start = ai_StartUseObjectUnversehrtheit;
 	d.run = ai_RunUseObjectUnversehrtheit;
 	d.flags = 0x3f;
@@ -10140,7 +10130,7 @@ int am_RegisterGameMethods(char* e)
 	}
 	d.type = 0x20;
 	strcpy(d.name, "UseObject (Dynastie)");
-	d.score = ai_ComputeBaseActionScore;
+	d.score = amt_EvalDesireStd;
 	d.start = ai_StartUseDynastyObject;
 	d.run = ai_RunUseDynastyObject;
 	d.flags = 0x17;
@@ -10192,7 +10182,7 @@ int am_RegisterGameMethods(char* e)
 	}
 	d.type = 0x21;
 	strcpy(d.name, "UseObject (Gemeinheit)");
-	d.score = ai_ComputeBaseActionScore;
+	d.score = amt_EvalDesireStd;
 	d.start = ai_StartUseObjectGemeinheit;
 	d.run = ai_RunUseObjectGemeinheit;
 	d.flags = 0xc9;
@@ -10244,7 +10234,7 @@ int am_RegisterGameMethods(char* e)
 	}
 	d.type = 0x22;
 	strcpy(d.name, "UseObject (Sicherheit)");
-	d.score = ai_ComputeBaseActionScore;
+	d.score = amt_EvalDesireStd;
 	d.start = ai_StartUseObjectSicherheit;
 	d.run = ai_RunSecurityObject;
 	d.flags = 0x39;
@@ -10400,7 +10390,7 @@ int am_RegisterGameMethods(char* e)
 	}
 	d.type = 0x25;
 	strcpy(d.name, "Spionage");
-	d.score = ai_ComputeBaseActionScore;
+	d.score = amt_EvalDesireStd;
 	d.start = ai_StartSpionage;
 	d.run = ai_RunSpionage;
 	d.flags = 0x69;
@@ -10452,7 +10442,7 @@ int am_RegisterGameMethods(char* e)
 	}
 	d.type = 0xc;
 	strcpy(d.name, "Objekt Kaufen (Markt)");
-	d.score = ai_ComputeBaseActionScore;
+	d.score = amt_EvalDesireStd;
 	d.start = ai_StartObjektKaufen;
 	d.run = ai_RunObjektKaufen;
 	d.flags = 0xff;
@@ -10504,7 +10494,7 @@ int am_RegisterGameMethods(char* e)
 	}
 	d.type = 0x26;
 	strcpy(d.name, "Ablass Kaufen");
-	d.score = ai_ComputeBaseActionScore;
+	d.score = amt_EvalDesireStd;
 	d.start = ai_StartAblassKaufen;
 	d.run = ai_RunAblassKaufen;
 	d.flags = 0x39;
@@ -10556,7 +10546,7 @@ int am_RegisterGameMethods(char* e)
 	}
 	d.type = 0x27;
 	strcpy(d.name, "UseAmt");
-	d.score = ai_ComputeBaseActionScore;
+	d.score = amt_EvalDesireStd;
 	d.start = ai_StartUseAmt;
 	d.run = ai_RunUseAmt;
 	d.flags = 0xff;
@@ -10712,7 +10702,7 @@ int am_RegisterGameMethods(char* e)
 	}
 	d.type = 0x2a;
 	strcpy(d.name, "Anschwaerzen");
-	d.score = ai_ComputeBaseActionScore;
+	d.score = amt_EvalDesireStd;
 	d.start = ai_StartAnschwaerzen;
 	d.run = ai_RunAnschwaerzen;
 	d.flags = 0x39;
@@ -10868,7 +10858,7 @@ int am_RegisterGameMethods(char* e)
 	}
 	d.type = 0x2d;
 	strcpy(d.name, "UsePrivs");
-	d.score = ai_ComputeBaseActionScore;
+	d.score = amt_EvalDesireStd;
 	d.start = ai_StartUsePrivs;
 	d.run = ai_RunUsePrivs;
 	d.flags = 0xff;
@@ -10972,7 +10962,7 @@ int am_RegisterGameMethods(char* e)
 	}
 	d.type = 0x2f;
 	strcpy(d.name, "Baumeister");
-	d.score = ai_ComputeBaseActionScore;
+	d.score = amt_EvalDesireStd;
 	d.start = ai_StartBaumeister;
 	d.run = ai_RunBaumeister;
 	d.flags = 0x3b;
@@ -11024,7 +11014,7 @@ int am_RegisterGameMethods(char* e)
 	}
 	d.type = 0x30;
 	strcpy(d.name, "Buergermeister upgrade");
-	d.score = ai_ComputeBaseActionScore;
+	d.score = amt_EvalDesireStd;
 	d.start = ai_StartBuergermeisterUpgrade;
 	d.run = am_RunBuergermeisterUpgrade;
 	d.flags = 0x39;
@@ -11076,7 +11066,7 @@ int am_RegisterGameMethods(char* e)
 	}
 	d.type = 0x31;
 	strcpy(d.name, "Buergermeister Rathaus");
-	d.score = ai_ComputeBaseActionScore;
+	d.score = amt_EvalDesireStd;
 	d.start = ai_StartBuergermeisterRathaus;
 	d.run = ai_RunBuergermeisterRathaus;
 	d.flags = 0x39;
@@ -11128,7 +11118,7 @@ int am_RegisterGameMethods(char* e)
 	}
 	d.type = 0x3c;
 	strcpy(d.name, "Buergermeister Kerker");
-	d.score = ai_ComputeBaseActionScore;
+	d.score = amt_EvalDesireStd;
 	d.start = ai_StartBuergermeisterKerker;
 	d.run = ai_RunBuergermeisterKerker;
 	d.flags = 0x39;
@@ -11232,7 +11222,7 @@ int am_RegisterGameMethods(char* e)
 	}
 	d.type = 0x33;
 	strcpy(d.name, "Kredit Nehmen");
-	d.score = ai_ComputeBaseActionScore;
+	d.score = amt_EvalDesireStd;
 	d.start = ai_StartKreditNehmen;
 	d.run = ai_RunKreditNehmen;
 	d.flags = 0x7;
@@ -11336,7 +11326,7 @@ int am_RegisterGameMethods(char* e)
 	}
 	d.type = 0x35;
 	strcpy(d.name, "Stammtisch");
-	d.score = ai_ComputeBaseActionScore;
+	d.score = amt_EvalDesireStd;
 	d.start = ai_StartStammtisch;
 	d.run = ai_RunStammtisch;
 	d.flags = 0x19;
@@ -11388,7 +11378,7 @@ int am_RegisterGameMethods(char* e)
 	}
 	d.type = 0x36;
 	strcpy(d.name, "Zunft Preismanipulation");
-	d.score = ai_ComputeBaseActionScore;
+	d.score = amt_EvalDesireStd;
 	d.start = ai_StartZunftPreismanipulation;
 	d.run = ai_RunZunftPreismanipulation;
 	d.flags = 0x3;
@@ -11440,7 +11430,7 @@ int am_RegisterGameMethods(char* e)
 	}
 	d.type = 0x37;
 	strcpy(d.name, "Zunft Aufruhr");
-	d.score = ai_ComputeBaseActionScore;
+	d.score = amt_EvalDesireStd;
 	d.start = ai_StartZunftAufruhr;
 	d.run = ai_RunZunftAufruhr;
 	d.flags = 0x43;
@@ -11492,7 +11482,7 @@ int am_RegisterGameMethods(char* e)
 	}
 	d.type = 0x38;
 	strcpy(d.name, "Zunft Level 3");
-	d.score = ai_ComputeBaseActionScore;
+	d.score = amt_EvalDesireStd;
 	d.start = ai_StartZunftLevel3;
 	d.run = ai_RunZunftLevel3;
 	d.flags = 0x4b;
@@ -11648,7 +11638,7 @@ int am_RegisterGameMethods(char* e)
 	}
 	d.type = 0x3b;
 	strcpy(d.name, "Studium");
-	d.score = ai_ComputeBaseActionScore;
+	d.score = amt_EvalDesireStd;
 	d.start = ai_StartStudium;
 	d.run = ai_RunStudium;
 	d.flags = 0x13;

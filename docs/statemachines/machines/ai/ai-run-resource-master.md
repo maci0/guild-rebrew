@@ -89,7 +89,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not running | call |  | Find stores | The pass starts for one raw material Meister. | `flag8 = 0`<br>`flag10 = 0`<br>`want = 0`<br>`setup_message = 0`<br>`fields_planted = 0`<br>`action_8 = 0`<br>`action_3 = 0`<br>`action_28 = 0`<br>`action_4 = 0`<br>`trade_ran = 0` | `gm_ff_Objekt` | `0x0047f6b0` |
 | 1 | Find stores | automatic | `!stores_found` | Not running | One of the three store records is missing. The function returns without doing anything. |  |  | `0x0047f6e6` |
-| 2 | Find stores | automatic |  | Plan built, intermediates marked | The plan table is built. Every plan row that an ingredient request points back to gets flag 4, as do all requests for the same good. Then workers are managed, upgrades requested (slot threshold 0xa, extension 0x19) and the stall restocked. |  | `ai_CollectBuildingGoodsPlan` `ai_ManageMeisterWorkers` `gm_TryAutoUpgradeBuildingSlots` `ai_RequestAusbauUpgrade` `ai_UpgradeMasterBuilding` | `0x0047f73e` |
+| 2 | Find stores | automatic |  | Plan built, intermediates marked | The plan table is built. Every plan row that an ingredient request points back to gets flag 4, as do all requests for the same good. Then workers are managed, upgrades requested (slot threshold 0xa, extension 0x19) and the stall restocked. |  | `ai_CollectBuildingGoodsPlan` `ai_ManageMeisterWorkers` `ai_MeisterLagerBauen` `ai_RequestAusbauUpgrade` `ai_MeisterUpgrades` | `0x0047f73e` |
 | 3 | Plan built, intermediates marked | step | `latch_10 \|\| category_b` | One time setup checked | The setup already ran, or the building is category 0xb where it never runs. | `wish_allowed = 1` |  | `0x0047f950` |
 | 4 | Plan built, intermediates marked | step | `setup_item == 2` | One time setup checked | The setup finds the entry it looks for and sends a kind 9 message naming the building, the production list and the third store. The latch is set. | `latch_10 = 1`<br>`setup_message = 1`<br>`wish_allowed = 1` | `gm_ff_Objekt` `gm_fn_Objekt` `cm_SendCopyEntityData` | `0x0047f938` |
 | 5 | Plan built, intermediates marked | step |  | One time setup checked | The setup finds no matching entry. The latch is set without a message, and the owner wish is ignored in this pass. | `latch_10 = 1`<br>`wish_allowed = 0` | `gm_ff_Objekt` `gm_fn_Objekt` | `0x0047f890` |
@@ -121,7 +121,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `call` | ai_RunResourceMaster(meister) | ai_EvaluateMeister evaluates a raw material Meister. |
+| `call` | ai_RunResourceMaster(meister) | ai_CalcMeister evaluates a raw material Meister. |
 | `step` | next phase | The function moves on to its next phase. |
 
 ## Variables

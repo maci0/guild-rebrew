@@ -160,7 +160,7 @@
       "actions": [
         "ret = 0x20"
       ],
-      "doc": "The AI person has fewer than the 2 action points needed. Code 0x20 is a failure bit: AI callers treat any result with a bit of 0x60 set as not carried out (ai_DispatchPrivilege:54, ai_ExecuteAmtAction:64).",
+      "doc": "The AI person has fewer than the 2 action points needed. Code 0x20 is a failure bit: AI callers treat any result with a bit of 0x60 set as not carried out (aimp_ExecActivePrivs:54, ai_ExecuteAmtAction:64).",
       "src": "gm_HandleDrainTargetAP:14"
     },
     {

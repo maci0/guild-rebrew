@@ -51,7 +51,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `run` | ai_RunAmtsbewerbung() | ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
+| `run` | ai_RunAmtsbewerbung() | am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
 
 ## Variables
 
@@ -59,7 +59,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `o1_kind` | input | int | 10 | 0..32 | Kind of the order: must be 0x0a, an office application. |
 | `apply_result` | input | int | 1 | 0 = command queued in status slot 0, -1 = refused, nothing sent | Return value of amt_ApplyForOffice. It returns -1 when the character already holds an office (entity +0x168 nonzero), no office slot has this kind, or no slot of the kind has a free candidate place; otherwise it returns what cm_SendAssignOffice leaves in eax, the status slot from cm_EnqueueClientPacket (0 to 0x7fff, or -1 when the connection is closed or the queue slot is busy). |
-| `ret` | output | int | 0 |  | Value returned to ai_RunSelectedMethod: the id of the method that was executed, or 0 when nothing was done. |
+| `ret` | output | int | 0 |  | Value returned to am_ExecMethod: the id of the method that was executed, or 0 when nothing was done. |
 
 ## Sources
 

@@ -5,11 +5,11 @@
   "parent": "ai-overview",
   "subsystem": "ai",
   "kind": "sequence",
-  "summary": "One production planning pass of an AI Meister (workshop master), run from ai_EvaluateMeister. The pass rebuilds the goods plan table, chooses a product, plans its ingredients, removes marks that cannot run, counts workers and tasks, dispatches worker actions and ends with the trade pass. Graveyards use ai_PlanMasterProduction, raw material buildings use ai_RunResourceMaster; the other workshops run one of three functions with their own machines.",
+  "summary": "One production planning pass of an AI Meister (workshop master), run from ai_CalcMeister. The pass rebuilds the goods plan table, chooses a product, plans its ingredients, removes marks that cannot run, counts workers and tasks, dispatches worker actions and ends with the trade pass. Graveyards use ai_PlanMasterProduction, raw material buildings use ai_RunResourceMaster; the other workshops run one of three functions with their own machines.",
   "stateVar": "ai_ProductionGoodsPlans[i].flags",
   "sources": [
     {
-      "function": "ai_EvaluateMeister",
+      "function": "ai_CalcMeister",
       "module": "GOLDTL",
       "va": "0x0047de50",
       "status": "RELOC",
@@ -82,7 +82,7 @@
         "5": "workshop of category 0xe, 8 or 0x20",
         "6": "category 0x1f"
       },
-      "doc": "Which planning function ai_EvaluateMeister selects for the home building."
+      "doc": "Which planning function ai_CalcMeister selects for the home building."
     },
     {
       "name": "stores_found",
@@ -148,7 +148,7 @@
   "events": [
     {
       "id": "evaluate",
-      "label": "ai_EvaluateMeister(meister)",
+      "label": "ai_CalcMeister(meister)",
       "doc": "The AI evaluates one Meister."
     },
     {
@@ -162,7 +162,7 @@
     {
       "id": "idle",
       "label": "Waiting for evaluation",
-      "doc": "No production pass is running for this Meister (workshop master). The next ai_EvaluateMeister call may start one."
+      "doc": "No production pass is running for this Meister (workshop master). The next ai_CalcMeister call may start one."
     },
     {
       "id": "route",
@@ -185,7 +185,7 @@
     {
       "id": "housekeeping",
       "label": "Staff and upgrade upkeep",
-      "doc": "Before choosing a product the Meister hires or manages workers, asks for building upgrades and may pay for a repair or a missing building extension (ai_UpgradeMasterBuilding)."
+      "doc": "Before choosing a product the Meister hires or manages workers, asks for building upgrades and may pay for a repair or a missing building extension (ai_MeisterUpgrades)."
     },
     {
       "id": "pick-graveyard",
@@ -272,14 +272,14 @@
         "dispatch_ran = 0",
         "trade_ran = 0"
       ],
-      "src": "ai_EvaluateMeister:7",
-      "doc": "The master starts to plan his building's work. ai_EvaluateMeister accepts him because it is past 06:30, gm_CanEvaluateMaster agrees and bit 0 (value 1) of his flag word +0x1b4 is set."
+      "src": "ai_CalcMeister:7",
+      "doc": "The master starts to plan his building's work. ai_CalcMeister accepts him because it is past 06:30, gm_CanEvaluateMaster agrees and bit 0 (value 1) of his flag word +0x1b4 is set."
     },
     {
       "from": "idle",
       "to": "idle",
       "event": "evaluate",
-      "src": "ai_EvaluateMeister:15",
+      "src": "ai_CalcMeister:15",
       "doc": "The Meister is not evaluated this tick: too early in the day, not allowed, or not AI controlled."
     },
     {
@@ -289,7 +289,7 @@
       "calls": [
         "ai_PlanMasterProduction"
       ],
-      "src": "ai_EvaluateMeister:49",
+      "src": "ai_CalcMeister:49",
       "doc": "A graveyard (category 0x1d, among building type categories 1 and 4) is planned by ai_PlanMasterProduction."
     },
     {
@@ -299,7 +299,7 @@
       "calls": [
         "ai_RunResourceMaster"
       ],
-      "src": "ai_EvaluateMeister:59",
+      "src": "ai_CalcMeister:59",
       "doc": "A raw material building (type category 2) is planned by ai_RunResourceMaster."
     },
     {
@@ -311,7 +311,7 @@
         "ai_CalcMeisterDiebe",
         "ai_CalcMeisterRaeuber"
       ],
-      "src": "ai_EvaluateMeister:64",
+      "src": "ai_CalcMeister:64",
       "doc": "Guard house (category 0x13), thieves (4) and robbers (0x10) run their own ai_CalcMeister function, which calls ai_CollectGoodsResources before trading."
     },
     {
@@ -321,7 +321,7 @@
       "calls": [
         "ai_StartMeisterProduction"
       ],
-      "src": "ai_EvaluateMeister:46",
+      "src": "ai_CalcMeister:46",
       "doc": "The building is a workshop (type category 1 or 4) of category 0xe, 8 or 0x20."
     },
     {
@@ -331,7 +331,7 @@
       "calls": [
         "ai_RunWorkshopMaster"
       ],
-      "src": "ai_EvaluateMeister:52",
+      "src": "ai_CalcMeister:52",
       "doc": "The building is a workshop of category 0x1f."
     },
     {
@@ -341,7 +341,7 @@
       "calls": [
         "ai_UpdateMeisterBuilding"
       ],
-      "src": "ai_EvaluateMeister:55",
+      "src": "ai_CalcMeister:55",
       "doc": "Any other workshop of type category 1 or 4."
     },
     {
@@ -351,28 +351,28 @@
         "ai_CalcMeisterBank",
         "ai_CalcMeisterLager"
       ],
-      "src": "ai_EvaluateMeister:72",
+      "src": "ai_CalcMeister:72",
       "doc": "Banks (category 5) and warehouses (9) have their own master routines and do not produce; other buildings have none."
     },
     {
       "from": "workshop",
       "to": "idle",
       "event": "step",
-      "src": "ai_EvaluateMeister:55",
+      "src": "ai_CalcMeister:55",
       "doc": "The workshop's pass is complete."
     },
     {
       "from": "workshop-special",
       "to": "idle",
       "event": "step",
-      "src": "ai_EvaluateMeister:46",
+      "src": "ai_CalcMeister:46",
       "doc": "The workshop's pass is complete."
     },
     {
       "from": "workshop-1f",
       "to": "idle",
       "event": "step",
-      "src": "ai_EvaluateMeister:52",
+      "src": "ai_CalcMeister:52",
       "doc": "The building's pass is complete."
     },
     {
@@ -410,9 +410,9 @@
       "guard": "building_kind == 0",
       "calls": [
         "ai_TryHireWorker",
-        "gm_TryAutoUpgradeBuildingSlots",
+        "ai_MeisterLagerBauen",
         "ai_RequestAusbauUpgrade",
-        "ai_UpgradeMasterBuilding",
+        "ai_MeisterUpgrades",
         "ai_FlagWorkerTrainingNeeded",
         "ai_SendAction0x8f",
         "ai_ClearWorkerAiFlag"
@@ -426,9 +426,9 @@
       "event": "step",
       "calls": [
         "ai_ManageMeisterWorkers",
-        "gm_TryAutoUpgradeBuildingSlots",
+        "ai_MeisterLagerBauen",
         "ai_RequestAusbauUpgrade",
-        "ai_UpgradeMasterBuilding"
+        "ai_MeisterUpgrades"
       ],
       "src": "0x0047f7fd",
       "doc": "Raw material building upkeep: goods that are ingredients of another local good get flag 4, then workers are managed, upgrades requested and a repair or missing extension paid for."

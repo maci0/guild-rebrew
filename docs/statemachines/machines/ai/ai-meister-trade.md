@@ -4,7 +4,7 @@ Generated from [`data/ai/ai-meister-trade.json`](../../data/ai/ai-meister-trade.
 
 [Atlas](../../README.md) / [ai](README.md) / [All systems of the game](../app/game-systems.md) / [Computer players overview](ai-overview.md)
 
-Trade logic of the AI Meister (workshop master) of one building. ai_MeisterTrade stages surplus goods for sale, runs a pricing pass once per odd game hour, then walks the building's trade carts: it empties each cart, loads goods to sell, lists up to three purchases and sends a kind 0x0b trade message. The Lager (warehouse) master uses ai_MeisterTradeFernEinkauf or ai_MeisterTradeFernEinkaufByRecipe instead, and ai_UpgradeMasterBuilding handles building upkeep purchases.
+Trade logic of the AI Meister (workshop master) of one building. ai_MeisterTrade stages surplus goods for sale, runs a pricing pass once per odd game hour, then walks the building's trade carts: it empties each cart, loads goods to sell, lists up to three purchases and sends a kind 0x0b trade message. The Lager (warehouse) master uses ai_MeisterTradeFernEinkauf or ai_MeisterTradeFernEinkaufByRecipe instead, and ai_MeisterUpgrades handles building upkeep purchases.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ai-meister-trade)
 
@@ -143,8 +143,8 @@ stateDiagram-v2
 | 31 | Lager: pick trade routine | automatic |  | Idle | It neither needs nor has anything; no trade. |  |  | `ai_CalcMeisterLager:94` |
 | 32 | Fern-Einkauf (long distance purchase) | automatic |  | Idle | The purchase trips are handled. |  |  | `ai_CalcMeisterLager:84` |
 | 33 | Rebalance city stock | automatic |  | Idle | The sales trips are handled. |  |  | `ai_CalcMeisterLager:87` |
-| 34 | Idle | call-buy-stall-goods |  | Building upkeep purchases | A building master checks repair and components during its pass. |  | `ai_UpgradeMasterBuilding` | `ai_UpgradeMasterBuilding:1` |
-| 35 | Building upkeep purchases | automatic |  | Idle | The building has been repaired and completed as far as the master's budget and the goods on sale permit. The master returns to other work. |  |  | `ai_UpgradeMasterBuilding:185` |
+| 34 | Idle | call-buy-stall-goods |  | Building upkeep purchases | A building master checks repair and components during its pass. |  | `ai_MeisterUpgrades` | `ai_MeisterUpgrades:1` |
+| 35 | Building upkeep purchases | automatic |  | Idle | The building has been repaired and completed as far as the master's budget and the goods on sale permit. The master returns to other work. |  |  | `ai_MeisterUpgrades:185` |
 
 ## Events
 
@@ -154,7 +154,7 @@ stateDiagram-v2
 | `next-cart` | next cart found | gm_ff_Objekt or gm_fn_Objekt returns another cart object of the home building. |
 | `no-more-carts` | cart query returns 0 | The cart query is exhausted. |
 | `call-lager-trade` | ai_CalcMeisterLager trade choice | The Lager (warehouse) master reaches its trade step. |
-| `call-buy-stall-goods` | ai_UpgradeMasterBuilding(actor) | One call from a building master routine. |
+| `call-buy-stall-goods` | ai_MeisterUpgrades(actor) | One call from a building master routine. |
 
 ## Variables
 
@@ -174,7 +174,7 @@ stateDiagram-v2
 | `lager_resource_count` | input | int | 1 | 0..32 | ai_ResourceCount as seen by ai_CalcMeisterLager. |
 | `lager_goods_count` | input | int | 1 | 0..32 | ai_ProductionGoodsCount as seen by ai_CalcMeisterLager. |
 | `lager_prefers_fern` | input | bool | 1 |  | Result of the weighted comparison at ai_CalcMeisterLager:80 between the first resource request and the first goods plan. |
-| `routine` | output | int | 0 | 0 = none, 1 = ai_MeisterTrade, 2 = ai_MeisterTradeAllgemein, 3 = ai_MeisterTradeFernEinkauf, 4 = ai_MeisterTradeFernEinkaufByRecipe, 5 = ai_UpgradeMasterBuilding | Trade routine that ran last. |
+| `routine` | output | int | 0 | 0 = none, 1 = ai_MeisterTrade, 2 = ai_MeisterTradeAllgemein, 3 = ai_MeisterTradeFernEinkauf, 4 = ai_MeisterTradeFernEinkaufByRecipe, 5 = ai_MeisterUpgrades | Trade routine that ran last. |
 | `priced` | output | bool | 0 |  | The pricing pass ran in this call. |
 | `msg_type` | output | int | 0 | 0 = none, 11 = 0x0b trade, 16 = 0x10 cart message | Byte +4 of the last 0xf8 byte message sent through cm_SendCopyEntityData for the current cart. |
 | `msg_skip` | output | bool | 0 |  | Byte +0x9d of the trade message. Set when active_trades is above max_trades. |
@@ -187,11 +187,11 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `ai_MeisterTrade` | native disassembly | EXACT | GOLDTL `0x00489a70` | [`ai_meister.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister.c) |
 | `ai_CalcMeisterLager` | C source | EXACT | GOLDTL `0x00482f20` | [`ai_meister.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister.c) |
-| `ai_UpgradeMasterBuilding` | C source | EXACT | GOLDTL `0x00487470` | [`ai_meister.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister.c) |
+| `ai_MeisterUpgrades` | C source | EXACT | GOLDTL `0x00487470` | [`ai_meister.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister.c) |
 
 ## Sub-machines
 
-- [AI Meister building upkeep purchases](ai-buy-stall-goods.md): ai_UpgradeMasterBuilding lets the AI Meister spend on the home building at game hours 7, 12 and 18, once per hour. It may pay for a repair (message kind 0x1c, HE_GEB_RENOVIEREN) when the building's condition value is low, then looks for a building component the prototype lists but the building lacks and buys it with a kind 2 message (HE_UPGRADE_DUMMY). A completed pass sets bit 8 of +0x1c8, which blocks later calls.
+- [AI Meister building upkeep purchases](ai-buy-stall-goods.md): ai_MeisterUpgrades lets the AI Meister spend on the home building at game hours 7, 12 and 18, once per hour. It may pay for a repair (message kind 0x1c, HE_GEB_RENOVIEREN) when the building's condition value is low, then looks for a building component the prototype lists but the building lacks and buys it with a kind 2 message (HE_UPGRADE_DUMMY). A completed pass sets bit 8 of +0x1c8, which blocks later calls.
 - [AI Meister general trade (request type 0x116)](ai-meister-trade-allgemein.md): ai_MeisterTradeAllgemein (general Meister trade) is the variant of the trade pass that ai_MeisterTrade delegates to when the request word is 0x116. It stages surplus resources, runs the pricing pass once per odd hour, then handles every trade cart of the home building: unload, load sale goods, list purchases, send a kind 0x0b trade message.
 - [Goods plan sell quantity (+0x44)](ai-meister-trade-sell-quantity.md): Field +0x44 of an ai_ProductionGoodsPlans record: units of that good the Meister still wants to put on a trade cart. The goods plan collection zeroes it, the pricing pass sets it, and each cart load subtracts what fitted until it is 0 again.
 - [Lager Meister city stock rebalance](ai-rebalance-city-stock.md): ai_MeisterTradeFernEinkaufByRecipe is the sale led trade routine of the Lager (warehouse) master. For every cart in ai_TradeCartList it sells the cart's load, loads the first goods plan and further matching plans as sale lines, lists purchases from the same trade partner, moves credits between town accounts and sends a kind 0x0b trade message.
@@ -206,6 +206,6 @@ stateDiagram-v2
 - The control skeleton of ai_MeisterTrade was read from GOLDTL 0x489a70 to 0x48b216: every branch, call target and global reference. The pricing pass's float comparisons were decoded too and agree with the C (see ai-meister-trade-price-pass).
 - ai_MeisterTrade does not call ai_DispatchMeisterAction or ai_CancelBlockedActions and uses no action context array. It sends its results directly with cm_SendSellObjekt, cm_RequestClearLagerslot, cm_RequestChangeAttribute and cm_SendCopyEntityData.
 - Goods tables: ai_ResourceRequests at 0x100b0c0 (0x40 bytes per record, count ai_ResourceCount at 0x100b0a8, flags at +0x3c) and ai_ProductionGoodsPlans at 0x100d0c0 (0x58 bytes per record, count ai_ProductionGoodsCount at 0x100b0ac, flags at +0x54). The trade functions only read the flags: mask 6 (bits 2 and 4) and bit 8 in the staging and pricing steps, bit 2 of a resource request in the cart unload. They write the sell quantity fields (+0x18 and +0x44) and zero requested (+0x14). The flag writers are outside this machine (ai_CollectBuildingGoodsPlan writes 0x24, 0x204, 0x404 and 0x40).
-- Native direct callers of ai_MeisterTrade in GOLDTL, found by scanning for call instructions: ai_UpdateMeisterBuilding (0x47eb2e, 0x47eba1), ai_StartMeisterProduction (0x47f672, 0x47f691), ai_RunResourceMaster (0x4802f0, 0x480316), ai_CalcMeisterWache (0x480395), ai_CalcMeisterDiebe (0x4814cb), ai_CalcMeisterRaeuber (0x48242c), ai_PlanMasterProduction (0x483ee5, 0x483f04), ai_RunWorkshopMaster (0x484974, 0x484993). ai_UpgradeMasterBuilding is called from the same eight functions. ai_MeisterTradeFernEinkauf and ai_MeisterTradeFernEinkaufByRecipe are called only from ai_CalcMeisterLager (0x483168, 0x483175).
+- Native direct callers of ai_MeisterTrade in GOLDTL, found by scanning for call instructions: ai_UpdateMeisterBuilding (0x47eb2e, 0x47eba1), ai_StartMeisterProduction (0x47f672, 0x47f691), ai_RunResourceMaster (0x4802f0, 0x480316), ai_CalcMeisterWache (0x480395), ai_CalcMeisterDiebe (0x4814cb), ai_CalcMeisterRaeuber (0x48242c), ai_PlanMasterProduction (0x483ee5, 0x483f04), ai_RunWorkshopMaster (0x484974, 0x484993). ai_MeisterUpgrades is called from the same eight functions. ai_MeisterTradeFernEinkauf and ai_MeisterTradeFernEinkaufByRecipe are called only from ai_CalcMeisterLager (0x483168, 0x483175).
 - Message kind 0x10 is HE_REPARATUR. Its handlers are he_StartReparatur (RELOC, he_StartReparatur:24), which sets the target condition to min(object +0x12 + message +0x5c, 100), and he_RunReparatur (RELOC, he_RunReparatur:21), which raises object byte +0x12 step by step up to that target (see actions/action-objekt-reparatur). Cart byte +0x12 is therefore the cart's condition in percent, and a cart below 33 is repaired to 100.
 - GOLD (0x0048a4c0) and GOLDDETL (0x00478940) carry the same function at other addresses. Only the GOLDTL body was read.

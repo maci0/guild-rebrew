@@ -53,14 +53,14 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Rules waiting |  | initial | No rule is being applied. The world waits for a tick, a round end or an order. |  |
-| AI building slot upgrade |  | normal | gm_TryAutoUpgradeBuildingSlots lets a computer dynasty enlarge its residence at most once per round: if a roll succeeds, the home still has room for more slots and the spending budget is at least 24000, it starts an extension action, pays 8000 and tells the home owner. | [AI building slot upgrade](ai-slot-upgrade.md) |
+| AI building slot upgrade |  | normal | ai_MeisterLagerBauen lets a computer dynasty enlarge its residence at most once per round: if a roll succeeds, the home still has room for more slots and the spending budget is at least 24000, it starts an extension action, pays 8000 and tells the home owner. | [AI building slot upgrade](ai-slot-upgrade.md) |
 | Foreign town goods availability |  | normal | For towns other than the active one, each of the 85 goods slots of the market table has a byte counter that decides whether the good is on offer there. | [Foreign town goods availability](market-foreign-slot.md) |
 | Gebaeude visit |  | normal | gm_RunGebaeudeVisit takes the player inside a building: it checks entry, plays the door sound, then loops over rooms, loading each interior scene and running the room menu until the player leaves, and finally restores the city view. | [Gebaeude (building) visit](gebaeude-visit.md) |
 | Money lender offer cache |  | normal | A money lender building keeps three loan offers (principal, term in days, interest percent) at +0x71, +0x7d and +0x89 for player borrowers. gm_GenerateLoanOffers rolls new offers only while all three principals are 0; after that it hands out the stored ones. d2_ChooseNewLoan marks a taken offer with principal -1, so each offer can be taken once per round; the round end clears the three amounts. | [Money lender offer cache](bank-loan-offer-cache.md) |
 | Object base price cache |  | normal | Each object prototype caches its computed base price in price_cache (+0x38). | [Object base price cache](objekt-price-cache.md) |
 | Object query filter setup |  | normal | gm_ff_Objekt starts a search through an object list (inventory, room contents, the global instance table). Its variable arguments are filter opcodes that set the global query filters; the search itself is then stepped with gm_fn_Objekt. | [Object query filter setup](object-query-setup.md) |
 | Production share adjust |  | normal | gm_AdjustProductionShare sets the percentage of a workshop's capacity given to one product, as chosen on a slider of the production settings dialog. | [Production share adjust](production-share-adjust.md) |
-| Tavern deal direction bias |  | normal | When the player asks a tavern guest for a deal (d2_ShowWirtshausDialog), gm_SetupDiceGame prices it from the player's wealth and decides whether the player is the seller or the buyer. | [Tavern deal direction bias](wirtshaus-offer-direction.md) |
+| Tavern deal direction bias |  | normal | When the player asks a tavern guest for a deal (d2_ShowWirtshausDialog), ain_InitWuerfelspiel prices it from the player's wealth and decides whether the player is the seller or the buyer. | [Tavern deal direction bias](wirtshaus-offer-direction.md) |
 | Workshop chimney smoke |  | normal | A building smokes while someone works in it. gm_UpdateBuildingSmokeEffect starts the script effekte\Schornstein_dunkel.esc at the chimney marker when a worker of the building is in work state 4 during opening hours, and stops it when nobody works. | [Workshop chimney smoke](building-smoke-effect.md) |
 
 ## Transitions
@@ -105,26 +105,26 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_TryAutoUpgradeBuildingSlots` | C source | EXACT | GOLDTL `0x00487970` | [`ai_meister.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister.c) |
+| `ai_MeisterLagerBauen` | C source | EXACT | GOLDTL `0x00487970` | [`ai_meister.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister.c) |
 | `gm_UpdateMarketStockSlots` | native disassembly | EXACT | GOLDTL `0x005017a0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 | `gm_RunGebaeudeVisit` | C source | EXACT | GOLDTL `0x005a76b0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 | `gm_GenerateLoanOffers` | C source | EXACT | GOLDTL `0x0050d6d0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 | `eval_ObjektPreis2Credits` | C source | EXACT | GOLDTL `0x0050b980` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 | `gm_ff_Objekt` | C source | EXACT | GOLDTL `0x00502cd0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 | `gm_AdjustProductionShare` | C source | EXACT | GOLDTL `0x005b1ce0` | [`hp.c`](../../../../src/Develop/DieGildeAddOn/windows/hp.c) |
-| `gm_SetupDiceGame` | C source | EXACT | GOLDTL `0x004927c0` | [`ai_entscheidungen.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c) |
+| `ain_InitWuerfelspiel` | C source | EXACT | GOLDTL `0x004927c0` | [`ai_entscheidungen.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c) |
 | `gm_UpdateBuildingSmokeEffect` | C source | EXACT | GOLDTL `0x0052db70` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 
 ## Sub-machines
 
-- [AI building slot upgrade](ai-slot-upgrade.md): gm_TryAutoUpgradeBuildingSlots lets a computer dynasty enlarge its residence at most once per round: if a roll succeeds, the home still has room for more slots and the spending budget is at least 24000, it starts an extension action, pays 8000 and tells the home owner.
+- [AI building slot upgrade](ai-slot-upgrade.md): ai_MeisterLagerBauen lets a computer dynasty enlarge its residence at most once per round: if a roll succeeds, the home still has room for more slots and the spending budget is at least 24000, it starts an extension action, pays 8000 and tells the home owner.
 - [Foreign town goods availability](market-foreign-slot.md): For towns other than the active one, a byte counter for each of the 85 goods slots of the market table decides whether the good is on offer there. Every market update adds 24 to 31 to it with byte wrap around; the good is offered while it is at most 0x80.
 - [Gebaeude (building) visit](gebaeude-visit.md): gm_RunGebaeudeVisit takes the player inside a building: it checks entry, plays the door sound, then loops over rooms, loading each interior scene and running the room menu until the player leaves, and finally restores the city view.
 - [Money lender offer cache](bank-loan-offer-cache.md): A money lender building keeps three loan offers (principal, term in days, interest percent) at +0x71, +0x7d and +0x89 for player borrowers. gm_GenerateLoanOffers rolls new offers only while all three principals are 0; after that it hands out the stored ones. d2_ChooseNewLoan marks a taken offer with principal -1, so each offer can be taken once per round; the round end clears the three amounts.
 - [Object base price cache](objekt-price-cache.md): Each object prototype caches its computed base price in price_cache (+0x38). The first eval_ObjektPreis2Credits call for an object computes the price from its capacity and divisor, the work cost bytes of the building that makes it and the prices of its ingredients, stores price * 0.06875 as an int and returns the price scaled by the percentage and 2.2. Later calls only scale the cache.
 - [Object query filter setup](object-query-setup.md): gm_ff_Objekt starts a search through an object list (inventory, room contents, the global instance table). Its variable arguments are filter opcodes that set the global query filters; the search itself is then stepped with gm_fn_Objekt.
 - [Production share adjust](production-share-adjust.md): gm_AdjustProductionShare sets the percentage of a workshop's capacity given to one product, chosen on a slider of the production settings dialog. The difference is taken from or given to the other unlocked products one point at a time, round robin from a cursor kept between calls.
-- [Tavern deal direction bias](wirtshaus-offer-direction.md): When the player asks a tavern guest for a deal (d2_ShowWirtshausDialog), gm_SetupDiceGame prices it from the player's wealth and decides whether the player is the seller or the buyer. A per-player float at entity table +0x58 biases the choice: after the player sells it rises by 0.2 to 0.31, after the player buys it falls by the same amount, so deals tend to alternate.
+- [Tavern deal direction bias](wirtshaus-offer-direction.md): When the player asks a tavern guest for a deal (d2_ShowWirtshausDialog), ain_InitWuerfelspiel prices it from the player's wealth and decides whether the player is the seller or the buyer. A per-player float at entity table +0x58 biases the choice: after the player sells it rises by 0.2 to 0.31, after the player buys it falls by the same amount, so deals tend to alternate.
 - [Workshop chimney smoke](building-smoke-effect.md): A building smokes while someone works in it. gm_UpdateBuildingSmokeEffect starts the script effekte\Schornstein_dunkel.esc at the chimney marker when a worker of the building is in work state 4 during opening hours, and stops it when nobody works.
 
 ## Notes

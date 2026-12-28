@@ -55,7 +55,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `run` | ai_RunStammtisch() | ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
+| `run` | ai_RunStammtisch() | am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
 
 ## Variables
 
@@ -64,7 +64,7 @@ stateDiagram-v2
 | `op` | input | int | 1785686382 | 1785686382 = join, 1818583414 = leav, 1852796784 = noop | Field +8 of the order: 'join' 0x6a6f696e, 'leav' 0x6c656176, 'noop' 0x6e6f6f70. |
 | `decided` | output | bool | 0 |  | f_1c8 bit 0x2000000 was set. |
 | `request` | output | int | 0 |  | 1 join request sent, 2 leave request sent, 0 none. |
-| `ret` | output | int | 0 |  | Value returned to ai_RunSelectedMethod: the id of the method that was executed, or 0 when nothing was done. |
+| `ret` | output | int | 0 |  | Value returned to am_ExecMethod: the id of the method that was executed, or 0 when nothing was done. |
 
 ## Sources
 

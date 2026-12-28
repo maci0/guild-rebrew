@@ -70,7 +70,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "ai_PrepareBuildSite(a0, entity, a2, build, site, 1) != 0."
+      "doc": "amt_PssblGebaeudeBauen(a0, entity, a2, build, site, 1) != 0."
     },
     {
       "name": "price",
@@ -298,7 +298,7 @@
         "gm_RandomMod"
       ],
       "returns": "0",
-      "src": "ai_StartChangeProfession:89",
+      "src": "ai_StartChangeProfession:95",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -309,7 +309,7 @@
         "gm_MapBuildingCatToGuildSlot",
         "gm_RandomMod"
       ],
-      "src": "ai_StartChangeProfession:89",
+      "src": "ai_StartChangeProfession:95",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -339,19 +339,19 @@
       "to": "rejected",
       "guard": "!site_ok",
       "calls": [
-        "ai_PrepareBuildSite"
+        "amt_PssblGebaeudeBauen"
       ],
       "returns": "0",
-      "src": "ai_StartChangeProfession:75",
+      "src": "ai_StartChangeProfession:81",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-site",
       "to": "c-price",
       "calls": [
-        "ai_PrepareBuildSite"
+        "amt_PssblGebaeudeBauen"
       ],
-      "src": "ai_StartChangeProfession:75",
+      "src": "ai_StartChangeProfession:81",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -362,7 +362,7 @@
         "gm_GetTypeProductValue"
       ],
       "returns": "0",
-      "src": "ai_StartChangeProfession:78",
+      "src": "ai_StartChangeProfession:84",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -375,11 +375,11 @@
         "gm_GetTypeProductValue"
       ],
       "doc": "The dynasty will start a new trade by building its first workshop. a3 = {type 5, building type, 1, +0x10 stat id}, a4 = site record.",
-      "src": "ai_StartChangeProfession:81"
+      "src": "ai_StartChangeProfession:87"
     }
   ],
   "notes": [
-    "The first and third arguments are only forwarded to ai_PrepareBuildSite.",
+    "The first and third arguments are only forwarded to amt_PssblGebaeudeBauen.",
     "The scan flagged a state write in this file; it is the local command record, not persistent state.",
     "This machine calls entity kind 5 a dynasty because it owns a table entry with 16 profession slots and children records. The kind name is not in the code; gm_IsNpcEntityState lists kinds 2, 3, 4 and 5 as computer-run."
   ]

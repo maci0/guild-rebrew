@@ -57,7 +57,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `run` | ai_RunAlchemistryItems() | ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
+| `run` | ai_RunAlchemistryItems() | am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
 
 ## Variables
 
@@ -71,7 +71,7 @@ stateDiagram-v2
 | `use_ok` | input | bool | 1 |  | gm_UseSpecialObject returned 1. |
 | `direction` | input | int | 1 | -1..1 | effect_direction reported by the use: 1 helped, -1 backfired, 0 neutral. |
 | `effect_sign` | output | int | 0 |  | Sign applied to the method's stored effect after use: 2 full, -1 half and negative, 0 unchanged. |
-| `ret` | output | int | 0 |  | Value returned to ai_RunSelectedMethod: the id of the method that was executed, or 0 when nothing was done. |
+| `ret` | output | int | 0 |  | Value returned to am_ExecMethod: the id of the method that was executed, or 0 when nothing was done. |
 
 ## Sources
 

@@ -235,7 +235,7 @@
     {
       "id": "call",
       "label": "ai_RunResourceMaster(meister)",
-      "doc": "ai_EvaluateMeister evaluates a raw material Meister."
+      "doc": "ai_CalcMeister evaluates a raw material Meister."
     },
     {
       "id": "step",
@@ -363,9 +363,9 @@
       "calls": [
         "ai_CollectBuildingGoodsPlan",
         "ai_ManageMeisterWorkers",
-        "gm_TryAutoUpgradeBuildingSlots",
+        "ai_MeisterLagerBauen",
         "ai_RequestAusbauUpgrade",
-        "ai_UpgradeMasterBuilding"
+        "ai_MeisterUpgrades"
       ],
       "src": "0x0047f73e",
       "doc": "The plan table is built. Every plan row that an ingredient request points back to gets flag 4, as do all requests for the same good. Then workers are managed, upgrades requested (slot threshold 0xa, extension 0x19) and the stall restocked."

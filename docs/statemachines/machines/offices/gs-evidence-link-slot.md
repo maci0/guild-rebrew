@@ -54,7 +54,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `add` | gs_AddBeweis(crime id, owner) | A witness of a new crime gets evidence: gs_AddBeweis directly, or the link evidence command (cm_ExAddBeweis, sent by cm_RequestLinkEvidence from ai_RequestBuyGood and he_RunPruegel) with the same slot search. |
+| `add` | gs_AddBeweis(crime id, owner) | A witness of a new crime gets evidence: gs_AddBeweis directly, or the link evidence command (cm_ExAddBeweis, sent by cm_RequestLinkEvidence from aip_ExecDunkleEcke and he_RunPruegel) with the same slot search. |
 | `evidence-spent` | cm_ExKillBeweis(key, owner) | One piece of evidence is used up. he_StartDuellChallenge sends it for up to 3 random pieces the challenger holds against the challenged character. |
 | `culprit-killed` | gm_KillSpieler(culprit) | The character a crime record names at +0x16 dies. Every such crime record and all evidence for it are erased without a notice. |
 | `reset` | cm_InitCrimeRecords() | The crime and evidence tables are reset to empty. |

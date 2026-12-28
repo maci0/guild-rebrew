@@ -20,7 +20,7 @@
       "basis": "source"
     },
     {
-      "function": "gm_TryAutoUpgradeBuildingSlots",
+      "function": "ai_MeisterLagerBauen",
       "module": "GOLDTL",
       "va": "0x00487970",
       "basis": "source"

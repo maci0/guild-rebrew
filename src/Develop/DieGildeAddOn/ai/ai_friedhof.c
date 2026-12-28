@@ -700,7 +700,7 @@ int ai_RegisterGraveyardMethods(char* e)
 	}
 	d.type = 0x3d;
 	strcpy(d.name, "Graveyard Owner");
-	d.score = ai_ComputeBaseActionScore;
+	d.score = amt_EvalDesireStd;
 	d.start = ai_StartGraveyardOwner;
 	d.run = ai_RunGraveyardOwner;
 	d.flags = 0x1c3;
@@ -752,7 +752,7 @@ int ai_RegisterGraveyardMethods(char* e)
 	}
 	d.type = 0x3e;
 	strcpy(d.name, "Handle Grave");
-	d.score = ai_ComputeBaseActionScore;
+	d.score = amt_EvalDesireStd;
 	d.start = ai_StartHandleGrave;
 	d.run = ai_RunHandleGrave;
 	d.flags = 1;
@@ -804,7 +804,7 @@ int ai_RegisterGraveyardMethods(char* e)
 	}
 	d.type = 0x3f;
 	strcpy(d.name, "Use Seance");
-	d.score = ai_ComputeBaseActionScore;
+	d.score = amt_EvalDesireStd;
 	d.start = ai_StartUseSeance;
 	d.run = ai_RunUseSeance;
 	d.flags = 1;

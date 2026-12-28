@@ -8,7 +8,7 @@
  * - cm_RequestTransferCurrencyNoKill: int return kept (vs void elsewhere).
  * - gm_GetSeasonTreasury: (short*, unsigned char) call-site form kept (defined char*, char in spiel.c).
  * - ai_StartKreditNehmen (0x0049e900): definition (int, short*, char*, char*, char*) kept.
- * - ai_PrepareBuildSite: Cmd* form kept (matches 0x00498670 call sites; defined char*x5, int).
+ * - amt_PssblGebaeudeBauen: Cmd* form kept (matches 0x00498670 call sites; defined char*x5, int).
  * - ai_StartWohnsitzBauen: definition (int, short*, int, Cmd*, Cmd*) kept.
  * - g_868050, g_90e094: unsigned char* majority form kept.
  * client_types.h defines Sample_99ec20; callers declare g_99ec20[16].
@@ -31,7 +31,7 @@ typedef struct {
 
 /* Action packet passed between the AI selectors and the action runners,
  * SIZE 0x18. Same layout in GOLDTL.ai_StartWohnsitzBauen.c, GOLDTL.ai_StartKreditNehmen.c (0x0049e900)
- * and GOLDTL.ai_PrepareBuildSite.c (there called Blk24). */
+ * and GOLDTL.amt_PssblGebaeudeBauen.c (there called Blk24). */
 typedef struct Cmd {
 	char kind;
 	int f1;
@@ -63,7 +63,7 @@ extern unsigned char gm_ActiveTownIndex;
 /* Current cursor or selection triple. Seen in row 0x00589d00. */
 
 /* Unit type table, indexed by the type byte of an entity record and
- * walked with a 0x24d stride. GOLDTL.ai_PrepareBuildSite.c. */
+ * walked with a 0x24d stride. GOLDTL.amt_PssblGebaeudeBauen.c. */
 
 /* Entity record array walked with a 0xa9 stride (0xa900 bytes total).
  * GOLDTL.ai_StartWohnsitzKaufen.c and row 0x00498670. */
@@ -132,11 +132,11 @@ float gm_GetSeasonPrice(int id, unsigned char kind);
 
 /* AI action selection and scoring. ai_StartWohnsitzBauen picks the records for one
  * action code; ai_StartKreditNehmen (GoldTL 0x0049e900) rates them and fills the two action packets;
- * ai_PrepareBuildSite checks whether the unit can start the action. Types and
+ * amt_PssblGebaeudeBauen checks whether the unit can start the action. Types and
  * argument shapes come from their own definitions; see conflicts above. */
 int ai_StartWohnsitzBauen(int action, short* target, int a2, Cmd* out1, Cmd* out2);
 int ai_StartKreditNehmen(int code, short* target, char* ent, char* out1, char* out2);
-int ai_PrepareBuildSite(int action, short* ent, int mode, Cmd* cmd, Cmd* out, int want);
+int amt_PssblGebaeudeBauen(int action, short* ent, int mode, Cmd* cmd, Cmd* out, int want);
 
 /* Entity season/kind value. The entity is a short* record and the second
  * argument is the active player byte. */

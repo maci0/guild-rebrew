@@ -38,7 +38,7 @@ int ai_RunBuergerrecht(char* entity);
 int ai_RunEducationObject(char* entity, int* action);
 int ai_RunSabotieren(char* actor, char* cmd);
 int ai_RunSecretRoomMode1(char* entity, char* request, char* params);
-int ai_RunSelectedMethod(int entity_idx);
+int am_ExecMethod(int entity_idx);
 int ai_RunTheater(char* actor, char* x);
 int ai_RunUseObjectAnsehen(char* e, int* p, int* q);
 int ai_RunUseObjectUnversehrtheit(char* entity, int* args);
@@ -369,7 +369,7 @@ void he_AllocSmokeEffect(char* o);
 #endif
 
 #ifndef REBREW_SERVER
-int ai_DispatchPrivilege(unsigned short* a0, char* request, char* a2);
+int aimp_ExecActivePrivs(unsigned short* a0, char* request, char* a2);
 #endif
 
 #ifndef REBREW_SERVER

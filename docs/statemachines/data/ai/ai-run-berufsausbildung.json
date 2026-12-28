@@ -45,14 +45,14 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Value returned to ai_RunSelectedMethod: the id of the method that was executed, or 0 when nothing was done."
+      "doc": "Value returned to am_ExecMethod: the id of the method that was executed, or 0 when nothing was done."
     }
   ],
   "events": [
     {
       "id": "run",
       "label": "ai_RunBerufsausbildung()",
-      "doc": "ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
+      "doc": "am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
     }
   ],
   "initial": "idle",

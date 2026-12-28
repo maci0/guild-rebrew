@@ -61,8 +61,8 @@ stateDiagram-v2
 | 2 | Selected (returns 0x1e or sub-method id) | start |  | busy == 0? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartEducationObject:1` |
 | 3 | busy == 0? | automatic | `busy != 0` | Rejected (returns 0) | The callback was asked on behalf of another method (non-zero request code), which it does not serve. | returns `0` |  | `ai_StartEducationObject:12` |
 | 4 | busy == 0? | automatic |  | Inventory usable? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartEducationObject:12` |
-| 5 | Inventory usable? | automatic | `(cnt_total == 6 && cnt_free == 0) \|\| cnt_blocked == 4` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_CheckEntityObjectSlots` | `ai_StartEducationObject:19` |
-| 6 | Inventory usable? | automatic |  | Owns an education object? | This test is passed and the evaluation moves on to the next question. |  | `gm_CheckEntityObjectSlots` | `ai_StartEducationObject:20` |
+| 5 | Inventory usable? | automatic | `(cnt_total == 6 && cnt_free == 0) \|\| cnt_blocked == 4` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `amt_GetPlayerInventoryInfo` | `ai_StartEducationObject:19` |
+| 6 | Inventory usable? | automatic |  | Owns an education object? | This test is passed and the evaluation moves on to the next question. |  | `amt_GetPlayerInventoryInfo` | `ai_StartEducationObject:20` |
 | 7 | Owns an education object? | automatic | `cnt_free != 0` | Selected (returns 0x1e or sub-method id) | The character will use an object it owns for its education (Bildung). out1 = {type 1, object entity id of a random owned slot, 1}, out2 = {type 0, -1, -1, d 0x1e}. | `ret = 0x1e`<br>returns `0x1e` | `gm_RandomMod` | `ai_StartEducationObject:22` |
 | 8 | Owns an education object? | automatic | `cnt_total < 6` | Delegate: buy a missing object | The actor owns none and has a free slot, so it plans to buy one. |  | `gm_RandomMod` | `ai_StartEducationObject:39` |
 | 9 | Owns an education object? | automatic |  | Rejected (returns 0) | No free slot for a purchase. | returns `0` |  | `ai_StartEducationObject:59` |
@@ -81,7 +81,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `kind` | input | int | 0 |  | First argument (parent method id). 0 is replaced by 0x1e. |
 | `busy` | input | int | 0 |  | Third argument (request code). Must be 0. |
-| `cnt_total` | input | int | 0 | 0..6 | Counts.total from gm_CheckEntityObjectSlots. |
+| `cnt_total` | input | int | 0 | 0..6 | Counts.total from amt_GetPlayerInventoryInfo. |
 | `cnt_blocked` | input | int | 0 | 0..4 | Counts.blocked over the 4 slots. |
 | `cnt_free` | input | int | 1 |  | Counts.free: owned usable objects. |
 | `sub_ret` | input | int | 11 |  | Return value of ai_SelectBestMethod(kind, entity, 2, ...). |

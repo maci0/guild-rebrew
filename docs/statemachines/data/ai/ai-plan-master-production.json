@@ -182,7 +182,7 @@
     {
       "id": "call",
       "label": "ai_PlanMasterProduction(meister)",
-      "doc": "ai_EvaluateMeister evaluates a graveyard Meister."
+      "doc": "ai_CalcMeister evaluates a graveyard Meister."
     },
     {
       "id": "step",
@@ -306,9 +306,9 @@
       "calls": [
         "ai_CollectBuildingGoodsPlan",
         "ai_TryHireWorker",
-        "gm_TryAutoUpgradeBuildingSlots",
+        "ai_MeisterLagerBauen",
         "ai_RequestAusbauUpgrade",
-        "ai_UpgradeMasterBuilding",
+        "ai_MeisterUpgrades",
         "ai_FlagWorkerTrainingNeeded",
         "ai_SendAction0x8f",
         "ai_ClearWorkerAiFlag"

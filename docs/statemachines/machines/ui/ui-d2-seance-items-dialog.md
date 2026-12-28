@@ -51,7 +51,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not running | enter |  | Formula playback | The spirit's voice is selected and the incantation starts. | `outcome = -1`<br>`close_requested = 0` | `d3snd_SelectVoiceCode` `d2_RunSeance` | `d2_RunSeanceItemsDialog:15` |
-| 1 | Formula playback | ritual-done |  | Outcome roll | The game checks which of the 15 special objects the player already owns and rolls for the spirit's appearance. |  | `gm_CheckEntityObjectSlots` `gm_RandomMod` `gv_CalcSeanceBonus` `gm_RandomFloat01` `d2_LoadForm` | `d2_RunSeanceItemsDialog:33` |
+| 1 | Formula playback | ritual-done |  | Outcome roll | The game checks which of the 15 special objects the player already owns and rolls for the spirit's appearance. |  | `amt_GetPlayerInventoryInfo` `gm_RandomMod` `gv_CalcSeanceBonus` `gm_RandomFloat01` `d2_LoadForm` | `d2_RunSeanceItemsDialog:33` |
 | 2 | Outcome roll | automatic | `roll_fail` | Result shown | The spirit does not come. The player gets nothing. | `outcome = 2` | `io_Text` `d3snd_PlaySoundEffect` | `d2_RunSeanceItemsDialog:91` |
 | 3 | Outcome roll | automatic | `!no_item_possible` | Result shown | The spirit hands over one special object the player does not own yet, the first untaken entry from a random start index. gm_IncreaseEntityStat(local slot, 2). | `outcome = 0` | `cm_SendSellObjekt` `gm_IncreaseEntityStat` `io_Text` `d3snd_PlaySoundEffect` | `d2_RunSeanceItemsDialog:62` |
 | 4 | Outcome roll | automatic |  | Result shown | The spirit comes but cannot give an object, so it leaves money instead: (gm_RandomMod(0x400) + 1000) << 5. | `outcome = 1` | `cm_RequestMoveCredits` `io_Text` `d3snd_PlaySoundEffect` | `d2_RunSeanceItemsDialog:80` |
@@ -76,7 +76,7 @@ stateDiagram-v2
 | `roll_fail` | input | bool | 0 |  | gm_RandomFloat01() + gv_CalcSeanceBonus(building) - 0.2 < 1.0. The spirit does not come. |
 | `script_running` | input | bool | 1 |  | d2_RunSeance returned a script handle. |
 | `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. |
-| `no_item_possible` | input | bool | 0 |  | gm_CheckEntityObjectSlots fills the counts {total, blocked, free}, which the C names n, total and x. True when the player carries 6 objects (kind 9 not counted) and none of them is a seance object usable now (free == 0), or when all 15 seance objects count as blocked: owned but active or masked by entity+0x1ec, or not owned but masked. |
+| `no_item_possible` | input | bool | 0 |  | amt_GetPlayerInventoryInfo fills the counts {total, blocked, free}, which the C names n, total and x. True when the player carries 6 objects (kind 9 not counted) and none of them is a seance object usable now (free == 0), or when all 15 seance objects count as blocked: owned but active or masked by entity+0x1ec, or not owned but masked. |
 | `outcome` | output | int | -1 | 0 = object granted, text 0x40f2, 1 = money gift, text 0x40f3, 2 = spirit absent, text 0x40d3, -1 = pending | What the spirit did, shown to the player as text and voice. Held in local mode. |
 
 ## Sources

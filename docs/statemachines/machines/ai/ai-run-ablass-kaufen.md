@@ -53,7 +53,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `run` | ai_RunAblassKaufen() | ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
+| `run` | ai_RunAblassKaufen() | am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
 
 ## Variables
 
@@ -63,7 +63,7 @@ stateDiagram-v2
 | `church_ok` | input | bool | 1 |  | The church exists and has an owner slot. |
 | `o2_kind` | input | int | 18 | 0..32 | Kind of the second order: 0x12 pay money, 0x0f confess. |
 | `priest` | input | bool | 1 |  | An object of type 0xf2 is present in the church (query result). |
-| `ret` | output | int | 0 |  | Value returned to ai_RunSelectedMethod: the id of the method that was executed, or 0 when nothing was done. |
+| `ret` | output | int | 0 |  | Value returned to am_ExecMethod: the id of the method that was executed, or 0 when nothing was done. |
 
 ## Sources
 

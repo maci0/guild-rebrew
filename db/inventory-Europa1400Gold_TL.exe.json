@@ -33209,7 +33209,7 @@
   {
     "va": 4709968,
     "size": 654,
-    "name": "fcn.0047de50",
+    "name": "ai_CalcMeister",
     "extent_history": [
       {
         "old_size": 656,
@@ -33783,7 +33783,7 @@
   {
     "va": 4748400,
     "size": 1266,
-    "name": "fcn.00487470",
+    "name": "ai_MeisterUpgrades",
     "extent_history": [
       {
         "old_size": 1280,
@@ -33811,7 +33811,7 @@
   {
     "va": 4749680,
     "size": 649,
-    "name": "fcn.00487970",
+    "name": "ai_MeisterLagerBauen",
     "extent_history": [
       {
         "old_size": 649,
@@ -35342,12 +35342,12 @@
   {
     "va": 4793744,
     "size": 560,
-    "name": "fcn.00492590"
+    "name": "ain_WSSetupAIPlayer"
   },
   {
     "va": 4794304,
     "size": 394,
-    "name": "fcn.004927c0",
+    "name": "ain_InitWuerfelspiel",
     "extent_history": [
       {
         "old_size": 400,
@@ -35361,7 +35361,7 @@
   {
     "va": 4794704,
     "size": 63,
-    "name": "fcn.00492950",
+    "name": "ain_WSCommandPossible",
     "extent_history": [
       {
         "old_size": 64,
@@ -35375,7 +35375,7 @@
   {
     "va": 4794768,
     "size": 79,
-    "name": "fcn.00492990",
+    "name": "ain_WSUpdateCommandStatus",
     "extent_history": [
       {
         "old_size": 80,
@@ -35389,7 +35389,7 @@
   {
     "va": 4794848,
     "size": 890,
-    "name": "fcn.004929e0",
+    "name": "ain_WSEvalWurf",
     "extent_history": [
       {
         "old_size": 896,
@@ -35417,7 +35417,7 @@
   {
     "va": 4795744,
     "size": 232,
-    "name": "fcn.00492d60",
+    "name": "ain_WSExecCommand",
     "extent_history": [
       {
         "old_size": 240,
@@ -35445,12 +35445,12 @@
   {
     "va": 4795984,
     "size": 432,
-    "name": "fcn.00492e50"
+    "name": "ain_WS_AIEvalCommand"
   },
   {
     "va": 4796416,
     "size": 405,
-    "name": "fcn.00493000",
+    "name": "ain_WS_UpdateStatus",
     "extent_history": [
       {
         "old_size": 416,
@@ -35885,7 +35885,7 @@
   {
     "va": 4802592,
     "size": 1700,
-    "name": "fcn.00494820",
+    "name": "am_Open",
     "extent_history": [
       {
         "old_size": 1712,
@@ -36004,7 +36004,7 @@
   {
     "va": 4806288,
     "size": 497,
-    "name": "fcn.00495690",
+    "name": "am_ExecMethod",
     "extent_history": [
       {
         "old_size": 512,
@@ -38902,7 +38902,7 @@
   {
     "va": 4867088,
     "size": 309,
-    "name": "fcn.004a4410",
+    "name": "amt_EvalDesireStd",
     "extent_history": [
       {
         "old_size": 309,
@@ -38965,7 +38965,7 @@
   {
     "va": 4868256,
     "size": 63,
-    "name": "fcn.004a48a0",
+    "name": "amt_CalcBuildingRepairCost",
     "extent_history": [
       {
         "old_size": 64,
@@ -38979,7 +38979,7 @@
   {
     "va": 4868320,
     "size": 718,
-    "name": "fcn.004a48e0",
+    "name": "amt_FindBauplatz",
     "extent_history": [
       {
         "old_size": 720,
@@ -38993,7 +38993,7 @@
   {
     "va": 4869040,
     "size": 480,
-    "name": "fcn.004a4bb0"
+    "name": "amt_PssblGebaeudeBauen"
   },
   {
     "va": 4869520,
@@ -39054,7 +39054,7 @@
   {
     "va": 4870608,
     "size": 358,
-    "name": "fcn.004a51d0",
+    "name": "amt_GetPlayerInventoryInfo",
     "extent_history": [
       {
         "old_size": 358,
@@ -40207,7 +40207,7 @@
   {
     "va": 4891984,
     "size": 328,
-    "name": "fcn.004aa550",
+    "name": "aimp_ExecActivePrivs",
     "extent_history": [
       {
         "old_size": 336,
@@ -40408,7 +40408,7 @@
   {
     "va": 4895712,
     "size": 275,
-    "name": "fcn.004ab3e0",
+    "name": "aip_ExecDunkleEcke",
     "extent_history": [
       {
         "old_size": 288,

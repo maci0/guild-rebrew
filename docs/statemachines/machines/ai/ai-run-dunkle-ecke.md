@@ -39,7 +39,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Order stored, not executed |  | initial | The selector has stored the order records for this method in the entity record. Nothing has been sent to the game yet. |  |
 | Informant hired |  | normal | Evidence hunt 0x74 sent with actor, its own tavern and the dark corner object; the actor lost 1 action point. |  |
-| Evidence bought |  | normal | The visit flag was set and ai_RequestBuyGood bought the crime evidence: cm_RequestLinkEvidence gives it to the actor, who pays the tavern owner. |  |
+| Evidence bought |  | normal | The visit flag was set and aip_ExecDunkleEcke bought the crime evidence: cm_RequestLinkEvidence gives it to the actor, who pays the tavern owner. |  |
 | Rejected |  | normal | The order does not fit this routine or its target no longer exists. No action was sent and the turn is wasted; on a failed evidence purchase the visit flag was already set. |  |
 | Visit noted |  | normal | Only the visit flag was set. |  |
 
@@ -48,8 +48,8 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | any state | run | `o1_kind == 4 && o2_kind == 1` | Informant hired | The character sends an informant out from the dark corner of its own tavern. The action reports up to three crime records. | `ret = 0x32`<br>`msg = 0x74`<br>returns `0x32` | `ai_DispatchDunkleEcke` `cm_SendCopyEntityData` `gm_ModifyHealth` | `ai_RunDunkleEcke:3` |
-| 1 | any state | run | `o1_kind == 0x13 && o2_kind == 4 && goods_ok` | Evidence bought | The character buys the evidence of a crime that the dark corner offers. | `ret = 0x32`<br>`visited = 1`<br>`msg = 0`<br>returns `0x32` | `cm_RequestChangeBits` `ai_RequestBuyGood` | `ai_RunDunkleEcke:8` |
-| 2 | any state | run | `o1_kind == 0x13 && o2_kind == 4` | Rejected | The purchase failed, but the visit flag is already set. | `ret = 0`<br>`visited = 1`<br>`msg = 0`<br>returns `0` | `cm_RequestChangeBits` `ai_RequestBuyGood` | `ai_RunDunkleEcke:10` |
+| 1 | any state | run | `o1_kind == 0x13 && o2_kind == 4 && goods_ok` | Evidence bought | The character buys the evidence of a crime that the dark corner offers. | `ret = 0x32`<br>`visited = 1`<br>`msg = 0`<br>returns `0x32` | `cm_RequestChangeBits` `aip_ExecDunkleEcke` | `ai_RunDunkleEcke:8` |
+| 2 | any state | run | `o1_kind == 0x13 && o2_kind == 4` | Rejected | The purchase failed, but the visit flag is already set. | `ret = 0`<br>`visited = 1`<br>`msg = 0`<br>returns `0` | `cm_RequestChangeBits` `aip_ExecDunkleEcke` | `ai_RunDunkleEcke:10` |
 | 3 | any state | run | `o1_kind == 0` | Visit noted | There was nothing to do in the corner today; the character will not come back at once. | `ret = 0x32`<br>`visited = 1`<br>`msg = 0`<br>returns `0x32` | `cm_RequestChangeBits` | `ai_RunDunkleEcke:14` |
 | 4 | any state | run |  | Rejected | The orders match none of the three cases. | `ret = 0`<br>returns `0` |  | `ai_RunDunkleEcke:18` |
 
@@ -57,7 +57,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `run` | ai_RunDunkleEcke() | ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
+| `run` | ai_RunDunkleEcke() | am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
 
 ## Variables
 
@@ -65,10 +65,10 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `o1_kind` | input | int | 4 | 0..32 | Kind of the first order: 4 a building, 0x13 a goods offer, 0 nothing. |
 | `o2_kind` | input | int | 1 | 0..32 | Kind of the second order: 1 an owned object, 4 a building. |
-| `goods_ok` | input | bool | 1 |  | ai_RequestBuyGood succeeded. |
+| `goods_ok` | input | bool | 1 |  | aip_ExecDunkleEcke succeeded. |
 | `visited` | output | bool | 0 |  | Bit 0x2000000 of flags_1cc was set. |
 | `msg` | output | int | 0 |  | Kind byte (+4) of the action message sent with cm_SendCopyEntityData, 0 when none was sent. |
-| `ret` | output | int | 0 |  | Value returned to ai_RunSelectedMethod: the id of the method that was executed, or 0 when nothing was done. |
+| `ret` | output | int | 0 |  | Value returned to am_ExecMethod: the id of the method that was executed, or 0 when nothing was done. |
 
 ## Sources
 

@@ -755,7 +755,7 @@ char* am_GetMethodName(int index)
 /* ADDRESS: GOLDDETL 0x00492e10 */
 /* ADDRESS: GOLD 0x004a49a0 */
 /* ADDRESS: GOLDDE 0x004a49a0 */
-int ai_ComputeBaseActionScore(
+int amt_EvalDesireStd(
 	float* first_score,
 	float* second_score,
 	int method_index,
@@ -996,7 +996,7 @@ int ai_ComputeActionScore(
 /* ADDRESS: GOLDTL 0x004a48a0 */
 /* ADDRESS: GOLDDETL 0x004932a0 */
 /* ADDRESS: GOLDDE 0x004a4e30 */
-int gm_CalcBuildingRepairCost(int building, int kind)
+int amt_CalcBuildingRepairCost(int building, int kind)
 {
 	int n;
 
@@ -1020,7 +1020,7 @@ int gm_CalcBuildingRepairCost(int building, int kind)
 /* ADDRESS: GOLDTL 0x004a48e0 */
 /* ADDRESS: GOLDDETL 0x004932e0 */
 /* ADDRESS: GOLDDE 0x004a4e70 */
-char* ai_PickBuildingSite(char* u, int key)
+char* amt_FindBauplatz(char* u, int key)
 {
 	char* list[0x100];
 	char text[0x40];
@@ -1104,7 +1104,7 @@ char* ai_PickBuildingSite(char* u, int key)
 
 /* ADDRESS: GOLDDETL 0x004935b0 */
 /* ADDRESS: GOLDDE 0x004a5140 */
-int ai_PrepareBuildSite(char* action, char* e, char* mode, char* cmd, char* out, int want)
+int amt_PssblGebaeudeBauen(char* action, char* e, char* mode, char* cmd, char* out, int want)
 {
 	Query q;
 	int k;
@@ -1159,7 +1159,7 @@ int ai_PrepareBuildSite(char* action, char* e, char* mode, char* cmd, char* out,
 	if (want == 0) {
 		return 1;
 	}
-	r = (int) ai_PickBuildingSite(e, *(int*) (cmd + 4));
+	r = (int) amt_FindBauplatz(e, *(int*) (cmd + 4));
 	if (r == 0) {
 		return 0;
 	}
@@ -1341,7 +1341,7 @@ done:
 /* ADDRESS: GOLDTL 0x004a51d0 */
 /* ADDRESS: GOLDDETL 0x00493bd0 */
 /* ADDRESS: GOLDDE 0x004a5760 */
-void gm_CheckEntityObjectSlots(char* entity, int slotCount, Slot* slots, Counts* counts)
+void amt_GetPlayerInventoryInfo(char* entity, int slotCount, Slot* slots, Counts* counts)
 {
 	char* it;
 	Def* d;

@@ -1,4 +1,4 @@
-# AI move in the Wirtshaus dice game (ai_EvalBlackjackAction)
+# AI move in the Wirtshaus dice game (ain_WS_AIEvalCommand)
 
 Generated from [`data/ai/ai-blackjack-action.json`](../../data/ai/ai-blackjack-action.json). Do not edit.
 
@@ -14,7 +14,7 @@ Chooses the next stage for an NPC opponent (entity kind 0x0a) in the Wirtshaus (
 
 Reviewed: a second reader compared every transition with the code.
 
-![AI move in the Wirtshaus dice game (ai_EvalBlackjackAction)](../../svg/ai/ai-blackjack-action.svg)
+![AI move in the Wirtshaus dice game (ain_WS_AIEvalCommand)](../../svg/ai/ai-blackjack-action.svg)
 
 ```mermaid
 stateDiagram-v2
@@ -65,7 +65,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `eval` | ai_EvalBlackjackAction(state, player) | The game asks the NPC for its move. |
+| `eval` | ain_WS_AIEvalCommand(state, player) | The game asks the NPC for its move. |
 
 ## Variables
 
@@ -73,23 +73,23 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `is_npc` | input | bool | 1 |  | The player's kind byte is 0x0a. |
 | `seat` | input | int | 1 | 0..2 | Which seat the player holds: 1 first, 2 second, 0 not in this game. |
-| `mode` | input | int | 1 | 0 = 0 not started, 1 = 1 opened, 2 = 2 raised, 3 = 3 standing, 4 = 4 gave up | Current dice stage of the seat (+0x28 or +0x4c of the game state), the value gm_AdvanceDiceStage writes. |
+| `mode` | input | int | 1 | 0 = 0 not started, 1 = 1 opened, 2 = 2 raised, 3 = 3 standing, 4 = 4 gave up | Current dice stage of the seat (+0x28 or +0x4c of the game state), the value ain_WSUpdateCommandStatus writes. |
 | `total` | input | int | 12 | 0..30 | Sum of the player's dice. |
 | `lucky` | input | bool | 0 |  | After a roll: the random draw fell below the threshold. |
 | `mode3_stand` | input | bool | 1 |  | Standing: the float comparison chose answer 3. |
-| `ret` | output | int | 0 | 0 = 0 no decision, 1 = 1 open, 2 = 2 raise and roll, 3 = 3 stand, 4 = 4 give up | Stage the NPC asks for, passed on to gm_ExecuteDiceStage. |
+| `ret` | output | int | 0 | 0 = 0 no decision, 1 = 1 open, 2 = 2 raise and roll, 3 = 3 stand, 4 = 4 give up | Stage the NPC asks for, passed on to ain_WSExecCommand. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_EvalBlackjackAction` | C source | EXACT | GOLDTL `0x00492e50` | [`ai_entscheidungen.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c) |
+| `ain_WS_AIEvalCommand` | C source | EXACT | GOLDTL `0x00492e50` | [`ai_entscheidungen.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c) |
 
 ## Notes
 
 - GOLD 0x00493880, GOLDTL 0x00492e50, GOLDDETL 0x00481d00. Confirmed natively: kind test 0x0a, the two seat tests (+0x0c, +0x30), the field offsets per seat, the jump table at 0x00492ff0 (stage 0, stages 1 and 2 shared, stage 3) and the constants returned.
 - Float formulas checked in GOLDTL: stages 1 and 2 build ((1.0 - c * 0.2) * 0.25 + 1.0) * ((17 - total) * 0.16666667) from the constants at 0x6628a0 (1.0), 0x6629d0 (0.2), 0x6628bc (0.25) and 0x664304 (1/6) (0x00492f1f..0x00492f47), and the test ah,5 / jp at 0x00492f56 returns 3 when the random draw is at least that value, 2 when it is below. Stage 3 compares (sum + seat) * 0x664300 (1/17) with 1.0 (C0 test at 0x00492f83, 3 when not below) and then (sum + seat) / 17 - opposing dice * 0x6642fc (3.5) against 6 - c (test ah,0x41 / jp at 0x00492fc5, 4 when greater, else 3). Seat is 0 for the first and 1 for the second seat. All senses agree with the C body.
-- The reconstruction calls this blackjack, cards and strategy. It is the dice game: the callers GOLD.d2_ShowWirtshausDialog:266,380 pass the answer to gm_ExecuteDiceStage as the next stage, and the 'strategy mode' is the stage field of the seat. See dice-game-player-stage and dice-game-state.
-- The seat words at +0x14 and +0x38 (read masked to a byte) have no writer in the client. The game record is a local of d2_ShowWirtshausDialog, cleared from +4 to +0x57 at its start (GOLD.d2_ShowWirtshausDialog:23, rep stosd of 0x15 dwords at GOLDTL 0x005a146e). The dialog native code stores only to other fields of it, and none of gm_ExecuteDiceStage, gm_AdvanceDiceStage, ai_RollWirtshausDice (GOLDTL 0x004929e0, native checked), gm_UpdateDiceGameState or d2_ShowWirtshausDiceStep writes +0x14 or +0x38. So c is 0 in every game: the gamble factor is 1.25 and the stage 3 bound is 6. What the original authors meant the field to count is not visible.
+- The reconstruction calls this blackjack, cards and strategy. It is the dice game: the callers GOLD.d2_ShowWirtshausDialog:266,380 pass the answer to ain_WSExecCommand as the next stage, and the 'strategy mode' is the stage field of the seat. See dice-game-player-stage and dice-game-state.
+- The seat words at +0x14 and +0x38 (read masked to a byte) have no writer in the client. The game record is a local of d2_ShowWirtshausDialog, cleared from +4 to +0x57 at its start (GOLD.d2_ShowWirtshausDialog:23, rep stosd of 0x15 dwords at GOLDTL 0x005a146e). The dialog native code stores only to other fields of it, and none of ain_WSExecCommand, ain_WSUpdateCommandStatus, ain_WSEvalWurf (GOLDTL 0x004929e0, native checked), ain_WS_UpdateStatus or d2_ShowWirtshausDiceStep writes +0x14 or +0x38. So c is 0 in every game: the gamble factor is 1.25 and the stage 3 bound is 6. What the original authors meant the field to count is not visible.
 - A negative difference (total above 17) also reaches the gamble branch after a roll.
 - Stage 3 always answers 3 in play: the second comparison (0x00492fc1, 4 only when (sum + seat) / 17 - 3.5 * opposing dice > 6 - c) is reached only with (sum + seat) / 17 below 1, so with c = 0 its left side never exceeds 6.

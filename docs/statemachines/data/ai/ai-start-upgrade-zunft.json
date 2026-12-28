@@ -83,7 +83,7 @@
       "role": "input",
       "type": "int",
       "init": 1000,
-      "doc": "gm_CalcBuildingRepairCost(building, percent)."
+      "doc": "amt_CalcBuildingRepairCost(building, percent)."
     },
     {
       "name": "upgrade_found",
@@ -318,7 +318,7 @@
         "need = repair_cost"
       ],
       "calls": [
-        "gm_CalcBuildingRepairCost"
+        "amt_CalcBuildingRepairCost"
       ],
       "doc": "The guild fund cannot pay the repair, so the master considers donating the amount.",
       "src": "ai_StartUpgradeZunft:74"

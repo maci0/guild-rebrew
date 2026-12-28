@@ -183,7 +183,7 @@
     "reason": "Empty function; native 0x495950 is a single ret (status EXACT)."
   },
   {
-    "functions": ["am_InitMethods"],
+    "functions": ["am_Open"],
     "verdict": "part-of",
     "machine": "ai-method-selection",
     "reason": "Clears the 73-entry method table that the selection walks, then either registers all method groups from the INI and writes them to ai_data_2.dfn or, without a script buffer, reads names and effect weights back from that file."

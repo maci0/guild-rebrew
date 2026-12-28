@@ -1702,11 +1702,11 @@ int sv_CompareSpielerAps(void* p, int flag);
 float gm_CalcActionCompletionTime(int, int*);
 void gm_AddTime(void*, int, int, int);
 int gm_CountChildren(char* e, int* out_count);
-int gm_SetupDiceGame();
-int gm_IsDiceStageValid();
-int gm_ExecuteDiceStage();
-int ai_EvalBlackjackAction();
-int gm_UpdateDiceGameState();
+int ain_InitWuerfelspiel();
+int ain_WSCommandPossible();
+int ain_WSExecCommand();
+int ain_WS_AIEvalCommand();
+int ain_WS_UpdateStatus();
 int gm_AmountToUnits(int amount, unsigned char type);
 void d2_ShowWirtshausDiceStep(
 	unsigned char* a0,
@@ -10462,7 +10462,7 @@ void d2_ShowWirtshausDialog(void)
 				else if (d2_CurrentElementId == third_offer_item_id) {
 					offer_kind_dice_action_or_text_handle = 4;
 				}
-				gm_SetupDiceGame(
+				ain_InitWuerfelspiel(
 					local_player_entity,
 					&(*(unsigned int*) (frame + 0x00)),
 					offer_kind_dice_action_or_text_handle
@@ -10551,8 +10551,8 @@ void d2_ShowWirtshausDialog(void)
 					);
 				}
 				if (*(char*) ((unsigned int) (*&gm_LocalPlayerSlot) * 0x21c + (WIRT_ENTITY_BASE + 8))) {
-					gm_ExecuteDiceStage(&(*(unsigned int*) (frame + 0x00)), ((int*) (frame + 0x04))[2], 1);
-					gm_UpdateDiceGameState(&(*(unsigned int*) (frame + 0x00)));
+					ain_WSExecCommand(&(*(unsigned int*) (frame + 0x00)), ((int*) (frame + 0x04))[2], 1);
+					ain_WS_UpdateStatus(&(*(unsigned int*) (frame + 0x00)));
 					if (local_goes_first_or_action_complete) {
 						d2_ShowWirtshausDiceStep(
 							(unsigned char*) &(*(unsigned int*) (frame + 0x00)),
@@ -10599,8 +10599,8 @@ void d2_ShowWirtshausDialog(void)
 							);
 						}
 						if (*(char*) ((unsigned int) (*&gm_LocalPlayerSlot) * 0x21c + (WIRT_ENTITY_BASE + 8))) {
-							gm_ExecuteDiceStage(&(*(unsigned int*) (frame + 0x00)), ((int*) (frame + 0x30))[0], 1);
-							gm_UpdateDiceGameState(&(*(unsigned int*) (frame + 0x00)));
+							ain_WSExecCommand(&(*(unsigned int*) (frame + 0x00)), ((int*) (frame + 0x30))[0], 1);
+							ain_WS_UpdateStatus(&(*(unsigned int*) (frame + 0x00)));
 							if (local_goes_first_or_action_complete) {
 								d2_ShowWirtshausDiceStep(
 									(unsigned char*) &(*(unsigned int*) (frame + 0x00)),
@@ -10626,7 +10626,7 @@ void d2_ShowWirtshausDialog(void)
 							if (*(char*) ((unsigned int) (*&gm_LocalPlayerSlot) * 0x21c + (WIRT_ENTITY_BASE + 8))) {
 								if ((((int*) (frame + 0x04))[1] != 5) && (((int*) (frame + 0x04))[1] != 6)) {
 									if (!local_goes_first_or_action_complete) {
-										offer_kind_dice_action_or_text_handle = ai_EvalBlackjackAction(
+										offer_kind_dice_action_or_text_handle = ain_WS_AIEvalCommand(
 											&(*(unsigned int*) (frame + 0x00)),
 											*guest_dice_player
 										);
@@ -10641,12 +10641,12 @@ void d2_ShowWirtshausDialog(void)
 										);
 										if (*(char*) ((unsigned int) (*&gm_LocalPlayerSlot) * 0x21c +
 													  (WIRT_ENTITY_BASE + 8))) {
-											gm_ExecuteDiceStage(
+											ain_WSExecCommand(
 												&(*(unsigned int*) (frame + 0x00)),
 												*guest_dice_player,
 												offer_kind_dice_action_or_text_handle
 											);
-											gm_UpdateDiceGameState(&(*(unsigned int*) (frame + 0x00)));
+											ain_WS_UpdateStatus(&(*(unsigned int*) (frame + 0x00)));
 											d2_ShowWirtshausDiceStep(
 												(unsigned char*) &(*(unsigned int*) (frame + 0x00)),
 												(unsigned char*) guest_dice_player,
@@ -10678,7 +10678,7 @@ void d2_ShowWirtshausDialog(void)
 											dice_option_cursor = ((int*) (dice_frame));
 											remaining_dice_options = 3;
 											do {
-												if (gm_IsDiceStageValid(
+												if (ain_WSCommandPossible(
 														&(*(unsigned int*) (frame + 0x00)),
 														local_player_entity,
 														dice_option_cursor[1]
@@ -10719,14 +10719,14 @@ void d2_ShowWirtshausDialog(void)
 														0x96,
 														0
 													);
-													gm_ExecuteDiceStage(
+													ain_WSExecCommand(
 														&(*(unsigned int*) (frame + 0x00)),
 														local_player_entity,
 														(
 															(int*) (dice_frame)
 														)[wealth_offer_item_or_dice_option * 0x43 + 1]
 													);
-													gm_UpdateDiceGameState(&(*(unsigned int*) (frame + 0x00)));
+													ain_WS_UpdateStatus(&(*(unsigned int*) (frame + 0x00)));
 													d2_ShowWirtshausDiceStep(
 														(unsigned char*) &(*(unsigned int*) (frame + 0x00)),
 														(unsigned char*) ((int*) decline_offer_item_id),
@@ -10740,7 +10740,7 @@ void d2_ShowWirtshausDialog(void)
 													);
 													if ((((int*) (frame + 0x04))[1] != 5) &&
 														(((int*) (frame + 0x04))[1] != 6)) {
-														offer_kind_dice_action_or_text_handle = ai_EvalBlackjackAction(
+														offer_kind_dice_action_or_text_handle = ain_WS_AIEvalCommand(
 															&(*(unsigned int*) (frame + 0x00)),
 															*guest_dice_player
 														);
@@ -10753,12 +10753,12 @@ void d2_ShowWirtshausDialog(void)
 															0x96,
 															0
 														);
-														gm_ExecuteDiceStage(
+														ain_WSExecCommand(
 															&(*(unsigned int*) (frame + 0x00)),
 															*guest_dice_player,
 															offer_kind_dice_action_or_text_handle
 														);
-														gm_UpdateDiceGameState(&(*(unsigned int*) (frame + 0x00)));
+														ain_WS_UpdateStatus(&(*(unsigned int*) (frame + 0x00)));
 														d2_ShowWirtshausDiceStep(
 															(unsigned char*) &(*(unsigned int*) (frame + 0x00)),
 															(unsigned char*) guest_dice_player,
@@ -10922,7 +10922,7 @@ void d2_ShowWirtshausDialog(void)
 			else if (d2_CurrentElementId == third_offer_item_id) {
 				offer_kind_dice_action_or_text_handle = 4;
 			}
-			gm_SetupDiceGame(local_player_entity, &deal, offer_kind_dice_action_or_text_handle);
+			ain_InitWuerfelspiel(local_player_entity, &deal, offer_kind_dice_action_or_text_handle);
 			d2_DialogCloseRequested = 1;
 		}
 	} while (main_RunFrameLoop(((int) d2_ShowWirtshausDialog), 0x777c7));
@@ -11003,8 +11003,8 @@ void d2_ShowWirtshausDialog(void)
 						(((char*) spiel_ActorSlots.gm_EntitySlotTable) + 8)))) {
 			goto destroy_tavern_dialog;
 		}
-		gm_ExecuteDiceStage(&deal, deal.seller.entity, 1);
-		gm_UpdateDiceGameState(&deal);
+		ain_WSExecCommand(&deal, deal.seller.entity, 1);
+		ain_WS_UpdateStatus(&deal);
 		if (local_goes_first_or_action_complete) {
 			d2_ShowWirtshausDiceStep(
 				(unsigned char*) &deal,
@@ -11057,8 +11057,8 @@ void d2_ShowWirtshausDialog(void)
 						(((char*) spiel_ActorSlots.gm_EntitySlotTable) + 8)))) {
 			goto destroy_tavern_dialog;
 		}
-		gm_ExecuteDiceStage(&deal, deal.buyer.entity, 1);
-		gm_UpdateDiceGameState(&deal);
+		ain_WSExecCommand(&deal, deal.buyer.entity, 1);
+		ain_WS_UpdateStatus(&deal);
 		if (local_goes_first_or_action_complete) {
 			d2_ShowWirtshausDiceStep(
 				(unsigned char*) &deal,
@@ -11087,7 +11087,7 @@ void d2_ShowWirtshausDialog(void)
 		}
 		if ((deal.state != 5) && (deal.state != 6)) {
 			if (!local_goes_first_or_action_complete) {
-				offer_kind_dice_action_or_text_handle = ai_EvalBlackjackAction(&deal, guest_dice_player->entity);
+				offer_kind_dice_action_or_text_handle = ain_WS_AIEvalCommand(&deal, guest_dice_player->entity);
 				d2_ShowWirtshausDiceStep(
 					(unsigned char*) &deal,
 					(unsigned char*) guest_dice_player,
@@ -11101,8 +11101,8 @@ void d2_ShowWirtshausDialog(void)
 								(((char*) spiel_ActorSlots.gm_EntitySlotTable) + 8)))) {
 					goto destroy_tavern_dialog;
 				}
-				gm_ExecuteDiceStage(&deal, guest_dice_player->entity, offer_kind_dice_action_or_text_handle);
-				gm_UpdateDiceGameState(&deal);
+				ain_WSExecCommand(&deal, guest_dice_player->entity, offer_kind_dice_action_or_text_handle);
+				ain_WS_UpdateStatus(&deal);
 				d2_ShowWirtshausDiceStep(
 					(unsigned char*) &deal,
 					(unsigned char*) guest_dice_player,
@@ -11131,7 +11131,7 @@ void d2_ShowWirtshausDialog(void)
 					dice_option_cursor = dice_options;
 					remaining_dice_options = 3;
 					do {
-						if (gm_IsDiceStageValid(&deal, local_player_entity, dice_option_cursor->action)) {
+						if (ain_WSCommandPossible(&deal, local_player_entity, dice_option_cursor->action)) {
 							offer_kind_dice_action_or_text_handle = io_Text(dice_option_cursor->text);
 							dice_option_cursor->item_id =
 								d2_GetWindowListItem(windowId, 4, offer_kind_dice_action_or_text_handle);
@@ -11162,12 +11162,12 @@ void d2_ShowWirtshausDialog(void)
 								0x96,
 								0
 							);
-							gm_ExecuteDiceStage(
+							ain_WSExecCommand(
 								&deal,
 								local_player_entity,
 								dice_options[wealth_offer_item_or_dice_option].action
 							);
-							gm_UpdateDiceGameState(&deal);
+							ain_WS_UpdateStatus(&deal);
 							d2_ShowWirtshausDiceStep(
 								(unsigned char*) &deal,
 								(unsigned char*) local_dice_player,
@@ -11179,7 +11179,7 @@ void d2_ShowWirtshausDialog(void)
 							);
 							if ((deal.state != 5) && (deal.state != 6)) {
 								offer_kind_dice_action_or_text_handle =
-									ai_EvalBlackjackAction(&deal, guest_dice_player->entity);
+									ain_WS_AIEvalCommand(&deal, guest_dice_player->entity);
 								d2_ShowWirtshausDiceStep(
 									(unsigned char*) &deal,
 									(unsigned char*) guest_dice_player,
@@ -11189,12 +11189,12 @@ void d2_ShowWirtshausDialog(void)
 									0x96,
 									0
 								);
-								gm_ExecuteDiceStage(
+								ain_WSExecCommand(
 									&deal,
 									guest_dice_player->entity,
 									offer_kind_dice_action_or_text_handle
 								);
-								gm_UpdateDiceGameState(&deal);
+								ain_WS_UpdateStatus(&deal);
 								d2_ShowWirtshausDiceStep(
 									(unsigned char*) &deal,
 									(unsigned char*) guest_dice_player,

@@ -927,7 +927,7 @@
     "reason": "Plans purchases for requests without flags 0x20 and 0x200 whose stock is below a quarter of capacity and whose season price is under 80 percent of base, choosing the market when the town holds 5 or more spare."
   },
   {
-    "functions": ["ai_PrepareBuildSite"],
+    "functions": ["amt_PssblGebaeudeBauen"],
     "verdict": "part-of",
     "machine": "ai-start-betrieb-bauen",
     "reason": "Supplies site_ok: checks the build privilege or gm_CanBuildBuildingType for the requested building type and, when asked, picks a site and fills a build request (type 0xc)."
@@ -999,7 +999,7 @@
     "reason": "For a Meister with bit 1 of +0x1b4, sends a kind 0x10 repair message due in 10 minutes for each building object whose condition +0x12 is below a random 40..71."
   },
   {
-    "functions": ["ai_RequestBuyGood"],
+    "functions": ["aip_ExecDunkleEcke"],
     "verdict": "part-of",
     "machine": "ai-run-dunkle-ecke",
     "reason": "Buys a crime evidence piece offered in room 0x120 object 0x12c of the target building: sends trade code 'buy ', links the evidence to the actor and pays the owner."

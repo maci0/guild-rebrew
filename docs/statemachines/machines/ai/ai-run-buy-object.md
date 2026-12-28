@@ -53,7 +53,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `run` | ai_RunBuyObject() | ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
+| `run` | ai_RunBuyObject() | am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
 
 ## Variables
 
@@ -64,7 +64,7 @@ stateDiagram-v2
 | `o1_kind` | input | int | 2 | 0..32 | Kind of the first order: must be 2, goods type and amount. |
 | `requester` | input | int | 0 | 0..72 | Field d of the first order: 0x39 when the guild upgrade asked for it. |
 | `home_ok` | input | bool | 1 |  | The paying home object resolves. |
-| `ret` | output | int | 0 |  | Value returned to ai_RunSelectedMethod: the id of the method that was executed, or 0 when nothing was done. |
+| `ret` | output | int | 0 |  | Value returned to am_ExecMethod: the id of the method that was executed, or 0 when nothing was done. |
 
 ## Sources
 

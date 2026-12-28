@@ -33,10 +33,10 @@
     "machine": "production-share-adjust"
   },
   {
-    "functions": ["gm_AdvanceDiceStage"],
+    "functions": ["ain_WSUpdateCommandStatus"],
     "verdict": "part-of",
     "machine": "dice-game-player-stage",
-    "reason": "Writes the stage slot that gm_ExecuteDiceStage validated."
+    "reason": "Writes the stage slot that ain_WSExecCommand validated."
   },
   {
     "functions": ["gm_AdvanceGameClock"],
@@ -162,7 +162,7 @@
     "reason": "Classifies the cards of the 6x4 grid gm_CardGameSlots whose field equals the value argument (pairs, rows and columns of five) into a hand class 0 to 8 and returns the group positions. Read only."
   },
   {
-    "functions": ["gm_ExecuteDiceStage"],
+    "functions": ["ain_WSExecCommand"],
     "verdict": "machine",
     "machine": "dice-game-player-stage"
   },
@@ -572,10 +572,10 @@
     "reason": "Not in the candidate list; consumer of the stored solution. Only its entry test was read (native)."
   },
   {
-    "functions": ["gm_IsDiceStageValid"],
+    "functions": ["ain_WSCommandPossible"],
     "verdict": "part-of",
     "machine": "dice-game-player-stage",
-    "reason": "Not in the candidate list; edge table test used by gm_ExecuteDiceStage."
+    "reason": "Not in the candidate list; edge table test used by ain_WSExecCommand."
   },
   {
     "functions": ["d3_AnimateBuildStage"],

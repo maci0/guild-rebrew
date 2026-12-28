@@ -86,7 +86,7 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Return value of ai_RunUseParfuem. Nonzero makes ai_RunSelectedMethod apply the desire effects."
+      "doc": "Return value of ai_RunUseParfuem. Nonzero makes am_ExecMethod apply the desire effects."
     }
   ],
   "events": [
@@ -98,7 +98,7 @@
     {
       "id": "run",
       "label": "ai_RunUseParfuem()",
-      "doc": "ai_RunSelectedMethod calls the run callback with the entity and the two stored 0x18 byte argument records (entity+0x134, entity+0x14c)."
+      "doc": "am_ExecMethod calls the run callback with the entity and the two stored 0x18 byte argument records (entity+0x134, entity+0x14c)."
     }
   ],
   "initial": "idle",
@@ -140,7 +140,7 @@
     {
       "id": "run-ok",
       "label": "Executed",
-      "doc": "The run callback reported success, so ai_RunSelectedMethod applies the desire effects of the method."
+      "doc": "The run callback reported success, so am_ExecMethod applies the desire effects of the method."
     },
     {
       "id": "run-failed",

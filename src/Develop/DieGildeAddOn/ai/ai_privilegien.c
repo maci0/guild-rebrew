@@ -1279,7 +1279,7 @@ unsigned int ai_SelectPrivTarget(int unused0, int entity, int unused2, char* req
 /* ADDRESS: GOLDTL 0x004aa550 */
 /* ADDRESS: GOLDDETL 0x00498890 */
 /* ADDRESS: GOLDDE 0x004aa430 */
-int ai_DispatchPrivilege(unsigned short* actor, char* request, char* context)
+int aimp_ExecActivePrivs(unsigned short* actor, char* request, char* context)
 {
 	char privilege_label[0x40];
 	char privilege_query[0x220];
@@ -1873,7 +1873,7 @@ int ai_FindDunkleEckeStraftat(unsigned short* subject, AM_METHOD_RESULT* firstMe
 /* ADDRESS: GOLDTL 0x004ab3e0 */
 /* ADDRESS: GOLDDETL 0x00499720 */
 /* ADDRESS: GOLDDE 0x004ab2c0 */
-int ai_RequestBuyGood(char* actor, char* good, char* target)
+int aip_ExecDunkleEcke(char* actor, char* good, char* target)
 {
 	struct BUY_GOOD_MSG msg;
 	BUILDING_RECORD* found;

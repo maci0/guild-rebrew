@@ -39,7 +39,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | game-tick |  | No trade sent this tick | Reset before the loop that calls ai_EvaluateMeister for every used entity slot. Both run only while ai_TickEnabled is nonzero; otherwise the count keeps its value. | `dispatched = 0`<br>`sent = 0`<br>`skip = 0` |  | `cm_ExAdvanceGameTick:25` |
+| 0 | any state | game-tick |  | No trade sent this tick | Reset before the loop that calls ai_CalcMeister for every used entity slot. Both run only while ai_TickEnabled is nonzero; otherwise the count keeps its value. | `dispatched = 0`<br>`sent = 0`<br>`skip = 0` |  | `cm_ExAdvanceGameTick:25` |
 | 1 | No trade sent this tick | trade-ready | `abort_flag` | No trade sent this tick | A trip was ready, but the abort flag stops it; the count stays at zero. | `skip = player_count * dispatched + open_actions > max(5, min(16, population * 6 / 1000))`<br>`sent = 0` |  | `0x0048b1a5` |
 | 2 | Trades sent this tick | trade-ready | `abort_flag` | Trades sent this tick | A further trip was ready, but the abort flag stops it. | `skip = player_count * dispatched + open_actions > max(5, min(16, population * 6 / 1000))`<br>`sent = 0` |  | `0x0048b1a5` |
 | 3 | any state | trade-ready |  | Trades sent this tick | A trade trip is sent and counted. It is marked as skipped when the town's limit of trips is exceeded. | `skip = player_count * dispatched + open_actions > max(5, min(16, population * 6 / 1000))`<br>`sent = 1`<br>`dispatched++` | `he_CountActiveTradeActions` `ai_GetMaxActiveTradeActions` `cm_SendCopyEntityData` | `0x0048b1ba` |

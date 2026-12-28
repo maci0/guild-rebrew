@@ -125591,11 +125591,11 @@ measured_at = "2026-12-26T17:04:28+00:00"
 ["GOLD.0x0047e980"]
 size = 654
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:12:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:31:18+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
-name = "ai_EvaluateMeister"
-symbol = "_ai_EvaluateMeister"
+name = "ai_CalcMeister"
+symbol = "_ai_CalcMeister"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister_core.c"
@@ -128213,11 +128213,11 @@ measured_at = "2026-12-27T14:28:15+00:00"
 ["GOLD.0x00487fa0"]
 size = 1266
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:14:33+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:31:18+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
-name = "ai_UpgradeMasterBuilding"
-symbol = "_ai_UpgradeMasterBuilding"
+name = "ai_MeisterUpgrades"
+symbol = "_ai_MeisterUpgrades"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
@@ -128325,11 +128325,11 @@ updated_by = "verify"
 ["GOLD.0x004884a0"]
 size = 649
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:14:33+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:31:18+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
-name = "gm_TryAutoUpgradeBuildingSlots"
-symbol = "_gm_TryAutoUpgradeBuildingSlots"
+name = "ai_MeisterLagerBauen"
+symbol = "_ai_MeisterLagerBauen"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
@@ -134734,11 +134734,11 @@ measured_at = "2026-12-26T17:04:28+00:00"
 ["GOLD.0x00492fc0"]
 size = 560
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:31:18+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c"
-name = "gm_PickWirtshausGuest"
-symbol = "_gm_PickWirtshausGuest"
+name = "ain_WSSetupAIPlayer"
+symbol = "_ain_WSSetupAIPlayer"
 kind = "FUNCTION"
 similarity = 94.704049
 moved_from = "src/Develop/DieGildeAddOn/game/gm_PickWirtshausGuest.c"
@@ -134847,10 +134847,10 @@ updated_by = "test"
 size = 394
 status = "RELOC"
 updated_by = "rename"
-updated_at = "2026-12-26T04:46:59+00:00"
+updated_at = "2026-12-28T14:31:18+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c"
-name = "gm_SetupDiceGame"
-symbol = "_gm_SetupDiceGame"
+name = "ain_InitWuerfelspiel"
+symbol = "_ain_InitWuerfelspiel"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ResolveWirtshausOffer.c"
@@ -134945,12 +134945,12 @@ kind = "FUNCTION"
 ["GOLD.0x00493380"]
 size = 63
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:31:18+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c"
-symbol = "_gm_IsDiceStageValid"
+symbol = "_ain_WSCommandPossible"
 kind = "FUNCTION"
-name = "gm_IsDiceStageValid"
+name = "ain_WSCommandPossible"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_IsDiceStageValid.c"
 
@@ -134991,12 +134991,12 @@ updated_by = "test"
 ["GOLD.0x004933c0"]
 size = 79
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:31:18+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c"
-symbol = "_gm_AdvanceDiceStage"
+symbol = "_ain_WSUpdateCommandStatus"
 kind = "FUNCTION"
-name = "gm_AdvanceDiceStage"
+name = "ain_WSUpdateCommandStatus"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_AdvanceDiceStage.c"
 
@@ -135037,11 +135037,11 @@ updated_by = "test"
 ["GOLD.0x00493410"]
 size = 890
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:31:18+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c"
-name = "ai_RollWirtshausDice"
-symbol = "_ai_RollWirtshausDice"
+name = "ain_WSEvalWurf"
+symbol = "_ain_WSEvalWurf"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_RollWirtshausDice.c"
@@ -135143,11 +135143,11 @@ updated_by = "test"
 ["GOLD.0x00493790"]
 size = 232
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:31:18+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c"
-name = "gm_ExecuteDiceStage"
-symbol = "_gm_ExecuteDiceStage"
+name = "ain_WSExecCommand"
+symbol = "_ain_WSExecCommand"
 kind = "FUNCTION"
 similarity = 92.631578
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ExecuteDiceStage.c"
@@ -135249,11 +135249,11 @@ updated_by = "test"
 ["GOLD.0x00493880"]
 size = 432
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:31:18+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c"
-name = "ai_EvalBlackjackAction"
-symbol = "_ai_EvalBlackjackAction"
+name = "ain_WS_AIEvalCommand"
+symbol = "_ain_WS_AIEvalCommand"
 kind = "FUNCTION"
 similarity = 94.630872
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvalBlackjackAction.c"
@@ -135361,11 +135361,11 @@ updated_by = "test"
 ["GOLD.0x00493a30"]
 size = 405
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:31:18+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c"
-symbol = "_gm_UpdateDiceGameState"
-name = "gm_UpdateDiceGameState"
+symbol = "_ain_WS_UpdateStatus"
+name = "ain_WS_UpdateStatus"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_UpdateDiceGameState.c"
@@ -136965,11 +136965,11 @@ measured_at = "2026-12-27T14:12:24+00:00"
 ["GOLD.0x00494e60"]
 size = 1700
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T23:31:32+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:31:18+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
-name = "am_InitMethods"
-symbol = "_am_InitMethods"
+name = "am_Open"
+symbol = "_am_Open"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/am_InitMethods.c"
@@ -137580,11 +137580,11 @@ kind = "FUNCTION"
 ["GOLD.0x00495cd0"]
 size = 497
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T23:31:32+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:31:18+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
-name = "ai_RunSelectedMethod"
-symbol = "_ai_RunSelectedMethod"
+name = "am_ExecMethod"
+symbol = "_am_ExecMethod"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_RunSelectedMethod.c"
@@ -148920,11 +148920,11 @@ updated_by = "verify"
 ["GOLD.0x004a49a0"]
 size = 309
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:31:18+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_objekte.c"
-name = "ai_ComputeBaseActionScore"
-symbol = "_ai_ComputeBaseActionScore"
+name = "amt_EvalDesireStd"
+symbol = "_amt_EvalDesireStd"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_ComputeBaseActionScore.c"
@@ -149224,11 +149224,11 @@ updated_by = "test"
 ["GOLD.0x004a4e30"]
 size = 63
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:31:18+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_objekte.c"
-name = "gm_CalcBuildingRepairCost"
-symbol = "_gm_CalcBuildingRepairCost"
+name = "amt_CalcBuildingRepairCost"
+symbol = "_amt_CalcBuildingRepairCost"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_CalcBuildingRepairCost.c"
@@ -149336,10 +149336,10 @@ kind = "FUNCTION"
 size = 718
 status = "RELOC"
 updated_by = "rename"
-updated_at = "2026-12-26T04:47:12+00:00"
+updated_at = "2026-12-28T14:31:18+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_objekte.c"
-name = "ai_PickBuildingSite"
-symbol = "_ai_PickBuildingSite"
+name = "amt_FindBauplatz"
+symbol = "_amt_FindBauplatz"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_PickRandomOrNearestBuilding.c"
@@ -149435,12 +149435,12 @@ kind = "FUNCTION"
 ["GOLD.0x004a5140"]
 size = 480
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:31:18+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_objekte.c"
-symbol = "_ai_PrepareBuildSite"
+symbol = "_amt_PssblGebaeudeBauen"
 kind = "FUNCTION"
-name = "ai_PrepareBuildSite"
+name = "amt_PssblGebaeudeBauen"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_PrepareBuildSite.c"
 
@@ -149687,11 +149687,11 @@ updated_by = "test"
 ["GOLD.0x004a5760"]
 size = 358
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:31:18+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_objekte.c"
-name = "gm_CheckEntityObjectSlots"
-symbol = "_gm_CheckEntityObjectSlots"
+name = "amt_GetPlayerInventoryInfo"
+symbol = "_amt_GetPlayerInventoryInfo"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_CheckEntityObjectSlots.c"
@@ -154875,11 +154875,11 @@ updated_by = "test"
 ["GOLD.0x004aa430"]
 size = 328
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:31:18+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_privilegien.c"
-name = "ai_DispatchPrivilege"
-symbol = "_ai_DispatchPrivilege"
+name = "aimp_ExecActivePrivs"
+symbol = "_aimp_ExecActivePrivs"
 kind = "FUNCTION"
 similarity = 84.403669
 moved_from = "src/Develop/DieGildeAddOn/game/ai_DispatchPrivilege.c"
@@ -156088,11 +156088,11 @@ kind = "FUNCTION"
 ["GOLD.0x004ab2c0"]
 size = 275
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:31:18+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_privilegien.c"
-name = "ai_RequestBuyGood"
-symbol = "_ai_RequestBuyGood"
+name = "aip_ExecDunkleEcke"
+symbol = "_aip_ExecDunkleEcke"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_RequestBuyGood.c"
@@ -425183,12 +425183,12 @@ measured_at = "2026-12-26T17:05:12+00:00"
 ["GOLDDE.0x0047e990"]
 size = 654
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:12:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:31:18+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
-name = "ai_EvaluateMeister"
+name = "ai_CalcMeister"
 kind = "FUNCTION"
-symbol = "_ai_EvaluateMeister"
+symbol = "_ai_CalcMeister"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister_core.c"
 
@@ -426118,12 +426118,12 @@ measured_at = "2026-12-27T14:28:47+00:00"
 ["GOLDDE.0x00487fb0"]
 size = 1266
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:14:33+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:31:18+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
-name = "ai_UpgradeMasterBuilding"
+name = "ai_MeisterUpgrades"
 kind = "FUNCTION"
-symbol = "_ai_UpgradeMasterBuilding"
+symbol = "_ai_MeisterUpgrades"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 
@@ -426152,12 +426152,12 @@ measured_at = "2026-12-27T14:28:47+00:00"
 ["GOLDDE.0x004884b0"]
 size = 649
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:14:33+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:31:18+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
-name = "gm_TryAutoUpgradeBuildingSlots"
+name = "ai_MeisterLagerBauen"
 kind = "FUNCTION"
-symbol = "_gm_TryAutoUpgradeBuildingSlots"
+symbol = "_ai_MeisterLagerBauen"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 
@@ -428895,12 +428895,12 @@ measured_at = "2026-12-26T17:05:12+00:00"
 ["GOLDDE.0x00492fd0"]
 size = 560
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:31:18+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c"
-name = "gm_PickWirtshausGuest"
+name = "ain_WSSetupAIPlayer"
 kind = "FUNCTION"
-symbol = "_gm_PickWirtshausGuest"
+symbol = "_ain_WSSetupAIPlayer"
 similarity = 94.409937
 moved_from = "src/Develop/DieGildeAddOn/game/gm_PickWirtshausGuest.c"
 
@@ -428930,11 +428930,11 @@ measured_at = "2026-12-27T14:14:25+00:00"
 size = 394
 status = "RELOC"
 updated_by = "rename"
-updated_at = "2026-12-26T04:46:59+00:00"
+updated_at = "2026-12-28T14:31:18+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c"
-name = "gm_SetupDiceGame"
+name = "ain_InitWuerfelspiel"
 kind = "FUNCTION"
-symbol = "_gm_SetupDiceGame"
+symbol = "_ain_InitWuerfelspiel"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ResolveWirtshausOffer.c"
 
@@ -428963,12 +428963,12 @@ measured_at = "2026-12-27T14:14:25+00:00"
 ["GOLDDE.0x00493390"]
 size = 63
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:31:18+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c"
-name = "gm_IsDiceStageValid"
+name = "ain_WSCommandPossible"
 kind = "FUNCTION"
-symbol = "_gm_IsDiceStageValid"
+symbol = "_ain_WSCommandPossible"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_IsDiceStageValid.c"
 
@@ -428997,12 +428997,12 @@ measured_at = "2026-12-27T14:14:25+00:00"
 ["GOLDDE.0x004933d0"]
 size = 79
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:31:18+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c"
-name = "gm_AdvanceDiceStage"
+name = "ain_WSUpdateCommandStatus"
 kind = "FUNCTION"
-symbol = "_gm_AdvanceDiceStage"
+symbol = "_ain_WSUpdateCommandStatus"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_AdvanceDiceStage.c"
 
@@ -429031,12 +429031,12 @@ measured_at = "2026-12-27T14:14:25+00:00"
 ["GOLDDE.0x00493420"]
 size = 890
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:31:18+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c"
-name = "ai_RollWirtshausDice"
+name = "ain_WSEvalWurf"
 kind = "FUNCTION"
-symbol = "_ai_RollWirtshausDice"
+symbol = "_ain_WSEvalWurf"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_RollWirtshausDice.c"
 
@@ -429065,12 +429065,12 @@ measured_at = "2026-12-27T14:14:25+00:00"
 ["GOLDDE.0x004937a0"]
 size = 232
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:31:18+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c"
-name = "gm_ExecuteDiceStage"
+name = "ain_WSExecCommand"
 kind = "FUNCTION"
-symbol = "_gm_ExecuteDiceStage"
+symbol = "_ain_WSExecCommand"
 similarity = 92.631578
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ExecuteDiceStage.c"
 
@@ -429099,12 +429099,12 @@ measured_at = "2026-12-27T14:14:25+00:00"
 ["GOLDDE.0x00493890"]
 size = 432
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:31:18+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c"
-name = "ai_EvalBlackjackAction"
+name = "ain_WS_AIEvalCommand"
 kind = "FUNCTION"
-symbol = "_ai_EvalBlackjackAction"
+symbol = "_ain_WS_AIEvalCommand"
 similarity = 94.630872
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvalBlackjackAction.c"
 
@@ -429133,12 +429133,12 @@ measured_at = "2026-12-27T14:14:25+00:00"
 ["GOLDDE.0x00493a40"]
 size = 405
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:31:18+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c"
-name = "gm_UpdateDiceGameState"
+name = "ain_WS_UpdateStatus"
 kind = "FUNCTION"
-symbol = "_gm_UpdateDiceGameState"
+symbol = "_ain_WS_UpdateStatus"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_UpdateDiceGameState.c"
 
@@ -429813,12 +429813,12 @@ measured_at = "2026-12-27T14:14:25+00:00"
 ["GOLDDE.0x00494e70"]
 size = 1700
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T23:31:36+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:31:18+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
-name = "am_InitMethods"
+name = "am_Open"
 kind = "FUNCTION"
-symbol = "_am_InitMethods"
+symbol = "_am_Open"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/am_InitMethods.c"
 
@@ -430051,12 +430051,12 @@ measured_at = "2026-12-26T17:05:12+00:00"
 ["GOLDDE.0x00495ce0"]
 size = 497
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T23:31:36+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:31:18+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
-name = "ai_RunSelectedMethod"
+name = "am_ExecMethod"
 kind = "FUNCTION"
-symbol = "_ai_RunSelectedMethod"
+symbol = "_am_ExecMethod"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_RunSelectedMethod.c"
 
@@ -434759,12 +434759,12 @@ measured_at = "2026-12-26T17:05:12+00:00"
 ["GOLDDE.0x004a49a0"]
 size = 309
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:31:18+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_objekte.c"
-name = "ai_ComputeBaseActionScore"
+name = "amt_EvalDesireStd"
 kind = "FUNCTION"
-symbol = "_ai_ComputeBaseActionScore"
+symbol = "_amt_EvalDesireStd"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_ComputeBaseActionScore.c"
 
@@ -434861,12 +434861,12 @@ measured_at = "2026-12-26T17:05:12+00:00"
 ["GOLDDE.0x004a4e30"]
 size = 63
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:31:18+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_objekte.c"
-name = "gm_CalcBuildingRepairCost"
+name = "amt_CalcBuildingRepairCost"
 kind = "FUNCTION"
-symbol = "_gm_CalcBuildingRepairCost"
+symbol = "_amt_CalcBuildingRepairCost"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_CalcBuildingRepairCost.c"
 
@@ -434896,11 +434896,11 @@ measured_at = "2026-12-26T17:05:12+00:00"
 size = 718
 status = "RELOC"
 updated_by = "rename"
-updated_at = "2026-12-26T04:47:12+00:00"
+updated_at = "2026-12-28T14:31:18+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_objekte.c"
-name = "ai_PickBuildingSite"
+name = "amt_FindBauplatz"
 kind = "FUNCTION"
-symbol = "_ai_PickBuildingSite"
+symbol = "_amt_FindBauplatz"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_PickRandomOrNearestBuilding.c"
 
@@ -434929,12 +434929,12 @@ measured_at = "2026-12-26T17:05:12+00:00"
 ["GOLDDE.0x004a5140"]
 size = 480
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:31:18+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_objekte.c"
-name = "ai_PrepareBuildSite"
+name = "amt_PssblGebaeudeBauen"
 kind = "FUNCTION"
-symbol = "_ai_PrepareBuildSite"
+symbol = "_amt_PssblGebaeudeBauen"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_PrepareBuildSite.c"
 
@@ -435037,12 +435037,12 @@ measured_at = "2026-12-26T17:05:12+00:00"
 ["GOLDDE.0x004a5760"]
 size = 358
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:31:18+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_objekte.c"
-name = "gm_CheckEntityObjectSlots"
+name = "amt_GetPlayerInventoryInfo"
 kind = "FUNCTION"
-symbol = "_gm_CheckEntityObjectSlots"
+symbol = "_amt_GetPlayerInventoryInfo"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_CheckEntityObjectSlots.c"
 
@@ -437090,12 +437090,12 @@ updated_by = "test"
 ["GOLDDE.0x004aa430"]
 size = 328
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:31:18+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_privilegien.c"
-name = "ai_DispatchPrivilege"
+name = "aimp_ExecActivePrivs"
 kind = "FUNCTION"
-symbol = "_ai_DispatchPrivilege"
+symbol = "_aimp_ExecActivePrivs"
 similarity = 84.403669
 moved_from = "src/Develop/DieGildeAddOn/game/ai_DispatchPrivilege.c"
 
@@ -437498,12 +437498,12 @@ measured_at = "2026-12-27T14:14:26+00:00"
 ["GOLDDE.0x004ab2c0"]
 size = 275
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:31:18+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_privilegien.c"
-name = "ai_RequestBuyGood"
+name = "aip_ExecDunkleEcke"
 kind = "FUNCTION"
-symbol = "_ai_RequestBuyGood"
+symbol = "_aip_ExecDunkleEcke"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_RequestBuyGood.c"
 
@@ -590793,12 +590793,12 @@ measured_at = "2026-12-26T17:05:51+00:00"
 ["GOLDDETL.0x0046ce00"]
 size = 654
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:12:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:31:18+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
-name = "ai_EvaluateMeister"
+name = "ai_CalcMeister"
 kind = "FUNCTION"
-symbol = "_ai_EvaluateMeister"
+symbol = "_ai_CalcMeister"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister_core.c"
 
@@ -591747,12 +591747,12 @@ measured_at = "2026-12-27T14:28:05+00:00"
 ["GOLDDETL.0x00476420"]
 size = 1266
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:14:33+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:31:18+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
-name = "ai_UpgradeMasterBuilding"
+name = "ai_MeisterUpgrades"
 kind = "FUNCTION"
-symbol = "_ai_UpgradeMasterBuilding"
+symbol = "_ai_MeisterUpgrades"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 
@@ -591793,12 +591793,12 @@ updated_by = "test"
 ["GOLDDETL.0x00476920"]
 size = 649
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:14:33+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:31:18+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
-name = "gm_TryAutoUpgradeBuildingSlots"
+name = "ai_MeisterLagerBauen"
 kind = "FUNCTION"
-symbol = "_gm_TryAutoUpgradeBuildingSlots"
+symbol = "_ai_MeisterLagerBauen"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 
@@ -594575,12 +594575,12 @@ measured_at = "2026-12-26T17:05:52+00:00"
 ["GOLDDETL.0x00481440"]
 size = 560
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:31:18+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c"
-name = "gm_PickWirtshausGuest"
+name = "ain_WSSetupAIPlayer"
 kind = "FUNCTION"
-symbol = "_gm_PickWirtshausGuest"
+symbol = "_ain_WSSetupAIPlayer"
 similarity = 93.82716
 moved_from = "src/Develop/DieGildeAddOn/game/gm_PickWirtshausGuest.c"
 
@@ -594622,11 +594622,11 @@ updated_by = "test"
 size = 394
 status = "RELOC"
 updated_by = "rename"
-updated_at = "2026-12-26T04:46:59+00:00"
+updated_at = "2026-12-28T14:31:18+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c"
-name = "gm_SetupDiceGame"
+name = "ain_InitWuerfelspiel"
 kind = "FUNCTION"
-symbol = "_gm_SetupDiceGame"
+symbol = "_ain_InitWuerfelspiel"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ResolveWirtshausOffer.c"
 
@@ -594655,12 +594655,12 @@ measured_at = "2026-12-27T14:09:33+00:00"
 ["GOLDDETL.0x00481800"]
 size = 63
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:31:18+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c"
-name = "gm_IsDiceStageValid"
+name = "ain_WSCommandPossible"
 kind = "FUNCTION"
-symbol = "_gm_IsDiceStageValid"
+symbol = "_ain_WSCommandPossible"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_IsDiceStageValid.c"
 
@@ -594689,12 +594689,12 @@ measured_at = "2026-12-27T14:09:33+00:00"
 ["GOLDDETL.0x00481840"]
 size = 79
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:31:18+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c"
-name = "gm_AdvanceDiceStage"
+name = "ain_WSUpdateCommandStatus"
 kind = "FUNCTION"
-symbol = "_gm_AdvanceDiceStage"
+symbol = "_ain_WSUpdateCommandStatus"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_AdvanceDiceStage.c"
 
@@ -594723,12 +594723,12 @@ measured_at = "2026-12-27T14:09:33+00:00"
 ["GOLDDETL.0x00481890"]
 size = 890
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:31:18+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c"
-name = "ai_RollWirtshausDice"
+name = "ain_WSEvalWurf"
 kind = "FUNCTION"
-symbol = "_ai_RollWirtshausDice"
+symbol = "_ain_WSEvalWurf"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_RollWirtshausDice.c"
 
@@ -594763,12 +594763,12 @@ updated_by = "test"
 ["GOLDDETL.0x00481c10"]
 size = 232
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:31:18+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c"
-name = "gm_ExecuteDiceStage"
+name = "ain_WSExecCommand"
 kind = "FUNCTION"
-symbol = "_gm_ExecuteDiceStage"
+symbol = "_ain_WSExecCommand"
 similarity = 92.631578
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ExecuteDiceStage.c"
 
@@ -594797,12 +594797,12 @@ measured_at = "2026-12-27T14:09:33+00:00"
 ["GOLDDETL.0x00481d00"]
 size = 432
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:31:18+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c"
-name = "ai_EvalBlackjackAction"
+name = "ain_WS_AIEvalCommand"
 kind = "FUNCTION"
-symbol = "_ai_EvalBlackjackAction"
+symbol = "_ain_WS_AIEvalCommand"
 similarity = 95.27027
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvalBlackjackAction.c"
 
@@ -594843,11 +594843,11 @@ updated_by = "test"
 ["GOLDDETL.0x00481eb0"]
 size = 405
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:31:18+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c"
-name = "gm_UpdateDiceGameState"
-symbol = "_gm_UpdateDiceGameState"
+name = "ain_WS_UpdateStatus"
+symbol = "_ain_WS_UpdateStatus"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_UpdateDiceGameState.c"
@@ -595608,12 +595608,12 @@ measured_at = "2026-12-27T14:09:33+00:00"
 ["GOLDDETL.0x004832e0"]
 size = 1700
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T23:31:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:31:18+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
-name = "am_InitMethods"
+name = "am_Open"
 kind = "FUNCTION"
-symbol = "_am_InitMethods"
+symbol = "_am_Open"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/am_InitMethods.c"
 
@@ -595870,12 +595870,12 @@ measured_at = "2026-12-26T17:05:52+00:00"
 ["GOLDDETL.0x00484150"]
 size = 497
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T23:31:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:31:18+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
-name = "ai_RunSelectedMethod"
+name = "am_ExecMethod"
 kind = "FUNCTION"
-symbol = "_ai_RunSelectedMethod"
+symbol = "_am_ExecMethod"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_RunSelectedMethod.c"
 
@@ -600789,12 +600789,12 @@ measured_at = "2026-12-26T17:05:52+00:00"
 ["GOLDDETL.0x00492e10"]
 size = 309
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:31:18+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_objekte.c"
-name = "ai_ComputeBaseActionScore"
+name = "amt_EvalDesireStd"
 kind = "FUNCTION"
-symbol = "_ai_ComputeBaseActionScore"
+symbol = "_amt_EvalDesireStd"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_ComputeBaseActionScore.c"
 
@@ -600897,12 +600897,12 @@ updated_by = "test"
 ["GOLDDETL.0x004932a0"]
 size = 63
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:31:18+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_objekte.c"
-name = "gm_CalcBuildingRepairCost"
+name = "amt_CalcBuildingRepairCost"
 kind = "FUNCTION"
-symbol = "_gm_CalcBuildingRepairCost"
+symbol = "_amt_CalcBuildingRepairCost"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_CalcBuildingRepairCost.c"
 
@@ -600932,11 +600932,11 @@ measured_at = "2026-12-26T17:05:52+00:00"
 size = 718
 status = "RELOC"
 updated_by = "rename"
-updated_at = "2026-12-26T04:47:12+00:00"
+updated_at = "2026-12-28T14:31:18+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_objekte.c"
-name = "ai_PickBuildingSite"
+name = "amt_FindBauplatz"
 kind = "FUNCTION"
-symbol = "_ai_PickBuildingSite"
+symbol = "_amt_FindBauplatz"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_PickRandomOrNearestBuilding.c"
 
@@ -600965,12 +600965,12 @@ measured_at = "2026-12-26T17:05:52+00:00"
 ["GOLDDETL.0x004935b0"]
 size = 480
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:31:18+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_objekte.c"
-name = "ai_PrepareBuildSite"
+name = "amt_PssblGebaeudeBauen"
 kind = "FUNCTION"
-symbol = "_ai_PrepareBuildSite"
+symbol = "_amt_PssblGebaeudeBauen"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_PrepareBuildSite.c"
 
@@ -601085,12 +601085,12 @@ updated_by = "test"
 ["GOLDDETL.0x00493bd0"]
 size = 358
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:31:18+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_objekte.c"
-name = "gm_CheckEntityObjectSlots"
+name = "amt_GetPlayerInventoryInfo"
 kind = "FUNCTION"
-symbol = "_gm_CheckEntityObjectSlots"
+symbol = "_amt_GetPlayerInventoryInfo"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_CheckEntityObjectSlots.c"
 
@@ -603164,12 +603164,12 @@ updated_by = "test"
 ["GOLDDETL.0x00498890"]
 size = 328
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:31:18+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_privilegien.c"
-name = "ai_DispatchPrivilege"
+name = "aimp_ExecActivePrivs"
 kind = "FUNCTION"
-symbol = "_ai_DispatchPrivilege"
+symbol = "_aimp_ExecActivePrivs"
 similarity = 85.185185
 moved_from = "src/Develop/DieGildeAddOn/game/ai_DispatchPrivilege.c"
 
@@ -603579,12 +603579,12 @@ measured_at = "2026-12-27T14:09:34+00:00"
 ["GOLDDETL.0x00499720"]
 size = 275
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:31:18+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_privilegien.c"
-name = "ai_RequestBuyGood"
+name = "aip_ExecDunkleEcke"
 kind = "FUNCTION"
-symbol = "_ai_RequestBuyGood"
+symbol = "_aip_ExecDunkleEcke"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_RequestBuyGood.c"
 
@@ -827545,12 +827545,12 @@ measured_at = "2026-12-27T09:46:06+00:00"
 ["GOLDTL.0x0047de50"]
 size = 654
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:12:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:31:18+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
-symbol = "_ai_EvaluateMeister"
+symbol = "_ai_CalcMeister"
 kind = "FUNCTION"
-name = "ai_EvaluateMeister"
+name = "ai_CalcMeister"
 moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister_core.c"
 
 ["GOLDTL.0x0047de50".verification]
@@ -828670,11 +828670,11 @@ updated_by = "verify"
 ["GOLDTL.0x00487470"]
 size = 1266
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:14:33+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:31:18+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
-symbol = "_ai_UpgradeMasterBuilding"
-name = "ai_UpgradeMasterBuilding"
+symbol = "_ai_MeisterUpgrades"
+name = "ai_MeisterUpgrades"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 
@@ -828723,12 +828723,12 @@ updated_by = "verify"
 ["GOLDTL.0x00487970"]
 size = 649
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:14:33+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:31:18+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
-symbol = "_gm_TryAutoUpgradeBuildingSlots"
+symbol = "_ai_MeisterLagerBauen"
 kind = "FUNCTION"
-name = "gm_TryAutoUpgradeBuildingSlots"
+name = "ai_MeisterLagerBauen"
 moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 
 ["GOLDTL.0x00487970".verification]
@@ -832429,11 +832429,11 @@ updated_by = "verify"
 ["GOLDTL.0x00492590"]
 size = 560
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:31:18+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c"
-symbol = "_gm_PickWirtshausGuest"
-name = "gm_PickWirtshausGuest"
+symbol = "_ain_WSSetupAIPlayer"
+name = "ain_WSSetupAIPlayer"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_PickWirtshausGuest.c"
 
@@ -832482,12 +832482,12 @@ updated_by = "verify"
 ["GOLDTL.0x004927c0"]
 size = 394
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:31:18+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c"
-symbol = "_gm_SetupDiceGame"
+symbol = "_ain_InitWuerfelspiel"
 kind = "FUNCTION"
-name = "gm_SetupDiceGame"
+name = "ain_InitWuerfelspiel"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ResolveWirtshausOffer.c"
 
 ["GOLDTL.0x004927c0".verification]
@@ -832517,12 +832517,12 @@ updated_by = "verify"
 ["GOLDTL.0x00492950"]
 size = 63
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:31:18+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c"
-symbol = "_gm_IsDiceStageValid"
+symbol = "_ain_WSCommandPossible"
 kind = "FUNCTION"
-name = "gm_IsDiceStageValid"
+name = "ain_WSCommandPossible"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_IsDiceStageValid.c"
 
 ["GOLDTL.0x00492950".verification]
@@ -832552,12 +832552,12 @@ updated_by = "verify"
 ["GOLDTL.0x00492990"]
 size = 79
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:31:18+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c"
-symbol = "_gm_AdvanceDiceStage"
+symbol = "_ain_WSUpdateCommandStatus"
 kind = "FUNCTION"
-name = "gm_AdvanceDiceStage"
+name = "ain_WSUpdateCommandStatus"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_AdvanceDiceStage.c"
 
 ["GOLDTL.0x00492990".verification]
@@ -832599,11 +832599,11 @@ updated_by = "verify"
 ["GOLDTL.0x004929e0"]
 size = 890
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:31:18+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c"
-symbol = "_ai_RollWirtshausDice"
-name = "ai_RollWirtshausDice"
+symbol = "_ain_WSEvalWurf"
+name = "ain_WSEvalWurf"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/ai_RollWirtshausDice.c"
 
@@ -832646,11 +832646,11 @@ updated_by = "verify"
 ["GOLDTL.0x00492d60"]
 size = 232
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:31:18+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c"
-symbol = "_gm_ExecuteDiceStage"
-name = "gm_ExecuteDiceStage"
+symbol = "_ain_WSExecCommand"
+name = "ain_WSExecCommand"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ExecuteDiceStage.c"
 
@@ -832705,11 +832705,11 @@ updated_by = "verify"
 ["GOLDTL.0x00492e50"]
 size = 432
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:31:18+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c"
-symbol = "_ai_EvalBlackjackAction"
-name = "ai_EvalBlackjackAction"
+symbol = "_ain_WS_AIEvalCommand"
+name = "ain_WS_AIEvalCommand"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvalBlackjackAction.c"
 
@@ -832758,11 +832758,11 @@ updated_by = "verify"
 ["GOLDTL.0x00493000"]
 size = 405
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:15+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:31:18+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c"
-name = "gm_UpdateDiceGameState"
-symbol = "_gm_UpdateDiceGameState"
+name = "ain_WS_UpdateStatus"
+symbol = "_ain_WS_UpdateStatus"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_UpdateDiceGameState.c"
@@ -833750,11 +833750,11 @@ updated_by = "verify"
 ["GOLDTL.0x00494820"]
 size = 1700
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:31:18+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
-symbol = "_am_InitMethods"
-name = "am_InitMethods"
+symbol = "_am_Open"
+name = "am_Open"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/am_InitMethods.c"
 
@@ -834068,11 +834068,11 @@ updated_by = "verify"
 ["GOLDTL.0x00495690"]
 size = 497
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:31:18+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
-symbol = "_ai_RunSelectedMethod"
-name = "ai_RunSelectedMethod"
+symbol = "_am_ExecMethod"
+name = "am_ExecMethod"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/ai_RunSelectedMethod.c"
 
@@ -840534,12 +840534,12 @@ updated_by = "verify"
 ["GOLDTL.0x004a4410"]
 size = 309
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:31:18+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_objekte.c"
-symbol = "_ai_ComputeBaseActionScore"
+symbol = "_amt_EvalDesireStd"
 kind = "FUNCTION"
-name = "ai_ComputeBaseActionScore"
+name = "amt_EvalDesireStd"
 moved_from = "src/Develop/DieGildeAddOn/game/ai_ComputeBaseActionScore.c"
 
 ["GOLDTL.0x004a4410".verification]
@@ -840651,12 +840651,12 @@ updated_by = "verify"
 ["GOLDTL.0x004a48a0"]
 size = 63
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:31:18+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_objekte.c"
-symbol = "_gm_CalcBuildingRepairCost"
+symbol = "_amt_CalcBuildingRepairCost"
 kind = "FUNCTION"
-name = "gm_CalcBuildingRepairCost"
+name = "amt_CalcBuildingRepairCost"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_CalcBuildingRepairCost.c"
 
 ["GOLDTL.0x004a48a0".verification]
@@ -840686,12 +840686,12 @@ updated_by = "verify"
 ["GOLDTL.0x004a48e0"]
 size = 718
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:31:18+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_objekte.c"
-symbol = "_ai_PickBuildingSite"
+symbol = "_amt_FindBauplatz"
 kind = "FUNCTION"
-name = "ai_PickBuildingSite"
+name = "amt_FindBauplatz"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_PickRandomOrNearestBuilding.c"
 
 ["GOLDTL.0x004a48e0".verification]
@@ -840721,12 +840721,12 @@ updated_by = "verify"
 ["GOLDTL.0x004a4bb0"]
 size = 480
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:31:18+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_objekte.c"
-symbol = "_ai_PrepareBuildSite"
+symbol = "_amt_PssblGebaeudeBauen"
 kind = "FUNCTION"
-name = "ai_PrepareBuildSite"
+name = "amt_PssblGebaeudeBauen"
 moved_from = "src/Develop/DieGildeAddOn/game/ai_PrepareBuildSite.c"
 
 ["GOLDTL.0x004a4bb0".verification]
@@ -840857,12 +840857,12 @@ updated_by = "verify"
 ["GOLDTL.0x004a51d0"]
 size = 358
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:31:18+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_objekte.c"
-symbol = "_gm_CheckEntityObjectSlots"
+symbol = "_amt_GetPlayerInventoryInfo"
 kind = "FUNCTION"
-name = "gm_CheckEntityObjectSlots"
+name = "amt_GetPlayerInventoryInfo"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_CheckEntityObjectSlots.c"
 
 ["GOLDTL.0x004a51d0".verification]
@@ -843821,11 +843821,11 @@ updated_by = "verify"
 ["GOLDTL.0x004aa550"]
 size = 328
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:31:18+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_privilegien.c"
-symbol = "_ai_DispatchPrivilege"
-name = "ai_DispatchPrivilege"
+symbol = "_aimp_ExecActivePrivs"
+name = "aimp_ExecActivePrivs"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/ai_DispatchPrivilege.c"
 
@@ -844326,12 +844326,12 @@ updated_by = "verify"
 ["GOLDTL.0x004ab3e0"]
 size = 275
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:31:18+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_privilegien.c"
-symbol = "_ai_RequestBuyGood"
+symbol = "_aip_ExecDunkleEcke"
 kind = "FUNCTION"
-name = "ai_RequestBuyGood"
+name = "aip_ExecDunkleEcke"
 moved_from = "src/Develop/DieGildeAddOn/game/ai_RequestBuyGood.c"
 
 ["GOLDTL.0x004ab3e0".verification]
@@ -1397921,11 +1397921,11 @@ source_hash = "d3770f65ffef8c32321574d87ef5ea6d8cf6288aebc06c7e524b8284d7f3915b"
 evidence = "The native GOLDDETL body contains the breakpoint instruction int 3 (0xcc) at 0x4221d9, inside the function. No C statement of MSVC 6 emits it."
 
 [source.definitions."src/Develop/DieGildeAddOn/ai/ai_sozial.c".ai_RegisterSocialMethods.GOLD]
-source_hash = "d6a0f7e59edbe89355f673395df2057856777d49237e47e91b3c0fa89921e146"
+source_hash = "8c75b5f8b0b91209358b93b6ee332778ba02be069b6612396b842e00a3607f2e"
 evidence = "Inference: very likely original inline assembly at the reviewed native GOLD core sites 0x4abef4, 0x4abf8c, 0x4ac02c, 0x4ac0b3. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md. The later formatting change leaves the reviewed instruction block intact."
 
 [source.definitions."src/Develop/DieGildeAddOn/ai/ai_sozial.c".ai_RegisterSocialMethods.GOLDDE]
-source_hash = "d6a0f7e59edbe89355f673395df2057856777d49237e47e91b3c0fa89921e146"
+source_hash = "8c75b5f8b0b91209358b93b6ee332778ba02be069b6612396b842e00a3607f2e"
 evidence = "The German GildeGold.exe body at 0x004abed0 equals Gold 0x004abed0 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x4abef4, 0x4abf8c, 0x4ac02c, 0x4ac0b3. The reviewed GOLD evidence for this definition applies."
 
 [source.definitions."src/Develop/Units/d2.v1/shp_blit.c".shp_ShowShapeBit16.GOLDTL]
@@ -1398435,19 +1398435,19 @@ source_hash = "babed3ba30e51f9066a57d5e615048bdaf102c92667ef6edd6c7597ff0be1737"
 evidence = "The native loop carries the fraction with clc, adc eax,ecx after two ror by 16 and reads its four operands from stack slots (GOLD 0x45a080-0x45a099; GOLDDE 16 bytes later). C cannot express the carry chain."
 
 [source.definitions."src/Develop/DieGildeAddOn/ai/ai_domizil.c".ai_RegisterDomizilMethods.GOLD]
-source_hash = "c8b6af2d42f41b2539bd19a424f6ddd6985f5e1da879637d600794bc1f6397cb"
+source_hash = "b7d7cf266f1dc03aac9cc6538de06a8e0277b4d1072074c03f909e615b0d4312"
 evidence = "Inference: very likely original inline assembly at the reviewed native GOLD core sites 0x48fb84, 0x48fc28, 0x48fcc9, 0x48fd76, 0x48fe22. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md. The later formatting change leaves the reviewed instruction block intact."
 
 [source.definitions."src/Develop/DieGildeAddOn/ai/ai_domizil.c".ai_RegisterDomizilMethods.GOLDDE]
-source_hash = "c8b6af2d42f41b2539bd19a424f6ddd6985f5e1da879637d600794bc1f6397cb"
+source_hash = "b7d7cf266f1dc03aac9cc6538de06a8e0277b4d1072074c03f909e615b0d4312"
 evidence = "The German GildeGold.exe body at 0x0048fb70 equals Gold 0x0048fb60 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x48fb94, 0x48fc38, 0x48fcd9, 0x48fd86, 0x48fe32. The reviewed GOLD evidence for this definition applies."
 
 [source.definitions."src/Develop/DieGildeAddOn/ai/ai_friedhof.c".ai_RegisterGraveyardMethods.GOLD]
-source_hash = "0407fc347c769da029fa82c899c7e2b2da731feafe3a82eb5037f2b5c24b773c"
+source_hash = "62d4702faf44aadf8cef4326b0bfaf5950036e2ed7726d50c0779907d23111dd"
 evidence = "Inference: very likely original inline assembly at the reviewed native GOLD core sites 0x490c24, 0x490cc6, 0x490d65. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md. The later formatting change leaves the reviewed instruction block intact."
 
 [source.definitions."src/Develop/DieGildeAddOn/ai/ai_friedhof.c".ai_RegisterGraveyardMethods.GOLDDE]
-source_hash = "0407fc347c769da029fa82c899c7e2b2da731feafe3a82eb5037f2b5c24b773c"
+source_hash = "62d4702faf44aadf8cef4326b0bfaf5950036e2ed7726d50c0779907d23111dd"
 evidence = "The German GildeGold.exe body at 0x00490c10 equals Gold 0x00490c00 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x490c34, 0x490cd6, 0x490d75. The reviewed GOLD evidence for this definition applies."
 
 [source.definitions."src/Develop/DieGildeAddOn/ai/ai_privilegien.c".ai_DispatchDunkleEcke.GOLD]

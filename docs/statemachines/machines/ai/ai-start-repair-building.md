@@ -62,11 +62,11 @@ stateDiagram-v2
 | 4 | Request type | automatic | `req_type == 4` | Preset building repairable? | The caller named the building to repair. |  |  | `ai_StartRepairBuilding:46` |
 | 5 | Request type | automatic |  | Rejected (returns 0) | The request is of a type this method does not serve. | returns `0` |  | `ai_StartRepairBuilding:61` |
 | 6 | Building below rnd + 0x23? | automatic | `worst >= rnd36 + 0x23` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartRepairBuilding:61` |
-| 7 | Building below rnd + 0x23? | automatic | `cost == 0 \|\| cost > treasury * 95 / 100` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_GetSeasonTreasury` `gm_CalcBuildingRepairCost` | `ai_StartRepairBuilding:61` |
+| 7 | Building below rnd + 0x23? | automatic | `cost == 0 \|\| cost > treasury * 95 / 100` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_GetSeasonTreasury` `amt_CalcBuildingRepairCost` | `ai_StartRepairBuilding:61` |
 | 8 | Building below rnd + 0x23? | automatic |  | Selected (returns 0xf) | The character will have its most damaged building repaired. request = {type 4, building id, 1, percent, f cost}, treasury request = {type 7, entity id, budget, d 1}. | `percent = worst < 50 ? 50 : 30`<br>`ret = 0xf`<br>returns `0xf` |  | `ai_StartRepairBuilding:32` |
 | 9 | Preset building repairable? | automatic | `!preset_found` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartRepairBuilding:61` |
 | 10 | Preset building repairable? | automatic | `preset_flags5` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartRepairBuilding:50` |
-| 11 | Preset building repairable? | automatic | `cost == 0 \|\| cost > budget` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_CalcBuildingRepairCost` | `ai_StartRepairBuilding:57` |
+| 11 | Preset building repairable? | automatic | `cost == 0 \|\| cost > budget` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `amt_CalcBuildingRepairCost` | `ai_StartRepairBuilding:57` |
 | 12 | Preset building repairable? | automatic |  | Selected (returns 0xf) | Only request+0x14 (cost) is written. | `ret = 0xf`<br>returns `0xf` |  | `ai_StartRepairBuilding:54` |
 
 ## Events
@@ -83,7 +83,7 @@ stateDiagram-v2
 | `worst` | input | int | 40 | 0..100 | Lowest condition byte +0x5c among own buildings (owner word +0x25, flags 0x45 clear, category bit in 0x7c43b4). 100 when none. |
 | `rnd36` | input | int | 0 | 0..35 | gm_RandomMod(0x24). |
 | `treasury` | input | int | 10000 |  | gm_GetSeasonTreasury(entity, active town). |
-| `cost` | input | int | 500 |  | gm_CalcBuildingRepairCost(building, percent). |
+| `cost` | input | int | 500 |  | amt_CalcBuildingRepairCost(building, percent). |
 | `preset_found` | input | bool | 1 |  | Preset path: a building with the requested id exists. |
 | `preset_flags5` | input | bool | 0 |  | Preset path: the building has a bit of mask 5 set in its state flags at +0x5a. |
 | `budget` | input | int | 10000 |  | Preset path: treasury_request+8 (unsigned). |

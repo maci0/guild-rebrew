@@ -65,7 +65,7 @@
     {
       "id": "run",
       "label": "ai_RunUseTrank()",
-      "doc": "ai_RunSelectedMethod calls the run callback of method 0x24."
+      "doc": "am_ExecMethod calls the run callback of method 0x24."
     }
   ],
   "initial": "selected",
@@ -90,7 +90,7 @@
     {
       "id": "run-ok",
       "label": "Executed",
-      "doc": "The run callback reported success, so ai_RunSelectedMethod applies the desire effects of the method."
+      "doc": "The run callback reported success, so am_ExecMethod applies the desire effects of the method."
     },
     {
       "id": "run-failed",

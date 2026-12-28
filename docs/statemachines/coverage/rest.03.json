@@ -412,7 +412,7 @@
     "reason": "Returns the favor gain of Becircen (charm) from the difference of the two persons' effective role levels times the given factor."
   },
   {
-    "functions": ["gm_CalcBuildingRepairCost"],
+    "functions": ["amt_CalcBuildingRepairCost"],
     "verdict": "stateless",
     "reason": "Returns 0.5 percent of the building value times 1, 2 or 4 for repair levels 10, 30 and 50, else 0."
   },
@@ -537,7 +537,7 @@
     "reason": "Mission condition helper: from game time 10 on, filters the candidate count with limit mode 0 or 1 depending on whether the spec value is below city stat 6."
   },
   {
-    "functions": ["gm_CheckEntityObjectSlots"],
+    "functions": ["amt_GetPlayerInventoryInfo"],
     "verdict": "stateless",
     "reason": "Reports for a list of special object ids which ones a person carries and whether each is free to use or blocked by its flag mask or an active use, with totals."
   },

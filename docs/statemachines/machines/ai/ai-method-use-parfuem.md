@@ -54,7 +54,7 @@ stateDiagram-v2
 | Selected (returns 0x23) | `0x23` | normal | The method is a candidate: its id and the two request records can be stored on the entity (saved_method, +0x134, +0x14c) for the run callback. |  |
 | Item and definition present? |  | choice | The run step looks for the chosen object in the actor's inventory and for its special object definition. |  |
 | gm_UseSpecialObject |  | choice | The character uses the requested object. callback_arg0 and callback_arg1 come from ctx[1] and ctx[2]. gm_UseSpecialObject returns 1 on success and sets the result-text flag. |  |
-| Executed |  | normal | The run callback reported success, so ai_RunSelectedMethod applies the desire effects of the method. |  |
+| Executed |  | normal | The run callback reported success, so am_ExecMethod applies the desire effects of the method. |  |
 | Run failed (returns 0) |  | normal | The run callback returned 0, so no desire effects are applied this turn. |  |
 
 ## Transitions
@@ -82,7 +82,7 @@ stateDiagram-v2
 | Event | Label | Notes |
 | --- | --- | --- |
 | `start` | ai_StartUseParfuem() | ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method. |
-| `run` | ai_RunUseParfuem() | ai_RunSelectedMethod calls the run callback with the entity and the two stored 0x18 byte argument records (entity+0x134, entity+0x14c). |
+| `run` | ai_RunUseParfuem() | am_ExecMethod calls the run callback with the entity and the two stored 0x18 byte argument records (entity+0x134, entity+0x14c). |
 
 ## Variables
 
@@ -96,7 +96,7 @@ stateDiagram-v2
 | `req_type` | input | int | 1 |  | First byte of the fourth argument (request record type). |
 | `req_code` | input | int | 3 |  | Third argument (request code from ai_SelectBestMethod). |
 | `ret` | output | int | 0 |  | Return value of ai_StartUseParfuem. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |
-| `run_ret` | output | int | 0 |  | Return value of ai_RunUseParfuem. Nonzero makes ai_RunSelectedMethod apply the desire effects. |
+| `run_ret` | output | int | 0 |  | Return value of ai_RunUseParfuem. Nonzero makes am_ExecMethod apply the desire effects. |
 
 ## Sources
 

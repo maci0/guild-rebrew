@@ -4,7 +4,7 @@ Generated from [`data/game-rules/ai-slot-upgrade.json`](../../data/game-rules/ai
 
 [Atlas](../../README.md) / [game-rules](README.md) / [All systems of the game](../app/game-systems.md) / [Game rules overview](game-rules-overview.md) / [Buildings, goods and the market](map-game-rules-economy.md)
 
-gm_TryAutoUpgradeBuildingSlots lets a computer dynasty enlarge its residence at most once per round: if a roll succeeds, the home still has room for more slots and the spending budget is at least 24000, it starts an extension action, pays 8000 and tells the home owner.
+ai_MeisterLagerBauen lets a computer dynasty enlarge its residence at most once per round: if a roll succeeds, the home still has room for more slots and the spending budget is at least 24000, it starts an extension action, pays 8000 and tells the home owner.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ai-slot-upgrade)
 
@@ -41,17 +41,17 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | try |  | May it upgrade? | A computer dynasty wants more room in its home; the conditions are checked. |  |  | `gm_TryAutoUpgradeBuildingSlots:1` |
-| 1 | Extension ordered | try |  | May it upgrade? | The AI asks again, for the same or another building. |  |  | `gm_TryAutoUpgradeBuildingSlots:1` |
-| 2 | May it upgrade? | automatic | `!has_building \|\| used \|\| roll < chance` | Idle | No building, already upgraded this round, or the roll failed. |  | `gm_RandomMod` | `gm_TryAutoUpgradeBuildingSlots:20` |
-| 3 | May it upgrade? | automatic | `(room_x <= 0 && room_y <= 0) \|\| budget < 24000` | Idle | The home is at its size limit, counting extensions already under way, or the dynasty cannot afford it. |  | `he_StartHandlungSearch` `he_fn_Handlung` | `gm_TryAutoUpgradeBuildingSlots:37` |
-| 4 | May it upgrade? | automatic |  | Extension ordered | The extension is ordered in each direction that has room. 0x1f40 (8000) is moved from the home owner, the budget drops by 8000 per direction and the round latch is set. | `bought = (room_x != 0) + (room_y != 0)`<br>`budget -= bought * 8000`<br>`used = 1` | `cm_SendLogAction` `cm_SendCopyEntityData` `cm_RequestMoveCredits` `main_GetLanguage` `io_sprintf` `he_MessageBoxQuickjump` `cm_SendTraceEnd` | `gm_TryAutoUpgradeBuildingSlots:97` |
+| 0 | Idle | try |  | May it upgrade? | A computer dynasty wants more room in its home; the conditions are checked. |  |  | `ai_MeisterLagerBauen:1` |
+| 1 | Extension ordered | try |  | May it upgrade? | The AI asks again, for the same or another building. |  |  | `ai_MeisterLagerBauen:1` |
+| 2 | May it upgrade? | automatic | `!has_building \|\| used \|\| roll < chance` | Idle | No building, already upgraded this round, or the roll failed. |  | `gm_RandomMod` | `ai_MeisterLagerBauen:20` |
+| 3 | May it upgrade? | automatic | `(room_x <= 0 && room_y <= 0) \|\| budget < 24000` | Idle | The home is at its size limit, counting extensions already under way, or the dynasty cannot afford it. |  | `he_StartHandlungSearch` `he_fn_Handlung` | `ai_MeisterLagerBauen:37` |
+| 4 | May it upgrade? | automatic |  | Extension ordered | The extension is ordered in each direction that has room. 0x1f40 (8000) is moved from the home owner, the budget drops by 8000 per direction and the round latch is set. | `bought = (room_x != 0) + (room_y != 0)`<br>`budget -= bought * 8000`<br>`used = 1` | `cm_SendLogAction` `cm_SendCopyEntityData` `cm_RequestMoveCredits` `main_GetLanguage` `io_sprintf` `he_MessageBoxQuickjump` `cm_SendTraceEnd` | `ai_MeisterLagerBauen:97` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `try` | gm_TryAutoUpgradeBuildingSlots(building, owner, chance) | The AI considers an extension for one of its buildings. |
+| `try` | ai_MeisterLagerBauen(building, owner, chance) | The AI considers an extension for one of its buildings. |
 
 ## Variables
 
@@ -70,7 +70,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_TryAutoUpgradeBuildingSlots` | C source | EXACT | GOLDTL `0x00487970` | [`ai_meister.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister.c) |
+| `ai_MeisterLagerBauen` | C source | EXACT | GOLDTL `0x00487970` | [`ai_meister.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister.c) |
 
 ## Notes
 

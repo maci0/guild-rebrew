@@ -292,7 +292,7 @@
     }
   ],
   "notes": [
-    "The callback returns 0x45, the id of Verfluchen, while it accepts parent id 0x47 (ai_StartEhrerbietung:19 against ai_StartEhrerbietung:48). ai_RegisterSocialMethods:207 registers it with ai_RunEhrerbietung. With saved_method 0x45 ai_RunSelectedMethod would call the run callback of method 0x45. The matched code does this.",
+    "The callback returns 0x45, the id of Verfluchen, while it accepts parent id 0x47 (ai_StartEhrerbietung:19 against ai_StartEhrerbietung:48). ai_RegisterSocialMethods:207 registers it with ai_RunEhrerbietung. With saved_method 0x45 am_ExecMethod would call the run callback of method 0x45. The matched code does this.",
     "The target search runs for the first matching building only; a failed search returns 0 without trying other buildings."
   ]
 }

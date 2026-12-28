@@ -72,7 +72,7 @@ stateDiagram-v2
 | Selected (returns 0x1d or sub-method id) |  | normal | The method is a candidate: its id and the two request records can be stored on the entity (saved_method, +0x134, +0x14c) for the run callback. |  |
 | Item and definition present? |  | choice | The run step looks for the chosen object in the actor's inventory and for its special object definition. |  |
 | gm_UseSpecialObject |  | choice | The actor uses the object through the shared special object routine, which returns 1 on success and sets the request result-text flag. |  |
-| Executed |  | normal | The run callback reported success, so ai_RunSelectedMethod applies the desire effects of the method. |  |
+| Executed |  | normal | The run callback reported success, so am_ExecMethod applies the desire effects of the method. |  |
 | Run failed (returns 0) |  | normal | The run callback returned 0, so no desire effects are applied this turn. |  |
 
 ## Transitions
@@ -87,8 +87,8 @@ stateDiagram-v2
 | 5 | Selected (returns 0x1d or sub-method id) | run |  | Item and definition present? | The decision loop executes the stored method for the entity. |  |  | `ai_RunUseObjectAps:1` |
 | 6 | busy == 0? | automatic | `busy != 0` | Rejected (returns 0) | The callback was asked on behalf of another method (non-zero request code), which it does not serve. | returns `0` |  | `ai_StartUseObjectAps:20` |
 | 7 | busy == 0? | automatic |  | Inventory usable? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartUseObjectAps:20` |
-| 8 | Inventory usable? | automatic | `(cnt_total == 6 && cnt_free == 0) \|\| cnt_blocked == 2` | Rejected (returns 0) | The inventory is full without one of the two objects, or both are blocked, so the method is refused. | returns `0` | `gm_CheckEntityObjectSlots` | `ai_StartUseObjectAps:25` |
-| 9 | Inventory usable? | automatic |  | Owns an APS object? | This test is passed and the evaluation moves on to the next question. |  | `gm_CheckEntityObjectSlots` | `ai_StartUseObjectAps:26` |
+| 8 | Inventory usable? | automatic | `(cnt_total == 6 && cnt_free == 0) \|\| cnt_blocked == 2` | Rejected (returns 0) | The inventory is full without one of the two objects, or both are blocked, so the method is refused. | returns `0` | `amt_GetPlayerInventoryInfo` | `ai_StartUseObjectAps:25` |
+| 9 | Inventory usable? | automatic |  | Owns an APS object? | This test is passed and the evaluation moves on to the next question. |  | `amt_GetPlayerInventoryInfo` | `ai_StartUseObjectAps:26` |
 | 10 | Owns an APS object? | automatic | `cnt_total < 6 && cnt_free == 0` | Delegate: buy a missing object | The actor owns none and has a free slot, so it plans to buy one. |  | `gm_RandomMod` | `ai_StartUseObjectAps:27` |
 | 11 | Owns an APS object? | automatic | `cnt_free != 0` | Which owned object? | The actor owns a usable object and picks one at random. |  | `gm_RandomMod` | `ai_StartUseObjectAps:46` |
 | 12 | Owns an APS object? | automatic |  | Rejected (returns 0) | Neither a usable object nor a free slot. | returns `0` |  | `ai_StartUseObjectAps:71` |
@@ -110,7 +110,7 @@ stateDiagram-v2
 | Event | Label | Notes |
 | --- | --- | --- |
 | `start` | ai_StartUseObjectAps() | ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method. |
-| `run` | ai_RunUseObjectAps() | ai_RunSelectedMethod calls the run callback with the entity and the two stored 0x18 byte argument records (entity+0x134, entity+0x14c). |
+| `run` | ai_RunUseObjectAps() | am_ExecMethod calls the run callback with the entity and the two stored 0x18 byte argument records (entity+0x134, entity+0x14c). |
 
 ## Variables
 
@@ -118,7 +118,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `kind` | input | int | 0 |  | First argument (parent method id). 0 is replaced by 0x1d. |
 | `busy` | input | int | 0 |  | Third argument (request code). Must be 0. |
-| `cnt_total` | input | int | 0 | 0..6 | Counts.total from gm_CheckEntityObjectSlots. |
+| `cnt_total` | input | int | 0 | 0..6 | Counts.total from amt_GetPlayerInventoryInfo. |
 | `cnt_blocked` | input | int | 0 | 0..2 | Counts.blocked over the 2 slots. |
 | `cnt_free` | input | int | 1 |  | Counts.free: owned usable objects. |
 | `slot_idx` | input | int | 1 | 0..1 | Index of the owned slot reached from the random start: 0 = object 0x173, 1 = object 0x15b. |
@@ -129,7 +129,7 @@ stateDiagram-v2
 | `effect_direction` | input | int | 1 | -1..1 | Run: request field +0xc (preset to 0) after gm_UseSpecialObject. gm_UseSpecialObject sets it to 1, or to 0 only for object 0x175 on a failed 0.66 roll; it is a show-result-text flag, not a success or backfire direction. No known effect handler writes -1, so for the APS objects 0x173 and 0x15b it is 1 whenever the use returns 1. |
 | `effect_scale_x2` | output | int | 0 |  | Twice the factor applied to g_1009638 * def.f_c stored in g_1009658: 2 for +1.0, -1 for -0.5, 0 when unchanged. |
 | `ret` | output | int | 0 |  | Return value of ai_StartUseObjectAps. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |
-| `run_ret` | output | int | 0 |  | Return value of ai_RunUseObjectAps. Nonzero makes ai_RunSelectedMethod apply the desire effects. |
+| `run_ret` | output | int | 0 |  | Return value of ai_RunUseObjectAps. Nonzero makes am_ExecMethod apply the desire effects. |
 
 ## Sources
 

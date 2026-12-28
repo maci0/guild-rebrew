@@ -1,4 +1,4 @@
-# AI privilege dispatch (ai_DispatchPrivilege)
+# AI privilege dispatch (aimp_ExecActivePrivs)
 
 Generated from [`data/ai/ai-privilege-dispatch.json`](../../data/ai/ai-privilege-dispatch.json). Do not edit.
 
@@ -14,7 +14,7 @@ Turns a privilege order (kind 0x10) into a gm_CheckPrivilege call. The privilege
 
 Reviewed: a second reader compared every transition with the code.
 
-![AI privilege dispatch (ai_DispatchPrivilege)](../../svg/ai/ai-privilege-dispatch.svg)
+![AI privilege dispatch (aimp_ExecActivePrivs)](../../svg/ai/ai-privilege-dispatch.svg)
 
 ```mermaid
 stateDiagram-v2
@@ -69,7 +69,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `dispatch` | ai_DispatchPrivilege(actor, order, context) | A run routine forwards its two orders. |
+| `dispatch` | aimp_ExecActivePrivs(actor, order, context) | A run routine forwards its two orders. |
 
 ## Variables
 
@@ -88,7 +88,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_DispatchPrivilege` | C source | EXACT | GOLDTL `0x004aa550` | [`ai_privilegien.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_privilegien.c) |
+| `aimp_ExecActivePrivs` | C source | EXACT | GOLDTL `0x004aa550` | [`ai_privilegien.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_privilegien.c) |
 
 ## Notes
 

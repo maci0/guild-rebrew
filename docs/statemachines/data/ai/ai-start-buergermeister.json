@@ -84,7 +84,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "ai_PrepareBuildSite(0, actor, 1, ...) returns nonzero."
+      "doc": "amt_PssblGebaeudeBauen(0, actor, 1, ...) returns nonzero."
     },
     {
       "name": "worst",
@@ -332,7 +332,7 @@
         "target_type = 1"
       ],
       "calls": [
-        "ai_PrepareBuildSite",
+        "amt_PssblGebaeudeBauen",
         "gm_GetTypeProductValue"
       ],
       "returns": "0",
@@ -348,7 +348,7 @@
       ],
       "calls": [
         "gm_GetTypeProductValue",
-        "ai_PrepareBuildSite"
+        "amt_PssblGebaeudeBauen"
       ],
       "returns": "0x2e",
       "doc": "A new type 1 building is ordered on the prepared site.",

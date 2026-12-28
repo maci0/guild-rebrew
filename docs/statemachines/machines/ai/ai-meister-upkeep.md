@@ -4,7 +4,7 @@ Generated from [`data/ai/ai-meister-upkeep.json`](../../data/ai/ai-meister-upkee
 
 [Atlas](../../README.md) / [ai](README.md) / [All systems of the game](../app/game-systems.md) / [Computer players overview](ai-overview.md)
 
-The fixed order of housekeeping a workshop master (Meister) of the guard house, thieves' den or robber camp runs each time ai_EvaluateMeister visits its building: stock taking, supply planning, trade, staff, upgrades, upkeep purchases, worker training, and finally the trade's specific duty. It was read from the native call sequence of ai_CalcMeisterWache.
+The fixed order of housekeeping a workshop master (Meister) of the guard house, thieves' den or robber camp runs each time ai_CalcMeister visits its building: stock taking, supply planning, trade, staff, upgrades, upkeep purchases, worker training, and finally the trade's specific duty. It was read from the native call sequence of ai_CalcMeisterWache.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ai-meister-upkeep)
 
@@ -49,7 +49,7 @@ stateDiagram-v2
 | Plan supplies and arm workers |  | normal | The master makes sure his men get weapons and armor. ai_PlanMeisterSupplies decides what to stock, ai_ArmMeisterWorkers equips the men, and ai_MeisterCollectTrans gathers the carts. These three helpers are not covered by this machine and only their call order is recorded. |  |
 | Trade pass |  | normal | Carts are loaded with surplus and sent to buy what is missing. | [AI Meister trade pass](ai-meister-trade.md) |
 | Promote and hire |  | normal | At 07:00, 12:00 and 18:00 the master reviews its staff. | [Meister promotes and hires workers](ai-meister-worker-hiring.md) |
-| Capacity upgrade |  | normal | The master tries to get more storage space for his building. gm_TryAutoUpgradeBuildingSlots runs first, then the master's own paid upgrade request for the store. | [Meister requests a capacity upgrade (Ausbau)](ai-ausbau-upgrade-request.md) |
+| Capacity upgrade |  | normal | The master tries to get more storage space for his building. ai_MeisterLagerBauen runs first, then the master's own paid upgrade request for the store. | [Meister requests a capacity upgrade (Ausbau)](ai-ausbau-upgrade-request.md) |
 | Buy stall goods |  | normal | At 07:00, 12:00 or 18:00 the master may pay for a repair of the building and buy one missing building extension; a finished purchase step blocks further ones until the next round. | [AI Meister building upkeep purchases](ai-buy-stall-goods.md) |
 | Train workers |  | normal | Poorly trained idle workers are chosen once per round and up to two at a time are sent to train. | [Meister sends workers to training](ai-worker-training.md) |
 | Trade specific duty |  | normal | What the workshop exists for. For the guard house (Wache) this is the patrol and attack choice; the thief and robber masters have their own duty code not covered by this machine. | [Duty choice of the guard master (Wache)](ai-wache-duty.md) |
@@ -63,8 +63,8 @@ stateDiagram-v2
 | 2 | Collect goods and resources | next |  | Plan supplies and arm workers | The pass moves on: plan supplies and arm workers. |  | `ai_PlanMeisterSupplies` `ai_ArmMeisterWorkers` `ai_MeisterCollectTrans` | `0x00480381` |
 | 3 | Plan supplies and arm workers | next |  | Trade pass | The pass moves on: trade pass. |  | `ai_MeisterTrade` | `0x00480395` |
 | 4 | Trade pass | next |  | Promote and hire | The pass moves on: promote and hire. |  | `ai_ManageMeisterWorkers` | `0x0048039e` |
-| 5 | Promote and hire | next |  | Capacity upgrade | The pass moves on: capacity upgrade. |  | `gm_TryAutoUpgradeBuildingSlots` `ai_RequestAusbauUpgrade` | `0x004803ab` |
-| 6 | Capacity upgrade | next |  | Buy stall goods | The pass moves on: buy stall goods. |  | `ai_UpgradeMasterBuilding` | `0x004803b9` |
+| 5 | Promote and hire | next |  | Capacity upgrade | The pass moves on: capacity upgrade. |  | `ai_MeisterLagerBauen` `ai_RequestAusbauUpgrade` | `0x004803ab` |
+| 6 | Capacity upgrade | next |  | Buy stall goods | The pass moves on: buy stall goods. |  | `ai_MeisterUpgrades` | `0x004803b9` |
 | 7 | Buy stall goods | next |  | Train workers | The pass moves on: train workers. |  | `ai_PickWorkersForTraining` `ai_PostWorkerTraining` | `0x004803bf` |
 | 8 | Train workers | next |  | Trade specific duty | The pass moves on: trade specific duty. |  |  | `0x004803f9` |
 | 9 | Trade specific duty | next |  | Waiting for the next pass | The pass is over until the Meister evaluation visits the building again. |  |  | `0x00480c53` |
@@ -73,7 +73,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `pass` | ai_CalcMeisterWache(meister) | ai_EvaluateMeister routes the building to its master routine. |
+| `pass` | ai_CalcMeisterWache(meister) | ai_CalcMeister routes the building to its master routine. |
 | `next` | next call | The routine proceeds to its next call. |
 
 ## Variables

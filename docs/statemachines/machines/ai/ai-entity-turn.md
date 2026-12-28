@@ -72,7 +72,7 @@ stateDiagram-v2
 | 9 | Select a method | automatic | `busy != 0` | Not this entity's turn | The entity is busy with something, so no method is scored at all. The feud global is cleared. |  |  | `ai_UpdateEntityTurn:77` |
 | 10 | Select a method | automatic | `picked == 0` | Not this entity's turn | No method is worth doing. The feud global is cleared. |  | `ai_SelectEntityMethod` | `ai_UpdateEntityTurn:77` |
 | 11 | Select a method | automatic |  | Run it now? | The character has found a deed worth doing. The last test is whether it differs from the deed of the turn before. |  | `ai_SelectEntityMethod` | `ai_UpdateEntityTurn:78` |
-| 12 | Run it now? | automatic | `method_changed \|\| repeatable` | Not this entity's turn | The method is executed and its desire effects are applied. The feud global is cleared afterwards. | `ran = 1` | `ai_RunSelectedMethod` | `ai_UpdateEntityTurn:80` |
+| 12 | Run it now? | automatic | `method_changed \|\| repeatable` | Not this entity's turn | The method is executed and its desire effects are applied. The feud global is cleared afterwards. | `ran = 1` | `am_ExecMethod` | `ai_UpdateEntityTurn:80` |
 | 13 | Run it now? | automatic |  | Not this entity's turn | The same method as last turn and not repeatable: nothing runs. The feud global is cleared. |  |  | `ai_UpdateEntityTurn:83` |
 
 ## Events
@@ -95,7 +95,7 @@ stateDiagram-v2
 | `method_changed` | input | bool | 1 |  | entity+0x132 differs from its value before the selection. |
 | `repeatable` | input | bool | 0 |  | Flag 0x200 in the flags of the method now at +0x132. |
 | `hired` | output | int | 0 |  | Number of Meister hiring requests sent this turn. |
-| `ran` | output | bool | 0 |  | 1 when ai_RunSelectedMethod was called. |
+| `ran` | output | bool | 0 |  | 1 when am_ExecMethod was called. |
 
 ## Sources
 
@@ -110,6 +110,6 @@ stateDiagram-v2
 
 ## Notes
 
-- ai_SelectEntityMethod and ai_RunSelectedMethod form the decision loop documented by the other part of this slice (ai-decision-cycle).
+- ai_SelectEntityMethod and am_ExecMethod form the decision loop documented by the other part of this slice (ai-decision-cycle).
 - ai_IsEntityTurnActive: GOLD 0x0047dd80, GOLDDE 0x0047dd90, GOLDTL 0x0047d240 and GOLDDETL 0x0046c200.
 - The scan flagged a state write in this file: g_6f0468 is set to the feud target for the duration of the turn and cleared at the end (ai_UpdateEntityTurn:74,83).

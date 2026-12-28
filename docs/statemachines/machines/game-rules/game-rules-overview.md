@@ -93,7 +93,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `gm_UpdateAmbientAnimals` | C source | EXACT | GOLDTL `0x004bbd70` | [`animals.c`](../../../../src/Develop/DieGildeAddOn/auxillary/animals.c) |
 | `gm_HandleAllianceCommand` | C source | EXACT | GOLDTL `0x00549c50` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
-| `gm_TryAutoUpgradeBuildingSlots` | C source | EXACT | GOLDTL `0x00487970` | [`ai_meister.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister.c) |
+| `ai_MeisterLagerBauen` | C source | EXACT | GOLDTL `0x00487970` | [`ai_meister.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister.c) |
 | `gm_TryRecordCrime` | C source | EXACT | GOLDTL `0x004f4f60` | [`gesetz.c`](../../../../src/Develop/DieGildeAddOn/game/gesetz.c) |
 | `gm_HandleCannonAimInput` | C source | EXACT | GOLDTL `0x00536740` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 | `gm_StepCardGameRound` | C source | EXACT | GOLDDETL `0x00495950` | [`ai_kartenspiel.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_kartenspiel.c) |

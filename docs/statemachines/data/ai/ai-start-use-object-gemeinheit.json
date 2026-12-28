@@ -37,7 +37,7 @@
       "init": 0,
       "min": 0,
       "max": 6,
-      "doc": "Counts.total from gm_CheckEntityObjectSlots."
+      "doc": "Counts.total from amt_GetPlayerInventoryInfo."
     },
     {
       "name": "cnt_blocked",
@@ -226,7 +226,7 @@
       "to": "rejected",
       "guard": "(cnt_total == 6 && cnt_free == 0) || cnt_blocked == 0xc",
       "calls": [
-        "gm_CheckEntityObjectSlots"
+        "amt_GetPlayerInventoryInfo"
       ],
       "returns": "0",
       "src": "0x0049b1f0",

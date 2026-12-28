@@ -10294,7 +10294,7 @@ int cm_ExAdvanceGameTick(char* packet, char* result)
 			for (slot_index = 0; slot_index < 0x300; slot_index++) {
 				slot = &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[slot_index];
 				if (slot->entity_index != 0xffff) {
-					ai_EvaluateMeister((char*) slot);
+					ai_CalcMeister((char*) slot);
 				}
 			}
 			ai_StepEntityTurns();

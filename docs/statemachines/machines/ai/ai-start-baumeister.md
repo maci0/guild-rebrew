@@ -76,7 +76,7 @@ stateDiagram-v2
 | 11 | 1 in 8 roll | automatic | `rnd8 != 0` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartBaumeister:75` |
 | 12 | 1 in 8 roll | automatic | `free_other` | Selected (returns 0x2f or sub-method id) | The master builder will have a category 3 building of a type other than 9 or 10 (a well, by the run callback's log tag) raised to type 9. out2 names the last such building found. | `upgrade_to = 9`<br>`ret = 0x2f`<br>returns `0x2f` |  | `ai_StartBaumeister:78` |
 | 13 | 1 in 8 roll | automatic | `free_type9` | Selected (returns 0x2f or sub-method id) | No other building is free but a type 9 building is: it is upgraded to type 10. | `upgrade_to = 10`<br>`ret = 0x2f`<br>returns `0x2f` |  | `ai_StartBaumeister:87` |
-| 14 | 1 in 8 roll | automatic | `site_ok` | Selected (returns 0x2f or sub-method id) | Nothing can be upgraded, but a site for a new type 8 building was found. | `upgrade_to = 8`<br>`ret = 0x2f`<br>returns `0x2f` | `ai_PrepareBuildSite` | `ai_StartBaumeister:104` |
+| 14 | 1 in 8 roll | automatic | `site_ok` | Selected (returns 0x2f or sub-method id) | Nothing can be upgraded, but a site for a new type 8 building was found. | `upgrade_to = 8`<br>`ret = 0x2f`<br>returns `0x2f` | `amt_PssblGebaeudeBauen` | `ai_StartBaumeister:104` |
 | 15 | 1 in 8 roll | automatic |  | Rejected (returns 0) | Nothing to upgrade and no site for a new building. | returns `0` |  | `ai_StartBaumeister:110` |
 
 ## Events
@@ -101,7 +101,7 @@ stateDiagram-v2
 | `rnd8` | input | int | 0 | 0..7 | gm_RandomMod(8). |
 | `free_other` | input | bool | 0 |  | A category 3 building of a type other than 9 and 10 exists with flag bits 0x41 clear. |
 | `free_type9` | input | bool | 0 |  | A type 9 building exists with flag bits 0x41 clear. |
-| `site_ok` | input | bool | 1 |  | ai_PrepareBuildSite(0, entity, 1, {a 8, b 1}, ..., 1) returns nonzero. |
+| `site_ok` | input | bool | 1 |  | amt_PssblGebaeudeBauen(0, entity, 1, {a 8, b 1}, ..., 1) returns nonzero. |
 | `upgrade_to` | output | int | 0 | 8 = 8 new site, 9 = 9, 10 = 10 | Value written to out1.a on the 0x2f paths. |
 | `ret` | output | int | 0 |  | Return value of ai_StartBaumeister. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |
 

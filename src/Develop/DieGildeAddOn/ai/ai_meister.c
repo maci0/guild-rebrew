@@ -159,7 +159,7 @@ int plt_CheckZoneAvailability(int, unsigned int, unsigned int, int);
 char* plt_FindPlantInfo(int);
 
 /* ================================================================ */
-/* [1] ai_EvaluateMeister.c (0x0047de50) */
+/* [1] ai_CalcMeister.c (0x0047de50) */
 /* ================================================================ */
 #pragma pack(push, 1)
 /* SIZE 0x29 */
@@ -199,7 +199,7 @@ struct Ent4833a0;
 struct Ent4888a0;
 struct Ent488a20;
 struct WORKER_RECOVERY_UNIT;
-void ai_EvaluateMeister(char* ent);
+void ai_CalcMeister(char* ent);
 void ai_PlanResourceRestock(int building, char* pkt);
 void ai_ClearUnusedPlannedStorage(OBJECT_INSTANCE* x);
 void ai_UpdateMeisterBuilding(Master47de* master);
@@ -232,8 +232,8 @@ void ai_ManageMeisterWorkers(ENTITY_SLOT* meister);
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 void ai_TryHireWorker(ENTITY_SLOT* e);
 #endif
-void ai_UpgradeMasterBuilding(ENTITY_SLOT* actor);
-void gm_TryAutoUpgradeBuildingSlots(char* building, ENTITY_SLOT* owner, int chance);
+void ai_MeisterUpgrades(ENTITY_SLOT* actor);
+void ai_MeisterLagerBauen(char* building, ENTITY_SLOT* owner, int chance);
 void ai_RequestAusbauUpgrade(char* slot, ENTITY_SLOT* entity, int chance);
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 void ai_CountProductionGoodsKinds(int* ca, int* cb, PRODUCTION_GOODS_RECORD* n);
@@ -260,7 +260,7 @@ int ai_MeisterTradeFernEinkaufByRecipe(void* oArg, void* reqArg);
 
 /* ADDRESS: GOLDDETL 0x0046ce00 */
 /* ADDRESS: GOLDDE 0x0047e990 */
-void ai_EvaluateMeister(char* ent)
+void ai_CalcMeister(char* ent)
 {
 	Master47de* m = (Master47de*) ent;
 	char buf[0x100];
@@ -484,9 +484,9 @@ void ai_UpdateMeisterBuilding(Master47de* master)
 	}
 	ai_CollectBuildingGoodsPlan((ENTITY_SLOT*) bld, (OBJECT_INSTANCE*) prod, (char*) craft);
 	ai_ManageMeisterWorkers((ENTITY_SLOT*) bld);
-	gm_TryAutoUpgradeBuildingSlots((char*) craft, (ENTITY_SLOT*) bld, 0x4b);
+	ai_MeisterLagerBauen((char*) craft, (ENTITY_SLOT*) bld, 0x4b);
 	ai_RequestAusbauUpgrade((char*) craft, (ENTITY_SLOT*) bld, 0x19);
-	ai_UpgradeMasterBuilding((ENTITY_SLOT*) bld);
+	ai_MeisterUpgrades((ENTITY_SLOT*) bld);
 	found = 0;
 	if ((*(unsigned short*) ((char*) &gm_ClockTimestampNow + 0x4)) != 8 &&
 		(*(unsigned short*) ((char*) &gm_ClockTimestampNow + 0x4)) != 0xd) {
@@ -852,9 +852,9 @@ void ai_StartMeisterProduction(Master47de* master)
 	}
 	ai_CollectBuildingGoodsPlan((ENTITY_SLOT*) bld, (OBJECT_INSTANCE*) prod, (char*) craft);
 	ai_ManageMeisterWorkers((ENTITY_SLOT*) bld);
-	gm_TryAutoUpgradeBuildingSlots((char*) craft, (ENTITY_SLOT*) bld, 0x4b);
+	ai_MeisterLagerBauen((char*) craft, (ENTITY_SLOT*) bld, 0x4b);
 	ai_RequestAusbauUpgrade((char*) craft, (ENTITY_SLOT*) bld, 0x19);
-	ai_UpgradeMasterBuilding((ENTITY_SLOT*) bld);
+	ai_MeisterUpgrades((ENTITY_SLOT*) bld);
 	if ((*(unsigned short*) ((char*) &gm_ClockTimestampNow + 0x4)) != 8 &&
 		(*(unsigned short*) ((char*) &gm_ClockTimestampNow + 0x4)) != 0xd) {
 		for (i = 0; i < ai_GoodsPlanCount; i++) {
@@ -1356,9 +1356,9 @@ void ai_RunResourceMaster(ENTITY_SLOT* meister)
 	}
 
 	ai_ManageMeisterWorkers(meister);
-	gm_TryAutoUpgradeBuildingSlots((char*) craft, meister, 10);
+	ai_MeisterLagerBauen((char*) craft, meister, 10);
 	ai_RequestAusbauUpgrade((char*) craft, meister, 0x19);
-	ai_UpgradeMasterBuilding(meister);
+	ai_MeisterUpgrades(meister);
 
 	/* Once per round: ask for the setup of the first raw material entry of quantity 1.
 	 * item stays unset when this block is skipped, as in the native code: the test below
@@ -1858,9 +1858,9 @@ void ai_CalcMeisterWache(Master47de* master)
 		ai_MeisterTrade((ENTITY_SLOT*) master, (OBJECT_INSTANCE*) res);
 	}
 	ai_ManageMeisterWorkers((ENTITY_SLOT*) master);
-	gm_TryAutoUpgradeBuildingSlots(res, (ENTITY_SLOT*) master, 10);
+	ai_MeisterLagerBauen(res, (ENTITY_SLOT*) master, 10);
 	ai_RequestAusbauUpgrade(res, (ENTITY_SLOT*) master, 10);
-	ai_UpgradeMasterBuilding((ENTITY_SLOT*) master);
+	ai_MeisterUpgrades((ENTITY_SLOT*) master);
 	ai_PickWorkersForTraining((struct Ent4888a0*) master);
 	ai_PostWorkerTraining((struct WORKER_RECOVERY_UNIT*) master);
 	if (((unsigned short) gm_ClockTimestampNow.b <= 6) ||
@@ -2638,9 +2638,9 @@ void ai_CalcMeisterDiebe(ENTITY_SLOT* meister)
 		ai_MeisterTrade(meister, lager);
 	}
 	ai_ManageMeisterWorkers(meister);
-	gm_TryAutoUpgradeBuildingSlots((char*) lager, meister, 10);
+	ai_MeisterLagerBauen((char*) lager, meister, 10);
 	ai_RequestAusbauUpgrade((char*) lager, meister, 10);
-	ai_UpgradeMasterBuilding(meister);
+	ai_MeisterUpgrades(meister);
 	if (gm_ff_Objekt(HOME->object_list_head.s32, 2, 6, 0, 0x60)) {
 		ai_PickWorkersForTraining((struct Ent4888a0*) meister);
 	}
@@ -3154,9 +3154,9 @@ void ai_CalcMeisterRaeuber(Master47de* master)
 		ai_MeisterTrade(meister, (OBJECT_INSTANCE*) res);
 	}
 	ai_ManageMeisterWorkers(meister);
-	gm_TryAutoUpgradeBuildingSlots(res, meister, 10);
+	ai_MeisterLagerBauen(res, meister, 10);
 	ai_RequestAusbauUpgrade(res, meister, 10);
-	ai_UpgradeMasterBuilding(meister);
+	ai_MeisterUpgrades(meister);
 	ai_PickWorkersForTraining((struct Ent4888a0*) meister);
 	ai_PostWorkerTraining((struct WORKER_RECOVERY_UNIT*) meister);
 	if ((unsigned short) gm_ClockTimestampNow.b > 6 &&
@@ -3692,7 +3692,7 @@ void ai_CalcMeisterLager(char* meister)
 		if (warehouse == 0) {
 			return;
 		}
-		gm_TryAutoUpgradeBuildingSlots(warehouse, (ENTITY_SLOT*) meister, 0x14);
+		ai_MeisterLagerBauen(warehouse, (ENTITY_SLOT*) meister, 0x14);
 		ai_RequestAusbauUpgrade(warehouse, (ENTITY_SLOT*) meister, 0x32);
 		flag = 1;
 		s = (Slot*) gm_QueryBaseRegistry.lpObjekteINST;
@@ -3970,9 +3970,9 @@ void ai_PlanMasterProduction(Master47de* master)
 	}
 	ai_CollectBuildingGoodsPlan((ENTITY_SLOT*) e, (OBJECT_INSTANCE*) rec0, (char*) rec1);
 	ai_TryHireWorker((ENTITY_SLOT*) e);
-	gm_TryAutoUpgradeBuildingSlots((char*) rec1, (ENTITY_SLOT*) e, 0x4b);
+	ai_MeisterLagerBauen((char*) rec1, (ENTITY_SLOT*) e, 0x4b);
 	ai_RequestAusbauUpgrade((char*) rec1, (ENTITY_SLOT*) e, 0x19);
-	ai_UpgradeMasterBuilding((ENTITY_SLOT*) e);
+	ai_MeisterUpgrades((ENTITY_SLOT*) e);
 	ai_FlagWorkerTrainingNeeded((struct Ent488a20*) e);
 	ai_SendAction0x8f((char*) e);
 	ai_ClearWorkerAiFlag((Ent4833a0*) e);
@@ -4399,9 +4399,9 @@ void ai_RunWorkshopMaster(Master47de* master)
 	}
 	ai_CollectBuildingGoodsPlan((ENTITY_SLOT*) e, (OBJECT_INSTANCE*) rec, (char*) stk);
 	ai_ManageMeisterWorkers((ENTITY_SLOT*) e);
-	gm_TryAutoUpgradeBuildingSlots((char*) stk, (ENTITY_SLOT*) e, 0x4b);
+	ai_MeisterLagerBauen((char*) stk, (ENTITY_SLOT*) e, 0x4b);
 	ai_RequestAusbauUpgrade((char*) stk, (ENTITY_SLOT*) e, 0x19);
-	ai_UpgradeMasterBuilding((ENTITY_SLOT*) e);
+	ai_MeisterUpgrades((ENTITY_SLOT*) e);
 
 	found = 0;
 	if ((*(unsigned short*) ((char*) &gm_ClockTimestampNow + 0x4)) != 8 &&
@@ -6239,7 +6239,7 @@ void ai_TryHireWorker(ENTITY_SLOT* e)
 /* ADDRESS: GOLDDETL 0x00476420 */
 /* ADDRESS: GOLDTL 0x00487470 */
 /* ADDRESS: GOLDDE 0x00487fb0 */
-void ai_UpgradeMasterBuilding(ENTITY_SLOT* actor)
+void ai_MeisterUpgrades(ENTITY_SLOT* actor)
 {
 	unsigned int found;
 	int cand;
@@ -6427,7 +6427,7 @@ have:
 }
 
 /* ================================================================ */
-/* [27] gm_TryAutoUpgradeBuildingSlots.c (0x00487970) */
+/* [27] ai_MeisterLagerBauen.c (0x00487970) */
 /* ================================================================ */
 /* SIZE 0x21c */
 typedef struct Ent487970 {
@@ -6448,7 +6448,7 @@ typedef struct Race {
 /* ADDRESS: GOLDDETL 0x00476920 */
 /* ADDRESS: GOLD 0x004884a0 */
 /* ADDRESS: GOLDDE 0x004884b0 */
-void gm_TryAutoUpgradeBuildingSlots(char* building, ENTITY_SLOT* owner, int chance)
+void ai_MeisterLagerBauen(char* building, ENTITY_SLOT* owner, int chance)
 {
 	char msg[0xf8];
 	char buf[0x400];

@@ -79,9 +79,9 @@ stateDiagram-v2
 | 7 | Family situation | automatic | `courting && !partner_ok` | Rejected (returns 0) | The first courtship action naming the actor points to a person that no longer exists; the search stops there. | returns `0` | `he_StartHandlungSearch` `he_fn_Handlung` | `ai_StartUseDynastyObject:58` |
 | 8 | Family situation | automatic | `courting` | Inventory usable? | The actor is courting someone (action 0x41), so the courting object is the candidate. | `n = 1`<br>`object = 0x167` | `he_StartHandlungSearch` `he_fn_Handlung` `gm_LookupEntityRecordById` | `ai_StartUseDynastyObject:60` |
 | 9 | Family situation | automatic |  | Inventory usable? | The actor is single and not courting, so the partner search object is the candidate. | `n = 1`<br>`object = 0x170` | `he_StartHandlungSearch` `he_fn_Handlung` | `ai_StartUseDynastyObject:68` |
-| 10 | Inventory usable? | automatic | `(cnt_total == 6 && cnt_free == 0) \|\| cnt_blocked == n` | Rejected (returns 0) | No room for the object, or all candidates are blocked. | returns `0` | `gm_CheckEntityObjectSlots` | `ai_StartUseDynastyObject:79` |
-| 11 | Inventory usable? | automatic | `cnt_total < 6 && cnt_free == 0` | Delegate: buy a candidate object | The actor owns none of the candidates and has a free slot. |  | `gm_CheckEntityObjectSlots` `gm_RandomMod` | `ai_StartUseDynastyObject:89` |
-| 12 | Inventory usable? | automatic |  | switch (object id) | The actor owns a candidate and picks one at random. |  | `gm_CheckEntityObjectSlots` `gm_RandomMod` | `ai_StartUseDynastyObject:116` |
+| 10 | Inventory usable? | automatic | `(cnt_total == 6 && cnt_free == 0) \|\| cnt_blocked == n` | Rejected (returns 0) | No room for the object, or all candidates are blocked. | returns `0` | `amt_GetPlayerInventoryInfo` | `ai_StartUseDynastyObject:79` |
+| 11 | Inventory usable? | automatic | `cnt_total < 6 && cnt_free == 0` | Delegate: buy a candidate object | The actor owns none of the candidates and has a free slot. |  | `amt_GetPlayerInventoryInfo` `gm_RandomMod` | `ai_StartUseDynastyObject:89` |
+| 12 | Inventory usable? | automatic |  | switch (object id) | The actor owns a candidate and picks one at random. |  | `amt_GetPlayerInventoryInfo` `gm_RandomMod` | `ai_StartUseDynastyObject:116` |
 | 13 | Delegate: buy a candidate object | automatic | `sub_ret != 0` | Selected (returns 0x20 or sub-method id) | A purchase method takes the request and is returned in place of 0x20. | `ret = sub_ret` | `ai_SelectBestMethod` | `ai_StartUseDynastyObject:100` |
 | 14 | Delegate: buy a candidate object | automatic |  | Rejected (returns 0) | No method can buy the object now. | returns `0` |  | `ai_StartUseDynastyObject:103` |
 | 15 | switch (object id) | automatic | `object == 0x170` | Delegate: partner search | The partner search object has no target and is handed to a sub-method with request code 3. |  |  | `ai_StartUseDynastyObject:148` |
@@ -106,7 +106,7 @@ stateDiagram-v2
 | `single` | input | bool | 1 |  | Partner id at +0x5c is -1. |
 | `courting` | input | bool | 0 |  | An active action 0x41 names the actor (+0xac). |
 | `partner_ok` | input | bool | 1 |  | The other party of that action resolves. |
-| `cnt_total` | input | int | 0 | 0..6 | Counts.total from gm_CheckEntityObjectSlots. |
+| `cnt_total` | input | int | 0 | 0..6 | Counts.total from amt_GetPlayerInventoryInfo. |
 | `cnt_blocked` | input | int | 0 | 0..3 | Counts.blocked. |
 | `cnt_free` | input | int | 1 |  | Counts.free: owned usable objects. |
 | `sub_ret` | input | int | 11 |  | Return value of ai_SelectBestMethod. |

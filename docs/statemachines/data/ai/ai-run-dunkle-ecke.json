@@ -44,7 +44,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "ai_RequestBuyGood succeeded."
+      "doc": "aip_ExecDunkleEcke succeeded."
     },
     {
       "name": "visited",
@@ -65,14 +65,14 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Value returned to ai_RunSelectedMethod: the id of the method that was executed, or 0 when nothing was done."
+      "doc": "Value returned to am_ExecMethod: the id of the method that was executed, or 0 when nothing was done."
     }
   ],
   "events": [
     {
       "id": "run",
       "label": "ai_RunDunkleEcke()",
-      "doc": "ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
+      "doc": "am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
     }
   ],
   "initial": "idle",
@@ -90,7 +90,7 @@
     {
       "id": "goods-bought",
       "label": "Evidence bought",
-      "doc": "The visit flag was set and ai_RequestBuyGood bought the crime evidence: cm_RequestLinkEvidence gives it to the actor, who pays the tavern owner."
+      "doc": "The visit flag was set and aip_ExecDunkleEcke bought the crime evidence: cm_RequestLinkEvidence gives it to the actor, who pays the tavern owner."
     },
     {
       "id": "rejected",
@@ -134,7 +134,7 @@
       ],
       "calls": [
         "cm_RequestChangeBits",
-        "ai_RequestBuyGood"
+        "aip_ExecDunkleEcke"
       ],
       "returns": "0x32",
       "doc": "The character buys the evidence of a crime that the dark corner offers.",
@@ -152,7 +152,7 @@
       ],
       "calls": [
         "cm_RequestChangeBits",
-        "ai_RequestBuyGood"
+        "aip_ExecDunkleEcke"
       ],
       "returns": "0",
       "doc": "The purchase failed, but the visit flag is already set.",

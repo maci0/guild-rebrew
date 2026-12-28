@@ -50,7 +50,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "The executor (aip_Exec..., ai_DispatchPrivilege or ai_ExecuteAmtAction) returned nonzero."
+      "doc": "The executor (aip_Exec..., aimp_ExecActivePrivs or ai_ExecuteAmtAction) returned nonzero."
     },
     {
       "name": "flags_1e8",
@@ -71,32 +71,32 @@
     {
       "id": "run-drohen",
       "label": "ai_RunDrohen()",
-      "doc": "ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
+      "doc": "am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
     },
     {
       "id": "run-pamphlete",
       "label": "ai_RunPamphlete()",
-      "doc": "ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
+      "doc": "am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
     },
     {
       "id": "run-anschwaerzen",
       "label": "ai_RunAnschwaerzen()",
-      "doc": "ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
+      "doc": "am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
     },
     {
       "id": "run-beleidigen",
       "label": "ai_RunBeleidigen()",
-      "doc": "ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
+      "doc": "am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
     },
     {
       "id": "run-erpressen",
       "label": "ai_RunErpressen()",
-      "doc": "ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
+      "doc": "am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
     },
     {
       "id": "run-use-amt",
       "label": "ai_RunUseAmt()",
-      "doc": "ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
+      "doc": "am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
     }
   ],
   "initial": "idle",
@@ -219,7 +219,7 @@
         "ret = 0x2b"
       ],
       "calls": [
-        "ai_DispatchPrivilege"
+        "aimp_ExecActivePrivs"
       ],
       "returns": "0x2b",
       "doc": "The character insults (Beleidigen) the chosen person in public, using privilege 8.",
@@ -233,7 +233,7 @@
         "ret = 0"
       ],
       "calls": [
-        "ai_DispatchPrivilege"
+        "aimp_ExecActivePrivs"
       ],
       "returns": "0",
       "doc": "The game refused the deed (wrong order, missing right, target protected); nothing happens.",
@@ -248,7 +248,7 @@
         "ret = 0x2c"
       ],
       "calls": [
-        "ai_DispatchPrivilege"
+        "aimp_ExecActivePrivs"
       ],
       "returns": "0x2c",
       "doc": "The character blackmails (Erpressen) the chosen person, using privilege 4.",
@@ -262,7 +262,7 @@
         "ret = 0"
       ],
       "calls": [
-        "ai_DispatchPrivilege"
+        "aimp_ExecActivePrivs"
       ],
       "returns": "0",
       "doc": "The game refused the deed (wrong order, missing right, target protected); nothing happens.",

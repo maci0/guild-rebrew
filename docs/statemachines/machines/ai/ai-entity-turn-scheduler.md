@@ -56,7 +56,7 @@ stateDiagram-v2
 | 5 | How many slots this tick? | automatic | `carry5 + (minutes * 64) % 5 >= 5` | Visit slots | 12.8 slots per minute. The fractional rest has added up to a whole slot, which is visited now. | `visited = minutes * 64 / 5 + 1`<br>`carry5 = carry5 + (minutes * 64) % 5 - 5` |  | `ai_StepEntityTurns:33` |
 | 6 | How many slots this tick? | automatic |  | Visit slots | 12.8 slots per minute. The fractional rest is carried to the next tick. | `visited = minutes * 64 / 5`<br>`carry5 = carry5 + (minutes * 64) % 5` |  | `ai_StepEntityTurns:32` |
 | 7 | Visit slots | automatic |  | Waiting for the next tick | Every visited slot in use is processed and the cursor is saved for the next tick. An entity gets a decision turn only between hour 7 and 21, outside client mode flag 0x80, and for kinds other than 5 only when its id parity matches the hour. | `cursor = (cursor + visited) % 0x300` | `ai_RepairMeisterObjects` `ai_UpdateEntityTurn` `gm_IsLocalSimEntity` `cm_RequestChangeAttribute` | `ai_StepEntityTurns:47` |
-| 8 | any state | init |  | Waiting for the next tick | The AI starts over: the cursor goes back to slot 0, the carry is cleared and the saved timestamp is reset with unit 0 and sim_SetSyncParams(6, 0, 0). | `cursor = 0`<br>`carry5 = 0` | `sim_SetSyncParams` `am_InitMethods` | `ai_InitContextAndGoodsLists:3` |
+| 8 | any state | init |  | Waiting for the next tick | The AI starts over: the cursor goes back to slot 0, the carry is cleared and the saved timestamp is reset with unit 0 and sim_SetSyncParams(6, 0, 0). | `cursor = 0`<br>`carry5 = 0` | `sim_SetSyncParams` `am_Open` | `ai_InitContextAndGoodsLists:3` |
 
 ## Events
 

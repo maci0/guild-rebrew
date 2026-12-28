@@ -240,7 +240,7 @@
       "to": "rejected",
       "guard": "(cnt_total == 6 && cnt_free == 0) || cnt_blocked == 1",
       "calls": [
-        "gm_CheckEntityObjectSlots"
+        "amt_GetPlayerInventoryInfo"
       ],
       "returns": "0",
       "src": "ai_StartUseObjectMilitary:41",
@@ -250,7 +250,7 @@
       "from": "c-slots",
       "to": "c-own",
       "calls": [
-        "gm_CheckEntityObjectSlots"
+        "amt_GetPlayerInventoryInfo"
       ],
       "src": "ai_StartUseObjectMilitary:42",
       "doc": "This test is passed and the evaluation moves on to the next question."

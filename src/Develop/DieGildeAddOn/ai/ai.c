@@ -216,7 +216,7 @@ int ai_InitGoodsAndContext(void)
 	ai_NextTurnEntityIndex.last_timestamp.unit_0 = 0;
 	sim_SetSyncParams(((int) &ai_NextTurnEntityIndex.last_timestamp), 6, 0, 0);
 	ai_NextTurnEntityIndex.carry_accumulator = 0;
-	if (am_InitMethods() == 0) {
+	if (am_Open() == 0) {
 		return 0;
 	}
 
@@ -243,7 +243,7 @@ int ai_InitContextAndGoodsLists(void)
 	ai_NextTurnEntityIndex.last_timestamp.unit_0 = 0;
 	((void (*)(void*, int, int, int)) sim_SetSyncParams)(&ai_NextTurnEntityIndex.last_timestamp, 6, 0, 0);
 	ai_NextTurnEntityIndex.carry_accumulator = 0;
-	if (!am_InitMethods()) {
+	if (!am_Open()) {
 		return 0;
 	}
 	ai_WeaponEntries.ai_WeaponGoodsEnd = 0;
@@ -706,7 +706,7 @@ void ai_UpdateEntityTurn(AI_TURN_ENTITY* entity)
 	if (!*(unsigned char*) ((char*) entity + 0x1b1) && ai_SelectEntityMethod(*(unsigned short*) ((char*) entity))) {
 		if (*(unsigned char*) ((char*) entity + 0x132) != state ||
 			(ai_method_Tables.am_Methods[*(unsigned char*) ((char*) entity + 0x132)].flags & 0x200)) {
-			ai_RunSelectedMethod(*(unsigned short*) ((char*) entity));
+			am_ExecMethod(*(unsigned short*) ((char*) entity));
 		}
 	}
 	ai_FeudTargetEntity = 0;

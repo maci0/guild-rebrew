@@ -828,7 +828,7 @@
     "functions": ["d2_ShowWirtshausDialog"],
     "verdict": "part-of",
     "machine": "ui-d2-wirtshaus-contact-menu",
-    "reason": "Tavern dice game: offers a deal when a random draw is below the player's float at entity table +0x5c after hour 11 and with at least 10000 wealth (the float then decays to x * 0.66 - 0.1, or x * 0.66 - 0.02 without offer), resolves the deal side, then runs the turns through gm_ExecuteDiceStage, gm_UpdateDiceGameState and ai_EvalBlackjackAction and pays the winner; The native offer test and decay match the C."
+    "reason": "Tavern dice game: offers a deal when a random draw is below the player's float at entity table +0x5c after hour 11 and with at least 10000 wealth (the float then decays to x * 0.66 - 0.1, or x * 0.66 - 0.02 without offer), resolves the deal side, then runs the turns through ain_WSExecCommand, ain_WS_UpdateStatus and ain_WS_AIEvalCommand and pays the winner; The native offer test and decay match the C."
   },
   {
     "functions": ["d2_ShowWirtshausRoundResult"],

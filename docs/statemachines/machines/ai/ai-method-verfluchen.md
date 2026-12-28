@@ -68,7 +68,7 @@ stateDiagram-v2
 | Roll final strength |  | choice | The final curse strength is rolled between 0 and the affordable tier. |  |
 | Selected (returns 0x45) | `0x45` | normal | The method is a candidate: its id and the two request records can be stored on the entity (saved_method, +0x134, +0x14c) for the run callback. |  |
 | Execute curse |  | choice | The curse is cast: the actor is flagged, pays the price and the curse action is sent to the game. |  |
-| Executed |  | normal | The run callback reported success, so ai_RunSelectedMethod applies the desire effects of the method. |  |
+| Executed |  | normal | The run callback reported success, so am_ExecMethod applies the desire effects of the method. |  |
 
 ## Transitions
 
@@ -100,7 +100,7 @@ stateDiagram-v2
 | Event | Label | Notes |
 | --- | --- | --- |
 | `start` | ai_StartVerfluchen() | ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method. |
-| `run` | ai_RunVerfluchen() | ai_RunSelectedMethod calls the run callback with the entity and the two stored 0x18 byte argument records (entity+0x134, entity+0x14c). |
+| `run` | ai_RunVerfluchen() | am_ExecMethod calls the run callback with the entity and the two stored 0x18 byte argument records (entity+0x134, entity+0x14c). |
 
 ## Variables
 
@@ -118,7 +118,7 @@ stateDiagram-v2
 | `n` | internal | int | 0 |  | Curse strength tier. |
 | `cost` | output | int | 0 |  | Value written to out+0x10: max(n,1) * 32. |
 | `ret` | output | int | 0 |  | Return value of ai_StartVerfluchen. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |
-| `run_ret` | output | int | 0 |  | Return value of ai_RunVerfluchen. Nonzero makes ai_RunSelectedMethod apply the desire effects. |
+| `run_ret` | output | int | 0 |  | Return value of ai_RunVerfluchen. Nonzero makes am_ExecMethod apply the desire effects. |
 
 ## Sources
 

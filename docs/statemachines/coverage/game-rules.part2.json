@@ -306,7 +306,7 @@
     "reason": "Random pick of a head set."
   },
   {
-    "functions": ["gm_PickWirtshausGuest"],
+    "functions": ["ain_WSSetupAIPlayer"],
     "verdict": "stateless",
     "reason": "Rolls one tavern guest into a scratch record; nothing carries over to the next call."
   },
@@ -402,7 +402,7 @@
     "machine": "timed-object-expiry"
   },
   {
-    "functions": ["gm_TryAutoUpgradeBuildingSlots"],
+    "functions": ["ai_MeisterLagerBauen"],
     "verdict": "machine",
     "machine": "ai-slot-upgrade"
   },
@@ -465,7 +465,7 @@
     "reason": "Fills the six daylight phase times from the season table; the phases themselves are in d3-daylight-phase."
   },
   {
-    "functions": ["gm_UpdateDiceGameState"],
+    "functions": ["ain_WS_UpdateStatus"],
     "verdict": "machine",
     "machine": "dice-game-state"
   },

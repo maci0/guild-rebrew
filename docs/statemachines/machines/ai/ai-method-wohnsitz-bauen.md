@@ -100,7 +100,7 @@ stateDiagram-v2
 | Ask for a loan |  | choice | The loan method is called directly with a shortfall request (type 0x12). Its answer becomes the answer of this callback. | [AI method 0x33 Kredit Nehmen (pick)](ai-start-kredit-nehmen.md) |
 | Selected (returns 0x11 or 0x33) |  | normal | The method is a candidate: its id and the two request records can be stored on the entity (saved_method, +0x134, +0x14c) for the run callback. |  |
 | Upgrade or new construction? |  | choice | The stored second record tells the run callback whether an existing building is enlarged (type 4) or a new one goes up on a site. |  |
-| Executed |  | normal | The run callback reported success, so ai_RunSelectedMethod applies the desire effects of the method. |  |
+| Executed |  | normal | The run callback reported success, so am_ExecMethod applies the desire effects of the method. |  |
 | Run failed (returns 0) |  | normal | The run callback returned 0, so no desire effects are applied this turn. |  |
 
 ## Transitions
@@ -122,24 +122,24 @@ stateDiagram-v2
 | 12 | Own decision or request? | automatic | `req_type == 0` | Can the current home be enlarged? | No request came in, so the actor reviews its own housing. |  |  | `0x00497ec0` |
 | 13 | Own decision or request? | automatic | `req_type == 5` | Requested house: upgrade or new? | Another method asks for a specific house type. |  |  | `0x00497ec0` |
 | 14 | Own decision or request? | automatic |  | Rejected (returns 0) | A building reference (type 4) is accepted by the entry test but has no plan here. | returns `0` |  | `0x00497ec0` |
-| 15 | Can the current home be enlarged? | automatic | `has_home && home_is_house && !home_busy && (home_level < 2 \|\| home_level == 3) && site_ok` | Enlargement affordable? | The home is enlarged to the next type (4 to 5, 6 to 7). A home of type 7 cannot reach this branch (its level byte is 4); if it did, the native loop would read the stack slot before the type list, which holds the scan index of the residence building found (0x0049811d), not 0. | `plan = 1` | `ai_PrepareBuildSite` `gm_CalcBuildingCost` | `0x00498104` |
+| 15 | Can the current home be enlarged? | automatic | `has_home && home_is_house && !home_busy && (home_level < 2 \|\| home_level == 3) && site_ok` | Enlargement affordable? | The home is enlarged to the next type (4 to 5, 6 to 7). A home of type 7 cannot reach this branch (its level byte is 4); if it did, the native loop would read the stack slot before the type list, which holds the scan index of the residence building found (0x0049811d), not 0. | `plan = 1` | `amt_PssblGebaeudeBauen` `gm_CalcBuildingCost` | `0x00498104` |
 | 16 | Can the current home be enlarged? | automatic | `has_home && home_is_house && !home_busy && (home_level < 2 \|\| home_level == 3)` | Rejected (returns 0) | The site check for the enlargement failed. | returns `0` |  | `0x0049815f` |
 | 17 | Can the current home be enlarged? | automatic | `has_home && home_is_house && !home_busy && home_level == 5` | Rejected (returns 0) | A home with prototype level byte 5 is left alone. What level 5 stands for was not established. | returns `0` |  | `0x00497ec0` |
 | 18 | Can the current home be enlarged? | automatic |  | New type 6 house possible? | There is no home that can be enlarged, so a new house is planned, the better type 6 first. |  |  | `0x00497ec0` |
 | 19 | Enlargement affordable? | automatic | `price <= funds` | Selected (returns 0x11 or 0x33) | The character can afford to enlarge its home and will do so. out1 = {type 5, next house type, 1}, out2 = {type 4, home building id, 1}. | `ret = 0x11`<br>returns `0x11` |  | `0x00497ec0` |
 | 20 | Enlargement affordable? | automatic | `(price - funds) * 4 < price` | Ask for a loan | Less than a quarter of the price is missing, so the actor tries to borrow the difference. | `shortfall = price - funds` |  | `0x00497ec0` |
 | 21 | Enlargement affordable? | automatic |  | Rejected (returns 0) | Too much money is missing for a loan to make sense. | returns `0` |  | `0x00497ec0` |
-| 22 | New type 6 house possible? | automatic | `site_ok && price <= funds` | Selected (returns 0x11 or 0x33) | A type 6 house is affordable and a site exists. | `plan = 2`<br>`ret = 0x11`<br>returns `0x11` | `ai_PrepareBuildSite` `gm_CalcBuildingCost` | `0x00497ec0` |
+| 22 | New type 6 house possible? | automatic | `site_ok && price <= funds` | Selected (returns 0x11 or 0x33) | A type 6 house is affordable and a site exists. | `plan = 2`<br>`ret = 0x11`<br>returns `0x11` | `amt_PssblGebaeudeBauen` `gm_CalcBuildingCost` | `0x00497ec0` |
 | 23 | New type 6 house possible? | automatic | `site_ok && (price - funds) * 4 < price` | Ask for a loan | A type 6 house is nearly affordable, so the actor asks for a loan. | `plan = 2`<br>`shortfall = price - funds` |  | `0x00497ec0` |
 | 24 | New type 6 house possible? | automatic |  | New type 4 house possible? | Type 6 has no site or is far too expensive. The actor falls back to the cheaper type 4 house. |  |  | `0x00497ec0` |
-| 25 | New type 4 house possible? | automatic | `!site4_ok` | Rejected (returns 0) | No site for a type 4 house either. | returns `0` | `ai_PrepareBuildSite` | `0x00497ec0` |
+| 25 | New type 4 house possible? | automatic | `!site4_ok` | Rejected (returns 0) | No site for a type 4 house either. | returns `0` | `amt_PssblGebaeudeBauen` | `0x00497ec0` |
 | 26 | New type 4 house possible? | automatic | `price4 <= funds` | Selected (returns 0x11 or 0x33) | A type 4 house is affordable. | `plan = 3`<br>`ret = 0x11`<br>returns `0x11` | `gm_CalcBuildingCost` | `0x00497ec0` |
 | 27 | New type 4 house possible? | automatic | `(price4 - funds) * 4 < price4` | Ask for a loan | A type 4 house is nearly affordable, so the actor asks for a loan. | `plan = 3`<br>`shortfall = price4 - funds` |  | `0x00497ec0` |
 | 28 | New type 4 house possible? | automatic |  | Rejected (returns 0) | Even the cheap house is out of reach. | returns `0` |  | `0x00497ec0` |
 | 29 | Requested house: upgrade or new? | automatic | `has_home && (!home_is_house \|\| req_building - home_type != 1 \|\| home_type == 5 \|\| home_type == 7)` | Rejected (returns 0) | The requested type is not the direct successor of the current home, or the home is already the top of its line. | returns `0` |  | `0x00497ec0` |
-| 30 | Requested house: upgrade or new? | automatic | `has_home && site_ok` | Requested house affordable? | The home is upgraded to the requested type. The price is 30% of the new type's value. | `plan = 4` | `gm_GetTypeProductValue` `ai_PrepareBuildSite` | `0x00497ec0` |
+| 30 | Requested house: upgrade or new? | automatic | `has_home && site_ok` | Requested house affordable? | The home is upgraded to the requested type. The price is 30% of the new type's value. | `plan = 4` | `gm_GetTypeProductValue` `amt_PssblGebaeudeBauen` | `0x00497ec0` |
 | 31 | Requested house: upgrade or new? | automatic | `has_home` | Rejected (returns 0) | The site check for the requested upgrade failed. | returns `0` |  | `0x00497ec0` |
-| 32 | Requested house: upgrade or new? | automatic | `req_is_house && site_ok && kind5` | Requested house affordable? | The actor has no home and plans a new house of the requested type. Only entities of kind 5 do this. | `plan = 5` | `ai_PrepareBuildSite` `gm_CalcBuildingCost` | `0x00497ec0` |
+| 32 | Requested house: upgrade or new? | automatic | `req_is_house && site_ok && kind5` | Requested house affordable? | The actor has no home and plans a new house of the requested type. Only entities of kind 5 do this. | `plan = 5` | `amt_PssblGebaeudeBauen` `gm_CalcBuildingCost` | `0x00497ec0` |
 | 33 | Requested house: upgrade or new? | automatic |  | Rejected (returns 0) | The requested type is not a house, no site was found, or the actor is not of kind 5. | returns `0` |  | `0x00497ec0` |
 | 34 | Requested house affordable? | automatic | `price <= funds` | Selected (returns 0x11 or 0x33) | The actor can pay. The build order and the site record are returned to the requesting method. | `ret = 0x11`<br>returns `0x11` |  | `0x00497ec0` |
 | 35 | Requested house affordable? | automatic | `(price - funds) * 4 < price` | Ask for a loan | Less than a quarter of the price is missing, so the actor tries to borrow the difference. | `shortfall = price - funds` |  | `0x00497ec0` |
@@ -155,7 +155,7 @@ stateDiagram-v2
 | Event | Label | Notes |
 | --- | --- | --- |
 | `start` | ai_StartWohnsitzBauen() | ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method. |
-| `run` | ai_RunWohnsitzBauen() | ai_RunSelectedMethod calls the run callback with the entity and the two stored 0x18 byte argument records (entity+0x134, entity+0x14c). |
+| `run` | ai_RunWohnsitzBauen() | am_ExecMethod calls the run callback with the entity and the two stored 0x18 byte argument records (entity+0x134, entity+0x14c). |
 
 ## Variables
 
@@ -174,9 +174,9 @@ stateDiagram-v2
 | `req_building` | input | int | 5 | 0..255 | Building type id in the incoming request (request+4). |
 | `req_is_house` | input | bool | 1 |  | The requested type's prototype class byte is 2. |
 | `kind5` | input | bool | 1 |  | Entity kind byte (+2) is 5. |
-| `site_ok` | input | bool | 1 |  | ai_PrepareBuildSite succeeds for the first plan (upgrade, type 6, or the request). |
+| `site_ok` | input | bool | 1 |  | amt_PssblGebaeudeBauen succeeds for the first plan (upgrade, type 6, or the request). |
 | `price` | input | int | 10000 |  | Price of the first plan: gm_CalcBuildingCost, or 0.3 * gm_GetTypeProductValue for a requested upgrade. |
-| `site4_ok` | input | bool | 1 |  | ai_PrepareBuildSite succeeds for a new type 4 house. |
+| `site4_ok` | input | bool | 1 |  | amt_PssblGebaeudeBauen succeeds for a new type 4 house. |
 | `price4` | input | int | 5000 |  | gm_CalcBuildingCost(actor, 4). |
 | `funds` | input | int | 20000 |  | 0.66 * gm_GetSeasonTreasury(actor, active town). |
 | `loan_ret` | input | int | 51 |  | Return value of ai_StartKreditNehmen(0x11, actor, phase, ...). |
@@ -185,7 +185,7 @@ stateDiagram-v2
 | `shortfall` | output | int | 0 |  | Amount written to the loan request (type 0x12). |
 | `plan` | output | int | 0 | 0 = nothing, 1 = enlarge home, 2 = new house type 6, 3 = new house type 4, 4 = requested upgrade, 5 = requested new house | What the pick callback settled on. |
 | `ret` | output | int | 0 |  | Return value of ai_StartWohnsitzBauen. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |
-| `run_ret` | output | int | 0 |  | Return value of ai_RunWohnsitzBauen. Nonzero makes ai_RunSelectedMethod apply the desire effects. |
+| `run_ret` | output | int | 0 |  | Return value of ai_RunWohnsitzBauen. Nonzero makes am_ExecMethod apply the desire effects. |
 
 ## Sources
 

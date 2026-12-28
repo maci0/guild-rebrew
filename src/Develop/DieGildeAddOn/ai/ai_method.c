@@ -70,7 +70,7 @@ AI_METHOD_TABLES ai_method_Tables;
 /* ADDRESS: GOLDDETL 0x004832e0 */
 /* ADDRESS: GOLD 0x00494e60 */
 /* ADDRESS: GOLDDE 0x00494e70 */
-int am_InitMethods(void)
+int am_Open(void)
 {
 	AM_METHOD tmp;
 	unsigned int nmeth;
@@ -600,7 +600,7 @@ int ai_SelectBestMethod(int who, int idx, int arg, void* out1_p, void* out2_p)
 /* ADDRESS: GOLDTL 0x00495690 */
 /* ADDRESS: GOLDDETL 0x00484150 */
 /* ADDRESS: GOLDDE 0x00495ce0 */
-int ai_RunSelectedMethod(int entity_idx)
+int am_ExecMethod(int entity_idx)
 {
 	ENTITY_RECORD* entity;
 	void* run_method;

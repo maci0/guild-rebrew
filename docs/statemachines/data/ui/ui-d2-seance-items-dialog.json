@@ -42,7 +42,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "gm_CheckEntityObjectSlots fills the counts {total, blocked, free}, which the C names n, total and x. True when the player carries 6 objects (kind 9 not counted) and none of them is a seance object usable now (free == 0), or when all 15 seance objects count as blocked: owned but active or masked by entity+0x1ec, or not owned but masked."
+      "doc": "amt_GetPlayerInventoryInfo fills the counts {total, blocked, free}, which the C names n, total and x. True when the player carries 6 objects (kind 9 not counted) and none of them is a seance object usable now (free == 0), or when all 15 seance objects count as blocked: owned but active or masked by entity+0x1ec, or not owned but masked."
     },
     {
       "name": "outcome",
@@ -133,7 +133,7 @@
       "event": "ritual-done",
       "src": "d2_RunSeanceItemsDialog:33",
       "calls": [
-        "gm_CheckEntityObjectSlots",
+        "amt_GetPlayerInventoryInfo",
         "gm_RandomMod",
         "gv_CalcSeanceBonus",
         "gm_RandomFloat01",

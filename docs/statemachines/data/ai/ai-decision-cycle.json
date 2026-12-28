@@ -21,7 +21,7 @@
       "basis": "source"
     },
     {
-      "function": "ai_RunSelectedMethod",
+      "function": "am_ExecMethod",
       "module": "GOLDTL",
       "va": "0x00495690",
       "basis": "source"
@@ -157,7 +157,7 @@
       "to": "running",
       "event": "step",
       "calls": [
-        "ai_RunSelectedMethod"
+        "am_ExecMethod"
       ],
       "doc": "A new plan exists and is carried out now.",
       "src": "ai_UpdateEntityTurn:80"
@@ -171,7 +171,7 @@
         "executed = pick"
       ],
       "doc": "The action was sent to the game. The character's drives are relieved by half of the goal and executed methods' effects, drive 0xd rises by 500 or 250, and a watched entity's feud counter grows by 2 or 1.",
-      "src": "ai_RunSelectedMethod:53"
+      "src": "am_ExecMethod:53"
     },
     {
       "from": "running",
@@ -181,7 +181,7 @@
         "executed = 0"
       ],
       "doc": "The stored method has no run routine or the run routine returned 0. No request is sent, but a watched entity's feud counter (+0x215) grows by 3.",
-      "src": "ai_RunSelectedMethod:62"
+      "src": "am_ExecMethod:62"
     }
   ],
   "notes": [

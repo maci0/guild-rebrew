@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 702 1000" width="702" height="1000" role="img" aria-labelledby="t d" data-machine="ai-method-use-privs" data-key="9ce319d678f9" data-body="0 74 702 926">
-<title id="t">AI method 0x2d Use Privs</title><desc id="d">Computer player method 0x2d: use an office privilege (Privileg). The pick callback asks ai_SelectPrivTarget for a privilege and target. The run callback forwards to ai_DispatchPrivilege.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 702 1000" width="702" height="1000" role="img" aria-labelledby="t d" data-machine="ai-method-use-privs" data-key="2b3a4d80694c" data-body="0 74 702 926">
+<title id="t">AI method 0x2d Use Privs</title><desc id="d">Computer player method 0x2d: use an office privilege (Privileg). The pick callback asks ai_SelectPrivTarget for a privilege and target. The run callback forwards to aimp_ExecActivePrivs.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
@@ -132,7 +132,7 @@
 </g>
 <g class="fa-state fa-choice" data-id="r-dispatch">
 <rect x="346" y="346" width="205" height="44" rx="22"/>
-<text x="448.5" y="373" text-anchor="middle">ai_DispatchPrivilege</text>
+<text x="448.5" y="373" text-anchor="middle">aimp_ExecActivePrivs</text>
 </g>
 <g class="fa-state" data-id="run-ok">
 <rect x="316" y="512" width="111" height="44" rx="22"/>

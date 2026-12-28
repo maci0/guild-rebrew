@@ -57,7 +57,7 @@
       "role": "input",
       "type": "int",
       "init": 500,
-      "doc": "gm_CalcBuildingRepairCost(building, percent)."
+      "doc": "amt_CalcBuildingRepairCost(building, percent)."
     },
     {
       "name": "preset_found",
@@ -208,7 +208,7 @@
       "guard": "cost == 0 || cost > treasury * 95 / 100",
       "calls": [
         "gm_GetSeasonTreasury",
-        "gm_CalcBuildingRepairCost"
+        "amt_CalcBuildingRepairCost"
       ],
       "returns": "0",
       "src": "ai_StartRepairBuilding:61",
@@ -246,7 +246,7 @@
       "to": "rejected",
       "guard": "cost == 0 || cost > budget",
       "calls": [
-        "gm_CalcBuildingRepairCost"
+        "amt_CalcBuildingRepairCost"
       ],
       "returns": "0",
       "src": "ai_StartRepairBuilding:57",

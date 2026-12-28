@@ -543,7 +543,7 @@ int ai_RegisterSocialMethods(char* e)
 	}
 	d.type = 0x44;
 	strcpy(d.name, "Blutrache");
-	d.score = ai_ComputeBaseActionScore;
+	d.score = amt_EvalDesireStd;
 	d.start = ai_StartBlutrache;
 	d.run = ai_RunBlutrache;
 	d.flags = 0x1c3;
@@ -595,7 +595,7 @@ int ai_RegisterSocialMethods(char* e)
 	}
 	d.type = 0x45;
 	strcpy(d.name, "Verfluchen");
-	d.score = ai_ComputeBaseActionScore;
+	d.score = amt_EvalDesireStd;
 	d.start = ai_StartVerfluchen;
 	d.run = ai_RunVerfluchen;
 	d.flags = 0x1c3;
@@ -647,7 +647,7 @@ int ai_RegisterSocialMethods(char* e)
 	}
 	d.type = 0x46;
 	strcpy(d.name, "Theater");
-	d.score = ai_ComputeBaseActionScore;
+	d.score = amt_EvalDesireStd;
 	d.start = ai_StartTheater;
 	d.run = ai_RunTheater;
 	d.flags = 1;
@@ -699,7 +699,7 @@ int ai_RegisterSocialMethods(char* e)
 	}
 	d.type = 0x47;
 	strcpy(d.name, "Ehrerbietung");
-	d.score = ai_ComputeBaseActionScore;
+	d.score = amt_EvalDesireStd;
 	d.start = ai_StartEhrerbietung;
 	d.run = ai_RunEhrerbietung;
 	d.flags = 3;

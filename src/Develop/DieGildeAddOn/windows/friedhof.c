@@ -502,7 +502,7 @@ float gm_RandomFloat01(void);
 void gm_IncreaseEntityStat(ENTITY_RECORD*, int);
 void cm_RequestMoveCredits(int, int, unsigned char, int);
 void evt_ExitScript(char*);
-void gm_CheckEntityObjectSlots(ENTITY_RECORD*, int, struct offer*, struct level*);
+void amt_GetPlayerInventoryInfo(ENTITY_RECORD*, int, struct offer*, struct level*);
 int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 int d3snd_PlaySoundEffect(int, int, char*, int);
 void cm_RequestChangeBits(int, int, int, int, int);
@@ -2624,7 +2624,7 @@ void d2_RunSeanceItemsDialog(char* e, char* res)
 	list[12].id = 0x2c0;
 	list[13].id = 0x2be;
 	list[14].id = 0x2b9;
-	gm_CheckEntityObjectSlots(
+	amt_GetPlayerInventoryInfo(
 		((ENTITY_RECORD*) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[gm_LocalPlayerSlot]),
 		0xf,
 		list,

@@ -164,7 +164,7 @@ void d3_SelectSceneContext(int, int);
 EVT_SCRIPT_RECORD* evt_OpenScript(char*);
 void evt_RunScriptWithCommandline(void*, int, int);
 void gm_GenerateShuffledIndices(int, int*);
-void gm_CheckEntityObjectSlots(char* entity, int slotCount, HE_YIELD_SLOT* slots, HE_YIELD_COUNTS* counts);
+void amt_GetPlayerInventoryInfo(char* entity, int slotCount, HE_YIELD_SLOT* slots, HE_YIELD_COUNTS* counts);
 int cm_SendSellObjekt(int targetId, int buildingId, int itemId, int amount, unsigned char marketId, int flags);
 float gm_GetSeasonPrice(int id, unsigned char a);
 int gm_IsEntityAtBuilding(char*, char*);
@@ -896,7 +896,7 @@ void he_AwardEvent0a1Yield(char* entity)
 		object_id++;
 	}
 	if (slot_count != 0) {
-		gm_CheckEntityObjectSlots((char*) ownerRec, slot_count, slots, &counts);
+		amt_GetPlayerInventoryInfo((char*) ownerRec, slot_count, slots, &counts);
 		sale_count = 0;
 		for (slot = slots, object_id = (unsigned short*) (entity + 0xc8); slot_count > 0;
 			 object_id++, slot++, slot_count--) {
@@ -1236,7 +1236,7 @@ void he_RewardRandomItemOrGold0a4(ENTITY_SLOT* h)
 
 	memset(&o, 0, sizeof(o));
 	o.good = gm_PickRandomOfferId(3, 6);
-	gm_CheckEntityObjectSlots((char*) h, 1, &o, &lv);
+	amt_GetPlayerInventoryInfo((char*) h, 1, &o, &lv);
 	if (o.seller != 0) {
 		if (*(int*) (o.seller + 0xe) >= 3) {
 			cm_RequestTransferCurrencyNoKill(

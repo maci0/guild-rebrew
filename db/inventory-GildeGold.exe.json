@@ -8432,7 +8432,7 @@
   {
     "va": 4712848,
     "size": 654,
-    "name": "fcn.0047e990"
+    "name": "ai_CalcMeister"
   },
   {
     "va": 4713504,
@@ -8566,12 +8566,12 @@
   {
     "va": 4751280,
     "size": 1266,
-    "name": "fcn.00487fb0"
+    "name": "ai_MeisterUpgrades"
   },
   {
     "va": 4752560,
     "size": 649,
-    "name": "fcn.004884b0"
+    "name": "ai_MeisterLagerBauen"
   },
   {
     "va": 4753216,
@@ -9056,42 +9056,42 @@
   {
     "va": 4796368,
     "size": 560,
-    "name": "fcn.00492fd0"
+    "name": "ain_WSSetupAIPlayer"
   },
   {
     "va": 4796928,
     "size": 400,
-    "name": "fcn.00493200"
+    "name": "ain_InitWuerfelspiel"
   },
   {
     "va": 4797328,
     "size": 64,
-    "name": "fcn.00493390"
+    "name": "ain_WSCommandPossible"
   },
   {
     "va": 4797392,
     "size": 80,
-    "name": "fcn.004933d0"
+    "name": "ain_WSUpdateCommandStatus"
   },
   {
     "va": 4797472,
     "size": 890,
-    "name": "fcn.00493420"
+    "name": "ain_WSEvalWurf"
   },
   {
     "va": 4798368,
     "size": 232,
-    "name": "fcn.004937a0"
+    "name": "ain_WSExecCommand"
   },
   {
     "va": 4798608,
     "size": 432,
-    "name": "fcn.00493890"
+    "name": "ain_WS_AIEvalCommand"
   },
   {
     "va": 4799040,
     "size": 405,
-    "name": "fcn.00493a40"
+    "name": "ain_WS_UpdateStatus"
   },
   {
     "va": 4799456,
@@ -9227,7 +9227,7 @@
   {
     "va": 4804208,
     "size": 1700,
-    "name": "fcn.00494e70"
+    "name": "am_Open"
   },
   {
     "va": 4805920,
@@ -9262,7 +9262,7 @@
   {
     "va": 4807904,
     "size": 497,
-    "name": "fcn.00495ce0"
+    "name": "am_ExecMethod"
   },
   {
     "va": 4808416,
@@ -10199,7 +10199,7 @@
   {
     "va": 4868512,
     "size": 309,
-    "name": "fcn.004a49a0"
+    "name": "amt_EvalDesireStd"
   },
   {
     "va": 4868832,
@@ -10214,17 +10214,17 @@
   {
     "va": 4869680,
     "size": 64,
-    "name": "fcn.004a4e30"
+    "name": "amt_CalcBuildingRepairCost"
   },
   {
     "va": 4869744,
     "size": 718,
-    "name": "fcn.004a4e70"
+    "name": "amt_FindBauplatz"
   },
   {
     "va": 4870464,
     "size": 480,
-    "name": "fcn.004a5140"
+    "name": "amt_PssblGebaeudeBauen"
   },
   {
     "va": 4870944,
@@ -10239,7 +10239,7 @@
   {
     "va": 4872032,
     "size": 358,
-    "name": "fcn.004a5760"
+    "name": "amt_GetPlayerInventoryInfo"
   },
   {
     "va": 4872400,
@@ -10543,7 +10543,7 @@
   {
     "va": 4891696,
     "size": 328,
-    "name": "fcn.004aa430"
+    "name": "aimp_ExecActivePrivs"
   },
   {
     "va": 4892032,
@@ -10603,7 +10603,7 @@
   {
     "va": 4895424,
     "size": 288,
-    "name": "fcn.004ab2c0"
+    "name": "aip_ExecDunkleEcke"
   },
   {
     "va": 4895712,

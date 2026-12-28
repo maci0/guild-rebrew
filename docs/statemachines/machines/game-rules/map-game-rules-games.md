@@ -37,7 +37,7 @@ stateDiagram-v2
 | Rules waiting |  | initial | No rule is being applied. The world waits for a tick, a round end or an order. |  |
 | Card game round sequencer |  | normal | Advances one round of the tavern card game. Each call runs the step for the current state and returns a flag word that tells the dialog what to do before the next call. | [Card game round sequencer](card-game-round.md) |
 | Tavern card game session |  | normal | Life of one card game in the Wirtshaus (tavern): gm_InitCardGame seats the local player against two random guests and sets the stake, each round takes an ante, and gm_SettleCardGameRound pays the pot to the player on a win. | [Tavern card game session](card-game-session.md) |
-| Tavern dice game state |  | normal | Decides whose turn it is and who wins the Wirtshaus (tavern) dice game. Each call of gm_UpdateDiceGameState looks at both sides (dice thrown, status) and moves game field +8 to the next turn or to a result. | [Tavern dice game state](dice-game-state.md) |
+| Tavern dice game state |  | normal | Decides whose turn it is and who wins the Wirtshaus (tavern) dice game. Each call of ain_WS_UpdateStatus looks at both sides (dice thrown, status) and moves game field +8 to the next turn or to a result. | [Tavern dice game state](dice-game-state.md) |
 
 ## Transitions
 
@@ -65,13 +65,13 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `gm_StepCardGameRound` | C source | EXACT | GOLDDETL `0x00495950` | [`ai_kartenspiel.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_kartenspiel.c) |
 | `gm_InitCardGame` | C source | EXACT | GOLDTL `0x004a6bb0` | [`ai_kartenspiel.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_kartenspiel.c) |
-| `gm_UpdateDiceGameState` | C source | EXACT | GOLDTL `0x00493000` | [`ai_entscheidungen.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c) |
+| `ain_WS_UpdateStatus` | C source | EXACT | GOLDTL `0x00493000` | [`ai_entscheidungen.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c) |
 
 ## Sub-machines
 
 - [Card game round sequencer](card-game-round.md): Advances one round of the tavern card game. Each call runs the step for the current state and returns a flag word that tells the dialog what to do before the next call.
 - [Tavern card game session](card-game-session.md): Life of one card game in the Wirtshaus (tavern): gm_InitCardGame seats the local player against two random guests and sets the stake, each round takes an ante, and gm_SettleCardGameRound pays the pot to the player on a win.
-- [Tavern dice game state](dice-game-state.md): Decides whose turn it is and who wins the Wirtshaus (tavern) dice game. Each call of gm_UpdateDiceGameState looks at both sides (dice thrown, status) and moves game field +8 to the next turn or to a result.
+- [Tavern dice game state](dice-game-state.md): Decides whose turn it is and who wins the Wirtshaus (tavern) dice game. Each call of ain_WS_UpdateStatus looks at both sides (dice thrown, status) and moves game field +8 to the next turn or to a result.
 
 ## Notes
 

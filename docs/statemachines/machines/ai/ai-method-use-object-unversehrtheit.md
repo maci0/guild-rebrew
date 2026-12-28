@@ -73,7 +73,7 @@ stateDiagram-v2
 | Selected (returns sub-method id) |  | normal | The method is a candidate: its id and the two request records can be stored on the entity (saved_method, +0x134, +0x14c) for the run callback. |  |
 | Item and definition present? |  | choice | The run step looks for the chosen object in the actor's inventory and for its special object definition. |  |
 | gm_UseSpecialObject |  | choice | The actor uses the object through the shared special object routine, which returns 1 on success and sets the request result-text flag (for object 0x175 only on a roll of at least 0.66). |  |
-| Executed |  | normal | The run callback reported success, so ai_RunSelectedMethod applies the desire effects of the method. |  |
+| Executed |  | normal | The run callback reported success, so am_ExecMethod applies the desire effects of the method. |  |
 | Run failed (returns 0) |  | normal | The run callback returned 0, so no desire effects are applied this turn. |  |
 
 ## Transitions
@@ -91,10 +91,10 @@ stateDiagram-v2
 | 8 | Pick object id | automatic | `x2c != 0` | Inventory slot check | The actor's field +0x2c is set (its meaning is not established), which makes object 0x17e the one to use. | `object_id = 0x17e` |  | `ai_StartUseObjectUnversehrtheit:15` |
 | 9 | Pick object id | automatic | `rnd3 == 0` | Inventory slot check | A one in three roll lets an actor without that field go for object 0x175. | `object_id = 0x175` | `gm_RandomMod` | `ai_StartUseObjectUnversehrtheit:18` |
 | 10 | Pick object id | automatic |  | Rejected (returns 0) | The roll failed, so the actor does not think about health objects this turn. | returns `0` |  | `ai_StartUseObjectUnversehrtheit:21` |
-| 11 | Inventory slot check | automatic | `(cnt_total == 6 && cnt_free == 0) \|\| cnt_blocked == 1` | Rejected (returns 0) | Inventory full without the object, or the object is blocked. | returns `0` | `gm_CheckEntityObjectSlots` | `ai_StartUseObjectUnversehrtheit:24` |
-| 12 | Inventory slot check | automatic | `cnt_total < 6 && cnt_free == 0` | Delegate: buy the object | The actor does not own the object but has a free slot, so it plans to buy one. |  | `gm_CheckEntityObjectSlots` | `ai_StartUseObjectUnversehrtheit:25` |
-| 13 | Inventory slot check | automatic | `cnt_free != 0` | Delegate: use the owned object | The actor owns a usable copy, so it plans to use it. |  | `gm_CheckEntityObjectSlots` | `ai_StartUseObjectUnversehrtheit:40` |
-| 14 | Inventory slot check | automatic |  | Rejected (returns 0) | No free slot and nothing usable: the method is dropped. | returns `0` | `gm_CheckEntityObjectSlots` | `ai_StartUseObjectUnversehrtheit:57` |
+| 11 | Inventory slot check | automatic | `(cnt_total == 6 && cnt_free == 0) \|\| cnt_blocked == 1` | Rejected (returns 0) | Inventory full without the object, or the object is blocked. | returns `0` | `amt_GetPlayerInventoryInfo` | `ai_StartUseObjectUnversehrtheit:24` |
+| 12 | Inventory slot check | automatic | `cnt_total < 6 && cnt_free == 0` | Delegate: buy the object | The actor does not own the object but has a free slot, so it plans to buy one. |  | `amt_GetPlayerInventoryInfo` | `ai_StartUseObjectUnversehrtheit:25` |
+| 13 | Inventory slot check | automatic | `cnt_free != 0` | Delegate: use the owned object | The actor owns a usable copy, so it plans to use it. |  | `amt_GetPlayerInventoryInfo` | `ai_StartUseObjectUnversehrtheit:40` |
+| 14 | Inventory slot check | automatic |  | Rejected (returns 0) | No free slot and nothing usable: the method is dropped. | returns `0` | `amt_GetPlayerInventoryInfo` | `ai_StartUseObjectUnversehrtheit:57` |
 | 15 | Delegate: buy the object | automatic | `sub_ret != 0` | Selected (returns sub-method id) | out1 = a, out2 = b. The returned sub-method runs instead of 0x1f. | `ret = sub_ret` | `ai_SelectBestMethod` | `ai_StartUseObjectUnversehrtheit:33` |
 | 16 | Delegate: buy the object | automatic |  | Rejected (returns 0) | No method can obtain the missing object right now, so the plan is dropped for this turn. | returns `0` | `ai_SelectBestMethod` | `ai_StartUseObjectUnversehrtheit:38` |
 | 17 | Delegate: use the owned object | automatic | `sub_ret != 0` | Selected (returns sub-method id) | The character will use the health object it owns, through the method that answered the request. The order records are out1 = b and out2 = a. | `ret = sub_ret` | `ai_SelectBestMethod` | `ai_StartUseObjectUnversehrtheit:48` |
@@ -112,7 +112,7 @@ stateDiagram-v2
 | Event | Label | Notes |
 | --- | --- | --- |
 | `start` | ai_StartUseObjectUnversehrtheit() | ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method. |
-| `run` | ai_RunUseObjectUnversehrtheit() | ai_RunSelectedMethod calls the run callback with the entity and the two stored 0x18 byte argument records (entity+0x134, entity+0x14c). |
+| `run` | ai_RunUseObjectUnversehrtheit() | am_ExecMethod calls the run callback with the entity and the two stored 0x18 byte argument records (entity+0x134, entity+0x14c). |
 
 ## Variables
 
@@ -122,9 +122,9 @@ stateDiagram-v2
 | `busy` | input | int | 0 |  | Third argument: request code of a parent method. Nonzero rejects. |
 | `x2c` | input | int | 0 |  | entity+0x2c. Nonzero selects object 0x17e. |
 | `rnd3` | input | int | 0 | 0..2 | gm_RandomMod(3), only read when entity+0x2c is 0. |
-| `cnt_total` | input | int | 0 | 0..6 | Counts.total from gm_CheckEntityObjectSlots. |
-| `cnt_blocked` | input | int | 0 |  | Counts.blocked from gm_CheckEntityObjectSlots. |
-| `cnt_free` | input | int | 0 |  | Counts.free from gm_CheckEntityObjectSlots: the object is owned and usable. |
+| `cnt_total` | input | int | 0 | 0..6 | Counts.total from amt_GetPlayerInventoryInfo. |
+| `cnt_blocked` | input | int | 0 |  | Counts.blocked from amt_GetPlayerInventoryInfo. |
+| `cnt_free` | input | int | 0 |  | Counts.free from amt_GetPlayerInventoryInfo: the object is owned and usable. |
 | `sub_ret` | input | int | 11 |  | Return value of ai_SelectBestMethod (method id of the chosen sub-method, 0 for none). |
 | `item_found` | input | bool | 1 |  | gm_ff_Objekt finds the item named in args[1] in the entity inventory. |
 | `def_found` | input | bool | 1 |  | gm_LookupSpecialObject returns a definition. |
@@ -133,7 +133,7 @@ stateDiagram-v2
 | `object_id` | internal | int | 0 | 373 = 0x175, 382 = 0x17e | Chosen special object id. |
 | `effect_sign` | output | int | 0 |  | Sign of the value stored in g_1009780 (g_1009760 * objDef[3]). 0 leaves the global unchanged. -1 has no known writer of the flag that selects it. |
 | `ret` | output | int | 0 |  | Return value of ai_StartUseObjectUnversehrtheit. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |
-| `run_ret` | output | int | 0 |  | Return value of ai_RunUseObjectUnversehrtheit. Nonzero makes ai_RunSelectedMethod apply the desire effects. |
+| `run_ret` | output | int | 0 |  | Return value of ai_RunUseObjectUnversehrtheit. Nonzero makes am_ExecMethod apply the desire effects. |
 
 ## Sources
 

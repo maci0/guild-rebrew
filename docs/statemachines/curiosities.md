@@ -718,7 +718,7 @@ Machine: [Cannon aim input](machines/game-rules/cannon-aim-input.md) · Evidence
 
 A computer opponent in the tavern dice game has a give-up answer that can never be chosen. It is tested only after a ratio is found to be below 1, and then needs that ratio minus 3.5 times the opponent's dice to exceed 6 minus a seat field that is always 0 in the tavern dialog.
 
-Machine: [AI move in the Wirtshaus dice game (ai_EvalBlackjackAction)](machines/ai/ai-blackjack-action.md) · Evidence: `GOLDTL 0x00492f7b`, `GOLDTL 0x00492fc1` · Basis: read in the shipped program's code
+Machine: [AI move in the Wirtshaus dice game (ain_WS_AIEvalCommand)](machines/ai/ai-blackjack-action.md) · Evidence: `GOLDTL 0x00492f7b`, `GOLDTL 0x00492fc1` · Basis: read in the shipped program's code
 
 ### A sample that can never be evicted
 

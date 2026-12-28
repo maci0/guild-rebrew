@@ -1,6 +1,6 @@
 {
   "id": "ai-privilege-dispatch",
-  "title": "AI privilege dispatch (ai_DispatchPrivilege)",
+  "title": "AI privilege dispatch (aimp_ExecActivePrivs)",
   "level": 3,
   "parent": "ai-decision-cycle",
   "subsystem": "ai",
@@ -8,7 +8,7 @@
   "summary": "Turns a privilege order (kind 0x10) into a gm_CheckPrivilege call. The privilege number selects a debug label through a jump table; only five privileges are accepted. The routine succeeds when the result has neither bit 0x20 nor bit 0x40. Used by the run routines for Beleidigen and Erpressen and by other privilege methods in part 2.",
   "sources": [
     {
-      "function": "ai_DispatchPrivilege",
+      "function": "aimp_ExecActivePrivs",
       "module": "GOLDTL",
       "va": "0x004aa550",
       "basis": "source"
@@ -94,7 +94,7 @@
   "events": [
     {
       "id": "dispatch",
-      "label": "ai_DispatchPrivilege(actor, order, context)",
+      "label": "aimp_ExecActivePrivs(actor, order, context)",
       "doc": "A run routine forwards its two orders."
     }
   ],

@@ -67,7 +67,7 @@ stateDiagram-v2
 | Any entity belongs to the target? |  | choice | A riot needs people: at least one entity must work in the building (workplace pointer +0x16c). |  |
 | Selected (returns 0x37) | `0x37` | normal | The method is a candidate: its id and the two request records can be stored on the entity (saved_method, +0x134, +0x14c) for the run callback. |  |
 | Record type 4? |  | choice | The stored request must be the building target record (type 4) written by the pick callback. |  |
-| Executed |  | normal | The run callback reported success, so ai_RunSelectedMethod applies the desire effects of the method. |  |
+| Executed |  | normal | The run callback reported success, so am_ExecMethod applies the desire effects of the method. |  |
 | Run failed (returns 0) |  | normal | The run callback returned 0, so no desire effects are applied this turn. |  |
 
 ## Transitions
@@ -100,7 +100,7 @@ stateDiagram-v2
 | Event | Label | Notes |
 | --- | --- | --- |
 | `start` | ai_StartZunftAufruhr() | ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method. |
-| `run` | ai_RunZunftAufruhr() | ai_RunSelectedMethod calls the run callback with the entity and the two stored 0x18 byte argument records (entity+0x134, entity+0x14c). |
+| `run` | ai_RunZunftAufruhr() | am_ExecMethod calls the run callback with the entity and the two stored 0x18 byte argument records (entity+0x134, entity+0x14c). |
 
 ## Variables
 
@@ -117,7 +117,7 @@ stateDiagram-v2
 | `rec_type` | input | int | 4 |  | First byte of the stored argument record at run time. |
 | `cost` | output | int | 0 |  | max(wealth * 0.01, 160), written to out+0x10. |
 | `ret` | output | int | 0 |  | Return value of ai_StartZunftAufruhr. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |
-| `run_ret` | output | int | 0 |  | Return value of ai_RunZunftAufruhr. Nonzero makes ai_RunSelectedMethod apply the desire effects. |
+| `run_ret` | output | int | 0 |  | Return value of ai_RunZunftAufruhr. Nonzero makes am_ExecMethod apply the desire effects. |
 
 ## Sources
 

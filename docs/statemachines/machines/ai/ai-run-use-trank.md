@@ -43,7 +43,7 @@ stateDiagram-v2
 | Method 0x24 stored |  | initial | The pick callback of method 0x24 is cm_StartUseTrank, outside this slice part. |  |
 | Item and definition present? |  | choice | The run step looks for the chosen object in the actor's inventory and for its special object definition. |  |
 | gm_UseSpecialObject |  | choice | The character uses a potion (Trank) from its inventory. callback_arg0 and callback_arg1 come from ctx[1] and ctx[2]. |  |
-| Executed |  | normal | The run callback reported success, so ai_RunSelectedMethod applies the desire effects of the method. |  |
+| Executed |  | normal | The run callback reported success, so am_ExecMethod applies the desire effects of the method. |  |
 | Run failed (returns 0) |  | normal | The run callback returned 0, so no desire effects are applied this turn. |  |
 
 ## Transitions
@@ -65,7 +65,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `run` | ai_RunUseTrank() | ai_RunSelectedMethod calls the run callback of method 0x24. |
+| `run` | ai_RunUseTrank() | am_ExecMethod calls the run callback of method 0x24. |
 
 ## Variables
 

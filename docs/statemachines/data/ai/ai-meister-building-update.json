@@ -5,7 +5,7 @@
   "parent": "ai-master-production",
   "subsystem": "ai",
   "kind": "sequence",
-  "summary": "ai_UpdateMeisterBuilding is the production pass of an AI Meister (workshop master) for a building of building class 1 or 4 whose category is none of 0xe, 8, 0x20, 0x1d and 0x1f (the ordinary workshops), called from ai_EvaluateMeister. The Meister keeps the product remembered at +0x1bc while it can still be made, otherwise follows the human owner's wish or picks a random producible good, then orders ingredients, hands tasks to free workers and ends with the trade pass.",
+  "summary": "ai_UpdateMeisterBuilding is the production pass of an AI Meister (workshop master) for a building of building class 1 or 4 whose category is none of 0xe, 8, 0x20, 0x1d and 0x1f (the ordinary workshops), called from ai_CalcMeister. The Meister keeps the product remembered at +0x1bc while it can still be made, otherwise follows the human owner's wish or picks a random producible good, then orders ingredients, hands tasks to free workers and ends with the trade pass.",
   "sources": [
     {
       "function": "ai_UpdateMeisterBuilding",
@@ -149,7 +149,7 @@
     {
       "id": "pass",
       "label": "ai_UpdateMeisterBuilding()",
-      "doc": "ai_EvaluateMeister runs the Meister of this building, once per AI tick after 06:30."
+      "doc": "ai_CalcMeister runs the Meister of this building, once per AI tick after 06:30."
     }
   ],
   "initial": "idle",
@@ -258,9 +258,9 @@
       "calls": [
         "ai_CollectBuildingGoodsPlan",
         "ai_ManageMeisterWorkers",
-        "gm_TryAutoUpgradeBuildingSlots",
+        "ai_MeisterLagerBauen",
         "ai_RequestAusbauUpgrade",
-        "ai_UpgradeMasterBuilding"
+        "ai_MeisterUpgrades"
       ],
       "doc": "With the plan table built, the Meister turns to the product choice.",
       "src": "0x0047e270"
@@ -454,7 +454,7 @@
         "ai_MeisterCollectTrans",
         "ai_MeisterTrade"
       ],
-      "doc": "The pass ends with the trade pass and returns to ai_EvaluateMeister.",
+      "doc": "The pass ends with the trade pass and returns to ai_CalcMeister.",
       "src": "0x0047e8cf"
     }
   ],

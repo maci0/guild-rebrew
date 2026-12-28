@@ -68,14 +68,14 @@ stateDiagram-v2
 | 2 | Selected (returns 0x43) | start |  | Eligible, top-level, nothing under construction? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `0x0048e850` |
 | 3 | Eligible, top-level, nothing under construction? | automatic | `!eligible \|\| phase != 0 \|\| (action != 0x43 && action != 0) \|\| build_active` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `ai_CheckSculptureEligibility` `he_StartHandlungSearch` | `0x0048e850` |
 | 4 | Eligible, top-level, nothing under construction? | automatic |  | Building exists? | This test is passed and the evaluation moves on to the next question. |  |  | `0x0048e850` |
-| 5 | Building exists? | automatic | `has_building && upgradable` | Upgrade: site and funds? | The building can grow one level. The upgrade costs 30% of the next type's value. |  | `gm_GetTypeProductValue` `ai_PrepareBuildSite` | `0x0048e850` |
+| 5 | Building exists? | automatic | `has_building && upgradable` | Upgrade: site and funds? | The building can grow one level. The upgrade costs 30% of the next type's value. |  | `gm_GetTypeProductValue` `amt_PssblGebaeudeBauen` | `0x0048e850` |
 | 6 | Building exists? | automatic | `has_building` | Rejected (returns 0) | The building is already at level 3, or a bit of mask 0x41 is set in its state flags at +0x5a (meaning not established). | returns `0` |  | `0x0048e850` |
-| 7 | Building exists? | automatic |  | New building: site and funds? | The actor has no such building and looks for a place to build one. |  | `ai_PrepareBuildSite` `gm_CalcBuildingCost` | `0x0048e850` |
-| 8 | Upgrade: site and funds? | automatic | `!site_ok` | Rejected (returns 0) | The monument cannot be enlarged, because ai_PrepareBuildSite finds no usable site. The plan is dropped for this turn. | returns `0` |  | `0x0048e850` |
+| 7 | Building exists? | automatic |  | New building: site and funds? | The actor has no such building and looks for a place to build one. |  | `amt_PssblGebaeudeBauen` `gm_CalcBuildingCost` | `0x0048e850` |
+| 8 | Upgrade: site and funds? | automatic | `!site_ok` | Rejected (returns 0) | The monument cannot be enlarged, because amt_PssblGebaeudeBauen finds no usable site. The plan is dropped for this turn. | returns `0` |  | `0x0048e850` |
 | 9 | Upgrade: site and funds? | automatic | `price <= funds` | Selected (returns 0x43) | The actor can pay. The build order and the site record are returned. | `ret = 0x43`<br>returns `0x43` | `gm_SumQueryEntryValues` | `0x0048e850` |
 | 10 | Upgrade: site and funds? | automatic | `(price - funds) * 4 < price` | Ask for a loan | Less than a quarter of the price is missing, so the actor tries to borrow the difference. | `shortfall = price - funds` |  | `0x0048e850` |
 | 11 | Upgrade: site and funds? | automatic |  | Rejected (returns 0) | Too much money is missing for a loan to make sense. | returns `0` |  | `0x0048e850` |
-| 12 | New building: site and funds? | automatic | `!site_ok` | Rejected (returns 0) | The monument cannot be built, because ai_PrepareBuildSite finds no usable site. The plan is dropped for this turn. | returns `0` |  | `0x0048e850` |
+| 12 | New building: site and funds? | automatic | `!site_ok` | Rejected (returns 0) | The monument cannot be built, because amt_PssblGebaeudeBauen finds no usable site. The plan is dropped for this turn. | returns `0` |  | `0x0048e850` |
 | 13 | New building: site and funds? | automatic | `price <= funds` | Selected (returns 0x43) | The actor can pay. The build order and the site record are returned. | `ret = 0x43`<br>returns `0x43` | `gm_SumQueryEntryValues` | `0x0048e850` |
 | 14 | New building: site and funds? | automatic | `(price - funds) * 4 < price` | Ask for a loan | Less than a quarter of the price is missing, so the actor tries to borrow the difference. | `shortfall = price - funds` |  | `0x0048e850` |
 | 15 | New building: site and funds? | automatic |  | Rejected (returns 0) | Too much money is missing for a loan to make sense. | returns `0` |  | `0x0048e850` |
@@ -97,7 +97,7 @@ stateDiagram-v2
 | `build_active` | input | bool | 0 |  | An active action 0xd (building in progress) of the actor exists. |
 | `has_building` | input | bool | 0 |  | The eligibility check returned an existing building. |
 | `upgradable` | input | bool | 1 |  | Prototype level of the building is at most 2 and no bit of mask 0x41 is set in its state flags at +0x5a. |
-| `site_ok` | input | bool | 1 |  | ai_PrepareBuildSite returns nonzero. |
+| `site_ok` | input | bool | 1 |  | amt_PssblGebaeudeBauen returns nonzero. |
 | `price` | input | int | 10000 |  | Upgrade: 0.3 * gm_GetTypeProductValue(next type). New: gm_CalcBuildingCost(actor, 0x54). |
 | `funds` | input | int | 20000 |  | 0.5 * gm_SumQueryEntryValues(actor+0x178, active town). |
 | `shortfall` | output | int | 0 |  | Amount written to the loan request (type 0x12). |

@@ -17,9 +17,10 @@ prefix is attested. A `fio_` infix identifies module file I/O, as in
 | Prefixes | Subsystems |
 | --- | --- |
 | `cm_`, `gm_`, `lb_` | Commands, game/entities, lobby |
-| `ahm_`, `gv_`, `sim_`, `amt_`, `ls_`, `plt_` | Alchemy, graveyards, simulation, offices, persistence, plants |
+| `ahm_`, `gv_`, `sim_`, `amt_`, `ls_`, `plt_` | Alchemy, graveyards, simulation, offices and AI method tools, persistence, plants |
 | `m_`, `err_`, `vfs_`, `srv_` | Allocation, diagnostics, virtual files, server |
 | `ch_`, `ai_`, `he_`, `cut_` | Characters, AI, events, cutscenes |
+| `ain_`, `aimp_`, `aip_` | Instant AI decisions, privilege dispatch and purchases |
 | `pf_` | Grid pathfinding |
 | `cfg_`, `ctr_`, `bc_` | Registry settings, controls, broadcast discovery |
 | `tb_` | Timebase and multimedia timer callbacks |
@@ -35,6 +36,9 @@ Prefix witnesses in the current source tree:
 
 | Prefix | Witness |
 | --- | --- |
+| `ain_` | Base `Develop/F3/f3_ai_instant.c` dice callbacks, retained in Gold `DieGildeAddOn/ai/ai_entscheidungen.c` |
+| `amt_` | Base `Develop/F3/f3_ai_mtools.c` method tools, including the shared score callback in Gold `DieGildeAddOn/ai/ai_objekte.c` |
+| `aimp_`, `aip_` | Base `Develop/F3/f3_ai_politician.c` privilege dispatch and purchase helpers in Gold `DieGildeAddOn/ai/ai_privilegien.c` |
 | `evt_` | `src/Develop/Units/script/script.c`, diagnostic naming `evt_LoadScript` |
 | `ecmd_` | `src/Develop/Units/script/commands_d3.c`, diagnostic naming `ecmd_LoadScene` and the base command catalog |
 | `hst_` | `src/Develop/DieGildeAddOn/game/hst_text.c`, diagnostic naming `hst_ParseText_Fake_1st_Pass` (`hst_ParseCommandline_1st_Pass`) |

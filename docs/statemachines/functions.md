@@ -47,6 +47,8 @@ Game functions cited as the source of a machine.
 | `ai_BuildActionCandidates` | [Candidate persons for AI actions](machines/ai/ai-action-candidates.md) | native | EXACT |
 | `ai_BuildActionCandidates` | [Candidate ring start and step](machines/ai/ai-candidate-ring.md) | native | EXACT |
 | `ai_CalcAngriff` | [Attack calculation of a guard master (ai_CalcAngriff)](machines/ai/ai-attack-calculation.md) | native | EXACT |
+| `ai_CalcMeister` | [Computer players overview](machines/ai/ai-overview.md) | source | EXACT |
+| `ai_CalcMeister` | [Meister production planning pass](machines/ai/ai-master-production.md) | source | EXACT |
 | `ai_CalcMeisterDiebe` | [Weapon and armor request list](machines/ai/ai-collect-goods-resources.md) | native | EXACT |
 | `ai_CalcMeisterLager` | [AI Meister trade pass](machines/ai/ai-meister-trade.md) | source | EXACT |
 | `ai_CalcMeisterRaeuber` | [Weapon and armor request list](machines/ai/ai-collect-goods-resources.md) | source | EXACT |
@@ -72,15 +74,9 @@ Game functions cited as the source of a machine.
 | `ai_CollectGoodsResources` | [Meister production planning pass](machines/ai/ai-master-production.md) | source | EXACT |
 | `ai_CollectGoodsResources` | [Weapon and armor request list](machines/ai/ai-collect-goods-resources.md) | source | EXACT |
 | `ai_CollectMatchingBuildings` | [Building filter for AI searches](machines/ai/ai-building-filter.md) | source | EXACT |
-| `ai_ComputeBaseActionScore` | [Method selection for one entity](machines/ai/ai-method-selection.md) | source | EXACT |
 | `ai_DispatchDunkleEcke` | [Run: Dunkle Ecke (shady corner dealings)](machines/ai/ai-run-dunkle-ecke.md) | source | EXACT |
 | `ai_DispatchMeisterAction` | [Meister action dispatch (ai_DispatchMeisterAction)](machines/ai/ai-meister-action-dispatch.md) | native | EXACT |
-| `ai_DispatchPrivilege` | [AI privilege dispatch (ai_DispatchPrivilege)](machines/ai/ai-privilege-dispatch.md) | source | EXACT |
-| `ai_EvalBlackjackAction` | [AI move in the Wirtshaus dice game (ai_EvalBlackjackAction)](machines/ai/ai-blackjack-action.md) | source | EXACT |
-| `ai_EvalBlackjackAction` | [Computer players overview](machines/ai/ai-overview.md) | source | EXACT |
 | `ai_EvaluateCardGameFold` | [Card game AI fold decision](machines/game-rules/card-game-ai-fold.md) | source | EXACT |
-| `ai_EvaluateMeister` | [Computer players overview](machines/ai/ai-overview.md) | source | EXACT |
-| `ai_EvaluateMeister` | [Meister production planning pass](machines/ai/ai-master-production.md) | source | EXACT |
 | `ai_ExecuteAmtAction` | [AI office action dispatch (ai_ExecuteAmtAction)](machines/ai/ai-amt-action-dispatch.md) | source | EXACT |
 | `ai_FindEntityInFavorRange` | [Building filter for AI searches](machines/ai/ai-building-filter.md) | source | EXACT |
 | `ai_FireCannonVolley` | [Cannon shot solution cache](machines/game-rules/cannon-shot-solution.md) | native | EXACT |
@@ -93,6 +89,10 @@ Game functions cited as the source of a machine.
 | `ai_ManageMeisterWorkers` | [Meister promotes and hires workers](machines/ai/ai-meister-worker-hiring.md) | source | EXACT |
 | `ai_MatchesBuildingFilter` | [Building filter for AI searches](machines/ai/ai-building-filter.md) | native | EXACT |
 | `ai_MeisterCollectTrans` | [Meister cart check latch (f_1b4 bit 0x80)](machines/ai/ai-meister-collect-trans-latch.md) | source | EXACT |
+| `ai_MeisterLagerBauen` | [AI building slot upgrade](machines/game-rules/ai-slot-upgrade.md) | source | EXACT |
+| `ai_MeisterLagerBauen` | [Buildings, goods and the market](machines/game-rules/map-game-rules-economy.md) | source | EXACT |
+| `ai_MeisterLagerBauen` | [Game rules overview](machines/game-rules/game-rules-overview.md) | source | EXACT |
+| `ai_MeisterLagerBauen` | [Per round character flag reset](machines/game-rules/round-entity-flag-reset.md) | source | EXACT |
 | `ai_MeisterTrade` | [AI Meister trade pass](machines/ai/ai-meister-trade.md) | native | EXACT |
 | `ai_MeisterTrade` | [All systems of the game](machines/app/game-systems.md) | native | EXACT |
 | `ai_MeisterTrade` | [Computer players overview](machines/ai/ai-overview.md) | native | EXACT |
@@ -110,6 +110,10 @@ Game functions cited as the source of a machine.
 | `ai_MeisterTradeFernEinkauf` | [Trade message gate and per tick counter](machines/ai/ai-meister-trade-dispatch-counter.md) | native | EXACT |
 | `ai_MeisterTradeFernEinkaufByRecipe` | [Lager Meister city stock rebalance](machines/ai/ai-rebalance-city-stock.md) | native | EXACT |
 | `ai_MeisterTradeFernEinkaufByRecipe` | [Trade message gate and per tick counter](machines/ai/ai-meister-trade-dispatch-counter.md) | native | EXACT |
+| `ai_MeisterUpgrades` | [AI Meister building upkeep purchases](machines/ai/ai-buy-stall-goods.md) | source | EXACT |
+| `ai_MeisterUpgrades` | [AI Meister trade pass](machines/ai/ai-meister-trade.md) | source | EXACT |
+| `ai_MeisterUpgrades` | [Upkeep purchase done bit (f_1c8 bit 8)](machines/ai/ai-buy-stall-goods-done-flag.md) | source | EXACT |
+| `ai_MeisterUpgrades` | [Upkeep purchase hour latch (f_1b4 bit 0x400)](machines/ai/ai-buy-stall-goods-hour-latch.md) | source | EXACT |
 | `ai_PickWorkersForTraining` | [Meister sends workers to training](machines/ai/ai-worker-training.md) | source | EXACT |
 | `ai_PlanGoodIngredients` | [Goods plan class flags](machines/ai/ai-collect-building-goods-plan-class-flags.md) | native | EXACT |
 | `ai_PlanGoodIngredients` | [Goods plan flag 8: produce now](machines/ai/ai-master-production-flag-produce.md) | native | EXACT |
@@ -131,8 +135,6 @@ Game functions cited as the source of a machine.
 | `ai_PushActiveMethod` | [Active method stack](machines/ai/ai-active-method-stack.md) | source | EXACT |
 | `ai_PushActiveMethod` | [Prerequisite method selection (ai_SelectBestMethod)](machines/ai/ai-sub-method-selection.md) | source | EXACT |
 | `ai_RequestAusbauUpgrade` | [Meister requests a capacity upgrade (Ausbau)](machines/ai/ai-ausbau-upgrade-request.md) | source | EXACT |
-| `ai_RollWirtshausDice` | [AI dice roll in the Wirtshaus dice game](machines/ai/ai-wirtshaus-dice.md) | source | EXACT |
-| `ai_RollWirtshausDice` | [Computer players overview](machines/ai/ai-overview.md) | source | EXACT |
 | `ai_RunAblassKaufen` | [Run: Ablass kaufen (buy indulgence, confess)](machines/ai/ai-run-ablass-kaufen.md) | source | EXACT |
 | `ai_RunAlchemistryItems` | [Run: alchemy items (buy or use)](machines/ai/ai-run-alchemistry-items.md) | source | EXACT |
 | `ai_RunAmtsbewerbung` | [Run: Amtsbewerbung (apply for office)](machines/ai/ai-run-amtsbewerbung.md) | source | EXACT |
@@ -188,9 +190,6 @@ Game functions cited as the source of a machine.
 | `ai_RunSecretRoomMode2` | [Run: secret room actions](machines/ai/ai-run-secret-room.md) | source | EXACT |
 | `ai_RunSecretRoomSpyKiller` | [Run: secret room actions](machines/ai/ai-run-secret-room.md) | source | EXACT |
 | `ai_RunSecurityObject` | [Run: use a special object (six methods)](machines/ai/ai-run-use-special-object.md) | source | EXACT |
-| `ai_RunSelectedMethod` | [AI decision: choose and run one method](machines/ai/ai-decision-cycle.md) | source | EXACT |
-| `ai_RunSelectedMethod` | [Computer character feud (Fehde) life cycle](machines/ai/ai-entity-feud.md) | source | EXACT |
-| `ai_RunSelectedMethod` | [Execute the stored method and book its effects](machines/ai/ai-run-selected-method.md) | source | EXACT |
 | `ai_RunSpionage` | [Run: Spionage (spy on a person)](machines/ai/ai-run-spionage.md) | source | EXACT |
 | `ai_RunStammtisch` | [Run: Stammtisch (regulars' table)](machines/ai/ai-run-stammtisch.md) | source | EXACT |
 | `ai_RunStudium` | [Run: Studium (university study)](machines/ai/ai-run-studium.md) | source | EXACT |
@@ -309,14 +308,25 @@ Game functions cited as the source of a machine.
 | `ai_UpdateEntityTurn` | [Computer players overview](machines/ai/ai-overview.md) | source | EXACT |
 | `ai_UpdateMeisterBuilding` | [Meister product reset latch (bit 0x100)](machines/ai/ai-meister-building-update-hour-latch.md) | native | EXACT |
 | `ai_UpdateMeisterBuilding` | [Meister production pass, ordinary workshop (ai_UpdateMeisterBuilding)](machines/ai/ai-meister-building-update.md) | native | EXACT |
-| `ai_UpgradeMasterBuilding` | [AI Meister building upkeep purchases](machines/ai/ai-buy-stall-goods.md) | source | EXACT |
-| `ai_UpgradeMasterBuilding` | [AI Meister trade pass](machines/ai/ai-meister-trade.md) | source | EXACT |
-| `ai_UpgradeMasterBuilding` | [Upkeep purchase done bit (f_1c8 bit 8)](machines/ai/ai-buy-stall-goods-done-flag.md) | source | EXACT |
-| `ai_UpgradeMasterBuilding` | [Upkeep purchase hour latch (f_1b4 bit 0x400)](machines/ai/ai-buy-stall-goods-hour-latch.md) | source | EXACT |
 | `aig_eval_Gildensteuer` | [AI proposal for the tax rate laws 9 and 10](machines/ai/ai-law-rate-proposal.md) | source | EXACT |
 | `aig_eval_Umsatzsteuer` | [AI proposal for the tax rate laws 9 and 10](machines/ai/ai-law-rate-proposal.md) | source | EXACT |
 | `aig_eval_Umsatzsteuer` | [Computer players overview](machines/ai/ai-overview.md) | source | EXACT |
+| `aimp_ExecActivePrivs` | [AI privilege dispatch (aimp_ExecActivePrivs)](machines/ai/ai-privilege-dispatch.md) | source | EXACT |
+| `ain_InitWuerfelspiel` | [Buildings, goods and the market](machines/game-rules/map-game-rules-economy.md) | source | EXACT |
+| `ain_InitWuerfelspiel` | [Tavern deal direction bias](machines/game-rules/wirtshaus-offer-direction.md) | source | EXACT |
+| `ain_WS_AIEvalCommand` | [AI move in the Wirtshaus dice game (ain_WS_AIEvalCommand)](machines/ai/ai-blackjack-action.md) | source | EXACT |
+| `ain_WS_AIEvalCommand` | [Computer players overview](machines/ai/ai-overview.md) | source | EXACT |
+| `ain_WS_UpdateStatus` | [Tavern dice game state](machines/game-rules/dice-game-state.md) | source | EXACT |
+| `ain_WS_UpdateStatus` | [Tavern games](machines/game-rules/map-game-rules-games.md) | source | EXACT |
+| `ain_WSCommandPossible` | [Dice game player stage](machines/game-rules/dice-game-player-stage.md) | source | EXACT |
+| `ain_WSEvalWurf` | [AI dice roll in the Wirtshaus dice game](machines/ai/ai-wirtshaus-dice.md) | source | EXACT |
+| `ain_WSEvalWurf` | [Computer players overview](machines/ai/ai-overview.md) | source | EXACT |
+| `ain_WSExecCommand` | [Dice game player stage](machines/game-rules/dice-game-player-stage.md) | source | EXACT |
+| `ain_WSUpdateCommandStatus` | [Dice game player stage](machines/game-rules/dice-game-player-stage.md) | source | EXACT |
 | `AllocVideoListNode` | [Movie playback client](machines/ui/ui-video-client-lifecycle.md) | source | EXACT |
+| `am_ExecMethod` | [AI decision: choose and run one method](machines/ai/ai-decision-cycle.md) | source | EXACT |
+| `am_ExecMethod` | [Computer character feud (Fehde) life cycle](machines/ai/ai-entity-feud.md) | source | EXACT |
+| `am_ExecMethod` | [Execute the stored method and book its effects](machines/ai/ai-run-selected-method.md) | source | EXACT |
 | `amt_ApplyForOffice` | [Office application (Amtsbewerbung)](machines/offices/amt-office-application.md) | source | EXACT |
 | `amt_ApplyForOffice` | [Office application (Amtsbewerbung)](machines/offices/amt-office-application.md) | source | EXACT |
 | `amt_ApplyForOffice` | [Offices and court overview](machines/offices/offices-overview.md) | source | EXACT |
@@ -343,6 +353,7 @@ Game functions cited as the source of a machine.
 | `amt_ClearEntityOffices` | [Office slot status](machines/offices/amt-office-slot-status.md) | source | EXACT |
 | `amt_ClearEntityOffices` | [Office slot status](machines/offices/amt-office-slot-status.md) | source | EXACT |
 | `amt_CollectOfficeGroup7` | [Round update of the council offices](machines/offices/amt-council-office-reconcile.md) | source | EXACT |
+| `amt_EvalDesireStd` | [Method selection for one entity](machines/ai/ai-method-selection.md) | source | EXACT |
 | `amt_FillOffice0x1c0x1dFromRichest` | [Council offices 0x1c and 0x1d by wealth](machines/offices/amt-council-richest-fill.md) | source | EXACT |
 | `amt_FillOffice0x22FromRichest` | [Council office 0x22 by wealth](machines/offices/amt-council-office-22-fill.md) | source | EXACT |
 | `amt_FindOfficeWantingApplicants` | [Applicant counter of an office seat](machines/offices/amt-office-applicant-count.md) | source | EXACT |
@@ -2036,7 +2047,6 @@ Game functions cited as the source of a machine.
 | `gm_AddTime` | [World records overview](machines/game-core/game-core-overview.md) | source | EXACT |
 | `gm_AdjustProductionShare` | [Buildings, goods and the market](machines/game-rules/map-game-rules-economy.md) | source | EXACT |
 | `gm_AdjustProductionShare` | [Production share adjust](machines/game-rules/production-share-adjust.md) | source | EXACT |
-| `gm_AdvanceDiceStage` | [Dice game player stage](machines/game-rules/dice-game-player-stage.md) | source | EXACT |
 | `gm_AdvanceGameClock` | [Game clock advance](machines/game-rules/game-clock-advance.md) | source | EXACT |
 | `gm_AdvanceGameClock` | [Rounds, time and weather](machines/game-rules/map-game-rules-time.md) | source | EXACT |
 | `gm_AdvanceHistoricalEntry` | [Historical entry cursor](machines/game-rules/historical-entry-cursor.md) | source | EXACT |
@@ -2134,7 +2144,6 @@ Game functions cited as the source of a machine.
 | `gm_DrawCard` | [Card deck slot owner](machines/game-rules/card-deck-slot.md) | source | EXACT |
 | `gm_EnableDisasterState` | [Random disaster scheduler](machines/game-rules/disaster-scheduler.md) | source | EXACT |
 | `gm_EvaluateCardGameBoard` | [Card game AI hand rating](machines/game-rules/card-game-ai-hand-rating.md) | native | EXACT |
-| `gm_ExecuteDiceStage` | [Dice game player stage](machines/game-rules/dice-game-player-stage.md) | source | EXACT |
 | `gm_ExecZunftAufruhr` | [Guild unrest (Aufruhr)](machines/offices/amt-zunft-aufruhr.md) | source | EXACT |
 | `gm_ExecZunftAufruhr` | [Used marks of the guild privileges](machines/offices/amt-zunft-privilege-used-flags.md) | source | EXACT |
 | `gm_ExecZunftPreismanipulation` | [Guild price manipulation](machines/offices/amt-zunft-preismanipulation.md) | source | EXACT |
@@ -2244,7 +2253,6 @@ Game functions cited as the source of a machine.
 | `gm_InitDisasterState` | [Random disaster scheduler](machines/game-rules/disaster-scheduler.md) | source | EXACT |
 | `gm_InitObjektHersteller` | [gm_Open load sequence](machines/game-core/gm-open-load-sequence.md) | source | EXACT |
 | `gm_InitWeatherWave` | [Daily weather roll](machines/game-rules/weather-day.md) | source | EXACT |
-| `gm_IsDiceStageValid` | [Dice game player stage](machines/game-rules/dice-game-player-stage.md) | source | EXACT |
 | `gm_IsNpcEntityState` | [Character kind changes](machines/game-rules/entity-kind-lifecycle.md) | source | EXACT |
 | `gm_KillAllSpieler` | [Family number counters](machines/game-core/gm-family-id-counters.md) | source | EXACT |
 | `gm_KillAllSpieler` | [Spieler (character) slot lifecycle](machines/game-core/gm-spieler-slot-lifecycle.md) | source | EXACT |
@@ -2310,8 +2318,6 @@ Game functions cited as the source of a machine.
 | `gm_SetBuildingWorkerLimits` | [gm_AllocGebaeude setup sequence](machines/game-core/gm-alloc-gebaeude-sequence.md) | source | EXACT |
 | `gm_SettleCardGameRound` | [Card deck slot owner](machines/game-rules/card-deck-slot.md) | source | EXACT |
 | `gm_SettleCardGameRound` | [Tavern card game session](machines/game-rules/card-game-session.md) | source | EXACT |
-| `gm_SetupDiceGame` | [Buildings, goods and the market](machines/game-rules/map-game-rules-economy.md) | source | EXACT |
-| `gm_SetupDiceGame` | [Tavern deal direction bias](machines/game-rules/wirtshaus-offer-direction.md) | source | EXACT |
 | `gm_SetupEntityQuery` | [gm_AllocGebaeude setup sequence](machines/game-core/gm-alloc-gebaeude-sequence.md) | source | EXACT |
 | `gm_SimulatePoliticians` | [Daily routine per-worker flags (entity +0x1c8 bits 0x1000 and 0x800)](machines/actions/action-daily-routine-worker-flags.md) | native | EXACT |
 | `gm_StartFilteredEntitySearch` | [Building filter search iterator](machines/game-core/gm-gebaeude-filter-search.md) | source | EXACT |
@@ -2332,10 +2338,6 @@ Game functions cited as the source of a machine.
 | `gm_TickStampedItems` | [Timed special object expiry](machines/game-rules/timed-object-expiry.md) | source | EXACT |
 | `gm_TransferDynastyEstate` | [Character kind changes](machines/game-rules/entity-kind-lifecycle.md) | native | EXACT |
 | `gm_TransferEntityBuildings` | [Character kind changes](machines/game-rules/entity-kind-lifecycle.md) | native | EXACT |
-| `gm_TryAutoUpgradeBuildingSlots` | [AI building slot upgrade](machines/game-rules/ai-slot-upgrade.md) | source | EXACT |
-| `gm_TryAutoUpgradeBuildingSlots` | [Buildings, goods and the market](machines/game-rules/map-game-rules-economy.md) | source | EXACT |
-| `gm_TryAutoUpgradeBuildingSlots` | [Game rules overview](machines/game-rules/game-rules-overview.md) | source | EXACT |
-| `gm_TryAutoUpgradeBuildingSlots` | [Per round character flag reset](machines/game-rules/round-entity-flag-reset.md) | source | EXACT |
 | `gm_TryRecordCrime` | [Crime report attempt](machines/game-rules/crime-report-attempt.md) | source | EXACT |
 | `gm_TryRecordCrime` | [Crime report attempt](machines/game-rules/crime-report-attempt.md) | source | EXACT |
 | `gm_TryRecordCrime` | [Crimes, privileges and laws](machines/game-rules/map-game-rules-law.md) | source | EXACT |
@@ -2359,8 +2361,6 @@ Game functions cited as the source of a machine.
 | `gm_UpdateBuildingSubsidies` | [Round change update](machines/game-rules/round-update.md) | source | EXACT |
 | `gm_UpdateCityEconomyStats` | [City population drift](machines/game-rules/city-population.md) | native | EXACT |
 | `gm_UpdateCityStats` | [City population drift](machines/game-rules/city-population.md) | source | EXACT |
-| `gm_UpdateDiceGameState` | [Tavern dice game state](machines/game-rules/dice-game-state.md) | source | EXACT |
-| `gm_UpdateDiceGameState` | [Tavern games](machines/game-rules/map-game-rules-games.md) | source | EXACT |
 | `gm_UpdateDisasterState` | [Random disaster scheduler](machines/game-rules/disaster-scheduler.md) | native | EXACT |
 | `gm_UpdateEconomyStats` | [City population drift](machines/game-rules/city-population.md) | source | EXACT |
 | `gm_UpdateEconomyStats` | [Round change update](machines/game-rules/round-update.md) | source | EXACT |
