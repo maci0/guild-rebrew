@@ -48,7 +48,7 @@
       "basis": "source"
     },
     {
-      "function": "d3_DispatchBinaryChunks",
+      "function": "LoadBFHelper",
       "module": "GOLDTL",
       "va": "0x0044d7e0",
       "status": "RELOC",

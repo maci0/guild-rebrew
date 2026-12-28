@@ -281,7 +281,7 @@
     "reason": "Scene script command that removes animations whose name contains the argument from every object of the active scene."
   },
   {
-    "functions": ["FindTableEntryIndex"],
+    "functions": ["GetBFTagID"],
     "verdict": "lookup",
     "reason": "Maps a binary chunk tag to its index in the 0x40 entry handler table, returning 0x27 when the tag is not found before the 0x28 terminator."
   },
@@ -408,7 +408,7 @@
     "reason": "Measures a building's footprint against the floor and the meshes of its siblings, moves it vertically onto the low or high bound and sets alignment flag 0x04; each call recomputes from geometry and returns 1 on any rejection."
   },
   {
-    "functions": ["d3_AllocBgiPolyBuffer"],
+    "functions": ["BFGetNumFaces"],
     "verdict": "stateless",
     "reason": "Reads a polygon count from a BGI stream and allocates the 0xe0000 byte polygon buffer once when the count is positive."
   },

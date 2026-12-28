@@ -104,7 +104,7 @@ stateDiagram-v2
 | `d3_UpdateCannonProjectiles` | C source | EXACT | GOLDTL `0x004efde0` | [`cannon.c`](../../../../src/Develop/DieGildeAddOn/game/cannon.c) |
 | `d3snd_UpdateAmbientSources` | native disassembly | EXACT | GOLDTL `0x00419990` | [`d3snd.c`](../../../../src/Develop/Units/d3_tools/d3snd.c) |
 | `StartObjectTransformAnimation` | C source | EXACT | GOLDTL `0x00412d30` | [`d3_tools.c`](../../../../src/Develop/Units/d3_tools/d3_tools.c) |
-| `d3_DispatchBinaryChunks` | C source | EXACT | GOLDTL `0x0044d7e0` | [`d3_io_b.c`](../../../../src/Develop/Units/d3/d3_io_b.c) |
+| `LoadBFHelper` | C source | EXACT | GOLDTL `0x0044d7e0` | [`d3_io_b.c`](../../../../src/Develop/Units/d3/d3_io_b.c) |
 | `d3_Init` | C source | EXACT | GOLDTL `0x00439020` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
 
 ## Sub-machines

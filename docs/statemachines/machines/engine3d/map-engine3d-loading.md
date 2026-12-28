@@ -50,7 +50,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Between frames |  | initial | The engine has nothing to draw or load. |  |
-| Binary model chunk dispatcher |  | normal | d3_DispatchBinaryChunks reads tokens from a binary model stream and calls the handler registered for each token in a table of (token, handler, sub count) triples. Entries without a leaf handler open a nested block that is read by a recursive call. | [Binary model chunk dispatcher](d3-binary-chunk-dispatch.md) |
+| Binary model chunk dispatcher |  | normal | LoadBFHelper reads tokens from a binary model stream and calls the handler registered for each token in a table of (token, handler, sub count) triples. Entries without a leaf handler open a nested block that is read by a recursive call. | [Binary model chunk dispatcher](d3-binary-chunk-dispatch.md) |
 | Cached AGF model reference count |  | normal | A model loaded by d3_LoadCachedModel is linked into d3_ModelListSentinel and gets d3_ReleaseAGFMesh as its release callback at +0x1ec. | [Cached AGF model reference count](d3-cached-model-refcount.md) |
 | Octree color quantization |  | normal | Reduces a true color image to a palette when the file loader (vfs_LoadBmpBuffer:172; 256 colors) needs an 8-bit image. | [Octree color quantization](d3-octree-color-quantize.md) |
 | Resource visit marks for memory count and |  | normal | Models, animations and texture slots carry a one-bit visit mark so that a scene walk counts or precaches each shared resource once. | [Resource visit marks for memory count and precache](d3-resource-visit-marks.md) |
@@ -98,7 +98,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_DispatchBinaryChunks` | C source | EXACT | GOLDTL `0x0044d7e0` | [`d3_io_b.c`](../../../../src/Develop/Units/d3/d3_io_b.c) |
+| `LoadBFHelper` | C source | EXACT | GOLDTL `0x0044d7e0` | [`d3_io_b.c`](../../../../src/Develop/Units/d3/d3_io_b.c) |
 | `d3_AcquireModel` | C source | EXACT | GOLDTL `0x0044c310` | [`d3_io.c`](../../../../src/Develop/Units/d3/d3_io.c) |
 | `d3_QuantizeImageOctree` | C source | EXACT | GOLDTL `0x0041bcd0` | [`dd_vesa_octree.c`](../../../../src/Develop/Units/dd_vesa/dd_vesa_octree.c) |
 | `d3_ResetMemoryCountFlags` | C source | EXACT | GOLDTL `0x00459be0` | [`d3_memory.c`](../../../../src/Develop/Units/d3/d3_memory.c) |
@@ -109,7 +109,7 @@ stateDiagram-v2
 
 ## Sub-machines
 
-- [Binary model chunk dispatcher](d3-binary-chunk-dispatch.md): d3_DispatchBinaryChunks reads tokens from a binary model stream and calls the handler registered for each token in a table of (token, handler, sub count) triples. Entries without a leaf handler open a nested block that is read by a recursive call.
+- [Binary model chunk dispatcher](d3-binary-chunk-dispatch.md): LoadBFHelper reads tokens from a binary model stream and calls the handler registered for each token in a table of (token, handler, sub count) triples. Entries without a leaf handler open a nested block that is read by a recursive call.
 - [Cached AGF model reference count](d3-cached-model-refcount.md): A model loaded by d3_LoadCachedModel is linked into d3_ModelListSentinel and gets d3_ReleaseAGFMesh as its release callback at +0x1ec. The reference count at +0x1e0 rises when d3_AcquireModel loads it and each time d3_AttachModelPart attaches it to an object and falls on every release call; at 0 or below the model is unlinked and its textures, meshes and arrays are freed. Scene reset and engine shutdown call the callback on the list head until the list is empty.
 - [Octree color quantization](d3-octree-color-quantize.md): Reduces a true color image to a palette when the file loader (vfs_LoadBmpBuffer:172; 256 colors) needs an 8-bit image. The lookup tables are built once per run; each call allocates the octree, builds the color histogram, merges heap nodes into their parents until the color limit is met, assigns palette indexes, maps the pixels, frees the tree and copies the palette out. Any failed step frees the tree and returns 0.
 - [Resource visit marks for memory count and precache](d3-resource-visit-marks.md): Models, animations and texture slots carry a one-bit visit mark so that a walk over the scene counts or precaches each shared resource once. A pass starts by clearing the marks (d3_ResetMemoryCountFlags for memory counts, a bank loop for precache); each visit then acts only on an unmarked resource and marks it. The marks are model+0x2a1 bit 0, animation byte +0x16a, and texture flag bit 0x40 at +0x54 (GOLD precache: bit 0x80 at +0x68).

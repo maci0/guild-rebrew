@@ -146,9 +146,23 @@ Native paths attested in the binaries' strings: `DieGildeAddOn\auxillary\plant.c
 
 Both Gold DirectDraw clients reference `Units/d3/d3_engine.c` at `0x0043A939`
 inside `d3_RenderSortedTrianglesHW` (`0x0043A7D0`), now in `d3_objects.c`.
-Seven same-name routines from the base D3 engine also occur there in native
-order. The path attests the drawing routine. The rest of the consolidated file
-requires separate boundary evidence before a move.
+Seven same-name routines from the base D3 engine occur there in native order.
+The first base routine is `d3_GetNextObject`, matching the next-node traversal
+at Gold `0x00438C30` and Gold T&L `0x00437890`. Its last routine,
+`d3_ElementalDraw`, calls the draw and advance routines with the same argument
+order as Gold's `d3_RenderFrame` at `0x0043E680`. The later Gold T&L
+device-reset routine after `d3_RenderFrame` still needs its own unit evidence.
+
+### Binary scene parser
+
+Base v1.01 `d3_io_binary.c` names the `LoadBF` parser and its chunk handlers.
+Gold's `d3_io_b:` allocation tags support the current unit name. The six
+dispatch tables retain tag order and child counts in all four Gold clients.
+`LoadBF` passes seven root entries to `LoadBFHelper` in both base and Gold.
+Use those Gold entries for the extent of `bgftable`.
+Gold material-index and version tags share skip helpers in some editions.
+Mesh completion has edition-specific callbacks. Keep those identities tied
+to the later behavior.
 
 ### Order of the clients
 

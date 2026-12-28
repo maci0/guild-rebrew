@@ -75,7 +75,7 @@ int vfs_ReadByte(void* a, void* b);
 void vfs_ReadCString(void* a0, char* text);
 char* vfs_ReadConfigLine(void* stream);
 int vfs_ReadDword(void* a, void* b);
-int vfs_ReadStreamToken(void* h);
+int GetTag(void* h);
 void vfs_ReadVec3(void* stream, void* dst);
 extern void* vfs_StreamPool;
 #endif

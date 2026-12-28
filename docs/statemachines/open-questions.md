@@ -3433,7 +3433,7 @@ instruction, and edition differences.
 ### [Binary model chunk dispatcher](machines/engine3d/d3-binary-chunk-dispatch.md)
 
 - The handler roles for token 0x28 come from the native tables of the English T&L client, which pair 0x28 (at 0x0067b720 and 0x0067b7c8) with 0x0044d8d0 (d3_AdvanceMatSlot) and 0x0044df20 (d3_FinalizeBinMeshSection).
-- The value 0x27 doubles as the end token and as the not-found result of FindTableEntryIndex.
+- The value 0x27 doubles as the end token and as the not-found result of GetBFTagID.
 - The caller must raise d3_BinaryChunkDepth before the outermost call; that code is not covered by this machine.
 
 ### [Blended mesh of an animated model](machines/engine3d/d3-blended-mesh-lifecycle.md)
@@ -5836,9 +5836,9 @@ instruction, and edition differences.
 
 ### [Fast chunk scan in an asset file](machines/runtime/runtime-vfs-fast-chunk-scan.md)
 
-- vfs_ReadStreamToken returns 0x2b when no byte could be read and maps bytes below 0 or from 0x3b up to 0x27 (vfs_ReadStreamToken:5 to vfs_ReadStreamToken:11).
+- GetTag returns 0x2b when no byte could be read and maps bytes below 0 or from 0x3b up to 0x27 (GetTag:5 to GetTag:11).
 - The same loop is in vfs_SeekFastChunkOffset:13 to vfs_SeekFastChunkOffset:32, with failure value -1.
-- vfs_OpenFastChunk has exactly one call reference, at 0x0044f26a in d3_LoadFastChunk (d3_LoadFastChunk:22). The tag bytes are the token ids of the binary chunk format; the generic reader d3_DispatchBinaryChunks (0x0044d7e0, RELOC) treats 0x27 as end of block (also returned for bytes outside 0 to 0x3a), 0x2b as end of file, 0x2f as a stop and 0x28 as a final entry, and looks every other id up in a handler table. No string or table names the ids, so their names remain unknown.
+- vfs_OpenFastChunk has exactly one call reference, at 0x0044f26a in d3_LoadFastChunk (d3_LoadFastChunk:22). The tag bytes are the token ids of the binary chunk format; the generic reader LoadBFHelper (0x0044d7e0, RELOC) treats 0x27 as end of block (also returned for bytes outside 0 to 0x3a), 0x2b as end of file, 0x2f as a stop and 0x28 as a final entry, and looks every other id up in a handler table. No string or table names the ids, so their names remain unknown.
 - vfs_SeekFastChunkOffset takes vfs_TellStream before every tag read, so the returned offset points at the tag byte of the fast chunk (vfs_SeekFastChunkOffset:14).
 
 ### [File entry source override](machines/runtime/runtime-vfs-file-entry-override.md)

@@ -175,7 +175,7 @@ typedef struct FL_MAT {
 	float winkel;
 } FL_MAT;
 
-/* SIZE 0x198 - chunk description decoded by d3_LoadFlInfoChunks (GOLDTL 0x0044e190) */
+/* SIZE 0x198 - chunk description decoded by LoadBF (GOLDTL 0x0044e190) */
 typedef struct FL_INFO {
 	char pad00[1];
 	char f01;
@@ -237,7 +237,7 @@ int vfs_fseek(void*, int, int);
 #else
 int vfs_fseek(char* s, int off, int whence);
 #endif
-void d3_LoadFlInfoChunks(void*, void*);
+void LoadBF(void*, void*);
 void vfs_WriteByte(void*, unsigned char);
 void vfs_WriteCString(void*, void*);
 void vfs_WriteInt32(void*, int);
@@ -260,7 +260,7 @@ int vfs_SeekFastChunkOffset(char* pathOrChunkSize)
 	vfs_ReadData((char*) &local[1], 4, 1, stream);
 	for (;;) {
 		result = vfs_TellStream(stream);
-		marker = vfs_ReadStreamToken(stream);
+		marker = GetTag(stream);
 		if (marker == 0x2d) {
 			vfs_ReadDwordTL(stream, &pathOrChunkSize);
 			vfs_ReadDwordTL(stream, &local[0]);
@@ -332,7 +332,7 @@ void* vfs_OpenFastChunk(char* asset_path)
 	}
 	vfs_ReadData((char*) &file_header_dword, 4, 1, stream);
 	for (;;) {
-		stream_token = vfs_ReadStreamToken(stream);
+		stream_token = GetTag(stream);
 		if (stream_token == 0x2d) {
 			vfs_ReadDwordTL(stream, &chunk_payload_size);
 			vfs_ReadDwordTL(stream, &chunk_id);
@@ -763,7 +763,7 @@ void d3_AddFLChunk(char* name, char flag)
 	if (stream == 0) {
 		return;
 	}
-	d3_LoadFlInfoChunks(stream, &info);
+	LoadBF(stream, &info);
 	if (info.anzahl_pol > 0 && info.anzahl_poi > 0) {
 		obj = m_alloc(sizeof(FL_OBJ), "d3_io_fl:AddFLChunk(obj)");
 		if (info.f01 == 0 && flag != 0) {

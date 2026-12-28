@@ -49,8 +49,8 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Idle | open | `!opens` | No fast chunk | The asset file cannot be opened. | `ret = 0` | `vfs_Tfopen` | `vfs_OpenFastChunk:10` |
 | 1 | Idle | open |  | Stepping through chunks | The file is open. Its first four bytes (a file header value that is not checked) are read. | `skipped = 0` | `vfs_Tfopen` `vfs_ReadData` | `vfs_OpenFastChunk:13` |
-| 2 | Stepping through chunks | chunk | `token == 0x2d && chunk_is_fast && want_offset` | Fast chunk found | Offset query: the position taken before the tag is the answer and the file is closed. | `ret = 2` | `vfs_TellStream` `vfs_ReadStreamToken` `vfs_ReadDwordTL` `CloseVfsStream` | `vfs_SeekFastChunkOffset:20` |
-| 3 | Stepping through chunks | chunk | `token == 0x2d && chunk_is_fast` | Fast chunk found | The stream is handed to the caller, positioned behind the chunk id. | `ret = 1` | `vfs_ReadStreamToken` `vfs_ReadDwordTL` | `vfs_OpenFastChunk:20` |
+| 2 | Stepping through chunks | chunk | `token == 0x2d && chunk_is_fast && want_offset` | Fast chunk found | Offset query: the position taken before the tag is the answer and the file is closed. | `ret = 2` | `vfs_TellStream` `GetTag` `vfs_ReadDwordTL` `CloseVfsStream` | `vfs_SeekFastChunkOffset:20` |
+| 3 | Stepping through chunks | chunk | `token == 0x2d && chunk_is_fast` | Fast chunk found | The stream is handed to the caller, positioned behind the chunk id. | `ret = 1` | `GetTag` `vfs_ReadDwordTL` | `vfs_OpenFastChunk:20` |
 | 4 | Stepping through chunks | chunk | `token == 0x2d` | Stepping through chunks | A chunk with another id is skipped by its size minus the 4 id bytes already read. | `skipped++` | `vfs_ReadDwordTL` `vfs_fseek` | `vfs_OpenFastChunk:22` |
 | 5 | Stepping through chunks | chunk | `token == 0x2b` | No fast chunk | End of the file or an end tag was reached without meeting the fast chunk. The file is closed. | `ret = 0` | `CloseVfsStream` | `vfs_OpenFastChunk:26` |
 | 6 | Stepping through chunks | chunk |  | Stepping through chunks | Any other tag is followed by a size, and that many bytes are skipped. | `skipped++` | `vfs_ReadDwordTL` `vfs_fseek` | `vfs_OpenFastChunk:30` |
@@ -60,7 +60,7 @@ stateDiagram-v2
 | Event | Label | Notes |
 | --- | --- | --- |
 | `open` | vfs_OpenFastChunk(path) / vfs_SeekFastChunkOffset(path) | The 3D loader looks for the fast chunk of an asset. |
-| `chunk` | Next tag read | vfs_ReadStreamToken delivers the tag byte of the next chunk. |
+| `chunk` | Next tag read | GetTag delivers the tag byte of the next chunk. |
 
 ## Variables
 
@@ -79,11 +79,11 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `vfs_OpenFastChunk` | C source | EXACT | GOLDTL `0x0044f190` | [`d3_io_fl.c`](../../../../src/Develop/Units/d3/d3_io_fl.c) |
 | `vfs_SeekFastChunkOffset` | C source | EXACT | GOLDTL `0x0044f010` | [`d3_io_fl.c`](../../../../src/Develop/Units/d3/d3_io_fl.c) |
-| `vfs_ReadStreamToken` | C source | EXACT | GOLDTL `0x0044d770` | [`d3_io_b.c`](../../../../src/Develop/Units/d3/d3_io_b.c) |
+| `GetTag` | C source | EXACT | GOLDTL `0x0044d770` | [`d3_io_b.c`](../../../../src/Develop/Units/d3/d3_io_b.c) |
 
 ## Notes
 
-- vfs_ReadStreamToken returns 0x2b when no byte could be read and maps bytes below 0 or from 0x3b up to 0x27 (vfs_ReadStreamToken:5 to vfs_ReadStreamToken:11).
+- GetTag returns 0x2b when no byte could be read and maps bytes below 0 or from 0x3b up to 0x27 (GetTag:5 to GetTag:11).
 - The same loop is in vfs_SeekFastChunkOffset:13 to vfs_SeekFastChunkOffset:32, with failure value -1.
-- vfs_OpenFastChunk has exactly one call reference, at 0x0044f26a in d3_LoadFastChunk (d3_LoadFastChunk:22). The tag bytes are the token ids of the binary chunk format; the generic reader d3_DispatchBinaryChunks (0x0044d7e0, RELOC) treats 0x27 as end of block (also returned for bytes outside 0 to 0x3a), 0x2b as end of file, 0x2f as a stop and 0x28 as a final entry, and looks every other id up in a handler table. No string or table names the ids, so their names remain unknown.
+- vfs_OpenFastChunk has exactly one call reference, at 0x0044f26a in d3_LoadFastChunk (d3_LoadFastChunk:22). The tag bytes are the token ids of the binary chunk format; the generic reader LoadBFHelper (0x0044d7e0, RELOC) treats 0x27 as end of block (also returned for bytes outside 0 to 0x3a), 0x2b as end of file, 0x2f as a stop and 0x28 as a final entry, and looks every other id up in a handler table. No string or table names the ids, so their names remain unknown.
 - vfs_SeekFastChunkOffset takes vfs_TellStream before every tag read, so the returned offset points at the tag byte of the fast chunk (vfs_SeekFastChunkOffset:14).

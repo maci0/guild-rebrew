@@ -8,7 +8,7 @@
   "summary": "Model, scene and texture files: the 8 machines of this part of the game and what activates them. A file is read or written, and the matching machine takes over.",
   "sources": [
     {
-      "function": "d3_DispatchBinaryChunks",
+      "function": "LoadBFHelper",
       "module": "GOLDTL",
       "va": "0x0044d7e0",
       "status": "RELOC",
@@ -119,7 +119,7 @@
     {
       "id": "d3-binary-chunk-dispatch",
       "label": "Binary model chunk dispatcher",
-      "doc": "d3_DispatchBinaryChunks reads tokens from a binary model stream and calls the handler registered for each token in a table of (token, handler, sub count) triples. Entries without a leaf handler open a nested block that is read by a recursive call.",
+      "doc": "LoadBFHelper reads tokens from a binary model stream and calls the handler registered for each token in a table of (token, handler, sub count) triples. Entries without a leaf handler open a nested block that is read by a recursive call.",
       "machine": "d3-binary-chunk-dispatch"
     },
     {

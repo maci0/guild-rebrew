@@ -140,7 +140,7 @@ void d3_RegisterSceneObject(char* object);
 #endif
 
 #ifndef REBREW_SERVER
-int FindTableEntryIndex(int value, int* p);
+int GetBFTagID(int value, int* p);
 int PreloadAnim(char*** arg1, char** arg2);
 void cut_CleanupCombatScene(int dlg);
 char d3_CollectConquerNode(int node);
@@ -172,7 +172,7 @@ void d3_ReadAnimFramePose(int unused, char* obj, int idx, int* a, int* b);
 #endif
 
 #ifndef REBREW_SERVER
-void d3_DispatchBinaryChunks(void* stream, int* table, int kind, void* extra);
+void LoadBFHelper(void* stream, int* table, int kind, void* extra);
 void d3_ResetMorphExt(char* a, int v);
 char d3_SetObjectColorBytes(char* object, char* rgb);
 char d3_SetTextureFormatAndReload(char* a, int v);
@@ -541,7 +541,7 @@ void d3_ShutdownNoop(void);
 void d3_ShutdownSurfaceCache(void);
 void d3_ShutdownTextures(void);
 float d3_SignedPlanarAngle(float* a, float* b);
-void d3_SkipVector3(void* r);
+void BFGetNormal(void* r);
 float d3_Smoothstep(float lo, float hi, float x);
 extern void* d3_SnowVertexBuffer;
 int* d3_SpawnBlutEffect(
@@ -777,7 +777,7 @@ extern int d3_DisplaySetupLastAdapter;
 extern char d3_DynamicLightSortEnabled;
 void d3_EvictOrCacheSurface(void* tex);
 extern int d3_FackelSlotCount;
-extern char d3_FlInfoChunkTable[];
+extern char bgftable[];
 extern float d3_FloorCellAxisYX[3];
 extern char d3_FloorDetailStep;
 extern char d3_FloorFogClampEnabled;

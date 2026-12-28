@@ -266,7 +266,7 @@
     "machine": "runtime-vfs-fast-chunk-scan"
   },
   {
-    "functions": ["vfs_ReadStreamToken"],
+    "functions": ["GetTag"],
     "verdict": "part-of",
     "machine": "runtime-vfs-fast-chunk-scan"
   },

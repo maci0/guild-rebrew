@@ -4,7 +4,7 @@ Generated from [`data/engine3d/d3-binary-chunk-dispatch.json`](../../data/engine
 
 [Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Model, scene and texture files](map-engine3d-loading.md)
 
-d3_DispatchBinaryChunks reads tokens from a binary model stream and calls the handler registered for each token in a table of (token, handler, sub count) triples. Entries without a leaf handler open a nested block that is read by a recursive call.
+LoadBFHelper reads tokens from a binary model stream and calls the handler registered for each token in a table of (token, handler, sub count) triples. Entries without a leaf handler open a nested block that is read by a recursive call.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/d3-binary-chunk-dispatch)
 
@@ -42,25 +42,25 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Reading tokens of this block | token-read | `token == 0x27` | Block finished | Token 0x27 ends the block normally. | `depth -= 1` |  | `d3_DispatchBinaryChunks:45` |
-| 1 | Reading tokens of this block | token-read | `token == 0x2f \|\| token == 0x2b` | Block finished | Tokens 0x2f and 0x2b stop the block without any handler. Their meaning in the file format was not established. | `depth -= 1` |  | `d3_DispatchBinaryChunks:10` |
-| 2 | Reading tokens of this block | token-read | `token == 0x28` | Block finished | Token 0x28 closes the block and first runs the table's handler for 0x28 if there is one. The material table uses it to step to the next material slot (d3_AdvanceMatSlot) and the mesh table to fold pending section counts into the totals (d3_FinalizeBinMeshSection). | `depth -= 1` |  | `d3_DispatchBinaryChunks:20` |
-| 3 | Reading tokens of this block | token-read | `known && leaf` | Reading tokens of this block | A data token: its handler reads the payload from the stream. |  |  | `d3_DispatchBinaryChunks:29` |
-| 4 | Reading tokens of this block | token-read | `known` | Reading tokens of this block | A block token: the depth counter goes up and a nested call reads the block, with the entry's own sub table if it has one, otherwise the current table. On return the nested call lowers the counter again. |  | `d3_DispatchBinaryChunks` | `d3_DispatchBinaryChunks:37` |
-| 5 | Reading tokens of this block | token-read |  | Reading tokens of this block | A token the table does not know is skipped without consuming a payload. |  |  | `d3_DispatchBinaryChunks:26` |
+| 0 | Reading tokens of this block | token-read | `token == 0x27` | Block finished | Token 0x27 ends the block normally. | `depth -= 1` |  | `LoadBFHelper:45` |
+| 1 | Reading tokens of this block | token-read | `token == 0x2f \|\| token == 0x2b` | Block finished | Tokens 0x2f and 0x2b stop the block without any handler. Their meaning in the file format was not established. | `depth -= 1` |  | `LoadBFHelper:10` |
+| 2 | Reading tokens of this block | token-read | `token == 0x28` | Block finished | Token 0x28 closes the block and first runs the table's handler for 0x28 if there is one. The material table uses it to step to the next material slot (d3_AdvanceMatSlot) and the mesh table to fold pending section counts into the totals (d3_FinalizeBinMeshSection). | `depth -= 1` |  | `LoadBFHelper:20` |
+| 3 | Reading tokens of this block | token-read | `known && leaf` | Reading tokens of this block | A data token: its handler reads the payload from the stream. |  |  | `LoadBFHelper:29` |
+| 4 | Reading tokens of this block | token-read | `known` | Reading tokens of this block | A block token: the depth counter goes up and a nested call reads the block, with the entry's own sub table if it has one, otherwise the current table. On return the nested call lowers the counter again. |  | `LoadBFHelper` | `LoadBFHelper:37` |
+| 5 | Reading tokens of this block | token-read |  | Reading tokens of this block | A token the table does not know is skipped without consuming a payload. |  |  | `LoadBFHelper:26` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `token-read` | vfs_ReadStreamToken returns | The next token byte of the binary model file was read. |
+| `token-read` | GetTag returns | The next token byte of the binary model file was read. |
 
 ## Variables
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `token` | input | int | 0 | 39 = 0x27 end of block, 40 = 0x28 block close with handler, 43 = 0x2b stop, 47 = 0x2f stop | Token returned by vfs_ReadStreamToken. |
-| `known` | input | bool | 1 |  | FindTableEntryIndex found the token (it returns 0x27 when it did not). |
+| `token` | input | int | 0 | 39 = 0x27 end of block, 40 = 0x28 block close with handler, 43 = 0x2b stop, 47 = 0x2f stop | Token returned by GetTag. |
+| `known` | input | bool | 1 |  | GetBFTagID found the token (it returns 0x27 when it did not). |
 | `leaf` | input | bool | 1 |  | The table entry has a handler and a sub count of 0. |
 | `depth` | internal | int | 1 | 0..64 | d3_BinaryChunkDepth. |
 
@@ -68,12 +68,12 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_DispatchBinaryChunks` | C source | EXACT | GOLDTL `0x0044d7e0` | [`d3_io_b.c`](../../../../src/Develop/Units/d3/d3_io_b.c) |
+| `LoadBFHelper` | C source | EXACT | GOLDTL `0x0044d7e0` | [`d3_io_b.c`](../../../../src/Develop/Units/d3/d3_io_b.c) |
 | `d3_AdvanceMatSlot` | C source | EXACT | GOLDTL `0x0044d8d0` | [`d3_io_b.c`](../../../../src/Develop/Units/d3/d3_io_b.c) |
 | `d3_FinalizeBinMeshSection` | C source | EXACT | GOLDTL `0x0044df20` | [`d3_io_b.c`](../../../../src/Develop/Units/d3/d3_io_b.c) |
 
 ## Notes
 
 - The handler roles for token 0x28 come from the native tables of the English T&L client, which pair 0x28 (at 0x0067b720 and 0x0067b7c8) with 0x0044d8d0 (d3_AdvanceMatSlot) and 0x0044df20 (d3_FinalizeBinMeshSection).
-- The value 0x27 doubles as the end token and as the not-found result of FindTableEntryIndex.
+- The value 0x27 doubles as the end token and as the not-found result of GetBFTagID.
 - The caller must raise d3_BinaryChunkDepth before the outermost call; that code is not covered by this machine.

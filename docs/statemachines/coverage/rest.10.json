@@ -561,10 +561,10 @@
     "reason": "Copies the default display config and overlays the registry values (beautiful, fill mode, mirrors, shadows) when the key has registry version 3."
   },
   {
-    "functions": ["d3_LoadFlInfoChunks"],
+    "functions": ["LoadBF"],
     "verdict": "part-of",
     "machine": "d3-binary-chunk-dispatch",
-    "reason": "Reads the stream header and, on token 0x2e, hands the stream to d3_DispatchBinaryChunks with the seven-entry floor info chunk table."
+    "reason": "Reads the stream header and, on token 0x2e, hands the stream to LoadBFHelper with the seven-entry floor info chunk table."
   },
   {
     "functions": ["d3_LoadFloorTextureMipmaps"],
@@ -908,121 +908,121 @@
     "reason": "GOLD chunk handler that reads one dword into +4 of the context."
   },
   {
-    "functions": ["d3_ReadBinBones"],
+    "functions": ["BFGetDummies"],
     "verdict": "part-of",
     "machine": "d3-binary-chunk-dispatch",
     "reason": "Chunk handler that reads the bone count and each bone's name and two vectors."
   },
   {
-    "functions": ["d3_ReadBinPointBufferHeader"],
+    "functions": ["BFGetNumVertices"],
     "verdict": "part-of",
     "machine": "d3-binary-chunk-dispatch",
     "reason": "Chunk handler that reads the point count and allocates the shared point buffer once (when +0x30 is still empty)."
   },
   {
-    "functions": ["d3_ReadFaceIndices"],
+    "functions": ["BFGetIndex"],
     "verdict": "part-of",
     "machine": "d3-binary-chunk-dispatch",
     "reason": "Chunk handler that reads the three vertex indexes of the current face, offset by the section's vertex base."
   },
   {
-    "functions": ["d3_ReadFaceMaterialId"],
+    "functions": ["BFGetMaterialRef"],
     "verdict": "part-of",
     "machine": "d3-binary-chunk-dispatch",
     "reason": "Chunk handler that reads the material id of the current face (dword when the material count exceeds 254, else byte with 0xff as none) and advances the face counter."
   },
   {
-    "functions": ["d3_ReadFaceTexCoords"],
+    "functions": ["BFGetUUUVVVWWW"],
     "verdict": "part-of",
     "machine": "d3-binary-chunk-dispatch",
     "reason": "Chunk handler that reads three U and three V values into the current face and skips three W values."
   },
   {
-    "functions": ["d3_ReadFlInfoFlags"],
+    "functions": ["BFGetSpace"],
     "verdict": "part-of",
     "machine": "d3-binary-chunk-dispatch",
     "reason": "Floor info chunk handler that splits one byte into two flag bytes."
   },
   {
-    "functions": ["d3_ReadMatAlphaType"],
+    "functions": ["BFGetAlphaType"],
     "verdict": "part-of",
     "machine": "d3-binary-chunk-dispatch",
     "reason": "Material chunk handler that reads the alpha type byte of the current material."
   },
   {
-    "functions": ["d3_ReadMatAlphaValue"],
+    "functions": ["BFGetAlphaValue"],
     "verdict": "part-of",
     "machine": "d3-binary-chunk-dispatch",
     "reason": "Material chunk handler that reads the alpha value byte (+0xc1) of the current material."
   },
   {
-    "functions": ["d3_ReadMatBaseMap"],
+    "functions": ["BFGetBaseMap"],
     "verdict": "part-of",
     "machine": "d3-binary-chunk-dispatch",
     "reason": "Material chunk handler that reads the base map name without extension into the current material."
   },
   {
-    "functions": ["d3_ReadMatBumpMap"],
+    "functions": ["BFGetBumpMap"],
     "verdict": "part-of",
     "machine": "d3-binary-chunk-dispatch",
     "reason": "Material chunk handler that reads the bump map name without extension to +0x40 of the current material."
   },
   {
-    "functions": ["d3_ReadMatEnvMap"],
+    "functions": ["BFGetEnvironmentMap"],
     "verdict": "part-of",
     "machine": "d3-binary-chunk-dispatch",
     "reason": "Material chunk handler that reads the environment map name without extension to +0x80 of the current material."
   },
   {
-    "functions": ["d3_ReadMatFlags"],
+    "functions": ["BFGetNoMipMap"],
     "verdict": "part-of",
     "machine": "d3-binary-chunk-dispatch",
     "reason": "Material chunk handler that splits one flag byte into +0xc4 (bit 0) and +0xc7 (the other bits) of the current material."
   },
   {
-    "functions": ["d3_ReadMatProperties"],
+    "functions": ["BFGetColorKeying"],
     "verdict": "part-of",
     "machine": "d3-binary-chunk-dispatch",
     "reason": "Material chunk handler that unpacks one property byte into four material fields (+0xc2, +0xc5, +0xc6, +0xc3)."
   },
   {
-    "functions": ["d3_ReadMatScrollMode"],
+    "functions": ["BFGetScrollX"],
     "verdict": "part-of",
     "machine": "d3-binary-chunk-dispatch",
     "reason": "Material chunk handler that reads the scroll mode byte (+0xc8) of the current material."
   },
   {
-    "functions": ["d3_ReadMatScrollY"],
+    "functions": ["BFGetScrollY"],
     "verdict": "part-of",
     "machine": "d3-binary-chunk-dispatch",
     "reason": "Material chunk handler that reads the Y scroll byte (+0xc9) of the current material."
   },
   {
-    "functions": ["d3_ReadMatUOffset"],
+    "functions": ["BFGetUOffset"],
     "verdict": "part-of",
     "machine": "d3-binary-chunk-dispatch",
     "reason": "Material chunk handler that reads the U offset dword (+0xd4) of the current material."
   },
   {
-    "functions": ["d3_ReadMatUTile"],
+    "functions": ["BFGetUTile"],
     "verdict": "part-of",
     "machine": "d3-binary-chunk-dispatch",
     "reason": "Material chunk handler that reads the U tiling dword (+0xcc) of the current material."
   },
   {
-    "functions": ["d3_ReadMatUvwRotate"],
+    "functions": ["BFGetUVWRotate"],
     "verdict": "part-of",
     "machine": "d3-binary-chunk-dispatch",
     "reason": "Material chunk handler that reads the UVW rotation dword (+0xdc) of the current material."
   },
   {
-    "functions": ["d3_ReadMatVOffset"],
+    "functions": ["BFGetVOffset"],
     "verdict": "part-of",
     "machine": "d3-binary-chunk-dispatch",
     "reason": "Material chunk handler that reads the V offset dword (+0xd8) of the current material."
   },
   {
-    "functions": ["d3_ReadMatVTile"],
+    "functions": ["BFGetVTile"],
     "verdict": "part-of",
     "machine": "d3-binary-chunk-dispatch",
     "reason": "Material chunk handler that reads the V tiling dword (+0xd0) of the current material."
@@ -1034,13 +1034,13 @@
     "reason": "Mesh chunk handler that reads the time index dword into +4 of the context."
   },
   {
-    "functions": ["d3_ReadMeshVertices"],
+    "functions": ["BFGetVertices"],
     "verdict": "part-of",
     "machine": "d3-binary-chunk-dispatch",
     "reason": "Mesh chunk handler that reads the position of each vertex of the section and advances the running vertex counter at +0x28."
   },
   {
-    "functions": ["d3_ReadNumMaterials"],
+    "functions": ["BFGetNumMaterials"],
     "verdict": "part-of",
     "machine": "d3-binary-chunk-dispatch",
     "reason": "Chunk handler that reads the material count, resets the current material index and allocates the 0xe0-byte material buffer."

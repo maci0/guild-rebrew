@@ -448,7 +448,7 @@
     "reason": "Returns the signed angle between two vectors projected onto the ground plane."
   },
   {
-    "functions": ["d3_SkipBinObjectInt"],
+    "functions": ["BFGetHasShadow"],
     "verdict": "stateless",
     "reason": "Reads and discards one dword from a binary scene stream."
   },
@@ -463,7 +463,7 @@
     "reason": "Reads and discards one dword of a material block."
   },
   {
-    "functions": ["d3_SkipVector3"],
+    "functions": ["BFGetNormal"],
     "verdict": "stateless",
     "reason": "Reads and discards three floats from a stream."
   },

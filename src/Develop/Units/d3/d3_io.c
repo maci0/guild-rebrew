@@ -419,7 +419,7 @@ typedef struct BGF_TEIL {
 	int wert[6];
 } BGF_TEIL;
 
-/* Chunk description filled by d3_LoadFlInfoChunks, SIZE 0x198. */
+/* Chunk description filled by LoadBF, SIZE 0x198. */
 typedef struct BGF_HEADER {
 	unsigned char typ;
 	unsigned char flags;
@@ -573,7 +573,7 @@ void vfs_WriteCString(void* s, TXS_TILE_NAME* t);
 #if !defined(REBREW_GOLD)
 int vfs_ReadDwordTL(void*, void*);
 #endif
-void d3_LoadFlInfoChunks(void*, void*);
+void LoadBF(void*, void*);
 BGF_OBJ* d3_LoadFastChunk(char* name, char* objectName, char* nametab, int namestep, int namecount);
 
 #if !defined(REBREW_GOLD)
@@ -1854,7 +1854,7 @@ char* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep, int 
 	if (stream == 0) {
 		goto done;
 	}
-	d3_LoadFlInfoChunks(stream, &hdr);
+	LoadBF(stream, &hdr);
 	CloseVfsStream(stream);
 	if (hdr.anzahl_pol > 0 && hdr.anzahl_poi > 0) {
 		obj = m_alloc(sizeof(BGF_OBJ), "d3_io:LoadAGI(obj)");

@@ -39,6 +39,7 @@ Prefix witnesses in the current source tree:
 | `pf_` | Base `Units/pathfind/pathfind.c` names `pf_FindPath`, `pf_DoFindPath`, `pf_EvalFlds` and `pf_InvertPath`. Gold retains their call relationships and adds a separate forward search. |
 | `tb_` | Base `Units/timebase/timebase.c` names all seven timer routines. Gold retains their order and the 32-slot callback table. |
 | `shp_` | Base `Units/d2/shapes/` assembly records name `shp_ShowShapeBit16`, `shp_ShowShapeBit8` and related blitters. The [assembly audit](handwritten-asm.md#gold-directdraw-rle-blitters) records each historical label alongside its Gold function. |
+| `BFGet*` | Base `Units/d3/d3_io_binary.c` names the binary scene handlers. Confirm inherited callbacks by their tag and behavior in Gold. Preserve the spelling of the handlers and their parser helpers, including `LoadBF` and `GetBFTagID`. |
 
 ## Function naming
 
@@ -64,6 +65,8 @@ not make it a game routine or prove a selected archive provider.
 - Match an earlier global to Gold through its operands and owning storage.
   Preserve the Gold layout and extent. `pf_TTCstTable` grew from five rows to
   six in Gold and changed one inherited cost.
+- Keep attested table names and case, including `BFtextable`, `BFmattable`,
+  `BFfacetable`, `BFmeshtable`, `BFobjtable` and `bgftable`.
 - Inferred module globals use `<module>_CamelCase`. Heap table pointers use `lp`
   plus a German noun and PROT/INST where supported; typed pointers use `tp_`.
 - Actual file statics use `s_`. Packet/struct fields use German snake_case.

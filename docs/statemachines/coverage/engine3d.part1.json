@@ -156,7 +156,7 @@
     "machine": "d3-universe-state-flags"
   },
   {
-    "functions": ["d3_DispatchBinaryChunks"],
+    "functions": ["LoadBFHelper"],
     "verdict": "machine",
     "machine": "d3-binary-chunk-dispatch"
   },

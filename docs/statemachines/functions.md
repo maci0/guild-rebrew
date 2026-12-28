@@ -1610,9 +1610,6 @@ Game functions cited as the source of a machine.
 | `d3_DeinitUniverse` | [Universe state flags (released scene buffers)](machines/engine3d/d3-universe-state-flags.md) | source | EXACT |
 | `d3_DestroyObject` | [Scene object unlink and teardown](machines/engine3d/d3-object-teardown.md) | source | EXACT |
 | `d3_DetachAndReleaseTexture` | [Object transparency mode](machines/engine3d/d3-object-transparency-mode.md) | source | EXACT |
-| `d3_DispatchBinaryChunks` | [3D engine overview](machines/engine3d/engine3d-overview.md) | source | EXACT |
-| `d3_DispatchBinaryChunks` | [Binary model chunk dispatcher](machines/engine3d/d3-binary-chunk-dispatch.md) | source | EXACT |
-| `d3_DispatchBinaryChunks` | [Model, scene and texture files](machines/engine3d/map-engine3d-loading.md) | source | EXACT |
 | `d3_DisplaySetupDlgProc` | [Display setup dialog procedure](machines/engine3d/d3-display-setup-dialog.md) | native | EXACT |
 | `d3_DisposeObject` | [Scene object dispose sequence](machines/engine3d/d3-object-dispose.md) | source | EXACT |
 | `d3_DisposeObject` | [Scene objects](machines/engine3d/map-engine3d-objects.md) | source | EXACT |
@@ -2033,6 +2030,7 @@ Game functions cited as the source of a machine.
 | `FadeMasterVolume` | [Sound and music overview](machines/audio/audio-overview.md) | source | EXACT |
 | `FreeVideoListNode` | [Movie playback client](machines/ui/ui-video-client-lifecycle.md) | source | EXACT |
 | `GetDebugRecordByIndex` | [Crash dump frame line filter](machines/runtime/runtime-err-crash-frame-filter.md) | source | EXACT |
+| `GetTag` | [Fast chunk scan in an asset file](machines/runtime/runtime-vfs-fast-chunk-scan.md) | source | EXACT |
 | `gm_AddObjekt` | [Objekt (object) record lifecycle](machines/game-core/gm-objekt-lifecycle.md) | source | EXACT |
 | `gm_AddTime` | [All systems of the game](machines/app/game-systems.md) | source | EXACT |
 | `gm_AddTime` | [Game clock and season](machines/game-core/gm-game-clock.md) | source | EXACT |
@@ -3066,6 +3064,9 @@ Game functions cited as the source of a machine.
 | `lc_UpdateBuildingVegetation` | [Building site vegetation visibility](machines/crafts/bauplatz-vegetation-visibility.md) | source | EXACT |
 | `lc_UpdateBuildingVegetation` | [Crafts overview](machines/crafts/crafts-overview.md) | source | EXACT |
 | `list_unlink_relink` | [Server outgoing command queue of a slot](machines/server/server-outgoing-queue.md) | source | EXACT |
+| `LoadBFHelper` | [3D engine overview](machines/engine3d/engine3d-overview.md) | source | EXACT |
+| `LoadBFHelper` | [Binary model chunk dispatcher](machines/engine3d/d3-binary-chunk-dispatch.md) | source | EXACT |
+| `LoadBFHelper` | [Model, scene and texture files](machines/engine3d/map-engine3d-loading.md) | source | EXACT |
 | `LogClientMessage` | [Error report dispatch](machines/runtime/runtime-err-report-dispatch.md) | source | EXACT |
 | `LogMessageInternal` | [Error report dispatch](machines/runtime/runtime-err-report-dispatch.md) | source | EXACT |
 | `ls_ID2Ptr` | [srv_RecvGame: server loads the uploaded savegame](machines/loadsave/ls-server-recv-game.md) | source | EXACT |
@@ -3462,7 +3463,6 @@ Game functions cited as the source of a machine.
 | `vfs_OpenStream` | [Stream handle lifecycle](machines/runtime/runtime-vfs-stream-lifecycle.md) | source | EXACT |
 | `vfs_OpenStream` | [Stream handle lifecycle](machines/runtime/runtime-vfs-stream-lifecycle.md) | native | EXACT |
 | `vfs_ReadData` | [Stream read dispatch](machines/runtime/runtime-vfs-read-dispatch.md) | source | EXACT |
-| `vfs_ReadStreamToken` | [Fast chunk scan in an asset file](machines/runtime/runtime-vfs-fast-chunk-scan.md) | source | EXACT |
 | `vfs_RemoveFile` | [Directory node lifecycle](machines/runtime/runtime-vfs-dir-node-lifecycle.md) | source | EXACT |
 | `vfs_RemoveFile` | [File entry source override](machines/runtime/runtime-vfs-file-entry-override.md) | source | EXACT |
 | `vfs_ScanArchive` | [Mount of one path](machines/runtime/runtime-vfs-mount-path.md) | source | EXACT |
