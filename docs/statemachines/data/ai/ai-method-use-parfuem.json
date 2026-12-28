@@ -8,7 +8,7 @@
   "summary": "Computer player method 0x23: use a perfume (Parfuem). The pick callback only accepts a nested request of type 1 with request code 3. The run callback uses the item and stores four scaled effect values in g_10099d0.",
   "sources": [
     {
-      "function": "ai_StartUseParfuem",
+      "function": "am_PssblUseParfuem",
       "module": "GOLDTL",
       "va": "0x0049bba0",
       "status": "EXACT",
@@ -79,7 +79,7 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Return value of ai_StartUseParfuem. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
+      "doc": "Return value of am_PssblUseParfuem. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
     },
     {
       "name": "run_ret",
@@ -92,7 +92,7 @@
   "events": [
     {
       "id": "start",
-      "label": "ai_StartUseParfuem()",
+      "label": "am_PssblUseParfuem()",
       "doc": "ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method."
     },
     {
@@ -157,7 +157,7 @@
         "ret = 0",
         "run_ret = 0"
       ],
-      "src": "ai_StartUseParfuem:1",
+      "src": "am_PssblUseParfuem:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -168,7 +168,7 @@
         "ret = 0",
         "run_ret = 0"
       ],
-      "src": "ai_StartUseParfuem:1",
+      "src": "am_PssblUseParfuem:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -179,7 +179,7 @@
         "ret = 0",
         "run_ret = 0"
       ],
-      "src": "ai_StartUseParfuem:1",
+      "src": "am_PssblUseParfuem:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -190,7 +190,7 @@
         "ret = 0",
         "run_ret = 0"
       ],
-      "src": "ai_StartUseParfuem:1",
+      "src": "am_PssblUseParfuem:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -201,7 +201,7 @@
         "ret = 0",
         "run_ret = 0"
       ],
-      "src": "ai_StartUseParfuem:1",
+      "src": "am_PssblUseParfuem:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -219,14 +219,14 @@
         "ret = 35"
       ],
       "returns": "35",
-      "src": "ai_StartUseParfuem:4",
+      "src": "am_PssblUseParfuem:4",
       "doc": "Another method asked for exactly this kind of use, so the perfume method offers itself."
     },
     {
       "from": "c-req",
       "to": "rejected",
       "returns": "0",
-      "src": "ai_StartUseParfuem:6",
+      "src": "am_PssblUseParfuem:6",
       "doc": "Any other call, including the top-level decision loop, is refused."
     },
     {
@@ -319,7 +319,7 @@
     }
   ],
   "notes": [
-    "ai_StartUseParfuem never runs at top level with success: ai_SelectEntityMethod passes request code 0.",
-    "The pick callback accepts any type 1 request with code 3, not only perfume. The requests of this kind come from ai_StartUseDynastyObject and ai_StartUseObjectAnsehen (object 0x170) and ai_StartUseObjectSicherheit (slots 1 to 3: 0x171, 0x16f, 0x15c)."
+    "am_PssblUseParfuem never runs at top level with success: ai_SelectEntityMethod passes request code 0.",
+    "The pick callback accepts any type 1 request with code 3, not only perfume. The requests of this kind come from am_PssblUseObjDynastie and am_PssblUseObjAnsehen (object 0x170) and am_PssblUseObjSicherheit (slots 1 to 3: 0x171, 0x16f, 0x15c)."
   ]
 }

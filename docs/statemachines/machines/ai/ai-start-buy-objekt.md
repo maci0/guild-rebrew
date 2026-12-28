@@ -90,7 +90,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `start` | ai_StartBuyObjekt() | ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method. |
+| `start` | am_PssblObjektKaufen() | ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method. |
 
 ## Variables
 
@@ -110,14 +110,14 @@ stateDiagram-v2
 | `payer_ok` | input | bool | 1 |  | A paying entity resolves: owner of the container, owner slot of the building (not 0xffff), or the named entity. |
 | `budget` | input | int | 5000 |  | Payer treasury, or the amount in target+0x10 for parent 0x39, multiplied by the request fraction f when 0 < f < 1. |
 | `price` | input | int | 1000 |  | gm_GetSeasonPrice(object id, active town). |
-| `ret` | output | int | 0 |  | Return value of ai_StartBuyObjekt. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |
+| `ret` | output | int | 0 |  | Return value of am_PssblObjektKaufen. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_StartBuyObjekt` | native disassembly | EXACT | GOLDTL `0x00497030` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `am_PssblObjektKaufen` | native disassembly | EXACT | GOLDTL `0x00497030` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 
 ## Notes
 
-- The transitions were read from the GOLDTL disassembly at 0x00497030, which agrees with the control flow of ai_StartBuyObjekt:12-146.
+- The transitions were read from the GOLDTL disassembly at 0x00497030, which agrees with the control flow of am_PssblObjektKaufen:12-146.

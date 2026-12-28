@@ -37,7 +37,7 @@ Prefix witnesses in the current source tree:
 | Prefix | Witness |
 | --- | --- |
 | `ain_` | Base `Develop/F3/f3_ai_instant.c` dice callbacks, retained in Gold `DieGildeAddOn/ai/ai_entscheidungen.c` |
-| `am_` | Base `Develop/F3/f3_ai_method1.c` score callbacks and `am_Open1` registration order, retained in Gold `DieGildeAddOn/ai/ai_methoden.c` |
+| `am_` | `am_Open1` score and start callback registrations in Base `Develop/F3/f3_ai_method1.c` and Gold `DieGildeAddOn/ai/ai_methoden.c` |
 | `amt_` | Base `Develop/F3/f3_ai_mtools.c` method tools, including the shared score callback in Gold `DieGildeAddOn/ai/ai_objekte.c` |
 | `amt_` | Base `Develop/F3/f3_amt.c` office requests and slot lookups, retained in Gold `DieGildeAddOn/game/aemter.c` |
 | `aimp_`, `aip_` | Base `Develop/F3/f3_ai_politician.c` privilege dispatch and purchase helpers in Gold `DieGildeAddOn/ai/ai_privilegien.c` |

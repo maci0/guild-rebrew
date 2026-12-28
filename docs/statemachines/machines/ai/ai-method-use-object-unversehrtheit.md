@@ -80,25 +80,25 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not evaluated | start |  | busy == 0? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `ai_StartUseObjectUnversehrtheit:1` |
-| 1 | Rejected (returns 0) | start |  | busy == 0? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `ai_StartUseObjectUnversehrtheit:1` |
-| 2 | Selected (returns sub-method id) | start |  | busy == 0? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `ai_StartUseObjectUnversehrtheit:1` |
-| 3 | Executed | start |  | busy == 0? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `ai_StartUseObjectUnversehrtheit:1` |
-| 4 | Run failed (returns 0) | start |  | busy == 0? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `ai_StartUseObjectUnversehrtheit:1` |
+| 0 | Not evaluated | start |  | busy == 0? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `am_PssblUseObjUnversehrtheit:1` |
+| 1 | Rejected (returns 0) | start |  | busy == 0? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `am_PssblUseObjUnversehrtheit:1` |
+| 2 | Selected (returns sub-method id) | start |  | busy == 0? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `am_PssblUseObjUnversehrtheit:1` |
+| 3 | Executed | start |  | busy == 0? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `am_PssblUseObjUnversehrtheit:1` |
+| 4 | Run failed (returns 0) | start |  | busy == 0? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `am_PssblUseObjUnversehrtheit:1` |
 | 5 | Selected (returns sub-method id) | run |  | Item and definition present? | The decision loop executes the stored method for the entity. |  |  | `ai_RunUseObjectUnversehrtheit:1` |
-| 6 | busy == 0? | automatic | `busy != 0` | Rejected (returns 0) | The callback was asked on behalf of another method (non-zero request code), which it does not serve. | returns `0` |  | `ai_StartUseObjectUnversehrtheit:12` |
-| 7 | busy == 0? | automatic |  | Pick object id | The call comes from the top-level decision loop, so the actor goes on to choose an object. |  |  | `ai_StartUseObjectUnversehrtheit:12` |
-| 8 | Pick object id | automatic | `x2c != 0` | Inventory slot check | The actor's field +0x2c is set (its meaning is not established), which makes object 0x17e the one to use. | `object_id = 0x17e` |  | `ai_StartUseObjectUnversehrtheit:15` |
-| 9 | Pick object id | automatic | `rnd3 == 0` | Inventory slot check | A one in three roll lets an actor without that field go for object 0x175. | `object_id = 0x175` | `gm_RandomMod` | `ai_StartUseObjectUnversehrtheit:18` |
-| 10 | Pick object id | automatic |  | Rejected (returns 0) | The roll failed, so the actor does not think about health objects this turn. | returns `0` |  | `ai_StartUseObjectUnversehrtheit:21` |
-| 11 | Inventory slot check | automatic | `(cnt_total == 6 && cnt_free == 0) \|\| cnt_blocked == 1` | Rejected (returns 0) | Inventory full without the object, or the object is blocked. | returns `0` | `amt_GetPlayerInventoryInfo` | `ai_StartUseObjectUnversehrtheit:24` |
-| 12 | Inventory slot check | automatic | `cnt_total < 6 && cnt_free == 0` | Delegate: buy the object | The actor does not own the object but has a free slot, so it plans to buy one. |  | `amt_GetPlayerInventoryInfo` | `ai_StartUseObjectUnversehrtheit:25` |
-| 13 | Inventory slot check | automatic | `cnt_free != 0` | Delegate: use the owned object | The actor owns a usable copy, so it plans to use it. |  | `amt_GetPlayerInventoryInfo` | `ai_StartUseObjectUnversehrtheit:40` |
-| 14 | Inventory slot check | automatic |  | Rejected (returns 0) | No free slot and nothing usable: the method is dropped. | returns `0` | `amt_GetPlayerInventoryInfo` | `ai_StartUseObjectUnversehrtheit:57` |
-| 15 | Delegate: buy the object | automatic | `sub_ret != 0` | Selected (returns sub-method id) | out1 = a, out2 = b. The returned sub-method runs instead of 0x1f. | `ret = sub_ret` | `ai_SelectBestMethod` | `ai_StartUseObjectUnversehrtheit:33` |
-| 16 | Delegate: buy the object | automatic |  | Rejected (returns 0) | No method can obtain the missing object right now, so the plan is dropped for this turn. | returns `0` | `ai_SelectBestMethod` | `ai_StartUseObjectUnversehrtheit:38` |
-| 17 | Delegate: use the owned object | automatic | `sub_ret != 0` | Selected (returns sub-method id) | The character will use the health object it owns, through the method that answered the request. The order records are out1 = b and out2 = a. | `ret = sub_ret` | `ai_SelectBestMethod` | `ai_StartUseObjectUnversehrtheit:48` |
-| 18 | Delegate: use the owned object | automatic |  | Rejected (returns 0) | No method takes the use request, so the plan is dropped for this turn. | returns `0` | `ai_SelectBestMethod` | `ai_StartUseObjectUnversehrtheit:53` |
+| 6 | busy == 0? | automatic | `busy != 0` | Rejected (returns 0) | The callback was asked on behalf of another method (non-zero request code), which it does not serve. | returns `0` |  | `am_PssblUseObjUnversehrtheit:12` |
+| 7 | busy == 0? | automatic |  | Pick object id | The call comes from the top-level decision loop, so the actor goes on to choose an object. |  |  | `am_PssblUseObjUnversehrtheit:12` |
+| 8 | Pick object id | automatic | `x2c != 0` | Inventory slot check | The actor's field +0x2c is set (its meaning is not established), which makes object 0x17e the one to use. | `object_id = 0x17e` |  | `am_PssblUseObjUnversehrtheit:15` |
+| 9 | Pick object id | automatic | `rnd3 == 0` | Inventory slot check | A one in three roll lets an actor without that field go for object 0x175. | `object_id = 0x175` | `gm_RandomMod` | `am_PssblUseObjUnversehrtheit:18` |
+| 10 | Pick object id | automatic |  | Rejected (returns 0) | The roll failed, so the actor does not think about health objects this turn. | returns `0` |  | `am_PssblUseObjUnversehrtheit:21` |
+| 11 | Inventory slot check | automatic | `(cnt_total == 6 && cnt_free == 0) \|\| cnt_blocked == 1` | Rejected (returns 0) | Inventory full without the object, or the object is blocked. | returns `0` | `amt_GetPlayerInventoryInfo` | `am_PssblUseObjUnversehrtheit:24` |
+| 12 | Inventory slot check | automatic | `cnt_total < 6 && cnt_free == 0` | Delegate: buy the object | The actor does not own the object but has a free slot, so it plans to buy one. |  | `amt_GetPlayerInventoryInfo` | `am_PssblUseObjUnversehrtheit:25` |
+| 13 | Inventory slot check | automatic | `cnt_free != 0` | Delegate: use the owned object | The actor owns a usable copy, so it plans to use it. |  | `amt_GetPlayerInventoryInfo` | `am_PssblUseObjUnversehrtheit:40` |
+| 14 | Inventory slot check | automatic |  | Rejected (returns 0) | No free slot and nothing usable: the method is dropped. | returns `0` | `amt_GetPlayerInventoryInfo` | `am_PssblUseObjUnversehrtheit:57` |
+| 15 | Delegate: buy the object | automatic | `sub_ret != 0` | Selected (returns sub-method id) | out1 = a, out2 = b. The returned sub-method runs instead of 0x1f. | `ret = sub_ret` | `ai_SelectBestMethod` | `am_PssblUseObjUnversehrtheit:33` |
+| 16 | Delegate: buy the object | automatic |  | Rejected (returns 0) | No method can obtain the missing object right now, so the plan is dropped for this turn. | returns `0` | `ai_SelectBestMethod` | `am_PssblUseObjUnversehrtheit:38` |
+| 17 | Delegate: use the owned object | automatic | `sub_ret != 0` | Selected (returns sub-method id) | The character will use the health object it owns, through the method that answered the request. The order records are out1 = b and out2 = a. | `ret = sub_ret` | `ai_SelectBestMethod` | `am_PssblUseObjUnversehrtheit:48` |
+| 18 | Delegate: use the owned object | automatic |  | Rejected (returns 0) | No method takes the use request, so the plan is dropped for this turn. | returns `0` | `ai_SelectBestMethod` | `am_PssblUseObjUnversehrtheit:53` |
 | 19 | Item and definition present? | automatic | `!item_found` | Run failed (returns 0) | The object is no longer in the actor's inventory, so nothing is used. | returns `0` | `gm_ff_Objekt` | `ai_RunUseObjectUnversehrtheit:9` |
 | 20 | Item and definition present? | automatic | `!def_found` | Run failed (returns 0) | The object has no special object definition, so nothing is used. | returns `0` | `gm_ff_Objekt` `gm_LookupSpecialObject` | `ai_RunUseObjectUnversehrtheit:12` |
 | 21 | Item and definition present? | automatic |  | gm_UseSpecialObject | Object and definition are present, so the actor uses the object. |  | `gm_ff_Objekt` `gm_LookupSpecialObject` | `ai_RunUseObjectUnversehrtheit:12` |
@@ -111,7 +111,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `start` | ai_StartUseObjectUnversehrtheit() | ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method. |
+| `start` | am_PssblUseObjUnversehrtheit() | ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method. |
 | `run` | ai_RunUseObjectUnversehrtheit() | am_ExecMethod calls the run callback with the entity and the two stored 0x18 byte argument records (entity+0x134, entity+0x14c). |
 
 ## Variables
@@ -132,16 +132,16 @@ stateDiagram-v2
 | `effect_direction` | input | int | 1 | -1..1 | Request field +0xc (preset to 0) after gm_UseSpecialObject, a show-result-text flag: gm_UseSpecialObject sets it to 1, but for object 0x175 to 0 when its gm_RandomFloat01 roll is below 0.66. No known effect handler writes -1. |
 | `object_id` | internal | int | 0 | 373 = 0x175, 382 = 0x17e | Chosen special object id. |
 | `effect_sign` | output | int | 0 |  | Sign of the value stored in g_1009780 (g_1009760 * objDef[3]). 0 leaves the global unchanged. -1 has no known writer of the flag that selects it. |
-| `ret` | output | int | 0 |  | Return value of ai_StartUseObjectUnversehrtheit. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |
+| `ret` | output | int | 0 |  | Return value of am_PssblUseObjUnversehrtheit. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |
 | `run_ret` | output | int | 0 |  | Return value of ai_RunUseObjectUnversehrtheit. Nonzero makes am_ExecMethod apply the desire effects. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_StartUseObjectUnversehrtheit` | C source | EXACT | GOLDTL `0x0049ab50` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `am_PssblUseObjUnversehrtheit` | C source | EXACT | GOLDTL `0x0049ab50` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 | `ai_RunUseObjectUnversehrtheit` | C source | EXACT | GOLDTL `0x0049ace0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 
 ## Notes
 
-- The run callback only executes when the stored method id is 0x1f, which this pick callback never returns itself: it returns the id of the sub-method chosen by ai_SelectBestMethod. Method 0x1f reaches saved_method only when a nested pick callback returns 0x1f for the request built at ai_StartUseObjectUnversehrtheit:48.
+- The run callback only executes when the stored method id is 0x1f, which this pick callback never returns itself: it returns the id of the sub-method chosen by ai_SelectBestMethod. Method 0x1f reaches saved_method only when a nested pick callback returns 0x1f for the request built at am_PssblUseObjUnversehrtheit:48.

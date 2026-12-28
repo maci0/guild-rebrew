@@ -13223,7 +13223,7 @@ Offer gm_SpecialObjectOffers[66] = {
 	{0x016d, ONCE, CRIME_PARFUEM, 2.0f, FLAG(18), gm_ObjCreateMutualRivalry, 0x104a, 1},
 	/* Dynastie/Ansehen: Musk Scent (+20 favor with 3 opposite-gender). */
 	{0x0170, ONCE, CRIME_PARFUEM, 1.5f, FLAG(9), gm_ObjBefriendThreeRivals, 0x1050, 2},
-	/* Sicherheit (ai_StartUseObjectSicherheit). */
+	/* Sicherheit (am_PssblUseObjSicherheit). */
 	{0x0171, DAYS(1), CRIME_PARFUEM, 1.5f, NO_FLAG, NO_EFFECT, 0x1052, 3},
 
 	/* Building line 0x17..0x19 (spiel_data.c). */

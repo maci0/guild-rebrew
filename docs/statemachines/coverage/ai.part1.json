@@ -471,7 +471,7 @@
     "machine": "ai-method-selection"
   },
   {
-    "functions": ["ai_SelectBestMethod", "ai_StartAnschwaerzen", "ai_StartBeatUp"],
+    "functions": ["ai_SelectBestMethod", "am_PssblAnschwaerzen", "am_PssblVerpruegeln"],
     "verdict": "machine",
     "machine": "ai-sub-method-selection"
   },

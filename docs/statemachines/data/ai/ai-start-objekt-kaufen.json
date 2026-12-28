@@ -8,7 +8,7 @@
   "summary": "Pick callback of computer player method 0xc: buy an object at the market. It only answers a nested request of type 2 with request code 2 and accepts when a city holder stocks the object and the (optionally scaled) treasury covers the season price.",
   "sources": [
     {
-      "function": "ai_StartObjektKaufen",
+      "function": "am_PssblObjektKaufenMarkt",
       "module": "GOLDTL",
       "va": "0x0049c1c0",
       "status": "RELOC",
@@ -63,13 +63,13 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Return value of ai_StartObjektKaufen. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
+      "doc": "Return value of am_PssblObjektKaufenMarkt. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
     }
   ],
   "events": [
     {
       "id": "start",
-      "label": "ai_StartObjektKaufen()",
+      "label": "am_PssblObjektKaufenMarkt()",
       "doc": "ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method."
     }
   ],
@@ -124,7 +124,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartObjektKaufen:1",
+      "src": "am_PssblObjektKaufenMarkt:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -134,7 +134,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartObjektKaufen:1",
+      "src": "am_PssblObjektKaufenMarkt:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -144,7 +144,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartObjektKaufen:1",
+      "src": "am_PssblObjektKaufenMarkt:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -152,13 +152,13 @@
       "to": "rejected",
       "guard": "k != 2 || req_type != 2",
       "returns": "0",
-      "src": "ai_StartObjektKaufen:7",
+      "src": "am_PssblObjektKaufenMarkt:7",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-req",
       "to": "c-holder",
-      "src": "ai_StartObjektKaufen:7",
+      "src": "am_PssblObjektKaufenMarkt:7",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -169,13 +169,13 @@
         "gm_FindCityItemHolder"
       ],
       "returns": "0",
-      "src": "ai_StartObjektKaufen:9",
+      "src": "am_PssblObjektKaufenMarkt:9",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-holder",
       "to": "c-stock",
-      "src": "ai_StartObjektKaufen:9",
+      "src": "am_PssblObjektKaufenMarkt:9",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -187,13 +187,13 @@
         "gm_GetMsgField"
       ],
       "returns": "0",
-      "src": "ai_StartObjektKaufen:11",
+      "src": "am_PssblObjektKaufenMarkt:11",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-stock",
       "to": "c-price",
-      "src": "ai_StartObjektKaufen:11",
+      "src": "am_PssblObjektKaufenMarkt:11",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -205,7 +205,7 @@
         "gm_GetSeasonPrice"
       ],
       "returns": "0",
-      "src": "ai_StartObjektKaufen:16",
+      "src": "am_PssblObjektKaufenMarkt:16",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -215,7 +215,7 @@
         "ret = 0xc"
       ],
       "doc": "The character will buy the object from the trader in town who stocks it. out = {type 1, holder entity id, 1}.",
-      "src": "ai_StartObjektKaufen:17"
+      "src": "am_PssblObjektKaufenMarkt:17"
     }
   ]
 }

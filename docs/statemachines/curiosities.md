@@ -24,9 +24,9 @@ Machine: [Mission condition check](machines/game-rules/mission-condition-check.m
 
 ### Loans the computer can never get
 
-The loan branch of a computer dynasty's plan to build a Domizil (residence) or a sculpture never succeeds. Both pass their own method id (0x40 and 0x43) to ai_StartKreditNehmen, which returns 0 for every id except 0x33, 0x13, 0x10 and 0x11.
+The loan branch of a computer dynasty's plan to build a Domizil (residence) or a sculpture never succeeds. Both pass their own method id (0x40 and 0x43) to am_PssblKreditNehmen, which returns 0 for every id except 0x33, 0x13, 0x10 and 0x11.
 
-Machine: [AI method 0x40 Domizil (pick)](machines/ai/ai-start-domizil.md), [AI method 0x43 Sculpture (pick)](machines/ai/ai-start-sculpture.md) · Evidence: `GOLDTL 0x0048d810`, `GOLDTL 0x0048e9a0`, `ai_StartKreditNehmen:23` · Basis: read in the shipped program's code
+Machine: [AI method 0x40 Domizil (pick)](machines/ai/ai-start-domizil.md), [AI method 0x43 Sculpture (pick)](machines/ai/ai-start-sculpture.md) · Evidence: `GOLDTL 0x0048d810`, `GOLDTL 0x0048e9a0`, `am_PssblKreditNehmen:23` · Basis: read in the shipped program's code
 
 ### A cart inside a person hangs the game
 
@@ -482,7 +482,7 @@ Machine: [Divorce action](machines/ui/ui-d2-divorce-action.md) · Evidence: `GOL
 
 An AI player alone at the regulars' table first has a one-in-four chance of planning to leave. If that draw fails, the favour average divides zero by zero, and the comparison that would produce a further plan fails.
 
-Machine: [AI method 0x35 Stammtisch (pick)](machines/ai/ai-start-stammtisch.md) · Evidence: `GOLDTL 0x0049f290`, `ai_StartStammtisch:76`, `ai_StartStammtisch:82` · Basis: byte-verified C source
+Machine: [AI method 0x35 Stammtisch (pick)](machines/ai/ai-start-stammtisch.md) · Evidence: `GOLDTL 0x0049f290`, `am_PssblStammtisch:76`, `am_PssblStammtisch:82` · Basis: byte-verified C source
 
 ### The lending reserve control can open above its maximum
 

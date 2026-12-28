@@ -60,26 +60,26 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not evaluated | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartBerufsausbildung:1` |
-| 1 | Rejected (returns 0) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartBerufsausbildung:1` |
-| 2 | Selected (returns 0x3a) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartBerufsausbildung:1` |
-| 3 | Top-level call? | automatic | `pending != 0 \|\| busy != 0` | Rejected (returns 0) | Only the top-level decision loop may start this method. A nested request from another method is refused. | returns `0` |  | `ai_StartBerufsausbildung:12` |
-| 4 | Top-level call? | automatic |  | Partner record allows it? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartBerufsausbildung:12` |
-| 5 | Partner record allows it? | automatic | `spouse_blocks` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_LookupEntityRecordById` `gm_IsNpcEntityState` | `ai_StartBerufsausbildung:21` |
-| 6 | Partner record allows it? | automatic |  | Eligible child? | This test is passed and the evaluation moves on to the next question. |  | `gm_LookupEntityRecordById` `gm_IsNpcEntityState` | `ai_StartBerufsausbildung:21` |
-| 7 | Eligible child? | automatic | `!child_found` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_LookupEntityRecordById` `he_StartHandlungSearch` | `ai_StartBerufsausbildung:50` |
-| 8 | Eligible child? | automatic |  | Treasury >= 6 * fee? | This test is passed and the evaluation moves on to the next question. |  | `gm_LookupEntityRecordById` `he_StartHandlungSearch` | `ai_StartBerufsausbildung:50` |
-| 9 | Treasury >= 6 * fee? | automatic | `treasury < fee * 6` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_CalcPersonWealth` `gm_GetSeasonTreasury` | `ai_StartBerufsausbildung:54` |
-| 10 | Treasury >= 6 * fee? | automatic |  | Choose profession | This test is passed and the evaluation moves on to the next question. |  | `gm_RandomMod` `gm_CalcPersonWealth` `gm_GetSeasonTreasury` | `ai_StartBerufsausbildung:57` |
-| 11 | Choose profession | automatic | `kind5` | Selected (returns 0x3a) | Probes 16 slots at table entry +0x74 from a random start for a nonzero index with a zero byte; keeps the random 1..15 value when none is found. | `prof_source = 2`<br>`ret = 0x3a`<br>returns `0x3a` | `gm_GetEntityTableEntry` `gm_RandomMod` `gm_GetRangeStatId` | `ai_StartBerufsausbildung:59` |
-| 12 | Choose profession | automatic | `own_prof != 0` | Selected (returns 0x3a) | The parent has a profession and the child is trained in the same field. | `prof_source = 3`<br>`ret = 0x3a`<br>returns `0x3a` | `gm_MapEntityStatRange` `gm_GetRangeStatId` | `ai_StartBerufsausbildung:71` |
-| 13 | Choose profession | automatic |  | Selected (returns 0x3a) | The parent has no profession, so a random one is chosen. | `prof_source = 1`<br>`ret = 0x3a`<br>returns `0x3a` | `gm_GetRangeStatId` | `ai_StartBerufsausbildung:74` |
+| 0 | Not evaluated | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `am_PssblBerufsausbildung:1` |
+| 1 | Rejected (returns 0) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `am_PssblBerufsausbildung:1` |
+| 2 | Selected (returns 0x3a) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `am_PssblBerufsausbildung:1` |
+| 3 | Top-level call? | automatic | `pending != 0 \|\| busy != 0` | Rejected (returns 0) | Only the top-level decision loop may start this method. A nested request from another method is refused. | returns `0` |  | `am_PssblBerufsausbildung:12` |
+| 4 | Top-level call? | automatic |  | Partner record allows it? | This test is passed and the evaluation moves on to the next question. |  |  | `am_PssblBerufsausbildung:12` |
+| 5 | Partner record allows it? | automatic | `spouse_blocks` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_LookupEntityRecordById` `gm_IsNpcEntityState` | `am_PssblBerufsausbildung:21` |
+| 6 | Partner record allows it? | automatic |  | Eligible child? | This test is passed and the evaluation moves on to the next question. |  | `gm_LookupEntityRecordById` `gm_IsNpcEntityState` | `am_PssblBerufsausbildung:21` |
+| 7 | Eligible child? | automatic | `!child_found` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_LookupEntityRecordById` `he_StartHandlungSearch` | `am_PssblBerufsausbildung:50` |
+| 8 | Eligible child? | automatic |  | Treasury >= 6 * fee? | This test is passed and the evaluation moves on to the next question. |  | `gm_LookupEntityRecordById` `he_StartHandlungSearch` | `am_PssblBerufsausbildung:50` |
+| 9 | Treasury >= 6 * fee? | automatic | `treasury < fee * 6` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_CalcPersonWealth` `gm_GetSeasonTreasury` | `am_PssblBerufsausbildung:54` |
+| 10 | Treasury >= 6 * fee? | automatic |  | Choose profession | This test is passed and the evaluation moves on to the next question. |  | `gm_RandomMod` `gm_CalcPersonWealth` `gm_GetSeasonTreasury` | `am_PssblBerufsausbildung:57` |
+| 11 | Choose profession | automatic | `kind5` | Selected (returns 0x3a) | Probes 16 slots at table entry +0x74 from a random start for a nonzero index with a zero byte; keeps the random 1..15 value when none is found. | `prof_source = 2`<br>`ret = 0x3a`<br>returns `0x3a` | `gm_GetEntityTableEntry` `gm_RandomMod` `gm_GetRangeStatId` | `am_PssblBerufsausbildung:59` |
+| 12 | Choose profession | automatic | `own_prof != 0` | Selected (returns 0x3a) | The parent has a profession and the child is trained in the same field. | `prof_source = 3`<br>`ret = 0x3a`<br>returns `0x3a` | `gm_MapEntityStatRange` `gm_GetRangeStatId` | `am_PssblBerufsausbildung:71` |
+| 13 | Choose profession | automatic |  | Selected (returns 0x3a) | The parent has no profession, so a random one is chosen. | `prof_source = 1`<br>`ret = 0x3a`<br>returns `0x3a` | `gm_GetRangeStatId` | `am_PssblBerufsausbildung:74` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `start` | ai_StartBerufsausbildung() | ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method. |
+| `start` | am_PssblBerufsausbildung() | ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method. |
 
 ## Variables
 
@@ -94,10 +94,10 @@ stateDiagram-v2
 | `treasury` | input | int | 5000 |  | gm_GetSeasonTreasury(entity, active town). |
 | `own_prof` | input | int | 0 |  | Entity byte +0x164 (own profession). Nonzero maps the child to the same range. |
 | `prof_source` | output | int | 0 | 1 = random 1..15, 2 = free slot of the kind 5 table entry, 3 = parent profession range | How the profession index was chosen. |
-| `ret` | output | int | 0 |  | Return value of ai_StartBerufsausbildung. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |
+| `ret` | output | int | 0 |  | Return value of am_PssblBerufsausbildung. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_StartBerufsausbildung` | C source | EXACT | GOLDTL `0x004a0bb0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `am_PssblBerufsausbildung` | C source | EXACT | GOLDTL `0x004a0bb0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |

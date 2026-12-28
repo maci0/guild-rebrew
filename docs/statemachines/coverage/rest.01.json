@@ -110,7 +110,7 @@
     "reason": "Run handler of action kind 0x57: frees a cancelled record, else removes a quarter of every ware from a random building's storage, tells a player owner the value and frees the record."
   },
   {
-    "functions": ["ai_PlanMethodUnversehrtheit"],
+    "functions": ["am_PssblDummyUnversehrtheit"],
     "verdict": "stateless",
     "reason": "Method start callback that returns 0 for a nonzero first argument, else 1 when no result buffer is given."
   },
@@ -277,7 +277,7 @@
     "reason": "Script command that preloads four motion files for a character or logs an error."
   },
   {
-    "functions": ["PrepareBuergerrecht"],
+    "functions": ["am_PssblBuergerrecht"],
     "verdict": "part-of",
     "machine": "ai-run-buergerrecht",
     "reason": "Prepare callback of method 0x19 that returns 0x19 and fills the request when the character's rank is below 2, flag 0x4000 at +0x1c8 is set and 0.44 of its treasury reaches 16000."

@@ -8,7 +8,7 @@
   "summary": "Computer player method 0x11: build or enlarge the residence (Wohnsitz). The pick callback chooses between enlarging the current home, building a new house of type 6 or 4, or serving a build request from another method. It compares the price with 66% of the actor's treasury and asks the loan method when less than a quarter is missing. The run callback sends the upgrade order and pays 30% of the type value, or starts a new construction.",
   "sources": [
     {
-      "function": "ai_StartWohnsitzBauen",
+      "function": "am_PssblWohnsitzBauen",
       "module": "GOLDTL",
       "va": "0x00497ec0",
       "status": "RELOC",
@@ -164,7 +164,7 @@
       "role": "input",
       "type": "int",
       "init": 51,
-      "doc": "Return value of ai_StartKreditNehmen(0x11, actor, phase, ...)."
+      "doc": "Return value of am_PssblKreditNehmen(0x11, actor, phase, ...)."
     },
     {
       "name": "order_type",
@@ -209,7 +209,7 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Return value of ai_StartWohnsitzBauen. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
+      "doc": "Return value of am_PssblWohnsitzBauen. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
     },
     {
       "name": "run_ret",
@@ -222,7 +222,7 @@
   "events": [
     {
       "id": "start",
-      "label": "ai_StartWohnsitzBauen()",
+      "label": "am_PssblWohnsitzBauen()",
       "doc": "ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method."
     },
     {
@@ -692,7 +692,7 @@
         "ret = loan_ret"
       ],
       "calls": [
-        "ai_StartKreditNehmen"
+        "am_PssblKreditNehmen"
       ],
       "doc": "A lender offers enough. The actor takes the loan (method 0x33) this turn and builds later.",
       "src": "0x00497ec0"
@@ -748,7 +748,7 @@
     }
   ],
   "notes": [
-    "ai_StartWohnsitzBauen was SIZE_MISMATCH at the time in GOLDTL and GOLDDETL. Its transitions were read from the GOLDTL decompile at 0x00497ec0. The C body agrees, including the successor loop at ai_StartWohnsitzBauen:71-78.",
+    "am_PssblWohnsitzBauen was SIZE_MISMATCH at the time in GOLDTL and GOLDDETL. Its transitions were read from the GOLDTL decompile at 0x00497ec0. The C body agrees, including the successor loop at am_PssblWohnsitzBauen:71-78.",
     "ai_RunWohnsitzBauen (GOLDTL 0x00498470, RELOC) was read from C.",
     "When the type 6 plan has a site but more than a quarter of the price is missing, the callback does not reject: it goes on to the type 4 plan.",
     "The upgrade branch prices the actor's own decision with gm_CalcBuildingCost, a requested upgrade with 0.3 * gm_GetTypeProductValue. The run callback always charges 0.3 * gm_GetTypeProductValue.",

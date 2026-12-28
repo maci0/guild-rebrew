@@ -49,7 +49,7 @@ int ai_CalculateMatchingMethodEffects(
 	void* firstResult,
 	void* secondResult
 );
-int am_StartDummySicherheit(int actorKind, int unused, int busy);
+int am_PssblDummySicherheit(int actorKind, int unused, int busy);
 int am_EvalDesireBestechung(
 	float* firstScore,
 	float* secondScore,
@@ -59,15 +59,15 @@ int am_EvalDesireBestechung(
 	char* firstResult,
 	int* secondResult
 );
-int ai_StartBerufsausbildung(int busy, char* ent, int pending, char* out1, char* out2);
+int am_PssblBerufsausbildung(int busy, char* ent, int pending, char* out1, char* out2);
 struct Msg;
 struct Blk24;
 struct Cmd;
 int ai_StartAlchemistryItems(int kind, char* e, int busy, struct Msg* a, struct Msg* b);
 int ai_StartAmtsbewerbung(int actorKind, char* actor, int busy, struct Msg* out1, struct Msg* out2);
-int ai_StartAnschwaerzen(int unused_method, char* ent, int selection_mode, struct Blk24* o1, struct Blk24* o2);
-int ai_StartBeleidigen(int parent_method, int entity, int k, struct Msg* out1, struct Msg* out2);
-int ai_StartBestechung(int targetSlot, short* ent, int mode, struct Cmd* out1, struct Cmd* out2, int extra);
+int am_PssblAnschwaerzen(int unused_method, char* ent, int selection_mode, struct Blk24* o1, struct Blk24* o2);
+int am_PssblBeleidigen(int parent_method, int entity, int k, struct Msg* out1, struct Msg* out2);
+int am_PssblBestechung(int targetSlot, short* ent, int mode, struct Cmd* out1, struct Cmd* out2, int extra);
 int ai_StartDomizil(
 	int action_code,
 	char* actor_or_home,
@@ -77,9 +77,9 @@ int ai_StartDomizil(
 );
 int ai_StartSecretRoom(int kind, char* e, int busy, struct Msg* out1, struct Msg* out2);
 int ai_StartUpgradeZunft(int container_id, char* e, int item_id, struct Blk24* o1, struct Blk24* o2);
-int ai_StartUseDynastyObject(int kind, char* e, int busy, struct Msg* out1, struct Msg* out2);
+int am_PssblUseObjDynastie(int kind, char* e, int busy, struct Msg* out1, struct Msg* out2);
 int ai_StartUseObjectGemeinheit(int kind, char* e, int busy, struct Msg* out1, struct Msg* out2);
-int ai_StartUseObjectUnversehrtheit(int kind, char* entity, int busy, struct Msg* out1, struct Msg* out2);
+int am_PssblUseObjUnversehrtheit(int kind, char* entity, int busy, struct Msg* out1, struct Msg* out2);
 struct Act;
 struct B18_499cc0;
 int ai_RunAblassKaufen(int entityArg, char* purchaseReq, char* commandArg);
@@ -97,40 +97,40 @@ int ai_RunUseObjectAps(char* ctx, int* arg);
 int ai_RunUseTrank(char* entity, int* args, int* ctx);
 int ai_RunWohnsitzBauen(char* kontext, char* ziel, char* aktion);
 int ai_RunZunftPreismanipulation(int actor, char* e);
-int ai_StartAblassKaufen(int unused, char* e, int busy, char* out, char* kind);
-int ai_StartApsSparen(
+int am_PssblAblassKaufen(int unused, char* e, int busy, char* out, char* kind);
+int am_PssblApsSparen(
 	int unused,
 	unsigned short* entity_id,
 	int busy,
 	struct B18_499cc0* out1,
 	struct B18_499cc0* out2
 );
-int ai_StartBetriebUpgraden(int actionKind, char* actor, int busy, struct Blk24* out1, struct Blk24* out2);
-int ai_StartBildung(int unused, char* actorEntity, int mode, char* out1, char* out2);
-int ai_StartBildungBeruf(int unused, char* obj, int flag, int* out1, int* out2);
-int ai_StartBuergermeister(
+int am_PssblUpgradeBetriebCredits(int actionKind, char* actor, int busy, struct Blk24* out1, struct Blk24* out2);
+int am_PssblBildung(int unused, char* actorEntity, int mode, char* out1, char* out2);
+int am_PssblBildungBeruf(int unused, char* obj, int flag, int* out1, int* out2);
+int am_PssblBuergermeister(
 	int method_or_treasury,
 	unsigned short* actor,
 	int mode_or_remaining,
 	unsigned int* primary_order,
 	unsigned int* secondary_order
 );
-int ai_StartBuergermeisterRathaus(int method_or_building_id, char* e, char* q, struct Blk24* o1, struct Blk24* o2);
-int ai_StartBuergermeisterUpgrade(int kind, char* e, int busy, struct Blk24* o1, struct Blk24* o2);
-int ai_StartBuyObjekt(int actionKind, int unused, int argCount, char* itemCmd, char* targetCmd);
-int ai_StartEducationObject(int kind, char* e, int busy, struct Msg* out1, struct Msg* out2);
-int ai_StartErpressen(int parent_method, int entity, int k, struct Msg* out1, struct Msg* out2);
+int am_PssblBuergermeisterRathaus(int method_or_building_id, char* e, char* q, struct Blk24* o1, struct Blk24* o2);
+int am_PssblBuergermeisterUpgrade(int kind, char* e, int busy, struct Blk24* o1, struct Blk24* o2);
+int am_PssblObjektKaufen(int actionKind, int unused, int argCount, char* itemCmd, char* targetCmd);
+int am_PssblUseObjBildung(int kind, char* e, int busy, struct Msg* out1, struct Msg* out2);
+int am_PssblErpressung(int parent_method, int entity, int k, struct Msg* out1, struct Msg* out2);
 int ai_StartPamphlete(int unused_method, char* e, int busy, struct Msg* out1, struct Msg* out2);
-int ai_StartRaumKaufen(int unused, char* entity, int mode, char* itemReq, char* bldReq);
+int am_PssblRaumKaufen(int unused, char* entity, int mode, char* itemReq, char* bldReq);
 int ai_StartSabotieren(int who, char* entity, int busy, struct Msg* out1, struct Msg* out2);
-int ai_StartStammtisch(int busy, unsigned short* self, int pending, struct Act* out, struct Act* out2);
-int ai_StartStudium(int parent_method, char* actor, int selection_mode, struct Blk24* o1, struct Blk24* o2);
-int ai_StartUseAmt(int a, int b, int c, int* o1, int* o2);
-int ai_StartUseObjectAnsehen(int kind, char* entity, int busy, struct Msg* out1, struct Msg* out2);
+int am_PssblStammtisch(int busy, unsigned short* self, int pending, struct Act* out, struct Act* out2);
+int am_PssblStudium(int parent_method, char* actor, int selection_mode, struct Blk24* o1, struct Blk24* o2);
+int am_PssblUseAmt(int a, int b, int c, int* o1, int* o2);
+int am_PssblUseObjAnsehen(int kind, char* entity, int busy, struct Msg* out1, struct Msg* out2);
 int ai_StartUseObjectAps(int kind, char* actor, int busy, struct Msg* out1, struct Msg* out2);
-int ai_StartUseObjectSicherheit(int kind, char* entity, int busy, struct Msg* out1, struct Msg* out2);
-int ai_StartWohnsitzUpgraden(int unused, char* e, int y, struct Msg* out1, struct Msg* out2);
-unsigned int ai_StartZunftPreismanipulation(
+int am_PssblUseObjSicherheit(int kind, char* entity, int busy, struct Msg* out1, struct Msg* out2);
+int am_PssblUpgradeWohnsitzCredits(int unused, char* e, int y, struct Msg* out1, struct Msg* out2);
+unsigned int am_PssblZunftPreismanipulation(
 	int parent_method,
 	unsigned short* actorEntity,
 	int* selection_mode,

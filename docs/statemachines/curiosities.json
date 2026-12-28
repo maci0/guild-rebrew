@@ -20,8 +20,8 @@
     "category": "bug",
     "machine": "ai-start-domizil",
     "machines": ["ai-start-sculpture"],
-    "text": "The loan branch of a computer dynasty's plan to build a Domizil (residence) or a sculpture never succeeds. Both pass their own method id (0x40 and 0x43) to ai_StartKreditNehmen, which returns 0 for every id except 0x33, 0x13, 0x10 and 0x11.",
-    "evidence": ["GOLDTL 0x0048d810", "GOLDTL 0x0048e9a0", "ai_StartKreditNehmen:23"],
+    "text": "The loan branch of a computer dynasty's plan to build a Domizil (residence) or a sculpture never succeeds. Both pass their own method id (0x40 and 0x43) to am_PssblKreditNehmen, which returns 0 for every id except 0x33, 0x13, 0x10 and 0x11.",
+    "evidence": ["GOLDTL 0x0048d810", "GOLDTL 0x0048e9a0", "am_PssblKreditNehmen:23"],
     "basis": "native"
   },
   {
@@ -1310,7 +1310,7 @@
     "category": "bug",
     "machine": "ai-start-stammtisch",
     "text": "An AI player alone at the regulars' table first has a one-in-four chance of planning to leave. If that draw fails, the favour average divides zero by zero, and the comparison that would produce a further plan fails.",
-    "evidence": ["GOLDTL 0x0049f290", "ai_StartStammtisch:76", "ai_StartStammtisch:82"],
+    "evidence": ["GOLDTL 0x0049f290", "am_PssblStammtisch:76", "am_PssblStammtisch:82"],
     "basis": "source"
   },
   {

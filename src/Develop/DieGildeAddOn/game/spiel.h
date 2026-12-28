@@ -96,13 +96,13 @@ int am_EvalDesireErpressung(
 );
 int am_EvalDesireUseParfuem(float* o1, float* o2, int idx, char* entity, int extra_a, int extra_b, char* p);
 int ai_SendHeimsuchung(char* actor, char* home, int unused, char* req);
-unsigned int ai_StartChangeProfession(int a0, char* a1, int a2, int* a3, int* a4);
-int ai_StartDummyFortpflanzung(int action, int entity, int phase);
+unsigned int am_PssblChangeProfession(int a0, char* a1, int a2, int* a3, int* a4);
+int am_PssblDummyFortpflanzung(int action, int entity, int phase);
 int ai_StartEhrerbietung(int a1, unsigned short* entity, int a3, char* result);
-int ai_StartMedicusAufsuchen(int busy, char* name);
-int ai_StartRepairBuilding(int unused, char* e, int unused2, char* out, char* out2);
-int ai_StartSpionage(int code, short* target, int zero, char* out1, char* out2);
-int ai_StartWohnsitzKaufen(int a1, char* entityRec, int phaseFlag, char* decisionMsg, int a5);
+int am_PssblMedicusAufsuchen(int busy, char* name);
+int am_PssblGebaeudeRenovieren(int unused, char* e, int unused2, char* out, char* out2);
+int am_PssblSpionage(int code, short* target, int zero, char* out1, char* out2);
+int am_PssblWohnsitzKaufen(int a1, char* entityRec, int phaseFlag, char* decisionMsg, int a5);
 void d2_EnterObjektInterior(void* objMessage);
 void d2_OpenLagerTradeMode2(void* p);
 void d2_OpenSpionageTargetPicker(void);
@@ -237,10 +237,10 @@ int am_EvalDesireVerpruegeln(
 	int* secondResult
 );
 void ai_SendAction0x8f(char* e);
-int ai_StartDrohen(int a0, unsigned short* a1, int a2, int* a3, int* a4);
+int am_PssblDrohen(int a0, unsigned short* a1, int a2, int* a3, int* a4);
 void ai_StartGrabpflege(char* obj);
-int ai_StartUsePrivs(int a1, int a2, int a3, void* firstOut, void* secondOut);
-int ai_StartZunftAufruhr(int a1, char* e, int a3, char* out);
+int am_PssblUsePrivs(int a1, int a2, int a3, void* firstOut, void* secondOut);
+int am_PssblZunftAufruhr(int a1, char* e, int a3, char* out);
 void ai_UpdateEntityDrives(char* e);
 int aip_ExecPamphlet(char* actor, int unused, char* x);
 #endif

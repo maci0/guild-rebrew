@@ -9272,7 +9272,7 @@
   {
     "va": 4808608,
     "size": 32,
-    "name": "fcn.00495fa0"
+    "name": "am_PssblDummyRechtschaffenheit"
   },
   {
     "va": 4808640,
@@ -9291,7 +9291,7 @@
   {
     "va": 4808656,
     "size": 32,
-    "name": "fcn.00495fd0"
+    "name": "am_PssblDummySicherheit"
   },
   {
     "va": 4808688,
@@ -9310,7 +9310,7 @@
   {
     "va": 4808704,
     "size": 32,
-    "name": "fcn.00496000"
+    "name": "am_PssblDummyFortpflanzung"
   },
   {
     "va": 4808736,
@@ -9329,12 +9329,12 @@
   {
     "va": 4808752,
     "size": 32,
-    "name": "fcn.00496030"
+    "name": "am_PssblDummyUnversehrtheit"
   },
   {
     "va": 4808784,
     "size": 32,
-    "name": "fcn.00496050"
+    "name": "am_PssblDummyBeruf"
   },
   {
     "va": 4808816,
@@ -9353,7 +9353,7 @@
   {
     "va": 4808832,
     "size": 32,
-    "name": "fcn.00496080"
+    "name": "am_PssblDummyVergnuegen"
   },
   {
     "va": 4808864,
@@ -9372,7 +9372,7 @@
   {
     "va": 4808880,
     "size": 1270,
-    "name": "fcn.004960b0"
+    "name": "am_PssblBildung"
   },
   {
     "va": 4810160,
@@ -9382,7 +9382,7 @@
   {
     "va": 4810256,
     "size": 1184,
-    "name": "fcn.00496610"
+    "name": "am_PssblBildungBeruf"
   },
   {
     "va": 4811440,
@@ -9397,7 +9397,7 @@
   {
     "va": 4812352,
     "size": 1157,
-    "name": "fcn.00496e40"
+    "name": "am_PssblBestechung"
   },
   {
     "va": 4813520,
@@ -9422,7 +9422,7 @@
   {
     "va": 4814432,
     "size": 869,
-    "name": "fcn.00497660"
+    "name": "am_PssblObjektKaufen"
   },
   {
     "va": 4815312,
@@ -9441,7 +9441,7 @@
   {
     "va": 4815600,
     "size": 387,
-    "name": "fcn.00497af0",
+    "name": "am_PssblRaumKaufen",
     "extent_history": [
       {
         "old_size": null,
@@ -9460,7 +9460,7 @@
   {
     "va": 4816112,
     "size": 494,
-    "name": "fcn.00497cf0"
+    "name": "am_PssblGebaeudeRenovieren"
   },
   {
     "va": 4816608,
@@ -9470,7 +9470,7 @@
   {
     "va": 4816800,
     "size": 1232,
-    "name": "fcn.00497fa0"
+    "name": "am_PssblWohnsitzKaufen"
   },
   {
     "va": 4818032,
@@ -9480,7 +9480,7 @@
   {
     "va": 4818128,
     "size": 1446,
-    "name": "ai_StartWohnsitzBauen"
+    "name": "am_PssblWohnsitzBauen"
   },
   {
     "va": 4819584,
@@ -9490,7 +9490,7 @@
   {
     "va": 4819840,
     "size": 240,
-    "name": "fcn.00498b80"
+    "name": "am_PssblUpgradeWohnsitzCredits"
   },
   {
     "va": 4820080,
@@ -9523,7 +9523,7 @@
   {
     "va": 4822016,
     "size": 282,
-    "name": "fcn.00499400",
+    "name": "am_PssblUpgradeBetriebCredits",
     "extent_history": [
       {
         "old_size": null,
@@ -9537,7 +9537,7 @@
   {
     "va": 4822304,
     "size": 96,
-    "name": "fcn.00499520"
+    "name": "am_PssblMedicusAufsuchen"
   },
   {
     "va": 4822400,
@@ -9585,7 +9585,7 @@
   {
     "va": 4824080,
     "size": 782,
-    "name": "ai_StartBeatUp",
+    "name": "am_PssblVerpruegeln",
     "extent_history": [
       {
         "old_size": 1040,
@@ -9613,7 +9613,7 @@
   {
     "va": 4825120,
     "size": 128,
-    "name": "fcn.0049a020"
+    "name": "am_PssblBuergerrecht"
   },
   {
     "va": 4825248,
@@ -9623,7 +9623,7 @@
   {
     "va": 4825744,
     "size": 227,
-    "name": "fcn.0049a290"
+    "name": "am_PssblApsSparen"
   },
   {
     "va": 4825984,
@@ -9642,7 +9642,7 @@
   {
     "va": 4826000,
     "size": 536,
-    "name": "fcn.0049a390"
+    "name": "am_PssblUseObjMilitary"
   },
   {
     "va": 4826544,
@@ -9652,7 +9652,7 @@
   {
     "va": 4826768,
     "size": 999,
-    "name": "fcn.0049a690"
+    "name": "am_PssblUseObjAnsehen"
   },
   {
     "va": 4827776,
@@ -9681,7 +9681,7 @@
   {
     "va": 4828752,
     "size": 505,
-    "name": "fcn.0049ae50"
+    "name": "am_PssblUseObjBildung"
   },
   {
     "va": 4829264,
@@ -9691,7 +9691,7 @@
   {
     "va": 4829472,
     "size": 400,
-    "name": "fcn.0049b120"
+    "name": "am_PssblUseObjUnversehrtheit"
   },
   {
     "va": 4829872,
@@ -9701,7 +9701,7 @@
   {
     "va": 4830080,
     "size": 867,
-    "name": "fcn.0049b380"
+    "name": "am_PssblUseObjDynastie"
   },
   {
     "va": 4830960,
@@ -9721,7 +9721,7 @@
   {
     "va": 4832656,
     "size": 611,
-    "name": "fcn.0049bd90"
+    "name": "am_PssblUseObjSicherheit"
   },
   {
     "va": 4833280,
@@ -9736,7 +9736,7 @@
   {
     "va": 4833648,
     "size": 32,
-    "name": "fcn.0049c170"
+    "name": "am_PssblUseParfuem"
   },
   {
     "va": 4833680,
@@ -9769,7 +9769,7 @@
   {
     "va": 4834240,
     "size": 32,
-    "name": "fcn.0049c3c0"
+    "name": "am_PssblUseTrank"
   },
   {
     "va": 4834272,
@@ -9779,7 +9779,7 @@
   {
     "va": 4834672,
     "size": 389,
-    "name": "fcn.0049c570"
+    "name": "am_PssblSpionage"
   },
   {
     "va": 4835072,
@@ -9789,7 +9789,7 @@
   {
     "va": 4835216,
     "size": 240,
-    "name": "fcn.0049c790"
+    "name": "am_PssblObjektKaufenMarkt"
   },
   {
     "va": 4835456,
@@ -9799,7 +9799,7 @@
   {
     "va": 4835552,
     "size": 633,
-    "name": "fcn.0049c8e0"
+    "name": "am_PssblAblassKaufen"
   },
   {
     "va": 4836192,
@@ -9809,7 +9809,7 @@
   {
     "va": 4836656,
     "size": 117,
-    "name": "fcn.0049cd30"
+    "name": "am_PssblUseAmt"
   },
   {
     "va": 4836784,
@@ -9842,7 +9842,7 @@
   {
     "va": 4836944,
     "size": 474,
-    "name": "fcn.0049ce50"
+    "name": "am_PssblDrohen"
   },
   {
     "va": 4837424,
@@ -9885,7 +9885,7 @@
   {
     "va": 4838096,
     "size": 388,
-    "name": "fcn.0049d2d0"
+    "name": "am_PssblAnschwaerzen"
   },
   {
     "va": 4838496,
@@ -9900,7 +9900,7 @@
   {
     "va": 4838736,
     "size": 144,
-    "name": "fcn.0049d550"
+    "name": "am_PssblBeleidigen"
   },
   {
     "va": 4838880,
@@ -9933,7 +9933,7 @@
   {
     "va": 4839072,
     "size": 144,
-    "name": "fcn.0049d6a0"
+    "name": "am_PssblErpressung"
   },
   {
     "va": 4839216,
@@ -9952,7 +9952,7 @@
   {
     "va": 4839248,
     "size": 117,
-    "name": "fcn.0049d750",
+    "name": "am_PssblUsePrivs",
     "extent_history": [
       {
         "old_size": null,
@@ -9994,7 +9994,7 @@
   {
     "va": 4839632,
     "size": 820,
-    "name": "fcn.0049d8d0"
+    "name": "am_PssblBuergermeister"
   },
   {
     "va": 4840464,
@@ -10004,12 +10004,12 @@
   {
     "va": 4840848,
     "size": 352,
-    "name": "fcn.0049dd90"
+    "name": "am_PssblBuergermeisterUpgrade"
   },
   {
     "va": 4841200,
     "size": 831,
-    "name": "fcn.0049def0"
+    "name": "am_PssblBuergermeisterRathaus"
   },
   {
     "va": 4842032,
@@ -10019,7 +10019,7 @@
   {
     "va": 4842320,
     "size": 813,
-    "name": "ai_StartBuergermeisterKerker"
+    "name": "am_PssblBuergermeisterKerker"
   },
   {
     "va": 4843136,
@@ -10029,7 +10029,7 @@
   {
     "va": 4843424,
     "size": 746,
-    "name": "ai_StartBaumeister"
+    "name": "am_PssblBaumeister"
   },
   {
     "va": 4844176,
@@ -10044,7 +10044,7 @@
   {
     "va": 4844816,
     "size": 272,
-    "name": "fcn.0049ed10"
+    "name": "am_PssblDunkleEcke"
   },
   {
     "va": 4845088,
@@ -10054,7 +10054,7 @@
   {
     "va": 4845248,
     "size": 1191,
-    "name": "fcn.0049eec0"
+    "name": "am_PssblKreditNehmen"
   },
   {
     "va": 4846448,
@@ -10069,7 +10069,7 @@
   {
     "va": 4847040,
     "size": 557,
-    "name": "fcn.0049f5c0"
+    "name": "am_PssblChangeProfession"
   },
   {
     "va": 4847600,
@@ -10079,7 +10079,7 @@
   {
     "va": 4847696,
     "size": 812,
-    "name": "fcn.0049f850"
+    "name": "am_PssblStammtisch"
   },
   {
     "va": 4848512,
@@ -10089,7 +10089,7 @@
   {
     "va": 4848784,
     "size": 944,
-    "name": "fcn.0049fc90"
+    "name": "am_PssblZunftPreismanipulation"
   },
   {
     "va": 4849728,
@@ -10099,7 +10099,7 @@
   {
     "va": 4849808,
     "size": 344,
-    "name": "fcn.004a0090"
+    "name": "am_PssblZunftAufruhr"
   },
   {
     "va": 4850160,
@@ -10124,7 +10124,7 @@
   {
     "va": 4851856,
     "size": 176,
-    "name": "fcn.004a0890"
+    "name": "am_PssblZunftLevel3"
   },
   {
     "va": 4852032,
@@ -10154,7 +10154,7 @@
   {
     "va": 4854128,
     "size": 492,
-    "name": "fcn.004a1170"
+    "name": "am_PssblBerufsausbildung"
   },
   {
     "va": 4854624,
@@ -10164,7 +10164,7 @@
   {
     "va": 4854752,
     "size": 608,
-    "name": "fcn.004a13e0"
+    "name": "am_PssblStudium"
   },
   {
     "va": 4855360,

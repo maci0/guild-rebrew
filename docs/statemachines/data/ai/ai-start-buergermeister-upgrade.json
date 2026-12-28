@@ -8,7 +8,7 @@
   "summary": "Pick callback of computer player method 0x30 for the mayor (Buergermeister, office code 0xf) that upgrades a public building. It tries up to four times to find a building through the favor filter with a missing upgrade and a sub-method that buys it.",
   "sources": [
     {
-      "function": "ai_StartBuergermeisterUpgrade",
+      "function": "am_PssblBuergermeisterUpgrade",
       "module": "GOLDTL",
       "va": "0x0049d7c0",
       "status": "RELOC",
@@ -77,13 +77,13 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Return value of ai_StartBuergermeisterUpgrade. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
+      "doc": "Return value of am_PssblBuergermeisterUpgrade. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
     }
   ],
   "events": [
     {
       "id": "start",
-      "label": "ai_StartBuergermeisterUpgrade()",
+      "label": "am_PssblBuergermeisterUpgrade()",
       "doc": "ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method."
     }
   ],
@@ -131,7 +131,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartBuergermeisterUpgrade:1",
+      "src": "am_PssblBuergermeisterUpgrade:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -141,7 +141,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartBuergermeisterUpgrade:1",
+      "src": "am_PssblBuergermeisterUpgrade:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -151,7 +151,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartBuergermeisterUpgrade:1",
+      "src": "am_PssblBuergermeisterUpgrade:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -159,13 +159,13 @@
       "to": "rejected",
       "guard": "busy != 0 || office != 0xf || out1_type != 0",
       "returns": "0",
-      "src": "ai_StartBuergermeisterUpgrade:12",
+      "src": "am_PssblBuergermeisterUpgrade:12",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-pre",
       "to": "c-drive",
-      "src": "ai_StartBuergermeisterUpgrade:12",
+      "src": "am_PssblBuergermeisterUpgrade:12",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -173,7 +173,7 @@
       "to": "rejected",
       "guard": "kind != 0 && drive != 6 && drive != 9",
       "returns": "0",
-      "src": "ai_StartBuergermeisterUpgrade:15",
+      "src": "am_PssblBuergermeisterUpgrade:15",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -182,7 +182,7 @@
       "actions": [
         "tries = 4"
       ],
-      "src": "ai_StartBuergermeisterUpgrade:19",
+      "src": "am_PssblBuergermeisterUpgrade:19",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -198,7 +198,7 @@
         "ai_FindMissingBuildingUpgrade",
         "ai_SelectBestMethod"
       ],
-      "src": "ai_StartBuergermeisterUpgrade:42",
+      "src": "am_PssblBuergermeisterUpgrade:42",
       "doc": "A category 1 building (filter kind 2: any owner, mask 2) lacks an upgrade and a method can buy it."
     },
     {
@@ -214,7 +214,7 @@
         "ai_FindMissingBuildingUpgrade",
         "ai_SelectBestMethod"
       ],
-      "src": "ai_StartBuergermeisterUpgrade:50",
+      "src": "am_PssblBuergermeisterUpgrade:50",
       "doc": "This attempt found nothing, so another building is tried."
     },
     {
@@ -227,7 +227,7 @@
         "ai_SelectBestMethod"
       ],
       "returns": "0",
-      "src": "ai_StartBuergermeisterUpgrade:51",
+      "src": "am_PssblBuergermeisterUpgrade:51",
       "doc": "Four attempts found nothing to buy."
     }
   ],

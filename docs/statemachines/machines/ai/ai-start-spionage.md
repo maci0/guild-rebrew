@@ -55,23 +55,23 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not evaluated | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartSpionage:1` |
-| 1 | Rejected (returns 0) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartSpionage:1` |
-| 2 | Selected (returns 0x25) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartSpionage:1` |
-| 3 | Top-level call? | automatic | `zero != 0` | Rejected (returns 0) | The callback was asked on behalf of another method (non-zero request code), which it does not serve. | returns `0` | `gm_RandomMod` `gm_GetSeasonTreasury` | `ai_StartSpionage:14` |
-| 4 | Top-level call? | automatic |  | Target found? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartSpionage:14` |
-| 5 | Target found? | automatic | `!target_found` | Rejected (returns 0) | No suitable target exists among the entities the actor knows, so the plan is dropped. | returns `0` | `ai_SelectRankedCandidates` `gm_RandomMod` | `ai_StartSpionage:18` |
-| 6 | Target found? | automatic |  | Price within 22% of treasury? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartSpionage:18` |
-| 7 | Price within 22% of treasury? | automatic | `treasury * 22 / 100 < price` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_CalcPersonWealth` | `ai_StartSpionage:27` |
-| 8 | Price within 22% of treasury? | automatic |  | No spying action active? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartSpionage:27` |
-| 9 | No spying action active? | automatic | `active` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `he_StartHandlungSearch` | `ai_StartSpionage:30` |
-| 10 | No spying action active? | automatic |  | Selected (returns 0x25) | The character will have the rival spied on. out1 = {type 7, target id, 1, +0x10 price}, out2 is zeroed. | `ret = 0x25` |  | `ai_StartSpionage:33` |
+| 0 | Not evaluated | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `am_PssblSpionage:1` |
+| 1 | Rejected (returns 0) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `am_PssblSpionage:1` |
+| 2 | Selected (returns 0x25) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `am_PssblSpionage:1` |
+| 3 | Top-level call? | automatic | `zero != 0` | Rejected (returns 0) | The callback was asked on behalf of another method (non-zero request code), which it does not serve. | returns `0` | `gm_RandomMod` `gm_GetSeasonTreasury` | `am_PssblSpionage:14` |
+| 4 | Top-level call? | automatic |  | Target found? | This test is passed and the evaluation moves on to the next question. |  |  | `am_PssblSpionage:14` |
+| 5 | Target found? | automatic | `!target_found` | Rejected (returns 0) | No suitable target exists among the entities the actor knows, so the plan is dropped. | returns `0` | `ai_SelectRankedCandidates` `gm_RandomMod` | `am_PssblSpionage:18` |
+| 6 | Target found? | automatic |  | Price within 22% of treasury? | This test is passed and the evaluation moves on to the next question. |  |  | `am_PssblSpionage:18` |
+| 7 | Price within 22% of treasury? | automatic | `treasury * 22 / 100 < price` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_CalcPersonWealth` | `am_PssblSpionage:27` |
+| 8 | Price within 22% of treasury? | automatic |  | No spying action active? | This test is passed and the evaluation moves on to the next question. |  |  | `am_PssblSpionage:27` |
+| 9 | No spying action active? | automatic | `active` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `he_StartHandlungSearch` | `am_PssblSpionage:30` |
+| 10 | No spying action active? | automatic |  | Selected (returns 0x25) | The character will have the rival spied on. out1 = {type 7, target id, 1, +0x10 price}, out2 is zeroed. | `ret = 0x25` |  | `am_PssblSpionage:33` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `start` | ai_StartSpionage() | ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method. |
+| `start` | am_PssblSpionage() | ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method. |
 
 ## Variables
 
@@ -82,14 +82,14 @@ stateDiagram-v2
 | `price` | input | int | 500 |  | (0.005 * wealth(actor) + 0.005 * wealth(target)) * (gm_RandomMod(3) * 0.33 + 1). |
 | `treasury` | input | int | 10000 |  | gm_GetSeasonTreasury(actor, active town). |
 | `active` | input | bool | 0 |  | An active action 0x18 of the actor exists. |
-| `ret` | output | int | 0 |  | Return value of ai_StartSpionage. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |
+| `ret` | output | int | 0 |  | Return value of am_PssblSpionage. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_StartSpionage` | C source | EXACT | GOLDTL `0x0049bfa0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `am_PssblSpionage` | C source | EXACT | GOLDTL `0x0049bfa0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 
 ## Notes
 
-- ai_StartSpionage: GOLD 0x0049c560, GOLDDE 0x0049c570, GOLDTL 0x0049bfa0 and GOLDDETL 0x0048a9e0. The first argument is not tested.
+- am_PssblSpionage: GOLD 0x0049c560, GOLDDE 0x0049c570, GOLDTL 0x0049bfa0 and GOLDDETL 0x0048a9e0. The first argument is not tested.

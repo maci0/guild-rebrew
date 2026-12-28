@@ -58,26 +58,26 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not evaluated | start |  | a2 == 0? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartDrohen:1` |
-| 1 | Rejected (returns 0) | start |  | a2 == 0? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartDrohen:1` |
-| 2 | Selected (returns 0x28 or sub-method id) | start |  | a2 == 0? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartDrohen:1` |
-| 3 | a2 == 0? | automatic | `a2 != 0` | Rejected (returns 0) | The callback was asked on behalf of another method (non-zero request code), which it does not serve. | returns `0` |  | `ai_StartDrohen:85` |
-| 4 | a2 == 0? | automatic |  | Residence and object 0x15? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartDrohen:14` |
-| 5 | Residence and object 0x15? | automatic | `!has_home && !kind3` | Delegate to sub-method | Request {type 5, a 4, b 1} with request code 1: get a residence. |  |  | `ai_StartDrohen:22` |
-| 6 | Residence and object 0x15? | automatic | `kind3 && !flag_4` | Rejected (returns 0) | A character of kind 3 cannot threaten anyone without mask 4 at +0x1e8, which stands in for a residence with object 0x15. See ai_StartDrohen:29,34. | returns `0` |  | `ai_StartDrohen:30` |
-| 7 | Residence and object 0x15? | automatic | `has_home && !kind3 && !has_0x15` | Delegate to sub-method | Buy request {type 2, object 0x15, 1, f 0.44} for {type 4, residence id, 1}, request code 1. |  | `gm_ff_Objekt` | `ai_StartDrohen:49` |
-| 8 | Residence and object 0x15? | automatic |  | Target chosen? | The actor is equipped and chooses a victim. |  | `gm_ff_Objekt` | `ai_StartDrohen:58` |
-| 9 | Target chosen? | automatic | `!target_ok` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `ai_SelectDrohenTarget` | `ai_StartDrohen:59` |
-| 10 | Target chosen? | automatic | `roll_ok` | Selected (returns 0x28 or sub-method id) | The skill roll succeeds, so the threat itself is selected. | `ret = 0x28`<br>returns `0x28` | `gm_CalcSkillDuelScore` `gm_RandomFloat01` `ai_SelectDrohenTarget` | `ai_StartDrohen:66` |
-| 11 | Target chosen? | automatic |  | Delegate to sub-method | Request {type 4, a 3, b 1, f 0.0} with request code 0. |  | `ai_SelectDrohenTarget` `gm_CalcSkillDuelScore` `gm_RandomFloat01` | `ai_StartDrohen:74` |
-| 12 | Delegate to sub-method | automatic | `sub_ret != 0` | Selected (returns 0x28 or sub-method id) | The character first gets what it lacks: a residence, object 0x15 or, after a failed skill roll, a preparation for the threat. The records are copied at ai_StartDrohen:24,51,76. | `ret = sub_ret` | `ai_SelectBestMethod` | `ai_StartDrohen:23` |
-| 13 | Delegate to sub-method | automatic |  | Rejected (returns 0) | No method can provide the prerequisite right now, so the plan is dropped for this turn. | returns `0` | `ai_SelectBestMethod` | `ai_StartDrohen:27` |
+| 0 | Not evaluated | start |  | a2 == 0? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `am_PssblDrohen:1` |
+| 1 | Rejected (returns 0) | start |  | a2 == 0? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `am_PssblDrohen:1` |
+| 2 | Selected (returns 0x28 or sub-method id) | start |  | a2 == 0? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `am_PssblDrohen:1` |
+| 3 | a2 == 0? | automatic | `a2 != 0` | Rejected (returns 0) | The callback was asked on behalf of another method (non-zero request code), which it does not serve. | returns `0` |  | `am_PssblDrohen:85` |
+| 4 | a2 == 0? | automatic |  | Residence and object 0x15? | This test is passed and the evaluation moves on to the next question. |  |  | `am_PssblDrohen:14` |
+| 5 | Residence and object 0x15? | automatic | `!has_home && !kind3` | Delegate to sub-method | Request {type 5, a 4, b 1} with request code 1: get a residence. |  |  | `am_PssblDrohen:22` |
+| 6 | Residence and object 0x15? | automatic | `kind3 && !flag_4` | Rejected (returns 0) | A character of kind 3 cannot threaten anyone without mask 4 at +0x1e8, which stands in for a residence with object 0x15. See am_PssblDrohen:29,34. | returns `0` |  | `am_PssblDrohen:30` |
+| 7 | Residence and object 0x15? | automatic | `has_home && !kind3 && !has_0x15` | Delegate to sub-method | Buy request {type 2, object 0x15, 1, f 0.44} for {type 4, residence id, 1}, request code 1. |  | `gm_ff_Objekt` | `am_PssblDrohen:49` |
+| 8 | Residence and object 0x15? | automatic |  | Target chosen? | The actor is equipped and chooses a victim. |  | `gm_ff_Objekt` | `am_PssblDrohen:58` |
+| 9 | Target chosen? | automatic | `!target_ok` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `ai_SelectDrohenTarget` | `am_PssblDrohen:59` |
+| 10 | Target chosen? | automatic | `roll_ok` | Selected (returns 0x28 or sub-method id) | The skill roll succeeds, so the threat itself is selected. | `ret = 0x28`<br>returns `0x28` | `gm_CalcSkillDuelScore` `gm_RandomFloat01` `ai_SelectDrohenTarget` | `am_PssblDrohen:66` |
+| 11 | Target chosen? | automatic |  | Delegate to sub-method | Request {type 4, a 3, b 1, f 0.0} with request code 0. |  | `ai_SelectDrohenTarget` `gm_CalcSkillDuelScore` `gm_RandomFloat01` | `am_PssblDrohen:74` |
+| 12 | Delegate to sub-method | automatic | `sub_ret != 0` | Selected (returns 0x28 or sub-method id) | The character first gets what it lacks: a residence, object 0x15 or, after a failed skill roll, a preparation for the threat. The records are copied at am_PssblDrohen:24,51,76. | `ret = sub_ret` | `ai_SelectBestMethod` | `am_PssblDrohen:23` |
+| 13 | Delegate to sub-method | automatic |  | Rejected (returns 0) | No method can provide the prerequisite right now, so the plan is dropped for this turn. | returns `0` | `ai_SelectBestMethod` | `am_PssblDrohen:27` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `start` | ai_StartDrohen() | ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method. |
+| `start` | am_PssblDrohen() | ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method. |
 
 ## Variables
 
@@ -91,10 +91,10 @@ stateDiagram-v2
 | `sub_ret` | input | int | 16 |  | Return value of ai_SelectBestMethod(0x28, ...). |
 | `target_ok` | input | bool | 1 |  | ai_SelectDrohenTarget returns nonzero. |
 | `roll_ok` | input | bool | 1 |  | gm_RandomFloat01() + gm_CalcSkillDuelScore(actor, target, 4) >= 1.0. |
-| `ret` | output | int | 0 |  | Return value of ai_StartDrohen. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |
+| `ret` | output | int | 0 |  | Return value of am_PssblDrohen. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_StartDrohen` | C source | EXACT | GOLDTL `0x0049c880` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `am_PssblDrohen` | C source | EXACT | GOLDTL `0x0049c880` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |

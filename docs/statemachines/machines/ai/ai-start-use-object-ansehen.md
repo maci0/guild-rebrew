@@ -70,33 +70,33 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not evaluated | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartUseObjectAnsehen:1` |
-| 1 | Rejected (returns 0) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartUseObjectAnsehen:1` |
-| 2 | Selected (returns 0x1c or sub-method id) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartUseObjectAnsehen:1` |
-| 3 | Top-level call? | automatic | `busy != 0 \|\| kind != 0` | Rejected (returns 0) | The callback was reached as a nested request (nonzero request code or parent method id), so the method is refused. | returns `0` |  | `ai_StartUseObjectAnsehen:18` |
-| 4 | Top-level call? | automatic |  | Inventory usable? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartUseObjectAnsehen:18` |
-| 5 | Inventory usable? | automatic | `(cnt_total == 6 && cnt_free == 0) \|\| cnt_blocked == 12` | Rejected (returns 0) | The inventory is full without one of the twelve objects, or every one of them is blocked, so the method is refused. | returns `0` | `amt_GetPlayerInventoryInfo` | `ai_StartUseObjectAnsehen:37` |
-| 6 | Inventory usable? | automatic |  | Owns a reputation object? | This test is passed and the evaluation moves on to the next question. |  | `amt_GetPlayerInventoryInfo` | `ai_StartUseObjectAnsehen:43` |
-| 7 | Owns a reputation object? | automatic | `cnt_free != 0` | Target by slot | The actor owns at least one and picks one at random. |  | `gm_RandomMod` | `ai_StartUseObjectAnsehen:87` |
-| 8 | Owns a reputation object? | automatic | `cnt_total >= 6` | Rejected (returns 0) | No free slot for a purchase. | returns `0` |  | `ai_StartUseObjectAnsehen:52` |
-| 9 | Owns a reputation object? | automatic |  | Which object to buy? | The actor owns none and decides which one to buy. |  | `amt_GetAmtProtByAmtType` | `ai_StartUseObjectAnsehen:55` |
-| 10 | Which object to buy? | automatic | `!has_role` | Delegate: buy the object | No office: start at object 0x16b. | `buy_from = 7` |  | `ai_StartUseObjectAnsehen:56` |
-| 11 | Which object to buy? | automatic | `role_level < 4` | Delegate: buy the object | Low office: start at object 0x155. | `buy_from = 0` |  | `ai_StartUseObjectAnsehen:60` |
-| 12 | Which object to buy? | automatic | `role_level < 7` | Delegate: buy the object | Middle office: start at object 0x157. | `buy_from = 2` |  | `ai_StartUseObjectAnsehen:63` |
-| 13 | Which object to buy? | automatic |  | Delegate: buy the object | High office: start at object 0x159. | `buy_from = 4` |  | `ai_StartUseObjectAnsehen:66` |
-| 14 | Delegate: buy the object | automatic | `sub_ret != 0` | Selected (returns 0x1c or sub-method id) | A purchase method takes the request and is returned in place of 0x1c. | `ret = sub_ret` | `ai_SelectBestMethod` | `ai_StartUseObjectAnsehen:79` |
-| 15 | Delegate: buy the object | automatic |  | Rejected (returns 0) | No method can buy the object now. | returns `0` | `ai_SelectBestMethod` | `ai_StartUseObjectAnsehen:84` |
-| 16 | Target by slot | automatic | `(idx == 9 \|\| idx == 10) && !person_found` | Rejected (returns 0) | Nobody of the wanted gender is liked enough. | returns `0` | `ai_SelectRankedCandidates` `gm_RandomMod` | `ai_StartUseObjectAnsehen:110` |
-| 17 | Target by slot | automatic | `idx == 9 \|\| idx == 10` | Selected (returns 0x1c or sub-method id) | The object is used on the chosen person. Slot 9 filters by the actor's gender byte, slot 10 by the opposite test (ai_StartUseObjectAnsehen:101,119). | `ret = 0x1c`<br>returns `0x1c` | `ai_SelectRankedCandidates` `gm_RandomMod` | `ai_StartUseObjectAnsehen:112` |
-| 18 | Target by slot | automatic | `idx == 8 && sub_ret != 0` | Selected (returns 0x1c or sub-method id) | Object 0x170 is offered to the method table with request code 3 and a method takes it. | `ret = sub_ret` | `ai_SelectBestMethod` | `ai_StartUseObjectAnsehen:135` |
-| 19 | Target by slot | automatic | `idx == 8` | Rejected (returns 0) | No method takes the use request for object 0x170. | returns `0` | `ai_SelectBestMethod` | `ai_StartUseObjectAnsehen:140` |
-| 20 | Target by slot | automatic |  | Selected (returns 0x1c or sub-method id) | The object is used on the actor itself. | `ret = 0x1c`<br>returns `0x1c` |  | `ai_StartUseObjectAnsehen:142` |
+| 0 | Not evaluated | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `am_PssblUseObjAnsehen:1` |
+| 1 | Rejected (returns 0) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `am_PssblUseObjAnsehen:1` |
+| 2 | Selected (returns 0x1c or sub-method id) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `am_PssblUseObjAnsehen:1` |
+| 3 | Top-level call? | automatic | `busy != 0 \|\| kind != 0` | Rejected (returns 0) | The callback was reached as a nested request (nonzero request code or parent method id), so the method is refused. | returns `0` |  | `am_PssblUseObjAnsehen:18` |
+| 4 | Top-level call? | automatic |  | Inventory usable? | This test is passed and the evaluation moves on to the next question. |  |  | `am_PssblUseObjAnsehen:18` |
+| 5 | Inventory usable? | automatic | `(cnt_total == 6 && cnt_free == 0) \|\| cnt_blocked == 12` | Rejected (returns 0) | The inventory is full without one of the twelve objects, or every one of them is blocked, so the method is refused. | returns `0` | `amt_GetPlayerInventoryInfo` | `am_PssblUseObjAnsehen:37` |
+| 6 | Inventory usable? | automatic |  | Owns a reputation object? | This test is passed and the evaluation moves on to the next question. |  | `amt_GetPlayerInventoryInfo` | `am_PssblUseObjAnsehen:43` |
+| 7 | Owns a reputation object? | automatic | `cnt_free != 0` | Target by slot | The actor owns at least one and picks one at random. |  | `gm_RandomMod` | `am_PssblUseObjAnsehen:87` |
+| 8 | Owns a reputation object? | automatic | `cnt_total >= 6` | Rejected (returns 0) | No free slot for a purchase. | returns `0` |  | `am_PssblUseObjAnsehen:52` |
+| 9 | Owns a reputation object? | automatic |  | Which object to buy? | The actor owns none and decides which one to buy. |  | `amt_GetAmtProtByAmtType` | `am_PssblUseObjAnsehen:55` |
+| 10 | Which object to buy? | automatic | `!has_role` | Delegate: buy the object | No office: start at object 0x16b. | `buy_from = 7` |  | `am_PssblUseObjAnsehen:56` |
+| 11 | Which object to buy? | automatic | `role_level < 4` | Delegate: buy the object | Low office: start at object 0x155. | `buy_from = 0` |  | `am_PssblUseObjAnsehen:60` |
+| 12 | Which object to buy? | automatic | `role_level < 7` | Delegate: buy the object | Middle office: start at object 0x157. | `buy_from = 2` |  | `am_PssblUseObjAnsehen:63` |
+| 13 | Which object to buy? | automatic |  | Delegate: buy the object | High office: start at object 0x159. | `buy_from = 4` |  | `am_PssblUseObjAnsehen:66` |
+| 14 | Delegate: buy the object | automatic | `sub_ret != 0` | Selected (returns 0x1c or sub-method id) | A purchase method takes the request and is returned in place of 0x1c. | `ret = sub_ret` | `ai_SelectBestMethod` | `am_PssblUseObjAnsehen:79` |
+| 15 | Delegate: buy the object | automatic |  | Rejected (returns 0) | No method can buy the object now. | returns `0` | `ai_SelectBestMethod` | `am_PssblUseObjAnsehen:84` |
+| 16 | Target by slot | automatic | `(idx == 9 \|\| idx == 10) && !person_found` | Rejected (returns 0) | Nobody of the wanted gender is liked enough. | returns `0` | `ai_SelectRankedCandidates` `gm_RandomMod` | `am_PssblUseObjAnsehen:110` |
+| 17 | Target by slot | automatic | `idx == 9 \|\| idx == 10` | Selected (returns 0x1c or sub-method id) | The object is used on the chosen person. Slot 9 filters by the actor's gender byte, slot 10 by the opposite test (am_PssblUseObjAnsehen:101,119). | `ret = 0x1c`<br>returns `0x1c` | `ai_SelectRankedCandidates` `gm_RandomMod` | `am_PssblUseObjAnsehen:112` |
+| 18 | Target by slot | automatic | `idx == 8 && sub_ret != 0` | Selected (returns 0x1c or sub-method id) | Object 0x170 is offered to the method table with request code 3 and a method takes it. | `ret = sub_ret` | `ai_SelectBestMethod` | `am_PssblUseObjAnsehen:135` |
+| 19 | Target by slot | automatic | `idx == 8` | Rejected (returns 0) | No method takes the use request for object 0x170. | returns `0` | `ai_SelectBestMethod` | `am_PssblUseObjAnsehen:140` |
+| 20 | Target by slot | automatic |  | Selected (returns 0x1c or sub-method id) | The object is used on the actor itself. | `ret = 0x1c`<br>returns `0x1c` |  | `am_PssblUseObjAnsehen:142` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `start` | ai_StartUseObjectAnsehen() | ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method. |
+| `start` | am_PssblUseObjAnsehen() | ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method. |
 
 ## Variables
 
@@ -113,15 +113,15 @@ stateDiagram-v2
 | `person_found` | input | bool | 1 |  | Slots 9 and 10: ai_SelectRankedCandidates(score 10..gm_RandomMod(0x20)+40) finds a person of the wanted gender. |
 | `sub_ret` | input | int | 11 |  | Return value of ai_SelectBestMethod. |
 | `buy_from` | output | int | 0 | 0 = 0 (role level below 4), 2 = 2 (role level 4..6), 4 = 4 (role level 7 and above), 7 = 7 (no role) | Buy path: slot index the linear probe starts at. |
-| `ret` | output | int | 0 |  | Return value of ai_StartUseObjectAnsehen. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |
+| `ret` | output | int | 0 |  | Return value of am_PssblUseObjAnsehen. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_StartUseObjectAnsehen` | C source | EXACT | GOLDTL `0x0049a0c0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `am_PssblUseObjAnsehen` | C source | EXACT | GOLDTL `0x0049a0c0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 
 ## Notes
 
-- ai_StartUseObjectAnsehen: GOLD 0x0049a680, GOLDDE 0x0049a690, GOLDTL 0x0049a0c0 and GOLDDETL 0x00488b00.
+- am_PssblUseObjAnsehen: GOLD 0x0049a680, GOLDDE 0x0049a690, GOLDTL 0x0049a0c0 and GOLDDETL 0x00488b00.
 - Slot order: 0x155, 0x15d, 0x157, 0x15f, 0x159, 0x165, 0x166, 0x16b, 0x170, 0x167, 0x229, 0x2b6.

@@ -96,7 +96,7 @@ int he_StartHandlungSearch(int, ...);
 int gm_CalcBuildingCost(char*, int);
 int gm_SumQueryEntryValues(int, unsigned char);
 int amt_PssblGebaeudeBauen(int, char*, int, void*, void*, int);
-int ai_StartKreditNehmen(int code, short* target, char* ent, char* out1, char* out2);
+int am_PssblKreditNehmen(int code, short* target, char* ent, char* out1, char* out2);
 
 void cm_SendLogAction(char* s);
 void cm_SendTraceEnd(char* s);
@@ -217,7 +217,7 @@ int ai_StartDomizil(
 							((DOMIZIL_REQUEST*) out_action_request)->kind = 0x12;
 							((DOMIZIL_REQUEST*) out_action_request)->f2 = (int) actor_or_home;
 							return ((int (*)(int, char*, int, int*, int*))
-										ai_StartKreditNehmen)(0x40, entity, 0, out_action_request, out_site_request);
+										am_PssblKreditNehmen)(0x40, entity, 0, out_action_request, out_site_request);
 						}
 						return 0;
 					}
@@ -243,7 +243,7 @@ int ai_StartDomizil(
 						((DOMIZIL_REQUEST*) out_action_request)->kind = 0x12;
 						((DOMIZIL_REQUEST*) out_action_request)->f2 = action_phase - available_funds;
 						return ((int (*)(int, char*, int, int*, int*))
-									ai_StartKreditNehmen)(0x40, entity, 0, out_action_request, out_site_request);
+									am_PssblKreditNehmen)(0x40, entity, 0, out_action_request, out_site_request);
 					}
 					return 0;
 				}
@@ -886,7 +886,7 @@ int ai_StartSculpture(int action, char* ent, char* opt, char* out1, char* out2)
 									*(int*) (out1 + 8) = (int) ent;
 									*(unsigned char*) out1 = 0x12;
 									return ((int (*)(int a, char* e, int b, char* out1, char* out2))
-												ai_StartKreditNehmen)(0x43, e, 0, out1, out2);
+												am_PssblKreditNehmen)(0x43, e, 0, out1, out2);
 								}
 								return 0;
 							}
@@ -913,7 +913,7 @@ int ai_StartSculpture(int action, char* ent, char* opt, char* out1, char* out2)
 								*(int*) (out1 + 8) = need - have;
 								*(unsigned char*) out1 = 0x12;
 								return ((int (*)(int a, char* e, int b, char* out1, char* out2))
-											ai_StartKreditNehmen)(0x43, e, 0, out1, out2);
+											am_PssblKreditNehmen)(0x43, e, 0, out1, out2);
 							}
 							return 0;
 						}

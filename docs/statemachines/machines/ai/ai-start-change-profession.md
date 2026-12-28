@@ -75,33 +75,33 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not evaluated | start |  | Dynasty entity? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartChangeProfession:1` |
-| 1 | Rejected (returns 0) | start |  | Dynasty entity? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartChangeProfession:1` |
-| 2 | Selected (returns 0x34) | start |  | Dynasty entity? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartChangeProfession:1` |
-| 3 | Dynasty entity? | automatic | `!kind5` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_GetEntityTableEntry` | `ai_StartChangeProfession:16` |
-| 4 | Dynasty entity? | automatic |  | 4 action points? | This test is passed and the evaluation moves on to the next question. |  | `gm_GetEntityTableEntry` | `ai_StartChangeProfession:16` |
-| 5 | 4 action points? | automatic | `x194 < 4` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartChangeProfession:19` |
-| 6 | 4 action points? | automatic |  | Table entry found? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartChangeProfession:19` |
-| 7 | Table entry found? | automatic | `!entry_found` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartChangeProfession:22` |
-| 8 | Table entry found? | automatic |  | Treasury / 32 >= 5000? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartChangeProfession:22` |
-| 9 | Treasury / 32 >= 5000? | automatic | `treasury / 0x20 < 5000` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_GetSeasonTreasury` | `ai_StartChangeProfession:26` |
-| 10 | Treasury / 32 >= 5000? | automatic |  | No pending action 0x24? | This test is passed and the evaluation moves on to the next question. |  | `gm_GetSeasonTreasury` | `ai_StartChangeProfession:26` |
-| 11 | No pending action 0x24? | automatic | `action_pending` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `he_StartHandlungSearch` `he_fn_Handlung` | `ai_StartChangeProfession:31` |
-| 12 | No pending action 0x24? | automatic |  | Free profession slot? | This test is passed and the evaluation moves on to the next question. |  | `he_StartHandlungSearch` `he_fn_Handlung` | `ai_StartChangeProfession:31` |
-| 13 | Free profession slot? | automatic | `!slot_found` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_GetOppositeStatIndex` `gm_MapBuildingCatToGuildSlot` `gm_RandomMod` | `ai_StartChangeProfession:95` |
-| 14 | Free profession slot? | automatic |  | Building type known? | This test is passed and the evaluation moves on to the next question. |  | `gm_GetOppositeStatIndex` `gm_MapBuildingCatToGuildSlot` `gm_RandomMod` | `ai_StartChangeProfession:95` |
-| 15 | Building type known? | automatic | `building_type == 0` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_GetRangeStatId` `gm_JobToBuildingType` | `ai_StartChangeProfession:64` |
-| 16 | Building type known? | automatic |  | Build site prepared? | This test is passed and the evaluation moves on to the next question. |  | `gm_GetRangeStatId` `gm_JobToBuildingType` | `ai_StartChangeProfession:64` |
-| 17 | Build site prepared? | automatic | `!site_ok` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `amt_PssblGebaeudeBauen` | `ai_StartChangeProfession:81` |
-| 18 | Build site prepared? | automatic |  | Treasury covers the price? | This test is passed and the evaluation moves on to the next question. |  | `amt_PssblGebaeudeBauen` | `ai_StartChangeProfession:81` |
-| 19 | Treasury covers the price? | automatic | `treasury < price` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_GetTypeProductValue` | `ai_StartChangeProfession:84` |
-| 20 | Treasury covers the price? | automatic |  | Selected (returns 0x34) | The dynasty will start a new trade by building its first workshop. a3 = {type 5, building type, 1, +0x10 stat id}, a4 = site record. | `ret = 0x34` | `gm_GetTypeProductValue` | `ai_StartChangeProfession:87` |
+| 0 | Not evaluated | start |  | Dynasty entity? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `am_PssblChangeProfession:1` |
+| 1 | Rejected (returns 0) | start |  | Dynasty entity? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `am_PssblChangeProfession:1` |
+| 2 | Selected (returns 0x34) | start |  | Dynasty entity? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `am_PssblChangeProfession:1` |
+| 3 | Dynasty entity? | automatic | `!kind5` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_GetEntityTableEntry` | `am_PssblChangeProfession:16` |
+| 4 | Dynasty entity? | automatic |  | 4 action points? | This test is passed and the evaluation moves on to the next question. |  | `gm_GetEntityTableEntry` | `am_PssblChangeProfession:16` |
+| 5 | 4 action points? | automatic | `x194 < 4` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `am_PssblChangeProfession:19` |
+| 6 | 4 action points? | automatic |  | Table entry found? | This test is passed and the evaluation moves on to the next question. |  |  | `am_PssblChangeProfession:19` |
+| 7 | Table entry found? | automatic | `!entry_found` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `am_PssblChangeProfession:22` |
+| 8 | Table entry found? | automatic |  | Treasury / 32 >= 5000? | This test is passed and the evaluation moves on to the next question. |  |  | `am_PssblChangeProfession:22` |
+| 9 | Treasury / 32 >= 5000? | automatic | `treasury / 0x20 < 5000` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_GetSeasonTreasury` | `am_PssblChangeProfession:26` |
+| 10 | Treasury / 32 >= 5000? | automatic |  | No pending action 0x24? | This test is passed and the evaluation moves on to the next question. |  | `gm_GetSeasonTreasury` | `am_PssblChangeProfession:26` |
+| 11 | No pending action 0x24? | automatic | `action_pending` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `he_StartHandlungSearch` `he_fn_Handlung` | `am_PssblChangeProfession:31` |
+| 12 | No pending action 0x24? | automatic |  | Free profession slot? | This test is passed and the evaluation moves on to the next question. |  | `he_StartHandlungSearch` `he_fn_Handlung` | `am_PssblChangeProfession:31` |
+| 13 | Free profession slot? | automatic | `!slot_found` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_GetOppositeStatIndex` `gm_MapBuildingCatToGuildSlot` `gm_RandomMod` | `am_PssblChangeProfession:95` |
+| 14 | Free profession slot? | automatic |  | Building type known? | This test is passed and the evaluation moves on to the next question. |  | `gm_GetOppositeStatIndex` `gm_MapBuildingCatToGuildSlot` `gm_RandomMod` | `am_PssblChangeProfession:95` |
+| 15 | Building type known? | automatic | `building_type == 0` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_GetRangeStatId` `gm_JobToBuildingType` | `am_PssblChangeProfession:64` |
+| 16 | Building type known? | automatic |  | Build site prepared? | This test is passed and the evaluation moves on to the next question. |  | `gm_GetRangeStatId` `gm_JobToBuildingType` | `am_PssblChangeProfession:64` |
+| 17 | Build site prepared? | automatic | `!site_ok` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `amt_PssblGebaeudeBauen` | `am_PssblChangeProfession:81` |
+| 18 | Build site prepared? | automatic |  | Treasury covers the price? | This test is passed and the evaluation moves on to the next question. |  | `amt_PssblGebaeudeBauen` | `am_PssblChangeProfession:81` |
+| 19 | Treasury covers the price? | automatic | `treasury < price` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_GetTypeProductValue` | `am_PssblChangeProfession:84` |
+| 20 | Treasury covers the price? | automatic |  | Selected (returns 0x34) | The dynasty will start a new trade by building its first workshop. a3 = {type 5, building type, 1, +0x10 stat id}, a4 = site record. | `ret = 0x34` | `gm_GetTypeProductValue` | `am_PssblChangeProfession:87` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `start` | ai_StartChangeProfession() | ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method. |
+| `start` | am_PssblChangeProfession() | ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method. |
 
 ## Variables
 
@@ -116,13 +116,13 @@ stateDiagram-v2
 | `building_type` | input | int | 20 |  | gm_JobToBuildingType(gm_GetRangeStatId(slot, 1)). |
 | `site_ok` | input | bool | 1 |  | amt_PssblGebaeudeBauen(a0, entity, a2, build, site, 1) != 0. |
 | `price` | input | int | 100000 |  | gm_GetTypeProductValue(build type). |
-| `ret` | output | int | 0 |  | Return value of ai_StartChangeProfession. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |
+| `ret` | output | int | 0 |  | Return value of am_PssblChangeProfession. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_StartChangeProfession` | C source | EXACT | GOLDTL `0x0049f000` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `am_PssblChangeProfession` | C source | EXACT | GOLDTL `0x0049f000` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 
 ## Notes
 

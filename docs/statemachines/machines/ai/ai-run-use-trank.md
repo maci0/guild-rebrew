@@ -40,7 +40,7 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| Method 0x24 stored |  | initial | The pick callback of method 0x24 is cm_StartUseTrank, outside this slice part. |  |
+| Method 0x24 stored |  | initial | The pick callback of method 0x24 is am_PssblUseTrank, outside this slice part. |  |
 | Item and definition present? |  | choice | The run step looks for the chosen object in the actor's inventory and for its special object definition. |  |
 | gm_UseSpecialObject |  | choice | The character uses a potion (Trank) from its inventory. callback_arg0 and callback_arg1 come from ctx[1] and ctx[2]. |  |
 | Executed |  | normal | The run callback reported success, so am_ExecMethod applies the desire effects of the method. |  |

@@ -144,7 +144,7 @@ stateDiagram-v2
 | 34 | Requested house affordable? | automatic | `price <= funds` | Selected (returns 0x11 or 0x33) | The actor can pay. The build order and the site record are returned to the requesting method. | `ret = 0x11`<br>returns `0x11` |  | `0x00497ec0` |
 | 35 | Requested house affordable? | automatic | `(price - funds) * 4 < price` | Ask for a loan | Less than a quarter of the price is missing, so the actor tries to borrow the difference. | `shortfall = price - funds` |  | `0x00497ec0` |
 | 36 | Requested house affordable? | automatic |  | Rejected (returns 0) | Too much money is missing for a loan to make sense. | returns `0` |  | `0x00497ec0` |
-| 37 | Ask for a loan | automatic | `loan_ret != 0` | Selected (returns 0x11 or 0x33) | A lender offers enough. The actor takes the loan (method 0x33) this turn and builds later. | `ret = loan_ret` | `ai_StartKreditNehmen` | `0x00497ec0` |
+| 37 | Ask for a loan | automatic | `loan_ret != 0` | Selected (returns 0x11 or 0x33) | A lender offers enough. The actor takes the loan (method 0x33) this turn and builds later. | `ret = loan_ret` | `am_PssblKreditNehmen` | `0x00497ec0` |
 | 38 | Ask for a loan | automatic |  | Rejected (returns 0) | No lender covers the shortfall. | returns `0` |  | `0x00497ec0` |
 | 39 | Upgrade or new construction? | automatic | `order_type == 4` | Executed | Message 0x1e (building upgrade) is sent for the home and the actor pays 30% of the new type's value from its account in the active town. | `run_ret = 0x11`<br>returns `0x11` | `cm_SendLogAction` `cm_RequestMoveCredits` `gm_GetTypeProductValue` `cm_SendCopyEntityData` `cm_SendTraceEnd` | `ai_RunWohnsitzBauen:7` |
 | 40 | Upgrade or new construction? | automatic | `build_ok` | Executed | The shared construction routine starts the new house on the prepared site. | `run_ret = 0x11`<br>returns `0x11` | `amt_ExecGebaeudeBauen` | `ai_RunWohnsitzBauen:27` |
@@ -154,7 +154,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `start` | ai_StartWohnsitzBauen() | ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method. |
+| `start` | am_PssblWohnsitzBauen() | ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method. |
 | `run` | ai_RunWohnsitzBauen() | am_ExecMethod calls the run callback with the entity and the two stored 0x18 byte argument records (entity+0x134, entity+0x14c). |
 
 ## Variables
@@ -179,24 +179,24 @@ stateDiagram-v2
 | `site4_ok` | input | bool | 1 |  | amt_PssblGebaeudeBauen succeeds for a new type 4 house. |
 | `price4` | input | int | 5000 |  | gm_CalcBuildingCost(actor, 4). |
 | `funds` | input | int | 20000 |  | 0.66 * gm_GetSeasonTreasury(actor, active town). |
-| `loan_ret` | input | int | 51 |  | Return value of ai_StartKreditNehmen(0x11, actor, phase, ...). |
+| `loan_ret` | input | int | 51 |  | Return value of am_PssblKreditNehmen(0x11, actor, phase, ...). |
 | `order_type` | input | int | 4 | 0..7 | Type byte of the stored second record when the run callback is called: 4 = existing building (upgrade). |
 | `build_ok` | input | bool | 1 |  | amt_ExecGebaeudeBauen returns nonzero. |
 | `shortfall` | output | int | 0 |  | Amount written to the loan request (type 0x12). |
 | `plan` | output | int | 0 | 0 = nothing, 1 = enlarge home, 2 = new house type 6, 3 = new house type 4, 4 = requested upgrade, 5 = requested new house | What the pick callback settled on. |
-| `ret` | output | int | 0 |  | Return value of ai_StartWohnsitzBauen. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |
+| `ret` | output | int | 0 |  | Return value of am_PssblWohnsitzBauen. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |
 | `run_ret` | output | int | 0 |  | Return value of ai_RunWohnsitzBauen. Nonzero makes am_ExecMethod apply the desire effects. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_StartWohnsitzBauen` | native disassembly | EXACT | GOLDTL `0x00497ec0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `am_PssblWohnsitzBauen` | native disassembly | EXACT | GOLDTL `0x00497ec0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 | `ai_RunWohnsitzBauen` | C source | EXACT | GOLDTL `0x00498470` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 
 ## Notes
 
-- ai_StartWohnsitzBauen was SIZE_MISMATCH at the time in GOLDTL and GOLDDETL. Its transitions were read from the GOLDTL decompile at 0x00497ec0. The C body agrees, including the successor loop at ai_StartWohnsitzBauen:71-78.
+- am_PssblWohnsitzBauen was SIZE_MISMATCH at the time in GOLDTL and GOLDDETL. Its transitions were read from the GOLDTL decompile at 0x00497ec0. The C body agrees, including the successor loop at am_PssblWohnsitzBauen:71-78.
 - ai_RunWohnsitzBauen (GOLDTL 0x00498470, RELOC) was read from C.
 - When the type 6 plan has a site but more than a quarter of the price is missing, the callback does not reject: it goes on to the type 4 plan.
 - The upgrade branch prices the actor's own decision with gm_CalcBuildingCost, a requested upgrade with 0.3 * gm_GetTypeProductValue. The run callback always charges 0.3 * gm_GetTypeProductValue.

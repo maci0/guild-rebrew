@@ -58,16 +58,16 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not evaluated | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `ai_StartUsePrivs:1` |
-| 1 | Rejected (returns 0) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `ai_StartUsePrivs:1` |
-| 2 | Selected (returns 0x2d) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `ai_StartUsePrivs:1` |
-| 3 | Executed | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `ai_StartUsePrivs:1` |
-| 4 | Run failed (returns 0) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `ai_StartUsePrivs:1` |
+| 0 | Not evaluated | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `am_PssblUsePrivs:1` |
+| 1 | Rejected (returns 0) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `am_PssblUsePrivs:1` |
+| 2 | Selected (returns 0x2d) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `am_PssblUsePrivs:1` |
+| 3 | Executed | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `am_PssblUsePrivs:1` |
+| 4 | Run failed (returns 0) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `am_PssblUsePrivs:1` |
 | 5 | Selected (returns 0x2d) | run |  | aimp_ExecActivePrivs | The decision loop executes the stored method for the entity. |  |  | `ai_RunUsePrivs:1` |
-| 6 | Top-level call? | automatic | `action_kind != 0 \|\| busy != 0` | Rejected (returns 0) | Only the top-level decision loop may start this method. A nested request from another method is refused. | returns `0` |  | `ai_StartUsePrivs:6` |
-| 7 | Top-level call? | automatic |  | Select privilege and target | The call is top-level, so the actor looks for a privilege it holds and a target for it. |  |  | `ai_StartUsePrivs:12` |
-| 8 | Select privilege and target | automatic | `!target_ok` | Rejected (returns 0) | The actor holds no usable privilege or no target fits, so the method is dropped. | returns `0` | `ai_SelectPrivTarget` | `ai_StartUsePrivs:16` |
-| 9 | Select privilege and target | automatic |  | Selected (returns 0x2d) | Both 0x18 byte records are copied to the outputs. | `ret = 0x2d`<br>returns `0x2d` | `ai_SelectPrivTarget` | `ai_StartUsePrivs:20` |
+| 6 | Top-level call? | automatic | `action_kind != 0 \|\| busy != 0` | Rejected (returns 0) | Only the top-level decision loop may start this method. A nested request from another method is refused. | returns `0` |  | `am_PssblUsePrivs:6` |
+| 7 | Top-level call? | automatic |  | Select privilege and target | The call is top-level, so the actor looks for a privilege it holds and a target for it. |  |  | `am_PssblUsePrivs:12` |
+| 8 | Select privilege and target | automatic | `!target_ok` | Rejected (returns 0) | The actor holds no usable privilege or no target fits, so the method is dropped. | returns `0` | `ai_SelectPrivTarget` | `am_PssblUsePrivs:16` |
+| 9 | Select privilege and target | automatic |  | Selected (returns 0x2d) | Both 0x18 byte records are copied to the outputs. | `ret = 0x2d`<br>returns `0x2d` | `ai_SelectPrivTarget` | `am_PssblUsePrivs:20` |
 | 10 | aimp_ExecActivePrivs | automatic | `dispatch_ok` | Executed | The privilege was carried out. The method counts as executed. | `run_ret = 0x2d`<br>returns `0x2d` | `aimp_ExecActivePrivs` | `ai_RunUsePrivs:3` |
 | 11 | aimp_ExecActivePrivs | automatic |  | Run failed (returns 0) | The dispatcher refused the stored request, so nothing happens. | returns `0` | `aimp_ExecActivePrivs` | `ai_RunUsePrivs:3` |
 
@@ -75,7 +75,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `start` | ai_StartUsePrivs() | ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method. |
+| `start` | am_PssblUsePrivs() | ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method. |
 | `run` | ai_RunUsePrivs() | am_ExecMethod calls the run callback with the entity and the two stored 0x18 byte argument records (entity+0x134, entity+0x14c). |
 
 ## Variables
@@ -86,14 +86,14 @@ stateDiagram-v2
 | `busy` | input | int | 0 |  | Third argument (request code). Must be 0. |
 | `target_ok` | input | bool | 1 |  | ai_SelectPrivTarget returns nonzero. |
 | `dispatch_ok` | input | bool | 1 |  | aimp_ExecActivePrivs returns nonzero. |
-| `ret` | output | int | 0 |  | Return value of ai_StartUsePrivs. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |
+| `ret` | output | int | 0 |  | Return value of am_PssblUsePrivs. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |
 | `run_ret` | output | int | 0 |  | Return value of ai_RunUsePrivs. Nonzero makes am_ExecMethod apply the desire effects. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_StartUsePrivs` | C source | EXACT | GOLDTL `0x0049d180` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `am_PssblUsePrivs` | C source | EXACT | GOLDTL `0x0049d180` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 | `ai_RunUsePrivs` | C source | EXACT | GOLDTL `0x0049d200` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 | `ai_SelectPrivTarget` | C source | EXACT | GOLDTL `0x004aa240` | [`ai_privilegien.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_privilegien.c) |
 

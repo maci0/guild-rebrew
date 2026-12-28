@@ -8,7 +8,7 @@
   "summary": "Computer player method 0x10: buy a house that is offered for sale. The pick callback needs an existing residence and no running action 0xd, takes 66% of the season treasury as budget, allows house types 4 to 7 by privilege and drops the types up to the level of the current home. It then looks for a matching building with a sale offer (action 0x1b): an affordable one becomes a purchase order, an unaffordable one triggers a loan request when the missing share is small enough. The run callback buys the ordered building at the offered price.",
   "sources": [
     {
-      "function": "ai_StartWohnsitzKaufen",
+      "function": "am_PssblWohnsitzKaufen",
       "module": "GOLDTL",
       "va": "0x00497990",
       "status": "RELOC",
@@ -119,7 +119,7 @@
   "events": [
     {
       "id": "start",
-      "label": "ai_StartWohnsitzKaufen()",
+      "label": "am_PssblWohnsitzKaufen()",
       "doc": "The decision cycle asks this method whether it wants to act."
     },
     {
@@ -299,7 +299,7 @@
       ],
       "calls": [
         "gm_CalculateGebaeudeValue",
-        "ai_StartKreditNehmen"
+        "am_PssblKreditNehmen"
       ],
       "src": "0x00497cf3",
       "doc": "The missing share of the price is below 25% minus half the relative amount by which the price exceeds the building's value, so the more overpriced the house, the less may be borrowed. The shortfall goes to the loan method (code 0x10) and its result is returned."
@@ -342,7 +342,7 @@
     }
   ],
   "notes": [
-    "ai_StartWohnsitzKaufen was SIZE_MISMATCH when its transitions were read from the GOLDTL disassembly at 0x00497990 (1232 bytes); the branches agree with the C body.",
+    "am_PssblWohnsitzKaufen was SIZE_MISMATCH when its transitions were read from the GOLDTL disassembly at 0x00497990 (1232 bytes); the branches agree with the C body.",
     "Native evidence for the loan test: fcompp at 0x00497cc3 with mask 0x4100 jumps to the 0 return unless (B - v) / v * -0.5 + 0.25 is greater than (B - A) / B. The factors at 0x00664178, 0x00664158 and 0x006628bc, where the C file uses flt_0_66, flt_neg_0_5 and flt_0_25, are 0.66, -0.5 and 0.25 in the GOLDTL image. The divisions were checked at 0x00497c8e to 0x00497cb3: (B - A) / B against (B - v) / v, as in the C file.",
     "The privilege answers are cleared for slots 0 up to the level byte (prototype +0x247) of the building at entity +0x170 minus one, so a household only buys a house of a higher level than its current home.",
     "For a served request the search compares the building's prototype category with the requested type value (0x00497da9), while the own decision checks category 2 and the building kind 4 to 7. Native has the same comparison as the C file.",

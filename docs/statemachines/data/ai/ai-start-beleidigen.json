@@ -8,7 +8,7 @@
   "summary": "Pick callback of computer player method 0x2b: insult someone (Beleidigen). It presets privilege id 8 in the request and lets ai_SelectPrivTarget validate it and choose the target.",
   "sources": [
     {
-      "function": "ai_StartBeleidigen",
+      "function": "am_PssblBeleidigen",
       "module": "GOLDTL",
       "va": "0x0049cf80",
       "status": "RELOC",
@@ -35,13 +35,13 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Return value of ai_StartBeleidigen. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
+      "doc": "Return value of am_PssblBeleidigen. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
     }
   ],
   "events": [
     {
       "id": "start",
-      "label": "ai_StartBeleidigen()",
+      "label": "am_PssblBeleidigen()",
       "doc": "ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method."
     }
   ],
@@ -84,7 +84,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartBeleidigen:1",
+      "src": "am_PssblBeleidigen:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -94,7 +94,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartBeleidigen:1",
+      "src": "am_PssblBeleidigen:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -104,7 +104,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartBeleidigen:1",
+      "src": "am_PssblBeleidigen:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -112,13 +112,13 @@
       "to": "rejected",
       "guard": "k != 0",
       "returns": "0",
-      "src": "ai_StartBeleidigen:18",
+      "src": "am_PssblBeleidigen:18",
       "doc": "The callback was asked on behalf of another method (non-zero request code), which it does not serve."
     },
     {
       "from": "c-k",
       "to": "c-target",
-      "src": "ai_StartBeleidigen:9",
+      "src": "am_PssblBeleidigen:9",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -132,14 +132,14 @@
         "ai_SelectPrivTarget"
       ],
       "returns": "0x2b",
-      "src": "ai_StartBeleidigen:15",
+      "src": "am_PssblBeleidigen:15",
       "doc": "The actor holds the privilege and a victim was found."
     },
     {
       "from": "c-target",
       "to": "rejected",
       "returns": "0",
-      "src": "ai_StartBeleidigen:18",
+      "src": "am_PssblBeleidigen:18",
       "doc": "The actor lacks the privilege or no victim fits."
     }
   ]

@@ -8,7 +8,7 @@
   "summary": "Pick callback of computer player method 0x3b: send a child to university (Studium). It picks the living child with a profession and the highest profession type, rates three study offers and needs ten times the tuition in the treasury.",
   "sources": [
     {
-      "function": "ai_StartStudium",
+      "function": "am_PssblStudium",
       "module": "GOLDTL",
       "va": "0x004a0e20",
       "status": "RELOC",
@@ -79,13 +79,13 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Return value of ai_StartStudium. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
+      "doc": "Return value of am_PssblStudium. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
     }
   ],
   "events": [
     {
       "id": "start",
-      "label": "ai_StartStudium()",
+      "label": "am_PssblStudium()",
       "doc": "ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method."
     }
   ],
@@ -146,7 +146,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartStudium:1",
+      "src": "am_PssblStudium:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -156,7 +156,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartStudium:1",
+      "src": "am_PssblStudium:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -166,7 +166,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartStudium:1",
+      "src": "am_PssblStudium:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -174,13 +174,13 @@
       "to": "rejected",
       "guard": "selection_mode != 0 || parent_method != 0",
       "returns": "0",
-      "src": "ai_StartStudium:18",
+      "src": "am_PssblStudium:18",
       "doc": "Only the top-level decision loop may start this method. A nested request from another method is refused."
     },
     {
       "from": "c-top",
       "to": "c-partner",
-      "src": "ai_StartStudium:18",
+      "src": "am_PssblStudium:18",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -192,13 +192,13 @@
         "gm_IsNpcEntityState"
       ],
       "returns": "0",
-      "src": "ai_StartStudium:27",
+      "src": "am_PssblStudium:27",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-partner",
       "to": "c-student",
-      "src": "ai_StartStudium:27",
+      "src": "am_PssblStudium:27",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -209,7 +209,7 @@
         "gm_LookupEntityRecordById"
       ],
       "returns": "0",
-      "src": "ai_StartStudium:44",
+      "src": "am_PssblStudium:44",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -220,7 +220,7 @@
         "gm_GetStatRecord",
         "gm_RandomMod"
       ],
-      "src": "ai_StartStudium:47",
+      "src": "am_PssblStudium:47",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -230,7 +230,7 @@
       "actions": [
         "pick_rule = 1"
       ],
-      "src": "ai_StartStudium:58",
+      "src": "am_PssblStudium:58",
       "doc": "The coin flip selects the course that builds on the student's strongest stats."
     },
     {
@@ -239,7 +239,7 @@
       "actions": [
         "pick_rule = 2"
       ],
-      "src": "ai_StartStudium:64",
+      "src": "am_PssblStudium:64",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -250,7 +250,7 @@
         "gm_GetSeasonTreasury"
       ],
       "returns": "0",
-      "src": "ai_StartStudium:71",
+      "src": "am_PssblStudium:71",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -261,7 +261,7 @@
       ],
       "returns": "0x3b",
       "doc": "The family will send the child to university. request = {type 7, student id, tuition}, details = {type 0xe, stat id, goal stat id}.",
-      "src": "ai_StartStudium:75"
+      "src": "am_PssblStudium:75"
     }
   ],
   "notes": [

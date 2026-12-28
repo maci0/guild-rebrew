@@ -75,13 +75,13 @@
     "functions": ["ai_SelectAnschwaerzenTargets"],
     "verdict": "part-of",
     "machine": "ai-social-cooldown-flags",
-    "reason": "Target picker of ai_StartAnschwaerzen: needs level 3 at +0x194, finds a low-favor accuser source and a high-favor victim with gm_FindEntityCandidate, and accepts only if a skill duel roll succeeds."
+    "reason": "Target picker of am_PssblAnschwaerzen: needs level 3 at +0x194, finds a low-favor accuser source and a high-favor victim with gm_FindEntityCandidate, and accepts only if a skill duel roll succeeds."
   },
   {
     "functions": ["ai_SelectDrohenTarget"],
     "verdict": "part-of",
     "machine": "ai-start-drohen",
-    "reason": "Target picker of ai_StartDrohen: from the actor's frequent crime targets it walks from a random index and takes the first one without an active action 0x2e whose favor roll and crime count pass, filling the target and random amount fields."
+    "reason": "Target picker of am_PssblDrohen: from the actor's frequent crime targets it walks from a random index and takes the first one without an active action 0x2e whose favor roll and crime count pass, filling the target and random amount fields."
   },
   {
     "functions": ["ai_SelectOfficeCandidate"],
@@ -162,13 +162,13 @@
     "reason": "At 7, 12 and 18 o'clock it sets hour latch bit 0x40 of f_1b4 (cleared in other hours), then if the building has room hires a worker through gv_AssignGraveyardField with a random test that gets stricter with staff count."
   },
   {
-    "functions": ["ai_RunMedicusAufsuchen", "ai_StartMedicusAufsuchen"],
+    "functions": ["ai_RunMedicusAufsuchen", "am_PssblMedicusAufsuchen"],
     "verdict": "part-of",
     "machine": "ai-method-selection",
     "reason": "Start and run callbacks of the visit-the-doctor method: both return method 0x16 when privilege check 2 answers 2 and 0 otherwise, the start callback also 0 when the actor is busy."
   },
   {
-    "functions": ["ai_RunWohnsitzKaufen", "ai_StartWohnsitzKaufen"],
+    "functions": ["ai_RunWohnsitzKaufen", "am_PssblWohnsitzKaufen"],
     "verdict": "machine",
     "machine": "ai-method-wohnsitz-kaufen"
   },

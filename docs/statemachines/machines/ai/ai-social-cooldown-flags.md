@@ -45,8 +45,8 @@ stateDiagram-v2
 | 1 | any state | denounce-done |  | Marked by an earlier deed | The character is remembered as a denouncer. | `bits \|= 0x200` | `cm_RequestChangeBits` | `ai_RunAnschwaerzen:4` |
 | 2 | any state | bribe-done |  | Marked by an earlier deed | The character is remembered as a briber. | `bits \|= 0x400` | `cm_RequestChangeBits` | `ai_RunBestechung:34` |
 | 3 | any state | plan-pamphlet |  | same state | A recent pamphleteer goes on only when the roll is 0 (1 in 4). | `allowed = (bits & 0x100) == 0 \|\| roll4 == 0` | `gm_RandomMod` | `ai_StartPamphlete:13` |
-| 4 | any state | plan-denounce |  | same state | A denouncer tries again only when the roll is 0 (1 in 8). | `allowed = (bits & 0x200) == 0 \|\| roll8 == 0` | `gm_RandomMod` | `ai_StartAnschwaerzen:8` |
-| 5 | any state | plan-bribe |  | same state | A briber inside a building tries again only when the roll is 0 (1 in 8). A character in no building (and not of kind 3) skips this test and goes to ai_SelectBestMethod(9). | `allowed = no_home \|\| (bits & 0x400) == 0 \|\| roll8 == 0` | `gm_RandomMod` | `ai_StartBestechung:31` |
+| 4 | any state | plan-denounce |  | same state | A denouncer tries again only when the roll is 0 (1 in 8). | `allowed = (bits & 0x200) == 0 \|\| roll8 == 0` | `gm_RandomMod` | `am_PssblAnschwaerzen:8` |
+| 5 | any state | plan-bribe |  | same state | A briber inside a building tries again only when the roll is 0 (1 in 8). A character in no building (and not of kind 3) skips this test and goes to ai_SelectBestMethod(9). | `allowed = no_home \|\| (bits & 0x400) == 0 \|\| roll8 == 0` | `gm_RandomMod` | `am_PssblBestechung:31` |
 
 ## Events
 
@@ -56,8 +56,8 @@ stateDiagram-v2
 | `denounce-done` | ai_RunAnschwaerzen succeeded | A denunciation was made. |
 | `bribe-done` | ai_RunBestechung ran | A bribe was paid. |
 | `plan-pamphlet` | ai_StartPamphlete() | The selector asks whether pamphlets can be planned. |
-| `plan-denounce` | ai_StartAnschwaerzen() | The selector asks whether a denunciation can be planned. |
-| `plan-bribe` | ai_StartBestechung() | The selector asks whether a bribe can be planned. |
+| `plan-denounce` | am_PssblAnschwaerzen() | The selector asks whether a denunciation can be planned. |
+| `plan-bribe` | am_PssblBestechung() | The selector asks whether a bribe can be planned. |
 
 ## Variables
 
@@ -66,7 +66,7 @@ stateDiagram-v2
 | `bits` | internal | int | 0 | 0..1792 | The three bits of +0x1e8. |
 | `roll8` | input | int | 1 | 0..7 | gm_RandomMod(8) drawn by the start routine. |
 | `roll4` | input | int | 1 | 0..3 | gm_RandomMod(4) drawn by ai_StartPamphlete. |
-| `no_home` | input | bool | 0 |  | Entity +0x170 (current building pointer) is 0, so the character is in no building, and kind byte +2 is not 3. ai_StartBestechung then goes straight to ai_SelectBestMethod(9) and never tests the bribe bit. |
+| `no_home` | input | bool | 0 |  | Entity +0x170 (current building pointer) is 0, so the character is in no building, and kind byte +2 is not 3. am_PssblBestechung then goes straight to ai_SelectBestMethod(9) and never tests the bribe bit. |
 | `allowed` | output | bool | 1 |  | The start routine did not stop at the cooldown test. |
 
 ## Sources
@@ -77,8 +77,8 @@ stateDiagram-v2
 | `ai_RunAnschwaerzen` | C source | EXACT | GOLDTL `0x0049ce90` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 | `ai_RunBestechung` | C source | EXACT | GOLDTL `0x00496ca0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 | `ai_StartPamphlete` | C source | EXACT | GOLDTL `0x0049cb20` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
-| `ai_StartAnschwaerzen` | C source | EXACT | GOLDTL `0x0049cd00` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
-| `ai_StartBestechung` | C source | EXACT | GOLDTL `0x00496810` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `am_PssblAnschwaerzen` | C source | EXACT | GOLDTL `0x0049cd00` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `am_PssblBestechung` | C source | EXACT | GOLDTL `0x00496810` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 
 ## Notes
 

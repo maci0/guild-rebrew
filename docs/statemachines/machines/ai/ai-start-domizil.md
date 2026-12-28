@@ -79,7 +79,7 @@ stateDiagram-v2
 | 13 | New building: site and funds? | automatic | `price <= funds` | Selected (returns 0x40) | The actor can pay. The build order and the site record are returned. | `ret = 0x40`<br>returns `0x40` | `gm_SumQueryEntryValues` | `0x0048d6c0` |
 | 14 | New building: site and funds? | automatic | `(price - funds) * 4 < price` | Ask for a loan | Less than a quarter of the price is missing, so the callback asks the loan method for the difference. | `shortfall = price - funds` |  | `0x0048d6c0` |
 | 15 | New building: site and funds? | automatic |  | Rejected (returns 0) | Too much money is missing for a loan to make sense. | returns `0` |  | `0x0048d6c0` |
-| 16 | Ask for a loan | automatic |  | Rejected (returns 0) | The loan method is called with caller id 0x40 and answers 0 for every caller other than 0x33, 0x13, 0x10 and 0x11 (ai_StartKreditNehmen:23), so the callback rejects. | returns `0` | `ai_StartKreditNehmen` | `0x0048d6c0` |
+| 16 | Ask for a loan | automatic |  | Rejected (returns 0) | The loan method is called with caller id 0x40 and answers 0 for every caller other than 0x33, 0x13, 0x10 and 0x11 (am_PssblKreditNehmen:23), so the callback rejects. | returns `0` | `am_PssblKreditNehmen` | `0x0048d6c0` |
 
 ## Events
 
@@ -100,7 +100,7 @@ stateDiagram-v2
 | `site_ok` | input | bool | 1 |  | amt_PssblGebaeudeBauen returns nonzero. |
 | `price` | input | int | 10000 |  | Upgrade: 0.3 * gm_GetTypeProductValue(next type). New: gm_CalcBuildingCost(actor, 0x4b). |
 | `funds` | input | int | 20000 |  | 0.95 * gm_SumQueryEntryValues(actor+0x178, active town). |
-| `loan_ret` | input | int | 51 |  | Return value of ai_StartKreditNehmen(0x40, actor, 0, ...). |
+| `loan_ret` | input | int | 51 |  | Return value of am_PssblKreditNehmen(0x40, actor, 0, ...). |
 | `shortfall` | output | int | 0 |  | Amount written to the loan request (type 0x12). |
 | `ret` | output | int | 0 |  | Return value of ai_StartDomizil. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |
 
@@ -113,4 +113,4 @@ stateDiagram-v2
 ## Notes
 
 - The transitions were read from the GOLDTL decompile at 0x0048d6c0. The C body in ai_StartDomizil:15-78 shows the same control flow.
-- The loan call never succeeds: the native code at 0x0048d810 and ai_StartDomizil:38,64 pass 0x40 as the caller id, and ai_StartKreditNehmen returns 0 unless the id is 0x33, 0x13, 0x10 or 0x11. The game behaves this way in the original binary.
+- The loan call never succeeds: the native code at 0x0048d810 and ai_StartDomizil:38,64 pass 0x40 as the caller id, and am_PssblKreditNehmen returns 0 unless the id is 0x33, 0x13, 0x10 or 0x11. The game behaves this way in the original binary.

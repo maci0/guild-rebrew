@@ -84,7 +84,7 @@
       "role": "input",
       "type": "int",
       "init": 51,
-      "doc": "Return value of ai_StartKreditNehmen(0x40, actor, 0, ...)."
+      "doc": "Return value of am_PssblKreditNehmen(0x40, actor, 0, ...)."
     },
     {
       "name": "shortfall",
@@ -317,15 +317,15 @@
       "from": "c-loan",
       "to": "rejected",
       "returns": "0",
-      "doc": "The loan method is called with caller id 0x40 and answers 0 for every caller other than 0x33, 0x13, 0x10 and 0x11 (ai_StartKreditNehmen:23), so the callback rejects.",
+      "doc": "The loan method is called with caller id 0x40 and answers 0 for every caller other than 0x33, 0x13, 0x10 and 0x11 (am_PssblKreditNehmen:23), so the callback rejects.",
       "src": "0x0048d6c0",
       "calls": [
-        "ai_StartKreditNehmen"
+        "am_PssblKreditNehmen"
       ]
     }
   ],
   "notes": [
     "The transitions were read from the GOLDTL decompile at 0x0048d6c0. The C body in ai_StartDomizil:15-78 shows the same control flow.",
-    "The loan call never succeeds: the native code at 0x0048d810 and ai_StartDomizil:38,64 pass 0x40 as the caller id, and ai_StartKreditNehmen returns 0 unless the id is 0x33, 0x13, 0x10 or 0x11. The game behaves this way in the original binary."
+    "The loan call never succeeds: the native code at 0x0048d810 and ai_StartDomizil:38,64 pass 0x40 as the caller id, and am_PssblKreditNehmen returns 0 unless the id is 0x33, 0x13, 0x10 or 0x11. The game behaves this way in the original binary."
   ]
 }

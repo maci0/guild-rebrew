@@ -91,7 +91,7 @@
     "reason": "Secondary source of the machine: the routine is one step or callback inside it."
   },
   {
-    "functions": ["ai_StartAblassKaufen"],
+    "functions": ["am_PssblAblassKaufen"],
     "verdict": "machine",
     "machine": "ai-start-ablass-kaufen"
   },
@@ -106,27 +106,27 @@
     "machine": "ai-start-amtsbewerbung"
   },
   {
-    "functions": ["ai_StartApsSparen"],
+    "functions": ["am_PssblApsSparen"],
     "verdict": "machine",
     "machine": "ai-start-aps-sparen"
   },
   {
-    "functions": ["ai_StartBaumeister"],
+    "functions": ["am_PssblBaumeister"],
     "verdict": "machine",
     "machine": "ai-start-baumeister"
   },
   {
-    "functions": ["ai_StartBeleidigen"],
+    "functions": ["am_PssblBeleidigen"],
     "verdict": "machine",
     "machine": "ai-start-beleidigen"
   },
   {
-    "functions": ["ai_StartBerufsausbildung"],
+    "functions": ["am_PssblBerufsausbildung"],
     "verdict": "machine",
     "machine": "ai-start-berufsausbildung"
   },
   {
-    "functions": ["ai_StartBestechung"],
+    "functions": ["am_PssblBestechung"],
     "verdict": "machine",
     "machine": "ai-start-bestechung"
   },
@@ -136,17 +136,17 @@
     "machine": "ai-start-betrieb-bauen"
   },
   {
-    "functions": ["ai_StartBetriebUpgraden"],
+    "functions": ["am_PssblUpgradeBetriebCredits"],
     "verdict": "machine",
     "machine": "ai-start-betrieb-upgraden"
   },
   {
-    "functions": ["ai_StartBildung"],
+    "functions": ["am_PssblBildung"],
     "verdict": "machine",
     "machine": "ai-start-bildung"
   },
   {
-    "functions": ["ai_StartBildungBeruf"],
+    "functions": ["am_PssblBildungBeruf"],
     "verdict": "machine",
     "machine": "ai-start-bildung-beruf"
   },
@@ -156,27 +156,27 @@
     "machine": "ai-start-blutrache"
   },
   {
-    "functions": ["ai_StartBuergermeister"],
+    "functions": ["am_PssblBuergermeister"],
     "verdict": "machine",
     "machine": "ai-start-buergermeister"
   },
   {
-    "functions": ["ai_StartBuergermeisterKerker"],
+    "functions": ["am_PssblBuergermeisterKerker"],
     "verdict": "machine",
     "machine": "ai-start-buergermeister-kerker"
   },
   {
-    "functions": ["ai_StartBuergermeisterRathaus"],
+    "functions": ["am_PssblBuergermeisterRathaus"],
     "verdict": "machine",
     "machine": "ai-start-buergermeister-rathaus"
   },
   {
-    "functions": ["ai_StartBuergermeisterUpgrade"],
+    "functions": ["am_PssblBuergermeisterUpgrade"],
     "verdict": "machine",
     "machine": "ai-start-buergermeister-upgrade"
   },
   {
-    "functions": ["ai_StartBuyObjekt"],
+    "functions": ["am_PssblObjektKaufen"],
     "verdict": "machine",
     "machine": "ai-start-buy-objekt"
   },
@@ -186,7 +186,7 @@
     "machine": "ai-start-cannon-tower"
   },
   {
-    "functions": ["ai_StartChangeProfession"],
+    "functions": ["am_PssblChangeProfession"],
     "verdict": "machine",
     "machine": "ai-start-change-profession"
   },
@@ -196,34 +196,34 @@
     "machine": "ai-start-domizil"
   },
   {
-    "functions": ["ai_StartDrohen"],
+    "functions": ["am_PssblDrohen"],
     "verdict": "machine",
     "machine": "ai-start-drohen"
   },
   {
-    "functions": ["ai_StartDummyBeruf"],
+    "functions": ["am_PssblDummyBeruf"],
     "verdict": "machine",
     "machine": "ai-start-dummy-methods"
   },
   {
-    "functions": ["ai_StartDummyFortpflanzung"],
+    "functions": ["am_PssblDummyFortpflanzung"],
     "verdict": "part-of",
     "machine": "ai-start-dummy-methods",
     "reason": "Secondary source of the machine: the routine is one step or callback inside it."
   },
   {
-    "functions": ["ai_StartDummyVergnuegen"],
+    "functions": ["am_PssblDummyVergnuegen"],
     "verdict": "part-of",
     "machine": "ai-start-dummy-methods",
     "reason": "Secondary source of the machine: the routine is one step or callback inside it."
   },
   {
-    "functions": ["ai_StartDunkleEcke"],
+    "functions": ["am_PssblDunkleEcke"],
     "verdict": "machine",
     "machine": "ai-start-dunkle-ecke"
   },
   {
-    "functions": ["ai_RunUseObjectAps", "ai_StartEducationObject"],
+    "functions": ["ai_RunUseObjectAps", "am_PssblUseObjBildung"],
     "verdict": "machine",
     "machine": "ai-start-education-object",
     "reason": "Also holds ai_RunUseObjectAps, the run callback documented in ai-method-use-object-aps."
@@ -234,7 +234,7 @@
     "machine": "ai-start-ehrerbietung"
   },
   {
-    "functions": ["ai_StartErpressen"],
+    "functions": ["am_PssblErpressung"],
     "verdict": "machine",
     "machine": "ai-start-erpressen"
   },
@@ -254,7 +254,7 @@
     "machine": "ai-start-handle-grave"
   },
   {
-    "functions": ["ai_StartKreditNehmen"],
+    "functions": ["am_PssblKreditNehmen"],
     "verdict": "machine",
     "machine": "ai-start-kredit-nehmen"
   },
@@ -265,7 +265,7 @@
     "reason": "Its hour 8 and 13 reset code is also a source of ai-meister-building-update-hour-latch."
   },
   {
-    "functions": ["ai_StartObjektKaufen"],
+    "functions": ["am_PssblObjektKaufenMarkt"],
     "verdict": "machine",
     "machine": "ai-start-objekt-kaufen"
   },
@@ -275,12 +275,12 @@
     "machine": "ai-start-pamphlete"
   },
   {
-    "functions": ["ai_StartRaumKaufen"],
+    "functions": ["am_PssblRaumKaufen"],
     "verdict": "machine",
     "machine": "ai-start-raum-kaufen"
   },
   {
-    "functions": ["ai_StartRepairBuilding"],
+    "functions": ["am_PssblGebaeudeRenovieren"],
     "verdict": "machine",
     "machine": "ai-start-repair-building"
   },
@@ -300,17 +300,17 @@
     "machine": "ai-start-secret-room"
   },
   {
-    "functions": ["ai_StartSpionage"],
+    "functions": ["am_PssblSpionage"],
     "verdict": "machine",
     "machine": "ai-start-spionage"
   },
   {
-    "functions": ["ai_StartStammtisch"],
+    "functions": ["am_PssblStammtisch"],
     "verdict": "machine",
     "machine": "ai-start-stammtisch"
   },
   {
-    "functions": ["ai_StartStudium"],
+    "functions": ["am_PssblStudium"],
     "verdict": "machine",
     "machine": "ai-start-studium"
   },
@@ -325,17 +325,17 @@
     "machine": "ai-start-upgrade-zunft"
   },
   {
-    "functions": ["ai_StartUseAmt"],
+    "functions": ["am_PssblUseAmt"],
     "verdict": "machine",
     "machine": "ai-start-use-amt"
   },
   {
-    "functions": ["ai_StartUseDynastyObject"],
+    "functions": ["am_PssblUseObjDynastie"],
     "verdict": "machine",
     "machine": "ai-start-use-dynasty-object"
   },
   {
-    "functions": ["ai_StartUseObjectAnsehen"],
+    "functions": ["am_PssblUseObjAnsehen"],
     "verdict": "machine",
     "machine": "ai-start-use-object-ansehen"
   },
@@ -350,27 +350,27 @@
     "machine": "ai-start-use-object-gemeinheit"
   },
   {
-    "functions": ["ai_StartUseObjectMilitary"],
+    "functions": ["am_PssblUseObjMilitary"],
     "verdict": "machine",
     "machine": "ai-start-use-object-military"
   },
   {
-    "functions": ["ai_StartUseObjectSicherheit"],
+    "functions": ["am_PssblUseObjSicherheit"],
     "verdict": "machine",
     "machine": "ai-start-use-object-sicherheit"
   },
   {
-    "functions": ["ai_StartUseObjectUnversehrtheit"],
+    "functions": ["am_PssblUseObjUnversehrtheit"],
     "verdict": "machine",
     "machine": "ai-method-use-object-unversehrtheit"
   },
   {
-    "functions": ["ai_StartUseParfuem"],
+    "functions": ["am_PssblUseParfuem"],
     "verdict": "machine",
     "machine": "ai-method-use-parfuem"
   },
   {
-    "functions": ["ai_StartUsePrivs"],
+    "functions": ["am_PssblUsePrivs"],
     "verdict": "machine",
     "machine": "ai-method-use-privs"
   },
@@ -385,28 +385,28 @@
     "machine": "ai-method-verfluchen"
   },
   {
-    "functions": ["ai_StartWohnsitzBauen"],
+    "functions": ["am_PssblWohnsitzBauen"],
     "verdict": "machine",
     "machine": "ai-method-wohnsitz-bauen"
   },
   {
-    "functions": ["ai_StartWohnsitzUpgraden"],
+    "functions": ["am_PssblUpgradeWohnsitzCredits"],
     "verdict": "machine",
     "machine": "ai-method-wohnsitz-upgraden"
   },
   {
-    "functions": ["ai_RunZunftPreismanipulation", "ai_StartZunftAufruhr"],
+    "functions": ["ai_RunZunftPreismanipulation", "am_PssblZunftAufruhr"],
     "verdict": "machine",
     "machine": "ai-method-zunft-aufruhr",
     "reason": "Also holds ai_RunZunftPreismanipulation, documented in ai-method-zunft-preismanipulation."
   },
   {
-    "functions": ["ai_StartZunftLevel3"],
+    "functions": ["am_PssblZunftLevel3"],
     "verdict": "machine",
     "machine": "ai-method-zunft-level3"
   },
   {
-    "functions": ["ai_StartZunftPreismanipulation"],
+    "functions": ["am_PssblZunftPreismanipulation"],
     "verdict": "machine",
     "machine": "ai-method-zunft-preismanipulation"
   },

@@ -87,7 +87,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `start` | ai_StartBildungBeruf() | ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method. |
+| `start` | am_PssblBildungBeruf() | ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method. |
 
 ## Variables
 
@@ -107,17 +107,17 @@ stateDiagram-v2
 | `second_ok` | input | bool | 1 |  | The profession's second most important talent is affordable and below 252. |
 | `coin` | input | int | 0 | 0..1 | gm_RandomMod(2), used when both talents qualify. |
 | `talent` | output | int | 0 | 0 = none, 1 = most important, 2 = second | Which key talent was chosen. |
-| `ret` | output | int | 0 |  | Return value of ai_StartBildungBeruf. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |
+| `ret` | output | int | 0 |  | Return value of am_PssblBildungBeruf. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_StartBildungBeruf` | native disassembly | EXACT | GOLDTL `0x00495fe0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `am_PssblBildungBeruf` | native disassembly | EXACT | GOLDTL `0x00495fe0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 
 ## Notes
 
-- Transitions were read from the GOLDTL disassembly at 0x00495fe0; ai_StartBildungBeruf agrees with it.
+- Transitions were read from the GOLDTL disassembly at 0x00495fe0; am_PssblBildungBeruf agrees with it.
 - The missing-item request of this callback uses parent id 5; the missing-home request uses parent id 4.
 - The point pool is the actor's action points at +0x194.
 - The initial best and second indices are random (gm_RandomMod(5) twice), which matters only when the profession record has fewer than two nonzero weights.

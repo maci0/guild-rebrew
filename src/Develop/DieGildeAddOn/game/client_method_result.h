@@ -21,7 +21,7 @@ int amt_EvalDesireDunkleEcke(
 	AM_METHOD_RESULT* firstResult,
 	AM_METHOD_RESULT* secondResult
 );
-int ai_StartDunkleEcke(
+int am_PssblDunkleEcke(
 	int action,
 	unsigned short* actor,
 	int busy,

@@ -33,7 +33,7 @@
     "reason": "The function body is 'return 1'. No input, no branch, no stored state."
   },
   {
-    "functions": ["cm_StartUseTrank"],
+    "functions": ["am_PssblUseTrank"],
     "verdict": "lookup",
     "reason": "Returns 36 when *state == 1 and action_type == 4, else 0. Writes nothing and keeps no state; the state byte belongs to its caller in the actions slice."
   },

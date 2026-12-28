@@ -1320,7 +1320,7 @@ instruction, and edition differences.
 
 ### [AI method 0x10 Wohnsitz kaufen](machines/ai/ai-method-wohnsitz-kaufen.md)
 
-- ai_StartWohnsitzKaufen was SIZE_MISMATCH when its transitions were read from the GOLDTL disassembly at 0x00497990 (1232 bytes); the branches agree with the C body.
+- am_PssblWohnsitzKaufen was SIZE_MISMATCH when its transitions were read from the GOLDTL disassembly at 0x00497990 (1232 bytes); the branches agree with the C body.
 - Native evidence for the loan test: fcompp at 0x00497cc3 with mask 0x4100 jumps to the 0 return unless (B - v) / v * -0.5 + 0.25 is greater than (B - A) / B. The factors at 0x00664178, 0x00664158 and 0x006628bc, where the C file uses flt_0_66, flt_neg_0_5 and flt_0_25, are 0.66, -0.5 and 0.25 in the GOLDTL image. The divisions were checked at 0x00497c8e to 0x00497cb3: (B - A) / B against (B - v) / v, as in the C file.
 - The privilege answers are cleared for slots 0 up to the level byte (prototype +0x247) of the building at entity +0x170 minus one, so a household only buys a house of a higher level than its current home.
 - For a served request the search compares the building's prototype category with the requested type value (0x00497da9), while the own decision checks category 2 and the building kind 4 to 7. Native has the same comparison as the C file.
@@ -1328,7 +1328,7 @@ instruction, and edition differences.
 
 ### [AI method 0x11 Wohnsitz bauen](machines/ai/ai-method-wohnsitz-bauen.md)
 
-- ai_StartWohnsitzBauen was SIZE_MISMATCH at the time in GOLDTL and GOLDDETL. Its transitions were read from the GOLDTL decompile at 0x00497ec0. The C body agrees, including the successor loop at ai_StartWohnsitzBauen:71-78.
+- am_PssblWohnsitzBauen was SIZE_MISMATCH at the time in GOLDTL and GOLDDETL. Its transitions were read from the GOLDTL decompile at 0x00497ec0. The C body agrees, including the successor loop at am_PssblWohnsitzBauen:71-78.
 - ai_RunWohnsitzBauen (GOLDTL 0x00498470, RELOC) was read from C.
 - When the type 6 plan has a site but more than a quarter of the price is missing, the callback does not reject: it goes on to the type 4 plan.
 - The upgrade branch prices the actor's own decision with gm_CalcBuildingCost, a requested upgrade with 0.3 * gm_GetTypeProductValue. The run callback always charges 0.3 * gm_GetTypeProductValue.
@@ -1337,20 +1337,20 @@ instruction, and edition differences.
 ### [AI method 0x12 Wohnsitz upgraden (Credits)](machines/ai/ai-method-wohnsitz-upgraden.md)
 
 - ai_RunWohnsitzUpgraden (GOLDTL 0x00498660, 3 bytes) returns 0, so method 0x12 itself never executes. Only the sub-method id returned by ai_SelectBestMethod is stored and run.
-- The condition (y || out1->type == 0) at ai_StartWohnsitzUpgraden:8 is implied by the later out1->type == 0 test.
-- ai_StartWohnsitzUpgraden also binds GOLD.
+- The condition (y || out1->type == 0) at am_PssblUpgradeWohnsitzCredits:8 is implied by the later out1->type == 0 test.
+- am_PssblUpgradeWohnsitzCredits also binds GOLD.
 
 ### [AI method 0x13 Betrieb bauen (pick)](machines/ai/ai-start-betrieb-bauen.md)
 
 - Transitions were read from the GOLDTL disassembly at 0x00498670; ai_StartBetriebBauen agrees with it.
-- The home-first branch passes two cleared records to ai_StartWohnsitzBauen. The native clears the first record twice and leaves the second as initialised earlier (type, f1 and f2 are 0).
+- The home-first branch passes two cleared records to am_PssblWohnsitzBauen. The native clears the first record twice and leaves the second as initialised earlier (type, f1 and f2 are 0).
 - The guild slot comes from gm_MapBuildingCatToGuildSlot(prototype category) (spiel.c, GOLDTL 0x00507910), the skill value from gm_CheckStatLevel and gm_GetOppositeStatIndex. Guild slot 7 is building category 7, which in A_Geb.dat holds only the church buildings: types 20 Kirche "Church", 21 Dom "Abbey" and 22 Kathedrale "Cathedral" (Text_D_Gebaeude.res 0x5a6, 0x5b4, 0x5c2). A church is not enlarged in place: its next type is built as a new building.
 - The run callback of method 0x13 is outside this slice part.
 - Only the first building with a matching sale action decides the purchase: when it is too expensive the callback asks for a loan or rejects without looking further.
 
 ### [AI method 0x15 Betrieb upgraden (Credits) (pick)](machines/ai/ai-start-betrieb-upgraden.md)
 
-- ai_StartBetriebUpgraden: GOLD 0x004993f0, GOLDDE 0x00499400, GOLDTL 0x00498e20 and GOLDDETL 0x00487870. The parent id passed to ai_SelectBestMethod is 0x15 itself, so ai_IsMethodActive blocks recursion.
+- am_PssblUpgradeBetriebCredits: GOLD 0x004993f0, GOLDDE 0x00499400, GOLDTL 0x00498e20 and GOLDDETL 0x00487870. The parent id passed to ai_SelectBestMethod is 0x15 itself, so ai_IsMethodActive blocks recursion.
 
 ### [AI method 0x17 Sabotieren (pick)](machines/ai/ai-start-sabotieren.md)
 
@@ -1362,33 +1362,33 @@ instruction, and edition differences.
 
 ### [AI method 0x1b UseObject (Military) (pick)](machines/ai/ai-start-use-object-military.md)
 
-- A top-level call replaces kind 0 by 0x1c (ai_StartUseObjectMilitary:17), the id of UseObject (Ansehen), not 0x1b. The buy request therefore runs under parent id 0x1c. This is the matched code.
+- A top-level call replaces kind 0 by 0x1c (am_PssblUseObjMilitary:17), the id of UseObject (Ansehen), not 0x1b. The buy request therefore runs under parent id 0x1c. This is the matched code.
 - With no entity attached to the building the mean divides by zero in float; the comparison then decides the branch as the FPU reports it.
 - Addresses: GOLD 0x0049a380, GOLDDE 0x0049a390, GOLDTL 0x00499dc0 and GOLDDETL 0x00488800.
 
 ### [AI method 0x1c UseObject (Ansehen) (pick)](machines/ai/ai-start-use-object-ansehen.md)
 
-- ai_StartUseObjectAnsehen: GOLD 0x0049a680, GOLDDE 0x0049a690, GOLDTL 0x0049a0c0 and GOLDDETL 0x00488b00.
+- am_PssblUseObjAnsehen: GOLD 0x0049a680, GOLDDE 0x0049a690, GOLDTL 0x0049a0c0 and GOLDDETL 0x00488b00.
 - Slot order: 0x155, 0x15d, 0x157, 0x15f, 0x159, 0x165, 0x166, 0x16b, 0x170, 0x167, 0x229, 0x2b6.
 
 ### [AI method 0x1d UseObject (APS)](machines/ai/ai-method-use-object-aps.md)
 
-- ai_StartUseObjectAps: GOLD 0x0049ab50, GOLDDE 0x0049ab60, GOLDTL 0x0049a590 and GOLDDETL 0x00488fd0. ai_RunUseObjectAps: GOLD 0x0049ad70, GOLDDE 0x0049ad80, GOLDTL 0x0049a7b0 and GOLDDETL 0x004891f0. ai_RunUseObjectAps lives in ai_StartEducationObject.
+- ai_StartUseObjectAps: GOLD 0x0049ab50, GOLDDE 0x0049ab60, GOLDTL 0x0049a590 and GOLDDETL 0x00488fd0. ai_RunUseObjectAps: GOLD 0x0049ad70, GOLDDE 0x0049ad80, GOLDTL 0x0049a7b0 and GOLDDETL 0x004891f0. ai_RunUseObjectAps lives in am_PssblUseObjBildung.
 - The scale of a negative effect is the constant 0.5, in GOLDTL at 0x6628cc (ai_RunUseObjectAps:31).
 
 ### [AI method 0x1e UseObject (Bildung) (pick)](machines/ai/ai-start-education-object.md)
 
-- ai_StartEducationObject also holds ai_RunUseObjectAps (GOLDTL 0x0049a7b0), modelled in ai-method-use-object-aps.
+- am_PssblUseObjBildung also holds ai_RunUseObjectAps (GOLDTL 0x0049a7b0), modelled in ai-method-use-object-aps.
 - GOLD has one function at 0x0049ae40 (505 bytes) for this file; GOLDTL and GOLDDETL have both.
 
 ### [AI method 0x1f UseObject (Unversehrtheit)](machines/ai/ai-method-use-object-unversehrtheit.md)
 
-- The run callback only executes when the stored method id is 0x1f, which this pick callback never returns itself: it returns the id of the sub-method chosen by ai_SelectBestMethod. Method 0x1f reaches saved_method only when a nested pick callback returns 0x1f for the request built at ai_StartUseObjectUnversehrtheit:48.
+- The run callback only executes when the stored method id is 0x1f, which this pick callback never returns itself: it returns the id of the sub-method chosen by ai_SelectBestMethod. Method 0x1f reaches saved_method only when a nested pick callback returns 0x1f for the request built at am_PssblUseObjUnversehrtheit:48.
 
 ### [AI method 0x20 UseObject (Dynastie) (pick)](machines/ai/ai-start-use-dynasty-object.md)
 
-- Because the second child loop keeps its last lookup when no child matches (ai_StartUseDynastyObject:39-46), an actor whose fifth child id (+0x78) resolves always takes the child branch with that child as target, even when no child has word +0xa below 0x28.
-- The first loop at ai_StartUseDynastyObject:32-37 tests the age word +0xa and its result is overwritten by the second loop.
+- Because the second child loop keeps its last lookup when no child matches (am_PssblUseObjDynastie:39-46), an actor whose fifth child id (+0x78) resolves always takes the child branch with that child as target, even when no child has word +0xa below 0x28.
+- The first loop at am_PssblUseObjDynastie:32-37 tests the age word +0xa and its result is overwritten by the second loop.
 - Object names are from the object prototype data (A_Obj.dat, English name text id * 2 + 0x9a8): 0x162 Spinning Top, 0x163 Stone Soldier, 0x164 Slate Board, 0x167 Poem, 0x170 Musk Scent, all of class 32. They match the targets the code assigns.
 
 ### [AI method 0x21 UseObject (Gemeinheit) (pick)](machines/ai/ai-start-use-object-gemeinheit.md)
@@ -1404,8 +1404,8 @@ instruction, and edition differences.
 
 ### [AI method 0x23 Use Parfuem](machines/ai/ai-method-use-parfuem.md)
 
-- ai_StartUseParfuem never runs at top level with success: ai_SelectEntityMethod passes request code 0.
-- The pick callback accepts any type 1 request with code 3, not only perfume. The requests of this kind come from ai_StartUseDynastyObject and ai_StartUseObjectAnsehen (object 0x170) and ai_StartUseObjectSicherheit (slots 1 to 3: 0x171, 0x16f, 0x15c).
+- am_PssblUseParfuem never runs at top level with success: ai_SelectEntityMethod passes request code 0.
+- The pick callback accepts any type 1 request with code 3, not only perfume. The requests of this kind come from am_PssblUseObjDynastie and am_PssblUseObjAnsehen (object 0x170) and am_PssblUseObjSicherheit (slots 1 to 3: 0x171, 0x16f, 0x15c).
 
 ### [AI method 0x24 Use Trank (run)](machines/ai/ai-run-use-trank.md)
 
@@ -1413,11 +1413,11 @@ instruction, and edition differences.
 
 ### [AI method 0x25 Spionage (pick)](machines/ai/ai-start-spionage.md)
 
-- ai_StartSpionage: GOLD 0x0049c560, GOLDDE 0x0049c570, GOLDTL 0x0049bfa0 and GOLDDETL 0x0048a9e0. The first argument is not tested.
+- am_PssblSpionage: GOLD 0x0049c560, GOLDDE 0x0049c570, GOLDTL 0x0049bfa0 and GOLDDETL 0x0048a9e0. The first argument is not tested.
 
 ### [AI method 0x26 Ablass Kaufen (pick)](machines/ai/ai-start-ablass-kaufen.md)
 
-- ai_StartAblassKaufen: GOLD 0x0049c8d0, GOLDDE 0x0049c8e0, GOLDTL 0x0049c310 and GOLDDETL 0x0048ad50. The run callback ai_RunAblassKaufen is outside this slice part.
+- am_PssblAblassKaufen: GOLD 0x0049c8d0, GOLDDE 0x0049c8e0, GOLDTL 0x0049c310 and GOLDDETL 0x0048ad50. The run callback ai_RunAblassKaufen is outside this slice part.
 
 ### [AI method 0x29 Pamphlete (pick)](machines/ai/ai-start-pamphlete.md)
 
@@ -1426,7 +1426,7 @@ instruction, and edition differences.
 
 ### [AI method 0x2c Erpressen (pick)](machines/ai/ai-start-erpressen.md)
 
-- ai_StartErpressen: GOLD 0x0049d690, GOLDDE 0x0049d6a0, GOLDTL 0x0049d0d0 and GOLDDETL 0x0048bb10.
+- am_PssblErpressung: GOLD 0x0049d690, GOLDDE 0x0049d6a0, GOLDTL 0x0049d0d0 and GOLDDETL 0x0048bb10.
 
 ### [AI method 0x2d Use Privs](machines/ai/ai-method-use-privs.md)
 
@@ -1439,8 +1439,8 @@ instruction, and edition differences.
 
 ### [AI method 0x2f Baumeister (pick)](machines/ai/ai-start-baumeister.md)
 
-- ai_StartBaumeister: GOLD 0x0049e7a0, GOLDDE 0x0049e7a0, GOLDTL 0x0049e1e0 and GOLDDETL 0x0048cc10.
-- The build site request leaves b1.kind unwritten in the code (comment above ai_StartBaumeister).
+- am_PssblBaumeister: GOLD 0x0049e7a0, GOLDDE 0x0049e7a0, GOLDTL 0x0049e1e0 and GOLDDETL 0x0048cc10.
+- The build site request leaves b1.kind unwritten in the code (comment above am_PssblBaumeister).
 - The building type meanings (9, 10, 8) are not named in the code.
 
 ### [AI method 0x30 Buergermeister upgrade (pick)](machines/ai/ai-start-buergermeister-upgrade.md)
@@ -1450,8 +1450,8 @@ instruction, and edition differences.
 
 ### [AI method 0x31 Buergermeister Rathaus (pick)](machines/ai/ai-start-buergermeister-rathaus.md)
 
-- ai_StartBuergermeisterRathaus: GOLD 0x0049def0, GOLDDE 0x0049def0, GOLDTL 0x0049d930 and GOLDDETL 0x0048c360.
-- The result of gm_ff_Objekt for object 0x115 is dereferenced without a null check (ai_StartBuergermeisterRathaus:36).
+- am_PssblBuergermeisterRathaus: GOLD 0x0049def0, GOLDDE 0x0049def0, GOLDTL 0x0049d930 and GOLDDETL 0x0048c360.
+- The result of gm_ff_Objekt for object 0x115 is dereferenced without a null check (am_PssblBuergermeisterRathaus:36).
 
 ### [AI method 0x32 Dunkle Ecke (pick)](machines/ai/ai-start-dunkle-ecke.md)
 
@@ -1459,8 +1459,8 @@ instruction, and edition differences.
 
 ### [AI method 0x33 Kredit Nehmen (pick)](machines/ai/ai-start-kredit-nehmen.md)
 
-- ai_StartKreditNehmen: GOLD 0x0049eec0, GOLDDE 0x0049eec0, GOLDTL 0x0049e900 and GOLDDETL 0x0048d330.
-- On the top-level path best_offer can stay -1 when no offer scores above 0; the code then reads offer_terms[-3..-1] (ai_StartKreditNehmen:91-102).
+- am_PssblKreditNehmen: GOLD 0x0049eec0, GOLDDE 0x0049eec0, GOLDTL 0x0049e900 and GOLDDETL 0x0048d330.
+- On the top-level path best_offer can stay -1 when no offer scores above 0; the code then reads offer_terms[-3..-1] (am_PssblKreditNehmen:91-102).
 
 ### [AI method 0x34 Change Profession (pick)](machines/ai/ai-start-change-profession.md)
 
@@ -1470,21 +1470,21 @@ instruction, and edition differences.
 
 ### [AI method 0x35 Stammtisch (pick)](machines/ai/ai-start-stammtisch.md)
 
-- The code leaves a table when the mean favor is high (ai_StartStammtisch:83-88) and does nothing when it is 0.666 or lower, as written in the matched code.
-- With others == 0 and no leave roll, ai_StartStammtisch:82 divides by zero in float; the result is not greater than 0.666, so the function returns 0.
+- The code leaves a table when the mean favor is high (am_PssblStammtisch:83-88) and does nothing when it is 0.666 or lower, as written in the matched code.
+- With others == 0 and no leave roll, am_PssblStammtisch:82 divides by zero in float; the result is not greater than 0.666, so the function returns 0.
 - Seat membership is only visible for the up to four tables sampled in this call. The seat arrays are written by code outside this slice part; the two server events model that effect.
 - Percent inputs approximate the float comparisons 0.33, 0.666, 0.166667 and 0.75.
 
 ### [AI method 0x36 Zunft Preismanipulation](machines/ai/ai-method-zunft-preismanipulation.md)
 
-- ai_StartZunftPreismanipulation was SIZE_MISMATCH at the time in GOLDTL and GOLDDETL. The transitions were read from the GOLDTL decompile at 0x0049f6d0, which agrees with ai_StartZunftPreismanipulation:26-191.
-- When a later trade scores below the current lowest one, the code stores index 1 in k, not the loop index (native 0x0049f6d0, ai_StartZunftPreismanipulation:205). The machine treats k as given.
+- am_PssblZunftPreismanipulation was SIZE_MISMATCH at the time in GOLDTL and GOLDDETL. The transitions were read from the GOLDTL decompile at 0x0049f6d0, which agrees with am_PssblZunftPreismanipulation:26-191.
+- When a later trade scores below the current lowest one, the code stores index 1 in k, not the loop index (native 0x0049f6d0, am_PssblZunftPreismanipulation:205). The machine treats k as given.
 - Score per trade: (total + 1 - own) / total * (16 - own) / 15 * average price ratio, with total and own capped at 15.
-- ai_RunZunftPreismanipulation is in ai_StartZunftAufruhr and has status RELOC.
+- ai_RunZunftPreismanipulation is in am_PssblZunftAufruhr and has status RELOC.
 
 ### [AI method 0x37 Zunft Aufruhr](machines/ai/ai-method-zunft-aufruhr.md)
 
-- ai_StartZunftAufruhr also contains ai_RunZunftPreismanipulation, modelled in ai-method-zunft-preismanipulation.
+- am_PssblZunftAufruhr also contains ai_RunZunftPreismanipulation, modelled in ai-method-zunft-preismanipulation.
 - The guards use integer arithmetic in place of the float products 0.01f and 0.22f.
 
 ### [AI method 0x39 Upgrade Zunft (pick)](machines/ai/ai-start-upgrade-zunft.md)
@@ -1499,7 +1499,7 @@ instruction, and edition differences.
 
 ### [AI method 0x3c Buergermeister Kerker (pick)](machines/ai/ai-start-buergermeister-kerker.md)
 
-- ai_StartBuergermeisterKerker: GOLD 0x0049e350, GOLDDE 0x0049e350, GOLDTL 0x0049dd90 and GOLDDETL 0x0048c7c0.
+- am_PssblBuergermeisterKerker: GOLD 0x0049e350, GOLDDE 0x0049e350, GOLDTL 0x0049dd90 and GOLDDETL 0x0048c7c0.
 
 ### [AI method 0x3d Graveyard Owner (pick)](machines/ai/ai-start-graveyard-owner.md)
 
@@ -1513,7 +1513,7 @@ instruction, and edition differences.
 ### [AI method 0x40 Domizil (pick)](machines/ai/ai-start-domizil.md)
 
 - The transitions were read from the GOLDTL decompile at 0x0048d6c0. The C body in ai_StartDomizil:15-78 shows the same control flow.
-- The loan call never succeeds: the native code at 0x0048d810 and ai_StartDomizil:38,64 pass 0x40 as the caller id, and ai_StartKreditNehmen returns 0 unless the id is 0x33, 0x13, 0x10 or 0x11. The game behaves this way in the original binary.
+- The loan call never succeeds: the native code at 0x0048d810 and ai_StartDomizil:38,64 pass 0x40 as the caller id, and am_PssblKreditNehmen returns 0 unless the id is 0x33, 0x13, 0x10 or 0x11. The game behaves this way in the original binary.
 
 ### [AI method 0x41 Secret Room (pick)](machines/ai/ai-start-secret-room.md)
 
@@ -1527,7 +1527,7 @@ instruction, and edition differences.
 ### [AI method 0x43 Sculpture (pick)](machines/ai/ai-start-sculpture.md)
 
 - The transitions were read from the GOLDTL decompile at 0x0048e850. The C body in ai_StartSculpture:12-80 shows the same control flow.
-- The native call at 0x0048e9a0 pushes 0x43 as parent id for ai_StartKreditNehmen (RELOC), whose test at ai_StartKreditNehmen:23 accepts only 0x33, 0x13, 0x10 and 0x11. The loan path therefore never succeeds in this matched code.
+- The native call at 0x0048e9a0 pushes 0x43 as parent id for am_PssblKreditNehmen (RELOC), whose test at am_PssblKreditNehmen:23 accepts only 0x33, 0x13, 0x10 and 0x11. The loan path therefore never succeeds in this matched code.
 
 ### [AI method 0x44 Blutrache (pick)](machines/ai/ai-start-blutrache.md)
 
@@ -1560,25 +1560,25 @@ instruction, and edition differences.
 
 ### [AI method 0xb Objekt kaufen (pick)](machines/ai/ai-start-buy-objekt.md)
 
-- The transitions were read from the GOLDTL disassembly at 0x00497030, which agrees with the control flow of ai_StartBuyObjekt:12-146.
+- The transitions were read from the GOLDTL disassembly at 0x00497030, which agrees with the control flow of am_PssblObjektKaufen:12-146.
 
 ### [AI method 0xe Raum kaufen (pick)](machines/ai/ai-start-raum-kaufen.md)
 
-- ai_StartRaumKaufen: GOLD 0x00497ae0, GOLDDE 0x00497af0, GOLDTL 0x004974e0 and GOLDDETL 0x00485f60. The request records are not modified.
+- am_PssblRaumKaufen: GOLD 0x00497ae0, GOLDDE 0x00497af0, GOLDTL 0x004974e0 and GOLDDETL 0x00485f60. The request records are not modified.
 
 ### [AI method 0xf Repair Building (pick)](machines/ai/ai-start-repair-building.md)
 
-- The first and third arguments are unused, so the callback also answers the nested calls (parent id 0xf, request code 0) from ai_StartBaumeister, ai_StartBuergermeister, ai_StartBuergermeisterKerker, ai_StartBuergermeisterRathaus and ai_StartUpgradeZunft, which preset the building and repair percent and pass a budget in treasury_request+8 (ai_StartUpgradeZunft: the value of guild fund object 0x142).
+- The first and third arguments are unused, so the callback also answers the nested calls (parent id 0xf, request code 0) from am_PssblBaumeister, am_PssblBuergermeister, am_PssblBuergermeisterKerker, am_PssblBuergermeisterRathaus and ai_StartUpgradeZunft, which preset the building and repair percent and pass a budget in treasury_request+8 (ai_StartUpgradeZunft: the value of guild fund object 0x142).
 
 ### [AI method 4 Bildung (pick)](machines/ai/ai-start-bildung.md)
 
-- Transitions were read from the GOLDTL decompile at 0x00495a80; ai_StartBildung agrees with it.
+- Transitions were read from the GOLDTL decompile at 0x00495a80; am_PssblBildung agrees with it.
 - The point pool is the actor's action points at +0x194.
 - The loop also computes talent / city average ratios (gm_GetCitySkillAverage, 0xfc when the average is 0). They are not used for the choice.
 
 ### [AI method 5 Bildung (Beruf) (pick)](machines/ai/ai-start-bildung-beruf.md)
 
-- Transitions were read from the GOLDTL disassembly at 0x00495fe0; ai_StartBildungBeruf agrees with it.
+- Transitions were read from the GOLDTL disassembly at 0x00495fe0; am_PssblBildungBeruf agrees with it.
 - The missing-item request of this callback uses parent id 5; the missing-home request uses parent id 4.
 - The point pool is the actor's action points at +0x194.
 - The initial best and second indices are random (gm_RandomMod(5) twice), which matters only when the profession record has fewer than two nonzero weights.
@@ -1863,7 +1863,7 @@ instruction, and edition differences.
 
 - If a method has no score routine, s1 and s2 keep the values of the previous iteration (ai_SelectBestMethod:48); the model treats them as inputs.
 - Addresses: GOLD 0x00495a40, GOLDDE 0x00495a50, GOLDTL 0x00495400 and GOLDDETL 0x00483ec0.
-- The file also contains ai_StartBeatUp and ai_StartAnschwaerzen, which belong to part 2 machines.
+- The file also contains am_PssblVerpruegeln and am_PssblAnschwaerzen, which belong to part 2 machines.
 
 ### [Privilege action selection](machines/ai/ai-select-privilege-action.md)
 
@@ -1954,7 +1954,7 @@ instruction, and edition differences.
 ### [Run: Buergerrecht (buy citizenship)](machines/ai/ai-run-buergerrecht.md)
 
 - Addresses: GOLD 0x0049a090, GOLDDE 0x0049a0a0, GOLDTL 0x00499ad0 and GOLDDETL 0x00488510.
-- f_1c8 bit 0x4000 marks that the town council offers citizenship. gm_AdvanceTitle:41 (GOLDTL 0x004f6d60, RELOC) sets it when the character has rank byte +0x0d equal to 1, its wealth (gm_CalcPersonWealth) exceeds gm_TitleWealthThresholds[2] and a town hall with object 0x110 exists; human players then get text 0x161d ("Civic Rights ... the opportunity to obtain civic rights"). PrepareBuergerrecht:17 lets method 0x19 run only with the bit set, and this routine clears it after the purchase.
+- f_1c8 bit 0x4000 marks that the town council offers citizenship. gm_AdvanceTitle:41 (GOLDTL 0x004f6d60, RELOC) sets it when the character has rank byte +0x0d equal to 1, its wealth (gm_CalcPersonWealth) exceeds gm_TitleWealthThresholds[2] and a town hall with object 0x110 exists; human players then get text 0x161d ("Civic Rights ... the opportunity to obtain civic rights"). am_PssblBuergerrecht:17 lets method 0x19 run only with the bit set, and this routine clears it after the purchase.
 
 ### [Run: build or upgrade Domizil and Sculpture](machines/ai/ai-run-domizil-sculpture.md)
 
@@ -1965,7 +1965,7 @@ instruction, and edition differences.
 
 - Order record kinds seen in this slice (first byte of the 0x18 byte record): 1 special object owned, 2 goods type and amount, 4 building id, 7 person id, 8 pending action, 0x0a office application, 0x0e study choice, 0x10 privilege or office action, 0x12 money amount, 0x13 goods offer, 0x14 credit terms, 0x17 training choice. The names are inferred from how the run routines use the fields.
 - ai_DispatchDunkleEcke always returns 1 (ai_DispatchDunkleEcke:56).
-- Bit 0x2000000 of flags_1cc limits the evidence purchase to once per round: ai_FindDunkleEckeStraftat (called by ai_StartDunkleEcke) reads it, the informant path does not check it, and gm_RunRoundUpdate clears it at every round change (see round-entity-flag-reset).
+- Bit 0x2000000 of flags_1cc limits the evidence purchase to once per round: ai_FindDunkleEckeStraftat (called by am_PssblDunkleEcke) reads it, the informant path does not check it, and gm_RunRoundUpdate clears it at every round change (see round-entity-flag-reset).
 
 ### [Run: graveyard owner powers](machines/ai/ai-run-graveyard-owner.md)
 
@@ -3210,7 +3210,7 @@ instruction, and edition differences.
 
 - The reduction for a guilty plea is severity * sympathy * 0.002 (0x004dd875 to 0x004dd893); the model uses a fixed 10 points instead.
 - When a human accuser gets an office holder sentenced to level 4 or more, his mission counter 0x13 goes up (0x004debf1). Sentences 4, 6 and 8 (the three blocking terms) against an office holder also raise field +0x6c of the accuser's per dynasty record (table 0x85a0a0, 0xac bytes per entry, reached through gm_GetEntityTableEntry; 0x004ded07). Nothing in GOLDTL reads that field except the save and load code (ls_SaveDynamicEntities 0x51f398, loader 0x522cf6): a scan of every .text reference into the table and of the code after all 56 calls of gm_GetEntityTableEntry found no other access, so it is a saved statistic without effect on play.
-- If the defendant carries special object 0x22e, the relation between him and each of the three judges drops by 26 points, while that between the accuser and each judge rises by 26 (0x004df01b to 0x004df093), and the base sentence is one level lower (gm_CalcProzessBasePenalty:58). Object 0x22e is the Necromancer's Robe (Nekromantenrobe), read from the object prototype data and the game's text data; its help text promises a better standing with judge and assessors and a worse one with the prosecutor during a trial, reversed after it. It is the last product of building type 0x4a Churchyard, the top level of the line 0x48 Graveyard, 0x49 God's Acre, 0x4a Churchyard (gm_ProducerInitDataTable:72, gm_DefaultBuildingItems:33), it is one of the ten protective objects the AI buys (ai_StartUseObjectSicherheit:19), and an AI assessor deciding a vote shifts 0.1 of favour from the accuser to a defendant who carries it (ai_ShouldAcquitTrial:24). gm_HasActiveSpecialObject counts it only while its use counter at +0x21 is nonzero.
+- If the defendant carries special object 0x22e, the relation between him and each of the three judges drops by 26 points, while that between the accuser and each judge rises by 26 (0x004df01b to 0x004df093), and the base sentence is one level lower (gm_CalcProzessBasePenalty:58). Object 0x22e is the Necromancer's Robe (Nekromantenrobe), read from the object prototype data and the game's text data; its help text promises a better standing with judge and assessors and a worse one with the prosecutor during a trial, reversed after it. It is the last product of building type 0x4a Churchyard, the top level of the line 0x48 Graveyard, 0x49 God's Acre, 0x4a Churchyard (gm_ProducerInitDataTable:72, gm_DefaultBuildingItems:33), it is one of the ten protective objects the AI buys (am_PssblUseObjSicherheit:19), and an AI assessor deciding a vote shifts 0.1 of favour from the accuser to a defendant who carries it (ai_ShouldAcquitTrial:24). gm_HasActiveSpecialObject counts it only while its use counter at +0x21 is nonzero.
 - The votes of the assessors are read from the two answer slots directly after the judge (0x004de998, 0x004dea60), so the parties must stay in their usual order.
 - The final cleanup releases one sample bank twice and another one never (0x004df19a, cut_RunProzess:908). Native code and C agree.
 
@@ -4844,7 +4844,7 @@ instruction, and edition differences.
 - gm_TryRecordCrime is the Gold edition body of the same function (GOLD 0x004f2e30, name inferred). It differs only in how the time stamp is copied and in reading the 0.5 from a global double.
 - The Straftat record itself and its later states are documented in gs-straftat-record-state (offices slice). The record is created with field h = 1, which that machine treats as active.
 - Callers pass the deed kind as law index, for example 4 insult (action 0x47, HE_BELEIDIGUNG), 0x16 blackmail (action 0x45, HE_ERPRESSUNG), 0x14 duel (cut_NotifyDuell), 0xe loan (param is a loan figure), 0x13 threat (action 0x2e, HE_DROHEN) and 0x1c from action 0x9d.
-- Special object 0x22a is the Skull Candle (Schaedelkerze), read from the object prototype data and the game's text data; its help text says it works for 2 years. It is a craftable item of the producer group with target 0x2db, the occult market stall (gm_ProducerInitDataTable:68, beside 0x228 to 0x22e) and one of the ten protective objects the AI buys in ai_StartUseObjectSicherheit (ai_StartUseObjectSicherheit:20).
+- Special object 0x22a is the Skull Candle (Schaedelkerze), read from the object prototype data and the game's text data; its help text says it works for 2 years. It is a craftable item of the producer group with target 0x2db, the occult market stall (gm_ProducerInitDataTable:68, beside 0x228 to 0x22e) and one of the ten protective objects the AI buys in am_PssblUseObjSicherheit (am_PssblUseObjSicherheit:20).
 - The function name gm_CalcCrimeReportChance suggests a report chance, but a higher value makes the drop more likely; it is modelled as the chance to stay unnoticed.
 
 ### [Crimes, privileges and laws](machines/game-rules/map-game-rules-law.md)
@@ -5019,7 +5019,7 @@ instruction, and edition differences.
 
 ### [Money lender offer cache](machines/game-rules/bank-loan-offer-cache.md)
 
-- Only player borrowers (kind byte 6 at borrower +2) read or write the stored offers. Computer borrowers (ai_StartKreditNehmen) get fresh rolls on every call, not stored.
+- Only player borrowers (kind byte 6 at borrower +2) read or write the stored offers. Computer borrowers (am_PssblKreditNehmen) get fresh rolls on every call, not stored.
 - The end of the round clears the three principals (confirmed by replaying a recorded game; the clearing code was not located here), so a lender rolls new offers in the next round once all three are 0. Within a round a taken offer stays -1.
 - The stored offers and the -1 mark are written directly to the local building record, not through a command, so other clients in a network game do not see them.
 - For a player borrower in game years below 6, a lender whose owner slot kind is not 6 or 7 is topped up with up to 20 percent of the borrower's wealth (at most 64000) through cm_RequestMoveCredits when its cash is lower than that.
@@ -5267,7 +5267,7 @@ instruction, and edition differences.
 ### [Title rank advance](machines/game-rules/title-rank-advance.md)
 
 - After a promotion of a dynasty member (kinds 5, 6, 7) the other human players (kinds 6 and 7) also get an action 0x69 naming the promoted person (gm_AdvanceTitle:121-196); the loop stops after gm_PlayerCount notices or at the end of the slot table. When the promoted person is of kind 5 each notice is delayed by gm_RandomMod(4) hours and gm_RandomMod(8) * 7 minutes (gm_AdvanceTitle:183). The model does not track these notices.
-- Title 1 becomes title 2 through the Buergerrecht (citizenship) purchase, which needs bit 0x4000 (PrepareBuergerrecht:17). An AI person runs ai_RunBuergerrecht (GoldTL 0x00499ad0, RELOC): it pays 0x3e80 (16000) to the object of kind 0x115 in the category 0x0f building, writes title 2 to +0x0d and clears bit 0x4000 (ai_RunBuergerrecht:19-24). A human player accepts in d2_RunBuergerrechtDialog (GoldTL 0x005a92c0, RELOC), which pays the same amount, clears bit 0x4000 and sends action 0x69 with title 2 to the other players (d2_RunBuergerrechtDialog:146-164).
+- Title 1 becomes title 2 through the Buergerrecht (citizenship) purchase, which needs bit 0x4000 (am_PssblBuergerrecht:17). An AI person runs ai_RunBuergerrecht (GoldTL 0x00499ad0, RELOC): it pays 0x3e80 (16000) to the object of kind 0x115 in the category 0x0f building, writes title 2 to +0x0d and clears bit 0x4000 (ai_RunBuergerrecht:19-24). A human player accepts in d2_RunBuergerrechtDialog (GoldTL 0x005a92c0, RELOC), which pays the same amount, clears bit 0x4000 and sends action 0x69 with title 2 to the other players (d2_RunBuergerrechtDialog:146-164).
 - gm_TitleWealthThresholds (GoldTL 0x006653a0, read from the executable; gm_TitleWealthThresholds:1) holds 10 entries, 0, 160000, 320000, 640000, 1600000, 3200000, 6400000, 8000000, 16000000, 32000000, indexed by title 0 to 9. The check reads index title + 1 capped at 10, so a title 1 person needs more than 320000 and a title 8 person more than 32000000. At title 9 index 10 lies past the table, but title 9 cannot rise anyway.
 - The comment above the function in the C file (theft counter) does not match the code.
 - The caller gm_UpdateAllTitles lives in gm_UpdateAllTitles.
@@ -5599,7 +5599,7 @@ instruction, and edition differences.
 - The source has server-only bodies amt_CanUpgradeBuildingTier1, Tier2 and Tier3 with the same tests (in aemter.c); the client names are gm_CheckZunftPreismanipulation, amt_CanUpgradeBuildingTier2 and amt_PossblUseEhrenamtLevel3. Tier 1 and tier 3 carry no address and are absent from both server binaries: the test dword [reg+0x1c8], 0x4000000 encoding (f7 81 c8 01 00 00 00 00 00 04, GoldTL 0x004eb232) does not occur there, and the displacement 0x169 occurs only in amt_ApplyOfficeAssignment, amt_ClearEntityOffices, amt_ReleaseEntityOffices and ls_LoadEntities (SERVER 0x1000b58a to 0x10013681). No transition here cites them.
 - Which execution function follows which check is taken from the used bit each sets: gm_ExecZunftPreismanipulation 0x4000000, gm_ExecZunftAufruhr 0x8000000, amt_HandleOfficeAction 0x10000000. The checks do not start the execution; the dialogs and AI methods of the ui and ai slices do.
 - The three checks only compare the action points at +0x194. The execution functions take them off with gm_ModifyHealth: 3 for price manipulation, 5 for the unrest and 8 for the office intrigue (gm_ExecZunftPreismanipulation:112, gm_ExecZunftAufruhr:53, amt_HandleOfficeAction:42).
-- Callers: d2_RunZunftPreismanipMenu, d2_RunZunftPreismanipulationDialog, ai_StartZunftPreismanipulation (tier 1). d2_StartZunftLevel2Action, d2_RunZunftLevel2Menu, ai_StartZunftAufruhr (tier 2). d2_RunZunftMenu, d2_RunHighOfficePrivilegeDialog, ai_StartZunftLevel3 (tier 3).
+- Callers: d2_RunZunftPreismanipMenu, d2_RunZunftPreismanipulationDialog, am_PssblZunftPreismanipulation (tier 1). d2_StartZunftLevel2Action, d2_RunZunftLevel2Menu, am_PssblZunftAufruhr (tier 2). d2_RunZunftMenu, d2_RunHighOfficePrivilegeDialog, am_PssblZunftLevel3 (tier 3).
 
 ### [Guild master selection (amt_calc_zuenfte)](machines/offices/amt-zunft-master-selection.md)
 
@@ -8411,7 +8411,7 @@ instruction, and edition differences.
 
 - The three files differ only in building category, panel event id and action id list.
 - A panel-open event after the action was started keeps the resume state and only refreshes state[0] and the timer.
-- Event 0x2b is raised only by d2_RunTechTreeDialog (0x0059adfe; one call among the 60 GOLDTL calls to d2_DispatchTutorialInput), so the listed ids are Objekt (upgrade) ids, not he_ActionNames indexes. Names are the English texts 0x9a8 + id * 2 (_OBJ_*_NAME in Text_E_Objekte.res), the title text the dialog itself formats. Category 2 is the category ai_StartWohnsitzKaufen:84 tests for residences, which fits the Chimney, Lawn and Portal upgrades. Category 0x12 was not named; its listed upgrades are Wall, Shutters, Water Tub, Apron and Tongs.
+- Event 0x2b is raised only by d2_RunTechTreeDialog (0x0059adfe; one call among the 60 GOLDTL calls to d2_DispatchTutorialInput), so the listed ids are Objekt (upgrade) ids, not he_ActionNames indexes. Names are the English texts 0x9a8 + id * 2 (_OBJ_*_NAME in Text_E_Objekte.res), the title text the dialog itself formats. Category 2 is the category am_PssblWohnsitzKaufen:84 tests for residences, which fits the Chimney, Lawn and Portal upgrades. Category 0x12 was not named; its listed upgrades are Wall, Shutters, Water Tub, Apron and Tongs.
 
 ### [Tutorial completion countdown gauge](machines/ui/ui-d2-tutorial-progress-gauge.md)
 

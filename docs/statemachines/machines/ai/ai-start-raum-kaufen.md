@@ -75,33 +75,33 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not evaluated | start |  | Not kind 3? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartRaumKaufen:1` |
-| 1 | Rejected (returns 0) | start |  | Not kind 3? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartRaumKaufen:1` |
-| 2 | Selected (returns 0xe) | start |  | Not kind 3? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartRaumKaufen:1` |
-| 3 | Not kind 3? | automatic | `kind3` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartRaumKaufen:10` |
-| 4 | Not kind 3? | automatic |  | Request code 1? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartRaumKaufen:10` |
-| 5 | Request code 1? | automatic | `mode != 1` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartRaumKaufen:13` |
-| 6 | Request code 1? | automatic |  | Item request type 2? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartRaumKaufen:13` |
-| 7 | Item request type 2? | automatic | `item_type != 2` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartRaumKaufen:16` |
-| 8 | Item request type 2? | automatic |  | Prototype kind 2? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartRaumKaufen:16` |
-| 9 | Prototype kind 2? | automatic | `proto_kind != 2` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartRaumKaufen:19` |
-| 10 | Prototype kind 2? | automatic |  | Building request type 4? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartRaumKaufen:19` |
-| 11 | Building request type 4? | automatic | `bld_type != 4` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartRaumKaufen:22` |
-| 12 | Building request type 4? | automatic |  | Building with owner? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartRaumKaufen:22` |
-| 13 | Building with owner? | automatic | `!building_ok` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_SearchTable67` | `ai_StartRaumKaufen:26` |
-| 14 | Building with owner? | automatic |  | Budget covers price? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartRaumKaufen:26` |
-| 15 | Budget covers price? | automatic | `budget < price` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_GetSeasonTreasury` `gm_GetSeasonPrice` | `ai_StartRaumKaufen:37` |
-| 16 | Budget covers price? | automatic |  | Rooms below limit? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartRaumKaufen:37` |
-| 17 | Rooms below limit? | automatic | `rooms >= limit` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_ff_Objekt` `gm_fn_Objekt` | `ai_StartRaumKaufen:49` |
-| 18 | Rooms below limit? | automatic |  | Rooms plus pending below limit? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartRaumKaufen:49` |
-| 19 | Rooms plus pending below limit? | automatic | `rooms + pending >= limit` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `he_StartHandlungSearch` `he_fn_Handlung` | `ai_StartRaumKaufen:57` |
-| 20 | Rooms plus pending below limit? | automatic |  | Selected (returns 0xe) | There is still space for one more room, so the purchase is offered. | `ret = 0xe` |  | `ai_StartRaumKaufen:57` |
+| 0 | Not evaluated | start |  | Not kind 3? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `am_PssblRaumKaufen:1` |
+| 1 | Rejected (returns 0) | start |  | Not kind 3? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `am_PssblRaumKaufen:1` |
+| 2 | Selected (returns 0xe) | start |  | Not kind 3? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `am_PssblRaumKaufen:1` |
+| 3 | Not kind 3? | automatic | `kind3` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `am_PssblRaumKaufen:10` |
+| 4 | Not kind 3? | automatic |  | Request code 1? | This test is passed and the evaluation moves on to the next question. |  |  | `am_PssblRaumKaufen:10` |
+| 5 | Request code 1? | automatic | `mode != 1` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `am_PssblRaumKaufen:13` |
+| 6 | Request code 1? | automatic |  | Item request type 2? | This test is passed and the evaluation moves on to the next question. |  |  | `am_PssblRaumKaufen:13` |
+| 7 | Item request type 2? | automatic | `item_type != 2` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `am_PssblRaumKaufen:16` |
+| 8 | Item request type 2? | automatic |  | Prototype kind 2? | This test is passed and the evaluation moves on to the next question. |  |  | `am_PssblRaumKaufen:16` |
+| 9 | Prototype kind 2? | automatic | `proto_kind != 2` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `am_PssblRaumKaufen:19` |
+| 10 | Prototype kind 2? | automatic |  | Building request type 4? | This test is passed and the evaluation moves on to the next question. |  |  | `am_PssblRaumKaufen:19` |
+| 11 | Building request type 4? | automatic | `bld_type != 4` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `am_PssblRaumKaufen:22` |
+| 12 | Building request type 4? | automatic |  | Building with owner? | This test is passed and the evaluation moves on to the next question. |  |  | `am_PssblRaumKaufen:22` |
+| 13 | Building with owner? | automatic | `!building_ok` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_SearchTable67` | `am_PssblRaumKaufen:26` |
+| 14 | Building with owner? | automatic |  | Budget covers price? | This test is passed and the evaluation moves on to the next question. |  |  | `am_PssblRaumKaufen:26` |
+| 15 | Budget covers price? | automatic | `budget < price` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_GetSeasonTreasury` `gm_GetSeasonPrice` | `am_PssblRaumKaufen:37` |
+| 16 | Budget covers price? | automatic |  | Rooms below limit? | This test is passed and the evaluation moves on to the next question. |  |  | `am_PssblRaumKaufen:37` |
+| 17 | Rooms below limit? | automatic | `rooms >= limit` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_ff_Objekt` `gm_fn_Objekt` | `am_PssblRaumKaufen:49` |
+| 18 | Rooms below limit? | automatic |  | Rooms plus pending below limit? | This test is passed and the evaluation moves on to the next question. |  |  | `am_PssblRaumKaufen:49` |
+| 19 | Rooms plus pending below limit? | automatic | `rooms + pending >= limit` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `he_StartHandlungSearch` `he_fn_Handlung` | `am_PssblRaumKaufen:57` |
+| 20 | Rooms plus pending below limit? | automatic |  | Selected (returns 0xe) | There is still space for one more room, so the purchase is offered. | `ret = 0xe` |  | `am_PssblRaumKaufen:57` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `start` | ai_StartRaumKaufen() | ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method. |
+| `start` | am_PssblRaumKaufen() | ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method. |
 
 ## Variables
 
@@ -118,14 +118,14 @@ stateDiagram-v2
 | `rooms` | input | int | 0 | 0.. | Objects of kind 4/2 in the building whose id is not 0xfd. |
 | `pending` | input | int | 0 | 0.. | Active actions 0x1f for this building. |
 | `limit` | input | int | 3 |  | Prototype byte +0x21: room limit of the building type. |
-| `ret` | output | int | 0 |  | Return value of ai_StartRaumKaufen. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |
+| `ret` | output | int | 0 |  | Return value of am_PssblRaumKaufen. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_StartRaumKaufen` | C source | EXACT | GOLDTL `0x004974e0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `am_PssblRaumKaufen` | C source | EXACT | GOLDTL `0x004974e0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 
 ## Notes
 
-- ai_StartRaumKaufen: GOLD 0x00497ae0, GOLDDE 0x00497af0, GOLDTL 0x004974e0 and GOLDDETL 0x00485f60. The request records are not modified.
+- am_PssblRaumKaufen: GOLD 0x00497ae0, GOLDDE 0x00497af0, GOLDTL 0x004974e0 and GOLDDETL 0x00485f60. The request records are not modified.

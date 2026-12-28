@@ -8,7 +8,7 @@
   "summary": "Computer player method 0x37: incite a guild riot (Zunftaufruhr) at a building of a disliked owner. The pick callback checks guild rank and treasury and picks the target. The run callback forwards to gm_ExecZunftAufruhr.",
   "sources": [
     {
-      "function": "ai_StartZunftAufruhr",
+      "function": "am_PssblZunftAufruhr",
       "module": "GOLDTL",
       "va": "0x0049fad0",
       "status": "RELOC",
@@ -99,7 +99,7 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Return value of ai_StartZunftAufruhr. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
+      "doc": "Return value of am_PssblZunftAufruhr. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
     },
     {
       "name": "run_ret",
@@ -112,7 +112,7 @@
   "events": [
     {
       "id": "start",
-      "label": "ai_StartZunftAufruhr()",
+      "label": "am_PssblZunftAufruhr()",
       "doc": "ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method."
     },
     {
@@ -201,7 +201,7 @@
         "ret = 0",
         "run_ret = 0"
       ],
-      "src": "ai_StartZunftAufruhr:1",
+      "src": "am_PssblZunftAufruhr:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -212,7 +212,7 @@
         "ret = 0",
         "run_ret = 0"
       ],
-      "src": "ai_StartZunftAufruhr:1",
+      "src": "am_PssblZunftAufruhr:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -223,7 +223,7 @@
         "ret = 0",
         "run_ret = 0"
       ],
-      "src": "ai_StartZunftAufruhr:1",
+      "src": "am_PssblZunftAufruhr:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -234,7 +234,7 @@
         "ret = 0",
         "run_ret = 0"
       ],
-      "src": "ai_StartZunftAufruhr:1",
+      "src": "am_PssblZunftAufruhr:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -245,7 +245,7 @@
         "ret = 0",
         "run_ret = 0"
       ],
-      "src": "ai_StartZunftAufruhr:1",
+      "src": "am_PssblZunftAufruhr:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -260,13 +260,13 @@
       "to": "rejected",
       "guard": "busy != 0 || a1 != 0",
       "returns": "0",
-      "src": "ai_StartZunftAufruhr:10",
+      "src": "am_PssblZunftAufruhr:10",
       "doc": "Only the top-level decision loop may start this method. A nested request from another method is refused."
     },
     {
       "from": "c-top",
       "to": "c-rank",
-      "src": "ai_StartZunftAufruhr:10",
+      "src": "am_PssblZunftAufruhr:10",
       "doc": "The call is top-level, so the actor checks its guild rank."
     },
     {
@@ -277,7 +277,7 @@
         "amt_CanUpgradeBuildingTier2"
       ],
       "returns": "0",
-      "src": "ai_StartZunftAufruhr:16",
+      "src": "am_PssblZunftAufruhr:16",
       "doc": "The actor's guild rank is too low."
     },
     {
@@ -286,7 +286,7 @@
       "calls": [
         "amt_CanUpgradeBuildingTier2"
       ],
-      "src": "ai_StartZunftAufruhr:16",
+      "src": "am_PssblZunftAufruhr:16",
       "doc": "The rank is sufficient. Next is the price."
     },
     {
@@ -298,7 +298,7 @@
         "gm_GetSeasonTreasury"
       ],
       "returns": "0",
-      "src": "ai_StartZunftAufruhr:20",
+      "src": "am_PssblZunftAufruhr:20",
       "doc": "The riot would cost more than the actor is willing to spend."
     },
     {
@@ -308,7 +308,7 @@
         "gm_CalcPersonWealth",
         "gm_GetSeasonTreasury"
       ],
-      "src": "ai_StartZunftAufruhr:20",
+      "src": "am_PssblZunftAufruhr:20",
       "doc": "The actor can afford it and looks for a target."
     },
     {
@@ -320,7 +320,7 @@
         "gm_RandomMod"
       ],
       "returns": "0",
-      "src": "ai_StartZunftAufruhr:26",
+      "src": "am_PssblZunftAufruhr:26",
       "doc": "No suitable target exists among the entities the actor knows, so the plan is dropped."
     },
     {
@@ -330,7 +330,7 @@
         "ai_FindEntityInFavorRange",
         "gm_RandomMod"
       ],
-      "src": "ai_StartZunftAufruhr:26",
+      "src": "am_PssblZunftAufruhr:26",
       "doc": "A target id was found and is now resolved to its record."
     },
     {
@@ -341,7 +341,7 @@
         "gm_ResolveEntityById"
       ],
       "returns": "0",
-      "src": "ai_StartZunftAufruhr:30",
+      "src": "am_PssblZunftAufruhr:30",
       "doc": "The target no longer exists."
     },
     {
@@ -350,7 +350,7 @@
       "calls": [
         "gm_ResolveEntityById"
       ],
-      "src": "ai_StartZunftAufruhr:30",
+      "src": "am_PssblZunftAufruhr:30",
       "doc": "The target exists. The actor checks that someone belongs to it."
     },
     {
@@ -358,7 +358,7 @@
       "to": "rejected",
       "guard": "members == 0",
       "returns": "0",
-      "src": "ai_StartZunftAufruhr:39",
+      "src": "am_PssblZunftAufruhr:39",
       "doc": "Nobody belongs to the target, so a riot would hit no one."
     },
     {
@@ -369,7 +369,7 @@
         "ret = 0x37"
       ],
       "doc": "The character will stir up a riot at the chosen building, where people work who can riot. out = {type 4, +4 target id, +0x10 cost}.",
-      "src": "ai_StartZunftAufruhr:42"
+      "src": "am_PssblZunftAufruhr:42"
     },
     {
       "from": "r-type",
@@ -394,7 +394,7 @@
     }
   ],
   "notes": [
-    "ai_StartZunftAufruhr also contains ai_RunZunftPreismanipulation, modelled in ai-method-zunft-preismanipulation.",
+    "am_PssblZunftAufruhr also contains ai_RunZunftPreismanipulation, modelled in ai-method-zunft-preismanipulation.",
     "The guards use integer arithmetic in place of the float products 0.01f and 0.22f."
   ]
 }

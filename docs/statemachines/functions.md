@@ -229,73 +229,28 @@ Game functions cited as the source of a machine.
 | `ai_ShouldAcquitTrial` | [Computer decisions in court](machines/cutscenes/cut-prozess-ai-choice.md) | source | EXACT |
 | `ai_ShouldConfessTrialTorture` | [Computer decisions in court](machines/cutscenes/cut-prozess-ai-choice.md) | source | EXACT |
 | `ai_ShouldSpareTrialTorture` | [Computer decisions in court](machines/cutscenes/cut-prozess-ai-choice.md) | source | EXACT |
-| `ai_StartAblassKaufen` | [AI method 0x26 Ablass Kaufen (pick)](machines/ai/ai-start-ablass-kaufen.md) | source | EXACT |
 | `ai_StartAlchemistryItems` | [AI method 0x48 Alchemistry Items (pick)](machines/ai/ai-start-alchemistry-items.md) | source | EXACT |
 | `ai_StartAmtsbewerbung` | [AI method 0xa Amtsbewerbung (pick)](machines/ai/ai-start-amtsbewerbung.md) | source | EXACT |
-| `ai_StartAnschwaerzen` | [Social deed cooldown bits (+0x1e8)](machines/ai/ai-social-cooldown-flags.md) | source | EXACT |
-| `ai_StartApsSparen` | [AI method 0x1a ApsSparen (pick)](machines/ai/ai-start-aps-sparen.md) | source | EXACT |
-| `ai_StartBaumeister` | [AI method 0x2f Baumeister (pick)](machines/ai/ai-start-baumeister.md) | source | EXACT |
-| `ai_StartBeleidigen` | [AI method 0x2b Beleidigen (pick)](machines/ai/ai-start-beleidigen.md) | source | EXACT |
-| `ai_StartBerufsausbildung` | [AI method 0x3a Berufsausbildung (pick)](machines/ai/ai-start-berufsausbildung.md) | source | EXACT |
-| `ai_StartBestechung` | [AI method 0x9 Bestechung (pick)](machines/ai/ai-start-bestechung.md) | source | EXACT |
-| `ai_StartBestechung` | [Social deed cooldown bits (+0x1e8)](machines/ai/ai-social-cooldown-flags.md) | source | EXACT |
 | `ai_StartBetriebBauen` | [AI method 0x13 Betrieb bauen (pick)](machines/ai/ai-start-betrieb-bauen.md) | native | EXACT |
-| `ai_StartBetriebUpgraden` | [AI method 0x15 Betrieb upgraden (Credits) (pick)](machines/ai/ai-start-betrieb-upgraden.md) | source | EXACT |
-| `ai_StartBildung` | [AI method 4 Bildung (pick)](machines/ai/ai-start-bildung.md) | source | EXACT |
-| `ai_StartBildungBeruf` | [AI method 5 Bildung (Beruf) (pick)](machines/ai/ai-start-bildung-beruf.md) | native | EXACT |
 | `ai_StartBlutrache` | [AI method 0x44 Blutrache (pick)](machines/ai/ai-start-blutrache.md) | source | EXACT |
-| `ai_StartBuergermeister` | [AI method 0x2e Buergermeister (pick)](machines/ai/ai-start-buergermeister.md) | source | EXACT |
-| `ai_StartBuergermeisterKerker` | [AI method 0x3c Buergermeister Kerker (pick)](machines/ai/ai-start-buergermeister-kerker.md) | source | EXACT |
-| `ai_StartBuergermeisterRathaus` | [AI method 0x31 Buergermeister Rathaus (pick)](machines/ai/ai-start-buergermeister-rathaus.md) | source | EXACT |
-| `ai_StartBuergermeisterUpgrade` | [AI method 0x30 Buergermeister upgrade (pick)](machines/ai/ai-start-buergermeister-upgrade.md) | source | EXACT |
-| `ai_StartBuyObjekt` | [AI method 0xb Objekt kaufen (pick)](machines/ai/ai-start-buy-objekt.md) | native | EXACT |
 | `ai_StartCannonTower` | [AI method 0x42 Cannon Tower (pick)](machines/ai/ai-start-cannon-tower.md) | source | EXACT |
-| `ai_StartChangeProfession` | [AI method 0x34 Change Profession (pick)](machines/ai/ai-start-change-profession.md) | source | EXACT |
 | `ai_StartDomizil` | [AI method 0x40 Domizil (pick)](machines/ai/ai-start-domizil.md) | native | EXACT |
-| `ai_StartDrohen` | [AI method 0x28 Drohen (pick)](machines/ai/ai-start-drohen.md) | source | EXACT |
-| `ai_StartDummyBeruf` | [AI dummy methods 2, 3 and 8 (pick)](machines/ai/ai-start-dummy-methods.md) | source | EXACT |
-| `ai_StartDummyFortpflanzung` | [AI dummy methods 2, 3 and 8 (pick)](machines/ai/ai-start-dummy-methods.md) | source | EXACT |
-| `ai_StartDummyVergnuegen` | [AI dummy methods 2, 3 and 8 (pick)](machines/ai/ai-start-dummy-methods.md) | source | EXACT |
-| `ai_StartDunkleEcke` | [AI method 0x32 Dunkle Ecke (pick)](machines/ai/ai-start-dunkle-ecke.md) | source | EXACT |
-| `ai_StartEducationObject` | [AI method 0x1e UseObject (Bildung) (pick)](machines/ai/ai-start-education-object.md) | source | EXACT |
 | `ai_StartEhrerbietung` | [AI Ehrerbietung (pick)](machines/ai/ai-start-ehrerbietung.md) | source | EXACT |
-| `ai_StartErpressen` | [AI method 0x2c Erpressen (pick)](machines/ai/ai-start-erpressen.md) | source | EXACT |
 | `ai_StartGrabpflege` | [Meister grave care trigger (Grabpflege)](machines/ai/ai-meister-grabpflege-latch.md) | native | EXACT |
 | `ai_StartGraveyardOwner` | [AI method 0x3d Graveyard Owner (pick)](machines/ai/ai-start-graveyard-owner.md) | source | EXACT |
 | `ai_StartHandleGrave` | [AI method 0x3e Handle Grave (pick)](machines/ai/ai-start-handle-grave.md) | source | EXACT |
-| `ai_StartKreditNehmen` | [AI method 0x33 Kredit Nehmen (pick)](machines/ai/ai-start-kredit-nehmen.md) | source | EXACT |
 | `ai_StartMeisterProduction` | [Meister product reset latch (bit 0x100)](machines/ai/ai-meister-building-update-hour-latch.md) | native | EXACT |
 | `ai_StartMeisterProduction` | [Meister production pass, categories 0xe, 8 and 0x20 (ai_StartMeisterProduction)](machines/ai/ai-meister-start-production.md) | native | EXACT |
-| `ai_StartObjektKaufen` | [AI method 0xc Objekt Kaufen (Markt) (pick)](machines/ai/ai-start-objekt-kaufen.md) | source | EXACT |
 | `ai_StartPamphlete` | [AI method 0x29 Pamphlete (pick)](machines/ai/ai-start-pamphlete.md) | source | EXACT |
 | `ai_StartPamphlete` | [Social deed cooldown bits (+0x1e8)](machines/ai/ai-social-cooldown-flags.md) | source | EXACT |
-| `ai_StartRaumKaufen` | [AI method 0xe Raum kaufen (pick)](machines/ai/ai-start-raum-kaufen.md) | source | EXACT |
-| `ai_StartRepairBuilding` | [AI method 0xf Repair Building (pick)](machines/ai/ai-start-repair-building.md) | source | EXACT |
 | `ai_StartSabotieren` | [AI method 0x17 Sabotieren (pick)](machines/ai/ai-start-sabotieren.md) | source | EXACT |
 | `ai_StartSculpture` | [AI method 0x43 Sculpture (pick)](machines/ai/ai-start-sculpture.md) | native | EXACT |
 | `ai_StartSecretRoom` | [AI method 0x41 Secret Room (pick)](machines/ai/ai-start-secret-room.md) | source | EXACT |
-| `ai_StartSpionage` | [AI method 0x25 Spionage (pick)](machines/ai/ai-start-spionage.md) | source | EXACT |
-| `ai_StartStammtisch` | [AI method 0x35 Stammtisch (pick)](machines/ai/ai-start-stammtisch.md) | source | EXACT |
-| `ai_StartStudium` | [AI method 0x3b Studium (pick)](machines/ai/ai-start-studium.md) | source | EXACT |
 | `ai_StartTheater` | [AI method 0x46 Theater (pick)](machines/ai/ai-start-theater.md) | source | EXACT |
 | `ai_StartUpgradeZunft` | [AI method 0x39 Upgrade Zunft (pick)](machines/ai/ai-start-upgrade-zunft.md) | source | EXACT |
-| `ai_StartUseAmt` | [AI method 0x27 UseAmt (pick)](machines/ai/ai-start-use-amt.md) | source | EXACT |
-| `ai_StartUseDynastyObject` | [AI method 0x20 UseObject (Dynastie) (pick)](machines/ai/ai-start-use-dynasty-object.md) | source | EXACT |
-| `ai_StartUseObjectAnsehen` | [AI method 0x1c UseObject (Ansehen) (pick)](machines/ai/ai-start-use-object-ansehen.md) | source | EXACT |
 | `ai_StartUseObjectAps` | [AI method 0x1d UseObject (APS)](machines/ai/ai-method-use-object-aps.md) | source | EXACT |
 | `ai_StartUseObjectGemeinheit` | [AI method 0x21 UseObject (Gemeinheit) (pick)](machines/ai/ai-start-use-object-gemeinheit.md) | native | EXACT |
-| `ai_StartUseObjectMilitary` | [AI method 0x1b UseObject (Military) (pick)](machines/ai/ai-start-use-object-military.md) | source | EXACT |
-| `ai_StartUseObjectSicherheit` | [AI method 0x22 UseObject (Sicherheit) (pick)](machines/ai/ai-start-use-object-sicherheit.md) | source | EXACT |
-| `ai_StartUseObjectUnversehrtheit` | [AI method 0x1f UseObject (Unversehrtheit)](machines/ai/ai-method-use-object-unversehrtheit.md) | source | EXACT |
-| `ai_StartUseParfuem` | [AI method 0x23 Use Parfuem](machines/ai/ai-method-use-parfuem.md) | source | EXACT |
-| `ai_StartUsePrivs` | [AI method 0x2d Use Privs](machines/ai/ai-method-use-privs.md) | source | EXACT |
 | `ai_StartVerfluchen` | [AI method 0x45 Verfluchen](machines/ai/ai-method-verfluchen.md) | source | EXACT |
-| `ai_StartWohnsitzBauen` | [AI method 0x11 Wohnsitz bauen](machines/ai/ai-method-wohnsitz-bauen.md) | native | EXACT |
-| `ai_StartWohnsitzKaufen` | [AI method 0x10 Wohnsitz kaufen](machines/ai/ai-method-wohnsitz-kaufen.md) | native | EXACT |
-| `ai_StartWohnsitzUpgraden` | [AI method 0x12 Wohnsitz upgraden (Credits)](machines/ai/ai-method-wohnsitz-upgraden.md) | source | EXACT |
-| `ai_StartZunftAufruhr` | [AI method 0x37 Zunft Aufruhr](machines/ai/ai-method-zunft-aufruhr.md) | source | EXACT |
-| `ai_StartZunftLevel3` | [AI method 0x38 Zunft Level 3](machines/ai/ai-method-zunft-level3.md) | source | EXACT |
-| `ai_StartZunftPreismanipulation` | [AI method 0x36 Zunft Preismanipulation](machines/ai/ai-method-zunft-preismanipulation.md) | native | EXACT |
 | `ai_StepEntityTurns` | [AI entity turn scheduler](machines/ai/ai-entity-turn-scheduler.md) | source | EXACT |
 | `ai_StepEntityTurns` | [Computer players overview](machines/ai/ai-overview.md) | source | EXACT |
 | `ai_UpdateAllEntityDrives` | [AI entity drive selection](machines/ai/ai-entity-drives.md) | source | EXACT |
@@ -327,6 +282,51 @@ Game functions cited as the source of a machine.
 | `am_ExecMethod` | [AI decision: choose and run one method](machines/ai/ai-decision-cycle.md) | source | EXACT |
 | `am_ExecMethod` | [Computer character feud (Fehde) life cycle](machines/ai/ai-entity-feud.md) | source | EXACT |
 | `am_ExecMethod` | [Execute the stored method and book its effects](machines/ai/ai-run-selected-method.md) | source | EXACT |
+| `am_PssblAblassKaufen` | [AI method 0x26 Ablass Kaufen (pick)](machines/ai/ai-start-ablass-kaufen.md) | source | EXACT |
+| `am_PssblAnschwaerzen` | [Social deed cooldown bits (+0x1e8)](machines/ai/ai-social-cooldown-flags.md) | source | EXACT |
+| `am_PssblApsSparen` | [AI method 0x1a ApsSparen (pick)](machines/ai/ai-start-aps-sparen.md) | source | EXACT |
+| `am_PssblBaumeister` | [AI method 0x2f Baumeister (pick)](machines/ai/ai-start-baumeister.md) | source | EXACT |
+| `am_PssblBeleidigen` | [AI method 0x2b Beleidigen (pick)](machines/ai/ai-start-beleidigen.md) | source | EXACT |
+| `am_PssblBerufsausbildung` | [AI method 0x3a Berufsausbildung (pick)](machines/ai/ai-start-berufsausbildung.md) | source | EXACT |
+| `am_PssblBestechung` | [AI method 0x9 Bestechung (pick)](machines/ai/ai-start-bestechung.md) | source | EXACT |
+| `am_PssblBestechung` | [Social deed cooldown bits (+0x1e8)](machines/ai/ai-social-cooldown-flags.md) | source | EXACT |
+| `am_PssblBildung` | [AI method 4 Bildung (pick)](machines/ai/ai-start-bildung.md) | source | EXACT |
+| `am_PssblBildungBeruf` | [AI method 5 Bildung (Beruf) (pick)](machines/ai/ai-start-bildung-beruf.md) | native | EXACT |
+| `am_PssblBuergermeister` | [AI method 0x2e Buergermeister (pick)](machines/ai/ai-start-buergermeister.md) | source | EXACT |
+| `am_PssblBuergermeisterKerker` | [AI method 0x3c Buergermeister Kerker (pick)](machines/ai/ai-start-buergermeister-kerker.md) | source | EXACT |
+| `am_PssblBuergermeisterRathaus` | [AI method 0x31 Buergermeister Rathaus (pick)](machines/ai/ai-start-buergermeister-rathaus.md) | source | EXACT |
+| `am_PssblBuergermeisterUpgrade` | [AI method 0x30 Buergermeister upgrade (pick)](machines/ai/ai-start-buergermeister-upgrade.md) | source | EXACT |
+| `am_PssblChangeProfession` | [AI method 0x34 Change Profession (pick)](machines/ai/ai-start-change-profession.md) | source | EXACT |
+| `am_PssblDrohen` | [AI method 0x28 Drohen (pick)](machines/ai/ai-start-drohen.md) | source | EXACT |
+| `am_PssblDummyBeruf` | [AI dummy methods 2, 3 and 8 (pick)](machines/ai/ai-start-dummy-methods.md) | source | EXACT |
+| `am_PssblDummyFortpflanzung` | [AI dummy methods 2, 3 and 8 (pick)](machines/ai/ai-start-dummy-methods.md) | source | EXACT |
+| `am_PssblDummyVergnuegen` | [AI dummy methods 2, 3 and 8 (pick)](machines/ai/ai-start-dummy-methods.md) | source | EXACT |
+| `am_PssblDunkleEcke` | [AI method 0x32 Dunkle Ecke (pick)](machines/ai/ai-start-dunkle-ecke.md) | source | EXACT |
+| `am_PssblErpressung` | [AI method 0x2c Erpressen (pick)](machines/ai/ai-start-erpressen.md) | source | EXACT |
+| `am_PssblGebaeudeRenovieren` | [AI method 0xf Repair Building (pick)](machines/ai/ai-start-repair-building.md) | source | EXACT |
+| `am_PssblKreditNehmen` | [AI method 0x33 Kredit Nehmen (pick)](machines/ai/ai-start-kredit-nehmen.md) | source | EXACT |
+| `am_PssblObjektKaufen` | [AI method 0xb Objekt kaufen (pick)](machines/ai/ai-start-buy-objekt.md) | native | EXACT |
+| `am_PssblObjektKaufenMarkt` | [AI method 0xc Objekt Kaufen (Markt) (pick)](machines/ai/ai-start-objekt-kaufen.md) | source | EXACT |
+| `am_PssblRaumKaufen` | [AI method 0xe Raum kaufen (pick)](machines/ai/ai-start-raum-kaufen.md) | source | EXACT |
+| `am_PssblSpionage` | [AI method 0x25 Spionage (pick)](machines/ai/ai-start-spionage.md) | source | EXACT |
+| `am_PssblStammtisch` | [AI method 0x35 Stammtisch (pick)](machines/ai/ai-start-stammtisch.md) | source | EXACT |
+| `am_PssblStudium` | [AI method 0x3b Studium (pick)](machines/ai/ai-start-studium.md) | source | EXACT |
+| `am_PssblUpgradeBetriebCredits` | [AI method 0x15 Betrieb upgraden (Credits) (pick)](machines/ai/ai-start-betrieb-upgraden.md) | source | EXACT |
+| `am_PssblUpgradeWohnsitzCredits` | [AI method 0x12 Wohnsitz upgraden (Credits)](machines/ai/ai-method-wohnsitz-upgraden.md) | source | EXACT |
+| `am_PssblUseAmt` | [AI method 0x27 UseAmt (pick)](machines/ai/ai-start-use-amt.md) | source | EXACT |
+| `am_PssblUseObjAnsehen` | [AI method 0x1c UseObject (Ansehen) (pick)](machines/ai/ai-start-use-object-ansehen.md) | source | EXACT |
+| `am_PssblUseObjBildung` | [AI method 0x1e UseObject (Bildung) (pick)](machines/ai/ai-start-education-object.md) | source | EXACT |
+| `am_PssblUseObjDynastie` | [AI method 0x20 UseObject (Dynastie) (pick)](machines/ai/ai-start-use-dynasty-object.md) | source | EXACT |
+| `am_PssblUseObjMilitary` | [AI method 0x1b UseObject (Military) (pick)](machines/ai/ai-start-use-object-military.md) | source | EXACT |
+| `am_PssblUseObjSicherheit` | [AI method 0x22 UseObject (Sicherheit) (pick)](machines/ai/ai-start-use-object-sicherheit.md) | source | EXACT |
+| `am_PssblUseObjUnversehrtheit` | [AI method 0x1f UseObject (Unversehrtheit)](machines/ai/ai-method-use-object-unversehrtheit.md) | source | EXACT |
+| `am_PssblUseParfuem` | [AI method 0x23 Use Parfuem](machines/ai/ai-method-use-parfuem.md) | source | EXACT |
+| `am_PssblUsePrivs` | [AI method 0x2d Use Privs](machines/ai/ai-method-use-privs.md) | source | EXACT |
+| `am_PssblWohnsitzBauen` | [AI method 0x11 Wohnsitz bauen](machines/ai/ai-method-wohnsitz-bauen.md) | native | EXACT |
+| `am_PssblWohnsitzKaufen` | [AI method 0x10 Wohnsitz kaufen](machines/ai/ai-method-wohnsitz-kaufen.md) | native | EXACT |
+| `am_PssblZunftAufruhr` | [AI method 0x37 Zunft Aufruhr](machines/ai/ai-method-zunft-aufruhr.md) | source | EXACT |
+| `am_PssblZunftLevel3` | [AI method 0x38 Zunft Level 3](machines/ai/ai-method-zunft-level3.md) | source | EXACT |
+| `am_PssblZunftPreismanipulation` | [AI method 0x36 Zunft Preismanipulation](machines/ai/ai-method-zunft-preismanipulation.md) | native | EXACT |
 | `amt_ApplyOfficeAssignment` | [Applicant counter of an office seat](machines/offices/amt-office-applicant-count.md) | source | EXACT |
 | `amt_ApplyOfficeAssignment` | [Apply office assignment](machines/offices/amt-office-assignment-apply.md) | source | EXACT |
 | `amt_ApplyOfficeAssignment` | [Apply office assignment](machines/offices/amt-office-assignment-apply.md) | source | EXACT |

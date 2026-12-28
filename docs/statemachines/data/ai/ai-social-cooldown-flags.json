@@ -33,13 +33,13 @@
       "basis": "source"
     },
     {
-      "function": "ai_StartAnschwaerzen",
+      "function": "am_PssblAnschwaerzen",
       "module": "GOLDTL",
       "va": "0x0049cd00",
       "basis": "source"
     },
     {
-      "function": "ai_StartBestechung",
+      "function": "am_PssblBestechung",
       "module": "GOLDTL",
       "va": "0x00496810",
       "basis": "source"
@@ -78,7 +78,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "Entity +0x170 (current building pointer) is 0, so the character is in no building, and kind byte +2 is not 3. ai_StartBestechung then goes straight to ai_SelectBestMethod(9) and never tests the bribe bit."
+      "doc": "Entity +0x170 (current building pointer) is 0, so the character is in no building, and kind byte +2 is not 3. am_PssblBestechung then goes straight to ai_SelectBestMethod(9) and never tests the bribe bit."
     },
     {
       "name": "allowed",
@@ -111,12 +111,12 @@
     },
     {
       "id": "plan-denounce",
-      "label": "ai_StartAnschwaerzen()",
+      "label": "am_PssblAnschwaerzen()",
       "doc": "The selector asks whether a denunciation can be planned."
     },
     {
       "id": "plan-bribe",
-      "label": "ai_StartBestechung()",
+      "label": "am_PssblBestechung()",
       "doc": "The selector asks whether a bribe can be planned."
     }
   ],
@@ -197,7 +197,7 @@
         "gm_RandomMod"
       ],
       "doc": "A denouncer tries again only when the roll is 0 (1 in 8).",
-      "src": "ai_StartAnschwaerzen:8"
+      "src": "am_PssblAnschwaerzen:8"
     },
     {
       "from": "*",
@@ -210,7 +210,7 @@
         "gm_RandomMod"
       ],
       "doc": "A briber inside a building tries again only when the roll is 0 (1 in 8). A character in no building (and not of kind 3) skips this test and goes to ai_SelectBestMethod(9).",
-      "src": "ai_StartBestechung:31"
+      "src": "am_PssblBestechung:31"
     }
   ],
   "notes": [

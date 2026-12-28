@@ -8,7 +8,7 @@
   "summary": "Computer player method 0x38: use a high guild office (Zunft level 3). The pick callback routes on the office code at entity+0x169 to one of three target pickers. The run callback forwards to amt_HandleOfficeAction.",
   "sources": [
     {
-      "function": "ai_StartZunftLevel3",
+      "function": "am_PssblZunftLevel3",
       "module": "GOLDTL",
       "va": "0x004a02d0",
       "status": "RELOC",
@@ -94,7 +94,7 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Return value of ai_StartZunftLevel3. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
+      "doc": "Return value of am_PssblZunftLevel3. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
     },
     {
       "name": "run_ret",
@@ -107,7 +107,7 @@
   "events": [
     {
       "id": "start",
-      "label": "ai_StartZunftLevel3()",
+      "label": "am_PssblZunftLevel3()",
       "doc": "ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method."
     },
     {
@@ -184,7 +184,7 @@
         "ret = 0",
         "run_ret = 0"
       ],
-      "src": "ai_StartZunftLevel3:1",
+      "src": "am_PssblZunftLevel3:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -195,7 +195,7 @@
         "ret = 0",
         "run_ret = 0"
       ],
-      "src": "ai_StartZunftLevel3:1",
+      "src": "am_PssblZunftLevel3:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -206,7 +206,7 @@
         "ret = 0",
         "run_ret = 0"
       ],
-      "src": "ai_StartZunftLevel3:1",
+      "src": "am_PssblZunftLevel3:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -217,7 +217,7 @@
         "ret = 0",
         "run_ret = 0"
       ],
-      "src": "ai_StartZunftLevel3:1",
+      "src": "am_PssblZunftLevel3:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -228,7 +228,7 @@
         "ret = 0",
         "run_ret = 0"
       ],
-      "src": "ai_StartZunftLevel3:1",
+      "src": "am_PssblZunftLevel3:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -243,13 +243,13 @@
       "to": "rejected",
       "guard": "busy != 0 || a1 != 0",
       "returns": "0",
-      "src": "ai_StartZunftLevel3:7",
+      "src": "am_PssblZunftLevel3:7",
       "doc": "Only the top-level decision loop may start this method. A nested request from another method is refused."
     },
     {
       "from": "c-top",
       "to": "c-elig",
-      "src": "ai_StartZunftLevel3:7",
+      "src": "am_PssblZunftLevel3:7",
       "doc": "The call is top-level, so eligibility is checked."
     },
     {
@@ -260,7 +260,7 @@
         "amt_PossblUseEhrenamtLevel3"
       ],
       "returns": "0",
-      "src": "ai_StartZunftLevel3:13",
+      "src": "am_PssblZunftLevel3:13",
       "doc": "The actor holds no high guild office."
     },
     {
@@ -269,7 +269,7 @@
       "calls": [
         "amt_PossblUseEhrenamtLevel3"
       ],
-      "src": "ai_StartZunftLevel3:16",
+      "src": "am_PssblZunftLevel3:16",
       "doc": "The actor is eligible. Its office decides the action."
     },
     {
@@ -280,7 +280,7 @@
         "am_CalcZunftLevel3ForParfuemer"
       ],
       "returns": "0",
-      "src": "ai_StartZunftLevel3:20",
+      "src": "am_PssblZunftLevel3:20",
       "doc": "Office 0x1e has no rival to act against."
     },
     {
@@ -296,7 +296,7 @@
         "am_CalcZunftLevel3ForParfuemer"
       ],
       "returns": "0x38",
-      "src": "ai_StartZunftLevel3:22",
+      "src": "am_PssblZunftLevel3:22",
       "doc": "Office 0x1e found a rival: the action targets that entity with mode 1."
     },
     {
@@ -306,7 +306,7 @@
       "calls": [
         "am_CalcZunftLevel3ForSteinmetz"
       ],
-      "src": "ai_StartZunftLevel3:28",
+      "src": "am_PssblZunftLevel3:28",
       "doc": "Office 0x20 uses its own privilege picker."
     },
     {
@@ -316,14 +316,14 @@
       "calls": [
         "am_CalcZunftLevel3ForSchmiedTischler"
       ],
-      "src": "ai_StartZunftLevel3:31",
+      "src": "am_PssblZunftLevel3:31",
       "doc": "Offices 0x1f and 0x21 share the group privilege picker."
     },
     {
       "from": "c-office",
       "to": "rejected",
       "returns": "0",
-      "src": "ai_StartZunftLevel3:34",
+      "src": "am_PssblZunftLevel3:34",
       "doc": "The office code has no high guild action."
     },
     {
@@ -331,7 +331,7 @@
       "to": "rejected",
       "guard": "picker_ret == 0",
       "returns": "0",
-      "src": "ai_StartZunftLevel3:37",
+      "src": "am_PssblZunftLevel3:37",
       "doc": "The picker found nobody to act on."
     },
     {
@@ -343,7 +343,7 @@
         "ret = 0x38"
       ],
       "returns": "0x38",
-      "src": "ai_StartZunftLevel3:39",
+      "src": "am_PssblZunftLevel3:39",
       "doc": "The picker found a target: the action is stored with mode 4."
     },
     {

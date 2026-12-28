@@ -408,7 +408,7 @@
   "size": 1270,
   "verdict": "twin",
   "twin": "GOLDTL 0x00495a80",
-  "function": "ai_StartBildung",
+  "function": "am_PssblBildung",
   "reason": "Same calls and constants."
  },
  {
@@ -426,7 +426,7 @@
   "size": 869,
   "verdict": "twin",
   "twin": "GOLDTL 0x00497030",
-  "function": "ai_StartBuyObjekt",
+  "function": "am_PssblObjektKaufen",
   "reason": "Same calls and constants."
  },
  {
@@ -435,7 +435,7 @@
   "size": 1446,
   "verdict": "twin",
   "twin": "GOLDTL 0x00497ec0",
-  "function": "ai_StartWohnsitzBauen",
+  "function": "am_PssblWohnsitzBauen",
   "reason": "Same calls and constants."
  },
  {
@@ -453,7 +453,7 @@
   "size": 782,
   "verdict": "twin",
   "twin": "GOLDTL 0x00499640",
-  "function": "ai_StartBeatUp",
+  "function": "am_PssblVerpruegeln",
   "reason": "Same calls and constants."
  },
  {
@@ -498,7 +498,7 @@
   "size": 820,
   "verdict": "twin",
   "twin": "GOLDTL 0x0049d300",
-  "function": "ai_StartBuergermeister",
+  "function": "am_PssblBuergermeister",
   "reason": "Same calls and constants."
  },
  {
@@ -507,7 +507,7 @@
   "size": 831,
   "verdict": "twin",
   "twin": "GOLDTL 0x0049d930",
-  "function": "ai_StartBuergermeisterRathaus",
+  "function": "am_PssblBuergermeisterRathaus",
   "reason": "Same calls and constants."
  },
  {
@@ -516,7 +516,7 @@
   "size": 813,
   "verdict": "twin",
   "twin": "GOLDTL 0x0049dd90",
-  "function": "ai_StartBuergermeisterKerker",
+  "function": "am_PssblBuergermeisterKerker",
   "reason": "Same calls and constants."
  },
  {
@@ -525,7 +525,7 @@
   "size": 746,
   "verdict": "twin",
   "twin": "GOLDTL 0x0049e1e0",
-  "function": "ai_StartBaumeister",
+  "function": "am_PssblBaumeister",
   "reason": "Same calls and constants."
  },
  {
@@ -534,7 +534,7 @@
   "size": 1191,
   "verdict": "twin",
   "twin": "GOLDTL 0x0049e900",
-  "function": "ai_StartKreditNehmen",
+  "function": "am_PssblKreditNehmen",
   "reason": "Same calls and constants."
  },
  {
@@ -543,7 +543,7 @@
   "size": 944,
   "verdict": "twin",
   "twin": "GOLDTL 0x0049f6d0",
-  "function": "ai_StartZunftPreismanipulation",
+  "function": "am_PssblZunftPreismanipulation",
   "reason": "Same calls and constants."
  },
  {
@@ -2869,7 +2869,7 @@
   "size": 1446,
   "verdict": "twin",
   "twin": "GOLD 0x004984c0",
-  "function": "ai_StartWohnsitzBauen",
+  "function": "am_PssblWohnsitzBauen",
   "reason": "Same size and same code; only absolute addresses and external call targets differ."
  },
  {
@@ -2887,7 +2887,7 @@
   "size": 782,
   "verdict": "twin",
   "twin": "GOLD 0x00499c00",
-  "function": "ai_StartBeatUp",
+  "function": "am_PssblVerpruegeln",
   "reason": "Same size and same code; only absolute addresses and external call targets differ."
  },
  {
@@ -2905,7 +2905,7 @@
   "size": 813,
   "verdict": "twin",
   "twin": "GOLD 0x0049e350",
-  "function": "ai_StartBuergermeisterKerker",
+  "function": "am_PssblBuergermeisterKerker",
   "reason": "Same size and same code; only absolute addresses and external call targets differ."
  },
  {
@@ -2914,7 +2914,7 @@
   "size": 746,
   "verdict": "twin",
   "twin": "GOLD 0x0049e7a0",
-  "function": "ai_StartBaumeister",
+  "function": "am_PssblBaumeister",
   "reason": "Same size and same code; only absolute addresses and external call targets differ."
  },
  {

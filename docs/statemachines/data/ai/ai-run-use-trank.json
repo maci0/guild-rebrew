@@ -73,7 +73,7 @@
     {
       "id": "selected",
       "label": "Method 0x24 stored",
-      "doc": "The pick callback of method 0x24 is cm_StartUseTrank, outside this slice part."
+      "doc": "The pick callback of method 0x24 is am_PssblUseTrank, outside this slice part."
     },
     {
       "id": "r-item",

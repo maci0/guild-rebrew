@@ -101,7 +101,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `start` | ai_StartZunftPreismanipulation() | ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method. |
+| `start` | am_PssblZunftPreismanipulation() | ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method. |
 | `run` | ai_RunZunftPreismanipulation() | am_ExecMethod calls the run callback with the entity and the two stored 0x18 byte argument records (entity+0x134, entity+0x14c). |
 
 ## Variables
@@ -120,19 +120,19 @@ stateDiagram-v2
 | `rec_type` | input | int | 21 |  | Run: first byte of the stored record. |
 | `tie` | internal | int | 0 |  | Working direction value. |
 | `direction` | output | int | 0 |  | Value written to order+0x10: -1 or 1. Which sign raises prices is not established. |
-| `ret` | output | int | 0 |  | Return value of ai_StartZunftPreismanipulation. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |
+| `ret` | output | int | 0 |  | Return value of am_PssblZunftPreismanipulation. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |
 | `run_ret` | output | int | 0 |  | Return value of ai_RunZunftPreismanipulation. Nonzero makes am_ExecMethod apply the desire effects. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_StartZunftPreismanipulation` | native disassembly | EXACT | GOLDTL `0x0049f6d0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `am_PssblZunftPreismanipulation` | native disassembly | EXACT | GOLDTL `0x0049f6d0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 | `ai_RunZunftPreismanipulation` | C source | EXACT | GOLDTL `0x0049fa80` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 
 ## Notes
 
-- ai_StartZunftPreismanipulation was SIZE_MISMATCH at the time in GOLDTL and GOLDDETL. The transitions were read from the GOLDTL decompile at 0x0049f6d0, which agrees with ai_StartZunftPreismanipulation:26-191.
-- When a later trade scores below the current lowest one, the code stores index 1 in k, not the loop index (native 0x0049f6d0, ai_StartZunftPreismanipulation:205). The machine treats k as given.
+- am_PssblZunftPreismanipulation was SIZE_MISMATCH at the time in GOLDTL and GOLDDETL. The transitions were read from the GOLDTL decompile at 0x0049f6d0, which agrees with am_PssblZunftPreismanipulation:26-191.
+- When a later trade scores below the current lowest one, the code stores index 1 in k, not the loop index (native 0x0049f6d0, am_PssblZunftPreismanipulation:205). The machine treats k as given.
 - Score per trade: (total + 1 - own) / total * (16 - own) / 15 * average price ratio, with total and own capped at 15.
-- ai_RunZunftPreismanipulation is in ai_StartZunftAufruhr and has status RELOC.
+- ai_RunZunftPreismanipulation is in am_PssblZunftAufruhr and has status RELOC.

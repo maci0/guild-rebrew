@@ -41,12 +41,12 @@
     "reason": "Body is a single return of the constant 0; it reads and writes no state."
   },
   {
-    "functions": ["am_StartDummyRechtschaffenheit"],
+    "functions": ["am_PssblDummyRechtschaffenheit"],
     "verdict": "lookup",
     "reason": "Maps its arguments to a result code (6 when the first and third argument are 0, else 0) and stores nothing."
   },
   {
-    "functions": ["am_StartDummySicherheit"],
+    "functions": ["am_PssblDummySicherheit"],
     "verdict": "lookup",
     "reason": "Maps its arguments to a result code (7 when actor kind and busy are 0, else 0) and stores nothing."
   },

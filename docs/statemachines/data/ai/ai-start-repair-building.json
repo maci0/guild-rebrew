@@ -8,7 +8,7 @@
   "summary": "Pick callback of computer player method 0xf: repair a building. With an empty request it picks the own building in worst condition below a random limit and budgets 95% of the treasury. With a preset building request (type 4) it only prices the repair against the caller's budget.",
   "sources": [
     {
-      "function": "ai_StartRepairBuilding",
+      "function": "am_PssblGebaeudeRenovieren",
       "module": "GOLDTL",
       "va": "0x004976e0",
       "status": "RELOC",
@@ -92,13 +92,13 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Return value of ai_StartRepairBuilding. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
+      "doc": "Return value of am_PssblGebaeudeRenovieren. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
     }
   ],
   "events": [
     {
       "id": "start",
-      "label": "ai_StartRepairBuilding()",
+      "label": "am_PssblGebaeudeRenovieren()",
       "doc": "ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method."
     }
   ],
@@ -147,7 +147,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartRepairBuilding:1",
+      "src": "am_PssblGebaeudeRenovieren:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -157,7 +157,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartRepairBuilding:1",
+      "src": "am_PssblGebaeudeRenovieren:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -167,7 +167,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartRepairBuilding:1",
+      "src": "am_PssblGebaeudeRenovieren:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -177,21 +177,21 @@
       "calls": [
         "gm_RandomMod"
       ],
-      "src": "ai_StartRepairBuilding:12",
+      "src": "am_PssblGebaeudeRenovieren:12",
       "doc": "No building is named, so the actor inspects its own."
     },
     {
       "from": "c-type",
       "to": "c-preset",
       "guard": "req_type == 4",
-      "src": "ai_StartRepairBuilding:46",
+      "src": "am_PssblGebaeudeRenovieren:46",
       "doc": "The caller named the building to repair."
     },
     {
       "from": "c-type",
       "to": "rejected",
       "returns": "0",
-      "src": "ai_StartRepairBuilding:61",
+      "src": "am_PssblGebaeudeRenovieren:61",
       "doc": "The request is of a type this method does not serve."
     },
     {
@@ -199,7 +199,7 @@
       "to": "rejected",
       "guard": "worst >= rnd36 + 0x23",
       "returns": "0",
-      "src": "ai_StartRepairBuilding:61",
+      "src": "am_PssblGebaeudeRenovieren:61",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -211,7 +211,7 @@
         "amt_CalcBuildingRepairCost"
       ],
       "returns": "0",
-      "src": "ai_StartRepairBuilding:61",
+      "src": "am_PssblGebaeudeRenovieren:61",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -223,14 +223,14 @@
       ],
       "returns": "0xf",
       "doc": "The character will have its most damaged building repaired. request = {type 4, building id, 1, percent, f cost}, treasury request = {type 7, entity id, budget, d 1}.",
-      "src": "ai_StartRepairBuilding:32"
+      "src": "am_PssblGebaeudeRenovieren:32"
     },
     {
       "from": "c-preset",
       "to": "rejected",
       "guard": "!preset_found",
       "returns": "0",
-      "src": "ai_StartRepairBuilding:61",
+      "src": "am_PssblGebaeudeRenovieren:61",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -238,7 +238,7 @@
       "to": "rejected",
       "guard": "preset_flags5",
       "returns": "0",
-      "src": "ai_StartRepairBuilding:50",
+      "src": "am_PssblGebaeudeRenovieren:50",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -249,7 +249,7 @@
         "amt_CalcBuildingRepairCost"
       ],
       "returns": "0",
-      "src": "ai_StartRepairBuilding:57",
+      "src": "am_PssblGebaeudeRenovieren:57",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -260,10 +260,10 @@
       ],
       "returns": "0xf",
       "doc": "Only request+0x14 (cost) is written.",
-      "src": "ai_StartRepairBuilding:54"
+      "src": "am_PssblGebaeudeRenovieren:54"
     }
   ],
   "notes": [
-    "The first and third arguments are unused, so the callback also answers the nested calls (parent id 0xf, request code 0) from ai_StartBaumeister, ai_StartBuergermeister, ai_StartBuergermeisterKerker, ai_StartBuergermeisterRathaus and ai_StartUpgradeZunft, which preset the building and repair percent and pass a budget in treasury_request+8 (ai_StartUpgradeZunft: the value of guild fund object 0x142)."
+    "The first and third arguments are unused, so the callback also answers the nested calls (parent id 0xf, request code 0) from am_PssblBaumeister, am_PssblBuergermeister, am_PssblBuergermeisterKerker, am_PssblBuergermeisterRathaus and ai_StartUpgradeZunft, which preset the building and repair percent and pass a budget in treasury_request+8 (ai_StartUpgradeZunft: the value of guild fund object 0x142)."
   ]
 }
