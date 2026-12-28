@@ -43138,3 +43138,10 @@ Decision owner: user. Since 1.63.0: merged `wip/units` (130 of 154 client units 
 - 2026-12-28. Reversed the four-name floor storage trial through a fresh guarded inverse and restored the eight prior metadata stamps. All six rebuilt raw links again match `35a54e2b85` byte for byte. Both restored floor objects differ only in the COFF timestamp. Source, types, assembly evidence and stored verdicts match the baseline. All 343 tests and atlas refs, check and build pass. Lint diagnostics are unchanged and metadata replicas reconcile. Decision owner is the user.
 
 - 2026-12-28. Restored 39 Base v1.01 history callback names and seven mouse I/O names across 184 Gold bindings. Native table IDs and callback pointers establish the history names. Overlay surface lifecycles, input callers and the 64-slot mouse watch establish the I/O names. Preserved the three unresolved history callbacks, edition branches, diagnostics and all 46 existing inline assembly blocks. The guarded renames carried 26 original-assembly records. Decision owner is the user. All six raw links match the `82fe92d90a` baselines byte for byte, all 270 available unit measurements and stored verdicts are unchanged, and 343 tests pass. German Gold retains the inherited lobby anchor conflict. The atlas builds 1,430 machines with all 5,717 functions ruled and zero open references. Six existing type bindings passed compiler checks with unchanged layouts. All-target lint matches the baseline, and SQLite and TOML reconcile without divergence.
+
+## 2026-12-28 — Atlas home
+
+- Integrated the existing banner into the cover and added a random simulator link for machines with multiple states and transitions.
+- Reason: Give visitors a direct way to try the simulator.
+- Decision owner: Maintainer delegated the UI direction.
+- Verification: Atlas refs, check, build, typecheck and browser bundling passed. The graph test exceeded its 30-second limit; 52 other tests passed.

@@ -224,14 +224,21 @@ async function viewHome(): Promise<void> {
   const total = (f: (e: Entry) => number): number => index.reduce((a, e) => a + f(e), 0);
   const stat = (n: string, label: string): HTMLElement => h("div", { class: "stat" }, h("b", {}, n), h("span", {}, label));
   const top = index.filter((e) => e.level === 0).sort((a, b) => a.title.localeCompare(b.title));
+  const playable = index.filter((e) => e.states > 1 && e.transitions > 1 && e.level > 0);
+  const surprise = playable[Math.floor(Math.random() * playable.length)];
   page(
-    h("img", { class: "banner", src: "banner.jpg", alt: "Guild Rebrew", width: 1600, height: 533 }),
     h(
       "section",
-      { class: "hero" },
+      { class: "hero atlas-cover" },
       h("h1", {}, "State Machine Atlas"),
-      h("p", {}, "Every state machine, dispatcher and sequenced flow recovered from Europa 1400: The Guild Gold, from the process lifecycle down to single flags. Each one is a diagram you can run."),
-      h("div", { class: "controls" }, h("a", { class: "btn primary", href: "#/graph" }, "Explore knowledge graph"), h("a", { class: "btn", href: "#/curiosities" }, "Browse curiosities")),
+      h("p", {}, "Explore and run the recovered game logic of Europa 1400: The Guild Gold."),
+      h(
+        "div",
+        { class: "controls" },
+        surprise ? h("a", { class: "btn primary", href: `#/m/${surprise.id}` }, "Surprise me") : null,
+        h("a", { class: "btn", href: "#/graph" }, "Explore knowledge graph"),
+        h("a", { class: "btn", href: "#/curiosities" }, "Browse curiosities"),
+      ),
     ),
     h(
       "div",

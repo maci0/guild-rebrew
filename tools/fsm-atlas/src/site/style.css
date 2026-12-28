@@ -297,7 +297,19 @@ main { min-width: 0; outline: none; }
   .search kbd, .hint { display: none; }
 }
 
-.banner { width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line-hi); display: block; box-shadow: 0 30px 80px rgb(0 0 0 / 0.5); }
+.atlas-cover {
+  align-content: end;
+  min-height: clamp(280px, 32vw, 410px);
+  padding: clamp(24px, 4vw, 52px);
+  border: 1px solid var(--line-hi);
+  border-radius: 14px;
+  background:
+    linear-gradient(90deg, rgb(7 12 36 / 0.96), rgb(7 12 36 / 0.8) 49%, rgb(7 12 36 / 0.18)),
+    linear-gradient(0deg, var(--bg), transparent 85%),
+    var(--bg-2) url("banner.jpg") center / cover no-repeat;
+  box-shadow: 0 16px 48px rgb(0 0 0 / 0.26);
+}
+.atlas-cover h1 { max-width: 12ch; }
 .canvas .fa-edge .fa-gd { fill: #8fd6a4; }
 .log p { margin: 4px 0 2px; color: var(--ink-2); }
 @media (prefers-reduced-motion: no-preference) {
