@@ -72,8 +72,8 @@ stateDiagram-v2
 | 10 | Find a free goal cell | next |  | Search the detour | When the start cell has type 0xd a free start cell is searched too (0x00408df9). |  | `ch_FindUnblocked` | `0x00408d31` |
 | 11 | Search the detour | next | `!path_found` | Not running | The path finder found no way around the blockers, so the replan fails and the grid is restored. | `ret = -1` | `pf_FindPath` `ch_RestoreSupermap` | `0x00408e56` |
 | 12 | Search the detour | next |  | Splice detour and old tail | A detour was found and replaces the old waypoint buffer. |  | `pf_FindPath` `m_free_debug` `m_alloc` `ch_GetWaypoints` | `0x00408e47` |
-| 13 | Splice detour and old tail | next | `start_is_goal` | Not running | The character already stands on the new path's last waypoint, so there is no detour to walk. The new buffer is installed anyway and a cooldown delays the next attempt. | `ret = -2`<br>`cooldown = 4` | `d3_GridPointToWorld` `ch_RestoreSupermap` | `0x00408fd1` |
-| 14 | Splice detour and old tail | next |  | Not running | The entry gets the new buffer, index 0, count = detour plus kept tail, and the last waypoint as world target. | `ret = new_count`<br>`cooldown = 4` | `d3_GridPointToWorld` `ch_RestoreSupermap` | `0x00408fd1` |
+| 13 | Splice detour and old tail | next | `start_is_goal` | Not running | The character already stands on the new path's last waypoint, so there is no detour to walk. The new buffer is installed anyway and a cooldown delays the next attempt. | `ret = -2`<br>`cooldown = 4` | `d3sm_SuperMap23D` `ch_RestoreSupermap` | `0x00408fd1` |
+| 14 | Splice detour and old tail | next |  | Not running | The entry gets the new buffer, index 0, count = detour plus kept tail, and the last waypoint as world target. | `ret = new_count`<br>`cooldown = 4` | `d3sm_SuperMap23D` `ch_RestoreSupermap` | `0x00408fd1` |
 
 ## Events
 

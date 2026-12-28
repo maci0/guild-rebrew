@@ -1126,7 +1126,7 @@ void d3_RegisterObject(char* object);
 #endif
 char* d3_CloneObject(char* object);
 int d3_GetSceneVersionSlotCount(unsigned version);
-void d3sm_Rebuild(char* resource, int mode);
+void d3sm_Update(char* resource, int mode);
 void d3sm_Destroy(char* object);
 int strcmpi(const char* a, const char* b);
 
@@ -1327,10 +1327,10 @@ char d3_LoadScene(const char* filename, void* stream, SCENE_PROGRESS progress)
 	}
 	if (d3_CurrentFloor == 0) {
 		if (d3_InteriorSupermap != 0) {
-			d3sm_Rebuild((char*) d3_InteriorSupermap, 0);
+			d3sm_Update((char*) d3_InteriorSupermap, 0);
 		}
 		else {
-			d3_InteriorSupermap = (int*) d3sm_CreateMap(0, -d3_ShadowSupermapDepth, 1);
+			d3_InteriorSupermap = (int*) d3sm_Create(0, -d3_ShadowSupermapDepth, 1);
 		}
 	}
 	else if (d3_InteriorSupermap != 0) {

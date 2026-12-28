@@ -83893,11 +83893,11 @@ updated_by = "test"
 ["GOLD.0x00455620"]
 size = 123
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:23:20+00:00"
 file = "src/Develop/Units/d3/d3_particle.c"
-name = "d3_ResetRenderGeometryScratch"
-symbol = "_d3_ResetRenderGeometryScratch"
+name = "d3ps_Init"
+symbol = "_d3ps_Init"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ResetRenderGeometryScratch.c"
@@ -83999,12 +83999,12 @@ updated_by = "test"
 ["GOLD.0x004556a0"]
 size = 34
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:23:20+00:00"
 file = "src/Develop/Units/d3/d3_particle.c"
-symbol = "_d3_DestroyAllEffects"
+symbol = "_d3ps_Done"
 kind = "FUNCTION"
-name = "d3_DestroyAllEffects"
+name = "d3ps_Done"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_DestroyAllEffects.c"
 
@@ -84051,11 +84051,11 @@ updated_by = "test"
 ["GOLD.0x004556d0"]
 size = 119
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:23:20+00:00"
 file = "src/Develop/Units/d3/d3_particle.c"
-name = "d3_UnlinkFromRenderList"
-symbol = "_d3_UnlinkFromRenderList"
+name = "d3ps_RemoveFromList"
+symbol = "_d3ps_RemoveFromList"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_UnlinkFromRenderList.c"
@@ -84150,11 +84150,11 @@ kind = "FUNCTION"
 ["GOLD.0x00455750"]
 size = 200
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:23:20+00:00"
 file = "src/Develop/Units/d3/d3_particle.c"
-name = "d3_FreeMeshObject"
-symbol = "_d3_FreeMeshObject"
+name = "d3ps_Delete"
+symbol = "_d3ps_Delete"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_FreeMeshObject.c"
@@ -84256,11 +84256,11 @@ updated_by = "test"
 ["GOLD.0x00455820"]
 size = 488
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:23:20+00:00"
 file = "src/Develop/Units/d3/d3_particle.c"
-name = "d3_CreateParticleSystem"
-symbol = "_d3_CreateParticleSystem"
+name = "d3ps_Create"
+symbol = "_d3ps_Create"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_CreateParticleSystem.c"
@@ -84356,12 +84356,12 @@ kind = "FUNCTION"
 ["GOLD.0x00455a10"]
 size = 23
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:23:20+00:00"
 file = "src/Develop/Units/d3/d3_particle.c"
-symbol = "_d3_SetEffectPosition"
+symbol = "_d3ps_SetPosition"
 kind = "FUNCTION"
-name = "d3_SetEffectPosition"
+name = "d3ps_SetPosition"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_scene_helpers.c"
 
@@ -84489,11 +84489,11 @@ kind = "FUNCTION"
 ["GOLD.0x00455a80"]
 size = 2239
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:23:20+00:00"
 file = "src/Develop/Units/d3/d3_particle.c"
-name = "d3_UpdateAndRenderEffect"
-symbol = "_d3_UpdateAndRenderEffect"
+name = "d3ps_Add2DrawingQueue"
+symbol = "_d3ps_Add2DrawingQueue"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_UpdateAndRenderEffect.c"
@@ -84600,12 +84600,12 @@ updated_by = "test"
 ["GOLD.0x00456340"]
 size = 2054
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:23:20+00:00"
 file = "src/Develop/Units/d3/d3_particle.c"
-name = "d3_UpdateDirectedEmitter"
+name = "d3ps_UpdEmitterSphere"
 kind = "FUNCTION"
-symbol = "_d3_UpdateDirectedEmitter"
+symbol = "_d3ps_UpdEmitterSphere"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_particle_emitters.c"
 
@@ -84640,11 +84640,11 @@ updated_by = "test"
 ["GOLD.0x00456b50"]
 size = 2302
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:23:20+00:00"
 file = "src/Develop/Units/d3/d3_particle.c"
-name = "d3_UpdateDriftEmitter"
-symbol = "_d3_UpdateDriftEmitter"
+name = "d3ps_UpdEmitterCylinder"
+symbol = "_d3ps_UpdEmitterCylinder"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_particle_emitters.c"
@@ -84746,12 +84746,12 @@ updated_by = "test"
 ["GOLD.0x00457450"]
 size = 1739
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:23:20+00:00"
 file = "src/Develop/Units/d3/d3_particle.c"
-name = "d3_StepParticleEmitter"
+name = "d3ps_UpdEmitterBox"
 kind = "FUNCTION"
-symbol = "_d3_StepParticleEmitter"
+symbol = "_d3ps_UpdEmitterBox"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_StepParticleEmitter.c"
 
@@ -84786,11 +84786,11 @@ updated_by = "test"
 ["GOLD.0x00457b20"]
 size = 248
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:23:00+00:00"
 file = "src/Develop/Units/d3/d3_particle.c"
-name = "d3_CreateParticleEmitter"
-symbol = "_d3_CreateParticleEmitter"
+name = "d3ps_CreateEmitter"
+symbol = "_d3ps_CreateEmitter"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_CreateParticleEmitter.c"
@@ -90790,12 +90790,12 @@ updated_by = "test"
 ["GOLD.0x0045db30"]
 size = 177
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:23:20+00:00"
 file = "src/Develop/Units/d3/d3_supermap.c"
-symbol = "_d3_GetTerrainSurfaceType"
+symbol = "_FloorEntry2Type"
 kind = "FUNCTION"
-name = "d3_GetTerrainSurfaceType"
+name = "FloorEntry2Type"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_GetTerrainSurfaceType.c"
 
@@ -90824,11 +90824,11 @@ measured_at = "2026-12-27T14:12:23+00:00"
 ["GOLD.0x0045dbf0"]
 size = 1394
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:11:23+00:00"
 file = "src/Develop/Units/d3/d3_supermap.c"
-name = "d3_ResampleTerrainSupermap"
-symbol = "_d3_ResampleTerrainSupermap"
+name = "DrawFloor2SuperMap"
+symbol = "_DrawFloor2SuperMap"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_GetTerrainSurfaceType.c"
@@ -90985,11 +90985,11 @@ measured_at = "2026-10-22T08:35:53+00:00"
 ["GOLD.0x0045e170"]
 size = 137
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:23:20+00:00"
 file = "src/Develop/Units/d3/d3_supermap.c"
-name = "d3_ExpandObjectBounds"
-symbol = "_d3_ExpandObjectBounds"
+name = "SuperMapFindExtentsHelper"
+symbol = "_SuperMapFindExtentsHelper"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_GetTerrainSurfaceType.c"
@@ -91097,11 +91097,11 @@ updated_by = "test"
 ["GOLD.0x0045e200"]
 size = 844
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:23:20+00:00"
 file = "src/Develop/Units/d3/d3_supermap.c"
-name = "d3_ProjectObjectToSupermap"
-symbol = "_d3_ProjectObjectToSupermap"
+name = "SuperMapDrawPolysHelper"
+symbol = "_SuperMapDrawPolysHelper"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_GetTerrainSurfaceType.c"
@@ -91209,12 +91209,12 @@ updated_by = "test"
 ["GOLD.0x0045e550"]
 size = 182
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:23:20+00:00"
 file = "src/Develop/Units/d3/d3_supermap.c"
-symbol = "_d3_RelabelMatchingCells"
+symbol = "_d3sm_CrossSubstitute"
 kind = "FUNCTION"
-name = "d3_RelabelMatchingCells"
+name = "d3sm_CrossSubstitute"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_RelabelMatchingCells.c"
 
@@ -91243,11 +91243,11 @@ measured_at = "2026-12-27T14:12:23+00:00"
 ["GOLD.0x0045e610"]
 size = 2184
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:22:50+00:00"
 file = "src/Develop/Units/d3/d3_supermap.c"
-name = "d3sm_Rebuild"
-symbol = "_d3sm_Rebuild"
+name = "d3sm_Update"
+symbol = "_d3sm_Update"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3sm_Rebuild.c"
@@ -91355,11 +91355,11 @@ updated_by = "test"
 ["GOLD.0x0045eea0"]
 size = 174
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:23:20+00:00"
 file = "src/Develop/Units/d3/d3_supermap.c"
-name = "d3sm_CreateMap"
-symbol = "_d3sm_CreateMap"
+name = "d3sm_Create"
+symbol = "_d3sm_Create"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3sm_CreateMap.c"
@@ -91571,11 +91571,11 @@ updated_by = "test"
 ["GOLD.0x0045efb0"]
 size = 320
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:23:20+00:00"
 file = "src/Develop/Units/d3/d3_supermap.c"
-name = "d3sm_FindNearestValidCell"
-symbol = "_d3sm_FindNearestValidCell"
+name = "d3sm_FindUnblocked"
+symbol = "_d3sm_FindUnblocked"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3sm_FindNearestValidCell.c"
@@ -91671,12 +91671,12 @@ kind = "FUNCTION"
 ["GOLD.0x0045f0f0"]
 size = 107
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:23:20+00:00"
 file = "src/Develop/Units/d3/d3_supermap.c"
-symbol = "_d3_GridPointToWorld"
+symbol = "_d3sm_SuperMap23D"
 kind = "FUNCTION"
-name = "d3_GridPointToWorld"
+name = "d3sm_SuperMap23D"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_GridPointToWorld.c"
 
@@ -91829,11 +91829,11 @@ updated_by = "test"
 ["GOLD.0x0045f2a0"]
 size = 856
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:23:20+00:00"
 file = "src/Develop/Units/d3/d3_supermap.c"
-name = "d3sm_RaycastScreenPoint"
-symbol = "_d3sm_RaycastScreenPoint"
+name = "d3sm_Screen2SuperMap"
+symbol = "_d3sm_Screen2SuperMap"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3sm_RaycastScreenPoint.c"
@@ -409614,12 +409614,12 @@ measured_at = "2026-12-27T14:14:24+00:00"
 ["GOLDDE.0x00455630"]
 size = 123
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:23:20+00:00"
 file = "src/Develop/Units/d3/d3_particle.c"
-name = "d3_ResetRenderGeometryScratch"
+name = "d3ps_Init"
 kind = "FUNCTION"
-symbol = "_d3_ResetRenderGeometryScratch"
+symbol = "_d3ps_Init"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ResetRenderGeometryScratch.c"
 
@@ -409648,12 +409648,12 @@ measured_at = "2026-12-27T14:14:24+00:00"
 ["GOLDDE.0x004556b0"]
 size = 34
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:23:20+00:00"
 file = "src/Develop/Units/d3/d3_particle.c"
-name = "d3_DestroyAllEffects"
+name = "d3ps_Done"
 kind = "FUNCTION"
-symbol = "_d3_DestroyAllEffects"
+symbol = "_d3ps_Done"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_DestroyAllEffects.c"
 
@@ -409682,12 +409682,12 @@ measured_at = "2026-12-27T14:14:24+00:00"
 ["GOLDDE.0x004556e0"]
 size = 119
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:23:20+00:00"
 file = "src/Develop/Units/d3/d3_particle.c"
-name = "d3_UnlinkFromRenderList"
+name = "d3ps_RemoveFromList"
 kind = "FUNCTION"
-symbol = "_d3_UnlinkFromRenderList"
+symbol = "_d3ps_RemoveFromList"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_UnlinkFromRenderList.c"
 
@@ -409716,12 +409716,12 @@ measured_at = "2026-12-27T14:14:24+00:00"
 ["GOLDDE.0x00455760"]
 size = 200
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:23:20+00:00"
 file = "src/Develop/Units/d3/d3_particle.c"
-name = "d3_FreeMeshObject"
+name = "d3ps_Delete"
 kind = "FUNCTION"
-symbol = "_d3_FreeMeshObject"
+symbol = "_d3ps_Delete"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_FreeMeshObject.c"
 
@@ -409750,12 +409750,12 @@ measured_at = "2026-12-27T14:14:24+00:00"
 ["GOLDDE.0x00455830"]
 size = 488
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:23:20+00:00"
 file = "src/Develop/Units/d3/d3_particle.c"
-name = "d3_CreateParticleSystem"
+name = "d3ps_Create"
 kind = "FUNCTION"
-symbol = "_d3_CreateParticleSystem"
+symbol = "_d3ps_Create"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_CreateParticleSystem.c"
 
@@ -409784,12 +409784,12 @@ measured_at = "2026-12-27T14:14:24+00:00"
 ["GOLDDE.0x00455a20"]
 size = 23
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:23:20+00:00"
 file = "src/Develop/Units/d3/d3_particle.c"
-name = "d3_SetEffectPosition"
+name = "d3ps_SetPosition"
 kind = "FUNCTION"
-symbol = "_d3_SetEffectPosition"
+symbol = "_d3ps_SetPosition"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_scene_helpers.c"
 
@@ -409852,12 +409852,12 @@ measured_at = "2026-12-27T14:14:24+00:00"
 ["GOLDDE.0x00455a90"]
 size = 2239
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:23:20+00:00"
 file = "src/Develop/Units/d3/d3_particle.c"
-name = "d3_UpdateAndRenderEffect"
+name = "d3ps_Add2DrawingQueue"
 kind = "FUNCTION"
-symbol = "_d3_UpdateAndRenderEffect"
+symbol = "_d3ps_Add2DrawingQueue"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_UpdateAndRenderEffect.c"
 
@@ -409897,12 +409897,12 @@ updated_by = "test"
 ["GOLDDE.0x00456350"]
 size = 2054
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:23:20+00:00"
 file = "src/Develop/Units/d3/d3_particle.c"
-name = "d3_UpdateDirectedEmitter"
+name = "d3ps_UpdEmitterSphere"
 kind = "FUNCTION"
-symbol = "_d3_UpdateDirectedEmitter"
+symbol = "_d3ps_UpdEmitterSphere"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_particle_emitters.c"
 
@@ -409937,12 +409937,12 @@ updated_by = "test"
 ["GOLDDE.0x00456b60"]
 size = 2302
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:23:20+00:00"
 file = "src/Develop/Units/d3/d3_particle.c"
-name = "d3_UpdateDriftEmitter"
+name = "d3ps_UpdEmitterCylinder"
 kind = "FUNCTION"
-symbol = "_d3_UpdateDriftEmitter"
+symbol = "_d3ps_UpdEmitterCylinder"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_particle_emitters.c"
 
@@ -409977,12 +409977,12 @@ updated_by = "test"
 ["GOLDDE.0x00457460"]
 size = 1739
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:23:20+00:00"
 file = "src/Develop/Units/d3/d3_particle.c"
-name = "d3_StepParticleEmitter"
+name = "d3ps_UpdEmitterBox"
 kind = "FUNCTION"
-symbol = "_d3_StepParticleEmitter"
+symbol = "_d3ps_UpdEmitterBox"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_StepParticleEmitter.c"
 
@@ -410017,12 +410017,12 @@ updated_by = "test"
 ["GOLDDE.0x00457b30"]
 size = 248
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:23:00+00:00"
 file = "src/Develop/Units/d3/d3_particle.c"
-name = "d3_CreateParticleEmitter"
+name = "d3ps_CreateEmitter"
 kind = "FUNCTION"
-symbol = "_d3_CreateParticleEmitter"
+symbol = "_d3ps_CreateEmitter"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_CreateParticleEmitter.c"
 
@@ -412517,12 +412517,12 @@ measured_at = "2026-12-27T14:14:24+00:00"
 ["GOLDDE.0x0045db40"]
 size = 177
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:23:20+00:00"
 file = "src/Develop/Units/d3/d3_supermap.c"
-name = "d3_GetTerrainSurfaceType"
+name = "FloorEntry2Type"
 kind = "FUNCTION"
-symbol = "_d3_GetTerrainSurfaceType"
+symbol = "_FloorEntry2Type"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_GetTerrainSurfaceType.c"
 
@@ -412551,12 +412551,12 @@ measured_at = "2026-12-27T14:14:24+00:00"
 ["GOLDDE.0x0045dc00"]
 size = 1394
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:11:23+00:00"
 file = "src/Develop/Units/d3/d3_supermap.c"
-name = "d3_ResampleTerrainSupermap"
+name = "DrawFloor2SuperMap"
 kind = "FUNCTION"
-symbol = "_d3_ResampleTerrainSupermap"
+symbol = "_DrawFloor2SuperMap"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_GetTerrainSurfaceType.c"
 
@@ -412590,12 +412590,12 @@ updated_by = "test"
 ["GOLDDE.0x0045e180"]
 size = 137
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:23:20+00:00"
 file = "src/Develop/Units/d3/d3_supermap.c"
-name = "d3_ExpandObjectBounds"
+name = "SuperMapFindExtentsHelper"
 kind = "FUNCTION"
-symbol = "_d3_ExpandObjectBounds"
+symbol = "_SuperMapFindExtentsHelper"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_GetTerrainSurfaceType.c"
 
@@ -412624,12 +412624,12 @@ measured_at = "2026-12-27T14:14:24+00:00"
 ["GOLDDE.0x0045e210"]
 size = 844
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:23:20+00:00"
 file = "src/Develop/Units/d3/d3_supermap.c"
-name = "d3_ProjectObjectToSupermap"
+name = "SuperMapDrawPolysHelper"
 kind = "FUNCTION"
-symbol = "_d3_ProjectObjectToSupermap"
+symbol = "_SuperMapDrawPolysHelper"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_GetTerrainSurfaceType.c"
 
@@ -412664,12 +412664,12 @@ updated_by = "test"
 ["GOLDDE.0x0045e560"]
 size = 182
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:23:20+00:00"
 file = "src/Develop/Units/d3/d3_supermap.c"
-name = "d3_RelabelMatchingCells"
+name = "d3sm_CrossSubstitute"
 kind = "FUNCTION"
-symbol = "_d3_RelabelMatchingCells"
+symbol = "_d3sm_CrossSubstitute"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_RelabelMatchingCells.c"
 
@@ -412698,12 +412698,12 @@ measured_at = "2026-12-27T14:14:24+00:00"
 ["GOLDDE.0x0045e620"]
 size = 2184
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:22:50+00:00"
 file = "src/Develop/Units/d3/d3_supermap.c"
-name = "d3sm_Rebuild"
+name = "d3sm_Update"
 kind = "FUNCTION"
-symbol = "_d3sm_Rebuild"
+symbol = "_d3sm_Update"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3sm_Rebuild.c"
 
@@ -412744,12 +412744,12 @@ updated_by = "test"
 ["GOLDDE.0x0045eeb0"]
 size = 174
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:23:20+00:00"
 file = "src/Develop/Units/d3/d3_supermap.c"
-name = "d3sm_CreateMap"
+name = "d3sm_Create"
 kind = "FUNCTION"
-symbol = "_d3sm_CreateMap"
+symbol = "_d3sm_Create"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3sm_CreateMap.c"
 
@@ -412812,12 +412812,12 @@ measured_at = "2026-12-27T14:14:24+00:00"
 ["GOLDDE.0x0045efc0"]
 size = 320
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:23:20+00:00"
 file = "src/Develop/Units/d3/d3_supermap.c"
-name = "d3sm_FindNearestValidCell"
+name = "d3sm_FindUnblocked"
 kind = "FUNCTION"
-symbol = "_d3sm_FindNearestValidCell"
+symbol = "_d3sm_FindUnblocked"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3sm_FindNearestValidCell.c"
 
@@ -412846,12 +412846,12 @@ measured_at = "2026-12-27T14:14:24+00:00"
 ["GOLDDE.0x0045f100"]
 size = 107
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:23:20+00:00"
 file = "src/Develop/Units/d3/d3_supermap.c"
-name = "d3_GridPointToWorld"
+name = "d3sm_SuperMap23D"
 kind = "FUNCTION"
-symbol = "_d3_GridPointToWorld"
+symbol = "_d3sm_SuperMap23D"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_GridPointToWorld.c"
 
@@ -412914,12 +412914,12 @@ measured_at = "2026-12-27T14:14:24+00:00"
 ["GOLDDE.0x0045f2b0"]
 size = 856
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:23:20+00:00"
 file = "src/Develop/Units/d3/d3_supermap.c"
-name = "d3sm_RaycastScreenPoint"
+name = "d3sm_Screen2SuperMap"
 kind = "FUNCTION"
-symbol = "_d3sm_RaycastScreenPoint"
+symbol = "_d3sm_Screen2SuperMap"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3sm_RaycastScreenPoint.c"
 
@@ -574632,12 +574632,12 @@ measured_at = "2026-12-27T14:09:30+00:00"
 ["GOLDDETL.0x00447c50"]
 size = 119
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:23:20+00:00"
 file = "src/Develop/Units/d3/d3_particle.c"
-name = "d3_UnlinkFromRenderList"
+name = "d3ps_RemoveFromList"
 kind = "FUNCTION"
-symbol = "_d3_UnlinkFromRenderList"
+symbol = "_d3ps_RemoveFromList"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_UnlinkFromRenderList.c"
 
@@ -574666,12 +574666,12 @@ measured_at = "2026-12-27T14:09:30+00:00"
 ["GOLDDETL.0x00447cd0"]
 size = 188
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:23:20+00:00"
 file = "src/Develop/Units/d3/d3_particle.c"
-name = "d3_FreeMeshObject"
+name = "d3ps_Delete"
 kind = "FUNCTION"
-symbol = "_d3_FreeMeshObject"
+symbol = "_d3ps_Delete"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_FreeMeshObject.c"
 
@@ -574700,12 +574700,12 @@ measured_at = "2026-12-27T14:09:30+00:00"
 ["GOLDDETL.0x00447d90"]
 size = 491
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:23:20+00:00"
 file = "src/Develop/Units/d3/d3_particle.c"
-name = "d3_CreateParticleSystem"
+name = "d3ps_Create"
 kind = "FUNCTION"
-symbol = "_d3_CreateParticleSystem"
+symbol = "_d3ps_Create"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_CreateParticleSystem.c"
 
@@ -574734,12 +574734,12 @@ measured_at = "2026-12-27T14:09:30+00:00"
 ["GOLDDETL.0x00447f80"]
 size = 23
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:23:20+00:00"
 file = "src/Develop/Units/d3/d3_particle.c"
-name = "d3_SetEffectPosition"
+name = "d3ps_SetPosition"
 kind = "FUNCTION"
-symbol = "_d3_SetEffectPosition"
+symbol = "_d3ps_SetPosition"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_scene_helpers.c"
 
@@ -574802,12 +574802,12 @@ measured_at = "2026-12-27T14:09:30+00:00"
 ["GOLDDETL.0x00447ff0"]
 size = 1139
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:23:20+00:00"
 file = "src/Develop/Units/d3/d3_particle.c"
-name = "d3_UpdateAndRenderEffect"
+name = "d3ps_Add2DrawingQueue"
 kind = "FUNCTION"
-symbol = "_d3_UpdateAndRenderEffect"
+symbol = "_d3ps_Add2DrawingQueue"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_UpdateAndRenderEffect.c"
 
@@ -574875,12 +574875,12 @@ measured_at = "2026-12-27T14:09:30+00:00"
 ["GOLDDETL.0x00448510"]
 size = 2060
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:23:20+00:00"
 file = "src/Develop/Units/d3/d3_particle.c"
-name = "d3_UpdateDirectedEmitter"
+name = "d3ps_UpdEmitterSphere"
 kind = "FUNCTION"
-symbol = "_d3_UpdateDirectedEmitter"
+symbol = "_d3ps_UpdEmitterSphere"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_particle_emitters.c"
 
@@ -574939,12 +574939,12 @@ updated_by = "test"
 ["GOLDDETL.0x00448d20"]
 size = 2308
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:23:20+00:00"
 file = "src/Develop/Units/d3/d3_particle.c"
-name = "d3_UpdateDriftEmitter"
+name = "d3ps_UpdEmitterCylinder"
 kind = "FUNCTION"
-symbol = "_d3_UpdateDriftEmitter"
+symbol = "_d3ps_UpdEmitterCylinder"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_particle_emitters.c"
 
@@ -575003,12 +575003,12 @@ updated_by = "test"
 ["GOLDDETL.0x00449630"]
 size = 1745
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:23:20+00:00"
 file = "src/Develop/Units/d3/d3_particle.c"
-name = "d3_StepParticleEmitter"
+name = "d3ps_UpdEmitterBox"
 kind = "FUNCTION"
-symbol = "_d3_StepParticleEmitter"
+symbol = "_d3ps_UpdEmitterBox"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_StepParticleEmitter.c"
 
@@ -575038,12 +575038,12 @@ measured_at = "2026-12-27T14:09:30+00:00"
 size = 248
 status = "RELOC"
 blocker = "inline __asm block-copy prelude (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:23:00+00:00"
 file = "src/Develop/Units/d3/d3_particle.c"
-name = "d3_CreateParticleEmitter"
+name = "d3ps_CreateEmitter"
 kind = "FUNCTION"
-symbol = "_d3_CreateParticleEmitter"
+symbol = "_d3ps_CreateEmitter"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_CreateParticleEmitter.c"
 
@@ -577510,12 +577510,12 @@ measured_at = "2026-12-27T14:09:31+00:00"
 ["GOLDDETL.0x0044f3a0"]
 size = 177
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:23:20+00:00"
 file = "src/Develop/Units/d3/d3_supermap.c"
-name = "d3sm_GetCellMaterial"
+name = "FloorEntry2Type"
 kind = "FUNCTION"
-symbol = "_d3sm_GetCellMaterial"
+symbol = "_FloorEntry2Type"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3sm_GetCellMaterial.c"
 
@@ -577544,12 +577544,12 @@ measured_at = "2026-12-27T14:09:31+00:00"
 ["GOLDDETL.0x0044f460"]
 size = 1388
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:22:25+00:00"
 file = "src/Develop/Units/d3/d3_supermap.c"
-name = "d3sm_BuildFromTerrain"
+name = "DrawFloor2SuperMap"
 kind = "FUNCTION"
-symbol = "_d3sm_BuildFromTerrain"
+symbol = "_DrawFloor2SuperMap"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3sm_BuildFromTerrain.c"
 
@@ -577583,12 +577583,12 @@ updated_by = "test"
 ["GOLDDETL.0x0044f9d0"]
 size = 190
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:23:20+00:00"
 file = "src/Develop/Units/d3/d3_supermap.c"
-name = "d3sm_AccumulateObjectBounds"
+name = "SuperMapFindExtentsHelper"
 kind = "FUNCTION"
-symbol = "_d3sm_AccumulateObjectBounds"
+symbol = "_SuperMapFindExtentsHelper"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3sm_AccumulateObjectBounds.c"
 
@@ -577617,12 +577617,12 @@ measured_at = "2026-12-27T14:09:31+00:00"
 ["GOLDDETL.0x0044fa90"]
 size = 2040
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:23:20+00:00"
 file = "src/Develop/Units/d3/d3_supermap.c"
-name = "d3sm_DrawMeshTriangles"
+name = "SuperMapDrawPolysHelper"
 kind = "FUNCTION"
-symbol = "_d3sm_DrawMeshTriangles"
+symbol = "_SuperMapDrawPolysHelper"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3sm_DrawMeshTriangles.c"
 
@@ -577657,12 +577657,12 @@ updated_by = "test"
 ["GOLDDETL.0x00450290"]
 size = 182
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:23:20+00:00"
 file = "src/Develop/Units/d3/d3_supermap.c"
-name = "d3_RelabelMatchingCells"
+name = "d3sm_CrossSubstitute"
 kind = "FUNCTION"
-symbol = "_d3_RelabelMatchingCells"
+symbol = "_d3sm_CrossSubstitute"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_RelabelMatchingCells.c"
 
@@ -577692,12 +577692,12 @@ measured_at = "2026-12-27T14:09:31+00:00"
 size = 1136
 status = "RELOC"
 blocker = "inline __asm block-fill prelude (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:22:50+00:00"
 file = "src/Develop/Units/d3/d3_supermap.c"
-name = "d3sm_Rebuild"
+name = "d3sm_Update"
 kind = "FUNCTION"
-symbol = "_d3sm_Rebuild"
+symbol = "_d3sm_Update"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3sm_Rebuild.c"
 
@@ -577756,12 +577756,12 @@ updated_by = "test"
 ["GOLDDETL.0x004507c0"]
 size = 139
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:23:20+00:00"
 file = "src/Develop/Units/d3/d3_supermap.c"
-name = "d3sm_CreateMap"
+name = "d3sm_Create"
 kind = "FUNCTION"
-symbol = "_d3sm_CreateMap"
+symbol = "_d3sm_Create"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3sm_CreateMap.c"
 
@@ -577824,12 +577824,12 @@ measured_at = "2026-12-27T14:09:31+00:00"
 ["GOLDDETL.0x004508a0"]
 size = 320
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:23:20+00:00"
 file = "src/Develop/Units/d3/d3_supermap.c"
-name = "d3sm_FindNearestValidCell"
+name = "d3sm_FindUnblocked"
 kind = "FUNCTION"
-symbol = "_d3sm_FindNearestValidCell"
+symbol = "_d3sm_FindUnblocked"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3sm_FindNearestValidCell.c"
 
@@ -577858,12 +577858,12 @@ measured_at = "2026-12-27T14:09:31+00:00"
 ["GOLDDETL.0x004509e0"]
 size = 107
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:23:20+00:00"
 file = "src/Develop/Units/d3/d3_supermap.c"
-name = "d3_GridPointToWorld"
+name = "d3sm_SuperMap23D"
 kind = "FUNCTION"
-symbol = "_d3_GridPointToWorld"
+symbol = "_d3sm_SuperMap23D"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_GridPointToWorld.c"
 
@@ -577926,12 +577926,12 @@ measured_at = "2026-12-27T14:09:31+00:00"
 ["GOLDDETL.0x00450b90"]
 size = 711
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:23:20+00:00"
 file = "src/Develop/Units/d3/d3_supermap.c"
-name = "d3sm_RaycastScreenPoint"
+name = "d3sm_Screen2SuperMap"
 kind = "FUNCTION"
-symbol = "_d3sm_RaycastScreenPoint"
+symbol = "_d3sm_Screen2SuperMap"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3sm_RaycastScreenPoint.c"
 
@@ -793890,12 +793890,12 @@ updated_by = "verify"
 ["GOLDTL.0x004523a0"]
 size = 119
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:23:20+00:00"
 file = "src/Develop/Units/d3/d3_particle.c"
-symbol = "_d3_UnlinkFromRenderList"
+symbol = "_d3ps_RemoveFromList"
 kind = "FUNCTION"
-name = "d3_UnlinkFromRenderList"
+name = "d3ps_RemoveFromList"
 moved_from = "src/Develop/Units/d3/d3_UnlinkFromRenderList.c"
 
 ["GOLDTL.0x004523a0".verification]
@@ -793925,12 +793925,12 @@ updated_by = "verify"
 ["GOLDTL.0x00452420"]
 size = 188
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:23:20+00:00"
 file = "src/Develop/Units/d3/d3_particle.c"
-symbol = "_d3_FreeMeshObject"
+symbol = "_d3ps_Delete"
 kind = "FUNCTION"
-name = "d3_FreeMeshObject"
+name = "d3ps_Delete"
 moved_from = "src/Develop/Units/d3/d3_FreeMeshObject.c"
 
 ["GOLDTL.0x00452420".verification]
@@ -793960,11 +793960,11 @@ updated_by = "verify"
 ["GOLDTL.0x004524e0"]
 size = 491
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:23:20+00:00"
 file = "src/Develop/Units/d3/d3_particle.c"
-symbol = "_d3_CreateParticleSystem"
-name = "d3_CreateParticleSystem"
+symbol = "_d3ps_Create"
+name = "d3ps_Create"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d3/d3_CreateParticleSystem.c"
 
@@ -794013,12 +794013,12 @@ updated_by = "verify"
 ["GOLDTL.0x004526d0"]
 size = 23
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:23:20+00:00"
 file = "src/Develop/Units/d3/d3_particle.c"
-symbol = "_d3_SetEffectPosition"
+symbol = "_d3ps_SetPosition"
 kind = "FUNCTION"
-name = "d3_SetEffectPosition"
+name = "d3ps_SetPosition"
 moved_from = "src/Develop/Units/d3/d3_scene_helpers.c"
 
 ["GOLDTL.0x004526d0".verification]
@@ -794131,11 +794131,11 @@ updated_by = "verify"
 ["GOLDTL.0x00452740"]
 size = 1139
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:23:20+00:00"
 file = "src/Develop/Units/d3/d3_particle.c"
-symbol = "_d3_UpdateAndRenderEffect"
-name = "d3_UpdateAndRenderEffect"
+symbol = "_d3ps_Add2DrawingQueue"
+name = "d3ps_Add2DrawingQueue"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d3/d3_UpdateAndRenderEffect.c"
 
@@ -794213,11 +794213,11 @@ updated_by = "verify"
 ["GOLDTL.0x00452c60"]
 size = 2060
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:23:20+00:00"
 file = "src/Develop/Units/d3/d3_particle.c"
-symbol = "_d3_UpdateDirectedEmitter"
-name = "d3_UpdateDirectedEmitter"
+symbol = "_d3ps_UpdEmitterSphere"
+name = "d3ps_UpdEmitterSphere"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d3/d3_particle_emitters.c"
 
@@ -794302,11 +794302,11 @@ updated_by = "verify"
 ["GOLDTL.0x00453470"]
 size = 2308
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:23:20+00:00"
 file = "src/Develop/Units/d3/d3_particle.c"
-symbol = "_d3_UpdateDriftEmitter"
-name = "d3_UpdateDriftEmitter"
+symbol = "_d3ps_UpdEmitterCylinder"
+name = "d3ps_UpdEmitterCylinder"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d3/d3_particle_emitters.c"
 
@@ -794379,11 +794379,11 @@ updated_by = "verify"
 ["GOLDTL.0x00453d80"]
 size = 1745
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:23:20+00:00"
 file = "src/Develop/Units/d3/d3_particle.c"
-symbol = "_d3_StepParticleEmitter"
-name = "d3_StepParticleEmitter"
+symbol = "_d3ps_UpdEmitterBox"
+name = "d3ps_UpdEmitterBox"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d3/d3_StepParticleEmitter.c"
 
@@ -794427,11 +794427,11 @@ updated_by = "verify"
 size = 248
 status = "EXACT"
 blocker = "inline __asm block-copy prelude (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:23:00+00:00"
 file = "src/Develop/Units/d3/d3_particle.c"
-symbol = "_d3_CreateParticleEmitter"
-name = "d3_CreateParticleEmitter"
+symbol = "_d3ps_CreateEmitter"
+name = "d3ps_CreateEmitter"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d3/d3_CreateParticleEmitter.c"
 
@@ -798625,12 +798625,12 @@ updated_by = "verify"
 ["GOLDTL.0x0045a2e0"]
 size = 177
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:23:20+00:00"
 file = "src/Develop/Units/d3/d3_supermap.c"
-symbol = "_d3sm_GetCellMaterial"
+symbol = "_FloorEntry2Type"
 kind = "FUNCTION"
-name = "d3sm_GetCellMaterial"
+name = "FloorEntry2Type"
 moved_from = "src/Develop/Units/d3/d3sm_GetCellMaterial.c"
 
 ["GOLDTL.0x0045a2e0".verification]
@@ -798660,11 +798660,11 @@ updated_by = "verify"
 ["GOLDTL.0x0045a3a0"]
 size = 1388
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:22:25+00:00"
 file = "src/Develop/Units/d3/d3_supermap.c"
-symbol = "_d3sm_BuildFromTerrain"
-name = "d3sm_BuildFromTerrain"
+symbol = "_DrawFloor2SuperMap"
+name = "DrawFloor2SuperMap"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d3/d3sm_BuildFromTerrain.c"
 
@@ -798752,11 +798752,11 @@ measured_at = "2026-10-21T14:33:34+00:00"
 ["GOLDTL.0x0045a910"]
 size = 190
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:23:20+00:00"
 file = "src/Develop/Units/d3/d3_supermap.c"
-symbol = "_d3sm_AccumulateObjectBounds"
-name = "d3sm_AccumulateObjectBounds"
+symbol = "_SuperMapFindExtentsHelper"
+name = "SuperMapFindExtentsHelper"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d3/d3sm_AccumulateObjectBounds.c"
 
@@ -798823,11 +798823,11 @@ updated_by = "verify"
 ["GOLDTL.0x0045a9d0"]
 size = 2040
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:23:20+00:00"
 file = "src/Develop/Units/d3/d3_supermap.c"
-symbol = "_d3sm_DrawMeshTriangles"
-name = "d3sm_DrawMeshTriangles"
+symbol = "_SuperMapDrawPolysHelper"
+name = "SuperMapDrawPolysHelper"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d3/d3sm_DrawMeshTriangles.c"
 
@@ -798870,12 +798870,12 @@ updated_by = "verify"
 ["GOLDTL.0x0045b1d0"]
 size = 182
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:15+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:23:20+00:00"
 file = "src/Develop/Units/d3/d3_supermap.c"
-symbol = "_d3_RelabelMatchingCells"
+symbol = "_d3sm_CrossSubstitute"
 kind = "FUNCTION"
-name = "d3_RelabelMatchingCells"
+name = "d3sm_CrossSubstitute"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_RelabelMatchingCells.c"
 
@@ -798906,11 +798906,11 @@ size = 1136
 status = "EXACT"
 blocker = "inline __asm block-fill prelude (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
 note = "Goal70 native-only role mapping: D3 scene-map height/entry rebuild. Checks the scene-map pointer, positive dimension, height storage and current camera; collects scene bounds, incorporates optional terrain data, derives map origin/scales, initializes height bytes and entry records, and rebuilds grid data. Gold has substantial additional lighting/shadow work, so no identical source body is claimed. Original function identifier and source-unit placement remain unresolved; retain the address placeholder. Complete executable extent 1136 bytes, inventory span 1136 bytes; trailing alignment is separate. Native role and decoded initializer call destinations support Gold 0x45e610 (2184 executable bytes), not a shared compiled body, complete operand proof or selected provider. The cached 7,102,296-signature scan includes DirectX signatures and has no hit at this entry; a miss is inconclusive and library origin remains unresolved. No C source, original prototype, comparison status, allocation owner, library classification or raw-link provider is registered. Evidence .scratch/goal70/no-source-resources/manifest.json and REPORT.md."
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
-name = "d3sm_Rebuild"
+updated_by = "rename"
+updated_at = "2026-12-28T12:22:50+00:00"
+name = "d3sm_Update"
 file = "src/Develop/Units/d3/d3_supermap.c"
-symbol = "_d3sm_Rebuild"
+symbol = "_d3sm_Update"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d3/d3sm_Rebuild.c"
 
@@ -798977,12 +798977,12 @@ updated_by = "verify"
 ["GOLDTL.0x0045b700"]
 size = 139
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:23:20+00:00"
 file = "src/Develop/Units/d3/d3_supermap.c"
-symbol = "_d3sm_CreateMap"
+symbol = "_d3sm_Create"
 kind = "FUNCTION"
-name = "d3sm_CreateMap"
+name = "d3sm_Create"
 moved_from = "src/Develop/Units/d3/d3sm_CreateMap.c"
 
 ["GOLDTL.0x0045b700".verification]
@@ -799047,11 +799047,11 @@ updated_by = "verify"
 ["GOLDTL.0x0045b7e0"]
 size = 320
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:15+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:23:20+00:00"
 file = "src/Develop/Units/d3/d3_supermap.c"
-symbol = "_d3sm_FindNearestValidCell"
-name = "d3sm_FindNearestValidCell"
+symbol = "_d3sm_FindUnblocked"
+name = "d3sm_FindUnblocked"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3sm_FindNearestValidCell.c"
@@ -799099,12 +799099,12 @@ updated_by = "test"
 ["GOLDTL.0x0045b920"]
 size = 107
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:15+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:23:20+00:00"
 file = "src/Develop/Units/d3/d3_supermap.c"
-symbol = "_d3_GridPointToWorld"
+symbol = "_d3sm_SuperMap23D"
 kind = "FUNCTION"
-name = "d3_GridPointToWorld"
+name = "d3sm_SuperMap23D"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_GridPointToWorld.c"
 
@@ -799198,11 +799198,11 @@ updated_by = "verify"
 ["GOLDTL.0x0045bad0"]
 size = 711
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:23:20+00:00"
 file = "src/Develop/Units/d3/d3_supermap.c"
-symbol = "_d3sm_RaycastScreenPoint"
-name = "d3sm_RaycastScreenPoint"
+symbol = "_d3sm_Screen2SuperMap"
+name = "d3sm_Screen2SuperMap"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d3/d3sm_RaycastScreenPoint.c"
 
@@ -1398204,43 +1398204,44 @@ evidence = "Shared inline helper with GOLDTL. GOLDDETL rows in this file that me
 source_hash = "0ad391b32abd0f2fe4849f747aa9860f51c6214efba251436f809c0403caf0e3"
 evidence = "Inference: very likely original inline assembly at the reviewed native GOLDTL core sites 0x449c6f. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md. The later formatting change leaves the reviewed instruction block intact."
 
-[source.definitions."src/Develop/Units/d3/d3_particle.c".d3_CreateParticleEmitter.GOLDTL]
+
+[source.definitions."src/Develop/Units/d3/d3_particle.c".d3ps_CreateEmitter.GOLDTL]
 source_hash = "476142ca9ea404d625b0710e5b2f22a4c14488a6e1a2fb12ce253ebc9b2b343c"
 evidence = "The native GOLDTL body has the block copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x45450c, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
-[source.definitions."src/Develop/Units/d3/d3_particle.c".d3_CreateParticleEmitter.GOLD]
+[source.definitions."src/Develop/Units/d3/d3_particle.c".d3ps_CreateEmitter.GOLD]
 source_hash = "476142ca9ea404d625b0710e5b2f22a4c14488a6e1a2fb12ce253ebc9b2b343c"
 evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x457bcc, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
-[source.definitions."src/Develop/Units/d3/d3_particle.c".d3_CreateParticleEmitter.GOLDDE]
+[source.definitions."src/Develop/Units/d3/d3_particle.c".d3ps_CreateEmitter.GOLDDE]
 source_hash = "476142ca9ea404d625b0710e5b2f22a4c14488a6e1a2fb12ce253ebc9b2b343c"
 evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x457bdc, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
-[source.definitions."src/Develop/Units/d3/d3_particle.c".d3_CreateParticleEmitter.GOLDDETL]
+[source.definitions."src/Develop/Units/d3/d3_particle.c".d3ps_CreateEmitter.GOLDDETL]
 source_hash = "476142ca9ea404d625b0710e5b2f22a4c14488a6e1a2fb12ce253ebc9b2b343c"
 evidence = "The native GOLDDETL body has the block copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x449dbc, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
-[source.definitions."src/Develop/Units/d3/d3_supermap.c".d3sm_BuildFromTerrain.GOLDTL]
-source_hash = "7cf7f1e53610df16f0ab40e14d13035ad5d7f8798f18075203c1e95410a410fc"
-evidence = "The native GOLDTL body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x45a4e6, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/Units/d3/d3_supermap.c".d3sm_BuildFromTerrain.GOLDDETL]
-source_hash = "7cf7f1e53610df16f0ab40e14d13035ad5d7f8798f18075203c1e95410a410fc"
-evidence = "The native GOLDDETL body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x44f5a6, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/Units/d3/d3_supermap.c".d3_ResampleTerrainSupermap.GOLD]
-source_hash = "215ce0764392cf11a8ad0317c3d952de5d9aa666f8500769fb2f3bef38ba20fa"
+[source.definitions."src/Develop/Units/d3/d3_supermap.c".DrawFloor2SuperMap.GOLD]
+source_hash = "d0d810cbac9ed511cfcc5ab7f8818dd1156475f397546d66e565c57e90f1e387"
 evidence = "The native GOLD body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x45dd39, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
-[source.definitions."src/Develop/Units/d3/d3_supermap.c".d3_ResampleTerrainSupermap.GOLDDE]
-source_hash = "215ce0764392cf11a8ad0317c3d952de5d9aa666f8500769fb2f3bef38ba20fa"
+[source.definitions."src/Develop/Units/d3/d3_supermap.c".DrawFloor2SuperMap.GOLDDE]
+source_hash = "d0d810cbac9ed511cfcc5ab7f8818dd1156475f397546d66e565c57e90f1e387"
 evidence = "The native GOLDDE body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x45dd49, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
-[source.definitions."src/Develop/Units/d3/d3_supermap.c".d3sm_Rebuild.GOLD]
+[source.definitions."src/Develop/Units/d3/d3_supermap.c".DrawFloor2SuperMap.GOLDTL]
+source_hash = "25824e24836add695123986aa84cd9fa3adf3d5c3db3b66916ecf4cd9e03719f"
+evidence = "The native GOLDTL body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x45a4e6, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/Units/d3/d3_supermap.c".DrawFloor2SuperMap.GOLDDETL]
+source_hash = "25824e24836add695123986aa84cd9fa3adf3d5c3db3b66916ecf4cd9e03719f"
+evidence = "The native GOLDDETL body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x44f5a6, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/Units/d3/d3_supermap.c".d3sm_Update.GOLD]
 source_hash = "564b961a487c67577776a37c50fa2d1be3b2288d82a3070be33c4705d83d23de"
 evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x45e719, 0x45ea82, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
-[source.definitions."src/Develop/Units/d3/d3_supermap.c".d3sm_Rebuild.GOLDDE]
+[source.definitions."src/Develop/Units/d3/d3_supermap.c".d3sm_Update.GOLDDE]
 source_hash = "564b961a487c67577776a37c50fa2d1be3b2288d82a3070be33c4705d83d23de"
 evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x45e729, 0x45ea92, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
@@ -1399143,11 +1399144,11 @@ source_hash = "1f76fb3c0cc8f215d75e254a6c03db561b64008e91475f9fb332a98197a1ff00"
 evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x455217, 0x455312, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/Units/d3/d3_engine.c".d3_Init.GOLD]
-source_hash = "a35a9b2206d13553cf81ac1e7dde3ac8c85f69121c69b7c2da288fc1011ec210"
+source_hash = "d11f5972ef74bc250c685f580c68d950545508b5a4c6bf04168ad2158f8976c3"
 evidence = "German base v1.01 uses the 11-instruction copy at 0x005a64bb and the 11-instruction fill at 0x005a69d1. Both Gold DirectDraw clients preserve the same LEA alignment and REP MOVS/STOS operations at 0x0043bc49 and 0x0043c140."
 
 [source.definitions."src/Develop/Units/d3/d3_engine.c".d3_Init.GOLDDE]
-source_hash = "a35a9b2206d13553cf81ac1e7dde3ac8c85f69121c69b7c2da288fc1011ec210"
+source_hash = "d11f5972ef74bc250c685f580c68d950545508b5a4c6bf04168ad2158f8976c3"
 evidence = "German base v1.01 uses the 11-instruction copy at 0x005a64bb and the 11-instruction fill at 0x005a69d1. Both Gold DirectDraw clients preserve the same LEA alignment and REP MOVS/STOS operations at 0x0043bc49 and 0x0043c140."
 
 [source.definitions."src/Develop/Units/d3/d3_engine.c".DrawPolys_Software.GOLD]
@@ -1399175,19 +1399176,19 @@ source_hash = "f3742616b615354568cd352e74159e425b05c8aada55a29dc23022f2ec47da9e"
 evidence = "The German base v1.01 gilde.dbg names DrawPolys_D3D. At 0x005a55f9 its clipped vertex copy uses the same 11-instruction sequence as the routine at 0x0043ae81 in both Gold DirectDraw clients, including LEA scaling, masked byte count, and three REP MOVS instructions. The Gold diagnostic cites d3_engine.c."
 
 [source.definitions."src/Develop/Units/script/commands_d3.c".CreateEmitter.GOLDTL]
-source_hash = "796f8d16d7eaa8fd5734ccd7b7b8cfb33419f5453b975deabbcacee1bc1306e2"
+source_hash = "ff10c8ff9d96e6beaad9f6f8db478361bef781bc07230138fba2b117640e05c2"
 evidence = "Inference: very likely original inline assembly in native GOLDTL parent fcn_0040fea0 at 0x40fea0, core at 0x40feb7. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes, with native operand homing shown in the saved instruction context. The same register-invariant family occurs across independent native contexts; the building-table literal-count spill/reload provides additional family evidence (Goal108). This scoped review checks the complete 26-byte core and rejects site+1. The warning/declaration edit preserves all non-CodeView sections and relocations in this target context. This is a likelihood inference, not proof from failed C searches or matching bytes. No macro name, authorship, whole-function exception, storage owner, raw-link placement or selected provider is established. Replay and hashes: .scratch/goal113-local-completion/assembly-evidence.json; prior family evidence: .scratch/goal108-assembly-provenance/."
 
 [source.definitions."src/Develop/Units/script/commands_d3.c".CreateEmitter.GOLD]
-source_hash = "796f8d16d7eaa8fd5734ccd7b7b8cfb33419f5453b975deabbcacee1bc1306e2"
+source_hash = "ff10c8ff9d96e6beaad9f6f8db478361bef781bc07230138fba2b117640e05c2"
 evidence = "Inference: very likely original inline assembly in native GOLD parent fcn_0040fea0 at 0x40ef90, core at 0x40efa7. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes, with native operand homing shown in the saved instruction context. The same register-invariant family occurs across independent native contexts; the building-table literal-count spill/reload provides additional family evidence (Goal108). This scoped review checks the complete 26-byte core and rejects site+1. The warning/declaration edit preserves all non-CodeView sections and relocations in this target context. This is a likelihood inference, not proof from failed C searches or matching bytes. No macro name, authorship, whole-function exception, storage owner, raw-link placement or selected provider is established. Replay and hashes: .scratch/goal113-local-completion/assembly-evidence.json; prior family evidence: .scratch/goal108-assembly-provenance/."
 
 [source.definitions."src/Develop/Units/script/commands_d3.c".CreateEmitter.GOLDDE]
-source_hash = "796f8d16d7eaa8fd5734ccd7b7b8cfb33419f5453b975deabbcacee1bc1306e2"
+source_hash = "ff10c8ff9d96e6beaad9f6f8db478361bef781bc07230138fba2b117640e05c2"
 evidence = "The German GildeGold.exe body at 0x0040ef90 equals Gold 0x0040ef90 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x40efa7. The reviewed GOLD evidence for this definition applies."
 
 [source.definitions."src/Develop/Units/script/commands_d3.c".CreateEmitter.GOLDDETL]
-source_hash = "796f8d16d7eaa8fd5734ccd7b7b8cfb33419f5453b975deabbcacee1bc1306e2"
+source_hash = "ff10c8ff9d96e6beaad9f6f8db478361bef781bc07230138fba2b117640e05c2"
 evidence = "Shared definition with GOLDTL. Its GOLDDETL row measures EXACT/RELOC (rebrew test 2026-11-27), so the German native bytes carry the same instruction core the GOLDTL evidence describes. GOLDTL evidence: Inference: very likely original inline assembly in native GOLDTL parent fcn_0040fea0 at 0x40fea0, core at 0x40feb7. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes, with native operand homing shown in the saved instruction context. The same register-invariant family occurs across independent native contexts; the building-table literal-count spill/reload provides additional family evidence (Goal108). This scoped review checks the complete 26-byte core and rejects site+1. The warning/declaration edit preserves all non-CodeView sections and relocations in this target context. This is a likelihood inference, not proof from failed C searches or matching bytes. No macro name, authorship, whole-function exception, storage owner, raw-link placement or selected provider is established. Replay and hashes: .scratch/goal113-local-completion/assembly-evidence.json; prior family evidence: .scratch/goal108-assembly-provenance/."
 
 [source.definitions."src/Develop/Units/d3_sound/d3sound.c".d3sndw_Init.GOLD]
@@ -1399232,27 +1399233,27 @@ source_hash = "cc788f75983d097033555a330fc38000f39af44c7aa409226224fb07a0e67964"
 evidence = "The German GildeGold.exe body at 0x00404860 equals Gold 0x00404860 once relocated operands are masked (docs/de/map-en-de-gold.csv). The reviewed GOLD evidence for this definition applies. Reviewed after the character unit move on 2026-12-28. The original native INT3 instructions at 0x00404877, 0x00404884, 0x0040489b remain in their assertion branches and the source assembly blocks are unchanged."
 
 [source.definitions."src/Develop/Units/character/character.c".ch_WalkOnPathRC.GOLD]
-source_hash = "e4202454c474f1b3ef315c4e025e162699662f846f469b79771bf7da21b8f562"
+source_hash = "78c6894453e363527b02bcaea130732b70d11841e5d4d5a97038ad64ae1c60ee"
 evidence = "Native Gold 0x00409bd0 carries int3 at 0x00409d09 when waypoint allocation returns 0; the __asm block reproduces that trap in place of the former null dereference. Rechecked 2026-12-22 after rebrew-sr sweep round 7 statement edits in this file: no __asm instruction changed. Reviewed after the character unit move on 2026-12-28. The original native INT3 instructions at 0x00409d09 remain in their assertion branches and the source assembly blocks are unchanged."
 
 [source.definitions."src/Develop/Units/character/character.c".ch_WalkOnPathRC.GOLDDE]
-source_hash = "e4202454c474f1b3ef315c4e025e162699662f846f469b79771bf7da21b8f562"
+source_hash = "78c6894453e363527b02bcaea130732b70d11841e5d4d5a97038ad64ae1c60ee"
 evidence = "The German GildeGold.exe body at 0x00409bd0 equals Gold 0x00409bd0 once relocated operands are masked (docs/de/map-en-de-gold.csv). The reviewed GOLD evidence for this definition applies. Rechecked 2026-12-22 after rebrew-sr sweep round 7 statement edits in this file: no __asm instruction changed. Reviewed after the character unit move on 2026-12-28. The original native INT3 instructions at 0x00409d09 remain in their assertion branches and the source assembly blocks are unchanged."
 
 [source.definitions."src/Develop/Units/character/character.c".ch_TrackEnemy.GOLD]
-source_hash = "3505cf9a1fe07d5d9e5e1188c068b03b1d8199b1ab9dc135009c2a0b78f0f5dd"
+source_hash = "58330633447c957bae465ce9900ab1e9f2c2f58918915ecde7bc3fda0793b69e"
 evidence = "The native Gold body has int3 after failed waypoint allocation. Kept the reviewed original instruction while integrating the surrounding C changes. Rechecked 2026-12-17 after the GOLDDETL rename, formatting and the Gold duplicate merges: no __asm instruction changed. Rehashed 2026-12-21 after a formatting-only change. Reviewed after the character unit move on 2026-12-28. The original native INT3 instructions at 0x00408628 remain in their assertion branches and the source assembly blocks are unchanged."
 
 [source.definitions."src/Develop/Units/character/character.c".ch_TrackEnemy.GOLDDE]
-source_hash = "3505cf9a1fe07d5d9e5e1188c068b03b1d8199b1ab9dc135009c2a0b78f0f5dd"
+source_hash = "58330633447c957bae465ce9900ab1e9f2c2f58918915ecde7bc3fda0793b69e"
 evidence = "The German GildeGold.exe body at 0x00408490 equals Gold 0x00408490 once relocated operands are masked (docs/de/map-en-de-gold.csv). The reviewed GOLD evidence for this definition applies. Rehashed 2026-12-21 after a formatting-only change. Reviewed after the character unit move on 2026-12-28. The original native INT3 instructions at 0x00408628 remain in their assertion branches and the source assembly blocks are unchanged."
 
 [source.definitions."src/Develop/Units/character/character.c".ch_TrackEnemy.GOLDDETL]
-source_hash = "3505cf9a1fe07d5d9e5e1188c068b03b1d8199b1ab9dc135009c2a0b78f0f5dd"
+source_hash = "58330633447c957bae465ce9900ab1e9f2c2f58918915ecde7bc3fda0793b69e"
 evidence = "The native GOLDDETL body contains the breakpoint instruction int 3 (0xcc) at 0x408358, inside the function. No C statement of MSVC 6 emits it. Reviewed after the character unit move on 2026-12-28. The original native INT3 instructions at 0x00408358 remain in their assertion branches and the source assembly blocks are unchanged."
 
 [source.definitions."src/Develop/Units/character/character.c".ch_TrackEnemy.GOLDTL]
-source_hash = "3505cf9a1fe07d5d9e5e1188c068b03b1d8199b1ab9dc135009c2a0b78f0f5dd"
+source_hash = "58330633447c957bae465ce9900ab1e9f2c2f58918915ecde7bc3fda0793b69e"
 evidence = "The native GOLDTL body contains the breakpoint instruction int 3 (0xcc) at 0x409268, inside the function. No C statement of MSVC 6 emits it. Reviewed after the character unit move on 2026-12-28. The original native INT3 instructions at 0x00409268 remain in their assertion branches and the source assembly blocks are unchanged."
 
 [source.definitions."src/Develop/Units/basic_io/basic_io.c".vfs_CopyBytes.GOLD]

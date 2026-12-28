@@ -493,7 +493,7 @@ void d3_SetSubtreeVisible(char*, int);
 void d3_SelectSceneContext(int, int);
 int gm_AllocGebaeude(int geb_type, int owner);
 void d3_EnumObjectsUniverseNoUserData(int, int, int, void*);
-void d3sm_Rebuild(char*, int);
+void d3sm_Update(char*, int);
 void d3r_World(char*, void*, float*);
 void ch_SetPosition(char*, float*, int);
 int init_GetGebaeudeSceneName(int idx, char* out);
@@ -602,7 +602,7 @@ int main_RunFrameLoop(int, int);
 unsigned char* d2_StartScreenFade(int, int, int, int, int, int, int);
 int tb_FunctionPaused(int);
 void tb_PauseFunction(int, int);
-int d3sm_CreateMap(Device*, int, int);
+int d3sm_Create(Device*, int, int);
 int gm_GetEntityUiFlags(int a, char* table, char* record, int mode);
 int evt_RunScriptWithCommandline(void* handle, int a, ...);
 #else
@@ -1324,7 +1324,7 @@ void init_LoadObjektScene(int objectTypeIndex)
 				d3sm_Destroy(*(char**) ((*(char**) &d3_ActiveScene) + 0xb0));
 				*(int*) ((*(char**) &d3_ActiveScene) + 0xb0) = 0;
 				ch_GetSupermapForUniverse((*(char**) &d3_ActiveScene));
-				d3sm_Rebuild((char*) *(int*) ((*(char**) &d3_ActiveScene) + 0xb0), d3_CurrentFloor);
+				d3sm_Update((char*) *(int*) ((*(char**) &d3_ActiveScene) + 0xb0), d3_CurrentFloor);
 				d3_EnumObjectsUniverseNoUserData(
 					(int) (*(char**) &d3_ActiveScene),
 					0,
@@ -1453,7 +1453,7 @@ void init_LoadObjektScene(int objectTypeIndex)
 				d3sm_Destroy(*(char**) (d3_ActiveScene + 0xb0));
 				*(int*) (d3_ActiveScene + 0xb0) = 0;
 				ch_GetSupermapForUniverse((char*) d3_ActiveScene);
-				d3sm_Rebuild((char*) *(int*) (d3_ActiveScene + 0xb0), d3_CurrentFloor);
+				d3sm_Update((char*) *(int*) (d3_ActiveScene + 0xb0), d3_CurrentFloor);
 				d3_EnumObjectsUniverseNoUserData(
 					d3_ActiveScene,
 					0,
@@ -1640,7 +1640,7 @@ void init_LoadGebaeudeScene(int prototypeIndex)
 	d3sm_Destroy(*(char**) (d3_ActiveScene + 0xb0));
 	*(int*) (d3_ActiveScene + 0xb0) = 0;
 	ch_GetSupermapForUniverse((char*) d3_ActiveScene);
-	((void (*)(int, int)) d3sm_Rebuild)(*(int*) (d3_ActiveScene + 0xb0), (int) (*(char**) &d3_CurrentFloor));
+	((void (*)(int, int)) d3sm_Update)(*(int*) (d3_ActiveScene + 0xb0), (int) (*(char**) &d3_CurrentFloor));
 	d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 0x160, (void*) ((int) d3_ResolveSceneObjectProtoId));
 	d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 6, (void*) ((int) d3_InitBuildingSceneAnimRates));
 	for (v = ((int) ch_Storage.ch_CharacterStock); v < ((int) ch_Storage.ch_CharacterStock + 0xc00); v += 4) {
@@ -1788,7 +1788,7 @@ void init_LoadGebaeudeScene(int prototypeIndex)
 	d3sm_Destroy(*(char**) (d3_ActiveScene + 0xb0));
 	*(int*) (d3_ActiveScene + 0xb0) = 0;
 	ch_GetSupermapForUniverse((char*) d3_ActiveScene);
-	((void (*)(int, int)) d3sm_Rebuild)(*(int*) (d3_ActiveScene + 0xb0), (int) (*(char**) &d3_CurrentFloor));
+	((void (*)(int, int)) d3sm_Update)(*(int*) (d3_ActiveScene + 0xb0), (int) (*(char**) &d3_CurrentFloor));
 	d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 0x160, (void*) ((int) d3_ResolveSceneObjectProtoId));
 	d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 6, (void*) ((int) d3_InitBuildingSceneAnimRates));
 	for (v = ((int) ch_Storage.ch_CharacterStock); v < ((int) ch_Storage.ch_CharacterStock + 0xc00); v += 4) {
@@ -3421,16 +3421,16 @@ int gm_LoadCityMap(char* map)
 	d3_SelectSceneContext(0, 0);
 	if (((Device*) d3_CurrentFloor)->kind == 0x80) {
 		((Scene*) d3_ActiveScene)->view =
-			((int (*)(Device*, int, int)) d3sm_CreateMap)(((Device*) d3_CurrentFloor), 0x100, 2);
+			((int (*)(Device*, int, int)) d3sm_Create)(((Device*) d3_CurrentFloor), 0x100, 2);
 		return 0;
 	}
 	if (((Device*) d3_CurrentFloor)->kind == 0x40) {
 		((Scene*) d3_ActiveScene)->view =
-			((int (*)(Device*, int, int)) d3sm_CreateMap)(((Device*) d3_CurrentFloor), 0x80, 2);
+			((int (*)(Device*, int, int)) d3sm_Create)(((Device*) d3_CurrentFloor), 0x80, 2);
 	}
 	else {
 		((Scene*) d3_ActiveScene)->view =
-			((int (*)(Device*, int, int)) d3sm_CreateMap)(((Device*) d3_CurrentFloor), 0x100, 2);
+			((int (*)(Device*, int, int)) d3sm_Create)(((Device*) d3_CurrentFloor), 0x100, 2);
 	}
 	return 0;
 }
@@ -3893,7 +3893,7 @@ void d3_RebuildWorldScene(void)
 	d3_EnumObjectsUniverse((int) d3_ActiveScene, 0, 0x40, (void*) d3_ClassifyBuildingSceneObject, 0);
 	d3_RebuildSceneQuadtreeAndLighting();
 	d3_ReleaseUnusedSceneObjects();
-	d3sm_Rebuild((char*) *(int*) (((char*) d3_ActiveScene) + 0xb0), d3_CurrentFloor);
+	d3sm_Update((char*) *(int*) (((char*) d3_ActiveScene) + 0xb0), d3_CurrentFloor);
 }
 
 /* Mark eligible scene objects for the edition's quadtree update. */

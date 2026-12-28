@@ -337,7 +337,7 @@ void d3_SetObjectPosition(char*, float*);
 void vDir2Matrix(int b, int c, float* m);
 void d3_SetObjectAngle(char* p, float* v);
 void d3_ComposeObserverMatrix(char*, char*, int, float*);
-char d3_UpdateDriftEmitter();
+char d3ps_UpdEmitterCylinder();
 
 #if defined(REBREW_GOLD)
 extern int d3_TextureBank;
@@ -354,14 +354,7 @@ SCENE_RESOURCE* d3_LoadOrReuseTexture(const char* name, unsigned int style, unsi
 void d3_LoadTextureSurface(SCENE_RESOURCE* resource, int selector);
 int bio_rd_int(void* a, void* b);
 void d3r_MakeMatrix(char* source, char* view, int flags, float* out);
-char* d3_CreateParticleSystem(
-	unsigned int entryCount,
-	char* assetName,
-	unsigned int a2,
-	float initialPointSize,
-	int a4,
-	int a5
-);
+char* d3ps_Create(unsigned int entryCount, char* assetName, unsigned int a2, float initialPointSize, int a4, int a5);
 #else
 #if defined(REBREW_GOLDDETL)
 #define d3_TextureBank (*(char**) &d3_TextureBankState.bank)
@@ -372,7 +365,7 @@ int d3_LoadOrReuseTexture(char* name, int style, int flags, int control);
 void d3_LoadTextureSurface(int texture);
 int vfs_ReadDwordTL(void* stream, void* dst);
 char* d3_FindTextureVariant(int texture_index, char animation_frame_index);
-void d3_UpdateAndRenderEffect(void* arg);
+void d3ps_Add2DrawingQueue(void* arg);
 
 int d3_RenderVertexBufferCapacity = 4096;
 unsigned int d3_RenderVertexFvf = 0;
@@ -403,7 +396,7 @@ D3_RENDER_LIST_SENTINEL d3_SceneRenderListHeadSentinel;
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00455620 */
 /* ADDRESS: GOLDDE 0x00455630 */
-void d3_ResetRenderGeometryScratch(void)
+void d3ps_Init(void)
 {
 	d3_SceneRenderListHeadSentinel.next = d3_particle_Storage.d3_SceneRenderListTailSentinel;
 	(*(int*) ((char*) d3_particle_Storage.d3_SceneRenderListTailSentinel + 0x314)) = 0;
@@ -425,14 +418,14 @@ void d3_ResetRenderGeometryScratch(void)
 }
 
 /* ADDRESS: GOLDDE 0x004556b0 */
-void d3_DestroyAllEffects(void)
+void d3ps_Done(void)
 {
 	int v;
 
 	v = *(int*) &d3_SceneRenderListHeadSentinel.next;
 	if (v != ((int) d3_particle_Storage.d3_SceneRenderListTailSentinel)) {
 		do {
-			d3_FreeMeshObject((char*) v);
+			d3ps_Delete((char*) v);
 			v = *(int*) &d3_SceneRenderListHeadSentinel.next;
 		} while (v != ((int) d3_particle_Storage.d3_SceneRenderListTailSentinel));
 	}
@@ -472,7 +465,7 @@ void d3_InitRenderVertexBuffer(void)
 void d3_ReleaseRenderVertexBuffer(void)
 {
 	while (d3_SceneRenderListHeadSentinel.next != d3_particle_Storage.d3_SceneRenderListTailSentinel) {
-		d3_FreeMeshObject(d3_SceneRenderListHeadSentinel.next);
+		d3ps_Delete(d3_SceneRenderListHeadSentinel.next);
 	}
 	(*(int*) &d8_vesa_Storage.d3_LastReleaseRefCount) =
 		((Fn1) ((void**) *(*(void***) &d3_particle_Storage.tp_d3_RenderVertexBuffer))[2])(
@@ -510,7 +503,7 @@ void d3_AllocRenderVertexBuffer(void)
 /* ADDRESS: GOLD 0x004556d0 */
 /* ADDRESS: GOLDDETL 0x00447c50 */
 /* ADDRESS: GOLDDE 0x004556e0 */
-void d3_UnlinkFromRenderList(char* node)
+void d3ps_RemoveFromList(char* node)
 {
 	char* owner;
 
@@ -540,7 +533,7 @@ void d3_UnlinkFromRenderList(char* node)
 /* ADDRESS: GOLD 0x00455750 */
 /* ADDRESS: GOLDDETL 0x00447cd0 */
 /* ADDRESS: GOLDDE 0x00455760 */
-void d3_FreeMeshObject(char* effect)
+void d3ps_Delete(char* effect)
 {
 	char* owner;
 
@@ -556,7 +549,7 @@ void d3_FreeMeshObject(char* effect)
 		}
 	}
 	else {
-		d3_UnlinkFromRenderList(effect);
+		d3ps_RemoveFromList(effect);
 	}
 	if (*(int*) (effect + EFFECT_TEXTURE) != 0) {
 		d3_ReleaseTexture(*(int*) (effect + EFFECT_TEXTURE));
@@ -573,7 +566,7 @@ void d3_FreeMeshObject(char* effect)
 #if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x004524e0 */
 /* ADDRESS: GOLDDETL 0x00447d90 */
-char* d3_CreateParticleSystem(
+char* d3ps_Create(
 	unsigned int entryCount,
 	char* assetName,
 	int textureFlags,
@@ -646,7 +639,7 @@ char* d3_CreateParticleSystem(
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00455820 */
 /* ADDRESS: GOLDDE 0x00455830 */
-char* d3_CreateParticleSystem(
+char* d3ps_Create(
 	unsigned int entryCount,
 	char* assetName,
 	unsigned int textureFlags,
@@ -719,7 +712,7 @@ char* d3_CreateParticleSystem(
 /* ADDRESS: GOLDTL 0x004526d0 */
 /* ADDRESS: GOLDDETL 0x00447f80 */
 /* ADDRESS: GOLDDE 0x00455a20 */
-void d3_SetEffectPosition(char* p, float* position)
+void d3ps_SetPosition(char* p, float* position)
 {
 	if (p == 0) {
 		return;
@@ -747,7 +740,7 @@ void d3_SetEffectDirection(char* effect, int dir, int angle)
 #define d3_TextureBank (*(char**) &d3_TextureBank)
 /* ADDRESS: GOLD 0x00455a80 */
 /* ADDRESS: GOLDDE 0x00455a90 */
-void d3_UpdateAndRenderEffect(void* arg)
+void d3ps_Add2DrawingQueue(void* arg)
 {
 	EFFECT_OBJECT* obj = arg;
 	EFFECT_PARTICLE* p;
@@ -774,7 +767,7 @@ void d3_UpdateAndRenderEffect(void* arg)
 	int count;
 
 	if (obj->update == 0 || obj->update(obj, (unsigned int) gm_GameTicks) == 0) {
-		d3_FreeMeshObject((char*) obj);
+		d3ps_Delete((char*) obj);
 		return;
 	}
 	d3_FrameSubmittedFaceCount += obj->count * 2;
@@ -929,7 +922,7 @@ void d3_UpdateAndRenderEffect(void* arg)
 #if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00452740 */
 /* ADDRESS: GOLDDETL 0x00447ff0 */
-void d3_UpdateAndRenderEffect(void* arg)
+void d3ps_Add2DrawingQueue(void* arg)
 {
 	int k;
 	int cnt;
@@ -943,7 +936,7 @@ void d3_UpdateAndRenderEffect(void* arg)
 
 	obj = arg;
 	if (obj->update == 0 || obj->update(obj, (unsigned int) gm_GameTicks) == 0) {
-		d3_FreeMeshObject((char*) obj);
+		d3ps_Delete((char*) obj);
 		return;
 	}
 	d3_FrameDepthBuffers.d3_FrameFaceCount += obj->count * 2;
@@ -1102,7 +1095,7 @@ void d3_RenderSceneList(void)
 	);
 	for (p = d3_SceneRenderListHeadSentinel.next; p != d3_particle_Storage.d3_SceneRenderListTailSentinel; p = next) {
 		next = *(char**) (p + 0x314);
-		d3_UpdateAndRenderEffect(p);
+		d3ps_Add2DrawingQueue(p);
 	}
 	((SetStreamSourceFn) ((void**) ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)
 							  ->vtbl)[0x14c / 4])((d3_Direct3DDevice8), 0, 0, 0);
@@ -1116,7 +1109,7 @@ void d3_RenderSceneList(void)
 /* ADDRESS: GOLD 0x00456340 */
 /* ADDRESS: GOLDDE 0x00456350 */
 /* ADDRESS: GOLDDETL 0x00448510 */
-unsigned char d3_UpdateDirectedEmitter(PARTICLE_EMITTER* emitter, unsigned int tick)
+unsigned char d3ps_UpdEmitterSphere(PARTICLE_EMITTER* emitter, unsigned int tick)
 {
 	EMITTER_PARTICLE* particle;
 	int spawned_count;
@@ -1307,7 +1300,7 @@ unsigned char d3_UpdateDirectedEmitter(PARTICLE_EMITTER* emitter, unsigned int t
 /* ADDRESS: GOLD 0x00456b50 */
 /* ADDRESS: GOLDDE 0x00456b60 */
 /* ADDRESS: GOLDDETL 0x00448d20 */
-char d3_UpdateDriftEmitter(void* emitter_arg, unsigned int tick)
+char d3ps_UpdEmitterCylinder(void* emitter_arg, unsigned int tick)
 {
 	char* emitter;
 	char* particle;
@@ -1599,7 +1592,7 @@ char d3_UpdateDriftEmitter(void* emitter_arg, unsigned int tick)
 /* ADDRESS: GOLD 0x00457450 */
 /* ADDRESS: GOLDDE 0x00457460 */
 /* ADDRESS: GOLDDETL 0x00449630 */
-unsigned char d3_StepParticleEmitter(void* emitterArg, unsigned int tick)
+unsigned char d3ps_UpdEmitterBox(void* emitterArg, unsigned int tick)
 {
 	D3_PARTICLE_EMITTER* emitter;
 	char* particle;
@@ -1781,7 +1774,7 @@ unsigned char d3_StepParticleEmitter(void* emitterArg, unsigned int tick)
 /* ADDRESS: GOLDDETL 0x00449d10 */
 /* ADDRESS: GOLD 0x00457b20 */
 /* ADDRESS: GOLDDE 0x00457b30 */
-int d3_CreateParticleEmitter(
+int d3ps_CreateEmitter(
 	int particleParameter,
 	int effectPosition,
 	int entryCount,
@@ -1797,37 +1790,37 @@ int d3_CreateParticleEmitter(
 	s = 0;
 	v = *emitterSettings;
 	if (v == D3_EMITTER_MODE_DIRECTED) {
-		s = ((D3_PARTICLE_SYSTEM * (*)(int, int, int, int, int, int) ) d3_CreateParticleSystem)(
+		s = ((D3_PARTICLE_SYSTEM * (*)(int, int, int, int, int, int) ) d3ps_Create)(
 			entryCount,
 			assetName,
 			(int) textureFlags,
 			particleSetting,
 			particleParameter,
-			(int) d3_UpdateDirectedEmitter
+			(int) d3ps_UpdEmitterSphere
 		);
 	}
 	else if (v == D3_EMITTER_MODE_DRIFT) {
-		s = ((D3_PARTICLE_SYSTEM * (*)(int, int, int, int, int, int) ) d3_CreateParticleSystem)(
+		s = ((D3_PARTICLE_SYSTEM * (*)(int, int, int, int, int, int) ) d3ps_Create)(
 			entryCount,
 			assetName,
 			(int) textureFlags,
 			particleSetting,
 			particleParameter,
-			(int) d3_UpdateDriftEmitter
+			(int) d3ps_UpdEmitterCylinder
 		);
 	}
 	else if (v == D3_EMITTER_MODE_STEPPED) {
-		s = ((D3_PARTICLE_SYSTEM * (*)(int, int, int, int, int, int) ) d3_CreateParticleSystem)(
+		s = ((D3_PARTICLE_SYSTEM * (*)(int, int, int, int, int, int) ) d3ps_Create)(
 			entryCount,
 			assetName,
 			(int) textureFlags,
 			particleSetting,
 			particleParameter,
-			(int) d3_StepParticleEmitter
+			(int) d3ps_UpdEmitterBox
 		);
 	}
 	if (s != 0) {
-		d3_SetEffectPosition((char*) s, (float*) effectPosition);
+		d3ps_SetPosition((char*) s, (float*) effectPosition);
 		particleSetting = 0xa4;
 		textureFlags = (int*) ((char*) s + EMITTER_SETTINGS);
 #ifdef NOASM

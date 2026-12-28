@@ -527,14 +527,7 @@ char* d3r_BoundingBox(char* e, int h, char* p);
 int d3t_GetFloorHeightInLine(Map* map, int* lo, int* hi, int x0, int x1, int y);
 void d3_SetObjectAngleDirect(char*, int, int, int);
 void d3r_World(char*, const float*, float*);
-int* d3_CreateParticleSystem(
-	int count,
-	const char* texture_name,
-	Bytes4 style,
-	float size,
-	int scene_object,
-	void (*update)(void)
-);
+int* d3ps_Create(int count, const char* texture_name, Bytes4 style, float size, int scene_object, void (*update)(void));
 char* d3_CreateSceneModelObject(char*, float*, float*, char*);
 void d3_ChangeObjectTransparency(char*, char*, SUNRAY_COLOR);
 void d3_SelectSceneContext(int context, int mode);
@@ -4091,10 +4084,9 @@ void* d3t_PartCreateSphereFlow(
 		memset(&f, 0, sizeof(f));
 		f.a = 0x7f;
 		f.c = (flag & 1) | 2;
-		s = (D3_PARTICLE_EMITTER*)
-			d3_CreateParticleSystem(n, name, f, aArg, (int) e, (void (*)(void)) d3t_PartUpdSphereFlow);
+		s = (D3_PARTICLE_EMITTER*) d3ps_Create(n, name, f, aArg, (int) e, (void (*)(void)) d3t_PartUpdSphereFlow);
 		if (s != 0) {
-			d3_SetEffectPosition((char*) s, (float*) d3_ZeroVec4);
+			d3ps_SetPosition((char*) s, (float*) d3_ZeroVec4);
 			s->f_0 = pos[0];
 			s->f_4 = pos[1];
 			s->f_8 = pos[2];
@@ -4282,14 +4274,14 @@ int* d3_CreateLensFlareEmitter(int parentNode, int n)
 	memset(&f, 0, sizeof(f));
 	f.c |= 2;
 	f.a = 0x7f;
-	s = d3_CreateParticleSystem(n, "Ref-Map-Linse", f, 7.0f, parentNode, (void (*)(void)) d3_UpdateLensFlareParticles);
+	s = d3ps_Create(n, "Ref-Map-Linse", f, 7.0f, parentNode, (void (*)(void)) d3_UpdateLensFlareParticles);
 	if (s != 0) {
 		v[0] = -37.0f;
 		v[1] = 35.0f;
 		v[2] = 0.0f;
 		v[3] = 0.0f;
 		d3_InitLensFlareParticles((D3_PARTICLE_EMITTER*) s, 0.9f, 4.0f, -5.0f);
-		d3_SetEffectPosition((char*) s, v);
+		d3ps_SetPosition((char*) s, v);
 	}
 	return s;
 }
@@ -4412,7 +4404,7 @@ int* d3t_PartCreateBlut(
 	memset(&flags, 0, sizeof(flags));
 	flags.c |= 2;
 	flags.a = 0x7f;
-	result = d3_CreateParticleSystem(200, "Blut", flags, 1.0f, attached_scene_object, (void (*)(void)) d3t_PartUpdBlut);
+	result = d3ps_Create(200, "Blut", flags, 1.0f, attached_scene_object, (void (*)(void)) d3t_PartUpdBlut);
 	if (result != 0) {
 		result[8] = mode * 2 | 1;
 		result[0] = z_velocity_scale;
@@ -4481,7 +4473,7 @@ int* d3t_PartCreateExp(
 	memset(&texture_flags, 0, sizeof(texture_flags));
 	texture_flags.c |= 1;
 	texture_flags.a = 0xff;
-	emitter = (D3_PARTICLE_EMITTER*) d3_CreateParticleSystem(
+	emitter = (D3_PARTICLE_EMITTER*) d3ps_Create(
 		particle_count,
 		"Explosion",
 		texture_flags,
@@ -4493,7 +4485,7 @@ int* d3t_PartCreateExp(
 		count = emitter->particleCapacity;
 		slow_particle_interval = count / 6;
 		inverse_particle_count = 1.0f / (float) count;
-		d3_SetEffectPosition((char*) emitter, emitter_position);
+		d3ps_SetPosition((char*) emitter, emitter_position);
 		emitter->f_0 = radial_extent;
 		emitter->f_4 = vertical_extent;
 		emitter->f_8 = third_shape_parameter;
@@ -4602,7 +4594,7 @@ int* d3t_PartCreateExpSmoke(
 	memset(&texture_flags, 0, sizeof(texture_flags));
 	texture_flags.a = 0x7f;
 	texture_flags.c |= 2;
-	emitter = d3_CreateParticleSystem(
+	emitter = d3ps_Create(
 		particle_count,
 		"Rauch",
 		texture_flags,
@@ -4613,7 +4605,7 @@ int* d3t_PartCreateExpSmoke(
 	if (emitter != 0) {
 		start_tick = gm_GameTicks;
 		color_variation_mask = color.d;
-		d3_SetEffectPosition((char*) emitter, emitter_position);
+		d3ps_SetPosition((char*) emitter, emitter_position);
 		emitter[0] = intensity_scale;
 		emitter[1] = vertical_peak_reference;
 		emitter[4] = *(int*) &direction[0];
@@ -4819,7 +4811,7 @@ int* d3t_PartCreateExpSpray(
 	memset(&effectFlags, 0, sizeof(effectFlags));
 	effectFlags.c |= 2;
 	effectFlags.a = 0x7f;
-	effectState = d3_CreateParticleSystem(
+	effectState = d3ps_Create(
 		particle_count,
 		"Erdbrocken_an0",
 		effectFlags,
@@ -4828,7 +4820,7 @@ int* d3t_PartCreateExpSpray(
 		(void (*)(void)) d3t_PartUpdExpSpray
 	);
 	if (effectState != 0) {
-		d3_SetEffectPosition((char*) effectState, emitter_position);
+		d3ps_SetPosition((char*) effectState, emitter_position);
 		effectState[0] = particle_scale_variation;
 		effectState[1] = gravity;
 		effectState[2] = opacity_fade_rate;

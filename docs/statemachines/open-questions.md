@@ -2325,7 +2325,7 @@ instruction, and edition differences.
 
 - Read from the GoldTL bytes at 0x531620 (sv_UpdateObjectSelection) and 0x5305d0 (sv_HandleObjects).
 - The left drag latch is state index 5 of the mouse state (symbol io_LeftButtonDoubleClicked); see app-io-mouse-left-click.
-- With addresses masked, GoldDETL 0x519fa0 and Gold 0x52bef0 equal GoldTL 0x531620 instruction for instruction; only the call targets carry other names in the Gold symbol set (d3_ClearSelectionBox, d3sm_RaycastScreenPoint) and the library routines sit at other addresses.
+- With addresses masked, GoldDETL 0x519fa0 and Gold 0x52bef0 equal GoldTL 0x531620 instruction for instruction; only the call targets carry other names in the Gold symbol set (d3_ClearSelectionBox, d3sm_Screen2SuperMap) and the library routines sit at other addresses.
 - Which characters a selection box marks is decided in d3_UpdateCharacterBoxSelection and d3_UpdateSelectionBoxCharacters, called from main_RunFrameLoop, outside this slice.
 - The gate order loop walks the 32 entries of ch_ContextCharacters and uses each entry with byte +0x188 set, not only entities whose slot flag is selected.
 - A display counter is added for a selected person only while its action record matches its owner (+0x2c) and the player is inside a building or has a building other than type 0x120 selected.
@@ -3534,7 +3534,7 @@ instruction, and edition differences.
 
 ### [d3_SelectSceneContext call phases](machines/engine3d/d3-select-scene-context-steps.md)
 
-- One body serves all four clients. GOLD d3_SelectSceneContext (0x004478e0) was read natively. It has the same steps in the same order as GOLDTL: index check against 0x40 (0x004478e9), save of the outgoing slot (stride 0x3e0), d3_InitializeSceneLevel for an empty target (0x00447b6e), MegaCam restore through d3_SetObjectPosition, d3_SetObjectAngle and d3_SetActiveCamera, supermap rebuild (d3sm_Rebuild, d3sm_CreateMap, d3_EnumObjectsUniverseNoUserData, d3sm_Destroy) and d3_SetFogMode (0x00447dde). GOLD adds two things: when the second argument is 0 and the buffer at 0x00fb9908 is in use it is freed with m_free_debug and its three globals zeroed (0x0044791e), and on every 16th switch with hardware rendering, a device and a free render lock it calls EvictManagedTextures (vtable +0x2c, 0x00447e27). Selecting the current index sets the switched flag only when the second argument is 0, as in GOLDTL.
+- One body serves all four clients. GOLD d3_SelectSceneContext (0x004478e0) was read natively. It has the same steps in the same order as GOLDTL: index check against 0x40 (0x004478e9), save of the outgoing slot (stride 0x3e0), d3_InitializeSceneLevel for an empty target (0x00447b6e), MegaCam restore through d3_SetObjectPosition, d3_SetObjectAngle and d3_SetActiveCamera, supermap rebuild (d3sm_Update, d3sm_Create, d3_EnumObjectsUniverseNoUserData, d3sm_Destroy) and d3_SetFogMode (0x00447dde). GOLD adds two things: when the second argument is 0 and the buffer at 0x00fb9908 is in use it is freed with m_free_debug and its three globals zeroed (0x0044791e), and on every 16th switch with hardware rendering, a device and a free render lock it calls EvictManagedTextures (vtable +0x2c, 0x00447e27). Selecting the current index sets the switched flag only when the second argument is 0, as in GOLDTL.
 - d3_InitSceneLevel does nothing and returns 0 when the slot still has a render list (+0xa4 nonzero); d3_SelectSceneContext ignores the result and loads the slot with an object list head of 0 and no MegaCam (d3_InitSceneLevel, first test).
 
 ### [Daily lamp fade stage](machines/engine3d/d3-daylight-lamp-stage.md)
@@ -3654,24 +3654,24 @@ instruction, and edition differences.
 
 ### [Emitter particle life phases](machines/engine3d/d3-emitter-particle-life.md)
 
-- If more than 150 ticks passed since the particle's last update, birthTick is pushed forward by the gap and the elapsed time is treated as 0, so the particle does not age across the pause (d3_UpdateDirectedEmitter:111).
-- When positionLimitZ is nonzero and the rendered z crosses it (below a negative limit, above a positive one), z is clamped to the limit and the velocity is multiplied by limitVelocityScale (d3_UpdateDirectedEmitter:148-154).
+- If more than 150 ticks passed since the particle's last update, birthTick is pushed forward by the gap and the elapsed time is treated as 0, so the particle does not age across the pause (d3ps_UpdEmitterSphere:111).
+- When positionLimitZ is nonzero and the rendered z crosses it (below a negative limit, above a positive one), z is clamped to the limit and the velocity is multiplied by limitVelocityScale (d3ps_UpdEmitterSphere:148-154).
 - Bits 0x1f of +0xd4 give an animation frame period: frame = (age / period) % frameCount.
-- The drift variant runs the same phases at d3_UpdateDriftEmitter:248-252.
+- The drift variant runs the same phases at d3ps_UpdEmitterCylinder:248-252.
 - Gold only: SetEmitterTimeAndAlpha is a script call that writes three ints at emitter+0xbc, +0xc0, +0xc4 and a float at +0xb8. Gold's emitter layout is 8 bytes shorter before these fields, so they are the fade ages and the base opacity. That mapping is inferred from the offset shift, not from a Gold struct definition.
 
 ### [Emitter particle phase oscillators](machines/engine3d/d3-emitter-particle-phase.md)
 
 - fmod keeps the sign of the dividend, so a negative rate leaves a negative phase. The integer % used here behaves the same way.
-- The same statements appear for the drift emitter at d3_UpdateDriftEmitter:180-187.
+- The same statements appear for the drift emitter at d3ps_UpdEmitterCylinder:180-187.
 
 ### [Emitter particle slot life](machines/engine3d/d3-emitter-particle-slot.md)
 
 - Return value: 0 when the emitter is one-shot (bit 0 of f_d5) and f_20 reached the spawn limit, otherwise 1. A return of 0 ends the whole effect through d3-particle-effect-lifecycle.
-- After the slot loop the call clears mask 0x20 of f_d4 and the burst mask 2 of f_d5 (d3_StepParticleEmitter:168-173), so a burst request lasts one step.
-- The call returns 1 at once without touching any slot when the emitter was already stepped at this tick (d3_StepParticleEmitter:22). A live particle whose last update lies more than 150 ticks back has its birth tick moved forward by the gap and moves 0 this step (d3_StepParticleEmitter:87-92), so particles of an emitter that was not stepped for a while do not age or jump.
-- Mask 0x40 of f_d4 gives new particles a random age so a fresh emitter does not start with all particles in phase (d3_StepParticleEmitter:69). The low five bits of f_d4 select a texture frame from the particle age (d3_StepParticleEmitter:94).
-- d3_StepParticleEmitter:139-148 (RELOC body): only the z axis is limited. When the emitter's positionLimitZ is negative and the particle's drawn z falls below it, or positive and the drawn z rises above it, the drawn z is set to the limit and the particle velocity is multiplied per axis by limitVelocityScaleX/Y/Z (+0xa4 to +0xac). The particle stays alive; its stored position is not changed.
+- After the slot loop the call clears mask 0x20 of f_d4 and the burst mask 2 of f_d5 (d3ps_UpdEmitterBox:168-173), so a burst request lasts one step.
+- The call returns 1 at once without touching any slot when the emitter was already stepped at this tick (d3ps_UpdEmitterBox:22). A live particle whose last update lies more than 150 ticks back has its birth tick moved forward by the gap and moves 0 this step (d3ps_UpdEmitterBox:87-92), so particles of an emitter that was not stepped for a while do not age or jump.
+- Mask 0x40 of f_d4 gives new particles a random age so a fresh emitter does not start with all particles in phase (d3ps_UpdEmitterBox:69). The low five bits of f_d4 select a texture frame from the particle age (d3ps_UpdEmitterBox:94).
+- d3ps_UpdEmitterBox:139-148 (RELOC body): only the z axis is limited. When the emitter's positionLimitZ is negative and the particle's drawn z falls below it, or positive and the drawn z rises above it, the drawn z is set to the limit and the particle velocity is multiplied per axis by limitVelocityScaleX/Y/Z (+0xa4 to +0xac). The particle stays alive; its stored position is not changed.
 - GOLDDETL twin at 0x00449630. No GOLD address is listed.
 - This is the stepped callback (settings word 2) of d3-particle-emitter-lifecycle; the directed and drift callbacks are in d3-emitter-particle-life.
 
@@ -3794,7 +3794,7 @@ instruction, and edition differences.
 
 ### [Interior supermap presence](machines/engine3d/d3-interior-supermap.md)
 
-- GOLD keeps the same test in d3_InflateUniverse with d3_InteriorSupermap and d3sm_Rebuild (d3_InflateUniverse:30).
+- GOLD keeps the same test in d3_InflateUniverse with d3_InteriorSupermap and d3sm_Update (d3_InflateUniverse:30).
 
 ### [Lightning flash and thunder](machines/engine3d/d3-lightning-flash.md)
 
@@ -3882,26 +3882,26 @@ instruction, and edition differences.
 ### [Particle effect object lifecycle](machines/engine3d/d3-particle-effect-lifecycle.md)
 
 - GOLDTL and GOLDDETL (0x00447ff0) share a body; GOLD (0x00455a80) has 2239 bytes. Read from GOLDTL bytes: the callback load at 0x0045274b and call at 0x00452761, the alive and alpha tests at 0x004527b5 and 0x004527bb, the material state call at 0x004528a4 and the free call at 0x00452ba5.
-- GOLDTL 0x004528b0 to 0x00452b10 only writes vertex records, clears the per texture batch counts and calls a COM method at vtable +0x2c twice (0x00452917, 0x00452a29); it writes nothing in the effect object, so it does not affect this machine. GOLD 0x00455a80 has the same lifecycle: it calls the +0x310 callback with the global at 0x006333cc (0x00455aa9) and calls d3_FreeMeshObject (0x0045632c) when there is no callback or it returns 0. Instead of drawing, GOLD queues the live particles into a sort list at 0x00fc2dc8.
+- GOLDTL 0x004528b0 to 0x00452b10 only writes vertex records, clears the per texture batch counts and calls a COM method at vtable +0x2c twice (0x00452917, 0x00452a29); it writes nothing in the effect object, so it does not affect this machine. GOLD 0x00455a80 has the same lifecycle: it calls the +0x310 callback with the global at 0x006333cc (0x00455aa9) and calls d3ps_Delete (0x0045632c) when there is no callback or it returns 0. Instead of drawing, GOLD queues the live particles into a sort list at 0x00fc2dc8.
 - Callbacks documented as child machines: d3-emitter-particle-slot, d3-blood-spray-particles, d3-bounce-particle-system, d3-lens-flare-particles, d3-explosion-particles, d3-spark-particle-respawn. d3t_PartUpdExpSpray is not covered by this machine (see d3-rock-debris-particles).
 - d3t_PartCreateExpSpray creates the system named Erdbrocken_an0 (earth clods) and sets effectState[8] = 1, the burst request that its callback consumes.
 - d3t_UpdateRain is not a +0x310 callback and is not a source of this machine: its only caller is d3t_DrawRain (call at 0x00415e7c) and it returns nothing. Read natively at 0x00415710: it moves the rain anchor to the camera, adds wind and camera motion to every drop and wraps each coordinate into the range -1 to 1 by steps of 2 (constants at 0x00662a50, 0x00662a48, 0x006629c8). A coordinate beyond -1000 or 1000 is formatted into a local buffer (Drop %li: X is %f, 0x00415a60) and set to 0. It keeps no state outside the rain record.
-- GOLD 0x00455a80 compared with GOLDTL 0x00452740 in full. Lifecycle steps are the same: no +0x310 callback or a 0 return frees the effect (GOLD d3_FreeMeshObject 0x0045632c, GOLDTL d3_FreeMeshObject 0x00452ba5); both pass the effect and one global (GOLD 0x006333cc, GOLDTL 0x006b7fac) to the callback. The draw part differs because GOLD has the software renderer: it builds a view matrix (d3r_MakeMatrix 0x00455b02) and, for each particle (stride 0x54, count +0xd0) with alive bit +0x51 bit 0 and a nonzero byte +0x4f, transforms it to view space, updates the global near and far depth (0x00fc5344, 0x00fc5338), tests it against the viewport bounds 0x00fc2930..0x00fc293c, writes four vertices (stride 0x50 at +0xdc, texture from d3_FindTextureVariant or +0xd4, colour scaled by alpha when texture flag +0x6e bit 0 is set) with clip outcode bits 0 to 3, and marks its two triangles (+0xe0, stride 0x28) visible with bit 7 of +0x24. It then appends the visible triangles, at most the free room of the sort list, to the depth sort list at 0x00fc2dc8 (count 0x00fc2dcc); with the byte at 0x00633450 clear it first recomputes the vertex fog byte +0x42 and uses a float depth key. GOLD writes no other field of the effect object, so the states and transitions of this machine hold for GOLD too.
+- GOLD 0x00455a80 compared with GOLDTL 0x00452740 in full. Lifecycle steps are the same: no +0x310 callback or a 0 return frees the effect (GOLD d3ps_Delete 0x0045632c, GOLDTL d3ps_Delete 0x00452ba5); both pass the effect and one global (GOLD 0x006333cc, GOLDTL 0x006b7fac) to the callback. The draw part differs because GOLD has the software renderer: it builds a view matrix (d3r_MakeMatrix 0x00455b02) and, for each particle (stride 0x54, count +0xd0) with alive bit +0x51 bit 0 and a nonzero byte +0x4f, transforms it to view space, updates the global near and far depth (0x00fc5344, 0x00fc5338), tests it against the viewport bounds 0x00fc2930..0x00fc293c, writes four vertices (stride 0x50 at +0xdc, texture from d3_FindTextureVariant or +0xd4, colour scaled by alpha when texture flag +0x6e bit 0 is set) with clip outcode bits 0 to 3, and marks its two triangles (+0xe0, stride 0x28) visible with bit 7 of +0x24. It then appends the visible triangles, at most the free room of the sort list, to the depth sort list at 0x00fc2dc8 (count 0x00fc2dcc); with the byte at 0x00633450 clear it first recomputes the vertex fog byte +0x42 and uses a float depth key. GOLD writes no other field of the effect object, so the states and transitions of this machine hold for GOLD too.
 
 ### [Particle emitter lifecycle](machines/engine3d/d3-particle-emitter-lifecycle.md)
 
 - Both callbacks return 1 without any work when the tick equals the stored last update tick (+0x24).
 - The expired counter is only reset at creation, so a retriggered finite emitter ends as soon as the old count still meets the limit.
-- d3_UpdateDriftEmitter (d3_UpdateDriftEmitter:1) has the same flag handling as the directed variant (d3_UpdateDriftEmitter:18,54,274-284). It differs only in spawn geometry.
-- d3_StepParticleEmitter (mode 2) lives in another file and is not modeled here.
+- d3ps_UpdEmitterCylinder (d3ps_UpdEmitterCylinder:1) has the same flag handling as the directed variant (d3ps_UpdEmitterCylinder:18,54,274-284). It differs only in spawn geometry.
+- Mode 2 uses d3ps_UpdEmitterBox and is modeled separately.
 - Other writers of the flag byte +0xd4 after creation: the script commands SetEmitterInitFill (GOLDTL 0x004105a0, mask 0x20), SetEmitterRebirthFill (0x00410600, mask 0x40) and SetEmitterIsTrigger (0x004106b0, mask 0x80), all RELOC. So a script can re-arm the one-update prewarm or switch an emitter to gated spawning while it runs; the model treats gated and prewarm as fixed. Gold keeps these flags 8 bytes earlier (TriggerEmitter sets +0xcd in TriggerEmitter).
-- TriggerEmitter (GOLDTL 0x004107b0, RELOC) sets the trigger bit for scripts after checking the handle with m_is_valid_ptr. The update callback is the +0x310 callback of the particle system, so a 0 return makes d3_UpdateAndRenderEffect free the system itself (call at 0x00452ba5, see d3-particle-effect-lifecycle).
+- TriggerEmitter (GOLDTL 0x004107b0, RELOC) sets the trigger bit for scripts after checking the handle with m_is_valid_ptr. The update callback is the +0x310 callback of the particle system, so a 0 return makes d3ps_Add2DrawingQueue free the system itself (call at 0x00452ba5, see d3-particle-effect-lifecycle).
 
 ### [Particle vertex buffer write cursor](machines/engine3d/d3-render-vertex-buffer-cursor.md)
 
-- The cursor advances by cnt, the particle count of the whole effect, after every texture group (d3_UpdateAndRenderEffect:147, native 0x00452b50 adds esi = cnt), not by the number of vertices that group wrote. An effect with several texture groups therefore skips unused space and wraps sooner.
+- The cursor advances by cnt, the particle count of the whole effect, after every texture group (d3ps_Add2DrawingQueue:147, native 0x00452b50 adds esi = cnt), not by the number of vertices that group wrote. An effect with several texture groups therefore skips unused space and wraps sooner.
 - Native GOLDTL 0x00452740 was read for the cursor logic only (compare at 0x004528bd, reset at 0x004528c3, lock flag at 0x004528eb-0x004528f7, draw at 0x00452b45, advance at 0x00452b52); it matches the C body. The rest of the function body was not compared.
-- GOLD d3_UpdateAndRenderEffect (0x00455a80) draws without this vertex buffer and has no cursor; its body is separate.
+- GOLD d3ps_Add2DrawingQueue (0x00455a80) draws without this vertex buffer and has no cursor; its body is separate.
 
 ### [Per-frame clip plane object (GOLD)](machines/engine3d/d3-gold-material-clip-plane.md)
 
@@ -4023,7 +4023,7 @@ instruction, and edition differences.
 
 ### [Scene context (universe) slot lifecycle](machines/engine3d/d3-scene-context.md)
 
-- GOLD uses a 0x3e0 byte slot, GOLDTL and GOLDDETL 0x3dc. GOLD d3_DisposeSceneContext is the same code with d3_ClearSceneState, d3_FreeMeshObject, d3fl_Dispose and d3sky_Delete as callees. GOLD d3_SelectSceneContext (0x004478e0) was read natively. It has the same steps in the same order as GOLDTL: index check against 0x40 (0x004478e9), save of the outgoing slot (stride 0x3e0), d3_InitializeSceneLevel for an empty target (0x00447b6e), MegaCam restore through d3_SetObjectPosition, d3_SetObjectAngle and d3_SetActiveCamera, supermap rebuild (d3sm_Rebuild, d3sm_CreateMap, d3_EnumObjectsUniverseNoUserData, d3sm_Destroy) and d3_SetFogMode (0x00447dde). GOLD adds two things: when the second argument is 0 and the buffer at 0x00fb9908 is in use it is freed with m_free_debug and its three globals zeroed (0x0044791e), and on every 16th switch with hardware rendering, a device and a free render lock it calls EvictManagedTextures (vtable +0x2c, 0x00447e27). Selecting the current index sets the switched flag only when the second argument is 0, as in GOLDTL.
+- GOLD uses a 0x3e0 byte slot, GOLDTL and GOLDDETL 0x3dc. GOLD d3_DisposeSceneContext is the same code with d3_ClearSceneState, d3ps_Delete, d3fl_Dispose and d3sky_Delete as callees. GOLD d3_SelectSceneContext (0x004478e0) was read natively. It has the same steps in the same order as GOLDTL: index check against 0x40 (0x004478e9), save of the outgoing slot (stride 0x3e0), d3_InitializeSceneLevel for an empty target (0x00447b6e), MegaCam restore through d3_SetObjectPosition, d3_SetObjectAngle and d3_SetActiveCamera, supermap rebuild (d3sm_Update, d3sm_Create, d3_EnumObjectsUniverseNoUserData, d3sm_Destroy) and d3_SetFogMode (0x00447dde). GOLD adds two things: when the second argument is 0 and the buffer at 0x00fb9908 is in use it is freed with m_free_debug and its three globals zeroed (0x0044791e), and on every 16th switch with hardware rendering, a device and a free render lock it calls EvictManagedTextures (vtable +0x2c, 0x00447e27). Selecting the current index sets the switched flag only when the second argument is 0, as in GOLDTL.
 - The bytes at +0x3d4 and +0x3d5 that d3t_GetFreeUniverse tests are written by callers outside this slice part (for example the init_ scene loaders). Only their reset in d3_ClearSceneState is covered here.
 - d3_Close walks all 64 slots and disposes their objects as well; it is listed with d3-engine-init.
 
@@ -4052,7 +4052,7 @@ instruction, and edition differences.
 ### [Scene frame render pass order](machines/engine3d/d3-render-scene-frame.md)
 
 - GOLDTL and GOLDDETL share this order (GOLDDETL 0x00433ae0). The order was read from the GOLDTL bytes; the call sequence matches the C.
-- GOLD (software and Direct3D 7 path, 0x0043e200, RELOC) uses a different order read from its C body: clear, floor fog and d3fl_Draw, d3_CollectFlaggedObjects, scene objects through d3_EnumObjectsUniverse, the effect list through d3_UpdateAndRenderEffect, d3sky_Draw, overlay objects, mirrored objects when bit 0x40 of the quality flags and a mirror target are set, then d3_DrawPolys. Its lock is the same counter (0x633b04).
+- GOLD (software and Direct3D 7 path, 0x0043e200, RELOC) uses a different order read from its C body: clear, floor fog and d3fl_Draw, d3_CollectFlaggedObjects, scene objects through d3_EnumObjectsUniverse, the effect list through d3ps_Add2DrawingQueue, d3sky_Draw, overlay objects, mirrored objects when bit 0x40 of the quality flags and a mirror target are set, then d3_DrawPolys. Its lock is the same counter (0x633b04).
 - GOLD d3fl_Draw is at 0x004439e0 (10143 bytes). Read natively: it returns at once when the byte at 0x00633450 or the camera at 0x00fc2dec is 0 (0x004439f0, 0x004439fd), and bit 1 of floor+0x1c70 picks full bright light (zero ambient, white diffuse) over the scene ambient and floor colours (0x00443a3b). Its calls in order are d3fl_DetermineLOD, fltx_CacheGet, ClipObject, UpdateWaterRegions, then d3_EnsureTextureSurface, dd_LockSurfaceFlags, fltx_CreateTexture, dd_UnlockSurface and d3_BuildTextureMipMaps for the tile texture, and DrawFloorWater. The per vertex and per cell arithmetic between these calls was not reversed; it sets no state this machine uses.
 - d3_UpdateFloorVisibility matches its C in the GOLDTL bytes: per cell it stores the frustum test result at +0x11 (0x00441277) and the visible byte at +0xe (0 when bit 0x40 is set, otherwise 1). For a visible cell it averages the 8 projected corner points (factor 0.125 at 0x00662a34), stores the centre and its distance from the camera (fsqrt at 0x004412f5) and counts the cell; the return value is the number of visible cells.
 
@@ -4063,7 +4063,7 @@ instruction, and edition differences.
 
 ### [Scene object dispose sequence](machines/engine3d/d3-object-dispose.md)
 
-- GOLD (0x0043c7a0) differs: slot stride 0x3e0, effects are freed with d3_FreeMeshObject by owner at +0x2e0, the global slot at 0xfb9900 is cleared when it names the object, the +0x960 and +0x964 blocks of the +0x1ec extension are freed, and light nodes are freed (scene kind 6, or kind 5 whose name starts with 'r', plus a visit of mask 0x87) before the kind 8 visit.
+- GOLD (0x0043c7a0) differs: slot stride 0x3e0, effects are freed with d3ps_Delete by owner at +0x2e0, the global slot at 0xfb9900 is cleared when it names the object, the +0x960 and +0x964 blocks of the +0x1ec extension are freed, and light nodes are freed (scene kind 6, or kind 5 whose name starts with 'r', plus a visit of mask 0x87) before the kind 8 visit.
 - FreeObjectMemory releases every draw part and part 3: every client calls FreeOneLOD (FreeObjectMemory:5-9).
 - GOLD FreeOneLOD resets transparency when alpha (+0x190) is below 0xff or bit 1 of +0x192 is set, frees the two tracked buffers, releases each material reference and the list, calls the model's release callback at +0x1e8 and releases up to three animations at +0x84 with stride 0x7c.
 
@@ -4084,8 +4084,8 @@ instruction, and edition differences.
 - GOLD only. The comment in d3_ClassifyBuildingSceneObject says the GOLDTL twin (0x514e80) uses bits 0 and 1 of another layout; ecmd_SetBlocked and ecmd_SetTransient have only GOLD addresses.
 - Both script commands log a script error (string 0x5f2968 or 0x5f2988) and return 0 when the object handle is null.
 - Other C writers of the same byte: ch_AttachObject, he_CreateAnimatedEntityMarker, d3t_CreateSun and d3_UpdateCannonProjectiles set layer 3 (|= 0xc); cm_ExReplaceCharacterModel, d2_RunKanoneUI and d2_RunChooseCityDialog set layer 1. Their target editions were not checked here.
-- d3_ExpandObjectBounds (d3_ExpandObjectBounds:8) grows the scene bounds only from objects with layer 0 or the blocked bit.
-- d3_ProjectObjectToSupermap returns 1 at once for an object without a mesh (+0x1cc null, 0x0045e213), whatever its flags; d3_ExpandObjectBounds skips it as well.
+- SuperMapFindExtentsHelper (GOLD.SuperMapFindExtentsHelper:8) grows the scene bounds only from objects with layer 0 or the blocked bit.
+- SuperMapDrawPolysHelper returns 1 at once for an object without a mesh (+0x1cc null, 0x0045e213), whatever its flags; SuperMapFindExtentsHelper skips it as well.
 
 ### [Scene object unlink and teardown](machines/engine3d/d3-object-teardown.md)
 
@@ -4106,7 +4106,7 @@ instruction, and edition differences.
 
 - ch_GetSupermap is the same logic for the scene at obj+0x88 (ch_GetSupermap:1-36).
 - gm_LoadCityMap writes scene+0xb0 directly after loading a city, with resolution 0x100 (0x80 for a floor of kind 0x40), so the city map does not go through this lazy path.
-- Other writers of scene+0xb0 for the active scene: cut_CleanupCutscene:37-39 and d2_RunParentProfessionSelection:249-251 free the map with d3sm_Destroy and zero it (ready to none outside the clear event); init_LoadGebaeudeScene:112-115 and init_LoadObjektScene:71-74 free it and rebuild it at once through ch_GetSupermapForUniverse and d3sm_Rebuild; cut_SetupBattleArena:214-216 builds it directly with d3sm_CreateMap when it is 0.
+- Other writers of scene+0xb0 for the active scene: cut_CleanupCutscene:37-39 and d2_RunParentProfessionSelection:249-251 free the map with d3sm_Destroy and zero it (ready to none outside the clear event); init_LoadGebaeudeScene:112-115 and init_LoadObjektScene:71-74 free it and rebuild it at once through ch_GetSupermapForUniverse and d3sm_Update; cut_SetupBattleArena:214-216 builds it directly with d3sm_Create when it is 0.
 - When the universe flags are exactly 2, flags & ~2 is 0: the scene context is selected and d3_InflateUniverse(0) runs, but the release and the reselection of the previous context are skipped (ch_GetSupermapForUniverse:16-29), so that context stays selected. Whether flags 2 occur was not checked.
 - The free in Gold d3_ClearAllSceneContexts (0x0050d490) was read from native code only: it walks 0x00fd7c50 in steps of 0x3e0 up to 0x00fe7450, which is scene+0xb0 of every context since d3_Universes is at 0x00fd7ba0, and calls d3sm_Destroy at 0x0050d527.
 
@@ -4182,7 +4182,7 @@ instruction, and edition differences.
 
 - Both functions were read from Europa1400Gold.exe and agree with the C text of d3_InitShadowSystem and d3_ShutdownShadowSystem.
 - The Gold functions d3_BuildShadowLodMesh (0x0045af40), d3_BuildShadowGridMesh (0x0045b500) and d3_SubmitShadowDecal (0x0045b8c0, which calls the other two) were read natively for global writes. The only globals they store are the fill counters of the two working buffers allocated by d3_InitShadowSystem: 0x00fb9220 for the position buffer at 0x00fb9258 (0x0045b214, 0x0045b632, 0x0045bca5) and 0x00fb925c for the UV buffer at 0x00fb9218 (0x0045b3ee, 0x0045b79a). Init, shutdown and d3_InvalidateAll reset both to 0, so they do not change the lifecycle state and are not modeled.
-- The supermap at 0x633df8 is created with d3sm_CreateMap(0, -(0x633dcc), 1) by d3_LoadScene (GOLD 0x0044be60, RELOC, d3_LoadScene:170) and by d3_SelectSceneContext (GOLD call at 0x00447d75) when the scene has no floor; when a floor is present both destroy it with d3sm_Destroy and clear the pointer, otherwise an existing one is rebuilt with d3sm_Rebuild.
+- The supermap at 0x633df8 is created with d3sm_Create(0, -(0x633dcc), 1) by d3_LoadScene (GOLD 0x0044be60, RELOC, d3_LoadScene:170) and by d3_SelectSceneContext (GOLD call at 0x00447d75) when the scene has no floor; when a floor is present both destroy it with d3sm_Destroy and clear the pointer, otherwise an existing one is rebuilt with d3sm_Update.
 - The TL builds have no functions with these names in this file.
 
 ### [Shadow texture cache slot](machines/engine3d/d3-shadow-texture-cache-slot.md)
@@ -4228,7 +4228,7 @@ instruction, and edition differences.
 ### [Software height viewport: mesh and triangle gates](machines/engine3d/d3sm-mesh-draw-gate.md)
 
 - Read from GoldTL 0x0045a9d0. Checked natively: the null returns at 0x0045a9e6 and 0x0045a9f4, the exclusion test, the steep test with constant 0.05 and flag 0x10, the back face test and the twelve corner tests ending at 0x0045adf7. The vertex projection adds 0.875 (0x00662e5c) to both image coordinates (0x0045ab88, 0x0045ab9b) and the widening at 0x0045ae05 to 0x0045b05f picks the corner by the neighbour table at 0x00662c7c, moves it by -0.875 times the normal and the other two by +0.875 times it, then clamps all three to 0 .. width - 1, as in the C text.
-- Both image axes are tested against viewport.width, also in the C text (d3sm_DrawMeshTriangles:96-127).
+- Both image axes are tested against viewport.width, also in the C text (SuperMapDrawPolysHelper:96-127).
 - The flag byte passed to the rasterizer packs: not excluded, object flag 8, object flag 4.
 - steps = clamp((int)(50 / viewport.ext[0] + 0.5) / 4, 1, 4) (computed at 0x0045aa30 to 0x0045aa9e) is the last argument of d3_RasterizeHeightTriangle, which stores it in d3_RasterHeightParam (0x01040620, store at 0x0045631c). d3_RasterizeTriangleSpans (0x00455d30) passes it to the span callback: d3_RasterizeHeightSpanAndMarkGrid and d3_FillDiamondAreaIfHeight (both EXACT) use it as the radius of the diamond of grid cells they mark around each covered pixel; d3_RasterizeFlatHeightSpan ignores it.
 - GOLDDETL 0x0044fa90 (same C status) has the GOLDTL instruction sequence with only relocated addresses changed.
@@ -4277,7 +4277,7 @@ instruction, and edition differences.
 
 - Nothing resets d3_CachedTerrainMap. When a floor's texture names change in place (season textures) or a new floor is allocated at the address of a freed one, the old table stays in use.
 - _strupr upper-cases the floor's stored texture names in place while the table is built.
-- GOLD d3_GetTerrainSurfaceType:11-24 is the same with the names at floor+0x1a64 instead of 0x7e24.
+- GOLD.FloorEntry2Type:11-24 is the same with the names at floor+0x1a64 instead of 0x7e24.
 
 ### [Terrain textures by season](machines/engine3d/d3-terrain-season-textures.md)
 
@@ -4382,7 +4382,7 @@ instruction, and edition differences.
 
 ### [World scene and terrain load sequence](machines/engine3d/d3-load-scene-and-terrain.md)
 
-- GOLD (0x0051d300) has the same order with d3_LoadScene and d3sm_CreateMap, adds d3fl_SetTextureSize(0x80) and uses d3_BindBuildingSceneObjects plus the callback at 0x51d560 for the two visits.
+- GOLD (0x0051d300) has the same order with d3_LoadScene and d3sm_Create, adds d3fl_SetTextureSize(0x80) and uses d3_BindBuildingSceneObjects plus the callback at 0x51d560 for the two visits.
 
 ### [Chronicle command line](machines/events/history-command-dispatch.md)
 
@@ -5228,7 +5228,7 @@ instruction, and edition differences.
 - The record of state 5 holds an entity id and is resolved with gm_LookupEntityRecordById; all other states use the 32 slot battle table.
 - cm_SendCutCommand55 codes are named in cutscene_action_ids.h: 1 QUEUE_HIDE_CHARACTER, 2 START_COMBAT_ATTACK, 3 UPDATE_CONQUER_FLAG, 4 START_GROUND_COLLECT_ACTION, 5 START_GROUND_PICKUP_ANIMATION, 6 CANCEL_ENTITY_ACTION_QUEUE, 7 CANCEL_ACTOR_ACTIONS.
 - A flag object that is missing from the scene is not handled in state 4: native and C both go on to read it. The machine has no transition for that case.
-- Quirk in native and C: the first distance test of state 3 reads the goal vector before d3_GridPointToWorld has filled it (0x004d97b3).
+- Quirk in native and C: the first distance test of state 3 reads the goal vector before d3sm_SuperMap23D has filled it (0x004d97b3).
 - In state 6 a missing loot object makes the code send the finish command and still run the phase code of that frame.
 - If cut_CombatCancelledEntity is set the whole update returns before touching any record.
 - The order event is modelled from the idle and halt states. Orders can overwrite any state; the writers are outside this file set.
@@ -5945,7 +5945,7 @@ instruction, and edition differences.
 - All four commands return 0 in every case.
 - SetEmitterMaxTrigger (GOLDTL 0x00410760, RELOC) writes the same float at +0xb4 from its integer argument without the 0.01 factor (SetEmitterMaxTrigger:14), so scale_percent is also overwritten by that command. Which meaning the field has for the particle code was not established here. TriggerEmitter sets mask 2 of +0xd5, the byte that holds trigger-once.
 - GOLD keeps the same bits 8 bytes lower. SetEmitterFlags (0x0040f5d0, RELOC) writes the scale at +0xac and the five fields at +0xcc, SetEmitterTextureMode (0x0040f750) the texture mode at +0xcc, SetEmitterTriggerOnce (0x0040f800, RELOC) bit 0 of +0xcd and TriggerEmitter (0x0040f8a0, RELOC) bit 1 of +0xcd. SetEmitterIsTrigger, read natively at 0x0040f7a0, checks the handle and writes bit 7 of +0xcc (0x0040f7ea).
-- A new emitter gets its bits from the settings block that CreateEmitter (GOLDTL 0x0040fea0, RELOC) builds and d3_CreateParticleEmitter copies to the system at +0x34: the block is zeroed and only its flag byte (block +0xa0, system +0xd4) gets 0x20. So a script emitter starts with flag5 set (the bit that d3-particle-emitter-lifecycle calls prewarm), texture mode 0, flag6, is-trigger, trigger-once and the trigger bit clear.
+- A new emitter gets its bits from the settings block that CreateEmitter (GOLDTL 0x0040fea0, RELOC) builds and d3ps_CreateEmitter copies to the system at +0x34: the block is zeroed and only its flag byte (block +0xa0, system +0xd4) gets 0x20. So a script emitter starts with flag5 set (the bit that d3-particle-emitter-lifecycle calls prewarm), texture mode 0, flag6, is-trigger, trigger-once and the trigger bit clear.
 
 ### [Pool item iterator](machines/runtime/runtime-m-pool-iterator.md)
 

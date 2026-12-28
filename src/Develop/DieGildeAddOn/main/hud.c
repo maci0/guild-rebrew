@@ -9360,7 +9360,7 @@ typedef struct {
 
 /* removed conflicting: void* evt_FindScriptById(int); */
 /* removed conflicting: int evt_RequestScriptExit(char*); */
-char d3sm_RaycastScreenPoint(int, int, int, int*, int*);
+char d3sm_Screen2SuperMap(int, int, int, int*, int*);
 void d2_AddDisplayCounter(int key, int amt);
 void ResetDisplayCounters(void);
 int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short* object, int actor);
@@ -9483,7 +9483,7 @@ L6d3:
 		u.offs[7][1] = one;
 		u.offs[8][0] = -1;
 		u.offs[8][1] = one;
-		if (d3sm_RaycastScreenPoint(
+		if (d3sm_Screen2SuperMap(
 				(int) map,
 				io_MouseTable.io_ActiveCursorX,
 				(*(short*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x2)),
@@ -13743,8 +13743,8 @@ void cut_PlayHitReaction(char* o)
 
 int cut_UpdateActiveBombs(void);
 /* removed conflicting: void sb_PlayByName(int, char*, int, int, int, int, int); */
-char d3sm_RaycastScreenPoint(int, int, int, int*, int*);
-char d3_GridPointToWorld(int, int, int, char*);
+char d3sm_Screen2SuperMap(int, int, int, int*, int*);
+char d3sm_SuperMap23D(int, int, int, char*);
 void d3_SpawnBombObject(char*);
 /* removed conflicting: void io_ClearInputButtonFlags(int); */
 
@@ -13767,8 +13767,8 @@ void gm_HandleCannonAimInput(void)
 		}
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 			p = *(int*) (((char*) d3_ActiveScene) + 0xb0);
-			if (d3sm_RaycastScreenPoint(p, d2_CursorScreenX, d2_CursorScreenY, &b, &a) != 0 &&
-				d3_GridPointToWorld(p, b, a, buf) != 0) {
+			if (d3sm_Screen2SuperMap(p, d2_CursorScreenX, d2_CursorScreenY, &b, &a) != 0 &&
+				d3sm_SuperMap23D(p, b, a, buf) != 0) {
 				d3_SpawnBombObject(buf);
 			}
 			io_ClearInputButtonFlags(0x10);

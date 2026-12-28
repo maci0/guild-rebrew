@@ -51,7 +51,7 @@ int gm_IsWarehouse(unsigned char*);
 void d3r_World(int, int, void*);
 void ch_Action(char*, int, int);
 int ch_PlayAnimation(char*, char*, int);
-void d3_GridPointToWorld(char*, int, int, float*);
+void d3sm_SuperMap23D(char*, int, int, float*);
 /* SIZE 0xa4 */
 int d3_CollectSceneObjectsByName(char*, pickctx*);
 
@@ -553,10 +553,10 @@ int ch_GenerateNearbyWalkablePoints(float* position, int count, float* out)
 			ny = 2;
 		}
 		if (ch_FindUnblocked(grid, position, position, nx, ny, &nx, &ny, 0x258, 0) != 0) {
-			d3_GridPointToWorld(grid, nx, ny, out + idx * 4);
+			d3sm_SuperMap23D(grid, nx, ny, out + idx * 4);
 		}
 		else {
-			d3_GridPointToWorld(grid, x, y, out + idx * 4);
+			d3sm_SuperMap23D(grid, x, y, out + idx * 4);
 		}
 	}
 	return count;

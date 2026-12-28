@@ -590,7 +590,7 @@ Machine: [Text formatting directives (io_FormatTextBuffer)](machines/app/app-io-
 
 The terrain cache tests 15 substrings to classify a nonempty texture name. The last substring is empty, so any name that misses all earlier entries is assigned surface type 14 instead of keeping the default.
 
-Machine: [Terrain surface type cache](machines/engine3d/d3-terrain-surface-type-cache.md) · Evidence: `GOLDTL 0x0045a2e0`, `GOLDTL 0x00662dc8`, `d3sm_GetCellMaterial:13` · Basis: byte-verified C source
+Machine: [Terrain surface type cache](machines/engine3d/d3-terrain-surface-type-cache.md) · Evidence: `GOLDTL 0x0045a2e0`, `GOLDTL 0x00662dc8`, `FloorEntry2Type:13` · Basis: byte-verified C source
 
 ### A comma can leave a global script variable undeclared
 

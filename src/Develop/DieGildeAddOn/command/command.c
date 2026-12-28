@@ -864,7 +864,7 @@ extern unsigned char gm_PlayerCount;
 extern signed char gm_SelectedMissionIndex;
 int tb_FunctionPaused(void* fn);
 int tb_PauseFunction(void* fn, int flag);
-void d3sm_Rebuild(int a, int b);
+void d3sm_Update(int a, int b);
 void d2_ShowStatusBanner(char* a);
 void gm_IncrementMissionActionCount(char*, int);
 void gm_AddNeighborhoodLawEffect(int, char, unsigned int*, unsigned int*);
@@ -10483,7 +10483,7 @@ int cm_ExSysMessage(char* pkt, char* out)
 		case 12:
 			saved = *(int*) &d3_CurrentContextIndex;
 			d3_SelectSceneContext(0, 1);
-			d3sm_Rebuild(*(int*) (*(int*) &d3_ActiveScene + 0xb0), *(int*) &d3_CurrentFloor);
+			d3sm_Update(*(int*) (*(int*) &d3_ActiveScene + 0xb0), *(int*) &d3_CurrentFloor);
 			d3_SelectSceneContext(saved, 1);
 			*(char**) &ch_PathGridSceneCache = 0;
 			break;

@@ -25,6 +25,7 @@ prefix is attested. A `fio_` infix identifies module file I/O, as in
 | `tb_` | Timebase and multimedia timer callbacks |
 | `rndm_`, `rndu_`, `rndv_` | Random event handlers, inventory helper, and dispatch |
 | `d2_`, `d3_`, `d3q_`, `txt_`, `lc_`, `rd_` | UI, renderer, scene quadtree, text, location, records |
+| `d3sm_`, `d3ps_` | Supermaps, particle systems |
 | `sv_`, `io_`, `init_`, `main_`, `nt_`, `ob_`, `gs_`, `am_` | Client state, I/O, startup, main loop, network, objects, court, method registry |
 | `evt_`, `ecmd_`, `hst_`, `msx_`, `sfx_`, `sb_`, `sbs_`, `d3snd_` | Event scripts, event commands, script host, MSX, sound effects, sample banks, D3 sound |
 
@@ -140,7 +141,9 @@ Update affected [atlas descriptions and evidence](statemachines/AUTHORING.md)
 with source renames and moves. Run `bun run refs`, `bun run check`, and
 `bun run build` in `tools/fsm-atlas`. Commit the atlas changes with the source.
 When reusing a spelling for another definition, refresh references to the
-first definition before assigning the spelling again.
+first definition before assigning the spelling again. Renderer-specific definitions
+may share an attested name when native callers establish the same role. Qualify
+body-level atlas references by edition where the implementations differ.
 
 Keep the current identifier when its rename changes the raw link. Record the
 attested spelling, backing storage or definition, and the observed drift in

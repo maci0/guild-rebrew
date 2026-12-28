@@ -17,7 +17,7 @@ DEVELOP = ROOT / "src/Develop"
 
 EXPECTED = {
     "Units/d3/d3_particle.c": {
-        "d3_SetEffectPosition": [
+        "d3ps_SetPosition": [
             ("GOLD", "0x00455a10"),
             ("GOLDTL", "0x004526d0"),
             ("GOLDDETL", "0x00447f80"),
@@ -62,7 +62,7 @@ EXPECTED = {
         ]
     },
     "Units/d3/d3_supermap.c": {
-        "d3sm_CreateMap": [
+        "d3sm_Create": [
             ("GOLD", "0x0045eea0"),
             ("GOLDTL", "0x0045b700"),
             ("GOLDDETL", "0x004507c0"),

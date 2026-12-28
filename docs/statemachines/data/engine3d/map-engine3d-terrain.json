@@ -64,7 +64,7 @@
       "basis": "source"
     },
     {
-      "function": "d3sm_GetCellMaterial",
+      "function": "FloorEntry2Type",
       "module": "GOLDTL",
       "va": "0x0045a2e0",
       "status": "RELOC",
@@ -204,7 +204,7 @@
     {
       "id": "d3-terrain-surface-type-cache",
       "label": "Terrain surface type cache",
-      "doc": "The surface type of a floor cell, which the supermap build (d3sm_BuildFromTerrain, GOLD d3_ResampleTerrainSupermap) stores per supermap cell, comes from the texture layer of the cell.",
+      "doc": "The surface type of a floor cell, which DrawFloor2SuperMap stores per supermap cell, comes from the texture layer of the cell.",
       "machine": "d3-terrain-surface-type-cache"
     },
     {

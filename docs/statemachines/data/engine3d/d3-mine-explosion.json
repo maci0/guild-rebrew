@@ -106,7 +106,7 @@
         "d3fl_CalcDivision",
         "d3fl_CalcLight",
         "sb_PlayByName",
-        "d3_GridPointToWorld",
+        "d3sm_SuperMap23D",
         "cut_rnd",
         "d3_ScheduleActionTimer",
         "cut_HandleUnitDefeat",

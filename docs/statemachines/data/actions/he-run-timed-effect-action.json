@@ -93,7 +93,7 @@
       "id": "cx",
       "label": "-1/-2 Cancel requested",
       "value": "-1, -2",
-      "doc": "A cancel or abort request is stored in action_state. The next call frees a still tracked effect object with d3_FreeMeshObject, then the record."
+      "doc": "A cancel or abort request is stored in action_state. The next call frees a still tracked effect object with d3ps_Delete, then the record."
     },
     {
       "id": "freed",
@@ -120,7 +120,7 @@
       "calls": [
         "m_is_valid_ptr",
         "d3_SelectSceneContext",
-        "d3_FreeMeshObject",
+        "d3ps_Delete",
         "he_FreeAction"
       ],
       "src": "he_RunTimedEffectAction:49",

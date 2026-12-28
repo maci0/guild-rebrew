@@ -32,7 +32,7 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Resolution passed to d3sm_CreateMap for tp_ch_PathGrid."
+      "doc": "Resolution passed to d3sm_Create for tp_ch_PathGrid."
     },
     {
       "name": "ret",
@@ -142,7 +142,7 @@
         "grid_res = floor_kind == 0x40 ? 0x80 : 0x100"
       ],
       "calls": [
-        "d3sm_CreateMap"
+        "d3sm_Create"
       ],
       "doc": "Floor kind 0x40 gives a 0x80 grid, every other kind 0x100. The third argument is 2.",
       "src": "d3_LoadSceneAndTerrain:12"
@@ -173,6 +173,6 @@
     }
   ],
   "notes": [
-    "GOLD (0x0051d300) has the same order with d3_LoadScene and d3sm_CreateMap, adds d3fl_SetTextureSize(0x80) and uses d3_BindBuildingSceneObjects plus the callback at 0x51d560 for the two visits."
+    "GOLD (0x0051d300) has the same order with d3_LoadScene and d3sm_Create, adds d3fl_SetTextureSize(0x80) and uses d3_BindBuildingSceneObjects plus the callback at 0x51d560 for the two visits."
   ]
 }

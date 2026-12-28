@@ -1630,8 +1630,8 @@ void d3_ChangeObjectTransparency(char*, char*, Key4_5988b0);
 void d2_ShowStatusBanner(char*);
 void d3l_Calc(unsigned char);
 int gm_CalcBuildingCost(int, int);
-char d3sm_RaycastScreenPoint(int, int, int, int*, int*);
-char d3_GridPointToWorld(char*, int, int, float*);
+char d3sm_Screen2SuperMap(int, int, int, int*, int*);
+char d3sm_SuperMap23D(char*, int, int, float*);
 void* d2_RunCityScrollMapDialog(int, char*, int, void*, int);
 
 #if defined(REBREW_GOLD)
@@ -5121,7 +5121,7 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 					int iGitterZ;
 
 #if defined(REBREW_GOLD)
-					cTreffer = d3sm_RaycastScreenPoint(
+					cTreffer = d3sm_Screen2SuperMap(
 						(int) pKontext,
 						io_MouseTable.io_ActiveCursorX,
 						(*(short*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x2)),
@@ -5129,7 +5129,7 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 						&iGitterZ
 					);
 					if (cTreffer != 0) {
-						cTreffer = d3_GridPointToWorld(pKontext, iKennung2, iGitterZ, fPos);
+						cTreffer = d3sm_SuperMap23D(pKontext, iKennung2, iGitterZ, fPos);
 					}
 					if (cTreffer != 0) {
 						d3_SetObjectPosition(pAktuell, fPos);
@@ -5137,14 +5137,14 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 					}
 					d3l_CalcObject(pAktuell);
 #else
-					if (d3sm_RaycastScreenPoint(
+					if (d3sm_Screen2SuperMap(
 							(int) pKontext,
 							io_MouseTable.io_ActiveCursorX,
 							(*(short*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x2)),
 							&iKennung2,
 							&iGitterZ
 						) != 0 &&
-						d3_GridPointToWorld(pKontext, iKennung2, iGitterZ, fPos) != 0) {
+						d3sm_SuperMap23D(pKontext, iKennung2, iGitterZ, fPos) != 0) {
 						d3_SetObjectPosition(pAktuell, fPos);
 						d3t_DropObject(pAktuell, 1, 0);
 					}

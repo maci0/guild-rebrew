@@ -3048,7 +3048,7 @@ struct D3_FLOOR_HEADER_GOLD {
 	unsigned char lo : 2;
 	unsigned char mode : 3;
 };
-struct D3SM* d3sm_CreateMap(int, int, int);
+struct D3SM* d3sm_Create(int, int, int);
 char d3_EnumObjectsUniverseNoUserData(char*, char*, unsigned int, void (*)(char*));
 void d3fl_SetTextureSize(unsigned int);
 
@@ -3067,13 +3067,13 @@ int d3_LoadSceneAndTerrain(void* stream)
 	d3_SelectSceneContext(0, 0);
 	/* NOLINTNEXTLINE(bugprone-branch-clone): the native code repeats this branch body; merging the branches changes the jump layout */
 	if (((struct D3_FLOOR_HEADER_GOLD*) d3_CurrentFloor)->kind == 0x80) {
-		*(struct D3SM**) ((char*) d3_SceneCtxData.d3_Universes + 0xb0) = d3sm_CreateMap(d3_CurrentFloor, 0x100, 2);
+		*(struct D3SM**) ((char*) d3_SceneCtxData.d3_Universes + 0xb0) = d3sm_Create(d3_CurrentFloor, 0x100, 2);
 	}
 	else if (((struct D3_FLOOR_HEADER_GOLD*) d3_CurrentFloor)->kind == 0x40) {
-		*(struct D3SM**) ((char*) d3_SceneCtxData.d3_Universes + 0xb0) = d3sm_CreateMap(d3_CurrentFloor, 0x80, 2);
+		*(struct D3SM**) ((char*) d3_SceneCtxData.d3_Universes + 0xb0) = d3sm_Create(d3_CurrentFloor, 0x80, 2);
 	}
 	else {
-		*(struct D3SM**) ((char*) d3_SceneCtxData.d3_Universes + 0xb0) = d3sm_CreateMap(d3_CurrentFloor, 0x100, 2);
+		*(struct D3SM**) ((char*) d3_SceneCtxData.d3_Universes + 0xb0) = d3sm_Create(d3_CurrentFloor, 0x100, 2);
 	}
 	save = d3_CurrentContextIndex;
 	d3_SelectSceneContext(0, 0);
@@ -3121,13 +3121,13 @@ int d3_LoadSceneAndTerrain(void* stream)
 	d3_SelectSceneContext(0, 0);
 	/* NOLINTNEXTLINE(bugprone-branch-clone): the native code repeats this branch body; merging the branches changes the jump layout */
 	if (((struct D3_FLOOR_HEADER*) d3_CurrentFloor)->kind == 0x80) {
-		*(char**) ((char*) d3_SceneCtxData.d3_Universes + 0xb0) = d3sm_CreateMap((int*) d3_CurrentFloor, 0x100, 2);
+		*(char**) ((char*) d3_SceneCtxData.d3_Universes + 0xb0) = d3sm_Create((int*) d3_CurrentFloor, 0x100, 2);
 	}
 	else if (((struct D3_FLOOR_HEADER*) d3_CurrentFloor)->kind == 0x40) {
-		*(char**) ((char*) d3_SceneCtxData.d3_Universes + 0xb0) = d3sm_CreateMap((int*) d3_CurrentFloor, 0x80, 2);
+		*(char**) ((char*) d3_SceneCtxData.d3_Universes + 0xb0) = d3sm_Create((int*) d3_CurrentFloor, 0x80, 2);
 	}
 	else {
-		*(char**) ((char*) d3_SceneCtxData.d3_Universes + 0xb0) = d3sm_CreateMap((int*) d3_CurrentFloor, 0x100, 2);
+		*(char**) ((char*) d3_SceneCtxData.d3_Universes + 0xb0) = d3sm_Create((int*) d3_CurrentFloor, 0x100, 2);
 	}
 	save = d3_CurrentContextIndex;
 	d3_SelectSceneContext(0, 0);

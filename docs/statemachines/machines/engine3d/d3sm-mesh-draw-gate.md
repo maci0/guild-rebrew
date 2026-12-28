@@ -4,7 +4,7 @@ Generated from [`data/engine3d/d3sm-mesh-draw-gate.json`](../../data/engine3d/d3
 
 [Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Frame and scene rendering](map-engine3d-frame.md)
 
-d3sm_DrawMeshTriangles draws one mesh into a small software depth image (the d3sm viewport, used for shadow and height maps). A mesh is skipped when the viewport's pass flags hit the object's exclusion bits. Each triangle is drawn normally, widened when nearly vertical, or skipped when it faces away or has a corner outside the image.
+SuperMapDrawPolysHelper draws one mesh into a small software depth image (the d3sm viewport, used for shadow and height maps). A mesh is skipped when the viewport's pass flags hit the object's exclusion bits. Each triangle is drawn normally, widened when nearly vertical, or skipped when it faces away or has a corner outside the image.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/d3sm-mesh-draw-gate)
 
@@ -60,7 +60,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `draw-mesh` | d3sm_DrawMeshTriangles(object, viewport) | One mesh is submitted. |
+| `draw-mesh` | SuperMapDrawPolysHelper(object, viewport) | One mesh is submitted. |
 | `triangle` | next triangle | The loop reaches one triangle of the mesh. |
 
 ## Variables
@@ -80,12 +80,12 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3sm_DrawMeshTriangles` | native disassembly | EXACT | GOLDTL `0x0045a9d0` | [`d3_supermap.c`](../../../../src/Develop/Units/d3/d3_supermap.c) |
+| `SuperMapDrawPolysHelper` | native disassembly | EXACT | GOLDTL `0x0045a9d0` | [`d3_supermap.c`](../../../../src/Develop/Units/d3/d3_supermap.c) |
 
 ## Notes
 
 - Read from GoldTL 0x0045a9d0. Checked natively: the null returns at 0x0045a9e6 and 0x0045a9f4, the exclusion test, the steep test with constant 0.05 and flag 0x10, the back face test and the twelve corner tests ending at 0x0045adf7. The vertex projection adds 0.875 (0x00662e5c) to both image coordinates (0x0045ab88, 0x0045ab9b) and the widening at 0x0045ae05 to 0x0045b05f picks the corner by the neighbour table at 0x00662c7c, moves it by -0.875 times the normal and the other two by +0.875 times it, then clamps all three to 0 .. width - 1, as in the C text.
-- Both image axes are tested against viewport.width, also in the C text (d3sm_DrawMeshTriangles:96-127).
+- Both image axes are tested against viewport.width, also in the C text (SuperMapDrawPolysHelper:96-127).
 - The flag byte passed to the rasterizer packs: not excluded, object flag 8, object flag 4.
 - steps = clamp((int)(50 / viewport.ext[0] + 0.5) / 4, 1, 4) (computed at 0x0045aa30 to 0x0045aa9e) is the last argument of d3_RasterizeHeightTriangle, which stores it in d3_RasterHeightParam (0x01040620, store at 0x0045631c). d3_RasterizeTriangleSpans (0x00455d30) passes it to the span callback: d3_RasterizeHeightSpanAndMarkGrid and d3_FillDiamondAreaIfHeight (both EXACT) use it as the radius of the diamond of grid cells they mark around each covered pixel; d3_RasterizeFlatHeightSpan ignores it.
 - GOLDDETL 0x0044fa90 (same C status) has the GOLDTL instruction sequence with only relocated addresses changed.

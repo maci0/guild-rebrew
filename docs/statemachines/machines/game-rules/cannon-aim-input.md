@@ -56,8 +56,8 @@ stateDiagram-v2
 | 4 | Left click? | automatic | `left_pressed && character_hovered` | Right click? | The shot is heard and the character under the mouse reacts to being hit. The selected person is cleared. | `shots++`<br>`hits++` | `sb_PlayByName` `cut_PlayHitReaction` | `gm_HandleCannonAimInput:12` |
 | 5 | Left click? | automatic | `left_pressed` | Right click? | The shot is heard but nobody is under the mouse. The selected person is cleared. | `shots++` | `sb_PlayByName` | `gm_HandleCannonAimInput:12` |
 | 6 | Left click? | automatic |  | Right click? | The left button was not pressed, so no shot is fired. |  |  | `gm_HandleCannonAimInput:12` |
-| 7 | Right click? | automatic | `right_released && ground_hit` | Aiming | A bomb appears on the ground where the player pointed, and the click is consumed. | `bombs++` | `d3sm_RaycastScreenPoint` `d3_GridPointToWorld` `d3_SpawnBombObject` `io_ClearInputButtonFlags` | `gm_HandleCannonAimInput:19` |
-| 8 | Right click? | automatic | `right_released` | Aiming | The ray met no ground, or the hit point has no grid position. The click is consumed without effect. |  | `d3sm_RaycastScreenPoint` `d3_GridPointToWorld` `io_ClearInputButtonFlags` | `gm_HandleCannonAimInput:19` |
+| 7 | Right click? | automatic | `right_released && ground_hit` | Aiming | A bomb appears on the ground where the player pointed, and the click is consumed. | `bombs++` | `d3sm_Screen2SuperMap` `d3sm_SuperMap23D` `d3_SpawnBombObject` `io_ClearInputButtonFlags` | `gm_HandleCannonAimInput:19` |
+| 8 | Right click? | automatic | `right_released` | Aiming | The ray met no ground, or the hit point has no grid position. The click is consumed without effect. |  | `d3sm_Screen2SuperMap` `d3sm_SuperMap23D` `io_ClearInputButtonFlags` | `gm_HandleCannonAimInput:19` |
 | 9 | Right click? | automatic |  | Aiming | The right button was not released, so no bomb is placed. |  |  | `gm_HandleCannonAimInput:19` |
 
 ## Events

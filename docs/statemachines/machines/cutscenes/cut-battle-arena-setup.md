@@ -87,7 +87,7 @@ stateDiagram-v2
 | 14 | Prepare map | advance |  | Spawn fighters | No cart bookkeeping is needed. |  | `cut_SpawnCombatActor` `SelectTextureSet` | `0x004d2608` |
 | 15 | Sync raided carts | advance |  | Spawn fighters | All queued commands are confirmed. |  | `cut_SpawnCombatActor` `SelectTextureSet` | `0x004d2604` |
 | 16 | Spawn fighters | advance |  | Place carts and goods | The units standing in the arena scene are collected into ch_ContextCharacters. |  | `d3_EnumObjectsUniverseNoUserData` `d3_FindSceneObject` `d3_SetObjectVisible` `gm_ShuffleBytes` `gm_ff_Objekt` `gm_FindRecordById` `gm_fn_Objekt` `d3r_World` `d3_LoadObjectFile` `d3_SetObjectPosition` `d3_SetSubtreeVisible` | `0x004d270b` |
-| 17 | Place carts and goods | advance |  | Block border | Carts and crates are placed. |  | `d3sm_Rebuild` | `0x004d297a` |
+| 17 | Place carts and goods | advance |  | Block border | Carts and crates are placed. |  | `d3sm_Update` | `0x004d297a` |
 | 18 | Block border | advance |  | Arena ready | The rim is blocked. |  | `gm_GetBuildingTechEffect` | `0x004d2a21` |
 
 ## Events

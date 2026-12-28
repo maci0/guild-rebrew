@@ -160,7 +160,7 @@
       "id": "t12",
       "label": "12 rebuild scene",
       "value": "12",
-      "doc": "Selects scene context 0, calls d3sm_Rebuild, restores the context and clears the pointer at 0x6b5c54."
+      "doc": "Selects scene context 0, calls d3sm_Update, restores the context and clears the pointer at 0x6b5c54."
     },
     {
       "id": "t13",
@@ -476,7 +476,7 @@
       ],
       "calls": [
         "d3_SelectSceneContext",
-        "d3sm_Rebuild"
+        "d3sm_Update"
       ],
       "src": "0x004c97c6",
       "doc": "The 3D scene is rebuilt, for example after a load."

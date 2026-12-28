@@ -294,7 +294,7 @@
     {
       "id": "d3-object-supermap-flags",
       "label": "Scene object supermap flags",
-      "doc": "In GOLD, byte +0x212 of a scene object carries a two-bit transient layer (bits 2 and 3) and a blocked bit (0x10). d3_ProjectObjectToSupermap leaves an object out of the supermap when its layer shares a bit with the supermap's layer mask (+0x30) and it is not blocked; d3_ExpandObjectBounds likewise counts only objects with layer 0 or the blocked bit.",
+      "doc": "In GOLD, byte +0x212 of a scene object carries a two-bit transient layer (bits 2 and 3) and a blocked bit (0x10). SuperMapDrawPolysHelper leaves an object out of the supermap when its layer shares a bit with the supermap's layer mask (+0x30) and it is not blocked; SuperMapFindExtentsHelper likewise counts only objects with layer 0 or the blocked bit.",
       "machine": "d3-object-supermap-flags"
     },
     {

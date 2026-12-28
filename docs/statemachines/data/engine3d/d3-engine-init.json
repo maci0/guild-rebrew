@@ -106,7 +106,7 @@
       "calls": [
         "d3_SelectSceneContext",
         "d3_DisposeObject",
-        "d3_FreeMeshObject",
+        "d3ps_Delete",
         "d3_ReleaseRenderDeviceContext",
         "d3sky_Delete",
         "m_free_debug",

@@ -4,7 +4,7 @@ Generated from [`data/engine3d/d3-object-supermap-flags.json`](../../data/engine
 
 [Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Scene objects](map-engine3d-objects.md)
 
-In GOLD, byte +0x212 of a scene object carries a two-bit transient layer (bits 2 and 3) and a blocked bit (0x10). d3_ProjectObjectToSupermap leaves an object out of the supermap when its layer shares a bit with the supermap's layer mask (+0x30) and it is not blocked; d3_ExpandObjectBounds likewise counts only objects with layer 0 or the blocked bit. Scripts set both through the ecmd_SetTransient and ecmd_SetBlocked commands.
+In GOLD, byte +0x212 of a scene object carries a two-bit transient layer (bits 2 and 3) and a blocked bit (0x10). SuperMapDrawPolysHelper leaves an object out of the supermap when its layer shares a bit with the supermap's layer mask (+0x30) and it is not blocked; SuperMapFindExtentsHelper likewise counts only objects with layer 0 or the blocked bit. Scripts set both through the ecmd_SetTransient and ecmd_SetBlocked commands.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/d3-object-supermap-flags)
 
@@ -80,7 +80,7 @@ stateDiagram-v2
 | `set-transient` | ecmd_SetTransient(obj, tag) | Script command registered by ecmd_d3_Open. |
 | `set-blocked` | ecmd_SetBlocked(obj, tag) | Script command registered by ecmd_d3_Open. |
 | `mark-building` | d3_ClassifyBuildingSceneObject(obj) | Scene walk callback over objects whose name starts with gb_ (building parts). |
-| `project` | d3_ProjectObjectToSupermap(obj, smap) | The supermap (height and walk map) is rebuilt from the scene objects. |
+| `project` | SuperMapDrawPolysHelper(obj, smap) | The supermap (height and walk map) is rebuilt from the scene objects. |
 
 ## Variables
 
@@ -101,13 +101,13 @@ stateDiagram-v2
 | `ecmd_SetBlocked` | C source | EXACT | GOLD `0x0040eef0` | [`commands_d3.c`](../../../../src/Develop/Units/script/commands_d3.c) |
 | `ResetObject` | C source | EXACT | GOLD `0x0043ce60` | [`d3_engine.c`](../../../../src/Develop/Units/d3/d3_engine.c) |
 | `d3_ClassifyBuildingSceneObject` | C source | EXACT | GOLD `0x00511730` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
-| `d3_ExpandObjectBounds` | C source | EXACT | GOLD `0x0045e170` | [`d3_supermap.c`](../../../../src/Develop/Units/d3/d3_supermap.c) |
-| `d3_ProjectObjectToSupermap` | native disassembly | RELOC | GOLD `0x0045e200` | [`d3_supermap.c`](../../../../src/Develop/Units/d3/d3_supermap.c) |
+| `SuperMapFindExtentsHelper` | C source | EXACT | GOLD `0x0045e170` | [`d3_supermap.c`](../../../../src/Develop/Units/d3/d3_supermap.c) |
+| `SuperMapDrawPolysHelper` | native disassembly | EXACT | GOLD `0x0045e200` | [`d3_supermap.c`](../../../../src/Develop/Units/d3/d3_supermap.c) |
 
 ## Notes
 
 - GOLD only. The comment in d3_ClassifyBuildingSceneObject says the GOLDTL twin (0x514e80) uses bits 0 and 1 of another layout; ecmd_SetBlocked and ecmd_SetTransient have only GOLD addresses.
 - Both script commands log a script error (string 0x5f2968 or 0x5f2988) and return 0 when the object handle is null.
 - Other C writers of the same byte: ch_AttachObject, he_CreateAnimatedEntityMarker, d3t_CreateSun and d3_UpdateCannonProjectiles set layer 3 (|= 0xc); cm_ExReplaceCharacterModel, d2_RunKanoneUI and d2_RunChooseCityDialog set layer 1. Their target editions were not checked here.
-- d3_ExpandObjectBounds (d3_ExpandObjectBounds:8) grows the scene bounds only from objects with layer 0 or the blocked bit.
-- d3_ProjectObjectToSupermap returns 1 at once for an object without a mesh (+0x1cc null, 0x0045e213), whatever its flags; d3_ExpandObjectBounds skips it as well.
+- SuperMapFindExtentsHelper (GOLD.SuperMapFindExtentsHelper:8) grows the scene bounds only from objects with layer 0 or the blocked bit.
+- SuperMapDrawPolysHelper returns 1 at once for an object without a mesh (+0x1cc null, 0x0045e213), whatever its flags; SuperMapFindExtentsHelper skips it as well.

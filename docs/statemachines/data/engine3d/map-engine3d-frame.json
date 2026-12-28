@@ -94,7 +94,7 @@
       "basis": "native"
     },
     {
-      "function": "d3sm_DrawMeshTriangles",
+      "function": "SuperMapDrawPolysHelper",
       "module": "GOLDTL",
       "va": "0x0045a9d0",
       "status": "RELOC",
@@ -278,7 +278,7 @@
     {
       "id": "d3sm-mesh-draw-gate",
       "label": "Software height viewport: mesh and",
-      "doc": "d3sm_DrawMeshTriangles draws one mesh into a small software depth image (the d3sm viewport, used for shadow and height maps). A mesh is skipped when the viewport's pass flags hit the object's exclusion bits.",
+      "doc": "SuperMapDrawPolysHelper draws one mesh into a small software depth image (the d3sm viewport, used for shadow and height maps). A mesh is skipped when the viewport's pass flags hit the object's exclusion bits.",
       "machine": "d3sm-mesh-draw-gate"
     },
     {

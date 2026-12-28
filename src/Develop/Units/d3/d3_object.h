@@ -160,10 +160,10 @@ void d3_SelectShadowTextureFormat(
 );
 void d3_SetObjectBasePath(int path);
 char d3_SetSubObjectVisibleCallback(char* o, char on);
-unsigned char d3_StepParticleEmitter(void* emitterArg, unsigned int tick);
+unsigned char d3ps_UpdEmitterBox(void* emitterArg, unsigned int tick);
 int d3_UpdateCameraFromMouse(void);
 int d3t_PartUpdExpSpray(char* obj, int now);
-char d3sm_FindNearestValidCell(int grid, int startCol, int startRow, int* outCol, int* outRow);
+char d3sm_FindUnblocked(int grid, int startCol, int startRow, int* outCol, int* outRow);
 char d3_AccumulateObjectMemorySize(int object, int* state);
 char d3_CollectEnemyWareNode(char* node, char* entity);
 void d3_CopyOctreePalette(char* out_palette);
@@ -327,8 +327,8 @@ int d3_CreateSceneTexture(
 );
 void d3_CreateTextureSurface(char* obj, int b, int c);
 char d3_DeflateUniverse(int flags);
-void d3_DestroyAllEffects(void);
-void d3_FreeMeshObject(char* object);
+void d3ps_Done(void);
+void d3ps_Delete(char* object);
 void d3_DestroyEntityWimpelNodes(char* e);
 void d3fl_Dispose(char* scene);
 void d3_DestroySceneRain(void);
@@ -568,7 +568,7 @@ char d3_ToggleSceneObjFlag(char* e, int flag);
 void d3r_WorldMember(char* o, float* v, float* out);
 void vMatInverse(int* src, int* dst);
 char* d3_GetNextObject(char* node);
-void d3_UnlinkFromRenderList(char* node);
+void d3ps_RemoveFromList(char* node);
 void d3sky_DeleteLayer(char* owner, char* n);
 int dd_UnlockSurface(void* surface);
 int gfx_UnlockSurface(void* obj);
@@ -621,9 +621,13 @@ void d3d_SetBlendAndAlphaState(unsigned char blend, unsigned char additive, unsi
 void d3d_SetTexturePaletteAndColorKey(unsigned int* desc, void* surface, unsigned int count, unsigned char* rgb);
 extern void* d3d_VertexBuffer;
 void d3e_ReadSceneEvents(void* r);
-void d3sm_BuildFromTerrain(int* text, int* fmt);
+#if defined(REBREW_GOLD)
+void DrawFloor2SuperMap(unsigned int* text, int* fmt);
+#else
+void DrawFloor2SuperMap(int* text, int* fmt);
+#endif
 void d3sm_Destroy(char* object);
-int d3sm_GetCellMaterial(int x, int y, int* img);
+int FloorEntry2Type(int x, int y, int* img);
 int ch_GetSupermapForUniverse(char* scene);
 unsigned int d3sndw_GetHandleForWaterSound(int sampleIndex, int* cacheSlot);
 void d3snd_FreeObjectSoundBanks(void);

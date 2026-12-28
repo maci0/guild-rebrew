@@ -256,7 +256,7 @@
       "calls": [
         "vCmp",
         "ch_TrackEnemy",
-        "d3_GridPointToWorld",
+        "d3sm_SuperMap23D",
         "d3_ComputeYawToTarget"
       ],
       "doc": "The followed character moved, so the path to it is rebuilt: a new waypoint buffer, count from ch_GetWaypoints, index 0 then advanced to 1, and its position stored at +0x134..+0x13c.",
@@ -309,7 +309,7 @@
         "blocked = 0"
       ],
       "calls": [
-        "d3_GridPointToWorld",
+        "d3sm_SuperMap23D",
         "d3_ComputeYawToTarget"
       ],
       "doc": "Loads the next waypoint into +0x124, the yaw into +0x108 and the segment length into +0x10c.",

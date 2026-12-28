@@ -20,7 +20,7 @@
       "role": "internal",
       "type": "bool",
       "init": 1,
-      "doc": "Mask 1 of +0x20: reseed-all request. Nothing in the reconstructed source sets it; d3_CreateParticleSystem was not checked for an initial value."
+      "doc": "Mask 1 of +0x20: reseed-all request. Nothing in the reconstructed source sets it; d3ps_Create was not checked for an initial value."
     },
     {
       "name": "any_live",

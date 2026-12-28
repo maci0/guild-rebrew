@@ -68,7 +68,7 @@ stateDiagram-v2
 | Sky dome update and draw |  | normal | Per frame sky work: rebuild the dome mesh when it was invalidated, advance the alpha fade and texture scroll of every layer, find the last fully opaque layer and draw from it to the end of the list. | [Sky dome update and draw](d3-sky-dome-update.md) |
 | Sun rays fade in and out |  | normal | The sun ray effect (Sonnenstrahlen) is one transparent model that follows the camera and turns slowly toward the scene light pLicht. SonnenstrahlenAktiv holds the fade direction: 1 while the rays appear, -1 while they vanish, 0 when steady. | [Sun rays fade in and out](d3-sun-rays-fade.md) |
 | Terrain mesh detail step |  | normal | Chooses how coarse the terrain mesh is drawn. Bits 2 to 4 of the floor's render flags hold one of three modes, and d3_FloorDetailStep holds the matching grid step 1, 2 or 4. | [Terrain mesh detail step](d3-floor-detail-level.md) |
-| Terrain surface type cache |  | normal | The surface type of a floor cell, which the supermap build (d3sm_BuildFromTerrain, GOLD d3_ResampleTerrainSupermap) stores per supermap cell, comes from the texture layer of the cell. | [Terrain surface type cache](d3-terrain-surface-type-cache.md) |
+| Terrain surface type cache |  | normal | The surface type of a floor cell, which DrawFloor2SuperMap stores per supermap cell, comes from the texture layer of the cell. | [Terrain surface type cache](d3-terrain-surface-type-cache.md) |
 | Terrain textures by season |  | normal | The eight terrain texture slots of the floor carry a season suffix in their file names: _FRUEHLING (spring), none (summer), _HERBST (autumn), _SNOW (winter). | [Terrain textures by season](d3-terrain-season-textures.md) |
 
 ## Transitions
@@ -128,7 +128,7 @@ stateDiagram-v2
 | `d3sky_Draw` | C source | EXACT | GOLDTL `0x00459530` | [`d3_sky.c`](../../../../src/Develop/Units/d3/d3_sky.c) |
 | `d3t_UpdateSun` | native disassembly | EXACT | GOLDTL `0x00418860` | [`d3_tools.c`](../../../../src/Develop/Units/d3_tools/d3_tools.c) |
 | `d3_UpdateSceneDetailLevel` | C source | EXACT | GOLDTL `0x00516de0` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
-| `d3sm_GetCellMaterial` | C source | EXACT | GOLDTL `0x0045a2e0` | [`d3_supermap.c`](../../../../src/Develop/Units/d3/d3_supermap.c) |
+| `FloorEntry2Type` | C source | EXACT | GOLDTL `0x0045a2e0` | [`d3_supermap.c`](../../../../src/Develop/Units/d3/d3_supermap.c) |
 | `d3_UpdateTerrainSeasonTextures` | C source | EXACT | GOLDTL `0x00516040` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
 
 ## Sub-machines
@@ -142,7 +142,7 @@ stateDiagram-v2
 - [Sky dome update and draw](d3-sky-dome-update.md): Per frame sky work: rebuild the dome mesh when it was invalidated, advance the alpha fade and texture scroll of every layer, find the last fully opaque layer and draw from it to the end of the list.
 - [Sun rays fade in and out](d3-sun-rays-fade.md): The sun ray effect (Sonnenstrahlen) is one transparent model that follows the camera and turns slowly toward the scene light pLicht. SonnenstrahlenAktiv holds the fade direction: 1 while the rays appear, -1 while they vanish, 0 when steady. A fade takes 500 game ticks. After a fade out the model is destroyed.
 - [Terrain mesh detail step](d3-floor-detail-level.md): Chooses how coarse the terrain mesh is drawn. Bits 2 to 4 of the floor's render flags hold one of three modes, and d3_FloorDetailStep holds the matching grid step 1, 2 or 4. The main view follows the terrain detail option, except that small 64 cell floors and wide city maps always use the finest mesh. Secondary render contexts never use step 4.
-- [Terrain surface type cache](d3-terrain-surface-type-cache.md): The surface type of a floor cell, which the supermap build (d3sm_BuildFromTerrain, GOLD d3_ResampleTerrainSupermap) stores per supermap cell, comes from the texture layer of the cell. The eight-entry table mapping layers to the 15 surface names is built from the floor's texture names and remembered together with the floor pointer in d3_CachedTerrainMap; it is rebuilt only when a different floor is queried.
+- [Terrain surface type cache](d3-terrain-surface-type-cache.md): The surface type of a floor cell, which DrawFloor2SuperMap stores per supermap cell, comes from the texture layer of the cell. The eight-entry table mapping layers to the 15 surface names is built from the floor's texture names and remembered together with the floor pointer in d3_CachedTerrainMap; it is rebuilt only when a different floor is queried.
 - [Terrain textures by season](d3-terrain-season-textures.md): The floor's eight terrain texture slots carry a season suffix in their file names: _FRUEHLING (spring), none (summer), _HERBST (autumn), _SNOW (winter). When the season from gm_GetSeason does not match the loaded set, every used slot is reloaded with the new suffix, or with the plain name if no such file exists.
 
 ## Notes

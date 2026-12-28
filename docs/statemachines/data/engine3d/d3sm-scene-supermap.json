@@ -41,7 +41,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d3sm_CreateMap returned a map."
+      "doc": "d3sm_Create returned a map."
     },
     {
       "name": "map",
@@ -88,7 +88,7 @@
       "calls": [
         "d3_SelectSceneContext",
         "d3_InflateUniverse",
-        "d3sm_CreateMap",
+        "d3sm_Create",
         "ch_BackupSupermap",
         "d3_DeflateUniverse"
       ],
@@ -104,7 +104,7 @@
         "map = 1"
       ],
       "calls": [
-        "d3sm_CreateMap",
+        "d3sm_Create",
         "ch_BackupSupermap"
       ],
       "doc": "The universe is already loaded: the map is built from the current floor and, for an active sub-scene, copied to the path grid.",
@@ -118,10 +118,10 @@
       "calls": [
         "d3_SelectSceneContext",
         "d3_InflateUniverse",
-        "d3sm_CreateMap",
+        "d3sm_Create",
         "d3_DeflateUniverse"
       ],
-      "doc": "d3sm_CreateMap failed; 0 is stored and returned, so the next call tries again. An unloaded universe is still loaded and released around the attempt; ch_BackupSupermap is skipped.",
+      "doc": "d3sm_Create failed; 0 is stored and returned, so the next call tries again. An unloaded universe is still loaded and released around the attempt; ch_BackupSupermap is skipped.",
       "src": "ch_GetSupermapForUniverse:22"
     },
     {
@@ -148,7 +148,7 @@
   "notes": [
     "ch_GetSupermap is the same logic for the scene at obj+0x88 (ch_GetSupermap:1-36).",
     "gm_LoadCityMap writes scene+0xb0 directly after loading a city, with resolution 0x100 (0x80 for a floor of kind 0x40), so the city map does not go through this lazy path.",
-    "Other writers of scene+0xb0 for the active scene: cut_CleanupCutscene:37-39 and d2_RunParentProfessionSelection:249-251 free the map with d3sm_Destroy and zero it (ready to none outside the clear event); init_LoadGebaeudeScene:112-115 and init_LoadObjektScene:71-74 free it and rebuild it at once through ch_GetSupermapForUniverse and d3sm_Rebuild; cut_SetupBattleArena:214-216 builds it directly with d3sm_CreateMap when it is 0.",
+    "Other writers of scene+0xb0 for the active scene: cut_CleanupCutscene:37-39 and d2_RunParentProfessionSelection:249-251 free the map with d3sm_Destroy and zero it (ready to none outside the clear event); init_LoadGebaeudeScene:112-115 and init_LoadObjektScene:71-74 free it and rebuild it at once through ch_GetSupermapForUniverse and d3sm_Update; cut_SetupBattleArena:214-216 builds it directly with d3sm_Create when it is 0.",
     "When the universe flags are exactly 2, flags & ~2 is 0: the scene context is selected and d3_InflateUniverse(0) runs, but the release and the reselection of the previous context are skipped (ch_GetSupermapForUniverse:16-29), so that context stays selected. Whether flags 2 occur was not checked.",
     "The free in Gold d3_ClearAllSceneContexts (0x0050d490) was read from native code only: it walks 0x00fd7c50 in steps of 0x3e0 up to 0x00fe7450, which is scene+0xb0 of every context since d3_Universes is at 0x00fd7ba0, and calls d3sm_Destroy at 0x0050d527."
   ],

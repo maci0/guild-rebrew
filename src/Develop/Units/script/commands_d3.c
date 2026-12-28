@@ -313,11 +313,11 @@ void d3_BlendSceneLightingPreset(int, float, float, int);
 int d3t_CameraFly(int duration, int count, ...);
 void d3t_ObjectFlight(int, int, int, int*);
 int d3t_DeleteRain(int value);
-extern Emitter* d3_CreateParticleSystem(int, const char*, Flags, float, int, void (*)(void));
+extern Emitter* d3ps_Create(int, const char*, Flags, float, int, void (*)(void));
 /* StopCameraFlight: d3_FreeObjectAnimation(d3_ActiveCamera); zero [0x6310e8] and [0x6310e4]. */
 void d3_FreeObjectAnimation(void*);
 extern EMITTER_CONFIG evt_DefaultEmitterConfig;
-void d3_CreateParticleEmitter(int a, float* b, int c, int d, int tag, float e, EMITTER_CONFIG* buf);
+void d3ps_CreateEmitter(int a, float* b, int c, int d, int tag, float e, EMITTER_CONFIG* buf);
 
 #if !defined(REBREW_GOLD)
 int ecmd_KillParticle(int cmd);
@@ -1369,7 +1369,7 @@ Emitter* ecmd_CreateParticle(int* arg)
 	memset(&flags, 0, sizeof(flags));
 	flags.bytes.c |= 3;
 	flags.bytes.a = 0x7f;
-	emitter = d3_CreateParticleSystem(100, "blut", flags, 1.0f, *arg, upd_particle);
+	emitter = d3ps_Create(100, "blut", flags, 1.0f, *arg, upd_particle);
 	for (i = 0; i < 100; ++i) {
 		height = (float) i;
 		emitter->items[i].x38 = 0;
@@ -1395,7 +1395,7 @@ int ecmd_KillParticle(int* p)
 	int g;
 
 	if (m_is_valid_ptr((void*) *p) != 0) {
-		d3_FreeMeshObject((char*) *p);
+		d3ps_Delete((char*) *p);
 		return 0;
 	}
 	g = *(int*) &evt_CurrentScript;
@@ -1412,7 +1412,7 @@ int ecmd_KillParticle(int cmd)
 	void* e;
 	e = m_is_valid_ptr(*(int*) cmd);
 	if (e != 0) {
-		d3_FreeMeshObject(*(char**) cmd);
+		d3ps_Delete(*(char**) cmd);
 	}
 	else {
 		evt_ScriptError(
@@ -1638,7 +1638,7 @@ void CreateEmitter(
 	u.b[2] = (((u.b[2] ^ *tagFlag) & 1) ^ u.b[2]);
 	u.b[2] = (u.b[2] | 2);
 	u.b[0] = *tagLow;
-	d3_CreateParticleEmitter(*emitterKind, d3_ZeroVec4, *count, *parentNode, u.bits, *scale, &evt_DefaultEmitterConfig);
+	d3ps_CreateEmitter(*emitterKind, d3_ZeroVec4, *count, *parentNode, u.bits, *scale, &evt_DefaultEmitterConfig);
 }
 #pragma optimize("", on)
 
@@ -1650,7 +1650,7 @@ int KillEmitter(int* p)
 	int g;
 
 	if (m_is_valid_ptr((void*) *p) != 0) {
-		d3_FreeMeshObject(*p);
+		d3ps_Delete(*p);
 		return 0;
 	}
 	g = *(int*) &evt_CurrentScript;
@@ -1664,7 +1664,7 @@ int KillEmitter(int* p)
 int KillEmitter(int* allocation)
 {
 	if (m_is_valid_ptr((void*) *allocation) != 0) {
-		d3_FreeMeshObject(*allocation);
+		d3ps_Delete(*allocation);
 	}
 	else {
 		evt_ScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "KillEmitter: invalid handle...");
@@ -2354,7 +2354,7 @@ int SetParticlePos(char** a, int* x, int* y, int* z)
 	v[0] = *x;
 	v[1] = *y;
 	v[2] = *z;
-	d3_SetEffectPosition(e, v);
+	d3ps_SetPosition(e, v);
 	return 0;
 }
 

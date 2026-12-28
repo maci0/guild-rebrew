@@ -147,7 +147,7 @@ typedef struct {
 int d3_LoadObjectFile(char* path, void* stream, char* parent);
 void d3_SetObjectPosition(void*, float*);
 void d3_SetSubtreeVisible(void*, int);
-char* d3sm_CreateMap(int* floor, int n, int mode);
+char* d3sm_Create(int* floor, int n, int mode);
 int lc_GetBauplatzPrefix(int key, char* out);
 int d3r_World(char* object, char* pos, float* result);
 char d3_EnumObjectsUniverse(char* scene, char* node, unsigned int flags, char (*cb)(char*, char*), char* ctx);
@@ -836,7 +836,7 @@ int rd_ConnectBuildingToSupermap(int sceneObjectArg, int typeIdArg)
 	if ((*(int**) ((char*) d3_SceneCtxData.d3_Universes + 0xac)) == 0) {
 		return 0;
 	}
-	SUPERMAP->map = d3sm_CreateMap(
+	SUPERMAP->map = d3sm_Create(
 		(*(int**) ((char*) d3_SceneCtxData.d3_Universes + 0xac)),
 		*(*(int**) ((char*) d3_SceneCtxData.d3_Universes + 0xac)),
 		2

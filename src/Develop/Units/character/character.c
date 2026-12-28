@@ -98,7 +98,7 @@ int ch_GetSupermap(void* obj_arg)
 			d3_InflateUniverse(flags);
 		}
 		*(int*) (*(char**) (obj + 0x88) + 0xb0) =
-			(int) d3sm_CreateMap((int*) d3_CurrentFloor, *(int*) (*(char**) (obj + 0x88) + 0xb4), 2);
+			(int) d3sm_Create((int*) d3_CurrentFloor, *(int*) (*(char**) (obj + 0x88) + 0xb4), 2);
 		scene = *(char**) (obj + 0x88);
 		supermap = *(int*) (scene + 0xb0);
 		if (scene != d3_SceneCtxData.d3_Universes && (*(char**) &d3_ActiveScene) == scene && supermap != 0) {
@@ -136,7 +136,7 @@ int ch_GetSupermapForUniverse(char* scene)
 			flags = ctx_flags & ~2;
 			d3_InflateUniverse(flags);
 		}
-		supermap = (int) d3sm_CreateMap((int*) d3_CurrentFloor, *(int*) (scene + 0xb4), 2);
+		supermap = (int) d3sm_Create((int*) d3_CurrentFloor, *(int*) (scene + 0xb4), 2);
 		*(int*) (scene + 0xb0) = supermap;
 		if (scene != d3_SceneCtxData.d3_Universes && (*(char**) &d3_ActiveScene) == scene && supermap != 0) {
 			ch_BackupSupermap((struct Grid*) supermap);
@@ -2904,7 +2904,7 @@ int ch_MarkGridDiamondAtPos(int key, unsigned char id, int x, int y)
 /* --- ch_GetNextPosition.c --- */
 
 unsigned short gm_RandomMod(int);
-char d3_GridPointToWorld(char*, int, int, float*);
+char d3sm_SuperMap23D(char*, int, int, float*);
 
 /* Places a marker on a free cell near a position of the current room map. */
 /* ADDRESS: GOLD 0x00405160 */
@@ -2940,10 +2940,10 @@ int ch_GetNextPosition(float* pos, int marker)
 		y = 2;
 	}
 	if (ch_FindUnblocked(map, pos, pos, x, y, &x, &y, 600, 0)) {
-		d3_GridPointToWorld(map, x, y, (float*) marker);
+		d3sm_SuperMap23D(map, x, y, (float*) marker);
 	}
 	else {
-		d3_GridPointToWorld(map, col, row, (float*) marker);
+		d3sm_SuperMap23D(map, col, row, (float*) marker);
 	}
 	return 1;
 }
@@ -4492,7 +4492,7 @@ char ch_FindUnblocked(
 		source_world_point[2] = source_position[2];
 	}
 	else {
-		d3_GridPointToWorld(supermap, center_x, center_y, target_world_point);
+		d3sm_SuperMap23D(supermap, center_x, center_y, target_world_point);
 		source_world_point[0] = source_position[0];
 		source_world_point[1] = source_position[1];
 		source_world_point[2] = source_position[2];
@@ -4516,7 +4516,7 @@ char ch_FindUnblocked(
 					if (row >= 0 && row < *(int*) (supermap + 0x20) && col >= 0 && col < *(int*) (supermap + 0x20)) {
 						cell_type = (*(int**) (supermap + 0x24))[(*(int*) (supermap + 0x20) * row + col) * 7];
 						if (cell_type != 0 && cell_type != 0x0d) {
-							if (d3_GridPointToWorld(supermap, col, row, candidate_world_point)) {
+							if (d3sm_SuperMap23D(supermap, col, row, candidate_world_point)) {
 								delta_x = source_world_point[0] - candidate_world_point[0];
 								delta_y = source_world_point[1] - candidate_world_point[1];
 								delta_z = source_world_point[2] - candidate_world_point[2];
@@ -4756,7 +4756,7 @@ int ch_ConvertGridPointToCharacterGrid(
 {
 	float vector[4];
 
-	if (d3_GridPointToWorld((char*) grid_x, grid_y, grid_z, vector)) {
+	if (d3sm_SuperMap23D((char*) grid_x, grid_y, grid_z, vector)) {
 		ch_3DToMap((float*) grid_context, vector, out_grid_x, out_grid_y);
 		return 1;
 	}
@@ -5180,7 +5180,7 @@ int ch_GetNewPath(int character, int blocker_count, int* blockers)
 				walk->segment = -1;
 				x = walk->points[walk->count - 1].x;
 				y = walk->points[walk->count - 1].y;
-				d3_GridPointToWorld((char*) map, x, y, walk->segment_end);
+				d3sm_SuperMap23D((char*) map, x, y, walk->segment_end);
 				walk->segment_end[0] = ch_WalkPathWorldOffset[0] + walk->segment_end[0];
 				walk->segment_end[1] = ch_WalkPathWorldOffset[1] + walk->segment_end[1];
 				walk->segment_end[2] = ch_WalkPathWorldOffset[2] + walk->segment_end[2];
@@ -5294,7 +5294,7 @@ unsigned int ch_TrackEnemy(int walk_action)
 	else if (startY > *(int*) (tex + 0x20) + -2) {
 		startY = *(int*) (tex + 0x20) + -2;
 	}
-	d3sm_FindNearestValidCell((int) tex, startX, startY, &tempX, &tempY);
+	d3sm_FindUnblocked((int) tex, startX, startY, &tempX, &tempY);
 	startX = tempX;
 	startY = tempY;
 	ch_FindUnblocked(
@@ -5578,7 +5578,7 @@ unsigned int ch_WalkOnPathInit(int rec, int gridContext)
 		);
 		*(int*) (rec + 0xf8) = 0;
 		*(int*) (rec + 0xfc) = -1;
-		d3_GridPointToWorld(
+		d3sm_SuperMap23D(
 			(char*) gridContext,
 			*(unsigned char*) *(int*) (rec + 0xf4),
 			((unsigned char*) *(int*) (rec + 0xf4))[1],
@@ -5594,7 +5594,7 @@ unsigned int ch_WalkOnPathInit(int rec, int gridContext)
 			*(int*) (rec + 0x13c) = *(int*) (obj + 0x40);
 		}
 		else {
-			d3_GridPointToWorld((char*) gridContext, cell.z, cell.x, (float*) (rec + 0x134));
+			d3sm_SuperMap23D((char*) gridContext, cell.z, cell.x, (float*) (rec + 0x134));
 			*(float*) (rec + 0x124) = ch_WalkPathWorldOffset[0] + *(float*) (rec + 0x124);
 			*(float*) (rec + 0x128) = ch_WalkPathWorldOffset[1] + *(float*) (rec + 0x128);
 			*(float*) (rec + 0x12c) = ch_WalkPathWorldOffset[2] + *(float*) (rec + 0x12c);
@@ -5952,7 +5952,7 @@ Lafter:
 		return 0;
 	}
 	waypoint_world_position = (float*) (eventEntry + 0x124);
-	d3_GridPointToWorld(
+	d3sm_SuperMap23D(
 		supermap_or_scene_object,
 		*(unsigned char*) (*(int*) (eventEntry + 0xf4) + path_point_index * 2),
 		*(unsigned char*) (*(int*) (eventEntry + 0xf4) + 1 + path_point_index * 2),
@@ -6420,13 +6420,13 @@ void ch_WalkOnPathRC(char* obj)
 			(*(unsigned char**) (obj + 0xf4))[t * 2] = 0;
 			(*(unsigned char**) (obj + 0xf4))[t * 2 + 1] = 0;
 		}
-		d3_GridPointToWorld(
+		d3sm_SuperMap23D(
 			(char*) v,
 			*(unsigned char*) (*(int*) (obj + 0xf4)),
 			*(unsigned char*) (*(int*) (obj + 0xf4) + 1),
 			(float*) (obj + 0x124)
 		);
-		d3_GridPointToWorld((char*) v, i, j, (float*) (obj + 0x124));
+		d3sm_SuperMap23D((char*) v, i, j, (float*) (obj + 0x124));
 		*(int*) (obj + 0x104) = 0;
 		return;
 	}
@@ -6606,7 +6606,7 @@ void ch_WalkOnPathRC(char* obj)
 		}
 		j = *(unsigned char*) (table + i * 2 + 1);
 		t = *(unsigned char*) (table + i * 2);
-		d3_GridPointToWorld((char*) v, t, j, (float*) (obj + 0x124));
+		d3sm_SuperMap23D((char*) v, t, j, (float*) (obj + 0x124));
 		d = d3_ComputeYawToTarget(*(char**) (inst + 0x34), (float*) (obj + 0x124));
 		*(float*) (obj + 0x108) = d;
 		o = *(char**) (*(int*) (obj + 0x14) + 0x34);

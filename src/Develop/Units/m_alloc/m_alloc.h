@@ -99,7 +99,7 @@ char* d3q_AddAllInside(char* src, float* lo, float* hi);
 int* d3t_CreateRain(int count);
 int d3_EnumerateDisplayAdapters(unsigned int minWidth, unsigned int minHeight, unsigned char windowed);
 void d3snd_Exit(void);
-void d3_FreeMeshObject(char* o);
+void d3ps_Delete(char* o);
 void d3q_Delete(char** n);
 void d3_InitLightBuffers(int nlist, int nactive);
 extern int d3_LightSortCount;
@@ -109,14 +109,14 @@ void d3_ReadObjectEvents(void* r, char* o);
 void d3_RebuildSceneQuadtree(void);
 void d3_RemoveDisplayAdapter(int idx);
 void d3_ResetLightBuffers(void);
-void d3_SetEffectPosition(char* p, float* position);
+void d3ps_SetPosition(char* p, float* position);
 char d3_SetObjectEvent(char* o, int idx, int id, char* name);
 char d3e_RegisterSceneEvent(char* scene, int idx, int id, char* name);
 void d3s_AllocCache(int count, int maxAge);
 void d3s_CreateCache(int a, int b);
 void d3s_FreeCache(void);
 #if !defined(REBREW_GOLD)
-char* d3sm_CreateMap(int* floor, int n, int mode);
+char* d3sm_Create(int* floor, int n, int mode);
 #endif
 void sb_Exit(void);
 void d3snd_StopTrackedVoices(void);

@@ -191,7 +191,7 @@
       "calls": [
         "d3t_KillAllAnimations",
         "m_alloc",
-        "d3_GridPointToWorld"
+        "d3sm_SuperMap23D"
       ],
       "doc": "Morph, pending and current animation slots are cleared, the speed ramp (+0x1a4) is set to 1.0, flag 0x8 is cleared, the blocker cache is zeroed and the target cell (+0x30, +0x34) is converted to the world position at +0x124.",
       "src": "0x0040abac"
@@ -319,7 +319,7 @@
         "index++"
       ],
       "calls": [
-        "d3_GridPointToWorld",
+        "d3sm_SuperMap23D",
         "d3_ComputeYawToTarget"
       ],
       "doc": "Zero entries are skipped first (0x0040b07e). The next waypoint goes to +0x124, yaw to +0x108, segment length to +0x10c.",
@@ -334,7 +334,7 @@
         "index++"
       ],
       "calls": [
-        "d3_GridPointToWorld",
+        "d3sm_SuperMap23D",
         "d3_ComputeYawToTarget"
       ],
       "src": "0x0040b093",

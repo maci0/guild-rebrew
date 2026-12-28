@@ -226,7 +226,7 @@
   "size": 2054,
   "verdict": "twin",
   "twin": "GOLDTL 0x00452c60",
-  "function": "d3_UpdateDirectedEmitter",
+  "function": "d3ps_UpdEmitterSphere",
   "reason": "Paired with the GOLDTL function by its callers and calls; opcode similarity 0.90."
  },
  {
@@ -235,7 +235,7 @@
   "size": 2302,
   "verdict": "twin",
   "twin": "GOLDTL 0x00453470",
-  "function": "d3_UpdateDriftEmitter",
+  "function": "d3ps_UpdEmitterCylinder",
   "reason": "Update function of emitter kind 1 in both editions, set by the matching creators (GOLD 0x00457b20, GOLDTL 0x00454460)."
  },
  {
@@ -244,8 +244,8 @@
   "size": 1739,
   "verdict": "twin",
   "twin": "GOLDTL 0x00453d80",
-  "function": "d3_StepParticleEmitter",
-  "reason": "Same 476 instructions and calls; only field offsets of the emitter record (8 bytes lower in GOLD) and addresses of globals differ. GOLD d3_CreateParticleEmitter pushes it at 0x00457b86 in the slot where GOLDTL d3_CreateParticleEmitter pushes d3_StepParticleEmitter."
+  "function": "d3ps_UpdEmitterBox",
+  "reason": "Same 476 instructions and calls; only field offsets of the emitter record (8 bytes lower in GOLD) and addresses of globals differ. GOLD d3ps_CreateEmitter pushes it at 0x00457b86 in the slot where GOLDTL d3ps_CreateEmitter pushes d3ps_UpdEmitterBox."
  },
  {
   "module": "GOLD",
@@ -2738,7 +2738,7 @@
   "size": 2302,
   "verdict": "twin",
   "twin": "GOLD 0x00456b50",
-  "function": "d3_UpdateDriftEmitter",
+  "function": "d3ps_UpdEmitterCylinder",
   "reason": "Same size and same code; only absolute addresses and external call targets differ."
  },
  {
@@ -2747,7 +2747,7 @@
   "size": 1739,
   "verdict": "twin",
   "twin": "GOLD 0x00457450",
-  "function": "d3_StepParticleEmitter",
+  "function": "d3ps_UpdEmitterBox",
   "reason": "Same instructions; only absolute addresses and external call targets differ."
  },
  {

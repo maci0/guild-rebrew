@@ -115,7 +115,7 @@ stateDiagram-v2
 | 9 store mode byte 0x6a3440 | `9` | normal | Stores bits 8..15 at 0x6a3440 and the dword +0x15 at 0x7e1f60. |  |
 | 10 end mission entity | `10` | normal | Accepted only when the id equals gm_ActiveMissionEntityId. Resets it to -1. +0x21 == 1 sets main_ExitGameLoopFlag. Mode byte 5 calls gm_SetFirstMissionJob. |  |
 | 11 no client action | `11` | normal | Sub type 11 does nothing on the client. Its purpose is unknown. |  |
-| 12 rebuild scene | `12` | normal | Selects scene context 0, calls d3sm_Rebuild, restores the context and clears the pointer at 0x6b5c54. |  |
+| 12 rebuild scene | `12` | normal | Selects scene context 0, calls d3sm_Update, restores the context and clears the pointer at 0x6b5c54. |  |
 | 13 refresh Wimpel textures | `13` | normal | d3_UpdateBuildingWimpelTextures with +0x11. Wimpel is the building pennant. |  |
 | 14 sync marker, no client action | `14` | normal | The server sets flag 0x40 of the sender's slot and keeps the packet instead of relaying it. |  |
 | 15 store id and text | `15` | normal | Dword +0x11 to 0x774980, zero terminated string +0x15 to 0x774988. |  |
@@ -156,7 +156,7 @@ stateDiagram-v2
 | 21 | 10 end mission entity | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |
 | 22 | Idle | exec-client | `sub == 11` | 11 no client action | Sub type 11 has no client code. Jump table slot points at the common exit 0x004c98e9. | `status = 1` |  | `0x004c994c` |
 | 23 | 11 no client action | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |
-| 24 | Idle | exec-client | `sub == 12` | 12 rebuild scene | The 3D scene is rebuilt, for example after a load. | `status = 1` | `d3_SelectSceneContext` `d3sm_Rebuild` | `0x004c97c6` |
+| 24 | Idle | exec-client | `sub == 12` | 12 rebuild scene | The 3D scene is rebuilt, for example after a load. | `status = 1` | `d3_SelectSceneContext` `d3sm_Update` | `0x004c97c6` |
 | 25 | 12 rebuild scene | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |
 | 26 | Idle | exec-client | `sub == 13` | 13 refresh Wimpel textures | The pennants on a player's buildings get new textures, for example after a change of coat of arms. | `status = 1` | `d3_UpdateBuildingWimpelTextures` | `0x004c9801` |
 | 27 | 13 refresh Wimpel textures | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |

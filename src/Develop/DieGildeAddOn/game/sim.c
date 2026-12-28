@@ -313,7 +313,7 @@ char d3sm_3D2SuperMap(char*, int, int*, int*, int*);
 char* gm_StartFilteredEntitySearch(int, int, ...);
 char* gm_FindNextFilteredEntity(void);
 int gm_CalculateGebaeudeValue(void* e, int k);
-void d3_GridPointToWorld(char*, int, int, int);
+void d3sm_SuperMap23D(char*, int, int, int);
 
 /* ADDRESS: GOLDDETL 0x004e6470 */
 /* ADDRESS: GOLDDE 0x004f82a0 */
@@ -491,7 +491,7 @@ void cm_CrimeGridCellToWorld(int x, int y, int c)
 	d = *(int*) (g + 0x20) / 8;
 	a = gm_RandomMod((unsigned short) d) + d * x;
 	b = gm_RandomMod((unsigned short) d) + d * y;
-	d3_GridPointToWorld(g, a, b, c);
+	d3sm_SuperMap23D(g, a, b, c);
 }
 
 /* ADDRESS: GOLDDETL 0x004e68d0 */

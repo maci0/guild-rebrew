@@ -6185,32 +6185,32 @@
   {
     "va": 4544048,
     "size": 123,
-    "name": "fcn.00455630"
+    "name": "d3ps_Init"
   },
   {
     "va": 4544176,
     "size": 34,
-    "name": "fcn.004556b0"
+    "name": "d3ps_Done"
   },
   {
     "va": 4544224,
     "size": 119,
-    "name": "fcn.004556e0"
+    "name": "d3ps_RemoveFromList"
   },
   {
     "va": 4544352,
     "size": 200,
-    "name": "fcn.00455760"
+    "name": "d3ps_Delete"
   },
   {
     "va": 4544560,
     "size": 488,
-    "name": "fcn.00455830"
+    "name": "d3ps_Create"
   },
   {
     "va": 4545056,
     "size": 23,
-    "name": "fcn.00455a20"
+    "name": "d3ps_SetPosition"
   },
   {
     "va": 4545088,
@@ -6220,17 +6220,17 @@
   {
     "va": 4545168,
     "size": 2239,
-    "name": "fcn.00455a90"
+    "name": "d3ps_Add2DrawingQueue"
   },
   {
     "va": 4547408,
     "size": 2054,
-    "name": "d3_UpdateDirectedEmitter"
+    "name": "d3ps_UpdEmitterSphere"
   },
   {
     "va": 4549472,
     "size": 2302,
-    "name": "d3_UpdateDriftEmitter",
+    "name": "d3ps_UpdEmitterCylinder",
     "extent_history": [
       {
         "old_size": 4048,
@@ -6244,7 +6244,7 @@
   {
     "va": 4551776,
     "size": 1739,
-    "name": "d3_StepParticleEmitter",
+    "name": "d3ps_UpdEmitterBox",
     "extent_history": [
       {
         "old_size": null,
@@ -6258,7 +6258,7 @@
   {
     "va": 4553520,
     "size": 248,
-    "name": "fcn.00457b30"
+    "name": "d3ps_CreateEmitter"
   },
   {
     "va": 4553776,
@@ -6593,12 +6593,12 @@
   {
     "va": 4578112,
     "size": 192,
-    "name": "fcn.0045db40"
+    "name": "FloorEntry2Type"
   },
   {
     "va": 4578304,
     "size": 1394,
-    "name": "fcn.0045dc00",
+    "name": "DrawFloor2SuperMap",
     "extent_history": [
       {
         "old_size": 1119,
@@ -6618,27 +6618,27 @@
   {
     "va": 4579712,
     "size": 137,
-    "name": "fcn.0045e180"
+    "name": "SuperMapFindExtentsHelper"
   },
   {
     "va": 4579856,
     "size": 844,
-    "name": "fcn.0045e210"
+    "name": "SuperMapDrawPolysHelper"
   },
   {
     "va": 4580704,
     "size": 182,
-    "name": "fcn.0045e560"
+    "name": "d3sm_CrossSubstitute"
   },
   {
     "va": 4580896,
     "size": 2184,
-    "name": "fcn.0045e620"
+    "name": "d3sm_Update"
   },
   {
     "va": 4583088,
     "size": 174,
-    "name": "fcn.0045eeb0"
+    "name": "d3sm_Create"
   },
   {
     "va": 4583264,
@@ -6648,12 +6648,12 @@
   {
     "va": 4583360,
     "size": 320,
-    "name": "fcn.0045efc0"
+    "name": "d3sm_FindUnblocked"
   },
   {
     "va": 4583680,
     "size": 112,
-    "name": "fcn.0045f100"
+    "name": "d3sm_SuperMap23D"
   },
   {
     "va": 4583792,
@@ -6663,7 +6663,7 @@
   {
     "va": 4584112,
     "size": 856,
-    "name": "fcn.0045f2b0"
+    "name": "d3sm_Screen2SuperMap"
   },
   {
     "va": 4584976,

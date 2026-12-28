@@ -55,7 +55,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `respawn` | internal | bool | 1 |  | Mask 1 of +0x20: reseed-all request. Nothing in the reconstructed source sets it; d3_CreateParticleSystem was not checked for an initial value. |
+| `respawn` | internal | bool | 1 |  | Mask 1 of +0x20: reseed-all request. Nothing in the reconstructed source sets it; d3ps_Create was not checked for an initial value. |
 | `any_live` | input | bool | 1 |  | At least one particle was alive at the start of its slot and was advanced in this call (reseeded particles do not count). |
 | `idle_bit` | output | bool | 0 |  | Mask 2 of +0x20: no live particle was advanced in the last call. |
 

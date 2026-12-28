@@ -330,7 +330,7 @@
         "cooldown = 4"
       ],
       "calls": [
-        "d3_GridPointToWorld",
+        "d3sm_SuperMap23D",
         "ch_RestoreSupermap"
       ],
       "src": "0x00408fd1",
@@ -345,7 +345,7 @@
         "cooldown = 4"
       ],
       "calls": [
-        "d3_GridPointToWorld",
+        "d3sm_SuperMap23D",
         "ch_RestoreSupermap"
       ],
       "doc": "The entry gets the new buffer, index 0, count = detour plus kept tail, and the last waypoint as world target.",

@@ -536,7 +536,7 @@ int d3fl_Precache(int);
 void d3_ClearViewport(void*);
 void dd_EraseBack(void*, unsigned char, unsigned char, unsigned char);
 void d3l_FreeRandomData(void);
-void* d3sm_CreateMap(int, int, int);
+void* d3sm_Create(int, int, int);
 extern unsigned char d3_HardwareRendering;
 int d3_MirrorClipContext;
 extern int d3_SceneResourceCount;
@@ -767,7 +767,7 @@ void d3_DisposeObject(void* object);
 void d3_ChangeObjectTransparency(int, char*, D3_RELEASE_COL);
 extern VECTOR3 d3_SceneLightingVec;
 extern int* d3_InteriorSupermap;
-void d3sm_Rebuild(void*, int);
+void d3sm_Update(void*, int);
 char d3_GetObjectRadius(char*, char*, float*, float*);
 void d3r_Cam(char* object, char* camera, Vec3_d3_GetObjectScreenRect* position, Vec3_d3_GetObjectScreenRect* out);
 void d3_UpdateObjectMatrices(char* object, char* parent, int force);
@@ -1138,7 +1138,7 @@ void d3_ClearSceneState(void)
 		d3_DisposeObject((*(void**) &(*(char**) ((char*) d3_FrameDepthBuffers.d3_SceneObjectHeadSentinel + 0x1f4))));
 	}
 	while (((void*) d3_SceneRenderListHeadSentinel.next) != &(*d3_particle_Storage.d3_SceneRenderListTailSentinel)) {
-		d3_FreeMeshObject((char*) d3_SceneRenderListHeadSentinel.next);
+		d3ps_Delete((char*) d3_SceneRenderListHeadSentinel.next);
 	}
 	if (d3_CurrentFloor != 0) {
 #ifdef REBREW_GOLD
@@ -1833,10 +1833,10 @@ char d3_SelectSceneContext(int index, char force)
 		if (force == 0) {
 			if (d3_CurrentFloor == 0) {
 				if (d3_InteriorSupermap != 0) {
-					d3sm_Rebuild((void*) d3_InteriorSupermap, 0);
+					d3sm_Update((void*) d3_InteriorSupermap, 0);
 				}
 				else {
-					d3_InteriorSupermap = (int*) d3sm_CreateMap(0, -d3_ShadowSupermapDepth, 1);
+					d3_InteriorSupermap = (int*) d3sm_Create(0, -d3_ShadowSupermapDepth, 1);
 					d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 0xc0, (void*) d3_ClearAuxSlotState);
 				}
 			}
@@ -1912,7 +1912,7 @@ char d3_DisposeSceneContext(int idx)
 #endif
 				while (((void*) d3_SceneRenderListHeadSentinel.next) !=
 					   &(*d3_particle_Storage.d3_SceneRenderListTailSentinel)) {
-					d3_FreeMeshObject(d3_SceneRenderListHeadSentinel.next);
+					d3ps_Delete(d3_SceneRenderListHeadSentinel.next);
 				}
 				if (d3_CurrentFloor != 0) {
 #ifdef REBREW_GOLD
@@ -1972,7 +1972,7 @@ unsigned char d3_RefreshObjectEffects(int obj, int* pair)
 	while (p != ((int) d3_particle_Storage.d3_SceneRenderListTailSentinel)) {
 		n = *(int*) (p + 0x314);
 		if (*(int*) (p + 0x2e0) == obj) {
-			d3_FreeMeshObject((char*) p);
+			d3ps_Delete((char*) p);
 		}
 		p = n;
 	}
@@ -1991,7 +1991,7 @@ char d3_TransferObjectSceneCallback(char* node, char** moveCtx)
 	while (p != d3_particle_Storage.d3_SceneRenderListTailSentinel) {
 		n = *(char**) (p + 0x314);
 		if (*(char**) (p + 0x2e4) == node) {
-			d3_FreeMeshObject(p);
+			d3ps_Delete(p);
 		}
 		p = n;
 	}

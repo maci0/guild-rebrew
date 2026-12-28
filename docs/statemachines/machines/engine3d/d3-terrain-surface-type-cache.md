@@ -4,7 +4,7 @@ Generated from [`data/engine3d/d3-terrain-surface-type-cache.json`](../../data/e
 
 [Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Terrain, sky and light](map-engine3d-terrain.md)
 
-The surface type of a floor cell, which the supermap build (d3sm_BuildFromTerrain, GOLD d3_ResampleTerrainSupermap) stores per supermap cell, comes from the texture layer of the cell. The eight-entry table mapping layers to the 15 surface names is built from the floor's texture names and remembered together with the floor pointer in d3_CachedTerrainMap; it is rebuilt only when a different floor is queried.
+The surface type of a floor cell, which DrawFloor2SuperMap stores per supermap cell, comes from the texture layer of the cell. The eight-entry table mapping layers to the 15 surface names is built from the floor's texture names and remembered together with the floor pointer in d3_CachedTerrainMap; it is rebuilt only when a different floor is queried.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/d3-terrain-surface-type-cache)
 
@@ -39,16 +39,16 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | query | `blocked` | same state | Cells flagged 0x80 have no surface type. | returns `0` |  | `d3sm_GetCellMaterial:8` |
-| 1 | No table | query |  | Table for one floor | Each layer gets type 1, or the index of the first surface name found in its upper-cased texture name; the floor is remembered. |  | `_strupr` `strstr` | `d3sm_GetCellMaterial:11` |
-| 2 | Table for one floor | query | `same_floor` | Table for one floor | The cached table answers directly. | returns `layer type` |  | `d3sm_GetCellMaterial:25` |
-| 3 | Table for one floor | query |  | Table for one floor | A different floor was queried, so the table is rebuilt from its texture names and that floor is remembered. |  | `_strupr` `strstr` | `d3sm_GetCellMaterial:23` |
+| 0 | any state | query | `blocked` | same state | Cells flagged 0x80 have no surface type. | returns `0` |  | `FloorEntry2Type:8` |
+| 1 | No table | query |  | Table for one floor | Each layer gets type 1, or the index of the first surface name found in its upper-cased texture name; the floor is remembered. |  | `_strupr` `strstr` | `FloorEntry2Type:11` |
+| 2 | Table for one floor | query | `same_floor` | Table for one floor | The cached table answers directly. | returns `layer type` |  | `FloorEntry2Type:25` |
+| 3 | Table for one floor | query |  | Table for one floor | A different floor was queried, so the table is rebuilt from its texture names and that floor is remembered. |  | `_strupr` `strstr` | `FloorEntry2Type:23` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `query` | d3sm_GetCellMaterial(x, y, floor) | The supermap build asks for the surface type of a floor cell. |
+| `query` | FloorEntry2Type(x, y, floor) | The supermap build asks for the surface type of a floor cell. |
 
 ## Variables
 
@@ -61,11 +61,11 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3sm_GetCellMaterial` | C source | EXACT | GOLDTL `0x0045a2e0` | [`d3_supermap.c`](../../../../src/Develop/Units/d3/d3_supermap.c) |
-| `d3_GetTerrainSurfaceType` | C source | RELOC | GOLD `0x0045db30` | [`d3_supermap.c`](../../../../src/Develop/Units/d3/d3_supermap.c) |
+| `FloorEntry2Type` | C source | EXACT | GOLDTL `0x0045a2e0` | [`d3_supermap.c`](../../../../src/Develop/Units/d3/d3_supermap.c) |
+| `FloorEntry2Type` | C source | EXACT | GOLD `0x0045db30` | [`d3_supermap.c`](../../../../src/Develop/Units/d3/d3_supermap.c) |
 
 ## Notes
 
 - Nothing resets d3_CachedTerrainMap. When a floor's texture names change in place (season textures) or a new floor is allocated at the address of a freed one, the old table stays in use.
 - _strupr upper-cases the floor's stored texture names in place while the table is built.
-- GOLD d3_GetTerrainSurfaceType:11-24 is the same with the names at floor+0x1a64 instead of 0x7e24.
+- GOLD.FloorEntry2Type:11-24 is the same with the names at floor+0x1a64 instead of 0x7e24.

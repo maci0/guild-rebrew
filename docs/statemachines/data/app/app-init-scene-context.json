@@ -154,7 +154,7 @@
         "d3_LoadScene",
         "d3sm_Destroy",
         "ch_GetSupermapForUniverse",
-        "d3sm_Rebuild",
+        "d3sm_Update",
         "d3_EnumObjectsUniverseNoUserData",
         "vCmp",
         "ch_GetPossibleEntryDummy",

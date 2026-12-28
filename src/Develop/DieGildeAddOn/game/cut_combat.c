@@ -360,7 +360,7 @@ extern char d2_CombatUnitCardFormId[];
  * ======================================================================== */
 
 void d3r_World(char*, char*, float*);
-void d3_GridPointToWorld(char*, int, int, float*);
+void d3sm_SuperMap23D(char*, int, int, float*);
 #if !defined(REBREW_GOLD)
 void d3_EnumObjectsUniverse(char* scene, int node, int flags, void* callback, void* context);
 #endif
@@ -440,7 +440,7 @@ int d2_LoadForm(int, int, char*);
 void d3_ChangeObjectTransparency(char*, char*, V43a3f0);
 void d3_SetObjectAngleDirect(char*, int, float, int);
 void d2_SetClipRect(int, int, int, int);
-char d3sm_RaycastScreenPoint(int, int, int, int*, int*);
+char d3sm_Screen2SuperMap(int, int, int, int*, int*);
 void d2_AddDisplayCounter(int key, int amt);
 void d2_DestroyElement(int id);
 int d2_CreateElement(int x, int y, int resourceId);
@@ -466,7 +466,7 @@ void gm_ShuffleBytes(unsigned char, unsigned char*);
 OBJECT_INSTANCE* gm_FindRecordById(int);
 int d3_LoadObjectFile(char* path, void* stream, char* parent);
 void d3_SetObjectPosition(int, void*);
-void d3sm_Rebuild(int, int);
+void d3sm_Update(int, int);
 int gm_GetBuildingTechEffect(int, int, int);
 int gm_CheckEntityType(void*);
 void d3_ReleaseModelIfUsed(int);
@@ -1029,7 +1029,7 @@ unsigned int d3_FindGridCellOutsideRadius(char* originNode, int* outColumn, int*
 				if (!gm_IsMapTileWalkable(x, y)) {
 					continue;
 				}
-				d3_GridPointToWorld(m, x, y, hit);
+				d3sm_SuperMap23D(m, x, y, hit);
 				hit[0] = start[0] - hit[0];
 				hit[1] = start[1] - hit[1];
 				hit[2] = start[2] - hit[2];
@@ -1142,7 +1142,7 @@ float gm_GetEntityGridDistance(void* entity, int gridX, int gridZ)
 	} entity_xz;
 	char* scene_object;
 
-	d3_GridPointToWorld((char*) *(int*) ((char*) d3_ActiveScene + 0xb0), gridX, gridZ, world_point);
+	d3sm_SuperMap23D((char*) *(int*) ((char*) d3_ActiveScene + 0xb0), gridX, gridZ, world_point);
 	world_point[1] = 0.0f;
 	scene_object = (char*) *(int*) ((char*) *(int*) ((char*) entity + 0x184) + 0x34);
 	entity_xz.x = *(float*) (scene_object + 0x4c);
@@ -1162,8 +1162,8 @@ float d3_CalcGridPointDistance(int a, int b, int c, int d)
 	int h;
 
 	h = *(int*) (((char*) d3_ActiveScene) + 0xb0);
-	d3_GridPointToWorld((char*) h, a, b, pointA);
-	d3_GridPointToWorld((char*) h, c, d, pointB);
+	d3sm_SuperMap23D((char*) h, a, b, pointA);
+	d3sm_SuperMap23D((char*) h, c, d, pointB);
 	dx = pointA[0] - pointB[0];
 	dy = pointA[1] - pointB[1];
 	dz = pointA[2] - pointB[2];
@@ -1343,7 +1343,7 @@ found:
 #else
 	o[0x215] |= 1;
 #endif
-	d3_GridPointToWorld((char*) map, x, y, w);
+	d3sm_SuperMap23D((char*) map, x, y, w);
 	w[0] -= pos[0];
 	w[1] -= pos[1];
 	w[2] -= pos[2];
@@ -1534,7 +1534,7 @@ int d3_UpdateMineExplosions(void)
 						other = *(int*) ((char*) *q + 0x184);
 						e = (char*) *q;
 						if (e[8] != 0) {
-							d3_GridPointToWorld(
+							d3sm_SuperMap23D(
 								(char*) world,
 								((D3_MINE_SLOT*) cut_combat_Globals.cut_BombThrowSlots)[i].x,
 								((D3_MINE_SLOT*) cut_combat_Globals.cut_BombThrowSlots)[i].z,
@@ -2311,7 +2311,7 @@ void cut_UpdateCombatHoverTarget(void)
 		);
 		if (*(int*) &d2_HoveredSceneObject == 0 && *(int*) ((int) &cut_CombatSelectedUnitCount) != 0) {
 			/* NOLINTBEGIN(misc-redundant-expression): Native comparison preserves the measured match. */
-			if ((d3sm_RaycastScreenPoint(
+			if ((d3sm_Screen2SuperMap(
 					 sceneObj,
 					 *&io_MouseTable.io_ActiveCursorX + 0x1a,
 					 *&(*(short*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x2)) + 0x1a,
@@ -2320,7 +2320,7 @@ void cut_UpdateCombatHoverTarget(void)
 				 ) &
 				 0xff) != 0xffffffff) {
 				/* NOLINTEND(misc-redundant-expression) */
-				d3_GridPointToWorld((char*) sceneObj, x, y, buf);
+				d3sm_SuperMap23D((char*) sceneObj, x, y, buf);
 				buf[1] += 10.0f;
 				d2_CursorStateId = 0;
 			}
@@ -3069,7 +3069,7 @@ char cut_DispatchTacticalOrder(char* context, char* targetEntity)
 		}
 		else {
 			clicked_entity_or_map = *(int*) (d3_ActiveScene + 0xb0);
-			if (d3sm_RaycastScreenPoint(
+			if (d3sm_Screen2SuperMap(
 					clicked_entity_or_map,
 					io_MouseTable.io_ActiveCursorX + 0x1a,
 					(*(short*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x2)) + 0x1a,
@@ -3733,7 +3733,7 @@ void cut_SetupBattleArena(COMBAT_CUTSCENE_DLG* arg)
 	*(int*) ((int) &cut_BootMarkerModel) = d3_AcquireModel("ub_STIEFEL", "ub_STIEFEL");
 	if (cur == 0) {
 		t = *&d3_CurrentFloor;
-		cur = (int) d3sm_CreateMap((int*) t, *(int*) (*&d3_ActiveScene + 0xb4), 2);
+		cur = (int) d3sm_Create((int*) t, *(int*) (*&d3_ActiveScene + 0xb4), 2);
 		*(int*) (*&d3_ActiveScene + 0xb0) = cur;
 		cur = *(int*) (*&d3_ActiveScene + 0xb0);
 	}
@@ -3875,7 +3875,7 @@ void cut_SetupBattleArena(COMBAT_CUTSCENE_DLG* arg)
 	next_cart:
 		p++;
 	} while (i < 3);
-	d3sm_Rebuild(*(int*) (*&d3_ActiveScene + 0xb0), *&d3_CurrentFloor);
+	d3sm_Update(*(int*) (*&d3_ActiveScene + 0xb0), *&d3_CurrentFloor);
 	for (k = 0; k < state_depth; k++) {
 		m = k;
 		while (m < *(int*) (cur + 0x20)) {
@@ -4013,7 +4013,7 @@ void cut_PlaceCombatTeamAtDummies(int* arr, int teamTag)
 		}
 		p = (char*) *(void**) ((char*) ((ENTITY_SLOT*) actor)->character_instance.vp + 0x34) + 0x4c;
 		ch_FindUnblocked(floor, p, p, col, row, &x, &y, 2, 0);
-		d3_GridPointToWorld(floor, x, y, position);
+		d3sm_SuperMap23D(floor, x, y, position);
 		ch_SetPosition(((ENTITY_SLOT*) actor)->character_instance.vp, position, 1);
 		{
 			float rotation[3];
@@ -4157,7 +4157,7 @@ float gm_ScorePositionBalance(char* self, int x, int z, float range)
 		listB = (int*) ((char*) cut_ActiveBattleContext + 0x80);
 		listA = (int*) ((char*) cut_ActiveBattleContext + 0xc0);
 	}
-	d3_GridPointToWorld(g, x, z, pos);
+	d3sm_SuperMap23D(g, x, z, pos);
 	for (i = 0; i < 16; i++) {
 		if (listA[i] == -1) {
 			continue;
@@ -7990,7 +7990,7 @@ void gm_UpdateTaskProgress(char* kontext)
 					aufgabe->timer = cm_RequestChTalkAction(talk_buf_a, begehbare_spalte, begehbare_zeile, 0);
 				}
 				else {
-					d3_GridPointToWorld(szenen_basis, aufgabe->f10, aufgabe->f14, welt_vec);
+					d3sm_SuperMap23D(szenen_basis, aufgabe->f10, aufgabe->f14, welt_vec);
 					if (!vCmp(welt_vec, (float*) (*(int*) (*(int*) (ziel_objekt + 0x184) + 0x34) + 0x4c), 30.0f)) {
 						break;
 					}
@@ -8079,7 +8079,7 @@ void gm_UpdateTaskProgress(char* kontext)
 						aufgabe->c0c = 1;
 					}
 					else if (*(int*) (*(int*) (ziel_objekt + 0x184) + 0x128) == 0 && aufgabe->c0c) {
-						d3_GridPointToWorld(szenen_basis, aufgabe->f14, aufgabe->f18, welt_vec);
+						d3sm_SuperMap23D(szenen_basis, aufgabe->f14, aufgabe->f18, welt_vec);
 						if (vCmp(welt_vec, (float*) (ENTITY_OBJECT(ziel_objekt) + 0x4c), 120.0f)) {
 							bereit = 1;
 						}
@@ -8314,7 +8314,7 @@ void gm_UpdateTaskProgress(char* kontext)
 						}
 					}
 				}
-				d3_GridPointToWorld(szenen_basis, aufgabe->f10, aufgabe->f14, welt_vec);
+				d3sm_SuperMap23D(szenen_basis, aufgabe->f10, aufgabe->f14, welt_vec);
 				if (!vCmp(welt_vec, (float*) (*(int*) (*(int*) (ziel_objekt + 0x184) + 0x34) + 0x4c), 50.0f)) {
 					break;
 				}
@@ -8355,7 +8355,7 @@ void gm_UpdateTaskProgress(char* kontext)
 						);
 					}
 					else {
-						d3_GridPointToWorld(
+						d3sm_SuperMap23D(
 							szenen_basis,
 							*((unsigned char*) aufgabe + 0x20),
 							*((unsigned char*) aufgabe + 0x21),
@@ -8413,7 +8413,7 @@ void gm_UpdateTaskProgress(char* kontext)
 					);
 				}
 				else if (*((unsigned char*) aufgabe + 0x22) == 2) {
-					d3_GridPointToWorld(
+					d3sm_SuperMap23D(
 						szenen_basis,
 						*((unsigned char*) aufgabe + 0x20),
 						*((unsigned char*) aufgabe + 0x21),
@@ -8529,7 +8529,7 @@ void gm_UpdateTaskProgress(char* kontext)
 					aufgabe->timer = cm_RequestChTalkAction(talk_buf_b, begehbare_spalte, begehbare_zeile, 0);
 				}
 				else {
-					d3_GridPointToWorld(szenen_basis, aufgabe->f10, aufgabe->f14, welt_vec);
+					d3sm_SuperMap23D(szenen_basis, aufgabe->f10, aufgabe->f14, welt_vec);
 					if (!vCmp(welt_vec, (float*) (*(int*) (*(int*) (ziel_objekt + 0x184) + 0x34) + 0x4c), 30.0f)) {
 						break;
 					}

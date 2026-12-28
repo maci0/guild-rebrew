@@ -46,7 +46,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `update` | d3t_PartUpdBlut(emitter) | Per frame callback from d3_UpdateAndRenderEffect. |
+| `update` | d3t_PartUpdBlut(emitter) | Per frame callback from d3ps_Add2DrawingQueue. |
 
 ## Variables
 

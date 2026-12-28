@@ -9142,7 +9142,7 @@ void he_RunTimedEffectAction(char* action)
 		if (*(char**) (action + 0xb0) != 0 && m_is_valid_ptr(*(char**) (action + 0xb0)) != 0) {
 			saved_ctx = d3_CurrentContextIndex;
 			d3_SelectSceneContext(0, 1);
-			d3_FreeMeshObject(*(char**) (action + 0xb0));
+			d3ps_Delete(*(char**) (action + 0xb0));
 			d3_SelectSceneContext(saved_ctx, 1);
 		}
 	kill:

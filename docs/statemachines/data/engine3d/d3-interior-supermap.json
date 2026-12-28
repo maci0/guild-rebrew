@@ -96,10 +96,10 @@
       "event": "context-switch",
       "guard": "!has_floor",
       "calls": [
-        "d3sm_CreateMap",
+        "d3sm_Create",
         "d3_EnumObjectsUniverseNoUserData"
       ],
-      "doc": "d3sm_CreateMap(0, -d3_ShadowSupermapDepth, 1), then every object matching mask 0xc0 gets d3_ClearAuxSlotState.",
+      "doc": "d3sm_Create(0, -d3_ShadowSupermapDepth, 1), then every object matching mask 0xc0 gets d3_ClearAuxSlotState.",
       "src": "d3_SelectSceneContext:297"
     },
     {
@@ -115,7 +115,7 @@
       "event": "context-switch",
       "guard": "!has_floor",
       "calls": [
-        "d3sm_Rebuild"
+        "d3sm_Update"
       ],
       "doc": "Another indoor scene became visible; the existing shadow map is rebuilt for its objects.",
       "src": "d3_SelectSceneContext:294"
@@ -136,7 +136,7 @@
       "event": "init-universe",
       "guard": "flags_clear && !has_floor",
       "calls": [
-        "d3sm_Rebuild"
+        "d3sm_Update"
       ],
       "doc": "A background scene was made live again and it is an indoor scene, so its shadow map is recomputed.",
       "src": "d3_InflateUniverse:30"
@@ -147,9 +147,9 @@
       "event": "scene-load",
       "guard": "!has_floor",
       "calls": [
-        "d3sm_CreateMap"
+        "d3sm_Create"
       ],
-      "doc": "The loaded scene has no floor. d3sm_CreateMap(0, -d3_ShadowSupermapDepth, 1); no d3_ClearAuxSlotState pass here.",
+      "doc": "The loaded scene has no floor. d3sm_Create(0, -d3_ShadowSupermapDepth, 1); no d3_ClearAuxSlotState pass here.",
       "src": "d3_LoadScene:170"
     },
     {
@@ -165,7 +165,7 @@
       "event": "scene-load",
       "guard": "!has_floor",
       "calls": [
-        "d3sm_Rebuild"
+        "d3sm_Update"
       ],
       "doc": "The loaded scene has no floor; the existing map is rebuilt.",
       "src": "d3_LoadScene:167"
@@ -192,6 +192,6 @@
     }
   ],
   "notes": [
-    "GOLD keeps the same test in d3_InflateUniverse with d3_InteriorSupermap and d3sm_Rebuild (d3_InflateUniverse:30)."
+    "GOLD keeps the same test in d3_InflateUniverse with d3_InteriorSupermap and d3sm_Update (d3_InflateUniverse:30)."
   ]
 }

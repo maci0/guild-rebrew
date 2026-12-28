@@ -715,7 +715,7 @@
     "The record of state 5 holds an entity id and is resolved with gm_LookupEntityRecordById; all other states use the 32 slot battle table.",
     "cm_SendCutCommand55 codes are named in cutscene_action_ids.h: 1 QUEUE_HIDE_CHARACTER, 2 START_COMBAT_ATTACK, 3 UPDATE_CONQUER_FLAG, 4 START_GROUND_COLLECT_ACTION, 5 START_GROUND_PICKUP_ANIMATION, 6 CANCEL_ENTITY_ACTION_QUEUE, 7 CANCEL_ACTOR_ACTIONS.",
     "A flag object that is missing from the scene is not handled in state 4: native and C both go on to read it. The machine has no transition for that case.",
-    "Quirk in native and C: the first distance test of state 3 reads the goal vector before d3_GridPointToWorld has filled it (0x004d97b3).",
+    "Quirk in native and C: the first distance test of state 3 reads the goal vector before d3sm_SuperMap23D has filled it (0x004d97b3).",
     "In state 6 a missing loot object makes the code send the finish command and still run the phase code of that frame.",
     "If cut_CombatCancelledEntity is set the whole update returns before touching any record.",
     "The order event is modelled from the idle and halt states. Orders can overwrite any state; the writers are outside this file set."

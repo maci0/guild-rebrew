@@ -33,7 +33,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d3sm_CreateMap returned a map."
+      "doc": "d3sm_Create returned a map."
     },
     {
       "name": "prefix_ok",
@@ -170,7 +170,7 @@
         "ret = 0"
       ],
       "calls": [
-        "d3sm_CreateMap"
+        "d3sm_Create"
       ],
       "src": "0x004bd502",
       "doc": "The temporary path map could not be created, so no path is built."
@@ -184,7 +184,7 @@
         "floor_dirty = 0"
       ],
       "calls": [
-        "d3sm_CreateMap",
+        "d3sm_Create",
         "rd_AddUnusedBauplatzToSupermap"
       ],
       "doc": "Node kinds default to 1 (PRUNK_WEG) and 2 (EINFACHER_WEG) when the texture names are missing.",

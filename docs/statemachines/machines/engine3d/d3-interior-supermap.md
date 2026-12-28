@@ -44,14 +44,14 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No supermap | context-switch | `!has_floor` | Supermap allocated | d3sm_CreateMap(0, -d3_ShadowSupermapDepth, 1), then every object matching mask 0xc0 gets d3_ClearAuxSlotState. |  | `d3sm_CreateMap` `d3_EnumObjectsUniverseNoUserData` | `d3_SelectSceneContext:297` |
+| 0 | No supermap | context-switch | `!has_floor` | Supermap allocated | d3sm_Create(0, -d3_ShadowSupermapDepth, 1), then every object matching mask 0xc0 gets d3_ClearAuxSlotState. |  | `d3sm_Create` `d3_EnumObjectsUniverseNoUserData` | `d3_SelectSceneContext:297` |
 | 1 | No supermap | context-switch |  | No supermap | The new scene has terrain and there was no interior shadow map, so nothing is needed. |  |  | `d3_SelectSceneContext:301` |
-| 2 | Supermap allocated | context-switch | `!has_floor` | Supermap allocated | Another indoor scene became visible; the existing shadow map is rebuilt for its objects. |  | `d3sm_Rebuild` | `d3_SelectSceneContext:294` |
+| 2 | Supermap allocated | context-switch | `!has_floor` | Supermap allocated | Another indoor scene became visible; the existing shadow map is rebuilt for its objects. |  | `d3sm_Update` | `d3_SelectSceneContext:294` |
 | 3 | Supermap allocated | context-switch |  | No supermap | The new scene has terrain, which carries its own shadow data, so the interior shadow map is freed. |  | `d3sm_Destroy` | `d3_SelectSceneContext:302` |
-| 4 | Supermap allocated | init-universe | `flags_clear && !has_floor` | Supermap allocated | A background scene was made live again and it is an indoor scene, so its shadow map is recomputed. |  | `d3sm_Rebuild` | `d3_InflateUniverse:30` |
-| 5 | No supermap | scene-load | `!has_floor` | Supermap allocated | The loaded scene has no floor. d3sm_CreateMap(0, -d3_ShadowSupermapDepth, 1); no d3_ClearAuxSlotState pass here. |  | `d3sm_CreateMap` | `d3_LoadScene:170` |
+| 4 | Supermap allocated | init-universe | `flags_clear && !has_floor` | Supermap allocated | A background scene was made live again and it is an indoor scene, so its shadow map is recomputed. |  | `d3sm_Update` | `d3_InflateUniverse:30` |
+| 5 | No supermap | scene-load | `!has_floor` | Supermap allocated | The loaded scene has no floor. d3sm_Create(0, -d3_ShadowSupermapDepth, 1); no d3_ClearAuxSlotState pass here. |  | `d3sm_Create` | `d3_LoadScene:170` |
 | 6 | No supermap | scene-load |  | No supermap | The loaded scene has a floor and no map exists. |  |  | `d3_LoadScene:173` |
-| 7 | Supermap allocated | scene-load | `!has_floor` | Supermap allocated | The loaded scene has no floor; the existing map is rebuilt. |  | `d3sm_Rebuild` | `d3_LoadScene:167` |
+| 7 | Supermap allocated | scene-load | `!has_floor` | Supermap allocated | The loaded scene has no floor; the existing map is rebuilt. |  | `d3sm_Update` | `d3_LoadScene:167` |
 | 8 | Supermap allocated | scene-load |  | No supermap | The loaded scene has a floor, so the map is freed. |  | `d3sm_Destroy` | `d3_LoadScene:174` |
 | 9 | Supermap allocated | release-cache |  | No supermap | Engine shutdown releases the shadow cache and frees the map. |  | `d3sm_Destroy` | `d3s_ReleaseCache:19` |
 
@@ -82,4 +82,4 @@ stateDiagram-v2
 
 ## Notes
 
-- GOLD keeps the same test in d3_InflateUniverse with d3_InteriorSupermap and d3sm_Rebuild (d3_InflateUniverse:30).
+- GOLD keeps the same test in d3_InflateUniverse with d3_InteriorSupermap and d3sm_Update (d3_InflateUniverse:30).

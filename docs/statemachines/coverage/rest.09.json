@@ -1009,7 +1009,7 @@
     "reason": "Clears the active bit of every one of the object's three animation slots whose name matches the given animation."
   },
   {
-    "functions": ["d3_DestroyAllEffects"],
+    "functions": ["d3ps_Done"],
     "verdict": "part-of",
     "machine": "d3-scene-context",
     "reason": "GOLD shutdown helper that destroys effects from the head of the scene render list until the list is empty."

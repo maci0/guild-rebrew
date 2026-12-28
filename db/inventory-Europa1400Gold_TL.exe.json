@@ -22455,7 +22455,7 @@
   {
     "va": 4531104,
     "size": 119,
-    "name": "fcn.004523a0",
+    "name": "d3ps_RemoveFromList",
     "extent_history": [
       {
         "old_size": 119,
@@ -22476,7 +22476,7 @@
   {
     "va": 4531232,
     "size": 188,
-    "name": "fcn.00452420",
+    "name": "d3ps_Delete",
     "extent_history": [
       {
         "old_size": 188,
@@ -22497,7 +22497,7 @@
   {
     "va": 4531424,
     "size": 491,
-    "name": "fcn.004524e0",
+    "name": "d3ps_Create",
     "extent_history": [
       {
         "old_size": 491,
@@ -22518,7 +22518,7 @@
   {
     "va": 4531920,
     "size": 23,
-    "name": "fcn.004526d0",
+    "name": "d3ps_SetPosition",
     "extent_history": [
       {
         "old_size": 23,
@@ -22560,7 +22560,7 @@
   {
     "va": 4532032,
     "size": 1139,
-    "name": "fcn.00452740",
+    "name": "d3ps_Add2DrawingQueue",
     "extent_history": [
       {
         "old_size": 1152,
@@ -22609,7 +22609,7 @@
   {
     "va": 4533344,
     "size": 2060,
-    "name": "fcn.00452c60",
+    "name": "d3ps_UpdEmitterSphere",
     "extent_history": [
       {
         "old_size": 2064,
@@ -22637,7 +22637,7 @@
   {
     "va": 4535408,
     "size": 2308,
-    "name": "fcn.00453470",
+    "name": "d3ps_UpdEmitterCylinder",
     "extent_history": [
       {
         "old_size": 2320,
@@ -22665,7 +22665,7 @@
   {
     "va": 4537728,
     "size": 1745,
-    "name": "fcn.00453d80",
+    "name": "d3ps_UpdEmitterBox",
     "extent_history": [
       {
         "old_size": 1760,
@@ -22693,7 +22693,7 @@
   {
     "va": 4539488,
     "size": 248,
-    "name": "fcn.00454460",
+    "name": "d3ps_CreateEmitter",
     "extent_history": [
       {
         "old_size": 248,
@@ -24205,7 +24205,7 @@
   {
     "va": 4563680,
     "size": 177,
-    "name": "fcn.0045a2e0",
+    "name": "FloorEntry2Type",
     "extent_history": [
       {
         "old_size": 192,
@@ -24219,7 +24219,7 @@
   {
     "va": 4563872,
     "size": 1388,
-    "name": "fcn.0045a3a0",
+    "name": "DrawFloor2SuperMap",
     "extent_history": [
       {
         "old_size": 1113,
@@ -24253,7 +24253,7 @@
   {
     "va": 4565264,
     "size": 190,
-    "name": "fcn.0045a910",
+    "name": "SuperMapFindExtentsHelper",
     "extent_history": [
       {
         "old_size": 2240,
@@ -24288,7 +24288,7 @@
   {
     "va": 4565456,
     "size": 2040,
-    "name": "fcn.0045a9d0",
+    "name": "SuperMapDrawPolysHelper",
     "extent_history": [
       {
         "old_size": null,
@@ -24316,7 +24316,7 @@
   {
     "va": 4567504,
     "size": 182,
-    "name": "fcn.0045b1d0",
+    "name": "d3sm_CrossSubstitute",
     "extent_history": [
       {
         "old_size": 182,
@@ -24337,12 +24337,12 @@
   {
     "va": 4567696,
     "size": 1136,
-    "name": "fcn.0045b290"
+    "name": "d3sm_Update"
   },
   {
     "va": 4568832,
     "size": 139,
-    "name": "fcn.0045b700",
+    "name": "d3sm_Create",
     "extent_history": [
       {
         "old_size": 139,
@@ -24384,12 +24384,12 @@
   {
     "va": 4569056,
     "size": 320,
-    "name": "fcn.0045b7e0"
+    "name": "d3sm_FindUnblocked"
   },
   {
     "va": 4569376,
     "size": 107,
-    "name": "fcn.0045b920",
+    "name": "d3sm_SuperMap23D",
     "extent_history": [
       {
         "old_size": 112,
@@ -24417,7 +24417,7 @@
   {
     "va": 4569808,
     "size": 711,
-    "name": "fcn.0045bad0",
+    "name": "d3sm_Screen2SuperMap",
     "extent_history": [
       {
         "old_size": 720,

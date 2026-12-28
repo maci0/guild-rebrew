@@ -171,7 +171,7 @@
     "reason": "One rotation or translation step along the node basis for the editor drag; keeps no state. Bytes not read."
   },
   {
-    "functions": ["d3_StepParticleEmitter"],
+    "functions": ["d3ps_UpdEmitterBox"],
     "verdict": "machine",
     "machine": "d3-emitter-particle-slot"
   },
@@ -203,7 +203,7 @@
     "reason": "Visits every node with mask 0x40 and fires the update-mesh event."
   },
   {
-    "functions": ["d3_UpdateAndRenderEffect"],
+    "functions": ["d3ps_Add2DrawingQueue"],
     "verdict": "machine",
     "machine": "d3-particle-effect-lifecycle"
   },

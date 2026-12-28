@@ -419,7 +419,7 @@
       "to": "border",
       "event": "advance",
       "calls": [
-        "d3sm_Rebuild"
+        "d3sm_Update"
       ],
       "src": "0x004d297a",
       "doc": "Carts and crates are placed."

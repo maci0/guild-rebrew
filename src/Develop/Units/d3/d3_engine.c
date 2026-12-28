@@ -3657,7 +3657,7 @@ void AddObjectDrawData(D3_OBJECT_VIEW_GOLD* o);
 void AllocateObjectMemory(char* geometry);
 void d3_SetHardwareStatus(int on);
 void d3_SetViewVolume(float, float, float, float, float, float, float, int, int);
-void d3_ResetRenderGeometryScratch(void);
+void d3ps_Init(void);
 
 extern char d3_ModelListTailSentinel[];
 #else
@@ -3970,7 +3970,7 @@ char d3_Init(D3C_52_D3_INIT_CONFIG* cfg, int window, int instance)
 			}
 		}
 	}
-	d3_ResetRenderGeometryScratch();
+	d3ps_Init();
 	return 1;
 #else
 	unsigned int n;
@@ -4194,7 +4194,7 @@ void d3_ResetScene(void)
 			}
 			d3_MegaCamera = 0;
 			while (d3_SceneRenderListHeadSentinel.next != d3_particle_Storage.d3_SceneRenderListTailSentinel) {
-				d3_FreeMeshObject(d3_SceneRenderListHeadSentinel.next);
+				d3ps_Delete(d3_SceneRenderListHeadSentinel.next);
 			}
 			if (d3_CurrentFloor != 0) {
 				d3_ReleaseRenderDeviceContext((void*) d3_CurrentFloor);
@@ -4259,10 +4259,10 @@ extern void* d3_SceneResourceTable;
 #endif
 #ifdef REBREW_GOLD
 void d3_SelectSceneContext(int, int);
-void d3_FreeMeshObject(char*);
+void d3ps_Delete(char*);
 void d3fl_Dispose(char*);
 void d3sky_Delete(char*);
-void d3_DestroyAllEffects(void);
+void d3ps_Done(void);
 void d3sky_Done(void);
 void d3fl_Done(void);
 void d3l_Done(void);
@@ -4298,7 +4298,7 @@ void d3_Close(void)
 			}
 			d3_MegaCamera = 0;
 			while ((temp = d3_SceneRenderListHead) != d3_particle_Storage.d3_SceneRenderListTailSentinel) {
-				d3_FreeMeshObject(temp);
+				d3ps_Delete(temp);
 			}
 			temp = (char*) d3_CurrentFloor;
 			if (temp != 0) {
@@ -4336,7 +4336,7 @@ void d3_Close(void)
 		d3sky_Delete(temp);
 		d3_ActiveSky = 0;
 	}
-	d3_DestroyAllEffects();
+	d3ps_Done();
 	temp = *(char**) (d3_ActiveScene + 0x3c8);
 	if (temp != 0) {
 		m_free_debug(temp);
@@ -4379,7 +4379,7 @@ typedef struct {
 typedef void (*node_fn_439490)(char* node);
 
 void d3_SelectSceneContext(int a, int b);
-void d3_FreeMeshObject(char* p);
+void d3ps_Delete(char* p);
 void m_free_debug(void* p);
 void d3_ReleaseRenderVertexBuffer(void);
 void d3sky_Done(void);
@@ -4410,7 +4410,7 @@ void d3_Close(void)
 			}
 			d3_MegaCamera = 0;
 			while (d3_SceneRenderListHeadSentinel.next != d3_particle_Storage.d3_SceneRenderListTailSentinel) {
-				d3_FreeMeshObject(d3_SceneRenderListHeadSentinel.next);
+				d3ps_Delete(d3_SceneRenderListHeadSentinel.next);
 			}
 			if (d3_CurrentFloor != 0) {
 				d3_ReleaseRenderDeviceContext((void*) d3_CurrentFloor);
@@ -4764,7 +4764,7 @@ void d3_DisposeObject(D3_OBJECT_VIEW_GOLD* obj)
 	for (p = *(char**) (u + 0xa4); p != (char*) d3_particle_Storage.d3_SceneRenderListTailSentinel; p = next) {
 		next = *(char**) (p + 0x314);
 		if (*(char**) (p + 0x2e0) == ((char*) obj)) {
-			d3_FreeMeshObject(p);
+			d3ps_Delete(p);
 		}
 	}
 	if (obj->f_1d0 != 0) {
@@ -4848,7 +4848,7 @@ void d3_DisposeObject(D3_OBJECT_VIEW_TL* obj)
 	for (p = *(char**) (u + 0xa4); p != d3_particle_Storage.d3_SceneRenderListTailSentinel; p = next) {
 		next = *(char**) (p + 0x314);
 		if (*(char**) (p + 0x2e4) == ((char*) obj)) {
-			d3_FreeMeshObject(p);
+			d3ps_Delete(p);
 		}
 	}
 	if (obj->f_1d0.s32 != 0) {
@@ -6376,7 +6376,7 @@ void d3fl_Inflate(D3_FLOOR_GOLD* floor);
 void d3_RebuildFloorMeshes(char* floor);
 void d3_UniverseFloorInitNoop(int floor);
 #endif
-void d3sm_Rebuild(int map, int floor);
+void d3sm_Update(int map, int floor);
 
 /* ADDRESS: GOLD 0x0043deb0 */
 /* ADDRESS: GOLDDETL 0x004337f0 */
@@ -6411,7 +6411,7 @@ char d3_InflateUniverse(int flags)
 #endif
 	d3_UniverseStateFlags = ~flags & 3;
 	if (d3_UniverseStateFlags == 0 && d3_InteriorSupermap != 0 && d3_CurrentFloor == 0) {
-		d3sm_Rebuild((int) d3_InteriorSupermap, 0);
+		d3sm_Update((int) d3_InteriorSupermap, 0);
 	}
 	return 1;
 }
@@ -6663,7 +6663,7 @@ void d3fl_Draw(FLOOR* floor, unsigned char animate);
 void d3_CollectFlaggedObjects(void);
 char d3_AddObject2DrawingQueue(char*, void*);
 char HandleMirror(char*, void*);
-void d3_UpdateAndRenderEffect(char*);
+void d3ps_Add2DrawingQueue(char*);
 void d3sky_Draw(void*);
 void d3l_AdvanceRandom(void);
 void d3_DrawPolys(void);
@@ -6745,7 +6745,7 @@ void d3_Draw(unsigned int pass, int overlay)
 	if (p != d3_particle_Storage.d3_SceneRenderListTailSentinel) {
 		do {
 			next = *(char**) (p + 0x314);
-			d3_UpdateAndRenderEffect(p);
+			d3ps_Add2DrawingQueue(p);
 			p = next;
 		} while (next != d3_particle_Storage.d3_SceneRenderListTailSentinel);
 	}

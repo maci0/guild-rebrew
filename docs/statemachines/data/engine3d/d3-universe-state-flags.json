@@ -149,13 +149,13 @@
       "calls": [
         "d3_RebuildFloorMeshes",
         "d3_UniverseFloorInitNoop",
-        "d3sm_Rebuild",
+        "d3sm_Update",
         "d3fl_Inflate",
         "d3_EnumObjectsUniverseNoUserData",
         "d3_InflateObject",
-        "d3sm_Rebuild"
+        "d3sm_Update"
       ],
-      "doc": "GOLDTL and GOLDDETL: with a floor d3_RebuildFloorMeshes runs and bit 2 adds d3_UniverseFloorInitNoop. GOLD: bit 2 with a floor calls d3fl_Inflate, bit 1 visits all nodes with d3_InflateObject (d3_InflateUniverse:15-29). If the result is 0, a supermap exists and there is no floor, the supermap is rebuilt (d3sm_Rebuild, d3_InflateUniverse:30-31).",
+      "doc": "GOLDTL and GOLDDETL: with a floor d3_RebuildFloorMeshes runs and bit 2 adds d3_UniverseFloorInitNoop. GOLD: bit 2 with a floor calls d3fl_Inflate, bit 1 visits all nodes with d3_InflateObject (d3_InflateUniverse:15-29). If the result is 0, a supermap exists and there is no floor, the supermap is rebuilt (d3sm_Update, d3_InflateUniverse:30-31).",
       "src": "d3_InflateUniverse:29"
     },
     {

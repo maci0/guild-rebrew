@@ -103,7 +103,7 @@
     "reason": "Allocates a floor record with its height and texture maps, loads the named floor textures and clears render flag bits 1 to 4 (and 0xe1), which resets the detail mode; native 0x004400b0 confirms the mask."
   },
   {
-    "functions": ["d3_CreateParticleSystem"],
+    "functions": ["d3ps_Create"],
     "verdict": "part-of",
     "machine": "d3-particle-effect-lifecycle",
     "reason": "Allocates a particle effect with its texture and particle arrays, marks every particle slot dead, stores the update callback at +0x310 and appends the effect to the active scene's render list."
@@ -114,7 +114,7 @@
     "reason": "Recomputes bounds and normals of a loaded mesh, builds its render mesh, finds a mirror plane from a flagged material and converts faces into per-texture material and UV arrays."
   },
   {
-    "functions": ["d3_FreeMeshObject"],
+    "functions": ["d3ps_Delete"],
     "verdict": "part-of",
     "machine": "d3-particle-effect-lifecycle",
     "reason": "Unlinks a finished particle effect from the scene render list (fixing the scene's head and tail), releases its texture and frees its particle arrays and record."
@@ -216,10 +216,10 @@
     "reason": "Zeroes the shadow cache capacity and slot size and frees the entry array."
   },
   {
-    "functions": ["d3sm_CreateMap"],
+    "functions": ["d3sm_Create"],
     "verdict": "part-of",
     "machine": "d3-interior-supermap",
-    "reason": "Gold supermap allocation: record, height plane and (for a positive size) cell entries, then builds it with d3sm_Rebuild."
+    "reason": "Gold supermap allocation: record, height plane and (for a positive size) cell entries, then builds it with d3sm_Update."
   },
   {
     "functions": ["d3snd_Exit"],
@@ -609,10 +609,10 @@
     "reason": "Sets or clears one of the 7 script event slots of an object's +0x1d4 table, allocating the table on first set and freeing it when the last slot is cleared."
   },
   {
-    "functions": ["d3_InitAGIPointBuffer", "d3_ReadObjectEvents", "d3_SetEffectPosition"],
+    "functions": ["d3_InitAGIPointBuffer", "d3_ReadObjectEvents", "d3ps_SetPosition"],
     "verdict": "part-of",
     "machine": "d3-scene-event-table",
-    "reason": "d3_ReadObjectEvents reads an object's event name/script pairs from a scene file into d3_SetObjectEvent; the file also holds d3_InitAGIPointBuffer and d3_SetEffectPosition, which keep no state."
+    "reason": "d3_ReadObjectEvents reads an object's event name/script pairs from a scene file into d3_SetObjectEvent; the file also holds d3_InitAGIPointBuffer and d3ps_SetPosition, which keep no state."
   },
   {
     "functions": ["d3e_ReadSceneEvents"],

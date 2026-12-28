@@ -55,7 +55,7 @@
     {
       "id": "update",
       "label": "d3t_PartUpdBlut(emitter)",
-      "doc": "Per frame callback from d3_UpdateAndRenderEffect."
+      "doc": "Per frame callback from d3ps_Add2DrawingQueue."
     }
   ],
   "initial": "spraying",

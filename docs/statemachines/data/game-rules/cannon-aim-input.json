@@ -192,8 +192,8 @@
         "bombs++"
       ],
       "calls": [
-        "d3sm_RaycastScreenPoint",
-        "d3_GridPointToWorld",
+        "d3sm_Screen2SuperMap",
+        "d3sm_SuperMap23D",
         "d3_SpawnBombObject",
         "io_ClearInputButtonFlags"
       ],
@@ -205,8 +205,8 @@
       "to": "aiming",
       "guard": "right_released",
       "calls": [
-        "d3sm_RaycastScreenPoint",
-        "d3_GridPointToWorld",
+        "d3sm_Screen2SuperMap",
+        "d3sm_SuperMap23D",
         "io_ClearInputButtonFlags"
       ],
       "doc": "The ray met no ground, or the hit point has no grid position. The click is consumed without effect.",

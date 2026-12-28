@@ -354,24 +354,13 @@
     "reason": "Sums the terrain's map, mip, part and cell buffer sizes and its textures' sizes through d3_GetTextureMemorySize, optionally clearing the counted marks first."
   },
   {
-    "functions": [
-      "d3_ExpandObjectBounds",
-      "d3_GetTerrainSurfaceType",
-      "d3_ProjectObjectToSupermap",
-      "d3_ResampleTerrainSupermap"
-    ],
-    "verdict": "part-of",
-    "machine": "d3-terrain-surface-type-cache",
-    "reason": "GOLD: returns the surface type of a terrain cell, rebuilding the eight-layer type table from texture names only when the map differs from d3_CachedTerrainMap; the file also holds d3_ResampleTerrainSupermap, d3_ExpandObjectBounds and d3_ProjectObjectToSupermap, which build the super map from terrain and objects."
-  },
-  {
     "functions": ["d3_GetTextureMemorySize"],
     "verdict": "part-of",
     "machine": "d3-resource-visit-marks",
     "reason": "Counts a texture record once: returns its size when the memory_counted bit (0x40 of the flag byte) is clear and sets that bit on it and, for an alias, on the target texture."
   },
   {
-    "functions": ["d3_GridPointToWorld"],
+    "functions": ["d3sm_SuperMap23D"],
     "verdict": "stateless",
     "reason": "Converts a height grid cell to a world point, 0 when out of range."
   },
@@ -1107,7 +1096,7 @@
     "reason": "GOLD: makes the first camera object the active camera and appends every non-root object to the root list with bits 0 and 1 of +0x210 set, then stores the active universe."
   },
   {
-    "functions": ["d3_RelabelMatchingCells"],
+    "functions": ["d3sm_CrossSubstitute"],
     "verdict": "stateless",
     "reason": "Supermap rebuild pass that relabels inner grid cells from one value to another when all four neighbours already hold either value."
   },
@@ -1297,7 +1286,7 @@
     "functions": ["d3_RenderSceneList"],
     "verdict": "part-of",
     "machine": "d3-particle-effect-lifecycle",
-    "reason": "Binds the shared effect vertex buffer and runs d3_UpdateAndRenderEffect for every effect on the scene effect list."
+    "reason": "Binds the shared effect vertex buffer and runs d3ps_Add2DrawingQueue for every effect on the scene effect list."
   },
   {
     "functions": ["d3_AddObject2DrawingQueue"],
