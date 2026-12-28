@@ -3877,6 +3877,19 @@ void d3_UpdateAndRenderSnow(D3_SNOW* l)
 #endif
 }
 
+#if defined(REBREW_GOLD)
+/* /OPT:REF-discarded literal-placement evidence: in GOLD/GOLDDE orig,
+ * __real@406fe00000000000 (255.0d, 0x5eb978) and __real@3f60624dd2f1a9fc
+ * (0.002d, 0x5eb980) are emitted by d3_tools.c.obj between 13.5f
+ * (d3_UpdateAndRenderSnow) and 5.0f/10.0d (d3_UpdateParticleSystem),
+ * with 0 xrefs in 0x410000..0x418000. No surviving copy exists in any
+ * of the 6 binaries. */
+double d3_SnowFadeScaleDiscarded(double a, double b)
+{
+	return a * 255.0 + b * 0.002;
+}
+#endif
+
 /* Particle-system update: advances, reflects, recolors or respawns each of
  * P->count particles (stride 0x54) from E = P->particles. Returns 1 when the
  * update ran; P+0x20 bit 1 is set when no active particle was updated. */

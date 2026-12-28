@@ -1427,6 +1427,19 @@ int d3_DebugObjLastMouseY = 0;
 int d3_DebugObjLeftDragActive = 0;
 int d3_DebugObjRightDragActive = 0;
 
+#if defined(REBREW_GOLD)
+/* /OPT:REF-discarded literal-placement evidence: in GOLD/GOLDDE orig,
+ * __real@42c80000 (100.0f, 0x5ebb40) and __real@43800000 (256.0f,
+ * 0x5ebb44) are emitted by d3_scene_read.c.obj between d3_interface.c.obj
+ * and d3_io.c.obj, with 0 xrefs in d3_scene_read.c and 0 -256.0f in
+ * GOLD orig. TL's d3_UpdateFreeCameraInput references 8 DX8/TL-only
+ * symbols absent from GOLD. */
+float d3_FreeCameraScaleDiscarded(float a, float b)
+{
+	return a * 256.0f + b * 100.0f;
+}
+#endif
+
 #if !defined(REBREW_GOLD)
 /* --- d3_debug_object_input.c --- */
 #include "Develop/Units/d2.v1/d2_gui.h"

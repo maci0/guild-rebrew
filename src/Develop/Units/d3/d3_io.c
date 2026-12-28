@@ -2516,6 +2516,22 @@ char* d3_LoadAnimStream(char* name, char* a, int b)
 	return o;
 }
 
+/* /OPT:REF-discarded literal-placement evidence: in GOLD/GOLDDE orig,
+ * "FULLSCREEN" (0x5fc2ac) and "DIRECTWINDOW" (0x5fc2b8) are emitted at
+ * the end of d3_io.c.obj right after d3_LoadAnimStream and before
+ * d3_io_a.c.obj; their only live xrefs are in main.c. No surviving
+ * copy exists in any of the 6 binaries. */
+int d3_CheckWindowModeDiscarded(const char* mode)
+{
+	if (strcmp(mode, "DIRECTWINDOW") == 0) {
+		return 1;
+	}
+	if (strcmp(mode, "FULLSCREEN") == 0) {
+		return 2;
+	}
+	return 0;
+}
+
 #endif
 
 #if !defined(REBREW_GOLD)

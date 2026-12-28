@@ -4155,6 +4155,23 @@ void d3_ReleaseRenderDeviceContext(D3_FLOOR_TL* a);
 #endif
 /* forward decl removed: d3_FreeSkyDome from d3_object.h */
 
+#if defined(REBREW_GOLD)
+/* /OPT:REF-discarded literal-placement evidence: in GOLD/GOLDDE orig,
+ * "d3d_D3D->lpVtbl->EvictManagedTextures(d3d_D3D)" (0x5fb64c, 0x30 B)
+ * is emitted by d3_objects.c.obj between "d3:PolyList1" and
+ * "d3:SpawnObject(lightinfo)"; its only live xref is d3_interface.c
+ * (0x447e34). No surviving copy exists in any of the 6 binaries. */
+void d3_EvictManagedTexturesDiscarded(void)
+{
+	extern void* d3d_D3D;
+
+	d3d_LastResult = (*(int(__stdcall**)(void*))(*(char**) d3d_D3D + 0x2c))(d3d_D3D);
+	if (d3d_LastResult != 0) {
+		d3d_LogResultError(0, 0, "d3d_D3D->lpVtbl->EvictManagedTextures(d3d_D3D)");
+	}
+}
+#endif
+
 #if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x004392c0 */
 void d3_ResetScene(void)

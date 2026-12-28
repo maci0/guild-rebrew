@@ -30,6 +30,8 @@
 #include "Develop/DieGildeAddOn/game/game_player.h"
 /* clang-format on */
 
+#if !defined(REBREW_GOLD)
+
 #define HOUSES 768
 
 typedef struct {
@@ -1154,3 +1156,4 @@ void d2_BroadcastCutscene0xa2(char* p)
 	gm_AddTime(msg + 0x18, 0, 0xf, 0);
 	cm_EnqueueStagedPacket(msg);
 }
+#endif
