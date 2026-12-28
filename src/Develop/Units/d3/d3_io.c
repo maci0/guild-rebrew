@@ -32,7 +32,7 @@
 #define RELEASE_MODEL d3_ReleaseStockModel
 /* Live references held on a cached model record. */
 #define MODEL_USE_COUNT 0x1dc
-#define READ_DWORD vfs_ReadDword
+#define READ_DWORD bio_rd_int
 #else
 /* Offset of the link to the next model */
 #define MODEL_NEXT 0x1f8
@@ -567,8 +567,8 @@ long __stdcall D3DXWeldVertices(void* mesh, void* eps, int* adj_in, int* adj_out
 extern void* d3_Direct3DDevice8;
 #endif
 
-void vfs_WriteInt(void* s, int v);
-void vfs_WriteCString(void* s, TXS_TILE_NAME* t);
+void bio_wr_int(void* s, int v);
+void bio_wr_string(void* s, TXS_TILE_NAME* t);
 
 #if !defined(REBREW_GOLD)
 int vfs_ReadDwordTL(void*, void*);
@@ -1697,12 +1697,12 @@ void d3_WriteTxsFile(char* o)
 	if (f == 0) {
 		return;
 	}
-	vfs_WriteInt(f, 0x23f209ae);
-	vfs_WriteInt(f, *(int*) (o + 0x1e8));
-	vfs_WriteInt(f, *(int*) (o + 0x1e4));
+	bio_wr_int(f, 0x23f209ae);
+	bio_wr_int(f, *(int*) (o + 0x1e8));
+	bio_wr_int(f, *(int*) (o + 0x1e4));
 	for (y = 0; y < *(int*) (o + 0x1e8); y++) {
 		for (x = 0; x < *(int*) (o + 0x1e4); x++) {
-			vfs_WriteCString(f, &(*(TXS_TILE_NAME**) (o + 0x200))[*(int*) (o + 0x1e4) * y + x]);
+			bio_wr_string(f, &(*(TXS_TILE_NAME**) (o + 0x200))[*(int*) (o + 0x1e4) * y + x]);
 		}
 	}
 	vfs_fclose(f);
@@ -1735,7 +1735,7 @@ void d3_LoadTextureSet(char* name, char** tex, int* width, int* height)
 						*height = h;
 						for (w = 0; w < *width; w++) {
 							for (h = 0; h < *height; h++) {
-								vfs_ReadCString(f, *tex + (w * *height + h) * 0x40);
+								bio_rd_string(f, *tex + (w * *height + h) * 0x40);
 							}
 						}
 					}

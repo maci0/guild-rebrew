@@ -128,9 +128,9 @@
       "event": "write",
       "guard": "saved",
       "calls": [
-        "vfs_WriteByte",
-        "vfs_WriteCString",
-        "vfs_WriteInt"
+        "bio_wr_byte",
+        "bio_wr_string",
+        "bio_wr_int"
       ],
       "doc": "The node is saved. A leading ! in the name of a hidden node is dropped.",
       "src": "d3_WriteSceneNodeTree:14"
@@ -140,7 +140,7 @@
       "to": "links",
       "event": "write",
       "calls": [
-        "vfs_WriteByte"
+        "bio_wr_byte"
       ],
       "doc": "The node is not saved. Only a zero byte is written, but its children and siblings are still searched.",
       "src": "d3_WriteSceneNodeTree:16"
@@ -150,9 +150,9 @@
       "to": "model",
       "guard": "kind == 1 || kind == 4",
       "calls": [
-        "vfs_WriteByte",
-        "vfs_WriteInt",
-        "vfs_WriteCString"
+        "bio_wr_byte",
+        "bio_wr_int",
+        "bio_wr_string"
       ],
       "doc": "The node shows a 3D model, visible or hidden, so its model data is written.",
       "src": "d3_WriteSceneNodeTree:36"
@@ -162,8 +162,8 @@
       "to": "transform",
       "guard": "kind == 2 || kind == 3",
       "calls": [
-        "vfs_WriteVec3",
-        "vfs_WriteByte"
+        "bio_wr_vec",
+        "bio_wr_byte"
       ],
       "doc": "Kind 2 nodes and cameras have only a transform.",
       "src": "d3_WriteSceneNodeTree:61"
@@ -173,9 +173,9 @@
       "to": "root",
       "guard": "kind == 0",
       "calls": [
-        "vfs_WriteByte",
+        "bio_wr_byte",
         "vfs_WriteInt32",
-        "vfs_WriteVec3"
+        "bio_wr_vec"
       ],
       "doc": "Kind 0 has its own short record.",
       "src": "d3_WriteSceneNodeTree:75"
@@ -185,10 +185,10 @@
       "to": "light",
       "guard": "kind >= 5 && kind <= 8",
       "calls": [
-        "vfs_WriteByte",
+        "bio_wr_byte",
         "vfs_WriteInt32",
-        "vfs_WriteVec3",
-        "vfs_WriteInt"
+        "bio_wr_vec",
+        "bio_wr_int"
       ],
       "doc": "Kinds 5 to 8 share the long record with seven sub records.",
       "src": "d3_WriteSceneNodeTree:82"
@@ -206,8 +206,8 @@
       "from": "model",
       "to": "transform",
       "calls": [
-        "vfs_WriteVec3",
-        "vfs_WriteByte"
+        "bio_wr_vec",
+        "bio_wr_byte"
       ],
       "doc": "The model case has no break, so the transform fields follow the model fields.",
       "src": "d3_WriteSceneNodeTree:63"
@@ -216,7 +216,7 @@
       "from": "transform",
       "to": "links",
       "calls": [
-        "vfs_WriteByte"
+        "bio_wr_byte"
       ],
       "doc": "Position and rotation of the node are written. Next come its children and siblings.",
       "src": "d3_WriteSceneNodeTree:112"
@@ -225,7 +225,7 @@
       "from": "root",
       "to": "links",
       "calls": [
-        "vfs_WriteByte"
+        "bio_wr_byte"
       ],
       "doc": "The short record of the kind 0 node is written. Next come its children and siblings.",
       "src": "d3_WriteSceneNodeTree:112"
@@ -234,7 +234,7 @@
       "from": "light",
       "to": "links",
       "calls": [
-        "vfs_WriteByte"
+        "bio_wr_byte"
       ],
       "doc": "The light record is written. Next come its children and siblings.",
       "src": "d3_WriteSceneNodeTree:112"
@@ -243,7 +243,7 @@
       "from": "unknown",
       "to": "links",
       "calls": [
-        "vfs_WriteByte"
+        "bio_wr_byte"
       ],
       "doc": "The record continues without a body.",
       "src": "d3_WriteSceneNodeTree:112"

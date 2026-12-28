@@ -226,7 +226,7 @@ typedef struct FL_VEC {
 int vfs_fread(char* buf, int size, int count, char* stream);
 
 #if defined(REBREW_GOLD)
-#define vfs_ReadDwordTL vfs_ReadDword
+#define vfs_ReadDwordTL bio_rd_int
 #else
 int vfs_ReadDwordTL(void* stream, void* dst);
 void* d3_LoadOrReuseTexture(void* name, unsigned int style, unsigned char flags, unsigned char control);
@@ -238,11 +238,11 @@ int vfs_fseek(void*, int, int);
 int vfs_fseek(char* s, int off, int whence);
 #endif
 void LoadBF(void*, void*);
-void vfs_WriteByte(void*, unsigned char);
-void vfs_WriteCString(void*, void*);
+void bio_wr_byte(void*, unsigned char);
+void bio_wr_string(void*, void*);
 void vfs_WriteInt32(void*, int);
-void vfs_WriteVec3(void*, void*);
-void vfs_WriteInt(void*, int);
+void bio_wr_vec(void*, void*);
+void bio_wr_int(void*, int);
 
 #if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x0044f010 */
@@ -296,13 +296,13 @@ char d3_CheckVfsHeaderFlag(char* name)
 	h = vfs_Tfopen(name, "rb", vfs_RootDir);
 	if (h != 0) {
 		vfs_fread((char*) &magic, 4, 1, h);
-		vfs_ReadByte(h, &c);
+		bio_rd_byte(h, &c);
 		vfs_ReadDwordTL(h, &v);
-		vfs_ReadByte(h, &c);
+		bio_rd_byte(h, &c);
 		vfs_ReadDwordTL(h, &v);
-		vfs_ReadByte(h, &c);
+		bio_rd_byte(h, &c);
 		if (c == 2) {
-			vfs_ReadByte(h, &c);
+			bio_rd_byte(h, &c);
 			if ((c & 2) == 2) {
 				ok = 0;
 			}
@@ -313,8 +313,8 @@ char d3_CheckVfsHeaderFlag(char* name)
 }
 
 #if defined(REBREW_GOLD)
-/* GOLD 0x4507dc/0x4507e7/0x45081a call 0x4011d0 (vfs_ReadDword), not 0x4011f0. */
-#define vfs_ReadDwordTL vfs_ReadDword
+/* GOLD 0x4507dc/0x4507e7/0x45081a call 0x4011d0 (bio_rd_int), not 0x4011f0. */
+#define vfs_ReadDwordTL bio_rd_int
 #endif
 /* ADDRESS: GOLDDETL 0x00444db0 */
 /* ADDRESS: GOLDDE 0x004507a0 */
@@ -387,11 +387,11 @@ int d3_LoadFastChunk(
 		if (chunk->vertexCount > 0) {
 			chunk->f_40 = (int) m_alloc((chunk->vertexCount + 8) * 0x18, "d3_io_fl:LoadFastChunk(poi)");
 			for (i = 0; i < chunk->vertexCount + 8; i++) {
-				vfs_ReadVec3(inputStream, ((D3_FAST_CHUNK_POINT*) chunk->f_40)[i].position);
-				vfs_ReadVec3(inputStream, ((D3_FAST_CHUNK_POINT*) chunk->f_40)[i].normal);
+				bio_rd_vec(inputStream, ((D3_FAST_CHUNK_POINT*) chunk->f_40)[i].position);
+				bio_rd_vec(inputStream, ((D3_FAST_CHUNK_POINT*) chunk->f_40)[i].normal);
 			}
 		}
-		vfs_ReadDword(inputStream, &chunk->f_1d4);
+		bio_rd_int(inputStream, &chunk->f_1d4);
 		chunk->f_48 = (int) m_alloc(chunk->triangleCount * 0x38, "d3_io_fl:LoadFastChunk(pol)");
 		for (j = 0; j < chunk->triangleCount; j++) {
 			((void (*)(void*, void*))
@@ -400,22 +400,22 @@ int d3_LoadFastChunk(
 				 vfs_ReadDwordTL)(inputStream, &((D3_FAST_CHUNK_POLYGON*) chunk->f_48)[j].corner[1]);
 			((void (*)(void*, void*))
 				 vfs_ReadDwordTL)(inputStream, &((D3_FAST_CHUNK_POLYGON*) chunk->f_48)[j].corner[2]);
-			vfs_ReadVec3(inputStream, vec);
+			bio_rd_vec(inputStream, vec);
 			((D3_FAST_CHUNK_POLYGON*) chunk->f_48)[j].uv[0][0] = vec[0];
 			((D3_FAST_CHUNK_POLYGON*) chunk->f_48)[j].uv[1][0] = vec[1];
 			((D3_FAST_CHUNK_POLYGON*) chunk->f_48)[j].uv[2][0] = vec[2];
-			vfs_ReadVec3(inputStream, vec);
+			bio_rd_vec(inputStream, vec);
 			((D3_FAST_CHUNK_POLYGON*) chunk->f_48)[j].uv[0][1] = vec[0];
 			((D3_FAST_CHUNK_POLYGON*) chunk->f_48)[j].uv[1][1] = vec[1];
 			((D3_FAST_CHUNK_POLYGON*) chunk->f_48)[j].uv[2][1] = vec[2];
-			vfs_ReadVec3(inputStream, ((D3_FAST_CHUNK_POLYGON*) chunk->f_48)[j].normal);
+			bio_rd_vec(inputStream, ((D3_FAST_CHUNK_POLYGON*) chunk->f_48)[j].normal);
 			((D3_FAST_CHUNK_POLYGON*) chunk->f_48)[j].texture_bank_index = -1;
 			if (chunk->f_1e4 > 0xfe) {
 				((void (*)(void*, void*))
 					 vfs_ReadDwordTL)(inputStream, &((D3_FAST_CHUNK_POLYGON*) chunk->f_48)[j].texture_index);
 			}
 			else {
-				vfs_ReadByte(inputStream, &compact_texture_index);
+				bio_rd_byte(inputStream, &compact_texture_index);
 				if (compact_texture_index == 0xff) {
 					((D3_FAST_CHUNK_POLYGON*) chunk->f_48)[j].texture_index = -1;
 				}
@@ -439,15 +439,15 @@ int d3_LoadFastChunk(
 			char* target;
 			char c;
 
-			vfs_ReadCString(inputStream, texture.primary_name);
-			vfs_ReadCString(inputStream, texture.flagged_name);
-			vfs_ReadCString(inputStream, texture.fallback_name);
-			vfs_ReadByte(inputStream, &texture.tint_mode);
-			vfs_ReadByte(inputStream, &texture.tint_value);
-			vfs_ReadByte(inputStream, &texture.packed_flags);
-			vfs_ReadByte(inputStream, &texture.unused_byte);
-			vfs_ReadByte(inputStream, &texture.control_high);
-			vfs_ReadByte(inputStream, &texture.control_low);
+			bio_rd_string(inputStream, texture.primary_name);
+			bio_rd_string(inputStream, texture.flagged_name);
+			bio_rd_string(inputStream, texture.fallback_name);
+			bio_rd_byte(inputStream, &texture.tint_mode);
+			bio_rd_byte(inputStream, &texture.tint_value);
+			bio_rd_byte(inputStream, &texture.packed_flags);
+			bio_rd_byte(inputStream, &texture.unused_byte);
+			bio_rd_byte(inputStream, &texture.control_high);
+			bio_rd_byte(inputStream, &texture.control_low);
 			*(unsigned int*) &texture_tint = 0;
 			texture_tint.alpha = 0xff;
 			if (texture.tint_mode > 0) {
@@ -522,9 +522,9 @@ int d3_LoadFastChunk(
 		((void (*)(void*, void*)) vfs_ReadDwordTL)(inputStream, &count);
 		chunk->f_2a0 = (char) count;
 		for (j = 0; j < count; j++) {
-			vfs_ReadCString(inputStream, ((D3_FAST_CHUNK_RECORD*) chunk->pad_74)[j].name);
-			vfs_ReadVec3(inputStream, ((D3_FAST_CHUNK_RECORD*) chunk->pad_74)[j].position);
-			vfs_ReadVec3(inputStream, ((D3_FAST_CHUNK_RECORD*) chunk->pad_74)[j].direction);
+			bio_rd_string(inputStream, ((D3_FAST_CHUNK_RECORD*) chunk->pad_74)[j].name);
+			bio_rd_vec(inputStream, ((D3_FAST_CHUNK_RECORD*) chunk->pad_74)[j].position);
+			bio_rd_vec(inputStream, ((D3_FAST_CHUNK_RECORD*) chunk->pad_74)[j].direction);
 		}
 		vfs_fclose(inputStream);
 	}
@@ -1075,71 +1075,71 @@ void d3_AddFLChunk(char* name, char flag)
 	stream = vfs_Tfopen(pfad, "wb", vfs_RootDir);
 	vfs_fwrite(buf, len, 1, stream);
 	m_free_debug(buf);
-	vfs_WriteByte(stream, 0x2d);
-	vfs_WriteInt(stream, d3_CalcMeshBinarySize((char*) obj, (char*) &info));
-	vfs_WriteInt(stream, 0xfab50005);
-	vfs_WriteInt(stream, obj->anzahl_mat);
-	vfs_WriteInt(stream, obj->anzahl_poi);
-	vfs_WriteInt(stream, obj->anzahl_pol);
+	bio_wr_byte(stream, 0x2d);
+	bio_wr_int(stream, d3_CalcMeshBinarySize((char*) obj, (char*) &info));
+	bio_wr_int(stream, 0xfab50005);
+	bio_wr_int(stream, obj->anzahl_mat);
+	bio_wr_int(stream, obj->anzahl_poi);
+	bio_wr_int(stream, obj->anzahl_pol);
 	if (obj->anzahl_poi > 0) {
 		for (i = 0; i < obj->anzahl_poi + 8; i++) {
-			vfs_WriteVec3(stream, obj->poi[i].pos);
-			vfs_WriteVec3(stream, obj->poi[i].unbekannt);
+			bio_wr_vec(stream, obj->poi[i].pos);
+			bio_wr_vec(stream, obj->poi[i].unbekannt);
 		}
 	}
 #ifdef REBREW_GOLD
-	vfs_WriteInt(stream, *(int*) &obj->radius);
+	bio_wr_int(stream, *(int*) &obj->radius);
 #else
 	vfs_WriteInt32(stream, *(int*) &obj->radius);
 #endif
 	for (i = 0; i < obj->anzahl_pol; i++) {
 		FL_VEC tmp;
 
-		vfs_WriteInt(stream, obj->pol[i].idx[0]);
-		vfs_WriteInt(stream, obj->pol[i].idx[1]);
-		vfs_WriteInt(stream, obj->pol[i].idx[2]);
+		bio_wr_int(stream, obj->pol[i].idx[0]);
+		bio_wr_int(stream, obj->pol[i].idx[1]);
+		bio_wr_int(stream, obj->pol[i].idx[2]);
 		tmp.x = obj->pol[i].ecke[0][0];
 		tmp.y = obj->pol[i].ecke[1][0];
 		tmp.z = obj->pol[i].ecke[2][0];
-		vfs_WriteVec3(stream, &tmp);
+		bio_wr_vec(stream, &tmp);
 		tmp.x = obj->pol[i].ecke[0][1];
 		tmp.y = obj->pol[i].ecke[1][1];
 		tmp.z = obj->pol[i].ecke[2][1];
-		vfs_WriteVec3(stream, &tmp);
-		vfs_WriteVec3(stream, obj->pol[i].normal);
+		bio_wr_vec(stream, &tmp);
+		bio_wr_vec(stream, obj->pol[i].normal);
 		if (obj->anzahl_mat > 0xfe) {
-			vfs_WriteInt(stream, obj->pol[i].material);
+			bio_wr_int(stream, obj->pol[i].material);
 		}
 		else {
 			if (obj->pol[i].material == -1) {
-				vfs_WriteByte(stream, 0xff);
+				bio_wr_byte(stream, 0xff);
 			}
 			else {
-				vfs_WriteByte(stream, obj->pol[i].material);
+				bio_wr_byte(stream, obj->pol[i].material);
 			}
 		}
 	}
 	for (i = 0; i < obj->anzahl_mat; i++) {
-		vfs_WriteCString(stream, info.mat[i].str00);
-		vfs_WriteCString(stream, info.mat[i].str80);
-		vfs_WriteCString(stream, info.mat[i].str40);
-		vfs_WriteByte(stream, info.mat[i].b_c0);
-		vfs_WriteByte(stream, info.mat[i].b_c1);
-		vfs_WriteByte(
+		bio_wr_string(stream, info.mat[i].str00);
+		bio_wr_string(stream, info.mat[i].str80);
+		bio_wr_string(stream, info.mat[i].str40);
+		bio_wr_byte(stream, info.mat[i].b_c0);
+		bio_wr_byte(stream, info.mat[i].b_c1);
+		bio_wr_byte(
 			stream,
 			(((((info.mat[i].b_c3 << 4) | info.mat[i].b_c6) << 1) | info.mat[i].b_c5) << 1 | info.mat[i].b_c2)
 		);
-		vfs_WriteByte(stream, ((info.mat[i].b_c7 & 0xfe) | info.mat[i].b_c4));
-		vfs_WriteByte(stream, info.mat[i].b_c8);
-		vfs_WriteByte(stream, info.mat[i].b_c9);
+		bio_wr_byte(stream, ((info.mat[i].b_c7 & 0xfe) | info.mat[i].b_c4));
+		bio_wr_byte(stream, info.mat[i].b_c8);
+		bio_wr_byte(stream, info.mat[i].b_c9);
 	}
-	vfs_WriteInt(stream, info.anzahl_bone);
+	bio_wr_int(stream, info.anzahl_bone);
 	for (i = 0; i < info.anzahl_bone; i++) {
-		vfs_WriteCString(stream, info.bone[i].name);
-		vfs_WriteVec3(stream, info.bone[i].a);
-		vfs_WriteVec3(stream, info.bone[i].b);
+		bio_wr_string(stream, info.bone[i].name);
+		bio_wr_vec(stream, info.bone[i].a);
+		bio_wr_vec(stream, info.bone[i].b);
 	}
-	vfs_WriteByte(stream, 0x2f);
+	bio_wr_byte(stream, 0x2f);
 	vfs_ftell(stream);
 	vfs_fclose(stream);
 	if (info.anzahl_mat > 0 && info.mat != 0) {

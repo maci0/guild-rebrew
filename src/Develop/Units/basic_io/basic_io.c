@@ -8,7 +8,7 @@
 /* clang-format on */
 
 #if defined(REBREW_GOLD)
-#define stream_write vfs_WriteInt
+#define stream_write bio_wr_int
 #else
 #define stream_write vfs_WriteInt32
 #endif
@@ -37,9 +37,9 @@ int vfs_fread(char* buf, int size, int count, char* stream);
 void vfs_WriteInt32(int, int);
 
 #if !defined(REBREW_GOLDDETL)
-void vfs_WriteInt(int, int);
+void bio_wr_int(int, int);
 #endif
-void vfs_WriteByte(int, int);
+void bio_wr_byte(int, int);
 void vfs_fseek(void* f, int off, int whence);
 int d3_QuantizeImageOctree(void* dst, void* src, int w, int h, int mode, int pitch, void* fmt);
 
@@ -48,14 +48,14 @@ extern int vfs_ReadDwordTL(void* stream, void* dst);
 #endif
 
 #if !defined(REBREW_GOLDDE)
-void vfs_WriteInt(int a, int b);
+void bio_wr_int(int a, int b);
 #endif
 
 /* ADDRESS: GOLDTL 0x00401180 */
 /* ADDRESS: GOLDDETL 0x00401180 */
 /* ADDRESS: GOLD 0x00401180 */
 /* ADDRESS: GOLDDE 0x00401180 */
-int vfs_ReadByte(void* a, void* b)
+int bio_rd_byte(void* a, void* b)
 {
 	return vfs_fread(b, 1, 1, a);
 }
@@ -64,13 +64,13 @@ int vfs_ReadByte(void* a, void* b)
 /* ADDRESS: GOLDDETL 0x004011a0 */
 /* ADDRESS: GOLD 0x004011a0 */
 /* ADDRESS: GOLDDE 0x004011a0 */
-void vfs_ReadCString(void* stream, char* text)
+void bio_rd_string(void* stream, char* text)
 {
 	char* cursor;
 
 	cursor = text - 1;
 	do {
-		vfs_ReadByte(stream, cursor + 1);
+		bio_rd_byte(stream, cursor + 1);
 		cursor = cursor + 1;
 	} while (*cursor != 0);
 }
@@ -79,7 +79,7 @@ void vfs_ReadCString(void* stream, char* text)
 /* ADDRESS: GOLDTL 0x004011d0 */
 /* ADDRESS: GOLDDETL 0x004011d0 */
 /* ADDRESS: GOLDDE 0x004011d0 */
-int vfs_ReadDword(void* a, void* b)
+int bio_rd_int(void* a, void* b)
 {
 	return vfs_fread(b, 4, 1, a);
 }
@@ -96,7 +96,7 @@ int vfs_ReadDwordTL(void* a, void* x)
 /* ADDRESS: GOLDTL 0x00401210 */
 /* ADDRESS: GOLDDETL 0x004011f0 */
 /* ADDRESS: GOLDDE 0x004011f0 */
-void vfs_WriteByte(int a, int b)
+void bio_wr_byte(int a, int b)
 {
 	vfs_fwrite(&b, 1, 1, (char*) a);
 }
@@ -105,7 +105,7 @@ void vfs_WriteByte(int a, int b)
 /* ADDRESS: GOLD 0x00401210 */
 /* ADDRESS: GOLDTL 0x00401230 */
 /* ADDRESS: GOLDDE 0x00401210 */
-void vfs_WriteCString(int stream, char* text)
+void bio_wr_string(int stream, char* text)
 {
 	vfs_fwrite(text, strlen(text) + 1, 1, (char*) stream);
 }
@@ -121,7 +121,7 @@ void vfs_WriteInt32(int a, int b)
 #if defined(REBREW_GOLDDE)
 /* The German link places this writer before the vector readers. */
 /* ADDRESS: GOLDDE 0x00401240 */
-void vfs_WriteInt(int a, int b)
+void bio_wr_int(int a, int b)
 {
 	vfs_fwrite(&b, 4, 1, (char*) a);
 }
@@ -132,30 +132,30 @@ void vfs_WriteInt(int a, int b)
 /* ADDRESS: GOLD 0x00401240 */
 /* ADDRESS: GOLDTL 0x00401280 */
 /* ADDRESS: GOLDDE 0x00401260 */
-void vfs_ReadVec3(void* stream, void* dst)
+void bio_rd_vec(void* stream, void* dst)
 {
-	vfs_ReadDword(stream, dst);
-	vfs_ReadDword(stream, (char*) dst + 4);
-	vfs_ReadDword(stream, (char*) dst + 8);
+	bio_rd_int(stream, dst);
+	bio_rd_int(stream, (char*) dst + 4);
+	bio_rd_int(stream, (char*) dst + 8);
 }
 
 /* ADDRESS: GOLDDETL 0x00401270 */
 /* ADDRESS: GOLD 0x00401270 */
 /* ADDRESS: GOLDTL 0x004012b0 */
 /* ADDRESS: GOLDDE 0x00401290 */
-void ReadVfsFourDwords(void* stream, void* dst)
+void bio_rd_vec4(void* stream, void* dst)
 {
-	vfs_ReadDword(stream, dst);
-	vfs_ReadDword(stream, (char*) dst + 4);
-	vfs_ReadDword(stream, (char*) dst + 8);
-	vfs_ReadDword(stream, (char*) dst + 0xc);
+	bio_rd_int(stream, dst);
+	bio_rd_int(stream, (char*) dst + 4);
+	bio_rd_int(stream, (char*) dst + 8);
+	bio_rd_int(stream, (char*) dst + 0xc);
 }
 
 /* ADDRESS: GOLD 0x4012b0 */
 /* ADDRESS: GOLDDETL 0x004012b0 */
 /* ADDRESS: GOLDTL 0x004012f0 */
 /* ADDRESS: GOLDDE 0x004012d0 */
-void vfs_WriteVec3(int stream, int* values)
+void bio_wr_vec(int stream, int* values)
 {
 	stream_write(stream, values[0]);
 	stream_write(stream, values[1]);
@@ -166,7 +166,7 @@ void vfs_WriteVec3(int stream, int* values)
 /* ADDRESS: GOLD 0x004012e0 */
 /* ADDRESS: GOLDTL 0x00401320 */
 /* ADDRESS: GOLDDE 0x00401300 */
-void vfs_WriteVec4(int stream, int* values)
+void bio_wr_vec4(int stream, int* values)
 {
 	stream_write(stream, values[0]);
 	stream_write(stream, values[1]);
@@ -185,7 +185,7 @@ void vfs_WriteInt32(int a, int b)
 /* ADDRESS: GOLD 0x00401320 */
 /* ADDRESS: GOLDDETL 0x00401320 */
 /* ADDRESS: GOLDTL 0x00401360 */
-void vfs_WriteInt(int a, int b)
+void bio_wr_int(int a, int b)
 {
 	vfs_fwrite(&b, 4, 1, (char*) a);
 }
@@ -195,7 +195,7 @@ void vfs_WriteInt(int a, int b)
 #if !defined(REBREW_GOLD)
 void bio_wr_buffer(int stream, int size, int buf)
 {
-	vfs_WriteInt(stream, size);
+	bio_wr_int(stream, size);
 	vfs_fwrite((void*) buf, size, 1, (char*) stream);
 }
 
@@ -234,10 +234,10 @@ int bio_rd_block_quick(void* inputStream, int* outBuffer)
 /* ADDRESS: GOLD 0x00401340 */
 /* ADDRESS: GOLDTL 0x00401430 */
 /* ADDRESS: GOLDDE 0x00401340 */
-int vfs_WriteArray(int stream, int size, int count, int buffer)
+int bio_wr_array(int stream, int size, int count, int buffer)
 {
-	vfs_WriteInt(stream, count);
-	vfs_WriteInt(stream, size);
+	bio_wr_int(stream, count);
+	bio_wr_int(stream, size);
 	return vfs_fwrite((void*) buffer, size, count, (char*) stream);
 }
 
@@ -308,8 +308,8 @@ int bio_rd_array_quick(void* f, int count, void** out)
 	int n;
 
 	stream = f;
-	vfs_ReadDword(stream, &f);
-	vfs_ReadDword(stream, &n);
+	bio_rd_int(stream, &f);
+	bio_rd_int(stream, &n);
 	if (n != count) {
 		((int (*)(char*, int, int)) vfs_fseek)(stream, n * *(int*) &f, 1);
 		*out = 0;

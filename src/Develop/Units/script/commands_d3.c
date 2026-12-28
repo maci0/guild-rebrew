@@ -798,7 +798,7 @@ int ecmd_AttachAnim(char** character, char** animation, int* kind)
 		name[i] = copied;
 		i++;
 	} while (copied != 0);
-	StripPathAndExt(name);
+	bio_strip(name);
 	if (path[0] != 0 && object != 0 && *(char**) (object + 0x1cc) != 0) {
 		if (d3_FindAnimByName(name) == 0) {
 			d3_LoadAnimStream(path, name, 0);
@@ -835,7 +835,7 @@ int ecmd_PreloadAnim(char*** arg1, char** arg2)
 	strcpy(buf1, *arg2);
 	strcat(buf1, ".baf");
 	strcpy(buf2, buf1);
-	anim = StripPathAndExt(buf2);
+	anim = bio_strip(buf2);
 	if (buf1[0] != 0 && obj != 0 && *(char**) (obj + 0x1cc) != 0) {
 		if (d3_FindAnimByName(buf2) == 0) {
 			d3_LoadAnimStream(buf1, buf2, 0);
@@ -895,7 +895,7 @@ int ecmd_AttachAnimLooped(char** character, char** animation, int* kind)
 		name[i] = copied;
 		i++;
 	} while (copied != 0);
-	short_name = StripPathAndExt(name);
+	short_name = bio_strip(name);
 	if (short_name != 0) {
 		strcpy(resolved, short_name);
 	}
@@ -955,7 +955,7 @@ char d3_AttachMatchingAnimation(char* scene_object, char* motion_record)
 		name[i] = copied;
 		i++;
 	} while (copied != 0);
-	short_name = StripPathAndExt(name);
+	short_name = bio_strip(name);
 	if (short_name != 0) {
 		strcpy(resolved, short_name);
 	}

@@ -154,7 +154,7 @@
         "ls_LoadSavePreview",
         "ls_WriteSaveHeader",
         "ls_LoadSavegameHeader",
-        "vfs_CalcCrc32",
+        "bio_crc32",
         "cm_RequestSysMessage"
       ],
       "doc": "The header checksum is known and announced to all players.",

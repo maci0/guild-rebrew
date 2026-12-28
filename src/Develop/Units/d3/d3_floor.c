@@ -1574,7 +1574,7 @@ char* d3_FindFloorTileCacheEntry(
 			patch[row * 5 + column] = grid[((y + row) & mask) * dimension + ((x + column) & mask)];
 		}
 	}
-	key = vfs_CalcCrc32(patch, 25) + *(unsigned int*) &d3_CurrentContextIndex;
+	key = bio_crc32(patch, 25) + *(unsigned int*) &d3_CurrentContextIndex;
 	if (checksum) {
 		*checksum = key;
 	}

@@ -62,7 +62,7 @@ stateDiagram-v2
 | 0 | Not saving | call | `!mode4` | Nothing saved | The game is not in the mode that allows a network save. |  |  | `ls_SaveNetworkGame:16` |
 | 1 | Not saving | call |  | Sync before save | A network save starts and old answers are forgotten. | `answers = 0` |  | `ls_SaveNetworkGame:12` |
 | 2 | Sync before save | step |  | Header probe | All clients stand at the same point. |  | `cm_SaveGameAndWait` | `ls_SaveNetworkGame:17` |
-| 3 | Header probe | step |  | Collect answers | The header checksum is known and announced to all players. |  | `ls_LoadSavePreview` `ls_WriteSaveHeader` `ls_LoadSavegameHeader` `vfs_CalcCrc32` `cm_RequestSysMessage` | `ls_SaveNetworkGame:45` |
+| 3 | Header probe | step |  | Collect answers | The header checksum is known and announced to all players. |  | `ls_LoadSavePreview` `ls_WriteSaveHeader` `ls_LoadSavegameHeader` `bio_crc32` `cm_RequestSysMessage` | `ls_SaveNetworkGame:45` |
 | 4 | Collect answers | step | `answers < players` | Collect answers | Some players have not answered yet. |  | `cm_StepCommandQueue` | `ls_SaveNetworkGame:47` |
 | 5 | Collect answers | step |  | Sync after answers | Every player has reported, so all can save together. |  |  | `ls_SaveNetworkGame:56` |
 | 6 | Sync after answers | step |  | Write server part | All clients are at the same point again. |  | `cm_SaveGameAndWait` | `ls_SaveNetworkGame:56` |

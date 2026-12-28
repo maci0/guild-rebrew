@@ -74,7 +74,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not reading | read | `!version_ok` | Not reading | The file version is not supported, so no object is created. | `returned_object = 0` |  | `rd_object:24` |
-| 1 | Not reading | read | `present` | Header read, object spawned | Versions before 0x3a6c00a6 map the stored type 0..8 to a kind; later versions store the kind. | `placeholder = 0` | `vfs_ReadByte` `vfs_ReadCString` `vfs_ReadDwordTL` `d3_SpawnObject` | `rd_object:76` |
+| 1 | Not reading | read | `present` | Header read, object spawned | Versions before 0x3a6c00a6 map the stored type 0..8 to a kind; later versions store the kind. | `placeholder = 0` | `bio_rd_byte` `bio_rd_string` `vfs_ReadDwordTL` `d3_SpawnObject` | `rd_object:76` |
 | 2 | Not reading | read |  | Placeholder for an absent record | The record is marked absent and an empty node is created in its place. | `placeholder = 1` | `d3_SpawnObject` | `rd_object:305` |
 | 3 | Header read, object spawned | next | `kind == 1 \|\| kind == 4` | Hidden or model block | The object is a mesh, so the mesh data follows. |  |  | `rd_object:85` |
 | 4 | Header read, object spawned | next | `kind == 2 \|\| kind == 3` | Position and rotation block | The object is a transform node, so position and rotation follow. |  |  | `rd_object:153` |
@@ -82,9 +82,9 @@ stateDiagram-v2
 | 6 | Header read, object spawned | next | `kind >= 5 && kind <= 8` | Light block | The object is a light, so the light settings follow. |  |  | `rd_object:182` |
 | 7 | Header read, object spawned | next |  | Unknown kind | The object kind is unknown. The game reports it and reads no kind data. |  | `err_Inform` | `rd_object:289` |
 | 8 | Hidden or model block | next |  | Position and rotation block | Falls through to the transform block. When a LOD model from version 0x3a6c00a4 fails to load, the global d3_MissingLodFlag is set; the "Missing LOD" text is formatted but never reported. |  | `d3_LoadModel` `d3_AttachCachedModelParts` `AddObjectDrawData` | `rd_object:155` |
-| 9 | Position and rotation block | next |  | Child subtree | The transform is applied and the reader goes on to the children. |  | `vfs_ReadVec3` `d3_SetObjectAngle` `d3_SetObjectPosition` `d3_SetObjectVisible` | `rd_object:292` |
-| 10 | Kind 0 block | next |  | Child subtree | The plain node's data is applied and the reader goes on to the children. |  | `vfs_ReadDword` `vfs_ReadVec3` `d3_SetObjectAngle` `d3_SetObjectPosition` `d3_SetObjectVisible` | `rd_object:292` |
-| 11 | Light block | next |  | Child subtree | Missing light slots up to 7 are filled from the last one read. |  | `d3_GetSceneVersionSlotCount` `vfs_ReadDword` `vfs_ReadVec3` `d3_SetObjectAngle` `d3_SetObjectPosition` `d3_SetObjectVisible` | `rd_object:292` |
+| 9 | Position and rotation block | next |  | Child subtree | The transform is applied and the reader goes on to the children. |  | `bio_rd_vec` `d3_SetObjectAngle` `d3_SetObjectPosition` `d3_SetObjectVisible` | `rd_object:292` |
+| 10 | Kind 0 block | next |  | Child subtree | The plain node's data is applied and the reader goes on to the children. |  | `bio_rd_int` `bio_rd_vec` `d3_SetObjectAngle` `d3_SetObjectPosition` `d3_SetObjectVisible` | `rd_object:292` |
+| 11 | Light block | next |  | Child subtree | Missing light slots up to 7 are filled from the last one read. |  | `d3_GetSceneVersionSlotCount` `bio_rd_int` `bio_rd_vec` `d3_SetObjectAngle` `d3_SetObjectPosition` `d3_SetObjectVisible` | `rd_object:292` |
 | 12 | Unknown kind | next |  | Child subtree | Nothing was read for the unknown kind. Rotation and position are still applied from the spawned object's fields and the reader goes on to the children. |  | `d3_SetObjectAngle` `d3_SetObjectPosition` `d3_SetObjectVisible` | `rd_object:292` |
 | 13 | Placeholder for an absent record | next |  | Child subtree | The empty node has no data of its own and the reader goes on to the children. |  |  | `rd_object:313` |
 | 14 | Child subtree | next | `has_child` | Sibling chain | The object's children are read and attached below it. A root object that is not a placeholder is then registered with the scene. |  | `rd_object` `d3_AddSubObject` `d3_RegisterObject` | `rd_object:315` |

@@ -850,7 +850,7 @@ int d3t_StartAnimation(char* obj, char* name, int flags)
 		return 0;
 	}
 	strcpy(buf, name);
-	stream = StripPathAndExt(buf);
+	stream = bio_strip(buf);
 	if (d3_FindAnimByName(stream) == 0) {
 		d3_LoadAnimStream(name, stream, 0);
 	}

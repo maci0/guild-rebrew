@@ -978,7 +978,7 @@ void d3_LoadAnimatedTextureFrames(D3_TEXTURE* texture, D3_TEXTURE_STYLE style, u
 				}
 				sprintf(next_frame_path, "%s/%s%i.bmp", resolved_path, frame_name_prefix, frame_index + 1);
 				/* The native caller tests the low byte of the boolean result. */
-				if ((char) vfs_FileExists(next_frame_path) != 0) {
+				if ((char) bio_fileexists(next_frame_path) != 0) {
 					sprintf(next_frame_path, "%s%i", frame_name_prefix, frame_index + 1);
 					d3_LoadOrReuseTexture(next_frame_path, frame_style, flags, control);
 				}
@@ -1366,7 +1366,7 @@ char d3_UpdateAnimatedTextures(TEXTURED_OBJECT* object, unsigned int animation_t
 	context = object->context;
 	if (context != 0 && context->model != 0 && TEXTURED_CONTEXT_COUNT(context) > 0) {
 		textures = context->textures;
-		object_phase = vfs_CalcCrc32((unsigned char*) &object, 4);
+		object_phase = bio_crc32((unsigned char*) &object, 4);
 #ifdef REBREW_GOLD
 		context = object->context;
 		material_count = context->material_count;

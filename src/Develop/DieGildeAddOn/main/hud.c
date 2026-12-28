@@ -12833,7 +12833,7 @@ int d2_TurnBookPages(void* book_ptr, signed char dir)
 	}
 	for (i = 0; i < 3; i++) {
 		strcpy(name, "buch\\Buch_vorblaettern.baf");
-		r = StripPathAndExt(name);
+		r = bio_strip(name);
 		pg = &book->model->pages->pages[i];
 		if (pg->name != 0 && strcmpi(pg->name, r) == 0 && dir > 0) {
 			if (!(pg->flags & 0x20)) {
@@ -12842,7 +12842,7 @@ int d2_TurnBookPages(void* book_ptr, signed char dir)
 			d3_RemoveObjectAnimation(book->model->pages->sounds, book->model->pages->pages[i].name);
 		}
 		strcpy(name, "buch\\Buch_zurueckblaettern.baf");
-		r = StripPathAndExt(name);
+		r = bio_strip(name);
 		if (pg->name != 0 && strcmpi(pg->name, r) == 0) {
 			if (!(pg->flags & 0x20) && dir > 0) {
 				return 0;
@@ -12904,7 +12904,7 @@ int d2_TurnBookPages(void* b_ptr, signed char dir)
 	}
 	for (i = 0; i < 3; i++) {
 		strcpy(name, "buch\\Buch_vorblaettern.baf");
-		r = StripPathAndExt(name);
+		r = bio_strip(name);
 		pg = &b->model->pages->pages[i];
 		if (pg->name != 0 && strcmpi(pg->name, r) == 0 && dir > 0) {
 			if (!(pg->flags & 0x20)) {
@@ -12913,7 +12913,7 @@ int d2_TurnBookPages(void* b_ptr, signed char dir)
 			d3_RemoveObjectAnimation(b->model->pages->sounds, b->model->pages->pages[i].name);
 		}
 		strcpy(name, "buch\\Buch_zurueckblaettern.baf");
-		r = StripPathAndExt(name);
+		r = bio_strip(name);
 		if (pg->name != 0 && strcmpi(pg->name, r) == 0) {
 			if (!(pg->flags & 0x20) && dir > 0) {
 				return 0;

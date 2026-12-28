@@ -172,8 +172,8 @@
         "placeholder = 0"
       ],
       "calls": [
-        "vfs_ReadByte",
-        "vfs_ReadCString",
+        "bio_rd_byte",
+        "bio_rd_string",
         "vfs_ReadDwordTL",
         "d3_SpawnObject"
       ],
@@ -252,7 +252,7 @@
       "to": "children",
       "event": "next",
       "calls": [
-        "vfs_ReadVec3",
+        "bio_rd_vec",
         "d3_SetObjectAngle",
         "d3_SetObjectPosition",
         "d3_SetObjectVisible"
@@ -265,8 +265,8 @@
       "to": "children",
       "event": "next",
       "calls": [
-        "vfs_ReadDword",
-        "vfs_ReadVec3",
+        "bio_rd_int",
+        "bio_rd_vec",
         "d3_SetObjectAngle",
         "d3_SetObjectPosition",
         "d3_SetObjectVisible"
@@ -280,8 +280,8 @@
       "event": "next",
       "calls": [
         "d3_GetSceneVersionSlotCount",
-        "vfs_ReadDword",
-        "vfs_ReadVec3",
+        "bio_rd_int",
+        "bio_rd_vec",
         "d3_SetObjectAngle",
         "d3_SetObjectPosition",
         "d3_SetObjectVisible"

@@ -9,8 +9,8 @@
 /* clang-format on */
 
 #if defined(REBREW_GOLD)
-#define READ_DWORD vfs_ReadDword
-#define vfs_ReadDwordTL vfs_ReadDword
+#define READ_DWORD bio_rd_int
+#define vfs_ReadDwordTL bio_rd_int
 #else
 #define READ_DWORD vfs_ReadDwordTL
 #endif
@@ -505,7 +505,7 @@ void vfs_SkipInt(void* a)
 {
 	int x;
 	x = 0;
-	vfs_ReadDword(a, &x);
+	bio_rd_int(a, &x);
 }
 #endif
 
@@ -520,7 +520,7 @@ void BFGetBaseMap(void* stream, char* ctx)
 	char* d;
 	char c;
 
-	vfs_ReadCString(stream, buf);
+	bio_rd_string(stream, buf);
 	p = strrchr(buf, '.');
 	if (p != 0) {
 		*p = 0;
@@ -543,7 +543,7 @@ void BFGetBumpMap(void* stream, int* material_context)
 	char* source;
 	char character;
 
-	vfs_ReadCString(stream, texture_path);
+	bio_rd_string(stream, texture_path);
 	extension = strrchr(texture_path, '.');
 	if (extension != 0) {
 		*extension = 0;
@@ -568,7 +568,7 @@ void BFGetEnvironmentMap(void* stream, D3_BIN_MAT_ENV_CTX* c)
 	char* d;
 	char ch;
 
-	vfs_ReadCString(stream, buf);
+	bio_rd_string(stream, buf);
 	dot = strrchr(buf, '.');
 	if (dot != 0) {
 		*dot = 0;
@@ -588,7 +588,7 @@ void BFGetEnvironmentMap(void* stream, D3_BIN_MAT_ENV_CTX* c)
 /* ADDRESS: GOLDDE 0x0044f160 */
 void BFGetAlphaType(void* stream, D3_BIN_MAT_ALPHA_CTX* ctx)
 {
-	vfs_ReadByte(stream, &ctx->materials[ctx->material_index].alpha_type);
+	bio_rd_byte(stream, &ctx->materials[ctx->material_index].alpha_type);
 }
 
 /* ADDRESS: GOLD 0x0044f130 */
@@ -597,7 +597,7 @@ void BFGetAlphaType(void* stream, D3_BIN_MAT_ALPHA_CTX* ctx)
 /* ADDRESS: GOLDDE 0x0044f190 */
 int BFGetAlphaValue(void* stream, D3_BIN_MAT_ALPHA_VAL_CTX* material_context)
 {
-	return vfs_ReadByte(
+	return bio_rd_byte(
 		stream,
 		(void*) (((material_context->material_index * 7) << 5) + material_context->materials + 0xc1)
 	);
@@ -609,7 +609,7 @@ int BFGetAlphaValue(void* stream, D3_BIN_MAT_ALPHA_VAL_CTX* material_context)
 /* ADDRESS: GOLDDE 0x0044f1c0 */
 void BFGetColorKeying(void* stream, F4dRec* r)
 {
-	vfs_ReadByte(stream, &stream);
+	bio_rd_byte(stream, &stream);
 	*(unsigned char*) ((char*) r->base + r->idx * 0xe0 + 0xc2) = *(unsigned char*) &stream & 1;
 	*(unsigned char*) ((char*) r->base + r->idx * 0xe0 + 0xc5) = (*(unsigned char*) &stream >> 1) & 1;
 	*(unsigned char*) ((char*) r->base + r->idx * 0xe0 + 0xc6) = (*(unsigned char*) &stream >> 2) & 0xf;
@@ -621,7 +621,7 @@ void BFGetColorKeying(void* stream, F4dRec* r)
 /* ADDRESS: GOLDDE 0x0044f270 */
 void BFGetNoMipMap(void* stream, F4dRec* record)
 {
-	vfs_ReadByte(stream, (char*) &stream);
+	bio_rd_byte(stream, (char*) &stream);
 	*(unsigned char*) ((char*) record->base + record->idx * 0xe0 + 0xc4) = *(unsigned char*) &stream & 1;
 	*(unsigned char*) ((char*) record->base + record->idx * 0xe0 + 0xc7) = *(unsigned char*) &stream & 0xfe;
 }
@@ -633,7 +633,7 @@ void BFGetNoMipMap(void* stream, F4dRec* record)
 /* ADDRESS: GOLDDE 0x0044f2d0 */
 void BFGetScrollX(void* stream, D3_BIN_MAT_SCROLL_CTX* ctx)
 {
-	vfs_ReadByte(stream, &ctx->materials[ctx->material_index].scroll_mode);
+	bio_rd_byte(stream, &ctx->materials[ctx->material_index].scroll_mode);
 }
 
 /* SIZE 0x14 */
@@ -643,7 +643,7 @@ void BFGetScrollX(void* stream, D3_BIN_MAT_SCROLL_CTX* ctx)
 /* ADDRESS: GOLDDE 0x0044f300 */
 int BFGetScrollY(void* stream, D3_MAT_CHUNK_CTX* c)
 {
-	return vfs_ReadByte(stream, &c->materials[c->material_index].scroll_y);
+	return bio_rd_byte(stream, &c->materials[c->material_index].scroll_y);
 }
 
 /* ADDRESS: GOLD 0x0044f2d0 */
@@ -652,7 +652,7 @@ int BFGetScrollY(void* stream, D3_MAT_CHUNK_CTX* c)
 /* ADDRESS: GOLDDE 0x0044f330 */
 int BFGetUTile(int stream, int* material_context)
 {
-	return vfs_ReadDword((void*) stream, (void*) (material_context[2] * 224 + material_context[4] + 0xcc));
+	return bio_rd_int((void*) stream, (void*) (material_context[2] * 224 + material_context[4] + 0xcc));
 }
 
 /* ADDRESS: GOLD 0x0044f300 */
@@ -661,7 +661,7 @@ int BFGetUTile(int stream, int* material_context)
 /* ADDRESS: GOLDDE 0x0044f360 */
 int BFGetVTile(void* stream, D3_MAT_V_TILE_CTX* ctx)
 {
-	return vfs_ReadDword(stream, ctx->materials + ctx->material_index * 224 + 0xd0);
+	return bio_rd_int(stream, ctx->materials + ctx->material_index * 224 + 0xd0);
 }
 
 /* ADDRESS: GOLD 0x0044f330 */
@@ -670,7 +670,7 @@ int BFGetVTile(void* stream, D3_MAT_V_TILE_CTX* ctx)
 /* ADDRESS: GOLDDE 0x0044f390 */
 int BFGetUOffset(int stream, char* material_context)
 {
-	return vfs_ReadDword(
+	return bio_rd_int(
 		(void*) stream,
 		(void*) (*(int*) (material_context + 8) * 224 + *(int*) (material_context + 0x10) + 0xd4)
 	);
@@ -682,7 +682,7 @@ int BFGetUOffset(int stream, char* material_context)
 /* ADDRESS: GOLDDE 0x0044f3c0 */
 int BFGetVOffset(int stream, int* material_context)
 {
-	return vfs_ReadDword((void*) stream, (void*) (material_context[2] * 224 + material_context[4] + 0xd8));
+	return bio_rd_int((void*) stream, (void*) (material_context[2] * 224 + material_context[4] + 0xd8));
 }
 
 /* ADDRESS: GOLD 0x0044f390 */
@@ -691,7 +691,7 @@ int BFGetVOffset(int stream, int* material_context)
 /* ADDRESS: GOLDDE 0x0044f3f0 */
 int BFGetUVWRotate(int stream, int* material_context)
 {
-	return vfs_ReadDword((void*) stream, ((char*) material_context[4] + material_context[2] * 0xe0 + 0xdc));
+	return bio_rd_int((void*) stream, ((char*) material_context[4] + material_context[2] * 0xe0 + 0xdc));
 }
 
 /* ADDRESS: GOLDTL 0x0044dcf0 */
@@ -732,13 +732,13 @@ void BFGetUUUVVVWWW(void* r, char* o)
 	int i;
 
 	for (i = 0; i < 3; i++) {
-		vfs_ReadDword(r, &(*(Face**) (o + 0x20))[*(int*) (o + 0x18)].uv[i][0]);
+		bio_rd_int(r, &(*(Face**) (o + 0x20))[*(int*) (o + 0x18)].uv[i][0]);
 	}
 	for (i = 0; i < 3; i++) {
-		vfs_ReadDword(r, &(*(Face**) (o + 0x20))[*(int*) (o + 0x18)].uv[i][1]);
+		bio_rd_int(r, &(*(Face**) (o + 0x20))[*(int*) (o + 0x18)].uv[i][1]);
 	}
 	for (i = 0; i < 3; i++) {
-		vfs_ReadDword(r, &t);
+		bio_rd_int(r, &t);
 	}
 }
 
@@ -750,7 +750,7 @@ void BFGetNormal(void* r)
 	int i;
 
 	for (i = 0; i < 3; i++) {
-		vfs_ReadDword(r, &t);
+		bio_rd_int(r, &t);
 	}
 }
 
@@ -768,7 +768,7 @@ void BFGetMaterialRef(void* stream, D3_MESH_STREAM_CTX* c)
 		c->n++;
 		return;
 	}
-	vfs_ReadByte(stream, &materialIdByte);
+	bio_rd_byte(stream, &materialIdByte);
 	if (materialIdByte == 0xff) {
 		((D3_FACE_MAT_REC*) c->recs)[c->n].f28 = -1;
 		c->n++;
@@ -795,7 +795,7 @@ void d3_AccumulateMeshCounts(int unused, int* a)
 /* ADDRESS: GOLDDE 0x0044f650 */
 void d3_ReadBgiHeaderValue(void* a, char* b)
 {
-	vfs_ReadDword(a, b + 4);
+	bio_rd_int(a, b + 4);
 }
 
 #endif
@@ -847,7 +847,7 @@ void BFGetNumFaces(void* stream, char* object)
 	int* count;
 
 	count = (int*) (object + 0x14);
-	vfs_ReadDword(stream, count);
+	bio_rd_int(stream, count);
 	if (*count > 0 && *(void**) (object + 0x20) == 0) {
 		*(int*) (object + 0x18) = 0;
 		*(int*) (object + 0x1c) = 0;
@@ -881,9 +881,9 @@ void BFGetVertices(void* r, char* o)
 	int i;
 
 	for (i = 0; i < *(int*) (o + 0x24); i++) {
-		vfs_ReadDword(r, &(*(Vert**) (o + 0x30))[*(int*) (o + 0x28)].x);
-		vfs_ReadDword(r, &(*(Vert**) (o + 0x30))[*(int*) (o + 0x28)].y);
-		vfs_ReadDword(r, &(*(Vert**) (o + 0x30))[*(int*) (o + 0x28)].z);
+		bio_rd_int(r, &(*(Vert**) (o + 0x30))[*(int*) (o + 0x28)].x);
+		bio_rd_int(r, &(*(Vert**) (o + 0x30))[*(int*) (o + 0x28)].y);
+		bio_rd_int(r, &(*(Vert**) (o + 0x30))[*(int*) (o + 0x28)].z);
 		(*(int*) (o + 0x28))++;
 	}
 }
@@ -894,7 +894,7 @@ void BFGetName(void* inputStream)
 {
 	char buf[0x100];
 
-	vfs_ReadCString(inputStream, buf);
+	bio_rd_string(inputStream, buf);
 }
 
 /* ADDRESS: GOLD 0x0044f760 */
@@ -914,7 +914,7 @@ void BFGetSpace(void* stream, char* out)
 {
 	unsigned char b;
 
-	vfs_ReadByte(stream, &b);
+	bio_rd_byte(stream, &b);
 	out[0] = b & 1;
 	out[1] = (b >> 1) & 1;
 }
@@ -932,7 +932,7 @@ void vfs_SkipInt(void* a)
 {
 	int x;
 	x = 0;
-	vfs_ReadDword(a, &x);
+	bio_rd_int(a, &x);
 }
 
 #endif
@@ -960,12 +960,12 @@ void BFGetDummies(void* stream, char* obj)
 	READ_DWORD(stream, &n);
 	*(int*) (obj + 0x34) = n;
 	for (i = 0; i < n; i++) {
-		vfs_ReadByte(stream, &c);
-		vfs_ReadCString(stream, ((Bone*) (obj + 0x38))[i].name);
-		vfs_ReadByte(stream, &c);
-		vfs_ReadVec3(stream, ((Bone*) (obj + 0x38))[i].a);
-		vfs_ReadByte(stream, &c);
-		vfs_ReadVec3(stream, ((Bone*) (obj + 0x38))[i].b);
+		bio_rd_byte(stream, &c);
+		bio_rd_string(stream, ((Bone*) (obj + 0x38))[i].name);
+		bio_rd_byte(stream, &c);
+		bio_rd_vec(stream, ((Bone*) (obj + 0x38))[i].a);
+		bio_rd_byte(stream, &c);
+		bio_rd_vec(stream, ((Bone*) (obj + 0x38))[i].b);
 	}
 }
 
@@ -1057,11 +1057,11 @@ char* d3_LoadBinaryAnimStream(char* path, char* name, char loop)
 				token = GetTag(stream);
 			}
 			if (token == 0x33) {
-				vfs_ReadByte(stream, &has_vertex_chunks);
+				bio_rd_byte(stream, &has_vertex_chunks);
 				token = GetTag(stream);
 			}
 			if (token == 0x24) {
-				vfs_ReadByte(stream, &has_uv_face_chunks);
+				bio_rd_byte(stream, &has_uv_face_chunks);
 				token = GetTag(stream);
 			}
 			if (token == 0x37) {
@@ -1148,7 +1148,7 @@ char* d3_LoadBinaryAnimStream(char* path, char* name, char loop)
 							}
 						}
 						for (j = 0; j < vertex_count; j++) {
-							vfs_ReadVec3(stream, &vec);
+							bio_rd_vec(stream, &vec);
 							if (animation != 0) {
 								if (i == 0) {
 									ANIM_FRAMES(animation)[i].points[vertex_base + j].x = vec.x;
@@ -1182,8 +1182,8 @@ char* d3_LoadBinaryAnimStream(char* path, char* name, char loop)
 						token = GetTag(stream);
 						if (token == 0x22) {
 							for (j = 0; j < uv_face_count; j++) {
-								vfs_ReadVec3(stream, &vec);
-								vfs_ReadVec3(stream, &vec2);
+								bio_rd_vec(stream, &vec);
+								bio_rd_vec(stream, &vec2);
 							}
 							token = GetTag(stream);
 						}
@@ -1196,8 +1196,8 @@ char* d3_LoadBinaryAnimStream(char* path, char* name, char loop)
 					}
 				}
 				if (token == 0x31) {
-					vfs_ReadVec3(stream, &vec);
-					vfs_ReadVec3(stream, &vec2);
+					bio_rd_vec(stream, &vec);
+					bio_rd_vec(stream, &vec2);
 					if (animation != 0) {
 						ANIM_FRAMES(animation)[i].position.x = vec.x;
 						ANIM_FRAMES(animation)[i].position.y = vec.y;
@@ -1210,22 +1210,22 @@ char* d3_LoadBinaryAnimStream(char* path, char* name, char loop)
 				}
 				for (j = 0; j < attachment_count; j++) {
 					if (token == 0x38) {
-						vfs_ReadCString(stream, (char*) animation + 0x40 + j * 0x40);
+						bio_rd_string(stream, (char*) animation + 0x40 + j * 0x40);
 						token = GetTag(stream);
 					}
 					if (token == 0x39) {
-						vfs_ReadVec3(stream, &ANIM_FRAMES(animation)[i].attachments[j].position);
+						bio_rd_vec(stream, &ANIM_FRAMES(animation)[i].attachments[j].position);
 						token = GetTag(stream);
 					}
 					if (token == 0x3a) {
-						vfs_ReadVec3(stream, &ANIM_FRAMES(animation)[i].attachments[j].rotation);
+						bio_rd_vec(stream, &ANIM_FRAMES(animation)[i].attachments[j].rotation);
 						token = GetTag(stream);
 					}
 				}
 			}
 			if (token == 0x32) {
-				vfs_ReadVec3(stream, &vec);
-				vfs_ReadVec3(stream, &vec2);
+				bio_rd_vec(stream, &vec);
+				bio_rd_vec(stream, &vec2);
 				token = GetTag(stream);
 			}
 			if (token != 0x2f) {

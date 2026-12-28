@@ -3250,7 +3250,7 @@ void ls_SaveNetworkGame(char* saveName, char* saveTitle)
 		saveStream = vfs_Tfopen(networkSavePath, "rb", vfs_RootDir);
 		if (saveStream != 0) {
 			ls_LoadSavegameHeader(saveStream, saveHeader);
-			saveHeaderCrc = vfs_CalcCrc32((unsigned char*) saveHeader, 0x78);
+			saveHeaderCrc = bio_crc32((unsigned char*) saveHeader, 0x78);
 			vfs_fclose(saveStream);
 		}
 		memset(&saveHello, 0, sizeof(saveHello));

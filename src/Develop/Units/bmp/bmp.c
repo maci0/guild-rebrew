@@ -10,7 +10,7 @@
 /* clang-format on */
 
 #if defined(REBREW_GOLD)
-#define stream_write vfs_WriteInt
+#define stream_write bio_wr_int
 #else
 #define stream_write vfs_WriteInt32
 #endif
@@ -37,8 +37,8 @@ VFS_FILE* vfs_TFindFileAndDir(char*, VFS_DIR*, VFS_DIR**);
 char* vfs_fgets(char* buf, int size, void* f);
 int vfs_fread(char* buf, int size, int count, char* stream);
 void vfs_WriteInt32(int, int);
-void vfs_WriteInt(int, int);
-void vfs_WriteByte(int, int);
+void bio_wr_int(int, int);
+void bio_wr_byte(int, int);
 void vfs_fseek(void* f, int off, int whence);
 
 #if defined(REBREW_GOLDDETL)

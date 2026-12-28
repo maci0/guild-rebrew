@@ -3,12 +3,12 @@ format = 3
 ["GOLD.0x00401000"]
 size = 52
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:23:02+00:00"
 file = "src/Develop/Units/a_util/a_util.c"
-symbol = "_vfs_CalcCrc32"
+symbol = "_bio_crc32"
 kind = "FUNCTION"
-name = "vfs_CalcCrc32"
+name = "bio_crc32"
 similarity = 100.0
 moved_from = "src/Develop/Units/vfs/vfs_low.c"
 
@@ -37,12 +37,12 @@ measured_at = "2026-12-24T22:14:47+00:00"
 ["GOLD.0x00401040"]
 size = 67
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:23:02+00:00"
 file = "src/Develop/Units/a_util/a_util.c"
-symbol = "_StripPathAndExt"
+symbol = "_bio_strip"
 kind = "FUNCTION"
-name = "StripPathAndExt"
+name = "bio_strip"
 similarity = 100.0
 moved_from = "src/Develop/Units/vfs/vfs_low.c"
 
@@ -71,12 +71,12 @@ measured_at = "2026-12-24T22:14:47+00:00"
 ["GOLD.0x00401090"]
 size = 32
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:23:02+00:00"
 file = "src/Develop/Units/a_util/a_util.c"
-symbol = "_vfs_FileExists"
+symbol = "_bio_fileexists"
 kind = "FUNCTION"
-name = "vfs_FileExists"
+name = "bio_fileexists"
 similarity = 100.0
 moved_from = "src/Develop/Units/vfs/vfs_low.c"
 
@@ -151,11 +151,11 @@ updated_by = "test"
 ["GOLD.0x00401180"]
 size = 23
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
-file = "src/Develop/Units/bio/bio.c"
-name = "vfs_ReadByte"
-symbol = "_vfs_ReadByte"
+updated_by = "rename"
+updated_at = "2026-12-28T11:22:13+00:00"
+file = "src/Develop/Units/basic_io/basic_io.c"
+name = "bio_rd_byte"
+symbol = "_bio_rd_byte"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/vfs/vfs_low.c"
@@ -222,11 +222,11 @@ kind = "FUNCTION"
 ["GOLD.0x004011a0"]
 size = 34
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
-file = "src/Develop/Units/bio/bio.c"
-name = "vfs_ReadCString"
-symbol = "_vfs_ReadCString"
+updated_by = "rename"
+updated_at = "2026-12-28T11:23:02+00:00"
+file = "src/Develop/Units/basic_io/basic_io.c"
+name = "bio_rd_string"
+symbol = "_bio_rd_string"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/vfs/vfs_low.c"
@@ -293,12 +293,12 @@ kind = "FUNCTION"
 ["GOLD.0x004011d0"]
 size = 23
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
-file = "src/Develop/Units/bio/bio.c"
-symbol = "_vfs_ReadDword"
+updated_by = "rename"
+updated_at = "2026-12-28T11:23:02+00:00"
+file = "src/Develop/Units/basic_io/basic_io.c"
+symbol = "_bio_rd_int"
 kind = "FUNCTION"
-name = "vfs_ReadDword"
+name = "bio_rd_int"
 similarity = 100.0
 moved_from = "src/Develop/Units/vfs/vfs_low.c"
 
@@ -327,12 +327,12 @@ measured_at = "2026-12-27T14:12:20+00:00"
 ["GOLD.0x004011f0"]
 size = 23
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
-file = "src/Develop/Units/bio/bio.c"
-symbol = "_vfs_WriteByte"
+updated_by = "rename"
+updated_at = "2026-12-28T11:23:02+00:00"
+file = "src/Develop/Units/basic_io/basic_io.c"
+symbol = "_bio_wr_byte"
 kind = "FUNCTION"
-name = "vfs_WriteByte"
+name = "bio_wr_byte"
 similarity = 100.0
 moved_from = "src/Develop/Units/vfs/vfs_low.c"
 
@@ -361,12 +361,12 @@ measured_at = "2026-12-27T14:12:20+00:00"
 ["GOLD.0x00401210"]
 size = 35
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
-file = "src/Develop/Units/bio/bio.c"
-symbol = "_vfs_WriteCString"
+updated_by = "rename"
+updated_at = "2026-12-28T11:23:02+00:00"
+file = "src/Develop/Units/basic_io/basic_io.c"
+symbol = "_bio_wr_string"
 kind = "FUNCTION"
-name = "vfs_WriteCString"
+name = "bio_wr_string"
 similarity = 100.0
 moved_from = "src/Develop/Units/vfs/vfs_low.c"
 
@@ -395,11 +395,11 @@ measured_at = "2026-12-27T14:12:20+00:00"
 ["GOLD.0x00401240"]
 size = 43
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
-file = "src/Develop/Units/bio/bio.c"
-name = "vfs_ReadVec3"
-symbol = "_vfs_ReadVec3"
+updated_by = "rename"
+updated_at = "2026-12-28T11:23:02+00:00"
+file = "src/Develop/Units/basic_io/basic_io.c"
+name = "bio_rd_vec"
+symbol = "_bio_rd_vec"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/vfs/vfs_low.c"
@@ -485,12 +485,12 @@ kind = "FUNCTION"
 size = 53
 status = "RELOC"
 note = "Inferred descriptive name: shared four-dword reader at TL0x4012b0/Gold0x401270. Distinct from Gold0x4012b0 three-dword writer. RELOC53 after reviewed identity rename; all four catalog call operands apply to the complete native body, and complete non-CodeView sections preserve the before baseline. Legacy int stream contract remains pending primitive cutover; no new source sharing/provider/linked placement claim. .scratch/goal83-stream-four-dword/REPORT.md"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
-file = "src/Develop/Units/bio/bio.c"
-symbol = "_ReadVfsFourDwords"
+updated_by = "rename"
+updated_at = "2026-12-28T11:23:02+00:00"
+file = "src/Develop/Units/basic_io/basic_io.c"
+symbol = "_bio_rd_vec4"
 kind = "FUNCTION"
-name = "ReadVfsFourDwords"
+name = "bio_rd_vec4"
 similarity = 100.0
 moved_from = "src/Develop/Units/vfs/vfs_low.c"
 
@@ -519,12 +519,12 @@ measured_at = "2026-12-27T14:12:20+00:00"
 ["GOLD.0x004012b0"]
 size = 45
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
-file = "src/Develop/Units/bio/bio.c"
-name = "vfs_WriteVec3"
+updated_by = "rename"
+updated_at = "2026-12-28T11:23:02+00:00"
+file = "src/Develop/Units/basic_io/basic_io.c"
+name = "bio_wr_vec"
 kind = "FUNCTION"
-symbol = "_vfs_WriteVec3"
+symbol = "_bio_wr_vec"
 similarity = 100.0
 moved_from = "src/Develop/Units/vfs/vfs_low.c"
 
@@ -553,12 +553,12 @@ measured_at = "2026-12-27T14:12:20+00:00"
 ["GOLD.0x004012e0"]
 size = 55
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
-file = "src/Develop/Units/bio/bio.c"
-symbol = "_vfs_WriteVec4"
+updated_by = "rename"
+updated_at = "2026-12-28T11:23:02+00:00"
+file = "src/Develop/Units/basic_io/basic_io.c"
+symbol = "_bio_wr_vec4"
 kind = "FUNCTION"
-name = "vfs_WriteVec4"
+name = "bio_wr_vec4"
 similarity = 100.0
 moved_from = "src/Develop/Units/vfs/vfs_low.c"
 
@@ -587,12 +587,12 @@ measured_at = "2026-12-27T14:12:20+00:00"
 ["GOLD.0x00401320"]
 size = 23
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
-file = "src/Develop/Units/bio/bio.c"
-symbol = "_vfs_WriteInt"
+updated_by = "rename"
+updated_at = "2026-12-28T11:23:02+00:00"
+file = "src/Develop/Units/basic_io/basic_io.c"
+symbol = "_bio_wr_int"
 kind = "FUNCTION"
-name = "vfs_WriteInt"
+name = "bio_wr_int"
 similarity = 100.0
 moved_from = "src/Develop/Units/vfs/vfs_low.c"
 
@@ -621,12 +621,12 @@ measured_at = "2026-12-27T14:12:20+00:00"
 ["GOLD.0x00401340"]
 size = 49
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
-file = "src/Develop/Units/bio/bio.c"
-symbol = "_vfs_WriteArray"
+updated_by = "rename"
+updated_at = "2026-12-28T11:23:02+00:00"
+file = "src/Develop/Units/basic_io/basic_io.c"
+symbol = "_bio_wr_array"
 kind = "FUNCTION"
-name = "vfs_WriteArray"
+name = "bio_wr_array"
 similarity = 100.0
 moved_from = "src/Develop/Units/vfs/vfs_low.c"
 
@@ -656,10 +656,10 @@ measured_at = "2026-12-27T14:12:20+00:00"
 size = 135
 status = "RELOC"
 note = "Goal73 native name bio_rd_array_quick attested by exact own diagnostic and allocation label. Complete135-byte body equals TL401500 after eight mapped operands; both exact literals independently checked. Borrowed stream pointer,int expected count,void**output; returns element size/zero, not Boolean. Count mismatch seeks before null-output/diagnostic; success publishes allocation before read; no new abort/rollback.20reference-only cases/eight rejecting controls in .scratch/goal73/arrays/native-effects.json. Original TL source has only its two literals repaired; pointer signatures and Gold raw-read provider remain unresolved. This Gold identity is native-only, not the unrelated same-VA TL writer and not adoption of a source/archive provider. No source, symbol, status or verification registered; no matched bytes."
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:22:13+00:00"
 name = "bio_rd_array_quick"
-file = "src/Develop/Units/bio/bio.c"
+file = "src/Develop/Units/basic_io/basic_io.c"
 symbol = "_bio_rd_array_quick"
 kind = "FUNCTION"
 similarity = 100.0
@@ -371664,12 +371664,12 @@ kind = "LIBRARY"
 ["GOLDDE.0x00401000"]
 size = 52
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:23:02+00:00"
 file = "src/Develop/Units/a_util/a_util.c"
-name = "vfs_CalcCrc32"
+name = "bio_crc32"
 kind = "FUNCTION"
-symbol = "_vfs_CalcCrc32"
+symbol = "_bio_crc32"
 similarity = 100.0
 moved_from = "src/Develop/Units/vfs/vfs_low.c"
 
@@ -371698,12 +371698,12 @@ measured_at = "2026-12-24T22:16:21+00:00"
 ["GOLDDE.0x00401040"]
 size = 67
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:23:02+00:00"
 file = "src/Develop/Units/a_util/a_util.c"
-name = "StripPathAndExt"
+name = "bio_strip"
 kind = "FUNCTION"
-symbol = "_StripPathAndExt"
+symbol = "_bio_strip"
 similarity = 100.0
 moved_from = "src/Develop/Units/vfs/vfs_low.c"
 
@@ -371732,12 +371732,12 @@ measured_at = "2026-12-24T22:16:21+00:00"
 ["GOLDDE.0x00401090"]
 size = 32
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:23:02+00:00"
 file = "src/Develop/Units/a_util/a_util.c"
-name = "vfs_FileExists"
+name = "bio_fileexists"
 kind = "FUNCTION"
-symbol = "_vfs_FileExists"
+symbol = "_bio_fileexists"
 similarity = 100.0
 moved_from = "src/Develop/Units/vfs/vfs_low.c"
 
@@ -371800,12 +371800,12 @@ measured_at = "2026-12-24T22:16:21+00:00"
 ["GOLDDE.0x00401180"]
 size = 23
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
-file = "src/Develop/Units/bio/bio.c"
-name = "vfs_ReadByte"
+updated_by = "rename"
+updated_at = "2026-12-28T11:22:13+00:00"
+file = "src/Develop/Units/basic_io/basic_io.c"
+name = "bio_rd_byte"
 kind = "FUNCTION"
-symbol = "_vfs_ReadByte"
+symbol = "_bio_rd_byte"
 similarity = 100.0
 moved_from = "src/Develop/Units/vfs/vfs_low.c"
 
@@ -371834,12 +371834,12 @@ measured_at = "2026-12-27T14:14:22+00:00"
 ["GOLDDE.0x004011a0"]
 size = 34
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
-file = "src/Develop/Units/bio/bio.c"
-name = "vfs_ReadCString"
+updated_by = "rename"
+updated_at = "2026-12-28T11:23:02+00:00"
+file = "src/Develop/Units/basic_io/basic_io.c"
+name = "bio_rd_string"
 kind = "FUNCTION"
-symbol = "_vfs_ReadCString"
+symbol = "_bio_rd_string"
 similarity = 100.0
 moved_from = "src/Develop/Units/vfs/vfs_low.c"
 
@@ -371868,12 +371868,12 @@ measured_at = "2026-12-27T14:14:22+00:00"
 ["GOLDDE.0x004011d0"]
 size = 23
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
-file = "src/Develop/Units/bio/bio.c"
-name = "vfs_ReadDword"
+updated_by = "rename"
+updated_at = "2026-12-28T11:23:02+00:00"
+file = "src/Develop/Units/basic_io/basic_io.c"
+name = "bio_rd_int"
 kind = "FUNCTION"
-symbol = "_vfs_ReadDword"
+symbol = "_bio_rd_int"
 similarity = 100.0
 moved_from = "src/Develop/Units/vfs/vfs_low.c"
 
@@ -371902,12 +371902,12 @@ measured_at = "2026-12-27T14:14:22+00:00"
 ["GOLDDE.0x004011f0"]
 size = 23
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
-file = "src/Develop/Units/bio/bio.c"
-name = "vfs_WriteByte"
+updated_by = "rename"
+updated_at = "2026-12-28T11:23:02+00:00"
+file = "src/Develop/Units/basic_io/basic_io.c"
+name = "bio_wr_byte"
 kind = "FUNCTION"
-symbol = "_vfs_WriteByte"
+symbol = "_bio_wr_byte"
 similarity = 100.0
 moved_from = "src/Develop/Units/vfs/vfs_low.c"
 
@@ -371936,12 +371936,12 @@ measured_at = "2026-12-27T14:14:22+00:00"
 ["GOLDDE.0x00401210"]
 size = 35
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
-file = "src/Develop/Units/bio/bio.c"
-name = "vfs_WriteCString"
+updated_by = "rename"
+updated_at = "2026-12-28T11:23:02+00:00"
+file = "src/Develop/Units/basic_io/basic_io.c"
+name = "bio_wr_string"
 kind = "FUNCTION"
-symbol = "_vfs_WriteCString"
+symbol = "_bio_wr_string"
 similarity = 100.0
 moved_from = "src/Develop/Units/vfs/vfs_low.c"
 
@@ -371970,12 +371970,12 @@ measured_at = "2026-12-27T14:14:22+00:00"
 ["GOLDDE.0x00401240"]
 size = 23
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
-file = "src/Develop/Units/bio/bio.c"
-name = "vfs_WriteInt"
+updated_by = "rename"
+updated_at = "2026-12-28T11:23:02+00:00"
+file = "src/Develop/Units/basic_io/basic_io.c"
+name = "bio_wr_int"
 kind = "FUNCTION"
-symbol = "_vfs_WriteInt"
+symbol = "_bio_wr_int"
 similarity = 100.0
 moved_from = "src/Develop/Units/vfs/vfs_low.c"
 
@@ -372004,12 +372004,12 @@ measured_at = "2026-12-27T14:14:22+00:00"
 ["GOLDDE.0x00401260"]
 size = 43
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
-file = "src/Develop/Units/bio/bio.c"
-name = "vfs_ReadVec3"
+updated_by = "rename"
+updated_at = "2026-12-28T11:23:02+00:00"
+file = "src/Develop/Units/basic_io/basic_io.c"
+name = "bio_rd_vec"
 kind = "FUNCTION"
-symbol = "_vfs_ReadVec3"
+symbol = "_bio_rd_vec"
 similarity = 100.0
 moved_from = "src/Develop/Units/vfs/vfs_low.c"
 
@@ -372038,12 +372038,12 @@ measured_at = "2026-12-27T14:14:22+00:00"
 ["GOLDDE.0x00401290"]
 size = 53
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
-file = "src/Develop/Units/bio/bio.c"
-name = "ReadVfsFourDwords"
+updated_by = "rename"
+updated_at = "2026-12-28T11:23:02+00:00"
+file = "src/Develop/Units/basic_io/basic_io.c"
+name = "bio_rd_vec4"
 kind = "FUNCTION"
-symbol = "_ReadVfsFourDwords"
+symbol = "_bio_rd_vec4"
 similarity = 100.0
 moved_from = "src/Develop/Units/vfs/vfs_low.c"
 
@@ -372072,12 +372072,12 @@ measured_at = "2026-12-27T14:14:22+00:00"
 ["GOLDDE.0x004012d0"]
 size = 45
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
-file = "src/Develop/Units/bio/bio.c"
-name = "vfs_WriteVec3"
+updated_by = "rename"
+updated_at = "2026-12-28T11:23:02+00:00"
+file = "src/Develop/Units/basic_io/basic_io.c"
+name = "bio_wr_vec"
 kind = "FUNCTION"
-symbol = "_vfs_WriteVec3"
+symbol = "_bio_wr_vec"
 similarity = 100.0
 moved_from = "src/Develop/Units/vfs/vfs_low.c"
 
@@ -372106,12 +372106,12 @@ measured_at = "2026-12-27T14:14:22+00:00"
 ["GOLDDE.0x00401300"]
 size = 55
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
-file = "src/Develop/Units/bio/bio.c"
-name = "vfs_WriteVec4"
+updated_by = "rename"
+updated_at = "2026-12-28T11:23:02+00:00"
+file = "src/Develop/Units/basic_io/basic_io.c"
+name = "bio_wr_vec4"
 kind = "FUNCTION"
-symbol = "_vfs_WriteVec4"
+symbol = "_bio_wr_vec4"
 similarity = 100.0
 moved_from = "src/Develop/Units/vfs/vfs_low.c"
 
@@ -372140,12 +372140,12 @@ measured_at = "2026-12-27T14:14:22+00:00"
 ["GOLDDE.0x00401340"]
 size = 49
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
-file = "src/Develop/Units/bio/bio.c"
-name = "vfs_WriteArray"
+updated_by = "rename"
+updated_at = "2026-12-28T11:23:02+00:00"
+file = "src/Develop/Units/basic_io/basic_io.c"
+name = "bio_wr_array"
 kind = "FUNCTION"
-symbol = "_vfs_WriteArray"
+symbol = "_bio_wr_array"
 similarity = 100.0
 moved_from = "src/Develop/Units/vfs/vfs_low.c"
 
@@ -372174,9 +372174,9 @@ measured_at = "2026-12-27T14:14:22+00:00"
 ["GOLDDE.0x00401380"]
 size = 135
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
-file = "src/Develop/Units/bio/bio.c"
+updated_by = "rename"
+updated_at = "2026-12-28T11:22:13+00:00"
+file = "src/Develop/Units/basic_io/basic_io.c"
 name = "bio_rd_array_quick"
 kind = "FUNCTION"
 symbol = "_bio_rd_array_quick"
@@ -538970,12 +538970,12 @@ symbol = "__validdrive"
 ["GOLDDETL.0x00401000"]
 size = 52
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:23:02+00:00"
 file = "src/Develop/Units/a_util/a_util.c"
-name = "vfs_CalcCrc32"
+name = "bio_crc32"
 kind = "FUNCTION"
-symbol = "_vfs_CalcCrc32"
+symbol = "_bio_crc32"
 similarity = 100.0
 moved_from = "src/Develop/Units/vfs/vfs_low.c"
 
@@ -539004,12 +539004,12 @@ measured_at = "2026-12-24T22:16:38+00:00"
 ["GOLDDETL.0x00401040"]
 size = 67
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:23:02+00:00"
 file = "src/Develop/Units/a_util/a_util.c"
-name = "StripPathAndExt"
+name = "bio_strip"
 kind = "FUNCTION"
-symbol = "_StripPathAndExt"
+symbol = "_bio_strip"
 similarity = 100.0
 moved_from = "src/Develop/Units/vfs/vfs_low.c"
 
@@ -539038,12 +539038,12 @@ measured_at = "2026-12-24T22:16:38+00:00"
 ["GOLDDETL.0x00401090"]
 size = 32
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:23:02+00:00"
 file = "src/Develop/Units/a_util/a_util.c"
-name = "vfs_FileExists"
+name = "bio_fileexists"
 kind = "FUNCTION"
-symbol = "_vfs_FileExists"
+symbol = "_bio_fileexists"
 similarity = 100.0
 moved_from = "src/Develop/Units/vfs/vfs_low.c"
 
@@ -539106,12 +539106,12 @@ measured_at = "2026-12-24T22:16:38+00:00"
 ["GOLDDETL.0x00401180"]
 size = 23
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
-file = "src/Develop/Units/bio/bio.c"
-name = "vfs_ReadByte"
+updated_by = "rename"
+updated_at = "2026-12-28T11:22:13+00:00"
+file = "src/Develop/Units/basic_io/basic_io.c"
+name = "bio_rd_byte"
 kind = "FUNCTION"
-symbol = "_vfs_ReadByte"
+symbol = "_bio_rd_byte"
 similarity = 100.0
 moved_from = "src/Develop/Units/vfs/vfs_low.c"
 
@@ -539140,12 +539140,12 @@ measured_at = "2026-12-27T14:09:25+00:00"
 ["GOLDDETL.0x004011a0"]
 size = 34
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
-file = "src/Develop/Units/bio/bio.c"
-name = "vfs_ReadCString"
+updated_by = "rename"
+updated_at = "2026-12-28T11:23:02+00:00"
+file = "src/Develop/Units/basic_io/basic_io.c"
+name = "bio_rd_string"
 kind = "FUNCTION"
-symbol = "_vfs_ReadCString"
+symbol = "_bio_rd_string"
 similarity = 100.0
 moved_from = "src/Develop/Units/vfs/vfs_low.c"
 
@@ -539174,12 +539174,12 @@ measured_at = "2026-12-27T14:09:25+00:00"
 ["GOLDDETL.0x004011d0"]
 size = 23
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
-file = "src/Develop/Units/bio/bio.c"
-name = "vfs_ReadDword"
+updated_by = "rename"
+updated_at = "2026-12-28T11:23:02+00:00"
+file = "src/Develop/Units/basic_io/basic_io.c"
+name = "bio_rd_int"
 kind = "FUNCTION"
-symbol = "_vfs_ReadDword"
+symbol = "_bio_rd_int"
 similarity = 100.0
 moved_from = "src/Develop/Units/vfs/vfs_low.c"
 
@@ -539208,12 +539208,12 @@ measured_at = "2026-12-27T14:09:25+00:00"
 ["GOLDDETL.0x004011f0"]
 size = 23
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
-file = "src/Develop/Units/bio/bio.c"
-name = "vfs_WriteByte"
+updated_by = "rename"
+updated_at = "2026-12-28T11:23:02+00:00"
+file = "src/Develop/Units/basic_io/basic_io.c"
+name = "bio_wr_byte"
 kind = "FUNCTION"
-symbol = "_vfs_WriteByte"
+symbol = "_bio_wr_byte"
 similarity = 100.0
 moved_from = "src/Develop/Units/vfs/vfs_low.c"
 
@@ -539242,12 +539242,12 @@ measured_at = "2026-12-27T14:09:25+00:00"
 ["GOLDDETL.0x00401210"]
 size = 35
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
-file = "src/Develop/Units/bio/bio.c"
-name = "vfs_WriteCString"
+updated_by = "rename"
+updated_at = "2026-12-28T11:23:02+00:00"
+file = "src/Develop/Units/basic_io/basic_io.c"
+name = "bio_wr_string"
 kind = "FUNCTION"
-symbol = "_vfs_WriteCString"
+symbol = "_bio_wr_string"
 similarity = 100.0
 moved_from = "src/Develop/Units/vfs/vfs_low.c"
 
@@ -539276,12 +539276,12 @@ measured_at = "2026-12-27T14:09:25+00:00"
 ["GOLDDETL.0x00401240"]
 size = 43
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
-file = "src/Develop/Units/bio/bio.c"
-name = "vfs_ReadVec3"
+updated_by = "rename"
+updated_at = "2026-12-28T11:23:02+00:00"
+file = "src/Develop/Units/basic_io/basic_io.c"
+name = "bio_rd_vec"
 kind = "FUNCTION"
-symbol = "_vfs_ReadVec3"
+symbol = "_bio_rd_vec"
 similarity = 100.0
 moved_from = "src/Develop/Units/vfs/vfs_low.c"
 
@@ -539310,12 +539310,12 @@ measured_at = "2026-12-27T14:09:25+00:00"
 ["GOLDDETL.0x00401270"]
 size = 53
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
-file = "src/Develop/Units/bio/bio.c"
-name = "ReadVfsFourDwords"
+updated_by = "rename"
+updated_at = "2026-12-28T11:23:02+00:00"
+file = "src/Develop/Units/basic_io/basic_io.c"
+name = "bio_rd_vec4"
 kind = "FUNCTION"
-symbol = "_ReadVfsFourDwords"
+symbol = "_bio_rd_vec4"
 similarity = 100.0
 moved_from = "src/Develop/Units/vfs/vfs_low.c"
 
@@ -539344,12 +539344,12 @@ measured_at = "2026-12-27T14:09:25+00:00"
 ["GOLDDETL.0x004012b0"]
 size = 45
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
-file = "src/Develop/Units/bio/bio.c"
-name = "vfs_WriteVec3"
+updated_by = "rename"
+updated_at = "2026-12-28T11:23:02+00:00"
+file = "src/Develop/Units/basic_io/basic_io.c"
+name = "bio_wr_vec"
 kind = "FUNCTION"
-symbol = "_vfs_WriteVec3"
+symbol = "_bio_wr_vec"
 similarity = 100.0
 moved_from = "src/Develop/Units/vfs/vfs_low.c"
 
@@ -539378,12 +539378,12 @@ measured_at = "2026-12-27T14:09:25+00:00"
 ["GOLDDETL.0x004012e0"]
 size = 55
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
-file = "src/Develop/Units/bio/bio.c"
-name = "vfs_WriteVec4"
+updated_by = "rename"
+updated_at = "2026-12-28T11:23:02+00:00"
+file = "src/Develop/Units/basic_io/basic_io.c"
+name = "bio_wr_vec4"
 kind = "FUNCTION"
-symbol = "_vfs_WriteVec4"
+symbol = "_bio_wr_vec4"
 similarity = 100.0
 moved_from = "src/Develop/Units/vfs/vfs_low.c"
 
@@ -539412,12 +539412,12 @@ measured_at = "2026-12-27T14:09:25+00:00"
 ["GOLDDETL.0x00401320"]
 size = 23
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
-file = "src/Develop/Units/bio/bio.c"
-name = "vfs_WriteInt"
+updated_by = "rename"
+updated_at = "2026-12-28T11:23:02+00:00"
+file = "src/Develop/Units/basic_io/basic_io.c"
+name = "bio_wr_int"
 kind = "FUNCTION"
-symbol = "_vfs_WriteInt"
+symbol = "_bio_wr_int"
 similarity = 100.0
 moved_from = "src/Develop/Units/vfs/vfs_low.c"
 
@@ -539446,12 +539446,12 @@ measured_at = "2026-12-27T14:09:25+00:00"
 ["GOLDDETL.0x00401340"]
 size = 49
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
-file = "src/Develop/Units/bio/bio.c"
-name = "vfs_WriteArray"
+updated_by = "rename"
+updated_at = "2026-12-28T11:23:02+00:00"
+file = "src/Develop/Units/basic_io/basic_io.c"
+name = "bio_wr_array"
 kind = "FUNCTION"
-symbol = "_vfs_WriteArray"
+symbol = "_bio_wr_array"
 similarity = 100.0
 moved_from = "src/Develop/Units/vfs/vfs_low.c"
 
@@ -539480,9 +539480,9 @@ measured_at = "2026-12-27T14:09:25+00:00"
 ["GOLDDETL.0x00401380"]
 size = 135
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
-file = "src/Develop/Units/bio/bio.c"
+updated_by = "rename"
+updated_at = "2026-12-28T11:22:13+00:00"
+file = "src/Develop/Units/basic_io/basic_io.c"
 name = "bio_rd_array_quick"
 kind = "FUNCTION"
 symbol = "_bio_rd_array_quick"
@@ -724876,12 +724876,12 @@ kind = "LIBRARY"
 ["GOLDTL.0x00401000"]
 size = 52
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:53+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:23:02+00:00"
 file = "src/Develop/Units/a_util/a_util.c"
-symbol = "_vfs_CalcCrc32"
+symbol = "_bio_crc32"
 kind = "FUNCTION"
-name = "vfs_CalcCrc32"
+name = "bio_crc32"
 moved_from = "src/Develop/Units/vfs/vfs_low.c"
 similarity = 100.0
 
@@ -724917,12 +724917,12 @@ updated_by = "verify"
 ["GOLDTL.0x00401040"]
 size = 67
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:53+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:23:02+00:00"
 file = "src/Develop/Units/a_util/a_util.c"
-symbol = "_StripPathAndExt"
+symbol = "_bio_strip"
 kind = "FUNCTION"
-name = "StripPathAndExt"
+name = "bio_strip"
 moved_from = "src/Develop/Units/vfs/vfs_low.c"
 similarity = 100.0
 
@@ -724958,12 +724958,12 @@ updated_by = "verify"
 ["GOLDTL.0x00401090"]
 size = 32
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:53+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:23:02+00:00"
 file = "src/Develop/Units/a_util/a_util.c"
-symbol = "_vfs_FileExists"
+symbol = "_bio_fileexists"
 kind = "FUNCTION"
-name = "vfs_FileExists"
+name = "bio_fileexists"
 moved_from = "src/Develop/Units/vfs/vfs_low.c"
 similarity = 100.0
 
@@ -725052,11 +725052,11 @@ updated_by = "verify"
 ["GOLDTL.0x00401180"]
 size = 23
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:53+00:00"
-file = "src/Develop/Units/bio/bio.c"
-name = "vfs_ReadByte"
-symbol = "_vfs_ReadByte"
+updated_by = "rename"
+updated_at = "2026-12-28T11:22:13+00:00"
+file = "src/Develop/Units/basic_io/basic_io.c"
+name = "bio_rd_byte"
+symbol = "_bio_rd_byte"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/vfs/vfs_low.c"
 
@@ -725124,11 +725124,11 @@ updated_by = "verify"
 ["GOLDTL.0x004011a0"]
 size = 34
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:53+00:00"
-file = "src/Develop/Units/bio/bio.c"
-name = "vfs_ReadCString"
-symbol = "_vfs_ReadCString"
+updated_by = "rename"
+updated_at = "2026-12-28T11:23:02+00:00"
+file = "src/Develop/Units/basic_io/basic_io.c"
+name = "bio_rd_string"
+symbol = "_bio_rd_string"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/vfs/vfs_low.c"
 
@@ -725544,11 +725544,11 @@ updated_by = "verify"
 ["GOLDTL.0x004011d0"]
 size = 23
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:53+00:00"
-file = "src/Develop/Units/bio/bio.c"
-name = "vfs_ReadDword"
-symbol = "_vfs_ReadDword"
+updated_by = "rename"
+updated_at = "2026-12-28T11:23:02+00:00"
+file = "src/Develop/Units/basic_io/basic_io.c"
+name = "bio_rd_int"
+symbol = "_bio_rd_int"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/vfs/vfs_low.c"
 
@@ -725616,9 +725616,9 @@ updated_by = "verify"
 ["GOLDTL.0x004011f0"]
 size = 23
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:53+00:00"
-file = "src/Develop/Units/bio/bio.c"
+updated_by = "rename"
+updated_at = "2026-12-28T11:22:13+00:00"
+file = "src/Develop/Units/basic_io/basic_io.c"
 symbol = "_vfs_ReadDwordTL"
 kind = "FUNCTION"
 name = "vfs_ReadDwordTL"
@@ -725651,12 +725651,12 @@ updated_by = "verify"
 ["GOLDTL.0x00401210"]
 size = 23
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:53+00:00"
-file = "src/Develop/Units/bio/bio.c"
-symbol = "_vfs_WriteByte"
+updated_by = "rename"
+updated_at = "2026-12-28T11:23:02+00:00"
+file = "src/Develop/Units/basic_io/basic_io.c"
+symbol = "_bio_wr_byte"
 kind = "FUNCTION"
-name = "vfs_WriteByte"
+name = "bio_wr_byte"
 moved_from = "src/Develop/Units/vfs/vfs_low.c"
 
 ["GOLDTL.0x00401210".verification]
@@ -725686,12 +725686,12 @@ updated_by = "verify"
 ["GOLDTL.0x00401230"]
 size = 35
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:53+00:00"
-file = "src/Develop/Units/bio/bio.c"
-symbol = "_vfs_WriteCString"
+updated_by = "rename"
+updated_at = "2026-12-28T11:23:02+00:00"
+file = "src/Develop/Units/basic_io/basic_io.c"
+symbol = "_bio_wr_string"
 kind = "FUNCTION"
-name = "vfs_WriteCString"
+name = "bio_wr_string"
 moved_from = "src/Develop/Units/vfs/vfs_low.c"
 
 ["GOLDTL.0x00401230".verification]
@@ -725721,9 +725721,9 @@ updated_by = "verify"
 ["GOLDTL.0x00401260"]
 size = 23
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:53+00:00"
-file = "src/Develop/Units/bio/bio.c"
+updated_by = "rename"
+updated_at = "2026-12-28T11:22:13+00:00"
+file = "src/Develop/Units/basic_io/basic_io.c"
 symbol = "_vfs_WriteInt32"
 kind = "FUNCTION"
 name = "vfs_WriteInt32"
@@ -725756,12 +725756,12 @@ updated_by = "verify"
 ["GOLDTL.0x00401280"]
 size = 43
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:53+00:00"
-file = "src/Develop/Units/bio/bio.c"
-symbol = "_vfs_ReadVec3"
+updated_by = "rename"
+updated_at = "2026-12-28T11:23:02+00:00"
+file = "src/Develop/Units/basic_io/basic_io.c"
+symbol = "_bio_rd_vec"
 kind = "FUNCTION"
-name = "vfs_ReadVec3"
+name = "bio_rd_vec"
 moved_from = "src/Develop/Units/vfs/vfs_low.c"
 
 ["GOLDTL.0x00401280".verification]
@@ -726104,12 +726104,12 @@ updated_by = "verify"
 size = 53
 status = "EXACT"
 note = "Inferred descriptive name: shared four-dword reader at TL0x4012b0/Gold0x401270. Distinct from Gold0x4012b0 three-dword writer. RELOC53 after reviewed identity rename; all four catalog call operands apply to the complete native body, and complete non-CodeView sections preserve the before baseline. Legacy int stream contract remains pending primitive cutover; no new source sharing/provider/linked placement claim. .scratch/goal83-stream-four-dword/REPORT.md"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:53+00:00"
-file = "src/Develop/Units/bio/bio.c"
-symbol = "_ReadVfsFourDwords"
+updated_by = "rename"
+updated_at = "2026-12-28T11:23:02+00:00"
+file = "src/Develop/Units/basic_io/basic_io.c"
+symbol = "_bio_rd_vec4"
 kind = "FUNCTION"
-name = "ReadVfsFourDwords"
+name = "bio_rd_vec4"
 moved_from = "src/Develop/Units/vfs/vfs_low.c"
 
 ["GOLDTL.0x004012b0".verification]
@@ -726451,12 +726451,12 @@ updated_by = "verify"
 ["GOLDTL.0x004012f0"]
 size = 45
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:53+00:00"
-file = "src/Develop/Units/bio/bio.c"
-symbol = "_vfs_WriteVec3"
+updated_by = "rename"
+updated_at = "2026-12-28T11:23:02+00:00"
+file = "src/Develop/Units/basic_io/basic_io.c"
+symbol = "_bio_wr_vec"
 kind = "FUNCTION"
-name = "vfs_WriteVec3"
+name = "bio_wr_vec"
 moved_from = "src/Develop/Units/vfs/vfs_low.c"
 
 ["GOLDTL.0x004012f0".verification]
@@ -726798,12 +726798,12 @@ updated_by = "verify"
 ["GOLDTL.0x00401320"]
 size = 55
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:53+00:00"
-file = "src/Develop/Units/bio/bio.c"
-symbol = "_vfs_WriteVec4"
+updated_by = "rename"
+updated_at = "2026-12-28T11:23:02+00:00"
+file = "src/Develop/Units/basic_io/basic_io.c"
+symbol = "_bio_wr_vec4"
 kind = "FUNCTION"
-name = "vfs_WriteVec4"
+name = "bio_wr_vec4"
 moved_from = "src/Develop/Units/vfs/vfs_low.c"
 
 ["GOLDTL.0x00401320".verification]
@@ -727145,12 +727145,12 @@ updated_by = "verify"
 ["GOLDTL.0x00401360"]
 size = 23
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:53+00:00"
-file = "src/Develop/Units/bio/bio.c"
-symbol = "_vfs_WriteInt"
+updated_by = "rename"
+updated_at = "2026-12-28T11:23:02+00:00"
+file = "src/Develop/Units/basic_io/basic_io.c"
+symbol = "_bio_wr_int"
 kind = "FUNCTION"
-name = "vfs_WriteInt"
+name = "bio_wr_int"
 moved_from = "src/Develop/Units/vfs/vfs_low.c"
 
 ["GOLDTL.0x00401360".verification]
@@ -727180,9 +727180,9 @@ updated_by = "verify"
 ["GOLDTL.0x00401380"]
 size = 37
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:53+00:00"
-file = "src/Develop/Units/bio/bio.c"
+updated_by = "rename"
+updated_at = "2026-12-28T11:22:13+00:00"
+file = "src/Develop/Units/basic_io/basic_io.c"
 symbol = "_bio_wr_buffer"
 kind = "FUNCTION"
 name = "bio_wr_buffer"
@@ -727215,9 +727215,9 @@ updated_by = "verify"
 ["GOLDTL.0x004013b0"]
 size = 60
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:53+00:00"
-file = "src/Develop/Units/bio/bio.c"
+updated_by = "rename"
+updated_at = "2026-12-28T11:22:13+00:00"
+file = "src/Develop/Units/basic_io/basic_io.c"
 symbol = "_bio_rd_buffer"
 kind = "FUNCTION"
 name = "bio_rd_buffer"
@@ -727268,9 +727268,9 @@ updated_by = "verify"
 ["GOLDTL.0x004013f0"]
 size = 60
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:53+00:00"
-file = "src/Develop/Units/bio/bio.c"
+updated_by = "rename"
+updated_at = "2026-12-28T11:22:13+00:00"
+file = "src/Develop/Units/basic_io/basic_io.c"
 symbol = "_bio_rd_block_quick"
 kind = "FUNCTION"
 name = "bio_rd_block_quick"
@@ -727309,12 +727309,12 @@ updated_by = "verify"
 ["GOLDTL.0x00401430"]
 size = 49
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:53+00:00"
-file = "src/Develop/Units/bio/bio.c"
-symbol = "_vfs_WriteArray"
+updated_by = "rename"
+updated_at = "2026-12-28T11:23:02+00:00"
+file = "src/Develop/Units/basic_io/basic_io.c"
+symbol = "_bio_wr_array"
 kind = "FUNCTION"
-name = "vfs_WriteArray"
+name = "bio_wr_array"
 moved_from = "src/Develop/Units/vfs/vfs_low.c"
 
 ["GOLDTL.0x00401430".verification]
@@ -727344,9 +727344,9 @@ updated_by = "verify"
 ["GOLDTL.0x00401470"]
 size = 135
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:53+00:00"
-file = "src/Develop/Units/bio/bio.c"
+updated_by = "rename"
+updated_at = "2026-12-28T11:22:13+00:00"
+file = "src/Develop/Units/basic_io/basic_io.c"
 symbol = "_bio_rd_array_debug"
 kind = "FUNCTION"
 name = "bio_rd_array_debug"
@@ -727391,9 +727391,9 @@ updated_by = "verify"
 ["GOLDTL.0x00401500"]
 size = 135
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:53+00:00"
-file = "src/Develop/Units/bio/bio.c"
+updated_by = "rename"
+updated_at = "2026-12-28T11:22:13+00:00"
+file = "src/Develop/Units/basic_io/basic_io.c"
 symbol = "_bio_rd_array_quick"
 kind = "FUNCTION"
 name = "bio_rd_array_quick"
@@ -1397713,11 +1397713,11 @@ source_hash = "25806d58aff85e626a04a937e71715d37409ad2577eab8e25a1eba6c4fa87d99"
 evidence = "The German GildeGold.exe body at 0x00411680 equals Gold 0x00411680 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x4116be. The reviewed GOLD evidence for this definition applies."
 
 [source.definitions."src/Develop/Units/d3_tools/d3_tools.c".d3t_StartAnimation.GOLDTL]
-source_hash = "b4042ad21d7d606fe4e099a272e9667e2bf37bc6ae469db2a7a469fcd3a3f7fa"
+source_hash = "e67be87cf57a054302f6900329e65e0c0dbbfff36d9bb14511c5aee63d2353d9"
 evidence = "native 0x412f6f..0x412f9c is the reviewed fixed-EBX fill core (LEA/AND/SUB then rep stosb, rep stosd, rep stosb) that MSVC6 memset never emits; same reviewed inline fill exception as fill0_42e180/fill0_5dc5e0 (r3-02, .scratch/sol/r3/02/412f10-asm.txt) The later formatting change leaves the reviewed instruction block intact."
 
 [source.definitions."src/Develop/Units/d3_tools/d3_tools.c".d3t_StartAnimation.GOLDDETL]
-source_hash = "b4042ad21d7d606fe4e099a272e9667e2bf37bc6ae469db2a7a469fcd3a3f7fa"
+source_hash = "e67be87cf57a054302f6900329e65e0c0dbbfff36d9bb14511c5aee63d2353d9"
 evidence = "Shared definition with GOLDTL. Its GOLDDETL row measures EXACT/RELOC (rebrew test 2026-11-27), so the German native bytes carry the same instruction core the GOLDTL evidence describes. GOLDTL evidence: native 0x412f6f..0x412f9c is the reviewed fixed-EBX fill core (LEA/AND/SUB then rep stosb, rep stosd, rep stosb) that MSVC6 memset never emits; same reviewed inline fill exception as fill0_42e180/fill0_5dc5e0 (r3-02, .scratch/sol/r3/02/412f10-asm.txt) The later formatting change leaves the reviewed instruction block intact."
 
 [source.definitions."src/Develop/Units/d3_tools/d3_tools.c".d3t_ObjectFlight.GOLDTL]
@@ -1398522,38 +1398522,6 @@ evidence = "The native GOLDDETL body has the block fill prelude lea ecx,[edi+edi
 source_hash = "9a82be35ae4cc22e1a2d1ace5e69cceb318b966bef1fd051a6b1ec15e476cd9a"
 evidence = "The native GOLDTL body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x40199f, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
-[source.definitions."src/Develop/Units/bio/bio.c".vfs_CopyBytes.GOLD]
-source_hash = "99fbf81bd38dd2e6a24ad731bb1ec12a7a2e7c8fd62e08533e1abc8025c2cf2e"
-evidence = "The native GOLD body has the block copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x401930, 0x401959, 0x40197f, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/Units/bio/bio.c".vfs_CopyBytes.GOLDDE]
-source_hash = "99fbf81bd38dd2e6a24ad731bb1ec12a7a2e7c8fd62e08533e1abc8025c2cf2e"
-evidence = "The native GOLDDE body has the block copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x401930, 0x401959, 0x40197f, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/Units/bio/bio.c".vfs_CopyBytes.GOLDDETL]
-source_hash = "99fbf81bd38dd2e6a24ad731bb1ec12a7a2e7c8fd62e08533e1abc8025c2cf2e"
-evidence = "The native GOLDDETL body has the block copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x401930, 0x401959, 0x40197f, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/Units/bio/bio.c".vfs_CopyBytes.GOLDTL]
-source_hash = "99fbf81bd38dd2e6a24ad731bb1ec12a7a2e7c8fd62e08533e1abc8025c2cf2e"
-evidence = "The native GOLDTL body has the block copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x401ab0, 0x401ad9, 0x401aff, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/Units/bio/bio.c".vfs_FillBytes.GOLD]
-source_hash = "9a82be35ae4cc22e1a2d1ace5e69cceb318b966bef1fd051a6b1ec15e476cd9a"
-evidence = "The native GOLD body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x40181f, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/Units/bio/bio.c".vfs_FillBytes.GOLDDE]
-source_hash = "9a82be35ae4cc22e1a2d1ace5e69cceb318b966bef1fd051a6b1ec15e476cd9a"
-evidence = "The native GOLDDE body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x40181f, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/Units/bio/bio.c".vfs_FillBytes.GOLDDETL]
-source_hash = "9a82be35ae4cc22e1a2d1ace5e69cceb318b966bef1fd051a6b1ec15e476cd9a"
-evidence = "The native GOLDDETL body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x40181f, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/Units/bio/bio.c".vfs_FillBytes.GOLDTL]
-source_hash = "9a82be35ae4cc22e1a2d1ace5e69cceb318b966bef1fd051a6b1ec15e476cd9a"
-evidence = "The native GOLDTL body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x40199f, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
 [source.definitions."src/Develop/Units/bmp/bmp.c".vfs_CopyBytes.GOLD]
 source_hash = "99fbf81bd38dd2e6a24ad731bb1ec12a7a2e7c8fd62e08533e1abc8025c2cf2e"
 evidence = "The native GOLD body has the block copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x401930, 0x401959, 0x40197f, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
@@ -1399286,6 +1399254,38 @@ evidence = "Native Gold 0x00409bd0 carries int3 at 0x00409d09 when waypoint allo
 [source.definitions."src/Develop/Units/character/character.c".ch_WalkOnPathRC.GOLDDE]
 source_hash = "6fa3fbf598e565f12f088d762150aeaf71675de6e1d2afca90ec06cd7970c916"
 evidence = "The German GildeGold.exe body at 0x00409bd0 equals Gold 0x00409bd0 once relocated operands are masked (docs/de/map-en-de-gold.csv). The reviewed GOLD evidence for this definition applies. Rechecked 2026-12-22 after rebrew-sr sweep round 7 statement edits in this file: no __asm instruction changed. Reviewed after the character unit move on 2026-12-28. The original native INT3 instructions at 0x00409d09 remain in their assertion branches and the source assembly blocks are unchanged."
+
+[source.definitions."src/Develop/Units/basic_io/basic_io.c".vfs_CopyBytes.GOLD]
+source_hash = "99fbf81bd38dd2e6a24ad731bb1ec12a7a2e7c8fd62e08533e1abc8025c2cf2e"
+evidence = "The native GOLD body has the block copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x401930, 0x401959, 0x40197f, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/Units/basic_io/basic_io.c".vfs_CopyBytes.GOLDDE]
+source_hash = "99fbf81bd38dd2e6a24ad731bb1ec12a7a2e7c8fd62e08533e1abc8025c2cf2e"
+evidence = "The native GOLDDE body has the block copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x401930, 0x401959, 0x40197f, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/Units/basic_io/basic_io.c".vfs_CopyBytes.GOLDDETL]
+source_hash = "99fbf81bd38dd2e6a24ad731bb1ec12a7a2e7c8fd62e08533e1abc8025c2cf2e"
+evidence = "The native GOLDDETL body has the block copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x401930, 0x401959, 0x40197f, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/Units/basic_io/basic_io.c".vfs_CopyBytes.GOLDTL]
+source_hash = "99fbf81bd38dd2e6a24ad731bb1ec12a7a2e7c8fd62e08533e1abc8025c2cf2e"
+evidence = "The native GOLDTL body has the block copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x401ab0, 0x401ad9, 0x401aff, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/Units/basic_io/basic_io.c".vfs_FillBytes.GOLD]
+source_hash = "9a82be35ae4cc22e1a2d1ace5e69cceb318b966bef1fd051a6b1ec15e476cd9a"
+evidence = "The native GOLD body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x40181f, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/Units/basic_io/basic_io.c".vfs_FillBytes.GOLDDE]
+source_hash = "9a82be35ae4cc22e1a2d1ace5e69cceb318b966bef1fd051a6b1ec15e476cd9a"
+evidence = "The native GOLDDE body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x40181f, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/Units/basic_io/basic_io.c".vfs_FillBytes.GOLDDETL]
+source_hash = "9a82be35ae4cc22e1a2d1ace5e69cceb318b966bef1fd051a6b1ec15e476cd9a"
+evidence = "The native GOLDDETL body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x40181f, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/Units/basic_io/basic_io.c".vfs_FillBytes.GOLDTL]
+source_hash = "9a82be35ae4cc22e1a2d1ace5e69cceb318b966bef1fd051a6b1ec15e476cd9a"
+evidence = "The native GOLDTL body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x40199f, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.files."src/crt_region/data_restore.c".SERVER]
 purpose = "Historical raw .data gap blob for the retired postlink experiment; excluded from the current server build."

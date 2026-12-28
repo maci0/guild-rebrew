@@ -36,9 +36,9 @@ extern VECTOR3 d3_SceneLightingVec;
 
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d3/d3_object_view.h"
-int vfs_ReadByte(void* stream, void* dst);
-int vfs_ReadDword(void* stream, void* dst);
-void vfs_ReadVec3(void* stream, void* dst);
+int bio_rd_byte(void* stream, void* dst);
+int bio_rd_int(void* stream, void* dst);
+void bio_rd_vec(void* stream, void* dst);
 void err_Inform(const char* msg);
 void d3_SetObjectPosition(char* object, void* vector);
 void d3_SetObjectAngle(char* object, void* vector);
@@ -96,16 +96,16 @@ char* rd_object(void* stream, char* parent, unsigned int version, unsigned char 
 	aux_b = 0;
 	aux_a = 0;
 	if (version >= 0x3a6c000bu) {
-		vfs_ReadByte(stream, &b);
+		bio_rd_byte(stream, &b);
 		if (b != 0) {
-			vfs_ReadCString(stream, name);
+			bio_rd_string(stream, name);
 			if (version >= 0x3a6c00b2u) {
-				vfs_ReadDword(stream, &aux_a);
+				bio_rd_int(stream, &aux_a);
 			}
 			if (version >= 0x3a6c00abu) {
-				vfs_ReadDword(stream, &aux_b);
+				bio_rd_int(stream, &aux_b);
 			}
-			vfs_ReadDword(stream, &type);
+			bio_rd_int(stream, &type);
 			if (version < 0x3a6c00a6u) {
 				marker = 0;
 				switch (type) {
@@ -141,7 +141,7 @@ char* rd_object(void* stream, char* parent, unsigned int version, unsigned char 
 			}
 			else {
 				kind = type;
-				vfs_ReadByte(stream, &marker);
+				bio_rd_byte(stream, &marker);
 				if (name[0] == '!' && marker == 0) {
 					strcpy(tmp, name + 1);
 					strcpy(name, tmp);
@@ -158,37 +158,37 @@ char* rd_object(void* stream, char* parent, unsigned int version, unsigned char 
 			switch (kind) {
 			case d3_OBJECT_HIDDEN:
 			case d3_OBJECT_MODEL:
-				vfs_ReadByte(stream, &b);
+				bio_rd_byte(stream, &b);
 				((RD_FLAGS*) (object + 0x210))->bit_0_7 = b;
-				vfs_ReadByte(stream, &b);
+				bio_rd_byte(stream, &b);
 				((RD_FLAGS*) (object + 0x210))->bit_0_5 = b;
 				if (version >= 0x3a6c000du) {
-					vfs_ReadByte(stream, &b);
+					bio_rd_byte(stream, &b);
 					((RD_FLAGS*) (object + 0x210))->bit_1_2 = b;
 					if (version >= 0x3a6c00a6u) {
-						vfs_ReadByte(stream, &b);
+						bio_rd_byte(stream, &b);
 						((RD_FLAGS*) (object + 0x210))->bit_2_2 = b;
 						if (version <= 0x3a6c00b8u) {
 							object[0x212] = (object[0x212] | ((object[0x212] & 0x04) << 1));
 						}
-						vfs_ReadByte(stream, &b);
+						bio_rd_byte(stream, &b);
 						((RD_FLAGS*) (object + 0x210))->bit_2_4 = b;
 						if (version >= 0x3a6c00b4u) {
-							vfs_ReadByte(stream, &b);
+							bio_rd_byte(stream, &b);
 							((RD_FLAGS*) (object + 0x210))->bit_2_5 = b;
 						}
 						if (version >= 0x3a6c00b9u) {
-							vfs_ReadByte(stream, &b);
+							bio_rd_byte(stream, &b);
 							((RD_FLAGS*) (object + 0x210))->bit_2_6 = b;
 						}
 					}
 				}
-				vfs_ReadDword(stream, &type);
+				bio_rd_int(stream, &type);
 				((D3_OBJECT_VIEW_GOLD*) object)->f_214.s32 = type;
-				vfs_ReadDword(stream, &type);
+				bio_rd_int(stream, &type);
 				if (version >= 0x3a6c00a4u) {
 					if (type > 0) {
-						vfs_ReadCString(stream, name);
+						bio_rd_string(stream, name);
 						if (d3_LoadModel(name, name) != 0) {
 							d3_AttachCachedModelParts(object, 0, name);
 						}
@@ -203,14 +203,14 @@ char* rd_object(void* stream, char* parent, unsigned int version, unsigned char 
 						AddObjectDrawData(object);
 					}
 					for (i = 0; i < type; i++) {
-						vfs_ReadCString(stream, name);
+						bio_rd_string(stream, name);
 						d3_LoadModel(name, name);
 						d3_AttachCachedModelParts(object, (int) (RD_DRAW(object) + i * 0x198 + 0xf4), name);
 					}
 					if (version >= 0x3a6c00a3u) {
-						vfs_ReadByte(stream, &b);
+						bio_rd_byte(stream, &b);
 						if (b != 0) {
-							vfs_ReadCString(stream, name);
+							bio_rd_string(stream, name);
 							d3_LoadModel(name, name);
 							d3_AttachCachedModelParts(object, (int) (RD_DRAW(object) + 0x5bc), name);
 						}
@@ -228,66 +228,66 @@ char* rd_object(void* stream, char* parent, unsigned int version, unsigned char 
 				/* FALLTHROUGH */
 			case 2:
 			case d3_OBJECT_CAMERA:
-				vfs_ReadVec3(stream, object + 0x4c);
-				vfs_ReadVec3(stream, object + 0x84);
-				vfs_ReadByte(stream, &b);
+				bio_rd_vec(stream, object + 0x4c);
+				bio_rd_vec(stream, object + 0x84);
+				bio_rd_byte(stream, &b);
 				((RD_FLAGS*) (object + 0x210))->bit_1_0 = b;
 				if (b != 0) {
-					vfs_ReadVec3(stream, object + 0x5c);
-					vfs_ReadVec3(stream, object + 0x90);
+					bio_rd_vec(stream, object + 0x5c);
+					bio_rd_vec(stream, object + 0x90);
 				}
 				if (version >= 0x3a6c00afu) {
 					for (i = 0, lights = object + 0xa8; i < 10; i++) {
-						vfs_ReadVec3(stream, lights - 0x0c);
-						vfs_ReadVec3(stream, lights);
+						bio_rd_vec(stream, lights - 0x0c);
+						bio_rd_vec(stream, lights);
 						lights += 0x18;
 					}
 				}
 				break;
 			case 0:
-				vfs_ReadByte(stream, &b);
+				bio_rd_byte(stream, &b);
 				((RD_FLAGS*) (object + 0x210))->bit_1_0 = b;
 				if (version < 0x3a6c00a0u) {
 					object[0x211] = (object[0x211] | 0x01);
 				}
-				vfs_ReadDword(stream, object + 0x68);
-				vfs_ReadVec3(stream, object + 0x4c);
-				vfs_ReadVec3(stream, object + 0x5c);
-				vfs_ReadVec3(stream, object + 0x90);
+				bio_rd_int(stream, object + 0x68);
+				bio_rd_vec(stream, object + 0x4c);
+				bio_rd_vec(stream, object + 0x5c);
+				bio_rd_vec(stream, object + 0x90);
 				break;
 			case 5:
 			case 6:
 			case 7:
 			case 8:
-				vfs_ReadByte(stream, &b);
+				bio_rd_byte(stream, &b);
 				((RD_FLAGS*) (object + 0x210))->bit_0_5 = b;
 				if (version >= 0x3a6c00a8u) {
 					count = d3_GetScenePresetCount(version);
 					if (version >= 0x3a6c00a9u) {
-						vfs_ReadByte(stream, &b);
+						bio_rd_byte(stream, &b);
 						((RD_FLAGS*) (object + 0x210))->bit_1_4 = b;
 					}
-					vfs_ReadDword(stream, object + 0x90);
-					vfs_ReadDword(stream, object + 0x94);
-					vfs_ReadDword(stream, object + 0x98);
-					vfs_ReadVec3(stream, object + 0x5c);
-					vfs_ReadVec3(stream, object + 0x4c);
-					vfs_ReadVec3(stream, object + 0x84);
+					bio_rd_int(stream, object + 0x90);
+					bio_rd_int(stream, object + 0x94);
+					bio_rd_int(stream, object + 0x98);
+					bio_rd_vec(stream, object + 0x5c);
+					bio_rd_vec(stream, object + 0x4c);
+					bio_rd_vec(stream, object + 0x84);
 					if (version >= 0x3a6c00acu) {
-						vfs_ReadDword(stream, RD_LIGHTS(object) + 0x19c);
-						vfs_ReadDword(stream, RD_LIGHTS(object) + 0x1a0);
+						bio_rd_int(stream, RD_LIGHTS(object) + 0x19c);
+						bio_rd_int(stream, RD_LIGHTS(object) + 0x1a0);
 					}
 					off = 0;
 					for (start = 0; start < count; start++) {
-						vfs_ReadDword(stream, RD_LIGHTS(object) + off * 0x38 + 0x28);
-						vfs_ReadDword(stream, RD_LIGHTS(object) + off * 0x38 + 0x24);
-						vfs_ReadDword(stream, RD_LIGHTS(object) + off * 0x38 + 0x2c);
-						vfs_ReadVec3(stream, RD_LIGHTS(object) + off * 0x38 + 0x18);
-						vfs_ReadVec3(stream, RD_LIGHTS(object) + off * 0x38);
-						vfs_ReadVec3(stream, RD_LIGHTS(object) + off * 0x38 + 0x0c);
+						bio_rd_int(stream, RD_LIGHTS(object) + off * 0x38 + 0x28);
+						bio_rd_int(stream, RD_LIGHTS(object) + off * 0x38 + 0x24);
+						bio_rd_int(stream, RD_LIGHTS(object) + off * 0x38 + 0x2c);
+						bio_rd_vec(stream, RD_LIGHTS(object) + off * 0x38 + 0x18);
+						bio_rd_vec(stream, RD_LIGHTS(object) + off * 0x38);
+						bio_rd_vec(stream, RD_LIGHTS(object) + off * 0x38 + 0x0c);
 						if (version >= 0x3a6c00acu) {
-							vfs_ReadDword(stream, RD_LIGHTS(object) + off * 0x38 + 0x30);
-							vfs_ReadDword(stream, RD_LIGHTS(object) + off * 0x38 + 0x34);
+							bio_rd_int(stream, RD_LIGHTS(object) + off * 0x38 + 0x30);
+							bio_rd_int(stream, RD_LIGHTS(object) + off * 0x38 + 0x34);
 						}
 						off++;
 					}
@@ -298,10 +298,10 @@ char* rd_object(void* stream, char* parent, unsigned int version, unsigned char 
 					}
 				}
 				else {
-					vfs_ReadDword(stream, object + 0x84);
-					vfs_ReadDword(stream, object + 0x88);
+					bio_rd_int(stream, object + 0x84);
+					bio_rd_int(stream, object + 0x88);
 					if (version >= 0x3a6c000cu) {
-						vfs_ReadDword(stream, object + 0x8c);
+						bio_rd_int(stream, object + 0x8c);
 					}
 					else {
 						((D3_OBJECT_VIEW_GOLD*) object)->f_8c = 0x3f800000;
@@ -312,17 +312,17 @@ char* rd_object(void* stream, char* parent, unsigned int version, unsigned char 
 					((D3_OBJECT_VIEW_GOLD*) object)->f_84 = 0;
 					((D3_OBJECT_VIEW_GOLD*) object)->rotationY.s32 = 0;
 					((D3_OBJECT_VIEW_GOLD*) object)->f_8c = 0;
-					vfs_ReadVec3(stream, object + 0x5c);
-					vfs_ReadVec3(stream, object + 0x4c);
+					bio_rd_vec(stream, object + 0x5c);
+					bio_rd_vec(stream, object + 0x4c);
 					if (version >= 0x3a6c00a1u) {
 						count = d3_GetScenePresetCount(version);
 						off = 0;
 						for (start = 0; start < count; start++) {
-							vfs_ReadDword(stream, RD_LIGHTS(object) + off * 0x38 + 0x28);
-							vfs_ReadDword(stream, RD_LIGHTS(object) + off * 0x38 + 0x24);
-							vfs_ReadDword(stream, RD_LIGHTS(object) + off * 0x38 + 0x2c);
-							vfs_ReadVec3(stream, RD_LIGHTS(object) + off * 0x38 + 0x18);
-							vfs_ReadVec3(stream, RD_LIGHTS(object) + off * 0x38);
+							bio_rd_int(stream, RD_LIGHTS(object) + off * 0x38 + 0x28);
+							bio_rd_int(stream, RD_LIGHTS(object) + off * 0x38 + 0x24);
+							bio_rd_int(stream, RD_LIGHTS(object) + off * 0x38 + 0x2c);
+							bio_rd_vec(stream, RD_LIGHTS(object) + off * 0x38 + 0x18);
+							bio_rd_vec(stream, RD_LIGHTS(object) + off * 0x38);
 							off++;
 						}
 						if (start < 7) {
@@ -380,14 +380,14 @@ char* rd_object(void* stream, char* parent, unsigned int version, unsigned char 
 			synthetic_parent = 1;
 			object[0x211] = (object[0x211] & 0xfd);
 		}
-		vfs_ReadByte(stream, &b);
+		bio_rd_byte(stream, &b);
 		if (b != 0) {
 			d3_AddSubObject(object, rd_object(stream, object, version, resources));
 		}
 		if (((D3_OBJECT_VIEW_GOLD*) object)->parent.p == 0 && synthetic_parent == 0) {
 			d3_RegisterObject(object);
 		}
-		vfs_ReadByte(stream, &sibling);
+		bio_rd_byte(stream, &sibling);
 		if (sibling != 0) {
 			d3_AddNextObject(object, rd_object(stream, parent, version, resources));
 		}
@@ -469,9 +469,9 @@ char* rd_object(void* stream, char* parent, unsigned int version, unsigned char 
 	aux_b = 0;
 	aux_a = 0;
 	if (version >= 0x3a6c000bu) {
-		vfs_ReadByte(stream, &b);
+		bio_rd_byte(stream, &b);
 		if (b != 0) {
-			vfs_ReadCString(stream, name);
+			bio_rd_string(stream, name);
 			if (version >= 0x3a6c00b2u) {
 				vfs_ReadDwordTL(stream, &aux_a);
 			}
@@ -514,7 +514,7 @@ char* rd_object(void* stream, char* parent, unsigned int version, unsigned char 
 			}
 			else {
 				kind = type;
-				vfs_ReadByte(stream, &marker);
+				bio_rd_byte(stream, &marker);
 				if (name[0] == '!' && marker == 0) {
 					strcpy(tmp, name + 1);
 					strcpy(name, tmp);
@@ -531,26 +531,26 @@ char* rd_object(void* stream, char* parent, unsigned int version, unsigned char 
 			switch (kind) {
 			case d3_OBJECT_HIDDEN:
 			case d3_OBJECT_MODEL:
-				vfs_ReadByte(stream, &b);
+				bio_rd_byte(stream, &b);
 				object[0x214] = ((object[0x214] & ~0x20) | ((b << 5) & 0x20));
-				vfs_ReadByte(stream, &b);
+				bio_rd_byte(stream, &b);
 				if (version >= 0x3a6c000du) {
-					vfs_ReadByte(stream, &b);
+					bio_rd_byte(stream, &b);
 					object[0x215] = ((object[0x215] & ~0x01) | (b & 0x01));
 					if (version >= 0x3a6c00a6u) {
-						vfs_ReadByte(stream, &b);
+						bio_rd_byte(stream, &b);
 						object[0x216] = ((object[0x216] & ~0x03) | (b & 0x03));
 						if (version <= 0x3a6c00b8u) {
 							object[0x216] = (object[0x216] | ((object[0x216] & 0x01) << 1));
 						}
-						vfs_ReadByte(stream, &b);
+						bio_rd_byte(stream, &b);
 						object[0x216] = ((object[0x216] & ~0x04) | ((b << 2) & 0x04));
 						if (version >= 0x3a6c00b4u) {
-							vfs_ReadByte(stream, &b);
+							bio_rd_byte(stream, &b);
 							object[0x216] = ((object[0x216] & ~0x08) | ((b << 3) & 0x08));
 						}
 						if (version >= 0x3a6c00b9u) {
-							vfs_ReadByte(stream, &b);
+							bio_rd_byte(stream, &b);
 							object[0x216] = ((object[0x216] & ~0x10) | ((b << 4) & 0x10));
 						}
 					}
@@ -559,7 +559,7 @@ char* rd_object(void* stream, char* parent, unsigned int version, unsigned char 
 				vfs_ReadDwordTL(stream, &type);
 				if (version >= 0x3a6c00a4u) {
 					if (type > 0) {
-						vfs_ReadCString(stream, name);
+						bio_rd_string(stream, name);
 						if (d3_LoadModel(name, name) != 0) {
 							d3_AttachCachedModelParts(object, 0, name);
 						}
@@ -574,14 +574,14 @@ char* rd_object(void* stream, char* parent, unsigned int version, unsigned char 
 						AddObjectDrawData(object);
 					}
 					for (i = 0; i < type; i++) {
-						vfs_ReadCString(stream, name);
+						bio_rd_string(stream, name);
 						d3_LoadModel(name, name);
 						d3_AttachCachedModelParts(object, (int) (RD_DRAW(object) + i * 0x4a4 + 0xf4), name);
 					}
 					if (version >= 0x3a6c00a3u) {
-						vfs_ReadByte(stream, &b);
+						bio_rd_byte(stream, &b);
 						if (b != 0) {
-							vfs_ReadCString(stream, name);
+							bio_rd_string(stream, name);
 							d3_LoadModel(name, name);
 							d3_AttachCachedModelParts(object, (int) (RD_DRAW(object) + 0xee0), name);
 						}
@@ -599,64 +599,64 @@ char* rd_object(void* stream, char* parent, unsigned int version, unsigned char 
 				/* FALLTHROUGH */
 			case 2:
 			case d3_OBJECT_CAMERA:
-				vfs_ReadVec3(stream, object + 0x4c);
-				vfs_ReadVec3(stream, object + 0x84);
-				vfs_ReadByte(stream, &b);
+				bio_rd_vec(stream, object + 0x4c);
+				bio_rd_vec(stream, object + 0x84);
+				bio_rd_byte(stream, &b);
 				object[0x214] = ((object[0x214] & ~0x40) | ((b << 6) & 0x40));
 				if (b != 0) {
-					vfs_ReadVec3(stream, object + 0x5c);
-					vfs_ReadVec3(stream, object + 0x90);
+					bio_rd_vec(stream, object + 0x5c);
+					bio_rd_vec(stream, object + 0x90);
 				}
 				if (version >= 0x3a6c00afu) {
 					for (i = 0, lights = object + 0xa8; i < 10; i++) {
-						vfs_ReadVec3(stream, lights - 0x0c);
-						vfs_ReadVec3(stream, lights);
+						bio_rd_vec(stream, lights - 0x0c);
+						bio_rd_vec(stream, lights);
 						lights += 0x18;
 					}
 				}
 				break;
 			case 0:
-				vfs_ReadByte(stream, &b);
+				bio_rd_byte(stream, &b);
 				object[0x214] = ((object[0x214] & ~0x40) | ((b << 6) & 0x40));
 				if (version < 0x3a6c00a0u) {
 					object[0x214] = (object[0x214] | 0x40);
 				}
-				vfs_ReadDword(stream, object + 0x68);
-				vfs_ReadVec3(stream, object + 0x4c);
-				vfs_ReadVec3(stream, object + 0x5c);
-				vfs_ReadVec3(stream, object + 0x90);
+				bio_rd_int(stream, object + 0x68);
+				bio_rd_vec(stream, object + 0x4c);
+				bio_rd_vec(stream, object + 0x5c);
+				bio_rd_vec(stream, object + 0x90);
 				break;
 			case 5:
 			case 6:
 			case 7:
 			case 8:
-				vfs_ReadByte(stream, &b);
+				bio_rd_byte(stream, &b);
 				if (version >= 0x3a6c00a8u) {
 					count = d3_GetSceneVersionSlotCount(version);
 					if (version >= 0x3a6c00a9u) {
-						vfs_ReadByte(stream, &b);
+						bio_rd_byte(stream, &b);
 						object[0x215] = ((object[0x215] & ~0x04) | ((b << 2) & 0x04));
 					}
-					vfs_ReadDword(stream, object + 0x90);
-					vfs_ReadDword(stream, object + 0x94);
-					vfs_ReadDword(stream, object + 0x98);
-					vfs_ReadVec3(stream, object + 0x5c);
-					vfs_ReadVec3(stream, object + 0x4c);
-					vfs_ReadVec3(stream, object + 0x84);
+					bio_rd_int(stream, object + 0x90);
+					bio_rd_int(stream, object + 0x94);
+					bio_rd_int(stream, object + 0x98);
+					bio_rd_vec(stream, object + 0x5c);
+					bio_rd_vec(stream, object + 0x4c);
+					bio_rd_vec(stream, object + 0x84);
 					if (version >= 0x3a6c00acu) {
-						vfs_ReadDword(stream, RD_LIGHTS(object) + 0x198);
+						bio_rd_int(stream, RD_LIGHTS(object) + 0x198);
 						vfs_ReadDwordTL(stream, RD_LIGHTS(object) + 0x19c);
 					}
 					off = 0;
 					for (start = 0; start < count; start++) {
-						vfs_ReadDword(stream, (char*) ((off * 0x38 + 0x28) + (unsigned int) RD_LIGHTS(object)));
-						vfs_ReadDword(stream, (char*) ((off * 0x38 + 0x24) + (unsigned int) RD_LIGHTS(object)));
-						vfs_ReadDword(stream, (char*) ((off * 0x38 + 0x2c) + (unsigned int) RD_LIGHTS(object)));
-						vfs_ReadVec3(stream, (char*) ((off * 0x38 + 0x18) + (unsigned int) RD_LIGHTS(object)));
-						vfs_ReadVec3(stream, RD_LIGHTS(object) + off * 0x38);
-						vfs_ReadVec3(stream, (char*) ((off * 0x38 + 0x0c) + (unsigned int) RD_LIGHTS(object)));
+						bio_rd_int(stream, (char*) ((off * 0x38 + 0x28) + (unsigned int) RD_LIGHTS(object)));
+						bio_rd_int(stream, (char*) ((off * 0x38 + 0x24) + (unsigned int) RD_LIGHTS(object)));
+						bio_rd_int(stream, (char*) ((off * 0x38 + 0x2c) + (unsigned int) RD_LIGHTS(object)));
+						bio_rd_vec(stream, (char*) ((off * 0x38 + 0x18) + (unsigned int) RD_LIGHTS(object)));
+						bio_rd_vec(stream, RD_LIGHTS(object) + off * 0x38);
+						bio_rd_vec(stream, (char*) ((off * 0x38 + 0x0c) + (unsigned int) RD_LIGHTS(object)));
 						if (version >= 0x3a6c00acu) {
-							vfs_ReadDword(stream, (char*) ((off * 0x38 + 0x30) + (unsigned int) RD_LIGHTS(object)));
+							bio_rd_int(stream, (char*) ((off * 0x38 + 0x30) + (unsigned int) RD_LIGHTS(object)));
 							vfs_ReadDwordTL(stream, (char*) ((off * 0x38 + 0x34) + (unsigned int) RD_LIGHTS(object)));
 						}
 						off++;
@@ -668,10 +668,10 @@ char* rd_object(void* stream, char* parent, unsigned int version, unsigned char 
 					}
 				}
 				else {
-					vfs_ReadDword(stream, object + 0x84);
-					vfs_ReadDword(stream, object + 0x88);
+					bio_rd_int(stream, object + 0x84);
+					bio_rd_int(stream, object + 0x88);
 					if (version >= 0x3a6c000cu) {
-						vfs_ReadDword(stream, object + 0x8c);
+						bio_rd_int(stream, object + 0x8c);
 					}
 					else {
 						((D3_OBJECT_VIEW_TL*) object)->rotationZ.s32 = 0x3f800000;
@@ -683,17 +683,17 @@ char* rd_object(void* stream, char* parent, unsigned int version, unsigned char 
 					((D3_OBJECT_VIEW_TL*) object)->rotationX.s32 = 0;
 					((D3_OBJECT_VIEW_TL*) object)->rotationY.s32 = 0;
 					((D3_OBJECT_VIEW_TL*) object)->rotationZ.s32 = 0;
-					vfs_ReadVec3(stream, object + 0x5c);
-					vfs_ReadVec3(stream, object + 0x4c);
+					bio_rd_vec(stream, object + 0x5c);
+					bio_rd_vec(stream, object + 0x4c);
 					if (version >= 0x3a6c00a1u) {
 						count = d3_GetSceneVersionSlotCount(version);
 						off = 0;
 						for (start = 0; start < count; start++) {
-							vfs_ReadDword(stream, (char*) (off * 0x38 + (unsigned int) RD_LIGHTS(object) + 0x28));
-							vfs_ReadDword(stream, (char*) (off * 0x38 + (unsigned int) RD_LIGHTS(object) + 0x24));
-							vfs_ReadDword(stream, (char*) (off * 0x38 + (unsigned int) RD_LIGHTS(object) + 0x2c));
-							vfs_ReadVec3(stream, (char*) (off * 0x38 + (unsigned int) RD_LIGHTS(object) + 0x18));
-							vfs_ReadVec3(stream, RD_LIGHTS(object) + off * 0x38);
+							bio_rd_int(stream, (char*) (off * 0x38 + (unsigned int) RD_LIGHTS(object) + 0x28));
+							bio_rd_int(stream, (char*) (off * 0x38 + (unsigned int) RD_LIGHTS(object) + 0x24));
+							bio_rd_int(stream, (char*) (off * 0x38 + (unsigned int) RD_LIGHTS(object) + 0x2c));
+							bio_rd_vec(stream, (char*) (off * 0x38 + (unsigned int) RD_LIGHTS(object) + 0x18));
+							bio_rd_vec(stream, RD_LIGHTS(object) + off * 0x38);
 							off++;
 						}
 						if (start < 7) {
@@ -757,14 +757,14 @@ char* rd_object(void* stream, char* parent, unsigned int version, unsigned char 
 			synthetic_parent = 1;
 			object[0x214] = (object[0x214] & 0x7f);
 		}
-		vfs_ReadByte(stream, &b);
+		bio_rd_byte(stream, &b);
 		if (b != 0) {
 			d3_AddSubObject(object, rd_object(stream, object, version, resources));
 		}
 		if (((D3_OBJECT_VIEW_TL*) object)->eltern.p == 0 && synthetic_parent == 0) {
 			d3_RegisterObject(object);
 		}
-		vfs_ReadByte(stream, &sibling);
+		bio_rd_byte(stream, &sibling);
 		if (sibling != 0) {
 			d3_AddNextObject(object, rd_object(stream, parent, version, resources));
 		}
@@ -874,10 +874,10 @@ typedef struct FLOOR_OBJ {
 	int z;
 } FLOOR_OBJ;
 
-int ReadVfsFourDwords(char*, void*);
+int bio_rd_vec4(char*, void*);
 int d3_LoadOrReuseTexture(char* name, FLOOR_COLOR_BITS style, unsigned char flags, unsigned int control);
 #ifdef REBREW_GOLD
-#define vfs_ReadDwordTL vfs_ReadDword
+#define vfs_ReadDwordTL bio_rd_int
 char* d3_LoadFloorPatchFromSpec(char*);
 #define LOAD_TEXTURE_SURFACE(texture) d3_LoadTextureSurface(texture, 0)
 #define d3_LoadFloorPatch d3_LoadFloorPatchFromSpec
@@ -959,7 +959,7 @@ int d3_int_io_LoadFloor(char* stream, unsigned int version)
 			}
 #endif
 		}
-		vfs_ReadCString(stream, desc.name);
+		bio_rd_string(stream, desc.name);
 		if (desc.name[0] != 0 && version >= 0x3a6c00ad) {
 			vfs_ReadDwordTL(stream, &desc.listA);
 			bio_rd_array_quick(stream, desc.listA, (void**) &desc.listB);
@@ -970,7 +970,7 @@ int d3_int_io_LoadFloor(char* stream, unsigned int version)
 		if (version >= 0x3a6c00aa) {
 			char flag;
 
-			vfs_ReadByte(stream, &flag);
+			bio_rd_byte(stream, &flag);
 			if (flag != 0) {
 				vfs_ReadDwordTL(stream, &desc.count);
 				if (desc.count > 0) {
@@ -987,10 +987,10 @@ int d3_int_io_LoadFloor(char* stream, unsigned int version)
 						unsigned char b2;
 						last = 0;
 
-						vfs_ReadCString(stream, recName);
-						vfs_ReadByte(stream, &kind);
-						vfs_ReadByte(stream, (char*) &b1);
-						vfs_ReadByte(stream, (char*) &b2);
+						bio_rd_string(stream, recName);
+						bio_rd_byte(stream, &kind);
+						bio_rd_byte(stream, (char*) &b1);
+						bio_rd_byte(stream, (char*) &b2);
 						if (recName[0] != 0) {
 							memset(&bits, 0, sizeof(bits));
 							bits.a = 0x7f;
@@ -1000,33 +1000,33 @@ int d3_int_io_LoadFloor(char* stream, unsigned int version)
 							}
 						}
 						memset(&bits, 0, sizeof(bits));
-						vfs_ReadByte(stream, &flag);
+						bio_rd_byte(stream, &flag);
 						bits.a = flag;
-						vfs_ReadByte(stream, &flag);
+						bio_rd_byte(stream, &flag);
 						bits.b = flag;
-						vfs_ReadByte(stream, &flag);
+						bio_rd_byte(stream, &flag);
 						bits.c0 = flag;
-						vfs_ReadByte(stream, &flag);
+						bio_rd_byte(stream, &flag);
 						bits.c1 = flag;
 						desc.recs[saved].h1 = last;
 						desc.recs[saved].h0 = last;
 						desc.recs[saved].bits = bits;
 						if (version >= 0x3a6c00b6) {
-							vfs_ReadDword(stream, &desc.recs[saved].f14);
+							bio_rd_int(stream, &desc.recs[saved].f14);
 						}
 						else {
 							desc.recs[saved].f14 = 63.0f;
 						}
-						vfs_ReadDword(stream, &desc.recs[saved].f0c);
-						vfs_ReadDword(stream, &desc.recs[saved].f10);
-						ReadVfsFourDwords(stream, desc.recs[saved].block);
+						bio_rd_int(stream, &desc.recs[saved].f0c);
+						bio_rd_int(stream, &desc.recs[saved].f10);
+						bio_rd_vec4(stream, desc.recs[saved].block);
 						if (version < 0x3a6c00ac) {
 							desc.recs[saved].block[0] *= 0.33333334f;
 							desc.recs[saved].block[1] *= 0.33333334f;
 							desc.recs[saved].block[2] *= 0.33333334f;
 							desc.recs[saved].block[3] *= 0.33333334f;
 						}
-						ReadVfsFourDwords(stream, desc.recs[saved].extra);
+						bio_rd_vec4(stream, desc.recs[saved].extra);
 						if (version >= 0x3a6c00b9) {
 							int handle;
 
@@ -1041,37 +1041,37 @@ int d3_int_io_LoadFloor(char* stream, unsigned int version)
 				}
 			}
 		}
-		vfs_ReadCString(stream, desc.texture);
+		bio_rd_string(stream, desc.texture);
 		if (version >= 0x3a6c00ad && desc.texture[0] != 0) {
 			bio_rd_array_quick(stream, desc.listA, (void**) &desc.listE);
 		}
 		if (version <= 0x3a6c000f) {
 			for (i = 0; i < 5; i++) {
-				vfs_ReadCString(stream, skip);
+				bio_rd_string(stream, skip);
 			}
 		}
 		if (version >= 0x3a6c00b0) {
 			for (i = 0; i < 8; i++) {
-				vfs_ReadCString(stream, desc.strings[i]);
+				bio_rd_string(stream, desc.strings[i]);
 			}
 		}
 		else {
 			for (i = 0; i < 6; i++) {
-				vfs_ReadCString(stream, desc.strings[i]);
+				bio_rd_string(stream, desc.strings[i]);
 			}
 		}
-		vfs_ReadDword(stream, &desc.scale);
-		vfs_ReadDword(stream, &desc.height);
+		bio_rd_int(stream, &desc.scale);
+		bio_rd_int(stream, &desc.height);
 		if (version <= 0x3a6c000f) {
 			for (i = 0; i < 0x100; i++) {
-				vfs_ReadCString(stream, skip);
+				bio_rd_string(stream, skip);
 			}
 		}
 		obj = (FLOOR_PATCH_OBJ*) d3_LoadFloorPatch((char*) &desc);
 		if (version >= 0x3a6c000e) {
 			FLOOR_VECTOR4 tri;
 
-			vfs_ReadVec3(stream, &tri);
+			bio_rd_vec(stream, &tri);
 			if (obj != 0) {
 				obj->position.x = tri.x;
 				obj->position.y = tri.y;
@@ -1116,8 +1116,8 @@ struct VFS_DIR;
 extern int* d3_InteriorSupermap;
 
 #if !defined(REBREW_GOLD)
-int vfs_ReadByte(void* stream, void* dst);
-int vfs_ReadDword(void* stream, void* dst);
+int bio_rd_byte(void* stream, void* dst);
+int bio_rd_int(void* stream, void* dst);
 #endif
 char* d3_GetNextObject(char* object);
 void d3_DisposeObject(char* object);
@@ -1199,9 +1199,9 @@ char d3_LoadScene(const char* filename, void* stream, SCENE_PROGRESS progress)
 	}
 	d3_SceneRenderLock++;
 	if (version >= 0x3a6c000b) {
-		vfs_ReadCString(s, name);
-		vfs_ReadDword(s, &discarded);
-		vfs_ReadVec3(s, &vec);
+		bio_rd_string(s, name);
+		bio_rd_int(s, &discarded);
+		bio_rd_vec(s, &vec);
 #ifdef REBREW_GOLD
 		d3_SceneFogDistance = discarded;
 #endif
@@ -1209,7 +1209,7 @@ char d3_LoadScene(const char* filename, void* stream, SCENE_PROGRESS progress)
 		d3_SceneAmbientColor.y = vec.y;
 		d3_SceneAmbientColor.z = vec.z;
 		if (version >= 0x3a6c00b5) {
-			vfs_ReadVec3(s, &vec);
+			bio_rd_vec(s, &vec);
 			d3_SceneLightingVec.x = vec.x;
 			d3_SceneLightingVec.y = vec.y;
 			d3_SceneLightingVec.z = vec.z;
@@ -1223,8 +1223,8 @@ char d3_LoadScene(const char* filename, void* stream, SCENE_PROGRESS progress)
 			}
 			*(int*) ((char*) d3_ActiveScene + 0xb4) = index;
 			vfs_ReadDwordTL(s, &fog_color);
-			vfs_ReadDword(s, &fog_a);
-			vfs_ReadDword(s, &fog_b);
+			bio_rd_int(s, &fog_a);
+			bio_rd_int(s, &fog_b);
 			d3_SetFogMode(fog_a, fog_b, fog_color);
 		}
 		/* The reference writes the row count into index before the loop
@@ -1243,13 +1243,13 @@ char d3_LoadScene(const char* filename, void* stream, SCENE_PROGRESS progress)
 			index = 0;
 			if (rows > 0) {
 				do {
-					vfs_ReadVec3(s, &vec);
+					bio_rd_vec(s, &vec);
 					((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[index].a.x = vec.x;
 					((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[index].a.y = vec.y;
 					((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[index].a.z = vec.z;
 					if (version >= 0x3a6c00b3) {
 						if (version >= 0x3a6c00b5) {
-							vfs_ReadVec3(s, &vec);
+							bio_rd_vec(s, &vec);
 							((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[index].b.x = vec.x;
 							((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[index].b.y = vec.y;
 							((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[index].b.z = vec.z;
@@ -1259,10 +1259,10 @@ char d3_LoadScene(const char* filename, void* stream, SCENE_PROGRESS progress)
 						count = 0;
 						do {
 							vfs_ReadDwordTL(s, &color);
-							vfs_ReadDword(s, &discarded);
+							bio_rd_int(s, &discarded);
 							((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[index].pal[count].color = color;
 							((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[index].pal[count].f4 = discarded;
-							vfs_ReadDword(s, &discarded);
+							bio_rd_int(s, &discarded);
 							((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[index].pal[count].f8 = discarded;
 							count = count + 1;
 						} while (count < 6);
@@ -1285,7 +1285,7 @@ char d3_LoadScene(const char* filename, void* stream, SCENE_PROGRESS progress)
 				index++;
 			} while (index < count);
 		}
-		vfs_ReadByte(s, &present);
+		bio_rd_byte(s, &present);
 		if (present != 0) {
 			d3_CurrentFloor = (int) d3_int_io_LoadFloor(s, version);
 		}
@@ -1472,7 +1472,7 @@ extern const float d3_UnitAxisVectors[3];
 
 struct VFS_DIR;
 
-void vfs_WriteInt(int, int);
+void bio_wr_int(int, int);
 void err_Inform(const char*);
 
 #define FreeCamScaleStep 30.0f
@@ -1524,8 +1524,8 @@ void SaveGroup(void* name, int count, ITEM_448a00** list)
 	}
 	if (kinder == 0) {
 		cont = vfs_Tfopen(name, "wb", vfs_RootDir);
-		vfs_WriteInt((int) cont, 0x3a6c00bb);
-		vfs_WriteInt((int) cont, count);
+		bio_wr_int((int) cont, 0x3a6c00bb);
+		bio_wr_int((int) cont, count);
 		for (i = 0; i < count; i++) {
 			d3_WriteSceneNodeTree((int) cont, (struct Node*) list[i]);
 		}
@@ -1537,8 +1537,8 @@ void SaveGroup(void* name, int count, ITEM_448a00** list)
 		d3_AddSubObject((char*) kinder, (char*) list[i]);
 	}
 	cont = vfs_Tfopen(name, "wb", vfs_RootDir);
-	vfs_WriteInt((int) cont, 0x3a6c00bb);
-	vfs_WriteInt((int) cont, 1);
+	bio_wr_int((int) cont, 0x3a6c00bb);
+	bio_wr_int((int) cont, 1);
 	d3_WriteSceneNodeTree((int) cont, (struct Node*) list[0]);
 	vfs_fclose(cont);
 }

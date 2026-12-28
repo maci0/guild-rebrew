@@ -48,6 +48,7 @@ Prefix witnesses in the current source tree:
 | `tb_` | Base `Units/timebase/timebase.c` names all seven timer routines. Gold retains their order and the 32-slot callback table. |
 | `cfg_`, `ctr_` | Base `Units/config/config.c` and `Units/controls/controls.c`. Check registry modes, key translation, queue stride and mouse state against Gold. |
 | `ch_` | Base `Units/character/character.c` and Gold's character queue, movement and animation calls. Match the action allocator and dispatcher by call order and queue fields. |
+| `bio_` | Base `Units/basic_io/basic_io.c` and Gold's stream argument widths and calls. Preserve the attested lowercase suffixes and separate T&L entry points. |
 | `bc_`, `err_`, `vfs_` | Base broadcast socket roles, error channel tables and virtual stream operations. Check each client's and server's implementation before sharing a name. |
 | `shp_` | Base `Units/d2/shapes/` assembly labels corroborated by instruction runs in both Gold DirectDraw clients. [Assembly audit](handwritten-asm.md#gold-directdraw-rle-blitters) |
 | `gfx_` | Base `Units/d2/gfx.c` surface and bitmap routines. Gold cites the later `Units/d2.v1/GFX.C` path in `gfx_CreateSurface`. |

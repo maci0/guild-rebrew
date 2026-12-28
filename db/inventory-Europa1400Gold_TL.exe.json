@@ -2,7 +2,7 @@
   {
     "va": 4198400,
     "size": 52,
-    "name": "fcn.00401000",
+    "name": "bio_crc32",
     "extent_history": [
       {
         "old_size": 52,
@@ -23,7 +23,7 @@
   {
     "va": 4198464,
     "size": 67,
-    "name": "fcn.00401040",
+    "name": "bio_strip",
     "extent_history": [
       {
         "old_size": 67,
@@ -44,7 +44,7 @@
   {
     "va": 4198544,
     "size": 32,
-    "name": "fcn.00401090"
+    "name": "bio_fileexists"
   },
   {
     "va": 4198576,
@@ -63,7 +63,7 @@
   {
     "va": 4198784,
     "size": 23,
-    "name": "fcn.00401180",
+    "name": "bio_rd_byte",
     "extent_history": [
       {
         "old_size": 23,
@@ -84,7 +84,7 @@
   {
     "va": 4198816,
     "size": 34,
-    "name": "fcn.004011a0",
+    "name": "bio_rd_string",
     "extent_history": [
       {
         "old_size": 34,
@@ -105,7 +105,7 @@
   {
     "va": 4198864,
     "size": 23,
-    "name": "fcn.004011d0",
+    "name": "bio_rd_int",
     "extent_history": [
       {
         "old_size": 23,
@@ -147,7 +147,7 @@
   {
     "va": 4198928,
     "size": 23,
-    "name": "fcn.00401210",
+    "name": "bio_wr_byte",
     "extent_history": [
       {
         "old_size": 23,
@@ -168,7 +168,7 @@
   {
     "va": 4198960,
     "size": 35,
-    "name": "fcn.00401230",
+    "name": "bio_wr_string",
     "extent_history": [
       {
         "old_size": 35,
@@ -210,7 +210,7 @@
   {
     "va": 4199040,
     "size": 43,
-    "name": "fcn.00401280",
+    "name": "bio_rd_vec",
     "extent_history": [
       {
         "old_size": 43,
@@ -231,7 +231,7 @@
   {
     "va": 4199088,
     "size": 53,
-    "name": "fcn.004012b0",
+    "name": "bio_rd_vec4",
     "extent_history": [
       {
         "old_size": 53,
@@ -252,7 +252,7 @@
   {
     "va": 4199152,
     "size": 45,
-    "name": "fcn.004012f0",
+    "name": "bio_wr_vec",
     "extent_history": [
       {
         "old_size": 45,
@@ -273,7 +273,7 @@
   {
     "va": 4199200,
     "size": 55,
-    "name": "fcn.00401320",
+    "name": "bio_wr_vec4",
     "extent_history": [
       {
         "old_size": 55,
@@ -294,7 +294,7 @@
   {
     "va": 4199264,
     "size": 23,
-    "name": "fcn.00401360",
+    "name": "bio_wr_int",
     "extent_history": [
       {
         "old_size": 23,
@@ -378,7 +378,7 @@
   {
     "va": 4199472,
     "size": 49,
-    "name": "fcn.00401430",
+    "name": "bio_wr_array",
     "extent_history": [
       {
         "old_size": 49,

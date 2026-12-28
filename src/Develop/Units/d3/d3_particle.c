@@ -332,7 +332,7 @@ enum {
 	D3_EMITTER_MODE_STEPPED = 2
 };
 
-char* vfs_ReadCString(void* stream, char* text);
+char* bio_rd_string(void* stream, char* text);
 void d3_SetObjectPosition(char*, float*);
 void d3_BuildBasisMatrixFromDir(int b, int c, float* m);
 void d3_SetObjectAngle(char* p, float* v);
@@ -352,7 +352,7 @@ extern int d3_PolyListCount;
 extern EFFECT_SORT_ENTRY* d3_PolyListWritePtr;
 SCENE_RESOURCE* d3_LoadOrReuseTexture(const char* name, unsigned int style, unsigned char flags, unsigned char control);
 void d3_LoadTextureSurface(SCENE_RESOURCE* resource, int selector);
-int vfs_ReadDword(void* a, void* b);
+int bio_rd_int(void* a, void* b);
 void d3_BuildViewMatrix(char* source, char* view, int flags, float* out);
 char* d3_CreateParticleSystem(
 	unsigned int entryCount,

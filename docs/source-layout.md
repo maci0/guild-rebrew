@@ -26,7 +26,7 @@ and `src/*.h` holds cross-cutting declaration headers.
 | `DieGildeAddOn/windows/` | 17 | In-game dialogs and UI windows (inferred folder) |
 | `DieGildeAddOn/world/` | 2 | World physics and weather (inferred folder) |
 | `DieGildeAddOnServer/` | 1 | Server entry and shared declarations |
-| `Units/` | 70 | Engine units: attested (`character/`, `controls/`, `d2.v1/`, `d3/`, `d3_sound/`, `d3_tools/`, `dd_vesa/`, `Error/`, `m_alloc/`, `Msx/`, `net/`, `sfx/`, `vfs/`) and organized unit directories (`a_util/`, `bio/`, `bmp/`, `cmd/`, `config/`, `d8_vesa/`, `evt/`, `movie/`, `path/`, `script/`, `text/`, `timer/`, `trace/`, `util/`) |
+| `Units/` | 70 | Engine units: attested (`basic_io/`, `character/`, `controls/`, `d2.v1/`, `d3/`, `d3_sound/`, `d3_tools/`, `dd_vesa/`, `Error/`, `m_alloc/`, `Msx/`, `net/`, `sfx/`, `vfs/`) and organized unit directories (`a_util/`, `bmp/`, `cmd/`, `config/`, `d8_vesa/`, `evt/`, `movie/`, `path/`, `script/`, `text/`, `timer/`, `trace/`, `util/`) |
 
 Reconstructed filenames and private headers may be inferred even when the parent
 unit is attested. Native paths, diagnostics, counterparts and dependencies provide
@@ -383,6 +383,12 @@ allocation and dispatch preserve separate `ch_CreateAction` and `ch_Action`
 bindings. Base `ch_UsingGate` and `ch_DeclareFunction` already emit the
 `UsingGate` and `ch_DeclareAction` diagnostics carried into Gold.
 
+The base catalog names `Units/basic_io/basic_io.c`. Gold keeps its checksum,
+path and file lookup routines in `Units/a_util/a_util.c` and its stream readers
+and writers in `Units/basic_io/basic_io.c`. The four-byte writer is `bio_wr_int`.
+English Gold T&L also has a separate `vfs_WriteInt32` entry. The German T&L
+link folds both names to the same address.
+
 The `evt:` and `evt_t:` tags identify the unit at GOLD `0x4273d0` to
 `0x42b720`, reconstructed as `Units/evt/evt_world.c`. The original Gold
 folder remains open.
@@ -462,7 +468,7 @@ its translation unit ([prefixes](naming_conventions.md#module-prefix-system)).
 | `srv_` | `DieGildeAddOnServer/` | server prefix (see [naming prefixes](naming_conventions.md#module-prefix-system)); server-named files are not moved by prefix below |
 | `nt_` | `Units/net/` | attested network unit |
 | `vfs_` | `Units/vfs/` | attested VFS unit |
-| `bio_` | `Units/bio/` | inferred from binary stream reads and the paired `bio_wr_buffer` |
+| `bio_` | `Units/basic_io/`, `Units/a_util/` | base catalog names corroborated by Gold stream widths and calls |
 | `tr_` | `Units/trace/` | inferred from the 0x84-byte trace stack shared with `ErrorContext.c` |
 | `txt_` | `Units/text/` | inferred: text-bank loading, parsing, lookup, and release |
 | `tb_` | `Units/timebase/timebase.c` | base symbols corroborated by Gold timer code and callback slots |

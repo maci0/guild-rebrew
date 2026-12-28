@@ -39,14 +39,14 @@ SCENE_EVENT_ENTRY d3_SceneEvents[8] = {
 /* ADDRESS: GOLDDE 0x005fb920 */
 int d3e_EventHandlerResolver = (int) d3_GetEventNoneHandler;
 
-void vfs_WriteInt(int, int);
-void vfs_WriteCString(int, char*);
+void bio_wr_int(int, int);
+void bio_wr_string(int, char*);
 #ifdef REBREW_GOLD
-#define vfs_ReadDwordTL vfs_ReadDword
+#define vfs_ReadDwordTL bio_rd_int
 #else
 int vfs_ReadDwordTL(void* stream, void* dst);
 #endif
-/* forward decl removed: vfs_ReadCString from vfs.h */
+/* forward decl removed: bio_rd_string from vfs.h */
 
 /* LINK folds this with the other functions that only return 1, except in GOLDTL. */
 /* ADDRESS: GOLDTL 0x0043b4e0 */
@@ -194,16 +194,16 @@ void d3_WriteEventTable(int w, Event* ev)
 				n++;
 			}
 		}
-		vfs_WriteInt(w, n);
+		bio_wr_int(w, n);
 		for (i = 0; i < 7; i++) {
 			if (ev[i].id != 0) {
-				vfs_WriteCString(w, d3_FindEventName(i));
-				vfs_WriteCString(w, ev[i].name);
+				bio_wr_string(w, d3_FindEventName(i));
+				bio_wr_string(w, ev[i].name);
 			}
 		}
 	}
 	else {
-		vfs_WriteInt(w, 0);
+		bio_wr_int(w, 0);
 	}
 }
 
@@ -221,9 +221,9 @@ void d3_ReadObjectEvents(void* r, char* o)
 
 	vfs_ReadDwordTL(r, &n);
 	for (i = 0; i < n; i++) {
-		vfs_ReadCString(r, name);
+		bio_rd_string(r, name);
 		id = d3_FindSceneEventId(name);
-		vfs_ReadCString(r, val);
+		bio_rd_string(r, val);
 		if (o != 0) {
 			d3_SetObjectEvent(o, id, (*(D3_EVENT_HANDLER_FN*) &d3e_EventHandlerResolver)(o, id, val), val);
 		}
@@ -244,9 +244,9 @@ void d3e_ReadSceneEvents(void* r)
 
 	vfs_ReadDwordTL(r, &n);
 	for (i = 0; i < n; i++) {
-		vfs_ReadCString(r, name);
+		bio_rd_string(r, name);
 		id = d3_FindSceneEventId(name);
-		vfs_ReadCString(r, val);
+		bio_rd_string(r, val);
 		d3e_RegisterSceneEvent(
 			((char*) d3_ActiveScene),
 			id,

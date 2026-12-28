@@ -22,7 +22,7 @@ void txt_ReleaseTextBank(int bankName);
 char d3_WriteSceneObjectCallback(void* node, void* stream);
 int ls_SaveRelationMatrices(int x);
 unsigned int txt_loadTextFile(char* name);
-int vfs_WriteArray(int stream, int size, int count, int buffer);
+int bio_wr_array(int stream, int size, int count, int buffer);
 int gm_SaveSceneSnapshot(int a);
 int ls_SaveCutscenes(int f);
 int ls_SaveWeatherAndSlots(int stream);
@@ -38,7 +38,7 @@ void vfs_Done(char verbose);
 
 #ifndef REBREW_SERVER
 void d3snd_LockSample(int stream, unsigned int value);
-char* StripPathAndExt(char* path);
+char* bio_strip(char* path);
 int ahm_LoadAlchemyData(void);
 char d3_CheckVfsHeaderFlag(char* name);
 long vfs_ftell(char* a);
@@ -66,17 +66,17 @@ int txt_ReloadTextFile(const char* name);
 void txt_ResetHistoryTextBanks(void);
 char* txt_SkipLeadingSpaces(char* s);
 void txt_TrimTrailingSpaces(char* s);
-unsigned int vfs_CalcCrc32(unsigned char* buf, unsigned int n);
+unsigned int bio_crc32(unsigned char* buf, unsigned int n);
 extern char vfs_CaseSensitive;
-int vfs_FileExists(char* path);
+int bio_fileexists(char* path);
 char vfs_LoadBmpBuffer(const char* name, char* buf, char* palbuf, int flags);
 char vfs_ReadBmpInfo(const char* name, int* width, int* height, int* bpp);
-int vfs_ReadByte(void* a, void* b);
-void vfs_ReadCString(void* a0, char* text);
+int bio_rd_byte(void* a, void* b);
+void bio_rd_string(void* a0, char* text);
 char* vfs_ReadConfigLine(void* stream);
-int vfs_ReadDword(void* a, void* b);
+int bio_rd_int(void* a, void* b);
 int GetTag(void* h);
-void vfs_ReadVec3(void* stream, void* dst);
+void bio_rd_vec(void* stream, void* dst);
 extern void* vfs_StreamPool;
 #endif
 

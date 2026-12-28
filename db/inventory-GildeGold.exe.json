@@ -2,17 +2,17 @@
   {
     "va": 4198400,
     "size": 52,
-    "name": "fcn.00401000"
+    "name": "bio_crc32"
   },
   {
     "va": 4198464,
     "size": 67,
-    "name": "fcn.00401040"
+    "name": "bio_strip"
   },
   {
     "va": 4198544,
     "size": 32,
-    "name": "fcn.00401090"
+    "name": "bio_fileexists"
   },
   {
     "va": 4198576,
@@ -22,57 +22,57 @@
   {
     "va": 4198784,
     "size": 23,
-    "name": "fcn.00401180"
+    "name": "bio_rd_byte"
   },
   {
     "va": 4198816,
     "size": 34,
-    "name": "fcn.004011a0"
+    "name": "bio_rd_string"
   },
   {
     "va": 4198864,
     "size": 23,
-    "name": "fcn.004011d0"
+    "name": "bio_rd_int"
   },
   {
     "va": 4198896,
     "size": 23,
-    "name": "fcn.004011f0"
+    "name": "bio_wr_byte"
   },
   {
     "va": 4198928,
     "size": 35,
-    "name": "fcn.00401210"
+    "name": "bio_wr_string"
   },
   {
     "va": 4198976,
     "size": 23,
-    "name": "fcn.00401240"
+    "name": "bio_wr_int"
   },
   {
     "va": 4199008,
     "size": 43,
-    "name": "fcn.00401260"
+    "name": "bio_rd_vec"
   },
   {
     "va": 4199056,
     "size": 53,
-    "name": "fcn.00401290"
+    "name": "bio_rd_vec4"
   },
   {
     "va": 4199120,
     "size": 45,
-    "name": "fcn.004012d0"
+    "name": "bio_wr_vec"
   },
   {
     "va": 4199168,
     "size": 55,
-    "name": "fcn.00401300"
+    "name": "bio_wr_vec4"
   },
   {
     "va": 4199232,
     "size": 49,
-    "name": "fcn.00401340"
+    "name": "bio_wr_array"
   },
   {
     "va": 4199296,
