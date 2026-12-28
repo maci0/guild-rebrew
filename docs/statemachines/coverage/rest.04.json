@@ -774,7 +774,7 @@
     "reason": "Allocation handler for action 87: copies the start time from +0x44 to +0x52 and frees the record on a 50 percent roll."
   },
   {
-    "functions": ["he_AllocUnkendunk"],
+    "functions": ["he_AllocPotionUnkendunk"],
     "verdict": "part-of",
     "machine": "he-run-unkendunk",
     "reason": "Create handler: stamps the start time and sets the end time at +0xb0 from special object 0x178's duration, or frees the action when that duration is 0."
@@ -1180,7 +1180,7 @@
     "reason": "Create handler of kind 0x70: due time now at hour 10, clears +0x58, +0x5c and the cursor fields +0xac to +0xb4."
   },
   {
-    "functions": ["he_InitSimulateWirtshaus"],
+    "functions": ["he_AllocSimWirtshaus"],
     "verdict": "machine",
     "machine": "action-sim-wirtshaus",
     "reason": "Create handler that sets the due time to now at hour 0x16 minute 0x1e and clears the cursor +0xac and +0xb0."
@@ -1204,7 +1204,7 @@
     "reason": "Create handler of kind 165: stamps the due time and +0xac with now and clears action_state before d2_ShowTitleAward runs."
   },
   {
-    "functions": ["he_InitTrainieren"],
+    "functions": ["he_AllocSpielerTrainieren"],
     "verdict": "part-of",
     "machine": "he-run-trainieren-skill",
     "reason": "Create handler of kind 0x16 that assigns the trainee a building slot, sets due time 30 hours and end time 6 days on, or frees the record when trainee or building is missing."

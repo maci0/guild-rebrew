@@ -47,7 +47,7 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| Record allocated |  | initial | The course of study has been booked but not set up yet. he_AllocHandlungsEinheit has filled the record and calls he_AllocApTraitAction. |  |
+| Record allocated |  | initial | The course of study has been booked but not set up yet. he_AllocHandlungsEinheit has filled the record and calls he_AllocUni. |  |
 | 0 Daily skill gain | `0` | normal | The daily phase: once per day the student's two skills go up and the fee is booked for the payer. Lasts five days. | [Studium (university study): day counter (+0xba)](action-ap-trait-rounds.md) |
 | 1 Closing message | `1` | normal | The five days are over. The payer gets the closing message next. |  |
 | -1 Cancelled | `-1` | normal | The action was cancelled or has finished and asked for its own removal. The next dispatch cleans up. |  |
@@ -58,20 +58,20 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Record allocated | create | `duplicate` | -1 Cancelled | A second record for the same house cancels itself: due time = now, cm_SendSetHE(-1). |  | `he_StartHandlungSearch` `cm_SendSetHE` | `he_AllocApTraitAction:11` |
-| 1 | Record allocated | create |  | 0 Daily skill gain | First record of this kind for the house: the five day run starts with a cleared counter. | `rounds = 0` |  | `he_AllocApTraitAction:15` |
+| 0 | Record allocated | create | `duplicate` | -1 Cancelled | A second record for the same house cancels itself: due time = now, cm_SendSetHE(-1). |  | `he_StartHandlungSearch` `cm_SendSetHE` | `he_AllocUni:11` |
+| 1 | Record allocated | create |  | 0 Daily skill gain | First record of this kind for the house: the five day run starts with a cleared counter. | `rounds = 0` |  | `he_AllocUni:15` |
 | 2 | any state | cancel |  | -2 Owner invalid | The owner entity of the action no longer exists, was replaced or is dead. The framework marks the record so the handler removes it on this dispatch. |  |  | `he_CancelInvalidBuildingAction:41` |
-| 3 | -1 Cancelled | tick |  | Record freed | The cancelled action is removed and its record slot released. |  | `he_FreeHandlungsEinheit` | `he_RunApTraitAction:9` |
-| 4 | -2 Owner invalid | tick |  | Record freed | The cancelled action is removed and its record slot released. |  | `he_FreeHandlungsEinheit` | `he_RunApTraitAction:9` |
-| 5 | 0 Daily skill gain | tick | `replica` | 0 Daily skill gain | This peer only holds a copy of the course of study (kind 0x5f is HE_UNI, university, in he_ActionNames). The driving peer raises the skills, so the handler returns. |  |  | `he_RunApTraitAction:13` |
-| 6 | 0 Daily skill gain | tick | `!cmd_done` | 0 Daily skill gain | Pending command not finished: return. |  |  | `he_RunApTraitAction:17` |
-| 7 | 0 Daily skill gain | tick | `!payer_found` | -1 Cancelled | The person who pays is gone, so the study ends. Due time = now, cm_SendSetHE(-1). |  | `cm_SendSetHE` | `he_RunApTraitAction:28` |
-| 8 | 0 Daily skill gain | tick | `rounds >= 4` | 1 Closing message | The fifth and last day of study: the skills go up once more and the closing message is next. action_state = (++counter >= 5) = 1. Due hour field +0x56 += 0x18. | `rounds++` | `gm_IncreaseEntitySkill` `he_RegisterApEvent` | `he_RunApTraitAction:34` |
-| 9 | 0 Daily skill gain | tick |  | 0 Daily skill gain | One more day of study. The student gets better in two skills and the person at +0xac pays the fee. Raises both skills, formats text 0x1a9e and registers an event with -(+0xb4) as the money change. Due hour field +0x56 += 0x18 (24 hours). | `rounds++` | `gm_IncreaseEntitySkill` `he_RegisterApEvent` | `he_RunApTraitAction:34` |
-| 10 | 1 Closing message | tick | `replica` | 1 Closing message | This peer only mirrors the action. The driving peer does the work, so nothing happens here. |  |  | `he_RunApTraitAction:13` |
-| 11 | 1 Closing message | tick | `!cmd_done` | 1 Closing message | The last network command sent by this action is not confirmed yet, so the handler waits for it. |  |  | `he_RunApTraitAction:17` |
-| 12 | 1 Closing message | tick | `!payer_found` | -1 Cancelled | The person who should receive the closing message is gone, so the action ends without it. |  | `cm_SendSetHE` | `he_RunApTraitAction:45` |
-| 13 | 1 Closing message | tick |  | -1 Cancelled | The study is finished and the payer is told. Posts text 0x1a9f, increments f_64 of the payer's table entry, then cm_SendSetHE(-1). | `closing_message = 1` | `he_PostEntityMessage` `gm_GetEntityTableEntry` `cm_SendSetHE` | `he_RunApTraitAction:55` |
+| 3 | -1 Cancelled | tick |  | Record freed | The cancelled action is removed and its record slot released. |  | `he_FreeHandlungsEinheit` | `he_RunUni:9` |
+| 4 | -2 Owner invalid | tick |  | Record freed | The cancelled action is removed and its record slot released. |  | `he_FreeHandlungsEinheit` | `he_RunUni:9` |
+| 5 | 0 Daily skill gain | tick | `replica` | 0 Daily skill gain | This peer only holds a copy of the course of study (kind 0x5f is HE_UNI, university, in he_ActionNames). The driving peer raises the skills, so the handler returns. |  |  | `he_RunUni:13` |
+| 6 | 0 Daily skill gain | tick | `!cmd_done` | 0 Daily skill gain | Pending command not finished: return. |  |  | `he_RunUni:17` |
+| 7 | 0 Daily skill gain | tick | `!payer_found` | -1 Cancelled | The person who pays is gone, so the study ends. Due time = now, cm_SendSetHE(-1). |  | `cm_SendSetHE` | `he_RunUni:28` |
+| 8 | 0 Daily skill gain | tick | `rounds >= 4` | 1 Closing message | The fifth and last day of study: the skills go up once more and the closing message is next. action_state = (++counter >= 5) = 1. Due hour field +0x56 += 0x18. | `rounds++` | `gm_IncreaseEntitySkill` `he_RegisterApEvent` | `he_RunUni:34` |
+| 9 | 0 Daily skill gain | tick |  | 0 Daily skill gain | One more day of study. The student gets better in two skills and the person at +0xac pays the fee. Raises both skills, formats text 0x1a9e and registers an event with -(+0xb4) as the money change. Due hour field +0x56 += 0x18 (24 hours). | `rounds++` | `gm_IncreaseEntitySkill` `he_RegisterApEvent` | `he_RunUni:34` |
+| 10 | 1 Closing message | tick | `replica` | 1 Closing message | This peer only mirrors the action. The driving peer does the work, so nothing happens here. |  |  | `he_RunUni:13` |
+| 11 | 1 Closing message | tick | `!cmd_done` | 1 Closing message | The last network command sent by this action is not confirmed yet, so the handler waits for it. |  |  | `he_RunUni:17` |
+| 12 | 1 Closing message | tick | `!payer_found` | -1 Cancelled | The person who should receive the closing message is gone, so the action ends without it. |  | `cm_SendSetHE` | `he_RunUni:45` |
+| 13 | 1 Closing message | tick |  | -1 Cancelled | The study is finished and the payer is told. Posts text 0x1a9f, increments f_64 of the payer's table entry, then cm_SendSetHE(-1). | `closing_message = 1` | `he_PostEntityMessage` `gm_GetEntityTableEntry` `cm_SendSetHE` | `he_RunUni:55` |
 
 ## Events
 
@@ -96,16 +96,16 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunApTraitAction` | C source | EXACT | GOLDTL `0x00551a20` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
-| `he_AllocApTraitAction` | C source | EXACT | GOLDTL `0x005519a0` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_RunUni` | C source | EXACT | GOLDTL `0x00551a20` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_AllocUni` | C source | EXACT | GOLDTL `0x005519a0` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 | `he_CancelInvalidBuildingAction` | C source | EXACT | GOLDTL `0x00546be0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
 
 ## Sub-machines
 
-- [Studium (university study): day counter (+0xba)](action-ap-trait-rounds.md): Counts the days of study of action kind 0x5f (HE_UNI, university) in the byte at +0xba. he_AllocApTraitAction clears it, each state 0 dispatch increments it, and the fifth increment moves the action to state 1.
+- [Studium (university study): day counter (+0xba)](action-ap-trait-rounds.md): Counts the days of study of action kind 0x5f (HE_UNI, university) in the byte at +0xba. he_AllocUni clears it, each state 0 dispatch increments it, and the fifth increment moves the action to state 1.
 
 ## Notes
 
-- States 0 and 1 are written directly into the record (he_RunApTraitAction:34); only the cancel value -1 goes through cm_SendSetHE.
+- States 0 and 1 are written directly into the record (he_RunUni:34); only the cancel value -1 goes through cm_SendSetHE.
 - The return value of cm_SendSetHE(-1) is not stored in the run handler, so the next dispatch is not gated on that command.
 - The study dialogs d2_RunStudiumDialog and d2_RunStudiumOfferDialog create the record: the student is the owner, +0xac the local player, +0xb4 the fee and +0xb8 and +0xb9 the two chosen skills.

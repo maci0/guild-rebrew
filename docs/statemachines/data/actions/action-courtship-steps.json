@@ -15,7 +15,7 @@
       "basis": "native"
     },
     {
-      "function": "he_StartCourtship",
+      "function": "he_AllocWerbung",
       "module": "GOLDTL",
       "va": "0x0054c800",
       "basis": "source"
@@ -65,7 +65,7 @@
   "events": [
     {
       "id": "reset",
-      "label": "he_StartCourtship()",
+      "label": "he_AllocWerbung()",
       "doc": "Create handler: +0xb8 = 0, +0xb9 = gm_CalcWerbungSteps."
     },
     {
@@ -97,8 +97,8 @@
         "steps_done = 0",
         "steps_required = calc_steps"
       ],
-      "src": "he_StartCourtship:46",
-      "doc": "A new courtship starts with zero completed steps and the number of steps the target demands. Only the success path of he_StartCourtship writes the counters; the early returns (missing record, same gender, an existing courtship of the target) leave them unset."
+      "src": "he_AllocWerbung:46",
+      "doc": "A new courtship starts with zero completed steps and the number of steps the target demands. Only the success path of he_AllocWerbung writes the counters; the early returns (missing record, same gender, an existing courtship of the target) leave them unset."
     },
     {
       "from": "courting",

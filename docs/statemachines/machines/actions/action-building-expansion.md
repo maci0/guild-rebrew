@@ -60,16 +60,16 @@ stateDiagram-v2
 | 0 | Record allocated | create |  | 0 Setup | Due time = start time (+0x44) + 2 hours. |  | `gm_AddTime` | `he_StartBuildingExpansion:4` |
 | 1 | any state | cancel |  | -2 Owner invalid | The owner entity of the action no longer exists or was replaced. The framework marks the record so the handler removes it on this dispatch. Kind 0x12 is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction:41` |
 | 2 | any state | abort |  | -1 Cancelled | Another part of the game cancels this action. The handler sees the cancel value on its next dispatch. |  |  | `cm_ExSetHE:19` |
-| 3 | -1 Cancelled | tick |  | Record freed | The cancelled action is removed and its record slot released. |  | `he_FreeHandlungsEinheit` | `he_RunBuildingExpansion:107` |
-| 4 | -2 Owner invalid | tick |  | Record freed | The cancelled action is removed and its record slot released. |  | `he_FreeHandlungsEinheit` | `he_RunBuildingExpansion:107` |
-| 5 | 0 Setup | tick |  | 1 Growing | The first dispatch, two hours after the order, starts the work phase. |  |  | `he_RunBuildingExpansion:17` |
-| 6 | 1 Growing | tick | `!due` | 1 Growing | The next building step is not due yet. |  |  | `he_RunBuildingExpansion:21` |
-| 7 | 1 Growing | tick | `!object_found` | Record freed | The object that was being extended no longer exists, so the work is dropped. |  | `he_FreeHandlungsEinheit` | `he_RunBuildingExpansion:25` |
-| 8 | 1 Growing | tick | `!building_found` | Record freed | The building no longer exists, so the work is dropped. |  | `he_FreeHandlungsEinheit` | `he_RunBuildingExpansion:30` |
-| 9 | 1 Growing | tick | `steps_a > 0 && (steps_a > 1 \|\| steps_b != 0)` | 1 Growing | The builders finish one more storage slot (kind 0x12 is HE_LAGERSLOTS_BAUEN, build storage slots, in he_ActionNames). Adds 1 to object+0x1c when it is below the prototype limit (dimension_240, or dimension_242 for object type 0x116). Due time = now + 15 minutes. | `steps_a--` | `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldValue` `cm_RequestChangeAttribute` `gm_AddTime` | `he_RunBuildingExpansion:60` |
-| 10 | 1 Growing | tick | `steps_a == 1` | Record freed | Last step of the first counter with nothing left in the second: the last unit is added to object+0x1c (when below the limit), then the owner gets text 0x1bba as in the final transition below and the record is freed. | `steps_a--`<br>`reported = 1` | `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldValue` `cm_RequestChangeAttribute` `gm_FindBuildingOwner` `gm_FindBuildingPrimarySlot` `he_MessageBoxQuickjump` `he_FreeHandlungsEinheit` | `he_RunBuildingExpansion:102` |
-| 11 | 1 Growing | tick | `steps_b > 1` | 1 Growing | The slots of the first kind are finished and the builders enlarge the storage in its second size. What separates the two sizes in the game is unknown. Adds 1 to object+0x1d when it is below dimension_241 (or dimension_242 for object type 0x116). | `steps_b--` | `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldValue` `cm_RequestChangeAttribute` `gm_AddTime` | `he_RunBuildingExpansion:60` |
-| 12 | 1 Growing | tick |  | Record freed | Both counters are 0: text 0x1bba to the owner, message type 0x5f6, or 0x60b when the building owner has bit 0 of +0x1b4 set (master runs the business, see character-script-flag). Then he_FreeHandlungsEinheit. | `steps_b = max(steps_b - 1, 0)`<br>`reported = 1` | `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldValue` `cm_RequestChangeAttribute` `gm_FindBuildingOwner` `gm_FindBuildingPrimarySlot` `he_MessageBoxQuickjump` `he_FreeHandlungsEinheit` | `he_RunBuildingExpansion:102` |
+| 3 | -1 Cancelled | tick |  | Record freed | The cancelled action is removed and its record slot released. |  | `he_FreeHandlungsEinheit` | `he_RunLagerslotsBauen:107` |
+| 4 | -2 Owner invalid | tick |  | Record freed | The cancelled action is removed and its record slot released. |  | `he_FreeHandlungsEinheit` | `he_RunLagerslotsBauen:107` |
+| 5 | 0 Setup | tick |  | 1 Growing | The first dispatch, two hours after the order, starts the work phase. |  |  | `he_RunLagerslotsBauen:17` |
+| 6 | 1 Growing | tick | `!due` | 1 Growing | The next building step is not due yet. |  |  | `he_RunLagerslotsBauen:21` |
+| 7 | 1 Growing | tick | `!object_found` | Record freed | The object that was being extended no longer exists, so the work is dropped. |  | `he_FreeHandlungsEinheit` | `he_RunLagerslotsBauen:25` |
+| 8 | 1 Growing | tick | `!building_found` | Record freed | The building no longer exists, so the work is dropped. |  | `he_FreeHandlungsEinheit` | `he_RunLagerslotsBauen:30` |
+| 9 | 1 Growing | tick | `steps_a > 0 && (steps_a > 1 \|\| steps_b != 0)` | 1 Growing | The builders finish one more storage slot (kind 0x12 is HE_LAGERSLOTS_BAUEN, build storage slots, in he_ActionNames). Adds 1 to object+0x1c when it is below the prototype limit (dimension_240, or dimension_242 for object type 0x116). Due time = now + 15 minutes. | `steps_a--` | `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldValue` `cm_RequestChangeAttribute` `gm_AddTime` | `he_RunLagerslotsBauen:60` |
+| 10 | 1 Growing | tick | `steps_a == 1` | Record freed | Last step of the first counter with nothing left in the second: the last unit is added to object+0x1c (when below the limit), then the owner gets text 0x1bba as in the final transition below and the record is freed. | `steps_a--`<br>`reported = 1` | `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldValue` `cm_RequestChangeAttribute` `gm_FindBuildingOwner` `gm_FindBuildingPrimarySlot` `he_MessageBoxQuickjump` `he_FreeHandlungsEinheit` | `he_RunLagerslotsBauen:102` |
+| 11 | 1 Growing | tick | `steps_b > 1` | 1 Growing | The slots of the first kind are finished and the builders enlarge the storage in its second size. What separates the two sizes in the game is unknown. Adds 1 to object+0x1d when it is below dimension_241 (or dimension_242 for object type 0x116). | `steps_b--` | `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldValue` `cm_RequestChangeAttribute` `gm_AddTime` | `he_RunLagerslotsBauen:60` |
+| 12 | 1 Growing | tick |  | Record freed | Both counters are 0: text 0x1bba to the owner, message type 0x5f6, or 0x60b when the building owner has bit 0 of +0x1b4 set (master runs the business, see character-script-flag). Then he_FreeHandlungsEinheit. | `steps_b = max(steps_b - 1, 0)`<br>`reported = 1` | `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldValue` `cm_RequestChangeAttribute` `gm_FindBuildingOwner` `gm_FindBuildingPrimarySlot` `he_MessageBoxQuickjump` `he_FreeHandlungsEinheit` | `he_RunLagerslotsBauen:102` |
 
 ## Events
 
@@ -95,7 +95,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunBuildingExpansion` | C source | EXACT | GOLDTL `0x0055fd10` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_RunLagerslotsBauen` | C source | EXACT | GOLDTL `0x0055fd10` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 | `he_StartBuildingExpansion` | C source | EXACT | GOLDTL `0x0055fcd0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 | `he_CancelInvalidBuildingAction` | C source | EXACT | GOLDTL `0x00546be0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
 | `cm_ExSetHE` | C source | EXACT | GOLDTL `0x004c9340` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
@@ -103,5 +103,5 @@ stateDiagram-v2
 ## Notes
 
 - The initial counter values come from the request payload; the simulator defaults (2 and 1) are examples.
-- The handler compares the due time itself in state 1 (he_RunBuildingExpansion:20) in addition to the framework check.
+- The handler compares the due time itself in state 1 (he_RunLagerslotsBauen:20) in addition to the framework check.
 - No cm_SendSetHE and no replica check: every peer steps the record on its own.

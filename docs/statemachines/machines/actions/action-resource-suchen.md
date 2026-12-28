@@ -51,7 +51,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Created | start |  | 0 Start | The workers are sent to search and return in 7 and a half to 8 hours. The request time (+0x44) is copied to +0x52 and +0x60, then 7 hours and 30 + gm_RandomMod(0x1e) minutes are added to +0x52. |  | `gm_RandomMod` `gm_AddTime` | `he_StartResourceSuchen:5` |
+| 0 | Created | start |  | 0 Start | The workers are sent to search and return in 7 and a half to 8 hours. The request time (+0x44) is copied to +0x52 and +0x60, then 7 hours and 30 + gm_RandomMod(0x1e) minutes are added to +0x52. |  | `gm_RandomMod` `gm_AddTime` | `he_AllocNeueVorkommenSuchen:5` |
 | 1 | 0 Start | tick |  | 1 Searching | The first scheduler call does no work; the search only starts counting from the second call. |  |  | `he_RunResourceSuchen:17` |
 | 2 | 1 Searching | tick | `!has_workers` | Freed | Both worker counts are 0: frees the record at once without releasing slots. |  | `he_FreeHandlungsEinheit` | `he_RunResourceSuchen:105` |
 | 3 | 1 Searching | tick | `has_workers && !due` | 1 Searching | The workers are still searching. The due time is not reached. |  | `gm_CompareGameTime` | `he_RunResourceSuchen:21` |
@@ -66,7 +66,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `start` | he_StartResourceSuchen(action) | Start handler registered for action kind 9. |
+| `start` | he_AllocNeueVorkommenSuchen(action) | Start handler registered for action kind 9. |
 | `tick` | he_RunResourceSuchen(action) | One call from the action scheduler. |
 | `cancel` | action_state = -2 | Code outside this function writes -2 (or -1) into action_state. |
 
@@ -86,7 +86,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `he_RunResourceSuchen` | C source | EXACT | GOLDTL `0x00572a50` | [`he_core.c`](../../../../src/Develop/DieGildeAddOn/messages/he_core.c) |
-| `he_StartResourceSuchen` | C source | EXACT | GOLDTL `0x005729e0` | [`he_core.c`](../../../../src/Develop/DieGildeAddOn/messages/he_core.c) |
+| `he_AllocNeueVorkommenSuchen` | C source | EXACT | GOLDTL `0x005729e0` | [`he_core.c`](../../../../src/Develop/DieGildeAddOn/messages/he_core.c) |
 
 ## Notes
 
@@ -94,4 +94,4 @@ stateDiagram-v2
 - The storage object id at +0xb0 is resolved without a null check (he_RunResourceSuchen:29).
 - The code that writes -2 into action_state is outside this function; the cancel event stands for it.
 - The slot release loop walks gm_GameTime+0xa0 to gm_GameTime+0x654a0 in 0x21c byte steps, which is the entity slot table.
-- he_StartResourceSuchen: GOLD 0x0056a600, GOLDDE 0x0056a360, GOLDTL 0x005729e0 and GOLDDETL 0x00558970. he_RunResourceSuchen: GOLD 0x0056a670, GOLDDE 0x0056a3d0, GOLDTL 0x00572a50 and GOLDDETL 0x005589e0.
+- he_AllocNeueVorkommenSuchen: GOLD 0x0056a600, GOLDDE 0x0056a360, GOLDTL 0x005729e0 and GOLDDETL 0x00558970. he_RunResourceSuchen: GOLD 0x0056a670, GOLDDE 0x0056a3d0, GOLDTL 0x00572a50 and GOLDDETL 0x005589e0.

@@ -9,7 +9,7 @@
   "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
   "sources": [
     {
-      "function": "he_RunAction0x6f",
+      "function": "he_RunGeliebte",
       "module": "GOLDTL",
       "va": "0x00556b40",
       "basis": "source"
@@ -239,7 +239,7 @@
       "calls": [
         "he_FreeHandlungsEinheit"
       ],
-      "src": "he_RunAction0x6f:11",
+      "src": "he_RunGeliebte:11",
       "doc": "The action is over. Its record is released and the slot can be reused."
     },
     {
@@ -250,7 +250,7 @@
       "calls": [
         "he_FreeHandlungsEinheit"
       ],
-      "src": "he_RunAction0x6f:16",
+      "src": "he_RunGeliebte:16",
       "doc": "The action is over. Its record is released and the slot can be reused."
     },
     {
@@ -266,14 +266,14 @@
         "he_FreeHandlungsEinheit"
       ],
       "doc": "Owner invalid: clear the lover bit and, if the owner record still exists, apply the favor penalty.",
-      "src": "he_RunAction0x6f:30"
+      "src": "he_RunGeliebte:30"
     },
     {
       "from": "s0",
       "to": "s0",
       "event": "tick",
       "guard": "replica",
-      "src": "he_RunAction0x6f:34",
+      "src": "he_RunGeliebte:34",
       "doc": "This peer only mirrors the action. It waits for the driving peer to announce the next state."
     },
     {
@@ -281,7 +281,7 @@
       "to": "s1",
       "event": "tick",
       "guard": "replica",
-      "src": "he_RunAction0x6f:34",
+      "src": "he_RunGeliebte:34",
       "doc": "This peer only mirrors the action. It waits for the driving peer to announce the next state."
     },
     {
@@ -289,7 +289,7 @@
       "to": "s2",
       "event": "tick",
       "guard": "replica",
-      "src": "he_RunAction0x6f:34",
+      "src": "he_RunGeliebte:34",
       "doc": "This peer only mirrors the action. It waits for the driving peer to announce the next state."
     },
     {
@@ -297,7 +297,7 @@
       "to": "s3",
       "event": "tick",
       "guard": "replica",
-      "src": "he_RunAction0x6f:34",
+      "src": "he_RunGeliebte:34",
       "doc": "This peer only mirrors the action. It waits for the driving peer to announce the next state."
     },
     {
@@ -309,7 +309,7 @@
         "gm_AddTime",
         "cm_SendSetHE"
       ],
-      "src": "he_RunAction0x6f:38",
+      "src": "he_RunGeliebte:38",
       "doc": "The lover no longer exists (died or left the game). The relationship ends."
     },
     {
@@ -321,7 +321,7 @@
         "gm_AddTime",
         "cm_SendSetHE"
       ],
-      "src": "he_RunAction0x6f:38",
+      "src": "he_RunGeliebte:38",
       "doc": "The lover no longer exists (died or left the game). The relationship ends."
     },
     {
@@ -333,7 +333,7 @@
         "gm_AddTime",
         "cm_SendSetHE"
       ],
-      "src": "he_RunAction0x6f:38",
+      "src": "he_RunGeliebte:38",
       "doc": "The lover no longer exists (died or left the game). The relationship ends."
     },
     {
@@ -345,7 +345,7 @@
         "gm_AddTime",
         "cm_SendSetHE"
       ],
-      "src": "he_RunAction0x6f:38",
+      "src": "he_RunGeliebte:38",
       "doc": "The lover no longer exists (died or left the game). The relationship ends."
     },
     {
@@ -353,7 +353,7 @@
       "to": "s2",
       "event": "tick",
       "guard": "start_cmd == 0",
-      "src": "he_RunAction0x6f:44",
+      "src": "he_RunGeliebte:44",
       "doc": "The network command that announced the new relationship has not completed yet."
     },
     {
@@ -365,7 +365,7 @@
         "gm_AddTime",
         "cm_SendSetHE"
       ],
-      "src": "he_RunAction0x6f:48",
+      "src": "he_RunGeliebte:48",
       "doc": "All peers know about the relationship. From now on it costs action points every day."
     },
     {
@@ -377,7 +377,7 @@
         "cm_SendSetHE"
       ],
       "doc": "The other peers could not be told about the affair, so it ends before it starts. The cm_SendSetHE(2) command failed (status 2); cm_SendSetHE(-1) follows, due in 2 minutes.",
-      "src": "he_RunAction0x6f:53"
+      "src": "he_RunGeliebte:53"
     },
     {
       "from": "s0",
@@ -390,7 +390,7 @@
         "cm_SendSetHE"
       ],
       "doc": "Owner gone or dead: clear the lover bit and end.",
-      "src": "he_RunAction0x6f:89"
+      "src": "he_RunGeliebte:89"
     },
     {
       "from": "s1",
@@ -402,7 +402,7 @@
         "gm_AddTime",
         "cm_SendSetHE"
       ],
-      "src": "he_RunAction0x6f:89",
+      "src": "he_RunGeliebte:89",
       "doc": "The owner of the relationship died or is gone. The lover is released from the relationship."
     },
     {
@@ -415,7 +415,7 @@
         "gm_AddTime",
         "cm_SendSetHE"
       ],
-      "src": "he_RunAction0x6f:89",
+      "src": "he_RunGeliebte:89",
       "doc": "The owner of the relationship died or is gone. The lover is released from the relationship."
     },
     {
@@ -432,7 +432,7 @@
         "cm_SendSetHE"
       ],
       "doc": "Dismissed: clear the lover bit, apply the favor penalty, end 2 minutes later.",
-      "src": "he_RunAction0x6f:67"
+      "src": "he_RunGeliebte:67"
     },
     {
       "from": "s3",
@@ -442,7 +442,7 @@
         "cm_SendSetHE"
       ],
       "doc": "Back to ongoing with due_time = now, so the daily branch runs on the next dispatch.",
-      "src": "he_RunAction0x6f:72"
+      "src": "he_RunGeliebte:72"
     },
     {
       "from": "s0",
@@ -459,7 +459,7 @@
         "cm_SendSetHE"
       ],
       "doc": "Text 0xb4 or 0xb5 by the lover's gender, he_RegisterApEvent books a loss of f_b8 action points, next due in 24 hours.",
-      "src": "he_RunAction0x6f:84"
+      "src": "he_RunGeliebte:84"
     },
     {
       "from": "s0",
@@ -546,7 +546,7 @@
     }
   ],
   "notes": [
-    "State 3 falls through the generic branch at he_RunAction0x6f:70 only; while the record is in state 3 the same dispatch that resets it to 0 does not charge upkeep. Because he_RunAction0x6f:71 sets due_time to now, the upkeep branch then runs on the next tick, so using the lover brings the next daily charge forward.",
+    "State 3 falls through the generic branch at he_RunGeliebte:70 only; while the record is in state 3 the same dispatch that resets it to 0 does not charge upkeep. Because he_RunGeliebte:71 sets due_time to now, the upkeep branch then runs on the next tick, so using the lover brings the next daily charge forward.",
     "The dialog code after cm_SendSetHE(3) (d2_RunGeliebteDetailDialog:115 onward) was read only as far as the favor transfer call; its exact effect on the target is not modelled.",
     "he_ClearEntityActions (RELOC in all three clients) walks kind 0x6f records and ends those whose owner (+0xac) or lover (+0xb0) is the character being cleared, through he_AbortActionIfFlag2. It is called by gm_CleanupPlayerActions (from gm_KillSpieler, gm_KillSpieler:23) and twice by gm_TransferDynastyEstate (gm_TransferDynastyEstate:51-52)."
   ]

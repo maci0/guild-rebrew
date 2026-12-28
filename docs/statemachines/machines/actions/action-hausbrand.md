@@ -90,8 +90,8 @@ stateDiagram-v2
 | `has_scene` | input | bool | 1 |  | The building has a scene object, so effects can be attached. |
 | `has_helpers` | input | bool | 1 |  | At least one of the 16 helper ids at +0xb8 is not -1. |
 | `burn` | input | int | 4 | 0..100 | Damage for this call: 2 * gm_CalcWorkMinutesBetween(+0x60, now) / 6. The budget loses burn * (1 + rain * 0.002 * 0.7). |
-| `stage` | internal | int | 0 | 0..3 | Byte +0xb4: number of fire stages lit, 0 to 3. he_StartHausbrand sets 0. |
-| `fuel` | internal | int | 40 |  | +0xb0: fire budget. he_StartHausbrand scales the creator's value by the capped distance to the nearest kind 3 building. 40 is a simulator default. |
+| `stage` | internal | int | 0 | 0..3 | Byte +0xb4: number of fire stages lit, 0 to 3. he_AllocEvtBrand sets 0. |
+| `fuel` | internal | int | 40 |  | +0xb0: fire budget. he_AllocEvtBrand scales the creator's value by the capped distance to the nearest kind 3 building. 40 is a simulator default. |
 | `damage` | output | int | 0 |  | Condition points removed through gm_AdjustGebaeudeCondition. |
 | `effects` | output | int | 0 |  | Fire effect scripts started (specialEvents hausbrand script, named brand_he_<serial>_<stage>). |
 
@@ -100,7 +100,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `he_RunEvtBrand` | C source | EXACT | GOLDTL `0x0056cfc0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
-| `he_StartHausbrand` | C source | EXACT | GOLDTL `0x0056ce70` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_AllocEvtBrand` | C source | EXACT | GOLDTL `0x0056ce70` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 
 ## Sub-machines
 
@@ -111,5 +111,5 @@ stateDiagram-v2
 - he_RunEvtBrand:191 zeroes the local building pointer after the burn step and reloads it only inside the helper loop when a helper id is not -1. The test at he_RunEvtBrand:223 (fuel > 0 and building pointer set) therefore fails when no helper is registered, and the fire ends after one burn step. The C body is status RELOC in GOLDTL, so this is the native behavior.
 - cm_SendSetHE(-1, action) is a network command; the machine applies the state at once and folds the wait into blocked.
 - When the building is not found in state 0 on the master instance with stage 1, the helper search still runs with a null building pointer (he_RunEvtBrand:118-122). gm_FindNearestBuildingByKind (RELOC, GOLDTL 0x00504c90) then returns 0 at once, so the loop is skipped and no helper is stored.
-- he_StartHausbrand resets the 16 helper ids to -1, sets stage 0 and frees the record when the building is not found.
+- he_AllocEvtBrand resets the 16 helper ids to -1, sets stage 0 and frees the record when the building is not found.
 - GOLD 0x00564c50 (2304 bytes) was compared with GOLDTL 0x0056cfc0 (2300 bytes): the instructions agree apart from addresses, the CRT helpers, 4 bytes of trailing nop padding, and the looped fire voice read from scene object +0x20c (0x00565515) instead of +0x210 (0x0056d885), which the C source already selects with HAUSBRAND_VOICE_FIELD. GOLDDETL 0x00552fc0 is RELOC.

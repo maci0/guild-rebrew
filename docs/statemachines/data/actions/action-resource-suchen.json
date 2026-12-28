@@ -15,7 +15,7 @@
       "basis": "source"
     },
     {
-      "function": "he_StartResourceSuchen",
+      "function": "he_AllocNeueVorkommenSuchen",
       "module": "GOLDTL",
       "va": "0x005729e0",
       "basis": "source"
@@ -68,7 +68,7 @@
   "events": [
     {
       "id": "start",
-      "label": "he_StartResourceSuchen(action)",
+      "label": "he_AllocNeueVorkommenSuchen(action)",
       "doc": "Start handler registered for action kind 9."
     },
     {
@@ -124,7 +124,7 @@
         "gm_AddTime"
       ],
       "doc": "The workers are sent to search and return in 7 and a half to 8 hours. The request time (+0x44) is copied to +0x52 and +0x60, then 7 hours and 30 + gm_RandomMod(0x1e) minutes are added to +0x52.",
-      "src": "he_StartResourceSuchen:5"
+      "src": "he_AllocNeueVorkommenSuchen:5"
     },
     {
       "from": "s0",
@@ -238,6 +238,6 @@
     "The storage object id at +0xb0 is resolved without a null check (he_RunResourceSuchen:29).",
     "The code that writes -2 into action_state is outside this function; the cancel event stands for it.",
     "The slot release loop walks gm_GameTime+0xa0 to gm_GameTime+0x654a0 in 0x21c byte steps, which is the entity slot table.",
-    "he_StartResourceSuchen: GOLD 0x0056a600, GOLDDE 0x0056a360, GOLDTL 0x005729e0 and GOLDDETL 0x00558970. he_RunResourceSuchen: GOLD 0x0056a670, GOLDDE 0x0056a3d0, GOLDTL 0x00572a50 and GOLDDETL 0x005589e0."
+    "he_AllocNeueVorkommenSuchen: GOLD 0x0056a600, GOLDDE 0x0056a360, GOLDTL 0x005729e0 and GOLDDETL 0x00558970. he_RunResourceSuchen: GOLD 0x0056a670, GOLDDE 0x0056a3d0, GOLDTL 0x00572a50 and GOLDDETL 0x005589e0."
   ]
 }

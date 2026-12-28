@@ -15,7 +15,7 @@
       "basis": "source"
     },
     {
-      "function": "he_StartEntfuehren",
+      "function": "he_AllocEntfuehren",
       "module": "GOLDTL",
       "va": "0x00568df0",
       "basis": "source"
@@ -27,7 +27,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "he_StartEntfuehren: another kind 0x3c action has the same hideout (+0xb4) or victim (+0xac), or the hideout already holds a hostage (building +0x65 != -1), or the victim is already a hostage (entity +0x1b1 != 0)."
+      "doc": "he_AllocEntfuehren: another kind 0x3c action has the same hideout (+0xb4) or victim (+0xac), or the hideout already holds a hostage (building +0x65 != -1), or the victim is already a hostage (entity +0x1b1 != 0)."
     },
     {
       "name": "staging_found",
@@ -95,7 +95,7 @@
   "events": [
     {
       "id": "start",
-      "label": "he_StartEntfuehren(action)",
+      "label": "he_AllocEntfuehren(action)",
       "doc": "Start handler, runs once when the action is registered."
     },
     {
@@ -156,7 +156,7 @@
       "actions": [
         "result = 3"
       ],
-      "doc": "The kidnapping cannot go ahead: the hideout is in use, or the victim is already targeted or held. Writes -1 to +0x70 (he_StartEntfuehren:15,19), then sets +0x52 to now + 1 second.",
+      "doc": "The kidnapping cannot go ahead: the hideout is in use, or the victim is already targeted or held. Writes -1 to +0x70 (he_AllocEntfuehren:15,19), then sets +0x52 to now + 1 second.",
       "calls": [
         "he_StartHandlungSearch",
         "he_fn_Handlung",
@@ -164,7 +164,7 @@
         "gm_LookupEntityRecordById",
         "gm_AddTime"
       ],
-      "src": "he_StartEntfuehren:15"
+      "src": "he_AllocEntfuehren:15"
     },
     {
       "from": "created",
@@ -175,7 +175,7 @@
       "calls": [
         "gm_AddTime"
       ],
-      "src": "he_StartEntfuehren:21"
+      "src": "he_AllocEntfuehren:21"
     },
     {
       "from": "s0",

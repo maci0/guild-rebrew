@@ -15,7 +15,7 @@
       "basis": "source"
     },
     {
-      "function": "he_StartAbbau",
+      "function": "he_AllocAbbau",
       "module": "GOLDTL",
       "va": "0x00571140",
       "basis": "source"
@@ -99,7 +99,7 @@
       "id": "s0",
       "label": "0 Created",
       "value": "0",
-      "doc": "The mining job was just ordered, but nobody has dug yet. he_StartAbbau loaded the work counter, set the favor bonus (+0xc4) and made the job due one time step after its start time. Its he_AssignActionSlot loop only reaches entities that already point at this record, for which the call changes nothing."
+      "doc": "The mining job was just ordered, but nobody has dug yet. he_AllocAbbau loaded the work counter, set the favor bonus (+0xc4) and made the job due one time step after its start time. Its he_AssignActionSlot loop only reaches entities that already point at this record, for which the call changes nothing."
     },
     {
       "id": "s1",

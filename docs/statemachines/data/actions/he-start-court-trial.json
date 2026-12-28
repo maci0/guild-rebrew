@@ -9,7 +9,7 @@
   "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
   "sources": [
     {
-      "function": "he_StartCourtTrial",
+      "function": "he_AllocProzess",
       "module": "GOLDTL",
       "va": "0x0054aa70",
       "status": "RELOC",
@@ -99,7 +99,7 @@
         "gm_LookupEntityRecordById",
         "gm_AddTime"
       ],
-      "src": "he_StartCourtTrial:17",
+      "src": "he_AllocProzess:17",
       "doc": "This side does not own the decision for the action, so it only keeps the seeded defaults."
     },
     {
@@ -119,7 +119,7 @@
         "he_PostEntityMessage",
         "cm_SendSetHE"
       ],
-      "src": "he_StartCourtTrial:27",
+      "src": "he_AllocProzess:27",
       "doc": "The same accuser already has a case at this court; the game refuses a second one and informs the accuser."
     },
     {
@@ -140,7 +140,7 @@
         "cm_SendSetHE"
       ],
       "doc": "Other trials are already booked at this court, so this one is scheduled one day after the latest. Each later trial found pushes the stamp to that trial's stamp plus another 24 hours.",
-      "src": "he_StartCourtTrial:37"
+      "src": "he_AllocProzess:37"
     },
     {
       "from": "created",
@@ -157,7 +157,7 @@
         "cm_RequestUpdateStraftatState",
         "cm_SendSetHE"
       ],
-      "src": "he_StartCourtTrial:42",
+      "src": "he_AllocProzess:42",
       "doc": "The court is free: the trial keeps its default date of tomorrow at hour 10."
     }
   ],

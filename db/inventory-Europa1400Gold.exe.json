@@ -29713,12 +29713,12 @@
   {
     "va": 5514960,
     "size": 256,
-    "name": "fcn.005426d0"
+    "name": "he_AllocGottesdienst"
   },
   {
     "va": 5515216,
     "size": 965,
-    "name": "fcn.005427d0",
+    "name": "he_RunGottesdienst",
     "extent_history": [
       {
         "old_size": 976,
@@ -29732,7 +29732,7 @@
   {
     "va": 5516192,
     "size": 511,
-    "name": "fcn.00542ba0",
+    "name": "he_AllocProzess",
     "extent_history": [
       {
         "old_size": 1728,
@@ -29798,7 +29798,7 @@
   {
     "va": 5519600,
     "size": 288,
-    "name": "fcn.005438f0",
+    "name": "he_AllocFest",
     "extent_history": [
       {
         "old_size": null,
@@ -29812,7 +29812,7 @@
   {
     "va": 5519888,
     "size": 768,
-    "name": "fcn.00543a10"
+    "name": "he_RunFest"
   },
   {
     "va": 5520656,
@@ -29845,7 +29845,7 @@
   {
     "va": 5522816,
     "size": 544,
-    "name": "fcn.00544580"
+    "name": "he_RunPamphlet"
   },
   {
     "va": 5523360,
@@ -29864,7 +29864,7 @@
   {
     "va": 5523584,
     "size": 516,
-    "name": "fcn.00544880",
+    "name": "he_AllocWerbung",
     "extent_history": [
       {
         "old_size": null,
@@ -30044,7 +30044,7 @@
   {
     "va": 5538656,
     "size": 288,
-    "name": "fcn.00548360"
+    "name": "he_AllocFurchtEinfloessen"
   },
   {
     "va": 5538944,
@@ -30284,7 +30284,7 @@
   {
     "va": 5542768,
     "size": 639,
-    "name": "fcn.00549370",
+    "name": "he_RunNachwuchs",
     "extent_history": [
       {
         "old_size": null,
@@ -30298,7 +30298,7 @@
   {
     "va": 5543408,
     "size": 135,
-    "name": "fcn.005495f0",
+    "name": "he_AllocBerufsausbildung",
     "extent_history": [
       {
         "old_size": null,
@@ -30312,7 +30312,7 @@
   {
     "va": 5543552,
     "size": 697,
-    "name": "fcn.00549680",
+    "name": "he_RunBerufsausbildung",
     "extent_history": [
       {
         "old_size": 704,
@@ -30326,12 +30326,12 @@
   {
     "va": 5544256,
     "size": 128,
-    "name": "fcn.00549940"
+    "name": "he_AllocUni"
   },
   {
     "va": 5544384,
     "size": 510,
-    "name": "fcn.005499c0",
+    "name": "he_RunUni",
     "extent_history": [
       {
         "old_size": 816,
@@ -30345,7 +30345,7 @@
   {
     "va": 5544896,
     "size": 304,
-    "name": "fcn.00549bc0",
+    "name": "he_AllocTalentSpieler",
     "extent_history": [
       {
         "old_size": null,
@@ -30387,7 +30387,7 @@
   {
     "va": 5546432,
     "size": 176,
-    "name": "fcn.0054a1c0"
+    "name": "he_AllocEvtPest"
   },
   {
     "va": 5546608,
@@ -30590,7 +30590,7 @@
   {
     "va": 5559264,
     "size": 76,
-    "name": "fcn.0054d3e0"
+    "name": "he_AllocSimWirtshaus"
   },
   {
     "va": 5559344,
@@ -30657,7 +30657,7 @@
   {
     "va": 5562640,
     "size": 2224,
-    "name": "fcn.0054e110",
+    "name": "he_RunSimEinwanderung",
     "extent_history": [
       {
         "old_size": 2512,
@@ -30685,7 +30685,7 @@
   {
     "va": 5565152,
     "size": 742,
-    "name": "fcn.0054eae0",
+    "name": "he_RunGeliebte",
     "extent_history": [
       {
         "old_size": 752,
@@ -30766,7 +30766,7 @@
   {
     "va": 5570768,
     "size": 160,
-    "name": "fcn.005500d0"
+    "name": "he_AllocPotionUnkendunk"
   },
   {
     "va": 5570928,
@@ -30922,7 +30922,7 @@
   {
     "va": 5578176,
     "size": 400,
-    "name": "fcn.00551dc0"
+    "name": "he_RunSimPoliticians"
   },
   {
     "va": 5578576,
@@ -31286,7 +31286,7 @@
   {
     "va": 5599248,
     "size": 270,
-    "name": "fcn.00557010",
+    "name": "he_AllocReparatur",
     "extent_history": [
       {
         "old_size": 2784,
@@ -31314,7 +31314,7 @@
   {
     "va": 5600176,
     "size": 48,
-    "name": "fcn.005573b0",
+    "name": "he_AllocMessageBox",
     "extent_history": [
       {
         "old_size": null,
@@ -31342,7 +31342,7 @@
   {
     "va": 5602032,
     "size": 656,
-    "name": "fcn.00557af0"
+    "name": "he_RunLagerslotsBauen"
   },
   {
     "va": 5602688,
@@ -31366,12 +31366,12 @@
   {
     "va": 5603264,
     "size": 176,
-    "name": "fcn.00557fc0"
+    "name": "he_AllocKraeuterSammeln"
   },
   {
     "va": 5603440,
     "size": 1700,
-    "name": "fcn.00558070",
+    "name": "he_RunKraeuterSammeln",
     "extent_history": [
       {
         "old_size": 1712,
@@ -31413,7 +31413,7 @@
   {
     "va": 5606160,
     "size": 384,
-    "name": "fcn.00558b10"
+    "name": "he_AllocSpielerTrainieren"
   },
   {
     "va": 5606544,
@@ -31527,7 +31527,7 @@
   {
     "va": 5617200,
     "size": 336,
-    "name": "fcn.0055b630",
+    "name": "he_AllocGebRenovieren",
     "extent_history": [
       {
         "old_size": 832,
@@ -31730,7 +31730,7 @@
   {
     "va": 5625616,
     "size": 299,
-    "name": "fcn.0055d710",
+    "name": "he_AllocErnten",
     "extent_history": [
       {
         "old_size": null,
@@ -31772,7 +31772,7 @@
   {
     "va": 5627888,
     "size": 192,
-    "name": "fcn.0055dff0"
+    "name": "he_AllocBefoerdern"
   },
   {
     "va": 5628080,
@@ -31970,7 +31970,7 @@
   {
     "va": 5638928,
     "size": 209,
-    "name": "fcn.00560b10"
+    "name": "he_AllocEntfuehren"
   },
   {
     "va": 5639152,
@@ -31994,7 +31994,7 @@
   {
     "va": 5641344,
     "size": 723,
-    "name": "fcn.00561480",
+    "name": "he_RunSpielerEntfuehrt",
     "extent_history": [
       {
         "old_size": 736,
@@ -32022,7 +32022,7 @@
   {
     "va": 5643328,
     "size": 120,
-    "name": "fcn.00561c40",
+    "name": "he_AllocEinbruch",
     "extent_history": [
       {
         "old_size": null,
@@ -32093,7 +32093,7 @@
   {
     "va": 5653888,
     "size": 500,
-    "name": "fcn.00564580"
+    "name": "he_AllocEvtGrossBrand"
   },
   {
     "va": 5654400,
@@ -32112,7 +32112,7 @@
   {
     "va": 5655296,
     "size": 332,
-    "name": "fcn.00564b00",
+    "name": "he_AllocEvtBrand",
     "extent_history": [
       {
         "old_size": 336,
@@ -32131,17 +32131,17 @@
   {
     "va": 5657936,
     "size": 347,
-    "name": "fcn.00565550"
+    "name": "he_AllocEvtWirbelsturm"
   },
   {
     "va": 5658288,
     "size": 240,
-    "name": "fcn.005656b0"
+    "name": "he_RunEvtWirbelsturm"
   },
   {
     "va": 5658528,
     "size": 273,
-    "name": "fcn.005657a0"
+    "name": "he_AllocHeilen"
   },
   {
     "va": 5658816,
@@ -32151,7 +32151,7 @@
   {
     "va": 5659376,
     "size": 240,
-    "name": "fcn.00565af0"
+    "name": "he_AllocInitBetrieb"
   },
   {
     "va": 5659616,
@@ -32166,7 +32166,7 @@
   {
     "va": 5660160,
     "size": 432,
-    "name": "fcn.00565e00"
+    "name": "he_RunDiePlayer"
   },
   {
     "va": 5660592,
@@ -32185,7 +32185,7 @@
   {
     "va": 5660752,
     "size": 1312,
-    "name": "fcn.00566050",
+    "name": "he_RunKillPlayer",
     "extent_history": [
       {
         "old_size": null,
@@ -32383,7 +32383,7 @@
   {
     "va": 5672320,
     "size": 243,
-    "name": "fcn.00568d80",
+    "name": "he_AllocAbbau",
     "extent_history": [
       {
         "old_size": null,
@@ -32421,7 +32421,7 @@
   {
     "va": 5677984,
     "size": 101,
-    "name": "fcn.0056a3a0"
+    "name": "he_AllocVorkommenSuchen"
   },
   {
     "va": 5678096,
@@ -32440,7 +32440,7 @@
   {
     "va": 5678592,
     "size": 104,
-    "name": "fcn.0056a600",
+    "name": "he_AllocNeueVorkommenSuchen",
     "extent_history": [
       {
         "old_size": null,
@@ -32464,7 +32464,7 @@
   {
     "va": 5679696,
     "size": 423,
-    "name": "fcn.0056aa50",
+    "name": "he_AllocAiWatchTransport",
     "extent_history": [
       {
         "old_size": 432,
@@ -32478,7 +32478,7 @@
   {
     "va": 5680128,
     "size": 2583,
-    "name": "fcn.0056ac00",
+    "name": "he_RunAiWatchTransport",
     "extent_history": [
       {
         "old_size": 2592,
@@ -32492,12 +32492,12 @@
   {
     "va": 5682720,
     "size": 106,
-    "name": "fcn.0056b620"
+    "name": "he_AllocObjektBauen"
   },
   {
     "va": 5682832,
     "size": 384,
-    "name": "fcn.0056b690"
+    "name": "he_RunObjektBauen"
   },
   {
     "va": 5683216,

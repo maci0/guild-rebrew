@@ -57,7 +57,7 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| 1 Find site | `1` | initial | The workers are assigned to gather herbs and the game has yet to pick the place. he_StartKraeuter set action_state = 1 and the first call to 5 minutes from now. |  |
+| 1 Find site | `1` | initial | The workers are assigned to gather herbs and the game has yet to pick the place. he_AllocKraeuterSammeln set action_state = 1 and the first call to 5 minutes from now. |  |
 | 2 Walking to site | `2` | normal | The workers are walking to the gathering site. |  |
 | 3 Send back | `3` | normal | Entered with a wait of 10 minutes, the gathering time. |  |
 | 4 Walking back | `4` | normal | The workers are walking back to their building with the herbs. |  |
@@ -98,7 +98,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `tick` | he_RunKraeuter(action) | One call from the action scheduler. |
+| `tick` | he_RunKraeuterSammeln(action) | One call from the action scheduler. |
 | `cancel` | action_state = -1 / -2 | Code outside this function marks the action as cancelled or aborted. |
 
 ## Variables
@@ -120,14 +120,14 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunKraeuter` | native disassembly | EXACT | GOLDTL `0x00560290` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
-| `he_StartKraeuter` | C source | EXACT | GOLDTL `0x005601e0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_RunKraeuterSammeln` | native disassembly | EXACT | GOLDTL `0x00560290` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_AllocKraeuterSammeln` | C source | EXACT | GOLDTL `0x005601e0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 
 ## Notes
 
-- Transitions were read from the GOLDTL disassembly at 0x00560290 (jump table at 0x00560918 indexed by action_state + 2). The C body in he_RunKraeuter shows the same states.
-- action_state 0 has no case: the table entry for 0 is the plain return at 0x0056090c. he_StartKraeuter starts the action in state 1.
+- Transitions were read from the GOLDTL disassembly at 0x00560290 (jump table at 0x00560918 indexed by action_state + 2). The C body in he_RunKraeuterSammeln shows the same states.
+- action_state 0 has no case: the table entry for 0 is the plain return at 0x0056090c. he_AllocKraeuterSammeln starts the action in state 1.
 - In state 4, when the goods id at +0xae is 0 the record is freed after gm_eval_SlotVoll without storing or reporting (0x00560756).
 - The tech effect index is 0x1e when the building prototype category is 0x20 and 0xb otherwise (0x0056067e).
-- he_StartKraeuter frees the record when none of the listed workers exists.
+- he_AllocKraeuterSammeln frees the record when none of the listed workers exists.
 - GOLD 0x00558070 is 1712 bytes against 1700 in GOLDTL and GOLDDETL. Disassembled: its 564 instructions equal GOLDTL apart from addresses and the _ftol calls, the extra 12 bytes are nop padding at 0x00558714, and the double constants 1/90, 1.0 and 0.5 have the same values.

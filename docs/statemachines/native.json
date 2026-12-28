@@ -1072,7 +1072,7 @@
   "size": 965,
   "verdict": "twin",
   "twin": "GOLDTL 0x0054a6a0",
-  "function": "he_RunPredigt",
+  "function": "he_RunGottesdienst",
   "reason": "Same calls and constants."
  },
  {
@@ -1090,7 +1090,7 @@
   "size": 16,
   "verdict": "twin",
   "twin": "GOLDTL 0x0054b820",
-  "function": "he_StartFest",
+  "function": "he_AllocFest",
   "reason": "The row starts with a 5 byte jump to he_FreeHandlungsEinheit. The function itself starts at 0x005438f0."
  },
  {
@@ -1216,7 +1216,7 @@
   "size": 2512,
   "verdict": "twin",
   "twin": "GOLDTL 0x00556170",
-  "function": "he_RunCityPopulationEvent",
+  "function": "he_RunSimEinwanderung",
   "reason": "Same calls and constants. The jump table of its switch follows at 0x0054e9a0."
  },
  {

@@ -5,7 +5,7 @@
   "parent": "action-record-lifecycle",
   "subsystem": "actions",
   "kind": "fsm",
-  "summary": "Runs action kind 8 (0x08, HE_VORKOMMEN_SUCHEN, search for deposits, in he_ActionNames). Workers of a building search for a good. he_StartSuchen sets the due time four hours plus up to 59 minutes after the start. When due, the found amount is credited through cm_SendSellObjekt, the owner is told and the workers are released.",
+  "summary": "Runs action kind 8 (0x08, HE_VORKOMMEN_SUCHEN, search for deposits, in he_ActionNames). Workers of a building search for a good. he_AllocVorkommenSuchen sets the due time four hours plus up to 59 minutes after the start. When due, the found amount is credited through cm_SendSellObjekt, the owner is told and the workers are released.",
   "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
   "sources": [
     {
@@ -15,7 +15,7 @@
       "basis": "source"
     },
     {
-      "function": "he_StartSuchen",
+      "function": "he_AllocVorkommenSuchen",
       "module": "GOLDTL",
       "va": "0x00572780",
       "basis": "source"

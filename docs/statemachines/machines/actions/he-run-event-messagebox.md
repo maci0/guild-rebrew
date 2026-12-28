@@ -73,8 +73,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Created | start | `!house_is_player` | Freed | The slot kind of the record's house is not 6. |  | `he_FreeHandlungsEinheit` | `he_StartEventMessagebox:9` |
-| 1 | Created | start |  | 0 Open popup | A message for a human player is ready to be shown. action_state = 0, voice handle +0xec = 0. |  |  | `he_StartEventMessagebox:3` |
+| 0 | Created | start | `!house_is_player` | Freed | The slot kind of the record's house is not 6. |  | `he_FreeHandlungsEinheit` | `he_AllocMessageBox:9` |
+| 1 | Created | start |  | 0 Open popup | A message for a human player is ready to be shown. action_state = 0, voice handle +0xec = 0. |  |  | `he_AllocMessageBox:3` |
 | 2 | 0 Open popup | step | `!local` | 0 Open popup | The message belongs to another player or the player is not in the world view, so nothing is shown yet. |  |  | `0x0055f5db` |
 | 3 | 0 Open popup | step | `!popup_ok` | Freed | The UI has no free popup slot. The message is dropped without being shown. |  | `d2_CreateActionPopupSlot` `he_FreeHandlungsEinheit` | `0x0055f7c0` |
 | 4 | 0 Open popup | step |  | 1 Wait for answer | Template by +0xf0 bits: 2 quickjump (with 1: big), 1 big, 0x20 history, 4 cutscene, 0x40 help, else plain. Writes the text at +0x7c, plays NeueMessage_s_01 unless gm_InWorldHud is 2, bit 8 highlights the control, bit 0x10 queues the voice whose name is the second string stored after the text at +0x7c. Timeout: 24 hours for a cutscene, else 8 hours, doubled when the word at +0x56 is below 6. |  | `d2_CreateActionPopupSlot` `d2_CenterDialogWindows` `io_Text` `sb_PlayByName` `d3snd_QueueSound` `gm_AddTime` | `0x0055f909` |
@@ -134,7 +134,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `he_RunMessageBox` | native disassembly | EXACT | GOLDTL `0x0055f5c0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
-| `he_StartEventMessagebox` | C source | EXACT | GOLDTL `0x0055f590` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_AllocMessageBox` | C source | EXACT | GOLDTL `0x0055f590` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 
 ## Notes
 
@@ -142,4 +142,4 @@ stateDiagram-v2
 - The answer check returns at once when the slot pointer +0x74 is 0 (0x0055fa0e). That case is not modelled because state 1 is only entered with a slot.
 - Two modal tests exist in the native code and in he_RunMessageBox:153-186, which agree: for no button (-1) the box closes only when d2_UiActionModalActive is set and tp_d2_ActiveHudSlot is this popup (0x0055fa47-0x0055fa51, input modal); for a button value other than -1, 1 and 2 only the flag is tested (0x0055fa67, input modal_any), so a modal action on another popup also closes this box.
 - In the button 2 path of a cutscene box the native code dereferences the cutscene record without a null test (0x0055fbc8).
-- he_StartEventMessagebox is RELOC and taken from the C source. Registered in he_Open2:18.
+- he_AllocMessageBox is RELOC and taken from the C source. Registered in he_Open2:18.

@@ -33,7 +33,7 @@
     "machine": "action-0x7f-offer"
   },
   {
-    "functions": ["he_AllocApTraitAction"],
+    "functions": ["he_AllocUni"],
     "verdict": "part-of",
     "machine": "action-ap-trait",
     "reason": "Create handler of kind 0x5f: duplicate check, clears the round counter."
@@ -74,7 +74,7 @@
     "reason": "Create handler of kind 0x72: target and duplicate checks, field reset."
   },
   {
-    "functions": ["he_AllocLevelTraining"],
+    "functions": ["he_AllocBerufsausbildung"],
     "verdict": "part-of",
     "machine": "action-level-training",
     "reason": "Create handler of kind 0x5e."
@@ -86,13 +86,13 @@
     "reason": "Create handler of kind 0x65: initial fields, due time and SetHE(0)."
   },
   {
-    "functions": ["he_AllocPlagueEvent"],
+    "functions": ["he_AllocEvtPest"],
     "verdict": "part-of",
     "machine": "action-plague-event",
     "reason": "Create handler of kind 0x59."
   },
   {
-    "functions": ["he_AllocPredigt"],
+    "functions": ["he_AllocGottesdienst"],
     "verdict": "part-of",
     "machine": "action-predigt",
     "reason": "Create handler of kind 0x2b."
@@ -104,7 +104,7 @@
     "reason": "Create handler of kind 0x76: sets the end time at +0xb4 or frees the record."
   },
   {
-    "functions": ["he_AllocTalentBoost"],
+    "functions": ["he_AllocTalentSpieler"],
     "verdict": "part-of",
     "machine": "he-run-talent-boost",
     "reason": "Create handler of kind 0x60: rejects a maxed talent or a second boost, sets the first due time."
@@ -421,7 +421,7 @@
     "machine": "action-abbau"
   },
   {
-    "functions": ["he_RunAction0x0c"],
+    "functions": ["he_RunObjektBauen"],
     "verdict": "machine",
     "machine": "action-0x0c-objekt-bauen"
   },
@@ -456,7 +456,7 @@
     "machine": "action-0x5a-eskorte-verhindern"
   },
   {
-    "functions": ["he_RunAction0x6f"],
+    "functions": ["he_RunGeliebte"],
     "verdict": "machine",
     "machine": "action-0x6f-geliebte"
   },
@@ -491,7 +491,7 @@
     "machine": "action-0x9f-zigeuner-cooldown"
   },
   {
-    "functions": ["he_RunAction53"],
+    "functions": ["he_RunPamphlet"],
     "verdict": "machine",
     "machine": "action-0x35-pamphlet"
   },
@@ -522,7 +522,7 @@
     "reason": "Dispatch handler of kind 0x49; read from native GoldTL 0x0056bfd0."
   },
   {
-    "functions": ["he_RunApTraitAction"],
+    "functions": ["he_RunUni"],
     "verdict": "machine",
     "machine": "action-ap-trait"
   },
@@ -552,7 +552,7 @@
     "machine": "action-building-damage-event"
   },
   {
-    "functions": ["he_RunBuildingExpansion"],
+    "functions": ["he_RunLagerslotsBauen"],
     "verdict": "machine",
     "machine": "action-building-expansion"
   },
@@ -567,18 +567,18 @@
     "machine": "action-captive-release-offer"
   },
   {
-    "functions": ["he_RunCharacterDeath"],
+    "functions": ["he_RunKillPlayer"],
     "verdict": "machine",
     "machine": "action-character-death"
   },
   {
-    "functions": ["he_RunChildBirth"],
+    "functions": ["he_RunNachwuchs"],
     "verdict": "machine",
     "machine": "action-child-birth",
     "reason": "Dispatch handler of kind 0x5d; read from native GoldTL 0x005513d0."
   },
   {
-    "functions": ["filler_556170", "he_RunCityPopulationEvent"],
+    "functions": ["filler_556170", "he_RunSimEinwanderung"],
     "verdict": "machine",
     "machine": "action-city-population-event",
     "reason": "Dispatch handler of action 0x6d; switch on action_state, verified against GOLDTL native 0x00556170."
@@ -606,7 +606,7 @@
     "reason": "Dispatch handler of action 0x86; switch on action_state. Candidate slots detailed in action-daily-council-candidate-slot."
   },
   {
-    "functions": ["he_RunDeathAnimation"],
+    "functions": ["he_RunDiePlayer"],
     "verdict": "machine",
     "machine": "action-death-animation"
   },
@@ -658,7 +658,7 @@
     "reason": "Dispatch handler of action 0x74; switch on action_state, verified against GOLDTL native 0x00557460. Counters detailed in action-dunkle-ecke-evidence."
   },
   {
-    "functions": ["he_RunEinbruch", "he_StartEinbruch"],
+    "functions": ["he_RunEinbruch", "he_AllocEinbruch"],
     "verdict": "machine",
     "machine": "action-einbruch"
   },

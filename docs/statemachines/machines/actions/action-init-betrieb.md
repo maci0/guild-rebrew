@@ -4,7 +4,7 @@ Generated from [`data/actions/action-init-betrieb.json`](../../data/actions/acti
 
 [Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
 
-Runs action kind 0x6e, InitBetrieb (give a Betrieb, a business building, its first master). he_StartInitBetrieb requests a worker or a new character and stores the command id at +0xac. State 0 waits for that command, then makes the new character the building's owner or manager, moves credits and frees the record. Kind 0x6e is HE_INIT_BETRIEB (set up a business) in he_ActionNames.
+Runs action kind 0x6e, InitBetrieb (give a Betrieb, a business building, its first master). he_AllocInitBetrieb requests a worker or a new character and stores the command id at +0xac. State 0 waits for that command, then makes the new character the building's owner or manager, moves credits and frees the record. Kind 0x6e is HE_INIT_BETRIEB (set up a business) in he_ActionNames.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/action-init-betrieb)
 
@@ -35,7 +35,7 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| 0 Waiting for character | `0` | initial | The business waits until the game has created its new master. he_StartInitBetrieb sent cm_RequestAssignWorker (building prototype type not 2) or cm_RequestAllocSpieler (type 2) and stored the command id at +0xac. |  |
+| 0 Waiting for character | `0` | initial | The business waits until the game has created its new master. he_AllocInitBetrieb sent cm_RequestAssignWorker (building prototype type not 2) or cm_RequestAllocSpieler (type 2) and stored the command id at +0xac. |  |
 | -1 / -2 Cancelled | `-1` | normal | Staffing the business was called off. -1 or -2 is set from outside this function; the next call frees the record. |  |
 | Freed |  | final | The business has its new master, or staffing it failed or was cancelled. he_FreeHandlungsEinheit released the record. |  |
 
@@ -76,10 +76,10 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `he_RunInitBetrieb` | C source | EXACT | GOLDTL `0x0056df50` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
-| `he_StartInitBetrieb` | C source | EXACT | GOLDTL `0x0056de60` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_AllocInitBetrieb` | C source | EXACT | GOLDTL `0x0056de60` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 
 ## Notes
 
-- he_StartInitBetrieb frees the record at once when gm_SearchTable67(+0xb4) finds no building.
+- he_AllocInitBetrieb frees the record at once when gm_SearchTable67(+0xb4) finds no building.
 - The owner slot pointer at he_RunInitBetrieb:42 is computed from owner_slot_index even when it is 0xffff; the null test at he_RunInitBetrieb:43 cannot fail. The machine does not model that out-of-range read.
 - he_RunInitBetrieb: GOLD 0x00565be0, GOLDDE 0x00565940, GOLDTL 0x0056df50 and GOLDDETL 0x00553f50.

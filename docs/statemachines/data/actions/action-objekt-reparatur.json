@@ -15,7 +15,7 @@
       "basis": "source"
     },
     {
-      "function": "he_StartReparatur",
+      "function": "he_AllocReparatur",
       "module": "GOLDTL",
       "va": "0x0055f1f0",
       "basis": "source"
@@ -79,7 +79,7 @@
   "events": [
     {
       "id": "start",
-      "label": "he_StartReparatur(action)",
+      "label": "he_AllocReparatur(action)",
       "doc": "The start handler registered for this action kind runs once when the record is created."
     },
     {
@@ -136,7 +136,7 @@
         "he_FreeHandlungsEinheit"
       ],
       "doc": "The object is already under repair.",
-      "src": "he_StartReparatur:18"
+      "src": "he_AllocReparatur:18"
     },
     {
       "from": "created",
@@ -152,7 +152,7 @@
         "cm_RequestChangeBits"
       ],
       "doc": "The repair begins and the object is reserved: the busy bit and the target condition are set (the simulator uses 10 for f_b0). End time +0xc0 = start + f_b8 * f_b0 minutes.",
-      "src": "he_StartReparatur:21"
+      "src": "he_AllocReparatur:21"
     },
     {
       "from": "s0",
@@ -238,9 +238,9 @@
     }
   ],
   "notes": [
-    "he_StartReparatur dereferences the object pointer for the target computation even when the lookup failed (C body, status RELOC).",
+    "he_AllocReparatur dereferences the object pointer for the target computation even when the lookup failed (C body, status RELOC).",
     "State 1 does not check the result of gm_ResolveEntityById.",
-    "The start handler lives in he_StartReparatur and is registered for kind 0x10 in he_Open2.",
+    "The start handler lives in he_AllocReparatur and is registered for kind 0x10 in he_Open2.",
     "Nothing in this function writes -1 or -2; the cancel event stands for an outside writer.",
     "he_RunReparatur: GOLD 0x00557120, GOLDDE 0x00556ed0, GOLDTL 0x0055f300 and GOLDDETL 0x00545510, 656 bytes each."
   ]

@@ -86,5 +86,5 @@ stateDiagram-v2
 
 ## Notes
 
-- The create handler he_InitTrainieren is not covered by this machine.
+- The create handler he_AllocSpielerTrainieren is not covered by this machine.
 - GOLD 0x00558c90 and GOLDDETL 0x00547080 are RELOC with the same size.

@@ -60,7 +60,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Created |  | initial | A plague has been scheduled for the town but has not been set up yet. |  |
-| 5 Outbreak pending | `5` | normal | The plague is on its way but has not broken out. he_AllocPlagueEvent sets this state. The tick calls he_RunPlagueSpread; the switch itself has no case 5. |  |
+| 5 Outbreak pending | `5` | normal | The plague is on its way but has not broken out. he_AllocEvtPest sets this state. The tick calls he_RunPlagueSpread; the switch itself has no case 5. |  |
 | 0 Collect spawned characters | `0` | normal | Replaces the four spawn command ids in +0xbc..+0xc8 by the created entity ids, or -1. |  |
 | 1 Pick next building | `1` | normal | The plague group needs its next victim building. The next tick chooses one and sends the group there. |  |
 | 2 Walk to building and infect | `2` | normal | The plague group is on its way to a building. Once all of them are there, the people inside can catch the plague. |  |
@@ -72,9 +72,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Created | start | `suspended` | Created | The record is created on hold, so the plague is not set up. What sets the hold flag was not traced. |  |  | `he_AllocPlagueEvent:5` |
-| 1 | Created | start | `duplicate` | -1 / -2 Ended | Only one plague at a time: cm_SendSetHE(-1). |  | `he_StartHandlungSearch` `cm_SendSetHE` | `he_AllocPlagueEvent:11` |
-| 2 | Created | start |  | 5 Outbreak pending | No other plague is active, so this one will break out at its start time. State 5, due time = start time (+0x44). |  | `cm_SendSetHE` | `he_AllocPlagueEvent:15` |
+| 0 | Created | start | `suspended` | Created | The record is created on hold, so the plague is not set up. What sets the hold flag was not traced. |  |  | `he_AllocEvtPest:5` |
+| 1 | Created | start | `duplicate` | -1 / -2 Ended | Only one plague at a time: cm_SendSetHE(-1). |  | `he_StartHandlungSearch` `cm_SendSetHE` | `he_AllocEvtPest:11` |
+| 2 | Created | start |  | 5 Outbreak pending | No other plague is active, so this one will break out at its start time. State 5, due time = start time (+0x44). |  | `cm_SendSetHE` | `he_AllocEvtPest:15` |
 | 3 | 5 Outbreak pending | tick | `suspended \|\| cmd_pending` | 5 Outbreak pending | Gate: suspended or command not finished. |  |  | `he_RunEvtPest:37` |
 | 4 | 0 Collect spawned characters | tick | `suspended \|\| cmd_pending` | 0 Collect spawned characters | Gate: suspended or command not finished. |  |  | `he_RunEvtPest:37` |
 | 5 | 1 Pick next building | tick | `suspended \|\| cmd_pending` | 1 Pick next building | Gate: suspended or command not finished. |  |  | `he_RunEvtPest:37` |
@@ -102,7 +102,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `start` | he_AllocPlagueEvent(action) | The start handler registered for this action kind runs once when the record is created. |
+| `start` | he_AllocEvtPest(action) | The start handler registered for this action kind runs once when the record is created. |
 | `tick` | he_RunEvtPest(action) | One call from the action scheduler. |
 | `cancel` | action_state = -1 / -2 | Code outside this function marks the action as cancelled. |
 
@@ -112,12 +112,12 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `suspended` | input | bool | 0 |  | Mask 4 (bit 2) of the flags byte at +0x78 is set. The function returns without doing anything. |
 | `cmd_pending` | input | bool | 0 |  | pending_command_id (+0x84) is not -1 and cm_GetCommandStatus still returns 0. The function waits. |
-| `duplicate` | input | bool | 0 |  | he_AllocPlagueEvent found another kind 0x59 action. |
+| `duplicate` | input | bool | 0 |  | he_AllocEvtPest found another kind 0x59 action. |
 | `origin_found` | input | bool | 1 |  | he_RunPlagueSpread found a building whose prototype category is 7 (up to 256 slots tried from a random start). |
 | `target_found` | input | bool | 1 |  | State 1 found an owned building of an allowed category (mask 0x807c4110, or category 0x20) while stepping through the 256 building slots by f_b4. |
 | `target_alive` | input | bool | 1 |  | The stored building id (f_cc in state 2, f_d0 in states 2 and 3) still resolves. |
 | `all_arrived` | input | bool | 0 |  | Every living plague character is at the building (gm_IsEntityAtBuilding). |
-| `stops_left` | internal | int | 3 | 0.. | f_ac: buildings still to visit. Neither he_AllocPlagueEvent nor he_RunPlagueSpread writes it, so it comes from the record's creator (not traced); 3 is a simulator default. |
+| `stops_left` | internal | int | 3 | 0.. | f_ac: buildings still to visit. Neither he_AllocEvtPest nor he_RunPlagueSpread writes it, so it comes from the record's creator (not traced); 3 is a simulator default. |
 | `has_actors` | input | bool | 1 |  | Mask 2 (bit 1) of the flags byte: the record owns the four characters, so a cancelled event kills them. |
 | `visits` | output | int | 0 |  | Buildings where the infection step ran. |
 | `actors_killed` | output | bool | 0 |  | cm_RequestKillSpieler was sent for the plague characters. |
@@ -128,7 +128,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `he_RunEvtPest` | C source | EXACT | GOLDTL `0x005522d0` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 | `he_RunPlagueSpread` | C source | EXACT | GOLDTL `0x00551f90` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
-| `he_AllocPlagueEvent` | C source | EXACT | GOLDTL `0x00552220` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_AllocEvtPest` | C source | EXACT | GOLDTL `0x00552220` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 
 ## Notes
 

@@ -60,8 +60,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Created | start | `start_blocked` | -1 / -2 Cancelled | The kidnapping cannot go ahead: the hideout is in use, or the victim is already targeted or held. Writes -1 to +0x70 (he_StartEntfuehren:15,19), then sets +0x52 to now + 1 second. | `result = 3` | `he_StartHandlungSearch` `he_fn_Handlung` `gm_StartFilteredEntitySearch` `gm_LookupEntityRecordById` `gm_AddTime` | `he_StartEntfuehren:15` |
-| 1 | Created | start | `!start_blocked` | 0 Send henchmen | The kidnapping is on and the henchmen leave in a moment. Sets +0x52 to now + 1 second (gm_AddTime(t, 0, 0, 1)). |  | `gm_AddTime` | `he_StartEntfuehren:21` |
+| 0 | Created | start | `start_blocked` | -1 / -2 Cancelled | The kidnapping cannot go ahead: the hideout is in use, or the victim is already targeted or held. Writes -1 to +0x70 (he_AllocEntfuehren:15,19), then sets +0x52 to now + 1 second. | `result = 3` | `he_StartHandlungSearch` `he_fn_Handlung` `gm_StartFilteredEntitySearch` `gm_LookupEntityRecordById` `gm_AddTime` | `he_AllocEntfuehren:15` |
+| 1 | Created | start | `!start_blocked` | 0 Send henchmen | The kidnapping is on and the henchmen leave in a moment. Sets +0x52 to now + 1 second (gm_AddTime(t, 0, 0, 1)). |  | `gm_AddTime` | `he_AllocEntfuehren:21` |
 | 2 | 0 Send henchmen | tick | `!staging_found` | -1 / -2 Cancelled | Staging building (he_RunEntfuehren:23) or its entry query (he_RunEntfuehren:28) missing. | `result = 3` | `gm_StartFilteredEntitySearch` `gm_SetupEntityQuery` | `he_RunEntfuehren:23` |
 | 3 | 0 Send henchmen | tick | `staging_found` | 1 Wait for arrival | For each id at +0x8c that is not -1: he_AssignActionSlot(0, 0, entity index, action), cancel its actions, ch_StartMovement to the staging building with tag "Entfuehren". Next call at now + 30 minutes. |  | `gm_LookupEntityRecordById` `he_AssignActionSlot` `cm_SendCancelCharacterActions` `ch_StartMovement` `gm_AddTime` | `he_RunEntfuehren:51` |
 | 4 | 1 Wait for arrival | tick | `!staging_found` | -1 / -2 Cancelled | The staging building disappeared while the henchmen were walking, so the kidnapping is aborted. | `result = 3` | `gm_SearchTable67` | `he_RunEntfuehren:56` |
@@ -82,7 +82,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `start` | he_StartEntfuehren(action) | Start handler, runs once when the action is registered. |
+| `start` | he_AllocEntfuehren(action) | Start handler, runs once when the action is registered. |
 | `tick` | he_RunEntfuehren(action) | One call from he_UpdateRealTime through the handler table. |
 | `cancel` | action_state = -1 / -2 | Code outside this function marks the action as cancelled. |
 
@@ -90,7 +90,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `start_blocked` | input | bool | 0 |  | he_StartEntfuehren: another kind 0x3c action has the same hideout (+0xb4) or victim (+0xac), or the hideout already holds a hostage (building +0x65 != -1), or the victim is already a hostage (entity +0x1b1 != 0). |
+| `start_blocked` | input | bool | 0 |  | he_AllocEntfuehren: another kind 0x3c action has the same hideout (+0xb4) or victim (+0xac), or the hideout already holds a hostage (building +0x65 != -1), or the victim is already a hostage (entity +0x1b1 != 0). |
 | `staging_found` | input | bool | 1 |  | State 0: gm_StartFilteredEntitySearch(1, 1, +0xb0) and gm_SetupEntityQuery both succeed. State 1: gm_SearchTable67(+0xb0) succeeds. |
 | `all_arrived` | input | bool | 0 |  | State 1: every listed henchman that has a character instance passes gm_IsEntityAtBuilding for the staging building. |
 | `lookups_ok` | input | bool | 1 |  | State 2: victim (+0xac), the house entity of the acting dynasty and the hideout building (+0xb4) were all found. |
@@ -105,7 +105,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `he_RunEntfuehren` | C source | EXACT | GOLDTL `0x00568ed0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
-| `he_StartEntfuehren` | C source | EXACT | GOLDTL `0x00568df0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_AllocEntfuehren` | C source | EXACT | GOLDTL `0x00568df0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 
 ## Sub-machines
 

@@ -101,7 +101,7 @@
     "machine": "he-run-upgraden"
   },
   {
-    "functions": ["he_RunWeatherStorm"],
+    "functions": ["he_RunEvtWirbelsturm"],
     "verdict": "machine",
     "machine": "he-run-weather-storm"
   },
@@ -121,13 +121,13 @@
     "machine": "he-run-worker-steal-action"
   },
   {
-    "functions": ["he_StartAbbau"],
+    "functions": ["he_AllocAbbau"],
     "verdict": "part-of",
     "machine": "action-abbau",
     "reason": "Create handler of kind 0x3, called once by he_AllocHandlungsEinheit. Seeds f_b0 and f_b4 from the object prototype value, +0xc4 from average favor, byte +0xc8 = 0, assigns the action slot to every entity whose +0x17c points at the record, due time = created + gm_AddTime(0,0,1). action_state stays 0."
   },
   {
-    "functions": ["he_StartAction0x0c"],
+    "functions": ["he_AllocObjektBauen"],
     "verdict": "part-of",
     "machine": "action-0x0c-objekt-bauen",
     "reason": "Create handler of kind 0xc, called once by he_AllocHandlungsEinheit. Copies the created stamp to +0x52 and +0x60, due + gm_AddTime(0,1,0), clears +0xbc, +0xc0, +0xc4. action_state stays 0."
@@ -163,7 +163,7 @@
     "reason": "Create handler of kind 0x42, called once by he_AllocHandlungsEinheit. he_StartRandomEvent: due = now with hour word +0x56 = random(10)+10, +0x58 = random(0x3b), +0x5c = 0. action_state stays 0."
   },
   {
-    "functions": ["he_StartAction0x4b"],
+    "functions": ["he_AllocFurchtEinfloessen"],
     "verdict": "machine",
     "machine": "action-0x4b",
     "reason": "Create handler of kind 0x4b; its outcome is the first state of he_HandleAction0x4b (RUN:he_HandleAction0x4b)."
@@ -250,7 +250,7 @@
     "functions": ["he_AllocGeliebte"],
     "verdict": "machine",
     "machine": "he-start-alloc-geliebte",
-    "reason": "Create handler of kind 0x6f; its outcome is the first state of he_RunAction0x6f (RUN:he_RunAction0x6f). Also a source of action-0x6f-geliebte."
+    "reason": "Create handler of kind 0x6f; its outcome is the first state of he_RunGeliebte (RUN:he_RunGeliebte). Also a source of action-0x6f-geliebte."
   },
   {
     "functions": ["he_StartAssassinAction"],
@@ -259,7 +259,7 @@
     "reason": "Create handler of kind 0x99; its outcome is the first state of he_RunAssassinAction (RUN:he_RunAssassinAction). Also a source of action-assassin."
   },
   {
-    "functions": ["he_StartBefoerdern"],
+    "functions": ["he_AllocBefoerdern"],
     "verdict": "part-of",
     "machine": "action-befoerdern",
     "reason": "Create handler of kind 0x32, called once by he_AllocHandlungsEinheit. Frees the record when another kind 0x32 record has the same f_ac or the entity is missing; otherwise f_b0 = -1, due = now + gm_AddTime(0,0,1), and with flags & 2 sets entity bit 0x1000000 of field 0x1cc. action_state stays 0."
@@ -288,13 +288,13 @@
     "reason": "Create handler of kind 0x2d (dispatch he_FinishCourtAction): a one line thunk to he_FreeHandlungsEinheit. Reads and keeps no state."
   },
   {
-    "functions": ["he_StartCourtTrial"],
+    "functions": ["he_AllocProzess"],
     "verdict": "machine",
     "machine": "he-start-court-trial",
     "reason": "Create handler of kind 0x2c; its outcome is the first state of he_RunProzess (RUN:he_RunProzess). Also a source of action-0x2c-prozess."
   },
   {
-    "functions": ["he_StartCourtship"],
+    "functions": ["he_AllocWerbung"],
     "verdict": "machine",
     "machine": "he-start-courtship",
     "reason": "Create handler of kind 0x41; its outcome is the first state of he_RunWerbung (RUN:he_RunWerbung). Also a source of action-courtship."
@@ -324,13 +324,13 @@
     "reason": "Create handler of kind 0x2a, called once by he_AllocHandlungsEinheit. Unless flags & 4: due = now + gm_AddTime(1,0,0), stamp +0xb0 = now + gm_AddTime(0x18,0,0) with hour word random(4)+0x13, f_c0 = 1, cm_SendSetHE(0)."
   },
   {
-    "functions": ["he_StartEntfuehren"],
+    "functions": ["he_AllocEntfuehren"],
     "verdict": "machine",
     "machine": "he-start-entfuehren",
     "reason": "Create handler of kind 0x3c; its outcome is the first state of he_RunEntfuehren (RUN:he_RunEntfuehren). Also a source of action-entfuehren."
   },
   {
-    "functions": ["he_StartErnten"],
+    "functions": ["he_AllocErnten"],
     "verdict": "part-of",
     "machine": "he-update-ernten",
     "reason": "Create handler of kind 0x28, called once by he_AllocHandlungsEinheit. action_state = 0, due = now + gm_AddTime(0,0,1). Keeps the record only when the building, a free plant record (f_10 == -1) and a worker not already in task 0x28 exist: assigns the slot, f_c0 = cm_SendChainRecordLookup id, +0xbc = plant type, f_b4 = -1. Otherwise frees the record."
@@ -342,13 +342,13 @@
     "reason": "Create handler of kind 0x85, called once by he_AllocHandlungsEinheit. due = now with hour word +0x56 = 7 and +0x58 = 0. action_state stays 0."
   },
   {
-    "functions": ["he_StartFest"],
+    "functions": ["he_AllocFest"],
     "verdict": "part-of",
     "machine": "he-update-fest",
     "reason": "Create handler of kind 0x37, called once by he_AllocHandlungsEinheit. action_state = 0; unless flags & 4: due = now + gm_AddTime(0x18,0,0) at hour 0x14, sends a kind 0x36 invitation (code 9 for players, 1 for AI) to each of the 4 guests when f_c0 == 1, then cm_SendSetHE(0)."
   },
   {
-    "functions": ["he_StartFireEvent"],
+    "functions": ["he_AllocEvtGrossBrand"],
     "verdict": "part-of",
     "machine": "action-fire-event",
     "reason": "Create handler of kind 0x4e, called once by he_AllocHandlungsEinheit. Picks the burning building (random when f_ac == -1), fills up to 15 neighbour ids within the f_f0 tolerance at +0xb0, +0xec = origin id, due = now with the hour word forced into 7..0x14 by a random(10)+8 pick. action_state stays 0."
@@ -382,7 +382,7 @@
     "reason": "Create handler of kind 0x21, called once by he_AllocHandlungsEinheit. due = now + gm_AddTime(0, random(0xa)+0xa, 0), sets building flag 0x200 (field 0x5a). action_state stays 0."
   },
   {
-    "functions": ["he_StartGebaeudeReparieren"],
+    "functions": ["he_AllocGebRenovieren"],
     "verdict": "part-of",
     "machine": "action-gebaeude-reparieren",
     "reason": "Create handler of kind 0x1c, called once by he_AllocHandlungsEinheit. Frees the record when the building is missing; otherwise f_10 = building id, sets building flag 4, stamps = now, due + gm_AddTime(0,10,0), end stamp +0xb8 = due + 10 * mode factor (0.4 to 1.0) * f_b0 minutes. action_state stays 0."
@@ -400,7 +400,7 @@
     "reason": "Create handler of kind 0x8d, called once by he_AllocHandlungsEinheit. Frees the record when the first actor or the f_10 building is missing; otherwise assigns the slot, f_ac = 0, f_b8 = 0x1fe, stamps, action_state = 0, due + gm_AddTime(0,5,0)."
   },
   {
-    "functions": ["he_StartHandelsrouteTrade"],
+    "functions": ["he_AllocAiWatchTransport"],
     "verdict": "part-of",
     "machine": "action-handelsroute-trade",
     "reason": "Create handler of kind 0xb, called once by he_AllocHandlungsEinheit. Frees the record when another kind 0xb record for the same target building has the same f_ac, or when the f_ac record is gone; otherwise stamps, f_e8 = -1, due + gm_AddTime(0,1,0), then either delays by gm_AddTime(1,0x1e,0) (byte +0xf1 set) or sends a kind 0xf request and keeps its id in f_ec. Byte +0xf0 = 4 when the f_b4 entity exists, else 0. action_state stays 0."
@@ -417,13 +417,13 @@
     "reason": "Create handler of kind 0x89; its outcome is the first state of he_RunHauchDesVerfalls (RUN:he_RunHauchDesVerfalls). Also a source of action-hauch-des-verfalls."
   },
   {
-    "functions": ["he_StartHausbrand"],
+    "functions": ["he_AllocEvtBrand"],
     "verdict": "part-of",
     "machine": "action-hausbrand",
     "reason": "Create handler of kind 0x4f, called once by he_AllocHandlungsEinheit. Frees the record when the f_ac building is missing; otherwise clears 16 ids at +0xb8, stamps = now, byte +0xb4 = 0, scales f_b0 by the capped distance to the nearest kind 3 building, pending_command_id = -1. action_state stays 0."
   },
   {
-    "functions": ["he_StartHeilen"],
+    "functions": ["he_AllocHeilen"],
     "verdict": "part-of",
     "machine": "action-heilen",
     "reason": "Create handler of kind 0x6c, called once by he_AllocHandlungsEinheit. Assigns the action slot of the f_ac entity at the f_10 building, f_b0 = 200, stamps = now, end stamp +0xb4 = now + gm_AddTime(0,400,0). action_state stays 0."
@@ -435,13 +435,13 @@
     "reason": "Create handler of kind 0x6, called once by he_AllocHandlungsEinheit. due = created + gm_AddTime(0,0xf,0). action_state stays 0."
   },
   {
-    "functions": ["he_StartInitBetrieb"],
+    "functions": ["he_AllocInitBetrieb"],
     "verdict": "part-of",
     "machine": "action-init-betrieb",
     "reason": "Create handler of kind 0x6e, called once by he_AllocHandlungsEinheit. Frees the record when the f_b4 building is missing; otherwise f_ac = command id of the worker assignment (or of a new character for prototype kind 2), due = now. action_state stays 0."
   },
   {
-    "functions": ["he_StartKraeuter"],
+    "functions": ["he_AllocKraeuterSammeln"],
     "verdict": "part-of",
     "machine": "action-kraeuter",
     "reason": "Create handler of kind 0x14, called once by he_AllocHandlungsEinheit. Assigns the slot to each listed actor; frees the record when none exists; otherwise action_state = 1, due = now + gm_AddTime(0,5,0)."
@@ -498,7 +498,7 @@
     "functions": ["he_StartPamphlet"],
     "verdict": "machine",
     "machine": "he-start-pamphlet",
-    "reason": "Create handler of kind 0x35; its outcome is the first state of he_RunAction53 (RUN:he_RunAction53). Also a source of action-0x35-pamphlet."
+    "reason": "Create handler of kind 0x35; its outcome is the first state of he_RunPamphlet (RUN:he_RunPamphlet). Also a source of action-0x35-pamphlet."
   },
   {
     "functions": ["he_StartPeriodicApDrain"],
@@ -525,7 +525,7 @@
     "reason": "Create handler of kind 0x44; its outcome is the first state of he_RunRazzia (RUN:he_RunRazzia). Also a source of action-razzia."
   },
   {
-    "functions": ["he_StartResourceSuchen"],
+    "functions": ["he_AllocNeueVorkommenSuchen"],
     "verdict": "part-of",
     "machine": "action-resource-suchen",
     "reason": "Create handler of kind 0x9, called once by he_AllocHandlungsEinheit. due = created + gm_AddTime(7, random(0x1e)+0x1e, 0), +0x60 = created. action_state stays 0."
@@ -567,7 +567,7 @@
     "reason": "Create handler of kind 0x2f, called once by he_AllocHandlungsEinheit. due = now. action_state stays 0."
   },
   {
-    "functions": ["he_StartSuchen"],
+    "functions": ["he_AllocVorkommenSuchen"],
     "verdict": "part-of",
     "machine": "he-run-suchen",
     "reason": "Create handler of kind 0x8, called once by he_AllocHandlungsEinheit. due = created + gm_AddTime(4, random(0x3c), 0), +0x60 = created. action_state stays 0."
@@ -607,7 +607,7 @@
     "machine": "he-run-upgraden"
   },
   {
-    "functions": ["he_StartWeatherStorm"],
+    "functions": ["he_AllocEvtWirbelsturm"],
     "verdict": "part-of",
     "machine": "he-run-weather-storm"
   },
@@ -698,7 +698,7 @@
     "machine": "he-update-event0a4"
   },
   {
-    "functions": ["he_UpdateFest"],
+    "functions": ["he_RunFest"],
     "verdict": "machine",
     "machine": "he-update-fest"
   },
@@ -723,7 +723,7 @@
     "machine": "he-update-tutorial-event"
   },
   {
-    "functions": ["he_RunMessageBox", "he_StartEventMessagebox"],
+    "functions": ["he_RunMessageBox", "he_AllocMessageBox"],
     "verdict": "machine",
     "machine": "he-run-event-messagebox"
   },

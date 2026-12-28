@@ -80,7 +80,7 @@ Machine: [Gebaeude options panel](machines/ui/ui-d2-gebaeude-optionen-dialog.md)
 
 Action 0x0c (HE_OBJEKT_BAUEN, build object) waits once a minute for a progress counter to pass 32 before it binds the new object to its 3D model and frees itself. It sets that counter to 0 and nothing counts it up, so the action never ends.
 
-Machine: [Action 0x0c (HE_OBJEKT_BAUEN) object creation](machines/actions/action-0x0c-objekt-bauen.md) · Evidence: `he_RunAction0x0c:30`, `he_RunAction0x0c:41` · Basis: byte-verified C source
+Machine: [Action 0x0c (HE_OBJEKT_BAUEN) object creation](machines/actions/action-0x0c-objekt-bauen.md) · Evidence: `he_RunObjektBauen:30`, `he_RunObjektBauen:41` · Basis: byte-verified C source
 
 ### A favour window measured against garbage
 
@@ -326,7 +326,7 @@ Machine: [Handelsroute (trade route) stop handler, kind 0x0b](machines/actions/a
 
 The action zeroes its progress counter on entering state 2. It advances the due clock each time through that state, but it can only finish normally when something else raises the counter above 32.
 
-Machine: [Action 0x0c (HE_OBJEKT_BAUEN) object creation](machines/actions/action-0x0c-objekt-bauen.md) · Evidence: `GOLDTL 0x00573a80`, `he_RunAction0x0c:29`, `he_RunAction0x0c:34` · Basis: byte-verified C source
+Machine: [Action 0x0c (HE_OBJEKT_BAUEN) object creation](machines/actions/action-0x0c-objekt-bauen.md) · Evidence: `GOLDTL 0x00573a80`, `he_RunObjektBauen:29`, `he_RunObjektBauen:34` · Basis: byte-verified C source
 
 ### Haunting sends its next due date before adding the delay
 
@@ -1206,7 +1206,7 @@ Machine: [Scene click handling (sv_HandleObjects)](machines/app/app-sv-click-tar
 
 The death handler clears the workplace reference before the figure finishes its animation. The person remains in the table until the later removal command.
 
-Machine: [Player character death animation, action 0x71](machines/actions/action-death-animation.md) · Evidence: `GOLDTL 0x0056e170`, `GOLDTL 0x0056e3c0`, `he_RunDeathAnimation:31`, `he_RunDeathAnimation:46`, `he_RunCharacterDeath:68` · Basis: byte-verified C source
+Machine: [Player character death animation, action 0x71](machines/actions/action-death-animation.md) · Evidence: `GOLDTL 0x0056e170`, `GOLDTL 0x0056e3c0`, `he_RunDiePlayer:31`, `he_RunDiePlayer:46`, `he_RunKillPlayer:68` · Basis: byte-verified C source
 
 ### Message filters can change local action serials
 

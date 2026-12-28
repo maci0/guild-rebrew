@@ -50,8 +50,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Created | start | `object_found && already_busy` | Freed | The object is already under repair. |  | `gm_ResolveEntityById` `he_FreeHandlungsEinheit` | `he_StartReparatur:18` |
-| 1 | Created | start |  | 0 Repairing | The repair begins and the object is reserved: the busy bit and the target condition are set (the simulator uses 10 for f_b0). End time +0xc0 = start + f_b8 * f_b0 minutes. | `busy_bit = object_found`<br>`target = min(condition + 10, 100)` | `gm_AddTime` `gm_ResolveEntityById` `cm_RequestChangeBits` | `he_StartReparatur:21` |
+| 0 | Created | start | `object_found && already_busy` | Freed | The object is already under repair. |  | `gm_ResolveEntityById` `he_FreeHandlungsEinheit` | `he_AllocReparatur:18` |
+| 1 | Created | start |  | 0 Repairing | The repair begins and the object is reserved: the busy bit and the target condition are set (the simulator uses 10 for f_b0). End time +0xc0 = start + f_b8 * f_b0 minutes. | `busy_bit = object_found`<br>`target = min(condition + 10, 100)` | `gm_AddTime` `gm_ResolveEntityById` `cm_RequestChangeBits` | `he_AllocReparatur:21` |
 | 2 | 0 Repairing | tick | `!object_found` | Freed | The object being repaired no longer exists, so the repair is dropped. |  | `gm_ff_Objekt` `he_FreeHandlungsEinheit` | `he_RunReparatur:18` |
 | 3 | 0 Repairing | tick | `condition < target` | 0 Repairing | The repair goes on: the object's condition improves by the time worked since the last tick. |  | `gm_GetElapsedMinutes` `gm_ChangeObjektZustand` `gm_AddTime` | `he_RunReparatur:22` |
 | 4 | 0 Repairing | tick | `condition >= target` | 1 Finish | The object has reached the planned condition, so the work stops and the repair is wrapped up next. |  |  | `he_RunReparatur:27` |
@@ -64,7 +64,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `start` | he_StartReparatur(action) | The start handler registered for this action kind runs once when the record is created. |
+| `start` | he_AllocReparatur(action) | The start handler registered for this action kind runs once when the record is created. |
 | `tick` | he_RunReparatur(action) | One call from the action scheduler. |
 | `cancel` | action_state = -1 / -2 | Code outside this function marks the action as cancelled. |
 
@@ -85,12 +85,12 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `he_RunReparatur` | C source | EXACT | GOLDTL `0x0055f300` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
-| `he_StartReparatur` | C source | EXACT | GOLDTL `0x0055f1f0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_AllocReparatur` | C source | EXACT | GOLDTL `0x0055f1f0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 
 ## Notes
 
-- he_StartReparatur dereferences the object pointer for the target computation even when the lookup failed (C body, status RELOC).
+- he_AllocReparatur dereferences the object pointer for the target computation even when the lookup failed (C body, status RELOC).
 - State 1 does not check the result of gm_ResolveEntityById.
-- The start handler lives in he_StartReparatur and is registered for kind 0x10 in he_Open2.
+- The start handler lives in he_AllocReparatur and is registered for kind 0x10 in he_Open2.
 - Nothing in this function writes -1 or -2; the cancel event stands for an outside writer.
 - he_RunReparatur: GOLD 0x00557120, GOLDDE 0x00556ed0, GOLDTL 0x0055f300 and GOLDDETL 0x00545510, 656 bytes each.

@@ -45,10 +45,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Record filled, action_state 0 | create | `!host` | 0 Seeded, no decision | This side does not own the decision for the action, so it only keeps the seeded defaults. |  |  | `he_StartCourtship:8` |
-| 1 | Record filled, action_state 0 | create | `!valid_pair` | -1 Cancel requested | A partner is missing or both have the same gender, so no courtship is possible. | `requested_state = -1` | `gm_LookupEntityRecordById` `gm_AddTime` `cm_SendSetHE` | `he_StartCourtship:13` |
-| 2 | Record filled, action_state 0 | create | `suitor_is_courted` | -1 Cancel requested | The suitor is already being courted by someone else, so the new courtship is refused. The spouse fields were already cleared at he_StartCourtship:19-32. | `requested_state = -1` | `gm_LookupEntityRecordById` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` `he_StartHandlungSearch` `he_fn_Handlung` `gm_AddTime` `cm_SendSetHE` | `he_StartCourtship:35` |
-| 3 | Record filled, action_state 0 | create |  | 0 Requested: courtship running | The pair is valid: old spouse links are cleared and the courtship begins. | `requested_state = 0` | `gm_LookupEntityRecordById` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` `he_StartHandlungSearch` `he_fn_Handlung` `gm_AddTime` `gm_CalcWerbungSteps` `he_RollTripletEventScores` `cm_SendSetHE` | `he_StartCourtship:42` |
+| 0 | Record filled, action_state 0 | create | `!host` | 0 Seeded, no decision | This side does not own the decision for the action, so it only keeps the seeded defaults. |  |  | `he_AllocWerbung:8` |
+| 1 | Record filled, action_state 0 | create | `!valid_pair` | -1 Cancel requested | A partner is missing or both have the same gender, so no courtship is possible. | `requested_state = -1` | `gm_LookupEntityRecordById` `gm_AddTime` `cm_SendSetHE` | `he_AllocWerbung:13` |
+| 2 | Record filled, action_state 0 | create | `suitor_is_courted` | -1 Cancel requested | The suitor is already being courted by someone else, so the new courtship is refused. The spouse fields were already cleared at he_AllocWerbung:19-32. | `requested_state = -1` | `gm_LookupEntityRecordById` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` `he_StartHandlungSearch` `he_fn_Handlung` `gm_AddTime` `cm_SendSetHE` | `he_AllocWerbung:35` |
+| 3 | Record filled, action_state 0 | create |  | 0 Requested: courtship running | The pair is valid: old spouse links are cleared and the courtship begins. | `requested_state = 0` | `gm_LookupEntityRecordById` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` `he_StartHandlungSearch` `he_fn_Handlung` `gm_AddTime` `gm_CalcWerbungSteps` `he_RollTripletEventScores` `cm_SendSetHE` | `he_AllocWerbung:42` |
 
 ## Events
 
@@ -69,10 +69,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_StartCourtship` | C source | EXACT | GOLDTL `0x0054c800` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_AllocWerbung` | C source | EXACT | GOLDTL `0x0054c800` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 
 ## Notes
 
 - Create handler registered for action kind 0x41; the per-step handler is he_RunWerbung, which owns the states after this decision.
-- he_StartCourtship:19-32 write -1 to field 0x5c (spouse_entity_id) of each party that has a spouse before the duplicate scan, so the links are cleared even when the action is then rejected.
+- he_AllocWerbung:19-32 write -1 to field 0x5c (spouse_entity_id) of each party that has a spouse before the duplicate scan, so the links are cleared even when the action is then rejected.
 - The duplicate scan includes the new record itself; it matches only when its f_b0 equals the suitor's own id.

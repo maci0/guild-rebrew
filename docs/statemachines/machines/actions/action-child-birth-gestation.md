@@ -54,13 +54,13 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `step` | state 1 dispatch | One dispatch of he_RunChildBirth with action_state 1 and a living couple. |
+| `step` | state 1 dispatch | One dispatch of he_RunNachwuchs with action_state 1 and a living couple. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunChildBirth` | native disassembly | EXACT | GOLDTL `0x005513d0` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_RunNachwuchs` | native disassembly | EXACT | GOLDTL `0x005513d0` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 
 ## Notes
 

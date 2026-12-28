@@ -76,9 +76,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Record allocated | create | `duplicate` | Record freed | This employee is already being promoted, so the second order is dropped. |  | `he_StartHandlungSearch` `he_FreeHandlungsEinheit` | `he_StartBefoerdern:8` |
-| 1 | Record allocated | create | `!target_found` | Record freed | The employee does not exist, so the order is dropped. |  | `he_FreeHandlungsEinheit` | `he_StartBefoerdern:17` |
-| 2 | Record allocated | create |  | 0 Apply role change | The promotion starts and the employee is marked as busy. +0xb0 = -1, due time = now + 1 second. With flags & 2 it sets bit 0x1000000 at entity+0x1cc. | `busy_bit = host` | `gm_AddTime` `cm_RequestChangeBits` | `he_StartBefoerdern:21` |
+| 0 | Record allocated | create | `duplicate` | Record freed | This employee is already being promoted, so the second order is dropped. |  | `he_StartHandlungSearch` `he_FreeHandlungsEinheit` | `he_AllocBefoerdern:8` |
+| 1 | Record allocated | create | `!target_found` | Record freed | The employee does not exist, so the order is dropped. |  | `he_FreeHandlungsEinheit` | `he_AllocBefoerdern:17` |
+| 2 | Record allocated | create |  | 0 Apply role change | The promotion starts and the employee is marked as busy. +0xb0 = -1, due time = now + 1 second. With flags & 2 it sets bit 0x1000000 at entity+0x1cc. | `busy_bit = host` | `gm_AddTime` `cm_RequestChangeBits` | `he_AllocBefoerdern:21` |
 | 3 | any state | cancel |  | -2 Owner invalid | The owner entity of the action no longer exists or was replaced. The framework marks the record so the handler removes it on this dispatch. Kind 0x32 is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction:41` |
 | 4 | any state | abort |  | -1 Cancelled | Another part of the game cancels this action. The handler sees the cancel value on its next dispatch. |  |  | `cm_ExSetHE:19` |
 | 5 | any state | tick | `cmd_done && !target_found` | Record freed | Target entity gone: free without clearing the bit. |  | `he_FreeHandlungsEinheit` | `he_RunBefoerdern:128` |
@@ -135,7 +135,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `he_RunBefoerdern` | C source | EXACT | GOLDTL `0x00566360` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
-| `he_StartBefoerdern` | C source | EXACT | GOLDTL `0x005662a0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_AllocBefoerdern` | C source | EXACT | GOLDTL `0x005662a0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 | `he_CancelInvalidBuildingAction` | C source | EXACT | GOLDTL `0x00546be0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
 | `cm_ExSetHE` | C source | EXACT | GOLDTL `0x004c9340` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 

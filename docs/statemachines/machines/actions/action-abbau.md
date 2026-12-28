@@ -43,7 +43,7 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| 0 Created | `0` | initial | The mining job was just ordered, but nobody has dug yet. he_StartAbbau loaded the work counter, set the favor bonus (+0xc4) and made the job due one time step after its start time. Its he_AssignActionSlot loop only reaches entities that already point at this record, for which the call changes nothing. |  |
+| 0 Created | `0` | initial | The mining job was just ordered, but nobody has dug yet. he_AllocAbbau loaded the work counter, set the favor bonus (+0xc4) and made the job due one time step after its start time. Its he_AssignActionSlot loop only reaches entities that already point at this record, for which the call changes nothing. |  |
 | 1 Mining | `1` | normal | Workers present. Every 60 worked minutes the favor bonus is recomputed and worker fatigue is copied. |  |
 | 2 No workers | `2` | normal | Both worker counts are zero. The next dispatch, normally the next game tick since the due time is not moved, frees the job unless a worker was assigned meanwhile. |  |
 | -2 Owner invalid | `-2` | normal | The owner of the mining job no longer exists. The next dispatch releases the workers. Set by he_CancelInvalidBuildingAction. |  |
@@ -89,7 +89,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `he_RunAbbau` | C source | EXACT | GOLDTL `0x00571240` | [`he_core.c`](../../../../src/Develop/DieGildeAddOn/messages/he_core.c) |
-| `he_StartAbbau` | C source | EXACT | GOLDTL `0x00571140` | [`he_core.c`](../../../../src/Develop/DieGildeAddOn/messages/he_core.c) |
+| `he_AllocAbbau` | C source | EXACT | GOLDTL `0x00571140` | [`he_core.c`](../../../../src/Develop/DieGildeAddOn/messages/he_core.c) |
 | `he_CancelInvalidBuildingAction` | C source | EXACT | GOLDTL `0x00546be0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
 
 ## Notes

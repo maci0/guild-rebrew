@@ -4,7 +4,7 @@ Generated from [`data/actions/he-run-suchen.json`](../../data/actions/he-run-suc
 
 [Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
 
-Runs action kind 8 (0x08, HE_VORKOMMEN_SUCHEN, search for deposits, in he_ActionNames). Workers of a building search for a good. he_StartSuchen sets the due time four hours plus up to 59 minutes after the start. When due, the found amount is credited through cm_SendSellObjekt, the owner is told and the workers are released.
+Runs action kind 8 (0x08, HE_VORKOMMEN_SUCHEN, search for deposits, in he_ActionNames). Workers of a building search for a good. he_AllocVorkommenSuchen sets the due time four hours plus up to 59 minutes after the start. When due, the found amount is credited through cm_SendSellObjekt, the owner is told and the workers are released.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/he-run-suchen)
 
@@ -76,7 +76,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `he_RunVorkommenSuchen` | C source | EXACT | GOLDTL `0x005727f0` | [`he_core.c`](../../../../src/Develop/DieGildeAddOn/messages/he_core.c) |
-| `he_StartSuchen` | C source | EXACT | GOLDTL `0x00572780` | [`he_core.c`](../../../../src/Develop/DieGildeAddOn/messages/he_core.c) |
+| `he_AllocVorkommenSuchen` | C source | EXACT | GOLDTL `0x00572780` | [`he_core.c`](../../../../src/Develop/DieGildeAddOn/messages/he_core.c) |
 
 ## Notes
 

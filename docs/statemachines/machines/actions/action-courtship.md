@@ -74,10 +74,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Record allocated | create | `!creator` | 0 Courting, daily check | This peer did not create the courtship, so it does not set it up. action_state = 0, nothing else. |  |  | `he_StartCourtship:8` |
-| 1 | Record allocated | create | `creator && !actors_ok` | -1 Cancelled | Due in 2 minutes, cm_SendSetHE(-1). |  | `cm_SendSetHE` | `he_StartCourtship:16` |
-| 2 | Record allocated | create | `creator && rival_action` | -1 Cancelled | Existing spouse entries of both entities are cleared first (he_StartCourtship:19-32). |  | `he_StartHandlungSearch` `cm_SendSetHE` | `he_StartCourtship:38` |
-| 3 | Record allocated | create | `creator` | 0 Courting, daily check | The courtship begins, and from tomorrow at 08:00 it is judged daily. Existing spouse entries (+0x5c) of both entities were set to -1 before the rival check (he_StartCourtship:19-32). +0xba = 0, +0xbb = 0. he_RollTripletEventScores fills three gift options at +0xbc and their prices at +0xc0. | `steps_done = 0`<br>`steps_required = calc_steps` | `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` `he_StartHandlungSearch` `gm_CalcWerbungSteps` `he_RollTripletEventScores` `cm_SendSetHE` | `he_StartCourtship:53` |
+| 0 | Record allocated | create | `!creator` | 0 Courting, daily check | This peer did not create the courtship, so it does not set it up. action_state = 0, nothing else. |  |  | `he_AllocWerbung:8` |
+| 1 | Record allocated | create | `creator && !actors_ok` | -1 Cancelled | Due in 2 minutes, cm_SendSetHE(-1). |  | `cm_SendSetHE` | `he_AllocWerbung:16` |
+| 2 | Record allocated | create | `creator && rival_action` | -1 Cancelled | Existing spouse entries of both entities are cleared first (he_AllocWerbung:19-32). |  | `he_StartHandlungSearch` `cm_SendSetHE` | `he_AllocWerbung:38` |
+| 3 | Record allocated | create | `creator` | 0 Courting, daily check | The courtship begins, and from tomorrow at 08:00 it is judged daily. Existing spouse entries (+0x5c) of both entities were set to -1 before the rival check (he_AllocWerbung:19-32). +0xba = 0, +0xbb = 0. he_RollTripletEventScores fills three gift options at +0xbc and their prices at +0xc0. | `steps_done = 0`<br>`steps_required = calc_steps` | `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` `he_StartHandlungSearch` `gm_CalcWerbungSteps` `he_RollTripletEventScores` `cm_SendSetHE` | `he_AllocWerbung:53` |
 | 4 | any state | cancel |  | -2 Cancelled by framework | Kind 0x41 is in the list of kinds cancelled when the owner is dead. |  |  | `he_CancelInvalidBuildingAction:41` |
 | 5 | -1 Cancelled | tick |  | Record freed | With flags & 2: if exactly one of the two entities still exists and has bit 0x40000 set, the bit is cleared (0x0054d723..0x0054d775). |  | `cm_RequestChangeBits` `he_FreeHandlungsEinheit` | `0x0054d77e` |
 | 6 | -2 Cancelled by framework | tick |  | Record freed | The framework cancelled the courtship. A leftover engagement mark on the remaining partner is removed and the record is released. |  | `cm_RequestChangeBits` `he_FreeHandlungsEinheit` | `0x0054d77e` |
@@ -103,7 +103,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `create` | he_StartCourtship() | Create handler called from he_AllocHandlungsEinheit. |
+| `create` | he_AllocWerbung() | Create handler called from he_AllocHandlungsEinheit. |
 | `tick` | dispatch from he_Update | One call of the dispatch handler, made when gm_GameTime has passed the record's due time (+0x52). |
 | `cancel` | he_CancelInvalidBuildingAction writes -2 | The framework sets action_state = -2 and due_time = now when the owner entity slot is no longer valid. |
 | `set-he` | cm_ExSetHE with mode 2 or 3 | External state write. No sender found in the reviewed code. |
@@ -114,7 +114,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `replica` | input | bool | 0 |  | flags & 4 (+0x78): the record is a replica on a peer that does not drive the action. |
 | `cmd_done` | input | bool | 1 |  | pending_command_id (+0x84) is -1 or cm_GetCommandStatus(pending_command_id) != 0. |
-| `creator` | input | bool | 1 |  | flags & 2 (+0x78): this peer created the action. Set only on the peer that issued the create request. Requesters put bit 2 in the request (for example amt_SendAction0x45:13); cm_ExCreateEvent:19-22 replaces it by bit 4 (replica) on a networked client that runs the create command without a status cell, and cm_ExecCommand passes a status cell only for commands this client queued itself (cm_ExecCommand:77-82). Without a network socket (cm_ExCreateEvent:10) the bit stays as requested. he_StartCourtship only sets the action up when it is set. |
+| `creator` | input | bool | 1 |  | flags & 2 (+0x78): this peer created the action. Set only on the peer that issued the create request. Requesters put bit 2 in the request (for example amt_SendAction0x45:13); cm_ExCreateEvent:19-22 replaces it by bit 4 (replica) on a networked client that runs the create command without a status cell, and cm_ExecCommand passes a status cell only for commands this client queued itself (cm_ExecCommand:77-82). Without a network socket (cm_ExCreateEvent:10) the bit stays as requested. he_AllocWerbung only sets the action up when it is set. |
 | `actors_ok` | input | bool | 1 |  | Both entities (+0xac suitor, +0xb0 target) exist and have different gender. |
 | `rival_action` | input | bool | 0 |  | Create only: another action of kind 0x41 already targets the suitor (its +0xb0 equals the suitor id). |
 | `elig` | input | int | 1 | 0 = role levels too far apart, 1 = eligible, -1024 = -0x400 entity missing, -1025 = -0x401 suitor dead, -1026 = -0x402 target dead, -1027 = -0x403 target promised to another, -1028 = -0x404 suitor promised to another, -1029 = -0x405 suitor blocked (+0x1b1), -1030 = -0x406 target blocked (+0x1b1) | Result of gm_CanCourtEntity(suitor, target). |
@@ -133,7 +133,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `he_RunWerbung` | native disassembly | EXACT | GOLDTL `0x0054ca10` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
-| `he_StartCourtship` | C source | EXACT | GOLDTL `0x0054c800` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_AllocWerbung` | C source | EXACT | GOLDTL `0x0054c800` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 | `gm_CanCourtEntity` | C source | EXACT | GOLDTL `0x005d2950` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
 | `he_CancelInvalidBuildingAction` | C source | EXACT | GOLDTL `0x00546be0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
 | `cm_ExSetHE` | C source | EXACT | GOLDTL `0x004c9340` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
@@ -146,7 +146,7 @@ stateDiagram-v2
 ## Notes
 
 - The entry checks, the jump table at 0x0054d790, every cm_SendSetHE mode and the writes to +0xb8..+0xbb were checked against the GOLDTL disassembly at 0x0054ca10. They agree with the C body in he_RunWerbung.
-- States 2 and 3 are jump table entries that return (after pending_command_id was reset to -1). No writer of 2 or 3 was found in he_RunWerbung or he_StartCourtship.
+- States 2 and 3 are jump table entries that return (after pending_command_id was reset to -1). No writer of 2 or 3 was found in he_RunWerbung or he_AllocWerbung.
 - GOLD (0x00544a90) and GOLDTL (0x0054ca10) have the same instructions and the same jump table targets, compared one by one without absolute addresses, and one source file serves all clients. The machine therefore holds for GOLD as well.
 - gm_CanCourtEntity returns -0x400 (an entity is missing), -0x401 (suitor dead), -0x402 (target dead), -0x403 (target has another spouse entry), -0x404 (suitor has another spouse entry), -0x405 or -0x406 (suitor or target field +0x1b1 above 0), else 1 when the effective role levels differ by less than 6 and 0 otherwise. -0x404 is not tested by the handler and takes the same path as any other unlisted value: the step counter is compared without being advanced.
 - entity_state is the person kind byte +0x02: 5 is a computer dynasty, so only computer suitors get the random step bonus, and 6 is the local human player, who alone receives the text messages. Kind 7 (another human player) falls under the 1 in 4 rule.

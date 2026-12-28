@@ -9,7 +9,7 @@
   "stateVar": "((HE_ACTION_RECORD*) u)->action_state",
   "sources": [
     {
-      "function": "he_StartAction0x4b",
+      "function": "he_AllocFurchtEinfloessen",
       "module": "GOLDTL",
       "va": "0x005502d0",
       "basis": "source"
@@ -134,7 +134,7 @@
       "event": "create",
       "guard": "replica",
       "doc": "This peer only mirrors the action. It announces nothing and waits for the driving peer.",
-      "src": "he_StartAction0x4b:8"
+      "src": "he_AllocFurchtEinfloessen:8"
     },
     {
       "from": "unborn",
@@ -147,7 +147,7 @@
         "cm_SendSetHE"
       ],
       "doc": "One of the two characters does not exist, so the action is called off before anything is announced.",
-      "src": "he_StartAction0x4b:16"
+      "src": "he_AllocFurchtEinfloessen:16"
     },
     {
       "from": "unborn",
@@ -165,7 +165,7 @@
         "cm_SendSetHE"
       ],
       "doc": "The affected character, if it belongs to a player (entity_state 6 or 7), is told who acts against it and until when: due_time = now + 24 hours, message 0x1d64 (icon 0x5fb), cm_SendSetHE(0).",
-      "src": "he_StartAction0x4b:21"
+      "src": "he_AllocFurchtEinfloessen:21"
     },
     {
       "from": "unborn",
@@ -176,7 +176,7 @@
         "cm_SendSetHE"
       ],
       "doc": "The action is scheduled 24 hours ahead without an announcement from this peer.",
-      "src": "he_StartAction0x4b:26"
+      "src": "he_AllocFurchtEinfloessen:26"
     },
     {
       "from": "*",

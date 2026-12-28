@@ -5,7 +5,7 @@
   "parent": "action-record-lifecycle",
   "subsystem": "actions",
   "kind": "fsm",
-  "summary": "Action kind 0x28, HE_ERNTEN (harvest) in he_ActionNames: a worker harvests one plant of a building's plant map. he_StartErnten claims the plant and binds the worker; he_RunErnten then steps action_state 0 to 3, one state per call, with the due time at +0x52 setting the waits.",
+  "summary": "Action kind 0x28, HE_ERNTEN (harvest) in he_ActionNames: a worker harvests one plant of a building's plant map. he_AllocErnten claims the plant and binds the worker; he_RunErnten then steps action_state 0 to 3, one state per call, with the due time at +0x52 setting the waits.",
   "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
   "sources": [
     {
@@ -15,7 +15,7 @@
       "basis": "native"
     },
     {
-      "function": "he_StartErnten",
+      "function": "he_AllocErnten",
       "module": "GOLDTL",
       "va": "0x00565980",
       "basis": "source"
@@ -27,7 +27,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "he_StartErnten: building, plant and worker found, plant unclaimed, worker task_state not 0x28."
+      "doc": "he_AllocErnten: building, plant and worker found, plant unclaimed, worker task_state not 0x28."
     },
     {
       "name": "building_ok",
@@ -169,7 +169,7 @@
         "cm_SendChainRecordLookup"
       ],
       "doc": "Binds the worker to the action, sends the plant claim (lookup mode 1) and stores the command id in +0xc0. Due time is now plus 1 second.",
-      "src": "he_StartErnten:23"
+      "src": "he_AllocErnten:23"
     },
     {
       "from": "created",
@@ -187,7 +187,7 @@
         "he_FreeHandlungsEinheit"
       ],
       "doc": "The worker cannot harvest this plant, so the job is dropped. The building, plant or worker is missing, the plant is already claimed (+0x10 != -1) or the worker's task_state is already 0x28. When the building exists but the plant is missing or claimed, a found worker is first released with he_AssignActionSlot(building, 0, worker, 0); a worker already busy with task 0x28 is left bound.",
-      "src": "he_StartErnten:41"
+      "src": "he_AllocErnten:41"
     },
     {
       "from": "s0",

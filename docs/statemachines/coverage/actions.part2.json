@@ -12,7 +12,7 @@
     "reason": "Primary he_Run handler."
   },
   {
-    "functions": ["he_RunEntfuehrungHostage"],
+    "functions": ["he_RunSpielerEntfuehrt"],
     "verdict": "machine",
     "machine": "action-entfuehrung-hostage",
     "reason": "Primary he_Run handler."
@@ -108,7 +108,7 @@
     "machine": "action-grabpflege"
   },
   {
-    "functions": ["he_RunHandelsrouteTrade"],
+    "functions": ["he_RunAiWatchTransport"],
     "verdict": "machine",
     "machine": "action-handelsroute-trade"
   },
@@ -158,7 +158,7 @@
     "machine": "action-invitation"
   },
   {
-    "functions": ["he_RunKraeuter"],
+    "functions": ["he_RunKraeuterSammeln"],
     "verdict": "machine",
     "machine": "action-kraeuter"
   },
@@ -173,7 +173,7 @@
     "machine": "action-lager-erweitern"
   },
   {
-    "functions": ["he_RunLevelTraining"],
+    "functions": ["he_RunBerufsausbildung"],
     "verdict": "machine",
     "machine": "action-level-training"
   },
@@ -269,12 +269,12 @@
     "machine": "action-plague-event"
   },
   {
-    "functions": ["he_RunPoliticians"],
+    "functions": ["he_RunSimPoliticians"],
     "verdict": "machine",
     "machine": "action-politicians"
   },
   {
-    "functions": ["he_RunPredigt"],
+    "functions": ["he_RunGottesdienst"],
     "verdict": "machine",
     "machine": "action-predigt"
   },
@@ -433,7 +433,7 @@
     "reason": "Create handler of kind 0xa registered for he_RunNeueVorkommenSuchen; its body is empty, so it sets none of the machine's fields."
   },
   {
-    "functions": ["he_StartReparatur"],
+    "functions": ["he_AllocReparatur"],
     "verdict": "part-of",
     "machine": "action-objekt-reparatur"
   },

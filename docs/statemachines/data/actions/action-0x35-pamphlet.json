@@ -9,7 +9,7 @@
   "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
   "sources": [
     {
-      "function": "he_RunAction53",
+      "function": "he_RunPamphlet",
       "module": "GOLDTL",
       "va": "0x0054c500",
       "basis": "source"
@@ -213,7 +213,7 @@
       "to": "s0",
       "event": "tick",
       "guard": "replica || !cmd_done",
-      "src": "he_RunAction53:18",
+      "src": "he_RunPamphlet:18",
       "doc": "Either this peer only mirrors the action, or the last state change is still on its way through the network. Nothing happens."
     },
     {
@@ -225,7 +225,7 @@
         "gm_AddTime",
         "cm_SendSetHE"
       ],
-      "src": "he_RunAction53:28",
+      "src": "he_RunPamphlet:28",
       "doc": "The victim died or left during the campaign. The campaign ends."
     },
     {
@@ -241,7 +241,7 @@
         "gm_AddTime",
         "cm_SendSetHE"
       ],
-      "src": "he_RunAction53:69",
+      "src": "he_RunPamphlet:69",
       "doc": "The 24 hours are over. A last group of townspeople is reached and the campaign ends."
     },
     {
@@ -260,7 +260,7 @@
         "gm_AddTime"
       ],
       "doc": "The pamphlet reaches up to 16 more townspeople, who now like the victim less. For each person the favor delta = (int)(-gm_BlendWeights(owner skill, person skill 4) * 10 + 1) * mult, with mult = 2 when the owner holds special object 0x2c5. The loop stops after 16 slots; due_time = now + 1 hour is written, see notes.",
-      "src": "he_RunAction53:65"
+      "src": "he_RunPamphlet:65"
     },
     {
       "from": "s0",
@@ -270,7 +270,7 @@
         "gm_AddTime"
       ],
       "doc": "Everybody in town has been reached, but the 24 hours are not over. The campaign sleeps for 1 hour and checks again.",
-      "src": "he_RunAction53:65"
+      "src": "he_RunPamphlet:65"
     },
     {
       "from": "*",
@@ -286,7 +286,7 @@
       "calls": [
         "he_FreeHandlungsEinheit"
       ],
-      "src": "he_RunAction53:15",
+      "src": "he_RunPamphlet:15",
       "doc": "The action is over. Its record is released and the slot can be reused."
     },
     {
@@ -296,12 +296,12 @@
       "calls": [
         "he_FreeHandlungsEinheit"
       ],
-      "src": "he_RunAction53:15",
+      "src": "he_RunPamphlet:15",
       "doc": "The action is over. Its record is released and the slot can be reused."
     }
   ],
   "notes": [
-    "The first dispatch comes 1 minute after creation. After each batch he_RunAction53:63-66 sets due_time = now + 1 hour while the end time has not passed, so about 25 * 16 = 400 of the 768 slots are reached before the 24 hours end. This reading is from the matched C (RELOC) and was not cross-checked in the binary.",
-    "On a replica the create handler initialises nothing; the state stays 0 from he_AllocHandlungsEinheit and the handler returns at he_RunAction53:18 until cm_ExSetHE delivers -1."
+    "The first dispatch comes 1 minute after creation. After each batch he_RunPamphlet:63-66 sets due_time = now + 1 hour while the end time has not passed, so about 25 * 16 = 400 of the 768 slots are reached before the 24 hours end. This reading is from the matched C (RELOC) and was not cross-checked in the binary.",
+    "On a replica the create handler initialises nothing; the state stays 0 from he_AllocHandlungsEinheit and the handler returns at he_RunPamphlet:18 until cm_ExSetHE delivers -1."
   ]
 }

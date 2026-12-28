@@ -316,7 +316,7 @@ int rndv_AllocRandomEvents(int maxExtra, int entityId);
 void gm_UpdateActiveEntities(void);
 int gv_RequestActivateSection(char* owner, char* entity, int fieldType);
 void he_AllocDunkleEcke(char* u);
-void he_RunApTraitAction(char* t);
+void he_RunUni(char* t);
 void he_RunTimedEffectAction(char* action);
 void ch_UsingGate(char* ev);
 unsigned int ai_MatchesBuildingFilter(short* requester, int* filterSpec, unsigned char* gebaeude);
@@ -360,7 +360,7 @@ void gm_ComputeCannonShotStats(int value, int* out);
 
 #ifndef REBREW_SERVER
 int gm_HandleBecircen(char* e, char* o);
-void he_AllocPredigt(char* u);
+void he_AllocGottesdienst(char* u);
 #endif
 
 #ifndef REBREW_SERVER

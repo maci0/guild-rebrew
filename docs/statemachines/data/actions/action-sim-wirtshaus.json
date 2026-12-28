@@ -9,7 +9,7 @@
   "stateVar": "((HE_ACTION_RECORD*) action)->f_ac (next entity slot)",
   "sources": [
     {
-      "function": "he_InitSimulateWirtshaus",
+      "function": "he_AllocSimWirtshaus",
       "module": "GOLDTL",
       "va": "0x00555440",
       "basis": "source"
@@ -53,7 +53,7 @@
   "events": [
     {
       "id": "init",
-      "label": "he_InitSimulateWirtshaus()",
+      "label": "he_AllocSimWirtshaus()",
       "doc": "The standing action is created at the start of a player turn (player-turn-begin) when none exists."
     },
     {
@@ -89,7 +89,7 @@
       "actions": [
         "cursor = 0"
       ],
-      "src": "he_InitSimulateWirtshaus:3",
+      "src": "he_AllocSimWirtshaus:3",
       "doc": "The action is stamped with the current game time, its due fields +0x56 and +0x58 are set to 0x16 and 0x1e, and the cursor and +0xb0 start at 0."
     },
     {

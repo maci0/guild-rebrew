@@ -15,7 +15,7 @@
       "basis": "source"
     },
     {
-      "function": "he_StartHeilen",
+      "function": "he_AllocHeilen",
       "module": "GOLDTL",
       "va": "0x0056db10",
       "basis": "source"
@@ -59,7 +59,7 @@
       "role": "internal",
       "type": "int",
       "init": 200,
-      "doc": "+0xb0 read as unsigned. he_StartHeilen sets it to 200."
+      "doc": "+0xb0 read as unsigned. he_AllocHeilen sets it to 200."
     },
     {
       "name": "message_shown",
@@ -87,7 +87,7 @@
       "id": "s0",
       "label": "0 Healing",
       "value": "0",
-      "doc": "The patient is being treated and recovers step by step. he_StartHeilen assigned the patient to the action slot, set +0xb0 = 200 and stored now in +0x44, +0x52, +0x60 and now + 400 minutes in +0xb4."
+      "doc": "The patient is being treated and recovers step by step. he_AllocHeilen assigned the patient to the action slot, set +0xb0 = 200 and stored now in +0x44, +0x52, +0x60 and now + 400 minutes in +0xb4."
     },
     {
       "id": "s1",
@@ -205,7 +205,7 @@
     }
   ],
   "notes": [
-    "The time now + 400 that he_StartHeilen stores at +0xb4 is not read by he_RunHeilen.",
+    "The time now + 400 that he_AllocHeilen stores at +0xb4 is not read by he_RunHeilen.",
     "The budget is compared as unsigned and reduced by a float step, so it can wrap below zero in the native code; the simulator uses signed arithmetic and treats budget <= 0 as used up.",
     "Other action_state values return without effect (he_RunHeilen:58).",
     "he_RunHeilen: GOLD 0x005658c0, GOLDDE 0x00565620, GOLDTL 0x0056dc30 and GOLDDETL 0x00553c30."

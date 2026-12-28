@@ -15,7 +15,7 @@
       "basis": "source"
     },
     {
-      "function": "he_StartHausbrand",
+      "function": "he_AllocEvtBrand",
       "module": "GOLDTL",
       "va": "0x0056ce70",
       "basis": "source"
@@ -71,7 +71,7 @@
       "id": "st0",
       "label": "0 Not burning",
       "value": "0",
-      "doc": "The building is about to catch fire, but no flame is visible yet. he_StartHausbrand sets the stage byte to 0."
+      "doc": "The building is about to catch fire, but no flame is visible yet. he_AllocEvtBrand sets the stage byte to 0."
     },
     {
       "id": "st1",

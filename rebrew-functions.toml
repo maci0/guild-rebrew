@@ -276809,12 +276809,12 @@ updated_by = "test"
 ["GOLD.0x005426d0"]
 size = 246
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-symbol = "_he_AllocPredigt"
+symbol = "_he_AllocGottesdienst"
 kind = "FUNCTION"
-name = "he_AllocPredigt"
+name = "he_AllocGottesdienst"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_AllocPredigt.c"
 
@@ -276843,11 +276843,11 @@ measured_at = "2026-12-27T14:12:34+00:00"
 ["GOLD.0x005427d0"]
 size = 965
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-name = "he_RunPredigt"
-symbol = "_he_RunPredigt"
+name = "he_RunGottesdienst"
+symbol = "_he_RunGottesdienst"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_RunPredigt.c"
@@ -276949,11 +276949,11 @@ updated_by = "test"
 ["GOLD.0x00542ba0"]
 size = 511
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-name = "he_StartCourtTrial"
-symbol = "_he_StartCourtTrial"
+name = "he_AllocProzess"
+symbol = "_he_AllocProzess"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartCourtTrial.c"
@@ -277557,12 +277557,12 @@ kind = "FUNCTION"
 ["GOLD.0x005438f0"]
 size = 288
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-name = "he_StartFest"
+name = "he_AllocFest"
 kind = "FUNCTION"
-symbol = "_he_StartFest"
+symbol = "_he_AllocFest"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartFest.c"
 
@@ -277591,12 +277591,12 @@ measured_at = "2026-12-27T14:12:34+00:00"
 ["GOLD.0x00543a10"]
 size = 754
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:51:27+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-symbol = "_he_UpdateFest"
+symbol = "_he_RunFest"
 kind = "FUNCTION"
-name = "he_UpdateFest"
+name = "he_RunFest"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_UpdateFest.c"
 
@@ -277759,12 +277759,12 @@ measured_at = "2026-12-27T14:12:34+00:00"
 ["GOLD.0x00544580"]
 size = 533
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-symbol = "_he_RunAction53"
+symbol = "_he_RunPamphlet"
 kind = "FUNCTION"
-name = "he_RunAction53"
+name = "he_RunPamphlet"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_RunAction53.c"
 
@@ -277827,12 +277827,12 @@ measured_at = "2026-12-27T14:12:34+00:00"
 ["GOLD.0x00544880"]
 size = 516
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-name = "he_StartCourtship"
+name = "he_AllocWerbung"
 kind = "FUNCTION"
-symbol = "_he_StartCourtship"
+symbol = "_he_AllocWerbung"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartCourtship.c"
 
@@ -278949,12 +278949,12 @@ measured_at = "2026-12-27T14:12:34+00:00"
 ["GOLD.0x00548360"]
 size = 283
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-symbol = "_he_StartAction0x4b"
+symbol = "_he_AllocFurchtEinfloessen"
 kind = "FUNCTION"
-name = "he_StartAction0x4b"
+name = "he_AllocFurchtEinfloessen"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartAction0x4b.c"
 
@@ -279951,12 +279951,12 @@ measured_at = "2026-12-27T14:12:34+00:00"
 ["GOLD.0x00549370"]
 size = 639
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-name = "he_RunChildBirth"
+name = "he_RunNachwuchs"
 kind = "FUNCTION"
-symbol = "_he_RunChildBirth"
+symbol = "_he_RunNachwuchs"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_RunChildBirth.c"
 
@@ -279991,12 +279991,12 @@ updated_by = "test"
 ["GOLD.0x005495f0"]
 size = 135
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-name = "he_AllocLevelTraining"
+name = "he_AllocBerufsausbildung"
 kind = "FUNCTION"
-symbol = "_he_AllocLevelTraining"
+symbol = "_he_AllocBerufsausbildung"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_AllocLevelTraining.c"
 
@@ -280025,11 +280025,11 @@ measured_at = "2026-12-27T14:12:34+00:00"
 ["GOLD.0x00549680"]
 size = 697
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-name = "he_RunLevelTraining"
-symbol = "_he_RunLevelTraining"
+name = "he_RunBerufsausbildung"
+symbol = "_he_RunBerufsausbildung"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_RunLevelTraining.c"
@@ -280125,12 +280125,12 @@ kind = "FUNCTION"
 ["GOLD.0x00549940"]
 size = 118
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-symbol = "_he_AllocApTraitAction"
+symbol = "_he_AllocUni"
 kind = "FUNCTION"
-name = "he_AllocApTraitAction"
+name = "he_AllocUni"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_AllocApTraitAction.c"
 
@@ -280159,11 +280159,11 @@ measured_at = "2026-12-27T14:12:34+00:00"
 ["GOLD.0x005499c0"]
 size = 510
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-name = "he_RunApTraitAction"
-symbol = "_he_RunApTraitAction"
+name = "he_RunUni"
+symbol = "_he_RunUni"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_RunApTraitAction.c"
@@ -280265,11 +280265,11 @@ updated_by = "test"
 ["GOLD.0x00549bc0"]
 size = 304
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-symbol = "_he_AllocTalentBoost"
-name = "he_AllocTalentBoost"
+symbol = "_he_AllocTalentSpieler"
+name = "he_AllocTalentSpieler"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_AllocTalentBoost.c"
@@ -280507,12 +280507,12 @@ kind = "FUNCTION"
 ["GOLD.0x0054a1c0"]
 size = 161
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-symbol = "_he_AllocPlagueEvent"
+symbol = "_he_AllocEvtPest"
 kind = "FUNCTION"
-name = "he_AllocPlagueEvent"
+name = "he_AllocEvtPest"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_AllocPlagueEvent.c"
 
@@ -281650,12 +281650,12 @@ measured_at = "2026-12-27T14:12:34+00:00"
 ["GOLD.0x0054d3e0"]
 size = 76
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-symbol = "_he_InitSimulateWirtshaus"
+symbol = "_he_AllocSimWirtshaus"
 kind = "FUNCTION"
-name = "he_InitSimulateWirtshaus"
+name = "he_AllocSimWirtshaus"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_InitSimulateWirtshaus.c"
 
@@ -282209,11 +282209,11 @@ measured_at = "2026-12-27T14:12:34+00:00"
 ["GOLD.0x0054e110"]
 size = 2224
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:10+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-name = "he_RunCityPopulationEvent"
-symbol = "_he_RunCityPopulationEvent"
+name = "he_RunSimEinwanderung"
+symbol = "_he_RunSimEinwanderung"
 kind = "FUNCTION"
 similarity = 98.132935
 moved_from = "src/Develop/DieGildeAddOn/game/he_RunCityPopulationEvent.c"
@@ -282355,11 +282355,11 @@ measured_at = "2026-12-27T14:12:34+00:00"
 ["GOLD.0x0054eae0"]
 size = 742
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:13+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-name = "he_RunAction0x6f"
-symbol = "_he_RunAction0x6f"
+name = "he_RunGeliebte"
+symbol = "_he_RunGeliebte"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_RunAction0x6f.c"
@@ -283025,12 +283025,12 @@ measured_at = "2026-12-27T14:12:34+00:00"
 ["GOLD.0x005500d0"]
 size = 145
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:13+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-symbol = "_he_AllocUnkendunk"
+symbol = "_he_AllocPotionUnkendunk"
 kind = "FUNCTION"
-name = "he_AllocUnkendunk"
+name = "he_AllocPotionUnkendunk"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_AllocUnkendunk.c"
 
@@ -284176,12 +284176,12 @@ updated_by = "test"
 ["GOLD.0x00551dc0"]
 size = 396
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:14+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-symbol = "_he_RunPoliticians"
+symbol = "_he_RunSimPoliticians"
 kind = "FUNCTION"
-name = "he_RunPoliticians"
+name = "he_RunSimPoliticians"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_RunPoliticians.c"
 
@@ -286978,12 +286978,12 @@ updated_by = "test"
 ["GOLD.0x00557010"]
 size = 270
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:06:17+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_actions.c"
-symbol = "_he_StartReparatur"
+symbol = "_he_AllocReparatur"
 kind = "FUNCTION"
-name = "he_StartReparatur"
+name = "he_AllocReparatur"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartReparatur.c"
 
@@ -287046,12 +287046,12 @@ measured_at = "2026-12-27T14:12:35+00:00"
 ["GOLD.0x005573b0"]
 size = 48
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:06:17+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_actions.c"
-name = "he_StartEventMessagebox"
+name = "he_AllocMessageBox"
 kind = "FUNCTION"
-symbol = "_he_StartEventMessagebox"
+symbol = "_he_AllocMessageBox"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_event_messagebox.c"
 
@@ -287120,11 +287120,11 @@ updated_by = "test"
 ["GOLD.0x00557af0"]
 size = 644
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:06:17+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_actions.c"
-name = "he_RunBuildingExpansion"
-symbol = "_he_RunBuildingExpansion"
+name = "he_RunLagerslotsBauen"
+symbol = "_he_RunLagerslotsBauen"
 kind = "FUNCTION"
 similarity = 97.038724
 moved_from = "src/Develop/DieGildeAddOn/game/he_RunBuildingExpansion.c"
@@ -287431,12 +287431,12 @@ updated_by = "test"
 ["GOLD.0x00557fc0"]
 size = 167
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:06:17+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_actions.c"
-symbol = "_he_StartKraeuter"
+symbol = "_he_AllocKraeuterSammeln"
 kind = "FUNCTION"
-name = "he_StartKraeuter"
+name = "he_AllocKraeuterSammeln"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartKraeuter.c"
 
@@ -287465,11 +287465,11 @@ measured_at = "2026-12-27T14:12:35+00:00"
 ["GOLD.0x00558070"]
 size = 1700
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:06:17+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_actions.c"
-name = "he_RunKraeuter"
-symbol = "_he_RunKraeuter"
+name = "he_RunKraeuterSammeln"
+symbol = "_he_RunKraeuterSammeln"
 kind = "FUNCTION"
 similarity = 97.891036
 moved_from = "src/Develop/DieGildeAddOn/game/he_RunKraeuter.c"
@@ -287638,12 +287638,12 @@ measured_at = "2026-12-27T14:12:35+00:00"
 ["GOLD.0x00558b10"]
 size = 378
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:06:17+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_actions.c"
-symbol = "_he_InitTrainieren"
+symbol = "_he_AllocSpielerTrainieren"
 kind = "FUNCTION"
-name = "he_InitTrainieren"
+name = "he_AllocSpielerTrainieren"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_InitTrainieren.c"
 
@@ -288475,11 +288475,11 @@ kind = "FUNCTION"
 ["GOLD.0x0055b630"]
 size = 336
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:06:17+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_actions.c"
-name = "he_StartGebaeudeReparieren"
-symbol = "_he_StartGebaeudeReparieren"
+name = "he_AllocGebRenovieren"
+symbol = "_he_AllocGebRenovieren"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartGebaeudeReparieren.c"
@@ -289642,12 +289642,12 @@ measured_at = "2026-12-27T14:12:35+00:00"
 ["GOLD.0x0055d710"]
 size = 299
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:06:17+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_actions.c"
-name = "he_StartErnten"
+name = "he_AllocErnten"
 kind = "FUNCTION"
-symbol = "_he_StartErnten"
+symbol = "_he_AllocErnten"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartErnten.c"
 
@@ -289888,12 +289888,12 @@ kind = "FUNCTION"
 ["GOLD.0x0055dff0"]
 size = 180
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:06:17+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_actions.c"
-symbol = "_he_StartBefoerdern"
+symbol = "_he_AllocBefoerdern"
 kind = "FUNCTION"
-name = "he_StartBefoerdern"
+name = "he_AllocBefoerdern"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartBefoerdern.c"
 
@@ -290824,12 +290824,12 @@ updated_by = "test"
 ["GOLD.0x00560b10"]
 size = 209
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:06:17+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_actions.c"
-symbol = "_he_StartEntfuehren"
+symbol = "_he_AllocEntfuehren"
 kind = "FUNCTION"
-name = "he_StartEntfuehren"
+name = "he_AllocEntfuehren"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartEntfuehren.c"
 
@@ -290998,11 +290998,11 @@ measured_at = "2026-12-27T14:12:35+00:00"
 ["GOLD.0x00561480"]
 size = 723
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:06:17+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_actions.c"
-name = "he_RunEntfuehrungHostage"
-symbol = "_he_RunEntfuehrungHostage"
+name = "he_RunSpielerEntfuehrt"
+symbol = "_he_RunSpielerEntfuehrt"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_RunEntfuehrungHostage.c"
@@ -291210,12 +291210,12 @@ updated_by = "test"
 ["GOLD.0x00561c40"]
 size = 120
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:06:17+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_actions.c"
-name = "he_StartEinbruch"
+name = "he_AllocEinbruch"
 kind = "FUNCTION"
-symbol = "_he_StartEinbruch"
+symbol = "_he_AllocEinbruch"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_RunEinbruch.c"
 
@@ -291776,12 +291776,12 @@ updated_by = "test"
 ["GOLD.0x00564580"]
 size = 500
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:06:17+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_actions.c"
-symbol = "_he_StartFireEvent"
+symbol = "_he_AllocEvtGrossBrand"
 kind = "FUNCTION"
-name = "he_StartFireEvent"
+name = "he_AllocEvtGrossBrand"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartFireEvent.c"
 
@@ -291916,11 +291916,11 @@ updated_by = "test"
 ["GOLD.0x00564b00"]
 size = 332
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:06:17+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_actions.c"
-name = "he_StartHausbrand"
-symbol = "_he_StartHausbrand"
+name = "he_AllocEvtBrand"
+symbol = "_he_AllocEvtBrand"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartHausbrand.c"
@@ -292128,12 +292128,12 @@ updated_by = "test"
 ["GOLD.0x00565550"]
 size = 347
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:06:17+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_actions.c"
-symbol = "_he_StartWeatherStorm"
+symbol = "_he_AllocEvtWirbelsturm"
 kind = "FUNCTION"
-name = "he_StartWeatherStorm"
+name = "he_AllocEvtWirbelsturm"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartWeatherStorm.c"
 
@@ -292162,12 +292162,12 @@ measured_at = "2026-12-27T14:12:35+00:00"
 ["GOLD.0x005656b0"]
 size = 232
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:06:17+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_actions.c"
-symbol = "_he_RunWeatherStorm"
+symbol = "_he_RunEvtWirbelsturm"
 kind = "FUNCTION"
-name = "he_RunWeatherStorm"
+name = "he_RunEvtWirbelsturm"
 similarity = 89.156626
 moved_from = "src/Develop/DieGildeAddOn/game/he_RunWeatherStorm.c"
 
@@ -292196,12 +292196,12 @@ measured_at = "2026-12-27T14:12:35+00:00"
 ["GOLD.0x005657a0"]
 size = 273
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:06:17+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_actions.c"
-symbol = "_he_StartHeilen"
+symbol = "_he_AllocHeilen"
 kind = "FUNCTION"
-name = "he_StartHeilen"
+name = "he_AllocHeilen"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartHeilen.c"
 
@@ -292264,12 +292264,12 @@ measured_at = "2026-12-27T14:12:35+00:00"
 ["GOLD.0x00565af0"]
 size = 236
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:06:17+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:13+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_actions.c"
-symbol = "_he_StartInitBetrieb"
+symbol = "_he_AllocInitBetrieb"
 kind = "FUNCTION"
-name = "he_StartInitBetrieb"
+name = "he_AllocInitBetrieb"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartInitBetrieb.c"
 
@@ -292366,12 +292366,12 @@ measured_at = "2026-12-27T14:12:35+00:00"
 ["GOLD.0x00565e00"]
 size = 428
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:06:17+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:13+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_actions.c"
-symbol = "_he_RunDeathAnimation"
+symbol = "_he_RunDiePlayer"
 kind = "FUNCTION"
-name = "he_RunDeathAnimation"
+name = "he_RunDiePlayer"
 similarity = 93.055555
 moved_from = "src/Develop/DieGildeAddOn/game/he_RunDeathAnimation.c"
 
@@ -292434,12 +292434,12 @@ measured_at = "2026-12-27T14:12:35+00:00"
 ["GOLD.0x00566050"]
 size = 1312
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:06:17+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:13+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_actions.c"
-name = "he_RunCharacterDeath"
+name = "he_RunKillPlayer"
 kind = "FUNCTION"
-symbol = "_he_RunCharacterDeath"
+symbol = "_he_RunKillPlayer"
 similarity = 95.833333
 moved_from = "src/Develop/DieGildeAddOn/game/he_RunCharacterDeath.c"
 
@@ -293398,12 +293398,12 @@ measured_at = "2026-12-27T14:12:35+00:00"
 ["GOLD.0x00568d80"]
 size = 243
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_core.c"
-name = "he_StartAbbau"
+name = "he_AllocAbbau"
 kind = "FUNCTION"
-symbol = "_he_StartAbbau"
+symbol = "_he_AllocAbbau"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartAbbau.c"
 
@@ -293643,12 +293643,12 @@ updated_by = "test"
 ["GOLD.0x0056a3a0"]
 size = 101
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_core.c"
-symbol = "_he_StartSuchen"
+symbol = "_he_AllocVorkommenSuchen"
 kind = "FUNCTION"
-name = "he_StartSuchen"
+name = "he_AllocVorkommenSuchen"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartSuchen.c"
 
@@ -293711,12 +293711,12 @@ measured_at = "2026-12-27T14:12:35+00:00"
 ["GOLD.0x0056a600"]
 size = 104
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_core.c"
-name = "he_StartResourceSuchen"
+name = "he_AllocNeueVorkommenSuchen"
 kind = "FUNCTION"
-symbol = "_he_StartResourceSuchen"
+symbol = "_he_AllocNeueVorkommenSuchen"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartResourceSuchen.c"
 
@@ -293962,11 +293962,11 @@ kind = "FUNCTION"
 ["GOLD.0x0056aa50"]
 size = 423
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_core.c"
-name = "he_StartHandelsrouteTrade"
-symbol = "_he_StartHandelsrouteTrade"
+name = "he_AllocAiWatchTransport"
+symbol = "_he_AllocAiWatchTransport"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartHandelsrouteTrade.c"
@@ -294068,11 +294068,11 @@ updated_by = "test"
 ["GOLD.0x0056ac00"]
 size = 2583
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_core.c"
-name = "he_RunHandelsrouteTrade"
-symbol = "_he_RunHandelsrouteTrade"
+name = "he_RunAiWatchTransport"
+symbol = "_he_RunAiWatchTransport"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_RunHandelsrouteTrade.c"
@@ -294174,11 +294174,11 @@ updated_by = "test"
 ["GOLD.0x0056b620"]
 size = 106
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_core.c"
-name = "he_StartAction0x0c"
-symbol = "_he_StartAction0x0c"
+name = "he_AllocObjektBauen"
+symbol = "_he_AllocObjektBauen"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartAction0x0c.c"
@@ -294273,12 +294273,12 @@ kind = "FUNCTION"
 ["GOLD.0x0056b690"]
 size = 380
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_core.c"
-symbol = "_he_RunAction0x0c"
+symbol = "_he_RunObjektBauen"
 kind = "FUNCTION"
-name = "he_RunAction0x0c"
+name = "he_RunObjektBauen"
 similarity = 94.023904
 moved_from = "src/Develop/DieGildeAddOn/game/he_RunAction0x0c.c"
 
@@ -497725,12 +497725,12 @@ measured_at = "2026-12-27T14:14:31+00:00"
 ["GOLDDE.0x00542490"]
 size = 246
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-name = "he_AllocPredigt"
+name = "he_AllocGottesdienst"
 kind = "FUNCTION"
-symbol = "_he_AllocPredigt"
+symbol = "_he_AllocGottesdienst"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_AllocPredigt.c"
 
@@ -497759,12 +497759,12 @@ measured_at = "2026-12-27T14:14:31+00:00"
 ["GOLDDE.0x00542590"]
 size = 965
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-name = "he_RunPredigt"
+name = "he_RunGottesdienst"
 kind = "FUNCTION"
-symbol = "_he_RunPredigt"
+symbol = "_he_RunGottesdienst"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_RunPredigt.c"
 
@@ -497793,12 +497793,12 @@ measured_at = "2026-12-27T14:14:31+00:00"
 ["GOLDDE.0x00542960"]
 size = 511
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-name = "he_StartCourtTrial"
+name = "he_AllocProzess"
 kind = "FUNCTION"
-symbol = "_he_StartCourtTrial"
+symbol = "_he_AllocProzess"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartCourtTrial.c"
 
@@ -497963,12 +497963,12 @@ measured_at = "2026-12-27T14:14:31+00:00"
 ["GOLDDE.0x005436a0"]
 size = 288
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-name = "he_StartFest"
+name = "he_AllocFest"
 kind = "FUNCTION"
-symbol = "_he_StartFest"
+symbol = "_he_AllocFest"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartFest.c"
 
@@ -497997,12 +497997,12 @@ measured_at = "2026-12-27T14:14:31+00:00"
 ["GOLDDE.0x005437c0"]
 size = 754
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:51:27+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-name = "he_UpdateFest"
+name = "he_RunFest"
 kind = "FUNCTION"
-symbol = "_he_UpdateFest"
+symbol = "_he_RunFest"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_UpdateFest.c"
 
@@ -498105,12 +498105,12 @@ measured_at = "2026-12-27T14:14:31+00:00"
 ["GOLDDE.0x00544330"]
 size = 533
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-name = "he_RunAction53"
+name = "he_RunPamphlet"
 kind = "FUNCTION"
-symbol = "_he_RunAction53"
+symbol = "_he_RunPamphlet"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_RunAction53.c"
 
@@ -498173,12 +498173,12 @@ measured_at = "2026-12-27T14:14:31+00:00"
 ["GOLDDE.0x00544630"]
 size = 516
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-name = "he_StartCourtship"
+name = "he_AllocWerbung"
 kind = "FUNCTION"
-symbol = "_he_StartCourtship"
+symbol = "_he_AllocWerbung"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartCourtship.c"
 
@@ -498797,12 +498797,12 @@ measured_at = "2026-12-27T14:14:31+00:00"
 ["GOLDDE.0x00548110"]
 size = 283
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-name = "he_StartAction0x4b"
+name = "he_AllocFurchtEinfloessen"
 kind = "FUNCTION"
-symbol = "_he_StartAction0x4b"
+symbol = "_he_AllocFurchtEinfloessen"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartAction0x4b.c"
 
@@ -499529,12 +499529,12 @@ measured_at = "2026-12-27T14:14:31+00:00"
 ["GOLDDE.0x00549120"]
 size = 639
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-name = "he_RunChildBirth"
+name = "he_RunNachwuchs"
 kind = "FUNCTION"
-symbol = "_he_RunChildBirth"
+symbol = "_he_RunNachwuchs"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_RunChildBirth.c"
 
@@ -499569,12 +499569,12 @@ updated_by = "test"
 ["GOLDDE.0x005493a0"]
 size = 135
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-name = "he_AllocLevelTraining"
+name = "he_AllocBerufsausbildung"
 kind = "FUNCTION"
-symbol = "_he_AllocLevelTraining"
+symbol = "_he_AllocBerufsausbildung"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_AllocLevelTraining.c"
 
@@ -499603,12 +499603,12 @@ measured_at = "2026-12-27T14:14:31+00:00"
 ["GOLDDE.0x00549430"]
 size = 697
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-name = "he_RunLevelTraining"
+name = "he_RunBerufsausbildung"
 kind = "FUNCTION"
-symbol = "_he_RunLevelTraining"
+symbol = "_he_RunBerufsausbildung"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_RunLevelTraining.c"
 
@@ -499637,12 +499637,12 @@ measured_at = "2026-12-27T14:14:31+00:00"
 ["GOLDDE.0x005496f0"]
 size = 118
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-name = "he_AllocApTraitAction"
+name = "he_AllocUni"
 kind = "FUNCTION"
-symbol = "_he_AllocApTraitAction"
+symbol = "_he_AllocUni"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_AllocApTraitAction.c"
 
@@ -499671,12 +499671,12 @@ measured_at = "2026-12-27T14:14:31+00:00"
 ["GOLDDE.0x00549770"]
 size = 510
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-name = "he_RunApTraitAction"
+name = "he_RunUni"
 kind = "FUNCTION"
-symbol = "_he_RunApTraitAction"
+symbol = "_he_RunUni"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_RunApTraitAction.c"
 
@@ -499705,12 +499705,12 @@ measured_at = "2026-12-27T14:14:31+00:00"
 ["GOLDDE.0x00549970"]
 size = 304
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-name = "he_AllocTalentBoost"
+name = "he_AllocTalentSpieler"
 kind = "FUNCTION"
-symbol = "_he_AllocTalentBoost"
+symbol = "_he_AllocTalentSpieler"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_AllocTalentBoost.c"
 
@@ -499809,12 +499809,12 @@ measured_at = "2026-12-27T14:14:31+00:00"
 ["GOLDDE.0x00549f70"]
 size = 161
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-name = "he_AllocPlagueEvent"
+name = "he_AllocEvtPest"
 kind = "FUNCTION"
-symbol = "_he_AllocPlagueEvent"
+symbol = "_he_AllocEvtPest"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_AllocPlagueEvent.c"
 
@@ -500491,12 +500491,12 @@ measured_at = "2026-12-27T14:14:31+00:00"
 ["GOLDDE.0x0054d190"]
 size = 76
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-name = "he_InitSimulateWirtshaus"
+name = "he_AllocSimWirtshaus"
 kind = "FUNCTION"
-symbol = "_he_InitSimulateWirtshaus"
+symbol = "_he_AllocSimWirtshaus"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_InitSimulateWirtshaus.c"
 
@@ -500769,12 +500769,12 @@ measured_at = "2026-12-27T14:14:31+00:00"
 ["GOLDDE.0x0054dec0"]
 size = 2224
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:10+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-name = "he_RunCityPopulationEvent"
+name = "he_RunSimEinwanderung"
 kind = "FUNCTION"
-symbol = "_he_RunCityPopulationEvent"
+symbol = "_he_RunSimEinwanderung"
 similarity = 97.913561
 moved_from = "src/Develop/DieGildeAddOn/game/he_RunCityPopulationEvent.c"
 
@@ -500843,12 +500843,12 @@ measured_at = "2026-12-27T14:14:31+00:00"
 ["GOLDDE.0x0054e890"]
 size = 742
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:13+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-name = "he_RunAction0x6f"
+name = "he_RunGeliebte"
 kind = "FUNCTION"
-symbol = "_he_RunAction0x6f"
+symbol = "_he_RunGeliebte"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_RunAction0x6f.c"
 
@@ -501155,12 +501155,12 @@ measured_at = "2026-12-27T14:14:31+00:00"
 ["GOLDDE.0x0054fe80"]
 size = 145
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:13+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-name = "he_AllocUnkendunk"
+name = "he_AllocPotionUnkendunk"
 kind = "FUNCTION"
-symbol = "_he_AllocUnkendunk"
+symbol = "_he_AllocPotionUnkendunk"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_AllocUnkendunk.c"
 
@@ -501683,12 +501683,12 @@ updated_by = "test"
 ["GOLDDE.0x00551b70"]
 size = 396
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:13+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-name = "he_RunPoliticians"
+name = "he_RunSimPoliticians"
 kind = "FUNCTION"
-symbol = "_he_RunPoliticians"
+symbol = "_he_RunSimPoliticians"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_RunPoliticians.c"
 
@@ -503022,12 +503022,12 @@ updated_by = "test"
 ["GOLDDE.0x00556dc0"]
 size = 270
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:06:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_actions.c"
-name = "he_StartReparatur"
+name = "he_AllocReparatur"
 kind = "FUNCTION"
-symbol = "_he_StartReparatur"
+symbol = "_he_AllocReparatur"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartReparatur.c"
 
@@ -503102,12 +503102,12 @@ measured_at = "2026-12-27T14:14:31+00:00"
 ["GOLDDE.0x00557160"]
 size = 48
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:06:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_actions.c"
-name = "he_StartEventMessagebox"
+name = "he_AllocMessageBox"
 kind = "FUNCTION"
-symbol = "_he_StartEventMessagebox"
+symbol = "_he_AllocMessageBox"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_event_messagebox.c"
 
@@ -503176,12 +503176,12 @@ updated_by = "test"
 ["GOLDDE.0x005578a0"]
 size = 644
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:06:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_actions.c"
-name = "he_RunBuildingExpansion"
+name = "he_RunLagerslotsBauen"
 kind = "FUNCTION"
-symbol = "_he_RunBuildingExpansion"
+symbol = "_he_RunLagerslotsBauen"
 similarity = 97.695852
 moved_from = "src/Develop/DieGildeAddOn/game/he_RunBuildingExpansion.c"
 
@@ -503278,12 +503278,12 @@ measured_at = "2026-12-27T14:14:31+00:00"
 ["GOLDDE.0x00557d70"]
 size = 167
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:06:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_actions.c"
-name = "he_StartKraeuter"
+name = "he_AllocKraeuterSammeln"
 kind = "FUNCTION"
-symbol = "_he_StartKraeuter"
+symbol = "_he_AllocKraeuterSammeln"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartKraeuter.c"
 
@@ -503312,12 +503312,12 @@ measured_at = "2026-12-27T14:14:31+00:00"
 ["GOLDDE.0x00557e20"]
 size = 1700
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:06:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_actions.c"
-name = "he_RunKraeuter"
+name = "he_RunKraeuterSammeln"
 kind = "FUNCTION"
-symbol = "_he_RunKraeuter"
+symbol = "_he_RunKraeuterSammeln"
 similarity = 97.805092
 moved_from = "src/Develop/DieGildeAddOn/game/he_RunKraeuter.c"
 
@@ -503431,12 +503431,12 @@ measured_at = "2026-12-27T14:14:31+00:00"
 ["GOLDDE.0x005588c0"]
 size = 378
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:06:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_actions.c"
-name = "he_InitTrainieren"
+name = "he_AllocSpielerTrainieren"
 kind = "FUNCTION"
-symbol = "_he_InitTrainieren"
+symbol = "_he_AllocSpielerTrainieren"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_InitTrainieren.c"
 
@@ -503868,12 +503868,12 @@ measured_at = "2026-12-27T14:14:31+00:00"
 ["GOLDDE.0x0055b3e0"]
 size = 336
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:06:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_actions.c"
-name = "he_StartGebaeudeReparieren"
+name = "he_AllocGebRenovieren"
 kind = "FUNCTION"
-symbol = "_he_StartGebaeudeReparieren"
+symbol = "_he_AllocGebRenovieren"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartGebaeudeReparieren.c"
 
@@ -504492,12 +504492,12 @@ measured_at = "2026-12-27T14:14:31+00:00"
 ["GOLDDE.0x0055d490"]
 size = 299
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:06:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_actions.c"
-name = "he_StartErnten"
+name = "he_AllocErnten"
 kind = "FUNCTION"
-symbol = "_he_StartErnten"
+symbol = "_he_AllocErnten"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartErnten.c"
 
@@ -504606,12 +504606,12 @@ measured_at = "2026-12-27T14:14:31+00:00"
 ["GOLDDE.0x0055dd70"]
 size = 180
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:06:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_actions.c"
-name = "he_StartBefoerdern"
+name = "he_AllocBefoerdern"
 kind = "FUNCTION"
-symbol = "_he_StartBefoerdern"
+symbol = "_he_AllocBefoerdern"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartBefoerdern.c"
 
@@ -505185,12 +505185,12 @@ updated_by = "test"
 ["GOLDDE.0x00560820"]
 size = 209
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:06:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_actions.c"
-name = "he_StartEntfuehren"
+name = "he_AllocEntfuehren"
 kind = "FUNCTION"
-symbol = "_he_StartEntfuehren"
+symbol = "_he_AllocEntfuehren"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartEntfuehren.c"
 
@@ -505287,12 +505287,12 @@ measured_at = "2026-12-27T14:14:31+00:00"
 ["GOLDDE.0x00561190"]
 size = 723
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:06:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_actions.c"
-name = "he_RunEntfuehrungHostage"
+name = "he_RunSpielerEntfuehrt"
 kind = "FUNCTION"
-symbol = "_he_RunEntfuehrungHostage"
+symbol = "_he_RunSpielerEntfuehrt"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_RunEntfuehrungHostage.c"
 
@@ -505395,12 +505395,12 @@ measured_at = "2026-12-27T14:14:31+00:00"
 ["GOLDDE.0x005619a0"]
 size = 120
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:06:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_actions.c"
-name = "he_StartEinbruch"
+name = "he_AllocEinbruch"
 kind = "FUNCTION"
-symbol = "_he_StartEinbruch"
+symbol = "_he_AllocEinbruch"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_RunEinbruch.c"
 
@@ -505674,12 +505674,12 @@ updated_by = "test"
 ["GOLDDE.0x005642e0"]
 size = 500
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:06:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_actions.c"
-name = "he_StartFireEvent"
+name = "he_AllocEvtGrossBrand"
 kind = "FUNCTION"
-symbol = "_he_StartFireEvent"
+symbol = "_he_AllocEvtGrossBrand"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartFireEvent.c"
 
@@ -505754,12 +505754,12 @@ updated_by = "test"
 ["GOLDDE.0x00564860"]
 size = 332
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:06:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_actions.c"
-name = "he_StartHausbrand"
+name = "he_AllocEvtBrand"
 kind = "FUNCTION"
-symbol = "_he_StartHausbrand"
+symbol = "_he_AllocEvtBrand"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartHausbrand.c"
 
@@ -505822,12 +505822,12 @@ measured_at = "2026-12-27T14:14:31+00:00"
 ["GOLDDE.0x005652b0"]
 size = 347
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:06:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_actions.c"
-name = "he_StartWeatherStorm"
+name = "he_AllocEvtWirbelsturm"
 kind = "FUNCTION"
-symbol = "_he_StartWeatherStorm"
+symbol = "_he_AllocEvtWirbelsturm"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartWeatherStorm.c"
 
@@ -505856,12 +505856,12 @@ measured_at = "2026-12-27T14:14:31+00:00"
 ["GOLDDE.0x00565410"]
 size = 232
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:06:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_actions.c"
-name = "he_RunWeatherStorm"
+name = "he_RunEvtWirbelsturm"
 kind = "FUNCTION"
-symbol = "_he_RunWeatherStorm"
+symbol = "_he_RunEvtWirbelsturm"
 similarity = 91.925465
 moved_from = "src/Develop/DieGildeAddOn/game/he_RunWeatherStorm.c"
 
@@ -505890,12 +505890,12 @@ measured_at = "2026-12-27T14:14:31+00:00"
 ["GOLDDE.0x00565500"]
 size = 273
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:06:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_actions.c"
-name = "he_StartHeilen"
+name = "he_AllocHeilen"
 kind = "FUNCTION"
-symbol = "_he_StartHeilen"
+symbol = "_he_AllocHeilen"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartHeilen.c"
 
@@ -505958,12 +505958,12 @@ measured_at = "2026-12-27T14:14:31+00:00"
 ["GOLDDE.0x00565850"]
 size = 236
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:06:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:10+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_actions.c"
-name = "he_StartInitBetrieb"
+name = "he_AllocInitBetrieb"
 kind = "FUNCTION"
-symbol = "_he_StartInitBetrieb"
+symbol = "_he_AllocInitBetrieb"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartInitBetrieb.c"
 
@@ -506060,12 +506060,12 @@ measured_at = "2026-12-27T14:14:31+00:00"
 ["GOLDDE.0x00565b60"]
 size = 428
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:06:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:13+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_actions.c"
-name = "he_RunDeathAnimation"
+name = "he_RunDiePlayer"
 kind = "FUNCTION"
-symbol = "_he_RunDeathAnimation"
+symbol = "_he_RunDiePlayer"
 similarity = 91.780821
 moved_from = "src/Develop/DieGildeAddOn/game/he_RunDeathAnimation.c"
 
@@ -506140,12 +506140,12 @@ updated_by = "verify"
 ["GOLDDE.0x00565db0"]
 size = 1312
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:06:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:13+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_actions.c"
-name = "he_RunCharacterDeath"
+name = "he_RunKillPlayer"
 kind = "FUNCTION"
-symbol = "_he_RunCharacterDeath"
+symbol = "_he_RunKillPlayer"
 similarity = 95.281933
 moved_from = "src/Develop/DieGildeAddOn/game/he_RunCharacterDeath.c"
 
@@ -506782,12 +506782,12 @@ measured_at = "2026-12-27T14:14:32+00:00"
 ["GOLDDE.0x00568ae0"]
 size = 243
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_core.c"
-name = "he_StartAbbau"
+name = "he_AllocAbbau"
 kind = "FUNCTION"
-symbol = "_he_StartAbbau"
+symbol = "_he_AllocAbbau"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartAbbau.c"
 
@@ -506930,12 +506930,12 @@ updated_by = "test"
 ["GOLDDE.0x0056a100"]
 size = 101
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_core.c"
-name = "he_StartSuchen"
+name = "he_AllocVorkommenSuchen"
 kind = "FUNCTION"
-symbol = "_he_StartSuchen"
+symbol = "_he_AllocVorkommenSuchen"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartSuchen.c"
 
@@ -507010,12 +507010,12 @@ updated_by = "verify"
 ["GOLDDE.0x0056a360"]
 size = 104
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_core.c"
-name = "he_StartResourceSuchen"
+name = "he_AllocNeueVorkommenSuchen"
 kind = "FUNCTION"
-symbol = "_he_StartResourceSuchen"
+symbol = "_he_AllocNeueVorkommenSuchen"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartResourceSuchen.c"
 
@@ -507112,12 +507112,12 @@ measured_at = "2026-12-27T14:14:32+00:00"
 ["GOLDDE.0x0056a7b0"]
 size = 423
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_core.c"
-name = "he_StartHandelsrouteTrade"
+name = "he_AllocAiWatchTransport"
 kind = "FUNCTION"
-symbol = "_he_StartHandelsrouteTrade"
+symbol = "_he_AllocAiWatchTransport"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartHandelsrouteTrade.c"
 
@@ -507146,12 +507146,12 @@ measured_at = "2026-12-27T14:14:32+00:00"
 ["GOLDDE.0x0056a960"]
 size = 2583
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_core.c"
-name = "he_RunHandelsrouteTrade"
+name = "he_RunAiWatchTransport"
 kind = "FUNCTION"
-symbol = "_he_RunHandelsrouteTrade"
+symbol = "_he_RunAiWatchTransport"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_RunHandelsrouteTrade.c"
 
@@ -507186,12 +507186,12 @@ updated_by = "test"
 ["GOLDDE.0x0056b380"]
 size = 106
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_core.c"
-name = "he_StartAction0x0c"
+name = "he_AllocObjektBauen"
 kind = "FUNCTION"
-symbol = "_he_StartAction0x0c"
+symbol = "_he_AllocObjektBauen"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartAction0x0c.c"
 
@@ -507220,12 +507220,12 @@ measured_at = "2026-12-27T14:14:32+00:00"
 ["GOLDDE.0x0056b3f0"]
 size = 380
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_core.c"
-name = "he_RunAction0x0c"
+name = "he_RunObjektBauen"
 kind = "FUNCTION"
-symbol = "_he_RunAction0x0c"
+symbol = "_he_RunObjektBauen"
 similarity = 92.1875
 moved_from = "src/Develop/DieGildeAddOn/game/he_RunAction0x0c.c"
 
@@ -665970,12 +665970,12 @@ updated_by = "test"
 ["GOLDDETL.0x00530a80"]
 size = 246
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-name = "he_AllocPredigt"
+name = "he_AllocGottesdienst"
 kind = "FUNCTION"
-symbol = "_he_AllocPredigt"
+symbol = "_he_AllocGottesdienst"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_AllocPredigt.c"
 
@@ -666004,12 +666004,12 @@ measured_at = "2026-12-27T14:09:50+00:00"
 ["GOLDDETL.0x00530b80"]
 size = 965
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-name = "he_RunPredigt"
+name = "he_RunGottesdienst"
 kind = "FUNCTION"
-symbol = "_he_RunPredigt"
+symbol = "_he_RunGottesdienst"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_RunPredigt.c"
 
@@ -666044,12 +666044,12 @@ updated_by = "test"
 ["GOLDDETL.0x00530f50"]
 size = 511
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-name = "he_StartCourtTrial"
+name = "he_AllocProzess"
 kind = "FUNCTION"
-symbol = "_he_StartCourtTrial"
+symbol = "_he_AllocProzess"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartCourtTrial.c"
 
@@ -666302,12 +666302,12 @@ updated_by = "test"
 ["GOLDDETL.0x00531cc0"]
 size = 288
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-name = "he_StartFest"
+name = "he_AllocFest"
 kind = "FUNCTION"
-symbol = "_he_StartFest"
+symbol = "_he_AllocFest"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartFest.c"
 
@@ -666337,12 +666337,12 @@ measured_at = "2026-12-27T14:09:51+00:00"
 size = 754
 status = "RELOC"
 blocker = "Shared definition; GOLDTL blocker of the same definition applies: inline-asm align-up fill/copy prelude kept by decision (docs/codegen-walls.md section 6b): no msvc6 C memset/memcpy form emits the lea ecx,[edi+edi*2] prelude"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:51:27+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-name = "he_UpdateFest"
+name = "he_RunFest"
 kind = "FUNCTION"
-symbol = "_he_UpdateFest"
+symbol = "_he_RunFest"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_UpdateFest.c"
 
@@ -666485,12 +666485,12 @@ updated_by = "test"
 ["GOLDDETL.0x005329a0"]
 size = 533
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-name = "he_RunAction53"
+name = "he_RunPamphlet"
 kind = "FUNCTION"
-symbol = "_he_RunAction53"
+symbol = "_he_RunPamphlet"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_RunAction53.c"
 
@@ -666553,12 +666553,12 @@ measured_at = "2026-12-27T14:09:51+00:00"
 ["GOLDDETL.0x00532ca0"]
 size = 516
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-name = "he_StartCourtship"
+name = "he_AllocWerbung"
 kind = "FUNCTION"
-symbol = "_he_StartCourtship"
+symbol = "_he_AllocWerbung"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartCourtship.c"
 
@@ -667207,12 +667207,12 @@ measured_at = "2026-12-27T14:09:51+00:00"
 ["GOLDDETL.0x00536770"]
 size = 283
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-name = "he_StartAction0x4b"
+name = "he_AllocFurchtEinfloessen"
 kind = "FUNCTION"
-symbol = "_he_StartAction0x4b"
+symbol = "_he_AllocFurchtEinfloessen"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartAction0x4b.c"
 
@@ -667927,12 +667927,12 @@ measured_at = "2026-12-27T14:09:51+00:00"
 ["GOLDDETL.0x00537780"]
 size = 639
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-name = "he_RunChildBirth"
+name = "he_RunNachwuchs"
 kind = "FUNCTION"
-symbol = "_he_RunChildBirth"
+symbol = "_he_RunNachwuchs"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_RunChildBirth.c"
 
@@ -667979,12 +667979,12 @@ updated_by = "test"
 ["GOLDDETL.0x00537a00"]
 size = 135
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-name = "he_AllocLevelTraining"
+name = "he_AllocBerufsausbildung"
 kind = "FUNCTION"
-symbol = "_he_AllocLevelTraining"
+symbol = "_he_AllocBerufsausbildung"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_AllocLevelTraining.c"
 
@@ -668013,12 +668013,12 @@ measured_at = "2026-12-27T14:09:51+00:00"
 ["GOLDDETL.0x00537a90"]
 size = 697
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-name = "he_RunLevelTraining"
+name = "he_RunBerufsausbildung"
 kind = "FUNCTION"
-symbol = "_he_RunLevelTraining"
+symbol = "_he_RunBerufsausbildung"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_RunLevelTraining.c"
 
@@ -668047,12 +668047,12 @@ measured_at = "2026-12-27T14:09:51+00:00"
 ["GOLDDETL.0x00537d50"]
 size = 118
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-name = "he_AllocApTraitAction"
+name = "he_AllocUni"
 kind = "FUNCTION"
-symbol = "_he_AllocApTraitAction"
+symbol = "_he_AllocUni"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_AllocApTraitAction.c"
 
@@ -668081,12 +668081,12 @@ measured_at = "2026-12-27T14:09:51+00:00"
 ["GOLDDETL.0x00537dd0"]
 size = 510
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-name = "he_RunApTraitAction"
+name = "he_RunUni"
 kind = "FUNCTION"
-symbol = "_he_RunApTraitAction"
+symbol = "_he_RunUni"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_RunApTraitAction.c"
 
@@ -668115,12 +668115,12 @@ measured_at = "2026-12-27T14:09:51+00:00"
 ["GOLDDETL.0x00537fd0"]
 size = 304
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-name = "he_AllocTalentBoost"
+name = "he_AllocTalentSpieler"
 kind = "FUNCTION"
-symbol = "_he_AllocTalentBoost"
+symbol = "_he_AllocTalentSpieler"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_AllocTalentBoost.c"
 
@@ -668237,12 +668237,12 @@ measured_at = "2026-12-27T14:09:51+00:00"
 ["GOLDDETL.0x005385d0"]
 size = 161
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-name = "he_AllocPlagueEvent"
+name = "he_AllocEvtPest"
 kind = "FUNCTION"
-symbol = "_he_AllocPlagueEvent"
+symbol = "_he_AllocEvtPest"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_AllocPlagueEvent.c"
 
@@ -668949,12 +668949,12 @@ updated_by = "test"
 ["GOLDDETL.0x0053b7f0"]
 size = 76
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-name = "he_InitSimulateWirtshaus"
+name = "he_AllocSimWirtshaus"
 kind = "FUNCTION"
-symbol = "_he_InitSimulateWirtshaus"
+symbol = "_he_AllocSimWirtshaus"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_InitSimulateWirtshaus.c"
 
@@ -669234,12 +669234,12 @@ measured_at = "2026-12-27T14:09:52+00:00"
 ["GOLDDETL.0x0053c520"]
 size = 2224
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:10+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-name = "he_RunCityPopulationEvent"
+name = "he_RunSimEinwanderung"
 kind = "FUNCTION"
-symbol = "_he_RunCityPopulationEvent"
+symbol = "_he_RunSimEinwanderung"
 similarity = 98.574643
 moved_from = "src/Develop/DieGildeAddOn/game/he_RunCityPopulationEvent.c"
 
@@ -669308,12 +669308,12 @@ measured_at = "2026-12-27T14:09:52+00:00"
 ["GOLDDETL.0x0053cef0"]
 size = 742
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:13+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-name = "he_RunAction0x6f"
+name = "he_RunGeliebte"
 kind = "FUNCTION"
-symbol = "_he_RunAction0x6f"
+symbol = "_he_RunGeliebte"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_RunAction0x6f.c"
 
@@ -669632,12 +669632,12 @@ measured_at = "2026-12-27T14:09:52+00:00"
 ["GOLDDETL.0x0053e4e0"]
 size = 145
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:13+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-name = "he_AllocUnkendunk"
+name = "he_AllocPotionUnkendunk"
 kind = "FUNCTION"
-symbol = "_he_AllocUnkendunk"
+symbol = "_he_AllocPotionUnkendunk"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_AllocUnkendunk.c"
 
@@ -670190,12 +670190,12 @@ measured_at = "2026-12-27T14:09:52+00:00"
 ["GOLDDETL.0x005401f0"]
 size = 396
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:13+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-name = "he_RunPoliticians"
+name = "he_RunSimPoliticians"
 kind = "FUNCTION"
-symbol = "_he_RunPoliticians"
+symbol = "_he_RunSimPoliticians"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_RunPoliticians.c"
 
@@ -671585,12 +671585,12 @@ measured_at = "2026-12-27T14:09:53+00:00"
 ["GOLDDETL.0x00545400"]
 size = 270
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:06:10+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_actions.c"
-name = "he_StartReparatur"
+name = "he_AllocReparatur"
 kind = "FUNCTION"
-symbol = "_he_StartReparatur"
+symbol = "_he_AllocReparatur"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartReparatur.c"
 
@@ -671659,12 +671659,12 @@ updated_by = "test"
 ["GOLDDETL.0x005457a0"]
 size = 48
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:06:10+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_actions.c"
-name = "he_StartEventMessagebox"
+name = "he_AllocMessageBox"
 kind = "FUNCTION"
-symbol = "_he_StartEventMessagebox"
+symbol = "_he_AllocMessageBox"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_event_messagebox.c"
 
@@ -671739,12 +671739,12 @@ updated_by = "test"
 ["GOLDDETL.0x00545ee0"]
 size = 644
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:06:10+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_actions.c"
-name = "he_RunBuildingExpansion"
+name = "he_RunLagerslotsBauen"
 kind = "FUNCTION"
-symbol = "_he_RunBuildingExpansion"
+symbol = "_he_RunLagerslotsBauen"
 similarity = 96.38009
 moved_from = "src/Develop/DieGildeAddOn/game/he_RunBuildingExpansion.c"
 
@@ -671847,12 +671847,12 @@ updated_by = "verify"
 ["GOLDDETL.0x005463b0"]
 size = 167
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:06:10+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_actions.c"
-name = "he_StartKraeuter"
+name = "he_AllocKraeuterSammeln"
 kind = "FUNCTION"
-symbol = "_he_StartKraeuter"
+symbol = "_he_AllocKraeuterSammeln"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartKraeuter.c"
 
@@ -671881,12 +671881,12 @@ measured_at = "2026-12-27T14:09:53+00:00"
 ["GOLDDETL.0x00546460"]
 size = 1700
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:06:10+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_actions.c"
-name = "he_RunKraeuter"
+name = "he_RunKraeuterSammeln"
 kind = "FUNCTION"
-symbol = "_he_RunKraeuter"
+symbol = "_he_RunKraeuterSammeln"
 similarity = 97.805092
 moved_from = "src/Develop/DieGildeAddOn/game/he_RunKraeuter.c"
 
@@ -671988,12 +671988,12 @@ measured_at = "2026-12-27T14:09:53+00:00"
 ["GOLDDETL.0x00546f00"]
 size = 378
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:06:10+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_actions.c"
-name = "he_InitTrainieren"
+name = "he_AllocSpielerTrainieren"
 kind = "FUNCTION"
-symbol = "_he_InitTrainieren"
+symbol = "_he_AllocSpielerTrainieren"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_InitTrainieren.c"
 
@@ -672425,12 +672425,12 @@ measured_at = "2026-12-27T14:09:53+00:00"
 ["GOLDDETL.0x00549a20"]
 size = 336
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:06:10+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_actions.c"
-name = "he_StartGebaeudeReparieren"
+name = "he_AllocGebRenovieren"
 kind = "FUNCTION"
-symbol = "_he_StartGebaeudeReparieren"
+symbol = "_he_AllocGebRenovieren"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartGebaeudeReparieren.c"
 
@@ -673055,11 +673055,11 @@ measured_at = "2026-12-27T14:09:53+00:00"
 ["GOLDDETL.0x0054bad0"]
 size = 299
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:06:10+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_actions.c"
-symbol = "_he_StartErnten"
-name = "he_StartErnten"
+symbol = "_he_AllocErnten"
+name = "he_AllocErnten"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartErnten.c"
@@ -673163,12 +673163,12 @@ measured_at = "2026-12-27T14:09:53+00:00"
 ["GOLDDETL.0x0054c3b0"]
 size = 180
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:06:10+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_actions.c"
-name = "he_StartBefoerdern"
+name = "he_AllocBefoerdern"
 kind = "FUNCTION"
-symbol = "_he_StartBefoerdern"
+symbol = "_he_AllocBefoerdern"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartBefoerdern.c"
 
@@ -673720,12 +673720,12 @@ updated_by = "test"
 ["GOLDDETL.0x0054ee30"]
 size = 209
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:06:10+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_actions.c"
-name = "he_StartEntfuehren"
+name = "he_AllocEntfuehren"
 kind = "FUNCTION"
-symbol = "_he_StartEntfuehren"
+symbol = "_he_AllocEntfuehren"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartEntfuehren.c"
 
@@ -673840,12 +673840,12 @@ measured_at = "2026-12-27T14:09:54+00:00"
 ["GOLDDETL.0x0054f7a0"]
 size = 723
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:06:10+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_actions.c"
-name = "he_RunEntfuehrungHostage"
+name = "he_RunSpielerEntfuehrt"
 kind = "FUNCTION"
-symbol = "_he_RunEntfuehrungHostage"
+symbol = "_he_RunSpielerEntfuehrt"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_RunEntfuehrungHostage.c"
 
@@ -673948,12 +673948,12 @@ measured_at = "2026-12-27T14:09:54+00:00"
 ["GOLDDETL.0x0054ffb0"]
 size = 120
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:06:10+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_actions.c"
-name = "he_StartEinbruch"
+name = "he_AllocEinbruch"
 kind = "FUNCTION"
-symbol = "_he_StartEinbruch"
+symbol = "_he_AllocEinbruch"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_RunEinbruch.c"
 
@@ -674251,12 +674251,12 @@ updated_by = "test"
 ["GOLDDETL.0x005528f0"]
 size = 500
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:06:10+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_actions.c"
-name = "he_StartFireEvent"
+name = "he_AllocEvtGrossBrand"
 kind = "FUNCTION"
-symbol = "_he_StartFireEvent"
+symbol = "_he_AllocEvtGrossBrand"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartFireEvent.c"
 
@@ -674337,12 +674337,12 @@ measured_at = "2026-12-27T14:09:54+00:00"
 ["GOLDDETL.0x00552e70"]
 size = 332
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:06:10+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_actions.c"
-name = "he_StartHausbrand"
+name = "he_AllocEvtBrand"
 kind = "FUNCTION"
-symbol = "_he_StartHausbrand"
+symbol = "_he_AllocEvtBrand"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartHausbrand.c"
 
@@ -674423,12 +674423,12 @@ measured_at = "2026-12-27T14:09:54+00:00"
 ["GOLDDETL.0x005538c0"]
 size = 347
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:06:10+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_actions.c"
-name = "he_StartWeatherStorm"
+name = "he_AllocEvtWirbelsturm"
 kind = "FUNCTION"
-symbol = "_he_StartWeatherStorm"
+symbol = "_he_AllocEvtWirbelsturm"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartWeatherStorm.c"
 
@@ -674457,12 +674457,12 @@ measured_at = "2026-12-27T14:09:54+00:00"
 ["GOLDDETL.0x00553a20"]
 size = 232
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:06:10+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_actions.c"
-name = "he_RunWeatherStorm"
+name = "he_RunEvtWirbelsturm"
 kind = "FUNCTION"
-symbol = "_he_RunWeatherStorm"
+symbol = "_he_RunEvtWirbelsturm"
 similarity = 91.358024
 moved_from = "src/Develop/DieGildeAddOn/game/he_RunWeatherStorm.c"
 
@@ -674491,12 +674491,12 @@ measured_at = "2026-12-27T14:09:54+00:00"
 ["GOLDDETL.0x00553b10"]
 size = 273
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:06:10+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_actions.c"
-name = "he_StartHeilen"
+name = "he_AllocHeilen"
 kind = "FUNCTION"
-symbol = "_he_StartHeilen"
+symbol = "_he_AllocHeilen"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartHeilen.c"
 
@@ -674559,12 +674559,12 @@ measured_at = "2026-12-27T14:09:54+00:00"
 ["GOLDDETL.0x00553e60"]
 size = 236
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:06:10+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:10+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_actions.c"
-name = "he_StartInitBetrieb"
+name = "he_AllocInitBetrieb"
 kind = "FUNCTION"
-symbol = "_he_StartInitBetrieb"
+symbol = "_he_AllocInitBetrieb"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartInitBetrieb.c"
 
@@ -674661,12 +674661,12 @@ measured_at = "2026-12-27T14:09:54+00:00"
 ["GOLDDETL.0x00554170"]
 size = 428
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:06:10+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:13+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_actions.c"
-name = "he_RunDeathAnimation"
+name = "he_RunDiePlayer"
 kind = "FUNCTION"
-symbol = "_he_RunDeathAnimation"
+symbol = "_he_RunDiePlayer"
 similarity = 91.780821
 moved_from = "src/Develop/DieGildeAddOn/game/he_RunDeathAnimation.c"
 
@@ -674729,12 +674729,12 @@ measured_at = "2026-12-27T14:09:54+00:00"
 ["GOLDDETL.0x005543c0"]
 size = 1312
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:06:10+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:13+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_actions.c"
-name = "he_RunCharacterDeath"
+name = "he_RunKillPlayer"
 kind = "FUNCTION"
-symbol = "_he_RunCharacterDeath"
+symbol = "_he_RunKillPlayer"
 similarity = 95.172413
 moved_from = "src/Develop/DieGildeAddOn/game/he_RunCharacterDeath.c"
 
@@ -675395,12 +675395,12 @@ measured_at = "2026-12-27T14:09:54+00:00"
 ["GOLDDETL.0x005570f0"]
 size = 243
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_core.c"
-name = "he_StartAbbau"
+name = "he_AllocAbbau"
 kind = "FUNCTION"
-symbol = "_he_StartAbbau"
+symbol = "_he_AllocAbbau"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartAbbau.c"
 
@@ -675555,12 +675555,12 @@ updated_by = "test"
 ["GOLDDETL.0x00558710"]
 size = 101
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_core.c"
-name = "he_StartSuchen"
+name = "he_AllocVorkommenSuchen"
 kind = "FUNCTION"
-symbol = "_he_StartSuchen"
+symbol = "_he_AllocVorkommenSuchen"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartSuchen.c"
 
@@ -675623,12 +675623,12 @@ measured_at = "2026-12-27T14:09:54+00:00"
 ["GOLDDETL.0x00558970"]
 size = 104
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_core.c"
-name = "he_StartResourceSuchen"
+name = "he_AllocNeueVorkommenSuchen"
 kind = "FUNCTION"
-symbol = "_he_StartResourceSuchen"
+symbol = "_he_AllocNeueVorkommenSuchen"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartResourceSuchen.c"
 
@@ -675725,12 +675725,12 @@ measured_at = "2026-12-27T14:09:54+00:00"
 ["GOLDDETL.0x00558dc0"]
 size = 423
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_core.c"
-name = "he_StartHandelsrouteTrade"
+name = "he_AllocAiWatchTransport"
 kind = "FUNCTION"
-symbol = "_he_StartHandelsrouteTrade"
+symbol = "_he_AllocAiWatchTransport"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartHandelsrouteTrade.c"
 
@@ -675765,12 +675765,12 @@ updated_by = "test"
 ["GOLDDETL.0x00558f70"]
 size = 2583
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_core.c"
-name = "he_RunHandelsrouteTrade"
+name = "he_RunAiWatchTransport"
 kind = "FUNCTION"
-symbol = "_he_RunHandelsrouteTrade"
+symbol = "_he_RunAiWatchTransport"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_RunHandelsrouteTrade.c"
 
@@ -675805,12 +675805,12 @@ updated_by = "test"
 ["GOLDDETL.0x00559990"]
 size = 106
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_core.c"
-name = "he_StartAction0x0c"
+name = "he_AllocObjektBauen"
 kind = "FUNCTION"
-symbol = "_he_StartAction0x0c"
+symbol = "_he_AllocObjektBauen"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartAction0x0c.c"
 
@@ -675839,12 +675839,12 @@ measured_at = "2026-12-27T14:09:54+00:00"
 ["GOLDDETL.0x00559a00"]
 size = 380
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_core.c"
-name = "he_RunAction0x0c"
+name = "he_RunObjektBauen"
 kind = "FUNCTION"
-symbol = "_he_RunAction0x0c"
+symbol = "_he_RunObjektBauen"
 similarity = 92.1875
 moved_from = "src/Develop/DieGildeAddOn/game/he_RunAction0x0c.c"
 
@@ -928009,12 +928009,12 @@ updated_by = "verify"
 ["GOLDTL.0x0054a5a0"]
 size = 246
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:00+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-symbol = "_he_AllocPredigt"
+symbol = "_he_AllocGottesdienst"
 kind = "FUNCTION"
-name = "he_AllocPredigt"
+name = "he_AllocGottesdienst"
 moved_from = "src/Develop/DieGildeAddOn/game/he_AllocPredigt.c"
 
 ["GOLDTL.0x0054a5a0".verification]
@@ -928044,11 +928044,11 @@ updated_by = "verify"
 ["GOLDTL.0x0054a6a0"]
 size = 965
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:00+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-symbol = "_he_RunPredigt"
-name = "he_RunPredigt"
+symbol = "_he_RunGottesdienst"
+name = "he_RunGottesdienst"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/he_RunPredigt.c"
 
@@ -928097,11 +928097,11 @@ updated_by = "verify"
 ["GOLDTL.0x0054aa70"]
 size = 511
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:00+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-symbol = "_he_StartCourtTrial"
-name = "he_StartCourtTrial"
+symbol = "_he_AllocProzess"
+name = "he_AllocProzess"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartCourtTrial.c"
 
@@ -928564,11 +928564,11 @@ updated_by = "verify"
 ["GOLDTL.0x0054b820"]
 size = 288
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:00+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-name = "he_StartFest"
-symbol = "_he_StartFest"
+name = "he_AllocFest"
+symbol = "_he_AllocFest"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartFest.c"
 
@@ -928612,12 +928612,12 @@ updated_by = "verify"
 size = 754
 status = "EXACT"
 blocker = "inline-asm align-up fill/copy prelude kept by decision (docs/codegen-walls.md section 6b): no msvc6 C memset/memcpy form emits the lea ecx,[edi+edi*2] prelude"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:00+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:51:27+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-symbol = "_he_UpdateFest"
+symbol = "_he_RunFest"
 kind = "FUNCTION"
-name = "he_UpdateFest"
+name = "he_RunFest"
 moved_from = "src/Develop/DieGildeAddOn/game/he_UpdateFest.c"
 
 ["GOLDTL.0x0054b940".verification]
@@ -928770,12 +928770,12 @@ updated_by = "verify"
 ["GOLDTL.0x0054c500"]
 size = 533
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:00+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-symbol = "_he_RunAction53"
+symbol = "_he_RunPamphlet"
 kind = "FUNCTION"
-name = "he_RunAction53"
+name = "he_RunPamphlet"
 moved_from = "src/Develop/DieGildeAddOn/game/he_RunAction53.c"
 
 ["GOLDTL.0x0054c500".verification]
@@ -928840,11 +928840,11 @@ updated_by = "verify"
 ["GOLDTL.0x0054c800"]
 size = 516
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:00+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-name = "he_StartCourtship"
-symbol = "_he_StartCourtship"
+name = "he_AllocWerbung"
+symbol = "_he_AllocWerbung"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartCourtship.c"
 
@@ -929614,12 +929614,12 @@ updated_by = "verify"
 ["GOLDTL.0x005502d0"]
 size = 283
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:00+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-symbol = "_he_StartAction0x4b"
+symbol = "_he_AllocFurchtEinfloessen"
 kind = "FUNCTION"
-name = "he_StartAction0x4b"
+name = "he_AllocFurchtEinfloessen"
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartAction0x4b.c"
 
 ["GOLDTL.0x005502d0".verification]
@@ -930647,11 +930647,11 @@ measured_at = "2026-12-28T07:35:57+00:00"
 ["GOLDTL.0x005513d0"]
 size = 639
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:00+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-name = "he_RunChildBirth"
-symbol = "_he_RunChildBirth"
+name = "he_RunNachwuchs"
+symbol = "_he_RunNachwuchs"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/he_RunChildBirth.c"
 
@@ -930718,11 +930718,11 @@ updated_by = "verify"
 ["GOLDTL.0x00551650"]
 size = 135
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:00+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-name = "he_AllocLevelTraining"
-symbol = "_he_AllocLevelTraining"
+name = "he_AllocBerufsausbildung"
+symbol = "_he_AllocBerufsausbildung"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/he_AllocLevelTraining.c"
 
@@ -930759,12 +930759,12 @@ updated_by = "verify"
 ["GOLDTL.0x005516e0"]
 size = 697
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:00+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-symbol = "_he_RunLevelTraining"
+symbol = "_he_RunBerufsausbildung"
 kind = "FUNCTION"
-name = "he_RunLevelTraining"
+name = "he_RunBerufsausbildung"
 moved_from = "src/Develop/DieGildeAddOn/game/he_RunLevelTraining.c"
 
 ["GOLDTL.0x005516e0".verification]
@@ -930794,12 +930794,12 @@ updated_by = "verify"
 ["GOLDTL.0x005519a0"]
 size = 118
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:00+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-symbol = "_he_AllocApTraitAction"
+symbol = "_he_AllocUni"
 kind = "FUNCTION"
-name = "he_AllocApTraitAction"
+name = "he_AllocUni"
 moved_from = "src/Develop/DieGildeAddOn/game/he_AllocApTraitAction.c"
 
 ["GOLDTL.0x005519a0".verification]
@@ -930829,12 +930829,12 @@ updated_by = "verify"
 ["GOLDTL.0x00551a20"]
 size = 510
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:00+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-symbol = "_he_RunApTraitAction"
+symbol = "_he_RunUni"
 kind = "FUNCTION"
-name = "he_RunApTraitAction"
+name = "he_RunUni"
 moved_from = "src/Develop/DieGildeAddOn/game/he_RunApTraitAction.c"
 
 ["GOLDTL.0x00551a20".verification]
@@ -930882,11 +930882,11 @@ updated_by = "verify"
 ["GOLDTL.0x00551c20"]
 size = 304
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:00+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-name = "he_AllocTalentBoost"
-symbol = "_he_AllocTalentBoost"
+name = "he_AllocTalentSpieler"
+symbol = "_he_AllocTalentSpieler"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/he_AllocTalentBoost.c"
 
@@ -931031,12 +931031,12 @@ updated_by = "verify"
 ["GOLDTL.0x00552220"]
 size = 161
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:00+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-symbol = "_he_AllocPlagueEvent"
+symbol = "_he_AllocEvtPest"
 kind = "FUNCTION"
-name = "he_AllocPlagueEvent"
+name = "he_AllocEvtPest"
 moved_from = "src/Develop/DieGildeAddOn/game/he_AllocPlagueEvent.c"
 
 ["GOLDTL.0x00552220".verification]
@@ -931827,12 +931827,12 @@ updated_by = "verify"
 ["GOLDTL.0x00555440"]
 size = 76
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:00+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-symbol = "_he_InitSimulateWirtshaus"
+symbol = "_he_AllocSimWirtshaus"
 kind = "FUNCTION"
-name = "he_InitSimulateWirtshaus"
+name = "he_AllocSimWirtshaus"
 moved_from = "src/Develop/DieGildeAddOn/game/he_InitSimulateWirtshaus.c"
 
 ["GOLDTL.0x00555440".verification]
@@ -932168,11 +932168,11 @@ updated_by = "verify"
 ["GOLDTL.0x00556170"]
 size = 2224
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:00+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:10+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-symbol = "_he_RunCityPopulationEvent"
-name = "he_RunCityPopulationEvent"
+symbol = "_he_RunSimEinwanderung"
+name = "he_RunSimEinwanderung"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/he_RunCityPopulationEvent.c"
 
@@ -932256,12 +932256,12 @@ updated_by = "verify"
 ["GOLDTL.0x00556b40"]
 size = 742
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:00+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:13+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-symbol = "_he_RunAction0x6f"
+symbol = "_he_RunGeliebte"
 kind = "FUNCTION"
-name = "he_RunAction0x6f"
+name = "he_RunGeliebte"
 moved_from = "src/Develop/DieGildeAddOn/game/he_RunAction0x6f.c"
 
 ["GOLDTL.0x00556b40".verification]
@@ -932654,12 +932654,12 @@ updated_by = "verify"
 ["GOLDTL.0x00558180"]
 size = 145
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:00+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:13+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-symbol = "_he_AllocUnkendunk"
+symbol = "_he_AllocPotionUnkendunk"
 kind = "FUNCTION"
-name = "he_AllocUnkendunk"
+name = "he_AllocPotionUnkendunk"
 moved_from = "src/Develop/DieGildeAddOn/game/he_AllocUnkendunk.c"
 
 ["GOLDTL.0x00558180".verification]
@@ -933389,12 +933389,12 @@ updated_by = "verify"
 ["GOLDTL.0x00559e90"]
 size = 396
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:00+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:14+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-symbol = "_he_RunPoliticians"
+symbol = "_he_RunSimPoliticians"
 kind = "FUNCTION"
-name = "he_RunPoliticians"
+name = "he_RunSimPoliticians"
 moved_from = "src/Develop/DieGildeAddOn/game/he_RunPoliticians.c"
 
 ["GOLDTL.0x00559e90".verification]
@@ -935215,12 +935215,12 @@ updated_by = "verify"
 ["GOLDTL.0x0055f1f0"]
 size = 270
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:00+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_actions.c"
-symbol = "_he_StartReparatur"
+symbol = "_he_AllocReparatur"
 kind = "FUNCTION"
-name = "he_StartReparatur"
+name = "he_AllocReparatur"
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartReparatur.c"
 
 ["GOLDTL.0x0055f1f0".verification]
@@ -935297,11 +935297,11 @@ updated_by = "verify"
 ["GOLDTL.0x0055f590"]
 size = 48
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:00+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_actions.c"
-symbol = "_he_StartEventMessagebox"
-name = "he_StartEventMessagebox"
+symbol = "_he_AllocMessageBox"
+name = "he_AllocMessageBox"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/he_event_messagebox.c"
 
@@ -935433,12 +935433,12 @@ updated_by = "verify"
 ["GOLDTL.0x0055fd10"]
 size = 644
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:00+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_actions.c"
-symbol = "_he_RunBuildingExpansion"
+symbol = "_he_RunLagerslotsBauen"
 kind = "FUNCTION"
-name = "he_RunBuildingExpansion"
+name = "he_RunLagerslotsBauen"
 moved_from = "src/Develop/DieGildeAddOn/game/he_RunBuildingExpansion.c"
 
 ["GOLDTL.0x0055fd10".verification]
@@ -935563,12 +935563,12 @@ updated_by = "verify"
 ["GOLDTL.0x005601e0"]
 size = 167
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:00+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_actions.c"
-symbol = "_he_StartKraeuter"
+symbol = "_he_AllocKraeuterSammeln"
 kind = "FUNCTION"
-name = "he_StartKraeuter"
+name = "he_AllocKraeuterSammeln"
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartKraeuter.c"
 
 ["GOLDTL.0x005601e0".verification]
@@ -935598,11 +935598,11 @@ updated_by = "verify"
 ["GOLDTL.0x00560290"]
 size = 1700
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:00+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_actions.c"
-symbol = "_he_RunKraeuter"
-name = "he_RunKraeuter"
+symbol = "_he_RunKraeuterSammeln"
+name = "he_RunKraeuterSammeln"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/he_RunKraeuter.c"
 
@@ -935727,12 +935727,12 @@ updated_by = "verify"
 ["GOLDTL.0x00560d30"]
 size = 378
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:00+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_actions.c"
-symbol = "_he_InitTrainieren"
+symbol = "_he_AllocSpielerTrainieren"
 kind = "FUNCTION"
-name = "he_InitTrainieren"
+name = "he_AllocSpielerTrainieren"
 moved_from = "src/Develop/DieGildeAddOn/game/he_InitTrainieren.c"
 
 ["GOLDTL.0x00560d30".verification]
@@ -936254,12 +936254,12 @@ updated_by = "verify"
 ["GOLDTL.0x00563850"]
 size = 336
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:00+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_actions.c"
-symbol = "_he_StartGebaeudeReparieren"
+symbol = "_he_AllocGebRenovieren"
 kind = "FUNCTION"
-name = "he_StartGebaeudeReparieren"
+name = "he_AllocGebRenovieren"
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartGebaeudeReparieren.c"
 
 ["GOLDTL.0x00563850".verification]
@@ -937309,11 +937309,11 @@ updated_by = "verify"
 ["GOLDTL.0x00565980"]
 size = 299
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:00+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_actions.c"
-name = "he_StartErnten"
-symbol = "_he_StartErnten"
+name = "he_AllocErnten"
+symbol = "_he_AllocErnten"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartErnten.c"
 
@@ -937533,12 +937533,12 @@ updated_by = "verify"
 ["GOLDTL.0x005662a0"]
 size = 180
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:00+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_actions.c"
-symbol = "_he_StartBefoerdern"
+symbol = "_he_AllocBefoerdern"
 kind = "FUNCTION"
-name = "he_StartBefoerdern"
+name = "he_AllocBefoerdern"
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartBefoerdern.c"
 
 ["GOLDTL.0x005662a0".verification]
@@ -938182,12 +938182,12 @@ updated_by = "verify"
 ["GOLDTL.0x00568df0"]
 size = 209
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:00+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_actions.c"
-symbol = "_he_StartEntfuehren"
+symbol = "_he_AllocEntfuehren"
 kind = "FUNCTION"
-name = "he_StartEntfuehren"
+name = "he_AllocEntfuehren"
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartEntfuehren.c"
 
 ["GOLDTL.0x00568df0".verification]
@@ -938323,11 +938323,11 @@ updated_by = "verify"
 ["GOLDTL.0x00569760"]
 size = 723
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:00+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_actions.c"
-symbol = "_he_RunEntfuehrungHostage"
-name = "he_RunEntfuehrungHostage"
+symbol = "_he_RunSpielerEntfuehrt"
+name = "he_RunSpielerEntfuehrt"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/he_RunEntfuehrungHostage.c"
 
@@ -938471,12 +938471,12 @@ updated_by = "verify"
 size = 120
 status = "EXACT"
 note = "Inferred address-only identity for an inventory start admitted by the coverage repair; the stub body is an unreconstructed work item, not a match."
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:00+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 kind = "FUNCTION"
 file = "src/Develop/DieGildeAddOn/game/he_actions.c"
-name = "he_StartEinbruch"
-symbol = "_he_StartEinbruch"
+name = "he_AllocEinbruch"
+symbol = "_he_AllocEinbruch"
 moved_from = "src/Develop/DieGildeAddOn/game/he_RunEinbruch.c"
 
 [["GOLDTL.0x00569f70".status_history]]
@@ -938871,12 +938871,12 @@ updated_by = "verify"
 ["GOLDTL.0x0056c8f0"]
 size = 500
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:00+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_actions.c"
-symbol = "_he_StartFireEvent"
+symbol = "_he_AllocEvtGrossBrand"
 kind = "FUNCTION"
-name = "he_StartFireEvent"
+name = "he_AllocEvtGrossBrand"
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartFireEvent.c"
 
 ["GOLDTL.0x0056c8f0".verification]
@@ -938977,11 +938977,11 @@ updated_by = "verify"
 ["GOLDTL.0x0056ce70"]
 size = 332
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:00+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_actions.c"
-symbol = "_he_StartHausbrand"
-name = "he_StartHausbrand"
+symbol = "_he_AllocEvtBrand"
+name = "he_AllocEvtBrand"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartHausbrand.c"
 
@@ -939089,12 +939089,12 @@ updated_by = "verify"
 ["GOLDTL.0x0056d8c0"]
 size = 347
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:00+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_actions.c"
-symbol = "_he_StartWeatherStorm"
+symbol = "_he_AllocEvtWirbelsturm"
 kind = "FUNCTION"
-name = "he_StartWeatherStorm"
+name = "he_AllocEvtWirbelsturm"
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartWeatherStorm.c"
 
 ["GOLDTL.0x0056d8c0".verification]
@@ -939136,12 +939136,12 @@ updated_by = "verify"
 ["GOLDTL.0x0056da20"]
 size = 232
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:00+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_actions.c"
-symbol = "_he_RunWeatherStorm"
+symbol = "_he_RunEvtWirbelsturm"
 kind = "FUNCTION"
-name = "he_RunWeatherStorm"
+name = "he_RunEvtWirbelsturm"
 moved_from = "src/Develop/DieGildeAddOn/game/he_RunWeatherStorm.c"
 
 ["GOLDTL.0x0056da20".verification]
@@ -939183,12 +939183,12 @@ updated_by = "verify"
 ["GOLDTL.0x0056db10"]
 size = 273
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:00+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:10+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_actions.c"
-symbol = "_he_StartHeilen"
+symbol = "_he_AllocHeilen"
 kind = "FUNCTION"
-name = "he_StartHeilen"
+name = "he_AllocHeilen"
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartHeilen.c"
 
 ["GOLDTL.0x0056db10".verification]
@@ -939265,12 +939265,12 @@ updated_by = "verify"
 ["GOLDTL.0x0056de60"]
 size = 236
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:00+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:13+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_actions.c"
-symbol = "_he_StartInitBetrieb"
+symbol = "_he_AllocInitBetrieb"
 kind = "FUNCTION"
-name = "he_StartInitBetrieb"
+name = "he_AllocInitBetrieb"
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartInitBetrieb.c"
 
 ["GOLDTL.0x0056de60".verification]
@@ -939370,12 +939370,12 @@ updated_by = "verify"
 ["GOLDTL.0x0056e170"]
 size = 428
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:00+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:13+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_actions.c"
-symbol = "_he_RunDeathAnimation"
+symbol = "_he_RunDiePlayer"
 kind = "FUNCTION"
-name = "he_RunDeathAnimation"
+name = "he_RunDiePlayer"
 moved_from = "src/Develop/DieGildeAddOn/game/he_RunDeathAnimation.c"
 
 ["GOLDTL.0x0056e170".verification]
@@ -939452,11 +939452,11 @@ updated_by = "verify"
 ["GOLDTL.0x0056e3c0"]
 size = 1312
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:00+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:13+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_actions.c"
-name = "he_RunCharacterDeath"
-symbol = "_he_RunCharacterDeath"
+name = "he_RunKillPlayer"
+symbol = "_he_RunKillPlayer"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/he_RunCharacterDeath.c"
 
@@ -940567,11 +940567,11 @@ updated_by = "verify"
 ["GOLDTL.0x00571140"]
 size = 243
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:00+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_core.c"
-name = "he_StartAbbau"
-symbol = "_he_StartAbbau"
+name = "he_AllocAbbau"
+symbol = "_he_AllocAbbau"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartAbbau.c"
 
@@ -940900,12 +940900,12 @@ kind = "FUNCTION"
 ["GOLDTL.0x00572780"]
 size = 101
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:00+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_core.c"
-symbol = "_he_StartSuchen"
+symbol = "_he_AllocVorkommenSuchen"
 kind = "FUNCTION"
-name = "he_StartSuchen"
+name = "he_AllocVorkommenSuchen"
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartSuchen.c"
 
 ["GOLDTL.0x00572780".verification]
@@ -940970,12 +940970,12 @@ updated_by = "verify"
 ["GOLDTL.0x005729e0"]
 size = 104
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:00+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_core.c"
 kind = "FUNCTION"
-name = "he_StartResourceSuchen"
-symbol = "_he_StartResourceSuchen"
+name = "he_AllocNeueVorkommenSuchen"
+symbol = "_he_AllocNeueVorkommenSuchen"
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartResourceSuchen.c"
 
 [["GOLDTL.0x005729e0".binding_history]]
@@ -941160,11 +941160,11 @@ updated_by = "verify"
 ["GOLDTL.0x00572e40"]
 size = 423
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:00+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_core.c"
-name = "he_StartHandelsrouteTrade"
-symbol = "_he_StartHandelsrouteTrade"
+name = "he_AllocAiWatchTransport"
+symbol = "_he_AllocAiWatchTransport"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartHandelsrouteTrade.c"
 
@@ -941207,11 +941207,11 @@ updated_by = "verify"
 ["GOLDTL.0x00572ff0"]
 size = 2583
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:00+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_core.c"
-symbol = "_he_RunHandelsrouteTrade"
-name = "he_RunHandelsrouteTrade"
+symbol = "_he_RunAiWatchTransport"
+name = "he_RunAiWatchTransport"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/he_RunHandelsrouteTrade.c"
 
@@ -941254,12 +941254,12 @@ updated_by = "verify"
 ["GOLDTL.0x00573a10"]
 size = 106
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:00+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_core.c"
-symbol = "_he_StartAction0x0c"
+symbol = "_he_AllocObjektBauen"
 kind = "FUNCTION"
-name = "he_StartAction0x0c"
+name = "he_AllocObjektBauen"
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartAction0x0c.c"
 
 ["GOLDTL.0x00573a10".verification]
@@ -941289,12 +941289,12 @@ updated_by = "verify"
 ["GOLDTL.0x00573a80"]
 size = 380
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:00+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:55:09+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_core.c"
-symbol = "_he_RunAction0x0c"
+symbol = "_he_RunObjektBauen"
 kind = "FUNCTION"
-name = "he_RunAction0x0c"
+name = "he_RunObjektBauen"
 moved_from = "src/Develop/DieGildeAddOn/game/he_RunAction0x0c.c"
 
 ["GOLDTL.0x00573a80".verification]
@@ -1398297,14 +1398297,6 @@ evidence = "Inference: very likely original inline assembly, not a claim of reco
 source_hash = "378f155815149800495e2c93b5b1abb463e03a3c4e7e70d23ce67bb2c7636d01"
 evidence = "The German GildeGold.exe body at 0x004a16f0 equals Gold 0x004a16f0 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x4a1714, 0x4a1799, 0x4a1839, 0x4a18d7, 0x4a195e, 0x4a19fd, 0x4a1a85, 0x4a1b23, 0x4a1bdb, 0x4a1c7c, 0x4a1d1d, 0x4a1dbe, 0x4a1e76, 0x4a1f09, 0x4a1fa7, 0x4a2045, 0x4a20f1, 0x4a2176, 0x4a2216, 0x4a229d, 0x4a2325, 0x4a23dd, 0x4a247e, 0x4a2511, 0x4a25af, 0x4a2644, 0x4a26ca, 0x4a274f, 0x4a27ee, 0x4a2873, 0x4a28fb, 0x4a2981, 0x4a2a09, 0x4a2a91, 0x4a2b24, 0x4a2bb9, 0x4a2c4c, 0x4a2cd3, 0x4a2d74, 0x4a2e09, 0x4a2e9e, 0x4a2f33, 0x4a2fd2, 0x4a3073, 0x4a3108, 0x4a319b, 0x4a3247, 0x4a32e8, 0x4a3370, 0x4a33f8, 0x4a347f, 0x4a3512, 0x4a35b3, 0x4a365f, 0x4a36ff, 0x4a3784, 0x4a3825, 0x4a38c6, 0x4a3967, 0x4a3a11. The reviewed GOLD evidence for this definition applies."
 
-[source.definitions."src/Develop/DieGildeAddOn/messages/he_events.c".he_UpdateFest.GOLD]
-source_hash = "e014aaa6dbb9cb44ff519f9ecdc7401bbf497836b9a0f5819b7e07e772cdb4a7"
-evidence = "Inference: very likely original inline assembly at the reviewed native GOLD core sites 0x543b0d. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md. The later formatting change leaves the reviewed instruction block intact."
-
-[source.definitions."src/Develop/DieGildeAddOn/messages/he_events.c".he_UpdateFest.GOLDDE]
-source_hash = "e014aaa6dbb9cb44ff519f9ecdc7401bbf497836b9a0f5819b7e07e772cdb4a7"
-evidence = "The German GildeGold.exe body at 0x005437c0 equals Gold 0x00543a10 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x5438bd. The reviewed GOLD evidence for this definition applies."
-
 [source.definitions."src/Develop/DieGildeAddOn/messages/he_events.c".he_RunWerbung.GOLDTL]
 source_hash = "4b9704881f065a811d9319bc090671dd4b03f3622bf617b97de912cbfabf763d"
 evidence = "The native GOLDTL body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x54d591, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
@@ -1398328,6 +1398320,14 @@ evidence = "The reviewed native Gold fill at 0x0054d4ed..0x0054d506 uses the fix
 [source.definitions."src/Develop/DieGildeAddOn/messages/he_events.c".he_RunSimWirtshaus.GOLDDE]
 source_hash = "3b1dd4fec0e529654326d41d6ba49610a970a9d5dff8bdbdd21460b89653bfc1"
 evidence = "The German GildeGold.exe body at 0x0054d260 equals Gold 0x0054d4b0 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x54d29d. The reviewed GOLD evidence for this definition applies."
+
+[source.definitions."src/Develop/DieGildeAddOn/messages/he_events.c".he_RunFest.GOLD]
+source_hash = "e014aaa6dbb9cb44ff519f9ecdc7401bbf497836b9a0f5819b7e07e772cdb4a7"
+evidence = "Inference: very likely original inline assembly at the reviewed native GOLD core sites 0x543b0d. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md. The later formatting change leaves the reviewed instruction block intact."
+
+[source.definitions."src/Develop/DieGildeAddOn/messages/he_events.c".he_RunFest.GOLDDE]
+source_hash = "e014aaa6dbb9cb44ff519f9ecdc7401bbf497836b9a0f5819b7e07e772cdb4a7"
+evidence = "The German GildeGold.exe body at 0x005437c0 equals Gold 0x00543a10 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x5438bd. The reviewed GOLD evidence for this definition applies."
 
 [source.definitions."src/Develop/DieGildeAddOn/windows/friedhof.c".d2_OpenFriedhofFogDialog.GOLDTL]
 source_hash = "955210f50ae088d9d141fc2eec5c6cf135836f05c9974836b205314545ec7f2c"

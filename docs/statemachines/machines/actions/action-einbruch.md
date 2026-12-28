@@ -73,8 +73,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Record allocated | create | `duplicate` | -1 Abort, thieves go home | Another gang is already breaking into this building, so the second burglary is rejected. action_state = -1, due_time = now + 1 second. | `result = 4` | `he_StartHandlungSearch` `he_fn_Handlung` `gm_AddTime` | `he_StartEinbruch:15` |
-| 1 | Record allocated | create | `!duplicate` | 0 Send thieves | The burglary is on and the thieves leave in a moment. due_time = now + 1 second. |  | `he_StartHandlungSearch` `he_fn_Handlung` `gm_AddTime` | `he_StartEinbruch:20` |
+| 0 | Record allocated | create | `duplicate` | -1 Abort, thieves go home | Another gang is already breaking into this building, so the second burglary is rejected. action_state = -1, due_time = now + 1 second. | `result = 4` | `he_StartHandlungSearch` `he_fn_Handlung` `gm_AddTime` | `he_AllocEinbruch:15` |
+| 1 | Record allocated | create | `!duplicate` | 0 Send thieves | The burglary is on and the thieves leave in a moment. due_time = now + 1 second. |  | `he_StartHandlungSearch` `he_fn_Handlung` `gm_AddTime` | `he_AllocEinbruch:20` |
 | 2 | 0 Send thieves | tick | `!target_found` | -1 Abort, thieves go home | The target building no longer exists before the thieves set out, so the burglary is called off. | `result = 4` |  | `0x0056a046` |
 | 3 | 0 Send thieves | tick | `target_found` | 1 Thieves walking to target | The thieves drop what they are doing and walk to the target building. For each actor id != -1 that resolves: he_AssignActionSlot(target, 0, thief, record), cancel its character actions, ch_StartMovement to the target with tag "Einbruch" (burglary). due_time = now + 4 minutes. | `thieves_assigned = 1` | `gm_StartFilteredEntitySearch` `gm_LookupEntityRecordById` `he_AssignActionSlot` `cm_SendCancelCharacterActions` `ch_StartMovement` `gm_AddTime` | `0x0056a0e7` |
 | 4 | 1 Thieves walking to target | tick | `!target_found` | -1 Abort, thieves go home | The target building disappeared while the thieves were on their way, so the burglary is called off. | `result = 4` |  | `0x0056a112` |
@@ -99,7 +99,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `create` | he_StartEinbruch() | Create handler, called once from he_AllocHandlungsEinheit. |
+| `create` | he_AllocEinbruch() | Create handler, called once from he_AllocHandlungsEinheit. |
 | `tick` | he_RunEinbruch() | Dispatch call from he_Update once due_time has passed. |
 | `cancel` | he_CancelInvalidBuildingAction() | The framework writes action_state = -2 when the owner entity slot no longer matches the record or is of type 0xf. Kind 0x3f is not in the dead owner list. |
 
@@ -125,7 +125,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_StartEinbruch` | C source | EXACT | GOLDTL `0x00569f70` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_AllocEinbruch` | C source | EXACT | GOLDTL `0x00569f70` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 | `he_RunEinbruch` | native disassembly | EXACT | GOLDTL `0x00569ff0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 | `he_CancelInvalidBuildingAction` | C source | EXACT | GOLDTL `0x00546be0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
 
@@ -139,4 +139,4 @@ stateDiagram-v2
 - he_HasNoActiveAction0x62 (RELOC in all three clients) returns 0 when a kind 0x62 Schutzgeld (protection money) record targets this building (+0xb0 = building id) with answer +0xb8 == 1, that is the owner has agreed to pay the collector; otherwise 1 (he_HasNoActiveAction0x62:4-9). So a burglary fails while a paid Schutzgeld demand on the target is still running. It does not test building bit 0x100, which marks the paid protection for 0x30 hours.
 - GoldDETL and Gold differ only in the addresses of the amount format string and the empty loot text (macro EINBRUCH_EMPTY_LOOT_TEXT).
 - Create handler registered for action kind 0x3f; the per-step handler is he_RunEinbruch, which owns the states after this decision.
-- he_StartEinbruch: GOLD 0x00561c40, GOLDDE 0x005619a0, GOLDTL 0x00569f70 and GOLDDETL 0x0054ffb0. he_RunEinbruch: GOLD 0x00561cc0, GOLDDE 0x00561a20, GOLDTL 0x00569ff0 and GOLDDETL 0x00550030.
+- he_AllocEinbruch: GOLD 0x00561c40, GOLDDE 0x005619a0, GOLDTL 0x00569f70 and GOLDDETL 0x0054ffb0. he_RunEinbruch: GOLD 0x00561cc0, GOLDDE 0x00561a20, GOLDTL 0x00569ff0 and GOLDDETL 0x00550030.

@@ -77,5 +77,5 @@ stateDiagram-v2
 
 ## Notes
 
-- Create handler registered for action kind 0x35; the per-step handler is he_RunAction53, which owns the states after this decision.
+- Create handler registered for action kind 0x35; the per-step handler is he_RunPamphlet, which owns the states after this decision.
 - What special object 0x15c is has not been checked in this slice.

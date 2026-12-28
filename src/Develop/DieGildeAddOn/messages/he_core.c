@@ -375,7 +375,7 @@ void he_CancelEntityActions0x23(char* a)
 /* ADDRESS: GOLDDETL 0x005570f0 */
 /* ADDRESS: GOLDDE 0x00568ae0 */
 /* ADDRESS: GOLD 0x00568d80 */
-void he_StartAbbau(char* obj)
+void he_AllocAbbau(char* obj)
 {
 	int value;
 	int id;
@@ -1135,7 +1135,7 @@ void he_RunFreieArbeit(char* action)
 #endif
 /* ADDRESS: GOLDDETL 0x00558710 */
 /* ADDRESS: GOLDDE 0x0056a100 */
-void he_StartSuchen(char* o)
+void he_AllocVorkommenSuchen(char* o)
 {
 	*(pos14_7f4c00*) (o + 0x52) = *(pos14_7f4c00*) (o + 0x44);
 	*(pos14_7f4c00*) (o + 0x60) = *(pos14_7f4c00*) (o + 0x44);
@@ -1228,7 +1228,7 @@ void he_RunVorkommenSuchen(char* e)
 /* ADDRESS: GOLDTL 0x005729e0 */
 /* ADDRESS: GOLDDETL 0x00558970 */
 /* ADDRESS: GOLDDE 0x0056a360 */
-void he_StartResourceSuchen(char* p)
+void he_AllocNeueVorkommenSuchen(char* p)
 {
 	*(ACTION_CLOCK14*) (p + 0x52) = *(ACTION_CLOCK14*) (p + 0x44);
 	*(ACTION_CLOCK14*) (p + 0x60) = *(ACTION_CLOCK14*) (p + 0x44);
@@ -1400,7 +1400,7 @@ void he_RunNeueVorkommenSuchen(char* e)
 /* ADDRESS: GOLDTL 0x00572e40 */
 /* ADDRESS: GOLDDETL 0x00558dc0 */
 /* ADDRESS: GOLDDE 0x0056a7b0 */
-void he_StartHandelsrouteTrade(char* c)
+void he_AllocAiWatchTransport(char* c)
 {
 	char buf[0xf8];
 	HE_ACTION_RECORD* x;
@@ -1456,7 +1456,7 @@ void he_StartHandelsrouteTrade(char* c)
 /* ADDRESS: GOLDTL 0x00572ff0 */
 /* ADDRESS: GOLDDETL 0x00558f70 */
 /* ADDRESS: GOLDDE 0x0056a960 */
-void he_RunHandelsrouteTrade(char* a)
+void he_RunAiWatchTransport(char* a)
 {
 	Msg572ff0 msg;
 	char buf[0x80];
@@ -1768,7 +1768,7 @@ add5:
 /* ADDRESS: GOLDTL 0x00573a10 */
 /* ADDRESS: GOLDDETL 0x00559990 */
 /* ADDRESS: GOLDDE 0x0056b380 */
-void he_StartAction0x0c(char* action)
+void he_AllocObjektBauen(char* action)
 {
 	*(pos14_7f4c00*) (action + 0x52) = *(pos14_7f4c00*) (action + 0x44);
 	*(pos14_7f4c00*) (action + 0x60) = *(pos14_7f4c00*) (action + 0x44);
@@ -1780,7 +1780,7 @@ void he_StartAction0x0c(char* action)
 
 /* ADDRESS: GOLDDETL 0x00559a00 */
 /* ADDRESS: GOLDDE 0x0056b3f0 */
-void he_RunAction0x0c(char* u)
+void he_RunObjektBauen(char* u)
 {
 	char* x;
 
@@ -2932,7 +2932,7 @@ void he_RunAction0x4dNoop(char* action)
 /* ADDRESS: GOLDDE 0x0056d050 */
 int he_Open3(void)
 {
-	if (he_Register(3, he_StartAbbau, he_RunAbbau) != 0) {
+	if (he_Register(3, he_AllocAbbau, he_RunAbbau) != 0) {
 		return 1;
 	}
 	he_RegisterActionMeta(3, "Abbau", 1, 0x501, 0xac);
@@ -2953,11 +2953,11 @@ int he_Open3(void)
 		return 1;
 	}
 #endif
-	if (he_Register(8, he_StartSuchen, he_RunVorkommenSuchen) != 0) {
+	if (he_Register(8, he_AllocVorkommenSuchen, he_RunVorkommenSuchen) != 0) {
 		return 1;
 	}
 	he_RegisterActionMeta(8, "Suchen", 1, 0x500, 0xac);
-	if (he_Register(9, he_StartResourceSuchen, he_RunResourceSuchen) != 0) {
+	if (he_Register(9, he_AllocNeueVorkommenSuchen, he_RunResourceSuchen) != 0) {
 		return 1;
 	}
 	he_RegisterActionMeta(9, "Suchen", 1, 0x500, -1);
@@ -2970,10 +2970,10 @@ int he_Open3(void)
 		return 1;
 	}
 #endif
-	if (he_Register(0xb, he_StartHandelsrouteTrade, he_RunHandelsrouteTrade) != 0) {
+	if (he_Register(0xb, he_AllocAiWatchTransport, he_RunAiWatchTransport) != 0) {
 		return 1;
 	}
-	if (he_Register(0xc, he_StartAction0x0c, he_RunAction0x0c) != 0) {
+	if (he_Register(0xc, he_AllocObjektBauen, he_RunObjektBauen) != 0) {
 		return 1;
 	}
 	if (he_Register(0xd, he_AllocGebaeudeBauen, gm_HandleHausbau) != 0) {

@@ -921,7 +921,7 @@ void he_FreeActionHandlerThunk();
 void he_InitAction0x56();
 void gm_HandleAllianceCommand(int cmd, int obj, int arr, int id, int extra);
 void he_StartSkillDuelEvent(char* entry);
-void he_AllocTalentBoost(char* obj);
+void he_AllocTalentSpieler(char* obj);
 #else
 void he_EventCreateHandler34Noop();
 void he_EventDispatchHandler34Noop();
@@ -930,14 +930,14 @@ void he_StartRaubritter();
 void he_FreeActionHandler123StepThunk();
 void gm_HandleAllianceCommand(int cmd, int obj, int arr, int id, int extra);
 void he_StartSkillDuelEvent(char* entry);
-void he_AllocTalentBoost(char* obj);
+void he_AllocTalentSpieler(char* obj);
 #endif
 void he_RunProzess();
 void he_RunAction0x42EntityMsg();
 void he_StartDuellCutscene();
 void he_StartSchutzgeldDialog();
 int he_Register(int, void*, void*);
-void he_RunPredigt(int action);
+void he_RunGottesdienst(int action);
 void he_RunSkillDuelEvent(char* action_record);
 void he_RunDuellCutscene();
 void he_RunEvent053(int a);
@@ -949,7 +949,7 @@ void he_RunUmlandPatrol(char* obj);
 void he_RunPacht(char* e);
 void he_RunSimWirtshaus(char* action);
 void he_RunBarde(char* obj);
-void he_RunCityPopulationEvent(char* p);
+void he_RunSimEinwanderung(char* p);
 void he_RunDunkleEcke(char* dlg);
 void he_RunPotionUnkendunk(char* obj);
 void he_AllocSensenmann(char* e);
@@ -1568,7 +1568,7 @@ void he_RunStammtisch(char* o)
 
 /* ADDRESS: GOLDDETL 0x00530a80 */
 /* ADDRESS: GOLDDE 0x00542490 */
-void he_AllocPredigt(char* u)
+void he_AllocGottesdienst(char* u)
 {
 	BUILDING_RECORD* found;
 	struct target7 t;
@@ -1599,7 +1599,7 @@ void he_AllocPredigt(char* u)
 /* ADDRESS: GOLDTL 0x0054a6a0 */
 /* ADDRESS: GOLDDETL 0x00530b80 */
 /* ADDRESS: GOLDDE 0x00542590 */
-void he_RunPredigt(int action)
+void he_RunGottesdienst(int action)
 {
 	int action_id;
 	int preaching_object;
@@ -1754,7 +1754,7 @@ void he_RunPredigt(int action)
 /* ADDRESS: GOLDTL 0x0054aa70 */
 /* ADDRESS: GOLDDETL 0x00530f50 */
 /* ADDRESS: GOLDDE 0x00542960 */
-void he_StartCourtTrial(char* action)
+void he_AllocProzess(char* action)
 {
 	ENTITY_SLOT* accused;
 	char buf[0x100];
@@ -2174,7 +2174,7 @@ void he_RunFreeAction(char* u)
 /* ADDRESS: GOLDTL 0x0054b820 */
 /* ADDRESS: GOLDDETL 0x00531cc0 */
 /* ADDRESS: GOLDDE 0x005436a0 */
-void he_StartFest(char* e)
+void he_AllocFest(char* e)
 {
 	char buf[0xf8];
 	ENTITY_SLOT* found;
@@ -2213,7 +2213,7 @@ void he_StartFest(char* e)
 
 /* ADDRESS: GOLDDETL 0x00531de0 */
 /* ADDRESS: GOLDDE 0x005437c0 */
-void he_UpdateFest(Order* o)
+void he_RunFest(Order* o)
 {
 	char msg[0x800];
 	char line[0x100];
@@ -2662,7 +2662,7 @@ void he_StartPamphlet(u8* action)
 
 /* ADDRESS: GOLDDETL 0x005329a0 */
 /* ADDRESS: GOLDDE 0x00544330 */
-void he_RunAction53(char* e)
+void he_RunPamphlet(char* e)
 {
 	char* a;
 	char* b;
@@ -2763,7 +2763,7 @@ void he_RollTripletEventScores(char* action, unsigned short* first_ent, unsigned
 /* ADDRESS: GOLDDETL 0x00532ca0 */
 /* ADDRESS: GOLDDE 0x00544630 */
 /* ADDRESS: GOLD 0x00544880 */
-void he_StartCourtship(char* e)
+void he_AllocWerbung(char* e)
 {
 	ENTITY_SLOT* a;
 	ENTITY_SLOT* b;
@@ -4467,7 +4467,7 @@ void he_RunRandomGeselle(char* action)
 
 /* ADDRESS: GOLDDETL 0x00536770 */
 /* ADDRESS: GOLDDE 0x00548110 */
-void he_StartAction0x4b(char* u)
+void he_AllocFurchtEinfloessen(char* u)
 {
 	char text[0x400];
 	ENTITY_SLOT* a;
@@ -5161,7 +5161,7 @@ void he_InitAction0x5d(char* e)
 /* ADDRESS: GOLDDE 0x00549120 */
 /* ADDRESS: GOLDTL 0x005513d0 */
 /* ADDRESS: GOLDDETL 0x00537780 */
-void he_RunChildBirth(char* action)
+void he_RunNachwuchs(char* action)
 {
 	register int state;
 	ENTITY_SLOT* rec;
@@ -5258,7 +5258,7 @@ tail:
 /* ADDRESS: GOLDDETL 0x00537a00 */
 /* ADDRESS: GOLDDE 0x005493a0 */
 /* ADDRESS: GOLD 0x005495f0 */
-void he_AllocLevelTraining(char* e)
+void he_AllocBerufsausbildung(char* e)
 {
 	int entry;
 
@@ -5281,7 +5281,7 @@ void he_AllocLevelTraining(char* e)
 /* ADDRESS: GOLDTL 0x005516e0 */
 /* ADDRESS: GOLDDETL 0x00537a90 */
 /* ADDRESS: GOLDDE 0x00549430 */
-void he_RunLevelTraining(char* t)
+void he_RunBerufsausbildung(char* t)
 {
 	char c;
 	int a;
@@ -5349,7 +5349,7 @@ void he_RunLevelTraining(char* t)
 
 /* ADDRESS: GOLDDETL 0x00537d50 */
 /* ADDRESS: GOLDDE 0x005496f0 */
-void he_AllocApTraitAction(char* action)
+void he_AllocUni(char* action)
 {
 	char* existing;
 
@@ -5370,7 +5370,7 @@ void he_AllocApTraitAction(char* action)
 /* ADDRESS: GOLD 0x005499c0 */
 /* ADDRESS: GOLDDETL 0x00537dd0 */
 /* ADDRESS: GOLDDE 0x00549770 */
-void he_RunApTraitAction(char* t)
+void he_RunUni(char* t)
 {
 	char buf[0x100];
 	ENTITY_RECORD* e;
@@ -5435,7 +5435,7 @@ void he_RunApTraitAction(char* t)
 #define gm_AddTime ((void (*)(Time*, int, int, int)) gm_AddTime)
 /* ADDRESS: GOLD 0x00549bc0 */
 /* ADDRESS: GOLDDE 0x00549970 */
-void he_AllocTalentBoost(HE_ACTION_he_AllocTalentBoost* obj)
+void he_AllocTalentSpieler(HE_ACTION_he_AllocTalentBoost* obj)
 {
 	HE_ACTION_he_AllocTalentBoost* otherAction;
 	unsigned int idx;
@@ -5491,7 +5491,7 @@ void he_AllocTalentBoost(HE_ACTION_he_AllocTalentBoost* obj)
 #define he_fn_Handlung ((void* (*)(void) ) he_fn_Handlung)
 /* ADDRESS: GOLDTL 0x00551c20 */
 /* ADDRESS: GOLDDETL 0x00537fd0 */
-void he_AllocTalentBoost(char* obj)
+void he_AllocTalentSpieler(char* obj)
 {
 	char* otherAction;
 	unsigned int idx;
@@ -5743,7 +5743,7 @@ void he_RunPlagueSpread(Order_551f90* o)
 
 /* ADDRESS: GOLDDETL 0x005385d0 */
 /* ADDRESS: GOLDDE 0x00549f70 */
-void he_AllocPlagueEvent(char* o)
+void he_AllocEvtPest(char* o)
 {
 	char* p;
 
@@ -7534,7 +7534,7 @@ void he_RunTitelVergabe(char* obj)
 
 /* ADDRESS: GOLDDETL 0x0053b7f0 */
 /* ADDRESS: GOLDDE 0x0054d190 */
-void he_InitSimulateWirtshaus(char* e)
+void he_AllocSimWirtshaus(char* e)
 {
 	*(pos14_7f4c00*) (e + 0x52) = (*&gm_ClockTimestampNow);
 	*(short*) (e + 0x56) = 0x16;
@@ -8069,7 +8069,7 @@ void he_InitAction0x6d(char* e)
 /* ADDRESS: GOLDDETL 0x0053c520 */
 /* ADDRESS: GOLDDE 0x0054dec0 */
 /* ADDRESS: GOLD 0x0054e110 */
-void he_RunCityPopulationEvent(char* p)
+void he_RunSimEinwanderung(char* p)
 {
 	float ts[0xa];
 	int limits[2];
@@ -8350,7 +8350,7 @@ void he_AllocGeliebte(char* action)
 /* ADDRESS: GOLDTL 0x00556b40 */
 /* ADDRESS: GOLDDETL 0x0053cef0 */
 /* ADDRESS: GOLDDE 0x0054e890 */
-void he_RunAction0x6f(char* e)
+void he_RunGeliebte(char* e)
 {
 	char buf[0x200];
 	ENTITY_SLOT* a;
@@ -9130,7 +9130,7 @@ void he_RunTimedEffectAction(char* action)
 
 /* ADDRESS: GOLDDETL 0x0053e4e0 */
 /* ADDRESS: GOLDDE 0x0054fe80 */
-void he_AllocUnkendunk(char* o)
+void he_AllocPotionUnkendunk(char* o)
 {
 	char* t;
 
@@ -10128,7 +10128,7 @@ void gm_SimulatePoliticians(struct job* job)
 
 /* ADDRESS: GOLDDETL 0x005401f0 */
 /* ADDRESS: GOLDDE 0x00551b70 */
-void he_RunPoliticians(char* u)
+void he_RunSimPoliticians(char* u)
 {
 	int n;
 	int i;
@@ -10986,10 +10986,10 @@ if (he_Register(41, (void*) he_InitializeAction41Time, (void*) he_FreeActionEven
 	if (he_Register(42, (void*) he_StartElectionCampaign, (void*) he_RunStammtisch) != 0) {
 		return 1;
 	}
-	if (he_Register(43, (void*) he_AllocPredigt, (void*) he_RunPredigt) != 0) {
+	if (he_Register(43, (void*) he_AllocGottesdienst, (void*) he_RunGottesdienst) != 0) {
 		return 1;
 	}
-	if (he_Register(44, (void*) he_StartCourtTrial, (void*) he_RunProzess) != 0) {
+	if (he_Register(44, (void*) he_AllocProzess, (void*) he_RunProzess) != 0) {
 		return 1;
 	}
 #if defined(REBREW_GOLD)
@@ -11022,7 +11022,7 @@ if (he_Register(48, (void*) he_StartFreeAction, (void*) he_RunFreeAction) != 0) 
 #endif
 		return 1;
 	}
-	if (he_Register(55, (void*) he_StartFest, (void*) he_UpdateFest) != 0) {
+	if (he_Register(55, (void*) he_AllocFest, (void*) he_RunFest) != 0) {
 		return 1;
 	}
 #if defined(REBREW_GOLD)
@@ -11032,10 +11032,10 @@ if (he_Register(48, (void*) he_StartFreeAction, (void*) he_RunFreeAction) != 0) 
 #endif
 		return 1;
 	}
-	if (he_Register(53, (void*) he_StartPamphlet, (void*) he_RunAction53) != 0) {
+	if (he_Register(53, (void*) he_StartPamphlet, (void*) he_RunPamphlet) != 0) {
 		return 1;
 	}
-	if (he_Register(65, (void*) he_StartCourtship, (void*) he_RunWerbung) != 0) {
+	if (he_Register(65, (void*) he_AllocWerbung, (void*) he_RunWerbung) != 0) {
 		return 1;
 	}
 	if (he_Register(66, (void*) he_StartRandomEvent, (void*) he_RunAction0x42EntityMsg) != 0) {
@@ -11060,7 +11060,7 @@ if (he_Register(48, (void*) he_StartFreeAction, (void*) he_RunFreeAction) != 0) 
 	if (he_Register(74, (void*) he_AllocRndGeselle, (void*) he_RunRandomGeselle) != 0) {
 		return 1;
 	}
-	if (he_Register(75, (void*) he_StartAction0x4b, (void*) he_HandleAction0x4b) != 0) {
+	if (he_Register(75, (void*) he_AllocFurchtEinfloessen, (void*) he_HandleAction0x4b) != 0) {
 		return 1;
 	}
 #if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
@@ -11122,19 +11122,19 @@ if (he_Register(88, (void*) he_AllocBuildingDamageEvent, (void*) he_RunBuildingD
 #endif
 		return 1;
 	}
-	if (he_Register(93, (void*) he_InitAction0x5d, (void*) he_RunChildBirth) != 0) {
+	if (he_Register(93, (void*) he_InitAction0x5d, (void*) he_RunNachwuchs) != 0) {
 		return 1;
 	}
-	if (he_Register(94, (void*) he_AllocLevelTraining, (void*) he_RunLevelTraining) != 0) {
+	if (he_Register(94, (void*) he_AllocBerufsausbildung, (void*) he_RunBerufsausbildung) != 0) {
 		return 1;
 	}
-	if (he_Register(95, (void*) he_AllocApTraitAction, (void*) he_RunApTraitAction) != 0) {
+	if (he_Register(95, (void*) he_AllocUni, (void*) he_RunUni) != 0) {
 		return 1;
 	}
-	if (he_Register(96, (void*) he_AllocTalentBoost, (void*) he_RunTalentSpieler) != 0) {
+	if (he_Register(96, (void*) he_AllocTalentSpieler, (void*) he_RunTalentSpieler) != 0) {
 		return 1;
 	}
-	if (he_Register(89, (void*) he_AllocPlagueEvent, (void*) he_RunEvtPest) != 0) {
+	if (he_Register(89, (void*) he_AllocEvtPest, (void*) he_RunEvtPest) != 0) {
 		return 1;
 	}
 	if (he_Register(97, (void*) he_StartTaschendieb, (void*) he_RunTaschendieb) != 0) {
@@ -11166,7 +11166,7 @@ if (he_Register(88, (void*) he_AllocBuildingDamageEvent, (void*) he_RunBuildingD
 	if (he_Register(103, (void*) he_StartPacht, (void*) he_RunPacht) != 0) {
 		return 1;
 	}
-	if (he_Register(104, (void*) he_InitSimulateWirtshaus, (void*) he_RunSimWirtshaus) != 0) {
+	if (he_Register(104, (void*) he_AllocSimWirtshaus, (void*) he_RunSimWirtshaus) != 0) {
 		return 1;
 	}
 	if (he_Register(105, (void*) he_InitAction0x69, (void*) he_RunTitelVergabe) != 0) {
@@ -11178,10 +11178,10 @@ if (he_Register(88, (void*) he_AllocBuildingDamageEvent, (void*) he_RunBuildingD
 	if (he_Register(107, (void*) he_InitAction0x6bGedicht, (void*) he_RunBarde) != 0) {
 		return 1;
 	}
-	if (he_Register(109, (void*) he_InitAction0x6d, (void*) he_RunCityPopulationEvent) != 0) {
+	if (he_Register(109, (void*) he_InitAction0x6d, (void*) he_RunSimEinwanderung) != 0) {
 		return 1;
 	}
-	if (he_Register(111, (void*) he_AllocGeliebte, (void*) he_RunAction0x6f) != 0) {
+	if (he_Register(111, (void*) he_AllocGeliebte, (void*) he_RunGeliebte) != 0) {
 		return 1;
 	}
 #if defined(REBREW_GOLD)
@@ -11199,7 +11199,7 @@ if (he_Register(112, (void*) he_InitSimKrankheiten, (void*) RunSimKrankheiten) !
 	if (he_Register(118, (void*) he_AllocSmokeEffect, (void*) he_RunTimedEffectAction) != 0) {
 		return 1;
 	}
-	if (he_Register(119, (void*) he_AllocUnkendunk, (void*) he_RunPotionUnkendunk) != 0) {
+	if (he_Register(119, (void*) he_AllocPotionUnkendunk, (void*) he_RunPotionUnkendunk) != 0) {
 		return 1;
 	}
 	if (he_Register(120, (void*) he_AllocSensenmann, (void*) he_RunSensenmann) != 0) {
@@ -11208,7 +11208,7 @@ if (he_Register(112, (void*) he_InitSimKrankheiten, (void*) RunSimKrankheiten) !
 	if (he_Register(121, (void*) he_InitAction0x79Report, (void*) he_RunBroadcast) != 0) {
 		return 1;
 	}
-	if (he_Register(122, (void*) he_InitPoliticians, (void*) he_RunPoliticians) != 0) {
+	if (he_Register(122, (void*) he_InitPoliticians, (void*) he_RunSimPoliticians) != 0) {
 		return 1;
 	}
 #if defined(REBREW_GOLD)

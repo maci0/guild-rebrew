@@ -38,7 +38,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | completed < required | reset |  | completed < required | A new courtship starts with zero completed steps and the number of steps the target demands. Only the success path of he_StartCourtship writes the counters; the early returns (missing record, same gender, an existing courtship of the target) leave them unset. | `steps_done = 0`<br>`steps_required = calc_steps` |  | `he_StartCourtship:46` |
+| 0 | completed < required | reset |  | completed < required | A new courtship starts with zero completed steps and the number of steps the target demands. Only the success path of he_AllocWerbung writes the counters; the early returns (missing record, same gender, an existing courtship of the target) leave them unset. | `steps_done = 0`<br>`steps_required = calc_steps` |  | `he_AllocWerbung:46` |
 | 1 | completed < required | daily-check | `elig ? steps_done + 1 >= calc_steps : steps_done >= steps_required` | completed >= required | Enough steps are done: the courtship is rescheduled 2 game minutes ahead and cm_SendSetHE(1) asks to advance it. Signed byte compare at 0x0054cfe3 (jl). | `steps_required = elig ? calc_steps : steps_required`<br>`steps_done += elig` | `gm_CalcWerbungSteps` `gm_AddTime` `cm_SendSetHE` | `0x0054d01e` |
 | 2 | completed < required | daily-check |  | completed < required | Not enough steps yet: a suitor in entity_state 6 gets a message with the remaining steps, state 5 gains 1 or 2 bonus steps, others gain 1 step with a 1 in 4 chance; the check is rescheduled 24 hours ahead. Bonus written at 0x0054d0c5 (entity_state 5) or 0x0054d0dc. | `steps_required = elig ? calc_steps : steps_required`<br>`steps_done += elig`<br>`steps_done += bonus_steps` | `gm_CalcWerbungSteps` `he_PostEntityMessage` `gm_RandomMod` `gm_AddTime` `he_RollTripletEventScores` `cm_SendSetHE` | `0x0054d0b1` |
 
@@ -46,7 +46,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `reset` | he_StartCourtship() | Create handler: +0xb8 = 0, +0xb9 = gm_CalcWerbungSteps. |
+| `reset` | he_AllocWerbung() | Create handler: +0xb8 = 0, +0xb9 = gm_CalcWerbungSteps. |
 | `daily-check` | state 0 dispatch | One daily call of he_RunWerbung in action_state 0 that passed the eligibility tests. |
 
 ## Variables
@@ -64,7 +64,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `he_RunWerbung` | native disassembly | EXACT | GOLDTL `0x0054ca10` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
-| `he_StartCourtship` | C source | EXACT | GOLDTL `0x0054c800` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_AllocWerbung` | C source | EXACT | GOLDTL `0x0054c800` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 
 ## Notes
 

@@ -38,7 +38,7 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| 0 Healing | `0` | initial | The patient is being treated and recovers step by step. he_StartHeilen assigned the patient to the action slot, set +0xb0 = 200 and stored now in +0x44, +0x52, +0x60 and now + 400 minutes in +0xb4. |  |
+| 0 Healing | `0` | initial | The patient is being treated and recovers step by step. he_AllocHeilen assigned the patient to the action slot, set +0xb0 = 200 and stored now in +0x44, +0x52, +0x60 and now + 400 minutes in +0xb4. |  |
 | 1 Finish | `1` | normal | Healing is over. The next call releases the patient and tells the house. |  |
 | -1 / -2 Cancelled | `-1` | normal | The treatment was broken off, and the next call lets the patient go without a message. Set from outside this function. |  |
 | Freed |  | final | The treatment has ended and the patient is free to go. he_FreeHandlungsEinheit released the record. |  |
@@ -71,7 +71,7 @@ stateDiagram-v2
 | `building_found` | input | bool | 1 |  | gm_SearchTable67(+0x10) finds the building. Read in state 1 only. |
 | `step` | input | int | 5 | 0..100 | Heal amount for this call: elapsed minutes since +0x60 * 0.1 * 5.0 (a float in the code). |
 | `health` | internal | int | 50 | 0..100 | gm_GetEntityHealthRatio(patient) * 100. Raised by gm_ApplyEntityHealthDelta; 50 is a simulator default. |
-| `budget` | internal | int | 200 |  | +0xb0 read as unsigned. he_StartHeilen sets it to 200. |
+| `budget` | internal | int | 200 |  | +0xb0 read as unsigned. he_AllocHeilen sets it to 200. |
 | `message_shown` | output | bool | 0 |  | Message 0x5f2 with text 0x1a18 (sound _NACHRICHTEN_HS_80) was shown to the house entity. |
 
 ## Sources
@@ -79,11 +79,11 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `he_RunHeilen` | C source | EXACT | GOLDTL `0x0056dc30` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
-| `he_StartHeilen` | C source | EXACT | GOLDTL `0x0056db10` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_AllocHeilen` | C source | EXACT | GOLDTL `0x0056db10` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 
 ## Notes
 
-- The time now + 400 that he_StartHeilen stores at +0xb4 is not read by he_RunHeilen.
+- The time now + 400 that he_AllocHeilen stores at +0xb4 is not read by he_RunHeilen.
 - The budget is compared as unsigned and reduced by a float step, so it can wrap below zero in the native code; the simulator uses signed arithmetic and treats budget <= 0 as used up.
 - Other action_state values return without effect (he_RunHeilen:58).
 - he_RunHeilen: GOLD 0x005658c0, GOLDDE 0x00565620, GOLDTL 0x0056dc30 and GOLDDETL 0x00553c30.

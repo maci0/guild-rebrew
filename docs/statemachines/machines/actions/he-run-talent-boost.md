@@ -81,4 +81,4 @@ stateDiagram-v2
 ## Notes
 
 - f_ac bytes: 0 = base gain, 1 = random range subtracted, 2 = talent index (byte at slot +0x80 + index).
-- The create handler he_AllocTalentBoost is not covered by this machine.
+- The create handler he_AllocTalentSpieler is not covered by this machine.

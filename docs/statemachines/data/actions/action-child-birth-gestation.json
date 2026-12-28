@@ -9,7 +9,7 @@
   "stateVar": "*(float*) (action + 0xac)",
   "sources": [
     {
-      "function": "he_RunChildBirth",
+      "function": "he_RunNachwuchs",
       "module": "GOLDTL",
       "va": "0x005513d0",
       "basis": "native"
@@ -20,7 +20,7 @@
     {
       "id": "step",
       "label": "state 1 dispatch",
-      "doc": "One dispatch of he_RunChildBirth with action_state 1 and a living couple."
+      "doc": "One dispatch of he_RunNachwuchs with action_state 1 and a living couple."
     }
   ],
   "initial": "g0",

@@ -55,9 +55,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Being created | create | `!host` | 0 Charge filed | Not the creating peer: only the dates are initialised. |  |  | `he_StartCourtTrial:17` |
-| 1 | Being created | create | `duplicate` | -1 Finished or cancelled | The accuser already has a trial pending at this court. | `rejected_msg = 1` | `io_sprintf` `he_PostEntityMessage` `cm_SendSetHE` | `he_StartCourtTrial:31` |
-| 2 | Being created | create |  | 0 Charge filed | The accuser's peer registers the charge with the server and tells all peers that the lawsuit is waiting for an answer. |  | `cm_RequestUpdateStraftatState` `cm_SendSetHE` | `he_StartCourtTrial:48` |
+| 0 | Being created | create | `!host` | 0 Charge filed | Not the creating peer: only the dates are initialised. |  |  | `he_AllocProzess:17` |
+| 1 | Being created | create | `duplicate` | -1 Finished or cancelled | The accuser already has a trial pending at this court. | `rejected_msg = 1` | `io_sprintf` `he_PostEntityMessage` `cm_SendSetHE` | `he_AllocProzess:31` |
+| 2 | Being created | create |  | 0 Charge filed | The accuser's peer registers the charge with the server and tells all peers that the lawsuit is waiting for an answer. |  | `cm_RequestUpdateStraftatState` `cm_SendSetHE` | `he_AllocProzess:48` |
 | 3 | 0 Charge filed | tick | `replica \|\| !cmd_done \|\| charge_status == 0` | 0 Charge filed | Either this peer is not in charge, or the server has not answered the charge yet. |  |  | `he_RunProzess:19` |
 | 4 | 0 Charge filed | tick | `charge_status == 1` | 1 Trial announced | The court accepts the charge and sets the trial date (due_time). Each party that is a player (entity_state 6 or 7) gets a message with the date. | `announced = 1` | `gm_LookupEntityRecordById` `io_sprintf` `he_PostEntityMessage` `cm_SendSetHE` | `he_RunProzess:95` |
 | 5 | 0 Charge filed | tick | `charge_status == 2` | -1 Finished or cancelled | The court does not accept the charge. The accuser is told and the lawsuit is dropped. | `rejected_msg = 1` | `io_sprintf` `he_PostEntityMessage` `cm_SendSetHE` | `he_RunProzess:107` |
@@ -71,7 +71,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `create` | he_StartCourtTrial | Create handler, run once by he_AllocHandlungsEinheit. |
+| `create` | he_AllocProzess | Create handler, run once by he_AllocHandlungsEinheit. |
 | `tick` | he_Update dispatch | One call of the dispatch handler, made when gm_GameTime has passed due_time (+0x52). |
 | `cancel` | he_CancelInvalidBuildingAction | The owner entity slot no longer matches the record or is empty: the framework writes action_state = -2 and due_time = now before the next dispatch. |
 
@@ -93,7 +93,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `he_RunProzess` | C source | EXACT | GOLDTL `0x0054ac70` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
-| `he_StartCourtTrial` | C source | EXACT | GOLDTL `0x0054aa70` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_AllocProzess` | C source | EXACT | GOLDTL `0x0054aa70` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 | `he_CancelInvalidBuildingAction` | C source | EXACT | GOLDTL `0x00546be0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
 
 ## Sub-machines

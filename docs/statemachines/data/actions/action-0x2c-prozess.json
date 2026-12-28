@@ -15,7 +15,7 @@
       "basis": "source"
     },
     {
-      "function": "he_StartCourtTrial",
+      "function": "he_AllocProzess",
       "module": "GOLDTL",
       "va": "0x0054aa70",
       "basis": "source"
@@ -95,7 +95,7 @@
   "events": [
     {
       "id": "create",
-      "label": "he_StartCourtTrial",
+      "label": "he_AllocProzess",
       "doc": "Create handler, run once by he_AllocHandlungsEinheit."
     },
     {
@@ -154,7 +154,7 @@
       "event": "create",
       "guard": "!host",
       "doc": "Not the creating peer: only the dates are initialised.",
-      "src": "he_StartCourtTrial:17"
+      "src": "he_AllocProzess:17"
     },
     {
       "from": "created",
@@ -170,7 +170,7 @@
         "cm_SendSetHE"
       ],
       "doc": "The accuser already has a trial pending at this court.",
-      "src": "he_StartCourtTrial:31"
+      "src": "he_AllocProzess:31"
     },
     {
       "from": "created",
@@ -180,7 +180,7 @@
         "cm_RequestUpdateStraftatState",
         "cm_SendSetHE"
       ],
-      "src": "he_StartCourtTrial:48",
+      "src": "he_AllocProzess:48",
       "doc": "The accuser's peer registers the charge with the server and tells all peers that the lawsuit is waiting for an answer."
     },
     {

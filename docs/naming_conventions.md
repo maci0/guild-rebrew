@@ -86,8 +86,9 @@ Keep English verbs and German game nouns where the binary uses them.
 the names do not prove its signature or return values.
 Match command handlers by native table slot, packet fields and effect.
 Preserve callbacks shared by several opcodes and edition-specific roles.
-For events, distinguish the allocation and execution callbacks and
-corroborate each name with its effect or a surviving diagnostic.
+For events, trace the allocation and execution pointers from each native
+registration. Confirm each role by its effect, field accesses, calls or
+surviving literals before adopting a Base name.
 For event core routines, Base `he_Open` calls the numbered registrars in
 the order Gold retains. Match AP expiry and cost queries by their record
 stride and fields. Match event bar and construction calls by their shared

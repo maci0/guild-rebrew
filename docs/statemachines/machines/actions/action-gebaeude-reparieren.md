@@ -34,7 +34,7 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| 0 Repairing | `0` | initial | The building is under repair and gains condition bit by bit. he_StartGebaeudeReparieren set the repair bit, times +0x44, +0x52 and +0x60 to now and the next call to 10 minutes later. |  |
+| 0 Repairing | `0` | initial | The building is under repair and gains condition bit by bit. he_AllocGebRenovieren set the repair bit, times +0x44, +0x52 and +0x60 to now and the next call to 10 minutes later. |  |
 | -1 / -2 Ending | `-1` | normal | Written by this function on completion (-1) or from outside (-1 or -2). |  |
 | Freed |  | final | The repair work has ended. he_FreeHandlungsEinheit released the record. |  |
 
@@ -65,7 +65,7 @@ stateDiagram-v2
 | `owner_flag` | input | bool | 0 |  | Building owner exists, its byte +2 is 1 and bit 0 of +0x1b4 is set. Selects message 0x60b instead of 0x5f6 (see character-script-flag). |
 | `work_left` | internal | int | 30 |  | f_b0 (+0xb0): remaining repair points. The start value is set by the code that creates the action; 30 is a simulator default. |
 | `repaired` | output | int | 0 |  | Total points passed to gm_AdjustGebaeudeCondition. |
-| `repair_bit` | output | bool | 1 |  | Mask 4 of building attribute 0x5a. Set by he_StartGebaeudeReparieren, cleared when the action ends. |
+| `repair_bit` | output | bool | 1 |  | Mask 4 of building attribute 0x5a. Set by he_AllocGebRenovieren, cleared when the action ends. |
 | `message_id` | output | int | 0 | 0 = none, 1526 = 0x5f6, 1547 = 0x60b | Message id of the completion box. |
 
 ## Sources
@@ -73,11 +73,11 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `he_RunGebRenovieren` | C source | EXACT | GOLDTL `0x005639a0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
-| `he_StartGebaeudeReparieren` | C source | EXACT | GOLDTL `0x00563850` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_AllocGebRenovieren` | C source | EXACT | GOLDTL `0x00563850` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 
 ## Notes
 
 - action_state values below -2 or above 0 make the function return without doing anything (he_RunGebRenovieren:10,14).
-- he_StartGebaeudeReparieren frees the record immediately when the building is not found; in that case the machine never starts.
-- he_StartGebaeudeReparieren also stores an estimated end time at +0xb8, scaled by the house entity mode (0.4 for mode 9 and above, 0.6 for 8, 0.8 for 7, else 1.0). he_RunGebRenovieren does not read it.
+- he_AllocGebRenovieren frees the record immediately when the building is not found; in that case the machine never starts.
+- he_AllocGebRenovieren also stores an estimated end time at +0xb8, scaled by the house entity mode (0.4 for mode 9 and above, 0.6 for 8, 0.8 for 7, else 1.0). he_RunGebRenovieren does not read it.
 - GOLD 0x0055b780 and GOLDDETL 0x00549b70 are the same function, status RELOC.

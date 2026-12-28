@@ -133,7 +133,7 @@
     "category": "bug",
     "machine": "action-0x0c-objekt-bauen",
     "text": "Action 0x0c (HE_OBJEKT_BAUEN, build object) waits once a minute for a progress counter to pass 32 before it binds the new object to its 3D model and frees itself. It sets that counter to 0 and nothing counts it up, so the action never ends.",
-    "evidence": ["he_RunAction0x0c:30", "he_RunAction0x0c:41"],
+    "evidence": ["he_RunObjektBauen:30", "he_RunObjektBauen:41"],
     "basis": "source"
   },
   {
@@ -772,7 +772,7 @@
     "category": "bug",
     "machine": "action-0x0c-objekt-bauen",
     "text": "The action zeroes its progress counter on entering state 2. It advances the due clock each time through that state, but it can only finish normally when something else raises the counter above 32.",
-    "evidence": ["GOLDTL 0x00573a80", "he_RunAction0x0c:29", "he_RunAction0x0c:34"],
+    "evidence": ["GOLDTL 0x00573a80", "he_RunObjektBauen:29", "he_RunObjektBauen:34"],
     "basis": "source"
   },
   {
@@ -1600,9 +1600,9 @@
     "evidence": [
       "GOLDTL 0x0056e170",
       "GOLDTL 0x0056e3c0",
-      "he_RunDeathAnimation:31",
-      "he_RunDeathAnimation:46",
-      "he_RunCharacterDeath:68"
+      "he_RunDiePlayer:31",
+      "he_RunDiePlayer:46",
+      "he_RunKillPlayer:68"
     ],
     "basis": "source"
   },

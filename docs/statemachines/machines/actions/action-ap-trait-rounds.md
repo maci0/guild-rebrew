@@ -4,7 +4,7 @@ Generated from [`data/actions/action-ap-trait-rounds.json`](../../data/actions/a
 
 [Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md) / [Studium (university study), kind 0x5f (HE_UNI)](action-ap-trait.md)
 
-Counts the days of study of action kind 0x5f (HE_UNI, university) in the byte at +0xba. he_AllocApTraitAction clears it, each state 0 dispatch increments it, and the fifth increment moves the action to state 1.
+Counts the days of study of action kind 0x5f (HE_UNI, university) in the byte at +0xba. he_AllocUni clears it, each state 0 dispatch increments it, and the fifth increment moves the action to state 1.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/action-ap-trait-rounds)
 
@@ -48,17 +48,17 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 rounds | round | `payer_found` | 1 round | One more day has passed: the student's two skills are raised and the round is counted. |  |  | `he_RunApTraitAction:34` |
-| 1 | 1 round | round | `payer_found` | 2 rounds | One more day has passed: the student's two skills are raised and the round is counted. |  |  | `he_RunApTraitAction:34` |
-| 2 | 2 rounds | round | `payer_found` | 3 rounds | One more day has passed: the student's two skills are raised and the round is counted. |  |  | `he_RunApTraitAction:34` |
-| 3 | 3 rounds | round | `payer_found` | 4 rounds | One more day has passed: the student's two skills are raised and the round is counted. |  |  | `he_RunApTraitAction:34` |
-| 4 | 4 rounds | round | `payer_found` | 5 rounds, action_state = 1 | One more day has passed: the student's two skills are raised and the round is counted. |  |  | `he_RunApTraitAction:34` |
+| 0 | 0 rounds | round | `payer_found` | 1 round | One more day has passed: the student's two skills are raised and the round is counted. |  |  | `he_RunUni:34` |
+| 1 | 1 round | round | `payer_found` | 2 rounds | One more day has passed: the student's two skills are raised and the round is counted. |  |  | `he_RunUni:34` |
+| 2 | 2 rounds | round | `payer_found` | 3 rounds | One more day has passed: the student's two skills are raised and the round is counted. |  |  | `he_RunUni:34` |
+| 3 | 3 rounds | round | `payer_found` | 4 rounds | One more day has passed: the student's two skills are raised and the round is counted. |  |  | `he_RunUni:34` |
+| 4 | 4 rounds | round | `payer_found` | 5 rounds, action_state = 1 | One more day has passed: the student's two skills are raised and the round is counted. |  |  | `he_RunUni:34` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `round` | state 0 dispatch | One dispatch of he_RunApTraitAction in action_state 0 that passes the replica and pending command checks. |
+| `round` | state 0 dispatch | One dispatch of he_RunUni in action_state 0 that passes the replica and pending command checks. |
 
 ## Variables
 
@@ -70,8 +70,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunApTraitAction` | C source | EXACT | GOLDTL `0x00551a20` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
-| `he_AllocApTraitAction` | C source | EXACT | GOLDTL `0x005519a0` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_RunUni` | C source | EXACT | GOLDTL `0x00551a20` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_AllocUni` | C source | EXACT | GOLDTL `0x005519a0` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 
 ## Notes
 

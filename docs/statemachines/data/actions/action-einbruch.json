@@ -9,7 +9,7 @@
   "stateVar": "((HE_ACTION_RECORD*) action_record)->action_state",
   "sources": [
     {
-      "function": "he_StartEinbruch",
+      "function": "he_AllocEinbruch",
       "module": "GOLDTL",
       "va": "0x00569f70",
       "basis": "source"
@@ -130,7 +130,7 @@
   "events": [
     {
       "id": "create",
-      "label": "he_StartEinbruch()",
+      "label": "he_AllocEinbruch()",
       "doc": "Create handler, called once from he_AllocHandlungsEinheit."
     },
     {
@@ -221,7 +221,7 @@
         "he_fn_Handlung",
         "gm_AddTime"
       ],
-      "src": "he_StartEinbruch:15"
+      "src": "he_AllocEinbruch:15"
     },
     {
       "from": "created",
@@ -234,7 +234,7 @@
         "he_fn_Handlung",
         "gm_AddTime"
       ],
-      "src": "he_StartEinbruch:20"
+      "src": "he_AllocEinbruch:20"
     },
     {
       "from": "s0",
@@ -539,6 +539,6 @@
     "he_HasNoActiveAction0x62 (RELOC in all three clients) returns 0 when a kind 0x62 Schutzgeld (protection money) record targets this building (+0xb0 = building id) with answer +0xb8 == 1, that is the owner has agreed to pay the collector; otherwise 1 (he_HasNoActiveAction0x62:4-9). So a burglary fails while a paid Schutzgeld demand on the target is still running. It does not test building bit 0x100, which marks the paid protection for 0x30 hours.",
     "GoldDETL and Gold differ only in the addresses of the amount format string and the empty loot text (macro EINBRUCH_EMPTY_LOOT_TEXT).",
     "Create handler registered for action kind 0x3f; the per-step handler is he_RunEinbruch, which owns the states after this decision.",
-    "he_StartEinbruch: GOLD 0x00561c40, GOLDDE 0x005619a0, GOLDTL 0x00569f70 and GOLDDETL 0x0054ffb0. he_RunEinbruch: GOLD 0x00561cc0, GOLDDE 0x00561a20, GOLDTL 0x00569ff0 and GOLDDETL 0x00550030."
+    "he_AllocEinbruch: GOLD 0x00561c40, GOLDDE 0x005619a0, GOLDTL 0x00569f70 and GOLDDETL 0x0054ffb0. he_RunEinbruch: GOLD 0x00561cc0, GOLDDE 0x00561a20, GOLDTL 0x00569ff0 and GOLDDETL 0x00550030."
   ]
 }

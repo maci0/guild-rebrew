@@ -50,23 +50,23 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Daytime simulation (hour < 0x11) | tick | `suspended \|\| cmd_pending` | 0 Daytime simulation (hour < 0x11) | The action is on hold (hold flag set, or its last command not confirmed yet), so nothing happens this tick. What sets the hold flag was not traced. |  |  | `he_RunPoliticians:7` |
-| 1 | 0 Evening recall (hour >= 0x11) | tick | `suspended \|\| cmd_pending` | 0 Evening recall (hour >= 0x11) | The action is on hold (hold flag set, or its last command not confirmed yet), so nothing happens this tick. What sets the hold flag was not traced. |  |  | `he_RunPoliticians:7` |
-| 2 | 0 Daytime simulation (hour < 0x11) | tick | `hour >= 0x11 && returning > 0` | 0 Evening recall (hour >= 0x11) | The working day is over. The politicians are called back, and some are still on the way. | `next_tick_minutes = 5` | `gm_AddTime` `he_ReturnPoliticianFromJob` `cm_SendSetHE` | `he_RunPoliticians:18` |
-| 3 | 0 Daytime simulation (hour < 0x11) | tick | `hour >= 0x11` | 0 Daytime simulation (hour < 0x11) | The working day is over and no politician is out, so the simulation rests until tomorrow. Hour = 0 and day (f_52) + 1. | `next_tick_minutes = 0` | `he_ReturnPoliticianFromJob` `cm_SendSetHE` | `he_RunPoliticians:26` |
-| 4 | 0 Daytime simulation (hour < 0x11) | tick |  | 0 Daytime simulation (hour < 0x11) | The count of slots with flag 1 is passed to he_TryDispatchNpcAction; the first slot that yields a command stops the loop and its id becomes pending_command_id. | `next_tick_minutes = dispatched ? 1 : 5` | `he_ReturnPoliticianFromJob` `gm_SimulatePoliticians` `he_TryDispatchNpcAction` `gm_AddTime` `cm_SendSetHE` | `he_RunPoliticians:44` |
-| 5 | 0 Evening recall (hour >= 0x11) | tick | `hour >= 0x11 && returning > 0` | 0 Evening recall (hour >= 0x11) | Some politicians are still on their way back, so the action keeps calling them in. | `next_tick_minutes = 5` | `he_ReturnPoliticianFromJob` `cm_SendSetHE` | `he_RunPoliticians:18` |
-| 6 | 0 Evening recall (hour >= 0x11) | tick | `hour >= 0x11` | 0 Daytime simulation (hour < 0x11) | The last politicians have come back, so the simulation rests until the next day. Hour = 0 and day (f_52) + 1. | `next_tick_minutes = 0` | `he_ReturnPoliticianFromJob` `cm_SendSetHE` | `he_RunPoliticians:26` |
-| 7 | 0 Evening recall (hour >= 0x11) | tick |  | 0 Daytime simulation (hour < 0x11) | The due hour is before 17:00 again, so the normal daytime simulation of the politicians resumes. | `next_tick_minutes = dispatched ? 1 : 5` | `gm_SimulatePoliticians` `he_TryDispatchNpcAction` `cm_SendSetHE` | `he_RunPoliticians:44` |
-| 8 | -1 / -2 Cancelled | tick |  | Freed | The ended action is cleaned up and its record is released. |  | `he_FreeHandlungsEinheit` | `he_RunPoliticians:54` |
-| 9 | 0 Daytime simulation (hour < 0x11) | cancel |  | -1 / -2 Cancelled | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  |  | `he_RunPoliticians:6` |
-| 10 | 0 Evening recall (hour >= 0x11) | cancel |  | -1 / -2 Cancelled | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  |  | `he_RunPoliticians:6` |
+| 0 | 0 Daytime simulation (hour < 0x11) | tick | `suspended \|\| cmd_pending` | 0 Daytime simulation (hour < 0x11) | The action is on hold (hold flag set, or its last command not confirmed yet), so nothing happens this tick. What sets the hold flag was not traced. |  |  | `he_RunSimPoliticians:7` |
+| 1 | 0 Evening recall (hour >= 0x11) | tick | `suspended \|\| cmd_pending` | 0 Evening recall (hour >= 0x11) | The action is on hold (hold flag set, or its last command not confirmed yet), so nothing happens this tick. What sets the hold flag was not traced. |  |  | `he_RunSimPoliticians:7` |
+| 2 | 0 Daytime simulation (hour < 0x11) | tick | `hour >= 0x11 && returning > 0` | 0 Evening recall (hour >= 0x11) | The working day is over. The politicians are called back, and some are still on the way. | `next_tick_minutes = 5` | `gm_AddTime` `he_ReturnPoliticianFromJob` `cm_SendSetHE` | `he_RunSimPoliticians:18` |
+| 3 | 0 Daytime simulation (hour < 0x11) | tick | `hour >= 0x11` | 0 Daytime simulation (hour < 0x11) | The working day is over and no politician is out, so the simulation rests until tomorrow. Hour = 0 and day (f_52) + 1. | `next_tick_minutes = 0` | `he_ReturnPoliticianFromJob` `cm_SendSetHE` | `he_RunSimPoliticians:26` |
+| 4 | 0 Daytime simulation (hour < 0x11) | tick |  | 0 Daytime simulation (hour < 0x11) | The count of slots with flag 1 is passed to he_TryDispatchNpcAction; the first slot that yields a command stops the loop and its id becomes pending_command_id. | `next_tick_minutes = dispatched ? 1 : 5` | `he_ReturnPoliticianFromJob` `gm_SimulatePoliticians` `he_TryDispatchNpcAction` `gm_AddTime` `cm_SendSetHE` | `he_RunSimPoliticians:44` |
+| 5 | 0 Evening recall (hour >= 0x11) | tick | `hour >= 0x11 && returning > 0` | 0 Evening recall (hour >= 0x11) | Some politicians are still on their way back, so the action keeps calling them in. | `next_tick_minutes = 5` | `he_ReturnPoliticianFromJob` `cm_SendSetHE` | `he_RunSimPoliticians:18` |
+| 6 | 0 Evening recall (hour >= 0x11) | tick | `hour >= 0x11` | 0 Daytime simulation (hour < 0x11) | The last politicians have come back, so the simulation rests until the next day. Hour = 0 and day (f_52) + 1. | `next_tick_minutes = 0` | `he_ReturnPoliticianFromJob` `cm_SendSetHE` | `he_RunSimPoliticians:26` |
+| 7 | 0 Evening recall (hour >= 0x11) | tick |  | 0 Daytime simulation (hour < 0x11) | The due hour is before 17:00 again, so the normal daytime simulation of the politicians resumes. | `next_tick_minutes = dispatched ? 1 : 5` | `gm_SimulatePoliticians` `he_TryDispatchNpcAction` `cm_SendSetHE` | `he_RunSimPoliticians:44` |
+| 8 | -1 / -2 Cancelled | tick |  | Freed | The ended action is cleaned up and its record is released. |  | `he_FreeHandlungsEinheit` | `he_RunSimPoliticians:54` |
+| 9 | 0 Daytime simulation (hour < 0x11) | cancel |  | -1 / -2 Cancelled | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  |  | `he_RunSimPoliticians:6` |
+| 10 | 0 Evening recall (hour >= 0x11) | cancel |  | -1 / -2 Cancelled | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  |  | `he_RunSimPoliticians:6` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `tick` | he_RunPoliticians(action) | One call from the action scheduler. |
+| `tick` | he_RunSimPoliticians(action) | One call from the action scheduler. |
 | `cancel` | action_state = -1 / -2 | Code outside this function marks the action as cancelled. |
 
 ## Variables
@@ -84,7 +84,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunPoliticians` | C source | EXACT | GOLDTL `0x00559e90` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_RunSimPoliticians` | C source | EXACT | GOLDTL `0x00559e90` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 | `he_InitPoliticians` | C source | EXACT | GOLDTL `0x005595e0` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 
 ## Notes

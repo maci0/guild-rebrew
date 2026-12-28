@@ -79,9 +79,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Created | start | `duplicate` | Freed | The cart already runs another trade route for this building, so the new route is discarded. |  | `he_StartHandlungSearch` `he_FreeHandlungsEinheit` | `he_StartHandelsrouteTrade:12` |
-| 1 | Created | start | `!duplicate && !cart_ok` | Freed | The cart for the route does not exist, so the trade route never starts. gm_FindRecordById(+0xac) fails. |  | `gm_FindRecordById` `he_FreeHandlungsEinheit` | `he_StartHandelsrouteTrade:45` |
-| 2 | Created | start | `!duplicate && cart_ok` | 0 Route running | The trade route begins and the cart leaves for its first stop. +0x52 = +0x44 + 1 minute, +0xe8 = +0xec = -1. A real route sends a kind 0xf transport request (code 2) from the home building (+0x10) to the first stop (+0xb0) and keeps the command id at +0xec; a virtual route adds 90 minutes instead. +0xf0 = 4 when the trader exists, else 0. | `transports += !virtual_route` | `gm_AddTime` `cm_SendCopyEntityData` `gm_LookupEntityRecordById` | `he_StartHandelsrouteTrade:41` |
+| 0 | Created | start | `duplicate` | Freed | The cart already runs another trade route for this building, so the new route is discarded. |  | `he_StartHandlungSearch` `he_FreeHandlungsEinheit` | `he_AllocAiWatchTransport:12` |
+| 1 | Created | start | `!duplicate && !cart_ok` | Freed | The cart for the route does not exist, so the trade route never starts. gm_FindRecordById(+0xac) fails. |  | `gm_FindRecordById` `he_FreeHandlungsEinheit` | `he_AllocAiWatchTransport:45` |
+| 2 | Created | start | `!duplicate && cart_ok` | 0 Route running | The trade route begins and the cart leaves for its first stop. +0x52 = +0x44 + 1 minute, +0xe8 = +0xec = -1. A real route sends a kind 0xf transport request (code 2) from the home building (+0x10) to the first stop (+0xb0) and keeps the command id at +0xec; a virtual route adds 90 minutes instead. +0xf0 = 4 when the trader exists, else 0. | `transports += !virtual_route` | `gm_AddTime` `cm_SendCopyEntityData` `gm_LookupEntityRecordById` | `he_AllocAiWatchTransport:41` |
 | 3 | -2 Restart requested | tick |  | 0 Route running | The route now belongs to the city and carries on. action_state = 0, he_SetActionSubject(action, city entity). The same call then continues as in state 0. |  | `he_SetActionSubject` | `0x00573023` |
 | 4 | 0 Route running | restart |  | -2 Restart requested | The route's owner is no longer valid, or other code asks for a restart. -2 is written from outside and does not end the route. |  |  | `0x00573005` |
 | 5 | 0 Route running | tick | `!cmd_done` | 0 Route running | A pending command has not completed: retry in 1 minute. Completed ids are reset to -1. |  | `cm_GetCommandStatus` `gm_AddTime` | `0x0057307a` |
@@ -112,8 +112,8 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `start` | he_StartHandelsrouteTrade(action) | Start handler of kind 0xb. |
-| `tick` | he_RunHandelsrouteTrade(action) | One call from the action scheduler. |
+| `start` | he_AllocAiWatchTransport(action) | Start handler of kind 0xb. |
+| `tick` | he_RunAiWatchTransport(action) | One call from the action scheduler. |
 | `restart` | action_state = -2 | Code outside this function writes -2. |
 
 ## Variables
@@ -136,7 +136,7 @@ stateDiagram-v2
 | `next_is_same_stop` | input | bool | 0 |  | The stop chosen for the next order equals the current stop. |
 | `sell_left` | internal | int | 1 | 0..3 | Open sell orders (nonzero item ids at +0xd0). Set by the creator; 1 is a simulator default. |
 | `buy_left` | internal | int | 1 | 0..3 | Open buy orders (nonzero item ids at +0xd6). Set by the creator; 1 is a simulator default. |
-| `retries` | internal | int | 4 | 0..4 | Byte +0xf0: buy retries left. he_StartHandelsrouteTrade sets 4 when the trader at +0xb4 exists, else 0. |
+| `retries` | internal | int | 4 | 0..4 | Byte +0xf0: buy retries left. he_AllocAiWatchTransport sets 4 when the trader at +0xb4 exists, else 0. |
 | `sales` | output | int | 0 |  | Sell orders executed. |
 | `purchases` | output | int | 0 |  | Buy orders executed. |
 | `transports` | output | int | 0 |  | Kind 0xf transport requests sent with cm_SendCopyEntityData. |
@@ -145,13 +145,13 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunHandelsrouteTrade` | native disassembly | EXACT | GOLDTL `0x00572ff0` | [`he_core.c`](../../../../src/Develop/DieGildeAddOn/messages/he_core.c) |
-| `he_StartHandelsrouteTrade` | C source | EXACT | GOLDTL `0x00572e40` | [`he_core.c`](../../../../src/Develop/DieGildeAddOn/messages/he_core.c) |
+| `he_RunAiWatchTransport` | native disassembly | EXACT | GOLDTL `0x00572ff0` | [`he_core.c`](../../../../src/Develop/DieGildeAddOn/messages/he_core.c) |
+| `he_AllocAiWatchTransport` | C source | EXACT | GOLDTL `0x00572e40` | [`he_core.c`](../../../../src/Develop/DieGildeAddOn/messages/he_core.c) |
 | `he_CountActiveTradeActions` | C source | EXACT | GOLDTL `0x0047d1e0` | [`ai.c`](../../../../src/Develop/DieGildeAddOn/ai/ai.c) |
 
 ## Notes
 
-- he_RunHandelsrouteTrade was SIZE_MISMATCH at the time in all editions. The branch structure, the calls and the writes to +0x70, +0xb0, +0xe8, +0xec and +0xf0 were read from the GOLDTL disassembly at 0x00572ff0 and agree with the C body in he_RunHandelsrouteTrade. The remainder was then checked instruction by instruction and also agrees: the sell block 0x005733b6-0x00573482 uses 0.9 (double 0x664128) and 0.8 (0x664108), both truncated to whole credits before use; the buy block 0x005735f3-0x0057377b uses 1.1 (0x664ef8) or the stop float at +0x49, quantity = min(order limit at +0xdc, stock - (slot capacity * item +0x1c) >> 2, budget / price) and not below 0; the kind 0xf request at 0x005738f7-0x005739b0 is a 0xf8 byte zeroed block with +4 = 0xf, +8 = house owner, +0xc = -1, +0x28 = gm_GameTime, +0x36 = 2, +0x58 = cart, +0x5c = this stop, +0x60 = next stop (+0xb0), +0xa0 = serial.
+- he_RunAiWatchTransport was SIZE_MISMATCH at the time in all editions. The branch structure, the calls and the writes to +0x70, +0xb0, +0xe8, +0xec and +0xf0 were read from the GOLDTL disassembly at 0x00572ff0 and agree with the C body in he_RunAiWatchTransport. The remainder was then checked instruction by instruction and also agrees: the sell block 0x005733b6-0x00573482 uses 0.9 (double 0x664128) and 0.8 (0x664108), both truncated to whole credits before use; the buy block 0x005735f3-0x0057377b uses 1.1 (0x664ef8) or the stop float at +0x49, quantity = min(order limit at +0xdc, stock - (slot capacity * item +0x1c) >> 2, budget / price) and not below 0; the kind 0xf request at 0x005738f7-0x005739b0 is a 0xf8 byte zeroed block with +4 = 0xf, +8 = house owner, +0xc = -1, +0x28 = gm_GameTime, +0x36 = 2, +0x58 = cart, +0x5c = this stop, +0x60 = next stop (+0xb0), +0xa0 = serial.
 - Only action_state -2 and 0 are read. -1 is not handled: a record with -1 runs like state 0.
 - The states without a value are phases inside one call (choice states); the function always returns to state 0 or frees the record.
 - The order lists are folded into the counters sell_left and buy_left and the inputs sell_here and buy_here. One simulator call executes at most one order per phase; one native call loops over every order of the current stop.

@@ -33,7 +33,7 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| 0 Not burning | `0` | initial | The building is about to catch fire, but no flame is visible yet. he_StartHausbrand sets the stage byte to 0. |  |
+| 0 Not burning | `0` | initial | The building is about to catch fire, but no flame is visible yet. he_AllocEvtBrand sets the stage byte to 0. |  |
 | 1 Flash flame | `1` | normal | Effect at dummy_FAHNE. |  |
 | 2 Smoke and helpers | `2` | normal | Effect at dummy_RAUCH_0. Residents were sent for water. |  |
 | 3 Full fire | `3` | final | Effect at dummy_BRAND. The next call in state 0 moves action_state to 1. |  |
@@ -67,7 +67,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `he_RunEvtBrand` | C source | EXACT | GOLDTL `0x0056cfc0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
-| `he_StartHausbrand` | C source | EXACT | GOLDTL `0x0056ce70` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_AllocEvtBrand` | C source | EXACT | GOLDTL `0x0056ce70` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 
 ## Notes
 

@@ -21,7 +21,7 @@
       "basis": "source"
     },
     {
-      "function": "he_AllocPlagueEvent",
+      "function": "he_AllocEvtPest",
       "module": "GOLDTL",
       "va": "0x00552220",
       "basis": "source"
@@ -47,7 +47,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "he_AllocPlagueEvent found another kind 0x59 action."
+      "doc": "he_AllocEvtPest found another kind 0x59 action."
     },
     {
       "name": "origin_found",
@@ -83,7 +83,7 @@
       "type": "int",
       "init": 3,
       "min": 0,
-      "doc": "f_ac: buildings still to visit. Neither he_AllocPlagueEvent nor he_RunPlagueSpread writes it, so it comes from the record's creator (not traced); 3 is a simulator default."
+      "doc": "f_ac: buildings still to visit. Neither he_AllocEvtPest nor he_RunPlagueSpread writes it, so it comes from the record's creator (not traced); 3 is a simulator default."
     },
     {
       "name": "has_actors",
@@ -110,7 +110,7 @@
   "events": [
     {
       "id": "start",
-      "label": "he_AllocPlagueEvent(action)",
+      "label": "he_AllocEvtPest(action)",
       "doc": "The start handler registered for this action kind runs once when the record is created."
     },
     {
@@ -135,7 +135,7 @@
       "id": "s5",
       "label": "5 Outbreak pending",
       "value": "5",
-      "doc": "The plague is on its way but has not broken out. he_AllocPlagueEvent sets this state. The tick calls he_RunPlagueSpread; the switch itself has no case 5."
+      "doc": "The plague is on its way but has not broken out. he_AllocEvtPest sets this state. The tick calls he_RunPlagueSpread; the switch itself has no case 5."
     },
     {
       "id": "s0",
@@ -180,7 +180,7 @@
       "to": "created",
       "event": "start",
       "guard": "suspended",
-      "src": "he_AllocPlagueEvent:5",
+      "src": "he_AllocEvtPest:5",
       "doc": "The record is created on hold, so the plague is not set up. What sets the hold flag was not traced."
     },
     {
@@ -193,7 +193,7 @@
         "cm_SendSetHE"
       ],
       "doc": "Only one plague at a time: cm_SendSetHE(-1).",
-      "src": "he_AllocPlagueEvent:11"
+      "src": "he_AllocEvtPest:11"
     },
     {
       "from": "created",
@@ -203,7 +203,7 @@
         "cm_SendSetHE"
       ],
       "doc": "No other plague is active, so this one will break out at its start time. State 5, due time = start time (+0x44).",
-      "src": "he_AllocPlagueEvent:15"
+      "src": "he_AllocEvtPest:15"
     },
     {
       "from": "s5",

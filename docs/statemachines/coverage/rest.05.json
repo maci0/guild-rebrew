@@ -57,7 +57,7 @@
     "functions": ["msg_Gottesdienst"],
     "verdict": "part-of",
     "machine": "action-predigt",
-    "reason": "Posts the sermon topic text 0x20c1 to the target and broadcasts text 0x20c2 to every other player-kind entity of the 768 slots, for he_RunPredigt."
+    "reason": "Posts the sermon topic text 0x20c1 to the target and broadcasts text 0x20c2 to every other player-kind entity of the 768 slots, for he_RunGottesdienst."
   },
   {
     "functions": ["he_PickNearestWirtshaus"],
