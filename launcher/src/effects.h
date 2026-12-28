@@ -6,6 +6,8 @@
 
 /* Moves everything on by `step` seconds. */
 void fx_step(float step);
+/* Call before drawing. */
+void fx_ready(int width);
 void fx_sky(Gfx* g);     /* behind the hills */
 void fx_mist(Gfx* g);    /* over the town */
 void fx_weather(Gfx* g); /* in front of all */

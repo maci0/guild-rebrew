@@ -1,11 +1,19 @@
 #include "life.h"
 
 #include "effects.h"
+#include "sound.h"
+#include "town_map.h"
 
 #include <math.h>
 #include <string.h>
 
 static Image ship_picture;
+
+/* The light on painted cloth. Night leaves it a little more than the walls get. */
+static u32 cloth_light(void)
+{
+	return color_mix(sc.now.light, HEX(0xffffff), 0.14f);
+}
 
 /* A moving thing stands on a layer of the town and shifts with it. */
 static void on_layer(Gfx* g, int layer)
@@ -27,7 +35,7 @@ static void smoke(Gfx* g, int layer, float seconds)
 	int k;
 
 	for (i = 0; i < sc.smokes; i++) {
-		if (sc.smoke_layer[i] != layer || sc.smoke[i].x < 600) {
+		if (sc.smoke_layer[i] != layer) {
 			continue;
 		}
 		for (k = 0; k < 6; k++) {
@@ -95,9 +103,14 @@ static void person(Gfx* g, float x, float y, float dir, float step, const Look* 
 	u32 hose = lit(look->hose, 0, 0.05f);
 	u32 skin = lit(HEX(0xe5b890), 0, 0);
 	u32 wood = lit(HEX(0x7d5836), 0, 0);
+	u32 near_ = color_mix(coat, ink(0), 0.42f);
+	u32 top = color_mix(coat, lit(HEX(0xfff0d2), 0, 0), 0.24f);
 
-	gfx_ellipse(g, x + 0.6f, y + 0.3f, 4.6f * s, 0.9f);
-	gfx_fill(g, color_alpha(ink(0), 0.28f));
+	/* The shadow is darkest under the feet. */
+	gfx_ellipse(g, x + 1.4f, y + 0.4f, 6 * s, 1.3f);
+	gfx_fill(g, color_alpha(ink(0), 0.2f));
+	gfx_ellipse(g, x + 0.3f, y + 0.3f, 2.9f * s, 0.8f);
+	gfx_fill(g, color_alpha(ink(0), 0.42f));
 	gfx_translate(g, x, y - bob * s);
 	gfx_scale(g, dir * s, s);
 	if (look->item == ITEM_HALBERD) {
@@ -130,11 +143,26 @@ static void person(Gfx* g, float x, float y, float dir, float step, const Look* 
 		float wide = look->robe ? 3.7f : 2.9f;
 
 		gfx_move(g, -1.9f, -13.4f);
-		gfx_quad(g, -2.6f, -9, -wide - swing * 0.3f, hem);
-		gfx_quad(g, 0, hem + 0.8f, wide - swing * 0.3f, hem);
-		gfx_quad(g, 2.4f, -9, 1.9f, -13.4f);
-		gfx_quad(g, 0, -14.6f, -1.9f, -13.4f);
-		gfx_fill_linear(g, -2.4f, 0, dark, 2.4f, 0, coat);
+		gfx_quad(g, -2.6f, -9, -wide - swing * 0.3f, hem - 0.5f);
+		/* Cloth hangs in folds, so no hem is a straight line. */
+		gfx_quad(g, -wide * 0.7f, hem + 0.9f, -wide * 0.34f, hem - 0.1f);
+		gfx_quad(g, 0, hem + 1.1f + swing * 0.3f, wide * 0.4f, hem + 0.1f);
+		gfx_quad(g, wide * 0.8f, hem + 0.8f, wide - swing * 0.3f, hem - 0.2f);
+		gfx_quad(g, 2.4f, -9, 2.1f, -13.2f);
+		gfx_quad(g, 0, -14.8f, -1.9f, -13.4f);
+		gfx_fill_linear(g, -2.6f, 0, dark, 2.4f, 0, coat);
+		gfx_move(g, -wide * 0.34f, hem - 0.4f);
+		gfx_quad(g, -0.9f, hem * 0.5f - 5, -0.7f, -8.6f);
+		gfx_pen(g, 0.9f, 0.6f, 0.2f, color_alpha(near_, 0.7f));
+		gfx_move(g, wide * 0.4f, hem - 0.2f);
+		gfx_quad(g, 0.9f, hem * 0.5f - 5, 0.8f, -8.6f);
+		gfx_pen(g, 0.8f, 0.5f, 0.2f, color_alpha(near_, 0.55f));
+		/* Light falls on the shoulders. */
+		gfx_move(g, -1.7f, -13.2f);
+		gfx_quad(g, 0, -14.7f, 2, -13.2f);
+		gfx_quad(g, 1.4f, -11.6f, 0.2f, -11.7f);
+		gfx_quad(g, -1.2f, -11.8f, -1.7f, -13.2f);
+		gfx_fill(g, top);
 		gfx_rect(g, -2.3f, -9.4f, 4.6f, 0.9f);
 		gfx_fill(g, lit(HEX(0x4a3020), 0, 0));
 	}
@@ -205,14 +233,19 @@ static void person(Gfx* g, float x, float y, float dir, float step, const Look* 
 	if (look->item != ITEM_LANTERN && look->item != ITEM_BARREL) {
 		gfx_move(g, 0.2f, -12.8f);
 		gfx_quad(g, -swing * 1.2f + 0.8f, -10, look->item == ITEM_NONE ? -swing * 2.8f : 2.8f, -8);
-		gfx_pen(g, 1.6f, 1.4f, 1.1f, color_mix(coat, ink(0), 0.18f));
+		gfx_pen(g, 1.9f, 1.6f, 1.1f, near_);
+		gfx_ellipse(g, look->item == ITEM_NONE ? -swing * 2.8f : 2.9f, -7.8f, 0.75f, 0.75f);
+		gfx_fill(g, skin);
 	}
 	if (look->item == ITEM_HALBERD) {
-		arms_draw(g, arms, -5.4f, -13, 5.2f);
+		arms_draw(g, arms, -5.4f, -13, 5.2f, cloth_light(), 0);
 	}
 	/* Head and hat. */
-	gfx_ellipse(g, 0.4f, -15.9f, 2, 2.3f);
-	gfx_fill(g, skin);
+	gfx_rect(g, -0.5f, -14.4f, 1.6f, 1.3f);
+	gfx_fill(g, color_mix(skin, ink(0), 0.3f));
+	gfx_ellipse(g, 0.4f, -15.9f, 1.9f, 2.2f);
+	gfx_ellipse(g, 2.2f, -15.7f, 0.5f, 0.5f);
+	gfx_fill_linear(g, -1.4f, 0, color_mix(skin, ink(0), 0.28f), 1.4f, 0, skin);
 	switch (look->hat) {
 	case HAT_CAP:
 		gfx_move(g, -2, -16.4f);
@@ -320,7 +353,7 @@ static void cart(Gfx* g, float x, float y, float dir, float way)
 	gfx_fill(g, INK);
 	/* Harness and shafts. */
 	beam(g, 31, -17.4f + bob, 32.6f, -9.4f + bob, 1.4f, lit(HEX(0xa3352b), 0, 0));
-	beam(g, 33, -12 + bob, -2, -11, 1.2f, wood);
+	beam(g, 33, -12 + bob, -12, -11, 1.4f, wood);
 	/* The load. */
 	gfx_ellipse(g, -26, -18.4f, 5.4f, 4.4f);
 	gfx_ellipse(g, -17, -18.8f, 5.6f, 4.6f);
@@ -377,15 +410,15 @@ static void people(Gfx* g, const Arms* arms, float seconds)
 		float y;
 		int when;
 	} walkers[] = {
-		{{HEX(0x7a2742), HEX(0x3c2a30), HAT_FUR, 1, ITEM_PURSE, 104}, 7, 80, 561, DAY},
-		{{HEX(0x9b7a4c), HEX(0x5d4632), HAT_CAP, 0, ITEM_SACK, 100}, -13, 420, 563, DAY},
-		{{HEX(0x3f6a8f), HEX(0x3f6a8f), HAT_COIF, 1, ITEM_BASKET, 96}, 9, 300, 564.5f, DAY},
-		{{HEX(0x5f4632), HEX(0x5f4632), HAT_TONSURE, 1, ITEM_STAFF, 98}, -6, 180, 561.5f, DAY},
-		{{HEX(0xc7862e), HEX(0x4b5b3c), HAT_NONE, 0, ITEM_HOOP, 70}, 22, 500, 565, DAY},
-		{{HEX(0x587a45), HEX(0x7d5a3a), HAT_BRIM, 0, ITEM_BARREL, 100}, 11, 40, 565, DAY},
-		{{HEX(0xa8443a), HEX(0xa8443a), HAT_COIF, 1, ITEM_NONE, 92}, -8, 560, 562.5f, DAY},
-		{{HEX(0x47505c), HEX(0x36302c), HAT_HELMET, 0, ITEM_HALBERD, 104}, 8, 250, 561, DAY | NIGHT},
-		{{HEX(0x2f3a4a), HEX(0x2f3a4a), HAT_BRIM, 1, ITEM_LANTERN, 104}, -7, 470, 564, NIGHT}
+		{{HEX(0x7a2742), HEX(0x3c2a30), HAT_FUR, 1, ITEM_PURSE, 104}, 7, 80, 556.6f, DAY},
+		{{HEX(0x9b7a4c), HEX(0x5d4632), HAT_CAP, 0, ITEM_SACK, 100}, -13, 420, 558.2f, DAY},
+		{{HEX(0x3f6a8f), HEX(0x3f6a8f), HAT_COIF, 1, ITEM_BASKET, 96}, 9, 300, 559.4f, DAY},
+		{{HEX(0x5f4632), HEX(0x5f4632), HAT_TONSURE, 1, ITEM_STAFF, 98}, -6, 180, 557.0f, DAY},
+		{{HEX(0xc7862e), HEX(0x4b5b3c), HAT_NONE, 0, ITEM_HOOP, 70}, 22, 500, 559.8f, DAY},
+		{{HEX(0x587a45), HEX(0x7d5a3a), HAT_BRIM, 0, ITEM_BARREL, 100}, 11, 40, 559.8f, DAY},
+		{{HEX(0xa8443a), HEX(0xa8443a), HAT_COIF, 1, ITEM_NONE, 92}, -8, 560, 557.8f, DAY},
+		{{HEX(0x47505c), HEX(0x36302c), HAT_HELMET, 0, ITEM_HALBERD, 104}, 8, 250, 556.6f, DAY | NIGHT},
+		{{HEX(0x2f3a4a), HEX(0x2f3a4a), HAT_BRIM, 1, ITEM_LANTERN, 104}, -7, 470, 559.0f, NIGHT}
 	};
 	int now = sc.now.night > 0.55f ? NIGHT : DAY;
 	int i;
@@ -410,7 +443,7 @@ static void people(Gfx* g, const Arms* arms, float seconds)
 		float x = wrap(-way, 0, 1040) + 560;
 
 		if (seen(g, x - 50, 526, 100, 44)) {
-			cart(g, x, 566, -1, way);
+			cart(g, x, 560.4f, -1, way);
 		}
 	}
 }
@@ -419,55 +452,65 @@ static void people(Gfx* g, const Arms* arms, float seconds)
 
 static void mill_sails(Gfx* g, float seconds)
 {
-	u32 wood = lit(HEX(0x4d3829), 0.34f, 0);
-	u32 cloth = lit(HEX(0xf3ead6), 0.34f, 0);
-	int i;
-	int k;
+	const ArtFrame* f = art_frame(ART_SAILS);
+	Matrix keep = g->m;
 
-	if (!seen(g, sc.mill.x - 32, sc.mill.y - 32, 64, 64)) {
+	if (!seen(g, sc.mill.x - 34, sc.mill.y - 34, 68, 68)) {
 		return;
 	}
-	for (i = 0; i < 4; i++) {
-		Matrix keep = g->m;
-
-		gfx_translate(g, sc.mill.x, sc.mill.y);
-		gfx_rotate(g, seconds * 0.42f + (float) i * PI / 2);
-		gfx_rect(g, 0.6f, -29, 5, 22);
-		gfx_fill(g, color_alpha(cloth, 0.92f));
-		gfx_rect(g, -0.6f, -30, 1.2f, 30);
-		for (k = 0; k < 6; k++) {
-			gfx_rect(g, 0, -29 + (float) k * 4.3f, 5.8f, 0.5f);
-		}
-		gfx_rect(g, 5.4f, -29, 0.6f, 22);
-		gfx_fill(g, wood);
-		g->m = keep;
-	}
-	gfx_ellipse(g, sc.mill.x, sc.mill.y, 2, 2);
-	gfx_fill(g, wood);
+	gfx_translate(g, sc.mill.x, sc.mill.y);
+	gfx_rotate(g, seconds * 0.42f);
+	gfx_scale(g, 0.8f, 0.8f);
+	gfx_picture(g, sc.picture + ART_SAILS, f->x, f->y);
+	g->m = keep;
 }
 
 static void bells(Gfx* g, float seconds)
 {
 	int i;
 
-	for (i = 0; i < 2; i++) {
-		float swing = sc.ring > 0 ? 0.62f * (float) sin(seconds * 5.2f + (float) i * 1.3f) * clampf(sc.ring, 0, 1) : 0;
+	for (i = 0; i < 4; i++) {
+		float swing = sc.ring > 0 ? 0.7f * (float) sin(seconds * 5.2f + (float) i * 1.3f) * clampf(sc.ring, 0, 1) : 0;
+		float x = sc.bell[i].x;
+		float y = sc.bell[i].y;
 		Matrix keep = g->m;
+		Box clip = g->clip;
+		u32 bronze = lit(HEX(0xb98a3c), 0.1f, 0);
+		u32 dark = lit(HEX(0x3d2a12), 0.1f, 0);
+		u32 shine = lit(HEX(0xffe3a0), 0.1f, 0);
 
-		if (!seen(g, sc.bell[i].x - 14, sc.bell[i].y - 10, 28, 40)) {
+		if (!seen(g, x - 14, y - 10, 28, 40)) {
 			continue;
 		}
-		gfx_translate(g, sc.bell[i].x, sc.bell[i].y);
+		/* It hangs behind the stone of the window. */
+		gfx_clip(g, x - 4.5f, y - 2, 9, 24);
+		gfx_translate(g, x, y);
+		gfx_rect(g, -5, 2.4f, 10, 1.3f);
+		gfx_fill(g, lit(HEX(0x4a3524), 0.1f, 0));
+		gfx_translate(g, 0, 3);
 		gfx_rotate(g, swing);
-		gfx_move(g, -5.4f, 15);
-		gfx_quad(g, -3.8f, 13, -3.4f, 8);
-		gfx_quad(g, -3, 3.6f, 0, 3.6f);
-		gfx_quad(g, 3, 3.6f, 3.4f, 8);
-		gfx_quad(g, 3.8f, 13, 5.4f, 15);
-		gfx_fill_linear(g, -5, 0, lit(HEX(0xe0b04c), 0.15f, 0), 5, 0, lit(HEX(0x7a5518), 0.15f, 0));
-		gfx_ellipse(g, swing * -3, 16, 1.5f, 1.5f);
-		gfx_fill(g, lit(HEX(0x4a3a26), 0.15f, 0));
+		gfx_scale(g, 0.78f, 0.78f);
+		gfx_ellipse(g, swing * -4, 13.6f, 1.2f, 1.4f);
+		gfx_fill(g, dark);
+		gfx_move(g, -5.2f, 12.6f);
+		gfx_quad(g, -3.6f, 10.4f, -3.3f, 5.6f);
+		gfx_quad(g, -3, 1, 0, 0.8f);
+		gfx_quad(g, 3, 1, 3.3f, 5.6f);
+		gfx_quad(g, 3.6f, 10.4f, 5.2f, 12.6f);
+		gfx_quad(g, 0, 14, -5.2f, 12.6f);
+		gfx_fill_linear(g, -4.4f, 0, bronze, 4.6f, 3, dark);
+		/* Light runs down one side, two rings are cast around it. */
+		gfx_move(g, -1.5f, 2);
+		gfx_quad(g, -2, 7, -3, 11.6f);
+		gfx_pen(g, 0.3f, 1.1f, 0.6f, color_alpha(shine, 0.8f));
+		gfx_move(g, -3.5f, 7.6f);
+		gfx_quad(g, 0, 8.7f, 3.5f, 7.6f);
+		gfx_stroke(g, 0.5f, color_alpha(dark, 0.7f));
+		gfx_move(g, -4.5f, 11.2f);
+		gfx_quad(g, 0, 12.6f, 4.5f, 11.2f);
+		gfx_stroke(g, 0.6f, color_alpha(dark, 0.8f));
 		g->m = keep;
+		g->clip = clip;
 	}
 }
 
@@ -514,13 +557,21 @@ static void gate_banner(Gfx* g, const Arms* arms, float seconds)
 	float x = 1063;
 	float y = 468;
 	float sway = 1.4f * (float) sin(seconds * 1.1f);
-	u32 field = color_mul(tincture_color(arms->tincture[0]), color_mix(sc.now.light, HEX(0xffffff), 0.12f));
-	u32 trim = color_mul(tincture_color(arms->charge_tincture), color_mix(sc.now.light, HEX(0xffffff), 0.12f));
+	u32 cloth = color_mul(cloth_light(), HEX(0xd8d2ca)); /* the wall is in the shade of its own stones */
+	u32 field = color_mul(tincture_color(arms->tincture[0]), cloth);
+	u32 trim = color_mul(tincture_color(arms->charge_tincture), cloth);
 	int i;
 
 	if (!seen(g, x - 16, y - 6, 32, 60)) {
 		return;
 	}
+	/* Its shadow on the wall. */
+	gfx_move(g, x - 7.6f, y + 1);
+	gfx_line(g, x + 10.6f, y + 1);
+	gfx_line(g, x + 10.4f + sway, y + 38);
+	gfx_line(g, x + 1.6f + sway, y + 44);
+	gfx_line(g, x - 7.6f + sway, y + 38);
+	gfx_fill(g, color_alpha(ink(0), 0.3f));
 	for (i = 0; i < 2; i++) {
 		float w = i ? 7.4f : 9;
 		float h = i ? 40.4f : 42;
@@ -533,11 +584,39 @@ static void gate_banner(Gfx* g, const Arms* arms, float seconds)
 		gfx_quad(g, x - w + sway * 0.3f, y + h / 2, x - w, y);
 		gfx_fill_linear(g, x - 9, 0, i ? field : trim, x + 10, 0, color_mix(i ? field : trim, ink(0), 0.34f));
 	}
-	arms_draw(g, arms, x - 6 + sway * 0.4f, y + 10, 12);
+	arms_draw(g, arms, x - 6 + sway * 0.3f, y + 10, 12, cloth, 0.3f + sway * 0.3f);
+	/* Folds hang from the beam, whose shadow lies across the top. Each is a soft valley, dark in the middle. */
+	for (i = 0; i < 8; i++) {
+		static const float fold[4][3] =
+			{{-4.9f, 2.6f, 0.30f}, {-0.8f, 1.6f, 0.13f}, {3.3f, 2.8f, 0.27f}, {7.0f, 1.8f, 0.30f}};
+		const float* f = fold[i / 2];
+		float wide = i & 1 ? f[1] * 0.6f : -f[1];
+		float at = x + f[0];
+		float end = at + sway * 0.85f;
+		float low = y + 42.6f - 0.62f * (float) fabs(f[0]);
+
+		gfx_move(g, at, y);
+		gfx_quad(g, at + sway * 0.3f, y + 21, end, low);
+		gfx_line(g, end + wide, low - 0.62f * (float) fabs(wide));
+		gfx_quad(g, at + wide + sway * 0.3f, y + 21, at + wide * 0.7f, y);
+		gfx_fill_linear(g, at, 0, color_alpha(ink(0), f[2]), at + wide, 0, color_alpha(ink(0), 0));
+	}
+	gfx_rect(g, x - 9, y, 18, 5);
+	gfx_fill_linear(g, 0, y, color_alpha(ink(0), 0.5f), 0, y + 5, color_alpha(ink(0), 0));
 	beam(g, x - 11, y, x + 11, y, 1.6f, lit(TIMBER, 0, 0));
 }
 
 /* ---- Doves ---- */
+
+/* Birds fly around the face of the sun or the moon. Returns where `y` moves to at `x`. */
+static float around_lamp(float x, float y)
+{
+	float dx = (x - sc.lamp_x) / 92;
+	float dy = y - sc.lamp_y;
+	float room = dx * dx < 1 ? 50 * (1 - dx * dx) * (1 - dx * dx) : 0;
+
+	return dy < 0 ? (dy > -room ? sc.lamp_y - room : y) : dy < room ? sc.lamp_y + room : y;
+}
 
 static float doves_out = -1;
 
@@ -545,6 +624,45 @@ void life_doves(void)
 {
 	doves_out = 0;
 	sc.ring = 5;
+	sound_play(SOUND_DOVES, 0.5f, sound_pan(935));
+	sound_play(SOUND_BELL, 0.55f, sound_pan(935));
+}
+
+/* `flap` runs from -1, wings down, to 1. */
+static void dove(Gfx* g, float x, float y, float dir, float s, float flap)
+{
+	Matrix keep = g->m;
+	u32 white = lit(HEX(0xfdfbf4), 0, 0);
+	u32 grey = lit(HEX(0xb9c0cc), 0, 0);
+	float up = -1.2f - 5.4f * flap;
+
+	gfx_translate(g, x, y);
+	gfx_scale(g, dir, s);
+	gfx_rotate(g, -0.16f);
+	/* The far wing, the fan of the tail, body and head in one line, then the near wing. */
+	gfx_move(g, 1.8f, -0.4f);
+	gfx_quad(g, 2.8f, up * 0.62f, 1.4f, up * 0.95f);
+	gfx_quad(g, -0.6f, up * 0.5f, -0.8f, -0.2f);
+	gfx_fill(g, grey);
+	gfx_move(g, -2.2f, 0);
+	gfx_line(g, -5.8f, -0.9f);
+	gfx_quad(g, -6.2f, 0.4f, -5.4f, 1.3f);
+	gfx_fill(g, color_mix(white, grey, 0.4f));
+	gfx_move(g, -3, 0.2f);
+	gfx_cubic(g, -1.4f, -1.5f, 1.6f, -1.3f, 2.7f, -1.3f);
+	gfx_cubic(g, 3.2f, -2.1f, 4.5f, -1.8f, 4.4f, -0.8f);
+	gfx_cubic(g, 4.1f, 0.6f, 1.4f, 2, -3, 0.2f);
+	gfx_fill_linear(g, 0, -1.6f, white, 0, 1.6f, color_mix(white, grey, 0.75f));
+	gfx_move(g, 4.3f, -1.1f);
+	gfx_line(g, 5.2f, -0.6f);
+	gfx_line(g, 4.3f, -0.5f);
+	gfx_fill(g, lit(HEX(0xd98a5a), 0, 0));
+	gfx_move(g, 1.9f, -0.3f);
+	gfx_quad(g, 1.4f, up * 0.7f, -1.6f, up);
+	gfx_quad(g, -2.8f, up * 0.62f, -2.1f, up * 0.3f + 0.3f);
+	gfx_quad(g, -0.8f, 0.7f, 1.9f, -0.3f);
+	gfx_fill_linear(g, 0, 0, white, -1.6f, up, color_mix(white, grey, 0.5f));
+	g->m = keep;
 }
 
 static void doves(Gfx* g)
@@ -552,7 +670,7 @@ static void doves(Gfx* g)
 	u32 state = 5;
 	int i;
 
-	if (doves_out < 0 || doves_out > 9) {
+	if (doves_out < 0 || doves_out > 9 || sc.now.night > 0.6f) {
 		return;
 	}
 	for (i = 0; i < 18; i++) {
@@ -570,73 +688,211 @@ static void doves(Gfx* g)
 			continue;
 		}
 		x = 935 + r * t * 0.7f * (float) cos(a + turn * t) + t * t * 6;
-		y = 300 - t * 25 + r * 0.45f * clampf(t, 0, 2) * (float) sin(a + turn * t);
+		y = around_lamp(x, 300 - t * 25 + r * 0.45f * clampf(t, 0, 2) * (float) sin(a + turn * t));
+		/* They turn off below the title. */
+		if (y < 206) {
+			y = 206 - (206 - y) * 0.12f;
+		}
 		face = (float) sin(a + turn * t) * turn < 0 ? 1.0f : -1.0f;
 		flap = (float) sin(t * 21 + a) * 4.6f * s;
 		if (!seen(g, x - 8, y - 8, 16, 16)) {
 			continue;
 		}
-		gfx_ellipse(g, x, y, 3.2f * s, 1.5f * s);
-		gfx_ellipse(g, x + 3 * s * face, y - 1 * s, 1.3f * s, 1.2f * s);
-		gfx_fill(g, lit(HEX(0xfbf8ee), 0, 0));
-		gfx_move(g, x - 1.5f * s, y);
-		gfx_line(g, x + 1.6f * s, y);
-		gfx_quad(g, x - 1 * s * face, y - flap * 0.7f, x - 3.6f * s * face, y - flap);
-		gfx_fill(g, lit(HEX(0xe3e4ea), 0, 0));
-		gfx_move(g, x - 2.6f * s * face, y);
-		gfx_line(g, x - 5.6f * s * face, y - 1);
-		gfx_line(g, x - 5.4f * s * face, y + 1.2f);
-		gfx_fill(g, lit(HEX(0xfbf8ee), 0, 0));
+		dove(g, x, y, face * s, s, flap / (4.6f * s));
 	}
 }
 
 static void birds(Gfx* g, float seconds)
 {
+	/* Each has its place in the flock, its size and the pace of its wings. */
+	static const float bird[4][4] =
+		{{0, 0, 1.32f, 5.2f}, {-19, 7, 1.1f, 6.1f}, {-31, -4, 0.96f, 6.7f}, {-57, 12, 1.18f, 5.6f}};
 	int i;
 
-	if (sc.now.night > 0.6f || sc.rain > 0.4f) {
+	if (sc.now.night > 0.6f || sc.rain > 0.4f || sc.dim > 0.6f) {
 		return;
 	}
-	for (i = 0; i < 7; i++) {
+	for (i = 0; i < 4; i++) {
 		float t = (float) fmod(seconds * 0.017f + 0.55f, 1);
-		float x = 600 + t * 680 + (float) (i % 4) * 17 - (float) i * 9;
-		float y = 250 - t * 50 + (float) (i * 13 % 29) + 4 * (float) sin(seconds * 0.8f + (float) i);
-		float flap = (float) sin(seconds * 6 + (float) i * 1.7f) * 2.4f;
-		float s = 1 + (float) (i % 3) * 0.22f;
+		float x = 610 + t * 680 + bird[i][0] + 3 * (float) sin(seconds * 0.31f + (float) i * 2);
+		float y = 268 - t * 34 + bird[i][1] + 4 * (float) sin(seconds * 0.7f + (float) i * 1.3f);
+		float beat = seconds * bird[i][3] + (float) i * 1.7f;
+		/* They glide between two bouts of wing beats. */
+		float work = clampf(1.4f + 2 * (float) sin(seconds * 0.6f + (float) i * 1.9f), 0.12f, 1);
+		float flap = (float) sin(beat) * 3 * work - 0.9f;
+		float s = bird[i][2];
+		u32 c = color_alpha(ink(0.25f), 0.88f * (1 - clampf(sc.dim * 1.7f, 0, 1)));
 
-		gfx_move(g, x - 6 * s, y - flap);
-		gfx_quad(g, x - 2.4f * s, y - 2.6f - flap * 0.3f, x, y);
-		gfx_quad(g, x + 2.4f * s, y - 2.6f - flap * 0.3f, x + 6 * s, y - flap);
-		gfx_pen(g, 0.5f, 1.5f, 0.5f, color_alpha(ink(0.25f), 0.85f));
+		y = around_lamp(x, y);
+		if (!seen(g, x - 12, y - 8, 24, 16)) {
+			continue;
+		}
+		gfx_move(g, x - 2.9f * s, y + 0.5f * s);
+		gfx_quad(g, x, y - 0.7f * s, x + 3.1f * s, y - 0.1f * s);
+		gfx_pen(g, 0.6f, 1.7f * s, 0.5f, c);
+		gfx_move(g, x - 7 * s, y - flap * s);
+		gfx_quad(g, x - 3.4f * s, y - (2.2f + flap * 0.9f) * s, x, y);
+		gfx_quad(g, x + 2.8f * s, y - (2.5f + flap * 0.9f) * s, x + 6 * s, y - (flap + 0.5f) * s);
+		gfx_pen(g, 0.4f, 1.6f, 0.4f, c);
 	}
+}
+
+/* People light a candle, and put it out when they go to bed. 0 to 1. */
+static float window_light(const Lamp* l, int i, float seconds)
+{
+	float late = clampf((sc.hour > 12 ? sc.hour - 21 : sc.hour + 3) / 5, 0, 1); /* 9 to 2 o'clock */
+	float share = sc.now.night > 0.3f ? 0.30f - 0.24f * late : 0;
+	float span = 40 + (float) (i * 53 % 37);
+	float at = (seconds + l->phase * 7) / span;
+	int turn = (int) at;
+	float t = at - (float) turn;
+	u32 state = (u32) (i * 7919 + turn * 104729 + 17);
+
+	rnd(&state);
+	if (rnd_float(&state, 0, 1) > share) {
+		return 0;
+	}
+	return clampf(t * span * 0.8f, 0, 1) * clampf((1 - t) * span * 0.8f, 0, 1) * clampf(sc.now.night * 2, 0, 1);
 }
 
 static void lamps(Gfx* g, int layer, float seconds)
 {
-	float power = sc.now.night > 0.3f ? sc.now.night : 0;
 	int i;
 
-	if (sc.dim > power) {
-		power = sc.dim;
-	}
-	if (power < 0.05f) {
-		return;
-	}
 	for (i = 0; i < sc.lamps; i++) {
 		const Lamp* l = sc.lamp + i;
-		float a = 0.5f + 0.5f * noise1(seconds * 1.6f + l->phase, i);
-		float r = l->w * 2.3f;
+		float power = window_light(l, i, seconds);
+		float r = l->w * 2.6f;
 		float cx = l->x + l->w / 2;
 		float cy = l->y + l->h / 2;
 
-		if (l->layer != layer || !seen(g, cx - r, cy - r, 2 * r, 2 * r)) {
+		if (l->layer != layer || power <= 0 || !seen(g, cx - r, cy - r, 2 * r, 2 * r)) {
 			continue;
 		}
-		if (sc.now.night <= 0.3f) {
-			gfx_rect(g, l->x, l->y, l->w, l->h);
-			gfx_fill(g, color_alpha(HEX(0xffc060), power));
+		power *= 0.86f + 0.14f * noise1(seconds * 2.2f + l->phase, i);
+		gfx_rect(g, l->x, l->y, l->w, l->h);
+		gfx_fill_linear(
+			g,
+			0,
+			l->y,
+			color_alpha(HEX(0xb86a22), power * 0.8f),
+			0,
+			l->y + l->h,
+			color_alpha(HEX(0xffcf78), power * 0.95f)
+		);
+		/* The cross of the window. */
+		gfx_rect(g, cx - 0.2f, l->y, 0.4f, l->h);
+		gfx_fill(g, color_alpha(HEX(0x1c120c), 0.7f * power));
+		fx_glow(g, cx, cy, r, HEX(0xff9c30), 0.22f * power);
+	}
+}
+
+/* Gilded crosses and vanes catch the sun by turns. */
+static void gold_glints(Gfx* g, float seconds)
+{
+	int i;
+	float power = (1 - clampf(sc.now.night * 1.4f, 0, 1)) * (1 - sc.rain) * (1 - sc.dim);
+
+	if (power < 0.05f) {
+		return;
+	}
+	for (i = 0; i < GOLD_AT_COUNT; i++) {
+		float a = (float) sin(seconds * 0.7f + (float) i * 1.9f);
+		float x = gold_at[i].x;
+		float y = gold_at[i].y;
+		float s;
+
+		a = clampf((a - 0.72f) * 3.6f, 0, 1) * power;
+		if (a <= 0 || !seen(g, x - 16, y - 16, 32, 32)) {
+			continue;
 		}
-		fx_glow(g, cx, cy, r, HEX(0xff9c30), 0.26f * a * power);
+		s = 3 + 8 * a;
+		fx_glow(g, x, y, s * 0.55f, HEX(0xffd98a), 0.55f * a);
+		gfx_move(g, x - s, y);
+		gfx_quad(g, x, y - 0.3f, x + s, y);
+		gfx_quad(g, x, y + 0.3f, x - s, y);
+		gfx_move(g, x, y - s * 1.3f);
+		gfx_quad(g, x + 0.3f, y, x, y + s * 1.3f);
+		gfx_quad(g, x - 0.3f, y, x, y - s * 1.3f);
+		gfx_fill(g, color_alpha(HEX(0xfffbe8), 0.9f * a));
+	}
+}
+
+/* At vespers the brothers climb to the church with candles. */
+static void procession(Gfx* g, int layer, float seconds)
+{
+	int n = STEPS_AT_COUNT;
+	float power = clampf((sc.now.night - 0.3f) * 3, 0, 1) * (1 - sc.rain);
+	int i;
+
+	if (power < 0.05f || !seen(g, 900, 420, 80, 120)) {
+		return;
+	}
+	for (i = 0; i < 9; i++) {
+		/* They keep no exact step: each has its distance, its side and its height. */
+		static const signed char late[9] = {0, 6, -5, 7, 2, -7, 4, -3, 7};
+		static const signed char aside[9] = {-38, 30, -20, 42, -44, 18, -30, 40, -24};
+		static const u32 cloak[4] = {HEX(0x4a2f24), HEX(0x3d3a4c), HEX(0x5a4630), HEX(0x4c2230)};
+		float t = (float) fmod(seconds * 0.021f + (float) i * 0.042f + (float) late[i] * 0.001f, 1.25f);
+		float at = t * (float) (n - 1);
+		int k = (int) at;
+		float f = at - (float) k;
+		float side = i & 1 ? 1.0f : -1.0f;
+		float x;
+		float y;
+		float s;
+		float a;
+		float nod;
+		u32 dark;
+		u32 warm;
+		int back = t > 0.60f;
+
+		if (k >= n - 1 || back != (layer == LAYER_BACK)) {
+			continue;
+		}
+		s = (1 - 0.26f * t) * (0.92f + 0.03f * (float) (i * 5 % 6));
+		nod = (float) sin(seconds * 3 + (float) i * 1.9f);
+		x = steps_at[k].x + (steps_at[k + 1].x - steps_at[k].x) * f + (float) aside[i] * 0.1f * s;
+		y = steps_at[k].y + (steps_at[k + 1].y - steps_at[k].y) * f - 0.5f * (float) fabs(nod);
+		a = power * clampf(t * 12, 0, 1) * clampf((1 - t) * 14, 0, 1);
+		dark = color_alpha(color_mix(cloak[i % 4], HEX(0x0c0a14), 0.62f), a);
+		warm = color_alpha(color_mix(cloak[i % 4], HEX(0xffa04a), 0.34f), a);
+		fx_glow(
+			g,
+			x + 3.6f * side * s,
+			y - 10.6f * s,
+			8 * s,
+			HEX(0xffa840),
+			a * (0.5f + 0.1f * noise1(seconds * 5, i))
+		);
+		/* A cloak from the shoulders to the ground, seen from behind. The torch lights one side of it. */
+		gfx_move(g, x - 2.3f * s, y);
+		gfx_quad(g, x - 1.9f * s, y - 3 * s, x - 2.1f * s, y - 5.4f * s);
+		gfx_quad(g, x - 1.9f * s, y - 6.9f * s, x, y - 7.1f * s);
+		gfx_quad(g, x + 1.9f * s, y - 6.9f * s, x + 2.1f * s, y - 5.4f * s);
+		gfx_quad(g, x + 1.9f * s, y - 3 * s, x + (2.3f + 0.3f * nod) * s, y);
+		gfx_fill_linear(g, x - 1.6f * s * side, 0, dark, x + 2.6f * s * side, 0, warm);
+		gfx_ellipse(g, x, y - 7 * s, 1.3f * s, 0.6f * s);
+		gfx_fill(g, color_alpha(HEX(0x0c0a14), 0.7f * a));
+		gfx_ellipse(g, x + 0.15f * side, y - 8.5f * s, 1.5f * s, 1.6f * s);
+		gfx_fill_linear(
+			g,
+			x - 1.0f * s * side,
+			0,
+			color_alpha(HEX(0x1c120e), a),
+			x + 1.7f * s * side,
+			0,
+			color_alpha(i % 3 ? HEX(0xe0a063) : HEX(0xb8683c), a)
+		);
+		/* The arm holds the torch away from the body. */
+		gfx_move(g, x + 1.6f * side * s, y - 5.8f * s);
+		gfx_line(g, x + 3.4f * side * s, y - 6.2f * s);
+		gfx_pen(g, 1.1f * s, 0.9f * s, 0.7f * s, warm);
+		gfx_move(g, x + 3.2f * side * s, y - 4.6f * s);
+		gfx_line(g, x + 3.6f * side * s, y - 9.4f * s);
+		gfx_pen(g, 0.6f, 0.6f, 0.7f, color_alpha(HEX(0x2a1a10), a));
+		gfx_ellipse(g, x + 3.6f * side * s, y - 10.6f * s, 0.8f * s, 1.4f * s);
+		gfx_fill(g, color_alpha(HEX(0xfff0c0), a));
 	}
 }
 
@@ -653,6 +909,11 @@ static void lanterns(Gfx* g, float seconds)
 
 		fx_glow(g, sc.lantern[i].x, sc.lantern[i].y, 34, HEX(0xffa040), 0.46f * a * power);
 		fx_glow(g, sc.lantern[i].x, sc.lantern[i].y, 7, HEX(0xffe0a0), 0.6f * a * power);
+	}
+	for (i = 0; i < 2; i++) {
+		float a = 0.7f + 0.3f * noise1(seconds * 5 + (float) i * 5, 90 + i);
+
+		fx_glow(g, torch_at[i].x, torch_at[i].y, 20, HEX(0xff9430), 0.5f * a * power);
 	}
 }
 
@@ -674,6 +935,8 @@ void life_back(Gfx* g)
 	bells(g, sc.seconds);
 	clock_hands(g);
 	lamps(g, LAYER_BACK, sc.seconds);
+	procession(g, LAYER_BACK, sc.seconds);
+	gold_glints(g, sc.seconds);
 	smoke(g, LAYER_BACK, sc.seconds);
 	birds(g, sc.seconds);
 	g->m = keep;
@@ -688,8 +951,9 @@ void life_front(Gfx* g, const Arms* arms)
 	laundry(g, sc.seconds);
 	lamps(g, LAYER_FRONT, sc.seconds);
 	gate_banner(g, arms, sc.seconds);
-	arms_banner(g, arms, sc.flag.x, sc.flag.y, 33, 21, sc.seconds * 3.1f);
+	arms_banner(g, arms, sc.flag.x, sc.flag.y, 33, 21, sc.seconds * 3.1f, cloth_light());
 	lanterns(g, sc.seconds);
+	procession(g, LAYER_FRONT, sc.seconds);
 	people(g, arms, sc.seconds);
 	doves(g);
 	g->m = keep;
@@ -697,146 +961,141 @@ void life_front(Gfx* g, const Arms* arms)
 
 /* ---- The ship and the bank ---- */
 
-/* A cog, the ship of the Hanse, at anchor. */
-static void cog(Gfx* g, const Arms* arms, float x, float y, float seconds)
+/* The arms hang on the sail and take the light of the hour. */
+static void ship_colors(Gfx* g, const Arms* arms, float seconds)
 {
-	Matrix keep = g->m;
-	u32 hull = lit(HEX(0x8a5a36), 0, 0.05f);
-	u32 dark = lit(HEX(0x4e3222), 0, 0.15f);
-	u32 field = color_mul(tincture_color(arms->tincture[0]), color_mix(sc.now.light, HEX(0xffffff), 0.12f));
-	int i;
+	u32 shine = cloth_light();
+	u32 field = color_mul(tincture_color(arms->tincture[0]), shine);
+	u32 other = color_mul(tincture_color(arms->charge_tincture), shine);
+	float t;
 
-	gfx_translate(g, x, y + (float) sin(seconds * 0.9f) * 1.1f);
-	gfx_rotate(g, (float) sin(seconds * 0.7f + 1) * 0.013f);
-	/* Mast, stays and the furled yard. */
-	gfx_rect(g, -1.6f, -122, 3.2f, 104);
-	gfx_fill_linear(g, -1.6f, 0, lit(HEX(0x8a6440), 0, 0), 1.6f, 0, lit(HEX(0x8a6440), 0, 0.45f));
-	beam(g, 0, -116, -58, -24, 0.7f, color_alpha(ink(0), 0.8f));
-	beam(g, 0, -116, 56, -30, 0.7f, color_alpha(ink(0), 0.8f));
-	beam(g, 0, -108, -24, -14, 0.6f, color_alpha(ink(0), 0.6f));
-	beam(g, 0, -108, 24, -14, 0.6f, color_alpha(ink(0), 0.6f));
+	g->alpha = 0.9f;
+	arms_draw(g, arms, -10, -86, 24, shine, 3.6f + 0.5f * (float) sin(seconds * 0.6f));
+	g->alpha = 1;
 	/* A pennant streams from the masthead. */
-	{
-		float t;
-
-		gfx_move(g, 0, -126);
-		for (t = 0; t <= 1; t += 0.125f) {
-			gfx_line(g, t * 34, -126 + 2.6f * t * (float) sin(t * 7 - seconds * 5) + t * 1.5f);
-		}
-		for (t = 1; t >= 0; t -= 0.125f) {
-			gfx_line(g, t * 34, -121 + 2.6f * t * (float) sin(t * 7 - seconds * 5) - t * 2);
-		}
-		gfx_fill_linear(
-			g,
-			0,
-			0,
-			field,
-			34,
-			0,
-			color_mul(tincture_color(arms->charge_tincture), color_mix(sc.now.light, HEX(0xffffff), 0.12f))
-		);
+	gfx_move(g, 3, -124);
+	for (t = 0; t <= 1; t += 0.125f) {
+		gfx_line(g, 3 + t * 36, -124 + 2.6f * t * (float) sin(t * 7 - seconds * 5) + t * 1.5f);
 	}
-	/* The sail with a stripe of the arms. */
-	{
-		float puff = 3 + 2 * (float) sin(seconds * 0.6f);
-		u32 cloth = lit(HEX(0xf0e6cc), 0, 0);
-
-		gfx_move(g, -33, -101);
-		gfx_line(g, 33, -101);
-		gfx_cubic(g, 36 + puff, -80, 36 + puff, -62, 30, -44);
-		gfx_quad(g, 0, -36 + puff, -30, -44);
-		gfx_cubic(g, -36 + puff, -62, -36 + puff, -80, -33, -101);
-		gfx_fill_linear(g, -34, 0, cloth, 36, 0, color_mix(cloth, ink(0), 0.24f));
-		for (i = 0; i < 3; i++) {
-			float a = -24 + (float) i * 18.5f;
-
-			gfx_move(g, a, -101);
-			gfx_line(g, a + 10, -101);
-			gfx_cubic(g, a + 10 + puff, -80, a + 10 + puff, -62, a + 9.4f, -40.5f + puff * 0.2f);
-			gfx_line(g, a + 0.8f, -41 + puff * 0.2f);
-			gfx_cubic(g, a + puff, -62, a + puff, -80, a, -101);
-			gfx_fill(g, color_alpha(field, 0.9f));
-		}
+	for (t = 1; t >= 0; t -= 0.125f) {
+		gfx_line(g, 3 + t * 36, -119 + 2.6f * t * (float) sin(t * 7 - seconds * 5) - t * 2);
 	}
-	beam(g, -37, -102, 37, -102, 2.6f, dark);
-	/* The arms on the sail, and a sailor on watch. */
-	arms_draw(g, arms, -12 + 1.5f * (float) sin(seconds * 0.6f), -84, 24);
-	gfx_ellipse(g, 50, -46, 2.3f, 2.5f);
-	gfx_fill(g, lit(HEX(0xe2b48c), 0, 0));
-	gfx_move(g, 46.6f, -36);
-	gfx_quad(g, 47, -44, 50, -44);
-	gfx_quad(g, 53, -44, 53.6f, -36);
-	gfx_fill(g, lit(HEX(0x3f5f8a), 0, 0));
-	gfx_ellipse(g, 50, -48, 2.8f, 1.2f);
-	gfx_fill(g, lit(HEX(0x8c2f28), 0, 0));
-	/* Castle at the stern, then the hull. */
-	gfx_rect(g, 34, -36, 30, 17);
-	gfx_fill_linear(g, 34, 0, hull, 64, 0, color_mix(hull, ink(0), 0.4f));
-	merlons(g, 33, -36, 32, 4.4f, 0, hull);
-	gfx_rect(g, -66, -30, 16, 12);
-	gfx_fill(g, hull);
-	merlons(g, -67, -30, 18, 3.6f, 0, hull);
-	gfx_move(g, -72, -22);
-	gfx_quad(g, -30, -12, 0, -12);
-	gfx_quad(g, 40, -12, 68, -22);
-	gfx_line(g, 60, 3);
-	gfx_quad(g, 0, 9, -50, 3);
-	gfx_fill_linear(g, 0, -20, color_mix(hull, lit(HEX(0xd8a468), 0, 0), 0.35f), 0, 6, dark);
-	for (i = 1; i < 4; i++) {
-		float k = (float) i * 5.4f;
-
-		gfx_move(g, -70 + (float) i * 4.4f, -21 + k * 1.12f);
-		gfx_quad(g, 0, -11 + k * 0.95f, 66 - (float) i * 1.8f, -20 + k * 1.1f);
-		gfx_stroke(g, 0.9f, color_alpha(ink(0), 0.5f));
-	}
-	arms_draw(g, arms, 42, -33, 11);
-	g->m = keep;
+	gfx_fill_linear(g, 3, 0, field, 39, 0, other);
 }
 
-#define SHIP_LEFT 82
-#define SHIP_UP 134
-#define SHIP_WIDE 164
-#define SHIP_TALL 148
-
-/* The ship and its reflection, which bends with the same waves as the rest. */
-void life_ship(Gfx* g, const Arms* arms, float x, float y, float seconds)
+/* Mirrors a picture below a line of the window. The waves bend it like the rest of the river. */
+static void mirror(Gfx* g, const Image* im, int left, int up, int line, float power, float seconds)
 {
-	Gfx h;
-	Box all;
-	int left = (int) ((x - SHIP_LEFT) * sc.zoom);
-	int up = (int) ((y - SHIP_UP) * sc.zoom);
-	int line = (int) ((y + 5) * sc.zoom);
 	int row;
 
-	if (!image_fit(&ship_picture, (int) (SHIP_WIDE * sc.zoom) + 1, (int) (SHIP_TALL * sc.zoom) + 1)) {
-		return;
-	}
-	all = box_cut(box_make(left - 20, up, left + ship_picture.w + 20, g->im->h), g->clip);
-	if (box_empty(&all)) {
-		return;
-	}
-	image_clear(&ship_picture, 0);
-	gfx_begin(&h, &ship_picture, sc.zoom);
-	cog(&h, arms, SHIP_LEFT, SHIP_UP, seconds);
-	gfx_end(&h);
 	for (row = line > g->clip.y0 ? line : g->clip.y0; row < g->clip.y1; row++) {
 		float d = (float) (row - line) / sc.zoom;
 		int from = line - up - 1 - (int) ((float) (row - line) * 1.08f);
-		int shift = (int) floor(water_wave((float) row / sc.zoom - WATER_Y, seconds) * sc.zoom + 0.5f);
-		float fade = 0.62f - d * 0.0042f;
+		int shift = below(water_wave((float) row / sc.zoom - WATER_Y, seconds) * sc.zoom + 0.5f);
+		float fade = power - d * 0.0042f;
 		Box strip = box_cut(box_make(0, row, g->im->w, row + 1), g->clip);
 
 		if (from < 0 || fade <= 0) {
 			break;
 		}
-		if (from < ship_picture.h) {
-			image_blend(g->im, &ship_picture, left - shift, row - from, &strip, fade);
+		if (from < im->h) {
+			image_blend(g->im, im, left - shift, row - from, &strip, fade);
 		}
 	}
+}
+
+/* The cog of a merchant of the Hanse lies at anchor. */
+/* Paints the ship as it lies now, for the drawing and its reflection. */
+void life_ready(const Arms* arms)
+{
+	static float painted = -1;
+	const Image* cog = sc.picture + ART_SHIP;
+	const ArtFrame* f = art_frame(ART_SHIP);
+	float pad = (float) (int) (6 * sc.zoom);
+	Gfx h;
+
+	if (painted == sc.seconds + sc.zoom || !cog->px ||
+		!image_fit(&ship_picture, cog->w + 2 * (int) pad, cog->h + 2 * (int) pad)) {
+		return;
+	}
+	painted = sc.seconds + sc.zoom;
+	image_clear(&ship_picture, 0);
+	gfx_begin(&h, &ship_picture, sc.zoom);
+	gfx_translate(&h, pad / sc.zoom - f->x, pad / sc.zoom - f->y + (float) sin(sc.seconds * 0.9f));
+	gfx_rotate(&h, (float) sin(sc.seconds * 0.7f + 1) * 0.013f);
+	gfx_picture(&h, cog, f->x, f->y);
+	ship_colors(&h, arms, sc.seconds);
+	gfx_end(&h);
+}
+
+static void ship(Gfx* g, float x, float y, float seconds)
+{
+	const ArtFrame* f = art_frame(ART_SHIP);
+	int pad = (int) (6 * sc.zoom);
+	int left = (int) ((x + f->x) * sc.zoom) - pad;
+	int up = (int) ((y + f->y) * sc.zoom) - pad;
+	int line = (int) ((y + 3) * sc.zoom);
+	Box above = box_cut(box_make(left - 20, up, left + ship_picture.w + 20, g->im->h), g->clip);
+
+	if (!ship_picture.px || box_empty(&above)) {
+		return;
+	}
+	mirror(g, &ship_picture, left, up, line, 0.62f, seconds);
 	/* The hull presses a dark line into the water. */
-	gfx_ellipse(g, x + 2, y + 6, 60, 2.6f);
-	gfx_fill(g, color_alpha(ink(0), 0.4f));
-	image_blend(g->im, &ship_picture, left, up, &g->clip, 1);
+	gfx_ellipse(g, x + 1, y + 3.4f, 52, 2.2f);
+	gfx_fill(g, color_alpha(ink(0), 0.45f));
+	above = g->clip;
+	above.y1 = above.y1 < line + 1 ? above.y1 : line + 1;
+	image_blend(g->im, &ship_picture, left, up, &above, 1);
+	if (sc.now.night > 0.3f) {
+		fx_glow(g, x + 57, y - 42, 22, HEX(0xffa844), 0.5f * sc.now.night * (0.85f + 0.15f * noise1(seconds * 4, 7)));
+		fx_glow(g, x + 57 - water_wave(60, seconds), y + 44, 16, HEX(0xffa844), 0.2f * sc.now.night);
+	}
+}
+
+/* A landing below the crane, and the hoist that lowers barrels onto it. */
+void life_pier(Gfx* g, float seconds)
+{
+	const Image* im = sc.picture + ART_PIER;
+	const ArtFrame* f = art_frame(ART_PIER);
+	const Image* net = sc.picture + ART_LOAD;
+	const ArtFrame* n = art_frame(ART_LOAD);
+	float x = PIER_X;
+	int left = (int) ((x + f->x) * sc.zoom);
+	int up = (int) ((WATER_Y + f->y) * sc.zoom);
+	int line = (int) ((WATER_Y + 6) * sc.zoom);
+	/* Down, wait, up, and a long rest. */
+	float t = (float) fmod(seconds, 46);
+	float low = smooth(clampf(t / 11, 0, 1)) - smooth(clampf((t - 17) / 12, 0, 1));
+	float hx = hook_at.x + sc.off[LAYER_FRONT] + 0.8f * (float) sin(seconds * 1.1f) * (0.4f + low);
+	float hy = hook_at.y + 12 + low * (WATER_Y - 36 - hook_at.y - 12);
+	Box above;
+	int i;
+
+	if (!im->px || !seen(g, x + f->x - 10, hook_at.y - 4, 130, SCENE_H - hook_at.y)) {
+		return;
+	}
+	mirror(g, im, left, up, line, 0.62f, seconds);
+	above = g->clip;
+	above.y1 = above.y1 < line + 1 ? above.y1 : line + 1;
+	image_blend(g->im, im, left, up, &above, 1);
+	/* Each pile parts the water. */
+	for (i = 0; i < 6; i++) {
+		float px = x - 40 + 16 * (float) i;
+		float r = 3.4f + 0.7f * (float) sin(seconds * 1.7f + (float) i);
+
+		gfx_ellipse(g, px, WATER_Y + 6.4f, r, 0.9f);
+		gfx_stroke(g, 0.5f, color_alpha(color_mix(sc.now.sky[3], HEX(0xffffff), 0.3f), 0.4f));
+	}
+	beam(g, hook_at.x + sc.off[LAYER_FRONT], hook_at.y, hx, hy + 5, 0.7f, lit(HEX(0x8a7550), 0, 0.2f));
+	gfx_picture(g, net, hx + n->x, hy + n->y + 3.4f);
+	if (sc.now.night > 0.3f) {
+		float a = 0.8f + 0.2f * noise1(seconds * 3, 63);
+
+		fx_glow(g, x + 36, WATER_Y - 28, 32, HEX(0xffa040), 0.5f * a * sc.now.night);
+		fx_glow(g, x + 36, WATER_Y - 28, 7, HEX(0xffe0a0), 0.6f * a * sc.now.night);
+		fx_glow(g, x + 36 - water_wave(40, seconds), WATER_Y + 42, 18, HEX(0xffa040), 0.24f * a * sc.now.night);
+	}
 }
 
 /* A heron fishes at the bank. It looks around now and then. */
@@ -883,128 +1142,147 @@ static void heron(Gfx* g, float x, float y, float seconds)
 	gfx_fill(g, INK);
 }
 
-static void reed(Gfx* g, float x, float base, float tall, float lean, u32 color, int head)
-{
-	gfx_move(g, x, base);
-	gfx_quad(g, x + lean * 0.2f, base - tall * 0.6f, x + lean, base - tall);
-	gfx_pen(g, 2, 1.5f, 0.4f, color);
-	/* A leaf hangs from the stalk. */
-	gfx_move(g, x + lean * 0.16f, base - tall * 0.45f);
-	gfx_quad(g, x + lean * 0.5f + 5, base - tall * 0.86f, x + lean + 12, base - tall * 0.6f);
-	gfx_pen(g, 1.6f, 2, 0.3f, color);
-	if (head) {
-		gfx_move(g, x + lean * 0.86f, base - tall * 0.9f);
-		gfx_line(g, x + lean * 1.08f, base - tall * 1.14f);
-		gfx_stroke(g, 3.6f, lit(HEX(0x7a4c2a), 0, 0.1f));
-		if (sc.season == WINTER) {
-			gfx_ellipse(g, x + lean * 1.08f, base - tall * 1.15f, 2.4f, 1.6f);
-			gfx_fill(g, lit(SNOW, 0, 0));
-		}
-	}
-}
-
-/* The near bank closes the picture in the corner. */
+/* The near bank closes the picture in the corner. The wind bends its reeds, not its ground. */
 void life_bank(Gfx* g, float seconds)
 {
-	static const u32 grass[4] = {HEX(0x6f9444), HEX(0x5c8238), HEX(0xa37d3a), HEX(0xf0f4f8)};
-	static const u32 stalk[4] = {HEX(0x55793a), HEX(0x4c6f33), HEX(0xa98341), HEX(0x9c8f6c)};
-	u32 state = 17;
-	int pass;
-	int i;
+	const Image* im = sc.picture + ART_BANK;
+	const ArtFrame* f = art_frame(ART_BANK);
+	float left = 1062 + f->x;
+	float up = 704 + f->y;
+	Box b = g->clip;
+	int x;
+	int y;
+	int x0 = (int) (left * sc.zoom);
+	int y0 = (int) (up * sc.zoom);
 
-	for (i = 0; i < 15; i++) {
-		float x = rnd_float(&state, 1096, SCENE_W + 6);
-		float tall = rnd_float(&state, 40, 74) * (0.6f + (x - 1096) / 260);
-
-		reed(
-			g,
-			x,
-			704 - (x - 1090) * 0.16f,
-			tall,
-			rnd_float(&state, -8, 8) + 2.4f * (float) sin(seconds * 0.9f + x * 0.03f),
-			lit(stalk[sc.season], 0.12f, 0.2f),
-			i % 3 == 0
-		);
+	if (!im->px || !seen(g, left - 6, up, 320, 140)) {
+		return;
 	}
-	for (pass = 0; pass < 2; pass++) {
-		float low = pass ? 10.0f : 0.0f;
+	heron(g, 1003, 686, seconds);
+	b.y0 = b.y0 > y0 ? b.y0 : y0;
+	for (y = b.y0; y < b.y1 && y - y0 < im->h; y++) {
+		float tall = clampf((float) (0.66f * (float) im->h - (float) (y - y0)) / sc.zoom, 0, 90);
+		float sway = tall * tall * 0.0011f *
+					 ((float) sin(seconds * 0.9f + tall * 0.02f) + 0.6f * noise1(seconds * 0.5f, 33) - 0.3f);
+		float at = left * sc.zoom + sway * sc.zoom;
+		int whole = below(at);
+		float part = at - (float) whole;
+		Box row = b;
 
-		gfx_move(g, 930 + low * 5, SCENE_H + 2);
-		gfx_cubic(g, 990 + low * 4, 700 + low, 1090, 704 + low, SCENE_W + 4, 676 + low);
-		gfx_line(g, SCENE_W + 4, SCENE_H + 2);
-		gfx_fill_linear(
-			g,
-			0,
-			680 + low,
-			lit(grass[sc.season], 0, pass ? 0.14f : -0.06f),
-			0,
-			SCENE_H,
-			lit(grass[sc.season], 0, pass ? 0.5f : 0.3f)
-		);
+		row.y0 = y;
+		row.y1 = y + 1;
+		/* Two shares of the row stand for a shift by a part of a pixel. */
+		image_blend(g->im, im, whole, y0, &row, 1);
+		if (part > 0.06f) {
+			image_blend(g->im, im, whole + 1, y0, &row, part);
+		}
 	}
-	for (i = 0; i < 44; i++) {
-		float x = rnd_float(&state, 990, SCENE_W);
-		float y = 717 - (x - 990) * 0.15f + rnd_float(&state, 0, 12);
-		float lean = rnd_float(&state, -3, 3) + (float) sin(seconds * 1.1f + x * 0.05f);
+	/* The picture ends above the lower edge of the window: the grass goes on, darker. */
+	for (x = g->clip.x0 > x0 ? g->clip.x0 : x0; x < g->clip.x1 && x < x0 + im->w; x++) {
+		const u32* column = im->px + x - x0;
+		int foot = im->h - 1;
 
-		gfx_move(g, x, y);
-		gfx_quad(g, x, y - 5, x + lean, y - rnd_float(&state, 6, 12));
-		gfx_pen(g, 1.5f, 1.1f, 0.3f, lit(sc.season == WINTER ? stalk[WINTER] : grass[sc.season], 0, i & 1 ? 0.3f : 0));
-	}
-	heron(g, 1072, 702, seconds);
-	for (i = 0; i < 7; i++) {
-		float x = rnd_float(&state, 1140, SCENE_W + 4);
+		while (foot > 0 && column[foot * im->w] >> 24 < 250) {
+			foot--;
+		}
+		for (y = b.y0 > y0 + foot ? b.y0 : y0 + foot; y < b.y1; y++) {
+			int from = 2 * foot - (y - y0) - 2;
 
-		reed(
-			g,
-			x,
-			SCENE_H + 4,
-			rnd_float(&state, 50, 84),
-			rnd_float(&state, -9, 9) + 3 * (float) sin(seconds * 0.9f + x * 0.03f),
-			lit(stalk[sc.season], 0, 0.36f),
-			i % 2 == 0
-		);
+			if (foot * 3 > im->h * 2 && from > 0) {
+				g->im->px[y * g->im->w + x] =
+					0xff000000u | (color_mul(column[from * im->w], HEX(0xc4c4c4)) & 0xffffffu);
+			}
+		}
 	}
 }
 
 /* ---- On the river ---- */
 
+/* Two bends of a neck and the place of the head. */
+typedef struct {
+	Point bend[2];
+	Point head;
+} Neck;
+
+static const Neck neck_up = {{{11, -6.4f}, {3, -10.6f}}, {7.6f, -15.4f}};
+static const Neck neck_rest = {{{13.4f, -6}, {-3.4f, -8.4f}}, {5, -11}};
+static const Neck neck_down = {{{7, -10}, {11.6f, -10.6f}}, {13, -4.2f}};
+static const Neck neck_young = {{{8, -4.4f}, {7, -7}}, {7.8f, -9.2f}};
+
+static Point point_mix(Point a, Point b, float t)
+{
+	a.x += (b.x - a.x) * t;
+	a.y += (b.y - a.y) * t;
+	return a;
+}
+
 static void swan(Gfx* g, float x, float y, float s, float dir, float seconds, int young)
 {
 	Matrix keep = g->m;
-	u32 white = lit(young ? HEX(0xb9ab98) : HEX(0xfbf9f2), 0, 0);
-	u32 shade = lit(young ? HEX(0x8b7d6c) : HEX(0xc9d2dc), 0, 0);
+	u32 white = lit(young ? HEX(0xb9ab98) : HEX(0xf4f1e8), 0, 0);
+	u32 shade = lit(young ? HEX(0x8b7d6c) : HEX(0xaab6c4), 0, 0.04f);
 	float bob = 0.4f * (float) sin(seconds * 1.7f + x * 0.1f);
+	/* The large one keeps watch and dips its head at times, the other one rests. */
+	const Neck* one = young ? &neck_young : s > 1.2f ? &neck_up : &neck_rest;
+	const Neck* two = young ? &neck_young : s > 1.2f ? &neck_down : &neck_up;
+	float dip = smooth(clampf(4 * (float) sin(seconds * 0.21f + s * 9) - 2.2f, 0, 1));
+	Point h = point_mix(one->head, two->head, dip);
+	Point b0 = point_mix(one->bend[0], two->bend[0], dip);
+	Point b1 = point_mix(one->bend[1], two->bend[1], dip);
+	float drop = !young && s > 1.2f ? 2.2f * dip : 0;
 	int flip;
 
 	for (flip = 1; flip >= 0; flip--) {
+		/* The mirrored bird sways with the waves. */
+		float sway = flip ? 0.7f * (float) sin(seconds * 2.3f + x * 0.2f) : 0;
+
 		gfx_translate(g, x, y + (flip ? 0.6f : bob));
 		gfx_scale(g, s * dir, flip ? -s : s);
-		g->alpha = flip ? 0.36f : 1;
-		gfx_move(g, -8.6f, -3.4f);
-		gfx_quad(g, -6, -8.4f, 0, -7.4f);
-		gfx_quad(g, 6.4f, -6.6f, 6.6f, -2);
-		gfx_quad(g, 5, 0.4f, 0, 0.4f);
-		gfx_quad(g, -6.4f, 0.4f, -8.6f, -3.4f);
-		gfx_fill_linear(g, 0, -8, white, 0, 1, shade);
+		g->alpha = flip ? 0.23f : 1;
+		gfx_move(g, -10.2f, -5.4f);
+		gfx_quad(g, -7.4f, -4.8f, -6.2f, -7.4f);
+		gfx_quad(g, -3, -9 + sway, 1, -7.4f);
+		gfx_quad(g, 6.4f, -6.6f, 6.8f, -2.4f);
+		gfx_quad(g, 5.4f, 0.4f, 0, 0.4f);
+		gfx_quad(g, -7, 0.4f, -10.2f, -5.4f);
+		gfx_fill_linear(g, 0, -8, white, 0, 0.6f, shade);
 		if (!young) {
-			gfx_move(g, -7.6f, -4);
-			gfx_quad(g, -3, -9, 2.6f, -6);
-			gfx_quad(g, 0, -2.4f, -7.6f, -4);
-			gfx_fill(g, color_mix(white, shade, 0.4f));
+			/* The folded wing, its shadow and three rows of feathers. */
+			gfx_move(g, -9.4f, -5.2f);
+			gfx_quad(g, -4, -10, 3.2f, -6);
+			gfx_quad(g, 1, -1.6f, -4, -2.2f);
+			gfx_quad(g, -7.6f, -2.8f, -9.4f, -5.2f);
+			gfx_fill_linear(g, 0, -8, color_mix(white, HEX(0xffffff), 0.2f), 0, -1.6f, color_mix(white, shade, 0.85f));
+			gfx_move(g, -8.6f, -4.4f);
+			gfx_quad(g, -4, -1.4f, 2.4f, -4);
+			gfx_pen(g, 0.3f, 0.9f, 0.3f, color_mix(shade, ink(0), 0.18f));
+			gfx_move(g, -7.4f, -5);
+			gfx_quad(g, -3.6f, -3, 1, -5);
+			gfx_pen(g, 0.2f, 0.5f, 0.2f, color_mix(shade, ink(0), 0.06f));
 		}
-		gfx_move(g, 5, -3);
-		gfx_cubic(g, 10.4f, -7, 3.4f, -11, 7.4f, young ? -9.0f : -15.0f);
-		gfx_pen(g, 2.6f, 1.9f, 1.8f, white);
-		gfx_ellipse(g, 7.8f, young ? -9.2f : -15.4f, 1.7f, 1.4f);
+		gfx_move(g, 5, -2.8f);
+		gfx_cubic(g, b0.x + sway, b0.y, b1.x - sway, b1.y, h.x - 0.4f, h.y);
+		gfx_pen(g, 3, 1.9f, 1.9f, white);
+		gfx_ellipse(g, h.x + 0.2f, h.y - 0.1f, 1.8f, 1.35f);
 		gfx_fill(g, white);
-		gfx_move(g, 9, young ? -9.8f : -16.0f);
-		gfx_line(g, 12.2f, young ? -8.2f : -14.4f);
-		gfx_line(g, 9, young ? -8.4f : -14.6f);
-		gfx_fill(g, lit(young ? HEX(0x4a4440) : HEX(0xe08a30), 0, 0));
+		gfx_move(g, h.x + 1.2f, h.y - 0.7f);
+		gfx_line(g, h.x + 4.4f - drop * 0.5f, h.y + 0.9f + drop);
+		gfx_line(g, h.x + 1.1f, h.y + 0.9f);
+		gfx_fill(g, lit(young ? HEX(0x4a4440) : HEX(0xe0802a), 0, 0));
+		if (!young) {
+			/* The black patch between the bill and the eye. */
+			gfx_move(g, h.x + 0.5f, h.y - 0.6f);
+			gfx_quad(g, h.x + 1.5f, h.y - 1.2f, h.x + 2, h.y - 0.2f);
+			gfx_quad(g, h.x + 1.4f, h.y + 0.1f, h.x + 0.5f, h.y - 0.6f);
+			gfx_fill(g, ink(0));
+		}
 		g->m = keep;
 	}
 	g->alpha = 1;
+	/* A ring of light where the bird meets the water. */
+	gfx_move(g, x - 9 * s, y + 0.5f);
+	gfx_quad(g, x, y + 2.2f * s, x + 8 * s, y + 0.4f);
+	gfx_pen(g, 0.2f, 0.7f, 0.2f, color_alpha(white, 0.5f));
 }
 
 static float swan_x(int i)
@@ -1015,6 +1293,23 @@ static float swan_x(int i)
 static float swan_y(int i)
 {
 	return 664 + (float) (i * 5 % 9) + 2 * (float) sin(sc.seconds * 0.2f + (float) i);
+}
+
+int life_swan_at(float x, float y)
+{
+	int i;
+
+	for (i = 0; i < 5; i++) {
+		if (x > swan_x(i) - 14 && x < swan_x(i) + 16 && y > swan_y(i) - 18 && y < swan_y(i) + 8) {
+			return 1;
+		}
+	}
+	return 0;
+}
+
+void life_honk(float x)
+{
+	sound_play(SOUND_GOOSE, 0.5f, sound_pan(x));
 }
 
 static float boat_x(void)
@@ -1105,9 +1400,46 @@ static void fish(Gfx* g)
 	g->m = keep;
 }
 
+/* Whether the hoist passes `at` of its 46 seconds in this step. */
+static int hoist_at(float at, float step)
+{
+	float t = (float) fmod(sc.seconds, 46);
+
+	return t >= at && t - step < at;
+}
+
+/* Work goes on: the crane, a smith by day, a goose now and then. */
+static void noises(float step)
+{
+	static float smith_in = 9;
+	static float goose_in = 21;
+	static int blows;
+
+	if (hoist_at(0.2f, step) || hoist_at(17.2f, step)) {
+		sound_play(SOUND_CRANE, 0.2f, sound_pan(1124));
+	}
+	smith_in -= step;
+	if (smith_in < 0) {
+		blows = blows > 0 ? blows - 1 : 5;
+		smith_in = blows ? 0.62f : 11 + (float) fmod(sc.seconds * 7.3f, 14);
+		if (sc.now.night < 0.3f && sc.rain < 0.3f) {
+			sound_play(SOUND_SMITH, blows % 3 ? 0.07f : 0.1f, 0.35f);
+		}
+	}
+	goose_in -= step;
+	if (goose_in < 0) {
+		goose_in = 26 + (float) fmod(sc.seconds * 5.1f, 30);
+		if (sc.now.night < 0.5f) {
+			sound_play(SOUND_GOOSE, 0.13f, 0.1f);
+		}
+	}
+}
+
 void life_stir(float step)
 {
 	int i;
+
+	noises(step);
 
 	if (doves_out >= 0) {
 		doves_out += step;
@@ -1135,17 +1467,18 @@ void life_stir(float step)
 	}
 }
 
-void life_river(Gfx* g, const Arms* arms)
+void life_river(Gfx* g)
 {
 	int i;
 
-	life_ship(g, arms, 812, WATER_Y + 20, sc.seconds);
+	ship(g, SHIP_X, WATER_Y + 20, sc.seconds);
+	life_pier(g, sc.seconds);
 	fish(g);
 	for (i = 0; i < 5; i++) {
 		float x = swan_x(i);
 
 		if (seen(g, x - 16, swan_y(i) - 20, 32, 40)) {
-			swan(g, x, swan_y(i), i < 2 ? 1.15f : 0.62f, 1, sc.seconds, i > 1);
+			swan(g, x, swan_y(i), i == 0 ? 1.28f : i == 1 ? 1.12f : 0.62f, 1, sc.seconds, i > 1);
 		}
 	}
 	rowing_boat(g, sc.seconds);

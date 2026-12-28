@@ -8,6 +8,7 @@
 | --- | --- |
 | Build and verify either server DLL | [English server and gate](build.md#build-the-server) · [German v2.06 server](build.md#build-the-german-server) |
 | Link and compare the clients | [Client builds and resources](../stubs/README.md) |
+| Build and test the launcher | [Launcher](../launcher/README.md), [its rendered town](../launcher/art/README.md) |
 | German v2.06 targets and decisions | [German targets](de/README.md), [decisions](de/decisions.md) |
 | Choose work and see current measurements | [Current work](TODO.md), [status figures](status.md) |
 | Read project rules and completion criteria | [AGENTS.md](../AGENTS.md), [objective](../goal.md) |

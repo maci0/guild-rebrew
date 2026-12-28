@@ -2,6 +2,7 @@
 #ifndef LAUNCHER_TOWN_H
 #define LAUNCHER_TOWN_H
 
+#include "art.h"
 #include "scene.h"
 
 #define PI 3.14159265f
@@ -13,9 +14,10 @@
 
 /* Layers reach this far beyond the window on both sides, so they can shift against each other. */
 #define MARGIN SCENE_MARGIN
-#define CLOUDS 7
-#define STORMS 4
-#define LANTERNS 5
+#define LANTERNS 8
+#define SMOKES 14
+#define PIER_X 1124.0f
+#define SHIP_X 812.0f
 
 enum {
 	LAYER_SKY,
@@ -44,35 +46,29 @@ typedef struct {
 } Lamp;
 
 typedef struct {
-	Image im;
-	float x;
-	float y;
-	float w;
-	float speed;
-} Cloud;
-
-typedef struct {
 	Hour now;
 	int season;
 	float zoom;
 	float lamp_x; /* sun or moon */
 	float lamp_y;
 	int moon;
-	Image layer[LAYERS];
+	Image sky;
+	Image picture[ART_PICTURES]; /* lit for the present hour */
+	float hour;
+	float flash[3]; /* light of lightning and fireworks */
+	int moving;     /* 0 for people who asked for a still picture */
+	int painted_minute;
 	float off[LAYERS]; /* how far the mouse shifts each layer, in units */
-	int painting;      /* the layer under the brush */
-	Cloud cloud[CLOUDS];
-	Cloud storm[STORMS];
-	Lamp lamp[340];
+	Lamp lamp[400];
 	int lamps;
-	Point smoke[8];
-	int smoke_layer[8];
+	Point smoke[SMOKES];
+	int smoke_layer[SMOKES];
 	int smokes;
 	Point lantern[LANTERNS];
 	Point flag;
 	Point clock;
 	Point mill;
-	Point bell[2];
+	Point bell[4];
 	int clock_hour;
 	int clock_minute;
 	float seconds;
@@ -80,12 +76,17 @@ typedef struct {
 	float ring; /* seconds that the bells still swing */
 	const Image* title;
 	Point title_at;
+	float ink; /* how light the letters on the sky are, 0 to 1 */
 	float dim; /* how dark the town is during the fireworks, 0 to 1 */
 } Town;
 
 extern Town sc;
 
-void town_paint(float hour);
+/* Unpacks what the zoom and the season need. Returns 0 if pictures are missing. */
+int town_fit(void);
+/* Brings up to `most` slices of the picture into the present light, or all of them after a jump. */
+void town_light(int most);
+void town_free(void);
 int image_fit(Image* im, int w, int h);
 /* A material in the present light, seen from a distance of 0 (near) to 1. */
 u32 lit(u32 base, float far_, float shade);

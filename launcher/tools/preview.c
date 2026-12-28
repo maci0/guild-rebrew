@@ -4,6 +4,7 @@
  *
  * Words run in order: zoom=1.5 page=1 german=1 hour=21.5 season=3 lang=1 edition=1 games=2 fixes=all|none
  * mouse=X,Y press click=X,Y tab=3 key=enter type=TEXT wheel=-3 state=1 notice=N wait=SECONDS frames=N (times them) */
+#include "../src/art.h"
 #include "../src/text.h"
 #include "../src/ui.h"
 
@@ -11,6 +12,51 @@
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
+
+#ifdef THREADS
+#include <pthread.h>
+
+static struct {
+	Job job;
+	void* data;
+	int count;
+	int next;
+	pthread_mutex_t lock;
+} pool = {0, 0, 0, 0, PTHREAD_MUTEX_INITIALIZER};
+
+static void* work(void* unused)
+{
+	for (;;) {
+		int i;
+
+		pthread_mutex_lock(&pool.lock);
+		i = pool.next++;
+		pthread_mutex_unlock(&pool.lock);
+		if (i >= pool.count) {
+			return unused;
+		}
+		pool.job(pool.data, i);
+	}
+}
+
+/* Finds data that threads must not share: build with -DTHREADS -pthread -fsanitize=thread. */
+static void share(Job job, void* data, int count)
+{
+	pthread_t thread[THREADS];
+	int i;
+
+	pool.job = job;
+	pool.data = data;
+	pool.count = count;
+	pool.next = 0;
+	for (i = 0; i < THREADS; i++) {
+		pthread_create(thread + i, 0, work, 0);
+	}
+	for (i = 0; i < THREADS; i++) {
+		pthread_join(thread[i], 0);
+	}
+}
+#endif
 
 static Image frame;
 
@@ -138,6 +184,27 @@ static void word(const char* w)
 	ui_changed();
 }
 
+static int open_town(const char* path)
+{
+	FILE* f = fopen(path, "rb");
+	long size;
+	u8* data;
+
+	if (!f) {
+		return 0;
+	}
+	fseek(f, 0, SEEK_END);
+	size = ftell(f);
+	rewind(f);
+	data = (u8*) malloc((size_t) size);
+	if (!data || fread(data, 1, (size_t) size, f) != (size_t) size) {
+		fclose(f);
+		return 0;
+	}
+	fclose(f);
+	return art_open(data, (u32) size);
+}
+
 int main(int argc, char** argv)
 {
 	static u8 fonts[600000];
@@ -151,12 +218,24 @@ int main(int argc, char** argv)
 	}
 	size = (unsigned int) fread(fonts, 1, sizeof(fonts), f);
 	fclose(f);
+#ifdef THREADS
+	gfx_pool = share;
+#endif
 	ui_init();
 	if (!text_load(fonts, size)) {
 		return 1;
 	}
+	if (!open_town("res/town.bin")) {
+		fprintf(stderr, "preview: no town\n");
+		return 1;
+	}
 	word("zoom=1");
 	set_games(2);
+	if (argc < 4 || strcmp(argv[3], "fall") != 0) {
+		ui_tick(0.001f);
+		ui_key(KEY_ESCAPE);
+		ui_tick(0.001f);
+	}
 	for (i = 3; i < argc; i++) {
 		word(argv[i]);
 	}

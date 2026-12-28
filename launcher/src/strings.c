@@ -41,6 +41,9 @@ const char* const strings[S_COUNT][2] = {
 	/* S_UNKNOWN */
 	{"Ready. This version is unknown, so it starts without fixes.",
 	 "Bereit. Diese Version ist unbekannt und startet ohne Korrekturen."},
+	/* S_WRAPPED */
+	{"Ready. Steam seals this copy, so it starts without fixes.",
+	 "Bereit. Steam versiegelt diese Kopie, sie startet ohne Korrekturen."},
 	/* S_STARTING */ {"The town wakes up …", "Die Stadt erwacht …"},
 	/* S_RUNNING */ {"The game is running.", "Das Spiel läuft."},
 	/* S_FIXES_ON */ {"%d of %d are on", "%d von %d sind an"},
@@ -72,9 +75,10 @@ const char* const strings[S_COUNT][2] = {
 	/* S_PORT */ {"Port", "Port"},
 	/* S_LAUNCHER */ {"Launcher", "Starter"},
 	/* S_MOTION */ {"Keep the town alive", "Die Stadt bewegt sich"},
+	/* S_SOUNDS */ {"Sounds", "Klänge"},
 	/* S_NEEDS_GAME */
 	{"These are kept in the game folder. Add a game first.",
-	 "Diese Werte stehen im Spielordner. Bitte zuerst ein Spiel angeben."},
+	 "Das steht im Spielordner. Bitte zuerst ein Spiel angeben."},
 	/* S_GAMES_TEXT */
 	{"The launcher starts your own copies. It never changes their programs.",
 	 "Der Starter nutzt Ihre eigenen Kopien. Deren Programme ändert er nie."},
@@ -92,9 +96,12 @@ const char* const strings[S_COUNT][2] = {
 	/* S_FORGET */ {"Forget", "Vergessen"},
 	/* S_BOTH */ {"T&L and Classic", "T&L und Klassisch"},
 	/* S_KNOWN */ {"version 2.06, fixes available", "Version 2.06, Korrekturen verfügbar"},
-	/* S_STRANGE */ {"unknown version, no fixes", "unbekannte Version, keine Korrekturen"},
+	/* S_STRANGE */ {"unknown version, no fixes", "unbekannt, keine Korrekturen"},
+	/* S_STEAM */ {"sealed by Steam, no fixes", "versiegelt, keine Korrekturen"},
 	/* S_REPAIR */
-	{"game.ini names lost folders and gets repaired.", "game.ini nennt falsche Ordner, wird berichtigt."},
+	{"Invalid folder paths in game.ini will be repaired at the start.",
+	 "Ungültige Ordner in game.ini werden beim Start berichtigt."},
+	/* S_IN_USE */ {"selected", "gewählt"},
 	/* S_NOT_A_GAME */ {"There is no Gold Edition in that folder.", "In diesem Ordner liegt keine Gold-Edition."},
 	/* S_ADDED */ {"Game added.", "Spiel hinzugefügt."},
 	/* S_E_START */ {"Windows could not start the game.", "Windows konnte das Spiel nicht starten."},
@@ -103,4 +110,6 @@ const char* const strings[S_COUNT][2] = {
 	 "Das Programm weicht von der bekannten Version ab. Nichts wurde geändert."},
 	/* S_E_WRITE */ {"game.ini could not be written.", "game.ini konnte nicht geschrieben werden."},
 	/* S_E_ALREADY */ {"The game is already running.", "Das Spiel läuft bereits."},
+	/* S_HOLE */
+	{"A minute up there, a whole night down here.", "Dort oben eine Minute, hier unten eine ganze Nacht."},
 };

@@ -3,14 +3,13 @@
 
 #include "town.h"
 
-/* How far above the town the first picture starts, in units. */
-#define FALL_H 520.0f
-
 /* Paints the stars for the fall. Close them once the town is reached. */
 int heavens_open(void);
 /* The view `down` units above its place. */
 void heavens_fall(Image* frame, const Image* stage, float down);
 void heavens_close(void);
+/* Prepares what does not change. Call it before threads draw. */
+void heavens_ready(void);
 void heavens_sky(Gfx* g);
 /* Bends the finished picture around the moon while the hole is open. */
 void heavens_lens(Gfx* g);

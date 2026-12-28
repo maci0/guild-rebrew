@@ -32,9 +32,11 @@ static u32 pick(u32* hash, u32 n)
 
 void arms_make(Arms* arms, u32 rules)
 {
-	u32 hash = rules * 0x01000193u ^ SALT * 0x9e3779b1u;
-	int metal_field = pick(&hash, 3) == 0;
+	u32 hash = SALT;
+	int metal_field;
 
+	hash = rules * 0x01000193u ^ hash * 0x9e3779b1u;
+	metal_field = pick(&hash, 3) == 0;
 	arms->field = (int) pick(&hash, FIELDS);
 	if (metal_field) {
 		/* Two metals side by side hardly differ, so such a field has one. */
@@ -550,38 +552,59 @@ static u32 darker(u32 color, float t)
 	return color_mix(color, HEX(0x1d100b), t);
 }
 
-/* Draws into a layer first, because the pieces of the shield are cut to its outline. */
-static void cut_to_mask(Gfx* g, const Image* layer, const u8* mask, int x0, int y0)
+/* Draws into a layer first, because the pieces of the shield are cut to its outline. Paint on cloth follows
+ * its bulge, which moves the lower end `bulge` pixels to the right, and takes its folds. */
+static void cut_to_mask(Gfx* g, const Image* layer, const u8* mask, int x0, int y0, float bulge)
 {
+	int room = bulge != 0 ? (int) fabs(bulge) + 2 : 0;
 	int i;
 	int j;
 	Image out;
 	Box clip = g->clip;
 
 	memset(&out, 0, sizeof(out));
-	image_new(&out, layer->w, layer->h);
+	image_new(&out, layer->w + 2 * room, layer->h);
 	for (j = 0; j < layer->h; j++) {
-		for (i = 0; i < layer->w; i++) {
-			u32 m = mask[j * layer->w + i];
-			u32 p = layer->px[j * layer->w + i];
+		float t = (float) j / (float) layer->h;
+		float shift = bulge * (t * t - 0.3f) + (float) room;
+		int whole = below(shift);
+		u32 part = (u32) ((shift - (float) whole) * 256);
 
-			if (m) {
-				m += m >> 7;
-				out.px[j * layer->w + i] =
-					((p & 0x00ff00ffu) * m >> 8 & 0x00ff00ffu) | ((p >> 8 & 0x00ff00ffu) * m & 0xff00ff00u);
+		for (i = 0; i < out.w; i++) {
+			int from = i - whole;
+			u32 right = from >= 0 && from < layer->w ? mask[j * layer->w + from] : 0;
+			u32 left = from >= 1 && from <= layer->w ? mask[j * layer->w + from - 1] : 0;
+			u32 m = (right * (256 - part) + left * part) >> 8;
+			u32 p;
+
+			if (!m) {
+				continue;
 			}
+			p = layer->px[j * layer->w + (from < 0 ? 0 : from >= layer->w ? layer->w - 1 : from)];
+			if (room) {
+				float x = (float) from / (float) layer->w;
+				u32 before = from >= 1 && from <= layer->w ? layer->px[j * layer->w + from - 1] : p;
+				float shade =
+					0.5f + 0.32f * (float) sin(x * 9.5f + t * 1.7f + 0.5f) + 0.36f * noise2(x * 30, t * 38, 71);
+				u32 tone = (u32) (255 - 88 * clampf(shade - 0.1f, 0, 1));
+
+				p = color_mul(color_mix(p, before, (float) part / 256), 0xff000000u | tone * 0x10101u);
+			}
+			m += m >> 7;
+			out.px[j * out.w + i] =
+				((p & 0x00ff00ffu) * m >> 8 & 0x00ff00ffu) | ((p >> 8 & 0x00ff00ffu) * m & 0xff00ff00u);
 		}
 	}
-	image_blend(g->im, &out, x0, y0, &clip, g->alpha);
+	image_blend(g->im, &out, x0 - room, y0, &clip, g->alpha);
 	image_free(&out);
 }
 
-void arms_draw(Gfx* g, const Arms* arms, float x, float y, float w)
+void arms_draw(Gfx* g, const Arms* arms, float x, float y, float w, u32 light, float bulge)
 {
 	float h = w * SHIELD_TALL;
 	float zoom = gfx_zoom(g);
-	int x0 = (int) floor(x * g->m.a + g->m.e) - 1;
-	int y0 = (int) floor(y * g->m.d + g->m.f) - 1;
+	int x0 = below(x * g->m.a + g->m.e) - 1;
+	int y0 = below(y * g->m.d + g->m.f) - 1;
 	int pw = (int) (w * zoom) + 4;
 	int ph = (int) (h * zoom) + 4;
 	Image layer;
@@ -640,7 +663,10 @@ void arms_draw(Gfx* g, const Arms* arms, float x, float y, float w)
 	gfx_fill_linear(&l, x, y, 0x30fff4d8u, x + w, y + h, 0x00fff4d8u);
 	gfx_rect(&l, x + w / 2, y, w / 2, h);
 	gfx_fill_linear(&l, x + w / 2, y, 0x001d100bu, x + w, y, 0x381d100bu);
-	cut_to_mask(g, &layer, mask, x0, y0);
+	for (i = 0; i < pw * ph; i++) {
+		layer.px[i] = color_mul(layer.px[i], light);
+	}
+	cut_to_mask(g, &layer, mask, x0, y0, bulge * zoom);
 	free(mask);
 	gfx_end(&l);
 	image_free(&layer);
@@ -650,13 +676,13 @@ void arms_draw(Gfx* g, const Arms* arms, float x, float y, float w)
 }
 
 /* A small flag in the wind: the arms without their extras, moved column by column. */
-void arms_banner(Gfx* g, const Arms* arms, float x, float y, float w, float h, float wave)
+void arms_banner(Gfx* g, const Arms* arms, float x, float y, float w, float h, float wave, u32 light)
 {
 	float zoom = gfx_zoom(g);
 	int pw = (int) (w * zoom) + 1;
 	int ph = (int) (h * zoom) + 1;
-	int x0 = (int) floor(x * g->m.a + g->m.e + 0.5f);
-	int y0 = (int) floor(y * g->m.d + g->m.f + 0.5f);
+	int x0 = below(x * g->m.a + g->m.e + 0.5f);
+	int y0 = below(y * g->m.d + g->m.f + 0.5f);
 	Image flag;
 	Gfx f;
 	int i;
@@ -673,11 +699,14 @@ void arms_banner(Gfx* g, const Arms* arms, float x, float y, float w, float h, f
 	charge_path(&f, arms->charge, w * 0.46f, h * 0.5f, h * 0.36f);
 	gfx_fill(&f, colors[arms->charge_tincture]);
 	gfx_end(&f);
+	for (i = 0; i < pw * ph; i++) {
+		flag.px[i] = color_mul(flag.px[i], light);
+	}
 	for (i = 0; i < pw; i++) {
 		float t = (float) i / (float) pw;
 		float bend = (float) sin(wave - t * 6) * t * h * 0.16f * zoom;
 		float shade = (float) cos(wave - t * 6) * t * 0.35f;
-		int whole = (int) floor(bend);
+		int whole = below(bend);
 		u32 part = (u32) ((bend - (float) whole) * 256);
 
 		for (j = -1; j < ph; j++) {
@@ -711,7 +740,7 @@ static int hatch(int tincture, float x, float y, float step)
 
 	switch (tincture) {
 	case OR: {
-		float u = (float) (floor(y / step) - 2 * floor(floor(y / step) / 2)) * step / 2;
+		float u = (float) (below(y / step) & 1) * step / 2;
 		float dx = (float) fmod(x + u + step * 64, step) - step / 2;
 		float dy = (float) fmod(y + step * 64, step) - step / 2;
 

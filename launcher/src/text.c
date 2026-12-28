@@ -190,7 +190,7 @@ static float font_scale(const Gfx* g, const Face* f, float size)
 	float x_height = size * zoom * (float) f->x_height / (float) f->upem;
 
 	if (x_height > 4 && x_height < 24 && g->m.b == 0) {
-		size *= (float) floor(x_height + 0.5f) / x_height;
+		size *= (float) below(x_height + 0.5f) / x_height;
 	}
 	return size / (float) f->upem;
 }
@@ -316,10 +316,10 @@ static const Cached* get_glyph(int face, const u8* glyph, float px, int sub)
 		}
 	}
 	if (g.points) {
-		c->x = (int) floor(x0);
-		c->y = (int) floor(y0);
-		c->w = (int) floor(x1) + 1 - c->x;
-		c->h = (int) floor(y1) + 1 - c->y;
+		c->x = below(x0);
+		c->y = below(y0);
+		c->w = below(x1) + 1 - c->x;
+		c->h = below(y1) + 1 - c->y;
 		c->mask = (u8*) gfx_alloc((unsigned int) (c->w * c->h));
 		for (i = 0; i < g.points; i++) {
 			g.pt[i].x -= (float) c->x;
@@ -382,7 +382,7 @@ static void draw_part(Gfx* g, int face, float size, float x, float y, u32 color,
 	float scale = font_scale(g, f, size);
 	float zoom = gfx_zoom(g);
 	float px = x * g->m.a + g->m.e;
-	int base = (int) floor(y * g->m.d + g->m.f + 0.5f);
+	int base = below(y * g->m.d + g->m.f + 0.5f);
 	int light = (color >> 8 & 255) > 150;
 	int boost = size * zoom > 30 ? 0 : light ? 40 : 110;
 	u32 last = 0;
@@ -398,7 +398,7 @@ static void draw_part(Gfx* g, int face, float size, float x, float y, u32 color,
 			px += (float) kern(f, last, c) * scale * zoom;
 		}
 		at = px + 0.5f / SUBPIXELS;
-		whole = (int) floor(at);
+		whole = below(at);
 		sub = (int) ((at - (float) whole) * SUBPIXELS);
 		if (c != ' ' && whole < g->clip.x1 && base - (int) (size * zoom * 1.5f) < g->clip.y1) {
 			const Cached* mask = get_glyph(face, glyph, scale * zoom, sub);

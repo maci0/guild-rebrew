@@ -1,10 +1,19 @@
 #include "effects.h"
 
+#include "heavens.h"
+#include "sound.h"
+
+#include <emmintrin.h>
 #include <math.h>
 #include <stdlib.h>
 #include <string.h>
 
 #define SPARKS 1500
+#define WAVE_STEP 0.02f
+#define DROPS 520
+#define FINALE 2.3f      /* seconds before the end of the show */
+#define SHOW_END (-1.6f) /* the last sparks fade in the dark */
+#define LAMP_ROOM 150    /* from the moon to the middle of a burst */
 /* Cells of the river surface: 3 units wide and 1 unit deep, so round waves look flat. */
 #define POOL_W 402
 #define POOL_H 158
@@ -35,10 +44,14 @@ static struct {
 	u32 dice;
 	float pool[2][POOL_H][POOL_W];
 	int front;
+	float wave_due; /* seconds the waves have to catch up */
 	unsigned char stirred[POOL_H];
 	/* Fireworks. */
 	float show;
 	float show_age;
+	float curtain; /* 1 while the sun and the clouds make room for the show */
+	float big_x;   /* where the last charge of the arms bursts, */
+	float big_age; /* and how long ago it rose */
 	float rocket_in;
 	int rockets;
 	u32 color[3];
@@ -52,6 +65,7 @@ static struct {
 	float rainbow;
 	float bolt;
 	float bolt_in;
+	float thunder; /* seconds until it is heard */
 	float bolt_x;
 	float star;
 	float star_in;
@@ -76,7 +90,8 @@ static u32 brighter(u32 d, u32 r, u32 g, u32 b)
 	return (d & 0xff000000u) | (r > 255 ? 255 : r) << 16 | (g > 255 ? 255 : g) << 8 | (b > 255 ? 255 : b);
 }
 
-void fx_glow(Gfx* g, float x, float y, float r, u32 color, float power)
+/* Adds light, or with `keep` only lifts the pixels to it, so that lights that overlap keep their color. */
+static void light_up(Gfx* g, float x, float y, float r, u32 color, float power, int keep)
 {
 	const Matrix* m = &g->m;
 	float px = x * m->a + y * m->c + m->e;
@@ -87,6 +102,7 @@ void fx_glow(Gfx* g, float x, float y, float r, u32 color, float power)
 	float cg = (float) (color >> 8 & 255) * power;
 	float cb = (float) (color & 255) * power;
 	float k;
+	__m128 light;
 	int i;
 	int j;
 
@@ -94,6 +110,7 @@ void fx_glow(Gfx* g, float x, float y, float r, u32 color, float power)
 		return;
 	}
 	k = 1 / (pr * pr);
+	light = _mm_set_ps(0, cr, cg, cb);
 	for (j = b.y0; j < b.y1; j++) {
 		u32* o = g->im->px + j * g->im->w;
 		float dy = (float) j + 0.5f - py;
@@ -103,11 +120,21 @@ void fx_glow(Gfx* g, float x, float y, float r, u32 color, float power)
 			float f = 1 - (dx * dx + dy * dy) * k;
 
 			if (f > 0) {
-				f *= f;
-				o[i] = brighter(o[i], (u32) (int) (cr * f), (u32) (int) (cg * f), (u32) (int) (cb * f));
+				__m128i add = _mm_cvttps_epi32(_mm_mul_ps(light, _mm_set1_ps(f * f)));
+
+				add = _mm_packs_epi32(add, add);
+				add = _mm_packus_epi16(add, add);
+				add = keep ? _mm_max_epu8(add, _mm_cvtsi32_si128((int) o[i]))
+						   : _mm_adds_epu8(add, _mm_cvtsi32_si128((int) o[i]));
+				o[i] = (u32) _mm_cvtsi128_si32(add);
 			}
 		}
 	}
+}
+
+void fx_glow(Gfx* g, float x, float y, float r, u32 color, float power)
+{
+	light_up(g, x, y, r, color, power, 0);
 }
 
 /* ---- Sparks ---- */
@@ -136,12 +163,39 @@ static int over_charter(int kind)
 	return kind == SPARK_GOLD || kind == SPARK_STREAM || kind == SPARK_EMBER;
 }
 
+static int by_lamp(float x, float y)
+{
+	/* The sun has set for the show. */
+	return sc.moon && fabs(x - sc.lamp_x) < LAMP_ROOM && fabs(y - sc.lamp_y) < LAMP_ROOM;
+}
+
+/* Rises to `high` in `rise` seconds and bursts there. */
+static void rocket(float x, float high, float rise, int style)
+{
+	float side = x < sc.lamp_x ? -1.0f : 1.0f;
+	Spark* s;
+
+	/* No burst covers the moon. */
+	if (by_lamp(x, high)) {
+		x = sc.lamp_x + side * LAMP_ROOM;
+		if (x < 680 || x > 1160) {
+			x = sc.lamp_x - side * LAMP_ROOM;
+		}
+	}
+	s = spark(SPARK_ROCKET, x, 470, roll(-12, 12), (high - 470 - 30 * rise * rise) / rise, rise, 2.2f, HEX(0xffe0a0));
+
+	sound_play(SOUND_ROCKET, 0.22f, sound_pan(x));
+	s->tx = (float) style;
+	fx.rockets++;
+}
+
 static void burst(float x, float y, int style)
 {
 	u32 a = fx.color[fx.rockets % 3];
 	u32 b = fx.color[(fx.rockets + 1) % 3];
 	int i;
 
+	sound_play(SOUND_BURST, style == 0 ? 0.6f : roll(0.25f, 0.42f), sound_pan(x));
 	fx.flash = 1;
 	fx.flash_at.x = x;
 	fx.flash_at.y = y;
@@ -159,9 +213,9 @@ static void burst(float x, float y, int style)
 		}
 		break;
 	case 1: /* a ball in two colors */
-		for (i = 0; i < 110; i++) {
+		for (i = 0; i < 160; i++) {
 			float t = roll(0, 2 * PI);
-			float v = 108 * (float) sqrt(roll(0.02f, 1));
+			float v = 150 * (float) sqrt(roll(0.02f, 1));
 
 			spark(
 				SPARK_BALL,
@@ -169,8 +223,8 @@ static void burst(float x, float y, int style)
 				y,
 				v * (float) cos(t),
 				v * (float) sin(t),
-				roll(1.2f, 2),
-				roll(1.6f, 2.7f),
+				roll(1.3f, 2.2f),
+				roll(1.6f, 2.8f),
 				i & 1 ? a : b
 			);
 		}
@@ -178,7 +232,7 @@ static void burst(float x, float y, int style)
 	case 2: /* a ring around a small ball */
 		for (i = 0; i < 100; i++) {
 			float t = (float) i * 2 * PI / 64;
-			float v = i < 64 ? 104.0f : roll(10, 48);
+			float v = i < 64 ? 138.0f : roll(10, 62);
 			float tilt = i < 64 ? 0.55f : 1.0f;
 
 			spark(
@@ -194,9 +248,9 @@ static void burst(float x, float y, int style)
 		}
 		break;
 	default: /* a golden willow */
-		for (i = 0; i < 90; i++) {
+		for (i = 0; i < 130; i++) {
 			float t = roll(0, 2 * PI);
-			float v = 84 * (float) sqrt(roll(0.1f, 1));
+			float v = 112 * (float) sqrt(roll(0.1f, 1));
 
 			spark(
 				SPARK_BALL,
@@ -218,6 +272,8 @@ void fx_fireworks(const Arms* arms, float seconds)
 	static u8 mask[90 * 90];
 	Image blank = {0, 0, 0};
 	Gfx g;
+	static const u32 fires[TINCTURES] =
+		{HEX(0xffb52a), HEX(0xf2f4ff), HEX(0xff3b2a), HEX(0x3f86ff), HEX(0x3fe070), HEX(0xb9c6ff), HEX(0xc35cff)};
 	int i;
 	int inside = 0;
 
@@ -227,10 +283,9 @@ void fx_fireworks(const Arms* arms, float seconds)
 	fx.rockets = 0;
 	for (i = 0; i < 3; i++) {
 		int t = i == 2 ? arms->charge_tincture : arms->tincture[i];
-		u32 c = t == SABLE ? HEX(0xcfd6ff) : t == OR ? HEX(0xffc640) : tincture_color(t);
 
-		/* Fire shows a color brighter than cloth does. */
-		fx.color[i] = color_mix(c, HEX(0xffffff), 0.16f);
+		/* Fire shows the colors brighter than cloth does, and black as silver. */
+		fx.color[i] = fires[t];
 	}
 	/* Sample the charge, then thin the points to the number of sparks. */
 	image_new(&blank, 90, 90);
@@ -310,6 +365,14 @@ void fx_ember(float x, float y)
 	);
 }
 
+/* How far a spark of a shape has flown at an age, 0 to 1. */
+static float flown(float age)
+{
+	float t = 1 - clampf(age / 0.75f, 0, 1);
+
+	return 1 - t * t * t;
+}
+
 static void move_sparks(float step)
 {
 	int i;
@@ -334,10 +397,9 @@ static void move_sparks(float step)
 			s->y += s->vy * step;
 			break;
 		case SPARK_SHAPE: {
-			float t = 1 - clampf(s->age / 0.75f, 0, 1);
+			float t = flown(s->age);
 			float fall = s->age > 1.5f ? (s->age - 1.5f) * (s->age - 1.5f) * 11 : 0;
 
-			t = 1 - t * t * t;
 			s->x = s->vx + (s->tx - s->vx) * t;
 			s->y = s->vy + (s->ty - s->vy) * t + fall;
 			break;
@@ -388,6 +450,40 @@ static void move_sparks(float step)
 	}
 }
 
+/* A spark of the fireworks with its trail. */
+static void fire(Gfx* g, const Spark* s, float power)
+{
+	float young = 1 - clampf(s->age / 0.5f, 0, 1);
+	float back = s->kind == SPARK_BALL ? 0.024f * s->span : 0.035f;
+	int i;
+
+	for (i = s->span > 0.6f ? 5 : 0; i > 0; i--) {
+		float x = s->x - s->vx * back * (float) i;
+		float y = s->y - s->vy * back * (float) i;
+
+		if (s->kind == SPARK_SHAPE) {
+			float t = flown(s->age) - flown(s->age - back * (float) i);
+
+			if (s->age > 0.8f) {
+				break;
+			}
+			x = s->x - (s->tx - s->vx) * t;
+			y = s->y - (s->ty - s->vy) * t;
+		}
+		light_up(g, x, y, s->size * (1.1f - 0.12f * (float) i), s->color, power * (0.95f - 0.15f * (float) i), 1);
+	}
+	fx_glow(g, s->x, s->y, s->size * 4, s->color, (0.10f + 0.12f * young) * power);
+	light_up(
+		g,
+		s->x,
+		s->y,
+		s->size * 1.35f,
+		color_mix(s->color, HEX(0xffffff), 0.28f + 0.6f * young),
+		1.25f * power,
+		1
+	);
+}
+
 static void draw_sparks(Gfx* g, int first, int last)
 {
 	int i;
@@ -405,6 +501,8 @@ static void draw_sparks(Gfx* g, int first, int last)
 		if (s->kind == SPARK_BALL || s->kind == SPARK_SHAPE) {
 			/* They crackle as they die. */
 			power *= 0.72f + 0.28f * (float) sin(s->age * 31 + (float) i);
+			fire(g, s, power);
+			continue;
 		}
 		fx_glow(g, s->x, s->y, s->size * 3.4f, s->color, 0.34f * power);
 		fx_glow(g, s->x, s->y, s->size * 1.25f, color_mix(s->color, HEX(0xffffff), 0.5f), power);
@@ -430,6 +528,32 @@ int fx_over_alive(void)
 }
 
 /* ---- The river ---- */
+
+/* Tables for the drawing, which runs in several threads at once. */
+static u8 curtain[256];
+static u16 cell[4096]; /* column of the pool for each pixel */
+
+void fx_ready(int width)
+{
+	static float zoom;
+	int i;
+
+	if (zoom == sc.zoom) {
+		return;
+	}
+	zoom = sc.zoom;
+	for (i = 0; i < width && i < 4096; i++) {
+		int c = (int) ((float) i / zoom / 3) + 1;
+
+		cell[i] = (u16) (c > POOL_W - 2 ? POOL_W - 2 : c);
+	}
+	for (i = 0; i < 256; i++) {
+		float t = (float) i / 255;
+
+		/* Sharp below, fading far above. */
+		curtain[i] = (u8) (255 * (t < 0.06f ? t / 0.06f : (float) exp(-(t - 0.06f) * 3.1f)) * (1 - t));
+	}
+}
 
 float water_wave(float d, float seconds)
 {
@@ -463,6 +587,7 @@ void fx_splash(float x, float y)
 	int i;
 
 	fx_touch(x, y, 3.4f);
+	sound_play(SOUND_SPLASH, 0.3f, sound_pan(x));
 	for (i = 0; i < 12; i++) {
 		spark(
 			SPARK_DROP,
@@ -508,7 +633,7 @@ static void move_water(void)
 				most = -v;
 			}
 		}
-		next[y] = most > 0;
+		next[y] = (u8) (most > 0);
 	}
 	memcpy(fx.stirred, next, sizeof(next));
 	fx.front = !fx.front;
@@ -598,8 +723,6 @@ static void glints(Gfx* g, float seconds)
 
 void fx_water(Gfx* g)
 {
-	static u16 cell[4096];
-	static int cells;
 	const Image* im = g->im;
 	int top = (int) (WATER_Y * sc.zoom);
 	int w = im->w;
@@ -609,22 +732,16 @@ void fx_water(Gfx* g)
 	int y;
 	int x;
 
+	/* By day the depth takes some blue from above. */
+	deep = color_mix(deep, sc.now.sky[1], 0.34f * (1 - sc.now.night) * (1 - 0.6f * sc.rain));
 	deep = color_mix(deep, HEX(0x0c1624), sc.dim * 0.7f);
 	shine = color_mix(shine, HEX(0x1c2638), sc.dim * 0.8f);
-	if (cells != w) {
-		cells = w;
-		for (x = 0; x < w && x < 4096; x++) {
-			int c = (int) ((float) x / sc.zoom / 3) + 1;
-
-			cell[x] = (u16) (c > POOL_W - 2 ? POOL_W - 2 : c);
-		}
-	}
 	for (y = top > g->clip.y0 ? top : g->clip.y0; y < g->clip.y1; y++) {
 		float d = (float) (y - top) / sc.zoom;
 		float depth = d / (SCENE_H - WATER_Y);
 		int from =
 			top - 1 - (int) ((d * 1.14f + (float) sin(d * 0.4f - sc.seconds * 1.4f) * (0.4f + 1.4f * depth)) * sc.zoom);
-		int shift = (int) floor(water_wave(d, sc.seconds) * sc.zoom + 0.5f);
+		int shift = below(water_wave(d, sc.seconds) * sc.zoom + 0.5f);
 		/* Four rows give one, further apart toward the viewer: the reflection gets soft. */
 		int reach = (int) ((0.8f + 4.2f * depth) * sc.zoom);
 		int apart = (reach * 2 + 1) / 3;
@@ -703,7 +820,7 @@ static void rays(Gfx* g)
 	int i;
 	float r = 250;
 	u32 c = color_mix(HEX(0xfff0c0), HEX(0xffb070), clampf(sc.now.night * 2, 0, 1));
-	float power = (0.1f + 0.12f * clampf(sc.now.night * 3, 0, 1)) * (1 - sc.rain) * (1 - sc.dim);
+	float power = (0.1f + 0.12f * clampf(sc.now.night * 3, 0, 1)) * (1 - sc.rain) * (1 - fx.curtain);
 
 	if (sc.moon || sc.now.night > 0.75f || power < 0.01f || !seen(g, sc.lamp_x - r, sc.lamp_y - r, 2 * r, 2 * r)) {
 		return;
@@ -722,23 +839,11 @@ static void rays(Gfx* g)
 static void aurora(Gfx* g)
 {
 	/* Curtains of northern light stand over winter nights. */
-	static u8 shape[256];
-	static unsigned char ready;
 	float power = sc.season == WINTER ? clampf((sc.now.night - 0.75f) * 4, 0, 1) * (1 - sc.rain) : 0;
 	int band;
-	int i;
 
 	if (power < 0.02f || g->clip.y0 > (int) (330 * sc.zoom)) {
 		return;
-	}
-	if (!ready) {
-		for (i = 0; i < 256; i++) {
-			float t = (float) i / 255;
-
-			/* Sharp below, fading far above. */
-			shape[i] = (u8) (255 * (t < 0.06f ? t / 0.06f : (float) exp(-(t - 0.06f) * 3.1f)) * (1 - t));
-		}
-		ready = 1;
 	}
 	for (band = 0; band < 2; band++) {
 		float z = sc.zoom;
@@ -766,7 +871,7 @@ static void aurora(Gfx* g)
 			y0 = y0 < g->clip.y0 ? g->clip.y0 : y0;
 			for (y = y0; y < y1 && y < g->clip.y1; y++) {
 				float up = (low - (float) y / z) / tall;
-				float a = (float) shape[(int) (up * 255)] * light;
+				float a = (float) curtain[(int) (up * 255)] * light;
 				u32* o = g->im->px + y * g->im->w + x;
 
 				*o = brighter(
@@ -853,33 +958,55 @@ static void twinkle(Gfx* g)
 	}
 }
 
+typedef struct {
+	short x, y; /* its middle */
+	float size;
+	float speed;
+} Drift;
+
 static void clouds(Gfx* g)
 {
+	static const Drift fair[ART_STORM - ART_CLOUD] = {
+		{690, 268, 0.72f, 1.9f},
+		{1010, 316, 0.80f, 1.3f},
+		{1130, 214, 0.62f, 2.8f},
+		{840, 338, 0.52f, 0.9f},
+		{590, 226, 0.66f, 3.3f}
+	};
+	static const Drift storm[4] =
+		{{760, 262, 1.0f, -1}, {1070, 268, 1.05f, 1}, {920, 232, 0.86f, 1}, {640, 284, 0.9f, -1}};
+	Matrix keep = g->m;
 	int i;
 
-	for (i = 0; i < CLOUDS; i++) {
-		const Cloud* c = sc.cloud + i;
-		float x = c->x;
+	for (i = 0; i < ART_STORM - ART_CLOUD; i++) {
+		const Image* im = sc.picture + ART_CLOUD + i;
+		float half = (float) im->w / sc.zoom / 2;
+		float w = half * fair[i].size;
+		/* They cross the sky and come back from the left. */
+		float x = 560 - w +
+				  (float) fmod((float) fair[i].x - 560 + w + sc.seconds * fair[i].speed, SCENE_W - 560 + 2 * w + 20);
 
-		if (c->speed > 0) {
-			/* They cross the sky and come back from the left. */
-			x = 560 - c->w + (float) fmod(c->x - 560 + c->w + sc.seconds * c->speed, SCENE_W - 560 + c->w + 20);
-		}
-		image_blend(g->im, &c->im, (int) (x * sc.zoom), (int) (c->y * sc.zoom), &g->clip, 1);
+		g->alpha = 1 - 0.68f * smooth(fx.curtain);
+		gfx_translate(g, x, fair[i].y);
+		gfx_scale(g, fair[i].size, fair[i].size);
+		gfx_picture(g, im, -half, (float) -im->h / sc.zoom / 2);
+		g->m = keep;
 	}
-	for (i = 0; i < STORMS && sc.rain > 0.01f; i++) {
-		const Cloud* c = sc.storm + i;
-		float x =
-			c->x + 40 * (1 - smooth(sc.rain)) * (i & 1 ? 1.0f : -1.0f) + 6 * (float) sin(sc.seconds * 0.2f + (float) i);
+	g->alpha = 1;
+	for (i = 0; i < 4 && sc.rain > 0.01f; i++) {
+		const Image* im = sc.picture + ART_STORM + (i & 1);
+		float away = (1 - smooth(sc.rain)) * 90 * storm[i].speed;
 
-		image_blend(
-			g->im,
-			&c->im,
-			(int) (x * sc.zoom),
-			(int) ((c->y - 16 * (1 - sc.rain)) * sc.zoom),
-			&g->clip,
-			sc.rain * 0.94f
+		g->alpha = clampf(sc.rain * 1.3f, 0, 1);
+		gfx_translate(
+			g,
+			(float) storm[i].x + away + 7 * (float) sin(sc.seconds * 0.2f + (float) i),
+			(float) storm[i].y - 18 * (1 - sc.rain)
 		);
+		gfx_scale(g, i > 1 ? -storm[i].size : storm[i].size, storm[i].size);
+		gfx_picture(g, im, (float) -im->w / sc.zoom / 2, (float) -im->h / sc.zoom / 2);
+		g->m = keep;
+		g->alpha = 1;
 	}
 }
 
@@ -887,7 +1014,7 @@ static void lightning(Gfx* g)
 {
 	u32 state = (u32) (int) (fx.bolt_x * 31);
 	float x = fx.bolt_x;
-	float y = 236;
+	float y = 262;
 	int i;
 
 	if (fx.bolt <= 0) {
@@ -903,42 +1030,47 @@ static void lightning(Gfx* g)
 	fx_glow(g, fx.bolt_x, 270, 170, HEX(0xb8c0ff), 0.6f * fx.bolt);
 }
 
-/* Night falls over the picture during the fireworks and in the rain. */
-static void darken(Gfx* g, float dark)
+/* The gilded sun or the moon. */
+static void lamp_of_heaven(Gfx* g)
 {
-	int k = (int) (dark * 256);
-	int x;
-	int y;
-	u32 keep;
+	int which = sc.moon ? ART_MOON : ART_SUN;
+	const ArtFrame* f = art_frame(which);
+	Matrix keep = g->m;
+	float s = sc.moon ? 1 : 0.94f + 0.02f * (float) sin(sc.seconds * 0.9f);
 
-	if (k < 3) {
-		return;
+	gfx_translate(g, sc.lamp_x, sc.lamp_y);
+	gfx_scale(g, s, s);
+	/* Rain veils it. The sun sets for the fireworks. */
+	g->alpha = (1 - 0.5f * sc.rain) * (sc.moon ? 1 : 1 - smooth(fx.curtain));
+	if (g->alpha > 0.004f) {
+		gfx_picture(g, sc.picture + which, f->x, f->y);
 	}
-	keep = (u32) (256 - k);
-	for (y = g->clip.y0; y < g->clip.y1; y++) {
-		u32* o = g->im->px + y * g->im->w;
-
-		for (x = g->clip.x0; x < g->clip.x1; x++) {
-			u32 c = o[x];
-
-			o[x] = 0xff000000u | (((c & 0x00ff00ffu) * keep + 0x000a001eu * (u32) k) >> 8 & 0x00ff00ffu) |
-				   (((c >> 8 & 0xffu) * keep + 0x10u * (u32) k) >> 8 & 0xffu) << 8;
-		}
-	}
+	g->alpha = 1;
+	g->m = keep;
 }
 
 void fx_sky(Gfx* g)
 {
-	rays(g);
 	aurora(g);
 	twinkle(g);
+	rays(g);
+	rainbow(g);
+	lamp_of_heaven(g);
 	shooting_star(g);
+	heavens_sky(g);
 	if (sc.title) {
-		image_blend(g->im, sc.title, (int) (sc.title_at.x * sc.zoom), (int) (sc.title_at.y * sc.zoom), &g->clip, 1);
+		float ink = scene_ink();
+		int x = (int) (sc.title_at.x * sc.zoom);
+		int y = (int) (sc.title_at.y * sc.zoom);
+
+		if (ink < 1) {
+			image_blend(g->im, sc.title, x, y, &g->clip, 1);
+		}
+		if (ink > 0) {
+			image_blend(g->im, sc.title + 1, x, y, &g->clip, ink);
+		}
 	}
 	clouds(g);
-	rainbow(g);
-	darken(g, sc.dim > 0 || sc.rain > 0 ? clampf(sc.dim * 0.8f + sc.rain * 0.16f * (1 - sc.now.night), 0, 0.85f) : 0);
 	lightning(g);
 	if (fx.flash > 0.02f) {
 		fx_glow(g, fx.flash_at.x, fx.flash_at.y, 190, fx.flash_color, 0.34f * fx.flash);
@@ -1007,19 +1139,25 @@ static void rain(Gfx* g, float seconds)
 	if (sc.rain < 0.03f) {
 		return;
 	}
-	for (i = 0; i < 230; i++) {
-		float speed = rnd_float(&state, 420, 640);
+	for (i = 0; i < DROPS; i++) {
+		/* Far drops are many, short, slow and faint. Few fall close by. */
+		int near_ = i % 13 == 0;
+		int middle = !near_ && i % 4 == 0;
+		float len = near_ ? rnd_float(&state, 19, 27) : middle ? rnd_float(&state, 10, 16) : rnd_float(&state, 4, 8);
+		float speed = near_ ? 760.0f : middle ? 560.0f : 400.0f;
+		float lean = 0.2f + rnd_float(&state, -0.05f, 0.05f);
 		float x0 = rnd_float(&state, 600, SCENE_W + 160);
-		float y = (float) fmod(rnd_float(&state, 0, 500) + seconds * speed, 520) + 220;
-		float x = x0 - (y - 220) * 0.2f;
-		float len = speed * 0.032f;
+		float y = (float) fmod(rnd_float(&state, 0, 640) + seconds * speed, near_ ? 640 : 520) + 200;
+		float x = x0 - (y - 200) * lean;
+		float power = (near_ ? 0.42f : middle ? 0.40f : 0.26f) * rnd_float(&state, 0.7f, 1.2f);
+		float thick = near_ ? 1.3f : middle ? 0.9f : 0.6f;
 
-		if ((float) i > 230 * sc.rain || !seen(g, x - 6, y - 24, 12, 28)) {
+		if ((float) i > DROPS * sc.rain || !seen(g, x - 8, y - 30, 16, 34)) {
 			continue;
 		}
-		gfx_move(g, x + len * 0.2f, y - len);
+		gfx_move(g, x + len * lean, y - len);
 		gfx_line(g, x, y);
-		gfx_pen(g, 0.2f, 0.7f, 1, color_alpha(color_mix(HEX(0xe6eef4), sc.now.light, 0.35f), 0.5f));
+		gfx_pen(g, 0.2f, thick * 0.7f, thick, color_alpha(color_mix(HEX(0xe6eef4), sc.now.light, 0.35f), power));
 	}
 }
 
@@ -1072,36 +1210,57 @@ void fx_step(float step)
 	int i;
 
 	move_sparks(step);
-	if (step > 0) {
+	/* Waves keep their speed at any number of pictures. */
+	for (fx.wave_due = clampf(fx.wave_due + step, 0, 0.08f); fx.wave_due >= WAVE_STEP; fx.wave_due -= WAVE_STEP) {
 		move_water();
 	}
 	fx.flash = toward(fx.flash, 0, step * 2.2f);
 	fx.bolt = toward(fx.bolt, 0, step * 3.4f);
+	for (i = 0; i < 3; i++) {
+		static const float white[3] = {0.80f, 0.86f, 1.15f};
+		float c = (float) (fx.flash_color >> (16 - 8 * i) & 255) / 255;
+
+		/* Lightning flickers, fire does not. */
+		sc.flash[i] = c * c * fx.flash * fx.flash * 0.75f +
+					  white[i] * fx.bolt * fx.bolt * (0.65f + 0.35f * (float) sin(fx.bolt * 40));
+	}
 	/* Fireworks. */
-	sc.dim = toward(sc.dim, fx.show > 0 ? 0.78f * (1 - sc.now.night * 0.85f) : 0, step * 1.5f);
-	if (fx.show > 0) {
+	fx.curtain = toward(fx.curtain, fx.show > SHOW_END ? 1.0f : 0.0f, step * 1.7f);
+	fx.big_age += step;
+	sc.dim = toward(sc.dim, fx.show > SHOW_END ? 0.78f * (1 - sc.now.night * 0.85f) : 0, step * 1.5f);
+	if (fx.show > SHOW_END) {
+		int last = fx.show > FINALE && fx.show - step <= FINALE;
+
 		fx.show -= step;
 		fx.show_age += step;
 		fx.rocket_in -= step;
-		if (fx.rocket_in < 0 && fx.show > 1) {
-			int big = fx.rockets % 7 == 2;
-			float x = big ? 900 + roll(-20, 40) : roll(690, 1150);
-			float rise = big ? 1.05f : roll(0.75f, 1);
-			float high = big ? 262 : roll(196, 330);
-			Spark* s = spark(
-				SPARK_ROCKET,
-				x,
-				470,
-				roll(-12, 12),
-				(high - 470 - 30 * rise * rise) / rise,
-				rise,
-				2.2f,
-				HEX(0xffe0a0)
-			);
+		if (last) {
+			/* All together at the end: the charge in the free sky at the left, the rest beside it. */
+			for (i = 0; i < 5; i++) {
+				static const short at[5][3] =
+					{{800, 240, 0}, {1085, 250, 1}, {985, 200, 2}, {930, 236, 3}, {1140, 214, 3}};
 
-			s->tx = big ? 0.0f : 1.0f + (float) (fx.rockets % 3);
-			fx.rockets++;
-			fx.rocket_in = big ? 0.8f : roll(0.16f, 0.42f);
+				if (!i || !by_lamp(at[i][0], at[i][1])) {
+					rocket(at[i][0], at[i][1], i ? 1.15f : 1.0f, at[i][2]);
+				}
+			}
+		}
+		else if (fx.rocket_in < 0 && fx.show > FINALE + 0.4f) {
+			int big = fx.rockets % 7 == 2;
+			float x = big ? (fx.rockets & 8 ? 1080.0f : 800.0f) + roll(-8, 8) : roll(690, 1150);
+			float high = big ? 236 : roll(196, 330);
+
+			/* The charge has the sky around it for itself. */
+			if (big) {
+				fx.big_x = x;
+				fx.big_age = 0;
+			}
+			else if (fx.big_age < 3.6f && fabs(x - fx.big_x) < 150) {
+				x = fx.big_x < 940 ? roll(960, 1150) : roll(690, 910);
+			}
+
+			rocket(x, high, big ? 1.05f : roll(0.75f, 1), big ? 0 : 1 + fx.rockets % 3);
+			fx.rocket_in = big ? 1.4f : roll(0.16f, 0.42f);
 		}
 	}
 	/* A shower comes, and a rainbow follows it by day. */
@@ -1115,10 +1274,18 @@ void fx_step(float step)
 			fx.bolt = 1;
 			fx.bolt_x = roll(690, 1160);
 			fx.bolt_in = roll(2.4f, 6);
+			/* Sound is slower than light. */
+			fx.thunder = roll(0.25f, 1.1f);
 		}
 	}
 	else if (fx.rainbow > 0) {
 		fx.rainbow -= step;
+	}
+	if (fx.thunder > 0) {
+		fx.thunder -= step;
+		if (fx.thunder <= 0) {
+			sound_play(SOUND_THUNDER, 0.75f, sound_pan(fx.bolt_x));
+		}
 	}
 	sc.rain = toward(sc.rain, fx.shower > 0 ? 1.0f : 0.0f, step * 0.55f);
 	for (i = 0; i < (int) (sc.rain * 7); i++) {

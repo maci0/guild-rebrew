@@ -36,8 +36,10 @@ void seal_free(void)
 /* The wax ran out unevenly before it set. */
 static float edge(float a)
 {
-	return SEAL_R * (0.955f + 0.016f * (float) sin(3 * a + 1) + 0.014f * (float) sin(5 * a + 2.3f) +
-					 0.01f * (float) sin(8 * a + 0.7f) + 0.005f * (float) sin(13 * a));
+	float run = (float) sin(2 * a + 0.4f) * (float) sin(7 * a + 1.1f);
+
+	return SEAL_R * (0.947f + 0.016f * (float) sin(3 * a + 1) + 0.013f * (float) sin(5 * a + 2.3f) +
+					 0.012f * (float) sin(8 * a + 0.7f) + 0.006f * (float) sin(17 * a) + 0.022f * run * run);
 }
 
 int seal_hit(float dx, float dy)
@@ -144,8 +146,8 @@ int seal_shape(float zoom, const Arms* arms, const char* legend)
 				h = h * (1 - t) + floor_ * t;
 			}
 			h += ((float) high[k] * 0.45f + (float) soft[k] * 0.55f) * (2.5f / 255);
-			h -= (float) line[k] * (0.6f / 255);
-			h += 0.16f * noise2(dx / 2.2f + 70, dy / 2.2f + 70, 12);
+			h -= (float) line[k] * (0.45f / 255);
+			h += 0.13f * noise2(dx / 2.2f + 70, dy / 2.2f + 70, 12) + 0.3f * noise2(dx / 7 + 90, dy / 7 + 90, 15);
 			se.to[k] = h;
 		}
 	}
@@ -255,12 +257,12 @@ static void light_wax(Point light, float glow)
 			spec *= spec;
 			/* Creases lie in shadow. */
 			cavity = (m[x - 2] + m[x + 2] + m[x - 2 * n] + m[x + 2 * n]) * 0.25f - h;
-			cavity = 1 - clampf(cavity * 0.9f * z, -0.18f, 0.5f);
-			light_ = (0.2f + 0.86f * light_) * cavity;
-			/* Thin wax lets light through and is brighter. */
-			red = 26 + 142 * light_ + 24 * light_ * light_ + far_ * 24 + spec * 158 + glow * 30;
-			green = 4 + 13 * light_ + 17 * light_ * light_ + far_ * 13 + spec * 142 + glow * 15;
-			blue = 8 + 17 * light_ + 12 * light_ * light_ + far_ * 14 + spec * 138 + glow * 6;
+			cavity = 1 - clampf(cavity * 0.7f * z, -0.14f, 0.36f);
+			light_ = (0.26f + 0.8f * light_) * cavity;
+			/* Old wax is dull: most of its sheen is broad and takes the color of the wax. */
+			red = 22 + 116 * light_ + 22 * light_ * light_ + far_ * 34 + spec * 70 + glow * 30;
+			green = 5 + 16 * light_ + 14 * light_ * light_ + far_ * 17 + spec * 50 + glow * 15;
+			blue = 8 + 17 * light_ + 11 * light_ * light_ + far_ * 16 + spec * 43 + glow * 6;
 			cover = clampf(h * 0.62f * (0.6f + 0.4f * z), 0, 1);
 			o[x] = byte_(255 * cover) << 24 | byte_(byte_(red) * cover) << 16 | byte_(byte_(green) * cover) << 8 |
 				   byte_(byte_(blue) * cover);
@@ -278,9 +280,9 @@ void seal_draw(Gfx* g, float cx, float cy, Point light, float melt, float press,
 	if (!se.fresh) {
 		return;
 	}
-	light.x = (float) floor(light.x / 4) * 4;
-	light.y = (float) floor(light.y / 4) * 4;
-	glow = (float) floor(glow * 32) / 32;
+	light.x = (float) below(light.x / 4) * 4;
+	light.y = (float) below(light.y / 4) * 4;
+	glow = (float) below(glow * 32) / 32;
 	if (melt != se.melt || se.pouring || light.x != se.light.x || light.y != se.light.y || glow != se.glow) {
 		if (melt != se.melt && !se.pouring) {
 			float t = smooth(clampf(melt, 0, 1));
@@ -303,8 +305,8 @@ void seal_draw(Gfx* g, float cx, float cy, Point light, float melt, float press,
 		gfx_ellipse(g, x, y, r, r);
 		gfx_fill_radial(g, x, y, r, color_alpha(HEX(0x2b1206), 0.95f), color_alpha(HEX(0x2b1206), 0));
 	}
-	left = (int) floor((cx - ROOM) * se.zoom + 0.5f);
-	top = (int) floor((cy - ROOM + press * 2) * se.zoom + 0.5f);
+	left = below((cx - ROOM) * se.zoom + 0.5f);
+	top = below((cy - ROOM + press * 2) * se.zoom + 0.5f);
 	image_blend(g->im, &se.lit, left, top, &g->clip, 1);
 }
 

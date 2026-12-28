@@ -1,0 +1,359 @@
+/* Runs the portable parts of the launcher for tests/test_portable.py.
+ *
+ *   probe layout             one line for each text on each page, in both languages
+ *   probe blend              the fast mixing of rows against its formula
+ *   probe jpeg FILE half     the size of the picture and its samples, or "damaged"
+ *   probe sound              level of each sound, of silence and of all together
+ *
+ * The linker sends the calls of the text functions through __wrap_ versions, which note where text stands. */
+#include "../src/art.h"
+#include "../src/jpeg.h"
+#include "../src/sound.h"
+#include "../src/text.h"
+#include "../src/ui.h"
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+static int noting;
+
+static void note(const Gfx* g, int kind, float x, float y, float w, float h, const char* s)
+{
+	float z = g->zoom;
+
+	if (noting) {
+		printf(
+			"%c\t%.1f\t%.1f\t%.1f\t%.1f\t%.1f\t%.1f\t%.1f\t%.1f\t%s\n",
+			kind,
+			(double) ((x * g->m.a + g->m.e) / z),
+			(double) ((y * g->m.d + g->m.f) / z),
+			(double) (((x + w) * g->m.a + g->m.e) / z),
+			(double) (((y + h) * g->m.d + g->m.f) / z),
+			(double) ((float) g->clip.x0 / z),
+			(double) ((float) g->clip.y0 / z),
+			(double) ((float) g->clip.x1 / z),
+			(double) ((float) g->clip.y1 / z),
+			s
+		);
+	}
+}
+
+void __real_text_draw(Gfx* g, int face, float size, float x, float y, int align, u32 color, const char* s);
+void __real_text_draw_fit(Gfx* g, int face, float size, float x, float y, float width, u32 color, const char* s);
+int __real_text_block(
+	Gfx* g,
+	int face,
+	float size,
+	float x,
+	float y,
+	float width,
+	float leading,
+	u32 color,
+	const char* s,
+	int draw
+);
+
+void __wrap_text_draw(Gfx* g, int face, float size, float x, float y, int align, u32 color, const char* s)
+{
+	float w = text_width(g, face, size, s);
+
+	__real_text_draw(g, face, size, x, y, align, color, s);
+	note(g, 't', x - w * (float) align / 2, y - size * 0.62f, w, size * 0.68f, s);
+}
+
+void __wrap_text_draw_fit(Gfx* g, int face, float size, float x, float y, float width, u32 color, const char* s)
+{
+	float w = text_width(g, face, size, s);
+
+	__real_text_draw_fit(g, face, size, x, y, width, color, s);
+	note(g, w > width ? 'c' : 't', x, y - size * 0.62f, w > width ? width : w, size * 0.68f, s);
+}
+
+int __wrap_text_block(
+	Gfx* g,
+	int face,
+	float size,
+	float x,
+	float y,
+	float width,
+	float leading,
+	u32 color,
+	const char* s,
+	int draw
+)
+{
+	int lines = __real_text_block(g, face, size, x, y, width, leading, color, s, draw);
+
+	if (draw) {
+		note(g, 'b', x, y - size * 0.62f, width, (float) (lines - 1) * leading + size * 0.68f, s);
+	}
+	return lines;
+}
+
+static u8* load(const char* path, u32* size)
+{
+	FILE* f = fopen(path, "rb");
+	u8* data;
+
+	if (!f) {
+		fprintf(stderr, "probe: cannot open %s\n", path);
+		exit(2);
+	}
+	fseek(f, 0, SEEK_END);
+	*size = (u32) ftell(f);
+	rewind(f);
+	data = (u8*) malloc(*size + 1u);
+	if (!data || fread(data, 1, *size, f) != *size) {
+		exit(2);
+	}
+	fclose(f);
+	return data;
+}
+
+static void set_games(int n)
+{
+	int i;
+
+	ui.games = n;
+	for (i = 0; i < n; i++) {
+		Game* g = ui.game + i;
+
+		memset(g, 0, sizeof(*g));
+		strcpy(
+			g->folder,
+			i % 3 == 2 ? "D:\\SteamLibrary\\steamapps\\common\\Europa 1400 - Die Gilde - Gold Edition (Sicherung)"
+					   : "C:\\GOG Games\\The Guild Gold Edition"
+		);
+		strcpy(g->exe[0], "tl.exe");
+		strcpy(g->exe[1], "classic.exe");
+		g->module[0] = i % 3 == 2 ? -1 : FIX_GOLDTL;
+		g->module[1] = i % 3 == 2 ? -1 : FIX_GOLD;
+		g->wrapped = i % 3 == 2;
+		g->language = i % 2;
+		g->shop = i % 3;
+		g->by_hand = i % 3 == 2;
+		g->broken_paths = i % 3 == 1;
+	}
+	/* The third was added by hand and has one link more. */
+	ui.chosen[0] = n > 2 ? 2 : n > 0 ? 0 : -1;
+	ui.chosen[1] = n > 1 ? 1 : -1;
+}
+
+static void settle(Image* frame)
+{
+	int i;
+
+	for (i = 0; i < 80; i++) {
+		ui_tick(0.05f);
+	}
+	ui_paint(frame);
+}
+
+static void layout(void)
+{
+	static const int counts[4] = {0, 1, 3, GAMES_MAX};
+	Image frame = {0, 0, 0};
+	u32 size;
+	u8* data = load("res/fonts.bin", &size);
+	int german;
+
+	ui_init();
+	if (!text_load(data, size) || !image_new(&frame, 1200, 720)) {
+		exit(2);
+	}
+	data = load("res/town.bin", &size);
+	if (!art_open(data, size)) {
+		exit(2);
+	}
+	for (german = 0; german < 2; german++) {
+		int page;
+
+		ui.german = german;
+		for (page = 0; page < PAGES; page++) {
+			int k;
+
+			for (k = 0; k < 4; k++) {
+				int scroll;
+
+				if (page == PAGE_SETTINGS && k > 1) {
+					continue;
+				}
+				set_games(counts[k]);
+				ui.edition = k & 1;
+				ui_zoom(1);
+				ui.motion = 0;
+				while (ui.page != page) {
+					ui_key(KEY_NEXT_PAGE);
+				}
+				for (scroll = 0; scroll < (page == PAGE_FIXES ? 8 : 1); scroll++) {
+					if (scroll) {
+						ui_mouse(300, 400);
+						ui_wheel(-3);
+						ui_mouse_leave();
+					}
+					settle(&frame);
+					printf("page\t%d\t%d\t%d\t%d\n", german, page, counts[k], scroll);
+					noting = 1;
+					ui_changed();
+					ui_tick(0);
+					ui_paint(&frame);
+					noting = 0;
+				}
+			}
+		}
+	}
+	ui_free();
+}
+
+/* The formula of image_blend for one pixel. */
+static u32 mixed(u32 to, u32 from, u32 share)
+{
+	u32 out = 0;
+	u32 alpha;
+	int i;
+
+	for (i = 0; i < 32; i += 8) {
+		out |= ((from >> i & 255) * share >> 8) << i;
+	}
+	alpha = out >> 24;
+	alpha += alpha >> 7;
+	for (i = 0; i < 32; i += 8) {
+		out += ((to >> i & 255) * (256 - alpha) >> 8) << i;
+	}
+	return out;
+}
+
+static void blend(void)
+{
+	static const float shares[4] = {1, 0.5f, 0.13f, 0.996f};
+	Image to = {0, 0, 0};
+	Image from = {0, 0, 0};
+	u32 state = 1400;
+	int wrong = 0;
+	int round;
+	int i;
+
+	image_new(&to, 61, 40);
+	image_new(&from, 53, 37);
+	for (round = 0; round < 64; round++) {
+		float share = shares[round % 4];
+		u32 a = (u32) (share * 256 + 0.5f);
+		u32 before[61 * 40];
+		int x = round % 11 - 3;
+		int y = round % 7 - 2;
+
+		for (i = 0; i < to.w * to.h; i++) {
+			to.px[i] = 0xff000000u | (rnd(&state) & 0xffffffu);
+			before[i] = to.px[i];
+		}
+		for (i = 0; i < from.w * from.h; i++) {
+			u32 kind = rnd(&state) >> 8 & 7;
+			u32 alpha = kind < 2 ? 0 : kind < 5 ? 255 : rnd(&state) >> 9 & 255;
+			u32 c = rnd(&state);
+
+			from.px[i] = alpha << 24 | ((c >> 16 & 255) * alpha / 255) << 16 | ((c >> 8 & 255) * alpha / 255) << 8 |
+						 (c & 255) * alpha / 255;
+		}
+		image_blend(&to, &from, x, y, 0, share);
+		for (i = 0; i < to.w * to.h; i++) {
+			int fx = i % to.w - x;
+			int fy = i / to.w - y;
+			int inside = fx >= 0 && fy >= 0 && fx < from.w && fy < from.h;
+
+			wrong += to.px[i] != (inside ? mixed(before[i], from.px[fy * from.w + fx], a) : before[i]);
+		}
+	}
+	printf("%d\n", wrong);
+}
+
+static void jpeg(const char* path, int half)
+{
+	Picture p;
+	u32 size;
+	u8* data = load(path, &size);
+	int i;
+
+	memset(&p, 0, sizeof(p));
+	if (!jpeg_read(&p, data, size, half)) {
+		printf("damaged\n");
+	}
+	else {
+		printf("%d %d %d\n", p.w, p.h, p.parts);
+		for (i = 0; i < p.parts; i++) {
+			fwrite(p.part[i], 1, (size_t) (p.w * p.h), stdout);
+		}
+	}
+	picture_free(&p);
+	free(data);
+}
+
+/* The loudest sample of the next seconds, 0 to 1. */
+static double level(int seconds)
+{
+	static short out[441 * 2];
+	double most = 0;
+	int k;
+
+	for (k = 0; k < seconds * SOUND_RATE / 441; k++) {
+		int i;
+
+		sound_mix(out, 441);
+		for (i = 0; i < 441 * 2; i++) {
+			double v = out[i] < 0 ? -out[i] : out[i];
+
+			most = v > most ? v : most;
+		}
+	}
+	return most / 32768;
+}
+
+static void sound(void)
+{
+	u32 size;
+	u8* data = load("res/sounds.bin", &size);
+	int i;
+
+	if (!sound_load(data, size)) {
+		printf("damaged\n");
+		return;
+	}
+	sound_on(1);
+	printf("silence\t%.5f\n", level(1));
+	for (i = 0; i < SOUND_BEDS; i++) {
+		sound_play(i, 1, 0);
+		printf("%d\t%.5f\n", i, level(1));
+		level(9);
+	}
+	for (i = 0; i < SOUND_BEDS; i++) {
+		sound_play(i, 1, 0);
+	}
+	printf("all\t%.5f\n", level(2));
+	level(12);
+	printf("after\t%.5f\n", level(1));
+	sound_load(data, size / 2);
+	free(data);
+}
+
+int main(int argc, char** argv)
+{
+	const char* what = argc > 1 ? argv[1] : "";
+
+	if (!strcmp(what, "layout")) {
+		layout();
+	}
+	else if (!strcmp(what, "blend")) {
+		blend();
+	}
+	else if (!strcmp(what, "jpeg") && argc == 4) {
+		jpeg(argv[2], atoi(argv[3]));
+	}
+	else if (!strcmp(what, "sound")) {
+		sound();
+	}
+	else {
+		fprintf(stderr, "usage: probe layout | blend | jpeg FILE 0|1 | sound\n");
+		return 2;
+	}
+	return 0;
+}

@@ -1,5 +1,6 @@
 #include "gfx.h"
 
+#include <emmintrin.h>
 #include <math.h>
 #include <stdlib.h>
 #include <string.h>
@@ -78,11 +79,57 @@ static u32 over(u32 d, u32 s, u32 a)
 	return s + (rb | ag);
 }
 
+/* over() for a row, four pixels at a time. */
+static void blend_row(u32* d, const u32* s, int n, u32 a)
+{
+	const __m128i zero = _mm_setzero_si128();
+	const __m128i whole = _mm_set1_epi16(256);
+	const __m128i share = _mm_set1_epi16((short) a);
+	int i;
+
+	for (i = 0; i + 4 <= n; i += 4) {
+		__m128i c = _mm_loadu_si128((const __m128i*) (s + i));
+		__m128i to;
+		__m128i low;
+		__m128i high;
+		__m128i keep_low;
+		__m128i keep_high;
+
+		if (!(s[i] | s[i + 1] | s[i + 2] | s[i + 3])) {
+			continue;
+		}
+		if (a == 256 && (s[i] & s[i + 1] & s[i + 2] & s[i + 3]) >= 0xff000000u) {
+			_mm_storeu_si128((__m128i*) (d + i), c);
+			continue;
+		}
+		if (a != 256) {
+			low = _mm_srli_epi16(_mm_mullo_epi16(_mm_unpacklo_epi8(c, zero), share), 8);
+			high = _mm_srli_epi16(_mm_mullo_epi16(_mm_unpackhi_epi8(c, zero), share), 8);
+			c = _mm_packus_epi16(low, high);
+		}
+		/* 256 less the alpha, which counts from 0 to 256. */
+		low = _mm_unpacklo_epi8(c, zero);
+		high = _mm_unpackhi_epi8(c, zero);
+		keep_low = _mm_shufflehi_epi16(_mm_shufflelo_epi16(low, 0xff), 0xff);
+		keep_high = _mm_shufflehi_epi16(_mm_shufflelo_epi16(high, 0xff), 0xff);
+		keep_low = _mm_sub_epi16(whole, _mm_add_epi16(keep_low, _mm_srli_epi16(keep_low, 7)));
+		keep_high = _mm_sub_epi16(whole, _mm_add_epi16(keep_high, _mm_srli_epi16(keep_high, 7)));
+		to = _mm_loadu_si128((const __m128i*) (d + i));
+		low = _mm_srli_epi16(_mm_mullo_epi16(_mm_unpacklo_epi8(to, zero), keep_low), 8);
+		high = _mm_srli_epi16(_mm_mullo_epi16(_mm_unpackhi_epi8(to, zero), keep_high), 8);
+		_mm_storeu_si128((__m128i*) (d + i), _mm_add_epi32(c, _mm_packus_epi16(low, high)));
+	}
+	for (; i < n; i++) {
+		if (s[i]) {
+			d[i] = over(d[i], s[i], a);
+		}
+	}
+}
+
 void image_blend(Image* to, const Image* from, int x, int y, const Box* clip, float alpha)
 {
 	Box b = box_cut(box_make(x, y, x + from->w, y + from->h), box_make(0, 0, to->w, to->h));
 	u32 a = (u32) (clampf(alpha, 0, 1) * 256 + 0.5f);
-	int i;
 	int j;
 
 	if (clip) {
@@ -92,14 +139,7 @@ void image_blend(Image* to, const Image* from, int x, int y, const Box* clip, fl
 		return;
 	}
 	for (j = b.y0; j < b.y1; j++) {
-		u32* d = to->px + j * to->w;
-		const u32* s = from->px + (j - y) * from->w - x;
-
-		for (i = b.x0; i < b.x1; i++) {
-			if (s[i]) {
-				d[i] = over(d[i], s[i], a);
-			}
-		}
+		blend_row(to->px + j * to->w + b.x0, from->px + (j - y) * from->w - x + b.x0, b.x1 - b.x0, a);
 	}
 }
 
@@ -114,6 +154,123 @@ float smooth(float t)
 {
 	t = clampf(t, 0, 1);
 	return t * t * (3 - 2 * t);
+}
+
+void (*gfx_pool)(Job job, void* data, int count);
+
+void gfx_each(Job job, void* data, int count)
+{
+	int i;
+
+	if (gfx_pool) {
+		gfx_pool(job, data, count);
+		return;
+	}
+	for (i = 0; i < count; i++) {
+		job(data, i);
+	}
+}
+
+static u32 blend4(const u32* a, const u32* b, u32 fx, u32 fy)
+{
+	u32 rb0 = ((a[0] & 0x00ff00ffu) * (256 - fx) + (a[1] & 0x00ff00ffu) * fx) >> 8 & 0x00ff00ffu;
+	u32 ag0 = ((a[0] >> 8 & 0x00ff00ffu) * (256 - fx) + (a[1] >> 8 & 0x00ff00ffu) * fx) >> 8 & 0x00ff00ffu;
+	u32 rb1 = ((b[0] & 0x00ff00ffu) * (256 - fx) + (b[1] & 0x00ff00ffu) * fx) >> 8 & 0x00ff00ffu;
+	u32 ag1 = ((b[0] >> 8 & 0x00ff00ffu) * (256 - fx) + (b[1] >> 8 & 0x00ff00ffu) * fx) >> 8 & 0x00ff00ffu;
+
+	return ((rb0 * (256 - fy) + rb1 * fy) >> 8 & 0x00ff00ffu) | ((ag0 * (256 - fy) + ag1 * fy) & 0xff00ff00u);
+}
+
+void gfx_picture(Gfx* g, const Image* from, float x, float y)
+{
+	Matrix m = g->m;
+	float zoom = g->zoom; /* of the picture, whatever the transform does */
+	float det;
+	float low_x = 1e9f;
+	float low_y = 1e9f;
+	float high_x = -1e9f;
+	float high_y = -1e9f;
+	float ox;
+	float oy;
+	int step_x;
+	int step_y;
+	u32 fade;
+	Box b;
+	int i;
+	int px;
+	int py;
+
+	m.a /= zoom;
+	m.b /= zoom;
+	m.c /= zoom;
+	m.d /= zoom;
+	m.e = g->m.a * x + g->m.c * y + g->m.e;
+	m.f = g->m.b * x + g->m.d * y + g->m.f;
+	det = m.a * m.d - m.b * m.c;
+	if (!from->px || (det < 1e-6f && det > -1e-6f)) {
+		return;
+	}
+	for (i = 0; i < 4; i++) {
+		float u = i & 1 ? (float) from->w : 0;
+		float v = i & 2 ? (float) from->h : 0;
+		float qx = m.a * u + m.c * v + m.e;
+		float qy = m.b * u + m.d * v + m.f;
+
+		low_x = qx < low_x ? qx : low_x;
+		high_x = qx > high_x ? qx : high_x;
+		low_y = qy < low_y ? qy : low_y;
+		high_y = qy > high_y ? qy : high_y;
+	}
+	b = box_cut(box_make(below(low_x), below(low_y), above(high_x) + 1, above(high_y) + 1), g->clip);
+	fade = (u32) (256 * clampf(g->alpha, 0, 1));
+	step_x = (int) (m.d / det * 65536);
+	step_y = (int) (-m.b / det * 65536);
+	for (py = b.y0; py < b.y1; py++) {
+		float dx = (float) b.x0 + 0.5f - m.e;
+		float dy = (float) py + 0.5f - m.f;
+		u32* o = g->im->px + py * g->im->w + b.x0;
+		int u;
+		int v;
+
+		ox = (m.d * dx - m.c * dy) / det - 0.5f;
+		oy = (m.a * dy - m.b * dx) / det - 0.5f;
+		u = (int) (ox * 65536);
+		v = (int) (oy * 65536);
+		for (px = b.x0; px < b.x1; px++, o++, u += step_x, v += step_y) {
+			int ix = u >> 16;
+			int iy = v >> 16;
+			u32 c;
+			u32 a;
+
+			if (ix < 0 || iy < 0 || ix >= from->w - 1 || iy >= from->h - 1) {
+				continue;
+			}
+			c = from->px[iy * from->w + ix];
+			if (!(c | from->px[(iy + 1) * from->w + ix + 1] | from->px[iy * from->w + ix + 1] |
+				  from->px[(iy + 1) * from->w + ix])) {
+				continue;
+			}
+			c = blend4(
+				from->px + iy * from->w + ix,
+				from->px + (iy + 1) * from->w + ix,
+				(u32) (u >> 8 & 255),
+				(u32) (v >> 8 & 255)
+			);
+			if (fade < 256) {
+				c = ((c & 0x00ff00ffu) * fade >> 8 & 0x00ff00ffu) | ((c >> 8 & 0x00ff00ffu) * fade & 0xff00ff00u);
+			}
+			a = c >> 24;
+			if (a >= 254) {
+				*o = c | 0xff000000u;
+			}
+			else if (a) {
+				u32 keep = 256 - a;
+
+				*o = c +
+					 (((*o & 0x00ff00ffu) * keep >> 8 & 0x00ff00ffu) | ((*o >> 8 & 0x00ff00ffu) * keep & 0xff00ff00u));
+			}
+		}
+	}
 }
 
 u32 color_mix(u32 a, u32 b, float t)
@@ -214,6 +371,7 @@ void gfx_begin(Gfx* g, Image* im, float zoom)
 	g->clip = box_make(0, 0, im->w, im->h);
 	g->m.a = zoom;
 	g->m.d = zoom;
+	g->zoom = zoom;
 	g->alpha = 1;
 }
 
@@ -221,6 +379,7 @@ void gfx_end(Gfx* g)
 {
 	free(g->pt);
 	free(g->first);
+	free(g->cells);
 	memset(g, 0, sizeof(*g));
 }
 
@@ -233,10 +392,10 @@ void gfx_clip(Gfx* g, float x, float y, float w, float h)
 {
 	Box b;
 
-	b.x0 = (int) floor(x * g->m.a + g->m.e + 0.5);
-	b.y0 = (int) floor(y * g->m.d + g->m.f + 0.5);
-	b.x1 = (int) floor((x + w) * g->m.a + g->m.e + 0.5);
-	b.y1 = (int) floor((y + h) * g->m.d + g->m.f + 0.5);
+	b.x0 = below(x * g->m.a + g->m.e + 0.5);
+	b.y0 = below(y * g->m.d + g->m.f + 0.5);
+	b.x1 = below((x + w) * g->m.a + g->m.e + 0.5);
+	b.y1 = below((y + h) * g->m.d + g->m.f + 0.5);
 	g->clip = box_cut(g->clip, b);
 }
 
@@ -437,9 +596,6 @@ void gfx_poly(Gfx* g, const float* xy, int count)
  * Every edge adds its signed area to the cells it crosses. The running sum of a row is the coverage: exact areas, no
  * samples. Shapes of the same direction unite, shapes of the other direction cut holes. */
 
-static float* cells;
-static int cell_cap;
-
 static void cell_add(float* row, int w, int x, float v)
 {
 	if (x < w) {
@@ -496,8 +652,8 @@ static void edge(float* acc, int w, int h, float px, float py, float qx, float q
 				row[0] += d;
 			}
 			else {
-				int i0 = (int) floor(a);
-				int i1 = (int) ceil(b);
+				int i0 = below(a);
+				int i1 = above(b);
 
 				if (i1 <= i0 + 1) {
 					float mid = 0.5f * (a + b) - (float) i0;
@@ -568,18 +724,18 @@ static int cover(Gfx* g, Box* b)
 	y0 = clampf(y0, -1e6f, 1e6f);
 	x1 = clampf(x1, -1e6f, 1e6f);
 	y1 = clampf(y1, -1e6f, 1e6f);
-	*b = box_cut(*b, box_make((int) floor(x0), (int) floor(y0), (int) floor(x1) + 1, (int) floor(y1) + 1));
+	*b = box_cut(*b, box_make(below(x0), below(y0), below(x1) + 1, below(y1) + 1));
 	if (box_empty(b)) {
 		return 0;
 	}
 	w = b->x1 - b->x0;
 	h = b->y1 - b->y0;
-	if (w * h > cell_cap) {
-		free(cells);
-		cell_cap = w * h + 4096;
-		cells = (float*) gfx_alloc((unsigned int) cell_cap * sizeof(float));
+	if (w * h > g->cell_cap) {
+		free(g->cells);
+		g->cell_cap = w * h + 4096;
+		g->cells = (float*) gfx_alloc((unsigned int) g->cell_cap * sizeof(float));
 	}
-	memset(cells, 0, (size_t) (w * h) * sizeof(float));
+	memset(g->cells, 0, (size_t) (w * h) * sizeof(float));
 	for (c = 0; c < g->contours; c++) {
 		int from = g->first[c];
 		int to = c + 1 < g->contours ? g->first[c + 1] : g->points;
@@ -588,7 +744,15 @@ static int cover(Gfx* g, Box* b)
 			const Point* p = g->pt + i;
 			const Point* q = g->pt + (i + 1 < to ? i + 1 : from);
 
-			edge(cells, w, h, p->x - (float) b->x0, p->y - (float) b->y0, q->x - (float) b->x0, q->y - (float) b->y0);
+			edge(
+				g->cells,
+				w,
+				h,
+				p->x - (float) b->x0,
+				p->y - (float) b->y0,
+				q->x - (float) b->x0,
+				q->y - (float) b->y0
+			);
 		}
 	}
 	return 1;
@@ -621,7 +785,7 @@ void gfx_fill(Gfx* g, u32 color)
 		int w = b.x1 - b.x0;
 
 		for (y = b.y0; y < b.y1; y++) {
-			const float* row = cells + (y - b.y0) * w;
+			const float* row = g->cells + (y - b.y0) * w;
 			u32* d = g->im->px + y * g->im->w + b.x0;
 			float sum = 0;
 
@@ -680,7 +844,7 @@ static void fill_gradient(Gfx* g, int radial, float ox, float oy, float ux, floa
 		int w = b.x1 - b.x0;
 
 		for (y = b.y0; y < b.y1; y++) {
-			const float* row = cells + (y - b.y0) * w;
+			const float* row = g->cells + (y - b.y0) * w;
 			u32* d = g->im->px + y * g->im->w + b.x0;
 			float sum = 0;
 			float dy = (float) y + 0.5f - oy;
@@ -747,7 +911,7 @@ void gfx_mask(Gfx* g, u8* mask, int w, int h)
 		int cw = b.x1 - b.x0;
 
 		for (y = b.y0; y < b.y1; y++) {
-			const float* row = cells + (y - b.y0) * cw;
+			const float* row = g->cells + (y - b.y0) * cw;
 			u8* d = mask + y * w + b.x0;
 			float sum = 0;
 
@@ -947,8 +1111,8 @@ static float lattice(int x, int y, int seed)
 
 float noise2(float x, float y, int seed)
 {
-	int ix = (int) floor(x);
-	int iy = (int) floor(y);
+	int ix = below(x);
+	int iy = below(y);
 	float fx = smooth(x - (float) ix);
 	float fy = smooth(y - (float) iy);
 	float a = lattice(ix, iy, seed);
@@ -964,4 +1128,18 @@ float noise2(float x, float y, int seed)
 float noise1(float x, int seed)
 {
 	return noise2(x, 0.5f, seed);
+}
+
+int below(double v)
+{
+	int i = (int) v;
+
+	return i - (i > v);
+}
+
+int above(double v)
+{
+	int i = (int) v;
+
+	return i + (i < v);
 }

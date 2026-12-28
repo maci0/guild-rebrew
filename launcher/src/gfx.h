@@ -2,6 +2,10 @@
 #ifndef LAUNCHER_GFX_H
 #define LAUNCHER_GFX_H
 
+#ifdef _MSC_VER
+#pragma warning(disable : 4514) /* unused inline functions in the header of the SSE2 instructions */
+#endif
+
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
@@ -42,6 +46,9 @@ typedef struct {
 	int contour_cap;
 	Point at;
 	float alpha;
+	float zoom; /* pixels in a unit before any transform */
+	float* cells;
+	int cell_cap;
 } Gfx;
 
 #define RGB_(r, g, b) (0xff000000u | ((u32) (r) << 16) | ((u32) (g) << 8) | (u32) (b))
@@ -55,6 +62,14 @@ void image_clear(Image* im, u32 color);
 /* An `area` or `clip` of 0 means everything. */
 void image_copy(Image* to, const Image* from, const Box* area);
 void image_blend(Image* to, const Image* from, int x, int y, const Box* clip, float alpha);
+
+/* Draws a picture that was made at the zoom of `g`, its corner at x, y in units, through the transform. */
+void gfx_picture(Gfx* g, const Image* from, float x, float y);
+
+/* Runs `job` for 0 to count - 1, on several processors if `gfx_pool` is set, and returns when all are done. */
+typedef void (*Job)(void* data, int i);
+extern void (*gfx_pool)(Job job, void* data, int count);
+void gfx_each(Job job, void* data, int count);
 
 u32 color_mix(u32 a, u32 b, float t);
 u32 color_mul(u32 a, u32 b);
@@ -107,5 +122,8 @@ u32 rnd(u32* state);
 float rnd_float(u32* state, float low, float high);
 float clampf(float v, float low, float high);
 float smooth(float t);
+/* floor() and ceil() as integers. The library functions reload the state of the FPU each time. */
+int below(double v);
+int above(double v);
 
 #endif

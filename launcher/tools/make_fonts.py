@@ -34,7 +34,9 @@ FACES = [
     ("Alegreya[wght].ttf", 720),
     ("Alegreya-Italic[wght].ttf", 470),
 ]
-CHARS = "".join(chr(c) for c in range(0x20, 0x7F)) + "ÄÖÜäöüßéèêáàâíìîóòôúùûçñæøåÉ" + "–‘’‚“”„…·•×←→§°©"
+CHARS = (
+    "".join(chr(c) for c in range(0x20, 0x7F)) + "ÄÖÜäöüßéèêáàâíìîóòôúùûçñæøåÉ" + "–‘’‚“”„…·•×←→§°©"
+)
 
 
 def outline(font: TTFont, name: str) -> bytes:

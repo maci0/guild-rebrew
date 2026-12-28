@@ -36,7 +36,5 @@ void charter_flourish(Gfx* g, float x, float y, float w, float t, u32 color);
 void charter_rule(Gfx* g, float x, float y, float w);
 /* A pointing hand, as scribes drew in margins. */
 void charter_hand(Gfx* g, float x, float y, float s, u32 color);
-/* Two small pictures of the same house: 0 flat as DirectDraw shows it, 1 with light from Direct3D. */
-void charter_house(Gfx* g, float x, float y, float w, float h, int lit, float glow);
 
 #endif

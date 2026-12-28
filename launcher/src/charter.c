@@ -154,15 +154,38 @@ static float stem_x(float y)
 }
 
 /* An ivy leaf with its tip up, about 2 r tall. */
-static void leaf_path(Gfx* g, float r)
+/* Three leaves of one plant: lobed like ivy, cut in five and plain. */
+static void leaf_path(Gfx* g, float r, int kind)
 {
 	gfx_move(g, 0, r * 0.72f);
-	gfx_cubic(g, -r * 0.3f, r * 0.98f, -r * 0.98f, r * 0.9f, -r * 0.98f, r * 0.3f);
-	gfx_quad(g, -r * 0.94f, r * 0.02f, -r * 0.6f, 0);
-	gfx_cubic(g, -r * 0.86f, -r * 0.34f, -r * 0.52f, -r * 0.66f, 0, -r * 1.2f);
-	gfx_cubic(g, r * 0.52f, -r * 0.66f, r * 0.86f, -r * 0.34f, r * 0.6f, 0);
-	gfx_quad(g, r * 0.94f, r * 0.02f, r * 0.98f, r * 0.3f);
-	gfx_cubic(g, r * 0.98f, r * 0.9f, r * 0.3f, r * 0.98f, 0, r * 0.72f);
+	switch (kind) {
+	case 0:
+		gfx_cubic(g, -r * 0.3f, r * 0.98f, -r * 0.98f, r * 0.9f, -r * 0.98f, r * 0.3f);
+		gfx_quad(g, -r * 0.94f, r * 0.02f, -r * 0.6f, 0);
+		gfx_cubic(g, -r * 0.86f, -r * 0.34f, -r * 0.52f, -r * 0.66f, 0, -r * 1.2f);
+		gfx_cubic(g, r * 0.52f, -r * 0.66f, r * 0.86f, -r * 0.34f, r * 0.6f, 0);
+		gfx_quad(g, r * 0.94f, r * 0.02f, r * 0.98f, r * 0.3f);
+		gfx_cubic(g, r * 0.98f, r * 0.9f, r * 0.3f, r * 0.98f, 0, r * 0.72f);
+		break;
+	case 1:
+		gfx_quad(g, -r * 0.46f, r * 1.04f, -r * 0.86f, r * 0.66f);
+		gfx_quad(g, -r * 0.6f, r * 0.42f, -r * 0.5f, r * 0.34f);
+		gfx_quad(g, -r * 0.9f, r * 0.3f, -r * 1.12f, -r * 0.16f);
+		gfx_quad(g, -r * 0.7f, -r * 0.2f, -r * 0.42f, -r * 0.16f);
+		gfx_quad(g, -r * 0.44f, -r * 0.74f, 0, -r * 1.24f);
+		gfx_quad(g, r * 0.44f, -r * 0.74f, r * 0.42f, -r * 0.16f);
+		gfx_quad(g, r * 0.7f, -r * 0.2f, r * 1.12f, -r * 0.16f);
+		gfx_quad(g, r * 0.9f, r * 0.3f, r * 0.5f, r * 0.34f);
+		gfx_quad(g, r * 0.6f, r * 0.42f, r * 0.86f, r * 0.66f);
+		gfx_quad(g, r * 0.46f, r * 1.04f, 0, r * 0.72f);
+		break;
+	default:
+		gfx_cubic(g, -r * 0.72f, r * 0.78f, -r * 1.02f, r * 0.06f, -r * 0.6f, -r * 0.4f);
+		gfx_quad(g, -r * 0.24f, -r * 0.74f, r * 0.1f, -r * 1.26f);
+		gfx_quad(g, r * 0.34f, -r * 0.7f, r * 0.68f, -r * 0.32f);
+		gfx_cubic(g, r * 1.02f, r * 0.12f, r * 0.72f, r * 0.8f, 0, r * 0.72f);
+		break;
+	}
 }
 
 static void flower(Gfx* g, float x, float y, float r, u32 color)
@@ -262,7 +285,9 @@ void charter_vine(Gfx* g, const float* grown, int leaves)
 		float tipx = charter_leaf(i, leaves).x;
 		float tipy = charter_leaf(i, leaves).y;
 		float t = clampf(grown[i], 0, 1);
-		float r = 7.6f + 0.9f * smooth(t) + 1.6f * (float) sin(clampf(t, 0, 1) * PI);
+		int kind = i * 7 % 5 % 3;
+		float r = (7.6f + 0.9f * smooth(t) + 1.6f * (float) sin(clampf(t, 0, 1) * PI)) *
+				  (0.84f + 0.045f * (float) (i * 5 % 8));
 		u32 fill = color_mix(color_alpha(HEX(0xd9c79c), 0.35f), GOLD, smooth(t));
 
 		gfx_move(g, sx, base);
@@ -286,7 +311,7 @@ void charter_vine(Gfx* g, const float* grown, int leaves)
 		}
 		gfx_translate(g, tipx, tipy);
 		gfx_rotate(g, side * (0.72f + 0.12f * (float) (i % 3)));
-		leaf_path(g, r);
+		leaf_path(g, r, kind);
 		gfx_line(g, 0, r * 0.72f);
 		if (t > 0.01f) {
 			gfx_fill_linear(
@@ -302,7 +327,7 @@ void charter_vine(Gfx* g, const float* grown, int leaves)
 		else {
 			gfx_fill(g, fill);
 		}
-		leaf_path(g, r);
+		leaf_path(g, r, kind);
 		gfx_line(g, 0, r * 0.72f);
 		gfx_stroke(g, 1, INK_);
 		gfx_move(g, 0, r * 0.72f);
@@ -354,6 +379,19 @@ static void gold_plate(Gfx* g, float x, float y, float s, float h, float r, floa
 
 void charter_initial(Gfx* g, float x, float y, float s, const char* letter, float sheen)
 {
+	/* Curves with the width at both ends, buds with a direction, all in parts of the side. */
+	static const float vine[][10] = {
+		{0.1f, 0.94f, 0.02f, 0.76f, 0.3f, 0.7f, 0.2f, 0.5f, 0.036f, 0.032f},
+		{0.2f, 0.5f, 0.12f, 0.34f, 0.06f, 0.3f, 0.13f, 0.12f, 0.032f, 0.02f},
+		{0.16f, 0.66f, 0.3f, 0.6f, 0.36f, 0.78f, 0.24f, 0.82f, 0.026f, 0.014f},
+		{0.18f, 0.44f, 0.34f, 0.44f, 0.36f, 0.24f, 0.23f, 0.23f, 0.026f, 0.014f},
+		{0.11f, 0.24f, 0.16f, 0.08f, 0.38f, 0.22f, 0.5f, 0.12f, 0.024f, 0.012f},
+		{0.36f, 0.15f, 0.42f, 0.24f, 0.52f, 0.2f, 0.56f, 0.24f, 0.016f, 0.01f},
+		{0.1f, 0.86f, 0.24f, 0.94f, 0.36f, 0.84f, 0.44f, 0.9f, 0.022f, 0.012f}
+	};
+	static const float bud[][3] =
+		{{0.23f, 0.82f, 3.3f}, {0.22f, 0.23f, 2.9f}, {0.5f, 0.12f, -0.3f}, {0.44f, 0.9f, 0.3f}};
+	static const float dot[][2] = {{0.31f, 0.7f}, {0.3f, 0.34f}, {0.12f, 0.56f}};
 	float in = s * 0.085f;
 	float size = s * 0.98f;
 	int i;
@@ -365,34 +403,53 @@ void charter_initial(Gfx* g, float x, float y, float s, const char* letter, floa
 	gfx_fill(g, INK_);
 	gfx_round(g, x + in + 0.9f, y + in + 0.9f, s - 2 * in - 1.8f, s - 2 * in - 1.8f, s * 0.02f);
 	gfx_fill_linear(g, x, y, HEX(0x2b659a), x + s, y + s, HEX(0x173a60));
-	/* White vines run through the blue ground. */
+	/* White vines run through the blue ground, the same again when the page is turned over. */
 	gfx_clip(g, x + in + 1, y + in + 1, s - 2 * in - 2, s - 2 * in - 2);
-	for (k = 0; k < 4; k++) {
-		float cx = x + s * (k & 1 ? 0.74f : 0.26f);
-		float cy = y + s * (k & 2 ? 0.74f : 0.26f);
-		float turn = (k & 1 ? -1.0f : 1.0f) * (k & 2 ? -1.0f : 1.0f);
+	for (k = 0; k < 2; k++) {
+		float d = k ? -s : s;
+		float ox = k ? x + s : x;
+		float oy = k ? y + s : y;
 
-		for (i = 0; i <= 26; i++) {
-			float t = (float) i / 26;
-			float a = turn * t * 3.6f * PI + (float) k * 1.4f;
-			float r = s * 0.2f * (1 - t * 0.82f);
-			float px = cx + r * (float) cos(a);
-			float py = cy + r * (float) sin(a);
+		for (i = 0; i < (int) (sizeof(vine) / sizeof(vine[0])); i++) {
+			const float* v = vine[i];
+			int pass;
 
-			if (i) {
-				gfx_line(g, px, py);
-			}
-			else {
-				gfx_move(g, px, py);
+			for (pass = 0; pass < 2; pass++) {
+				float grow = pass ? 0 : s * 0.022f;
+
+				gfx_move(g, ox + v[0] * d, oy + v[1] * d);
+				gfx_cubic(g, ox + v[2] * d, oy + v[3] * d, ox + v[4] * d, oy + v[5] * d, ox + v[6] * d, oy + v[7] * d);
+				gfx_pen(
+					g,
+					v[8] * s + grow,
+					(v[8] + v[9]) * 0.5f * s + grow,
+					v[9] * s + grow,
+					pass ? HEX(0xf6eed8) : HEX(0x10294a)
+				);
 			}
 		}
-		gfx_pen(g, s * 0.032f, s * 0.026f, s * 0.05f, color_alpha(HEX(0xf4ead0), 0.8f));
-		for (i = 0; i < 3; i++) {
-			float a = turn * (float) i * 1.9f + (float) k * 1.4f;
+		for (i = 0; i < (int) (sizeof(bud) / sizeof(bud[0])); i++) {
+			float bx = ox + bud[i][0] * d;
+			float by = oy + bud[i][1] * d;
+			int leaf;
 
-			gfx_ellipse(g, cx + s * 0.225f * (float) cos(a), cy + s * 0.225f * (float) sin(a), s * 0.026f, s * 0.026f);
+			for (leaf = -1; leaf < 2; leaf++) {
+				float a = bud[i][2] + (float) leaf * 1.05f + (k ? PI : 0);
+				float tx = bx + s * 0.062f * (float) cos(a);
+				float ty = by + s * 0.062f * (float) sin(a);
+				float wx = -s * 0.026f * (float) sin(a);
+				float wy = s * 0.026f * (float) cos(a);
+
+				gfx_move(g, bx, by);
+				gfx_quad(g, (bx + tx) / 2 + wx, (by + ty) / 2 + wy, tx, ty);
+				gfx_quad(g, (bx + tx) / 2 - wx, (by + ty) / 2 - wy, bx, by);
+			}
+			gfx_fill(g, HEX(0xf6eed8));
 		}
-		gfx_fill(g, i & k & 1 ? HEX(0xd9584a) : HEX(0xe7b53c));
+		for (i = 0; i < (int) (sizeof(dot) / sizeof(dot[0])); i++) {
+			gfx_ellipse(g, ox + dot[i][0] * d, oy + dot[i][1] * d, s * 0.019f, s * 0.019f);
+			gfx_fill(g, i == 0 ? HEX(0xd9584a) : i == 1 ? HEX(0xe7b53c) : HEX(0x7fb069));
+		}
 	}
 	g->clip = keep;
 	{
@@ -403,7 +460,7 @@ void charter_initial(Gfx* g, float x, float y, float s, const char* letter, floa
 		text_path(g, FACE_TITLE, size, lx + s * 0.02f, ly + s * 0.025f, letter);
 		gfx_fill(g, color_alpha(HEX(0x0b1626), 0.55f));
 		text_path(g, FACE_TITLE, size, lx, ly, letter);
-		gfx_stroke(g, s * 0.055f, INK_);
+		gfx_stroke(g, s * 0.038f, INK_);
 		text_path(g, FACE_TITLE, size, lx, ly, letter);
 		gfx_fill_linear(
 			g,
@@ -553,152 +610,4 @@ void charter_hand(Gfx* g, float x, float y, float s, u32 color)
 	gfx_rect(g, -21.4f, -2.6f, 3.6f, 10.4f);
 	gfx_fill(g, color);
 	g->m = keep;
-}
-
-/* ---- The two editions ---- */
-
-void charter_house(Gfx* g, float x, float y, float w, float h, int lit, float glow)
-{
-	/* The same corner of the town twice. The classic picture has one tone for each face, the other one real light. */
-	Box keep = g->clip;
-	float gx = x + w * 0.5f;
-	float base = y + h * 0.86f;
-	float s = h / 100;
-	u32 wall = HEX(0xecdcb6);
-	u32 side = lit ? HEX(0x9c8464) : HEX(0xcdb88c);
-	u32 roof = HEX(0xb0492f);
-	u32 wood = HEX(0x553726);
-	int i;
-	int k;
-
-	gfx_clip(g, x, y, w, h);
-	gfx_rect(g, x, y, w, h);
-	if (lit) {
-		gfx_fill_linear(g, 0, y, HEX(0x2f5a86), 0, base, HEX(0xf4c98a));
-		gfx_ellipse(g, x + w * 0.2f, y + h * 0.42f, 46 * s, 46 * s);
-		gfx_fill_radial(
-			g,
-			x + w * 0.2f,
-			y + h * 0.42f,
-			46 * s,
-			color_alpha(HEX(0xfff2c0), 0.95f),
-			color_alpha(HEX(0xfff2c0), 0)
-		);
-		gfx_ellipse(g, x + w * 0.2f, y + h * 0.42f, 8 * s, 8 * s);
-		gfx_fill(g, HEX(0xfffbe6));
-	}
-	else {
-		gfx_fill(g, HEX(0x9fc3cf));
-		gfx_ellipse(g, x + w * 0.2f, y + h * 0.3f, 8 * s, 8 * s);
-		gfx_fill(g, HEX(0xf4dc8c));
-	}
-	/* Hills. */
-	gfx_move(g, x, base);
-	gfx_quad(g, x + w * 0.24f, base - 34 * s, x + w * 0.56f, base);
-	gfx_line(g, x, base);
-	gfx_fill(g, lit ? HEX(0x8a9a72) : HEX(0x8fb06a));
-	gfx_move(g, x + w * 0.4f, base);
-	gfx_quad(g, x + w * 0.8f, base - 46 * s, x + w * 1.2f, base);
-	gfx_fill(g, lit ? HEX(0x728a64) : HEX(0x7fa25c));
-	gfx_rect(g, x, base - 1, w, h * 0.2f);
-	if (lit) {
-		gfx_fill_linear(g, x, base, HEX(0x9fb35e), x + w, y + h, HEX(0x4c6a35));
-		/* A long shadow falls away from the sun. */
-		gfx_move(g, gx - 24 * s, base + 2 * s);
-		gfx_line(g, gx + 38 * s, base + 2 * s);
-		gfx_line(g, gx + 96 * s, base + 12 * s);
-		gfx_line(g, gx + 22 * s, base + 13 * s);
-		gfx_fill(g, color_alpha(HEX(0x1c2436), 0.42f));
-	}
-	else {
-		gfx_fill(g, HEX(0x86a957));
-	}
-	/* The gable faces us, the long side runs to the right. */
-	gfx_move(g, gx + 4 * s, base + 2 * s);
-	gfx_line(g, gx + 4 * s, base - 34 * s);
-	gfx_line(g, gx + 38 * s, base - 30 * s);
-	gfx_line(g, gx + 38 * s, base - 1 * s);
-	if (lit) {
-		gfx_fill_linear(g, gx, 0, side, gx + 38 * s, 0, HEX(0x6c5944));
-	}
-	else {
-		gfx_fill(g, side);
-	}
-	gfx_move(g, gx - 26 * s, base + 2 * s);
-	gfx_line(g, gx - 26 * s, base - 34 * s);
-	gfx_line(g, gx - 11 * s, base - 62 * s);
-	gfx_line(g, gx + 4 * s, base - 34 * s);
-	gfx_line(g, gx + 4 * s, base + 2 * s);
-	if (lit) {
-		gfx_fill_linear(g, gx - 26 * s, base - 40 * s, HEX(0xfff3cc), gx + 4 * s, base, HEX(0xd8b884));
-	}
-	else {
-		gfx_fill(g, wall);
-	}
-	gfx_move(g, gx - 11 * s, base - 66 * s);
-	gfx_line(g, gx + 24 * s, base - 60 * s);
-	gfx_line(g, gx + 42 * s, base - 28 * s);
-	gfx_line(g, gx + 7 * s, base - 31 * s);
-	if (lit) {
-		gfx_fill_linear(g, gx, base - 66 * s, HEX(0xd8623c), gx + 30 * s, base - 28 * s, HEX(0x6d2a22));
-	}
-	else {
-		gfx_fill(g, roof);
-	}
-	for (i = 1; i < 5; i++) {
-		float t = (float) i / 5;
-
-		gfx_move(g, gx + (-11 + 18 * t) * s, base + (-66 + 35 * t) * s);
-		gfx_line(g, gx + (24 + 18 * t) * s, base + (-60 + 32 * t) * s);
-		gfx_stroke(g, 0.7f, color_alpha(HEX(0x3a120c), 0.45f));
-	}
-	gfx_move(g, gx - 30 * s, base - 30 * s);
-	gfx_line(g, gx - 11 * s, base - 66 * s);
-	gfx_line(g, gx + 7 * s, base - 31 * s);
-	gfx_stroke(g, 3.4f * s, lit ? HEX(0xe07a4a) : HEX(0x8f3a26));
-	/* Timbers. */
-	for (i = 0; i < 4; i++) {
-		gfx_move(g, gx + (-25 + (float) i * 9.6f) * s, base + 1 * s);
-		gfx_line(g, gx + (-25 + (float) i * 9.6f) * s, base - 34 * s);
-	}
-	gfx_move(g, gx - 26 * s, base - 34 * s);
-	gfx_line(g, gx + 4 * s, base - 34 * s);
-	gfx_move(g, gx - 26 * s, base - 17 * s);
-	gfx_line(g, gx + 4 * s, base - 17 * s);
-	gfx_move(g, gx - 19 * s, base - 46 * s);
-	gfx_line(g, gx - 3 * s, base - 46 * s);
-	gfx_stroke(g, 1.7f * s, wood);
-	for (i = 0; i < 3; i++) {
-		float a = 11 + (float) i * 9.4f;
-
-		gfx_move(g, gx + a * s, base - (33 - (float) i) * s);
-		gfx_line(g, gx + a * s, base + (1 - (float) i) * s);
-	}
-	gfx_move(g, gx + 4 * s, base - 16 * s);
-	gfx_line(g, gx + 38 * s, base - 15 * s);
-	gfx_stroke(g, 1.5f * s, lit ? HEX(0x33221a) : wood);
-	/* Windows, warm in the lit picture. */
-	for (k = 0; k < 2; k++) {
-		for (i = 0; i < 2; i++) {
-			gfx_rect(g, gx + (-22.4f + (float) i * 19) * s, base + (-30 + (float) k * 17) * s, 4.6f * s, 8 * s);
-		}
-		gfx_rect(g, gx + (13 + (float) k * 9.6f) * s, base - 27 * s, 5 * s, 7 * s);
-	}
-	gfx_fill(g, lit ? color_mix(HEX(0x5b7f9a), HEX(0xffc75a), 0.55f + 0.45f * glow) : HEX(0x4a5a68));
-	/* A tree. */
-	for (i = 0; i < 3; i++) {
-		float tx = x + w * 0.86f + ((float) i - 1) * 8 * s;
-		float ty = base - (26 + (i == 1 ? 9 : 0)) * s;
-
-		gfx_ellipse(g, tx, ty, 11 * s, 11 * s);
-		if (lit) {
-			gfx_fill_radial(g, tx - 5 * s, ty - 5 * s, 17 * s, HEX(0xa9c25c), HEX(0x35552f));
-		}
-		else {
-			gfx_fill(g, HEX(0x5c8a45));
-		}
-	}
-	gfx_rect(g, x + w * 0.86f - 1.6f * s, base - 18 * s, 3.2f * s, 20 * s);
-	gfx_fill(g, lit ? HEX(0x3c2a20) : HEX(0x5b4030));
-	g->clip = keep;
 }

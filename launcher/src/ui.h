@@ -51,9 +51,9 @@ enum {
 	STATE_RUNNING
 };
 
-#define GAMES_MAX 12
+#define GAMES_MAX 7 /* as many as the page has room for */
 #define FIXES_MAX 64
-#define FIELD_MAX 40
+#define FIELD_MAX 72
 
 typedef struct {
 	char folder[260]; /* UTF-8, without a final backslash */
@@ -63,6 +63,7 @@ typedef struct {
 	int shop;
 	int by_hand;
 	int broken_paths;
+	int wrapped; /* encrypted by Steam: the bytes are unknown until it runs */
 } Game;
 
 /* What the player asked for, returned by the input functions. */
@@ -106,6 +107,8 @@ typedef struct {
 	int language; /* of the game */
 	int edition;
 	int motion;
+	int sound;
+	int met; /* not the first start: the opening is shorter */
 	int join;
 	unsigned char fix_on[FIXES_MAX];
 	int chosen[2]; /* the game that stands for each language, -1 for none */
@@ -135,6 +138,10 @@ int ui_zoom(float zoom);
 void ui_free(void);
 /* Moves the animations. Returns 1 while anything but the town moves. */
 int ui_tick(float seconds);
+/* Whether the last frame no longer shows the state. */
+int ui_stale(void);
+/* Whether something moves so fast that half the pictures would show it. */
+int ui_lively(void);
 /* Call after a change of `ui` from outside. */
 void ui_changed(void);
 /* Draws the next frame over the last one. */

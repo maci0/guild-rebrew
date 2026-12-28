@@ -31,6 +31,7 @@ typedef enum {
 	S_MISSING_LINK,
 	S_NO_EDITION,
 	S_UNKNOWN,
+	S_WRAPPED,
 	S_STARTING,
 	S_RUNNING,
 	S_FIXES_ON,
@@ -59,6 +60,7 @@ typedef enum {
 	S_PORT,
 	S_LAUNCHER,
 	S_MOTION,
+	S_SOUNDS,
 	S_NEEDS_GAME,
 	S_GAMES_TEXT,
 	S_GAMES_EMPTY,
@@ -71,13 +73,16 @@ typedef enum {
 	S_BOTH,
 	S_KNOWN,
 	S_STRANGE,
+	S_STEAM,
 	S_REPAIR,
+	S_IN_USE,
 	S_NOT_A_GAME,
 	S_ADDED,
 	S_E_START,
 	S_E_BYTES,
 	S_E_WRITE,
 	S_E_ALREADY,
+	S_HOLE,
 	S_COUNT
 } StringId;
 
