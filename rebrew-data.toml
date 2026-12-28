@@ -46549,11 +46549,11 @@ placement_method = "link-symbol"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x006b7ea4"]
 type = "void *"
-name = "evt_ConsoleBuffer"
+name = "evt_Console"
 size = 4
 section = ".bss"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T16:23:49+00:00"
 storage_kind = "object"
 file = "src/Develop/Units/script/script.c"
 status = "EXACT"
@@ -62606,11 +62606,11 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x006332c4"]
 type = "void *"
-name = "evt_ConsoleBuffer"
+name = "evt_Console"
 size = 4
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-24T23:36:43+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:20:37+00:00"
 storage_kind = "object"
 file = "src/Develop/Units/script/script.c"
 
@@ -73472,11 +73472,11 @@ storage_kind = "object"
 
 ["GOLDDETL.0x006611c4"]
 type = "void *"
-name = "evt_ConsoleBuffer"
+name = "evt_Console"
 size = 4
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-24T23:36:50+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:20:37+00:00"
 storage_kind = "object"
 file = "src/Develop/Units/script/script.c"
 
@@ -185910,12 +185910,12 @@ storage_kind = "object"
 file = "src/Develop/Units/script/script.c"
 
 ["GOLDDE.0x006332c4"]
-name = "evt_ConsoleBuffer"
+name = "evt_Console"
 type = "void *"
 size = 4
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-24T23:36:46+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:20:37+00:00"
 storage_kind = "object"
 file = "src/Develop/Units/script/script.c"
 

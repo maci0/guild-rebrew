@@ -603,7 +603,7 @@ int ecmd_SetAngle(char** a, float* x, float* y, float* z);
 void evt_ClearScriptFlowState(void);
 void evt_FreeAllScripts(void);
 extern void* evt_CommandEntryTable;
-extern void* evt_ConsoleBuffer;
+extern void* evt_Console;
 int evt_GetScriptCnt(void);
 char* evt_SearchOperator(char* s, int unused, char* end);
 void* evt_FindSymbol(char* ctx, char* name);

@@ -418,6 +418,7 @@
     }
   ],
   "notes": [
+    "The engine stores the 0x400-byte console allocation in evt_Console at GOLDTL 0x0042995f, then frees and clears the pointer in evt_Close at 0x00429886 to 0x00429898. The console buffer is shared by the engine.",
     "Native check of evt_Open (GOLDTL 0x00429920): it allocates 0x64c00 bytes of slots and writes -1 at offset 0x100 of each 0xc98 byte slot (0x00429991 to 0x004299ac). The rest of the function has no branches; it copies the keyword and delimiter spellings into fixed tables.",
     "evt_ExecuteScript only steps a script when its context id at +0x104 is -1 or equals evt_ActiveContextId, or +0xc8c is set, or the exit flag is set, or the text pointer is 0. Even then it returns without a step when the linked scene record at +0xc94 exists and neither its +0x30 nor its +0x2c equals the script context id (evt_ExecuteScript:15-22); this also holds for a script in the exiting state.",
     "StopScript is the script command that raises exit_request for a script handle. It exists as a separate function in GOLD (0x0040b6f0).",

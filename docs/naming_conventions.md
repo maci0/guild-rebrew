@@ -41,6 +41,7 @@ Prefix witnesses in the current source tree:
 | `amt_` | Base `Develop/F3/f3_amt.c` office requests and slot lookups, retained in Gold `DieGildeAddOn/game/aemter.c` |
 | `aimp_`, `aip_` | Base `Develop/F3/f3_ai_politician.c` privilege dispatch and purchase helpers in Gold `DieGildeAddOn/ai/ai_privilegien.c` |
 | `evt_` | `src/Develop/Units/script/script.c`, diagnostic naming `evt_LoadScript` |
+| `evt_Console` | Base v1.01 console pointer. Gold retains the four-byte slot that `evt_Open` sets and `evt_Close` clears in `Units/script/script.c`. |
 | `ecmd_` | `src/Develop/Units/script/commands_d3.c`, diagnostic naming `ecmd_LoadScene` and the base command catalog |
 | `hst_` | `src/Develop/DieGildeAddOn/game/hst_text.c`, diagnostic naming `hst_ParseText_Fake_1st_Pass` (`hst_ParseCommandline_1st_Pass`) |
 | `msx_` | Base v1.01 `Units/Msx/msx.c` names the thread, playback, and fade routines. Gold retains their call relationships. `msx_FindTrack` names the lookup entry. The archive range also covers two separately called helpers with inferred names. |

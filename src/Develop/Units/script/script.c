@@ -163,7 +163,7 @@ char* evt_ScriptSlots = 0;
 char* evt_CurrentScript = 0;
 void* evt_CommandEntryTable = 0;
 int* evt_CommandLineArgs = 0;
-void* evt_ConsoleBuffer = 0;
+void* evt_Console = 0;
 /* 8 bytes no function names in any client: size and split are not known */
 int evt_Unused1 = 0;
 int evt_Unused2 = 0;
@@ -2550,9 +2550,9 @@ void evt_Close(void)
 		m_free_debug(evt_CommandLineArgs);
 		evt_CommandLineArgs = 0;
 	}
-	if (evt_ConsoleBuffer != 0) {
-		m_free_debug(evt_ConsoleBuffer);
-		evt_ConsoleBuffer = 0;
+	if (evt_Console != 0) {
+		m_free_debug(evt_Console);
+		evt_Console = 0;
 	}
 	if (script_Storage.evt_ScriptErrorLog != 0) {
 		m_free_debug(script_Storage.evt_ScriptErrorLog);
@@ -2591,7 +2591,7 @@ int evt_Open(void)
 
 	evt_CommandEntryTable = m_alloc(0x4c00, "evt:command_entry");
 	evt_CommandLineArgs = m_alloc(0x20, "evt:commandLine");
-	evt_ConsoleBuffer = m_alloc(0x400, "evt:console");
+	evt_Console = m_alloc(0x400, "evt:console");
 	script_Storage.evt_ScriptErrorLog = m_alloc(0x1080, "evt:errorline");
 	*(void**) &evt_ScriptSlots = m_alloc(0x64c00, "evt:script");
 	p = *(unsigned long**) &evt_ScriptSlots;
