@@ -165,6 +165,9 @@ not make it a game routine or prove a selected archive provider.
 - Match an earlier global to Gold through its operands and owning storage.
   Preserve the Gold layout and extent. `pf_TTCstTable` grew from five rows to
   six in Gold and changed one inherited cost.
+- Match `nt_Conn` through connection initialization and field accesses, and
+  `nt_CommandTraffic` through the clear and count routines. Gold keeps a
+  24-byte client connection and 106 traffic rows of four dwords in `net.c`.
 - Match `shadow_supermap` through the destroy-and-clear sequence in each Gold
   client. Keep its four-byte pointer in `d3_supermap.c`.
 - Keep attested table names and case, including `BFtextable`, `BFmattable`,

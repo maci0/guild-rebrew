@@ -4779,12 +4779,12 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x01460ae0"]
 file = "src/Develop/Units/net/net.c"
-name = "nt_Connection"
+name = "nt_Conn"
 kind = "GLOBAL"
 type = "NT_CONNECTION"
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-24T23:34:31+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:43:20+00:00"
 size = 24
 storage_kind = "object"
 moved_from = "src/Develop/Units/net/nt_CloseClientConnection.c"
@@ -4803,11 +4803,11 @@ name = "nt_ConnectionClosed"
 kind = "GLOBAL"
 type = "int"
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:53:37+00:00"
+updated_by = "data"
+updated_at = "2026-12-28T20:45:22+00:00"
 size = 4
 storage_kind = "alias"
-backing = "nt_Connection"
+backing = "nt_Conn"
 moved_from = "src/Develop/Units/net/nt_CloseClientConnection.c"
 
 ["GOLD.0x01460af0".verification]
@@ -4820,11 +4820,11 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x01460b00"]
 file = "src/Develop/Units/net/net.c"
-name = "nt_PacketCounts"
+name = "nt_CommandTraffic"
 kind = "GLOBAL"
 type = "unsigned int[106][4]"
-updated_by = "data"
-updated_at = "2026-12-24T23:34:31+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:43:41+00:00"
 section = ".bss"
 size = 1696
 storage_kind = "object"
@@ -29524,31 +29524,31 @@ name = "nt_LocalShardIndex"
 section = ".bss"
 kind = "GLOBAL"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T20:45:31+00:00"
 size = 4
 storage_kind = "alias"
-backing = "nt_Connection"
+backing = "nt_Conn"
 status = "EXACT"
 
 ["GOLDTL.0x014cbcb4".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "d1bc4740f741a02994d0fca250b5676d335221d8f6d6e6d8337b3ea31ff56229"
-definition_hash = "0cf7b989e53909e34282386577b60b2bf580a1acca61d9532f074d7c1bd6e644"
+input_hash = "0482078dd5a48cb396a28fdd1b852908dde763f5d5431eb1ace315a82cdc0844"
+definition_hash = "01dab330c93735ff70d22bbfd1b2dfd01a7ced2e8ecbcc38c912b7141ef9aa0f"
 built_va = "0x14cbcb4"
 placement_method = "backing-offset"
-measured_at = "2026-12-27T09:46:26+00:00"
+measured_at = "2026-12-28T20:45:31+00:00"
 ["GOLD.0x01460af4"]
 type = "unsigned int"
 name = "nt_LocalShardIndex"
 section = ".data"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-23T21:26:41+00:00"
+updated_at = "2026-12-28T20:45:22+00:00"
 size = 4
 note = "Reviewed name ledger GOLDTL.0x014cbcb4: Local client shard index set in command.c and compared to seed % gm_PlayerCount when g_14cbca0 != -1."
 storage_kind = "alias"
-backing = "nt_Connection"
+backing = "nt_Conn"
 
 ["GOLD.0x01460af4".verification]
 status = "DISPLACED"
@@ -31022,11 +31022,11 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLDTL.0x014cbca0"]
 kind = "GLOBAL"
-name = "nt_Connection"
+name = "nt_Conn"
 type = "NT_CONNECTION"
 section = ".bss"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T20:45:31+00:00"
 size = 24
 storage_kind = "object"
 file = "src/Develop/Units/net/net.c"
@@ -33061,12 +33061,12 @@ placement_method = "link-symbol"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x014cbcc0"]
 kind = "GLOBAL"
-name = "nt_PacketCounts"
+name = "nt_CommandTraffic"
 type = "unsigned int[106][4]"
 section = ".bss"
 size = 1696
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T20:45:31+00:00"
 storage_kind = "object"
 file = "src/Develop/Units/net/net.c"
 status = "EXACT"
@@ -33185,19 +33185,19 @@ type = "int"
 section = ".data"
 size = 4
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T20:45:31+00:00"
 storage_kind = "alias"
-backing = "nt_Connection"
+backing = "nt_Conn"
 status = "EXACT"
 
 ["GOLDTL.0x014cbcb0".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "263d65a5d1f526000c5dae44228d094efc7ad090d88f713bbf1f680e824005cf"
-definition_hash = "b33eb607ef41c1fdca5f79cbadcb0fd4f26fb4615854ec426d27021c36d724a9"
+input_hash = "924a455e4f8723fa2daeee58fef6af18e23cf920f9cebcbc90d71ff7c6e52d34"
+definition_hash = "b9bfa2865208bfbee211b0815c877e763ce89b8e2d971bbfba370762f9533429"
 built_va = "0x14cbcb0"
 placement_method = "backing-offset"
-measured_at = "2026-12-27T09:46:26+00:00"
+measured_at = "2026-12-28T20:45:31+00:00"
 ["GOLDTL.0x006b7d40"]
 kind = "GLOBAL"
 name = "nt_WsaInitialized"
@@ -35885,12 +35885,12 @@ updated_at = "2026-12-24T23:38:57+00:00"
 
 ["GOLDDETL.0x01470ba0"]
 kind = "GLOBAL"
-name = "nt_Connection"
+name = "nt_Conn"
 type = "NT_CONNECTION"
 section = ".bss"
 size = 24
-updated_by = "data"
-updated_at = "2026-12-24T23:34:39+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:43:20+00:00"
 storage_kind = "object"
 file = "src/Develop/Units/net/net.c"
 
@@ -35911,9 +35911,9 @@ type = "int"
 section = ".data"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-23T21:26:50+00:00"
+updated_at = "2026-12-28T20:45:22+00:00"
 storage_kind = "alias"
-backing = "nt_Connection"
+backing = "nt_Conn"
 
 ["GOLDDETL.0x00661060"]
 kind = "GLOBAL"
@@ -36853,9 +36853,9 @@ type = "unsigned int"
 section = ".data"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-23T21:26:50+00:00"
+updated_at = "2026-12-28T20:45:22+00:00"
 storage_kind = "alias"
-backing = "nt_Connection"
+backing = "nt_Conn"
 
 ["GOLDDETL.0x0071d095"]
 kind = "GLOBAL"
@@ -44580,19 +44580,19 @@ name = "nt_RecvBuffer"
 size = 4
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T20:45:31+00:00"
 storage_kind = "alias"
-backing = "nt_Connection"
+backing = "nt_Conn"
 status = "EXACT"
 
 ["GOLDTL.0x014cbca4".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "b84ff526ce12ec5f2dfea21931a9d70af7c67f4562b2c1c9ce533f3ef7e8b127"
-definition_hash = "6155f5f8e019d0df0abf25825b6f0ebf4b36b238abb4ad3cd2624596ed1172c5"
+input_hash = "46b6bb76d1c7f6789c3e56b76130b8350b1ad44ac71428ebd86b9ff7bece2d3d"
+definition_hash = "5b01d1f5ee320ae9f789c760ce98e1c3f44b221814f9a06624288dc3c7e52ec5"
 built_va = "0x14cbca4"
 placement_method = "backing-offset"
-measured_at = "2026-12-27T09:46:26+00:00"
+measured_at = "2026-12-28T20:45:31+00:00"
 ["GOLDTL.0x006772c0"]
 type = "int"
 name = "io_MouseBottomBound"
@@ -61747,9 +61747,9 @@ name = "nt_RecvBuffer"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-23T21:26:41+00:00"
+updated_at = "2026-12-28T20:45:22+00:00"
 storage_kind = "alias"
-backing = "nt_Connection"
+backing = "nt_Conn"
 
 ["GOLD.0x01460ae4".verification]
 status = "DISPLACED"
@@ -72559,9 +72559,9 @@ name = "nt_RecvBuffer"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-23T21:26:50+00:00"
+updated_at = "2026-12-28T20:45:22+00:00"
 storage_kind = "alias"
-backing = "nt_Connection"
+backing = "nt_Conn"
 
 ["GOLDDETL.0x0062222c"]
 type = "int"
@@ -99922,9 +99922,9 @@ name = "nt_SendBuffer"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-23T21:26:41+00:00"
+updated_at = "2026-12-28T20:45:22+00:00"
 storage_kind = "alias"
-backing = "nt_Connection"
+backing = "nt_Conn"
 
 ["GOLD.0x01460ae8".verification]
 status = "DISPLACED"
@@ -99940,9 +99940,9 @@ name = "nt_RecvOffset"
 size = 2
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-23T21:26:41+00:00"
+updated_at = "2026-12-28T20:45:22+00:00"
 storage_kind = "alias"
-backing = "nt_Connection"
+backing = "nt_Conn"
 
 ["GOLD.0x01460aec".verification]
 status = "DISPLACED"
@@ -99958,9 +99958,9 @@ name = "nt_SendOffset"
 size = 2
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-23T21:26:41+00:00"
+updated_at = "2026-12-28T20:45:22+00:00"
 storage_kind = "alias"
-backing = "nt_Connection"
+backing = "nt_Conn"
 
 ["GOLD.0x01460aee".verification]
 status = "DISPLACED"
@@ -126957,57 +126957,57 @@ name = "nt_SendBuffer"
 size = 4
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T20:45:31+00:00"
 storage_kind = "alias"
-backing = "nt_Connection"
+backing = "nt_Conn"
 status = "EXACT"
 
 ["GOLDTL.0x014cbca8".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "5e7c0b0aa7d43a162f342e5cbce32822c6e54c4e47c800d9954c8f3962be8e18"
-definition_hash = "cb427136a54eed25a8092c31cc408a167f62580fae0485a4dcf5542039858aaf"
+input_hash = "dd559a6ea6e52caaf54db48b3f5415b5a5bf60b5ea76b231d44370f133c9d83e"
+definition_hash = "bdeafeb2e8185670ad4105e52f4436b174bf4ebec41c716509d9cdb5162b0c87"
 built_va = "0x14cbca8"
 placement_method = "backing-offset"
-measured_at = "2026-12-27T09:46:26+00:00"
+measured_at = "2026-12-28T20:45:31+00:00"
 ["GOLDTL.0x014cbcac"]
 type = "unsigned short"
 name = "nt_RecvOffset"
 size = 2
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T20:45:31+00:00"
 storage_kind = "alias"
-backing = "nt_Connection"
+backing = "nt_Conn"
 status = "EXACT"
 
 ["GOLDTL.0x014cbcac".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "f6263c027c3be242ff55737ebdd1ec6ad77aea738b2184d7a46b3b5c04ddaf37"
-definition_hash = "1a6973b14344491040e4ae465b79b5840d362ecc3e3130486c105b5ec7e17edd"
+input_hash = "91bf55559f00d2af9f0541ba1b3ce5723a7a0adde95bed6a462d34ff63062b6f"
+definition_hash = "aeee119e777a227f862a465d1642bc198ff380a52d74febd4b46d3a67cf27230"
 built_va = "0x14cbcac"
 placement_method = "backing-offset"
-measured_at = "2026-12-27T09:46:26+00:00"
+measured_at = "2026-12-28T20:45:31+00:00"
 ["GOLDTL.0x014cbcae"]
 type = "unsigned short"
 name = "nt_SendOffset"
 size = 2
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T20:45:31+00:00"
 storage_kind = "alias"
-backing = "nt_Connection"
+backing = "nt_Conn"
 status = "EXACT"
 
 ["GOLDTL.0x014cbcae".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "1a884ce2a425c98de5449dfb142c6be9e81055b0c3dd6bf639dab6bc9f3e6f96"
-definition_hash = "72b5a14aab2419c6c01d3e97e45ce3a9e64c3d44e4cb357d5ca4c3e09198db56"
+input_hash = "ac7a05017c5d66a0e8ff83aa241aa0bf96ffa6f78fd941d94f203563ed84c92c"
+definition_hash = "45009c531db6f598178b9e7c9d3068be65066d6d5a8c8fa35a69c0f05f470439"
 built_va = "0x14cbcae"
 placement_method = "backing-offset"
-measured_at = "2026-12-27T09:46:26+00:00"
+measured_at = "2026-12-28T20:45:31+00:00"
 ["GOLDTL.0x014cc5b8"]
 type = "unsigned short"
 name = "main_MovieWindowClassAtom"
@@ -140182,9 +140182,9 @@ name = "nt_SendBuffer"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-23T21:26:50+00:00"
+updated_at = "2026-12-28T20:45:22+00:00"
 storage_kind = "alias"
-backing = "nt_Connection"
+backing = "nt_Conn"
 
 ["GOLDDETL.0x01470bac"]
 type = "unsigned short"
@@ -140192,9 +140192,9 @@ name = "nt_RecvOffset"
 size = 2
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-23T21:26:50+00:00"
+updated_at = "2026-12-28T20:45:22+00:00"
 storage_kind = "alias"
-backing = "nt_Connection"
+backing = "nt_Conn"
 
 ["GOLDDETL.0x01470bae"]
 type = "unsigned short"
@@ -140202,9 +140202,9 @@ name = "nt_SendOffset"
 size = 2
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-23T21:26:50+00:00"
+updated_at = "2026-12-28T20:45:22+00:00"
 storage_kind = "alias"
-backing = "nt_Connection"
+backing = "nt_Conn"
 
 ["GOLDDETL.0x014714b8"]
 type = "unsigned short"
@@ -193478,14 +193478,14 @@ updated_at = "2026-12-24T23:34:36+00:00"
 file = "src/Develop/Units/net/net.c"
 
 ["GOLDDE.0x01460ae0"]
-name = "nt_Connection"
+name = "nt_Conn"
 type = "NT_CONNECTION"
 size = 24
 section = ".bss"
 kind = "GLOBAL"
 storage_kind = "object"
-updated_by = "data"
-updated_at = "2026-12-24T23:34:36+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:43:20+00:00"
 file = "src/Develop/Units/net/net.c"
 
 ["GOLDDE.0x01460ae4"]
@@ -193495,8 +193495,8 @@ size = 4
 section = ".data"
 storage_kind = "alias"
 updated_by = "data"
-updated_at = "2026-12-23T21:26:45+00:00"
-backing = "nt_Connection"
+updated_at = "2026-12-28T20:45:22+00:00"
+backing = "nt_Conn"
 
 ["GOLDDE.0x01460ae8"]
 name = "nt_SendBuffer"
@@ -193505,8 +193505,8 @@ size = 4
 section = ".data"
 storage_kind = "alias"
 updated_by = "data"
-updated_at = "2026-12-23T21:26:45+00:00"
-backing = "nt_Connection"
+updated_at = "2026-12-28T20:45:22+00:00"
+backing = "nt_Conn"
 
 ["GOLDDE.0x01460aec"]
 name = "nt_RecvOffset"
@@ -193515,8 +193515,8 @@ size = 2
 section = ".data"
 storage_kind = "alias"
 updated_by = "data"
-updated_at = "2026-12-23T21:26:45+00:00"
-backing = "nt_Connection"
+updated_at = "2026-12-28T20:45:22+00:00"
+backing = "nt_Conn"
 
 ["GOLDDE.0x01460aee"]
 name = "nt_SendOffset"
@@ -193525,8 +193525,8 @@ size = 2
 section = ".data"
 storage_kind = "alias"
 updated_by = "data"
-updated_at = "2026-12-23T21:26:45+00:00"
-backing = "nt_Connection"
+updated_at = "2026-12-28T20:45:22+00:00"
+backing = "nt_Conn"
 
 ["GOLDDE.0x01460af0"]
 name = "nt_ConnectionClosed"
@@ -193536,8 +193536,8 @@ section = ".data"
 kind = "GLOBAL"
 storage_kind = "alias"
 updated_by = "data"
-updated_at = "2026-12-23T21:26:45+00:00"
-backing = "nt_Connection"
+updated_at = "2026-12-28T20:45:22+00:00"
+backing = "nt_Conn"
 
 ["GOLDDE.0x01460af4"]
 name = "nt_LocalShardIndex"
@@ -193547,18 +193547,18 @@ section = ".data"
 kind = "GLOBAL"
 storage_kind = "alias"
 updated_by = "data"
-updated_at = "2026-12-23T21:26:45+00:00"
-backing = "nt_Connection"
+updated_at = "2026-12-28T20:45:22+00:00"
+backing = "nt_Conn"
 
 ["GOLDDE.0x01460b00"]
-name = "nt_PacketCounts"
+name = "nt_CommandTraffic"
 type = "unsigned int[106][4]"
 size = 1696
 section = ".bss"
 kind = "GLOBAL"
 storage_kind = "object"
-updated_by = "data"
-updated_at = "2026-12-24T23:34:36+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:43:41+00:00"
 file = "src/Develop/Units/net/net.c"
 
 ["GOLDDE.0x014611a0"]
@@ -220081,14 +220081,14 @@ updated_by = "data"
 updated_at = "2026-12-26T04:58:06+00:00"
 
 ["GOLDDETL.0x01470bc0"]
-name = "nt_PacketCounts"
+name = "nt_CommandTraffic"
 type = "unsigned int[106][4]"
 size = 1696
 storage_kind = "object"
 section = ".bss"
 file = "src/Develop/Units/net/net.c"
-updated_by = "data"
-updated_at = "2026-12-24T23:34:39+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:43:41+00:00"
 
 ["GOLDDETL.0x01471260"]
 name = "msx_rootPath"

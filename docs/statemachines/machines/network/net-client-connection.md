@@ -10,7 +10,7 @@ The game client's single TCP connection to the game server. nt_InitTCP opens it 
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| lifecycle | 2 (Feature) | 3 | 11 | `nt_ClientSocket, nt_ConnectionClosed, nt_WsaInitialized` |
+| lifecycle | 2 (Feature) | 3 | 11 | `nt_Conn.socket, nt_Conn.closed, nt_WsaInitialized` |
 
 Reviewed: a second reader compared every transition with the code.
 

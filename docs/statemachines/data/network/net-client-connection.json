@@ -6,7 +6,7 @@
   "subsystem": "network",
   "kind": "lifecycle",
   "summary": "The game client's single TCP connection to the game server. nt_InitTCP opens it at game start, nt_Recv and nt_Send close it on a socket error or when the server closes, and nt_Exit closes it at shutdown. The command layer tests nt_ClientSocket and nt_ConnectionClosed to tell single player, connected and lost.",
-  "stateVar": "nt_ClientSocket, nt_ConnectionClosed, nt_WsaInitialized",
+  "stateVar": "nt_Conn.socket, nt_Conn.closed, nt_WsaInitialized",
   "sources": [
     {
       "function": "nt_InitTCP",

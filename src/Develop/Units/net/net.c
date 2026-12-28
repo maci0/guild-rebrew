@@ -608,15 +608,15 @@ unsigned int nt_SentBytes = 0;
 unsigned int nt_SentPacketCount = 0;
 
 int nt_LastRecvSequence;
-NT_CONNECTION nt_Connection;
+NT_CONNECTION nt_Conn;
 /* Per packet type: received packets, received bytes, sent packets, sent bytes. */
-unsigned int nt_PacketCounts[0x6a][4];
+unsigned int nt_CommandTraffic[0x6a][4];
 
 /* ADDRESS: GOLDDETL 0x0041dad0 */
 /* ADDRESS: GOLDDE 0x004247e0 */
 void nt_ClearTraffic(void)
 {
-	memset(nt_PacketCounts, 0, sizeof(nt_PacketCounts));
+	memset(nt_CommandTraffic, 0, sizeof(nt_CommandTraffic));
 	nt_ReceivedPacketCount = 0;
 	nt_ReceivedBytes = 0;
 	nt_SentPacketCount = 0;
@@ -631,8 +631,8 @@ void nt_CountTraffic(unsigned char* packetData, unsigned int packetLength, char 
 
 	if (packetData != 0 && packetLength > *packetData && *packetData < 0x6a) {
 		packet_count_column = wasReceived ? 0 : 2;
-		nt_PacketCounts[*packetData][packet_count_column]++;
-		nt_PacketCounts[*packetData][packet_count_column + 1] += packetLength;
+		nt_CommandTraffic[*packetData][packet_count_column]++;
+		nt_CommandTraffic[*packetData][packet_count_column + 1] += packetLength;
 	}
 }
 
@@ -658,14 +658,14 @@ void nt_LogTraffic(void)
 			statsLine,
 			"%u. Recv: %u Packets (%02f%%) w/ %u bytes (%02f%%), Send: %u Packets (%02f%%) w/ %u bytes (%02f%%)",
 			packetType,
-			nt_PacketCounts[packetType][0],
-			((double) nt_PacketCounts[packetType][0] * 100.0) / nt_ReceivedPacketCount,
-			nt_PacketCounts[packetType][1],
-			((double) nt_PacketCounts[packetType][1] * 100.0) / nt_ReceivedBytes,
-			nt_PacketCounts[packetType][2],
-			((double) nt_PacketCounts[packetType][2] * 100.0) / nt_SentPacketCount,
-			nt_PacketCounts[packetType][3],
-			((double) nt_PacketCounts[packetType][3] * 100.0) / nt_SentBytes
+			nt_CommandTraffic[packetType][0],
+			((double) nt_CommandTraffic[packetType][0] * 100.0) / nt_ReceivedPacketCount,
+			nt_CommandTraffic[packetType][1],
+			((double) nt_CommandTraffic[packetType][1] * 100.0) / nt_ReceivedBytes,
+			nt_CommandTraffic[packetType][2],
+			((double) nt_CommandTraffic[packetType][2] * 100.0) / nt_SentPacketCount,
+			nt_CommandTraffic[packetType][3],
+			((double) nt_CommandTraffic[packetType][3] * 100.0) / nt_SentBytes
 		);
 	}
 }

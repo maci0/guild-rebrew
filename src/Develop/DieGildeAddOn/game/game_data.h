@@ -180,7 +180,7 @@ extern int nt_ClientSocket;
 extern int nt_ConnectionClosed;
 #else
 struct NT_CONNECTION;
-extern struct NT_CONNECTION nt_Connection;
+extern struct NT_CONNECTION nt_Conn;
 #endif
 extern const int ai_SlotSearchStepTable[];
 extern const int ai_SmallCellSearchSteps[];
