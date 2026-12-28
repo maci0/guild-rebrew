@@ -283,10 +283,12 @@ own contracts. `can_mipmap` keeps its one-byte storage in `d3_d3d.c`.
 
 Base v1.01 `Units/d3/d3_io.c` names the mesh loaders, stock lookup and
 attachment helpers. Gold calls and reference counts corroborate these roles.
-The original directory setter names and declaration positions in
-`d3_object.h` preserve Gold compiler output. The stock and attachment
+DirectDraw uses the archived `d3_InitObjectDir` spelling for its object
+directory setter. T&L keeps `d3_SetObjectBasePath`. Keep both declarations
+in their original positions in `d3_object.h`. Combining the spellings
+changed compiled bytes in the earlier trial. The stock and attachment
 names and the 256-byte `d3_AnimDir` spelling keep all six raw links
-identical with these declarations in place.
+identical in this layout.
 
 ### Binary scene parser
 

@@ -1420,7 +1420,7 @@ int main_CreateGameWindowAndDevice(int mode)
 			gm_ApplyGameSettings();
 			d3_SetTextureRootPath((int) "textures/");
 			strcpy(d3_AnimDir, "animations/");
-			d3_SetAnimDir((int) "objects/");
+			d3_InitObjectDir((int) "objects/");
 			strcpy(d3_GroupsPath, "groups/");
 			strcpy(evt_ScriptPath, "scripts/");
 			sprintf(d2_FormsPath, "forms\\");

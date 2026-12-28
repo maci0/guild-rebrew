@@ -86,6 +86,8 @@ corroborate each name with its effect or a surviving diagnostic.
 Use an earlier build's symbol spelling after matching the routine by behavior,
 call relationships and native order. Prefer an attested Gold spelling when it
 differs. Strip Watcom name decoration and resolve the Gold address independently.
+Base `d3_InitObjectDir_` supplies the DirectDraw setter spelling. Gold T&L
+keeps its separate `d3_SetObjectBasePath` name.
 Gold diagnostics establish the case of `ch_Updatelowpoly`. The decoded Base
 symbol `vfs_Init_` establishes the initializer spelling. Base and Gold both
 use lowercase `vfs_init` in the diagnostic, whose literal bytes are preserved.

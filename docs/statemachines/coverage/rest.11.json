@@ -194,9 +194,9 @@
     "reason": "Copies a position and rotation into the active camera object."
   },
   {
-    "functions": ["d3_SetAnimDir"],
+    "functions": ["d3_InitObjectDir"],
     "verdict": "stateless",
-    "reason": "Stores the VFS directory node for the given animation path."
+    "reason": "DirectDraw setter that stores the VFS directory node for the object base path."
   },
   {
     "functions": ["d3_SetCameraHeightFraction"],

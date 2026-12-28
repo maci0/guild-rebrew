@@ -607,7 +607,7 @@ int d3_ObjectBasePathDir;
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLDDE 0x0044c510 */
-void d3_SetAnimDir(int a)
+void d3_InitObjectDir(int a)
 {
 	*(void**) &d3_ObjectBasePathDir = vfs_TFindDir((char*) a, vfs_RootDir);
 }

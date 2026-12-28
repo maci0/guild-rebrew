@@ -494,7 +494,7 @@ char* d3a_GetStrongest(char* a);
 int d3_SelectDisplayMode(int count, char* list);
 void d3_SelectTavernCardTableCity(void);
 void d3_SetActiveCamera(char* camera);
-void d3_SetAnimDir(int a);
+void d3_InitObjectDir(int a);
 void d3_SetAnimFrame(int object, char* animState, int index);
 void d3_SetCameraHeightFraction(float t);
 void d3_SetExteriorLightingDefaults(void);
