@@ -126,7 +126,7 @@
       "calls": [
         "d3s_CacheGet"
       ],
-      "doc": "Texture size starts at d3_ShadowTextureSize and doubles for each of two d3_ShadowSizeThresholds the model size passes, capped at d3_ShadowMaxTextureSize. The stored light direction starts at zero, so when the texture is ready the shadow is rendered and submitted in the same update.",
+      "doc": "Texture size starts at d3_ShadowTextureSize and doubles for each of two d3s_size_table the model size passes, capped at d3_ShadowMaxTextureSize. The stored light direction starts at zero, so when the texture is ready the shadow is rendered and submitted in the same update.",
       "src": "CalculateShadow:81"
     },
     {

@@ -1166,9 +1166,9 @@ void d3_ClearSceneState(void)
 #ifdef REBREW_GOLD
 	d3_SceneFogDistance = 200.0f;
 #endif
-	d3_SceneAmbientColor.x = 200.0f;
-	d3_SceneAmbientColor.y = 200.0f;
-	d3_SceneAmbientColor.z = 200.0f;
+	d3l_AmbColor.x = 200.0f;
+	d3l_AmbColor.y = 200.0f;
+	d3l_AmbColor.z = 200.0f;
 	for (i = 0; i < 6; i++) {
 		((Pal_1041d20*) d3_interface_Globals.d3_ActiveFogPalette)[i].color = 0;
 		((Pal_1041d20*) d3_interface_Globals.d3_ActiveFogPalette)[i].f8 = 0.0f;
@@ -1176,9 +1176,9 @@ void d3_ClearSceneState(void)
 	}
 	n = 0x48;
 	for (i = 0; i < 7; i++) {
-		((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[i].a.x = d3_SceneAmbientColor.x;
-		((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[i].a.y = d3_SceneAmbientColor.y;
-		((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[i].a.z = d3_SceneAmbientColor.z;
+		((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[i].a.x = d3l_AmbColor.x;
+		((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[i].a.y = d3l_AmbColor.y;
+		((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[i].a.z = d3l_AmbColor.z;
 		((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[i].b.x = d3_SceneLightingVec.x;
 		((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[i].b.y = d3_SceneLightingVec.y;
 		((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[i].b.z = d3_SceneLightingVec.z;
@@ -1582,9 +1582,9 @@ char d3_SelectSceneContext(int index, char force)
 		((SceneCtx4432d0*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].fac = d3_CurrentFloor;
 		((SceneCtx4432d0*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].fb8 = d3_ActiveSky;
 		((SceneCtx4432d0*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].f3d8 = d3_UniverseStateFlags;
-		((SceneCtx4432d0*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].fbc = d3_SceneAmbientColor.x;
-		((SceneCtx4432d0*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].fc0 = d3_SceneAmbientColor.y;
-		((SceneCtx4432d0*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].fc4 = d3_SceneAmbientColor.z;
+		((SceneCtx4432d0*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].fbc = d3l_AmbColor.x;
+		((SceneCtx4432d0*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].fc0 = d3l_AmbColor.y;
+		((SceneCtx4432d0*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].fc4 = d3l_AmbColor.z;
 		((SceneCtx4432d0*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].fc8 = d3_SceneLightingVec.x;
 		((SceneCtx4432d0*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].fcc = d3_SceneLightingVec.y;
 		((SceneCtx4432d0*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].fd0 = d3_SceneLightingVec.z;
@@ -1722,16 +1722,15 @@ char d3_SelectSceneContext(int index, char force)
 		d3_SceneFogMode = ((SceneCtx4432d0*) d3_SceneCtxData.d3_Universes)[index].f3cc;
 		d3_SceneFogFlags = ((SceneCtx4432d0*) d3_SceneCtxData.d3_Universes)[index].f3d0;
 		d3_UniverseStateFlags = ((SceneCtx4432d0*) d3_SceneCtxData.d3_Universes)[index].f3d8;
-		d3_SceneAmbientColor.x = ((SceneCtx4432d0*) d3_SceneCtxData.d3_Universes)[index].fbc;
-		d3_SceneAmbientColor.y = ((SceneCtx4432d0*) d3_SceneCtxData.d3_Universes)[index].fc0;
-		d3_SceneAmbientColor.z = ((SceneCtx4432d0*) d3_SceneCtxData.d3_Universes)[index].fc4;
+		d3l_AmbColor.x = ((SceneCtx4432d0*) d3_SceneCtxData.d3_Universes)[index].fbc;
+		d3l_AmbColor.y = ((SceneCtx4432d0*) d3_SceneCtxData.d3_Universes)[index].fc0;
+		d3l_AmbColor.z = ((SceneCtx4432d0*) d3_SceneCtxData.d3_Universes)[index].fc4;
 		d3_SceneLightingVec.x = ((SceneCtx4432d0*) d3_SceneCtxData.d3_Universes)[index].fc8;
 		d3_ActiveCamera = 0;
 		d3_SceneLightingVec.y = ((SceneCtx4432d0*) d3_SceneCtxData.d3_Universes)[index].fcc;
 		d3_SceneLightingVec.z = ((SceneCtx4432d0*) d3_SceneCtxData.d3_Universes)[index].fd0;
 #ifdef REBREW_GOLD
-		d3_SceneFogDistance =
-			d3_SceneAmbientColor.x * 0.3f + d3_SceneAmbientColor.y * 0.59f + d3_SceneAmbientColor.z * 0.11f;
+		d3_SceneFogDistance = d3l_AmbColor.x * 0.3f + d3l_AmbColor.y * 0.59f + d3l_AmbColor.z * 0.11f;
 #endif
 		{
 			int cn = 0x48;
@@ -3675,10 +3674,10 @@ void d3_CaptureSceneLightingPreset(unsigned presetIndex, int visitFilter, char s
 	}
 	d3_EnumObjectsUniverse(d3_ActiveScene, 0, visitFilter, (void*) d3_SaveObjectKeyframe, (void*) presetIndex);
 	base = presetIndex * 96;
-	t1 = *(int*) &d3_SceneAmbientColor.x;
-	t2 = *(int*) &d3_SceneAmbientColor.y;
+	t1 = *(int*) &d3l_AmbColor.x;
+	t2 = *(int*) &d3l_AmbColor.y;
 	*(int*) (base + ((int) d3_CurrentLightingPreset)) = t1;
-	t1 = *(int*) &d3_SceneAmbientColor.z;
+	t1 = *(int*) &d3l_AmbColor.z;
 	*(int*) (base + ((int) d3_CurrentLightingPreset + 0x4)) = t2;
 	t2 = *(int*) &d3_SceneLightingVec.x;
 	*(int*) (base + ((int) d3_CurrentLightingPreset + 0x8)) = t1;
@@ -3727,15 +3726,14 @@ char d3_BlendSceneLightingPreset(unsigned int slot, float t, float scale, int up
 	c[0] = ((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[n].a.x - ((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[slot].a.x;
 	c[1] = ((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[n].a.y - ((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[slot].a.y;
 	c[2] = ((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[n].a.z - ((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[slot].a.z;
-	d3_SceneAmbientColor.x = c[0] * t + ((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[slot].a.x;
-	d3_SceneAmbientColor.y = c[1] * t + ((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[slot].a.y;
-	d3_SceneAmbientColor.z = c[2] * t + ((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[slot].a.z;
-	d3_SceneAmbientColor.x *= scale;
-	d3_SceneAmbientColor.y *= scale;
-	d3_SceneAmbientColor.z *= scale;
+	d3l_AmbColor.x = c[0] * t + ((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[slot].a.x;
+	d3l_AmbColor.y = c[1] * t + ((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[slot].a.y;
+	d3l_AmbColor.z = c[2] * t + ((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[slot].a.z;
+	d3l_AmbColor.x *= scale;
+	d3l_AmbColor.y *= scale;
+	d3l_AmbColor.z *= scale;
 #ifdef REBREW_GOLD
-	d3_SceneFogDistance =
-		d3_SceneAmbientColor.x * 0.3f + d3_SceneAmbientColor.y * 0.59f + d3_SceneAmbientColor.z * 0.11f;
+	d3_SceneFogDistance = d3l_AmbColor.x * 0.3f + d3l_AmbColor.y * 0.59f + d3l_AmbColor.z * 0.11f;
 #endif
 	c[0] = ((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[n].b.x - ((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[slot].b.x;
 	c[1] = ((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[n].b.y - ((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[slot].b.y;

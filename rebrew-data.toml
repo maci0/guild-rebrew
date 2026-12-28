@@ -1483,13 +1483,13 @@ placement_method = "link-symbol"
 measured_at = "2026-12-21T08:14:45+00:00"
 ["GOLD.0x005fcc78"]
 file = "src/Develop/Units/d3/d3_light.c"
-name = "d3_SceneAmbientColor"
+name = "d3l_AmbColor"
 kind = "GLOBAL"
 type = "VECTOR3"
 section = ".data"
 note = "Accessed three-float view (12 bytes). Complete backing allocation extent and storage owner unresolved; extern declaration only."
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:21:32+00:00"
 size = 12
 storage_kind = "object"
 moved_from = "src/Develop/Units/d3/d3_ClearSceneState.c"
@@ -1508,40 +1508,40 @@ type = "float"
 size = 4
 section = ".data"
 storage_kind = "alias"
-backing = "d3_SceneAmbientColor"
+backing = "d3l_AmbColor"
 note = "Four-byte interior view at backing offset 4; native base 0x5fcc78. Allocation extent and storage owner unresolved; not an independent allocation."
 updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_at = "2026-12-28T14:24:40+00:00"
+status = "EXACT"
 
 ["GOLD.0x005fcc7c".verification]
-status = "DISPLACED"
+status = "EXACT"
 writer = "verify"
-input_hash = "82f38297ae8a7e7d9f62aa9a16311d8dfabb9417af48d5d08321a60485ca809f"
-definition_hash = "fa1f81f4518114ffa85d55a7be00851141cd3e716083ebdd15813bfd8f5899b6"
-built_va = "0x6211c8"
-placement_method = "link-symbol"
-measured_at = "2026-12-17T23:57:07+00:00"
+input_hash = "db5664dc2d1983d00b6d64512101fcb7c6d8f9d5ea2c90cbe4bb8e44db8d04c9"
+definition_hash = "da40c0e654ac86be29051668dc7579533b3527245c8a2582746f2f00062e6ed0"
+built_va = "0x5fcc7c"
+placement_method = "backing-offset"
+measured_at = "2026-12-28T14:24:40+00:00"
 ["GOLD.0x005fcc80"]
 name = "d3_SceneAmbientColorB"
 type = "float"
 size = 4
 section = ".data"
 storage_kind = "alias"
-backing = "d3_SceneAmbientColor"
+backing = "d3l_AmbColor"
 note = "Four-byte interior view at backing offset 8; native base 0x5fcc78. Allocation extent and storage owner unresolved; not an independent allocation."
 updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_at = "2026-12-28T14:24:40+00:00"
+status = "EXACT"
 
 ["GOLD.0x005fcc80".verification]
-status = "DISPLACED"
+status = "EXACT"
 writer = "verify"
-input_hash = "a9a5a198da1d1afb5d84a7ca35c2292318204b45a0ba925cff32beee1b325212"
-definition_hash = "9bb302bf130dfb6a712eb67362d7b3dc6266b83653d22e0f4139946a58ad3952"
-built_va = "0x6211c4"
-placement_method = "link-symbol"
-measured_at = "2026-12-17T23:57:07+00:00"
+input_hash = "bb45362ef8a543a6470a50a5520c455ed9bf99c8741fe4aac1dd8a2f989e8f33"
+definition_hash = "98ca06edc43d59c7a67cdfbec9568c037537a8b7855bf290832ff18d4366dedd"
+built_va = "0x5fcc80"
+placement_method = "backing-offset"
+measured_at = "2026-12-28T14:24:40+00:00"
 ["GOLD.0x005fcfa0"]
 file = "src/Develop/Units/d3/d3_supermap.c"
 name = "d3_TerrainSurfaceNames"
@@ -26068,12 +26068,12 @@ placement_method = "link-symbol"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x0067bbdc"]
 type = "VECTOR3"
-name = "d3_SceneAmbientColor"
+name = "d3l_AmbColor"
 section = ".data"
 file = "src/Develop/Units/d3/d3_d3d.c"
 note = "Type conflict canonicalized: majority .c declaration 'VECTOR3' (7 of 8 .c files)."
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T14:24:40+00:00"
 size = 12
 storage_kind = "object"
 moved_from = "src/Develop/Units/d3/d3_BeginScenePass.c"
@@ -32608,19 +32608,19 @@ size = 4
 type = "float"
 section = ".data"
 storage_kind = "alias"
-backing = "d3_SceneAmbientColor"
+backing = "d3l_AmbColor"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T14:24:40+00:00"
 status = "EXACT"
 
 ["GOLDTL.0x0067bbe0".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "8d48387284da06c92c7f8e22c4dde141466079037417895f92c604ab4a8d0ca9"
-definition_hash = "4fde2363d911c4a2f9b5efe25b922969b68559e795e8abefe6ce450a6a357eed"
+input_hash = "2c227b62783013e87ddc0c13a82f7c8cc57a3186296fb6ebc3bc9af78aa4b736"
+definition_hash = "d368e045e871b4e31c213f73e30f04a96621a5581a0025df8e73662e191d5723"
 built_va = "0x67bbe0"
 placement_method = "backing-offset"
-measured_at = "2026-12-27T09:46:26+00:00"
+measured_at = "2026-12-28T14:24:40+00:00"
 ["GOLDTL.0x0067bbe4"]
 kind = "GLOBAL"
 name = "d3_SceneAmbientColorB"
@@ -32628,19 +32628,19 @@ size = 4
 type = "float"
 section = ".data"
 storage_kind = "alias"
-backing = "d3_SceneAmbientColor"
+backing = "d3l_AmbColor"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T14:24:40+00:00"
 status = "EXACT"
 
 ["GOLDTL.0x0067bbe4".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "35a47a24b01ef4bafbbc6e0b5e58f9ff0d246227ba3c12af82de3f1321e85016"
-definition_hash = "d70ae344a5d1b388908c6b1e6bdaab16d0758fb09cd45992fad6e3e978838bba"
+input_hash = "ef53931b31f3b6ce0e9d56d9bc74be8c8feef6e4a59e9053997b5c95a77982e9"
+definition_hash = "e23ab6a46fe9e8a15332db9b9d6efb2af380efaf6ce13ee18de4b1dedc4e6499"
 built_va = "0x67bbe4"
 placement_method = "backing-offset"
-measured_at = "2026-12-27T09:46:26+00:00"
+measured_at = "2026-12-28T14:24:40+00:00"
 ["GOLDTL.0x00676924"]
 kind = "GLOBAL"
 name = "evt_CameraFlightErrStr"
@@ -35343,12 +35343,12 @@ updated_at = "2026-12-19T05:56:15+00:00"
 
 ["GOLDDETL.0x00626494"]
 kind = "GLOBAL"
-name = "d3_SceneAmbientColor"
+name = "d3l_AmbColor"
 type = "VECTOR3"
 section = ".data"
 size = 12
-updated_by = "data"
-updated_at = "2026-12-08T11:43:15+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:21:32+00:00"
 storage_kind = "object"
 
 ["GOLDDETL.0x00626498"]
@@ -35358,9 +35358,9 @@ size = 4
 type = "float"
 section = ".data"
 storage_kind = "alias"
-backing = "d3_SceneAmbientColor"
+backing = "d3l_AmbColor"
 updated_by = "data"
-updated_at = "2026-12-08T07:20:01+00:00"
+updated_at = "2026-12-28T14:21:45+00:00"
 
 ["GOLDDETL.0x0062649c"]
 kind = "GLOBAL"
@@ -35369,9 +35369,9 @@ size = 4
 type = "float"
 section = ".data"
 storage_kind = "alias"
-backing = "d3_SceneAmbientColor"
+backing = "d3l_AmbColor"
 updated_by = "data"
-updated_at = "2026-12-08T07:20:01+00:00"
+updated_at = "2026-12-28T14:21:45+00:00"
 
 ["GOLDDETL.0x00621894"]
 kind = "GLOBAL"
@@ -79949,11 +79949,11 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x005ebbd8"]
 type = "const float[2]"
-name = "d3_ShadowSizeThresholds"
+name = "d3s_size_table"
 size = 8
 section = ".rdata"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:21:32+00:00"
 file = "src/Develop/Units/d3/d3_shadow.c"
 moved_from = "src/Develop/Units/d3/d3_initial_state.c"
 
@@ -99146,19 +99146,21 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x00fb9940"]
 type = "float[1024]"
-name = "d3_FloorLightFalloffTable"
+name = "d3l_ACosTable"
 size = 4096
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "VERIFIED"
+updated_at = "2026-12-28T14:24:40+00:00"
+status = "EXACT"
 
 ["GOLD.0x00fb9940".verification]
-status = "VERIFIED"
+status = "EXACT"
 writer = "verify"
-input_hash = "78e0f73314fb394e79a5ab9e35e006df8da8f4b116210c511564327d34528829"
+input_hash = "758ea890a6b92a21e5fe519ef7109356a696b7ae017742c65fd364b974781ef8"
 definition_hash = "d1e70c94191cd401ba68488c7dd81201546383c8b6fc5e6023e9c76b3ff909cc"
-measured_at = "2026-12-17T23:57:08+00:00"
+built_va = "0xfb9940"
+placement_method = "link-symbol"
+measured_at = "2026-12-28T14:24:40+00:00"
 ["GOLD.0x00fba940"]
 type = "void *"
 name = "d3_ObjectBasePathDir"
@@ -101608,11 +101610,11 @@ placement_method = "link-symbol"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x00662da0"]
 type = "const float[2]"
-name = "d3_ShadowSizeThresholds"
+name = "d3s_size_table"
 size = 8
 section = ".rdata"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T14:24:40+00:00"
 file = "src/Develop/Units/d3/d3_shadow.c"
 moved_from = "src/Develop/Units/d3/d3_initial_state.c"
 status = "EXACT"
@@ -125695,11 +125697,11 @@ placement_method = "identical-image"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x01040d00"]
 type = "float[1024]"
-name = "d3_FloorLightFalloffTable"
+name = "d3l_ACosTable"
 size = 4096
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T14:24:40+00:00"
 status = "EXACT"
 
 ["GOLDTL.0x01040d00".verification]
@@ -128264,11 +128266,11 @@ updated_at = "2026-12-04T15:20:32+00:00"
 
 ["GOLDDETL.0x00615ca0"]
 type = "const float[2]"
-name = "d3_ShadowSizeThresholds"
+name = "d3s_size_table"
 size = 8
 section = ".rdata"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:21:32+00:00"
 file = "src/Develop/Units/d3/d3_shadow.c"
 moved_from = "src/Develop/Units/d3/d3_initial_state.c"
 
@@ -139584,11 +139586,11 @@ updated_at = "2026-12-04T15:20:32+00:00"
 
 ["GOLDDETL.0x00fe6140"]
 type = "float[1024]"
-name = "d3_FloorLightFalloffTable"
+name = "d3l_ACosTable"
 size = 4096
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:21:32+00:00"
 
 ["GOLDDETL.0x00fe7140"]
 type = "char *"
@@ -173805,12 +173807,12 @@ updated_by = "data"
 updated_at = "2026-12-22T13:02:14+00:00"
 
 ["GOLDDE.0x005ebbd8"]
-name = "d3_ShadowSizeThresholds"
+name = "d3s_size_table"
 type = "const float[2]"
 size = 8
 section = ".rdata"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:21:32+00:00"
 file = "src/Develop/Units/d3/d3_shadow.c"
 moved_from = "src/Develop/Units/d3/d3_initial_state.c"
 
@@ -177251,14 +177253,14 @@ file = "src/Develop/Units/d3/d3_light.c"
 moved_from = "src/Develop/Units/d3/d3_initial_state.c"
 
 ["GOLDDE.0x005fcc78"]
-name = "d3_SceneAmbientColor"
+name = "d3l_AmbColor"
 type = "VECTOR3"
 size = 12
 section = ".data"
 kind = "GLOBAL"
 storage_kind = "object"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:21:32+00:00"
 file = "src/Develop/Units/d3/d3_light.c"
 moved_from = "src/Develop/Units/d3/d3_ClearSceneState.c"
 
@@ -177268,9 +177270,9 @@ type = "float"
 size = 4
 section = ".data"
 storage_kind = "alias"
-backing = "d3_SceneAmbientColor"
+backing = "d3l_AmbColor"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-28T14:21:45+00:00"
 
 ["GOLDDE.0x005fcc80"]
 name = "d3_SceneAmbientColorB"
@@ -177278,9 +177280,9 @@ type = "float"
 size = 4
 section = ".data"
 storage_kind = "alias"
-backing = "d3_SceneAmbientColor"
+backing = "d3l_AmbColor"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-28T14:21:45+00:00"
 
 ["GOLDDE.0x005fcde0"]
 name = "str_d3s_Cache"
@@ -192561,12 +192563,12 @@ updated_by = "data"
 updated_at = "2026-12-22T13:02:14+00:00"
 
 ["GOLDDE.0x00fb9940"]
-name = "d3_FloorLightFalloffTable"
+name = "d3l_ACosTable"
 type = "float[1024]"
 size = 4096
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:21:32+00:00"
 
 ["GOLDDE.0x00fba940"]
 name = "d3_ObjectBasePathDir"
@@ -221083,11 +221085,11 @@ moved_from = "src/Develop/Units/d3/d3_initial_state.c"
 
 ["GOLD.0x005ebbe0"]
 type = "const unsigned char[6]"
-name = "d3_ShadowPalette"
+name = "d3s_pal"
 size = 6
 section = ".rdata"
-updated_by = "data"
-updated_at = "2026-12-23T22:52:31+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:21:32+00:00"
 
 ["GOLD.0x005ee084"]
 type = "const int[4]"
@@ -222049,11 +222051,11 @@ moved_from = "src/Develop/Units/d3/d3_initial_state.c"
 
 ["GOLDDE.0x005ebbe0"]
 type = "const unsigned char[6]"
-name = "d3_ShadowPalette"
+name = "d3s_pal"
 size = 6
 section = ".rdata"
-updated_by = "data"
-updated_at = "2026-12-23T22:53:34+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:21:32+00:00"
 
 ["GOLDDE.0x005ee084"]
 type = "const int[4]"

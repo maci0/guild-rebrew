@@ -1205,9 +1205,9 @@ char d3_LoadScene(const char* filename, void* stream, SCENE_PROGRESS progress)
 #ifdef REBREW_GOLD
 		d3_SceneFogDistance = discarded;
 #endif
-		d3_SceneAmbientColor.x = vec.x;
-		d3_SceneAmbientColor.y = vec.y;
-		d3_SceneAmbientColor.z = vec.z;
+		d3l_AmbColor.x = vec.x;
+		d3l_AmbColor.y = vec.y;
+		d3l_AmbColor.z = vec.z;
 		if (version >= 0x3a6c00b5) {
 			bio_rd_vec(s, &vec);
 			d3_SceneLightingVec.x = vec.x;
@@ -1231,9 +1231,9 @@ char d3_LoadScene(const char* filename, void* stream, SCENE_PROGRESS progress)
 		 * and never reads it back. */
 		index = 7;
 		for (index = 0; index < 7; index++) {
-			((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[index].a.x = d3_SceneAmbientColor.x;
-			((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[index].a.y = d3_SceneAmbientColor.y;
-			((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[index].a.z = d3_SceneAmbientColor.z;
+			((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[index].a.x = d3l_AmbColor.x;
+			((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[index].a.y = d3l_AmbColor.y;
+			((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[index].a.z = d3l_AmbColor.z;
 			((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[index].b.x = 0.0f;
 			((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[index].b.y = 0.0f;
 			((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[index].b.z = 0.0f;

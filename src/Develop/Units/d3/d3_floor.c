@@ -4291,7 +4291,7 @@ void d3fl_CalcLight(D3_FLOOR_GOLD* self)
 				normal[2] = dy * scale;
 				dot = direction[0] * normal[0] + direction[1] * normal[1] + direction[2] * normal[2];
 				if (dot < 0.0f) {
-					round_to_int(strength * d3_FloorLightFalloffTable[(int) (dot * -1023.0)], (int*) &value);
+					round_to_int(strength * d3l_ACosTable[(int) (dot * -1023.0)], (int*) &value);
 					mask[y * size + x] |= value > 0x7f ? 0x7f : value;
 				}
 			}
@@ -5079,7 +5079,7 @@ void d3fl_CalcLight(char* floor_data)
 					normal[2] = dy * scale;
 					dot = direction[0] * normal[0] + direction[1] * normal[1] + direction[2] * normal[2];
 					if (dot < 0.0f) {
-						round_to_int(strength * d3_FloorLightFalloffTable[(int) (dot * -1023.0)], &value);
+						round_to_int(strength * d3l_ACosTable[(int) (dot * -1023.0)], &value);
 						mask[y * size + x] |= (unsigned int) value > 0x7f ? 0x7f : value;
 					}
 				}
@@ -5111,34 +5111,25 @@ void d3fl_CalcLight(char* floor_data)
 						light = ((unsigned char*) floor->lightMask)[point];
 						shade = (light & 0x7f) * 2.0f;
 						if (light & 0x80) {
-							round_to_int(
-								d3_SceneLightingVec.x + (shade * floor->lightRed + d3_SceneAmbientColor.x),
-								&red
-							);
+							round_to_int(d3_SceneLightingVec.x + (shade * floor->lightRed + d3l_AmbColor.x), &red);
 							if ((unsigned int) red > 0xff) {
 								red = 0xff;
 							}
-							round_to_int(
-								d3_SceneLightingVec.y + (shade * floor->lightGreen + d3_SceneAmbientColor.y),
-								&green
-							);
+							round_to_int(d3_SceneLightingVec.y + (shade * floor->lightGreen + d3l_AmbColor.y), &green);
 							if ((unsigned int) green > 0xff) {
 								green = 0xff;
 							}
-							round_to_int(
-								d3_SceneLightingVec.z + (shade * floor->lightBlue + d3_SceneAmbientColor.z),
-								&blue
-							);
+							round_to_int(d3_SceneLightingVec.z + (shade * floor->lightBlue + d3l_AmbColor.z), &blue);
 							if ((unsigned int) blue > 0xff) {
 								blue = 0xff;
 							}
 						}
 						else {
-							round_to_int(shade * floor->lightRed + d3_SceneAmbientColor.x, &red);
+							round_to_int(shade * floor->lightRed + d3l_AmbColor.x, &red);
 							red = ((unsigned int) red > 0xff ? 0xff : red) & 0xff;
-							round_to_int(shade * floor->lightGreen + d3_SceneAmbientColor.y, &green);
+							round_to_int(shade * floor->lightGreen + d3l_AmbColor.y, &green);
 							green = ((unsigned int) green > 0xff ? 0xff : green) & 0xff;
-							round_to_int(shade * floor->lightBlue + d3_SceneAmbientColor.z, &blue);
+							round_to_int(shade * floor->lightBlue + d3l_AmbColor.z, &blue);
 							blue = ((unsigned int) blue > 0xff ? 0xff : blue) & 0xff;
 						}
 						vertex->color = (mesh->uniqueVertices[i] & 0xff000000) + (((red << 8) + green) << 8) + blue;
@@ -5158,34 +5149,25 @@ void d3fl_CalcLight(char* floor_data)
 						light = ((unsigned char*) floor->lightMask)[point];
 						shade = (light & 0x7f) * 2.0f;
 						if (light & 0x80) {
-							round_to_int(
-								d3_SceneLightingVec.x + (shade * floor->lightRed + d3_SceneAmbientColor.x),
-								&red
-							);
+							round_to_int(d3_SceneLightingVec.x + (shade * floor->lightRed + d3l_AmbColor.x), &red);
 							if ((unsigned int) red > 0xff) {
 								red = 0xff;
 							}
-							round_to_int(
-								d3_SceneLightingVec.y + (shade * floor->lightGreen + d3_SceneAmbientColor.y),
-								&green
-							);
+							round_to_int(d3_SceneLightingVec.y + (shade * floor->lightGreen + d3l_AmbColor.y), &green);
 							if ((unsigned int) green > 0xff) {
 								green = 0xff;
 							}
-							round_to_int(
-								d3_SceneLightingVec.z + (shade * floor->lightBlue + d3_SceneAmbientColor.z),
-								&blue
-							);
+							round_to_int(d3_SceneLightingVec.z + (shade * floor->lightBlue + d3l_AmbColor.z), &blue);
 							if ((unsigned int) blue > 0xff) {
 								blue = 0xff;
 							}
 						}
 						else {
-							round_to_int(shade * floor->lightRed + d3_SceneAmbientColor.x, &red);
+							round_to_int(shade * floor->lightRed + d3l_AmbColor.x, &red);
 							red = ((unsigned int) red > 0xff ? 0xff : red) & 0xff;
-							round_to_int(shade * floor->lightGreen + d3_SceneAmbientColor.y, &green);
+							round_to_int(shade * floor->lightGreen + d3l_AmbColor.y, &green);
 							green = ((unsigned int) green > 0xff ? 0xff : green) & 0xff;
-							round_to_int(shade * floor->lightBlue + d3_SceneAmbientColor.z, &blue);
+							round_to_int(shade * floor->lightBlue + d3l_AmbColor.z, &blue);
 							blue = ((unsigned int) blue > 0xff ? 0xff : blue) & 0xff;
 						}
 						vertex->color = (mesh->blendVertices[i] & 0xff000000) + (((red << 8) + green) << 8) + blue;
@@ -6231,9 +6213,9 @@ void d3fl_Draw(FLOOR* floor, unsigned char animate)
 		d3_FloorLight[2] = 1.0f;
 	}
 	else {
-		d3_FloorAmbient[0] = d3_SceneAmbientColor.x;
-		d3_FloorAmbient[1] = d3_SceneAmbientColor.y;
-		d3_FloorAmbient[2] = d3_SceneAmbientColor.z;
+		d3_FloorAmbient[0] = d3l_AmbColor.x;
+		d3_FloorAmbient[1] = d3l_AmbColor.y;
+		d3_FloorAmbient[2] = d3l_AmbColor.z;
 		d3_FloorHighlight[0] = d3_SceneLightingVec.x;
 		d3_FloorHighlight[1] = d3_SceneLightingVec.y;
 		d3_FloorHighlight[2] = d3_SceneLightingVec.z;
@@ -7095,32 +7077,32 @@ void d3_RenderFloorCellWater(char* floor, void* cellArg)
 					if ((lighting_sample & 0x80) != 0) {
 						d3_FloatToInt(
 							&red,
-							d3_SceneLightingVec.x + (shade * *(float*) (floor + 0x90) + d3_SceneAmbientColor.x)
+							d3_SceneLightingVec.x + (shade * *(float*) (floor + 0x90) + d3l_AmbColor.x)
 						);
 						if ((unsigned int) red > 0xff) {
 							red = 0xff;
 						}
 						d3_FloatToInt(
 							&green,
-							d3_SceneLightingVec.y + (shade * *(float*) (floor + 0x94) + d3_SceneAmbientColor.y)
+							d3_SceneLightingVec.y + (shade * *(float*) (floor + 0x94) + d3l_AmbColor.y)
 						);
 						if ((unsigned int) green > 0xff) {
 							green = 0xff;
 						}
 						d3_FloatToInt(
 							&blue,
-							d3_SceneLightingVec.z + (shade * *(float*) (floor + 0x98) + d3_SceneAmbientColor.z)
+							d3_SceneLightingVec.z + (shade * *(float*) (floor + 0x98) + d3l_AmbColor.z)
 						);
 						if ((unsigned int) blue > 0xff) {
 							blue = 0xff;
 						}
 					}
 					else {
-						d3_FloatToInt(&red, shade * *(float*) (floor + 0x90) + d3_SceneAmbientColor.x);
+						d3_FloatToInt(&red, shade * *(float*) (floor + 0x90) + d3l_AmbColor.x);
 						red = ((unsigned int) red > 0xff ? 0xff : red) & 0xff;
-						d3_FloatToInt(&green, shade * *(float*) (floor + 0x94) + d3_SceneAmbientColor.y);
+						d3_FloatToInt(&green, shade * *(float*) (floor + 0x94) + d3l_AmbColor.y);
 						green = ((unsigned int) green > 0xff ? 0xff : green) & 0xff;
-						d3_FloatToInt(&blue, shade * *(float*) (floor + 0x98) + d3_SceneAmbientColor.z);
+						d3_FloatToInt(&blue, shade * *(float*) (floor + 0x98) + d3l_AmbColor.z);
 						blue = ((unsigned int) blue > 0xff ? 0xff : blue) & 0xff;
 					}
 					*(unsigned int*) (o + 0xc) = ((col << 8 | (red & 0xff)) << 8 | (green & 0xff)) << 8 | (blue & 0xff);

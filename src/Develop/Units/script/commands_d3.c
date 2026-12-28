@@ -708,9 +708,9 @@ int ecmd_RotateObjectRelative(char** a, int* x, int* y, int* z, int* w)
 /* ADDRESS: GOLDDE 0x0040dd50 */
 int ecmd_SetAmbiente(int* a, int* b, int* c)
 {
-	d3_SceneAmbientColor.x = *a;
-	d3_SceneAmbientColor.y = *b;
-	d3_SceneAmbientColor.z = *c;
+	d3l_AmbColor.x = *a;
+	d3l_AmbColor.y = *b;
+	d3l_AmbColor.z = *c;
 	d3l_Calc(1);
 	return 1;
 }

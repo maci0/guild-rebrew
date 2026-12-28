@@ -725,10 +725,10 @@ void d3_RenderProjectedShadow(
 void d3_DrawObjectShadowPatches(char* o);
 #endif
 
-const float d3_ShadowSizeThresholds[2] = {60.0f, 200.0f};
+const float d3s_size_table[2] = {60.0f, 200.0f};
 #if defined(REBREW_GOLD)
 /* black and white */
-const unsigned char d3_ShadowPalette[6] = {0, 0, 0, 0xff, 0xff, 0xff};
+const unsigned char d3s_pal[6] = {0, 0, 0, 0xff, 0xff, 0xff};
 #endif
 unsigned int d3s_ShadowCacheCapacity = 0;
 unsigned int d3s_ShadowCacheSlotSize = 0;
@@ -841,7 +841,7 @@ int d3s_CacheReturn(Tex* t, int* owner, char flag, unsigned int id, int x8)
 		c.a = 0x7f;
 #endif
 #if defined(REBREW_GOLD)
-		t->h = d3_CreateSceneTexture("*shadow", id, 1, *(int*) &c, 0, 0, 2, (int) d3_ShadowPalette, flag);
+		t->h = d3_CreateSceneTexture("*shadow", id, 1, *(int*) &c, 0, 0, 2, (int) d3s_pal, flag);
 #else
 		t->h = d3_CreateTexture("*shadow", id, d3_ShadowTextureFormat, d3_ShadowFormatSupported != 0, c, 0, 0, flag);
 #endif
@@ -1685,7 +1685,7 @@ void RecalcShadowTexture(
 		v[5] = (v[2] - minZ) * scaleZ;
 	}
 	if (*(int*) (tex + 0x60) == 0 && d3_HardwareRendering != 0) {
-		((void (*)(int, int, char*)) d3_AcquireCachedSurface)(tex, 2, (char*) d3_ShadowPalette);
+		((void (*)(int, int, char*)) d3_AcquireCachedSurface)(tex, 2, (char*) d3s_pal);
 	}
 	if (*(int*) (tex + 0x60) != 0) {
 		dd_ClearSurface(*(int*) (tex + 0x60), 0, 0);
@@ -1776,7 +1776,7 @@ char CalculateShadow(D3_SHADOW_MAP_NODE* node, D3_SHADOW_MAP_NODE* other, char* 
 					v = *(float*) ((char*) e + 0x1d8);
 					off = 0;
 					do {
-						if (v < *(float*) ((int) &d3_ShadowSizeThresholds + off)) {
+						if (v < *(float*) ((int) &d3s_size_table + off)) {
 							break;
 						}
 						off += 4;
@@ -2606,7 +2606,7 @@ char CalculateShadow(D3_SHADOW_MAP_NODE* node, D3_SHADOW_MAP_NODE* other, char* 
 					v = *(float*) ((char*) e + 0x1d8);
 					off = 0;
 					do {
-						if (v < *(float*) ((int) &d3_ShadowSizeThresholds + off)) {
+						if (v < *(float*) ((int) &d3s_size_table + off)) {
 							break;
 						}
 						off += 4;

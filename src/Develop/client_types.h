@@ -213,7 +213,7 @@ typedef struct {
 	float w;
 } D3_VECTOR4;
 
-extern D3_VECTOR4 d3_SceneAmbientColor;
+extern D3_VECTOR4 d3l_AmbColor;
 
 /* g_68da68, g_9a9220 */
 typedef struct {

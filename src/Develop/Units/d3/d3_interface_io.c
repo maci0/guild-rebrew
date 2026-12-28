@@ -723,7 +723,7 @@ void d3_SaveSceneFile(char* name, void* stream)
 	d3_SceneRenderLock++;
 	bio_wr_int(s, 0x3a6c00bb);
 	vfs_WriteInt32(s, 0);
-	bio_wr_vec(s, ((int*) &d3_SceneAmbientColor));
+	bio_wr_vec(s, ((int*) &d3l_AmbColor));
 	bio_wr_vec(s, ((int*) &d3_SceneLightingVec));
 	bio_wr_int(s, d3_FogColor);
 	vfs_WriteInt32(s, (*(int*) &d3_ScanHeadStorage.d3_SceneFogStart));
@@ -794,7 +794,7 @@ void d3_LoadSceneHeaderAndObjects(const char* name, void* stream)
 	if ((ver & 0xffff0000) == 0x3a6c0000 && ver >= 0x3a6c00b9) {
 		n = d3_GetSceneVersionSlotCount(ver);
 		bio_rd_int(s, &f);
-		bio_rd_vec(s, &d3_SceneAmbientColor);
+		bio_rd_vec(s, &d3l_AmbColor);
 		bio_rd_vec(s, &d3_SceneLightingVec);
 		vfs_ReadDwordTL(s, &color);
 		bio_rd_int(s, &f);
@@ -861,7 +861,7 @@ void d3_SaveScene(const char* name, void* stream)
 	bio_wr_string(s, (const char*) d3_MegaCamera);
 #ifdef REBREW_GOLD
 	((void (*)(void*, float)) bio_wr_int)(s, d3_SceneFogDistance);
-	bio_wr_vec(s, &d3_SceneAmbientColor);
+	bio_wr_vec(s, &d3l_AmbColor);
 	bio_wr_vec(s, &d3_SceneLightingVec);
 	bio_wr_int(s, ((SCENE_CONFIG*) d3_ActiveScene)->xb4);
 	bio_wr_int(s, d3_FogColor);
@@ -890,7 +890,7 @@ void d3_SaveScene(const char* name, void* stream)
 	}
 #else
 	((void (*)(void*, float)) vfs_WriteInt32)(s, 0.0f);
-	bio_wr_vec(s, &d3_SceneAmbientColor);
+	bio_wr_vec(s, &d3l_AmbColor);
 	bio_wr_vec(s, &d3_SceneLightingVec);
 	bio_wr_int(s, ((SCENE_CONFIG*) d3_ActiveScene)->xb4);
 	bio_wr_int(s, d3_FogColor);

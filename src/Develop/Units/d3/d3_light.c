@@ -320,7 +320,7 @@ extern float d3_UnitAxisVectors[3];
 int d3_MaxGeometryUpdateVerts = 128;
 int d3_MaxLightingUpdateVerts = 512;
 float d3_SceneFogDistance = 200.0f;
-D3_VECTOR4 d3_SceneAmbientColor = {200.0f, 200.0f, 200.0f, 0.0f};
+D3_VECTOR4 d3l_AmbColor = {200.0f, 200.0f, 200.0f, 0.0f};
 int d3_SceneRenderLock = 0;
 int d3_SineTableReady = 0;
 int d3_FrameUpdatedObjectCount = 0;
@@ -329,9 +329,9 @@ unsigned char d3_LightingUpdatePending = 0;
 float d3_MorphLightRadius = 0;
 VECTOR3 d3_SceneLightingVec = {0};
 int d3_MirrorRenderFlags;
-float d3_FloorLightFalloffTable[1024];
+float d3l_ACosTable[1024];
 #else
-D3_VECTOR4 d3_SceneAmbientColor = {200.0f, 200.0f, 200.0f, 0.0f};
+D3_VECTOR4 d3l_AmbColor = {200.0f, 200.0f, 200.0f, 0.0f};
 D3_SCENE_VECTOR4 d3_DefaultMaterialDiffuse = {1.0f, 1.0f, 1.0f, 0.0f};
 D3_SCENE_VECTOR4 d3_LightAttenBase = {0.0f, 0.0f, 1.0f, 0.0f};
 D3_SCENE_VECTOR4 d3_LightAttenScale = {0.0f, 0.0f, 1.0f, 0.0f};
@@ -354,7 +354,7 @@ int d3_LightBufferResetSlot = 0;
 int d3_MaxLightListCount = 0;
 int d3_LightSortCount = 0;
 void* d3_ActiveLights = 0;
-float d3_FloorLightFalloffTable[1024];
+float d3l_ACosTable[1024];
 char* d3_CulledObjectListHead;
 void* d3_LightSortList;
 #endif
@@ -567,7 +567,7 @@ char calclight(char* o, void* qArg)
 					if (dot < 0.0) {
 						d3_FloatToInt(&idx, dot * -1023.0f);
 						att = (1.0f / (distSq * falloff)) * intensity;
-						att *= d3_FloorLightFalloffTable[idx];
+						att *= d3l_ACosTable[idx];
 						delta[0] = att * *(float*) (light + 0x5c);
 						delta[1] = att * *(float*) (light + 0x60);
 						delta[2] = att * *(float*) (light + 0x64);
@@ -635,7 +635,7 @@ char calclight(char* o, void* qArg)
 					dot = normal[2] * delta[2] + normal[1] * delta[1] + normal[0] * delta[0];
 					if (dot < 0.0) {
 						d3_FloatToInt(&idx, dot * -1023.0f);
-						att = intensity * d3_FloorLightFalloffTable[idx];
+						att = intensity * d3l_ACosTable[idx];
 						delta[0] = att * *(float*) (light + 0x5c);
 						delta[1] = att * *(float*) (light + 0x60);
 						delta[2] = att * *(float*) (light + 0x64);
@@ -662,7 +662,7 @@ char calclight(char* o, void* qArg)
 							  normal[0] * *(float*) (ltBase + 0x188);
 						if (dot < 0.0f) {
 							d3_FloatToInt(&idx, dot * -1023.0f);
-							att = intensity * d3_FloorLightFalloffTable[idx];
+							att = intensity * d3l_ACosTable[idx];
 							delta[0] = att * *(float*) (light + 0x5c);
 							delta[1] = att * *(float*) (light + 0x60);
 							delta[2] = att * *(float*) (light + 0x64);
@@ -740,7 +740,7 @@ char calcrlight(char* object, char* context)
 			factor = 1.0f / factor;
 			factor *= strength;
 			factor *= 10.0f;
-			factor *= d3_FloorLightFalloffTable[index];
+			factor *= d3l_ACosTable[index];
 			++count;
 			*(float*) (vertex + 0x30) = factor * *(float*) (light + 0x5c);
 			*(float*) (vertex + 0x34) = factor * *(float*) (light + 0x60);
@@ -1076,9 +1076,9 @@ char d3l_CalcObject(char* o)
 	d3_MorphLightRadius = 0.0f;
 	p = *(char**) mesh;
 	for (i = 0; i < *(int*) (mesh + 8); i++, p += 0x50) {
-		*(int*) (p + 0x30) = *(int*) &d3_SceneAmbientColor.x;
-		*(int*) (p + 0x34) = *(int*) &d3_SceneAmbientColor.y;
-		*(int*) (p + 0x38) = *(int*) &d3_SceneAmbientColor.z;
+		*(int*) (p + 0x30) = *(int*) &d3l_AmbColor.x;
+		*(int*) (p + 0x34) = *(int*) &d3l_AmbColor.y;
+		*(int*) (p + 0x38) = *(int*) &d3l_AmbColor.z;
 	}
 	q.count = 0;
 	q.list = 0;
@@ -1185,9 +1185,9 @@ void d3l_CalcAnimObject(char* object, char* morph_frame)
 	d3r_AnimPNormals(object, mesh, morph_frame);
 	vertex = *(D3_LIT_VERTEX**) mesh;
 	for (i = 0; i < *(int*) (mesh + 8); i++, vertex++) {
-		vertex->color.r = ((float*) &d3_SceneAmbientColor)[0];
-		vertex->color.g = ((float*) &d3_SceneAmbientColor)[1];
-		vertex->color.b = ((float*) &d3_SceneAmbientColor)[2];
+		vertex->color.r = ((float*) &d3l_AmbColor)[0];
+		vertex->color.g = ((float*) &d3l_AmbColor)[1];
+		vertex->color.b = ((float*) &d3l_AmbColor)[2];
 	}
 	query.count = 0;
 	query.list = 0;
@@ -1292,7 +1292,7 @@ void d3l_Init(int max_lighting_verts, int max_geometry_verts)
 	int i;
 
 	for (i = 0; i < 0x400; i++) {
-		d3_FloorLightFalloffTable[i] = 1.0f - (float) acos((float) i * 0.0009765625f) * 0.636619747f;
+		d3l_ACosTable[i] = 1.0f - (float) acos((float) i * 0.0009765625f) * 0.636619747f;
 	}
 
 	d3_MaxLightingUpdateVerts = max_lighting_verts;
@@ -1396,7 +1396,7 @@ void d3_InitLightBuffers(int nlist, int nactive)
 
 	d3_SceneRenderLock = 0;
 	for (i = 0; i < 0x400; i++) {
-		d3_FloorLightFalloffTable[i] = 1.0f - (float) acos(i * 0.0009765625f) * 0.63661975f;
+		d3l_ACosTable[i] = 1.0f - (float) acos(i * 0.0009765625f) * 0.63661975f;
 	}
 	d3_MaxActiveLights = nactive;
 	d3_LightBufferResetSlot = 0;

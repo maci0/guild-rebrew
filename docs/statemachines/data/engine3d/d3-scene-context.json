@@ -185,7 +185,7 @@
         "switched = quiet ? switched : 1"
       ],
       "doc": "Selecting the current index does no work apart from the switched flag.",
-      "src": "d3_SelectSceneContext:318"
+      "src": "d3_SelectSceneContext:317"
     },
     {
       "from": "current",

@@ -3511,7 +3511,7 @@ void d3_BeginScenePass(unsigned char fog, int color, char light)
 	((D3_SCENE_METHOD_FN) ((void**) ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl)[34])((d3_Direct3DDevice8));
 	((D3_TEXTURE_SET_FN) ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)
 		 ->vtbl->before_texture_stage_state[10])((d3_Direct3DDevice8), 0, 0);
-	d3_SetScaledMaterial(1.0f, (float*) &(*(char*) &d3_SceneAmbientColor), 0, 0);
+	d3_SetScaledMaterial(1.0f, (float*) &(*(char*) &d3l_AmbColor), 0, 0);
 	d3_d3d_Storage.d3_CachedMaterialAlpha = 1.0f;
 	d3_CachedMaterialColor = 0;
 	d3_d3d_Globals.d3_CachedMaterialFlags = 0;
@@ -3595,7 +3595,7 @@ void d3_SetRenderMaterialState(
 		d3_AdditiveBlendActive = 0;
 	}
 	if (f != d3_d3d_Storage.d3_CachedMaterialAlpha || color != d3_CachedMaterialColor) {
-		d3_SetScaledMaterial((float) alpha * (1.0f / 255.0f), (float*) &d3_SceneAmbientColor, color, flags & 1);
+		d3_SetScaledMaterial((float) alpha * (1.0f / 255.0f), (float*) &d3l_AmbColor, color, flags & 1);
 		d3_d3d_Storage.d3_CachedMaterialAlpha = f;
 		d3_d3d_Globals.d3_CachedMaterialFlags = flags;
 		d3_CachedMaterialColor = color;
