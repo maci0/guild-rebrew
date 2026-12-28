@@ -192,8 +192,8 @@ void io_sprintf(char*, int, ...);
 extern int d2_SelectedEntityUiFlags;
 extern int sv_ClickedObjekt;
 int RegisterStatusText(char*, int, int);
-void d2_OpenTransportPanel(char*);
-void d2_ShowLagerOptions(unsigned char* buildingRecord, int ownerEntityId);
+void ob_TransportNormal(char*);
+void ob_Lager(unsigned char* buildingRecord, int ownerEntityId);
 unsigned int lc_HandleProduktion();
 void cm_AppendPacketFieldDelta(int, int, int, int*);
 int cm_RequestChangeAttribute(void);
@@ -878,10 +878,10 @@ void d2_RunAlchemistMenu(char* a, char* b)
 		}
 		if (sv_ClickedObjekt != 0) {
 			if (sv_ClickedObjekt == transport) {
-				d2_OpenTransportPanel(a);
+				ob_TransportNormal(a);
 			}
 			else if (sv_ClickedObjekt == store) {
-				d2_ShowLagerOptions(a, *(int*) (a + 0x5d));
+				ob_Lager(a, *(int*) (a + 0x5d));
 			}
 			else if (*(int*) (b + 0x1c) != 0) {
 				d2_RunDomizilKabinettDialog((int) a, b);

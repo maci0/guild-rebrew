@@ -219,8 +219,8 @@ char* gm_FindBuildingPrimarySlot(char* objekt);
 char* gm_FindBuildingOwner(int objekt);
 int gm_eval_SlotVoll(char* objekt, int ware, int menge);
 char* gm_LookupEntityRecordById(int id);
-int gm_HasActiveSpecialObject(char* objekt, int id);
-int gm_HasActiveSpecialObjectOnEntity(char* objekt, int id);
+int ob_PotionActive(char* objekt, int id);
+int ob_PotionActiveInBuilding(char* objekt, int id);
 int he_HasZigeunerAction0x9f(char* objekt);
 int cm_SendProdObjekt(int objekt, int ware, int menge);
 unsigned short gm_RandomMod(int);
@@ -231,7 +231,7 @@ void d2_SetForm(int, int);
 int io_Text(char*, ...);
 OBJECT_INSTANCE* gm_FindRecordById(int);
 int cm_SendCopyEntityData(char*);
-int gm_CanTradeWithObject(char*, char*);
+int ob_CheckTransporterNearLocation(char*, char*);
 char* gm_FindCityItemHolder(int);
 float gm_GetSeasonPrice(int, unsigned char);
 int gm_GetStorageSlotCapacity(char*, int);
@@ -824,7 +824,7 @@ void he_RunProduktion(char* action)
 			leistung = leistung + ((haus[2] == 6 || haus[2] == 7)
 									   ? (float) (((ENTITY_SLOT*) haus)->slot_name.u8[1] * (1.0 / 1008.0))
 									   : 0.0f);
-			if ((gebaeude->state_flags.c[0] & 0x20) && gm_HasActiveSpecialObjectOnEntity((char*) gebaeude, 0x178)) {
+			if ((gebaeude->state_flags.c[0] & 0x20) && ob_PotionActiveInBuilding((char*) gebaeude, 0x178)) {
 				leistung *= 0.5;
 			}
 			if (((HE_ACTION_RECORD*) action)->f_d0.u8[0] >= 60) {
@@ -859,7 +859,7 @@ void he_RunProduktion(char* action)
 									ahm_CalcRecipeProductivityBonus(arbeiter, ((HE_ACTION_RECORD*) action)->f_ac.u16) *
 									arbeitsleistung;
 							}
-							if (gm_HasActiveSpecialObject(
+							if (ob_PotionActive(
 									(char*) &(
 										(ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable)
 									)[gebaeude->slot_index.u16],
@@ -1511,8 +1511,8 @@ void he_RunAiWatchTransport(char* a)
 		}
 		ent = he_fn_Handlung();
 	}
-	if (a[0xf1] == 0 && gm_CanTradeWithObject((char*) pktB, pktA) == 0) {
-		gm_CanTradeWithObject((char*) pktB, pktA);
+	if (a[0xf1] == 0 && ob_CheckTransporterNearLocation((char*) pktB, pktA) == 0) {
+		ob_CheckTransporterNearLocation((char*) pktB, pktA);
 		he_FreeHandlungsEinheit(a);
 		return;
 	}

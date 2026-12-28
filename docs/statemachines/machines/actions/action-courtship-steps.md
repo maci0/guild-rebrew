@@ -39,22 +39,22 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | completed < required | reset |  | completed < required | A new courtship starts with zero completed steps and the number of steps the target demands. Only the success path of he_AllocWerbung writes the counters; the early returns (missing record, same gender, an existing courtship of the target) leave them unset. | `steps_done = 0`<br>`steps_required = calc_steps` |  | `he_AllocWerbung:46` |
-| 1 | completed < required | daily-check | `elig ? steps_done + 1 >= calc_steps : steps_done >= steps_required` | completed >= required | Enough steps are done: the courtship is rescheduled 2 game minutes ahead and cm_SendSetHE(1) asks to advance it. Signed byte compare at 0x0054cfe3 (jl). | `steps_required = elig ? calc_steps : steps_required`<br>`steps_done += elig` | `gm_CalcWerbungSteps` `gm_AddTime` `cm_SendSetHE` | `0x0054d01e` |
-| 2 | completed < required | daily-check |  | completed < required | Not enough steps yet: a suitor in entity_state 6 gets a message with the remaining steps, state 5 gains 1 or 2 bonus steps, others gain 1 step with a 1 in 4 chance; the check is rescheduled 24 hours ahead. Bonus written at 0x0054d0c5 (entity_state 5) or 0x0054d0dc. | `steps_required = elig ? calc_steps : steps_required`<br>`steps_done += elig`<br>`steps_done += bonus_steps` | `gm_CalcWerbungSteps` `he_PostEntityMessage` `gm_RandomMod` `gm_AddTime` `he_RollTripletEventScores` `cm_SendSetHE` | `0x0054d0b1` |
+| 1 | completed < required | daily-check | `elig ? steps_done + 1 >= calc_steps : steps_done >= steps_required` | completed >= required | Enough steps are done: the courtship is rescheduled 2 game minutes ahead and cm_SendSetHE(1) asks to advance it. Signed byte compare at 0x0054cfe3 (jl). | `steps_required = elig ? calc_steps : steps_required`<br>`steps_done += elig` | `ob_calc_WerbungsDauer` `gm_AddTime` `cm_SendSetHE` | `0x0054d01e` |
+| 2 | completed < required | daily-check |  | completed < required | Not enough steps yet: a suitor in entity_state 6 gets a message with the remaining steps, state 5 gains 1 or 2 bonus steps, others gain 1 step with a 1 in 4 chance; the check is rescheduled 24 hours ahead. Bonus written at 0x0054d0c5 (entity_state 5) or 0x0054d0dc. | `steps_required = elig ? calc_steps : steps_required`<br>`steps_done += elig`<br>`steps_done += bonus_steps` | `ob_calc_WerbungsDauer` `he_PostEntityMessage` `gm_RandomMod` `gm_AddTime` `he_RollTripletEventScores` `cm_SendSetHE` | `0x0054d0b1` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `reset` | he_AllocWerbung() | Create handler: +0xb8 = 0, +0xb9 = gm_CalcWerbungSteps. |
+| `reset` | he_AllocWerbung() | Create handler: +0xb8 = 0, +0xb9 = ob_calc_WerbungsDauer. |
 | `daily-check` | state 0 dispatch | One daily call of he_RunWerbung in action_state 0 that passed the eligibility tests. |
 
 ## Variables
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `elig` | input | bool | 1 |  | gm_CanCourtEntity returned 1. Only then is +0xb9 recalculated and +0xb8 incremented. |
-| `calc_steps` | input | int | 5 | 0..127 | gm_CalcWerbungSteps result. |
+| `elig` | input | bool | 1 |  | ob_WerbungPossibleById returned 1. Only then is +0xb9 recalculated and +0xb8 incremented. |
+| `calc_steps` | input | int | 5 | 0..127 | ob_calc_WerbungsDauer result. |
 | `bonus_steps` | input | int | 0 | 0..2 | Random bonus applied after a failed comparison: 1 or 2 for suitor entity_state 5, 0 or 1 for other states, always 0 for entity_state 6. |
 | `steps_done` | internal | int | 0 |  | +0xb8 (signed char). |
 | `steps_required` | internal | int | 5 |  | +0xb9 (signed char). |

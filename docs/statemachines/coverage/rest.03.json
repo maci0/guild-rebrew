@@ -382,19 +382,19 @@
     "reason": "GOLD twin of gm_ApplyWealthPercentCredit with the same body; the German client folds both into one function."
   },
   {
-    "functions": ["gm_BoostEntitySkill1"],
+    "functions": ["ob_act_Steinkreisel"],
     "verdict": "part-of",
     "machine": "special-object-use",
     "reason": "Effect handler of special object 0x162: raises skill 1 of a person picked by the local player, or of the request's target for AI users."
   },
   {
-    "functions": ["gm_BoostEntitySkill3"],
+    "functions": ["ob_act_Steinsoldat"],
     "verdict": "part-of",
     "machine": "special-object-use",
     "reason": "Effect handler of special object 0x163: raises skill 3 of a person picked by the local player, or of the request's target for AI users."
   },
   {
-    "functions": ["gm_BoostEntitySkill4"],
+    "functions": ["ob_act_Schiefertafel"],
     "verdict": "part-of",
     "machine": "special-object-use",
     "reason": "Effect handler of special object 0x164: raises skill 4 of a person picked by the local player, or of the request's target for AI users."
@@ -482,7 +482,7 @@
     "reason": "Clamps power, accuracy and ammunition choice, returns the action point cost and price of the shot and whether the gunner has enough points at +0x194 and money."
   },
   {
-    "functions": ["gm_CanTradeWithObject"],
+    "functions": ["ob_CheckTransporterNearLocation"],
     "verdict": "part-of",
     "machine": "action-handelsroute-trade",
     "reason": "Guard of a trade route stop: true when the target's scene object is within 1350 units of the building and idle, or when the target's parent chain leads to that building."
@@ -656,7 +656,7 @@
     "reason": "Writes each of laws 9 to 15 as a 0..1 ratio between its minimum and maximum; no caller in the C sources."
   },
   {
-    "functions": ["gm_CalcWerbungSteps"],
+    "functions": ["ob_calc_WerbungsDauer"],
     "verdict": "part-of",
     "machine": "action-courtship",
     "reason": "GOLD (native 0x005c6770 read): computes the number of courtship steps, 2 to 15, from the two persons' wealth, favor, ages and privilege 16; he_RunWerbung stores it in the action at +0xb9."
@@ -910,10 +910,10 @@
     "reason": "Returns the first crime record index from start below 0x200 whose key at +0x25 equals the key, -2 for a bad start and -3 for a key below 2."
   },
   {
-    "functions": ["d2_RunWerbungSelectDialog", "gm_FindWerbungCandidates"],
+    "functions": ["ob_WerbungChoosePartner", "ob_WerbungPossiblePartner"],
     "verdict": "part-of",
     "machine": "ui-d2-courtship-dialog",
-    "reason": "gm_FindWerbungCandidates lists up to nine similar entities within distance 100 as courtship targets, and d2_RunWerbungSelectDialog shows them as person cards with their courtship step counts and returns 0x92 once d2_RunWerbungDialog succeeds for a picked card."
+    "reason": "ob_WerbungPossiblePartner lists up to nine similar entities within distance 100 as courtship targets, and ob_WerbungChoosePartner shows them as person cards with their courtship step counts and returns 0x92 once ob_WerbungChoosePartnerAction succeeds for a picked card."
   },
   {
     "functions": ["gm_FormatProductionTree"],
@@ -1071,13 +1071,13 @@
     "reason": "Reports whether any used mission job carries the given key, for the player info dialog."
   },
   {
-    "functions": ["gm_HasActiveSpecialObject"],
+    "functions": ["ob_PotionActive"],
     "verdict": "part-of",
     "machine": "timed-object-expiry",
     "reason": "Reports whether the entity carries the given special object with its timed active flag at +0x21 still set."
   },
   {
-    "functions": ["gm_HasActiveSpecialObjectOnEntity"],
+    "functions": ["ob_PotionActiveInBuilding"],
     "verdict": "part-of",
     "machine": "timed-object-expiry",
     "reason": "Reports whether a placed special object with the given id is active (+0x21 set) and targets the given building at +0x25, checked by the production action."
@@ -1166,7 +1166,7 @@
     "reason": "Mission test: true when the weighted law factor is exactly 0."
   },
   {
-    "functions": ["gm_IncreaseEntitySkill"],
+    "functions": ["_ob_TalentObjekt"],
     "verdict": "part-of",
     "machine": "action-ap-trait",
     "reason": "Raises skill idx (below 5, capped at 252) by a random amount that shrinks as the skill nears the cap, through cm_RequestModifyEntityLevel."

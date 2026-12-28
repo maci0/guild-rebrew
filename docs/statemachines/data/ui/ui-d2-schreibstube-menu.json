@@ -30,10 +30,10 @@
       "init": 0,
       "values": {
         "0": "none",
-        "1": "d2_ShowPersonalbuch",
-        "2": "d2_ShowLagerOptions",
+        "1": "ob_Personalbuch",
+        "2": "ob_Lager",
         "3": "lc_HandleProduktion",
-        "4": "d2_OpenTransportPanel",
+        "4": "ob_TransportNormal",
         "5": "d2_OpenMeisterbriefDialog"
       },
       "doc": "Last sub dialog started."
@@ -119,7 +119,7 @@
       ],
       "src": "lc_KircheScriptorium:31",
       "calls": [
-        "d2_ShowPersonalbuch"
+        "ob_Personalbuch"
       ],
       "doc": "Opens the Personalbuch to manage the workers."
     },
@@ -133,7 +133,7 @@
       ],
       "src": "lc_KircheScriptorium:34",
       "calls": [
-        "d2_ShowLagerOptions"
+        "ob_Lager"
       ],
       "doc": "Opens the storage options of the workshop."
     },
@@ -161,7 +161,7 @@
       ],
       "src": "lc_KircheScriptorium:40",
       "calls": [
-        "d2_OpenTransportPanel"
+        "ob_TransportNormal"
       ],
       "doc": "Opens the transport panel to send goods by cart."
     },

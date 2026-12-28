@@ -36789,7 +36789,7 @@
   {
     "va": 5942480,
     "size": 5511,
-    "name": "fcn.005aacd0",
+    "name": "ob_Personalbuch",
     "extent_history": [
       {
         "old_size": 9680,
@@ -36831,7 +36831,7 @@
   {
     "va": 5951824,
     "size": 336,
-    "name": "fcn.005ad150",
+    "name": "ob_PersonalbuchBonus",
     "extent_history": [
       {
         "old_size": null,
@@ -36866,7 +36866,7 @@
   {
     "va": 5956496,
     "size": 808,
-    "name": "fcn.005ae390",
+    "name": "ob_HandelTransportKarrenBauen",
     "extent_history": [
       {
         "old_size": null,
@@ -36887,22 +36887,22 @@
   {
     "va": 5957312,
     "size": 317,
-    "name": "fcn.005ae6c0"
+    "name": "ob_KarrenVerkaufen"
   },
   {
     "va": 5957632,
     "size": 448,
-    "name": "fcn.005ae800"
+    "name": "ob_StartTransport"
   },
   {
     "va": 5958080,
     "size": 112,
-    "name": "fcn.005ae9c0"
+    "name": "ob_AbortTransport"
   },
   {
     "va": 5958192,
     "size": 192,
-    "name": "fcn.005aea30"
+    "name": "ob_CheckTransporterNearLocation"
   },
   {
     "va": 5958384,
@@ -36921,27 +36921,27 @@
   {
     "va": 5960032,
     "size": 388,
-    "name": "fcn.005af160"
+    "name": "ob_TransportPreview"
   },
   {
     "va": 5960432,
     "size": 16,
-    "name": "fcn.005af2f0"
+    "name": "ob_TransportNormal"
   },
   {
     "va": 5960448,
     "size": 16,
-    "name": "fcn.005af300"
+    "name": "ob_TransportImport"
   },
   {
     "va": 5960464,
     "size": 16,
-    "name": "fcn.005af310"
+    "name": "ob_TransportExport"
   },
   {
     "va": 5960480,
     "size": 11961,
-    "name": "fcn.005af320"
+    "name": "ob_Transport"
   },
   {
     "va": 5972448,
@@ -36965,17 +36965,17 @@
   {
     "va": 5973632,
     "size": 384,
-    "name": "fcn.005b2680"
+    "name": "ob_LagerNeuerSlot"
   },
   {
     "va": 5974016,
     "size": 2685,
-    "name": "fcn.005b2800"
+    "name": "ob_Lager"
   },
   {
     "va": 5976704,
     "size": 1271,
-    "name": "d2_RunTalenteDialog"
+    "name": "ob_TalentTrainieren"
   },
   {
     "va": 5977984,
@@ -37112,7 +37112,7 @@
   {
     "va": 5986272,
     "size": 900,
-    "name": "d2_RunSchwarzesBrettDialog",
+    "name": "ob_PamphletBrett",
     "extent_history": [
       {
         "old_size": 5253,
@@ -37133,7 +37133,7 @@
   {
     "va": 5987184,
     "size": 1106,
-    "name": "fcn.005b5b70",
+    "name": "ob_Tribuene",
     "extent_history": [
       {
         "old_size": null,
@@ -37154,7 +37154,7 @@
   {
     "va": 5988304,
     "size": 2753,
-    "name": "fcn.005b5fd0",
+    "name": "ob_Fest",
     "extent_history": [
       {
         "old_size": null,
@@ -37189,7 +37189,7 @@
   {
     "va": 5991536,
     "size": 902,
-    "name": "fcn.005b6c70",
+    "name": "ob_GebaeudeRenovieren",
     "extent_history": [
       {
         "old_size": 912,
@@ -37208,7 +37208,7 @@
   {
     "va": 5992752,
     "size": 1701,
-    "name": "d2_RunRoomUpgradeDialog"
+    "name": "ob_GebaeudeRaumErweitern"
   },
   {
     "va": 5994464,
@@ -37241,12 +37241,12 @@
   {
     "va": 5996320,
     "size": 1219,
-    "name": "d2_ShowTechTreeEffects"
+    "name": "ob_GebaeudeAuswirkungen"
   },
   {
     "va": 5997552,
     "size": 590,
-    "name": "fcn.005b83f0"
+    "name": "ob_GebaeudeBrandLoeschen"
   },
   {
     "va": 5998144,
@@ -37285,17 +37285,17 @@
   {
     "va": 6004864,
     "size": 656,
-    "name": "fcn.005ba080"
+    "name": "ob_Gelage"
   },
   {
     "va": 6005520,
     "size": 197,
-    "name": "fcn.005ba310"
+    "name": "ob_OpenInventory"
   },
   {
     "va": 6005728,
     "size": 872,
-    "name": "fcn.005ba3e0",
+    "name": "ob_UpdateInventory",
     "extent_history": [
       {
         "old_size": 880,
@@ -37314,12 +37314,12 @@
   {
     "va": 6006640,
     "size": 64,
-    "name": "fcn.005ba770"
+    "name": "ob_ObjectIsPotion"
   },
   {
     "va": 6006704,
     "size": 68,
-    "name": "fcn.005ba7b0",
+    "name": "ob_GetPotionAndIdx",
     "extent_history": [
       {
         "old_size": 80,
@@ -37333,7 +37333,7 @@
   {
     "va": 6006784,
     "size": 71,
-    "name": "fcn.005ba800",
+    "name": "ob_PotionActive",
     "extent_history": [
       {
         "old_size": 80,
@@ -37347,17 +37347,17 @@
   {
     "va": 6006864,
     "size": 80,
-    "name": "fcn.005ba850"
+    "name": "ob_PotionActiveInBuilding"
   },
   {
     "va": 6006944,
     "size": 554,
-    "name": "fcn.005ba8a0"
+    "name": "ob_UpdatePotions"
   },
   {
     "va": 6007504,
     "size": 646,
-    "name": "fcn.005baad0",
+    "name": "ob_UseInventory",
     "extent_history": [
       {
         "old_size": 656,
@@ -37371,7 +37371,7 @@
   {
     "va": 6008160,
     "size": 508,
-    "name": "fcn.005bad60"
+    "name": "ob_PlayerInventory"
   },
   {
     "va": 6008672,
@@ -37400,7 +37400,7 @@
   {
     "va": 6010016,
     "size": 1527,
-    "name": "d2_RunEquipmentDialog",
+    "name": "ob_EquipPlayer",
     "extent_history": [
       {
         "old_size": 1536,
@@ -37419,7 +37419,7 @@
   {
     "va": 6011728,
     "size": 1772,
-    "name": "fcn.005bbb50",
+    "name": "ob_HandleTraining",
     "extent_history": [
       {
         "old_size": 1805,
@@ -37454,32 +37454,32 @@
   {
     "va": 6013536,
     "size": 777,
-    "name": "fcn.005bc260"
+    "name": "ob_ChooseWappenInGame"
   },
   {
     "va": 6014320,
     "size": 686,
-    "name": "d2_RunGeldInfoDialog"
+    "name": "ob_PlayerStatsGeldOpen"
   },
   {
     "va": 6015008,
     "size": 191,
-    "name": "fcn.005bc820"
+    "name": "ob_PlayerStatsGebOpen"
   },
   {
     "va": 6015200,
     "size": 560,
-    "name": "fcn.005bc8e0"
+    "name": "ob_PlayerStatsGebaeudeDetails"
   },
   {
     "va": 6015760,
     "size": 688,
-    "name": "fcn.005bcb10"
+    "name": "ob_PlayerStatsMeisterOpen"
   },
   {
     "va": 6016448,
     "size": 1000,
-    "name": "fcn.005bcdc0"
+    "name": "ob_PlayerStats"
   },
   {
     "va": 6017456,
@@ -37833,7 +37833,7 @@
   {
     "va": 6035024,
     "size": 1408,
-    "name": "fcn.005c1650",
+    "name": "ob_AmtInfoOverwiew",
     "extent_history": [
       {
         "old_size": null,
@@ -37847,12 +37847,12 @@
   {
     "va": 6036432,
     "size": 153,
-    "name": "fcn.005c1bd0"
+    "name": "ob_AmtInfo"
   },
   {
     "va": 6036592,
     "size": 32,
-    "name": "fcn.005c1c70",
+    "name": "ob_AmtInfoMain",
     "extent_history": [
       {
         "old_size": 718,
@@ -37866,7 +37866,7 @@
   {
     "va": 6036624,
     "size": 686,
-    "name": "fcn.005c1c90",
+    "name": "ob_SelectKammer",
     "extent_history": [
       {
         "old_size": null,
@@ -37880,7 +37880,7 @@
   {
     "va": 6037312,
     "size": 32,
-    "name": "fcn.005c1f40",
+    "name": "ob_Tagesordnung_Overwiev",
     "extent_history": [
       {
         "old_size": 878,
@@ -37894,7 +37894,7 @@
   {
     "va": 6037344,
     "size": 848,
-    "name": "fcn.005c1f60",
+    "name": "ob_RenderTagesordnung",
     "extent_history": [
       {
         "old_size": null,
@@ -38047,32 +38047,32 @@
   {
     "va": 6055440,
     "size": 100,
-    "name": "fcn.005c6610"
+    "name": "ob_WerbungPossiblePartner"
   },
   {
     "va": 6055552,
     "size": 240,
-    "name": "fcn.005c6680"
+    "name": "ob_WerbungPossibleById"
   },
   {
     "va": 6055792,
     "size": 742,
-    "name": "fcn.005c6770"
+    "name": "ob_calc_WerbungsDauer"
   },
   {
     "va": 6056544,
     "size": 395,
-    "name": "fcn.005c6a60"
+    "name": "ob_WerbungChoosePartnerAction"
   },
   {
     "va": 6056944,
     "size": 604,
-    "name": "fcn.005c6bf0"
+    "name": "ob_WerbungChoosePartner"
   },
   {
     "va": 6057552,
     "size": 1479,
-    "name": "fcn.005c6e50",
+    "name": "ob_Werbung",
     "extent_history": [
       {
         "old_size": 1488,
@@ -38519,22 +38519,22 @@
   {
     "va": 6093168,
     "size": 120,
-    "name": "fcn.005cf970"
+    "name": "obj_ShowObjFeedback"
   },
   {
     "va": 6093296,
     "size": 704,
-    "name": "fcn.005cf9f0"
+    "name": "ob_UseObject"
   },
   {
     "va": 6094000,
     "size": 24,
-    "name": "fcn.005cfcb0"
+    "name": "ob_act_Ausdauertrank"
   },
   {
     "va": 6094032,
     "size": 128,
-    "name": "fcn.005cfcd0",
+    "name": "ob_act_Lebenselexir",
     "extent_history": [
       {
         "old_size": 1008,
@@ -38548,7 +38548,7 @@
   {
     "va": 6094160,
     "size": 869,
-    "name": "fcn.005cfd50",
+    "name": "ob_act_Kroetenschleim",
     "extent_history": [
       {
         "old_size": null,
@@ -38562,7 +38562,7 @@
   {
     "va": 6095040,
     "size": 938,
-    "name": "fcn.005d00c0",
+    "name": "ob_act_Unkendunk",
     "extent_history": [
       {
         "old_size": 944,
@@ -38576,7 +38576,7 @@
   {
     "va": 6095984,
     "size": 517,
-    "name": "fcn.005d0470",
+    "name": "ob_act_Starkbier",
     "extent_history": [
       {
         "old_size": 528,
@@ -38590,7 +38590,7 @@
   {
     "va": 6096512,
     "size": 423,
-    "name": "fcn.005d0680",
+    "name": "ob_act_Schaedelbrand",
     "extent_history": [
       {
         "old_size": 432,
@@ -38604,22 +38604,22 @@
   {
     "va": 6096944,
     "size": 156,
-    "name": "fcn.005d0830"
+    "name": "ob_act_Kraeuterschnapps"
   },
   {
     "va": 6097104,
     "size": 320,
-    "name": "fcn.005d08d0"
+    "name": "ob_act_Schleifstein"
   },
   {
     "va": 6097424,
     "size": 272,
-    "name": "fcn.005d0a10"
+    "name": "_ob_TalentObjekt"
   },
   {
     "va": 6097696,
     "size": 108,
-    "name": "fcn.005d0b20",
+    "name": "ob_act_Steinkreisel",
     "extent_history": [
       {
         "old_size": 112,
@@ -38633,7 +38633,7 @@
   {
     "va": 6097808,
     "size": 108,
-    "name": "fcn.005d0b90",
+    "name": "ob_act_Steinsoldat",
     "extent_history": [
       {
         "old_size": 112,
@@ -38647,7 +38647,7 @@
   {
     "va": 6097920,
     "size": 108,
-    "name": "fcn.005d0c00",
+    "name": "ob_act_Schiefertafel",
     "extent_history": [
       {
         "old_size": 112,
@@ -38661,7 +38661,7 @@
   {
     "va": 6098032,
     "size": 335,
-    "name": "fcn.005d0c70",
+    "name": "ob_act_Gedicht",
     "extent_history": [
       {
         "old_size": 832,
@@ -38675,7 +38675,7 @@
   {
     "va": 6098368,
     "size": 484,
-    "name": "fcn.005d0dc0",
+    "name": "ob_act_Hasstirade",
     "extent_history": [
       {
         "old_size": null,
@@ -38689,12 +38689,12 @@
   {
     "va": 6098864,
     "size": 177,
-    "name": "fcn.005d0fb0"
+    "name": "ob_act_UeberTalente1"
   },
   {
     "va": 6099056,
     "size": 984,
-    "name": "fcn.005d1070",
+    "name": "ob_act_BriefAusRom",
     "extent_history": [
       {
         "old_size": 992,
@@ -38708,22 +38708,22 @@
   {
     "va": 6100048,
     "size": 215,
-    "name": "fcn.005d1450"
+    "name": "ob_act_UeberTalente2"
   },
   {
     "va": 6100272,
     "size": 669,
-    "name": "fcn.005d1530"
+    "name": "ob_act_MoschusDuft"
   },
   {
     "va": 6100944,
     "size": 425,
-    "name": "fcn.005d17d0"
+    "name": "ob_act_BlumeDerZeietracht"
   },
   {
     "va": 6101376,
     "size": 138,
-    "name": "fcn.005d1980"
+    "name": "ob_act_Schutzkreuz"
   },
   {
     "va": 6101520,

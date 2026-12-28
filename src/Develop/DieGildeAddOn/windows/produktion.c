@@ -1606,7 +1606,7 @@ void d2_FormatCurrencyString(int, unsigned char, char*);
 char* gm_FindSlotById(int, int);
 extern int sv_ClickedObjekt;
 int RegisterStatusText(char*, int, int);
-void d2_OpenTransportPanel(char*);
+void ob_TransportNormal(char*);
 void d3r_World(char* src, char* pos, float* out);
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int, ...);
 char* gm_AddObjekt(void);
@@ -1663,20 +1663,20 @@ int gm_IsWarehouse(void* building);
 void d2_SetMouseTooltip(char* a);
 void ctr_SetMouse(int x, int y);
 int d2_OpenDependencyDiagram(char*, char*, void*);
-void d2_ShowTechTreeEffects(char*);
+void ob_GebaeudeAuswirkungen(char*);
 void d2_UpdateDependencyDiagram(char*, char*);
 float eval_ObjektPreis2Credits(int, int);
 char* gm_FindBuildingTreasury(char*);
 void cm_RequestMoveCredits(int, int, char, int);
 void d2_RunTechTreeDialog(char* a0, int a1);
 void d2_OpenMeisterbriefDialog(int);
-void d2_ShowPersonalbuch(int, char*);
+void ob_Personalbuch(int, char*);
 void d2_RunSoeldnerbuchDialog();
-void d2_RunEquipmentDialog(int);
+void ob_EquipPlayer(int);
 unsigned int lc_HandleProduktion();
 void d2_UpdateProduktionPanels(int, int, int, char*);
-void d2_ShowLagerOptions(unsigned char* buildingRecord, int ownerEntityId);
-void d2_RunWorkerTrainingDialog(unsigned char* obj);
+void ob_Lager(unsigned char* buildingRecord, int ownerEntityId);
+void ob_HandleTraining(unsigned char* obj);
 extern int d2_InfoPanelPlantingBtnId;
 int he_HasNoActiveAction0x62(char*);
 void gm_ModifyHealth(int, int);
@@ -1686,7 +1686,7 @@ void d2_CreateButtonRow(int, int, Pick*, int, int, char*, char*);
 #endif
 
 int d2_OpenTargetPicker(Req*, char*, int, void*);
-void d2_RunTalenteDialog(int, int, int);
+void ob_TalentTrainieren(int, int, int);
 void d2_OpenPaymentTargetPicker(int);
 int d2_RunSabotageDialog();
 extern int gm_AllEntitiesControllable;
@@ -1784,7 +1784,7 @@ void cm_RequestChangeBits(int, int, int, int, int);
 int amt_GetAmtInstByType(int, void*);
 void cm_StepCommandQueue(void);
 void d2_RunOfficeListDialog(int, int, int, int, void*);
-void d2_ShowAmtInfo(int, int);
+void ob_AmtInfo(int, int);
 int d2_RunAmtsbewerbungDialog(ENTITY_RECORD*, int);
 int amt_RankAvailableOffices(ENTITY_RECORD*, int, Ent_d2_ShowOfficeApplicationDialog*, int*);
 int amt_SelectOfficeCandidates(ENTITY_RECORD*, int, Ent_d2_ShowOfficeApplicationDialog*);
@@ -1801,7 +1801,7 @@ int amt_PossblUseEhrenamtLevel3(char*);
 
 void gs_ClearTargetStraftaten(int a, int b);
 float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);
-int gm_HasActiveSpecialObject(char*, int);
+int ob_PotionActive(char*, int);
 void msg_AblassKauf(char*, char*, char*, int, int);
 int cm_PollCommandQueue(void);
 int cm_ExecCommand(void);
@@ -4372,7 +4372,7 @@ void lc_HandleEinkauf(char* e)
 		}
 	}
 	if (gm_LocalPlayerSlot != *(unsigned short*) (e + 0x27) && sv_ClickedObjekt != 0 && sv_ClickedObjekt == r) {
-		d2_OpenTransportPanel(e);
+		ob_TransportNormal(e);
 	}
 }
 
@@ -5791,7 +5791,7 @@ void d2_RunWorldHudLoop(void)
 										  (ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable)
 									  )[gm_LocalPlayerSlot]) +
 									  0x4)) {
-				d2_ChooseWappen();
+				ob_ChooseWappenInGame();
 				break;
 			}
 		}
@@ -6054,7 +6054,7 @@ void d2_RunTechTreeDialog(char* building, int category)
 			d2_DialogCloseRequested = 1;
 		}
 		if (d2_MouseInputTables.d2_DialogButtonAction != -1 && d2_CurrentElementId == h) {
-			d2_ShowTechTreeEffects(building);
+			ob_GebaeudeAuswirkungen(building);
 		}
 		if (d2_MouseInputTables.d2_DialogButtonAction >= 0xdf && d2_MouseInputTables.d2_DialogButtonAction <= 0x3bb) {
 			for (i = 0; i < d2_DepTreeCount; i++) {
@@ -6249,7 +6249,7 @@ void d2_RunWorkshopBookHud(int a)
 				d2_OpenMeisterbriefDialog(a);
 			}
 			else if (sv_ClickedObjekt == y) {
-				d2_ShowPersonalbuch(a, "ob_PERSONALBUCH");
+				ob_Personalbuch(a, "ob_PERSONALBUCH");
 			}
 		}
 	}
@@ -6275,7 +6275,7 @@ void d2_RunWacheInteriorHud(int a)
 				d2_RunSoeldnerbuchDialog(a, "ob_SOELDNERBUCH");
 			}
 			else if (sv_ClickedObjekt == y) {
-				d2_RunEquipmentDialog(a);
+				ob_EquipPlayer(a);
 			}
 		}
 	}
@@ -7296,19 +7296,19 @@ void d2_RunSchmiedeInteriorHud(char* e)
 		d3_UpdateBuildingInteriorState();
 		if (sv_ClickedObjekt != 0) {
 			if (sv_ClickedObjekt == b) {
-				d2_OpenTransportPanel(e);
+				ob_TransportNormal(e);
 			}
 			else if (sv_ClickedObjekt == c) {
-				d2_ShowLagerOptions(e, 0);
+				ob_Lager(e, 0);
 			}
 			else if (sv_ClickedObjekt == a) {
 				d2_RunMetalProduktionDialog(e);
 			}
 			else if (sv_ClickedObjekt == d) {
-				d2_RunGelageDialog(e);
+				ob_Gelage(e);
 			}
 			else if (sv_ClickedObjekt == g || sv_ClickedObjekt == f) {
-				d2_RunWorkerTrainingDialog(e);
+				ob_HandleTraining(e);
 			}
 		}
 	}
@@ -7352,23 +7352,23 @@ void d2_RunHolzfaellerInteriorHud(char* e)
 		d2_HandleErnten(e, x);
 		if (sv_ClickedObjekt != 0) {
 			if (sv_ClickedObjekt == transport) {
-				d2_OpenTransportPanel(e);
+				ob_TransportNormal(e);
 			}
 			else if (sv_ClickedObjekt == lager) {
-				d2_ShowLagerOptions(e, *(int*) (e + 0x5d));
+				ob_Lager(e, *(int*) (e + 0x5d));
 			}
 			else if (sv_ClickedObjekt == holz) {
 				d2_RunMetalProduktionDialog(e);
 			}
 			else if (sv_ClickedObjekt == gelage) {
-				d2_RunGelageDialog(e);
+				ob_Gelage(e);
 			}
 			/* NOLINTNEXTLINE(bugprone-branch-clone): identical branches reproduce the native code */
 			else if (sv_ClickedObjekt == zs) {
-				d2_RunWorkerTrainingDialog(e);
+				ob_HandleTraining(e);
 			}
 			else if (sv_ClickedObjekt == sp) {
-				d2_RunWorkerTrainingDialog(e);
+				ob_HandleTraining(e);
 			}
 		}
 		if (d2_MouseInputTables.d2_DialogButtonAction != -1 && d2_CurrentElementId == d2_InfoPanelPlantingBtnId) {
@@ -7421,10 +7421,10 @@ void d2_RunSteinbruchInteriorHud(char* e)
 		d3_UpdateBuildingInteriorState();
 		if (sv_ClickedObjekt != 0) {
 			if (sv_ClickedObjekt == lager) {
-				d2_ShowLagerOptions(e, *(int*) (e + 0x5d));
+				ob_Lager(e, *(int*) (e + 0x5d));
 			}
 			else if (sv_ClickedObjekt == gelage) {
-				d2_RunGelageDialog(e);
+				ob_Gelage(e);
 			}
 			else if (sv_ClickedObjekt == abbau) {
 				d2_RunProductionTradeDialog(e);
@@ -7433,13 +7433,13 @@ void d2_RunSteinbruchInteriorHud(char* e)
 				d2_ShowProductionDialog(e);
 			}
 			else if (sv_ClickedObjekt == transport) {
-				d2_OpenTransportPanel(e);
+				ob_TransportNormal(e);
 			}
 			else if (sv_ClickedObjekt == prod) {
 				d2_RunMetalProduktionDialog(e);
 			}
 			else if (sv_ClickedObjekt == zs || sv_ClickedObjekt == sp) {
-				d2_RunWorkerTrainingDialog(e);
+				ob_HandleTraining(e);
 			}
 		}
 	}
@@ -7463,7 +7463,7 @@ void d2_RunGildeInfoHud(int a)
 				d2_OpenMeisterbriefDialog(a);
 			}
 			else if (sv_ClickedObjekt == y) {
-				d2_ShowPersonalbuch(a, "ob_PERSONALBUCH");
+				ob_Personalbuch(a, "ob_PERSONALBUCH");
 			}
 			else if (sv_ClickedObjekt == z) {
 				d2_RunDiebesgildeInfoDialog((char*) a);
@@ -8200,19 +8200,19 @@ void d2_RunRaeuberInteriorHud(char* e)
 			d3_UpdateBuildingInteriorState();
 			if (sv_ClickedObjekt != 0) {
 				if (sv_ClickedObjekt == h) {
-					d2_ShowLagerOptions(e, *(int*) (e + 0x5d));
+					ob_Lager(e, *(int*) (e + 0x5d));
 				}
 				else if (sv_ClickedObjekt == i) {
-					d2_RunGelageDialog(e);
+					ob_Gelage(e);
 				}
 				else if (sv_ClickedObjekt == j) {
-					d2_OpenTransportPanel(e);
+					ob_TransportNormal(e);
 				}
 				else if (sv_ClickedObjekt == a) {
-					d2_RunEquipmentDialog((int) e);
+					ob_EquipPlayer((int) e);
 				}
 				else if (sv_ClickedObjekt == f || sv_ClickedObjekt == d || sv_ClickedObjekt == g) {
-					d2_RunWorkerTrainingDialog(e);
+					ob_HandleTraining(e);
 				}
 				else if (sv_ClickedObjekt == b) {
 					d2_OpenUeberfallDialog(e);
@@ -8387,10 +8387,10 @@ void d2_RunKontorTradeHud(int a)
 		d3_UpdateBuildingInteriorState();
 		if (sv_ClickedObjekt != 0) {
 			if (sv_ClickedObjekt == x) {
-				d2_OpenShopTradePanel((void*) a);
+				ob_TransportExport((void*) a);
 			}
 			else if (sv_ClickedObjekt == y) {
-				d2_OpenLagerTradeMode2((void*) a);
+				ob_TransportImport((void*) a);
 			}
 		}
 	}
@@ -8465,16 +8465,16 @@ void d2_RunTutorialSchmiedeHud(char* e)
 		}
 		if (sv_ClickedObjekt != 0) {
 			if (sv_ClickedObjekt == lager) {
-				d2_ShowLagerOptions(e, *(int*) (e + 0x5d));
+				ob_Lager(e, *(int*) (e + 0x5d));
 			}
 			else if (sv_ClickedObjekt == prod) {
 				lc_HandleProduktion(e);
 			}
 			else if (sv_ClickedObjekt == transport) {
-				d2_OpenTransportPanel(e);
+				ob_TransportNormal(e);
 			}
 			else if (sv_ClickedObjekt == personal) {
-				d2_ShowPersonalbuch((int) e, "ob_PERSONALBUCH");
+				ob_Personalbuch((int) e, "ob_PERSONALBUCH");
 			}
 			else if (sv_ClickedObjekt == meister) {
 				d2_OpenMeisterbriefDialog((int) e);
@@ -8522,13 +8522,13 @@ void d2_RunTischlereiInteriorHud(char* e)
 				lc_HandleProduktion(e);
 			}
 			else if (sv_ClickedObjekt == transport) {
-				d2_OpenTransportPanel(e);
+				ob_TransportNormal(e);
 			}
 			else if (sv_ClickedObjekt == personal) {
-				d2_ShowPersonalbuch((int) e, "ob_PERSONALBUCH");
+				ob_Personalbuch((int) e, "ob_PERSONALBUCH");
 			}
 			else if (sv_ClickedObjekt == lager) {
-				d2_ShowLagerOptions(e, *(int*) (e + 0x5d));
+				ob_Lager(e, *(int*) (e + 0x5d));
 			}
 			else if (sv_ClickedObjekt == meister) {
 				d2_OpenMeisterbriefDialog((int) e);
@@ -9123,13 +9123,13 @@ void d2_RunParfumerieProductionMenu(char* building, int searchArg)
 				lc_HandleProduktion(building);
 			}
 			else if (sv_ClickedObjekt == transport) {
-				d2_OpenTransportPanel(building);
+				ob_TransportNormal(building);
 			}
 			else if (sv_ClickedObjekt == personal) {
-				d2_ShowPersonalbuch((int) building, "ob_PERSONALBUCH");
+				ob_Personalbuch((int) building, "ob_PERSONALBUCH");
 			}
 			else if (sv_ClickedObjekt == lager) {
-				d2_ShowLagerOptions(building, *(int*) (building + 0x5d));
+				ob_Lager(building, *(int*) (building + 0x5d));
 			}
 			else if (sv_ClickedObjekt == sammeln) {
 				d2_ShowHandelSearch(building, (unsigned char*) searchArg);
@@ -9213,13 +9213,13 @@ void d2_RunMixingProductionMenu(char* e, int searchMsg)
 				lc_HandleProduktion(e);
 			}
 			else if (sv_ClickedObjekt == transport) {
-				d2_OpenTransportPanel(e);
+				ob_TransportNormal(e);
 			}
 			else if (sv_ClickedObjekt == personal) {
-				d2_ShowPersonalbuch((int) e, "ob_PERSONALBUCH");
+				ob_Personalbuch((int) e, "ob_PERSONALBUCH");
 			}
 			else if (sv_ClickedObjekt == lager) {
-				d2_ShowLagerOptions(e, *(int*) (e + 0x5d));
+				ob_Lager(e, *(int*) (e + 0x5d));
 			}
 			else if (sv_ClickedObjekt == sammeln) {
 				d2_ShowHandelSearch((unsigned char*) e, (unsigned char*) searchMsg);
@@ -9269,13 +9269,13 @@ void d2_RunSteinmetzMenu(char* e)
 				lc_HandleProduktion(e);
 			}
 			else if (sv_ClickedObjekt == transport) {
-				d2_OpenTransportPanel(e);
+				ob_TransportNormal(e);
 			}
 			else if (sv_ClickedObjekt == personal) {
-				d2_ShowPersonalbuch((int) e, "ob_PERSONALBUCH");
+				ob_Personalbuch((int) e, "ob_PERSONALBUCH");
 			}
 			else if (sv_ClickedObjekt == lager) {
-				d2_ShowLagerOptions(e, *(int*) (e + 0x5d));
+				ob_Lager(e, *(int*) (e + 0x5d));
 			}
 			else if (sv_ClickedObjekt == meister) {
 				d2_OpenMeisterbriefDialog((int) e);
@@ -9371,7 +9371,7 @@ void d2_RunSabotageActionsHud(int entity, int mode)
 					sv_ZoomOut();
 				}
 				else if (sv_ClickedObjekt == c) {
-					d2_RunTalenteDialog(entity, mode, 2);
+					ob_TalentTrainieren(entity, mode, 2);
 				}
 				else if (sv_ClickedObjekt == d) {
 					d2_OpenPaymentTargetPicker(entity);
@@ -9411,7 +9411,7 @@ void d2_RunRhetoricActionsHud(int entity, int mode)
 				d2_OpenDuelTargetPicker(entity);
 			}
 			else if (sv_ClickedObjekt == z) {
-				d2_RunTalenteDialog(entity, mode, 4);
+				ob_TalentTrainieren(entity, mode, 4);
 			}
 		}
 	}
@@ -9432,10 +9432,10 @@ void d2_RunSocialActionsHud(int entity, int mode)
 		z = RegisterStatusText("contact_ANSCHWAERZEN", (int) txt_TextTable.txt_TextEntries[5982], 0xc);
 		if (sv_ClickedObjekt != 0) {
 			if (sv_ClickedObjekt == x) {
-				d2_ShowFestInvitation(entity, mode);
+				ob_Fest(entity, mode);
 			}
 			else if (sv_ClickedObjekt == y) {
-				d2_RunTalenteDialog(entity, mode, 3);
+				ob_TalentTrainieren(entity, mode, 3);
 			}
 			else if (sv_ClickedObjekt == z) {
 				d2_ShowAnschwaerzenDialog(entity);
@@ -9961,10 +9961,10 @@ void d2_RunCharacterActionsHud(char* e, int mode)
 		}
 		if (sv_ClickedObjekt != 0) {
 			if (sv_ClickedObjekt == verhandeln) {
-				d2_RunTalenteDialog((int) e, mode, 0);
+				ob_TalentTrainieren((int) e, mode, 0);
 			}
 			else if (sv_ClickedObjekt == handwerk) {
-				d2_RunTalenteDialog((int) e, mode, 1);
+				ob_TalentTrainieren((int) e, mode, 1);
 			}
 			else if (sv_ClickedObjekt == beweis) {
 				d2_RunOwnBeweiseSichtenDialog(e);
@@ -12067,10 +12067,10 @@ void d2_RunBrauenMenu(char* e)
 		lc_HandleEinkauf(e);
 		if (sv_ClickedObjekt != 0) {
 			if (sv_ClickedObjekt == personal) {
-				d2_ShowPersonalbuch((int) e, "ob_PERSONALBUCH");
+				ob_Personalbuch((int) e, "ob_PERSONALBUCH");
 			}
 			else if (sv_ClickedObjekt == lager) {
-				d2_ShowLagerOptions(e, *(int*) (e + 0x5d));
+				ob_Lager(e, *(int*) (e + 0x5d));
 			}
 			else if (sv_ClickedObjekt == meister) {
 				d2_OpenMeisterbriefDialog((int) e);
@@ -12079,7 +12079,7 @@ void d2_RunBrauenMenu(char* e)
 				lc_HandleProduktion(e);
 			}
 			else if (sv_ClickedObjekt == transport) {
-				d2_OpenTransportPanel(e);
+				ob_TransportNormal(e);
 			}
 		}
 	}
@@ -12470,11 +12470,11 @@ ready:
 		active = ((char*) sv_ClickedObjekt);
 		if (active != 0) {
 			if (active == first) {
-				d2_OpenTransportPanel(app);
+				ob_TransportNormal(app);
 				active = ((char*) sv_ClickedObjekt);
 			}
 			if (active == second) {
-				d2_ShowLagerOptions(app, *(int*) (app + 0x5d));
+				ob_Lager(app, *(int*) (app + 0x5d));
 			}
 			else if (active == third) {
 				d2_OpenMeisterbriefDialog((int) app);
@@ -12508,7 +12508,7 @@ void d2_OpenMarktstandPanel(int buildingArg, int queryTypeId)
 		d2_DispatchTutorialInput(0x17, (*(int*) &sv_SelectedBuilding), 0, queryTypeId);
 		while ((*(int*) &sv_SelectedBuilding) != 0) {
 			d2_BuildingUiRefreshNeeded = 1;
-			d2_RunTradeInventoryPanel(buildingArg, 9);
+			ob_Transport(buildingArg, 9);
 		}
 	}
 	d2_DispatchTutorialInput(0x18, (*(int*) &sv_SelectedBuilding), 0, queryTypeId);
@@ -12573,10 +12573,10 @@ void d2_HandleMarketSquareObjects(int buildingId)
 		strcmp(((char*) sv_ClickedObjekt), "contact_ob_SCHWARZES_BRETT") == 0 ||
 		strcmp(((char*) sv_ClickedObjekt), "ob_SCHWARZES_BRETT") == 0
 	) {
-		d2_RunSchwarzesBrettDialog();
+		ob_PamphletBrett();
 	}
 	else if (strcmp(((char*) sv_ClickedObjekt), "ob_TRIBUENE") == 0) {
-		d2_ShowBardPoemDialog();
+		ob_Tribuene();
 	}
 	else if (((char*) sv_ClickedObjekt) == a || ((char*) sv_ClickedObjekt) == b || ((char*) sv_ClickedObjekt) == c) {
 		q = *(int*) (*(char**) (((char*) sv_ClickedObjekt) + OBJECT_PARENT_OFF) + OBJECT_ENTITY_OFF);
@@ -15652,10 +15652,10 @@ void d2_RunRathausMenu(void)
 				d2_OpenRathausGebInfo();
 			}
 			else if (sv_ClickedObjekt == tages) {
-				d2_OpenTagesordnungDialog();
+				ob_Tagesordnung_Overwiev();
 			}
 			else if (sv_ClickedObjekt == amt) {
-				d2_RunAmtCandidatesMenu();
+				ob_AmtInfoMain();
 			}
 		}
 	}
@@ -15953,7 +15953,7 @@ int d2_RunAmtsbewerbungDialog(ENTITY_RECORD* who, int id)
 				d2_RunOfficeListDialog(r, 0, 0, 0, (void (*)(void)) d2_NoopTargetPickerCallback);
 			}
 			else if (d2_CurrentElementId == hc) {
-				d2_ShowAmtInfo(id, 0);
+				ob_AmtInfo(id, 0);
 			}
 		}
 	} while (main_RunFrameLoop((int) d2_RunAmtsbewerbungDialog, 0x677c7) != 0);
@@ -16663,10 +16663,10 @@ void d2_RunHighOfficePrivilegeDialog(void)
 		);
 	}
 	else if (lvl == 0x1f || lvl == 0x21) {
-		d2_RunAmtChamberMenu((void*) d2_RunOfficeDiscordDialog, (int) txt_TextTable.txt_TextEntries[5740], 0);
+		ob_SelectKammer((void*) d2_RunOfficeDiscordDialog, (int) txt_TextTable.txt_TextEntries[5740], 0);
 	}
 	else if (lvl == 0x20) {
-		d2_RunAmtChamberMenu((void*) d2_RunOfficeFeudDialog, (int) txt_TextTable.txt_TextEntries[5750], 0);
+		ob_SelectKammer((void*) d2_RunOfficeFeudDialog, (int) txt_TextTable.txt_TextEntries[5750], 0);
 	}
 	sv_ZoomOut();
 }
@@ -16947,7 +16947,7 @@ void lc_KircheAblass(int churchBuilding, int message)
 			(((cost * 0.1) > 3200.0 ? (cost * 0.1) : 3200.0) < 320000.0
 				 ? ((cost * 0.1) > 3200.0 ? (cost * 0.1) : 3200.0)
 				 : 320000.0);
-		if (gm_HasActiveSpecialObject((char*) ABLASS_ENTITY(gm_LocalPlayerSlot), 0x2c6) != 0) {
+		if (ob_PotionActive((char*) ABLASS_ENTITY(gm_LocalPlayerSlot), 0x2c6) != 0) {
 			cost = cost / 2;
 		}
 	}
@@ -17723,16 +17723,16 @@ void lc_KircheScriptorium(char* e)
 		}
 		if (sv_ClickedObjekt != 0 && (d2_SelectedEntityUiFlags & 0x200)) {
 			if (sv_ClickedObjekt == personal) {
-				d2_ShowPersonalbuch((int) e, "ob_PERSONALBUCH");
+				ob_Personalbuch((int) e, "ob_PERSONALBUCH");
 			}
 			else if (sv_ClickedObjekt == lager) {
-				d2_ShowLagerOptions(e, *(int*) (e + 0x5d));
+				ob_Lager(e, *(int*) (e + 0x5d));
 			}
 			else if (sv_ClickedObjekt == prod) {
 				lc_HandleProduktion(e);
 			}
 			else if (sv_ClickedObjekt == transport) {
-				d2_OpenTransportPanel(e);
+				ob_TransportNormal(e);
 			}
 			else if (sv_ClickedObjekt == meister) {
 				d2_OpenMeisterbriefDialog((int) e);
@@ -18664,7 +18664,7 @@ void d2_RunRaeuberlagerMenu(unsigned char* building)
 					d2_ShowTaschendiebstahlDialog(building);
 				}
 				else if (sv_ClickedObjekt == f) {
-					d2_ShowPersonalbuch((int) building, "ob_PERSONALBUCH");
+					ob_Personalbuch((int) building, "ob_PERSONALBUCH");
 				}
 				else if (sv_ClickedObjekt == e) {
 					d2_RunDiebesgildeInfoDialog(building);
@@ -18716,16 +18716,16 @@ void d2_RunWachstubeMenu(char* e)
 		}
 		if (sv_ClickedObjekt != 0) {
 			if (sv_ClickedObjekt == lager) {
-				d2_ShowLagerOptions(e, *(int*) (sv_SelectedBuilding + 0x14));
+				ob_Lager(e, *(int*) (sv_SelectedBuilding + 0x14));
 			}
 			else if (sv_ClickedObjekt == transport) {
-				d2_OpenTransportPanel(e);
+				ob_TransportNormal(e);
 			}
 			else if (sv_ClickedObjekt == ausruesten) {
-				d2_RunEquipmentDialog((int) e);
+				ob_EquipPlayer((int) e);
 			}
 			else if (sv_ClickedObjekt == regen) {
-				d2_RunWorkerTrainingDialog(e);
+				ob_HandleTraining(e);
 			}
 		}
 	}
@@ -18792,7 +18792,7 @@ void d2_RunWachstubeRegenMenu(int building)
 			}
 			if ((d2_SelectedEntityUiFlags & 0x200) && sv_ClickedObjekt != 0) {
 				if (sv_ClickedObjekt == a || sv_ClickedObjekt == b) {
-					d2_RunWorkerTrainingDialog((unsigned char*) building);
+					ob_HandleTraining((unsigned char*) building);
 				}
 			}
 		} while (main_RunFrameLoop((int) d2_RunWachstubeRegenMenu, 0x67fff) != 0);
@@ -19691,7 +19691,7 @@ void d2_RunZollamtMenu(char* building)
 			}
 			if ((d2_SelectedEntityUiFlags & 0x200) && sv_ClickedObjekt != 0) {
 				if (sv_ClickedObjekt == c) {
-					d2_ShowPersonalbuch((int) building, "ob_PERSONALBUCH");
+					ob_Personalbuch((int) building, "ob_PERSONALBUCH");
 				}
 				else if (sv_ClickedObjekt == a) {
 					d2_ShowProductionSelection(building);
@@ -19748,10 +19748,10 @@ void d2_RunRazziaWacheMenu(int building)
 			}
 			if (sv_ClickedObjekt != 0 && (d2_SelectedEntityUiFlags & 0x200)) {
 				if (sv_ClickedObjekt == a) {
-					d2_ShowLagerOptions((unsigned char*) building, *(int*) (sv_SelectedBuilding + 0x14));
+					ob_Lager((unsigned char*) building, *(int*) (sv_SelectedBuilding + 0x14));
 				}
 				else if (sv_ClickedObjekt == b) {
-					d2_RunEquipmentDialog(building);
+					ob_EquipPlayer(building);
 				}
 				else if (sv_ClickedObjekt == c) {
 					d2_OpenRazziaDialog(building);
@@ -19763,7 +19763,7 @@ void d2_RunRazziaWacheMenu(int building)
 					d2_RunDiebesgildeInfoDialog((char*) building);
 				}
 				else if (sv_ClickedObjekt == f) {
-					d2_OpenTransportPanel((char*) building);
+					ob_TransportNormal((char*) building);
 				}
 			}
 		} while (main_RunFrameLoop((int) d2_RunRazziaWacheMenu, 0x67fff) != 0);
@@ -19790,7 +19790,7 @@ void d2_RunWachhofRegenMenu(int building)
 		}
 		if ((d2_SelectedEntityUiFlags & 0x200) && sv_ClickedObjekt != 0 &&
 			(sv_ClickedObjekt == x || sv_ClickedObjekt == y || sv_ClickedObjekt == z)) {
-			d2_RunWorkerTrainingDialog((unsigned char*) building);
+			ob_HandleTraining((unsigned char*) building);
 		}
 	}
 }

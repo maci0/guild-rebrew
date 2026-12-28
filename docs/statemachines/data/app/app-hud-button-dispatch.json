@@ -75,12 +75,12 @@
     {
       "id": "inventory",
       "label": "Inventory",
-      "doc": "d2_ShowInventoryDialog"
+      "doc": "ob_PlayerInventory"
     },
     {
       "id": "player-stats",
       "label": "Player statistics",
-      "doc": "d2_OpenPlayerStats"
+      "doc": "ob_PlayerStats"
     },
     {
       "id": "message-filter",
@@ -132,7 +132,7 @@
       "event": "button-action",
       "guard": "alive && button == 3",
       "calls": [
-        "d2_ShowInventoryDialog"
+        "ob_PlayerInventory"
       ],
       "doc": "The player clicked the inventory button and sees the carried items.",
       "src": "main_RunFrameLoop:470"
@@ -143,7 +143,7 @@
       "event": "button-action",
       "guard": "alive && button == 4",
       "calls": [
-        "d2_OpenPlayerStats"
+        "ob_PlayerStats"
       ],
       "doc": "The player clicked the statistics button and sees the own character's values.",
       "src": "main_RunFrameLoop:473"

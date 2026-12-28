@@ -119,7 +119,7 @@ int he_StartHandlungSearch(int, int, int);
 int he_fn_Handlung(void);
 OBJECT_INSTANCE* gm_ff_Objekt(int, int, int);
 OBJECT_INSTANCE* gm_fn_Objekt(void);
-int gm_LookupSpecialObject(int);
+int ob_ObjectIsPotion(int);
 void d2_SetFormVisibility(int, int);
 void* d2_OpenTargetPicker(void*, char*, int, int);
 void cm_SendLogAction(char*);
@@ -668,7 +668,7 @@ void d2_ShowPlayerObjektCounts(void)
 					for (e = gm_ff_Objekt(((Player*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].x178, 1, 5);
 						 e != 0;
 						 e = gm_fn_Objekt()) {
-						if (gm_LookupSpecialObject(e->type.u16) != 0 && e->f_21.s32 != 0) {
+						if (ob_ObjectIsPotion(e->type.u16) != 0 && e->f_21.s32 != 0) {
 							if (n == 0) {
 								io_Text("$N%s:$A", ((Player*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].name);
 								io_Text("=================$A");

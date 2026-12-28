@@ -53,7 +53,7 @@
     "category": "bug",
     "machine": "ui-d2-equipment-dialog",
     "text": "One click in the equipment dialog can hand a worker two weapons. After handing out a weapon from the building's store, the same click also scans the trade cart slots and hands out a selected cart weapon, without the store path's \"already armed\" test.",
-    "evidence": ["d2_RunEquipmentDialog:83", "d2_RunEquipmentDialog:121"],
+    "evidence": ["ob_EquipPlayer:83", "ob_EquipPlayer:121"],
     "basis": "source"
   },
   {
@@ -1068,7 +1068,7 @@
     "category": "odd",
     "machine": "cm-cart-transfer",
     "text": "The dispatcher sets each matching message action's due time to now and its state to -1 directly. It does this before the tutorial check and transport request, so the local change can happen even if no order is sent.",
-    "evidence": ["GOLDTL 0x005b9df0", "cm_DispatchCartTransfer:9", "cm_DispatchCartTransfer:13"],
+    "evidence": ["GOLDTL 0x005b9df0", "ob_StartTransport:9", "ob_StartTransport:13"],
     "basis": "source"
   },
   {
@@ -1265,7 +1265,7 @@
     "category": "bug",
     "machine": "ui-d2-worker-training-dialog",
     "text": "The dialog displays a separate count for healing. Its order loop instead starts from the sum of active stealth and combat training and stops at three, so those trainings can block new healing orders.",
-    "evidence": ["GOLDTL 0x005c79a0", "d2_RunWorkerTrainingDialog:120", "d2_RunWorkerTrainingDialog:136"],
+    "evidence": ["GOLDTL 0x005c79a0", "ob_HandleTraining:120", "ob_HandleTraining:136"],
     "basis": "source"
   },
   {
@@ -1649,7 +1649,7 @@
     "category": "odd",
     "machine": "cm-cart-transfer",
     "text": "The transport cleanup helper finds the cart's existing transport action, makes it due immediately and queues state -1 for that action.",
-    "evidence": ["GOLDTL 0x005b9fb0", "GOLDTL 0x004c5620", "cm_CompleteAction0x0f:5"],
+    "evidence": ["GOLDTL 0x005b9fb0", "GOLDTL 0x004c5620", "ob_AbortTransport:5"],
     "basis": "source"
   },
   {
@@ -1832,7 +1832,7 @@
       "GOLDTL 0x005dc0ac",
       "GOLDTL 0x005dc108",
       "cm_RequestChangeAttribute:5",
-      "d2_UpdateActiveItemSlots:38-41"
+      "ob_UpdateInventory:38-41"
     ],
     "basis": "native"
   },

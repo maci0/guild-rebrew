@@ -46,7 +46,7 @@
     },
     {
       "id": "panel-closed",
-      "label": "d2_OpenTransportPanel returns",
+      "label": "ob_TransportNormal returns",
       "doc": "The player left the transport panel."
     }
   ],
@@ -80,7 +80,7 @@
       "calls": [
         "d3_FindObject",
         "RegisterStatusText",
-        "d2_OpenTransportPanel"
+        "ob_TransportNormal"
       ],
       "doc": "The player clicked the purchase counter of a foreign building. The transport panel opens for buying.",
       "src": "lc_HandleEinkauf:24"

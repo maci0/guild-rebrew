@@ -37,10 +37,10 @@
       "init": 0,
       "values": {
         "0": "none",
-        "1": "d2_ShowLagerOptions",
+        "1": "ob_Lager",
         "2": "lc_HandleProduktion",
-        "3": "d2_OpenTransportPanel",
-        "4": "d2_ShowPersonalbuch",
+        "3": "ob_TransportNormal",
+        "4": "ob_Personalbuch",
         "5": "d2_OpenMeisterbriefDialog",
         "6": "d2_ShowHandelSearch",
         "7": "d2_SelectPlauschTarget"
@@ -138,7 +138,7 @@
       ],
       "src": "d2_RunSchneiderMenu:41",
       "calls": [
-        "d2_ShowLagerOptions"
+        "ob_Lager"
       ],
       "doc": "Opens the storage options of the workshop."
     },
@@ -166,7 +166,7 @@
       ],
       "src": "d2_RunSchneiderMenu:47",
       "calls": [
-        "d2_OpenTransportPanel"
+        "ob_TransportNormal"
       ],
       "doc": "Opens the transport panel to send goods by cart."
     },
@@ -180,7 +180,7 @@
       ],
       "src": "d2_RunSchneiderMenu:50",
       "calls": [
-        "d2_ShowPersonalbuch"
+        "ob_Personalbuch"
       ],
       "doc": "Opens the Personalbuch to manage the workers."
     },

@@ -47,7 +47,7 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| Setup |  | initial | Resets the world scene, rebuilds floor geometry if dirty, saves mouse bounds. With client mode bit 4 it may open d2_ChooseWappen; with bit 1 on turn tick 1 it snaps the camera to the first own building that is not the residence. |  |
+| Setup |  | initial | Resets the world scene, rebuilds floor geometry if dirty, saves mouse bounds. With client mode bit 4 it may open ob_ChooseWappenInGame; with bit 1 on turn tick 1 it snaps the camera to the first own building that is not the residence. |  |
 | Town view frame loop |  | normal | Loop flags 0x67fff. Calls lc_PlayerInJail while the jail byte is positive, sv_HandleScrolling, d3_HandleCameraLevelKey and d2_HandleMarketSquareObjects each frame. | [World HUD chimney smoke phase](ui-d2-world-hud-smoke-phase.md) |
 | In d2_ShowBuildingMenu |  | normal | The player is choosing a building to construct. | [Building menu (construct a new building)](ui-d2-building-menu.md) |
 | In d2_EnterGebaeudeInterior |  | normal | Building interior screen. |  |
@@ -58,7 +58,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Setup | call |  | Town view frame loop | The player arrives in the town view. Ambient sound starts and the game clock runs. | `inHud = 1` | `gm_GetSeason` `init_PrepareCity` `d3fl_CalcDivision` `d2_ChooseWappen` `gm_StartFilteredEntitySearch` `gm_FindNextFilteredEntity` `d3_SnapCameraToEntity` `snd_PlayMarketAmbient` `tb_PauseFunction` | `d2_RunWorldHudLoop:16` |
+| 0 | Setup | call |  | Town view frame loop | The player arrives in the town view. Ambient sound starts and the game clock runs. | `inHud = 1` | `gm_GetSeason` `init_PrepareCity` `d3fl_CalcDivision` `ob_ChooseWappenInGame` `gm_StartFilteredEntitySearch` `gm_FindNextFilteredEntity` `d3_SnapCameraToEntity` `snd_PlayMarketAmbient` `tb_PauseFunction` | `d2_RunWorldHudLoop:16` |
 | 1 | Town view frame loop | build-btn |  | In d2_ShowBuildingMenu | The player presses the build button in the info panel. |  | `d2_ShowBuildingMenu` | `d2_RunWorldHudLoop:135` |
 | 2 | In d2_ShowBuildingMenu | returned |  | Town view frame loop | The player has closed the build menu and is back in the town view. |  |  | `d2_RunWorldHudLoop:136` |
 | 3 | Town view frame loop | enter-click | `uiFlag1 && !locked && hasInterior && tutorialOk` | In d2_EnterGebaeudeInterior | The player clicks the selected building to go inside, and it has an interior the player may enter. |  | `d2_DispatchTutorialEvent` `d2_EnterGebaeudeInterior` | `d2_RunWorldHudLoop:148` |

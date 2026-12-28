@@ -119,8 +119,8 @@ stateDiagram-v2
 | 21 | 4 Resolve beating | tick | `!fighter_id_set` | Freed | The thug's entity id is missing, so the action cannot continue. It is cancelled and released in the same call. |  | `he_FreeHandlungsEinheit` | `he_RunPruegel:25` |
 | 22 | 4 Resolve beating | tick | `!due` | 4 Resolve beating | The thug is still waiting for the moment of the beating. |  |  | `he_RunPruegel:150` |
 | 23 | 4 Resolve beating | tick | `due && !target_found` | -1 Abort or done | The victim no longer exists, so the action is aborted. |  |  | `he_RunPruegel:156` |
-| 24 | 4 Resolve beating | tick | `due && target_found && target_has_2c0` | 5 Wait until thug stops | Victim holds object 0x2c0: the house entity loses 1 action point. Messages 0x1012 (to the instigator) and 0x1010 (to the victim) go only to entity types 6 and 7. | `outcome = 1`<br>`attacker_ap_delta = -1` | `gm_EvalSkill3PrivilegeCheck` `gm_HasActiveSpecialObject` `gm_ModifyHealth` `he_PostEntityMessage` | `he_RunPruegel:170` |
-| 25 | 4 Resolve beating | tick | `due && target_found && !target_has_2c0 && target_has_17c` | 5 Wait until thug stops | Victim holds object 0x17c: no damage, message 0xff3 to the instigator. | `outcome = 2` | `gm_EvalSkill3PrivilegeCheck` `gm_HasActiveSpecialObject` `he_PostEntityMessage` | `he_RunPruegel:178` |
+| 24 | 4 Resolve beating | tick | `due && target_found && target_has_2c0` | 5 Wait until thug stops | Victim holds object 0x2c0: the house entity loses 1 action point. Messages 0x1012 (to the instigator) and 0x1010 (to the victim) go only to entity types 6 and 7. | `outcome = 1`<br>`attacker_ap_delta = -1` | `gm_EvalSkill3PrivilegeCheck` `ob_PotionActive` `gm_ModifyHealth` `he_PostEntityMessage` | `he_RunPruegel:170` |
+| 25 | 4 Resolve beating | tick | `due && target_found && !target_has_2c0 && target_has_17c` | 5 Wait until thug stops | Victim holds object 0x17c: no damage, message 0xff3 to the instigator. | `outcome = 2` | `gm_EvalSkill3PrivilegeCheck` `ob_PotionActive` `he_PostEntityMessage` | `he_RunPruegel:178` |
 | 26 | 4 Resolve beating | tick | `due && target_found && !target_has_2c0 && !target_has_17c && skill_win` | 5 Wait until thug stops | Success: messages 0x173b and 0x173a, victim loses 2 action points (1 with object 0x2b4), crime 0x15 recorded, cm_RequestCopyEntityData(-0x19) unless the victim is type 6 or 7. | `outcome = 3`<br>`target_ap_delta = target_has_2b4 ? -1 : -2`<br>`crime_recorded = 1` | `gm_EvalSkill3PrivilegeCheck` `gm_ModifyHealth` `gm_TryRecordCrime` `cm_RequestCopyEntityData` | `he_RunPruegel:222` |
 | 27 | 4 Resolve beating | tick | `due && target_found && !target_has_2c0 && !target_has_17c && !skill_win` | 5 Wait until thug stops | Failure: messages 0x173d and 0x173c, no damage, crime 0x15 still recorded, and cm_RequestCopyEntityData(-0x19) unless the victim is type 6 or 7, as on success. | `outcome = 4`<br>`crime_recorded = 1` | `gm_EvalSkill3PrivilegeCheck` `gm_TryRecordCrime` `cm_RequestCopyEntityData` | `he_RunPruegel:222` |
 | 28 | 5 Wait until thug stops | tick | `!fighter_id_set` | Freed | The thug's entity id is missing, so the action cannot continue. It is cancelled and released in the same call. |  | `he_FreeHandlungsEinheit` | `he_RunPruegel:25` |
@@ -160,10 +160,10 @@ stateDiagram-v2
 | `arrest_valid` | input | bool | 1 |  | State 8: the building +0xac exists, the patrol action +0xd4 exists, its +0xd4 equals this action's serial and +0xcc is not -1. |
 | `patrol_holds` | input | int | 1 | 0 = released, 1 = still holding, 2 = gone | State 9: 1 = patrol action exists and its +0xd4 still equals this serial, 0 = it exists but points elsewhere, 2 = patrol action no longer exists. |
 | `due` | input | bool | 0 |  | gm_CompareGameTime(action+0x52, gm_GameTime) < 0: the wait time has passed. |
-| `target_has_2c0` | input | bool | 0 |  | gm_HasActiveSpecialObject(victim, 0x2c0): the beating backfires. |
-| `target_has_17c` | input | bool | 0 |  | gm_HasActiveSpecialObject(victim, 0x17c): the beating has no effect. |
+| `target_has_2c0` | input | bool | 0 |  | ob_PotionActive(victim, 0x2c0): the beating backfires. |
+| `target_has_17c` | input | bool | 0 |  | ob_PotionActive(victim, 0x17c): the beating has no effect. |
 | `skill_win` | input | bool | 0 |  | gm_EvalSkill3PrivilegeCheck(house entity, victim) returned nonzero: the beating succeeds. |
-| `target_has_2b4` | input | bool | 0 |  | gm_HasActiveSpecialObject(victim, 0x2b4): damage is 1 instead of 2. |
+| `target_has_2b4` | input | bool | 0 |  | ob_PotionActive(victim, 0x2b4): damage is 1 instead of 2. |
 | `outcome` | output | int | 0 | 0 = none, 1 = backfired (0x2c0), 2 = blocked (0x17c), 3 = beaten, 4 = failed | Result of the state 4 resolution. |
 | `target_ap_delta` | output | int | 0 |  | Change of the victim's action points (gm_ModifyHealth). |
 | `attacker_ap_delta` | output | int | 0 |  | Change of the action points of the instigating house entity. |

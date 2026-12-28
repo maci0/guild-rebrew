@@ -62,7 +62,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `enter` | d2_RunRoomUpgradeDialog(productionBuilding) | The player chose to extend a production building with a new room. |
+| `enter` | ob_GebaeudeRaumErweitern(productionBuilding) | The player chose to extend a production building with a new room. |
 | `press-room` | Room row button pressed | The player clicks a room's picture button in the list: d2_CurrentElementId equals the button id of a row. |
 | `press-close` | Button action 1 | The player presses the dialog's close control. |
 | `right-click` | Right mouse button released | The player releases the right mouse button, the general cancel gesture of the 2D UI. |
@@ -84,7 +84,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunRoomUpgradeDialog` | C source | EXACT | GOLDTL `0x005c2a40` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
+| `ob_GebaeudeRaumErweitern` | C source | EXACT | GOLDTL `0x005c2a40` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
 
 ## Sub-machines
 

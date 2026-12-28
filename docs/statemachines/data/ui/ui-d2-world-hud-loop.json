@@ -119,7 +119,7 @@
     {
       "id": "setup",
       "label": "Setup",
-      "doc": "Resets the world scene, rebuilds floor geometry if dirty, saves mouse bounds. With client mode bit 4 it may open d2_ChooseWappen; with bit 1 on turn tick 1 it snaps the camera to the first own building that is not the residence."
+      "doc": "Resets the world scene, rebuilds floor geometry if dirty, saves mouse bounds. With client mode bit 4 it may open ob_ChooseWappenInGame; with bit 1 on turn tick 1 it snaps the camera to the first own building that is not the residence."
     },
     {
       "id": "town",
@@ -162,7 +162,7 @@
         "gm_GetSeason",
         "init_PrepareCity",
         "d3fl_CalcDivision",
-        "d2_ChooseWappen",
+        "ob_ChooseWappenInGame",
         "gm_StartFilteredEntitySearch",
         "gm_FindNextFilteredEntity",
         "d3_SnapCameraToEntity",

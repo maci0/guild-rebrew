@@ -53,8 +53,8 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not running | enter |  | Hotspot loop | The player enters the alchemist building. The status texts are cleared and the clickable room objects are registered. |  | `d2_ClearStatusTextSlots` | `d2_RunAlchemistMenu:19` |
-| 1 | Hotspot loop | click-transport | `ui_flag_400` | Hotspot loop | The player clicks the transport hotspot. The transport panel for moving goods opens. | `opened = 1` | `d2_OpenTransportPanel` | `d2_RunAlchemistMenu:40` |
-| 2 | Hotspot loop | click-lager | `ui_flag_400` | Hotspot loop | The player clicks the Lager (storage) hotspot. The storage options open. | `opened = 2` | `d2_ShowLagerOptions` | `d2_RunAlchemistMenu:43` |
+| 1 | Hotspot loop | click-transport | `ui_flag_400` | Hotspot loop | The player clicks the transport hotspot. The transport panel for moving goods opens. | `opened = 1` | `ob_TransportNormal` | `d2_RunAlchemistMenu:40` |
+| 2 | Hotspot loop | click-lager | `ui_flag_400` | Hotspot loop | The player clicks the Lager (storage) hotspot. The storage options open. | `opened = 2` | `ob_Lager` | `d2_RunAlchemistMenu:43` |
 | 3 | Hotspot loop | click-produktion | `ui_flag_200 && cabinet_busy` | Hotspot loop | The player clicks the production spot while the room's cabinet is occupied. The Domizil cabinet dialog opens instead. | `opened = 3` | `d2_RunDomizilKabinettDialog` | `d2_RunAlchemistMenu:46` |
 | 4 | Hotspot loop | click-rezeptbuch | `ui_flag_200 && cabinet_busy` | Hotspot loop | The player clicks the recipe book while the room's cabinet is occupied. The Domizil cabinet dialog opens instead. | `opened = 3` | `d2_RunDomizilKabinettDialog` | `d2_RunAlchemistMenu:46` |
 | 5 | Hotspot loop | click-vertrag | `ui_flag_400 && cabinet_busy` | Hotspot loop | The player clicks the alchemist contract while the room's cabinet is occupied. The Domizil cabinet dialog opens instead. | `opened = 3` | `d2_RunDomizilKabinettDialog` | `d2_RunAlchemistMenu:46` |
@@ -89,7 +89,7 @@ stateDiagram-v2
 | `cabinet_busy` | input | bool | 0 |  | Dword room+0x1c is nonzero: the room's Domizil cabinet is occupied, so every click leads to the cabinet dialog. |
 | `progress` | input | int | 0 | 0..4 | he_GetActionProgress result (0 to 4). Nonzero blocks the production dialog. |
 | `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set. |
-| `opened` | output | int | 0 | 0 = none, 1 = d2_OpenTransportPanel, 2 = d2_ShowLagerOptions, 3 = d2_RunDomizilKabinettDialog, 4 = lc_HandleProduktion, 5 = message box txt_TextEntries[0x41ac + progress], 6 = d2_ShowAlchemyFormulaBook, 7 = d2_RunAlchemistryWorkshopDialog, 8 = d2_RunAlchemyDialog | Which dialog the last hotspot click opened. |
+| `opened` | output | int | 0 | 0 = none, 1 = ob_TransportNormal, 2 = ob_Lager, 3 = d2_RunDomizilKabinettDialog, 4 = lc_HandleProduktion, 5 = message box txt_TextEntries[0x41ac + progress], 6 = d2_ShowAlchemyFormulaBook, 7 = d2_RunAlchemistryWorkshopDialog, 8 = d2_RunAlchemyDialog | Which dialog the last hotspot click opened. |
 
 ## Sources
 

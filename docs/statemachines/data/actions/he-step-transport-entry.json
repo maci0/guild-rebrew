@@ -127,7 +127,7 @@
         "ch_StartMovement"
       ],
       "doc": "The transporter stopped walking without reaching the door, so its walk is restarted and +0xd4 = 0.",
-      "src": "he_StepTransportEntry:159"
+      "src": "he_StepTransportEntry:156"
     },
     {
       "from": "d1",

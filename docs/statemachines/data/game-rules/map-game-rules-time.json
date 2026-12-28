@@ -56,7 +56,7 @@
       "basis": "source"
     },
     {
-      "function": "gm_TickStampedItems",
+      "function": "ob_UpdatePotions",
       "module": "GOLDTL",
       "va": "0x005c6310",
       "basis": "source"
@@ -184,7 +184,7 @@
     {
       "id": "timed-object-expiry",
       "label": "Timed special object expiry",
-      "doc": "Special objects with a duration (potions, scents, protective items in use) carry a minute counter. gm_TickStampedItems visits 32 character slots per call, subtracts the elapsed game minutes and, when the time is up, switches the object off, tells the player and removes it.",
+      "doc": "Special objects with a duration (potions, scents, protective items in use) carry a minute counter. ob_UpdatePotions visits 32 character slots per call, subtracts the elapsed game minutes and, when the time is up, switches the object off, tells the player and removes it.",
       "machine": "timed-object-expiry"
     }
   ],

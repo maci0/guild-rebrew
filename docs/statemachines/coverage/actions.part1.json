@@ -1,6 +1,6 @@
 [
   {
-    "functions": ["gm_CanCourtEntity"],
+    "functions": ["ob_WerbungPossibleById"],
     "verdict": "part-of",
     "machine": "action-courtship",
     "reason": "Supplies the eligibility codes that select the state 0 exits; not in the part 1 candidate list."

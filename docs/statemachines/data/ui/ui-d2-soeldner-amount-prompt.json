@@ -99,7 +99,7 @@
       "from": "idle",
       "to": "check",
       "event": "enter",
-      "doc": "The player asks to hire mercenaries from the Soeldnerbuch (d2_RunSoeldnerbuchDialog:166) or the Personalbuch (d2_ShowPersonalbuch:277).",
+      "doc": "The player asks to hire mercenaries from the Soeldnerbuch (d2_RunSoeldnerbuchDialog:166) or the Personalbuch (ob_Personalbuch:277).",
       "src": "d2_PromptSoeldnerAmountDialog:11"
     },
     {

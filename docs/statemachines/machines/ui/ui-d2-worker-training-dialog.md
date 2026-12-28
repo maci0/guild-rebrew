@@ -98,7 +98,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunWorkerTrainingDialog` | C source | EXACT | GOLDTL `0x005c79a0` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
+| `ob_HandleTraining` | C source | EXACT | GOLDTL `0x005c79a0` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
 
 ## Notes
 

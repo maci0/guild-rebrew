@@ -84,9 +84,9 @@
     "reason": "Builds the city scroll map picture. The dialog around it is ui-d2-city-scroll-map-dialog."
   },
   {
-    "functions": ["d2_CalcTradeCartCost"],
+    "functions": ["ob_TransportPreview"],
     "verdict": "stateless",
-    "reason": "Sums season price times count over the 8 trade cart and 16 stock slots and stores the negated sum in d2_PendingTradeCartCostDelta, which d2_RefreshTownView adds to the shown money and d2_RunTradeInventoryPanel resets to 0. A computed value, no mode."
+    "reason": "Sums season price times count over the 8 trade cart and 16 stock slots and stores the negated sum in d2_PendingTradeCartCostDelta, which d2_RefreshTownView adds to the shown money and ob_Transport resets to 0. A computed value, no mode."
   },
   {
     "functions": ["d2_CheckKanoneFireInput"],

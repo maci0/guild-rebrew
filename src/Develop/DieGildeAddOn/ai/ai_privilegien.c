@@ -189,7 +189,7 @@ void cm_SendLogAction(char* s);
 void cm_SendCopyEntityData(char* msg);
 void cm_SendTraceEnd(char* s);
 void cm_RequestModifyHealth(int id, int k);
-int gm_HasActiveSpecialObject(void*, int);
+int ob_PotionActive(void*, int);
 int amt_GetAmtInstById(int, void*);
 char* gm_AddObjekt(void);
 BUILDING_RECORD* gm_FindNextFilteredEntity(void);
@@ -1605,10 +1605,10 @@ int ai_CompareOfficeCandidates(
 	q3 = gm_GetEntitySkill((char*) candidateB, 4);
 	s2 = (q2 * 0.34 + d2 * 0.66);
 	s3 = (q3 * 0.34 + d3 * 0.66);
-	if (gm_HasActiveSpecialObject(candidateA, 0x2be) != 0) {
+	if (ob_PotionActive(candidateA, 0x2be) != 0) {
 		d2 += 0.2f;
 	}
-	if (gm_HasActiveSpecialObject(candidateB, 0x2be) != 0) {
+	if (ob_PotionActive(candidateB, 0x2be) != 0) {
 		d3 += 0.2f;
 	}
 	if (abs((d2 - d3)) * 0.66 > abs((q2 - q3)) * 0.33) {
@@ -1652,7 +1652,7 @@ int ai_SelectOfficeCandidate(int officeKey, unsigned short* referenceId, int* ca
 		candidates[i] = candidate;
 		if (candidate != 0 && amt_GetOfficeAffinity((unsigned char*) candidate, info.kind, &bonus) != 0) {
 			score[i] = gm_CalcEntityFavor(((ENTITY_SLOT*) candidate)->entity_index.u16, *referenceId, 1) + bonus;
-			if (gm_HasActiveSpecialObject(candidate, 0x2be) != 0) {
+			if (ob_PotionActive(candidate, 0x2be) != 0) {
 				score[i] += 0.2f;
 			}
 			if ((((ENTITY_SLOT*) candidate)->entity_flags.s32 & 0x400000) != 0) {

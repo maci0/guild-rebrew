@@ -20,7 +20,7 @@
     "machine": "ui-d2-friedhof-fog-dialog"
   },
   {
-    "functions": ["d2_OpenPlayerStats"],
+    "functions": ["ob_PlayerStats"],
     "verdict": "machine",
     "machine": "ui-d2-player-stats-tabs"
   },
@@ -136,24 +136,24 @@
     "machine": "ui-d2-altern-lassen-dialog"
   },
   {
-    "functions": ["d2_RunAmtChamberMenu"],
+    "functions": ["ob_SelectKammer"],
     "verdict": "machine",
     "machine": "ui-d2-amt-chamber-menu"
   },
   {
-    "functions": ["d2_RunAmtCandidatesMenu"],
+    "functions": ["ob_AmtInfoMain"],
     "verdict": "part-of",
     "machine": "ui-d2-amt-chamber-menu",
-    "reason": "Calls the menu with d2_RunAmtCandidatesDialog as callback."
+    "reason": "Calls the menu with ob_AmtInfoOverwiew as callback."
   },
   {
-    "functions": ["d2_OpenTagesordnungDialog"],
+    "functions": ["ob_Tagesordnung_Overwiev"],
     "verdict": "part-of",
     "machine": "ui-d2-amt-chamber-menu",
-    "reason": "Calls the menu with d2_RunTagesordnungDialog as callback."
+    "reason": "Calls the menu with ob_RenderTagesordnung as callback."
   },
   {
-    "functions": ["d2_RunAmtCandidatesDialog"],
+    "functions": ["ob_AmtInfoOverwiew"],
     "verdict": "machine",
     "machine": "ui-d2-amt-candidates-dialog"
   },
@@ -388,20 +388,20 @@
     "reason": "Loads a form by name, centers it when the load worked and returns its id. No state is kept."
   },
   {
-    "functions": ["d2_OpenLagerTradeMode2"],
+    "functions": ["ob_TransportImport"],
     "verdict": "part-of",
     "machine": "ui-d2-trade-inventory-panel",
-    "reason": "One-line wrapper that calls d2_RunTradeInventoryPanel(obj, 2)."
+    "reason": "One-line wrapper that calls ob_Transport(obj, 2)."
   },
   {
-    "functions": ["d2_OpenShopTradePanel"],
+    "functions": ["ob_TransportExport"],
     "verdict": "stateless",
-    "reason": "One line wrapper: d2_RunTradeInventoryPanel(p, 4)."
+    "reason": "One line wrapper: ob_Transport(p, 4)."
   },
   {
-    "functions": ["d2_OpenTransportPanel"],
+    "functions": ["ob_TransportNormal"],
     "verdict": "stateless",
-    "reason": "One line wrapper: d2_RunTradeInventoryPanel(obj, 1)."
+    "reason": "One line wrapper: ob_Transport(obj, 1)."
   },
   {
     "functions": ["d2_OpenProduktionDialog"],

@@ -25500,7 +25500,7 @@
   {
     "va": 5942144,
     "size": 5511,
-    "name": "fcn.005aab80",
+    "name": "ob_Personalbuch",
     "extent_history": [
       {
         "old_size": 5520,
@@ -25528,7 +25528,7 @@
   {
     "va": 5951488,
     "size": 336,
-    "name": "fcn.005ad000"
+    "name": "ob_PersonalbuchBonus"
   },
   {
     "va": 5951824,
@@ -25538,27 +25538,27 @@
   {
     "va": 5956160,
     "size": 808,
-    "name": "fcn.005ae240"
+    "name": "ob_HandelTransportKarrenBauen"
   },
   {
     "va": 5956976,
     "size": 317,
-    "name": "fcn.005ae570"
+    "name": "ob_KarrenVerkaufen"
   },
   {
     "va": 5957296,
     "size": 448,
-    "name": "fcn.005ae6b0"
+    "name": "ob_StartTransport"
   },
   {
     "va": 5957744,
     "size": 112,
-    "name": "fcn.005ae870"
+    "name": "ob_AbortTransport"
   },
   {
     "va": 5957856,
     "size": 192,
-    "name": "fcn.005ae8e0"
+    "name": "ob_CheckTransporterNearLocation"
   },
   {
     "va": 5958048,
@@ -25568,27 +25568,27 @@
   {
     "va": 5959696,
     "size": 388,
-    "name": "fcn.005af010"
+    "name": "ob_TransportPreview"
   },
   {
     "va": 5960096,
     "size": 16,
-    "name": "fcn.005af1a0"
+    "name": "ob_TransportNormal"
   },
   {
     "va": 5960112,
     "size": 16,
-    "name": "fcn.005af1b0"
+    "name": "ob_TransportImport"
   },
   {
     "va": 5960128,
     "size": 16,
-    "name": "fcn.005af1c0"
+    "name": "ob_TransportExport"
   },
   {
     "va": 5960144,
     "size": 11961,
-    "name": "fcn.005af1d0"
+    "name": "ob_Transport"
   },
   {
     "va": 5972112,
@@ -25612,17 +25612,17 @@
   {
     "va": 5973296,
     "size": 384,
-    "name": "fcn.005b2530"
+    "name": "ob_LagerNeuerSlot"
   },
   {
     "va": 5973680,
     "size": 2685,
-    "name": "fcn.005b26b0"
+    "name": "ob_Lager"
   },
   {
     "va": 5976368,
     "size": 1271,
-    "name": "d2_RunTalenteDialog"
+    "name": "ob_TalentTrainieren"
   },
   {
     "va": 5977648,
@@ -25741,17 +25741,17 @@
   {
     "va": 5985936,
     "size": 900,
-    "name": "d2_RunSchwarzesBrettDialog"
+    "name": "ob_PamphletBrett"
   },
   {
     "va": 5986848,
     "size": 1106,
-    "name": "fcn.005b5a20"
+    "name": "ob_Tribuene"
   },
   {
     "va": 5987968,
     "size": 2753,
-    "name": "fcn.005b5e80"
+    "name": "ob_Fest"
   },
   {
     "va": 5990736,
@@ -25761,7 +25761,7 @@
   {
     "va": 5991200,
     "size": 902,
-    "name": "fcn.005b6b20"
+    "name": "ob_GebaeudeRenovieren"
   },
   {
     "va": 5992112,
@@ -25771,7 +25771,7 @@
   {
     "va": 5992416,
     "size": 1701,
-    "name": "d2_RunRoomUpgradeDialog"
+    "name": "ob_GebaeudeRaumErweitern"
   },
   {
     "va": 5994128,
@@ -25786,12 +25786,12 @@
   {
     "va": 5995984,
     "size": 1219,
-    "name": "d2_ShowTechTreeEffects"
+    "name": "ob_GebaeudeAuswirkungen"
   },
   {
     "va": 5997216,
     "size": 590,
-    "name": "fcn.005b82a0"
+    "name": "ob_GebaeudeBrandLoeschen"
   },
   {
     "va": 5997808,
@@ -25821,17 +25821,17 @@
   {
     "va": 6004528,
     "size": 656,
-    "name": "fcn.005b9f30"
+    "name": "ob_Gelage"
   },
   {
     "va": 6005184,
     "size": 197,
-    "name": "fcn.005ba1c0"
+    "name": "ob_OpenInventory"
   },
   {
     "va": 6005392,
     "size": 872,
-    "name": "fcn.005ba290"
+    "name": "ob_UpdateInventory"
   },
   {
     "va": 6006272,
@@ -25841,37 +25841,37 @@
   {
     "va": 6006304,
     "size": 64,
-    "name": "fcn.005ba620"
+    "name": "ob_ObjectIsPotion"
   },
   {
     "va": 6006368,
     "size": 68,
-    "name": "fcn.005ba660"
+    "name": "ob_GetPotionAndIdx"
   },
   {
     "va": 6006448,
     "size": 71,
-    "name": "fcn.005ba6b0"
+    "name": "ob_PotionActive"
   },
   {
     "va": 6006528,
     "size": 80,
-    "name": "fcn.005ba700"
+    "name": "ob_PotionActiveInBuilding"
   },
   {
     "va": 6006608,
     "size": 554,
-    "name": "fcn.005ba750"
+    "name": "ob_UpdatePotions"
   },
   {
     "va": 6007168,
     "size": 646,
-    "name": "fcn.005ba980"
+    "name": "ob_UseInventory"
   },
   {
     "va": 6007824,
     "size": 508,
-    "name": "fcn.005bac10"
+    "name": "ob_PlayerInventory"
   },
   {
     "va": 6008336,
@@ -25891,7 +25891,7 @@
   {
     "va": 6009680,
     "size": 1527,
-    "name": "d2_RunEquipmentDialog"
+    "name": "ob_EquipPlayer"
   },
   {
     "va": 6011216,
@@ -25901,7 +25901,7 @@
   {
     "va": 6011392,
     "size": 1772,
-    "name": "fcn.005bba00",
+    "name": "ob_HandleTraining",
     "extent_history": [
       {
         "old_size": 1776,
@@ -25920,32 +25920,32 @@
   {
     "va": 6013200,
     "size": 777,
-    "name": "fcn.005bc110"
+    "name": "ob_ChooseWappenInGame"
   },
   {
     "va": 6013984,
     "size": 686,
-    "name": "d2_RunGeldInfoDialog"
+    "name": "ob_PlayerStatsGeldOpen"
   },
   {
     "va": 6014672,
     "size": 191,
-    "name": "fcn.005bc6d0"
+    "name": "ob_PlayerStatsGebOpen"
   },
   {
     "va": 6014864,
     "size": 560,
-    "name": "fcn.005bc790"
+    "name": "ob_PlayerStatsGebaeudeDetails"
   },
   {
     "va": 6015424,
     "size": 688,
-    "name": "fcn.005bc9c0"
+    "name": "ob_PlayerStatsMeisterOpen"
   },
   {
     "va": 6016112,
     "size": 1000,
-    "name": "fcn.005bcc70"
+    "name": "ob_PlayerStats"
   },
   {
     "va": 6017120,
@@ -26139,32 +26139,32 @@
   {
     "va": 6034688,
     "size": 1408,
-    "name": "fcn.005c1500"
+    "name": "ob_AmtInfoOverwiew"
   },
   {
     "va": 6036096,
     "size": 153,
-    "name": "fcn.005c1a80"
+    "name": "ob_AmtInfo"
   },
   {
     "va": 6036256,
     "size": 32,
-    "name": "fcn.005c1b20"
+    "name": "ob_AmtInfoMain"
   },
   {
     "va": 6036288,
     "size": 686,
-    "name": "fcn.005c1b40"
+    "name": "ob_SelectKammer"
   },
   {
     "va": 6036976,
     "size": 32,
-    "name": "fcn.005c1df0"
+    "name": "ob_Tagesordnung_Overwiev"
   },
   {
     "va": 6037008,
     "size": 848,
-    "name": "fcn.005c1e10"
+    "name": "ob_RenderTagesordnung"
   },
   {
     "va": 6037856,
@@ -26254,32 +26254,32 @@
   {
     "va": 6055104,
     "size": 100,
-    "name": "fcn.005c64c0"
+    "name": "ob_WerbungPossiblePartner"
   },
   {
     "va": 6055216,
     "size": 240,
-    "name": "fcn.005c6530"
+    "name": "ob_WerbungPossibleById"
   },
   {
     "va": 6055456,
     "size": 742,
-    "name": "fcn.005c6620"
+    "name": "ob_calc_WerbungsDauer"
   },
   {
     "va": 6056208,
     "size": 395,
-    "name": "fcn.005c6910"
+    "name": "ob_WerbungChoosePartnerAction"
   },
   {
     "va": 6056608,
     "size": 604,
-    "name": "fcn.005c6aa0"
+    "name": "ob_WerbungChoosePartner"
   },
   {
     "va": 6057216,
     "size": 1479,
-    "name": "fcn.005c6d00"
+    "name": "ob_Werbung"
   },
   {
     "va": 6058704,
@@ -26519,112 +26519,112 @@
   {
     "va": 6092832,
     "size": 120,
-    "name": "fcn.005cf820"
+    "name": "obj_ShowObjFeedback"
   },
   {
     "va": 6092960,
     "size": 704,
-    "name": "fcn.005cf8a0"
+    "name": "ob_UseObject"
   },
   {
     "va": 6093664,
     "size": 24,
-    "name": "fcn.005cfb60"
+    "name": "ob_act_Ausdauertrank"
   },
   {
     "va": 6093696,
     "size": 128,
-    "name": "fcn.005cfb80"
+    "name": "ob_act_Lebenselexir"
   },
   {
     "va": 6093824,
     "size": 869,
-    "name": "fcn.005cfc00"
+    "name": "ob_act_Kroetenschleim"
   },
   {
     "va": 6094704,
     "size": 938,
-    "name": "fcn.005cff70"
+    "name": "ob_act_Unkendunk"
   },
   {
     "va": 6095648,
     "size": 517,
-    "name": "fcn.005d0320"
+    "name": "ob_act_Starkbier"
   },
   {
     "va": 6096176,
     "size": 423,
-    "name": "fcn.005d0530"
+    "name": "ob_act_Schaedelbrand"
   },
   {
     "va": 6096608,
     "size": 156,
-    "name": "fcn.005d06e0"
+    "name": "ob_act_Kraeuterschnapps"
   },
   {
     "va": 6096768,
     "size": 320,
-    "name": "fcn.005d0780"
+    "name": "ob_act_Schleifstein"
   },
   {
     "va": 6097088,
     "size": 272,
-    "name": "fcn.005d08c0"
+    "name": "_ob_TalentObjekt"
   },
   {
     "va": 6097360,
     "size": 108,
-    "name": "fcn.005d09d0"
+    "name": "ob_act_Steinkreisel"
   },
   {
     "va": 6097472,
     "size": 108,
-    "name": "fcn.005d0a40"
+    "name": "ob_act_Steinsoldat"
   },
   {
     "va": 6097584,
     "size": 108,
-    "name": "fcn.005d0ab0"
+    "name": "ob_act_Schiefertafel"
   },
   {
     "va": 6097696,
     "size": 335,
-    "name": "fcn.005d0b20"
+    "name": "ob_act_Gedicht"
   },
   {
     "va": 6098032,
     "size": 484,
-    "name": "fcn.005d0c70"
+    "name": "ob_act_Hasstirade"
   },
   {
     "va": 6098528,
     "size": 177,
-    "name": "fcn.005d0e60"
+    "name": "ob_act_UeberTalente1"
   },
   {
     "va": 6098720,
     "size": 984,
-    "name": "fcn.005d0f20"
+    "name": "ob_act_BriefAusRom"
   },
   {
     "va": 6099712,
     "size": 215,
-    "name": "fcn.005d1300"
+    "name": "ob_act_UeberTalente2"
   },
   {
     "va": 6099936,
     "size": 669,
-    "name": "fcn.005d13e0"
+    "name": "ob_act_MoschusDuft"
   },
   {
     "va": 6100608,
     "size": 425,
-    "name": "fcn.005d1680"
+    "name": "ob_act_BlumeDerZeietracht"
   },
   {
     "va": 6101040,
     "size": 138,
-    "name": "fcn.005d1830"
+    "name": "ob_act_Schutzkreuz"
   },
   {
     "va": 6101184,

@@ -30,7 +30,7 @@
     "machine": "ui-d2-gegenspionage-dialog"
   },
   {
-    "functions": ["d2_RunGeldInfoDialog"],
+    "functions": ["ob_PlayerStatsGeldOpen"],
     "verdict": "stateless",
     "reason": "Builds the money info panel once (inventory grid, scrollbar, one row per active loan of the local player) and returns the form handle. No loop, no input test and no state compared across calls; the caller owns the frame loop."
   },
@@ -227,7 +227,7 @@
     "machine": "ui-d2-council-vote-dialog"
   },
   {
-    "functions": ["d2_RunCourtshipDialog"],
+    "functions": ["ob_Werbung"],
     "verdict": "machine",
     "machine": "ui-d2-courtship-dialog"
   },
@@ -307,7 +307,7 @@
     "machine": "ui-d2-entfuehrung-dialog"
   },
   {
-    "functions": ["d2_RunEquipmentDialog"],
+    "functions": ["ob_EquipPlayer"],
     "verdict": "machine",
     "machine": "ui-d2-equipment-dialog"
   },
@@ -317,7 +317,7 @@
     "machine": "ui-d2-erpressung-dialog"
   },
   {
-    "functions": ["d2_RunFireExtinguishDialog"],
+    "functions": ["ob_GebaeudeBrandLoeschen"],
     "verdict": "machine",
     "machine": "ui-d2-fire-extinguish-dialog"
   },

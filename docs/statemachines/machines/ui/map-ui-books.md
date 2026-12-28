@@ -81,7 +81,7 @@ stateDiagram-v2
 | `sv_OpenBook` | C source | EXACT | GOLDTL `0x00534c40` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 | `d2_UpdatePagedPanel` | C source | EXACT | GOLDTL `0x005350d0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 | `d2_UpdateDependencyDiagram` | native disassembly | EXACT | GOLDTL `0x0050ee80` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
-| `d2_RunMeisterListeDialog` | C source | EXACT | GOLDTL `0x005c89a0` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
+| `ob_PlayerStatsMeisterOpen` | C source | EXACT | GOLDTL `0x005c89a0` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
 
 ## Sub-machines
 

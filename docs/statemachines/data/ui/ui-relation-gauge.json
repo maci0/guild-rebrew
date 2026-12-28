@@ -115,7 +115,7 @@
     {
       "id": "clear",
       "label": "d2_ClearGauge(gauge)",
-      "doc": "The screen removes the person from the place, for example when a building has no foreign owner any more (d2_RunPersonalbuchDialog) or a row of d2_ShowPersonalbuch is emptied."
+      "doc": "The screen removes the person from the place, for example when a building has no foreign owner any more (d2_RunPersonalbuchDialog) or a row of ob_Personalbuch is emptied."
     }
   ],
   "initial": "unbuilt",

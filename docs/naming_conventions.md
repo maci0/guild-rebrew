@@ -73,6 +73,7 @@ Prefix witnesses in the current source tree:
 | `shp_` | Base `Units/d2/shapes/` names the shape converters, bank operations and blitters. Check bank offsets, call targets and renderer-specific ownership. [Assembly audit](handwritten-asm.md#gold-directdraw-rle-blitters) |
 | `gfx_` | Base `Units/d2/gfx.c` surface and bitmap routines. Gold cites the later `Units/d2.v1/GFX.C` path in `gfx_CreateSurface`. |
 | `d2_` | Base `Units/d2/d2.c` names the paintbox, buttons and markup renderer. Gold retains their call relationships in `Units/d2.v1/d2.c`. |
+| `ob_`, `obj_` | Base `F3/f3_objekte.c` names actions and inventory routines. Match the retained offer IDs, dispatch callbacks and forms in Gold. Keep the 66-row `gm_SpecialObjectOffers` table and both renderer bodies of `ob_PlayerInventory`. Preserve the leading underscore in `_ob_TalentObjekt`. |
 | `lc_` | Base `F3/f3_locations.c` and `f3_locations2.c` name church dialogs, production UI, site callbacks and opening-hours checks. Match Gold form IDs, calls and callback operands in `windows/produktion.c`. Keep both renderer bodies of `lc_KircheTop5`. |
 | `anm_`, `av_` | Base `F3/f3_animals.c` and `f3_avatar.c` names follow the animal slot and species dispatch and the avatar save stream into Gold. Gold avatar records use a 244-byte stride. |
 | `plt_`, `rd_` | Base `F3/f3_plant.c` and `f3_road.c` names follow plant slot fields, path setup and building-site projection into Gold `auxillary/plant.c`. `rd_AllBauplatzToSupermap` collects sites and calls `rd_BauplatzToSupermap` for each site. |

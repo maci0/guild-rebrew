@@ -67,8 +67,8 @@
     },
     {
       "id": "in-waffen",
-      "label": "In d2_RunEquipmentDialog",
-      "doc": "The player is inside the screen opened by d2_RunEquipmentDialog. The room HUD is suspended until that screen ends."
+      "label": "In ob_EquipPlayer",
+      "doc": "The player is inside the screen opened by ob_EquipPlayer. The room HUD is suspended until that screen ends."
     },
     {
       "id": "closed",
@@ -110,9 +110,9 @@
       ],
       "calls": [
         "RegisterStatusText",
-        "d2_RunEquipmentDialog"
+        "ob_EquipPlayer"
       ],
-      "doc": "The player clicked ub_STAENDER_WAFFEN (weapon rack) while it is offered, so the game opens d2_RunEquipmentDialog on top of the room view.",
+      "doc": "The player clicked ub_STAENDER_WAFFEN (weapon rack) while it is offered, so the game opens ob_EquipPlayer on top of the room view.",
       "src": "d2_RunWacheInteriorHud:19"
     },
     {

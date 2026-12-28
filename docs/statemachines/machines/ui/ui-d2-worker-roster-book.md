@@ -90,7 +90,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `enter` | d2_ShowPersonalbuch(building) | The player clicks the roster book in a building. |
+| `enter` | ob_Personalbuch(building) | The player clicks the roster book in a building. |
 | `right-click` | Right mouse button released | The right button flag g_14673a0 is nonzero. |
 | `key-right` | Right arrow key | Scancode 0xcd. |
 | `key-left` | Left arrow key | Scancode 0xcb. |
@@ -125,7 +125,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_ShowPersonalbuch` | native disassembly | EXACT | GOLD `0x005aacd0` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
+| `ob_Personalbuch` | native disassembly | EXACT | GOLD `0x005aacd0` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
 
 ## Sub-machines
 
@@ -133,7 +133,7 @@ stateDiagram-v2
 
 ## Notes
 
-- Read from the GOLD code of d2_ShowPersonalbuch; the instruction addresses are those of GOLD. One body serves all four clients: GOLD 0x005aacd0, GOLDDE 0x005aab80, GOLDTL 0x005b6300 and GOLDDETL 0x00598b00.
+- Read from the GOLD code of ob_Personalbuch; the instruction addresses are those of GOLD. One body serves all four clients: GOLD 0x005aacd0, GOLDDE 0x005aab80, GOLDTL 0x005b6300 and GOLDDETL 0x00598b00.
 - Verified natively: the loop frame 0x005ab218 to 0x005ac1b4 (right button test with d2_CanCloseWindowDuringTutorial, the calls d2_UpdateWorkerOverlaySlots, d2_UpdatePagedPanel and d2_HandleBookPageButton, scancodes 0xcd and 0xcb, the button action global 0xf8a668 and current element 0x5fe710), the call of d2_PromptSoeldnerAmountDialog at 0x005ab4f7, the calls of d2_PopulateBookActionGauge at 0x005abb12 and 0x005abb33, and the exit sequence from 0x005ac1ba to the tail jump into sv_ZoomOut after sv_CloseBook at 0x005ac247.
 - Verified natively since: the handlers 0x005ab275 to 0x005ab97e (field +0x3d update, pay button with stock check and per worker share, kind 7 request, master dismissal with kind 0x31) and the person slot rebuild 0x005ab97e to 0x005abb33. Despite the prompt function's name, the amount is a bonus paid to the listed workers and the master (log actions pay_worker and pay_meister), not a mercenary hire. The set up code 0x005aacd0 to 0x005ab218 and the slot handlers 0x005abba3 to 0x005ac16d were read since and are modelled by the enter, slot-click, search-click, dismiss-click and promote-click transitions.
 - While byte +0x270 of the book record is nonzero (a page turn is running), the frame skips every button handler from 0x005ab275 to 0x005ab97e, including the master and pay buttons; the person slot handlers after 0x005ab97e still run.

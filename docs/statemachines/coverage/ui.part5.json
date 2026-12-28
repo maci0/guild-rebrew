@@ -30,13 +30,13 @@
     "reason": "Primary source of ui-d2-studium-offer-dialog."
   },
   {
-    "functions": ["d2_RunTagesordnungDialog"],
+    "functions": ["ob_RenderTagesordnung"],
     "verdict": "machine",
     "machine": "ui-d2-tagesordnung-dialog",
     "reason": "Primary source of ui-d2-tagesordnung-dialog."
   },
   {
-    "functions": ["d2_RunTalenteDialog"],
+    "functions": ["ob_TalentTrainieren"],
     "verdict": "machine",
     "machine": "ui-d2-talente-dialog",
     "reason": "Primary source of ui-d2-talente-dialog."
@@ -78,7 +78,7 @@
     "reason": "Primary source of ui-d2-tischlerei-interior-hud."
   },
   {
-    "functions": ["d2_RunTradeInventoryPanel"],
+    "functions": ["ob_Transport"],
     "verdict": "machine",
     "machine": "ui-d2-trade-inventory-panel",
     "reason": "Primary source of ui-d2-trade-inventory-panel, ui-d2-trade-inventory-transfer, ui-d2-trade-panel-mode."
@@ -169,7 +169,7 @@
     "reason": "Primary source of ui-d2-weinschrank-menu."
   },
   {
-    "functions": ["d2_RunWerbungDialog"],
+    "functions": ["ob_WerbungChoosePartnerAction"],
     "verdict": "machine",
     "machine": "ui-d2-werbung-dialog",
     "reason": "Primary source of ui-d2-werbung-dialog."
@@ -187,7 +187,7 @@
     "reason": "Primary source of ui-d2-wirtshaus-table-menu."
   },
   {
-    "functions": ["d2_RunWorkerTrainingDialog"],
+    "functions": ["ob_HandleTraining"],
     "verdict": "machine",
     "machine": "ui-d2-worker-training-dialog",
     "reason": "Primary source of ui-d2-worker-training-dialog."
@@ -253,7 +253,7 @@
     "reason": "Primary source of ui-d2-zunft-preismanipulation-dialog."
   },
   {
-    "functions": ["d2_SellObjectsDialog"],
+    "functions": ["ob_KarrenVerkaufen"],
     "verdict": "machine",
     "machine": "ui-d2-sell-objects-dialog",
     "reason": "Primary source of ui-d2-sell-objects-dialog."
@@ -319,7 +319,7 @@
     "reason": "Primary source of ui-d2-expel-worker-dialog."
   },
   {
-    "functions": ["d2_ShowFestInvitation"],
+    "functions": ["ob_Fest"],
     "verdict": "machine",
     "machine": "ui-d2-fest-invitation",
     "reason": "Primary source of ui-d2-fest-invitation."
@@ -355,7 +355,7 @@
     "reason": "Primary source of ui-d2-green-message-box."
   },
   {
-    "functions": ["d2_ShowLagerOptions"],
+    "functions": ["ob_Lager"],
     "verdict": "machine",
     "machine": "ui-d2-lager-options",
     "reason": "Primary source of ui-d2-lager-options."
@@ -379,7 +379,7 @@
     "reason": "Primary source of ui-d2-modal-message-box."
   },
   {
-    "functions": ["d2_ShowNewCartDialog"],
+    "functions": ["ob_HandelTransportKarrenBauen"],
     "verdict": "machine",
     "machine": "ui-d2-new-cart-dialog",
     "reason": "Primary source of ui-d2-new-cart-dialog."

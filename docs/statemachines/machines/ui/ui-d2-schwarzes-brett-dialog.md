@@ -62,7 +62,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `enter` | d2_RunSchwarzesBrettDialog() | The player reads the Schwarzes Brett (public notice board). |
+| `enter` | ob_PamphletBrett() | The player reads the Schwarzes Brett (public notice board). |
 | `refresh-due` | Refresh time reached | The stored tick value is not above gm_GameTicks. |
 | `right-click` | Right mouse button released | The player releases the right mouse button, the standard way to dismiss a dialog. |
 | `accept` | Button of a row pressed | The player presses the button of one pamphlet. d2_DialogButtonAction and the current element id are not -1 and the id matches a stored row handle. |
@@ -86,7 +86,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunSchwarzesBrettDialog` | native disassembly | EXACT | GOLDTL `0x005c1110` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
+| `ob_PamphletBrett` | native disassembly | EXACT | GOLDTL `0x005c1110` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
 
 ## Notes
 

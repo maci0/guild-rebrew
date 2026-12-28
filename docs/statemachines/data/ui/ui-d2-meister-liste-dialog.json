@@ -8,7 +8,7 @@
   "summary": "Builds the Meisterliste (list of masters) panel: one row with a budget slider (building field +0x39, ai_budget_allowance, the purchase budget) per building of the local player with a manager other than the player. Returns the form handle, or destroys the form and returns -1 when no row was built. The callers do the frame handling.",
   "sources": [
     {
-      "function": "d2_RunMeisterListeDialog",
+      "function": "ob_PlayerStatsMeisterOpen",
       "module": "GOLDTL",
       "va": "0x005c89a0",
       "status": "RELOC",
@@ -43,7 +43,7 @@
   "events": [
     {
       "id": "build",
-      "label": "d2_RunMeisterListeDialog()",
+      "label": "ob_PlayerStatsMeisterOpen()",
       "doc": "A caller such as the player statistics screen asks for the panel."
     }
   ],
@@ -82,7 +82,7 @@
         "rows = masters",
         "ret_valid = 0"
       ],
-      "src": "d2_RunMeisterListeDialog:11",
+      "src": "ob_PlayerStatsMeisterOpen:11",
       "calls": [
         "d2_LoadForm",
         "d2_CenterDialogWindows",
@@ -97,7 +97,7 @@
       "from": "built",
       "to": "empty",
       "guard": "rows == 0",
-      "src": "d2_RunMeisterListeDialog:75",
+      "src": "ob_PlayerStatsMeisterOpen:75",
       "calls": [
         "d2_DestroyForm"
       ],
@@ -109,12 +109,12 @@
       "actions": [
         "ret_valid = 1"
       ],
-      "src": "d2_RunMeisterListeDialog:79",
+      "src": "ob_PlayerStatsMeisterOpen:79",
       "doc": "At least one master is listed and the panel stays open."
     }
   ],
   "notes": [
-    "Despite the Run name this function has no frame loop. GOLD.d2_RunMeisterListeDialog and d2_OpenPlayerStats, not covered by this machine, also reference d2_MeisterListeRows.",
+    "Despite the Run name this function has no frame loop. GOLD.ob_PlayerStatsMeisterOpen and ob_PlayerStats, not covered by this machine, also reference d2_MeisterListeRows.",
     "Only GOLDTL and GOLDDETL addresses exist for this function."
   ]
 }

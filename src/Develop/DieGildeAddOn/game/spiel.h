@@ -104,7 +104,7 @@ int am_PssblGebaeudeRenovieren(int unused, char* e, int unused2, char* out, char
 int am_PssblSpionage(int code, short* target, int zero, char* out1, char* out2);
 int am_PssblWohnsitzKaufen(int a1, char* entityRec, int phaseFlag, char* decisionMsg, int a5);
 void d2_EnterObjektInterior(void* objMessage);
-void d2_OpenLagerTradeMode2(void* p);
+void ob_TransportImport(void* p);
 void d2_OpenSpionageTargetPicker(void);
 int d2_RunEntfuehrungDialog(void* a0);
 void d2_RunFriedhofInteriorHud(int a);
@@ -254,7 +254,7 @@ void d2_RunTutorialOfficeStep(int action);
 #endif
 
 #ifndef REBREW_SERVER
-void d2_OpenShopTradePanel(void* p);
+void ob_TransportExport(void* p);
 #endif
 
 #ifndef REBREW_SERVER
@@ -382,7 +382,7 @@ int lc_BetriebOffen(unsigned char* p, int* lo, int* hi);
 #endif
 
 #ifndef REBREW_SERVER
-int gm_IncreaseEntitySkill(unsigned char* e, int idx);
+int _ob_TalentObjekt(unsigned char* e, int idx);
 int ahm_CalcWorkshopOutputScore(char* a0);
 int sim_eval_ReichsterEinwohner(short* out, int* value);
 int gv_CalcGravePrice(int handle, unsigned char value, int mode, int flag, int* out);
@@ -430,7 +430,7 @@ int gm_FindCardHighStraight(struct Hand* in, struct Hand* out, int disabled);
 #ifndef REBREW_SERVER
 struct Cmd;
 struct Ent;
-int gm_UseSpecialObject(struct Ent* ent, struct Cmd* cmd);
+int ob_UseObject(struct Ent* ent, struct Cmd* cmd);
 char* mis_FindActiveMission(int* query);
 int gm_HandleGegenspionage(unsigned char* e);
 #endif

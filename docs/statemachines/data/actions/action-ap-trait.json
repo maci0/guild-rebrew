@@ -215,7 +215,7 @@
         "rounds++"
       ],
       "calls": [
-        "gm_IncreaseEntitySkill",
+        "_ob_TalentObjekt",
         "he_RegisterApEvent"
       ],
       "doc": "The fifth and last day of study: the skills go up once more and the closing message is next. action_state = (++counter >= 5) = 1. Due hour field +0x56 += 0x18.",
@@ -229,7 +229,7 @@
         "rounds++"
       ],
       "calls": [
-        "gm_IncreaseEntitySkill",
+        "_ob_TalentObjekt",
         "he_RegisterApEvent"
       ],
       "doc": "One more day of study. The student gets better in two skills and the person at +0xac pays the fee. Raises both skills, formats text 0x1a9e and registers an event with -(+0xb4) as the money change. Due hour field +0x56 += 0x18 (24 hours).",

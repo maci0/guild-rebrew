@@ -209,7 +209,7 @@ int cm_RequestSetLaw(CM_SET_LAW_BODY* body);
 int vfs_fwrite(void*, int, int, int);
 int gm_GetBuildingTechEffect(unsigned char* rec, int a, int b);
 float gm_RandomFloat01(void);
-int gm_HasActiveSpecialObject(char* entity, int objId);
+int ob_PotionActive(char* entity, int objId);
 void io_sprintf(void*, int, ...);
 /* he_StartHandlungSearch and cm_StepCommandQueue have no header declaration. */
 char* he_StartHandlungSearch(int a1, int a2, int a3);
@@ -762,7 +762,7 @@ int gm_TryRecordCrime(int idx, int id, int actorId, int targetId, int locationId
 	if (gm_RandomFloat01() < f) {
 		goto fail;
 	}
-	if (gm_HasActiveSpecialObject(h1, 0x22a) != 0) {
+	if (ob_PotionActive(h1, 0x22a) != 0) {
 		if (gm_RandomFloat01() > 0.5) {
 			goto fail;
 		}

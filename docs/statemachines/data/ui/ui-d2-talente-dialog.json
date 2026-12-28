@@ -8,7 +8,7 @@
   "summary": "Shows one of the five talents of the local player and offers to train it for action points. The cost comes from the talent value band, minus 1 when the matching privilege is held. Button 2 starts training only in the affordable state.",
   "sources": [
     {
-      "function": "d2_RunTalenteDialog",
+      "function": "ob_TalentTrainieren",
       "module": "GOLDTL",
       "va": "0x005bebe0",
       "basis": "source"
@@ -159,7 +159,7 @@
       "to": "rejected",
       "event": "call",
       "guard": "talent >= 5",
-      "src": "d2_RunTalenteDialog:28",
+      "src": "ob_TalentTrainieren:28",
       "doc": "An invalid talent index was passed."
     },
     {
@@ -174,7 +174,7 @@
         "d2_LoadForm",
         "d2_DrawSegmentedBar"
       ],
-      "src": "d2_RunTalenteDialog:43",
+      "src": "ob_TalentTrainieren:43",
       "doc": "The talent sheet opens and the training price in action points is worked out from the current talent level."
     },
     {
@@ -184,7 +184,7 @@
       "actions": [
         "textId = 0x16b3"
       ],
-      "src": "d2_RunTalenteDialog:90",
+      "src": "ob_TalentTrainieren:90",
       "doc": "The character is already training a talent, so the sheet only shows the progress."
     },
     {
@@ -194,7 +194,7 @@
       "actions": [
         "textId = 0x16b2"
       ],
-      "src": "d2_RunTalenteDialog:93",
+      "src": "ob_TalentTrainieren:93",
       "doc": "The talent is at its maximum and cannot be trained further."
     },
     {
@@ -204,7 +204,7 @@
       "actions": [
         "textId = privilege ? 0x16b0 : 0x16b1"
       ],
-      "src": "d2_RunTalenteDialog:102",
+      "src": "ob_TalentTrainieren:102",
       "doc": "The player has enough action points, so training is offered."
     },
     {
@@ -213,7 +213,7 @@
       "actions": [
         "textId = 0x16b4"
       ],
-      "src": "d2_RunTalenteDialog:155",
+      "src": "ob_TalentTrainieren:155",
       "doc": "The player lacks the action points for this training."
     },
     {
@@ -231,7 +231,7 @@
         "d2_DestroyForm"
       ],
       "doc": "Charges the cost, sends command 0x60 with the talent index and reports tutorial input 0x2c.",
-      "src": "d2_RunTalenteDialog:171"
+      "src": "ob_TalentTrainieren:171"
     },
     {
       "from": "running",
@@ -241,7 +241,7 @@
         "sv_ZoomOut",
         "d2_DestroyForm"
       ],
-      "src": "d2_RunTalenteDialog:196",
+      "src": "ob_TalentTrainieren:196",
       "doc": "The player closes the sheet."
     },
     {
@@ -252,7 +252,7 @@
         "sv_ZoomOut",
         "d2_DestroyForm"
       ],
-      "src": "d2_RunTalenteDialog:196",
+      "src": "ob_TalentTrainieren:196",
       "doc": "The player closes the sheet."
     },
     {
@@ -263,7 +263,7 @@
         "sv_ZoomOut",
         "d2_DestroyForm"
       ],
-      "src": "d2_RunTalenteDialog:196",
+      "src": "ob_TalentTrainieren:196",
       "doc": "The player closes the sheet without training."
     },
     {
@@ -274,7 +274,7 @@
         "sv_ZoomOut",
         "d2_DestroyForm"
       ],
-      "src": "d2_RunTalenteDialog:196",
+      "src": "ob_TalentTrainieren:196",
       "doc": "The player closes the sheet."
     },
     {
@@ -287,7 +287,7 @@
         "d2_DestroyForm"
       ],
       "doc": "A right click closes the sheet unless a control is being dragged.",
-      "src": "d2_RunTalenteDialog:168"
+      "src": "ob_TalentTrainieren:168"
     },
     {
       "from": "maxed",
@@ -299,7 +299,7 @@
         "d2_DestroyForm"
       ],
       "doc": "A right click closes the sheet unless a control is being dragged.",
-      "src": "d2_RunTalenteDialog:168"
+      "src": "ob_TalentTrainieren:168"
     },
     {
       "from": "offer",
@@ -311,7 +311,7 @@
         "d2_DestroyForm"
       ],
       "doc": "A right click closes the sheet unless a control is being dragged.",
-      "src": "d2_RunTalenteDialog:168"
+      "src": "ob_TalentTrainieren:168"
     },
     {
       "from": "poor",
@@ -323,7 +323,7 @@
         "d2_DestroyForm"
       ],
       "doc": "A right click closes the sheet unless a control is being dragged.",
-      "src": "d2_RunTalenteDialog:168"
+      "src": "ob_TalentTrainieren:168"
     }
   ],
   "notes": [

@@ -56,7 +56,7 @@ stateDiagram-v2
 | 4 | Is it against the law? | automatic | `(cmp == 1 && value != param) \|\| (cmp == 2 && value == param) \|\| (cmp == 6 && value > param) \|\| (cmp == 5 && value >= param) \|\| (cmp == 4 && value < param) \|\| (cmp == 3 && value <= param) \|\| (cmp == 7 && (value == param \|\| value == 2))` | Nothing recorded | The comparison of the law entry fails, so the deed is legal under the current laws. |  |  | `gm_TryRecordCrime:17` |
 | 5 | Is it against the law? | automatic |  | Was it noticed? | The deed is illegal; now it depends on whether anyone noticed. |  | `gm_CalcCrimeReportChance` | `gm_TryRecordCrime:56` |
 | 6 | Was it noticed? | automatic | `unnoticed` | Nothing recorded | The culprit was not noticed. |  | `gm_RandomFloat01` | `gm_TryRecordCrime:57` |
-| 7 | Was it noticed? | automatic | `has_22a && coin` | Nothing recorded | The Skull Candle (object 0x22a) saves the culprit half of the time; its help text says half of the crimes committed while it works are forgotten. |  | `gm_HasActiveSpecialObject` `gm_RandomFloat01` | `gm_TryRecordCrime:61` |
+| 7 | Was it noticed? | automatic | `has_22a && coin` | Nothing recorded | The Skull Candle (object 0x22a) saves the culprit half of the time; its help text says half of the crimes committed while it works are forgotten. |  | `ob_PotionActive` `gm_RandomFloat01` | `gm_TryRecordCrime:61` |
 | 8 | Was it noticed? | automatic |  | Straftat recorded | The crime is recorded and broadcast. | `recorded = 1` | `cm_SendAddStraftat` | `gm_TryRecordCrime:73` |
 
 ## Events

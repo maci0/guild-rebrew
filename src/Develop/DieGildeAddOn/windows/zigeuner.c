@@ -137,10 +137,10 @@ int d2_OpenTargetPicker(void*, void*, int, void*);
 extern int d2_SelectedEntityUiFlags;
 extern int sv_ClickedObjekt;
 int RegisterStatusText(char*, int, int);
-void d2_ShowLagerOptions(unsigned char* buildingRecord, int ownerEntityId);
+void ob_Lager(unsigned char* buildingRecord, int ownerEntityId);
 unsigned int lc_HandleProduktion();
-void d2_OpenTransportPanel(char*);
-void d2_ShowPersonalbuch(char*, char*);
+void ob_TransportNormal(char*);
+void ob_Personalbuch(char*, char*);
 void d2_OpenMeisterbriefDialog(char*);
 void d2_ShowHandelSearch(char*, int);
 void sv_MessageBoxGreen(int, int, int);
@@ -367,16 +367,16 @@ void d2_RunSchneiderMenu(char* obj, int arg)
 		}
 		if (sv_ClickedObjekt) {
 			if (sv_ClickedObjekt == stats) {
-				d2_ShowLagerOptions(obj, *(int*) (obj + 0x5d));
+				ob_Lager(obj, *(int*) (obj + 0x5d));
 			}
 			else if (sv_ClickedObjekt == info) {
 				lc_HandleProduktion(obj);
 			}
 			else if (sv_ClickedObjekt == family) {
-				d2_OpenTransportPanel(obj);
+				ob_TransportNormal(obj);
 			}
 			else if (sv_ClickedObjekt == title) {
-				d2_ShowPersonalbuch(obj, "ob_PERSONALBUCH");
+				ob_Personalbuch(obj, "ob_PERSONALBUCH");
 			}
 			else if (sv_ClickedObjekt == diary) {
 				d2_OpenMeisterbriefDialog(obj);
@@ -1272,13 +1272,13 @@ void d2_RunZigeunerInteriorHud(int a)
 					d2_RunRohstoffsuchenDialog((unsigned char*) a);
 				}
 				else if (sv_ClickedObjekt == trans) {
-					d2_OpenTransportPanel((char*) a);
+					ob_TransportNormal((char*) a);
 				}
 				else if (sv_ClickedObjekt == prod) {
 					lc_HandleProduktion(a);
 				}
 				else if (sv_ClickedObjekt == lager) {
-					d2_ShowLagerOptions((unsigned char*) a, 0);
+					ob_Lager((unsigned char*) a, 0);
 				}
 				else if (sv_ClickedObjekt == meister) {
 					d2_OpenMeisterbriefDialog((char*) a);
@@ -1288,7 +1288,7 @@ void d2_RunZigeunerInteriorHud(int a)
 				}
 			}
 			if (sv_ClickedObjekt == personal) {
-				d2_ShowPersonalbuch((char*) a, "ob_PERSONALBUCH");
+				ob_Personalbuch((char*) a, "ob_PERSONALBUCH");
 			}
 		}
 		d3_UpdateBuildingInteriorState();

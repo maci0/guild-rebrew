@@ -52,8 +52,8 @@
       "values": {
         "0": "none",
         "1": "d2_OpenRathausGebInfo",
-        "2": "d2_OpenTagesordnungDialog",
-        "3": "d2_RunAmtCandidatesMenu",
+        "2": "ob_Tagesordnung_Overwiev",
+        "3": "ob_AmtInfoMain",
         "4": "sim_ViewTaxes"
       },
       "doc": "Last dialog started."
@@ -162,7 +162,7 @@
       ],
       "src": "d2_RunRathausMenu:35",
       "calls": [
-        "d2_OpenTagesordnungDialog"
+        "ob_Tagesordnung_Overwiev"
       ],
       "doc": "Opens the agenda of the next council session."
     },
@@ -176,7 +176,7 @@
       ],
       "src": "d2_RunRathausMenu:38",
       "calls": [
-        "d2_RunAmtCandidatesMenu"
+        "ob_AmtInfoMain"
       ],
       "doc": "Opens the menu that shows the town offices and their candidates."
     },

@@ -37,7 +37,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Not running |  | initial | The dialog is not on screen and the function has not been called. |  |
 | Dialog loop |  | normal | The player sees a yes or no confirmation before trying to win over all holders of an office group (Amt). Form s_6aaf90 (GOLD: string at 0x62be50), frame mask 0x677c7. Page 1 shows text 0x1674, page 2 text 0x1677 with the local player's title (grade + 0x253 for gender 0, grade + 0x27b otherwise). |  |
-| Closed |  | final | The confirmation is gone (d2_DestroyForm). After an accept d2_DialogCloseRequested is still 1, so the chamber menu (d2_RunAmtChamberMenu) below it closes on its next frame; after a cancel the player is back there. |  |
+| Closed |  | final | The confirmation is gone (d2_DestroyForm). After an accept d2_DialogCloseRequested is still 1, so the chamber menu (ob_SelectKammer) below it closes on its next frame; after a cancel the player is back there. |  |
 
 ## Transitions
 
@@ -65,7 +65,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `accept_code` | input | int | 2 | 0 = GOLD, 2 = GOLDTL, GOLDDETL | d2_DialogButtonAction value of the accept button. 2 in GOLDTL and GOLDDETL, 0 in GOLD. |
-| `close_requested` | internal | int | 0 | 0 = keep open, 1 = close this dialog, 2 = close this dialog and d2_RunAmtChamberMenu below it | d2_DialogCloseRequested: number of frame-loop levels still to close. main_RunFrameLoop pops one level per call and decrements it, so 2 also ends the chamber menu that opened this dialog. |
+| `close_requested` | internal | int | 0 | 0 = keep open, 1 = close this dialog, 2 = close this dialog and ob_SelectKammer below it | d2_DialogCloseRequested: number of frame-loop levels still to close. main_RunFrameLoop pops one level per call and decrements it, so 2 also ends the chamber menu that opened this dialog. |
 | `sent` | output | bool | 0 |  | The office action request with x0 = 4 was executed.  |
 
 ## Sources

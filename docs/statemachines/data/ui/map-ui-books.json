@@ -33,7 +33,7 @@
       "basis": "native"
     },
     {
-      "function": "d2_RunMeisterListeDialog",
+      "function": "ob_PlayerStatsMeisterOpen",
       "module": "GOLDTL",
       "va": "0x005c89a0",
       "status": "RELOC",

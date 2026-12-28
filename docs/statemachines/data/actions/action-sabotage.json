@@ -111,7 +111,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "gm_HasActiveSpecialObject(owner, 0x2c0) is nonzero."
+      "doc": "ob_PotionActive(owner, 0x2c0) is nonzero."
     },
     {
       "name": "scene_object",
@@ -516,7 +516,7 @@
       "calls": [
         "gm_CalcSkillDuelScore",
         "gm_RandomFloat01",
-        "gm_HasActiveSpecialObject",
+        "ob_PotionActive",
         "io_sprintf",
         "he_MessageBoxQuickjump",
         "cm_RequestCopyEntityData",
@@ -536,7 +536,7 @@
         "result = 3"
       ],
       "calls": [
-        "gm_HasActiveSpecialObject",
+        "ob_PotionActive",
         "gm_ModifyHealth",
         "io_sprintf",
         "he_PostEntityMessage"

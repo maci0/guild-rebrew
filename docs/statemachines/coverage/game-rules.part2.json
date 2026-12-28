@@ -397,7 +397,7 @@
     "reason": "Advances the ring that the machine seeds and returns the current candidate."
   },
   {
-    "functions": ["gm_TickStampedItems"],
+    "functions": ["ob_UpdatePotions"],
     "verdict": "machine",
     "machine": "timed-object-expiry"
   },

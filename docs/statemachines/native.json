@@ -1612,7 +1612,7 @@
   "size": 2685,
   "verdict": "twin",
   "twin": "GOLDTL 0x005be140",
-  "function": "d2_ShowLagerOptions",
+  "function": "ob_Lager",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -1621,7 +1621,7 @@
   "size": 1271,
   "verdict": "twin",
   "twin": "GOLDTL 0x005bebe0",
-  "function": "d2_RunTalenteDialog",
+  "function": "ob_TalentTrainieren",
   "reason": "Same calls and texts in the same order. Some code differs between the editions."
  },
  {
@@ -1675,7 +1675,7 @@
   "size": 900,
   "verdict": "twin",
   "twin": "GOLDTL 0x005c1110",
-  "function": "d2_RunSchwarzesBrettDialog",
+  "function": "ob_PamphletBrett",
   "reason": "Same calls and texts in the same order. Some code differs between the editions."
  },
  {
@@ -1693,7 +1693,7 @@
   "size": 1701,
   "verdict": "twin",
   "twin": "GOLDTL 0x005c2a40",
-  "function": "d2_RunRoomUpgradeDialog",
+  "function": "ob_GebaeudeRaumErweitern",
   "reason": "Same calls and texts in the same order. Some code differs between the editions."
  },
  {
@@ -1711,7 +1711,7 @@
   "size": 1219,
   "verdict": "twin",
   "twin": "GOLDTL 0x005c3820",
-  "function": "d2_ShowTechTreeEffects",
+  "function": "ob_GebaeudeAuswirkungen",
   "reason": "Same calls and texts in the same order. Some code differs between the editions."
  },
  {
@@ -1720,7 +1720,7 @@
   "size": 590,
   "verdict": "twin",
   "twin": "GOLDTL 0x005c3cc0",
-  "function": "d2_RunFireExtinguishDialog",
+  "function": "ob_GebaeudeBrandLoeschen",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -1738,7 +1738,7 @@
   "size": 656,
   "verdict": "twin",
   "twin": "GOLDTL 0x005c5b10",
-  "function": "d2_RunGelageDialog",
+  "function": "ob_Gelage",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -1747,7 +1747,7 @@
   "size": 872,
   "verdict": "twin",
   "twin": "GOLDTL 0x005c5e70",
-  "function": "d2_UpdateActiveItemSlots",
+  "function": "ob_UpdateInventory",
   "reason": "Same calls and texts in the same order. Some code differs between the editions."
  },
  {
@@ -1765,7 +1765,7 @@
   "size": 1527,
   "verdict": "twin",
   "twin": "GOLDTL 0x005c72f0",
-  "function": "d2_RunEquipmentDialog",
+  "function": "ob_EquipPlayer",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -1774,7 +1774,7 @@
   "size": 1776,
   "verdict": "twin",
   "twin": "GOLDTL 0x005c79a0",
-  "function": "d2_RunWorkerTrainingDialog",
+  "function": "ob_HandleTraining",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -1792,7 +1792,7 @@
   "size": 686,
   "verdict": "twin",
   "twin": "GOLDTL 0x005c8400",
-  "function": "d2_RunGeldInfoDialog",
+  "function": "ob_PlayerStatsGeldOpen",
   "reason": "Same calls and texts in the same order. Some code differs between the editions."
  },
  {
@@ -1846,7 +1846,7 @@
   "size": 604,
   "verdict": "twin",
   "twin": "GOLDTL 0x005d2ec0",
-  "function": "d2_RunWerbungSelectDialog",
+  "function": "ob_WerbungChoosePartner",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -3434,7 +3434,7 @@
   "size": 1271,
   "verdict": "twin",
   "twin": "GOLD 0x005b3280",
-  "function": "d2_RunTalenteDialog",
+  "function": "ob_TalentTrainieren",
   "reason": "Same size and same code; only absolute addresses and external call targets differ."
  },
  {
@@ -3488,7 +3488,7 @@
   "size": 900,
   "verdict": "twin",
   "twin": "GOLD 0x005b57e0",
-  "function": "d2_RunSchwarzesBrettDialog",
+  "function": "ob_PamphletBrett",
   "reason": "Same size and same code; only absolute addresses and external call targets differ."
  },
  {
@@ -3497,7 +3497,7 @@
   "size": 1701,
   "verdict": "twin",
   "twin": "GOLD 0x005b7130",
-  "function": "d2_RunRoomUpgradeDialog",
+  "function": "ob_GebaeudeRaumErweitern",
   "reason": "Same size and same code; only absolute addresses and external call targets differ."
  },
  {
@@ -3515,7 +3515,7 @@
   "size": 1219,
   "verdict": "twin",
   "twin": "GOLD 0x005b7f20",
-  "function": "d2_ShowTechTreeEffects",
+  "function": "ob_GebaeudeAuswirkungen",
   "reason": "Same size and same code; only absolute addresses and external call targets differ."
  },
  {
@@ -3533,7 +3533,7 @@
   "size": 1527,
   "verdict": "twin",
   "twin": "GOLD 0x005bb4a0",
-  "function": "d2_RunEquipmentDialog",
+  "function": "ob_EquipPlayer",
   "reason": "Same size and same code; only absolute addresses and external call targets differ."
  },
  {
@@ -3551,7 +3551,7 @@
   "size": 686,
   "verdict": "twin",
   "twin": "GOLD 0x005bc570",
-  "function": "d2_RunGeldInfoDialog",
+  "function": "ob_PlayerStatsGeldOpen",
   "reason": "Same size and same code; only absolute addresses and external call targets differ."
  },
  {

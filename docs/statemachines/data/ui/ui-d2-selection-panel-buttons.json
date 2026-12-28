@@ -161,7 +161,7 @@
     },
     {
       "id": "trade-inventory",
-      "label": "In d2_RunTradeInventoryPanel",
+      "label": "In ob_Transport",
       "doc": "Wrapped in d2_DispatchTutorialInput(0x12, building, 0 and 1, 0). Afterwards d2_SelectedBuilding is restored and d2_ResetUiInputAndBounds runs."
     },
     {
@@ -252,7 +252,7 @@
         "d2_TutorialAllowsFlag",
         "gm_GetEntityUiFlags",
         "d2_DispatchTutorialInput",
-        "d2_RunTradeInventoryPanel",
+        "ob_Transport",
         "d2_ResetUiInputAndBounds"
       ],
       "doc": "Selected building with a trade inventory and the tutorial allows it: open the inventory panel.",

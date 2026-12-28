@@ -27,7 +27,7 @@ stateDiagram-v2
     state "Delegate∶ use the owned object" as s6
     state "Selected (returns sub-method id)" as s7
     state "Item and definition present?" as s8
-    state "gm_UseSpecialObject" as s9
+    state "ob_UseObject" as s9
     state "Executed" as s10
     state "Run failed (returns 0)" as s11
     [*] --> s0
@@ -72,7 +72,7 @@ stateDiagram-v2
 | Delegate: use the owned object |  | choice | Request b={type 1, object entity id, 1}, a={type 0, -1, -1, d 0x1f} with request code 4. |  |
 | Selected (returns sub-method id) |  | normal | The method is a candidate: its id and the two request records can be stored on the entity (saved_method, +0x134, +0x14c) for the run callback. |  |
 | Item and definition present? |  | choice | The run step looks for the chosen object in the actor's inventory and for its special object definition. |  |
-| gm_UseSpecialObject |  | choice | The actor uses the object through the shared special object routine, which returns 1 on success and sets the request result-text flag (for object 0x175 only on a roll of at least 0.66). |  |
+| ob_UseObject |  | choice | The actor uses the object through the shared special object routine, which returns 1 on success and sets the request result-text flag (for object 0x175 only on a roll of at least 0.66). |  |
 | Executed |  | normal | The run callback reported success, so am_ExecMethod applies the desire effects of the method. |  |
 | Run failed (returns 0) |  | normal | The run callback returned 0, so no desire effects are applied this turn. |  |
 
@@ -100,12 +100,12 @@ stateDiagram-v2
 | 17 | Delegate: use the owned object | automatic | `sub_ret != 0` | Selected (returns sub-method id) | The character will use the health object it owns, through the method that answered the request. The order records are out1 = b and out2 = a. | `ret = sub_ret` | `ai_SelectBestMethod` | `am_PssblUseObjUnversehrtheit:48` |
 | 18 | Delegate: use the owned object | automatic |  | Rejected (returns 0) | No method takes the use request, so the plan is dropped for this turn. | returns `0` | `ai_SelectBestMethod` | `am_PssblUseObjUnversehrtheit:53` |
 | 19 | Item and definition present? | automatic | `!item_found` | Run failed (returns 0) | The object is no longer in the actor's inventory, so nothing is used. | returns `0` | `gm_ff_Objekt` | `am_ExecUseObjUnversehrtheit:9` |
-| 20 | Item and definition present? | automatic | `!def_found` | Run failed (returns 0) | The object has no special object definition, so nothing is used. | returns `0` | `gm_ff_Objekt` `gm_LookupSpecialObject` | `am_ExecUseObjUnversehrtheit:12` |
-| 21 | Item and definition present? | automatic |  | gm_UseSpecialObject | Object and definition are present, so the actor uses the object. |  | `gm_ff_Objekt` `gm_LookupSpecialObject` | `am_ExecUseObjUnversehrtheit:12` |
-| 22 | gm_UseSpecialObject | automatic | `!use_ok` | Run failed (returns 0) | The object could not be used, so the action fails. | returns `0` | `gm_UseSpecialObject` | `am_ExecUseObjUnversehrtheit:18` |
-| 23 | gm_UseSpecialObject | automatic | `effect_direction == 1` | Executed | The use succeeded with the result-text flag set (object 0x17e always, object 0x175 on a roll of at least 0.66), so the full effect value is recorded for the desire update. | `run_ret = 0x1f`<br>`effect_sign = 1`<br>returns `0x1f` | `gm_UseSpecialObject` | `am_ExecUseObjUnversehrtheit:19` |
-| 24 | gm_UseSpecialObject | automatic | `effect_direction == -1` | Executed | Branch for a flag value of -1. No known writer sets -1, so the recovered handlers do not reach it; it would record the negated effect value. | `run_ret = 0x1f`<br>`effect_sign = -1`<br>returns `0x1f` | `gm_UseSpecialObject` | `am_ExecUseObjUnversehrtheit:24` |
-| 25 | gm_UseSpecialObject | automatic |  | Executed | Object 0x175 was used but its roll stayed below 0.66, so the flag is 0 and g_1009780 is left unchanged. The action still counts as executed. | `run_ret = 0x1f`<br>`effect_sign = 0`<br>returns `0x1f` | `gm_UseSpecialObject` | `am_ExecUseObjUnversehrtheit:28` |
+| 20 | Item and definition present? | automatic | `!def_found` | Run failed (returns 0) | The object has no special object definition, so nothing is used. | returns `0` | `gm_ff_Objekt` `ob_ObjectIsPotion` | `am_ExecUseObjUnversehrtheit:12` |
+| 21 | Item and definition present? | automatic |  | ob_UseObject | Object and definition are present, so the actor uses the object. |  | `gm_ff_Objekt` `ob_ObjectIsPotion` | `am_ExecUseObjUnversehrtheit:12` |
+| 22 | ob_UseObject | automatic | `!use_ok` | Run failed (returns 0) | The object could not be used, so the action fails. | returns `0` | `ob_UseObject` | `am_ExecUseObjUnversehrtheit:18` |
+| 23 | ob_UseObject | automatic | `effect_direction == 1` | Executed | The use succeeded with the result-text flag set (object 0x17e always, object 0x175 on a roll of at least 0.66), so the full effect value is recorded for the desire update. | `run_ret = 0x1f`<br>`effect_sign = 1`<br>returns `0x1f` | `ob_UseObject` | `am_ExecUseObjUnversehrtheit:19` |
+| 24 | ob_UseObject | automatic | `effect_direction == -1` | Executed | Branch for a flag value of -1. No known writer sets -1, so the recovered handlers do not reach it; it would record the negated effect value. | `run_ret = 0x1f`<br>`effect_sign = -1`<br>returns `0x1f` | `ob_UseObject` | `am_ExecUseObjUnversehrtheit:24` |
+| 25 | ob_UseObject | automatic |  | Executed | Object 0x175 was used but its roll stayed below 0.66, so the flag is 0 and g_1009780 is left unchanged. The action still counts as executed. | `run_ret = 0x1f`<br>`effect_sign = 0`<br>returns `0x1f` | `ob_UseObject` | `am_ExecUseObjUnversehrtheit:28` |
 
 ## Events
 
@@ -127,9 +127,9 @@ stateDiagram-v2
 | `cnt_free` | input | int | 0 |  | Counts.free from amt_GetPlayerInventoryInfo: the object is owned and usable. |
 | `sub_ret` | input | int | 11 |  | Return value of ai_SelectBestMethod (method id of the chosen sub-method, 0 for none). |
 | `item_found` | input | bool | 1 |  | gm_ff_Objekt finds the item named in args[1] in the entity inventory. |
-| `def_found` | input | bool | 1 |  | gm_LookupSpecialObject returns a definition. |
-| `use_ok` | input | bool | 1 |  | gm_UseSpecialObject returns 1. |
-| `effect_direction` | input | int | 1 | -1..1 | Request field +0xc (preset to 0) after gm_UseSpecialObject, a show-result-text flag: gm_UseSpecialObject sets it to 1, but for object 0x175 to 0 when its gm_RandomFloat01 roll is below 0.66. No known effect handler writes -1. |
+| `def_found` | input | bool | 1 |  | ob_ObjectIsPotion returns a definition. |
+| `use_ok` | input | bool | 1 |  | ob_UseObject returns 1. |
+| `effect_direction` | input | int | 1 | -1..1 | Request field +0xc (preset to 0) after ob_UseObject, a show-result-text flag: ob_UseObject sets it to 1, but for object 0x175 to 0 when its gm_RandomFloat01 roll is below 0.66. No known effect handler writes -1. |
 | `object_id` | internal | int | 0 | 373 = 0x175, 382 = 0x17e | Chosen special object id. |
 | `effect_sign` | output | int | 0 |  | Sign of the value stored in g_1009780 (g_1009760 * objDef[3]). 0 leaves the global unchanged. -1 has no known writer of the flag that selects it. |
 | `ret` | output | int | 0 |  | Return value of am_PssblUseObjUnversehrtheit. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |

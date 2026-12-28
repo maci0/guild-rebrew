@@ -193,7 +193,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "gm_HasActiveSpecialObject(entity, 0x290) is nonzero: the entity holds an active Crystal Ball (object 0x290). Only some handlers test it."
+      "doc": "ob_PotionActive(entity, 0x290) is nonzero: the entity holds an active Crystal Ball (object 0x290). Only some handlers test it."
     },
     {
       "name": "cond",

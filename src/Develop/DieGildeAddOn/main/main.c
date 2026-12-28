@@ -622,7 +622,7 @@ void init_KickGameScenes(void);
 void anm_Done(void);
 int gm_CheckStatLevel(int, int);
 int he_RegisterApEvent(int, char*, int, int);
-int gm_HasActiveSpecialObject(void*, int);
+int ob_PotionActive(void*, int);
 void cm_RequestChangeBits(int, int, int, int, int);
 void gm_BuildDealSummary(int, void*);
 int gm_GetBuildingTechEffect(int, int, int);
@@ -6667,21 +6667,21 @@ void main_RundenBeginn(void)
 				n++;
 			} while (n < 0x11);
 		}
-		if (gm_HasActiveSpecialObject(slot, 0x2c1) != 0) {
+		if (ob_PotionActive(slot, 0x2c1) != 0) {
 			io_sprintf(bufE, 0x2052, 0xf2a);
 			p = (char*) he_RegisterApEvent(*(unsigned short*) slot, bufE, 6, 0);
 			if (p) {
 				*p -= 1;
 			}
 		}
-		if (gm_HasActiveSpecialObject(slot, 0x15b) != 0) {
+		if (ob_PotionActive(slot, 0x15b) != 0) {
 			io_sprintf(bufD, 0x2052, 0xc5e);
 			p = (char*) he_RegisterApEvent(*(unsigned short*) slot, bufD, 1, 0);
 			if (p) {
 				*p -= 1;
 			}
 		}
-		value = gm_HasActiveSpecialObject(slot, 0x2c4) != 0;
+		value = ob_PotionActive(slot, 0x2c4) != 0;
 		if (*(int*) (slot + 0x1cc) & 0x100000) {
 			if (value == 0) {
 				io_sprintf(bufC, 0x2054, 0xf18);

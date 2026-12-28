@@ -73,7 +73,7 @@
     "machine": "ui-d2-tabbed-selection-dialog"
   },
   {
-    "functions": ["d2_ShowTechTreeEffects"],
+    "functions": ["ob_GebaeudeAuswirkungen"],
     "verdict": "machine",
     "machine": "ui-d2-tech-tree-effects-dialog"
   },
@@ -197,7 +197,7 @@
     "machine": "ui-d2-action-popup-focus"
   },
   {
-    "functions": ["d2_UpdateActiveItemSlots"],
+    "functions": ["ob_UpdateInventory"],
     "verdict": "machine",
     "machine": "ui-d2-inventory-item-slot"
   },
@@ -540,10 +540,10 @@
       "d2_CreateGauge",
       "d2_InitWorkerOverlaySlots",
       "d2_PopulateBookActionGauge",
-      "d2_RunBonusAmountDialog",
+      "ob_PersonalbuchBonus",
       "d2_RunPersonalbuchDialog",
       "d2_RunSoeldnerbuchDialog",
-      "d2_ShowPersonalbuch",
+      "ob_Personalbuch",
       "d2_UpdateGauge",
       "d2_UpdateWorkerOverlaySlots"
     ],

@@ -53,13 +53,13 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not running | enter |  | HUD loop | The player enters the inside of a Raeuber (robber) building and the clickable room objects become active. | `opened = 0` | `d2_ClearStatusTextSlots` | `d2_RunRaeuberInteriorHud:28` |
-| 1 | HUD loop | click-lager | `ui_flag_400` | HUD loop | Opens the storage options of this building so goods can be moved in and out. | `opened = 1` | `d2_ShowLagerOptions` | `d2_RunRaeuberInteriorHud:58` |
-| 2 | HUD loop | click-gelage | `ui_flag_400` | HUD loop | Opens the feast dialog, where the gang is treated to a drinking bout. | `opened = 2` | `d2_RunGelageDialog` | `d2_RunRaeuberInteriorHud:61` |
-| 3 | HUD loop | click-transport | `ui_flag_400` | HUD loop | Opens the transport panel to load a cart of this building. | `opened = 3` | `d2_OpenTransportPanel` | `d2_RunRaeuberInteriorHud:64` |
-| 4 | HUD loop | click-ausruesten | `ui_flag_200` | HUD loop | Opens the equipment dialog to arm the robbers. | `opened = 4` | `d2_RunEquipmentDialog` | `d2_RunRaeuberInteriorHud:67` |
-| 5 | HUD loop | click-zielscheibe | `ui_flag_200 && has_zielscheibe` | HUD loop | Opens the worker training dialog. The archery target is one of three ways into it. | `opened = 5` | `d2_RunWorkerTrainingDialog` | `d2_RunRaeuberInteriorHud:70` |
-| 6 | HUD loop | click-strohpuppe | `ui_flag_200 && has_strohpuppe` | HUD loop | Opens the worker training dialog. The straw dummy is one of three ways into it. | `opened = 5` | `d2_RunWorkerTrainingDialog` | `d2_RunRaeuberInteriorHud:70` |
-| 7 | HUD loop | click-regeneration | `ui_flag_200` | HUD loop | Opens the worker training dialog. Why the rest spot shares it with the two training objects is not clear here. | `opened = 5` | `d2_RunWorkerTrainingDialog` | `d2_RunRaeuberInteriorHud:70` |
+| 1 | HUD loop | click-lager | `ui_flag_400` | HUD loop | Opens the storage options of this building so goods can be moved in and out. | `opened = 1` | `ob_Lager` | `d2_RunRaeuberInteriorHud:58` |
+| 2 | HUD loop | click-gelage | `ui_flag_400` | HUD loop | Opens the feast dialog, where the gang is treated to a drinking bout. | `opened = 2` | `ob_Gelage` | `d2_RunRaeuberInteriorHud:61` |
+| 3 | HUD loop | click-transport | `ui_flag_400` | HUD loop | Opens the transport panel to load a cart of this building. | `opened = 3` | `ob_TransportNormal` | `d2_RunRaeuberInteriorHud:64` |
+| 4 | HUD loop | click-ausruesten | `ui_flag_200` | HUD loop | Opens the equipment dialog to arm the robbers. | `opened = 4` | `ob_EquipPlayer` | `d2_RunRaeuberInteriorHud:67` |
+| 5 | HUD loop | click-zielscheibe | `ui_flag_200 && has_zielscheibe` | HUD loop | Opens the worker training dialog. The archery target is one of three ways into it. | `opened = 5` | `ob_HandleTraining` | `d2_RunRaeuberInteriorHud:70` |
+| 6 | HUD loop | click-strohpuppe | `ui_flag_200 && has_strohpuppe` | HUD loop | Opens the worker training dialog. The straw dummy is one of three ways into it. | `opened = 5` | `ob_HandleTraining` | `d2_RunRaeuberInteriorHud:70` |
+| 7 | HUD loop | click-regeneration | `ui_flag_200` | HUD loop | Opens the worker training dialog. Why the rest spot shares it with the two training objects is not clear here. | `opened = 5` | `ob_HandleTraining` | `d2_RunRaeuberInteriorHud:70` |
 | 8 | HUD loop | click-auf-lauer | `ui_flag_200` | HUD loop | Opens the Ueberfall (ambush) dialog to post robbers on a road. | `opened = 6` | `d2_OpenUeberfallDialog` | `d2_RunRaeuberInteriorHud:73` |
 | 9 | HUD loop | click-angriff | `ui_flag_200` | HUD loop | Starts choosing a victim for an attack. The handler behind contact_ANGRIFF is named d2_SelectPickpocketTarget in the source. | `opened = 7` | `d2_SelectPickpocketTarget` | `d2_RunRaeuberInteriorHud:76` |
 | 10 | HUD loop | click-schutzgeld | `ui_flag_200` | HUD loop | Starts choosing the building whose owner is to pay protection money. | `opened = 8` | `d2_SelectSchutzgeldTarget` | `d2_RunRaeuberInteriorHud:79` |
@@ -94,7 +94,7 @@ stateDiagram-v2
 | `ui_flag_400` | input | bool | 1 |  | d2_SelectedEntityUiFlags & 0x400. Enables contact_LAGER, contact_GELAGE and TRANSPORT. |
 | `has_strohpuppe` | input | bool | 1 |  | gm_ff_Objekt(e+0x5d, 2, 6, 0, 0x35) is nonzero, so ob_STROHPUPPE is registered. |
 | `has_zielscheibe` | input | bool | 1 |  | gm_ff_Objekt(e+0x5d, 2, 6, 0, 0x34) is nonzero, so ob_ZIELSCHEIBE is registered. |
-| `opened` | output | int | 0 | 0 = none, 1 = d2_ShowLagerOptions, 2 = d2_RunGelageDialog, 3 = d2_OpenTransportPanel, 4 = d2_RunEquipmentDialog, 5 = d2_RunWorkerTrainingDialog, 6 = d2_OpenUeberfallDialog, 7 = d2_SelectPickpocketTarget, 8 = d2_SelectSchutzgeldTarget, 9 = d2_SelectBriberyTarget, 10 = d2_StartRaubzugTargetSelect | Last action started. |
+| `opened` | output | int | 0 | 0 = none, 1 = ob_Lager, 2 = ob_Gelage, 3 = ob_TransportNormal, 4 = ob_EquipPlayer, 5 = ob_HandleTraining, 6 = d2_OpenUeberfallDialog, 7 = d2_SelectPickpocketTarget, 8 = d2_SelectSchutzgeldTarget, 9 = d2_SelectBriberyTarget, 10 = d2_StartRaubzugTargetSelect | Last action started. |
 
 ## Sources
 

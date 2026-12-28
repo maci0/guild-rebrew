@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1346 494" width="1346" height="494" role="img" aria-labelledby="t d" data-machine="ui-d2-character-actions-hud" data-key="3a72e0e3404e" data-body="0 74 1346 420">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1346 494" width="1346" height="494" role="img" aria-labelledby="t d" data-machine="ui-d2-character-actions-hud" data-key="8a73abbb570a" data-body="0 74 1346 420">
 <title id="t">Character actions HUD</title><desc id="d">Menu loop for the own character's action contacts. The tutorial state decides which contacts are registered each frame; a click opens the matching dialog.</desc>
 <style>
 .fa-bg{fill:#0a1130}
@@ -146,11 +146,11 @@
 </g>
 <g class="fa-state" data-id="in-verhandeln">
 <rect x="84" y="181" width="291" height="44" rx="22"/>
-<text x="229.5" y="208" text-anchor="middle">d2_RunTalenteDialog(e, mode, 0)</text>
+<text x="229.5" y="208" text-anchor="middle">ob_TalentTrainieren(e, mode, 0)</text>
 </g>
 <g class="fa-state" data-id="in-handwerk">
 <rect x="1031" y="232" width="291" height="44" rx="22"/>
-<text x="1176.5" y="259" text-anchor="middle">d2_RunTalenteDialog(e, mode, 1)</text>
+<text x="1176.5" y="259" text-anchor="middle">ob_TalentTrainieren(e, mode, 1)</text>
 </g>
 <g class="fa-state" data-id="in-beweisbuch">
 <rect x="1031" y="84" width="276" height="44" rx="22"/>

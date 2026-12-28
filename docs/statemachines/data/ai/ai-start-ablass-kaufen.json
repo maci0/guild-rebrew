@@ -264,7 +264,7 @@
         "gm_GetSeasonTreasury",
         "gm_CalcPersonWealth",
         "gm_CalcEntityFavor",
-        "gm_HasActiveSpecialObject"
+        "ob_PotionActive"
       ],
       "src": "am_PssblAblassKaufen:34",
       "doc": "The actor is short of points and has to pay with money."

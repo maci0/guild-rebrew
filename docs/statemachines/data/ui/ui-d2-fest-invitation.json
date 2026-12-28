@@ -8,7 +8,7 @@
  "summary": "Plans a feast at the player's residence in three steps: pick the menu, pick a musician if the residence has object 0x18 (Music Room), then choose up to four guests and send the invitations. If a feast (action 0x37) is already planned for the residence, only its summary is shown.",
  "sources": [
   {
-   "function": "d2_ShowFestInvitation",
+   "function": "ob_Fest",
    "module": "GOLDTL",
    "va": "0x005c18e0",
    "basis": "native"

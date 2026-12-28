@@ -144,7 +144,7 @@
     "reason": "Profession picker of the network lobby that stores the chosen profession in d2_PlayerProfession, and the lobby chat refresh that scrolls the log when d2_LobbyChatLineCount grows past d2_LobbyChatPrevLineCount."
   },
   {
-    "functions": ["d2_RunGelageDialog"],
+    "functions": ["ob_Gelage"],
     "verdict": "part-of",
     "machine": "ui-d2-inventory-item-slot",
     "reason": "Opens the inventory panel once (only while d2_InventoryPanelWindowId is -1) and resets its six item buttons; also holds the Gelage (feast) dialog launched from the workshop HUDs, which sends the chosen amount as packet type 0x38."

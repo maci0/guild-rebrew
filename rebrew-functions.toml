@@ -330410,11 +330410,11 @@ updated_by = "test"
 size = 5511
 status = "RELOC"
 note = "Goal63 native role counterpart of GOLDTL.0x005b6300. Personnel/mercenary book controller. Native/Kuna and diagnostic/resource anchors support this pairing; structural score 99.93022 alone does not establish it. Original source/provider/operand proof remains open. See docs/naming_conventions.md (Goal63). No source binding or verification status is claimed; SIZE preserves the native inventory span."
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:09+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_ShowPersonalbuch"
-symbol = "_d2_ShowPersonalbuch"
+name = "ob_Personalbuch"
+symbol = "_ob_Personalbuch"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_gauge_controls.c"
@@ -330661,11 +330661,11 @@ updated_by = "test"
 ["GOLD.0x005ad150"]
 size = 323
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:09+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_RunBonusAmountDialog"
-symbol = "_d2_RunBonusAmountDialog"
+name = "ob_PersonalbuchBonus"
+symbol = "_ob_PersonalbuchBonus"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_gauge_controls.c"
@@ -330992,11 +330992,11 @@ updated_by = "test"
 ["GOLD.0x005ae390"]
 size = 808
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:09+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_ShowNewCartDialog"
-symbol = "_d2_ShowNewCartDialog"
+name = "ob_HandelTransportKarrenBauen"
+symbol = "_ob_HandelTransportKarrenBauen"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ShowNewCartDialog.c"
@@ -331104,12 +331104,12 @@ updated_by = "test"
 ["GOLD.0x005ae6c0"]
 size = 317
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:09+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-symbol = "_d2_SellObjectsDialog"
+symbol = "_ob_KarrenVerkaufen"
 kind = "FUNCTION"
-name = "d2_SellObjectsDialog"
+name = "ob_KarrenVerkaufen"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_SellObjectsDialog.c"
 
@@ -331138,12 +331138,12 @@ measured_at = "2026-12-27T14:12:38+00:00"
 ["GOLD.0x005ae800"]
 size = 440
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:09+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-symbol = "_cm_DispatchCartTransfer"
+symbol = "_ob_StartTransport"
 kind = "FUNCTION"
-name = "cm_DispatchCartTransfer"
+name = "ob_StartTransport"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/command/cm_DispatchCartTransfer.c"
 
@@ -331172,12 +331172,12 @@ measured_at = "2026-12-27T14:12:38+00:00"
 ["GOLD.0x005ae9c0"]
 size = 100
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:09+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-symbol = "_cm_CompleteAction0x0f"
+symbol = "_ob_AbortTransport"
 kind = "FUNCTION"
-name = "cm_CompleteAction0x0f"
+name = "ob_AbortTransport"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/command/cm_CompleteAction0x0f.c"
 
@@ -331206,12 +331206,12 @@ measured_at = "2026-12-27T14:12:38+00:00"
 ["GOLD.0x005aea30"]
 size = 191
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:09+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-symbol = "_gm_CanTradeWithObject"
+symbol = "_ob_CheckTransporterNearLocation"
 kind = "FUNCTION"
-name = "gm_CanTradeWithObject"
+name = "ob_CheckTransporterNearLocation"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_CanTradeWithObject.c"
 
@@ -331340,12 +331340,12 @@ kind = "FUNCTION"
 ["GOLD.0x005af160"]
 size = 388
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:09+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-symbol = "_d2_CalcTradeCartCost"
+symbol = "_ob_TransportPreview"
 kind = "FUNCTION"
-name = "d2_CalcTradeCartCost"
+name = "ob_TransportPreview"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_CalcTradeCartCost.c"
 
@@ -331374,11 +331374,11 @@ measured_at = "2026-12-27T14:12:38+00:00"
 ["GOLD.0x005af2f0"]
 size = 16
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:09+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_OpenTransportPanel"
-symbol = "_d2_OpenTransportPanel"
+name = "ob_TransportNormal"
+symbol = "_ob_TransportNormal"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_OpenTransportPanel.c"
@@ -331445,12 +331445,12 @@ kind = "FUNCTION"
 ["GOLD.0x005af300"]
 size = 16
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:09+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-symbol = "_d2_OpenLagerTradeMode2"
+symbol = "_ob_TransportImport"
 kind = "FUNCTION"
-name = "d2_OpenLagerTradeMode2"
+name = "ob_TransportImport"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_OpenLagerTradeMode2.c"
 
@@ -331479,11 +331479,11 @@ measured_at = "2026-12-27T14:12:38+00:00"
 ["GOLD.0x005af310"]
 size = 16
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:09+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_OpenShopTradePanel"
-symbol = "_d2_OpenShopTradePanel"
+name = "ob_TransportExport"
+symbol = "_ob_TransportExport"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_OpenShopTradePanel.c"
@@ -331551,11 +331551,11 @@ kind = "FUNCTION"
 size = 11961
 status = "RELOC"
 note = "Goal63 native role counterpart of GOLDTL.0x005ba910. Trade/transport inventory panel controller. Native/Kuna and diagnostic/resource anchors support this pairing; structural score 99.770286 alone does not establish it. Original source/provider/operand proof remains open. See docs/naming_conventions.md (Goal63). No source binding or verification status is claimed; SIZE preserves the native inventory span."
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:09+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_RunTradeInventoryPanel"
-symbol = "_d2_RunTradeInventoryPanel"
+name = "ob_Transport"
+symbol = "_ob_Transport"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunTradeInventoryPanel.c"
@@ -331911,11 +331911,11 @@ kind = "FUNCTION"
 ["GOLD.0x005b2680"]
 size = 384
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:09+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_RunRoomSlotDialog"
-symbol = "_d2_RunRoomSlotDialog"
+name = "ob_LagerNeuerSlot"
+symbol = "_ob_LagerNeuerSlot"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunRoomSlotDialog.c"
@@ -332011,11 +332011,11 @@ kind = "FUNCTION"
 ["GOLD.0x005b2800"]
 size = 2685
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:09+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_ShowLagerOptions"
-symbol = "_d2_ShowLagerOptions"
+name = "ob_Lager"
+symbol = "_ob_Lager"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ShowLagerOptions.c"
@@ -332111,10 +332111,10 @@ kind = "FUNCTION"
 ["GOLD.0x005b3280"]
 size = 1271
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:09+00:00"
-symbol = "_d2_RunTalenteDialog"
-name = "d2_RunTalenteDialog"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
+symbol = "_ob_TalentTrainieren"
+name = "ob_TalentTrainieren"
 kind = "FUNCTION"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
 similarity = 100.0
@@ -333184,11 +333184,11 @@ kind = "FUNCTION"
 ["GOLD.0x005b57e0"]
 size = 900
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:09+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_RunSchwarzesBrettDialog"
-symbol = "_d2_RunSchwarzesBrettDialog"
+name = "ob_PamphletBrett"
+symbol = "_ob_PamphletBrett"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunSchwarzesBrettDialog.c"
@@ -333366,11 +333366,11 @@ updated_by = "test"
 ["GOLD.0x005b5b70"]
 size = 1106
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:09+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_ShowBardPoemDialog"
-symbol = "_d2_ShowBardPoemDialog"
+name = "ob_Tribuene"
+symbol = "_ob_Tribuene"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ShowBardPoemDialog.c"
@@ -333472,11 +333472,11 @@ updated_by = "test"
 ["GOLD.0x005b5fd0"]
 size = 2753
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:09+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:37+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_ShowFestInvitation"
-symbol = "_d2_ShowFestInvitation"
+name = "ob_Fest"
+symbol = "_ob_Fest"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ShowFestInvitation.c"
@@ -333754,11 +333754,11 @@ kind = "FUNCTION"
 ["GOLD.0x005b6c70"]
 size = 902
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:09+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:37+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_ShowRenovationDialog"
-symbol = "_d2_ShowRenovationDialog"
+name = "ob_GebaeudeRenovieren"
+symbol = "_ob_GebaeudeRenovieren"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ShowRenovationDialog.c"
@@ -334036,11 +334036,11 @@ updated_by = "test"
 ["GOLD.0x005b7130"]
 size = 1701
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:09+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:37+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_RunRoomUpgradeDialog"
-symbol = "_d2_RunRoomUpgradeDialog"
+name = "ob_GebaeudeRaumErweitern"
+symbol = "_ob_GebaeudeRaumErweitern"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunRoomUpgradeDialog.c"
@@ -334594,10 +334594,10 @@ updated_by = "test"
 ["GOLD.0x005b7f20"]
 size = 1219
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:09+00:00"
-symbol = "_d2_ShowTechTreeEffects"
-name = "d2_ShowTechTreeEffects"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:37+00:00"
+symbol = "_ob_GebaeudeAuswirkungen"
+name = "ob_GebaeudeAuswirkungen"
 kind = "FUNCTION"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
 similarity = 100.0
@@ -334705,11 +334705,11 @@ updated_by = "test"
 ["GOLD.0x005b83f0"]
 size = 590
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:09+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:37+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_RunFireExtinguishDialog"
-symbol = "_d2_RunFireExtinguishDialog"
+name = "ob_GebaeudeBrandLoeschen"
+symbol = "_ob_GebaeudeBrandLoeschen"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunFireExtinguishDialog.c"
@@ -335432,11 +335432,11 @@ updated_by = "test"
 ["GOLD.0x005ba080"]
 size = 656
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:09+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:37+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_RunGelageDialog"
-symbol = "_d2_RunGelageDialog"
+name = "ob_Gelage"
+symbol = "_ob_Gelage"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_quick_slots_gelage.c"
@@ -335614,11 +335614,11 @@ updated_by = "test"
 ["GOLD.0x005ba310"]
 size = 197
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-21T08:03:05+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_OpenEntityQuickSlots"
-symbol = "_d2_OpenEntityQuickSlots"
+name = "ob_OpenInventory"
+symbol = "_ob_OpenInventory"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Unassigned/d2_CreateInfoPanelChild.c"
@@ -335714,11 +335714,11 @@ kind = "FUNCTION"
 ["GOLD.0x005ba3e0"]
 size = 872
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:09+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_UpdateActiveItemSlots"
-symbol = "_d2_UpdateActiveItemSlots"
+name = "ob_UpdateInventory"
+symbol = "_ob_UpdateInventory"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_UpdateActiveItemSlots.c"
@@ -335885,12 +335885,12 @@ kind = "FUNCTION"
 ["GOLD.0x005ba770"]
 size = 58
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:09+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-symbol = "_gm_LookupSpecialObject"
+symbol = "_ob_ObjectIsPotion"
 kind = "FUNCTION"
-name = "gm_LookupSpecialObject"
+name = "ob_ObjectIsPotion"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_LookupSpecialObject.c"
 
@@ -335919,12 +335919,12 @@ measured_at = "2026-12-27T14:12:38+00:00"
 ["GOLD.0x005ba7b0"]
 size = 68
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:09+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-symbol = "_gm_LookupSpecialObjectRecord"
+symbol = "_ob_GetPotionAndIdx"
 kind = "FUNCTION"
-name = "gm_LookupSpecialObjectRecord"
+name = "ob_GetPotionAndIdx"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_LookupSpecialObjectRecord.c"
 
@@ -335965,12 +335965,12 @@ updated_by = "test"
 ["GOLD.0x005ba800"]
 size = 71
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:09+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-symbol = "_gm_HasActiveSpecialObject"
+symbol = "_ob_PotionActive"
 kind = "FUNCTION"
-name = "gm_HasActiveSpecialObject"
+name = "ob_PotionActive"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HasActiveSpecialObject.c"
 
@@ -336011,12 +336011,12 @@ updated_by = "test"
 ["GOLD.0x005ba850"]
 size = 76
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:09+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-symbol = "_gm_HasActiveSpecialObjectOnEntity"
+symbol = "_ob_PotionActiveInBuilding"
 kind = "FUNCTION"
-name = "gm_HasActiveSpecialObjectOnEntity"
+name = "ob_PotionActiveInBuilding"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HasActiveSpecialObjectOnEntity.c"
 
@@ -336045,11 +336045,11 @@ measured_at = "2026-12-27T14:12:38+00:00"
 ["GOLD.0x005ba8a0"]
 size = 554
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:09+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "gm_TickStampedItems"
-symbol = "_gm_TickStampedItems"
+name = "ob_UpdatePotions"
+symbol = "_ob_UpdatePotions"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_TickStampedItems.c"
@@ -336163,11 +336163,11 @@ updated_by = "test"
 ["GOLD.0x005baad0"]
 size = 646
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:09+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_ConfirmUseObjekt"
-symbol = "_d2_ConfirmUseObjekt"
+name = "ob_UseInventory"
+symbol = "_ob_UseInventory"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ConfirmUseObjekt.c"
@@ -336269,12 +336269,12 @@ updated_by = "test"
 ["GOLD.0x005bad60"]
 size = 508
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-symbol = "_d2_ShowInventoryPanel"
+symbol = "_ob_PlayerInventory"
 kind = "FUNCTION"
-name = "d2_ShowInventoryPanel"
+name = "ob_PlayerInventory"
 similarity = 100.0
 
 ["GOLD.0x005bad60".verification]
@@ -336536,10 +336536,10 @@ kind = "FUNCTION"
 ["GOLD.0x005bb4a0"]
 size = 1527
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:09+00:00"
-symbol = "_d2_RunEquipmentDialog"
-name = "d2_RunEquipmentDialog"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:37+00:00"
+symbol = "_ob_EquipPlayer"
+name = "ob_EquipPlayer"
 kind = "FUNCTION"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
 similarity = 100.0
@@ -336734,11 +336734,11 @@ measured_at = "2026-12-27T14:12:38+00:00"
 ["GOLD.0x005bbb50"]
 size = 1772
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:09+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:37+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_RunWorkerTrainingDialog"
-symbol = "_d2_RunWorkerTrainingDialog"
+name = "ob_HandleTraining"
+symbol = "_ob_HandleTraining"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunWorkerTrainingDialog.c"
@@ -336974,11 +336974,11 @@ measured_at = "2026-12-27T14:12:38+00:00"
 ["GOLD.0x005bc260"]
 size = 777
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:09+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:37+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_ChooseWappen"
-symbol = "_d2_ChooseWappen"
+name = "ob_ChooseWappenInGame"
+symbol = "_ob_ChooseWappenInGame"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ChooseWappen.c"
@@ -337080,11 +337080,11 @@ updated_by = "test"
 ["GOLD.0x005bc570"]
 size = 686
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:09+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:37+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_RunGeldInfoDialog"
-symbol = "_d2_RunGeldInfoDialog"
+name = "ob_PlayerStatsGeldOpen"
+symbol = "_ob_PlayerStatsGeldOpen"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunGeldInfoDialog.c"
@@ -337256,11 +337256,11 @@ kind = "FUNCTION"
 ["GOLD.0x005bc820"]
 size = 191
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:09+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:37+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_CreateGebaeudeListPanel"
-symbol = "_d2_CreateGebaeudeListPanel"
+name = "ob_PlayerStatsGebOpen"
+symbol = "_ob_PlayerStatsGebOpen"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_CreateGebaeudeListPanel.c"
@@ -337368,12 +337368,12 @@ updated_by = "verify"
 ["GOLD.0x005bc8e0"]
 size = 560
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:09+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:37+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-symbol = "_d2_ShowBuildingStatsDetail"
+symbol = "_ob_PlayerStatsGebaeudeDetails"
 kind = "FUNCTION"
-name = "d2_ShowBuildingStatsDetail"
+name = "ob_PlayerStatsGebaeudeDetails"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ShowBuildingStatsDetail.c"
 
@@ -337402,12 +337402,12 @@ measured_at = "2026-12-27T14:12:38+00:00"
 ["GOLD.0x005bcb10"]
 size = 676
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:37+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-symbol = "_d2_RunMeisterListeDialog"
+symbol = "_ob_PlayerStatsMeisterOpen"
 kind = "FUNCTION"
-name = "d2_RunMeisterListeDialog"
+name = "ob_PlayerStatsMeisterOpen"
 similarity = 100.0
 
 ["GOLD.0x005bcb10".verification]
@@ -337459,11 +337459,11 @@ updated_by = "test"
 ["GOLD.0x005bcdc0"]
 size = 1000
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:09+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:37+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_OpenPlayerStats"
-symbol = "_d2_OpenPlayerStats"
+name = "ob_PlayerStats"
+symbol = "_ob_PlayerStats"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_OpenPlayerStats.c"
@@ -341256,12 +341256,12 @@ kind = "FUNCTION"
 ["GOLD.0x005c1650"]
 size = 1394
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:21:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/Units/d2.v1/d2_dialogs.c"
-name = "d2_RunAmtCandidatesDialog"
+name = "ob_AmtInfoOverwiew"
 kind = "FUNCTION"
-symbol = "_d2_RunAmtCandidatesDialog"
+symbol = "_ob_AmtInfoOverwiew"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunAmtCandidatesDialog.c"
 
@@ -341290,12 +341290,12 @@ measured_at = "2026-12-27T14:12:39+00:00"
 ["GOLD.0x005c1bd0"]
 size = 153
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:21:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/Units/d2.v1/d2_dialogs.c"
-symbol = "_d2_ShowAmtInfo"
+symbol = "_ob_AmtInfo"
 kind = "FUNCTION"
-name = "d2_ShowAmtInfo"
+name = "ob_AmtInfo"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ShowAmtInfo.c"
 
@@ -341324,11 +341324,11 @@ measured_at = "2026-12-27T14:12:39+00:00"
 ["GOLD.0x005c1c70"]
 size = 26
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:21:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/Units/d2.v1/d2_dialogs.c"
-name = "d2_RunAmtCandidatesMenu"
-symbol = "_d2_RunAmtCandidatesMenu"
+name = "ob_AmtInfoMain"
+symbol = "_ob_AmtInfoMain"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunAmtCandidatesMenu.c"
@@ -341430,11 +341430,11 @@ updated_by = "test"
 ["GOLD.0x005c1c90"]
 size = 686
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:21:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/Units/d2.v1/d2_dialogs.c"
-name = "d2_RunAmtChamberMenu"
-symbol = "_d2_RunAmtChamberMenu"
+name = "ob_SelectKammer"
+symbol = "_ob_SelectKammer"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunAmtChamberMenu.c"
@@ -341494,11 +341494,11 @@ measured_at = "2026-12-27T14:12:39+00:00"
 ["GOLD.0x005c1f40"]
 size = 26
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:21:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/Units/d2.v1/d2_dialogs.c"
-name = "d2_OpenTagesordnungDialog"
-symbol = "_d2_OpenTagesordnungDialog"
+name = "ob_Tagesordnung_Overwiev"
+symbol = "_ob_Tagesordnung_Overwiev"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_OpenTagesordnungDialog.c"
@@ -341618,11 +341618,11 @@ updated_by = "test"
 ["GOLD.0x005c1f60"]
 size = 846
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:21:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/Units/d2.v1/d2_dialogs.c"
-name = "d2_RunTagesordnungDialog"
-symbol = "_d2_RunTagesordnungDialog"
+name = "ob_RenderTagesordnung"
+symbol = "_ob_RenderTagesordnung"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunTagesordnungDialog.c"
@@ -343293,12 +343293,12 @@ updated_by = "test"
 ["GOLD.0x005c6610"]
 size = 100
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T22:28:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/Units/d2.v1/d2_dialogs.c"
-symbol = "_gm_FindWerbungCandidates"
+symbol = "_ob_WerbungPossiblePartner"
 kind = "FUNCTION"
-name = "gm_FindWerbungCandidates"
+name = "ob_WerbungPossiblePartner"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_FindWerbungCandidates.c"
 
@@ -343327,12 +343327,12 @@ measured_at = "2026-12-27T14:12:39+00:00"
 ["GOLD.0x005c6680"]
 size = 226
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T22:28:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/Units/d2.v1/d2_dialogs.c"
-symbol = "_gm_CanCourtEntity"
+symbol = "_ob_WerbungPossibleById"
 kind = "FUNCTION"
-name = "gm_CanCourtEntity"
+name = "ob_WerbungPossibleById"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_CanCourtEntity.c"
 
@@ -343361,11 +343361,11 @@ measured_at = "2026-12-27T14:12:39+00:00"
 ["GOLD.0x005c6770"]
 size = 742
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T22:28:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/Units/d2.v1/d2_dialogs.c"
-name = "gm_CalcWerbungSteps"
-symbol = "_gm_CalcWerbungSteps"
+name = "ob_calc_WerbungsDauer"
+symbol = "_ob_calc_WerbungsDauer"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_CalcWerbungSteps.c"
@@ -343473,11 +343473,11 @@ updated_by = "test"
 ["GOLD.0x005c6a60"]
 size = 395
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:21:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/Units/d2.v1/d2_dialogs.c"
-name = "d2_RunWerbungDialog"
-symbol = "_d2_RunWerbungDialog"
+name = "ob_WerbungChoosePartnerAction"
+symbol = "_ob_WerbungChoosePartnerAction"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunWerbungDialog.c"
@@ -343579,11 +343579,11 @@ updated_by = "test"
 ["GOLD.0x005c6bf0"]
 size = 604
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T22:28:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/Units/d2.v1/d2_dialogs.c"
-name = "d2_RunWerbungSelectDialog"
-symbol = "_d2_RunWerbungSelectDialog"
+name = "ob_WerbungChoosePartner"
+symbol = "_ob_WerbungChoosePartner"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_FindWerbungCandidates.c"
@@ -343685,11 +343685,11 @@ updated_by = "test"
 ["GOLD.0x005c6e50"]
 size = 1479
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:21:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/Units/d2.v1/d2_dialogs.c"
-name = "d2_RunCourtshipDialog"
-symbol = "_d2_RunCourtshipDialog"
+name = "ob_Werbung"
+symbol = "_ob_Werbung"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunCourtshipDialog.c"
@@ -347205,11 +347205,11 @@ measured_at = "2026-12-27T14:12:39+00:00"
 ["GOLD.0x005cf970"]
 size = 120
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-name = "d2_ShowUseObjDialog"
-symbol = "_d2_ShowUseObjDialog"
+name = "obj_ShowObjFeedback"
+symbol = "_obj_ShowObjFeedback"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ShowUseObjDialog.c"
@@ -347304,12 +347304,12 @@ kind = "FUNCTION"
 ["GOLD.0x005cf9f0"]
 size = 699
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-symbol = "_gm_UseSpecialObject"
+symbol = "_ob_UseObject"
 kind = "FUNCTION"
-name = "gm_UseSpecialObject"
+name = "ob_UseObject"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_UseSpecialObject.c"
 
@@ -347338,11 +347338,11 @@ measured_at = "2026-12-27T14:12:39+00:00"
 ["GOLD.0x005cfcb0"]
 size = 24
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-name = "gm_ObjGrant2ActionPoints"
-symbol = "_gm_ObjGrant2ActionPoints"
+name = "ob_act_Ausdauertrank"
+symbol = "_ob_act_Ausdauertrank"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ObjGrant2ActionPoints.c"
@@ -347421,12 +347421,12 @@ kind = "FUNCTION"
 ["GOLD.0x005cfcd0"]
 size = 128
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-symbol = "_gm_ObjBoostEntityHealth"
+symbol = "_ob_act_Lebenselexir"
 kind = "FUNCTION"
-name = "gm_ObjBoostEntityHealth"
+name = "ob_act_Lebenselexir"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ObjBoostEntityHealth.c"
 
@@ -347455,12 +347455,12 @@ measured_at = "2026-12-27T14:12:39+00:00"
 ["GOLD.0x005cfd50"]
 size = 869
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-name = "gm_ObjInflictTargetAffliction"
+name = "ob_act_Kroetenschleim"
 kind = "FUNCTION"
-symbol = "_gm_ObjInflictTargetAffliction"
+symbol = "_ob_act_Kroetenschleim"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ObjInflictTargetAffliction.c"
 
@@ -347501,11 +347501,11 @@ updated_by = "test"
 ["GOLD.0x005d00c0"]
 size = 938
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-name = "gm_UseSmokeOrUnkendunkEffect"
-symbol = "_gm_UseSmokeOrUnkendunkEffect"
+name = "ob_act_Unkendunk"
+symbol = "_ob_act_Unkendunk"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_UseSmokeOrUnkendunkEffect.c"
@@ -347613,11 +347613,11 @@ updated_by = "test"
 ["GOLD.0x005d0470"]
 size = 517
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-name = "gm_UseSkillModifier82Stats3And2"
-symbol = "_gm_UseSkillModifier82Stats3And2"
+name = "ob_act_Starkbier"
+symbol = "_ob_act_Starkbier"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_UseSkillModifier82Stats3And2.c"
@@ -347713,11 +347713,11 @@ kind = "FUNCTION"
 ["GOLD.0x005d0680"]
 size = 423
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-name = "gm_UseSkillModifier82Stats0And4"
-symbol = "_gm_UseSkillModifier82Stats0And4"
+name = "ob_act_Schaedelbrand"
+symbol = "_ob_act_Schaedelbrand"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_UseSkillModifier82Stats0And4.c"
@@ -347812,12 +347812,12 @@ kind = "FUNCTION"
 ["GOLD.0x005d0830"]
 size = 156
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-symbol = "_gm_ObjCureFirstAffliction"
+symbol = "_ob_act_Kraeuterschnapps"
 kind = "FUNCTION"
-name = "gm_ObjCureFirstAffliction"
+name = "ob_act_Kraeuterschnapps"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ObjCureFirstAffliction.c"
 
@@ -347846,12 +347846,12 @@ measured_at = "2026-12-27T14:12:39+00:00"
 ["GOLD.0x005d08d0"]
 size = 317
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-symbol = "_gm_ObjHalveWorkerLevel"
+symbol = "_ob_act_Schleifstein"
 kind = "FUNCTION"
-name = "gm_ObjHalveWorkerLevel"
+name = "ob_act_Schleifstein"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ObjHalveWorkerLevel.c"
 
@@ -347880,12 +347880,12 @@ measured_at = "2026-12-27T14:12:39+00:00"
 ["GOLD.0x005d0a10"]
 size = 262
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-symbol = "_gm_IncreaseEntitySkill"
+symbol = "__ob_TalentObjekt"
 kind = "FUNCTION"
-name = "gm_IncreaseEntitySkill"
+name = "_ob_TalentObjekt"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_IncreaseEntitySkill.c"
 
@@ -347914,11 +347914,11 @@ measured_at = "2026-12-27T14:12:39+00:00"
 ["GOLD.0x005d0b20"]
 size = 108
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-name = "gm_BoostEntitySkill1"
-symbol = "_gm_BoostEntitySkill1"
+name = "ob_act_Steinkreisel"
+symbol = "_ob_act_Steinkreisel"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_BoostEntitySkill1.c"
@@ -348014,11 +348014,11 @@ kind = "FUNCTION"
 ["GOLD.0x005d0b90"]
 size = 108
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-name = "gm_BoostEntitySkill3"
-symbol = "_gm_BoostEntitySkill3"
+name = "ob_act_Steinsoldat"
+symbol = "_ob_act_Steinsoldat"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_BoostEntitySkill3.c"
@@ -348119,11 +348119,11 @@ kind = "FUNCTION"
 ["GOLD.0x005d0c00"]
 size = 108
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-name = "gm_BoostEntitySkill4"
-symbol = "_gm_BoostEntitySkill4"
+name = "ob_act_Schiefertafel"
+symbol = "_ob_act_Schiefertafel"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_BoostEntitySkill4.c"
@@ -348219,12 +348219,12 @@ kind = "FUNCTION"
 ["GOLD.0x005d0c70"]
 size = 335
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-symbol = "_gm_ObjGrantAffinity25"
+symbol = "_ob_act_Gedicht"
 kind = "FUNCTION"
-name = "gm_ObjGrantAffinity25"
+name = "ob_act_Gedicht"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ObjGrantAffinity25.c"
 
@@ -348253,12 +348253,12 @@ measured_at = "2026-12-27T14:12:39+00:00"
 ["GOLD.0x005d0dc0"]
 size = 484
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-name = "gm_ObjLowerMutualAffinity"
+name = "ob_act_Hasstirade"
 kind = "FUNCTION"
-symbol = "_gm_ObjLowerMutualAffinity"
+symbol = "_ob_act_Hasstirade"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ObjLowerMutualAffinity.c"
 
@@ -348293,12 +348293,12 @@ updated_by = "test"
 ["GOLD.0x005d0fb0"]
 size = 177
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-symbol = "_gm_ObjBoostOneSkill"
+symbol = "_ob_act_UeberTalente1"
 kind = "FUNCTION"
-name = "gm_ObjBoostOneSkill"
+name = "ob_act_UeberTalente1"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ObjBoostOneSkill.c"
 
@@ -348327,11 +348327,11 @@ measured_at = "2026-12-27T14:12:39+00:00"
 ["GOLD.0x005d1070"]
 size = 984
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-name = "gm_LowerTargetStandingWithPeers"
-symbol = "_gm_LowerTargetStandingWithPeers"
+name = "ob_act_BriefAusRom"
+symbol = "_ob_act_BriefAusRom"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_LowerTargetStandingWithPeers.c"
@@ -348433,12 +348433,12 @@ updated_by = "test"
 ["GOLD.0x005d1450"]
 size = 215
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-symbol = "_gm_ObjBoostTwoSkills"
+symbol = "_ob_act_UeberTalente2"
 kind = "FUNCTION"
-name = "gm_ObjBoostTwoSkills"
+name = "ob_act_UeberTalente2"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ObjBoostTwoSkills.c"
 
@@ -348467,12 +348467,12 @@ measured_at = "2026-12-27T14:12:39+00:00"
 ["GOLD.0x005d1530"]
 size = 669
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-symbol = "_gm_ObjBefriendThreeRivals"
+symbol = "_ob_act_MoschusDuft"
 kind = "FUNCTION"
-name = "gm_ObjBefriendThreeRivals"
+name = "ob_act_MoschusDuft"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ObjBefriendThreeRivals.c"
 
@@ -348501,12 +348501,12 @@ measured_at = "2026-12-27T14:12:39+00:00"
 ["GOLD.0x005d17d0"]
 size = 425
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-symbol = "_gm_ObjCreateMutualRivalry"
+symbol = "_ob_act_BlumeDerZeietracht"
 kind = "FUNCTION"
-name = "gm_ObjCreateMutualRivalry"
+name = "ob_act_BlumeDerZeietracht"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ObjCreateMutualRivalry.c"
 
@@ -348535,12 +348535,12 @@ measured_at = "2026-12-27T14:12:39+00:00"
 ["GOLD.0x005d1980"]
 size = 138
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-symbol = "_gm_ObjTriggerAction0x35"
+symbol = "_ob_act_Schutzkreuz"
 kind = "FUNCTION"
-name = "gm_ObjTriggerAction0x35"
+name = "ob_act_Schutzkreuz"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ObjTriggerAction0x35.c"
 
@@ -526618,12 +526618,12 @@ updated_by = "test"
 ["GOLDDE.0x005aab80"]
 size = 5511
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_ShowPersonalbuch"
+name = "ob_Personalbuch"
 kind = "FUNCTION"
-symbol = "_d2_ShowPersonalbuch"
+symbol = "_ob_Personalbuch"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_gauge_controls.c"
 
@@ -526697,12 +526697,12 @@ updated_by = "test"
 ["GOLDDE.0x005ad000"]
 size = 323
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_RunBonusAmountDialog"
+name = "ob_PersonalbuchBonus"
 kind = "FUNCTION"
-symbol = "_d2_RunBonusAmountDialog"
+symbol = "_ob_PersonalbuchBonus"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_gauge_controls.c"
 
@@ -526776,12 +526776,12 @@ measured_at = "2026-12-27T14:14:33+00:00"
 ["GOLDDE.0x005ae240"]
 size = 808
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_ShowNewCartDialog"
+name = "ob_HandelTransportKarrenBauen"
 kind = "FUNCTION"
-symbol = "_d2_ShowNewCartDialog"
+symbol = "_ob_HandelTransportKarrenBauen"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ShowNewCartDialog.c"
 
@@ -526810,12 +526810,12 @@ measured_at = "2026-12-27T14:14:33+00:00"
 ["GOLDDE.0x005ae570"]
 size = 317
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_SellObjectsDialog"
+name = "ob_KarrenVerkaufen"
 kind = "FUNCTION"
-symbol = "_d2_SellObjectsDialog"
+symbol = "_ob_KarrenVerkaufen"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_SellObjectsDialog.c"
 
@@ -526844,12 +526844,12 @@ measured_at = "2026-12-27T14:14:33+00:00"
 ["GOLDDE.0x005ae6b0"]
 size = 440
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "cm_DispatchCartTransfer"
+name = "ob_StartTransport"
 kind = "FUNCTION"
-symbol = "_cm_DispatchCartTransfer"
+symbol = "_ob_StartTransport"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/command/cm_DispatchCartTransfer.c"
 
@@ -526878,12 +526878,12 @@ measured_at = "2026-12-27T14:14:33+00:00"
 ["GOLDDE.0x005ae870"]
 size = 100
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "cm_CompleteAction0x0f"
+name = "ob_AbortTransport"
 kind = "FUNCTION"
-symbol = "_cm_CompleteAction0x0f"
+symbol = "_ob_AbortTransport"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/command/cm_CompleteAction0x0f.c"
 
@@ -526912,12 +526912,12 @@ measured_at = "2026-12-27T14:14:33+00:00"
 ["GOLDDE.0x005ae8e0"]
 size = 191
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "gm_CanTradeWithObject"
+name = "ob_CheckTransporterNearLocation"
 kind = "FUNCTION"
-symbol = "_gm_CanTradeWithObject"
+symbol = "_ob_CheckTransporterNearLocation"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_CanTradeWithObject.c"
 
@@ -526980,12 +526980,12 @@ measured_at = "2026-12-27T14:14:33+00:00"
 ["GOLDDE.0x005af010"]
 size = 388
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_CalcTradeCartCost"
+name = "ob_TransportPreview"
 kind = "FUNCTION"
-symbol = "_d2_CalcTradeCartCost"
+symbol = "_ob_TransportPreview"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_CalcTradeCartCost.c"
 
@@ -527014,12 +527014,12 @@ measured_at = "2026-12-27T14:14:33+00:00"
 ["GOLDDE.0x005af1a0"]
 size = 16
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_OpenTransportPanel"
+name = "ob_TransportNormal"
 kind = "FUNCTION"
-symbol = "_d2_OpenTransportPanel"
+symbol = "_ob_TransportNormal"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_OpenTransportPanel.c"
 
@@ -527048,12 +527048,12 @@ measured_at = "2026-12-27T14:14:33+00:00"
 ["GOLDDE.0x005af1b0"]
 size = 16
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_OpenLagerTradeMode2"
+name = "ob_TransportImport"
 kind = "FUNCTION"
-symbol = "_d2_OpenLagerTradeMode2"
+symbol = "_ob_TransportImport"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_OpenLagerTradeMode2.c"
 
@@ -527082,12 +527082,12 @@ measured_at = "2026-12-27T14:14:33+00:00"
 ["GOLDDE.0x005af1c0"]
 size = 16
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_OpenShopTradePanel"
+name = "ob_TransportExport"
 kind = "FUNCTION"
-symbol = "_d2_OpenShopTradePanel"
+symbol = "_ob_TransportExport"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_OpenShopTradePanel.c"
 
@@ -527116,12 +527116,12 @@ measured_at = "2026-12-27T14:14:33+00:00"
 ["GOLDDE.0x005af1d0"]
 size = 11961
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_RunTradeInventoryPanel"
+name = "ob_Transport"
 kind = "FUNCTION"
-symbol = "_d2_RunTradeInventoryPanel"
+symbol = "_ob_Transport"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunTradeInventoryPanel.c"
 
@@ -527224,12 +527224,12 @@ measured_at = "2026-12-27T14:14:33+00:00"
 ["GOLDDE.0x005b2530"]
 size = 384
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_RunRoomSlotDialog"
+name = "ob_LagerNeuerSlot"
 kind = "FUNCTION"
-symbol = "_d2_RunRoomSlotDialog"
+symbol = "_ob_LagerNeuerSlot"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunRoomSlotDialog.c"
 
@@ -527258,12 +527258,12 @@ measured_at = "2026-12-27T14:14:33+00:00"
 ["GOLDDE.0x005b26b0"]
 size = 2685
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_ShowLagerOptions"
+name = "ob_Lager"
 kind = "FUNCTION"
-symbol = "_d2_ShowLagerOptions"
+symbol = "_ob_Lager"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ShowLagerOptions.c"
 
@@ -527298,12 +527298,12 @@ updated_by = "test"
 ["GOLDDE.0x005b3130"]
 size = 1271
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_RunTalenteDialog"
+name = "ob_TalentTrainieren"
 kind = "FUNCTION"
-symbol = "_d2_RunTalenteDialog"
+symbol = "_ob_TalentTrainieren"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunTalenteDialog.c"
 
@@ -527764,12 +527764,12 @@ measured_at = "2026-12-27T14:14:33+00:00"
 ["GOLDDE.0x005b5690"]
 size = 900
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_RunSchwarzesBrettDialog"
+name = "ob_PamphletBrett"
 kind = "FUNCTION"
-symbol = "_d2_RunSchwarzesBrettDialog"
+symbol = "_ob_PamphletBrett"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunSchwarzesBrettDialog.c"
 
@@ -527804,12 +527804,12 @@ updated_by = "test"
 ["GOLDDE.0x005b5a20"]
 size = 1106
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_ShowBardPoemDialog"
+name = "ob_Tribuene"
 kind = "FUNCTION"
-symbol = "_d2_ShowBardPoemDialog"
+symbol = "_ob_Tribuene"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ShowBardPoemDialog.c"
 
@@ -527838,12 +527838,12 @@ measured_at = "2026-12-27T14:14:33+00:00"
 ["GOLDDE.0x005b5e80"]
 size = 2753
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:37+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_ShowFestInvitation"
+name = "ob_Fest"
 kind = "FUNCTION"
-symbol = "_d2_ShowFestInvitation"
+symbol = "_ob_Fest"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ShowFestInvitation.c"
 
@@ -527912,12 +527912,12 @@ measured_at = "2026-12-27T14:14:33+00:00"
 ["GOLDDE.0x005b6b20"]
 size = 902
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:37+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_ShowRenovationDialog"
+name = "ob_GebaeudeRenovieren"
 kind = "FUNCTION"
-symbol = "_d2_ShowRenovationDialog"
+symbol = "_ob_GebaeudeRenovieren"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ShowRenovationDialog.c"
 
@@ -527980,12 +527980,12 @@ measured_at = "2026-12-27T14:14:33+00:00"
 ["GOLDDE.0x005b6fe0"]
 size = 1701
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:37+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_RunRoomUpgradeDialog"
+name = "ob_GebaeudeRaumErweitern"
 kind = "FUNCTION"
-symbol = "_d2_RunRoomUpgradeDialog"
+symbol = "_ob_GebaeudeRaumErweitern"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunRoomUpgradeDialog.c"
 
@@ -528106,12 +528106,12 @@ updated_by = "test"
 ["GOLDDE.0x005b7dd0"]
 size = 1219
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:37+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_ShowTechTreeEffects"
+name = "ob_GebaeudeAuswirkungen"
 kind = "FUNCTION"
-symbol = "_d2_ShowTechTreeEffects"
+symbol = "_ob_GebaeudeAuswirkungen"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ShowTechTreeEffects.c"
 
@@ -528151,12 +528151,12 @@ measured_at = "2026-12-27T14:14:33+00:00"
 ["GOLDDE.0x005b82a0"]
 size = 590
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:37+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_RunFireExtinguishDialog"
+name = "ob_GebaeudeBrandLoeschen"
 kind = "FUNCTION"
-symbol = "_d2_RunFireExtinguishDialog"
+symbol = "_ob_GebaeudeBrandLoeschen"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunFireExtinguishDialog.c"
 
@@ -528355,12 +528355,12 @@ measured_at = "2026-12-27T14:14:33+00:00"
 ["GOLDDE.0x005b9f30"]
 size = 656
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:37+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_RunGelageDialog"
+name = "ob_Gelage"
 kind = "FUNCTION"
-symbol = "_d2_RunGelageDialog"
+symbol = "_ob_Gelage"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_quick_slots_gelage.c"
 
@@ -528401,12 +528401,12 @@ updated_by = "test"
 ["GOLDDE.0x005ba1c0"]
 size = 197
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-21T08:54:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_OpenEntityQuickSlots"
+name = "ob_OpenInventory"
 kind = "FUNCTION"
-symbol = "_d2_OpenEntityQuickSlots"
+symbol = "_ob_OpenInventory"
 similarity = 100.0
 moved_from = "src/Develop/Unassigned/d2_CreateInfoPanelChild.c"
 
@@ -528435,12 +528435,12 @@ measured_at = "2026-12-27T14:14:33+00:00"
 ["GOLDDE.0x005ba290"]
 size = 872
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_UpdateActiveItemSlots"
+name = "ob_UpdateInventory"
 kind = "FUNCTION"
-symbol = "_d2_UpdateActiveItemSlots"
+symbol = "_ob_UpdateInventory"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_UpdateActiveItemSlots.c"
 
@@ -528503,12 +528503,12 @@ measured_at = "2026-12-27T14:14:33+00:00"
 ["GOLDDE.0x005ba620"]
 size = 58
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "gm_LookupSpecialObject"
+name = "ob_ObjectIsPotion"
 kind = "FUNCTION"
-symbol = "_gm_LookupSpecialObject"
+symbol = "_ob_ObjectIsPotion"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_LookupSpecialObject.c"
 
@@ -528537,12 +528537,12 @@ measured_at = "2026-12-27T14:14:33+00:00"
 ["GOLDDE.0x005ba660"]
 size = 68
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "gm_LookupSpecialObjectRecord"
+name = "ob_GetPotionAndIdx"
 kind = "FUNCTION"
-symbol = "_gm_LookupSpecialObjectRecord"
+symbol = "_ob_GetPotionAndIdx"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_LookupSpecialObjectRecord.c"
 
@@ -528571,12 +528571,12 @@ measured_at = "2026-12-27T14:14:33+00:00"
 ["GOLDDE.0x005ba6b0"]
 size = 71
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "gm_HasActiveSpecialObject"
+name = "ob_PotionActive"
 kind = "FUNCTION"
-symbol = "_gm_HasActiveSpecialObject"
+symbol = "_ob_PotionActive"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HasActiveSpecialObject.c"
 
@@ -528605,12 +528605,12 @@ measured_at = "2026-12-27T14:14:33+00:00"
 ["GOLDDE.0x005ba700"]
 size = 76
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "gm_HasActiveSpecialObjectOnEntity"
+name = "ob_PotionActiveInBuilding"
 kind = "FUNCTION"
-symbol = "_gm_HasActiveSpecialObjectOnEntity"
+symbol = "_ob_PotionActiveInBuilding"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HasActiveSpecialObjectOnEntity.c"
 
@@ -528639,12 +528639,12 @@ measured_at = "2026-12-27T14:14:33+00:00"
 ["GOLDDE.0x005ba750"]
 size = 554
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "gm_TickStampedItems"
+name = "ob_UpdatePotions"
 kind = "FUNCTION"
-symbol = "_gm_TickStampedItems"
+symbol = "_ob_UpdatePotions"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_TickStampedItems.c"
 
@@ -528673,12 +528673,12 @@ measured_at = "2026-12-27T14:14:33+00:00"
 ["GOLDDE.0x005ba980"]
 size = 646
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_ConfirmUseObjekt"
+name = "ob_UseInventory"
 kind = "FUNCTION"
-symbol = "_d2_ConfirmUseObjekt"
+symbol = "_ob_UseInventory"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ConfirmUseObjekt.c"
 
@@ -528707,12 +528707,12 @@ measured_at = "2026-12-27T14:14:33+00:00"
 ["GOLDDE.0x005bac10"]
 size = 508
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_ShowInventoryPanel"
+name = "ob_PlayerInventory"
 kind = "FUNCTION"
-symbol = "_d2_ShowInventoryPanel"
+symbol = "_ob_PlayerInventory"
 similarity = 100.0
 
 ["GOLDDE.0x005bac10".verification]
@@ -528842,12 +528842,12 @@ measured_at = "2026-12-27T14:14:33+00:00"
 ["GOLDDE.0x005bb350"]
 size = 1527
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:37+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_RunEquipmentDialog"
+name = "ob_EquipPlayer"
 kind = "FUNCTION"
-symbol = "_d2_RunEquipmentDialog"
+symbol = "_ob_EquipPlayer"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunEquipmentDialog.c"
 
@@ -528910,12 +528910,12 @@ measured_at = "2026-12-27T14:14:33+00:00"
 ["GOLDDE.0x005bba00"]
 size = 1772
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:37+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_RunWorkerTrainingDialog"
+name = "ob_HandleTraining"
 kind = "FUNCTION"
-symbol = "_d2_RunWorkerTrainingDialog"
+symbol = "_ob_HandleTraining"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunWorkerTrainingDialog.c"
 
@@ -528984,12 +528984,12 @@ measured_at = "2026-12-27T14:14:33+00:00"
 ["GOLDDE.0x005bc110"]
 size = 777
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:37+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_ChooseWappen"
+name = "ob_ChooseWappenInGame"
 kind = "FUNCTION"
-symbol = "_d2_ChooseWappen"
+symbol = "_ob_ChooseWappenInGame"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ChooseWappen.c"
 
@@ -529018,12 +529018,12 @@ measured_at = "2026-12-27T14:14:33+00:00"
 ["GOLDDE.0x005bc420"]
 size = 686
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:37+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_RunGeldInfoDialog"
+name = "ob_PlayerStatsGeldOpen"
 kind = "FUNCTION"
-symbol = "_d2_RunGeldInfoDialog"
+symbol = "_ob_PlayerStatsGeldOpen"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunGeldInfoDialog.c"
 
@@ -529052,12 +529052,12 @@ measured_at = "2026-12-27T14:14:33+00:00"
 ["GOLDDE.0x005bc6d0"]
 size = 191
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:37+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_CreateGebaeudeListPanel"
+name = "ob_PlayerStatsGebOpen"
 kind = "FUNCTION"
-symbol = "_d2_CreateGebaeudeListPanel"
+symbol = "_ob_PlayerStatsGebOpen"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_CreateGebaeudeListPanel.c"
 
@@ -529086,12 +529086,12 @@ measured_at = "2026-12-27T14:14:33+00:00"
 ["GOLDDE.0x005bc790"]
 size = 560
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:37+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_ShowBuildingStatsDetail"
+name = "ob_PlayerStatsGebaeudeDetails"
 kind = "FUNCTION"
-symbol = "_d2_ShowBuildingStatsDetail"
+symbol = "_ob_PlayerStatsGebaeudeDetails"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ShowBuildingStatsDetail.c"
 
@@ -529120,12 +529120,12 @@ measured_at = "2026-12-27T14:14:33+00:00"
 ["GOLDDE.0x005bc9c0"]
 size = 676
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:37+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_RunMeisterListeDialog"
+name = "ob_PlayerStatsMeisterOpen"
 kind = "FUNCTION"
-symbol = "_d2_RunMeisterListeDialog"
+symbol = "_ob_PlayerStatsMeisterOpen"
 similarity = 100.0
 
 ["GOLDDE.0x005bc9c0".verification]
@@ -529153,12 +529153,12 @@ measured_at = "2026-12-27T14:14:33+00:00"
 ["GOLDDE.0x005bcc70"]
 size = 1000
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:37+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_OpenPlayerStats"
+name = "ob_PlayerStats"
 kind = "FUNCTION"
-symbol = "_d2_OpenPlayerStats"
+symbol = "_ob_PlayerStats"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_OpenPlayerStats.c"
 
@@ -530444,12 +530444,12 @@ measured_at = "2026-12-27T14:14:33+00:00"
 ["GOLDDE.0x005c1500"]
 size = 1394
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:21:46+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/Units/d2.v1/d2_dialogs.c"
-name = "d2_RunAmtCandidatesDialog"
+name = "ob_AmtInfoOverwiew"
 kind = "FUNCTION"
-symbol = "_d2_RunAmtCandidatesDialog"
+symbol = "_ob_AmtInfoOverwiew"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunAmtCandidatesDialog.c"
 
@@ -530478,12 +530478,12 @@ measured_at = "2026-12-27T14:14:33+00:00"
 ["GOLDDE.0x005c1a80"]
 size = 153
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:21:46+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/Units/d2.v1/d2_dialogs.c"
-name = "d2_ShowAmtInfo"
+name = "ob_AmtInfo"
 kind = "FUNCTION"
-symbol = "_d2_ShowAmtInfo"
+symbol = "_ob_AmtInfo"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ShowAmtInfo.c"
 
@@ -530512,12 +530512,12 @@ measured_at = "2026-12-27T14:14:33+00:00"
 ["GOLDDE.0x005c1b20"]
 size = 26
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:21:46+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/Units/d2.v1/d2_dialogs.c"
-name = "d2_RunAmtCandidatesMenu"
+name = "ob_AmtInfoMain"
 kind = "FUNCTION"
-symbol = "_d2_RunAmtCandidatesMenu"
+symbol = "_ob_AmtInfoMain"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunAmtCandidatesMenu.c"
 
@@ -530546,12 +530546,12 @@ measured_at = "2026-12-27T14:14:33+00:00"
 ["GOLDDE.0x005c1b40"]
 size = 686
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:21:46+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/Units/d2.v1/d2_dialogs.c"
-name = "d2_RunAmtChamberMenu"
+name = "ob_SelectKammer"
 kind = "FUNCTION"
-symbol = "_d2_RunAmtChamberMenu"
+symbol = "_ob_SelectKammer"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunAmtChamberMenu.c"
 
@@ -530580,12 +530580,12 @@ measured_at = "2026-12-27T14:14:33+00:00"
 ["GOLDDE.0x005c1df0"]
 size = 26
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:21:46+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/Units/d2.v1/d2_dialogs.c"
-name = "d2_OpenTagesordnungDialog"
+name = "ob_Tagesordnung_Overwiev"
 kind = "FUNCTION"
-symbol = "_d2_OpenTagesordnungDialog"
+symbol = "_ob_Tagesordnung_Overwiev"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_OpenTagesordnungDialog.c"
 
@@ -530614,12 +530614,12 @@ measured_at = "2026-12-27T14:14:33+00:00"
 ["GOLDDE.0x005c1e10"]
 size = 846
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:21:46+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/Units/d2.v1/d2_dialogs.c"
-name = "d2_RunTagesordnungDialog"
+name = "ob_RenderTagesordnung"
 kind = "FUNCTION"
-symbol = "_d2_RunTagesordnungDialog"
+symbol = "_ob_RenderTagesordnung"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunTagesordnungDialog.c"
 
@@ -531255,12 +531255,12 @@ updated_by = "test"
 ["GOLDDE.0x005c64c0"]
 size = 100
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T22:28:10+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/Units/d2.v1/d2_dialogs.c"
-name = "gm_FindWerbungCandidates"
+name = "ob_WerbungPossiblePartner"
 kind = "FUNCTION"
-symbol = "_gm_FindWerbungCandidates"
+symbol = "_ob_WerbungPossiblePartner"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_FindWerbungCandidates.c"
 
@@ -531289,12 +531289,12 @@ measured_at = "2026-12-27T14:14:33+00:00"
 ["GOLDDE.0x005c6530"]
 size = 226
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T22:28:10+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/Units/d2.v1/d2_dialogs.c"
-name = "gm_CanCourtEntity"
+name = "ob_WerbungPossibleById"
 kind = "FUNCTION"
-symbol = "_gm_CanCourtEntity"
+symbol = "_ob_WerbungPossibleById"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_CanCourtEntity.c"
 
@@ -531323,12 +531323,12 @@ measured_at = "2026-12-27T14:14:33+00:00"
 ["GOLDDE.0x005c6620"]
 size = 742
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T22:28:10+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/Units/d2.v1/d2_dialogs.c"
-name = "gm_CalcWerbungSteps"
+name = "ob_calc_WerbungsDauer"
 kind = "FUNCTION"
-symbol = "_gm_CalcWerbungSteps"
+symbol = "_ob_calc_WerbungsDauer"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_CalcWerbungSteps.c"
 
@@ -531363,12 +531363,12 @@ updated_by = "test"
 ["GOLDDE.0x005c6910"]
 size = 395
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:21:46+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/Units/d2.v1/d2_dialogs.c"
-name = "d2_RunWerbungDialog"
+name = "ob_WerbungChoosePartnerAction"
 kind = "FUNCTION"
-symbol = "_d2_RunWerbungDialog"
+symbol = "_ob_WerbungChoosePartnerAction"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunWerbungDialog.c"
 
@@ -531397,12 +531397,12 @@ measured_at = "2026-12-27T14:14:33+00:00"
 ["GOLDDE.0x005c6aa0"]
 size = 604
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T22:28:10+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/Units/d2.v1/d2_dialogs.c"
-name = "d2_RunWerbungSelectDialog"
+name = "ob_WerbungChoosePartner"
 kind = "FUNCTION"
-symbol = "_d2_RunWerbungSelectDialog"
+symbol = "_ob_WerbungChoosePartner"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_FindWerbungCandidates.c"
 
@@ -531431,12 +531431,12 @@ measured_at = "2026-12-27T14:14:33+00:00"
 ["GOLDDE.0x005c6d00"]
 size = 1479
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:21:46+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/Units/d2.v1/d2_dialogs.c"
-name = "d2_RunCourtshipDialog"
+name = "ob_Werbung"
 kind = "FUNCTION"
-symbol = "_d2_RunCourtshipDialog"
+symbol = "_ob_Werbung"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunCourtshipDialog.c"
 
@@ -533097,12 +533097,12 @@ measured_at = "2026-12-27T14:14:33+00:00"
 ["GOLDDE.0x005cf820"]
 size = 120
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-name = "d2_ShowUseObjDialog"
+name = "obj_ShowObjFeedback"
 kind = "FUNCTION"
-symbol = "_d2_ShowUseObjDialog"
+symbol = "_obj_ShowObjFeedback"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ShowUseObjDialog.c"
 
@@ -533131,12 +533131,12 @@ measured_at = "2026-12-27T14:14:33+00:00"
 ["GOLDDE.0x005cf8a0"]
 size = 699
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-name = "gm_UseSpecialObject"
+name = "ob_UseObject"
 kind = "FUNCTION"
-symbol = "_gm_UseSpecialObject"
+symbol = "_ob_UseObject"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_UseSpecialObject.c"
 
@@ -533165,12 +533165,12 @@ measured_at = "2026-12-27T14:14:33+00:00"
 ["GOLDDE.0x005cfb60"]
 size = 24
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-name = "gm_ObjGrant2ActionPoints"
+name = "ob_act_Ausdauertrank"
 kind = "FUNCTION"
-symbol = "_gm_ObjGrant2ActionPoints"
+symbol = "_ob_act_Ausdauertrank"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ObjGrant2ActionPoints.c"
 
@@ -533199,12 +533199,12 @@ measured_at = "2026-12-27T14:14:33+00:00"
 ["GOLDDE.0x005cfb80"]
 size = 128
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-name = "gm_ObjBoostEntityHealth"
+name = "ob_act_Lebenselexir"
 kind = "FUNCTION"
-symbol = "_gm_ObjBoostEntityHealth"
+symbol = "_ob_act_Lebenselexir"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ObjBoostEntityHealth.c"
 
@@ -533233,12 +533233,12 @@ measured_at = "2026-12-27T14:14:33+00:00"
 ["GOLDDE.0x005cfc00"]
 size = 869
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-name = "gm_ObjInflictTargetAffliction"
+name = "ob_act_Kroetenschleim"
 kind = "FUNCTION"
-symbol = "_gm_ObjInflictTargetAffliction"
+symbol = "_ob_act_Kroetenschleim"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ObjInflictTargetAffliction.c"
 
@@ -533267,12 +533267,12 @@ measured_at = "2026-12-27T14:14:33+00:00"
 ["GOLDDE.0x005cff70"]
 size = 938
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-name = "gm_UseSmokeOrUnkendunkEffect"
+name = "ob_act_Unkendunk"
 kind = "FUNCTION"
-symbol = "_gm_UseSmokeOrUnkendunkEffect"
+symbol = "_ob_act_Unkendunk"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_UseSmokeOrUnkendunkEffect.c"
 
@@ -533313,12 +533313,12 @@ updated_by = "test"
 ["GOLDDE.0x005d0320"]
 size = 517
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-name = "gm_UseSkillModifier82Stats3And2"
+name = "ob_act_Starkbier"
 kind = "FUNCTION"
-symbol = "_gm_UseSkillModifier82Stats3And2"
+symbol = "_ob_act_Starkbier"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_UseSkillModifier82Stats3And2.c"
 
@@ -533347,12 +533347,12 @@ measured_at = "2026-12-27T14:14:33+00:00"
 ["GOLDDE.0x005d0530"]
 size = 423
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-name = "gm_UseSkillModifier82Stats0And4"
+name = "ob_act_Schaedelbrand"
 kind = "FUNCTION"
-symbol = "_gm_UseSkillModifier82Stats0And4"
+symbol = "_ob_act_Schaedelbrand"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_UseSkillModifier82Stats0And4.c"
 
@@ -533381,12 +533381,12 @@ measured_at = "2026-12-27T14:14:33+00:00"
 ["GOLDDE.0x005d06e0"]
 size = 156
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-name = "gm_ObjCureFirstAffliction"
+name = "ob_act_Kraeuterschnapps"
 kind = "FUNCTION"
-symbol = "_gm_ObjCureFirstAffliction"
+symbol = "_ob_act_Kraeuterschnapps"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ObjCureFirstAffliction.c"
 
@@ -533415,12 +533415,12 @@ measured_at = "2026-12-27T14:14:33+00:00"
 ["GOLDDE.0x005d0780"]
 size = 317
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-name = "gm_ObjHalveWorkerLevel"
+name = "ob_act_Schleifstein"
 kind = "FUNCTION"
-symbol = "_gm_ObjHalveWorkerLevel"
+symbol = "_ob_act_Schleifstein"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ObjHalveWorkerLevel.c"
 
@@ -533449,12 +533449,12 @@ measured_at = "2026-12-27T14:14:33+00:00"
 ["GOLDDE.0x005d08c0"]
 size = 262
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-name = "gm_IncreaseEntitySkill"
+name = "_ob_TalentObjekt"
 kind = "FUNCTION"
-symbol = "_gm_IncreaseEntitySkill"
+symbol = "__ob_TalentObjekt"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_IncreaseEntitySkill.c"
 
@@ -533483,12 +533483,12 @@ measured_at = "2026-12-27T14:14:33+00:00"
 ["GOLDDE.0x005d09d0"]
 size = 108
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-name = "gm_BoostEntitySkill1"
+name = "ob_act_Steinkreisel"
 kind = "FUNCTION"
-symbol = "_gm_BoostEntitySkill1"
+symbol = "_ob_act_Steinkreisel"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_BoostEntitySkill1.c"
 
@@ -533517,12 +533517,12 @@ measured_at = "2026-12-27T14:14:34+00:00"
 ["GOLDDE.0x005d0a40"]
 size = 108
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-name = "gm_BoostEntitySkill3"
+name = "ob_act_Steinsoldat"
 kind = "FUNCTION"
-symbol = "_gm_BoostEntitySkill3"
+symbol = "_ob_act_Steinsoldat"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_BoostEntitySkill3.c"
 
@@ -533551,12 +533551,12 @@ measured_at = "2026-12-27T14:14:34+00:00"
 ["GOLDDE.0x005d0ab0"]
 size = 108
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-name = "gm_BoostEntitySkill4"
+name = "ob_act_Schiefertafel"
 kind = "FUNCTION"
-symbol = "_gm_BoostEntitySkill4"
+symbol = "_ob_act_Schiefertafel"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_BoostEntitySkill4.c"
 
@@ -533585,12 +533585,12 @@ measured_at = "2026-12-27T14:14:34+00:00"
 ["GOLDDE.0x005d0b20"]
 size = 335
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-name = "gm_ObjGrantAffinity25"
+name = "ob_act_Gedicht"
 kind = "FUNCTION"
-symbol = "_gm_ObjGrantAffinity25"
+symbol = "_ob_act_Gedicht"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ObjGrantAffinity25.c"
 
@@ -533619,12 +533619,12 @@ measured_at = "2026-12-27T14:14:34+00:00"
 ["GOLDDE.0x005d0c70"]
 size = 484
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-name = "gm_ObjLowerMutualAffinity"
+name = "ob_act_Hasstirade"
 kind = "FUNCTION"
-symbol = "_gm_ObjLowerMutualAffinity"
+symbol = "_ob_act_Hasstirade"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ObjLowerMutualAffinity.c"
 
@@ -533653,12 +533653,12 @@ measured_at = "2026-12-27T14:14:34+00:00"
 ["GOLDDE.0x005d0e60"]
 size = 177
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-name = "gm_ObjBoostOneSkill"
+name = "ob_act_UeberTalente1"
 kind = "FUNCTION"
-symbol = "_gm_ObjBoostOneSkill"
+symbol = "_ob_act_UeberTalente1"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ObjBoostOneSkill.c"
 
@@ -533687,12 +533687,12 @@ measured_at = "2026-12-27T14:14:34+00:00"
 ["GOLDDE.0x005d0f20"]
 size = 984
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-name = "gm_LowerTargetStandingWithPeers"
+name = "ob_act_BriefAusRom"
 kind = "FUNCTION"
-symbol = "_gm_LowerTargetStandingWithPeers"
+symbol = "_ob_act_BriefAusRom"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_LowerTargetStandingWithPeers.c"
 
@@ -533727,12 +533727,12 @@ updated_by = "test"
 ["GOLDDE.0x005d1300"]
 size = 215
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-name = "gm_ObjBoostTwoSkills"
+name = "ob_act_UeberTalente2"
 kind = "FUNCTION"
-symbol = "_gm_ObjBoostTwoSkills"
+symbol = "_ob_act_UeberTalente2"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ObjBoostTwoSkills.c"
 
@@ -533761,12 +533761,12 @@ measured_at = "2026-12-27T14:14:34+00:00"
 ["GOLDDE.0x005d13e0"]
 size = 669
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-name = "gm_ObjBefriendThreeRivals"
+name = "ob_act_MoschusDuft"
 kind = "FUNCTION"
-symbol = "_gm_ObjBefriendThreeRivals"
+symbol = "_ob_act_MoschusDuft"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ObjBefriendThreeRivals.c"
 
@@ -533795,12 +533795,12 @@ measured_at = "2026-12-27T14:14:34+00:00"
 ["GOLDDE.0x005d1680"]
 size = 425
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-name = "gm_ObjCreateMutualRivalry"
+name = "ob_act_BlumeDerZeietracht"
 kind = "FUNCTION"
-symbol = "_gm_ObjCreateMutualRivalry"
+symbol = "_ob_act_BlumeDerZeietracht"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ObjCreateMutualRivalry.c"
 
@@ -533829,12 +533829,12 @@ measured_at = "2026-12-27T14:14:34+00:00"
 ["GOLDDE.0x005d1830"]
 size = 138
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-name = "gm_ObjTriggerAction0x35"
+name = "ob_act_Schutzkreuz"
 kind = "FUNCTION"
-symbol = "_gm_ObjTriggerAction0x35"
+symbol = "_ob_act_Schutzkreuz"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ObjTriggerAction0x35.c"
 
@@ -695976,12 +695976,12 @@ updated_by = "test"
 ["GOLDDETL.0x00598b00"]
 size = 5499
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_ShowPersonalbuch"
+name = "ob_Personalbuch"
 kind = "FUNCTION"
-symbol = "_d2_ShowPersonalbuch"
+symbol = "_ob_Personalbuch"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_gauge_controls.c"
 
@@ -696061,12 +696061,12 @@ updated_by = "test"
 ["GOLDDETL.0x0059af60"]
 size = 324
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_RunBonusAmountDialog"
+name = "ob_PersonalbuchBonus"
 kind = "FUNCTION"
-symbol = "_d2_RunBonusAmountDialog"
+symbol = "_ob_PersonalbuchBonus"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_gauge_controls.c"
 
@@ -696146,12 +696146,12 @@ updated_by = "test"
 ["GOLDDETL.0x0059c180"]
 size = 809
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_ShowNewCartDialog"
+name = "ob_HandelTransportKarrenBauen"
 kind = "FUNCTION"
-symbol = "_d2_ShowNewCartDialog"
+symbol = "_ob_HandelTransportKarrenBauen"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ShowNewCartDialog.c"
 
@@ -696186,12 +696186,12 @@ updated_by = "test"
 ["GOLDDETL.0x0059c4b0"]
 size = 317
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_SellObjectsDialog"
+name = "ob_KarrenVerkaufen"
 kind = "FUNCTION"
-symbol = "_d2_SellObjectsDialog"
+symbol = "_ob_KarrenVerkaufen"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_SellObjectsDialog.c"
 
@@ -696220,12 +696220,12 @@ measured_at = "2026-12-27T14:09:58+00:00"
 ["GOLDDETL.0x0059c5f0"]
 size = 440
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "cm_DispatchCartTransfer"
+name = "ob_StartTransport"
 kind = "FUNCTION"
-symbol = "_cm_DispatchCartTransfer"
+symbol = "_ob_StartTransport"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/command/cm_DispatchCartTransfer.c"
 
@@ -696254,12 +696254,12 @@ measured_at = "2026-12-27T14:09:58+00:00"
 ["GOLDDETL.0x0059c7b0"]
 size = 100
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "cm_CompleteAction0x0f"
+name = "ob_AbortTransport"
 kind = "FUNCTION"
-symbol = "_cm_CompleteAction0x0f"
+symbol = "_ob_AbortTransport"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/command/cm_CompleteAction0x0f.c"
 
@@ -696288,12 +696288,12 @@ measured_at = "2026-12-27T14:09:58+00:00"
 ["GOLDDETL.0x0059c820"]
 size = 191
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "gm_CanTradeWithObject"
+name = "ob_CheckTransporterNearLocation"
 kind = "FUNCTION"
-symbol = "_gm_CanTradeWithObject"
+symbol = "_ob_CheckTransporterNearLocation"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_CanTradeWithObject.c"
 
@@ -696356,12 +696356,12 @@ measured_at = "2026-12-27T14:09:58+00:00"
 ["GOLDDETL.0x0059cf50"]
 size = 388
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_CalcTradeCartCost"
+name = "ob_TransportPreview"
 kind = "FUNCTION"
-symbol = "_d2_CalcTradeCartCost"
+symbol = "_ob_TransportPreview"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_CalcTradeCartCost.c"
 
@@ -696390,12 +696390,12 @@ measured_at = "2026-12-27T14:09:58+00:00"
 ["GOLDDETL.0x0059d0e0"]
 size = 16
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_OpenTransportPanel"
+name = "ob_TransportNormal"
 kind = "FUNCTION"
-symbol = "_d2_OpenTransportPanel"
+symbol = "_ob_TransportNormal"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_OpenTransportPanel.c"
 
@@ -696424,12 +696424,12 @@ measured_at = "2026-12-27T14:09:58+00:00"
 ["GOLDDETL.0x0059d0f0"]
 size = 16
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_OpenLagerTradeMode2"
+name = "ob_TransportImport"
 kind = "FUNCTION"
-symbol = "_d2_OpenLagerTradeMode2"
+symbol = "_ob_TransportImport"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_OpenLagerTradeMode2.c"
 
@@ -696458,12 +696458,12 @@ measured_at = "2026-12-27T14:09:58+00:00"
 ["GOLDDETL.0x0059d100"]
 size = 16
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_OpenShopTradePanel"
+name = "ob_TransportExport"
 kind = "FUNCTION"
-symbol = "_d2_OpenShopTradePanel"
+symbol = "_ob_TransportExport"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_OpenShopTradePanel.c"
 
@@ -696492,12 +696492,12 @@ measured_at = "2026-12-27T14:09:58+00:00"
 ["GOLDDETL.0x0059d110"]
 size = 11948
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_RunTradeInventoryPanel"
+name = "ob_Transport"
 kind = "FUNCTION"
-symbol = "_d2_RunTradeInventoryPanel"
+symbol = "_ob_Transport"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunTradeInventoryPanel.c"
 
@@ -696624,12 +696624,12 @@ measured_at = "2026-12-27T14:09:59+00:00"
 ["GOLDDETL.0x005a0420"]
 size = 384
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_RunRoomSlotDialog"
+name = "ob_LagerNeuerSlot"
 kind = "FUNCTION"
-symbol = "_d2_RunRoomSlotDialog"
+symbol = "_ob_LagerNeuerSlot"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunRoomSlotDialog.c"
 
@@ -696658,12 +696658,12 @@ measured_at = "2026-12-27T14:09:59+00:00"
 ["GOLDDETL.0x005a05a0"]
 size = 2676
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_ShowLagerOptions"
+name = "ob_Lager"
 kind = "FUNCTION"
-symbol = "_d2_ShowLagerOptions"
+symbol = "_ob_Lager"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ShowLagerOptions.c"
 
@@ -696698,12 +696698,12 @@ updated_by = "test"
 ["GOLDDETL.0x005a1020"]
 size = 1253
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_RunTalenteDialog"
+name = "ob_TalentTrainieren"
 kind = "FUNCTION"
-symbol = "_d2_RunTalenteDialog"
+symbol = "_ob_TalentTrainieren"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunTalenteDialog.c"
 
@@ -697169,12 +697169,12 @@ measured_at = "2026-12-27T14:09:59+00:00"
 ["GOLDDETL.0x005a3550"]
 size = 890
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_RunSchwarzesBrettDialog"
+name = "ob_PamphletBrett"
 kind = "FUNCTION"
-symbol = "_d2_RunSchwarzesBrettDialog"
+symbol = "_ob_PamphletBrett"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunSchwarzesBrettDialog.c"
 
@@ -697215,12 +697215,12 @@ updated_by = "test"
 ["GOLDDETL.0x005a38d0"]
 size = 1103
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_ShowBardPoemDialog"
+name = "ob_Tribuene"
 kind = "FUNCTION"
-symbol = "_d2_ShowBardPoemDialog"
+symbol = "_ob_Tribuene"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ShowBardPoemDialog.c"
 
@@ -697249,12 +697249,12 @@ measured_at = "2026-12-27T14:09:59+00:00"
 ["GOLDDETL.0x005a3d20"]
 size = 2753
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_ShowFestInvitation"
+name = "ob_Fest"
 kind = "FUNCTION"
-symbol = "_d2_ShowFestInvitation"
+symbol = "_ob_Fest"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ShowFestInvitation.c"
 
@@ -697329,12 +697329,12 @@ updated_by = "test"
 ["GOLDDETL.0x005a49c0"]
 size = 902
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:37+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_ShowRenovationDialog"
+name = "ob_GebaeudeRenovieren"
 kind = "FUNCTION"
-symbol = "_d2_ShowRenovationDialog"
+symbol = "_ob_GebaeudeRenovieren"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ShowRenovationDialog.c"
 
@@ -697403,12 +697403,12 @@ measured_at = "2026-12-27T14:09:59+00:00"
 ["GOLDDETL.0x005a4e80"]
 size = 1683
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:37+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_RunRoomUpgradeDialog"
+name = "ob_GebaeudeRaumErweitern"
 kind = "FUNCTION"
-symbol = "_d2_RunRoomUpgradeDialog"
+symbol = "_ob_GebaeudeRaumErweitern"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunRoomUpgradeDialog.c"
 
@@ -697547,12 +697547,12 @@ updated_by = "test"
 ["GOLDDETL.0x005a5c60"]
 size = 1181
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:37+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_ShowTechTreeEffects"
+name = "ob_GebaeudeAuswirkungen"
 kind = "FUNCTION"
-symbol = "_d2_ShowTechTreeEffects"
+symbol = "_ob_GebaeudeAuswirkungen"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ShowTechTreeEffects.c"
 
@@ -697586,12 +697586,12 @@ updated_by = "test"
 ["GOLDDETL.0x005a6100"]
 size = 591
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:37+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_RunFireExtinguishDialog"
+name = "ob_GebaeudeBrandLoeschen"
 kind = "FUNCTION"
-symbol = "_d2_RunFireExtinguishDialog"
+symbol = "_ob_GebaeudeBrandLoeschen"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunFireExtinguishDialog.c"
 
@@ -697844,12 +697844,12 @@ updated_by = "test"
 ["GOLDDETL.0x005a7d90"]
 size = 654
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:37+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_RunGelageDialog"
+name = "ob_Gelage"
 kind = "FUNCTION"
-symbol = "_d2_RunGelageDialog"
+symbol = "_ob_Gelage"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_quick_slots_gelage.c"
 
@@ -697878,12 +697878,12 @@ measured_at = "2026-12-27T14:09:59+00:00"
 ["GOLDDETL.0x005a8020"]
 size = 195
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_OpenEntityQuickSlots"
+name = "ob_OpenInventory"
 kind = "FUNCTION"
-symbol = "_d2_OpenEntityQuickSlots"
+symbol = "_ob_OpenInventory"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_quick_slots_gelage.c"
 
@@ -697912,12 +697912,12 @@ measured_at = "2026-12-27T14:09:59+00:00"
 ["GOLDDETL.0x005a80f0"]
 size = 844
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_UpdateActiveItemSlots"
+name = "ob_UpdateInventory"
 kind = "FUNCTION"
-symbol = "_d2_UpdateActiveItemSlots"
+symbol = "_ob_UpdateInventory"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_UpdateActiveItemSlots.c"
 
@@ -697986,12 +697986,12 @@ measured_at = "2026-12-27T14:09:59+00:00"
 ["GOLDDETL.0x005a8460"]
 size = 58
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "gm_LookupSpecialObject"
+name = "ob_ObjectIsPotion"
 kind = "FUNCTION"
-symbol = "_gm_LookupSpecialObject"
+symbol = "_ob_ObjectIsPotion"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_LookupSpecialObject.c"
 
@@ -698020,12 +698020,12 @@ measured_at = "2026-12-27T14:09:59+00:00"
 ["GOLDDETL.0x005a84a0"]
 size = 68
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "gm_LookupSpecialObjectRecord"
+name = "ob_GetPotionAndIdx"
 kind = "FUNCTION"
-symbol = "_gm_LookupSpecialObjectRecord"
+symbol = "_ob_GetPotionAndIdx"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_LookupSpecialObjectRecord.c"
 
@@ -698054,12 +698054,12 @@ measured_at = "2026-12-27T14:09:59+00:00"
 ["GOLDDETL.0x005a84f0"]
 size = 71
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "gm_HasActiveSpecialObject"
+name = "ob_PotionActive"
 kind = "FUNCTION"
-symbol = "_gm_HasActiveSpecialObject"
+symbol = "_ob_PotionActive"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HasActiveSpecialObject.c"
 
@@ -698088,12 +698088,12 @@ measured_at = "2026-12-27T14:09:59+00:00"
 ["GOLDDETL.0x005a8540"]
 size = 76
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "gm_HasActiveSpecialObjectOnEntity"
+name = "ob_PotionActiveInBuilding"
 kind = "FUNCTION"
-symbol = "_gm_HasActiveSpecialObjectOnEntity"
+symbol = "_ob_PotionActiveInBuilding"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HasActiveSpecialObjectOnEntity.c"
 
@@ -698122,12 +698122,12 @@ measured_at = "2026-12-27T14:09:59+00:00"
 ["GOLDDETL.0x005a8590"]
 size = 554
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "gm_TickStampedItems"
+name = "ob_UpdatePotions"
 kind = "FUNCTION"
-symbol = "_gm_TickStampedItems"
+symbol = "_ob_UpdatePotions"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_TickStampedItems.c"
 
@@ -698162,12 +698162,12 @@ updated_by = "test"
 ["GOLDDETL.0x005a87c0"]
 size = 647
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_ConfirmUseObjekt"
+name = "ob_UseInventory"
 kind = "FUNCTION"
-symbol = "_d2_ConfirmUseObjekt"
+symbol = "_ob_UseInventory"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ConfirmUseObjekt.c"
 
@@ -698196,12 +698196,12 @@ measured_at = "2026-12-27T14:09:59+00:00"
 ["GOLDDETL.0x005a8a50"]
 size = 505
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_ShowInventoryDialog"
+name = "ob_PlayerInventory"
 kind = "FUNCTION"
-symbol = "_d2_ShowInventoryDialog"
+symbol = "_ob_PlayerInventory"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ShowInventoryDialog.c"
 
@@ -698338,12 +698338,12 @@ measured_at = "2026-12-27T14:09:59+00:00"
 ["GOLDDETL.0x005a9190"]
 size = 1533
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:37+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_RunEquipmentDialog"
+name = "ob_EquipPlayer"
 kind = "FUNCTION"
-symbol = "_d2_RunEquipmentDialog"
+symbol = "_ob_EquipPlayer"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunEquipmentDialog.c"
 
@@ -698412,12 +698412,12 @@ measured_at = "2026-12-27T14:09:59+00:00"
 ["GOLDDETL.0x005a9840"]
 size = 1772
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:37+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_RunWorkerTrainingDialog"
+name = "ob_HandleTraining"
 kind = "FUNCTION"
-symbol = "_d2_RunWorkerTrainingDialog"
+symbol = "_ob_HandleTraining"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunWorkerTrainingDialog.c"
 
@@ -698492,12 +698492,12 @@ measured_at = "2026-12-27T14:09:59+00:00"
 ["GOLDDETL.0x005a9f50"]
 size = 780
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:37+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_ChooseWappen"
+name = "ob_ChooseWappenInGame"
 kind = "FUNCTION"
-symbol = "_d2_ChooseWappen"
+symbol = "_ob_ChooseWappenInGame"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ChooseWappen.c"
 
@@ -698526,12 +698526,12 @@ measured_at = "2026-12-27T14:09:59+00:00"
 ["GOLDDETL.0x005aa260"]
 size = 675
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:37+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_RunGeldInfoDialog"
+name = "ob_PlayerStatsGeldOpen"
 kind = "FUNCTION"
-symbol = "_d2_RunGeldInfoDialog"
+symbol = "_ob_PlayerStatsGeldOpen"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunGeldInfoDialog.c"
 
@@ -698560,12 +698560,12 @@ measured_at = "2026-12-27T14:09:59+00:00"
 ["GOLDDETL.0x005aa510"]
 size = 191
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:37+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_CreateGebaeudeListPanel"
+name = "ob_PlayerStatsGebOpen"
 kind = "FUNCTION"
-symbol = "_d2_CreateGebaeudeListPanel"
+symbol = "_ob_PlayerStatsGebOpen"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_CreateGebaeudeListPanel.c"
 
@@ -698606,12 +698606,12 @@ updated_by = "test"
 ["GOLDDETL.0x005aa5d0"]
 size = 560
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:37+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_ShowBuildingStatsDetail"
+name = "ob_PlayerStatsGebaeudeDetails"
 kind = "FUNCTION"
-symbol = "_d2_ShowBuildingStatsDetail"
+symbol = "_ob_PlayerStatsGebaeudeDetails"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ShowBuildingStatsDetail.c"
 
@@ -698652,12 +698652,12 @@ updated_by = "test"
 ["GOLDDETL.0x005aa800"]
 size = 659
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:37+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_RunMeisterListeDialog"
+name = "ob_PlayerStatsMeisterOpen"
 kind = "FUNCTION"
-symbol = "_d2_RunMeisterListeDialog"
+symbol = "_ob_PlayerStatsMeisterOpen"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunMeisterListeDialog.c"
 
@@ -698686,12 +698686,12 @@ measured_at = "2026-12-27T14:09:59+00:00"
 ["GOLDDETL.0x005aaaa0"]
 size = 998
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:01:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:37+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-name = "d2_OpenPlayerStats"
+name = "ob_PlayerStats"
 kind = "FUNCTION"
-symbol = "_d2_OpenPlayerStats"
+symbol = "_ob_PlayerStats"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_OpenPlayerStats.c"
 
@@ -700007,12 +700007,12 @@ updated_by = "test"
 ["GOLDDETL.0x005af2a0"]
 size = 1394
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:21:35+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/Units/d2.v1/d2_dialogs.c"
-name = "d2_RunAmtCandidatesDialog"
+name = "ob_AmtInfoOverwiew"
 kind = "FUNCTION"
-symbol = "_d2_RunAmtCandidatesDialog"
+symbol = "_ob_AmtInfoOverwiew"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunAmtCandidatesDialog.c"
 
@@ -700053,12 +700053,12 @@ updated_by = "test"
 ["GOLDDETL.0x005af820"]
 size = 153
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:21:35+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/Units/d2.v1/d2_dialogs.c"
-name = "d2_ShowAmtInfo"
+name = "ob_AmtInfo"
 kind = "FUNCTION"
-symbol = "_d2_ShowAmtInfo"
+symbol = "_ob_AmtInfo"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ShowAmtInfo.c"
 
@@ -700087,12 +700087,12 @@ measured_at = "2026-12-27T14:09:59+00:00"
 ["GOLDDETL.0x005af8c0"]
 size = 26
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:21:35+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/Units/d2.v1/d2_dialogs.c"
-name = "d2_RunAmtCandidatesMenu"
+name = "ob_AmtInfoMain"
 kind = "FUNCTION"
-symbol = "_d2_RunAmtCandidatesMenu"
+symbol = "_ob_AmtInfoMain"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunAmtCandidatesMenu.c"
 
@@ -700121,12 +700121,12 @@ measured_at = "2026-12-27T14:09:59+00:00"
 ["GOLDDETL.0x005af8e0"]
 size = 668
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:21:35+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/Units/d2.v1/d2_dialogs.c"
-name = "d2_RunAmtChamberMenu"
+name = "ob_SelectKammer"
 kind = "FUNCTION"
-symbol = "_d2_RunAmtChamberMenu"
+symbol = "_ob_SelectKammer"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunAmtChamberMenu.c"
 
@@ -700155,12 +700155,12 @@ measured_at = "2026-12-27T14:09:59+00:00"
 ["GOLDDETL.0x005afb80"]
 size = 26
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:21:35+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/Units/d2.v1/d2_dialogs.c"
-name = "d2_OpenTagesordnungDialog"
+name = "ob_Tagesordnung_Overwiev"
 kind = "FUNCTION"
-symbol = "_d2_OpenTagesordnungDialog"
+symbol = "_ob_Tagesordnung_Overwiev"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_OpenTagesordnungDialog.c"
 
@@ -700189,12 +700189,12 @@ measured_at = "2026-12-27T14:09:59+00:00"
 ["GOLDDETL.0x005afba0"]
 size = 846
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:21:35+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/Units/d2.v1/d2_dialogs.c"
-name = "d2_RunTagesordnungDialog"
+name = "ob_RenderTagesordnung"
 kind = "FUNCTION"
-symbol = "_d2_RunTagesordnungDialog"
+symbol = "_ob_RenderTagesordnung"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunTagesordnungDialog.c"
 
@@ -700891,12 +700891,12 @@ updated_by = "test"
 ["GOLDDETL.0x005b4140"]
 size = 100
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T22:28:15+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/Units/d2.v1/d2_dialogs.c"
-name = "gm_FindWerbungCandidates"
+name = "ob_WerbungPossiblePartner"
 kind = "FUNCTION"
-symbol = "_gm_FindWerbungCandidates"
+symbol = "_ob_WerbungPossiblePartner"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_FindWerbungCandidates.c"
 
@@ -700925,12 +700925,12 @@ measured_at = "2026-12-27T14:09:59+00:00"
 ["GOLDDETL.0x005b41b0"]
 size = 226
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T22:28:15+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/Units/d2.v1/d2_dialogs.c"
-name = "gm_CanCourtEntity"
+name = "ob_WerbungPossibleById"
 kind = "FUNCTION"
-symbol = "_gm_CanCourtEntity"
+symbol = "_ob_WerbungPossibleById"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_CanCourtEntity.c"
 
@@ -700959,12 +700959,12 @@ measured_at = "2026-12-27T14:09:59+00:00"
 ["GOLDDETL.0x005b42a0"]
 size = 742
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T22:28:15+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/Units/d2.v1/d2_dialogs.c"
-name = "gm_CalcWerbungSteps"
+name = "ob_calc_WerbungsDauer"
 kind = "FUNCTION"
-symbol = "_gm_CalcWerbungSteps"
+symbol = "_ob_calc_WerbungsDauer"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_CalcWerbungSteps.c"
 
@@ -701011,12 +701011,12 @@ updated_by = "test"
 ["GOLDDETL.0x005b4590"]
 size = 398
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:21:35+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/Units/d2.v1/d2_dialogs.c"
-name = "d2_RunWerbungDialog"
+name = "ob_WerbungChoosePartnerAction"
 kind = "FUNCTION"
-symbol = "_d2_RunWerbungDialog"
+symbol = "_ob_WerbungChoosePartnerAction"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunWerbungDialog.c"
 
@@ -701045,12 +701045,12 @@ measured_at = "2026-12-27T14:09:59+00:00"
 ["GOLDDETL.0x005b4720"]
 size = 603
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T22:28:15+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/Units/d2.v1/d2_dialogs.c"
-name = "d2_RunWerbungSelectDialog"
+name = "ob_WerbungChoosePartner"
 kind = "FUNCTION"
-symbol = "_d2_RunWerbungSelectDialog"
+symbol = "_ob_WerbungChoosePartner"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_FindWerbungCandidates.c"
 
@@ -701085,12 +701085,12 @@ updated_by = "test"
 ["GOLDDETL.0x005b4980"]
 size = 1479
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:21:35+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/Units/d2.v1/d2_dialogs.c"
-name = "d2_RunCourtshipDialog"
+name = "ob_Werbung"
 kind = "FUNCTION"
-symbol = "_d2_RunCourtshipDialog"
+symbol = "_ob_Werbung"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunCourtshipDialog.c"
 
@@ -702849,12 +702849,12 @@ measured_at = "2026-12-27T14:10:00+00:00"
 ["GOLDDETL.0x005bd430"]
 size = 120
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-name = "d2_ShowUseObjDialog"
+name = "obj_ShowObjFeedback"
 kind = "FUNCTION"
-symbol = "_d2_ShowUseObjDialog"
+symbol = "_obj_ShowObjFeedback"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ShowUseObjDialog.c"
 
@@ -702883,12 +702883,12 @@ measured_at = "2026-12-27T14:10:00+00:00"
 ["GOLDDETL.0x005bd4b0"]
 size = 699
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-name = "gm_UseSpecialObject"
+name = "ob_UseObject"
 kind = "FUNCTION"
-symbol = "_gm_UseSpecialObject"
+symbol = "_ob_UseObject"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_UseSpecialObject.c"
 
@@ -702917,12 +702917,12 @@ measured_at = "2026-12-27T14:10:00+00:00"
 ["GOLDDETL.0x005bd770"]
 size = 24
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-name = "gm_ObjGrant2ActionPoints"
+name = "ob_act_Ausdauertrank"
 kind = "FUNCTION"
-symbol = "_gm_ObjGrant2ActionPoints"
+symbol = "_ob_act_Ausdauertrank"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ObjGrant2ActionPoints.c"
 
@@ -702951,12 +702951,12 @@ measured_at = "2026-12-27T14:10:00+00:00"
 ["GOLDDETL.0x005bd790"]
 size = 128
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-name = "gm_ObjBoostEntityHealth"
+name = "ob_act_Lebenselexir"
 kind = "FUNCTION"
-symbol = "_gm_ObjBoostEntityHealth"
+symbol = "_ob_act_Lebenselexir"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ObjBoostEntityHealth.c"
 
@@ -702985,12 +702985,12 @@ measured_at = "2026-12-27T14:10:00+00:00"
 ["GOLDDETL.0x005bd810"]
 size = 869
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-name = "gm_ObjInflictTargetAffliction"
+name = "ob_act_Kroetenschleim"
 kind = "FUNCTION"
-symbol = "_gm_ObjInflictTargetAffliction"
+symbol = "_ob_act_Kroetenschleim"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ObjInflictTargetAffliction.c"
 
@@ -703031,12 +703031,12 @@ updated_by = "test"
 ["GOLDDETL.0x005bdb80"]
 size = 938
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-name = "gm_UseSmokeOrUnkendunkEffect"
+name = "ob_act_Unkendunk"
 kind = "FUNCTION"
-symbol = "_gm_UseSmokeOrUnkendunkEffect"
+symbol = "_ob_act_Unkendunk"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_UseSmokeOrUnkendunkEffect.c"
 
@@ -703077,12 +703077,12 @@ updated_by = "test"
 ["GOLDDETL.0x005bdf30"]
 size = 517
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-name = "gm_UseSkillModifier82Stats3And2"
+name = "ob_act_Starkbier"
 kind = "FUNCTION"
-symbol = "_gm_UseSkillModifier82Stats3And2"
+symbol = "_ob_act_Starkbier"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_UseSkillModifier82Stats3And2.c"
 
@@ -703187,12 +703187,12 @@ kind = "FUNCTION"
 ["GOLDDETL.0x005be150"]
 size = 423
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-name = "gm_UseSkillModifier82Stats0And4"
+name = "ob_act_Schaedelbrand"
 kind = "FUNCTION"
-symbol = "_gm_UseSkillModifier82Stats0And4"
+symbol = "_ob_act_Schaedelbrand"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_UseSkillModifier82Stats0And4.c"
 
@@ -703221,12 +703221,12 @@ measured_at = "2026-12-27T14:10:00+00:00"
 ["GOLDDETL.0x005be300"]
 size = 156
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-name = "gm_ObjCureFirstAffliction"
+name = "ob_act_Kraeuterschnapps"
 kind = "FUNCTION"
-symbol = "_gm_ObjCureFirstAffliction"
+symbol = "_ob_act_Kraeuterschnapps"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ObjCureFirstAffliction.c"
 
@@ -703255,12 +703255,12 @@ measured_at = "2026-12-27T14:10:00+00:00"
 ["GOLDDETL.0x005be3a0"]
 size = 317
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-name = "gm_ObjHalveWorkerLevel"
+name = "ob_act_Schleifstein"
 kind = "FUNCTION"
-symbol = "_gm_ObjHalveWorkerLevel"
+symbol = "_ob_act_Schleifstein"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ObjHalveWorkerLevel.c"
 
@@ -703289,12 +703289,12 @@ measured_at = "2026-12-27T14:10:00+00:00"
 ["GOLDDETL.0x005be4e0"]
 size = 262
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-name = "gm_IncreaseEntitySkill"
+name = "_ob_TalentObjekt"
 kind = "FUNCTION"
-symbol = "_gm_IncreaseEntitySkill"
+symbol = "__ob_TalentObjekt"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_IncreaseEntitySkill.c"
 
@@ -703323,12 +703323,12 @@ measured_at = "2026-12-27T14:10:00+00:00"
 ["GOLDDETL.0x005be5f0"]
 size = 108
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-name = "gm_BoostEntitySkill1"
+name = "ob_act_Steinkreisel"
 kind = "FUNCTION"
-symbol = "_gm_BoostEntitySkill1"
+symbol = "_ob_act_Steinkreisel"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_BoostEntitySkill1.c"
 
@@ -703357,12 +703357,12 @@ measured_at = "2026-12-27T14:10:00+00:00"
 ["GOLDDETL.0x005be660"]
 size = 108
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-name = "gm_BoostEntitySkill3"
+name = "ob_act_Steinsoldat"
 kind = "FUNCTION"
-symbol = "_gm_BoostEntitySkill3"
+symbol = "_ob_act_Steinsoldat"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_BoostEntitySkill3.c"
 
@@ -703391,12 +703391,12 @@ measured_at = "2026-12-27T14:10:00+00:00"
 ["GOLDDETL.0x005be6d0"]
 size = 108
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-name = "gm_BoostEntitySkill4"
+name = "ob_act_Schiefertafel"
 kind = "FUNCTION"
-symbol = "_gm_BoostEntitySkill4"
+symbol = "_ob_act_Schiefertafel"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_BoostEntitySkill4.c"
 
@@ -703425,12 +703425,12 @@ measured_at = "2026-12-27T14:10:00+00:00"
 ["GOLDDETL.0x005be740"]
 size = 335
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-name = "gm_ObjGrantAffinity25"
+name = "ob_act_Gedicht"
 kind = "FUNCTION"
-symbol = "_gm_ObjGrantAffinity25"
+symbol = "_ob_act_Gedicht"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ObjGrantAffinity25.c"
 
@@ -703459,12 +703459,12 @@ measured_at = "2026-12-27T14:10:00+00:00"
 ["GOLDDETL.0x005be890"]
 size = 484
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-name = "gm_ObjLowerMutualAffinity"
+name = "ob_act_Hasstirade"
 kind = "FUNCTION"
-symbol = "_gm_ObjLowerMutualAffinity"
+symbol = "_ob_act_Hasstirade"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ObjLowerMutualAffinity.c"
 
@@ -703499,12 +703499,12 @@ updated_by = "test"
 ["GOLDDETL.0x005bea80"]
 size = 177
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-name = "gm_ObjBoostOneSkill"
+name = "ob_act_UeberTalente1"
 kind = "FUNCTION"
-symbol = "_gm_ObjBoostOneSkill"
+symbol = "_ob_act_UeberTalente1"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ObjBoostOneSkill.c"
 
@@ -703533,12 +703533,12 @@ measured_at = "2026-12-27T14:10:00+00:00"
 ["GOLDDETL.0x005beb40"]
 size = 984
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-name = "gm_LowerTargetStandingWithPeers"
+name = "ob_act_BriefAusRom"
 kind = "FUNCTION"
-symbol = "_gm_LowerTargetStandingWithPeers"
+symbol = "_ob_act_BriefAusRom"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_LowerTargetStandingWithPeers.c"
 
@@ -703573,12 +703573,12 @@ updated_by = "test"
 ["GOLDDETL.0x005bef20"]
 size = 215
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-name = "gm_ObjBoostTwoSkills"
+name = "ob_act_UeberTalente2"
 kind = "FUNCTION"
-symbol = "_gm_ObjBoostTwoSkills"
+symbol = "_ob_act_UeberTalente2"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ObjBoostTwoSkills.c"
 
@@ -703607,12 +703607,12 @@ measured_at = "2026-12-27T14:10:00+00:00"
 ["GOLDDETL.0x005bf000"]
 size = 669
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-name = "gm_ObjBefriendThreeRivals"
+name = "ob_act_MoschusDuft"
 kind = "FUNCTION"
-symbol = "_gm_ObjBefriendThreeRivals"
+symbol = "_ob_act_MoschusDuft"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ObjBefriendThreeRivals.c"
 
@@ -703641,12 +703641,12 @@ measured_at = "2026-12-27T14:10:00+00:00"
 ["GOLDDETL.0x005bf2a0"]
 size = 425
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-name = "gm_ObjCreateMutualRivalry"
+name = "ob_act_BlumeDerZeietracht"
 kind = "FUNCTION"
-symbol = "_gm_ObjCreateMutualRivalry"
+symbol = "_ob_act_BlumeDerZeietracht"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ObjCreateMutualRivalry.c"
 
@@ -703675,12 +703675,12 @@ measured_at = "2026-12-27T14:10:00+00:00"
 ["GOLDDETL.0x005bf450"]
 size = 138
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-name = "gm_ObjTriggerAction0x35"
+name = "ob_act_Schutzkreuz"
 kind = "FUNCTION"
-symbol = "_gm_ObjTriggerAction0x35"
+symbol = "_ob_act_Schutzkreuz"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ObjTriggerAction0x35.c"
 
@@ -966881,11 +966881,11 @@ updated_by = "verify"
 size = 5499
 status = "EXACT"
 note = "Goal63 native mapping. Personnel/mercenary book controller. Selects Personalbuch or Soeldnerbuch templates, creates and updates per-entity personnel rows, processes pay_meister/pay_worker controls, then destroys temporary GUI state. Evidence: 0x5b63c1 -> Buch\\Personalbuch_1_Diebesgilde. retain fcn_005b6300; role mapping only. Gold counterpart GOLD.0x005aacd0, supported by native/Kuna role comparison and diagnostic/resource anchors; structural score 99.93022 is supporting evidence, not bound-operand proof. See docs/naming_conventions.md (Goal63). No source provider, compilation verdict, storage owner or executable extent is claimed; SIZE retains the native inventory span."
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
-name = "d2_ShowPersonalbuch"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
+name = "ob_Personalbuch"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-symbol = "_d2_ShowPersonalbuch"
+symbol = "_ob_Personalbuch"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d2.v1/d2_gauge_controls.c"
 
@@ -966987,11 +966987,11 @@ updated_by = "verify"
 ["GOLDTL.0x005b8760"]
 size = 324
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-symbol = "_d2_RunBonusAmountDialog"
-name = "d2_RunBonusAmountDialog"
+symbol = "_ob_PersonalbuchBonus"
+name = "ob_PersonalbuchBonus"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d2.v1/d2_gauge_controls.c"
 
@@ -967083,11 +967083,11 @@ updated_by = "verify"
 size = 809
 status = "EXACT"
 note = "Goal71 native-only role: Transport-cart acquisition dialog. Rejects when the initial transport/cart count is at least3; opens Handel\\Handel_Transport_neuer_Karren with three choices, selection IDs0x134..0x136, recalculates the price text, asks for payment confirmation, and invokes4c51a0 plus4c51f0 when accepted. Selected row, entity/family pointer, price conversion, confirmation-return and packet services remain native observations rather than reconciled C/provider contracts. Original identifier and TU placement unknown; retain the address name. Complete executable extent 809 bytes; native inventory span 816 includes explicit alignment. Gold counterpart 0x5ae390 is supported by complete per-body native/resource/caller comparison, not a compiled-source or selected-provider proof. Library misses remain inconclusive. No source, symbol, status, storage owner or raw-link provider is registered. Evidence .scratch/goal71/boundary-ui/REPORT.md and manifest.json."
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
-name = "d2_ShowNewCartDialog"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
+name = "ob_HandelTransportKarrenBauen"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-symbol = "_d2_ShowNewCartDialog"
+symbol = "_ob_HandelTransportKarrenBauen"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d2.v1/d2_ShowNewCartDialog.c"
 
@@ -967136,12 +967136,12 @@ updated_by = "verify"
 ["GOLDTL.0x005b9cb0"]
 size = 317
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-symbol = "_d2_SellObjectsDialog"
+symbol = "_ob_KarrenVerkaufen"
 kind = "FUNCTION"
-name = "d2_SellObjectsDialog"
+name = "ob_KarrenVerkaufen"
 moved_from = "src/Develop/Units/d2.v1/d2_SellObjectsDialog.c"
 
 ["GOLDTL.0x005b9cb0".verification]
@@ -967171,12 +967171,12 @@ updated_by = "verify"
 ["GOLDTL.0x005b9df0"]
 size = 440
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-symbol = "_cm_DispatchCartTransfer"
+symbol = "_ob_StartTransport"
 kind = "FUNCTION"
-name = "cm_DispatchCartTransfer"
+name = "ob_StartTransport"
 moved_from = "src/Develop/DieGildeAddOn/command/cm_DispatchCartTransfer.c"
 
 ["GOLDTL.0x005b9df0".verification]
@@ -967206,12 +967206,12 @@ updated_by = "verify"
 ["GOLDTL.0x005b9fb0"]
 size = 100
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-symbol = "_cm_CompleteAction0x0f"
+symbol = "_ob_AbortTransport"
 kind = "FUNCTION"
-name = "cm_CompleteAction0x0f"
+name = "ob_AbortTransport"
 moved_from = "src/Develop/DieGildeAddOn/command/cm_CompleteAction0x0f.c"
 
 ["GOLDTL.0x005b9fb0".verification]
@@ -967241,12 +967241,12 @@ updated_by = "verify"
 ["GOLDTL.0x005ba020"]
 size = 191
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-symbol = "_gm_CanTradeWithObject"
+symbol = "_ob_CheckTransporterNearLocation"
 kind = "FUNCTION"
-name = "gm_CanTradeWithObject"
+name = "ob_CheckTransporterNearLocation"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_CanTradeWithObject.c"
 
 ["GOLDTL.0x005ba020".verification]
@@ -967324,12 +967324,12 @@ updated_by = "verify"
 ["GOLDTL.0x005ba750"]
 size = 388
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-symbol = "_d2_CalcTradeCartCost"
+symbol = "_ob_TransportPreview"
 kind = "FUNCTION"
-name = "d2_CalcTradeCartCost"
+name = "ob_TransportPreview"
 moved_from = "src/Develop/Units/d2.v1/d2_CalcTradeCartCost.c"
 
 ["GOLDTL.0x005ba750".verification]
@@ -967359,12 +967359,12 @@ updated_by = "verify"
 ["GOLDTL.0x005ba8e0"]
 size = 16
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-symbol = "_d2_OpenTransportPanel"
+symbol = "_ob_TransportNormal"
 kind = "FUNCTION"
-name = "d2_OpenTransportPanel"
+name = "ob_TransportNormal"
 moved_from = "src/Develop/Units/d2.v1/d2_OpenTransportPanel.c"
 
 ["GOLDTL.0x005ba8e0".verification]
@@ -967538,12 +967538,12 @@ updated_by = "verify"
 ["GOLDTL.0x005ba8f0"]
 size = 16
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-symbol = "_d2_OpenLagerTradeMode2"
+symbol = "_ob_TransportImport"
 kind = "FUNCTION"
-name = "d2_OpenLagerTradeMode2"
+name = "ob_TransportImport"
 moved_from = "src/Develop/Units/d2.v1/d2_OpenLagerTradeMode2.c"
 
 ["GOLDTL.0x005ba8f0".verification]
@@ -967717,12 +967717,12 @@ updated_by = "verify"
 ["GOLDTL.0x005ba900"]
 size = 16
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-symbol = "_d2_OpenShopTradePanel"
+symbol = "_ob_TransportExport"
 kind = "FUNCTION"
-name = "d2_OpenShopTradePanel"
+name = "ob_TransportExport"
 moved_from = "src/Develop/Units/d2.v1/d2_OpenShopTradePanel.c"
 
 ["GOLDTL.0x005ba900".verification]
@@ -967897,11 +967897,11 @@ updated_by = "verify"
 size = 11948
 status = "EXACT"
 note = "Goal63 native mapping. Trade/transport inventory panel controller. Creates the panel\\infopanel_marktstand UI, builds sixteen per-entity rows, refreshes inventories and selected goods, and issues packet-builder commands. Modes 2/4 are forwarded by existing wrappers at TL5ba8f0/5ba900. Evidence: 0x5baa7b -> panel\\infopanel_marktstand. retain fcn_005ba910; role mapping only. Gold counterpart GOLD.0x005af320, supported by native/Kuna role comparison and diagnostic/resource anchors; structural score 99.770286 is supporting evidence, not bound-operand proof. See docs/naming_conventions.md (Goal63). No source provider, compilation verdict, storage owner or executable extent is claimed; SIZE retains the native inventory span."
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
-name = "d2_RunTradeInventoryPanel"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
+name = "ob_Transport"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-symbol = "_d2_RunTradeInventoryPanel"
+symbol = "_ob_Transport"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d2.v1/d2_RunTradeInventoryPanel.c"
 
@@ -968202,11 +968202,11 @@ updated_by = "verify"
 ["GOLDTL.0x005bdfc0"]
 size = 384
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-symbol = "_d2_RunRoomSlotDialog"
-name = "d2_RunRoomSlotDialog"
+symbol = "_ob_LagerNeuerSlot"
+name = "ob_LagerNeuerSlot"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d2.v1/d2_RunRoomSlotDialog.c"
 
@@ -968255,11 +968255,11 @@ updated_by = "verify"
 ["GOLDTL.0x005be140"]
 size = 2676
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-symbol = "_d2_ShowLagerOptions"
-name = "d2_ShowLagerOptions"
+symbol = "_ob_Lager"
+name = "ob_Lager"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d2.v1/d2_ShowLagerOptions.c"
 
@@ -968343,11 +968343,11 @@ updated_by = "verify"
 ["GOLDTL.0x005bebe0"]
 size = 1253
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-symbol = "_d2_RunTalenteDialog"
-name = "d2_RunTalenteDialog"
+symbol = "_ob_TalentTrainieren"
+name = "ob_TalentTrainieren"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d2.v1/d2_RunTalenteDialog.c"
 
@@ -968931,11 +968931,11 @@ updated_by = "verify"
 size = 890
 status = "EXACT"
 note = "Goal71 native-only role: Pamphlet noticeboard / selectable action listing. Creates misc\\pamphlet_brett and refreshes up to FOUR query-type0x35 actions every500 ticks. Four GUI handles and four action IDs share eight local words; this is not eight selectable rows. Shows issuer/type text; a selection resolves the action, checks an entity service, copies location fields, issues the native4c5620 request and waits on the returned request through4c4450 before optional completion handling. No poem/audio resource belongs to this body. Kuna follows the external UI tail beyond the890-byte body; that tail is not another local algorithm. Original identifier and TU placement unknown; retain the address name. Complete executable extent 890 bytes; native inventory span 896 includes explicit alignment. Gold counterpart 0x5b57e0 is supported by complete per-body native/resource/caller comparison, not a compiled-source or selected-provider proof. Library misses remain inconclusive. No source, symbol, status, storage owner or raw-link provider is registered. Evidence .scratch/goal71/boundary-ui/REPORT.md and manifest.json."
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
-name = "d2_RunSchwarzesBrettDialog"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
+name = "ob_PamphletBrett"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-symbol = "_d2_RunSchwarzesBrettDialog"
+symbol = "_ob_PamphletBrett"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d2.v1/d2_RunSchwarzesBrettDialog.c"
 
@@ -968979,11 +968979,11 @@ updated_by = "verify"
 size = 1103
 status = "EXACT"
 note = "Goal71 native-only role: Bard offer / poem performance panel. Queries action-type0x6b and drives special\\barde offer/confirmation and special\\barde2 performance/result panels. Formats Gedichte_Announcement\\%s.mp3 and gedichte\\%s.mp3 from poem data, checks native eligibility/cost branches and invokes the corresponding action services. Audio filenames are original resource literals, not original function identifiers; formatting them alone does not prove actual audio playback provider behavior. Original identifier and TU placement unknown; retain the address name. Complete executable extent 1103 bytes; native inventory span 1104 includes explicit alignment. Gold counterpart 0x5b5b70 is supported by complete per-body native/resource/caller comparison, not a compiled-source or selected-provider proof. Library misses remain inconclusive. No source, symbol, status, storage owner or raw-link provider is registered. Evidence .scratch/goal71/boundary-ui/REPORT.md and manifest.json."
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
-name = "d2_ShowBardPoemDialog"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
+name = "ob_Tribuene"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-symbol = "_d2_ShowBardPoemDialog"
+symbol = "_ob_Tribuene"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d2.v1/d2_ShowBardPoemDialog.c"
 
@@ -969027,11 +969027,11 @@ updated_by = "verify"
 size = 2753
 status = "EXACT"
 note = "Goal71 native-only role: Residence feast configuration and guest invitation panel. Uses locations\\wohnsitz\\fest2 for feast settings and summary, locations\\wohnsitz\\fest for guest selection, and the exact $ZZum Fest einladen literal. Finds query-type0x37 actions for the building, restores or configures location/settings, scans the existing four guest slots, computes invitation costs and issues packet/command services from confirmed selections. Two native inputs are used as byte-addressed building and companion-record views; this review adopts no C prototype, packed layout, ownership or provider claim. Original identifier and TU placement unknown; retain the address name. Complete executable extent 2753 bytes; native inventory span 2768 includes explicit alignment. Gold counterpart 0x5b5fd0 is supported by complete per-body native/resource/caller comparison, not a compiled-source or selected-provider proof. Library misses remain inconclusive. No source, symbol, status, storage owner or raw-link provider is registered. Evidence .scratch/goal71/boundary-ui/REPORT.md and manifest.json."
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
-name = "d2_ShowFestInvitation"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
+name = "ob_Fest"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-symbol = "_d2_ShowFestInvitation"
+symbol = "_ob_Fest"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d2.v1/d2_ShowFestInvitation.c"
 
@@ -969122,11 +969122,11 @@ updated_by = "verify"
 ["GOLDTL.0x005c2580"]
 size = 902
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:37+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-symbol = "_d2_ShowRenovationDialog"
-name = "d2_ShowRenovationDialog"
+symbol = "_ob_GebaeudeRenovieren"
+name = "ob_GebaeudeRenovieren"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d2.v1/d2_ShowRenovationDialog.c"
 
@@ -969222,11 +969222,11 @@ updated_by = "verify"
 ["GOLDTL.0x005c2a40"]
 size = 1683
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:37+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-symbol = "_d2_RunRoomUpgradeDialog"
-name = "d2_RunRoomUpgradeDialog"
+symbol = "_ob_GebaeudeRaumErweitern"
+name = "ob_GebaeudeRaumErweitern"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d2.v1/d2_RunRoomUpgradeDialog.c"
 
@@ -969387,11 +969387,11 @@ updated_by = "verify"
 ["GOLDTL.0x005c3820"]
 size = 1181
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:37+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-symbol = "_d2_ShowTechTreeEffects"
-name = "d2_ShowTechTreeEffects"
+symbol = "_ob_GebaeudeAuswirkungen"
+name = "ob_GebaeudeAuswirkungen"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d2.v1/d2_ShowTechTreeEffects.c"
 
@@ -969434,11 +969434,11 @@ updated_by = "verify"
 ["GOLDTL.0x005c3cc0"]
 size = 591
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:37+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-symbol = "_d2_RunFireExtinguishDialog"
-name = "d2_RunFireExtinguishDialog"
+symbol = "_ob_GebaeudeBrandLoeschen"
+name = "ob_GebaeudeBrandLoeschen"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d2.v1/d2_RunFireExtinguishDialog.c"
 
@@ -969806,12 +969806,12 @@ updated_by = "verify"
 ["GOLDTL.0x005c5b10"]
 size = 654
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:37+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-symbol = "_d2_RunGelageDialog"
+symbol = "_ob_Gelage"
 kind = "FUNCTION"
-name = "d2_RunGelageDialog"
+name = "ob_Gelage"
 moved_from = "src/Develop/Units/d2.v1/d2_quick_slots_gelage.c"
 
 ["GOLDTL.0x005c5b10".verification]
@@ -969841,12 +969841,12 @@ updated_by = "verify"
 ["GOLDTL.0x005c5da0"]
 size = 195
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-symbol = "_d2_OpenEntityQuickSlots"
+symbol = "_ob_OpenInventory"
 kind = "FUNCTION"
-name = "d2_OpenEntityQuickSlots"
+name = "ob_OpenInventory"
 moved_from = "src/Develop/Units/d2.v1/d2_quick_slots_gelage.c"
 
 ["GOLDTL.0x005c5da0".verification]
@@ -969876,11 +969876,11 @@ updated_by = "verify"
 ["GOLDTL.0x005c5e70"]
 size = 844
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-symbol = "_d2_UpdateActiveItemSlots"
-name = "d2_UpdateActiveItemSlots"
+symbol = "_ob_UpdateInventory"
+name = "ob_UpdateInventory"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d2.v1/d2_UpdateActiveItemSlots.c"
 
@@ -969958,12 +969958,12 @@ updated_by = "verify"
 ["GOLDTL.0x005c61e0"]
 size = 58
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-symbol = "_gm_LookupSpecialObject"
+symbol = "_ob_ObjectIsPotion"
 kind = "FUNCTION"
-name = "gm_LookupSpecialObject"
+name = "ob_ObjectIsPotion"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_LookupSpecialObject.c"
 
 ["GOLDTL.0x005c61e0".verification]
@@ -969993,12 +969993,12 @@ updated_by = "verify"
 ["GOLDTL.0x005c6220"]
 size = 68
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-symbol = "_gm_LookupSpecialObjectRecord"
+symbol = "_ob_GetPotionAndIdx"
 kind = "FUNCTION"
-name = "gm_LookupSpecialObjectRecord"
+name = "ob_GetPotionAndIdx"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_LookupSpecialObjectRecord.c"
 
 ["GOLDTL.0x005c6220".verification]
@@ -970040,12 +970040,12 @@ updated_by = "verify"
 ["GOLDTL.0x005c6270"]
 size = 71
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-symbol = "_gm_HasActiveSpecialObject"
+symbol = "_ob_PotionActive"
 kind = "FUNCTION"
-name = "gm_HasActiveSpecialObject"
+name = "ob_PotionActive"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HasActiveSpecialObject.c"
 
 ["GOLDTL.0x005c6270".verification]
@@ -970075,12 +970075,12 @@ updated_by = "verify"
 ["GOLDTL.0x005c62c0"]
 size = 76
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-symbol = "_gm_HasActiveSpecialObjectOnEntity"
+symbol = "_ob_PotionActiveInBuilding"
 kind = "FUNCTION"
-name = "gm_HasActiveSpecialObjectOnEntity"
+name = "ob_PotionActiveInBuilding"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HasActiveSpecialObjectOnEntity.c"
 
 ["GOLDTL.0x005c62c0".verification]
@@ -970110,11 +970110,11 @@ updated_by = "verify"
 ["GOLDTL.0x005c6310"]
 size = 554
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-symbol = "_gm_TickStampedItems"
-name = "gm_TickStampedItems"
+symbol = "_ob_UpdatePotions"
+name = "ob_UpdatePotions"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_TickStampedItems.c"
 
@@ -970157,12 +970157,12 @@ updated_by = "verify"
 ["GOLDTL.0x005c6540"]
 size = 647
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-symbol = "_d2_ConfirmUseObjekt"
+symbol = "_ob_UseInventory"
 kind = "FUNCTION"
-name = "d2_ConfirmUseObjekt"
+name = "ob_UseInventory"
 moved_from = "src/Develop/Units/d2.v1/d2_ConfirmUseObjekt.c"
 
 ["GOLDTL.0x005c6540".verification]
@@ -970192,12 +970192,12 @@ updated_by = "verify"
 ["GOLDTL.0x005c67d0"]
 size = 505
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-symbol = "_d2_ShowInventoryDialog"
+symbol = "_ob_PlayerInventory"
 kind = "FUNCTION"
-name = "d2_ShowInventoryDialog"
+name = "ob_PlayerInventory"
 moved_from = "src/Develop/Units/d2.v1/d2_ShowInventoryDialog.c"
 
 ["GOLDTL.0x005c67d0".verification]
@@ -970516,11 +970516,11 @@ kind = "FUNCTION"
 ["GOLDTL.0x005c72f0"]
 size = 1533
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:37+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-symbol = "_d2_RunEquipmentDialog"
-name = "d2_RunEquipmentDialog"
+symbol = "_ob_EquipPlayer"
+name = "ob_EquipPlayer"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d2.v1/d2_RunEquipmentDialog.c"
 
@@ -970598,11 +970598,11 @@ updated_by = "verify"
 ["GOLDTL.0x005c79a0"]
 size = 1772
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:37+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-symbol = "_d2_RunWorkerTrainingDialog"
-name = "d2_RunWorkerTrainingDialog"
+symbol = "_ob_HandleTraining"
+name = "ob_HandleTraining"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d2.v1/d2_RunWorkerTrainingDialog.c"
 
@@ -970822,12 +970822,12 @@ updated_by = "verify"
 ["GOLDTL.0x005c80f0"]
 size = 780
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:37+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-symbol = "_d2_ChooseWappen"
+symbol = "_ob_ChooseWappenInGame"
 kind = "FUNCTION"
-name = "d2_ChooseWappen"
+name = "ob_ChooseWappenInGame"
 moved_from = "src/Develop/Units/d2.v1/d2_ChooseWappen.c"
 
 ["GOLDTL.0x005c80f0".verification]
@@ -970857,12 +970857,12 @@ updated_by = "verify"
 ["GOLDTL.0x005c8400"]
 size = 675
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:37+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-symbol = "_d2_RunGeldInfoDialog"
+symbol = "_ob_PlayerStatsGeldOpen"
 kind = "FUNCTION"
-name = "d2_RunGeldInfoDialog"
+name = "ob_PlayerStatsGeldOpen"
 moved_from = "src/Develop/Units/d2.v1/d2_RunGeldInfoDialog.c"
 
 ["GOLDTL.0x005c8400".verification]
@@ -970892,12 +970892,12 @@ updated_by = "verify"
 ["GOLDTL.0x005c86b0"]
 size = 191
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:37+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-symbol = "_d2_CreateGebaeudeListPanel"
+symbol = "_ob_PlayerStatsGebOpen"
 kind = "FUNCTION"
-name = "d2_CreateGebaeudeListPanel"
+name = "ob_PlayerStatsGebOpen"
 moved_from = "src/Develop/Units/d2.v1/d2_CreateGebaeudeListPanel.c"
 
 ["GOLDTL.0x005c86b0".verification]
@@ -970945,12 +970945,12 @@ updated_by = "verify"
 ["GOLDTL.0x005c8770"]
 size = 560
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:37+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-symbol = "_d2_ShowBuildingStatsDetail"
+symbol = "_ob_PlayerStatsGebaeudeDetails"
 kind = "FUNCTION"
-name = "d2_ShowBuildingStatsDetail"
+name = "ob_PlayerStatsGebaeudeDetails"
 moved_from = "src/Develop/Units/d2.v1/d2_ShowBuildingStatsDetail.c"
 
 ["GOLDTL.0x005c8770".verification]
@@ -970992,12 +970992,12 @@ updated_by = "verify"
 ["GOLDTL.0x005c89a0"]
 size = 659
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:37+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-symbol = "_d2_RunMeisterListeDialog"
+symbol = "_ob_PlayerStatsMeisterOpen"
 kind = "FUNCTION"
-name = "d2_RunMeisterListeDialog"
+name = "ob_PlayerStatsMeisterOpen"
 moved_from = "src/Develop/Units/d2.v1/d2_RunMeisterListeDialog.c"
 
 ["GOLDTL.0x005c89a0".verification]
@@ -971039,11 +971039,11 @@ updated_by = "verify"
 ["GOLDTL.0x005c8c40"]
 size = 998
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:37+00:00"
 file = "src/Develop/DieGildeAddOn/windows/inventory.c"
-symbol = "_d2_OpenPlayerStats"
-name = "d2_OpenPlayerStats"
+symbol = "_ob_PlayerStats"
+name = "ob_PlayerStats"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d2.v1/d2_OpenPlayerStats.c"
 
@@ -972747,11 +972747,11 @@ updated_by = "verify"
 ["GOLDTL.0x005cd810"]
 size = 1394
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/Units/d2.v1/d2_dialogs.c"
-symbol = "_d2_RunAmtCandidatesDialog"
-name = "d2_RunAmtCandidatesDialog"
+symbol = "_ob_AmtInfoOverwiew"
+name = "ob_AmtInfoOverwiew"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d2.v1/d2_RunAmtCandidatesDialog.c"
 
@@ -972800,12 +972800,12 @@ updated_by = "verify"
 ["GOLDTL.0x005cdd90"]
 size = 153
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/Units/d2.v1/d2_dialogs.c"
-symbol = "_d2_ShowAmtInfo"
+symbol = "_ob_AmtInfo"
 kind = "FUNCTION"
-name = "d2_ShowAmtInfo"
+name = "ob_AmtInfo"
 moved_from = "src/Develop/Units/d2.v1/d2_ShowAmtInfo.c"
 
 ["GOLDTL.0x005cdd90".verification]
@@ -972835,12 +972835,12 @@ updated_by = "verify"
 ["GOLDTL.0x005cde30"]
 size = 26
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/Units/d2.v1/d2_dialogs.c"
-symbol = "_d2_RunAmtCandidatesMenu"
+symbol = "_ob_AmtInfoMain"
 kind = "FUNCTION"
-name = "d2_RunAmtCandidatesMenu"
+name = "ob_AmtInfoMain"
 moved_from = "src/Develop/Units/d2.v1/d2_RunAmtCandidatesMenu.c"
 
 ["GOLDTL.0x005cde30".verification]
@@ -972870,11 +972870,11 @@ updated_by = "verify"
 ["GOLDTL.0x005cde50"]
 size = 668
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/Units/d2.v1/d2_dialogs.c"
-name = "d2_RunAmtChamberMenu"
-symbol = "_d2_RunAmtChamberMenu"
+name = "ob_SelectKammer"
+symbol = "_ob_SelectKammer"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d2.v1/d2_RunAmtChamberMenu.c"
 
@@ -972917,12 +972917,12 @@ updated_by = "verify"
 ["GOLDTL.0x005ce0f0"]
 size = 26
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/Units/d2.v1/d2_dialogs.c"
-symbol = "_d2_OpenTagesordnungDialog"
+symbol = "_ob_Tagesordnung_Overwiev"
 kind = "FUNCTION"
-name = "d2_OpenTagesordnungDialog"
+name = "ob_Tagesordnung_Overwiev"
 moved_from = "src/Develop/Units/d2.v1/d2_OpenTagesordnungDialog.c"
 
 ["GOLDTL.0x005ce0f0".verification]
@@ -972952,11 +972952,11 @@ updated_by = "verify"
 ["GOLDTL.0x005ce110"]
 size = 846
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/Units/d2.v1/d2_dialogs.c"
-name = "d2_RunTagesordnungDialog"
-symbol = "_d2_RunTagesordnungDialog"
+name = "ob_RenderTagesordnung"
+symbol = "_ob_RenderTagesordnung"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d2.v1/d2_RunTagesordnungDialog.c"
 
@@ -973979,12 +973979,12 @@ updated_by = "verify"
 ["GOLDTL.0x005d28e0"]
 size = 100
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/Units/d2.v1/d2_dialogs.c"
-symbol = "_gm_FindWerbungCandidates"
+symbol = "_ob_WerbungPossiblePartner"
 kind = "FUNCTION"
-name = "gm_FindWerbungCandidates"
+name = "ob_WerbungPossiblePartner"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_FindWerbungCandidates.c"
 
 ["GOLDTL.0x005d28e0".verification]
@@ -974014,12 +974014,12 @@ updated_by = "verify"
 ["GOLDTL.0x005d2950"]
 size = 226
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/Units/d2.v1/d2_dialogs.c"
-symbol = "_gm_CanCourtEntity"
+symbol = "_ob_WerbungPossibleById"
 kind = "FUNCTION"
-name = "gm_CanCourtEntity"
+name = "ob_WerbungPossibleById"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_CanCourtEntity.c"
 
 ["GOLDTL.0x005d2950".verification]
@@ -974049,11 +974049,11 @@ updated_by = "verify"
 ["GOLDTL.0x005d2a40"]
 size = 742
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/Units/d2.v1/d2_dialogs.c"
-symbol = "_gm_CalcWerbungSteps"
-name = "gm_CalcWerbungSteps"
+symbol = "_ob_calc_WerbungsDauer"
+name = "ob_calc_WerbungsDauer"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_CalcWerbungSteps.c"
 
@@ -974120,12 +974120,12 @@ updated_by = "verify"
 ["GOLDTL.0x005d2d30"]
 size = 398
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/Units/d2.v1/d2_dialogs.c"
-symbol = "_d2_RunWerbungDialog"
+symbol = "_ob_WerbungChoosePartnerAction"
 kind = "FUNCTION"
-name = "d2_RunWerbungDialog"
+name = "ob_WerbungChoosePartnerAction"
 moved_from = "src/Develop/Units/d2.v1/d2_RunWerbungDialog.c"
 
 ["GOLDTL.0x005d2d30".verification]
@@ -974155,11 +974155,11 @@ updated_by = "verify"
 ["GOLDTL.0x005d2ec0"]
 size = 603
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/Units/d2.v1/d2_dialogs.c"
-symbol = "_d2_RunWerbungSelectDialog"
-name = "d2_RunWerbungSelectDialog"
+symbol = "_ob_WerbungChoosePartner"
+name = "ob_WerbungChoosePartner"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_FindWerbungCandidates.c"
 
@@ -974202,11 +974202,11 @@ updated_by = "verify"
 ["GOLDTL.0x005d3120"]
 size = 1479
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/Units/d2.v1/d2_dialogs.c"
-symbol = "_d2_RunCourtshipDialog"
-name = "d2_RunCourtshipDialog"
+symbol = "_ob_Werbung"
+name = "ob_Werbung"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d2.v1/d2_RunCourtshipDialog.c"
 
@@ -976338,12 +976338,12 @@ updated_by = "verify"
 ["GOLDTL.0x005dbe90"]
 size = 120
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-symbol = "_d2_ShowUseObjDialog"
+symbol = "_obj_ShowObjFeedback"
 kind = "FUNCTION"
-name = "d2_ShowUseObjDialog"
+name = "obj_ShowObjFeedback"
 moved_from = "src/Develop/Units/d2.v1/d2_ShowUseObjDialog.c"
 
 ["GOLDTL.0x005dbe90".verification]
@@ -976373,12 +976373,12 @@ updated_by = "verify"
 ["GOLDTL.0x005dbf10"]
 size = 699
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-symbol = "_gm_UseSpecialObject"
+symbol = "_ob_UseObject"
 kind = "FUNCTION"
-name = "gm_UseSpecialObject"
+name = "ob_UseObject"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_UseSpecialObject.c"
 
 ["GOLDTL.0x005dbf10".verification]
@@ -976408,12 +976408,12 @@ updated_by = "verify"
 ["GOLDTL.0x005dc1d0"]
 size = 24
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-symbol = "_gm_ObjGrant2ActionPoints"
+symbol = "_ob_act_Ausdauertrank"
 kind = "FUNCTION"
-name = "gm_ObjGrant2ActionPoints"
+name = "ob_act_Ausdauertrank"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ObjGrant2ActionPoints.c"
 
 ["GOLDTL.0x005dc1d0".verification]
@@ -976443,12 +976443,12 @@ updated_by = "verify"
 ["GOLDTL.0x005dc1f0"]
 size = 128
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-symbol = "_gm_ObjBoostEntityHealth"
+symbol = "_ob_act_Lebenselexir"
 kind = "FUNCTION"
-name = "gm_ObjBoostEntityHealth"
+name = "ob_act_Lebenselexir"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ObjBoostEntityHealth.c"
 
 ["GOLDTL.0x005dc1f0".verification]
@@ -976479,12 +976479,12 @@ updated_by = "verify"
 size = 869
 status = "EXACT"
 note = "Inferred address-only identity for an inventory start admitted by the coverage repair; the stub body is an unreconstructed work item, not a match."
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 kind = "FUNCTION"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-name = "gm_ObjInflictTargetAffliction"
-symbol = "_gm_ObjInflictTargetAffliction"
+name = "ob_act_Kroetenschleim"
+symbol = "_ob_act_Kroetenschleim"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ObjInflictTargetAffliction.c"
 
 [["GOLDTL.0x005dc270".status_history]]
@@ -976538,11 +976538,11 @@ measured_at = "2026-12-27T14:07:06+00:00"
 ["GOLDTL.0x005dc5e0"]
 size = 938
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-symbol = "_gm_UseSmokeOrUnkendunkEffect"
-name = "gm_UseSmokeOrUnkendunkEffect"
+symbol = "_ob_act_Unkendunk"
+name = "ob_act_Unkendunk"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_UseSmokeOrUnkendunkEffect.c"
 
@@ -976597,12 +976597,12 @@ updated_by = "verify"
 ["GOLDTL.0x005dc990"]
 size = 517
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-symbol = "_gm_UseSkillModifier82Stats3And2"
+symbol = "_ob_act_Starkbier"
 kind = "FUNCTION"
-name = "gm_UseSkillModifier82Stats3And2"
+name = "ob_act_Starkbier"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_UseSkillModifier82Stats3And2.c"
 
 ["GOLDTL.0x005dc990".verification]
@@ -976672,12 +976672,12 @@ updated_by = "test"
 ["GOLDTL.0x005dcbb0"]
 size = 423
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-symbol = "_gm_UseSkillModifier82Stats0And4"
+symbol = "_ob_act_Schaedelbrand"
 kind = "FUNCTION"
-name = "gm_UseSkillModifier82Stats0And4"
+name = "ob_act_Schaedelbrand"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_UseSkillModifier82Stats0And4.c"
 
 ["GOLDTL.0x005dcbb0".verification]
@@ -976707,12 +976707,12 @@ updated_by = "verify"
 ["GOLDTL.0x005dcd60"]
 size = 156
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-symbol = "_gm_ObjCureFirstAffliction"
+symbol = "_ob_act_Kraeuterschnapps"
 kind = "FUNCTION"
-name = "gm_ObjCureFirstAffliction"
+name = "ob_act_Kraeuterschnapps"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ObjCureFirstAffliction.c"
 
 ["GOLDTL.0x005dcd60".verification]
@@ -976742,12 +976742,12 @@ updated_by = "verify"
 ["GOLDTL.0x005dce00"]
 size = 317
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-symbol = "_gm_ObjHalveWorkerLevel"
+symbol = "_ob_act_Schleifstein"
 kind = "FUNCTION"
-name = "gm_ObjHalveWorkerLevel"
+name = "ob_act_Schleifstein"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ObjHalveWorkerLevel.c"
 
 ["GOLDTL.0x005dce00".verification]
@@ -976777,12 +976777,12 @@ updated_by = "verify"
 ["GOLDTL.0x005dcf40"]
 size = 262
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-symbol = "_gm_IncreaseEntitySkill"
+symbol = "__ob_TalentObjekt"
 kind = "FUNCTION"
-name = "gm_IncreaseEntitySkill"
+name = "_ob_TalentObjekt"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_IncreaseEntitySkill.c"
 
 ["GOLDTL.0x005dcf40".verification]
@@ -976812,11 +976812,11 @@ updated_by = "verify"
 ["GOLDTL.0x005dd050"]
 size = 108
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-symbol = "_gm_BoostEntitySkill1"
-name = "gm_BoostEntitySkill1"
+symbol = "_ob_act_Steinkreisel"
+name = "ob_act_Steinkreisel"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_BoostEntitySkill1.c"
 
@@ -976859,11 +976859,11 @@ updated_by = "verify"
 ["GOLDTL.0x005dd0c0"]
 size = 108
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-symbol = "_gm_BoostEntitySkill3"
-name = "gm_BoostEntitySkill3"
+symbol = "_ob_act_Steinsoldat"
+name = "ob_act_Steinsoldat"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_BoostEntitySkill3.c"
 
@@ -976906,11 +976906,11 @@ updated_by = "verify"
 ["GOLDTL.0x005dd130"]
 size = 108
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-symbol = "_gm_BoostEntitySkill4"
-name = "gm_BoostEntitySkill4"
+symbol = "_ob_act_Schiefertafel"
+name = "ob_act_Schiefertafel"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_BoostEntitySkill4.c"
 
@@ -976953,12 +976953,12 @@ updated_by = "verify"
 ["GOLDTL.0x005dd1a0"]
 size = 335
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-symbol = "_gm_ObjGrantAffinity25"
+symbol = "_ob_act_Gedicht"
 kind = "FUNCTION"
-name = "gm_ObjGrantAffinity25"
+name = "ob_act_Gedicht"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ObjGrantAffinity25.c"
 
 ["GOLDTL.0x005dd1a0".verification]
@@ -976989,12 +976989,12 @@ updated_by = "verify"
 size = 484
 status = "EXACT"
 note = "Inferred address-only identity for an inventory start admitted by the coverage repair; the stub body is an unreconstructed work item, not a match."
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 kind = "FUNCTION"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-name = "gm_ObjLowerMutualAffinity"
-symbol = "_gm_ObjLowerMutualAffinity"
+name = "ob_act_Hasstirade"
+symbol = "_ob_act_Hasstirade"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ObjLowerMutualAffinity.c"
 
 [["GOLDTL.0x005dd2f0".status_history]]
@@ -977062,12 +977062,12 @@ kind = "FUNCTION"
 ["GOLDTL.0x005dd4e0"]
 size = 177
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-symbol = "_gm_ObjBoostOneSkill"
+symbol = "_ob_act_UeberTalente1"
 kind = "FUNCTION"
-name = "gm_ObjBoostOneSkill"
+name = "ob_act_UeberTalente1"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ObjBoostOneSkill.c"
 
 ["GOLDTL.0x005dd4e0".verification]
@@ -977097,11 +977097,11 @@ updated_by = "verify"
 ["GOLDTL.0x005dd5a0"]
 size = 984
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-symbol = "_gm_LowerTargetStandingWithPeers"
-name = "gm_LowerTargetStandingWithPeers"
+symbol = "_ob_act_BriefAusRom"
+name = "ob_act_BriefAusRom"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_LowerTargetStandingWithPeers.c"
 
@@ -977144,12 +977144,12 @@ updated_by = "verify"
 ["GOLDTL.0x005dd980"]
 size = 215
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-symbol = "_gm_ObjBoostTwoSkills"
+symbol = "_ob_act_UeberTalente2"
 kind = "FUNCTION"
-name = "gm_ObjBoostTwoSkills"
+name = "ob_act_UeberTalente2"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ObjBoostTwoSkills.c"
 
 ["GOLDTL.0x005dd980".verification]
@@ -977179,12 +977179,12 @@ updated_by = "verify"
 ["GOLDTL.0x005dda60"]
 size = 669
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-symbol = "_gm_ObjBefriendThreeRivals"
+symbol = "_ob_act_MoschusDuft"
 kind = "FUNCTION"
-name = "gm_ObjBefriendThreeRivals"
+name = "ob_act_MoschusDuft"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ObjBefriendThreeRivals.c"
 
 ["GOLDTL.0x005dda60".verification]
@@ -977214,12 +977214,12 @@ updated_by = "verify"
 ["GOLDTL.0x005ddd00"]
 size = 425
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-symbol = "_gm_ObjCreateMutualRivalry"
+symbol = "_ob_act_BlumeDerZeietracht"
 kind = "FUNCTION"
-name = "gm_ObjCreateMutualRivalry"
+name = "ob_act_BlumeDerZeietracht"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ObjCreateMutualRivalry.c"
 
 ["GOLDTL.0x005ddd00".verification]
@@ -977249,12 +977249,12 @@ updated_by = "verify"
 ["GOLDTL.0x005ddeb0"]
 size = 138
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:20:36+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-symbol = "_gm_ObjTriggerAction0x35"
+symbol = "_ob_act_Schutzkreuz"
 kind = "FUNCTION"
-name = "gm_ObjTriggerAction0x35"
+name = "ob_act_Schutzkreuz"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ObjTriggerAction0x35.c"
 
 ["GOLDTL.0x005ddeb0".verification]

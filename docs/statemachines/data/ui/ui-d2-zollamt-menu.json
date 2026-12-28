@@ -84,8 +84,8 @@
     },
     {
       "id": "in-personal",
-      "label": "In d2_ShowPersonalbuch",
-      "doc": "The player is inside the screen opened by d2_ShowPersonalbuch. The room HUD is suspended until that screen ends."
+      "label": "In ob_Personalbuch",
+      "doc": "The player is inside the screen opened by ob_Personalbuch. The room HUD is suspended until that screen ends."
     },
     {
       "id": "in-a",
@@ -124,9 +124,9 @@
         "opened = 1"
       ],
       "calls": [
-        "d2_ShowPersonalbuch"
+        "ob_Personalbuch"
       ],
-      "doc": "The player clicked staff book (string 0x6aa34c) while it is offered, so the game opens d2_ShowPersonalbuch on top of the room view.",
+      "doc": "The player clicked staff book (string 0x6aa34c) while it is offered, so the game opens ob_Personalbuch on top of the room view.",
       "src": "d2_RunZollamtMenu:35"
     },
     {

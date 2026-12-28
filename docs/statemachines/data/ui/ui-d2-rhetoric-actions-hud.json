@@ -32,7 +32,7 @@
         "0": "none",
         "1": "d2_OpenStraftatAccusePicker",
         "2": "d2_OpenDuelTargetPicker",
-        "3": "d2_RunTalenteDialog(entity, mode, 4)"
+        "3": "ob_TalentTrainieren(entity, mode, 4)"
       },
       "doc": "Last sub dialog started."
     }
@@ -143,7 +143,7 @@
       ],
       "src": "d2_RunRhetoricActionsHud:28",
       "calls": [
-        "d2_RunTalenteDialog"
+        "ob_TalentTrainieren"
       ],
       "doc": "The talents dialog opens on page 4, which this menu uses for rhetoric."
     },

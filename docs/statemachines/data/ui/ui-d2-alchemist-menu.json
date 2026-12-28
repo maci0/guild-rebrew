@@ -67,8 +67,8 @@
       "init": 0,
       "values": {
         "0": "none",
-        "1": "d2_OpenTransportPanel",
-        "2": "d2_ShowLagerOptions",
+        "1": "ob_TransportNormal",
+        "2": "ob_Lager",
         "3": "d2_RunDomizilKabinettDialog",
         "4": "lc_HandleProduktion",
         "5": "message box txt_TextEntries[0x41ac + progress]",
@@ -160,7 +160,7 @@
         "opened = 1"
       ],
       "calls": [
-        "d2_OpenTransportPanel"
+        "ob_TransportNormal"
       ],
       "doc": "The player clicks the transport hotspot. The transport panel for moving goods opens.",
       "src": "d2_RunAlchemistMenu:40"
@@ -174,7 +174,7 @@
         "opened = 2"
       ],
       "calls": [
-        "d2_ShowLagerOptions"
+        "ob_Lager"
       ],
       "doc": "The player clicks the Lager (storage) hotspot. The storage options open.",
       "src": "d2_RunAlchemistMenu:43"

@@ -47,8 +47,8 @@ stateDiagram-v2
 | 0 | Not running | enter |  | Menu loop | The player enters the main hall of the Rathaus (town hall). | `opened = 0` | `d2_ClearStatusTextSlots` | `d2_RunRathausMenu:7` |
 | 1 | Menu loop | key-14 | `cheat` | Menu loop | Developer shortcut: with the all entities controllable cheat on, the key with scancode 0x14 opens the tax statistics. | `opened = 4` | `sim_ViewTaxes` | `d2_RunRathausMenu:28` |
 | 2 | Menu loop | click-geb-kaufen | `tut_200` | Menu loop | Opens the list of buildings the town has for sale. | `opened = 1` | `d2_OpenRathausGebInfo` | `d2_RunRathausMenu:32` |
-| 3 | Menu loop | click-tagesordnung | `tut_400` | Menu loop | Opens the agenda of the next council session. | `opened = 2` | `d2_OpenTagesordnungDialog` | `d2_RunRathausMenu:35` |
-| 4 | Menu loop | click-amt-info | `tut_800` | Menu loop | Opens the menu that shows the town offices and their candidates. | `opened = 3` | `d2_RunAmtCandidatesMenu` | `d2_RunRathausMenu:38` |
+| 3 | Menu loop | click-tagesordnung | `tut_400` | Menu loop | Opens the agenda of the next council session. | `opened = 2` | `ob_Tagesordnung_Overwiev` | `d2_RunRathausMenu:35` |
+| 4 | Menu loop | click-amt-info | `tut_800` | Menu loop | Opens the menu that shows the town offices and their candidates. | `opened = 3` | `ob_AmtInfoMain` | `d2_RunRathausMenu:38` |
 | 5 | Menu loop | loop-end |  | Closed | The player leaves the town hall. |  |  | `d2_RunRathausMenu:8` |
 
 ## Events
@@ -70,7 +70,7 @@ stateDiagram-v2
 | `tut_400` | input | bool | 1 |  | d2_IsTutorialActionAllowed(0x400) == 1. Enables contact_TAGESORDNUNG. |
 | `tut_800` | input | bool | 1 |  | d2_IsTutorialActionAllowed(0x800) == 1. Enables contact_AMT_INFO. |
 | `cheat` | input | bool | 0 |  | gm_AllEntitiesControllable is nonzero. |
-| `opened` | output | int | 0 | 0 = none, 1 = d2_OpenRathausGebInfo, 2 = d2_OpenTagesordnungDialog, 3 = d2_RunAmtCandidatesMenu, 4 = sim_ViewTaxes | Last dialog started. |
+| `opened` | output | int | 0 | 0 = none, 1 = d2_OpenRathausGebInfo, 2 = ob_Tagesordnung_Overwiev, 3 = ob_AmtInfoMain, 4 = sim_ViewTaxes | Last dialog started. |
 
 ## Sources
 

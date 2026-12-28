@@ -54,8 +54,8 @@ stateDiagram-v2
 | Waiting |  | initial | No HUD button is being handled. |  |
 | Privilegien (privileges) |  | normal | d2_ShowPrivilegien |  |
 | Player ranking |  | normal | d2_RunPlayerRankingDialog |  |
-| Inventory |  | normal | d2_ShowInventoryDialog |  |
-| Player statistics |  | normal | d2_OpenPlayerStats |  |
+| Inventory |  | normal | ob_PlayerInventory |  |
+| Player statistics |  | normal | ob_PlayerStats |  |
 | Message filter |  | normal | d2_RunMessageFilterDialog |  |
 | Stadtstatistik (town statistics) |  | normal | d2_RunStadtStatistikDialog |  |
 | Stammbaum (family tree) |  | normal | d2_RunStammbaumDialog(player id, ..., 0, 0x657c7) |  |
@@ -67,8 +67,8 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Waiting | button-action | `alive && button == 1` | Privilegien (privileges) | The player clicked the title button and sees the privileges of the current title. |  | `d2_ShowPrivilegien` | `main_RunFrameLoop:447` |
 | 1 | Waiting | button-action | `alive && button == 2` | Player ranking | The player clicked the ranking button and sees how the dynasties compare. |  | `d2_RunPlayerRankingDialog` | `main_RunFrameLoop:467` |
-| 2 | Waiting | button-action | `alive && button == 3` | Inventory | The player clicked the inventory button and sees the carried items. |  | `d2_ShowInventoryDialog` | `main_RunFrameLoop:470` |
-| 3 | Waiting | button-action | `alive && button == 4` | Player statistics | The player clicked the statistics button and sees the own character's values. |  | `d2_OpenPlayerStats` | `main_RunFrameLoop:473` |
+| 2 | Waiting | button-action | `alive && button == 3` | Inventory | The player clicked the inventory button and sees the carried items. |  | `ob_PlayerInventory` | `main_RunFrameLoop:470` |
+| 3 | Waiting | button-action | `alive && button == 4` | Player statistics | The player clicked the statistics button and sees the own character's values. |  | `ob_PlayerStats` | `main_RunFrameLoop:473` |
 | 4 | Waiting | button-action | `alive && button == 5` | Message filter | The player clicked the filter button and chooses which messages are shown. |  | `d2_RunMessageFilterDialog` | `main_RunFrameLoop:476` |
 | 5 | Waiting | button-action | `alive && button == 6` | Stadtstatistik (town statistics) | The player clicked the town button and sees the town statistics. |  | `d2_RunStadtStatistikDialog` | `main_RunFrameLoop:479` |
 | 6 | Waiting | button-action | `alive && button == 7` | Stammbaum (family tree) | The player clicked the family tree button and sees the dynasty's ancestors and children. |  | `d2_RunStammbaumDialog` | `main_RunFrameLoop:483` |

@@ -53,7 +53,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `open` | d2_ShowTechTreeEffects(building, owner) | The player asks for the effects of a building's upgrades. |
+| `open` | ob_GebaeudeAuswirkungen(building, owner) | The player asks for the effects of a building's upgrades. |
 | `frame` | frame | One pass of the dialog loop. |
 | `label-click` | click on an effect label | The player clicks the name of an effect class. |
 | `message-closed` | message box closed | The player dismisses the explanation box. |
@@ -69,7 +69,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_ShowTechTreeEffects` | native disassembly | EXACT | GOLDTL `0x005c3820` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
+| `ob_GebaeudeAuswirkungen` | native disassembly | EXACT | GOLDTL `0x005c3820` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
 
 ## Notes
 

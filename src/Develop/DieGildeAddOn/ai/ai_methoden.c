@@ -658,12 +658,12 @@ int he_HasNoActiveAction0x62(int* p);
 int gm_SelectRandomEntityCandidate(int e);
 void gm_AddTime(GAME_TIMESTAMP*, int, int, int);
 void amt_GetPlayerInventoryInfo(char* e, int n, void* slots, void* cnt);
-float* gm_LookupSpecialObject(int id);
+float* ob_ObjectIsPotion(int id);
 int amt_GetAmtProtByAmtType(int idx, void* out);
 char* gm_FindCityItemHolder(int id);
 int gm_GetMsgField(char* g, char* s);
 char* gm_AddObjekt(void);
-int gm_HasActiveSpecialObject(void*, int);
+int ob_PotionActive(void*, int);
 void gs_ClearTargetStraftaten(int target, int max);
 void msg_AblassKauf(int entity, char* recipient, int church, int payout, int cost);
 void gm_ModifyHealth(int id, int amount);
@@ -3796,14 +3796,14 @@ int am_ExecUseObjMilitary(char* e, int* p, int* q)
 	if (!s) {
 		return 0;
 	}
-	d = gm_LookupSpecialObject(*s);
+	d = ob_ObjectIsPotion(*s);
 	if (d) {
 		r.special_object_slot = s;
 		r.callback_arg0 = q[1];
 		r.callback_arg1 = -1;
 		r.effect_direction = 0;
 		r.callback_done = 0;
-		if (gm_UseSpecialObject((struct Ent*) e, (struct Cmd*) &r) == 1) {
+		if (ob_UseObject((struct Ent*) e, (struct Cmd*) &r) == 1) {
 			if (r.effect_direction == 1) {
 				ai_method_Tables.am_Methods[am_METHOD_USE_OBJECT_MILITARY].saved_effects[0].value =
 					ai_method_Tables.am_Methods[am_METHOD_USE_OBJECT_MILITARY].effects[0].value * d[3];
@@ -3982,14 +3982,14 @@ int am_ExecUseObjAnsehen(char* e, int* p, int* q)
 	if (!s) {
 		return 0;
 	}
-	d = gm_LookupSpecialObject(*s);
+	d = ob_ObjectIsPotion(*s);
 	if (d) {
 		r.special_object_slot = s;
 		r.callback_arg0 = q[1];
 		r.callback_arg1 = q[2];
 		r.effect_direction = 0;
 		r.callback_done = 0;
-		if (gm_UseSpecialObject((struct Ent*) e, (struct Cmd*) &r) == 1) {
+		if (ob_UseObject((struct Ent*) e, (struct Cmd*) &r) == 1) {
 			if (r.effect_direction == 1) {
 				ai_method_Tables.am_Methods[am_METHOD_USE_OBJECT_ANSEHEN].saved_effects[0].value =
 					ai_method_Tables.am_Methods[am_METHOD_USE_OBJECT_ANSEHEN].effects[0].value * d[3];
@@ -4101,14 +4101,14 @@ int am_ExecUseObjAPS(char* ctx, int* arg)
 	if (!e) {
 		return r;
 	}
-	rec = (char*) gm_LookupSpecialObject(((OBJECT_INSTANCE*) e)->type.u16);
+	rec = (char*) ob_ObjectIsPotion(((OBJECT_INSTANCE*) e)->type.u16);
 	if (rec) {
 		q.special_object_slot = e;
 		q.callback_arg0 = -1;
 		q.callback_arg1 = -1;
 		q.effect_direction = 0;
 		q.callback_done = 0;
-		if (gm_UseSpecialObject((struct Ent*) ctx, (struct Cmd*) &q) == 1) {
+		if (ob_UseObject((struct Ent*) ctx, (struct Cmd*) &q) == 1) {
 			if (q.effect_direction == 1) {
 				ai_method_Tables.am_Methods[am_METHOD_USE_OBJECT_APS].saved_effects[0].value =
 					ai_method_Tables.am_Methods[am_METHOD_USE_OBJECT_APS].effects[0].value *
@@ -4204,14 +4204,14 @@ int am_ExecUseObjBildung(char* entity, int* action)
 	if (!slot) {
 		return 0;
 	}
-	objData = gm_LookupSpecialObject(*slot);
+	objData = ob_ObjectIsPotion(*slot);
 	if (objData) {
 		req.special_object_slot = slot;
 		req.callback_arg0 = -1;
 		req.callback_arg1 = -1;
 		req.effect_direction = 0;
 		req.callback_done = 0;
-		if (gm_UseSpecialObject((struct Ent*) entity, (struct Cmd*) &req) == 1) {
+		if (ob_UseObject((struct Ent*) entity, (struct Cmd*) &req) == 1) {
 			if (req.effect_direction == 1) {
 				ai_method_Tables.am_Methods[am_METHOD_USE_OBJECT_BILDUNG].saved_effects[0].value =
 					ai_method_Tables.am_Methods[am_METHOD_USE_OBJECT_BILDUNG].effects[0].value * objData[3];
@@ -4304,14 +4304,14 @@ int am_ExecUseObjUnversehrtheit(char* entity, int* args)
 	if (!item) {
 		return 0;
 	}
-	objDef = gm_LookupSpecialObject(*item);
+	objDef = ob_ObjectIsPotion(*item);
 	if (objDef) {
 		req.special_object_slot = item;
 		req.callback_arg0 = -1;
 		req.callback_arg1 = -1;
 		req.effect_direction = 0;
 		req.callback_done = 0;
-		if (gm_UseSpecialObject((struct Ent*) entity, (struct Cmd*) &req) == 1) {
+		if (ob_UseObject((struct Ent*) entity, (struct Cmd*) &req) == 1) {
 			if (req.effect_direction == 1) {
 				ai_method_Tables.am_Methods[am_METHOD_USE_OBJECT_UNVERSEHRTHEIT].saved_effects[0].value =
 					ai_method_Tables.am_Methods[am_METHOD_USE_OBJECT_UNVERSEHRTHEIT].effects[0].value * objDef[3];
@@ -4508,12 +4508,12 @@ int am_ExecUseObjDynastie(char* entity, int* itemReq, int* targetReq)
 	if (!item) {
 		return 0;
 	}
-	itemProto = gm_LookupSpecialObject(*item);
+	itemProto = ob_ObjectIsPotion(*item);
 	if (itemProto) {
 		req.special_object_slot = item;
 		req.callback_arg0 = targetReq[1];
 		req.callback_arg1 = -1;
-		if (gm_UseSpecialObject((struct Ent*) entity, (struct Cmd*) &req) == 1) {
+		if (ob_UseObject((struct Ent*) entity, (struct Cmd*) &req) == 1) {
 			if (req.effect_direction == 1) {
 				ai_method_Tables.am_Methods[am_METHOD_USE_OBJECT_DYNASTIE].saved_effects[0].value =
 					ai_method_Tables.am_Methods[am_METHOD_USE_OBJECT_DYNASTIE].effects[0].value * itemProto[3];
@@ -4718,12 +4718,12 @@ int am_ExecUseObjGemeinheit(char* e, int* p, int* q)
 	if (!s) {
 		return 0;
 	}
-	d = gm_LookupSpecialObject(*s);
+	d = ob_ObjectIsPotion(*s);
 	if (d) {
 		r.special_object_slot = s;
 		r.callback_arg0 = q[1];
 		r.callback_arg1 = q[2];
-		if (gm_UseSpecialObject((struct Ent*) e, (struct Cmd*) &r) == 1) {
+		if (ob_UseObject((struct Ent*) e, (struct Cmd*) &r) == 1) {
 			if (r.effect_direction == 1) {
 				ai_method_Tables.am_Methods[am_METHOD_USE_OBJECT_GEMEINHEIT].saved_effects[0].value =
 					ai_method_Tables.am_Methods[am_METHOD_USE_OBJECT_GEMEINHEIT].effects[0].value * d[3];
@@ -4857,14 +4857,14 @@ int am_ExecUseObjSicherheit(char* e, int* p)
 	if (!s) {
 		return 0;
 	}
-	d = gm_LookupSpecialObject(*s);
+	d = ob_ObjectIsPotion(*s);
 	if (d) {
 		r.special_object_slot = s;
 		r.callback_arg0 = -1;
 		r.callback_arg1 = -1;
 		r.effect_direction = 0;
 		r.callback_done = 0;
-		if (gm_UseSpecialObject((struct Ent*) e, (struct Cmd*) &r) == 1) {
+		if (ob_UseObject((struct Ent*) e, (struct Cmd*) &r) == 1) {
 			if (r.effect_direction == 1) {
 				ai_method_Tables.am_Methods[am_METHOD_USE_OBJECT_SICHERHEIT].saved_effects[0].value =
 					ai_method_Tables.am_Methods[am_METHOD_USE_OBJECT_SICHERHEIT].effects[0].value * d[3];
@@ -4943,12 +4943,12 @@ int am_ExecUseParfuem(char* actor, int* itemArgs, int* animData)
 	if (!slot) {
 		return 0;
 	}
-	props = gm_LookupSpecialObject(*slot);
+	props = ob_ObjectIsPotion(*slot);
 	if (props) {
 		req.special_object_slot = slot;
 		req.callback_arg0 = animData[1];
 		req.callback_arg1 = animData[2];
-		if (gm_UseSpecialObject((struct Ent*) actor, (struct Cmd*) &req) == 1) {
+		if (ob_UseObject((struct Ent*) actor, (struct Cmd*) &req) == 1) {
 			if (req.effect_direction == 1) {
 				ai_method_Tables.am_Methods[am_METHOD_USE_PARFUEM].saved_effects[0].value =
 					ai_method_Tables.am_Methods[animData[4]].effects[0].value * props[3];
@@ -5030,12 +5030,12 @@ int am_ExecUseTrank(char* entity, int* args, int* ctx)
 	if (!s) {
 		return 0;
 	}
-	d = gm_LookupSpecialObject(*s);
+	d = ob_ObjectIsPotion(*s);
 	if (d) {
 		r.special_object_slot = s;
 		r.callback_arg0 = ctx[1];
 		r.callback_arg1 = ctx[2];
-		if (gm_UseSpecialObject((struct Ent*) entity, (struct Cmd*) &r) == 1) {
+		if (ob_UseObject((struct Ent*) entity, (struct Cmd*) &r) == 1) {
 			if (r.effect_direction == 1) {
 				ai_method_Tables.am_Methods[am_METHOD_USE_TRANK].saved_effects[0].value =
 					ai_method_Tables.am_Methods[ctx[4]].effects[0].value * d[3];
@@ -5228,7 +5228,7 @@ int am_PssblAblassKaufen(int unused, char* e, int busy, char* out, char* kind)
 							  0.01f) *
 							 wealth_scale);
 						amt = (int) MIN(MAX(amt * 0.01, 3200.0), 320000.0);
-						if (gm_HasActiveSpecialObject(e, 0x2c6) != 0) {
+						if (ob_PotionActive(e, 0x2c6) != 0) {
 							amt /= 2;
 						}
 						if (!(amt > funds * 0.44f)) {

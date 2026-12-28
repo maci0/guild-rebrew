@@ -95,14 +95,14 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_LookupSpecialObject returns a definition."
+      "doc": "ob_ObjectIsPotion returns a definition."
     },
     {
       "name": "use_ok",
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_UseSpecialObject returns 1."
+      "doc": "ob_UseObject returns 1."
     },
     {
       "name": "effect_direction",
@@ -111,7 +111,7 @@
       "init": 1,
       "min": -1,
       "max": 1,
-      "doc": "Request field +0xc (preset to 0) after gm_UseSpecialObject, a show-result-text flag: gm_UseSpecialObject sets it to 1, but for object 0x175 to 0 when its gm_RandomFloat01 roll is below 0.66. No known effect handler writes -1."
+      "doc": "Request field +0xc (preset to 0) after ob_UseObject, a show-result-text flag: ob_UseObject sets it to 1, but for object 0x175 to 0 when its gm_RandomFloat01 roll is below 0.66. No known effect handler writes -1."
     },
     {
       "name": "object_id",
@@ -213,7 +213,7 @@
     },
     {
       "id": "r-use",
-      "label": "gm_UseSpecialObject",
+      "label": "ob_UseObject",
       "kind": "choice",
       "doc": "The actor uses the object through the shared special object routine, which returns 1 on success and sets the request result-text flag (for object 0x175 only on a roll of at least 0.66)."
     },
@@ -439,7 +439,7 @@
       "guard": "!def_found",
       "calls": [
         "gm_ff_Objekt",
-        "gm_LookupSpecialObject"
+        "ob_ObjectIsPotion"
       ],
       "returns": "0",
       "src": "am_ExecUseObjUnversehrtheit:12",
@@ -450,7 +450,7 @@
       "to": "r-use",
       "calls": [
         "gm_ff_Objekt",
-        "gm_LookupSpecialObject"
+        "ob_ObjectIsPotion"
       ],
       "src": "am_ExecUseObjUnversehrtheit:12",
       "doc": "Object and definition are present, so the actor uses the object."
@@ -460,7 +460,7 @@
       "to": "run-failed",
       "guard": "!use_ok",
       "calls": [
-        "gm_UseSpecialObject"
+        "ob_UseObject"
       ],
       "returns": "0",
       "src": "am_ExecUseObjUnversehrtheit:18",
@@ -475,7 +475,7 @@
         "effect_sign = 1"
       ],
       "calls": [
-        "gm_UseSpecialObject"
+        "ob_UseObject"
       ],
       "returns": "0x1f",
       "src": "am_ExecUseObjUnversehrtheit:19",
@@ -490,7 +490,7 @@
         "effect_sign = -1"
       ],
       "calls": [
-        "gm_UseSpecialObject"
+        "ob_UseObject"
       ],
       "returns": "0x1f",
       "src": "am_ExecUseObjUnversehrtheit:24",
@@ -504,7 +504,7 @@
         "effect_sign = 0"
       ],
       "calls": [
-        "gm_UseSpecialObject"
+        "ob_UseObject"
       ],
       "returns": "0x1f",
       "src": "am_ExecUseObjUnversehrtheit:28",

@@ -88,7 +88,7 @@ stateDiagram-v2
 | 6 | 0 Route running | tick | `!cart_ok` | Freed | The cart or the current stop no longer exists, so the route ends. |  | `gm_ResolveEntityById` `he_FreeHandlungsEinheit` | `0x005732c4` |
 | 7 | 0 Route running | tick | `transport_active && transport_to_here` | 0 Route running | The cart is on its way to this stop: retry in 5 minutes. |  | `he_StartHandlungSearch` `gm_AddTime` | `0x005739f4` |
 | 8 | 0 Route running | tick | `transport_active && !transport_to_here` | Freed | The cart is being moved elsewhere: free. |  | `he_FreeHandlungsEinheit` | `0x005739e6` |
-| 9 | 0 Route running | tick | `!virtual_route && !can_trade` | Freed | The cart may not trade at this stop, so the route ends. |  | `gm_CanTradeWithObject` `he_FreeHandlungsEinheit` | `0x0057314c` |
+| 9 | 0 Route running | tick | `!virtual_route && !can_trade` | Freed | The cart may not trade at this stop, so the route ends. |  | `ob_CheckTransporterNearLocation` `he_FreeHandlungsEinheit` | `0x0057314c` |
 | 10 | 0 Route running | tick | `virtual_route \|\| can_trade` | Check orders | Load the cart cargo object (type 0x1dd); the order count is min(its slot count, 3). |  | `gm_ff_Objekt` | `0x0057316f` |
 | 11 | Check orders | automatic | `sell_left == 0 && buy_left == 0` | Unload cart | No sell or buy order is left, so the cart is emptied at this stop. |  |  | `0x005731e5` |
 | 12 | Check orders | automatic | `sell_left > 0` | Sell phase | Sell orders are handled before any buy order. |  |  | `0x005732df` |
@@ -126,7 +126,7 @@ stateDiagram-v2
 | `transport_active` | input | bool | 0 |  | A kind 0xf action of this house exists for the same cart (the cart is being moved). |
 | `transport_to_here` | input | bool | 1 |  | That kind 0xf action has +0xb4 equal to this record's stop +0xb0. |
 | `virtual_route` | input | bool | 0 |  | Byte +0xf1 is nonzero. Such routes skip the trade permission test and never send a transport. |
-| `can_trade` | input | bool | 1 |  | gm_CanTradeWithObject(stop, cart) != 0. |
+| `can_trade` | input | bool | 1 |  | ob_CheckTransporterNearLocation(stop, cart) != 0. |
 | `has_cargo_sink` | input | bool | 1 |  | Unload only: the stop has a storage object (type 0x2a or 0x116) and the cart holds goods, so a sell command was sent. |
 | `sell_here` | input | bool | 1 |  | An open sell order names this stop. |
 | `buy_here` | input | bool | 1 |  | An open buy order names this stop. |

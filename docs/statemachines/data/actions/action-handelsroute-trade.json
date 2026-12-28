@@ -75,7 +75,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_CanTradeWithObject(stop, cart) != 0."
+      "doc": "ob_CheckTransporterNearLocation(stop, cart) != 0."
     },
     {
       "name": "has_cargo_sink",
@@ -365,7 +365,7 @@
       "event": "tick",
       "guard": "!virtual_route && !can_trade",
       "calls": [
-        "gm_CanTradeWithObject",
+        "ob_CheckTransporterNearLocation",
         "he_FreeHandlungsEinheit"
       ],
       "doc": "The cart may not trade at this stop, so the route ends.",

@@ -24,8 +24,8 @@ stateDiagram-v2
     state "Yes/no box∶ discard goods" as s3
     state "In d2_RunCityScrollMapDialog" as s4
     state "Yes/no box∶ repair price" as s5
-    state "In d2_ShowNewCartDialog" as s6
-    state "In d2_SellObjectsDialog" as s7
+    state "In ob_HandelTransportKarrenBauen" as s6
+    state "In ob_KarrenVerkaufen" as s7
     state "Panel closed" as s8
     [*] --> s0
     s0 --> s1: call
@@ -65,8 +65,8 @@ stateDiagram-v2
 | Yes/no box: discard goods |  | normal | The player is asked (text at 0x14a5704, box flags 0x101) to confirm throwing away the picked up amounts. |  |
 | In d2_RunCityScrollMapDialog |  | normal | The panel is hidden and the town map is shown with text 0xce so the player can pick the destination building for the marked carts. |  |
 | Yes/no box: repair price |  | normal | Text 0xdd shows the repair price, the number of carts and the time the work will be finished. The price is the wear of each cart times its value times the factor at 0x665ee8; the finishing time is now plus 4 minutes per point of wear of the worst cart (gm_AddTime(time, 0, worst * 4, 0) at 0x005bd375). |  |
-| In d2_ShowNewCartDialog |  | normal | The panel is hidden while the player chooses a cart to buy. | [New cart purchase dialog](ui-d2-new-cart-dialog.md) |
-| In d2_SellObjectsDialog |  | normal | The marked carts are offered for sale in their own dialog. | [Sell objects confirmation](ui-d2-sell-objects-dialog.md) |
+| In ob_HandelTransportKarrenBauen |  | normal | The panel is hidden while the player chooses a cart to buy. | [New cart purchase dialog](ui-d2-new-cart-dialog.md) |
+| In ob_KarrenVerkaufen |  | normal | The marked carts are offered for sale in their own dialog. | [Sell objects confirmation](ui-d2-sell-objects-dialog.md) |
 | Panel closed |  | final | The inventory panel and the form are destroyed, the pending cart cost display is cleared and the tutorial is told the panel closed (input 0x23, phase 1). |  |
 
 ## Transitions
@@ -74,7 +74,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Set up for the caller | call |  | Panel open | The panel opens and the tutorial is told so (input 0x23). In market mode the stall list form panel_infopanel_marktstand is loaded first (0x005baa89). |  | `d2_LoadForm` `d2_DispatchTutorialInput` `d2_CreateButtonRow` | `0x005bacee` |
-| 1 | Panel open | frame |  | Panel open | Each frame the panel checks whether the building is still open for trade, redraws carts and cargo, and shows what the pending cart loads would cost. Loop flags are 0x657c7. |  | `lc_BetriebOffen` `d2_UpdateActiveItemSlots` `d2_CalcTradeCartCost` `main_RunFrameLoop` | `0x005bb193` |
+| 1 | Panel open | frame |  | Panel open | Each frame the panel checks whether the building is still open for trade, redraws carts and cargo, and shows what the pending cart loads would cost. Loop flags are 0x657c7. |  | `lc_BetriebOffen` `ob_UpdateInventory` `ob_TransportPreview` `main_RunFrameLoop` | `0x005bb193` |
 | 2 | Panel open | click-stall | `stallMode` | Panel open | The player picks another market stall. Its building is looked up and a close is requested, so the caller can reopen the panel for it. | `stallPicked = 1` | `gm_ff_Objekt` | `0x005bb279` |
 | 3 | Panel open | click-escort | `cartBusy` | Panel open | The cart is occupied, so the escort cannot be changed and the banner txt_TradeInventoryBannerText says why. |  | `d2_ShowStatusBanner` | `0x005bb92f` |
 | 4 | Panel open | click-escort |  | Panel open | The cart's escort steps to the next level and wraps after the strongest. The new level is sent to the server; gm_CalcEscortCost supplies the price beside the cart. | `escort = (escort + 1) % 3` | `cm_BeginPacketFieldDelta` `cm_AppendCommandSyncField` `cm_SendSetAttribute` | `0x005bb8fb` |
@@ -87,15 +87,15 @@ stateDiagram-v2
 | 11 | Yes/no box: discard goods | answer | `yes` | Panel open | Confirmed. With amounts picked in the storage, each positive amount is removed from the storage (sent to target -1) and a negative amount clears the whole slot; this is skipped when the storage side charges a price. Without storage amounts, the picked amounts on cart cargo are removed instead (0x005bceb8). |  | `cm_SendSellObjekt` `cm_RequestClearLagerslot` | `0x005bcdeb` |
 | 12 | Yes/no box: discard goods | answer |  | Panel open | The player answers no and keeps the goods. |  |  | `0x005bcdbf` |
 | 13 | Panel open | btn-destination |  | In d2_RunCityScrollMapDialog | The player sends the marked carts on a trip and picks the target on the town map. |  | `d2_SetFormVisibility` `io_sprintf` `d2_RunCityScrollMapDialog` | `0x005bd053` |
-| 14 | In d2_RunCityScrollMapDialog | returned | `cartsSelected > 0` | Panel open | A target other than the current building was picked. Each marked cart drops its current order and is dispatched; banner 0xe3 reports how many left. A cart that is not of type 0x136 is refused for a target of type 0x47 with message 0xe9 (the names of both types were not read). The order voice is skipped inside buildings of type 0x1d and 0x1e. | `sent = sent + cartsSelected` | `d3snd_PlayWorkerOrderVoice` `cm_CompleteAction0x0f` `cm_DispatchCartTransfer` `d2_ShowStatusBanner` `d2_SetFormVisibility` | `0x005bd14f` |
+| 14 | In d2_RunCityScrollMapDialog | returned | `cartsSelected > 0` | Panel open | A target other than the current building was picked. Each marked cart drops its current order and is dispatched; banner 0xe3 reports how many left. A cart that is not of type 0x136 is refused for a target of type 0x47 with message 0xe9 (the names of both types were not read). The order voice is skipped inside buildings of type 0x1d and 0x1e. | `sent = sent + cartsSelected` | `d3snd_PlayWorkerOrderVoice` `ob_AbortTransport` `ob_StartTransport` `d2_ShowStatusBanner` `d2_SetFormVisibility` | `0x005bd14f` |
 | 15 | In d2_RunCityScrollMapDialog | returned |  | Panel open | The map was cancelled or the current building was picked, so no cart moves. |  | `d2_SetFormVisibility` | `0x005bd26b` |
 | 16 | Panel open | btn-repair | `!multi && cartsSelected > 0` | Yes/no box: repair price | The repair price and finishing time for the marked carts are worked out and shown for confirmation. |  | `eval_ObjektPreis2Credits` `gm_AddTime` `gm_PackGameTime` `sv_MessageBox` | `0x005bd3cf` |
 | 17 | Yes/no box: repair price | answer | `yes && canPay` | Panel open | The player pays and each marked cart gets a repair order (building action 0x10 with kind 4 and the missing condition as amount). |  | `sv_CompareSpielerWaehrung` `cm_RequestMoveCredits` `cm_SendCopyEntityData` | `0x005bd431` |
 | 18 | Yes/no box: repair price | answer |  | Panel open | The player declined or cannot pay; nothing is repaired. |  |  | `0x005bd3cf` |
-| 19 | Panel open | btn-new-cart | `!multi` | In d2_ShowNewCartDialog | The player opens the cart purchase dialog. |  | `d2_SetFormVisibility` `d2_ShowNewCartDialog` | `0x005bd56f` |
-| 20 | In d2_ShowNewCartDialog | returned |  | Panel open | The purchase dialog has closed; the panel form is shown again. If a second storage panel is open, its grid is read and drawn again: d2_SyncWareProduktionSlotGrid and d2_RefreshWorkshopInventoryGrids for an entity of type 5, d2_SyncProduktionSlotGrid and d2_DrawProduktionSlotGrid for type 0x11 (0x005bd57c..0x005bd5e5). |  | `d2_SetFormVisibility` `d2_SyncWareProduktionSlotGrid` `d2_RefreshWorkshopInventoryGrids` `d2_SyncProduktionSlotGrid` `d2_DrawProduktionSlotGrid` | `0x005bd574` |
-| 21 | Panel open | btn-sell | `!multi` | In d2_SellObjectsDialog | The marked carts are handed to the sale dialog. |  | `d2_SellObjectsDialog` | `0x005bd62a` |
-| 22 | In d2_SellObjectsDialog | returned |  | Panel open | The player has finished the cart sale and is back in the trade panel. |  |  | `0x005bd62f` |
+| 19 | Panel open | btn-new-cart | `!multi` | In ob_HandelTransportKarrenBauen | The player opens the cart purchase dialog. |  | `d2_SetFormVisibility` `ob_HandelTransportKarrenBauen` | `0x005bd56f` |
+| 20 | In ob_HandelTransportKarrenBauen | returned |  | Panel open | The purchase dialog has closed; the panel form is shown again. If a second storage panel is open, its grid is read and drawn again: d2_SyncWareProduktionSlotGrid and d2_RefreshWorkshopInventoryGrids for an entity of type 5, d2_SyncProduktionSlotGrid and d2_DrawProduktionSlotGrid for type 0x11 (0x005bd57c..0x005bd5e5). |  | `d2_SetFormVisibility` `d2_SyncWareProduktionSlotGrid` `d2_RefreshWorkshopInventoryGrids` `d2_SyncProduktionSlotGrid` `d2_DrawProduktionSlotGrid` | `0x005bd574` |
+| 21 | Panel open | btn-sell | `!multi` | In ob_KarrenVerkaufen | The marked carts are handed to the sale dialog. |  | `ob_KarrenVerkaufen` | `0x005bd62a` |
+| 22 | In ob_KarrenVerkaufen | returned |  | Panel open | The player has finished the cart sale and is back in the trade panel. |  |  | `0x005bd62f` |
 | 23 | Panel open | exit |  | Panel closed | The frame loop ends, either through the close request above or because another screen took over. In market mode the stall form is destroyed too and the picked stall becomes the selected building. |  | `d2_CloseInventoryPanel` `ResetDisplayCounters` `d2_DestroyForm` `d2_DispatchTutorialInput` | `0x005bd74d` |
 
 ## Events
@@ -140,7 +140,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunTradeInventoryPanel` | native disassembly | EXACT | GOLDTL `0x005ba910` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
+| `ob_Transport` | native disassembly | EXACT | GOLDTL `0x005ba910` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
 
 ## Sub-machines
 
@@ -150,7 +150,7 @@ stateDiagram-v2
 ## Notes
 
 - Reversed from the native GOLDTL code; src references are native addresses. The C body in the repository mirrors the native control flow and was used as a reading aid.
-- GOLDDETL (0x0059d110) has the same size, 11948 bytes. GOLD carries the same panel as d2_RunTradeInventoryPanel (0x005af320, 11961 bytes); neither was compared instruction by instruction.
-- The per frame cart list rebuild (0x005bb30b to 0x005bbdd5) was compared with d2_RunTradeInventoryPanel:469-863 statement by statement: release loop, fill loop, action rebinding, per slot refresh (escort cycle, route editor, selection frame, item removal, item value and text update, new item fields) agree. The button logic (0x005bbeb7 to 0x005bc052) was checked against the native code: it counts selected carts and notes whether one has byte +0x12 below 100; with a selection it writes 0 to control fields +0x4c and +0x60 of the destination and sell buttons, and in cart mode to the repair button if a damaged cart is selected, else 1. Without a selection it writes 1 to destination, and in cart mode to sell and repair. Native writes through row -1 when the repair button id is -1 (0x005bbfb8), as the C mirror does. d2_ShowNewCartDialog returns to 0x005bd574.
+- GOLDDETL (0x0059d110) has the same size, 11948 bytes. GOLD carries the same panel as ob_Transport (0x005af320, 11961 bytes); neither was compared instruction by instruction.
+- The per frame cart list rebuild (0x005bb30b to 0x005bbdd5) was compared with ob_Transport:469-863 statement by statement: release loop, fill loop, action rebinding, per slot refresh (escort cycle, route editor, selection frame, item removal, item value and text update, new item fields) agree. The button logic (0x005bbeb7 to 0x005bc052) was checked against the native code: it counts selected carts and notes whether one has byte +0x12 below 100; with a selection it writes 0 to control fields +0x4c and +0x60 of the destination and sell buttons, and in cart mode to the repair button if a damaged cart is selected, else 1. Without a selection it writes 1 to destination, and in cart mode to sell and repair. Native writes through row -1 when the repair button id is -1 (0x005bbfb8), as the C mirror does. ob_HandelTransportKarrenBauen returns to 0x005bd574.
 - The destination button is the only button of the row outside cart management mode. For a foreign building the repair, new cart and sell buttons are hidden again every frame (0x005bd632).
 - Two dispatch loops exist for the destination (0x005bd0a1 and 0x005bd177), chosen by gm_CheckEntityType of the target and of the current building; their bodies are the same in the C mirror.

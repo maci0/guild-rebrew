@@ -1,6 +1,6 @@
 [
   {
-    "functions": ["cm_DispatchCartTransfer"],
+    "functions": ["ob_StartTransport"],
     "verdict": "machine",
     "machine": "cm-cart-transfer",
     "reason": "Cart dispatch sequence with tutorial veto and escort fee."

@@ -67,12 +67,12 @@
     "reason": "Finds the cannon tower record (0x170 bytes) keyed by building id; ai_StartCannonTower uses a miss as the guard to create one."
   },
   {
-    "functions": ["gm_LookupSpecialObject"],
+    "functions": ["ob_ObjectIsPotion"],
     "verdict": "lookup",
     "reason": "Returns the gm_SpecialObjectOffers entry whose id matches, scanning to the zero terminator."
   },
   {
-    "functions": ["gm_LookupSpecialObjectRecord"],
+    "functions": ["ob_GetPotionAndIdx"],
     "verdict": "lookup",
     "reason": "Returns the gm_SpecialObjectOffers entry whose id matches and writes its index to the optional out pointer."
   },
@@ -122,7 +122,7 @@
     "reason": "Finds the crime's perpetrator, then messages every dynasty character that holds an evidence pair for that crime and masks a flag word indexed by the pair slot."
   },
   {
-    "functions": ["gm_LowerTargetStandingWithPeers"],
+    "functions": ["ob_act_BriefAusRom"],
     "verdict": "part-of",
     "machine": "special-object-use",
     "reason": "Effect handler for object 0x16a: picks a target (player picker or request id), lowers its affinity with three random peers by 20 (40 with object 0x2c5 active) and messages everyone involved."
@@ -140,37 +140,37 @@
     "reason": "Effect handler: picks an opposite-gender target and raises its affinity toward the user by 0x19, messaging a dynasty target."
   },
   {
-    "functions": ["gm_ObjBefriendThreeRivals"],
+    "functions": ["ob_act_MoschusDuft"],
     "verdict": "part-of",
     "machine": "special-object-use",
     "reason": "Effect handler: picks three random characters from other dynasties and raises their affinity toward the user by 0x14 each."
   },
   {
-    "functions": ["gm_ObjBoostEntityHealth"],
+    "functions": ["ob_act_Lebenselexir"],
     "verdict": "part-of",
     "machine": "special-object-use",
     "reason": "Effect handler: when the use roll showed, raises the user's float at +0x1c by a tenth; otherwise tells the player nothing happened and marks the command done."
   },
   {
-    "functions": ["gm_ObjBoostOneSkill"],
+    "functions": ["ob_act_UeberTalente1"],
     "verdict": "part-of",
     "machine": "special-object-use",
     "reason": "Effect handler: raises one shuffled skill below 0xfc by one level and refreshes a player's residence decor."
   },
   {
-    "functions": ["gm_ObjBoostTwoSkills"],
+    "functions": ["ob_act_UeberTalente2"],
     "verdict": "part-of",
     "machine": "special-object-use",
     "reason": "Effect handler: raises two shuffled skills below 0xfc by one level each and refreshes a player's residence decor."
   },
   {
-    "functions": ["gm_ObjCreateMutualRivalry"],
+    "functions": ["ob_act_BlumeDerZeietracht"],
     "verdict": "part-of",
     "machine": "special-object-use",
     "reason": "Effect handler: picks two characters and lowers each one's affinity toward the other by 0x19, messaging dynasty members."
   },
   {
-    "functions": ["gm_ObjCureFirstAffliction"],
+    "functions": ["ob_act_Kraeuterschnapps"],
     "verdict": "part-of",
     "machine": "special-object-use",
     "reason": "Effect handler: clears the lowest affliction group found in the user's bit word at +0x2c."
@@ -194,31 +194,31 @@
     "reason": "Effect handler: picks a building and sells 10 to 30 percent of each stack in its kind 0x2a store, telling the owner and the player."
   },
   {
-    "functions": ["gm_ObjGrant2ActionPoints"],
+    "functions": ["ob_act_Ausdauertrank"],
     "verdict": "part-of",
     "machine": "special-object-use",
     "reason": "Effect handler: calls gm_ModifyHealth with +2 on the user."
   },
   {
-    "functions": ["gm_ObjGrantAffinity25"],
+    "functions": ["ob_act_Gedicht"],
     "verdict": "part-of",
     "machine": "special-object-use",
     "reason": "Effect handler: picks a target and raises the user's affinity with it by 25 (50 with object 0x2c5 active)."
   },
   {
-    "functions": ["gm_ObjHalveWorkerLevel"],
+    "functions": ["ob_act_Schleifstein"],
     "verdict": "part-of",
     "machine": "special-object-use",
     "reason": "Effect handler for object 0x161: picks a building and halves (rounding up) the +0x1c5 level of every character assigned to it."
   },
   {
-    "functions": ["gm_ObjInflictTargetAffliction"],
+    "functions": ["ob_act_Kroetenschleim"],
     "verdict": "part-of",
     "machine": "special-object-use",
     "reason": "Effect handler: picks a building, posts message kind 0x76 for object 0x177, stores the building id in the use record and gives the building's owner a random disease (AI path honours the object 0x2c4 protection)."
   },
   {
-    "functions": ["gm_ObjLowerMutualAffinity"],
+    "functions": ["ob_act_Hasstirade"],
     "verdict": "part-of",
     "machine": "special-object-use",
     "reason": "Effect handler: picks two characters and lowers their mutual affinity by 40 (80 with object 0x2c5 active), messaging dynasty members."
@@ -278,7 +278,7 @@
     "reason": "Effect handler: succeeds only when the user can pay 3 points (action blocker check for a player, +0x194 for AI) and then deducts them through gm_ModifyHealth."
   },
   {
-    "functions": ["gm_ObjTriggerAction0x35"],
+    "functions": ["ob_act_Schutzkreuz"],
     "verdict": "part-of",
     "machine": "special-object-use",
     "reason": "Effect handler for object 0x15c: for every running kind 0x35 action aimed at the user, notifies its owner, restamps it with the current time and sends it back to the server."
@@ -617,13 +617,13 @@
     "reason": "Plunder step of a raid or combat win: takes 7 to 12 percent of the victim's money (capped) and 80 to 99 percent of each stock item for the winner, adding the loot value to the winner's table +0x1c."
   },
   {
-    "functions": ["gm_UseSkillModifier82Stats0And4", "send_hit"],
+    "functions": ["ob_act_Schaedelbrand", "send_hit"],
     "verdict": "part-of",
     "machine": "special-object-use",
     "reason": "Effect handler: picks a target and, on the player path only (native RELOC), posts message 0x82 that lowers stats 0 and 4 by 1/6 and 1/3; both paths message a dynasty target."
   },
   {
-    "functions": ["gm_UseSkillModifier82Stats3And2"],
+    "functions": ["ob_act_Starkbier"],
     "verdict": "part-of",
     "machine": "special-object-use",
     "reason": "Effect handler: picks a target and posts message 0x82 that lowers stats 3 and 2 by 1/6 each, messaging a dynasty target."
@@ -635,13 +635,13 @@
     "reason": "Effect handler: picks a target and posts message 0x82 that lowers stat 3 by 0.35 (stat 5 named), messaging a dynasty target and showing the object text to the player."
   },
   {
-    "functions": ["fill0_5dc5e0", "gm_UseSmokeOrUnkendunkEffect"],
+    "functions": ["fill0_5dc5e0", "ob_act_Unkendunk"],
     "verdict": "part-of",
     "machine": "special-object-use",
     "reason": "Effect handler: picks a building, posts messages 0x76 (object 0x178) and 0x77 for it, stores it in the use record, sets bit 0x20 at building +0x5a and tells a dynasty owner."
   },
   {
-    "functions": ["gm_UseSpecialObject"],
+    "functions": ["ob_UseObject"],
     "verdict": "machine",
     "machine": "special-object-use",
     "reason": "Validates a special object use against gm_SpecialObjectOffers and the user's flags, runs the entry's effect handler and then sets flags, reuse timer or consumption, crime and result text."

@@ -50,7 +50,7 @@ Machine: [Loesegeld dialog](machines/ui/ui-d2-loesegeld-dialog.md) · Evidence: 
 
 One click in the equipment dialog can hand a worker two weapons. After handing out a weapon from the building's store, the same click also scans the trade cart slots and hands out a selected cart weapon, without the store path's "already armed" test.
 
-Machine: [Worker equipment dialog](machines/ui/ui-d2-equipment-dialog.md) · Evidence: `d2_RunEquipmentDialog:83`, `d2_RunEquipmentDialog:121` · Basis: byte-verified C source
+Machine: [Worker equipment dialog](machines/ui/ui-d2-equipment-dialog.md) · Evidence: `ob_EquipPlayer:83`, `ob_EquipPlayer:121` · Basis: byte-verified C source
 
 ### Twice the friendship at the regulars' table
 
@@ -458,7 +458,7 @@ Machine: [Order of one fighter](machines/cutscenes/cut-combat-unit-order.md) · 
 
 The dialog displays a separate count for healing. Its order loop instead starts from the sum of active stealth and combat training and stops at three, so those trainings can block new healing orders.
 
-Machine: [Worker training and regeneration dialog](machines/ui/ui-d2-worker-training-dialog.md) · Evidence: `GOLDTL 0x005c79a0`, `d2_RunWorkerTrainingDialog:120`, `d2_RunWorkerTrainingDialog:136` · Basis: byte-verified C source
+Machine: [Worker training and regeneration dialog](machines/ui/ui-d2-worker-training-dialog.md) · Evidence: `GOLDTL 0x005c79a0`, `ob_HandleTraining:120`, `ob_HandleTraining:136` · Basis: byte-verified C source
 
 ### The office salary estimate truncates the pay multiplier
 
@@ -656,7 +656,7 @@ Machine: [Execute the stored method and book its effects](machines/ai/ai-run-sel
 
 A successful reusable-item action sends an additive attribute update. It adds the reuse delay, increments the active counter and adds the current clock fields to the stored timestamp. The inventory disables the item button while its active counter is nonzero. If another use reaches the handler and the callback succeeds, the fields accumulate again.
 
-Machine: [Special object use dispatcher](machines/game-rules/special-object-use.md) · Evidence: `GOLDTL 0x005dc05c`, `GOLDTL 0x005dc077`, `GOLDTL 0x005dc0ac`, `GOLDTL 0x005dc108`, `cm_RequestChangeAttribute:5`, `d2_UpdateActiveItemSlots:38-41` · Basis: read in the shipped program's code
+Machine: [Special object use dispatcher](machines/game-rules/special-object-use.md) · Evidence: `GOLDTL 0x005dc05c`, `GOLDTL 0x005dc077`, `GOLDTL 0x005dc0ac`, `GOLDTL 0x005dc108`, `cm_RequestChangeAttribute:5`, `ob_UpdateInventory:38-41` · Basis: read in the shipped program's code
 
 ### Combat deselection can leave a fighter grey
 
@@ -1068,7 +1068,7 @@ Machine: [Birth event and cutscene (Geburt)](machines/cutscenes/cut-birth-cutsce
 
 The dispatcher sets each matching message action's due time to now and its state to -1 directly. It does this before the tutorial check and transport request, so the local change can happen even if no order is sent.
 
-Machine: [Cart dispatch](machines/commands/cm-cart-transfer.md) · Evidence: `GOLDTL 0x005b9df0`, `cm_DispatchCartTransfer:9`, `cm_DispatchCartTransfer:13` · Basis: byte-verified C source
+Machine: [Cart dispatch](machines/commands/cm-cart-transfer.md) · Evidence: `GOLDTL 0x005b9df0`, `ob_StartTransport:9`, `ob_StartTransport:13` · Basis: byte-verified C source
 
 ### The charter can be offered again each round
 
@@ -1236,7 +1236,7 @@ Machine: [Tavern dice game display step](machines/ui/ui-d2-wirtshaus-dice-step.m
 
 The transport cleanup helper finds the cart's existing transport action, makes it due immediately and queues state -1 for that action.
 
-Machine: [Cart dispatch](machines/commands/cm-cart-transfer.md) · Evidence: `GOLDTL 0x005b9fb0`, `GOLDTL 0x004c5620`, `cm_CompleteAction0x0f:5` · Basis: byte-verified C source
+Machine: [Cart dispatch](machines/commands/cm-cart-transfer.md) · Evidence: `GOLDTL 0x005b9fb0`, `GOLDTL 0x004c5620`, `ob_AbortTransport:5` · Basis: byte-verified C source
 
 ### The history scroll setting leaves ruler succession on the historical table
 

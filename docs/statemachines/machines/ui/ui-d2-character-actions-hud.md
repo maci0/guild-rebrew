@@ -21,8 +21,8 @@ stateDiagram-v2
     direction LR
     state "Not running" as s0
     state "Menu loop" as s1
-    state "d2_RunTalenteDialog(e, mode, 0)" as s2
-    state "d2_RunTalenteDialog(e, mode, 1)" as s3
+    state "ob_TalentTrainieren(e, mode, 0)" as s2
+    state "ob_TalentTrainieren(e, mode, 1)" as s3
     state "d2_RunOwnBeweiseSichtenDialog" as s4
     state "d2_RunMeisterpruefungDialog" as s5
     state "d2_OpenSpionageTargetPicker" as s6
@@ -55,8 +55,8 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Not running |  | initial | The function has not been called yet, so nothing of it is on screen. |  |
 | Menu loop |  | normal | Each frame registers the contact texts, then tests sv_ClickedObjekt. |  |
-| d2_RunTalenteDialog(e, mode, 0) |  | normal | Nested call. The menu loop resumes when it returns. |  |
-| d2_RunTalenteDialog(e, mode, 1) |  | normal | Nested call. The menu loop resumes when it returns. |  |
+| ob_TalentTrainieren(e, mode, 0) |  | normal | Nested call. The menu loop resumes when it returns. |  |
+| ob_TalentTrainieren(e, mode, 1) |  | normal | Nested call. The menu loop resumes when it returns. |  |
 | d2_RunOwnBeweiseSichtenDialog |  | normal | Nested call. The menu loop resumes when it returns. |  |
 | d2_RunMeisterpruefungDialog |  | normal | Nested call. The menu loop resumes when it returns. |  |
 | d2_OpenSpionageTargetPicker |  | normal | Nested call. The menu loop resumes when it returns. |  |
@@ -69,15 +69,15 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not running | open |  | Menu loop | The game calls the function, which starts this dialog. |  | `d2_ClearStatusTextSlots` | `d2_RunCharacterActionsHud:11` |
-| 1 | Menu loop | click-verhandeln | `tutorial_action8` | d2_RunTalenteDialog(e, mode, 0) | The player clicks this contact in the room and its dialog opens. |  | `d2_RunTalenteDialog(e, mode, 0)` | `d2_RunCharacterActionsHud:33` |
-| 2 | Menu loop | click-handwerk | `tutorial_action8` | d2_RunTalenteDialog(e, mode, 1) | The player clicks this contact in the room and its dialog opens. |  | `d2_RunTalenteDialog(e, mode, 1)` | `d2_RunCharacterActionsHud:36` |
+| 1 | Menu loop | click-verhandeln | `tutorial_action8` | ob_TalentTrainieren(e, mode, 0) | The player clicks this contact in the room and its dialog opens. |  | `ob_TalentTrainieren(e, mode, 0)` | `d2_RunCharacterActionsHud:33` |
+| 2 | Menu loop | click-handwerk | `tutorial_action8` | ob_TalentTrainieren(e, mode, 1) | The player clicks this contact in the room and its dialog opens. |  | `ob_TalentTrainieren(e, mode, 1)` | `d2_RunCharacterActionsHud:36` |
 | 3 | Menu loop | click-beweisbuch | `tutorial_inactive` | d2_RunOwnBeweiseSichtenDialog | The player clicks this contact in the room and its dialog opens. |  | `d2_RunOwnBeweiseSichtenDialog` | `d2_RunCharacterActionsHud:39` |
 | 4 | Menu loop | click-spionage | `tutorial_inactive` | d2_RunMeisterpruefungDialog | The player clicks this contact in the room and its dialog opens. |  | `d2_RunMeisterpruefungDialog` | `d2_RunCharacterActionsHud:42` |
 | 5 | Menu loop | click-meisterpruefung | `tutorial_inactive` | d2_OpenSpionageTargetPicker | The player clicks this contact in the room and its dialog opens. |  | `d2_OpenSpionageTargetPicker` | `d2_RunCharacterActionsHud:45` |
 | 6 | Menu loop | click-selbstmord | `tutorial_inactive` | d2_ShowWeinkellerDialog | The player clicks this contact in the room and its dialog opens. |  | `d2_ShowWeinkellerDialog` | `d2_RunCharacterActionsHud:48` |
 | 7 | Menu loop | key-x | `debug_keys` | d2_ShowGeliebteDialog | Only tested in a frame without a clicked object. |  | `d2_ShowGeliebteDialog` | `d2_RunCharacterActionsHud:51` |
-| 8 | d2_RunTalenteDialog(e, mode, 0) | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunCharacterActionsHud:11` |
-| 9 | d2_RunTalenteDialog(e, mode, 1) | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunCharacterActionsHud:11` |
+| 8 | ob_TalentTrainieren(e, mode, 0) | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunCharacterActionsHud:11` |
+| 9 | ob_TalentTrainieren(e, mode, 1) | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunCharacterActionsHud:11` |
 | 10 | d2_RunOwnBeweiseSichtenDialog | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunCharacterActionsHud:11` |
 | 11 | d2_RunMeisterpruefungDialog | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunCharacterActionsHud:11` |
 | 12 | d2_OpenSpionageTargetPicker | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunCharacterActionsHud:11` |

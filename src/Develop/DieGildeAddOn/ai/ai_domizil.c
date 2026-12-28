@@ -125,7 +125,7 @@ int __ftol(void);
 extern char* ai_FeudTargetEntity;
 void amt_GetPlayerInventoryInfo(char* e, int n, Slot* slots, Counts* cnt);
 /* SIZE 0x14 */
-float* gm_LookupSpecialObject(int id);
+float* ob_ObjectIsPotion(int id);
 int cm_SendSellObjekt(int targetId, int buildingId, int itemId, int amount, unsigned char marketId, int flags);
 int ai_PrepareSecretRoomAction0(char* actor, char* action_out, char* target_out);
 int ai_SetupSecretRoomMode1(char* e, char* action, char* target);
@@ -1130,14 +1130,14 @@ int ai_RunAlchemistryItems(char* e, char* p, char* q)
 	if (!s) {
 		return 0;
 	}
-	d = gm_LookupSpecialObject(s->type.u16);
+	d = ob_ObjectIsPotion(s->type.u16);
 	if (d) {
 		request.s = (unsigned short*) s;
 		request.id = *(int*) (q + 4);
 		request.arg = *(int*) (q + 8);
 		request.dir = 0;
 		request.pad = 0;
-		if (gm_UseSpecialObject((struct Ent*) e, (struct Cmd*) &request) == 1) {
+		if (ob_UseObject((struct Ent*) e, (struct Cmd*) &request) == 1) {
 			if (request.dir == 1) {
 				ai_method_Tables.am_Methods[am_METHOD_USE_ALCHEMISTRY_ITEMS].saved_effects[0].value =
 					ai_method_Tables.am_Methods[am_METHOD_USE_ALCHEMISTRY_ITEMS].effects[0].value * d[3];

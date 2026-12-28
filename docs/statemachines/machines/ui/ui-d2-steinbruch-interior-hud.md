@@ -20,13 +20,13 @@ Reviewed: a second reader compared every transition with the code.
 stateDiagram-v2
     direction LR
     state "Frame loop∶ hotspots registered" as s0
-    state "In d2_ShowLagerOptions" as s1
-    state "In d2_RunGelageDialog" as s2
+    state "In ob_Lager" as s1
+    state "In ob_Gelage" as s2
     state "In d2_RunProductionTradeDialog" as s3
     state "In d2_ShowProductionDialog" as s4
-    state "In d2_OpenTransportPanel" as s5
+    state "In ob_TransportNormal" as s5
     state "In d2_RunMetalProduktionDialog" as s6
-    state "In d2_RunWorkerTrainingDialog" as s7
+    state "In ob_HandleTraining" as s7
     state "HUD loop ended" as s8
     [*] --> s0
     s0 --> s1: click-lager [(uiFlags & 0x200) != 0]
@@ -52,33 +52,33 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Frame loop: hotspots registered |  | initial | The player can click the room's labelled objects and contact points. Each frame registers the status text hotspots and compares sv_ClickedObjekt with the returned handles. Loop flags 0x67fff. |  |
-| In d2_ShowLagerOptions |  | normal | The player is inside the screen opened by d2_ShowLagerOptions. The room HUD is suspended until that screen ends. |  |
-| In d2_RunGelageDialog |  | normal | The player is inside the screen opened by d2_RunGelageDialog. The room HUD is suspended until that screen ends. |  |
+| In ob_Lager |  | normal | The player is inside the screen opened by ob_Lager. The room HUD is suspended until that screen ends. |  |
+| In ob_Gelage |  | normal | The player is inside the screen opened by ob_Gelage. The room HUD is suspended until that screen ends. |  |
 | In d2_RunProductionTradeDialog |  | normal | The player is inside the screen opened by d2_RunProductionTradeDialog. The room HUD is suspended until that screen ends. |  |
 | In d2_ShowProductionDialog |  | normal | The player is inside the screen opened by d2_ShowProductionDialog. The room HUD is suspended until that screen ends. |  |
-| In d2_OpenTransportPanel |  | normal | The player is inside the screen opened by d2_OpenTransportPanel. The room HUD is suspended until that screen ends. |  |
+| In ob_TransportNormal |  | normal | The player is inside the screen opened by ob_TransportNormal. The room HUD is suspended until that screen ends. |  |
 | In d2_RunMetalProduktionDialog |  | normal | The player is inside the screen opened by d2_RunMetalProduktionDialog. The room HUD is suspended until that screen ends. |  |
-| In d2_RunWorkerTrainingDialog |  | normal | The player is inside the screen opened by d2_RunWorkerTrainingDialog. The room HUD is suspended until that screen ends. |  |
+| In ob_HandleTraining |  | normal | The player is inside the screen opened by ob_HandleTraining. The room HUD is suspended until that screen ends. |  |
 | HUD loop ended |  | final | The player has left this room view; the hotspots no longer exist. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Frame loop: hotspots registered | click-lager | `(uiFlags & 0x200) != 0` | In d2_ShowLagerOptions | The player clicked contact_LAGER (storage) while it is offered, so the game opens d2_ShowLagerOptions on top of the room view. | `opened = 1` | `RegisterStatusText` `d3_UpdateBuildingInteriorState` `d2_ShowLagerOptions` | `d2_RunSteinbruchInteriorHud:43` |
-| 1 | In d2_ShowLagerOptions | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunSteinbruchInteriorHud:43` |
-| 2 | Frame loop: hotspots registered | click-gelage | `(uiFlags & 0x200) != 0` | In d2_RunGelageDialog | The player clicked contact_GELAGE (feast) while it is offered, so the game opens d2_RunGelageDialog on top of the room view. | `opened = 2` | `RegisterStatusText` `d3_UpdateBuildingInteriorState` `d2_RunGelageDialog` | `d2_RunSteinbruchInteriorHud:46` |
-| 3 | In d2_RunGelageDialog | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunSteinbruchInteriorHud:46` |
+| 0 | Frame loop: hotspots registered | click-lager | `(uiFlags & 0x200) != 0` | In ob_Lager | The player clicked contact_LAGER (storage) while it is offered, so the game opens ob_Lager on top of the room view. | `opened = 1` | `RegisterStatusText` `d3_UpdateBuildingInteriorState` `ob_Lager` | `d2_RunSteinbruchInteriorHud:43` |
+| 1 | In ob_Lager | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunSteinbruchInteriorHud:43` |
+| 2 | Frame loop: hotspots registered | click-gelage | `(uiFlags & 0x200) != 0` | In ob_Gelage | The player clicked contact_GELAGE (feast) while it is offered, so the game opens ob_Gelage on top of the room view. | `opened = 2` | `RegisterStatusText` `d3_UpdateBuildingInteriorState` `ob_Gelage` | `d2_RunSteinbruchInteriorHud:46` |
+| 3 | In ob_Gelage | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunSteinbruchInteriorHud:46` |
 | 4 | Frame loop: hotspots registered | click-abbau | `(uiFlags & 0x200) != 0` | In d2_RunProductionTradeDialog | The player clicked contact_ABBAU (mining) while it is offered, so the game opens d2_RunProductionTradeDialog on top of the room view. | `opened = 3` | `RegisterStatusText` `d3_UpdateBuildingInteriorState` `d2_RunProductionTradeDialog` | `d2_RunSteinbruchInteriorHud:49` |
 | 5 | In d2_RunProductionTradeDialog | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunSteinbruchInteriorHud:49` |
 | 6 | Frame loop: hotspots registered | click-suchen | `(uiFlags & 0x200) != 0` | In d2_ShowProductionDialog | The player clicked contact_SUCHEN_STEIN (search stone) while it is offered, so the game opens d2_ShowProductionDialog on top of the room view. | `opened = 4` | `RegisterStatusText` `d3_UpdateBuildingInteriorState` `d2_ShowProductionDialog` | `d2_RunSteinbruchInteriorHud:52` |
 | 7 | In d2_ShowProductionDialog | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunSteinbruchInteriorHud:52` |
-| 8 | Frame loop: hotspots registered | click-transport | `(uiFlags & 0x200) != 0` | In d2_OpenTransportPanel | The player clicked contact_TRANSPORT while it is offered, so the game opens d2_OpenTransportPanel on top of the room view. | `opened = 5` | `RegisterStatusText` `d3_UpdateBuildingInteriorState` `d2_OpenTransportPanel` | `d2_RunSteinbruchInteriorHud:55` |
-| 9 | In d2_OpenTransportPanel | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunSteinbruchInteriorHud:55` |
+| 8 | Frame loop: hotspots registered | click-transport | `(uiFlags & 0x200) != 0` | In ob_TransportNormal | The player clicked contact_TRANSPORT while it is offered, so the game opens ob_TransportNormal on top of the room view. | `opened = 5` | `RegisterStatusText` `d3_UpdateBuildingInteriorState` `ob_TransportNormal` | `d2_RunSteinbruchInteriorHud:55` |
+| 9 | In ob_TransportNormal | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunSteinbruchInteriorHud:55` |
 | 10 | Frame loop: hotspots registered | click-prod | `(uiFlags & 0x200) != 0` | In d2_RunMetalProduktionDialog | The player clicked contact_PRODUKTION while it is offered, so the game opens d2_RunMetalProduktionDialog on top of the room view. | `opened = 6` | `RegisterStatusText` `d3_UpdateBuildingInteriorState` `d2_RunMetalProduktionDialog` | `d2_RunSteinbruchInteriorHud:58` |
 | 11 | In d2_RunMetalProduktionDialog | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunSteinbruchInteriorHud:58` |
-| 12 | Frame loop: hotspots registered | click-training | `(uiFlags & 0x200) != 0 && (hasZielscheibe \|\| hasStrohpuppe)` | In d2_RunWorkerTrainingDialog | The player clicked ob_ZIELSCHEIBE or ob_STROHPUPPE (target or straw dummy) while it is offered, so the game opens d2_RunWorkerTrainingDialog on top of the room view. | `opened = 7` | `gm_ff_Objekt` `RegisterStatusText` `d3_UpdateBuildingInteriorState` `d2_RunWorkerTrainingDialog` | `d2_RunSteinbruchInteriorHud:61` |
-| 13 | In d2_RunWorkerTrainingDialog | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunSteinbruchInteriorHud:61` |
+| 12 | Frame loop: hotspots registered | click-training | `(uiFlags & 0x200) != 0 && (hasZielscheibe \|\| hasStrohpuppe)` | In ob_HandleTraining | The player clicked ob_ZIELSCHEIBE or ob_STROHPUPPE (target or straw dummy) while it is offered, so the game opens ob_HandleTraining on top of the room view. | `opened = 7` | `gm_ff_Objekt` `RegisterStatusText` `d3_UpdateBuildingInteriorState` `ob_HandleTraining` | `d2_RunSteinbruchInteriorHud:61` |
+| 13 | In ob_HandleTraining | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunSteinbruchInteriorHud:61` |
 | 14 | Frame loop: hotspots registered | exit |  | HUD loop ended | The frame loop reports that the room view is finished, for example because the player walked out or another screen took over. |  |  | `d2_RunSteinbruchInteriorHud:21` |
 
 ## Events

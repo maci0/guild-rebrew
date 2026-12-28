@@ -70,7 +70,7 @@
     "machine": "ui-d2-loesegeld-dialog"
   },
   {
-    "functions": ["d2_RunMeisterListeDialog"],
+    "functions": ["ob_PlayerStatsMeisterOpen"],
     "verdict": "machine",
     "machine": "ui-d2-meister-liste-dialog"
   },
@@ -244,12 +244,12 @@
     "machine": "ui-d2-rohstoffsuchen-dialog"
   },
   {
-    "functions": ["d2_RunRoomSlotDialog"],
+    "functions": ["ob_LagerNeuerSlot"],
     "verdict": "machine",
     "machine": "ui-d2-room-slot-dialog"
   },
   {
-    "functions": ["d2_RunRoomUpgradeDialog"],
+    "functions": ["ob_GebaeudeRaumErweitern"],
     "verdict": "machine",
     "machine": "ui-d2-room-upgrade-dialog",
     "reason": "Primary source of ui-d2-room-upgrade-dialog. Also a source of ui-d2-room-upgrade-dialog-row."
@@ -305,7 +305,7 @@
     "machine": "ui-d2-schreibstube-menu"
   },
   {
-    "functions": ["d2_RunSchwarzesBrettDialog"],
+    "functions": ["ob_PamphletBrett"],
     "verdict": "machine",
     "machine": "ui-d2-schwarzes-brett-dialog"
   },

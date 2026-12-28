@@ -3786,7 +3786,7 @@ int d2_OpenTargetPicker(char* query, int titleTextId, int unused, void* callback
 #define CANDIDATE_SLOTS ((char*) (&spiel_ActorSlots.gm_EntitySlotTable))
 #endif
 
-void d2_ShowAmtInfo(int, int);
+void ob_AmtInfo(int, int);
 
 typedef struct {
 	int candidateEntity;
@@ -3809,7 +3809,7 @@ typedef struct {
 /* ADDRESS: GOLDTL 0x005cd810 */
 /* ADDRESS: GOLDDETL 0x005af2a0 */
 /* ADDRESS: GOLDDE 0x005c1500 */
-void d2_RunAmtCandidatesDialog(int office)
+void ob_AmtInfoOverwiew(int office)
 {
 	char officeSlots[0x90];
 	char group7Slots[0x90];
@@ -4026,7 +4026,7 @@ void d2_RunAmtCandidatesDialog(int office)
 						hasSelection = 0;
 					}
 					d2_SetFormVisibility(formId, 0);
-					d2_ShowAmtInfo(candidates[i].text, (int) candidateEntity);
+					ob_AmtInfo(candidates[i].text, (int) candidateEntity);
 					d2_SetFormVisibility(formId, 1);
 				}
 			setagain1:
@@ -4034,7 +4034,7 @@ void d2_RunAmtCandidatesDialog(int office)
 			}
 		}
 	loopend:
-		if (!main_RunFrameLoop((int) d2_RunAmtCandidatesDialog, 0x657c7)) {
+		if (!main_RunFrameLoop((int) ob_AmtInfoOverwiew, 0x657c7)) {
 			d2_DestroyForm(formId);
 			return;
 		}
@@ -4045,7 +4045,7 @@ void d2_RunAmtCandidatesDialog(int office)
 
 /* ADDRESS: GOLDDETL 0x005af820 */
 /* ADDRESS: GOLDDE 0x005c1a80 */
-void d2_ShowAmtInfo(int k, int unused)
+void ob_AmtInfo(int k, int unused)
 {
 	int h;
 
@@ -4061,20 +4061,20 @@ void d2_ShowAmtInfo(int k, int unused)
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 			d2_DialogCloseRequested = 1;
 		}
-	} while (main_RunFrameLoop((int) d2_ShowAmtInfo, 0x657c7) != 0);
+	} while (main_RunFrameLoop((int) ob_AmtInfo, 0x657c7) != 0);
 	d2_DestroyForm(h);
 }
 
 /* --- d2_RunAmtCandidatesMenu.c --- */
 
-void d2_RunAmtCandidatesDialog(int office);
+void ob_AmtInfoOverwiew(int office);
 
 /* ADDRESS: GOLDDETL 0x005af8c0 */
 /* ADDRESS: GOLD 0x005c1c70 */
 /* ADDRESS: GOLDDE 0x005c1b20 */
-void d2_RunAmtCandidatesMenu(void)
+void ob_AmtInfoMain(void)
 {
-	d2_RunAmtChamberMenu((void*) d2_RunAmtCandidatesDialog, (int) txt_TextTable.txt_TextEntries[140], 1);
+	ob_SelectKammer((void*) ob_AmtInfoOverwiew, (int) txt_TextTable.txt_TextEntries[140], 1);
 	sv_ZoomOut();
 }
 
@@ -4083,7 +4083,7 @@ void d2_RunAmtCandidatesMenu(void)
 /* ADDRESS: GOLDTL 0x005cde50 */
 /* ADDRESS: GOLDDETL 0x005af8e0 */
 /* ADDRESS: GOLDDE 0x005c1b40 */
-void d2_RunAmtChamberMenu(void* cb, int textId, int enableFirst)
+void ob_SelectKammer(void* cb, int textId, int enableFirst)
 {
 	int btn[14];
 	int dlg;
@@ -4167,20 +4167,20 @@ void d2_RunAmtChamberMenu(void* cb, int textId, int enableFirst)
 				d2_SetFormVisibility(dlg, 1);
 			}
 		}
-	} while (main_RunFrameLoop((int) d2_RunAmtChamberMenu, 0x657c7) != 0);
+	} while (main_RunFrameLoop((int) ob_SelectKammer, 0x657c7) != 0);
 	d2_DestroyForm(dlg);
 }
 
 /* --- d2_OpenTagesordnungDialog.c --- */
 
-void d2_RunAmtChamberMenu(void*, int, int);
+void ob_SelectKammer(void*, int, int);
 
 /* ADDRESS: GOLDDETL 0x005afb80 */
 /* ADDRESS: GOLD 0x005c1f40 */
 /* ADDRESS: GOLDDE 0x005c1df0 */
-void d2_OpenTagesordnungDialog(void)
+void ob_Tagesordnung_Overwiev(void)
 {
-	d2_RunAmtChamberMenu((void*) d2_RunTagesordnungDialog, (int) txt_TextTable.txt_TextEntries[5020], 1);
+	ob_SelectKammer((void*) ob_RenderTagesordnung, (int) txt_TextTable.txt_TextEntries[5020], 1);
 	sv_ZoomOut();
 }
 
@@ -4189,7 +4189,7 @@ void d2_OpenTagesordnungDialog(void)
 
 /* ADDRESS: GOLD 0x005c1f60 */
 /* ADDRESS: GOLDDE 0x005c1e10 */
-void d2_RunTagesordnungDialog(int officeKind, int unused, int level)
+void ob_RenderTagesordnung(int officeKind, int unused, int level)
 {
 	char rec[0x90];
 	ENTITY_SLOT* s;
@@ -4324,14 +4324,14 @@ void d2_RunTagesordnungDialog(int officeKind, int unused, int level)
 		if (*&(*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 			*&d2_DialogCloseRequested = 1;
 		}
-	} while (main_RunFrameLoop((int) d2_OpenTagesordnungDialog, 0x657c7) != 0);
+	} while (main_RunFrameLoop((int) ob_Tagesordnung_Overwiev, 0x657c7) != 0);
 	d2_DestroyForm(dialog);
 }
 #else
 
 /* ADDRESS: GOLDTL 0x005ce110 */
 /* ADDRESS: GOLDDETL 0x005afba0 */
-void d2_RunTagesordnungDialog(int officeKind, int unusedParam, int level)
+void ob_RenderTagesordnung(int officeKind, int unusedParam, int level)
 {
 	char rec[0x90];
 	ENTITY_SLOT* s;
@@ -4465,7 +4465,7 @@ void d2_RunTagesordnungDialog(int officeKind, int unusedParam, int level)
 		if (*&(*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 			*&d2_DialogCloseRequested = 1;
 		}
-	} while (main_RunFrameLoop((int) d2_OpenTagesordnungDialog, 0x657c7) != 0);
+	} while (main_RunFrameLoop((int) ob_Tagesordnung_Overwiev, 0x657c7) != 0);
 	d2_DestroyForm(dialog);
 }
 #endif
@@ -7417,7 +7417,7 @@ int d2_ShowGiftDialog(void* arg2Arg, void* target)
 
 /* ADDRESS: GOLDDETL 0x005b4140 */
 /* ADDRESS: GOLDDE 0x005c64c0 */
-void gm_FindWerbungCandidates(char* e, int* count, int* out)
+void ob_WerbungPossiblePartner(char* e, int* count, int* out)
 {
 	unsigned short ids[10];
 	int i;
@@ -7434,7 +7434,7 @@ void gm_FindWerbungCandidates(char* e, int* count, int* out)
 
 /* ADDRESS: GOLDDETL 0x005b41b0 */
 /* ADDRESS: GOLDDE 0x005c6530 */
-int gm_CanCourtEntity(int actorId, int targetId)
+int ob_WerbungPossibleById(int actorId, int targetId)
 {
 	ENTITY_SLOT* actor;
 	ENTITY_SLOT* target;
@@ -7477,7 +7477,7 @@ int prv_EvalPriv(int, char*, struct DLG_69_Query*);
 /* ADDRESS: GOLDDETL 0x005b42a0 */
 /* ADDRESS: GOLD 0x005c6770 */
 /* ADDRESS: GOLDDE 0x005c6620 */
-int gm_CalcWerbungSteps(int actorId, int targetId)
+int ob_calc_WerbungsDauer(int actorId, int targetId)
 {
 	float f60;
 	float f64;
@@ -7562,7 +7562,7 @@ void cm_StepCommandQueue(void);
 
 /* ADDRESS: GOLDDETL 0x005b4590 */
 /* ADDRESS: GOLDDE 0x005c6910 */
-int d2_RunWerbungDialog(unsigned short* target)
+int ob_WerbungChoosePartnerAction(unsigned short* target)
 {
 	DLG_59_Packet pkt;
 	int cost;
@@ -7570,7 +7570,7 @@ int d2_RunWerbungDialog(unsigned short* target)
 	int r;
 	int h;
 
-	cost = gm_CalcWerbungSteps(
+	cost = ob_calc_WerbungsDauer(
 		*&((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[gm_LocalPlayerSlot].entity_id,
 		*(int*) (target + 2)
 	);
@@ -7606,7 +7606,7 @@ int d2_RunWerbungDialog(unsigned short* target)
 				d2_DialogCloseRequested = 1;
 			}
 		}
-	} while (main_RunFrameLoop((int) d2_RunWerbungDialog, 0x657c7) != 0);
+	} while (main_RunFrameLoop((int) ob_WerbungChoosePartnerAction, 0x657c7) != 0);
 	d2_DestroyForm(dlg);
 	d2_MouseInputTables.d2_DialogButtonAction = -1;
 	io_ClearInputButtonFlags(0x11);
@@ -7640,7 +7640,7 @@ void d2_SetFormControlsEnabled(int, int);
 /* ADDRESS: GOLDTL 0x005d2ec0 */
 /* ADDRESS: GOLDDETL 0x005b4720 */
 /* ADDRESS: GOLDDE 0x005c6aa0 */
-int d2_RunWerbungSelectDialog(char* sourceEntity)
+int ob_WerbungChoosePartner(char* sourceEntity)
 {
 	int count;
 	int res;
@@ -7653,7 +7653,7 @@ int d2_RunWerbungSelectDialog(char* sourceEntity)
 	int i;
 
 	res = 2;
-	gm_FindWerbungCandidates(sourceEntity, &count, ids);
+	ob_WerbungPossiblePartner(sourceEntity, &count, ids);
 	dlg = d2_LoadForm(0, 0, "privillegien\\werbung1");
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 1);
@@ -7667,7 +7667,7 @@ int d2_RunWerbungSelectDialog(char* sourceEntity)
 		items[i].e = (char*) gm_LookupEntityRecordById(ids[i]);
 		items[i].flag = 1;
 		d2_BuildPersonStatusDesc((DLG_11_Sel*) &items[i]);
-		items[i].val = gm_CalcWerbungSteps(
+		items[i].val = ob_calc_WerbungsDauer(
 			(&((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[gm_LocalPlayerSlot])->entity_id,
 			*(int*) (items[i].e + 4)
 		);
@@ -7693,7 +7693,7 @@ int d2_RunWerbungSelectDialog(char* sourceEntity)
 			for (i = 0; i < count; i++) {
 				if (items[i].btn == d2_CurrentElementId) {
 					d2_SetFormControlsEnabled(dlg, 0);
-					if (d2_RunWerbungDialog((unsigned short*) items[i].e) != 0) {
+					if (ob_WerbungChoosePartnerAction((unsigned short*) items[i].e) != 0) {
 						res = 0x92;
 						d2_DialogCloseRequested = 1;
 						break;
@@ -7702,7 +7702,7 @@ int d2_RunWerbungSelectDialog(char* sourceEntity)
 				}
 			}
 		}
-	} while (main_RunFrameLoop((int) d2_RunWerbungSelectDialog, 0x657c7) != 0);
+	} while (main_RunFrameLoop((int) ob_WerbungChoosePartner, 0x657c7) != 0);
 	d2_DestroyForm(dlg);
 	return res;
 }
@@ -7716,7 +7716,7 @@ void gm_AddTime(char*, int, int, int);
 /* ADDRESS: GOLDTL 0x005d3120 */
 /* ADDRESS: GOLDDETL 0x005b4980 */
 /* ADDRESS: GOLDDE 0x005c6d00 */
-int d2_RunCourtshipDialog(int entity, int* request)
+int ob_Werbung(int entity, int* request)
 {
 	register int mode;
 	int id;
@@ -7778,7 +7778,7 @@ int d2_RunCourtshipDialog(int entity, int* request)
 		return 0x10;
 	}
 	if (mode == 1) {
-		return ((int (*)(char*, int*)) d2_RunWerbungSelectDialog)((char*) entity, request);
+		return ((int (*)(char*, int*)) ob_WerbungChoosePartner)((char*) entity, request);
 	}
 	h = d2_LoadForm(0, 0, "privillegien\\werbung2");
 	d2_CenterDialogWindows(h);
@@ -7892,7 +7892,7 @@ int d2_RunCourtshipDialog(int entity, int* request)
 				d2_DialogCloseRequested = 1;
 			}
 		}
-	} while (main_RunFrameLoop((int) d2_RunCourtshipDialog, 0x657c7) != 0);
+	} while (main_RunFrameLoop((int) ob_Werbung, 0x657c7) != 0);
 	d2_DestroyForm(h);
 	return 2;
 }

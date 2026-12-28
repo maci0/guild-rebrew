@@ -40,7 +40,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Counter labelled | frame | `own_building` | Counter labelled | The player owns this building and cannot buy from themselves. No hotspot is registered. |  |  | `lc_HandleEinkauf:6` |
-| 1 | Counter labelled | frame | `counter_found && clicked_counter` | Transport panel open | The player clicked the purchase counter of a foreign building. The transport panel opens for buying. |  | `d3_FindObject` `RegisterStatusText` `d2_OpenTransportPanel` | `lc_HandleEinkauf:24` |
+| 1 | Counter labelled | frame | `counter_found && clicked_counter` | Transport panel open | The player clicked the purchase counter of a foreign building. The transport panel opens for buying. |  | `d3_FindObject` `RegisterStatusText` `ob_TransportNormal` | `lc_HandleEinkauf:24` |
 | 2 | Counter labelled | frame |  | Counter labelled | The first counter object found in the room gets its status text for this frame. Nothing was clicked. |  | `d3_FindObject` `RegisterStatusText` | `lc_HandleEinkauf:8` |
 | 3 | Transport panel open | panel-closed |  | Counter labelled | The transport panel closed and the room is clickable again. |  |  | `lc_HandleEinkauf:24` |
 
@@ -49,7 +49,7 @@ stateDiagram-v2
 | Event | Label | Notes |
 | --- | --- | --- |
 | `frame` | lc_HandleEinkauf(building) | The room loop calls this once per frame. |
-| `panel-closed` | d2_OpenTransportPanel returns | The player left the transport panel. |
+| `panel-closed` | ob_TransportNormal returns | The player left the transport panel. |
 
 ## Variables
 

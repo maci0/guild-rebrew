@@ -68,7 +68,7 @@
       "basis": "native"
     },
     {
-      "function": "gm_UseSpecialObject",
+      "function": "ob_UseObject",
       "module": "GOLDTL",
       "va": "0x005dbf10",
       "basis": "source"
@@ -218,7 +218,7 @@
     {
       "id": "special-object-use",
       "label": "Special object use dispatcher",
-      "doc": "Runs one use of a special object (potions, gifts, tools of mischief). gm_UseSpecialObject looks the object id up in gm_SpecialObjectOffers, refuses it when the user already carries one of the entry's blocking flags, calls the entry's effect handler and, when the effect succeeds, sets the entry's flags on the user, starts the reuse timer or consumes the object, records the entry's crime and shows the result text to the player.",
+      "doc": "Runs one use of a special object (potions, gifts, tools of mischief). ob_UseObject looks the object id up in gm_SpecialObjectOffers, refuses it when the user already carries one of the entry's blocking flags, calls the entry's effect handler and, when the effect succeeds, sets the entry's flags on the user, starts the reuse timer or consumes the object, records the entry's crime and shows the result text to the player.",
       "machine": "special-object-use"
     },
     {

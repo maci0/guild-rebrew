@@ -209,7 +209,7 @@ extern short d2_LastDrawnShapeHeight;
 extern short d2_LastDrawnShapeWidth;
 extern int d2_LastTextHeight;
 extern int d2_LastTextWidth;
-extern void d2_OpenPlayerStats();
+extern void ob_PlayerStats();
 extern int d2_OverlayAnimSlotId;
 extern void d2_PauseGameLoop();
 extern int d2_PersonPanelPortraitId;
@@ -234,8 +234,9 @@ extern char* d2_SelectFont(int);
 extern void shp_SetClipping(int left, int top, int right, int bottom);
 extern void d2_SetMouseTooltip();
 extern void d2_SetOverlayAnimation(int, int);
-extern void d2_ShowInventoryDialog();
+extern void ob_PlayerInventory();
 #if !defined(REBREW_GOLD)
+/* Keep this unused extern distinct to preserve VC6 groundplan load order. */
 extern void d2_ShowInventoryPanel(void);
 #endif
 extern void mis_MissionComplete();
@@ -2313,7 +2314,7 @@ have_surface:
 }
 extern void d2_FlushDirtyRects(void);
 extern void d2_RunCompareDialog(void);
-extern void d2_ShowInventoryPanel(void);
+extern void ob_PlayerInventory(void);
 #else
 
 /* removed dup: extern char* lpGebaeudePROT; */
@@ -8018,7 +8019,7 @@ void sv_HandleInfoForm(void)
 				if (d2_TutorialAllowsFlag(0x400) == 1) {
 					d2_SelectedEntityUiFlags = gm_GetEntityUiFlags(gm_LocalPlayerSlot, (u8*) selected, 0, 0);
 					d2_DispatchTutorialInput(0x12, (int) selected, 0, 0);
-					d2_RunTradeInventoryPanel((int) selected, 1);
+					ob_Transport((int) selected, 1);
 					d2_DispatchTutorialInput(0x12, (int) selected, 1, 0);
 					hud_State.d2_SelectedBuilding = selected;
 					d2_ResetUiInputAndBounds();
@@ -14808,10 +14809,10 @@ int main_RunFrameLoop(int handler_fn, unsigned int flags)
 					d2_RunCompareDialog();
 				}
 				else if (hud_button_id == d2_HudInventoryButtonId) {
-					d2_ShowInventoryPanel();
+					ob_PlayerInventory();
 				}
 				else if (hud_button_id == d2_HudPlayerStatsButtonId) {
-					d2_OpenPlayerStats();
+					ob_PlayerStats();
 				}
 				else if (hud_button_id == d2_HudCityStatsButtonId) {
 					d2_RunStadtStatistikDialog();
@@ -14824,10 +14825,10 @@ int main_RunFrameLoop(int handler_fn, unsigned int flags)
 					d2_RunPlayerRankingDialog();
 				}
 				else if (hud_button_id == d2_HudInventoryButtonId) {
-					d2_ShowInventoryDialog();
+					ob_PlayerInventory();
 				}
 				else if (hud_button_id == d2_HudPlayerStatsButtonId) {
-					d2_OpenPlayerStats();
+					ob_PlayerStats();
 				}
 				else if (hud_button_id == d2_HudMsgFilterBtnId) {
 					d2_RunMessageFilterDialog();

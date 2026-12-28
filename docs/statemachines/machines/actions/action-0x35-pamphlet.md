@@ -85,7 +85,7 @@ stateDiagram-v2
 | `cmd_done` | input | bool | 1 |  | cm_GetCommandStatus(pending_command_id) != 0, or no command pending. |
 | `target_found` | input | bool | 1 |  | gm_LookupEntityRecordById(+0xbc) != 0. |
 | `too_many` | input | bool | 0 |  | More than 4 kind 0x35 records, the new one included, exist at creation. |
-| `target_protected` | input | bool | 0 |  | gm_HasActiveSpecialObject(target, 0x15c) != 0 at creation. |
+| `target_protected` | input | bool | 0 |  | ob_PotionActive(target, 0x15c) != 0 at creation. |
 | `expired` | input | bool | 0 |  | gm_CompareGameTime(+0xac, gm_GameTime) != 1: the end time (creation + 24 hours) has passed. |
 | `remaining` | internal | int | 768 | 0..768 | f_cc (+0xcc): entity slots still to visit, 0x300 at start. |
 | `batches` | output | int | 0 |  | Dispatches that visited slots. |

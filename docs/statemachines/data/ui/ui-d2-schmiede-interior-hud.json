@@ -44,11 +44,11 @@
       "init": 0,
       "values": {
         "0": "none",
-        "1": "d2_OpenTransportPanel",
-        "2": "d2_ShowLagerOptions",
+        "1": "ob_TransportNormal",
+        "2": "ob_Lager",
         "3": "d2_RunMetalProduktionDialog",
-        "4": "d2_RunGelageDialog",
-        "5": "d2_RunWorkerTrainingDialog"
+        "4": "ob_Gelage",
+        "5": "ob_HandleTraining"
       },
       "doc": "Last sub dialog started."
     }
@@ -139,7 +139,7 @@
       ],
       "src": "d2_RunSchmiedeInteriorHud:38",
       "calls": [
-        "d2_OpenTransportPanel"
+        "ob_TransportNormal"
       ],
       "doc": "Opens the transport panel to send goods by cart."
     },
@@ -153,7 +153,7 @@
       ],
       "src": "d2_RunSchmiedeInteriorHud:41",
       "calls": [
-        "d2_ShowLagerOptions"
+        "ob_Lager"
       ],
       "doc": "Opens the storage options of the workshop."
     },
@@ -181,7 +181,7 @@
       ],
       "src": "d2_RunSchmiedeInteriorHud:47",
       "calls": [
-        "d2_RunGelageDialog"
+        "ob_Gelage"
       ],
       "doc": "Opens the Gelage (feast) dialog."
     },
@@ -195,7 +195,7 @@
       ],
       "src": "d2_RunSchmiedeInteriorHud:50",
       "calls": [
-        "d2_RunWorkerTrainingDialog"
+        "ob_HandleTraining"
       ],
       "doc": "Opens worker training. The straw dummy is only offered when the building has that object (type 0x35)."
     },
@@ -209,7 +209,7 @@
       ],
       "src": "d2_RunSchmiedeInteriorHud:50",
       "calls": [
-        "d2_RunWorkerTrainingDialog"
+        "ob_HandleTraining"
       ],
       "doc": "Opens worker training. The target is only offered when the building has that object (type 0x34)."
     },

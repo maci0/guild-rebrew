@@ -47,12 +47,12 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not running | enter |  | Menu loop | The player enters the Wache (guard house) room that can order a Razzia (raid). | `opened = 0` | `d2_ClearStatusTextSlots` | `d2_RunRazziaWacheMenu:16` |
-| 1 | Menu loop | click-lager | `ui_flag_200` | Menu loop | Opens the storage options of the selected building. Second argument is sv_SelectedBuilding+0x14. | `opened = 1` | `d2_ShowLagerOptions` | `d2_RunRazziaWacheMenu:37` |
-| 2 | Menu loop | click-ausruesten | `ui_flag_200` | Menu loop | Opens the equipment dialog to arm the guards. | `opened = 2` | `d2_RunEquipmentDialog` | `d2_RunRazziaWacheMenu:40` |
+| 1 | Menu loop | click-lager | `ui_flag_200` | Menu loop | Opens the storage options of the selected building. Second argument is sv_SelectedBuilding+0x14. | `opened = 1` | `ob_Lager` | `d2_RunRazziaWacheMenu:37` |
+| 2 | Menu loop | click-ausruesten | `ui_flag_200` | Menu loop | Opens the equipment dialog to arm the guards. | `opened = 2` | `ob_EquipPlayer` | `d2_RunRazziaWacheMenu:40` |
 | 3 | Menu loop | click-razzia | `ui_flag_200` | Menu loop | Opens the dialog that orders a raid on a suspect building. | `opened = 3` | `d2_OpenRazziaDialog` | `d2_RunRazziaWacheMenu:43` |
 | 4 | Menu loop | click-ausspionieren | `ui_flag_200` | Menu loop | Opens the spy picker to choose a building to scout. | `opened = 4` | `d2_StartThievesGuildSpyPicker` | `d2_RunRazziaWacheMenu:46` |
 | 5 | Menu loop | click-info | `ui_flag_200` | Menu loop | Opens the information dialog shared with the Diebesgilde (thieves guild). | `opened = 5` | `d2_RunDiebesgildeInfoDialog` | `d2_RunRazziaWacheMenu:49` |
-| 6 | Menu loop | click-transport | `ui_flag_200` | Menu loop | Opens the transport panel to load a cart of this building. | `opened = 6` | `d2_OpenTransportPanel` | `d2_RunRazziaWacheMenu:52` |
+| 6 | Menu loop | click-transport | `ui_flag_200` | Menu loop | Opens the transport panel to load a cart of this building. | `opened = 6` | `ob_TransportNormal` | `d2_RunRazziaWacheMenu:52` |
 | 7 | Menu loop | loop-end |  | Closed | The player leaves the guard house. |  |  | `d2_RunRazziaWacheMenu:55` |
 
 ## Events
@@ -73,7 +73,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `ui_flag_200` | input | bool | 1 |  | d2_SelectedEntityUiFlags & 0x200. Gates both registration and click dispatch. |
-| `opened` | output | int | 0 | 0 = none, 1 = d2_ShowLagerOptions, 2 = d2_RunEquipmentDialog, 3 = d2_OpenRazziaDialog, 4 = d2_StartThievesGuildSpyPicker, 5 = d2_RunDiebesgildeInfoDialog, 6 = d2_OpenTransportPanel | Last dialog started. |
+| `opened` | output | int | 0 | 0 = none, 1 = ob_Lager, 2 = ob_EquipPlayer, 3 = d2_OpenRazziaDialog, 4 = d2_StartThievesGuildSpyPicker, 5 = d2_RunDiebesgildeInfoDialog, 6 = ob_TransportNormal | Last dialog started. |
 
 ## Sources
 

@@ -134,7 +134,7 @@ int gm_FindHeadIconIndex(char* name);
 char* gm_GetGuildHall(int guild);
 int gm_GetBuildingUiFlags(void* player, void* building, void* object);
 float gm_GetSeasonPrice(int id, unsigned char town_index);
-int gm_HasActiveSpecialObject(char* entity, int object_id);
+int ob_PotionActive(char* entity, int object_id);
 int gm_MapBuildingCatToGuildSlot(int kind);
 void gm_PlayerActionCleanupNoop(unsigned short*);
 void gv_FreeFieldAllocs(int* fields);
@@ -8816,13 +8816,13 @@ float gm_GetEntitySkill(char* entity, int skill_index)
 				bonus += modifier->f_b4.f32;
 			}
 		}
-		if (gm_HasActiveSpecialObject(entity, 0x2c4) == 1) {
+		if (ob_PotionActive(entity, 0x2c4) == 1) {
 			bonus *= 0.5f;
 		}
 		skill_value += bonus;
 	}
 	if (skill_index == 3) {
-		skill_value += gm_HasActiveSpecialObject(entity, 0x15a) * 0.16666667f;
+		skill_value += ob_PotionActive(entity, 0x15a) * 0.16666667f;
 	}
 	switch (skill_index) {
 	case 0:
@@ -8864,7 +8864,7 @@ float gm_GetEntitySkill(char* entity, int skill_index)
 	}
 	skill_value = (1.0f < skill_value ? 1.0f : skill_value) > 0.0f ? (1.0f < skill_value ? 1.0f : skill_value) : 0.0f;
 	if (he_HasNoActiveAction0x9b(entity) == 0) {
-		if (gm_HasActiveSpecialObject(entity, 0x2c4) == 0) {
+		if (ob_PotionActive(entity, 0x2c4) == 0) {
 			return skill_value * 0.5f;
 		}
 		return skill_value * 0.75f;
@@ -16704,27 +16704,27 @@ float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned 
 		);
 		target_role_level = *(unsigned char*) (q + 8);
 		if (target_role_level > 0 && target_role_level < 4) {
-			targetId = gm_HasActiveSpecialObject((char*) building_or_actor_address, 0x155);
+			targetId = ob_PotionActive((char*) building_or_actor_address, 0x155);
 			score = (float) (int) targetId * 1e+01f + score;
-			targetId = gm_HasActiveSpecialObject((char*) building_or_actor_address, 0x15d);
+			targetId = ob_PotionActive((char*) building_or_actor_address, 0x15d);
 			score = (float) (int) targetId * 1e+01f + score;
 		}
 		else if (target_role_level > 3 && target_role_level < 8) {
-			targetId = gm_HasActiveSpecialObject((char*) building_or_actor_address, 0x157);
+			targetId = ob_PotionActive((char*) building_or_actor_address, 0x157);
 			score = (float) (int) targetId * 1e+01f + score;
-			targetId = gm_HasActiveSpecialObject((char*) building_or_actor_address, 0x15f);
+			targetId = ob_PotionActive((char*) building_or_actor_address, 0x15f);
 			score = (float) (int) targetId * 8.0f + score;
 		}
 		else if (target_role_level > 7 && target_role_level < 10) {
-			targetId = gm_HasActiveSpecialObject((char*) building_or_actor_address, 0x159);
+			targetId = ob_PotionActive((char*) building_or_actor_address, 0x159);
 			score = (float) (int) targetId * 7.0f + score;
-			targetId = gm_HasActiveSpecialObject((char*) building_or_actor_address, 0x165);
+			targetId = ob_PotionActive((char*) building_or_actor_address, 0x165);
 			score = (float) (int) targetId * 7.0f + score;
-			targetId = gm_HasActiveSpecialObject((char*) building_or_actor_address, 0x166);
+			targetId = ob_PotionActive((char*) building_or_actor_address, 0x166);
 			score = (float) (int) targetId * 15.0f + score;
 		}
 	}
-	if (gm_HasActiveSpecialObject((char*) building_or_actor_address, 0x2b6)) {
+	if (ob_PotionActive((char*) building_or_actor_address, 0x2b6)) {
 		if (*(char*) (secondOffset + ((int) ((char (*)[])(&spiel_ActorSlots.gm_EntitySlotTable)) + 0x166))) {
 			score = score + 5.0f;
 		}
@@ -16737,7 +16737,7 @@ float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned 
 		*(unsigned short*) (*(int*) (secondOffset +
 									 ((int) ((char (*)[])(&spiel_ActorSlots.gm_EntitySlotTable)) + 0x16c)) +
 							0x27) == entityId) {
-		score = (float) gm_HasActiveSpecialObject((char*) building_or_actor_address, 0x16b) * 7.0f + score;
+		score = (float) ob_PotionActive((char*) building_or_actor_address, 0x16b) * 7.0f + score;
 	}
 	packed_penalty =
 		*(unsigned int*) (firstOffset + ((int) ((char (*)[])(&spiel_ActorSlots.gm_EntitySlotTable)) + 0x2c)) >> 0xe & 7;

@@ -23,8 +23,8 @@
       "init": 0,
       "values": {
         "0": "none",
-        "1": "d2_OpenShopTradePanel",
-        "2": "d2_OpenLagerTradeMode2"
+        "1": "ob_TransportExport",
+        "2": "ob_TransportImport"
       },
       "doc": "Last panel opened."
     }
@@ -93,7 +93,7 @@
       ],
       "src": "d2_RunKontorTradeHud:13",
       "calls": [
-        "d2_OpenShopTradePanel"
+        "ob_TransportExport"
       ],
       "doc": "The player clicks Ferneinkauf (remote purchase) and the shop trade panel opens."
     },
@@ -106,7 +106,7 @@
       ],
       "src": "d2_RunKontorTradeHud:16",
       "calls": [
-        "d2_OpenLagerTradeMode2"
+        "ob_TransportImport"
       ],
       "doc": "The player clicks Verkauf (sale) and the storage trade panel opens in mode 2."
     },

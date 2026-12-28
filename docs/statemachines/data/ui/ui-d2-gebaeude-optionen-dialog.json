@@ -274,7 +274,7 @@
     },
     {
       "id": "in-renovate",
-      "label": "d2_ShowRenovationDialog",
+      "label": "ob_GebaeudeRenovieren",
       "doc": "The renovation dialog is open. The panel is hidden meanwhile."
     },
     {
@@ -289,7 +289,7 @@
     },
     {
       "id": "in-rooms",
-      "label": "d2_RunRoomUpgradeDialog",
+      "label": "ob_GebaeudeRaumErweitern",
       "doc": "The room extension dialog is open. The panel is hidden meanwhile."
     },
     {
@@ -300,13 +300,13 @@
     },
     {
       "id": "in-fire",
-      "label": "d2_RunFireExtinguishDialog",
+      "label": "ob_GebaeudeBrandLoeschen",
       "doc": "The fire fighting dialog is open. The panel is hidden meanwhile.",
       "machine": "ui-d2-fire-extinguish-dialog"
     },
     {
       "id": "in-effects",
-      "label": "d2_ShowTechTreeEffects",
+      "label": "ob_GebaeudeAuswirkungen",
       "doc": "The list of active tech effects is shown. The panel is hidden meanwhile."
     },
     {
@@ -383,7 +383,7 @@
       "guard": "(owns || runs) && !locked && !net_lock",
       "calls": [
         "d2_SetFormVisibility",
-        "d2_ShowRenovationDialog"
+        "ob_GebaeudeRenovieren"
       ],
       "doc": "The owner wants to repair the building.",
       "src": "0x005c4598"
@@ -419,7 +419,7 @@
       "guard": "(owns || runs) && has_rooms && !net_lock",
       "calls": [
         "d2_SetFormVisibility",
-        "d2_RunRoomUpgradeDialog"
+        "ob_GebaeudeRaumErweitern"
       ],
       "doc": "The owner wants to extend the rooms. Offered when the prototype has more than one room.",
       "src": "0x005c45ef"
@@ -443,7 +443,7 @@
       "guard": "runs && burning",
       "calls": [
         "d2_SetFormVisibility",
-        "d2_RunFireExtinguishDialog"
+        "ob_GebaeudeBrandLoeschen"
       ],
       "doc": "The building burns and the owner tries to put the fire out.",
       "src": "0x005c493f"
@@ -453,7 +453,7 @@
       "to": "in-effects",
       "event": "click-effects",
       "calls": [
-        "d2_ShowTechTreeEffects"
+        "ob_GebaeudeAuswirkungen"
       ],
       "doc": "A button action without a current element is meant to open the overview of the building's upgrade effects. The handles are compared in order without a -1 test (0x005c4531 to 0x005c480d), so the action first matches any earlier option whose handle is -1: the tech tree for strangers, else the first unoffered option whose net_lock test passes, else the Wohnsitz request (no net_lock test). This branch is reached only when all of those fail.",
       "src": "0x005c481b"

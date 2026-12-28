@@ -25,7 +25,7 @@
         "0": "none",
         "1": "d2_RunCityScrollMapDialog with callback d2_RunSabotageDialog",
         "2": "d2_OpenTargetPicker with callback d2_RunBeatupDialog",
-        "3": "d2_RunTalenteDialog(entity, mode, 2)",
+        "3": "ob_TalentTrainieren(entity, mode, 2)",
         "4": "d2_OpenPaymentTargetPicker"
       },
       "doc": "Last picker or dialog started."
@@ -134,7 +134,7 @@
       ],
       "src": "d2_RunSabotageActionsHud:82",
       "calls": [
-        "d2_RunTalenteDialog"
+        "ob_TalentTrainieren"
       ],
       "doc": "The talents dialog opens on page 2, which this menu uses for the night actions."
     },

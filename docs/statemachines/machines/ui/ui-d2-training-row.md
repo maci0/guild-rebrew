@@ -49,7 +49,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `refresh` | d2_UpdateTrainingRows(dialog, form) | Called each frame by d2_RunEquipmentDialog and the two Diebesgilde (thieves guild) training dialogs. |
+| `refresh` | d2_UpdateTrainingRows(dialog, form) | Called each frame by ob_EquipPlayer and the two Diebesgilde (thieves guild) training dialogs. |
 | `reset` | d2_ResetTrainingRows() | The equipment or training dialog clears its whole unit list, for example before it is filled again. |
 
 ## Variables

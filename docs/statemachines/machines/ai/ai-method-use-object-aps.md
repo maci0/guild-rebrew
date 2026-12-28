@@ -27,7 +27,7 @@ stateDiagram-v2
     state "Which owned object?" as s6
     state "Selected (returns 0x1d or sub-method id)" as s7
     state "Item and definition present?" as s8
-    state "gm_UseSpecialObject" as s9
+    state "ob_UseObject" as s9
     state "Executed" as s10
     state "Run failed (returns 0)" as s11
     [*] --> s0
@@ -71,7 +71,7 @@ stateDiagram-v2
 | Which owned object? |  | choice | b = {type 1, object entity id, 1}, a = {type 0, -1, -1, d 0x1d}. |  |
 | Selected (returns 0x1d or sub-method id) |  | normal | The method is a candidate: its id and the two request records can be stored on the entity (saved_method, +0x134, +0x14c) for the run callback. |  |
 | Item and definition present? |  | choice | The run step looks for the chosen object in the actor's inventory and for its special object definition. |  |
-| gm_UseSpecialObject |  | choice | The actor uses the object through the shared special object routine, which returns 1 on success and sets the request result-text flag. |  |
+| ob_UseObject |  | choice | The actor uses the object through the shared special object routine, which returns 1 on success and sets the request result-text flag. |  |
 | Executed |  | normal | The run callback reported success, so am_ExecMethod applies the desire effects of the method. |  |
 | Run failed (returns 0) |  | normal | The run callback returned 0, so no desire effects are applied this turn. |  |
 
@@ -98,12 +98,12 @@ stateDiagram-v2
 | 16 | Which owned object? | automatic | `sub_ret != 0` | Selected (returns 0x1d or sub-method id) | Object 0x173 goes through a sub-method with request code 4. | `ret = sub_ret` | `ai_SelectBestMethod` | `ai_StartUseObjectAps:58` |
 | 17 | Which owned object? | automatic |  | Rejected (returns 0) | No method takes the use request for object 0x173. | returns `0` | `ai_SelectBestMethod` | `ai_StartUseObjectAps:63` |
 | 18 | Item and definition present? | automatic | `!item_found` | Run failed (returns 0) | The object is no longer in the actor's inventory, so nothing is used. | returns `0` | `gm_ff_Objekt` | `am_ExecUseObjAPS:12` |
-| 19 | Item and definition present? | automatic | `!def_found` | Run failed (returns 0) | The object has no special object definition, so nothing is used. | returns `0` | `gm_ff_Objekt` `gm_LookupSpecialObject` | `am_ExecUseObjAPS:15` |
-| 20 | Item and definition present? | automatic |  | gm_UseSpecialObject | Object and definition are present, so the actor uses the object. |  | `gm_ff_Objekt` `gm_LookupSpecialObject` | `am_ExecUseObjAPS:16` |
-| 21 | gm_UseSpecialObject | automatic | `!use_ok` | Run failed (returns 0) | The object could not be used, so the action fails. | returns `0` | `gm_UseSpecialObject` | `am_ExecUseObjAPS:21` |
-| 22 | gm_UseSpecialObject | automatic | `effect_direction == 1` | Executed | The use succeeded with the result-text flag set (always for 0x173 and 0x15b), so g_1009658 gets g_1009638 times the object value for the desire update. | `run_ret = 0x1d`<br>`effect_scale_x2 = 2`<br>returns `0x1d` | `gm_UseSpecialObject` | `am_ExecUseObjAPS:22` |
-| 23 | gm_UseSpecialObject | automatic | `effect_direction == -1` | Executed | Branch for a flag value of -1, which no known writer sets, so the recovered handlers do not reach it; it would store a negative half value. | `run_ret = 0x1d`<br>`effect_scale_x2 = -1`<br>returns `0x1d` | `gm_UseSpecialObject` | `am_ExecUseObjAPS:28` |
-| 24 | gm_UseSpecialObject | automatic |  | Executed | The use succeeded with the result-text flag clear, so g_1009658 is left unchanged. The action still counts as executed. | `run_ret = 0x1d`<br>`effect_scale_x2 = 0`<br>returns `0x1d` | `gm_UseSpecialObject` | `am_ExecUseObjAPS:33` |
+| 19 | Item and definition present? | automatic | `!def_found` | Run failed (returns 0) | The object has no special object definition, so nothing is used. | returns `0` | `gm_ff_Objekt` `ob_ObjectIsPotion` | `am_ExecUseObjAPS:15` |
+| 20 | Item and definition present? | automatic |  | ob_UseObject | Object and definition are present, so the actor uses the object. |  | `gm_ff_Objekt` `ob_ObjectIsPotion` | `am_ExecUseObjAPS:16` |
+| 21 | ob_UseObject | automatic | `!use_ok` | Run failed (returns 0) | The object could not be used, so the action fails. | returns `0` | `ob_UseObject` | `am_ExecUseObjAPS:21` |
+| 22 | ob_UseObject | automatic | `effect_direction == 1` | Executed | The use succeeded with the result-text flag set (always for 0x173 and 0x15b), so g_1009658 gets g_1009638 times the object value for the desire update. | `run_ret = 0x1d`<br>`effect_scale_x2 = 2`<br>returns `0x1d` | `ob_UseObject` | `am_ExecUseObjAPS:22` |
+| 23 | ob_UseObject | automatic | `effect_direction == -1` | Executed | Branch for a flag value of -1, which no known writer sets, so the recovered handlers do not reach it; it would store a negative half value. | `run_ret = 0x1d`<br>`effect_scale_x2 = -1`<br>returns `0x1d` | `ob_UseObject` | `am_ExecUseObjAPS:28` |
+| 24 | ob_UseObject | automatic |  | Executed | The use succeeded with the result-text flag clear, so g_1009658 is left unchanged. The action still counts as executed. | `run_ret = 0x1d`<br>`effect_scale_x2 = 0`<br>returns `0x1d` | `ob_UseObject` | `am_ExecUseObjAPS:33` |
 
 ## Events
 
@@ -124,9 +124,9 @@ stateDiagram-v2
 | `slot_idx` | input | int | 1 | 0..1 | Index of the owned slot reached from the random start: 0 = object 0x173, 1 = object 0x15b. |
 | `sub_ret` | input | int | 11 |  | Return value of ai_SelectBestMethod. |
 | `item_found` | input | bool | 1 |  | Run: gm_ff_Objekt finds the item named in arg[1]. |
-| `def_found` | input | bool | 1 |  | Run: gm_LookupSpecialObject returns a definition. |
-| `use_ok` | input | bool | 1 |  | Run: gm_UseSpecialObject returns 1. |
-| `effect_direction` | input | int | 1 | -1..1 | Run: request field +0xc (preset to 0) after gm_UseSpecialObject. gm_UseSpecialObject sets it to 1, or to 0 only for object 0x175 on a failed 0.66 roll; it is a show-result-text flag, not a success or backfire direction. No known effect handler writes -1, so for the APS objects 0x173 and 0x15b it is 1 whenever the use returns 1. |
+| `def_found` | input | bool | 1 |  | Run: ob_ObjectIsPotion returns a definition. |
+| `use_ok` | input | bool | 1 |  | Run: ob_UseObject returns 1. |
+| `effect_direction` | input | int | 1 | -1..1 | Run: request field +0xc (preset to 0) after ob_UseObject. ob_UseObject sets it to 1, or to 0 only for object 0x175 on a failed 0.66 roll; it is a show-result-text flag, not a success or backfire direction. No known effect handler writes -1, so for the APS objects 0x173 and 0x15b it is 1 whenever the use returns 1. |
 | `effect_scale_x2` | output | int | 0 |  | Twice the factor applied to g_1009638 * def.f_c stored in g_1009658: 2 for +1.0, -1 for -0.5, 0 when unchanged. |
 | `ret` | output | int | 0 |  | Return value of ai_StartUseObjectAps. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |
 | `run_ret` | output | int | 0 |  | Return value of am_ExecUseObjAPS. Nonzero makes am_ExecMethod apply the desire effects. |

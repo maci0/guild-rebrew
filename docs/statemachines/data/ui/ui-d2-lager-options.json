@@ -8,7 +8,7 @@
  "summary": "Storage dialog of a business. It shows the stock grid and offers two upgrades: more storage slots (8000 per step, action 0x12, chosen per axis in a room plan dialog) and a larger capacity (0x3200 after a confirmation, action 0x13). Running upgrade actions are counted so the limits of the building type are respected.",
  "sources": [
   {
-   "function": "d2_ShowLagerOptions",
+   "function": "ob_Lager",
    "module": "GOLDTL",
    "va": "0x005be140",
    "basis": "native"
@@ -41,7 +41,7 @@
    },
    "min": 0,
    "max": 2,
-   "doc": "Result of d2_RunRoomSlotDialog."
+   "doc": "Result of ob_LagerNeuerSlot."
   },
   {
    "name": "money8000",
@@ -175,7 +175,7 @@
   },
   {
    "id": "room-plan",
-   "label": "In d2_RunRoomSlotDialog",
+   "label": "In ob_LagerNeuerSlot",
    "doc": "The player sees the storage room plan and chooses in which direction to add slots."
   },
   {
@@ -222,7 +222,7 @@
    "event": "btn-slots",
    "guard": "!slotsMax",
    "calls": [
-    "d2_RunRoomSlotDialog"
+    "ob_LagerNeuerSlot"
    ],
    "doc": "The player wants more storage slots and is shown the room plan with built and pending slots.",
    "src": "0x005be4a5"

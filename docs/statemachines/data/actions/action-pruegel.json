@@ -117,14 +117,14 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "gm_HasActiveSpecialObject(victim, 0x2c0): the beating backfires."
+      "doc": "ob_PotionActive(victim, 0x2c0): the beating backfires."
     },
     {
       "name": "target_has_17c",
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "gm_HasActiveSpecialObject(victim, 0x17c): the beating has no effect."
+      "doc": "ob_PotionActive(victim, 0x17c): the beating has no effect."
     },
     {
       "name": "skill_win",
@@ -138,7 +138,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "gm_HasActiveSpecialObject(victim, 0x2b4): damage is 1 instead of 2."
+      "doc": "ob_PotionActive(victim, 0x2b4): damage is 1 instead of 2."
     },
     {
       "name": "outcome",
@@ -525,7 +525,7 @@
       ],
       "calls": [
         "gm_EvalSkill3PrivilegeCheck",
-        "gm_HasActiveSpecialObject",
+        "ob_PotionActive",
         "gm_ModifyHealth",
         "he_PostEntityMessage"
       ],
@@ -542,7 +542,7 @@
       ],
       "calls": [
         "gm_EvalSkill3PrivilegeCheck",
-        "gm_HasActiveSpecialObject",
+        "ob_PotionActive",
         "he_PostEntityMessage"
       ],
       "doc": "Victim holds object 0x17c: no damage, message 0xff3 to the instigator.",

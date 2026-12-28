@@ -46,10 +46,10 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not running | enter |  | Menu loop | The scriptorium menu starts with an empty hot spot list. | `opened = 0` | `d2_ClearStatusTextSlots` | `lc_KircheScriptorium:14` |
-| 1 | Menu loop | click-personalbuch | `ui_flag_200` | Menu loop | Opens the Personalbuch to manage the workers. | `opened = 1` | `d2_ShowPersonalbuch` | `lc_KircheScriptorium:31` |
-| 2 | Menu loop | click-lager | `ui_flag_200` | Menu loop | Opens the storage options of the workshop. | `opened = 2` | `d2_ShowLagerOptions` | `lc_KircheScriptorium:34` |
+| 1 | Menu loop | click-personalbuch | `ui_flag_200` | Menu loop | Opens the Personalbuch to manage the workers. | `opened = 1` | `ob_Personalbuch` | `lc_KircheScriptorium:31` |
+| 2 | Menu loop | click-lager | `ui_flag_200` | Menu loop | Opens the storage options of the workshop. | `opened = 2` | `ob_Lager` | `lc_KircheScriptorium:34` |
 | 3 | Menu loop | click-produktion | `ui_flag_200` | Menu loop | Opens the production dialog to plan what the scriptorium writes. | `opened = 3` | `lc_HandleProduktion` | `lc_KircheScriptorium:37` |
-| 4 | Menu loop | click-transport | `ui_flag_200` | Menu loop | Opens the transport panel to send goods by cart. | `opened = 4` | `d2_OpenTransportPanel` | `lc_KircheScriptorium:40` |
+| 4 | Menu loop | click-transport | `ui_flag_200` | Menu loop | Opens the transport panel to send goods by cart. | `opened = 4` | `ob_TransportNormal` | `lc_KircheScriptorium:40` |
 | 5 | Menu loop | click-meisterbrief | `ui_flag_200` | Menu loop | Opens the Meisterbrief dialog. | `opened = 5` | `d2_OpenMeisterbriefDialog` | `lc_KircheScriptorium:43` |
 | 6 | Menu loop | loop-end |  | Closed | The player leaves the scriptorium menu. |  |  | `lc_KircheScriptorium:15` |
 
@@ -70,7 +70,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `ui_flag_200` | input | bool | 1 |  | d2_SelectedEntityUiFlags & 0x200. Gates both registration and click dispatch. |
-| `opened` | output | int | 0 | 0 = none, 1 = d2_ShowPersonalbuch, 2 = d2_ShowLagerOptions, 3 = lc_HandleProduktion, 4 = d2_OpenTransportPanel, 5 = d2_OpenMeisterbriefDialog | Last sub dialog started. |
+| `opened` | output | int | 0 | 0 = none, 1 = ob_Personalbuch, 2 = ob_Lager, 3 = lc_HandleProduktion, 4 = ob_TransportNormal, 5 = d2_OpenMeisterbriefDialog | Last sub dialog started. |
 
 ## Sources
 

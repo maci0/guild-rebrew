@@ -107,7 +107,7 @@ int gm_GetMsgField(void*, void*);
 int gm_GetSeason(void*);
 float gm_GetSeasonPrice(int, unsigned char);
 int gm_GetSeasonTreasury(void*, char);
-int gm_HasActiveSpecialObject(void*, int);
+int ob_PotionActive(void*, int);
 int gm_IsEntityAtBuilding(void*, void*);
 int gm_IsWarehouse(void*);
 void* gm_LookupEntityRecordById(int);
@@ -1518,8 +1518,7 @@ void he_StepTransportCart(char* action)
 				((HE_18_Slot21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[((HE_ACTION_RECORD*) action)->house]
 					.kind;
 			if (house_kind == 6 || house_kind == 7) {
-				if (((HE_18_Handler*) hud_State.main_FrameHandlerStack)[main_FrameLoopDepth].fn ==
-					d2_RunTradeInventoryPanel) {
+				if (((HE_18_Handler*) hud_State.main_FrameHandlerStack)[main_FrameLoopDepth].fn == ob_Transport) {
 					if (d2_VisitedBuilding == destination_building) {
 						goto done;
 					}
@@ -1639,8 +1638,7 @@ void he_StepTransportCarrier(char* e)
 		((HE_ACTION_RECORD*) e)->f_ec = cm_RequestMoveObjekt(c->entity_id.s32, s44->entity_id.s32, r->entity_id.s32);
 		if (c->type.u8 == 0x47) {
 			io_sprintf(msg, 0x1c3b, 1, 0x1c39, gm_TownBaseBlock.gm_TownTable + c->f_65.s32 * 0x2f4);
-			if ((((int (*)[2]) hud_State.main_FrameHandlerStack)[main_FrameLoopDepth][0] !=
-					 (int) d2_RunTradeInventoryPanel ||
+			if ((((int (*)[2]) hud_State.main_FrameHandlerStack)[main_FrameLoopDepth][0] != (int) ob_Transport ||
 				 d2_InteriorBuilding != ((char*) c)) &&
 				!(r->f_20.c & 1) && e[0xf2] == 0) {
 				he_MessageBoxQuickjump(
@@ -1666,8 +1664,7 @@ void he_StepTransportCarrier(char* e)
 				c->slot_index.u16,
 				c
 			);
-			if ((((int (*)[2]) hud_State.main_FrameHandlerStack)[main_FrameLoopDepth][0] !=
-					 (int) d2_RunTradeInventoryPanel ||
+			if ((((int (*)[2]) hud_State.main_FrameHandlerStack)[main_FrameLoopDepth][0] != (int) ob_Transport ||
 				 d2_InteriorBuilding != ((char*) c)) &&
 				!(r->f_20.c & 1) && e[0xf2] == 0) {
 				he_MessageBoxQuickjump(
@@ -1710,8 +1707,7 @@ void he_StepTransportCarrier(char* e)
 					io_sprintf(msg, 0x1c44, c);
 				}
 			}
-			if ((((int (*)[2]) hud_State.main_FrameHandlerStack)[main_FrameLoopDepth][0] !=
-					 (int) d2_RunTradeInventoryPanel ||
+			if ((((int (*)[2]) hud_State.main_FrameHandlerStack)[main_FrameLoopDepth][0] != (int) ob_Transport ||
 				 d2_InteriorBuilding != ((char*) c)) &&
 				!(r->f_20.c & 1) && e[0xf2] == 0) {
 				if (text[0] != 0) {
@@ -1894,7 +1890,7 @@ void he_TransportStadtStadt(char* transportEvent)
 		else {
 			io_sprintf(arrival_message, 0x1c44, destination_building);
 		}
-		if ((hud_State.main_FrameHandlerStack[main_FrameLoopDepth * 2] != ((int) d2_RunTradeInventoryPanel) ||
+		if ((hud_State.main_FrameHandlerStack[main_FrameLoopDepth * 2] != ((int) ob_Transport) ||
 			 (*(int*) ((int) &d2_VisitedBuilding) != (int) destination_building &&
 			  (!gm_IsWarehouse((unsigned char*) destination_building) || !*(int*) ((int) &sv_SelectedBuilding) ||
 			   (*(int*) ((int) &d2_VisitedBuilding) != (int) destination_building &&
@@ -2038,8 +2034,7 @@ void he_StepTransportEntry(char* ev)
 		cm_RequestChangeBits(e->entity_id.s32, 0x13, 1, 0, 0x40);
 		if (dst_building->type.c == 0x47) {
 			io_sprintf(buf, 0x1c3b, 1, 0x1c39, dst_building->f_65.s32 * 0x2f4 + (int) gm_TownBaseBlock.gm_TownTable);
-			if ((*(int*) ((char*) hud_State.main_FrameHandlerStack + main_FrameLoopDepth * 8) !=
-					 (int) d2_RunTradeInventoryPanel ||
+			if ((*(int*) ((char*) hud_State.main_FrameHandlerStack + main_FrameLoopDepth * 8) != (int) ob_Transport ||
 				 d2_InteriorBuilding != ((unsigned char*) dst_building)) &&
 				!(e->f_20.u8 & 1) && !ev[0xf2]) {
 				he_MessageBoxQuickjump(
@@ -2065,8 +2060,7 @@ void he_StepTransportEntry(char* ev)
 				dst_building->slot_index.u16,
 				dst_building
 			);
-			if ((*(int*) ((char*) hud_State.main_FrameHandlerStack + main_FrameLoopDepth * 8) !=
-					 (int) d2_RunTradeInventoryPanel ||
+			if ((*(int*) ((char*) hud_State.main_FrameHandlerStack + main_FrameLoopDepth * 8) != (int) ob_Transport ||
 				 d2_InteriorBuilding != ((unsigned char*) dst_building)) &&
 				!(e->f_20.u8 & 1) && !ev[0xf2]) {
 				he_MessageBoxQuickjump(
@@ -2105,8 +2099,7 @@ void he_StepTransportEntry(char* ev)
 			else {
 				io_sprintf(buf, 0x1c44, dst_building);
 			}
-			if ((*(int*) ((char*) hud_State.main_FrameHandlerStack + main_FrameLoopDepth * 8) !=
-					 (int) d2_RunTradeInventoryPanel ||
+			if ((*(int*) ((char*) hud_State.main_FrameHandlerStack + main_FrameLoopDepth * 8) != (int) ob_Transport ||
 				 d2_InteriorBuilding != ((unsigned char*) dst_building)) &&
 				!(e->f_20.u8 & 1) && !ev[0xf2]) {
 				if (key[0]) {
@@ -4077,7 +4070,7 @@ void he_RunSabotage(HE_ACTION_RECORD* action)
 		owner = &((ENTITY_SLOT*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[building->slot_index.u16];
 		sender = &((ENTITY_SLOT*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[action->house];
 		score = gm_CalcSkillDuelScore((char*) sender, (char*) owner, 2);
-		worked = gm_RandomFloat01() + score >= 1.0f && !gm_HasActiveSpecialObject(owner, 0x2c0);
+		worked = gm_RandomFloat01() + score >= 1.0f && !ob_PotionActive(owner, 0x2c0);
 		if (worked) {
 			io_sprintf(text, 0x1735, owner->entity_index.u16, building);
 			he_MessageBoxQuickjump(sender->entity_id.s32, -1, text, 0, 0x5f0, building->entity_id.s32, -1, 0, 0);
@@ -4133,7 +4126,7 @@ void he_RunSabotage(HE_ACTION_RECORD* action)
 		else {
 			owner = &((ENTITY_SLOT*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[building->slot_index.u16];
 			sender = &((ENTITY_SLOT*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[action->house];
-			if (gm_HasActiveSpecialObject(owner, 0x2c0)) {
+			if (ob_PotionActive(owner, 0x2c0)) {
 				gm_ModifyHealth(sender->entity_id.s32, -1);
 				if (sender->entity_state.u8 == 6 || sender->entity_state.u8 == 7) {
 					io_sprintf(text, 0x1013, owner->entity_index.u16, building);
@@ -4834,7 +4827,7 @@ void he_RunPruegel(int eventCursor)
 			return;
 		}
 		privilege_result = gm_EvalSkill3PrivilegeCheck((int) actionHouseEntity, target_entity, (int) privilegeLevel);
-		if (gm_HasActiveSpecialObject((void*) target_entity, 0x2c0)) {
+		if (ob_PotionActive((void*) target_entity, 0x2c0)) {
 			gm_ModifyHealth(actionHouseEntity->entity_id.s32, -1);
 			if (actionHouseEntity->entity_state.c == 6 || actionHouseEntity->entity_state.c == 7) {
 				io_sprintf(buf, 0x1012, *(unsigned short*) target_entity, 2);
@@ -4847,7 +4840,7 @@ void he_RunPruegel(int eventCursor)
 			*(int*) (eventBase + 0x70) = *(int*) (eventBase + 0x70) + 1;
 			return;
 		}
-		else if (gm_HasActiveSpecialObject((void*) target_entity, 0x17c) != 0) {
+		else if (ob_PotionActive((void*) target_entity, 0x17c) != 0) {
 			if (actionHouseEntity->entity_state.c == 6 || actionHouseEntity->entity_state.c == 7) {
 				io_sprintf(buf, 0xff3);
 				he_PostEntityMessage(actionHouseEntity->entity_id.s32, -1, buf, 0, 0x5fa, 0);
@@ -4866,7 +4859,7 @@ void he_RunPruegel(int eventCursor)
 					io_sprintf(buf, 0x173a, *(unsigned short*) target_entity);
 					he_PostEntityMessage(actionHouseEntity->entity_id.s32, -1, buf, 0, 0x5fa, 0);
 				}
-				if (gm_HasActiveSpecialObject((void*) target_entity, 0x2b4)) {
+				if (ob_PotionActive((void*) target_entity, 0x2b4)) {
 					gm_ModifyHealth(*(int*) (eventBase + 0xb4), -1);
 				}
 				else {
@@ -8708,7 +8701,7 @@ void he_RunEntfuehren(char* action)
 			if (chance / (float) *(unsigned char*) (obj + 0x83) > gm_RandomFloat01() + 0.5f) {
 				sel = 1;
 			}
-			if (gm_HasActiveSpecialObject(obj, 0x17c) != 0) {
+			if (ob_PotionActive(obj, 0x17c) != 0) {
 				if (hs->entity_state.u8 == 6 || hs->entity_state.u8 == 7) {
 					io_sprintf(buf, 0xff4);
 					he_PostEntityMessage(hs->entity_id.s32, -1, buf, 0, 0x5fa, 0);

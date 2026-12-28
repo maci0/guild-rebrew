@@ -65,7 +65,7 @@ stateDiagram-v2
 | Random turn event dispatcher |  | normal | Routes one random turn event (Zufallsereignis) for an entity to one of 69 handlers. rndv_AllocRandomEvents queues the events as action 0x42 packets and rndv_ExecEvent runs the handler when the action fires. | [Random turn event dispatcher](entity-turn-event-dispatch.md) |
 | Round change update |  | normal | gm_RunRoundUpdate runs once when a round (game year turn) ends: it clears the per round flags of all 768 characters, shows the round start form, and on the host runs the yearly passes (buildings, ageing, taxes, offices, titles, economy, disasters, immigrants) before the next round begins. | [Round change update](round-update.md) |
 | Shift hour latch |  | normal | ai_ClearWorkerAiFlag acts once per character at 7:00, 12:00 and 18:00. Bit 0x1000 of the character flags at +0x1b4 remembers that the hour was handled; any other hour clears it. | [Shift hour latch](worker-hour-latch.md) |
-| Timed special object expiry |  | normal | Special objects with a duration (potions, scents, protective items in use) carry a minute counter. gm_TickStampedItems visits 32 character slots per call, subtracts the elapsed game minutes and, when the time is up, switches the object off, tells the player and removes it. | [Timed special object expiry](timed-object-expiry.md) |
+| Timed special object expiry |  | normal | Special objects with a duration (potions, scents, protective items in use) carry a minute counter. ob_UpdatePotions visits 32 character slots per call, subtracts the elapsed game minutes and, when the time is up, switches the object off, tells the player and removes it. | [Timed special object expiry](timed-object-expiry.md) |
 
 ## Transitions
 
@@ -120,7 +120,7 @@ stateDiagram-v2
 | `rndv_ExecEvent` | C source | EXACT | GOLDTL `0x004bbbd0` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
 | `gm_RunRoundUpdate` | C source | EXACT | GOLDTL `0x00543080` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
 | `ai_ClearWorkerAiFlag` | C source | EXACT | GOLDTL `0x004833a0` | [`ai_meister.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister.c) |
-| `gm_TickStampedItems` | C source | EXACT | GOLDTL `0x005c6310` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
+| `ob_UpdatePotions` | C source | EXACT | GOLDTL `0x005c6310` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
 
 ## Sub-machines
 
@@ -133,7 +133,7 @@ stateDiagram-v2
 - [Random turn event dispatcher](entity-turn-event-dispatch.md): Routes one random turn event (Zufallsereignis) for an entity to one of 69 handlers. rndv_AllocRandomEvents queues the events as action 0x42 packets and rndv_ExecEvent runs the handler when the action fires.
 - [Round change update](round-update.md): gm_RunRoundUpdate runs once when a round (game year turn) ends: it clears the per round flags of all 768 characters, shows the round start form, and on the host runs the yearly passes (buildings, ageing, taxes, offices, titles, economy, disasters, immigrants) before the next round begins.
 - [Shift hour latch](worker-hour-latch.md): ai_ClearWorkerAiFlag acts once per character at 7:00, 12:00 and 18:00. Bit 0x1000 of the character flags at +0x1b4 remembers that the hour was handled; any other hour clears it.
-- [Timed special object expiry](timed-object-expiry.md): Special objects with a duration (potions, scents, protective items in use) carry a minute counter. gm_TickStampedItems visits 32 character slots per call, subtracts the elapsed game minutes and, when the time is up, switches the object off, tells the player and removes it.
+- [Timed special object expiry](timed-object-expiry.md): Special objects with a duration (potions, scents, protective items in use) carry a minute counter. ob_UpdatePotions visits 32 character slots per call, subtracts the elapsed game minutes and, when the time is up, switches the object off, tells the player and removes it.
 
 ## Notes
 

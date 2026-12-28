@@ -9,7 +9,7 @@
   "stateVar": "d2_Controls[row button].value_05c and the row label",
   "sources": [
     {
-      "function": "d2_RunRoomUpgradeDialog",
+      "function": "ob_GebaeudeRaumErweitern",
       "module": "GOLDTL",
       "va": "0x005c2a40",
       "status": "RELOC",

@@ -43,7 +43,7 @@
     {
       "id": "refresh",
       "label": "d2_UpdateTrainingRows(dialog, form)",
-      "doc": "Called each frame by d2_RunEquipmentDialog and the two Diebesgilde (thieves guild) training dialogs."
+      "doc": "Called each frame by ob_EquipPlayer and the two Diebesgilde (thieves guild) training dialogs."
     },
     {
       "id": "reset",

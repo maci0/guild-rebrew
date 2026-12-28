@@ -90,14 +90,14 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "Run: gm_LookupSpecialObject returns a definition."
+      "doc": "Run: ob_ObjectIsPotion returns a definition."
     },
     {
       "name": "use_ok",
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "Run: gm_UseSpecialObject returns 1."
+      "doc": "Run: ob_UseObject returns 1."
     },
     {
       "name": "effect_direction",
@@ -106,7 +106,7 @@
       "init": 1,
       "min": -1,
       "max": 1,
-      "doc": "Run: request field +0xc (preset to 0) after gm_UseSpecialObject. gm_UseSpecialObject sets it to 1, or to 0 only for object 0x175 on a failed 0.66 roll; it is a show-result-text flag, not a success or backfire direction. No known effect handler writes -1, so for the APS objects 0x173 and 0x15b it is 1 whenever the use returns 1."
+      "doc": "Run: request field +0xc (preset to 0) after ob_UseObject. ob_UseObject sets it to 1, or to 0 only for object 0x175 on a failed 0.66 roll; it is a show-result-text flag, not a success or backfire direction. No known effect handler writes -1, so for the APS objects 0x173 and 0x15b it is 1 whenever the use returns 1."
     },
     {
       "name": "effect_scale_x2",
@@ -197,7 +197,7 @@
     },
     {
       "id": "r-use",
-      "label": "gm_UseSpecialObject",
+      "label": "ob_UseObject",
       "kind": "choice",
       "doc": "The actor uses the object through the shared special object routine, which returns 1 on success and sets the request result-text flag."
     },
@@ -410,7 +410,7 @@
       "guard": "!def_found",
       "calls": [
         "gm_ff_Objekt",
-        "gm_LookupSpecialObject"
+        "ob_ObjectIsPotion"
       ],
       "returns": "0",
       "src": "am_ExecUseObjAPS:15",
@@ -421,7 +421,7 @@
       "to": "r-use",
       "calls": [
         "gm_ff_Objekt",
-        "gm_LookupSpecialObject"
+        "ob_ObjectIsPotion"
       ],
       "src": "am_ExecUseObjAPS:16",
       "doc": "Object and definition are present, so the actor uses the object."
@@ -431,7 +431,7 @@
       "to": "run-failed",
       "guard": "!use_ok",
       "calls": [
-        "gm_UseSpecialObject"
+        "ob_UseObject"
       ],
       "returns": "0",
       "src": "am_ExecUseObjAPS:21",
@@ -446,7 +446,7 @@
         "effect_scale_x2 = 2"
       ],
       "calls": [
-        "gm_UseSpecialObject"
+        "ob_UseObject"
       ],
       "returns": "0x1d",
       "src": "am_ExecUseObjAPS:22",
@@ -461,7 +461,7 @@
         "effect_scale_x2 = -1"
       ],
       "calls": [
-        "gm_UseSpecialObject"
+        "ob_UseObject"
       ],
       "returns": "0x1d",
       "src": "am_ExecUseObjAPS:28",
@@ -475,7 +475,7 @@
         "effect_scale_x2 = 0"
       ],
       "calls": [
-        "gm_UseSpecialObject"
+        "ob_UseObject"
       ],
       "returns": "0x1d",
       "src": "am_ExecUseObjAPS:33",

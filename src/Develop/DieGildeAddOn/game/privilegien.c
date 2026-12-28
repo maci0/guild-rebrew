@@ -203,7 +203,7 @@ int prvc_Werbung(int entity, int* command)
 			r = 2;
 		}
 		if (*command == 3) {
-			r = d2_RunCourtshipDialog(entity, command) | 2;
+			r = ob_Werbung(entity, command) | 2;
 		}
 		else if (*command == 1 && *(char*) (entity + 2) == 6) {
 			for (e = he_StartHandlungSearch(1, 0, 0x41); e != 0; e = he_fn_Handlung()) {

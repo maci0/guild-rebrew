@@ -57,8 +57,8 @@
     },
     {
       "id": "in-any",
-      "label": "In d2_RunWorkerTrainingDialog",
-      "doc": "The player is inside the screen opened by d2_RunWorkerTrainingDialog. The room HUD is suspended until that screen ends."
+      "label": "In ob_HandleTraining",
+      "doc": "The player is inside the screen opened by ob_HandleTraining. The room HUD is suspended until that screen ends."
     },
     {
       "id": "closed",
@@ -77,9 +77,9 @@
         "opened = 1"
       ],
       "calls": [
-        "d2_RunWorkerTrainingDialog"
+        "ob_HandleTraining"
       ],
-      "doc": "The player clicked ob_ZIELSCHEIBE, contact_NACHT or contact_REGENERATION while it is offered, so the game opens d2_RunWorkerTrainingDialog on top of the room view.",
+      "doc": "The player clicked ob_ZIELSCHEIBE, contact_NACHT or contact_REGENERATION while it is offered, so the game opens ob_HandleTraining on top of the room view.",
       "src": "d2_RunWachhofRegenMenu:19"
     },
     {

@@ -344,10 +344,10 @@
     "reason": "Debug amount prompt: resets the dirty rectangle, opens a window with a 0..10000 Betrag slider and runs the modal loop until Escape requests the close."
   },
   {
-    "functions": ["d2_ShowAmtInfo"],
+    "functions": ["ob_AmtInfo"],
     "verdict": "part-of",
     "machine": "ui-d2-amt-candidates-dialog",
-    "reason": "Office info dialog (form special_amtinfo) showing the office name and two description texts for office k until a right click; the GOLD file also holds d2_RunAmtCandidatesMenu, which opens the office chamber menu with the candidates dialog."
+    "reason": "Office info dialog (form special_amtinfo) showing the office name and two description texts for office k until a right click; the GOLD file also holds ob_AmtInfoMain, which opens the office chamber menu with the candidates dialog."
   },
   {
     "functions": ["d2_ShowApPanel"],
@@ -368,7 +368,7 @@
     "reason": "Anschwaerzen (denounce): picks the accused and a judge, counts the local player's recorded crimes of the accused, and on confirm sends a 0x2f command to the judge, costs the player 3 health points and reports it."
   },
   {
-    "functions": ["d2_ShowBardPoemDialog"],
+    "functions": ["ob_Tribuene"],
     "verdict": "part-of",
     "machine": "action-barde-event",
     "reason": "Bard dialog on the market: only while the Barde event record is in action state 2 it offers the poem for its cost (refused with flag 0x20000 or no money), applies the poem effect on accept and then shows the poem and its effect text in form barde2."
@@ -398,7 +398,7 @@
     "reason": "Fills the HUD info panel slot with form panel_infopanel_gebaeude only while d2_InfoPanelFormId is -1 (native 0x0052df40 tests the same), adding the building icon, mood gauge, owner or visitor button and a transport button for trade buildings."
   },
   {
-    "functions": ["d2_ShowBuildingStatsDetail"],
+    "functions": ["ob_PlayerStatsGebaeudeDetails"],
     "verdict": "part-of",
     "machine": "ui-d2-player-stats-tabs",
     "reason": "Shows one building's round balance (mood, income, wages, upkeep, taxes and further nonzero lines from gm_CalcBuildingRoundBalance) in a detail form until a right click."
@@ -581,16 +581,10 @@
     "reason": "Hass erzeugen (incite hatred): an AI actor with at least 4 points applies it at once to the two persons in the request; a player picks two persons and on confirm pays 2 percent of their combined wealth and 4 points, lowers both relations by a random 3..32 below the current value and notifies player characters; returns 0x20, 0x10, 0 or 1."
   },
   {
-    "functions": ["d2_ShowInventoryDialog"],
+    "functions": ["ob_PlayerInventory"],
     "verdict": "part-of",
     "machine": "ui-d2-inventory-item-slot",
-    "reason": "Personal inventory panel, opened only when none is open and the tutorial allows flag 0x1000: updates the six item slots each frame, uses a clicked special item through d2_ConfirmUseObjekt, and a right click first clears picked item counters and only closes when none are held."
-  },
-  {
-    "functions": ["d2_ShowInventoryPanel"],
-    "verdict": "part-of",
-    "machine": "ui-d2-inventory-item-slot",
-    "reason": "GOLD twin of d2_ShowInventoryDialog: same inventory panel loop with item use, counter reset on right click and close when no counters are held."
+    "reason": "Both renderers open the personal inventory panel only when none is open and the tutorial allows flag 0x1000. Each frame updates six item slots and uses a clicked special item through ob_UseInventory. A right click clears picked item counters and closes the panel once none are held."
   },
   {
     "functions": ["lc_KircheTop5"],
@@ -723,7 +717,7 @@
     "reason": "Returns when the owner check blocks or no entity is given, otherwise opens the city scroll map with a kind 2 request and ConfirmProductionSelection as the confirm callback, then restores the HUD and clears the object selection."
   },
   {
-    "functions": ["d2_ShowRenovationDialog"],
+    "functions": ["ob_GebaeudeRenovieren"],
     "verdict": "part-of",
     "machine": "ui-d2-gebaeude-optionen-dialog",
     "reason": "Renovation offer for a building below 100 percent condition: three buttons repair a quarter, half or all of the missing percent at a price from the building value, pay from the city treasury or the player's purse, and send message type 0x1c; the dialog closes when the building is gone or flagged 0x400."
@@ -813,7 +807,7 @@
     "reason": "Creates a text control (kind 0x43) inside an active window with a copied string, measured width and font height, offset by the window scroll, and records it as a window child; refuses with -1 when the window is inactive, holds 0x180 children or allocation fails."
   },
   {
-    "functions": ["d2_ShowUseObjDialog"],
+    "functions": ["obj_ShowObjFeedback"],
     "verdict": "part-of",
     "machine": "special-object-use",
     "reason": "Message box (panel useobj) that shows the given item use text and closes on right click; called by the gm_Obj item effect handlers."

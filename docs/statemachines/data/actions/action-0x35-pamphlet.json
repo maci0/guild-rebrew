@@ -61,7 +61,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "gm_HasActiveSpecialObject(target, 0x15c) != 0 at creation."
+      "doc": "ob_PotionActive(target, 0x15c) != 0 at creation."
     },
     {
       "name": "expired",

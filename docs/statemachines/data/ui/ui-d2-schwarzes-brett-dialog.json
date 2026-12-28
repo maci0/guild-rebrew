@@ -8,7 +8,7 @@
   "summary": "The player reads the Schwarzes Brett (public notice board) and can take down pamphlets. It lists up to 4 running pamphlet campaigns (action kind 0x35, HE_PAMPHLET) with a button each. Pressing a button costs 2 action points: the action gets the current game time as its due time and is sent with cm_SendSetHE and state -1, which ends it. The list is rebuilt every 500 game ticks. A right click closes.",
   "sources": [
     {
-      "function": "d2_RunSchwarzesBrettDialog",
+      "function": "ob_PamphletBrett",
       "module": "GOLDTL",
       "va": "0x005c1110",
       "status": "RELOC",
@@ -80,7 +80,7 @@
   "events": [
     {
       "id": "enter",
-      "label": "d2_RunSchwarzesBrettDialog()",
+      "label": "ob_PamphletBrett()",
       "doc": "The player reads the Schwarzes Brett (public notice board)."
     },
     {

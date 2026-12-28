@@ -159,7 +159,7 @@
     {
       "id": "nominated",
       "label": "Title selected, nominees flagged",
-      "doc": "One title office is up for award and its candidates are chosen. amt_GetSpecialOfficeId returns the title role. d2_RunTagesordnungDialog reads it for the Tagesordnung (agenda)."
+      "doc": "One title office is up for award and its candidates are chosen. amt_GetSpecialOfficeId returns the title role. ob_RenderTagesordnung reads it for the Tagesordnung (agenda)."
     },
     {
       "id": "vacated",

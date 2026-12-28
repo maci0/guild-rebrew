@@ -48,21 +48,21 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Build form | The form is loaded and gets its heading. | `result = 0`<br>`close_requested = 0`<br>`has_a = 0`<br>`has_b = 0` | `d2_LoadForm` `d2_CenterDialogWindows` `io_Text` | `d2_RunRoomSlotDialog:12` |
-| 1 | Build form | automatic | `room_116` | Dialog loop | Room type 0x116 has a single slot kind. It is offered unless the building type's limit for it is reached. | `has_a = !a_full` | `io_Text` `d2_GetWindowListItem` | `d2_RunRoomSlotDialog:30` |
-| 2 | Build form | automatic |  | Dialog loop | Other rooms have two slot kinds. Each is offered unless the building type's limit for that kind is reached. | `has_a = !a_full`<br>`has_b = !b_full` | `io_Text` `d2_GetWindowListItem` | `d2_RunRoomSlotDialog:15` |
-| 3 | Dialog loop | press-a | `has_a` | Dialog loop | The player buys the first slot kind. The caller performs the purchase. | `result = 1`<br>`close_requested = 1` |  | `d2_RunRoomSlotDialog:39` |
-| 4 | Dialog loop | press-b | `has_b` | Dialog loop | The player buys the second slot kind. The caller performs the purchase. | `result = 2`<br>`close_requested = 1` |  | `d2_RunRoomSlotDialog:43` |
-| 5 | Dialog loop | press-close |  | Dialog loop | The player closes the dialog without buying. | `close_requested = 1` |  | `d2_RunRoomSlotDialog:47` |
-| 6 | Dialog loop | right-click |  | Dialog loop | The player cancels without buying. | `close_requested = 1` |  | `d2_RunRoomSlotDialog:51` |
-| 7 | Dialog loop | frame | `close_requested` | Closed | The dialog is destroyed and the choice goes back to the caller. |  | `d2_DestroyForm` | `d2_RunRoomSlotDialog:54` |
-| 8 | Dialog loop | frame |  | Dialog loop | Nothing asked for a close, so the dialog stays on screen for another frame. |  |  | `d2_RunRoomSlotDialog:54` |
+| 0 | Not running | enter |  | Build form | The form is loaded and gets its heading. | `result = 0`<br>`close_requested = 0`<br>`has_a = 0`<br>`has_b = 0` | `d2_LoadForm` `d2_CenterDialogWindows` `io_Text` | `ob_LagerNeuerSlot:12` |
+| 1 | Build form | automatic | `room_116` | Dialog loop | Room type 0x116 has a single slot kind. It is offered unless the building type's limit for it is reached. | `has_a = !a_full` | `io_Text` `d2_GetWindowListItem` | `ob_LagerNeuerSlot:30` |
+| 2 | Build form | automatic |  | Dialog loop | Other rooms have two slot kinds. Each is offered unless the building type's limit for that kind is reached. | `has_a = !a_full`<br>`has_b = !b_full` | `io_Text` `d2_GetWindowListItem` | `ob_LagerNeuerSlot:15` |
+| 3 | Dialog loop | press-a | `has_a` | Dialog loop | The player buys the first slot kind. The caller performs the purchase. | `result = 1`<br>`close_requested = 1` |  | `ob_LagerNeuerSlot:39` |
+| 4 | Dialog loop | press-b | `has_b` | Dialog loop | The player buys the second slot kind. The caller performs the purchase. | `result = 2`<br>`close_requested = 1` |  | `ob_LagerNeuerSlot:43` |
+| 5 | Dialog loop | press-close |  | Dialog loop | The player closes the dialog without buying. | `close_requested = 1` |  | `ob_LagerNeuerSlot:47` |
+| 6 | Dialog loop | right-click |  | Dialog loop | The player cancels without buying. | `close_requested = 1` |  | `ob_LagerNeuerSlot:51` |
+| 7 | Dialog loop | frame | `close_requested` | Closed | The dialog is destroyed and the choice goes back to the caller. |  | `d2_DestroyForm` | `ob_LagerNeuerSlot:54` |
+| 8 | Dialog loop | frame |  | Dialog loop | Nothing asked for a close, so the dialog stays on screen for another frame. |  |  | `ob_LagerNeuerSlot:54` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `enter` | d2_RunRoomSlotDialog(room, building, slotCountA, slotCountB) | The player asked for a new slot in a storage room of a building. |
+| `enter` | ob_LagerNeuerSlot(room, building, slotCountA, slotCountB) | The player asked for a new slot in a storage room of a building. |
 | `press-a` | First purchase button pressed | The player accepts the first slot offer. |
 | `press-b` | Second purchase button pressed | The player accepts the second slot offer. |
 | `press-close` | Other button with action 1 | The player presses the dialog's own close control: d2_DialogButtonAction equals 1 on neither purchase button. |
@@ -85,7 +85,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunRoomSlotDialog` | C source | EXACT | GOLDTL `0x005bdfc0` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
+| `ob_LagerNeuerSlot` | C source | EXACT | GOLDTL `0x005bdfc0` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
 
 ## Notes
 

@@ -22,7 +22,7 @@ stateDiagram-v2
     state "Returned without a form" as s1
     state "Message txt_TextEntries[0x1e]∶ diagram could not be opened" as s2
     state "Diagram techtree\TechTree open" as s3
-    state "In d2_ShowTechTreeEffects" as s4
+    state "In ob_GebaeudeAuswirkungen" as s4
     state "Node clicked" as s5
     state "Yes/no box∶ buy for money" as s6
     state "Yes/no box∶ buy for action points" as s7
@@ -66,7 +66,7 @@ stateDiagram-v2
 | Returned without a form |  | final | The upgrade tree cannot be shown for this building. |  |
 | Message txt_TextEntries[0x1e]: diagram could not be opened |  | normal | The player is told that the upgrade tree could not be opened. |  |
 | Diagram techtree\TechTree open |  | normal | Loop flags 0x657c7. d2_UpdateDependencyDiagram runs at the end of every frame. |  |
-| In d2_ShowTechTreeEffects |  | normal | The player reads the list of what the upgrades do. |  |
+| In ob_GebaeudeAuswirkungen |  | normal | The player reads the list of what the upgrades do. |  |
 | Node clicked |  | choice | The player clicked an upgrade in the tree and the game decides what that click means. |  |
 | Yes/no box: buy for money |  | normal | Text 0x1a for a private building, 0x1c for a city building. Price is eval_ObjektPreis2Credits(type, 100) * (difficulty * 0.25 + 0.5). |  |
 | Yes/no box: buy for action points |  | normal | The player is asked whether to buy the upgrade for action points. |  |
@@ -85,8 +85,8 @@ stateDiagram-v2
 | 3 | Message txt_TextEntries[0x1e]: diagram could not be opened | answer |  | Returned without a form | The player closes the error message. |  |  | `0x0059aace` |
 | 4 | Entry checks | call |  | Diagram techtree\TechTree open | The upgrade tree is drawn with the upgrades the building already has. |  | `d2_DispatchTutorialInput` `d2_OpenDependencyDiagram` `gm_CollectGebaeudeUpgrades` | `0x0059ab14` |
 | 5 | Diagram techtree\TechTree open | rmb |  | Diagram closed | The player right clicks to close the upgrade tree. |  | `d2_CloseDependencyDiagram` | `0x0059ab2f` |
-| 6 | Diagram techtree\TechTree open | btn-effects |  | In d2_ShowTechTreeEffects | The player asks for the description of the upgrade effects. |  | `d2_ShowTechTreeEffects` | `0x0059ab52` |
-| 7 | In d2_ShowTechTreeEffects | returned |  | Diagram techtree\TechTree open | The player has closed the list of effects and sees the upgrade diagram again. |  |  | `0x0059ab52` |
+| 6 | Diagram techtree\TechTree open | btn-effects |  | In ob_GebaeudeAuswirkungen | The player asks for the description of the upgrade effects. |  | `ob_GebaeudeAuswirkungen` | `0x0059ab52` |
+| 7 | In ob_GebaeudeAuswirkungen | returned |  | Diagram techtree\TechTree open | The player has closed the list of effects and sees the upgrade diagram again. |  |  | `0x0059ab52` |
 | 8 | Diagram techtree\TechTree open | node | `tutEvent` | Node clicked | The player clicks an upgrade and the tutorial allows the click. |  | `d2_DispatchTutorialEvent` `gm_ff_Objekt` | `0x0059abc9` |
 | 9 | Node clicked | automatic | `built && canEnter` | In d2_EnterBuildingObjekt | The upgrade is already built and is an object one can step up to, so the camera goes there. |  | `d2_EnterBuildingObjekt` | `0x0059afe1` |
 | 10 | Node clicked | automatic | `built` | Diagram techtree\TechTree open | The upgrade is already built; nothing more to do. |  |  | `0x0059ac0f` |

@@ -39,7 +39,7 @@
     },
     {
       "id": "panel-returned",
-      "label": "d2_RunTradeInventoryPanel returns",
+      "label": "ob_Transport returns",
       "doc": "The trade panel loop ended for one pass."
     }
   ],
@@ -98,7 +98,7 @@
       "to": "trading",
       "calls": [
         "d2_DispatchTutorialInput",
-        "d2_RunTradeInventoryPanel"
+        "ob_Transport"
       ],
       "doc": "The stall exists. The tutorial is told that a stall was opened (input 0x17) and the trade panel starts.",
       "src": "d2_OpenMarktstandPanel:13"
@@ -109,7 +109,7 @@
       "event": "panel-returned",
       "guard": "still_selected",
       "calls": [
-        "d2_RunTradeInventoryPanel"
+        "ob_Transport"
       ],
       "doc": "The trade panel returned but the stall is still selected, for example after a refresh. The panel is opened again.",
       "src": "d2_OpenMarktstandPanel:16"

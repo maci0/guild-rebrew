@@ -62,7 +62,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "State 2: gm_HasActiveSpecialObject(victim, 0x17c) is nonzero."
+      "doc": "State 2: ob_PotionActive(victim, 0x17c) is nonzero."
     },
     {
       "name": "roll_success",
@@ -281,7 +281,7 @@
         "ch_StartMovement",
         "gm_GetBuildingTechEffect",
         "gm_RandomFloat01",
-        "gm_HasActiveSpecialObject",
+        "ob_PotionActive",
         "he_PostEntityMessage"
       ],
       "src": "he_RunEntfuehren:122"

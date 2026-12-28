@@ -591,7 +591,6 @@ Game functions cited as the source of a machine.
 | `cm_CommandDispatchTable` | [Command ids 0x20 to 0x3f](machines/commands/cm-command-dispatch-20-3f.md) | source | UNKNOWN |
 | `cm_CommandDispatchTable` | [Command ids 0x40 to 0x5f](machines/commands/cm-command-dispatch-40-5f.md) | source | UNKNOWN |
 | `cm_CommandDispatchTable` | [Command ids 0x60 to 0x69](machines/commands/cm-command-dispatch-60-69.md) | source | UNKNOWN |
-| `cm_DispatchCartTransfer` | [Cart dispatch](machines/commands/cm-cart-transfer.md) | source | EXACT |
 | `cm_DispatchGraveyardCommand` | [Graveyard sub command dispatch (command 0x60)](machines/commands/cm-graveyard-command-dispatch.md) | source | EXACT |
 | `cm_DispatchProduction` | [Graveyard sub command dispatch (command 0x60)](machines/commands/cm-graveyard-command-dispatch.md) | source | EXACT |
 | `cm_DistributeStartingWares` | [Starting figures and bonus distribution](machines/commands/cm-distribute-starting-wares.md) | source | EXACT |
@@ -987,7 +986,6 @@ Game functions cited as the source of a machine.
 | `d2_OpenInputIcon` | [Windows and controls](machines/ui/map-ui-widgets.md) | source | EXACT |
 | `d2_OpenMarktstandPanel` | [Marktstand (market stall) trade panel loop](machines/ui/ui-d2-marktstand-panel.md) | source | EXACT |
 | `d2_OpenMeisterbriefDialog` | [Meisterbrief dialog dispatch](machines/ui/ui-d2-open-meisterbrief-dialog.md) | source | EXACT |
-| `d2_OpenPlayerStats` | [Player statistics panel tabs](machines/ui/ui-d2-player-stats-tabs.md) | source | EXACT |
 | `d2_OpenPokerDialog` | [Poker dialog form slot](machines/ui/ui-d2-poker-dialog-open.md) | source | EXACT |
 | `d2_OpenRathausGebInfo` | [Rathaus (town hall) building sale list](machines/ui/ui-d2-rathaus-geb-info.md) | source | EXACT |
 | `d2_OpenRaubzugDialog` | [Raubzug (raid) order dialog](machines/ui/ui-d2-raubzug-dialog.md) | source | EXACT |
@@ -995,7 +993,6 @@ Game functions cited as the source of a machine.
 | `d2_OpenRentAGraveDialog` | [Grave choice dialog](machines/ui/ui-d2-rent-grave-dialog.md) | source | EXACT |
 | `d2_OpenSeanceDialog` | [Seance price dialog](machines/ui/ui-d2-seance-price-dialog.md) | source | EXACT |
 | `d2_OpenStammtischDialog` | [Stammtisch (regulars' table) entry](machines/ui/ui-d2-stammtisch-open.md) | source | EXACT |
-| `d2_OpenTagesordnungDialog` | [Amt (office) chamber overview menu](machines/ui/ui-d2-amt-chamber-menu.md) | source | EXACT |
 | `d2_OpenTargetPicker` | [Office overview target picker](machines/ui/ui-d2-target-picker.md) | source | EXACT |
 | `d2_OpenTaschendiebstahlDialog` | [Angriff (attack) order dialog from the city map](machines/ui/ui-d2-taschendiebstahl-order-dialog.md) | source | EXACT |
 | `d2_OpenTutorialMainDialog` | [New game, mission and network screens](machines/ui/map-ui-session.md) | source | EXACT |
@@ -1055,9 +1052,6 @@ Game functions cited as the source of a machine.
 | `d2_RunAlternLassenDialog` | [Altern lassen (age a person) dialog](machines/ui/ui-d2-altern-lassen-dialog.md) | native | EXACT |
 | `d2_RunAlternLassenDialog` | [Orders and intrigue dialogs](machines/ui/map-ui-intrigue.md) | native | EXACT |
 | `d2_RunAlternLassenDialog` | [User interface overview](machines/ui/ui-overview.md) | native | EXACT |
-| `d2_RunAmtCandidatesDialog` | [Amt (office) candidates dialog](machines/ui/ui-d2-amt-candidates-dialog.md) | source | EXACT |
-| `d2_RunAmtCandidatesMenu` | [Amt (office) chamber overview menu](machines/ui/ui-d2-amt-chamber-menu.md) | source | EXACT |
-| `d2_RunAmtChamberMenu` | [Amt (office) chamber overview menu](machines/ui/ui-d2-amt-chamber-menu.md) | source | EXACT |
 | `d2_RunAmtsbewerbungDialog` | [Amtsbewerbung (office application) dialog](machines/ui/ui-d2-amtsbewerbung-dialog.md) | source | EXACT |
 | `d2_RunAmtsbewerbungDialog` | [Office, title and council screens](machines/ui/map-ui-office.md) | source | EXACT |
 | `d2_RunAmtsbewerbungDialog` | [User interface overview](machines/ui/ui-overview.md) | source | EXACT |
@@ -1073,7 +1067,6 @@ Game functions cited as the source of a machine.
 | `d2_RunBeweiseSichtenDialog` | [Orders and intrigue dialogs](machines/ui/map-ui-intrigue.md) | source | EXACT |
 | `d2_RunBlutracheDialog` | [Orders and intrigue dialogs](machines/ui/map-ui-intrigue.md) | source | EXACT |
 | `d2_RunBlutracheDialog` | [Zigeuner Blutrache (curse) dialog](machines/ui/ui-d2-blutrache-curse-dialog.md) | source | EXACT |
-| `d2_RunBonusAmountDialog` | [Bonus amount dialog](machines/ui/ui-d2-bonus-amount-dialog.md) | source | EXACT |
 | `d2_RunBorrowerKrediteDialog` | [Borrower loan list dialog](machines/ui/ui-d2-borrower-kredite-dialog.md) | native | EXACT |
 | `d2_RunBrauenMenu` | [Brauerei contact menu](machines/ui/ui-d2-brauen-menu.md) | source | EXACT |
 | `d2_RunBrauenMenu` | [User interface overview](machines/ui/ui-overview.md) | source | EXACT |
@@ -1104,7 +1097,6 @@ Game functions cited as the source of a machine.
 | `d2_RunContactMenu` | [Public places and guild houses](machines/ui/map-ui-places.md) | source | EXACT |
 | `d2_RunContactMenu` | [Zigeuner contact menu](machines/ui/ui-d2-contact-menu.md) | source | EXACT |
 | `d2_RunCouncilVoteDialog` | [Council vote dialog](machines/ui/ui-d2-council-vote-dialog.md) | source | EXACT |
-| `d2_RunCourtshipDialog` | [Werbung (courtship) dialog](machines/ui/ui-d2-courtship-dialog.md) | native | EXACT |
 | `d2_RunCreatePlayerWizard` | [Create player wizard](machines/ui/ui-d2-create-player-wizard.md) | source | EXACT |
 | `d2_RunCreatePlayerWizard` | [New game, mission and network screens](machines/ui/map-ui-session.md) | source | EXACT |
 | `d2_RunCreatePlayerWizard` | [User interface overview](machines/ui/ui-overview.md) | source | EXACT |
@@ -1124,11 +1116,8 @@ Game functions cited as the source of a machine.
 | `d2_RunDunkleEckeOwnerDialog` | [Dunkle Ecke evidence offers](machines/ui/ui-d2-dunkle-ecke-owner-dialog.md) | source | EXACT |
 | `d2_RunEhrerbietungDialog` | [Ehrerbietung (homage) dialog](machines/ui/ui-d2-ehrerbietung-dialog.md) | source | EXACT |
 | `d2_RunEntfuehrungDialog` | [Entfuehrung (kidnapping) dialog](machines/ui/ui-d2-entfuehrung-dialog.md) | source | EXACT |
-| `d2_RunEquipmentDialog` | [Worker equipment dialog](machines/ui/ui-d2-equipment-dialog.md) | source | EXACT |
 | `d2_RunErpressungDialog` | [Erpressung (blackmail) dialog](machines/ui/ui-d2-erpressung-dialog.md) | source | EXACT |
 | `d2_RunErpressungDialog` | [Orders and intrigue dialogs](machines/ui/map-ui-intrigue.md) | source | EXACT |
-| `d2_RunFireExtinguishDialog` | [Fire extinguish dialog](machines/ui/ui-d2-fire-extinguish-dialog.md) | source | EXACT |
-| `d2_RunFireExtinguishDialog` | [Fire extinguish dialog](machines/ui/ui-d2-fire-extinguish-dialog.md) | source | EXACT |
 | `d2_RunFortuneTellerHud` | [Fortune teller menu](machines/ui/ui-d2-fortune-teller-hud.md) | source | EXACT |
 | `d2_RunFortuneTellerHud` | [Fortune teller menu](machines/ui/ui-d2-fortune-teller-hud.md) | source | EXACT |
 | `d2_RunFortuneTellerHud` | [Public places and guild houses](machines/ui/map-ui-places.md) | source | EXACT |
@@ -1184,8 +1173,6 @@ Game functions cited as the source of a machine.
 | `d2_RunKreditGeberDialog` | [Kreditgeber dialog](machines/ui/ui-d2-kredit-geber-dialog.md) | source | EXACT |
 | `d2_RunLawTargetSelectDialog` | [Law target select dialog](machines/ui/ui-d2-law-target-select-dialog.md) | source | EXACT |
 | `d2_RunLoesegeldDialog` | [Loesegeld dialog](machines/ui/ui-d2-loesegeld-dialog.md) | source | EXACT |
-| `d2_RunMeisterListeDialog` | [Books and lists](machines/ui/map-ui-books.md) | source | EXACT |
-| `d2_RunMeisterListeDialog` | [Meisterliste form builder](machines/ui/ui-d2-meister-liste-dialog.md) | source | EXACT |
 | `d2_RunMeisterpruefungDialog` | [Meisterpruefung dialog](machines/ui/ui-d2-meisterpruefung-dialog.md) | source | EXACT |
 | `d2_RunMessageFilterDialog` | [Message filter dialog](machines/ui/ui-d2-message-filter-dialog.md) | source | EXACT |
 | `d2_RunMineInteriorHud` | [Mine interior HUD loop](machines/ui/ui-d2-mine-interior-hud.md) | source | EXACT |
@@ -1222,9 +1209,6 @@ Game functions cited as the source of a machine.
 | `d2_RunRightClickDismissLoop` | [Right click dismiss loop](machines/ui/ui-d2-right-click-dismiss-loop.md) | source | EXACT |
 | `d2_RunRohstoffsuchenDialog` | [Handel suchen (raw material search) dialog](machines/ui/ui-d2-trade-search.md) | source | EXACT |
 | `d2_RunRohstoffsuchenDialog` | [Rohstoffsuchen dialog](machines/ui/ui-d2-rohstoffsuchen-dialog.md) | native | EXACT |
-| `d2_RunRoomSlotDialog` | [New storage slot dialog](machines/ui/ui-d2-room-slot-dialog.md) | source | EXACT |
-| `d2_RunRoomUpgradeDialog` | [Room upgrade dialog](machines/ui/ui-d2-room-upgrade-dialog.md) | source | EXACT |
-| `d2_RunRoomUpgradeDialog` | [Room upgrade row state](machines/ui/ui-d2-room-upgrade-dialog-row.md) | source | EXACT |
 | `d2_RunRoundSummaryDialog` | [Round summary scroll](machines/ui/ui-d2-round-summary-dialog.md) | native | EXACT |
 | `d2_RunRoutingSettingsDialog` | [Route settings dialog](machines/ui/ui-d2-routing-settings-dialog.md) | source | EXACT |
 | `d2_RunSabotageActionsHud` | [Sabotage actions menu loop](machines/ui/ui-d2-sabotage-actions-hud.md) | source | EXACT |
@@ -1233,7 +1217,6 @@ Game functions cited as the source of a machine.
 | `d2_RunSchleichendeLaehmungDialog` | [Schleichende Laehmung dialog](machines/ui/ui-d2-schleichende-laehmung-dialog.md) | native | EXACT |
 | `d2_RunSchmiedeInteriorHud` | [Schmiede interior menu loop](machines/ui/ui-d2-schmiede-interior-hud.md) | source | EXACT |
 | `d2_RunSchneiderMenu` | [Schneider menu loop](machines/ui/ui-d2-schneider-menu.md) | source | EXACT |
-| `d2_RunSchwarzesBrettDialog` | [Schwarzes Brett (notice board) dialog: take down a pamphlet](machines/ui/ui-d2-schwarzes-brett-dialog.md) | native | EXACT |
 | `d2_RunScrollPerga` | [Scroll parchment loop](machines/ui/ui-d2-scroll-perga.md) | source | EXACT |
 | `d2_RunSeance` | [Seance formula playback](machines/ui/ui-d2-seance.md) | source | EXACT |
 | `d2_RunSeanceAction` | [Seance action flow](machines/ui/ui-d2-seance-action.md) | native | EXACT |
@@ -1261,8 +1244,6 @@ Game functions cited as the source of a machine.
 | `d2_RunStraftatAccuseDialog` | [Straftat (crime) accusation dialog](machines/ui/ui-d2-straftat-accuse-dialog.md) | source | EXACT |
 | `d2_RunStudiumDialog` | [Studium (university study) offer dialog](machines/ui/ui-d2-studium-offer-dialog.md) | source | RELOC |
 | `d2_RunStudiumOfferDialog` | [Studium (university study) offer dialog](machines/ui/ui-d2-studium-offer-dialog.md) | source | EXACT |
-| `d2_RunTagesordnungDialog` | [Tagesordnung (council agenda) dialog](machines/ui/ui-d2-tagesordnung-dialog.md) | source | EXACT |
-| `d2_RunTalenteDialog` | [Talente (talent training) dialog](machines/ui/ui-d2-talente-dialog.md) | source | EXACT |
 | `d2_RunTaschendiebstahlDialog` | [Angriff (attack) order dialog of the robber camp](machines/ui/ui-d2-taschendiebstahl-dialog.md) | source | EXACT |
 | `d2_RunTechTreeDialog` | [Tech tree (building upgrade) dialog](machines/ui/ui-d2-tech-tree-dialog.md) | native | EXACT |
 | `d2_RunTheaterInteriorHud` | [Public places and guild houses](machines/ui/map-ui-places.md) | source | EXACT |
@@ -1270,9 +1251,6 @@ Game functions cited as the source of a machine.
 | `d2_RunTheatreCutscenePicker` | [Theatre cutscene picker (test menu)](machines/ui/ui-d2-theatre-cutscene-picker.md) | source | EXACT |
 | `d2_RunTischlereiInteriorHud` | [Tischlerei (joinery) interior HUD](machines/ui/ui-d2-tischlerei-interior-hud.md) | source | EXACT |
 | `d2_RunTischlereiInteriorHud` | [Workshop and guard rooms](machines/ui/map-ui-workshops.md) | source | EXACT |
-| `d2_RunTradeInventoryPanel` | [Handel/Transport panel (carts, storage and trade)](machines/ui/ui-d2-trade-inventory-panel.md) | native | EXACT |
-| `d2_RunTradeInventoryPanel` | [Trade panel: moving goods by click](machines/ui/ui-d2-trade-inventory-transfer.md) | native | EXACT |
-| `d2_RunTradeInventoryPanel` | [Trade panel: who may move goods in which direction](machines/ui/ui-d2-trade-panel-mode.md) | native | EXACT |
 | `d2_RunTradeRouteEditor` | [Trade route editor (cart route map)](machines/ui/ui-d2-trade-route-editor.md) | source | EXACT |
 | `d2_RunTransportDialog` | [Trade transport dialog (import/export pages)](machines/ui/ui-d2-transport-dialog.md) | source | EXACT |
 | `d2_RunTutorialOfficeStep` | [New game, mission and network screens](machines/ui/map-ui-session.md) | source | EXACT |
@@ -1294,12 +1272,10 @@ Game functions cited as the source of a machine.
 | `d2_RunWeinkellerDialog` | [Weinkeller (wine cellar) money dialog](machines/ui/ui-d2-weinkeller-dialog.md) | source | EXACT |
 | `d2_RunWeinschrankMenu` | [Residence rooms](machines/ui/map-ui-residence.md) | source | EXACT |
 | `d2_RunWeinschrankMenu` | [Weinschrank (wine cabinet) menu](machines/ui/ui-d2-weinschrank-menu.md) | source | EXACT |
-| `d2_RunWerbungDialog` | [Werbung (courtship) dialog](machines/ui/ui-d2-werbung-dialog.md) | source | EXACT |
 | `d2_RunWirtshausContactMenu` | [Public places and guild houses](machines/ui/map-ui-places.md) | source | EXACT |
 | `d2_RunWirtshausContactMenu` | [Wirtshaus (tavern) contact menu](machines/ui/ui-d2-wirtshaus-contact-menu.md) | source | EXACT |
 | `d2_RunWirtshausTableMenu` | [Public places and guild houses](machines/ui/map-ui-places.md) | source | EXACT |
 | `d2_RunWirtshausTableMenu` | [Wirtshaus (tavern) table menu](machines/ui/ui-d2-wirtshaus-table-menu.md) | source | EXACT |
-| `d2_RunWorkerTrainingDialog` | [Worker training and regeneration dialog](machines/ui/ui-d2-worker-training-dialog.md) | source | EXACT |
 | `d2_RunWorkshopBookHud` | [Workshop and guard rooms](machines/ui/map-ui-workshops.md) | source | EXACT |
 | `d2_RunWorkshopBookHud` | [Workshop book HUD](machines/ui/ui-d2-workshop-book-hud.md) | source | EXACT |
 | `d2_RunWorldHudLoop` | [Building entry request](machines/ui/ui-d2-enter-building-objekt.md) | source | EXACT |
@@ -1320,7 +1296,6 @@ Game functions cited as the source of a machine.
 | `d2_RunZunftPreismanipMenu` | [Zunft (guild) price manipulation menu](machines/ui/ui-d2-zunft-preismanip-menu.md) | source | EXACT |
 | `d2_RunZunftPreismanipulationDialog` | [Zunft Preismanipulation (guild price manipulation) dialog](machines/ui/ui-d2-zunft-preismanipulation-dialog.md) | source | EXACT |
 | `d2_SelectRadioGroup` | [Radio group selection update](machines/ui/ui-radio-group-update.md) | source | EXACT |
-| `d2_SellObjectsDialog` | [Sell objects confirmation](machines/ui/ui-d2-sell-objects-dialog.md) | source | EXACT |
 | `d2_SetBackdropResource` | [Full screen backdrop picture](machines/ui/ui-d2-backdrop-resource.md) | source | EXACT |
 | `d2_SetControlAnimationState` | [Control animation run flag](machines/ui/ui-d2-control-animation-state.md) | source | EXACT |
 | `d2_SetControlAnimationState` | [Windows and controls](machines/ui/map-ui-widgets.md) | source | EXACT |
@@ -1348,16 +1323,12 @@ Game functions cited as the source of a machine.
 | `d2_ShowCombatSlotStatus` | [Fight and cannon screens](machines/ui/map-ui-combat.md) | source | EXACT |
 | `d2_ShowDuelChallengeDialog` | [Insult action (Beleidigung, may lead to a duel)](machines/game-rules/duel-challenge-action.md) | source | EXACT |
 | `d2_ShowExpelWorkerDialog` | [Arbeiter ausweisen (expel a worker) privilege dialog](machines/ui/ui-d2-expel-worker-dialog.md) | source | EXACT |
-| `d2_ShowFestInvitation` | [Fest (feast at the residence) invitation](machines/ui/ui-d2-fest-invitation.md) | native | EXACT |
 | `d2_ShowFriedhofGehilfenDialog` | [Friedhof Gehilfe (graveyard helper) hire dialog](machines/ui/ui-d2-friedhof-gehilfen-dialog.md) | source | EXACT |
 | `d2_ShowGesetzDialog` | [Gesetz (law change) dialog](machines/ui/ui-d2-gesetz-dialog.md) | source | EXACT |
-| `d2_ShowLagerOptions` | [Lageroptionen (storage options) dialog](machines/ui/ui-d2-lager-options.md) | native | EXACT |
 | `d2_ShowLoadingScreen` | [Loading screen form](machines/ui/ui-d2-loading-screen.md) | source | EXACT |
 | `d2_ShowLoadingScreen` | [New game, mission and network screens](machines/ui/map-ui-session.md) | source | EXACT |
 | `d2_ShowLoanDialog` | [Geldleihe (money lender) loan dialog](machines/ui/ui-d2-loan-dialog.md) | native | EXACT |
 | `d2_ShowMessageBox` | [Message box dialog](machines/ui/ui-message-box.md) | source | EXACT |
-| `d2_ShowNewCartDialog` | [New cart purchase dialog](machines/ui/ui-d2-new-cart-dialog.md) | source | EXACT |
-| `d2_ShowPersonalbuch` | [Worker roster book](machines/ui/ui-d2-worker-roster-book.md) | native | EXACT |
 | `d2_ShowPrivilegien` | [Privilegien (office privileges) list](machines/ui/ui-d2-privilegien-dialog.md) | source | EXACT |
 | `d2_ShowServerBrowser` | [LAN server browser (multiplayer join)](machines/ui/ui-d2-server-browser.md) | native | EXACT |
 | `d2_ShowServerBrowser` | [New game, mission and network screens](machines/ui/map-ui-session.md) | native | EXACT |
@@ -1365,7 +1336,6 @@ Game functions cited as the source of a machine.
 | `d2_ShowStatusBanner` | [Town view and HUD](machines/ui/map-ui-hud.md) | source | EXACT |
 | `d2_ShowSupermap` | [Supermap debug view](machines/ui/ui-d2-supermap-dialog.md) | source | EXACT |
 | `d2_ShowTabbedSelectionDialog` | [Tabbed building or person list dialog](machines/ui/ui-d2-tabbed-selection-dialog.md) | source | EXACT |
-| `d2_ShowTechTreeEffects` | [Building upgrade effects dialog](machines/ui/ui-d2-tech-tree-effects-dialog.md) | native | EXACT |
 | `d2_ShowTitleAward` | [Office, title and council screens](machines/ui/map-ui-office.md) | source | EXACT |
 | `d2_ShowTitleAward` | [Title award popup](machines/ui/ui-d2-title-award-popup.md) | source | EXACT |
 | `d2_ShowTutorialStep` | [Tutorial cue box placement](machines/ui/ui-d2-tutorial-cue-form.md) | source | EXACT |
@@ -1414,8 +1384,6 @@ Game functions cited as the source of a machine.
 | `d2_UpdateActionPopupFocus` | [All systems of the game](machines/app/game-systems.md) | source | EXACT |
 | `d2_UpdateActionPopupFocus` | [Town view and HUD](machines/ui/map-ui-hud.md) | source | EXACT |
 | `d2_UpdateActionPopupFocus` | [User interface overview](machines/ui/ui-overview.md) | source | EXACT |
-| `d2_UpdateActiveItemSlots` | [Inventory panel item slot](machines/ui/ui-d2-inventory-item-slot.md) | source | EXACT |
-| `d2_UpdateActiveItemSlots` | [Town view and HUD](machines/ui/map-ui-hud.md) | source | EXACT |
 | `d2_UpdateAllRoutePointImages` | [Stop number on the trade route map](machines/ui/ui-d2-trade-route-stop-number.md) | source | EXACT |
 | `d2_UpdateAnimations` | [2D animation slot playback](machines/ui/ui-d2-animation-slot.md) | source | EXACT |
 | `d2_UpdateAnimations` | [User interface overview](machines/ui/ui-overview.md) | source | EXACT |
@@ -2007,7 +1975,6 @@ Game functions cited as the source of a machine.
 | `gm_BeginPlayerTurn` | [Wirtshaus dice partner chance](machines/ui/ui-d2-wirtshaus-dice-partner-chance.md) | native | EXACT |
 | `gm_CalcProzessBasePenalty` | [Court trial (Prozess)](machines/cutscenes/cut-prozess-trial.md) | source | EXACT |
 | `gm_CalcTrialTortureRounds` | [Torture during a trial (Folter)](machines/cutscenes/cut-prozess-torture.md) | source | EXACT |
-| `gm_CanCourtEntity` | [Werbung (courtship) action 0x41](machines/actions/action-courtship.md) | source | EXACT |
 | `gm_ChangePlayerIdentityImpl` | [Citizen reserved for hiring flag](machines/game-core/gm-spieler-reserved-flag.md) | source | EXACT |
 | `gm_ChangePlayerIdentityImpl` | [Heir takes over (gm_ChangePlayerIdentityImpl)](machines/game-core/gm-change-player-identity.md) | source | EXACT |
 | `gm_ChangePlayerIdentityImpl` | [Heir takes over (gm_ChangePlayerIdentityImpl)](machines/game-core/gm-change-player-identity.md) | source | EXACT |
@@ -2179,8 +2146,6 @@ Game functions cited as the source of a machine.
 | `gm_StepCityPopulation` | [City population drift](machines/game-rules/city-population.md) | source | EXACT |
 | `gm_SubObjectNoKill` | [Objekt (object) record lifecycle](machines/game-core/gm-objekt-lifecycle.md) | source | EXACT |
 | `gm_SubObjekt` | [Objekt (object) record lifecycle](machines/game-core/gm-objekt-lifecycle.md) | source | EXACT |
-| `gm_TickStampedItems` | [Rounds, time and weather](machines/game-rules/map-game-rules-time.md) | source | EXACT |
-| `gm_TickStampedItems` | [Timed special object expiry](machines/game-rules/timed-object-expiry.md) | source | EXACT |
 | `gm_TransferDynastyEstate` | [Character kind changes](machines/game-rules/entity-kind-lifecycle.md) | native | EXACT |
 | `gm_TransferEntityBuildings` | [Character kind changes](machines/game-rules/entity-kind-lifecycle.md) | native | EXACT |
 | `gm_TryRecordCrime` | [Crime report attempt](machines/game-rules/crime-report-attempt.md) | source | EXACT |
@@ -2222,8 +2187,6 @@ Game functions cited as the source of a machine.
 | `gm_UpdateWeatherAndSky` | [Lightning flash and thunder](machines/engine3d/d3-lightning-flash.md) | source | EXACT |
 | `gm_UpdateWeatherAndSky` | [Rounds, time and weather](machines/game-rules/map-game-rules-time.md) | source | EXACT |
 | `gm_UpdateWeatherWave` | [Daily weather roll](machines/game-rules/weather-day.md) | source | EXACT |
-| `gm_UseSpecialObject` | [People and dynasties](machines/game-rules/map-game-rules-people.md) | source | EXACT |
-| `gm_UseSpecialObject` | [Special object use dispatcher](machines/game-rules/special-object-use.md) | source | EXACT |
 | `gm_ValidDiceStages` | [Dice game player stage](machines/game-rules/dice-game-player-stage.md) | native | UNKNOWN |
 | `gs_AddBeweis` | [Evidence link slot (Beweis)](machines/offices/gs-evidence-link-slot.md) | source | EXACT |
 | `gs_AllocEvidenceSlot` | [Evidence link slot (Beweis)](machines/offices/gs-evidence-link-slot.md) | source | EXACT |
@@ -3033,10 +2996,47 @@ Game functions cited as the source of a machine.
 | `nt_Recv` | [Client TCP connection to the server](machines/network/net-client-connection.md) | native | EXACT |
 | `nt_Send` | [Client command send (nt_Send)](machines/network/net-client-send.md) | source | EXACT |
 | `nt_Send` | [Client TCP connection to the server](machines/network/net-client-connection.md) | source | EXACT |
+| `ob_AmtInfoMain` | [Amt (office) chamber overview menu](machines/ui/ui-d2-amt-chamber-menu.md) | source | EXACT |
+| `ob_AmtInfoOverwiew` | [Amt (office) candidates dialog](machines/ui/ui-d2-amt-candidates-dialog.md) | source | EXACT |
+| `ob_EquipPlayer` | [Worker equipment dialog](machines/ui/ui-d2-equipment-dialog.md) | source | EXACT |
+| `ob_Fest` | [Fest (feast at the residence) invitation](machines/ui/ui-d2-fest-invitation.md) | native | EXACT |
+| `ob_GebaeudeAuswirkungen` | [Building upgrade effects dialog](machines/ui/ui-d2-tech-tree-effects-dialog.md) | native | EXACT |
+| `ob_GebaeudeBrandLoeschen` | [Fire extinguish dialog](machines/ui/ui-d2-fire-extinguish-dialog.md) | source | EXACT |
+| `ob_GebaeudeBrandLoeschen` | [Fire extinguish dialog](machines/ui/ui-d2-fire-extinguish-dialog.md) | source | EXACT |
+| `ob_GebaeudeRaumErweitern` | [Room upgrade dialog](machines/ui/ui-d2-room-upgrade-dialog.md) | source | EXACT |
+| `ob_GebaeudeRaumErweitern` | [Room upgrade row state](machines/ui/ui-d2-room-upgrade-dialog-row.md) | source | EXACT |
+| `ob_HandelTransportKarrenBauen` | [New cart purchase dialog](machines/ui/ui-d2-new-cart-dialog.md) | source | EXACT |
 | `ob_HandleBepflanzung` | [All systems of the game](machines/app/game-systems.md) | source | EXACT |
 | `ob_HandleBepflanzung` | [Bepflanzung (planting) placement loop](machines/characters/ob-bepflanzung-dialog.md) | source | EXACT |
 | `ob_HandleBepflanzung` | [Bepflanzung (planting) placement loop](machines/characters/ob-bepflanzung-dialog.md) | source | EXACT |
 | `ob_HandleBepflanzung` | [Characters overview](machines/characters/characters-overview.md) | source | EXACT |
+| `ob_HandleTraining` | [Worker training and regeneration dialog](machines/ui/ui-d2-worker-training-dialog.md) | source | EXACT |
+| `ob_KarrenVerkaufen` | [Sell objects confirmation](machines/ui/ui-d2-sell-objects-dialog.md) | source | EXACT |
+| `ob_Lager` | [Lageroptionen (storage options) dialog](machines/ui/ui-d2-lager-options.md) | native | EXACT |
+| `ob_LagerNeuerSlot` | [New storage slot dialog](machines/ui/ui-d2-room-slot-dialog.md) | source | EXACT |
+| `ob_PamphletBrett` | [Schwarzes Brett (notice board) dialog: take down a pamphlet](machines/ui/ui-d2-schwarzes-brett-dialog.md) | native | EXACT |
+| `ob_Personalbuch` | [Worker roster book](machines/ui/ui-d2-worker-roster-book.md) | native | EXACT |
+| `ob_PersonalbuchBonus` | [Bonus amount dialog](machines/ui/ui-d2-bonus-amount-dialog.md) | source | EXACT |
+| `ob_PlayerStats` | [Player statistics panel tabs](machines/ui/ui-d2-player-stats-tabs.md) | source | EXACT |
+| `ob_PlayerStatsMeisterOpen` | [Books and lists](machines/ui/map-ui-books.md) | source | EXACT |
+| `ob_PlayerStatsMeisterOpen` | [Meisterliste form builder](machines/ui/ui-d2-meister-liste-dialog.md) | source | EXACT |
+| `ob_RenderTagesordnung` | [Tagesordnung (council agenda) dialog](machines/ui/ui-d2-tagesordnung-dialog.md) | source | EXACT |
+| `ob_SelectKammer` | [Amt (office) chamber overview menu](machines/ui/ui-d2-amt-chamber-menu.md) | source | EXACT |
+| `ob_StartTransport` | [Cart dispatch](machines/commands/cm-cart-transfer.md) | source | EXACT |
+| `ob_Tagesordnung_Overwiev` | [Amt (office) chamber overview menu](machines/ui/ui-d2-amt-chamber-menu.md) | source | EXACT |
+| `ob_TalentTrainieren` | [Talente (talent training) dialog](machines/ui/ui-d2-talente-dialog.md) | source | EXACT |
+| `ob_Transport` | [Handel/Transport panel (carts, storage and trade)](machines/ui/ui-d2-trade-inventory-panel.md) | native | EXACT |
+| `ob_Transport` | [Trade panel: moving goods by click](machines/ui/ui-d2-trade-inventory-transfer.md) | native | EXACT |
+| `ob_Transport` | [Trade panel: who may move goods in which direction](machines/ui/ui-d2-trade-panel-mode.md) | native | EXACT |
+| `ob_UpdateInventory` | [Inventory panel item slot](machines/ui/ui-d2-inventory-item-slot.md) | source | EXACT |
+| `ob_UpdateInventory` | [Town view and HUD](machines/ui/map-ui-hud.md) | source | EXACT |
+| `ob_UpdatePotions` | [Rounds, time and weather](machines/game-rules/map-game-rules-time.md) | source | EXACT |
+| `ob_UpdatePotions` | [Timed special object expiry](machines/game-rules/timed-object-expiry.md) | source | EXACT |
+| `ob_UseObject` | [People and dynasties](machines/game-rules/map-game-rules-people.md) | source | EXACT |
+| `ob_UseObject` | [Special object use dispatcher](machines/game-rules/special-object-use.md) | source | EXACT |
+| `ob_Werbung` | [Werbung (courtship) dialog](machines/ui/ui-d2-courtship-dialog.md) | native | EXACT |
+| `ob_WerbungChoosePartnerAction` | [Werbung (courtship) dialog](machines/ui/ui-d2-werbung-dialog.md) | source | EXACT |
+| `ob_WerbungPossibleById` | [Werbung (courtship) action 0x41](machines/actions/action-courtship.md) | source | EXACT |
 | `OpenMovieWindow` | [Movie playback client](machines/ui/ui-video-client-lifecycle.md) | native | EXACT |
 | `OpenMovieWindow` | [Surfaces, shapes and start-up](machines/ui/map-ui-drawing.md) | native | EXACT |
 | `OpenVideo` | [Movie playback client](machines/ui/ui-video-client-lifecycle.md) | native | EXACT |

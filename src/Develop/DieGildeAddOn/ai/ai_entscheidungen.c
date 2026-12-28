@@ -157,7 +157,7 @@ unsigned int amt_SelectPlayer(
 void cm_AppendPacketFieldDelta(int a, int b, int offset, void* value);
 void cm_RequestChangeAttribute(void);
 int cut_rnd(int);
-int gm_HasActiveSpecialObject(char* entity, int objId);
+int ob_PotionActive(char* entity, int objId);
 
 HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int, int, int);
 unsigned char gm_GetRangeStatId(int, int);
@@ -1180,7 +1180,7 @@ int ai_ShouldAcquitTrial(unsigned short* assessor_entity, char* trial_record)
 	accuser_entity = gm_LookupEntityRecordById(trial_event->accuser_id);
 	accused_favor = gm_CalcEntityFavor(((ENTITY_SLOT*) accused_entity)->entity_index.u16, *assessor_entity, 1) * 0.01f;
 	accuser_favor = gm_CalcEntityFavor(((ENTITY_SLOT*) accuser_entity)->entity_index.u16, *assessor_entity, 1) * 0.01f;
-	if (gm_HasActiveSpecialObject(accused_entity, 0x22e) != 0) {
+	if (ob_PotionActive(accused_entity, 0x22e) != 0) {
 		accused_favor = accused_favor + 0.1f;
 		accuser_favor = accuser_favor - 0.1f;
 	}
@@ -1262,7 +1262,7 @@ int gm_CalcProzessBasePenalty(Action* action)
 		k = 7;
 		break;
 	}
-	if (gm_HasActiveSpecialObject(v, 0x22e) != 0) {
+	if (ob_PotionActive(v, 0x22e) != 0) {
 		k--;
 	}
 	return k;

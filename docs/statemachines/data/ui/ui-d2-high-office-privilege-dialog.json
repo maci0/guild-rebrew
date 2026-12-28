@@ -81,12 +81,12 @@
     },
     {
       "id": "in-discord",
-      "label": "d2_RunAmtChamberMenu (discord)",
+      "label": "ob_SelectKammer (discord)",
       "doc": "Office chamber menu with d2_RunOfficeDiscordDialog as handler."
     },
     {
       "id": "in-feud",
-      "label": "d2_RunAmtChamberMenu (feud)",
+      "label": "ob_SelectKammer (feud)",
       "doc": "Office chamber menu with d2_RunOfficeFeudDialog as handler."
     },
     {
@@ -148,7 +148,7 @@
       "to": "in-discord",
       "guard": "grade == 0x1f || grade == 0x21",
       "calls": [
-        "d2_RunAmtChamberMenu"
+        "ob_SelectKammer"
       ],
       "doc": "These masters may sow discord in an office chamber.",
       "src": "d2_RunHighOfficePrivilegeDialog:35"
@@ -158,7 +158,7 @@
       "to": "in-feud",
       "guard": "grade == 0x20",
       "calls": [
-        "d2_RunAmtChamberMenu"
+        "ob_SelectKammer"
       ],
       "doc": "This master may try to win the favour of an office group. The callee name d2_RunOfficeFeudDialog says feud, but the action raises relations.",
       "src": "d2_RunHighOfficePrivilegeDialog:38"

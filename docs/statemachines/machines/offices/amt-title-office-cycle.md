@@ -39,7 +39,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | No title selected | `-1` | initial | None of the three title offices is up for award. amt_GetSpecialOfficeId returns 0. |  |
-| Title selected, nominees flagged |  | normal | One title office is up for award and its candidates are chosen. amt_GetSpecialOfficeId returns the title role. d2_RunTagesordnungDialog reads it for the Tagesordnung (agenda). |  |
+| Title selected, nominees flagged |  | normal | One title office is up for award and its candidates are chosen. amt_GetSpecialOfficeId returns the title role. ob_RenderTagesordnung reads it for the Tagesordnung (agenda). |  |
 | Old title holder removed |  | normal | The title is free and waits for the ruler's choice among the nominees. |  |
 
 ## Transitions

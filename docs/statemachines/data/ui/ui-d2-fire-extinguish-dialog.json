@@ -8,14 +8,14 @@
   "summary": "Offered on a burning Gebaeude (building). Three efforts cost 1, 2 or 4 action points and put the fire out with a chance of 20, 50 or 80 percent. The dialog closes by itself when the fire ends or the building is gone.",
   "sources": [
     {
-      "function": "d2_RunFireExtinguishDialog",
+      "function": "ob_GebaeudeBrandLoeschen",
       "module": "GOLDTL",
       "va": "0x005c3cc0",
       "status": "RELOC",
       "basis": "source"
     },
     {
-      "function": "d2_RunFireExtinguishDialog",
+      "function": "ob_GebaeudeBrandLoeschen",
       "module": "GOLD",
       "va": "0x005b83f0",
       "status": "RELOC",
@@ -67,7 +67,7 @@
   "events": [
     {
       "id": "open",
-      "label": "d2_RunFireExtinguishDialog(building)",
+      "label": "ob_GebaeudeBrandLoeschen(building)",
       "doc": "The game calls this function."
     },
     {
@@ -125,7 +125,7 @@
         "main_RunFrameLoop"
       ],
       "doc": "The player clicks a burning building.",
-      "src": "d2_RunFireExtinguishDialog:14"
+      "src": "ob_GebaeudeBrandLoeschen:14"
     },
     {
       "from": "ask",
@@ -133,7 +133,7 @@
       "event": "click-effort",
       "guard": "!can_act",
       "doc": "Not enough action points for this effort.",
-      "src": "d2_RunFireExtinguishDialog:55"
+      "src": "ob_GebaeudeBrandLoeschen:55"
     },
     {
       "from": "ask",
@@ -152,7 +152,7 @@
         "sv_MessageBox"
       ],
       "doc": "The attempt succeeds: the fire Handlung (type 0x4f) of this building is ended and a success box is shown. If no type 0x4f Handlung of this building is found, nothing is ended and no box appears, but the points are spent and the dialog still closes.",
-      "src": "d2_RunFireExtinguishDialog:68"
+      "src": "ob_GebaeudeBrandLoeschen:68"
     },
     {
       "from": "ask",
@@ -166,21 +166,21 @@
         "sv_MessageBox"
       ],
       "doc": "The attempt fails; text 0x17f8 says so and the player may try again.",
-      "src": "d2_RunFireExtinguishDialog:84"
+      "src": "ob_GebaeudeBrandLoeschen:84"
     },
     {
       "from": "ask",
       "to": "closed",
       "event": "click-cancel",
       "doc": "The player presses the cancel button.",
-      "src": "d2_RunFireExtinguishDialog:89"
+      "src": "ob_GebaeudeBrandLoeschen:89"
     },
     {
       "from": "ask",
       "to": "closed",
       "event": "right-click",
       "doc": "The player right clicks, which dismisses the dialog.",
-      "src": "d2_RunFireExtinguishDialog:31"
+      "src": "ob_GebaeudeBrandLoeschen:31"
     },
     {
       "from": "ask",
@@ -190,12 +190,12 @@
         "gm_SearchTable67"
       ],
       "doc": "The fire has ended or the building is gone, so there is nothing left to put out. The dialog closes itself.",
-      "src": "d2_RunFireExtinguishDialog:27"
+      "src": "ob_GebaeudeBrandLoeschen:27"
     }
   ],
   "notes": [
     "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
-    "The scan listed this file for a state write; it is the Handlung field pending_command_id (d2_RunFireExtinguishDialog:74), not dialog state.",
-    "One frame is pumped with main_RunFrameLoop(0, 0x677c7) before the loop starts (d2_RunFireExtinguishDialog:24). GoldTL and GoldDETL only."
+    "The scan listed this file for a state write; it is the Handlung field pending_command_id (ob_GebaeudeBrandLoeschen:74), not dialog state.",
+    "One frame is pumped with main_RunFrameLoop(0, 0x677c7) before the loop starts (ob_GebaeudeBrandLoeschen:24). GoldTL and GoldDETL only."
   ]
 }

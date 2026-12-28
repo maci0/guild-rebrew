@@ -693,7 +693,7 @@
     "reason": "Tutorial chapter checklist: OK is enabled only while a chapter is ticked; OK writes the five ticks to d2_CompletedTutorialFlags, which d2_StartTutorial reads, and returns 1 if any is set."
   },
   {
-    "functions": ["d2_ChooseWappen"],
+    "functions": ["ob_ChooseWappenInGame"],
     "verdict": "part-of",
     "machine": "ui-d2-world-hud-loop",
     "reason": "District (Wappen) picker: disables districts already held by another player, and on confirm sets the player's district (+0x54) through a sync command and, if it is still free, sends system message 0x0d."
@@ -902,10 +902,10 @@
     "reason": "Modal yes/no for an ambush on a named route; on yes sends a 0x48 order with the selected characters unless such an action already exists."
   },
   {
-    "functions": ["d2_ConfirmUseObjekt"],
+    "functions": ["ob_UseInventory"],
     "verdict": "part-of",
     "machine": "special-object-use",
-    "reason": "Modal buy-or-use dialog for a special object; on confirm calls gm_UseSpecialObject, the sell button sells the marked inventory items after a second confirm."
+    "reason": "Modal buy-or-use dialog for a special object; on confirm calls ob_UseObject, the sell button sells the marked inventory items after a second confirm."
   },
   {
     "functions": ["shp_ConvertShapeBank"],
@@ -960,7 +960,7 @@
     "reason": "Claims a free entry of the 128 UI field records (reporting when full), fills its size and digit format, adds a resource reference and allocates its 0x41 element."
   },
   {
-    "functions": ["d2_CreateGebaeudeListPanel"],
+    "functions": ["ob_PlayerStatsGebOpen"],
     "verdict": "part-of",
     "machine": "ui-d2-player-stats-tabs",
     "reason": "Loads the building list panel, fills d2_PlayerStatsBuildingCount with the local player's buildings and adds its scroll bar."

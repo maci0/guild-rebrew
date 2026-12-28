@@ -73,7 +73,7 @@
     },
     {
       "id": "in-personalbuch",
-      "label": "d2_ShowPersonalbuch",
+      "label": "ob_Personalbuch",
       "doc": "Nested call. The menu loop resumes when it returns."
     },
     {
@@ -119,7 +119,7 @@
       "to": "in-personalbuch",
       "event": "click-personalbuch",
       "calls": [
-        "d2_ShowPersonalbuch"
+        "ob_Personalbuch"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
       "src": "d2_RunGildeInfoHud:17"

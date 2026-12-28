@@ -78,7 +78,7 @@
       "id": "armed",
       "label": "0 Requested: courtship running",
       "kind": "final",
-      "doc": "The courtship is running: step count and random event scores are fixed, and the first step is due in one day. Due time now + 24 hours, f_56 = 8, f_58 = 0, byte +0xb8 = 0, byte +0xb9 = gm_CalcWerbungSteps(f_ac, f_b0), bytes +0xba and +0xbb = 0, pending_command_id = -1.",
+      "doc": "The courtship is running: step count and random event scores are fixed, and the first step is due in one day. Due time now + 24 hours, f_56 = 8, f_58 = 0, byte +0xb8 = 0, byte +0xb9 = ob_calc_WerbungsDauer(f_ac, f_b0), bytes +0xba and +0xbb = 0, pending_command_id = -1.",
       "value": "0"
     }
   ],
@@ -143,7 +143,7 @@
         "he_StartHandlungSearch",
         "he_fn_Handlung",
         "gm_AddTime",
-        "gm_CalcWerbungSteps",
+        "ob_calc_WerbungsDauer",
         "he_RollTripletEventScores",
         "cm_SendSetHE"
       ],

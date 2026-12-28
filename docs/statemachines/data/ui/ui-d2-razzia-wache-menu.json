@@ -30,12 +30,12 @@
       "init": 0,
       "values": {
         "0": "none",
-        "1": "d2_ShowLagerOptions",
-        "2": "d2_RunEquipmentDialog",
+        "1": "ob_Lager",
+        "2": "ob_EquipPlayer",
         "3": "d2_OpenRazziaDialog",
         "4": "d2_StartThievesGuildSpyPicker",
         "5": "d2_RunDiebesgildeInfoDialog",
-        "6": "d2_OpenTransportPanel"
+        "6": "ob_TransportNormal"
       },
       "doc": "Last dialog started."
     }
@@ -125,7 +125,7 @@
       ],
       "src": "d2_RunRazziaWacheMenu:37",
       "calls": [
-        "d2_ShowLagerOptions"
+        "ob_Lager"
       ],
       "doc": "Opens the storage options of the selected building. Second argument is sv_SelectedBuilding+0x14."
     },
@@ -139,7 +139,7 @@
       ],
       "src": "d2_RunRazziaWacheMenu:40",
       "calls": [
-        "d2_RunEquipmentDialog"
+        "ob_EquipPlayer"
       ],
       "doc": "Opens the equipment dialog to arm the guards."
     },
@@ -195,7 +195,7 @@
       ],
       "src": "d2_RunRazziaWacheMenu:52",
       "calls": [
-        "d2_OpenTransportPanel"
+        "ob_TransportNormal"
       ],
       "doc": "Opens the transport panel to load a cart of this building."
     },

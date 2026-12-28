@@ -76,7 +76,7 @@
       "basis": "source"
     },
     {
-      "function": "d2_UpdateActiveItemSlots",
+      "function": "ob_UpdateInventory",
       "module": "GOLDTL",
       "va": "0x005c5e70",
       "basis": "source"

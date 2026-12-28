@@ -61,7 +61,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_UseSpecialObject returned 1."
+      "doc": "ob_UseObject returned 1."
     },
     {
       "name": "direction",
@@ -178,8 +178,8 @@
         "effect_sign = direction == 1 ? 2 : (direction == -1 ? -1 : 0)"
       ],
       "calls": [
-        "gm_LookupSpecialObject",
-        "gm_UseSpecialObject"
+        "ob_ObjectIsPotion",
+        "ob_UseObject"
       ],
       "returns": "0x1c",
       "doc": "The character uses the item. The routine reports method 0x1c (use object for Ansehen), not 0x48.",

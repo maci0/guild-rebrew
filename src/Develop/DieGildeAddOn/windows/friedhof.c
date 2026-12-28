@@ -512,7 +512,7 @@ extern int d2_SelectedEntityUiFlags;
 extern int sv_ClickedObjekt;
 extern int gm_AllEntitiesControllable;
 int RegisterStatusText(char*, int, int);
-void d2_OpenTransportPanel(int);
+void ob_TransportNormal(int);
 void* d2_OpenTargetPicker(void*, char*, int, int);
 /* SIZE 0x8 */
 int amt_SelectBuilding(
@@ -528,7 +528,7 @@ int gv_FindEntityGraveSlot(int a, unsigned char** out1, void** out2);
 int d2_ShowFriedhofGehilfenDialog();
 extern void d2_RunFriedhofKapelleMenu(char* e);
 unsigned int lc_HandleProduktion();
-void d2_ShowLagerOptions(unsigned char* buildingRecord, int ownerEntityId);
+void ob_Lager(unsigned char* buildingRecord, int ownerEntityId);
 void d2_OpenMeisterbriefDialog(char*);
 int gm_GetSeason(pos14_7f4c00*);
 int gm_MapBuildingCatToGuildSlot(int);
@@ -2885,7 +2885,7 @@ void d2_RunFriedhofActions(int arg)
 					d2_RunLiegeplanDialog(arg);
 				}
 				else if (sv_ClickedObjekt == transportAction) {
-					d2_OpenTransportPanel(arg);
+					ob_TransportNormal(arg);
 				}
 			}
 			if ((d2_SelectedEntityUiFlags & 0x80) != 0 && sv_ClickedObjekt == rentGraveAction) {
@@ -3393,7 +3393,7 @@ void d2_RunFriedhofKapelleMenu(char* e)
 				lc_HandleProduktion(e);
 			}
 			else if (sv_ClickedObjekt == r2) {
-				d2_OpenTransportPanel((int) e);
+				ob_TransportNormal((int) e);
 			}
 			else if (sv_ClickedObjekt == r3) {
 				d2_OpenMeisterbriefDialog(e);
@@ -3402,7 +3402,7 @@ void d2_RunFriedhofKapelleMenu(char* e)
 				d2_RunPersonalbuchDialog(e, "ob_GEHILFENBUCH");
 			}
 			else if (sv_ClickedObjekt == r5) {
-				d2_ShowLagerOptions(e, *(int*) (e + 0x5d));
+				ob_Lager(e, *(int*) (e + 0x5d));
 			}
 		}
 	}

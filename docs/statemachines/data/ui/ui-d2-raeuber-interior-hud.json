@@ -51,11 +51,11 @@
       "init": 0,
       "values": {
         "0": "none",
-        "1": "d2_ShowLagerOptions",
-        "2": "d2_RunGelageDialog",
-        "3": "d2_OpenTransportPanel",
-        "4": "d2_RunEquipmentDialog",
-        "5": "d2_RunWorkerTrainingDialog",
+        "1": "ob_Lager",
+        "2": "ob_Gelage",
+        "3": "ob_TransportNormal",
+        "4": "ob_EquipPlayer",
+        "5": "ob_HandleTraining",
         "6": "d2_OpenUeberfallDialog",
         "7": "d2_SelectPickpocketTarget",
         "8": "d2_SelectSchutzgeldTarget",
@@ -180,7 +180,7 @@
       ],
       "src": "d2_RunRaeuberInteriorHud:58",
       "calls": [
-        "d2_ShowLagerOptions"
+        "ob_Lager"
       ],
       "doc": "Opens the storage options of this building so goods can be moved in and out."
     },
@@ -194,7 +194,7 @@
       ],
       "src": "d2_RunRaeuberInteriorHud:61",
       "calls": [
-        "d2_RunGelageDialog"
+        "ob_Gelage"
       ],
       "doc": "Opens the feast dialog, where the gang is treated to a drinking bout."
     },
@@ -208,7 +208,7 @@
       ],
       "src": "d2_RunRaeuberInteriorHud:64",
       "calls": [
-        "d2_OpenTransportPanel"
+        "ob_TransportNormal"
       ],
       "doc": "Opens the transport panel to load a cart of this building."
     },
@@ -222,7 +222,7 @@
       ],
       "src": "d2_RunRaeuberInteriorHud:67",
       "calls": [
-        "d2_RunEquipmentDialog"
+        "ob_EquipPlayer"
       ],
       "doc": "Opens the equipment dialog to arm the robbers."
     },
@@ -236,7 +236,7 @@
       ],
       "src": "d2_RunRaeuberInteriorHud:70",
       "calls": [
-        "d2_RunWorkerTrainingDialog"
+        "ob_HandleTraining"
       ],
       "doc": "Opens the worker training dialog. The archery target is one of three ways into it."
     },
@@ -250,7 +250,7 @@
       ],
       "src": "d2_RunRaeuberInteriorHud:70",
       "calls": [
-        "d2_RunWorkerTrainingDialog"
+        "ob_HandleTraining"
       ],
       "doc": "Opens the worker training dialog. The straw dummy is one of three ways into it."
     },
@@ -264,7 +264,7 @@
       ],
       "src": "d2_RunRaeuberInteriorHud:70",
       "calls": [
-        "d2_RunWorkerTrainingDialog"
+        "ob_HandleTraining"
       ],
       "doc": "Opens the worker training dialog. Why the rest spot shares it with the two training objects is not clear here."
     },

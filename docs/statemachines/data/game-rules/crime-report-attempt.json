@@ -203,7 +203,7 @@
       "doc": "The Skull Candle (object 0x22a) saves the culprit half of the time; its help text says half of the crimes committed while it works are forgotten.",
       "src": "gm_TryRecordCrime:61",
       "calls": [
-        "gm_HasActiveSpecialObject",
+        "ob_PotionActive",
         "gm_RandomFloat01"
       ]
     },

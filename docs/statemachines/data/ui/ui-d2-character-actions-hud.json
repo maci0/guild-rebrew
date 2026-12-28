@@ -105,12 +105,12 @@
     },
     {
       "id": "in-verhandeln",
-      "label": "d2_RunTalenteDialog(e, mode, 0)",
+      "label": "ob_TalentTrainieren(e, mode, 0)",
       "doc": "Nested call. The menu loop resumes when it returns."
     },
     {
       "id": "in-handwerk",
-      "label": "d2_RunTalenteDialog(e, mode, 1)",
+      "label": "ob_TalentTrainieren(e, mode, 1)",
       "doc": "Nested call. The menu loop resumes when it returns."
     },
     {
@@ -162,7 +162,7 @@
       "event": "click-verhandeln",
       "guard": "tutorial_action8",
       "calls": [
-        "d2_RunTalenteDialog(e, mode, 0)"
+        "ob_TalentTrainieren(e, mode, 0)"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
       "src": "d2_RunCharacterActionsHud:33"
@@ -173,7 +173,7 @@
       "event": "click-handwerk",
       "guard": "tutorial_action8",
       "calls": [
-        "d2_RunTalenteDialog(e, mode, 1)"
+        "ob_TalentTrainieren(e, mode, 1)"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
       "src": "d2_RunCharacterActionsHud:36"

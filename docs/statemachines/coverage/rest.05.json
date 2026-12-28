@@ -788,7 +788,7 @@
     "functions": ["gm_SpecialObjectOffers"],
     "verdict": "part-of",
     "machine": "special-object-use",
-    "reason": "Defines gm_SpecialObjectOffers, the 66 entry table of special objects with reuse delay, crime kind, AI weight, blocking flag, effect handler, text id and level that gm_UseSpecialObject reads."
+    "reason": "Defines gm_SpecialObjectOffers, the 66 entry table of special objects with reuse delay, crime kind, AI weight, blocking flag, effect handler, text id and level that ob_UseObject reads."
   },
   {
     "functions": [
@@ -1008,10 +1008,10 @@
     "reason": "Handler that ignores its three arguments and returns 1."
   },
   {
-    "functions": ["d2_OpenEntityQuickSlots"],
+    "functions": ["ob_OpenInventory"],
     "verdict": "part-of",
     "machine": "ui-window-lifecycle",
-    "reason": "Gold twin of d2_OpenEntityQuickSlots: when no inventory panel window is open (id -1) it clears the six item buttons, remembers the person and creates the panel child window with its frame and caption."
+    "reason": "Gold twin of ob_OpenInventory: when no inventory panel window is open (id -1) it clears the six item buttons, remembers the person and creates the panel child window with its frame and caption."
   },
   {
     "functions": ["d2_NoOp"],

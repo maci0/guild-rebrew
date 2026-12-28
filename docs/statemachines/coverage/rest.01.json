@@ -11,7 +11,7 @@
     "reason": "GOLD group check that accepts the office application command when amt_ChkAmtsbewerbung on its payload returns 0."
   },
   {
-    "functions": ["cm_CompleteAction0x0f"],
+    "functions": ["ob_AbortTransport"],
     "verdict": "part-of",
     "machine": "he-run-transport",
     "reason": "Finds the transport action (kind 0x0f) of the given entity, sets its due time +0x52 to gm_GameTime and sends it with cm_SendSetHE so it runs on the next tick."

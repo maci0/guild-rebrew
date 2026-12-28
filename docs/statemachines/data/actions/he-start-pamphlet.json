@@ -45,7 +45,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "gm_HasActiveSpecialObject(target, 0x15c) != 0."
+      "doc": "ob_PotionActive(target, 0x15c) != 0."
     },
     {
       "name": "charged",
@@ -158,7 +158,7 @@
         "gm_TryRecordCrime",
         "gm_RandomMod",
         "gm_GetEntitySkill",
-        "gm_HasActiveSpecialObject",
+        "ob_PotionActive",
         "cm_SendSetHE",
         "msg_PamphletSchutzkreutz"
       ],
@@ -182,7 +182,7 @@
         "gm_TryRecordCrime",
         "gm_RandomMod",
         "gm_GetEntitySkill",
-        "gm_HasActiveSpecialObject",
+        "ob_PotionActive",
         "msg_PamphletTarget",
         "cm_SendSetHE"
       ],

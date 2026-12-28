@@ -61,9 +61,9 @@ stateDiagram-v2
 | 2 | Not yet classified | setup | `own` | Own building | The building is the player's own. | `free = 1` |  | `0x005bada3` |
 | 3 | Not yet classified | setup | `market` | Market | A foreign building of the market kind: priced trade in both directions. | `priced = 1`<br>`deliver = 1` | `gm_StartFilteredEntitySearch` `gm_CalcLevelProductionBonus` `d2_SetSlotVisibility` | `0x005bae4e` |
 | 4 | Not yet classified | setup |  | Foreign building | Any other foreign building accepts deliveries only. | `deliver = 1` | `d2_SetSlotVisibility` | `0x005bae4e` |
-| 5 | any state | frame | `own` | Own building | The own building is always usable, open or not. The test for special object 0x299 runs after the owner test in every case (0x005bb21d), so its holder also gets the delivery right here. | `free = 1`<br>`deliver = permit ? 1 : deliver` | `lc_BetriebOffen` `gm_HasActiveSpecialObject` | `0x005bb193` |
-| 6 | any state | frame | `!open` | Foreign building, closed | A foreign building that closed for the night stops all trade while the panel is up. Only the holder of special object 0x299 may still deliver. | `priced = 0`<br>`deliver = permit`<br>`free = 0` | `lc_BetriebOffen` `gm_HasActiveSpecialObject` | `0x005bb193` |
-| 7 | any state | frame | `market` | Market | The open market keeps priced trade in both directions. | `priced = 1`<br>`deliver = 1` | `lc_BetriebOffen` `gm_HasActiveSpecialObject` | `0x005bb193` |
+| 5 | any state | frame | `own` | Own building | The own building is always usable, open or not. The test for special object 0x299 runs after the owner test in every case (0x005bb21d), so its holder also gets the delivery right here. | `free = 1`<br>`deliver = permit ? 1 : deliver` | `lc_BetriebOffen` `ob_PotionActive` | `0x005bb193` |
+| 6 | any state | frame | `!open` | Foreign building, closed | A foreign building that closed for the night stops all trade while the panel is up. Only the holder of special object 0x299 may still deliver. | `priced = 0`<br>`deliver = permit`<br>`free = 0` | `lc_BetriebOffen` `ob_PotionActive` | `0x005bb193` |
+| 7 | any state | frame | `market` | Market | The open market keeps priced trade in both directions. | `priced = 1`<br>`deliver = 1` | `lc_BetriebOffen` `ob_PotionActive` | `0x005bb193` |
 | 8 | Import counter | frame |  | Import counter | The open counter is a foreign building, so the per frame test adds the delivery right to the import setup. | `deliver = 1` | `lc_BetriebOffen` | `0x005bb193` |
 | 9 | any state | frame |  | Foreign building | An open foreign building accepts deliveries. | `deliver = 1` | `lc_BetriebOffen` | `0x005bb193` |
 
@@ -91,7 +91,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunTradeInventoryPanel` | native disassembly | EXACT | GOLDTL `0x005ba910` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
+| `ob_Transport` | native disassembly | EXACT | GOLDTL `0x005ba910` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
 
 ## Notes
 

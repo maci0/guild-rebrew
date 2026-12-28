@@ -72,23 +72,23 @@
     },
     {
       "id": "in-lager",
-      "label": "In d2_ShowLagerOptions",
-      "doc": "The player is inside the screen opened by d2_ShowLagerOptions. The room HUD is suspended until that screen ends."
+      "label": "In ob_Lager",
+      "doc": "The player is inside the screen opened by ob_Lager. The room HUD is suspended until that screen ends."
     },
     {
       "id": "in-transport",
-      "label": "In d2_OpenTransportPanel",
-      "doc": "The player is inside the screen opened by d2_OpenTransportPanel. The room HUD is suspended until that screen ends."
+      "label": "In ob_TransportNormal",
+      "doc": "The player is inside the screen opened by ob_TransportNormal. The room HUD is suspended until that screen ends."
     },
     {
       "id": "in-ausruesten",
-      "label": "In d2_RunEquipmentDialog",
-      "doc": "The player is inside the screen opened by d2_RunEquipmentDialog. The room HUD is suspended until that screen ends."
+      "label": "In ob_EquipPlayer",
+      "doc": "The player is inside the screen opened by ob_EquipPlayer. The room HUD is suspended until that screen ends."
     },
     {
       "id": "in-regen",
-      "label": "In d2_RunWorkerTrainingDialog",
-      "doc": "The player is inside the screen opened by d2_RunWorkerTrainingDialog. The room HUD is suspended until that screen ends."
+      "label": "In ob_HandleTraining",
+      "doc": "The player is inside the screen opened by ob_HandleTraining. The room HUD is suspended until that screen ends."
     },
     {
       "id": "closed",
@@ -107,9 +107,9 @@
         "opened = 1"
       ],
       "calls": [
-        "d2_ShowLagerOptions"
+        "ob_Lager"
       ],
-      "doc": "The player clicked contact_LAGER (storage) while it is offered, so the game opens d2_ShowLagerOptions on top of the room view.",
+      "doc": "The player clicked contact_LAGER (storage) while it is offered, so the game opens ob_Lager on top of the room view.",
       "src": "d2_RunWachstubeMenu:28"
     },
     {
@@ -128,9 +128,9 @@
         "opened = 2"
       ],
       "calls": [
-        "d2_OpenTransportPanel"
+        "ob_TransportNormal"
       ],
-      "doc": "The player clicked contact_TRANSPORT while it is offered, so the game opens d2_OpenTransportPanel on top of the room view.",
+      "doc": "The player clicked contact_TRANSPORT while it is offered, so the game opens ob_TransportNormal on top of the room view.",
       "src": "d2_RunWachstubeMenu:31"
     },
     {
@@ -149,9 +149,9 @@
         "opened = 3"
       ],
       "calls": [
-        "d2_RunEquipmentDialog"
+        "ob_EquipPlayer"
       ],
-      "doc": "The player clicked contact_AUSRUESTEN (equip) while it is offered, so the game opens d2_RunEquipmentDialog on top of the room view.",
+      "doc": "The player clicked contact_AUSRUESTEN (equip) while it is offered, so the game opens ob_EquipPlayer on top of the room view.",
       "src": "d2_RunWachstubeMenu:34"
     },
     {
@@ -170,9 +170,9 @@
         "opened = 4"
       ],
       "calls": [
-        "d2_RunWorkerTrainingDialog"
+        "ob_HandleTraining"
       ],
-      "doc": "The player clicked contact_REGENERATION while it is offered, so the game opens d2_RunWorkerTrainingDialog on top of the room view.",
+      "doc": "The player clicked contact_REGENERATION while it is offered, so the game opens ob_HandleTraining on top of the room view.",
       "src": "d2_RunWachstubeMenu:37"
     },
     {

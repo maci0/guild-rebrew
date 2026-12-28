@@ -49,19 +49,19 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not open | open |  | Stock check | The game calls the function, which starts this dialog. | `ret = 0` | `sv_CompareSpielerWaehrung` | `d2_RunBonusAmountDialog:10` |
-| 1 | Stock check | automatic | `!can_pay` | Returned 0 | The player holds less than 0x140 of the town currency. sv_CompareSpielerWaehrung shows text 0x75 (not enough money) in a message box, no form is created and 0 is returned. |  |  | `d2_RunBonusAmountDialog:11` |
-| 2 | Stock check | automatic |  | Slider shown | The player has enough money, so the slider box appears. |  | `d2_LoadForm` `d2_SetElementValue` `d2_CenterDialogWindows` `main_RunFrameLoop` | `d2_RunBonusAmountDialog:14` |
-| 3 | Slider shown | click-accept |  | Amount returned | The player confirms the amount shown on the slider. | `ret = slider` | `sv_MessageBox` `d2_GetControlValue` `d2_DestroyForm` | `d2_RunBonusAmountDialog:51` |
-| 4 | Slider shown | click-cancel |  | Returned 0 | The player presses the cancel button. | `ret = 0` | `d2_DestroyForm` | `d2_RunBonusAmountDialog:40` |
-| 5 | Slider shown | key-esc |  | Returned 0 | The player presses Esc (key byte at io_RightButtonReleased + 0x1070 equals scancode 1). The dialog closes and no bonus is paid. | `ret = 0` | `d2_DestroyForm` | `d2_RunBonusAmountDialog:43` |
-| 6 | Slider shown | right-click |  | Returned 0 | The player right clicks, which dismisses the dialog. |  | `d2_DestroyForm` | `d2_RunBonusAmountDialog:55` |
+| 0 | Not open | open |  | Stock check | The game calls the function, which starts this dialog. | `ret = 0` | `sv_CompareSpielerWaehrung` | `ob_PersonalbuchBonus:10` |
+| 1 | Stock check | automatic | `!can_pay` | Returned 0 | The player holds less than 0x140 of the town currency. sv_CompareSpielerWaehrung shows text 0x75 (not enough money) in a message box, no form is created and 0 is returned. |  |  | `ob_PersonalbuchBonus:11` |
+| 2 | Stock check | automatic |  | Slider shown | The player has enough money, so the slider box appears. |  | `d2_LoadForm` `d2_SetElementValue` `d2_CenterDialogWindows` `main_RunFrameLoop` | `ob_PersonalbuchBonus:14` |
+| 3 | Slider shown | click-accept |  | Amount returned | The player confirms the amount shown on the slider. | `ret = slider` | `sv_MessageBox` `d2_GetControlValue` `d2_DestroyForm` | `ob_PersonalbuchBonus:51` |
+| 4 | Slider shown | click-cancel |  | Returned 0 | The player presses the cancel button. | `ret = 0` | `d2_DestroyForm` | `ob_PersonalbuchBonus:40` |
+| 5 | Slider shown | key-esc |  | Returned 0 | The player presses Esc (key byte at io_RightButtonReleased + 0x1070 equals scancode 1). The dialog closes and no bonus is paid. | `ret = 0` | `d2_DestroyForm` | `ob_PersonalbuchBonus:43` |
+| 6 | Slider shown | right-click |  | Returned 0 | The player right clicks, which dismisses the dialog. |  | `d2_DestroyForm` | `ob_PersonalbuchBonus:55` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `open` | d2_RunBonusAmountDialog() | The game calls this function. |
+| `open` | ob_PersonalbuchBonus() | The game calls this function. |
 | `click-accept` | Accept button (action 2) | d2_DialogButtonAction is -1 when idle, 2 for the accept button (0 in the GOLD build) and 1 for the cancel button. |
 | `click-cancel` | Cancel button (action 1) | The player presses the cancel button. d2_DialogButtonAction is 1. |
 | `key-esc` | Esc (scancode 1) | The player presses Esc. |
@@ -79,10 +79,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunBonusAmountDialog` | C source | EXACT | GOLDTL `0x005b8760` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
+| `ob_PersonalbuchBonus` | C source | EXACT | GOLDTL `0x005b8760` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
 
 ## Notes
 
 - A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
-- GOLD tests the accept action against 0 instead of 2 (d2_RunBonusAmountDialog:34).
-- If the first main_RunFrameLoop call returns 0 the form is destroyed at once and 0 is returned (d2_RunBonusAmountDialog:25).
+- GOLD tests the accept action against 0 instead of 2 (ob_PersonalbuchBonus:34).
+- If the first main_RunFrameLoop call returns 0 the form is destroyed at once and 0 is returned (ob_PersonalbuchBonus:25).

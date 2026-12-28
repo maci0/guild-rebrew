@@ -390,7 +390,7 @@
         "gm_FindOrCreateEntitySlot",
         "gm_FindEntityActiveItem",
         "cm_RequestChangeBits",
-        "gm_HasActiveSpecialObject"
+        "ob_PotionActive"
       ],
       "doc": "The unit moves into range or strikes (cut command 2, START_COMBAT_ATTACK). Once a melee attacker is in range, hit or miss, a target whose own task record is free and whose active item still has charges gets a counter attack order (only when cut_ActivePlayerEntity +4 equals the value at 0x0068b79c, cut_CombatActive in the C).",
       "src": "0x004d969f"

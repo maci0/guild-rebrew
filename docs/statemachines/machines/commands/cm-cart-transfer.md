@@ -50,20 +50,20 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | dispatch |  | End running cart actions | The player sends a cart from one building to another. | `ret = 0` | `he_StartHandlungSearch` `he_fn_Handlung` | `cm_DispatchCartTransfer:9` |
-| 1 | End running cart actions | automatic | `!allowed` | Not allowed, returns 0 | The tutorial script refuses the destination. |  |  | `cm_DispatchCartTransfer:13` |
-| 2 | End running cart actions | automatic |  | Transport action requested | The trip is allowed, so the cart gets its transport order. |  | `gm_AddTime` `cm_SendCopyEntityData` | `cm_DispatchCartTransfer:27` |
-| 3 | Transport action requested | automatic | `escorts != 0` | Escort fee charged | The cart has escorts, which cost money by cart value and number of guards. | `ret = fee` | `gm_CalcEntityInventoryStats` `gm_CalcEscortCost` `cm_RequestTransferCurrencyNoKill` | `cm_DispatchCartTransfer:31` |
-| 4 | Transport action requested | automatic |  | No escort, no fee | The cart travels without guards, so there is nothing to pay. |  |  | `cm_DispatchCartTransfer:38` |
-| 5 | Escort fee charged | return |  | Idle | The caller learns the escort fee, or 0. |  |  | `cm_DispatchCartTransfer:42` |
-| 6 | No escort, no fee | return |  | Idle | The caller learns the escort fee, or 0. |  |  | `cm_DispatchCartTransfer:42` |
-| 7 | Not allowed, returns 0 | return |  | Idle | The caller learns the escort fee, or 0. |  |  | `cm_DispatchCartTransfer:42` |
+| 0 | Idle | dispatch |  | End running cart actions | The player sends a cart from one building to another. | `ret = 0` | `he_StartHandlungSearch` `he_fn_Handlung` | `ob_StartTransport:9` |
+| 1 | End running cart actions | automatic | `!allowed` | Not allowed, returns 0 | The tutorial script refuses the destination. |  |  | `ob_StartTransport:13` |
+| 2 | End running cart actions | automatic |  | Transport action requested | The trip is allowed, so the cart gets its transport order. |  | `gm_AddTime` `cm_SendCopyEntityData` | `ob_StartTransport:27` |
+| 3 | Transport action requested | automatic | `escorts != 0` | Escort fee charged | The cart has escorts, which cost money by cart value and number of guards. | `ret = fee` | `gm_CalcEntityInventoryStats` `gm_CalcEscortCost` `cm_RequestTransferCurrencyNoKill` | `ob_StartTransport:31` |
+| 4 | Transport action requested | automatic |  | No escort, no fee | The cart travels without guards, so there is nothing to pay. |  |  | `ob_StartTransport:38` |
+| 5 | Escort fee charged | return |  | Idle | The caller learns the escort fee, or 0. |  |  | `ob_StartTransport:42` |
+| 6 | No escort, no fee | return |  | Idle | The caller learns the escort fee, or 0. |  |  | `ob_StartTransport:42` |
+| 7 | Not allowed, returns 0 | return |  | Idle | The caller learns the escort fee, or 0. |  |  | `ob_StartTransport:42` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `dispatch` | cm_DispatchCartTransfer(player, cart, origin, dest) | The player or the AI sends a cart on a trip. |
+| `dispatch` | ob_StartTransport(player, cart, origin, dest) | The player or the AI sends a cart on a trip. |
 | `return` | return to caller | The function has finished and control goes back to its caller. |
 
 ## Variables
@@ -79,10 +79,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cm_DispatchCartTransfer` | C source | EXACT | GOLDTL `0x005b9df0` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
+| `ob_StartTransport` | C source | EXACT | GOLDTL `0x005b9df0` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
 
 ## Notes
 
-- For the local player the function also calls d2_DispatchTutorialInput(0x24, dest, 0, 0) (cm_DispatchCartTransfer:38-40).
+- For the local player the function also calls d2_DispatchTutorialInput(0x24, dest, 0, 0) (ob_StartTransport:38-40).
 - The escort count is also stored in cm_LastCartEscortCount.
 - cm_SendCopyEntityData is an inherited name. Here it sends an action message.

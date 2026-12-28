@@ -194,8 +194,8 @@ int prv_EvalPriv(int k, char* e, Query* q);
 extern int vfs_RootDir;
 OBJECT_INSTANCE* gm_ff_Objekt(int, int, int, int);
 OBJECT_INSTANCE* gm_fn_Objekt(void);
-Def* gm_LookupSpecialObject(int id);
-int gm_HasActiveSpecialObject(char* e, int id);
+Def* ob_ObjectIsPotion(int id);
+int ob_PotionActive(char* e, int id);
 /* SIZE 0x50 */
 extern char* ai_FeudTargetEntity;
 int gm_MatchesTargetFilter(unsigned short, unsigned short, void*, int);
@@ -1361,7 +1361,7 @@ void amt_GetPlayerInventoryInfo(char* entity, int slotCount, Slot* slots, Counts
 		counts->total++;
 		for (i = 0; i < slotCount; i++) {
 			if (*(unsigned short*) it == slots[i].id) {
-				d = gm_LookupSpecialObject(*(unsigned short*) it);
+				d = ob_ObjectIsPotion(*(unsigned short*) it);
 				if (d == 0) {
 					slots[i].a = -1;
 					counts->blocked++;
@@ -1369,8 +1369,7 @@ void amt_GetPlayerInventoryInfo(char* entity, int slotCount, Slot* slots, Counts
 					slots[i].b = -1;
 				}
 				else if (
-					(d->mask & *(int*) (entity + 0x1ec)) == 0 &&
-					gm_HasActiveSpecialObject(entity, *(unsigned short*) it) == 0
+					(d->mask & *(int*) (entity + 0x1ec)) == 0 && ob_PotionActive(entity, *(unsigned short*) it) == 0
 				) {
 					counts->free++;
 					slots[i].a = *(int*) (it + 0xe);
@@ -1389,7 +1388,7 @@ void amt_GetPlayerInventoryInfo(char* entity, int slotCount, Slot* slots, Counts
 	}
 	for (i = 0; i < slotCount; i++) {
 		if (slots[i].b == -1) {
-			d = gm_LookupSpecialObject(slots[i].id);
+			d = ob_ObjectIsPotion(slots[i].id);
 			if (d != 0 && (d->mask & *(int*) (entity + 0x1ec)) != 0) {
 				counts->blocked++;
 			}

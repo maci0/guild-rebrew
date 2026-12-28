@@ -810,7 +810,7 @@ int gm_ResolveDinnerParty(Party*, int);
 int ai_CheckFavorRankAcceptance(unsigned short*, unsigned short*);
 void msg_PamphletFault(void* noticeEntity);
 void gm_ModifyHealth(int id, int amount);
-int gm_HasActiveSpecialObject(char* entity, int objId);
+int ob_PotionActive(char* entity, int objId);
 void msg_PamphletSchutzkreutz(void* firstEntity, void* secondEntity);
 void msg_PamphletTarget(void* recipient);
 void cm_RequestChangeFloat(int, int, float);
@@ -874,7 +874,7 @@ void d3_SelectUniverse(int, int);
 float gm_GetCityStatsSummary(char*);
 int gm_ApplyRandomDisease(char* entity, unsigned int* selectionOut, float* valueOut);
 float sim_GetPlayerHealth(char*);
-char* gm_LookupSpecialObject(int);
+char* ob_ObjectIsPotion(int);
 void d3t_PartCreateSphereFlow(int, char*, int, struct RGBA_COLOR, float*, int, int, float, float, float, float, float);
 void* gm_SearchTable67(int id);
 unsigned short* sim_StartEntityQueryByType(unsigned char* arg1);
@@ -2646,7 +2646,7 @@ void he_StartPamphlet(u8* action)
 	);
 	*((u32*) (action + 0xcc)) = 0x300;
 
-	if (gm_HasActiveSpecialObject(target, 0x15c) != 0) {
+	if (ob_PotionActive(target, 0x15c) != 0) {
 		*(pos14_7f4c00*) clockPtr = gm_ClockTimestampNow;
 		*((u32*) (action + 0x84)) = cm_SendSetHE(-1, action);
 		msg_PamphletSchutzkreutz(
@@ -2693,7 +2693,7 @@ void he_RunPamphlet(char* e)
 		return;
 	}
 	if (b != 0) {
-		mult = (gm_HasActiveSpecialObject(b, 0x2c5) != 0) + 1;
+		mult = (ob_PotionActive(b, 0x2c5) != 0) + 1;
 	}
 	idx = ((HE_ACTION_RECORD*) e)->f_c4.s32;
 	i = 0;
@@ -2810,7 +2810,7 @@ void he_AllocWerbung(char* e)
 	((HE_ACTION_RECORD*) e)->action_state = 0;
 	e[0xb8] = 0;
 	((HE_ACTION_RECORD*) e)->due_hour.s16 = 8;
-	e[0xb9] = gm_CalcWerbungSteps(((HE_ACTION_RECORD*) e)->f_ac.s32, ((HE_ACTION_RECORD*) e)->f_b0);
+	e[0xb9] = ob_calc_WerbungsDauer(((HE_ACTION_RECORD*) e)->f_ac.s32, ((HE_ACTION_RECORD*) e)->f_b0);
 	e[0xba] = 0;
 	he_RollTripletEventScores(e, (unsigned short*) a, (unsigned short*) b);
 	e[0xbb] = 0;
@@ -2852,8 +2852,10 @@ void he_RunWerbung(char* action_record)
 	switch (((HE_ACTION_RECORD*) action_record)->action_state) {
 	case 0: {
 		char zeile_buf[0x200];
-		eignung =
-			gm_CanCourtEntity(((HE_ACTION_RECORD*) action_record)->f_ac.s32, ((HE_ACTION_RECORD*) action_record)->f_b0);
+		eignung = ob_WerbungPossibleById(
+			((HE_ACTION_RECORD*) action_record)->f_ac.s32,
+			((HE_ACTION_RECORD*) action_record)->f_b0
+		);
 		if (eignung == -0x405) {
 			*(pos14_7f4c00*) (action_record + 0x52) = gm_ClockTimestampNow;
 			gm_AddTime((pos14_7f4c00*) (action_record + 0x52), 0, 2, 0);
@@ -2922,7 +2924,7 @@ void he_RunWerbung(char* action_record)
 			goto Lsend;
 		}
 		if (eignung == 1) {
-			action_record[0xb9] = gm_CalcWerbungSteps(
+			action_record[0xb9] = ob_calc_WerbungsDauer(
 				((HE_ACTION_RECORD*) action_record)->f_ac.s32,
 				((HE_ACTION_RECORD*) action_record)->f_b0
 			);
@@ -5400,8 +5402,8 @@ void he_RunUni(char* t)
 			cm_SendSetHE(-1, t);
 			return;
 		}
-		gm_IncreaseEntitySkill((unsigned char*) e, *(unsigned char*) (t + 0xb8));
-		gm_IncreaseEntitySkill((unsigned char*) e, *(unsigned char*) (t + 0xb9));
+		_ob_TalentObjekt((unsigned char*) e, *(unsigned char*) (t + 0xb8));
+		_ob_TalentObjekt((unsigned char*) e, *(unsigned char*) (t + 0xb9));
 		io_sprintf(buf, 0x1a9e, e->entity_index);
 		((HE_ACTION_RECORD*) t)->action_state = (unsigned char) (++t[0xba]) >= 5;
 		((HE_ACTION_RECORD*) t)->due_hour.s16 += 0x18;
@@ -8551,7 +8553,7 @@ void RunSimKrankheiten(char* s)
 			else {
 				y = 25.0 - (gm_RandomFloat01() * 20.0f) / 2.0;
 			}
-			m = gm_HasActiveSpecialObject((char*) p, 0x2b3) != 0 ? y * 0.75f : y;
+			m = ob_PotionActive((char*) p, 0x2b3) != 0 ? y * 0.75f : y;
 			if (f < m - x) {
 				if (gm_ApplyRandomDisease((char*) p, &r, &g) != 0) {
 					home2 = ((Player_RunSimKrankheiten*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[idx].home2;
@@ -9025,7 +9027,7 @@ void he_AllocSmokeEffect(char* o)
 
 	gm_ResolveEntityById((void**) (&e), 0, 0, ((HE_ACTION_RECORD*) o)->f_ac.s32);
 	if (e != 0 && e->scene_object.s32 != 0) {
-		t = gm_LookupSpecialObject(*(unsigned short*) (o + 0xc2));
+		t = ob_ObjectIsPotion(*(unsigned short*) (o + 0xc2));
 		if (t != 0 && ((SPECIAL_OBJECT_OFFER*) t)->f_4 != 0) {
 			*(pos14_7f4c00*) (o + 0xb4) = gm_ClockTimestampNow;
 			gm_AddTime((pos14_7f4c00*) (o + 0xb4), 0, ((SPECIAL_OBJECT_OFFER*) t)->f_4, 0);
@@ -9135,7 +9137,7 @@ void he_AllocPotionUnkendunk(char* o)
 	char* t;
 
 	*(pos14_7f4c00*) (o + 0x52) = gm_ClockTimestampNow;
-	t = gm_LookupSpecialObject(0x178);
+	t = ob_ObjectIsPotion(0x178);
 	if (t != 0 && ((SPECIAL_OBJECT_OFFER*) t)->f_4 != 0) {
 		*(pos14_7f4c00*) (o + 0xb0) = gm_ClockTimestampNow;
 		gm_AddTime((pos14_7f4c00*) (o + 0xb0), 0, ((SPECIAL_OBJECT_OFFER*) t)->f_4, 0);

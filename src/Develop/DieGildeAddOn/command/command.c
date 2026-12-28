@@ -10229,7 +10229,7 @@ int cm_ExAdvanceGameTick(char* packet, char* result)
 			}
 			ai_StepEntityTurns();
 		}
-		gm_TickStampedItems();
+		ob_UpdatePotions();
 		gm_UpdateGraveyardFlags();
 	}
 	if (result != 0) {

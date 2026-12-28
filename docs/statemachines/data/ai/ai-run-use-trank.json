@@ -5,7 +5,7 @@
   "parent": "ai-decision-cycle",
   "subsystem": "ai",
   "kind": "sequence",
-  "summary": "Run callback of computer player method 0x24. It finds the item in the inventory, uses it through gm_UseSpecialObject and stores four scaled effect values in g_1009a64.",
+  "summary": "Run callback of computer player method 0x24. It finds the item in the inventory, uses it through ob_UseObject and stores four scaled effect values in g_1009a64.",
   "sources": [
     {
       "function": "am_ExecUseTrank",
@@ -28,14 +28,14 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_LookupSpecialObject returns a definition."
+      "doc": "ob_ObjectIsPotion returns a definition."
     },
     {
       "name": "use_ok",
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_UseSpecialObject returns 1."
+      "doc": "ob_UseObject returns 1."
     },
     {
       "name": "effect_direction",
@@ -44,7 +44,7 @@
       "init": 1,
       "min": -1,
       "max": 1,
-      "doc": "Request field +0xc after gm_UseSpecialObject. The function does not initialise it, but gm_UseSpecialObject writes it before any return of 1 (gm_UseSpecialObject:28): 1, or for object 0x175 0 when its 0.66 roll fails. It doubles as the result-text-shown flag. No recovered effect handler writes -1."
+      "doc": "Request field +0xc after ob_UseObject. The function does not initialise it, but ob_UseObject writes it before any return of 1 (ob_UseObject:28): 1, or for object 0x175 0 when its 0.66 roll fails. It doubles as the result-text-shown flag. No recovered effect handler writes -1."
     },
     {
       "name": "effect_scale_x2",
@@ -83,7 +83,7 @@
     },
     {
       "id": "r-use",
-      "label": "gm_UseSpecialObject",
+      "label": "ob_UseObject",
       "doc": "The character uses a potion (Trank) from its inventory. callback_arg0 and callback_arg1 come from ctx[1] and ctx[2].",
       "kind": "choice"
     },
@@ -125,7 +125,7 @@
       "to": "run-failed",
       "guard": "!def_found",
       "calls": [
-        "gm_LookupSpecialObject"
+        "ob_ObjectIsPotion"
       ],
       "returns": "0",
       "src": "am_ExecUseTrank:12",
@@ -142,7 +142,7 @@
       "to": "run-failed",
       "guard": "!use_ok",
       "calls": [
-        "gm_UseSpecialObject"
+        "ob_UseObject"
       ],
       "returns": "0",
       "src": "am_ExecUseTrank:16",

@@ -342,7 +342,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `op` | input | int | 0 | 0..68 | Event opcode. |
 | `entity_found` | input | bool | 1 |  | gm_LookupEntityRecordById(request.id) returned a record. |
-| `shielded` | input | bool | 0 |  | gm_HasActiveSpecialObject(entity, 0x290) is nonzero: the entity holds an active Crystal Ball (object 0x290). Only some handlers test it. |
+| `shielded` | input | bool | 0 |  | ob_PotionActive(entity, 0x290) is nonzero: the entity holds an active Crystal Ball (object 0x290). Only some handlers test it. |
 | `cond` | input | bool | 1 |  | The handler specific precondition holds. Each decline transition documents it. |
 | `other_ret` | input | int | 0 |  | Return value of a handler outside this machine. |
 | `ret` | output | int | 0 | 0 = applied, 1 = entity missing, 1024 = 0x400 declined | Handler return value. |

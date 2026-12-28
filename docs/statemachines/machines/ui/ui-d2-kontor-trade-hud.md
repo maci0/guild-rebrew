@@ -43,8 +43,8 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not running | enter |  | Menu loop | The player enters the Kontor and the hotspot list is cleared. | `opened = 0` | `d2_ClearStatusTextSlots` | `d2_RunKontorTradeHud:6` |
-| 1 | Menu loop | click-ferneinkauf |  | Menu loop | The player clicks Ferneinkauf (remote purchase) and the shop trade panel opens. | `opened = 1` | `d2_OpenShopTradePanel` | `d2_RunKontorTradeHud:13` |
-| 2 | Menu loop | click-verkauf |  | Menu loop | The player clicks Verkauf (sale) and the storage trade panel opens in mode 2. | `opened = 2` | `d2_OpenLagerTradeMode2` | `d2_RunKontorTradeHud:16` |
+| 1 | Menu loop | click-ferneinkauf |  | Menu loop | The player clicks Ferneinkauf (remote purchase) and the shop trade panel opens. | `opened = 1` | `ob_TransportExport` | `d2_RunKontorTradeHud:13` |
+| 2 | Menu loop | click-verkauf |  | Menu loop | The player clicks Verkauf (sale) and the storage trade panel opens in mode 2. | `opened = 2` | `ob_TransportImport` | `d2_RunKontorTradeHud:16` |
 | 3 | Menu loop | loop-end |  | Closed | The player leaves the room or the frame loop is ended from outside. The menu function returns to its caller. |  |  | `d2_RunKontorTradeHud:7` |
 
 ## Events
@@ -60,7 +60,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `opened` | output | int | 0 | 0 = none, 1 = d2_OpenShopTradePanel, 2 = d2_OpenLagerTradeMode2 | Last panel opened. |
+| `opened` | output | int | 0 | 0 = none, 1 = ob_TransportExport, 2 = ob_TransportImport | Last panel opened. |
 
 ## Sources
 

@@ -130,7 +130,7 @@ void he_PostEntityMessage(int, int, char*, int, int, int);
 int amt_FindOfficeSlotsByKind(int, int, void*);
 void* gm_StartFilteredEntitySearch(int, int, int);
 void* gm_FindNextFilteredEntity(void);
-int gm_HasActiveSpecialObject(void*, int);
+int ob_PotionActive(void*, int);
 int amt_SelectBuilding(
 	unsigned short* entity,
 	int kind,
@@ -785,7 +785,7 @@ int rndm_ExSteuermin(void* request)
 	if (p->f_166.c == 0xe) {
 		return 0x400;
 	}
-	if (gm_HasActiveSpecialObject(p, 0x290) != 0) {
+	if (ob_PotionActive(p, 0x290) != 0) {
 #if defined(REBREW_GOLD)
 		((void (*)(void*)) gm_HandleUnusedUpdate)(p);
 #else
@@ -829,7 +829,7 @@ int rndm_ExSpekulationmin(void* request)
 	if (entity == 0) {
 		return 1;
 	}
-	if (gm_HasActiveSpecialObject(entity, 0x290) != 0) {
+	if (ob_PotionActive(entity, 0x290) != 0) {
 		return 0x400;
 	}
 	v = gm_RandomMod(3);
@@ -855,7 +855,7 @@ int rndm_ExTaschendieb(int* request)
 	if (entity == 0) {
 		return 1;
 	}
-	if (gm_HasActiveSpecialObject(entity, 0x290) != 0) {
+	if (ob_PotionActive(entity, 0x290) != 0) {
 		return 0x400;
 	}
 	amount = ((gm_RandomMod(2) + 1.0) * gm_CalcPersonWealth(entity->entity_index.u16) * 0.01);
@@ -882,7 +882,7 @@ int rndm_ExKirchenzehntMin(void* record)
 	if (entity == 0) {
 		return 1;
 	}
-	if (gm_HasActiveSpecialObject(entity, 0x290) != 0) {
+	if (ob_PotionActive(entity, 0x290) != 0) {
 		return 0x400;
 	}
 	if (gm_MapEntityStatRange(entity->occupation_code.u8) == 7) {
@@ -914,7 +914,7 @@ int rndm_ExWohltat(void* request)
 	if (entity->f_166.c == 0 && entity->grade.c == 0) {
 		return 0x400;
 	}
-	if (gm_HasActiveSpecialObject(entity, 0x290) != 0) {
+	if (ob_PotionActive(entity, 0x290) != 0) {
 		return 0x400;
 	}
 	v = gm_RandomMod(4);
@@ -946,7 +946,7 @@ int rndm_ExLieder(int* request)
 	if (h == 0) {
 		return 1;
 	}
-	if (gm_HasActiveSpecialObject(h, 0x290) != 0) {
+	if (ob_PotionActive(h, 0x290) != 0) {
 		return 0x400;
 	}
 	f.mask = 0x400000;
@@ -984,7 +984,7 @@ int gm_ApplyWealthPercentCredit(void* request)
 	if (p == 0) {
 		return 1;
 	}
-	if (gm_HasActiveSpecialObject(p, 0x290) != 0) {
+	if (ob_PotionActive(p, 0x290) != 0) {
 		return 0x400;
 	}
 	roll = gm_RandomMod(2);
@@ -1012,7 +1012,7 @@ int gm_ApplyWealthPercentDebit(void* noticeRequest)
 	if (entity == 0) {
 		return 1;
 	}
-	if (gm_HasActiveSpecialObject(entity, 0x290) != 0) {
+	if (ob_PotionActive(entity, 0x290) != 0) {
 		return 0x400;
 	}
 	v = gm_RandomMod(2);
@@ -1037,7 +1037,7 @@ int rndm_ExLaendereien(int* request)
 	if (entity == 0) {
 		return 1;
 	}
-	if (gm_HasActiveSpecialObject(entity, 0x290) != 0) {
+	if (ob_PotionActive(entity, 0x290) != 0) {
 		return 0x400;
 	}
 	fineAmount = ((gm_RandomMod(3) + 1.0) * gm_CalcPersonWealth(entity->entity_index.u16) * 0.01);
@@ -1156,7 +1156,7 @@ int rndm_ExWaisenhaus(unsigned int* request)
 	if (ent == 0) {
 		return 1;
 	}
-	if (gm_HasActiveSpecialObject(ent, 0x290) != 0) {
+	if (ob_PotionActive(ent, 0x290) != 0) {
 		return 0x400;
 	}
 	n = (int) gm_StartFilteredEntitySearch(1, 5, 7);
@@ -1227,7 +1227,7 @@ int rndm_ExGildenausstellung(int* request)
 	if (key == 0) {
 		return 0x400;
 	}
-	if (gm_HasActiveSpecialObject((unsigned short*) rec, 0x290) != 0) {
+	if (ob_PotionActive((unsigned short*) rec, 0x290) != 0) {
 		return 0x400;
 	}
 	for (i = (int) ((GM_SLOT_TABLE_KIND(*)[768])((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x2));
@@ -1287,7 +1287,7 @@ int rndm_ExKleidung(int* obj)
 	if (h == 0) {
 		return 1;
 	}
-	if (gm_HasActiveSpecialObject((char*) h, 0x290) != 0) {
+	if (ob_PotionActive((char*) h, 0x290) != 0) {
 		return 0x400;
 	}
 	b = 0x600c00;
@@ -1329,7 +1329,7 @@ int rndm_ExTomate(void* request)
 	if (entity == 0) {
 		return 1;
 	}
-	if (gm_HasActiveSpecialObject(entity, 0x290) != 0) {
+	if (ob_PotionActive(entity, 0x290) != 0) {
 		return 0x400;
 	}
 	mask = 0x600c00;
@@ -1364,7 +1364,7 @@ int rndm_ExGestank(void* msg)
 	if (actor == 0) {
 		return 1;
 	}
-	if (gm_HasActiveSpecialObject(actor, 0x290) != 0) {
+	if (ob_PotionActive(actor, 0x290) != 0) {
 		return 0x400;
 	}
 	d2 = 0x600c00;
@@ -1405,7 +1405,7 @@ int rndm_ExPersonalUnfall(int* input)
 	if (e == 0) {
 		return 1;
 	}
-	if (gm_HasActiveSpecialObject(e, 0x290) != 0) {
+	if (ob_PotionActive(e, 0x290) != 0) {
 		return 0x400;
 	}
 	for (it = gm_StartFilteredEntitySearch(1, 3, e->entity_index.u16); it != 0 && n < 8;
@@ -1477,7 +1477,7 @@ int rndm_ExPersonalTod(int* request)
 	if (e == 0) {
 		return 1;
 	}
-	if (gm_HasActiveSpecialObject(e, 0x290) != 0) {
+	if (ob_PotionActive(e, 0x290) != 0) {
 		return 0x400;
 	}
 	for (it = gm_StartFilteredEntitySearch(1, 3, e->entity_index.u16); it != 0 && n < 8;
@@ -1552,7 +1552,7 @@ int rndm_ExSpielerUnfall(int* request)
 	if (e == 0) {
 		return 1;
 	}
-	if (gm_HasActiveSpecialObject(e, 0x290) != 0) {
+	if (ob_PotionActive(e, 0x290) != 0) {
 		return 0x400;
 	}
 	for (it = gm_StartFilteredEntitySearch(1, 3, e->entity_index.u16); it != 0 && n < 8;
@@ -1601,7 +1601,7 @@ int rndm_ExSpielerApMinus(int* request)
 	if (e == 0) {
 		return 1;
 	}
-	if (gm_HasActiveSpecialObject(e, 0x290) != 0) {
+	if (ob_PotionActive(e, 0x290) != 0) {
 		return 0x400;
 	}
 	if (e->f_194.s32 < n) {
@@ -1660,7 +1660,7 @@ int rndm_ExFernUnwetter(int* msg)
 	if (p == 0) {
 		return 1;
 	}
-	if (gm_HasActiveSpecialObject((char*) p, 0x290) != 0) {
+	if (ob_PotionActive((char*) p, 0x290) != 0) {
 		return 0x400;
 	}
 	for (e = he_StartHandlungSearch(1, 0, 0xf); e != 0 && n < 8; e = he_fn_Handlung()) {
@@ -1734,7 +1734,7 @@ int rndm_ExFernBrichtZusammen(int* msg)
 	if (victim == 0) {
 		return 1;
 	}
-	if (gm_HasActiveSpecialObject((char*) victim, 0x290) != 0) {
+	if (ob_PotionActive((char*) victim, 0x290) != 0) {
 		return 0x400;
 	}
 	for (task = he_StartHandlungSearch(1, 0, 0xf); task != 0 && n < 8; task = he_fn_Handlung()) {
@@ -1902,7 +1902,7 @@ int rndm_ExFernAchsenbruch(Cmd* cmd)
 	if (e == 0) {
 		return 1;
 	}
-	if (gm_HasActiveSpecialObject(e, 0x290) != 0) {
+	if (ob_PotionActive(e, 0x290) != 0) {
 		return 0x400;
 	}
 	for (o = he_StartHandlungSearch(1, 0, 0xf); o != 0; o = he_fn_Handlung()) {
@@ -1973,7 +1973,7 @@ int rndm_ExUmlandRadbruch(int* request)
 	if (e == 0) {
 		return 1;
 	}
-	if (gm_HasActiveSpecialObject(e, 0x290) != 0) {
+	if (ob_PotionActive(e, 0x290) != 0) {
 		return 0x400;
 	}
 	for (s = he_StartHandlungSearch(1, 0, 0xf); s != 0 && n < 8; s = he_fn_Handlung()) {
@@ -2099,7 +2099,7 @@ int rndm_ExFernVerfahren(int* msg)
 	if (e == 0) {
 		return 1;
 	}
-	if (gm_HasActiveSpecialObject(e, 0x290)) {
+	if (ob_PotionActive(e, 0x290)) {
 		return 0x400;
 	}
 	for (s = he_StartHandlungSearch(1, 0, 0xf); s != 0 && count < 8; s = he_fn_Handlung()) {
@@ -2252,7 +2252,7 @@ int rndm_ExPersonalVerlaesst(Req* r)
 	if (o == 0) {
 		return 1;
 	}
-	if (gm_HasActiveSpecialObject(o, 0x290) != 0) {
+	if (ob_PotionActive(o, 0x290) != 0) {
 		return 0x400;
 	}
 	e = gm_StartFilteredEntitySearch(1, 3, o->entity_index.u16);
@@ -2542,7 +2542,7 @@ int rndm_ExMeisterTalentMinus(unsigned short* request)
 	if (rec == 0) {
 		return 1;
 	}
-	if (gm_HasActiveSpecialObject((char*) rec, 0x290) == 0) {
+	if (ob_PotionActive((char*) rec, 0x290) == 0) {
 		e = (char*) gm_StartFilteredEntitySearch(1, 3, rec->entity_index.u16);
 		if (e != 0) {
 			do {
@@ -2770,7 +2770,7 @@ int rndm_ExMilitaerzwecke(int* request)
 	if (entity == 0) {
 		return 1;
 	}
-	if (gm_HasActiveSpecialObject(entity, 0x290) != 0) {
+	if (ob_PotionActive(entity, 0x290) != 0) {
 		goto fail;
 	}
 	if (rndu_HandleLagerMinus((unsigned short*) entity, &id, ratio) == 0) {
@@ -2808,7 +2808,7 @@ int rndm_ExGammel(GM_MSG33_REQUEST* request)
 	if (q == 0) {
 		return 1;
 	}
-	if (gm_HasActiveSpecialObject(q, 0x290) == 0) {
+	if (ob_PotionActive(q, 0x290) == 0) {
 		if (rndu_HandleLagerMinus((unsigned short*) q, &v, f0) != 0) {
 			h = gm_StartFilteredEntitySearch(1, 1, v);
 			if (h != 0) {
@@ -2853,7 +2853,7 @@ int rndm_ExWarendiebstahl(void* request)
 	if (entity == 0) {
 		return 1;
 	}
-	if (gm_HasActiveSpecialObject(entity, 0x290) == 0) {
+	if (ob_PotionActive(entity, 0x290) == 0) {
 		if (rndu_HandleLagerMinus((unsigned short*) entity, &target_id, scale) != 0) {
 			target = gm_StartFilteredEntitySearch(1, 1, target_id);
 			if (target != 0) {
@@ -2924,7 +2924,7 @@ int rndm_TaschendiebGelungen(int* request)
 	if (gm_RandomMod(0x100) < p->slot_name.u8[2]) {
 		return 0x400;
 	}
-	if (gm_HasActiveSpecialObject(p, 0x290) != 0) {
+	if (ob_PotionActive(p, 0x290) != 0) {
 		return 0x400;
 	}
 	e = gm_ff_Objekt(p->linked_list_head, 1, 5);
@@ -3031,7 +3031,7 @@ int rndm_TalentMinus(unsigned short* param)
 		return 1;
 	}
 	v = *(unsigned char*) (((char*) rec) + id + 0x80);
-	if (gm_HasActiveSpecialObject((char*) rec, 0x290) != 0) {
+	if (ob_PotionActive((char*) rec, 0x290) != 0) {
 		return 0x400;
 	}
 	if (v <= 0) {
@@ -3122,7 +3122,7 @@ unsigned int rndm_Krankheit1(void* request)
 	if (entity == 0) {
 		return 1;
 	}
-	if (gm_HasActiveSpecialObject(entity, 0x290) != 0) {
+	if (ob_PotionActive(entity, 0x290) != 0) {
 		return 0x400;
 	}
 	if (gm_ApplyRandomEntityDefect((int*) entity) == 0) {
@@ -3148,7 +3148,7 @@ int rndm_Krankheit2(int* request)
 	if (entity == 0) {
 		return 1;
 	}
-	if (gm_HasActiveSpecialObject(entity, 0x290) != 0) {
+	if (ob_PotionActive(entity, 0x290) != 0) {
 		return 0x400;
 	}
 	if (gm_ApplyRandomAffliction(entity) == 0) {

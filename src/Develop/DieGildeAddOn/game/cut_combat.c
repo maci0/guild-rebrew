@@ -489,7 +489,7 @@ int cm_GetCommandStatus(int);
 void cm_RequestChangeBits(int, int, int, int, int);
 int cm_RequestChTalkAction(char*, int, int, char*);
 int cm_SendCutCommand55(void*, int, void*);
-int gm_HasActiveSpecialObject(void*, int);
+int ob_PotionActive(void*, int);
 int cm_SendCutCommand51(int, void*);
 void ch_PauseCharacter(void*, int);
 
@@ -7825,7 +7825,7 @@ unsigned int cut_ExecuteCombatAttack(int ctx, unsigned int actor, int target)
 				else {
 					ev.amount = 0;
 				}
-				if (building != 0 && gm_HasActiveSpecialObject((void*) building, 0x2b9)) {
+				if (building != 0 && ob_PotionActive((void*) building, 0x2b9)) {
 					ev.amount = ev.amount * 1.25f;
 				}
 				ev.done = 1;
@@ -8122,7 +8122,7 @@ void gm_UpdateTaskProgress(char* kontext)
 						}
 						aufgabe->f20 = treffer;
 						if (treffer && *(int*) (ziel_objekt + 0x16c) &&
-							gm_HasActiveSpecialObject((void*) *(int*) (ziel_objekt + 0x16c), 0x2b9)) {
+							ob_PotionActive((void*) *(int*) (ziel_objekt + 0x16c), 0x2b9)) {
 							aufgabe->f24 = aufgabe->f24 * 1.25f;
 						}
 						if (*(int*) ((char*) cut_ActivePlayerEntity + 4) == cut_CombatActive && waffe->f_58 == 0 &&

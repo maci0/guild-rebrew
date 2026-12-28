@@ -1744,7 +1744,7 @@ int cm_RequestTransferCurrencyNoKill(
 	unsigned char slot_kind,
 	int amount
 );
-int gm_HasActiveSpecialObject(int a, int b);
+int ob_PotionActive(int a, int b);
 void cut_FormatProzessPunishment(int a, int b, char* s);
 void cut_ExecuteProzessPunishment(int a, int b, int c, int d, int e);
 void mis_Notify(int a, int b);
@@ -2649,7 +2649,7 @@ void cut_MainProzess(char* event_arg)
 		if (msg.pad[6] != 0 && msg.f4c < 0.0f) {
 			gm_ApplyEntityHealthDelta(angeklagter->entity_index.u16, msg.f4c);
 		}
-		if (gm_HasActiveSpecialObject((int) angeklagter, 0x22e) != 0) {
+		if (ob_PotionActive((int) angeklagter, 0x22e) != 0) {
 			cm_RequestCopyEntityData(angeklagter->entity_id.s32, richter->entity_id.s32, -0x1a, 1);
 			cm_RequestCopyEntityData(anklaeger->entity_id.s32, richter->entity_id.s32, 0x1a, 1);
 			cm_RequestCopyEntityData(angeklagter->entity_id.s32, zeuge_a->entity_id.s32, -0x1a, 1);
@@ -3186,7 +3186,7 @@ void cut_ResolveDuelShot(char* task)
 	a = gm_GetEntitySkill(e, 3);
 	gm_GetEntitySkill(foe, 3);
 	a = a * 0.8;
-	if (gm_HasActiveSpecialObject((int) e, 0x16f) != 0) {
+	if (ob_PotionActive((int) e, 0x16f) != 0) {
 		a = a * 1.5;
 	}
 	if ((e == cutscene_Workspace.cut_DuelFighterB && cut_DuelAccuracyBoostB) ||
@@ -3202,7 +3202,7 @@ void cut_ResolveDuelShot(char* task)
 		else {
 			n = cut_rnd(0x1e) + 0xf;
 		}
-		if (gm_HasActiveSpecialObject((int) foe, 0x2b5) != 0) {
+		if (ob_PotionActive((int) foe, 0x2b5) != 0) {
 			n = ((float) n * 0.75f);
 		}
 		if (foe == cutscene_Workspace.cut_DuelFighterB) {

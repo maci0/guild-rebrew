@@ -91,12 +91,12 @@
     },
     {
       "id": "in-transport",
-      "label": "d2_OpenTransportPanel",
+      "label": "ob_TransportNormal",
       "doc": "Nested call. The menu loop resumes when it returns."
     },
     {
       "id": "in-lager",
-      "label": "d2_ShowLagerOptions",
+      "label": "ob_Lager",
       "doc": "Nested call. The menu loop resumes when it returns."
     },
     {
@@ -106,17 +106,17 @@
     },
     {
       "id": "in-gelage",
-      "label": "d2_RunGelageDialog",
+      "label": "ob_Gelage",
       "doc": "Nested call. The menu loop resumes when it returns."
     },
     {
       "id": "in-zielscheibe",
-      "label": "d2_RunWorkerTrainingDialog",
+      "label": "ob_HandleTraining",
       "doc": "Nested call. The menu loop resumes when it returns."
     },
     {
       "id": "in-strohpuppe",
-      "label": "d2_RunWorkerTrainingDialog",
+      "label": "ob_HandleTraining",
       "doc": "Nested call. The menu loop resumes when it returns."
     },
     {
@@ -148,7 +148,7 @@
       "event": "click-transport",
       "guard": "(ui_flags & 0x200) != 0",
       "calls": [
-        "d2_OpenTransportPanel"
+        "ob_TransportNormal"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
       "src": "d2_RunHolzfaellerInteriorHud:36"
@@ -159,7 +159,7 @@
       "event": "click-lager",
       "guard": "(ui_flags & 0x200) != 0",
       "calls": [
-        "d2_ShowLagerOptions"
+        "ob_Lager"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
       "src": "d2_RunHolzfaellerInteriorHud:39"
@@ -181,7 +181,7 @@
       "event": "click-gelage",
       "guard": "(ui_flags & 0x200) != 0",
       "calls": [
-        "d2_RunGelageDialog"
+        "ob_Gelage"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
       "src": "d2_RunHolzfaellerInteriorHud:45"
@@ -192,7 +192,7 @@
       "event": "click-zielscheibe",
       "guard": "(ui_flags & 0x200) != 0",
       "calls": [
-        "d2_RunWorkerTrainingDialog"
+        "ob_HandleTraining"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
       "src": "d2_RunHolzfaellerInteriorHud:49"
@@ -203,7 +203,7 @@
       "event": "click-strohpuppe",
       "guard": "(ui_flags & 0x200) != 0",
       "calls": [
-        "d2_RunWorkerTrainingDialog"
+        "ob_HandleTraining"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
       "src": "d2_RunHolzfaellerInteriorHud:52"

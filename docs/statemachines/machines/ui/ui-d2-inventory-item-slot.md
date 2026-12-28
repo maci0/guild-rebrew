@@ -57,7 +57,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `update` | d2_UpdateActiveItemSlots() | Per frame update while the inventory panel is open. |
+| `update` | ob_UpdateInventory() | Per frame update while the inventory panel is open. |
 
 ## Variables
 
@@ -65,7 +65,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `item_exists` | input | bool | 1 |  | The bound item is still found in the person's container. |
 | `new_item` | input | bool | 0 |  | The container holds an item of a kind other than 9 that no slot shows yet. |
-| `is_special` | input | bool | 0 |  | gm_LookupSpecialObject knows the item type. |
+| `is_special` | input | bool | 0 |  | ob_ObjectIsPotion knows the item type. |
 | `in_use` | input | bool | 0 |  | The item's field +0x21 is nonzero: its effect is running. |
 | `clicked_amount` | input | int | 0 |  | The button's control value: nonzero when the player picked an amount this frame. |
 | `result` | output | bool | 0 |  | Return value: 1 when any slot reported a picked amount. |
@@ -74,7 +74,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_UpdateActiveItemSlots` | C source | EXACT | GOLDTL `0x005c5e70` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
+| `ob_UpdateInventory` | C source | EXACT | GOLDTL `0x005c5e70` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
 
 ## Notes
 

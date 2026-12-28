@@ -213,7 +213,7 @@
       "event": "info",
       "guard": "form_loaded",
       "calls": [
-        "d2_ShowAmtInfo"
+        "ob_AmtInfo"
       ],
       "doc": "The player presses the info button. The description of the office opens on top.",
       "src": "d2_RunAmtsbewerbungDialog:107"

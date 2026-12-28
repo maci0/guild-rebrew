@@ -9,7 +9,7 @@
  "stateVar": "v3c, v40, v4c",
  "sources": [
   {
-   "function": "d2_RunTradeInventoryPanel",
+   "function": "ob_Transport",
    "module": "GOLDTL",
    "va": "0x005ba910",
    "basis": "native"
@@ -215,7 +215,7 @@
    ],
    "calls": [
     "lc_BetriebOffen",
-    "gm_HasActiveSpecialObject"
+    "ob_PotionActive"
    ],
    "doc": "The own building is always usable, open or not. The test for special object 0x299 runs after the owner test in every case (0x005bb21d), so its holder also gets the delivery right here.",
    "src": "0x005bb193"
@@ -232,7 +232,7 @@
    ],
    "calls": [
     "lc_BetriebOffen",
-    "gm_HasActiveSpecialObject"
+    "ob_PotionActive"
    ],
    "doc": "A foreign building that closed for the night stops all trade while the panel is up. Only the holder of special object 0x299 may still deliver.",
    "src": "0x005bb193"
@@ -248,7 +248,7 @@
    ],
    "calls": [
     "lc_BetriebOffen",
-    "gm_HasActiveSpecialObject"
+    "ob_PotionActive"
    ],
    "doc": "The open market keeps priced trade in both directions.",
    "src": "0x005bb193"
