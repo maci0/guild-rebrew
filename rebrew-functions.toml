@@ -132777,12 +132777,12 @@ kind = "FUNCTION"
 ["GOLD.0x00490df0"]
 size = 434
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-name = "ai_EvaluateLaw0x00"
+name = "aig_eval_RechtsprechungHaerte"
 kind = "FUNCTION"
-symbol = "_ai_EvaluateLaw0x00"
+symbol = "_aig_eval_RechtsprechungHaerte"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x00.c"
 
@@ -132811,11 +132811,11 @@ measured_at = "2026-12-26T17:04:28+00:00"
 ["GOLD.0x00490fb0"]
 size = 563
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-name = "ai_EvaluateLaw0x01"
-symbol = "_ai_EvaluateLaw0x01"
+name = "aig_eval_Folter"
+symbol = "_aig_eval_Folter"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x01.c"
@@ -132911,11 +132911,11 @@ kind = "FUNCTION"
 ["GOLD.0x004911f0"]
 size = 212
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-name = "ai_EvaluateConfessionLaw"
-symbol = "_ai_EvaluateConfessionLaw"
+name = "aig_eval_Stadtglauben"
+symbol = "_aig_eval_Stadtglauben"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvaluateConfessionLaw.c"
@@ -133010,11 +133010,11 @@ kind = "FUNCTION"
 ["GOLD.0x004912d0"]
 size = 334
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-name = "ai_EvaluateLaw0x03"
-symbol = "_ai_EvaluateLaw0x03"
+name = "aig_eval_Pamphlete"
+symbol = "_aig_eval_Pamphlete"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x03.c"
@@ -133116,11 +133116,11 @@ updated_by = "test"
 ["GOLD.0x00491420"]
 size = 292
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-symbol = "_ai_EvaluateLaw0x04"
-name = "ai_EvaluateLaw0x04"
+symbol = "_aig_eval_Beleidigung"
+name = "aig_eval_Beleidigung"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x04.c"
@@ -133150,11 +133150,11 @@ measured_at = "2026-12-26T17:04:28+00:00"
 ["GOLD.0x00491550"]
 size = 129
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-name = "ai_EvaluateLaw0x05"
-symbol = "_ai_EvaluateLaw0x05"
+name = "aig_eval_Mietpreise"
+symbol = "_aig_eval_Mietpreise"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x05.c"
@@ -133261,11 +133261,11 @@ kind = "FUNCTION"
 ["GOLD.0x004915e0"]
 size = 89
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-name = "ai_EvaluateBuildingCostLaw"
-symbol = "_ai_EvaluateBuildingCostLaw"
+name = "aig_eval_Baupreise"
+symbol = "_aig_eval_Baupreise"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvaluateBuildingCostLaw.c"
@@ -133360,11 +133360,11 @@ kind = "FUNCTION"
 ["GOLD.0x00491640"]
 size = 118
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-name = "ai_CheckLaw0x07"
-symbol = "_ai_CheckLaw0x07"
+name = "aig_eval_Pachtpreise"
+symbol = "_aig_eval_Pachtpreise"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_CheckLaw0x07.c"
@@ -133466,11 +133466,11 @@ updated_by = "verify"
 ["GOLD.0x004916c0"]
 size = 395
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-name = "ai_EvaluateLaw0x09"
-symbol = "_ai_EvaluateLaw0x09"
+name = "aig_eval_Umsatzsteuer"
+symbol = "_aig_eval_Umsatzsteuer"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x09.c"
@@ -133572,11 +133572,11 @@ updated_by = "test"
 ["GOLD.0x00491850"]
 size = 470
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-name = "ai_EvaluateLaw0x0a"
-symbol = "_ai_EvaluateLaw0x0a"
+name = "aig_eval_Gildensteuer"
+symbol = "_aig_eval_Gildensteuer"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x0a.c"
@@ -133672,11 +133672,11 @@ kind = "FUNCTION"
 ["GOLD.0x00491a30"]
 size = 217
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-name = "ai_EvaluateLaw0x0b"
-symbol = "_ai_EvaluateLaw0x0b"
+name = "aig_eval_Kirchenzehnt"
+symbol = "_aig_eval_Kirchenzehnt"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x0b.c"
@@ -133783,11 +133783,11 @@ kind = "FUNCTION"
 ["GOLD.0x00491b10"]
 size = 202
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-name = "ai_EvaluateLaw0x0c"
-symbol = "_ai_EvaluateLaw0x0c"
+name = "aig_eval_Zoll"
+symbol = "_aig_eval_Zoll"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x0c.c"
@@ -133882,11 +133882,11 @@ kind = "FUNCTION"
 ["GOLD.0x00491be0"]
 size = 184
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-name = "ai_EvaluateLaw0x0d"
-symbol = "_ai_EvaluateLaw0x0d"
+name = "aig_eval_Erbschaftsteuer"
+symbol = "_aig_eval_Erbschaftsteuer"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x0d.c"
@@ -133981,11 +133981,11 @@ kind = "FUNCTION"
 ["GOLD.0x00491ca0"]
 size = 202
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-name = "ai_EvaluateLaw0x0e"
-symbol = "_ai_EvaluateLaw0x0e"
+name = "aig_eval_Wucherzinssatz"
+symbol = "_aig_eval_Wucherzinssatz"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x0e.c"
@@ -134080,12 +134080,12 @@ kind = "FUNCTION"
 ["GOLD.0x00491d70"]
 size = 253
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-symbol = "_ai_EvalSteuernLaw0f"
+symbol = "_aig_eval_Amtseinkommen"
 kind = "FUNCTION"
-name = "ai_EvalSteuernLaw0f"
+name = "aig_eval_Amtseinkommen"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvalSteuernLaw0f.c"
 
@@ -134114,12 +134114,12 @@ measured_at = "2026-12-26T17:04:28+00:00"
 ["GOLD.0x00491e70"]
 size = 299
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-symbol = "_ai_EvaluateLaw0x10"
+symbol = "_aig_eval_Bestechung"
 kind = "FUNCTION"
-name = "ai_EvaluateLaw0x10"
+name = "aig_eval_Bestechung"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x10.c"
 
@@ -134148,11 +134148,11 @@ measured_at = "2026-12-26T17:04:28+00:00"
 ["GOLD.0x00491fa0"]
 size = 266
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-name = "ai_EvaluateLaw0x11"
-symbol = "_ai_EvaluateLaw0x11"
+name = "aig_eval_Parfuems"
+symbol = "_aig_eval_Parfuems"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x11.c"
@@ -134248,11 +134248,11 @@ kind = "FUNCTION"
 ["GOLD.0x004920b0"]
 size = 266
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-name = "ai_EvaluateLaw0x12"
-symbol = "_ai_EvaluateLaw0x12"
+name = "aig_eval_Traenke"
+symbol = "_aig_eval_Traenke"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x12.c"
@@ -134348,12 +134348,12 @@ kind = "FUNCTION"
 ["GOLD.0x004921c0"]
 size = 270
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-symbol = "_ai_EvalStrafrechtLaw13"
+symbol = "_aig_eval_Drohung"
 kind = "FUNCTION"
-name = "ai_EvalStrafrechtLaw13"
+name = "aig_eval_Drohung"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvalStrafrechtLaw13.c"
 
@@ -134382,12 +134382,12 @@ measured_at = "2026-12-26T17:04:28+00:00"
 ["GOLD.0x004922d0"]
 size = 292
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-name = "ai_EvaluateLaw0x14"
+name = "aig_eval_Duell"
 kind = "FUNCTION"
-symbol = "_ai_EvaluateLaw0x14"
+symbol = "_aig_eval_Duell"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x14.c"
 
@@ -134416,12 +134416,12 @@ measured_at = "2026-12-26T17:04:28+00:00"
 ["GOLD.0x00492400"]
 size = 292
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-symbol = "_ai_CheckLaw0x15"
+symbol = "_aig_eval_Verpruegeln"
 kind = "FUNCTION"
-name = "ai_CheckLaw0x15"
+name = "aig_eval_Verpruegeln"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_CheckLaw0x15.c"
 
@@ -134462,12 +134462,12 @@ updated_by = "test"
 ["GOLD.0x00492530"]
 size = 317
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-symbol = "_ai_EvaluateLaw0x16"
+symbol = "_aig_eval_Erpressung"
 kind = "FUNCTION"
-name = "ai_EvaluateLaw0x16"
+name = "aig_eval_Erpressung"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x16.c"
 
@@ -134496,12 +134496,12 @@ measured_at = "2026-12-26T17:04:28+00:00"
 ["GOLD.0x00492670"]
 size = 312
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-symbol = "_ai_EvalStrafrechtLaw17"
+symbol = "_aig_eval_Diebstahl"
 kind = "FUNCTION"
-name = "ai_EvalStrafrechtLaw17"
+name = "aig_eval_Diebstahl"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvalStrafrechtLaw17.c"
 
@@ -134530,12 +134530,12 @@ measured_at = "2026-12-26T17:04:28+00:00"
 ["GOLD.0x004927b0"]
 size = 317
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-symbol = "_ai_EvaluateLaw0x18"
+symbol = "_aig_eval_Sabotage"
 kind = "FUNCTION"
-name = "ai_EvaluateLaw0x18"
+name = "aig_eval_Sabotage"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x18.c"
 
@@ -134564,12 +134564,12 @@ measured_at = "2026-12-26T17:04:28+00:00"
 ["GOLD.0x004928f0"]
 size = 312
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-symbol = "_ai_EvalStrafrechtLaw19"
+symbol = "_aig_eval_Raeubertum"
 kind = "FUNCTION"
-name = "ai_EvalStrafrechtLaw19"
+name = "aig_eval_Raeubertum"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvalStrafrechtLaw19.c"
 
@@ -134598,12 +134598,12 @@ measured_at = "2026-12-26T17:04:28+00:00"
 ["GOLD.0x00492a30"]
 size = 312
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-symbol = "_ai_CheckLaw0x1a"
+symbol = "_aig_eval_Entfuehrung"
 kind = "FUNCTION"
-name = "ai_CheckLaw0x1a"
+name = "aig_eval_Entfuehrung"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_CheckLaw0x1a.c"
 
@@ -427909,12 +427909,12 @@ measured_at = "2026-12-26T17:05:12+00:00"
 ["GOLDDE.0x00490e00"]
 size = 434
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-name = "ai_EvaluateLaw0x00"
+name = "aig_eval_RechtsprechungHaerte"
 kind = "FUNCTION"
-symbol = "_ai_EvaluateLaw0x00"
+symbol = "_aig_eval_RechtsprechungHaerte"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x00.c"
 
@@ -427943,12 +427943,12 @@ measured_at = "2026-12-26T17:05:12+00:00"
 ["GOLDDE.0x00490fc0"]
 size = 563
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-name = "ai_EvaluateLaw0x01"
+name = "aig_eval_Folter"
 kind = "FUNCTION"
-symbol = "_ai_EvaluateLaw0x01"
+symbol = "_aig_eval_Folter"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x01.c"
 
@@ -427977,12 +427977,12 @@ measured_at = "2026-12-26T17:05:12+00:00"
 ["GOLDDE.0x00491200"]
 size = 212
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-name = "ai_EvaluateConfessionLaw"
+name = "aig_eval_Stadtglauben"
 kind = "FUNCTION"
-symbol = "_ai_EvaluateConfessionLaw"
+symbol = "_aig_eval_Stadtglauben"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvaluateConfessionLaw.c"
 
@@ -428011,12 +428011,12 @@ measured_at = "2026-12-26T17:05:12+00:00"
 ["GOLDDE.0x004912e0"]
 size = 334
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-name = "ai_EvaluateLaw0x03"
+name = "aig_eval_Pamphlete"
 kind = "FUNCTION"
-symbol = "_ai_EvaluateLaw0x03"
+symbol = "_aig_eval_Pamphlete"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x03.c"
 
@@ -428045,12 +428045,12 @@ measured_at = "2026-12-26T17:05:12+00:00"
 ["GOLDDE.0x00491430"]
 size = 292
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-name = "ai_EvaluateLaw0x04"
+name = "aig_eval_Beleidigung"
 kind = "FUNCTION"
-symbol = "_ai_EvaluateLaw0x04"
+symbol = "_aig_eval_Beleidigung"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x04.c"
 
@@ -428079,12 +428079,12 @@ measured_at = "2026-12-26T17:05:12+00:00"
 ["GOLDDE.0x00491560"]
 size = 129
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-name = "ai_EvaluateLaw0x05"
+name = "aig_eval_Mietpreise"
 kind = "FUNCTION"
-symbol = "_ai_EvaluateLaw0x05"
+symbol = "_aig_eval_Mietpreise"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x05.c"
 
@@ -428113,12 +428113,12 @@ measured_at = "2026-12-26T17:05:12+00:00"
 ["GOLDDE.0x004915f0"]
 size = 89
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-name = "ai_EvaluateBuildingCostLaw"
+name = "aig_eval_Baupreise"
 kind = "FUNCTION"
-symbol = "_ai_EvaluateBuildingCostLaw"
+symbol = "_aig_eval_Baupreise"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvaluateBuildingCostLaw.c"
 
@@ -428147,12 +428147,12 @@ measured_at = "2026-12-26T17:05:12+00:00"
 ["GOLDDE.0x00491650"]
 size = 118
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-name = "ai_CheckLaw0x07"
+name = "aig_eval_Pachtpreise"
 kind = "FUNCTION"
-symbol = "_ai_CheckLaw0x07"
+symbol = "_aig_eval_Pachtpreise"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_CheckLaw0x07.c"
 
@@ -428181,12 +428181,12 @@ measured_at = "2026-12-26T17:05:12+00:00"
 ["GOLDDE.0x004916d0"]
 size = 395
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-name = "ai_EvaluateLaw0x09"
+name = "aig_eval_Umsatzsteuer"
 kind = "FUNCTION"
-symbol = "_ai_EvaluateLaw0x09"
+symbol = "_aig_eval_Umsatzsteuer"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x09.c"
 
@@ -428215,12 +428215,12 @@ measured_at = "2026-12-26T17:05:12+00:00"
 ["GOLDDE.0x00491860"]
 size = 470
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-name = "ai_EvaluateLaw0x0a"
+name = "aig_eval_Gildensteuer"
 kind = "FUNCTION"
-symbol = "_ai_EvaluateLaw0x0a"
+symbol = "_aig_eval_Gildensteuer"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x0a.c"
 
@@ -428249,12 +428249,12 @@ measured_at = "2026-12-26T17:05:12+00:00"
 ["GOLDDE.0x00491a40"]
 size = 217
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-name = "ai_EvaluateLaw0x0b"
+name = "aig_eval_Kirchenzehnt"
 kind = "FUNCTION"
-symbol = "_ai_EvaluateLaw0x0b"
+symbol = "_aig_eval_Kirchenzehnt"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x0b.c"
 
@@ -428283,12 +428283,12 @@ measured_at = "2026-12-26T17:05:12+00:00"
 ["GOLDDE.0x00491b20"]
 size = 202
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-name = "ai_EvaluateLaw0x0c"
+name = "aig_eval_Zoll"
 kind = "FUNCTION"
-symbol = "_ai_EvaluateLaw0x0c"
+symbol = "_aig_eval_Zoll"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x0c.c"
 
@@ -428317,12 +428317,12 @@ measured_at = "2026-12-26T17:05:12+00:00"
 ["GOLDDE.0x00491bf0"]
 size = 184
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-name = "ai_EvaluateLaw0x0d"
+name = "aig_eval_Erbschaftsteuer"
 kind = "FUNCTION"
-symbol = "_ai_EvaluateLaw0x0d"
+symbol = "_aig_eval_Erbschaftsteuer"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x0d.c"
 
@@ -428351,12 +428351,12 @@ measured_at = "2026-12-26T17:05:12+00:00"
 ["GOLDDE.0x00491cb0"]
 size = 202
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-name = "ai_EvaluateLaw0x0e"
+name = "aig_eval_Wucherzinssatz"
 kind = "FUNCTION"
-symbol = "_ai_EvaluateLaw0x0e"
+symbol = "_aig_eval_Wucherzinssatz"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x0e.c"
 
@@ -428385,12 +428385,12 @@ measured_at = "2026-12-26T17:05:12+00:00"
 ["GOLDDE.0x00491d80"]
 size = 253
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-name = "ai_EvalSteuernLaw0f"
+name = "aig_eval_Amtseinkommen"
 kind = "FUNCTION"
-symbol = "_ai_EvalSteuernLaw0f"
+symbol = "_aig_eval_Amtseinkommen"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvalSteuernLaw0f.c"
 
@@ -428419,12 +428419,12 @@ measured_at = "2026-12-26T17:05:12+00:00"
 ["GOLDDE.0x00491e80"]
 size = 299
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-name = "ai_EvaluateLaw0x10"
+name = "aig_eval_Bestechung"
 kind = "FUNCTION"
-symbol = "_ai_EvaluateLaw0x10"
+symbol = "_aig_eval_Bestechung"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x10.c"
 
@@ -428453,12 +428453,12 @@ measured_at = "2026-12-26T17:05:12+00:00"
 ["GOLDDE.0x00491fb0"]
 size = 266
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-name = "ai_EvaluateLaw0x11"
+name = "aig_eval_Parfuems"
 kind = "FUNCTION"
-symbol = "_ai_EvaluateLaw0x11"
+symbol = "_aig_eval_Parfuems"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x11.c"
 
@@ -428487,12 +428487,12 @@ measured_at = "2026-12-26T17:05:12+00:00"
 ["GOLDDE.0x004920c0"]
 size = 266
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-name = "ai_EvaluateLaw0x12"
+name = "aig_eval_Traenke"
 kind = "FUNCTION"
-symbol = "_ai_EvaluateLaw0x12"
+symbol = "_aig_eval_Traenke"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x12.c"
 
@@ -428521,12 +428521,12 @@ measured_at = "2026-12-26T17:05:12+00:00"
 ["GOLDDE.0x004921d0"]
 size = 270
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-name = "ai_EvalStrafrechtLaw13"
+name = "aig_eval_Drohung"
 kind = "FUNCTION"
-symbol = "_ai_EvalStrafrechtLaw13"
+symbol = "_aig_eval_Drohung"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvalStrafrechtLaw13.c"
 
@@ -428555,12 +428555,12 @@ measured_at = "2026-12-26T17:05:12+00:00"
 ["GOLDDE.0x004922e0"]
 size = 292
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-name = "ai_EvaluateLaw0x14"
+name = "aig_eval_Duell"
 kind = "FUNCTION"
-symbol = "_ai_EvaluateLaw0x14"
+symbol = "_aig_eval_Duell"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x14.c"
 
@@ -428589,12 +428589,12 @@ measured_at = "2026-12-26T17:05:12+00:00"
 ["GOLDDE.0x00492410"]
 size = 292
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-name = "ai_CheckLaw0x15"
+name = "aig_eval_Verpruegeln"
 kind = "FUNCTION"
-symbol = "_ai_CheckLaw0x15"
+symbol = "_aig_eval_Verpruegeln"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_CheckLaw0x15.c"
 
@@ -428623,12 +428623,12 @@ measured_at = "2026-12-26T17:05:12+00:00"
 ["GOLDDE.0x00492540"]
 size = 317
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-name = "ai_EvaluateLaw0x16"
+name = "aig_eval_Erpressung"
 kind = "FUNCTION"
-symbol = "_ai_EvaluateLaw0x16"
+symbol = "_aig_eval_Erpressung"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x16.c"
 
@@ -428657,12 +428657,12 @@ measured_at = "2026-12-26T17:05:12+00:00"
 ["GOLDDE.0x00492680"]
 size = 312
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-name = "ai_EvalStrafrechtLaw17"
+name = "aig_eval_Diebstahl"
 kind = "FUNCTION"
-symbol = "_ai_EvalStrafrechtLaw17"
+symbol = "_aig_eval_Diebstahl"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvalStrafrechtLaw17.c"
 
@@ -428691,12 +428691,12 @@ measured_at = "2026-12-26T17:05:12+00:00"
 ["GOLDDE.0x004927c0"]
 size = 317
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-name = "ai_EvaluateLaw0x18"
+name = "aig_eval_Sabotage"
 kind = "FUNCTION"
-symbol = "_ai_EvaluateLaw0x18"
+symbol = "_aig_eval_Sabotage"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x18.c"
 
@@ -428725,12 +428725,12 @@ measured_at = "2026-12-26T17:05:12+00:00"
 ["GOLDDE.0x00492900"]
 size = 312
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-name = "ai_EvalStrafrechtLaw19"
+name = "aig_eval_Raeubertum"
 kind = "FUNCTION"
-symbol = "_ai_EvalStrafrechtLaw19"
+symbol = "_aig_eval_Raeubertum"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvalStrafrechtLaw19.c"
 
@@ -428759,12 +428759,12 @@ measured_at = "2026-12-26T17:05:12+00:00"
 ["GOLDDE.0x00492a40"]
 size = 312
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-name = "ai_CheckLaw0x1a"
+name = "aig_eval_Entfuehrung"
 kind = "FUNCTION"
-symbol = "_ai_CheckLaw0x1a"
+symbol = "_aig_eval_Entfuehrung"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_CheckLaw0x1a.c"
 
@@ -593571,12 +593571,12 @@ measured_at = "2026-12-26T17:05:52+00:00"
 ["GOLDDETL.0x0047f270"]
 size = 434
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-name = "ai_EvaluateLaw0x00"
+name = "aig_eval_RechtsprechungHaerte"
 kind = "FUNCTION"
-symbol = "_ai_EvaluateLaw0x00"
+symbol = "_aig_eval_RechtsprechungHaerte"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x00.c"
 
@@ -593611,12 +593611,12 @@ updated_by = "test"
 ["GOLDDETL.0x0047f430"]
 size = 563
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-name = "ai_EvaluateLaw0x01"
+name = "aig_eval_Folter"
 kind = "FUNCTION"
-symbol = "_ai_EvaluateLaw0x01"
+symbol = "_aig_eval_Folter"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x01.c"
 
@@ -593645,12 +593645,12 @@ measured_at = "2026-12-26T17:05:52+00:00"
 ["GOLDDETL.0x0047f670"]
 size = 212
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-name = "ai_EvaluateConfessionLaw"
+name = "aig_eval_Stadtglauben"
 kind = "FUNCTION"
-symbol = "_ai_EvaluateConfessionLaw"
+symbol = "_aig_eval_Stadtglauben"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvaluateConfessionLaw.c"
 
@@ -593679,12 +593679,12 @@ measured_at = "2026-12-26T17:05:52+00:00"
 ["GOLDDETL.0x0047f750"]
 size = 334
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-name = "ai_EvaluateLaw0x03"
+name = "aig_eval_Pamphlete"
 kind = "FUNCTION"
-symbol = "_ai_EvaluateLaw0x03"
+symbol = "_aig_eval_Pamphlete"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x03.c"
 
@@ -593713,12 +593713,12 @@ measured_at = "2026-12-26T17:05:52+00:00"
 ["GOLDDETL.0x0047f8a0"]
 size = 292
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-name = "ai_EvaluateLaw0x04"
+name = "aig_eval_Beleidigung"
 kind = "FUNCTION"
-symbol = "_ai_EvaluateLaw0x04"
+symbol = "_aig_eval_Beleidigung"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x04.c"
 
@@ -593747,12 +593747,12 @@ measured_at = "2026-12-26T17:05:52+00:00"
 ["GOLDDETL.0x0047f9d0"]
 size = 129
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-name = "ai_EvaluateLaw0x05"
+name = "aig_eval_Mietpreise"
 kind = "FUNCTION"
-symbol = "_ai_EvaluateLaw0x05"
+symbol = "_aig_eval_Mietpreise"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x05.c"
 
@@ -593781,12 +593781,12 @@ measured_at = "2026-12-26T17:05:52+00:00"
 ["GOLDDETL.0x0047fa60"]
 size = 89
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-name = "ai_EvaluateBuildingCostLaw"
+name = "aig_eval_Baupreise"
 kind = "FUNCTION"
-symbol = "_ai_EvaluateBuildingCostLaw"
+symbol = "_aig_eval_Baupreise"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvaluateBuildingCostLaw.c"
 
@@ -593815,12 +593815,12 @@ measured_at = "2026-12-26T17:05:52+00:00"
 ["GOLDDETL.0x0047fac0"]
 size = 118
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-name = "ai_CheckLaw0x07"
+name = "aig_eval_Pachtpreise"
 kind = "FUNCTION"
-symbol = "_ai_CheckLaw0x07"
+symbol = "_aig_eval_Pachtpreise"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_CheckLaw0x07.c"
 
@@ -593855,12 +593855,12 @@ updated_by = "test"
 ["GOLDDETL.0x0047fb40"]
 size = 395
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-name = "ai_EvaluateLaw0x09"
+name = "aig_eval_Umsatzsteuer"
 kind = "FUNCTION"
-symbol = "_ai_EvaluateLaw0x09"
+symbol = "_aig_eval_Umsatzsteuer"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x09.c"
 
@@ -593895,12 +593895,12 @@ updated_by = "test"
 ["GOLDDETL.0x0047fcd0"]
 size = 470
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-name = "ai_EvaluateLaw0x0a"
+name = "aig_eval_Gildensteuer"
 kind = "FUNCTION"
-symbol = "_ai_EvaluateLaw0x0a"
+symbol = "_aig_eval_Gildensteuer"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x0a.c"
 
@@ -593929,12 +593929,12 @@ measured_at = "2026-12-26T17:05:52+00:00"
 ["GOLDDETL.0x0047feb0"]
 size = 217
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-name = "ai_EvaluateLaw0x0b"
+name = "aig_eval_Kirchenzehnt"
 kind = "FUNCTION"
-symbol = "_ai_EvaluateLaw0x0b"
+symbol = "_aig_eval_Kirchenzehnt"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x0b.c"
 
@@ -593963,12 +593963,12 @@ measured_at = "2026-12-26T17:05:52+00:00"
 ["GOLDDETL.0x0047ff90"]
 size = 202
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-name = "ai_EvaluateLaw0x0c"
+name = "aig_eval_Zoll"
 kind = "FUNCTION"
-symbol = "_ai_EvaluateLaw0x0c"
+symbol = "_aig_eval_Zoll"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x0c.c"
 
@@ -593997,12 +593997,12 @@ measured_at = "2026-12-26T17:05:52+00:00"
 ["GOLDDETL.0x00480060"]
 size = 184
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-name = "ai_EvaluateLaw0x0d"
+name = "aig_eval_Erbschaftsteuer"
 kind = "FUNCTION"
-symbol = "_ai_EvaluateLaw0x0d"
+symbol = "_aig_eval_Erbschaftsteuer"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x0d.c"
 
@@ -594031,12 +594031,12 @@ measured_at = "2026-12-26T17:05:52+00:00"
 ["GOLDDETL.0x00480120"]
 size = 202
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-name = "ai_EvaluateLaw0x0e"
+name = "aig_eval_Wucherzinssatz"
 kind = "FUNCTION"
-symbol = "_ai_EvaluateLaw0x0e"
+symbol = "_aig_eval_Wucherzinssatz"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x0e.c"
 
@@ -594065,12 +594065,12 @@ measured_at = "2026-12-26T17:05:52+00:00"
 ["GOLDDETL.0x004801f0"]
 size = 253
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-name = "ai_EvalSteuernLaw0f"
+name = "aig_eval_Amtseinkommen"
 kind = "FUNCTION"
-symbol = "_ai_EvalSteuernLaw0f"
+symbol = "_aig_eval_Amtseinkommen"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvalSteuernLaw0f.c"
 
@@ -594099,12 +594099,12 @@ measured_at = "2026-12-26T17:05:52+00:00"
 ["GOLDDETL.0x004802f0"]
 size = 299
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-name = "ai_EvaluateLaw0x10"
+name = "aig_eval_Bestechung"
 kind = "FUNCTION"
-symbol = "_ai_EvaluateLaw0x10"
+symbol = "_aig_eval_Bestechung"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x10.c"
 
@@ -594133,12 +594133,12 @@ measured_at = "2026-12-26T17:05:52+00:00"
 ["GOLDDETL.0x00480420"]
 size = 266
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-name = "ai_EvaluateLaw0x11"
+name = "aig_eval_Parfuems"
 kind = "FUNCTION"
-symbol = "_ai_EvaluateLaw0x11"
+symbol = "_aig_eval_Parfuems"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x11.c"
 
@@ -594167,12 +594167,12 @@ measured_at = "2026-12-26T17:05:52+00:00"
 ["GOLDDETL.0x00480530"]
 size = 266
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-name = "ai_EvaluateLaw0x12"
+name = "aig_eval_Traenke"
 kind = "FUNCTION"
-symbol = "_ai_EvaluateLaw0x12"
+symbol = "_aig_eval_Traenke"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x12.c"
 
@@ -594201,12 +594201,12 @@ measured_at = "2026-12-26T17:05:52+00:00"
 ["GOLDDETL.0x00480640"]
 size = 270
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-name = "ai_EvalStrafrechtLaw13"
+name = "aig_eval_Drohung"
 kind = "FUNCTION"
-symbol = "_ai_EvalStrafrechtLaw13"
+symbol = "_aig_eval_Drohung"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvalStrafrechtLaw13.c"
 
@@ -594235,12 +594235,12 @@ measured_at = "2026-12-26T17:05:52+00:00"
 ["GOLDDETL.0x00480750"]
 size = 292
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-name = "ai_EvaluateLaw0x14"
+name = "aig_eval_Duell"
 kind = "FUNCTION"
-symbol = "_ai_EvaluateLaw0x14"
+symbol = "_aig_eval_Duell"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x14.c"
 
@@ -594269,12 +594269,12 @@ measured_at = "2026-12-26T17:05:52+00:00"
 ["GOLDDETL.0x00480880"]
 size = 292
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-name = "ai_CheckLaw0x15"
+name = "aig_eval_Verpruegeln"
 kind = "FUNCTION"
-symbol = "_ai_CheckLaw0x15"
+symbol = "_aig_eval_Verpruegeln"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_CheckLaw0x15.c"
 
@@ -594303,12 +594303,12 @@ measured_at = "2026-12-26T17:05:52+00:00"
 ["GOLDDETL.0x004809b0"]
 size = 317
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-name = "ai_EvaluateLaw0x16"
+name = "aig_eval_Erpressung"
 kind = "FUNCTION"
-symbol = "_ai_EvaluateLaw0x16"
+symbol = "_aig_eval_Erpressung"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x16.c"
 
@@ -594337,12 +594337,12 @@ measured_at = "2026-12-26T17:05:52+00:00"
 ["GOLDDETL.0x00480af0"]
 size = 312
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-name = "ai_EvalStrafrechtLaw17"
+name = "aig_eval_Diebstahl"
 kind = "FUNCTION"
-symbol = "_ai_EvalStrafrechtLaw17"
+symbol = "_aig_eval_Diebstahl"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvalStrafrechtLaw17.c"
 
@@ -594371,12 +594371,12 @@ measured_at = "2026-12-26T17:05:52+00:00"
 ["GOLDDETL.0x00480c30"]
 size = 317
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-name = "ai_EvaluateLaw0x18"
+name = "aig_eval_Sabotage"
 kind = "FUNCTION"
-symbol = "_ai_EvaluateLaw0x18"
+symbol = "_aig_eval_Sabotage"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x18.c"
 
@@ -594405,12 +594405,12 @@ measured_at = "2026-12-26T17:05:52+00:00"
 ["GOLDDETL.0x00480d70"]
 size = 312
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-name = "ai_EvalStrafrechtLaw19"
+name = "aig_eval_Raeubertum"
 kind = "FUNCTION"
-symbol = "_ai_EvalStrafrechtLaw19"
+symbol = "_aig_eval_Raeubertum"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvalStrafrechtLaw19.c"
 
@@ -594439,12 +594439,12 @@ measured_at = "2026-12-26T17:05:52+00:00"
 ["GOLDDETL.0x00480eb0"]
 size = 312
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-name = "ai_CheckLaw0x1a"
+name = "aig_eval_Entfuehrung"
 kind = "FUNCTION"
-symbol = "_ai_CheckLaw0x1a"
+symbol = "_aig_eval_Entfuehrung"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_CheckLaw0x1a.c"
 
@@ -831085,12 +831085,12 @@ updated_by = "verify"
 size = 434
 status = "EXACT"
 note = "Inferred address-only identity for an inventory start admitted by the coverage repair; the stub body is an unreconstructed work item, not a match."
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 kind = "FUNCTION"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-name = "ai_EvaluateLaw0x00"
-symbol = "_ai_EvaluateLaw0x00"
+name = "aig_eval_RechtsprechungHaerte"
+symbol = "_aig_eval_RechtsprechungHaerte"
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x00.c"
 
 [["GOLDTL.0x004903c0".status_history]]
@@ -831138,11 +831138,11 @@ measured_at = "2026-12-27T14:07:00+00:00"
 ["GOLDTL.0x00490580"]
 size = 563
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-symbol = "_ai_EvaluateLaw0x01"
-name = "ai_EvaluateLaw0x01"
+symbol = "_aig_eval_Folter"
+name = "aig_eval_Folter"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x01.c"
 
@@ -831185,12 +831185,12 @@ updated_by = "verify"
 ["GOLDTL.0x004907c0"]
 size = 212
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-symbol = "_ai_EvaluateConfessionLaw"
+symbol = "_aig_eval_Stadtglauben"
 kind = "FUNCTION"
-name = "ai_EvaluateConfessionLaw"
+name = "aig_eval_Stadtglauben"
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvaluateConfessionLaw.c"
 
 ["GOLDTL.0x004907c0".verification]
@@ -831220,12 +831220,12 @@ updated_by = "verify"
 ["GOLDTL.0x004908a0"]
 size = 334
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-symbol = "_ai_EvaluateLaw0x03"
+symbol = "_aig_eval_Pamphlete"
 kind = "FUNCTION"
-name = "ai_EvaluateLaw0x03"
+name = "aig_eval_Pamphlete"
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x03.c"
 
 ["GOLDTL.0x004908a0".verification]
@@ -831255,11 +831255,11 @@ updated_by = "verify"
 ["GOLDTL.0x004909f0"]
 size = 292
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-symbol = "_ai_EvaluateLaw0x04"
-name = "ai_EvaluateLaw0x04"
+symbol = "_aig_eval_Beleidigung"
+name = "aig_eval_Beleidigung"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x04.c"
 
@@ -831328,12 +831328,12 @@ kind = "FUNCTION"
 ["GOLDTL.0x00490b20"]
 size = 129
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-symbol = "_ai_EvaluateLaw0x05"
+symbol = "_aig_eval_Mietpreise"
 kind = "FUNCTION"
-name = "ai_EvaluateLaw0x05"
+name = "aig_eval_Mietpreise"
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x05.c"
 
 ["GOLDTL.0x00490b20".verification]
@@ -831363,12 +831363,12 @@ updated_by = "verify"
 ["GOLDTL.0x00490bb0"]
 size = 89
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-symbol = "_ai_EvaluateBuildingCostLaw"
+symbol = "_aig_eval_Baupreise"
 kind = "FUNCTION"
-name = "ai_EvaluateBuildingCostLaw"
+name = "aig_eval_Baupreise"
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvaluateBuildingCostLaw.c"
 
 ["GOLDTL.0x00490bb0".verification]
@@ -831398,11 +831398,11 @@ updated_by = "verify"
 ["GOLDTL.0x00490c10"]
 size = 118
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-symbol = "_ai_CheckLaw0x07"
-name = "ai_CheckLaw0x07"
+symbol = "_aig_eval_Pachtpreise"
+name = "aig_eval_Pachtpreise"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/ai_CheckLaw0x07.c"
 
@@ -831553,11 +831553,11 @@ updated_by = "verify"
 ["GOLDTL.0x00490c90"]
 size = 395
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-symbol = "_ai_EvaluateLaw0x09"
-name = "ai_EvaluateLaw0x09"
+symbol = "_aig_eval_Umsatzsteuer"
+name = "aig_eval_Umsatzsteuer"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x09.c"
 
@@ -831606,11 +831606,11 @@ updated_by = "verify"
 ["GOLDTL.0x00490e20"]
 size = 470
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-symbol = "_ai_EvaluateLaw0x0a"
-name = "ai_EvaluateLaw0x0a"
+symbol = "_aig_eval_Gildensteuer"
+name = "aig_eval_Gildensteuer"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x0a.c"
 
@@ -831653,12 +831653,12 @@ updated_by = "verify"
 ["GOLDTL.0x00491000"]
 size = 217
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-symbol = "_ai_EvaluateLaw0x0b"
+symbol = "_aig_eval_Kirchenzehnt"
 kind = "FUNCTION"
-name = "ai_EvaluateLaw0x0b"
+name = "aig_eval_Kirchenzehnt"
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x0b.c"
 
 ["GOLDTL.0x00491000".verification]
@@ -831688,12 +831688,12 @@ updated_by = "verify"
 ["GOLDTL.0x004910e0"]
 size = 202
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-symbol = "_ai_EvaluateLaw0x0c"
+symbol = "_aig_eval_Zoll"
 kind = "FUNCTION"
-name = "ai_EvaluateLaw0x0c"
+name = "aig_eval_Zoll"
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x0c.c"
 
 ["GOLDTL.0x004910e0".verification]
@@ -831723,12 +831723,12 @@ updated_by = "verify"
 ["GOLDTL.0x004911b0"]
 size = 184
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-symbol = "_ai_EvaluateLaw0x0d"
+symbol = "_aig_eval_Erbschaftsteuer"
 kind = "FUNCTION"
-name = "ai_EvaluateLaw0x0d"
+name = "aig_eval_Erbschaftsteuer"
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x0d.c"
 
 ["GOLDTL.0x004911b0".verification]
@@ -831758,12 +831758,12 @@ updated_by = "verify"
 ["GOLDTL.0x00491270"]
 size = 202
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-symbol = "_ai_EvaluateLaw0x0e"
+symbol = "_aig_eval_Wucherzinssatz"
 kind = "FUNCTION"
-name = "ai_EvaluateLaw0x0e"
+name = "aig_eval_Wucherzinssatz"
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x0e.c"
 
 ["GOLDTL.0x00491270".verification]
@@ -831793,12 +831793,12 @@ updated_by = "verify"
 ["GOLDTL.0x00491340"]
 size = 253
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-symbol = "_ai_EvalSteuernLaw0f"
+symbol = "_aig_eval_Amtseinkommen"
 kind = "FUNCTION"
-name = "ai_EvalSteuernLaw0f"
+name = "aig_eval_Amtseinkommen"
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvalSteuernLaw0f.c"
 
 ["GOLDTL.0x00491340".verification]
@@ -831828,12 +831828,12 @@ updated_by = "verify"
 ["GOLDTL.0x00491440"]
 size = 299
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-symbol = "_ai_EvaluateLaw0x10"
+symbol = "_aig_eval_Bestechung"
 kind = "FUNCTION"
-name = "ai_EvaluateLaw0x10"
+name = "aig_eval_Bestechung"
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x10.c"
 
 ["GOLDTL.0x00491440".verification]
@@ -831863,11 +831863,11 @@ updated_by = "verify"
 ["GOLDTL.0x00491570"]
 size = 266
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-symbol = "_ai_EvaluateLaw0x11"
-name = "ai_EvaluateLaw0x11"
+symbol = "_aig_eval_Parfuems"
+name = "aig_eval_Parfuems"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x11.c"
 
@@ -831928,11 +831928,11 @@ updated_by = "verify"
 ["GOLDTL.0x00491680"]
 size = 266
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-symbol = "_ai_EvaluateLaw0x12"
-name = "ai_EvaluateLaw0x12"
+symbol = "_aig_eval_Traenke"
+name = "aig_eval_Traenke"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x12.c"
 
@@ -831993,12 +831993,12 @@ updated_by = "verify"
 ["GOLDTL.0x00491790"]
 size = 270
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-symbol = "_ai_EvalStrafrechtLaw13"
+symbol = "_aig_eval_Drohung"
 kind = "FUNCTION"
-name = "ai_EvalStrafrechtLaw13"
+name = "aig_eval_Drohung"
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvalStrafrechtLaw13.c"
 
 ["GOLDTL.0x00491790".verification]
@@ -832029,12 +832029,12 @@ updated_by = "verify"
 size = 292
 status = "EXACT"
 note = "Inferred address-only identity for an inventory start admitted by the coverage repair; the stub body is an unreconstructed work item, not a match."
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 kind = "FUNCTION"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-name = "ai_EvaluateLaw0x14"
-symbol = "_ai_EvaluateLaw0x14"
+name = "aig_eval_Duell"
+symbol = "_aig_eval_Duell"
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x14.c"
 
 [["GOLDTL.0x004918a0".status_history]]
@@ -832102,12 +832102,12 @@ kind = "FUNCTION"
 ["GOLDTL.0x004919d0"]
 size = 292
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-symbol = "_ai_CheckLaw0x15"
+symbol = "_aig_eval_Verpruegeln"
 kind = "FUNCTION"
-name = "ai_CheckLaw0x15"
+name = "aig_eval_Verpruegeln"
 moved_from = "src/Develop/DieGildeAddOn/game/ai_CheckLaw0x15.c"
 
 ["GOLDTL.0x004919d0".verification]
@@ -832137,12 +832137,12 @@ updated_by = "verify"
 ["GOLDTL.0x00491b00"]
 size = 317
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-symbol = "_ai_EvaluateLaw0x16"
+symbol = "_aig_eval_Erpressung"
 kind = "FUNCTION"
-name = "ai_EvaluateLaw0x16"
+name = "aig_eval_Erpressung"
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x16.c"
 
 ["GOLDTL.0x00491b00".verification]
@@ -832172,12 +832172,12 @@ updated_by = "verify"
 ["GOLDTL.0x00491c40"]
 size = 312
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-symbol = "_ai_EvalStrafrechtLaw17"
+symbol = "_aig_eval_Diebstahl"
 kind = "FUNCTION"
-name = "ai_EvalStrafrechtLaw17"
+name = "aig_eval_Diebstahl"
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvalStrafrechtLaw17.c"
 
 ["GOLDTL.0x00491c40".verification]
@@ -832207,12 +832207,12 @@ updated_by = "verify"
 ["GOLDTL.0x00491d80"]
 size = 317
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-symbol = "_ai_EvaluateLaw0x18"
+symbol = "_aig_eval_Sabotage"
 kind = "FUNCTION"
-name = "ai_EvaluateLaw0x18"
+name = "aig_eval_Sabotage"
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x18.c"
 
 ["GOLDTL.0x00491d80".verification]
@@ -832242,12 +832242,12 @@ updated_by = "verify"
 ["GOLDTL.0x00491ec0"]
 size = 312
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-symbol = "_ai_EvalStrafrechtLaw19"
+symbol = "_aig_eval_Raeubertum"
 kind = "FUNCTION"
-name = "ai_EvalStrafrechtLaw19"
+name = "aig_eval_Raeubertum"
 moved_from = "src/Develop/DieGildeAddOn/game/ai_EvalStrafrechtLaw19.c"
 
 ["GOLDTL.0x00491ec0".verification]
@@ -832277,12 +832277,12 @@ updated_by = "verify"
 ["GOLDTL.0x00492000"]
 size = 312
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:50:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_gesetze.c"
-symbol = "_ai_CheckLaw0x1a"
+symbol = "_aig_eval_Entfuehrung"
 kind = "FUNCTION"
-name = "ai_CheckLaw0x1a"
+name = "aig_eval_Entfuehrung"
 moved_from = "src/Develop/DieGildeAddOn/game/ai_CheckLaw0x1a.c"
 
 ["GOLDTL.0x00492000".verification]

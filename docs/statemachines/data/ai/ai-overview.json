@@ -53,7 +53,7 @@
       "basis": "source"
     },
     {
-      "function": "ai_EvaluateLaw0x09",
+      "function": "aig_eval_Umsatzsteuer",
       "module": "GOLDTL",
       "va": "0x00490c90",
       "basis": "source"
@@ -182,7 +182,7 @@
     {
       "id": "ai-law-rate-proposal",
       "label": "AI proposal for the tax rate laws 9 and 10",
-      "doc": "ai_EvaluateLaw0x09 and ai_EvaluateLaw0x0a let an AI office holder decide whether a tax rate should be changed.",
+      "doc": "aig_eval_Umsatzsteuer and aig_eval_Gildensteuer let an AI office holder decide whether a tax rate should be changed.",
       "machine": "ai-law-rate-proposal"
     },
     {

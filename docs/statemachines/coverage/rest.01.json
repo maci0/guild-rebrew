@@ -604,19 +604,19 @@
     "reason": "Decides in state 2 whether a guest accepts: refuses its own patrol target, else accepts when favor plus 2.5 per rank difference reaches a random value below 75."
   },
   {
-    "functions": ["ai_CheckLaw0x07"],
+    "functions": ["aig_eval_Pachtpreise"],
     "verdict": "part-of",
     "machine": "ai-select-privilege-action",
     "reason": "Law check callback of law 7 reached through ai_CheckLawActionPredicate: proposes a value 1..4 from the character's factor when it differs from the current one."
   },
   {
-    "functions": ["ai_CheckLaw0x15"],
+    "functions": ["aig_eval_Verpruegeln"],
     "verdict": "part-of",
     "machine": "ai-select-privilege-action",
     "reason": "Law check callback of law 0x15 reached through ai_CheckLawActionPredicate: proposes switching the law on or off from skill 3 against the town average and the character's weighted drives."
   },
   {
-    "functions": ["ai_CheckLaw0x1a"],
+    "functions": ["aig_eval_Entfuehrung"],
     "verdict": "part-of",
     "machine": "ai-select-privilege-action",
     "reason": "Law check callback of law 0x1a, like law 0x15 but on skill 2 with factor 1.3 for stat range 11 and 0.9 otherwise."
@@ -670,25 +670,25 @@
     "reason": "Fills a price calculation for one of 0x25 recipes: season price over base value for each good, the best, worst and average ratio."
   },
   {
-    "functions": ["ai_EvalSteuernLaw0f"],
+    "functions": ["aig_eval_Amtseinkommen"],
     "verdict": "part-of",
     "machine": "ai-select-privilege-action",
     "reason": "Law 0xf check callback (gm_LawEntries +0x20, run by ai_CheckLawActionPredicate): after day 4 picks level 0..4 from the town treasury against office salaries and proposes one step toward it when 2 or more away."
   },
   {
-    "functions": ["ai_EvalStrafrechtLaw13"],
+    "functions": ["aig_eval_Drohung"],
     "verdict": "part-of",
     "machine": "ai-select-privilege-action",
     "reason": "Law 0x13 check callback: proposes switching the law on or off from skill 4 times 0.8 against the town average and the character's weighted drives."
   },
   {
-    "functions": ["ai_EvalStrafrechtLaw17"],
+    "functions": ["aig_eval_Diebstahl"],
     "verdict": "part-of",
     "machine": "ai-select-privilege-action",
     "reason": "Law 0x17 check callback: on/off proposal from skill 2, factor 1.3 for stat range 11 and 0.9 otherwise, against the weighted drives."
   },
   {
-    "functions": ["ai_EvalStrafrechtLaw19"],
+    "functions": ["aig_eval_Raeubertum"],
     "verdict": "part-of",
     "machine": "ai-select-privilege-action",
     "reason": "Law 0x19 check callback: on/off proposal from skill 3, factor 1.3 for stat range 12 and 0.9 otherwise, with the drive comparisons reversed."
@@ -700,43 +700,43 @@
     "reason": "Law 0x1b check callback: on/off proposal from skill 2, factor 1.4 for stat range 13 and 0.9 otherwise, against the weighted drives."
   },
   {
-    "functions": ["ai_EvaluateBuildingCostLaw"],
+    "functions": ["aig_eval_Baupreise"],
     "verdict": "part-of",
     "machine": "ai-select-privilege-action",
     "reason": "Law 6 check callback: proposes level min(4, (float +0xac - 2) * 5) when it differs from the current value."
   },
   {
-    "functions": ["ai_EvaluateConfessionLaw"],
+    "functions": ["aig_eval_Stadtglauben"],
     "verdict": "part-of",
     "machine": "ai-select-privilege-action",
     "reason": "Law 2 check callback: proposes value 0, 1 or 2 from the character's faith byte +0xc and float +0x1d0 (below 0.4 or above 0.8) against the current value."
   },
   {
-    "functions": ["ai_EvaluateLaw0x00"],
+    "functions": ["aig_eval_RechtsprechungHaerte"],
     "verdict": "part-of",
     "machine": "ai-select-privilege-action",
     "reason": "Law 0 check callback: compares the character's crime severity sum with a skill 4 based tolerance and proposes raising or lowering the law by 1..3 levels, or 4 above ratio 1.4."
   },
   {
-    "functions": ["ai_EvaluateLaw0x01"],
+    "functions": ["aig_eval_Folter"],
     "verdict": "part-of",
     "machine": "ai-select-privilege-action",
     "reason": "Law 1 check callback: on/off proposal from crime severity against skill 4 and age, else from the favor of office holder type 0x11."
   },
   {
-    "functions": ["ai_EvaluateLaw0x03"],
+    "functions": ["aig_eval_Pamphlete"],
     "verdict": "part-of",
     "machine": "ai-select-privilege-action",
     "reason": "Law 3 check callback: on/off proposal from skill 4, factor 1.1 for stat range 7 and 0.9 for 11 or 12, against the weighted drives."
   },
   {
-    "functions": ["ai_EvaluateLaw0x04"],
+    "functions": ["aig_eval_Beleidigung"],
     "verdict": "part-of",
     "machine": "ai-select-privilege-action",
     "reason": "Law 4 check callback: on/off proposal from skill 3 times 1.1 against the weighted drives."
   },
   {
-    "functions": ["ai_EvaluateLaw0x05"],
+    "functions": ["aig_eval_Mietpreise"],
     "verdict": "part-of",
     "machine": "ai-select-privilege-action",
     "reason": "Law 5 check callback: proposes level min(4, (3 - mood) * 5), capped at 1 for stat ranges 8 and 9, when it differs from the current value."
@@ -748,61 +748,61 @@
     "reason": "Law 8 check callback: when a building of type 0x4b..0x4d exists, proposes on or off depending on the character's class byte +2 and whether it owns one."
   },
   {
-    "functions": ["ai_EvaluateLaw0x0b"],
+    "functions": ["aig_eval_Kirchenzehnt"],
     "verdict": "part-of",
     "machine": "ai-select-privilege-action",
     "reason": "Law 0xb check callback: maps mood onto the law's range and proposes a raise for stat range 7 or a cut otherwise."
   },
   {
-    "functions": ["ai_EvaluateLaw0x0c"],
+    "functions": ["aig_eval_Zoll"],
     "verdict": "part-of",
     "machine": "ai-select-privilege-action",
     "reason": "Law 0xc check callback: after day 4 pushes the value near the minimum for stat range 8 or near the maximum otherwise."
   },
   {
-    "functions": ["ai_EvaluateLaw0x0d"],
+    "functions": ["aig_eval_Erbschaftsteuer"],
     "verdict": "part-of",
     "machine": "ai-select-privilege-action",
     "reason": "Law 0xd check callback: maps (3 - mood) times float +0x1c / 700 onto the law's range and proposes it when more than 3 away."
   },
   {
-    "functions": ["ai_EvaluateLaw0x0e"],
+    "functions": ["aig_eval_Wucherzinssatz"],
     "verdict": "part-of",
     "machine": "ai-select-privilege-action",
     "reason": "Law 0xe check callback: after day 4 pushes the value near the maximum for stat range 9 or near the minimum otherwise."
   },
   {
-    "functions": ["ai_EvaluateLaw0x10"],
+    "functions": ["aig_eval_Bestechung"],
     "verdict": "part-of",
     "machine": "ai-select-privilege-action",
     "reason": "Law 0x10 check callback: on/off proposal from the larger of drives +0xd0 and +0xdc, weighted by stat range, against threshold 0.5."
   },
   {
-    "functions": ["ai_EvaluateLaw0x11"],
+    "functions": ["aig_eval_Parfuems"],
     "verdict": "part-of",
     "machine": "ai-select-privilege-action",
     "reason": "Law 0x11 check callback: on/off proposal from drive +0x100, factor 1.5 for stat ranges 5 and 6 and 0.9 for 7, against threshold 0.5."
   },
   {
-    "functions": ["ai_EvaluateLaw0x12"],
+    "functions": ["aig_eval_Traenke"],
     "verdict": "part-of",
     "machine": "ai-select-privilege-action",
     "reason": "Law 0x12 check callback with the same body as law 0x11 on law entry 0x12."
   },
   {
-    "functions": ["ai_EvaluateLaw0x14"],
+    "functions": ["aig_eval_Duell"],
     "verdict": "part-of",
     "machine": "ai-select-privilege-action",
     "reason": "Law 0x14 check callback: on/off proposal from skill 3 times 1.1 against the weighted drives."
   },
   {
-    "functions": ["ai_EvaluateLaw0x16"],
+    "functions": ["aig_eval_Erpressung"],
     "verdict": "part-of",
     "machine": "ai-select-privilege-action",
     "reason": "Law 0x16 check callback: on/off proposal from skill 4, factor 1.1 for stat ranges 11 and 12 and 0.9 otherwise."
   },
   {
-    "functions": ["ai_EvaluateLaw0x18"],
+    "functions": ["aig_eval_Sabotage"],
     "verdict": "part-of",
     "machine": "ai-select-privilege-action",
     "reason": "Law 0x18 check callback: on/off proposal from skill 2, times 1.1 for stat ranges 11 and 12."

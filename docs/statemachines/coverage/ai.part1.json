@@ -58,12 +58,12 @@
     "machine": "ai-blackjack-action"
   },
   {
-    "functions": ["ai_EvaluateLaw0x09"],
+    "functions": ["aig_eval_Umsatzsteuer"],
     "verdict": "machine",
     "machine": "ai-law-rate-proposal"
   },
   {
-    "functions": ["ai_EvaluateLaw0x0a"],
+    "functions": ["aig_eval_Gildensteuer"],
     "verdict": "machine",
     "machine": "ai-law-rate-proposal"
   },

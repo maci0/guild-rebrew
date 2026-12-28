@@ -49,7 +49,7 @@ BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
 /* ADDRESS: GOLDDETL 0x0047f270 */
 /* ADDRESS: GOLDDE 0x00490e00 */
 /* ADDRESS: GOLD 0x00490df0 */
-int ai_EvaluateLaw0x00(char* obj, int unused, int* out)
+int aig_eval_RechtsprechungHaerte(char* obj, int unused, int* out)
 {
 	float skill;
 	float rechtschaffenheit_score;
@@ -103,7 +103,7 @@ int ai_EvaluateLaw0x00(char* obj, int unused, int* out)
 /* ADDRESS: GOLDTL 0x00490580 */
 /* ADDRESS: GOLDDETL 0x0047f430 */
 /* ADDRESS: GOLDDE 0x00490fc0 */
-int ai_EvaluateLaw0x01(char* e, int unused, int* choice)
+int aig_eval_Folter(char* e, int unused, int* choice)
 {
 	float y;
 	int n;
@@ -163,7 +163,7 @@ int ai_EvaluateLaw0x01(char* e, int unused, int* choice)
 /* ADDRESS: GOLDTL 0x004907c0 */
 /* ADDRESS: GOLDDETL 0x0047f670 */
 /* ADDRESS: GOLDDE 0x00491200 */
-int ai_EvaluateConfessionLaw(char* entity, int unused, int* out)
+int aig_eval_Stadtglauben(char* entity, int unused, int* out)
 {
 	GM_LAW_ENTRY st;
 
@@ -196,7 +196,7 @@ int ai_EvaluateConfessionLaw(char* entity, int unused, int* out)
 /* ADDRESS: GOLD 0x004912d0 */
 /* ADDRESS: GOLDDETL 0x0047f750 */
 /* ADDRESS: GOLDDE 0x004912e0 */
-int ai_EvaluateLaw0x03(char* entity, int unused, int* out)
+int aig_eval_Pamphlete(char* entity, int unused, int* out)
 {
 	GM_LAW_ENTRY info;
 	float m;
@@ -237,7 +237,7 @@ int ai_EvaluateLaw0x03(char* entity, int unused, int* out)
 /* ADDRESS: GOLDTL 0x004909f0 */
 /* ADDRESS: GOLDDETL 0x0047f8a0 */
 /* ADDRESS: GOLDDE 0x00491430 */
-int ai_EvaluateLaw0x04(char* entity, int unused, int* out)
+int aig_eval_Beleidigung(char* entity, int unused, int* out)
 {
 	float rechtschaffenheit_score;
 	float sicherheit_score;
@@ -275,7 +275,7 @@ int ai_EvaluateLaw0x04(char* entity, int unused, int* out)
 /* ADDRESS: GOLDTL 0x00490b20 */
 /* ADDRESS: GOLDDETL 0x0047f9d0 */
 /* ADDRESS: GOLDDE 0x00491560 */
-int ai_EvaluateLaw0x05(Ent* entity, int unused, int* out)
+int aig_eval_Mietpreise(Ent* entity, int unused, int* out)
 {
 	GM_LAW_ENTRY st;
 	int target;
@@ -305,7 +305,7 @@ int ai_EvaluateLaw0x05(Ent* entity, int unused, int* out)
 /* ADDRESS: GOLDTL 0x00490bb0 */
 /* ADDRESS: GOLDDETL 0x0047fa60 */
 /* ADDRESS: GOLDDE 0x004915f0 */
-int ai_EvaluateBuildingCostLaw(char* e, int unused, int* out)
+int aig_eval_Baupreise(char* e, int unused, int* out)
 {
 	GM_LAW_ENTRY info;
 	int n;
@@ -329,7 +329,7 @@ int ai_EvaluateBuildingCostLaw(char* e, int unused, int* out)
 /* ADDRESS: GOLDDETL 0x0047fac0 */
 /* ADDRESS: GOLDTL 0x00490c10 */
 /* ADDRESS: GOLDDE 0x00491650 */
-int ai_CheckLaw0x07(AI_LAW_ENTITY* entity, int unused, int* out)
+int aig_eval_Pachtpreise(AI_LAW_ENTITY* entity, int unused, int* out)
 {
 	BUF_490c10 buf;
 	int v;
@@ -352,7 +352,7 @@ int ai_CheckLaw0x07(AI_LAW_ENTITY* entity, int unused, int* out)
 /* ADDRESS: GOLDTL 0x00490c90 */
 /* ADDRESS: GOLDDETL 0x0047fb40 */
 /* ADDRESS: GOLDDE 0x004916d0 */
-int ai_EvaluateLaw0x09(char* entity, int unused, int* outResult)
+int aig_eval_Umsatzsteuer(char* entity, int unused, int* outResult)
 {
 	GM_LAW_ENTRY law;
 	int mode;
@@ -405,7 +405,7 @@ int ai_EvaluateLaw0x09(char* entity, int unused, int* outResult)
 /* ADDRESS: GOLDTL 0x00490e20 */
 /* ADDRESS: GOLDDETL 0x0047fcd0 */
 /* ADDRESS: GOLDDE 0x00491860 */
-int ai_EvaluateLaw0x0a(char* actor, int unused, int* outValue)
+int aig_eval_Gildensteuer(char* actor, int unused, int* outValue)
 {
 	GM_LAW_ENTRY lawInfo;
 	int mode;
@@ -472,7 +472,7 @@ int ai_EvaluateLaw0x0a(char* actor, int unused, int* outValue)
 /* ADDRESS: GOLDTL 0x00491000 */
 /* ADDRESS: GOLDDETL 0x0047feb0 */
 /* ADDRESS: GOLDDE 0x00491a40 */
-int ai_EvaluateLaw0x0b(Ent* e, int unused, int* out)
+int aig_eval_Kirchenzehnt(Ent* e, int unused, int* out)
 {
 	GM_LAW_ENTRY st;
 	int r;
@@ -506,7 +506,7 @@ int ai_EvaluateLaw0x0b(Ent* e, int unused, int* out)
 /* ADDRESS: GOLDTL 0x004910e0 */
 /* ADDRESS: GOLDDETL 0x0047ff90 */
 /* ADDRESS: GOLDDE 0x00491b20 */
-int ai_EvaluateLaw0x0c(Ent* entity, int unused, int* out)
+int aig_eval_Zoll(Ent* entity, int unused, int* out)
 {
 	GM_LAW_ENTRY st;
 	int range;
@@ -537,7 +537,7 @@ int ai_EvaluateLaw0x0c(Ent* entity, int unused, int* out)
 /* ADDRESS: GOLDTL 0x004911b0 */
 /* ADDRESS: GOLDDETL 0x00480060 */
 /* ADDRESS: GOLDDE 0x00491bf0 */
-int ai_EvaluateLaw0x0d(Ent* e, int unused, int* out)
+int aig_eval_Erbschaftsteuer(Ent* e, int unused, int* out)
 {
 	GM_LAW_ENTRY st;
 	float v;
@@ -559,7 +559,7 @@ int ai_EvaluateLaw0x0d(Ent* e, int unused, int* out)
 /* ADDRESS: GOLDTL 0x00491270 */
 /* ADDRESS: GOLDDETL 0x00480120 */
 /* ADDRESS: GOLDDE 0x00491cb0 */
-int ai_EvaluateLaw0x0e(Ent* entity, int unused, int* out)
+int aig_eval_Wucherzinssatz(Ent* entity, int unused, int* out)
 {
 	GM_LAW_ENTRY st;
 	int r;
@@ -588,7 +588,7 @@ int ai_EvaluateLaw0x0e(Ent* entity, int unused, int* out)
 
 /* ADDRESS: GOLDDETL 0x004801f0 */
 /* ADDRESS: GOLDDE 0x00491d80 */
-int ai_EvalSteuernLaw0f(char* entity, char* unused, int* out)
+int aig_eval_Amtseinkommen(char* entity, char* unused, int* out)
 {
 	GM_LAW_ENTRY info;
 	char* p;
@@ -632,7 +632,7 @@ int ai_EvalSteuernLaw0f(char* entity, char* unused, int* out)
 
 /* ADDRESS: GOLDDETL 0x004802f0 */
 /* ADDRESS: GOLDDE 0x00491e80 */
-int ai_EvaluateLaw0x10(char* e, int unused, int* out)
+int aig_eval_Bestechung(char* e, int unused, int* out)
 {
 	GM_LAW_ENTRY info;
 	double a;
@@ -677,7 +677,7 @@ int ai_EvaluateLaw0x10(char* e, int unused, int* out)
 /* ADDRESS: GOLDTL 0x00491570 */
 /* ADDRESS: GOLDDETL 0x00480420 */
 /* ADDRESS: GOLDDE 0x00491fb0 */
-int ai_EvaluateLaw0x11(char* entity, int unused, int* out)
+int aig_eval_Parfuems(char* entity, int unused, int* out)
 {
 	GM_LAW_ENTRY st;
 	float w;
@@ -714,7 +714,7 @@ int ai_EvaluateLaw0x11(char* entity, int unused, int* out)
 /* ADDRESS: GOLDTL 0x00491680 */
 /* ADDRESS: GOLDDETL 0x00480530 */
 /* ADDRESS: GOLDDE 0x004920c0 */
-int ai_EvaluateLaw0x12(char* entity, int unused, int* out)
+int aig_eval_Traenke(char* entity, int unused, int* out)
 {
 	GM_LAW_ENTRY st;
 	float w;
@@ -749,7 +749,7 @@ int ai_EvaluateLaw0x12(char* entity, int unused, int* out)
 
 /* ADDRESS: GOLDDETL 0x00480640 */
 /* ADDRESS: GOLDDE 0x004921d0 */
-int ai_EvalStrafrechtLaw13(char* actor, int unused, int* out)
+int aig_eval_Drohung(char* actor, int unused, int* out)
 {
 	GM_LAW_ENTRY info;
 	float skill_val;
@@ -783,7 +783,7 @@ int ai_EvalStrafrechtLaw13(char* actor, int unused, int* out)
 /* ADDRESS: GOLDDETL 0x00480750 */
 /* ADDRESS: GOLDDE 0x004922e0 */
 /* ADDRESS: GOLD 0x004922d0 */
-int ai_EvaluateLaw0x14(char* entity, int unused, int* out)
+int aig_eval_Duell(char* entity, int unused, int* out)
 {
 	float rechtschaffenheit_score;
 	float sicherheit_score;
@@ -821,7 +821,7 @@ int ai_EvaluateLaw0x14(char* entity, int unused, int* out)
 
 /* ADDRESS: GOLDDETL 0x00480880 */
 /* ADDRESS: GOLDDE 0x00492410 */
-int ai_CheckLaw0x15(char* entity, int unused, int* out)
+int aig_eval_Verpruegeln(char* entity, int unused, int* out)
 {
 	GM_LAW_ENTRY info;
 	float m;
@@ -855,7 +855,7 @@ int ai_CheckLaw0x15(char* entity, int unused, int* out)
 
 /* ADDRESS: GOLDDETL 0x004809b0 */
 /* ADDRESS: GOLDDE 0x00492540 */
-int ai_EvaluateLaw0x16(char* e, int unused, int* out)
+int aig_eval_Erpressung(char* e, int unused, int* out)
 {
 	GM_LAW_ENTRY info;
 	float m;
@@ -894,7 +894,7 @@ int ai_EvaluateLaw0x16(char* e, int unused, int* out)
 
 /* ADDRESS: GOLDDETL 0x00480af0 */
 /* ADDRESS: GOLDDE 0x00492680 */
-int ai_EvalStrafrechtLaw17(char* e, int unused, int* out)
+int aig_eval_Diebstahl(char* e, int unused, int* out)
 {
 	GM_LAW_ENTRY info;
 	float m;
@@ -933,7 +933,7 @@ int ai_EvalStrafrechtLaw17(char* e, int unused, int* out)
 
 /* ADDRESS: GOLDDETL 0x00480c30 */
 /* ADDRESS: GOLDDE 0x004927c0 */
-int ai_EvaluateLaw0x18(char* e, int unused, int* out)
+int aig_eval_Sabotage(char* e, int unused, int* out)
 {
 	GM_LAW_ENTRY info;
 	float m;
@@ -969,7 +969,7 @@ int ai_EvaluateLaw0x18(char* e, int unused, int* out)
 
 /* ADDRESS: GOLDDETL 0x00480d70 */
 /* ADDRESS: GOLDDE 0x00492900 */
-int ai_EvalStrafrechtLaw19(char* actor, int unused, int* out)
+int aig_eval_Raeubertum(char* actor, int unused, int* out)
 {
 	GM_LAW_ENTRY info;
 	float skill_val;
@@ -1008,7 +1008,7 @@ int ai_EvalStrafrechtLaw19(char* actor, int unused, int* out)
 
 /* ADDRESS: GOLDDETL 0x00480eb0 */
 /* ADDRESS: GOLDDE 0x00492a40 */
-int ai_CheckLaw0x1a(char* entity, int unused, int* out)
+int aig_eval_Entfuehrung(char* entity, int unused, int* out)
 {
 	GM_LAW_ENTRY info;
 	float m;

@@ -79,9 +79,6 @@ Game functions cited as the source of a machine.
 | `ai_EvalBlackjackAction` | [AI move in the Wirtshaus dice game (ai_EvalBlackjackAction)](machines/ai/ai-blackjack-action.md) | source | EXACT |
 | `ai_EvalBlackjackAction` | [Computer players overview](machines/ai/ai-overview.md) | source | EXACT |
 | `ai_EvaluateCardGameFold` | [Card game AI fold decision](machines/game-rules/card-game-ai-fold.md) | source | EXACT |
-| `ai_EvaluateLaw0x09` | [AI proposal for the tax rate laws 9 and 10](machines/ai/ai-law-rate-proposal.md) | source | EXACT |
-| `ai_EvaluateLaw0x09` | [Computer players overview](machines/ai/ai-overview.md) | source | EXACT |
-| `ai_EvaluateLaw0x0a` | [AI proposal for the tax rate laws 9 and 10](machines/ai/ai-law-rate-proposal.md) | source | EXACT |
 | `ai_EvaluateMeister` | [Computer players overview](machines/ai/ai-overview.md) | source | EXACT |
 | `ai_EvaluateMeister` | [Meister production planning pass](machines/ai/ai-master-production.md) | source | EXACT |
 | `ai_ExecuteAmtAction` | [AI office action dispatch (ai_ExecuteAmtAction)](machines/ai/ai-amt-action-dispatch.md) | source | EXACT |
@@ -316,6 +313,9 @@ Game functions cited as the source of a machine.
 | `ai_UpgradeMasterBuilding` | [AI Meister trade pass](machines/ai/ai-meister-trade.md) | source | EXACT |
 | `ai_UpgradeMasterBuilding` | [Upkeep purchase done bit (f_1c8 bit 8)](machines/ai/ai-buy-stall-goods-done-flag.md) | source | EXACT |
 | `ai_UpgradeMasterBuilding` | [Upkeep purchase hour latch (f_1b4 bit 0x400)](machines/ai/ai-buy-stall-goods-hour-latch.md) | source | EXACT |
+| `aig_eval_Gildensteuer` | [AI proposal for the tax rate laws 9 and 10](machines/ai/ai-law-rate-proposal.md) | source | EXACT |
+| `aig_eval_Umsatzsteuer` | [AI proposal for the tax rate laws 9 and 10](machines/ai/ai-law-rate-proposal.md) | source | EXACT |
+| `aig_eval_Umsatzsteuer` | [Computer players overview](machines/ai/ai-overview.md) | source | EXACT |
 | `AllocVideoListNode` | [Movie playback client](machines/ui/ui-video-client-lifecycle.md) | source | EXACT |
 | `amt_ApplyForOffice` | [Office application (Amtsbewerbung)](machines/offices/amt-office-application.md) | source | EXACT |
 | `amt_ApplyForOffice` | [Office application (Amtsbewerbung)](machines/offices/amt-office-application.md) | source | EXACT |
