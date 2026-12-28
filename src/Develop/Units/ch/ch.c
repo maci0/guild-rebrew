@@ -626,7 +626,6 @@ int ch_CountActiveCharacters(int context, int includeHidden)
 #endif
 
 /* --- ch_ApplyCharacterSeparation.c --- */
-#if !defined(REBREW_GOLD)
 
 /* ADDRESS: GOLDTL 0x00402d00 */
 void ch_ApplyCharacterSeparation(char* character)
@@ -733,7 +732,6 @@ void ch_ApplyCharacterSeparation(char* character)
 		}
 	}
 }
-#endif
 
 /* --- ch_UpdateCharacterObjectPositions.c --- */
 
@@ -2692,7 +2690,6 @@ void ch_AnimateCameraView(char* object, int view, int mode)
 }
 
 /* --- ch_StepToTargetPosition.c --- */
-#if !defined(REBREW_GOLD)
 
 /* ADDRESS: GOLDTL 0x00405760 */
 void ch_StepToTargetPosition(unsigned char* e)
@@ -2743,7 +2740,6 @@ void ch_StepToTargetPosition(unsigned char* e)
 	d3_SetObjectOffset(*(char**) (e + 0x34), (int*) d3_ZeroVec4);
 	d3_SetNodePosition(*(char**) (e + 0x34), v);
 }
-#endif
 
 /* --- ch_RandomIndex.c --- */
 
