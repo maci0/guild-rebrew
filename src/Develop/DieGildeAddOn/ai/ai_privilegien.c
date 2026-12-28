@@ -157,7 +157,7 @@ struct BUY_GOOD_MSG {
 };
 
 /* SIZE 0x8 */
-int amt_GetRoleTemplate(int idx, void* out);
+int amt_GetAmtProtByAmtType(int idx, void* out);
 void* gm_LookupEntityRecordById(int id);
 float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);
 unsigned short gm_RandomMod(int n);
@@ -190,7 +190,7 @@ void cm_SendCopyEntityData(char* msg);
 void cm_SendTraceEnd(char* s);
 void cm_RequestModifyHealth(int id, int k);
 int gm_HasActiveSpecialObject(void*, int);
-int amt_FindOfficeSlotByKey(int, void*);
+int amt_GetAmtInstById(int, void*);
 char* gm_AddObjekt(void);
 BUILDING_RECORD* gm_FindNextFilteredEntity(void);
 OBJECT_INSTANCE* gm_ff_Objekt(int container_id, int arg_count, int filter_kind, int filter_word_2);
@@ -242,7 +242,7 @@ int ai_CheckAction012Predicate(int unused1, Ent* e, Req* req, int unused4, Order
 	else {
 		return 0;
 	}
-	if (amt_GetRoleTemplate(role_kind, &info) == 0) {
+	if (amt_GetAmtProtByAmtType(role_kind, &info) == 0) {
 		return 0;
 	}
 	n = amt_FindOfficeSlotsByKind(info.id, 6, recs);
@@ -287,7 +287,7 @@ int ai_CheckAction012Predicate(int unused1, Ent* e, Req* req, int unused4, Order
 	for (tries = 6; tries != 0; i = (i + 1) % 6) {
 		p = list[i];
 		if (p != 0 && entity_id != p->entity_id) {
-			if (amt_GetRoleTemplate(p->x166, &other) == 0) {
+			if (amt_GetAmtProtByAmtType(p->x166, &other) == 0) {
 				return 0;
 			}
 			if (other.x8 > info.x8 && recs[i].status == 1) {
@@ -677,7 +677,7 @@ int ai_PreparePrivErpressung(int unused1, char* actor, int unused3, int unused4,
 	do {
 		if (d[i] >= 4) {
 			target = gm_LookupEntityRecordById(ids[i]);
-			if (target && !(target->f_1c8.s32 & 0x200) && amt_GetRoleTemplate(target->f_166.u8, &info) &&
+			if (target && !(target->f_1c8.s32 & 0x200) && amt_GetAmtProtByAmtType(target->f_166.u8, &info) &&
 				info.level >= 4) {
 				out[0] = 7;
 				*(int*) (out + 4) = target->entity_id.s32;
@@ -1637,7 +1637,7 @@ int ai_SelectOfficeCandidate(int officeKey, unsigned short* referenceId, int* ca
 	int k;
 
 	*unusedOut = 0;
-	if (amt_FindOfficeSlotByKey(officeKey, &info) == 0) {
+	if (amt_GetAmtInstById(officeKey, &info) == 0) {
 		return -1;
 	}
 	for (i = 0; i < 4; i++) {
@@ -1837,7 +1837,7 @@ int ai_FindDunkleEckeStraftat(unsigned short* subject, AM_METHOD_RESULT* firstMe
 								&out1
 							) != 0 &&
 							!((float) total * 0.05f < (float) val)) {
-							amt_GetRoleTemplate(
+							amt_GetAmtProtByAmtType(
 								*(unsigned char*) ((out2 & 0xffff) * 0x21c +
 												   ((int) ((char*) &gm_ClockTimestampNow + 0x4) + 0x202)),
 								&rec

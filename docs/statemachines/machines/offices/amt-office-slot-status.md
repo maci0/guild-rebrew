@@ -64,7 +64,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | any state | cmd-status-1 |  | 1 Held | Slot holder = character or -1, setter = second id of the request, status = request byte 5. The applicant count is kept. | `holder = cmd_entity`<br>`setter = 0` |  | `amt_ApplyOfficeAssignment:156` |
-| 1 | 1 Held | cmd-status-2 | `setter == 0` | 2 Dismissal motion pending | User commands (mode byte not 0xff) pass amt_ValidateOfficeRequest only when the slot has status 1 and no setter. amt_AssignEntityOfficeDefault is the only sender of status 2. | `setter = 1` |  | `amt_ValidateOfficeRequest:16` |
+| 1 | 1 Held | cmd-status-2 | `setter == 0` | 2 Dismissal motion pending | User commands (mode byte not 0xff) pass amt_ChkSetAmtInst only when the slot has status 1 and no setter. amt_RequestKickAmtstraeger is the only sender of status 2. | `setter = 1` |  | `amt_ChkSetAmtInst:16` |
 | 2 | any state | cmd-status-3 |  | 3 Vacant, open | Status 3 also zeroes the applicant count. | `holder = 0`<br>`setter = 0`<br>`pcount = 0` |  | `amt_ApplyOfficeAssignment:159` |
 | 3 | any state | cmd-status-4 |  | 4 Vacant, closed | The holder is removed and the office is closed for the rest of the day. Senders include dismissals by guild privilege and the office audit, council holders who no longer qualify, a lost duel or trial punishment, and the election round when a motion's holder is gone but its setter lives (amt_ProcessOfficeElections:28). | `holder = 0`<br>`setter = 0` |  | `amt_ApplyOfficeAssignment:158` |
 | 4 | 3 Vacant, open | application-accepted | `holder == 0 && pcount < 4` | 3 Vacant, open | Requires holder -1, status 3 and fewer than 4 applicants. | `pcount++` |  | `0x004e8125` |
@@ -94,7 +94,7 @@ stateDiagram-v2
 | `cmd-status-2` | Execute office command, status 2 | Dismissal motion: the holder stays, the setter is recorded. |
 | `cmd-status-3` | Execute office command, status 3 | Vacate and open for applications (amt_VacateOfficeSlot). |
 | `cmd-status-4` | Execute office command, status 4 | Vacate and close. |
-| `application-accepted` | amt_ValidateOfficeApplication() accepts | An applicant is counted on this slot. |
+| `application-accepted` | amt_ExecBewerbung() accepts | An applicant is counted on this slot. |
 | `twin-seat-filled` | Other seat of the same role filled | Roles with two seats: one applicant was appointed to the other seat. |
 | `applicant-released` | Applicant loses all offices | A character who applied for this office dies, is blocked or changes identity, so his application is withdrawn. |
 | `holder-released` | Holder loses all offices | amt_ClearEntityOffices, or amt_ReleaseEntityOffices with a nonzero flag. |
@@ -120,8 +120,8 @@ stateDiagram-v2
 | `amt_ApplyOfficeAssignment` | C source | EXACT | GOLDTL `0x004e8360` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `amt_ClearEntityOffices` | C source | EXACT | GOLDTL `0x004e8940` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `amt_ReleaseEntityOffices` | C source | EXACT | GOLDTL `0x004e89e0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
-| `amt_ValidateOfficeRequest` | C source | EXACT | GOLDTL `0x004e82d0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
-| `amt_ValidateOfficeApplication` | native disassembly | EXACT | GOLDTL `0x004e7ff0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `amt_ChkSetAmtInst` | C source | EXACT | GOLDTL `0x004e82d0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `amt_ExecBewerbung` | native disassembly | EXACT | GOLDTL `0x004e7ff0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `amt_SyncAllOfficeSlots` | native disassembly | EXACT | GOLDTL `0x004ea350` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `amt_ApplyOfficeAssignment` | C source | EXACT | SERVER `0x1000b4d0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `amt_ClearEntityOffices` | C source | EXACT | SERVER `0x1000b990` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
@@ -134,4 +134,4 @@ stateDiagram-v2
 - amt_ClearEntityOffices has one body for the servers, GOLD and GOLDDE (GOLD.amt_ClearEntityOffices:1) and one for GOLDTL and GOLDDETL (amt_ClearEntityOffices:1). Both walk amt_OfficeSlots and write the same values.
 - The daily synchronisation also clears the applied office byte (+0x168) of every character and the held office byte (+0x166) of a dead or missing holder record.
 - The daily synchronisation never touches slots 30 to 41 (council, title and ruler slots). Only commands change their status.
-- The transitions of amt_SyncAllOfficeSlots and amt_ValidateOfficeApplication were read from the GoldTL code at 0x004ea350 and 0x004e7ff0.
+- The transitions of amt_SyncAllOfficeSlots and amt_ExecBewerbung were read from the GoldTL code at 0x004ea350 and 0x004e7ff0.

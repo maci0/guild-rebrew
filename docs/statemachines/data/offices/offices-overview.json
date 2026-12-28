@@ -36,7 +36,7 @@
       "status": "RELOC"
     },
     {
-      "function": "amt_ApplyForOffice",
+      "function": "amt_RequestBewerbung",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004e7d40",
@@ -50,7 +50,7 @@
       "status": "RELOC"
     },
     {
-      "function": "amt_SendOfficeCommand",
+      "function": "amt_RequestSetAmtInst",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004e8240",
@@ -64,7 +64,7 @@
       "status": "RELOC"
     },
     {
-      "function": "amt_SendSameOfficeCommand",
+      "function": "amt_RequestSwapAemter",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004e8760",

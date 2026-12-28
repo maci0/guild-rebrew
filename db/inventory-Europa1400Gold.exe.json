@@ -22057,7 +22057,7 @@
   {
     "va": 5136768,
     "size": 465,
-    "name": "fcn.004e6180",
+    "name": "amt_RequestBewerbung",
     "extent_history": [
       {
         "old_size": 480,
@@ -22071,7 +22071,7 @@
   {
     "va": 5137248,
     "size": 205,
-    "name": "fcn.004e6360",
+    "name": "amt_ChkAmtsbewerbung",
     "extent_history": [
       {
         "old_size": 208,
@@ -22085,7 +22085,7 @@
   {
     "va": 5137456,
     "size": 425,
-    "name": "fcn.004e6430",
+    "name": "amt_ExecBewerbung",
     "extent_history": [
       {
         "old_size": 432,
@@ -22104,22 +22104,22 @@
   {
     "va": 5137920,
     "size": 80,
-    "name": "fcn.004e6600"
+    "name": "amt_RequestKickAmtstraeger"
   },
   {
     "va": 5138000,
     "size": 48,
-    "name": "fcn.004e6650"
+    "name": "amt_RequestSetNewAmtstraeger"
   },
   {
     "va": 5138048,
     "size": 144,
-    "name": "fcn.004e6680"
+    "name": "amt_RequestSetAmtInst"
   },
   {
     "va": 5138192,
     "size": 144,
-    "name": "fcn.004e6710"
+    "name": "amt_ChkSetAmtInst"
   },
   {
     "va": 5138336,
@@ -22139,12 +22139,12 @@
   {
     "va": 5139360,
     "size": 176,
-    "name": "fcn.004e6ba0"
+    "name": "amt_RequestSwapAemter"
   },
   {
     "va": 5139536,
     "size": 304,
-    "name": "fcn.004e6c50"
+    "name": "amt_ExSwapAemter"
   },
   {
     "va": 5139840,
@@ -22159,17 +22159,17 @@
   {
     "va": 5140160,
     "size": 80,
-    "name": "fcn.004e6ec0"
+    "name": "amt_GetAmtInstByType"
   },
   {
     "va": 5140240,
     "size": 32,
-    "name": "fcn.004e6f10"
+    "name": "amt_GetAmtClassByType"
   },
   {
     "va": 5140272,
     "size": 68,
-    "name": "fcn.004e6f30",
+    "name": "amt_GetAmtInstById",
     "extent_history": [
       {
         "old_size": 80,
@@ -22183,7 +22183,7 @@
   {
     "va": 5140352,
     "size": 52,
-    "name": "fcn.004e6f80",
+    "name": "amt_GetAmtProtByAmtType",
     "extent_history": [
       {
         "old_size": 64,

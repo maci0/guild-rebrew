@@ -2519,7 +2519,7 @@ typedef struct PRIVILEGE_INCOME_INFO {
 
 extern const float amt_OfficePayLawMultipliers[];
 
-int amt_GetRoleTemplate(int idx, OFFICE_ROLE_TEMPLATE* out);
+int amt_GetAmtProtByAmtType(int idx, OFFICE_ROLE_TEMPLATE* out);
 /* ADDRESS: GOLDTL 0x004fcda0 */
 /* ADDRESS: GOLDDETL 0x004e88d0 */
 /* ADDRESS: GOLDDE 0x004fa700 */
@@ -2568,17 +2568,17 @@ int amt_ProcessPrivilegeIncome(unsigned short id, int pay, void* out_ptr)
 			 0)) {
 		gm_GetLawEntry(0xf, &pay_law);
 		pay_multiplier = amt_OfficePayLawMultipliers[pay_law.value];
-		amt_GetRoleTemplate(
+		amt_GetAmtProtByAmtType(
 			(((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[id].grade),
 			&role_template
 		);
 		out->vb = ((role_template.base_pay_units << 5) * pay_multiplier);
-		amt_GetRoleTemplate(
+		amt_GetAmtProtByAmtType(
 			(((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[id].class_166),
 			&role_template
 		);
 		out->va = ((role_template.base_pay_units << 5) * pay_multiplier);
-		amt_GetRoleTemplate(out->c, &role_template);
+		amt_GetAmtProtByAmtType(out->c, &role_template);
 		out->vc = ((role_template.base_pay_units << 5) * pay_multiplier);
 		eligible = 1;
 		if (pay != 0) {

@@ -39,7 +39,7 @@
 /INCLUDE:_cm_ProcessCommandQueue
 /INCLUDE:_srv_LogWinsockError
 /INCLUDE:_srv_InitBuildingTypeTable
-/INCLUDE:_amt_ValidateOfficeCandidate
+/INCLUDE:_amt_ChkAmtsbewerbung
 /INCLUDE:_amt_ValidateAndAssignOffice
 /INCLUDE:_amt_ValidateCommand
 /INCLUDE:_amt_ApplyOfficeAssignment

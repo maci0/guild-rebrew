@@ -403,7 +403,7 @@ float gm_GetEntityHealth(char*);
 void cm_AppendPacketFieldValue(int, int, int, char*);
 void cm_RequestChangeAttribute(void);
 int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
-int amt_FindOfficeSlotByType(int, void*);
+int amt_GetAmtInstByType(int, void*);
 WEAPON_SPEC* gm_LookupWeaponSpec(int);
 float eval_ObjektPreis2Credits(int, int);
 int hst_ParseDate(int key, int flags, int* out, char* text);
@@ -3089,17 +3089,17 @@ int hst_HandleGildensitzeBrach(int unused1, int unused2, char* arg)
 	if (*arg != '-') {
 		return 0;
 	}
-	if (amt_FindOfficeSlotByType(0x1e, &s) != 0 && s.id != -1) {
-		amt_SendOfficeCommand(s.kind, 0, 0, 4, 0xff);
+	if (amt_GetAmtInstByType(0x1e, &s) != 0 && s.id != -1) {
+		amt_RequestSetAmtInst(s.kind, 0, 0, 4, 0xff);
 	}
-	if (amt_FindOfficeSlotByType(0x1f, &s) != 0 && s.id != -1) {
-		amt_SendOfficeCommand(s.kind, 0, 0, 4, 0xff);
+	if (amt_GetAmtInstByType(0x1f, &s) != 0 && s.id != -1) {
+		amt_RequestSetAmtInst(s.kind, 0, 0, 4, 0xff);
 	}
-	if (amt_FindOfficeSlotByType(0x20, &s) != 0 && s.id != -1) {
-		amt_SendOfficeCommand(s.kind, 0, 0, 4, 0xff);
+	if (amt_GetAmtInstByType(0x20, &s) != 0 && s.id != -1) {
+		amt_RequestSetAmtInst(s.kind, 0, 0, 4, 0xff);
 	}
-	if (amt_FindOfficeSlotByType(0x21, &s) != 0 && s.id != -1) {
-		amt_SendOfficeCommand(s.kind, 0, 0, 4, 0xff);
+	if (amt_GetAmtInstByType(0x21, &s) != 0 && s.id != -1) {
+		amt_RequestSetAmtInst(s.kind, 0, 0, 4, 0xff);
 	}
 	atoi(arg + 1);
 	memset(m, 0, sizeof(m));

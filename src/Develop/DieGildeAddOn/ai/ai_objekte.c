@@ -164,7 +164,7 @@ typedef struct {
 } FxRow_4a6550;
 
 extern unsigned int gm_EntityCandidateCount;
-int amt_GetRoleTemplate(int idx, Rec18* out);
+int amt_GetAmtProtByAmtType(int idx, Rec18* out);
 int amt_CollectOfficeSlotsByGroup(int group, int max, Rec18* out);
 int amt_CollectOfficeCandidates(int k, int max, char** out);
 char* gm_LookupEntityRecordById(int entity_id_feld);
@@ -181,7 +181,7 @@ void cm_SendCopyEntityData(int a1);
 void err_Inform(const char*);
 int d3_SelectSceneContext(int, int);
 int d3r_World(char*, char*, void*);
-int amt_SendOfficeCommand(unsigned char, char*, char*, int, int);
+int amt_RequestSetAmtInst(unsigned char, char*, char*, int, int);
 void amt_NotifyOfficeAppointed(void*, unsigned int);
 void amt_NotifyOfficeLost(void*, unsigned int);
 char* gm_StartFilteredEntitySearch(int, int, int);
@@ -379,7 +379,7 @@ void ai_BuildActionCandidates(AI_TURN_ENTITY* subjectArg)
 		kandidaten[5] = 0;
 		kandidaten[6] = 0;
 		klasse = amt_GetRoleLevel(subjekt->f_166.u8);
-		amt_GetRoleTemplate(subjekt->f_166.u8, &r);
+		amt_GetAmtProtByAmtType(subjekt->f_166.u8, &r);
 		amts_gruppe = r.entity_id_feld;
 		if (amts_gruppe > 0 && amts_gruppe < 4) {
 			if (amts_gruppe == 1) {

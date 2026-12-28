@@ -21,7 +21,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "amt_FindOfficeSlotByType(0x11) found the office record."
+      "doc": "amt_GetAmtInstByType(0x11) found the office record."
     },
     {
       "name": "holder_found",

@@ -547,7 +547,7 @@
         "ret = 0"
       ],
       "calls": [
-        "amt_GetOfficeGroup",
+        "amt_GetAmtClassByType",
         "amt_FindOfficeSlotsByKind",
         "cm_RequestTransferCurrencyNoKill",
         "he_PostEntityMessage"

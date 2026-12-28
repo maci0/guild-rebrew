@@ -285,7 +285,7 @@
         "outcome = 3"
       ],
       "calls": [
-        "amt_SendOfficeCommand",
+        "amt_RequestSetAmtInst",
         "amt_NotifyOfficeLost",
         "amt_NotifyOfficeAppointed"
       ],
@@ -300,7 +300,7 @@
         "outcome = 3"
       ],
       "calls": [
-        "amt_SendOfficeCommand",
+        "amt_RequestSetAmtInst",
         "amt_NotifyOfficeAppointed"
       ],
       "doc": "The seat was empty and the richest member becomes guild master. Players are told.",

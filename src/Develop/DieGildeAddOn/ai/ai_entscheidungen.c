@@ -143,7 +143,7 @@ int gm_AmountToUnits(int a, unsigned char k);
 int gm_ConvertUnitsToAmount(int a, unsigned char k);
 void cm_RequestTransferCurrencyNoKill(int, int, char, int);
 void* gm_LookupEntityRecordById(int id);
-int amt_GetRoleTemplate(int kind, int* out);
+int amt_GetAmtProtByAmtType(int kind, int* out);
 int amt_FindOfficeSlotsByKind(int kind, int max, void* out);
 float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);
 unsigned int gm_FindEntityCandidatesInRange(
@@ -845,7 +845,7 @@ int ai_SelectThemaPredigt(char* actorEntity, char* sermonObj)
 		if (*(unsigned char*) (actorEntity + 0x166) == 0) {
 			goto other;
 		}
-		if (amt_GetRoleTemplate(*(unsigned char*) (actorEntity + 0x166), rec) == 0) {
+		if (amt_GetAmtProtByAmtType(*(unsigned char*) (actorEntity + 0x166), rec) == 0) {
 			return 0;
 		}
 		count = amt_FindOfficeSlotsByKind(rec[1], 6, slots);

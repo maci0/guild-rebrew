@@ -189,7 +189,7 @@
         "effect = 1"
       ],
       "calls": [
-        "amt_SendOfficeCommand",
+        "amt_RequestSetAmtInst",
         "gm_ModifyHealth",
         "cm_RequestChangeBits",
         "he_PostEntityMessage",

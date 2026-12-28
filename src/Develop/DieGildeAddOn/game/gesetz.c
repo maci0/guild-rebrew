@@ -224,7 +224,7 @@ void cm_SendCopyEntityData(char*);
 void cm_AppendPacketFieldDelta(int, int, int, void*);
 void cm_RequestChangeAttribute(void);
 int srv_GetEntityOfficeSlot(unsigned char*, void*, void*);
-int amt_SendOfficeCommand(unsigned char, int, int, int, int);
+int amt_RequestSetAmtInst(unsigned char, int, int, int, int);
 extern unsigned short* gm_ff_Objekt(int, int, ...);
 extern void cm_RequestChangeBits(int, int, int, int, int);
 extern void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
@@ -2057,7 +2057,7 @@ void cut_ExecuteProzessPunishment(ENTITY_SLOT* entity, int action)
 		cm_SendBlockCharacter(entity->entity_id.s32, 1, 0);
 		return;
 	case 5:
-		amt_SendOfficeCommand(((char*) entity)[0x166], 0, 0, 4, 0xff);
+		amt_RequestSetAmtInst(((char*) entity)[0x166], 0, 0, 4, 0xff);
 		return;
 	case 6:
 		cm_SendBlockCharacter(entity->entity_id.s32, 2, 0);
@@ -2111,7 +2111,7 @@ void cut_ExecuteProzessPunishment(ENTITY_SLOT* entity, int action)
 		if (srv_GetEntityOfficeSlot((unsigned char*) entity, b9 + 0x12c, b9) == 0) {
 			return;
 		}
-		amt_SendOfficeCommand(*(int*) b9, 0, 0, 3, 0xff);
+		amt_RequestSetAmtInst(*(int*) b9, 0, 0, 3, 0xff);
 		return;
 	default:
 		return;

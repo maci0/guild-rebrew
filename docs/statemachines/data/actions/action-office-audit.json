@@ -29,7 +29,7 @@
       "init": 0,
       "min": 0,
       "max": 1,
-      "doc": "f_ac: 0 or 1. Selects the announcement text (0x10bc / 0x10be), the holder message (0x10bd / 0x10bf) and, when 1, a 2 in 3 chance of amt_SendOfficeCommand(slot, 0, 0, 4, 0xff) for role ranks 6 and 9."
+      "doc": "f_ac: 0 or 1. Selects the announcement text (0x10bc / 0x10be), the holder message (0x10bd / 0x10bf) and, when 1, a 2 in 3 chance of amt_RequestSetAmtInst(slot, 0, 0, 4, 0xff) for role ranks 6 and 9."
     },
     {
       "name": "announced",
@@ -149,9 +149,9 @@
       "calls": [
         "amt_FindOfficeSlotsByKind",
         "gm_LookupEntityRecordById",
-        "amt_GetRoleTemplate",
+        "amt_GetAmtProtByAmtType",
         "gm_RandomMod",
-        "amt_SendOfficeCommand",
+        "amt_RequestSetAmtInst",
         "cm_RequestCopyEntityData",
         "io_sprintf",
         "he_PostEntityMessage",
@@ -170,9 +170,9 @@
       "calls": [
         "amt_FindOfficeSlotsByKind",
         "gm_LookupEntityRecordById",
-        "amt_GetRoleTemplate",
+        "amt_GetAmtProtByAmtType",
         "gm_RandomMod",
-        "amt_SendOfficeCommand",
+        "amt_RequestSetAmtInst",
         "cm_RequestCopyEntityData",
         "io_sprintf",
         "he_PostEntityMessage",
@@ -191,9 +191,9 @@
       "calls": [
         "amt_FindOfficeSlotsByKind",
         "gm_LookupEntityRecordById",
-        "amt_GetRoleTemplate",
+        "amt_GetAmtProtByAmtType",
         "gm_RandomMod",
-        "amt_SendOfficeCommand",
+        "amt_RequestSetAmtInst",
         "cm_RequestCopyEntityData",
         "io_sprintf",
         "he_PostEntityMessage",
@@ -212,9 +212,9 @@
       "calls": [
         "amt_FindOfficeSlotsByKind",
         "gm_LookupEntityRecordById",
-        "amt_GetRoleTemplate",
+        "amt_GetAmtProtByAmtType",
         "gm_RandomMod",
-        "amt_SendOfficeCommand",
+        "amt_RequestSetAmtInst",
         "cm_RequestCopyEntityData",
         "io_sprintf",
         "he_PostEntityMessage",
@@ -233,9 +233,9 @@
       "calls": [
         "amt_FindOfficeSlotsByKind",
         "gm_LookupEntityRecordById",
-        "amt_GetRoleTemplate",
+        "amt_GetAmtProtByAmtType",
         "gm_RandomMod",
-        "amt_SendOfficeCommand",
+        "amt_RequestSetAmtInst",
         "cm_RequestCopyEntityData",
         "io_sprintf",
         "he_PostEntityMessage",
@@ -254,9 +254,9 @@
       "calls": [
         "amt_FindOfficeSlotsByKind",
         "gm_LookupEntityRecordById",
-        "amt_GetRoleTemplate",
+        "amt_GetAmtProtByAmtType",
         "gm_RandomMod",
-        "amt_SendOfficeCommand",
+        "amt_RequestSetAmtInst",
         "cm_RequestCopyEntityData",
         "io_sprintf",
         "he_PostEntityMessage",

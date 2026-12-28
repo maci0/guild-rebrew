@@ -459,7 +459,7 @@ int rndm_ExBestechung(int* request)
 	if (ent->f_166.u8 == 0) {
 		return 0x400;
 	}
-	r = amt_GetOfficeGroup(ent->f_166.u8);
+	r = amt_GetAmtClassByType(ent->f_166.u8);
 	if (r == 0 || r >= 7) {
 		return 0x400;
 	}

@@ -15026,17 +15026,17 @@
   {
     "va": 5063504,
     "size": 480,
-    "name": "fcn.004d4350"
+    "name": "amt_RequestBewerbung"
   },
   {
     "va": 5063984,
     "size": 208,
-    "name": "fcn.004d4530"
+    "name": "amt_ChkAmtsbewerbung"
   },
   {
     "va": 5064192,
     "size": 432,
-    "name": "fcn.004d4600"
+    "name": "amt_ExecBewerbung"
   },
   {
     "va": 5064624,
@@ -15046,22 +15046,22 @@
   {
     "va": 5064656,
     "size": 80,
-    "name": "fcn.004d47d0"
+    "name": "amt_RequestKickAmtstraeger"
   },
   {
     "va": 5064736,
     "size": 48,
-    "name": "fcn.004d4820"
+    "name": "amt_RequestSetNewAmtstraeger"
   },
   {
     "va": 5064784,
     "size": 144,
-    "name": "fcn.004d4850"
+    "name": "amt_RequestSetAmtInst"
   },
   {
     "va": 5064928,
     "size": 133,
-    "name": "fcn.004d48e0"
+    "name": "amt_ChkSetAmtInst"
   },
   {
     "va": 5065072,
@@ -15081,12 +15081,12 @@
   {
     "va": 5066096,
     "size": 176,
-    "name": "fcn.004d4d70"
+    "name": "amt_RequestSwapAemter"
   },
   {
     "va": 5066272,
     "size": 304,
-    "name": "fcn.004d4e20"
+    "name": "amt_ExSwapAemter"
   },
   {
     "va": 5066576,
@@ -15101,22 +15101,22 @@
   {
     "va": 5066896,
     "size": 80,
-    "name": "fcn.004d5090"
+    "name": "amt_GetAmtInstByType"
   },
   {
     "va": 5066976,
     "size": 32,
-    "name": "fcn.004d50e0"
+    "name": "amt_GetAmtClassByType"
   },
   {
     "va": 5067008,
     "size": 80,
-    "name": "fcn.004d5100"
+    "name": "amt_GetAmtInstById"
   },
   {
     "va": 5067088,
     "size": 64,
-    "name": "fcn.004d5150"
+    "name": "amt_GetAmtProtByAmtType"
   },
   {
     "va": 5067152,

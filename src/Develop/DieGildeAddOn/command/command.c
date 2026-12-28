@@ -670,7 +670,7 @@ extern void* gm_SearchTable67(int);
 #if !defined(REBREW_SERVER)
 int gm_CheckEntityType(char*);
 char* gm_SetupEntityQuery(char*);
-int amt_ValidateOfficeRequest(char*);
+int amt_ChkSetAmtInst(char*);
 int d2_IsPrivilegeMessageEnabled(int);
 void* evt_FindById(int);
 int evt_ExitScript(char*);
@@ -732,7 +732,7 @@ int cm_ChkCutsceneReady();
 void amt_ReleaseEntityOffices(int, int);
 
 #if !defined(REBREW_SERVER)
-int amt_SwapOfficeOccupants(unsigned char*);
+int amt_ExSwapAemter(unsigned char*);
 #endif
 unsigned int gv_ExtendProductionTime(uint32_t*);
 int gv_ActivateSection(uchar*);
@@ -6543,7 +6543,7 @@ int cm_ChkSetGebBesitzer(int* args)
 /* ADDRESS: GOLDDE 0x004c6780 */
 int cm_ChkOfficeCandidateGold(void* cmd)
 {
-	return amt_ValidateOfficeCandidate((int*) ((char*) cmd + 0x10)) == 0;
+	return amt_ChkAmtsbewerbung((int*) ((char*) cmd + 0x10)) == 0;
 }
 
 #endif
@@ -6553,7 +6553,7 @@ int cm_ChkOfficeCandidateGold(void* cmd)
 /* ADDRESS: GOLDDETL 0x004b4b00 */
 int cm_ValidateOfficeCandidateCmd(char* p)
 {
-	return amt_ValidateOfficeCandidate((int*) (p + 0x10)) == 0;
+	return amt_ChkAmtsbewerbung((int*) (p + 0x10)) == 0;
 }
 
 #endif
@@ -6562,7 +6562,7 @@ int cm_ValidateOfficeCandidateCmd(char* p)
 #if defined(REBREW_SERVER)
 int cm_ChkOfficeCandidate(void* obj)
 {
-	return amt_ValidateOfficeCandidate((int*) obj + 4) == 0;
+	return amt_ChkAmtsbewerbung((int*) obj + 4) == 0;
 }
 
 /* Validation handler: delegates to amt_ValidateCommand with the payload at cmd+0x10. Returns 1 if
@@ -6588,7 +6588,7 @@ int cm_ValidateGeneric(void* cmd, char* result)
 /* ADDRESS: GOLDDE 0x004c67a0 */
 int cm_ValidateGeneric(char* p)
 {
-	return amt_ValidateOfficeRequest(p + 0x10) == 0;
+	return amt_ChkSetAmtInst(p + 0x10) == 0;
 }
 
 /* ADDRESS: GOLD 0x004c67c0 */
@@ -13191,7 +13191,7 @@ int cm_ExAssignOffice(char* command, char* result)
 	int validation_result;
 
 	body = (CM_ASSIGN_OFFICE_BODY*) (command + 0x10);
-	validation_result = amt_ValidateOfficeApplication((unsigned char*) body);
+	validation_result = amt_ExecBewerbung((unsigned char*) body);
 	if (result != 0) {
 		((CM_COMMAND_REPLY*) result)->code = (validation_result == 0) + 1;
 		((CM_COMMAND_REPLY*) result)->subcode = 0;
@@ -14752,7 +14752,7 @@ int cm_ExSimCommand(char* input, char* response)
 		response[1] = 0;
 		*(int*) (response + 6) = 0;
 	}
-	r = amt_SwapOfficeOccupants(input + 0x10);
+	r = amt_ExSwapAemter(input + 0x10);
 	if (response != 0 && r != 0) {
 		*response = 1;
 	}

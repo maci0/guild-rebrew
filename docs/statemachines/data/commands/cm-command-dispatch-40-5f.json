@@ -240,7 +240,7 @@
       "id": "c5c",
       "label": "0x5c cmdt_SIM_COMMAND",
       "value": "0x5c",
-      "doc": "Runs an office holder swap: the server calls amt_SwapOfficeHolders and the client amt_SwapOfficeOccupants with the payload at +0x10 (meaning taken from those names). A failed swap returns 1. Client handler: cm_ExSimCommand. Server handler: cm_ExSimCommand."
+      "doc": "Runs an office holder swap: the server calls amt_SwapOfficeHolders and the client amt_ExSwapAemter with the payload at +0x10 (meaning taken from those names). A failed swap returns 1. Client handler: cm_ExSimCommand. Server handler: cm_ExSimCommand."
     },
     {
       "id": "c5d",
@@ -1082,7 +1082,7 @@
       "calls": [
         "cm_ExSimCommand"
       ],
-      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Runs an office holder swap: the server calls amt_SwapOfficeHolders and the client amt_SwapOfficeOccupants with the payload at +0x10 (meaning taken from those names). A failed swap returns 1.",
+      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Runs an office holder swap: the server calls amt_SwapOfficeHolders and the client amt_ExSwapAemter with the payload at +0x10 (meaning taken from those names). A failed swap returns 1.",
       "src": "0x0068ab50"
     },
     {
@@ -1093,7 +1093,7 @@
       "calls": [
         "cm_ExSimCommand"
       ],
-      "doc": "The server first applies the command to its own copy of the world (cm_ExSimCommand), filling in ids or random seeds where clients must agree, and relays it only if that worked. Runs an office holder swap: the server calls amt_SwapOfficeHolders and the client amt_SwapOfficeOccupants with the payload at +0x10 (meaning taken from those names). A failed swap returns 1.",
+      "doc": "The server first applies the command to its own copy of the world (cm_ExSimCommand), filling in ids or random seeds where clients must agree, and relays it only if that worked. Runs an office holder swap: the server calls amt_SwapOfficeHolders and the client amt_ExSwapAemter with the payload at +0x10 (meaning taken from those names). A failed swap returns 1.",
       "src": "SERVER.cm_CommandDispatchTable:94"
     },
     {

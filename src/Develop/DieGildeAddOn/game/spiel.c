@@ -107,7 +107,7 @@ unsigned short* gm_QueryCursor = 0;
 char* gm_CityEntity = 0;
 #endif
 #if !defined(REBREW_GOLDDETL)
-int amt_GetRoleTemplate(int idx, Rec18_68da68* out);
+int amt_GetAmtProtByAmtType(int idx, Rec18_68da68* out);
 void amt_InitRulerEntity(int type, int a, int b, char* rec);
 void ch_AssignHeadIcon(char* rec);
 
@@ -1393,7 +1393,7 @@ int gm_InitGameData(char* dir)
 }
 /* The registers of gm_InitGameData depend on the number of names declared above it: new declarations go here. */
 #if defined(REBREW_GOLDDETL)
-int amt_GetRoleTemplate(int idx, Rec18_68da68* out);
+int amt_GetAmtProtByAmtType(int idx, Rec18_68da68* out);
 void amt_InitRulerEntity(int type, int a, int b, char* rec);
 void ch_AssignHeadIcon(char* rec);
 int cm_AppendCommandSyncField(unsigned char type, unsigned char count, short id, char* data);
@@ -9661,7 +9661,7 @@ float gm_GetEntityAge(unsigned short a)
 #if defined(REBREW_SERVER)
 int gm_GetOfficeRank(unsigned short slot, int skip_parent)
 {
-	int amt_GetRoleTemplate(int role, void* out);
+	int amt_GetAmtProtByAmtType(int role, void* out);
 	int tmpl[6];
 	unsigned short* parent;
 	int rank;
@@ -9673,7 +9673,7 @@ int gm_GetOfficeRank(unsigned short slot, int skip_parent)
 		spiel_ActorSlots.gm_EntitySlotTable[8 + slot * 0x21c] == 0) {
 		return 0;
 	}
-	if (amt_GetRoleTemplate(spiel_ActorSlots.gm_EntitySlotTable[0x166 + slot * 0x21c], tmpl) == 0) {
+	if (amt_GetAmtProtByAmtType(spiel_ActorSlots.gm_EntitySlotTable[0x166 + slot * 0x21c], tmpl) == 0) {
 		return 1;
 	}
 	rank = (tmpl[2] & 0xff) + 1;
@@ -9709,7 +9709,7 @@ int amt_GetEffectiveRoleLevel(unsigned short id, int skip_parent)
 			0) {
 		return 0;
 	}
-	if (!amt_GetRoleTemplate(
+	if (!amt_GetAmtProtByAmtType(
 			*(unsigned char*) (((int) ((char (*)[])((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4)) + 0x162) + idx),
 			&rec
 		)) {
@@ -9738,7 +9738,7 @@ int amt_GetEffectiveRoleLevel(unsigned short id, int skip_parent)
 #if defined(REBREW_SERVER)
 int gm_GetCouncilRank(unsigned short slot, int skip_parent)
 {
-	int amt_GetRoleTemplate(int role, void* out);
+	int amt_GetAmtProtByAmtType(int role, void* out);
 	int tmpl[6];
 	unsigned short* parent;
 	int rank;
@@ -9750,7 +9750,7 @@ int gm_GetCouncilRank(unsigned short slot, int skip_parent)
 		spiel_ActorSlots.gm_EntitySlotTable[8 + slot * 0x21c] == 0) {
 		return 0;
 	}
-	if (amt_GetRoleTemplate(spiel_ActorSlots.gm_EntitySlotTable[0x167 + slot * 0x21c], tmpl) == 0) {
+	if (amt_GetAmtProtByAmtType(spiel_ActorSlots.gm_EntitySlotTable[0x167 + slot * 0x21c], tmpl) == 0) {
 		return 1;
 	}
 	rank = (tmpl[2] & 0xff) + 1;
@@ -9785,7 +9785,7 @@ int gm_GetEntityOfficeRank(unsigned short slotId, int directOnly)
 			0) {
 		return 0;
 	}
-	if (!amt_GetRoleTemplate(
+	if (!amt_GetAmtProtByAmtType(
 			*(unsigned char*) (((int) ((char (*)[])((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4)) + 0x163) + idx),
 			&rec
 		)) {
@@ -9995,12 +9995,12 @@ void gm_RankPlayers(int* pn, PLAYER_RANK_ROW* rows)
 		r->v18 = (float) sum * 0.0007936508f;
 		r->vc =
 			(float) *(unsigned char*) (off + ((int) ((char*) spiel_ActorSlots.gm_EntitySlotTable) + 0xd)) * 0.11111111f;
-		amt_GetRoleTemplate(
+		amt_GetAmtProtByAmtType(
 			*(unsigned char*) (off + ((int) ((char*) spiel_ActorSlots.gm_EntitySlotTable) + 0x166)),
 			(Rec18_68da68*) tmp
 		);
 		statValue = (tmp[2] & 0xff);
-		amt_GetRoleTemplate(
+		amt_GetAmtProtByAmtType(
 			*(unsigned char*) (r->id * 0x21c + ((int) ((char*) spiel_ActorSlots.gm_EntitySlotTable) + 0x169)),
 			(Rec18_68da68*) tmp
 		);
@@ -16627,7 +16627,7 @@ float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned 
 		score = gm_GetBuildingTechEffect((void*) building_or_actor_address, 4, 1);
 	}
 	if (*(char*) (firstOffset + ((int) ((char (*)[])(&spiel_ActorSlots.gm_EntitySlotTable)) + 0x166))) {
-		amt_GetRoleTemplate(
+		amt_GetAmtProtByAmtType(
 			*(unsigned char*) (firstOffset + ((int) ((char (*)[])(&spiel_ActorSlots.gm_EntitySlotTable)) + 0x166)),
 			(Rec18_68da68*) q
 		);
@@ -16699,7 +16699,7 @@ float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned 
 			) +
 			score;
 	if (*(char*) (secondOffset + ((int) ((char (*)[])(&spiel_ActorSlots.gm_EntitySlotTable)) + 0x166))) {
-		amt_GetRoleTemplate(
+		amt_GetAmtProtByAmtType(
 			*(unsigned char*) (secondOffset + ((int) ((char (*)[])(&spiel_ActorSlots.gm_EntitySlotTable)) + 0x166)),
 			(Rec18_68da68*) q
 		);

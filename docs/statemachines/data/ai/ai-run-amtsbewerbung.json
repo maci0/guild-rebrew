@@ -35,7 +35,7 @@
         "-1": "refused, nothing sent",
         "0": "command queued in status slot 0"
       },
-      "doc": "Return value of amt_ApplyForOffice. It returns -1 when the character already holds an office (entity +0x168 nonzero), no office slot has this kind, or no slot of the kind has a free candidate place; otherwise it returns what cm_SendAssignOffice leaves in eax, the status slot from cm_EnqueueClientPacket (0 to 0x7fff, or -1 when the connection is closed or the queue slot is busy)."
+      "doc": "Return value of amt_RequestBewerbung. It returns -1 when the character already holds an office (entity +0x168 nonzero), no office slot has this kind, or no slot of the kind has a free candidate place; otherwise it returns what cm_SendAssignOffice leaves in eax, the status slot from cm_EnqueueClientPacket (0 to 0x7fff, or -1 when the connection is closed or the queue slot is busy)."
     },
     {
       "name": "ret",
@@ -85,7 +85,7 @@
         "ret = 0x0a"
       ],
       "calls": [
-        "amt_ApplyForOffice"
+        "amt_RequestBewerbung"
       ],
       "returns": "0x0a",
       "doc": "The character already holds an office or no candidate place is free. Nothing is sent, yet the turn counts as executed.",
@@ -100,7 +100,7 @@
         "ret = 0x0a"
       ],
       "calls": [
-        "amt_ApplyForOffice"
+        "amt_RequestBewerbung"
       ],
       "returns": "0x0a",
       "doc": "The assign office command is queued for the server.",

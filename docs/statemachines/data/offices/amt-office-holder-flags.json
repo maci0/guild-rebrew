@@ -30,14 +30,14 @@
       "status": "RELOC"
     },
     {
-      "function": "amt_SwapOfficeOccupants",
+      "function": "amt_ExSwapAemter",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004e8810",
       "status": "RELOC"
     },
     {
-      "function": "amt_ValidateOfficeApplication",
+      "function": "amt_ExecBewerbung",
       "basis": "native",
       "module": "GOLDTL",
       "va": "0x004e7ff0",
@@ -171,7 +171,7 @@
     },
     {
       "id": "swapped",
-      "label": "amt_SwapOfficeOccupants()",
+      "label": "amt_ExSwapAemter()",
       "doc": "Two holders of the same group and rank exchange their seats."
     },
     {
@@ -332,7 +332,7 @@
         "f166 = role"
       ],
       "doc": "Each of the two holders takes the role of the other slot. +0x167 is not updated.",
-      "src": "amt_SwapOfficeOccupants:47"
+      "src": "amt_ExSwapAemter:47"
     },
     {
       "from": "*",

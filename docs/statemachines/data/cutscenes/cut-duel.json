@@ -340,7 +340,7 @@
         "office_lost = 1"
       ],
       "calls": [
-        "amt_SendOfficeCommand",
+        "amt_RequestSetAmtInst",
         "he_PostEntityMessage"
       ],
       "src": "0x004e1192",

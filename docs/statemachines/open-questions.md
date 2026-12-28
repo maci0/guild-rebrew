@@ -319,7 +319,7 @@ instruction, and edition differences.
 
 - he_RunDailyCouncilEvent and he_AllocDailyCouncilEvent are RELOC in GOLDTL; the C bodies are the evidence.
 - The name DailyCouncilEvent is the reconstruction's. The code only shows office applicant handling through amt_FindOfficeWantingApplicants, amt_SpawnOfficeCandidate and amt_PurchaseOfficeApplication.
-- 0x1b is the highest office type the search covers. amt_FindOfficeWantingApplicants (amt_FindOfficeWantingApplicants:1, RELOC) clamps its argument to 0x1b and walks the office types downward to 1, returning the first whose slot (amt_FindOfficeSlotByType) has status 3 and field +0xc at most 1, or 0. Office types 0x1c and above, which include the Zunft offices 0x1e to 0x21, are never filled this way. +0xb0 is never lowered, so every pass starts again at type 0x1b.
+- 0x1b is the highest office type the search covers. amt_FindOfficeWantingApplicants (amt_FindOfficeWantingApplicants:1, RELOC) clamps its argument to 0x1b and walks the office types downward to 1, returning the first whose slot (amt_GetAmtInstByType) has status 3 and field +0xc at most 1, or 0. Office types 0x1c and above, which include the Zunft offices 0x1e to 0x21, are never filled this way. +0xb0 is never lowered, so every pass starts again at type 0x1b.
 
 ### [Daily routine per-worker flags (entity +0x1c8 bits 0x1000 and 0x800)](machines/actions/action-daily-routine-worker-flags.md)
 
@@ -5277,7 +5277,7 @@ instruction, and edition differences.
 - The player branch looks the office up from the picked person without testing that the person holds an office.
 - The source names the cost call gm_ModifyHealth, but the command changes the action points at +0x194, the field the AI branch tests against 8 first.
 - gm_HandleVerhoerPrivilege tests flag 0x40000 at +0x1c8, while this function sets 0x40000 at +0x1cc. Both offsets are as written in the source.
-- The office command removes the target from his seat. gm_HandleVerhoer sends amt_SendOfficeCommand(seat, 0, 0, 3 or 0xff, 0xff) with no new holder and no setter. amt_ApplyOfficeAssignment (amt_ApplyOfficeAssignment:1, GoldTL 0x004e8360 RELOC) then clears the seat's office from the holder's byte +0x166 or +0x169 (or bits 0x200, 0x400, 0x800 of +0x1cc for seats 0x23 to 0x25), sets the seat holder and setter to -1 and its state byte to 3 (before hour 14) or 0xff, with countdown 0 for state 3. The last argument 0xff makes the server skip amt_ValidateCommand (amt_ValidateCommand:1).
+- The office command removes the target from his seat. gm_HandleVerhoer sends amt_RequestSetAmtInst(seat, 0, 0, 3 or 0xff, 0xff) with no new holder and no setter. amt_ApplyOfficeAssignment (amt_ApplyOfficeAssignment:1, GoldTL 0x004e8360 RELOC) then clears the seat's office from the holder's byte +0x166 or +0x169 (or bits 0x200, 0x400, 0x800 of +0x1cc for seats 0x23 to 0x25), sets the seat holder and setter to -1 and its state byte to 3 (before hour 14) or 0xff, with countdown 0 for state 3. The last argument 0xff makes the server skip amt_ValidateCommand (amt_ValidateCommand:1).
 
 ### [Workshop chimney smoke](machines/game-rules/building-smoke-effect.md)
 
@@ -5290,7 +5290,7 @@ instruction, and edition differences.
 
 - The file holds two bodies. GOLD confirms on d2_DialogButtonAction 0, GoldTL and GOLDDETL on 2. Line references point at the non GOLD body.
 - The source names the cost call cm_RequestModifyHealth, but the command changes the action points at +0x194, which the AI branch tests against 4.
-- gm_ApplyMiracleEffect (GoldTL 0x005d9000; the listing was read and has the same calls and constants as the C body) picks by mode: 0 a person found by ai_FindEntityInFavorRange (mask 0x80) receives 2 to 4 percent of his wealth from nobody (text 0x1df8); 1 every person whose int +0x24 is below -20 has a 50 percent chance that +0x24 rises by half its size, and players are told (texts 0x1df9 to 0x1dfb); 2 a building of a person found with mask 0xa07c43b0 loses 10 to 25 from byte +0x5c if that stays above 0 (text 0x1dfc); 3 a person found with mask 0x400800 is removed from his office seat through amt_SendOfficeCommand(seat, 0, 0, 4, 0xff) (text 0x1dfd); 4 a person found with mask 0x300000 gets one of the five values +0x80 to +0x84 that is below 0xe7 set to a roll 0 to 20 (text 0x1dfe, value name text 0x16b7 plus index); 5 the poorest of up to 8 dynasty persons (state 5, 6, 7) receives 3 to 7 percent of his wealth (text 0x1dff). Every mode except 1 then posts the result to all human players. The texts, read from the game's text data (keys _PA_UNIQUE_WUNDER_WIRKEN_*), name the six miracles: 0 weeping Madonna, pilgrims give money (0x1df8); 1 better health for many residents (0x1df9, with 0x1dfa or 0x1dfb telling the player whether he is among them), so int +0x24 is health; 2 bolt of lightning on a building (0x1dfc); 3 sudden madness, the victim loses his office (0x1dfd); 4 blessing of knowledge, one talent improves (0x1dfe; 0x16b7 to 0x16bb are Negotiation, Handicraft, Stealth, Combat, Rhetoric); 5 rain of coins (0x1dff). All begin with heading 0x1df7 'A miracle occurs!'. Text 0x1e00 (the Great Reaper omen) follows in the same group but gm_ApplyMiracleEffect does not use it.
+- gm_ApplyMiracleEffect (GoldTL 0x005d9000; the listing was read and has the same calls and constants as the C body) picks by mode: 0 a person found by ai_FindEntityInFavorRange (mask 0x80) receives 2 to 4 percent of his wealth from nobody (text 0x1df8); 1 every person whose int +0x24 is below -20 has a 50 percent chance that +0x24 rises by half its size, and players are told (texts 0x1df9 to 0x1dfb); 2 a building of a person found with mask 0xa07c43b0 loses 10 to 25 from byte +0x5c if that stays above 0 (text 0x1dfc); 3 a person found with mask 0x400800 is removed from his office seat through amt_RequestSetAmtInst(seat, 0, 0, 4, 0xff) (text 0x1dfd); 4 a person found with mask 0x300000 gets one of the five values +0x80 to +0x84 that is below 0xe7 set to a roll 0 to 20 (text 0x1dfe, value name text 0x16b7 plus index); 5 the poorest of up to 8 dynasty persons (state 5, 6, 7) receives 3 to 7 percent of his wealth (text 0x1dff). Every mode except 1 then posts the result to all human players. The texts, read from the game's text data (keys _PA_UNIQUE_WUNDER_WIRKEN_*), name the six miracles: 0 weeping Madonna, pilgrims give money (0x1df8); 1 better health for many residents (0x1df9, with 0x1dfa or 0x1dfb telling the player whether he is among them), so int +0x24 is health; 2 bolt of lightning on a building (0x1dfc); 3 sudden madness, the victim loses his office (0x1dfd); 4 blessing of knowledge, one talent improves (0x1dfe; 0x16b7 to 0x16bb are Negotiation, Handicraft, Stealth, Combat, Rhetoric); 5 rain of coins (0x1dff). All begin with heading 0x1df7 'A miracle occurs!'. Text 0x1e00 (the Great Reaper omen) follows in the same group but gm_ApplyMiracleEffect does not use it.
 - Mode 5 of gm_ApplyMiracleEffect pays only when ai_FindEntityInFavorRange(poorest person, 4, mask 0xb07d43b4) finds an entity, whose name goes into text 0x1dff; otherwise nothing happens and no message is posted (gm_ApplyMiracleEffect, mode 5 branch). Modes 0, 2, 3 and 4 likewise end silently when their search finds no one.
 
 ### [Yearly town price update](machines/game-rules/town-season-price-update.md)
@@ -5514,7 +5514,7 @@ instruction, and edition differences.
 - All transitions were read from GoldTL 0x004e99e0 to 0x004e9eda. The C body agrees with the native control flow.
 - The slot list is the caller's snapshot. A seat vacated in pass 1 still has status 2 in it and is not filled in pass 2 of the same call.
 - Each pass ends early once its counter reaches 0. In pass 2 the counter is only lowered for status 3 slots with a nonzero applicant count (0x004e9c9e to 0x004e9caf), so the early exit only triggers when every vacant seat had applicants.
-- Every command is followed by a loop on cm_GetCommandStatus and cm_StepCommandQueue unless amt_SendOfficeCommand returned -1.
+- Every command is followed by a loop on cm_GetCommandStatus and cm_StepCommandQueue unless amt_RequestSetAmtInst returned -1.
 
 ### [AI vote among applicants for a vacant seat](machines/offices/amt-office-applicant-vote.md)
 
@@ -5636,10 +5636,10 @@ instruction, and edition differences.
 
 ### [Office application (Amtsbewerbung)](machines/offices/amt-office-application.md)
 
-- The checks and writes of amt_ValidateOfficeApplication were read from GoldTL 0x004e7ff0 and agree with the C body.
-- amt_ApplyForOffice: GOLD 0x004e6180, GOLDDE 0x004e6180, GOLDTL 0x004e7d40 and GOLDDETL 0x004d4350.
-- The server uses amt_ValidateAndAssignOffice (amt_ValidateAndAssignOffice:1) with the same tests and writes. amt_ValidateOfficeCandidate (amt_ValidateOfficeCandidate:1) is a read only pre-check used by cm_ValidateOfficeCandidateCmd and cm_ChkOfficeCandidateGold: it also requires the alternate seat to have status 3.
-- In amt_ApplyForOffice, when a two seat role has no second slot, the loop index ends at 30 and the fallthrough test at amt_ApplyForOffice:55-63 reads slot 30. With the fixed table every two seat role (1, 4 and 7) has two slots, so this path needs both seats closed and then tests the second seat again.
+- The checks and writes of amt_ExecBewerbung were read from GoldTL 0x004e7ff0 and agree with the C body.
+- amt_RequestBewerbung: GOLD 0x004e6180, GOLDDE 0x004e6180, GOLDTL 0x004e7d40 and GOLDDETL 0x004d4350.
+- The server uses amt_ValidateAndAssignOffice (amt_ValidateAndAssignOffice:1) with the same tests and writes. amt_ChkAmtsbewerbung (amt_ChkAmtsbewerbung:1) is a read only pre-check used by cm_ValidateOfficeCandidateCmd and cm_ChkOfficeCandidateGold: it also requires the alternate seat to have status 3.
+- In amt_RequestBewerbung, when a two seat role has no second slot, the loop index ends at 30 and the fallthrough test at amt_RequestBewerbung:55-63 reads slot 30. With the fixed table every two seat role (1, 4 and 7) has two slots, so this path needs both seats closed and then tests the second seat again.
 - Callers: d2_RunAmtsbewerbungDialog, ai_RunAmtsbewerbung, d2_RunTutorialOfficeStep and amt_PurchaseOfficeApplication.
 - A character whose application is pending cannot apply again until +0x168 is cleared.
 
@@ -5655,9 +5655,9 @@ instruction, and edition differences.
 
 ### [Office command round trip](machines/offices/amt-office-command.md)
 
-- Wrappers: amt_VacateOfficeSlot(id) sends status 3 with mode 0xff. amt_AssignOfficeHolder(id, character, mode) sends status 1. amt_AssignEntityOfficeDefault(holder, challenger) looks up the holder's slot and sends status 2 with mode 1, which is the dismissal motion.
+- Wrappers: amt_VacateOfficeSlot(id) sends status 3 with mode 0xff. amt_RequestSetNewAmtstraeger(id, character, mode) sends status 1. amt_RequestKickAmtstraeger(holder, challenger) looks up the holder's slot and sends status 2 with mode 1, which is the dismissal motion.
 - Senders that need the result loop on cm_GetCommandStatus(handle) and call cm_StepCommandQueue until the status is nonzero. This pattern appears in amt_ResolveOfficeApplications, amt_ProcessOfficeElections, amt_SyncAllOfficeSlots, amt_UpdateAllOffices and amt_InitOfficeHolders.
-- cm_ValidateGeneric (cm_ValidateGeneric:3) is the client validation entry that calls amt_ValidateOfficeRequest. The server uses amt_ValidateCommand with the same tests (amt_ValidateCommand:1).
+- cm_ValidateGeneric (cm_ValidateGeneric:3) is the client validation entry that calls amt_ChkSetAmtInst. The server uses amt_ValidateCommand with the same tests (amt_ValidateCommand:1).
 - The validation tests the mode first, so a system command is accepted even for an unknown slot id. The apply step then fails on the slot lookup.
 
 ### [Office slot status](machines/offices/amt-office-slot-status.md)
@@ -5667,7 +5667,7 @@ instruction, and edition differences.
 - amt_ClearEntityOffices has one body for the servers, GOLD and GOLDDE (GOLD.amt_ClearEntityOffices:1) and one for GOLDTL and GOLDDETL (amt_ClearEntityOffices:1). Both walk amt_OfficeSlots and write the same values.
 - The daily synchronisation also clears the applied office byte (+0x168) of every character and the held office byte (+0x166) of a dead or missing holder record.
 - The daily synchronisation never touches slots 30 to 41 (council, title and ruler slots). Only commands change their status.
-- The transitions of amt_SyncAllOfficeSlots and amt_ValidateOfficeApplication were read from the GoldTL code at 0x004ea350 and 0x004e7ff0.
+- The transitions of amt_SyncAllOfficeSlots and amt_ExecBewerbung were read from the GoldTL code at 0x004ea350 and 0x004e7ff0.
 
 ### [Office support privilege](machines/offices/amt-office-support-privilege.md)
 
@@ -5699,7 +5699,7 @@ instruction, and edition differences.
 - amt_GetRankLimits is a pure table keyed by office level: levels 1 and 2 give age 16 to 20, money 0x9c400 to 0x138800, attribute 3 to 4, rank 2 to 3. Levels 3 and 4: 20 to 24, 0x138800 to 0x1d4c00, 4 to 5, 3 to 4. Level 5: 24 to 28, 0x1d4c00 to 0x271000, 5 to 6, 3 to 4. Level 6: 24 to 28, 0x222e00 to 0x30d400, 6 to 7, 3 to 5. Levels 7 to 9: 28 to 32, 0x30d400 to 0x493e00, 7 to 8, 5 to 6. Other levels return 0.
 - The money transfer is cm_RequestTransferCurrencyNoKill(candidate, -1, town, amount) in amt_PurchaseOfficeApplication (GoldTL 0x004e97f0, RELOC). The first argument is the receiver: cm_ExTransferCurrencyNoKill (cm_ExTransferCurrencyNoKill:1) subtracts from the field at +0x14 (second argument) and calls gm_AddObjekt for +0x10 (first argument). The candidate therefore receives the sum from nobody: a grant, not a fee, despite the function name. The variable fee_lo keeps its name; it is that sum's lower bound (cost_lo in the source).
 - he_RunDailyCouncilEvent (actions slice) owns the timing: it runs daily at hour 17, spawns the first candidate always and a second with gm_RandomMod(3) nonzero, then waits for both spawn commands.
-- In Gold the application call goes to amt_ApplyForOffice.
+- In Gold the application call goes to amt_RequestBewerbung.
 - The source has a server-only twin of the search, amt_FindVacantRoleBelow (amt_FindVacantRoleBelow:1), without an address. Neither server.dll nor the German server.dll contains it: the clamp sequence of the client copy (cmp esi, 0x1b; jl; mov esi, 0x1b at GoldTL 0x004e9543) and the state test cmp byte [esp+0x14], 3 occur in neither binary. No transition here cites it.
 - The money roll is gm_RandomMod(cost_hi - cost_lo + 1) (amt_PurchaseOfficeApplication:20). gm_RandomMod takes an unsigned short and returns rand() % n (gm_RandomMod:1), so the range 0x9c401 (levels 1 to 5), 0xea601 (level 6) or 0x186a01 (levels 7 to 9) is cut to 16 bits (0xc401, 0xa601, 0x6a01) and the result is at most 32767, or 27136 for levels 7 to 9. The candidate gets cost_lo plus that, far below cost_hi.
 
@@ -6612,8 +6612,8 @@ instruction, and edition differences.
 ### [Council session cutscene sequence](machines/ui/ui-cut-office-sessions.md)
 
 - GOLD 0x004d8e20 has 7089 bytes, GOLDTL 0x004da690 has 7057; GOLDDETL is at 0x004c7160. In the GOLDTL listing the order of all 224 calls matches the C body.
-- Read from the GOLDTL listing: the vote compare (0x004db33a, signed, yes > no), the candidate scan (0x004db87e to 0x004db91b), the voter count (0x004db7dc to 0x004db833), the route on candidates == 1 (0x004dbb07) and voters == 0 (0x004dbbe5), the per voter texts (0x004db0e0 to 0x004db32c and 0x004dbd3a to 0x004dbea5), the maximum and tie search (0x004dbeab to 0x004dbed9) and every amt_SendOfficeCommand call. Still unknown: what the voter record field +4 (values 1 and 2, written by cut_RunTurnRound, which was not read) stands for.
-- Slot status 2 is a pending dismissal motion (amt_IsCandidateInOffice accepts only status 2) and status 3 an office open for applications. Office command x1 is the new slot status written by amt_ApplyOfficeAssignment (aemter.c, SERVER EXACT): 3 vacates the office (amt_VacateOfficeSlot sends the same 3 with no entity), 1 sets the holder (amt_AssignOfficeHolder sends 1 with the entity as the second argument), 4 is the empty status that function also writes when an office loses its holder or its last applicant.
+- Read from the GOLDTL listing: the vote compare (0x004db33a, signed, yes > no), the candidate scan (0x004db87e to 0x004db91b), the voter count (0x004db7dc to 0x004db833), the route on candidates == 1 (0x004dbb07) and voters == 0 (0x004dbbe5), the per voter texts (0x004db0e0 to 0x004db32c and 0x004dbd3a to 0x004dbea5), the maximum and tie search (0x004dbeab to 0x004dbed9) and every amt_RequestSetAmtInst call. Still unknown: what the voter record field +4 (values 1 and 2, written by cut_RunTurnRound, which was not read) stands for.
+- Slot status 2 is a pending dismissal motion (amt_IsCandidateInOffice accepts only status 2) and status 3 an office open for applications. Office command x1 is the new slot status written by amt_ApplyOfficeAssignment (aemter.c, SERVER EXACT): 3 vacates the office (amt_VacateOfficeSlot sends the same 3 with no entity), 1 sets the holder (amt_RequestSetNewAmtstraeger sends 1 with the entity as the second argument), 4 is the empty status that function also writes when an office loses its holder or its last applicant.
 - cut_WaitMilliseconds takes milliseconds: it waits until gm_GameTicks reaches start + value / 14 (cut_WaitMilliseconds:13), and gm_GameTicks advances once per call of the 14 ms periodic timer (tb_Open(0xe, 0) in main_InitRuntime:11, tb_TimerEvent:33). 0x3e8, 0x9c4 and 0xfa0 are 1 s, 2.5 s and 4 s. The wait is skipped when cut_SkipMode is set, and slow motion stretches it 20 times.
 
 ### [Council vote dialog](machines/ui/ui-d2-council-vote-dialog.md)

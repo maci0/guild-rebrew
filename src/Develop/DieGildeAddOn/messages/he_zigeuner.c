@@ -146,7 +146,7 @@ unsigned short gm_RandomMod(int);
 int gm_ApplyRandomDisease(char* entity, unsigned int* selectionOut, float* valueOut);
 void io_sprintf(char*, int, ...);
 void he_PostEntityMessage(int, int, char*, int, int, char*);
-int amt_GetRoleTemplate(int, rec18*);
+int amt_GetAmtProtByAmtType(int, rec18*);
 void amt_AdjustOfficeHoldersFavor(ENTITY_RECORD*, int, int);
 void cm_RequestCopyEntityData(int, int, int, int);
 void cm_SendCopyEntityData(struct msg*);
@@ -337,7 +337,7 @@ void he_ApplyZigeunerFavorPenalty(ENTITY_RECORD* a, ENTITY_RECORD* b)
 	int p;
 	int id;
 
-	if (amt_GetRoleTemplate(b->role_flags[1], &r) != 0 && (p = r.id) != 0) {
+	if (amt_GetAmtProtByAmtType(b->role_flags[1], &r) != 0 && (p = r.id) != 0) {
 		amt_AdjustOfficeHoldersFavor(b, p, -20 - gm_RandomMod(0x10));
 	}
 	else if (b->entity_state != 6 && b->entity_state != 7 && b->entity_state != 5) {

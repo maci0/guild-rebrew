@@ -204,7 +204,7 @@
       "event": "scan-slot",
       "guard": "slot_status == 2 && setter_alive",
       "calls": [
-        "amt_SendOfficeCommand",
+        "amt_RequestSetAmtInst",
         "cm_GetCommandStatus",
         "cm_StepCommandQueue"
       ],
@@ -217,7 +217,7 @@
       "event": "scan-slot",
       "guard": "slot_status == 2",
       "calls": [
-        "amt_SendOfficeCommand",
+        "amt_RequestSetAmtInst",
         "cm_GetCommandStatus",
         "cm_StepCommandQueue"
       ],

@@ -1781,7 +1781,7 @@ void d3_SetObjectVisible(char* object, int flag);
 int gm_SumQueryEntryValues(int, char);
 #endif
 void cm_RequestChangeBits(int, int, int, int, int);
-int amt_FindOfficeSlotByType(int, void*);
+int amt_GetAmtInstByType(int, void*);
 void cm_StepCommandQueue(void);
 void d2_RunOfficeListDialog(int, int, int, int, void*);
 void d2_ShowAmtInfo(int, int);
@@ -15873,7 +15873,7 @@ int d2_RunAmtsbewerbungDialog(ENTITY_RECORD* who, int id)
 	prev = -1;
 	d2_MouseInputTables.d2_DialogButtonAction = -1;
 	do {
-		if (amt_FindOfficeSlotByType(id, info) == 0) {
+		if (amt_GetAmtInstByType(id, info) == 0) {
 			d2_DialogCloseRequested = 1;
 		}
 		else {
@@ -15934,7 +15934,7 @@ int d2_RunAmtsbewerbungDialog(ENTITY_RECORD* who, int id)
 		}
 		else if (d2_MouseInputTables.d2_DialogButtonAction != -1) {
 			if (d2_CurrentElementId == ha) {
-				r = amt_ApplyForOffice((char*) who, id);
+				r = amt_RequestBewerbung((char*) who, id);
 				if (r != -1) {
 					do {
 						if (cm_GetCommandStatus(r) != 0) {
@@ -15949,7 +15949,7 @@ int d2_RunAmtsbewerbungDialog(ENTITY_RECORD* who, int id)
 				d2_DispatchTutorialInput(0x2f, 0, 0, id);
 			}
 			else if (d2_CurrentElementId == hb) {
-				r = amt_GetOfficeGroup(id);
+				r = amt_GetAmtClassByType(id);
 				d2_RunOfficeListDialog(r, 0, 0, 0, (void (*)(void)) d2_NoopTargetPickerCallback);
 			}
 			else if (d2_CurrentElementId == hc) {
@@ -17891,7 +17891,7 @@ void d2_RunKerkermeisterBribeDialog(char* building)
 	int id;
 	int objid;
 
-	if (amt_FindOfficeSlotByType(0x11, &rec) == 0) {
+	if (amt_GetAmtInstByType(0x11, &rec) == 0) {
 		return;
 	}
 	obj = (char*) gm_LookupEntityRecordById(rec.x4);

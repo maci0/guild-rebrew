@@ -210,7 +210,7 @@
       "to": "dismissed",
       "guard": "sentence == 5",
       "calls": [
-        "amt_SendOfficeCommand"
+        "amt_RequestSetAmtInst"
       ],
       "src": "cut_ExecuteProzessPunishment:75",
       "doc": "The office is taken away."
@@ -235,7 +235,7 @@
       "calls": [
         "cm_SendBlockCharacter",
         "cm_EnqueueStagedPacket",
-        "amt_SendOfficeCommand"
+        "amt_RequestSetAmtInst"
       ],
       "src": "cut_ExecuteProzessPunishment:129",
       "doc": "The office falls vacant and the execution is put on the calendar."

@@ -137,7 +137,7 @@
       ],
       "calls": [
         "cm_RequestCopyEntityData",
-        "amt_SendOfficeCommand"
+        "amt_RequestSetAmtInst"
       ],
       "doc": "Relation change of each other voter toward the holder: score 0 gives -10 and then a further -4, score 1 gives +10, score 2 gives -4. Then a status 3 system command vacates the seat.",
       "src": "0x004e9adc"
@@ -150,7 +150,7 @@
       ],
       "calls": [
         "cm_RequestCopyEntityData",
-        "amt_SendOfficeCommand"
+        "amt_RequestSetAmtInst"
       ],
       "doc": "Relation change: score 0 gives -20, score 1 gives +20, score 2 gives +4. Then a status 1 system command with the holder clears the motion.",
       "src": "0x004e9b83"

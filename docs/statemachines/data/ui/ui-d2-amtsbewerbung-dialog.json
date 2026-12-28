@@ -21,7 +21,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "amt_FindOfficeSlotByType(id, info) returned nonzero."
+      "doc": "amt_GetAmtInstByType(id, info) returned nonzero."
     },
     {
       "name": "applicants",
@@ -188,7 +188,7 @@
         "res = cmd_status == 1 ? 1 : res"
       ],
       "calls": [
-        "amt_ApplyForOffice",
+        "amt_RequestBewerbung",
         "cm_StepCommandQueue",
         "d2_DispatchTutorialInput"
       ],
@@ -201,7 +201,7 @@
       "event": "list",
       "guard": "form_loaded",
       "calls": [
-        "amt_GetOfficeGroup",
+        "amt_GetAmtClassByType",
         "d2_RunOfficeListDialog"
       ],
       "doc": "The player presses the list button. The list of office holders of that office group opens on top.",

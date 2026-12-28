@@ -10269,7 +10269,7 @@ typedef struct {
 	char pad11[7];
 } Info;
 
-int amt_GetRoleTemplate(int, Info*);
+int amt_GetAmtProtByAmtType(int, Info*);
 
 /* ADDRESS: GOLDDETL 0x005b81b0 */
 /* ADDRESS: GOLDDE 0x005ca560 */
@@ -10299,7 +10299,7 @@ int d2_ShowAbsetzenDialog(unsigned char* e, int* o)
 	else {
 		return 0x60;
 	}
-	if (!amt_GetRoleTemplate(v, &info)) {
+	if (!amt_GetAmtProtByAmtType(v, &info)) {
 		return 0x60;
 	}
 	if (e[2] != 6) {
@@ -10314,7 +10314,7 @@ int d2_ShowAbsetzenDialog(unsigned char* e, int* o)
 			return 0x60;
 		}
 		cm_SendLogAction((int) "absetzen");
-		amt_AssignEntityOfficeDefault(q, t);
+		amt_RequestKickAmtstraeger(q, t);
 		cm_RequestChangeBits(*(int*) (t + 4), 0x1c8, 4, 0x200000, 0);
 		cm_RequestCopyEntityData(*(int*) (e + 4), ((ENTITY_SLOT*) q)->entity_id.s32, -0x28, 1);
 		cm_SendTraceEnd((int) "absetzen");
@@ -10341,7 +10341,7 @@ int d2_ShowAbsetzenDialog(unsigned char* e, int* o)
 			goto refused;
 		}
 		cm_SendLogAction((int) "absetzen");
-		amt_AssignEntityOfficeDefault((unsigned char*) g, t);
+		amt_RequestKickAmtstraeger((unsigned char*) g, t);
 		h1 = cm_RequestChangeBits(*(int*) (t + 4), 0x1c8, 4, 0x200000, 0);
 		cm_RequestCopyEntityData(*(int*) (e + 4), *(int*) (g + 2), -0x14, 1);
 		h = ((int (*)(char*)) cm_SendTraceEnd)("absetzen");
@@ -10804,7 +10804,7 @@ int gm_HandleGegenspionage(unsigned char* e)
 }
 
 /* --- amt_SendAndWaitOfficeCommand.c --- */
-int amt_SendSameOfficeCommand(char*, int, int);
+int amt_RequestSwapAemter(char*, int, int);
 
 /* ADDRESS: GOLDDETL 0x005b8e30 */
 /* ADDRESS: GOLDDE 0x005cb1e0 */
@@ -10812,7 +10812,7 @@ int amt_SendAndWaitOfficeCommand(char* entity, int firstEntity, int secondEntity
 {
 	int handle;
 
-	handle = amt_SendSameOfficeCommand(entity, firstEntity, secondEntity);
+	handle = amt_RequestSwapAemter(entity, firstEntity, secondEntity);
 	if (handle != -1) {
 		if (entity[2] == 6) {
 			while (cm_GetCommandStatus(handle) == 0) {
@@ -11835,7 +11835,7 @@ void gm_ApplyMiracleEffect(char* actor, int mode)
 		if (srv_GetEntityOfficeSlot((unsigned char*) best, &role, &slot) == 0) {
 			return;
 		}
-		amt_SendOfficeCommand(slot.v[0], 0, 0, 4, 0xff);
+		amt_RequestSetAmtInst(slot.v[0], 0, 0, 4, 0xff);
 		io_sprintf(t1, 0x1dfd, best->entity_index, best->entity_index, best->entity_index);
 		strcat(msg, t1);
 	}
@@ -12994,7 +12994,7 @@ void amt_ApplyOfficeSupportEffect(unsigned short* who, char* e)
 	int i;
 	ENTITY_SLOT* o;
 
-	n = amt_GetOfficeGroup(*(unsigned char*) (e + 0x166));
+	n = amt_GetAmtClassByType(*(unsigned char*) (e + 0x166));
 	n = amt_FindOfficeSlotsByKind(n, 6, list);
 	for (i = 0; i < n; i++) {
 		if (list[i].mplayerid == -1) {
@@ -13105,7 +13105,7 @@ typedef struct {
 } DLG_87_Law;
 /* SIZE 0x18 */
 
-int amt_FindOfficeSlotByType(int, DLG_87_Law*);
+int amt_GetAmtInstByType(int, DLG_87_Law*);
 
 /* ADDRESS: GOLDDETL 0x005bc410 */
 /* ADDRESS: GOLDDE 0x005ce7f0 */
@@ -13122,7 +13122,7 @@ int d2_ShowExpelWorkersDialog(char* e)
 	if (e[2] != 6 && e[2] != 7) {
 		return 0x20;
 	}
-	if (amt_FindOfficeSlotByType(*(unsigned char*) (e + 0x166), &x) == 0) {
+	if (amt_GetAmtInstByType(*(unsigned char*) (e + 0x166), &x) == 0) {
 		return 0x40;
 	}
 	dlg = d2_LoadForm(0, 0, "privillegien\\arbeiter_ausweisen");
@@ -13140,7 +13140,7 @@ int d2_ShowExpelWorkersDialog(char* e)
 		}
 		else if (d2_MouseInputTables.d2_DialogButtonAction != -1) {
 			if (d2_CurrentElementId == ok) {
-				amt_SendOfficeCommand(
+				amt_RequestSetAmtInst(
 					x.x0,
 					0,
 					0,
@@ -13206,10 +13206,10 @@ int gm_HandleVerhoer(unsigned char* e, unsigned char* action)
 		if (o[0x166] == 0) {
 			return 0x60;
 		}
-		if (!amt_FindOfficeSlotByType(o[0x166], (DLG_87_Law*) &info)) {
+		if (!amt_GetAmtInstByType(o[0x166], (DLG_87_Law*) &info)) {
 			return 0x40;
 		}
-		amt_SendOfficeCommand(
+		amt_RequestSetAmtInst(
 			info.f0,
 			0,
 			0,
@@ -13237,7 +13237,7 @@ int gm_HandleVerhoer(unsigned char* e, unsigned char* action)
 	if (o == 0) {
 		return 2;
 	}
-	if (!amt_FindOfficeSlotByType(o[0x166], (DLG_87_Law*) &info)) {
+	if (!amt_GetAmtInstByType(o[0x166], (DLG_87_Law*) &info)) {
 		return 0x40;
 	}
 	dlg = d2_LoadForm(0, 0, "privillegien\\verhoer");
@@ -13251,7 +13251,7 @@ int gm_HandleVerhoer(unsigned char* e, unsigned char* action)
 	do {
 		if (d2_MouseInputTables.d2_DialogButtonAction != -1) {
 			if (d2_CurrentElementId == ok && sv_CompareSpielerAps(e, 8)) {
-				amt_SendOfficeCommand(
+				amt_RequestSetAmtInst(
 					info.f0,
 					0,
 					0,

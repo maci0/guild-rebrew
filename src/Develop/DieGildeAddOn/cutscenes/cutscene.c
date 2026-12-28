@@ -858,7 +858,7 @@ void cut_RunOfficeSessions(char* event)
 									}
 								}
 							}
-							befehl = amt_SendOfficeCommand(slots[slot_index].id, 0, 0, 3, 0xff);
+							befehl = amt_RequestSetAmtInst(slots[slot_index].id, 0, 0, 3, 0xff);
 							while (cm_GetCommandStatus(befehl) == 0) {
 								cm_StepCommandQueue();
 							}
@@ -893,10 +893,10 @@ void cut_RunOfficeSessions(char* event)
 							}
 							if (person != 0) {
 								befehl =
-									amt_SendOfficeCommand(slots[slot_index].id, (unsigned char*) person, 0, 1, 0xff);
+									amt_RequestSetAmtInst(slots[slot_index].id, (unsigned char*) person, 0, 1, 0xff);
 							}
 							else {
-								befehl = amt_SendOfficeCommand(slots[slot_index].id, 0, 0, 4, 0xff);
+								befehl = amt_RequestSetAmtInst(slots[slot_index].id, 0, 0, 4, 0xff);
 							}
 							while (cm_GetCommandStatus(befehl) == 0) {
 								cm_StepCommandQueue();
@@ -1056,7 +1056,7 @@ void cut_RunOfficeSessions(char* event)
 						cut_WaitMilliseconds(4000);
 						if (IST_MASTER) {
 							befehl =
-								amt_SendOfficeCommand(slots[slot_index].id, (unsigned char*) kandidaten[0], 0, 1, 0xff);
+								amt_RequestSetAmtInst(slots[slot_index].id, (unsigned char*) kandidaten[0], 0, 1, 0xff);
 							while (cm_GetCommandStatus(befehl) == 0) {
 								cm_StepCommandQueue();
 							}
@@ -1074,7 +1074,7 @@ void cut_RunOfficeSessions(char* event)
 						cut_WaitMilliseconds(4000);
 						if (IST_MASTER) {
 							befehl =
-								amt_SendOfficeCommand(slots[slot_index].id, (unsigned char*) kandidaten[j], 0, 1, 0xff);
+								amt_RequestSetAmtInst(slots[slot_index].id, (unsigned char*) kandidaten[j], 0, 1, 0xff);
 							while (cm_GetCommandStatus(befehl) == 0) {
 								cm_StepCommandQueue();
 							}
@@ -1128,7 +1128,7 @@ void cut_RunOfficeSessions(char* event)
 								io_Text((char*) 0x12e5, slots[slot_index].mamt + 0x253, kandidaten[sieger]->index);
 								cut_WaitMilliseconds(4000);
 								if (IST_MASTER) {
-									befehl = amt_SendOfficeCommand(
+									befehl = amt_RequestSetAmtInst(
 										slots[slot_index].id,
 										(unsigned char*) kandidaten[sieger],
 										0,
@@ -1162,7 +1162,7 @@ void cut_RunOfficeSessions(char* event)
 							io_Text((char*) 0x12e4, kandidaten[sieger]->index);
 							cut_WaitMilliseconds(4000);
 							if (IST_MASTER) {
-								befehl = amt_SendOfficeCommand(
+								befehl = amt_RequestSetAmtInst(
 									slots[slot_index].id,
 									(unsigned char*) kandidaten[sieger],
 									0,
@@ -1299,8 +1299,8 @@ int d2_RunCouncilVoteDialog(ENTITY_SLOT* subjectEntity, ENTITY_SLOT* candidateA,
 extern int cut_EventLoopFlags;
 
 int d2_RunCouncilVoteDialog(ENTITY_SLOT* voter, ENTITY_SLOT* first, char* second, int* out);
-int amt_FindOfficeSlotByKey(unsigned char key, void* out);
-int amt_GetRoleTemplate(int role, void* out);
+int amt_GetAmtInstById(unsigned char key, void* out);
+int amt_GetAmtProtByAmtType(int role, void* out);
 int amt_CollectOfficeCandidates(int key, int max, void* out);
 int ai_SelectOfficeCandidate(int officeKey, unsigned short* referenceId, int* entityIds, int* out);
 
@@ -1327,10 +1327,10 @@ int cut_ShowSessionDialog(int officeKey, unsigned short* referenceId, int* entit
 	int result;
 
 	*out = 0;
-	if (amt_FindOfficeSlotByKey(officeKey, officeSlot) == 0) {
+	if (amt_GetAmtInstById(officeKey, officeSlot) == 0) {
 		return -1;
 	}
-	if (amt_GetRoleTemplate(*(int*) (officeSlot + 8) & 0xff, roleTemplate) == 0) {
+	if (amt_GetAmtProtByAmtType(*(int*) (officeSlot + 8) & 0xff, roleTemplate) == 0) {
 		return -1;
 	}
 	candidateCount = amt_CollectOfficeCandidates(*(int*) (officeSlot + 8) & 0xff, 2, candidates);
@@ -3371,7 +3371,7 @@ void cut_RunDuelTurn(char* e, char* foe)
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
 
-int amt_SendOfficeCommand(
+int amt_RequestSetAmtInst(
 	unsigned char id,
 	unsigned char* owner_entity,
 	unsigned char* setter_entity,
@@ -3405,12 +3405,12 @@ void cut_HandleDuellOfficeLoss(char* duel)
 #if defined(REBREW_GOLD)
 				if (*(int*) (duel + 0xc) == *(int*) ((int) ((char*) spiel_ActorSlots.gm_EntitySlotTable) + 4 +
 													 gm_LocalPlayerSlot * (int) sizeof(ENTITY_SLOT))) {
-					amt_SendOfficeCommand((unsigned char) office_slot[0], 0, 0, 4, 0xff);
+					amt_RequestSetAmtInst((unsigned char) office_slot[0], 0, 0, 4, 0xff);
 					recipient_kind = (char*) ((int) ((char*) spiel_ActorSlots.gm_EntitySlotTable) + 2);
 #else
 				if (*(int*) (duel + 0xc) ==
 					((ENTITY_SLOT*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[gm_LocalPlayerSlot].entity_id.s32) {
-					amt_SendOfficeCommand((unsigned char) office_slot[0], 0, 0, 4, 0xff);
+					amt_RequestSetAmtInst((unsigned char) office_slot[0], 0, 0, 4, 0xff);
 					recipient_kind = ((char*) spiel_ActorSlots.gm_EntitySlotTable) + 2;
 #endif
 					do {
@@ -3746,7 +3746,7 @@ void cut_MainDuell(char* event_slot)
 				if (srv_GetEntityOfficeSlot(loser, outR, outS) != 0) {
 					if (*(int*) (event_slot + 0xc) ==
 						((int*) ((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4))[gm_LocalPlayerSlot * 135]) {
-						amt_SendOfficeCommand(outS[0], 0, 0, 4, 0xff);
+						amt_RequestSetAmtInst(outS[0], 0, 0, 4, 0xff);
 						q = (char*) ((GM_SLOT_TABLE_KIND*) ((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x2));
 						do {
 							if (*q == 6 || *q == 7) {

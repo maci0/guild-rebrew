@@ -79,7 +79,7 @@ stateDiagram-v2
 | 6 | Inventory usable? | automatic |  | Owns a reputation object? | This test is passed and the evaluation moves on to the next question. |  | `amt_GetPlayerInventoryInfo` | `ai_StartUseObjectAnsehen:43` |
 | 7 | Owns a reputation object? | automatic | `cnt_free != 0` | Target by slot | The actor owns at least one and picks one at random. |  | `gm_RandomMod` | `ai_StartUseObjectAnsehen:87` |
 | 8 | Owns a reputation object? | automatic | `cnt_total >= 6` | Rejected (returns 0) | No free slot for a purchase. | returns `0` |  | `ai_StartUseObjectAnsehen:52` |
-| 9 | Owns a reputation object? | automatic |  | Which object to buy? | The actor owns none and decides which one to buy. |  | `amt_GetRoleTemplate` | `ai_StartUseObjectAnsehen:55` |
+| 9 | Owns a reputation object? | automatic |  | Which object to buy? | The actor owns none and decides which one to buy. |  | `amt_GetAmtProtByAmtType` | `ai_StartUseObjectAnsehen:55` |
 | 10 | Which object to buy? | automatic | `!has_role` | Delegate: buy the object | No office: start at object 0x16b. | `buy_from = 7` |  | `ai_StartUseObjectAnsehen:56` |
 | 11 | Which object to buy? | automatic | `role_level < 4` | Delegate: buy the object | Low office: start at object 0x155. | `buy_from = 0` |  | `ai_StartUseObjectAnsehen:60` |
 | 12 | Which object to buy? | automatic | `role_level < 7` | Delegate: buy the object | Middle office: start at object 0x157. | `buy_from = 2` |  | `ai_StartUseObjectAnsehen:63` |
@@ -107,7 +107,7 @@ stateDiagram-v2
 | `cnt_total` | input | int | 0 | 0..6 | Counts.total. |
 | `cnt_blocked` | input | int | 0 | 0..12 | Counts.blocked over the 12 slots. |
 | `cnt_free` | input | int | 1 |  | Counts.free: owned usable objects. |
-| `has_role` | input | bool | 0 |  | amt_GetRoleTemplate finds the actor's role template. |
+| `has_role` | input | bool | 0 |  | amt_GetAmtProtByAmtType finds the actor's role template. |
 | `role_level` | input | int | 0 | 0.. | Role level from the template. |
 | `idx` | input | int | 0 | 0..11 | Use path: slot index of the owned object reached from the random start. |
 | `person_found` | input | bool | 1 |  | Slots 9 and 10: ai_SelectRankedCandidates(score 10..gm_RandomMod(0x20)+40) finds a person of the wanted gender. |

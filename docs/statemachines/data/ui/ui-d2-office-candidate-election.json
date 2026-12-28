@@ -20,14 +20,14 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "amt_FindOfficeSlotByKey found the office slot."
+      "doc": "amt_GetAmtInstById found the office slot."
     },
     {
       "name": "template_found",
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "amt_GetRoleTemplate found the role."
+      "doc": "amt_GetAmtProtByAmtType found the role."
     },
     {
       "name": "candidates",

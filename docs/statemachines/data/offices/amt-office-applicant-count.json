@@ -9,7 +9,7 @@
   "stateVar": "amt_OfficeSlots[i].pcount (OFFICE_SLOT +0x0c)",
   "sources": [
     {
-      "function": "amt_ValidateOfficeApplication",
+      "function": "amt_ExecBewerbung",
       "basis": "native",
       "module": "GOLDTL",
       "va": "0x004e7ff0",

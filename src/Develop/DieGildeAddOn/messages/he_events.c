@@ -896,9 +896,9 @@ unsigned int gm_FindEntityCandidatesInRange(
 	unsigned short* outIds
 );
 int cm_RequestSpawnBuildingCharacter(int, int, int);
-int amt_GetRoleTemplate(int, int*);
+int amt_GetAmtProtByAmtType(int, int*);
 int amt_FindOfficeSlotsByKind(int, int, EvRec*);
-int amt_SendOfficeCommand(unsigned char, unsigned char*, unsigned char*, int, int);
+int amt_RequestSetAmtInst(unsigned char, unsigned char*, unsigned char*, int, int);
 void amt_PurchaseOfficeApplication(int, int);
 int amt_SpawnOfficeCandidate(int);
 void d2_CleanupTutorialAction(void);
@@ -10272,11 +10272,11 @@ void he_RunOfficeAudit(char* action)
 			for (i = 0, r = (unsigned char*) arr; i < cnt; i++) {
 				office_id = *(int*) (r + 4);
 				office_holder = gm_LookupEntityRecordById(office_id);
-				if (office_holder != 0 && amt_GetRoleTemplate(r[8], tmp)) {
+				if (office_holder != 0 && amt_GetAmtProtByAmtType(r[8], tmp)) {
 					if (((HE_ACTION_RECORD*) action)->f_ac.s32 == 1 &&
 						((unsigned char) *(tmp + 2) == 9 || ((*(2 + tmp)) & 0xFF) == 6)) {
 						if ((short) gm_RandomMod(3) != 0) {
-							amt_SendOfficeCommand(*r, 0, 0, 4, 0xff);
+							amt_RequestSetAmtInst(*r, 0, 0, 4, 0xff);
 						}
 					}
 					if (office_holder->entity_state.u8 != 3) {

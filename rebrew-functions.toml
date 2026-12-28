@@ -211408,11 +211408,11 @@ kind = "FUNCTION"
 ["GOLD.0x004e6180"]
 size = 465
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:39:41+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:40:52+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "amt_ApplyForOffice"
-symbol = "_amt_ApplyForOffice"
+name = "amt_RequestBewerbung"
+symbol = "_amt_RequestBewerbung"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/amt_ApplyForOffice.c"
@@ -211514,11 +211514,11 @@ updated_by = "verify"
 ["GOLD.0x004e6360"]
 size = 205
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-11-27T05:08:11+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:40:52+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "amt_ValidateOfficeCandidate"
-symbol = "_amt_ValidateOfficeCandidate"
+name = "amt_ChkAmtsbewerbung"
+symbol = "_amt_ChkAmtsbewerbung"
 kind = "FUNCTION"
 similarity = 100.0
 
@@ -211624,11 +211624,11 @@ kind = "FUNCTION"
 ["GOLD.0x004e6430"]
 size = 425
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T04:40:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:40:52+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "amt_ValidateOfficeApplication"
-symbol = "_amt_ValidateOfficeApplication"
+name = "amt_ExecBewerbung"
+symbol = "_amt_ExecBewerbung"
 kind = "FUNCTION"
 similarity = 100.0
 
@@ -211946,12 +211946,12 @@ kind = "FUNCTION"
 ["GOLD.0x004e6600"]
 size = 79
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-11-27T05:08:11+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:40:52+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-symbol = "_amt_AssignEntityOfficeDefault"
+symbol = "_amt_RequestKickAmtstraeger"
 kind = "FUNCTION"
-name = "amt_AssignEntityOfficeDefault"
+name = "amt_RequestKickAmtstraeger"
 similarity = 100.0
 
 ["GOLD.0x004e6600".verification]
@@ -211979,12 +211979,12 @@ measured_at = "2026-12-26T17:04:30+00:00"
 ["GOLD.0x004e6650"]
 size = 36
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-11-27T05:08:11+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:40:52+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-symbol = "_amt_AssignOfficeHolder"
+symbol = "_amt_RequestSetNewAmtstraeger"
 kind = "FUNCTION"
-name = "amt_AssignOfficeHolder"
+name = "amt_RequestSetNewAmtstraeger"
 similarity = 100.0
 
 ["GOLD.0x004e6650".verification]
@@ -212012,12 +212012,12 @@ measured_at = "2026-12-26T17:04:30+00:00"
 ["GOLD.0x004e6680"]
 size = 129
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-11-27T05:08:11+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:40:52+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-symbol = "_amt_SendOfficeCommand"
+symbol = "_amt_RequestSetAmtInst"
 kind = "FUNCTION"
-name = "amt_SendOfficeCommand"
+name = "amt_RequestSetAmtInst"
 similarity = 100.0
 
 ["GOLD.0x004e6680".verification]
@@ -212045,12 +212045,12 @@ measured_at = "2026-12-26T17:04:30+00:00"
 ["GOLD.0x004e6710"]
 size = 133
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-11-27T05:08:11+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:40:52+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-symbol = "_amt_ValidateOfficeRequest"
+symbol = "_amt_ChkSetAmtInst"
 kind = "FUNCTION"
-name = "amt_ValidateOfficeRequest"
+name = "amt_ChkSetAmtInst"
 similarity = 100.0
 
 ["GOLD.0x004e6710".verification]
@@ -212249,12 +212249,12 @@ measured_at = "2026-12-26T17:04:30+00:00"
 ["GOLD.0x004e6ba0"]
 size = 169
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-11-27T05:08:11+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:40:52+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-symbol = "_amt_SendSameOfficeCommand"
+symbol = "_amt_RequestSwapAemter"
 kind = "FUNCTION"
-name = "amt_SendSameOfficeCommand"
+name = "amt_RequestSwapAemter"
 similarity = 100.0
 
 ["GOLD.0x004e6ba0".verification]
@@ -212282,11 +212282,11 @@ measured_at = "2026-12-26T17:04:30+00:00"
 ["GOLD.0x004e6c50"]
 size = 294
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-11-27T05:08:11+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:40:52+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "amt_SwapOfficeOccupants"
-symbol = "_amt_SwapOfficeOccupants"
+name = "amt_ExSwapAemter"
+symbol = "_amt_ExSwapAemter"
 kind = "FUNCTION"
 similarity = 100.0
 
@@ -212618,12 +212618,12 @@ updated_by = "test"
 ["GOLD.0x004e6ec0"]
 size = 74
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-11-27T05:08:11+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:40:52+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-symbol = "_amt_FindOfficeSlotByType"
+symbol = "_amt_GetAmtInstByType"
 kind = "FUNCTION"
-name = "amt_FindOfficeSlotByType"
+name = "amt_GetAmtInstByType"
 similarity = 100.0
 
 ["GOLD.0x004e6ec0".verification]
@@ -212652,10 +212652,10 @@ measured_at = "2026-12-26T17:04:30+00:00"
 size = 23
 status = "RELOC"
 updated_by = "rename"
-updated_at = "2026-11-27T06:01:37+00:00"
+updated_at = "2026-12-28T14:40:52+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "amt_GetOfficeGroup"
-symbol = "_amt_GetOfficeGroup"
+name = "amt_GetAmtClassByType"
+symbol = "_amt_GetAmtClassByType"
 kind = "FUNCTION"
 similarity = 100.0
 
@@ -212767,12 +212767,12 @@ kind = "FUNCTION"
 ["GOLD.0x004e6f30"]
 size = 68
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-11-27T05:05:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:40:52+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-symbol = "_amt_FindOfficeSlotByKey"
+symbol = "_amt_GetAmtInstById"
 kind = "FUNCTION"
-name = "amt_FindOfficeSlotByKey"
+name = "amt_GetAmtInstById"
 similarity = 100.0
 
 ["GOLD.0x004e6f30".verification]
@@ -212812,12 +212812,12 @@ updated_by = "test"
 ["GOLD.0x004e6f80"]
 size = 52
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-11-27T05:08:11+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:40:52+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-symbol = "_amt_GetRoleTemplate"
+symbol = "_amt_GetAmtProtByAmtType"
 kind = "FUNCTION"
-name = "amt_GetRoleTemplate"
+name = "amt_GetAmtProtByAmtType"
 similarity = 100.0
 
 ["GOLD.0x004e6f80".verification]
@@ -465280,12 +465280,12 @@ measured_at = "2026-12-26T17:05:13+00:00"
 ["GOLDDE.0x004e6180"]
 size = 465
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:39:49+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:40:52+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "amt_ApplyForOffice"
+name = "amt_RequestBewerbung"
 kind = "FUNCTION"
-symbol = "_amt_ApplyForOffice"
+symbol = "_amt_RequestBewerbung"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/amt_ApplyForOffice.c"
 
@@ -465314,12 +465314,12 @@ measured_at = "2026-12-26T17:05:13+00:00"
 ["GOLDDE.0x004e6360"]
 size = 205
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:40:52+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "amt_ValidateOfficeCandidate"
+name = "amt_ChkAmtsbewerbung"
 kind = "FUNCTION"
-symbol = "_amt_ValidateOfficeCandidate"
+symbol = "_amt_ChkAmtsbewerbung"
 similarity = 100.0
 
 ["GOLDDE.0x004e6360".verification]
@@ -465347,12 +465347,12 @@ measured_at = "2026-12-26T17:05:13+00:00"
 ["GOLDDE.0x004e6430"]
 size = 425
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T07:46:00+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:40:52+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "amt_ValidateOfficeApplication"
+name = "amt_ExecBewerbung"
 kind = "FUNCTION"
-symbol = "_amt_ValidateOfficeApplication"
+symbol = "_amt_ExecBewerbung"
 similarity = 100.0
 
 ["GOLDDE.0x004e6430".verification]
@@ -465419,12 +465419,12 @@ measured_at = "2026-12-26T17:05:13+00:00"
 ["GOLDDE.0x004e6600"]
 size = 79
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:40:52+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "amt_AssignEntityOfficeDefault"
+name = "amt_RequestKickAmtstraeger"
 kind = "FUNCTION"
-symbol = "_amt_AssignEntityOfficeDefault"
+symbol = "_amt_RequestKickAmtstraeger"
 similarity = 100.0
 
 ["GOLDDE.0x004e6600".verification]
@@ -465452,12 +465452,12 @@ measured_at = "2026-12-26T17:05:13+00:00"
 ["GOLDDE.0x004e6650"]
 size = 36
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:40:52+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "amt_AssignOfficeHolder"
+name = "amt_RequestSetNewAmtstraeger"
 kind = "FUNCTION"
-symbol = "_amt_AssignOfficeHolder"
+symbol = "_amt_RequestSetNewAmtstraeger"
 similarity = 100.0
 
 ["GOLDDE.0x004e6650".verification]
@@ -465485,12 +465485,12 @@ measured_at = "2026-12-26T17:05:13+00:00"
 ["GOLDDE.0x004e6680"]
 size = 129
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:40:52+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "amt_SendOfficeCommand"
+name = "amt_RequestSetAmtInst"
 kind = "FUNCTION"
-symbol = "_amt_SendOfficeCommand"
+symbol = "_amt_RequestSetAmtInst"
 similarity = 100.0
 
 ["GOLDDE.0x004e6680".verification]
@@ -465518,12 +465518,12 @@ measured_at = "2026-12-26T17:05:13+00:00"
 ["GOLDDE.0x004e6710"]
 size = 133
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:40:52+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "amt_ValidateOfficeRequest"
+name = "amt_ChkSetAmtInst"
 kind = "FUNCTION"
-symbol = "_amt_ValidateOfficeRequest"
+symbol = "_amt_ChkSetAmtInst"
 similarity = 100.0
 
 ["GOLDDE.0x004e6710".verification]
@@ -465650,12 +465650,12 @@ measured_at = "2026-12-26T17:05:13+00:00"
 ["GOLDDE.0x004e6ba0"]
 size = 169
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:40:52+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "amt_SendSameOfficeCommand"
+name = "amt_RequestSwapAemter"
 kind = "FUNCTION"
-symbol = "_amt_SendSameOfficeCommand"
+symbol = "_amt_RequestSwapAemter"
 similarity = 100.0
 
 ["GOLDDE.0x004e6ba0".verification]
@@ -465683,12 +465683,12 @@ measured_at = "2026-12-26T17:05:13+00:00"
 ["GOLDDE.0x004e6c50"]
 size = 294
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:40:52+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "amt_SwapOfficeOccupants"
+name = "amt_ExSwapAemter"
 kind = "FUNCTION"
-symbol = "_amt_SwapOfficeOccupants"
+symbol = "_amt_ExSwapAemter"
 similarity = 100.0
 
 ["GOLDDE.0x004e6c50".verification]
@@ -465782,12 +465782,12 @@ measured_at = "2026-12-26T17:05:13+00:00"
 ["GOLDDE.0x004e6ec0"]
 size = 74
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:40:52+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "amt_FindOfficeSlotByType"
+name = "amt_GetAmtInstByType"
 kind = "FUNCTION"
-symbol = "_amt_FindOfficeSlotByType"
+symbol = "_amt_GetAmtInstByType"
 similarity = 100.0
 
 ["GOLDDE.0x004e6ec0".verification]
@@ -465815,12 +465815,12 @@ measured_at = "2026-12-26T17:05:13+00:00"
 ["GOLDDE.0x004e6f10"]
 size = 23
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:40:52+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "amt_GetOfficeGroup"
+name = "amt_GetAmtClassByType"
 kind = "FUNCTION"
-symbol = "_amt_GetOfficeGroup"
+symbol = "_amt_GetAmtClassByType"
 similarity = 100.0
 
 ["GOLDDE.0x004e6f10".verification]
@@ -465848,12 +465848,12 @@ measured_at = "2026-12-26T17:05:13+00:00"
 ["GOLDDE.0x004e6f30"]
 size = 68
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:40:52+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "amt_FindOfficeSlotByKey"
+name = "amt_GetAmtInstById"
 kind = "FUNCTION"
-symbol = "_amt_FindOfficeSlotByKey"
+symbol = "_amt_GetAmtInstById"
 similarity = 100.0
 
 ["GOLDDE.0x004e6f30".verification]
@@ -465881,12 +465881,12 @@ measured_at = "2026-12-26T17:05:13+00:00"
 ["GOLDDE.0x004e6f80"]
 size = 52
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:40:52+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "amt_GetRoleTemplate"
+name = "amt_GetAmtProtByAmtType"
 kind = "FUNCTION"
-symbol = "_amt_GetRoleTemplate"
+symbol = "_amt_GetAmtProtByAmtType"
 similarity = 100.0
 
 ["GOLDDE.0x004e6f80".verification]
@@ -632140,12 +632140,12 @@ measured_at = "2026-12-26T17:05:53+00:00"
 ["GOLDDETL.0x004d4350"]
 size = 465
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:39:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:40:52+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "amt_ApplyForOffice"
+name = "amt_RequestBewerbung"
 kind = "FUNCTION"
-symbol = "_amt_ApplyForOffice"
+symbol = "_amt_RequestBewerbung"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/amt_ApplyForOffice.c"
 
@@ -632180,12 +632180,12 @@ updated_by = "verify"
 ["GOLDDETL.0x004d4530"]
 size = 205
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:40:52+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "amt_ValidateOfficeCandidate"
+name = "amt_ChkAmtsbewerbung"
 kind = "FUNCTION"
-symbol = "_amt_ValidateOfficeCandidate"
+symbol = "_amt_ChkAmtsbewerbung"
 similarity = 100.0
 
 ["GOLDDETL.0x004d4530".verification]
@@ -632213,12 +632213,12 @@ measured_at = "2026-12-26T17:05:53+00:00"
 ["GOLDDETL.0x004d4600"]
 size = 425
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T07:46:32+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:40:52+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "amt_ValidateOfficeApplication"
+name = "amt_ExecBewerbung"
 kind = "FUNCTION"
-symbol = "_amt_ValidateOfficeApplication"
+symbol = "_amt_ExecBewerbung"
 similarity = 100.0
 
 ["GOLDDETL.0x004d4600".verification]
@@ -632285,12 +632285,12 @@ measured_at = "2026-12-26T17:05:53+00:00"
 ["GOLDDETL.0x004d47d0"]
 size = 79
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:40:52+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "amt_AssignEntityOfficeDefault"
+name = "amt_RequestKickAmtstraeger"
 kind = "FUNCTION"
-symbol = "_amt_AssignEntityOfficeDefault"
+symbol = "_amt_RequestKickAmtstraeger"
 similarity = 100.0
 
 ["GOLDDETL.0x004d47d0".verification]
@@ -632318,12 +632318,12 @@ measured_at = "2026-12-26T17:05:53+00:00"
 ["GOLDDETL.0x004d4820"]
 size = 36
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:40:52+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "amt_AssignOfficeHolder"
+name = "amt_RequestSetNewAmtstraeger"
 kind = "FUNCTION"
-symbol = "_amt_AssignOfficeHolder"
+symbol = "_amt_RequestSetNewAmtstraeger"
 similarity = 100.0
 
 ["GOLDDETL.0x004d4820".verification]
@@ -632351,12 +632351,12 @@ measured_at = "2026-12-26T17:05:53+00:00"
 ["GOLDDETL.0x004d4850"]
 size = 129
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:40:52+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "amt_SendOfficeCommand"
+name = "amt_RequestSetAmtInst"
 kind = "FUNCTION"
-symbol = "_amt_SendOfficeCommand"
+symbol = "_amt_RequestSetAmtInst"
 similarity = 100.0
 
 ["GOLDDETL.0x004d4850".verification]
@@ -632384,12 +632384,12 @@ measured_at = "2026-12-26T17:05:53+00:00"
 ["GOLDDETL.0x004d48e0"]
 size = 133
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:40:52+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "amt_ValidateOfficeRequest"
+name = "amt_ChkSetAmtInst"
 kind = "FUNCTION"
-symbol = "_amt_ValidateOfficeRequest"
+symbol = "_amt_ChkSetAmtInst"
 similarity = 100.0
 
 ["GOLDDETL.0x004d48e0".verification]
@@ -632522,12 +632522,12 @@ measured_at = "2026-12-26T17:05:53+00:00"
 ["GOLDDETL.0x004d4d70"]
 size = 169
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:40:52+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "amt_SendSameOfficeCommand"
+name = "amt_RequestSwapAemter"
 kind = "FUNCTION"
-symbol = "_amt_SendSameOfficeCommand"
+symbol = "_amt_RequestSwapAemter"
 similarity = 100.0
 
 ["GOLDDETL.0x004d4d70".verification]
@@ -632555,12 +632555,12 @@ measured_at = "2026-12-26T17:05:53+00:00"
 ["GOLDDETL.0x004d4e20"]
 size = 294
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:40:52+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "amt_SwapOfficeOccupants"
+name = "amt_ExSwapAemter"
 kind = "FUNCTION"
-symbol = "_amt_SwapOfficeOccupants"
+symbol = "_amt_ExSwapAemter"
 similarity = 100.0
 
 ["GOLDDETL.0x004d4e20".verification]
@@ -632666,12 +632666,12 @@ updated_by = "test"
 ["GOLDDETL.0x004d5090"]
 size = 74
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:40:52+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "amt_FindOfficeSlotByType"
+name = "amt_GetAmtInstByType"
 kind = "FUNCTION"
-symbol = "_amt_FindOfficeSlotByType"
+symbol = "_amt_GetAmtInstByType"
 similarity = 100.0
 
 ["GOLDDETL.0x004d5090".verification]
@@ -632699,12 +632699,12 @@ measured_at = "2026-12-26T17:05:53+00:00"
 ["GOLDDETL.0x004d50e0"]
 size = 23
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-29T09:26:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:40:52+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "amt_GetOfficeGroup"
+name = "amt_GetAmtClassByType"
 kind = "FUNCTION"
-symbol = "_amt_GetOfficeGroup"
+symbol = "_amt_GetAmtClassByType"
 similarity = 100.0
 
 ["GOLDDETL.0x004d50e0".verification]
@@ -632738,12 +632738,12 @@ updated_by = "test"
 ["GOLDDETL.0x004d5100"]
 size = 68
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:40:52+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "amt_FindOfficeSlotByKey"
+name = "amt_GetAmtInstById"
 kind = "FUNCTION"
-symbol = "_amt_FindOfficeSlotByKey"
+symbol = "_amt_GetAmtInstById"
 similarity = 100.0
 
 ["GOLDDETL.0x004d5100".verification]
@@ -632771,12 +632771,12 @@ measured_at = "2026-12-26T17:05:53+00:00"
 ["GOLDDETL.0x004d5150"]
 size = 52
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:40:52+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "amt_GetRoleTemplate"
+name = "amt_GetAmtProtByAmtType"
 kind = "FUNCTION"
-symbol = "_amt_GetRoleTemplate"
+symbol = "_amt_GetAmtProtByAmtType"
 similarity = 100.0
 
 ["GOLDDETL.0x004d5150".verification]
@@ -881401,11 +881401,11 @@ kind = "FUNCTION"
 ["GOLDTL.0x004e7d40"]
 size = 465
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:40:52+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-symbol = "_amt_ApplyForOffice"
-name = "amt_ApplyForOffice"
+symbol = "_amt_RequestBewerbung"
+name = "amt_RequestBewerbung"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/amt_ApplyForOffice.c"
 similarity = 100.0
@@ -881460,12 +881460,12 @@ updated_by = "verify"
 ["GOLDTL.0x004e7f20"]
 size = 205
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:40:52+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-symbol = "_amt_ValidateOfficeCandidate"
+symbol = "_amt_ChkAmtsbewerbung"
 kind = "FUNCTION"
-name = "amt_ValidateOfficeCandidate"
+name = "amt_ChkAmtsbewerbung"
 similarity = 100.0
 
 ["GOLDTL.0x004e7f20".verification]
@@ -881512,11 +881512,11 @@ updated_by = "verify"
 ["GOLDTL.0x004e7ff0"]
 size = 425
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:40:52+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-symbol = "_amt_ValidateOfficeApplication"
-name = "amt_ValidateOfficeApplication"
+symbol = "_amt_ExecBewerbung"
+name = "amt_ExecBewerbung"
 kind = "FUNCTION"
 similarity = 100.0
 
@@ -881604,12 +881604,12 @@ updated_by = "verify"
 ["GOLDTL.0x004e81c0"]
 size = 79
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:40:52+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-symbol = "_amt_AssignEntityOfficeDefault"
+symbol = "_amt_RequestKickAmtstraeger"
 kind = "FUNCTION"
-name = "amt_AssignEntityOfficeDefault"
+name = "amt_RequestKickAmtstraeger"
 similarity = 100.0
 
 ["GOLDTL.0x004e81c0".verification]
@@ -881644,12 +881644,12 @@ updated_by = "verify"
 ["GOLDTL.0x004e8210"]
 size = 36
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:40:52+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-symbol = "_amt_AssignOfficeHolder"
+symbol = "_amt_RequestSetNewAmtstraeger"
 kind = "FUNCTION"
-name = "amt_AssignOfficeHolder"
+name = "amt_RequestSetNewAmtstraeger"
 similarity = 100.0
 
 ["GOLDTL.0x004e8210".verification]
@@ -881684,12 +881684,12 @@ updated_by = "verify"
 ["GOLDTL.0x004e8240"]
 size = 129
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:40:52+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-symbol = "_amt_SendOfficeCommand"
+symbol = "_amt_RequestSetAmtInst"
 kind = "FUNCTION"
-name = "amt_SendOfficeCommand"
+name = "amt_RequestSetAmtInst"
 similarity = 100.0
 
 ["GOLDTL.0x004e8240".verification]
@@ -881724,12 +881724,12 @@ updated_by = "verify"
 ["GOLDTL.0x004e82d0"]
 size = 133
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:40:52+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-symbol = "_amt_ValidateOfficeRequest"
+symbol = "_amt_ChkSetAmtInst"
 kind = "FUNCTION"
-name = "amt_ValidateOfficeRequest"
+name = "amt_ChkSetAmtInst"
 similarity = 100.0
 
 ["GOLDTL.0x004e82d0".verification]
@@ -881902,12 +881902,12 @@ updated_by = "verify"
 ["GOLDTL.0x004e8760"]
 size = 169
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:40:52+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-symbol = "_amt_SendSameOfficeCommand"
+symbol = "_amt_RequestSwapAemter"
 kind = "FUNCTION"
-name = "amt_SendSameOfficeCommand"
+name = "amt_RequestSwapAemter"
 similarity = 100.0
 
 ["GOLDTL.0x004e8760".verification]
@@ -881942,12 +881942,12 @@ updated_by = "verify"
 ["GOLDTL.0x004e8810"]
 size = 294
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:40:52+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-symbol = "_amt_SwapOfficeOccupants"
+symbol = "_amt_ExSwapAemter"
 kind = "FUNCTION"
-name = "amt_SwapOfficeOccupants"
+name = "amt_ExSwapAemter"
 similarity = 100.0
 
 ["GOLDTL.0x004e8810".verification]
@@ -882080,12 +882080,12 @@ updated_by = "verify"
 ["GOLDTL.0x004e8a80"]
 size = 74
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:40:52+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-symbol = "_amt_FindOfficeSlotByType"
+symbol = "_amt_GetAmtInstByType"
 kind = "FUNCTION"
-name = "amt_FindOfficeSlotByType"
+name = "amt_GetAmtInstByType"
 similarity = 100.0
 
 ["GOLDTL.0x004e8a80".verification]
@@ -882120,12 +882120,12 @@ updated_by = "verify"
 ["GOLDTL.0x004e8ad0"]
 size = 23
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:40:52+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-symbol = "_amt_GetOfficeGroup"
+symbol = "_amt_GetAmtClassByType"
 kind = "FUNCTION"
-name = "amt_GetOfficeGroup"
+name = "amt_GetAmtClassByType"
 similarity = 100.0
 
 ["GOLDTL.0x004e8ad0".verification]
@@ -882178,12 +882178,12 @@ updated_by = "verify"
 ["GOLDTL.0x004e8af0"]
 size = 68
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:40:52+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-symbol = "_amt_FindOfficeSlotByKey"
+symbol = "_amt_GetAmtInstById"
 kind = "FUNCTION"
-name = "amt_FindOfficeSlotByKey"
+name = "amt_GetAmtInstById"
 similarity = 100.0
 
 ["GOLDTL.0x004e8af0".verification]
@@ -882230,12 +882230,12 @@ updated_by = "verify"
 ["GOLDTL.0x004e8b40"]
 size = 52
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:40:52+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-symbol = "_amt_GetRoleTemplate"
+symbol = "_amt_GetAmtProtByAmtType"
 kind = "FUNCTION"
-name = "amt_GetRoleTemplate"
+name = "amt_GetAmtProtByAmtType"
 similarity = 100.0
 
 ["GOLDTL.0x004e8b40".verification]
@@ -1121556,12 +1121556,12 @@ kind = "FUNCTION"
 ["SERVER.0x1000b1c0"]
 size = 205
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-24T10:24:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:40:52+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-symbol = "_amt_ValidateOfficeCandidate"
+symbol = "_amt_ChkAmtsbewerbung"
 kind = "FUNCTION"
-name = "amt_ValidateOfficeCandidate"
+name = "amt_ChkAmtsbewerbung"
 
 ["SERVER.0x1000b1c0".verification]
 source_hash = "47216a5f80aafee36e9c3f41e50abbc0515c00d079fd76204805150ac4ebf640"
@@ -1380207,12 +1380207,12 @@ updated_by = "verify"
 ["SERVERDE.0x1000a5f0"]
 size = 205
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T17:03:51+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:40:52+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "amt_ValidateOfficeCandidate"
+name = "amt_ChkAmtsbewerbung"
 kind = "FUNCTION"
-symbol = "_amt_ValidateOfficeCandidate"
+symbol = "_amt_ChkAmtsbewerbung"
 
 ["SERVERDE.0x1000a5f0".verification]
 source_hash = "47216a5f80aafee36e9c3f41e50abbc0515c00d079fd76204805150ac4ebf640"

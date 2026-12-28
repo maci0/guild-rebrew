@@ -8,7 +8,7 @@
     "functions": ["cm_ChkOfficeCandidateGold"],
     "verdict": "part-of",
     "machine": "amt-office-application",
-    "reason": "GOLD group check that accepts the office application command when amt_ValidateOfficeCandidate on its payload returns 0."
+    "reason": "GOLD group check that accepts the office application command when amt_ChkAmtsbewerbung on its payload returns 0."
   },
   {
     "functions": ["cm_CompleteAction0x0f"],

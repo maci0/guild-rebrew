@@ -152,7 +152,7 @@ void cm_RequestCopyEntityData(int, int, int, int);
 extern HST_HISTORICAL_ENTRY* hst_HistoricalOfficeEntries;
 extern HST_HISTORICAL_ENTRY* hst_HistoricalRulerEntries;
 unsigned int vfs_fread(char* buf, int size, int count, char* stream);
-int amt_FindOfficeSlotByType(int, void*);
+int amt_GetAmtInstByType(int, void*);
 unsigned short* gm_LookupEntityRecordById(int);
 void io_sprintf(void*, int, ...);
 void he_PostEntityMessage(int, int, char*, int, int, char*);
@@ -682,10 +682,10 @@ void amt_RetireExpiredRulers(void)
 	int i;
 
 	lim = (*(int*) &gm_ClockTimestampNow) + 0x578;
-	if (amt_FindOfficeSlotByType(0x26, &a) == 0) {
+	if (amt_GetAmtInstByType(0x26, &a) == 0) {
 		return;
 	}
-	if (amt_FindOfficeSlotByType(0x27, &b) == 0) {
+	if (amt_GetAmtInstByType(0x27, &b) == 0) {
 		return;
 	}
 	e1 = gm_LookupEntityRecordById(a.id);
@@ -693,7 +693,7 @@ void amt_RetireExpiredRulers(void)
 	if (a.id != -1 && gm_CurrentHistoricalRulerId != -1) {
 		r = (int*) gm_LookupHistoricalEntry(gm_CurrentHistoricalRulerId, &out);
 		if (r != 0 && r[2] <= lim) {
-			amt_SendOfficeCommand(a.kind, 0, 0, 1, 0xff);
+			amt_RequestSetAmtInst(a.kind, 0, 0, 1, 0xff);
 			cm_RequestKillSpieler(a.id, 1);
 			if (e1 != 0) {
 				io_sprintf(buf, 0x42b2, *e1);
@@ -716,7 +716,7 @@ void amt_RetireExpiredRulers(void)
 	if (b.id != -1 && gm_CurrentHistoricalOfficeId != -1) {
 		r = (int*) gm_LookupHistoricalEntry(gm_CurrentHistoricalOfficeId, &out);
 		if (r != 0 && r[2] <= lim) {
-			amt_SendOfficeCommand(b.kind, 0, 0, 1, 0xff);
+			amt_RequestSetAmtInst(b.kind, 0, 0, 1, 0xff);
 			cm_RequestKillSpieler(b.id, 1);
 			if (e2 != 0) {
 				io_sprintf(buf, 0x42b4, *e2);
@@ -776,10 +776,10 @@ void amt_SpawnHistoricalOfficeHolders(void)
 	char* p;
 
 	limit = (*(int*) &gm_ClockTimestampNow) + 0x578;
-	if (amt_FindOfficeSlotByType(0x26, a) == 0) {
+	if (amt_GetAmtInstByType(0x26, a) == 0) {
 		return;
 	}
-	if (amt_FindOfficeSlotByType(0x27, b) == 0) {
+	if (amt_GetAmtInstByType(0x27, b) == 0) {
 		return;
 	}
 	if (a[1] == -1 && gm_NextHistoricalRulerId != -1) {
@@ -933,11 +933,11 @@ float amt_ScoreOfficeCandidate(
 	r2 = (float) amt_GetRoleLevel(subjectEntity[0x167]) / amt_GetRoleLevel(0x1b);
 	s1 = 0.0f;
 	if (subjectEntity[0x166] != 0) {
-		s1 = amt_GetOfficeAffinityScore(subjectEntity, amt_GetOfficeGroup(subjectEntity[0x166]));
+		s1 = amt_GetOfficeAffinityScore(subjectEntity, amt_GetAmtClassByType(subjectEntity[0x166]));
 	}
 	s2 = 0.0f;
 	if (subjectEntity[0x167] != 0) {
-		s2 = amt_GetOfficeAffinityScore(subjectEntity, amt_GetOfficeGroup(subjectEntity[0x167]));
+		s2 = amt_GetOfficeAffinityScore(subjectEntity, amt_GetAmtClassByType(subjectEntity[0x167]));
 	}
 	return s1 * r1 + s2 * r2 + w + d;
 }
@@ -954,9 +954,9 @@ void amt_VacateSpecialOffice(void)
 		n = n % 4;
 		if (n != 0) {
 			n = gm_SpecialOfficeIds[n - 1];
-			if (amt_FindOfficeSlotByType(n, info) != 0) {
+			if (amt_GetAmtInstByType(n, info) != 0) {
 				if (gm_LookupEntityRecordById(info[1]) != 0) {
-					amt_SendOfficeCommand(info[0], 0, 0, 1, 0xff);
+					amt_RequestSetAmtInst(info[0], 0, 0, 1, 0xff);
 				}
 			}
 		}
@@ -987,7 +987,7 @@ void amt_AssignSpecialOffices(void)
 	}
 	id = gm_SpecialOfficeIds[amt_SelectedSpecialOfficeIdx];
 	mask = amt_SpecialOfficeFlagMasks[amt_SelectedSpecialOfficeIdx];
-	if (amt_FindOfficeSlotByType(id, info) == 0) {
+	if (amt_GetAmtInstByType(id, info) == 0) {
 		return;
 	}
 	memset(hits, 0, sizeof(hits));
@@ -1026,7 +1026,7 @@ void amt_AssignSpecialOffices(void)
 		}
 	}
 	if (best != 0) {
-		amt_SendOfficeCommand(info[0], best, 0, 1, 0xff);
+		amt_RequestSetAmtInst(info[0], best, 0, 1, 0xff);
 		if (best[2] == 6 || best[2] == 7 || best[2] == 5) {
 			struct {
 				int year, hour, owner;

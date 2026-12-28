@@ -511,13 +511,13 @@ void cm_StepCommandQueue(void);
 int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 void cm_RequestMoveCredits(int, int, char, int);
 int cm_AppendCommandSyncField(unsigned char, unsigned char, short, char*);
-void amt_FindOfficeSlotByKey(char, char*);
+void amt_GetAmtInstById(char, char*);
 float gm_RandomFloat01(void);
 int cm_RequestChangeBits(int, int, int, int, int);
 int cm_RequestCopyEntityData(int, int, int, int);
-int amt_GetRoleTemplate(int i, void* out);
-int amt_FindOfficeSlotByType(int i, void* out);
-int amt_AssignOfficeHolder(unsigned char a, void* p, int b);
+int amt_GetAmtProtByAmtType(int i, void* out);
+int amt_GetAmtInstByType(int i, void* out);
+int amt_RequestSetNewAmtstraeger(unsigned char a, void* p, int b);
 void gm_SetEntityAge(void* p, unsigned short h);
 int gm_GetRangeStatId(int, int);
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
@@ -2049,7 +2049,7 @@ void amt_CalcOfficeHolderAges(int n, int* dst, int* src)
 	t[14] = 0x2d;
 	j = gm_RandomMod(15);
 	for (i = 0; i < n; i++) {
-		amt_FindOfficeSlotByKey(src[i], buf);
+		amt_GetAmtInstById(src[i], buf);
 		dst[i] = t[j] - amt_GetRoleLevel((unsigned char) buf[8]) / 2;
 		j = (j + 1) % 15;
 	}
@@ -2196,8 +2196,8 @@ int amt_InitOfficeHolders(void)
 		unsigned short age;
 
 		active_flag = 2;
-		amt_FindOfficeSlotByKey(shuffledIds[i], (char*) &office_slot_record);
-		amt_GetRoleTemplate(office_slot_record.type, &role_template);
+		amt_GetAmtInstById(shuffledIds[i], (char*) &office_slot_record);
+		amt_GetAmtProtByAmtType(office_slot_record.type, &role_template);
 		age = age_rank_credit_defaults[i];
 		last_level_seed =
 			(int) ((float) gm_RandomMod(0x2a) + (float) ((role_template.role_level & 0xff) / 3 + 1) * 21.0f);
@@ -2226,7 +2226,7 @@ int amt_InitOfficeHolders(void)
 		}
 		cm_RequestChangeAttribute();
 		gm_SetEntityAge(p, age);
-		k = amt_AssignOfficeHolder((unsigned char) shuffledIds[i], p, 0xff);
+		k = amt_RequestSetNewAmtstraeger((unsigned char) shuffledIds[i], p, 0xff);
 		if (k != -1) {
 			while (1) {
 				if (cm_GetCommandStatus(k) != 0) {
@@ -2257,16 +2257,16 @@ int amt_InitOfficeHolders(void)
 			}
 		}
 		if (((ENTITY_SLOT*) p)->f_166.u8 == 0x1b) {
-			amt_FindOfficeSlotByType(0x25, &office_type_37_slot);
-			amt_AssignOfficeHolder(office_type_37_slot.id, p, 0xff);
+			amt_GetAmtInstByType(0x25, &office_type_37_slot);
+			amt_RequestSetNewAmtstraeger(office_type_37_slot.id, p, 0xff);
 		}
 		else if (((ENTITY_SLOT*) p)->f_166.u8 == 0x1a) {
-			amt_FindOfficeSlotByType(0x24, &office_type_36_slot);
-			amt_AssignOfficeHolder(office_type_36_slot.id, p, 0xff);
+			amt_GetAmtInstByType(0x24, &office_type_36_slot);
+			amt_RequestSetNewAmtstraeger(office_type_36_slot.id, p, 0xff);
 		}
 		else if (((ENTITY_SLOT*) p)->f_166.u8 == 0x19) {
-			amt_FindOfficeSlotByType(0x23, &office_type_35_slot);
-			amt_AssignOfficeHolder(office_type_35_slot.id, p, 0xff);
+			amt_GetAmtInstByType(0x23, &office_type_35_slot);
+			amt_RequestSetNewAmtstraeger(office_type_35_slot.id, p, 0xff);
 		}
 	}
 	do {

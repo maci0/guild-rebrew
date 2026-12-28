@@ -327,9 +327,6 @@ Game functions cited as the source of a machine.
 | `am_ExecMethod` | [AI decision: choose and run one method](machines/ai/ai-decision-cycle.md) | source | EXACT |
 | `am_ExecMethod` | [Computer character feud (Fehde) life cycle](machines/ai/ai-entity-feud.md) | source | EXACT |
 | `am_ExecMethod` | [Execute the stored method and book its effects](machines/ai/ai-run-selected-method.md) | source | EXACT |
-| `amt_ApplyForOffice` | [Office application (Amtsbewerbung)](machines/offices/amt-office-application.md) | source | EXACT |
-| `amt_ApplyForOffice` | [Office application (Amtsbewerbung)](machines/offices/amt-office-application.md) | source | EXACT |
-| `amt_ApplyForOffice` | [Offices and court overview](machines/offices/offices-overview.md) | source | EXACT |
 | `amt_ApplyOfficeAssignment` | [Applicant counter of an office seat](machines/offices/amt-office-applicant-count.md) | source | EXACT |
 | `amt_ApplyOfficeAssignment` | [Apply office assignment](machines/offices/amt-office-assignment-apply.md) | source | EXACT |
 | `amt_ApplyOfficeAssignment` | [Apply office assignment](machines/offices/amt-office-assignment-apply.md) | source | EXACT |
@@ -340,20 +337,27 @@ Game functions cited as the source of a machine.
 | `amt_ApplyOfficeAssignment` | [Offices and court overview](machines/offices/offices-overview.md) | source | EXACT |
 | `amt_ApplyOfficeSupportEffect` | [Office bytes and title bits of a character](machines/offices/amt-office-holder-flags.md) | source | EXACT |
 | `amt_ApplyOfficeSupportEffect` | [Office support privilege](machines/offices/amt-office-support-privilege.md) | source | EXACT |
-| `amt_AssignEntityOfficeDefault` | [Office command round trip](machines/offices/amt-office-command.md) | source | EXACT |
-| `amt_AssignOfficeHolder` | [Office command round trip](machines/offices/amt-office-command.md) | source | EXACT |
 | `amt_AssignSpecialOffices` | [Title offices 0x23 to 0x25: nominate, vacate, assign](machines/offices/amt-title-office-cycle.md) | source | EXACT |
 | `amt_calc_zuenfte` | [Guild master selection (amt_calc_zuenfte)](machines/offices/amt-zunft-master-selection.md) | source | EXACT |
 | `amt_CalcOfficeFavor` | [Office bytes and title bits of a character](machines/offices/amt-office-holder-flags.md) | source | EXACT |
 | `amt_CanUpgradeBuildingTier2` | [Guild master privileges (three tiers)](machines/offices/amt-zunft-privileges.md) | source | EXACT |
 | `amt_CheckHighOfficeEligibility` | [Guild master privileges (three tiers)](machines/offices/amt-zunft-privileges.md) | source | EXACT |
 | `amt_CheckZunftTaxLaw` | [Round update of the council offices](machines/offices/amt-council-office-reconcile.md) | source | EXACT |
+| `amt_ChkAmtsbewerbung` | [Office application (Amtsbewerbung)](machines/offices/amt-office-application.md) | source | EXACT |
+| `amt_ChkSetAmtInst` | [Office command round trip](machines/offices/amt-office-command.md) | source | EXACT |
+| `amt_ChkSetAmtInst` | [Office slot status](machines/offices/amt-office-slot-status.md) | source | EXACT |
 | `amt_ClearEntityOffices` | [Applicant counter of an office seat](machines/offices/amt-office-applicant-count.md) | source | EXACT |
 | `amt_ClearEntityOffices` | [Office bytes and title bits of a character](machines/offices/amt-office-holder-flags.md) | source | EXACT |
 | `amt_ClearEntityOffices` | [Office slot status](machines/offices/amt-office-slot-status.md) | source | EXACT |
 | `amt_ClearEntityOffices` | [Office slot status](machines/offices/amt-office-slot-status.md) | source | EXACT |
 | `amt_CollectOfficeGroup7` | [Round update of the council offices](machines/offices/amt-council-office-reconcile.md) | source | EXACT |
 | `amt_EvalDesireStd` | [Method selection for one entity](machines/ai/ai-method-selection.md) | source | EXACT |
+| `amt_ExecBewerbung` | [Applicant counter of an office seat](machines/offices/amt-office-applicant-count.md) | native | EXACT |
+| `amt_ExecBewerbung` | [Office application (Amtsbewerbung)](machines/offices/amt-office-application.md) | native | EXACT |
+| `amt_ExecBewerbung` | [Office bytes and title bits of a character](machines/offices/amt-office-holder-flags.md) | native | EXACT |
+| `amt_ExecBewerbung` | [Office slot status](machines/offices/amt-office-slot-status.md) | native | EXACT |
+| `amt_ExSwapAemter` | [Office bytes and title bits of a character](machines/offices/amt-office-holder-flags.md) | source | EXACT |
+| `amt_ExSwapAemter` | [Office swap between two holders](machines/offices/amt-office-swap.md) | source | EXACT |
 | `amt_FillOffice0x1c0x1dFromRichest` | [Council offices 0x1c and 0x1d by wealth](machines/offices/amt-council-richest-fill.md) | source | EXACT |
 | `amt_FillOffice0x22FromRichest` | [Council office 0x22 by wealth](machines/offices/amt-council-office-22-fill.md) | source | EXACT |
 | `amt_FindOfficeWantingApplicants` | [Applicant counter of an office seat](machines/offices/amt-office-applicant-count.md) | source | EXACT |
@@ -390,16 +394,21 @@ Game functions cited as the source of a machine.
 | `amt_ReleaseEntityOffices` | [Office bytes and title bits of a character](machines/offices/amt-office-holder-flags.md) | source | EXACT |
 | `amt_ReleaseEntityOffices` | [Office slot status](machines/offices/amt-office-slot-status.md) | source | EXACT |
 | `amt_ReleaseEntityOffices` | [Office slot status](machines/offices/amt-office-slot-status.md) | source | EXACT |
+| `amt_RequestBewerbung` | [Office application (Amtsbewerbung)](machines/offices/amt-office-application.md) | source | EXACT |
+| `amt_RequestBewerbung` | [Office application (Amtsbewerbung)](machines/offices/amt-office-application.md) | source | EXACT |
+| `amt_RequestBewerbung` | [Offices and court overview](machines/offices/offices-overview.md) | source | EXACT |
+| `amt_RequestKickAmtstraeger` | [Office command round trip](machines/offices/amt-office-command.md) | source | EXACT |
+| `amt_RequestSetAmtInst` | [Office command round trip](machines/offices/amt-office-command.md) | source | EXACT |
+| `amt_RequestSetAmtInst` | [Offices and court overview](machines/offices/offices-overview.md) | source | EXACT |
+| `amt_RequestSetNewAmtstraeger` | [Office command round trip](machines/offices/amt-office-command.md) | source | EXACT |
+| `amt_RequestSwapAemter` | [Office swap between two holders](machines/offices/amt-office-swap.md) | source | EXACT |
+| `amt_RequestSwapAemter` | [Offices and court overview](machines/offices/offices-overview.md) | source | EXACT |
 | `amt_ResolveOfficeApplications` | [AI resolution of one office group](machines/offices/amt-office-application-resolve.md) | native | EXACT |
 | `amt_ResolveOfficeApplications` | [AI vote among applicants for a vacant seat](machines/offices/amt-office-applicant-vote.md) | native | EXACT |
 | `amt_ResolveOfficeApplications` | [AI vote on a dismissal motion](machines/offices/amt-office-dismissal-vote.md) | native | EXACT |
 | `amt_RetireExpiredRulers` | [Historical rulers of slots 0x26 and 0x27](machines/offices/amt-historical-ruler-lifecycle.md) | source | EXACT |
 | `amt_ScoreOfficeCandidate` | [Title offices 0x23 to 0x25: nominate, vacate, assign](machines/offices/amt-title-office-cycle.md) | source | EXACT |
 | `amt_SendAndWaitOfficeCommand` | [Office swap between two holders](machines/offices/amt-office-swap.md) | source | EXACT |
-| `amt_SendOfficeCommand` | [Office command round trip](machines/offices/amt-office-command.md) | source | EXACT |
-| `amt_SendOfficeCommand` | [Offices and court overview](machines/offices/offices-overview.md) | source | EXACT |
-| `amt_SendSameOfficeCommand` | [Office swap between two holders](machines/offices/amt-office-swap.md) | source | EXACT |
-| `amt_SendSameOfficeCommand` | [Offices and court overview](machines/offices/offices-overview.md) | source | EXACT |
 | `amt_SendSpecialOfficeSlot` | [Title offices 0x23 to 0x25: nominate, vacate, assign](machines/offices/amt-title-office-cycle.md) | source | EXACT |
 | `amt_SetOfficeType0x27Handle` | [Historical rulers of slots 0x26 and 0x27](machines/offices/amt-historical-ruler-lifecycle.md) | source | EXACT |
 | `amt_SetSpecialOfficeIndex` | [Title offices 0x23 to 0x25: nominate, vacate, assign](machines/offices/amt-title-office-cycle.md) | source | EXACT |
@@ -409,8 +418,6 @@ Game functions cited as the source of a machine.
 | `amt_SpawnOfficeCandidate` | [Alternating spawn argument of office candidates](machines/offices/amt-office-candidate-spawn-toggle.md) | source | EXACT |
 | `amt_SpawnOfficeCandidate` | [Outside candidates for unwanted offices](machines/offices/amt-office-npc-candidate.md) | source | EXACT |
 | `amt_SwapOfficeHolders` | [Office swap between two holders](machines/offices/amt-office-swap.md) | source | EXACT |
-| `amt_SwapOfficeOccupants` | [Office bytes and title bits of a character](machines/offices/amt-office-holder-flags.md) | source | EXACT |
-| `amt_SwapOfficeOccupants` | [Office swap between two holders](machines/offices/amt-office-swap.md) | source | EXACT |
 | `amt_SyncAllOfficeSlots` | [Office bytes and title bits of a character](machines/offices/amt-office-holder-flags.md) | native | EXACT |
 | `amt_SyncAllOfficeSlots` | [Office slot status](machines/offices/amt-office-slot-status.md) | native | EXACT |
 | `amt_UpdateAllOffices` | [Offices and court overview](machines/offices/offices-overview.md) | source | EXACT |
@@ -420,13 +427,6 @@ Game functions cited as the source of a machine.
 | `amt_VacateSpecialOffice` | [Title offices 0x23 to 0x25: nominate, vacate, assign](machines/offices/amt-title-office-cycle.md) | source | EXACT |
 | `amt_ValidateAndAssignOffice` | [Office application (Amtsbewerbung)](machines/offices/amt-office-application.md) | source | EXACT |
 | `amt_ValidateCommand` | [Office command round trip](machines/offices/amt-office-command.md) | source | EXACT |
-| `amt_ValidateOfficeApplication` | [Applicant counter of an office seat](machines/offices/amt-office-applicant-count.md) | native | EXACT |
-| `amt_ValidateOfficeApplication` | [Office application (Amtsbewerbung)](machines/offices/amt-office-application.md) | native | EXACT |
-| `amt_ValidateOfficeApplication` | [Office bytes and title bits of a character](machines/offices/amt-office-holder-flags.md) | native | EXACT |
-| `amt_ValidateOfficeApplication` | [Office slot status](machines/offices/amt-office-slot-status.md) | native | EXACT |
-| `amt_ValidateOfficeCandidate` | [Office application (Amtsbewerbung)](machines/offices/amt-office-application.md) | source | EXACT |
-| `amt_ValidateOfficeRequest` | [Office command round trip](machines/offices/amt-office-command.md) | source | EXACT |
-| `amt_ValidateOfficeRequest` | [Office slot status](machines/offices/amt-office-slot-status.md) | source | EXACT |
 | `AnalyzeInstruction` | [Unhandled exception crash dump](machines/runtime/runtime-err-crash-dump.md) | source | EXACT |
 | `anm_QueueAnimalModel` | [Queued animal models](machines/engine3d/anm-queued-animal-models.md) | source | EXACT |
 | `anm_QueueAnimalModel` | [Scene objects](machines/engine3d/map-engine3d-objects.md) | source | EXACT |

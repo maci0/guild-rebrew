@@ -74,7 +74,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `office_found` | input | bool | 1 |  | amt_FindOfficeSlotByType(0x11) found the office record. |
+| `office_found` | input | bool | 1 |  | amt_GetAmtInstByType(0x11) found the office record. |
 | `holder_found` | input | bool | 1 |  | gm_LookupEntityRecordById found the office holder. |
 | `already_running` | input | bool | 0 |  | he_StartHandlungSearch(2, 0, 0x39, 2, local slot) found an action of type 0x39 by this player. |
 | `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. |

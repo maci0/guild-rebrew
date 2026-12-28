@@ -72,8 +72,8 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `slot_found` | input | bool | 1 |  | amt_FindOfficeSlotByKey found the office slot. |
-| `template_found` | input | bool | 1 |  | amt_GetRoleTemplate found the role. |
+| `slot_found` | input | bool | 1 |  | amt_GetAmtInstById found the office slot. |
+| `template_found` | input | bool | 1 |  | amt_GetAmtProtByAmtType found the role. |
 | `candidates` | input | int | 2 | 0..4 | Entity records found for the four ids, 0 to 4. |
 | `picked` | input | int | 0 | 0..3 | Index of the clicked candidate button. |
 | `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested as seen by this loop. |

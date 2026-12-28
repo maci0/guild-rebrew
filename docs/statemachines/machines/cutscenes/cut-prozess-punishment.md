@@ -68,9 +68,9 @@ stateDiagram-v2
 | 2 | Which sentence? | automatic | `sentence == 1` | Fine | One payment. | `fine = wealth * 3 / 100`<br>`payments = 1` | `cm_SendCopyEntityData` | `cut_ExecuteProzessPunishment:30` |
 | 3 | Which sentence? | automatic | `sentence == 3` | Fine | Four payments. | `fine = wealth * 3 / 100`<br>`payments = 4` | `cm_SendCopyEntityData` | `cut_ExecuteProzessPunishment:58` |
 | 4 | Which sentence? | automatic | `sentence == 4 \|\| sentence == 6 \|\| sentence == 8` | Locked up | Locked up for a short, middle or long term. | `block_term = sentence / 2 - 1` | `cm_SendBlockCharacter` | `cut_ExecuteProzessPunishment:72` |
-| 5 | Which sentence? | automatic | `sentence == 5` | Office lost | The office is taken away. |  | `amt_SendOfficeCommand` | `cut_ExecuteProzessPunishment:75` |
+| 5 | Which sentence? | automatic | `sentence == 5` | Office lost | The office is taken away. |  | `amt_RequestSetAmtInst` | `cut_ExecuteProzessPunishment:75` |
 | 6 | Which sentence? | automatic | `sentence == 7` | Lower title | The title is lowered. |  | `cm_RequestChangeAttribute` | `cut_ExecuteProzessPunishment:81` |
-| 7 | Which sentence? | automatic | `sentence == 9 && has_office` | Condemned to death | The office falls vacant and the execution is put on the calendar. | `block_term = 255` | `cm_SendBlockCharacter` `cm_EnqueueStagedPacket` `amt_SendOfficeCommand` | `cut_ExecuteProzessPunishment:129` |
+| 7 | Which sentence? | automatic | `sentence == 9 && has_office` | Condemned to death | The office falls vacant and the execution is put on the calendar. | `block_term = 255` | `cm_SendBlockCharacter` `cm_EnqueueStagedPacket` `amt_RequestSetAmtInst` | `cut_ExecuteProzessPunishment:129` |
 | 8 | Which sentence? | automatic | `sentence == 9` | Condemned to death | The execution is put on the calendar. | `block_term = 255` | `cm_SendBlockCharacter` `cm_EnqueueStagedPacket` | `cut_ExecuteProzessPunishment:125` |
 | 9 | Which sentence? | automatic |  | Awaiting the sentence | An unknown sentence has no effect. |  |  | `cut_ExecuteProzessPunishment:131` |
 

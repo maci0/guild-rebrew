@@ -659,7 +659,7 @@ int gm_SelectRandomEntityCandidate(int e);
 void gm_AddTime(GAME_TIMESTAMP*, int, int, int);
 void amt_GetPlayerInventoryInfo(char* e, int n, void* slots, void* cnt);
 float* gm_LookupSpecialObject(int id);
-int amt_GetRoleTemplate(int idx, void* out);
+int amt_GetAmtProtByAmtType(int idx, void* out);
 char* gm_FindCityItemHolder(int id);
 int gm_GetMsgField(char* g, char* s);
 char* gm_AddObjekt(void);
@@ -1775,7 +1775,7 @@ int ai_RunAmtsbewerbung(int entity, char* request)
 	if (*request != 0xa) {
 		return 0;
 	}
-	return amt_ApplyForOffice((char*) entity, *(int*) (request + 4)) != 0 ? 0xa : 0;
+	return amt_RequestBewerbung((char*) entity, *(int*) (request + 4)) != 0 ? 0xa : 0;
 }
 
 /* ADDRESS: GOLDTL 0x00497030 */
@@ -3878,7 +3878,7 @@ int ai_StartUseObjectAnsehen(int kind, char* entity, int busy, Msg* out1, Msg* o
 		return 0;
 	}
 	{
-		if (!amt_GetRoleTemplate(((Ent*) entity)->role_template_index, &q)) {
+		if (!amt_GetAmtProtByAmtType(((Ent*) entity)->role_template_index, &q)) {
 			i = 7;
 		}
 		else {
@@ -7667,7 +7667,7 @@ ENTITY_RECORD* ai_PickOfficeRival(ENTITY_RECORD* subject)
 	if (subject->role_flags[1] == 0) {
 		float bestFavor;
 
-		amt_GetRoleTemplate(subject->role_flags[2], &roleTmpl);
+		amt_GetAmtProtByAmtType(subject->role_flags[2], &roleTmpl);
 		for (i = 0; i < 768; i++) {
 			candidate = ((ENTITY_RECORD*) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i]);
 			if (candidate->role_flags[1] != 0 &&
@@ -7760,7 +7760,7 @@ int ai_SelectZunftPrivilege0x20Target(char* e)
 		n = ((Ent_ai_SelectZunftPrivilege0x20Target*) e)->x167;
 	}
 	if (n != 0) {
-		if (amt_GetRoleTemplate(n, &q) == 0) {
+		if (amt_GetAmtProtByAmtType(n, &q) == 0) {
 			return 0;
 		}
 		j = (q.x8 - 1) / 3;
@@ -7839,7 +7839,7 @@ int ai_SelectZunftPrivilegeGroup(ZUNFT_GROUP_ENTITY* entity)
 		j = entity->x167;
 	}
 	if (j != 0) {
-		if (amt_GetRoleTemplate(j, &q) == 0) {
+		if (amt_GetAmtProtByAmtType(j, &q) == 0) {
 			return 0;
 		}
 		j = (q.x8 - 1) / 3;

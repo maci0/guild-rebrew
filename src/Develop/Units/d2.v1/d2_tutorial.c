@@ -1637,7 +1637,7 @@ void d2_RunTutorialOfficeStep(int action)
 		if (*p == 5) {
 			slot = (EntityStruct*) ((int) ((char (*)[])(&spiel_ActorSlots.gm_EntitySlotTable)) + index * 0x21c);
 			if (amt_SelectOfficeCandidates(slot, 1, value) > 0) {
-				amt_ApplyForOffice((char*) slot, value[0]);
+				amt_RequestBewerbung((char*) slot, value[0]);
 			}
 			break;
 		}
