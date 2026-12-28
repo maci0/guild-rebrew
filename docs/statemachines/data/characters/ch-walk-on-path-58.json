@@ -172,8 +172,8 @@
       "guard": "!ctx_match",
       "calls": [
         "d3_RemoveObjectAnimation",
-        "d3_RemoveObjectAnim",
-        "d3_GetContextIndex",
+        "d3t_KillAllAnimations",
+        "d3t_GetUniverseByPtr",
         "ch_RemoveQueueEntry"
       ],
       "src": "0x0040ab0a",
@@ -189,7 +189,7 @@
         "started = 0"
       ],
       "calls": [
-        "d3_RemoveObjectAnim",
+        "d3t_KillAllAnimations",
         "m_alloc",
         "d3_GridPointToWorld"
       ],

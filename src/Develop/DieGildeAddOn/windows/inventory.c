@@ -9835,7 +9835,7 @@ int cm_GetCommandStatus(int a);
 int cm_GetCommandResult(int a);
 
 int init_SetPflanzenMap(int a, int b);
-void d3_AnimateObjectTransform(int a, float* p, int b, int c, int d);
+void d3t_SetObject(int a, float* p, int b, int c, int d);
 void d2_SelectRadioGroup(int a, int b);
 int plt_FindPlantInfo(int a);
 
@@ -10000,10 +10000,10 @@ void ob_HandleBepflanzung(char* building)
 #endif
 		}
 		if (can_plant_here) {
-			d3_SetSubtreeColor((char*) preview_object, 0, 0, 0);
+			d3t_HighlightObjectTreeColored((char*) preview_object, 0, 0, 0);
 		}
 		else {
-			d3_SetSubtreeColor((char*) preview_object, 0xc0, 0x40, 0x40);
+			d3t_HighlightObjectTreeColored((char*) preview_object, 0xc0, 0x40, 0x40);
 		}
 		query_item_or_plant_info = selected_plant_info;
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0xc)) && texture_index_or_floor_pick != 0xffffffff &&
@@ -10041,7 +10041,7 @@ void ob_HandleBepflanzung(char* building)
 					place[1] = world[1] - 60.0;
 					place[2] = world[2];
 					d3_SetObjectPosition(tmp, place);
-					d3_AnimateObjectTransform(tmp, world, tmp + 0x84, 0x32, 0x20);
+					d3t_SetObject(tmp, world, tmp + 0x84, 0x32, 0x20);
 #ifdef REBREW_GOLD
 					d3_UpdateObjectLighting(tmp);
 #endif

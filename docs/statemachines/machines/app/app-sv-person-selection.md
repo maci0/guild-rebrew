@@ -62,8 +62,8 @@ stateDiagram-v2
 | 7 | People selected | patrol-click |  | People selected | The click recorded a building as target (global 0x7e4318). he_RedirectStreifeSelection sends the selected Streife (patrol) there; what else that function does is outside this slice. |  | `he_RedirectStreifeSelection` | `0x00531a58` |
 | 8 | People selected | right-click |  | Nobody selected | A right click deselects everybody. | `count = 0` | `sv_ClearObjectSelection` | `0x00531b64` |
 | 9 | Nobody selected | right-click |  | Nobody selected | The player right-clicked although nobody was selected, so nothing changes. |  |  | `0x00531b53` |
-| 10 | Nobody selected | recount |  | Recount | The count is rebuilt from the slot flags, which other code may have changed. |  | `ResetDisplayCounters` `d3_SetObjectGreyTint` `d2_AddDisplayCounter` | `0x00531a5d` |
-| 11 | People selected | recount |  | Recount | The count is rebuilt from the slot flags; the first selected slot becomes d2_SelectedPerson. |  | `ResetDisplayCounters` `d3_SetObjectGreyTint` `d2_AddDisplayCounter` | `0x00531a5d` |
+| 10 | Nobody selected | recount |  | Recount | The count is rebuilt from the slot flags, which other code may have changed. |  | `ResetDisplayCounters` `d3t_HighlightObject` `d2_AddDisplayCounter` | `0x00531a5d` |
+| 11 | People selected | recount |  | Recount | The count is rebuilt from the slot flags; the first selected slot becomes d2_SelectedPerson. |  | `ResetDisplayCounters` `d3t_HighlightObject` `d2_AddDisplayCounter` | `0x00531a5d` |
 | 12 | Recount | automatic | `hits > 0` | People selected | Some people are selected. | `count = hits` |  | `0x00531af6` |
 | 13 | Recount | automatic |  | Nobody selected | Nobody is selected. | `count = 0` |  | `0x00531a5d` |
 

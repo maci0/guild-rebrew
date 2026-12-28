@@ -268,12 +268,12 @@
   {
     "functions": ["ecmd_CreateRain"],
     "verdict": "stateless",
-    "reason": "Scene script command wrapper around d3_CreateRain."
+    "reason": "Scene script command wrapper around d3t_CreateRain."
   },
   {
     "functions": ["ecmd_DeleteRain"],
     "verdict": "stateless",
-    "reason": "Scene script command wrapper around d3_DestroyRain."
+    "reason": "Scene script command wrapper around d3t_DeleteRain."
   },
   {
     "functions": ["ecmd_DetachAnimFromAll"],
@@ -348,7 +348,7 @@
     "reason": "Adds two pending mesh counters into their totals and zeroes them."
   },
   {
-    "functions": ["d3_AccumulateMeshHeightRange"],
+    "functions": ["d3t_IntersectObjects"],
     "verdict": "stateless",
     "reason": "Walks a node tree and widens the min and max height of mesh triangles that overlap a box, returning 1 when no mesh was found."
   },
@@ -403,7 +403,7 @@
     "reason": "Allocates and initialises an object's draw data block (four animation contexts, light scale 1.0, flag 0x40) when the object has none yet."
   },
   {
-    "functions": ["d3_AlignObjectToTerrain"],
+    "functions": ["d3t_DropObject"],
     "verdict": "stateless",
     "reason": "Measures a building's footprint against the floor and the meshes of its siblings, moves it vertically onto the low or high bound and sets alignment flag 0x04; each call recomputes from geometry and returns 1 on any rejection."
   },
@@ -433,7 +433,7 @@
     "reason": "Creates up to three render-to-surface objects for shadow sizes doubling from d3_ShadowTextureSize to the maximum and clears the unused entries."
   },
   {
-    "functions": ["d3_AnimateCameraToNode"],
+    "functions": ["d3t_ZoomOnObject"],
     "verdict": "part-of",
     "machine": "d3-camera-animation",
     "reason": "Starts a camera transform animation (mode 8) towards a node's position and rotation."
@@ -451,7 +451,7 @@
     "reason": "Starts a 0x46 tick transform animation that turns an object by a fixed yaw offset in place."
   },
   {
-    "functions": ["d3_AnimateObjectToTransform"],
+    "functions": ["d3t_SetObjectDirect"],
     "verdict": "part-of",
     "machine": "d3-camera-animation",
     "reason": "Builds a two key transform animation to a target pose; refuses while the camera is animating, and for the camera records the target and sets d3_CameraAnimating and d3_ActiveCameraAnimation."
@@ -488,7 +488,7 @@
     "reason": "GOLD: writes material dependent vertex colors and alpha (grey from lighting or a fixed alpha byte) into each face of a mesh."
   },
   {
-    "functions": ["d3_ApplyObjectAnimation"],
+    "functions": ["d3t_StartAnimation"],
     "verdict": "part-of",
     "machine": "d3-anim-slot-playback",
     "reason": "Loads an animation stream by name if absent and attaches it to the object's animation context with layer bits from flags, or else loads a .oam object animation and sets the same bits."
@@ -635,7 +635,7 @@
     "reason": "Computes the byte size of a mesh chunk from its point, face, material and bone counts and name lengths."
   },
   {
-    "functions": ["d3_CalcObjectWorldBounds"],
+    "functions": ["d3t_CalcBBoxAlongAxis"],
     "verdict": "stateless",
     "reason": "Computes an object's axis aligned world bounds from its eight bound corners (GOLD temporarily resets the camera transform)."
   },
@@ -727,7 +727,7 @@
     "reason": "Zeroes the first word of every 0xc8 byte entry of the scene object cache, freeing all entries."
   },
   {
-    "functions": ["d3_ClearSlotAnimation"],
+    "functions": ["d3t_KillAnimation"],
     "verdict": "part-of",
     "machine": "d3-anim-slot-playback",
     "reason": "Removes a named animation from whichever of the object's three animation slots plays it and invalidates the subtree."
@@ -877,7 +877,7 @@
     "reason": "Transforms the eight bound corners of a mesh node by a matrix, using the morph frame bounds of the playing animations when the node is animated."
   },
   {
-    "functions": ["d3_ComputeObjectBoundingSphere"],
+    "functions": ["d3t_GetObjectRadius"],
     "verdict": "stateless",
     "reason": "Computes an object's bounding sphere center and radius from its eight transformed bound corners."
   },
@@ -887,7 +887,7 @@
     "reason": "Computes an object's world min and max from its bound corners and stores them in its draw data at +0x90 and +0xa0."
   },
   {
-    "functions": ["d3_ComputeObjectFootprintCorners"],
+    "functions": ["d3t_GetObjectBaseBBox"],
     "verdict": "stateless",
     "reason": "Returns the four ground corners of a mesh object's vertices below a height limit, in object space."
   },
@@ -902,7 +902,7 @@
     "reason": "Returns the yaw of an object's forward axis in the main scene context, restoring the previous context."
   },
   {
-    "functions": ["d3_ComputeQuadHeightRange"],
+    "functions": ["d3t_GetFloorHeightInQuad"],
     "verdict": "stateless",
     "reason": "Combines the floor height ranges of the two triangles of a quad, returning 1 when both miss the floor."
   },
@@ -1045,7 +1045,7 @@
     "reason": "Unless cut_SkipMode is set, removes the cutscene sky layer, frees the cutscene sky dome and clears d3_ActiveSky."
   },
   {
-    "functions": ["d3_DestroySunRayObject"],
+    "functions": ["d3t_DestroySun"],
     "verdict": "part-of",
     "machine": "d3-sun-rays-fade",
     "reason": "Destroys the sun ray object in its own scene context, clears SonnenstrahlenAktiv and restores the previous context."

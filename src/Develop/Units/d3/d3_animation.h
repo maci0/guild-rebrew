@@ -17,7 +17,7 @@ char d3_AttachMatchingAnimation(char* scene_object, char* motion_record);
 #ifndef REBREW_SERVER
 char d3_ReleaseUnusedAnimations(int need, int have);
 #endif
-unsigned int d3_AnimateObjectToTransform(
+unsigned int d3t_SetObjectDirect(
 	char* object,
 	float targetX,
 	float targetY,

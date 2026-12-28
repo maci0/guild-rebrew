@@ -126,7 +126,7 @@ stateDiagram-v2
 | `d3_UpdateWeatherAndSkyBlend` | C source | EXACT | GOLD `0x005301d0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 | `d3sm_GetSceneSuperMap` | C source | EXACT | GOLDTL `0x004026f0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
 | `d3_UpdateAndRenderSky` | C source | EXACT | GOLDTL `0x00459530` | [`d3_sky.c`](../../../../src/Develop/Units/d3/d3_sky.c) |
-| `d3_UpdateSunRays` | native disassembly | EXACT | GOLDTL `0x00418860` | [`d3_tools.c`](../../../../src/Develop/Units/d3_tools/d3_tools.c) |
+| `d3t_UpdateSun` | native disassembly | EXACT | GOLDTL `0x00418860` | [`d3_tools.c`](../../../../src/Develop/Units/d3_tools/d3_tools.c) |
 | `d3_UpdateSceneDetailLevel` | C source | EXACT | GOLDTL `0x00516de0` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
 | `d3sm_GetCellMaterial` | C source | EXACT | GOLDTL `0x0045a2e0` | [`d3_supermap.c`](../../../../src/Develop/Units/d3/d3_supermap.c) |
 | `d3_UpdateTerrainSeasonTextures` | C source | EXACT | GOLDTL `0x00516040` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |

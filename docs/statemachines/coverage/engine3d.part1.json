@@ -111,7 +111,7 @@
     "reason": "Finds the texture slot named in selectionBounds[0], projects the mesh vertices and records the four extreme screen corners of the faces that use that texture, setting the hit byte at +0x84. Geometry only. Native GOLDTL 0x00444ff0 checked: no global writes."
   },
   {
-    "functions": ["d3_CreateFlightAnimation"],
+    "functions": ["d3t_ObjectFlight"],
     "verdict": "part-of",
     "machine": "d3-path-anim-playback",
     "reason": "Creates the keyframe path that d3-path-anim-playback plays. Read natively at GoldTL 0x00414fb0: option byte 1 gets 0x1c (spline, keep at end, last pass) and byte 8 bit 2 (running), so a flight is one spline pass that is kept when it ends. Duration is split evenly over the waypoints."
@@ -338,7 +338,7 @@
     "machine": "d3-scene-context"
   },
   {
-    "functions": ["d3_FindFreeSceneContext"],
+    "functions": ["d3t_GetFreeUniverse"],
     "verdict": "part-of",
     "machine": "d3-scene-context"
   },
@@ -358,7 +358,7 @@
     "machine": "d3-camera-control"
   },
   {
-    "functions": ["d3_AnimateObjectTransform"],
+    "functions": ["d3t_SetObject"],
     "verdict": "part-of",
     "machine": "d3-camera-control"
   },

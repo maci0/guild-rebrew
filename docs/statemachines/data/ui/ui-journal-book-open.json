@@ -28,7 +28,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d3_FindSceneObjectByName(name, 1) returned an object."
+      "doc": "d3t_FindObject(name, 1) returned an object."
     },
     {
       "name": "createInstance",
@@ -107,7 +107,7 @@
       "id": "find-object",
       "label": "Find scene object",
       "kind": "choice",
-      "doc": "Result test of d3_FindSceneObjectByName."
+      "doc": "Result test of d3t_FindObject."
     },
     {
       "id": "page-loop",
@@ -157,7 +157,7 @@
       ],
       "calls": [
         "m_alloc",
-        "d3_FindSceneObjectByName"
+        "d3t_FindObject"
       ],
       "src": "d2_OpenJournalBook:16",
       "doc": "Allocate the 0x274 byte record and look up the scene object by name."
@@ -175,7 +175,7 @@
       ],
       "calls": [
         "m_alloc",
-        "d3_FindSceneObjectByName"
+        "d3t_FindObject"
       ],
       "doc": "Each call builds an independent record. Nothing here checks for an existing book.",
       "src": "d2_OpenJournalBook:16"

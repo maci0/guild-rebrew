@@ -96,7 +96,7 @@
       "calls": [
         "d2_StartScreenFade",
         "main_RunFrameLoop",
-        "d3_FindFreeSceneContext",
+        "d3t_GetFreeUniverse",
         "d3_SelectSceneContext",
         "init_GetGebaeudeSceneName",
         "d3_LoadScene",
@@ -116,7 +116,7 @@
       "calls": [
         "d2_StartScreenFade",
         "main_RunFrameLoop",
-        "d3_FindFreeSceneContext",
+        "d3t_GetFreeUniverse",
         "d3_SelectSceneContext",
         "init_GetGebaeudeSceneName",
         "d3_LoadScene"

@@ -40,7 +40,7 @@
     "machine": "d3snd-positional-source-voice"
   },
   {
-    "functions": ["d3_UpdateSunRays"],
+    "functions": ["d3t_UpdateSun"],
     "verdict": "machine",
     "machine": "d3-sun-rays-fade",
     "reason": "Primary source of d3-sun-rays-fade."

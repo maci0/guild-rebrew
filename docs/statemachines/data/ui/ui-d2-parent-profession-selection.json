@@ -230,7 +230,7 @@
         "d2_SetForm",
         "io_AppendText",
         "d3_FreeObjectAnimation",
-        "d3_AnimateObjectTransform"
+        "d3t_SetObject"
       ],
       "doc": "The scene is shown and the camera turns to the father's side."
     },

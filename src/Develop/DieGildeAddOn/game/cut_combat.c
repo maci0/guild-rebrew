@@ -367,7 +367,7 @@ void d3_EnumObjectsUniverse(char* scene, int node, int flags, void* callback, vo
 char* d3_CreateSceneModelObject(int parent, float* pos, float* dir, char* name);
 int d3_CreateObjectAnimation(char* obj, Flags4cf450 fl, int n, Ent4cf450* ents);
 int* sb_PlayByName(char* bank, const char* name, int loop, int pan, int vol, int a, int b);
-int d3_CreateSmokeEmitter(
+int d3t_PartCreateExpSmoke(
 	int attached_scene_object,
 	float* emitter_position,
 	int particle_count,
@@ -382,7 +382,7 @@ int d3_CreateSmokeEmitter(
 	int spawn_interval_ticks,
 	int color
 );
-int d3_SpawnRockDebrisEffect(
+int d3t_PartCreateExpSpray(
 	int attached_scene_object,
 	float* emitter_position,
 	int particle_count,
@@ -396,7 +396,7 @@ int d3_SpawnRockDebrisEffect(
 	float vertical_launch_speed_spread,
 	int packed_particle_color
 );
-int d3_CreateExplosionEmitter(
+int d3t_PartCreateExp(
 	int attached_scene_object,
 	float* emitter_position,
 	int particle_count,
@@ -450,7 +450,7 @@ int* d3snd_QueueSound(int, int, char*, int, int);
 int d3snd_PlaySoundEffect(int, int, int, int);
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
 int ch_SpawnEntityCharacter(char*, int, int*, int*, int, int*);
-int d3_ApplyObjectAnimation(char* obj, char* name, int k);
+int d3t_StartAnimation(char* obj, char* name, int k);
 char SelectTextureSet(void* obj, void* ctx, unsigned char a, char b);
 int cm_SendSellObjekt(int targetId, int buildingId, int itemId, int amount, unsigned char marketId, int flags);
 int cm_AppendPacketFieldDelta(unsigned char size, unsigned char count, unsigned short off, unsigned char* src);
@@ -1247,7 +1247,7 @@ int cut_UpdateActiveBombs(void)
 				color[1] = 0xc0;
 				color[0] = 0xc0;
 				color[3] = 0x3f;
-				d3_CreateSmokeEmitter(
+				d3t_PartCreateExpSmoke(
 					e,
 					v,
 					0x1e,
@@ -1262,8 +1262,8 @@ int cut_UpdateActiveBombs(void)
 					6,
 					*(int*) color
 				);
-				d3_SpawnRockDebrisEffect(e, v, 0x1e, 5.0f, 2.5f, 1.0f, 3.0f, -3.0f, 4.0f, 7.0f, 8.0f, *(int*) color);
-				d3_CreateExplosionEmitter(e, v, 0x1e, 120.0f, 80.0f, 20.0f, 60.0f, 0x3c);
+				d3t_PartCreateExpSpray(e, v, 0x1e, 5.0f, 2.5f, 1.0f, 3.0f, -3.0f, 4.0f, 7.0f, 8.0f, *(int*) color);
+				d3t_PartCreateExp(e, v, 0x1e, 120.0f, 80.0f, 20.0f, 60.0f, 0x3c);
 				for (q = (int*) hud_State.ch_ContextCharacters; (int) q < (int) &hud_State.ch_ContextCharacters[32];
 					 q++) {
 					if (*q != 0) {
@@ -1481,7 +1481,7 @@ int d3_UpdateMineExplosions(void)
 				color[_mk_18] = 0x3f;
 				position[1] = *(float*) (p0 + 0x50);
 				position[2] = *(float*) (p0 + 0x54);
-				d3_CreateSmokeEmitter(
+				d3t_PartCreateExpSmoke(
 					0,
 					position,
 					0x1e,
@@ -1496,7 +1496,7 @@ int d3_UpdateMineExplosions(void)
 					6,
 					*(int*) color
 				);
-				d3_SpawnRockDebrisEffect(
+				d3t_PartCreateExpSpray(
 					0,
 					position,
 					0x1e,
@@ -1510,7 +1510,7 @@ int d3_UpdateMineExplosions(void)
 					8.0f,
 					*(int*) color
 				);
-				d3_CreateExplosionEmitter(0, position, 0x1e, 70.0f, 50.0f, 20.0f, 60.0f, 0x3c);
+				d3t_PartCreateExp(0, position, 0x1e, 70.0f, 50.0f, 20.0f, 60.0f, 0x3c);
 				if (*(unsigned char*) (((D3_MINE_SLOT*) cut_combat_Globals.cut_BombThrowSlots)[i].x +
 									   ((D3_MINE_SLOT*) cut_combat_Globals.cut_BombThrowSlots)[i].z *
 										   *(int*) d3_CurrentFloor +
@@ -1851,7 +1851,7 @@ void d2_ShowCombatSlotStatus(int slotId, char* entity)
 		opponent = (ENTITY_SLOT*) gm_LookupEntityRecordIn32SlotTable(rec->f_10);
 		sceneObj = *(int*) (opponent->character_instance.s32 + 0x34);
 		if (d3sm_3D2SuperMap((float*) top, (float*) (sceneObj + 0x4c), &col, &row, (float*) &height)) {
-			d3_SetObjectColorRgb((char*) sceneObj, 0xff, 0, 0);
+			d3t_HighlightObjectColored((char*) sceneObj, 0xff, 0, 0);
 		}
 		{
 			char* oppGear = gm_GetEquippedCombatGear((char*) opponent);
@@ -3178,13 +3178,13 @@ void cut_UpdateCombatSelectionBox(int context)
 			if (ee[0x188] != 0) {
 				pp = (char*) *(int*) (bb + 0x34);
 				if ((mm & *(unsigned char*) (pp + SCENE_TINT_OFF)) == 0) {
-					d3_SetObjectGreyTint((int) pp, 1);
+					d3t_HighlightObject((int) pp, 1);
 				}
 			}
 			else {
 				pp = (char*) *(int*) (bb + 0x34);
 				if ((*(unsigned char*) (pp + SCENE_TINT_OFF) & mm) == mm) {
-					d3_SetObjectGreyTint((int) pp, 0);
+					d3t_HighlightObject((int) pp, 0);
 				}
 			}
 		}
@@ -3215,7 +3215,7 @@ void cut_ClearStatusOverlaySlots(void)
 										   0x34) +
 								SCENE_TINT_OFF) &
 			 SCENE_TINT_BIT) == SCENE_TINT_BIT) {
-			d3_SetObjectColorRgb(
+			d3t_HighlightObjectColored(
 				*(char**) (((struct CUT_STATUS_SLOT*) ((char*) cut_combat_Globals.gm_SmallEntityTable + 0x180))[i].obj +
 						   0x34),
 				0,
@@ -3360,7 +3360,7 @@ char d3_SpawnCombatFlagObjects(char* dummy)
 			FLAG_BIT_SET;
 		*(unsigned char*) (cut_combat_Globals.d3_CombatFlagObjects[cut_CombatUnitCount] + FLAG_BITS) |=
 			FLAG_BIT_ANIMATED;
-		d3_ApplyObjectAnimation(
+		d3t_StartAnimation(
 			cut_combat_Globals.d3_CombatFlagObjects[cut_CombatUnitCount],
 			"sonstiges/anim_FLUCHTFLAGGE.baf",
 			1
@@ -5191,7 +5191,7 @@ int ch_RunDeathFallAction(char* e)
 	sb_PlayByName(0, "Koerperfaellt", 1, 63, 127, 0, 0);
 	h = (int)
 		d3_CreateSceneModelObject(0, (float*) (*(char**) (*(char**) (e + 0x14) + 0x34) + 0x4c), rot, "ub_Blutlache");
-	return d3_ApplyObjectAnimation((char*) h, "sonstiges\\ub_Blutlache.baf", 0x12);
+	return d3t_StartAnimation((char*) h, "sonstiges\\ub_Blutlache.baf", 0x12);
 }
 
 /* 0x4d4790 cut_HandleUnitDefeat */
@@ -5207,7 +5207,7 @@ int cut_HandleUnitDefeat(char* e)
 
 	gm_GetEquippedCombatGear(e);
 	if (gm_GetEntityHealthRatio(e) < 0.05) {
-		d3_SpawnBlutEffect(
+		d3t_PartCreateBlut(
 			*(int*) (*(char**) (e + 0x184) + 0x34),
 			0x40,
 			0x3e800000,
@@ -5354,7 +5354,7 @@ draw:
 		return;
 	}
 	if (hit_timer) {
-		d3_SpawnBlutEffect(
+		d3t_PartCreateBlut(
 			*(unsigned int*) (*(int*) ((char*) target + 0x184) + 0x34),
 			0x40,
 			0x3e800000,
@@ -7735,7 +7735,7 @@ void d3_UpdateConquerFlag(int* orderRecord)
 			obj = (char*) d3_CreateSceneModelObject(0, position, rotation, "ub_FLUCHTFLAGGE");
 			cut_combat_Globals.d3_CombatFlagObjects[cut_CombatUnitCount] =
 				(char*) d3_CreateSceneModelObject(0, position, rotation, "");
-			d3_ApplyObjectAnimation(obj, "sonstiges/anim_FLUCHTFLAGGE.baf", 1);
+			d3t_StartAnimation(obj, "sonstiges/anim_FLUCHTFLAGGE.baf", 1);
 			mode = (BUILDING_RECORD*) ent->home_building.ip;
 			if (mode != 0 && *(int*) ((char*) mode + 0x54) != 0 &&
 				(*((char*) mode + 2) == 5 || *((char*) mode + 2) == 6 || *((char*) mode + 2) == 7)) {

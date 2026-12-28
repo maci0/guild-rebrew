@@ -37,14 +37,14 @@
       "basis": "source"
     },
     {
-      "function": "d3_AnimateObjectTransform",
+      "function": "d3t_SetObject",
       "module": "GOLDTL",
       "va": "0x00412cf0",
       "status": "RELOC",
       "basis": "source"
     },
     {
-      "function": "d3_AnimateObjectToTransform",
+      "function": "d3t_SetObjectDirect",
       "module": "GOLDTL",
       "va": "0x00412b10",
       "status": "RELOC",
@@ -157,8 +157,8 @@
       "guard": "key_ok && tilted",
       "calls": [
         "d2_DispatchTutorialInput",
-        "d3_AnimateObjectTransform",
-        "d3_AnimateObjectToTransform",
+        "d3t_SetObject",
+        "d3t_SetObjectDirect",
         "d3_CreateObjectAnimation"
       ],
       "doc": "The player pressed '1' in the world view: the camera keeps its position and flies to a rotation whose +0x88 component is 0 (duration argument 0x1e, flag argument 0x28). The tutorial is told about input 0x16.",
@@ -186,12 +186,12 @@
       "from": "animating",
       "to": "animating",
       "event": "level-key",
-      "doc": "The key handler does not test the flight flags itself: on '1' it still tells the tutorial about input 0x16, but d3_AnimateObjectToTransform refuses a new move of the active camera while a flight runs and returns 0, so the running flight goes on.",
-      "src": "d3_AnimateObjectToTransform:22",
+      "doc": "The key handler does not test the flight flags itself: on '1' it still tells the tutorial about input 0x16, but d3t_SetObjectDirect refuses a new move of the active camera while a flight runs and returns 0, so the running flight goes on.",
+      "src": "d3t_SetObjectDirect:22",
       "calls": [
         "d2_DispatchTutorialInput",
-        "d3_AnimateObjectTransform",
-        "d3_AnimateObjectToTransform"
+        "d3t_SetObject",
+        "d3t_SetObjectDirect"
       ]
     },
     {
@@ -231,7 +231,7 @@
       "guard": "nested ? ui_owner : !at_stored",
       "calls": [
         "d3_AnimateCameraToStoredTransform",
-        "d3_AnimateObjectToTransform",
+        "d3t_SetObjectDirect",
         "d3_CreateObjectAnimation",
         "sv_ResetSelectionState"
       ],
@@ -249,8 +249,8 @@
     }
   ],
   "notes": [
-    "d3_AnimateObjectTransform and d3_AnimateCameraToStoredTransform both forward to d3_AnimateObjectToTransform (GOLDTL 0x00412b10, RELOC). It does not call StartObjectTransformAnimation but has the same steps: it returns 0 when d3_CameraAnimating is set and the object is the active camera (d3_AnimateObjectToTransform:22), turns the object at once to the wrapped target rotation when flag 8 is given (d3_AnimateObjectToTransform:75), records the camera target in d3_CameraTargetPos and d3_SavedCameraRotation, creates the two keyframe track, and for the active camera sets d3_CameraAnimating, d3_ActiveCameraAnimation and bit 0x08 of byte +0x2d of the track (d3_AnimateObjectToTransform:105-107).",
-    "The normal end of a flight is in d3_UpdateCameraAnimAndSunRays (frees the track and clears both flags once track byte +0x2d has mask 0x20), modelled in d3-camera-animation together with d3_StartCameraFlight, StopCameraFlight and StopCameraFlight. Other code also clears both flags and is not modelled here: d3_FocusCameraOnEntity, d3_SnapCameraToEntity, d3_AnimateCameraToObject, d3_UpdateCameraAtScreenEdges, d2_UpdateBuildingCameraAndUi, cut_CleanupCutscene, ch_AnimateCameraView, gm_ShutdownGameRuntime and d2_RunParentProfessionSelection (found by grep).",
+    "d3t_SetObject and d3_AnimateCameraToStoredTransform both forward to d3t_SetObjectDirect (GOLDTL 0x00412b10, RELOC). It does not call StartObjectTransformAnimation but has the same steps: it returns 0 when d3_CameraAnimating is set and the object is the active camera (d3t_SetObjectDirect:22), turns the object at once to the wrapped target rotation when flag 8 is given (d3t_SetObjectDirect:75), records the camera target in d3_CameraTargetPos and d3_SavedCameraRotation, creates the two keyframe track, and for the active camera sets d3_CameraAnimating, d3_ActiveCameraAnimation and bit 0x08 of byte +0x2d of the track (d3t_SetObjectDirect:105-107).",
+    "The normal end of a flight is in d3t_Update (frees the track and clears both flags once track byte +0x2d has mask 0x20), modelled in d3-camera-animation together with d3t_CameraFly, StopCameraFlight and StopCameraFlight. Other code also clears both flags and is not modelled here: d3_FocusCameraOnEntity, d3_SnapCameraToEntity, d3_AnimateCameraToObject, d3_UpdateCameraAtScreenEdges, d2_UpdateBuildingCameraAndUi, cut_CleanupCutscene, ch_AnimateCameraView, gm_ShutdownGameRuntime and d2_RunParentProfessionSelection (found by grep).",
     "main_RunFrameLoop:328,361 also test d3_ActiveCameraAnimation before handling world clicks (seen by grep only)."
   ]
 }

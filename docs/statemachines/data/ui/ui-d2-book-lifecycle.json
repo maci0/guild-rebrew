@@ -35,7 +35,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d3_FindSceneObjectByName found the book model in the scene."
+      "doc": "d3t_FindObject found the book model in the scene."
     },
     {
       "name": "has_parent",
@@ -97,7 +97,7 @@
       "event": "open",
       "calls": [
         "m_alloc",
-        "d3_FindSceneObjectByName"
+        "d3t_FindObject"
       ],
       "doc": "The game reserves the book record and looks for the book model by name.",
       "src": "GOLD.d2_OpenJournalBook:11"
@@ -154,7 +154,7 @@
       "to": "closed",
       "event": "close",
       "calls": [
-        "d3_RemoveObjectAnim",
+        "d3t_KillAllAnimations",
         "d3_SetObjectVisible",
         "d3_DestroyObject",
         "d2_RestoreFormPageTextures",

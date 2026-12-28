@@ -278,7 +278,7 @@
         "d3_PickFloorPoint",
         "d3_SetObjectPosition",
         "plt_CheckZoneAvailability",
-        "d3_SetSubtreeColor"
+        "d3t_HighlightObjectTreeColored"
       ],
       "src": "0x005c5655",
       "doc": "The cursor moved to a spot where planting is not allowed and the preview turns red."
@@ -289,7 +289,7 @@
       "event": "pick",
       "calls": [
         "d3_PickFloorPoint",
-        "d3_SetSubtreeColor"
+        "d3t_HighlightObjectTreeColored"
       ],
       "src": "0x005c5506",
       "doc": "The cursor is still on a spot where planting is allowed, or it points at no ground."
@@ -303,7 +303,7 @@
         "d3_PickFloorPoint",
         "d3_SetObjectPosition",
         "plt_CheckZoneAvailability",
-        "d3_SetSubtreeColor"
+        "d3t_HighlightObjectTreeColored"
       ],
       "src": "0x005c5629",
       "doc": "The cursor moved back to a spot where planting is allowed and the preview loses its red color."
@@ -314,7 +314,7 @@
       "event": "pick",
       "calls": [
         "d3_PickFloorPoint",
-        "d3_SetSubtreeColor"
+        "d3t_HighlightObjectTreeColored"
       ],
       "doc": "Without a hit the last verdict is kept.",
       "src": "0x005c5655"
@@ -360,7 +360,7 @@
         "cm_RequestMoveCredits",
         "init_SetPflanzenMap",
         "d3_SetObjectPosition",
-        "d3_AnimateObjectTransform"
+        "d3t_SetObject"
       ],
       "doc": "The new plant object starts 60 units below the spot and rises in 0x32 steps.",
       "src": "0x005c5743"

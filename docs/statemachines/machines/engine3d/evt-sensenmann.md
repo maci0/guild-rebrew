@@ -77,7 +77,7 @@ stateDiagram-v2
 | `spawn_ok` | input | bool | 1 |  | he_SpawnSensenmann created the figure. |
 | `move` | input | int | 1 | 0 = failed, 1 = still walking, 2 = arrived | Result of he_StepSensenmannMove. |
 | `target_found` | input | bool | 1 |  | The building scan found a next target. |
-| `cam_ok` | input | bool | 1 |  | he_PlaceSensenmannCamera succeeded: the reaper and the target building both have a loaded model, and the reaper was set turning toward the target (d3_AnimateObjectTransform on the reaper object). Despite the name it moves no camera. |
+| `cam_ok` | input | bool | 1 |  | he_PlaceSensenmannCamera succeeded: the reaper and the target building both have a loaded model, and the reaper was set turning toward the target (d3t_SetObject on the reaper object). Despite the name it moves no camera. |
 | `aim_ok` | input | bool | 1 |  | he_AimSensenmann succeeded: both models are loaded, the reaper's heading toward the target and his start position for the next walk were stored in the record. |
 | `visits` | internal | int | 3 | -1..16 | Remaining building visits (+0xc0). |
 | `delay` | output | int | 0 |  | Game minutes added (gm_AddTime minutes argument) to the next run time. |

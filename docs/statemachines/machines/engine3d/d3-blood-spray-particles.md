@@ -4,7 +4,7 @@ Generated from [`data/engine3d/d3-blood-spray-particles.json`](../../data/engine
 
 [Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Effects and battle objects](map-engine3d-effects.md) / [Particle effect object lifecycle](d3-particle-effect-lifecycle.md)
 
-Callback of the blood spray effect ("Blut", 200 particle slots) that d3_SpawnBlutEffect creates when a character is shot, killed or collapses in a cutscene. d3_SpawnBlutEffect sets the emitter field f_20 to burst size * 2 | 1: mask 1 is the burst request and the remaining bits are the burst size (callers pass 0x40). Drops fall under gravity and die below y -10; the requested burst seeds the free slots among the first burst-size slots; the effect ends when no burst is pending and every drop is dead.
+Callback of the blood spray effect ("Blut", 200 particle slots) that d3t_PartCreateBlut creates when a character is shot, killed or collapses in a cutscene. d3t_PartCreateBlut sets the emitter field f_20 to burst size * 2 | 1: mask 1 is the burst request and the remaining bits are the burst size (callers pass 0x40). Drops fall under gravity and die below y -10; the requested burst seeds the free slots among the first burst-size slots; the effect ends when no burst is pending and every drop is dead.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/d3-blood-spray-particles)
 
@@ -38,21 +38,21 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Spraying | update | `!request && all_dead` | Finished | The last drop fell out of view and nobody asked for more: the spray is over. | `ret = 0`<br>returns `0` |  | `d3_UpdateBloodSprayParticles:51` |
-| 1 | Spraying | update | `request && many_free` | Spraying | Enough slots are free, so every free slot among the first burst-size slots is launched as a new drop with a random direction, and the request is cleared. | `request = 0`<br>`bursts++`<br>`ret = 1`<br>returns `1` |  | `d3_UpdateBloodSprayParticles:55` |
-| 2 | Spraying | update |  | Spraying | Drops are still flying, or a burst is requested but too few slots are free yet. The request stays pending. | `ret = 1`<br>returns `1` |  | `d3_UpdateBloodSprayParticles:87` |
+| 0 | Spraying | update | `!request && all_dead` | Finished | The last drop fell out of view and nobody asked for more: the spray is over. | `ret = 0`<br>returns `0` |  | `d3t_PartUpdBlut:51` |
+| 1 | Spraying | update | `request && many_free` | Spraying | Enough slots are free, so every free slot among the first burst-size slots is launched as a new drop with a random direction, and the request is cleared. | `request = 0`<br>`bursts++`<br>`ret = 1`<br>returns `1` |  | `d3t_PartUpdBlut:55` |
+| 2 | Spraying | update |  | Spraying | Drops are still flying, or a burst is requested but too few slots are free yet. The request stays pending. | `ret = 1`<br>returns `1` |  | `d3t_PartUpdBlut:87` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `update` | d3_UpdateBloodSprayParticles(emitter) | Per frame callback from d3_UpdateAndRenderEffect. |
+| `update` | d3t_PartUpdBlut(emitter) | Per frame callback from d3_UpdateAndRenderEffect. |
 
 ## Variables
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `request` | internal | bool | 1 |  | Mask 1 of f_20: a burst of drops is wanted. d3_SpawnBlutEffect sets it when it creates the effect (d3_SpawnBlutEffect:26) and the burst clears it. |
+| `request` | internal | bool | 1 |  | Mask 1 of f_20: a burst of drops is wanted. d3t_PartCreateBlut sets it when it creates the effect (d3t_PartCreateBlut:26) and the burst clears it. |
 | `all_dead` | input | bool | 0 |  | No slot has its alive bit after this update. |
 | `many_free` | input | bool | 1 |  | More free slots than the burst size f_20 >> 1 (0x40 from every caller found). |
 | `bursts` | output | int | 0 |  | Bursts seeded. |
@@ -62,10 +62,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_UpdateBloodSprayParticles` | C source | EXACT | GOLDTL `0x00417870` | [`d3_tools.c`](../../../../src/Develop/Units/d3_tools/d3_tools.c) |
+| `d3t_PartUpdBlut` | C source | EXACT | GOLDTL `0x00417870` | [`d3_tools.c`](../../../../src/Develop/Units/d3_tools/d3_tools.c) |
 
 ## Notes
 
-- GOLDDETL twin at 0x00415670. No GOLD address is listed for this callback, although its spawner d3_SpawnBlutEffect has one (GOLD 0x00415e90).
-- A drop is killed when its next y is below -10.0 (d3_UpdateBloodSprayParticles:33).
-- No writer of the request bit other than d3_SpawnBlutEffect was found by grep, so each effect sprays one burst; a new wound creates a new effect (callers cut_ResolveDuelShot:53, cut_TriggerUnitCollapse:7, cut_HandleUnitDefeat:9).
+- GOLDDETL twin at 0x00415670. No GOLD address is listed for this callback, although its spawner d3t_PartCreateBlut has one (GOLD 0x00415e90).
+- A drop is killed when its next y is below -10.0 (d3t_PartUpdBlut:33).
+- No writer of the request bit other than d3t_PartCreateBlut was found by grep, so each effect sprays one burst; a new wound creates a new effect (callers cut_ResolveDuelShot:53, cut_TriggerUnitCollapse:7, cut_HandleUnitDefeat:9).

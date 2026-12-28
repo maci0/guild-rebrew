@@ -162,7 +162,7 @@
       ],
       "calls": [
         "d3_FreeObjectAnimation",
-        "d3_AnimateObjectTransform"
+        "d3t_SetObject"
       ],
       "doc": "The cursor touched the left edge and the scene defines a view on that side: the camera glides to it over d3_CameraAnimDuration.",
       "src": "0x0052b214"
@@ -186,7 +186,7 @@
       ],
       "calls": [
         "d3_FreeObjectAnimation",
-        "d3_AnimateObjectTransform"
+        "d3t_SetObject"
       ],
       "doc": "The cursor touched the right edge and the scene has a view there: the camera glides to it over d3_CameraAnimDuration.",
       "src": "0x0052b214"
@@ -210,7 +210,7 @@
       ],
       "calls": [
         "d3_FreeObjectAnimation",
-        "d3_AnimateObjectTransform"
+        "d3t_SetObject"
       ],
       "doc": "The cursor touched the top edge and the scene has a view there: the camera glides to it over d3_CameraAnimDuration.",
       "src": "0x0052b214"
@@ -234,7 +234,7 @@
       ],
       "calls": [
         "d3_FreeObjectAnimation",
-        "d3_AnimateObjectTransform"
+        "d3t_SetObject"
       ],
       "doc": "The cursor touched the bottom edge and the scene has a view there: the camera glides to it over d3_CameraAnimDuration.",
       "src": "0x0052b214"
@@ -273,7 +273,7 @@
       ],
       "calls": [
         "d3_FreeObjectAnimation",
-        "d3_AnimateObjectTransform"
+        "d3t_SetObject"
       ],
       "doc": "The cursor touched the right edge: the camera glides back to the main view of the room or battlefield.",
       "src": "0x0052b214"
@@ -289,7 +289,7 @@
       ],
       "calls": [
         "d3_FreeObjectAnimation",
-        "d3_AnimateObjectTransform"
+        "d3t_SetObject"
       ],
       "doc": "The cursor touched the top edge and the scene has a view there: the camera glides to it over d3_CameraAnimDuration.",
       "src": "0x0052b214"
@@ -313,7 +313,7 @@
       ],
       "calls": [
         "d3_FreeObjectAnimation",
-        "d3_AnimateObjectTransform"
+        "d3t_SetObject"
       ],
       "doc": "The cursor touched the bottom edge and the scene has a view there: the camera glides to it over d3_CameraAnimDuration.",
       "src": "0x0052b214"
@@ -344,7 +344,7 @@
       ],
       "calls": [
         "d3_FreeObjectAnimation",
-        "d3_AnimateObjectTransform"
+        "d3t_SetObject"
       ],
       "doc": "The cursor touched the left edge: the camera glides back to the main view of the room or battlefield.",
       "src": "0x0052b214"
@@ -368,7 +368,7 @@
       ],
       "calls": [
         "d3_FreeObjectAnimation",
-        "d3_AnimateObjectTransform"
+        "d3t_SetObject"
       ],
       "doc": "The cursor touched the top edge and the scene has a view there: the camera glides to it over d3_CameraAnimDuration.",
       "src": "0x0052b214"
@@ -392,7 +392,7 @@
       ],
       "calls": [
         "d3_FreeObjectAnimation",
-        "d3_AnimateObjectTransform"
+        "d3t_SetObject"
       ],
       "doc": "The cursor touched the bottom edge and the scene has a view there: the camera glides to it over d3_CameraAnimDuration.",
       "src": "0x0052b214"
@@ -423,7 +423,7 @@
       ],
       "calls": [
         "d3_FreeObjectAnimation",
-        "d3_AnimateObjectTransform"
+        "d3t_SetObject"
       ],
       "doc": "The cursor touched the left edge and the scene defines a view on that side: the camera glides to it over d3_CameraAnimDuration.",
       "src": "0x0052b214"
@@ -447,7 +447,7 @@
       ],
       "calls": [
         "d3_FreeObjectAnimation",
-        "d3_AnimateObjectTransform"
+        "d3t_SetObject"
       ],
       "doc": "The cursor touched the right edge and the scene has a view there: the camera glides to it over d3_CameraAnimDuration.",
       "src": "0x0052b214"
@@ -479,7 +479,7 @@
       ],
       "calls": [
         "d3_FreeObjectAnimation",
-        "d3_AnimateObjectTransform"
+        "d3t_SetObject"
       ],
       "doc": "The cursor touched the bottom edge: the camera glides back to the main view of the room or battlefield.",
       "src": "0x0052b214"
@@ -502,7 +502,7 @@
       ],
       "calls": [
         "d3_FreeObjectAnimation",
-        "d3_AnimateObjectTransform"
+        "d3t_SetObject"
       ],
       "doc": "The cursor touched the left edge and the scene defines a view on that side: the camera glides to it over d3_CameraAnimDuration.",
       "src": "0x0052b214"
@@ -526,7 +526,7 @@
       ],
       "calls": [
         "d3_FreeObjectAnimation",
-        "d3_AnimateObjectTransform"
+        "d3t_SetObject"
       ],
       "doc": "The cursor touched the right edge and the scene has a view there: the camera glides to it over d3_CameraAnimDuration.",
       "src": "0x0052b214"
@@ -550,7 +550,7 @@
       ],
       "calls": [
         "d3_FreeObjectAnimation",
-        "d3_AnimateObjectTransform"
+        "d3t_SetObject"
       ],
       "doc": "The cursor touched the top edge: the camera glides back to the main view of the room or battlefield.",
       "src": "0x0052b214"

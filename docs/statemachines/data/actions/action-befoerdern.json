@@ -450,7 +450,7 @@
         "busy_bit = host ? 0 : busy_bit"
       ],
       "calls": [
-        "d3_GetContextIndex",
+        "d3t_GetUniverseByPtr",
         "d3_SelectSceneContext",
         "ch_DestroyCharacter",
         "ch_SpawnEntityCharacter",

@@ -302,7 +302,7 @@ void d3_SetObjectAngle(char* h, float* v);
 void d3_ReplaceObjectModel(char* object, int model_name);
 int gm_EntityAccumulate(void*);
 int gm_RemoveLinkedNodeById(int*, int);
-int d3_RemoveObjectAnim(int);
+int d3t_KillAllAnimations(int);
 extern char SelectTextureSet(void* e, void* o, unsigned char lod, char refresh);
 #if defined(REBREW_GOLD)
 extern unsigned char d3_TexturingDisabled;
@@ -310,9 +310,9 @@ extern unsigned char d3_TexturingDisabled;
 extern unsigned char d3_NoTextures;
 #endif
 void d3_BlendSceneLightingPreset(int, float, float, int);
-int d3_StartCameraFlight(int duration, int count, ...);
-void d3_CreateFlightAnimation(int, int, int, int*);
-int d3_DestroyRain(int value);
+int d3t_CameraFly(int duration, int count, ...);
+void d3t_ObjectFlight(int, int, int, int*);
+int d3t_DeleteRain(int value);
 extern Emitter* d3_CreateParticleSystem(int, const char*, Flags, float, int, void (*)(void));
 /* StopCameraFlight: d3_FreeObjectAnimation(d3_ActiveCamera); zero [0x6310e8] and [0x6310e4]. */
 void d3_FreeObjectAnimation(void*);
@@ -609,17 +609,7 @@ int ecmd_SetAngle(char** a, float* x, float* y, float* z)
 int ecmd_MoveObject(char** a, int* x, int* y, int* z, int* w)
 {
 	if (*a != 0) {
-		d3_AnimateObjectToTransform(
-			*a,
-			*x,
-			*y,
-			*z,
-			*(float*) (*a + 0x84),
-			*(float*) (*a + 0x88),
-			*(float*) (*a + 0x8c),
-			*w,
-			0
-		);
+		d3t_SetObjectDirect(*a, *x, *y, *z, *(float*) (*a + 0x84), *(float*) (*a + 0x88), *(float*) (*a + 0x8c), *w, 0);
 		return 0;
 	}
 	evt_LogScriptError(
@@ -637,7 +627,7 @@ int ecmd_MoveObject(char** a, int* x, int* y, int* z, int* w)
 char** ecmd_RotateObject(char** a, int* x, int* y, int* z, int* w)
 {
 	if (*a != 0) {
-		d3_AnimateObjectToTransform(
+		d3t_SetObjectDirect(
 			*a,
 			*(float*) (*a + 0x4c),
 			*(float*) (*a + 0x50),
@@ -665,7 +655,7 @@ char** ecmd_RotateObject(char** a, int* x, int* y, int* z, int* w)
 int ecmd_MoveObjectRelative(char** a, int* x, int* y, int* z, int* w)
 {
 	if (*a != 0) {
-		d3_AnimateObjectToTransform(
+		d3t_SetObjectDirect(
 			*a,
 			*x + *(float*) (*a + 0x4c),
 			*y + *(float*) (*a + 0x50),
@@ -693,7 +683,7 @@ int ecmd_MoveObjectRelative(char** a, int* x, int* y, int* z, int* w)
 int ecmd_RotateObjectRelative(char** a, int* x, int* y, int* z, int* w)
 {
 	if (*a != 0) {
-		d3_AnimateObjectToTransform(
+		d3t_SetObjectDirect(
 			*a,
 			*(float*) (*a + 0x4c),
 			*(float*) (*a + 0x50),
@@ -1025,7 +1015,7 @@ int ecmd_AttachAnimLoopedToAll(char** name, char** name2, int* a, int* b)
 char d3_RemoveAnimationIfNameContains(int a, int b)
 {
 	if (strstr((char*) a, (char*) b) != 0) {
-		d3_RemoveObjectAnim(a);
+		d3t_KillAllAnimations(a);
 	}
 	return 1;
 }
@@ -1131,7 +1121,7 @@ int ecmd_SetFogSet(int* a, int* b, int* pct)
 /* ADDRESS: GOLDDE 0x0040e6f0 */
 int ecmd_CameraFlight(int* script_duration, int* waypoint_name_1, int* waypoint_name_2)
 {
-	if (d3_StartCameraFlight(*script_duration / 17, 2, *waypoint_name_1, *waypoint_name_2) == 0) {
+	if (d3t_CameraFly(*script_duration / 17, 2, *waypoint_name_1, *waypoint_name_2) == 0) {
 		evt_LogScriptError(
 			evt_CurrentScript,
 			*(int*) (evt_CurrentScript + 0x118),
@@ -1163,7 +1153,7 @@ int ecmd_CameraFlight2(
 	if (*(int*) (evt_CurrentScript + 0xc84) == 1) {
 		*(void**) (evt_CurrentScript + 0xc60) = (void*) ecmd_CameraFlight2;
 	}
-	if (!d3_StartCameraFlight(
+	if (!d3t_CameraFly(
 			*script_duration / 17,
 			6,
 			*waypoint_name_1,
@@ -1182,7 +1172,7 @@ int ecmd_CameraFlight2(
 	return 1;
 }
 
-/* Script command: forwards its seven arguments to d3_StartCameraFlight, the first
+/* Script command: forwards its seven arguments to d3t_CameraFly, the first
  * divided by 14; while the script is suspended it re-arms itself. */
 /* ADDRESS: GOLDTL 0x0040f720 */
 /* ADDRESS: GOLDDETL 0x0040e520 */
@@ -1208,7 +1198,7 @@ int ecmd_NewCameraFlight(
 	if (*(int*) (evt_CurrentScript + 0xc84) == 1) {
 		*(int (**)())(evt_CurrentScript + 0xc60) = (int (*)()) ecmd_NewCameraFlight;
 	}
-	d3_StartCameraFlight(
+	d3t_CameraFly(
 		*script_duration / 14,
 		6,
 		*waypoint_name_1,
@@ -1277,7 +1267,7 @@ int ObjectFlight(
 			waypoint_count++;
 		}
 	}
-	d3_CreateFlightAnimation(*animated_object, *script_duration / 0xe, waypoint_count, waypoint_objects);
+	d3t_ObjectFlight(*animated_object, *script_duration / 0xe, waypoint_count, waypoint_objects);
 	return 1;
 }
 
@@ -1300,7 +1290,7 @@ int ZoomOnObject(int* duration, int* object_name)
 	}
 	handle = (int) d3_FindSceneObject(0, 0x160, 0, (char*) *object_name);
 	if (handle != 0) {
-		d3_AnimateCameraToNode(handle, *duration / 17);
+		d3t_ZoomOnObject(handle, *duration / 17);
 	}
 	return 1;
 }
@@ -1310,7 +1300,7 @@ int ZoomOnObject(int* duration, int* object_name)
 /* ADDRESS: GOLDDE 0x0040ea90 */
 int ecmd_CreateRain(int* arg)
 {
-	return d3_CreateRain(*arg);
+	return d3t_CreateRain(*arg);
 }
 
 /* ADDRESS: GOLDTL 0x0040f9b0 */
@@ -1318,7 +1308,7 @@ int ecmd_CreateRain(int* arg)
 /* ADDRESS: GOLDDE 0x0040eaa0 */
 int ecmd_DeleteRain(int* arg)
 {
-	d3_DestroyRain(*arg);
+	d3t_DeleteRain(*arg);
 	return 0;
 }
 
@@ -1444,7 +1434,7 @@ int emcd_SetCameraToDummy(char** name)
 	char buf[0x80];
 	char* o;
 
-	o = d3_FindSceneObjectByName(*name, 2);
+	o = d3t_FindObject(*name, 2);
 	if (o != 0) {
 		d3_SetObjectPosition(d3_ActiveCamera, o + 0x5c);
 		d3_SetObjectAngle(d3_ActiveCamera, o + 0x90);

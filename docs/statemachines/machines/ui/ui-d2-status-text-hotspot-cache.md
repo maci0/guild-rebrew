@@ -40,7 +40,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | obj set | register | `same_name` | obj set | A name already registered is only made pickable again; its old text and cursor stay. | `pickable = 1` |  | `RegisterStatusText:9` |
-| 1 | obj 0 | register | `free_slot && found` | obj set | The object is found in the scene, the text (up to 0x7f chars), name (up to 0x3f chars) and cursor are stored and the object becomes clickable. | `pickable = 1` | `d3_FindSceneObjectByName` | `RegisterStatusText:34` |
+| 1 | obj 0 | register | `free_slot && found` | obj set | The object is found in the scene, the text (up to 0x7f chars), name (up to 0x3f chars) and cursor are stored and the object becomes clickable. | `pickable = 1` | `d3t_FindObject` | `RegisterStatusText:33` |
 | 2 | obj 0 | register | `!free_slot \|\| !found` | obj 0 | With all 32 slots taken, or no object of that name in the scene, the call formats a debug message that is never shown and returns 0. |  |  | `RegisterStatusText:21` |
 | 3 | obj set | clear |  | obj 0 | Leaving the interior makes the object inert again and frees the slot. | `pickable = 0` |  | `d2_ClearStatusTextSlots:9` |
 | 4 | obj set | clear-cache |  | obj 0 | The slot is emptied together with the scene; the object's pick mask is not reset. |  |  | `d3_ClearSceneObjectCache:8` |
@@ -59,7 +59,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `same_name` | input | bool | 0 |  | The registered name equals the name stored in this slot. |
 | `free_slot` | input | bool | 1 |  | One of the 32 slots is empty (obj 0). |
-| `found` | input | bool | 1 |  | d3_FindSceneObjectByName(name, 2) finds the object in the current scene. |
+| `found` | input | bool | 1 |  | d3t_FindObject(name, 2) finds the object in the current scene. |
 | `pickable` | output | bool | 0 |  | The object's pick mask: 1 lets the mouse hover and click it, 0 makes it inert. |
 
 ## Sources

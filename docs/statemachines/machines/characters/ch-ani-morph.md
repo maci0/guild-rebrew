@@ -91,7 +91,7 @@ stateDiagram-v2
 | 20 | Clip playing | finish-ani |  | No clip | The clip is ended early. The character keeps the position it reached and the clip is removed. |  | `d3_ApplyAnimDelta` `d3_RemoveObjectAnimation` | `ch_FinishAni:55` |
 | 21 | Clip playing, next stream pending | finish-ani | `morph_ok` | Morph running toward the pending stream | The clip is ended while a motion waits: the morph to the rest pose starts and the waiting motion is attached when that morph finishes. |  | `d3_CreateMorphAnimation` `d3_AttachAnimationToContext` `d3_ApplyAnimDelta` `d3_RemoveObjectAnimation` | `ch_FinishAni:39` |
 | 22 | Clip playing, next stream pending | finish-ani |  | Pending stream waits for attach | The clip is ended while a motion waits and no morph could be made, so the waiting motion is attached on the next check. |  | `d3_ApplyAnimDelta` `d3_RemoveObjectAnimation` | `ch_FinishAni:55` |
-| 23 | any state | walk-start | `attach_ok` | Clip playing | Pending stream and morph are dropped before the walk clip is attached. |  | `d3_RemoveObjectAnimation` `d3_ReleaseAnim` `d3_RemoveObjectAnim` `ch_AttachAni` | `ch_StartWalkAnimation:9` |
+| 23 | any state | walk-start | `attach_ok` | Clip playing | Pending stream and morph are dropped before the walk clip is attached. |  | `d3_RemoveObjectAnimation` `d3_ReleaseAnim` `d3t_KillAllAnimations` `ch_AttachAni` | `ch_StartWalkAnimation:9` |
 | 24 | any state | walk-start |  | No clip | The walk clip could not be attached. The slots were already cleared, the walk event loses its path buffer and is removed from the queue, and with ch_SceneDebugSwitch set the character gets flag 0x8. |  |  | `ch_StartWalkAnimation:27` |
 
 ## Events

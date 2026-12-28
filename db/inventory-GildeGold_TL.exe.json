@@ -2146,112 +2146,112 @@
   {
     "va": 4264864,
     "size": 480,
-    "name": "fcn.004113a0"
+    "name": "d3t_SetObjectDirect"
   },
   {
     "va": 4265344,
     "size": 54,
-    "name": "fcn.00411580"
+    "name": "d3t_SetObject"
   },
   {
     "va": 4265408,
     "size": 38,
-    "name": "fcn.004115c0"
+    "name": "d3t_ZoomOnObject"
   },
   {
     "va": 4265456,
     "size": 48,
-    "name": "fcn.004115f0"
+    "name": "d3t_CheckName"
   },
   {
     "va": 4265504,
     "size": 96,
-    "name": "fcn.00411620"
+    "name": "d3t_FindObject"
   },
   {
     "va": 4265600,
     "size": 416,
-    "name": "fcn.00411680"
+    "name": "d3t_StartAnimation"
   },
   {
     "va": 4266016,
     "size": 97,
-    "name": "fcn.00411820"
+    "name": "d3t_KillAnimation"
   },
   {
     "va": 4266128,
     "size": 63,
-    "name": "fcn.00411890"
+    "name": "d3t_KillAllAnimations"
   },
   {
     "va": 4266192,
     "size": 38,
-    "name": "fcn.004118d0"
+    "name": "d3t_GetFreeUniverse"
   },
   {
     "va": 4266240,
     "size": 39,
-    "name": "fcn.00411900"
+    "name": "d3t_GetUniverseByPtr"
   },
   {
     "va": 4266288,
     "size": 94,
-    "name": "fcn.00411930"
+    "name": "d3t_Update"
   },
   {
     "va": 4266384,
     "size": 160,
-    "name": "fcn.00411990"
+    "name": "d3t_GetObjectExtentY"
   },
   {
     "va": 4266544,
     "size": 512,
-    "name": "fcn.00411a30"
+    "name": "d3t_GetObjectBaseBBox"
   },
   {
     "va": 4267056,
     "size": 352,
-    "name": "fcn.00411c30"
+    "name": "d3t_GetObjectRadius"
   },
   {
     "va": 4267408,
     "size": 144,
-    "name": "fcn.00411d90"
+    "name": "d3t_GetFloorHeightInLine"
   },
   {
     "va": 4267552,
     "size": 976,
-    "name": "fcn.00411e20"
+    "name": "d3t_GetFloorHeightInTri"
   },
   {
     "va": 4268528,
     "size": 208,
-    "name": "fcn.004121f0"
+    "name": "d3t_GetFloorHeightInQuad"
   },
   {
     "va": 4268736,
     "size": 240,
-    "name": "fcn.004122c0"
+    "name": "d3t_GetFloorHeight"
   },
   {
     "va": 4268976,
     "size": 432,
-    "name": "fcn.004123b0"
+    "name": "d3t_IsFaceBelowBBox"
   },
   {
     "va": 4269408,
     "size": 1024,
-    "name": "fcn.00412560"
+    "name": "d3t_IntersectObjects"
   },
   {
     "va": 4270432,
     "size": 1152,
-    "name": "fcn.00412960"
+    "name": "d3t_DropObject"
   },
   {
     "va": 4271584,
     "size": 296,
-    "name": "fcn.00412de0"
+    "name": "d3t_CalcBBoxAlongAxisRec"
   },
   {
     "va": 4271888,
@@ -2261,37 +2261,37 @@
   {
     "va": 4272224,
     "size": 299,
-    "name": "fcn.00413060"
+    "name": "d3t_CalcBBoxAlongAxis"
   },
   {
     "va": 4272528,
     "size": 71,
-    "name": "fcn.00413190"
+    "name": "d3t_HighlightObjectColored"
   },
   {
     "va": 4272608,
     "size": 64,
-    "name": "fcn.004131e0"
+    "name": "d3t_HighlightObject"
   },
   {
     "va": 4272672,
     "size": 31,
-    "name": "fcn.00413220"
+    "name": "HighlightColoredHelper"
   },
   {
     "va": 4272704,
     "size": 144,
-    "name": "fcn.00413240"
+    "name": "d3t_HighlightObjectTreeColored"
   },
   {
     "va": 4272848,
     "size": 656,
-    "name": "fcn.004132d0"
+    "name": "d3t_CameraFly"
   },
   {
     "va": 4273504,
     "size": 416,
-    "name": "fcn.00413560",
+    "name": "d3t_ObjectFlight",
     "extent_history": [
       {
         "old_size": 544,
@@ -2319,52 +2319,52 @@
   {
     "va": 4273936,
     "size": 464,
-    "name": "fcn.00413710"
+    "name": "d3t_CreateRain"
   },
   {
     "va": 4274400,
     "size": 43,
-    "name": "fcn.004138e0"
+    "name": "d3t_DeleteRain"
   },
   {
     "va": 4274448,
     "size": 509,
-    "name": "fcn.00413910"
+    "name": "d3t_SetRain"
   },
   {
     "va": 4274960,
     "size": 1632,
-    "name": "fcn.00413b10"
+    "name": "d3t_UpdateRain"
   },
   {
     "va": 4276592,
     "size": 739,
-    "name": "fcn.00414170"
+    "name": "d3t_DrawRain"
   },
   {
     "va": 4277344,
     "size": 608,
-    "name": "fcn.00414460"
+    "name": "d3t_CreateSnow"
   },
   {
     "va": 4277952,
     "size": 58,
-    "name": "fcn.004146c0"
+    "name": "d3t_DeleteSnow"
   },
   {
     "va": 4278016,
     "size": 576,
-    "name": "fcn.00414700"
+    "name": "d3t_SetSnow"
   },
   {
     "va": 4278592,
     "size": 1244,
-    "name": "fcn.00414940"
+    "name": "d3t_UpdateSnow"
   },
   {
     "va": 4279840,
     "size": 815,
-    "name": "fcn.00414e20",
+    "name": "d3t_DrawSnow",
     "extent_history": [
       {
         "old_size": 1888,
@@ -2378,7 +2378,7 @@
   {
     "va": 4280656,
     "size": 1072,
-    "name": "fcn.00415150",
+    "name": "d3t_PartUpdSphereFlow",
     "extent_history": [
       {
         "old_size": null,
@@ -2392,37 +2392,37 @@
   {
     "va": 4281728,
     "size": 228,
-    "name": "fcn.00415580"
+    "name": "d3t_PartCreateSphereFlow"
   },
   {
     "va": 4281968,
     "size": 736,
-    "name": "fcn.00415670"
+    "name": "d3t_PartUpdBlut"
   },
   {
     "va": 4282704,
     "size": 152,
-    "name": "fcn.00415950"
+    "name": "d3t_PartCreateBlut"
   },
   {
     "va": 4282864,
     "size": 266,
-    "name": "fcn.004159f0"
+    "name": "d3t_PartUpdExp"
   },
   {
     "va": 4283136,
     "size": 509,
-    "name": "fcn.00415b00"
+    "name": "d3t_PartCreateExp"
   },
   {
     "va": 4283648,
     "size": 252,
-    "name": "fcn.00415d00"
+    "name": "d3t_PartUpdExpSmoke"
   },
   {
     "va": 4283904,
     "size": 527,
-    "name": "fcn.00415e00",
+    "name": "d3t_PartCreateExpSmoke",
     "extent_history": [
       {
         "old_size": 1440,
@@ -2436,7 +2436,7 @@
   {
     "va": 4284432,
     "size": 904,
-    "name": "fcn.00416010",
+    "name": "d3t_PartUpdExpSpray",
     "extent_history": [
       {
         "old_size": null,
@@ -2450,7 +2450,7 @@
   {
     "va": 4285344,
     "size": 151,
-    "name": "fcn.004163a0"
+    "name": "d3t_PartCreateExpSpray"
   },
   {
     "va": 4285504,
@@ -2470,7 +2470,7 @@
   {
     "va": 4285648,
     "size": 31,
-    "name": "fcn.004164d0"
+    "name": "d3t_FadeOutSun"
   },
   {
     "va": 4285680,
@@ -2480,22 +2480,22 @@
   {
     "va": 4285712,
     "size": 211,
-    "name": "fcn.00416510"
+    "name": "d3t_CreateSun"
   },
   {
     "va": 4285936,
     "size": 112,
-    "name": "fcn.004165f0"
+    "name": "iHermite"
   },
   {
     "va": 4286048,
     "size": 640,
-    "name": "fcn.00416660"
+    "name": "d3t_UpdateSun"
   },
   {
     "va": 4286688,
     "size": 90,
-    "name": "fcn.004168e0"
+    "name": "d3t_DestroySun"
   },
   {
     "va": 4286784,

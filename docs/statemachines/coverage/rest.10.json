@@ -17,7 +17,7 @@
     "reason": "GOLD body of the same slot position evaluation as d3_EvalAnimSlotPosition, reading the slot's current segment index and offset and the path-active byte."
   },
   {
-    "functions": ["d3_ExpandObjectWorldBounds"],
+    "functions": ["d3t_CalcBBoxAlongAxisRec"],
     "verdict": "stateless",
     "reason": "Recursively widens a min/max box by the eight bounding corners of an object and its children, refreshing the camera transform or LOD mesh first; only the caller's box is written."
   },
@@ -121,9 +121,9 @@
     "reason": "Fills a local nine-hit pick context and returns the hit with the smallest screen distance."
   },
   {
-    "functions": ["d3_FindSceneObjectByName"],
+    "functions": ["d3t_FindObject"],
     "verdict": "stateless",
-    "reason": "Clears d3_FoundSceneObject and visits the active scene with d3_MatchObjectNameCallback (wider flag mask when flags bit 2 is set), returning the match."
+    "reason": "Clears d3_FoundSceneObject and visits the active scene with d3t_CheckName (wider flag mask when flags bit 2 is set), returning the match."
   },
   {
     "functions": ["d3_FlushLoadAndPreloadQueue"],
@@ -181,7 +181,7 @@
     "reason": "Wrapper that returns d3_ReleaseRenderVertexBuffers()."
   },
   {
-    "functions": ["d3_FreeSlotBufferTables"],
+    "functions": ["d3t_Close"],
     "verdict": "stateless",
     "reason": "Shutdown helper (main_ShutdownSubsystems) that frees the buffer pointer of every 0x7c-byte record in four fixed GOLD tables and zeroes it."
   },
@@ -225,7 +225,7 @@
     "reason": "Getter for the frame statistic at 0x6b8034."
   },
   {
-    "functions": ["d3_GetContextIndex"],
+    "functions": ["d3t_GetUniverseByPtr"],
     "verdict": "stateless",
     "reason": "Converts a universe pointer to its index (stride 988), -1 when outside 0 to 63."
   },
@@ -322,7 +322,7 @@
     "reason": "Copies an object's position and rotation, or the current animation frame offset when its draw data has an active track at +0x484."
   },
   {
-    "functions": ["d3_GetObjectVerticalBounds"],
+    "functions": ["d3t_GetObjectExtentY"],
     "verdict": "stateless",
     "reason": "For a kind 4 object returns the lowest and highest Y of its transformed bounding box."
   },
@@ -387,7 +387,7 @@
     "reason": "Called from d3_Advance; advances the engine tick d3_CurrentTick when its flag argument is set."
   },
   {
-    "functions": ["d3_InflateObjectTree"],
+    "functions": ["d3t_InflateGroup"],
     "verdict": "stateless",
     "reason": "Recursively calls d3_InflateObject on an object and all its children."
   },
@@ -633,7 +633,7 @@
     "reason": "Visitor of rd_ConnectBuildingToSupermap: stores the first object whose name matches and that lies within 100 units of the wanted position, and stops the walk."
   },
   {
-    "functions": ["d3_MatchObjectNameCallback"],
+    "functions": ["d3t_CheckName"],
     "verdict": "stateless",
     "reason": "Visitor that stores the object in d3_FoundSceneObject and stops the walk when its name matches; the search result is reset by each caller."
   },
@@ -1223,7 +1223,7 @@
     "reason": "Visit callback that removes the object's animations when its name contains the given text."
   },
   {
-    "functions": ["d3_RemoveObjectAnim"],
+    "functions": ["d3t_KillAllAnimations"],
     "verdict": "part-of",
     "machine": "d3-anim-slot-playback",
     "reason": "Removes the animation named in each of the three draw part records of an object from its animation slots."

@@ -44,7 +44,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | No book record |  | initial | No book record exists for this call. |  |
-| Find scene object |  | choice | Result test of d3_FindSceneObjectByName. |  |
+| Find scene object |  | choice | Result test of d3t_FindObject. |  |
 | Page loop test |  | choice | Loop test: more page forms to create. |  |
 | Create page form |  | choice | Result test of d2_CreateRenderableForm for the current page. |  |
 | Fog and sound |  | choice | Tail after the page loop: fog switch and opening sound. |  |
@@ -55,8 +55,8 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | No book record | open | `!allocOk` | No book record | Allocation failed: return null. | `ret = 0` |  | `d2_OpenJournalBook:13` |
-| 1 | No book record | open |  | Find scene object | Allocate the 0x274 byte record and look up the scene object by name. | `page = 0`<br>`hiddenPages = 0`<br>`fogDisabled = 0`<br>`ret = 0` | `m_alloc` `d3_FindSceneObjectByName` | `d2_OpenJournalBook:16` |
-| 2 | Book record ready | open | `allocOk` | Find scene object | Each call builds an independent record. Nothing here checks for an existing book. | `page = 0`<br>`hiddenPages = 0`<br>`fogDisabled = 0`<br>`ret = 0` | `m_alloc` `d3_FindSceneObjectByName` | `d2_OpenJournalBook:16` |
+| 1 | No book record | open |  | Find scene object | Allocate the 0x274 byte record and look up the scene object by name. | `page = 0`<br>`hiddenPages = 0`<br>`fogDisabled = 0`<br>`ret = 0` | `m_alloc` `d3t_FindObject` | `d2_OpenJournalBook:16` |
+| 2 | Book record ready | open | `allocOk` | Find scene object | Each call builds an independent record. Nothing here checks for an existing book. | `page = 0`<br>`hiddenPages = 0`<br>`fogDisabled = 0`<br>`ret = 0` | `m_alloc` `d3t_FindObject` | `d2_OpenJournalBook:16` |
 | 3 | Find scene object | automatic | `!objectFound` | No book record | Object missing: free the record and return null. |  | `m_free_debug` | `d2_OpenJournalBook:18` |
 | 4 | Find scene object | automatic | `createInstance` | Page loop test | Hide the scene object, keep it in +0x04, and create a model object from its model (+0x1fc), position (+0x4c) and rotation (+0x84). Bit 0x08 of the object's byte +0x215 is cleared. |  | `d3_SetObjectVisible` `d3_CreateSceneModelObject` | `d2_OpenJournalBook:22` |
 | 5 | Find scene object | automatic |  | Page loop test | The pages use the book already standing in the scene, without a copy. +0x04 = 0 and bit 0x08 of byte +0x215 is cleared. |  |  | `d2_OpenJournalBook:34` |
@@ -78,7 +78,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `allocOk` | input | bool | 1 |  | m_alloc(0x274, str_f3_sv_OpenBook_b) returned a block. |
-| `objectFound` | input | bool | 1 |  | d3_FindSceneObjectByName(name, 1) returned an object. |
+| `objectFound` | input | bool | 1 |  | d3t_FindObject(name, 1) returned an object. |
 | `createInstance` | input | bool | 0 |  | Second argument is nonzero: hide the scene object and create a model object from it. |
 | `pageCount` | input | int | 4 | 0..16 | Third argument, a char. One form name follows per page as a variadic argument. |
 | `formOk` | input | bool | 1 |  | d2_CreateRenderableForm returned a nonzero handle for the current page. |

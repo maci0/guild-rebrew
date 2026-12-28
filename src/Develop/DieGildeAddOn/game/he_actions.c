@@ -3903,7 +3903,7 @@ typedef struct {
 } EFFECT_COLOR;      /* SIZE 0x4 */
 
 void d3snd_PlayOnce(int, char*, int, float);
-void d3_CreateSmokeEmitter(
+void d3t_PartCreateExpSmoke(
 	int attached_scene_object,
 	float* emitter_position,
 	int particle_count,
@@ -3918,7 +3918,7 @@ void d3_CreateSmokeEmitter(
 	int spawn_interval_ticks,
 	EFFECT_COLOR color
 );
-void d3_SpawnRockDebrisEffect(
+void d3t_PartCreateExpSpray(
 	int attached_scene_object,
 	float* emitter_position,
 	int particle_count,
@@ -3932,7 +3932,7 @@ void d3_SpawnRockDebrisEffect(
 	float vertical_launch_speed_spread,
 	EFFECT_COLOR packed_particle_color
 );
-void d3_CreateExplosionEmitter(
+void d3t_PartCreateExp(
 	int attached_scene_object,
 	float* emitter_position,
 	int particle_count,
@@ -4257,7 +4257,7 @@ void he_RunSabotage(HE_ACTION_RECORD* action)
 					color.b = 0xc0;
 					color.g = 0xc0;
 					color.r = 0xc0;
-					d3_CreateSmokeEmitter(
+					d3t_PartCreateExpSmoke(
 						context,
 						position,
 						30,
@@ -4272,7 +4272,7 @@ void he_RunSabotage(HE_ACTION_RECORD* action)
 						6,
 						color
 					);
-					d3_SpawnRockDebrisEffect(
+					d3t_PartCreateExpSpray(
 						context,
 						position,
 						30,
@@ -4286,7 +4286,7 @@ void he_RunSabotage(HE_ACTION_RECORD* action)
 						8.0f,
 						color
 					);
-					d3_CreateExplosionEmitter(
+					d3t_PartCreateExp(
 						context,
 						position,
 						scale * 40.0f,
@@ -6892,7 +6892,7 @@ void he_StartBefoerdern(char* o)
 /* --- he_RunBefoerdern.c --- */
 
 int gm_ApplyPromotionRoleChange(char*);
-int d3_GetContextIndex(int);
+int d3t_GetUniverseByPtr(int);
 char* ch_SpawnEntityCharacter(char*, int, float*, float*, int, int);
 char* evt_LoadGfxScript(char*);
 
@@ -6969,7 +6969,7 @@ void he_RunBefoerdern(char* action)
 			}
 			if (ent->character_instance.s32 != 0) {
 				saved_scene_context = d3_CurrentContextIndex;
-				character_scene_context = d3_GetContextIndex(*(unsigned int*) (old_character + 0x88));
+				character_scene_context = d3t_GetUniverseByPtr(*(unsigned int*) (old_character + 0x88));
 				name[0] = ""[0];
 				memset(name + 1, 0, 0x7f);
 				d3_SelectSceneContext(character_scene_context, 1);

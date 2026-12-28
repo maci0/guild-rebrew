@@ -4,7 +4,7 @@ Generated from [`data/engine3d/d3-rain-effect-options.json`](../../data/engine3d
 
 [Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Terrain, sky and light](map-engine3d-terrain.md) / [Hourly weather and sky blend](d3-weather-sky-blend.md)
 
-d3_SetRainEffectOptions reads optionCount entries from its variable arguments. Opcode 0 sets the drop count at once, 1 starts a count transition, 2 starts a wind and size transition. Negative and larger opcodes are skipped without consuming operands. Opcodes 0 and 1 first grow the drop list when the requested count reaches the capacity.
+d3t_SetRain reads optionCount entries from its variable arguments. Opcode 0 sets the drop count at once, 1 starts a count transition, 2 starts a wind and size transition. Negative and larger opcodes are skipped without consuming operands. Opcodes 0 and 1 first grow the drop list when the requested count reaches the capacity.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/d3-rain-effect-options)
 
@@ -51,15 +51,15 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | option |  | Opcode | The next change to the rain is read from the option list. |  |  | `d3_SetRainEffectOptions:17` |
-| 1 | Opcode | automatic | `op < 0 \|\| op > 2` | Between entries | Unknown opcodes are ignored. |  |  | `d3_SetRainEffectOptions:18` |
-| 2 | Opcode | automatic | `op == 2` | Between entries | The entry sets new wind targets that are reached after the given time (the only caller passes wind components). Three operands: size_start = a / 1000, size_end = b / 1000, the wind end values become the wind start values, and the tick pair +0x38, +0x3c is set to +0x2c and +0x2c + c. |  |  | `d3_SetRainEffectOptions:20` |
-| 3 | Opcode | automatic |  | Capacity check | The entry changes the number of rain drops. |  |  | `d3_SetRainEffectOptions:30` |
-| 4 | Capacity check | automatic | `value >= cap && !alloc_ok` | Aborted | More drops are wanted than fit and no memory is available, so the whole call gives up. |  |  | `d3_SetRainEffectOptions:33` |
-| 5 | Capacity check | automatic | `value >= cap` | Apply count | More drops are wanted than fit, so the list is enlarged with 100 spare places and filled with new random drops. | `cap = value + 100` | `m_alloc` `m_free_debug` `rand` | `d3_SetRainEffectOptions:31` |
-| 6 | Capacity check | automatic |  | Apply count | The requested number fits into the existing list. |  |  | `d3_SetRainEffectOptions:55` |
-| 7 | Apply count | automatic | `op == 0` | Between entries | The rain switches to the new number of drops immediately. | `count = value` |  | `d3_SetRainEffectOptions:56` |
-| 8 | Apply count | automatic |  | Between entries | The rain gets heavier or lighter gradually from the current number of drops to the requested one. Start tick +0x30 = +0x2c, end tick +0x34 = +0x2c + the second operand. | `count_from = count`<br>`count_to = value` |  | `d3_SetRainEffectOptions:59` |
+| 0 | any state | option |  | Opcode | The next change to the rain is read from the option list. |  |  | `d3t_SetRain:17` |
+| 1 | Opcode | automatic | `op < 0 \|\| op > 2` | Between entries | Unknown opcodes are ignored. |  |  | `d3t_SetRain:18` |
+| 2 | Opcode | automatic | `op == 2` | Between entries | The entry sets new wind targets that are reached after the given time (the only caller passes wind components). Three operands: size_start = a / 1000, size_end = b / 1000, the wind end values become the wind start values, and the tick pair +0x38, +0x3c is set to +0x2c and +0x2c + c. |  |  | `d3t_SetRain:20` |
+| 3 | Opcode | automatic |  | Capacity check | The entry changes the number of rain drops. |  |  | `d3t_SetRain:30` |
+| 4 | Capacity check | automatic | `value >= cap && !alloc_ok` | Aborted | More drops are wanted than fit and no memory is available, so the whole call gives up. |  |  | `d3t_SetRain:33` |
+| 5 | Capacity check | automatic | `value >= cap` | Apply count | More drops are wanted than fit, so the list is enlarged with 100 spare places and filled with new random drops. | `cap = value + 100` | `m_alloc` `m_free_debug` `rand` | `d3t_SetRain:31` |
+| 6 | Capacity check | automatic |  | Apply count | The requested number fits into the existing list. |  |  | `d3t_SetRain:55` |
+| 7 | Apply count | automatic | `op == 0` | Between entries | The rain switches to the new number of drops immediately. | `count = value` |  | `d3t_SetRain:56` |
+| 8 | Apply count | automatic |  | Between entries | The rain gets heavier or lighter gradually from the current number of drops to the requested one. Start tick +0x30 = +0x2c, end tick +0x34 = +0x2c + the second operand. | `count_from = count`<br>`count_to = value` |  | `d3t_SetRain:59` |
 
 ## Events
 
@@ -83,11 +83,11 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_SetRainEffectOptions` | C source | EXACT | GOLDTL `0x00415510` | [`d3_tools.c`](../../../../src/Develop/Units/d3_tools/d3_tools.c) |
-| `d3_SetRainEffectOptions` | C source | EXACT | GOLD `0x00413d30` | [`d3_tools.c`](../../../../src/Develop/Units/d3_tools/d3_tools.c) |
+| `d3t_SetRain` | C source | EXACT | GOLDTL `0x00415510` | [`d3_tools.c`](../../../../src/Develop/Units/d3_tools/d3_tools.c) |
+| `d3t_SetRain` | C source | EXACT | GOLD `0x00413d30` | [`d3_tools.c`](../../../../src/Develop/Units/d3_tools/d3_tools.c) |
 
 ## Notes
 
 - Addresses: GOLD 0x00413d30, GOLDDE 0x00413d30, GOLDTL 0x00415510 and GOLDDETL 0x00413910.
 - Field names in the Rain struct of the C file are inferred. Offsets are given where the names could mislead.
-- Opcode 2 has one caller, d3_UpdateWeatherAndSkyBlend:114, which passes the two wind components (-c[hour] * lim * 0.5 and -d[hour] * lim * 0.5) and 1000. So the fields the C file names size_start and size_end (+0x24, +0x28) receive wind values, not a drop size; how the rain update reads them was not checked. Opcodes 0 and 1 are also sent by gm_UpdateWeatherAndSky:154 (count transition to 0).
+- Opcode 2 has one caller, d3_UpdateWeatherAndSkyBlend:114, which passes the two wind components (-c[hour] * lim * 0.5 and -d[hour] * lim * 0.5) and 1000. So the fields the C file names size_start and size_end (+0x24, +0x28) receive wind values, not a drop size; how the rain update reads them was not checked. Opcodes 0 and 1 are also sent by gm_UpdateWeatherAndSky:152 (count transition to 0).

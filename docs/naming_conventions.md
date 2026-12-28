@@ -40,6 +40,7 @@ Prefix witnesses in the current source tree:
 | `d3snd_`, `d3sndw_` | Base `Units/d3_sound/d3sound.c` and Gold allocation tags `d3snd_Init` and `d3sndw_Init` |
 | `tr_` | Base `Units/tracker/tracker.c`; Gold retains the trace buffer lifecycle, record stride and validation checks |
 | `d3q_` | German base v1.01 `gilde.dbg` names all eleven routines in `Units/d3/d3_quad.c`. Gold retains their order and call relationships. |
+| `d3t_` | Base `Units/d3_tools/d3_tools.c` and Gold's scene-slot, camera, terrain and particle call sequences. Preserve attested helpers such as `iHermite` and `HighlightColoredHelper`. |
 | `pf_` | Base `Units/pathfind/pathfind.c` names `pf_FindPath`, `pf_DoFindPath`, `pf_EvalFlds` and `pf_InvertPath`. Gold retains their call relationships and adds a separate forward search. |
 | `tb_` | Base `Units/timebase/timebase.c` names all seven timer routines. Gold retains their order and the 32-slot callback table. |
 | `cfg_`, `ctr_` | Base `Units/config/config.c` and `Units/controls/controls.c`. Check registry modes, key translation, queue stride and mouse state against Gold. |
@@ -120,6 +121,8 @@ byte verdict. [Source layout](source-layout.md) owns placement guidance.
 
 When an included declaration is guarded by a temporary macro, review the
 matching `#define` and `#undef` together after a rename.
+For a cast wrapper, the macro name and its reference to the wrapped function
+must follow the rename too.
 
 Update affected [atlas descriptions and evidence](statemachines/AUTHORING.md)
 with source renames and moves. Run `bun run refs`, `bun run check`, and

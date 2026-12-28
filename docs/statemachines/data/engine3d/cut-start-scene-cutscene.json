@@ -117,7 +117,7 @@
       "to": "loaded",
       "event": "start",
       "calls": [
-        "d3_FindFreeSceneContext",
+        "d3t_GetFreeUniverse",
         "d3_SelectSceneContext",
         "d3_LoadScene"
       ],

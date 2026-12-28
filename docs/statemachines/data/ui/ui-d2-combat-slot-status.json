@@ -127,7 +127,7 @@
       "calls": [
         "gm_LookupEntityRecordIn32SlotTable",
         "d3sm_3D2SuperMap",
-        "d3_SetObjectColorRgb",
+        "d3t_HighlightObjectColored",
         "d2_ShowStatusBanner"
       ],
       "src": "d2_ShowCombatSlotStatus:24",

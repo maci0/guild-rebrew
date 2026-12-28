@@ -3069,7 +3069,7 @@ void gfx_Clear();
 /* --- d3_SpawnBlutlacheEffect.c --- */
 
 int d3_CreateSceneModelObject(int a, char* pos, float* rot, char* name);
-int d3_ApplyObjectAnimation(int h, char* name, int k);
+int d3t_StartAnimation(int h, char* name, int k);
 
 /* ADDRESS: GOLD 0x004de4b0 */
 /* ADDRESS: GOLDTL 0x004dfd10 */
@@ -3085,7 +3085,7 @@ int d3_SpawnBlutlacheEffect(char* e)
 	rot[2] = 0.0f;
 	rot[1] = ((unsigned int (*)(int)) cut_rnd)(0x168) * 3.1415927f * 0.005555555555555556;
 	h = d3_CreateSceneModelObject(0, *(char**) (*(char**) (e + 0x14) + 0x34) + 0x4c, rot, "ub_Blutlache");
-	return d3_ApplyObjectAnimation(h, "sonstiges\\ub_Blutlache.baf", 0x12);
+	return d3t_StartAnimation(h, "sonstiges\\ub_Blutlache.baf", 0x12);
 }
 
 /* --- cut_TriggerUnitCollapse.c --- */
@@ -3102,7 +3102,7 @@ int cut_TriggerUnitCollapse(char* e)
 
 	if (gm_GetEntityHealthRatio(e) < 0.1) {
 		((void (*)(char*, int, float, float, float, float))
-			 d3_SpawnBlutEffect)(*(char**) (*(char**) (e + 0x184) + 0x34), 0x40, 0.25f, 0.1f, 0.14f, 55.0f);
+			 d3t_PartCreateBlut)(*(char**) (*(char**) (e + 0x184) + 0x34), 0x40, 0.25f, 0.1f, 0.14f, 55.0f);
 		ch_CancelActionQueue(*(char**) (e + 0x184));
 		o = ch_CreateQueuedAction(*(char**) (e + 0x184), d3_SpawnBlutlacheEffect, 0x12, 0x36, 1);
 		*(blk19*) (o + 0xf0) = *(blk19*) "bewegung/zu_boden_sinken";
@@ -3138,7 +3138,7 @@ int gm_CheckDuelKnockout(char* e)
 
 	if (gm_GetEntityHealthRatio(e) < 0.2) {
 		((void (*)(char*, int, float, float, float, float))
-			 d3_SpawnBlutEffect)(*(char**) (*(char**) (e + 0x184) + 0x34), 0x40, 0.25f, 0.1f, 0.14f, 55.0f);
+			 d3t_PartCreateBlut)(*(char**) (*(char**) (e + 0x184) + 0x34), 0x40, 0.25f, 0.1f, 0.14f, 55.0f);
 		ch_CancelActionQueue(*(char**) (e + 0x184));
 		o = ch_CreateQueuedAction(*(char**) (e + 0x184), d3_SpawnBlutlacheEffect, 0x12, 0x36, 1);
 		*(blk19*) (o + 0xf0) = *(blk19*) "bewegung/zu_boden_sinken";
@@ -3246,7 +3246,7 @@ void cut_ResolveDuelShot(char* task)
 	if (((int (*)(char*, int)) gm_CheckDuelKnockout)(foe, n) == 0) {
 		if (hit) {
 			((void (*)(char*, int, float, float, float, float))
-				 d3_SpawnBlutEffect)(*(char**) (*(char**) (foe + 0x184) + 0x34), 0x40, 0.25f, 0.1f, 0.14f, 55.0f);
+				 d3t_PartCreateBlut)(*(char**) (*(char**) (foe + 0x184) + 0x34), 0x40, 0.25f, 0.1f, 0.14f, 55.0f);
 			if (*(int*) (*(char**) (foe + 0x184) + 0x128) == 0) {
 				ch_QueuePlayAnimation(*(char**) (foe + 0x184), "kampf/taumeln", 1);
 			}
@@ -5907,7 +5907,7 @@ void d3_SetFloorTextureResolution(unsigned int resolution);
 
 typedef void (*CutsceneUiCallback)(char*, int, char*, int);
 
-int d3_FindFreeSceneContext(void);
+int d3t_GetFreeUniverse(void);
 
 void d3_ApplySceneLightingPreset(void);
 
@@ -5927,7 +5927,7 @@ void cut_StartSceneCutscene(char* sceneName)
 	{
 		int s;
 
-		s = d3_FindFreeSceneContext();
+		s = d3t_GetFreeUniverse();
 		d3_SelectSceneContext(s, 0);
 		sprintf(buf, "scenes/*%s", sceneName);
 		d3_LoadScene(buf, 0, 0);
@@ -6260,21 +6260,21 @@ void d3_DestroySkyLayer(void)
 }
 
 /* --- d3_CreateSceneRain.c --- */
-/* d3_CreateSceneRain: if(![0x6f0d8c]) *(0x6f0dbc)=d3_CreateRain(arg). */
+/* d3_CreateSceneRain: if(![0x6f0d8c]) *(0x6f0dbc)=d3t_CreateRain(arg). */
 
 /* ADDRESS: GOLDDE 0x004e33d0 */
 /* ADDRESS: GOLDDETL 0x004d15c0 */
 void d3_CreateSceneRain(int a)
 {
 	if (cut_SkipMode == 0) {
-		*&d3_ActiveRain = (int) d3_CreateRain(a);
+		*&d3_ActiveRain = (int) d3t_CreateRain(a);
 	}
 }
 
 /* --- d3_DestroySceneRain.c --- */
-/* d3_DestroySceneRain: if(![0x6f0d8c]){ d3_DestroyRain([0x6f0dbc]); [0x6f0dbc]=0; }. */
+/* d3_DestroySceneRain: if(![0x6f0d8c]){ d3t_DeleteRain([0x6f0dbc]); [0x6f0dbc]=0; }. */
 
-int d3_DestroyRain(int);
+int d3t_DeleteRain(int);
 
 /* ADDRESS: GOLDDE 0x004e33f0 */
 /* ADDRESS: GOLDTL 0x004e4c60 */
@@ -6282,7 +6282,7 @@ int d3_DestroyRain(int);
 void d3_DestroySceneRain(void)
 {
 	if (cut_SkipMode == 0) {
-		d3_DestroyRain(d3_ActiveRain);
+		d3t_DeleteRain(d3_ActiveRain);
 		d3_ActiveRain = 0;
 	}
 }

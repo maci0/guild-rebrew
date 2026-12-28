@@ -185,7 +185,7 @@ void d3_InvalidateSkyGrid(char*, char);
 void d3_ComputeObjectWorldBounds(float*, float*, char*);
 void d3_TransformPoint(char*, float*, float*);
 char* d3_CreateSceneModelObject(int, const float*, float*, char*);
-int d3_ApplyObjectAnimation(char*, char*, int);
+int d3t_StartAnimation(char*, char*, int);
 int gfx_Clear(void*);
 char d3_SetObjectVisible(char*, char);
 char d3_SetSubtreeVisible(int, unsigned char);
@@ -512,7 +512,7 @@ void d2_RunKanoneUI(BUILDING_RECORD* obj)
 		(float*) ((int) d3_ZeroRotationVec4),
 		(char*) "AO_KANONE_WIMPEL_Aa"
 	);
-	d3_ApplyObjectAnimation(S_record->f_9c, (char*) "_ADDON\\AO_KANONE_WIMPEL_Aa.baf", 1);
+	d3t_StartAnimation(S_record->f_9c, (char*) "_ADDON\\AO_KANONE_WIMPEL_Aa.baf", 1);
 #if defined(REBREW_GOLD)
 	*(u8*) (S_record->f_9c + 0x212) = (((u8) (S_record->f_9c)[0x212] & 0xf7) | 4);
 	*(u8*) (S_record->f_9c + 0x212) |= 0x40;

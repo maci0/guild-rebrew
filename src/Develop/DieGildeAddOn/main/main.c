@@ -502,7 +502,7 @@ int d2_AddMainMenuButton(int, int, int);
 void main_LoadCitySelectionScene(char*, int);
 
 #if defined(REBREW_GOLD)
-void d3_FreeSlotBufferTables(void);
+void d3t_Close(void);
 void gfx_CopySurface(int src_x, int src_y, int width, int height, int src, int dst_x, int dst_y, int dst);
 unsigned char dd_Restore(void);
 unsigned char main_ReturnTrue8000(void);
@@ -517,7 +517,7 @@ char dd_CheckModes(int, int, HWND, int);
 void txt_CompileTextResources(char*, int);
 int txt_LoadTextDefinitionList(char*);
 void d3snd_Init(int);
-void d3_InitSnowMipMaps(void);
+void d3t_Open(void);
 void ai_InitGoodsAndContext(void);
 int evt_GetLoadAndRunGfxScriptFunc(void);
 int d2_AddElementToWindow(short, short, int, int);
@@ -554,14 +554,14 @@ void d3_ClearSceneObjectCache(void);
 void d3_InitSkyLayer(char*);
 void d3_BlendSceneLightingPreset(int, int, float, int);
 void d3_FreeObjectAnimation(void*);
-void d3_AnimateObjectTransform(char*, Vec3*, Vec3*, int, int);
+void d3t_SetObject(char*, Vec3*, Vec3*, int, int);
 void d3_DestroySkyLayer(void);
-void d3_ApplyObjectAnimation(char*, char*, int);
+void d3t_StartAnimation(char*, char*, int);
 void d3_SetObjectPosition(char*, int*);
 void d3_UpdateObjectLighting(char*);
 char d3_SetObjectVisible(char*, char);
 char* d3_FindSceneObjectAtScreenPoint(float, float, int, int);
-int d3_ClearSlotAnimation(char*, char*);
+int d3t_KillAnimation(char*, char*);
 char* d3_SpawnCityMarkerObject(char* name);
 
 void ch_PreloadCharacterMotions(Figure*, int, char*);
@@ -615,9 +615,9 @@ void gm_ClearMissionTable(void);
 void he_FreeAllActions(void);
 void he_ShutdownEventSystem(void);
 void d2_DestroyAllHudPanels(void);
-void d3_DestroySnowEffect(int);
-void d3_DestroyRain(int);
-void d3_DestroySunRayObject(char*);
+void d3t_DeleteSnow(int);
+void d3t_DeleteRain(int);
+void d3t_DestroySun(char*);
 void d3_ClearAllSceneContexts(void);
 void gm_FreeAmbientAnimalSlots(void);
 int gm_CheckStatLevel(int, int);
@@ -820,7 +820,7 @@ void main_DestroyGameWindow(void)
 }
 
 #if defined(REBREW_GOLD)
-#define SHUTDOWN_FREE_BUFFERS d3_FreeSlotBufferTables
+#define SHUTDOWN_FREE_BUFFERS d3t_Close
 #else
 #define SHUTDOWN_FREE_BUFFERS d3_FreeRenderVertexBuffers
 #endif
@@ -1659,7 +1659,7 @@ int main_OpenEngine(void)
 	main_InitFrameRateTimer();
 	d3_ResetSceneContextIndices();
 	ch_InitActionQueue();
-	d3_InitSnowMipMaps();
+	d3t_Open();
 	ai_InitGoodsAndContext();
 	ahm_ReloadAlchemyPrototypes(ahm_ReloadProtoParam_2);
 	if (ahm_ReloadProtoFlag != 0) {
@@ -4243,7 +4243,7 @@ int d2_RunParentProfessionSelection(void)
 				d3_FreeObjectAnimation(d3_ActiveCamera);
 				d3_CameraAnimating = (int) obj2;
 				d3_ActiveCameraAnimation = (int) obj2;
-				d3_AnimateObjectTransform(d3_ActiveCamera, (Vec3*) parentA, &parentB, 0x50, 8);
+				d3t_SetObject(d3_ActiveCamera, (Vec3*) parentA, &parentB, 0x50, 8);
 			}
 			flag = 0;
 		}
@@ -4300,7 +4300,7 @@ int d2_RunParentProfessionSelection(void)
 			d3_FreeObjectAnimation(d3_ActiveCamera);
 			d3_CameraAnimating = (int) obj2;
 			d3_ActiveCameraAnimation = (int) obj2;
-			d3_AnimateObjectTransform(
+			d3t_SetObject(
 				d3_ActiveCamera,
 				(Vec3*) (d3_ActiveCamera + 0x114),
 				(Vec3*) (d3_ActiveCamera + 0x120),
@@ -5503,7 +5503,7 @@ char* d3_CreateMapTableTowerMarker(float tx, float tz)
 	r[0x216] = (r[0x216] & 0xfd) | 1;
 	((D3_OBJECT_VIEW_TL*) r)->pick_mask.s32 = 1;
 #endif
-	d3_ApplyObjectAnimation(r, "sonstiges\\wimpel_STADTTURM.baf", 1);
+	d3t_StartAnimation(r, "sonstiges\\wimpel_STADTTURM.baf", 1);
 	return r;
 }
 
@@ -5541,7 +5541,7 @@ char* d3_SpawnCityMapMarker(char* name)
 	r[0x216] = (r[0x216] & 0xfd) | 1;
 	((D3_OBJECT_VIEW_TL*) r)->pick_mask.s32 = 1;
 #endif
-	d3_ApplyObjectAnimation(r, "sonstiges\\STADTPUNKT_ANM_K.baf", 1);
+	d3t_StartAnimation(r, "sonstiges\\STADTPUNKT_ANM_K.baf", 1);
 	return r;
 }
 
@@ -5807,7 +5807,7 @@ int d2_RunChooseCityDialog(int unused, int network)
 		obj[0x211] |= 4;
 		obj[0x212] = (obj[0x212] & 0xf7) | 4;
 		d3_UpdateObjectLighting(obj);
-		d3_ApplyObjectAnimation(obj, "sonstiges\\wimpel_STADTTURM.baf", 1);
+		d3t_StartAnimation(obj, "sonstiges\\wimpel_STADTTURM.baf", 1);
 	}
 	d3_SetObjectVisible(city, 0);
 	hud_State.main_LoopFlags = 0x12d6;
@@ -5866,7 +5866,7 @@ int d2_RunChooseCityDialog(int unused, int network)
 			pos[0] = pos[0] + *(float*) (sel + 0x4c);
 			pos[1] = pos[1] + *(float*) (sel + 0x50);
 			pos[2] = pos[2] + *(float*) (sel + 0x54);
-			d3_AnimateObjectTransform(obj, (Vec3*) pos, (Vec3*) dir, 0x28, 0x20);
+			d3t_SetObject(obj, (Vec3*) pos, (Vec3*) dir, 0x28, 0x20);
 			for (i = 0; i < count; i++) {
 				if (sel == cities[i]) {
 					if (cities[i] != 0) {
@@ -5934,7 +5934,7 @@ int d2_RunChooseCityDialog(int unused, int network)
 		d2_DestroyForm(win1);
 	}
 	if (obj != 0) {
-		d3_ClearSlotAnimation(obj, "wimpel_STADTTURM");
+		d3t_KillAnimation(obj, "wimpel_STADTTURM");
 		d3_DestroyObject((D3_OBJECT*) obj);
 	}
 	for (i = 0; i < count; i++) {
@@ -6028,7 +6028,7 @@ int d2_RunChooseCityDialog(int unused, int network)
 		obj = (char*) d3_CreateSceneModelObject(0, pos, dir, (char*) ((int) "sp_STADTTURM"));
 		obj[0x215] = obj[0x215] | 1;
 		obj[0x216] = (obj[0x216] & 0xfd) | 1;
-		d3_ApplyObjectAnimation(obj, (char*) ((int) "sonstiges\\wimpel_STADTTURM.baf"), 1);
+		d3t_StartAnimation(obj, (char*) ((int) "sonstiges\\wimpel_STADTTURM.baf"), 1);
 	}
 	d3_SetObjectVisible(city, 0);
 	hud_State.main_LoopFlags = 0x12d6;
@@ -6090,7 +6090,7 @@ int d2_RunChooseCityDialog(int unused, int network)
 			pos[0] = pos[0] + *(float*) (sel + 0x4c);
 			pos[1] = pos[1] + *(float*) (sel + 0x50);
 			pos[2] = pos[2] + *(float*) (sel + 0x54);
-			d3_AnimateObjectTransform(obj, (Vec3*) pos, (Vec3*) dir, 0x28, 0x20);
+			d3t_SetObject(obj, (Vec3*) pos, (Vec3*) dir, 0x28, 0x20);
 			for (i = 0; i < count; i++) {
 				if (sel == cities[i]) {
 					if (cities[i] != 0) {
@@ -6162,7 +6162,7 @@ int d2_RunChooseCityDialog(int unused, int network)
 		d2_DestroyForm(win1);
 	}
 	if (obj != 0) {
-		d3_ClearSlotAnimation(obj, (char*) ((int) "wimpel_STADTTURM"));
+		d3t_KillAnimation(obj, (char*) ((int) "wimpel_STADTTURM"));
 		d3_DestroyObject((D3_OBJECT*) obj);
 	}
 	for (i = 0; i < count; i++) {
@@ -6564,11 +6564,11 @@ void gm_ShutdownGameRuntime(void)
 		}
 	}
 	if ((*(GM_HOURLY_WEATHER_SLOTS*) ((char*) &hud_State.gm_TownWeatherChance + 0x4)).snow_effect != 0) {
-		d3_DestroySnowEffect((*(GM_HOURLY_WEATHER_SLOTS*) ((char*) &hud_State.gm_TownWeatherChance + 0x4)).snow_effect);
+		d3t_DeleteSnow((*(GM_HOURLY_WEATHER_SLOTS*) ((char*) &hud_State.gm_TownWeatherChance + 0x4)).snow_effect);
 		(*(GM_HOURLY_WEATHER_SLOTS*) ((char*) &hud_State.gm_TownWeatherChance + 0x4)).snow_effect = 0;
 	}
 	if ((*(GM_HOURLY_WEATHER_SLOTS*) ((char*) &hud_State.gm_TownWeatherChance + 0x4)).rain_effect != 0) {
-		d3_DestroyRain((*(GM_HOURLY_WEATHER_SLOTS*) ((char*) &hud_State.gm_TownWeatherChance + 0x4)).rain_effect);
+		d3t_DeleteRain((*(GM_HOURLY_WEATHER_SLOTS*) ((char*) &hud_State.gm_TownWeatherChance + 0x4)).rain_effect);
 		(*(GM_HOURLY_WEATHER_SLOTS*) ((char*) &hud_State.gm_TownWeatherChance + 0x4)).rain_effect = 0;
 	}
 	if (d3_ActiveSky != 0) {
@@ -6585,7 +6585,7 @@ void gm_ShutdownGameRuntime(void)
 	}
 	d3_FloorFogClampEnabled = 0;
 	if (SonnenstrahlenObjekt != 0) {
-		d3_DestroySunRayObject(SonnenstrahlenObjekt);
+		d3t_DestroySun(SonnenstrahlenObjekt);
 		SonnenstrahlenObjekt = 0;
 	}
 	d3_ActiveCameraAnimation = 0;

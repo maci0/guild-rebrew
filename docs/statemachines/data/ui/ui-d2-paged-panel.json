@@ -119,7 +119,7 @@
       "calls": [
         "d3_RemoveObjectAnimation",
         "d2_SetFormTextures",
-        "d3_ApplyObjectAnimation",
+        "d3t_StartAnimation",
         "d2_HandleBookPageButton",
         "sb_PlayByName"
       ],
@@ -144,7 +144,7 @@
       "calls": [
         "d3_RemoveObjectAnimation",
         "d2_SetFormTextures",
-        "d3_ApplyObjectAnimation",
+        "d3t_StartAnimation",
         "d2_HandleBookPageButton",
         "sb_PlayByName"
       ],

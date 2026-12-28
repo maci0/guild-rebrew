@@ -48,7 +48,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | any state | set | `mode == 0` | 2 Stand-ins on (option 0) | Lowest character detail: each character without a stand-in gets one built in its own scene context. |  | `d3_SelectSceneContext` `ch_LeaveLowPolyUnchanged` `ch_Updatelowpoly` | `ch_SetLowPolyMode:20` |
 | 1 | any state | set | `mode == 1` | 1 Stand-ins on (option 1) | Medium character detail: stand-ins are built the same way, only the stored mode differs. |  | `d3_SelectSceneContext` `ch_LeaveLowPolyUnchanged` `ch_Updatelowpoly` | `ch_SetLowPolyMode:20` |
-| 2 | any state | set | `mode == 2` | 0 Stand-ins off (option 2) | Highest character detail: each character's stand-in object (+0x22c) loses its animation and is destroyed. |  | `d3_SelectSceneContext` `d3_RemoveObjectAnim` `d3_DestroyObject` | `ch_SetLowPolyMode:13` |
+| 2 | any state | set | `mode == 2` | 0 Stand-ins off (option 2) | Highest character detail: each character's stand-in object (+0x22c) loses its animation and is destroyed. |  | `d3_SelectSceneContext` `d3t_KillAllAnimations` `d3_DestroyObject` | `ch_SetLowPolyMode:13` |
 | 3 | 2 Stand-ins on (option 0) | cutscene-start |  | 0 Stand-ins off (option 2) | Cutscene characters are drawn without low poly stand-ins; the current mode is kept for later. | `saved = 2` |  | `0x004e5cbf` |
 | 4 | 1 Stand-ins on (option 1) | cutscene-start |  | 0 Stand-ins off (option 2) | Cutscene characters are drawn without low poly stand-ins; the current mode is kept for later. | `saved = 1` |  | `0x004e5cbf` |
 | 5 | 0 Stand-ins off (option 2) | cutscene-start |  | 0 Stand-ins off (option 2) | Cutscene characters are drawn without low poly stand-ins; the current mode is kept for later. | `saved = 0` |  | `0x004e5cbf` |

@@ -88,7 +88,7 @@ int d3_SpawnBlutlacheEffect(char* e);
 #endif
 
 #ifndef REBREW_SERVER
-char d3_UpdateParticleSystem(unsigned char* P, int pos);
+char d3t_PartUpdSphereFlow(unsigned char* P, int pos);
 #endif
 
 #ifndef REBREW_SERVER
@@ -116,7 +116,7 @@ struct Corner* d3q_GetBBox(struct Box* b, float* o, float* m);
 #endif
 
 int d3_FreeRenderVertexBuffers(void);
-char d3_MatchObjectNameCallback(int scene_object, int search_name);
+char d3t_CheckName(int scene_object, int search_name);
 int d3_ReloadFloorTextureSlot(char* floor, int name, int idx);
 void d3_SetHighlightMode(unsigned char a);
 void d3_SetTextureRootPath(int path);

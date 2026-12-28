@@ -298,7 +298,7 @@
         "reaction = 4"
       ],
       "calls": [
-        "d3_SpawnBlutEffect",
+        "d3t_PartCreateBlut",
         "ch_CancelActionQueue",
         "ch_NewAnimationAction",
         "d2_ShowStatusBanner"
@@ -314,7 +314,7 @@
         "reaction = target_free ? 1 : 0"
       ],
       "calls": [
-        "d3_SpawnBlutEffect",
+        "d3t_PartCreateBlut",
         "ch_CancelActionQueue",
         "ch_NewAnimationAction"
       ],

@@ -51,7 +51,7 @@
       "basis": "source"
     },
     {
-      "function": "d3_UpdateSunRays",
+      "function": "d3t_UpdateSun",
       "module": "GOLDTL",
       "va": "0x00418860",
       "status": "RELOC",

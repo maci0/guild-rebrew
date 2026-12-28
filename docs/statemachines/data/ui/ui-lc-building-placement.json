@@ -296,8 +296,8 @@
         "d3_TransformPoint",
         "d3_LoadObjectFile",
         "d3_ChangeObjectTransparency",
-        "d3_SetSubtreeColor",
-        "d3_ApplyObjectAnimation"
+        "d3t_HighlightObjectTreeColored",
+        "d3t_StartAnimation"
       ],
       "doc": "Pennants appear over all free sites and the site list is handed to the city map through d2_CityScrollMapObjects.",
       "src": "0x00598be9"
@@ -325,9 +325,9 @@
         "io_ClearInputButtonFlags",
         "gm_RandomMod",
         "d3_LoadObjectFile",
-        "d3_AlignObjectToTerrain",
+        "d3t_DropObject",
         "d3_FindNearestSceneObject",
-        "d3_SetSubtreeColor",
+        "d3t_HighlightObjectTreeColored",
         "d3_ComputeObjectWorldBounds"
       ],
       "doc": "The ghost appears and the first frame goes straight to the city map because of the preset scancode.",
@@ -388,11 +388,11 @@
         "d3_ComputeObjectYawToTarget",
         "d3_SetObjectAngle",
         "d2_ShowStatusBanner",
-        "d3_SetSubtreeColor",
+        "d3t_HighlightObjectTreeColored",
         "d3_UpdateCameraController",
         "d3sm_RaycastScreenPoint",
         "d3_GridPointToWorld",
-        "d3_AlignObjectToTerrain",
+        "d3t_DropObject",
         "d3_BuildEulerRotationMatrix",
         "main_RunFrameLoop"
       ],
@@ -410,12 +410,12 @@
       "calls": [
         "d3_FindNearestSceneObject",
         "d2_ShowStatusBanner",
-        "d3_SetSubtreeColor",
+        "d3t_HighlightObjectTreeColored",
         "d3_UpdateCameraController",
         "d3sm_RaycastScreenPoint",
         "d3_GridPointToWorld",
         "d3_SetObjectPosition",
-        "d3_AlignObjectToTerrain",
+        "d3t_DropObject",
         "d3_BuildEulerRotationMatrix",
         "main_RunFrameLoop"
       ],

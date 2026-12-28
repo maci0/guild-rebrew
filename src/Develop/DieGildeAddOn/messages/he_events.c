@@ -875,28 +875,15 @@ float gm_GetCityStatsSummary(char*);
 int gm_ApplyRandomDisease(char* entity, unsigned int* selectionOut, float* valueOut);
 float gm_GetEntityHealth(char*);
 char* gm_LookupSpecialObject(int);
-void d3_CreateObjectParticleEffect(
-	int,
-	char*,
-	int,
-	struct RGBA_COLOR,
-	float*,
-	int,
-	int,
-	float,
-	float,
-	float,
-	float,
-	float
-);
+void d3t_PartCreateSphereFlow(int, char*, int, struct RGBA_COLOR, float*, int, int, float, float, float, float, float);
 void* gm_SearchTable67(int id);
 unsigned short* sim_StartEntityQueryByType(unsigned char* arg1);
 extern float d3_UnitAxisVectors[3];
 int d3_CreateSceneModelObject(int parent, float* position, float* rotation, char* model_id);
-void d3_ApplyObjectAnimation(int object, char* name, int flags);
+void d3t_StartAnimation(int object, char* name, int flags);
 void d3_SetObjectPosition(char*, float*);
 void d3_TransformDirection(void*, void*, float*);
-void d3_AnimateObjectTransform(void*, float*, float*, int, int);
+void d3t_SetObject(void*, float*, float*, int, int);
 void msx_StartMusicIfAllowed(char* name);
 void gm_RankPlayers(int*, char*);
 int gm_AmountToUnits(int, unsigned char);
@@ -9087,7 +9074,7 @@ void he_SpawnTimedRauchEffect(BUILDING_RECORD* o)
 	v[0] = 0.0f;
 	v[1] = 200.0f;
 	v[2] = 0.0f;
-	d3_CreateObjectParticleEffect(o->scene_object.s32, "Rauch", 1, c, v, 0x12c, 1, 30.0f, 2.0f, 7.5f, 0.4f, 1.0f);
+	d3t_PartCreateSphereFlow(o->scene_object.s32, "Rauch", 1, c, v, 0x12c, 1, 30.0f, 2.0f, 7.5f, 0.4f, 1.0f);
 }
 
 /* ADDRESS: GOLDTL 0x00557f70 */
@@ -9104,21 +9091,9 @@ void he_SpawnTimedPunkteEffect(BUILDING_RECORD* o)
 	v[0] = 0.0f;
 	v[1] = 50.0f;
 	v[2] = 0.0f;
-	((void (*)(int, char*, int, struct EFFECT_RGBA, float*, int, int, float, float, float, float, float))
-		 d3_CreateObjectParticleEffect)(
-		o->scene_object.s32,
-		"punkte_nm_2",
-		1,
-		c,
-		v,
-		0x12c,
-		1,
-		50.0f,
-		1.0f,
-		2.0f,
-		0.5f,
-		0.5f
-	);
+	((
+		void (*)(int, char*, int, struct EFFECT_RGBA, float*, int, int, float, float, float, float, float)
+	) d3t_PartCreateSphereFlow)(o->scene_object.s32, "punkte_nm_2", 1, c, v, 0x12c, 1, 50.0f, 1.0f, 2.0f, 0.5f, 0.5f);
 }
 
 /* ADDRESS: GOLDDETL 0x0053e340 */
@@ -9342,7 +9317,7 @@ int he_SpawnSensenmann(char* action)
 			*(unsigned char*) (((HE_ACTION_RECORD*) action_addr)->f_c8.s32 + 0x217) =
 				*(unsigned char*) (((HE_ACTION_RECORD*) action_addr)->f_c8.s32 + 0x217) & 0xfe;
 #endif
-			d3_ApplyObjectAnimation(((HE_ACTION_RECORD*) action_addr)->f_c8.s32, "*sensenmann.baf", 1);
+			d3t_StartAnimation(((HE_ACTION_RECORD*) action_addr)->f_c8.s32, "*sensenmann.baf", 1);
 			((HE_ACTION_RECORD*) action_addr)->f_ec = gm_GameTicks;
 			d3_SelectSceneContext(savedContext, 1);
 			return 1;
@@ -9572,7 +9547,7 @@ unsigned int he_PlaceSensenmannCamera(HE_ACTION_RECORD* eventRecord)
 	aim[1] = *(float*) (view + 0x88);
 	aim[2] = *(float*) (view + 0x8c);
 	aim[1] = aim[1] + angle;
-	d3_AnimateObjectTransform(view, to, aim, 0x78, 8);
+	d3t_SetObject(view, to, aim, 0x78, 8);
 	d3_SelectSceneContext(saved, 1);
 	return 1;
 fail:

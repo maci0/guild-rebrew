@@ -196,7 +196,7 @@ char* d3_CreateSceneModelObject(int, float*, float*, char*);
 void d3_SetObjectPosition(char*, int*);
 
 void d3_TransformPoint(char* obj, float* in, float* out);
-int d3_CreateSmokeEmitter(
+int d3t_PartCreateExpSmoke(
 	int a1,
 	float* pos,
 	int n,
@@ -211,7 +211,7 @@ int d3_CreateSmokeEmitter(
 	int a12,
 	CANNON_FX_COLOR a13
 );
-int d3_SpawnRockDebrisEffect(
+int d3t_PartCreateExpSpray(
 	int a1,
 	float* pos,
 	int n,
@@ -225,7 +225,7 @@ int d3_SpawnRockDebrisEffect(
 	float a11,
 	CANNON_FX_COLOR a12
 );
-int* d3_CreateExplosionEmitter(int a1, float* pos, int n, float a4, float a5, float a6, float a7, int a8);
+int* d3t_PartCreateExp(int a1, float* pos, int n, float a4, float a5, float a6, float a7, int a8);
 char* sb_GetHandle(int bank, char* name);
 void d3snd_PlayOnce(int a1, int a2, int a3, float a4);
 void cm_SendCopyEntityData(char* packet);
@@ -896,7 +896,7 @@ void gm_ApplyCannonImpact(int applyDamage, int impactId, char* projectilePtr, in
 		}
 		scale = 1.0f / (dist * 0.005f + 1.0f);
 		s2 = 1.0f / ((dist * 0.0002f + 0.005f) * dist + 1.0f);
-		d3_CalcObjectWorldBounds(va, vb, (char*) *(int*) (rec + 0x61));
+		d3t_CalcBBoxAlongAxis(va, vb, (char*) *(int*) (rec + 0x61));
 		vb[0] -= va[0];
 		vb[1] -= va[1];
 		vb[2] -= va[2];
@@ -981,8 +981,8 @@ void gm_ApplyCannonImpact(int applyDamage, int impactId, char* projectilePtr, in
 	hi[2] *= hi[3];
 	hi[1] = 0.0f;
 	cp[1] += 10.0f;
-	d3_CreateSmokeEmitter(0, cp, 200, 25.0f, 70.0f, dist * 0.25f, 900.0f, 100.0f, 70.0f, hi, 1500, 7, color);
-	d3_SpawnRockDebrisEffect(0, cp, 100, 5.0f, 2.5f, 1.0f, 3.0f, -3.0f, 4.0f, 7.0f, 8.0f, color);
+	d3t_PartCreateExpSmoke(0, cp, 200, 25.0f, 70.0f, dist * 0.25f, 900.0f, 100.0f, 70.0f, hi, 1500, 7, color);
+	d3t_PartCreateExpSpray(0, cp, 100, 5.0f, 2.5f, 1.0f, 3.0f, -3.0f, 4.0f, 7.0f, 8.0f, color);
 	if (count != 0) {
 		shape = dist * 0.03f;
 		vertical = dist * 0.6f;
@@ -993,7 +993,7 @@ void gm_ApplyCannonImpact(int applyDamage, int impactId, char* projectilePtr, in
 		vertical = dist * 0.3f;
 		radial = dist * 0.1f;
 	}
-	d3_CreateExplosionEmitter(0, cp, 0x96, radial, vertical, shape, 80.0f, 200);
+	d3t_PartCreateExp(0, cp, 0x96, radial, vertical, shape, 80.0f, 200);
 	p = sb_GetHandle(0, "Explosion");
 	if (p != 0) {
 		d3snd_PlayOnce((int) p, *(int*) (best + 0x61), 0x6b, 12200.0f);

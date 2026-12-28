@@ -109,7 +109,7 @@
     "reason": "Reads the current and next frame cursors and blend position of a model's animation slot and returns the interpolated position and combined rotation, or zeros when no animation is attached."
   },
   {
-    "functions": ["d3_SampleAverageTerrainHeight"],
+    "functions": ["d3t_GetFloorHeight"],
     "verdict": "stateless",
     "reason": "Looks up the supermap cell under a point and returns the scaled sum of the 8 by 8 surrounding height samples (edge cells use the point's own height), or a fixed empty height without a map."
   },
@@ -139,9 +139,9 @@
     "reason": "Nearest neighbour scaling of an 8-bit surface into another."
   },
   {
-    "functions": ["d3_ComputeTriangleHeightRange", "d3_ScanMapRowMinMax"],
+    "functions": ["d3t_GetFloorHeightInTri", "d3t_GetFloorHeightInLine"],
     "verdict": "stateless",
-    "reason": "Widens a low/high byte range over one clipped row of a height map, and d3_ComputeTriangleHeightRange scans every row a triangle covers to return its terrain height range; nothing persists."
+    "reason": "Widens a low/high byte range over one clipped row of a height map, and d3t_GetFloorHeightInTri scans every row a triangle covers to return its terrain height range; nothing persists."
   },
   {
     "functions": ["d3_ScreenRayToHeight"],
@@ -300,9 +300,9 @@
     "reason": "Stores the VFS directory node for the object base path."
   },
   {
-    "functions": ["d3_SetObjectColorBytes"],
+    "functions": ["HighlightColoredHelper"],
     "verdict": "stateless",
-    "reason": "Callback that passes a three byte colour to d3_SetObjectColorRgb (d3_SetObjectColorRgb in Gold)."
+    "reason": "Callback that passes a three byte colour to d3t_HighlightObjectColored (d3t_HighlightObjectColored in Gold)."
   },
   {
     "functions": ["ChangeTreeTransparencyHelper"],
@@ -310,7 +310,7 @@
     "reason": "Callback that applies d3_ChangeObjectTransparency with the given value to every draw part of an object."
   },
   {
-    "functions": ["d3_SetObjectColorRgb"],
+    "functions": ["d3t_HighlightObjectColored"],
     "verdict": "part-of",
     "machine": "d3-object-lighting-update",
     "reason": "Gold tint setter: a black colour clears the relight exclusion bit 0x02 of +0x212 and relights the object, any other colour is written into every face vertex and sets that bit; both mark the object dirty."
@@ -321,7 +321,7 @@
     "reason": "Packs three angles and calls d3_SetObjectAngle."
   },
   {
-    "functions": ["d3_SetObjectGreyTint"],
+    "functions": ["d3t_HighlightObject"],
     "verdict": "part-of",
     "machine": "d3-object-lighting-update",
     "reason": "Turns the grey selection tint on or off: Gold writes grey 0x80 into every face vertex and sets the relight exclusion bit 0x02 of +0x212 (clearing it and relighting when off), the other builds set the mesh colour to grey or black."
@@ -376,9 +376,9 @@
     "reason": "Scene visit callback that hides an object (saving its kind at +0x21c and setting kind 1) or restores the saved kind, stripping a leading '!' from the name and relighting when a light comes back."
   },
   {
-    "functions": ["d3_SetSubtreeColor"],
+    "functions": ["d3t_HighlightObjectTreeColored"],
     "verdict": "stateless",
-    "reason": "Applies one RGB colour to an object and, when bit 0 of its flag byte is set, to its siblings below it as well, by visiting the subtree with d3_SetObjectColorBytes."
+    "reason": "Applies one RGB colour to an object and, when bit 0 of its flag byte is set, to its siblings below it as well, by visiting the subtree with HighlightColoredHelper."
   },
   {
     "functions": ["d3_SetSubtreeVisible"],
@@ -468,7 +468,7 @@
     "reason": "Reads and discards three floats from a stream."
   },
   {
-    "functions": ["d3_Smoothstep"],
+    "functions": ["iHermite"],
     "verdict": "stateless",
     "reason": "Returns the smoothstep curve value of x between lo and hi."
   },
@@ -512,7 +512,7 @@
     "reason": "Returns the frustum test mask of an object's bounding box (fully inside when the object is flagged always visible, unknown without a box); the Gold build also refreshes the camera transform first."
   },
   {
-    "functions": ["d3_TestTriangleBoxOverlap"],
+    "functions": ["d3t_IsFaceBelowBBox"],
     "verdict": "stateless",
     "reason": "Returns whether a triangle's bounding box overlaps an axis aligned box."
   },

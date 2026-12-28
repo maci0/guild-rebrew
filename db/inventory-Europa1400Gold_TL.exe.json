@@ -5934,7 +5934,7 @@
   {
     "va": 4270864,
     "size": 474,
-    "name": "fcn.00412b10",
+    "name": "d3t_SetObjectDirect",
     "extent_history": [
       {
         "old_size": 480,
@@ -5962,7 +5962,7 @@
   {
     "va": 4271344,
     "size": 54,
-    "name": "fcn.00412cf0",
+    "name": "d3t_SetObject",
     "extent_history": [
       {
         "old_size": 54,
@@ -5997,7 +5997,7 @@
   {
     "va": 4271696,
     "size": 38,
-    "name": "fcn.00412e50",
+    "name": "d3t_ZoomOnObject",
     "extent_history": [
       {
         "old_size": 38,
@@ -6018,7 +6018,7 @@
   {
     "va": 4271744,
     "size": 37,
-    "name": "fcn.00412e80",
+    "name": "d3t_CheckName",
     "extent_history": [
       {
         "old_size": 48,
@@ -6032,7 +6032,7 @@
   {
     "va": 4271792,
     "size": 90,
-    "name": "fcn.00412eb0",
+    "name": "d3t_FindObject",
     "extent_history": [
       {
         "old_size": 96,
@@ -6046,7 +6046,7 @@
   {
     "va": 4271888,
     "size": 407,
-    "name": "fcn.00412f10",
+    "name": "d3t_StartAnimation",
     "extent_history": [
       {
         "old_size": 416,
@@ -6095,7 +6095,7 @@
   {
     "va": 4272304,
     "size": 97,
-    "name": "fcn.004130b0",
+    "name": "d3t_KillAnimation",
     "extent_history": [
       {
         "old_size": 97,
@@ -6116,7 +6116,7 @@
   {
     "va": 4272416,
     "size": 63,
-    "name": "fcn.00413120",
+    "name": "d3t_KillAllAnimations",
     "extent_history": [
       {
         "old_size": 63,
@@ -6137,7 +6137,7 @@
   {
     "va": 4272480,
     "size": 38,
-    "name": "fcn.00413160",
+    "name": "d3t_GetFreeUniverse",
     "extent_history": [
       {
         "old_size": 38,
@@ -6158,7 +6158,7 @@
   {
     "va": 4272528,
     "size": 39,
-    "name": "fcn.00413190",
+    "name": "d3t_GetUniverseByPtr",
     "extent_history": [
       {
         "old_size": 39,
@@ -6242,7 +6242,7 @@
   {
     "va": 4273024,
     "size": 94,
-    "name": "fcn.00413380",
+    "name": "d3t_Update",
     "extent_history": [
       {
         "old_size": 94,
@@ -6263,7 +6263,7 @@
   {
     "va": 4273120,
     "size": 158,
-    "name": "fcn.004133e0",
+    "name": "d3t_GetObjectExtentY",
     "extent_history": [
       {
         "old_size": 160,
@@ -6277,7 +6277,7 @@
   {
     "va": 4273280,
     "size": 504,
-    "name": "fcn.00413480",
+    "name": "d3t_GetObjectBaseBBox",
     "extent_history": [
       {
         "old_size": 512,
@@ -6305,7 +6305,7 @@
   {
     "va": 4273792,
     "size": 337,
-    "name": "fcn.00413680",
+    "name": "d3t_GetObjectRadius",
     "extent_history": [
       {
         "old_size": 352,
@@ -6319,7 +6319,7 @@
   {
     "va": 4274144,
     "size": 143,
-    "name": "fcn.004137e0",
+    "name": "d3t_GetFloorHeightInLine",
     "extent_history": [
       {
         "old_size": 144,
@@ -6333,7 +6333,7 @@
   {
     "va": 4274288,
     "size": 974,
-    "name": "fcn.00413870",
+    "name": "d3t_GetFloorHeightInTri",
     "extent_history": [
       {
         "old_size": 976,
@@ -6361,7 +6361,7 @@
   {
     "va": 4275264,
     "size": 205,
-    "name": "fcn.00413c40",
+    "name": "d3t_GetFloorHeightInQuad",
     "extent_history": [
       {
         "old_size": 208,
@@ -6375,7 +6375,7 @@
   {
     "va": 4275472,
     "size": 229,
-    "name": "fcn.00413d10",
+    "name": "d3t_GetFloorHeight",
     "extent_history": [
       {
         "old_size": 240,
@@ -6389,7 +6389,7 @@
   {
     "va": 4275712,
     "size": 425,
-    "name": "fcn.00413e00",
+    "name": "d3t_IsFaceBelowBBox",
     "extent_history": [
       {
         "old_size": 432,
@@ -6417,7 +6417,7 @@
   {
     "va": 4276144,
     "size": 1022,
-    "name": "fcn.00413fb0",
+    "name": "d3t_IntersectObjects",
     "extent_history": [
       {
         "old_size": 1024,
@@ -6445,7 +6445,7 @@
   {
     "va": 4277168,
     "size": 1141,
-    "name": "fcn.004143b0",
+    "name": "d3t_DropObject",
     "extent_history": [
       {
         "old_size": 1152,
@@ -6473,7 +6473,7 @@
   {
     "va": 4278320,
     "size": 296,
-    "name": "fcn.00414830",
+    "name": "d3t_CalcBBoxAlongAxisRec",
     "extent_history": [
       {
         "old_size": 296,
@@ -6515,7 +6515,7 @@
   {
     "va": 4278960,
     "size": 299,
-    "name": "fcn.00414ab0",
+    "name": "d3t_CalcBBoxAlongAxis",
     "extent_history": [
       {
         "old_size": 299,
@@ -6536,7 +6536,7 @@
   {
     "va": 4279264,
     "size": 71,
-    "name": "fcn.00414be0",
+    "name": "d3t_HighlightObjectColored",
     "extent_history": [
       {
         "old_size": 71,
@@ -6557,7 +6557,7 @@
   {
     "va": 4279344,
     "size": 57,
-    "name": "fcn.00414c30",
+    "name": "d3t_HighlightObject",
     "extent_history": [
       {
         "old_size": 64,
@@ -6571,7 +6571,7 @@
   {
     "va": 4279408,
     "size": 31,
-    "name": "fcn.00414c70",
+    "name": "HighlightColoredHelper",
     "extent_history": [
       {
         "old_size": 31,
@@ -6592,7 +6592,7 @@
   {
     "va": 4279440,
     "size": 131,
-    "name": "fcn.00414c90",
+    "name": "d3t_HighlightObjectTreeColored",
     "extent_history": [
       {
         "old_size": 144,
@@ -6606,7 +6606,7 @@
   {
     "va": 4279584,
     "size": 651,
-    "name": "fcn.00414d20",
+    "name": "d3t_CameraFly",
     "extent_history": [
       {
         "old_size": 656,
@@ -6634,7 +6634,7 @@
   {
     "va": 4280240,
     "size": 416,
-    "name": "fcn.00414fb0",
+    "name": "d3t_ObjectFlight",
     "extent_history": [
       {
         "old_size": 544,
@@ -6704,7 +6704,7 @@
   {
     "va": 4281088,
     "size": 1,
-    "name": "fcn.00415300",
+    "name": "d3t_InflateGroup",
     "extent_history": [
       {
         "old_size": null,
@@ -6718,7 +6718,7 @@
   {
     "va": 4281104,
     "size": 451,
-    "name": "fcn.00415310",
+    "name": "d3t_CreateRain",
     "extent_history": [
       {
         "old_size": 464,
@@ -6746,7 +6746,7 @@
   {
     "va": 4281568,
     "size": 43,
-    "name": "fcn.004154e0",
+    "name": "d3t_DeleteRain",
     "extent_history": [
       {
         "old_size": 43,
@@ -6767,7 +6767,7 @@
   {
     "va": 4281616,
     "size": 509,
-    "name": "fcn.00415510",
+    "name": "d3t_SetRain",
     "extent_history": [
       {
         "old_size": 509,
@@ -6788,7 +6788,7 @@
   {
     "va": 4282128,
     "size": 1627,
-    "name": "fcn.00415710",
+    "name": "d3t_UpdateRain",
     "extent_history": [
       {
         "old_size": 1632,
@@ -6816,7 +6816,7 @@
   {
     "va": 4283760,
     "size": 739,
-    "name": "fcn.00415d70",
+    "name": "d3t_DrawRain",
     "extent_history": [
       {
         "old_size": 739,
@@ -6837,7 +6837,7 @@
   {
     "va": 4284512,
     "size": 605,
-    "name": "fcn.00416060",
+    "name": "d3t_CreateSnow",
     "extent_history": [
       {
         "old_size": 608,
@@ -6851,7 +6851,7 @@
   {
     "va": 4285120,
     "size": 58,
-    "name": "fcn.004162c0",
+    "name": "d3t_DeleteSnow",
     "extent_history": [
       {
         "old_size": 58,
@@ -6872,7 +6872,7 @@
   {
     "va": 4285184,
     "size": 572,
-    "name": "fcn.00416300",
+    "name": "d3t_SetSnow",
     "extent_history": [
       {
         "old_size": 576,
@@ -6886,7 +6886,7 @@
   {
     "va": 4285760,
     "size": 1244,
-    "name": "fcn.00416540",
+    "name": "d3t_UpdateSnow",
     "extent_history": [
       {
         "old_size": 1244,
@@ -6907,7 +6907,7 @@
   {
     "va": 4287008,
     "size": 815,
-    "name": "fcn.00416a20",
+    "name": "d3t_DrawSnow",
     "extent_history": [
       {
         "old_size": 1888,
@@ -6942,7 +6942,7 @@
   {
     "va": 4287824,
     "size": 1065,
-    "name": "fcn.00416d50",
+    "name": "d3t_PartUpdSphereFlow",
     "extent_history": [
       {
         "old_size": null,
@@ -6970,7 +6970,7 @@
   {
     "va": 4288896,
     "size": 228,
-    "name": "fcn.00417180",
+    "name": "d3t_PartCreateSphereFlow",
     "extent_history": [
       {
         "old_size": 228,
@@ -7089,7 +7089,7 @@
   {
     "va": 4290672,
     "size": 723,
-    "name": "fcn.00417870",
+    "name": "d3t_PartUpdBlut",
     "extent_history": [
       {
         "old_size": 736,
@@ -7117,7 +7117,7 @@
   {
     "va": 4291408,
     "size": 152,
-    "name": "fcn.00417b50",
+    "name": "d3t_PartCreateBlut",
     "extent_history": [
       {
         "old_size": 152,
@@ -7138,7 +7138,7 @@
   {
     "va": 4291568,
     "size": 266,
-    "name": "fcn.00417bf0",
+    "name": "d3t_PartUpdExp",
     "extent_history": [
       {
         "old_size": 266,
@@ -7159,7 +7159,7 @@
   {
     "va": 4291840,
     "size": 509,
-    "name": "fcn.00417d00",
+    "name": "d3t_PartCreateExp",
     "extent_history": [
       {
         "old_size": 509,
@@ -7180,7 +7180,7 @@
   {
     "va": 4292352,
     "size": 252,
-    "name": "fcn.00417f00",
+    "name": "d3t_PartUpdExpSmoke",
     "extent_history": [
       {
         "old_size": 252,
@@ -7201,7 +7201,7 @@
   {
     "va": 4292608,
     "size": 527,
-    "name": "fcn.00418000",
+    "name": "d3t_PartCreateExpSmoke",
     "extent_history": [
       {
         "old_size": 1440,
@@ -7222,7 +7222,7 @@
   {
     "va": 4293136,
     "size": 904,
-    "name": "fcn.00418210",
+    "name": "d3t_PartUpdExpSpray",
     "extent_history": [
       {
         "old_size": null,
@@ -7243,7 +7243,7 @@
   {
     "va": 4294048,
     "size": 151,
-    "name": "fcn.004185a0",
+    "name": "d3t_PartCreateExpSpray",
     "extent_history": [
       {
         "old_size": 151,
@@ -7311,7 +7311,7 @@
   {
     "va": 4294352,
     "size": 31,
-    "name": "fcn.004186d0",
+    "name": "d3t_FadeOutSun",
     "extent_history": [
       {
         "old_size": 31,
@@ -7353,7 +7353,7 @@
   {
     "va": 4294416,
     "size": 211,
-    "name": "fcn.00418710",
+    "name": "d3t_CreateSun",
     "extent_history": [
       {
         "old_size": 211,
@@ -7374,7 +7374,7 @@
   {
     "va": 4294640,
     "size": 109,
-    "name": "fcn.004187f0",
+    "name": "iHermite",
     "extent_history": [
       {
         "old_size": 112,
@@ -7388,7 +7388,7 @@
   {
     "va": 4294752,
     "size": 626,
-    "name": "fcn.00418860",
+    "name": "d3t_UpdateSun",
     "extent_history": [
       {
         "old_size": 640,
@@ -7416,7 +7416,7 @@
   {
     "va": 4295392,
     "size": 90,
-    "name": "fcn.00418ae0",
+    "name": "d3t_DestroySun",
     "extent_history": [
       {
         "old_size": 90,

@@ -116,7 +116,7 @@
       "event": "update",
       "guard": "on_floor",
       "calls": [
-        "d3_SampleAverageTerrainHeight",
+        "d3t_GetFloorHeight",
         "d3_GetFloorHeight",
         "d3_GetFloorWaterType"
       ],

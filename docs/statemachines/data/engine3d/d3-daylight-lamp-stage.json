@@ -128,7 +128,7 @@
       "to": "stage0",
       "event": "reset",
       "doc": "The weather setup starts a new cycle, so both lamp changes can happen again.",
-      "src": "gm_UpdateWeatherAndSky:218"
+      "src": "gm_UpdateWeatherAndSky:216"
     }
   ],
   "notes": [

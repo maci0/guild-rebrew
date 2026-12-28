@@ -192,7 +192,7 @@
       "to": "browsing",
       "calls": [
         "d3_CreateSceneModelObject",
-        "d3_ApplyObjectAnimation",
+        "d3t_StartAnimation",
         "cut_PlayEventScript",
         "cut_WaitForScript",
         "d2_LoadForm",
@@ -206,7 +206,7 @@
       "to": "browsing",
       "event": "click-city",
       "calls": [
-        "d3_AnimateObjectTransform",
+        "d3t_SetObject",
         "txt_FindEntryIndex",
         "d3_SetObjectVisible"
       ],

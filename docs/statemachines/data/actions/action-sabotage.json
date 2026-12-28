@@ -591,9 +591,9 @@
         "gm_RandomMod",
         "cm_SendCopyEntityData",
         "d3_TransformPoint",
-        "d3_CreateSmokeEmitter",
-        "d3_SpawnRockDebrisEffect",
-        "d3_CreateExplosionEmitter",
+        "d3t_PartCreateExpSmoke",
+        "d3t_PartCreateExpSpray",
+        "d3t_PartCreateExp",
         "gm_AddTime"
       ],
       "doc": "If the building has a scene object (+0x61): sends an event record of kind 0x4f for the building with value rand(16) + 20 - 3 * building prototype byte +0x247, and, when the caller's scene context is 0, plays the Explosion sound and spawns smoke, rock debris and an explosion emitter at it. Then stamps +0x52 with now + rand(2) minutes and increments the byte at +0xc2.",

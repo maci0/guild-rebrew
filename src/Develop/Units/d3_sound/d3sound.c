@@ -941,7 +941,7 @@ void d3sndw_WaterUpdate(void)
 	center[0] = *(float*) (d3_ActiveCamera + 0x4c);
 	center[1] = *(float*) (d3_ActiveCamera + 0x50);
 	center[2] = *(float*) (d3_ActiveCamera + 0x54);
-	hint = (*(float*) (d3_ActiveCamera + 0x50) - d3_SampleAverageTerrainHeight((float*) (d3_ActiveCamera + 0x4c)));
+	hint = (*(float*) (d3_ActiveCamera + 0x50) - d3t_GetFloorHeight((float*) (d3_ActiveCamera + 0x4c)));
 	if (hint > 2000) {
 		hint = 2000;
 	}

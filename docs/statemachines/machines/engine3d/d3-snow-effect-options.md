@@ -4,7 +4,7 @@ Generated from [`data/engine3d/d3-snow-effect-options.json`](../../data/engine3d
 
 [Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Effects and battle objects](map-engine3d-effects.md) / [Snow effect lifecycle](d3-snow-effect.md)
 
-d3_SetSnowEffectOptions reads optionCount entries from its variable arguments. Each entry starts with an opcode: 0 sets the flake count at once, 1 starts a count transition over a duration, 2 starts a wind and size transition, 3 raises a limit value. Opcodes 0 and 1 first grow the flake list when the requested count reaches the capacity.
+d3t_SetSnow reads optionCount entries from its variable arguments. Each entry starts with an opcode: 0 sets the flake count at once, 1 starts a count transition over a duration, 2 starts a wind and size transition, 3 raises a limit value. Opcodes 0 and 1 first grow the flake list when the requested count reaches the capacity.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/d3-snow-effect-options)
 
@@ -52,16 +52,16 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | option |  | Opcode | The next change to the snow is read from the option list. |  |  | `d3_SetSnowEffectOptions:18` |
-| 1 | Opcode | automatic | `op == 0 \|\| op == 1` | Capacity check | The entry changes the number of flakes. |  |  | `d3_SetSnowEffectOptions:18` |
-| 2 | Opcode | automatic | `op == 2` | Between entries | The entry sets new wind targets that are reached after the given time (the only caller passes wind components). Three operands: +0x4c = a / 1000, +0x50 = b / 1000, the current values +0x44 and +0x48 become the start values +0x3c and +0x40, start tick +0x68 = +0x5c, end tick +0x6c = +0x5c + c. |  |  | `d3_SetSnowEffectOptions:55` |
-| 3 | Opcode | automatic | `op == 3` | Between entries | The entry raises a limit value. It never lowers it. What the limit bounds is unknown. | `limit = max(limit, value * 2500)` |  | `d3_SetSnowEffectOptions:63` |
-| 4 | Opcode | automatic |  | Between entries | Unknown opcodes are ignored. Any other opcode consumes no operand. |  |  | `d3_SetSnowEffectOptions:71` |
-| 5 | Capacity check | automatic | `value >= cap && !alloc_ok` | Aborted | More flakes are wanted than fit and no memory is available, so the whole call gives up. |  |  | `d3_SetSnowEffectOptions:25` |
-| 6 | Capacity check | automatic | `value >= cap` | Apply count | More flakes are wanted than fit, so the list is enlarged with 100 spare places. Old flakes are copied. Slots from the active count upward get new random flakes. | `cap = value + 100` | `m_alloc` `m_free_debug` `rand` | `d3_SetSnowEffectOptions:23` |
-| 7 | Capacity check | automatic |  | Apply count | The requested number fits into the existing list. |  |  | `d3_SetSnowEffectOptions:47` |
-| 8 | Apply count | automatic | `op == 0` | Between entries | The snowfall switches to the new number of flakes immediately. | `count = value` |  | `d3_SetSnowEffectOptions:48` |
-| 9 | Apply count | automatic |  | Between entries | The snowfall thickens or thins gradually from the current number to the requested one. Start tick +0x60 = +0x5c, end tick +0x64 = +0x5c + the second operand. | `count_from = count`<br>`count_to = value` |  | `d3_SetSnowEffectOptions:49` |
+| 0 | any state | option |  | Opcode | The next change to the snow is read from the option list. |  |  | `d3t_SetSnow:18` |
+| 1 | Opcode | automatic | `op == 0 \|\| op == 1` | Capacity check | The entry changes the number of flakes. |  |  | `d3t_SetSnow:18` |
+| 2 | Opcode | automatic | `op == 2` | Between entries | The entry sets new wind targets that are reached after the given time (the only caller passes wind components). Three operands: +0x4c = a / 1000, +0x50 = b / 1000, the current values +0x44 and +0x48 become the start values +0x3c and +0x40, start tick +0x68 = +0x5c, end tick +0x6c = +0x5c + c. |  |  | `d3t_SetSnow:55` |
+| 3 | Opcode | automatic | `op == 3` | Between entries | The entry raises a limit value. It never lowers it. What the limit bounds is unknown. | `limit = max(limit, value * 2500)` |  | `d3t_SetSnow:63` |
+| 4 | Opcode | automatic |  | Between entries | Unknown opcodes are ignored. Any other opcode consumes no operand. |  |  | `d3t_SetSnow:71` |
+| 5 | Capacity check | automatic | `value >= cap && !alloc_ok` | Aborted | More flakes are wanted than fit and no memory is available, so the whole call gives up. |  |  | `d3t_SetSnow:25` |
+| 6 | Capacity check | automatic | `value >= cap` | Apply count | More flakes are wanted than fit, so the list is enlarged with 100 spare places. Old flakes are copied. Slots from the active count upward get new random flakes. | `cap = value + 100` | `m_alloc` `m_free_debug` `rand` | `d3t_SetSnow:23` |
+| 7 | Capacity check | automatic |  | Apply count | The requested number fits into the existing list. |  |  | `d3t_SetSnow:47` |
+| 8 | Apply count | automatic | `op == 0` | Between entries | The snowfall switches to the new number of flakes immediately. | `count = value` |  | `d3t_SetSnow:48` |
+| 9 | Apply count | automatic |  | Between entries | The snowfall thickens or thins gradually from the current number to the requested one. Start tick +0x60 = +0x5c, end tick +0x64 = +0x5c + the second operand. | `count_from = count`<br>`count_to = value` |  | `d3t_SetSnow:49` |
 
 ## Events
 
@@ -86,8 +86,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_SetSnowEffectOptions` | C source | EXACT | GOLDTL `0x00416300` | [`d3_tools.c`](../../../../src/Develop/Units/d3_tools/d3_tools.c) |
-| `d3_SetSnowEffectOptions` | C source | EXACT | GOLD `0x00414c60` | [`d3_tools.c`](../../../../src/Develop/Units/d3_tools/d3_tools.c) |
+| `d3t_SetSnow` | C source | EXACT | GOLDTL `0x00416300` | [`d3_tools.c`](../../../../src/Develop/Units/d3_tools/d3_tools.c) |
+| `d3t_SetSnow` | C source | EXACT | GOLD `0x00414c60` | [`d3_tools.c`](../../../../src/Develop/Units/d3_tools/d3_tools.c) |
 
 ## Notes
 

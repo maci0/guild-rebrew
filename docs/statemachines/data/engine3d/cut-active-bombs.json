@@ -98,9 +98,9 @@
       ],
       "calls": [
         "sb_PlayByName",
-        "d3_CreateSmokeEmitter",
-        "d3_SpawnRockDebrisEffect",
-        "d3_CreateExplosionEmitter",
+        "d3t_PartCreateExpSmoke",
+        "d3t_PartCreateExpSpray",
+        "d3t_PartCreateExp",
         "d3_ScheduleActionTimer",
         "cut_HandleUnitDefeat",
         "ch_QueuePlayAnimation",

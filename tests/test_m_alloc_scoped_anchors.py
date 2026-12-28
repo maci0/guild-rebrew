@@ -46,7 +46,7 @@ EXPECTED = {
         "d3_RemoveDisplayAdapter": [("GOLDTL", "0x0041a2c0"), ("GOLDDETL", "0x00418000")]
     },
     "Units/d3_tools/d3_tools.c": {
-        "d3_SetSnowEffectOptions": [
+        "d3t_SetSnow": [
             ("GOLD", "0x00414c60"),
             ("GOLDTL", "0x00416300"),
             ("GOLDDETL", "0x00414700"),

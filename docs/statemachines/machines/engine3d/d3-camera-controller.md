@@ -78,7 +78,7 @@ stateDiagram-v2
 - [Right button drag latch of d3_UpdateMouseDragCamera](d3-camera-debug-drag.md): d3_UpdateMouseDragCamera is a second mouse camera routine that only exists in GOLDTL. While the right button is held (latch d3_CameraDragActive) the camera is moved from mouse deltas, with Tab selecting an alternate motion.
 - [Scene editor free camera input](d3-free-camera-input.md): d3_UpdateFreeCameraInput lets the built-in scene editor move the selected debug node with the mouse. A left drag rotates it, a right drag moves it and the wheel pushes it along its view axis. During a drag the cursor is captured, and it is released when the buttons are up.
 - [Screen edge preset camera views](d3-camera-edge-preset-view.md): Inside buildings and in battles the camera is fixed to preset views stored on the camera object: a main view plus optional left, right, upper and lower views. Moving the cursor to a screen edge glides the camera to the neighbouring view. A latch then blocks another step until the cursor has left the edge.
-- [Scripted camera animation](d3-camera-animation.md): A cutscene or script can take the camera from the player by attaching an animation to it. d3_CameraAnimating is set while it plays, which blocks mouse control, and d3_UpdateCameraAnimAndSunRays frees the finished animation and returns control.
+- [Scripted camera animation](d3-camera-animation.md): A cutscene or script can take the camera from the player by attaching an animation to it. d3_CameraAnimating is set while it plays, which blocks mouse control, and d3t_Update frees the finished animation and returns control.
 
 ## Notes
 

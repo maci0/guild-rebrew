@@ -115,7 +115,7 @@
       "guard": "mode == 2",
       "calls": [
         "d3_SelectSceneContext",
-        "d3_RemoveObjectAnim",
+        "d3t_KillAllAnimations",
         "d3_DestroyObject"
       ],
       "doc": "Highest character detail: each character's stand-in object (+0x22c) loses its animation and is destroyed.",

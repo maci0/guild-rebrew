@@ -256,6 +256,14 @@ Gold storage aggregates carry the former `d3_universes` and
 uses the attested `ResetObjData` spelling. Keep `d3_ResetMorphExt` for the
 T&L counterpart because both definitions compile in DirectDraw.
 
+### D3 tools
+
+Base `Units/d3_tools/d3_tools.c` names the scene-slot, camera-flight, terrain
+and particle routines. Gold retains the 64-slot lookup and the camera and
+particle call sequences. `d3t_Update` runs the camera and sun-ray frame step.
+`d3t_UpdateSun` advances the sun-ray object. The archived emitter names
+distinguish sphere flow, blood, explosion, smoke and spray.
+
 ### Binary scene parser
 
 Base v1.01 `d3_io_binary.c` names the `LoadBF` parser and its chunk handlers.

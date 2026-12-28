@@ -105,7 +105,7 @@
         "d3_DestroyObject",
         "d3_TransformPoint",
         "d3_CreateSceneModelObject",
-        "d3_ApplyObjectAnimation",
+        "d3t_StartAnimation",
         "SelectTextureSet"
       ],
       "doc": "A new unit took the point. The old flag is destroyed and a new one is raised at the point, textured by the holder's home building when that is of type 5, 6 or 7. The player sees a banner naming the unit.",

@@ -544,7 +544,7 @@ void d3snd_UpdateRainSoundTier(void)
 		d3snd_RainLastSeason == gm_GetSeason(((int*) &gm_ClockTimestampNow))) {
 		scaled_rain_effect_count = 0;
 		camera_height_above_terrain =
-			*(float*) (d3_ActiveCamera + 0x50) - d3_SampleAverageTerrainHeight((float*) (d3_ActiveCamera + 0x4c));
+			*(float*) (d3_ActiveCamera + 0x50) - d3t_GetFloorHeight((float*) (d3_ActiveCamera + 0x4c));
 		d3snd_RainLastUpdateTime.time = (*(int*) &gm_ClockTimestampNow);
 		d3snd_RainLastUpdateTime.hour = (*(int*) ((char*) &gm_ClockTimestampNow + 0x4));
 		d3snd_RainLastUpdateTime.slice = (*(int*) ((char*) &gm_ClockTimestampNow + 0x8));
@@ -961,8 +961,7 @@ void gm_UpdateAmbientAudio(void)
 				gm_AmbientSecondaryVoice = 0;
 			}
 		}
-		f = (2000.0f - *(float*) (d3_ActiveCamera + 0x50) -
-			 d3_SampleAverageTerrainHeight((float*) (d3_ActiveCamera + 0x4c))) *
+		f = (2000.0f - *(float*) (d3_ActiveCamera + 0x50) - d3t_GetFloorHeight((float*) (d3_ActiveCamera + 0x4c))) *
 			(0.0005f);
 		if ((*(GM_HOURLY_WEATHER_SLOTS*) ((char*) &hud_State.gm_TownWeatherChance + 0x4)).rain_effect != 0) {
 			metric = *(int*) (*(GM_HOURLY_WEATHER_SLOTS*) ((char*) &hud_State.gm_TownWeatherChance + 0x4)).rain_effect;

@@ -218,7 +218,7 @@ Machine: [Straftat (crime) record state](machines/commands/cm-straftat-record-st
 
 Dog barks and the first bird call roll against the same probability in the season table. They use separate timers.
 
-Machine: [Outdoor ambient sound](machines/game-rules/ambient-audio.md) · Evidence: `GOLDTL 0x004c16c0`, `GOLDTL 0x004c1c20`, `gm_UpdateAmbientAudio:40`, `gm_UpdateAmbientAudio:190` · Basis: byte-verified C source
+Machine: [Outdoor ambient sound](machines/game-rules/ambient-audio.md) · Evidence: `GOLDTL 0x004c16c0`, `GOLDTL 0x004c1c20`, `gm_UpdateAmbientAudio:39`, `gm_UpdateAmbientAudio:189` · Basis: byte-verified C source
 
 ### A threat starts even after a missing person cancels it
 
@@ -674,7 +674,7 @@ Machine: [Hausbau construction action](machines/game-rules/hausbau-action.md) ·
 
 For a triangle with three different row coordinates, GoldTL starts the lower edge at the middle vertex minus one slope step even though the first lower scanline is one row after the vertex. The scan can include cells outside the triangle and miss cells inside it. Object alignment uses the resulting height range, so the chosen height can differ on uneven terrain.
 
-Machine: [Terrain, sky and light](machines/engine3d/map-engine3d-terrain.md) · Evidence: `GOLDTL 0x00413b8c`, `GOLDTL 0x00413bb4`, `GOLDTL 0x00413bd6`, `d3_ComputeQuadHeightRange:10-11`, `d3_AlignObjectToTerrain:84-114` · Basis: read in the shipped program's code
+Machine: [Terrain, sky and light](machines/engine3d/map-engine3d-terrain.md) · Evidence: `GOLDTL 0x00413b8c`, `GOLDTL 0x00413bb4`, `GOLDTL 0x00413bd6`, `d3t_GetFloorHeightInQuad:10-11`, `d3t_DropObject:84-114` · Basis: read in the shipped program's code
 
 ### A party invitation to a player can stop the game
 
@@ -996,7 +996,7 @@ Machine: [Command ids 0x40 to 0x5f](machines/commands/cm-command-dispatch-40-5f.
 
 Each new precipitation particle uses six calls to the same C runtime random generator used by the game's random-number helper. The calls set its three coordinates, size and drift.
 
-Machine: [Rain effect option list](machines/engine3d/d3-rain-effect-options.md) · Evidence: `GOLDTL 0x0041560f`, `GOLDTL 0x004156a0`, `GOLDTL 0x0042e41a`, `d3_SetRainEffectOptions:45`, `gm_RandomMod:1` · Basis: read in the shipped program's code
+Machine: [Rain effect option list](machines/engine3d/d3-rain-effect-options.md) · Evidence: `GOLDTL 0x0041560f`, `GOLDTL 0x004156a0`, `GOLDTL 0x0042e41a`, `d3t_SetRain:45`, `gm_RandomMod:1` · Basis: read in the shipped program's code
 
 ### Script particles move one velocity step per callback
 

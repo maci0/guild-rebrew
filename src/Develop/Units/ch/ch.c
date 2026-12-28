@@ -64,7 +64,7 @@ char* ch_RenderContextSceneCache = 0;
 void* ch_PathGridMap = 0;
 
 /* --- d3sm_supermaps.c --- */
-int d3_GetContextIndex(void* obj);
+int d3t_GetUniverseByPtr(void* obj);
 void d3_SelectSceneContext(int a, int b);
 void d3_InflateUniverse(int flags);
 struct Grid;
@@ -93,7 +93,7 @@ int d3sm_GetObjectSuperMap(void* obj_arg)
 			ctx_flags = *(int*) (scene + 0x3d8);
 		}
 		if (*(scene + 0x3d5) == 0 && ctx_flags != 0) {
-			d3_SelectSceneContext(d3_GetContextIndex(scene), 1);
+			d3_SelectSceneContext(d3t_GetUniverseByPtr(scene), 1);
 			flags = ctx_flags & ~2;
 			d3_InflateUniverse(flags);
 		}
@@ -132,7 +132,7 @@ int d3sm_GetSceneSuperMap(char* scene)
 			ctx_flags = *(int*) (scene + 0x3d8);
 		}
 		if (*(scene + 0x3d5) == 0 && ctx_flags != 0) {
-			d3_SelectSceneContext(d3_GetContextIndex(scene), 1);
+			d3_SelectSceneContext(d3t_GetUniverseByPtr(scene), 1);
 			flags = ctx_flags & ~2;
 			d3_InflateUniverse(flags);
 		}
@@ -818,7 +818,7 @@ int ch_DestroyCharacter(char* obj)
 				ch_ReleaseMorphAnimation(obj);
 				if (d3_ActiveScene != *(int*) (obj + 0x88)) {
 					saved = d3_CurrentContextIndex;
-					d3_SelectSceneContext(d3_GetContextIndex((void*) *(int*) (obj + 0x88)), 1);
+					d3_SelectSceneContext(d3t_GetUniverseByPtr((void*) *(int*) (obj + 0x88)), 1);
 				}
 				if (*(void (**)(char*))(obj + 0x228) != 0) {
 					(*(void (**)(char*))(obj + 0x228))(obj);
@@ -961,10 +961,10 @@ void ch_SetLowPolyMode(unsigned char mode)
 	do {
 		e = *p;
 		if (e != 0) {
-			d3_SelectSceneContext(d3_GetContextIndex((void*) *(int*) (e + 0x88)), 1);
+			d3_SelectSceneContext(d3t_GetUniverseByPtr((void*) *(int*) (e + 0x88)), 1);
 			if (mode == 2) {
 				if (*(int*) (e + 0x22c) != 0) {
-					d3_RemoveObjectAnim(*(int*) (e + 0x22c));
+					d3t_KillAllAnimations(*(int*) (e + 0x22c));
 					d3_DestroyObject((D3_OBJECT*) (*(int*) (e + 0x22c)));
 					*(int*) (e + 0x22c) = 0;
 				}
@@ -1115,7 +1115,7 @@ void ch_Updatelowpoly(char* character)
 				return;
 			}
 			if (*(char**) (character + 0x70) == 0 && I32(*(char**) (*(char**) (character + 0x22c) + 0x1cc) + 0x84)) {
-				d3_RemoveObjectAnim(*(char**) (character + 0x22c));
+				d3t_KillAllAnimations(*(char**) (character + 0x22c));
 				return;
 			}
 			if (*(char**) (character + 0x70) != 0 && I32(*(char**) (*(char**) (character + 0x22c) + 0x1cc) + 0x84)) {
@@ -1274,7 +1274,7 @@ void ch_Updatelowpoly(char* obj)
 				return;
 			}
 			if (*(char**) (obj + 0x70) == 0 && *(char**) (*(char**) (*(char**) (obj + 0x22c) + 0x1cc) + 0x390) != 0) {
-				d3_RemoveObjectAnim(*(char**) (obj + 0x22c));
+				d3t_KillAllAnimations(*(char**) (obj + 0x22c));
 				return;
 			}
 			if (*(char**) (obj + 0x70) != 0 && *(char**) (*(char**) (*(char**) (obj + 0x22c) + 0x1cc) + 0x390) != 0) {
@@ -1378,7 +1378,7 @@ int ch_CreateMesh(char* model, char* resource, float* position)
 	*(int*) (model + 0x30) = -1;
 	strcpy(model + 8, resource);
 	(*(D3_OBJECT**) (model + 0x34))->zusatz_flag = 1;
-	if (d3_GetContextIndex(*(void**) (model + 0x88)) == 0) {
+	if (d3t_GetUniverseByPtr(*(void**) (model + 0x88)) == 0) {
 		(*(D3_OBJECT**) (model + 0x34))->darstellungsflag = ch_DefaultMirrorFlag;
 	}
 	else {
@@ -1447,7 +1447,7 @@ int ch_MoveCharacter2Universe(char* obj, void* universe)
 			d3_MoveObjectToScene(*(void**) (obj + 0x22c), *(void**) (obj + 0x88), universe);
 		}
 		*(void**) (obj + 0x88) = universe;
-		if (d3_GetContextIndex(universe) == 0) {
+		if (d3t_GetUniverseByPtr(universe) == 0) {
 			n = *(D3_OBJECT**) (obj + 0x34);
 			n->darstellungsflag = ch_DefaultMirrorFlag;
 		}
@@ -1630,7 +1630,7 @@ void ch_UpdateAttachedModelPosition(char* obj, unsigned char force)
 		if (cell == 0 || cell == 13 || !(overlay_height - height < -5.0)) {
 			height = overlay_height;
 		}
-		if (!d3_GetContextIndex(*(char**) (obj + 0x88))) {
+		if (!d3t_GetUniverseByPtr(*(char**) (obj + 0x88))) {
 			height += 3.0f;
 		}
 		if (force) {
@@ -1696,7 +1696,7 @@ char* ch_AttachMotion(char* obj, int kind)
 			return 0;
 		}
 	}
-	if (d3_GetContextIndex((void*) *(int*) (obj + 0x88)) == 0) {
+	if (d3t_GetUniverseByPtr((void*) *(int*) (obj + 0x88)) == 0) {
 		((D3_BUILDING_ANIM_SLOT*) anim)->f_3c.s32 = -1;
 	}
 	else {
@@ -1826,7 +1826,7 @@ void ch_FinishAni(char* obj)
 			opt.layer = 0x18;
 			*(char**) (obj + 0x7c) = d3_AttachAnimationToContext(*(char**) (node + 0x1ec) + 0xf4, name, opt);
 			if (*(char**) (obj + 0x7c) != 0) {
-				if (d3_GetContextIndex(*(char**) (obj + 0x88)) == 0) {
+				if (d3t_GetUniverseByPtr(*(char**) (obj + 0x88)) == 0) {
 					*(int*) (*(char**) (obj + 0x7c) + 0x3c) = -1;
 				}
 				else {
@@ -1957,7 +1957,7 @@ void ch_CheckAniMorph(char* obj)
 				anim = d3_AttachAnimationToContext(*(char**) (entity + 0x1ec) + 0xf4, buf, opt);
 				*(char**) (obj + 0x7c) = anim;
 				if (anim != 0) {
-					if (d3_GetContextIndex(*(char**) (obj + 0x88)) == 0) {
+					if (d3t_GetUniverseByPtr(*(char**) (obj + 0x88)) == 0) {
 						*(int*) (*(char**) (obj + 0x7c) + 0x3c) = -1;
 					}
 					else {
@@ -2004,7 +2004,7 @@ void ch_CheckAniMorph(char* obj)
 		*(char**) (obj + 0x70) = anim;
 		obj[0x85] = -1;
 		if (anim != 0) {
-			if (d3_GetContextIndex(*(char**) (obj + 0x88)) == 0) {
+			if (d3t_GetUniverseByPtr(*(char**) (obj + 0x88)) == 0) {
 				*(int*) (*(char**) (obj + 0x70) + 0x3c) = -1;
 			}
 			else {
@@ -2185,7 +2185,7 @@ char* ch_AttachAni(char* obj, char* name, unsigned char force)
 			sprintf(msg, "ch_AttachAni(): Could not attach ani: %s", name);
 			return 0;
 		}
-		if (d3_GetContextIndex((void*) *(int*) (obj + 0x88)) == 0) {
+		if (d3t_GetUniverseByPtr((void*) *(int*) (obj + 0x88)) == 0) {
 			((D3_BUILDING_ANIM_SLOT*) anim)->f_3c.s32 = -1;
 		}
 		else {
@@ -2522,7 +2522,7 @@ int ch_PlaceOnGround(void* object, int force)
 				if (*(int*) (*(char**) (obj + 0x88) + 0xac) != 0) {
 					d3_GetFloorHeight(*(char**) (*(char**) (obj + 0x88) + 0xac), pos, 1, &col, &row, &height);
 				}
-				if (d3_GetContextIndex(*(void**) (obj + 0x88)) == 0) {
+				if (d3t_GetUniverseByPtr(*(void**) (obj + 0x88)) == 0) {
 					pos[1] = height + 3.0f;
 				}
 				else {
@@ -2671,7 +2671,7 @@ void ch_SetCameraView(char* object, int view)
 
 /* --- ch_AnimateCameraView.c --- */
 void d3_FreeObjectAnimation(void*);
-void d3_AnimateObjectTransform(char*, float*, float*, int, int);
+void d3t_SetObject(char*, float*, float*, int, int);
 
 /* ADDRESS: GOLDDETL 0x00404b00 */
 /* ADDRESS: GOLDDE 0x00404dd0 */
@@ -2685,7 +2685,7 @@ void ch_AnimateCameraView(char* object, int view, int mode)
 		d3_FreeObjectAnimation(d3_ActiveCamera);
 		d3_CameraAnimating = 0;
 		d3_ActiveCameraAnimation = 0;
-		d3_AnimateObjectTransform(d3_ActiveCamera, position, rotation, mode, 0x28);
+		d3t_SetObject(d3_ActiveCamera, position, rotation, mode, 0x28);
 	}
 }
 
@@ -3335,7 +3335,7 @@ void ch_RunAnimationEvent(char* ev)
 	}
 	else if (ch_FinishAnimation(ev) == -1) {
 		saved = d3_CurrentContextIndex;
-		d3_SelectSceneContext(d3_GetContextIndex(*(char**) (obj + 0x88)), 1);
+		d3_SelectSceneContext(d3t_GetUniverseByPtr(*(char**) (obj + 0x88)), 1);
 		*(short*) (*(char**) (ev + 0x14) + 0x8c) |= 0x10;
 		*(short*) (*(char**) (ev + 0x14) + 0x8c) &= ~2;
 		d3_SelectSceneContext(saved, 1);
@@ -3511,7 +3511,7 @@ void UsingGate(char* ev)
 		return;
 	}
 	saved = d3_CurrentContextIndex;
-	room = d3_GetContextIndex((void*) *(int*) (obj + 0x88));
+	room = d3t_GetUniverseByPtr((void*) *(int*) (obj + 0x88));
 	if (room == *(int*) (ev + 0x170)) {
 		ch_RemoveQueueEntry(ev);
 		return;
@@ -4130,7 +4130,7 @@ int ch_AdjustHeightToGround(char* ev)
 						height = ground;
 					}
 				}
-				if (d3_GetContextIndex((void*) *(int*) (obj + 0x88)) == 0) {
+				if (d3t_GetUniverseByPtr((void*) *(int*) (obj + 0x88)) == 0) {
 					height += 3.0f;
 				}
 				*(float*) (node + 0x50) = (height - *(float*) (node + 0x50)) * 0.25f + *(float*) (node + 0x50);
@@ -4217,7 +4217,7 @@ void ch_SetBodyAttachment(char* e, int mode, char* name)
 	}
 	if (name) {
 		previous = d3_CurrentContextIndex;
-		d3_SelectSceneContext(d3_GetContextIndex(*(char**) (e + 0x88)), 1);
+		d3_SelectSceneContext(d3t_GetUniverseByPtr(*(char**) (e + 0x88)), 1);
 		if (*slot) {
 			d3_DestroyObject((D3_OBJECT*) *slot);
 			*slot = 0;
@@ -4253,7 +4253,7 @@ void ch_SetBodyAttachment(char* e, int mode, char* name)
 		return;
 	}
 	previous = d3_CurrentContextIndex;
-	d3_SelectSceneContext(d3_GetContextIndex(*(char**) (e + 0x88)), 1);
+	d3_SelectSceneContext(d3t_GetUniverseByPtr(*(char**) (e + 0x88)), 1);
 	if (*slot) {
 		d3_DestroyObject((D3_OBJECT*) *slot);
 		*slot = 0;
@@ -4947,7 +4947,7 @@ int ch_ReplanBlockedPath(int character, int blocker_count, int* blockers)
 	PATH_POINT tail[1024];
 
 	walk = self->walk;
-	scene = d3_GetContextIndex(self->universe);
+	scene = d3t_GetUniverseByPtr(self->universe);
 	if (walk->kind != '-') {
 		return -1;
 	}
@@ -5492,7 +5492,7 @@ unsigned int ch_BuildWalkPath(int rec, int gridContext)
 		d3_ReleaseAnim((char*) r, 1);
 		*(int*) (obj + 0x7c) = 0;
 	}
-	d3_RemoveObjectAnim(*(int*) (obj + 0x34));
+	d3t_KillAllAnimations(*(int*) (obj + 0x34));
 	*(int*) (obj + 0x80) = 0;
 	*(int*) (obj + 0x7c) = 0;
 	*(int*) (obj + 0x70) = 0;
@@ -5506,7 +5506,7 @@ unsigned int ch_BuildWalkPath(int rec, int gridContext)
 		GRID_CELL cell;
 		cell.x = *(unsigned int*) (rec + 0x30);
 		cell.z = *(unsigned int*) (rec + 0x34);
-		if (d3_GetContextIndex((void*) *(int*) (obj + 0x88)) != *(int*) (rec + 0x38)) {
+		if (d3t_GetUniverseByPtr((void*) *(int*) (obj + 0x88)) != *(int*) (rec + 0x38)) {
 			ch_RemoveQueueEntry((char*) rec);
 			return 0;
 		}
@@ -5689,7 +5689,7 @@ void ch_PlayFootstepSound(char* obj, int surface)
 		return;
 	}
 	if ((*(unsigned char*) (e + 4) & 1) && ch_FootstepVoicesThisFrame < 3 &&
-		d3_GetContextIndex((void*) *(int*) (e + 0x88)) != 0) {
+		d3t_GetUniverseByPtr((void*) *(int*) (e + 0x88)) != 0) {
 		if (*(int*) (*(int*) (e + 0x88) + 0xac) != 0) {
 			memcpy(name, "Normal_s", 9);
 			/* NOLINTNEXTLINE(bugprone-branch-clone): identical branches reproduce the native code */
@@ -5760,7 +5760,7 @@ int ch_StartWalkAnimation(char* ev, char* step)
 		d3_ReleaseAnim(morph, 1);
 		*(int*) (obj + 0x7c) = 0;
 	}
-	d3_RemoveObjectAnim(*(void**) (obj + 0x34));
+	d3t_KillAllAnimations(*(void**) (obj + 0x34));
 	if (*(int*) (*(char**) (obj + 0x34) + 0x1cc) == 0) {
 		ch_EnsureCharacterMeshes(obj);
 	}
@@ -6418,7 +6418,7 @@ void ch_WalkOnPath58(char* obj)
 			d3_ReleaseAnim((char*) r, 1);
 			*(int*) (inst + 0x7c) = 0;
 		}
-		d3_RemoveObjectAnim(*(char**) (inst + 0x34));
+		d3t_KillAllAnimations(*(char**) (inst + 0x34));
 		*(float*) (inst + 0x1a4) = 1.0f;
 		*(int*) (inst + 0x80) = 0;
 		*(int*) (inst + 0x7c) = 0;
@@ -6428,7 +6428,7 @@ void ch_WalkOnPath58(char* obj)
 		memset((inst + 0x90), 0, 0x80);
 		i = *(int*) (obj + 0x30);
 		j = *(int*) (obj + 0x34);
-		r = d3_GetContextIndex((void*) *(int*) (inst + 0x88));
+		r = d3t_GetUniverseByPtr((void*) *(int*) (inst + 0x88));
 		if (r != *(int*) (obj + 0x38)) {
 			ch_RemoveQueueEntry(obj);
 			return;
@@ -6485,7 +6485,7 @@ void ch_WalkOnPath58(char* obj)
 				d3_ReleaseAnim((char*) r, 1);
 				*(int*) (inst + 0x7c) = 0;
 			}
-			d3_RemoveObjectAnim(*(char**) (inst + 0x34));
+			d3t_KillAllAnimations(*(char**) (inst + 0x34));
 			if (*(int*) (*(int*) (inst + 0x34) + 0x1cc) == 0) {
 				ch_EnsureCharacterMeshes(inst);
 			}
@@ -6569,7 +6569,7 @@ void ch_WalkOnPath58(char* obj)
 		ch_RenderSceneId == *(int*) (inst + 0x2c) && *(int*) p != *(unsigned char*) (obj + 0x100) &&
 		(*(int*) p == 4 || *(int*) p == 0x0c || *(int*) p == 0x12 || *(int*) p == 0x18)) {
 		if ((*(unsigned char*) (inst + 4) & 1) && ch_FootstepVoicesThisFrame < 3 &&
-			d3_GetContextIndex((void*) *(int*) (inst + 0x88)) != 0) {
+			d3t_GetUniverseByPtr((void*) *(int*) (inst + 0x88)) != 0) {
 			o = *(char**) (inst + 0x88);
 			if (*(int*) (o + 0xac) != 0) {
 				strcpy(buf, "Normal_s");
@@ -6855,8 +6855,13 @@ char* ch_QueueWalkToDummy(char* owner, char* target_object)
 		supermap = (char*) d3sm_GetSceneSuperMap(*(char**) (target_object + CH_SCENE_OFF));
 	}
 	if (d3sm_3D2SuperMap((float*) supermap, world_position, &grid_x, &grid_y, (float*) &c)) {
-		walk_action =
-			ch_CreateAction(owner, 0x2d, grid_x, grid_y, d3_GetContextIndex(*(char**) (target_object + CH_SCENE_OFF)));
+		walk_action = ch_CreateAction(
+			owner,
+			0x2d,
+			grid_x,
+			grid_y,
+			d3t_GetUniverseByPtr(*(char**) (target_object + CH_SCENE_OFF))
+		);
 		if (walk_action != 0) {
 			((CH_ACTION_RECORD*) walk_action)->f_160 |= 0x10;
 			((CH_ACTION_RECORD*) walk_action)->f_144 = world_position[0];
@@ -6891,7 +6896,7 @@ void ch_RunWalkToRandomDummy(char* ev)
 	}
 	map = (char*) d3sm_GetObjectSuperMap(*(char**) (ev + 0x14));
 	saved = d3_CurrentContextIndex;
-	room = d3_GetContextIndex((void*) *(int*) (*(char**) (ev + 0x14) + 0x88));
+	room = d3t_GetUniverseByPtr((void*) *(int*) (*(char**) (ev + 0x14) + 0x88));
 	if (room != *(int*) (ev + 0x30)) {
 		ch_RemoveQueueEntry(ev);
 		return;
@@ -6942,7 +6947,7 @@ void ch_QueueWalkToDummyRotate(char* owner, char* e)
 	d3_TransformDirection(e, d3_UnitAxisVectors, b);
 	ang = d3_SignedPlanarAngle(d3_UnitAxisVectors, b);
 	if (d3sm_3D2SuperMap((float*) g, a, &x, &y, (float*) &z)) {
-		r = ch_CreateAction(owner, 0x2d, x, y, d3_GetContextIndex(SCENE_CONTEXT(e)));
+		r = ch_CreateAction(owner, 0x2d, x, y, d3t_GetUniverseByPtr(SCENE_CONTEXT(e)));
 		((CH_ACTION_RECORD*) r)->f_160 |= 0x10;
 		((CH_ACTION_RECORD*) r)->f_144 = a[0];
 		((CH_ACTION_RECORD*) r)->f_148 = a[1];

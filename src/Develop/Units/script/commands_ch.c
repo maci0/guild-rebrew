@@ -59,11 +59,11 @@ int ch_QueueTakeObjectLeft(char* e, char* name, char* src, int param);
 #if defined(REBREW_GOLD)
 void d3_UpdateObjectLighting(char*);
 #endif
-int d3_GetContextIndex(void*);
+int d3t_GetUniverseByPtr(void*);
 char* d3sm_GetObjectSuperMap(char*);
 void d3_GetFloorHeight(char*, float*, int, int*, int*, float*);
 char d3_SetObjectVisible(char*, char);
-int d3_RemoveObjectAnim(char*);
+int d3t_KillAllAnimations(char*);
 D3_OBJECT* d3_CreateSceneModelObject(D3_OBJECT*, float*, float*, char*);
 void d3_InvalidateObject(char*, int);
 void ch_PreloadCharacterMotions(char*, int, ...);

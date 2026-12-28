@@ -19228,11 +19228,11 @@ updated_by = "test"
 ["GOLD.0x00411680"]
 size = 474
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:59+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_AnimateObjectToTransform"
-symbol = "_d3_AnimateObjectToTransform"
+name = "d3t_SetObjectDirect"
+symbol = "_d3t_SetObjectDirect"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_AnimateObjectToTransform.c"
@@ -19340,12 +19340,12 @@ updated_by = "test"
 ["GOLD.0x00411860"]
 size = 54
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-symbol = "_d3_AnimateObjectTransform"
+symbol = "_d3t_SetObject"
 kind = "FUNCTION"
-name = "d3_AnimateObjectTransform"
+name = "d3t_SetObject"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_AnimateObjectTransform.c"
 
@@ -19374,11 +19374,11 @@ measured_at = "2026-12-27T14:12:20+00:00"
 ["GOLD.0x004118a0"]
 size = 38
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_AnimateCameraToNode"
-symbol = "_d3_AnimateCameraToNode"
+name = "d3t_ZoomOnObject"
+symbol = "_d3t_ZoomOnObject"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_AnimateCameraToNode.c"
@@ -19451,11 +19451,11 @@ kind = "FUNCTION"
 ["GOLD.0x004118d0"]
 size = 37
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_MatchObjectNameCallback"
-symbol = "_d3_MatchObjectNameCallback"
+name = "d3t_CheckName"
+symbol = "_d3t_CheckName"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_MatchObjectNameCallback.c"
@@ -19568,12 +19568,12 @@ kind = "FUNCTION"
 ["GOLD.0x00411900"]
 size = 90
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-symbol = "_d3_FindSceneObjectByName"
+symbol = "_d3t_FindObject"
 kind = "FUNCTION"
-name = "d3_FindSceneObjectByName"
+name = "d3t_FindObject"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_FindSceneObjectByName.c"
 
@@ -19603,11 +19603,11 @@ measured_at = "2026-12-27T14:12:20+00:00"
 size = 407
 status = "RELOC"
 blocker = "inline __asm block-fill prelude (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:55:05+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_ApplyObjectAnimation"
-symbol = "_d3_ApplyObjectAnimation"
+name = "d3t_StartAnimation"
+symbol = "_d3t_StartAnimation"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ApplyObjectAnimation.c"
@@ -19709,11 +19709,11 @@ updated_by = "test"
 ["GOLD.0x00411b00"]
 size = 97
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_ClearSlotAnimation"
-symbol = "_d3_ClearSlotAnimation"
+name = "d3t_KillAnimation"
+symbol = "_d3t_KillAnimation"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ClearSlotAnimation.c"
@@ -19845,11 +19845,11 @@ kind = "FUNCTION"
 ["GOLD.0x00411b70"]
 size = 63
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_RemoveObjectAnim"
-symbol = "_d3_RemoveObjectAnim"
+name = "d3t_KillAllAnimations"
+symbol = "_d3t_KillAllAnimations"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_RemoveObjectAnim.c"
@@ -19956,11 +19956,11 @@ updated_by = "test"
 ["GOLD.0x00411bb0"]
 size = 38
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_FindFreeSceneContext"
-symbol = "_d3_FindFreeSceneContext"
+name = "d3t_GetFreeUniverse"
+symbol = "_d3t_GetFreeUniverse"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_FindFreeSceneContext.c"
@@ -20068,12 +20068,12 @@ updated_by = "verify"
 ["GOLD.0x00411be0"]
 size = 39
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-symbol = "_d3_GetContextIndex"
+symbol = "_d3t_GetUniverseByPtr"
 kind = "FUNCTION"
-name = "d3_GetContextIndex"
+name = "d3t_GetUniverseByPtr"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_GetContextIndex.c"
 
@@ -20102,11 +20102,11 @@ measured_at = "2026-12-27T14:12:20+00:00"
 ["GOLD.0x00411c10"]
 size = 94
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_UpdateCameraAnimAndSunRays"
-symbol = "_d3_UpdateCameraAnimAndSunRays"
+name = "d3t_Update"
+symbol = "_d3t_Update"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_UpdateCameraAnimAndSunRays.c"
@@ -20201,12 +20201,12 @@ kind = "FUNCTION"
 ["GOLD.0x00411c70"]
 size = 158
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-symbol = "_d3_GetObjectVerticalBounds"
+symbol = "_d3t_GetObjectExtentY"
 kind = "FUNCTION"
-name = "d3_GetObjectVerticalBounds"
+name = "d3t_GetObjectExtentY"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_GetObjectVerticalBounds.c"
 
@@ -20247,11 +20247,11 @@ updated_by = "test"
 ["GOLD.0x00411d10"]
 size = 406
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_ComputeObjectFootprintCorners"
-symbol = "_d3_ComputeObjectFootprintCorners"
+name = "d3t_GetObjectBaseBBox"
+symbol = "_d3t_GetObjectBaseBBox"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ComputeObjectFootprintCorners.c"
@@ -20353,12 +20353,12 @@ updated_by = "test"
 ["GOLD.0x00411eb0"]
 size = 334
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-symbol = "_d3_ComputeObjectBoundingSphere"
+symbol = "_d3t_GetObjectRadius"
 kind = "FUNCTION"
-name = "d3_ComputeObjectBoundingSphere"
+name = "d3t_GetObjectRadius"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ComputeObjectBoundingSphere.c"
 
@@ -20387,12 +20387,12 @@ measured_at = "2026-12-27T14:12:20+00:00"
 ["GOLD.0x00412000"]
 size = 143
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-symbol = "_d3_ScanMapRowMinMax"
+symbol = "_d3t_GetFloorHeightInLine"
 kind = "FUNCTION"
-name = "d3_ScanMapRowMinMax"
+name = "d3t_GetFloorHeightInLine"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ScanMapRowMinMax.c"
 
@@ -20433,11 +20433,11 @@ updated_by = "test"
 ["GOLD.0x00412090"]
 size = 1004
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_ComputeTriangleHeightRange"
-symbol = "_d3_ComputeTriangleHeightRange"
+name = "d3t_GetFloorHeightInTri"
+symbol = "_d3t_GetFloorHeightInTri"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ScanMapRowMinMax.c"
@@ -20545,11 +20545,11 @@ updated_by = "test"
 ["GOLD.0x00412480"]
 size = 205
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_ComputeQuadHeightRange"
-symbol = "_d3_ComputeQuadHeightRange"
+name = "d3t_GetFloorHeightInQuad"
+symbol = "_d3t_GetFloorHeightInQuad"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ComputeQuadHeightRange.c"
@@ -20651,11 +20651,11 @@ updated_by = "test"
 ["GOLD.0x00412550"]
 size = 229
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_SampleAverageTerrainHeight"
-symbol = "_d3_SampleAverageTerrainHeight"
+name = "d3t_GetFloorHeight"
+symbol = "_d3t_GetFloorHeight"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_SampleAverageTerrainHeight.c"
@@ -20757,11 +20757,11 @@ updated_by = "test"
 ["GOLD.0x00412640"]
 size = 441
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_TestTriangleBoxOverlap"
-symbol = "_d3_TestTriangleBoxOverlap"
+name = "d3t_IsFaceBelowBBox"
+symbol = "_d3t_IsFaceBelowBBox"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_TestTriangleBoxOverlap.c"
@@ -20869,11 +20869,11 @@ updated_by = "test"
 ["GOLD.0x00412800"]
 size = 619
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_AccumulateMeshHeightRange"
-symbol = "_d3_AccumulateMeshHeightRange"
+name = "d3t_IntersectObjects"
+symbol = "_d3t_IntersectObjects"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_AccumulateMeshHeightRange.c"
@@ -20975,11 +20975,11 @@ updated_by = "test"
 ["GOLD.0x00412a70"]
 size = 1485
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_AlignObjectToTerrain"
-symbol = "_d3_AlignObjectToTerrain"
+name = "d3t_DropObject"
+symbol = "_d3t_DropObject"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_AlignObjectToTerrain.c"
@@ -21081,11 +21081,11 @@ updated_by = "test"
 ["GOLD.0x00413040"]
 size = 263
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_ExpandObjectWorldBounds"
-symbol = "_d3_ExpandObjectWorldBounds"
+name = "d3t_CalcBBoxAlongAxisRec"
+symbol = "_d3t_CalcBBoxAlongAxisRec"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ExpandObjectWorldBounds.c"
@@ -21287,11 +21287,11 @@ updated_by = "test"
 ["GOLD.0x00413310"]
 size = 394
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_CalcObjectWorldBounds"
-symbol = "_d3_CalcObjectWorldBounds"
+name = "d3t_CalcBBoxAlongAxis"
+symbol = "_d3t_CalcBBoxAlongAxis"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_CalcObjectWorldBounds.c"
@@ -21393,11 +21393,11 @@ updated_by = "test"
 ["GOLD.0x004134a0"]
 size = 168
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_SetObjectGreyTint"
-symbol = "_d3_SetObjectGreyTint"
+name = "d3t_HighlightObject"
+symbol = "_d3t_HighlightObject"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_SetObjectGreyTint.c"
@@ -21504,11 +21504,11 @@ kind = "FUNCTION"
 ["GOLD.0x00413550"]
 size = 198
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_SetObjectColorRgb"
-symbol = "_d3_SetObjectColorRgb"
+name = "d3t_HighlightObjectColored"
+symbol = "_d3t_HighlightObjectColored"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_SetObjectColorRgb.c"
@@ -21615,11 +21615,11 @@ kind = "FUNCTION"
 ["GOLD.0x00413620"]
 size = 31
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_SetObjectColorBytes"
-symbol = "_d3_SetObjectColorBytes"
+name = "HighlightColoredHelper"
+symbol = "_HighlightColoredHelper"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_SetObjectColorBytes.c"
@@ -21704,11 +21704,11 @@ kind = "FUNCTION"
 ["GOLD.0x00413640"]
 size = 131
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_SetSubtreeColor"
-symbol = "_d3_SetSubtreeColor"
+name = "d3t_HighlightObjectTreeColored"
+symbol = "_d3t_HighlightObjectTreeColored"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_SetSubtreeColor.c"
@@ -21804,11 +21804,11 @@ kind = "FUNCTION"
 ["GOLD.0x004136d0"]
 size = 651
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:55:41+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_StartCameraFlight"
-symbol = "_d3_StartCameraFlight"
+name = "d3t_CameraFly"
+symbol = "_d3t_CameraFly"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_StartCameraFlight.c"
@@ -21910,11 +21910,11 @@ updated_by = "test"
 ["GOLD.0x00413960"]
 size = 416
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:55:13+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_CreateFlightAnimation"
-symbol = "_d3_CreateFlightAnimation"
+name = "d3t_ObjectFlight"
+symbol = "_d3t_ObjectFlight"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_CreateFlightAnimation.c"
@@ -22079,12 +22079,12 @@ updated_by = "test"
 ["GOLD.0x00413b00"]
 size = 45
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-symbol = "_d3_InflateObjectTree"
+symbol = "_d3t_InflateGroup"
 kind = "FUNCTION"
-name = "d3_InflateObjectTree"
+name = "d3t_InflateGroup"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_InflateObjectTree.c"
 
@@ -22113,11 +22113,11 @@ measured_at = "2026-12-27T14:12:21+00:00"
 ["GOLD.0x00413b30"]
 size = 451
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:13:25+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_CreateRain"
-symbol = "_d3_CreateRain"
+name = "d3t_CreateRain"
+symbol = "_d3t_CreateRain"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3_tools/d3_CreateRain.c"
@@ -22219,11 +22219,11 @@ updated_by = "test"
 ["GOLD.0x00413d00"]
 size = 43
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:13:25+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_DestroyRain"
-symbol = "_d3_DestroyRain"
+name = "d3t_DeleteRain"
+symbol = "_d3t_DeleteRain"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3_tools/d3_DestroyRain.c"
@@ -22290,11 +22290,11 @@ kind = "FUNCTION"
 ["GOLD.0x00413d30"]
 size = 509
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:13:25+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_SetRainEffectOptions"
-symbol = "_d3_SetRainEffectOptions"
+name = "d3t_SetRain"
+symbol = "_d3t_SetRain"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3_tools/d3_SetRainEffectOptions.c"
@@ -22390,11 +22390,11 @@ kind = "FUNCTION"
 ["GOLD.0x00413f30"]
 size = 1627
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:13:25+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_UpdateRain"
-symbol = "_d3_UpdateRain"
+name = "d3t_UpdateRain"
+symbol = "_d3t_UpdateRain"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_UpdateRain.c"
@@ -22508,11 +22508,11 @@ updated_by = "test"
 ["GOLD.0x00414590"]
 size = 854
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:13:25+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_RenderRainLines"
-symbol = "_d3_RenderRainLines"
+name = "d3t_DrawRain"
+symbol = "_d3t_DrawRain"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3_tools/d3_RenderRainLines.c"
@@ -22614,11 +22614,11 @@ updated_by = "test"
 ["GOLD.0x004148f0"]
 size = 607
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:13:25+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:55:23+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_CreateSnowEffect"
-symbol = "_d3_CreateSnowEffect"
+name = "d3t_CreateSnow"
+symbol = "_d3t_CreateSnow"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3_tools/d3_CreateSnowEffect.c"
@@ -22790,11 +22790,11 @@ updated_by = "test"
 ["GOLD.0x00414b50"]
 size = 261
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:13:25+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_DestroySnowEffect"
-symbol = "_d3_DestroySnowEffect"
+name = "d3t_DeleteSnow"
+symbol = "_d3t_DeleteSnow"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3_tools/d3_DestroySnowEffect.c"
@@ -22890,11 +22890,11 @@ kind = "FUNCTION"
 ["GOLD.0x00414c60"]
 size = 572
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:13:25+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_SetSnowEffectOptions"
-symbol = "_d3_SetSnowEffectOptions"
+name = "d3t_SetSnow"
+symbol = "_d3t_SetSnow"
 kind = "FUNCTION"
 similarity = 95.321637
 moved_from = "src/Develop/Units/d3_tools/d3_SetSnowEffectOptions.c"
@@ -22990,11 +22990,11 @@ kind = "FUNCTION"
 ["GOLD.0x00414ea0"]
 size = 1244
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:13:25+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_UpdateSnowFlakes"
-symbol = "_d3_UpdateSnowFlakes"
+name = "d3t_UpdateSnow"
+symbol = "_d3t_UpdateSnow"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3_tools/d3_UpdateSnowFlakes.c"
@@ -23109,10 +23109,10 @@ updated_by = "test"
 size = 793
 status = "RELOC"
 updated_by = "rename"
-updated_at = "2026-12-26T04:26:08+00:00"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_UpdateAndRenderSnow"
-symbol = "_d3_UpdateAndRenderSnow"
+name = "d3t_DrawSnow"
+symbol = "_d3t_DrawSnow"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3_tools/d3_RenderSnowLines.c"
@@ -23214,11 +23214,11 @@ updated_by = "test"
 ["GOLD.0x004156a0"]
 size = 1065
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:13:25+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_UpdateParticleSystem"
-symbol = "_d3_UpdateParticleSystem"
+name = "d3t_PartUpdSphereFlow"
+symbol = "_d3t_PartUpdSphereFlow"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_UpdateParticleSystem.c"
@@ -23332,11 +23332,11 @@ updated_by = "test"
 ["GOLD.0x00415ad0"]
 size = 222
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:13:25+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_CreateObjectParticleEffect"
-symbol = "_d3_CreateObjectParticleEffect"
+name = "d3t_PartCreateSphereFlow"
+symbol = "_d3t_PartCreateSphereFlow"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_CreateObjectParticleEffect.c"
@@ -23432,12 +23432,12 @@ kind = "FUNCTION"
 ["GOLD.0x00415bb0"]
 size = 723
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:13:25+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_UpdateBloodSprayParticles"
+name = "d3t_PartUpdBlut"
 kind = "FUNCTION"
-symbol = "_d3_UpdateBloodSprayParticles"
+symbol = "_d3t_PartUpdBlut"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3_tools/d3_UpdateBloodSprayParticles.c"
 
@@ -23472,12 +23472,12 @@ updated_by = "test"
 ["GOLD.0x00415e90"]
 size = 152
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:13:25+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-symbol = "_d3_SpawnBlutEffect"
+symbol = "_d3t_PartCreateBlut"
 kind = "FUNCTION"
-name = "d3_SpawnBlutEffect"
+name = "d3t_PartCreateBlut"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3_tools/d3_SpawnBlutEffect.c"
 
@@ -23506,11 +23506,11 @@ measured_at = "2026-12-27T14:12:21+00:00"
 ["GOLD.0x00415f30"]
 size = 266
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:13:25+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_UpdateExplosionParticles"
-symbol = "_d3_UpdateExplosionParticles"
+name = "d3t_PartUpdExp"
+symbol = "_d3t_PartUpdExp"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3_tools/d3_UpdateExplosionParticles.c"
@@ -23611,11 +23611,11 @@ updated_by = "test"
 ["GOLD.0x00416040"]
 size = 509
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:13:25+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_CreateExplosionEmitter"
-symbol = "_d3_CreateExplosionEmitter"
+name = "d3t_PartCreateExp"
+symbol = "_d3t_PartCreateExp"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3_tools/d3_CreateExplosionEmitter.c"
@@ -23717,11 +23717,11 @@ updated_by = "test"
 ["GOLD.0x00416240"]
 size = 252
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:13:25+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_UpdateSmokeParticles"
-symbol = "_d3_UpdateSmokeParticles"
+name = "d3t_PartUpdExpSmoke"
+symbol = "_d3t_PartUpdExpSmoke"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3_tools/d3_UpdateSmokeParticles.c"
@@ -23822,11 +23822,11 @@ updated_by = "test"
 ["GOLD.0x00416340"]
 size = 527
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:13:25+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_CreateSmokeEmitter"
-symbol = "_d3_CreateSmokeEmitter"
+name = "d3t_PartCreateExpSmoke"
+symbol = "_d3t_PartCreateExpSmoke"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3_tools/d3_CreateSmokeEmitter.c"
@@ -23934,11 +23934,11 @@ updated_by = "test"
 ["GOLD.0x00416550"]
 size = 904
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:13:25+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-symbol = "_d3_UpdateRockDebrisParticles"
-name = "d3_UpdateRockDebrisParticles"
+symbol = "_d3t_PartUpdExpSpray"
+name = "d3t_PartUpdExpSpray"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3_tools/d3_UpdateRockDebrisParticles.c"
@@ -23968,12 +23968,12 @@ measured_at = "2026-12-27T14:12:21+00:00"
 ["GOLD.0x004168e0"]
 size = 151
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:13:25+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-symbol = "_d3_SpawnRockDebrisEffect"
+symbol = "_d3t_PartCreateExpSpray"
 kind = "FUNCTION"
-name = "d3_SpawnRockDebrisEffect"
+name = "d3t_PartCreateExpSpray"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3_tools/d3_SpawnRockDebrisEffect.c"
 
@@ -24002,11 +24002,11 @@ measured_at = "2026-12-27T14:12:21+00:00"
 ["GOLD.0x00416980"]
 size = 1986
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:13:25+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:55:28+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_InitSnowMipMaps"
-symbol = "_d3_InitSnowMipMaps"
+name = "d3t_Open"
+symbol = "_d3t_Open"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d3_tools/d3_InitSnowMipMaps.c"
 similarity = 100.0
@@ -24114,12 +24114,12 @@ updated_by = "test"
 ["GOLD.0x00417150"]
 size = 31
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-symbol = "_StopSonnenstrahlen"
+symbol = "_d3t_FadeOutSun"
 kind = "FUNCTION"
-name = "StopSonnenstrahlen"
+name = "d3t_FadeOutSun"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/sonnenstrahlen.c"
 
@@ -24206,11 +24206,11 @@ updated_by = "verify"
 ["GOLD.0x00417190"]
 size = 211
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-symbol = "_CreateSonnenstrahlen"
-name = "CreateSonnenstrahlen"
+symbol = "_d3t_CreateSun"
+name = "d3t_CreateSun"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/sonnenstrahlen.c"
@@ -24240,12 +24240,12 @@ measured_at = "2026-12-27T14:12:21+00:00"
 ["GOLD.0x00417270"]
 size = 109
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-symbol = "_d3_Smoothstep"
+symbol = "_iHermite"
 kind = "FUNCTION"
-name = "d3_Smoothstep"
+name = "iHermite"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_Smoothstep.c"
 
@@ -24286,11 +24286,11 @@ updated_by = "test"
 ["GOLD.0x004172e0"]
 size = 626
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-symbol = "_d3_UpdateSunRays"
-name = "d3_UpdateSunRays"
+symbol = "_d3t_UpdateSun"
+name = "d3t_UpdateSun"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_UpdateSunRays.c"
@@ -24332,11 +24332,11 @@ updated_by = "test"
 ["GOLD.0x00417560"]
 size = 90
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_DestroySunRayObject"
-symbol = "_d3_DestroySunRayObject"
+name = "d3t_DestroySun"
+symbol = "_d3t_DestroySun"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_DestroySunRayObject.c"
@@ -24431,11 +24431,11 @@ kind = "FUNCTION"
 ["GOLD.0x004175c0"]
 size = 135
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_FreeSlotBufferTables"
-symbol = "_d3_FreeSlotBufferTables"
+name = "d3t_Close"
+symbol = "_d3t_Close"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_FreeSlotBufferTables.c"
@@ -381622,12 +381622,12 @@ measured_at = "2026-12-27T14:14:23+00:00"
 ["GOLDDE.0x00411680"]
 size = 474
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:59+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_AnimateObjectToTransform"
+name = "d3t_SetObjectDirect"
 kind = "FUNCTION"
-symbol = "_d3_AnimateObjectToTransform"
+symbol = "_d3t_SetObjectDirect"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_AnimateObjectToTransform.c"
 
@@ -381656,12 +381656,12 @@ measured_at = "2026-12-27T14:14:23+00:00"
 ["GOLDDE.0x00411860"]
 size = 54
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_AnimateObjectTransform"
+name = "d3t_SetObject"
 kind = "FUNCTION"
-symbol = "_d3_AnimateObjectTransform"
+symbol = "_d3t_SetObject"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_AnimateObjectTransform.c"
 
@@ -381690,12 +381690,12 @@ measured_at = "2026-12-27T14:14:23+00:00"
 ["GOLDDE.0x004118a0"]
 size = 38
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_AnimateCameraToNode"
+name = "d3t_ZoomOnObject"
 kind = "FUNCTION"
-symbol = "_d3_AnimateCameraToNode"
+symbol = "_d3t_ZoomOnObject"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_AnimateCameraToNode.c"
 
@@ -381724,12 +381724,12 @@ measured_at = "2026-12-27T14:14:23+00:00"
 ["GOLDDE.0x004118d0"]
 size = 37
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_MatchObjectNameCallback"
+name = "d3t_CheckName"
 kind = "FUNCTION"
-symbol = "_d3_MatchObjectNameCallback"
+symbol = "_d3t_CheckName"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_MatchObjectNameCallback.c"
 
@@ -381758,12 +381758,12 @@ measured_at = "2026-12-27T14:14:23+00:00"
 ["GOLDDE.0x00411900"]
 size = 90
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_FindSceneObjectByName"
+name = "d3t_FindObject"
 kind = "FUNCTION"
-symbol = "_d3_FindSceneObjectByName"
+symbol = "_d3t_FindObject"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_FindSceneObjectByName.c"
 
@@ -381793,12 +381793,12 @@ measured_at = "2026-12-27T14:14:23+00:00"
 size = 407
 status = "RELOC"
 blocker = "Inline __asm block-fill prelude at 0x4119d4 (fixed-EBX LEA/AND/SUB, then REP passes; docs/handwritten-asm.md): MSVC 6 memset/memcpy never emit it."
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:55:05+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_ApplyObjectAnimation"
+name = "d3t_StartAnimation"
 kind = "FUNCTION"
-symbol = "_d3_ApplyObjectAnimation"
+symbol = "_d3t_StartAnimation"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ApplyObjectAnimation.c"
 
@@ -381827,12 +381827,12 @@ measured_at = "2026-12-27T14:14:23+00:00"
 ["GOLDDE.0x00411b00"]
 size = 97
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_ClearSlotAnimation"
+name = "d3t_KillAnimation"
 kind = "FUNCTION"
-symbol = "_d3_ClearSlotAnimation"
+symbol = "_d3t_KillAnimation"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ClearSlotAnimation.c"
 
@@ -381861,12 +381861,12 @@ measured_at = "2026-12-27T14:14:23+00:00"
 ["GOLDDE.0x00411b70"]
 size = 63
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_RemoveObjectAnim"
+name = "d3t_KillAllAnimations"
 kind = "FUNCTION"
-symbol = "_d3_RemoveObjectAnim"
+symbol = "_d3t_KillAllAnimations"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_RemoveObjectAnim.c"
 
@@ -381895,12 +381895,12 @@ measured_at = "2026-12-27T14:14:23+00:00"
 ["GOLDDE.0x00411bb0"]
 size = 38
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_FindFreeSceneContext"
+name = "d3t_GetFreeUniverse"
 kind = "FUNCTION"
-symbol = "_d3_FindFreeSceneContext"
+symbol = "_d3t_GetFreeUniverse"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_FindFreeSceneContext.c"
 
@@ -381934,12 +381934,12 @@ updated_by = "verify"
 ["GOLDDE.0x00411be0"]
 size = 39
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_GetContextIndex"
+name = "d3t_GetUniverseByPtr"
 kind = "FUNCTION"
-symbol = "_d3_GetContextIndex"
+symbol = "_d3t_GetUniverseByPtr"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_GetContextIndex.c"
 
@@ -381968,12 +381968,12 @@ measured_at = "2026-12-27T14:14:23+00:00"
 ["GOLDDE.0x00411c10"]
 size = 94
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_UpdateCameraAnimAndSunRays"
+name = "d3t_Update"
 kind = "FUNCTION"
-symbol = "_d3_UpdateCameraAnimAndSunRays"
+symbol = "_d3t_Update"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_UpdateCameraAnimAndSunRays.c"
 
@@ -382002,12 +382002,12 @@ measured_at = "2026-12-27T14:14:23+00:00"
 ["GOLDDE.0x00411c70"]
 size = 158
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_GetObjectVerticalBounds"
+name = "d3t_GetObjectExtentY"
 kind = "FUNCTION"
-symbol = "_d3_GetObjectVerticalBounds"
+symbol = "_d3t_GetObjectExtentY"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_GetObjectVerticalBounds.c"
 
@@ -382036,12 +382036,12 @@ measured_at = "2026-12-27T14:14:23+00:00"
 ["GOLDDE.0x00411d10"]
 size = 406
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_ComputeObjectFootprintCorners"
+name = "d3t_GetObjectBaseBBox"
 kind = "FUNCTION"
-symbol = "_d3_ComputeObjectFootprintCorners"
+symbol = "_d3t_GetObjectBaseBBox"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ComputeObjectFootprintCorners.c"
 
@@ -382070,12 +382070,12 @@ measured_at = "2026-12-27T14:14:23+00:00"
 ["GOLDDE.0x00411eb0"]
 size = 334
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_ComputeObjectBoundingSphere"
+name = "d3t_GetObjectRadius"
 kind = "FUNCTION"
-symbol = "_d3_ComputeObjectBoundingSphere"
+symbol = "_d3t_GetObjectRadius"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ComputeObjectBoundingSphere.c"
 
@@ -382104,12 +382104,12 @@ measured_at = "2026-12-27T14:14:23+00:00"
 ["GOLDDE.0x00412000"]
 size = 143
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_ScanMapRowMinMax"
+name = "d3t_GetFloorHeightInLine"
 kind = "FUNCTION"
-symbol = "_d3_ScanMapRowMinMax"
+symbol = "_d3t_GetFloorHeightInLine"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ScanMapRowMinMax.c"
 
@@ -382138,12 +382138,12 @@ measured_at = "2026-12-27T14:14:23+00:00"
 ["GOLDDE.0x00412090"]
 size = 1004
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_ComputeTriangleHeightRange"
+name = "d3t_GetFloorHeightInTri"
 kind = "FUNCTION"
-symbol = "_d3_ComputeTriangleHeightRange"
+symbol = "_d3t_GetFloorHeightInTri"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ScanMapRowMinMax.c"
 
@@ -382172,12 +382172,12 @@ measured_at = "2026-12-27T14:14:23+00:00"
 ["GOLDDE.0x00412480"]
 size = 205
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_ComputeQuadHeightRange"
+name = "d3t_GetFloorHeightInQuad"
 kind = "FUNCTION"
-symbol = "_d3_ComputeQuadHeightRange"
+symbol = "_d3t_GetFloorHeightInQuad"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ComputeQuadHeightRange.c"
 
@@ -382206,12 +382206,12 @@ measured_at = "2026-12-27T14:14:23+00:00"
 ["GOLDDE.0x00412550"]
 size = 229
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_SampleAverageTerrainHeight"
+name = "d3t_GetFloorHeight"
 kind = "FUNCTION"
-symbol = "_d3_SampleAverageTerrainHeight"
+symbol = "_d3t_GetFloorHeight"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_SampleAverageTerrainHeight.c"
 
@@ -382240,12 +382240,12 @@ measured_at = "2026-12-27T14:14:23+00:00"
 ["GOLDDE.0x00412640"]
 size = 441
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_TestTriangleBoxOverlap"
+name = "d3t_IsFaceBelowBBox"
 kind = "FUNCTION"
-symbol = "_d3_TestTriangleBoxOverlap"
+symbol = "_d3t_IsFaceBelowBBox"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_TestTriangleBoxOverlap.c"
 
@@ -382274,12 +382274,12 @@ measured_at = "2026-12-27T14:14:23+00:00"
 ["GOLDDE.0x00412800"]
 size = 619
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_AccumulateMeshHeightRange"
+name = "d3t_IntersectObjects"
 kind = "FUNCTION"
-symbol = "_d3_AccumulateMeshHeightRange"
+symbol = "_d3t_IntersectObjects"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_AccumulateMeshHeightRange.c"
 
@@ -382308,12 +382308,12 @@ measured_at = "2026-12-27T14:14:23+00:00"
 ["GOLDDE.0x00412a70"]
 size = 1485
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_AlignObjectToTerrain"
+name = "d3t_DropObject"
 kind = "FUNCTION"
-symbol = "_d3_AlignObjectToTerrain"
+symbol = "_d3t_DropObject"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_AlignObjectToTerrain.c"
 
@@ -382342,12 +382342,12 @@ measured_at = "2026-12-27T14:14:23+00:00"
 ["GOLDDE.0x00413040"]
 size = 263
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_ExpandObjectWorldBounds"
+name = "d3t_CalcBBoxAlongAxisRec"
 kind = "FUNCTION"
-symbol = "_d3_ExpandObjectWorldBounds"
+symbol = "_d3t_CalcBBoxAlongAxisRec"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ExpandObjectWorldBounds.c"
 
@@ -382410,12 +382410,12 @@ measured_at = "2026-12-27T14:14:23+00:00"
 ["GOLDDE.0x00413310"]
 size = 394
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_CalcObjectWorldBounds"
+name = "d3t_CalcBBoxAlongAxis"
 kind = "FUNCTION"
-symbol = "_d3_CalcObjectWorldBounds"
+symbol = "_d3t_CalcBBoxAlongAxis"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_CalcObjectWorldBounds.c"
 
@@ -382444,12 +382444,12 @@ measured_at = "2026-12-27T14:14:23+00:00"
 ["GOLDDE.0x004134a0"]
 size = 168
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_SetObjectGreyTint"
+name = "d3t_HighlightObject"
 kind = "FUNCTION"
-symbol = "_d3_SetObjectGreyTint"
+symbol = "_d3t_HighlightObject"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_SetObjectGreyTint.c"
 
@@ -382478,12 +382478,12 @@ measured_at = "2026-12-27T14:14:23+00:00"
 ["GOLDDE.0x00413550"]
 size = 198
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_SetObjectColorRgb"
+name = "d3t_HighlightObjectColored"
 kind = "FUNCTION"
-symbol = "_d3_SetObjectColorRgb"
+symbol = "_d3t_HighlightObjectColored"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_SetObjectColorRgb.c"
 
@@ -382512,12 +382512,12 @@ measured_at = "2026-12-27T14:14:23+00:00"
 ["GOLDDE.0x00413620"]
 size = 31
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_SetObjectColorBytes"
+name = "HighlightColoredHelper"
 kind = "FUNCTION"
-symbol = "_d3_SetObjectColorBytes"
+symbol = "_HighlightColoredHelper"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_SetObjectColorBytes.c"
 
@@ -382546,12 +382546,12 @@ measured_at = "2026-12-27T14:14:23+00:00"
 ["GOLDDE.0x00413640"]
 size = 131
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_SetSubtreeColor"
+name = "d3t_HighlightObjectTreeColored"
 kind = "FUNCTION"
-symbol = "_d3_SetSubtreeColor"
+symbol = "_d3t_HighlightObjectTreeColored"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_SetSubtreeColor.c"
 
@@ -382580,12 +382580,12 @@ measured_at = "2026-12-27T14:14:23+00:00"
 ["GOLDDE.0x004136d0"]
 size = 651
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:55:41+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_StartCameraFlight"
+name = "d3t_CameraFly"
 kind = "FUNCTION"
-symbol = "_d3_StartCameraFlight"
+symbol = "_d3t_CameraFly"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_StartCameraFlight.c"
 
@@ -382620,12 +382620,12 @@ updated_by = "test"
 ["GOLDDE.0x00413960"]
 size = 416
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:55:13+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_CreateFlightAnimation"
+name = "d3t_ObjectFlight"
 kind = "FUNCTION"
-symbol = "_d3_CreateFlightAnimation"
+symbol = "_d3t_ObjectFlight"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_CreateFlightAnimation.c"
 
@@ -382659,12 +382659,12 @@ updated_by = "test"
 ["GOLDDE.0x00413b00"]
 size = 45
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_InflateObjectTree"
+name = "d3t_InflateGroup"
 kind = "FUNCTION"
-symbol = "_d3_InflateObjectTree"
+symbol = "_d3t_InflateGroup"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_InflateObjectTree.c"
 
@@ -382693,12 +382693,12 @@ measured_at = "2026-12-27T14:14:23+00:00"
 ["GOLDDE.0x00413b30"]
 size = 451
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:13:25+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_CreateRain"
+name = "d3t_CreateRain"
 kind = "FUNCTION"
-symbol = "_d3_CreateRain"
+symbol = "_d3t_CreateRain"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3_tools/d3_CreateRain.c"
 
@@ -382727,12 +382727,12 @@ measured_at = "2026-12-27T14:14:23+00:00"
 ["GOLDDE.0x00413d00"]
 size = 43
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:13:25+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_DestroyRain"
+name = "d3t_DeleteRain"
 kind = "FUNCTION"
-symbol = "_d3_DestroyRain"
+symbol = "_d3t_DeleteRain"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3_tools/d3_DestroyRain.c"
 
@@ -382761,12 +382761,12 @@ measured_at = "2026-12-27T14:14:23+00:00"
 ["GOLDDE.0x00413d30"]
 size = 509
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:13:25+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_SetRainEffectOptions"
+name = "d3t_SetRain"
 kind = "FUNCTION"
-symbol = "_d3_SetRainEffectOptions"
+symbol = "_d3t_SetRain"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3_tools/d3_SetRainEffectOptions.c"
 
@@ -382795,12 +382795,12 @@ measured_at = "2026-12-27T14:14:23+00:00"
 ["GOLDDE.0x00413f30"]
 size = 1627
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:13:25+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_UpdateRain"
+name = "d3t_UpdateRain"
 kind = "FUNCTION"
-symbol = "_d3_UpdateRain"
+symbol = "_d3t_UpdateRain"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_UpdateRain.c"
 
@@ -382841,12 +382841,12 @@ updated_by = "test"
 ["GOLDDE.0x00414590"]
 size = 854
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:13:25+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_RenderRainLines"
+name = "d3t_DrawRain"
 kind = "FUNCTION"
-symbol = "_d3_RenderRainLines"
+symbol = "_d3t_DrawRain"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3_tools/d3_RenderRainLines.c"
 
@@ -382881,12 +382881,12 @@ updated_by = "test"
 ["GOLDDE.0x004148f0"]
 size = 607
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:13:25+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:55:23+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_CreateSnowEffect"
+name = "d3t_CreateSnow"
 kind = "FUNCTION"
-symbol = "_d3_CreateSnowEffect"
+symbol = "_d3t_CreateSnow"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3_tools/d3_CreateSnowEffect.c"
 
@@ -382927,12 +382927,12 @@ updated_by = "test"
 ["GOLDDE.0x00414b50"]
 size = 261
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:13:25+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_DestroySnowEffect"
+name = "d3t_DeleteSnow"
 kind = "FUNCTION"
-symbol = "_d3_DestroySnowEffect"
+symbol = "_d3t_DeleteSnow"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3_tools/d3_DestroySnowEffect.c"
 
@@ -382961,12 +382961,12 @@ measured_at = "2026-12-27T14:14:23+00:00"
 ["GOLDDE.0x00414c60"]
 size = 572
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:13:25+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_SetSnowEffectOptions"
+name = "d3t_SetSnow"
 kind = "FUNCTION"
-symbol = "_d3_SetSnowEffectOptions"
+symbol = "_d3t_SetSnow"
 similarity = 95.321637
 moved_from = "src/Develop/Units/d3_tools/d3_SetSnowEffectOptions.c"
 
@@ -382995,12 +382995,12 @@ measured_at = "2026-12-27T14:14:23+00:00"
 ["GOLDDE.0x00414ea0"]
 size = 1244
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:13:25+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_UpdateSnowFlakes"
+name = "d3t_UpdateSnow"
 kind = "FUNCTION"
-symbol = "_d3_UpdateSnowFlakes"
+symbol = "_d3t_UpdateSnow"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3_tools/d3_UpdateSnowFlakes.c"
 
@@ -383042,11 +383042,11 @@ updated_by = "test"
 size = 793
 status = "RELOC"
 updated_by = "rename"
-updated_at = "2026-12-26T04:26:08+00:00"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_UpdateAndRenderSnow"
+name = "d3t_DrawSnow"
 kind = "FUNCTION"
-symbol = "_d3_UpdateAndRenderSnow"
+symbol = "_d3t_DrawSnow"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3_tools/d3_RenderSnowLines.c"
 
@@ -383081,12 +383081,12 @@ updated_by = "test"
 ["GOLDDE.0x004156a0"]
 size = 1065
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:13:25+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_UpdateParticleSystem"
+name = "d3t_PartUpdSphereFlow"
 kind = "FUNCTION"
-symbol = "_d3_UpdateParticleSystem"
+symbol = "_d3t_PartUpdSphereFlow"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_UpdateParticleSystem.c"
 
@@ -383133,12 +383133,12 @@ updated_by = "test"
 ["GOLDDE.0x00415ad0"]
 size = 222
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:13:25+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_CreateObjectParticleEffect"
+name = "d3t_PartCreateSphereFlow"
 kind = "FUNCTION"
-symbol = "_d3_CreateObjectParticleEffect"
+symbol = "_d3t_PartCreateSphereFlow"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_CreateObjectParticleEffect.c"
 
@@ -383167,12 +383167,12 @@ measured_at = "2026-12-27T14:14:23+00:00"
 ["GOLDDE.0x00415bb0"]
 size = 723
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:13:25+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_UpdateBloodSprayParticles"
+name = "d3t_PartUpdBlut"
 kind = "FUNCTION"
-symbol = "_d3_UpdateBloodSprayParticles"
+symbol = "_d3t_PartUpdBlut"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3_tools/d3_UpdateBloodSprayParticles.c"
 
@@ -383207,12 +383207,12 @@ updated_by = "test"
 ["GOLDDE.0x00415e90"]
 size = 152
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:13:25+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_SpawnBlutEffect"
+name = "d3t_PartCreateBlut"
 kind = "FUNCTION"
-symbol = "_d3_SpawnBlutEffect"
+symbol = "_d3t_PartCreateBlut"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3_tools/d3_SpawnBlutEffect.c"
 
@@ -383241,12 +383241,12 @@ measured_at = "2026-12-27T14:14:23+00:00"
 ["GOLDDE.0x00415f30"]
 size = 266
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:13:25+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_UpdateExplosionParticles"
+name = "d3t_PartUpdExp"
 kind = "FUNCTION"
-symbol = "_d3_UpdateExplosionParticles"
+symbol = "_d3t_PartUpdExp"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3_tools/d3_UpdateExplosionParticles.c"
 
@@ -383275,12 +383275,12 @@ measured_at = "2026-12-27T14:14:23+00:00"
 ["GOLDDE.0x00416040"]
 size = 509
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:13:25+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_CreateExplosionEmitter"
+name = "d3t_PartCreateExp"
 kind = "FUNCTION"
-symbol = "_d3_CreateExplosionEmitter"
+symbol = "_d3t_PartCreateExp"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3_tools/d3_CreateExplosionEmitter.c"
 
@@ -383309,12 +383309,12 @@ measured_at = "2026-12-27T14:14:23+00:00"
 ["GOLDDE.0x00416240"]
 size = 252
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:13:25+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_UpdateSmokeParticles"
+name = "d3t_PartUpdExpSmoke"
 kind = "FUNCTION"
-symbol = "_d3_UpdateSmokeParticles"
+symbol = "_d3t_PartUpdExpSmoke"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3_tools/d3_UpdateSmokeParticles.c"
 
@@ -383343,12 +383343,12 @@ measured_at = "2026-12-27T14:14:23+00:00"
 ["GOLDDE.0x00416340"]
 size = 527
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:13:25+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_CreateSmokeEmitter"
+name = "d3t_PartCreateExpSmoke"
 kind = "FUNCTION"
-symbol = "_d3_CreateSmokeEmitter"
+symbol = "_d3t_PartCreateExpSmoke"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3_tools/d3_CreateSmokeEmitter.c"
 
@@ -383383,12 +383383,12 @@ updated_by = "test"
 ["GOLDDE.0x00416550"]
 size = 904
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:13:25+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_UpdateRockDebrisParticles"
+name = "d3t_PartUpdExpSpray"
 kind = "FUNCTION"
-symbol = "_d3_UpdateRockDebrisParticles"
+symbol = "_d3t_PartUpdExpSpray"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3_tools/d3_UpdateRockDebrisParticles.c"
 
@@ -383417,12 +383417,12 @@ measured_at = "2026-12-27T14:14:23+00:00"
 ["GOLDDE.0x004168e0"]
 size = 151
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:13:25+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_SpawnRockDebrisEffect"
+name = "d3t_PartCreateExpSpray"
 kind = "FUNCTION"
-symbol = "_d3_SpawnRockDebrisEffect"
+symbol = "_d3t_PartCreateExpSpray"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3_tools/d3_SpawnRockDebrisEffect.c"
 
@@ -383451,12 +383451,12 @@ measured_at = "2026-12-27T14:14:23+00:00"
 ["GOLDDE.0x00416980"]
 size = 1986
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:13:25+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:55:28+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_InitSnowMipMaps"
+name = "d3t_Open"
 kind = "FUNCTION"
-symbol = "_d3_InitSnowMipMaps"
+symbol = "_d3t_Open"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3_tools/d3_InitSnowMipMaps.c"
 
@@ -383491,12 +383491,12 @@ updated_by = "test"
 ["GOLDDE.0x00417150"]
 size = 31
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "StopSonnenstrahlen"
+name = "d3t_FadeOutSun"
 kind = "FUNCTION"
-symbol = "_StopSonnenstrahlen"
+symbol = "_d3t_FadeOutSun"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/sonnenstrahlen.c"
 
@@ -383559,12 +383559,12 @@ measured_at = "2026-12-27T14:14:23+00:00"
 ["GOLDDE.0x00417190"]
 size = 211
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "CreateSonnenstrahlen"
+name = "d3t_CreateSun"
 kind = "FUNCTION"
-symbol = "_CreateSonnenstrahlen"
+symbol = "_d3t_CreateSun"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/sonnenstrahlen.c"
 
@@ -383593,12 +383593,12 @@ measured_at = "2026-12-27T14:14:23+00:00"
 ["GOLDDE.0x00417270"]
 size = 109
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_Smoothstep"
+name = "iHermite"
 kind = "FUNCTION"
-symbol = "_d3_Smoothstep"
+symbol = "_iHermite"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_Smoothstep.c"
 
@@ -383627,12 +383627,12 @@ measured_at = "2026-12-27T14:14:23+00:00"
 ["GOLDDE.0x004172e0"]
 size = 626
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_UpdateSunRays"
+name = "d3t_UpdateSun"
 kind = "FUNCTION"
-symbol = "_d3_UpdateSunRays"
+symbol = "_d3t_UpdateSun"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_UpdateSunRays.c"
 
@@ -383667,12 +383667,12 @@ updated_by = "test"
 ["GOLDDE.0x00417560"]
 size = 90
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_DestroySunRayObject"
+name = "d3t_DestroySun"
 kind = "FUNCTION"
-symbol = "_d3_DestroySunRayObject"
+symbol = "_d3t_DestroySun"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_DestroySunRayObject.c"
 
@@ -383701,12 +383701,12 @@ measured_at = "2026-12-27T14:14:23+00:00"
 ["GOLDDE.0x004175c0"]
 size = 135
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_FreeSlotBufferTables"
+name = "d3t_Close"
 kind = "FUNCTION"
-symbol = "_d3_FreeSlotBufferTables"
+symbol = "_d3t_Close"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_FreeSlotBufferTables.c"
 
@@ -549218,12 +549218,12 @@ measured_at = "2026-12-27T14:09:26+00:00"
 size = 474
 status = "RELOC"
 blocker = "inline __asm block-fill prelude (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:59+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_AnimateObjectToTransform"
+name = "d3t_SetObjectDirect"
 kind = "FUNCTION"
-symbol = "_d3_AnimateObjectToTransform"
+symbol = "_d3t_SetObjectDirect"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_AnimateObjectToTransform.c"
 
@@ -549264,12 +549264,12 @@ updated_by = "test"
 ["GOLDDETL.0x00411580"]
 size = 54
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_AnimateObjectTransform"
+name = "d3t_SetObject"
 kind = "FUNCTION"
-symbol = "_d3_AnimateObjectTransform"
+symbol = "_d3t_SetObject"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_AnimateObjectTransform.c"
 
@@ -549298,12 +549298,12 @@ measured_at = "2026-12-27T14:09:26+00:00"
 ["GOLDDETL.0x004115c0"]
 size = 38
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_AnimateCameraToNode"
+name = "d3t_ZoomOnObject"
 kind = "FUNCTION"
-symbol = "_d3_AnimateCameraToNode"
+symbol = "_d3t_ZoomOnObject"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_AnimateCameraToNode.c"
 
@@ -549332,12 +549332,12 @@ measured_at = "2026-12-27T14:09:26+00:00"
 ["GOLDDETL.0x004115f0"]
 size = 37
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_MatchObjectNameCallback"
+name = "d3t_CheckName"
 kind = "FUNCTION"
-symbol = "_d3_MatchObjectNameCallback"
+symbol = "_d3t_CheckName"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_MatchObjectNameCallback.c"
 
@@ -549366,12 +549366,12 @@ measured_at = "2026-12-27T14:09:26+00:00"
 ["GOLDDETL.0x00411620"]
 size = 90
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_FindSceneObjectByName"
+name = "d3t_FindObject"
 kind = "FUNCTION"
-symbol = "_d3_FindSceneObjectByName"
+symbol = "_d3t_FindObject"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_FindSceneObjectByName.c"
 
@@ -549400,12 +549400,12 @@ measured_at = "2026-12-27T14:09:26+00:00"
 ["GOLDDETL.0x00411680"]
 size = 407
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:55:05+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_ApplyObjectAnimation"
+name = "d3t_StartAnimation"
 kind = "FUNCTION"
-symbol = "_d3_ApplyObjectAnimation"
+symbol = "_d3t_StartAnimation"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ApplyObjectAnimation.c"
 
@@ -549434,12 +549434,12 @@ measured_at = "2026-12-27T14:09:26+00:00"
 ["GOLDDETL.0x00411820"]
 size = 97
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_ClearSlotAnimation"
+name = "d3t_KillAnimation"
 kind = "FUNCTION"
-symbol = "_d3_ClearSlotAnimation"
+symbol = "_d3t_KillAnimation"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ClearSlotAnimation.c"
 
@@ -549468,12 +549468,12 @@ measured_at = "2026-12-27T14:09:26+00:00"
 ["GOLDDETL.0x00411890"]
 size = 63
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_RemoveObjectAnim"
+name = "d3t_KillAllAnimations"
 kind = "FUNCTION"
-symbol = "_d3_RemoveObjectAnim"
+symbol = "_d3t_KillAllAnimations"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_RemoveObjectAnim.c"
 
@@ -549502,12 +549502,12 @@ measured_at = "2026-12-27T14:09:26+00:00"
 ["GOLDDETL.0x004118d0"]
 size = 38
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_FindFreeSceneContext"
+name = "d3t_GetFreeUniverse"
 kind = "FUNCTION"
-symbol = "_d3_FindFreeSceneContext"
+symbol = "_d3t_GetFreeUniverse"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_FindFreeSceneContext.c"
 
@@ -549547,12 +549547,12 @@ updated_by = "verify"
 ["GOLDDETL.0x00411900"]
 size = 39
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_GetContextIndex"
+name = "d3t_GetUniverseByPtr"
 kind = "FUNCTION"
-symbol = "_d3_GetContextIndex"
+symbol = "_d3t_GetUniverseByPtr"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_GetContextIndex.c"
 
@@ -549581,12 +549581,12 @@ measured_at = "2026-12-27T14:09:26+00:00"
 ["GOLDDETL.0x00411930"]
 size = 94
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_UpdateCameraAnimAndSunRays"
+name = "d3t_Update"
 kind = "FUNCTION"
-symbol = "_d3_UpdateCameraAnimAndSunRays"
+symbol = "_d3t_Update"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_UpdateCameraAnimAndSunRays.c"
 
@@ -549615,12 +549615,12 @@ measured_at = "2026-12-27T14:09:26+00:00"
 ["GOLDDETL.0x00411990"]
 size = 158
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_GetObjectVerticalBounds"
+name = "d3t_GetObjectExtentY"
 kind = "FUNCTION"
-symbol = "_d3_GetObjectVerticalBounds"
+symbol = "_d3t_GetObjectExtentY"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_GetObjectVerticalBounds.c"
 
@@ -549649,12 +549649,12 @@ measured_at = "2026-12-27T14:09:26+00:00"
 ["GOLDDETL.0x00411a30"]
 size = 504
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_ComputeObjectFootprintCorners"
+name = "d3t_GetObjectBaseBBox"
 kind = "FUNCTION"
-symbol = "_d3_ComputeObjectFootprintCorners"
+symbol = "_d3t_GetObjectBaseBBox"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ComputeObjectFootprintCorners.c"
 
@@ -549695,12 +549695,12 @@ updated_by = "test"
 ["GOLDDETL.0x00411c30"]
 size = 337
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_ComputeObjectBoundingSphere"
+name = "d3t_GetObjectRadius"
 kind = "FUNCTION"
-symbol = "_d3_ComputeObjectBoundingSphere"
+symbol = "_d3t_GetObjectRadius"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ComputeObjectBoundingSphere.c"
 
@@ -549729,12 +549729,12 @@ measured_at = "2026-12-27T14:09:26+00:00"
 ["GOLDDETL.0x00411d90"]
 size = 143
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_ScanMapRowMinMax"
+name = "d3t_GetFloorHeightInLine"
 kind = "FUNCTION"
-symbol = "_d3_ScanMapRowMinMax"
+symbol = "_d3t_GetFloorHeightInLine"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ScanMapRowMinMax.c"
 
@@ -549763,12 +549763,12 @@ measured_at = "2026-12-27T14:09:26+00:00"
 ["GOLDDETL.0x00411e20"]
 size = 974
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_ComputeTriangleHeightRange"
+name = "d3t_GetFloorHeightInTri"
 kind = "FUNCTION"
-symbol = "_d3_ComputeTriangleHeightRange"
+symbol = "_d3t_GetFloorHeightInTri"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ScanMapRowMinMax.c"
 
@@ -549809,12 +549809,12 @@ updated_by = "test"
 ["GOLDDETL.0x004121f0"]
 size = 205
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_ComputeQuadHeightRange"
+name = "d3t_GetFloorHeightInQuad"
 kind = "FUNCTION"
-symbol = "_d3_ComputeQuadHeightRange"
+symbol = "_d3t_GetFloorHeightInQuad"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ComputeQuadHeightRange.c"
 
@@ -549849,12 +549849,12 @@ updated_by = "test"
 ["GOLDDETL.0x004122c0"]
 size = 229
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_SampleAverageTerrainHeight"
+name = "d3t_GetFloorHeight"
 kind = "FUNCTION"
-symbol = "_d3_SampleAverageTerrainHeight"
+symbol = "_d3t_GetFloorHeight"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_SampleAverageTerrainHeight.c"
 
@@ -549895,12 +549895,12 @@ updated_by = "test"
 ["GOLDDETL.0x004123b0"]
 size = 425
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_TestTriangleBoxOverlap"
+name = "d3t_IsFaceBelowBBox"
 kind = "FUNCTION"
-symbol = "_d3_TestTriangleBoxOverlap"
+symbol = "_d3t_IsFaceBelowBBox"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_TestTriangleBoxOverlap.c"
 
@@ -549935,12 +549935,12 @@ updated_by = "test"
 ["GOLDDETL.0x00412560"]
 size = 1022
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_AccumulateMeshHeightRange"
+name = "d3t_IntersectObjects"
 kind = "FUNCTION"
-symbol = "_d3_AccumulateMeshHeightRange"
+symbol = "_d3t_IntersectObjects"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_AccumulateMeshHeightRange.c"
 
@@ -549969,12 +549969,12 @@ measured_at = "2026-12-27T14:09:26+00:00"
 ["GOLDDETL.0x00412960"]
 size = 1141
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_AlignObjectToTerrain"
+name = "d3t_DropObject"
 kind = "FUNCTION"
-symbol = "_d3_AlignObjectToTerrain"
+symbol = "_d3t_DropObject"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_AlignObjectToTerrain.c"
 
@@ -550009,12 +550009,12 @@ updated_by = "test"
 ["GOLDDETL.0x00412de0"]
 size = 296
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_ExpandObjectWorldBounds"
+name = "d3t_CalcBBoxAlongAxisRec"
 kind = "FUNCTION"
-symbol = "_d3_ExpandObjectWorldBounds"
+symbol = "_d3t_CalcBBoxAlongAxisRec"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ExpandObjectWorldBounds.c"
 
@@ -550083,12 +550083,12 @@ measured_at = "2026-12-27T14:09:26+00:00"
 ["GOLDDETL.0x00413060"]
 size = 299
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_CalcObjectWorldBounds"
+name = "d3t_CalcBBoxAlongAxis"
 kind = "FUNCTION"
-symbol = "_d3_CalcObjectWorldBounds"
+symbol = "_d3t_CalcBBoxAlongAxis"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_CalcObjectWorldBounds.c"
 
@@ -550123,12 +550123,12 @@ updated_by = "test"
 ["GOLDDETL.0x00413190"]
 size = 71
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_SetObjectColorRgb"
+name = "d3t_HighlightObjectColored"
 kind = "FUNCTION"
-symbol = "_d3_SetObjectColorRgb"
+symbol = "_d3t_HighlightObjectColored"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_SetObjectColorRgb.c"
 
@@ -550157,12 +550157,12 @@ measured_at = "2026-12-27T14:09:26+00:00"
 ["GOLDDETL.0x004131e0"]
 size = 57
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_SetObjectGreyTint"
+name = "d3t_HighlightObject"
 kind = "FUNCTION"
-symbol = "_d3_SetObjectGreyTint"
+symbol = "_d3t_HighlightObject"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_SetObjectGreyTint.c"
 
@@ -550191,12 +550191,12 @@ measured_at = "2026-12-27T14:09:26+00:00"
 ["GOLDDETL.0x00413220"]
 size = 31
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_SetObjectColorBytes"
+name = "HighlightColoredHelper"
 kind = "FUNCTION"
-symbol = "_d3_SetObjectColorBytes"
+symbol = "_HighlightColoredHelper"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_SetObjectColorBytes.c"
 
@@ -550225,12 +550225,12 @@ measured_at = "2026-12-27T14:09:26+00:00"
 ["GOLDDETL.0x00413240"]
 size = 131
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_SetSubtreeColor"
+name = "d3t_HighlightObjectTreeColored"
 kind = "FUNCTION"
-symbol = "_d3_SetSubtreeColor"
+symbol = "_d3t_HighlightObjectTreeColored"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_SetSubtreeColor.c"
 
@@ -550259,12 +550259,12 @@ measured_at = "2026-12-27T14:09:26+00:00"
 ["GOLDDETL.0x004132d0"]
 size = 651
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:55:41+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_StartCameraFlight"
+name = "d3t_CameraFly"
 kind = "FUNCTION"
-symbol = "_d3_StartCameraFlight"
+symbol = "_d3t_CameraFly"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_StartCameraFlight.c"
 
@@ -550299,12 +550299,12 @@ updated_by = "test"
 ["GOLDDETL.0x00413560"]
 size = 416
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:55:13+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_CreateFlightAnimation"
+name = "d3t_ObjectFlight"
 kind = "FUNCTION"
-symbol = "_d3_CreateFlightAnimation"
+symbol = "_d3t_ObjectFlight"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_CreateFlightAnimation.c"
 
@@ -550372,12 +550372,12 @@ measured_at = "2026-12-27T14:09:26+00:00"
 ["GOLDDETL.0x00413710"]
 size = 451
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:13:25+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_CreateRain"
+name = "d3t_CreateRain"
 kind = "FUNCTION"
-symbol = "_d3_CreateRain"
+symbol = "_d3t_CreateRain"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3_tools/d3_CreateRain.c"
 
@@ -550406,12 +550406,12 @@ measured_at = "2026-12-27T14:09:26+00:00"
 ["GOLDDETL.0x004138e0"]
 size = 43
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:13:25+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_DestroyRain"
+name = "d3t_DeleteRain"
 kind = "FUNCTION"
-symbol = "_d3_DestroyRain"
+symbol = "_d3t_DeleteRain"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3_tools/d3_DestroyRain.c"
 
@@ -550440,12 +550440,12 @@ measured_at = "2026-12-27T14:09:26+00:00"
 ["GOLDDETL.0x00413910"]
 size = 509
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:13:25+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_SetRainEffectOptions"
+name = "d3t_SetRain"
 kind = "FUNCTION"
-symbol = "_d3_SetRainEffectOptions"
+symbol = "_d3t_SetRain"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3_tools/d3_SetRainEffectOptions.c"
 
@@ -550480,12 +550480,12 @@ updated_by = "test"
 ["GOLDDETL.0x00413b10"]
 size = 1627
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:13:25+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_UpdateRain"
+name = "d3t_UpdateRain"
 kind = "FUNCTION"
-symbol = "_d3_UpdateRain"
+symbol = "_d3t_UpdateRain"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_UpdateRain.c"
 
@@ -550532,12 +550532,12 @@ updated_by = "test"
 ["GOLDDETL.0x00414170"]
 size = 739
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:13:25+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_RenderRainLines"
+name = "d3t_DrawRain"
 kind = "FUNCTION"
-symbol = "_d3_RenderRainLines"
+symbol = "_d3t_DrawRain"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3_tools/d3_RenderRainLines.c"
 
@@ -550567,12 +550567,12 @@ measured_at = "2026-12-27T14:09:26+00:00"
 size = 605
 status = "RELOC"
 blocker = "Shared definition; GOLDTL blocker of the same definition applies: inline-asm block-fill prelude (codegen-walls 6b): no msvc6 C spelling emits it"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:13:25+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:55:23+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_CreateSnowEffect"
+name = "d3t_CreateSnow"
 kind = "FUNCTION"
-symbol = "_d3_CreateSnowEffect"
+symbol = "_d3t_CreateSnow"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3_tools/d3_CreateSnowEffect.c"
 
@@ -550601,12 +550601,12 @@ measured_at = "2026-12-27T14:09:26+00:00"
 ["GOLDDETL.0x004146c0"]
 size = 58
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:13:25+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_DestroySnowEffect"
+name = "d3t_DeleteSnow"
 kind = "FUNCTION"
-symbol = "_d3_DestroySnowEffect"
+symbol = "_d3t_DeleteSnow"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3_tools/d3_DestroySnowEffect.c"
 
@@ -550635,12 +550635,12 @@ measured_at = "2026-12-27T14:09:26+00:00"
 ["GOLDDETL.0x00414700"]
 size = 572
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:13:25+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_SetSnowEffectOptions"
+name = "d3t_SetSnow"
 kind = "FUNCTION"
-symbol = "_d3_SetSnowEffectOptions"
+symbol = "_d3t_SetSnow"
 similarity = 95.882352
 moved_from = "src/Develop/Units/d3_tools/d3_SetSnowEffectOptions.c"
 
@@ -550693,12 +550693,12 @@ updated_by = "test"
 ["GOLDDETL.0x00414940"]
 size = 1244
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:13:25+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_UpdateSnowFlakes"
+name = "d3t_UpdateSnow"
 kind = "FUNCTION"
-symbol = "_d3_UpdateSnowFlakes"
+symbol = "_d3t_UpdateSnow"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3_tools/d3_UpdateSnowFlakes.c"
 
@@ -550746,11 +550746,11 @@ updated_by = "test"
 size = 815
 status = "RELOC"
 updated_by = "rename"
-updated_at = "2026-12-26T04:26:08+00:00"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_UpdateAndRenderSnow"
+name = "d3t_DrawSnow"
 kind = "FUNCTION"
-symbol = "_d3_UpdateAndRenderSnow"
+symbol = "_d3t_DrawSnow"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3_tools/d3_RenderSnowLines.c"
 
@@ -550779,12 +550779,12 @@ measured_at = "2026-12-27T14:09:26+00:00"
 ["GOLDDETL.0x00415150"]
 size = 1065
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:13:25+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_UpdateParticleSystem"
+name = "d3t_PartUpdSphereFlow"
 kind = "FUNCTION"
-symbol = "_d3_UpdateParticleSystem"
+symbol = "_d3t_PartUpdSphereFlow"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_UpdateParticleSystem.c"
 
@@ -550831,12 +550831,12 @@ updated_by = "test"
 ["GOLDDETL.0x00415580"]
 size = 228
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:13:25+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_CreateObjectParticleEffect"
+name = "d3t_PartCreateSphereFlow"
 kind = "FUNCTION"
-symbol = "_d3_CreateObjectParticleEffect"
+symbol = "_d3t_PartCreateSphereFlow"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_CreateObjectParticleEffect.c"
 
@@ -550865,12 +550865,12 @@ measured_at = "2026-12-27T14:09:26+00:00"
 ["GOLDDETL.0x00415670"]
 size = 723
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:13:25+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_UpdateBloodSprayParticles"
+name = "d3t_PartUpdBlut"
 kind = "FUNCTION"
-symbol = "_d3_UpdateBloodSprayParticles"
+symbol = "_d3t_PartUpdBlut"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3_tools/d3_UpdateBloodSprayParticles.c"
 
@@ -550899,12 +550899,12 @@ measured_at = "2026-12-27T14:09:26+00:00"
 ["GOLDDETL.0x00415950"]
 size = 152
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:13:25+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_SpawnBlutEffect"
+name = "d3t_PartCreateBlut"
 kind = "FUNCTION"
-symbol = "_d3_SpawnBlutEffect"
+symbol = "_d3t_PartCreateBlut"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3_tools/d3_SpawnBlutEffect.c"
 
@@ -550933,12 +550933,12 @@ measured_at = "2026-12-27T14:09:26+00:00"
 ["GOLDDETL.0x004159f0"]
 size = 266
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:13:25+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_UpdateExplosionParticles"
+name = "d3t_PartUpdExp"
 kind = "FUNCTION"
-symbol = "_d3_UpdateExplosionParticles"
+symbol = "_d3t_PartUpdExp"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3_tools/d3_UpdateExplosionParticles.c"
 
@@ -550967,12 +550967,12 @@ measured_at = "2026-12-27T14:09:26+00:00"
 ["GOLDDETL.0x00415b00"]
 size = 509
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:13:25+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_CreateExplosionEmitter"
+name = "d3t_PartCreateExp"
 kind = "FUNCTION"
-symbol = "_d3_CreateExplosionEmitter"
+symbol = "_d3t_PartCreateExp"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3_tools/d3_CreateExplosionEmitter.c"
 
@@ -551007,12 +551007,12 @@ updated_by = "test"
 ["GOLDDETL.0x00415d00"]
 size = 252
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:13:25+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_UpdateSmokeParticles"
+name = "d3t_PartUpdExpSmoke"
 kind = "FUNCTION"
-symbol = "_d3_UpdateSmokeParticles"
+symbol = "_d3t_PartUpdExpSmoke"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3_tools/d3_UpdateSmokeParticles.c"
 
@@ -551041,12 +551041,12 @@ measured_at = "2026-12-27T14:09:26+00:00"
 ["GOLDDETL.0x00415e00"]
 size = 527
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:13:25+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_CreateSmokeEmitter"
+name = "d3t_PartCreateExpSmoke"
 kind = "FUNCTION"
-symbol = "_d3_CreateSmokeEmitter"
+symbol = "_d3t_PartCreateExpSmoke"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3_tools/d3_CreateSmokeEmitter.c"
 
@@ -551087,12 +551087,12 @@ updated_by = "test"
 ["GOLDDETL.0x00416010"]
 size = 904
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:13:25+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_UpdateRockDebrisParticles"
+name = "d3t_PartUpdExpSpray"
 kind = "FUNCTION"
-symbol = "_d3_UpdateRockDebrisParticles"
+symbol = "_d3t_PartUpdExpSpray"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3_tools/d3_UpdateRockDebrisParticles.c"
 
@@ -551127,12 +551127,12 @@ updated_by = "test"
 ["GOLDDETL.0x004163a0"]
 size = 151
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:13:25+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_SpawnRockDebrisEffect"
+name = "d3t_PartCreateExpSpray"
 kind = "FUNCTION"
-symbol = "_d3_SpawnRockDebrisEffect"
+symbol = "_d3t_PartCreateExpSpray"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3_tools/d3_SpawnRockDebrisEffect.c"
 
@@ -551287,12 +551287,12 @@ measured_at = "2026-12-27T14:09:26+00:00"
 ["GOLDDETL.0x004164d0"]
 size = 31
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "StopSonnenstrahlen"
+name = "d3t_FadeOutSun"
 kind = "FUNCTION"
-symbol = "_StopSonnenstrahlen"
+symbol = "_d3t_FadeOutSun"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/sonnenstrahlen.c"
 
@@ -551355,12 +551355,12 @@ measured_at = "2026-12-27T14:09:26+00:00"
 ["GOLDDETL.0x00416510"]
 size = 211
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "CreateSonnenstrahlen"
+name = "d3t_CreateSun"
 kind = "FUNCTION"
-symbol = "_CreateSonnenstrahlen"
+symbol = "_d3t_CreateSun"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/sonnenstrahlen.c"
 
@@ -551389,12 +551389,12 @@ measured_at = "2026-12-27T14:09:26+00:00"
 ["GOLDDETL.0x004165f0"]
 size = 109
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_Smoothstep"
+name = "iHermite"
 kind = "FUNCTION"
-symbol = "_d3_Smoothstep"
+symbol = "_iHermite"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_Smoothstep.c"
 
@@ -551423,12 +551423,12 @@ measured_at = "2026-12-27T14:09:26+00:00"
 ["GOLDDETL.0x00416660"]
 size = 626
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_UpdateSunRays"
+name = "d3t_UpdateSun"
 kind = "FUNCTION"
-symbol = "_d3_UpdateSunRays"
+symbol = "_d3t_UpdateSun"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_UpdateSunRays.c"
 
@@ -551463,12 +551463,12 @@ updated_by = "test"
 ["GOLDDETL.0x004168e0"]
 size = 90
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_DestroySunRayObject"
+name = "d3t_DestroySun"
 kind = "FUNCTION"
-symbol = "_d3_DestroySunRayObject"
+symbol = "_d3t_DestroySun"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_DestroySunRayObject.c"
 
@@ -743305,11 +743305,11 @@ updated_by = "verify"
 size = 474
 status = "EXACT"
 blocker = "inline __asm block-fill prelude (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:59+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-symbol = "_d3_AnimateObjectToTransform"
-name = "d3_AnimateObjectToTransform"
+symbol = "_d3t_SetObjectDirect"
+name = "d3t_SetObjectDirect"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d3/d3_AnimateObjectToTransform.c"
 
@@ -743358,12 +743358,12 @@ updated_by = "verify"
 ["GOLDTL.0x00412cf0"]
 size = 54
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-symbol = "_d3_AnimateObjectTransform"
+symbol = "_d3t_SetObject"
 kind = "FUNCTION"
-name = "d3_AnimateObjectTransform"
+name = "d3t_SetObject"
 moved_from = "src/Develop/Units/d3/d3_AnimateObjectTransform.c"
 
 ["GOLDTL.0x00412cf0".verification]
@@ -743435,12 +743435,12 @@ updated_by = "verify"
 ["GOLDTL.0x00412e50"]
 size = 38
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-symbol = "_d3_AnimateCameraToNode"
+symbol = "_d3t_ZoomOnObject"
 kind = "FUNCTION"
-name = "d3_AnimateCameraToNode"
+name = "d3t_ZoomOnObject"
 moved_from = "src/Develop/Units/d3/d3_AnimateCameraToNode.c"
 
 ["GOLDTL.0x00412e50".verification]
@@ -743470,12 +743470,12 @@ updated_by = "verify"
 ["GOLDTL.0x00412e80"]
 size = 37
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-symbol = "_d3_MatchObjectNameCallback"
+symbol = "_d3t_CheckName"
 kind = "FUNCTION"
-name = "d3_MatchObjectNameCallback"
+name = "d3t_CheckName"
 moved_from = "src/Develop/Units/d3/d3_MatchObjectNameCallback.c"
 
 ["GOLDTL.0x00412e80".verification]
@@ -743505,12 +743505,12 @@ updated_by = "verify"
 ["GOLDTL.0x00412eb0"]
 size = 90
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-symbol = "_d3_FindSceneObjectByName"
+symbol = "_d3t_FindObject"
 kind = "FUNCTION"
-name = "d3_FindSceneObjectByName"
+name = "d3t_FindObject"
 moved_from = "src/Develop/Units/d3/d3_FindSceneObjectByName.c"
 
 ["GOLDTL.0x00412eb0".verification]
@@ -743540,11 +743540,11 @@ updated_by = "verify"
 ["GOLDTL.0x00412f10"]
 size = 407
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:55:05+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-symbol = "_d3_ApplyObjectAnimation"
-name = "d3_ApplyObjectAnimation"
+symbol = "_d3t_StartAnimation"
+name = "d3t_StartAnimation"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d3/d3_ApplyObjectAnimation.c"
 
@@ -743667,12 +743667,12 @@ measured_at = "2026-10-23T09:43:39+00:00"
 ["GOLDTL.0x004130b0"]
 size = 97
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-symbol = "_d3_ClearSlotAnimation"
+symbol = "_d3t_KillAnimation"
 kind = "FUNCTION"
-name = "d3_ClearSlotAnimation"
+name = "d3t_KillAnimation"
 moved_from = "src/Develop/Units/d3/d3_ClearSlotAnimation.c"
 
 ["GOLDTL.0x004130b0".verification]
@@ -743702,12 +743702,12 @@ updated_by = "verify"
 ["GOLDTL.0x00413120"]
 size = 63
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-symbol = "_d3_RemoveObjectAnim"
+symbol = "_d3t_KillAllAnimations"
 kind = "FUNCTION"
-name = "d3_RemoveObjectAnim"
+name = "d3t_KillAllAnimations"
 moved_from = "src/Develop/Units/d3/d3_RemoveObjectAnim.c"
 
 ["GOLDTL.0x00413120".verification]
@@ -743737,12 +743737,12 @@ updated_by = "verify"
 ["GOLDTL.0x00413160"]
 size = 38
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-symbol = "_d3_FindFreeSceneContext"
+symbol = "_d3t_GetFreeUniverse"
 kind = "FUNCTION"
-name = "d3_FindFreeSceneContext"
+name = "d3t_GetFreeUniverse"
 moved_from = "src/Develop/Units/d3/d3_FindFreeSceneContext.c"
 
 ["GOLDTL.0x00413160".verification]
@@ -743778,12 +743778,12 @@ updated_by = "verify"
 ["GOLDTL.0x00413190"]
 size = 39
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-symbol = "_d3_GetContextIndex"
+symbol = "_d3t_GetUniverseByPtr"
 kind = "FUNCTION"
-name = "d3_GetContextIndex"
+name = "d3t_GetUniverseByPtr"
 moved_from = "src/Develop/Units/d3/d3_GetContextIndex.c"
 
 ["GOLDTL.0x00413190".verification]
@@ -743978,12 +743978,12 @@ updated_by = "verify"
 ["GOLDTL.0x00413380"]
 size = 94
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-symbol = "_d3_UpdateCameraAnimAndSunRays"
+symbol = "_d3t_Update"
 kind = "FUNCTION"
-name = "d3_UpdateCameraAnimAndSunRays"
+name = "d3t_Update"
 moved_from = "src/Develop/Units/d3/d3_UpdateCameraAnimAndSunRays.c"
 
 ["GOLDTL.0x00413380".verification]
@@ -744013,12 +744013,12 @@ updated_by = "verify"
 ["GOLDTL.0x004133e0"]
 size = 158
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-symbol = "_d3_GetObjectVerticalBounds"
+symbol = "_d3t_GetObjectExtentY"
 kind = "FUNCTION"
-name = "d3_GetObjectVerticalBounds"
+name = "d3t_GetObjectExtentY"
 moved_from = "src/Develop/Units/d3/d3_GetObjectVerticalBounds.c"
 
 ["GOLDTL.0x004133e0".verification]
@@ -744072,11 +744072,11 @@ updated_by = "verify"
 ["GOLDTL.0x00413480"]
 size = 504
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-symbol = "_d3_ComputeObjectFootprintCorners"
-name = "d3_ComputeObjectFootprintCorners"
+symbol = "_d3t_GetObjectBaseBBox"
+name = "d3t_GetObjectBaseBBox"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d3/d3_ComputeObjectFootprintCorners.c"
 
@@ -744125,12 +744125,12 @@ updated_by = "verify"
 ["GOLDTL.0x00413680"]
 size = 337
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-symbol = "_d3_ComputeObjectBoundingSphere"
+symbol = "_d3t_GetObjectRadius"
 kind = "FUNCTION"
-name = "d3_ComputeObjectBoundingSphere"
+name = "d3t_GetObjectRadius"
 moved_from = "src/Develop/Units/d3/d3_ComputeObjectBoundingSphere.c"
 
 ["GOLDTL.0x00413680".verification]
@@ -744160,12 +744160,12 @@ updated_by = "verify"
 ["GOLDTL.0x004137e0"]
 size = 143
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-symbol = "_d3_ScanMapRowMinMax"
+symbol = "_d3t_GetFloorHeightInLine"
 kind = "FUNCTION"
-name = "d3_ScanMapRowMinMax"
+name = "d3t_GetFloorHeightInLine"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ScanMapRowMinMax.c"
 
@@ -744206,11 +744206,11 @@ updated_by = "verify"
 ["GOLDTL.0x00413870"]
 size = 974
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-symbol = "_d3_ComputeTriangleHeightRange"
-name = "d3_ComputeTriangleHeightRange"
+symbol = "_d3t_GetFloorHeightInTri"
+name = "d3t_GetFloorHeightInTri"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d3/d3_ScanMapRowMinMax.c"
 
@@ -744259,12 +744259,12 @@ updated_by = "verify"
 ["GOLDTL.0x00413c40"]
 size = 205
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-symbol = "_d3_ComputeQuadHeightRange"
+symbol = "_d3t_GetFloorHeightInQuad"
 kind = "FUNCTION"
-name = "d3_ComputeQuadHeightRange"
+name = "d3t_GetFloorHeightInQuad"
 moved_from = "src/Develop/Units/d3/d3_ComputeQuadHeightRange.c"
 
 ["GOLDTL.0x00413c40".verification]
@@ -744324,12 +744324,12 @@ updated_by = "verify"
 ["GOLDTL.0x00413d10"]
 size = 229
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-symbol = "_d3_SampleAverageTerrainHeight"
+symbol = "_d3t_GetFloorHeight"
 kind = "FUNCTION"
-name = "d3_SampleAverageTerrainHeight"
+name = "d3t_GetFloorHeight"
 moved_from = "src/Develop/Units/d3/d3_SampleAverageTerrainHeight.c"
 
 ["GOLDTL.0x00413d10".verification]
@@ -744413,11 +744413,11 @@ updated_by = "verify"
 ["GOLDTL.0x00413e00"]
 size = 425
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-symbol = "_d3_TestTriangleBoxOverlap"
-name = "d3_TestTriangleBoxOverlap"
+symbol = "_d3t_IsFaceBelowBBox"
+name = "d3t_IsFaceBelowBBox"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_TestTriangleBoxOverlap.c"
@@ -744465,11 +744465,11 @@ updated_by = "test"
 ["GOLDTL.0x00413fb0"]
 size = 1022
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-symbol = "_d3_AccumulateMeshHeightRange"
-name = "d3_AccumulateMeshHeightRange"
+symbol = "_d3t_IntersectObjects"
+name = "d3t_IntersectObjects"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d3/d3_AccumulateMeshHeightRange.c"
 
@@ -744518,11 +744518,11 @@ updated_by = "verify"
 ["GOLDTL.0x004143b0"]
 size = 1141
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-symbol = "_d3_AlignObjectToTerrain"
-name = "d3_AlignObjectToTerrain"
+symbol = "_d3t_DropObject"
+name = "d3t_DropObject"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d3/d3_AlignObjectToTerrain.c"
 
@@ -744571,11 +744571,11 @@ updated_by = "verify"
 ["GOLDTL.0x00414830"]
 size = 296
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-symbol = "_d3_ExpandObjectWorldBounds"
-name = "d3_ExpandObjectWorldBounds"
+symbol = "_d3t_CalcBBoxAlongAxisRec"
+name = "d3t_CalcBBoxAlongAxisRec"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d3/d3_ExpandObjectWorldBounds.c"
 
@@ -744665,11 +744665,11 @@ updated_by = "verify"
 ["GOLDTL.0x00414ab0"]
 size = 299
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-symbol = "_d3_CalcObjectWorldBounds"
-name = "d3_CalcObjectWorldBounds"
+symbol = "_d3t_CalcBBoxAlongAxis"
+name = "d3t_CalcBBoxAlongAxis"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d3/d3_CalcObjectWorldBounds.c"
 
@@ -744718,12 +744718,12 @@ updated_by = "verify"
 ["GOLDTL.0x00414be0"]
 size = 71
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-symbol = "_d3_SetObjectColorRgb"
+symbol = "_d3t_HighlightObjectColored"
 kind = "FUNCTION"
-name = "d3_SetObjectColorRgb"
+name = "d3t_HighlightObjectColored"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_SetObjectColorRgb.c"
 
@@ -744752,12 +744752,12 @@ measured_at = "2026-12-27T14:07:18+00:00"
 ["GOLDTL.0x00414c30"]
 size = 57
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-symbol = "_d3_SetObjectGreyTint"
+symbol = "_d3t_HighlightObject"
 kind = "FUNCTION"
-name = "d3_SetObjectGreyTint"
+name = "d3t_HighlightObject"
 moved_from = "src/Develop/Units/d3/d3_SetObjectGreyTint.c"
 
 ["GOLDTL.0x00414c30".verification]
@@ -745051,12 +745051,12 @@ updated_by = "verify"
 ["GOLDTL.0x00414c70"]
 size = 31
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-symbol = "_d3_SetObjectColorBytes"
+symbol = "_HighlightColoredHelper"
 kind = "FUNCTION"
-name = "d3_SetObjectColorBytes"
+name = "HighlightColoredHelper"
 moved_from = "src/Develop/Units/d3/d3_SetObjectColorBytes.c"
 
 ["GOLDTL.0x00414c70".verification]
@@ -745338,12 +745338,12 @@ updated_by = "verify"
 ["GOLDTL.0x00414c90"]
 size = 131
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-symbol = "_d3_SetSubtreeColor"
+symbol = "_d3t_HighlightObjectTreeColored"
 kind = "FUNCTION"
-name = "d3_SetSubtreeColor"
+name = "d3t_HighlightObjectTreeColored"
 moved_from = "src/Develop/Units/d3/d3_SetSubtreeColor.c"
 
 ["GOLDTL.0x00414c90".verification]
@@ -745385,11 +745385,11 @@ updated_by = "verify"
 ["GOLDTL.0x00414d20"]
 size = 651
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:55:41+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-symbol = "_d3_StartCameraFlight"
-name = "d3_StartCameraFlight"
+symbol = "_d3t_CameraFly"
+name = "d3t_CameraFly"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d3/d3_StartCameraFlight.c"
 
@@ -745432,11 +745432,11 @@ updated_by = "verify"
 ["GOLDTL.0x00414fb0"]
 size = 416
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:55:13+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-symbol = "_d3_CreateFlightAnimation"
-name = "d3_CreateFlightAnimation"
+symbol = "_d3t_ObjectFlight"
+name = "d3t_ObjectFlight"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d3/d3_CreateFlightAnimation.c"
 
@@ -745567,12 +745567,12 @@ updated_by = "verify"
 ["GOLDTL.0x00415300"]
 size = 1
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_InflateObjectTree"
+name = "d3t_InflateGroup"
 kind = "FUNCTION"
-symbol = "_d3_InflateObjectTree"
+symbol = "_d3t_InflateGroup"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_InflateObjectTree.c"
 
@@ -745601,11 +745601,11 @@ measured_at = "2026-12-27T14:07:18+00:00"
 ["GOLDTL.0x00415310"]
 size = 451
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-symbol = "_d3_CreateRain"
-name = "d3_CreateRain"
+symbol = "_d3t_CreateRain"
+name = "d3t_CreateRain"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d3_tools/d3_CreateRain.c"
 
@@ -745654,12 +745654,12 @@ updated_by = "verify"
 ["GOLDTL.0x004154e0"]
 size = 43
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-symbol = "_d3_DestroyRain"
+symbol = "_d3t_DeleteRain"
 kind = "FUNCTION"
-name = "d3_DestroyRain"
+name = "d3t_DeleteRain"
 moved_from = "src/Develop/Units/d3_tools/d3_DestroyRain.c"
 
 ["GOLDTL.0x004154e0".verification]
@@ -745689,11 +745689,11 @@ updated_by = "verify"
 ["GOLDTL.0x00415510"]
 size = 509
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-symbol = "_d3_SetRainEffectOptions"
-name = "d3_SetRainEffectOptions"
+symbol = "_d3t_SetRain"
+name = "d3t_SetRain"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d3_tools/d3_SetRainEffectOptions.c"
 
@@ -745742,11 +745742,11 @@ updated_by = "verify"
 ["GOLDTL.0x00415710"]
 size = 1627
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-symbol = "_d3_UpdateRain"
-name = "d3_UpdateRain"
+symbol = "_d3t_UpdateRain"
+name = "d3t_UpdateRain"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d3/d3_UpdateRain.c"
 
@@ -745801,12 +745801,12 @@ updated_by = "verify"
 ["GOLDTL.0x00415d70"]
 size = 739
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-symbol = "_d3_RenderRainLines"
+symbol = "_d3t_DrawRain"
 kind = "FUNCTION"
-name = "d3_RenderRainLines"
+name = "d3t_DrawRain"
 moved_from = "src/Develop/Units/d3_tools/d3_RenderRainLines.c"
 
 ["GOLDTL.0x00415d70".verification]
@@ -745861,12 +745861,12 @@ updated_by = "verify"
 size = 605
 status = "EXACT"
 blocker = "inline-asm block-fill prelude (codegen-walls 6b): no msvc6 C spelling emits it"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:55:23+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-symbol = "_d3_CreateSnowEffect"
+symbol = "_d3t_CreateSnow"
 kind = "FUNCTION"
-name = "d3_CreateSnowEffect"
+name = "d3t_CreateSnow"
 moved_from = "src/Develop/Units/d3_tools/d3_CreateSnowEffect.c"
 
 ["GOLDTL.0x00416060".verification]
@@ -745896,12 +745896,12 @@ updated_by = "verify"
 ["GOLDTL.0x004162c0"]
 size = 58
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-symbol = "_d3_DestroySnowEffect"
+symbol = "_d3t_DeleteSnow"
 kind = "FUNCTION"
-name = "d3_DestroySnowEffect"
+name = "d3t_DeleteSnow"
 moved_from = "src/Develop/Units/d3_tools/d3_DestroySnowEffect.c"
 
 ["GOLDTL.0x004162c0".verification]
@@ -745931,11 +745931,11 @@ updated_by = "verify"
 ["GOLDTL.0x00416300"]
 size = 572
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-symbol = "_d3_SetSnowEffectOptions"
-name = "d3_SetSnowEffectOptions"
+symbol = "_d3t_SetSnow"
+name = "d3t_SetSnow"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d3_tools/d3_SetSnowEffectOptions.c"
 
@@ -746008,11 +746008,11 @@ updated_by = "verify"
 ["GOLDTL.0x00416540"]
 size = 1244
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-symbol = "_d3_UpdateSnowFlakes"
-name = "d3_UpdateSnowFlakes"
+symbol = "_d3t_UpdateSnow"
+name = "d3t_UpdateSnow"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d3_tools/d3_UpdateSnowFlakes.c"
 
@@ -746067,11 +746067,11 @@ updated_by = "verify"
 ["GOLDTL.0x00416a20"]
 size = 815
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-symbol = "_d3_UpdateAndRenderSnow"
-name = "d3_UpdateAndRenderSnow"
+symbol = "_d3t_DrawSnow"
+name = "d3t_DrawSnow"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d3_tools/d3_RenderSnowLines.c"
 
@@ -746144,11 +746144,11 @@ updated_by = "verify"
 ["GOLDTL.0x00416d50"]
 size = 1065
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-symbol = "_d3_UpdateParticleSystem"
-name = "d3_UpdateParticleSystem"
+symbol = "_d3t_PartUpdSphereFlow"
+name = "d3t_PartUpdSphereFlow"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d3/d3_UpdateParticleSystem.c"
 
@@ -746209,12 +746209,12 @@ updated_by = "verify"
 ["GOLDTL.0x00417180"]
 size = 228
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-symbol = "_d3_CreateObjectParticleEffect"
+symbol = "_d3t_PartCreateSphereFlow"
 kind = "FUNCTION"
-name = "d3_CreateObjectParticleEffect"
+name = "d3t_PartCreateSphereFlow"
 moved_from = "src/Develop/Units/d3/d3_CreateObjectParticleEffect.c"
 
 ["GOLDTL.0x00417180".verification]
@@ -746460,11 +746460,11 @@ updated_by = "verify"
 ["GOLDTL.0x00417870"]
 size = 723
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-symbol = "_d3_UpdateBloodSprayParticles"
-name = "d3_UpdateBloodSprayParticles"
+symbol = "_d3t_PartUpdBlut"
+name = "d3t_PartUpdBlut"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d3_tools/d3_UpdateBloodSprayParticles.c"
 
@@ -746507,12 +746507,12 @@ updated_by = "verify"
 ["GOLDTL.0x00417b50"]
 size = 152
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-symbol = "_d3_SpawnBlutEffect"
+symbol = "_d3t_PartCreateBlut"
 kind = "FUNCTION"
-name = "d3_SpawnBlutEffect"
+name = "d3t_PartCreateBlut"
 moved_from = "src/Develop/Units/d3_tools/d3_SpawnBlutEffect.c"
 
 ["GOLDTL.0x00417b50".verification]
@@ -746542,12 +746542,12 @@ updated_by = "verify"
 ["GOLDTL.0x00417bf0"]
 size = 266
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-symbol = "_d3_UpdateExplosionParticles"
+symbol = "_d3t_PartUpdExp"
 kind = "FUNCTION"
-name = "d3_UpdateExplosionParticles"
+name = "d3t_PartUpdExp"
 moved_from = "src/Develop/Units/d3_tools/d3_UpdateExplosionParticles.c"
 
 ["GOLDTL.0x00417bf0".verification]
@@ -746577,11 +746577,11 @@ updated_by = "verify"
 ["GOLDTL.0x00417d00"]
 size = 509
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-symbol = "_d3_CreateExplosionEmitter"
-name = "d3_CreateExplosionEmitter"
+symbol = "_d3t_PartCreateExp"
+name = "d3t_PartCreateExp"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d3_tools/d3_CreateExplosionEmitter.c"
 
@@ -746630,12 +746630,12 @@ updated_by = "verify"
 ["GOLDTL.0x00417f00"]
 size = 252
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-symbol = "_d3_UpdateSmokeParticles"
+symbol = "_d3t_PartUpdExpSmoke"
 kind = "FUNCTION"
-name = "d3_UpdateSmokeParticles"
+name = "d3t_PartUpdExpSmoke"
 moved_from = "src/Develop/Units/d3_tools/d3_UpdateSmokeParticles.c"
 
 ["GOLDTL.0x00417f00".verification]
@@ -746665,11 +746665,11 @@ updated_by = "verify"
 ["GOLDTL.0x00418000"]
 size = 527
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-symbol = "_d3_CreateSmokeEmitter"
-name = "d3_CreateSmokeEmitter"
+symbol = "_d3t_PartCreateExpSmoke"
+name = "d3t_PartCreateExpSmoke"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d3_tools/d3_CreateSmokeEmitter.c"
 
@@ -746718,11 +746718,11 @@ updated_by = "verify"
 ["GOLDTL.0x00418210"]
 size = 904
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-symbol = "_d3_UpdateRockDebrisParticles"
-name = "d3_UpdateRockDebrisParticles"
+symbol = "_d3t_PartUpdExpSpray"
+name = "d3t_PartUpdExpSpray"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d3_tools/d3_UpdateRockDebrisParticles.c"
 
@@ -746771,12 +746771,12 @@ updated_by = "verify"
 ["GOLDTL.0x004185a0"]
 size = 151
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-symbol = "_d3_SpawnRockDebrisEffect"
+symbol = "_d3t_PartCreateExpSpray"
 kind = "FUNCTION"
-name = "d3_SpawnRockDebrisEffect"
+name = "d3t_PartCreateExpSpray"
 moved_from = "src/Develop/Units/d3_tools/d3_SpawnRockDebrisEffect.c"
 
 ["GOLDTL.0x004185a0".verification]
@@ -747175,11 +747175,11 @@ updated_by = "verify"
 ["GOLDTL.0x004186d0"]
 size = 31
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-symbol = "_StopSonnenstrahlen"
-name = "StopSonnenstrahlen"
+symbol = "_d3t_FadeOutSun"
+name = "d3t_FadeOutSun"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/sonnenstrahlen.c"
 
@@ -747263,11 +747263,11 @@ updated_by = "verify"
 ["GOLDTL.0x00418710"]
 size = 211
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-symbol = "_CreateSonnenstrahlen"
-name = "CreateSonnenstrahlen"
+symbol = "_d3t_CreateSun"
+name = "d3t_CreateSun"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/sonnenstrahlen.c"
 
@@ -747298,12 +747298,12 @@ updated_by = "verify"
 ["GOLDTL.0x004187f0"]
 size = 109
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-symbol = "_d3_Smoothstep"
+symbol = "_iHermite"
 kind = "FUNCTION"
-name = "d3_Smoothstep"
+name = "iHermite"
 moved_from = "src/Develop/Units/d3/d3_Smoothstep.c"
 
 ["GOLDTL.0x004187f0".verification]
@@ -747345,11 +747345,11 @@ updated_by = "verify"
 ["GOLDTL.0x00418860"]
 size = 626
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-symbol = "_d3_UpdateSunRays"
-name = "d3_UpdateSunRays"
+symbol = "_d3t_UpdateSun"
+name = "d3t_UpdateSun"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d3/d3_UpdateSunRays.c"
 
@@ -747392,12 +747392,12 @@ updated_by = "verify"
 ["GOLDTL.0x00418ae0"]
 size = 90
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T10:54:52+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-symbol = "_d3_DestroySunRayObject"
+symbol = "_d3t_DestroySun"
 kind = "FUNCTION"
-name = "d3_DestroySunRayObject"
+name = "d3t_DestroySun"
 moved_from = "src/Develop/Units/d3/d3_DestroySunRayObject.c"
 
 ["GOLDTL.0x00418ae0".verification]
@@ -1397704,77 +1397704,77 @@ evidence = "The native GOLDDE body has the block fill prelude lea ecx,[edi+edi*2
 source_hash = "79a00618269173f175a052d52e1aa6e6f71b355a6df5b410cdef83896f72e800"
 evidence = "The native GOLDDETL body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4ef889, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
-[source.definitions."src/Develop/Units/d3_tools/d3_tools.c".d3_CreateSnowEffect.GOLD]
-source_hash = "0a08778b9455bf29117eb15a2c2350b22a13267234d76df26b4a022fdf0109ae"
-evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x414af9, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/Units/d3_tools/d3_tools.c".d3_CreateSnowEffect.GOLDDE]
-source_hash = "0a08778b9455bf29117eb15a2c2350b22a13267234d76df26b4a022fdf0109ae"
-evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x414af9, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/Units/d3_tools/d3_tools.c".d3_CreateSnowEffect.GOLDDETL]
-source_hash = "0a08778b9455bf29117eb15a2c2350b22a13267234d76df26b4a022fdf0109ae"
-evidence = "Shared definition with GOLDTL. GOLDDETL row measures RELOC with same reviewed fixed-EBX inline fill core, native GOLDDETL core at 0x414669 lea ecx,[edi+edi*2] (verified via rebrew binary asm show 0x414460). GOLDTL evidence: Reviewed fixed-EBX inline fill core at native GOLDTL 0x416269..0x416281 (LEA ECX,[EDI+EDI*2]; AND ECX,3; SUB EBX,ECX; REP STOSB/STOSD/STOSB, count homed from local n=4, destination homed from local fill). Same documented original-assembly inline fill family as fill0_42e180 (725 native sites; docs/codegen-walls.md 6b): MSVC6 memset/C spelling never emits the fixed-EBX three-pass alignment core. Only this block is assembly; rest is C."
-
-[source.definitions."src/Develop/Units/d3_tools/d3_tools.c".d3_CreateSnowEffect.GOLDTL]
-source_hash = "0a08778b9455bf29117eb15a2c2350b22a13267234d76df26b4a022fdf0109ae"
-evidence = "Reviewed fixed-EBX inline fill core at native GOLDTL 0x416269..0x416281 (LEA ECX,[EDI+EDI*2]; AND ECX,3; SUB EBX,ECX; REP STOSB/STOSD/STOSB, count homed from local n=4, destination homed from local fill): native 0x416269 lea ecx,[edi+edi*2], 0x41626c and ecx,3, 0x41626f sub ebx,ecx, 0x416273 rep stosb, 0x41627d rep stosd, 0x416281 rep stosb. Same documented original-assembly inline fill family as fill0_42e180 (725 native sites; docs/codegen-walls.md 6b): MSVC6 memset/C spelling never emits the fixed-EBX three-pass alignment core. Only this block is assembly; rest is C. Blocker previously noted same core."
-
-[source.definitions."src/Develop/Units/d3_tools/d3_tools.c".d3_InitSnowMipMaps.GOLD]
-source_hash = "d88d263869c4547d5d3ee557cd89a33778bbf3af31135cb114182240d801d080"
-evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4169e8, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/Units/d3_tools/d3_tools.c".d3_InitSnowMipMaps.GOLDDE]
-source_hash = "d88d263869c4547d5d3ee557cd89a33778bbf3af31135cb114182240d801d080"
-evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4169e8, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/Units/d3_tools/d3_tools.c".d3_ApplyObjectAnimation.GOLDTL]
-source_hash = "be59edabe85b8aaca11d5c8c44c4d54731eb9930526aa9b6f54e5386a4a9c5a9"
-evidence = "native 0x412f6f..0x412f9c is the reviewed fixed-EBX fill core (LEA/AND/SUB then rep stosb, rep stosd, rep stosb) that MSVC6 memset never emits; same reviewed inline fill exception as fill0_42e180/fill0_5dc5e0 (r3-02, .scratch/sol/r3/02/412f10-asm.txt) The later formatting change leaves the reviewed instruction block intact."
-
-[source.definitions."src/Develop/Units/d3_tools/d3_tools.c".d3_ApplyObjectAnimation.GOLDDETL]
-source_hash = "be59edabe85b8aaca11d5c8c44c4d54731eb9930526aa9b6f54e5386a4a9c5a9"
-evidence = "Shared definition with GOLDTL. Its GOLDDETL row measures EXACT/RELOC (rebrew test 2026-11-27), so the German native bytes carry the same instruction core the GOLDTL evidence describes. GOLDTL evidence: native 0x412f6f..0x412f9c is the reviewed fixed-EBX fill core (LEA/AND/SUB then rep stosb, rep stosd, rep stosb) that MSVC6 memset never emits; same reviewed inline fill exception as fill0_42e180/fill0_5dc5e0 (r3-02, .scratch/sol/r3/02/412f10-asm.txt) The later formatting change leaves the reviewed instruction block intact."
-
-[source.definitions."src/Develop/Units/d3_tools/d3_tools.c".d3_StartCameraFlight.GOLDTL]
-source_hash = "2e7aa425ef08ba3b49ea5a16b7c7f852e2f11364b9712e3fefe6659ab15963f5"
-evidence = "The native GOLDTL body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x414d93, 0x414dc2, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/Units/d3_tools/d3_tools.c".d3_StartCameraFlight.GOLD]
-source_hash = "2e7aa425ef08ba3b49ea5a16b7c7f852e2f11364b9712e3fefe6659ab15963f5"
-evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x413743, 0x413772, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/Units/d3_tools/d3_tools.c".d3_StartCameraFlight.GOLDDE]
-source_hash = "2e7aa425ef08ba3b49ea5a16b7c7f852e2f11364b9712e3fefe6659ab15963f5"
-evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x413743, 0x413772, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/Units/d3_tools/d3_tools.c".d3_StartCameraFlight.GOLDDETL]
-source_hash = "2e7aa425ef08ba3b49ea5a16b7c7f852e2f11364b9712e3fefe6659ab15963f5"
-evidence = "The native GOLDDETL body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x413343, 0x413372, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/Units/d3_tools/d3_tools.c".d3_CreateFlightAnimation.GOLDTL]
-source_hash = "1857aa3cf127878a63759d18e8aac366d8a59574d392759b2d0e5e4139272b1b"
-evidence = "The native GOLDTL body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x414fd8, 0x415007, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/Units/d3_tools/d3_tools.c".d3_CreateFlightAnimation.GOLD]
-source_hash = "1857aa3cf127878a63759d18e8aac366d8a59574d392759b2d0e5e4139272b1b"
-evidence = "The native GOLD body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x413988, 0x4139b7, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/Units/d3_tools/d3_tools.c".d3_CreateFlightAnimation.GOLDDE]
-source_hash = "1857aa3cf127878a63759d18e8aac366d8a59574d392759b2d0e5e4139272b1b"
-evidence = "The native GOLDDE body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x413988, 0x4139b7, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/Units/d3_tools/d3_tools.c".d3_CreateFlightAnimation.GOLDDETL]
-source_hash = "1857aa3cf127878a63759d18e8aac366d8a59574d392759b2d0e5e4139272b1b"
-evidence = "The native GOLDDETL body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x413588, 0x4135b7, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/Units/d3_tools/d3_tools.c".d3_AnimateObjectToTransform.GOLD]
-source_hash = "c99343cdaad40b1e7ee10853c7c57419e0d41ce1cea382cd013aad8669517125"
+[source.definitions."src/Develop/Units/d3_tools/d3_tools.c".d3t_SetObjectDirect.GOLD]
+source_hash = "25806d58aff85e626a04a937e71715d37409ad2577eab8e25a1eba6c4fa87d99"
 evidence = "Gold native 0x4116b6..0x4116d6 is the fixed-EBX zero-fill core (mov edi,[ebp-0x1c]; mov ebx,[ebp+8]; xor eax,eax; lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx; jle; rep stosb; mov ecx,ebx; and ebx,3; shr ecx,2; rep stosd), byte for byte the TL core at 0x412b46..0x412b66. The LEA/AND 3 head is not MSVC 6 memset output; checked with rebrew binary asm show on both targets."
 
-[source.definitions."src/Develop/Units/d3_tools/d3_tools.c".d3_AnimateObjectToTransform.GOLDDE]
-source_hash = "c99343cdaad40b1e7ee10853c7c57419e0d41ce1cea382cd013aad8669517125"
+[source.definitions."src/Develop/Units/d3_tools/d3_tools.c".d3t_SetObjectDirect.GOLDDE]
+source_hash = "25806d58aff85e626a04a937e71715d37409ad2577eab8e25a1eba6c4fa87d99"
 evidence = "The German GildeGold.exe body at 0x00411680 equals Gold 0x00411680 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x4116be. The reviewed GOLD evidence for this definition applies."
+
+[source.definitions."src/Develop/Units/d3_tools/d3_tools.c".d3t_StartAnimation.GOLDTL]
+source_hash = "b4042ad21d7d606fe4e099a272e9667e2bf37bc6ae469db2a7a469fcd3a3f7fa"
+evidence = "native 0x412f6f..0x412f9c is the reviewed fixed-EBX fill core (LEA/AND/SUB then rep stosb, rep stosd, rep stosb) that MSVC6 memset never emits; same reviewed inline fill exception as fill0_42e180/fill0_5dc5e0 (r3-02, .scratch/sol/r3/02/412f10-asm.txt) The later formatting change leaves the reviewed instruction block intact."
+
+[source.definitions."src/Develop/Units/d3_tools/d3_tools.c".d3t_StartAnimation.GOLDDETL]
+source_hash = "b4042ad21d7d606fe4e099a272e9667e2bf37bc6ae469db2a7a469fcd3a3f7fa"
+evidence = "Shared definition with GOLDTL. Its GOLDDETL row measures EXACT/RELOC (rebrew test 2026-11-27), so the German native bytes carry the same instruction core the GOLDTL evidence describes. GOLDTL evidence: native 0x412f6f..0x412f9c is the reviewed fixed-EBX fill core (LEA/AND/SUB then rep stosb, rep stosd, rep stosb) that MSVC6 memset never emits; same reviewed inline fill exception as fill0_42e180/fill0_5dc5e0 (r3-02, .scratch/sol/r3/02/412f10-asm.txt) The later formatting change leaves the reviewed instruction block intact."
+
+[source.definitions."src/Develop/Units/d3_tools/d3_tools.c".d3t_ObjectFlight.GOLDTL]
+source_hash = "dde9739889f3602b0b06da82786ee193a7ba01742e809ec8d63fde5acaea1556"
+evidence = "The native GOLDTL body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x414fd8, 0x415007, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/Units/d3_tools/d3_tools.c".d3t_ObjectFlight.GOLD]
+source_hash = "dde9739889f3602b0b06da82786ee193a7ba01742e809ec8d63fde5acaea1556"
+evidence = "The native GOLD body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x413988, 0x4139b7, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/Units/d3_tools/d3_tools.c".d3t_ObjectFlight.GOLDDE]
+source_hash = "dde9739889f3602b0b06da82786ee193a7ba01742e809ec8d63fde5acaea1556"
+evidence = "The native GOLDDE body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x413988, 0x4139b7, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/Units/d3_tools/d3_tools.c".d3t_ObjectFlight.GOLDDETL]
+source_hash = "dde9739889f3602b0b06da82786ee193a7ba01742e809ec8d63fde5acaea1556"
+evidence = "The native GOLDDETL body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x413588, 0x4135b7, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/Units/d3_tools/d3_tools.c".d3t_CreateSnow.GOLD]
+source_hash = "9a9947aca8e7e27ee1546a779ba02a05194ed2a6d43c16066ddd09ad1b139200"
+evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x414af9, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/Units/d3_tools/d3_tools.c".d3t_CreateSnow.GOLDDE]
+source_hash = "9a9947aca8e7e27ee1546a779ba02a05194ed2a6d43c16066ddd09ad1b139200"
+evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x414af9, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/Units/d3_tools/d3_tools.c".d3t_CreateSnow.GOLDDETL]
+source_hash = "9a9947aca8e7e27ee1546a779ba02a05194ed2a6d43c16066ddd09ad1b139200"
+evidence = "Shared definition with GOLDTL. GOLDDETL row measures RELOC with same reviewed fixed-EBX inline fill core, native GOLDDETL core at 0x414669 lea ecx,[edi+edi*2] (verified via rebrew binary asm show 0x414460). GOLDTL evidence: Reviewed fixed-EBX inline fill core at native GOLDTL 0x416269..0x416281 (LEA ECX,[EDI+EDI*2]; AND ECX,3; SUB EBX,ECX; REP STOSB/STOSD/STOSB, count homed from local n=4, destination homed from local fill). Same documented original-assembly inline fill family as fill0_42e180 (725 native sites; docs/codegen-walls.md 6b): MSVC6 memset/C spelling never emits the fixed-EBX three-pass alignment core. Only this block is assembly; rest is C."
+
+[source.definitions."src/Develop/Units/d3_tools/d3_tools.c".d3t_CreateSnow.GOLDTL]
+source_hash = "9a9947aca8e7e27ee1546a779ba02a05194ed2a6d43c16066ddd09ad1b139200"
+evidence = "Reviewed fixed-EBX inline fill core at native GOLDTL 0x416269..0x416281 (LEA ECX,[EDI+EDI*2]; AND ECX,3; SUB EBX,ECX; REP STOSB/STOSD/STOSB, count homed from local n=4, destination homed from local fill): native 0x416269 lea ecx,[edi+edi*2], 0x41626c and ecx,3, 0x41626f sub ebx,ecx, 0x416273 rep stosb, 0x41627d rep stosd, 0x416281 rep stosb. Same documented original-assembly inline fill family as fill0_42e180 (725 native sites; docs/codegen-walls.md 6b): MSVC6 memset/C spelling never emits the fixed-EBX three-pass alignment core. Only this block is assembly; rest is C. Blocker previously noted same core."
+
+[source.definitions."src/Develop/Units/d3_tools/d3_tools.c".d3t_Open.GOLD]
+source_hash = "bf3d23802a721d13cf533e2e9b36d4de6f6490a28cc1d95bb60ca90f63d80fd1"
+evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4169e8, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/Units/d3_tools/d3_tools.c".d3t_Open.GOLDDE]
+source_hash = "bf3d23802a721d13cf533e2e9b36d4de6f6490a28cc1d95bb60ca90f63d80fd1"
+evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4169e8, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/Units/d3_tools/d3_tools.c".d3t_CameraFly.GOLDTL]
+source_hash = "35c15ceb6110ea3be107f8fc39ba85a853c4bdcbcf40959874a22f81d7d60d70"
+evidence = "The native GOLDTL body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x414d93, 0x414dc2, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/Units/d3_tools/d3_tools.c".d3t_CameraFly.GOLD]
+source_hash = "35c15ceb6110ea3be107f8fc39ba85a853c4bdcbcf40959874a22f81d7d60d70"
+evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x413743, 0x413772, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/Units/d3_tools/d3_tools.c".d3t_CameraFly.GOLDDE]
+source_hash = "35c15ceb6110ea3be107f8fc39ba85a853c4bdcbcf40959874a22f81d7d60d70"
+evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x413743, 0x413772, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/Units/d3_tools/d3_tools.c".d3t_CameraFly.GOLDDETL]
+source_hash = "35c15ceb6110ea3be107f8fc39ba85a853c4bdcbcf40959874a22f81d7d60d70"
+evidence = "The native GOLDDETL body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x413343, 0x413372, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/Units/dd_vesa/Dd_vesa.c".dd_HasMmx.GOLD]
 source_hash = "6f0a1d3d56bd2c81028f35c4129d302e9c5b4d5bbb915ce56b13d579d9161a22"

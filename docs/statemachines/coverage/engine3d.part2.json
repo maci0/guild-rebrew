@@ -150,7 +150,7 @@
     "machine": "d3-camera-animation"
   },
   {
-    "functions": ["d3_StartCameraFlight"],
+    "functions": ["d3t_CameraFly"],
     "verdict": "machine",
     "machine": "d3-camera-animation"
   },
@@ -220,32 +220,32 @@
   },
   {
     "functions": [
-      "d3_CreateExplosionEmitter",
+      "d3t_PartCreateExp",
       "d3_CreateLensFlareEmitter",
-      "d3_CreateObjectParticleEffect",
-      "d3_CreateRain",
-      "d3_CreateSmokeEmitter",
-      "d3_CreateSnowEffect",
-      "d3_DestroyRain",
-      "d3_DestroySnowEffect",
+      "d3t_PartCreateSphereFlow",
+      "d3t_CreateRain",
+      "d3t_PartCreateExpSmoke",
+      "d3t_CreateSnow",
+      "d3t_DeleteRain",
+      "d3t_DeleteSnow",
       "d3_InitLensFlareParticles",
-      "d3_InitSnowMipMaps",
-      "d3_RenderRainLines",
-      "d3_UpdateAndRenderSnow",
+      "d3t_Open",
+      "d3t_DrawRain",
+      "d3t_DrawSnow",
       "d3_ResetParticleEmitter",
-      "d3_SetRainEffectOptions",
-      "d3_SetSnowEffectOptions",
-      "d3_SpawnBlutEffect",
-      "d3_SpawnRockDebrisEffect",
-      "d3_UpdateBloodSprayParticles",
-      "d3_UpdateExplosionParticles",
+      "d3t_SetRain",
+      "d3t_SetSnow",
+      "d3t_PartCreateBlut",
+      "d3t_PartCreateExpSpray",
+      "d3t_PartUpdBlut",
+      "d3t_PartUpdExp",
       "d3_UpdateLensFlareParticles",
       "d3_UpdateParticleEmitter",
-      "d3_UpdateParticleSystem",
-      "d3_UpdateRain",
-      "d3_UpdateRockDebrisParticles",
-      "d3_UpdateSmokeParticles",
-      "d3_UpdateSnowFlakes"
+      "d3t_PartUpdSphereFlow",
+      "d3t_UpdateRain",
+      "d3t_PartUpdExpSpray",
+      "d3t_PartUpdExpSmoke",
+      "d3t_UpdateSnow"
     ],
     "verdict": "machine",
     "machine": "d3-blood-spray-particles"
@@ -281,7 +281,7 @@
     "reason": "Applies the owner colour texture set to the Wimpel (pennant) objects of a player and their buildings in one pass; derived from the dynasty record each call."
   },
   {
-    "functions": ["d3_UpdateCameraAnimAndSunRays"],
+    "functions": ["d3t_Update"],
     "verdict": "machine",
     "machine": "d3-camera-animation"
   },

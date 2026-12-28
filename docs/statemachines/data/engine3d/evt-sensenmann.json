@@ -55,7 +55,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "he_PlaceSensenmannCamera succeeded: the reaper and the target building both have a loaded model, and the reaper was set turning toward the target (d3_AnimateObjectTransform on the reaper object). Despite the name it moves no camera."
+      "doc": "he_PlaceSensenmannCamera succeeded: the reaper and the target building both have a loaded model, and the reaper was set turning toward the target (d3t_SetObject on the reaper object). Despite the name it moves no camera."
     },
     {
       "name": "aim_ok",

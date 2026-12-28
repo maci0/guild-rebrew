@@ -276,7 +276,7 @@
       "event": "recount",
       "calls": [
         "ResetDisplayCounters",
-        "d3_SetObjectGreyTint",
+        "d3t_HighlightObject",
         "d2_AddDisplayCounter"
       ],
       "doc": "The count is rebuilt from the slot flags, which other code may have changed.",
@@ -288,7 +288,7 @@
       "event": "recount",
       "calls": [
         "ResetDisplayCounters",
-        "d3_SetObjectGreyTint",
+        "d3t_HighlightObject",
         "d2_AddDisplayCounter"
       ],
       "doc": "The count is rebuilt from the slot flags; the first selected slot becomes d2_SelectedPerson.",

@@ -726,7 +726,6 @@ Game functions cited as the source of a machine.
 | `cm_ValidateAttributeDelta` | [Group check for CHANGE_ATTRIBUTE](machines/commands/cm-validate-attribute-delta.md) | source | EXACT |
 | `cm_WaitForQueuedCommand` | [Command queue setup and handshake](machines/commands/cm-command-queue-lifecycle.md) | source | EXACT |
 | `CountDisplayCounters` | [Cursor display counter slots](machines/ui/ui-d2-display-counter-slots.md) | source | EXACT |
-| `CreateSonnenstrahlen` | [Sun rays fade in and out](machines/engine3d/d3-sun-rays-fade.md) | source | EXACT |
 | `ctr_AcquireMouse` | [DirectInput device setup and acquisition](machines/app/app-io-directinput-devices.md) | source | EXACT |
 | `ctr_GetKeys` | [Keyboard poll and key repeat](machines/app/app-io-keyboard-repeat.md) | source | EXACT |
 | `ctr_GetKeys` | [Per-frame input polling order](machines/app/app-io-input-frame-poll.md) | source | EXACT |
@@ -1565,8 +1564,6 @@ Game functions cited as the source of a machine.
 | `d3_AllocRenderVertexBuffer` | [Particle vertex buffer write cursor](machines/engine3d/d3-render-vertex-buffer-cursor.md) | source | EXACT |
 | `d3_AnimateBuildStage` | [Hausbau construction action](machines/game-rules/hausbau-action.md) | source | EXACT |
 | `d3_AnimateCameraToStoredTransform` | [Camera animation ownership](machines/engine3d/d3-camera-control.md) | source | EXACT |
-| `d3_AnimateObjectToTransform` | [Camera animation ownership](machines/engine3d/d3-camera-control.md) | source | EXACT |
-| `d3_AnimateObjectTransform` | [Camera animation ownership](machines/engine3d/d3-camera-control.md) | source | EXACT |
 | `d3_ApplyGraphicsOptions` | [Apply graphics options to the engine](machines/engine3d/d3-graphics-options-apply.md) | source | EXACT |
 | `d3_ApplyGraphicsOptions` | [Display device and options](machines/engine3d/map-engine3d-device.md) | source | EXACT |
 | `d3_ApplyGraphicsOptions` | [Model LOD mode](machines/engine3d/d3-lod-mode.md) | source | EXACT |
@@ -1615,8 +1612,6 @@ Game functions cited as the source of a machine.
 | `d3_CreateParticleEmitter` | [Particle emitter lifecycle](machines/engine3d/d3-particle-emitter-lifecycle.md) | source | EXACT |
 | `d3_CreateSceneModelObject` | [GOLD model object creation](machines/engine3d/d3-spawn-model-object.md) | source | EXACT |
 | `d3_CreateSceneModelObject` | [Scene object spawn and node kind](machines/engine3d/d3-object-spawn.md) | source | EXACT |
-| `d3_CreateSnowEffect` | [Effects and battle objects](machines/engine3d/map-engine3d-effects.md) | source | EXACT |
-| `d3_CreateSnowEffect` | [Snow effect lifecycle](machines/engine3d/d3-snow-effect.md) | source | EXACT |
 | `d3_DeflateUniverse` | [Universe state flags (released scene buffers)](machines/engine3d/d3-universe-state-flags.md) | source | EXACT |
 | `d3_DeflateUniverse` | [Universe state flags (released scene buffers)](machines/engine3d/d3-universe-state-flags.md) | source | EXACT |
 | `d3_DestroyObject` | [Scene object unlink and teardown](machines/engine3d/d3-object-teardown.md) | source | EXACT |
@@ -1648,7 +1643,6 @@ Game functions cited as the source of a machine.
 | `d3_FinalizeBinMeshSection` | [Binary model chunk dispatcher](machines/engine3d/d3-binary-chunk-dispatch.md) | source | EXACT |
 | `d3_FinalizeMeshSection` | [Text model block parser](machines/engine3d/d3-text-block-parser.md) | source | EXACT |
 | `d3_FindFloorTileCacheEntry` | [GOLD floor tile texture cache](machines/engine3d/d3-gold-floor-tile-cache.md) | native | RELOC |
-| `d3_FindFreeSceneContext` | [Scene context (universe) slot lifecycle](machines/engine3d/d3-scene-context.md) | source | EXACT |
 | `d3_FreeEventGfxSlot` | [Action info marker over a building (event_gfx_slot)](machines/actions/action-event-gfx-marker.md) | source | EXACT |
 | `d3_GetActiveLOD` | [Object LOD page selection](machines/engine3d/d3-object-lod-select.md) | source | EXACT |
 | `d3_GetAnimMemorySize` | [Resource visit marks for memory count and precache](machines/engine3d/d3-resource-visit-marks.md) | source | EXACT |
@@ -1757,13 +1751,8 @@ Game functions cited as the source of a machine.
 | `d3_SetObjectEvent` | [Scene and object script event table](machines/engine3d/d3-scene-event-table.md) | source | EXACT |
 | `d3_SetObjectVisible` | [Scene object hide and light kind toggle](machines/engine3d/d3-object-kind-toggle.md) | source | EXACT |
 | `d3_SetObjectVisible` | [Scene objects](machines/engine3d/map-engine3d-objects.md) | source | EXACT |
-| `d3_SetRainEffectOptions` | [Rain effect option list](machines/engine3d/d3-rain-effect-options.md) | source | EXACT |
-| `d3_SetRainEffectOptions` | [Rain effect option list](machines/engine3d/d3-rain-effect-options.md) | source | EXACT |
 | `d3_SetRenderMaterialState` | [Render material state cache](machines/engine3d/d3-render-material-state.md) | source | EXACT |
 | `d3_SetSkyLayerTransition` | [Sky layer alpha fade](machines/engine3d/d3-sky-layer-alpha-fade.md) | source | EXACT |
-| `d3_SetSnowEffectOptions` | [Snow effect lifecycle](machines/engine3d/d3-snow-effect.md) | source | EXACT |
-| `d3_SetSnowEffectOptions` | [Snow effect option list](machines/engine3d/d3-snow-effect-options.md) | source | EXACT |
-| `d3_SetSnowEffectOptions` | [Snow effect option list](machines/engine3d/d3-snow-effect-options.md) | source | EXACT |
 | `d3_SetSubObjectVisibleCallback` | [Scene object hide and light kind toggle](machines/engine3d/d3-object-kind-toggle.md) | source | EXACT |
 | `d3_SetSubtreeVisible` | [Scene object hide and light kind toggle](machines/engine3d/d3-object-kind-toggle.md) | source | EXACT |
 | `d3_SetZEnable` | [W-buffer depth mode switch](machines/engine3d/d3-wbuffer-mode.md) | source | RELOC |
@@ -1777,10 +1766,8 @@ Game functions cited as the source of a machine.
 | `d3_SpawnBombObject` | [Thrown bomb slot](machines/engine3d/cut-active-bombs.md) | source | EXACT |
 | `d3_SpawnObject` | [Scene object spawn and node kind](machines/engine3d/d3-object-spawn.md) | source | EXACT |
 | `d3_SpawnObject` | [Scene objects](machines/engine3d/map-engine3d-objects.md) | source | EXACT |
-| `d3_SpawnRockDebrisEffect` | [Particle effect object lifecycle](machines/engine3d/d3-particle-effect-lifecycle.md) | source | EXACT |
 | `d3_StartAnimWeightBlend` | [Animation weight blend start](machines/engine3d/d3-anim-weight-blend-start.md) | source | EXACT |
 | `d3_StartCameraAnimation` | [Scripted camera animation](machines/engine3d/d3-camera-animation.md) | source | EXACT |
-| `d3_StartCameraFlight` | [Scripted camera animation](machines/engine3d/d3-camera-animation.md) | source | EXACT |
 | `d3_StepAnimFrame` | [Model animation slot playback](machines/engine3d/d3-anim-slot-playback.md) | source | EXACT |
 | `d3_StepAnimFrame` | [Object path animation playback](machines/engine3d/d3-path-anim-playback.md) | source | EXACT |
 | `d3_StepBallisticProjectile` | [Cannonball flight state](machines/engine3d/d3-projectile-flight.md) | native | EXACT |
@@ -1807,15 +1794,12 @@ Game functions cited as the source of a machine.
 | `d3_UpdateAndRenderSky` | [Sky layer alpha fade](machines/engine3d/d3-sky-layer-alpha-fade.md) | source | EXACT |
 | `d3_UpdateAndRenderSky` | [Terrain, sky and light](machines/engine3d/map-engine3d-terrain.md) | source | EXACT |
 | `d3_UpdateAnimatedFloorMaterials` | [Scene frame render pass order](machines/engine3d/d3-render-scene-frame.md) | source | EXACT |
-| `d3_UpdateBloodSprayParticles` | [Blood spray burst](machines/engine3d/d3-blood-spray-particles.md) | source | EXACT |
 | `d3_UpdateBuildingInteriorState` | [Building interior room switch](machines/engine3d/d3-building-interior-room-switch.md) | source | EXACT |
 | `d3_UpdateBuildingSceneScripts` | [Character work animation scripts in buildings](machines/engine3d/d3-building-scene-scripts.md) | source | EXACT |
 | `d3_UpdateBuildingSlotVisibility` | [Building furniture slot visibility](machines/engine3d/d3-building-slot-visibility.md) | source | EXACT |
 | `d3_UpdateBuildingView` | [World and building view setup](machines/engine3d/d3-scene-view-context.md) | source | EXACT |
 | `d3_UpdateBuildStageMeshes` | [Construction site stage meshes](machines/engine3d/d3-build-stage-meshes.md) | source | EXACT |
 | `d3_UpdateBuildStageMeshes` | [Scene objects](machines/engine3d/map-engine3d-objects.md) | source | EXACT |
-| `d3_UpdateCameraAnimAndSunRays` | [Scripted camera animation](machines/engine3d/d3-camera-animation.md) | source | EXACT |
-| `d3_UpdateCameraAnimAndSunRays` | [Sun rays after rain](machines/engine3d/d3-sun-rays-window.md) | source | EXACT |
 | `d3_UpdateCameraAtScreenEdges` | [Screen edge preset camera views](machines/engine3d/d3-camera-edge-preset-view.md) | native | EXACT |
 | `d3_UpdateCameraAtScreenEdges` | [Scripted camera animation](machines/engine3d/d3-camera-animation.md) | native | EXACT |
 | `d3_UpdateCameraController` | [Camera and view](machines/engine3d/map-engine3d-camera.md) | source | EXACT |
@@ -1844,7 +1828,6 @@ Game functions cited as the source of a machine.
 | `d3_UpdateDriftEmitter` | [Emitter particle life phases](machines/engine3d/d3-emitter-particle-life.md) | source | EXACT |
 | `d3_UpdateDriftEmitter` | [Emitter particle phase oscillators](machines/engine3d/d3-emitter-particle-phase.md) | source | EXACT |
 | `d3_UpdateDriftEmitter` | [Particle emitter lifecycle](machines/engine3d/d3-particle-emitter-lifecycle.md) | source | EXACT |
-| `d3_UpdateExplosionParticles` | [Explosion fragment track](machines/engine3d/d3-explosion-particles.md) | source | EXACT |
 | `d3_UpdateFloorChunkLods` | [GOLD floor chunk visibility and LOD pass](machines/engine3d/d3-floor-chunk-lod-smoothing.md) | native | RELOC |
 | `d3_UpdateFloorLighting` | [Scene relight request (GOLD)](machines/engine3d/d3-gold-scene-lighting-update.md) | source | EXACT |
 | `d3_UpdateFloorVisibility` | [Scene frame render pass order](machines/engine3d/d3-render-scene-frame.md) | native | EXACT |
@@ -1868,9 +1851,6 @@ Game functions cited as the source of a machine.
 | `d3_UpdateObjectMatrices` | [Object world and camera matrix cache](machines/engine3d/d3-object-view-matrix-cache.md) | source | EXACT |
 | `d3_UpdateObjectShadowMaps` | [Shadow map slot per object and light](machines/engine3d/d3-shadow-map-slot.md) | source | RELOC |
 | `d3_UpdateParticleEmitter` | [Continuous spark particle respawn](machines/engine3d/d3-spark-particle-respawn.md) | source | EXACT |
-| `d3_UpdateParticleSystem` | [Bouncing particle system](machines/engine3d/d3-bounce-particle-system.md) | native | EXACT |
-| `d3_UpdateRockDebrisParticles` | [Effects and battle objects](machines/engine3d/map-engine3d-effects.md) | source | EXACT |
-| `d3_UpdateRockDebrisParticles` | [Rock debris particles](machines/engine3d/d3-rock-debris-particles.md) | source | EXACT |
 | `d3_UpdateSceneDetailLevel` | [Terrain mesh detail step](machines/engine3d/d3-floor-detail-level.md) | source | EXACT |
 | `d3_UpdateSceneDetailLevel` | [Terrain, sky and light](machines/engine3d/map-engine3d-terrain.md) | source | EXACT |
 | `d3_UpdateSceneLightFlickers` | [Flickering lights](machines/engine3d/d3-light-flicker.md) | source | EXACT |
@@ -1886,11 +1866,6 @@ Game functions cited as the source of a machine.
 | `d3_UpdateSelectionBoxCharacters` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | source | EXACT |
 | `d3_UpdateSelectionBoxCharacters` | [Selection box character flag](machines/engine3d/d3-selection-box-character-flag.md) | source | EXACT |
 | `d3_UpdateSelectionBoxHighlights` | [Drag selection box](machines/engine3d/d3-selection-box.md) | native | RELOC |
-| `d3_UpdateSmokeParticles` | [Effects and battle objects](machines/engine3d/map-engine3d-effects.md) | source | EXACT |
-| `d3_UpdateSmokeParticles` | [Smoke puff activity window](machines/engine3d/d3-smoke-particle-window.md) | source | EXACT |
-| `d3_UpdateSnowFlakes` | [Snow effect lifecycle](machines/engine3d/d3-snow-effect.md) | native | EXACT |
-| `d3_UpdateSunRays` | [Sun rays fade in and out](machines/engine3d/d3-sun-rays-fade.md) | native | EXACT |
-| `d3_UpdateSunRays` | [Terrain, sky and light](machines/engine3d/map-engine3d-terrain.md) | native | EXACT |
 | `d3_UpdateTerrainSeasonTextures` | [Terrain textures by season](machines/engine3d/d3-terrain-season-textures.md) | source | EXACT |
 | `d3_UpdateTerrainSeasonTextures` | [Terrain, sky and light](machines/engine3d/map-engine3d-terrain.md) | source | EXACT |
 | `d3_UpdateTextureScrollOffsets` | [Texture scroll offsets](machines/engine3d/d3-texture-scroll-offsets.md) | source | EXACT |
@@ -1942,6 +1917,32 @@ Game functions cited as the source of a machine.
 | `d3sndw_WaterUpdate` | [Sounds in the 3D world](machines/engine3d/map-engine3d-sound.md) | native | EXACT |
 | `d3sndw_WaterUpdate` | [Water probe direction state](machines/engine3d/d3snd-water-probe-slot.md) | native | EXACT |
 | `d3sndw_WaterUpdate` | [Water splash one-shot timer](machines/engine3d/d3snd-water-splash-timer.md) | native | EXACT |
+| `d3t_CameraFly` | [Scripted camera animation](machines/engine3d/d3-camera-animation.md) | source | EXACT |
+| `d3t_CreateSnow` | [Effects and battle objects](machines/engine3d/map-engine3d-effects.md) | source | EXACT |
+| `d3t_CreateSnow` | [Snow effect lifecycle](machines/engine3d/d3-snow-effect.md) | source | EXACT |
+| `d3t_CreateSun` | [Sun rays fade in and out](machines/engine3d/d3-sun-rays-fade.md) | source | EXACT |
+| `d3t_FadeOutSun` | [Sun rays fade in and out](machines/engine3d/d3-sun-rays-fade.md) | source | EXACT |
+| `d3t_GetFreeUniverse` | [Scene context (universe) slot lifecycle](machines/engine3d/d3-scene-context.md) | source | EXACT |
+| `d3t_PartCreateExpSpray` | [Particle effect object lifecycle](machines/engine3d/d3-particle-effect-lifecycle.md) | source | EXACT |
+| `d3t_PartUpdBlut` | [Blood spray burst](machines/engine3d/d3-blood-spray-particles.md) | source | EXACT |
+| `d3t_PartUpdExp` | [Explosion fragment track](machines/engine3d/d3-explosion-particles.md) | source | EXACT |
+| `d3t_PartUpdExpSmoke` | [Effects and battle objects](machines/engine3d/map-engine3d-effects.md) | source | EXACT |
+| `d3t_PartUpdExpSmoke` | [Smoke puff activity window](machines/engine3d/d3-smoke-particle-window.md) | source | EXACT |
+| `d3t_PartUpdExpSpray` | [Effects and battle objects](machines/engine3d/map-engine3d-effects.md) | source | EXACT |
+| `d3t_PartUpdExpSpray` | [Rock debris particles](machines/engine3d/d3-rock-debris-particles.md) | source | EXACT |
+| `d3t_PartUpdSphereFlow` | [Bouncing particle system](machines/engine3d/d3-bounce-particle-system.md) | native | EXACT |
+| `d3t_SetObject` | [Camera animation ownership](machines/engine3d/d3-camera-control.md) | source | EXACT |
+| `d3t_SetObjectDirect` | [Camera animation ownership](machines/engine3d/d3-camera-control.md) | source | EXACT |
+| `d3t_SetRain` | [Rain effect option list](machines/engine3d/d3-rain-effect-options.md) | source | EXACT |
+| `d3t_SetRain` | [Rain effect option list](machines/engine3d/d3-rain-effect-options.md) | source | EXACT |
+| `d3t_SetSnow` | [Snow effect lifecycle](machines/engine3d/d3-snow-effect.md) | source | EXACT |
+| `d3t_SetSnow` | [Snow effect option list](machines/engine3d/d3-snow-effect-options.md) | source | EXACT |
+| `d3t_SetSnow` | [Snow effect option list](machines/engine3d/d3-snow-effect-options.md) | source | EXACT |
+| `d3t_Update` | [Scripted camera animation](machines/engine3d/d3-camera-animation.md) | source | EXACT |
+| `d3t_Update` | [Sun rays after rain](machines/engine3d/d3-sun-rays-window.md) | source | EXACT |
+| `d3t_UpdateSnow` | [Snow effect lifecycle](machines/engine3d/d3-snow-effect.md) | native | EXACT |
+| `d3t_UpdateSun` | [Sun rays fade in and out](machines/engine3d/d3-sun-rays-fade.md) | native | EXACT |
+| `d3t_UpdateSun` | [Terrain, sky and light](machines/engine3d/map-engine3d-terrain.md) | native | EXACT |
 | `dd_BeginLines` | [2D line batch](machines/runtime/runtime-dd-line-batch.md) | source | EXACT |
 | `dd_BeginLines` | [All systems of the game](machines/app/game-systems.md) | source | EXACT |
 | `dd_BeginLines` | [Runtime services overview](machines/runtime/runtime-overview.md) | source | EXACT |
@@ -3411,7 +3412,6 @@ Game functions cited as the source of a machine.
 | `StopCameraFlight` | [Scripted camera animation](machines/engine3d/d3-camera-animation.md) | source | EXACT |
 | `StopCameraFlight` | [Scripted camera animation](machines/engine3d/d3-camera-animation.md) | source | EXACT |
 | `StopScript` | [Event script slot lifecycle](machines/events/script-slot-lifecycle.md) | source | EXACT |
-| `StopSonnenstrahlen` | [Sun rays fade in and out](machines/engine3d/d3-sun-rays-fade.md) | source | EXACT |
 | `StopVideo` | [Movie playback client](machines/ui/ui-video-client-lifecycle.md) | source | EXACT |
 | `sv_ClearObjectSelection` | [Scene click handling (sv_HandleObjects)](machines/app/app-sv-click-target.md) | source | EXACT |
 | `sv_ClearObjectSelection` | [Selected people, selection box and move orders](machines/app/app-sv-person-selection.md) | source | EXACT |

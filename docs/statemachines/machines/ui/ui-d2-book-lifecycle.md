@@ -42,12 +42,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No book | open |  | Build the book | The game reserves the book record and looks for the book model by name. |  | `m_alloc` `d3_FindSceneObjectByName` | `GOLD.d2_OpenJournalBook:11` |
+| 0 | No book | open |  | Build the book | The game reserves the book record and looks for the book model by name. |  | `m_alloc` `d3t_FindObject` | `GOLD.d2_OpenJournalBook:11` |
 | 1 | Build the book | automatic | `!alloc_ok` | No book | No memory for the book record. The caller gets no book. |  |  | `GOLD.d2_OpenJournalBook:13` |
 | 2 | Build the book | automatic | `!model_found` | No book | The room has no model with that name. The record is freed and the caller gets no book. |  | `m_free_debug` | `GOLD.d2_OpenJournalBook:19` |
 | 3 | Build the book | automatic | `!pages_ok` | No book | A page form cannot be created. The record is freed and the caller gets no book. |  | `m_free_debug` | `GOLD.d2_OpenJournalBook:48` |
 | 4 | Build the book | automatic |  | Book open | Every page form is drawn into the model's upper and lower page textures and the opening sound Aufklappen_s plays. | `result = 1` | `d3_SetObjectVisible` `d3_CreateSceneModelObject` `d3_UpdateObjectLighting` `d2_CreateRenderableForm` `d2_CaptureFormPageTextures` `d2_RenderFormToTextures` `d2_SetFormControlsEnabled` `d3_SetZEnable` `sb_PlayByName` | `GOLD.d2_OpenJournalBook:69` |
-| 5 | Book open | close |  | No book | The page animation stops, a spawned copy is destroyed and the room's own book is shown again. Page textures and forms are released and the closing sound plays. |  | `d3_RemoveObjectAnim` `d3_SetObjectVisible` `d3_DestroyObject` `d2_RestoreFormPageTextures` `d2_DestroyForm` `d2_DestroyElement` `d3_SetZEnable` `m_free_debug` `sb_PlayByName` | `GOLD.d3_CloseBookPagerDialog:24` |
+| 5 | Book open | close |  | No book | The page animation stops, a spawned copy is destroyed and the room's own book is shown again. Page textures and forms are released and the closing sound plays. |  | `d3t_KillAllAnimations` `d3_SetObjectVisible` `d3_DestroyObject` `d2_RestoreFormPageTextures` `d2_DestroyForm` `d2_DestroyElement` `d3_SetZEnable` `m_free_debug` `sb_PlayByName` | `GOLD.d3_CloseBookPagerDialog:24` |
 
 ## Events
 
@@ -61,7 +61,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `alloc_ok` | input | bool | 1 |  | m_alloc of the 0x274 byte book record succeeded. |
-| `model_found` | input | bool | 1 |  | d3_FindSceneObjectByName found the book model in the scene. |
+| `model_found` | input | bool | 1 |  | d3t_FindObject found the book model in the scene. |
 | `has_parent` | input | bool | 0 |  | A parent object was passed. The room's book is hidden and a copy is spawned under the parent. |
 | `pages_ok` | input | bool | 1 |  | d2_CreateRenderableForm succeeded for every page form. |
 | `result` | output | bool | 0 |  | d2_OpenJournalBook returned a book record. |

@@ -251,7 +251,7 @@
       "calls": [
         "d3_UpdateDaylightPhase",
         "d3q_MarkHidden",
-        "d3_UpdateCameraAnimAndSunRays",
+        "d3t_Update",
         "d3_RenderDefaultFrame"
       ],
       "doc": "The town or interior was rendered, unless drawing is blocked.",
@@ -276,7 +276,7 @@
         "msx_StopOutdoorTrackOnSeason",
         "d3snd_UpdateRainSoundTier",
         "d3_UpdateLightningAndThunder",
-        "d3_RenderRainLines",
+        "d3t_DrawRain",
         "d3_UpdateSelectionBoxCharacters",
         "d3_UpdateCharacterBoxSelection",
         "d3_DrawSelectionBox",

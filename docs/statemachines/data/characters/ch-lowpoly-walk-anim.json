@@ -105,7 +105,7 @@
       "event": "update",
       "guard": "!cur_anim",
       "calls": [
-        "d3_RemoveObjectAnim"
+        "d3t_KillAllAnimations"
       ],
       "src": "ch_Updatelowpoly:115",
       "doc": "The character stopped, so the simple model's walk clip is removed."

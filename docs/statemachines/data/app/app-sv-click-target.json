@@ -166,7 +166,7 @@
       "event": "frame",
       "guard": "target == 1",
       "calls": [
-        "d3_AnimateCameraToNode"
+        "d3t_ZoomOnObject"
       ],
       "doc": "The player clicked a place the camera can travel to.",
       "src": "0x00530840"

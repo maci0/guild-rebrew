@@ -258,11 +258,11 @@ float d3_MouseDragRotation[3];
 char sv_EntityGreyTintFlags[768];
 int d3_LastDaylightContextIndex;
 extern void d3_RenderDefaultFrame();
-extern void d3_RenderRainLines();
+extern void d3t_DrawRain();
 extern void d3_SetZEnableMode(int on);
 extern void d3_TransformPoint(char*, char*, float*);
 extern const float d3_UnitAxisVectors[3];
-extern void d3_UpdateCameraAnimAndSunRays();
+extern void d3t_Update();
 extern void d3_UpdateCannonProjectiles();
 extern void d3_UpdateCharacterBoxSelection();
 extern void d3_UpdateControllableBoxHighlights(void);
@@ -4512,11 +4512,11 @@ void d3_SetSkyLayerScrollSpeed(int, int, float);
 /* removed dup: void d3_RemoveSkyLayer(int, int); */
 void gm_InitWeatherWave(int, int, Vec24*, Vec24*);
 void d3_SelectSceneContext(int, int);
-void d3_DestroyRain(int);
-int* d3_CreateSnowEffect(int);
-void d3_DestroySnowEffect(int);
-void d3_SetSnowEffectOptions(int*, int, ...);
-void d3_SetRainEffectOptions(int*, int, ...);
+void d3t_DeleteRain(int);
+int* d3t_CreateSnow(int);
+void d3t_DeleteSnow(int);
+void d3t_SetSnow(int*, int, ...);
+void d3t_SetRain(int*, int, ...);
 
 extern unsigned int d3_LastSceneScriptTick;
 extern CameraPreset d3_CameraPosPresets[3];
@@ -4669,7 +4669,7 @@ void gm_UpdateWeatherAndSky(void* now, int flag)
 	if ((*(GM_HOURLY_WEATHER_SLOTS*) ((char*) &hud_State.gm_TownWeatherChance + 0x4)).snow_mode != 0) {
 		if ((*(GM_HOURLY_WEATHER_SLOTS*) ((char*) &hud_State.gm_TownWeatherChance + 0x4)).snow_mode == 1) {
 			if ((*(GM_HOURLY_WEATHER_SLOTS*) ((char*) &hud_State.gm_TownWeatherChance + 0x4)).rain_effect != 0) {
-				d3_DestroyRain(
+				d3t_DeleteRain(
 					(*(GM_HOURLY_WEATHER_SLOTS*) ((char*) &hud_State.gm_TownWeatherChance + 0x4)).rain_effect
 				);
 				(*(GM_HOURLY_WEATHER_SLOTS*) ((char*) &hud_State.gm_TownWeatherChance + 0x4)).rain_effect = 0;
@@ -4677,13 +4677,13 @@ void gm_UpdateWeatherAndSky(void* now, int flag)
 		}
 		else if ((*(GM_HOURLY_WEATHER_SLOTS*) ((char*) &hud_State.gm_TownWeatherChance + 0x4)).rain_effect == 0) {
 			(*(GM_HOURLY_WEATHER_SLOTS*) ((char*) &hud_State.gm_TownWeatherChance + 0x4)).rain_effect =
-				(int) d3_CreateRain(maxv);
+				(int) d3t_CreateRain(maxv);
 		}
 		if ((*(GM_HOURLY_WEATHER_SLOTS*) ((char*) &hud_State.gm_TownWeatherChance + 0x4)).snow_effect == 0) {
 			(*(GM_HOURLY_WEATHER_SLOTS*) ((char*) &hud_State.gm_TownWeatherChance + 0x4)).snow_effect =
-				(int) d3_CreateSnowEffect(maxv);
+				(int) d3t_CreateSnow(maxv);
 		}
-		d3_SetSnowEffectOptions(
+		d3t_SetSnow(
 			(int*) (*(GM_HOURLY_WEATHER_SLOTS*) ((char*) &hud_State.gm_TownWeatherChance + 0x4)).snow_effect,
 			2,
 			0,
@@ -4691,7 +4691,7 @@ void gm_UpdateWeatherAndSky(void* now, int flag)
 			3,
 			0xff
 		);
-		d3_SetSnowEffectOptions(
+		d3t_SetSnow(
 			(int*) (*(GM_HOURLY_WEATHER_SLOTS*) ((char*) &hud_State.gm_TownWeatherChance + 0x4)).snow_effect,
 			1,
 			0,
@@ -4700,16 +4700,14 @@ void gm_UpdateWeatherAndSky(void* now, int flag)
 	}
 	else {
 		if ((*(GM_HOURLY_WEATHER_SLOTS*) ((char*) &hud_State.gm_TownWeatherChance + 0x4)).snow_effect != 0) {
-			d3_DestroySnowEffect(
-				(*(GM_HOURLY_WEATHER_SLOTS*) ((char*) &hud_State.gm_TownWeatherChance + 0x4)).snow_effect
-			);
+			d3t_DeleteSnow((*(GM_HOURLY_WEATHER_SLOTS*) ((char*) &hud_State.gm_TownWeatherChance + 0x4)).snow_effect);
 			(*(GM_HOURLY_WEATHER_SLOTS*) ((char*) &hud_State.gm_TownWeatherChance + 0x4)).snow_effect = 0;
 		}
 		if ((*(GM_HOURLY_WEATHER_SLOTS*) ((char*) &hud_State.gm_TownWeatherChance + 0x4)).rain_effect == 0) {
 			(*(GM_HOURLY_WEATHER_SLOTS*) ((char*) &hud_State.gm_TownWeatherChance + 0x4)).rain_effect =
-				(int) d3_CreateRain(maxv);
+				(int) d3t_CreateRain(maxv);
 		}
-		d3_SetRainEffectOptions(
+		d3t_SetRain(
 			(int*) (*(GM_HOURLY_WEATHER_SLOTS*) ((char*) &hud_State.gm_TownWeatherChance + 0x4)).rain_effect,
 			1,
 			0,
@@ -5042,7 +5040,7 @@ void d3_SetCameraHeightFraction(float t)
 	if (d3_CurrentContextIndex == 0) {
 		d3_CameraHeightFraction = t;
 		d3_CameraPitchFraction = t;
-		h = d3_SampleAverageTerrainHeight((float*) &((H43_View*) d3_ActiveCamera)->pos);
+		h = d3t_GetFloorHeight((float*) &((H43_View*) d3_ActiveCamera)->pos);
 		p.x = ((H43_View*) d3_ActiveCamera)->pos.x;
 		p.y = ((H43_View*) d3_ActiveCamera)->pos.y;
 		p.z = ((H43_View*) d3_ActiveCamera)->pos.z;
@@ -5094,7 +5092,7 @@ void d3_AdjustCameraHeight(void)
 	H44_View* v;
 
 	if (((H44_View*) d3_ActiveCamera) != 0) {
-		d = d3_SampleAverageTerrainHeight(&((H44_View*) d3_ActiveCamera)->x);
+		d = d3t_GetFloorHeight(&((H44_View*) d3_ActiveCamera)->x);
 		v = ((H44_View*) d3_ActiveCamera);
 		d = d + ((d3_CameraMaxHeight - d3_CameraMinHeight) * d3_CameraHeightFraction + d3_CameraMinHeight) -
 			(v->height + v->y);
@@ -5135,7 +5133,7 @@ void d3_AdjustCameraHeight(void)
 
 int CompareVector3WithinTolerance(float*, float*, float);
 void d3_FreeObjectAnimation(char*);
-void d3_AnimateObjectTransform(char*, void*, void*, int, int);
+void d3t_SetObject(char*, void*, void*, int, int);
 
 /* ADDRESS: GOLD 0x00526030 */
 /* ADDRESS: GOLDTL 0x0052ae80 */
@@ -5274,7 +5272,7 @@ void d3_UpdateCameraAtScreenEdges(void)
 	d3_FreeObjectAnimation(d3_ActiveCamera);
 	d3_CameraAnimating = 0;
 	d3_ActiveCameraAnimation = 0;
-	d3_AnimateObjectTransform(d3_ActiveCamera, cur, next, d3_CameraAnimDuration, 8);
+	d3t_SetObject(d3_ActiveCamera, cur, next, d3_CameraAnimDuration, 8);
 	d3_CameraEdgeScrollCooldown = 1;
 }
 
@@ -6156,7 +6154,7 @@ typedef struct {
 float* __stdcall D3DXMatrixTranspose(float* out, const float* in);
 /* removed conflicting: void d3_TransformPoint(char* e, char* pos, float* out); */
 void d3_FreeObjectAnimation(char* cam);
-/* removed dup: void d3_AnimateObjectTransform(char* cam, float* a, float* b, int d, int e); */
+/* removed dup: void d3t_SetObject(char* cam, float* a, float* b, int d, int e); */
 
 /* ADDRESS: GOLDTL 0x0052cbb0 */
 /* ADDRESS: GOLDDETL 0x005158d0 */
@@ -6185,7 +6183,7 @@ void d3_FocusCameraOnEntity(H50_Ent* entity)
 	H50_Save* save;
 
 	obj = entity->obj;
-	d3_GetObjectVerticalBounds(obj, &lo, &hi);
+	d3t_GetObjectExtentY(obj, &lo, &hi);
 #if defined(REBREW_GOLD)
 	d3_TransposeMatrix4x4((int*) (d3_ActiveCamera + 0x18c), (int*) m);
 #else
@@ -6201,10 +6199,10 @@ void d3_FocusCameraOnEntity(H50_Ent* entity)
 	q[0] = p[0] + off[0];
 	q[1] = p[1] + off[1];
 	q[2] = p[2] + off[2];
-	h = d3_SampleAverageTerrainHeight(q);
+	h = d3t_GetFloorHeight(q);
 	q[1] = ((d3_CameraMaxHeight - d3_CameraMinHeight) * d3_CameraHeightFraction + d3_CameraMinHeight) + h;
 	d[1] = q[1] - p[1];
-	d3_GetObjectVerticalBounds(obj, &lo, &hi);
+	d3t_GetObjectExtentY(obj, &lo, &hi);
 	n = off[1] / ((hi - lo) * 0.5f + d[1]);
 	q[0] = (q[0] - (n * off[0] - off[0] * 1.8));
 	q[2] = (q[2] - (n * off[2] - off[2] * 1.8));
@@ -6215,7 +6213,7 @@ void d3_FocusCameraOnEntity(H50_Ent* entity)
 	d3_FreeObjectAnimation(cam);
 	d3_ActiveCameraAnimation = 0;
 	d3_CameraAnimating = 0;
-	h = d3_SampleAverageTerrainHeight(q);
+	h = d3t_GetFloorHeight(q);
 	q[1] = ((d3_CameraMaxHeight - d3_CameraMinHeight) * d3_CameraHeightFraction + d3_CameraMinHeight) + h;
 	cam = d3_ActiveCamera;
 	dx = q[0] - *(float*) (cam + 0x4c);
@@ -6223,13 +6221,7 @@ void d3_FocusCameraOnEntity(H50_Ent* entity)
 	dz = q[2] - *(float*) (cam + 0x54);
 	n = d3_CameraAnimDuration;
 	len = (float) sqrt(dz * dz + dy * dy + dx * dx) * n * 0.0005f;
-	d3_AnimateObjectTransform(
-		cam,
-		(int*) q,
-		(int*) rot,
-		(int) MINV((float) (d3_CameraAnimDuration * 3), MAXV(n, len)),
-		0x68
-	);
+	d3t_SetObject(cam, (int*) q, (int*) rot, (int) MINV((float) (d3_CameraAnimDuration * 3), MAXV(n, len)), 0x68);
 	hud_State.d3_CameraTargetRotation[0] = rot[0];
 	hud_State.d3_CameraTargetRotation[1] = rot[1];
 	hud_State.d3_CameraTargetRotation[2] = rot[2];
@@ -6326,7 +6318,7 @@ void d3_SnapCameraToEntity(H51_Ent* entity)
 	H51_Save* s;
 
 	obj = entity->obj;
-	d3_GetObjectVerticalBounds(obj, &lo, &hi);
+	d3t_GetObjectExtentY(obj, &lo, &hi);
 #ifdef REBREW_GOLD
 	d3_TransposeMatrix4x4((int*) ((H51_View*) d3_ActiveCamera)->mat, (int*) m);
 #else
@@ -6342,10 +6334,10 @@ void d3_SnapCameraToEntity(H51_Ent* entity)
 	q.x = p.x + off.x;
 	q.y = p.y + off.y;
 	q.z = p.z + off.z;
-	h = d3_SampleAverageTerrainHeight((float*) &q);
+	h = d3t_GetFloorHeight((float*) &q);
 	q.y = ((d3_CameraMaxHeight - d3_CameraMinHeight) * d3_CameraHeightFraction + d3_CameraMinHeight) + h;
 	d.y = q.y - p.y;
-	d3_GetObjectVerticalBounds(obj, &lo, &hi);
+	d3t_GetObjectExtentY(obj, &lo, &hi);
 	r = off.y / ((hi - lo) * 0.5f + d.y);
 	q.x = (q.x - (r * off.x - off.x * 1.8));
 	q.z = (q.z - (r * off.z - off.z * 1.8));
@@ -6355,7 +6347,7 @@ void d3_SnapCameraToEntity(H51_Ent* entity)
 	d3_FreeObjectAnimation((char*) d3_ActiveCamera);
 	d3_ActiveCameraAnimation = 0;
 	d3_CameraAnimating = 0;
-	h2 = d3_SampleAverageTerrainHeight((float*) &q);
+	h2 = d3t_GetFloorHeight((float*) &q);
 	q.y = ((d3_CameraMaxHeight - d3_CameraMinHeight) * d3_CameraHeightFraction + d3_CameraMinHeight) + h2;
 	hud_State.d3_CameraTargetRotation[0] = rot.x;
 	hud_State.d3_CameraTargetRotation[1] = rot.y;
@@ -6382,7 +6374,7 @@ void d3_SnapCameraToEntity(H51_Ent* entity)
 
 /* --- d3_EmitOrientedNodeEffect.c --- */
 #if !defined(REBREW_GOLD)
-/* removed conflicting: extern void d3_AnimateObjectTransform(int, float*, float*, int, int); */
+/* removed conflicting: extern void d3t_SetObject(int, float*, float*, int, int); */
 
 /* Emit one oriented effect for a node. d3_TransformPoint resolves the node's anchor offset, which
  * is shifted by 600 units of the anchor span plus the 900 unit height offset. Two arccosines derive
@@ -6442,7 +6434,7 @@ void d3_EmitOrientedNodeEffect(char* effectNode)
 		angles[0] = -angles[0];
 	}
 	pos[1] = pos[1] + 700.0f;
-	d3_AnimateObjectTransform(d3_ActiveCamera, pos, angles, d3_CameraAnimDuration, 0x28);
+	d3t_SetObject(d3_ActiveCamera, pos, angles, d3_CameraAnimDuration, 0x28);
 }
 #endif
 
@@ -6453,7 +6445,7 @@ void d3_EmitOrientedNodeEffect(char* effectNode)
 float* __stdcall D3DXMatrixTranspose(float*, const float*);
 /* removed conflicting: void d3_TransformPoint(char*, void*, float*); */
 /* removed conflicting: void d3_FreeObjectAnimation(void* cam); */
-void d3_AnimateObjectTransform(char* cam, void* a, void* b, int d, int e);
+void d3t_SetObject(char* cam, void* a, void* b, int d, int e);
 
 /* ADDRESS: GOLDDETL 0x00515f10 */
 /* ADDRESS: GOLDDE 0x00527e90 */
@@ -6478,7 +6470,7 @@ void d3_AnimateCameraToObject(char* entity)
 	float n;
 	char* cam;
 
-	d3_GetObjectVerticalBounds(entity, &lo, &hi);
+	d3t_GetObjectExtentY(entity, &lo, &hi);
 #if defined(REBREW_GOLD)
 	d3_TransposeMatrix4x4((int*) (d3_ActiveCamera + 0x18c), (int*) m);
 #else
@@ -6494,10 +6486,10 @@ void d3_AnimateCameraToObject(char* entity)
 	w[0] = p[0] + r[0];
 	w[1] = p[1] + r[1];
 	w[2] = p[2] + r[2];
-	h = d3_SampleAverageTerrainHeight(w);
+	h = d3t_GetFloorHeight(w);
 	w[1] = h + ((d3_CameraMaxHeight - d3_CameraMinHeight) * d3_CameraHeightFraction + d3_CameraMinHeight);
 	dir[1] = w[1] - p[1];
-	d3_GetObjectVerticalBounds(entity, &lo, &hi);
+	d3t_GetObjectExtentY(entity, &lo, &hi);
 	n = r[1] / ((hi - lo) * 0.5f + dir[1]);
 	w[0] = (w[0] - (n * r[0] - r[0] * 1.8));
 	w[2] = (w[2] - (n * r[2] - r[2] * 1.8));
@@ -6508,7 +6500,7 @@ void d3_AnimateCameraToObject(char* entity)
 	d3_FreeObjectAnimation(cam);
 	d3_ActiveCameraAnimation = 0;
 	d3_CameraAnimating = 0;
-	h = d3_SampleAverageTerrainHeight(w);
+	h = d3t_GetFloorHeight(w);
 	w[1] = h + ((d3_CameraMaxHeight - d3_CameraMinHeight) * d3_CameraHeightFraction + d3_CameraMinHeight);
 	cam = d3_ActiveCamera;
 	dx = w[0] - *(float*) (cam + 0x4c);
@@ -6516,7 +6508,7 @@ void d3_AnimateCameraToObject(char* entity)
 	dz = w[2] - *(float*) (cam + 0x54);
 	n = d3_CameraAnimDuration;
 	len = (float) sqrt(dz * dz + dy * dy + dx * dx) * n * 0.0005f;
-	d3_AnimateObjectTransform(cam, w, t, (int) MINV((float) (d3_CameraAnimDuration * 3), MAXV(n, len)), 0x68);
+	d3t_SetObject(cam, w, t, (int) MINV((float) (d3_CameraAnimDuration * 3), MAXV(n, len)), 0x68);
 }
 
 /* --- d3_CopyActiveCameraFields.c --- */
@@ -6559,7 +6551,7 @@ void d3_SetActiveCameraTransform(int* src)
 /* ADDRESS: GOLDDE 0x00528140 */
 void d3_AnimateCameraToStoredTransform(void)
 {
-	d3_AnimateObjectToTransform(
+	d3t_SetObjectDirect(
 		d3_ActiveCamera,
 		hud_State.d3_SavedCameraPos[0],
 		(*(float*) ((char*) hud_State.d3_SavedCameraPos + 0x4)),
@@ -6578,7 +6570,7 @@ int strcmpi(const char*, const char*);
 int d3_CreateSceneModelObject(void*, void*, void*, const char*);
 void d3_ApplyWorldTransformToObject(void*, void*, void*);
 char SelectTextureSet(void*, int, unsigned char, char);
-/* removed conflicting: int d3_ApplyObjectAnimation(void*, const char*, int); */
+/* removed conflicting: int d3t_StartAnimation(void*, const char*, int); */
 
 /* ADDRESS: GOLD 0x005281c0 */
 /* ADDRESS: GOLDTL 0x0052d860 */
@@ -6615,7 +6607,7 @@ char d3_CreatePennantAtFlagDummy(char* e, char* o)
 		);
 		((D3_OBJECT*) obj)->scene_kind = 4;
 	}
-	d3_ApplyObjectAnimation(obj, "sonstiges\\sp_WIMPEL.baf", 1);
+	d3t_StartAnimation(obj, "sonstiges\\sp_WIMPEL.baf", 1);
 #if defined(REBREW_GOLD)
 	*((unsigned char*) obj + 0x212) = ((*((unsigned char*) obj + 0x212) & 0xf7) | 0x44);
 	*((unsigned char*) obj + 0x211) &= 0xfd;
@@ -6725,7 +6717,7 @@ char* gm_FindNextFilteredEntity(void);
 /* removed conflicting char* gm_ff_Objekt(int, int, int, int, int, int, int); */
 /* removed conflicting char* gm_fn_Objekt(void); */
 /* removed dup: void d3_EnumObjectsUniverse(int scene, char* node, int flags, void* callback, char* context); */
-int d3_GetContextIndex(int);
+int d3t_GetUniverseByPtr(int);
 /* removed conflicting void SelectTextureSet(char*, int, int, int); */
 
 /* ADDRESS: GOLDDETL 0x00516400 */
@@ -6755,7 +6747,7 @@ void d3_UpdateBuildingWimpelTextures(int idx)
 	for (e = gm_ff_Objekt(0, 3, 7, 3, idx, 4, 0x1d); e != 0; e = gm_fn_Objekt()) {
 		d = *(char**) (e + 0x3b);
 		if (d != 0) {
-			d3_SelectSceneContext(d3_GetContextIndex(*(int*) (d + 0x88)), 1);
+			d3_SelectSceneContext(d3t_GetUniverseByPtr(*(int*) (d + 0x88)), 1);
 			if (r != 0 && r->res != 0 && (r->kind == 5 || r->kind == 6 || r->kind == 7)) {
 				n = r->res - 0x599;
 				if (n != 0) {
@@ -8675,7 +8667,7 @@ void sv_HandleObjects(void)
 #else
 			if ((*(unsigned char*) (d2_HoveredSceneObject + 0x214) & 0x40) != 0 && match == 0) {
 #endif
-				d3_AnimateCameraToNode(d2_HoveredSceneObject, d3_CameraAnimDuration);
+				d3t_ZoomOnObject(d2_HoveredSceneObject, d3_CameraAnimDuration);
 				d2_ActiveCameraSceneObject = d2_HoveredSceneObject;
 				if (d2_HoveredSceneObject != 0) {
 					obj = *(char**) (d2_HoveredSceneObject + 0x1d4);
@@ -9609,10 +9601,10 @@ La5d:
 					sv_EntityGreyTintFlags[idx] &&
 				(*(unsigned char*) (e + 0x8c) & 0x40) == 0) {
 				if (((SELECTION_ENTITY_SLOT*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[idx].flag != 0) {
-					d3_SetObjectGreyTint(*(int*) (e + 0x34), one);
+					d3t_HighlightObject(*(int*) (e + 0x34), one);
 				}
 				else {
-					d3_SetObjectGreyTint(*(int*) (e + 0x34), 0);
+					d3t_HighlightObject(*(int*) (e + 0x34), 0);
 				}
 			}
 			if (((SELECTION_ENTITY_SLOT*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[idx].flag != 0) {
@@ -11225,7 +11217,7 @@ typedef struct {
 	char path[0x80];
 } Cache;
 
-/* removed conflicting: char* d3_FindSceneObjectByName(char* name, int mode); */
+/* removed conflicting: char* d3t_FindObject(char* name, int mode); */
 
 /* ADDRESS: GOLDDETL 0x0051c1c0 */
 /* ADDRESS: GOLDDE 0x0052e1c0 */
@@ -11251,8 +11243,7 @@ char* RegisterStatusText(char* name, char* path, int arg)
 		sprintf(buf, "RegisterStatusText(): Too many Objects:%s", name);
 		return 0;
 	}
-	((Cache*) ((s_7e46c0*) hud_State.d2_StatusTextObjectCache))[i].obj =
-		(char*) d3_FindSceneObjectByName((int) name, 2);
+	((Cache*) ((s_7e46c0*) hud_State.d2_StatusTextObjectCache))[i].obj = (char*) d3t_FindObject((int) name, 2);
 	if (((Cache*) ((s_7e46c0*) hud_State.d2_StatusTextObjectCache))[i].obj == 0) {
 		sprintf(buf, "RegisterStatusText(): Object not found: %s", name);
 		return 0;
@@ -12374,7 +12365,7 @@ void d2_HandleBookPageButton(void* obj)
 /* --- d2_OpenJournalBook.c --- */
 #ifdef REBREW_GOLD
 
-/* removed conflicting: int d3_FindSceneObjectByName(int, int); */
+/* removed conflicting: int d3t_FindObject(int, int); */
 char d3_SetObjectVisible(char*, char);
 /* removed dup: char* d3_CreateSceneModelObject(char*, float*, float*, char*); */
 void d3_UpdateObjectLighting(char*);
@@ -12401,7 +12392,7 @@ char* d2_OpenJournalBook(int model, char* parent, signed char count, ...)
 	if (book == 0) {
 		return 0;
 	}
-	object = (char*) d3_FindSceneObjectByName(model, 1);
+	object = (char*) d3t_FindObject(model, 1);
 	book->f_0 = object;
 	if (object == 0) {
 		m_free_debug(book);
@@ -12460,7 +12451,7 @@ char* d2_OpenJournalBook(int model, char* parent, signed char count, ...)
 
 /* --- d3_CloseBookPagerDialog.c --- */
 
-/* removed conflicting: int d3_FindSceneObjectByName(int, int); */
+/* removed conflicting: int d3t_FindObject(int, int); */
 char d3_SetObjectVisible(char*, char);
 /* removed dup: char* d3_CreateSceneModelObject(char*, float*, float*, char*); */
 void d3_UpdateObjectLighting(char*);
@@ -12471,7 +12462,7 @@ void d2_SetFormControlsEnabled(int, int);
 void d3_SetZEnable(int);
 /* removed dup: SOUND_VOICE* sb_PlayByName(char*, const char*, int, int, int, int, int); */
 
-int d3_RemoveObjectAnim(char*);
+int d3t_KillAllAnimations(char*);
 void d2_RestoreFormPageTextures(int);
 void d2_DestroyForm(int);
 void d2_DestroyElement(int);
@@ -12484,7 +12475,7 @@ void d3_CloseBookPagerDialog(char* book)
 {
 	int i;
 	if (book != 0) {
-		d3_RemoveObjectAnim(*(char**) book);
+		d3t_KillAllAnimations(*(char**) book);
 		if (*(char**) (book + 4) != 0) {
 			d3_SetObjectVisible(*(char**) (book + 4), 1);
 			d3_DestroyObject(*(D3_OBJECT**) book);
@@ -12530,7 +12521,7 @@ int* d2_OpenJournalBook(unsigned int sceneObjectName, int createModelInstance, c
 	if (journalBook == 0) {
 		return 0;
 	}
-	tmp = d3_FindSceneObjectByName(sceneObjectName, 1);
+	tmp = d3t_FindObject(sceneObjectName, 1);
 	*journalBook = tmp;
 	if (tmp == 0) {
 		m_free_debug(journalBook);
@@ -12647,7 +12638,7 @@ typedef struct {
 	char pad11c[0x2bc - 0x11c];
 } H119_Item;
 
-void d3_RemoveObjectAnim(char* o);
+void d3t_KillAllAnimations(char* o);
 /* removed conflicting: void d3_SetObjectVisible(char* o, int v); */
 
 void d2_DestroyForm(int h);
@@ -12662,7 +12653,7 @@ void d3_CloseBookPagerDialog(Pager* p)
 	int j;
 
 	if (p != 0) {
-		d3_RemoveObjectAnim(p->obj);
+		d3t_KillAllAnimations(p->obj);
 		if (p->next != 0) {
 			d3_SetObjectVisible(p->next, 1);
 			for (j = 0; j < *(int*) (*(char**) (*(char**) (p->obj + 0x1cc) + 0x318) + 0x1e4); j++) {
@@ -12812,7 +12803,7 @@ typedef struct {
 } Book;
 
 void d2_SetFormTextures(int, char*, char*);
-/* removed conflicting: void d3_ApplyObjectAnimation(Model*, char*, int); */
+/* removed conflicting: void d3t_StartAnimation(Model*, char*, int); */
 /* removed conflicting: void d2_HandleBookPageButton(Book*); */
 /* removed conflicting: void* sb_PlayByName(char*, const char*, int, int, int, int, int); */
 
@@ -12877,10 +12868,10 @@ int d2_TurnBookPages(void* book_ptr, signed char dir)
 		}
 	}
 	if (dir > 0) {
-		d3_ApplyObjectAnimation(book->model, "buch\\Buch_vorblaettern.baf", 0x12);
+		d3t_StartAnimation(book->model, "buch\\Buch_vorblaettern.baf", 0x12);
 	}
 	else {
-		d3_ApplyObjectAnimation(book->model, "buch\\Buch_zurueckblaettern.baf", 0x12);
+		d3t_StartAnimation(book->model, "buch\\Buch_zurueckblaettern.baf", 0x12);
 	}
 	book->page += dir;
 	d2_HandleBookPageButton(book);
@@ -12948,10 +12939,10 @@ int d2_TurnBookPages(void* b_ptr, signed char dir)
 		}
 	}
 	if (dir > 0) {
-		d3_ApplyObjectAnimation(b->model, "buch\\Buch_vorblaettern.baf", 0x12);
+		d3t_StartAnimation(b->model, "buch\\Buch_vorblaettern.baf", 0x12);
 	}
 	else {
-		d3_ApplyObjectAnimation(b->model, "buch\\Buch_zurueckblaettern.baf", 0x12);
+		d3t_StartAnimation(b->model, "buch\\Buch_zurueckblaettern.baf", 0x12);
 	}
 	b->page += dir;
 	d2_HandleBookPageButton(b);
@@ -13211,7 +13202,7 @@ typedef struct {
 	int z;
 } D3_OFFSET_VEC3;
 
-/* removed conflicting: void d3_AnimateObjectTransform(char*, char*, D3_OFFSET_VEC3*, int, int); */
+/* removed conflicting: void d3t_SetObject(char*, char*, D3_OFFSET_VEC3*, int, int); */
 
 /* ADDRESS: GOLDTL 0x00535970 */
 void d3_AnimateObjectRotationOffset(char* e)
@@ -13221,7 +13212,7 @@ void d3_AnimateObjectRotationOffset(char* e)
 	v.x = *(float*) (e + 0x84) + 1.47;
 	v.y = *(int*) (e + 0x88);
 	v.z = *(int*) (e + 0x8c);
-	d3_AnimateObjectTransform(e, e + 0x4c, &v, 0x46, 0x20);
+	d3t_SetObject(e, e + 0x4c, &v, 0x46, 0x20);
 }
 
 #if !defined(REBREW_GOLD)
@@ -13747,7 +13738,7 @@ void gm_DispatchDebugMode(void)
 /* --- cut_PlayHitReaction.c --- */
 /* removed conflicting: unsigned short gm_RandomMod(int n); */
 void d3_ScheduleActionTimer(char* o, int a, int b);
-/* removed conflicting: void d3_SpawnBlutEffect(int h, int n, float a, float b, float c, float d); */
+/* removed conflicting: void d3t_PartCreateBlut(int h, int n, float a, float b, float c, float d); */
 int cut_rnd(int n);
 void ch_QueuePlayAnimation(char* o, char* anim, int loop);
 
@@ -13759,7 +13750,7 @@ void cut_PlayHitReaction(char* o)
 	*(int*) (o + 0x24) += -40 - gm_RandomMod(60);
 	if (cut_HandleUnitDefeat(o) == 0) {
 		((void (*)(int, int, float, float, float, float))
-			 d3_SpawnBlutEffect)(*(int*) (*(char**) (o + 0x184) + 0x34), 0x40, 0.25f, 0.1f, 0.14f, 55.0f);
+			 d3t_PartCreateBlut)(*(int*) (*(char**) (o + 0x184) + 0x34), 0x40, 0.25f, 0.1f, 0.14f, 55.0f);
 		if (*(int*) (*(char**) (o + 0x184) + 0x128) == 0) {
 			ch_QueuePlayAnimation(*(char**) (o + 0x184), anims[cut_rnd(2)], 1);
 		}
@@ -13977,8 +13968,8 @@ void d2_UpdateQuickChatOverlay(void)
 /* removed dup extern unsigned char* d3_SkyLayers; */
 
 /* removed conflicting: unsigned short gm_RandomMod(int); */
-/* removed conflicting: void d3_SetSnowEffectOptions(int, ...); */
-/* removed conflicting: void d3_SetRainEffectOptions(int, ...); */
+/* removed conflicting: void d3t_SetSnow(int, ...); */
+/* removed conflicting: void d3t_SetRain(int, ...); */
 void d3_SetSkyLayerTransition(void*, void*, unsigned char, float);
 /* removed conflicting: void d3_SetSkyLayerScrollSpeed(void*, void*, float); */
 
@@ -14003,7 +13994,7 @@ void d3_UpdateWeatherAndSkyBlend(void)
 	(*(GM_HOURLY_WEATHER_SLOTS*) ((char*) &hud_State.gm_TownWeatherChance + 0x4)).applied_weather_hour =
 		(*(int*) ((char*) &gm_ClockTimestampNow + 0x4)) & 0xffff;
 	if ((*(GM_HOURLY_WEATHER_SLOTS*) ((char*) &hud_State.gm_TownWeatherChance + 0x4)).snow_effect != 0) {
-		d3_SetSnowEffectOptions(
+		d3t_SetSnow(
 			(int*) (*(GM_HOURLY_WEATHER_SLOTS*) ((char*) &hud_State.gm_TownWeatherChance + 0x4)).snow_effect,
 			1,
 			1,
@@ -14022,7 +14013,7 @@ void d3_UpdateWeatherAndSkyBlend(void)
 						[(*(GM_HOURLY_WEATHER_SLOTS*) ((char*) &hud_State.gm_TownWeatherChance + 0x4))
 							 .applied_weather_hour] &
 				1) {
-				d3_SetRainEffectOptions(
+				d3t_SetRain(
 					(int*) (*(GM_HOURLY_WEATHER_SLOTS*) ((char*) &hud_State.gm_TownWeatherChance + 0x4)).rain_effect,
 					1,
 					1,
@@ -14035,7 +14026,7 @@ void d3_UpdateWeatherAndSkyBlend(void)
 				);
 			}
 			else {
-				d3_SetRainEffectOptions(
+				d3t_SetRain(
 					(int*) (*(GM_HOURLY_WEATHER_SLOTS*) ((char*) &hud_State.gm_TownWeatherChance + 0x4)).rain_effect,
 					1,
 					1,
@@ -14045,7 +14036,7 @@ void d3_UpdateWeatherAndSkyBlend(void)
 			}
 		}
 		else {
-			d3_SetRainEffectOptions(
+			d3t_SetRain(
 				(int*) (*(GM_HOURLY_WEATHER_SLOTS*) ((char*) &hud_State.gm_TownWeatherChance + 0x4)).rain_effect,
 				1,
 				1,
@@ -14094,7 +14085,7 @@ void d3_UpdateWeatherAndSkyBlend(void)
 					   0x18];
 	}
 	if ((*(GM_HOURLY_WEATHER_SLOTS*) ((char*) &hud_State.gm_TownWeatherChance + 0x4)).snow_effect != 0) {
-		d3_SetSnowEffectOptions(
+		d3t_SetSnow(
 			(int*) (*(GM_HOURLY_WEATHER_SLOTS*) ((char*) &hud_State.gm_TownWeatherChance + 0x4)).snow_effect,
 			1,
 			2,
@@ -14104,7 +14095,7 @@ void d3_UpdateWeatherAndSkyBlend(void)
 		);
 	}
 	if ((*(GM_HOURLY_WEATHER_SLOTS*) ((char*) &hud_State.gm_TownWeatherChance + 0x4)).rain_effect != 0) {
-		d3_SetRainEffectOptions(
+		d3t_SetRain(
 			(int*) (*(GM_HOURLY_WEATHER_SLOTS*) ((char*) &hud_State.gm_TownWeatherChance + 0x4)).rain_effect,
 			1,
 			2,
@@ -14225,8 +14216,8 @@ void d3_UpdateWeatherAndSkyBlend(void)
 
 /* --- d3_UpdateLightningAndThunder.c --- */
 
-void d3_RenderRainLines();
-void d3_UpdateAndRenderSnow();
+void d3t_DrawRain();
+void d3t_DrawSnow();
 /* removed conflicting: unsigned short gm_RandomMod(int); */
 /* removed conflicting: int sb_PlayByName(int, char*, int, int, int, int, int); */
 
@@ -14235,12 +14226,10 @@ void d3_UpdateAndRenderSnow();
 void d3_UpdateLightningAndThunder(void)
 {
 	if ((*(GM_HOURLY_WEATHER_SLOTS*) ((char*) &hud_State.gm_TownWeatherChance + 0x4)).rain_effect != 0) {
-		d3_RenderRainLines((*(GM_HOURLY_WEATHER_SLOTS*) ((char*) &hud_State.gm_TownWeatherChance + 0x4)).rain_effect);
+		d3t_DrawRain((*(GM_HOURLY_WEATHER_SLOTS*) ((char*) &hud_State.gm_TownWeatherChance + 0x4)).rain_effect);
 	}
 	if ((*(GM_HOURLY_WEATHER_SLOTS*) ((char*) &hud_State.gm_TownWeatherChance + 0x4)).snow_effect != 0) {
-		d3_UpdateAndRenderSnow(
-			(*(GM_HOURLY_WEATHER_SLOTS*) ((char*) &hud_State.gm_TownWeatherChance + 0x4)).snow_effect
-		);
+		d3t_DrawSnow((*(GM_HOURLY_WEATHER_SLOTS*) ((char*) &hud_State.gm_TownWeatherChance + 0x4)).snow_effect);
 	}
 	if ((*(GM_HOURLY_WEATHER_SLOTS*) ((char*) &hud_State.gm_TownWeatherChance + 0x4))
 			.samples.weather_variant_by_hour[(unsigned short) (*(int*) ((char*) &gm_ClockTimestampNow + 0x4))] != 0) {
@@ -14275,7 +14264,7 @@ void d3_UpdateLightningAndThunder(void)
 																						0x4))] == 0 &&
 			(*(int*) ((char*) &gm_ClockTimestampNow + 0x6)) > 0x1e) {
 			if (gm_RandomMod(0x80) > 0x60 && (*(int*) &SonnenstrahlenObjekt) == 0) {
-				CreateSonnenstrahlen();
+				d3t_CreateSun();
 			}
 			d3_LastStormHour = (unsigned short) (*(int*) ((char*) &gm_ClockTimestampNow + 0x4));
 		}
@@ -14283,7 +14272,7 @@ void d3_UpdateLightningAndThunder(void)
 			(unsigned short) (*(int*) ((char*) &gm_ClockTimestampNow + 0x4)) > d3_LastStormHour &&
 			(*(int*) ((char*) &gm_ClockTimestampNow + 0x6)) > 0x1e) {
 			if ((*(int*) &SonnenstrahlenObjekt) != 0) {
-				StopSonnenstrahlen(SonnenstrahlenObjekt, 1);
+				d3t_FadeOutSun(SonnenstrahlenObjekt, 1);
 			}
 			d3_LastStormHour = -1;
 		}
@@ -14566,7 +14555,7 @@ int main_RunFrameLoop(int handler_fn, unsigned int flags)
 			if (d3_CurrentContextIndex == 0) {
 				d3q_MarkHidden((void*) d3_SceneCellTree, (char*) d3_ActiveCamera, d3_CurrentTick);
 			}
-			d3_UpdateCameraAnimAndSunRays();
+			d3t_Update();
 			d3_RenderDefaultFrame();
 		}
 	}
@@ -14625,7 +14614,7 @@ int main_RunFrameLoop(int handler_fn, unsigned int flags)
 		}
 		if (d2_SceneOverlayModalCount == 0) {
 			if ((flags & 0x10000) && d3_ActiveRain != 0) {
-				d3_RenderRainLines((void*) d3_ActiveRain);
+				d3t_DrawRain((void*) d3_ActiveRain);
 			}
 			if (d2_SceneOverlayModalCount == 0 && hud_State.d3_SelectionBoxActive != 0) {
 #if defined(REBREW_GOLD)

@@ -155,7 +155,7 @@
         "gm_GetEntityControlMask",
         "cut_DispatchTacticalOrder",
         "d3snd_PlaySoundEffect",
-        "d3_SetObjectGreyTint"
+        "d3t_HighlightObject"
       ],
       "src": "cut_UpdateCombatSelectionBox:37",
       "doc": "All selected fighters take the order, acknowledge it and become deselected. In GoldTL the colour can stay grey when the mesh flag is clear."

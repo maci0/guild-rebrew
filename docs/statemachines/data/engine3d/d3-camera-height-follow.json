@@ -80,7 +80,7 @@
         "height_step = diff / 15 > 10 ? 10 : (diff / 15 < -10 ? -10 : diff / 15)"
       ],
       "calls": [
-        "d3_SampleAverageTerrainHeight",
+        "d3t_GetFloorHeight",
         "d3_SetObjectPosition"
       ],
       "doc": "The difference is outside the dead band and no camera flight runs: the camera moves up or down by the step, which is stored.",
@@ -95,7 +95,7 @@
         "height_step = diff / 15 > 10 ? 10 : (diff / 15 < -10 ? -10 : diff / 15)"
       ],
       "calls": [
-        "d3_SampleAverageTerrainHeight"
+        "d3t_GetFloorHeight"
       ],
       "doc": "Outside the dead band while a camera flight runs: the flight controls the position, only the step is recorded.",
       "src": "d3_AdjustCameraHeight:29"
@@ -109,7 +109,7 @@
         "height_step = 0"
       ],
       "calls": [
-        "d3_SampleAverageTerrainHeight"
+        "d3t_GetFloorHeight"
       ],
       "doc": "Close enough: the step is zeroed and the camera is left alone.",
       "src": "d3_AdjustCameraHeight:35"

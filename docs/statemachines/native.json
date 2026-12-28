@@ -23,7 +23,7 @@
   "size": 651,
   "verdict": "twin",
   "twin": "GOLDTL 0x00414d20",
-  "function": "d3_StartCameraFlight",
+  "function": "d3t_CameraFly",
   "reason": "Same calls and constants."
  },
  {
@@ -32,7 +32,7 @@
   "size": 854,
   "verdict": "twin",
   "twin": "GOLDTL 0x00415d70",
-  "function": "d3_RenderRainLines",
+  "function": "d3t_DrawRain",
   "reason": "Read in full: same count, wind and size ramps, same time step and draw loop. GOLD hands batches of 128 vertices straight to Direct3D, GOLDTL uses a vertex buffer."
  },
  {
@@ -41,7 +41,7 @@
   "size": 607,
   "verdict": "twin",
   "twin": "GOLDTL 0x00416060",
-  "function": "d3_CreateSnowEffect",
+  "function": "d3t_CreateSnow",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -50,7 +50,7 @@
   "size": 793,
   "verdict": "twin",
   "twin": "GOLDTL 0x00416a20",
-  "function": "d3_UpdateAndRenderSnow",
+  "function": "d3t_DrawSnow",
   "reason": "Read in full: same count, wind and size ramps, same time step and draw loop. GOLD hands batches of 192 vertices straight to Direct3D, GOLDTL uses a vertex buffer."
  },
  {
@@ -59,7 +59,7 @@
   "size": 222,
   "verdict": "twin",
   "twin": "GOLDTL 0x00417180",
-  "function": "d3_CreateObjectParticleEffect",
+  "function": "d3t_PartCreateSphereFlow",
   "reason": "Same calls and constants."
  },
  {
@@ -68,7 +68,7 @@
   "size": 723,
   "verdict": "twin",
   "twin": "GOLDTL 0x00417870",
-  "function": "d3_UpdateBloodSprayParticles",
+  "function": "d3t_PartUpdBlut",
   "reason": "Same instructions. GOLD reads the particle count at +0xd0 of the effect, GOLDTL at +0xd8; the effect record is laid out differently."
  },
  {
@@ -2559,7 +2559,7 @@
   "size": 854,
   "verdict": "twin",
   "twin": "GOLD 0x00414590",
-  "function": "d3_RenderRainLines",
+  "function": "d3t_DrawRain",
   "reason": "Same size and same code; only absolute addresses and external call targets differ."
  },
  {
@@ -2568,7 +2568,7 @@
   "size": 607,
   "verdict": "twin",
   "twin": "GOLD 0x004148f0",
-  "function": "d3_CreateSnowEffect",
+  "function": "d3t_CreateSnow",
   "reason": "Same size and same code; only absolute addresses and external call targets differ."
  },
  {
@@ -2577,7 +2577,7 @@
   "size": 793,
   "verdict": "twin",
   "twin": "GOLD 0x00415380",
-  "function": "d3_UpdateAndRenderSnow",
+  "function": "d3t_DrawSnow",
   "reason": "Same size and same code; only absolute addresses and external call targets differ."
  },
  {
@@ -2586,7 +2586,7 @@
   "size": 222,
   "verdict": "twin",
   "twin": "GOLD 0x00415ad0",
-  "function": "d3_CreateObjectParticleEffect",
+  "function": "d3t_PartCreateSphereFlow",
   "reason": "Same size and same code; only absolute addresses and external call targets differ."
  },
  {
@@ -2595,7 +2595,7 @@
   "size": 723,
   "verdict": "twin",
   "twin": "GOLD 0x00415bb0",
-  "function": "d3_UpdateBloodSprayParticles",
+  "function": "d3t_PartUpdBlut",
   "reason": "Same instructions; only absolute addresses and external call targets differ."
  },
  {

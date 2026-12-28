@@ -6214,7 +6214,7 @@ typedef struct {
 
 void gm_UpdateResidenceOwnerDecor(unsigned char* building);
 char* gm_FindBuildingOwner(int building);
-int d3_GetContextIndex(int);
+int d3t_GetUniverseByPtr(int);
 void ch_EnsureCharacterMeshes(char*);
 void d3_DestroyEntityWimpelNodes(char* e);
 void d3_CreateEntityFlagPennant(Estate*);
@@ -6357,7 +6357,7 @@ void gm_AssignBuildingOwner(Estate* building, unsigned short owner, int slot)
 			else {
 				sc = 0;
 			}
-			d3_SelectSceneContext(d3_GetContextIndex(model->res), 1);
+			d3_SelectSceneContext(d3t_GetUniverseByPtr(model->res), 1);
 			if (model->body->visible == 0) {
 				ch_EnsureCharacterMeshes((char*) model);
 			}
@@ -6725,7 +6725,7 @@ void gm_RemoveClientEntityLink(char* p)
 	}
 	r = *(char**) (p + 0x3b);
 	if (r != 0) {
-		d3_SelectSceneContext(d3_GetContextIndex(((CH_CHARACTER_RECORD*) r)->scene_context_handle), 1);
+		d3_SelectSceneContext(d3t_GetUniverseByPtr(((CH_CHARACTER_RECORD*) r)->scene_context_handle), 1);
 		ch_DestroyCharacter(r);
 		d3_SelectSceneContext(save, 1);
 	}

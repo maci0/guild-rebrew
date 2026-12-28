@@ -6176,7 +6176,7 @@ typedef struct {
 /* SIZE 0x2f4 */
 
 char* d3_CreateSceneModelObject(int, float*, char*, char*);
-void d3_ApplyObjectAnimation(char*, char*, int);
+void d3t_StartAnimation(char*, char*, int);
 
 void d3_ShowMapTableTowerMarkers(void)
 {
@@ -6221,7 +6221,7 @@ void d3_ShowMapTableTowerMarkers(void)
 		o[0x215] |= 1;
 		o[0x216] = (o[0x216] & ~2) | 1;
 		objs[i] = o;
-		d3_ApplyObjectAnimation(o, "sonstiges\\wimpel_STADTTURM.baf", 1);
+		d3t_StartAnimation(o, "sonstiges\\wimpel_STADTTURM.baf", 1);
 	}
 	while (main_RunFrameLoop((int) d3_ShowMapTableTowerMarkers, 0x67fff) != 0) {
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {

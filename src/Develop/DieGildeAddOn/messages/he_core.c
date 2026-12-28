@@ -241,7 +241,7 @@ int d3_CollectUnusedSceneObjects(char*, char*);
 int d3_FindNearestSceneObject(char*, char*);
 void d3_SelectSceneContext(int, int);
 /* SIZE 0xc */
-void d3_AnimateObjectTransform(char*, char*, D3_VEC3_BUILD*, int, int);
+void d3t_SetObject(char*, char*, D3_VEC3_BUILD*, int, int);
 
 #if !defined(REBREW_GOLD)
 void d3_EnumObjectsUniverse(int scene, int node, int flags, int callback, void* context);
@@ -256,7 +256,7 @@ void d3_SetObjectAngle(char*, float*);
 extern int gm_AllEntitiesControllable;
 #endif
 extern char d3_CurrentSeason;
-int d3_InflateObjectTree(int);
+int d3t_InflateGroup(int);
 int sb_PlayByName(int, int, int, int, int, int, int);
 int evt_FindScriptById(int);
 int evt_LoadGfxScript(char*);
@@ -1896,7 +1896,7 @@ void d3_AnimateBuildStage(char* obj, char* buildAction)
 	offset.x = *(float*) (obj + 0x84) + 1.47;
 	offset.y = *(int*) (obj + 0x88);
 	offset.z = *(int*) (obj + 0x8c);
-	d3_AnimateObjectTransform(obj, obj + 0x4c, &offset, 0x46, 0x20);
+	d3t_SetObject(obj, obj + 0x4c, &offset, 0x46, 0x20);
 	buildAction[0xd0]--;
 }
 
@@ -2166,7 +2166,7 @@ char* he_CreateGebaeudeSceneModel(float* rot, struct vec3* pos, unsigned char* k
 	d3_SetObjectPosition(h, pos);
 	d3_SetObjectAngle(h, rot);
 	d3_ReparentFackelLights((int) h);
-	d3_AlignObjectToTerrain(h, 1, 0);
+	d3t_DropObject(h, 1, 0);
 	if (*(float*) (h + 0x50) < pos->y) {
 		*(float*) (h + 0x4c) = pos->x;
 		*(float*) (h + 0x50) = pos->y;
@@ -2598,7 +2598,7 @@ void gm_HandleHausbau(char* action_record)
 				((HE_ACTION_RECORD*) buildAction)->f_bc = -1;
 			}
 			if (savedContext) {
-				d3_InflateObjectTree(((BUILDING_RECORD*) construction_building)->scene_object.s32);
+				d3t_InflateGroup(((BUILDING_RECORD*) construction_building)->scene_object.s32);
 #if defined(REBREW_GOLD)
 				*(unsigned char*) (((BUILDING_RECORD*) construction_building)->scene_object.s32 + 0x213) |= 4;
 #else
@@ -2644,7 +2644,7 @@ void gm_HandleHausbau(char* action_record)
 			}
 #endif
 			if (*(int*) (((BUILDING_RECORD*) construction_building)->scene_object.s32 + 0x1ec)) {
-				if (d3_ComputeObjectBoundingSphere(
+				if (d3t_GetObjectRadius(
 						(char*) ((BUILDING_RECORD*) construction_building)->scene_object.s32,
 						(char*) d3_ActiveCamera,
 						position_delta_or_sphere_center,

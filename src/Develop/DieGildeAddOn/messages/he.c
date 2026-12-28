@@ -1685,11 +1685,11 @@ void he_ArrangeEntityMarkers(char* entity)
 		t = 100.0f;
 	}
 	d3_TransformPoint(entity, (float*) (entity + 0x4c), pos);
-	d3_GetObjectVerticalBounds(entity, &lo, &hi);
+	d3t_GetObjectExtentY(entity, &lo, &hi);
 	pos[1] = hi;
 	for (i = 0; i < count; i++) {
 		slot = list[i];
-		d3_GetObjectVerticalBounds((char*) slot->d, &lo, &hi);
+		d3t_GetObjectExtentY((char*) slot->d, &lo, &hi);
 		angle = (float) i * 6.2831855f / (float) count;
 		out[0] = (float) sin(angle) * t + pos[0];
 		out[1] = (hi - lo) * 0.5 + pos[1];
@@ -1699,8 +1699,9 @@ void he_ArrangeEntityMarkers(char* entity)
 }
 
 #if defined(REBREW_GOLD)
-#define d3_GetObjectVerticalBounds ((void (*)(char*, float*, float*)) d3_GetObjectVerticalBounds)
-#define d3_SetObjectColorRgb ((void (*)(char*, unsigned char, unsigned char, unsigned char)) d3_SetObjectColorRgb)
+#define d3t_GetObjectExtentY ((void (*)(char*, float*, float*)) d3t_GetObjectExtentY)
+#define d3t_HighlightObjectColored                                                                                     \
+	((void (*)(char*, unsigned char, unsigned char, unsigned char)) d3t_HighlightObjectColored)
 #endif
 /* ADDRESS: GOLDTL 0x00546590 */
 /* ADDRESS: GOLDDETL 0x0052cc10 */
@@ -1718,7 +1719,7 @@ char* he_CreateAnimatedEntityMarker(char* effectState, char* name, char* entity)
 	char* obj;
 
 	d3_TransformPoint(entity, (float*) (entity + 0x4c), pos);
-	d3_GetObjectVerticalBounds(entity, &lo, &hi);
+	d3t_GetObjectExtentY(entity, &lo, &hi);
 	pos[1] = hi;
 	obj = d3_CreateSceneModelObject(0, pos, (float*) d3_ZeroVec4, name);
 	*(char**) (effectState + 0xc) = obj;
@@ -1733,7 +1734,7 @@ char* he_CreateAnimatedEntityMarker(char* effectState, char* name, char* entity)
 		color.f0 = 1;
 		color.r = 0x80;
 		d3_ChangeObjectTransparency(obj, *(char**) (obj + 0x1cc), color);
-		d3_SetObjectColorRgb(obj, 0xc0, 0xa0, 0x80);
+		d3t_HighlightObjectColored(obj, 0xc0, 0xa0, 0x80);
 		memset(&flags, 0, sizeof(flags));
 		flags.f2 = 0;
 		flags.f4 = 0;
@@ -1768,7 +1769,7 @@ char* he_CreateAnimatedEntityMarker(char* effectState, char* name, char* entity)
 	char* obj;
 
 	d3_TransformPoint(entity, (float*) (entity + 0x4c), pos);
-	d3_GetObjectVerticalBounds(entity, &lo, &hi);
+	d3t_GetObjectExtentY(entity, &lo, &hi);
 	pos[1] = hi;
 	obj = d3_CreateSceneModelObject(0, pos, d3_ZeroVec4, name);
 	*(char**) (effectState + 0xc) = obj;
@@ -1783,7 +1784,7 @@ char* he_CreateAnimatedEntityMarker(char* effectState, char* name, char* entity)
 		color.f0 = 1;
 		color.r = 0x80;
 		d3_ChangeObjectTransparency(obj, *(char**) (obj + 0x1cc), color);
-		d3_SetObjectColorRgb(obj, 0xc0, 0xa0, 0x80);
+		d3t_HighlightObjectColored(obj, 0xc0, 0xa0, 0x80);
 		memset(&flags, 0, sizeof(flags));
 		flags.f2 = 0;
 		flags.f4 = 0;
@@ -1811,8 +1812,8 @@ char* he_CreateAnimatedEntityMarker(char* effectState, char* name, char* entity)
 #endif
 }
 #if defined(REBREW_GOLD)
-#undef d3_SetObjectColorRgb
-#undef d3_GetObjectVerticalBounds
+#undef d3t_HighlightObjectColored
+#undef d3t_GetObjectExtentY
 /* Gold 0x449690 saves the sibling at +0x1f0. TL uses +0x1f4. */
 #define d3_FindSceneObject(root, flags, ptr, name)                                                                     \
 	d3_FindSceneObject((char*) (root), (flags), (char*) (ptr), (char*) (name))

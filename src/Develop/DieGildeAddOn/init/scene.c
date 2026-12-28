@@ -583,7 +583,7 @@ int d3_ResolveTexturePath(char*);
 void ch_PreloadCharacterMotions(char* view, int n, ...);
 void d3_ShowPflanzenMapEntries(int);
 void gm_UpdateResidenceOwnerDecor(char*);
-int d3_GetContextIndex(int);
+int d3t_GetUniverseByPtr(int);
 void ch_SetVisible(char*, int);
 void d3_UpdateEntityTextureVariant(char*);
 void ch_AssignHeadIcon(char*);
@@ -1283,7 +1283,7 @@ void init_LoadObjektScene(int objectTypeIndex)
 		clockPausedHere = 1;
 	}
 	if (((signed char*) init_SceneContextIndices)[objectTypeIndex] == -1) {
-		contextIndex = d3_FindFreeSceneContext();
+		contextIndex = d3t_GetFreeUniverse();
 		if (contextIndex == -1) {
 			err_Inform("init_LoadObjektScene:Could not find a free universe...");
 		}
@@ -1423,7 +1423,7 @@ void init_LoadObjektScene(int objectTypeIndex)
 		clockPausedHere = 1;
 	}
 	if (init_SceneContextIndices[objectTypeIndex] == -1) {
-		contextIndex = d3_FindFreeSceneContext();
+		contextIndex = d3t_GetFreeUniverse();
 		if (contextIndex == -1) {
 			err_Inform("init_LoadObjektScene:Could not find a free universe...");
 		}
@@ -1568,7 +1568,7 @@ void init_LoadGebaeudeScene(int prototypeIndex)
 			d2_ReleaseOverlaySprite(mode);
 			progress = ((int) d2_UpdateProgressOverlay);
 		}
-		v = d3_FindFreeSceneContext();
+		v = d3t_GetFreeUniverse();
 		if (v == -1) {
 			err_Inform("init_LoadGebaeudeScene:Could not find a free universe...");
 		}
@@ -1716,7 +1716,7 @@ void init_LoadGebaeudeScene(int prototypeIndex)
 			d2_ReleaseOverlaySprite(mode);
 			progress = ((int) d2_UpdateProgressOverlay);
 		}
-		v = d3_FindFreeSceneContext();
+		v = d3t_GetFreeUniverse();
 		if (v == -1) {
 			err_Inform("init_LoadGebaeudeScene:Could not find a free universe...");
 		}
@@ -3510,7 +3510,7 @@ int ls_StartNetworkGame(char* path)
 	*(short*) (p + 8) = *(short*) ((char*) "\\game.INI" + 8);
 	previous_scene_context_index = d3_CurrentContextIndex;
 	d2_SuppressOverlay = 0;
-	session = d3_FindFreeSceneContext();
+	session = d3t_GetFreeUniverse();
 	d3_SelectSceneContext(session, 0);
 	d3_LoadScene("scenes/*network.ed3", 0, 0);
 	d2_SetFormVisibility(app_RuntimeRecords.d2_LoadingScreenFormId, 0);
@@ -3622,7 +3622,7 @@ int ls_StartNetworkGame(char* path)
 	d2_SuppressOverlay = 0;
 	if (*&gm_SelectedMissionIndex > -1 && *&gm_SelectedMissionIndex <= 5) {
 		previous_scene_context_index = d3_CurrentContextIndex;
-		session = d3_FindFreeSceneContext();
+		session = d3t_GetFreeUniverse();
 		d3_SelectSceneContext(session, 0);
 		d3_LoadScene("scenes/*network.ed3", 0, 0);
 		d2_ShowMissionForEntity(*(int*) (player_entity_record + 4));
@@ -4140,7 +4140,7 @@ int init_EnsureObjektSceneContext(char* object)
 			init_LoadObjektScene(*(unsigned short*) object);
 		}
 		else {
-			index = d3_FindFreeSceneContext();
+			index = d3t_GetFreeUniverse();
 			if (index == -1) {
 				return index;
 			}
@@ -4170,7 +4170,7 @@ int init_AllocateGebaeudeSceneSlot(unsigned char* e)
 			init_LoadGebaeudeScene(*e);
 		}
 		else {
-			r = d3_FindFreeSceneContext();
+			r = d3t_GetFreeUniverse();
 			if (r == -1) {
 				return r;
 			}
@@ -4199,7 +4199,7 @@ int init_AllocateGebaeudeSceneSlot(unsigned char* e)
 			init_LoadGebaeudeScene(*e);
 		}
 		else {
-			r = d3_FindFreeSceneContext();
+			r = d3t_GetFreeUniverse();
 			if (r == -1) {
 				return r;
 			}
@@ -4388,7 +4388,7 @@ void d3_UpdateBuildingSlotVisibility(char* record)
 				void* handle;
 
 				do {
-					if (!d3_ComputeObjectBoundingSphere(record, d3_ActiveCamera, buf, &value)) {
+					if (!d3t_GetObjectRadius(record, d3_ActiveCamera, buf, &value)) {
 						break;
 					}
 					scaled = (value * 1.5);
@@ -4621,7 +4621,7 @@ void d3_UpdateBuildingSlotVisibility(char* record)
 				int scaled;
 				char* handle;
 
-				if (d3_ComputeObjectBoundingSphere(record, d3_ActiveCamera, buf, &value)) {
+				if (d3t_GetObjectRadius(record, d3_ActiveCamera, buf, &value)) {
 					scaled = (value * 1.5);
 					handle = evt_LoadGfxScript("Effekte/upgrade2.esc");
 					if (handle != 0) {
@@ -5282,7 +5282,7 @@ void d3_UpdateBuildingView(unsigned char* building, int queryId)
 	p = (unsigned char**) ch_Storage.ch_CharacterSlots;
 	do {
 		obj = *p;
-		if (obj != 0 && d3_GetContextIndex(*(int*) (obj + 0x88)) == type) {
+		if (obj != 0 && d3t_GetUniverseByPtr(*(int*) (obj + 0x88)) == type) {
 			if (*(int*) (obj + 0x2c) != *(int*) (building + 1) && *(int*) (obj + 0x30) != entity->entity_id.s32) {
 				ch_SetVisible((char*) obj, 0);
 			}
@@ -5296,7 +5296,7 @@ void d3_UpdateBuildingView(unsigned char* building, int queryId)
 	p = (unsigned char**) (((char*) spiel_ActorSlots.gm_EntitySlotTable) + 0x184);
 	do {
 		obj = *p;
-		if (obj != 0 && d3_GetContextIndex(*(int*) (obj + 0x88)) == type) {
+		if (obj != 0 && d3t_GetUniverseByPtr(*(int*) (obj + 0x88)) == type) {
 			obj = *p;
 			if ((*(int*) (obj + 0x2c) == *(int*) (building + 1) || *(int*) (obj + 0x30) == entity->entity_id.s32) &&
 				i < count) {
@@ -5612,7 +5612,7 @@ void d3_ResetWorldSceneState(void)
 	}
 	for (i = 0; i < 768; i++) {
 		if (((Entity_d3_ResetWorldSceneState*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].obj != 0 &&
-			d3_GetContextIndex(
+			d3t_GetUniverseByPtr(
 				((Entity_d3_ResetWorldSceneState*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].obj->model
 			) == 0 &&
 			((Entity_d3_ResetWorldSceneState*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].obj->owner == -1) {

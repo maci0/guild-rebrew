@@ -390,7 +390,7 @@
       "calls": [
         "d3_RemoveObjectAnimation",
         "d3_ReleaseAnim",
-        "d3_RemoveObjectAnim",
+        "d3t_KillAllAnimations",
         "ch_AttachAni"
       ],
       "doc": "Pending stream and morph are dropped before the walk clip is attached.",

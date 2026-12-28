@@ -96,7 +96,7 @@ void d2_UpdateFloatingStatTexts(void);
 extern void* d3_ActiveLights;
 char d3q_AddObject2Node(char* e, char* ctx);
 char* d3q_AddAllInside(char* src, float* lo, float* hi);
-int* d3_CreateRain(int count);
+int* d3t_CreateRain(int count);
 int d3_EnumerateDisplayAdapters(unsigned int minWidth, unsigned int minHeight, unsigned char windowed);
 void d3snd_Exit(void);
 void d3_FreeMeshObject(char* o);

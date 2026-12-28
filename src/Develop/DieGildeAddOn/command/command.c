@@ -685,7 +685,7 @@ int init_AllocateGebaeudeSceneSlot(char*);
 void d3_UpdateEntityTextureVariant(char*);
 void d3_TransformPoint(char*, char*, char*);
 char* init_SpawnBuildingCharacter(int, int, int, int, int);
-int d3_GetContextIndex(int);
+int d3t_GetUniverseByPtr(int);
 char* ch_UseGate(char*, char*, char*, int, int, int);
 char* d3_FindSceneObjectByPtrOrName(char*, int, int, char*);
 /* tp_ch_PathGrid is a byte array of 0x3dc-byte (GOLD 0x3e0) scene-context slots; slot k is at byte offset k*stride*4, not a char* array. */
@@ -11629,7 +11629,7 @@ int cm_ExChrGotoBuilding(char* e, char* out)
 
 	saved = d3_CurrentContextIndex;
 	if (C != 0 && gm_CheckEntityType((char*) C) != 0) {
-		k = d3_GetContextIndex(((CH_CHARACTER_RECORD*) o)->scene_context_handle);
+		k = d3t_GetUniverseByPtr(((CH_CHARACTER_RECORD*) o)->scene_context_handle);
 		d3_SelectSceneContext(k, 1);
 		if (k < 0) {
 			goto end;
@@ -11702,7 +11702,7 @@ int cm_ExChrGotoBuilding(char* e, char* out)
 	else {
 		if (((CH_CHARACTER_RECORD*) o)->building_entity_id != A->entity_id.s32 &&
 			((CH_CHARACTER_RECORD*) o)->building_entity_id != -1) {
-			k = d3_GetContextIndex(((CH_CHARACTER_RECORD*) o)->scene_context_handle);
+			k = d3t_GetUniverseByPtr(((CH_CHARACTER_RECORD*) o)->scene_context_handle);
 			if (k < 0) {
 				goto end;
 			}
@@ -12216,7 +12216,7 @@ int cm_ExUpgradeBuilding(char* upgradeCmd, char* replyData)
 			d3_InflateObject((char*) obj);
 		}
 		if (*(int*) (obj + 0x1ec) != 0 &&
-			d3_ComputeObjectBoundingSphere((char*) obj, (char*) ((int) d3_ActiveCamera), vec, &radius)) {
+			d3t_GetObjectRadius((char*) obj, (char*) ((int) d3_ActiveCamera), vec, &radius)) {
 			res = (radius * 1.8);
 			h = (int) evt_LoadGfxScript((int) "Effekte/geb_upgrade.esc");
 			if (h != 0) {
@@ -12378,8 +12378,7 @@ int cm_ExGebUpgrade(char* upgradeCmd, char* replyData)
 			d3q_RemoveObjectTree(upgradeBuilding->scene_object.s32, (int*) d3_SceneCellTree);
 		}
 		d3_DestroyObject((D3_OBJECT*) upgradeBuilding->scene_object.p);
-		if (*(int*) (obj + 0x1ec) != 0 &&
-			d3_ComputeObjectBoundingSphere((char*) obj, (char*) d3_ActiveCamera, vec, &radius)) {
+		if (*(int*) (obj + 0x1ec) != 0 && d3t_GetObjectRadius((char*) obj, (char*) d3_ActiveCamera, vec, &radius)) {
 			res = (radius * 1.8);
 			h = (int) evt_LoadGfxScript((int) "Effekte/geb_upgrade.esc");
 			if (h != 0) {
@@ -12811,7 +12810,7 @@ int cm_ExReplaceCharacterModel(char* cmd, char* result)
 		return 1;
 	}
 	saved = d3_CurrentContextIndex;
-	d3_SelectSceneContext(d3_GetContextIndex(*(int*) (o->character_instance.p + 0x88)), 1);
+	d3_SelectSceneContext(d3t_GetUniverseByPtr(*(int*) (o->character_instance.p + 0x88)), 1);
 	{
 		float pos[4];
 		float rot[3];
@@ -12886,7 +12885,7 @@ int cm_ExSwapEntityModel(char* cmd, char* result)
 		return 1;
 	}
 	saved = d3_CurrentContextIndex;
-	d3_SelectSceneContext(d3_GetContextIndex(*(int*) (o->character_instance.p + 0x88)), 1);
+	d3_SelectSceneContext(d3t_GetUniverseByPtr(*(int*) (o->character_instance.p + 0x88)), 1);
 	{
 		float pos[4];
 		float rot[3];
@@ -13754,8 +13753,8 @@ int cm_ExChrKillScript(char* request, char* response)
 }
 
 /* No subsystem header declares these yet; kept TU-local. Definitions:
- * ch_FindCharacterByName (ch_character_lookup.c), d3_GetContextIndex
- * (d3_GetContextIndex.c), ch_CreateAction (ch_CreateAction.c, variadic). */
+ * ch_FindCharacterByName (ch_character_lookup.c), d3t_GetUniverseByPtr
+ * (d3t_GetUniverseByPtr.c), ch_CreateAction (ch_CreateAction.c, variadic). */
 /* ADDRESS: GOLDDETL 0x004ba3b0 */
 /* ADDRESS: GOLDDE 0x004cc050 */
 int cm_ExCreateCutsceneCharAction(char* x, char* out)
@@ -13778,7 +13777,7 @@ int cm_ExCreateCutsceneCharAction(char* x, char* out)
 			0x2d,
 			*(int*) (x + 0x28),
 			*(int*) (x + 0x2c),
-			d3_GetContextIndex(((CH_CHARACTER_RECORD*) a)->scene_context_handle)
+			d3t_GetUniverseByPtr(((CH_CHARACTER_RECORD*) a)->scene_context_handle)
 		);
 		((CH_ACTION_RECORD*) o)->f_160 |= 2;
 		if (b != 0) {
@@ -13795,7 +13794,7 @@ int cm_ExCreateCutsceneCharAction(char* x, char* out)
 		0x3a,
 		*(int*) (x + 0x28),
 		*(int*) (x + 0x2c),
-		d3_GetContextIndex(((CH_CHARACTER_RECORD*) a)->scene_context_handle)
+		d3t_GetUniverseByPtr(((CH_CHARACTER_RECORD*) a)->scene_context_handle)
 	);
 	return 0;
 }

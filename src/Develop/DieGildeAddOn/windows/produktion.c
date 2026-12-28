@@ -1624,8 +1624,8 @@ int gm_RandomMod(int);
 int d3_LoadObjectFile(char* path, void* stream, char* parent);
 int vfs_TFindFileName(char*, int, int, char*);
 void d3_SetObjectAngle(char*, float*);
-void d3_ApplyObjectAnimation(char*, char*, int);
-void d3_InflateObjectTree(char*);
+void d3t_StartAnimation(char*, char*, int);
+void d3t_InflateGroup(char*);
 void d3_ChangeObjectTransparency(char*, char*, Key4_5988b0);
 void d2_ShowStatusBanner(char*);
 void UpdateSceneLighting(unsigned char);
@@ -1650,7 +1650,7 @@ void d2_EnterBuildingObjekt(char* buildingRecord, int objektId, char* entryText)
 int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short* object, int actor);
 void d3_FocusCameraOnEntity();
 void d3_SetupInteriorScene(unsigned char*, int);
-void d3_AnimateObjectTransform(char*, float*, float*, int, int);
+void d3t_SetObject(char*, float*, float*, int, int);
 extern char gm_InWorldHud;
 extern int d2_InfoPanelBuildBtnId;
 void d3_SnapCameraToEntity(int entity);
@@ -4808,7 +4808,7 @@ void d3_SetObjectGroundPosition(char* obj, float* pos)
 	float v[4];
 
 	d3_SetObjectPosition(obj, pos);
-	d3_AlignObjectToTerrain(obj, 1, 0);
+	d3t_DropObject(obj, 1, 0);
 	d3_TransformPoint(obj, obj + 0x4c, v);
 	if (v[1] < pos[1]) {
 		d3_SetObjectPosition(obj, pos);
@@ -4963,7 +4963,7 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 				d3_TransformPoint(pNaechster, pNaechster + 0x4c, fPos);
 				sprintf(cBafPfad, "%s*sp_BAU_WIMPEL.ogr", d3_GroupsPath);
 				pObjekte[i] = (char*) d3_LoadObjectFile(cBafPfad, 0, 0);
-				d3_InflateObjectTree(pObjekte[i]);
+				d3t_InflateGroup(pObjekte[i]);
 				d3_SetObjectPosition(pObjekte[i], fPos);
 				*(unsigned char*) (pObjekte[i] + CAM_VIS_OFF) &= ~NODE_FLAG_BIT;
 				*(int*) &key = 0;
@@ -4971,7 +4971,7 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 				key.f.b0 = 1;
 				key.id = 0x80;
 				d3_ChangeObjectTransparency(pObjekte[i], *(char**) (pObjekte[i] + 0x1cc), key);
-				d3_SetSubtreeColor(pObjekte[i], 0xc0, 0xa0, 0x80);
+				d3t_HighlightObjectTreeColored(pObjekte[i], 0xc0, 0xa0, 0x80);
 				dx = fPos[0] - *(float*) (((int) d3_ActiveCamera) + 0x4c);
 				dy = fPos[1] - *(float*) (((int) d3_ActiveCamera) + 0x50);
 				dz = fPos[2] - *(float*) (((int) d3_ActiveCamera) + 0x54);
@@ -4981,7 +4981,7 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 					pCandidate = pObjekte[i];
 					pPrev = pCandidate;
 				}
-				d3_ApplyObjectAnimation(pObjekte[i], "sonstiges\\sp_WIMPEL.baf", 1);
+				d3t_StartAnimation(pObjekte[i], "sonstiges\\sp_WIMPEL.baf", 1);
 			}
 			i++;
 		} while (i < iTreffer);
@@ -5008,23 +5008,23 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 					}
 					*(unsigned char*) (pAktuell + CAM_VIS_OFF) &= ~NODE_FLAG_BIT;
 					d3_SetObjectPosition(pAktuell, fPos);
-					d3_AlignObjectToTerrain(pAktuell, 1, 0);
+					d3t_DropObject(pAktuell, 1, 0);
 					pNaechster = (char*) d3_FindNearestSceneObject(fPos, (int*) pListe);
 					pPrev = pNaechster;
 					if (pNaechster != 0) {
 						d3_ComputeObjectYawToTarget(fObjektPos, (int) pNaechster);
 						d3_SetObjectAngle(pAktuell, fObjektPos);
-						d3_AlignObjectToTerrain(pAktuell, 1, 0);
+						d3t_DropObject(pAktuell, 1, 0);
 						d2_ShowStatusBanner(" ");
 						if (iRot != 1) {
-							d3_SetSubtreeColor(pAktuell, 0x40, 0xc0, 0x40);
+							d3t_HighlightObjectTreeColored(pAktuell, 0x40, 0xc0, 0x40);
 							iRot = 1;
 						}
 					}
 					else {
 						d2_ShowStatusBanner(txt_TextTable.txt_TextEntries[6129]);
 						if (iRot != 2) {
-							d3_SetSubtreeColor(pAktuell, 0xc0, 0x40, 0x40);
+							d3t_HighlightObjectTreeColored(pAktuell, 0xc0, 0x40, 0x40);
 							iRot = 2;
 						}
 					}
@@ -5076,7 +5076,7 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 					iFrei = 1;
 					d2_ShowStatusBanner(" ");
 					if (iRot != 1) {
-						d3_SetSubtreeColor(pAktuell, 0x40, 0xc0, 0x40);
+						d3t_HighlightObjectTreeColored(pAktuell, 0x40, 0xc0, 0x40);
 						iRot = 1;
 					}
 				}
@@ -5085,7 +5085,7 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 					iFrei = 0;
 					d2_ShowStatusBanner(txt_TextTable.txt_TextEntries[6129]);
 					if (iRot != 2) {
-						d3_SetSubtreeColor(pAktuell, 0xc0, 0x40, 0x40);
+						d3t_HighlightObjectTreeColored(pAktuell, 0xc0, 0x40, 0x40);
 						iRot = 2;
 					}
 				}
@@ -5105,13 +5105,13 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 						*(unsigned char*) (pAktuell + SELBOX_TINT_OFF) |= NODE_FLAG_BIT;
 						if (iFrei != 0) {
 							if (iRot != 1) {
-								d3_SetSubtreeColor(pAktuell, 0x40, 0xc0, 0x40);
+								d3t_HighlightObjectTreeColored(pAktuell, 0x40, 0xc0, 0x40);
 								iRot = 1;
 							}
 						}
 						else {
 							if (iRot != 2) {
-								d3_SetSubtreeColor(pAktuell, 0xc0, 0x40, 0x40);
+								d3t_HighlightObjectTreeColored(pAktuell, 0xc0, 0x40, 0x40);
 								iRot = 2;
 							}
 						}
@@ -5137,7 +5137,7 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 					}
 					if (cTreffer != 0) {
 						d3_SetObjectPosition(pAktuell, fPos);
-						d3_AlignObjectToTerrain(pAktuell, 1, 0);
+						d3t_DropObject(pAktuell, 1, 0);
 					}
 					d3_UpdateObjectLighting(pAktuell);
 #else
@@ -5150,7 +5150,7 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 						) != 0 &&
 						d3_GridPointToWorld(pKontext, iKennung2, iGitterZ, fPos) != 0) {
 						d3_SetObjectPosition(pAktuell, fPos);
-						d3_AlignObjectToTerrain(pAktuell, 1, 0);
+						d3t_DropObject(pAktuell, 1, 0);
 					}
 #endif
 					fVec[0] = *(float*) (pAktuell + 0x84);
@@ -5744,7 +5744,7 @@ void d3_HandleCameraLevelKey(void)
 		x = *(float*) (d3_ActiveCamera + 0x8c);
 		v[2] = x;
 		if (CompareVector3WithinTolerance(v, (float*) (d3_ActiveCamera + 0x84), 0.1f) == 0) {
-			d3_AnimateObjectTransform(d3_ActiveCamera, (float*) (d3_ActiveCamera + 0x4c), v, 0x1e, 0x28);
+			d3t_SetObject(d3_ActiveCamera, (float*) (d3_ActiveCamera + 0x4c), v, 0x1e, 0x28);
 		}
 	}
 }
@@ -12158,7 +12158,7 @@ void d2_ShowCityTradeInfoDialog(char* building)
 	}
 	p = (int) d3_FindSceneObject(0, 0x100, 0, "dummy_Kartentisch_RECHTS_UNTEN");
 	if (p != 0) {
-		d3_AnimateCameraToNode((char*) p, d3_CameraAnimDuration);
+		d3t_ZoomOnObject((char*) p, d3_CameraAnimDuration);
 	}
 	object = (int) d3_FindSceneObject(0, 0x40, 0, "ob_KARTENTISCH");
 	idx = -1;
@@ -12263,7 +12263,7 @@ void d2_ShowCityTradeInfoDialog(char* building)
 		}
 	}
 	if (object != 0) {
-		d3_AnimateCameraToNode((char*) object, d3_CameraAnimDuration);
+		d3t_ZoomOnObject((char*) object, d3_CameraAnimDuration);
 	}
 }
 
@@ -12308,7 +12308,7 @@ char* d3_SpawnCityMarkerObject(char* name)
 	o->x224 = 1;
 	o->b0 = 1;
 #endif
-	d3_ApplyObjectAnimation((char*) o, MARKER_ANIMATION, 1);
+	d3t_StartAnimation((char*) o, MARKER_ANIMATION, 1);
 	return (char*) o;
 }
 /* ADDRESS: GOLDDETL 0x00588400 */
@@ -15472,13 +15472,7 @@ void d3_FocusObjectAndRunInterior(char* object)
 	v.target[1] = *(float*) (sv_ClickedObjekt + 0x50) - v.offset[1];
 	v.target[2] = *(float*) (sv_ClickedObjekt + 0x54) - v.offset[2];
 	*(int*) (sv_ClickedObjekt + 0x94) = *(int*) (d3_ActiveCamera + 0x88);
-	d3_AnimateObjectTransform(
-		d3_ActiveCamera,
-		v.target,
-		(float*) ((char*) sv_ClickedObjekt + 0x90),
-		d3_CameraAnimDuration,
-		8
-	);
+	d3t_SetObject(d3_ActiveCamera, v.target, (float*) ((char*) sv_ClickedObjekt + 0x90), d3_CameraAnimDuration, 8);
 	do {
 		if (!main_RunFrameLoop(0, 0x67fff)) {
 			break;

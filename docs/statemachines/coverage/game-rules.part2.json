@@ -543,7 +543,7 @@
     "reason": "Primary source of entity-turn-event-dispatch."
   },
   {
-    "functions": ["CreateSonnenstrahlen", "StartSonnenstrahlen", "StopSonnenstrahlen"],
+    "functions": ["d3t_CreateSun", "StartSonnenstrahlen", "d3t_FadeOutSun"],
     "verdict": "machine",
     "machine": "d3-sun-rays-fade",
     "reason": "Primary source of d3-sun-rays-fade."
