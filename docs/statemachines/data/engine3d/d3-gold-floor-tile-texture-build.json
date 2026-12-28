@@ -36,7 +36,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d3_LockSurface returned the surface bits (0x004462e1)."
+      "doc": "dd_LockSurfaceFlags returned the surface bits (0x004462e1)."
     },
     {
       "name": "cached_bit",
@@ -93,7 +93,7 @@
       "calls": [
         "d3_AcquireFloorTileTexture",
         "d3_EnsureTextureSurface",
-        "d3_LockSurface",
+        "dd_LockSurfaceFlags",
         "d3_PrecacheTexture"
       ],
       "doc": "The surface cannot be locked: nothing is drawn and the built flag stays clear, so the next pass tries again, but the texture is still handed to the cache once if bit 0x80 is not yet set.",
@@ -106,9 +106,9 @@
       "calls": [
         "d3_AcquireFloorTileTexture",
         "d3_EnsureTextureSurface",
-        "d3_LockSurface",
+        "dd_LockSurfaceFlags",
         "d3_BlitFloorTileCells",
-        "d3_UnlockSurface",
+        "dd_UnlockSurface",
         "d3_BuildTextureMipMaps"
       ],
       "doc": "A surface is created if missing, locked (0x004462d9), the tile picture is blitted in at the detail step of the tile, the surface is unlocked (0x004462f3) and, because floor mipmapping is on, the mip chain is built (0x0044630a).",
@@ -122,9 +122,9 @@
       "calls": [
         "d3_AcquireFloorTileTexture",
         "d3_EnsureTextureSurface",
-        "d3_LockSurface",
+        "dd_LockSurfaceFlags",
         "d3_BlitFloorTileCells",
-        "d3_UnlockSurface"
+        "dd_UnlockSurface"
       ],
       "doc": "A surface is created if missing, locked (0x004462d9), the tile picture is blitted in at the detail step of the tile and the surface is unlocked (0x004462f3); with floor mipmapping off no mip chain is built.",
       "src": "0x00446316",

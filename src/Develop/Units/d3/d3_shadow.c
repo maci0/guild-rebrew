@@ -651,8 +651,8 @@ extern void* dd_LockedPixels;
 extern unsigned char d3_HardwareRendering;
 
 #if defined(REBREW_GOLD)
-void dd_FillSurfaceRect(int surf, int a, int b);
-int d3_LockSurface(unsigned int surf, int flags);
+void dd_ClearSurface(int surf, int a, int b);
+int dd_LockSurfaceFlags(unsigned int surf, int flags);
 void d3_BuildTextureMipMaps(unsigned int surf, int a);
 void d3_RasterizeShadowTriangle(char* face, unsigned char depth, int size);
 #else
@@ -1688,13 +1688,13 @@ void d3_RenderObjectShadowMap(
 		((void (*)(int, int, char*)) d3_AcquireCachedSurface)(tex, 2, (char*) d3_ShadowPalette);
 	}
 	if (*(int*) (tex + 0x60) != 0) {
-		dd_FillSurfaceRect(*(int*) (tex + 0x60), 0, 0);
-		*(int*) &dd_LockedPixels = d3_LockSurface(*(unsigned int*) (tex + 0x60), 0x20);
+		dd_ClearSurface(*(int*) (tex + 0x60), 0, 0);
+		*(int*) &dd_LockedPixels = dd_LockSurfaceFlags(*(unsigned int*) (tex + 0x60), 0x20);
 		facePtr = (char*) meshBuf[1];
 		for (i = 0; i < (int) meshBuf[3]; i++, facePtr += 0x28) {
 			d3_RasterizeShadowTriangle(facePtr, *(unsigned char*) (tex + 0x7c), *(int*) (tex + 0x74));
 		}
-		((void (*)(unsigned int)) d3_UnlockSurface)(*(unsigned int*) (tex + 0x60));
+		((void (*)(unsigned int)) dd_UnlockSurface)(*(unsigned int*) (tex + 0x60));
 		*(int*) &dd_LockedPixels = 0;
 		if (*(char*) (decal[2] + 0x10) != 0) {
 			d3_BuildTextureMipMaps(*(unsigned int*) (tex + 0x60), 0);

@@ -577,7 +577,7 @@ int* d3_CreateHardwareTexture(
 	unsigned char frameDelay,
 	char noMipmaps
 );
-extern void dd_BuildPixelChannelTables(unsigned int red, unsigned int green, unsigned int blue, unsigned int* table);
+extern void dd_CreateRGBTables(unsigned int red, unsigned int green, unsigned int blue, unsigned int* table);
 #endif
 
 char* d3_FindTextureByName(const char* name);
@@ -632,7 +632,7 @@ float* d3_BuildFloorChunkBounds(char* floor, char* chunk, int gridX, int gridY);
 extern unsigned char d3_HardwareRendering;
 void d3_UpdateAnimatedFloorMaterials(unsigned int animation_time, unsigned int material_count, char* material);
 char* d3_EnsureTextureSurface(char* texture);
-void* d3_LockSurface(void* surface, unsigned int flags);
+void* dd_LockSurfaceFlags(void* surface, unsigned int flags);
 void d3_PrepareFloorWaterBatch(D3_FLOOR_GOLD* floor, D3_FLOOR_CHUNK* chunk);
 #endif
 
@@ -1663,7 +1663,7 @@ int d3_AcquireFloorTileTexture(
 /* ADDRESS: GOLDDE 0x0043fe00 */
 void d3_InitFloorTileRenderer(int count, unsigned int resolution, unsigned char mode, unsigned char option)
 {
-	dd_BuildPixelChannelTables(
+	dd_CreateRGBTables(
 		d3d_UsedTexFormat.alpha_format.red_mask,
 		d3d_UsedTexFormat.alpha_format.green_mask,
 		d3d_UsedTexFormat.alpha_format.blue_mask,
@@ -6849,10 +6849,10 @@ void d3_RenderFloor(FLOOR* floor, unsigned char animate)
 							if (*(void**) (texture + 0x60) == 0) {
 								d3_EnsureTextureSurface(texture);
 							}
-							buffer = d3_LockSurface(*(void**) (texture + 0x60), 0x20);
+							buffer = dd_LockSurfaceFlags(*(void**) (texture + 0x60), 0x20);
 							if (buffer != 0) {
 								d3_BlitFloorTileCells(buffer, tile_cells + 0x10);
-								d3_UnlockSurface(*(void**) (texture + 0x60));
+								dd_UnlockSurface(*(void**) (texture + 0x60));
 								if (d3_FloorMipmapEnabled) {
 									d3_BuildTextureMipMaps(*(void**) (texture + 0x60), 0);
 								}
@@ -6948,10 +6948,10 @@ int d3_BuildFloorTileTextures(D3_FLOOR_GOLD* floor)
 								if (*(void**) (resource + 0x60) == 0) {
 									d3_EnsureTextureSurface(resource);
 								}
-								buffer = d3_LockSurface(*(void**) (resource + 0x60), 0x20);
+								buffer = dd_LockSurfaceFlags(*(void**) (resource + 0x60), 0x20);
 								if (buffer != 0) {
 									d3_BlitFloorTileCells(buffer, description + 0x10);
-									d3_UnlockSurface(*(void**) (resource + 0x60));
+									dd_UnlockSurface(*(void**) (resource + 0x60));
 									if (d3_FloorMipmapEnabled != 0) {
 										d3_BuildTextureMipMaps(*(void**) (resource + 0x60), 0);
 									}

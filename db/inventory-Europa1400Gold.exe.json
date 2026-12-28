@@ -3151,12 +3151,12 @@
   {
     "va": 4295904,
     "size": 424,
-    "name": "fcn.00418ce0"
+    "name": "dd_InitFont"
   },
   {
     "va": 4296336,
     "size": 12082,
-    "name": "fcn.00418e90",
+    "name": "dd_HandleDDCError",
     "extent_history": [
       {
         "old_size": 5017,
@@ -3755,12 +3755,12 @@
   {
     "va": 4308432,
     "size": 48,
-    "name": "fcn.0041bdd0"
+    "name": "dd_Restore"
   },
   {
     "va": 4308480,
     "size": 379,
-    "name": "fcn.0041be00",
+    "name": "dd_Close",
     "extent_history": [
       {
         "old_size": 384,
@@ -3774,12 +3774,12 @@
   {
     "va": 4308864,
     "size": 246,
-    "name": "fcn.0041bf80"
+    "name": "mDDEnumCallback"
   },
   {
     "va": 4309120,
     "size": 928,
-    "name": "fcn.0041c080"
+    "name": "d3d_ConvertInformation"
   },
   {
     "va": 4310048,
@@ -3798,7 +3798,7 @@
   {
     "va": 4310112,
     "size": 644,
-    "name": "fcn.0041c460",
+    "name": "d3d_EnumDeviceCallback",
     "extent_history": [
       {
         "old_size": 656,
@@ -3812,17 +3812,17 @@
   {
     "va": 4310768,
     "size": 100,
-    "name": "fcn.0041c6f0"
+    "name": "dd_Guid2String"
   },
   {
     "va": 4310880,
     "size": 195,
-    "name": "fcn.0041c760"
+    "name": "dd_String2Guid"
   },
   {
     "va": 4311088,
     "size": 1830,
-    "name": "fcn.0041c830",
+    "name": "dd_SelDevDlgProc",
     "extent_history": [
       {
         "old_size": 1840,
@@ -3836,12 +3836,12 @@
   {
     "va": 4312928,
     "size": 77,
-    "name": "fcn.0041cf60"
+    "name": "dd_SelectDeviceDlg"
   },
   {
     "va": 4313008,
     "size": 474,
-    "name": "fcn.0041cfb0",
+    "name": "dd_CreateDD",
     "extent_history": [
       {
         "old_size": 480,
@@ -3855,7 +3855,7 @@
   {
     "va": 4313488,
     "size": 39,
-    "name": "fcn.0041d190"
+    "name": "dd_SetClippingWindow"
   },
   {
     "va": 4313536,
@@ -3865,7 +3865,7 @@
   {
     "va": 4313648,
     "size": 162,
-    "name": "fcn.0041d230",
+    "name": "dd_CheckModes",
     "extent_history": [
       {
         "old_size": 176,
@@ -3879,7 +3879,7 @@
   {
     "va": 4313824,
     "size": 2764,
-    "name": "dd_InitDisplayMode",
+    "name": "dd_Init",
     "extent_history": [
       {
         "old_size": 2768,
@@ -3893,7 +3893,7 @@
   {
     "va": 4316592,
     "size": 119,
-    "name": "fcn.0041ddb0",
+    "name": "dd_LockSurface",
     "extent_history": [
       {
         "old_size": 128,
@@ -3907,7 +3907,7 @@
   {
     "va": 4316720,
     "size": 134,
-    "name": "fcn.0041de30",
+    "name": "dd_LockSurfaceFlags",
     "extent_history": [
       {
         "old_size": 144,
@@ -3921,12 +3921,12 @@
   {
     "va": 4316864,
     "size": 192,
-    "name": "fcn.0041dec0"
+    "name": "dd_StartDrawing"
   },
   {
     "va": 4317056,
     "size": 196,
-    "name": "fcn.0041df80",
+    "name": "dd_StartDrawingNoSysLock",
     "extent_history": [
       {
         "old_size": 208,
@@ -3940,12 +3940,12 @@
   {
     "va": 4317264,
     "size": 80,
-    "name": "fcn.0041e050"
+    "name": "dd_StopDrawing"
   },
   {
     "va": 4317344,
     "size": 85,
-    "name": "fcn.0041e0a0",
+    "name": "dd_ClearSurface",
     "extent_history": [
       {
         "old_size": 96,
@@ -3959,12 +3959,12 @@
   {
     "va": 4317440,
     "size": 656,
-    "name": "fcn.0041e100"
+    "name": "dd_EraseBack"
   },
   {
     "va": 4318096,
     "size": 732,
-    "name": "fcn.0041e390",
+    "name": "dd_Flip",
     "extent_history": [
       {
         "old_size": 736,
@@ -3978,12 +3978,12 @@
   {
     "va": 4318832,
     "size": 82,
-    "name": "fcn.0041e670"
+    "name": "dd_Colword"
   },
   {
     "va": 4318928,
     "size": 75,
-    "name": "fcn.0041e6d0"
+    "name": "dd_UnColword"
   },
   {
     "va": 4319008,
@@ -3993,12 +3993,12 @@
   {
     "va": 4319040,
     "size": 20,
-    "name": "fcn.0041e740"
+    "name": "dd_UnlockSurface"
   },
   {
     "va": 4319072,
     "size": 395,
-    "name": "fcn.0041e760",
+    "name": "dd_Line_NoLock",
     "extent_history": [
       {
         "old_size": 400,
@@ -4012,22 +4012,22 @@
   {
     "va": 4319472,
     "size": 48,
-    "name": "fcn.0041e8f0"
+    "name": "dd_Line"
   },
   {
     "va": 4319520,
     "size": 253,
-    "name": "fcn.0041e920"
+    "name": "dd_GetShiftValues"
   },
   {
     "va": 4319776,
     "size": 214,
-    "name": "fcn.0041ea20"
+    "name": "dd_CreateRGBTables"
   },
   {
     "va": 4320000,
     "size": 178,
-    "name": "fcn.0041eb00",
+    "name": "dd_SetSurfaceUserData",
     "extent_history": [
       {
         "old_size": 192,
@@ -4041,47 +4041,47 @@
   {
     "va": 4320192,
     "size": 132,
-    "name": "fcn.0041ebc0"
+    "name": "dd_StretchCopySurfDwn8"
   },
   {
     "va": 4320336,
     "size": 541,
-    "name": "fcn.0041ec50"
+    "name": "dd_StretchCopySurfDwn16"
   },
   {
     "va": 4320880,
     "size": 388,
-    "name": "fcn.0041ee70"
+    "name": "dd_StretchCopySurfDwn24"
   },
   {
     "va": 4321280,
     "size": 537,
-    "name": "fcn.0041f000"
+    "name": "dd_StretchCopySurfDwn32"
   },
   {
     "va": 4321824,
     "size": 131,
-    "name": "fcn.0041f220"
+    "name": "dd_StretchCopySurfUp8"
   },
   {
     "va": 4321968,
     "size": 1348,
-    "name": "fcn.0041f2b0"
+    "name": "dd_StretchCopySurfUp16"
   },
   {
     "va": 4323328,
     "size": 1021,
-    "name": "fcn.0041f800"
+    "name": "dd_StretchCopySurfUp24"
   },
   {
     "va": 4324352,
     "size": 1332,
-    "name": "fcn.0041fc00"
+    "name": "dd_StretchCopySurfUp32"
   },
   {
     "va": 4325696,
     "size": 388,
-    "name": "fcn.00420140",
+    "name": "dd_StretchCopySurf",
     "extent_history": [
       {
         "old_size": 400,
@@ -4095,17 +4095,17 @@
   {
     "va": 4326096,
     "size": 372,
-    "name": "fcn.004202d0"
+    "name": "dd_ConvertSurf8_16"
   },
   {
     "va": 4326480,
     "size": 365,
-    "name": "fcn.00420450"
+    "name": "dd_ConvertSurf24_16"
   },
   {
     "va": 4326848,
     "size": 268,
-    "name": "fcn.004205c0",
+    "name": "dd_ConvertSurf",
     "extent_history": [
       {
         "old_size": 272,

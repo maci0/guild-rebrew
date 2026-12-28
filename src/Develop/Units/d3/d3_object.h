@@ -302,7 +302,7 @@ int d3_ComputeObjectFootprintCorners(
 void d3_ComputeObjectWorldBounds(float* minBounds, float* maxBounds, char* obj);
 int d3_ComputeTriangleHeightRange(void* obj, void* a, void* b, void* c, void* d, void* e);
 float d3_ComputeYawToTarget(char* obj, float* target);
-void d3_ConvertSurfaceFormat(void* destination, void* dstPalette, void* source, void* srcPalette);
+void dd_ConvertSurf(void* destination, void* dstPalette, void* source, void* srcPalette);
 int d3_CreateDeviceTexture(
 	int edge_length,
 	int format,
@@ -422,7 +422,7 @@ void d3_MultiplyAffineMatrices(float* a, float* b, float* out);
 extern char d3_NegPi[];
 void d3_NormalizeVector(float* v);
 extern unsigned char d3_OctreePalette[3][0x100];
-unsigned int d2_PackColorForPixelFormat(unsigned int r, unsigned int g, unsigned int b);
+unsigned int dd_Colword(unsigned int r, unsigned int g, unsigned int b);
 int d3_PanCameraFromInput(void);
 char d3_ParseDisplayMode(char* str, int* mode);
 int d3_PerturbParticleVelocity(float* p, float spread, float* dir, float lift, float* up, float scale);
@@ -477,7 +477,7 @@ float d3_SampleAverageTerrainHeight(float* pos);
 char d3sm_3D2SuperMap(float* tex, float* pt, int* outx, int* outy, float* out);
 void d3_SaveSceneLightingPreset(int idx);
 char d3_ScaleNodeIntensityCallback(char* p, float* q);
-void d3_ScaleSurface(void* destination, void* source);
+void dd_StretchCopySurf(void* destination, void* source);
 extern float d3_SceneAmbientColorB;
 extern float d3_SceneAmbientColorG;
 extern int d3_SceneLightingColors[];
@@ -570,7 +570,7 @@ void d3_TransposeMatrix4x4(int* src, int* dst);
 char* d3_GetNextObject(char* node);
 void d3_UnlinkFromRenderList(char* node);
 void d3_RemoveSkyLayer(char* owner, char* n);
-int d3_UnlockSurface(void* surface);
+int dd_UnlockSurface(void* surface);
 int gfx_UnlockSurface(void* obj);
 char d3_UpdateAnimatedTextures(char* o, unsigned int t);
 void d3_UpdateBuildingInteriorState(void);
@@ -641,14 +641,14 @@ extern char* d3sndw_SlotStates;
 extern char* d3sndw_SlotWaterIds;
 extern int dd_ComResult;
 #if defined(REBREW_GOLD)
-void dd_DrawLine16(int x, int y, int endX, int endY, int color);
+void dd_Line_NoLock(int x, int y, int endX, int endY, int color);
 #else
-void dd_DrawLine16(int x, int y, int endX, int endY, unsigned short color);
+void dd_Line_NoLock(int x, int y, int endX, int endY, unsigned short color);
 #endif
 extern int dd_DriverCount;
-char dd_LockDrawingBuffer(void);
-void dd_PresentDrawingBuffer(void);
-void dd_UnlockDrawingBuffer(void);
+char dd_StartDrawing(void);
+void dd_Flip(void);
+void dd_StopDrawing(void);
 int ecmd_KillObject(void* objectRef);
 extern char d3_EditorModeEnabled;
 extern const char str_space[];
@@ -689,7 +689,7 @@ unsigned char d3_RefreshObjectEffects(int obj, int* pair);
 void ResetObjData(unsigned char* a, int b);
 void d3_SetFloorTextureMode(unsigned char c);
 void d3_SetFloorTextureResolution(unsigned int n);
-void gfx_UnpackPixelRgb(int wert, unsigned char* ziel_0, unsigned char* ziel_1, unsigned char* ziel_2);
+void dd_UnColword(int wert, unsigned char* ziel_0, unsigned char* ziel_1, unsigned char* ziel_2);
 #endif
 
 #ifndef REBREW_SERVER
@@ -917,7 +917,12 @@ extern float d3snd_VoiceVolumeScale;
 extern int d3snd_WindGustLastTick;
 extern int d3snd_WorkerClickNoiseBank;
 extern int d3snd_WorkerOrderSampleBank;
+#ifdef REBREW_GOLD
+void dd_Close(void);
+#else
+/* MSVC schedules T&L code differently when this declaration is renamed. */
 void dd_ReleaseDisplayResources(void);
+#endif
 #endif
 
 #endif

@@ -3230,7 +3230,7 @@ void d3_RenderRainLines(D3_RAIN* l)
 		if (k >= 0x80) {
 			d3d_LastResult = (*(DeviceVtbl**) d3d_Device)->DrawPrimitive(d3d_Device, 2, 0x1c4, buf, k, 0x1c);
 			if (d3d_LastResult != 0) {
-				d3d_LogResultError(
+				dd_HandleDDCError(
 					"D:\\develop\\Units\\d3_tools\\d3_tools.c",
 					0x927,
 					"d3d_Device->lpVtbl->DrawPrimitive(d3d_Device, D3DPT_LINELIST, D3DFVF_TLVERTEX, VertBuff, n, "
@@ -3243,7 +3243,7 @@ void d3_RenderRainLines(D3_RAIN* l)
 	if (k != 0) {
 		d3d_LastResult = (*(DeviceVtbl**) d3d_Device)->DrawPrimitive(d3d_Device, 2, 0x1c4, buf, k, 0x1c);
 		if (d3d_LastResult != 0) {
-			d3d_LogResultError(
+			dd_HandleDDCError(
 				"D:\\develop\\Units\\d3_tools\\d3_tools.c",
 				0x92c,
 				"d3d_Device->lpVtbl->DrawPrimitive(d3d_Device, D3DPT_LINELIST, D3DFVF_TLVERTEX, VertBuff, n, "
@@ -3761,7 +3761,7 @@ void d3_UpdateAndRenderSnow(D3_SNOW* l)
 	d3d_SetBlendAndAlphaState(1, 1, 0);
 	d3d_LastResult = (*(DeviceVtbl**) d3d_Device)->SetTexture(d3d_Device, 0, *(void**) (l->texture + 0x64));
 	if (d3d_LastResult != 0) {
-		d3d_LogResultError(
+		dd_HandleDDCError(
 			"D:\\develop\\Units\\d3_tools\\d3_tools.c",
 			0xb7e,
 			"d3d_Device->lpVtbl->SetTexture(d3d_Device, 0, Snow->Texture->surftext)"
@@ -3803,7 +3803,7 @@ void d3_UpdateAndRenderSnow(D3_SNOW* l)
 		if (k >= 0xc0) {
 			d3d_LastResult = (*(DeviceVtbl**) d3d_Device)->DrawPrimitive(d3d_Device, 4, 0x1c4, buf, k, 0x1c);
 			if (d3d_LastResult != 0) {
-				d3d_LogResultError(
+				dd_HandleDDCError(
 					"D:\\develop\\Units\\d3_tools\\d3_tools.c",
 					0xba8,
 					"d3d_Device->lpVtbl->DrawPrimitive(d3d_Device, D3DPT_TRIANGLELIST, D3DFVF_TLVERTEX, VertBuff, n, "
@@ -3816,7 +3816,7 @@ void d3_UpdateAndRenderSnow(D3_SNOW* l)
 	if (k != 0) {
 		d3d_LastResult = (*(DeviceVtbl**) d3d_Device)->DrawPrimitive(d3d_Device, 4, 0x1c4, buf, k, 0x1c);
 		if (d3d_LastResult != 0) {
-			d3d_LogResultError(
+			dd_HandleDDCError(
 				"D:\\develop\\Units\\d3_tools\\d3_tools.c",
 				0xbad,
 				"d3d_Device->lpVtbl->DrawPrimitive(d3d_Device, D3DPT_TRIANGLELIST, D3DFVF_TLVERTEX, VertBuff, n, "
@@ -4929,7 +4929,7 @@ void d3_InitSnowMipMaps(void)
 			*(int**) surface
 		)[25])(surface, 0, &descriptor, 0x11, 0);
 		if (d3d_LastResult != 0) {
-			d3d_LogResultError(
+			dd_HandleDDCError(
 				"D:\\develop\\Units\\d3_tools\\d3_tools.c",
 				0xea5,
 				"snow_tex->surf->lpVtbl->Lock(snow_tex->surf, 0, &snow_ddsd, DDLOCK_WAIT|DDLOCK_READONLY, NULL)"
@@ -4944,7 +4944,7 @@ void d3_InitSnowMipMaps(void)
 			surface = texture->com60;
 			d3d_LastResult = ((int(__stdcall*)(void*, void**))(*(int**) surface)[20])(surface, &palette_object);
 			if (d3d_LastResult != 0) {
-				d3d_LogResultError(
+				dd_HandleDDCError(
 					"D:\\develop\\Units\\d3_tools\\d3_tools.c",
 					0xeae,
 					"snow_tex->surf->lpVtbl->GetPalette(snow_tex->surf, &lppal)"
@@ -4953,7 +4953,7 @@ void d3_InitSnowMipMaps(void)
 					surface = texture->com60;
 					d3d_LastResult = ((int(__stdcall*)(void*, void*))(*(int**) surface)[32])(surface, 0);
 					if (d3d_LastResult != 0) {
-						d3d_LogResultError(
+						dd_HandleDDCError(
 							"D:\\develop\\Units\\d3_tools\\d3_tools.c",
 							0xeb2,
 							"snow_tex->surf->lpVtbl->Unlock(snow_tex->surf, NULL)"
@@ -4968,7 +4968,7 @@ void d3_InitSnowMipMaps(void)
 				*(int**) palette_object
 			)[4])(palette_object, 0, 0, 256, palette);
 			if (d3d_LastResult != 0) {
-				d3d_LogResultError(
+				dd_HandleDDCError(
 					"D:\\develop\\Units\\d3_tools\\d3_tools.c",
 					0xeb8,
 					"lppal->lpVtbl->GetEntries(lppal, 0, 0, 256, pal)"
@@ -5011,7 +5011,7 @@ source_ready:
 	if (d3_SnowMips8[8].pixels == 0) {
 		return;
 	}
-	d3_ConvertSurfaceFormat(&d3_SnowMips8[8], palette, &descriptor, palette);
+	dd_ConvertSurf(&d3_SnowMips8[8], palette, &descriptor, palette);
 	for (level = 0; level < 8; level++) {
 		width = 1 << level;
 		height = 1 << level;
@@ -5024,7 +5024,7 @@ source_ready:
 		if (d3_SnowMips8[level].pixels == 0) {
 			return;
 		}
-		d3_ScaleSurface(&d3_SnowMips8[level], &d3_SnowMips8[8]);
+		dd_StretchCopySurf(&d3_SnowMips8[level], &d3_SnowMips8[8]);
 	}
 	d3_SnowMips16[8].size = 124;
 	d3_SnowMips16[8].width = 256;
@@ -5035,7 +5035,7 @@ source_ready:
 	if (d3_SnowMips16[8].pixels == 0) {
 		return;
 	}
-	d3_ConvertSurfaceFormat(&d3_SnowMips16[8], palette, &descriptor, palette);
+	dd_ConvertSurf(&d3_SnowMips16[8], palette, &descriptor, palette);
 	for (level = 0; level < 8; level++) {
 		width = 1 << level;
 		height = 1 << level;
@@ -5049,7 +5049,7 @@ source_ready:
 		if (d3_SnowMips16[level].pixels == 0) {
 			return;
 		}
-		d3_ScaleSurface(&d3_SnowMips16[level], &d3_SnowMips16[8]);
+		dd_StretchCopySurf(&d3_SnowMips16[level], &d3_SnowMips16[8]);
 	}
 	d3_SnowMips32[8].size = 124;
 	d3_SnowMips32[8].width = 256;
@@ -5067,7 +5067,7 @@ source_ready:
 	if (d3_SnowMips32[8].pixels == 0) {
 		return;
 	}
-	d3_ConvertSurfaceFormat(&d3_SnowMips32[8], palette, &descriptor, palette);
+	dd_ConvertSurf(&d3_SnowMips32[8], palette, &descriptor, palette);
 	for (level = 0; level < 8; level++) {
 		width = 1 << level;
 		height = 1 << level;
@@ -5081,13 +5081,13 @@ source_ready:
 		if (d3_SnowMips32[level].pixels == 0) {
 			return;
 		}
-		d3_ScaleSurface(&d3_SnowMips32[level], &d3_SnowMips32[8]);
+		dd_StretchCopySurf(&d3_SnowMips32[level], &d3_SnowMips32[8]);
 	}
 	if (texture != 0) {
 		surface = texture->com60;
 		d3d_LastResult = ((int(__stdcall*)(void*, void*))(*(int**) surface)[32])(surface, 0);
 		if (d3d_LastResult != 0) {
-			d3d_LogResultError(
+			dd_HandleDDCError(
 				"D:\\develop\\Units\\d3_tools\\d3_tools.c",
 				0xf36,
 				"snow_tex->surf->lpVtbl->Unlock(snow_tex->surf, NULL)"

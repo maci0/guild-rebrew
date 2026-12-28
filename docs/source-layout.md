@@ -173,6 +173,22 @@ the clipped bounds in `gfx_FastPlotClipped` and the byte-swap loop in
 Base `gfx_SetRGBPixel` operates on a file. Gold's `d2_WritePixelRgb` writes
 three bytes to a supplied buffer.
 
+### DirectDraw display unit
+
+Base `Units/dd_vesa/dd_vesa.c` and Gold's `Units/dd_vesa/Dd_vesa.c` share
+the device enumeration, display setup, surface lifecycle and pixel-mask
+operations. The drawing paths retain the ordinary lock and the `0x801`
+lock flags used by `dd_StartDrawingNoSysLock`.
+
+Gold DirectDraw `dd_Line` locks the buffer, calls `dd_Line_NoLock` and
+unlocks it. T&L's `dd_Line` queues two vertices in the batch opened by
+`dd_BeginLines`. The GUID and RGB conversion helpers retain their roles
+across both renderers.
+
+`d3_object.h` keeps the established T&L spelling of the legacy release
+declaration. Changing it alters MSVC's register-reload order in the HUD
+and morph animation code.
+
 ### Sound effects and sample banks
 
 Base `Units/sfx/sfx.c` and `Units/sfx/sb.c` identify two separate units.

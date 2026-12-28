@@ -29,7 +29,7 @@
       "basis": "native"
     },
     {
-      "function": "dd_SelectDeviceDialogProc",
+      "function": "dd_SelDevDlgProc",
       "module": "GOLD",
       "va": "0x0041c830",
       "basis": "source"
@@ -42,13 +42,13 @@
       "basis": "native"
     },
     {
-      "function": "dd_InitDisplayMode",
+      "function": "dd_Init",
       "module": "GOLD",
       "va": "0x0041d2e0",
       "basis": "native"
     },
     {
-      "function": "dd_ReleaseDisplayResources",
+      "function": "dd_Close",
       "module": "GOLD",
       "va": "0x0041be00",
       "basis": "source"
@@ -188,7 +188,7 @@
     {
       "id": "dd-display-mode-release",
       "label": "Display mode teardown",
-      "doc": "Gold only: the display layer keeps a mode number at 0x14635ac. dd_ReleaseDisplayResources first steps an active mode down to its released base mode (4 to 3, 2 to 1), then frees what that owns: COM objects for the DirectDraw based modes 3 and 1, a GDI object for mode 0.",
+      "doc": "Gold only: the display layer keeps a mode number at 0x14635ac. dd_Close first steps an active mode down to its released base mode (4 to 3, 2 to 1), then frees what that owns: COM objects for the DirectDraw based modes 3 and 1, a GDI object for mode 0.",
       "machine": "dd-display-mode-release"
     },
     {

@@ -6,7 +6,7 @@ Functions likely originally written as C with MSVC6 inline `__asm` blocks. Recon
 
 Scanned non-library inventories (`db/`) of `Europa1400Gold_TL.exe`, `Europa1400Gold.exe`, and `GildeGold_TL.exe` with Capstone for `pushaw`/`popaw`/`pushad`/`popad`, `66`-prefixed 16-bit math, manual register saves after `push ebp; mov ebp, esp`, `bswap`, non-pair `xchg`, `loop*`, `jecxz`, non-`rep` string ops, `adc`/`sbb`, `shld`/`shrd`, `cld`/`std`, and `bt`. False positives excluded: `neg ax`/`sbb`/`adc` and isolated 16-bit ops (ordinary compiler short/comparison code); lone `pushad`/`popad`/`loop*`/`daa`/`aaa` in C-matched functions (switch tables/strings). Strong evidence: compiler frame + 7 manual pushes, `ebp` as data register, `bt ecx, 0`, 16-bit ops on 32-bit values.
 
-## gfx_UnpackPixelRgb
+## dd_UnColword
 
 - GoldTL `0x41bb70`, GoldDETL `0x419810`.
 - Native: two `66 60`/`66 61` (`pushaw`/`popaw`) pairs around 16-bit `and ax`/`shr ax` masks for RGB565 (`0x17`) and X1R5G5B5 (`0x18`) inside a compiler prologue.
@@ -84,7 +84,7 @@ routine. Its three short shape entry points have separate implementations.
 - Native: stack-homed pixel ptr -> `edi`, reloads `d3_RasterRowWidth` -> `ecx` and `d3_ShadowRasterColor` -> `eax`; 8-bit `rep stosb` (`0x45a790`), 16-bit lone `rep stosw` (`0x45a826`; C loops emit `rep stosd` + tail).
 - One `__asm` per branch; 61.5 graded -> `RELOC` 318/318 both targets. `NOASM`: plain C loops.
 
-## dd_InitDisplayMode
+## dd_Init
 
 GOLD/GOLDDE `0x41d2e0` check CPUID fn 1 MMX bit via `pushfd`/`popfd`/`cpuid` (no C spelling in MSVC6), returning 0 without MMX. Inline helper `dd_HasMmx` (`NOASM` returns 1).
 

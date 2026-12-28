@@ -5,34 +5,41 @@
   "parent": "map-engine3d-frame",
   "subsystem": "engine3d",
   "kind": "lifecycle",
-  "summary": "The GOLD drawing buffer is a DirectDraw surface, a memory buffer or a GDI DIB, chosen by the display mode at 0x014635ac. dd_LockDrawingBuffer and dd_LockDrawingBufferWithWait publish the pixel pointer, pitch and row step for the 2D and 3D drawing code; dd_UnlockDrawingBuffer releases a locked surface.",
+  "summary": "The GOLD drawing buffer is a DirectDraw surface, a memory buffer or a GDI DIB, chosen by the display mode at 0x014635ac. dd_StartDrawing and dd_StartDrawingNoSysLock publish the pixel pointer, pitch and row step for the 2D and 3D drawing code; dd_StopDrawing releases a locked surface.",
   "stateVar": "0x01463590 (pixel pointer)",
   "sources": [
     {
-      "function": "dd_LockDrawingBuffer",
+      "function": "dd_StartDrawing",
       "module": "GOLD",
       "va": "0x0041dec0",
       "status": "RELOC",
       "basis": "source"
     },
     {
-      "function": "dd_LockDrawingBufferWithWait",
+      "function": "dd_StartDrawingNoSysLock",
       "module": "GOLD",
       "va": "0x0041df80",
       "status": "RELOC",
       "basis": "source"
     },
     {
-      "function": "dd_UnlockDrawingBuffer",
+      "function": "dd_StopDrawing",
       "module": "GOLD",
       "va": "0x0041e050",
       "status": "RELOC",
       "basis": "source"
     },
     {
-      "function": "d3_LockSurface",
+      "function": "dd_LockSurfaceFlags",
       "module": "GOLD",
       "va": "0x0041de30",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "function": "dd_Line",
+      "module": "GOLD",
+      "va": "0x0041e8f0",
       "status": "RELOC",
       "basis": "source"
     }
@@ -70,7 +77,7 @@
   "events": [
     {
       "id": "lock",
-      "label": "dd_LockDrawingBuffer() or dd_LockDrawingBufferWithWait()",
+      "label": "dd_StartDrawing() or dd_StartDrawingNoSysLock()",
       "doc": "Drawing code is about to write pixels and asks for the frame buffer."
     },
     {
@@ -80,7 +87,7 @@
     },
     {
       "id": "unlock",
-      "label": "dd_UnlockDrawingBuffer()",
+      "label": "dd_StopDrawing()",
       "doc": "Drawing code finished writing pixels."
     }
   ],
@@ -113,7 +120,7 @@
         "ret = 1"
       ],
       "doc": "Memory buffer modes need no lock: the pointer is the engine's own frame buffer.",
-      "src": "dd_LockDrawingBuffer:8"
+      "src": "dd_StartDrawing:8"
     },
     {
       "from": "unlocked",
@@ -124,7 +131,7 @@
         "ret = 1"
       ],
       "doc": "GDI mode: when a DIB section exists its pointer is used with negative pitch and row step, because Windows DIBs are stored bottom row first; otherwise the memory buffer is used.",
-      "src": "dd_LockDrawingBuffer:13"
+      "src": "dd_StartDrawing:13"
     },
     {
       "from": "unlocked",
@@ -132,11 +139,11 @@
       "event": "lock",
       "guard": "mode == 1 || mode == 3",
       "calls": [
-        "dd_LockPrimarySurface",
-        "d3_LockSurface"
+        "dd_LockSurface",
+        "dd_LockSurfaceFlags"
       ],
-      "doc": "Surface modes: dd_LockDrawingBuffer calls dd_LockPrimarySurface, the WithWait variant calls d3_LockSurface with flags 0.",
-      "src": "dd_LockDrawingBuffer:27"
+      "doc": "Surface modes: dd_StartDrawing calls dd_LockSurface, the WithWait variant calls dd_LockSurfaceFlags with flags 0.",
+      "src": "dd_StartDrawing:27"
     },
     {
       "from": "unlocked",
@@ -146,7 +153,7 @@
         "ret = 0"
       ],
       "doc": "An unknown display mode cannot be locked.",
-      "src": "dd_LockDrawingBuffer:31"
+      "src": "dd_StartDrawing:31"
     },
     {
       "from": "locking",
@@ -157,7 +164,7 @@
         "ret = 1"
       ],
       "doc": "The surface memory is mapped and its pointer stored.",
-      "src": "dd_LockDrawingBuffer:29"
+      "src": "dd_StartDrawing:29"
     },
     {
       "from": "locking",
@@ -167,26 +174,26 @@
         "ret = 0"
       ],
       "doc": "The lock failed, so the caller must skip drawing this frame. The stored pointer is 0.",
-      "src": "dd_LockDrawingBuffer:29"
+      "src": "dd_StartDrawing:29"
     },
     {
       "from": "locked",
       "to": "unlocked",
       "event": "unlock",
       "doc": "In modes 1 and 3 the surface is unlocked (vtable slot 32); in modes 0 to 4 the pixel pointer is then set to 0. For a mode above 4 nothing happens and the pointer stays.",
-      "src": "dd_UnlockDrawingBuffer:10"
+      "src": "dd_StopDrawing:10"
     },
     {
       "from": "unlocked",
       "to": "unlocked",
       "event": "unlock",
       "doc": "With a null pixel pointer the unlock call does nothing.",
-      "src": "dd_UnlockDrawingBuffer:5"
+      "src": "dd_StopDrawing:5"
     }
   ],
   "notes": [
-    "dd_UnlockDrawingBuffer clears the pixel pointer for modes 0 to 4 (dd_UnlockDrawingBuffer:14, reached by fall-through from the surface unlock), so 0 means 'unlocked' in every valid mode.",
+    "dd_StopDrawing clears the pixel pointer for modes 0 to 4 (dd_StopDrawing:14, reached by fall-through from the surface unlock), so 0 means 'unlocked' in every valid mode.",
     "A second lock call while locked is not guarded by these functions.",
-    "All four functions are RELOC in GOLD; no GoldTL or GOLDDETL address is recorded for them."
+    "Gold DirectDraw dd_Line draws immediately with dd_Line_NoLock after dd_StartDrawing succeeds. The T&L line batch uses the same name for queuing vertices."
   ]
 }

@@ -164,7 +164,7 @@ char d3_RenderSkyLayer(SKY_DOME* dome, SKY_LAYER* layer)
 	}
 	d3d_LastResult = SKY_DEVICE3->vtbl->SetTexture(SKY_DEVICE3, 0, layer->texture->com64);
 	if (d3d_LastResult != 0) {
-		d3d_LogResultError(
+		dd_HandleDDCError(
 			"D:\\develop\\Units\\d3\\d3_sky.c",
 			0x26,
 			"d3d_Device->lpVtbl->SetTexture(d3d_Device, 0, l->t->surftext)"
@@ -215,7 +215,7 @@ char d3_RenderSkyLayer(SKY_DOME* dome, SKY_LAYER* layer)
 			0x1c
 		);
 		if (d3d_LastResult != 0) {
-			d3d_LogResultError(
+			dd_HandleDDCError(
 				"D:\\develop\\Units\\d3\\d3_sky.c",
 				0x43,
 				"d3d_Device->lpVtbl->DrawIndexedPrimitive(d3d_Device, D3DPT_TRIANGLELIST, D3D_VERTEX_STRUCT, "

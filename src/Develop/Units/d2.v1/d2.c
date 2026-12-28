@@ -3051,7 +3051,7 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 		}
 		else {
 			float ratio;
-			d2_PackColorForPixelFormat(0xff, 0x80, 0);
+			dd_Colword(0xff, 0x80, 0);
 			ratio = (float) (fill / total * 2.0);
 			if (ratio < 1.0) {
 				D2_25_col.r = 0xc4 - (int) (-24.0f * ratio);
@@ -3069,7 +3069,7 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 				for (row = 0; row < e->height; row++) {
 					for (x = 0; x < fill; x++) {
 						packed = ((unsigned int (*)(unsigned char, unsigned char, unsigned char))
-									  d2_PackColorForPixelFormat)(D2_25_col.r, D2_25_col.g, D2_25_col.b);
+									  dd_Colword)(D2_25_col.r, D2_25_col.g, D2_25_col.b);
 						gfx_FastPlot(
 							e->x + cap->f_6.u16 + x,
 							e->y + (knob->f_a.u16 - tile->f_a.u16) / 2 + row,
@@ -3083,7 +3083,7 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 				for (row = 0; row < e->height; row++) {
 					for (x = 0; x < fill; x++) {
 						packed = ((unsigned int (*)(unsigned char, unsigned char, unsigned char))
-									  d2_PackColorForPixelFormat)(D2_25_col.r, D2_25_col.g, D2_25_col.b);
+									  dd_Colword)(D2_25_col.r, D2_25_col.g, D2_25_col.b);
 						gfx_FastPlotClipped(
 							e->x + cap->f_6.u16 + x,
 							e->y + (knob->f_a.u16 - tile->f_a.u16) / 2 + row,
@@ -3587,7 +3587,7 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 		}
 		else {
 			float ratio;
-			d2_PackColorForPixelFormat(0xff, 0x80, 0);
+			dd_Colword(0xff, 0x80, 0);
 			ratio = fill / total * 2.0f;
 			if (ratio < 1.0) {
 				D2_25_col.r = 0xc4 - (int) (-24.0f * ratio);
@@ -5398,7 +5398,7 @@ void d2_PositionControl(D2_COORD x, D2_COORD y, int id)
 #ifdef REBREW_GOLD
 typedef struct D2_SURF_VIEW D2_SURF_VIEW;
 void gfx_CopySurface(int src_x, int src_y, int width, int height, int src, int dst_x, int dst_y, int dst);
-extern void dd_PresentDrawingBuffer(void);
+extern void dd_Flip(void);
 /* ADDRESS: GOLD 0x0046cfc0 */
 /* ADDRESS: GOLDDE 0x0046cfd0 */
 void d2_SetBackdropResource(int arg)
@@ -5415,7 +5415,7 @@ void d2_SetBackdropResource(int arg)
 		(int) (*(D2_SURF_VIEW**) &d2_GoldUiDrawingSurface)
 	);
 	d2_DrawAllSprites();
-	dd_PresentDrawingBuffer();
+	dd_Flip();
 	gfx_CopySurface(
 		0,
 		0,
@@ -6305,7 +6305,7 @@ void d2_RenderAndPresentFrame(void)
 	if (gfx_LockSurface((void*) d2_ScreenSurface) != 0) {
 		d2_RenderAllElements();
 		gfx_UnlockSurface(*(void**) &d2_ScreenSurface);
-		dd_PresentDrawingBuffer();
+		dd_Flip();
 	}
 }
 
@@ -7490,7 +7490,7 @@ void d2_ClearScreen(void)
 		gfx_UnlockSurface((char*) d2_ScreenSurface);
 	}
 	d2_DrawAllSprites();
-	dd_PresentDrawingBuffer();
+	dd_Flip();
 	surface_locked = gfx_LockSurface((char*) d2_ScreenSurface);
 	if (surface_locked != 0) {
 		gfx_Clear((char*) d2_ScreenSurface);

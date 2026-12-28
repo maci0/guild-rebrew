@@ -129,12 +129,12 @@
     "reason": "Scene visit callback that multiplies a node's intensity at +0x94 by the given factor."
   },
   {
-    "functions": ["d3_ConvertSurface24To16", "d3_ExpandIndexedSurface16", "d3_ScaleSurface"],
+    "functions": ["dd_ConvertSurf24_16", "dd_ConvertSurf8_16", "dd_StretchCopySurf"],
     "verdict": "stateless",
     "reason": "Gold surface resize that picks the copy, downsample, upsample or 8-bit scatter routine from the bit depth and the size relation of the two surfaces (native 0x00420140 shows the same routing), plus two pixel format converters to 16 bit."
   },
   {
-    "functions": ["d3_ScaleSurface8"],
+    "functions": ["dd_StretchCopySurfDwn8"],
     "verdict": "stateless",
     "reason": "Nearest neighbour scaling of an 8-bit surface into another."
   },
@@ -604,7 +604,7 @@
     "reason": "Removes a mesh node from its scene's render list and refreshes the active list head and tail, called from d3_FreeMeshObject."
   },
   {
-    "functions": ["d3_UpsampleSurface16", "d3_UpsampleSurface24", "d3_UpsampleSurface32"],
+    "functions": ["dd_StretchCopySurfUp16", "dd_StretchCopySurfUp24", "dd_StretchCopySurfUp32"],
     "verdict": "stateless",
     "reason": "Gold bilinear upscaling of 16, 24 and 32 bit surfaces (all three in this file); native 0x0041f2b0 has no calls and no global accesses, so it keeps no state."
   },

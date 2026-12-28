@@ -504,16 +504,16 @@ void main_LoadCitySelectionScene(char*, int);
 #if defined(REBREW_GOLD)
 void d3_FreeSlotBufferTables(void);
 void gfx_CopySurface(int src_x, int src_y, int width, int height, int src, int dst_x, int dst_y, int dst);
-unsigned char dd_RestoreAllSurfacesIfActive(void);
+unsigned char dd_Restore(void);
 unsigned char main_ReturnTrue8000(void);
 void d2_FlushDirtyRects(void);
 int gfx_LockSurface(char* s);
 void d2_RenderAllElements(void);
 int gfx_UnlockSurface(void* obj);
-void dd_PresentDrawingBuffer(void);
+void dd_Flip(void);
 void sfx_ReacquireAllDigOutputs(int window, int message);
 int sfx_TempReleaseAllDigOutputs(void);
-char dd_EnumerateDisplayModes(int, int, HWND, int);
+char dd_CheckModes(int, int, HWND, int);
 void txt_CompileTextResources(char*, int);
 int txt_LoadTextDefinitionList(char*);
 void d3snd_Init(int);
@@ -957,7 +957,7 @@ LRESULT CALLBACK main_WindowProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lPa
 			if (main_WindowActivated == 0) {
 				goto cleared;
 			}
-			while (!dd_RestoreAllSurfacesIfActive()) {
+			while (!dd_Restore()) {
 			}
 			while (d3_HardwareRendering && !main_ReturnTrue8000()) {
 			}
@@ -975,7 +975,7 @@ LRESULT CALLBACK main_WindowProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lPa
 				);
 				d2_RenderAllElements();
 				gfx_UnlockSurface((void*) d2_ScreenSurface);
-				dd_PresentDrawingBuffer();
+				dd_Flip();
 				gfx_CopySurface(
 					0,
 					0,
@@ -1324,7 +1324,7 @@ int main_CreateGameWindowAndDevice(int mode)
 	int mode_missing;
 
 	io_LoadIniSettings();
-	if (dd_EnumerateDisplayModes(mode, 0x10, main_GameWindow, *(int*) app_RuntimeRecords.main_AppInstance) &&
+	if (dd_CheckModes(mode, 0x10, main_GameWindow, *(int*) app_RuntimeRecords.main_AppInstance) &&
 		(dd_HasMode800x600 || dd_HasMode1024x768 || dd_HasMode1152x864)) {
 		mode_missing = 0;
 		if (main_ResolutionIndex == 0) {

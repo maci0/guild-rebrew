@@ -44,9 +44,9 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Surface not drawn | build-pass | `!gate` | Surface not drawn | Without floor textures or without a camera the pass does nothing. |  |  | `0x00446190` |
-| 1 | Surface not drawn | build-pass | `!lock_ok` | Surface not drawn | The surface cannot be locked: nothing is drawn and the built flag stays clear, so the next pass tries again, but the texture is still handed to the cache once if bit 0x80 is not yet set. | `cached_bit = 1` | `d3_AcquireFloorTileTexture` `d3_EnsureTextureSurface` `d3_LockSurface` `d3_PrecacheTexture` | `0x004462e3` |
-| 2 | Surface not drawn | build-pass | `lock_ok && mipmaps` | Surface drawn | A surface is created if missing, locked (0x004462d9), the tile picture is blitted in at the detail step of the tile, the surface is unlocked (0x004462f3) and, because floor mipmapping is on, the mip chain is built (0x0044630a). |  | `d3_AcquireFloorTileTexture` `d3_EnsureTextureSurface` `d3_LockSurface` `d3_BlitFloorTileCells` `d3_UnlockSurface` `d3_BuildTextureMipMaps` | `0x00446316` |
-| 3 | Surface not drawn | build-pass | `lock_ok && !mipmaps` | Surface drawn | A surface is created if missing, locked (0x004462d9), the tile picture is blitted in at the detail step of the tile and the surface is unlocked (0x004462f3); with floor mipmapping off no mip chain is built. |  | `d3_AcquireFloorTileTexture` `d3_EnsureTextureSurface` `d3_LockSurface` `d3_BlitFloorTileCells` `d3_UnlockSurface` | `0x00446316` |
+| 1 | Surface not drawn | build-pass | `!lock_ok` | Surface not drawn | The surface cannot be locked: nothing is drawn and the built flag stays clear, so the next pass tries again, but the texture is still handed to the cache once if bit 0x80 is not yet set. | `cached_bit = 1` | `d3_AcquireFloorTileTexture` `d3_EnsureTextureSurface` `dd_LockSurfaceFlags` `d3_PrecacheTexture` | `0x004462e3` |
+| 2 | Surface not drawn | build-pass | `lock_ok && mipmaps` | Surface drawn | A surface is created if missing, locked (0x004462d9), the tile picture is blitted in at the detail step of the tile, the surface is unlocked (0x004462f3) and, because floor mipmapping is on, the mip chain is built (0x0044630a). |  | `d3_AcquireFloorTileTexture` `d3_EnsureTextureSurface` `dd_LockSurfaceFlags` `d3_BlitFloorTileCells` `dd_UnlockSurface` `d3_BuildTextureMipMaps` | `0x00446316` |
+| 3 | Surface not drawn | build-pass | `lock_ok && !mipmaps` | Surface drawn | A surface is created if missing, locked (0x004462d9), the tile picture is blitted in at the detail step of the tile and the surface is unlocked (0x004462f3); with floor mipmapping off no mip chain is built. |  | `d3_AcquireFloorTileTexture` `d3_EnsureTextureSurface` `dd_LockSurfaceFlags` `d3_BlitFloorTileCells` `dd_UnlockSurface` | `0x00446316` |
 | 4 | Surface drawn | automatic | `!cached_bit` | Drawn and cached | First use: the texture is precached and bit 0x80 marks it so this happens once. | `cached_bit = 1` | `d3_PrecacheTexture` | `0x0044632a` |
 | 5 | Surface drawn | automatic |  | Drawn and cached | The texture was precached earlier. |  |  | `0x00446337` |
 | 6 | Drawn and cached | build-pass |  | Drawn and cached | Later passes skip a texture that is drawn and cached. |  |  | `0x00446180` |
@@ -63,7 +63,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `gate` | input | bool | 1 |  | The floor texture global at 0x00633450 and an active camera both exist. |
 | `mipmaps` | input | bool | 0 |  | Floor texture mode byte at 0x0063373c (see d3-floor-texture-mode). |
-| `lock_ok` | input | bool | 1 |  | d3_LockSurface returned the surface bits (0x004462e1). |
+| `lock_ok` | input | bool | 1 |  | dd_LockSurfaceFlags returned the surface bits (0x004462e1). |
 | `cached_bit` | internal | bool | 0 |  | Bit 0x80 of resource +0x68. |
 
 ## Sources

@@ -185,7 +185,7 @@ unsigned int d3_SurfaceCacheCapacity;
 extern unsigned char d3_HardwareRendering; /* hardware rendering */
 extern unsigned int d3_CurrentTick;
 
-unsigned int d2_PackColorForPixelFormat(unsigned char r, unsigned char g, unsigned char b);
+unsigned int dd_Colword(unsigned char r, unsigned char g, unsigned char b);
 void d3d_CreateSquareTexture(
 	unsigned int size,
 	D3D_PIXEL_FORMAT* format,
@@ -284,7 +284,7 @@ void d3_StoreSurfaceCacheSlot(SURFACE_CACHE_SLOT* slot, D3_TEXTURE* texture)
 		if (texture->bits == 8) {
 			d3d_LastResult = surface->vtbl->SetPalette(surface, 0);
 			if (d3d_LastResult != 0) {
-				d3d_LogResultError(
+				dd_HandleDDCError(
 					"D:\\develop\\Units\\d3\\ts_texture.c",
 					0x85,
 					"sce->surf->lpVtbl->SetPalette(sce->surf, NULL)"
@@ -763,12 +763,12 @@ unsigned char d3_AddPaletteColor(unsigned char r, unsigned char g, unsigned char
 		}
 	}
 	if (index == used) {
-		palette->shades[0x3f * 256 + index] = d2_PackColorForPixelFormat(r, g, b);
+		palette->shades[0x3f * 256 + index] = dd_Colword(r, g, b);
 		palette->rgb[index][0] = r;
 		palette->rgb[index][1] = g;
 		palette->rgb[index][2] = b;
 		for (level = 0; level < 0x3f; level++) {
-			palette->shades[level * 256 + index] = d2_PackColorForPixelFormat(
+			palette->shades[level * 256 + index] = dd_Colword(
 				d3_LerpRangeInt(0.0f, r, 62.0f, level),
 				d3_LerpRangeInt(0.0f, g, 62.0f, level),
 				d3_LerpRangeInt(0.0f, b, 62.0f, level)

@@ -5,10 +5,10 @@
   "parent": "dd-gold-drawing-buffer",
   "subsystem": "engine3d",
   "kind": "protocol",
-  "summary": "d3_LockSurface locks a DirectDraw surface and, when DirectDraw reports the surface memory as lost (for example after Alt+Tab), restores the surface and tries again.",
+  "summary": "dd_LockSurfaceFlags locks a DirectDraw surface and, when DirectDraw reports the surface memory as lost (for example after Alt+Tab), restores the surface and tries again.",
   "sources": [
     {
-      "function": "d3_LockSurface",
+      "function": "dd_LockSurfaceFlags",
       "module": "GOLD",
       "va": "0x0041de30",
       "status": "RELOC",
@@ -80,7 +80,7 @@
       "event": "lock-result",
       "guard": "hr == 0",
       "doc": "The picture memory is open and the game can draw into it.",
-      "src": "d3_LockSurface:12"
+      "src": "dd_LockSurfaceFlags:12"
     },
     {
       "from": "trying",
@@ -88,14 +88,14 @@
       "event": "lock-result",
       "guard": "hr == 1",
       "doc": "Result 0x887601c2 means the surface was lost, which can be repaired.",
-      "src": "d3_LockSurface:15"
+      "src": "dd_LockSurfaceFlags:15"
     },
     {
       "from": "trying",
       "to": "failed",
       "event": "lock-result",
       "doc": "Any other error ends the attempt.",
-      "src": "d3_LockSurface:16"
+      "src": "dd_LockSurfaceFlags:16"
     },
     {
       "from": "restoring",
@@ -103,18 +103,18 @@
       "event": "restore-result",
       "guard": "restore_ok",
       "doc": "The surface has memory again, so the lock is repeated.",
-      "src": "d3_LockSurface:15"
+      "src": "dd_LockSurfaceFlags:15"
     },
     {
       "from": "restoring",
       "to": "failed",
       "event": "restore-result",
       "doc": "The surface cannot be restored yet, typically while the game is still in the background.",
-      "src": "d3_LockSurface:16"
+      "src": "dd_LockSurfaceFlags:16"
     }
   ],
   "notes": [
     "In the DirectDraw headers 0x887601c2 is DDERR_SURFACELOST, and flags 0x801 are DDLOCK_WAIT with DDLOCK_NOSYSLOCK. The source does not name them.",
-    "dd_FillSurfaceRect in the same file uses the same loop around Blt (flags 0x1000400) but ignores the Restore result."
+    "dd_ClearSurface in the same file uses the same loop around Blt (flags 0x1000400) but ignores the Restore result."
   ]
 }

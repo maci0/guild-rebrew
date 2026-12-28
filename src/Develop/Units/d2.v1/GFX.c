@@ -244,13 +244,13 @@ typedef void(__stdcall* D2_COM_RESET_FN)(void*);
 extern int DialogArgument1;
 extern int dd_DisplayMode;
 extern int dd_SurfacePitchPixels;
-int d2_PackColorForPixelFormat(unsigned char r, unsigned char g, unsigned char b);
-void gfx_UnpackPixelRgb(int color, unsigned char* red, unsigned char* green, unsigned char* blue);
-int d3_UnlockSurface(void* surface);
+int dd_Colword(unsigned char r, unsigned char g, unsigned char b);
+void dd_UnColword(int color, unsigned char* red, unsigned char* green, unsigned char* blue);
+int dd_UnlockSurface(void* surface);
 
 #else
 extern void* tp_d2_QuadVertexBuffer;
-short d2_PackColorForPixelFormat(unsigned char r, unsigned char g, unsigned char b);
+short dd_Colword(unsigned char r, unsigned char g, unsigned char b);
 void d3_SetRenderMaterialState(int alpha, int flags, int color, int test, int cull);
 long __stdcall D3DXCreateTexture(
 	void* device,
@@ -735,7 +735,7 @@ void gfx_Copy24To16(
 
 	for (y = 0; y < height; y++) {
 		for (x = 0; x < width; x++) {
-			color = d2_PackColorForPixelFormat(
+			color = dd_Colword(
 				pixels[y * width * 3 + x * 3],
 				pixels[y * width * 3 + x * 3 + 1],
 				pixels[y * width * 3 + x * 3 + 2]
@@ -763,7 +763,7 @@ void gfx_Copy16To24(
 
 	for (y = 0; y < height; y++) {
 		for (x = 0; x < width; x++) {
-			gfx_UnpackPixelRgb(
+			dd_UnColword(
 				surface[y * dd_SurfacePitchPixels + x],
 				&pixels[y * width * 3 + x * 3],
 				&pixels[y * width * 3 + x * 3 + 1],
@@ -975,14 +975,14 @@ GFX_SURFACE* gfx_CreateSurface(GFX_SURFACE* pSrc, int flags)
 		d3d_LastResult =
 			(int) ((GFX_DDRAW*) dd_DD)->vtbl->CreateSurface((GFX_DDRAW*) dd_DD, &loc.ddsd, &loc.dd_DDSOne, 0);
 		if (d3d_LastResult != 0) {
-			d3d_LogResultError(
+			dd_HandleDDCError(
 				"D:\\develop\\Units\\d2.v1\\GFX.C",
 				0x43f,
 				"dd_DD->lpVtbl->CreateSurface( dd_DD, &ddsd, &dd_DDSOne, NULL )"
 			);
 		}
 
-		dd_SetSurfaceStringTag(loc.dd_DDSOne, "gfx_CreateSurface", 0);
+		dd_SetSurfaceUserData(loc.dd_DDSOne, "gfx_CreateSurface", 0);
 		s->handle = loc.dd_DDSOne;
 
 		loc.dd_DDSOne->vtbl->SetColorKey(loc.dd_DDSOne, 8, &loc.ddck);
@@ -1077,7 +1077,7 @@ int gfx_LockSurface(GFX_SURFACE* s)
 			if (mode == 3) {
 				d3d_LastResult = surf->vtbl->Lock(surf, 0, &ddsd, 1, 0);
 				if (d3d_LastResult != 0) {
-					d3d_LogResultError(
+					dd_HandleDDCError(
 						"D:\\develop\\Units\\d2.v1\\GFX.C",
 						0x49a,
 						"s->DDSurface->lpVtbl->Lock( s->DDSurface, NULL, &ddsd, DDLOCK_WAIT, NULL )"
@@ -1087,7 +1087,7 @@ int gfx_LockSurface(GFX_SURFACE* s)
 			else {
 				d3d_LastResult = surf->vtbl->Lock(surf, 0, &ddsd, 0x801, 0);
 				if (d3d_LastResult != 0) {
-					d3d_LogResultError(
+					dd_HandleDDCError(
 						"D:\\develop\\Units\\d2.v1\\GFX.C",
 						0x49c,
 						"s->DDSurface->lpVtbl->Lock( s->DDSurface, NULL, &ddsd, DDLOCK_WAIT | DDLOCK_NOSYSLOCK, NULL )"
@@ -1143,7 +1143,7 @@ int gfx_UnlockSurface(GFX_SURFACE* surface)
 		return 0;
 	}
 	if (surface->handle != 0) {
-		d3_UnlockSurface(surface->handle);
+		dd_UnlockSurface(surface->handle);
 		surface->bits = 0;
 	}
 	surface->locked = 0;
@@ -1828,7 +1828,7 @@ void gfx_GetPixel(int x, int y, GFX_SURFACE* s, unsigned char* dst)
 	switch (s->bpp) {
 	case 15:
 	case 16:
-		gfx_UnpackPixelRgb(((unsigned short*) s->bits)[s->pitch * y + x], &c0, &c1, &c2);
+		dd_UnColword(((unsigned short*) s->bits)[s->pitch * y + x], &c0, &c1, &c2);
 		break;
 	case 24:
 		c0 = s->bits[(s->pitch * y + x) * n];
@@ -1896,7 +1896,7 @@ int gfx_Plot(int x, int y, unsigned char r, unsigned char g, unsigned char b, GF
 		return 0;
 	}
 	n = s->bpp >> 3;
-	c = d2_PackColorForPixelFormat(r, g, b);
+	c = dd_Colword(r, g, b);
 	switch (s->bpp) {
 	case 8:
 		s->bits[s->pitch * y + x] = (r + g + b) / 3;
@@ -1928,7 +1928,7 @@ int gfx_Plot(int x, int y, unsigned char r, unsigned char g, unsigned char b, GF
 	if (s == 0 || x < s->clip_left || x >= s->clip_right || y < s->clip_top || y >= s->clip_bottom) {
 		return 0;
 	}
-	c = d2_PackColorForPixelFormat(r, g, b);
+	c = dd_Colword(r, g, b);
 	switch (s->bpp) {
 	case 8:
 		s->bits[s->pitch * y + x] = (r + g + b) / 3;

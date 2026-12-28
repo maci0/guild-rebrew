@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 498" width="420" height="498" role="img" aria-labelledby="t d" data-machine="dd-gold-surface-lock-retry" data-key="c5fe60530b7e" data-body="0 74 420 424">
-<title id="t">Surface lock with lost surface recovery (GOLD)</title><desc id="d">d3_LockSurface locks a DirectDraw surface and, when DirectDraw reports the surface memory as lost (for example after Alt+Tab), restores the surface and tries again.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 498" width="420" height="498" role="img" aria-labelledby="t d" data-machine="dd-gold-surface-lock-retry" data-key="39e8c6da30b7" data-body="0 74 420 424">
+<title id="t">Surface lock with lost surface recovery (GOLD)</title><desc id="d">dd_LockSurfaceFlags locks a DirectDraw surface and, when DirectDraw reports the surface memory as lost (for example after Alt+Tab), restores the surface and tries again.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

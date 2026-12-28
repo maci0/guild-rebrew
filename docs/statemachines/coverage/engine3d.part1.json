@@ -118,7 +118,7 @@
   },
   {
     "functions": [
-      "d2_PackColorForPixelFormat",
+      "dd_Colword",
       "d3_ApplyGammaRamp",
       "d3_ClearDisplayAdapterList",
       "d3_CompareDisplayModes",
@@ -127,13 +127,13 @@
       "d3_DrawOverlayText",
       "d3_EnumerateDisplayAdapters",
       "d3_FormatDisplayMode",
-      "d3_FormatGuid",
+      "dd_Guid2String",
       "d3_GetFormatBpp",
       "d3_GetFormatName",
       "d3_InvalidateDeviceResources",
       "d3_LoadSavedDisplayConfig",
       "d3_ParseDisplayMode",
-      "d3_ParseGuid",
+      "dd_String2Guid",
       "d3_PresentFrame",
       "d3_ReleaseGraphicsInterfaces",
       "d3_RemoveDisplayAdapter",
@@ -145,7 +145,7 @@
       "dd_BeginLines",
       "dd_EndLines",
       "dd_Line",
-      "gfx_UnpackPixelRgb"
+      "dd_UnColword"
     ],
     "verdict": "machine",
     "machine": "d3-graphics-device-create"

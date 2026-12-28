@@ -179,8 +179,8 @@ int d3_CompareDisplayModes(unsigned int* a, unsigned int* b);
 char d3_ShowDisplaySetupDialog(int unused, HWND owner);
 BOOL CALLBACK d3_DisplaySetupDlgProc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam);
 const char* d3_GetFormatName(int index);
-char* d3_FormatGuid(Guid* guid, char* out);
-char d3_ParseGuid(const char* str, Guid* out_guid);
+char* dd_Guid2String(Guid* guid, char* out);
+char dd_String2Guid(const char* str, Guid* out_guid);
 
 int d3_DisplaySetupLastAdapter = -1;
 int dd_LineVertexCount = -1;
@@ -735,7 +735,7 @@ BOOL CALLBACK d3_DisplaySetupDlgProc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM 
 		if (h != 0) {
 			if ((r = (int) SendMessageA(*(HWND*) d3_DisplaySetupAdapterCombo, 0x147, 0, 0)) >= 0 &&
 				(r = (int) SendMessageA(*(HWND*) d3_DisplaySetupAdapterCombo, 0x150, r, 0)) != 0 &&
-				(r = (int) d3_FormatGuid((Guid*) r, buf)) != 0) {
+				(r = (int) dd_Guid2String((Guid*) r, buf)) != 0) {
 				cfg_SetString(h, (int) "d8_Guid", (char*) r);
 			}
 			if ((r = (int) SendMessageA(d3_DisplaySetupModeCombo, 0x147, 0, 0)) >= 0 &&
@@ -764,7 +764,7 @@ const char* d3_GetFormatName(int index)
 
 /* ADDRESS: GOLDTL 0x0041b1e0 */
 /* ADDRESS: GOLDDETL 0x00418f20 */
-char* d3_FormatGuid(Guid* guid, char* out)
+char* dd_Guid2String(Guid* guid, char* out)
 {
 	char* r;
 
@@ -821,7 +821,7 @@ char d3_LoadSavedDisplayConfig(unsigned int* adapter, int* mode)
 	*adapter = 0xffffffff;
 	h = cfg_OpenConfig("d8_vesa", 1);
 	if (h != -1) {
-		if (cfg_GetString(h, "d8_Guid", buf) && d3_ParseGuid(buf, &guid)) {
+		if (cfg_GetString(h, "d8_Guid", buf) && dd_String2Guid(buf, &guid)) {
 			for (i = 0; i < d3_DisplayAdapterCount; i++) {
 				if (memcmp(&guid, d3_DisplayAdapterTable[i].guid, sizeof(guid)) == 0) {
 					*adapter = i;
@@ -838,7 +838,7 @@ char d3_LoadSavedDisplayConfig(unsigned int* adapter, int* mode)
 
 /* ADDRESS: GOLDTL 0x0041b3a0 */
 /* ADDRESS: GOLDDETL 0x004190e0 */
-char d3_ParseGuid(const char* str, Guid* out_guid)
+char dd_String2Guid(const char* str, Guid* out_guid)
 {
 	int d1;
 	int d2;
@@ -1120,7 +1120,7 @@ int d3_TestCooperativeLevel(void)
 
 /* ADDRESS: GOLDTL 0x0041bac0 */
 /* ADDRESS: GOLDDETL 0x00419760 */
-unsigned int d2_PackColorForPixelFormat(unsigned int r, unsigned int g, unsigned int b)
+unsigned int dd_Colword(unsigned int r, unsigned int g, unsigned int b)
 {
 	unsigned int c;
 
@@ -1149,7 +1149,7 @@ unsigned int d2_PackColorForPixelFormat(unsigned int r, unsigned int g, unsigned
  * with the same results. */
 /* ADDRESS: GOLDTL 0x0041bb70 */
 /* ADDRESS: GOLDDETL 0x00419810 */
-void gfx_UnpackPixelRgb(int pixel, unsigned char* out1, unsigned char* out2, unsigned char* out3)
+void dd_UnColword(int pixel, unsigned char* out1, unsigned char* out2, unsigned char* out3)
 {
 #ifdef NOASM
 	int format = d3_RenderPixelFormat;

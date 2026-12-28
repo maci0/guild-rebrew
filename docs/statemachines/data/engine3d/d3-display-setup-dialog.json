@@ -162,7 +162,7 @@
       ],
       "calls": [
         "cfg_OpenConfig",
-        "d3_FormatGuid",
+        "dd_Guid2String",
         "d3_FormatDisplayMode",
         "cfg_SetString",
         "cfg_CloseConfig"

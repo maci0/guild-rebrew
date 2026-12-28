@@ -1426,7 +1426,7 @@ void gfx_CopySurface(int src_x, int src_y, int width, int height, int src, int d
 int gfx_Clear(char* surface);
 /* removed conflicting: int gfx_LockSurface(char* s); */
 /* removed conflicting: void gfx_UnlockSurface(void* s); */
-void dd_PresentDrawingBuffer(void);
+void dd_Flip(void);
 #else
 void d2_DestroyElement(int h);
 void d2_StartScreenFade(
@@ -1500,7 +1500,7 @@ void d2_UpdateProgressOverlay(int phase, int cur, int max)
 			d2_DrawValueGauge(d2_ProgressOverlayGaugeId, d2_ScreenSurface);
 			d2_UpdateMouseCursorOffset();
 			gfx_UnlockSurface((void*) d2_ScreenSurface);
-			dd_PresentDrawingBuffer();
+			dd_Flip();
 		}
 	}
 	d2_ProgressOverlayStepCounter++;
@@ -12319,28 +12319,28 @@ void d3_UpdateControllableBoxHighlights(void)
 void d3_DrawDragSelectionBox(void)
 {
 	if (hud_State.d3_SelectionBoxActive) {
-		dd_DrawLine(
+		dd_Line(
 			hud_State.d3_SelectionBoxStartX,
 			hud_State.d3_SelectionBoxStartY,
 			hud_State.d3_SelectionBoxEndX,
 			hud_State.d3_SelectionBoxStartY,
 			-1
 		);
-		dd_DrawLine(
+		dd_Line(
 			hud_State.d3_SelectionBoxEndX,
 			hud_State.d3_SelectionBoxStartY,
 			hud_State.d3_SelectionBoxEndX,
 			hud_State.d3_SelectionBoxEndY + 1,
 			-1
 		);
-		dd_DrawLine(
+		dd_Line(
 			hud_State.d3_SelectionBoxEndX,
 			hud_State.d3_SelectionBoxEndY,
 			hud_State.d3_SelectionBoxStartX,
 			hud_State.d3_SelectionBoxEndY,
 			-1
 		);
-		dd_DrawLine(
+		dd_Line(
 			hud_State.d3_SelectionBoxStartX,
 			hud_State.d3_SelectionBoxEndY,
 			hud_State.d3_SelectionBoxStartX,
@@ -14743,7 +14743,7 @@ int main_RunFrameLoop(int handler_fn, unsigned int flags)
 			d2_UpdateMouseCursorOffset();
 			gfx_UnlockSurface((void*) d2_ScreenSurface);
 		}
-		dd_PresentDrawingBuffer();
+		dd_Flip();
 	}
 #else
 	if (d2_SceneOverlayModalCount == 0 && (flags & 0x80)) {

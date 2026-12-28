@@ -247,15 +247,15 @@ SHP_STORAGE shp_Storage;
 
 #if defined(REBREW_GOLDDETL)
 SHP_BLIT_DATA shp_blit_Data;
-int d2_PackColorForPixelFormat(COLOR_COMPONENT r, COLOR_COMPONENT g, COLOR_COMPONENT b);
+int dd_Colword(COLOR_COMPONENT r, COLOR_COMPONENT g, COLOR_COMPONENT b);
 #endif
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-short d2_PackColorForPixelFormat(unsigned char r, unsigned char g, unsigned char b);
+short dd_Colword(unsigned char r, unsigned char g, unsigned char b);
 unsigned short shp_LoadedPalette16[256];
 #endif
 #if !defined(REBREW_GOLD)
-void gfx_UnpackPixelRgb(int, unsigned char*, unsigned char*, unsigned char*);
+void dd_UnColword(int, unsigned char*, unsigned char*, unsigned char*);
 int d2_DrawAlternateScaledSpriteNoop(int x, int y, char* surface, char* entry, int scale);
 unsigned int d2_DrawScaledRleSprite(int x, unsigned int y, char* s, unsigned short* spr, unsigned int zoom);
 #endif
@@ -295,7 +295,7 @@ int shp_BuildLightTable(signed char bias)
 	shp_ColorRemapTable16 = m_alloc(0x20000, "d2:shp:shp_LightTable");
 	if (shp_ColorRemapTable16 != 0) {
 		for (i = 0; i < 0x10000; i++) {
-			gfx_UnpackPixelRgb(i, &red, &green, &blue);
+			dd_UnColword(i, &red, &green, &blue);
 			if (blue < 255 - bias) {
 				blue += bias;
 			}
@@ -315,8 +315,7 @@ int shp_BuildLightTable(signed char bias)
 				red = 255;
 			}
 			/* The three colour bytes are passed as bytes; the shared header declares int parameters. */
-			color = ((unsigned int (*)(unsigned char, unsigned char, unsigned char))
-						 d2_PackColorForPixelFormat)(red, green, blue);
+			color = ((unsigned int (*)(unsigned char, unsigned char, unsigned char)) dd_Colword)(red, green, blue);
 			shp_ColorRemapTable16[i] = (unsigned short) color;
 		}
 		return 1;
@@ -767,11 +766,8 @@ char* shp_EncodeSpriteBlock(
 	((SHP_SHAPE_HEADER_shp_EncodeSpriteBlock*) b)->f_1a.u16 = maxx;
 	((SHP_SHAPE_HEADER_shp_EncodeSpriteBlock*) b)->f_1c.u16 = maxy;
 	((SHP_SHAPE_HEADER_shp_EncodeSpriteBlock*) b)->f_0.s32 = 0x32;
-	color = ((unsigned int (*)(unsigned char, unsigned char, unsigned char)) d2_PackColorForPixelFormat)(
-		SHP_KEY_COLOR.r,
-		(unsigned char) (*(unsigned short*) &SHP_KEY_COLOR.g),
-		SHP_KEY_COLOR.b
-	);
+	color = ((unsigned int (*)(unsigned char, unsigned char, unsigned char))
+				 dd_Colword)(SHP_KEY_COLOR.r, (unsigned char) (*(unsigned short*) &SHP_KEY_COLOR.g), SHP_KEY_COLOR.b);
 	g = (unsigned short*) sourcePixels;
 	for (i = 0; i < ((SHP_SHAPE_HEADER_shp_EncodeSpriteBlock*) b)->f_a.u16; i++) {
 		block = b + ((SHP_SHAPE_HEADER_shp_EncodeSpriteBlock*) b)->f_0.s32;
@@ -904,11 +900,8 @@ char* shp_EncodeSpriteBlock(
 	((SHP_SHAPE_HEADER_shp_EncodeSpriteBlock*) b)->f_1a.u16 = maxx;
 	((SHP_SHAPE_HEADER_shp_EncodeSpriteBlock*) b)->f_1c.u16 = maxy;
 	((SHP_SHAPE_HEADER_shp_EncodeSpriteBlock*) b)->f_0.s32 = 0x32;
-	color = ((unsigned int (*)(unsigned char, unsigned char, unsigned char)) d2_PackColorForPixelFormat)(
-		SHP_KEY_COLOR.r,
-		(unsigned char) (*(unsigned short*) &SHP_KEY_COLOR.g),
-		SHP_KEY_COLOR.b
-	);
+	color = ((unsigned int (*)(unsigned char, unsigned char, unsigned char))
+				 dd_Colword)(SHP_KEY_COLOR.r, (unsigned char) (*(unsigned short*) &SHP_KEY_COLOR.g), SHP_KEY_COLOR.b);
 	g = (char*) sourcePixels;
 	i = 0;
 	if (i < ((SHP_SHAPE_HEADER_shp_EncodeSpriteBlock*) b)->f_a.u16) {
@@ -1081,11 +1074,8 @@ unsigned int* shp_GrabBit16(int x, int y, int width, int height, int srcBuf, cha
 	((SHP_SHAPE_HEADER*) shapeBuf)->f_1a.u16 = max_x;
 	((SHP_SHAPE_HEADER*) shapeBuf)->f_1c.u16 = max_y;
 	((SHP_SHAPE_HEADER*) shapeBuf)->f_0.u32 = 0x32;
-	((unsigned int (*)(unsigned char, unsigned char, unsigned char)) d2_PackColorForPixelFormat)(
-		SHP_KEY_COLOR.r,
-		(unsigned char) (*(unsigned short*) &SHP_KEY_COLOR.g),
-		SHP_KEY_COLOR.b
-	);
+	((unsigned int (*)(unsigned char, unsigned char, unsigned char))
+		 dd_Colword)(SHP_KEY_COLOR.r, (unsigned char) (*(unsigned short*) &SHP_KEY_COLOR.g), SHP_KEY_COLOR.b);
 	write_cursor = shapeBuf + ((SHP_SHAPE_HEADER*) shapeBuf)->f_0.u32;
 	row_index = 0;
 	if (((SHP_SHAPE_HEADER*) shapeBuf)->f_a.u16 > 0) {
@@ -1769,14 +1759,13 @@ void d2_DrawGrayscaleRleSprite(int x, int y, Surf16* s, Block* b)
 			px = (unsigned short*) (seg + 8);
 			p += *(unsigned int*) seg >> 1;
 			for (k = 0; k < *(unsigned int*) (seg + 4); k++) {
-				gfx_UnpackPixelRgb(*px, &cb, &cg, &cr);
+				dd_UnColword(*px, &cb, &cg, &cr);
 #if defined(REBREW_GOLD)
 				v = ((float) cr + (float) cb) * 0.2f + (float) cg * 0.59f;
 #else
 				v = ((double) cr + (double) cb) * 0.2 + (double) cg * 0.59;
 #endif
-				*p = ((unsigned int (*)(unsigned char, unsigned char, unsigned char))
-						  d2_PackColorForPixelFormat)(v, v, v);
+				*p = ((unsigned int (*)(unsigned char, unsigned char, unsigned char)) dd_Colword)(v, v, v);
 				px++;
 				p++;
 			}
@@ -2162,7 +2151,7 @@ int shp_Convert8To16(char* raw)
 	hdr = (unsigned int*) ((char*) res + 0x32);
 	color = pal;
 	for (i = 0; i < 0x100; i++) {
-		*color++ = ((unsigned short (*)(unsigned char, unsigned char, unsigned char)) d2_PackColorForPixelFormat)(
+		*color++ = ((unsigned short (*)(unsigned char, unsigned char, unsigned char)) dd_Colword)(
 			((unsigned char*) ((char*) shp_ActivePalette))[i * 4],
 			((unsigned char*) ((char*) shp_ActivePalette))[i * 4 + 1],
 			((unsigned char*) ((char*) shp_ActivePalette))[i * 4 + 2]
@@ -2245,15 +2234,13 @@ int shp_Convert24To16(char* raw)
 				*(int*) out = (((unsigned int) *(int*) p * 2) / 3);
 				*(int*) (out + 4) = *(int*) (p + 4);
 				for (k = 0; k < *(unsigned int*) (p + 4); k++) {
-					work[k] =
-						((unsigned int (*)(unsigned char, unsigned char, unsigned char)) d2_PackColorForPixelFormat)(
-							*(unsigned char*) (p + 8 + k * 3),
-							*(unsigned char*) (p + 9 + k * 3),
-							*(signed char*) (p + 10 + 3 * k)
-						);
+					work[k] = ((unsigned int (*)(unsigned char, unsigned char, unsigned char)) dd_Colword)(
+						*(unsigned char*) (p + 8 + k * 3),
+						*(unsigned char*) (p + 9 + k * 3),
+						*(signed char*) (p + 10 + 3 * k)
+					);
 					if (work[k] == 0) {
-						work[k] = ((unsigned int (*)(unsigned char, unsigned char, unsigned char))
-									   d2_PackColorForPixelFormat)(5, 5, 5);
+						work[k] = ((unsigned int (*)(unsigned char, unsigned char, unsigned char)) dd_Colword)(5, 5, 5);
 					}
 					if (*(unsigned char*) ((char*) src + 0xd) == 1) {
 						work[k] = ((work[k] >> 1) & SHP_HALF_PIXEL_MASK16);
@@ -2292,9 +2279,8 @@ int shp_Convert24To16(char* raw)
 		i &= 0;
 		for (; i < *(unsigned short*) ((char*) src + 6);) {
 			s = p + (*(unsigned short*) ((char*) src + 6) * j + i) * 3;
-			work[i] = ((
-				unsigned int (*)(unsigned char, unsigned char, unsigned char)
-			) d2_PackColorForPixelFormat)(*(unsigned char*) s, *((unsigned char*) s + 1), *((unsigned char*) s + 2));
+			work[i] = ((unsigned int (*)(unsigned char, unsigned char, unsigned char))
+						   dd_Colword)(*(unsigned char*) s, *((unsigned char*) s + 1), *((unsigned char*) s + 2));
 			if (*(unsigned char*) ((char*) src + 0xd) == 1) {
 				work[i] = (SHP_HALF_PIXEL_MASK16 & (work[i] >> 1));
 			}
@@ -2414,7 +2400,7 @@ int d2_LoadPackedPalette16(unsigned char* src)
 	end = (unsigned short*) &SHP_KEY_COLOR;
 	p = src + 1;
 	do {
-		*out = d2_PackColorForPixelFormat(p[-1], p[0], p[1]);
+		*out = dd_Colword(p[-1], p[0], p[1]);
 		out++;
 		p += 4;
 	} while ((int) out < (int) end);
@@ -2778,7 +2764,7 @@ void d2_SetActiveTextColor(COLOR_COMPONENT r, COLOR_COMPONENT g, COLOR_COMPONENT
 {
 	int packed_color;
 
-	packed_color = ((int (*)(COLOR_COMPONENT, COLOR_COMPONENT, COLOR_COMPONENT)) d2_PackColorForPixelFormat)(r, g, b);
+	packed_color = ((int (*)(COLOR_COMPONENT, COLOR_COMPONENT, COLOR_COMPONENT)) dd_Colword)(r, g, b);
 #ifdef REBREW_GOLD
 	shp_FillColor32 = (packed_color << 16) | packed_color;
 #else

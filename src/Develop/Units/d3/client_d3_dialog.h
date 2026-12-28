@@ -11,7 +11,7 @@ extern int DialogArgument5;
 /* ADDRESS: GOLD 0x0063121c */
 extern int DialogArgument1;
 
-BOOL CALLBACK dd_SelectDeviceDialogProc(HWND a1, UINT a2, WPARAM a3, LPARAM a4);
-void dd_ShowDeviceSelectionDialog(int a, int unused, HWND owner, char flag, int context);
+BOOL CALLBACK dd_SelDevDlgProc(HWND a1, UINT a2, WPARAM a3, LPARAM a4);
+void dd_SelectDeviceDlg(int a, int unused, HWND owner, char flag, int context);
 
 #endif

@@ -928,7 +928,7 @@
     "reason": "Resets the aux slots of every active scene context, reallocates shadow textures (setting the shadow quality bit when a size is requested), sets floor mipmapping and reloads textures when the mip skip changes."
   },
   {
-    "functions": ["d3_ConvertSurfaceFormat"],
+    "functions": ["dd_ConvertSurf"],
     "verdict": "stateless",
     "reason": "GOLD (native 0x004205c0 has the same two converter calls and copy loop): copies rows between equal size surfaces or converts indexed or 24 bit pixels to 16 bit."
   },
@@ -1068,7 +1068,7 @@
     "reason": "Selects each of the 64 scene contexts in turn and clears its scene state; no caller in the reconstruction."
   },
   {
-    "functions": ["d3_DownsampleSurface16", "d3_DownsampleSurface24", "d3_DownsampleSurface32", "d3_ScatterSurface8"],
+    "functions": ["dd_StretchCopySurfDwn16", "dd_StretchCopySurfDwn24", "dd_StretchCopySurfDwn32", "dd_StretchCopySurfUp8"],
     "verdict": "stateless",
     "reason": "Box-filter downsampling of 16, 24 and 32 bit surfaces by channel mask, plus a nearest scatter for 8 bit surfaces."
   },

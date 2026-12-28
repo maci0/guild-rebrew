@@ -43,7 +43,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Ready | write | `!hasSurface \|\| !inClip` | Ready | Null surface or outside the clip rectangle. | `ret = 0`<br>`bytesWritten = 0` |  | `gfx_Plot:6` |
-| 1 | Ready | write |  | switch (bpp) | The 16 bit color is packed before the switch for every depth. | `ret = 1` | `d2_PackColorForPixelFormat` | `gfx_Plot:9` |
+| 1 | Ready | write |  | switch (bpp) | The 16 bit color is packed before the switch for every depth. | `ret = 1` | `dd_Colword` | `gfx_Plot:9` |
 | 2 | switch (bpp) | automatic | `bpp == 8` | Ready | Gray value (r + g + b) / 3 at bits[pitch * y + x]. | `bytesWritten = 1` |  | `gfx_Plot:11` |
 | 3 | switch (bpp) | automatic | `bpp == 15 \|\| bpp == 16` | Ready | Packed 16 bit color at word index pitch * y + x. | `bytesWritten = 2` |  | `gfx_Plot:14` |
 | 4 | switch (bpp) | automatic | `bpp == 24` | Ready | One pixel of a 24 bit picture gets its colour. The bytes r, g, b go to (pitch * y + x) * 3. | `bytesWritten = 3` |  | `gfx_Plot:18` |
@@ -75,4 +75,4 @@ stateDiagram-v2
 ## Notes
 
 - No state persists between calls. The machine documents the format dispatch only.
-- GOLD (0x004799d0): the clip rectangle is at +0x24..+0x30, the packer is d2_PackColorForPixelFormat, the 24 bit case uses pitch * y + x * (bpp >> 3) as the byte offset, and the 32 bit case stores the packed color as one dword without forcing alpha to 0xff.
+- GOLD (0x004799d0): the clip rectangle is at +0x24..+0x30, the packer is dd_Colword, the 24 bit case uses pitch * y + x * (bpp >> 3) as the byte offset, and the 32 bit case stores the packed color as one dword without forcing alpha to 0xff.

@@ -165,10 +165,10 @@ int __stdcall DirectDrawEnumerateExA(
 	void* context,
 	unsigned int flags
 );
-int CALLBACK dd_EnumDriversCallback(GUID* guid, char* description, char* name, void* context, void* monitor);
-void dd_ExtractDeviceCaps(DD_CAPS_DESC* desc, DD_DEVICE* device);
+int CALLBACK mDDEnumCallback(GUID* guid, char* description, char* name, void* context, void* monitor);
+void d3d_ConvertInformation(DD_CAPS_DESC* desc, DD_DEVICE* device);
 int dd_GetBitDepthFlag(int bits_per_pixel);
-int __stdcall dd_EnumDevicesCallback(
+int __stdcall d3d_EnumDeviceCallback(
 	void* guid,
 	char* description,
 	char* name,
@@ -176,16 +176,16 @@ int __stdcall dd_EnumDevicesCallback(
 	DD_CAPS_DESC* emulation,
 	int depth
 );
-char* d3_FormatGuid(Guid* guid, char* out);
-char d3_ParseGuid(const char* s, Guid* g);
-char dd_SelectDirectDrawDriver(int mode, int dialog_argument, HWND owner, int dialog_option);
-void dd_SetSoftwareClipRect(int left, int top, int right, int bottom);
-char dd_EnumerateDisplayModes(int mode, int bpp, HWND owner, int dialogOption);
-void* d3_LockSurface(void* surface, unsigned int flags);
-char dd_LockDrawingBufferWithWait(void);
-char dd_FillSurfaceRect(void* surface, void* rect, unsigned int color);
-void d3_ClearSoftwareViewport(void* clip, unsigned int red, unsigned int green, unsigned int blue);
-void dd_GetPixelMaskShifts(
+char* dd_Guid2String(Guid* guid, char* out);
+char dd_String2Guid(const char* s, Guid* g);
+char dd_CreateDD(int mode, int dialog_argument, HWND owner, int dialog_option);
+void dd_SetClippingWindow(int left, int top, int right, int bottom);
+char dd_CheckModes(int mode, int bpp, HWND owner, int dialogOption);
+void* dd_LockSurfaceFlags(void* surface, unsigned int flags);
+char dd_StartDrawingNoSysLock(void);
+char dd_ClearSurface(void* surface, void* rect, unsigned int color);
+void dd_EraseBack(void* clip, unsigned int red, unsigned int green, unsigned int blue);
+void dd_GetShiftValues(
 	unsigned int red,
 	unsigned int green,
 	unsigned int blue,
@@ -214,16 +214,16 @@ void dd_GetPixelMaskShifts(
 
 #pragma optimize("y", off)
 #pragma optimize("", on)
-void d3_ScaleSurface8(unsigned int* destination, unsigned int* source);
-void d3_DownsampleSurface16(unsigned int* destination, unsigned int* source);
-void d3_DownsampleSurface24(unsigned int* destination, unsigned int* source);
-void d3_DownsampleSurface32(unsigned int* destination, unsigned int* source);
-void d3_ScatterSurface8(unsigned int* destination, unsigned int* source);
-void d3_UpsampleSurface16(unsigned int* destination, unsigned int* source);
-void d3_UpsampleSurface24(unsigned int* destination, unsigned int* source);
-void d3_UpsampleSurface32(unsigned int* destination, unsigned int* source);
-void d3_ExpandIndexedSurface16(unsigned int* destination, unsigned int* source, unsigned char* palette);
-void d3_ConvertSurface24To16(unsigned int* destination, unsigned int* source);
+void dd_StretchCopySurfDwn8(unsigned int* destination, unsigned int* source);
+void dd_StretchCopySurfDwn16(unsigned int* destination, unsigned int* source);
+void dd_StretchCopySurfDwn24(unsigned int* destination, unsigned int* source);
+void dd_StretchCopySurfDwn32(unsigned int* destination, unsigned int* source);
+void dd_StretchCopySurfUp8(unsigned int* destination, unsigned int* source);
+void dd_StretchCopySurfUp16(unsigned int* destination, unsigned int* source);
+void dd_StretchCopySurfUp24(unsigned int* destination, unsigned int* source);
+void dd_StretchCopySurfUp32(unsigned int* destination, unsigned int* source);
+void dd_ConvertSurf8_16(unsigned int* destination, unsigned int* source, unsigned char* palette);
+void dd_ConvertSurf24_16(unsigned int* destination, unsigned int* source);
 
 #if defined(REBREW_GOLD)
 /* 5x7 ASCII bitmap font table present in Gold/GoldDE initialized .data at 0x5f39c8..0x5f3c48 (0x280 B padded). */
@@ -404,7 +404,7 @@ int d3d_LastResult;
 
 /* ADDRESS: GOLD 0x00418ce0 */
 /* ADDRESS: GOLDDE 0x00418ce0 */
-void dd_BuildGlyphIndexTable(unsigned char* table)
+void dd_InitFont(unsigned char* table)
 {
 	int bytes;
 
@@ -540,7 +540,7 @@ void dd_BuildGlyphIndexTable(unsigned char* table)
 /* Builds the DirectDraw message of the last result; the text is not written anywhere. */
 /* ADDRESS: GOLD 0x00418e90 */
 /* ADDRESS: GOLDDE 0x00418e90 */
-void d3d_LogResultError(char* file, int line, char* expression)
+void dd_HandleDDCError(char* file, int line, char* expression)
 {
 	char text[0x400];
 
@@ -1345,7 +1345,7 @@ void d3d_LogResultError(char* file, int line, char* expression)
 
 /* ADDRESS: GOLD 0x0041bdd0 */
 /* ADDRESS: GOLDDE 0x0041bdd0 */
-unsigned char dd_RestoreAllSurfacesIfActive(void)
+unsigned char dd_Restore(void)
 {
 	void* o;
 
@@ -1359,7 +1359,7 @@ unsigned char dd_RestoreAllSurfacesIfActive(void)
 /* Inferred name; the native diagnostic identifies Dd_vesa.c. */
 /* ADDRESS: GOLD 0x0041be00 */
 /* ADDRESS: GOLDDE 0x0041be00 */
-void dd_ReleaseDisplayResources(void)
+void dd_Close(void)
 {
 	int mode;
 	void* object;
@@ -1388,7 +1388,7 @@ void dd_ReleaseDisplayResources(void)
 			d3d_LastResult =
 				((int(__stdcall*)(void*, void*, int))(*(void***) object)[20])(object, *(void**) ((int) &dd_Window), 8);
 			if (d3d_LastResult != 0) {
-				d3d_LogResultError(
+				dd_HandleDDCError(
 					"D:\\develop\\Units\\dd_vesa\\Dd_vesa.c",
 					0x1d9,
 					"dd_DD->lpVtbl->SetCooperativeLevel(dd_DD, dd_Window, DDSCL_NORMAL)"
@@ -1448,7 +1448,7 @@ void dd_ReleaseDisplayResources(void)
 /* Inferred callback name; native RET 0x14 and enumeration caller establish ABI. */
 /* ADDRESS: GOLD 0x0041bf80 */
 /* ADDRESS: GOLDDE 0x0041bf80 */
-int CALLBACK dd_EnumDriversCallback(GUID* guid, char* description, char* name, void* context, void* monitor)
+int CALLBACK mDDEnumCallback(GUID* guid, char* description, char* name, void* context, void* monitor)
 {
 	strcpy(dd_Drivers[dd_DriverCount].description, description);
 	strcpy(dd_Drivers[dd_DriverCount].name, name);
@@ -1546,7 +1546,7 @@ int CALLBACK dd_EnumDriversCallback(GUID* guid, char* description, char* name, v
 /* Inferred name; native capability masks and record offsets define the contract. */
 /* ADDRESS: GOLD 0x0041c080 */
 /* ADDRESS: GOLDDE 0x0041c080 */
-void dd_ExtractDeviceCaps(DD_CAPS_DESC* desc, DD_DEVICE* device)
+void d3d_ConvertInformation(DD_CAPS_DESC* desc, DD_DEVICE* device)
 {
 	int usable;
 	unsigned int software;
@@ -1697,7 +1697,7 @@ int dd_GetBitDepthFlag(int bits_per_pixel)
 
 /* ADDRESS: GOLD 0x0041c460 */
 /* ADDRESS: GOLDDE 0x0041c460 */
-int __stdcall dd_EnumDevicesCallback(
+int __stdcall d3d_EnumDeviceCallback(
 	void* guid,
 	char* description,
 	char* name,
@@ -1800,7 +1800,7 @@ int __stdcall dd_EnumDevicesCallback(
 #endif
 		}
 		dd_Devices[dd_DeviceCount].info.software = 0;
-		dd_ExtractDeviceCaps(&dd_Devices[dd_DeviceCount].desc, &dd_Devices[dd_DeviceCount]);
+		d3d_ConvertInformation(&dd_Devices[dd_DeviceCount].desc, &dd_Devices[dd_DeviceCount]);
 		dd_DeviceCount++;
 	}
 	else {
@@ -1898,7 +1898,7 @@ int __stdcall dd_EnumDevicesCallback(
 #endif
 		}
 		dd_Devices[dd_DeviceCount].info.software = 1;
-		dd_ExtractDeviceCaps(&dd_Devices[dd_DeviceCount].desc, &dd_Devices[dd_DeviceCount]);
+		d3d_ConvertInformation(&dd_Devices[dd_DeviceCount].desc, &dd_Devices[dd_DeviceCount]);
 		dd_DeviceCount++;
 	}
 	return dd_DeviceCount != 8;
@@ -1906,7 +1906,7 @@ int __stdcall dd_EnumDevicesCallback(
 
 /* ADDRESS: GOLD 0x0041c6f0 */
 /* ADDRESS: GOLDDE 0x0041c6f0 */
-char* d3_FormatGuid(Guid* guid, char* out)
+char* dd_Guid2String(Guid* guid, char* out)
 {
 	char* r;
 
@@ -1934,7 +1934,7 @@ char* d3_FormatGuid(Guid* guid, char* out)
 
 /* ADDRESS: GOLD 0x0041c760 */
 /* ADDRESS: GOLDDE 0x0041c760 */
-char d3_ParseGuid(const char* s, Guid* g)
+char dd_String2Guid(const char* s, Guid* g)
 {
 	int d1;
 	int d2;
@@ -1977,7 +1977,7 @@ char d3_ParseGuid(const char* s, Guid* g)
 
 /* ADDRESS: GOLD 0x0041c830 */
 /* ADDRESS: GOLDDE 0x0041c830 */
-BOOL CALLBACK dd_SelectDeviceDialogProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam)
+BOOL CALLBACK dd_SelDevDlgProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam)
 {
 	int saved;
 	int i;
@@ -2007,7 +2007,7 @@ BOOL CALLBACK dd_SelectDeviceDialogProc(HWND hwnd, UINT msg, WPARAM wParam, LPAR
 
 				d3d_LastResult = ddraw1->lpVtbl->QueryInterface(ddraw1, &IID_IDirectDraw4, (void**) &ddraw4);
 				if (d3d_LastResult != 0) {
-					d3d_LogResultError(
+					dd_HandleDDCError(
 						"D:\\develop\\Units\\dd_vesa\\Dd_vesa.c",
 						939,
 						"ddraw1->lpVtbl->QueryInterface(ddraw1, &IID_IDirectDraw4, &ddraw4)"
@@ -2016,7 +2016,7 @@ BOOL CALLBACK dd_SelectDeviceDialogProc(HWND hwnd, UINT msg, WPARAM wParam, LPAR
 				if (d3d_LastResult == 0) {
 					d3d_LastResult = ddraw4->lpVtbl->QueryInterface(ddraw4, &IID_IDirect3D3, (void**) &d3d3);
 					if (d3d_LastResult != 0) {
-						d3d_LogResultError(
+						dd_HandleDDCError(
 							"D:\\develop\\Units\\dd_vesa\\Dd_vesa.c",
 							944,
 							"ddraw4->lpVtbl->QueryInterface(ddraw4, &IID_IDirect3D3, &d3d3)"
@@ -2024,9 +2024,9 @@ BOOL CALLBACK dd_SelectDeviceDialogProc(HWND hwnd, UINT msg, WPARAM wParam, LPAR
 					}
 					if (d3d_LastResult == 0) {
 						d3d_LastResult =
-							d3d3->lpVtbl->EnumDevices(d3d3, dd_EnumDevicesCallback, (void*) DialogArgument1);
+							d3d3->lpVtbl->EnumDevices(d3d3, d3d_EnumDeviceCallback, (void*) DialogArgument1);
 						if (d3d_LastResult != 0) {
-							d3d_LogResultError(
+							dd_HandleDDCError(
 								"D:\\develop\\Units\\dd_vesa\\Dd_vesa.c",
 								947,
 								"d3d3->lpVtbl->EnumDevices(d3d3, d3d_EnumDeviceCallback, (void *)dd_BitPlanes)"
@@ -2080,9 +2080,9 @@ BOOL CALLBACK dd_SelectDeviceDialogProc(HWND hwnd, UINT msg, WPARAM wParam, LPAR
 			SendMessageA(dd_DeviceCombo, CB_RESETCONTENT, 0, 0);
 			d3d = (IDirect3D3*) DialogArgument5;
 			dd_DeviceCount = 0;
-			d3d_LastResult = d3d->lpVtbl->EnumDevices(d3d, dd_EnumDevicesCallback, (void*) DialogArgument1);
+			d3d_LastResult = d3d->lpVtbl->EnumDevices(d3d, d3d_EnumDeviceCallback, (void*) DialogArgument1);
 			if (d3d_LastResult != 0) {
-				d3d_LogResultError(
+				dd_HandleDDCError(
 					"D:\\develop\\Units\\dd_vesa\\Dd_vesa.c",
 					889,
 					"dd_D3D3->lpVtbl->EnumDevices(dd_D3D3, d3d_EnumDeviceCallback, (void *)dd_BitPlanes)"
@@ -2132,7 +2132,7 @@ BOOL CALLBACK dd_SelectDeviceDialogProc(HWND hwnd, UINT msg, WPARAM wParam, LPAR
 				data = (int) SendMessageA(dd_DriverCombo, CB_GETCURSEL, 0, 0);
 				data = (int) SendMessageA(dd_DriverCombo, CB_GETITEMDATA, (WPARAM) data, 0);
 				if (data != 0) {
-					value = d3_FormatGuid((Guid*) data, guidtext);
+					value = dd_Guid2String((Guid*) data, guidtext);
 					if (value != 0) {
 						cfg_SetString(key, (int) "dd_Guid", value);
 					}
@@ -2145,7 +2145,7 @@ BOOL CALLBACK dd_SelectDeviceDialogProc(HWND hwnd, UINT msg, WPARAM wParam, LPAR
 			data = (int) SendMessageA(dd_DeviceCombo, CB_GETCURSEL, 0, 0);
 			data = (int) SendMessageA(dd_DeviceCombo, CB_GETITEMDATA, (WPARAM) data, 0);
 			if (data != 0) {
-				value = d3_FormatGuid((Guid*) data, guidtext);
+				value = dd_Guid2String((Guid*) data, guidtext);
 				if (value != 0) {
 					cfg_SetString(key, (int) "d3d_Guid", value);
 				}
@@ -2169,7 +2169,7 @@ BOOL CALLBACK dd_SelectDeviceDialogProc(HWND hwnd, UINT msg, WPARAM wParam, LPAR
 
 /* ADDRESS: GOLD 0x0041cf60 */
 /* ADDRESS: GOLDDE 0x0041cf60 */
-void dd_ShowDeviceSelectionDialog(int a, int unused, HWND owner, char flag, int context)
+void dd_SelectDeviceDlg(int a, int unused, HWND owner, char flag, int context)
 {
 	HINSTANCE library;
 
@@ -2178,7 +2178,7 @@ void dd_ShowDeviceSelectionDialog(int a, int unused, HWND owner, char flag, int 
 	DialogArgument5 = context;
 	DialogArgument1 = a;
 	if (library != 0) {
-		DialogBoxParamA(library, MAKEINTRESOURCEA(101), owner, dd_SelectDeviceDialogProc, 0);
+		DialogBoxParamA(library, MAKEINTRESOURCEA(101), owner, dd_SelDevDlgProc, 0);
 		FreeLibrary(library);
 	}
 }
@@ -2186,7 +2186,7 @@ void dd_ShowDeviceSelectionDialog(int a, int unused, HWND owner, char flag, int 
 /* Inferred name; Dd_vesa.c diagnostics and the enumeration/create calls identify it. */
 /* ADDRESS: GOLD 0x0041cfb0 */
 /* ADDRESS: GOLDDE 0x0041cfb0 */
-char dd_SelectDirectDrawDriver(int mode, int dialog_argument, HWND owner, int dialog_option)
+char dd_CreateDD(int mode, int dialog_argument, HWND owner, int dialog_option)
 {
 	char buffer[0x100];
 	Guid parsed_guid;
@@ -2198,7 +2198,7 @@ char dd_SelectDirectDrawDriver(int mode, int dialog_argument, HWND owner, int di
 	void* object;
 
 	dd_DriverCount = 0;
-	if (DirectDrawEnumerateExA(dd_EnumDriversCallback, 0, mode == 3 || mode == 4 ? 7 : 0) != 0 || dd_DriverCount == 0) {
+	if (DirectDrawEnumerateExA(mDDEnumCallback, 0, mode == 3 || mode == 4 ? 7 : 0) != 0 || dd_DriverCount == 0) {
 		return 0;
 	}
 	selected = 0;
@@ -2216,7 +2216,7 @@ char dd_SelectDirectDrawDriver(int mode, int dialog_argument, HWND owner, int di
 						selected = 0;
 						need_prompt = 0;
 					}
-					else if (d3_ParseGuid(buffer, &parsed_guid)) {
+					else if (dd_String2Guid(buffer, &parsed_guid)) {
 						for (i = 0; i < dd_DriverCount; i++) {
 							if (memcmp(&parsed_guid, dd_Drivers[i].gap, 16) == 0) {
 								selected = dd_Drivers[i].guid;
@@ -2230,7 +2230,7 @@ char dd_SelectDirectDrawDriver(int mode, int dialog_argument, HWND owner, int di
 			if (!need_prompt) {
 				break;
 			}
-			dd_ShowDeviceSelectionDialog(dialog_argument, dialog_option, owner, 0, 0);
+			dd_SelectDeviceDlg(dialog_argument, dialog_option, owner, 0, 0);
 			prompted = 1;
 		}
 	}
@@ -2246,7 +2246,7 @@ char dd_SelectDirectDrawDriver(int mode, int dialog_argument, HWND owner, int di
 		*(void***) object
 	)[0])(object, &IID_IDirectDraw4, (void**) &dd_DD);
 	if (d3d_LastResult != 0) {
-		d3d_LogResultError(
+		dd_HandleDDCError(
 			"D:\\develop\\Units\\dd_vesa\\Dd_vesa.c",
 			0x431,
 			"dd_DDBase->lpVtbl->QueryInterface(dd_DDBase, &IID_IDirectDraw4, &dd_DD)"
@@ -2261,10 +2261,10 @@ char dd_SelectDirectDrawDriver(int mode, int dialog_argument, HWND owner, int di
 	return 0;
 }
 
-/* Inferred name: display setup passes 0, 0, width - 1, height - 1. */
+/* Display setup passes 0, 0, width - 1, height - 1. */
 /* ADDRESS: GOLD 0x0041d190 */
 /* ADDRESS: GOLDDE 0x0041d190 */
-void dd_SetSoftwareClipRect(int left, int top, int right, int bottom)
+void dd_SetClippingWindow(int left, int top, int right, int bottom)
 {
 	*(int*) dd_SoftwareClipRect = left;
 	*(int*) ((char*) dd_SoftwareClipRect + 0x4) = top;
@@ -2295,7 +2295,7 @@ int __stdcall dd_EnumVideoModesCallback(int surface_desc, int requested_bpp)
 /* Inferred from the DirectDraw4 enumeration and resolution-flag callback. */
 /* ADDRESS: GOLD 0x0041d230 */
 /* ADDRESS: GOLDDE 0x0041d230 */
-char dd_EnumerateDisplayModes(int mode, int bpp, HWND owner, int dialogOption)
+char dd_CheckModes(int mode, int bpp, HWND owner, int dialogOption)
 {
 	char created_here;
 	void* direct_draw;
@@ -2306,7 +2306,7 @@ char dd_EnumerateDisplayModes(int mode, int bpp, HWND owner, int dialogOption)
 	dd_HasMode1024x768 = 0;
 	dd_HasMode1152x864 = 0;
 	if (direct_draw == 0) {
-		dd_SelectDirectDrawDriver(mode, bpp, owner, dialogOption);
+		dd_CreateDD(mode, bpp, owner, dialogOption);
 		direct_draw = dd_DD;
 		created_here = 1;
 	}
@@ -2315,7 +2315,7 @@ char dd_EnumerateDisplayModes(int mode, int bpp, HWND owner, int dialogOption)
 			*(void***) direct_draw
 		)[8])(direct_draw, 2, 0, bpp, dd_EnumVideoModesCallback);
 		if (d3d_LastResult != 0) {
-			d3d_LogResultError(
+			dd_HandleDDCError(
 				"D:\\develop\\Units\\dd_vesa\\Dd_vesa.c",
 				0x4b9,
 				"dd_DD->lpVtbl->EnumDisplayModes(dd_DD, DDEDM_STANDARDVGAMODES, NULL, (LPVOID)bpp, "
@@ -2365,7 +2365,7 @@ __inline static unsigned char dd_HasMmx(void)
 /* Creates the drawing surfaces for one display mode. Returns 0 on failure. */
 /* ADDRESS: GOLD 0x0041d2e0 */
 /* ADDRESS: GOLDDE 0x0041d2e0 */
-char dd_InitDisplayMode(
+char dd_Init(
 	unsigned int width,
 	unsigned int height,
 	int bits_per_pixel,
@@ -2420,7 +2420,7 @@ char dd_InitDisplayMode(
 	if (dd_CpuHasMmx == 0) {
 		return 0;
 	}
-	dd_BuildGlyphIndexTable(dd_GlyphIndexTable);
+	dd_InitFont(dd_GlyphIndexTable);
 	dd_WaitForVsync = 0;
 	if (dd_DisplayMode == 4 || dd_DisplayMode == 2) {
 		dd_SoftwareBuffer = m_alloc(dd_SoftwareBufferSize, "dd:membuff");
@@ -2466,7 +2466,7 @@ char dd_InitDisplayMode(
 		d3d_LastResult =
 			DD_METHOD(DD_ENUM_DISPLAY_MODES, dd_DD, 0x20)(dd_DD, 2, 0, bits_per_pixel, dd_EnumVideoModesCallback);
 		if (d3d_LastResult != 0) {
-			d3d_LogResultError(
+			dd_HandleDDCError(
 				DD_SOURCE,
 				0x503,
 				"dd_DD->lpVtbl->EnumDisplayModes(dd_DD, DDEDM_STANDARDVGAMODES, NULL, (LPVOID)bpp, "
@@ -2475,26 +2475,26 @@ char dd_InitDisplayMode(
 		}
 		d3d_LastResult = DD_METHOD(DD_SET_COOPERATIVE_LEVEL, dd_DD, 0x50)(dd_DD, dd_Window, 0x813);
 		if (d3d_LastResult != 0) {
-			d3d_LogResultError(
+			dd_HandleDDCError(
 				DD_SOURCE,
 				0x504,
 				"dd_DD->lpVtbl->SetCooperativeLevel(dd_DD, dd_Window, DDSCL_ALLOWREBOOT | DDSCL_EXCLUSIVE | "
 				"DDSCL_FULLSCREEN | DDSCL_FPUSETUP)"
 			);
 			if (d3d_LastResult != 0) {
-				dd_ReleaseDisplayResources();
+				dd_Close();
 				return 0;
 			}
 		}
 		d3d_LastResult = DD_METHOD(DD_SET_DISPLAY_MODE, dd_DD, 0x54)(dd_DD, width, height, bits_per_pixel, 0, 1);
 		if (d3d_LastResult != 0) {
-			d3d_LogResultError(
+			dd_HandleDDCError(
 				DD_SOURCE,
 				0x50b,
 				"dd_DD->lpVtbl->SetDisplayMode(dd_DD, xres, yres, bpp, 0, DDSDM_STANDARDVGAMODE)"
 			);
 			if (d3d_LastResult != 0) {
-				dd_ReleaseDisplayResources();
+				dd_Close();
 				return 0;
 			}
 		}
@@ -2548,13 +2548,13 @@ char dd_InitDisplayMode(
 				desc.back_buffer_count = 1;
 				d3d_LastResult = DD_METHOD(DD_CREATE_SURFACE, dd_DD, 0x18)(dd_DD, &desc, &dd_FrontBuffer, 0);
 				if (d3d_LastResult != 0) {
-					d3d_LogResultError(
+					dd_HandleDDCError(
 						DD_SOURCE,
 						0x51c,
 						"dd_DD->lpVtbl->CreateSurface(dd_DD, &ddsd, &dd_FrontBuffer, NULL)"
 					);
 					if (d3d_LastResult != 0) {
-						dd_ReleaseDisplayResources();
+						dd_Close();
 						return 0;
 					}
 				}
@@ -2567,44 +2567,44 @@ char dd_InitDisplayMode(
 			desc.back_buffer_count = 1;
 			d3d_LastResult = DD_METHOD(DD_CREATE_SURFACE, dd_DD, 0x18)(dd_DD, &desc, &dd_FrontBuffer, 0);
 			if (d3d_LastResult != 0) {
-				d3d_LogResultError(
+				dd_HandleDDCError(
 					DD_SOURCE,
 					0x529,
 					"dd_DD->lpVtbl->CreateSurface(dd_DD, &ddsd, &dd_FrontBuffer, NULL)"
 				);
 				if (d3d_LastResult != 0) {
-					dd_ReleaseDisplayResources();
+					dd_Close();
 					return 0;
 				}
 			}
 		}
-		dd_SetSurfaceStringTag(dd_FrontBuffer, "dd_FrontBuffer", 0);
+		dd_SetSurfaceUserData(dd_FrontBuffer, "dd_FrontBuffer", 0);
 		caps.caps = 4;
 		d3d_LastResult =
 			DD_METHOD(DD_GET_ATTACHED_SURFACE, dd_FrontBuffer, 0x30)(dd_FrontBuffer, &caps, &dd_BackBuffer);
 		if (d3d_LastResult != 0) {
-			d3d_LogResultError(
+			dd_HandleDDCError(
 				DD_SOURCE,
 				0x533,
 				"dd_FrontBuffer->lpVtbl->GetAttachedSurface(dd_FrontBuffer, &ddscaps, &dd_BackBuffer)"
 			);
 			if (d3d_LastResult != 0) {
-				dd_ReleaseDisplayResources();
+				dd_Close();
 				return 0;
 			}
 		}
-		if (!dd_RestoreAllSurfacesIfActive()) {
-			dd_ReleaseDisplayResources();
+		if (!dd_Restore()) {
+			dd_Close();
 			err_Inform("Could not restore dd_FrontBuffer!");
 			return 0;
 		}
-		dd_SetSurfaceStringTag(dd_BackBuffer, "dd_BackBuffer", 0);
+		dd_SetSurfaceUserData(dd_BackBuffer, "dd_BackBuffer", 0);
 		break;
 	case 1:
 	case 2:
 		d3d_LastResult = DD_METHOD(DD_ENUM_DISPLAY_MODES, dd_DD, 0x20)(dd_DD, 2, 0, 0, dd_EnumVideoModesCallback);
 		if (d3d_LastResult != 0) {
-			d3d_LogResultError(
+			dd_HandleDDCError(
 				DD_SOURCE,
 				0x544,
 				"dd_DD->lpVtbl->EnumDisplayModes(dd_DD, DDEDM_STANDARDVGAMODES, NULL, NULL, "
@@ -2613,14 +2613,14 @@ char dd_InitDisplayMode(
 		}
 		d3d_LastResult = DD_METHOD(DD_SET_COOPERATIVE_LEVEL, dd_DD, 0x50)(dd_DD, dd_Window, 0x80c);
 		if (d3d_LastResult != 0) {
-			d3d_LogResultError(
+			dd_HandleDDCError(
 				DD_SOURCE,
 				0x545,
 				"dd_DD->lpVtbl->SetCooperativeLevel(dd_DD, dd_Window, DDSCL_NORMAL | DDSCL_NOWINDOWCHANGES | "
 				"DDSCL_FPUSETUP)"
 			);
 			if (d3d_LastResult != 0) {
-				dd_ReleaseDisplayResources();
+				dd_Close();
 				return 0;
 			}
 		}
@@ -2669,28 +2669,28 @@ char dd_InitDisplayMode(
 		desc.caps = 0x200;
 		d3d_LastResult = DD_METHOD(DD_CREATE_SURFACE, dd_DD, 0x18)(dd_DD, &desc, &dd_FrontBuffer, 0);
 		if (d3d_LastResult != 0) {
-			d3d_LogResultError(DD_SOURCE, 0x550, "dd_DD->lpVtbl->CreateSurface(dd_DD, &ddsd, &dd_FrontBuffer, NULL)");
+			dd_HandleDDCError(DD_SOURCE, 0x550, "dd_DD->lpVtbl->CreateSurface(dd_DD, &ddsd, &dd_FrontBuffer, NULL)");
 			if (d3d_LastResult != 0) {
-				dd_ReleaseDisplayResources();
+				dd_Close();
 				return 0;
 			}
 		}
-		dd_SetSurfaceStringTag(dd_FrontBuffer, "dd_FrontBuffer", 0);
+		dd_SetSurfaceUserData(dd_FrontBuffer, "dd_FrontBuffer", 0);
 		d3d_LastResult = DD_METHOD(DD_CREATE_CLIPPER, dd_DD, 0x10)(dd_DD, 0, &dd_WindowClipper, 0);
 		if (d3d_LastResult != 0) {
-			d3d_LogResultError(DD_SOURCE, 0x557, "dd_DD->lpVtbl->CreateClipper(dd_DD, 0, &lpClipper, NULL)");
+			dd_HandleDDCError(DD_SOURCE, 0x557, "dd_DD->lpVtbl->CreateClipper(dd_DD, 0, &lpClipper, NULL)");
 			if (d3d_LastResult != 0) {
-				dd_ReleaseDisplayResources();
+				dd_Close();
 				return 0;
 			}
 		}
 		d3d_LastResult = DD_METHOD(DD_SET_HWND, dd_WindowClipper, 0x20)(dd_WindowClipper, 0, dd_Window);
 		if (d3d_LastResult != 0) {
-			d3d_LogResultError(DD_SOURCE, 0x55d, "lpClipper->lpVtbl->SetHWnd(lpClipper, 0, dd_Window)");
+			dd_HandleDDCError(DD_SOURCE, 0x55d, "lpClipper->lpVtbl->SetHWnd(lpClipper, 0, dd_Window)");
 		}
 		d3d_LastResult = DD_METHOD(DD_SET_CLIPPER, dd_FrontBuffer, 0x70)(dd_FrontBuffer, dd_WindowClipper);
 		if (d3d_LastResult != 0) {
-			d3d_LogResultError(DD_SOURCE, 0x55e, "dd_FrontBuffer->lpVtbl->SetClipper(dd_FrontBuffer, lpClipper)");
+			dd_HandleDDCError(DD_SOURCE, 0x55e, "dd_FrontBuffer->lpVtbl->SetClipper(dd_FrontBuffer, lpClipper)");
 		}
 		{
 			int fill_size = sizeof(desc);
@@ -2739,18 +2739,18 @@ char dd_InitDisplayMode(
 		desc.flags = 7;
 		d3d_LastResult = DD_METHOD(DD_CREATE_SURFACE, dd_DD, 0x18)(dd_DD, &desc, &dd_BackBuffer, 0);
 		if (d3d_LastResult != 0) {
-			d3d_LogResultError(DD_SOURCE, 0x570, "dd_DD->lpVtbl->CreateSurface(dd_DD, &ddsd, &dd_BackBuffer, NULL)");
+			dd_HandleDDCError(DD_SOURCE, 0x570, "dd_DD->lpVtbl->CreateSurface(dd_DD, &ddsd, &dd_BackBuffer, NULL)");
 			if (d3d_LastResult != 0) {
-				dd_ReleaseDisplayResources();
+				dd_Close();
 				return 0;
 			}
 		}
-		if (!dd_RestoreAllSurfacesIfActive()) {
-			dd_ReleaseDisplayResources();
+		if (!dd_Restore()) {
+			dd_Close();
 			err_Inform("Could not restore dd_FrontBuffer(window)!");
 			return 0;
 		}
-		dd_SetSurfaceStringTag(dd_BackBuffer, "dd_BackBuffer", 0);
+		dd_SetSurfaceUserData(dd_BackBuffer, "dd_BackBuffer", 0);
 		break;
 	case 0:
 		dc = GetDC(dd_Window);
@@ -2893,7 +2893,7 @@ char dd_InitDisplayMode(
 		format.size = sizeof(format);
 		d3d_LastResult = DD_METHOD(DD_GET_PIXEL_FORMAT, dd_FrontBuffer, 0x54)(dd_BackBuffer, &format);
 		if (d3d_LastResult != 0) {
-			d3d_LogResultError(DD_SOURCE, 0x5b7, "dd_FrontBuffer->lpVtbl->GetPixelFormat(dd_BackBuffer, &ddpf)");
+			dd_HandleDDCError(DD_SOURCE, 0x5b7, "dd_FrontBuffer->lpVtbl->GetPixelFormat(dd_BackBuffer, &ddpf)");
 		}
 		dd_RedMask = red = format.red_mask;
 		dd_GreenMask = green = format.green_mask;
@@ -2943,14 +2943,14 @@ char dd_InitDisplayMode(
 		   (((1 << (7 - dd_RedLoss)) - 1) << dd_RedShift);
 	dd_HalfMaskPair = (mask << 16) | mask;
 	dd_HalfMaskHigh = mask | 0xffff0000;
-	d3_ClearSoftwareViewport(0, 0, 0, 0);
-	dd_SetSoftwareClipRect(0, 0, width - 1, height - 1);
+	dd_EraseBack(0, 0, 0, 0);
+	dd_SetClippingWindow(0, 0, width - 1, height - 1);
 	return 1;
 }
 
 /* ADDRESS: GOLD 0x0041ddb0 */
 /* ADDRESS: GOLDDE 0x0041ddb0 */
-void* dd_LockPrimarySurface(void* surface)
+void* dd_LockSurface(void* surface)
 {
 	unsigned int surface_desc[31];
 	unsigned int pixel_depth;
@@ -2983,7 +2983,7 @@ locked:
 
 /* ADDRESS: GOLD 0x0041de30 */
 /* ADDRESS: GOLDDE 0x0041de30 */
-void* d3_LockSurface(void* surface, unsigned int flags)
+void* dd_LockSurfaceFlags(void* surface, unsigned int flags)
 {
 	unsigned int desc[0x7c / 4];
 	unsigned int bits;
@@ -3011,10 +3011,10 @@ locked:
 	return (void*) desc[0x24 / 4];
 }
 
-/* Inferred name: select software storage or lock the DirectDraw surface. */
+/* Select software storage or lock the DirectDraw surface. */
 /* ADDRESS: GOLD 0x0041dec0 */
 /* ADDRESS: GOLDDE 0x0041dec0 */
-char dd_LockDrawingBuffer(void)
+char dd_StartDrawing(void)
 {
 	void* buffer;
 
@@ -3040,7 +3040,7 @@ char dd_LockDrawingBuffer(void)
 		return 1;
 	case 1:
 	case 3:
-		buffer = dd_LockPrimarySurface(dd_BackBuffer);
+		buffer = dd_LockSurface(dd_BackBuffer);
 		dd_LockedPixels = buffer;
 		return buffer != 0;
 	default:
@@ -3048,10 +3048,10 @@ char dd_LockDrawingBuffer(void)
 	}
 }
 
-/* Inferred name: DirectDraw path uses the helper that adds flags 0x801. */
+/* DirectDraw path uses the helper that adds flags 0x801. */
 /* ADDRESS: GOLD 0x0041df80 */
 /* ADDRESS: GOLDDE 0x0041df80 */
-char dd_LockDrawingBufferWithWait(void)
+char dd_StartDrawingNoSysLock(void)
 {
 	void* buffer;
 
@@ -3077,7 +3077,7 @@ char dd_LockDrawingBufferWithWait(void)
 		return 1;
 	case 1:
 	case 3:
-		buffer = d3_LockSurface(dd_BackBuffer, 0);
+		buffer = dd_LockSurfaceFlags(dd_BackBuffer, 0);
 		dd_LockedPixels = buffer;
 		return buffer != 0;
 	default:
@@ -3085,10 +3085,10 @@ char dd_LockDrawingBufferWithWait(void)
 	}
 }
 
-/* Inferred name: releases the active drawing buffer for valid display modes. */
+/* Releases the active drawing buffer for valid display modes. */
 /* ADDRESS: GOLD 0x0041e050 */
 /* ADDRESS: GOLDDE 0x0041e050 */
-void dd_UnlockDrawingBuffer(void)
+void dd_StopDrawing(void)
 {
 	void* surface;
 
@@ -3106,10 +3106,10 @@ void dd_UnlockDrawingBuffer(void)
 	}
 }
 
-/* Inferred name: color-fill Blt, restoring and retrying a lost surface. */
+/* Color-fill Blt, restoring and retrying a lost surface. */
 /* ADDRESS: GOLD 0x0041e0a0 */
 /* ADDRESS: GOLDDE 0x0041e0a0 */
-char dd_FillSurfaceRect(void* surface, void* rect, unsigned int color)
+char dd_ClearSurface(void* surface, void* rect, unsigned int color)
 {
 	unsigned int effects[25];
 	int result;
@@ -3133,7 +3133,7 @@ char dd_FillSurfaceRect(void* surface, void* rect, unsigned int color)
 
 /* ADDRESS: GOLD 0x0041e100 */
 /* ADDRESS: GOLDDE 0x0041e100 */
-void d3_ClearSoftwareViewport(void* clip, unsigned int red, unsigned int green, unsigned int blue)
+void dd_EraseBack(void* clip, unsigned int red, unsigned int green, unsigned int blue)
 {
 	RECT* rect;
 	char* line;
@@ -3356,16 +3356,16 @@ void d3_ClearSoftwareViewport(void* clip, unsigned int red, unsigned int green, 
 		if (dd_BackBuffer == 0) {
 			return;
 		}
-		dd_FillSurfaceRect(dd_BackBuffer, rect, d2_PackColorForPixelFormat(red, green, blue));
+		dd_ClearSurface(dd_BackBuffer, rect, dd_Colword(red, green, blue));
 		break;
 	}
 	dd_BackBufferCleared = 1;
 }
 
-/* Inferred name: presents software, windowed DirectDraw or flipping buffers. */
+/* Presents software, windowed DirectDraw or flipping buffers. */
 /* ADDRESS: GOLD 0x0041e390 */
 /* ADDRESS: GOLDDE 0x0041e390 */
-void dd_PresentDrawingBuffer(void)
+void dd_Flip(void)
 {
 	void* buffer;
 	POINT origin;
@@ -3388,7 +3388,7 @@ void dd_PresentDrawingBuffer(void)
 	dd_BackBufferPresented = 0;
 	switch (mode) {
 	case 4:
-		buffer = (void*) dd_LockPrimarySurface(dd_BackBuffer);
+		buffer = (void*) dd_LockSurface(dd_BackBuffer);
 		if (buffer == 0) {
 			return;
 		}
@@ -3429,7 +3429,7 @@ void dd_PresentDrawingBuffer(void)
 			/* clang-format on */
 #endif
 		}
-		d3_UnlockSurface(dd_BackBuffer);
+		dd_UnlockSurface(dd_BackBuffer);
 		do {
 			primary = dd_FrontBuffer;
 			result = ((DD_PRESENT_FLIP) (*(void***) primary)[11])(primary, 0, flags);
@@ -3439,10 +3439,10 @@ void dd_PresentDrawingBuffer(void)
 			if (result != (int) 0x887601c2) {
 				return;
 			}
-		} while (dd_RestoreAllSurfacesIfActive());
+		} while (dd_Restore());
 		return;
 	case 2:
-		buffer = (void*) dd_LockPrimarySurface(dd_BackBuffer);
+		buffer = (void*) dd_LockSurface(dd_BackBuffer);
 		if (buffer) {
 			{
 #ifdef NOASM
@@ -3481,7 +3481,7 @@ void dd_PresentDrawingBuffer(void)
 				/* clang-format on */
 #endif
 			}
-			d3_UnlockSurface(dd_BackBuffer);
+			dd_UnlockSurface(dd_BackBuffer);
 			GetClientRect(*(HWND*) ((int) &dd_Window), &destination);
 			flags = 0;
 			origin.x = origin.y = flags;
@@ -3498,7 +3498,7 @@ void dd_PresentDrawingBuffer(void)
 				if (result != (int) 0x887601c2) {
 					return;
 				}
-			} while (dd_RestoreAllSurfacesIfActive());
+			} while (dd_Restore());
 			return;
 		}
 	case 3:
@@ -3512,7 +3512,7 @@ void dd_PresentDrawingBuffer(void)
 			if (result != (int) 0x887601c2) {
 				return;
 			}
-		} while (dd_RestoreAllSurfacesIfActive());
+		} while (dd_Restore());
 		return;
 	case 1:
 		GetClientRect(*(HWND*) ((int) &dd_Window), &destination);
@@ -3541,7 +3541,7 @@ void dd_PresentDrawingBuffer(void)
 
 /* ADDRESS: GOLD 0x0041e670 */
 /* ADDRESS: GOLDDE 0x0041e670 */
-unsigned int d2_PackColorForPixelFormat(unsigned int r, unsigned int g, unsigned int b)
+unsigned int dd_Colword(unsigned int r, unsigned int g, unsigned int b)
 {
 	return (((r & 0xff) >> dd_RedLoss) << dd_RedShift) | (((g & 0xff) >> dd_GreenLoss) << dd_GreenShift) |
 		   (((b & 0xff) >> dd_BlueLoss) << dd_BlueShift);
@@ -3549,7 +3549,7 @@ unsigned int d2_PackColorForPixelFormat(unsigned int r, unsigned int g, unsigned
 
 /* ADDRESS: GOLD 0x0041e6d0 */
 /* ADDRESS: GOLDDE 0x0041e6d0 */
-void gfx_UnpackPixelRgb(int wert, unsigned char* ziel_0, unsigned char* ziel_1, unsigned char* ziel_2)
+void dd_UnColword(int wert, unsigned char* ziel_0, unsigned char* ziel_1, unsigned char* ziel_2)
 {
 	unsigned int logisch;
 	unsigned char n;
@@ -3582,7 +3582,7 @@ void dd_ReleaseSurface(void* a)
 
 /* ADDRESS: GOLD 0x0041e740 */
 /* ADDRESS: GOLDDE 0x0041e740 */
-int d3_UnlockSurface(void* surface)
+int dd_UnlockSurface(void* surface)
 {
 	int result;
 
@@ -3593,10 +3593,10 @@ int d3_UnlockSurface(void* surface)
 	return result;
 }
 
-/* Inferred name: native axis-aligned paths omit the final pixel. */
+/* Native axis-aligned paths omit the final pixel. */
 /* ADDRESS: GOLD 0x0041e760 */
 /* ADDRESS: GOLDDE 0x0041e760 */
-void dd_DrawLine16(int x, int y, int endX, int endY, int color)
+void dd_Line_NoLock(int x, int y, int endX, int endY, int color)
 {
 	int dx, dy, stepX, stepY, incDiag, increment, error;
 	int idx, stride;
@@ -3710,18 +3710,18 @@ void dd_DrawLine16(int x, int y, int endX, int endY, int color)
 
 /* ADDRESS: GOLD 0x0041e8f0 */
 /* ADDRESS: GOLDDE 0x0041e8f0 */
-void dd_DrawLine(int a, int b, int c, int d, int e)
+void dd_Line(int a, int b, int c, int d, int e)
 {
-	if (dd_LockDrawingBuffer()) {
-		dd_DrawLine16(a, b, c, d, e);
-		dd_UnlockDrawingBuffer();
+	if (dd_StartDrawing()) {
+		dd_Line_NoLock(a, b, c, d, e);
+		dd_StopDrawing();
 	}
 }
 
-/* Inferred name: extracts channel loss and shift from three pixel masks. */
+/* Extracts channel loss and shift from three pixel masks. */
 /* ADDRESS: GOLD 0x0041e920 */
 /* ADDRESS: GOLDDE 0x0041e920 */
-void dd_GetPixelMaskShifts(
+void dd_GetShiftValues(
 	unsigned int red,
 	unsigned int green,
 	unsigned int blue,
@@ -3779,17 +3779,17 @@ void dd_GetPixelMaskShifts(
 	*blueShift = shiftB;
 }
 
-/* Inferred name: builds three contiguous 256-entry pixel channel tables. */
+/* Builds three contiguous 256-entry pixel channel tables. */
 /* ADDRESS: GOLD 0x0041ea20 */
 /* ADDRESS: GOLDDE 0x0041ea20 */
-void dd_BuildPixelChannelTables(unsigned int red, unsigned int green, unsigned int blue, unsigned int* table)
+void dd_CreateRGBTables(unsigned int red, unsigned int green, unsigned int blue, unsigned int* table)
 {
 	unsigned int shiftG;
 	unsigned int lossB;
 	unsigned int shiftB;
 	unsigned int i;
 
-	dd_GetPixelMaskShifts(
+	dd_GetShiftValues(
 		red,
 		green,
 		blue,
@@ -3807,10 +3807,10 @@ void dd_BuildPixelChannelTables(unsigned int red, unsigned int green, unsigned i
 	}
 }
 
-/* Inferred name: stores a NUL-terminated private-data string under a GUID. */
+/* Stores a NUL-terminated private-data string under a GUID. */
 /* ADDRESS: GOLD 0x0041eb00 */
 /* ADDRESS: GOLDDE 0x0041eb00 */
-char dd_SetSurfaceStringTag(void* surface, char* text, unsigned char tag)
+char dd_SetSurfaceUserData(void* surface, char* text, unsigned char tag)
 {
 	GUID key;
 
@@ -3833,7 +3833,7 @@ char dd_SetSurfaceStringTag(void* surface, char* text, unsigned char tag)
 		*(void***) surface
 	)[40])(surface, &key, text, strlen(text) + 1, 0);
 	if (d3d_LastResult != 0) {
-		d3d_LogResultError(
+		dd_HandleDDCError(
 			"D:\\develop\\Units\\dd_vesa\\Dd_vesa.c",
 			0xa31,
 			"surf->lpVtbl->SetPrivateData(surf, &userdata, (void *)data, strlen(data) + 1, 0)"
@@ -3845,7 +3845,7 @@ char dd_SetSurfaceStringTag(void* surface, char* text, unsigned char tag)
 /* Inferred: nearest-neighbor scaling of an 8-bit surface. */
 /* ADDRESS: GOLD 0x0041ebc0 */
 /* ADDRESS: GOLDDE 0x0041ebc0 */
-void d3_ScaleSurface8(unsigned int* destination, unsigned int* source)
+void dd_StretchCopySurfDwn8(unsigned int* destination, unsigned int* source)
 {
 	unsigned int row;
 	unsigned int column;
@@ -3862,7 +3862,7 @@ void d3_ScaleSurface8(unsigned int* destination, unsigned int* source)
 
 /* ADDRESS: GOLD 0x0041ec50 */
 /* ADDRESS: GOLDDE 0x0041ec50 */
-void d3_DownsampleSurface16(unsigned int* destination, unsigned int* source)
+void dd_StretchCopySurfDwn16(unsigned int* destination, unsigned int* source)
 {
 	unsigned int mask;
 	unsigned int rshift;
@@ -3942,7 +3942,7 @@ void d3_DownsampleSurface16(unsigned int* destination, unsigned int* source)
 /* Inferred: box-filter downsampling of 24-bit surface channels. */
 /* ADDRESS: GOLD 0x0041ee70 */
 /* ADDRESS: GOLDDE 0x0041ee70 */
-void d3_DownsampleSurface24(unsigned int* destination, unsigned int* source)
+void dd_StretchCopySurfDwn24(unsigned int* destination, unsigned int* source)
 {
 	unsigned int row;
 	unsigned int column;
@@ -3992,7 +3992,7 @@ void d3_DownsampleSurface24(unsigned int* destination, unsigned int* source)
 /* Inferred: box-filter downsampling of masked 32-bit pixels. */
 /* ADDRESS: GOLD 0x0041f000 */
 /* ADDRESS: GOLDDE 0x0041f000 */
-void d3_DownsampleSurface32(unsigned int* destination, unsigned int* source)
+void dd_StretchCopySurfDwn32(unsigned int* destination, unsigned int* source)
 {
 	unsigned int mask;
 	unsigned int rshift;
@@ -4071,7 +4071,7 @@ void d3_DownsampleSurface32(unsigned int* destination, unsigned int* source)
 /* Inferred: scatter source bytes to proportionally scaled coordinates. */
 /* ADDRESS: GOLD 0x0041f220 */
 /* ADDRESS: GOLDDE 0x0041f220 */
-void d3_ScatterSurface8(unsigned int* destination, unsigned int* source)
+void dd_StretchCopySurfUp8(unsigned int* destination, unsigned int* source)
 {
 	unsigned int row;
 	unsigned int column;
@@ -4090,7 +4090,7 @@ void d3_ScatterSurface8(unsigned int* destination, unsigned int* source)
  * next_row is half the pitch in all three formats; only for 16-bit pixels is that one row. */
 /* ADDRESS: GOLD 0x0041f2b0 */
 /* ADDRESS: GOLDDE 0x0041f2b0 */
-void d3_UpsampleSurface16(unsigned int* destination, unsigned int* source)
+void dd_StretchCopySurfUp16(unsigned int* destination, unsigned int* source)
 {
 	unsigned int mask;
 	unsigned int rs, gs, bs;
@@ -4179,7 +4179,7 @@ void d3_UpsampleSurface16(unsigned int* destination, unsigned int* source)
 /* Inferred: interpolation of 24-bit surface pixels. */
 /* ADDRESS: GOLD 0x0041f800 */
 /* ADDRESS: GOLDDE 0x0041f800 */
-void d3_UpsampleSurface24(unsigned int* destination, unsigned int* source)
+void dd_StretchCopySurfUp24(unsigned int* destination, unsigned int* source)
 {
 	unsigned int row;
 	unsigned int column;
@@ -4244,7 +4244,7 @@ void d3_UpsampleSurface24(unsigned int* destination, unsigned int* source)
 /* Inferred: interpolation of masked 32-bit surface pixels. */
 /* ADDRESS: GOLD 0x0041fc00 */
 /* ADDRESS: GOLDDE 0x0041fc00 */
-void d3_UpsampleSurface32(unsigned int* destination, unsigned int* source)
+void dd_StretchCopySurfUp32(unsigned int* destination, unsigned int* source)
 {
 	unsigned int mask;
 	unsigned int rs, gs, bs;
@@ -4337,7 +4337,7 @@ void d3_UpsampleSurface32(unsigned int* destination, unsigned int* source)
  * formats are handled. */
 /* ADDRESS: GOLD 0x00420140 */
 /* ADDRESS: GOLDDE 0x00420140 */
-void d3_ScaleSurface(void* destination_arg, void* source_arg)
+void dd_StretchCopySurf(void* destination_arg, void* source_arg)
 {
 	unsigned int* destination = (unsigned int*) destination_arg;
 	unsigned int* source = (unsigned int*) source_arg;
@@ -4359,16 +4359,16 @@ void d3_ScaleSurface(void* destination_arg, void* source_arg)
 	}
 	if (destination[3] < source[3]) {
 		if (source[0x13] & 0x20) {
-			d3_ScaleSurface8(destination, source);
+			dd_StretchCopySurfDwn8(destination, source);
 		}
 		else if (bpp == 16) {
-			d3_DownsampleSurface16(destination, source);
+			dd_StretchCopySurfDwn16(destination, source);
 		}
 		else if (bpp == 24) {
-			d3_DownsampleSurface24(destination, source);
+			dd_StretchCopySurfDwn24(destination, source);
 		}
 		else if (bpp == 32) {
-			d3_DownsampleSurface32(destination, source);
+			dd_StretchCopySurfDwn32(destination, source);
 		}
 		return;
 	}
@@ -4411,23 +4411,23 @@ void d3_ScaleSurface(void* destination_arg, void* source_arg)
 		return;
 	}
 	if (source[0x13] & 0x20) {
-		d3_ScatterSurface8(destination, source);
+		dd_StretchCopySurfUp8(destination, source);
 	}
 	else if (bpp == 16) {
-		d3_UpsampleSurface16(destination, source);
+		dd_StretchCopySurfUp16(destination, source);
 	}
 	else if (bpp == 24) {
-		d3_UpsampleSurface24(destination, source);
+		dd_StretchCopySurfUp24(destination, source);
 	}
 	else if (bpp == 32) {
-		d3_UpsampleSurface32(destination, source);
+		dd_StretchCopySurfUp32(destination, source);
 	}
 }
 
 /* Inferred: expand indexed RGB palette entries to a masked 16-bit surface. */
 /* ADDRESS: GOLD 0x004202d0 */
 /* ADDRESS: GOLDDE 0x004202d0 */
-void d3_ExpandIndexedSurface16(unsigned int* destination, unsigned int* source, unsigned char* palette)
+void dd_ConvertSurf8_16(unsigned int* destination, unsigned int* source, unsigned char* palette)
 {
 	unsigned int mask;
 	unsigned int row;
@@ -4495,7 +4495,7 @@ void d3_ExpandIndexedSurface16(unsigned int* destination, unsigned int* source, 
 /* Inferred: convert packed RGB24 pixels to a masked 16-bit surface. */
 /* ADDRESS: GOLD 0x00420450 */
 /* ADDRESS: GOLDDE 0x00420450 */
-void d3_ConvertSurface24To16(unsigned int* destination, unsigned int* source)
+void dd_ConvertSurf24_16(unsigned int* destination, unsigned int* source)
 {
 	unsigned int mask;
 	unsigned int rs, gs, bs;
@@ -4561,7 +4561,7 @@ void d3_ConvertSurface24To16(unsigned int* destination, unsigned int* source)
  * differ. Other format pairs are left unchanged. */
 /* ADDRESS: GOLD 0x004205c0 */
 /* ADDRESS: GOLDDE 0x004205c0 */
-void d3_ConvertSurfaceFormat(void* destination_arg, void* dstPalette, void* source_arg, void* srcPalette_arg)
+void dd_ConvertSurf(void* destination_arg, void* dstPalette, void* source_arg, void* srcPalette_arg)
 {
 	unsigned int* destination = (unsigned int*) destination_arg;
 	unsigned int* source = (unsigned int*) source_arg;
@@ -4588,11 +4588,11 @@ void d3_ConvertSurfaceFormat(void* destination_arg, void* dstPalette, void* sour
 
 		if (!(source[0x13] & 0x20) || !(((unsigned char*) destination)[0x4c] & 0x20)) {
 			if ((source[0x13] & 0x20) && dstBpp == 16) {
-				d3_ExpandIndexedSurface16(destination, source, srcPalette);
+				dd_ConvertSurf8_16(destination, source, srcPalette);
 				return;
 			}
 			if (srcBpp == 24 && dstBpp == 16) {
-				d3_ConvertSurface24To16(destination, source);
+				dd_ConvertSurf24_16(destination, source);
 			}
 			return;
 		}

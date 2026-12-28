@@ -22,14 +22,14 @@
       "basis": "source"
     },
     {
-      "function": "dd_LockDrawingBuffer",
+      "function": "dd_StartDrawing",
       "module": "GOLD",
       "va": "0x0041dec0",
       "status": "RELOC",
       "basis": "source"
     },
     {
-      "function": "d3_ClearSoftwareViewport",
+      "function": "dd_EraseBack",
       "module": "GOLD",
       "va": "0x0041e100",
       "status": "RELOC",
@@ -212,13 +212,13 @@
     {
       "id": "dd-gold-drawing-buffer",
       "label": "Drawing buffer lock",
-      "doc": "The GOLD drawing buffer is a DirectDraw surface, a memory buffer or a GDI DIB, chosen by the display mode at 0x014635ac. dd_LockDrawingBuffer and dd_LockDrawingBufferWithWait publish the pixel pointer, pitch and row step for the 2D and 3D drawing code; dd_UnlockDrawingBuffer releases a locked surface.",
+      "doc": "The GOLD drawing buffer is a DirectDraw surface, a memory buffer or a GDI DIB, chosen by the display mode at 0x014635ac. dd_StartDrawing and dd_StartDrawingNoSysLock publish the pixel pointer, pitch and row step for the 2D and 3D drawing code; dd_StopDrawing releases a locked surface.",
       "machine": "dd-gold-drawing-buffer"
     },
     {
       "id": "dd-gold-frame-present",
       "label": "Frame clear and present cycle",
-      "doc": "A per-frame flag at 0x00631222 makes d3_ClearSoftwareViewport clear the 3D viewport at most once per frame. dd_PresentDrawingBuffer shows the finished frame and resets the flag.",
+      "doc": "A per-frame flag at 0x00631222 makes dd_EraseBack clear the 3D viewport at most once per frame. dd_Flip shows the finished frame and resets the flag.",
       "machine": "dd-gold-frame-present"
     },
     {

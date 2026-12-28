@@ -60,7 +60,7 @@ stateDiagram-v2
 | --- | --- | --- |
 | `note` | d2_AddDirtyRect(x, y, w, h) | An interface part was painted over the clean picture. |
 | `repair` | d2_FlushDirtyRects() | A new frame starts and the traces of the old one must go. |
-| `present` | dd_PresentDrawingBuffer() | The finished frame is shown to the player. |
+| `present` | dd_Flip() | The finished frame is shown to the player. |
 
 ## Variables
 
@@ -79,7 +79,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `d2_AddDirtyRect` | C source | EXACT | GOLD `0x00468ea0` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
 | `d2_FlushDirtyRects` | C source | RELOC | GOLD `0x00468e20` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
-| `dd_PresentDrawingBuffer` | native disassembly | RELOC | GOLD `0x0041e390` | [`Dd_vesa.c`](../../../../src/Develop/Units/dd_vesa/Dd_vesa.c) |
+| `dd_Flip` | native disassembly | RELOC | GOLD `0x0041e390` | [`Dd_vesa.c`](../../../../src/Develop/Units/dd_vesa/Dd_vesa.c) |
 
 ## Notes
 

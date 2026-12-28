@@ -1607,8 +1607,6 @@ Game functions cited as the source of a machine.
 | `d3_ClearSceneState` | [Universe state flags (released scene buffers)](machines/engine3d/d3-universe-state-flags.md) | source | EXACT |
 | `d3_ClearSelectionBox` | [Drag selection box](machines/engine3d/d3-selection-box.md) | source | EXACT |
 | `d3_ClearSelectionBox` | [Drag selection box](machines/engine3d/d3-selection-box.md) | source | EXACT |
-| `d3_ClearSoftwareViewport` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | native | RELOC |
-| `d3_ClearSoftwareViewport` | [Frame clear and present cycle (GOLD)](machines/engine3d/dd-gold-frame-present.md) | native | RELOC |
 | `d3_Close` | [3D engine initialized flag](machines/engine3d/d3-engine-init.md) | source | EXACT |
 | `d3_CloseBookPagerDialog` | [3D book open and close (GOLD body)](machines/ui/ui-d2-book-lifecycle.md) | source | EXACT |
 | `d3_CreateGraphicsDevice` | [Direct3D device creation with fallbacks](machines/engine3d/d3-graphics-device-create.md) | native | EXACT |
@@ -1694,8 +1692,6 @@ Game functions cited as the source of a machine.
 | `d3_LoadSavedDisplayConfig` | [Direct3D device creation with fallbacks](machines/engine3d/d3-graphics-device-create.md) | source | EXACT |
 | `d3_LoadScene` | [Interior supermap presence](machines/engine3d/d3-interior-supermap.md) | source | EXACT |
 | `d3_LoadSceneAndTerrain` | [World scene and terrain load sequence](machines/engine3d/d3-load-scene-and-terrain.md) | source | EXACT |
-| `d3_LockSurface` | [Drawing buffer lock (GOLD)](machines/engine3d/dd-gold-drawing-buffer.md) | source | RELOC |
-| `d3_LockSurface` | [Surface lock with lost surface recovery (GOLD)](machines/engine3d/dd-gold-surface-lock-retry.md) | source | RELOC |
 | `d3_MarkFloorUniformBlocks` | [Floor geometry dirty bit](machines/engine3d/d3-floor-geometry-dirty.md) | source | EXACT |
 | `d3_PanCameraFromInput` | [Camera edge scrolling and scroll cursor](machines/engine3d/d3-camera-edge-pan.md) | native | EXACT |
 | `d3_ParseMatBlendMode` | [Text model block parser](machines/engine3d/d3-text-block-parser.md) | source | EXACT |
@@ -1910,6 +1906,8 @@ Game functions cited as the source of a machine.
 | `d3d_BeginScene` | [Frame start render switches (Gold)](machines/engine3d/d3d-begin-scene-flags.md) | source | RELOC |
 | `d3d_CreateRenderDevice` | [Gold render option cache](machines/engine3d/d3d-gold-render-options.md) | native | RELOC |
 | `d3d_CreateRenderDevice` | [W-buffer depth mode switch](machines/engine3d/d3-wbuffer-mode.md) | native | RELOC |
+| `d3d_EnumDeviceCallback` | [GOLD Direct3D device list callback](machines/runtime/runtime-dd-device-enum.md) | native | RELOC |
+| `d3d_EnumDeviceCallback` | [Runtime services overview](machines/runtime/runtime-overview.md) | native | RELOC |
 | `d3d_ReleaseRenderDevice` | [W-buffer depth mode switch](machines/engine3d/d3-wbuffer-mode.md) | source | RELOC |
 | `d3e_ReadSceneEvents` | [Scene and object script event table](machines/engine3d/d3-scene-event-table.md) | source | EXACT |
 | `d3e_RegisterSceneEvent` | [Scene and object script event table](machines/engine3d/d3-scene-event-table.md) | source | EXACT |
@@ -1947,30 +1945,32 @@ Game functions cited as the source of a machine.
 | `dd_BeginLines` | [2D line batch](machines/runtime/runtime-dd-line-batch.md) | source | EXACT |
 | `dd_BeginLines` | [All systems of the game](machines/app/game-systems.md) | source | EXACT |
 | `dd_BeginLines` | [Runtime services overview](machines/runtime/runtime-overview.md) | source | EXACT |
+| `dd_CheckModes` | [GOLD DirectDraw display mode probe](machines/runtime/runtime-dd-display-mode-enum.md) | source | RELOC |
+| `dd_Close` | [Display device and options](machines/engine3d/map-engine3d-device.md) | source | RELOC |
+| `dd_Close` | [Display mode teardown (Gold)](machines/engine3d/dd-display-mode-release.md) | source | RELOC |
+| `dd_CreateDD` | [DirectDraw driver enumeration limit (Gold)](machines/engine3d/dd-driver-enumeration.md) | source | RELOC |
 | `dd_EndLines` | [2D line batch](machines/runtime/runtime-dd-line-batch.md) | source | EXACT |
-| `dd_EnumDevicesCallback` | [GOLD Direct3D device list callback](machines/runtime/runtime-dd-device-enum.md) | native | RELOC |
-| `dd_EnumDevicesCallback` | [Runtime services overview](machines/runtime/runtime-overview.md) | native | RELOC |
-| `dd_EnumDriversCallback` | [DirectDraw driver enumeration limit (Gold)](machines/engine3d/dd-driver-enumeration.md) | native | RELOC |
-| `dd_EnumerateDisplayModes` | [GOLD DirectDraw display mode probe](machines/runtime/runtime-dd-display-mode-enum.md) | source | RELOC |
 | `dd_EnumVideoModesCallback` | [GOLD DirectDraw display mode probe](machines/runtime/runtime-dd-display-mode-enum.md) | source | RELOC |
-| `dd_InitDisplayMode` | [Display device and options](machines/engine3d/map-engine3d-device.md) | native | RELOC |
-| `dd_InitDisplayMode` | [Display mode setup (GOLD)](machines/engine3d/dd-gold-display-mode-setup.md) | source | RELOC |
+| `dd_EraseBack` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | native | RELOC |
+| `dd_EraseBack` | [Frame clear and present cycle (GOLD)](machines/engine3d/dd-gold-frame-present.md) | native | RELOC |
+| `dd_Flip` | [Frame clear and present cycle (GOLD)](machines/engine3d/dd-gold-frame-present.md) | native | RELOC |
+| `dd_Flip` | [Interface repair list per screen page (GOLD)](machines/ui/ui-d2-gold-dirty-rect-pages.md) | native | RELOC |
+| `dd_Flip` | [Present by display mode (GOLD)](machines/engine3d/dd-gold-present-dispatch.md) | native | RELOC |
+| `dd_Init` | [Display device and options](machines/engine3d/map-engine3d-device.md) | native | RELOC |
+| `dd_Init` | [Display mode setup (GOLD)](machines/engine3d/dd-gold-display-mode-setup.md) | source | RELOC |
 | `dd_Line` | [2D line batch](machines/runtime/runtime-dd-line-batch.md) | source | EXACT |
-| `dd_LockDrawingBuffer` | [Drawing buffer lock (GOLD)](machines/engine3d/dd-gold-drawing-buffer.md) | source | RELOC |
-| `dd_LockDrawingBuffer` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | source | RELOC |
-| `dd_LockDrawingBufferWithWait` | [Drawing buffer lock (GOLD)](machines/engine3d/dd-gold-drawing-buffer.md) | source | RELOC |
-| `dd_LockPrimarySurface` | [GOLD primary surface lock with restore](machines/runtime/runtime-dd-surface-lock-retry.md) | source | RELOC |
-| `dd_LockPrimarySurface` | [Runtime services overview](machines/runtime/runtime-overview.md) | source | RELOC |
-| `dd_PresentDrawingBuffer` | [Frame clear and present cycle (GOLD)](machines/engine3d/dd-gold-frame-present.md) | native | RELOC |
-| `dd_PresentDrawingBuffer` | [Interface repair list per screen page (GOLD)](machines/ui/ui-d2-gold-dirty-rect-pages.md) | native | RELOC |
-| `dd_PresentDrawingBuffer` | [Present by display mode (GOLD)](machines/engine3d/dd-gold-present-dispatch.md) | native | RELOC |
-| `dd_ReleaseDisplayResources` | [Display device and options](machines/engine3d/map-engine3d-device.md) | source | RELOC |
-| `dd_ReleaseDisplayResources` | [Display mode teardown (Gold)](machines/engine3d/dd-display-mode-release.md) | source | RELOC |
-| `dd_RestoreAllSurfacesIfActive` | [Display mode teardown (Gold)](machines/engine3d/dd-display-mode-release.md) | source | RELOC |
-| `dd_SelectDeviceDialogProc` | [Display device and options](machines/engine3d/map-engine3d-device.md) | source | RELOC |
-| `dd_SelectDeviceDialogProc` | [Display device selection dialog (Gold)](machines/engine3d/dd-select-device-dialog.md) | source | RELOC |
-| `dd_SelectDirectDrawDriver` | [DirectDraw driver enumeration limit (Gold)](machines/engine3d/dd-driver-enumeration.md) | source | RELOC |
-| `dd_UnlockDrawingBuffer` | [Drawing buffer lock (GOLD)](machines/engine3d/dd-gold-drawing-buffer.md) | source | RELOC |
+| `dd_Line` | [Drawing buffer lock (GOLD)](machines/engine3d/dd-gold-drawing-buffer.md) | source | EXACT |
+| `dd_LockSurface` | [GOLD primary surface lock with restore](machines/runtime/runtime-dd-surface-lock-retry.md) | source | RELOC |
+| `dd_LockSurface` | [Runtime services overview](machines/runtime/runtime-overview.md) | source | RELOC |
+| `dd_LockSurfaceFlags` | [Drawing buffer lock (GOLD)](machines/engine3d/dd-gold-drawing-buffer.md) | source | RELOC |
+| `dd_LockSurfaceFlags` | [Surface lock with lost surface recovery (GOLD)](machines/engine3d/dd-gold-surface-lock-retry.md) | source | RELOC |
+| `dd_Restore` | [Display mode teardown (Gold)](machines/engine3d/dd-display-mode-release.md) | source | RELOC |
+| `dd_SelDevDlgProc` | [Display device and options](machines/engine3d/map-engine3d-device.md) | source | RELOC |
+| `dd_SelDevDlgProc` | [Display device selection dialog (Gold)](machines/engine3d/dd-select-device-dialog.md) | source | RELOC |
+| `dd_StartDrawing` | [Drawing buffer lock (GOLD)](machines/engine3d/dd-gold-drawing-buffer.md) | source | RELOC |
+| `dd_StartDrawing` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | source | RELOC |
+| `dd_StartDrawingNoSysLock` | [Drawing buffer lock (GOLD)](machines/engine3d/dd-gold-drawing-buffer.md) | source | RELOC |
+| `dd_StopDrawing` | [Drawing buffer lock (GOLD)](machines/engine3d/dd-gold-drawing-buffer.md) | source | RELOC |
 | `DrawPolys_D3D` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | native | NO_SOURCE |
 | `DrawPolys_D3D` | [Textured face batches (GOLD)](machines/engine3d/d3-gold-face-batch-render.md) | source | NO_SOURCE |
 | `ecmd_AttachAnim` | [Missions, scripts and debug keys](machines/game-rules/map-game-rules-missions.md) | source | EXACT |
@@ -3104,6 +3104,7 @@ Game functions cited as the source of a machine.
 | `main_WindowProc` | [DirectInput device setup and acquisition](machines/app/app-io-directinput-devices.md) | source | EXACT |
 | `main_WindowProc` | [Main window message dispatch (main_WindowProc)](machines/app/app-window-messages.md) | source | EXACT |
 | `main_WindowProc` | [Window focus and device recovery](machines/app/app-window-activation.md) | source | EXACT |
+| `mDDEnumCallback` | [DirectDraw driver enumeration limit (Gold)](machines/engine3d/dd-driver-enumeration.md) | native | RELOC |
 | `msx_CloseWaveStreams` | [Stream handle slot](machines/audio/msx-stream-handle.md) | source | EXACT |
 | `msx_FadeMasterVolumeIfTrackActive` | [Music master volume fade](machines/audio/music-master-fade.md) | source | EXACT |
 | `msx_FindActiveGroup` | [Track group active flag and score](machines/audio/music-group-score.md) | source | EXACT |

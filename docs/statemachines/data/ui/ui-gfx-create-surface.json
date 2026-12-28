@@ -307,8 +307,8 @@
         "storage = 0"
       ],
       "calls": [
-        "d3d_LogResultError",
-        "dd_SetSurfaceStringTag",
+        "dd_HandleDDCError",
+        "dd_SetSurfaceUserData",
         "m_free_debug"
       ],
       "doc": "CreateSurface left the pointer null. The code still tags it, stores 0 at +0x20 and loads the vtable through the null pointer for the SetColorKey call at 0x00478f00, which faults before the null test at 0x00478f09. The free and return null branch at 0x00478f0f is therefore reached only if that call does not fault.",
@@ -321,8 +321,8 @@
         "storage = 3"
       ],
       "calls": [
-        "d3d_LogResultError",
-        "dd_SetSurfaceStringTag"
+        "dd_HandleDDCError",
+        "dd_SetSurfaceUserData"
       ],
       "doc": "The surface is tagged \"gfx_CreateSurface\", stored at +0x20, SetColorKey (vtable +0x74) makes colour 0 transparent, and GetSurfaceDesc supplies the real height, width, bit depth and pitch. A nonzero HRESULT from CreateSurface is logged on this path too.",
       "src": "0x00478f25"

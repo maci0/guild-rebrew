@@ -534,7 +534,7 @@ typedef struct {
 int d3_EnumObjectsUniverseNoUserData(int, int, int, void*);
 int d3_BuildFloorTileTextures(int);
 void d3_ClearViewport(void*);
-void d3_ClearSoftwareViewport(void*, unsigned char, unsigned char, unsigned char);
+void dd_EraseBack(void*, unsigned char, unsigned char, unsigned char);
 void d3_FreeObjectLightNodes(void);
 void* d3sm_CreateMap(int, int, int);
 extern unsigned char d3_HardwareRendering;
@@ -1870,7 +1870,7 @@ char d3_SelectSceneContext(int index, char force)
 				if ((d3_EvictManagedTexturesCounter++ & 0xf) == 0) {
 					d3d_LastResult = (*(int(__stdcall**)(void*))(*(char**) d3d_D3D + 0x2c))(d3d_D3D);
 					if (d3d_LastResult != 0) {
-						d3d_LogResultError(
+						dd_HandleDDCError(
 							"D:\\develop\\Units\\d3\\d3_interface.c",
 							0x2aa,
 							"d3d_D3D->lpVtbl->EvictManagedTextures(d3d_D3D)"
@@ -2226,7 +2226,7 @@ char d3_DrawRotatedTextureQuad(
 
 	d3d_LastResult = ((D3_QUAD_TEXTURE_METHOD) (*(void***) d3d_Device)[38])(d3d_Device, zero, texture->com64);
 	if (d3d_LastResult != zero) {
-		d3d_LogResultError(
+		dd_HandleDDCError(
 			"D:\\develop\\Units\\d3\\d3_interface.c",
 			0x3cd,
 			"d3d_Device->lpVtbl->SetTexture(d3d_Device, 0, t->surftext)"
@@ -2272,7 +2272,7 @@ char d3_DrawRotatedTextureQuad(
 
 	d3d_LastResult = ((D3_QUAD_DRAW_METHOD) (*(void***) d3d_Device)[28])(d3d_Device, 6, 0x1c4, vertices, 4, 1);
 	if (d3d_LastResult != zero) {
-		d3d_LogResultError(
+		dd_HandleDDCError(
 			"D:\\develop\\Units\\d3\\d3_interface.c",
 			0x3f0,
 			"d3d_Device->lpVtbl->DrawPrimitive(d3d_Device, D3DPT_TRIANGLEFAN, D3D_VERTEX_STRUCT, (void*) &TurboBuffer, "
@@ -2564,7 +2564,7 @@ void d3_RenderDefaultFrame(void)
 		d3_ClearViewport(d3_RootData.d3_ViewportRect);
 	}
 	else if (!dd_BackBufferCleared) {
-		d3_ClearSoftwareViewport(
+		dd_EraseBack(
 			d3_RootData.d3_ViewportRect,
 			(unsigned char) ((*(unsigned int*) &d3_FogColor) >> 16),
 			(unsigned char) (((unsigned short) (*(unsigned int*) &d3_FogColor)) >> 8),

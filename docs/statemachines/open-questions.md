@@ -2268,7 +2268,7 @@ instruction, and edition differences.
 
 - cfg_CloseConfig forwards its argument to the import table slot (0x662010 in GoldTL, 0x615010 in GoldDETL, 0x5eb008 in Gold). The import tables of all three programs name each slot ADVAPI32.dll RegCloseKey.
 - cfg_OpenConfig: GOLD 0x004103a0, GOLDDE 0x004103a0, GOLDTL 0x004112b0 and GOLDDETL 0x004100b0.
-- Callers are the d3 and dd display configuration functions (d3_ReadRegistryConfig, d3_WriteRegistrySettings, dd_ShowDeviceSelectionDialog and others), outside this slice.
+- Callers are the d3 and dd display configuration functions (d3_ReadRegistryConfig, d3_WriteRegistrySettings, dd_SelectDeviceDlg and others), outside this slice.
 
 ### [Right and middle button click or drag detector](machines/app/app-io-mouse-secondary-button.md)
 
@@ -2347,7 +2347,7 @@ instruction, and edition differences.
 - The wait loop runs inside the window procedure, so no frames are drawn and no messages are pumped while it waits.
 - In the code the reset and the resume happen in the same call as the activation; the poll event on reset-device only lets the simulator show the step.
 - main_RunFrameLoop sets d2_SceneOverlayModalCount to 1 on every frame while main_WindowMinimized is set, so nothing is drawn in the background.
-- GOLD (main_WindowProc at 0x005317b0) has no Direct3D device check. On reactivation it loops until dd_RestoreAllSurfacesIfActive succeeds, then, while the byte at 0x00633450 is set, until main_ReturnTrue8000 returns true, then flushes the dirty rectangles, locks the drawing surface, redraws all GUI elements and presents the DirectDraw buffer before it resumes audio, keyboard and mouse. Losing the focus works as in GOLDTL.
+- GOLD (main_WindowProc at 0x005317b0) has no Direct3D device check. On reactivation it loops until dd_Restore succeeds, then, while the byte at 0x00633450 is set, until main_ReturnTrue8000 returns true, then flushes the dirty rectangles, locks the drawing surface, redraws all GUI elements and presents the DirectDraw buffer before it resumes audio, keyboard and mouse. Losing the focus works as in GOLDTL.
 
 ### [World HUD button dispatch](machines/app/app-hud-button-dispatch.md)
 
@@ -3588,10 +3588,10 @@ instruction, and edition differences.
 
 ### [DirectDraw driver enumeration limit (Gold)](machines/engine3d/dd-driver-enumeration.md)
 
-- Read from Europa1400Gold.exe 0x0041bf80. The increment and the return value count != 8 at 0x0041c063 agree with the C text dd_EnumDriversCallback:93.
+- Read from Europa1400Gold.exe 0x0041bf80. The increment and the return value count != 8 at 0x0041c063 agree with the C text mDDEnumCallback:93.
 - Each record is 0x214 bytes: GUID pointer, 16 GUID bytes, 256 bytes description, 256 bytes name.
-- dd_DriverCount is reset to 0 by dd_SelectDirectDrawDriver (GOLD 0x0041cfb0, RELOC, dd_SelectDirectDrawDriver:12) right before it calls DirectDrawEnumerateExA with this callback; it returns 0 when the enumeration fails or stores no driver.
-- dd_ExtractDeviceCaps in the same file (Gold 0x0041c080) copies capability bits into a device record. Read natively: it makes no call and touches no global; it clears the 0x2c bytes from record+0x30c while keeping bit 0x04 of +0x30d (0x0041c091 to 0x0041c0db), then fills them from the capability block. It is a pure mapping and is not modeled.
+- dd_DriverCount is reset to 0 by dd_CreateDD (GOLD 0x0041cfb0, RELOC, dd_CreateDD:12) right before it calls DirectDrawEnumerateExA with this callback; it returns 0 when the enumeration fails or stores no driver.
+- d3d_ConvertInformation in the same file (Gold 0x0041c080) copies capability bits into a device record. Read natively: it makes no call and touches no global; it clears the 0x2c bytes from record+0x30c while keeping bit 0x04 of +0x30d (0x0041c091 to 0x0041c0db), then fills them from the capability block. It is a pure mapping and is not modeled.
 
 ### [Display device and options](machines/engine3d/map-engine3d-device.md)
 
@@ -3599,8 +3599,8 @@ instruction, and edition differences.
 
 ### [Display device selection dialog (Gold)](machines/engine3d/dd-select-device-dialog.md)
 
-- The device preselection picks the last listed device whose flag byte (+0x30d) has bit 0x04 clear (dd_SelectDeviceDialogProc:74). dd_EnumDevicesCallback sets that bit for devices taken from the software description and clears it for hardware devices (GOLD 0x0041c6a5 and 0x0041c58a); dd_ExtractDeviceCaps keeps it. So the dialog preselects the last hardware accelerated device.
-- A driver change to the already listed driver returns at once (dd_SelectDeviceDialogProc:19).
+- The device preselection picks the last listed device whose flag byte (+0x30d) has bit 0x04 clear (dd_SelDevDlgProc:74). d3d_EnumDeviceCallback sets that bit for devices taken from the software description and clears it for hardware devices (GOLD 0x0041c6a5 and 0x0041c58a); d3d_ConvertInformation keeps it. So the dialog preselects the last hardware accelerated device.
+- A driver change to the already listed driver returns at once (dd_SelDevDlgProc:19).
 - Error strings name the original file D:\develop\Units\dd_vesa\Dd_vesa.c, lines 889 to 947.
 - The TL builds use Direct3D 8 and have no such dialog. See d3-display-adapter-enumeration.
 - The driver list comes from dd-driver-enumeration.
@@ -3616,7 +3616,7 @@ instruction, and edition differences.
 
 ### [Display mode setup (GOLD)](machines/engine3d/dd-gold-display-mode-setup.md)
 
-- This function stores its fourth argument as the display mode at 0x0041d30c; together with the step down in dd_ReleaseDisplayResources it is the only writer of 0x014635ac (see dd-display-mode-release).
+- This function stores its fourth argument as the display mode at 0x0041d30c; together with the step down in dd_Close it is the only writer of 0x014635ac (see dd-display-mode-release).
 - The caller is GOLD 0x0043bc20 at 0x0043bd60. It forces software drawing for modes 0, 2 and 4 by clearing the word at 0x00fe73f0.
 - Failures of EnumDisplayModes, SetHWnd, SetClipper and GetPixelFormat are only logged. step_ok does not cover them.
 - The flag names come from the failing call texts stored in the program (Dd_vesa.c lines 0x503 to 0x5b7). Surface caps: 0x2218 fullscreen chain, 0x200 window screen, 0x2040 hidden surface.
@@ -3625,9 +3625,9 @@ instruction, and edition differences.
 
 ### [Display mode teardown (Gold)](machines/engine3d/dd-display-mode-release.md)
 
-- Every release also clears the int at 0x1463590 and the bytes 0x631222 and 0x631223 (dd_ReleaseDisplayResources:7-9).
+- Every release also clears the int at 0x1463590 and the bytes 0x631222 and 0x631223 (dd_Close:7-9).
 - The C comment says the native diagnostic names the original file Dd_vesa.c.
-- dd_RestoreAllSurfacesIfActive:1 returns 1 when the mode is 0 or no object exists at 0x631204. Otherwise it calls method 0x64 / 4 = 25 of that object and returns whether it succeeded. It does not change the mode.
+- dd_Restore:1 returns 1 when the mode is 0 or no object exists at 0x631204. Otherwise it calls method 0x64 / 4 = 25 of that object and returns whether it succeeded. It does not change the mode.
 - The mode has two writers in the GOLD image: the display setup GOLD 0x0041d2e0 stores its fourth argument at 0x0041d30c, and this release stores the step down at 0x0041be31; all other references only read it. The meaning of the numbers comes from the setup (dd-gold-display-mode-setup): 0 GDI DIB section, 1 and 2 DirectDraw window, 3 and 4 exclusive fullscreen, with 2 and 4 drawing in software to a memory picture. The method 20 call with flag 8 in mode 3 is SetCooperativeLevel(hwnd, DDSCL_NORMAL) on the DirectDraw object.
 
 ### [Display setup dialog procedure](machines/engine3d/d3-display-setup-dialog.md)
@@ -3644,9 +3644,9 @@ instruction, and edition differences.
 
 ### [Drawing buffer lock (GOLD)](machines/engine3d/dd-gold-drawing-buffer.md)
 
-- dd_UnlockDrawingBuffer clears the pixel pointer for modes 0 to 4 (dd_UnlockDrawingBuffer:14, reached by fall-through from the surface unlock), so 0 means 'unlocked' in every valid mode.
+- dd_StopDrawing clears the pixel pointer for modes 0 to 4 (dd_StopDrawing:14, reached by fall-through from the surface unlock), so 0 means 'unlocked' in every valid mode.
 - A second lock call while locked is not guarded by these functions.
-- All four functions are RELOC in GOLD; no GoldTL or GOLDDETL address is recorded for them.
+- Gold DirectDraw dd_Line draws immediately with dd_Line_NoLock after dd_StartDrawing succeeds. The T&L line batch uses the same name for queuing vertices.
 
 ### [Effects and battle objects](machines/engine3d/map-engine3d-effects.md)
 
@@ -3711,15 +3711,15 @@ instruction, and edition differences.
 
 ### [Frame clear and present cycle (GOLD)](machines/engine3d/dd-gold-frame-present.md)
 
-- Both functions were read from Europa1400Gold.exe (d3_ClearSoftwareViewport 0x0041e100, dd_PresentDrawingBuffer 0x0041e390). No C text was used.
-- There are no per pixel format fill loops: the GDI and memory buffer branches write zero bytes with rep stos, either over the whole buffer (size at 0x0146358c) when no rectangle is given or row by row (row bytes = width times 0x01463568, stride 0x01464fac; the GDI branch walks backwards when 0x014635a0 is set). Only the surface branch uses the colour arguments, through d2_PackColorForPixelFormat and dd_FillSurfaceRect (0x0041e355, 0x0041e366). The jump table at 0x0041e37c maps modes 0 to 4 to the GDI, surface, buffer, surface and buffer branches.
-- The flag at 0x00631223 is the matching depth buffer flag. d3_ClearViewport (GOLD 0x00435fb0, RELOC) asks Direct3D to clear the depth buffer (flag 2) only while 0x00631223 is 0 and the render target (flag 1) only while 0x00631222 is 0, then sets both. They are reset together by dd_PresentDrawingBuffer (0x0041e3c5), dd_ReleaseDisplayResources, the display setup (0x0041d36c) and d3_SetViewVolume (0x0043bb1b).
+- Both functions were read from Europa1400Gold.exe (dd_EraseBack 0x0041e100, dd_Flip 0x0041e390). No C text was used.
+- There are no per pixel format fill loops: the GDI and memory buffer branches write zero bytes with rep stos, either over the whole buffer (size at 0x0146358c) when no rectangle is given or row by row (row bytes = width times 0x01463568, stride 0x01464fac; the GDI branch walks backwards when 0x014635a0 is set). Only the surface branch uses the colour arguments, through dd_Colword and dd_ClearSurface (0x0041e355, 0x0041e366). The jump table at 0x0041e37c maps modes 0 to 4 to the GDI, surface, buffer, surface and buffer branches.
+- The flag at 0x00631223 is the matching depth buffer flag. d3_ClearViewport (GOLD 0x00435fb0, RELOC) asks Direct3D to clear the depth buffer (flag 2) only while 0x00631223 is 0 and the render target (flag 1) only while 0x00631222 is 0, then sets both. They are reset together by dd_Flip (0x0041e3c5), dd_Close, the display setup (0x0041d36c) and d3_SetViewVolume (0x0043bb1b).
 
 ### [Frame start render switches (Gold)](machines/engine3d/d3d-begin-scene-flags.md)
 
 - Every call also clears texture stage 0 and sets the alpha test: reference 0xbf (state 0x18) and function 5, greater (state 0x19). Pixels with alpha of 191 or less are discarded where alpha testing is enabled.
 - Render state numbers follow the DirectX 6 enum: 7 ZENABLE, 0xe ZWRITEENABLE, 0x18 ALPHAREF, 0x19 ALPHAFUNC, 0x1c FOGENABLE, 0x22 FOGCOLOR. The vtable slots (9, 38, 22) are read as BeginScene, SetTexture, SetRenderState of IDirect3DDevice3. The interface was not confirmed from a type definition.
-- Each failing call is logged through d3d_LogResultError with original line numbers 0x4cb to 0x4d5.
+- Each failing call is logged through dd_HandleDDCError with original line numbers 0x4cb to 0x4d5.
 - d3d_SetBlendAndAlphaState, the reader of d3d_AlternateBlend and d3d_BlendDisablesZWrite, is not covered by this machine.
 
 ### [GOLD floor chunk visibility and LOD pass](machines/engine3d/d3-floor-chunk-lod-smoothing.md)
@@ -4053,7 +4053,7 @@ instruction, and edition differences.
 
 - GOLDTL and GOLDDETL share this order (GOLDDETL 0x00433ae0). The order was read from the GOLDTL bytes; the call sequence matches the C.
 - GOLD (software and Direct3D 7 path, 0x0043e200, RELOC) uses a different order read from its C body: clear, floor fog and d3_RenderFloor, d3_CollectFlaggedObjects, scene objects through d3_EnumObjectsUniverse, the effect list through d3_UpdateAndRenderEffect, d3_UpdateAndRenderSky, overlay objects, mirrored objects when bit 0x40 of the quality flags and a mirror target are set, then d3_DrawPolys. Its lock is the same counter (0x633b04).
-- GOLD d3_RenderFloor is at 0x004439e0 (10143 bytes). Read natively: it returns at once when the byte at 0x00633450 or the camera at 0x00fc2dec is 0 (0x004439f0, 0x004439fd), and bit 1 of floor+0x1c70 picks full bright light (zero ambient, white diffuse) over the scene ambient and floor colours (0x00443a3b). Its calls in order are d3_UpdateFloorChunkLods, d3_AcquireFloorTileTexture, ClipObject, d3_UpdateAnimatedFloorMaterials, then d3_EnsureTextureSurface, d3_LockSurface, d3_BlitFloorTileCells, d3_UnlockSurface and d3_BuildTextureMipMaps for the tile texture, and d3_PrepareFloorWaterBatch. The per vertex and per cell arithmetic between these calls was not reversed; it sets no state this machine uses.
+- GOLD d3_RenderFloor is at 0x004439e0 (10143 bytes). Read natively: it returns at once when the byte at 0x00633450 or the camera at 0x00fc2dec is 0 (0x004439f0, 0x004439fd), and bit 1 of floor+0x1c70 picks full bright light (zero ambient, white diffuse) over the scene ambient and floor colours (0x00443a3b). Its calls in order are d3_UpdateFloorChunkLods, d3_AcquireFloorTileTexture, ClipObject, d3_UpdateAnimatedFloorMaterials, then d3_EnsureTextureSurface, dd_LockSurfaceFlags, d3_BlitFloorTileCells, dd_UnlockSurface and d3_BuildTextureMipMaps for the tile texture, and d3_PrepareFloorWaterBatch. The per vertex and per cell arithmetic between these calls was not reversed; it sets no state this machine uses.
 - d3_UpdateFloorVisibility matches its C in the GOLDTL bytes: per cell it stores the frustum test result at +0x11 (0x00441277) and the visible byte at +0xe (0 when bit 0x40 is set, otherwise 1). For a visible cell it averages the 8 projected corner points (factor 0.125 at 0x00662a34), stores the centre and its distance from the camera (fsqrt at 0x004412f5) and counts the cell; the return value is the number of visible cells.
 
 ### [Scene object binding to a game entity](machines/engine3d/d3-bind-entity-scene-object.md)
@@ -4265,7 +4265,7 @@ instruction, and edition differences.
 ### [Surface lock with lost surface recovery (GOLD)](machines/engine3d/dd-gold-surface-lock-retry.md)
 
 - In the DirectDraw headers 0x887601c2 is DDERR_SURFACELOST, and flags 0x801 are DDLOCK_WAIT with DDLOCK_NOSYSLOCK. The source does not name them.
-- dd_FillSurfaceRect in the same file uses the same loop around Blt (flags 0x1000400) but ignores the Restore result.
+- dd_ClearSurface in the same file uses the same loop around Blt (flags 0x1000400) but ignores the Restore result.
 
 ### [Terrain mesh detail step](machines/engine3d/d3-floor-detail-level.md)
 
@@ -4308,7 +4308,7 @@ instruction, and edition differences.
 ### [Texture mip chain build (GOLD)](machines/engine3d/d3-gold-mip-chain-build.md)
 
 - Read from Europa1400Gold.exe 0x004371d0. Lock and Unlock failures are only written to the log; the sequence continues.
-- Three neighbours, d3d_LoadTextureResources (0x00437390, 3554 bytes), d3d_SetTexturePaletteAndColorKey (0x00438180) and d3d_CreateSquareTexture (0x004383d0), were scanned natively for absolute stores and calls. They run fixed sequences of DirectDraw calls (CreateSurface, Lock, d3_ScaleSurface or d3_ConvertSurfaceFormat, Unlock, CreatePalette, SetPalette, SetColorKey, Blt, GetAttachedSurface), each followed by d3d_LogResultError, and the only globals they write are the last HRESULT (0x014661a4) and the last Release count (0x0146356c). No value persists between calls that steers them, so they are not modelled; their arithmetic was not compared with the C.
+- Three neighbours, d3d_LoadTextureResources (0x00437390, 3554 bytes), d3d_SetTexturePaletteAndColorKey (0x00438180) and d3d_CreateSquareTexture (0x004383d0), were scanned natively for absolute stores and calls. They run fixed sequences of DirectDraw calls (CreateSurface, Lock, dd_StretchCopySurf or dd_ConvertSurf, Unlock, CreatePalette, SetPalette, SetColorKey, Blt, GetAttachedSurface), each followed by dd_HandleDDCError, and the only globals they write are the last HRESULT (0x014661a4) and the last Release count (0x0146356c). No value persists between calls that steers them, so they are not modelled; their arithmetic was not compared with the C.
 - In the DirectDraw headers caps 0x401000 are DDSCAPS_TEXTURE with DDSCAPS_MIPMAP.
 
 ### [Texture scroll offsets](machines/engine3d/d3-texture-scroll-offsets.md)
@@ -5329,7 +5329,7 @@ instruction, and edition differences.
 ### [ls_LoadSavegameHeader](machines/loadsave/ls-load-savegame-header.md)
 
 - Field meanings come from users of the header: ls_LoadNetworkSaveHeader reads +0x31 as player count, +0x40 and +0x50 as first and last name, +0x60, +0x63, +0x64 and +0x6c as session settings. ls_RecvGame, ls_WaitAndLoadNetSave and ServerMainThread test the flag byte at +4 with 2 and 4. Other fields are not named.
-- Every early return 0 before ls_LoadSavegameHeader:107 leaves the 0xe100 byte scratch buffer allocated.
+- Every early return 0 before ls_LoadSavegameHeader:106 leaves the 0xe100 byte scratch buffer allocated.
 - The server build allocates with the tag "ls:tmp" and has no pixel conversion (ls_LoadSavegameHeader:3). SERVERDE 0x100111a0, GOLD 0x0051cf10 and GOLDDETL 0x0050b180 build the same function.
 
 ### [ls_RecvGame: server loads the uploaded savegame](machines/loadsave/ls-server-recv-game.md)
@@ -5885,21 +5885,21 @@ instruction, and edition differences.
 
 - The native GOLD code is the evidence: hardware branch rejections at 0x0041c486, 0x0041c494, 0x0041c4a2, software branch from 0x0041c592 with rejections at 0x0041c59d, 0x0041c5ab, 0x0041c5bd, the count increment at 0x0041c6c9 and the compare with 8 at 0x0041c6d7.
 - The field meanings (colour model, render bit depth, triangle capability flag 0x40) follow the layout of the Direct3D device description structure and the C draft of the function. They were not confirmed through debug strings.
-- The hardware branch copy steps (0x0041c4b4 to 0x0041c592) were read natively: the 16 GUID bytes go to entry+0, the description string to +0x10, the name string to +0x110 and 0xfc bytes of the hardware description to +0x210, then bit 0x04 of +0x30d is cleared (0x0041c58a). The software branch does the same with the software description and sets that bit (0x0041c6a5). Both branches meet at 0x0041c6a8, which stores the flag byte and calls dd_ExtractDeviceCaps before the shared count increment.
-- The callers set dd_DeviceCount to 0 before each enumeration (dd_SelectDeviceDialogProc:25, dd_SelectDeviceDialogProc:103, d3d_SelectRenderDevice:29). The model covers one enumeration.
+- The hardware branch copy steps (0x0041c4b4 to 0x0041c592) were read natively: the 16 GUID bytes go to entry+0, the description string to +0x10, the name string to +0x110 and 0xfc bytes of the hardware description to +0x210, then bit 0x04 of +0x30d is cleared (0x0041c58a). The software branch does the same with the software description and sets that bit (0x0041c6a5). Both branches meet at 0x0041c6a8, which stores the flag byte and calls d3d_ConvertInformation before the shared count increment.
+- The callers set dd_DeviceCount to 0 before each enumeration (dd_SelDevDlgProc:25, dd_SelDevDlgProc:103, d3d_SelectRenderDevice:29). The model covers one enumeration.
 
 ### [GOLD DirectDraw display mode probe](machines/runtime/runtime-dd-display-mode-enum.md)
 
 - The callback reads width at +0xc, height at +8, pixel format flags at +0x4c and bit count at +0x54 of the surface description (dd_EnumVideoModesCallback:3 to dd_EnumVideoModesCallback:11).
 - Only GOLD and GOLDDE have rows for these functions. GOLDTL and GOLDDETL use Direct3D 8 (d3_EnumerateDisplayAdapters) and have no such flags.
-- dd_SelectDirectDrawDriver (GOLD 0x0041cfb0, dd_SelectDirectDrawDriver:1) is summarized in the driver state and belongs to another slice.
-- Dd_vesa.c also holds dd_BuildGlyphIndexTable (GOLD 0x00418ce0), a fixed character to glyph index table without state.
+- dd_CreateDD (GOLD 0x0041cfb0, dd_CreateDD:1) is summarized in the driver state and belongs to another slice.
+- Dd_vesa.c also holds dd_InitFont (GOLD 0x00418ce0), a fixed character to glyph index table without state.
 
 ### [GOLD primary surface lock with restore](machines/runtime/runtime-dd-surface-lock-retry.md)
 
 - The loop has no retry limit. It ends when Lock succeeds, Restore fails or Lock fails for another reason.
-- Lock and Restore are virtual calls through slots 25 and 27 of the surface interface (dd_LockPrimarySurface:13, dd_LockPrimarySurface:17).
-- Only GOLD and GOLDDE have a row for the function. The software viewport clear and the surface lock call it (dd_PresentDrawingBuffer:24, dd_LockDrawingBuffer:27).
+- Lock and Restore are virtual calls through slots 25 and 27 of the surface interface (dd_LockSurface:13, dd_LockSurface:17).
+- Only GOLD and GOLDDE have a row for the function. The software viewport clear and the surface lock call it (dd_Flip:24, dd_StartDrawing:27).
 
 ### [GOLD resolution fallback](machines/runtime/runtime-gold-resolution-fallback.md)
 
@@ -8221,7 +8221,7 @@ instruction, and edition differences.
 ### [Surface pixel write by bit depth](machines/ui/ui-surface-pixel-write.md)
 
 - No state persists between calls. The machine documents the format dispatch only.
-- GOLD (0x004799d0): the clip rectangle is at +0x24..+0x30, the packer is d2_PackColorForPixelFormat, the 24 bit case uses pitch * y + x * (bpp >> 3) as the byte offset, and the 32 bit case stores the packed color as one dword without forcing alpha to 0xff.
+- GOLD (0x004799d0): the clip rectangle is at +0x24..+0x30, the packer is dd_Colword, the 24 bit case uses pitch * y + x * (bpp >> 3) as the byte offset, and the 32 bit case stores the packed color as one dword without forcing alpha to 0xff.
 
 ### [Surfaces, shapes and start-up](machines/ui/map-ui-drawing.md)
 

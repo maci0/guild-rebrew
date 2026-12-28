@@ -402,9 +402,9 @@ failure:
 	return 0;
 }
 
-void gfx_UnpackPixelRgb(unsigned int, char*, char*, char*);
+void dd_UnColword(unsigned int, char*, char*, char*);
 #if !defined(REBREW_GOLDDETL)
-int d2_PackColorForPixelFormat(char a, char b, char c);
+int dd_Colword(char a, char b, char c);
 #endif
 int gm_CalcPersonWealth(unsigned short);
 int gm_AmountToUnits(int, unsigned char);
@@ -576,7 +576,7 @@ int ls_WriteSaveHeader(void* f, int flags)
 		p = buf + i * 3 + 1;
 		j = 0xa0;
 		do {
-			gfx_UnpackPixelRgb(ls_SavePreviewPixels[i], p - 1, p, p + 1);
+			dd_UnColword(ls_SavePreviewPixels[i], p - 1, p, p + 1);
 			i++;
 			p += 3;
 			j--;
@@ -2885,7 +2885,7 @@ int ls_LoadSavegame(char* savegamePath)
 unsigned short* gm_StartFilteredEntitySearch(int, int, int, ...);
 #endif
 #if defined(REBREW_GOLDDETL)
-int d2_PackColorForPixelFormat(char a, char b, char c);
+int dd_Colword(char a, char b, char c);
 #endif
 /* ADDRESS: GOLD 0x0051cf10 */
 /* ADDRESS: GOLDTL 0x00521eb0 */
@@ -2992,8 +2992,7 @@ int ls_LoadSavegameHeader(void* stream, char* dest)
 #if !defined(REBREW_SERVER)
 		for (y = 0; y < 120; y++) {
 			for (x = 0; x < 160; x++) {
-				ls_SavePreviewPixels[n] =
-					(unsigned short) d2_PackColorForPixelFormat(buf[n * 3], buf[n * 3 + 1], buf[n * 3 + 2]);
+				ls_SavePreviewPixels[n] = (unsigned short) dd_Colword(buf[n * 3], buf[n * 3 + 1], buf[n * 3 + 2]);
 				n++;
 			}
 		}

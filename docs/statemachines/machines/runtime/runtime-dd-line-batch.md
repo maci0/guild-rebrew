@@ -4,7 +4,7 @@ Generated from [`data/runtime/runtime-dd-line-batch.json`](../../data/runtime/ru
 
 [Atlas](../../README.md) / [runtime](README.md) / [All systems of the game](../app/game-systems.md) / [Runtime services overview](runtime-overview.md)
 
-dd_BeginLines, dd_Line and dd_EndLines draw screen space lines in one batch. Begin locks the line vertex buffer, each line adds two vertices, and End unlocks the buffer and draws all lines as a line list. The vertex counter is -1 outside of a batch, and calls in the wrong order report a message.
+Gold T&L batches screen-space lines through dd_BeginLines, dd_Line and dd_EndLines. Begin locks the vertex buffer. Each line adds two vertices. End unlocks the buffer and submits the line list. The vertex counter is -1 outside a batch, and calls in the wrong order report a message.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/runtime-dd-line-batch)
 

@@ -4,7 +4,7 @@ Generated from [`data/engine3d/dd-display-mode-release.json`](../../data/engine3
 
 [Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Display device and options](map-engine3d-device.md)
 
-Gold only: the display layer keeps a mode number at 0x14635ac. dd_ReleaseDisplayResources first steps an active mode down to its released base mode (4 to 3, 2 to 1), then frees what that owns: COM objects for the DirectDraw based modes 3 and 1, a GDI object for mode 0.
+Gold only: the display layer keeps a mode number at 0x14635ac. dd_Close first steps an active mode down to its released base mode (4 to 3, 2 to 1), then frees what that owns: COM objects for the DirectDraw based modes 3 and 1, a GDI object for mode 0.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/dd-display-mode-release)
 
@@ -51,11 +51,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Mode 4 active | release |  | Mode 3 released | The objects at 0x631210, 0x631204 and 0x631200 are released. Before its release, method 20 of the object at 0x631204 is called with the object at 0x1463574 and 8, and a failure is logged. | `mode = 3` | `Release` `m_free_debug` `d3d_LogResultError` | `dd_ReleaseDisplayResources:10` |
-| 1 | Mode 3 released | release |  | Mode 3 released | Releasing again is harmless: every pointer is tested before use. |  | `Release` `m_free_debug` | `dd_ReleaseDisplayResources:19` |
-| 2 | Mode 2 active | release |  | Mode 1 released | The objects at 0x631214, 0x631210, 0x631208, 0x631204 and 0x631200 are released in that order and the tracked buffer at 0x1463584 freed. | `mode = 1` | `Release` `m_free_debug` | `dd_ReleaseDisplayResources:14` |
-| 3 | Mode 1 released | release |  | Mode 1 released | Releasing again is harmless: every pointer is tested before use. |  | `Release` `m_free_debug` | `dd_ReleaseDisplayResources:50` |
-| 4 | Mode 0 | release |  | Mode 0 | The GDI object at 0x14650e0 is deleted. |  | `DeleteObject` | `dd_ReleaseDisplayResources:81` |
+| 0 | Mode 4 active | release |  | Mode 3 released | The objects at 0x631210, 0x631204 and 0x631200 are released. Before its release, method 20 of the object at 0x631204 is called with the object at 0x1463574 and 8, and a failure is logged. | `mode = 3` | `Release` `m_free_debug` `dd_HandleDDCError` | `dd_Close:10` |
+| 1 | Mode 3 released | release |  | Mode 3 released | Releasing again is harmless: every pointer is tested before use. |  | `Release` `m_free_debug` | `dd_Close:19` |
+| 2 | Mode 2 active | release |  | Mode 1 released | The objects at 0x631214, 0x631210, 0x631208, 0x631204 and 0x631200 are released in that order and the tracked buffer at 0x1463584 freed. | `mode = 1` | `Release` `m_free_debug` | `dd_Close:14` |
+| 3 | Mode 1 released | release |  | Mode 1 released | Releasing again is harmless: every pointer is tested before use. |  | `Release` `m_free_debug` | `dd_Close:50` |
+| 4 | Mode 0 | release |  | Mode 0 | The GDI object at 0x14650e0 is deleted. |  | `DeleteObject` | `dd_Close:81` |
 | 5 | any state | enter-mode-4 |  | Mode 4 active | dd-gold-display-mode-setup stores mode 4 at the start of the setup. This machine only releases it. | `mode = 4` |  | `0x0041d30c` |
 | 6 | any state | enter-mode-2 |  | Mode 2 active | dd-gold-display-mode-setup stores mode 2 at the start of the setup. This machine only releases it. | `mode = 2` |  | `0x0041d30c` |
 | 7 | any state | enter-mode-0 |  | Mode 0 | dd-gold-display-mode-setup stores mode 0 at the start of the setup. This machine only releases it. | `mode = 0` |  | `0x0041d30c` |
@@ -66,7 +66,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `release` | dd_ReleaseDisplayResources() | The display is shut down or about to be set up again. |
+| `release` | dd_Close() | The display is shut down or about to be set up again. |
 | `enter-mode-4` | mode 4 set up | The display setup GOLD 0x0041d2e0 (dd-gold-display-mode-setup) stores its fourth argument 4 as the mode at 0x0041d30c. |
 | `enter-mode-2` | mode 2 set up | The display setup GOLD 0x0041d2e0 (dd-gold-display-mode-setup) stores its fourth argument 2 as the mode at 0x0041d30c. |
 | `enter-mode-3` | mode 3 set up | The display setup GOLD 0x0041d2e0 stores its fourth argument 3 as the mode at 0x0041d30c. |
@@ -83,12 +83,12 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `dd_ReleaseDisplayResources` | C source | RELOC | GOLD `0x0041be00` | [`Dd_vesa.c`](../../../../src/Develop/Units/dd_vesa/Dd_vesa.c) |
-| `dd_RestoreAllSurfacesIfActive` | C source | RELOC | GOLD `0x0041bdd0` | [`Dd_vesa.c`](../../../../src/Develop/Units/dd_vesa/Dd_vesa.c) |
+| `dd_Close` | C source | RELOC | GOLD `0x0041be00` | [`Dd_vesa.c`](../../../../src/Develop/Units/dd_vesa/Dd_vesa.c) |
+| `dd_Restore` | C source | RELOC | GOLD `0x0041bdd0` | [`Dd_vesa.c`](../../../../src/Develop/Units/dd_vesa/Dd_vesa.c) |
 
 ## Notes
 
-- Every release also clears the int at 0x1463590 and the bytes 0x631222 and 0x631223 (dd_ReleaseDisplayResources:7-9).
+- Every release also clears the int at 0x1463590 and the bytes 0x631222 and 0x631223 (dd_Close:7-9).
 - The C comment says the native diagnostic names the original file Dd_vesa.c.
-- dd_RestoreAllSurfacesIfActive:1 returns 1 when the mode is 0 or no object exists at 0x631204. Otherwise it calls method 0x64 / 4 = 25 of that object and returns whether it succeeded. It does not change the mode.
+- dd_Restore:1 returns 1 when the mode is 0 or no object exists at 0x631204. Otherwise it calls method 0x64 / 4 = 25 of that object and returns whether it succeeded. It does not change the mode.
 - The mode has two writers in the GOLD image: the display setup GOLD 0x0041d2e0 stores its fourth argument at 0x0041d30c, and this release stores the step down at 0x0041be31; all other references only read it. The meaning of the numbers comes from the setup (dd-gold-display-mode-setup): 0 GDI DIB section, 1 and 2 DirectDraw window, 3 and 4 exclusive fullscreen, with 2 and 4 drawing in software to a memory picture. The method 20 call with flag 8 in mode 3 is SetCooperativeLevel(hwnd, DDSCL_NORMAL) on the DirectDraw object.

@@ -507,9 +507,9 @@ long __stdcall D3DXSaveSurfaceToFileA(char*, int, int, int, int);
 #include <stdio.h>
 void* m_alloc(int, char*);
 void m_free_debug(void*);
-void dd_LockDrawingBuffer(void);
+void dd_StartDrawing(void);
 void gfx_Copy16To24(int, int, int, int, int, int, int, void*);
-void dd_UnlockDrawingBuffer(void);
+void dd_StopDrawing(void);
 char SaveBMP24(char*, int, int, unsigned char*); /* GOLD 0x00401b90 SaveBMP24 */
 #endif
 
@@ -526,7 +526,7 @@ void d2_SaveScreenshot(void)
 	main_RunFrameLoop(0, hud_State.main_LoopFlags);
 	sprintf(buf, "gamedata/screenshots/gilde%04i.bmp", d2_ScreenshotIndex++);
 	p = m_alloc((d2_ViewportWidth) * ((*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight))) * 3, "f3_sv_t:d");
-	dd_LockDrawingBuffer();
+	dd_StartDrawing();
 	gfx_Copy16To24(
 		0,
 		0,
@@ -537,7 +537,7 @@ void d2_SaveScreenshot(void)
 		0,
 		p
 	);
-	dd_UnlockDrawingBuffer();
+	dd_StopDrawing();
 	SaveBMP24(buf, d2_ViewportWidth, (*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight)), (unsigned char*) p);
 	m_free_debug(p);
 	d2_ShowStatusBanner(*(char**) ((char*) txt_TextTable.txt_TextEntries + 0x10bf4));

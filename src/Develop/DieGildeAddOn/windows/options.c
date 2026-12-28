@@ -3003,7 +3003,7 @@ void ls_CaptureSavePreview(void)
 		dst.pitch = 160 * sizeof(unsigned short);
 		dst.surface = ls_SavePreviewPixels;
 		dst.bit_count = 16;
-		d3_ScaleSurface(&dst, &src);
+		dd_StretchCopySurf(&dst, &src);
 		m_free_debug(pixels);
 	}
 #else
@@ -3099,7 +3099,7 @@ void ls_WriteSavePreviewPixels(int previewMode, char* name)
 		rgbBuffer = m_alloc(0xe100, "ls:tmp");
 		for (pixelY = 0; pixelY < 120; pixelY++) {
 			for (pixelX = 0; pixelX < 160; pixelX++) {
-				gfx_UnpackPixelRgb(
+				dd_UnColword(
 					ls_SavePreviewPixels[pixelIndex],
 					&rgbBuffer[pixelIndex * 3],
 					&rgbBuffer[pixelIndex * 3 + 1],
@@ -3136,12 +3136,9 @@ void ls_LoadSavePreview(char* name)
 		ls_ReadVfsDataChecked(rgbBuffer, 0xe100, 1, previewStream);
 		for (pixelY = 0; pixelY < 120; pixelY++) {
 			for (pixelX = 0; pixelX < 160; pixelX++) {
-				ls_SavePreviewPixels[pixelIndex] =
-					((unsigned short (*)(unsigned char, unsigned char, unsigned char)) d2_PackColorForPixelFormat)(
-						rgbBuffer[pixelIndex * 3],
-						rgbBuffer[pixelIndex * 3 + 1],
-						rgbBuffer[pixelIndex * 3 + 2]
-					);
+				ls_SavePreviewPixels[pixelIndex] = ((
+					unsigned short (*)(unsigned char, unsigned char, unsigned char)
+				) dd_Colword)(rgbBuffer[pixelIndex * 3], rgbBuffer[pixelIndex * 3 + 1], rgbBuffer[pixelIndex * 3 + 2]);
 				pixelIndex++;
 			}
 		}

@@ -23,7 +23,7 @@
       "status": "RELOC"
     },
     {
-      "function": "dd_PresentDrawingBuffer",
+      "function": "dd_Flip",
       "module": "GOLD",
       "va": "0x0041e390",
       "basis": "native"
@@ -90,7 +90,7 @@
     },
     {
       "id": "present",
-      "label": "dd_PresentDrawingBuffer()",
+      "label": "dd_Flip()",
       "doc": "The finished frame is shown to the player."
     }
   ],

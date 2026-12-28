@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1371 410" width="1371" height="410" role="img" aria-labelledby="t d" data-machine="runtime-dd-device-enum" data-key="38ad4631acaf" data-body="0 74 1371 336">
-<title id="t">GOLD Direct3D device list callback</title><desc id="d">GOLD edition only. dd_EnumDevicesCallback is called once per Direct3D device. It keeps a device when it can render at the wanted colour depth, is not a mono (ramp) device and has triangle capabilities, copies its GUID, description, name and capability block into the next free entry of dd_Devices, and stops the enumeration after eight entries.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1371 410" width="1371" height="410" role="img" aria-labelledby="t d" data-machine="runtime-dd-device-enum" data-key="6a402d288f7c" data-body="0 74 1371 336">
+<title id="t">GOLD Direct3D device list callback</title><desc id="d">GOLD edition only. d3d_EnumDeviceCallback is called once per Direct3D device. It keeps a device when it can render at the wanted colour depth, is not a mono (ramp) device and has triangle capabilities, copies its GUID, description, name and capability block into the next free entry of dd_Devices, and stops the enumeration after eight entries.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

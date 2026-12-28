@@ -4,7 +4,7 @@ Generated from [`data/runtime/runtime-dd-display-mode-enum.json`](../../data/run
 
 [Atlas](../../README.md) / [runtime](README.md) / [All systems of the game](../app/game-systems.md) / [Runtime services overview](runtime-overview.md) / [Game window and display device setup](runtime-display-setup.md) / [GOLD resolution fallback](runtime-gold-resolution-fallback.md)
 
-GOLD edition only. dd_EnumerateDisplayModes clears three flags, makes sure a DirectDraw object exists, and lets DirectDraw call dd_EnumVideoModesCallback once per display mode. The callback sets a flag for each of the sizes 800x600, 1024x768 and 1152x864 that exists as an RGB mode with the requested colour depth.
+GOLD edition only. dd_CheckModes clears three flags, makes sure a DirectDraw object exists, and lets DirectDraw call dd_EnumVideoModesCallback once per display mode. The callback sets a flag for each of the sizes 800x600, 1024x768 and 1152x864 that exists as an RGB mode with the requested colour depth.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/runtime-dd-display-mode-enum)
 
@@ -38,28 +38,28 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Not probing |  | initial | The three flags hold the result of the last probe. |  |
-| DirectDraw object needed |  | choice | The probe needs a DirectDraw object. If the game has none yet, dd_SelectDirectDrawDriver lists the display drivers and takes the only one, the one saved in the registry, or the player's pick in a dialog. |  |
+| DirectDraw object needed |  | choice | The probe needs a DirectDraw object. If the game has none yet, dd_CreateDD lists the display drivers and takes the only one, the one saved in the registry, or the player's pick in a dialog. |  |
 | Receiving modes |  | normal | DirectDraw calls back for each mode the display supports. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not probing | enumerate |  | DirectDraw object needed | A new probe forgets the old result first. | `has800 = 0`<br>`has1024 = 0`<br>`has1152 = 0`<br>`created_here = !dd_present`<br>`ret = 0` |  | `dd_EnumerateDisplayModes:8` |
-| 1 | DirectDraw object needed | automatic | `dd_present \|\| driver_ok` | Receiving modes | A DirectDraw object is at hand and EnumDisplayModes is called with the wanted colour depth. |  | `dd_SelectDirectDrawDriver` | `dd_EnumerateDisplayModes:17` |
-| 2 | DirectDraw object needed | automatic |  | Not probing | DirectDraw cannot be started. The probe reports failure and all three flags stay clear. | `created_here = 0` |  | `dd_EnumerateDisplayModes:35` |
+| 0 | Not probing | enumerate |  | DirectDraw object needed | A new probe forgets the old result first. | `has800 = 0`<br>`has1024 = 0`<br>`has1152 = 0`<br>`created_here = !dd_present`<br>`ret = 0` |  | `dd_CheckModes:8` |
+| 1 | DirectDraw object needed | automatic | `dd_present \|\| driver_ok` | Receiving modes | A DirectDraw object is at hand and EnumDisplayModes is called with the wanted colour depth. |  | `dd_CreateDD` | `dd_CheckModes:17` |
+| 2 | DirectDraw object needed | automatic |  | Not probing | DirectDraw cannot be started. The probe reports failure and all three flags stay clear. | `created_here = 0` |  | `dd_CheckModes:35` |
 | 3 | Receiving modes | mode | `rgb && depth_match && width == 800 && height == 600` | Receiving modes | The player's display can show the game in 800x600. | `has800 = 1` |  | `dd_EnumVideoModesCallback:6` |
 | 4 | Receiving modes | mode | `rgb && depth_match && width == 1024 && height == 768` | Receiving modes | The display can do 1024x768. | `has1024 = 1` |  | `dd_EnumVideoModesCallback:9` |
 | 5 | Receiving modes | mode | `rgb && depth_match && width == 1152 && height == 864` | Receiving modes | The display can do 1152x864. | `has1152 = 1` |  | `dd_EnumVideoModesCallback:12` |
 | 6 | Receiving modes | mode |  | Receiving modes | Any other size, colour depth or palette mode is of no interest. The callback returns 1 so the listing continues. |  |  | `dd_EnumVideoModesCallback:16` |
-| 7 | Receiving modes | end | `created_here` | Not probing | The object made only for this probe is released again. An error result of the listing is logged with source line 0x4b9 but does not change the return value. | `ret = 1`<br>`created_here = 0` | `d3d_LogResultError` | `dd_EnumerateDisplayModes:30` |
-| 8 | Receiving modes | end |  | Not probing | The game's own DirectDraw object is kept. | `ret = 1` | `d3d_LogResultError` | `dd_EnumerateDisplayModes:33` |
+| 7 | Receiving modes | end | `created_here` | Not probing | The object made only for this probe is released again. An error result of the listing is logged with source line 0x4b9 but does not change the return value. | `ret = 1`<br>`created_here = 0` | `dd_HandleDDCError` | `dd_CheckModes:30` |
+| 8 | Receiving modes | end |  | Not probing | The game's own DirectDraw object is kept. | `ret = 1` | `dd_HandleDDCError` | `dd_CheckModes:33` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `enumerate` | dd_EnumerateDisplayModes(mode, bpp, owner, option) | The GOLD start wants to know which resolutions it may offer. |
+| `enumerate` | dd_CheckModes(mode, bpp, owner, option) | The GOLD start wants to know which resolutions it may offer. |
 | `mode` | dd_EnumVideoModesCallback(desc, bpp) | DirectDraw reports one display mode. |
 | `end` | EnumDisplayModes returns | DirectDraw has reported every mode. |
 
@@ -68,7 +68,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `dd_present` | input | bool | 0 |  | dd_DD is already set when the function is entered. |
-| `driver_ok` | input | bool | 1 |  | dd_SelectDirectDrawDriver manages to create the DirectDraw object. |
+| `driver_ok` | input | bool | 1 |  | dd_CreateDD manages to create the DirectDraw object. |
 | `rgb` | input | bool | 1 |  | The reported mode has pixel format flag 0x40 (RGB). |
 | `depth_match` | input | bool | 1 |  | The reported mode has the requested bits per pixel. The GOLD start asks for 16. |
 | `width` | input | int | 800 |  | Width of the reported mode. |
@@ -83,12 +83,12 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `dd_EnumerateDisplayModes` | C source | RELOC | GOLD `0x0041d230` | [`Dd_vesa.c`](../../../../src/Develop/Units/dd_vesa/Dd_vesa.c) |
+| `dd_CheckModes` | C source | RELOC | GOLD `0x0041d230` | [`Dd_vesa.c`](../../../../src/Develop/Units/dd_vesa/Dd_vesa.c) |
 | `dd_EnumVideoModesCallback` | C source | RELOC | GOLD `0x0041d1c0` | [`Dd_vesa.c`](../../../../src/Develop/Units/dd_vesa/Dd_vesa.c) |
 
 ## Notes
 
 - The callback reads width at +0xc, height at +8, pixel format flags at +0x4c and bit count at +0x54 of the surface description (dd_EnumVideoModesCallback:3 to dd_EnumVideoModesCallback:11).
 - Only GOLD and GOLDDE have rows for these functions. GOLDTL and GOLDDETL use Direct3D 8 (d3_EnumerateDisplayAdapters) and have no such flags.
-- dd_SelectDirectDrawDriver (GOLD 0x0041cfb0, dd_SelectDirectDrawDriver:1) is summarized in the driver state and belongs to another slice.
-- Dd_vesa.c also holds dd_BuildGlyphIndexTable (GOLD 0x00418ce0), a fixed character to glyph index table without state.
+- dd_CreateDD (GOLD 0x0041cfb0, dd_CreateDD:1) is summarized in the driver state and belongs to another slice.
+- Dd_vesa.c also holds dd_InitFont (GOLD 0x00418ce0), a fixed character to glyph index table without state.

@@ -43,10 +43,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | begin | `fog_arg && depth_arg` | Fog and depth | The fog colour (state 0x22) is set, fog (0x1c) switched on and the depth buffer (state 7) set to the device's depth mode d3d_UsedCard.info.zmode. | `fog = 1`<br>`depth = 1`<br>`zwrite = !no_zwrite` | `BeginScene` `SetTexture` `SetRenderState` `d3d_LogResultError` | `d3d_BeginScene:47` |
-| 1 | any state | begin | `fog_arg` | Fog only | Fog is switched on, depth testing and depth writes are switched off. | `fog = 1`<br>`depth = 0`<br>`zwrite = 0` | `BeginScene` `SetTexture` `SetRenderState` `d3d_LogResultError` | `d3d_BeginScene:61` |
-| 2 | any state | begin | `depth_arg` | Depth only | Fog is switched off and the fog colour left as it was. The depth buffer is on. | `fog = 0`<br>`depth = 1`<br>`zwrite = !no_zwrite` | `BeginScene` `SetTexture` `SetRenderState` `d3d_LogResultError` | `d3d_BeginScene:72` |
-| 3 | any state | begin |  | No fog, no depth | The frame is drawn flat, without fog and without depth: later drawing covers earlier drawing. | `fog = 0`<br>`depth = 0`<br>`zwrite = 0` | `BeginScene` `SetTexture` `SetRenderState` `d3d_LogResultError` | `d3d_BeginScene:95` |
+| 0 | any state | begin | `fog_arg && depth_arg` | Fog and depth | The fog colour (state 0x22) is set, fog (0x1c) switched on and the depth buffer (state 7) set to the device's depth mode d3d_UsedCard.info.zmode. | `fog = 1`<br>`depth = 1`<br>`zwrite = !no_zwrite` | `BeginScene` `SetTexture` `SetRenderState` `dd_HandleDDCError` | `d3d_BeginScene:47` |
+| 1 | any state | begin | `fog_arg` | Fog only | Fog is switched on, depth testing and depth writes are switched off. | `fog = 1`<br>`depth = 0`<br>`zwrite = 0` | `BeginScene` `SetTexture` `SetRenderState` `dd_HandleDDCError` | `d3d_BeginScene:61` |
+| 2 | any state | begin | `depth_arg` | Depth only | Fog is switched off and the fog colour left as it was. The depth buffer is on. | `fog = 0`<br>`depth = 1`<br>`zwrite = !no_zwrite` | `BeginScene` `SetTexture` `SetRenderState` `dd_HandleDDCError` | `d3d_BeginScene:72` |
+| 3 | any state | begin |  | No fog, no depth | The frame is drawn flat, without fog and without depth: later drawing covers earlier drawing. | `fog = 0`<br>`depth = 0`<br>`zwrite = 0` | `BeginScene` `SetTexture` `SetRenderState` `dd_HandleDDCError` | `d3d_BeginScene:95` |
 
 ## Events
 
@@ -75,5 +75,5 @@ stateDiagram-v2
 
 - Every call also clears texture stage 0 and sets the alpha test: reference 0xbf (state 0x18) and function 5, greater (state 0x19). Pixels with alpha of 191 or less are discarded where alpha testing is enabled.
 - Render state numbers follow the DirectX 6 enum: 7 ZENABLE, 0xe ZWRITEENABLE, 0x18 ALPHAREF, 0x19 ALPHAFUNC, 0x1c FOGENABLE, 0x22 FOGCOLOR. The vtable slots (9, 38, 22) are read as BeginScene, SetTexture, SetRenderState of IDirect3DDevice3. The interface was not confirmed from a type definition.
-- Each failing call is logged through d3d_LogResultError with original line numbers 0x4cb to 0x4d5.
+- Each failing call is logged through dd_HandleDDCError with original line numbers 0x4cb to 0x4d5.
 - d3d_SetBlendAndAlphaState, the reader of d3d_AlternateBlend and d3d_BlendDisablesZWrite, is not covered by this machine.

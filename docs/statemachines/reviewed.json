@@ -643,7 +643,6 @@
  "dd-display-mode-release",
  "dd-driver-enumeration",
  "dd-gold-display-mode-setup",
- "dd-gold-drawing-buffer",
  "dd-gold-frame-present",
  "dd-gold-present-dispatch",
  "dd-gold-surface-lock-retry",

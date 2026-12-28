@@ -65,14 +65,14 @@ stateDiagram-v2
 | 1 | Version | step |  | Basic fields | The format version is known. |  | `m_alloc` | `ls_LoadSavegameHeader:21` |
 | 2 | Basic fields | step | `!read_ok` | Read failed | The file ends inside the basic fields. | `ret = 0` |  | `ls_LoadSavegameHeader:22` |
 | 3 | Basic fields | step | `version >= 0x10028` | Session fields | The file is new enough to hold session fields and a preview. |  |  | `ls_LoadSavegameHeader:39` |
-| 4 | Basic fields | step |  | Tail fields | A very old file has neither session fields nor a preview. |  | `m_free_debug` | `ls_LoadSavegameHeader:107` |
+| 4 | Basic fields | step |  | Tail fields | A very old file has neither session fields nor a preview. |  | `m_free_debug` | `ls_LoadSavegameHeader:106` |
 | 5 | Session fields | step | `!read_ok` | Read failed | The file ends inside the session fields. | `ret = 0` |  | `ls_LoadSavegameHeader:40` |
 | 6 | Session fields | step |  | Preview picture | The session fields are read. |  |  | `ls_LoadSavegameHeader:94` |
 | 7 | Preview picture | step | `!read_ok` | Read failed | The file ends inside the preview picture. | `ret = 0` |  | `ls_LoadSavegameHeader:94` |
-| 8 | Preview picture | step |  | Tail fields | The preview is stored in ls_SavePreviewPixels (client only). |  | `d2_PackColorForPixelFormat` `m_free_debug` | `ls_LoadSavegameHeader:107` |
-| 9 | Tail fields | step | `version < 0x10025` | Version too old | The game no longer reads this format. | `ret = 0` |  | `ls_LoadSavegameHeader:110` |
-| 10 | Tail fields | step | `!read_ok` | Read failed | The file ends inside the tail fields. | `ret = 0` |  | `ls_LoadSavegameHeader:114` |
-| 11 | Tail fields | step |  | Header read | Everything about the savegame is known: version, title, options and preview picture. | `ret = 1` |  | `ls_LoadSavegameHeader:134` |
+| 8 | Preview picture | step |  | Tail fields | The preview is stored in ls_SavePreviewPixels (client only). |  | `dd_Colword` `m_free_debug` | `ls_LoadSavegameHeader:106` |
+| 9 | Tail fields | step | `version < 0x10025` | Version too old | The game no longer reads this format. | `ret = 0` |  | `ls_LoadSavegameHeader:109` |
+| 10 | Tail fields | step | `!read_ok` | Read failed | The file ends inside the tail fields. | `ret = 0` |  | `ls_LoadSavegameHeader:113` |
+| 11 | Tail fields | step |  | Header read | Everything about the savegame is known: version, title, options and preview picture. | `ret = 1` |  | `ls_LoadSavegameHeader:133` |
 
 ## Events
 
@@ -98,5 +98,5 @@ stateDiagram-v2
 ## Notes
 
 - Field meanings come from users of the header: ls_LoadNetworkSaveHeader reads +0x31 as player count, +0x40 and +0x50 as first and last name, +0x60, +0x63, +0x64 and +0x6c as session settings. ls_RecvGame, ls_WaitAndLoadNetSave and ServerMainThread test the flag byte at +4 with 2 and 4. Other fields are not named.
-- Every early return 0 before ls_LoadSavegameHeader:107 leaves the 0xe100 byte scratch buffer allocated.
+- Every early return 0 before ls_LoadSavegameHeader:106 leaves the 0xe100 byte scratch buffer allocated.
 - The server build allocates with the tag "ls:tmp" and has no pixel conversion (ls_LoadSavegameHeader:3). SERVERDE 0x100111a0, GOLD 0x0051cf10 and GOLDDETL 0x0050b180 build the same function.

@@ -2291,7 +2291,7 @@ void DrawPolys_D3D(void)
 				surface = texture->surface;
 				d3d_LastResult = ((D3D_SET_TEXTURE) (*(void***) d3d_Device)[38])(d3d_Device, 0, surface);
 				if (d3d_LastResult != 0) {
-					d3d_LogResultError(
+					dd_HandleDDCError(
 						"D:\\develop\\Units\\d3\\d3_engine.c",
 						0x4c3,
 						"d3d_Device->lpVtbl->SetTexture(d3d_Device, 0, oldtext)"
@@ -2467,8 +2467,8 @@ void DrawPolys_D3D(void)
 /* Rasterizer by mode; the renderer uses 3 for blended textures and 4 otherwise. */
 void (*d3_SoftwareRasterizers[6])(D3_QUEUE_TRIANGLE* triangle);
 
-char dd_LockDrawingBufferWithWait(void);
-void dd_UnlockDrawingBuffer(void);
+char dd_StartDrawingNoSysLock(void);
+void dd_StopDrawing(void);
 
 /* Draws the sorted queue from the last entry to the first. */
 /* ADDRESS: GOLD 0x0043b080 */
@@ -2491,7 +2491,7 @@ void DrawPolys_Software(void)
 	int i;
 
 	d3_TextureSwitchCount = 0;
-	dd_LockDrawingBufferWithWait();
+	dd_StartDrawingNoSysLock();
 	for (i = d3_PolyListCount - 1; i >= 0; i--) {
 		mode = 4;
 #if defined(REBREW_GOLD)
@@ -2624,7 +2624,7 @@ void DrawPolys_Software(void)
 			d3_SoftwareRasterizers[mode](&clipped);
 		}
 	}
-	dd_UnlockDrawingBuffer();
+	dd_StopDrawing();
 }
 
 /* --- SortPolys.c --- */
@@ -3647,9 +3647,9 @@ typedef struct {
 
 void d2_NoOp(void);
 int rand(void);
-char dd_SelectDirectDrawDriver(int mode, int driver, int a2, int a3);
-char dd_InitDisplayMode(unsigned int w, unsigned int h, int driver, int mode, int a2, int a3, unsigned char flags);
-void dd_SetSoftwareClipRect(int x0, int y0, int x1, int y1);
+char dd_CreateDD(int mode, int driver, int a2, int a3);
+char dd_Init(unsigned int w, unsigned int h, int driver, int mode, int a2, int a3, unsigned char flags);
+void dd_SetClippingWindow(int x0, int y0, int x1, int y1);
 void d3_InitSineTable(int count, int lights);
 void d3_InitFloorTileRenderer(int a, unsigned int b, unsigned char c, unsigned char d);
 void d3_InitShadowSystem(int bpp, int a, int b, int c, int d, int e, int f);
@@ -3773,7 +3773,7 @@ char d3_Init(D3C_52_D3_INIT_CONFIG* cfg, int window, int instance)
 		(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).useD3D = 0;
 	}
 	if ((*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).mode != 0) {
-		if (!dd_SelectDirectDrawDriver(
+		if (!dd_CreateDD(
 				(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).mode,
 				(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).driver,
 				window,
@@ -3792,7 +3792,7 @@ char d3_Init(D3C_52_D3_INIT_CONFIG* cfg, int window, int instance)
 			d3_HardwareAvailable = 0;
 		}
 	}
-	if (!dd_InitDisplayMode(
+	if (!dd_Init(
 			(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).w,
 			(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).h,
 			(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).driver,
@@ -3810,7 +3810,7 @@ char d3_Init(D3C_52_D3_INIT_CONFIG* cfg, int window, int instance)
 	D3_DEFAULT_EFFECT_MATERIAL = 6;
 	*(char*) ((char*) &D3_DEFAULT_EFFECT_MATERIAL + 0x4) = 0;
 	*(char*) ((char*) &D3_DEFAULT_EFFECT_MATERIAL + 0x5) = 0;
-	dd_SetSoftwareClipRect(
+	dd_SetClippingWindow(
 		(int) (*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).cw,
 		(int) (*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).ch,
 		(int) ((*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).cw +
@@ -4169,7 +4169,7 @@ void d3_EvictManagedTexturesDiscarded(void)
 
 	d3d_LastResult = (*(int(__stdcall**)(void*))(*(char**) d3d_D3D + 0x2c))(d3d_D3D);
 	if (d3d_LastResult != 0) {
-		d3d_LogResultError(0, 0, "d3d_D3D->lpVtbl->EvictManagedTextures(d3d_D3D)");
+		dd_HandleDDCError(0, 0, "d3d_D3D->lpVtbl->EvictManagedTextures(d3d_D3D)");
 	}
 }
 #endif
@@ -4267,7 +4267,7 @@ void d3_DestroySkySystem(void);
 void d3_ShutdownFloorTiles(void);
 void d3_ResetGeometryScratchState(void);
 void d3d_ReleaseRenderDevice(void);
-void dd_ReleaseDisplayResources(void);
+void dd_Close(void);
 
 /* ADDRESS: GOLD 0x0043c240 */
 /* ADDRESS: GOLDDE 0x0043c240 */
@@ -4367,7 +4367,7 @@ void d3_Close(void)
 	if (d3_HardwareAvailable != 0) {
 		d3d_ReleaseRenderDevice();
 	}
-	dd_ReleaseDisplayResources();
+	dd_Close();
 }
 #else
 typedef struct {
@@ -6663,7 +6663,7 @@ typedef void (*BeginPassFn)(unsigned char, int, char);
 #ifdef REBREW_GOLD
 
 void d3_ClearViewport(void);
-void d3_ClearSoftwareViewport(void*, unsigned char, unsigned char, unsigned char);
+void dd_EraseBack(void*, unsigned char, unsigned char, unsigned char);
 typedef struct FLOOR FLOOR;
 void d3_RenderFloor(FLOOR* floor, unsigned char animate);
 void d3_CollectFlaggedObjects(void);
@@ -6707,7 +6707,7 @@ void d3_Draw(unsigned int pass, int overlay)
 		((void (*)(void*)) d3_ClearViewport)(d3_RootData.d3_ViewportRect);
 	}
 	else {
-		d3_ClearSoftwareViewport(
+		dd_EraseBack(
 			d3_RootData.d3_ViewportRect,
 			((unsigned int) d3_FogColor >> 16) & 0xff,
 			((unsigned int) d3_FogColor >> 8) & 0xff,
