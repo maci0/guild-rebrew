@@ -2283,7 +2283,7 @@ instruction, and edition differences.
 
 - The reset is read from the GoldTL bytes of main_RunGameLoop. The setters are in main_RunFrameLoop, which is RELOC.
 - One more writer: d2_ShowEndRoundDialog (GOLDTL 0x538480, RELOC) runs form "Runde beenden" and, when the player picks button 2, sets main_RoundEndRequested to 1 (write at 0x005384e5) and unwinds to main_RunGameLoop (d2_ShowEndRoundDialog:18). The source tree has no caller, and a byte scan of GoldTL finds no call, jump or pointer to 0x00538480 outside the function itself, so this writer is probably never reached.
-- The clock is resumed by main_RunGameLoop in its round end (tb_SetCallbackPaused(gm_AdvanceGameClock, 0) at 0x5445b1), only on the offline path.
+- The clock is resumed by main_RunGameLoop in its round end (tb_PauseFunction(gm_AdvanceGameClock, 0) at 0x5445b1), only on the offline path.
 - Direct writes in GoldTL: set to 1 at 0x00537c0f and 0x00537e2a (main_RunFrameLoop) and 0x005384e5 (d2_ShowEndRoundDialog), cleared at 0x00544403 (main_RunGameLoop).
 
 ### [Round loop of a session](machines/app/app-round-loop.md)
@@ -5817,7 +5817,7 @@ instruction, and edition differences.
 
 ### [Engine runtime bring-up and teardown](machines/runtime/runtime-engine-lifecycle.md)
 
-- main_InitRuntime ignores the return values of tr_AllocTraceBuffer, vfs_init and tb_StartTimer.
+- main_InitRuntime ignores the return values of tr_AllocTraceBuffer, vfs_init and tb_Open.
 - main_CreateGameWindowAndDevice runs a partial teardown of its own when the Direct3D device cannot be created: m_ShutdownAllocator and ShutdownClientLogAndErrorHandler only (main_CreateGameWindowAndDevice:90). See runtime-display-setup.
 - The files main_InitRuntime and main_ShutdownClientSubsystems sit under Units/m_alloc and Units/vfs because of their address, they are client start code.
 
@@ -6015,7 +6015,7 @@ instruction, and edition differences.
 - The message "tb_OpenFunction: Too many TimeBaseProcs" cannot be reached: the loop stops at i == 32 and the test is i > 32 (tb_OpenFunction:6 to tb_OpenFunction:8).
 - tb_CloseFunction leaves the pause flag as it is. tb_OpenFunction clears it when the entry is reused.
 - tb_OpenFunction: GOLD 0x0042e970, GOLDDE 0x0042e970, GOLDTL 0x0042de90 and GOLDDETL 0x00427c60.
-- tb_CloseFunction and tb_SetCallbackPaused live under DieGildeAddOn/game and are used here because they write the same table.
+- tb_CloseFunction and tb_PauseFunction live under DieGildeAddOn/game and are used here because they write the same table.
 
 ### [Time base tick](machines/runtime/runtime-tb-timer-tick.md)
 
@@ -6024,9 +6024,9 @@ instruction, and edition differences.
 
 ### [Time base timer lifecycle](machines/runtime/runtime-tb-timer-lifecycle.md)
 
-- tb_StartTimer has no guard against a second start. It would arm another event and overwrite the id.
-- In one-shot mode tb_TimerCallback arms the next event itself and stores the new id in tb_TimerId (tb_TimerCallback:38). If timeSetEvent fails there the id becomes 0 and the clock stops; the client starts the timer periodic (main_InitRuntime:16), so this path is not used.
-- tb_StartTimer: GOLD 0x0042e8c0, GOLDDE 0x0042e8c0, GOLDTL 0x0042dde0 and GOLDDETL 0x00427bb0.
+- tb_Open has no guard against a second start. It would arm another event and overwrite the id.
+- In one-shot mode tb_TimerEvent arms the next event itself and stores the new id in tb_TimerId (tb_TimerEvent:37). If timeSetEvent fails there the id becomes 0 and the clock stops; the client starts the timer periodic (main_InitRuntime:16), so this path is not used.
+- tb_Open: GOLD 0x0042e8c0, GOLDDE 0x0042e8c0, GOLDTL 0x0042dde0 and GOLDDETL 0x00427bb0.
 
 ### [Tracked allocator lifecycle](machines/runtime/runtime-m-alloc-heap-lifecycle.md)
 
@@ -6614,7 +6614,7 @@ instruction, and edition differences.
 - GOLD 0x004d8e20 has 7089 bytes, GOLDTL 0x004da690 has 7057; GOLDDETL is at 0x004c7160. In the GOLDTL listing the order of all 224 calls matches the C body.
 - Read from the GOLDTL listing: the vote compare (0x004db33a, signed, yes > no), the candidate scan (0x004db87e to 0x004db91b), the voter count (0x004db7dc to 0x004db833), the route on candidates == 1 (0x004dbb07) and voters == 0 (0x004dbbe5), the per voter texts (0x004db0e0 to 0x004db32c and 0x004dbd3a to 0x004dbea5), the maximum and tie search (0x004dbeab to 0x004dbed9) and every amt_SendOfficeCommand call. Still unknown: what the voter record field +4 (values 1 and 2, written by cut_RunTurnRound, which was not read) stands for.
 - Slot status 2 is a pending dismissal motion (amt_IsCandidateInOffice accepts only status 2) and status 3 an office open for applications. Office command x1 is the new slot status written by amt_ApplyOfficeAssignment (aemter.c, SERVER EXACT): 3 vacates the office (amt_VacateOfficeSlot sends the same 3 with no entity), 1 sets the holder (amt_AssignOfficeHolder sends 1 with the entity as the second argument), 4 is the empty status that function also writes when an office loses its holder or its last applicant.
-- cut_WaitMilliseconds takes milliseconds: it waits until gm_GameTicks reaches start + value / 14 (cut_WaitMilliseconds:13), and gm_GameTicks advances once per call of the 14 ms periodic timer (tb_StartTimer(0xe, 0) in main_InitRuntime:16, tb_TimerCallback:34). 0x3e8, 0x9c4 and 0xfa0 are 1 s, 2.5 s and 4 s. The wait is skipped when cut_SkipMode is set, and slow motion stretches it 20 times.
+- cut_WaitMilliseconds takes milliseconds: it waits until gm_GameTicks reaches start + value / 14 (cut_WaitMilliseconds:13), and gm_GameTicks advances once per call of the 14 ms periodic timer (tb_Open(0xe, 0) in main_InitRuntime:16, tb_TimerEvent:33). 0x3e8, 0x9c4 and 0xfa0 are 1 s, 2.5 s and 4 s. The wait is skipped when cut_SkipMode is set, and slow motion stretches it 20 times.
 
 ### [Council vote dialog](machines/ui/ui-d2-council-vote-dialog.md)
 

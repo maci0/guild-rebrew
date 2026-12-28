@@ -600,8 +600,8 @@ extern unsigned char d3_FloorTextureMipLevel;
 void d3q_Delete(int);
 int main_RunFrameLoop(int, int);
 unsigned char* d2_StartScreenFade(int, int, int, int, int, int, int);
-int tb_IsCallbackPaused(int);
-void tb_SetCallbackPaused(int, int);
+int tb_FunctionPaused(int);
+void tb_PauseFunction(int, int);
 int d3sm_CreateMap(Device*, int, int);
 int gm_GetEntityUiFlags(int a, char* table, char* record, int mode);
 int evt_CallScriptFunction(void* handle, int a, ...);
@@ -1278,8 +1278,8 @@ void init_LoadObjektScene(int objectTypeIndex)
 		d2_ClearScreen();
 		progressCallback = (int) d2_UpdateProgressOverlay;
 	}
-	if ((gm_ClientModeFlags & 8) && !tb_IsCallbackPaused((int) gm_AdvanceGameClock)) {
-		tb_SetCallbackPaused((int) gm_AdvanceGameClock, 1);
+	if ((gm_ClientModeFlags & 8) && !tb_FunctionPaused((int) gm_AdvanceGameClock)) {
+		tb_PauseFunction((int) gm_AdvanceGameClock, 1);
 		clockPausedHere = 1;
 	}
 	if (((signed char*) init_SceneContextIndices)[objectTypeIndex] == -1) {
@@ -1298,7 +1298,7 @@ void init_LoadObjektScene(int objectTypeIndex)
 			d3_SelectSceneContext(savedContext, 0);
 		}
 		if ((gm_ClientModeFlags & 8) != 0 && clockPausedHere != 0) {
-			tb_SetCallbackPaused((int) gm_AdvanceGameClock, 0);
+			tb_PauseFunction((int) gm_AdvanceGameClock, 0);
 		}
 		return;
 	}
@@ -1359,7 +1359,7 @@ void init_LoadObjektScene(int objectTypeIndex)
 		}
 	}
 	if ((gm_ClientModeFlags & 8) != 0 && clockPausedHere != 0) {
-		tb_SetCallbackPaused((int) gm_AdvanceGameClock, 0);
+		tb_PauseFunction((int) gm_AdvanceGameClock, 0);
 	}
 }
 
@@ -1403,8 +1403,8 @@ void init_LoadObjektScene(int objectTypeIndex)
 		d2_ReleaseOverlaySprite((char*) fadeSprite);
 		progressCallback = (int) d2_UpdateProgressOverlay;
 	}
-	if ((gm_ClientModeFlags & 8) && !tb_IsCallbackPaused((TIMER_CALLBACK) gm_AdvanceGameClock)) {
-		tb_SetCallbackPaused((TIMER_CALLBACK) gm_AdvanceGameClock, 1);
+	if ((gm_ClientModeFlags & 8) && !tb_FunctionPaused((TIMER_CALLBACK) gm_AdvanceGameClock)) {
+		tb_PauseFunction((TIMER_CALLBACK) gm_AdvanceGameClock, 1);
 		clockPausedHere = 1;
 	}
 	if (init_SceneContextIndices[objectTypeIndex] == -1) {
@@ -1423,7 +1423,7 @@ void init_LoadObjektScene(int objectTypeIndex)
 			d3_SelectSceneContext(savedContext, 0);
 		}
 		if ((gm_ClientModeFlags & 8) != 0 && clockPausedHere != 0) {
-			tb_SetCallbackPaused((TIMER_CALLBACK) gm_AdvanceGameClock, 0);
+			tb_PauseFunction((TIMER_CALLBACK) gm_AdvanceGameClock, 0);
 		}
 		return;
 	}
@@ -1478,7 +1478,7 @@ void init_LoadObjektScene(int objectTypeIndex)
 		}
 	}
 	if ((gm_ClientModeFlags & 8) != 0 && clockPausedHere != 0) {
-		tb_SetCallbackPaused((TIMER_CALLBACK) gm_AdvanceGameClock, 0);
+		tb_PauseFunction((TIMER_CALLBACK) gm_AdvanceGameClock, 0);
 	}
 }
 
@@ -1523,8 +1523,8 @@ void init_LoadGebaeudeScene(int prototypeIndex)
 	saved = d3_CurrentContextIndex;
 	progress = 0;
 	restore = 0;
-	if ((gm_ClientModeFlags & 8) != 0 && !((int (*)(void*)) tb_IsCallbackPaused)((void*) ((int) gm_AdvanceGameClock))) {
-		((int (*)(void*, int)) tb_SetCallbackPaused)((void*) ((int) gm_AdvanceGameClock), 1);
+	if ((gm_ClientModeFlags & 8) != 0 && !((int (*)(void*)) tb_FunctionPaused)((void*) ((int) gm_AdvanceGameClock))) {
+		((int (*)(void*, int)) tb_PauseFunction)((void*) ((int) gm_AdvanceGameClock), 1);
 		restore = 1;
 	}
 	p = (char*) (((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[prototypeIndex].category +
@@ -1560,7 +1560,7 @@ void init_LoadGebaeudeScene(int prototypeIndex)
 		if (!((char (*)(char*, void*, int)) d3_LoadScene)(name, 0, progress)) {
 			d3_SelectSceneContext(saved, 0);
 			if ((gm_ClientModeFlags & 8) != 0 && restore != 0) {
-				((int (*)(void*, int)) tb_SetCallbackPaused)((void*) ((int) gm_AdvanceGameClock), 0);
+				((int (*)(void*, int)) tb_PauseFunction)((void*) ((int) gm_AdvanceGameClock), 0);
 			}
 			return;
 		}
@@ -1574,13 +1574,13 @@ void init_LoadGebaeudeScene(int prototypeIndex)
 		*p = v;
 		d3_SelectSceneContext(saved, 0);
 		if ((gm_ClientModeFlags & 8) != 0 && restore != 0) {
-			((int (*)(void*, int)) tb_SetCallbackPaused)((void*) ((int) gm_AdvanceGameClock), 0);
+			((int (*)(void*, int)) tb_PauseFunction)((void*) ((int) gm_AdvanceGameClock), 0);
 		}
 		return;
 	}
 	if (!d3_SceneCtxData.d3_Universes[*p * 0x3e0 + 0x3d5]) {
 		if ((gm_ClientModeFlags & 8) != 0 && restore != 0) {
-			((int (*)(void*, int)) tb_SetCallbackPaused)((void*) ((int) gm_AdvanceGameClock), 0);
+			((int (*)(void*, int)) tb_PauseFunction)((void*) ((int) gm_AdvanceGameClock), 0);
 		}
 		return;
 	}
@@ -1610,7 +1610,7 @@ void init_LoadGebaeudeScene(int prototypeIndex)
 	if (!((char (*)(char*, void*, int)) d3_LoadScene)(name, 0, progress)) {
 		d3_SelectSceneContext(saved, 0);
 		if ((gm_ClientModeFlags & 8) != 0 && restore != 0) {
-			((int (*)(void*, int)) tb_SetCallbackPaused)((void*) ((int) gm_AdvanceGameClock), 0);
+			((int (*)(void*, int)) tb_PauseFunction)((void*) ((int) gm_AdvanceGameClock), 0);
 		}
 		return;
 	}
@@ -1647,7 +1647,7 @@ void init_LoadGebaeudeScene(int prototypeIndex)
 	d3_SceneCtxData.d3_Universes[*p * 0x3e0 + 0x3d5] = 0;
 	d3_SelectSceneContext(saved, 0);
 	if ((gm_ClientModeFlags & 8) != 0 && restore != 0) {
-		((int (*)(void*, int)) tb_SetCallbackPaused)((void*) ((int) gm_AdvanceGameClock), 0);
+		((int (*)(void*, int)) tb_PauseFunction)((void*) ((int) gm_AdvanceGameClock), 0);
 	}
 }
 
@@ -1672,8 +1672,8 @@ void init_LoadGebaeudeScene(int prototypeIndex)
 	saved = d3_CurrentContextIndex;
 	progress = 0;
 	restore = 0;
-	if ((gm_ClientModeFlags & 8) != 0 && !tb_IsCallbackPaused((void*) ((int) gm_AdvanceGameClock))) {
-		tb_SetCallbackPaused((void*) ((int) gm_AdvanceGameClock), 1);
+	if ((gm_ClientModeFlags & 8) != 0 && !tb_FunctionPaused((void*) ((int) gm_AdvanceGameClock))) {
+		tb_PauseFunction((void*) ((int) gm_AdvanceGameClock), 1);
 		restore = 1;
 	}
 	p = (char*) (((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[prototypeIndex].category +
@@ -1708,7 +1708,7 @@ void init_LoadGebaeudeScene(int prototypeIndex)
 		if (!((char (*)(char*, void*, int)) d3_LoadScene)(name, 0, progress)) {
 			d3_SelectSceneContext(saved, 0);
 			if ((gm_ClientModeFlags & 8) != 0 && restore != 0) {
-				tb_SetCallbackPaused((void*) ((int) gm_AdvanceGameClock), 0);
+				tb_PauseFunction((void*) ((int) gm_AdvanceGameClock), 0);
 			}
 			return;
 		}
@@ -1722,13 +1722,13 @@ void init_LoadGebaeudeScene(int prototypeIndex)
 		*p = v;
 		d3_SelectSceneContext(saved, 0);
 		if ((gm_ClientModeFlags & 8) != 0 && restore != 0) {
-			tb_SetCallbackPaused((void*) ((int) gm_AdvanceGameClock), 0);
+			tb_PauseFunction((void*) ((int) gm_AdvanceGameClock), 0);
 		}
 		return;
 	}
 	if (!d3_SceneCtxData.d3_Universes[*p * 0x3dc + 0x3d5]) {
 		if ((gm_ClientModeFlags & 8) != 0 && restore != 0) {
-			tb_SetCallbackPaused((void*) ((int) gm_AdvanceGameClock), 0);
+			tb_PauseFunction((void*) ((int) gm_AdvanceGameClock), 0);
 		}
 		return;
 	}
@@ -1757,7 +1757,7 @@ void init_LoadGebaeudeScene(int prototypeIndex)
 	if (!((char (*)(char*, void*, int)) d3_LoadScene)(name, 0, progress)) {
 		d3_SelectSceneContext(saved, 0);
 		if ((gm_ClientModeFlags & 8) != 0 && restore != 0) {
-			tb_SetCallbackPaused((void*) ((int) gm_AdvanceGameClock), 0);
+			tb_PauseFunction((void*) ((int) gm_AdvanceGameClock), 0);
 		}
 		return;
 	}
@@ -1794,7 +1794,7 @@ void init_LoadGebaeudeScene(int prototypeIndex)
 	d3_SceneCtxData.d3_Universes[*p * 0x3dc + 0x3d5] = 0;
 	d3_SelectSceneContext(saved, 0);
 	if ((gm_ClientModeFlags & 8) != 0 && restore != 0) {
-		tb_SetCallbackPaused((void*) ((int) gm_AdvanceGameClock), 0);
+		tb_PauseFunction((void*) ((int) gm_AdvanceGameClock), 0);
 	}
 }
 

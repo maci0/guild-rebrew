@@ -6856,7 +6856,7 @@ void cut_PauseWorldAndCharacters(void)
 {
 	char** p;
 
-	tb_SetCallbackPaused(gm_AdvanceGameClock, 1);
+	tb_PauseFunction(gm_AdvanceGameClock, 1);
 	for (p = ((char**) ch_Storage.ch_CharacterSlots); (int) p < (int) (((char**) ch_Storage.ch_CharacterSlots) + 0x300);
 		 p++) {
 		if (*p != 0 && (*(unsigned char*) (*p + 0x8c) & 4) == 0) {
@@ -6865,7 +6865,7 @@ void cut_PauseWorldAndCharacters(void)
 	}
 }
 #else
-int tb_SetCallbackPaused(TIMER_CALLBACK callback, int paused);
+int tb_PauseFunction(TIMER_CALLBACK callback, int paused);
 int ch_SetAnimationPaused(void*, int);
 
 /* ADDRESS: GOLD 0x004e3fe0 */
@@ -6874,7 +6874,7 @@ void gm_PauseGameSimulation(void)
 {
 	int p;
 
-	tb_SetCallbackPaused(gm_AdvanceGameClock, 1);
+	tb_PauseFunction(gm_AdvanceGameClock, 1);
 	for (p = (int) ch_Storage.ch_CharacterSlots; p < ((int) ch_Storage.ch_CharacterSlots + 0xc00); p += 4) {
 		int n;
 
@@ -6894,7 +6894,7 @@ void gm_ResumeGame(void)
 {
 	char** p;
 
-	tb_SetCallbackPaused(gm_AdvanceGameClock, 0);
+	tb_PauseFunction(gm_AdvanceGameClock, 0);
 	for (p = ((char**) ch_Storage.ch_CharacterSlots); (int) p < (int) (((char**) ch_Storage.ch_CharacterSlots) + 0x300);
 		 p++) {
 		if (*p != 0 && (*(unsigned char*) (*p + 0x8c) & 4) != 0) {
@@ -6909,7 +6909,7 @@ void gm_ResumeGameSimulation(void)
 {
 	int p;
 
-	tb_SetCallbackPaused(gm_AdvanceGameClock, 0);
+	tb_PauseFunction(gm_AdvanceGameClock, 0);
 	for (p = (int) ch_Storage.ch_CharacterSlots; p < ((int) ch_Storage.ch_CharacterSlots + 0xc00); p += 4) {
 		int n;
 

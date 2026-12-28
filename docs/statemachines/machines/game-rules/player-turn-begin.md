@@ -85,7 +85,7 @@ stateDiagram-v2
 | 5 | First network sync | automatic | `net_game` | Waiting for network sync | A network game waits for the other players. |  | `sv_WaitForNetworkSync` | `0x0054016a` |
 | 6 | First network sync | automatic |  | Round summary and sys message 0 | A single player game goes straight on: deal summary, daylight for the season, richest person, and the round start message to the host. |  | `gm_BuildDealSummary` `gm_UpdateDaylightSchedule` `gm_QuerySeason` `gm_FindRichestEntity` `cm_RequestSysMessage` | `0x00540187` |
 | 7 | Waiting for network sync | sync-done |  | Round summary and sys message 0 | All players are in step. The deal summary, daylight and richest person are computed and the round start message is sent. |  | `gm_BuildDealSummary` `gm_UpdateDaylightSchedule` `gm_QuerySeason` `gm_FindRichestEntity` `cm_RequestSysMessage` | `0x00540187` |
-| 8 | Round summary and sys message 0 | command-done |  | Ensure standing actions | The host has stamped the round start time. The game clock is paused while the player reads the scroll. | `clock_paused = 1` | `cm_GetCommandStatus` `cm_StepCommandQueue` `tb_SetCallbackPaused` | `0x00540209` |
+| 8 | Round summary and sys message 0 | command-done |  | Ensure standing actions | The host has stamped the round start time. The game clock is paused while the player reads the scroll. | `clock_paused = 1` | `cm_GetCommandStatus` `cm_StepCommandQueue` `tb_PauseFunction` | `0x00540209` |
 | 9 | Ensure standing actions | automatic | `cut_ready` | Round scroll open | The standing actions are in place and the round scroll opens. It lists opening hours, the player's value at +0x190 and action points (+0x194), each of his pending events and up to 9 deal summary lines. |  | `he_StartHandlungSearch` `cm_SendCopyEntityData` `d2_SetFormVisibility` `d2_ToggleActionPopupBar` `d2_CreateScrollPerga` `io_AppendText` | `0x00540600` |
 | 10 | Ensure standing actions | automatic |  | Settle costs and queue events | cut_ready is zero, so the round scroll is skipped. |  | `he_StartHandlungSearch` `cm_SendCopyEntityData` `d2_SetFormVisibility` `d2_ToggleActionPopupBar` | `0x005405eb` |
 | 11 | Round scroll open | accept |  | Fade after scroll | The player closes the scroll with its button or the Enter key. |  | `d2_StartScreenFade` | `0x0054087c` |
@@ -119,7 +119,7 @@ stateDiagram-v2
 | `ev85` | input | bool | 0 |  | he_Event0x85Enabled (0x007747f0). |
 | `hints` | input | bool | 1 |  | io_OptHints, the game option that enables hint messages. |
 | `mission` | input | int | -1 | -1..5 | gm_SelectedMissionIndex (0x006a3440). -1 means no mission, 5 a mission without a mission action. |
-| `clock_paused` | output | bool | 0 |  | tb_SetCallbackPaused(gm_AdvanceGameClock, 1) was called: the game clock stands still. |
+| `clock_paused` | output | bool | 0 |  | tb_PauseFunction(gm_AdvanceGameClock, 1) was called: the game clock stands still. |
 | `history_due` | output | bool | 0 |  | hst_DueHistoryScrollActive (0x01007cd0): a history scroll may be shown this round. |
 
 ## Sources

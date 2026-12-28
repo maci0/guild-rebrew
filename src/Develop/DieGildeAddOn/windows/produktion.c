@@ -1654,7 +1654,7 @@ void d3_AnimateObjectTransform(char*, float*, float*, int, int);
 extern char gm_InWorldHud;
 extern int d2_InfoPanelBuildBtnId;
 void d3_SnapCameraToEntity(int entity);
-void tb_SetCallbackPaused(int callback, int paused);
+void tb_PauseFunction(int callback, int paused);
 EVT_SCRIPT_RECORD* evt_FindScriptById(int recordId);
 int evt_RequestScriptExit(int script);
 void gm_UpdateBuildingSmokeEffect(int building);
@@ -5816,7 +5816,7 @@ void d2_RunWorldHudLoop(void)
 	}
 	snd_PlayMarketAmbient();
 	state = 0;
-	tb_SetCallbackPaused((int) gm_AdvanceGameClock, 0);
+	tb_PauseFunction((int) gm_AdvanceGameClock, 0);
 	loopOrEntity = main_RunFrameLoop((int) d2_RunWorldHudLoop, 0x67fff);
 	while (loopOrEntity) {
 		main_BaseFrameLoopDepth = main_FrameLoopDepth;

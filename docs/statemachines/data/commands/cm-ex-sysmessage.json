@@ -295,8 +295,8 @@
         "status = 1"
       ],
       "calls": [
-        "tb_IsCallbackPaused",
-        "tb_SetCallbackPaused"
+        "tb_FunctionPaused",
+        "tb_PauseFunction"
       ],
       "src": "0x004c960a",
       "doc": "All clients set their game clock to the host's time."

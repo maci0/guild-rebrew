@@ -2726,9 +2726,9 @@
 <rect x="227" y="804" width="9" height="9" rx="1.5" fill="#e3b44b"><title>sbs_PlaySample</title></rect>
 <rect x="238" y="804" width="9" height="9" rx="1.5" fill="#e3b44b"><title>sbs_WriteSampleBank</title></rect>
 <rect x="249" y="804" width="9" height="9" rx="1.5" fill="#e3b44b"><title>snd_ReleaseAllSampleBanks</title></rect>
-<rect x="260" y="804" width="9" height="9" rx="1.5" fill="#e3b44b"><title>tb_OpenFunction</title></rect>
-<rect x="271" y="804" width="9" height="9" rx="1.5" fill="#e3b44b"><title>tb_StartTimer</title></rect>
-<rect x="282" y="804" width="9" height="9" rx="1.5" fill="#e3b44b"><title>tb_TimerCallback</title></rect>
+<rect x="260" y="804" width="9" height="9" rx="1.5" fill="#e3b44b"><title>tb_Open</title></rect>
+<rect x="271" y="804" width="9" height="9" rx="1.5" fill="#e3b44b"><title>tb_OpenFunction</title></rect>
+<rect x="282" y="804" width="9" height="9" rx="1.5" fill="#e3b44b"><title>tb_TimerEvent</title></rect>
 <rect x="293" y="804" width="9" height="9" rx="1.5" fill="#e3b44b"><title>txt_FindTextBank</title></rect>
 <rect x="304" y="804" width="9" height="9" rx="1.5" fill="#e3b44b"><title>txt_LoadTextPointerTable</title></rect>
 <rect x="315" y="804" width="9" height="9" rx="1.5" fill="#e3b44b"><title>txt_OpenText</title></rect>
@@ -3062,10 +3062,10 @@
 <rect x="491" y="848" width="9" height="9" rx="1.5" fill="#9a7a33"><title>sbs_RenameCurrentSet</title></rect>
 <rect x="502" y="848" width="9" height="9" rx="1.5" fill="#9a7a33"><title>sbs_RenameNamedSet</title></rect>
 <rect x="513" y="848" width="9" height="9" rx="1.5" fill="#9a7a33"><title>sbs_UnloadSoundBanks</title></rect>
-<rect x="524" y="848" width="9" height="9" rx="1.5" fill="#9a7a33"><title>tb_CloseFunction</title></rect>
-<rect x="535" y="848" width="9" height="9" rx="1.5" fill="#9a7a33"><title>tb_IsCallbackPaused</title></rect>
-<rect x="546" y="848" width="9" height="9" rx="1.5" fill="#9a7a33"><title>tb_SetCallbackPaused</title></rect>
-<rect x="557" y="848" width="9" height="9" rx="1.5" fill="#9a7a33"><title>tb_ShutdownTimer</title></rect>
+<rect x="524" y="848" width="9" height="9" rx="1.5" fill="#9a7a33"><title>tb_Close</title></rect>
+<rect x="535" y="848" width="9" height="9" rx="1.5" fill="#9a7a33"><title>tb_CloseFunction</title></rect>
+<rect x="546" y="848" width="9" height="9" rx="1.5" fill="#9a7a33"><title>tb_FunctionPaused</title></rect>
+<rect x="557" y="848" width="9" height="9" rx="1.5" fill="#9a7a33"><title>tb_PauseFunction</title></rect>
 <rect x="568" y="848" width="9" height="9" rx="1.5" fill="#9a7a33"><title>tr_AllocTraceBuffer</title></rect>
 <rect x="579" y="848" width="9" height="9" rx="1.5" fill="#9a7a33"><title>tr_FreeStartupBuffer</title></rect>
 <rect x="590" y="848" width="9" height="9" rx="1.5" fill="#9a7a33"><title>txt_CompileTextResources</title></rect>

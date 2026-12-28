@@ -94,12 +94,12 @@
     "machine": "runtime-tb-callback-slots"
   },
   {
-    "functions": ["tb_StartTimer"],
+    "functions": ["tb_Open"],
     "verdict": "machine",
     "machine": "runtime-tb-timer-lifecycle"
   },
   {
-    "functions": ["tb_TimerCallback"],
+    "functions": ["tb_TimerEvent"],
     "verdict": "machine",
     "machine": "runtime-tb-timer-tick"
   },
@@ -231,7 +231,7 @@
     "machine": "runtime-d3sndw-tables"
   },
   {
-    "functions": ["tb_ShutdownTimer"],
+    "functions": ["tb_Close"],
     "verdict": "part-of",
     "machine": "runtime-tb-timer-lifecycle"
   },
@@ -256,7 +256,7 @@
     "machine": "runtime-emitter-mode-flags"
   },
   {
-    "functions": ["tb_IsCallbackPaused"],
+    "functions": ["tb_FunctionPaused"],
     "verdict": "part-of",
     "machine": "runtime-tb-callback-slots"
   },
@@ -271,7 +271,7 @@
     "machine": "runtime-vfs-fast-chunk-scan"
   },
   {
-    "functions": ["tb_SetCallbackPaused"],
+    "functions": ["tb_PauseFunction"],
     "verdict": "part-of",
     "machine": "runtime-tb-callback-slots"
   }

@@ -14937,7 +14937,7 @@ int main_RunFrameLoop(int handler_fn, unsigned int flags)
 			 *roundEndRequested == 0)) {
 			if (!((gm_ClientModeFlags & 0x80))) {
 				main_RoundEndRequested = 1;
-				tb_SetCallbackPaused((void*) gm_AdvanceGameClock, 1);
+				tb_PauseFunction((void*) gm_AdvanceGameClock, 1);
 				hud_State.main_LoopFlags |= 0x100000;
 				d2_RunMessageBox((int) txt_TextTable.txt_TextEntries[129], 0xc4);
 				main_ExitToFrameHandler(main_RunGameLoop);
@@ -14951,9 +14951,9 @@ int main_RunFrameLoop(int handler_fn, unsigned int flags)
 	if (suppress_round_end == 0 && main_HudOverlayTriggered == 0 && gm_ActiveMissionEntityId != -1 &&
 		gm_InWorldHud != 0) {
 		main_HudOverlayTriggered = 1;
-		tb_SetCallbackPaused((void*) gm_AdvanceGameClock, 1);
+		tb_PauseFunction((void*) gm_AdvanceGameClock, 1);
 		d2_ShowMissionDoneDialog(0x65fff);
-		tb_SetCallbackPaused((void*) gm_AdvanceGameClock, 0);
+		tb_PauseFunction((void*) gm_AdvanceGameClock, 0);
 		main_HudOverlayTriggered = 0;
 	}
 	if (cm_SaveRequestTitle[0] != 0 && !(hud_State.main_LoopFlags & 0x200000)) {

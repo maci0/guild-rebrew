@@ -386,7 +386,7 @@
       "to": "saves",
       "event": "step",
       "calls": [
-        "tb_SetCallbackPaused",
+        "tb_PauseFunction",
         "d2_RunMessageBox",
         "main_ExitToFrameHandler",
         "d2_ShowMissionDoneDialog"

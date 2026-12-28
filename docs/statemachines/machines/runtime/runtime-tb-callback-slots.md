@@ -4,7 +4,7 @@ Generated from [`data/runtime/runtime-tb-callback-slots.json`](../../data/runtim
 
 [Atlas](../../README.md) / [runtime](README.md) / [All systems of the game](../app/game-systems.md) / [Runtime services overview](runtime-overview.md) / [Engine runtime bring-up and teardown](runtime-engine-lifecycle.md) / [Time base timer lifecycle](runtime-tb-timer-lifecycle.md) / [Time base tick](runtime-tb-timer-tick.md)
 
-One of the 32 entries of tb_TimerCallbacks (funktion, periode, pausiert: function, period, paused). tb_OpenFunction fills the first empty entry, tb_CloseFunction clears it, tb_SetCallbackPaused toggles its pause flag and the timer tick calls it when the game tick is a multiple of its period.
+One of the 32 entries of tb_TimerCallbacks (funktion, periode, pausiert: function, period, paused). tb_OpenFunction fills the first empty entry, tb_CloseFunction clears it, tb_PauseFunction toggles its pause flag and the timer tick calls it when the game tick is a multiple of its period.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/runtime-tb-callback-slots)
 
@@ -58,16 +58,16 @@ stateDiagram-v2
 | 3 | Registered | close |  | Empty | Only the function pointer is cleared. | `ret = 1` |  | `tb_CloseFunction:9` |
 | 4 | Registered, paused | close |  | Empty | A paused routine is removed from the table. | `ret = 1` |  | `tb_CloseFunction:9` |
 | 5 | Empty | close |  | Empty | The routine to stop was not registered, so nothing changes. | `ret = 0` |  | `tb_CloseFunction:13` |
-| 6 | Registered | pause |  | Registered, paused | The owner suspends its routine without giving up the table entry. | `ret = 1` |  | `tb_SetCallbackPaused:9` |
-| 7 | Registered, paused | resume |  | Registered | The owner lets its routine run again. | `ret = 1` |  | `tb_SetCallbackPaused:9` |
-| 8 | Registered, paused | pause |  | Registered, paused | Pausing an already paused routine stores the flag again and reports success. | `ret = 1` |  | `tb_SetCallbackPaused:9` |
-| 9 | Registered | resume |  | Registered | Resuming a routine not paused stores the flag again and reports success. | `ret = 1` |  | `tb_SetCallbackPaused:9` |
-| 10 | Empty | pause |  | Empty | The routine is not registered, so nothing is paused and the call returns 0. | `ret = 0` |  | `tb_SetCallbackPaused:13` |
-| 11 | Empty | resume |  | Empty | The routine is not registered, so nothing is resumed and the call returns 0. | `ret = 0` |  | `tb_SetCallbackPaused:13` |
-| 12 | Registered | tick | `(game_ticks % period) == 0` | Registered | The game tick is a multiple of the routine's period, so the routine runs now. | `called = 1` |  | `tb_TimerCallback:17` |
-| 13 | Registered | tick |  | Registered | Not this routine's turn: the game tick is not a multiple of its period. | `called = 0` |  | `tb_TimerCallback:15` |
-| 14 | Registered, paused | tick |  | Registered, paused | A paused routine is skipped on every tick. | `called = 0` |  | `tb_TimerCallback:16` |
-| 15 | Empty | tick |  | Empty | An unused entry is skipped on every tick. | `called = 0` |  | `tb_TimerCallback:15` |
+| 6 | Registered | pause |  | Registered, paused | The owner suspends its routine without giving up the table entry. | `ret = 1` |  | `tb_PauseFunction:9` |
+| 7 | Registered, paused | resume |  | Registered | The owner lets its routine run again. | `ret = 1` |  | `tb_PauseFunction:9` |
+| 8 | Registered, paused | pause |  | Registered, paused | Pausing an already paused routine stores the flag again and reports success. | `ret = 1` |  | `tb_PauseFunction:9` |
+| 9 | Registered | resume |  | Registered | Resuming a routine not paused stores the flag again and reports success. | `ret = 1` |  | `tb_PauseFunction:9` |
+| 10 | Empty | pause |  | Empty | The routine is not registered, so nothing is paused and the call returns 0. | `ret = 0` |  | `tb_PauseFunction:13` |
+| 11 | Empty | resume |  | Empty | The routine is not registered, so nothing is resumed and the call returns 0. | `ret = 0` |  | `tb_PauseFunction:13` |
+| 12 | Registered | tick | `(game_ticks % period) == 0` | Registered | The game tick is a multiple of the routine's period, so the routine runs now. | `called = 1` |  | `tb_TimerEvent:16` |
+| 13 | Registered | tick |  | Registered | Not this routine's turn: the game tick is not a multiple of its period. | `called = 0` |  | `tb_TimerEvent:14` |
+| 14 | Registered, paused | tick |  | Registered, paused | A paused routine is skipped on every tick. | `called = 0` |  | `tb_TimerEvent:15` |
+| 15 | Empty | tick |  | Empty | An unused entry is skipped on every tick. | `called = 0` |  | `tb_TimerEvent:14` |
 
 ## Events
 
@@ -75,9 +75,9 @@ stateDiagram-v2
 | --- | --- | --- |
 | `open` | tb_OpenFunction(fn, period) | Game code registers a routine to be called every `period` game ticks. |
 | `close` | tb_CloseFunction(fn) | Game code removes its routine from the table. |
-| `pause` | tb_SetCallbackPaused(fn, 1) | Game code suspends its routine. |
-| `resume` | tb_SetCallbackPaused(fn, 0) | Game code lets its suspended routine run again. |
-| `tick` | tb_TimerCallback() | A tick while the time base is not paused. |
+| `pause` | tb_PauseFunction(fn, 1) | Game code suspends its routine. |
+| `resume` | tb_PauseFunction(fn, 0) | Game code lets its suspended routine run again. |
+| `tick` | tb_TimerEvent() | A tick while the time base is not paused. |
 
 ## Variables
 
@@ -93,15 +93,15 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `tb_OpenFunction` | C source | EXACT | GOLDTL `0x0042de90` | [`timer.c`](../../../../src/Develop/Units/timer/timer.c) |
-| `tb_CloseFunction` | C source | EXACT | GOLDTL `0x0042def0` | [`timer.c`](../../../../src/Develop/Units/timer/timer.c) |
-| `tb_SetCallbackPaused` | C source | EXACT | GOLDTL `0x0042df30` | [`timer.c`](../../../../src/Develop/Units/timer/timer.c) |
-| `tb_IsCallbackPaused` | C source | EXACT | GOLDTL `0x0042df70` | [`timer.c`](../../../../src/Develop/Units/timer/timer.c) |
-| `tb_TimerCallback` | C source | EXACT | GOLDTL `0x0042dcd0` | [`timer.c`](../../../../src/Develop/Units/timer/timer.c) |
+| `tb_OpenFunction` | C source | EXACT | GOLDTL `0x0042de90` | [`timebase.c`](../../../../src/Develop/Units/timebase/timebase.c) |
+| `tb_CloseFunction` | C source | EXACT | GOLDTL `0x0042def0` | [`timebase.c`](../../../../src/Develop/Units/timebase/timebase.c) |
+| `tb_PauseFunction` | C source | EXACT | GOLDTL `0x0042df30` | [`timebase.c`](../../../../src/Develop/Units/timebase/timebase.c) |
+| `tb_FunctionPaused` | C source | EXACT | GOLDTL `0x0042df70` | [`timebase.c`](../../../../src/Develop/Units/timebase/timebase.c) |
+| `tb_TimerEvent` | C source | EXACT | GOLDTL `0x0042dcd0` | [`timebase.c`](../../../../src/Develop/Units/timebase/timebase.c) |
 
 ## Notes
 
 - The message "tb_OpenFunction: Too many TimeBaseProcs" cannot be reached: the loop stops at i == 32 and the test is i > 32 (tb_OpenFunction:6 to tb_OpenFunction:8).
 - tb_CloseFunction leaves the pause flag as it is. tb_OpenFunction clears it when the entry is reused.
 - tb_OpenFunction: GOLD 0x0042e970, GOLDDE 0x0042e970, GOLDTL 0x0042de90 and GOLDDETL 0x00427c60.
-- tb_CloseFunction and tb_SetCallbackPaused live under DieGildeAddOn/game and are used here because they write the same table.
+- tb_CloseFunction and tb_PauseFunction live under DieGildeAddOn/game and are used here because they write the same table.

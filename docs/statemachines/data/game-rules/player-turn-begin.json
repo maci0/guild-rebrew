@@ -78,7 +78,7 @@
       "role": "output",
       "type": "bool",
       "init": 0,
-      "doc": "tb_SetCallbackPaused(gm_AdvanceGameClock, 1) was called: the game clock stands still."
+      "doc": "tb_PauseFunction(gm_AdvanceGameClock, 1) was called: the game clock stands still."
     },
     {
       "name": "history_due",
@@ -292,7 +292,7 @@
       "calls": [
         "cm_GetCommandStatus",
         "cm_StepCommandQueue",
-        "tb_SetCallbackPaused"
+        "tb_PauseFunction"
       ],
       "doc": "The host has stamped the round start time. The game clock is paused while the player reads the scroll.",
       "src": "0x00540209"

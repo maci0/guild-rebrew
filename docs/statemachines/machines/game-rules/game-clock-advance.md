@@ -45,7 +45,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `tick` | gm_AdvanceGameClock() | The timer callback fires. tb_SetCallbackPaused can suspend it, as gm_BeginPlayerTurn does while the round scroll is shown. |
+| `tick` | gm_AdvanceGameClock() | The timer callback fires. tb_PauseFunction can suspend it, as gm_BeginPlayerTurn does while the round scroll is shown. |
 
 ## Variables
 

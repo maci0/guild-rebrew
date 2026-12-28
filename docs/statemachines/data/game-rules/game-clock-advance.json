@@ -55,7 +55,7 @@
     {
       "id": "tick",
       "label": "gm_AdvanceGameClock()",
-      "doc": "The timer callback fires. tb_SetCallbackPaused can suspend it, as gm_BeginPlayerTurn does while the round scroll is shown."
+      "doc": "The timer callback fires. tb_PauseFunction can suspend it, as gm_BeginPlayerTurn does while the round scroll is shown."
     }
   ],
   "initial": "running",

@@ -48460,13 +48460,13 @@ kind = "FUNCTION"
 size = 262
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
-file = "src/Develop/Units/timer/timer.c"
-name = "tb_TimerCallback"
-symbol = "_tb_TimerCallback@20"
+updated_at = "2026-12-28T04:21:45+00:00"
+file = "src/Develop/Units/timebase/timebase.c"
+name = "tb_TimerEvent"
+symbol = "_tb_TimerEvent@20"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Unassigned/tb_TimerCallback.c"
+moved_from = "src/Develop/Units/timer/timer.c"
 
 ["GOLD.0x0042e7b0".verification]
 source_hash = "e60bf49d5d0dab1462f6715a5b053fd1fd72079e8f98260166c62b6c988881af"
@@ -48559,13 +48559,13 @@ kind = "FUNCTION"
 size = 119
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
-file = "src/Develop/Units/timer/timer.c"
-symbol = "_tb_StartTimer"
+updated_at = "2026-12-28T04:21:45+00:00"
+file = "src/Develop/Units/timebase/timebase.c"
+symbol = "_tb_Open"
 kind = "FUNCTION"
-name = "tb_StartTimer"
+name = "tb_Open"
 similarity = 100.0
-moved_from = "src/Develop/Unassigned/tb_StartTimer.c"
+moved_from = "src/Develop/Units/timer/timer.c"
 
 ["GOLD.0x0042e8c0".verification]
 source_hash = "e60bf49d5d0dab1462f6715a5b053fd1fd72079e8f98260166c62b6c988881af"
@@ -48593,13 +48593,13 @@ measured_at = "2026-12-26T17:04:27+00:00"
 size = 41
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
-file = "src/Develop/Units/timer/timer.c"
-name = "tb_ShutdownTimer"
-symbol = "_tb_ShutdownTimer"
+updated_at = "2026-12-28T04:21:45+00:00"
+file = "src/Develop/Units/timebase/timebase.c"
+name = "tb_Close"
+symbol = "_tb_Close"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Unassigned/tb_ShutdownTimer.c"
+moved_from = "src/Develop/Units/timer/timer.c"
 
 ["GOLD.0x0042e940".verification]
 source_hash = "e60bf49d5d0dab1462f6715a5b053fd1fd72079e8f98260166c62b6c988881af"
@@ -48676,13 +48676,13 @@ kind = "FUNCTION"
 size = 88
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
-file = "src/Develop/Units/timer/timer.c"
+updated_at = "2026-12-28T04:21:45+00:00"
+file = "src/Develop/Units/timebase/timebase.c"
 symbol = "_tb_OpenFunction"
 kind = "FUNCTION"
 name = "tb_OpenFunction"
 similarity = 100.0
-moved_from = "src/Develop/Unassigned/tb_OpenFunction.c"
+moved_from = "src/Develop/Units/timer/timer.c"
 
 ["GOLD.0x0042e970".verification]
 source_hash = "e60bf49d5d0dab1462f6715a5b053fd1fd72079e8f98260166c62b6c988881af"
@@ -48710,13 +48710,13 @@ measured_at = "2026-12-26T17:04:27+00:00"
 size = 49
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
-file = "src/Develop/Units/timer/timer.c"
+updated_at = "2026-12-28T04:21:45+00:00"
+file = "src/Develop/Units/timebase/timebase.c"
 name = "tb_CloseFunction"
 symbol = "_tb_CloseFunction"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Unassigned/tb_CloseFunction.c"
+moved_from = "src/Develop/Units/timer/timer.c"
 
 ["GOLD.0x0042e9d0".verification]
 source_hash = "e60bf49d5d0dab1462f6715a5b053fd1fd72079e8f98260166c62b6c988881af"
@@ -48809,13 +48809,13 @@ kind = "FUNCTION"
 size = 49
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
-file = "src/Develop/Units/timer/timer.c"
-symbol = "_tb_SetCallbackPaused"
+updated_at = "2026-12-28T04:21:45+00:00"
+file = "src/Develop/Units/timebase/timebase.c"
+symbol = "_tb_PauseFunction"
 kind = "FUNCTION"
-name = "tb_SetCallbackPaused"
+name = "tb_PauseFunction"
 similarity = 100.0
-moved_from = "src/Develop/Unassigned/tb_SetCallbackPaused.c"
+moved_from = "src/Develop/Units/timer/timer.c"
 
 ["GOLD.0x0042ea10".verification]
 source_hash = "e60bf49d5d0dab1462f6715a5b053fd1fd72079e8f98260166c62b6c988881af"
@@ -48843,13 +48843,13 @@ measured_at = "2026-12-26T17:04:27+00:00"
 size = 49
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
-file = "src/Develop/Units/timer/timer.c"
-symbol = "_tb_IsCallbackPaused"
+updated_at = "2026-12-28T04:21:45+00:00"
+file = "src/Develop/Units/timebase/timebase.c"
+symbol = "_tb_FunctionPaused"
 kind = "FUNCTION"
-name = "tb_IsCallbackPaused"
+name = "tb_FunctionPaused"
 similarity = 100.0
-moved_from = "src/Develop/Unassigned/tb_IsCallbackPaused.c"
+moved_from = "src/Develop/Units/timer/timer.c"
 
 ["GOLD.0x0042ea50".verification]
 source_hash = "e60bf49d5d0dab1462f6715a5b053fd1fd72079e8f98260166c62b6c988881af"
@@ -393608,13 +393608,13 @@ measured_at = "2026-12-27T14:14:23+00:00"
 size = 262
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
-file = "src/Develop/Units/timer/timer.c"
-name = "tb_TimerCallback"
+updated_at = "2026-12-28T04:21:45+00:00"
+file = "src/Develop/Units/timebase/timebase.c"
+name = "tb_TimerEvent"
 kind = "FUNCTION"
-symbol = "_tb_TimerCallback@20"
+symbol = "_tb_TimerEvent@20"
 similarity = 100.0
-moved_from = "src/Develop/Unassigned/tb_TimerCallback.c"
+moved_from = "src/Develop/Units/timer/timer.c"
 
 ["GOLDDE.0x0042e7b0".verification]
 source_hash = "e60bf49d5d0dab1462f6715a5b053fd1fd72079e8f98260166c62b6c988881af"
@@ -393642,13 +393642,13 @@ measured_at = "2026-12-26T17:05:11+00:00"
 size = 119
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
-file = "src/Develop/Units/timer/timer.c"
-name = "tb_StartTimer"
+updated_at = "2026-12-28T04:21:45+00:00"
+file = "src/Develop/Units/timebase/timebase.c"
+name = "tb_Open"
 kind = "FUNCTION"
-symbol = "_tb_StartTimer"
+symbol = "_tb_Open"
 similarity = 100.0
-moved_from = "src/Develop/Unassigned/tb_StartTimer.c"
+moved_from = "src/Develop/Units/timer/timer.c"
 
 ["GOLDDE.0x0042e8c0".verification]
 source_hash = "e60bf49d5d0dab1462f6715a5b053fd1fd72079e8f98260166c62b6c988881af"
@@ -393676,13 +393676,13 @@ measured_at = "2026-12-26T17:05:11+00:00"
 size = 41
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
-file = "src/Develop/Units/timer/timer.c"
-name = "tb_ShutdownTimer"
+updated_at = "2026-12-28T04:21:45+00:00"
+file = "src/Develop/Units/timebase/timebase.c"
+name = "tb_Close"
 kind = "FUNCTION"
-symbol = "_tb_ShutdownTimer"
+symbol = "_tb_Close"
 similarity = 100.0
-moved_from = "src/Develop/Unassigned/tb_ShutdownTimer.c"
+moved_from = "src/Develop/Units/timer/timer.c"
 
 ["GOLDDE.0x0042e940".verification]
 source_hash = "e60bf49d5d0dab1462f6715a5b053fd1fd72079e8f98260166c62b6c988881af"
@@ -393710,13 +393710,13 @@ measured_at = "2026-12-26T17:05:11+00:00"
 size = 88
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
-file = "src/Develop/Units/timer/timer.c"
+updated_at = "2026-12-28T04:21:45+00:00"
+file = "src/Develop/Units/timebase/timebase.c"
 name = "tb_OpenFunction"
 kind = "FUNCTION"
 symbol = "_tb_OpenFunction"
 similarity = 100.0
-moved_from = "src/Develop/Unassigned/tb_OpenFunction.c"
+moved_from = "src/Develop/Units/timer/timer.c"
 
 ["GOLDDE.0x0042e970".verification]
 source_hash = "e60bf49d5d0dab1462f6715a5b053fd1fd72079e8f98260166c62b6c988881af"
@@ -393744,13 +393744,13 @@ measured_at = "2026-12-26T17:05:11+00:00"
 size = 49
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
-file = "src/Develop/Units/timer/timer.c"
+updated_at = "2026-12-28T04:21:45+00:00"
+file = "src/Develop/Units/timebase/timebase.c"
 name = "tb_CloseFunction"
 kind = "FUNCTION"
 symbol = "_tb_CloseFunction"
 similarity = 100.0
-moved_from = "src/Develop/Unassigned/tb_CloseFunction.c"
+moved_from = "src/Develop/Units/timer/timer.c"
 
 ["GOLDDE.0x0042e9d0".verification]
 source_hash = "e60bf49d5d0dab1462f6715a5b053fd1fd72079e8f98260166c62b6c988881af"
@@ -393778,13 +393778,13 @@ measured_at = "2026-12-26T17:05:11+00:00"
 size = 49
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
-file = "src/Develop/Units/timer/timer.c"
-name = "tb_SetCallbackPaused"
+updated_at = "2026-12-28T04:21:45+00:00"
+file = "src/Develop/Units/timebase/timebase.c"
+name = "tb_PauseFunction"
 kind = "FUNCTION"
-symbol = "_tb_SetCallbackPaused"
+symbol = "_tb_PauseFunction"
 similarity = 100.0
-moved_from = "src/Develop/Unassigned/tb_SetCallbackPaused.c"
+moved_from = "src/Develop/Units/timer/timer.c"
 
 ["GOLDDE.0x0042ea10".verification]
 source_hash = "e60bf49d5d0dab1462f6715a5b053fd1fd72079e8f98260166c62b6c988881af"
@@ -393812,13 +393812,13 @@ measured_at = "2026-12-26T17:05:11+00:00"
 size = 49
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
-file = "src/Develop/Units/timer/timer.c"
-name = "tb_IsCallbackPaused"
+updated_at = "2026-12-28T04:21:45+00:00"
+file = "src/Develop/Units/timebase/timebase.c"
+name = "tb_FunctionPaused"
 kind = "FUNCTION"
-symbol = "_tb_IsCallbackPaused"
+symbol = "_tb_FunctionPaused"
 similarity = 100.0
-moved_from = "src/Develop/Unassigned/tb_IsCallbackPaused.c"
+moved_from = "src/Develop/Units/timer/timer.c"
 
 ["GOLDDE.0x0042ea50".verification]
 source_hash = "e60bf49d5d0dab1462f6715a5b053fd1fd72079e8f98260166c62b6c988881af"
@@ -560969,13 +560969,13 @@ measured_at = "2026-12-27T14:09:27+00:00"
 size = 262
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
-file = "src/Develop/Units/timer/timer.c"
-name = "tb_TimerCallback"
+updated_at = "2026-12-28T04:21:45+00:00"
+file = "src/Develop/Units/timebase/timebase.c"
+name = "tb_TimerEvent"
 kind = "FUNCTION"
-symbol = "_tb_TimerCallback@20"
+symbol = "_tb_TimerEvent@20"
 similarity = 100.0
-moved_from = "src/Develop/Unassigned/tb_TimerCallback.c"
+moved_from = "src/Develop/Units/timer/timer.c"
 
 ["GOLDDETL.0x00427aa0".verification]
 source_hash = "e60bf49d5d0dab1462f6715a5b053fd1fd72079e8f98260166c62b6c988881af"
@@ -561003,13 +561003,13 @@ measured_at = "2026-12-26T17:05:51+00:00"
 size = 119
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
-file = "src/Develop/Units/timer/timer.c"
-name = "tb_StartTimer"
+updated_at = "2026-12-28T04:21:45+00:00"
+file = "src/Develop/Units/timebase/timebase.c"
+name = "tb_Open"
 kind = "FUNCTION"
-symbol = "_tb_StartTimer"
+symbol = "_tb_Open"
 similarity = 100.0
-moved_from = "src/Develop/Unassigned/tb_StartTimer.c"
+moved_from = "src/Develop/Units/timer/timer.c"
 
 ["GOLDDETL.0x00427bb0".verification]
 source_hash = "e60bf49d5d0dab1462f6715a5b053fd1fd72079e8f98260166c62b6c988881af"
@@ -561037,13 +561037,13 @@ measured_at = "2026-12-26T17:05:51+00:00"
 size = 41
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
-file = "src/Develop/Units/timer/timer.c"
-name = "tb_ShutdownTimer"
+updated_at = "2026-12-28T04:21:45+00:00"
+file = "src/Develop/Units/timebase/timebase.c"
+name = "tb_Close"
 kind = "FUNCTION"
-symbol = "_tb_ShutdownTimer"
+symbol = "_tb_Close"
 similarity = 100.0
-moved_from = "src/Develop/Unassigned/tb_ShutdownTimer.c"
+moved_from = "src/Develop/Units/timer/timer.c"
 
 ["GOLDDETL.0x00427c30".verification]
 source_hash = "e60bf49d5d0dab1462f6715a5b053fd1fd72079e8f98260166c62b6c988881af"
@@ -561071,13 +561071,13 @@ measured_at = "2026-12-26T17:05:51+00:00"
 size = 88
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
-file = "src/Develop/Units/timer/timer.c"
+updated_at = "2026-12-28T04:21:45+00:00"
+file = "src/Develop/Units/timebase/timebase.c"
 name = "tb_OpenFunction"
 kind = "FUNCTION"
 symbol = "_tb_OpenFunction"
 similarity = 100.0
-moved_from = "src/Develop/Unassigned/tb_OpenFunction.c"
+moved_from = "src/Develop/Units/timer/timer.c"
 
 ["GOLDDETL.0x00427c60".verification]
 source_hash = "e60bf49d5d0dab1462f6715a5b053fd1fd72079e8f98260166c62b6c988881af"
@@ -561105,13 +561105,13 @@ measured_at = "2026-12-26T17:05:51+00:00"
 size = 49
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
-file = "src/Develop/Units/timer/timer.c"
+updated_at = "2026-12-28T04:21:45+00:00"
+file = "src/Develop/Units/timebase/timebase.c"
 name = "tb_CloseFunction"
 kind = "FUNCTION"
 symbol = "_tb_CloseFunction"
 similarity = 100.0
-moved_from = "src/Develop/Unassigned/tb_CloseFunction.c"
+moved_from = "src/Develop/Units/timer/timer.c"
 
 ["GOLDDETL.0x00427cc0".verification]
 source_hash = "e60bf49d5d0dab1462f6715a5b053fd1fd72079e8f98260166c62b6c988881af"
@@ -561139,13 +561139,13 @@ measured_at = "2026-12-26T17:05:51+00:00"
 size = 49
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
-file = "src/Develop/Units/timer/timer.c"
-name = "tb_SetCallbackPaused"
+updated_at = "2026-12-28T04:21:45+00:00"
+file = "src/Develop/Units/timebase/timebase.c"
+name = "tb_PauseFunction"
 kind = "FUNCTION"
-symbol = "_tb_SetCallbackPaused"
+symbol = "_tb_PauseFunction"
 similarity = 100.0
-moved_from = "src/Develop/Unassigned/tb_SetCallbackPaused.c"
+moved_from = "src/Develop/Units/timer/timer.c"
 
 ["GOLDDETL.0x00427d00".verification]
 source_hash = "e60bf49d5d0dab1462f6715a5b053fd1fd72079e8f98260166c62b6c988881af"
@@ -561173,13 +561173,13 @@ measured_at = "2026-12-26T17:05:51+00:00"
 size = 49
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
-file = "src/Develop/Units/timer/timer.c"
-name = "tb_IsCallbackPaused"
+updated_at = "2026-12-28T04:21:45+00:00"
+file = "src/Develop/Units/timebase/timebase.c"
+name = "tb_FunctionPaused"
 kind = "FUNCTION"
-symbol = "_tb_IsCallbackPaused"
+symbol = "_tb_FunctionPaused"
 similarity = 100.0
-moved_from = "src/Develop/Unassigned/tb_IsCallbackPaused.c"
+moved_from = "src/Develop/Units/timer/timer.c"
 
 ["GOLDDETL.0x00427d40".verification]
 source_hash = "e60bf49d5d0dab1462f6715a5b053fd1fd72079e8f98260166c62b6c988881af"
@@ -765795,21 +765795,20 @@ updated_by = "verify"
 ["GOLDTL.0x0042dcd0"]
 size = 262
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
-file = "src/Develop/Units/timer/timer.c"
-symbol = "_tb_TimerCallback@20"
+updated_by = "rehome"
+updated_at = "2026-12-28T04:21:45+00:00"
+file = "src/Develop/Units/timebase/timebase.c"
+symbol = "_tb_TimerEvent@20"
 kind = "FUNCTION"
-name = "tb_TimerCallback"
-moved_from = "src/Develop/Unassigned/tb_TimerCallback.c"
-similarity = 100.0
+name = "tb_TimerEvent"
+moved_from = "src/Develop/Units/timer/timer.c"
 
 ["GOLDTL.0x0042dcd0".verification]
-source_hash = "318f34ab391e8c09f3b2ee45d9012631d9d8ebafb563a038f7188036ac7a5074"
+source_hash = "ef56693a7224a0f84885857b41100afd5949ba5f9c0e3eb537a67a3053da694e"
 reference_hash = "ef251f6118d011d0e96254533b0b7579b349da5f7daf2074377d821cf994bf0a"
 reference_size = "262"
-headers_hash = "a6b66df264e74a5d176127968e77b8b3eaf3f63b7f81f29fb4fb3d4bc0ad8f0f"
-compiler_hash = "afab40e53a3f46a3e454103df0d73ece5b149061d71e684d74c3cb93ccee667b"
+headers_hash = "4de2b3ea69f418a8d2e88db6afe0555a17bcd4e9c08da9b65e59bb1b5574dcb2"
+compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
@@ -765818,15 +765817,10 @@ context_hash = ""
 defines = "(none)"
 linked_image = "build/consolidation-baseline-pp/Europa1400Gold_TL.exe"
 linked_image_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
-input_hash = "9d6bb88cf21536e60c4771eb46ee3f6eeae39b33169ad17c6668c7c52da05182"
-aligned_pairs = 75
-target_instructions = 75
-candidate_instructions = 75
-hunks = 0
-similarity = 100.0
-writer = "verify"
+input_hash = "716236cb44685efce14d18786704bde7ebe9b896781ed2ae6d4a38885746aa62"
 status = "EXACT"
-measured_at = "2026-12-27T10:12:06+00:00"
+writer = "verify"
+measured_at = "2026-12-28T04:23:50+00:00"
 
 [["GOLDTL.0x0042dcd0".status_history]]
 old_status = "RELOC"
@@ -765854,21 +765848,20 @@ updated_by = "verify"
 ["GOLDTL.0x0042dde0"]
 size = 119
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
-file = "src/Develop/Units/timer/timer.c"
-symbol = "_tb_StartTimer"
+updated_by = "rehome"
+updated_at = "2026-12-28T04:21:45+00:00"
+file = "src/Develop/Units/timebase/timebase.c"
+symbol = "_tb_Open"
 kind = "FUNCTION"
-name = "tb_StartTimer"
-moved_from = "src/Develop/Unassigned/tb_StartTimer.c"
-similarity = 100.0
+name = "tb_Open"
+moved_from = "src/Develop/Units/timer/timer.c"
 
 ["GOLDTL.0x0042dde0".verification]
-source_hash = "318f34ab391e8c09f3b2ee45d9012631d9d8ebafb563a038f7188036ac7a5074"
+source_hash = "ef56693a7224a0f84885857b41100afd5949ba5f9c0e3eb537a67a3053da694e"
 reference_hash = "02e1cfd600ff452b95c3972a1a5ec5c97da20d2645ca766ceb10e0ff9abf229f"
 reference_size = "119"
-headers_hash = "a6b66df264e74a5d176127968e77b8b3eaf3f63b7f81f29fb4fb3d4bc0ad8f0f"
-compiler_hash = "afab40e53a3f46a3e454103df0d73ece5b149061d71e684d74c3cb93ccee667b"
+headers_hash = "4de2b3ea69f418a8d2e88db6afe0555a17bcd4e9c08da9b65e59bb1b5574dcb2"
+compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
@@ -765877,15 +765870,10 @@ context_hash = ""
 defines = "(none)"
 linked_image = "build/consolidation-baseline-pp/Europa1400Gold_TL.exe"
 linked_image_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
-input_hash = "73e3d96b3a9a6d385df94c06581518bbbee7a2fc6417d5f4f0af69258d35b8bc"
-aligned_pairs = 37
-target_instructions = 37
-candidate_instructions = 37
-hunks = 0
-similarity = 100.0
-writer = "verify"
+input_hash = "ed7c885cff357f148341f661f575c1623f19edb9cd220a31da6b3e367c21324a"
 status = "EXACT"
-measured_at = "2026-12-27T10:12:06+00:00"
+writer = "verify"
+measured_at = "2026-12-28T04:23:50+00:00"
 
 [["GOLDTL.0x0042dde0".status_history]]
 old_status = "RELOC"
@@ -765895,21 +765883,20 @@ updated_by = "verify"
 ["GOLDTL.0x0042de60"]
 size = 41
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
-file = "src/Develop/Units/timer/timer.c"
-symbol = "_tb_ShutdownTimer"
+updated_by = "rehome"
+updated_at = "2026-12-28T04:21:45+00:00"
+file = "src/Develop/Units/timebase/timebase.c"
+symbol = "_tb_Close"
 kind = "FUNCTION"
-name = "tb_ShutdownTimer"
-moved_from = "src/Develop/Unassigned/tb_ShutdownTimer.c"
-similarity = 100.0
+name = "tb_Close"
+moved_from = "src/Develop/Units/timer/timer.c"
 
 ["GOLDTL.0x0042de60".verification]
-source_hash = "318f34ab391e8c09f3b2ee45d9012631d9d8ebafb563a038f7188036ac7a5074"
+source_hash = "ef56693a7224a0f84885857b41100afd5949ba5f9c0e3eb537a67a3053da694e"
 reference_hash = "d27471ed5240f9007f96caf4f1bef4c71d2a93bd9c0e6c4a5e3f8267d2cd853c"
 reference_size = "41"
-headers_hash = "a6b66df264e74a5d176127968e77b8b3eaf3f63b7f81f29fb4fb3d4bc0ad8f0f"
-compiler_hash = "afab40e53a3f46a3e454103df0d73ece5b149061d71e684d74c3cb93ccee667b"
+headers_hash = "4de2b3ea69f418a8d2e88db6afe0555a17bcd4e9c08da9b65e59bb1b5574dcb2"
+compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
@@ -765918,15 +765905,10 @@ context_hash = ""
 defines = "(none)"
 linked_image = "build/consolidation-baseline-pp/Europa1400Gold_TL.exe"
 linked_image_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
-input_hash = "d0ad3d9528581aa53051cf4413de536d9d5472d08bd97bb060683af821169815"
-aligned_pairs = 13
-target_instructions = 13
-candidate_instructions = 13
-hunks = 0
-similarity = 100.0
-writer = "verify"
+input_hash = "be4036cd2a01e8e80d01fe6d69f765af198d7516512b28e4fe9ce8953d7a8212"
 status = "EXACT"
-measured_at = "2026-12-27T10:12:06+00:00"
+writer = "verify"
+measured_at = "2026-12-28T04:23:50+00:00"
 
 [["GOLDTL.0x0042de60".status_history]]
 old_status = "EXACT"
@@ -765942,21 +765924,20 @@ updated_by = "verify"
 ["GOLDTL.0x0042de90"]
 size = 88
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
-file = "src/Develop/Units/timer/timer.c"
+updated_by = "rehome"
+updated_at = "2026-12-28T04:21:45+00:00"
+file = "src/Develop/Units/timebase/timebase.c"
 symbol = "_tb_OpenFunction"
 kind = "FUNCTION"
 name = "tb_OpenFunction"
-moved_from = "src/Develop/Unassigned/tb_OpenFunction.c"
-similarity = 100.0
+moved_from = "src/Develop/Units/timer/timer.c"
 
 ["GOLDTL.0x0042de90".verification]
-source_hash = "318f34ab391e8c09f3b2ee45d9012631d9d8ebafb563a038f7188036ac7a5074"
+source_hash = "ef56693a7224a0f84885857b41100afd5949ba5f9c0e3eb537a67a3053da694e"
 reference_hash = "7b130a6f201f53e876ef782594ce7e1bee4ea5217ba6cbee9bb61eb231706ce5"
 reference_size = "88"
-headers_hash = "a6b66df264e74a5d176127968e77b8b3eaf3f63b7f81f29fb4fb3d4bc0ad8f0f"
-compiler_hash = "afab40e53a3f46a3e454103df0d73ece5b149061d71e684d74c3cb93ccee667b"
+headers_hash = "4de2b3ea69f418a8d2e88db6afe0555a17bcd4e9c08da9b65e59bb1b5574dcb2"
+compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
@@ -765965,15 +765946,10 @@ context_hash = ""
 defines = "(none)"
 linked_image = "build/consolidation-baseline-pp/Europa1400Gold_TL.exe"
 linked_image_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
-input_hash = "25a15954b97ca14fb2961de0e91503744e725b6feba6a3e1153f164d78b8096d"
-aligned_pairs = 25
-target_instructions = 25
-candidate_instructions = 25
-hunks = 0
-similarity = 100.0
-writer = "verify"
+input_hash = "dc5886cef954bff1511abb4d33b7826eb4383a740d4405837f5e685f8d0e30bd"
 status = "EXACT"
-measured_at = "2026-12-27T10:12:06+00:00"
+writer = "verify"
+measured_at = "2026-12-28T04:23:50+00:00"
 
 [["GOLDTL.0x0042de90".status_history]]
 old_status = "RELOC"
@@ -765983,21 +765959,20 @@ updated_by = "verify"
 ["GOLDTL.0x0042def0"]
 size = 49
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
-file = "src/Develop/Units/timer/timer.c"
+updated_by = "rehome"
+updated_at = "2026-12-28T04:21:45+00:00"
+file = "src/Develop/Units/timebase/timebase.c"
 symbol = "_tb_CloseFunction"
 kind = "FUNCTION"
 name = "tb_CloseFunction"
-moved_from = "src/Develop/Unassigned/tb_CloseFunction.c"
-similarity = 100.0
+moved_from = "src/Develop/Units/timer/timer.c"
 
 ["GOLDTL.0x0042def0".verification]
-source_hash = "318f34ab391e8c09f3b2ee45d9012631d9d8ebafb563a038f7188036ac7a5074"
+source_hash = "ef56693a7224a0f84885857b41100afd5949ba5f9c0e3eb537a67a3053da694e"
 reference_hash = "f503c6c7c41749a9de27c250e11e91b528218511604363e3f3e4c8c301eb3e61"
 reference_size = "49"
-headers_hash = "a6b66df264e74a5d176127968e77b8b3eaf3f63b7f81f29fb4fb3d4bc0ad8f0f"
-compiler_hash = "afab40e53a3f46a3e454103df0d73ece5b149061d71e684d74c3cb93ccee667b"
+headers_hash = "4de2b3ea69f418a8d2e88db6afe0555a17bcd4e9c08da9b65e59bb1b5574dcb2"
+compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
@@ -766006,15 +765981,10 @@ context_hash = ""
 defines = "(none)"
 linked_image = "build/consolidation-baseline-pp/Europa1400Gold_TL.exe"
 linked_image_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
-input_hash = "cecf690d01455afcee97bde2b652375a365104775c0902451f680c5957aac702"
-aligned_pairs = 15
-target_instructions = 15
-candidate_instructions = 15
-hunks = 0
-similarity = 100.0
-writer = "verify"
+input_hash = "ed61507b1670a984f3cd0afbc84fa40c9038a192cee885a180dba7a76cad72d4"
 status = "EXACT"
-measured_at = "2026-12-27T10:12:06+00:00"
+writer = "verify"
+measured_at = "2026-12-28T04:23:50+00:00"
 
 [["GOLDTL.0x0042def0".status_history]]
 old_status = "RELOC"
@@ -766024,21 +765994,20 @@ updated_by = "verify"
 ["GOLDTL.0x0042df30"]
 size = 49
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
-file = "src/Develop/Units/timer/timer.c"
-symbol = "_tb_SetCallbackPaused"
+updated_by = "rehome"
+updated_at = "2026-12-28T04:21:45+00:00"
+file = "src/Develop/Units/timebase/timebase.c"
+symbol = "_tb_PauseFunction"
 kind = "FUNCTION"
-name = "tb_SetCallbackPaused"
-moved_from = "src/Develop/Unassigned/tb_SetCallbackPaused.c"
-similarity = 100.0
+name = "tb_PauseFunction"
+moved_from = "src/Develop/Units/timer/timer.c"
 
 ["GOLDTL.0x0042df30".verification]
-source_hash = "318f34ab391e8c09f3b2ee45d9012631d9d8ebafb563a038f7188036ac7a5074"
+source_hash = "ef56693a7224a0f84885857b41100afd5949ba5f9c0e3eb537a67a3053da694e"
 reference_hash = "3cc35faa9d941527652e58cf94b63b3a998bf1eca0200d62b184daefcad1529e"
 reference_size = "49"
-headers_hash = "a6b66df264e74a5d176127968e77b8b3eaf3f63b7f81f29fb4fb3d4bc0ad8f0f"
-compiler_hash = "afab40e53a3f46a3e454103df0d73ece5b149061d71e684d74c3cb93ccee667b"
+headers_hash = "4de2b3ea69f418a8d2e88db6afe0555a17bcd4e9c08da9b65e59bb1b5574dcb2"
+compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
@@ -766047,15 +766016,10 @@ context_hash = ""
 defines = "(none)"
 linked_image = "build/consolidation-baseline-pp/Europa1400Gold_TL.exe"
 linked_image_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
-input_hash = "9f4066c3c7c2ba035c76c9d5727ebd28e2c373f1f38ead65f91a610de75a3113"
-aligned_pairs = 16
-target_instructions = 16
-candidate_instructions = 16
-hunks = 0
-similarity = 100.0
-writer = "verify"
+input_hash = "f47f64a3116d3c639cfa14025fd2bbc7a3a1e773f5f08723f281d197776f8e10"
 status = "EXACT"
-measured_at = "2026-12-27T10:12:06+00:00"
+writer = "verify"
+measured_at = "2026-12-28T04:23:50+00:00"
 
 [["GOLDTL.0x0042df30".status_history]]
 old_status = "RELOC"
@@ -766065,21 +766029,20 @@ updated_by = "verify"
 ["GOLDTL.0x0042df70"]
 size = 49
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
-file = "src/Develop/Units/timer/timer.c"
-symbol = "_tb_IsCallbackPaused"
+updated_by = "rehome"
+updated_at = "2026-12-28T04:21:45+00:00"
+file = "src/Develop/Units/timebase/timebase.c"
+symbol = "_tb_FunctionPaused"
 kind = "FUNCTION"
-name = "tb_IsCallbackPaused"
-moved_from = "src/Develop/Unassigned/tb_IsCallbackPaused.c"
-similarity = 100.0
+name = "tb_FunctionPaused"
+moved_from = "src/Develop/Units/timer/timer.c"
 
 ["GOLDTL.0x0042df70".verification]
-source_hash = "318f34ab391e8c09f3b2ee45d9012631d9d8ebafb563a038f7188036ac7a5074"
+source_hash = "ef56693a7224a0f84885857b41100afd5949ba5f9c0e3eb537a67a3053da694e"
 reference_hash = "031f0fe50267be58ea59eed0308951579dbfbd0e47483c233c52c6a5df2e4d24"
 reference_size = "49"
-headers_hash = "a6b66df264e74a5d176127968e77b8b3eaf3f63b7f81f29fb4fb3d4bc0ad8f0f"
-compiler_hash = "afab40e53a3f46a3e454103df0d73ece5b149061d71e684d74c3cb93ccee667b"
+headers_hash = "4de2b3ea69f418a8d2e88db6afe0555a17bcd4e9c08da9b65e59bb1b5574dcb2"
+compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
@@ -766088,15 +766051,10 @@ context_hash = ""
 defines = "(none)"
 linked_image = "build/consolidation-baseline-pp/Europa1400Gold_TL.exe"
 linked_image_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
-input_hash = "41ee95cd8720566e65341f17432a72b2d673d4609e4f473912587df894b6130e"
-aligned_pairs = 18
-target_instructions = 18
-candidate_instructions = 18
-hunks = 0
-similarity = 100.0
-writer = "verify"
+input_hash = "b91cb16973fda6dabb8e6d6b485d05b952ce395279108f34fdb447ec76610f18"
 status = "EXACT"
-measured_at = "2026-12-27T10:12:06+00:00"
+writer = "verify"
+measured_at = "2026-12-28T04:23:50+00:00"
 
 [["GOLDTL.0x0042df70".status_history]]
 old_status = "RELOC"

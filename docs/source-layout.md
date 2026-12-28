@@ -39,6 +39,8 @@ Use later paths for those units. The base catalog supplies `Units/d3/d3_quad.c`
 for the eleven-routine quadtree run corroborated in all four Gold clients.
 Base `Units/pathfind/pathfind.c` supplies the four inherited pathfinding names.
 Gold keeps the separate `RunForwardPathSearch` in that unit alongside them.
+Base `Units/timebase/timebase.c` supplies the timer unit name. All seven
+routines retain their order in Gold and use the same callback slot layout.
 
 ## Placement evidence
 
@@ -258,7 +260,7 @@ its translation unit ([prefixes](naming_conventions.md#module-prefix-system)).
 | `bio_` | `Units/bio/` | inferred from binary stream reads and the paired `bio_wr_buffer` |
 | `tr_` | `Units/trace/` | inferred from the 0x84-byte trace stack shared with `ErrorContext.c` |
 | `txt_` | `Units/text/` | inferred: text-bank loading, parsing, lookup, and release |
-| `tb_` | `Units/timer/` | inferred: timer unit |
+| `tb_` | `Units/timebase/timebase.c` | base symbols corroborated by Gold timer code and callback slots |
 | `dd_` | `Units/dd_vesa/` | attested display driver unit |
 | `d2_`, `gfx_`, `shp_` | `Units/d2.v1/` | attested 2D unit; `shp_` inferred |
 | `d3_`, `d3snd_`, `d3sm_`, `d3e_`, `d3d_` | `Units/d3/` | attested D3 engine; `d3sm_`, `d3e_` inferred; voice selection of the game part (`d3snd_`) is in `DieGildeAddOn/game/` |

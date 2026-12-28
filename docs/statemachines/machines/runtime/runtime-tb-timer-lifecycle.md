@@ -4,7 +4,7 @@ Generated from [`data/runtime/runtime-tb-timer-lifecycle.json`](../../data/runti
 
 [Atlas](../../README.md) / [runtime](README.md) / [All systems of the game](../app/game-systems.md) / [Runtime services overview](runtime-overview.md) / [Engine runtime bring-up and teardown](runtime-engine-lifecycle.md)
 
-The time base is a Windows multimedia timer. tb_StartTimer raises the timer resolution, arms a periodic or one-shot event that calls tb_TimerCallback and seeds the random generator. tb_ShutdownTimer kills the event and restores the resolution.
+The time base is a Windows multimedia timer. tb_Open raises the timer resolution, arms a periodic or one-shot event that calls tb_TimerEvent and seeds the random generator. tb_Close kills the event and restores the resolution.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/runtime-tb-timer-lifecycle)
 
@@ -34,25 +34,25 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | No timer event | `tb_TimerId == 0` | initial | The game clock is not running. Game ticks do not advance and no timed callback is called. |  |
-| Timer event armed | `tb_TimerId != 0` | normal | Each expiry runs tb_TimerCallback. | [Time base tick](runtime-tb-timer-tick.md) |
+| Timer event armed | `tb_TimerId != 0` | normal | Each expiry runs tb_TimerEvent. | [Time base tick](runtime-tb-timer-tick.md) |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No timer event | start | `delay < min_period` | No timer event | The resolution was already raised to min_period + 5. | `ret = 0` | `timeGetDevCaps` `timeBeginPeriod` | `tb_StartTimer:5` |
-| 1 | No timer event | start | `!set_event_ok` | No timer event | Windows refused to create the timer event. The game would run without a clock. | `ret = 0` | `timeGetDevCaps` `timeBeginPeriod` `timeSetEvent` | `tb_StartTimer:16` |
-| 2 | No timer event | start |  | Timer event armed | The game clock starts and the random numbers get a new start value. Stores delay and the one-shot flag, arms the event with resolution min_period + 5 and type 0 (one-shot) or 1 (periodic), then calls srand(timeGetTime()). | `ret = 1` | `timeGetDevCaps` `timeBeginPeriod` `timeSetEvent` `timeGetTime` `srand` | `tb_StartTimer:11` |
-| 3 | Timer event armed | shutdown | `kill_ok` | No timer event | The id is overwritten with the 0 result of timeKillEvent. |  | `timeKillEvent` `timeEndPeriod` | `tb_ShutdownTimer:8` |
-| 4 | Timer event armed | shutdown |  | Timer event armed | timeKillEvent failed. The id is kept and timeEndPeriod still runs. |  | `timeKillEvent` `timeEndPeriod` | `tb_ShutdownTimer:11` |
-| 5 | No timer event | shutdown |  | No timer event | Shutdown without a running clock only restores the Windows timer resolution. |  | `timeEndPeriod` | `tb_ShutdownTimer:11` |
+| 0 | No timer event | start | `delay < min_period` | No timer event | The resolution was already raised to min_period + 5. | `ret = 0` | `timeGetDevCaps` `timeBeginPeriod` | `tb_Open:5` |
+| 1 | No timer event | start | `!set_event_ok` | No timer event | Windows refused to create the timer event. The game would run without a clock. | `ret = 0` | `timeGetDevCaps` `timeBeginPeriod` `timeSetEvent` | `tb_Open:16` |
+| 2 | No timer event | start |  | Timer event armed | The game clock starts and the random numbers get a new start value. Stores delay and the one-shot flag, arms the event with resolution min_period + 5 and type 0 (one-shot) or 1 (periodic), then calls srand(timeGetTime()). | `ret = 1` | `timeGetDevCaps` `timeBeginPeriod` `timeSetEvent` `timeGetTime` `srand` | `tb_Open:11` |
+| 3 | Timer event armed | shutdown | `kill_ok` | No timer event | The id is overwritten with the 0 result of timeKillEvent. |  | `timeKillEvent` `timeEndPeriod` | `tb_Close:8` |
+| 4 | Timer event armed | shutdown |  | Timer event armed | timeKillEvent failed. The id is kept and timeEndPeriod still runs. |  | `timeKillEvent` `timeEndPeriod` | `tb_Close:11` |
+| 5 | No timer event | shutdown |  | No timer event | Shutdown without a running clock only restores the Windows timer resolution. |  | `timeEndPeriod` | `tb_Close:11` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `start` | tb_StartTimer(delay, oneshot) | Client start asks for a 14 ms periodic clock. |
-| `shutdown` | tb_ShutdownTimer() | Client exit stops the clock before the other services are torn down. |
+| `start` | tb_Open(delay, oneshot) | Client start asks for a 14 ms periodic clock. |
+| `shutdown` | tb_Close() | Client exit stops the clock before the other services are torn down. |
 
 ## Variables
 
@@ -63,14 +63,14 @@ stateDiagram-v2
 | `oneshot` | input | bool | 0 |  | Second argument. The client passes 0 (periodic). |
 | `set_event_ok` | input | bool | 1 |  | timeSetEvent returns a nonzero id. |
 | `kill_ok` | input | bool | 1 |  | timeKillEvent returns 0. |
-| `ret` | output | int | 0 |  | Return value of tb_StartTimer. |
+| `ret` | output | int | 0 |  | Return value of tb_Open. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `tb_StartTimer` | C source | EXACT | GOLDTL `0x0042dde0` | [`timer.c`](../../../../src/Develop/Units/timer/timer.c) |
-| `tb_ShutdownTimer` | C source | EXACT | GOLDTL `0x0042de60` | [`timer.c`](../../../../src/Develop/Units/timer/timer.c) |
+| `tb_Open` | C source | EXACT | GOLDTL `0x0042dde0` | [`timebase.c`](../../../../src/Develop/Units/timebase/timebase.c) |
+| `tb_Close` | C source | EXACT | GOLDTL `0x0042de60` | [`timebase.c`](../../../../src/Develop/Units/timebase/timebase.c) |
 
 ## Sub-machines
 
@@ -78,6 +78,6 @@ stateDiagram-v2
 
 ## Notes
 
-- tb_StartTimer has no guard against a second start. It would arm another event and overwrite the id.
-- In one-shot mode tb_TimerCallback arms the next event itself and stores the new id in tb_TimerId (tb_TimerCallback:38). If timeSetEvent fails there the id becomes 0 and the clock stops; the client starts the timer periodic (main_InitRuntime:16), so this path is not used.
-- tb_StartTimer: GOLD 0x0042e8c0, GOLDDE 0x0042e8c0, GOLDTL 0x0042dde0 and GOLDDETL 0x00427bb0.
+- tb_Open has no guard against a second start. It would arm another event and overwrite the id.
+- In one-shot mode tb_TimerEvent arms the next event itself and stores the new id in tb_TimerId (tb_TimerEvent:37). If timeSetEvent fails there the id becomes 0 and the clock stops; the client starts the timer periodic (main_InitRuntime:16), so this path is not used.
+- tb_Open: GOLD 0x0042e8c0, GOLDDE 0x0042e8c0, GOLDTL 0x0042dde0 and GOLDDETL 0x00427bb0.

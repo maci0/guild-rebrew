@@ -138,7 +138,7 @@ stateDiagram-v2
 | 3 | 1 no client action | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |
 | 4 | Idle | exec-client | `sub == 2` | 2 net sync flags | The server ends the day: it sends this at hour 23 or later, payload 1 to the first connected player and 0 to the rest. The round end flag makes the client close the day. | `status = 1` |  | `0x004c95ce` |
 | 5 | 2 net sync flags | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |
-| 6 | Idle | exec-client | `sub == 3` | 3 set game time | All clients set their game clock to the host's time. | `status = 1` | `tb_IsCallbackPaused` `tb_SetCallbackPaused` | `0x004c960a` |
+| 6 | Idle | exec-client | `sub == 3` | 3 set game time | All clients set their game clock to the host's time. | `status = 1` | `tb_FunctionPaused` `tb_PauseFunction` | `0x004c960a` |
 | 7 | 3 set game time | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |
 | 8 | Idle | exec-client | `sub == 4` | 4 refresh building view | A building's appearance has changed and its view is refreshed. | `status = 1` | `gm_StartFilteredEntitySearch` `gm_QueryEntities` `d3_UpdateBuildingView` | `0x004c9698` |
 | 9 | 4 refresh building view | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |

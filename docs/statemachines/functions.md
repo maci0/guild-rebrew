@@ -3419,14 +3419,14 @@ Game functions cited as the source of a machine.
 | `sv_UpdateObjectSelection` | [Selected people, selection box and move orders](machines/app/app-sv-person-selection.md) | native | EXACT |
 | `sv_UpdateSceneHover` | [Scene hover target and cursor (sv_UpdateSceneHover)](machines/app/app-sv-scene-hover.md) | source | EXACT |
 | `sv_WaitForNetworkSync` | [ls_StartNetworkGame: client start of a new network game](machines/loadsave/ls-start-network-game.md) | source | EXACT |
+| `tb_Close` | [Time base timer lifecycle](machines/runtime/runtime-tb-timer-lifecycle.md) | source | EXACT |
 | `tb_CloseFunction` | [Time base callback slot](machines/runtime/runtime-tb-callback-slots.md) | source | EXACT |
-| `tb_IsCallbackPaused` | [Time base callback slot](machines/runtime/runtime-tb-callback-slots.md) | source | EXACT |
+| `tb_FunctionPaused` | [Time base callback slot](machines/runtime/runtime-tb-callback-slots.md) | source | EXACT |
+| `tb_Open` | [Time base timer lifecycle](machines/runtime/runtime-tb-timer-lifecycle.md) | source | EXACT |
 | `tb_OpenFunction` | [Time base callback slot](machines/runtime/runtime-tb-callback-slots.md) | source | EXACT |
-| `tb_SetCallbackPaused` | [Time base callback slot](machines/runtime/runtime-tb-callback-slots.md) | source | EXACT |
-| `tb_ShutdownTimer` | [Time base timer lifecycle](machines/runtime/runtime-tb-timer-lifecycle.md) | source | EXACT |
-| `tb_StartTimer` | [Time base timer lifecycle](machines/runtime/runtime-tb-timer-lifecycle.md) | source | EXACT |
-| `tb_TimerCallback` | [Time base callback slot](machines/runtime/runtime-tb-callback-slots.md) | source | EXACT |
-| `tb_TimerCallback` | [Time base tick](machines/runtime/runtime-tb-timer-tick.md) | source | EXACT |
+| `tb_PauseFunction` | [Time base callback slot](machines/runtime/runtime-tb-callback-slots.md) | source | EXACT |
+| `tb_TimerEvent` | [Time base callback slot](machines/runtime/runtime-tb-callback-slots.md) | source | EXACT |
+| `tb_TimerEvent` | [Time base tick](machines/runtime/runtime-tb-timer-tick.md) | source | EXACT |
 | `tr_AllocTraceBuffer` | [Error context stack](machines/runtime/runtime-err-context-stack.md) | source | EXACT |
 | `tr_FreeStartupBuffer` | [Error context stack](machines/runtime/runtime-err-context-stack.md) | source | EXACT |
 | `txt_CompileTextResources` | [Game text compile at start](machines/runtime/runtime-txt-compile.md) | native | RELOC |

@@ -862,8 +862,8 @@ char* he_CreateEventFromRequest(CM_EVENT_REQUEST*);
 HE_ACTION* he_StartHandlungSearch(int, ...);
 extern unsigned char gm_PlayerCount;
 extern signed char gm_SelectedMissionIndex;
-int tb_IsCallbackPaused(void* fn);
-int tb_SetCallbackPaused(void* fn, int flag);
+int tb_FunctionPaused(void* fn);
+int tb_PauseFunction(void* fn, int flag);
 void d3sm_Rebuild(int a, int b);
 void d2_ShowStatusBanner(char* a);
 void gm_IncrementMissionActionCount(char*, int);
@@ -10474,9 +10474,9 @@ int cm_ExSysMessage(char* pkt, char* out)
 			}
 			break;
 		case 3:
-			v = tb_IsCallbackPaused((void*) gm_AdvanceGameClock);
+			v = tb_FunctionPaused((void*) gm_AdvanceGameClock);
 			if (v == 0) {
-				tb_SetCallbackPaused((void*) gm_AdvanceGameClock, 1);
+				tb_PauseFunction((void*) gm_AdvanceGameClock, 1);
 			}
 			((GAME_TIMESTAMP*) &gm_ClockTimestampNow)->unit_0 = *(int*) ((char*) &packet + 0x11);
 			((GAME_TIMESTAMP*) &gm_ClockTimestampNow)->second = *(int*) ((char*) &packet + 0x1b);
@@ -10484,7 +10484,7 @@ int cm_ExSysMessage(char* pkt, char* out)
 			((GAME_TIMESTAMP*) &gm_ClockTimestampNow)->hour = *(unsigned short*) ((char*) &packet + 0x15);
 			app_RuntimeRecords.gm_SyncGameTime = gm_ClockTimestampNow;
 			if (v == 0) {
-				tb_SetCallbackPaused((void*) gm_AdvanceGameClock, 0);
+				tb_PauseFunction((void*) gm_AdvanceGameClock, 0);
 			}
 			break;
 		case 4:

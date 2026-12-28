@@ -421,7 +421,7 @@ void main_RunGameLoop(int skipBuildingInit);
 void InitializeLogAndErrorHandler(void*, void*, int, int);
 void m_init(int);
 void vfs_init(char*, int);
-void tb_StartTimer(int, int);
+void tb_Open(int, int);
 void m_ShutdownAllocator(void);
 void main_PumpWindowMessages(void);
 char d3_CreateGraphicsDevice(HWND, void*, unsigned char, unsigned char);
@@ -1257,7 +1257,7 @@ int main_InitRuntime(void)
 	sprintf(path, "%sgamedata\\Screenshots", main_GfxPath);
 	CreateDirectoryA(path, 0);
 	vfs_init(main_GfxPath, 0);
-	tb_StartTimer(0xe, 0);
+	tb_Open(0xe, 0);
 	return 1;
 }
 
@@ -1270,7 +1270,7 @@ int main_InitRuntime(void)
 /* ADDRESS: GOLDDE 0x00531c20 */
 void main_ShutdownClientSubsystems(void)
 {
-	tb_ShutdownTimer();
+	tb_Close();
 	vfs_exit(1);
 	tr_FreeStartupBuffer();
 	m_ShutdownAllocator();
@@ -6479,7 +6479,7 @@ void gm_InitGameSession(void)
 	gm_RoundSkipPromptFlag = 0;
 	cm_GameSpeedIndex = 2;
 	tb_OpenFunction(gm_AdvanceGameClock, 0x47);
-	tb_SetCallbackPaused(gm_AdvanceGameClock, 1);
+	tb_PauseFunction(gm_AdvanceGameClock, 1);
 	he_TickEventDeals();
 	cm_InitCrimeRecords();
 	gm_ResetCityStats();
@@ -6869,7 +6869,7 @@ void gm_BeginPlayerTurn(void)
 			cm_StepCommandQueue();
 		} while (cm_GetCommandStatus((int) befehl_wartend) == 0);
 	}
-	tb_SetCallbackPaused((TIMER_CALLBACK) ((void*) gm_AdvanceGameClock), 1);
+	tb_PauseFunction((TIMER_CALLBACK) ((void*) gm_AdvanceGameClock), 1);
 
 	if ((gm_ClientModeFlags & 0x80) == 0) {
 		if (he_StartHandlungSearch(1, 0, 0x66) == 0) {
@@ -9366,7 +9366,7 @@ void main_RunGameLoop(int skipBuildingInit)
 		if (c != main_ExitGameLoopFlag) {
 			goto l_inc;
 		}
-		tb_SetCallbackPaused((TIMER_CALLBACK) LOOP_PAUSE_CALLBACK, 1);
+		tb_PauseFunction((TIMER_CALLBACK) LOOP_PAUSE_CALLBACK, 1);
 		if (!(gm_ClientModeFlags & 8)) {
 			r[1].x = *(int*) ((int) &gm_ClockTimestampNow);
 			r[1].y = *(int*) ((int) (((char*) &gm_ClockTimestampNow) + 4));
@@ -9396,7 +9396,7 @@ void main_RunGameLoop(int skipBuildingInit)
 			goto l_step;
 		}
 		if (nt_ClientSocket == -1) {
-			tb_SetCallbackPaused((TIMER_CALLBACK) LOOP_PAUSE_CALLBACK, 1);
+			tb_PauseFunction((TIMER_CALLBACK) LOOP_PAUSE_CALLBACK, 1);
 			r[0].x = *(int*) ((int) &gm_ClockTimestampNow);
 			(r[0]).y = *(int*) ((int) (((char*) &gm_ClockTimestampNow) + 4));
 			r[0].w = *(int*) ((int) (((char*) &gm_ClockTimestampNow) + 8));
@@ -9411,7 +9411,7 @@ void main_RunGameLoop(int skipBuildingInit)
 			gm_AddTime((pos14_7f4c00*) &r[0], 0x18, 0, 0);
 			sim_SetSyncParams((int) &r[0], 6, 0, 0);
 			cm_RequestUpdateGameTime(&r[0]);
-			tb_SetCallbackPaused((TIMER_CALLBACK) LOOP_PAUSE_CALLBACK, 0);
+			tb_PauseFunction((TIMER_CALLBACK) LOOP_PAUSE_CALLBACK, 0);
 		}
 		if (((nt_NetSyncFlags & 8) != 0) || (nt_ClientSocket == -1)) {
 			if (amt_ProcessOfficeElections() != 0) {
