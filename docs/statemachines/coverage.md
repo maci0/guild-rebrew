@@ -36,7 +36,7 @@ game behaviour.
 
 | Slice | Machines | States | Transitions | Native evidence | Functions | Ruled | Machine | Part of | Twin | Lookup | Stateless | Library |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| [actions](machines/actions/README.md) | 196 | 964 | 2207 | 51 | 141 | 100.0% | 73 | 59 | 0 | 0 | 9 | 0 |
+| [actions](machines/actions/README.md) | 196 | 964 | 2207 | 51 | 142 | 100.0% | 74 | 59 | 0 | 0 | 9 | 0 |
 | [ai](machines/ai/README.md) | 152 | 987 | 1912 | 45 | 0 | n/a | 0 | 0 | 0 | 0 | 0 | 0 |
 | [app](machines/app/README.md) | 37 | 311 | 603 | 14 | 4 | 100.0% | 3 | 0 | 0 | 0 | 1 | 0 |
 | [audio](machines/audio/README.md) | 20 | 96 | 275 | 4 | 22 | 100.0% | 22 | 0 | 0 | 0 | 0 | 0 |
@@ -47,7 +47,7 @@ game behaviour.
 | [engine3d](machines/engine3d/README.md) | 160 | 636 | 1361 | 65 | 951 | 99.5% | 233 | 364 | 0 | 15 | 334 | 0 |
 | [events](machines/events/README.md) | 21 | 143 | 300 | 8 | 61 | 100.0% | 19 | 39 | 0 | 2 | 1 | 0 |
 | [game-core](machines/game-core/README.md) | 32 | 209 | 365 | 9 | 389 | 100.0% | 324 | 34 | 0 | 13 | 18 | 0 |
-| [game-rules](machines/game-rules/README.md) | 87 | 552 | 1419 | 27 | 191 | 100.0% | 23 | 137 | 0 | 11 | 20 | 0 |
+| [game-rules](machines/game-rules/README.md) | 87 | 552 | 1419 | 27 | 190 | 100.0% | 22 | 137 | 0 | 11 | 20 | 0 |
 | [loadsave](machines/loadsave/README.md) | 12 | 140 | 248 | 1 | 53 | 100.0% | 50 | 0 | 0 | 0 | 3 | 0 |
 | [lobby](machines/lobby/README.md) | 12 | 74 | 123 | 0 | 30 | 100.0% | 30 | 0 | 0 | 0 | 0 | 0 |
 | [network](machines/network/README.md) | 9 | 41 | 95 | 2 | 21 | 100.0% | 17 | 4 | 0 | 0 | 0 | 0 |
@@ -55,8 +55,8 @@ game behaviour.
 | [plants](machines/plants/README.md) | 5 | 24 | 45 | 1 | 73 | 100.0% | 18 | 43 | 0 | 1 | 11 | 0 |
 | [runtime](machines/runtime/README.md) | 43 | 198 | 580 | 14 | 727 | 100.0% | 233 | 279 | 0 | 7 | 208 | 0 |
 | [server](machines/server/README.md) | 21 | 126 | 234 | 0 | 18 | 100.0% | 18 | 0 | 0 | 0 | 0 | 0 |
-| [ui](machines/ui/README.md) | 441 | 2235 | 4525 | 105 | 1166 | 100.0% | 471 | 435 | 0 | 30 | 230 | 0 |
-| unassigned | 0 | 0 | 0 | 0 | 1322 | 100.0% | 424 | 716 | 0 | 21 | 161 | 0 |
+| [ui](machines/ui/README.md) | 441 | 2235 | 4525 | 105 | 1165 | 100.0% | 470 | 435 | 0 | 30 | 230 | 0 |
+| unassigned | 0 | 0 | 0 | 0 | 1323 | 100.0% | 425 | 716 | 0 | 21 | 161 | 0 |
 
 ## Not ruled on
 

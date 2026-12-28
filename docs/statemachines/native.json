@@ -1099,7 +1099,7 @@
   "size": 1455,
   "verdict": "twin",
   "twin": "GOLDTL 0x0054bc90",
-  "function": "he_RunInvitation",
+  "function": "he_RunFestMsg",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -1153,7 +1153,7 @@
   "size": 575,
   "verdict": "twin",
   "twin": "GOLDTL 0x00551d50",
-  "function": "he_RunTalentBoost",
+  "function": "he_RunTalentSpieler",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -1162,7 +1162,7 @@
   "size": 1740,
   "verdict": "twin",
   "twin": "GOLDTL 0x005522d0",
-  "function": "he_RunPlagueEvent",
+  "function": "he_RunEvtPest",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -1189,7 +1189,7 @@
   "size": 773,
   "verdict": "twin",
   "twin": "GOLDTL 0x00553110",
-  "function": "he_RunSchutzgeldDialog",
+  "function": "he_RunSchutzgeldMsg",
   "reason": "Same calls and constants, with one difference: GOLD pays when d2_DialogButtonAction is 0, GOLDTL when it is 2."
  },
  {
@@ -1234,7 +1234,7 @@
   "size": 332,
   "verdict": "twin",
   "twin": "GOLDTL 0x00558220",
-  "function": "he_RunUnkendunk",
+  "function": "he_RunPotionUnkendunk",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -1243,7 +1243,7 @@
   "size": 357,
   "verdict": "twin",
   "twin": "GOLDTL 0x00558d10",
-  "function": "he_PickNextSensenmannTarget",
+  "function": "he_AllocSensenmann",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -3147,7 +3147,7 @@
   "size": 1455,
   "verdict": "twin",
   "twin": "GOLD 0x00543d10",
-  "function": "he_RunInvitation",
+  "function": "he_RunFestMsg",
   "reason": "Same size and same code; only absolute addresses and external call targets differ."
  },
  {
@@ -3200,7 +3200,7 @@
   "size": 773,
   "verdict": "twin",
   "twin": "GOLD 0x0054b0b0",
-  "function": "he_RunSchutzgeldDialog",
+  "function": "he_RunSchutzgeldMsg",
   "reason": "Same code at the address offset of the neighbouring twins (-0x250); all 244 instructions agree once absolute addresses and external call targets are masked."
  },
  {

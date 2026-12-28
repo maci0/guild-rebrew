@@ -578,7 +578,7 @@
     "reason": "Installs the impact callback and context of a cannon tower slot, defaulting to gm_NotifyDomizilCallback with the slot's state record."
   },
   {
-    "functions": ["gm_SimulateWirtshaus"],
+    "functions": ["he_RunSimWirtshaus"],
     "verdict": "machine",
     "machine": "action-sim-wirtshaus",
     "reason": "Runs one 0x180-slot batch of tavern visits for action 0x68, then reschedules 15 minutes later or, after slot 0x300, for the next day."

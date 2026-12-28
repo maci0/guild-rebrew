@@ -72,7 +72,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `tick` | he_RunElectionCampaign(action) | One call from he_RunQueuedActions through the handler table. |
+| `tick` | he_RunStammtisch(action) | One call from he_RunQueuedActions through the handler table. |
 | `cancel` | action_state = -1 / -2 | Code outside this function marks the action as cancelled. |
 
 ## Variables
@@ -91,12 +91,12 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunElectionCampaign` | C source | EXACT | GOLDTL `0x0054a210` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_RunStammtisch` | C source | EXACT | GOLDTL `0x0054a210` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 | `he_StartElectionCampaign` | C source | EXACT | GOLDTL `0x00549b90` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 
 ## Notes
 
-- Status of he_RunElectionCampaign was SIZE_MISMATCH at the time in GOLD (0x00542340), GOLDTL (0x0054a210) and GOLDDETL (0x005306f0), all 897 bytes. The machine was read from the GOLDTL disassembly; the C body shows the same control flow.
+- Status of he_RunStammtisch was SIZE_MISMATCH at the time in GOLD (0x00542340), GOLDTL (0x0054a210) and GOLDDETL (0x005306f0), all 897 bytes. The machine was read from the GOLDTL disassembly; the C body shows the same control flow.
 - This function never writes action_state. The -1 and -2 values come from outside; the cancel event stands for that.
 - With owner_valid the native code tests +0xc0 == 1 and treats every other value as the running phase. This function and he_StartElectionCampaign write only 0 and 1.
 - he_StartElectionCampaign returns without initialising anything when flags & 4 is set (he_StartElectionCampaign:3). Otherwise it sets +0xc0 = 1 (he_StartElectionCampaign:12), +0x52 = now + 1 hour, +0xb0 = now + 24 hours and stores the cm_SendSetHE(0, action) command id in pending_command_id.

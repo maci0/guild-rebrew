@@ -38,7 +38,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Visits remain | init |  | Visits remain | A new evidence hunt starts with 5 to 8 planned building visits and no evidence. | `visits_left = visits_init`<br>`evidence = 0` |  | `he_InitDunkleEcke:13` |
+| 0 | Visits remain | init |  | Visits remain | A new evidence hunt starts with 5 to 8 planned building visits and no evidence. | `visits_left = visits_init`<br>`evidence = 0` |  | `he_AllocDunkleEcke:13` |
 | 1 | Visits remain | visit | `evidence + (evidence < 1 ? 1 : skill_roll) > 2 \|\| visits_left - 1 <= 0` | Tour over | The first visit always yields one piece (0x0055779a). Later visits add one on a successful roll (0x005577c1). More than 2 pieces zero the visit counter (0x005577d0). | `visits_left--`<br>`evidence += evidence < 1 ? 1 : skill_roll`<br>`visits_left = evidence > 2 ? 0 : visits_left` |  | `0x005577c7` |
 | 2 | Visits remain | visit |  | Visits remain | The informant finished one visit and has more to do. The first visit always yields a piece of evidence, later ones depend on a skill roll. | `visits_left--`<br>`evidence += evidence < 1 ? 1 : skill_roll` |  | `0x005577c1` |
 
@@ -46,7 +46,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `init` | he_InitDunkleEcke() | Create handler seeds the counters. |
+| `init` | he_AllocDunkleEcke() | Create handler seeds the counters. |
 | `visit` | informant arrived (state 2) | One state 2 dispatch with the informant at the target building. |
 
 ## Variables
@@ -63,7 +63,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `he_RunDunkleEcke` | native disassembly | EXACT | GOLDTL `0x00557460` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
-| `he_InitDunkleEcke` | C source | EXACT | GOLDTL `0x00557270` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_AllocDunkleEcke` | C source | EXACT | GOLDTL `0x00557270` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 
 ## Notes
 

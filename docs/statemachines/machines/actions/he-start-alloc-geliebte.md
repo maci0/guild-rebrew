@@ -45,10 +45,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Record filled, action_state 0 | create | `hold` | 0 Untouched (hold flag) | The record is flagged as on hold, so this side skips the whole setup. |  | `gm_LookupEntityRecordById` | `he_StartAllocGeliebte:9` |
-| 1 | Record filled, action_state 0 | create | `!target_found` | -1 Cancel requested | The chosen character no longer exists. | `requested_state = -1` | `gm_LookupEntityRecordById` `gm_AddTime` `cm_SendSetHE` | `he_StartAllocGeliebte:16` |
-| 2 | Record filled, action_state 0 | create | `target_taken` | -1 Cancel requested | The chosen character is already somebody's lover. | `requested_state = -1` | `gm_LookupEntityRecordById` `gm_AddTime` `cm_SendSetHE` | `he_StartAllocGeliebte:20` |
-| 3 | Record filled, action_state 0 | create |  | 2 Requested | The affair starts: the target is flagged as a lover and their opinion of the owner rises by 0x32. | `requested_state = 2` | `gm_LookupEntityRecordById` `gm_AddTime` `cm_SendLogAction` `cm_RequestChangeBits` `cm_RequestCopyEntityData` `cm_SendTraceEnd` `cm_SendSetHE` | `he_StartAllocGeliebte:24` |
+| 0 | Record filled, action_state 0 | create | `hold` | 0 Untouched (hold flag) | The record is flagged as on hold, so this side skips the whole setup. |  | `gm_LookupEntityRecordById` | `he_AllocGeliebte:9` |
+| 1 | Record filled, action_state 0 | create | `!target_found` | -1 Cancel requested | The chosen character no longer exists. | `requested_state = -1` | `gm_LookupEntityRecordById` `gm_AddTime` `cm_SendSetHE` | `he_AllocGeliebte:16` |
+| 2 | Record filled, action_state 0 | create | `target_taken` | -1 Cancel requested | The chosen character is already somebody's lover. | `requested_state = -1` | `gm_LookupEntityRecordById` `gm_AddTime` `cm_SendSetHE` | `he_AllocGeliebte:20` |
+| 3 | Record filled, action_state 0 | create |  | 2 Requested | The affair starts: the target is flagged as a lover and their opinion of the owner rises by 0x32. | `requested_state = 2` | `gm_LookupEntityRecordById` `gm_AddTime` `cm_SendLogAction` `cm_RequestChangeBits` `cm_RequestCopyEntityData` `cm_SendTraceEnd` `cm_SendSetHE` | `he_AllocGeliebte:24` |
 
 ## Events
 
@@ -69,10 +69,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_StartAllocGeliebte` | C source | EXACT | GOLDTL `0x00556a20` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_AllocGeliebte` | C source | EXACT | GOLDTL `0x00556a20` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 
 ## Notes
 
 - Create handler registered for action kind 0x6f; the per-step handler is he_RunAction0x6f, which owns the states after this decision.
-- The owner record (f_ac) is used at he_StartAllocGeliebte:26 without a null check.
+- The owner record (f_ac) is used at he_AllocGeliebte:26 without a null check.
 - Addresses: GOLD 0x0054e9c0, GOLDDE 0x0054e770, GOLDTL 0x00556a20 and GOLDDETL 0x0053cdd0.

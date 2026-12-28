@@ -247,6 +247,20 @@ Both renderer families retain the base building upgrade at `0x3a`. The
 DirectDraw build compiles both bodies, so its selected callback keeps the
 `cm_ExUpgradeBuilding` spelling alongside T&L's `cm_ExGebUpgrade`.
 
+### Event dispatch
+
+Base v1.01 `he_Register` puts the allocation callback in `he_AllocFunc`
+and the execution callback in `he_RunFunc`. The native slot range grows
+from 135 to 167 in Gold. The four Gold clients register 165 slots and
+store both tables inside `HE_STATE`. The reconstructed arrays each have
+672 bytes, including the spare last slot.
+
+Check both callbacks and their effects before restoring a base name.
+Gold slot `0x1f` sells a building object. Its room-upgrade label from the
+base needs corroboration. Gold keeps separate functions
+for the construction roles associated with `gm_HandleHausbau` and
+`he_RunGebaeudeBauen`.
+
 ### Order of the clients
 
 Each client links the engine units first, then the game units. Every cited

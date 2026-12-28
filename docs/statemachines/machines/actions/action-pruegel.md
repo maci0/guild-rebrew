@@ -79,7 +79,7 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| 0 Wait for thug | `0` | initial | A house has ordered a beating and waits for the thug to appear. he_AllocPruegelAction queued cm_SendAllocCharacter(0x11, ..., "PRUEGEL") and stored the command id in +0xcc. |  |
+| 0 Wait for thug | `0` | initial | A house has ordered a beating and waits for the thug to appear. he_AllocPruegel queued cm_SendAllocCharacter(0x11, ..., "PRUEGEL") and stored the command id in +0xcc. |  |
 | 1 Send thug to victim | `1` | normal | The thug exists and has been paid. He is about to be sent to the building where the victim is. |  |
 | 2 Walking to victim | `2` | normal | Polls the thug every 4 minutes until he stops moving. |  |
 | 4 Resolve beating | `4` | normal | The thug has reached the victim. After the wait, the beating is decided by a skill check and by protective items the victim holds. |  |
@@ -175,7 +175,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `he_RunPruegel` | C source | EXACT | GOLDTL `0x00562ba0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
-| `he_AllocPruegelAction` | C source | EXACT | GOLDTL `0x00562a60` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_AllocPruegel` | C source | EXACT | GOLDTL `0x00562a60` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 | `he_CancelInvalidBuildingAction` | C source | EXACT | GOLDTL `0x00546be0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
 
 ## Notes
@@ -183,6 +183,6 @@ stateDiagram-v2
 - Case 3 (he_RunPruegel:144) starts the walk back to +0x10 and advances to 4, but nothing in he_RunPruegel writes 3: states 1 and 7 go straight to 4, so only state 9 starts the walk home. State 3 is unreachable and left out of the machine. State 6 has no case.
 - States 2, 5 and 9 have no due-time test; they only move +0x52 forward. he_RunDueActions (he_RunDueActions:11) calls a handler only when gm_GameTime is past the record's due time at +0x52, so those writes set the delay until the next tick. That gate is not modelled here.
 - The pre-switch check treats +0xc8 == 0 as unset but the -1/-2 case only skips cm_RequestKillSpieler for -1, so a 0 id is passed to cm_RequestKillSpieler. fighter_killed approximates this.
-- he_AllocPruegelAction (creation handler for kind 0x1a) sets +0xc8 = -1, queues the thug allocation and picks the destination building +0xd0.
+- he_AllocPruegel (creation handler for kind 0x1a) sets +0xc8 = -1, queues the thug allocation and picks the destination building +0xd0.
 - GOLD 0x0055a980 and GOLDDETL 0x00548d70 have the same size (2104) and status RELOC.
 - gm_ModifyHealth changes entity field +0x194, the action points (0 to 50, main_RundenBeginn adds 4 plus a personal bonus each round), not the character's life; the word Health in its name is wrong.

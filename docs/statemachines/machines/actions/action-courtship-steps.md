@@ -32,7 +32,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | completed < required |  | initial | The suitor has not yet made enough courtship steps. The daily checks continue. |  |
-| completed >= required |  | final | The suitor has done enough to win the other person, and the engagement can follow. he_RunCourtship sends cm_SendSetHE(1). |  |
+| completed >= required |  | final | The suitor has done enough to win the other person, and the engagement can follow. he_RunWerbung sends cm_SendSetHE(1). |  |
 
 ## Transitions
 
@@ -47,7 +47,7 @@ stateDiagram-v2
 | Event | Label | Notes |
 | --- | --- | --- |
 | `reset` | he_StartCourtship() | Create handler: +0xb8 = 0, +0xb9 = gm_CalcWerbungSteps. |
-| `daily-check` | state 0 dispatch | One daily call of he_RunCourtship in action_state 0 that passed the eligibility tests. |
+| `daily-check` | state 0 dispatch | One daily call of he_RunWerbung in action_state 0 that passed the eligibility tests. |
 
 ## Variables
 
@@ -63,7 +63,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunCourtship` | native disassembly | EXACT | GOLDTL `0x0054ca10` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_RunWerbung` | native disassembly | EXACT | GOLDTL `0x0054ca10` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 | `he_StartCourtship` | C source | EXACT | GOLDTL `0x0054c800` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 
 ## Notes

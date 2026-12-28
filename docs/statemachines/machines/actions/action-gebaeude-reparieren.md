@@ -42,17 +42,17 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Repairing | tick | `!building_found` | Freed | Building is gone: free at once. The repair bit is not cleared on this path. |  | `gm_StartFilteredEntitySearch` `he_FreeAction` | `he_RunGebaeudeReparieren:19` |
-| 1 | 0 Repairing | tick | `building_found && work_left - step > 0` | 0 Repairing | Apply the points, store now in +0x60 and schedule the next call 10 minutes later. | `work_left -= step`<br>`repaired += step` | `gm_GetElapsedMinutes` `gm_AdjustGebaeudeCondition` `gm_AddTime` | `he_RunGebaeudeReparieren:27` |
-| 2 | 0 Repairing | tick | `building_found && work_left - step <= 0` | -1 / -2 Ending | The repair is finished and a player owner is told. The work at +0xb0 is used up: format text 0x17cb, show the quickjump box (sound _NACHRICHTEN_HS_68) to a player house, set action_state = -1. | `work_left -= step`<br>`repaired += step`<br>`message_id = house_is_player ? (owner_flag ? 0x60b : 0x5f6) : 0` | `gm_AdjustGebaeudeCondition` `gm_FindBuildingOwner` `io_FormatTextBuffer` `he_MessageBoxQuickjump` | `he_RunGebaeudeReparieren:55` |
-| 3 | -1 / -2 Ending | tick |  | Freed | The building no longer counts as under repair. Clear the repair bit (cm_RequestChangeBits(id, 0x5a, 2, 0, 4)) if the building still exists, then free. | `repair_bit = building_found ? 0 : repair_bit` | `gm_StartFilteredEntitySearch` `cm_RequestChangeBits` `he_FreeAction` | `he_RunGebaeudeReparieren:62` |
-| 4 | 0 Repairing | cancel |  | -1 / -2 Ending | The repair is broken off; the condition gained so far stays. Other code writes -1 or -2. |  |  | `he_RunGebaeudeReparieren:13` |
+| 0 | 0 Repairing | tick | `!building_found` | Freed | Building is gone: free at once. The repair bit is not cleared on this path. |  | `gm_StartFilteredEntitySearch` `he_FreeAction` | `he_RunGebRenovieren:19` |
+| 1 | 0 Repairing | tick | `building_found && work_left - step > 0` | 0 Repairing | Apply the points, store now in +0x60 and schedule the next call 10 minutes later. | `work_left -= step`<br>`repaired += step` | `gm_GetElapsedMinutes` `gm_AdjustGebaeudeCondition` `gm_AddTime` | `he_RunGebRenovieren:27` |
+| 2 | 0 Repairing | tick | `building_found && work_left - step <= 0` | -1 / -2 Ending | The repair is finished and a player owner is told. The work at +0xb0 is used up: format text 0x17cb, show the quickjump box (sound _NACHRICHTEN_HS_68) to a player house, set action_state = -1. | `work_left -= step`<br>`repaired += step`<br>`message_id = house_is_player ? (owner_flag ? 0x60b : 0x5f6) : 0` | `gm_AdjustGebaeudeCondition` `gm_FindBuildingOwner` `io_FormatTextBuffer` `he_MessageBoxQuickjump` | `he_RunGebRenovieren:55` |
+| 3 | -1 / -2 Ending | tick |  | Freed | The building no longer counts as under repair. Clear the repair bit (cm_RequestChangeBits(id, 0x5a, 2, 0, 4)) if the building still exists, then free. | `repair_bit = building_found ? 0 : repair_bit` | `gm_StartFilteredEntitySearch` `cm_RequestChangeBits` `he_FreeAction` | `he_RunGebRenovieren:62` |
+| 4 | 0 Repairing | cancel |  | -1 / -2 Ending | The repair is broken off; the condition gained so far stays. Other code writes -1 or -2. |  |  | `he_RunGebRenovieren:13` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `tick` | he_RunGebaeudeReparieren(action) | One call from the action scheduler. |
+| `tick` | he_RunGebRenovieren(action) | One call from the action scheduler. |
 | `cancel` | action_state = -1 / -2 | Code outside this function marks the action as cancelled or aborted. |
 
 ## Variables
@@ -72,12 +72,12 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunGebaeudeReparieren` | C source | EXACT | GOLDTL `0x005639a0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_RunGebRenovieren` | C source | EXACT | GOLDTL `0x005639a0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 | `he_StartGebaeudeReparieren` | C source | EXACT | GOLDTL `0x00563850` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 
 ## Notes
 
-- action_state values below -2 or above 0 make the function return without doing anything (he_RunGebaeudeReparieren:10,14).
+- action_state values below -2 or above 0 make the function return without doing anything (he_RunGebRenovieren:10,14).
 - he_StartGebaeudeReparieren frees the record immediately when the building is not found; in that case the machine never starts.
-- he_StartGebaeudeReparieren also stores an estimated end time at +0xb8, scaled by the house entity mode (0.4 for mode 9 and above, 0.6 for 8, 0.8 for 7, else 1.0). he_RunGebaeudeReparieren does not read it.
+- he_StartGebaeudeReparieren also stores an estimated end time at +0xb8, scaled by the house entity mode (0.4 for mode 9 and above, 0.6 for 8, 0.8 for 7, else 1.0). he_RunGebRenovieren does not read it.
 - GOLD 0x0055b780 and GOLDDETL 0x00549b70 are the same function, status RELOC.

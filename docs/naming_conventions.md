@@ -51,6 +51,8 @@ Keep English verbs and German game nouns where the binary uses them.
 the names do not prove its signature or return values.
 Match command handlers by native table slot, packet fields and effect.
 Preserve callbacks shared by several opcodes and edition-specific roles.
+For events, distinguish the allocation and execution callbacks and
+corroborate each name with its effect or a surviving diagnostic.
 
 Use an earlier build's symbol spelling after matching the routine by behavior,
 call relationships and native order. Prefer an attested Gold spelling when it

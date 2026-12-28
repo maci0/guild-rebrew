@@ -163,7 +163,7 @@ int ai_SendHauchDesVerfalls(char* a1, char* a2, int a3, char* p);
 #endif
 
 #ifndef REBREW_SERVER
-void he_RunHireJourneymanAction(char* action);
+void he_RunRandomGeselle(char* action);
 #endif
 
 #ifndef REBREW_SERVER
@@ -306,7 +306,7 @@ int gm_FindEntityCandidate(
 	float maxScore,
 	unsigned short* outId
 );
-void gm_HandleLoesegeld(char* action);
+void he_RunLoesegeld(char* action);
 int gm_HasEntityTypes13AndOptionalOwnership(int key);
 int gm_HasNoType5Owner(void);
 int gm_HasZeroWeightedLawFactor(const void*, const void*);
@@ -315,7 +315,7 @@ void gm_PushCityHistorySample(void);
 int rndv_AllocRandomEvents(int maxExtra, int entityId);
 void gm_UpdateActiveEntities(void);
 int gv_RequestActivateSection(char* owner, char* entity, int fieldType);
-void he_InitDunkleEcke(char* u);
+void he_AllocDunkleEcke(char* u);
 void he_RunApTraitAction(char* t);
 void he_RunTimedEffectAction(char* action);
 void UsingGate(char* ev);

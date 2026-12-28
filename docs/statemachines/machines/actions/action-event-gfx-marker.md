@@ -48,8 +48,8 @@ stateDiagram-v2
 | 2 | Icon shown | prune | `!show_info` | Icon removed, pointer kept | The player switched building info off. The icon object is destroyed and the remaining icons over that building are rearranged. |  | `d3_FreeEventGfxSlot` `he_ArrangeEntityMarkers` `d3_DestroyObject` | `d3_PruneEventGfxSlots:9` |
 | 3 | Icon shown | prune | `!record_alive` | No icon | The action record was freed or reused (its serial no longer matches), so its orphaned icon is removed. The freed record is zeroed, which also clears the field. |  | `d3_FreeEventGfxSlot` | `d3_PruneEventGfxSlots:7-8` |
 | 4 | Icon shown | prune |  | Icon shown | The record is still the same and the option is on: the icon stays. |  |  | `d3_PruneEventGfxSlots:6` |
-| 5 | Icon shown | handler-release |  | No icon | The action itself takes the icon away, for example the bard event once the local player has seen the performance or when it ends. |  | `d3_FreeEventGfxSlot` | `he_RunBardeEvent:92` |
-| 6 | Icon removed, pointer kept | handler-release |  | No icon | A handler clears the leftover pointer. d3_FreeEventGfxSlot resets the entry again; if the option was switched back on and another record has taken that entry meanwhile, this call removes the other record's icon. |  | `d3_FreeEventGfxSlot` | `he_RunBardeEvent:117` |
+| 5 | Icon shown | handler-release |  | No icon | The action itself takes the icon away, for example the bard event once the local player has seen the performance or when it ends. |  | `d3_FreeEventGfxSlot` | `he_RunBarde:92` |
+| 6 | Icon removed, pointer kept | handler-release |  | No icon | A handler clears the leftover pointer. d3_FreeEventGfxSlot resets the entry again; if the option was switched back on and another record has taken that entry meanwhile, this call removes the other record's icon. |  | `d3_FreeEventGfxSlot` | `he_RunBarde:117` |
 
 ## Events
 
@@ -78,10 +78,10 @@ stateDiagram-v2
 | `d3_PruneEventGfxSlots` | C source | EXACT | GOLDTL `0x00546b40` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
 | `d3_FreeEventGfxSlot` | C source | EXACT | GOLDTL `0x005467e0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
 | `he_RunDueActions` | C source | EXACT | GOLDTL `0x00546d10` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
-| `he_RunBardeEvent` | C source | EXACT | GOLDTL `0x00555d30` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_RunBarde` | C source | EXACT | GOLDTL `0x00555d30` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 
 ## Notes
 
-- he_RunBardeEvent is one example of a handler that releases the marker; others do the same with d3_FreeEventGfxSlot.
-- The 'stale' state follows from the code: d3_FreeEventGfxSlot (also called from d3_PruneEventGfxSlots 0x00546b40 and d3_ReleaseSceneSlotById) resets the marker entry but never the record, and he_CreateEventGfxInfo:9 returns while event_gfx_slot is nonzero. Only he_RunBardeEvent:87-93/143-145 and he_RunProduktion:336-338 read the field, and only to free it and zero it, so no handler depends on the stale pointer. A record of any other kind left stale gets no new icon until it is freed.
+- he_RunBarde is one example of a handler that releases the marker; others do the same with d3_FreeEventGfxSlot.
+- The 'stale' state follows from the code: d3_FreeEventGfxSlot (also called from d3_PruneEventGfxSlots 0x00546b40 and d3_ReleaseSceneSlotById) resets the marker entry but never the record, and he_CreateEventGfxInfo:9 returns while event_gfx_slot is nonzero. Only he_RunBarde:87-93/143-145 and he_RunProduktion:336-338 read the field, and only to free it and zero it, so no handler depends on the stale pointer. A record of any other kind left stale gets no new icon until it is freed.
 - Marker entry layout (16 bytes): +0 record serial, +4 record pointer, +8 parent object, +0xc icon object.

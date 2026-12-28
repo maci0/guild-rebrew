@@ -9,7 +9,7 @@
   "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
   "sources": [
     {
-      "function": "he_RunAction0x2c",
+      "function": "he_RunProzess",
       "module": "GOLDTL",
       "va": "0x0054ac70",
       "basis": "source"
@@ -188,7 +188,7 @@
       "to": "s0",
       "event": "tick",
       "guard": "replica || !cmd_done || charge_status == 0",
-      "src": "he_RunAction0x2c:19",
+      "src": "he_RunProzess:19",
       "doc": "Either this peer is not in charge, or the server has not answered the charge yet."
     },
     {
@@ -206,7 +206,7 @@
         "cm_SendSetHE"
       ],
       "doc": "The court accepts the charge and sets the trial date (due_time). Each party that is a player (entity_state 6 or 7) gets a message with the date.",
-      "src": "he_RunAction0x2c:95"
+      "src": "he_RunProzess:95"
     },
     {
       "from": "s0",
@@ -221,7 +221,7 @@
         "he_PostEntityMessage",
         "cm_SendSetHE"
       ],
-      "src": "he_RunAction0x2c:107",
+      "src": "he_RunProzess:107",
       "doc": "The court does not accept the charge. The accuser is told and the lawsuit is dropped."
     },
     {
@@ -229,7 +229,7 @@
       "to": "s1",
       "event": "tick",
       "guard": "replica || !cmd_done",
-      "src": "he_RunAction0x2c:19",
+      "src": "he_RunProzess:19",
       "doc": "The trial date has not come yet, or this peer is not in charge."
     },
     {
@@ -245,7 +245,7 @@
         "cm_SendSetHE"
       ],
       "doc": "The trial day has come. The lawsuit books the court trial cutscene (type 2, flags 0xa2) with the parties, due in 45 minutes, and schedules its own removal 2 minutes later. cm_EnqueueStagedPacket sends the 0x114 byte entry as command 0x27 (cmdt_ALLOC_CUTSCENE) and cut_AllocCutscene copies it into the cutscene table.",
-      "src": "he_RunAction0x2c:131"
+      "src": "he_RunProzess:131"
     },
     {
       "from": "*",
@@ -261,7 +261,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunAction0x2c:16",
+      "src": "he_RunProzess:16",
       "doc": "The action is over. Its record is released and the slot can be reused."
     },
     {
@@ -271,12 +271,12 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunAction0x2c:16",
+      "src": "he_RunProzess:16",
       "doc": "The action is over. Its record is released and the slot can be reused."
     }
   ],
   "notes": [
-    "he_RunAction0x2c:54,101 test b->entity_state == 6 || a->entity_state == 7 (accuser and accused mixed). This is the matched code, not a transcription error.",
-    "The staged packet at he_RunAction0x2c:111-129 is a cutscene entry: cm_EnqueueStagedPacket:5 sends it as cmdt_ALLOC_CUTSCENE (0x27) and cut_AllocCutscene:7 copies its 0x114 bytes into the cutscene table. Byte +8 = 2 is the cutscene type court trial (cut_ExecuteCutscene, see cut-prozess-trial), +0x26 = 0xa2 is the cutscene flag byte (0x80 human participants may not be struck off, cut_CutsceneReady:9; 0x20 widescreen; 0x02 run even when nobody watches), +0x30 is the participant count (5, or 6 when a torturer +0xc0 is named), +0x34 to +0x48 the participant ids from +0xac to +0xc0, +0x74 the court and +0x7c the serial of this lawsuit. The value 0xa2 is not an action kind. cut_ExecuteProzessPunishment:123 builds the same flags for a follow-up scene."
+    "he_RunProzess:54,101 test b->entity_state == 6 || a->entity_state == 7 (accuser and accused mixed). This is the matched code, not a transcription error.",
+    "The staged packet at he_RunProzess:111-129 is a cutscene entry: cm_EnqueueStagedPacket:5 sends it as cmdt_ALLOC_CUTSCENE (0x27) and cut_AllocCutscene:7 copies its 0x114 bytes into the cutscene table. Byte +8 = 2 is the cutscene type court trial (cut_ExecuteCutscene, see cut-prozess-trial), +0x26 = 0xa2 is the cutscene flag byte (0x80 human participants may not be struck off, cut_CutsceneReady:9; 0x20 widescreen; 0x02 run even when nobody watches), +0x30 is the participant count (5, or 6 when a torturer +0xc0 is named), +0x34 to +0x48 the participant ids from +0xac to +0xc0, +0x74 the court and +0x7c the serial of this lawsuit. The value 0xa2 is not an action kind. cut_ExecuteProzessPunishment:123 builds the same flags for a follow-up scene."
   ]
 }

@@ -79,9 +79,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Being created | create | `replica` | Being created | Replica: the create handler does nothing. The state arrives with cm_ExSetHE. |  |  | `he_StartAllocGeliebte:9` |
-| 1 | Being created | create | `!lover_found \|\| lover_taken` | -1 Finished or cancelled | The chosen person is gone or is already somebody's lover, so no relationship starts. |  | `cm_SendSetHE` | `he_StartAllocGeliebte:17` |
-| 2 | Being created | create |  | 2 Starting | The affair begins: the chosen person is now taken as a lover and likes the owner 50 points more. Sets bit 0x800000 on the lover, favor +0x32, days f_b4 = 0, daily upkeep f_b8 = 2, day of last use f_bc = -1. |  | `cm_RequestChangeBits` `cm_RequestCopyEntityData` `cm_SendSetHE` | `he_StartAllocGeliebte:31` |
+| 0 | Being created | create | `replica` | Being created | Replica: the create handler does nothing. The state arrives with cm_ExSetHE. |  |  | `he_AllocGeliebte:9` |
+| 1 | Being created | create | `!lover_found \|\| lover_taken` | -1 Finished or cancelled | The chosen person is gone or is already somebody's lover, so no relationship starts. |  | `cm_SendSetHE` | `he_AllocGeliebte:17` |
+| 2 | Being created | create |  | 2 Starting | The affair begins: the chosen person is now taken as a lover and likes the owner 50 points more. Sets bit 0x800000 on the lover, favor +0x32, days f_b4 = 0, daily upkeep f_b8 = 2, day of last use f_bc = -1. |  | `cm_RequestChangeBits` `cm_RequestCopyEntityData` `cm_SendSetHE` | `he_AllocGeliebte:31` |
 | 3 | -1 Finished or cancelled | tick |  | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_FreeAction` | `he_RunAction0x6f:11` |
 | 4 | -2 Owner invalid | tick | `replica` | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_FreeAction` | `he_RunAction0x6f:16` |
 | 5 | -2 Owner invalid | tick |  | Freed | Owner invalid: clear the lover bit and, if the owner record still exists, apply the favor penalty. | `favor_penalty = (-8 - days) * 5` | `cm_RequestChangeBits` `cm_RequestCopyEntityData` `he_FreeAction` | `he_RunAction0x6f:30` |
@@ -115,7 +115,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `create` | he_StartAllocGeliebte | Create handler, run once by he_CreateEventFromRequest. |
+| `create` | he_AllocGeliebte | Create handler, run once by he_CreateEventFromRequest. |
 | `tick` | he_RunDueActions dispatch | One call of the dispatch handler, made when gm_GameTime has passed due_time (+0x52). |
 | `dismiss` | Dialog: end the affair | d2_RunGeliebteDetailDialog button A after the confirmation box: cm_SendSetHE(1). |
 | `use-lover` | Dialog: send the lover against a target | d2_RunGeliebteDetailDialog button B with a picked target: cm_SendSetHE(3). Enabled once per day (f_bc < current day). |
@@ -141,7 +141,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `he_RunAction0x6f` | C source | EXACT | GOLDTL `0x00556b40` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
-| `he_StartAllocGeliebte` | C source | EXACT | GOLDTL `0x00556a20` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_AllocGeliebte` | C source | EXACT | GOLDTL `0x00556a20` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 | `d2_RunGeliebteDetailDialog` | C source | EXACT | GOLDTL `0x0059fa80` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 | `he_ClearEntityActions` | C source | EXACT | GOLDTL `0x0055bc40` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 | `he_AbortActionIfFlag2` | C source | EXACT | GOLDTL `0x005492e0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |

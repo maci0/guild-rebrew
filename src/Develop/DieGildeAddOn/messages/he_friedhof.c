@@ -254,7 +254,7 @@ typedef struct {
 	char pad60[0x98];
 } Msg5;
 
-int he_RegisterHandler(int, void (*)(char*), void (*)(char*));
+int he_Register(int, void (*)(char*), void (*)(char*));
 void he_RunHeimsuchung(char* obj);
 void he_RunRohstoffsuchen(char* event);
 void he_StartDeathPact(char* action);
@@ -333,52 +333,40 @@ void he_StartMeisterpruefung(char* obj);
 /* ADDRESS: GOLDDE 0x0056f980 */
 int he_RegisterFriedhofHandlers(void)
 {
-	if (he_RegisterHandler(0x88, (void (*)(char*)) he_StartAction0x88, (void (*)(char*)) he_RunHeimsuchung) ||
-		he_RegisterHandler(
-			0x89,
-			(void (*)(char*)) he_StartHauchDesVerfalls,
-			(void (*)(char*)) he_RunHauchDesVerfalls
-		) ||
-		he_RegisterHandler(0x8c, (void (*)(char*)) he_StartRohstoffsuchen, (void (*)(char*)) he_RunRohstoffsuchen) ||
-		he_RegisterHandler(0x8d, (void (*)(char*)) he_StartGrabpflege, (void (*)(char*)) he_RunGrabpflege) ||
-		he_RegisterHandler(0x8a, (void (*)(char*)) he_StartDeathPact, (void (*)(char*)) he_RunDeathPact) ||
+	if (he_Register(0x88, (void (*)(char*)) he_StartAction0x88, (void (*)(char*)) he_RunHeimsuchung) ||
+		he_Register(0x89, (void (*)(char*)) he_StartHauchDesVerfalls, (void (*)(char*)) he_RunHauchDesVerfalls) ||
+		he_Register(0x8c, (void (*)(char*)) he_StartRohstoffsuchen, (void (*)(char*)) he_RunRohstoffsuchen) ||
+		he_Register(0x8d, (void (*)(char*)) he_StartGrabpflege, (void (*)(char*)) he_RunGrabpflege) ||
+		he_Register(0x8a, (void (*)(char*)) he_StartDeathPact, (void (*)(char*)) he_RunDeathPact) ||
 #if defined(REBREW_GOLDDETL)
-		he_RegisterHandler(
+		he_Register(
 			0x8b,
 			(void (*)(char*))(void (*)(void)) he_StartMeisterpruefung,
 			(void (*)(char*)) he_HandleDeathPactPrompt
 		) ||
 #else
-		he_RegisterHandler(
+		he_Register(
 			0x8b,
 			(void (*)(char*))(void (*)(void)) he_StartDeathPactPrompt,
 			(void (*)(char*)) he_HandleDeathPactPrompt
 		) ||
 #endif
-		he_RegisterHandler(0x8d, (void (*)(char*)) he_StartGrabpflege, (void (*)(char*)) he_RunGrabpflege) ||
-		he_RegisterHandler(0x8e, (void (*)(char*)) he_StartAction0x8e, (void (*)(char*)) he_RunDeathPactCollection) ||
-		he_RegisterHandler(0x8f, (void (*)(char*)) he_StartUpgraden, (void (*)(char*)) he_RunUpgraden) ||
-		he_RegisterHandler(0x90, (void (*)(char*)) he_StartAction0x90, (void (*)(char*)) he_RunAction0x90) ||
-		he_RegisterHandler(0x91, (void (*)(char*)) he_StartNecromancerFog, (void (*)(char*)) he_UpdateNecromancerFog) ||
-		he_RegisterHandler(0x93, (void (*)(char*)) he_StartAction0x93, (void (*)(char*)) he_RunAction0x93) ||
+		he_Register(0x8d, (void (*)(char*)) he_StartGrabpflege, (void (*)(char*)) he_RunGrabpflege) ||
+		he_Register(0x8e, (void (*)(char*)) he_StartAction0x8e, (void (*)(char*)) he_RunDeathPactCollection) ||
+		he_Register(0x8f, (void (*)(char*)) he_StartUpgraden, (void (*)(char*)) he_RunUpgraden) ||
+		he_Register(0x90, (void (*)(char*)) he_StartAction0x90, (void (*)(char*)) he_RunAction0x90) ||
+		he_Register(0x91, (void (*)(char*)) he_StartNecromancerFog, (void (*)(char*)) he_UpdateNecromancerFog) ||
+		he_Register(0x93, (void (*)(char*)) he_StartAction0x93, (void (*)(char*)) he_RunAction0x93) ||
 #if defined(REBREW_GOLD)
-		he_RegisterHandler(
-			0x94,
-			(void (*)(char*)) he_ResetActionEndTime,
-			(void (*)(char*)) he_RunFriedhofStealAction
-		) ||
-		he_RegisterHandler(
+		he_Register(0x94, (void (*)(char*)) he_ResetActionEndTime, (void (*)(char*)) he_RunFriedhofStealAction) ||
+		he_Register(
 			0x92,
 			(void (*)(char*))(void (*)(void)) he_StartDeathPactPrompt,
 			(void (*)(char*)) he_RunMeisterpruefung
 		)) {
 #else
-		he_RegisterHandler(
-			0x94,
-			(void (*)(char*)) he_StartFriedhofStealAction,
-			(void (*)(char*)) he_RunFriedhofStealAction
-		) ||
-		he_RegisterHandler(
+		he_Register(0x94, (void (*)(char*)) he_StartFriedhofStealAction, (void (*)(char*)) he_RunFriedhofStealAction) ||
+		he_Register(
 			0x92,
 			(void (*)(char*))(void (*)(void)) he_StartMeisterpruefung,
 			(void (*)(char*)) he_RunMeisterpruefung

@@ -641,7 +641,7 @@ void he_StartHireWorkerJob(char* object)
 	gm_AddTime(object + 0x52, 0, 0xf, 0);
 }
 
-/* --- he_RunHireWorkerJob.c --- */
+/* --- he_RunArbeiterEinstellen.c --- */
 #if defined(REBREW_GOLDDETL)
 typedef struct {
 	short w[7];
@@ -667,7 +667,7 @@ int cm_RequestAssignWorker(int player, char assignment_flag, int role_id, int wo
 /* ADDRESS: GOLDTL 0x0055c740 */
 /* ADDRESS: GOLDDETL 0x00542990 */
 /* ADDRESS: GOLDDE 0x00554320 */
-void he_RunHireWorkerJob(char* ctx)
+void he_RunArbeiterEinstellen(char* ctx)
 {
 	char text[0x400];
 	BUILDING_RECORD* rec;
@@ -884,7 +884,7 @@ void he_InitAction0x07Kugel(char* e)
 }
 #endif
 
-/* --- he_RunHireMasterJob.c --- */
+/* --- he_RunMeisterEinstellen.c --- */
 /* Kugel packet state machine (self+0x70): <0 unlinks, 0 arms 1, 1 sends request + builds
  * local packet (+0 src idx, +1 handle, +0x27 slot, +0x29 id), 2 awaits reply, moves, restarts timer. */
 #pragma pack(push, 1)
@@ -905,7 +905,7 @@ typedef struct S55cc80Proto {
 /* ADDRESS: GOLDTL 0x0055cc80 */
 /* ADDRESS: GOLDDETL 0x00542e90 */
 /* ADDRESS: GOLDDE 0x00554860 */
-void he_RunHireMasterJob(char* self)
+void he_RunMeisterEinstellen(char* self)
 {
 	char buf[0x400];
 	S55cc80Packet* packet;
@@ -2501,7 +2501,7 @@ void he_StartReparatur(char* action)
 												 : 100;
 }
 
-/* --- he_RunObjektReparatur.c --- */
+/* --- he_RunReparatur.c --- */
 void cm_RequestChangeAttribute(void);
 
 /* One stage of the message-box tick; state lives at +0x70 of the caller's record. */
@@ -2509,7 +2509,7 @@ void cm_RequestChangeAttribute(void);
 /* ADDRESS: GOLDDE 0x00556ed0 */
 /* ADDRESS: GOLD 0x00557120 */
 /* ADDRESS: GOLDDETL 0x00545510 */
-void he_RunObjektReparatur(char* e)
+void he_RunReparatur(char* e)
 {
 	void* item;
 	char ch;
@@ -2625,7 +2625,7 @@ void he_StartEventMessagebox(char* e)
 /* ADDRESS: GOLDDETL 0x005457d0 */
 /* ADDRESS: GOLD 0x005573e0 */
 /* ADDRESS: GOLDDE 0x00557190 */
-void he_RunEventMessagebox(char* e)
+void he_RunMessageBox(char* e)
 {
 	char text[0x80];
 	char* win;
@@ -3505,7 +3505,7 @@ void he_StartGetier(char* e)
 	gm_AddTime((struct pos14*) (e + 0x52), 0, 1, 0);
 }
 
-/* --- he_RunGetier.c --- */
+/* --- he_RunGetierFangen.c --- */
 float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);
 char* strcat(char*, const char*);
 unsigned int strlen(const char*);
@@ -3514,7 +3514,7 @@ unsigned int strlen(const char*);
 /* ADDRESS: GOLDDE 0x00558550 */
 /* ADDRESS: GOLD 0x005587a0 */
 /* ADDRESS: GOLDDETL 0x00546b90 */
-void he_RunGetier(char* jobState)
+void he_RunGetierFangen(char* jobState)
 {
 	char text[256];
 	char name[256];
@@ -3682,7 +3682,7 @@ void he_InitTrainieren(char* u)
 	he_FreeAction(u);
 }
 
-/* --- he_RunTrainierenSkill.c --- */
+/* --- he_RunSpielerTrainieren.c --- */
 /* SIZE 0x21c */
 struct house {
 	unsigned short id;
@@ -3711,7 +3711,7 @@ void cm_RequestChangeAttribute(void);
 /* ADDRESS: GOLDTL 0x00560eb0 */
 /* ADDRESS: GOLDDETL 0x00547080 */
 /* ADDRESS: GOLDDE 0x00558a40 */
-void he_RunTrainierenSkill(char* e)
+void he_RunSpielerTrainieren(char* e)
 {
 	char* who;
 	char* q;
@@ -3844,13 +3844,13 @@ void he_RunAction0x17(char* e)
 	}
 }
 
-/* --- he_ScheduleSabotage.c --- */
+/* --- he_AllocSabotage.c --- */
 
 int cm_SendAllocCharacter(int, int, int, int, int, int, char*);
 
 /* ADDRESS: GOLDDETL 0x005474b0 */
 /* ADDRESS: GOLDDE 0x00558e70 */
-void he_ScheduleSabotage(char* e)
+void he_AllocSabotage(char* e)
 {
 	BUILDING_RECORD* t;
 
@@ -4334,7 +4334,7 @@ void he_RunSabotage(HE_ACTION_RECORD* action)
 	}
 }
 
-/* --- he_InitSpionage.c --- */
+/* --- he_AllocSpionage.c --- */
 
 typedef struct House {
 	char pad0[0x21c];
@@ -4364,7 +4364,7 @@ int cm_SendAllocCharacter(int, int, int, int, int, int, char*);
 /* ADDRESS: GOLDDETL 0x00548360 */
 /* ADDRESS: GOLD 0x00559f70 */
 /* ADDRESS: GOLDDE 0x00559d20 */
-void he_InitSpionage(char* u)
+void he_AllocSpionage(char* u)
 {
 	Query q;
 	BUILDING_RECORD* o;
@@ -4634,7 +4634,7 @@ void he_RunSpionage(char* ctx)
 	}
 }
 
-/* --- he_AllocPruegelAction.c --- */
+/* --- he_AllocPruegel.c --- */
 /* SIZE 0x21c */
 
 /* SIZE 0x8 */
@@ -4656,7 +4656,7 @@ int ai_FindEntityInFavorRange(
 
 /* ADDRESS: GOLDDETL 0x00548c30 */
 /* ADDRESS: GOLDDE 0x0055a5f0 */
-void he_AllocPruegelAction(char* action)
+void he_AllocPruegel(char* action)
 {
 	ENTITY_SLOT* actor;
 	BUILDING_RECORD* target;
@@ -4948,7 +4948,7 @@ void he_RunPruegel(int eventCursor)
 	}
 }
 
-/* --- he_StartGebVerkaufen.c --- */
+/* --- he_AllocGebVerkaufen.c --- */
 #pragma pack(1)
 /* SIZE 0x24d */
 struct good {
@@ -4966,7 +4966,7 @@ int gm_SumQueryEntryValues(int containerId);
 
 /* ADDRESS: GOLDDETL 0x005495b0 */
 /* ADDRESS: GOLDDE 0x0055af70 */
-void he_StartGebVerkaufen(char* u)
+void he_AllocGebVerkaufen(char* u)
 {
 	struct BUILDING_PROTOTYPE* gd;
 	char text[0x800];
@@ -5196,7 +5196,7 @@ void he_StartGebaeudeReparieren(struct unit* u)
 	);
 }
 
-/* --- he_RunGebaeudeReparieren.c --- */
+/* --- he_RunGebRenovieren.c --- */
 
 void gm_AdjustGebaeudeCondition(void*, int);
 
@@ -5204,7 +5204,7 @@ void gm_AdjustGebaeudeCondition(void*, int);
 /* ADDRESS: GOLDTL 0x005639a0 */
 /* ADDRESS: GOLDDETL 0x00549b70 */
 /* ADDRESS: GOLDDE 0x0055b530 */
-void he_RunGebaeudeReparieren(int a)
+void he_RunGebRenovieren(int a)
 {
 	char buf[0x100];
 	BUILDING_RECORD* r;
@@ -5317,12 +5317,12 @@ void he_StartAction0x1e(char* e)
 	cm_RequestChangeBits(t->entity_id.s32, 0x5a, 2, 0x40, 0);
 }
 
-/* --- he_RunSetGebUpgrade.c --- */
+/* --- he_RunGebUpgraden.c --- */
 /* ADDRESS: GOLDTL 0x00563cc0 */
 /* ADDRESS: GOLDDETL 0x00549e70 */
 /* ADDRESS: GOLDDE 0x0055b830 */
 /* ADDRESS: GOLD 0x0055ba80 */
-void he_RunSetGebUpgrade(char* action)
+void he_RunGebUpgraden(char* action)
 {
 	char buf[0x400];
 	ENTITY_SLOT* rec;
@@ -5554,11 +5554,11 @@ void he_StartGebAbreissen(void* event)
 	*(pos14_7f4c00*) ((char*) event + 0x52) = gm_ClockTimestampNow;
 }
 
-/* --- he_UpdateGebAbreissen.c --- */
+/* --- he_RunGebAbreissen.c --- */
 
 /* ADDRESS: GOLDDETL 0x0054a3c0 */
 /* ADDRESS: GOLDDE 0x0055bd80 */
-void he_UpdateGebAbreissen(char* e)
+void he_RunGebAbreissen(char* e)
 {
 	int a;
 	int b;
@@ -6137,7 +6137,7 @@ void he_InitMeisterpruefungNotice(char* action)
 	*(unsigned short*) (action + 0xc) = *(unsigned short*) ((char*) &gm_ClockTimestampNow + 0xc);
 }
 
-/* --- he_RunMeisterpruefungNotice.c --- */
+/* --- he_RunMeisterPruefungMsg.c --- */
 
 void d2_EnterBuildingObjekt(char* buildingRecord, int objektId, char* entryText);
 
@@ -6149,7 +6149,7 @@ void d2_EnterBuildingObjekt(char* buildingRecord, int objektId, char* entryText)
 
 /* ADDRESS: GOLDDETL 0x0054b250 */
 /* ADDRESS: GOLDDE 0x0055cc10 */
-void he_RunMeisterpruefungNotice(char* u)
+void he_RunMeisterPruefungMsg(char* u)
 {
 	ENTITY_SLOT* h;
 	int lvl;
@@ -6238,7 +6238,7 @@ void he_InitMeisterpruefungPassed(char* action)
 	*(pos14_7f4c00*) (action + 0x52) = (*&gm_ClockTimestampNow);
 }
 
-/* --- he_RunMeisterpruefungPassed.c --- */
+/* --- he_RunMeisterBestanden.c --- */
 
 void d2_CenterDialogWindows(int);
 
@@ -6251,7 +6251,7 @@ void d2_CenterDialogWindows(int);
 /* ADDRESS: GOLDTL 0x00565350 */
 /* ADDRESS: GOLDDETL 0x0054b4a0 */
 /* ADDRESS: GOLDDE 0x0055ce60 */
-void he_RunMeisterpruefungPassed(int action)
+void he_RunMeisterBestanden(int action)
 {
 	ENTITY_SLOT* ent;
 	char* p;
@@ -6554,7 +6554,7 @@ void he_StartErnten(char* obj)
 	he_FreeAction(obj);
 }
 
-/* --- he_UpdateErnten.c --- */
+/* --- he_RunErnten.c --- */
 
 EVT_SCRIPT_RECORD* evt_LoadScript(char*);
 typedef struct VFS_FILE VFS_FILE;
@@ -6573,7 +6573,7 @@ char* plt_FindPlantInfo(int);
 /* ADDRESS: GOLDTL 0x00565ab0 */
 /* ADDRESS: GOLDDETL 0x0054bc00 */
 /* ADDRESS: GOLDDE 0x0055d5c0 */
-void he_UpdateErnten(char* harvest_action)
+void he_RunErnten(char* harvest_action)
 {
 	char* worker_script_target;
 	char* plantInfo;
@@ -6797,13 +6797,13 @@ void he_InitEntlassen(char* u)
 	gm_AddTime((pos14_7f4c00*) (u + 0x52), 0, 0, 1);
 }
 
-/* --- he_HandleEntlassen.c --- */
+/* --- he_RunEntlassen.c --- */
 
 /* ADDRESS: GOLD 0x0055de60 */
 /* ADDRESS: GOLDTL 0x00566110 */
 /* ADDRESS: GOLDDETL 0x0054c220 */
 /* ADDRESS: GOLDDE 0x0055dbe0 */
-void he_HandleEntlassen(int event)
+void he_RunEntlassen(int event)
 {
 	ENTITY_SLOT* ent;
 	int cleared_home_or_relation_delta;
@@ -7033,7 +7033,7 @@ void he_RunBefoerdern(char* action)
 	he_FreeAction(o);
 }
 
-/* --- he_RunWorkerQuitAction.c --- */
+/* --- he_RunPersonalKuendigen.c --- */
 /* SIZE 0x21c */
 
 /* ADDRESS: GOLDTL 0x005666b0 */
@@ -7056,7 +7056,7 @@ void he_StartWorkerQuitAction(char* h)
 
 /* ADDRESS: GOLDDETL 0x0054c810 */
 /* ADDRESS: GOLDDE 0x0055e1d0 */
-void he_RunWorkerQuitAction(char* u)
+void he_RunPersonalKuendigen(char* u)
 {
 	int v;
 	int a;
@@ -7176,13 +7176,13 @@ void he_ResetActionEndTime(char* action)
 }
 #endif
 
-/* --- he_RunWorkerStealAction.c --- */
+/* --- he_RunPersonalStehlen.c --- */
 
 /* SIZE 0x21c */
 
 /* ADDRESS: GOLDDETL 0x0054c9e0 */
 /* ADDRESS: GOLDDE 0x0055e3d0 */
-void he_RunWorkerStealAction(char* e)
+void he_RunPersonalStehlen(char* e)
 {
 	char* q;
 	ENTITY_SLOT* o;
@@ -7681,7 +7681,7 @@ typedef struct DAILY_ENTITY {
 /* ADDRESS: GOLDDETL 0x0054d5d0 */
 /* ADDRESS: GOLDDE 0x0055efc0 */
 /* ADDRESS: GOLD 0x0055f2b0 */
-void he_RunDailyRoutine(char* action)
+void he_RunSimPersonal(char* action)
 {
 	BUILDING_RECORD* q;
 	BUILDING_RECORD* other;
@@ -9055,7 +9055,7 @@ void he_StartCaptiveReleaseOffer(char* e)
 }
 #endif
 
-/* --- gm_HandleLoesegeld.c --- */
+/* --- he_RunLoesegeld.c --- */
 
 #ifdef REBREW_GOLD
 #define LOESEGELD_PAY_ACTION 0
@@ -9067,7 +9067,7 @@ void he_StartCaptiveReleaseOffer(char* e)
 /* ADDRESS: GOLDTL 0x00569a90 */
 /* ADDRESS: GOLDDETL 0x0054fad0 */
 /* ADDRESS: GOLDDE 0x005614c0 */
-void gm_HandleLoesegeld(char* action)
+void he_RunLoesegeld(char* action)
 {
 	ENTITY_SLOT* hostage;
 	ENTITY_SLOT* ransom_payer;
@@ -10828,7 +10828,7 @@ void he_StartFireEvent(char* u)
 	}
 }
 
-/* --- he_RunFireEvent.c --- */
+/* --- he_RunEvtGrossBrand.c --- */
 /* Native Gold fire-event sound operands at 0x005647b9/0x00564a6d. */
 
 /* ADDRESS: GOLDTL 0x0056caf0 */
@@ -10838,7 +10838,7 @@ void he_StartFireEvent(char* u)
  * state 3 re-resolves an existing target and copies its clock position. States -2 and -1 share the
  * release body. */
 /* ADDRESS: GOLDDE 0x005644e0 */
-void he_RunFireEvent(char* action)
+void he_RunEvtGrossBrand(char* action)
 {
 	int zero;
 	float best;
@@ -11039,7 +11039,7 @@ void he_StartHausbrand(char* obj)
 	*(int*) (obj + 0xb0) = (int) z;
 }
 
-/* --- he_RunHausbrand.c --- */
+/* --- he_RunEvtBrand.c --- */
 /* Gold scan/time operands and cleanup field verified at 0x00564c50. */
 #if defined(REBREW_GOLD)
 #define HAUSBRAND_VOICE_FIELD (0x20c)
@@ -11061,7 +11061,7 @@ void cm_RequestChangePlayerHe(int, int, int);
 /* ADDRESS: GOLDTL 0x0056cfc0 */
 /* ADDRESS: GOLDDETL 0x00552fc0 */
 /* ADDRESS: GOLDDE 0x005649b0 */
-void he_RunHausbrand(char* action)
+void he_RunEvtBrand(char* action)
 {
 	BUILDING_RECORD* e;
 	char* r;
@@ -11915,7 +11915,7 @@ tail:
 	he_FreeAction(eventState);
 }
 
-/* --- he_RunNightWatchmanAnnouncements.c --- */
+/* --- he_RunNachtwaechter.c --- */
 
 /* Night-watchman action 0x73 START: due and start are now, picks a random id offset and
  * the announce hour from the table. */
@@ -11939,7 +11939,7 @@ void he_StartNightWatchmanAnnouncements(char* action)
 /* ADDRESS: GOLDTL 0x0056e980 */
 /* ADDRESS: GOLDDETL 0x00554980 */
 /* ADDRESS: GOLDDE 0x00566370 */
-void he_RunNightWatchmanAnnouncements(char* action)
+void he_RunNachtwaechter(char* action)
 {
 	int idx;
 	int w;
@@ -12701,13 +12701,13 @@ void he_OpenHelpEvents(char* name)
 	fclose(f);
 }
 
-/* --- he_OpenProfessionHelpEvents.c --- */
+/* --- he_AllocHelpSupervisor.c --- */
 
 /* SIZE 0x21c */
 
 /* ADDRESS: GOLDDETL 0x00555fc0 */
 /* ADDRESS: GOLDDE 0x005679b0 */
-void he_OpenProfessionHelpEvents(char* o)
+void he_AllocHelpSupervisor(char* o)
 {
 	int k;
 
@@ -13104,35 +13104,35 @@ void he_RunRouteSupervisor(char* h)
 /* --- he_RegisterActionHandlers.c --- */
 void he_StartUpgradeDummy();
 void he_RunUpgradeDummy();
-void he_RunHireWorkerJob();
+void he_RunArbeiterEinstellen();
 void he_InitAction0x07Kugel();
 void he_AllocTransport();
 void he_RunTransport();
 void he_StartReparatur();
 void he_StartEventMessagebox();
-void he_RunEventMessagebox();
+void he_RunMessageBox();
 void he_RunBuildingExpansion();
 void he_StartLagerErweitern();
 void he_RunLagerErweitern();
 void he_StartKraeuter();
 void he_RunKraeuter();
 void he_StartGetier();
-void he_RunGetier();
-void he_RunTrainierenSkill();
+void he_RunGetierFangen();
+void he_RunSpielerTrainieren();
 void he_InitAction0x17();
-void he_ScheduleSabotage();
+void he_AllocSabotage();
 void he_RunSabotage();
-void he_InitSpionage();
+void he_AllocSpionage();
 void he_RunSpionage();
-void he_AllocPruegelAction();
+void he_AllocPruegel();
 void he_RunPruegel();
 void he_RunBuildingOfferAction();
 void he_StartGebaeudeReparieren();
-void he_RunGebaeudeReparieren();
+void he_RunGebRenovieren();
 void he_StartAction0x1e();
-void he_RunSetGebUpgrade();
+void he_RunGebUpgraden();
 void he_StartGebAbreissen();
-void he_UpdateGebAbreissen();
+void he_RunGebAbreissen();
 void he_StartGebaeudeKaufangebot();
 void he_RunSellGebaeudeObjekt();
 void he_AllocKredit();
@@ -13140,18 +13140,18 @@ void he_RunKredit();
 void he_ResetActionEndTime();
 void he_RunMeisterpruefungFinish();
 void he_InitMeisterpruefungNotice();
-void he_RunMeisterpruefungNotice();
+void he_RunMeisterPruefungMsg();
 void he_InitMeisterpruefungPassed();
-void he_RunMeisterpruefungPassed();
+void he_RunMeisterBestanden();
 void he_StartAction0x27();
 void he_RunAction0x27();
 void he_StartErnten();
-void he_UpdateErnten();
+void he_RunErnten();
 void he_InitEntlassen();
-void he_HandleEntlassen();
+void he_RunEntlassen();
 void he_StartBefoerdern();
 void he_RunBefoerdern();
-void he_RunWorkerQuitAction();
+void he_RunPersonalKuendigen();
 void he_StartWorkerQuitAction(char* h);
 void he_StartSimPersonal(char* h);
 void he_StartNightWatchmanAnnouncements(char* h);
@@ -13160,7 +13160,7 @@ void he_StartWorkerStealAction();
 void he_RunWorkerBonus();
 void he_StartCaptiveReleaseOffer();
 void he_RunCaptiveReleaseOffer();
-void he_RunDailyRoutine();
+void he_RunSimPersonal();
 void he_StartMarktSupervisor();
 void he_RunMarktSupervisor();
 void he_RunEntfuehren();
@@ -13181,18 +13181,18 @@ void he_RunHeilen();
 void he_StartInitBetrieb();
 void he_RunInitBetrieb();
 void he_AllocDiePlayer();
-void he_RunNightWatchmanAnnouncements();
+void he_RunNachtwaechter();
 void he_InitRaubzug();
 void he_RunRaubzug();
 void he_InitAction0x7c();
 void he_RunEntityFatigue();
-void he_OpenProfessionHelpEvents();
+void he_AllocHelpSupervisor();
 void he_RunEvent0x84Rumors();
 void he_StartEvent0x85();
 void he_RunEvent0x85();
 void he_StartTradeCartRoutes();
 
-unsigned int he_RegisterHandler(int, unsigned int, unsigned int);
+unsigned int he_Register(int, unsigned int, unsigned int);
 
 #if defined(REBREW_GOLD)
 /* The Gold linker folded equal functions. */
@@ -13224,183 +13224,183 @@ void he_StartSkillDuelEvent();
 /* ADDRESS: GOLDDE 0x00568310 */
 unsigned int he_RegisterActionHandlers(void)
 {
-	if (he_RegisterHandler(2, (int) he_StartUpgradeDummy, (int) he_RunUpgradeDummy)) {
+	if (he_Register(2, (int) he_StartUpgradeDummy, (int) he_RunUpgradeDummy)) {
 		return 1;
 	}
-	if (he_RegisterHandler(6, (int) he_StartHireWorkerJob, (int) he_RunHireWorkerJob)) {
+	if (he_Register(6, (int) he_StartHireWorkerJob, (int) he_RunArbeiterEinstellen)) {
 		return 1;
 	}
-	if (he_RegisterHandler(7, (int) he_InitAction0x07Kugel, (int) he_RunHireMasterJob)) {
+	if (he_Register(7, (int) he_InitAction0x07Kugel, (int) he_RunMeisterEinstellen)) {
 		return 1;
 	}
-	if (he_RegisterHandler(0xf, (int) he_AllocTransport, (int) he_RunTransport)) {
+	if (he_Register(0xf, (int) he_AllocTransport, (int) he_RunTransport)) {
 		return 1;
 	}
-	if (he_RegisterHandler(0x10, (int) he_StartReparatur, (int) he_RunObjektReparatur)) {
+	if (he_Register(0x10, (int) he_StartReparatur, (int) he_RunReparatur)) {
 		return 1;
 	}
-	if (he_RegisterHandler(0x11, (int) he_StartEventMessagebox, (int) he_RunEventMessagebox)) {
+	if (he_Register(0x11, (int) he_StartEventMessagebox, (int) he_RunMessageBox)) {
 		return 1;
 	}
-	if (he_RegisterHandler(0x12, (int) he_StartBuildingExpansion, (int) he_RunBuildingExpansion)) {
+	if (he_Register(0x12, (int) he_StartBuildingExpansion, (int) he_RunBuildingExpansion)) {
 		return 1;
 	}
-	if (he_RegisterHandler(0x13, (int) he_StartLagerErweitern, (int) he_RunLagerErweitern)) {
+	if (he_Register(0x13, (int) he_StartLagerErweitern, (int) he_RunLagerErweitern)) {
 		return 1;
 	}
-	if (he_RegisterHandler(0x14, (int) he_StartKraeuter, (int) he_RunKraeuter)) {
+	if (he_Register(0x14, (int) he_StartKraeuter, (int) he_RunKraeuter)) {
 		return 1;
 	}
 	he_RegisterActionMeta(0x14, 0, 1, 0x500, 0xae);
-	if (he_RegisterHandler(0x15, (int) he_StartGetier, (int) he_RunGetier)) {
+	if (he_Register(0x15, (int) he_StartGetier, (int) he_RunGetierFangen)) {
 		return 1;
 	}
 	he_RegisterActionMeta(0x15, "Getier", 1, 0x500, 0xae);
-	if (he_RegisterHandler(0x16, (int) he_InitTrainieren, (int) he_RunTrainierenSkill)) {
+	if (he_Register(0x16, (int) he_InitTrainieren, (int) he_RunSpielerTrainieren)) {
 		return 1;
 	}
 	he_RegisterActionMeta(0x16, "Trainieren", 0, 0x509, -1);
-	if (he_RegisterHandler(0x17, (int) he_InitAction0x17, (int) he_RunAction0x17)) {
+	if (he_Register(0x17, (int) he_InitAction0x17, (int) he_RunAction0x17)) {
 		return 1;
 	}
-	if (he_RegisterHandler(0x19, (int) he_ScheduleSabotage, (int) he_RunSabotage)) {
+	if (he_Register(0x19, (int) he_AllocSabotage, (int) he_RunSabotage)) {
 		return 1;
 	}
-	if (he_RegisterHandler(0x18, (int) he_InitSpionage, (int) he_RunSpionage)) {
+	if (he_Register(0x18, (int) he_AllocSpionage, (int) he_RunSpionage)) {
 		return 1;
 	}
-	if (he_RegisterHandler(0x1a, (int) he_AllocPruegelAction, (int) he_RunPruegel)) {
+	if (he_Register(0x1a, (int) he_AllocPruegel, (int) he_RunPruegel)) {
 		return 1;
 	}
-	if (he_RegisterHandler(0x1b, (int) he_StartGebVerkaufen, (int) he_RunBuildingOfferAction)) {
+	if (he_Register(0x1b, (int) he_AllocGebVerkaufen, (int) he_RunBuildingOfferAction)) {
 		return 1;
 	}
-	if (he_RegisterHandler(0x1c, (int) he_StartGebaeudeReparieren, (int) he_RunGebaeudeReparieren)) {
+	if (he_Register(0x1c, (int) he_StartGebaeudeReparieren, (int) he_RunGebRenovieren)) {
 		return 1;
 	}
-	if (he_RegisterHandler(0x1e, (int) he_StartAction0x1e, (int) he_RunSetGebUpgrade)) {
+	if (he_Register(0x1e, (int) he_StartAction0x1e, (int) he_RunGebUpgraden)) {
 		return 1;
 	}
-	if (he_RegisterHandler(0x20, (int) he_StartGebAbreissen, (int) he_UpdateGebAbreissen)) {
+	if (he_Register(0x20, (int) he_StartGebAbreissen, (int) he_RunGebAbreissen)) {
 		return 1;
 	}
-	if (he_RegisterHandler(0x21, (int) he_StartGebaeudeKaufangebot, (int) he_RunGebaeudeKaufangebot)) {
+	if (he_Register(0x21, (int) he_StartGebaeudeKaufangebot, (int) he_RunGebaeudeKaufangebot)) {
 		return 1;
 	}
-	if (he_RegisterHandler(0x1f, (int) he_StartSellGebaeudeObjekt, (int) he_RunSellGebaeudeObjekt)) {
+	if (he_Register(0x1f, (int) he_StartSellGebaeudeObjekt, (int) he_RunSellGebaeudeObjekt)) {
 		return 1;
 	}
-	if (he_RegisterHandler(0x23, (int) he_AllocKredit, (int) he_RunKredit)) {
+	if (he_Register(0x23, (int) he_AllocKredit, (int) he_RunKredit)) {
 		return 1;
 	}
-	if (he_RegisterHandler(0x24, (int) he_ResetActionEndTime, (int) he_RunMeisterpruefungFinish)) {
+	if (he_Register(0x24, (int) he_ResetActionEndTime, (int) he_RunMeisterpruefungFinish)) {
 		return 1;
 	}
-	if (he_RegisterHandler(0x25, (int) he_InitMeisterpruefungNotice, (int) he_RunMeisterpruefungNotice)) {
+	if (he_Register(0x25, (int) he_InitMeisterpruefungNotice, (int) he_RunMeisterPruefungMsg)) {
 		return 1;
 	}
-	if (he_RegisterHandler(0x26, (int) he_InitMeisterpruefungPassed, (int) he_RunMeisterpruefungPassed)) {
+	if (he_Register(0x26, (int) he_InitMeisterpruefungPassed, (int) he_RunMeisterBestanden)) {
 		return 1;
 	}
-	if (he_RegisterHandler(0x27, (int) he_StartAction0x27, (int) he_RunAction0x27)) {
+	if (he_Register(0x27, (int) he_StartAction0x27, (int) he_RunAction0x27)) {
 		return 1;
 	}
-	if (he_RegisterHandler(0x28, (int) he_StartErnten, (int) he_UpdateErnten)) {
+	if (he_Register(0x28, (int) he_StartErnten, (int) he_RunErnten)) {
 		return 1;
 	}
 	he_RegisterActionMeta(0x28, 0, 1, 0x4ff, 0xbc);
-	if (he_RegisterHandler(0x31, (int) he_InitEntlassen, (int) he_HandleEntlassen)) {
+	if (he_Register(0x31, (int) he_InitEntlassen, (int) he_RunEntlassen)) {
 		return 1;
 	}
-	if (he_RegisterHandler(0x32, (int) he_StartBefoerdern, (int) he_RunBefoerdern)) {
+	if (he_Register(0x32, (int) he_StartBefoerdern, (int) he_RunBefoerdern)) {
 		return 1;
 	}
-	if (he_RegisterHandler(0x33, (int) he_StartWorkerQuitAction, (int) he_RunWorkerQuitAction)) {
+	if (he_Register(0x33, (int) he_StartWorkerQuitAction, (int) he_RunPersonalKuendigen)) {
 		return 1;
 	}
-	if (he_RegisterHandler(0x34, (int) he_StartWorkerStealAction, (int) he_RunWorkerStealAction)) {
+	if (he_Register(0x34, (int) he_StartWorkerStealAction, (int) he_RunPersonalStehlen)) {
 		return 1;
 	}
-	if (he_RegisterHandler(0x38, (int) he_InitAction0x38, (int) he_RunWorkerBonus)) {
+	if (he_Register(0x38, (int) he_InitAction0x38, (int) he_RunWorkerBonus)) {
 		return 1;
 	}
-	if (he_RegisterHandler(0x39, (int) he_StartCaptiveReleaseOffer, (int) he_RunCaptiveReleaseOffer)) {
+	if (he_Register(0x39, (int) he_StartCaptiveReleaseOffer, (int) he_RunCaptiveReleaseOffer)) {
 		return 1;
 	}
-	if (he_RegisterHandler(0x3a, (int) he_StartSimPersonal, (int) he_RunDailyRoutine)) {
+	if (he_Register(0x3a, (int) he_StartSimPersonal, (int) he_RunSimPersonal)) {
 		return 1;
 	}
-	if (he_RegisterHandler(0x3b, (int) he_StartMarktSupervisor, (int) he_RunMarktSupervisor)) {
+	if (he_Register(0x3b, (int) he_StartMarktSupervisor, (int) he_RunMarktSupervisor)) {
 		return 1;
 	}
-	if (he_RegisterHandler(0x3c, (int) he_StartEntfuehren, (int) he_RunEntfuehren)) {
+	if (he_Register(0x3c, (int) he_StartEntfuehren, (int) he_RunEntfuehren)) {
 		return 1;
 	}
 	he_RegisterActionMeta(0x3c, 0, 0, 0x504, -1);
-	if (he_RegisterHandler(0x3d, (int) he_InitAction0x3d, (int) he_RunEntfuehrungHostage)) {
+	if (he_Register(0x3d, (int) he_InitAction0x3d, (int) he_RunEntfuehrungHostage)) {
 		return 1;
 	}
-	if (he_RegisterHandler(0x3e, (int) he_StartLoesegeld, (int) gm_HandleLoesegeld)) {
+	if (he_Register(0x3e, (int) he_StartLoesegeld, (int) he_RunLoesegeld)) {
 		return 1;
 	}
-	if (he_RegisterHandler(0x3f, (int) he_StartEinbruch, (int) he_RunEinbruch)) {
+	if (he_Register(0x3f, (int) he_StartEinbruch, (int) he_RunEinbruch)) {
 		return 1;
 	}
 	he_RegisterActionMeta(0x3f, 0, 0, 0x50a, -1);
-	if (he_RegisterHandler(0x40, (int) he_InitGebSpionage, (int) he_RunGebSpionage)) {
+	if (he_Register(0x40, (int) he_InitGebSpionage, (int) he_RunGebSpionage)) {
 		return 1;
 	}
 	he_RegisterActionMeta(0x40, 0, 0, 0x503, -1);
-	if (he_RegisterHandler(0x48, (int) he_StartUeberfall, (int) he_RunUeberfall)) {
+	if (he_Register(0x48, (int) he_StartUeberfall, (int) he_RunUeberfall)) {
 		return 1;
 	}
 	he_RegisterActionMeta(0x48, 0, 0, 0x502, -1);
-	if (he_RegisterHandler(0x49, (int) he_InitAngriff, (int) he_RunAngriff)) {
+	if (he_Register(0x49, (int) he_InitAngriff, (int) he_RunAngriff)) {
 		return 1;
 	}
 	he_RegisterActionMeta(0x49, 0, 0, 0x50a, -1);
-	if (he_RegisterHandler(0x4e, (int) he_StartFireEvent, (int) he_RunFireEvent)) {
+	if (he_Register(0x4e, (int) he_StartFireEvent, (int) he_RunEvtGrossBrand)) {
 		return 1;
 	}
-	if (he_RegisterHandler(0x4f, (int) he_StartHausbrand, (int) he_RunHausbrand)) {
+	if (he_Register(0x4f, (int) he_StartHausbrand, (int) he_RunEvtBrand)) {
 		return 1;
 	}
-	if (he_RegisterHandler(0x50, (int) he_StartWeatherStorm, (int) he_RunWeatherStorm)) {
+	if (he_Register(0x50, (int) he_StartWeatherStorm, (int) he_RunWeatherStorm)) {
 		return 1;
 	}
-	if (he_RegisterHandler(0x6c, (int) he_StartHeilen, (int) he_RunHeilen)) {
+	if (he_Register(0x6c, (int) he_StartHeilen, (int) he_RunHeilen)) {
 		return 1;
 	}
 	he_RegisterActionMeta(0x6c, "Heilen", 0, 0x505, -1);
-	if (he_RegisterHandler(0x6e, (int) he_StartInitBetrieb, (int) he_RunInitBetrieb)) {
+	if (he_Register(0x6e, (int) he_StartInitBetrieb, (int) he_RunInitBetrieb)) {
 		return 1;
 	}
-	if (he_RegisterHandler(0x71, (int) he_AllocDiePlayer, (int) he_RunDeathAnimation)) {
+	if (he_Register(0x71, (int) he_AllocDiePlayer, (int) he_RunDeathAnimation)) {
 		return 1;
 	}
-	if (he_RegisterHandler(0x72, (int) he_AllocKillPlayer, (int) he_RunCharacterDeath)) {
+	if (he_Register(0x72, (int) he_AllocKillPlayer, (int) he_RunCharacterDeath)) {
 		return 1;
 	}
-	if (he_RegisterHandler(0x73, (int) he_StartNightWatchmanAnnouncements, (int) he_RunNightWatchmanAnnouncements)) {
+	if (he_Register(0x73, (int) he_StartNightWatchmanAnnouncements, (int) he_RunNachtwaechter)) {
 		return 1;
 	}
-	if (he_RegisterHandler(0x75, (int) he_InitRaubzug, (int) he_RunRaubzug)) {
+	if (he_Register(0x75, (int) he_InitRaubzug, (int) he_RunRaubzug)) {
 		return 1;
 	}
 	he_RegisterActionMeta(0x75, 0, 0, 0x502, -1);
-	if (he_RegisterHandler(0x7c, (int) he_InitAction0x7c, (int) he_RunEntityFatigue)) {
+	if (he_Register(0x7c, (int) he_InitAction0x7c, (int) he_RunEntityFatigue)) {
 		return 1;
 	}
-	if (he_RegisterHandler(0x83, (int) he_OpenProfessionHelpEvents, (int) he_RunEvent0x83TextQueue)) {
+	if (he_Register(0x83, (int) he_AllocHelpSupervisor, (int) he_RunEvent0x83TextQueue)) {
 		return 1;
 	}
-	if (he_RegisterHandler(0x84, (int) he_InitEvent0x84Rumors, (int) he_RunEvent0x84Rumors)) {
+	if (he_Register(0x84, (int) he_InitEvent0x84Rumors, (int) he_RunEvent0x84Rumors)) {
 		return 1;
 	}
-	if (he_RegisterHandler(0x85, (int) he_StartEvent0x85, (int) he_RunEvent0x85)) {
+	if (he_Register(0x85, (int) he_StartEvent0x85, (int) he_RunEvent0x85)) {
 		return 1;
 	}
-	if (he_RegisterHandler(0xa6, (int) he_StartTradeCartRoutes, (int) he_RunRouteSupervisor)) {
+	if (he_Register(0xa6, (int) he_StartTradeCartRoutes, (int) he_RunRouteSupervisor)) {
 		return 1;
 	}
 	gm_GenerateShuffledIndices(0x1a, &he_RumorMessageOrder);

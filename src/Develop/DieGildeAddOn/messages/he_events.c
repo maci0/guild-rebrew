@@ -1,5 +1,5 @@
 /* clang-format off */
-#define d2_HandleTalentLevelDialog d2_HandleTalentLevelDialog_in_header
+#define he_RunTalentStufe d2_HandleTalentLevelDialog_in_header
 #define he_RunDuellChallenge he_RunDuellChallenge_in_header
 #define he_StartPamphlet he_StartPamphlet_in_header
 #include "Develop/DieGildeAddOn/game/ch_action.h"
@@ -54,7 +54,7 @@
 #include "Develop/Units/d3/d3_object.h"
 #include <math.h>
 #include "Develop/DieGildeAddOn/game/hourly_weather.h"
-#undef d2_HandleTalentLevelDialog
+#undef he_RunTalentStufe
 #undef he_RunDuellChallenge
 #undef he_StartPamphlet
 /* clang-format on */
@@ -945,27 +945,27 @@ void gm_HandleAllianceCommand(int cmd, int obj, int arr, int id, int extra);
 void he_StartSkillDuelEvent(char* entry);
 void he_AllocTalentBoost(char* obj);
 #endif
-void he_RunAction0x2c();
+void he_RunProzess();
 void he_RunAction0x42EntityMsg();
 void he_StartDuellCutscene();
 void he_StartSchutzgeldDialog();
-int he_RegisterHandler(int, void*, void*);
+int he_Register(int, void*, void*);
 void he_RunPredigt(int action);
 void he_RunSkillDuelEvent(char* action_record);
 void he_RunDuellCutscene();
 void he_RunEvent053(int a);
-void he_RunTalentBoost(char* actionRecord);
-void he_RunPlagueEvent(char* ev);
+void he_RunTalentSpieler(char* actionRecord);
+void he_RunEvtPest(char* ev);
 void he_RunTaschendieb();
 void he_RunSchutzgeld(char* self);
 void he_RunUmlandPatrol(char* obj);
 void he_RunPacht(char* e);
-void gm_SimulateWirtshaus(char* action);
-void he_RunBardeEvent(char* obj);
+void he_RunSimWirtshaus(char* action);
+void he_RunBarde(char* obj);
 void he_RunCityPopulationEvent(char* p);
 void he_RunDunkleEcke(char* dlg);
-void he_RunUnkendunk(char* obj);
-void he_PickNextSensenmannTarget(char* e);
+void he_RunPotionUnkendunk(char* obj);
+void he_AllocSensenmann(char* e);
 void he_RunOfficeAudit(char* action);
 void he_RunDailyCouncilEvent();
 void d2_ShowTitleAward(char* o);
@@ -1487,7 +1487,7 @@ void gm_HandleAllianceCommand(int cmd, int obj, int arr, int id, int extra)
 /* ADDRESS: GOLDTL 0x0054a210 */
 /* ADDRESS: GOLDDETL 0x005306f0 */
 /* ADDRESS: GOLDDE 0x00542100 */
-void he_RunElectionCampaign(char* o)
+void he_RunStammtisch(char* o)
 {
 	char* action;
 	char* sel;
@@ -1822,7 +1822,7 @@ void he_StartCourtTrial(char* action)
 /* ADDRESS: GOLDTL 0x0054ac70 */
 /* ADDRESS: GOLDDETL 0x00531150 */
 /* ADDRESS: GOLDDE 0x00542b60 */
-void he_RunAction0x2c(char* action)
+void he_RunProzess(char* action)
 {
 	unsigned int pkt[0x45];
 	char text[0x200];
@@ -2374,7 +2374,7 @@ void he_InitInvitation(char* e)
 /* ADDRESS: GOLDDETL 0x00532130 */
 /* ADDRESS: GOLD 0x00543d10 */
 /* ADDRESS: GOLDDE 0x00543ac0 */
-void he_RunInvitation(char* action)
+void he_RunFestMsg(char* action)
 {
 	char text[512];
 	char* invitation_action;
@@ -2847,7 +2847,7 @@ void he_StartCourtship(char* e)
 /* ADDRESS: GOLDTL 0x0054ca10 */
 /* ADDRESS: GOLDDE 0x00544840 */
 /* ADDRESS: GOLDDETL 0x00532eb0 */
-void he_RunCourtship(char* action_record)
+void he_RunWerbung(char* action_record)
 {
 	ENTITY_SLOT* werber;
 	ENTITY_SLOT* zielperson;
@@ -3189,7 +3189,7 @@ void he_RunAction0x42EntityMsg(char* action)
 
 /* ADDRESS: GOLDDETL 0x00533ce0 */
 /* ADDRESS: GOLDDE 0x00545670 */
-void he_InitStreife(char* e)
+void he_AllocStreife(char* e)
 {
 	int cand[8];
 	int order[8];
@@ -3259,7 +3259,7 @@ void he_InitStreife(char* e)
 /* ADDRESS: GOLDDETL 0x00533eb0 */
 /* ADDRESS: GOLDDE 0x00545840 */
 /* ADDRESS: GOLD 0x00545a90 */
-void he_UpdateRobberyAction(char* action)
+void he_RunStreife(char* action)
 {
 	char text[0x40];
 	char buf[0x200];
@@ -4449,7 +4449,7 @@ void he_AllocRndGeselle(char* o)
 
 /* ADDRESS: GOLDDETL 0x005365f0 */
 /* ADDRESS: GOLDDE 0x00547f90 */
-void he_RunHireJourneymanAction(char* action)
+void he_RunRandomGeselle(char* action)
 {
 	int target_id;
 	int caller_id;
@@ -5582,7 +5582,7 @@ void he_AllocTalentBoost(char* obj)
 /* ADDRESS: GOLDTL 0x00551d50 */
 /* ADDRESS: GOLDDETL 0x00538100 */
 /* ADDRESS: GOLDDE 0x00549aa0 */
-void he_RunTalentBoost(char* actionRecord)
+void he_RunTalentSpieler(char* actionRecord)
 {
 	char buf[0x800];
 	char packet[0xf8];
@@ -5804,7 +5804,7 @@ void he_AllocPlagueEvent(char* o)
 /* ADDRESS: GOLDTL 0x005522d0 */
 /* ADDRESS: GOLDDETL 0x00538680 */
 /* ADDRESS: GOLDDE 0x0054a020 */
-void he_RunPlagueEvent(char* ev)
+void he_RunEvtPest(char* ev)
 {
 	char buf[512];
 	int picks[16];
@@ -6354,7 +6354,7 @@ void he_StartSchutzgeldDialog(char* obj)
 /* ADDRESS: GOLDDETL 0x005394c0 */
 /* ADDRESS: GOLD 0x0054b0b0 */
 /* ADDRESS: GOLDDE 0x0054ae60 */
-void he_RunSchutzgeldDialog(int dlg, int unused1, int unused2)
+void he_RunSchutzgeldMsg(int dlg, int unused1, int unused2)
 {
 	BUILDING_RECORD* msg;
 	HE_ACTION_RECORD* actor;
@@ -7342,7 +7342,7 @@ void he_InitAction0x69(char* e)
 /* ADDRESS: GOLDDETL 0x0053b2b0 */
 /* ADDRESS: GOLDDE 0x0054cc50 */
 /* ADDRESS: GOLD 0x0054cea0 */
-void he_RunTitleGrantEvent(char* obj)
+void he_RunTitelVergabe(char* obj)
 {
 	ENTITY_RECORD_VIEW* p;
 	char* h;
@@ -7608,7 +7608,7 @@ int gm_FindMatchingSimEntry(ENTITY_SLOT* o, struct SIM_ENTITY_ENTRY* tab, int* o
 /* ADDRESS: GOLD 0x0054d4b0 */
 /* ADDRESS: GOLDDETL 0x0053b8c0 */
 /* ADDRESS: GOLDDE 0x0054d260 */
-void gm_SimulateWirtshaus(char* action)
+void he_RunSimWirtshaus(char* action)
 {
 	struct {
 		unsigned char* p0;
@@ -7858,7 +7858,7 @@ void he_StartTalentLevelAction(void* action)
 /* ADDRESS: GOLDTL 0x00555a80 */
 /* ADDRESS: GOLDDETL 0x0053be30 */
 /* ADDRESS: GOLDDE 0x0054d7d0 */
-void d2_HandleTalentLevelDialog(HePanel* p)
+void he_RunTalentStufe(HePanel* p)
 {
 	ENTITY_RECORD* rec;
 	int id;
@@ -7963,7 +7963,7 @@ void he_InitAction0x6bGedicht(char* e)
 /* ADDRESS: GOLDTL 0x00555d30 */
 /* ADDRESS: GOLDDETL 0x0053c0e0 */
 /* ADDRESS: GOLDDE 0x0054da80 */
-void he_RunBardeEvent(char* obj)
+void he_RunBarde(char* obj)
 {
 	char buf[0x200];
 	EVT_SCRIPT_RECORD* e;
@@ -8350,7 +8350,7 @@ static int filler_556170(char* e)
 /* ADDRESS: GOLDDETL 0x0053cdd0 */
 /* ADDRESS: GOLD 0x0054e9c0 */
 /* ADDRESS: GOLDDE 0x0054e770 */
-void he_StartAllocGeliebte(char* action)
+void he_AllocGeliebte(char* action)
 {
 	ENTITY_SLOT* target;
 	ENTITY_SLOT* owner;
@@ -8640,7 +8640,7 @@ void RunSimKrankheiten(char* s)
 
 /* ADDRESS: GOLDDETL 0x0053d5d0 */
 /* ADDRESS: GOLDDE 0x0054ef70 */
-void he_InitDunkleEcke(char* u)
+void he_AllocDunkleEcke(char* u)
 {
 	char* e;
 	BUILDING_RECORD* o;
@@ -9197,7 +9197,7 @@ void he_AllocUnkendunk(char* o)
 /* ADDRESS: GOLD 0x00550170 */
 /* ADDRESS: GOLDDETL 0x0053e580 */
 /* ADDRESS: GOLDDE 0x0054ff20 */
-void he_RunUnkendunk(char* obj)
+void he_RunPotionUnkendunk(char* obj)
 {
 	ENTITY_SLOT* slot;
 	char* e;
@@ -9584,7 +9584,7 @@ fail:
 /* ADDRESS: GOLDTL 0x00558d10 */
 /* ADDRESS: GOLDDETL 0x0053f070 */
 /* ADDRESS: GOLDDE 0x005509f0 */
-void he_PickNextSensenmannTarget(char* e)
+void he_AllocSensenmann(char* e)
 {
 	char buf[0x200];
 	pos14_7f4c00* clock;
@@ -9638,7 +9638,7 @@ void he_PickNextSensenmannTarget(char* e)
 
 /* ADDRESS: GOLDDETL 0x0053f1e0 */
 /* ADDRESS: GOLDDE 0x00550b60 */
-void EvtSensenmann(char* e)
+void he_RunSensenmann(char* e)
 {
 	int n;
 	char buf[0x200];
@@ -9767,7 +9767,7 @@ void he_InitAction0x79Report(char* e)
 /* ADDRESS: GOLDDETL 0x0053f560 */
 /* ADDRESS: GOLDDE 0x00550ee0 */
 /* ADDRESS: GOLD 0x00551130 */
-void he_BroadcastLeaderboard(char* o)
+void he_RunBroadcast(char* o)
 {
 	int n;
 	char g[0xbc];
@@ -11017,293 +11017,291 @@ void d2_ShowTitleAward(char* o)
 int he_RegisterEventHandlers(void)
 {
 #if defined(REBREW_GOLD)
-	if (he_RegisterHandler(34, (void*) d2_NoOp, (void*) d2_NoOp) != 0) {
+	if (he_Register(34, (void*) d2_NoOp, (void*) d2_NoOp) != 0) {
 #else
-	if (he_RegisterHandler(34, (void*) he_EventCreateHandler34Noop, (void*) he_EventDispatchHandler34Noop) != 0) {
+	if (he_Register(34, (void*) he_EventCreateHandler34Noop, (void*) he_EventDispatchHandler34Noop) != 0) {
 #endif
 		return 1;
 	}
 #if defined(REBREW_GOLD)
-	if (he_RegisterHandler(41, (void*) he_SetActionDeadlineToCurrentTime, (void*) he_RunFreeAction) != 0) {
+	if (he_Register(41, (void*) he_SetActionDeadlineToCurrentTime, (void*) he_RunFreeAction) != 0) {
 #elif defined(REBREW_GOLDDETL)
-	if (he_RegisterHandler(41, (void*) he_StartSkillDuelEvent, (void*) he_FreeActionHandlerThunk) != 0) {
+	if (he_Register(41, (void*) he_StartSkillDuelEvent, (void*) he_FreeActionHandlerThunk) != 0) {
 #else
-if (he_RegisterHandler(41, (void*) he_InitializeAction41Time, (void*) he_FreeActionEvent41Thunk) != 0) {
+if (he_Register(41, (void*) he_InitializeAction41Time, (void*) he_FreeActionEvent41Thunk) != 0) {
 #endif
 		return 1;
 	}
-	if (he_RegisterHandler(42, (void*) he_StartElectionCampaign, (void*) he_RunElectionCampaign) != 0) {
+	if (he_Register(42, (void*) he_StartElectionCampaign, (void*) he_RunStammtisch) != 0) {
 		return 1;
 	}
-	if (he_RegisterHandler(43, (void*) he_AllocPredigt, (void*) he_RunPredigt) != 0) {
+	if (he_Register(43, (void*) he_AllocPredigt, (void*) he_RunPredigt) != 0) {
 		return 1;
 	}
-	if (he_RegisterHandler(44, (void*) he_StartCourtTrial, (void*) he_RunAction0x2c) != 0) {
+	if (he_Register(44, (void*) he_StartCourtTrial, (void*) he_RunProzess) != 0) {
 		return 1;
 	}
 #if defined(REBREW_GOLD)
-	if (he_RegisterHandler(45, (void*) he_RunFreeAction, (void*) he_RunFreeAction) != 0) {
+	if (he_Register(45, (void*) he_RunFreeAction, (void*) he_RunFreeAction) != 0) {
 #elif defined(REBREW_GOLDDETL)
-	if (he_RegisterHandler(45, (void*) he_FreeActionHandlerThunk, (void*) he_FreeActionHandlerThunk) != 0) {
+	if (he_Register(45, (void*) he_FreeActionHandlerThunk, (void*) he_FreeActionHandlerThunk) != 0) {
 #else
-if (he_RegisterHandler(45, (void*) he_StartCourtAction, (void*) he_FinishCourtAction) != 0) {
+if (he_Register(45, (void*) he_StartCourtAction, (void*) he_FinishCourtAction) != 0) {
 #endif
 		return 1;
 	}
-	if (he_RegisterHandler(46, (void*) he_StartAction0x2e, (void*) he_HandleAction0x2e) != 0) {
+	if (he_Register(46, (void*) he_StartAction0x2e, (void*) he_HandleAction0x2e) != 0) {
 		return 1;
 	}
 #if defined(REBREW_GOLD)
-	if (he_RegisterHandler(47, (void*) he_SetActionDeadlineToCurrentTime, (void*) he_RunSkillDuelEvent) != 0) {
+	if (he_Register(47, (void*) he_SetActionDeadlineToCurrentTime, (void*) he_RunSkillDuelEvent) != 0) {
 		return 1;
 	}
-	if (he_RegisterHandler(48, (void*) he_RunFreeAction, (void*) he_RunFreeAction) != 0) {
+	if (he_Register(48, (void*) he_RunFreeAction, (void*) he_RunFreeAction) != 0) {
 #elif defined(REBREW_GOLDDETL)
-	if (he_RegisterHandler(47, (void*) he_StartSkillDuelEvent, (void*) he_RunSkillDuelEvent) != 0) {
+	if (he_Register(47, (void*) he_StartSkillDuelEvent, (void*) he_RunSkillDuelEvent) != 0) {
 		return 1;
 	}
-	if (he_RegisterHandler(48, (void*) he_FreeActionHandlerThunk, (void*) he_FreeActionHandlerThunk) != 0) {
+	if (he_Register(48, (void*) he_FreeActionHandlerThunk, (void*) he_FreeActionHandlerThunk) != 0) {
 #else
-if (he_RegisterHandler(47, (void*) he_StartSkillDuelEvent, (void*) he_RunSkillDuelEvent) != 0) {
+if (he_Register(47, (void*) he_StartSkillDuelEvent, (void*) he_RunSkillDuelEvent) != 0) {
 	return 1;
 }
-if (he_RegisterHandler(48, (void*) he_StartFreeAction, (void*) he_RunFreeAction) != 0) {
+if (he_Register(48, (void*) he_StartFreeAction, (void*) he_RunFreeAction) != 0) {
 #endif
 		return 1;
 	}
-	if (he_RegisterHandler(55, (void*) he_StartFest, (void*) he_UpdateFest) != 0) {
+	if (he_Register(55, (void*) he_StartFest, (void*) he_UpdateFest) != 0) {
 		return 1;
 	}
 #if defined(REBREW_GOLD)
-	if (he_RegisterHandler(54, (void*) he_ScheduleActionFromCurrentTime, (void*) he_RunInvitation) != 0) {
+	if (he_Register(54, (void*) he_ScheduleActionFromCurrentTime, (void*) he_RunFestMsg) != 0) {
 #else
-	if (he_RegisterHandler(54, (void*) he_InitInvitation, (void*) he_RunInvitation) != 0) {
+	if (he_Register(54, (void*) he_InitInvitation, (void*) he_RunFestMsg) != 0) {
 #endif
 		return 1;
 	}
-	if (he_RegisterHandler(53, (void*) he_StartPamphlet, (void*) he_RunAction53) != 0) {
+	if (he_Register(53, (void*) he_StartPamphlet, (void*) he_RunAction53) != 0) {
 		return 1;
 	}
-	if (he_RegisterHandler(65, (void*) he_StartCourtship, (void*) he_RunCourtship) != 0) {
+	if (he_Register(65, (void*) he_StartCourtship, (void*) he_RunWerbung) != 0) {
 		return 1;
 	}
-	if (he_RegisterHandler(66, (void*) he_StartRandomEvent, (void*) he_RunAction0x42EntityMsg) != 0) {
+	if (he_Register(66, (void*) he_StartRandomEvent, (void*) he_RunAction0x42EntityMsg) != 0) {
 		return 1;
 	}
-	if (he_RegisterHandler(67, (void*) he_InitStreife, (void*) he_UpdateRobberyAction) != 0) {
+	if (he_Register(67, (void*) he_AllocStreife, (void*) he_RunStreife) != 0) {
 		return 1;
 	}
 	he_RegisterActionMeta(67, 0, 0, 1287, -1);
-	if (he_RegisterHandler(68, (void*) he_StartRazzia, (void*) he_RunRazzia) != 0) {
+	if (he_Register(68, (void*) he_StartRazzia, (void*) he_RunRazzia) != 0) {
 		return 1;
 	}
-	if (he_RegisterHandler(69, (void*) he_StartDuellChallenge, (void*) he_RunDuellChallenge) != 0) {
+	if (he_Register(69, (void*) he_StartDuellChallenge, (void*) he_RunDuellChallenge) != 0) {
 		return 1;
 	}
-	if (he_RegisterHandler(70, (void*) he_InitDuellIntro, (void*) he_RunDuellIntro) != 0) {
+	if (he_Register(70, (void*) he_InitDuellIntro, (void*) he_RunDuellIntro) != 0) {
 		return 1;
 	}
-	if (he_RegisterHandler(71, (void*) he_StartDuellCutscene, (void*) he_RunDuellCutscene) != 0) {
+	if (he_Register(71, (void*) he_StartDuellCutscene, (void*) he_RunDuellCutscene) != 0) {
 		return 1;
 	}
-	if (he_RegisterHandler(74, (void*) he_AllocRndGeselle, (void*) he_RunHireJourneymanAction) != 0) {
+	if (he_Register(74, (void*) he_AllocRndGeselle, (void*) he_RunRandomGeselle) != 0) {
 		return 1;
 	}
-	if (he_RegisterHandler(75, (void*) he_StartAction0x4b, (void*) he_HandleAction0x4b) != 0) {
+	if (he_Register(75, (void*) he_StartAction0x4b, (void*) he_HandleAction0x4b) != 0) {
 		return 1;
 	}
 #if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
-	if (he_RegisterHandler(81, (void*) he_InitAction0x56, (void*) he_StepActionTimer) != 0) {
+	if (he_Register(81, (void*) he_InitAction0x56, (void*) he_StepActionTimer) != 0) {
 #else
-	if (he_RegisterHandler(81, (void*) he_StartRaubritter, (void*) he_StepActionTimer) != 0) {
+	if (he_Register(81, (void*) he_StartRaubritter, (void*) he_StepActionTimer) != 0) {
 #endif
 		return 1;
 	}
-	if (he_RegisterHandler(82, (void*) he_InitAction0x52, (void*) he_RunAction0x52) != 0) {
+	if (he_Register(82, (void*) he_InitAction0x52, (void*) he_RunAction0x52) != 0) {
 		return 1;
 	}
-	if (he_RegisterHandler(83, (void*) he_InitEvent053, (void*) he_RunEvent053) != 0) {
+	if (he_Register(83, (void*) he_InitEvent053, (void*) he_RunEvent053) != 0) {
 		return 1;
 	}
 #if defined(REBREW_GOLD)
-	if (he_RegisterHandler(84, (void*) he_ResetActionEndTime, (void*) he_RunMeisterpruefungPrompt) != 0) {
+	if (he_Register(84, (void*) he_ResetActionEndTime, (void*) he_RunMeisterpruefungPrompt) != 0) {
 #elif defined(REBREW_GOLDDETL)
-	if (he_RegisterHandler(84, (void*) he_StartFriedhofStealAction, (void*) he_RunMeisterpruefungPrompt) != 0) {
+	if (he_Register(84, (void*) he_StartFriedhofStealAction, (void*) he_RunMeisterpruefungPrompt) != 0) {
 #else
-if (he_RegisterHandler(84, (void*) he_StartMeisterpruefungPrompt, (void*) he_RunMeisterpruefungPrompt) != 0) {
+if (he_Register(84, (void*) he_StartMeisterpruefungPrompt, (void*) he_RunMeisterpruefungPrompt) != 0) {
 #endif
 		return 1;
 	}
-	if (he_RegisterHandler(85, (void*) he_InitMeisterpruefDialog, (void*) he_RunMeisterpruefungExam) != 0) {
+	if (he_Register(85, (void*) he_InitMeisterpruefDialog, (void*) he_RunMeisterpruefungExam) != 0) {
 		return 1;
 	}
-	if (he_RegisterHandler(86, (void*) he_InitAction0x56, (void*) he_RunGambleBet) != 0) {
+	if (he_Register(86, (void*) he_InitAction0x56, (void*) he_RunGambleBet) != 0) {
 		return 1;
 	}
 #if defined(REBREW_GOLD)
-	if (he_RegisterHandler(87, (void*) he_AllocSellObjekt, (void*) cm_RequestSellObjekt) != 0) {
+	if (he_Register(87, (void*) he_AllocSellObjekt, (void*) cm_RequestSellObjekt) != 0) {
 		return 1;
 	}
-	if (he_RegisterHandler(88, (void*) he_AllocSellObjekt, (void*) he_RunBuildingDamageEvent) != 0) {
+	if (he_Register(88, (void*) he_AllocSellObjekt, (void*) he_RunBuildingDamageEvent) != 0) {
 #elif defined(REBREW_GOLDDETL)
-	if (he_RegisterHandler(87, (void*) he_AllocBuildingDamageEvent, (void*) cm_RequestSellObjekt) != 0) {
+	if (he_Register(87, (void*) he_AllocBuildingDamageEvent, (void*) cm_RequestSellObjekt) != 0) {
 		return 1;
 	}
-	if (he_RegisterHandler(88, (void*) he_AllocBuildingDamageEvent, (void*) he_RunBuildingDamageEvent) != 0) {
+	if (he_Register(88, (void*) he_AllocBuildingDamageEvent, (void*) he_RunBuildingDamageEvent) != 0) {
 #else
-if (he_RegisterHandler(87, (void*) he_AllocSellObjekt, (void*) cm_RequestSellObjekt) != 0) {
+if (he_Register(87, (void*) he_AllocSellObjekt, (void*) cm_RequestSellObjekt) != 0) {
 	return 1;
 }
-if (he_RegisterHandler(88, (void*) he_AllocBuildingDamageEvent, (void*) he_RunBuildingDamageEvent) != 0) {
+if (he_Register(88, (void*) he_AllocBuildingDamageEvent, (void*) he_RunBuildingDamageEvent) != 0) {
 #endif
 		return 1;
 	}
-	if (he_RegisterHandler(90, (void*) he_ScheduleDelayedAction, (void*) he_RunAction0x5a) != 0) {
+	if (he_Register(90, (void*) he_ScheduleDelayedAction, (void*) he_RunAction0x5a) != 0) {
 		return 1;
 	}
-	if (he_RegisterHandler(91, (void*) he_StartPeriodicStipend, (void*) he_RunPeriodicStipend) != 0) {
+	if (he_Register(91, (void*) he_StartPeriodicStipend, (void*) he_RunPeriodicStipend) != 0) {
 		return 1;
 	}
 #if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
-	if (he_RegisterHandler(92, (void*) he_StartPeriodicStipend, (void*) he_RunPeriodicApDrain) != 0) {
+	if (he_Register(92, (void*) he_StartPeriodicStipend, (void*) he_RunPeriodicApDrain) != 0) {
 #else
-	if (he_RegisterHandler(92, (void*) he_StartPeriodicApDrain, (void*) he_RunPeriodicApDrain) != 0) {
+	if (he_Register(92, (void*) he_StartPeriodicApDrain, (void*) he_RunPeriodicApDrain) != 0) {
 #endif
 		return 1;
 	}
-	if (he_RegisterHandler(93, (void*) he_InitAction0x5d, (void*) he_RunChildBirth) != 0) {
+	if (he_Register(93, (void*) he_InitAction0x5d, (void*) he_RunChildBirth) != 0) {
 		return 1;
 	}
-	if (he_RegisterHandler(94, (void*) he_AllocLevelTraining, (void*) he_RunLevelTraining) != 0) {
+	if (he_Register(94, (void*) he_AllocLevelTraining, (void*) he_RunLevelTraining) != 0) {
 		return 1;
 	}
-	if (he_RegisterHandler(95, (void*) he_AllocApTraitAction, (void*) he_RunApTraitAction) != 0) {
+	if (he_Register(95, (void*) he_AllocApTraitAction, (void*) he_RunApTraitAction) != 0) {
 		return 1;
 	}
-	if (he_RegisterHandler(96, (void*) he_AllocTalentBoost, (void*) he_RunTalentBoost) != 0) {
+	if (he_Register(96, (void*) he_AllocTalentBoost, (void*) he_RunTalentSpieler) != 0) {
 		return 1;
 	}
-	if (he_RegisterHandler(89, (void*) he_AllocPlagueEvent, (void*) he_RunPlagueEvent) != 0) {
+	if (he_Register(89, (void*) he_AllocPlagueEvent, (void*) he_RunEvtPest) != 0) {
 		return 1;
 	}
-	if (he_RegisterHandler(97, (void*) he_StartTaschendieb, (void*) he_RunTaschendieb) != 0) {
+	if (he_Register(97, (void*) he_StartTaschendieb, (void*) he_RunTaschendieb) != 0) {
 		return 1;
 	}
 	he_RegisterActionMeta(97, 0, 0, 1287, -1);
-	if (he_RegisterHandler(99, (void*) he_StartSchutzgeldDialog, (void*) he_RunSchutzgeldDialog) != 0) {
+	if (he_Register(99, (void*) he_StartSchutzgeldDialog, (void*) he_RunSchutzgeldMsg) != 0) {
 		return 1;
 	}
-	if (he_RegisterHandler(98, (void*) he_InitSchutzgeld, (void*) he_RunSchutzgeld) != 0) {
+	if (he_Register(98, (void*) he_InitSchutzgeld, (void*) he_RunSchutzgeld) != 0) {
 		return 1;
 	}
 	he_RegisterActionMeta(98, 0, 0, 1294, -1);
-	if (he_RegisterHandler(100, (void*) he_AllocBetriebsPruefung, (void*) he_RunBetriebsPruefung) != 0) {
+	if (he_Register(100, (void*) he_AllocBetriebsPruefung, (void*) he_RunBetriebsPruefung) != 0) {
 		return 1;
 	}
 	he_RegisterActionMeta(100, 0, 0, 1287, -1);
-	if (he_RegisterHandler(101, (void*) he_AllocMultiActorAction, (void*) he_RunUmlandPatrol) != 0) {
+	if (he_Register(101, (void*) he_AllocMultiActorAction, (void*) he_RunUmlandPatrol) != 0) {
 		return 1;
 	}
 	he_RegisterActionMeta(101, 0, 0, 1287, -1);
 #if defined(REBREW_GOLD)
-	if (he_RegisterHandler(102, (void*) he_InitTimedActionState, (void*) RunSimUnfall) != 0) {
+	if (he_Register(102, (void*) he_InitTimedActionState, (void*) RunSimUnfall) != 0) {
 #else
-	if (he_RegisterHandler(102, (void*) he_StartSimUnfall, (void*) RunSimUnfall) != 0) {
+	if (he_Register(102, (void*) he_StartSimUnfall, (void*) RunSimUnfall) != 0) {
 #endif
 		return 1;
 	}
-	if (he_RegisterHandler(103, (void*) he_StartPacht, (void*) he_RunPacht) != 0) {
+	if (he_Register(103, (void*) he_StartPacht, (void*) he_RunPacht) != 0) {
 		return 1;
 	}
-	if (he_RegisterHandler(104, (void*) he_InitSimulateWirtshaus, (void*) gm_SimulateWirtshaus) != 0) {
+	if (he_Register(104, (void*) he_InitSimulateWirtshaus, (void*) he_RunSimWirtshaus) != 0) {
 		return 1;
 	}
-	if (he_RegisterHandler(105, (void*) he_InitAction0x69, (void*) he_RunTitleGrantEvent) != 0) {
+	if (he_Register(105, (void*) he_InitAction0x69, (void*) he_RunTitelVergabe) != 0) {
 		return 1;
 	}
-	if (he_RegisterHandler(106, (void*) he_StartTalentLevelAction, (void*) d2_HandleTalentLevelDialog) != 0) {
+	if (he_Register(106, (void*) he_StartTalentLevelAction, (void*) he_RunTalentStufe) != 0) {
 		return 1;
 	}
-	if (he_RegisterHandler(107, (void*) he_InitAction0x6bGedicht, (void*) he_RunBardeEvent) != 0) {
+	if (he_Register(107, (void*) he_InitAction0x6bGedicht, (void*) he_RunBarde) != 0) {
 		return 1;
 	}
-	if (he_RegisterHandler(109, (void*) he_InitAction0x6d, (void*) he_RunCityPopulationEvent) != 0) {
+	if (he_Register(109, (void*) he_InitAction0x6d, (void*) he_RunCityPopulationEvent) != 0) {
 		return 1;
 	}
-	if (he_RegisterHandler(111, (void*) he_StartAllocGeliebte, (void*) he_RunAction0x6f) != 0) {
+	if (he_Register(111, (void*) he_AllocGeliebte, (void*) he_RunAction0x6f) != 0) {
 		return 1;
 	}
 #if defined(REBREW_GOLD)
-	if (he_RegisterHandler(112, (void*) he_InitTimedActionState, (void*) RunSimKrankheiten) != 0) {
+	if (he_Register(112, (void*) he_InitTimedActionState, (void*) RunSimKrankheiten) != 0) {
 #elif defined(REBREW_GOLDDETL)
-	if (he_RegisterHandler(112, (void*) he_StartSimUnfall, (void*) RunSimKrankheiten) != 0) {
+	if (he_Register(112, (void*) he_StartSimUnfall, (void*) RunSimKrankheiten) != 0) {
 #else
-if (he_RegisterHandler(112, (void*) he_InitSimKrankheiten, (void*) RunSimKrankheiten) != 0) {
+if (he_Register(112, (void*) he_InitSimKrankheiten, (void*) RunSimKrankheiten) != 0) {
 #endif
 		return 1;
 	}
-	if (he_RegisterHandler(116, (void*) he_InitDunkleEcke, (void*) he_RunDunkleEcke) != 0) {
+	if (he_Register(116, (void*) he_AllocDunkleEcke, (void*) he_RunDunkleEcke) != 0) {
 		return 1;
 	}
-	if (he_RegisterHandler(118, (void*) he_AllocSmokeEffect, (void*) he_RunTimedEffectAction) != 0) {
+	if (he_Register(118, (void*) he_AllocSmokeEffect, (void*) he_RunTimedEffectAction) != 0) {
 		return 1;
 	}
-	if (he_RegisterHandler(119, (void*) he_AllocUnkendunk, (void*) he_RunUnkendunk) != 0) {
+	if (he_Register(119, (void*) he_AllocUnkendunk, (void*) he_RunPotionUnkendunk) != 0) {
 		return 1;
 	}
-	if (he_RegisterHandler(120, (void*) he_PickNextSensenmannTarget, (void*) EvtSensenmann) != 0) {
+	if (he_Register(120, (void*) he_AllocSensenmann, (void*) he_RunSensenmann) != 0) {
 		return 1;
 	}
-	if (he_RegisterHandler(121, (void*) he_InitAction0x79Report, (void*) he_BroadcastLeaderboard) != 0) {
+	if (he_Register(121, (void*) he_InitAction0x79Report, (void*) he_RunBroadcast) != 0) {
 		return 1;
 	}
-	if (he_RegisterHandler(122, (void*) he_InitPoliticians, (void*) he_RunPoliticians) != 0) {
+	if (he_Register(122, (void*) he_InitPoliticians, (void*) he_RunPoliticians) != 0) {
 		return 1;
 	}
 #if defined(REBREW_GOLD)
-	if (he_RegisterHandler(123, (void*) he_RunFreeAction, (void*) he_RunFreeAction) != 0) {
+	if (he_Register(123, (void*) he_RunFreeAction, (void*) he_RunFreeAction) != 0) {
 #elif defined(REBREW_GOLDDETL)
-	if (he_RegisterHandler(123, (void*) he_FreeActionHandlerThunk, (void*) he_FreeActionHandlerThunk) != 0) {
+	if (he_Register(123, (void*) he_FreeActionHandlerThunk, (void*) he_FreeActionHandlerThunk) != 0) {
 #else
-if (he_RegisterHandler(123, (void*) he_FreeActionHandler123InitThunk, (void*) he_FreeActionHandler123StepThunk) != 0) {
+if (he_Register(123, (void*) he_FreeActionHandler123InitThunk, (void*) he_FreeActionHandler123StepThunk) != 0) {
 #endif
 		return 1;
 	}
-	if (he_RegisterHandler(125, (void*) he_InitOfficeAudit, (void*) he_RunOfficeAudit) != 0) {
+	if (he_Register(125, (void*) he_InitOfficeAudit, (void*) he_RunOfficeAudit) != 0) {
 		return 1;
 	}
 #if defined(REBREW_GOLD)
-	if (he_RegisterHandler(126, (void*) he_ScheduleActionFromCurrentTime, (void*) he_RunMeisterpruefungNoticePrompt) !=
-		0) {
+	if (he_Register(126, (void*) he_ScheduleActionFromCurrentTime, (void*) he_RunMeisterpruefungNoticePrompt) != 0) {
 #elif defined(REBREW_GOLDDETL)
-	if (he_RegisterHandler(126, (void*) he_InitInvitation, (void*) he_RunMeisterpruefungNoticePrompt) != 0) {
+	if (he_Register(126, (void*) he_InitInvitation, (void*) he_RunMeisterpruefungNoticePrompt) != 0) {
 #else
-if (he_RegisterHandler(126, (void*) he_StartMeisterpruefungNotice, (void*) he_RunMeisterpruefungNoticePrompt) != 0) {
+if (he_Register(126, (void*) he_StartMeisterpruefungNotice, (void*) he_RunMeisterpruefungNoticePrompt) != 0) {
 #endif
 		return 1;
 	}
-	if (he_RegisterHandler(127, (void*) he_AllocAction0x7f, (void*) he_RunAction0x7f) != 0) {
+	if (he_Register(127, (void*) he_AllocAction0x7f, (void*) he_RunAction0x7f) != 0) {
 		return 1;
 	}
-	if (he_RegisterHandler(128, (void*) he_StartCountdownAction, (void*) he_RunCountdownAction) != 0) {
+	if (he_Register(128, (void*) he_StartCountdownAction, (void*) he_RunCountdownAction) != 0) {
 		return 1;
 	}
 #if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
-	if (he_RegisterHandler(129, (void*) he_StartCountdownAction, (void*) he_RunSideChange) != 0) {
+	if (he_Register(129, (void*) he_StartCountdownAction, (void*) he_RunSideChange) != 0) {
 #else
-	if (he_RegisterHandler(129, (void*) he_StartSideChange, (void*) he_RunSideChange) != 0) {
+	if (he_Register(129, (void*) he_StartSideChange, (void*) he_RunSideChange) != 0) {
 #endif
 		return 1;
 	}
-	if (he_RegisterHandler(130, (void*) he_StartAction0x82SkillModifier, (void*) he_HandleAction0x82SkillModifier) !=
-		0) {
+	if (he_Register(130, (void*) he_StartAction0x82SkillModifier, (void*) he_HandleAction0x82SkillModifier) != 0) {
 		return 1;
 	}
-	if (he_RegisterHandler(134, (void*) he_AllocDailyCouncilEvent, (void*) he_RunDailyCouncilEvent) != 0) {
+	if (he_Register(134, (void*) he_AllocDailyCouncilEvent, (void*) he_RunDailyCouncilEvent) != 0) {
 		return 1;
 	}
-	if (he_RegisterHandler(135, (void*) he_StartTutorialEvent, (void*) he_UpdateTutorialEvent) != 0) {
+	if (he_Register(135, (void*) he_StartTutorialEvent, (void*) he_UpdateTutorialEvent) != 0) {
 		return 1;
 	}
-	return he_RegisterHandler(165, (void*) he_InitTitleAward, (void*) d2_ShowTitleAward) != 0;
+	return he_Register(165, (void*) he_InitTitleAward, (void*) d2_ShowTitleAward) != 0;
 }

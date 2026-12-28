@@ -51,7 +51,7 @@
     {
       "id": "bit-cleared",
       "label": "slot +0x1c8 bit 31 cleared",
-      "doc": "he_RunMeisterpruefungPassed clears the bit when the character has received the next rank (f_1c8 &= 0x7fffffff)."
+      "doc": "he_RunMeisterBestanden clears the bit when the character has received the next rank (f_1c8 &= 0x7fffffff)."
     }
   ],
   "initial": "polling",
@@ -124,7 +124,7 @@
       "from": "latched",
       "to": "polling",
       "event": "bit-cleared",
-      "doc": "The character has passed and reached the next rank, so it is watched again for the one after it. he_RunMeisterpruefungPassed (kind 0x26) clears bit 31.",
+      "doc": "The character has passed and reached the next rank, so it is watched again for the one after it. he_RunMeisterBestanden (kind 0x26) clears bit 31.",
       "src": "he_RunEntityFatigue:15"
     },
     {
@@ -154,8 +154,8 @@
   ],
   "notes": [
     "Addresses: GOLD 0x00567900, GOLDDE 0x00567660, GOLDTL 0x0056fcb0 and GOLDDETL 0x00555c70.",
-    "The function is registered for kind 0x7c (he_RegisterActionHandlers:167). Kind 0x25 is registered to he_InitMeisterpruefungNotice / he_RunMeisterpruefungNotice (he_RegisterActionHandlers:75). The comment about dozing in the C file does not match the code.",
-    "Bit 31 of slot +0x1c8 is cleared in he_RunMeisterpruefungPassed. The event bit-cleared stands for it.",
+    "The function is registered for kind 0x7c (he_RegisterActionHandlers:167). Kind 0x25 is registered to he_InitMeisterpruefungNotice / he_RunMeisterPruefungMsg (he_RegisterActionHandlers:75). The comment about dozing in the C file does not match the code.",
+    "Bit 31 of slot +0x1c8 is cleared in he_RunMeisterBestanden. The event bit-cleared stands for it.",
     "action_state values above 0 and below -2 make the handler return without doing anything. he_InitAction0x7c sets +0x52 to now + 20 minutes (he_InitAction0x7c:4)."
   ]
 }

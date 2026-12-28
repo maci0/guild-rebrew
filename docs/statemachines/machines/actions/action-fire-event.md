@@ -65,7 +65,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `tick` | he_RunFireEvent(action) | One call from he_RunQueuedActions through the handler table. |
+| `tick` | he_RunEvtGrossBrand(action) | One call from he_RunQueuedActions through the handler table. |
 | `cancel` | action_state = -1 / -2 | Code outside this function marks the action as cancelled. |
 
 ## Variables
@@ -83,7 +83,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunFireEvent` | native disassembly | EXACT | GOLDTL `0x0056caf0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_RunEvtGrossBrand` | native disassembly | EXACT | GOLDTL `0x0056caf0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 | `he_StartFireEvent` | C source | EXACT | GOLDTL `0x0056c8f0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 
 ## Notes
@@ -92,4 +92,4 @@ stateDiagram-v2
 - The dispatch is a 6-entry jump table at 0x56ce54 indexed by action_state + 2.
 - In state 2, when the building named by +0xec no longer exists, no fire is queued and the id stays in the list, but state 1 then finds no current building and writes +0xec = -1, which ends the spread.
 - he_StartFireEvent fills the list: slot 0 (+0xac) is the origin (random non-warehouse building with a scene object when +0xac was -1), further slots are buildings within the radius at +0xf0, and +0xec starts as the origin (he_StartFireEvent:23 and following). Because state 1 skips the current building, the origin itself is ignited only after the fire has moved on.
-- Kind 0x4f is he_RunHausbrand (house fire), documented by another machine of this slice.
+- Kind 0x4f is he_RunEvtBrand (house fire), documented by another machine of this slice.

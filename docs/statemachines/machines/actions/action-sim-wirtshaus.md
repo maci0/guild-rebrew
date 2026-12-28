@@ -53,7 +53,7 @@ stateDiagram-v2
 | Event | Label | Notes |
 | --- | --- | --- |
 | `init` | he_InitSimulateWirtshaus() | The standing action is created at the start of a player turn (player-turn-begin) when none exists. |
-| `step` | gm_SimulateWirtshaus() | The action queue runs the action because its due time has come. |
+| `step` | he_RunSimWirtshaus() | The action queue runs the action because its due time has come. |
 
 ## Variables
 
@@ -68,7 +68,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `he_InitSimulateWirtshaus` | C source | EXACT | GOLDTL `0x00555440` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
-| `gm_SimulateWirtshaus` | native disassembly | EXACT | GOLDTL `0x00555510` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_RunSimWirtshaus` | native disassembly | EXACT | GOLDTL `0x00555510` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 
 ## Notes
 

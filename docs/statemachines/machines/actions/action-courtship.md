@@ -132,7 +132,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunCourtship` | native disassembly | EXACT | GOLDTL `0x0054ca10` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_RunWerbung` | native disassembly | EXACT | GOLDTL `0x0054ca10` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 | `he_StartCourtship` | C source | EXACT | GOLDTL `0x0054c800` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 | `gm_CanCourtEntity` | C source | EXACT | GOLDTL `0x005d2950` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
 | `he_CancelInvalidBuildingAction` | C source | EXACT | GOLDTL `0x00546be0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
@@ -145,8 +145,8 @@ stateDiagram-v2
 
 ## Notes
 
-- The entry checks, the jump table at 0x0054d790, every cm_SendSetHE mode and the writes to +0xb8..+0xbb were checked against the GOLDTL disassembly at 0x0054ca10. They agree with the C body in he_RunCourtship.
-- States 2 and 3 are jump table entries that return (after pending_command_id was reset to -1). No writer of 2 or 3 was found in he_RunCourtship or he_StartCourtship.
+- The entry checks, the jump table at 0x0054d790, every cm_SendSetHE mode and the writes to +0xb8..+0xbb were checked against the GOLDTL disassembly at 0x0054ca10. They agree with the C body in he_RunWerbung.
+- States 2 and 3 are jump table entries that return (after pending_command_id was reset to -1). No writer of 2 or 3 was found in he_RunWerbung or he_StartCourtship.
 - GOLD (0x00544a90) and GOLDTL (0x0054ca10) have the same instructions and the same jump table targets, compared one by one without absolute addresses, and one source file serves all clients. The machine therefore holds for GOLD as well.
 - gm_CanCourtEntity returns -0x400 (an entity is missing), -0x401 (suitor dead), -0x402 (target dead), -0x403 (target has another spouse entry), -0x404 (suitor has another spouse entry), -0x405 or -0x406 (suitor or target field +0x1b1 above 0), else 1 when the effective role levels differ by less than 6 and 0 otherwise. -0x404 is not tested by the handler and takes the same path as any other unlisted value: the step counter is compared without being advanced.
 - entity_state is the person kind byte +0x02: 5 is a computer dynasty, so only computer suitors get the random step bonus, and 6 is the local human player, who alone receives the text messages. Kind 7 (another human player) falls under the 1 in 4 rule.

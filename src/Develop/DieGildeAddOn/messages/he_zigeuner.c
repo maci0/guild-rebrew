@@ -136,7 +136,7 @@ struct level {
 	int c;
 };
 
-int he_RegisterHandler(int, void*, void*);
+int he_Register(int, void*, void*);
 void he_UpdateEvent09e(Node* o);
 void he_UpdateEvent0a3(char* a);
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
@@ -189,13 +189,13 @@ void he_GrantScaledGold0a4(ENTITY_SLOT* e);
 /* ADDRESS: GOLDDE 0x005733c0 */
 int he_RegisterZigeunerHandlers(void)
 {
-	if (he_RegisterHandler(0x9d, (void*) he_StartAction0x9d, (void*) he_RunAction0x9d) != 0 ||
-		he_RegisterHandler(0x9e, (void*) he_InitEvent09e, (void*) he_UpdateEvent09e) != 0 ||
-		he_RegisterHandler(0x9f, (void*) he_ScheduleZigeunerActionExpiry, (void*) he_RunAction0x9f) != 0 ||
-		he_RegisterHandler(0xa0, (void*) he_InitEvent0a0, (void*) he_UpdateEvent0a0) != 0 ||
-		he_RegisterHandler(0xa1, (void*) he_InitEvent0a1, (void*) he_UpdateEvent0a1) != 0 ||
-		he_RegisterHandler(0xa3, (void*) he_InitEvent0a3, (void*) he_UpdateEvent0a3) != 0 ||
-		he_RegisterHandler(0xa4, (void*) he_InitEvent0a4, (void*) he_UpdateEvent0a4) != 0) {
+	if (he_Register(0x9d, (void*) he_StartAction0x9d, (void*) he_RunAction0x9d) != 0 ||
+		he_Register(0x9e, (void*) he_InitEvent09e, (void*) he_UpdateEvent09e) != 0 ||
+		he_Register(0x9f, (void*) he_ScheduleZigeunerActionExpiry, (void*) he_RunAction0x9f) != 0 ||
+		he_Register(0xa0, (void*) he_InitEvent0a0, (void*) he_UpdateEvent0a0) != 0 ||
+		he_Register(0xa1, (void*) he_InitEvent0a1, (void*) he_UpdateEvent0a1) != 0 ||
+		he_Register(0xa3, (void*) he_InitEvent0a3, (void*) he_UpdateEvent0a3) != 0 ||
+		he_Register(0xa4, (void*) he_InitEvent0a4, (void*) he_UpdateEvent0a4) != 0) {
 		return 1;
 	}
 	he_RegisterActionMeta(0xa1, 0, 0, 0x50f, -1);

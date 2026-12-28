@@ -39,7 +39,7 @@
       "va": "0x00546d10"
     },
     {
-      "function": "he_RunBardeEvent",
+      "function": "he_RunBarde",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x00555d30"
@@ -178,7 +178,7 @@
         "d3_FreeEventGfxSlot"
       ],
       "doc": "The action itself takes the icon away, for example the bard event once the local player has seen the performance or when it ends.",
-      "src": "he_RunBardeEvent:92"
+      "src": "he_RunBarde:92"
     },
     {
       "from": "stale",
@@ -188,12 +188,12 @@
         "d3_FreeEventGfxSlot"
       ],
       "doc": "A handler clears the leftover pointer. d3_FreeEventGfxSlot resets the entry again; if the option was switched back on and another record has taken that entry meanwhile, this call removes the other record's icon.",
-      "src": "he_RunBardeEvent:117"
+      "src": "he_RunBarde:117"
     }
   ],
   "notes": [
-    "he_RunBardeEvent is one example of a handler that releases the marker; others do the same with d3_FreeEventGfxSlot.",
-    "The 'stale' state follows from the code: d3_FreeEventGfxSlot (also called from d3_PruneEventGfxSlots 0x00546b40 and d3_ReleaseSceneSlotById) resets the marker entry but never the record, and he_CreateEventGfxInfo:9 returns while event_gfx_slot is nonzero. Only he_RunBardeEvent:87-93/143-145 and he_RunProduktion:336-338 read the field, and only to free it and zero it, so no handler depends on the stale pointer. A record of any other kind left stale gets no new icon until it is freed.",
+    "he_RunBarde is one example of a handler that releases the marker; others do the same with d3_FreeEventGfxSlot.",
+    "The 'stale' state follows from the code: d3_FreeEventGfxSlot (also called from d3_PruneEventGfxSlots 0x00546b40 and d3_ReleaseSceneSlotById) resets the marker entry but never the record, and he_CreateEventGfxInfo:9 returns while event_gfx_slot is nonzero. Only he_RunBarde:87-93/143-145 and he_RunProduktion:336-338 read the field, and only to free it and zero it, so no handler depends on the stale pointer. A record of any other kind left stale gets no new icon until it is freed.",
     "Marker entry layout (16 bytes): +0 record serial, +4 record pointer, +8 parent object, +0xc icon object."
   ]
 }

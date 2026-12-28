@@ -550,7 +550,7 @@ int gm_GetRangeStatId(int k, int b);
 int gm_CalculateGebaeudeValue(unsigned char* building, int condition_percent);
 void gm_ReplenishPersonFunds(void);
 void io_FormatTextBuffer(char*, int, ...);
-int he_RegisterHandler(int index, int create_handler, int dispatch_handler);
+int he_Register(int index, int create_handler, int dispatch_handler);
 void he_FreeAction(HE_ACTION* u);
 
 unsigned char he_HandlungFilterKind = 255;
@@ -767,10 +767,10 @@ void he_RunDummyEvent(void)
 /* ADDRESS: GOLDDE 0x0053d4b0 */
 int he_InitEventSystem(void)
 {
-	if (he_RegisterHandler(0, (int) he_AllocNone, (int) he_RunNone) != 0) {
+	if (he_Register(0, (int) he_AllocNone, (int) he_RunNone) != 0) {
 		return 1;
 	}
-	if (he_RegisterHandler(1, (int) he_AllocDummyEvent, (int) he_RunDummyEvent) != 0) {
+	if (he_Register(1, (int) he_AllocDummyEvent, (int) he_RunDummyEvent) != 0) {
 		return 1;
 	}
 	if (he_RegisterEventHandlers() != 0) {
@@ -838,13 +838,13 @@ int he_ShutdownEventSystem(void)
 /* ADDRESS: GOLDTL 0x00545580 */
 /* ADDRESS: GOLDDETL 0x0052bc30 */
 /* ADDRESS: GOLDDE 0x0053d600 */
-int he_RegisterHandler(int index, int create_handler, int dispatch_handler)
+int he_Register(int index, int create_handler, int dispatch_handler)
 {
 	if (index < 0 || index >= 0xa7) {
 		return 1;
 	}
-	((int*) he_State.he_EventCreateHandlers)[index] = create_handler;
-	((int*) he_State.he_EventDispatchHandlers)[index] = dispatch_handler;
+	((int*) he_State.he_AllocFunc)[index] = create_handler;
+	((int*) he_State.he_RunFunc)[index] = dispatch_handler;
 	return 0;
 }
 
@@ -1418,8 +1418,8 @@ HE_ACTION* he_CreateEventFromRequest(struct spawn* t)
 	HE_ACTION* u;
 
 	e = 0;
-	if (t->kind >= 0xa7 || (*(void (*(*) [1])(HE_ACTION*)) he_State.he_EventCreateHandlers)[t->kind] == 0 ||
-		((int*) he_State.he_EventDispatchHandlers)[t->kind] == 0) {
+	if (t->kind >= 0xa7 || (*(void (*(*) [1])(HE_ACTION*)) he_State.he_AllocFunc)[t->kind] == 0 ||
+		((int*) he_State.he_RunFunc)[t->kind] == 0) {
 		return 0;
 	}
 	if (t->owner != -1) {
@@ -1478,7 +1478,7 @@ HE_ACTION* he_CreateEventFromRequest(struct spawn* t)
 		u->actor_entity_ids[k] = t->extra[k];
 	}
 	memcpy(u->request_payload, &t->blob, sizeof(t->blob));
-	(*(void (*(*) [1])(HE_ACTION*)) he_State.he_EventCreateHandlers)[t->kind](u);
+	(*(void (*(*) [1])(HE_ACTION*)) he_State.he_AllocFunc)[t->kind](u);
 	he_State.he_ActiveActionCount++;
 	return u;
 }
@@ -2092,7 +2092,7 @@ void he_RunDueActions(void)
 				) > 0 &&
 				he_State.he_ActionSlots[i].kind < 0xa7) {
 				he_CancelInvalidBuildingAction((struct unit*) &he_State.he_ActionSlots[i]);
-				(*(void (*(*) [1])(unsigned char*)) he_State.he_EventDispatchHandlers)[he_State.he_ActionSlots[i].kind](
+				(*(void (*(*) [1])(unsigned char*)) he_State.he_RunFunc)[he_State.he_ActionSlots[i].kind](
 					&he_State.he_ActionSlots[i].kind
 				);
 			}
@@ -2111,7 +2111,7 @@ void he_RunQueuedActions(void)
 		action = he_State.he_ActiveActions[i];
 		if (action != 0 && *action < 0xa7) {
 			he_CancelInvalidBuildingAction((struct unit*) action);
-			(*(void (*(*) [1])(unsigned char*)) he_State.he_EventDispatchHandlers)[*action](action);
+			(*(void (*(*) [1])(unsigned char*)) he_State.he_RunFunc)[*action](action);
 		}
 	}
 }
@@ -2127,7 +2127,7 @@ void he_DispatchFlaggedEvents(void)
 		p = &he_State.he_ActionSlots[i].kind;
 		if (*p != 0 && (p[0x78] & 0x10) != 0 && *p < 0xa7) {
 			he_CancelInvalidBuildingAction((struct unit*) p);
-			(*(void (*(*) [1])(unsigned char*)) he_State.he_EventDispatchHandlers)[*p](p);
+			(*(void (*(*) [1])(unsigned char*)) he_State.he_RunFunc)[*p](p);
 		}
 	}
 }

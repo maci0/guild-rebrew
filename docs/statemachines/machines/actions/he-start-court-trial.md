@@ -74,5 +74,5 @@ stateDiagram-v2
 
 ## Notes
 
-- Create handler registered for action kind 0x2c; the per-step handler is he_RunAction0x2c, which owns the states after this decision.
+- Create handler registered for action kind 0x2c; the per-step handler is he_RunProzess, which owns the states after this decision.
 - The scan visits records in slot order and returns on the first same-accuser hit, so a stamp push from an earlier record can precede the rejection. The model checks the rejection first.

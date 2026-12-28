@@ -1,1 +1,14 @@
-[]
+[
+  {
+    "page": "data/actions/action-friedhof-steal.json",
+    "was": "46",
+    "ref": "he_RegisterFriedhofHandlers:?",
+    "text": "(void (*)(char*)) he_RunFriedhofStealAction"
+  },
+  {
+    "page": "data/actions/he-start-hauch-des-verfalls.json",
+    "was": "4",
+    "ref": "he_RegisterFriedhofHandlers:?",
+    "text": "he_RegisterHandler("
+  }
+]

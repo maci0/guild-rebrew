@@ -405,7 +405,7 @@
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "functions": ["gm_HandleLoesegeld"],
+    "functions": ["he_RunLoesegeld"],
     "verdict": "machine",
     "machine": "loesegeld-action"
   },

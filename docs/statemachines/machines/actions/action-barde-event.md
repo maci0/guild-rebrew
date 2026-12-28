@@ -71,21 +71,21 @@ stateDiagram-v2
 | 1 | Record allocated | create |  | 0 Pick poem and date | Replica: the create handler does nothing. |  |  | `he_InitAction0x6bGedicht:3` |
 | 2 | any state | cancel |  | -2 Owner invalid | The owner entity of the action no longer exists or was replaced. The framework marks the record so the handler removes it on this dispatch. Kind 0x6b is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction:41` |
 | 3 | any state | abort |  | -1 Cancelled | Another part of the game cancels this action. The handler sees the cancel value on its next dispatch. |  |  | `cm_ExSetHE:19` |
-| 4 | -1 Cancelled | tick |  | Record freed | The cancelled action is removed and its record slot released. |  | `he_FreeAction` | `he_RunBardeEvent:13` |
-| 5 | -2 Owner invalid | tick |  | Record freed | The cancelled action is removed and its record slot released. |  | `he_FreeAction` | `he_RunBardeEvent:13` |
-| 6 | 0 Pick poem and date | tick | `!cmd_done` | 0 Pick poem and date | The last network command sent by this action is not confirmed yet, so the handler waits for it. |  |  | `he_RunBardeEvent:18` |
-| 7 | 0 Pick poem and date | tick | `replica` | 0 Pick poem and date | This peer only mirrors the action. The driving peer does the work, so nothing happens here. |  |  | `he_RunBardeEvent:24` |
-| 8 | 0 Pick poem and date | tick |  | 1 Announce | The bard chooses a poem and will perform in 3 to 6 days at 10:00. Stores poem id (+0xac) and variant (+0xae). Due time = now with the day field + gm_RandomMod(4) + 3, hour field +0x56 = 10, +0x58 = 0. cm_SendSetHE(1); pending_command_id is reset to -1. | `announced = 0` | `gm_PickRandomGedicht` `gm_PickRandomGedichtVariant` `gm_RandomMod` `cm_SendSetHE` | `he_RunBardeEvent:34` |
-| 9 | 1 Announce | tick | `!cmd_done` | 1 Announce | The last network command sent by this action is not confirmed yet, so the handler waits for it. |  |  | `he_RunBardeEvent:18` |
-| 10 | 1 Announce | tick | `replica` | 1 Announce | This peer only mirrors the action. The driving peer does the work, so nothing happens here. |  |  | `he_RunBardeEvent:39` |
-| 11 | 1 Announce | tick |  | 2 Performance | Every player is told that the bard is in town today. Posts text 0x1e29 to every slot of type 6 or 7, due time += 5 minutes, pending_command_id = cm_SendSetHE(2). | `announced = 1` | `io_FormatTextBuffer` `he_PostEntityMessage` `gm_AddTime` `cm_SendSetHE` | `he_RunBardeEvent:54` |
-| 12 | 2 Performance | tick | `!cmd_done` | 2 Performance | The last network command sent by this action is not confirmed yet, so the handler waits for it. |  |  | `he_RunBardeEvent:18` |
-| 13 | 2 Performance | tick | `hour_ge_20` | 3 Clean up | It is 20:00 and the bard stops performing. Asks the bard script to exit, due time = now + 10 minutes, action_state = 3 written directly. | `performing = 0` | `evt_FindScriptById` `evt_RequestScriptExit` `gm_AddTime` | `he_RunBardeEvent:83` |
-| 14 | 2 Performance | tick | `!script_alive` | 2 Performance | Loads barde_create.esc in scene context 0, tags it 0x68427244, stores its id in +0xb4 and calls script function 1 with the bard entry's f_8. Due time = now + 5 minutes. | `performing = 1` | `gm_GetBardEventEntry` `d3_SelectSceneContext` `evt_LoadGfxScript` `evt_CallScriptFunction` `d3_FreeEventGfxSlot` | `he_RunBardeEvent:86` |
-| 15 | 2 Performance | tick |  | 2 Performance | Script still alive: recheck in 5 minutes. Frees the event gfx slot when the local player slot has bit 0x20000 set at +0x1c8. |  | `d3_FreeEventGfxSlot` | `he_RunBardeEvent:86` |
-| 16 | 3 Clean up | tick | `!cmd_done` | 3 Clean up | The last network command sent by this action is not confirmed yet, so the handler waits for it. |  |  | `he_RunBardeEvent:18` |
-| 17 | 3 Clean up | tick | `host` | 0 Pick poem and date | The audience is released and the bard starts to plan the next performance tomorrow at 6:00. Clears bit 0x20000 at +0x1c8 of every slot that has it, due time = now with the day field + 1 and hour field 6, frees the event gfx slot, cm_SendSetHE(0). |  | `cm_RequestChangeBits` `d3_FreeEventGfxSlot` `cm_SendSetHE` | `he_RunBardeEvent:121` |
-| 18 | 3 Clean up | tick |  | 3 Clean up | Without flags & 2 the handler only resets the due time and frees the gfx slot. The state returns to 0 when the cm_ExSetHE packet of the driving peer arrives. |  | `d3_FreeEventGfxSlot` | `he_RunBardeEvent:123` |
+| 4 | -1 Cancelled | tick |  | Record freed | The cancelled action is removed and its record slot released. |  | `he_FreeAction` | `he_RunBarde:13` |
+| 5 | -2 Owner invalid | tick |  | Record freed | The cancelled action is removed and its record slot released. |  | `he_FreeAction` | `he_RunBarde:13` |
+| 6 | 0 Pick poem and date | tick | `!cmd_done` | 0 Pick poem and date | The last network command sent by this action is not confirmed yet, so the handler waits for it. |  |  | `he_RunBarde:18` |
+| 7 | 0 Pick poem and date | tick | `replica` | 0 Pick poem and date | This peer only mirrors the action. The driving peer does the work, so nothing happens here. |  |  | `he_RunBarde:24` |
+| 8 | 0 Pick poem and date | tick |  | 1 Announce | The bard chooses a poem and will perform in 3 to 6 days at 10:00. Stores poem id (+0xac) and variant (+0xae). Due time = now with the day field + gm_RandomMod(4) + 3, hour field +0x56 = 10, +0x58 = 0. cm_SendSetHE(1); pending_command_id is reset to -1. | `announced = 0` | `gm_PickRandomGedicht` `gm_PickRandomGedichtVariant` `gm_RandomMod` `cm_SendSetHE` | `he_RunBarde:34` |
+| 9 | 1 Announce | tick | `!cmd_done` | 1 Announce | The last network command sent by this action is not confirmed yet, so the handler waits for it. |  |  | `he_RunBarde:18` |
+| 10 | 1 Announce | tick | `replica` | 1 Announce | This peer only mirrors the action. The driving peer does the work, so nothing happens here. |  |  | `he_RunBarde:39` |
+| 11 | 1 Announce | tick |  | 2 Performance | Every player is told that the bard is in town today. Posts text 0x1e29 to every slot of type 6 or 7, due time += 5 minutes, pending_command_id = cm_SendSetHE(2). | `announced = 1` | `io_FormatTextBuffer` `he_PostEntityMessage` `gm_AddTime` `cm_SendSetHE` | `he_RunBarde:54` |
+| 12 | 2 Performance | tick | `!cmd_done` | 2 Performance | The last network command sent by this action is not confirmed yet, so the handler waits for it. |  |  | `he_RunBarde:18` |
+| 13 | 2 Performance | tick | `hour_ge_20` | 3 Clean up | It is 20:00 and the bard stops performing. Asks the bard script to exit, due time = now + 10 minutes, action_state = 3 written directly. | `performing = 0` | `evt_FindScriptById` `evt_RequestScriptExit` `gm_AddTime` | `he_RunBarde:83` |
+| 14 | 2 Performance | tick | `!script_alive` | 2 Performance | Loads barde_create.esc in scene context 0, tags it 0x68427244, stores its id in +0xb4 and calls script function 1 with the bard entry's f_8. Due time = now + 5 minutes. | `performing = 1` | `gm_GetBardEventEntry` `d3_SelectSceneContext` `evt_LoadGfxScript` `evt_CallScriptFunction` `d3_FreeEventGfxSlot` | `he_RunBarde:86` |
+| 15 | 2 Performance | tick |  | 2 Performance | Script still alive: recheck in 5 minutes. Frees the event gfx slot when the local player slot has bit 0x20000 set at +0x1c8. |  | `d3_FreeEventGfxSlot` | `he_RunBarde:86` |
+| 16 | 3 Clean up | tick | `!cmd_done` | 3 Clean up | The last network command sent by this action is not confirmed yet, so the handler waits for it. |  |  | `he_RunBarde:18` |
+| 17 | 3 Clean up | tick | `host` | 0 Pick poem and date | The audience is released and the bard starts to plan the next performance tomorrow at 6:00. Clears bit 0x20000 at +0x1c8 of every slot that has it, due time = now with the day field + 1 and hour field 6, frees the event gfx slot, cm_SendSetHE(0). |  | `cm_RequestChangeBits` `d3_FreeEventGfxSlot` `cm_SendSetHE` | `he_RunBarde:121` |
+| 18 | 3 Clean up | tick |  | 3 Clean up | Without flags & 2 the handler only resets the due time and frees the gfx slot. The state returns to 0 when the cm_ExSetHE packet of the driving peer arrives. |  | `d3_FreeEventGfxSlot` | `he_RunBarde:123` |
 
 ## Events
 
@@ -112,15 +112,15 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunBardeEvent` | C source | EXACT | GOLDTL `0x00555d30` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_RunBarde` | C source | EXACT | GOLDTL `0x00555d30` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 | `he_InitAction0x6bGedicht` | C source | EXACT | GOLDTL `0x00555cd0` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
-| `he_RunBardeEvent` | C source | EXACT | GOLD `0x0054dcd0` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_RunBarde` | C source | EXACT | GOLD `0x0054dcd0` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 | `he_CancelInvalidBuildingAction` | C source | EXACT | GOLDTL `0x00546be0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
 | `cm_ExSetHE` | C source | EXACT | GOLDTL `0x004c9340` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Notes
 
 - On a replica (flags & 4) states 0 and 1 do nothing; the state advances when the cm_ExSetHE packet of the driving peer arrives (cm_ExSetHE:19). The simulator shows that as no change.
-- State 3 is entered by a direct write (he_RunBardeEvent:83), not by cm_SendSetHE, so each peer reaches it from its own clock.
-- he_RunBardeEvent (GOLD 0x0054dcd0) now shares the GoldTL body.
+- State 3 is entered by a direct write (he_RunBarde:83), not by cm_SendSetHE, so each peer reaches it from its own clock.
+- he_RunBarde (GOLD 0x0054dcd0) now shares the GoldTL body.
 - The first field of the 14-byte time (+0x52) is treated as a day count and +0x56 as the hour because of the values written (10, 6, 0x14). The field names are not in the headers.

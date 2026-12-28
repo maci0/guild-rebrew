@@ -20022,7 +20022,7 @@
   {
     "va": 5494272,
     "size": 48,
-    "name": "fcn.0053d600"
+    "name": "he_Register"
   },
   {
     "va": 5494320,
@@ -20335,7 +20335,7 @@
   {
     "va": 5513472,
     "size": 897,
-    "name": "fcn.00542100"
+    "name": "he_RunStammtisch"
   },
   {
     "va": 5514384,
@@ -20355,7 +20355,7 @@
   {
     "va": 5516128,
     "size": 1209,
-    "name": "fcn.00542b60"
+    "name": "he_RunProzess"
   },
   {
     "va": 5517344,
@@ -20385,7 +20385,7 @@
   {
     "va": 5520064,
     "size": 1455,
-    "name": "he_RunInvitation",
+    "name": "he_RunFestMsg",
     "extent_history": [
       {
         "old_size": 2160,
@@ -20446,7 +20446,7 @@
   {
     "va": 5523520,
     "size": 3480,
-    "name": "fcn.00544840"
+    "name": "he_RunWerbung"
   },
   {
     "va": 5527008,
@@ -20461,7 +20461,7 @@
   {
     "va": 5527152,
     "size": 462,
-    "name": "fcn.00545670",
+    "name": "he_AllocStreife",
     "extent_history": [
       {
         "old_size": 2704,
@@ -20475,7 +20475,7 @@
   {
     "va": 5527616,
     "size": 2230,
-    "name": "fcn.00545840",
+    "name": "he_RunStreife",
     "extent_history": [
       {
         "old_size": null,
@@ -20544,7 +20544,7 @@
   {
     "va": 5537680,
     "size": 373,
-    "name": "fcn.00547f90"
+    "name": "he_RunRandomGeselle"
   },
   {
     "va": 5538064,
@@ -20747,7 +20747,7 @@
   {
     "va": 5544608,
     "size": 575,
-    "name": "fcn.00549aa0"
+    "name": "he_RunTalentSpieler"
   },
   {
     "va": 5545184,
@@ -20762,7 +20762,7 @@
   {
     "va": 5546016,
     "size": 1740,
-    "name": "fcn.0054a020"
+    "name": "he_RunEvtPest"
   },
   {
     "va": 5547760,
@@ -20782,7 +20782,7 @@
   {
     "va": 5549664,
     "size": 773,
-    "name": "he_RunSchutzgeldDialog"
+    "name": "he_RunSchutzgeldMsg"
   },
   {
     "va": 5550448,
@@ -20874,7 +20874,7 @@
   {
     "va": 5557328,
     "size": 1336,
-    "name": "fcn.0054cc50",
+    "name": "he_RunTitelVergabe",
     "extent_history": [
       {
         "old_size": null,
@@ -20898,7 +20898,7 @@
   {
     "va": 5558880,
     "size": 1317,
-    "name": "fcn.0054d260"
+    "name": "he_RunSimWirtshaus"
   },
   {
     "va": 5560208,
@@ -20908,7 +20908,7 @@
   {
     "va": 5560272,
     "size": 582,
-    "name": "fcn.0054d7d0"
+    "name": "he_RunTalentStufe"
   },
   {
     "va": 5560864,
@@ -20918,7 +20918,7 @@
   {
     "va": 5560960,
     "size": 984,
-    "name": "fcn.0054da80"
+    "name": "he_RunBarde"
   },
   {
     "va": 5561952,
@@ -20942,7 +20942,7 @@
   {
     "va": 5564272,
     "size": 275,
-    "name": "fcn.0054e770",
+    "name": "he_AllocGeliebte",
     "extent_history": [
       {
         "old_size": null,
@@ -20971,7 +20971,7 @@
   {
     "va": 5566320,
     "size": 484,
-    "name": "fcn.0054ef70"
+    "name": "he_AllocDunkleEcke"
   },
   {
     "va": 5566816,
@@ -21006,7 +21006,7 @@
   {
     "va": 5570336,
     "size": 332,
-    "name": "fcn.0054ff20"
+    "name": "he_RunPotionUnkendunk"
   },
   {
     "va": 5570672,
@@ -21031,12 +21031,12 @@
   {
     "va": 5573104,
     "size": 357,
-    "name": "fcn.005509f0"
+    "name": "he_AllocSensenmann"
   },
   {
     "va": 5573472,
     "size": 826,
-    "name": "fcn.00550b60"
+    "name": "he_RunSensenmann"
   },
   {
     "va": 5574304,
@@ -21055,7 +21055,7 @@
   {
     "va": 5574368,
     "size": 978,
-    "name": "fcn.00550ee0",
+    "name": "he_RunBroadcast",
     "extent_history": [
       {
         "old_size": null,
@@ -21247,7 +21247,7 @@
   {
     "va": 5587744,
     "size": 1272,
-    "name": "fcn.00554320"
+    "name": "he_RunArbeiterEinstellen"
   },
   {
     "va": 5589024,
@@ -21257,7 +21257,7 @@
   {
     "va": 5589088,
     "size": 1092,
-    "name": "fcn.00554860"
+    "name": "he_RunMeisterEinstellen"
   },
   {
     "va": 5590192,
@@ -21321,7 +21321,7 @@
   {
     "va": 5598928,
     "size": 656,
-    "name": "fcn.00556ed0",
+    "name": "he_RunReparatur",
     "extent_history": [
       {
         "old_size": null,
@@ -21349,7 +21349,7 @@
   {
     "va": 5599632,
     "size": 1800,
-    "name": "fcn.00557190",
+    "name": "he_RunMessageBox",
     "extent_history": [
       {
         "old_size": null,
@@ -21402,7 +21402,7 @@
   {
     "va": 5604688,
     "size": 872,
-    "name": "fcn.00558550",
+    "name": "he_RunGetierFangen",
     "extent_history": [
       {
         "old_size": null,
@@ -21421,7 +21421,7 @@
   {
     "va": 5605952,
     "size": 916,
-    "name": "fcn.00558a40"
+    "name": "he_RunSpielerTrainieren"
   },
   {
     "va": 5606880,
@@ -21436,7 +21436,7 @@
   {
     "va": 5607024,
     "size": 160,
-    "name": "fcn.00558e70",
+    "name": "he_AllocSabotage",
     "extent_history": [
       {
         "old_size": 3748,
@@ -21464,7 +21464,7 @@
   {
     "va": 5610784,
     "size": 780,
-    "name": "fcn.00559d20"
+    "name": "he_AllocSpionage"
   },
   {
     "va": 5611568,
@@ -21474,7 +21474,7 @@
   {
     "va": 5613040,
     "size": 320,
-    "name": "fcn.0055a5f0"
+    "name": "he_AllocPruegel"
   },
   {
     "va": 5613360,
@@ -21484,7 +21484,7 @@
   {
     "va": 5615472,
     "size": 464,
-    "name": "fcn.0055af70"
+    "name": "he_AllocGebVerkaufen"
   },
   {
     "va": 5615936,
@@ -21499,7 +21499,7 @@
   {
     "va": 5616944,
     "size": 484,
-    "name": "fcn.0055b530"
+    "name": "he_RunGebRenovieren"
   },
   {
     "va": 5617440,
@@ -21518,7 +21518,7 @@
   {
     "va": 5617712,
     "size": 463,
-    "name": "fcn.0055b830",
+    "name": "he_RunGebUpgraden",
     "extent_history": [
       {
         "old_size": null,
@@ -21556,7 +21556,7 @@
   {
     "va": 5619072,
     "size": 464,
-    "name": "fcn.0055bd80",
+    "name": "he_RunGebAbreissen",
     "extent_history": [
       {
         "old_size": 582,
@@ -21604,7 +21604,7 @@
   {
     "va": 5622800,
     "size": 492,
-    "name": "fcn.0055cc10"
+    "name": "he_RunMeisterPruefungMsg"
   },
   {
     "va": 5623296,
@@ -21614,7 +21614,7 @@
   {
     "va": 5623392,
     "size": 1192,
-    "name": "fcn.0055ce60"
+    "name": "he_RunMeisterBestanden"
   },
   {
     "va": 5624592,
@@ -21652,12 +21652,12 @@
   {
     "va": 5625280,
     "size": 1560,
-    "name": "fcn.0055d5c0"
+    "name": "he_RunErnten"
   },
   {
     "va": 5626848,
     "size": 392,
-    "name": "fcn.0055dbe0"
+    "name": "he_RunEntlassen"
   },
   {
     "va": 5627248,
@@ -21677,7 +21677,7 @@
   {
     "va": 5628368,
     "size": 458,
-    "name": "fcn.0055e1d0"
+    "name": "he_RunPersonalKuendigen"
   },
   {
     "va": 5628832,
@@ -21687,7 +21687,7 @@
   {
     "va": 5628880,
     "size": 496,
-    "name": "fcn.0055e3d0"
+    "name": "he_RunPersonalStehlen"
   },
   {
     "va": 5629376,
@@ -21754,7 +21754,7 @@
   {
     "va": 5631936,
     "size": 2648,
-    "name": "fcn.0055efc0"
+    "name": "he_RunSimPersonal"
   },
   {
     "va": 5634592,
@@ -21794,7 +21794,7 @@
   {
     "va": 5641408,
     "size": 1248,
-    "name": "fcn.005614c0"
+    "name": "he_RunLoesegeld"
   },
   {
     "va": 5642656,
@@ -21839,7 +21839,7 @@
   {
     "va": 5653728,
     "size": 892,
-    "name": "fcn.005644e0"
+    "name": "he_RunEvtGrossBrand"
   },
   {
     "va": 5654624,
@@ -21849,7 +21849,7 @@
   {
     "va": 5654960,
     "size": 2300,
-    "name": "fcn.005649b0"
+    "name": "he_RunEvtBrand"
   },
   {
     "va": 5657264,
@@ -21936,7 +21936,7 @@
   {
     "va": 5661552,
     "size": 1208,
-    "name": "fcn.00566370"
+    "name": "he_RunNachtwaechter"
   },
   {
     "va": 5662768,
@@ -21979,7 +21979,7 @@
   {
     "va": 5667248,
     "size": 193,
-    "name": "fcn.005679b0"
+    "name": "he_AllocHelpSupervisor"
   },
   {
     "va": 5667456,
@@ -22113,7 +22113,7 @@
   {
     "va": 5677424,
     "size": 496,
-    "name": "fcn.0056a170",
+    "name": "he_RunVorkommenSuchen",
     "extent_history": [
       {
         "old_size": 600,

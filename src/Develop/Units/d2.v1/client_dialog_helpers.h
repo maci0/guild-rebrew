@@ -202,7 +202,7 @@ void he_RunDuellIntro(char* o);
 #endif
 void he_RunMeisterpruefung(char* a);
 void he_RunMeisterpruefungNoticePrompt(char* u);
-void he_RunSchutzgeldDialog(int dlg, int a1, int a2);
+void he_RunSchutzgeldMsg(int dlg, int a1, int a2);
 
 int d2_CheckTutCh4Cat12Action78Gate(int* m);
 int d2_ConfirmPatrol(int unused, char* str);
@@ -212,7 +212,7 @@ void d2_SetQuadVertexColor(int* v, unsigned char r, unsigned char g, unsigned ch
 #endif
 
 #ifndef REBREW_SERVER
-void d2_HandleTalentLevelDialog(void* p);
+void he_RunTalentStufe(void* p);
 #endif
 
 #ifndef REBREW_SERVER

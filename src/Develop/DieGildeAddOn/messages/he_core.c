@@ -286,7 +286,7 @@ extern void d3_AnimateBuildStage(char* obj, char* buildAction);
 #if defined(REBREW_GOLD)
 #endif
 extern signed char gm_SelectedMissionIndex;
-int he_RegisterHandler(int, handler, handler);
+int he_Register(int, handler, handler);
 extern void d2_NoOp(void);
 void he_RunFreieArbeit(char*);
 void he_StartGebaeudeBauen(char*);
@@ -1149,7 +1149,7 @@ void he_StartSuchen(char* o)
 
 /* ADDRESS: GOLDDETL 0x00558780 */
 /* ADDRESS: GOLDDE 0x0056a170 */
-void he_RunSuchen(char* e)
+void he_RunVorkommenSuchen(char* e)
 {
 	BUILDING_RECORD* r;
 	char buf[0x200];
@@ -2938,69 +2938,69 @@ void he_RunAction0x4dNoop(char* action)
 /* ADDRESS: GOLDDE 0x0056d050 */
 int he_RegisterCoreActionHandlers(void)
 {
-	if (he_RegisterHandler(3, he_StartAbbau, he_RunAbbau) != 0) {
+	if (he_Register(3, he_StartAbbau, he_RunAbbau) != 0) {
 		return 1;
 	}
 	he_RegisterActionMeta(3, "Abbau", 1, 0x501, 0xac);
-	if (he_RegisterHandler(4, he_AllocProduktion, he_RunProduktion) != 0) {
+	if (he_Register(4, he_AllocProduktion, he_RunProduktion) != 0) {
 		return 1;
 	}
 	he_RegisterActionMeta(4, "Produktion", 1, 0x4ff, 0xac);
 #if defined(REBREW_GOLD)
-	if (he_RegisterHandler(5, he_RunFreeAction, (handler) d2_NoOp) != 0) {
+	if (he_Register(5, he_RunFreeAction, (handler) d2_NoOp) != 0) {
 		return 1;
 	}
 #elif defined(REBREW_GOLDDETL)
-	if (he_RegisterHandler(5, (handler) he_FreeActionHandlerThunk, he_RunFreieArbeit) != 0) {
+	if (he_Register(5, (handler) he_FreeActionHandlerThunk, he_RunFreieArbeit) != 0) {
 		return 1;
 	}
 #else
-	if (he_RegisterHandler(5, (handler) he_FreeActionThunk, he_RunFreieArbeit) != 0) {
+	if (he_Register(5, (handler) he_FreeActionThunk, he_RunFreieArbeit) != 0) {
 		return 1;
 	}
 #endif
-	if (he_RegisterHandler(8, he_StartSuchen, he_RunSuchen) != 0) {
+	if (he_Register(8, he_StartSuchen, he_RunVorkommenSuchen) != 0) {
 		return 1;
 	}
 	he_RegisterActionMeta(8, "Suchen", 1, 0x500, 0xac);
-	if (he_RegisterHandler(9, he_StartResourceSuchen, he_RunResourceSuchen) != 0) {
+	if (he_Register(9, he_StartResourceSuchen, he_RunResourceSuchen) != 0) {
 		return 1;
 	}
 	he_RegisterActionMeta(9, "Suchen", 1, 0x500, -1);
 #if defined(REBREW_GOLD)
-	if (he_RegisterHandler(0xa, (handler) d2_NoOp, he_RunNeueVorkommenSuchen) != 0) {
+	if (he_Register(0xa, (handler) d2_NoOp, he_RunNeueVorkommenSuchen) != 0) {
 		return 1;
 	}
 #else
-	if (he_RegisterHandler(0xa, (handler) he_StartVorkommenGefundenMsg, he_RunNeueVorkommenSuchen) != 0) {
+	if (he_Register(0xa, (handler) he_StartVorkommenGefundenMsg, he_RunNeueVorkommenSuchen) != 0) {
 		return 1;
 	}
 #endif
-	if (he_RegisterHandler(0xb, he_StartHandelsrouteTrade, he_RunHandelsrouteTrade) != 0) {
+	if (he_Register(0xb, he_StartHandelsrouteTrade, he_RunHandelsrouteTrade) != 0) {
 		return 1;
 	}
-	if (he_RegisterHandler(0xc, he_StartAction0x0c, he_RunAction0x0c) != 0) {
+	if (he_Register(0xc, he_StartAction0x0c, he_RunAction0x0c) != 0) {
 		return 1;
 	}
-	if (he_RegisterHandler(0xd, he_AllocGebaeudeBauen, gm_HandleHausbau) != 0) {
+	if (he_Register(0xd, he_AllocGebaeudeBauen, gm_HandleHausbau) != 0) {
 		return 1;
 	}
 #if defined(REBREW_GOLD)
-	if (he_RegisterHandler(0xe, (handler) d2_NoOp, (handler) d2_NoOp) != 0) {
+	if (he_Register(0xe, (handler) d2_NoOp, (handler) d2_NoOp) != 0) {
 		return 1;
 	}
 #else
-	if (he_RegisterHandler(0xe, he_StartGebaeudeBauen, he_RunGebaeudeBauen) != 0) {
+	if (he_Register(0xe, he_StartGebaeudeBauen, he_RunGebaeudeBauen) != 0) {
 		return 1;
 	}
 #endif
-	if (he_RegisterHandler(0x4c, he_StartMissionCheck, he_RunMissionCheck) != 0) {
+	if (he_Register(0x4c, he_StartMissionCheck, he_RunMissionCheck) != 0) {
 		return 1;
 	}
 #if defined(REBREW_GOLD)
-	return he_RegisterHandler(0x4d, he_RunFreeAction, HE_NOOP_RUN_HANDLER) != 0;
+	return he_Register(0x4d, he_RunFreeAction, HE_NOOP_RUN_HANDLER) != 0;
 #else
-	return he_RegisterHandler(0x4d, (handler) he_FreeActionHandlerThunk, HE_NOOP_RUN_HANDLER) != 0;
+	return he_Register(0x4d, (handler) he_FreeActionHandlerThunk, HE_NOOP_RUN_HANDLER) != 0;
 #endif
 }
 

@@ -15,7 +15,7 @@
       "basis": "source"
     },
     {
-      "function": "he_StartAllocGeliebte",
+      "function": "he_AllocGeliebte",
       "module": "GOLDTL",
       "va": "0x00556a20",
       "basis": "source"
@@ -121,7 +121,7 @@
   "events": [
     {
       "id": "create",
-      "label": "he_StartAllocGeliebte",
+      "label": "he_AllocGeliebte",
       "doc": "Create handler, run once by he_CreateEventFromRequest."
     },
     {
@@ -207,7 +207,7 @@
       "event": "create",
       "guard": "replica",
       "doc": "Replica: the create handler does nothing. The state arrives with cm_ExSetHE.",
-      "src": "he_StartAllocGeliebte:9"
+      "src": "he_AllocGeliebte:9"
     },
     {
       "from": "created",
@@ -217,7 +217,7 @@
       "calls": [
         "cm_SendSetHE"
       ],
-      "src": "he_StartAllocGeliebte:17",
+      "src": "he_AllocGeliebte:17",
       "doc": "The chosen person is gone or is already somebody's lover, so no relationship starts."
     },
     {
@@ -230,7 +230,7 @@
         "cm_SendSetHE"
       ],
       "doc": "The affair begins: the chosen person is now taken as a lover and likes the owner 50 points more. Sets bit 0x800000 on the lover, favor +0x32, days f_b4 = 0, daily upkeep f_b8 = 2, day of last use f_bc = -1.",
-      "src": "he_StartAllocGeliebte:31"
+      "src": "he_AllocGeliebte:31"
     },
     {
       "from": "sm1",

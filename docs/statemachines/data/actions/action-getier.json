@@ -9,7 +9,7 @@
   "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
   "sources": [
     {
-      "function": "he_RunGetier",
+      "function": "he_RunGetierFangen",
       "module": "GOLDTL",
       "va": "0x005609c0",
       "basis": "source"
@@ -77,7 +77,7 @@
   "events": [
     {
       "id": "tick",
-      "label": "he_RunGetier(action)",
+      "label": "he_RunGetierFangen(action)",
       "doc": "One call from the action scheduler."
     },
     {
@@ -126,7 +126,7 @@
         "gm_AddTime"
       ],
       "doc": "For each worker with a home building (+0x16c): cancel its actions and walk it there (tag str_Getier). Next call at now + 2 hours and 0 to 29 minutes.",
-      "src": "he_RunGetier:36"
+      "src": "he_RunGetierFangen:36"
     },
     {
       "from": "s1",
@@ -134,7 +134,7 @@
       "event": "tick",
       "guard": "!due",
       "doc": "The catching delay has not passed yet.",
-      "src": "he_RunGetier:59"
+      "src": "he_RunGetierFangen:59"
     },
     {
       "from": "s1",
@@ -145,7 +145,7 @@
         "gm_StartFilteredEntitySearch"
       ],
       "doc": "The home building no longer exists, so the catch is dropped and the action ends.",
-      "src": "he_RunGetier:64"
+      "src": "he_RunGetierFangen:64"
     },
     {
       "from": "s1",
@@ -157,7 +157,7 @@
         "gm_FindBuildingPrimarySlot"
       ],
       "doc": "The building has no storage object for the catch, so nothing is delivered and the action ends.",
-      "src": "he_RunGetier:72"
+      "src": "he_RunGetierFangen:72"
     },
     {
       "from": "s1",
@@ -177,7 +177,7 @@
         "he_MessageBoxQuickjump"
       ],
       "doc": "The catch is brought into the building's storage and the owner is told. cm_SendSellObjekt(object, -1, goods at +0xae, quantity, town, 0), then the message when notify holds.",
-      "src": "he_RunGetier:103"
+      "src": "he_RunGetierFangen:103"
     },
     {
       "from": "ending",
@@ -189,25 +189,25 @@
         "he_FreeAction"
       ],
       "doc": "Release every listed worker from the action slot, then free.",
-      "src": "he_RunGetier:53"
+      "src": "he_RunGetierFangen:53"
     },
     {
       "from": "s0",
       "to": "ending",
       "event": "cancel",
       "doc": "The hunt is called off before the workers set out. Other code writes -1 or -2.",
-      "src": "he_RunGetier:40"
+      "src": "he_RunGetierFangen:40"
     },
     {
       "from": "s1",
       "to": "ending",
       "event": "cancel",
       "doc": "The hunt is called off while the workers are out, so there is no catch. Other code writes -1 or -2.",
-      "src": "he_RunGetier:40"
+      "src": "he_RunGetierFangen:40"
     }
   ],
   "notes": [
-    "gm_QueryEntities(list, 1, 0, 0xdd) looks up the jump target object, falling back to gm_FindBuildingPrimarySlot. If found, the message box gets -1 as the second jump id; if null, the native code at 0x560c80 still reads its +2 field (comment at he_RunGetier:106).",
-    "he_RunGetier: GOLD 0x005587a0, GOLDDE 0x00558550, GOLDTL 0x005609c0 and GOLDDETL 0x00546b90."
+    "gm_QueryEntities(list, 1, 0, 0xdd) looks up the jump target object, falling back to gm_FindBuildingPrimarySlot. If found, the message box gets -1 as the second jump id; if null, the native code at 0x560c80 still reads its +2 field (comment at he_RunGetierFangen:106).",
+    "he_RunGetierFangen: GOLD 0x005587a0, GOLDDE 0x00558550, GOLDTL 0x005609c0 and GOLDDETL 0x00546b90."
   ]
 }

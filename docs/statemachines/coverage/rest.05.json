@@ -39,7 +39,7 @@
     "functions": ["he_NotifyPlagueInfection"],
     "verdict": "part-of",
     "machine": "action-plague-event",
-    "reason": "Picks one of two plague texts (0x20ca or 0x20cb) and picture KATASTROPHE_PEST_HS_0_3 or _4 and posts it to an infected player-kind entity for he_RunPlagueEvent."
+    "reason": "Picks one of two plague texts (0x20ca or 0x20cb) and picture KATASTROPHE_PEST_HS_0_3 or _4 and posts it to an infected player-kind entity for he_RunEvtPest."
   },
   {
     "functions": ["he_NotifyPlotSlotPurchase"],
@@ -63,10 +63,10 @@
     "functions": ["he_PickNearestWirtshaus"],
     "verdict": "part-of",
     "machine": "action-daily-routine",
-    "reason": "Scores each listed Wirtshaus (tavern) by distance and tech effect 9, returns the best one's id and its entity id, used by he_RunDailyRoutine and gm_SimulatePoliticians to send a person there."
+    "reason": "Scores each listed Wirtshaus (tavern) by distance and tech effect 9, returns the best one's id and its entity id, used by he_RunSimPersonal and gm_SimulatePoliticians to send a person there."
   },
   {
-    "functions": ["he_PickNextSensenmannTarget"],
+    "functions": ["he_AllocSensenmann"],
     "verdict": "part-of",
     "machine": "evt-sensenmann",
     "reason": "Create handler of event kind 120: stamps the game time, walks the 256 building cursor f_b8 by stride f_bc to the next building of a matching category, spawns the reaper there and sets the next wake 15 minutes later, freeing the event when nothing is found."
@@ -848,7 +848,7 @@
     "functions": ["gm_ApplyBardPoemEffect", "gm_CalcBardPoemCost"],
     "verdict": "part-of",
     "machine": "action-barde-event",
-    "reason": "gm_CalcBardPoemCost prices a poem from the person's wealth relative to the richest (1600 to 16000); gm_ApplyBardPoemEffect pays the bard, sets the poem-heard bit 0x20000 at +0x1c8 that he_RunBardeEvent clears, and raises one attribute or relations with persons of the matching occupation."
+    "reason": "gm_CalcBardPoemCost prices a poem from the person's wealth relative to the richest (1600 to 16000); gm_ApplyBardPoemEffect pays the bard, sets the poem-heard bit 0x20000 at +0x1c8 that he_RunBarde clears, and raises one attribute or relations with persons of the matching occupation."
   },
   {
     "functions": [

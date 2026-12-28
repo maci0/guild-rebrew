@@ -6,7 +6,7 @@
 #include "Develop/client_types.h"
 /* clang-format on */
 
-int he_RegisterHandler(int, void*, void*);
+int he_Register(int, void*, void*);
 void gm_AddTime(void*, int, int, int);
 int cm_SendSetHE(int, char*);
 void amt_RetireExpiredRulers(void);
@@ -19,7 +19,7 @@ void amt_AssignSpecialOffices(void);
 /* ADDRESS: GOLDDE 0x00573260 */
 int he_RegisterAction0xa2Handler(void)
 {
-	return he_RegisterHandler(0xa2, (void*) he_InitSpecialOffices, (void*) he_RunSpecialOffices) != 0;
+	return he_Register(0xa2, (void*) he_InitSpecialOffices, (void*) he_RunSpecialOffices) != 0;
 }
 
 /* ADDRESS: GOLDTL 0x0057ba50 */

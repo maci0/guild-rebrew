@@ -6183,9 +6183,7 @@ unsigned int gm_RebuildLoadedReferences(void)
 					if (action->kind == 0x11) {
 						*((unsigned char*) action + 0xf0) &= 0xef;
 					}
-					(*(volatile void (**)(char*))(action->kind * 4 + he_State.he_EventDispatchHandlers))(
-						(char*) action
-					);
+					(*(volatile void (**)(char*))(action->kind * 4 + he_State.he_RunFunc))((char*) action);
 					gm_InWorldHud = 0;
 					action->action_state = saved_state;
 				}

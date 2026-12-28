@@ -73,7 +73,7 @@ stateDiagram-v2
 | Event | Label | Notes |
 | --- | --- | --- |
 | `create` | he_StartSimPersonal() | Create handler. |
-| `tick` | he_RunDailyRoutine() | One dispatch from he_RunDueActions. |
+| `tick` | he_RunSimPersonal() | One dispatch from he_RunDueActions. |
 | `cancel` | he_CancelInvalidBuildingAction() | The framework writes action_state = -2. |
 
 ## Variables
@@ -95,7 +95,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunDailyRoutine` | native disassembly | EXACT | GOLDTL `0x00567590` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_RunSimPersonal` | native disassembly | EXACT | GOLDTL `0x00567590` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 | `he_StartSimPersonal` | C source | EXACT | GOLDTL `0x00566fa0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 | `he_CancelInvalidBuildingAction` | C source | EXACT | GOLDTL `0x00546be0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
 

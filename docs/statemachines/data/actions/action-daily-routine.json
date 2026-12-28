@@ -9,7 +9,7 @@
   "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
   "sources": [
     {
-      "function": "he_RunDailyRoutine",
+      "function": "he_RunSimPersonal",
       "module": "GOLDTL",
       "va": "0x00567590",
       "basis": "native"
@@ -113,7 +113,7 @@
     },
     {
       "id": "tick",
-      "label": "he_RunDailyRoutine()",
+      "label": "he_RunSimPersonal()",
       "doc": "One dispatch from he_RunDueActions."
     },
     {

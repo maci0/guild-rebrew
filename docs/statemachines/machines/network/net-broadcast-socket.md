@@ -54,7 +54,7 @@ stateDiagram-v2
 | Event | Label | Notes |
 | --- | --- | --- |
 | `init` | nt_InitBroadcastSocket(0x3039) | Called when the client started the local server (main_RunGameLoop:86). |
-| `send` | nt_SendBroadcast(buf, len) | he_BroadcastLeaderboard sends a header record and one record per ranked dynasty (he_BroadcastLeaderboard:33). |
+| `send` | nt_SendBroadcast(buf, len) | he_RunBroadcast sends a header record and one record per ranked dynasty (he_RunBroadcast:33). |
 | `close` | nt_CloseBroadcastSocket() | Called at game shutdown (gm_ShutdownGameRuntime:81). |
 
 ## Variables
@@ -77,4 +77,4 @@ stateDiagram-v2
 
 - The server keeps no socket. SendBroadcastPacket (SendBroadcastPacket:1) creates a UDP socket, sends 0x6a bytes to 255.255.255.255 and closes it on every call. Beside it stands CloseBroadcastSocket for the same global, the server build's copy of nt_CloseBroadcastSocket.
 - nt_InitBroadcastSocket does not check setsockopt or bind.
-- he_BroadcastLeaderboard (0x00559200) sends by UDP first a header record with column titles (one is "Gewinnpunkte", victory points), then eight ranking rows. Not every field has been worked out.
+- he_RunBroadcast (0x00559200) sends by UDP first a header record with column titles (one is "Gewinnpunkte", victory points), then eight ranking rows. Not every field has been worked out.

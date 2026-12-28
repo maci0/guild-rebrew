@@ -170,7 +170,7 @@ Machine: [Sound options dialog](machines/ui/ui-d2-sound-options-dialog.md) · Ev
 
 Cancelling the hire or losing its building frees and clears the action. The handler then continues into state 0 and checks command ticket 0 from the cleared record.
 
-Machine: [Random journeyman (Geselle) hire action](machines/actions/action-hire-journeyman.md) · Evidence: `GOLDTL 0x00550150`, `GOLDTL 0x00546190`, `he_RunHireJourneymanAction:15`, `he_FreeAction:37` · Basis: byte-verified C source
+Machine: [Random journeyman (Geselle) hire action](machines/actions/action-hire-journeyman.md) · Evidence: `GOLDTL 0x00550150`, `GOLDTL 0x00546190`, `he_RunRandomGeselle:15`, `he_FreeAction:37` · Basis: byte-verified C source
 
 ### Removing a stack leaves its child slots occupied
 
@@ -182,7 +182,7 @@ Machine: [Objekt (object) record lifecycle](machines/game-core/gm-objekt-lifecyc
 
 Accepting the ransom in the player prompt sets state 3, then the shared exit overwrites it with -1. The computer branch returns with state 3 still set.
 
-Machine: [Loesegeld ransom action](machines/game-rules/loesegeld-action.md) · Evidence: `GOLDTL 0x00569a90`, `gm_HandleLoesegeld:102`, `gm_HandleLoesegeld:125`, `gm_HandleLoesegeld:189` · Basis: byte-verified C source
+Machine: [Loesegeld ransom action](machines/game-rules/loesegeld-action.md) · Evidence: `GOLDTL 0x00569a90`, `he_RunLoesegeld:102`, `he_RunLoesegeld:125`, `he_RunLoesegeld:189` · Basis: byte-verified C source
 
 ### The divorce prompt shows a larger settlement
 
@@ -194,7 +194,7 @@ Machine: [Divorce action](machines/ui/ui-d2-divorce-action.md) · Evidence: `GOL
 
 If the target building is already missing when the demolition order starts, the handler returns in state 0 with the action still allocated. The next update starts at the same building lookup.
 
-Machine: [GebAbreissen (demolish building) action](machines/actions/he-update-geb-abreissen.md) · Evidence: `GOLDTL 0x00564210`, `he_UpdateGebAbreissen:11` · Basis: byte-verified C source
+Machine: [GebAbreissen (demolish building) action](machines/actions/he-update-geb-abreissen.md) · Evidence: `GOLDTL 0x00564210`, `he_RunGebAbreissen:11` · Basis: byte-verified C source
 
 ### A failed death pact collection frees the action twice
 
@@ -230,7 +230,7 @@ Machine: [Drohen (threaten), kind 0x2e (HE_DROHEN)](machines/actions/action-0x2e
 
 Accepting the master exam notice searches the current building for a study. If the building exists but the search fails, the handler tries to read the study ID from the empty result.
 
-Machine: [Meisterpruefung training notice (action 0x25)](machines/actions/action-meisterpruefung-notice.md) · Evidence: `GOLDTL 0x00565100`, `he_RunMeisterpruefungNotice:52` · Basis: byte-verified C source
+Machine: [Meisterpruefung training notice (action 0x25)](machines/actions/action-meisterpruefung-notice.md) · Evidence: `GOLDTL 0x00565100`, `he_RunMeisterPruefungMsg:52` · Basis: byte-verified C source
 
 ### A missed cannon shot can carry stale hit data
 
@@ -272,19 +272,19 @@ Machine: [Training dialog unit row](machines/ui/ui-d2-training-row.md) · Eviden
 
 Accepting the demand issues a payment and sets the running protection action to state 3 with the accepted outcome. The accepted branch of state 3 requests the same payment again.
 
-Machine: [Schutzgeld (protection money) action](machines/actions/action-schutzgeld.md) · Evidence: `GOLDTL 0x00553110`, `GOLDTL 0x00553823`, `GOLDTL 0x00553875`, `he_RunSchutzgeldDialog:47` · Basis: read in the shipped program's code
+Machine: [Schutzgeld (protection money) action](machines/actions/action-schutzgeld.md) · Evidence: `GOLDTL 0x00553110`, `GOLDTL 0x00553823`, `GOLDTL 0x00553875`, `he_RunSchutzgeldMsg:47` · Basis: read in the shipped program's code
 
 ### A closed protection prompt can reopen after it is freed
 
 Cancelling the prompt or losing its referenced action or building frees and clears its action record. The handler then switches on the cleared state and enters the dialog setup again.
 
-Machine: [Schutzgeld (protection money) answer dialog](machines/actions/he-run-schutzgeld-dialog.md) · Evidence: `GOLDTL 0x00553110`, `GOLDTL 0x00546190`, `he_RunSchutzgeldDialog:15`, `he_RunSchutzgeldDialog:79`, `he_FreeAction:37` · Basis: byte-verified C source
+Machine: [Schutzgeld (protection money) answer dialog](machines/actions/he-run-schutzgeld-dialog.md) · Evidence: `GOLDTL 0x00553110`, `GOLDTL 0x00546190`, `he_RunSchutzgeldMsg:15`, `he_RunSchutzgeldMsg:79`, `he_FreeAction:37` · Basis: byte-verified C source
 
 ### The protection demand formats text in only two languages
 
 The protection-money prompt formats the demand only for language indices 0 and 1. It opens the form for other indices and skips the text insertion.
 
-Machine: [Schutzgeld (protection money) answer dialog](machines/actions/he-run-schutzgeld-dialog.md) · Evidence: `GOLDTL 0x00553110`, `he_RunSchutzgeldDialog:80`, `he_RunSchutzgeldDialog:86` · Basis: byte-verified C source
+Machine: [Schutzgeld (protection money) answer dialog](machines/actions/he-run-schutzgeld-dialog.md) · Evidence: `GOLDTL 0x00553110`, `he_RunSchutzgeldMsg:80`, `he_RunSchutzgeldMsg:86` · Basis: byte-verified C source
 
 ### The sabotage charge has two argument orders
 
@@ -930,7 +930,7 @@ Machine: [Round loop of a session](machines/app/app-round-loop.md) · Evidence: 
 
 On the hiring step the handler pays the first wage and adds the same amount to the dynasty record's field at +0x4C. The credit to that field is part of the hire action.
 
-Machine: [Hire worker (kind 6) action](machines/actions/action-hire-worker-job.md) · Evidence: `GOLDTL 0x0055c740`, `he_RunHireWorkerJob:162`, `he_RunHireWorkerJob:174` · Basis: byte-verified C source
+Machine: [Hire worker (kind 6) action](machines/actions/action-hire-worker-job.md) · Evidence: `GOLDTL 0x0055c740`, `he_RunArbeiterEinstellen:162`, `he_RunArbeiterEinstellen:174` · Basis: byte-verified C source
 
 ### Essence boosting rechecks the existing essence strength
 
@@ -1110,7 +1110,7 @@ Machine: [History mission wrap up](machines/ui/ui-d2-finish-history-mission-dial
 
 The patrol requests state 0x400, but the command sends one byte and the receiver stores zero. The patrol update can recover the caught-offender state from the separate field that holds the offender's action serial.
 
-Machine: [Streife (patrol) action, kind 0x43 (HE_STREIFE)](machines/actions/he-update-robbery-action.md) · Evidence: `GOLDTL 0x004c5620`, `GOLDTL 0x004c940b`, `GOLDTL 0x004c9414`, `GOLDTL 0x0054da10`, `he_DetectNearbyPatrolAction:59`, `he_UpdateRobberyAction:50` · Basis: read in the shipped program's code
+Machine: [Streife (patrol) action, kind 0x43 (HE_STREIFE)](machines/actions/he-update-robbery-action.md) · Evidence: `GOLDTL 0x004c5620`, `GOLDTL 0x004c940b`, `GOLDTL 0x004c9414`, `GOLDTL 0x0054da10`, `he_DetectNearbyPatrolAction:59`, `he_RunStreife:50` · Basis: read in the shipped program's code
 
 ### A vote round restores the cutscene random seed
 
@@ -1170,7 +1170,7 @@ Machine: [Historical rulers of slots 0x26 and 0x27](machines/offices/amt-histori
 
 Some night watch lines roll against the shared game generator only when the announcement option is enabled. Turning the option off skips those draws along with the speech.
 
-Machine: [Night watchman announcements (action 0x73)](machines/actions/action-night-watchman-announcements.md) · Evidence: `GOLDTL 0x0056e980`, `he_RunNightWatchmanAnnouncements:24`, `he_RunNightWatchmanAnnouncements:79`, `he_RunNightWatchmanAnnouncements:131` · Basis: byte-verified C source
+Machine: [Night watchman announcements (action 0x73)](machines/actions/action-night-watchman-announcements.md) · Evidence: `GOLDTL 0x0056e980`, `he_RunNachtwaechter:24`, `he_RunNachtwaechter:79`, `he_RunNachtwaechter:131` · Basis: byte-verified C source
 
 ### A full event bar may discard an action to make room
 

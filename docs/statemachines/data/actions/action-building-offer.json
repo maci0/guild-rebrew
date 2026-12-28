@@ -5,7 +5,7 @@
   "parent": "action-record-lifecycle",
   "subsystem": "actions",
   "kind": "fsm",
-  "summary": "Runs action kind 0x1b, a building offered for sale (he_StartGebVerkaufen). The building (+0xac) is marked with bit 2 at +0x5a and the other players are told. Every 4 to 6 hours the handler retries; from the third try on a random roll scaled by asking price over building value decides whether a kind 0x6e event request is sent for the record's owner entity, after which the offer cancels itself and clears the mark. Kind 0x1b is HE_GEB_VERKAUFEN (sell a building) in he_ActionNames.",
+  "summary": "Runs action kind 0x1b, a building offered for sale (he_AllocGebVerkaufen). The building (+0xac) is marked with bit 2 at +0x5a and the other players are told. Every 4 to 6 hours the handler retries; from the third try on a random roll scaled by asking price over building value decides whether a kind 0x6e event request is sent for the record's owner entity, after which the offer cancels itself and clears the mark. Kind 0x1b is HE_GEB_VERKAUFEN (sell a building) in he_ActionNames.",
   "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
   "sources": [
     {
@@ -15,7 +15,7 @@
       "basis": "source"
     },
     {
-      "function": "he_StartGebVerkaufen",
+      "function": "he_AllocGebVerkaufen",
       "module": "GOLDTL",
       "va": "0x005633e0",
       "basis": "source"
@@ -163,7 +163,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_StartGebVerkaufen:53",
+      "src": "he_AllocGebVerkaufen:53",
       "doc": "The building is missing or of a kind that cannot be sold (prototype categories 0xb to 0xd), so no offer is opened."
     },
     {
@@ -183,7 +183,7 @@
         "cm_RequestMoveCredits"
       ],
       "doc": "Due time = now + gm_RandomMod(3) + 4 hours. Sets bit 2 at building+0x5a. With flags & 2 and a building type other than 0x27 it sends text 0x17f4 (owner, building, price +0xb0) to every other entity of state 6 or 7. For prototype category 5 with a non-player owner it moves the container credits to the owner.",
-      "src": "he_StartGebVerkaufen:49"
+      "src": "he_AllocGebVerkaufen:49"
     },
     {
       "from": "*",
@@ -314,6 +314,6 @@
   "notes": [
     "The first two dispatches (tries 0 and 1) never roll.",
     "he_StartInitBetrieb and he_RunInitBetrieb (another part of this slice) handle the request of kind 0x6e. What that action does with the building is not covered here.",
-    "The create handler lives in he_StartGebVerkaufen under the name he_StartGebVerkaufen."
+    "The create handler lives in he_AllocGebVerkaufen under the name he_AllocGebVerkaufen."
   ]
 }

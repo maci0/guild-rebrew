@@ -15,7 +15,7 @@
       "basis": "source"
     },
     {
-      "function": "gm_SimulateWirtshaus",
+      "function": "he_RunSimWirtshaus",
       "module": "GOLDTL",
       "va": "0x00555510",
       "basis": "native"
@@ -58,7 +58,7 @@
     },
     {
       "id": "step",
-      "label": "gm_SimulateWirtshaus()",
+      "label": "he_RunSimWirtshaus()",
       "doc": "The action queue runs the action because its due time has come."
     }
   ],

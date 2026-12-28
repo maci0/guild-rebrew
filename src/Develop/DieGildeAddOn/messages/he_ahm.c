@@ -18,7 +18,7 @@
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 /* clang-format on */
 
-int he_RegisterHandler(int, void*, void*);
+int he_Register(int, void*, void*);
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
 int ahm_CalcUnlockDuration(char*, int*);
 void gm_AddTime(pos14_7f4c00*, int, int, int);
@@ -51,10 +51,10 @@ void he_RunAhmAction0x98(char* e);
 /* ADDRESS: GOLDDE 0x0056d220 */
 int he_RegisterAhmHandlers(void)
 {
-	if (he_RegisterHandler(0x95, (void*) he_StartAhmUnlockRecipe, (void*) he_RunAhmUnlockRecipe) != 0 ||
-		he_RegisterHandler(0x96, (void*) he_StartAhmRefineRecipe, (void*) he_RunAhmRefineRecipe) != 0 ||
-		he_RegisterHandler(0x97, (void*) he_StartAhmBoostEssence, (void*) he_RunAhmBoostEssence) != 0 ||
-		he_RegisterHandler(0x98, (void*) he_StartAhmAction0x98, (void*) he_RunAhmAction0x98) != 0) {
+	if (he_Register(0x95, (void*) he_StartAhmUnlockRecipe, (void*) he_RunAhmUnlockRecipe) != 0 ||
+		he_Register(0x96, (void*) he_StartAhmRefineRecipe, (void*) he_RunAhmRefineRecipe) != 0 ||
+		he_Register(0x97, (void*) he_StartAhmBoostEssence, (void*) he_RunAhmBoostEssence) != 0 ||
+		he_Register(0x98, (void*) he_StartAhmAction0x98, (void*) he_RunAhmAction0x98) != 0) {
 		return 1;
 	}
 	he_RegisterActionMeta(0x95, "erforschen", 1, 0x500, -1);

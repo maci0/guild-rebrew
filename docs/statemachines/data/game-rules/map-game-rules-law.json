@@ -14,7 +14,7 @@
       "basis": "source"
     },
     {
-      "function": "gm_HandleLoesegeld",
+      "function": "he_RunLoesegeld",
       "module": "GOLDTL",
       "va": "0x00569a90",
       "basis": "source"

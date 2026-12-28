@@ -422,7 +422,7 @@
     "category": "bug",
     "machine": "action-hire-journeyman",
     "text": "Cancelling the hire or losing its building frees and clears the action. The handler then continues into state 0 and checks command ticket 0 from the cleared record.",
-    "evidence": ["GOLDTL 0x00550150", "GOLDTL 0x00546190", "he_RunHireJourneymanAction:15", "he_FreeAction:37"],
+    "evidence": ["GOLDTL 0x00550150", "GOLDTL 0x00546190", "he_RunRandomGeselle:15", "he_FreeAction:37"],
     "basis": "source"
   },
   {
@@ -438,7 +438,7 @@
     "category": "bug",
     "machine": "loesegeld-action",
     "text": "Accepting the ransom in the player prompt sets state 3, then the shared exit overwrites it with -1. The computer branch returns with state 3 still set.",
-    "evidence": ["GOLDTL 0x00569a90", "gm_HandleLoesegeld:102", "gm_HandleLoesegeld:125", "gm_HandleLoesegeld:189"],
+    "evidence": ["GOLDTL 0x00569a90", "he_RunLoesegeld:102", "he_RunLoesegeld:125", "he_RunLoesegeld:189"],
     "basis": "source"
   },
   {
@@ -460,7 +460,7 @@
     "category": "bug",
     "machine": "he-update-geb-abreissen",
     "text": "If the target building is already missing when the demolition order starts, the handler returns in state 0 with the action still allocated. The next update starts at the same building lookup.",
-    "evidence": ["GOLDTL 0x00564210", "he_UpdateGebAbreissen:11"],
+    "evidence": ["GOLDTL 0x00564210", "he_RunGebAbreissen:11"],
     "basis": "source"
   },
   {
@@ -558,7 +558,7 @@
     "category": "bug",
     "machine": "action-meisterpruefung-notice",
     "text": "Accepting the master exam notice searches the current building for a study. If the building exists but the search fails, the handler tries to read the study ID from the empty result.",
-    "evidence": ["GOLDTL 0x00565100", "he_RunMeisterpruefungNotice:52"],
+    "evidence": ["GOLDTL 0x00565100", "he_RunMeisterPruefungMsg:52"],
     "basis": "source"
   },
   {
@@ -651,7 +651,7 @@
     "category": "bug",
     "machine": "action-schutzgeld",
     "text": "Accepting the demand issues a payment and sets the running protection action to state 3 with the accepted outcome. The accepted branch of state 3 requests the same payment again.",
-    "evidence": ["GOLDTL 0x00553110", "GOLDTL 0x00553823", "GOLDTL 0x00553875", "he_RunSchutzgeldDialog:47"],
+    "evidence": ["GOLDTL 0x00553110", "GOLDTL 0x00553823", "GOLDTL 0x00553875", "he_RunSchutzgeldMsg:47"],
     "basis": "native"
   },
   {
@@ -662,8 +662,8 @@
     "evidence": [
       "GOLDTL 0x00553110",
       "GOLDTL 0x00546190",
-      "he_RunSchutzgeldDialog:15",
-      "he_RunSchutzgeldDialog:79",
+      "he_RunSchutzgeldMsg:15",
+      "he_RunSchutzgeldMsg:79",
       "he_FreeAction:37"
     ],
     "basis": "source"
@@ -673,7 +673,7 @@
     "category": "bug",
     "machine": "he-run-schutzgeld-dialog",
     "text": "The protection-money prompt formats the demand only for language indices 0 and 1. It opens the form for other indices and skips the text insertion.",
-    "evidence": ["GOLDTL 0x00553110", "he_RunSchutzgeldDialog:80", "he_RunSchutzgeldDialog:86"],
+    "evidence": ["GOLDTL 0x00553110", "he_RunSchutzgeldMsg:80", "he_RunSchutzgeldMsg:86"],
     "basis": "source"
   },
   {
@@ -764,7 +764,7 @@
     "category": "odd",
     "machine": "action-hire-worker-job",
     "text": "On the hiring step the handler pays the first wage and adds the same amount to the dynasty record's field at +0x4C. The credit to that field is part of the hire action.",
-    "evidence": ["GOLDTL 0x0055c740", "he_RunHireWorkerJob:162", "he_RunHireWorkerJob:174"],
+    "evidence": ["GOLDTL 0x0055c740", "he_RunArbeiterEinstellen:162", "he_RunArbeiterEinstellen:174"],
     "basis": "source"
   },
   {
@@ -1200,7 +1200,7 @@
       "GOLDTL 0x004c9414",
       "GOLDTL 0x0054da10",
       "he_DetectNearbyPatrolAction:59",
-      "he_UpdateRobberyAction:50"
+      "he_RunStreife:50"
     ],
     "basis": "native"
   },
@@ -1528,9 +1528,9 @@
     "text": "Some night watch lines roll against the shared game generator only when the announcement option is enabled. Turning the option off skips those draws along with the speech.",
     "evidence": [
       "GOLDTL 0x0056e980",
-      "he_RunNightWatchmanAnnouncements:24",
-      "he_RunNightWatchmanAnnouncements:79",
-      "he_RunNightWatchmanAnnouncements:131"
+      "he_RunNachtwaechter:24",
+      "he_RunNachtwaechter:79",
+      "he_RunNachtwaechter:131"
     ],
     "basis": "source"
   },

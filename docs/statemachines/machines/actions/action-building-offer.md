@@ -4,7 +4,7 @@ Generated from [`data/actions/action-building-offer.json`](../../data/actions/ac
 
 [Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
 
-Runs action kind 0x1b, a building offered for sale (he_StartGebVerkaufen). The building (+0xac) is marked with bit 2 at +0x5a and the other players are told. Every 4 to 6 hours the handler retries; from the third try on a random roll scaled by asking price over building value decides whether a kind 0x6e event request is sent for the record's owner entity, after which the offer cancels itself and clears the mark. Kind 0x1b is HE_GEB_VERKAUFEN (sell a building) in he_ActionNames.
+Runs action kind 0x1b, a building offered for sale (he_AllocGebVerkaufen). The building (+0xac) is marked with bit 2 at +0x5a and the other players are told. Every 4 to 6 hours the handler retries; from the third try on a random roll scaled by asking price over building value decides whether a kind 0x6e event request is sent for the record's owner entity, after which the offer cancels itself and clears the mark. Kind 0x1b is HE_GEB_VERKAUFEN (sell a building) in he_ActionNames.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/action-building-offer)
 
@@ -55,8 +55,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Record allocated | create | `!building_found \|\| !sellable` | Record freed | The building is missing or of a kind that cannot be sold (prototype categories 0xb to 0xd), so no offer is opened. |  | `he_FreeAction` | `he_StartGebVerkaufen:53` |
-| 1 | Record allocated | create |  | 0 Offer open | Due time = now + gm_RandomMod(3) + 4 hours. Sets bit 2 at building+0x5a. With flags & 2 and a building type other than 0x27 it sends text 0x17f4 (owner, building, price +0xb0) to every other entity of state 6 or 7. For prototype category 5 with a non-player owner it moves the container credits to the owner. | `tries = 0`<br>`for_sale_bit = 1` | `gm_AddTime` `gm_RandomMod` `cm_RequestChangeBits` `he_MessageBoxQuickjump` `gm_SumContainerCredits` `cm_RequestMoveCredits` | `he_StartGebVerkaufen:49` |
+| 0 | Record allocated | create | `!building_found \|\| !sellable` | Record freed | The building is missing or of a kind that cannot be sold (prototype categories 0xb to 0xd), so no offer is opened. |  | `he_FreeAction` | `he_AllocGebVerkaufen:53` |
+| 1 | Record allocated | create |  | 0 Offer open | Due time = now + gm_RandomMod(3) + 4 hours. Sets bit 2 at building+0x5a. With flags & 2 and a building type other than 0x27 it sends text 0x17f4 (owner, building, price +0xb0) to every other entity of state 6 or 7. For prototype category 5 with a non-player owner it moves the container credits to the owner. | `tries = 0`<br>`for_sale_bit = 1` | `gm_AddTime` `gm_RandomMod` `cm_RequestChangeBits` `he_MessageBoxQuickjump` `gm_SumContainerCredits` `cm_RequestMoveCredits` | `he_AllocGebVerkaufen:49` |
 | 2 | any state | cancel |  | -2 Owner invalid | The owner entity of the action no longer exists or was replaced. The framework marks the record so the handler removes it on this dispatch. Kind 0x1b is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction:41` |
 | 3 | any state | abort |  | -1 Cancelled or sold | Another part of the game cancels this action. The handler sees the cancel value on its next dispatch. |  |  | `cm_ExSetHE:19` |
 | 4 | 0 Offer open | tick | `host && !cmd_done` | 0 Offer open | The last network command sent by this action is not confirmed yet, so the handler waits for it. |  |  | `he_RunBuildingOfferAction:12` |
@@ -97,7 +97,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `he_RunBuildingOfferAction` | C source | EXACT | GOLDTL `0x005635b0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
-| `he_StartGebVerkaufen` | C source | EXACT | GOLDTL `0x005633e0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_AllocGebVerkaufen` | C source | EXACT | GOLDTL `0x005633e0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 | `he_CancelInvalidBuildingAction` | C source | EXACT | GOLDTL `0x00546be0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
 | `cm_ExSetHE` | C source | EXACT | GOLDTL `0x004c9340` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
@@ -105,4 +105,4 @@ stateDiagram-v2
 
 - The first two dispatches (tries 0 and 1) never roll.
 - he_StartInitBetrieb and he_RunInitBetrieb (another part of this slice) handle the request of kind 0x6e. What that action does with the building is not covered here.
-- The create handler lives in he_StartGebVerkaufen under the name he_StartGebVerkaufen.
+- The create handler lives in he_AllocGebVerkaufen under the name he_AllocGebVerkaufen.

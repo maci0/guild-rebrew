@@ -921,7 +921,6 @@ Game functions cited as the source of a machine.
 | `d2_HandleMarketSquareObjects` | [Town view and HUD](machines/ui/map-ui-hud.md) | source | EXACT |
 | `d2_HandleSliderInput` | [Slider control input](machines/ui/ui-d2-slider-input.md) | source | EXACT |
 | `d2_HandleSliderInput` | [Windows and controls](machines/ui/map-ui-widgets.md) | source | EXACT |
-| `d2_HandleTalentLevelDialog` | [Talent level popup](machines/ui/ui-d2-talent-level-dialog.md) | source | EXACT |
 | `d2_HandleTextInput` | [Input field key handling](machines/ui/ui-d2-text-input-keys.md) | source | EXACT |
 | `d2_InitOverlayState` | [Mouse cursor shape bank](machines/ui/ui-d2-cursor-shape-bank.md) | source | EXACT |
 | `d2_InitPlayerBar` | [Player bar form for person pick dialogs](machines/ui/ui-d2-player-bar-form.md) | source | EXACT |
@@ -2013,8 +2012,6 @@ Game functions cited as the source of a machine.
 | `evt_StartShopIntroScript` | [Event scripts overview](machines/events/events-overview.md) | source | EXACT |
 | `evt_StartShopIntroScript` | [Shop greeting script start](machines/events/shop-intro-script-start.md) | source | EXACT |
 | `evt_TrySkipIfFalseBlock` | [Script keyword dispatch](machines/events/script-keyword-dispatch.md) | source | EXACT |
-| `EvtSensenmann` | [Effects and battle objects](machines/engine3d/map-engine3d-effects.md) | source | EXACT |
-| `EvtSensenmann` | [Sensenmann (grim reaper) event](machines/engine3d/evt-sensenmann.md) | source | EXACT |
 | `Exit` | [Server thread lifecycle (Init, Exit)](machines/server/server-thread-lifecycle.md) | source | EXACT |
 | `FadeMasterVolume` | [Music master volume fade](machines/audio/music-master-fade.md) | source | EXACT |
 | `FadeMasterVolume` | [Sound and music overview](machines/audio/audio-overview.md) | source | EXACT |
@@ -2192,8 +2189,6 @@ Game functions cited as the source of a machine.
 | `gm_HandleKerkermeisterSecondaryPrivilege` | [Privileg request protocol](machines/game-rules/privilege-request.md) | source | EXACT |
 | `gm_HandleLeisureBuildingStockEvent` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | EXACT |
 | `gm_HandleLoanCapRank6Privilege` | [Privileg request protocol](machines/game-rules/privilege-request.md) | source | EXACT |
-| `gm_HandleLoesegeld` | [Crimes, privileges and laws](machines/game-rules/map-game-rules-law.md) | source | EXACT |
-| `gm_HandleLoesegeld` | [Loesegeld ransom action](machines/game-rules/loesegeld-action.md) | source | EXACT |
 | `gm_HandleMsg42PostNews` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
 | `gm_HandleMsg43PostNews` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
 | `gm_HandleMsgReturnUnsupported` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
@@ -2312,7 +2307,6 @@ Game functions cited as the source of a machine.
 | `gm_SetupDiceGame` | [Tavern deal direction bias](machines/game-rules/wirtshaus-offer-direction.md) | source | EXACT |
 | `gm_SetupEntityQuery` | [gm_AllocGebaeude setup sequence](machines/game-core/gm-alloc-gebaeude-sequence.md) | source | EXACT |
 | `gm_SimulatePoliticians` | [Daily routine per-worker flags (entity +0x1c8 bits 0x1000 and 0x800)](machines/actions/action-daily-routine-worker-flags.md) | native | EXACT |
-| `gm_SimulateWirtshaus` | [Tavern visit simulation (HE_SIM_WIRTSHAUS)](machines/actions/action-sim-wirtshaus.md) | native | EXACT |
 | `gm_StartFilteredEntitySearch` | [Building filter search iterator](machines/game-core/gm-gebaeude-filter-search.md) | source | EXACT |
 | `gm_StartFilteredEntitySearch` | [Building filter tag dispatcher](machines/game-core/gm-gebaeude-filter-args.md) | source | EXACT |
 | `gm_StartGroundCollectAction` | [Loot carry phases](machines/game-rules/loot-carry-phase.md) | source | EXACT |
@@ -2432,19 +2426,26 @@ Game functions cited as the source of a machine.
 | `he_AllocBuildingDamageEvent` | [Marauding mercenaries, kind 0x58 (HE_EVT_SOELDNER_MARODIEREN)](machines/actions/action-building-damage-event.md) | source | EXACT |
 | `he_AllocDailyCouncilEvent` | [Daily office candidate event (action 0x86)](machines/actions/action-daily-council-event.md) | source | EXACT |
 | `he_AllocDiePlayer` | [Player character death animation, action 0x71](machines/actions/action-death-animation.md) | source | EXACT |
+| `he_AllocDunkleEcke` | [Dunkle Ecke (dark corner informant) action 0x74](machines/actions/action-dunkle-ecke.md) | source | EXACT |
+| `he_AllocDunkleEcke` | [Dunkle Ecke evidence and visit counters](machines/actions/action-dunkle-ecke-evidence.md) | source | EXACT |
+| `he_AllocGebVerkaufen` | [Gebaeude verkaufen (building for sale) offer action (kind 0x1b)](machines/actions/action-building-offer.md) | source | EXACT |
+| `he_AllocGeliebte` | [Geliebte (lover) relationship, kind 0x6f (HE_GELIEBTE)](machines/actions/action-0x6f-geliebte.md) | source | EXACT |
+| `he_AllocGeliebte` | [Geliebte: create decision (kind 0x6f)](machines/actions/he-start-alloc-geliebte.md) | source | EXACT |
+| `he_AllocHelpSupervisor` | [Event 0x83: profession help text queue](machines/actions/action-event-0x83-text-queue.md) | source | EXACT |
 | `he_AllocKillPlayer` | [Character death (kind 0x72)](machines/actions/action-character-death.md) | source | EXACT |
 | `he_AllocKredit` | [Kredit (loan) action](machines/actions/action-kredit.md) | source | EXACT |
 | `he_AllocLevelTraining` | [Berufsausbildung (vocational training), kind 0x5e (HE_BERUFSAUSBILDUNG)](machines/actions/action-level-training.md) | source | EXACT |
 | `he_AllocPlagueEvent` | [Plague event (action 89)](machines/actions/action-plague-event.md) | source | EXACT |
 | `he_AllocPredigt` | [Gottesdienst (church service) with Predigt (sermon)](machines/actions/action-predigt.md) | source | EXACT |
 | `he_AllocProduktion` | [Produktion (workshop production) action](machines/actions/action-produktion.md) | source | EXACT |
-| `he_AllocPruegelAction` | [Pruegel (hired beating) action](machines/actions/action-pruegel.md) | source | EXACT |
+| `he_AllocPruegel` | [Pruegel (hired beating) action](machines/actions/action-pruegel.md) | source | EXACT |
 | `he_AllocRndGeselle` | [Random journeyman (Geselle) hire action](machines/actions/action-hire-journeyman.md) | source | EXACT |
+| `he_AllocSabotage` | [Sabotage action](machines/actions/action-sabotage.md) | source | EXACT |
 | `he_AllocSellObjekt` | [Mercenary plunder action, kind 0x57](machines/actions/action-0x57-soeldner-pluendern.md) | source | EXACT |
+| `he_AllocStreife` | [Streife (patrol) action, kind 0x43 (HE_STREIFE)](machines/actions/he-update-robbery-action.md) | source | EXACT |
 | `he_AllocTransport` | [Transport action (kind 0x0f)](machines/actions/he-run-transport.md) | source | EXACT |
 | `he_AssignActionSlot` | [Action record lifecycle (he_ActionSlots)](machines/actions/action-record-lifecycle.md) | native | EXACT |
 | `he_AssignActionSlot` | [Character to action assignment (he_AssignActionSlot)](machines/actions/action-slot-assignment.md) | native | EXACT |
-| `he_BroadcastLeaderboard` | [Action 0x79: periodic player ranking broadcast](machines/actions/action-0x79-leaderboard.md) | source | EXACT |
 | `he_CancelInvalidBuildingAction` | [Abbau (mining) action](machines/actions/action-abbau.md) | source | EXACT |
 | `he_CancelInvalidBuildingAction` | [Action 0x0c (HE_OBJEKT_BAUEN) object creation](machines/actions/action-0x0c-objekt-bauen.md) | source | EXACT |
 | `he_CancelInvalidBuildingAction` | [Action 0x27 (HE_GELDBOTE) money messenger](machines/actions/action-0x27-geldbote.md) | source | EXACT |
@@ -2522,7 +2523,6 @@ Game functions cited as the source of a machine.
 | `he_HandleBeweiseSichtenRequest` | [Action request handlers: query and execute modes](machines/actions/action-request-mode-dispatch.md) | source | EXACT |
 | `he_HandleDeathPactPrompt` | [Pakt mit dem Tod (death pact) payment prompt, action 0x8b](machines/actions/action-death-pact-prompt.md) | source | EXACT |
 | `he_HandleDivorceRequest` | [Action request handlers: query and execute modes](machines/actions/action-request-mode-dispatch.md) | source | EXACT |
-| `he_HandleEntlassen` | [Entlassen (dismiss worker) action](machines/actions/action-entlassen.md) | source | EXACT |
 | `he_HandleErpressungRequest` | [Action request handlers: query and execute modes](machines/actions/action-request-mode-dispatch.md) | source | EXACT |
 | `he_HandleExpelWorkersRequest` | [Action request handlers: query and execute modes](machines/actions/action-request-mode-dispatch.md) | source | EXACT |
 | `he_HandleMedicusRequest` | [Action request handlers: query and execute modes](machines/actions/action-request-mode-dispatch.md) | source | EXACT |
@@ -2540,8 +2540,6 @@ Game functions cited as the source of a machine.
 | `he_InitAction0x7c` | [Watch for Meisterpruefung (master's exam) readiness, kind 0x7c](machines/actions/action-entity-fatigue.md) | source | EXACT |
 | `he_InitAngriff` | [Angriff (attack on a building) action (kind 0x49)](machines/actions/action-angriff.md) | source | EXACT |
 | `he_InitDuellIntro` | [Duell prompt popup, kind 0x46 (HE_BELEIDIGUNG_MSG)](machines/actions/action-duell-intro.md) | source | EXACT |
-| `he_InitDunkleEcke` | [Dunkle Ecke (dark corner informant) action 0x74](machines/actions/action-dunkle-ecke.md) | source | EXACT |
-| `he_InitDunkleEcke` | [Dunkle Ecke evidence and visit counters](machines/actions/action-dunkle-ecke-evidence.md) | source | EXACT |
 | `he_InitEntlassen` | [Entlassen (dismiss worker) action](machines/actions/action-entlassen.md) | source | EXACT |
 | `he_InitEvent053` | [Event 0x53 (HE_EVT_STADTFEST, town festival): money for the dynasties](machines/actions/action-event-053.md) | source | EXACT |
 | `he_InitEvent0x84Rumors` | [Event 0x84: rumor hint messages](machines/actions/action-event-0x84-rumors.md) | source | EXACT |
@@ -2558,20 +2556,17 @@ Game functions cited as the source of a machine.
 | `he_InitSchutzgeld` | [Schutzgeld answer field (f_b8)](machines/actions/action-schutzgeld-answer.md) | source | EXACT |
 | `he_InitSimKrankheiten` | [Accident and illness sweep, kinds 0x66 and 0x70](machines/actions/action-sim-unfall-krankheiten.md) | source | EXACT |
 | `he_InitSimulateWirtshaus` | [Tavern visit simulation (HE_SIM_WIRTSHAUS)](machines/actions/action-sim-wirtshaus.md) | source | EXACT |
-| `he_InitStreife` | [Streife (patrol) action, kind 0x43 (HE_STREIFE)](machines/actions/he-update-robbery-action.md) | source | EXACT |
 | `he_NotifyContractDefault` | [Graveyard (Friedhof) plot upkeep pass](machines/crafts/graveyard-round-update.md) | source | EXACT |
 | `he_NotifyHauchDesVerfalls` | [Hauch des Verfalls (breath of decay) action](machines/actions/action-hauch-des-verfalls.md) | source | EXACT |
 | `he_NotifyHeimsuchung` | [Heimsuchung (haunting) action](machines/actions/action-heimsuchung.md) | source | EXACT |
-| `he_OpenProfessionHelpEvents` | [Event 0x83: profession help text queue](machines/actions/action-event-0x83-text-queue.md) | source | EXACT |
 | `he_ProcessTradeCartRoute` | [Trade cart route step](machines/actions/action-trade-cart-route-step.md) | native | EXACT |
 | `he_RedirectStreifeSelection` | [Streife (patrol) selection redirect scan](machines/actions/action-streife-redirect-scan.md) | native | EXACT |
-| `he_RegisterHandler` | [Action record lifecycle (he_ActionSlots)](machines/actions/action-record-lifecycle.md) | source | EXACT |
+| `he_Register` | [Action record lifecycle (he_ActionSlots)](machines/actions/action-record-lifecycle.md) | source | EXACT |
 | `he_ResetActionEndTime` | [Meisterpruefung (master craftsman exam), kind 0x24 (HE_MEISTER_PRUEFUNG): delayed promotion](machines/actions/action-delayed-entity-demotion.md) | source | EXACT |
 | `he_RunAbbau` | [Abbau (mining) action](machines/actions/action-abbau.md) | source | EXACT |
 | `he_RunAction0x0c` | [Action 0x0c (HE_OBJEKT_BAUEN) object creation](machines/actions/action-0x0c-objekt-bauen.md) | source | EXACT |
 | `he_RunAction0x17` | [Action 0x17 (HE_GEHEIM_TREFFEN) dispatch step](machines/actions/action-0x17-geheim-treffen.md) | source | EXACT |
 | `he_RunAction0x27` | [Action 0x27 (HE_GELDBOTE) money messenger](machines/actions/action-0x27-geldbote.md) | source | EXACT |
-| `he_RunAction0x2c` | [Action 0x2c (HE_PROZESS) court trial filing](machines/actions/action-0x2c-prozess.md) | source | EXACT |
 | `he_RunAction0x42EntityMsg` | [Action 0x42 (HE_RANDOM_EVENT) delayed entity message](machines/actions/action-0x42-random-event.md) | source | EXACT |
 | `he_RunAction0x52` | [Action 0x52 (HE_EVT_KOMMENTARE) 24 hour marker](machines/actions/action-0x52-evt-kommentare.md) | source | EXACT |
 | `he_RunAction0x5a` | [Action 0x5a (HE_ESKORTE_VERHINDERN) 96 hour marker](machines/actions/action-0x5a-eskorte-verhindern.md) | source | EXACT |
@@ -2592,12 +2587,15 @@ Game functions cited as the source of a machine.
 | `he_RunAngriff` | [Angriff (attack on a building) action (kind 0x49)](machines/actions/action-angriff.md) | native | EXACT |
 | `he_RunApTraitAction` | [Studium (university study), kind 0x5f (HE_UNI)](machines/actions/action-ap-trait.md) | source | EXACT |
 | `he_RunApTraitAction` | [Studium (university study): day counter (+0xba)](machines/actions/action-ap-trait-rounds.md) | source | EXACT |
+| `he_RunArbeiterEinstellen` | [Hire worker (kind 6) action](machines/actions/action-hire-worker-job.md) | source | EXACT |
+| `he_RunArbeiterEinstellen` | [Hire worker (kind 6) action](machines/actions/action-hire-worker-job.md) | source | EXACT |
 | `he_RunAssassinAction` | [Assassin action (kind 0x99)](machines/actions/action-assassin.md) | source | EXACT |
-| `he_RunBardeEvent` | [Action info marker over a building (event_gfx_slot)](machines/actions/action-event-gfx-marker.md) | source | EXACT |
-| `he_RunBardeEvent` | [Barde (bard) event (kind 0x6b)](machines/actions/action-barde-event.md) | source | EXACT |
-| `he_RunBardeEvent` | [Barde (bard) event (kind 0x6b)](machines/actions/action-barde-event.md) | source | EXACT |
+| `he_RunBarde` | [Action info marker over a building (event_gfx_slot)](machines/actions/action-event-gfx-marker.md) | source | EXACT |
+| `he_RunBarde` | [Barde (bard) event (kind 0x6b)](machines/actions/action-barde-event.md) | source | EXACT |
+| `he_RunBarde` | [Barde (bard) event (kind 0x6b)](machines/actions/action-barde-event.md) | source | EXACT |
 | `he_RunBefoerdern` | [Befoerdern (promote worker) action (kind 0x32)](machines/actions/action-befoerdern.md) | source | EXACT |
 | `he_RunBetriebsPruefung` | [Betriebspruefung (business inspection) action (kind 0x64)](machines/actions/action-betriebs-pruefung.md) | source | EXACT |
+| `he_RunBroadcast` | [Action 0x79: periodic player ranking broadcast](machines/actions/action-0x79-leaderboard.md) | source | EXACT |
 | `he_RunBuildingDamageEvent` | [Marauding mercenaries, kind 0x58 (HE_EVT_SOELDNER_MARODIEREN)](machines/actions/action-building-damage-event.md) | source | EXACT |
 | `he_RunBuildingExpansion` | [Build storage slots in a building (kind 0x12)](machines/actions/action-building-expansion.md) | source | EXACT |
 | `he_RunBuildingOfferAction` | [Gebaeude verkaufen (building for sale) offer action (kind 0x1b)](machines/actions/action-building-offer.md) | source | EXACT |
@@ -2608,12 +2606,8 @@ Game functions cited as the source of a machine.
 | `he_RunChildBirth` | [Pregnancy counter (+0xac in state 1)](machines/actions/action-child-birth-gestation.md) | native | EXACT |
 | `he_RunCityPopulationEvent` | [Einwanderung (immigration), kind 0x6d (HE_SIM_EINWANDERUNG): town population](machines/actions/action-city-population-event.md) | native | EXACT |
 | `he_RunCountdownAction` | [Countdown action, kind 0x80](machines/actions/action-countdown.md) | source | EXACT |
-| `he_RunCourtship` | [Courtship step counter](machines/actions/action-courtship-steps.md) | native | EXACT |
-| `he_RunCourtship` | [Werbung (courtship) action 0x41](machines/actions/action-courtship.md) | native | EXACT |
 | `he_RunDailyCouncilEvent` | [Daily office candidate event (action 0x86)](machines/actions/action-daily-council-event.md) | source | EXACT |
 | `he_RunDailyCouncilEvent` | [Office candidate spawn slot](machines/actions/action-daily-council-candidate-slot.md) | source | EXACT |
-| `he_RunDailyRoutine` | [Daily routine per-worker flags (entity +0x1c8 bits 0x1000 and 0x800)](machines/actions/action-daily-routine-worker-flags.md) | native | EXACT |
-| `he_RunDailyRoutine` | [Daily staff routine (HE_SIM_PERSONAL), action 0x3a](machines/actions/action-daily-routine.md) | native | EXACT |
 | `he_RunDeathAnimation` | [Player character death animation, action 0x71](machines/actions/action-death-animation.md) | source | EXACT |
 | `he_RunDeathPact` | [Pakt mit dem Tod (death pact) collector walk, action 0x8a](machines/actions/action-death-pact.md) | native | EXACT |
 | `he_RunDeathPactCollection` | [Pakt mit dem Tod (death pact) debt collection, action 0x8e](machines/actions/action-death-pact-collection.md) | source | EXACT |
@@ -2625,70 +2619,77 @@ Game functions cited as the source of a machine.
 | `he_RunDunkleEcke` | [Dunkle Ecke (dark corner informant) action 0x74](machines/actions/action-dunkle-ecke.md) | native | EXACT |
 | `he_RunDunkleEcke` | [Dunkle Ecke evidence and visit counters](machines/actions/action-dunkle-ecke-evidence.md) | native | EXACT |
 | `he_RunEinbruch` | [Einbruch (burglary) action, kind 0x3f (HE_EINBRUCH)](machines/actions/action-einbruch.md) | native | EXACT |
-| `he_RunElectionCampaign` | [Stammtisch (regulars' table) campaign meeting, kind 42](machines/actions/action-election-campaign.md) | source | EXACT |
 | `he_RunEntfuehren` | [Entfuehren (kidnapping) action, kind 0x3c](machines/actions/action-entfuehren.md) | source | EXACT |
 | `he_RunEntfuehrungHostage` | [Entfuehrung hostage (held kidnap victim) action, kind 0x3d](machines/actions/action-entfuehrung-hostage.md) | native | EXACT |
 | `he_RunEntityFatigue` | [Watch for Meisterpruefung (master's exam) readiness, kind 0x7c](machines/actions/action-entity-fatigue.md) | source | EXACT |
+| `he_RunEntlassen` | [Entlassen (dismiss worker) action](machines/actions/action-entlassen.md) | source | EXACT |
+| `he_RunErnten` | [Ernten (harvest) action](machines/actions/he-update-ernten.md) | native | EXACT |
 | `he_RunEvent053` | [Event 0x53 (HE_EVT_STADTFEST, town festival): money for the dynasties](machines/actions/action-event-053.md) | source | EXACT |
 | `he_RunEvent0x83TextQueue` | [Event 0x83: profession help text queue](machines/actions/action-event-0x83-text-queue.md) | source | EXACT |
 | `he_RunEvent0x84Rumors` | [Event 0x84: rumor hint messages](machines/actions/action-event-0x84-rumors.md) | source | EXACT |
 | `he_RunEvent0x85` | [Event 0x85: automatic building tour](machines/actions/action-event-0x85.md) | source | EXACT |
-| `he_RunEventMessagebox` | [Event message box action](machines/actions/he-run-event-messagebox.md) | native | EXACT |
-| `he_RunFireEvent` | [Fire event (Brand) spread controller, kind 0x4e](machines/actions/action-fire-event.md) | native | EXACT |
+| `he_RunEvtBrand` | [Hausbrand (house fire) action](machines/actions/action-hausbrand.md) | source | EXACT |
+| `he_RunEvtBrand` | [Hausbrand fire stage counter](machines/actions/action-hausbrand-stage.md) | source | EXACT |
+| `he_RunEvtGrossBrand` | [Fire event (Brand) spread controller, kind 0x4e](machines/actions/action-fire-event.md) | native | EXACT |
+| `he_RunEvtPest` | [Plague event (action 89)](machines/actions/action-plague-event.md) | source | EXACT |
+| `he_RunFestMsg` | [Invitation (Fest guest invitation) event](machines/actions/action-invitation.md) | native | EXACT |
 | `he_RunFriedhofStealAction` | [Friedhof (graveyard) theft action](machines/actions/action-friedhof-steal.md) | source | EXACT |
 | `he_RunGambleBet` | [Beteiligung (share in a venture): payout, kind 0x56 (HE_EVT_BETEILIGUNG)](machines/actions/action-gamble-bet.md) | source | EXACT |
+| `he_RunGebAbreissen` | [GebAbreissen (demolish building) action](machines/actions/he-update-geb-abreissen.md) | source | EXACT |
 | `he_RunGebaeudeKaufangebot` | [Gebaeude Kaufangebot (building purchase offer) action, kind 0x21 (HE_GEB_KAUFANGEBOT)](machines/actions/action-gebaeude-kaufangebot.md) | source | EXACT |
-| `he_RunGebaeudeReparieren` | [Gebaeude renovieren (renovate a building) action](machines/actions/action-gebaeude-reparieren.md) | source | EXACT |
+| `he_RunGebRenovieren` | [Gebaeude renovieren (renovate a building) action](machines/actions/action-gebaeude-reparieren.md) | source | EXACT |
 | `he_RunGebSpionage` | [GebSpionage (building espionage) action, kind 0x40](machines/actions/action-geb-spionage.md) | native | EXACT |
-| `he_RunGetier` | [Getier fangen (catch small animals) action](machines/actions/action-getier.md) | source | EXACT |
+| `he_RunGebUpgraden` | [Building upgrade (Gebaeude = building), kind 0x1e](machines/actions/he-run-set-geb-upgrade.md) | source | EXACT |
+| `he_RunGetierFangen` | [Getier fangen (catch small animals) action](machines/actions/action-getier.md) | source | EXACT |
 | `he_RunGrabpflege` | [Grabpflege (grave care) action](machines/actions/action-grabpflege.md) | source | EXACT |
 | `he_RunHandelsrouteTrade` | [Handelsroute (trade route) stop handler, kind 0x0b](machines/actions/action-handelsroute-trade.md) | native | EXACT |
 | `he_RunHauchDesVerfalls` | [Hauch des Verfalls (breath of decay) action](machines/actions/action-hauch-des-verfalls.md) | source | EXACT |
-| `he_RunHausbrand` | [Hausbrand (house fire) action](machines/actions/action-hausbrand.md) | source | EXACT |
-| `he_RunHausbrand` | [Hausbrand fire stage counter](machines/actions/action-hausbrand-stage.md) | source | EXACT |
 | `he_RunHeilen` | [Heilen (healing) action](machines/actions/action-heilen.md) | source | EXACT |
 | `he_RunHeimsuchung` | [Heimsuchung (haunting) action](machines/actions/action-heimsuchung.md) | source | EXACT |
-| `he_RunHireJourneymanAction` | [Random journeyman (Geselle) hire action](machines/actions/action-hire-journeyman.md) | source | EXACT |
-| `he_RunHireMasterJob` | [Hire master (kind 7) action](machines/actions/action-hire-master-job.md) | source | EXACT |
-| `he_RunHireWorkerJob` | [Hire worker (kind 6) action](machines/actions/action-hire-worker-job.md) | source | EXACT |
-| `he_RunHireWorkerJob` | [Hire worker (kind 6) action](machines/actions/action-hire-worker-job.md) | source | EXACT |
 | `he_RunInitBetrieb` | [InitBetrieb (staff a business) action](machines/actions/action-init-betrieb.md) | source | EXACT |
-| `he_RunInvitation` | [Invitation (Fest guest invitation) event](machines/actions/action-invitation.md) | native | EXACT |
 | `he_RunKraeuter` | [Kraeuter (herb gathering) action](machines/actions/action-kraeuter.md) | native | EXACT |
 | `he_RunKredit` | [Kredit (loan) action](machines/actions/action-kredit.md) | source | EXACT |
 | `he_RunLagerErweitern` | [Lager erweitern (warehouse extension) action](machines/actions/action-lager-erweitern.md) | source | EXACT |
 | `he_RunLevelTraining` | [Berufsausbildung (vocational training), kind 0x5e (HE_BERUFSAUSBILDUNG)](machines/actions/action-level-training.md) | source | EXACT |
+| `he_RunLoesegeld` | [Crimes, privileges and laws](machines/game-rules/map-game-rules-law.md) | source | EXACT |
+| `he_RunLoesegeld` | [Loesegeld ransom action](machines/game-rules/loesegeld-action.md) | source | EXACT |
 | `he_RunMarktSupervisor` | [Markt supervisor (market stock and price tick)](machines/actions/action-markt-supervisor.md) | native | EXACT |
 | `he_RunMarktSupervisor` | [Markt supervisor: phases of one market pass](machines/actions/action-markt-supervisor-pass.md) | native | EXACT |
+| `he_RunMeisterBestanden` | [Meisterpruefung passed diploma (action 0x26)](machines/actions/action-meisterpruefung-passed.md) | source | EXACT |
+| `he_RunMeisterEinstellen` | [Hire master (kind 7) action](machines/actions/action-hire-master-job.md) | source | EXACT |
 | `he_RunMeisterpruefung` | [Grave plot lease renewal, kind 0x92 (he_RunMeisterpruefung)](machines/actions/action-meisterpruefung.md) | source | EXACT |
 | `he_RunMeisterpruefungExam` | [Beteiligung (share in a venture): offer, kind 0x55 (HE_EVT_BETEILIGUNG_MSG)](machines/actions/action-meisterpruefung-exam.md) | source | EXACT |
 | `he_RunMeisterpruefungFinish` | [Meisterpruefung (master craftsman exam), kind 0x24 (HE_MEISTER_PRUEFUNG): delayed promotion](machines/actions/action-delayed-entity-demotion.md) | source | EXACT |
-| `he_RunMeisterpruefungNotice` | [Meisterpruefung training notice (action 0x25)](machines/actions/action-meisterpruefung-notice.md) | source | EXACT |
+| `he_RunMeisterPruefungMsg` | [Meisterpruefung training notice (action 0x25)](machines/actions/action-meisterpruefung-notice.md) | source | EXACT |
 | `he_RunMeisterpruefungNoticePrompt` | [Action 0x7f: offer of money at the cost of health](machines/actions/action-0x7f-offer.md) | source | EXACT |
 | `he_RunMeisterpruefungNoticePrompt` | [Question for the kind 0x7f offer (action 126)](machines/actions/action-meisterpruefung-notice-prompt.md) | source | EXACT |
-| `he_RunMeisterpruefungPassed` | [Meisterpruefung passed diploma (action 0x26)](machines/actions/action-meisterpruefung-passed.md) | source | EXACT |
 | `he_RunMeisterpruefungPrompt` | [Spende (donation) request, kind 0x54 (HE_EVT_SPENDE)](machines/actions/action-meisterpruefung-prompt.md) | source | EXACT |
+| `he_RunMessageBox` | [Event message box action](machines/actions/he-run-event-messagebox.md) | native | EXACT |
 | `he_RunMissionCheck` | [Mission check action (0x4c)](machines/actions/action-mission-check.md) | source | EXACT |
+| `he_RunNachtwaechter` | [Night watchman announcements (action 0x73)](machines/actions/action-night-watchman-announcements.md) | source | EXACT |
 | `he_RunNeueVorkommenSuchen` | [Neue Vorkommen suchen (new deposit found) message](machines/actions/action-neue-vorkommen-suchen.md) | source | EXACT |
-| `he_RunNightWatchmanAnnouncements` | [Night watchman announcements (action 0x73)](machines/actions/action-night-watchman-announcements.md) | source | EXACT |
-| `he_RunObjektReparatur` | [Objekt Reparatur (object repair) action](machines/actions/action-objekt-reparatur.md) | source | EXACT |
 | `he_RunOfficeAudit` | [Office audit event (action 125)](machines/actions/action-office-audit.md) | source | EXACT |
 | `he_RunPacht` | [Pacht (lease auction) announcement action](machines/actions/action-pacht.md) | native | EXACT |
 | `he_RunPeriodicApDrain` | [Pranger (pillory), kind 0x5c (HE_PRANGER): daily loss of action points](machines/actions/action-periodic-ap-drain.md) | source | EXACT |
 | `he_RunPeriodicStipend` | [Geldstrafe (fine), kind 0x5b (HE_GELDSTRAFE): daily payments](machines/actions/action-periodic-stipend.md) | source | EXACT |
-| `he_RunPlagueEvent` | [Plague event (action 89)](machines/actions/action-plague-event.md) | source | EXACT |
+| `he_RunPersonalKuendigen` | [Worker quits action (kind 0x33, HE_PERSONAL_KUENDIGEN)](machines/actions/he-run-worker-quit-action.md) | source | EXACT |
+| `he_RunPersonalStehlen` | [Worker steals from the workplace action (kind 0x34)](machines/actions/he-run-worker-steal-action.md) | source | EXACT |
 | `he_RunPlagueSpread` | [Plague event (action 89)](machines/actions/action-plague-event.md) | source | EXACT |
 | `he_RunPoliticians` | [Politicians simulation (action 122)](machines/actions/action-politicians.md) | source | EXACT |
+| `he_RunPotionUnkendunk` | [Unkendunk event action (kind 119)](machines/actions/he-run-unkendunk.md) | native | EXACT |
 | `he_RunPredigt` | [Gottesdienst (church service) with Predigt (sermon)](machines/actions/action-predigt.md) | source | EXACT |
 | `he_RunProduktion` | [Produktion (workshop production) action](machines/actions/action-produktion.md) | native | EXACT |
 | `he_RunProduktion` | [Produktion hourly efficiency refresh counter](machines/actions/action-produktion-efficiency-refresh.md) | native | EXACT |
 | `he_RunProduktion` | [Produktion work cycle and stall flag](machines/actions/action-produktion-work-cycle.md) | native | EXACT |
+| `he_RunProzess` | [Action 0x2c (HE_PROZESS) court trial filing](machines/actions/action-0x2c-prozess.md) | source | EXACT |
 | `he_RunPruegel` | [Pruegel (hired beating) action](machines/actions/action-pruegel.md) | source | EXACT |
 | `he_RunQueuedActions` | [Action record lifecycle (he_ActionSlots)](machines/actions/action-record-lifecycle.md) | source | EXACT |
 | `he_RunQueuedActions` | [Active action list dispatch (he_RunQueuedActions)](machines/actions/action-queued-dispatch.md) | source | EXACT |
 | `he_RunQueuedActions` | [Pakt mit dem Tod (death pact) payment prompt, action 0x8b](machines/actions/action-death-pact-prompt.md) | source | EXACT |
+| `he_RunRandomGeselle` | [Random journeyman (Geselle) hire action](machines/actions/action-hire-journeyman.md) | source | EXACT |
 | `he_RunRaubzug` | [Raubzug (robbery raid) action](machines/actions/action-raubzug.md) | native | EXACT |
 | `he_RunRazzia` | [Razzia (raid on a building) action](machines/actions/action-razzia.md) | source | EXACT |
+| `he_RunReparatur` | [Objekt Reparatur (object repair) action](machines/actions/action-objekt-reparatur.md) | source | EXACT |
 | `he_RunResourceSuchen` | [Neue Vorkommen suchen (search for new deposits) action](machines/actions/action-resource-suchen.md) | source | EXACT |
 | `he_RunRohstoffsuchen` | [Rohstoffsuchen (raw material search) action](machines/actions/action-rohstoffsuchen.md) | native | EXACT |
 | `he_RunRouteSupervisor` | [Trade cart route supervisor (action 0xa6)](machines/actions/action-route-supervisor.md) | source | EXACT |
@@ -2696,38 +2697,44 @@ Game functions cited as the source of a machine.
 | `he_RunSabotage` | [Sabotage explosion pass counter (+0xc2)](machines/actions/action-sabotage-effect-counter.md) | native | EXACT |
 | `he_RunSchutzgeld` | [Schutzgeld (protection money) action](machines/actions/action-schutzgeld.md) | native | EXACT |
 | `he_RunSchutzgeld` | [Schutzgeld answer field (f_b8)](machines/actions/action-schutzgeld-answer.md) | native | EXACT |
-| `he_RunSchutzgeldDialog` | [Schutzgeld (protection money) action](machines/actions/action-schutzgeld.md) | source | EXACT |
-| `he_RunSchutzgeldDialog` | [Schutzgeld (protection money) answer dialog](machines/actions/he-run-schutzgeld-dialog.md) | source | EXACT |
-| `he_RunSchutzgeldDialog` | [Schutzgeld answer field (f_b8)](machines/actions/action-schutzgeld-answer.md) | source | EXACT |
+| `he_RunSchutzgeldMsg` | [Schutzgeld (protection money) action](machines/actions/action-schutzgeld.md) | source | EXACT |
+| `he_RunSchutzgeldMsg` | [Schutzgeld (protection money) answer dialog](machines/actions/he-run-schutzgeld-dialog.md) | source | EXACT |
+| `he_RunSchutzgeldMsg` | [Schutzgeld answer field (f_b8)](machines/actions/action-schutzgeld-answer.md) | source | EXACT |
 | `he_RunSellGebaeudeObjekt` | [Building room upgrade (Gebaeude = building), kind 0x1f](machines/actions/he-run-sell-gebaeude-objekt.md) | source | EXACT |
-| `he_RunSetGebUpgrade` | [Building upgrade (Gebaeude = building), kind 0x1e](machines/actions/he-run-set-geb-upgrade.md) | source | EXACT |
+| `he_RunSensenmann` | [Effects and battle objects](machines/engine3d/map-engine3d-effects.md) | source | EXACT |
+| `he_RunSensenmann` | [Sensenmann (grim reaper) event](machines/engine3d/evt-sensenmann.md) | source | EXACT |
 | `he_RunSideChange` | [Side change of city entities](machines/actions/he-run-side-change.md) | source | EXACT |
+| `he_RunSimPersonal` | [Daily routine per-worker flags (entity +0x1c8 bits 0x1000 and 0x800)](machines/actions/action-daily-routine-worker-flags.md) | native | EXACT |
+| `he_RunSimPersonal` | [Daily staff routine (HE_SIM_PERSONAL), action 0x3a](machines/actions/action-daily-routine.md) | native | EXACT |
+| `he_RunSimWirtshaus` | [Tavern visit simulation (HE_SIM_WIRTSHAUS)](machines/actions/action-sim-wirtshaus.md) | native | EXACT |
 | `he_RunSkillDuelEvent` | [Anschwaerzen (denigration) verdict, kind 47](machines/actions/he-run-skill-duel-event.md) | source | EXACT |
 | `he_RunSpecialOffices` | [Special offices daily cycle (Amt = office)](machines/actions/he-run-special-offices.md) | source | EXACT |
+| `he_RunSpielerTrainieren` | [Trainieren (skill training) job](machines/actions/he-run-trainieren-skill.md) | source | EXACT |
 | `he_RunSpionage` | [Spionage (spy) job](machines/actions/he-run-spionage.md) | source | EXACT |
 | `he_RunSpyKillerCheck` | [Assassin spy hunt check](machines/actions/he-run-spy-killer-check.md) | source | EXACT |
-| `he_RunSuchen` | [Vorkommen suchen (search for deposits) job](machines/actions/he-run-suchen.md) | source | EXACT |
-| `he_RunTalentBoost` | [Talent gain of a player character](machines/actions/he-run-talent-boost.md) | source | EXACT |
+| `he_RunStammtisch` | [Stammtisch (regulars' table) campaign meeting, kind 42](machines/actions/action-election-campaign.md) | source | EXACT |
+| `he_RunStreife` | [Streife (patrol) action, kind 0x43 (HE_STREIFE)](machines/actions/he-update-robbery-action.md) | source | EXACT |
+| `he_RunStreife` | [Streife waypoint cursor](machines/actions/he-update-robbery-action-waypoints.md) | source | EXACT |
+| `he_RunTalentSpieler` | [Talent gain of a player character](machines/actions/he-run-talent-boost.md) | source | EXACT |
+| `he_RunTalentStufe` | [Talent level popup](machines/ui/ui-d2-talent-level-dialog.md) | source | EXACT |
 | `he_RunTaschendieb` | [Taschendieb (pickpocket) round](machines/actions/he-run-taschendieb.md) | source | EXACT |
 | `he_RunTaschendieb` | [Taschendieb thief cursor](machines/actions/he-run-taschendieb-thief-cursor.md) | source | EXACT |
 | `he_RunTimedEffectAction` | [Timed smoke or sparkle effect on a building](machines/actions/he-run-timed-effect-action.md) | source | EXACT |
-| `he_RunTitleGrantEvent` | [Title applied flag](machines/actions/he-run-title-grant-event-applied.md) | native | EXACT |
-| `he_RunTitleGrantEvent` | [Title grant announcement (Titel = title)](machines/actions/he-run-title-grant-event.md) | native | EXACT |
-| `he_RunTrainierenSkill` | [Trainieren (skill training) job](machines/actions/he-run-trainieren-skill.md) | source | EXACT |
+| `he_RunTitelVergabe` | [Title applied flag](machines/actions/he-run-title-grant-event-applied.md) | native | EXACT |
+| `he_RunTitelVergabe` | [Title grant announcement (Titel = title)](machines/actions/he-run-title-grant-event.md) | native | EXACT |
 | `he_RunTransport` | [Transport action (kind 0x0f)](machines/actions/he-run-transport.md) | native | EXACT |
 | `he_RunTransport` | [Transport tick counter, loss roll and wear roll](machines/actions/he-run-transport-wear-check.md) | native | EXACT |
 | `he_RunTransport` | [Transport travel tick dispatch by type](machines/actions/he-run-transport-travel-step.md) | native | EXACT |
 | `he_RunUeberfall` | [Ueberfall (highway ambush) action (kind 0x48)](machines/actions/he-run-ueberfall.md) | native | EXACT |
 | `he_RunUmlandPatrol` | [Umland (countryside) patrol action (kind 101)](machines/actions/he-run-umland-patrol.md) | native | EXACT |
-| `he_RunUnkendunk` | [Unkendunk event action (kind 119)](machines/actions/he-run-unkendunk.md) | native | EXACT |
 | `he_RunUpgradeDummy` | [Upgrade dummy action (kind 2): finish a building item upgrade](machines/actions/he-run-upgrade-dummy.md) | source | EXACT |
 | `he_RunUpgraden` | [Upgraden action: timed skill training of a character in a Gebaeude](machines/actions/he-run-upgraden.md) | source | EXACT |
+| `he_RunVorkommenSuchen` | [Vorkommen suchen (search for deposits) job](machines/actions/he-run-suchen.md) | source | EXACT |
 | `he_RunWeatherStorm` | [Wirbelsturm (whirlwind) event, kind 0x50](machines/actions/he-run-weather-storm.md) | source | EXACT |
+| `he_RunWerbung` | [Courtship step counter](machines/actions/action-courtship-steps.md) | native | EXACT |
+| `he_RunWerbung` | [Werbung (courtship) action 0x41](machines/actions/action-courtship.md) | native | EXACT |
 | `he_RunWorkerBonus` | [Gelage (feast for the workers), kind 0x38](machines/actions/he-run-worker-bonus.md) | source | EXACT |
-| `he_RunWorkerQuitAction` | [Worker quits action (kind 0x33, HE_PERSONAL_KUENDIGEN)](machines/actions/he-run-worker-quit-action.md) | source | EXACT |
-| `he_RunWorkerStealAction` | [Worker steals from the workplace action (kind 0x34)](machines/actions/he-run-worker-steal-action.md) | source | EXACT |
 | `he_ScheduleDelayedAction` | [Action 0x5a (HE_ESKORTE_VERHINDERN) 96 hour marker](machines/actions/action-0x5a-eskorte-verhindern.md) | source | EXACT |
-| `he_ScheduleSabotage` | [Sabotage action](machines/actions/action-sabotage.md) | source | EXACT |
 | `he_ScheduleZigeunerActionExpiry` | [Action 0x9f Zigeuner 24 hour marker](machines/actions/action-0x9f-zigeuner-cooldown.md) | source | EXACT |
 | `he_SetEntityScriptFlag` | [Character flag +0x1b4 bit 0: master active, assistant idling](machines/game-rules/character-script-flag.md) | source | EXACT |
 | `he_SetEntityScriptFlag` | [People and dynasties](machines/game-rules/map-game-rules-people.md) | source | EXACT |
@@ -2750,8 +2757,6 @@ Game functions cited as the source of a machine.
 | `he_StartAhmBoostEssence` | [Action 0x97 alchemist essence boost](machines/actions/action-0x97-ahm-boost-essence.md) | source | EXACT |
 | `he_StartAhmRefineRecipe` | [Action 0x96 alchemist recipe refinement](machines/actions/action-0x96-ahm-refine-recipe.md) | source | EXACT |
 | `he_StartAhmUnlockRecipe` | [Action 0x95 alchemist recipe research](machines/actions/action-0x95-ahm-unlock-recipe.md) | source | EXACT |
-| `he_StartAllocGeliebte` | [Geliebte (lover) relationship, kind 0x6f (HE_GELIEBTE)](machines/actions/action-0x6f-geliebte.md) | source | EXACT |
-| `he_StartAllocGeliebte` | [Geliebte: create decision (kind 0x6f)](machines/actions/he-start-alloc-geliebte.md) | source | EXACT |
 | `he_StartAssassinAction` | [Assassin action (kind 0x99)](machines/actions/action-assassin.md) | source | EXACT |
 | `he_StartAssassinAction` | [Assassin: create decision (kind 0x99)](machines/actions/he-start-assassin-action.md) | source | EXACT |
 | `he_StartBefoerdern` | [Befoerdern (promote worker) action (kind 0x32)](machines/actions/action-befoerdern.md) | source | EXACT |
@@ -2781,7 +2786,6 @@ Game functions cited as the source of a machine.
 | `he_StartGebAbreissen` | [GebAbreissen (demolish building) action](machines/actions/he-update-geb-abreissen.md) | source | EXACT |
 | `he_StartGebaeudeKaufangebot` | [Gebaeude Kaufangebot (building purchase offer) action, kind 0x21 (HE_GEB_KAUFANGEBOT)](machines/actions/action-gebaeude-kaufangebot.md) | source | EXACT |
 | `he_StartGebaeudeReparieren` | [Gebaeude renovieren (renovate a building) action](machines/actions/action-gebaeude-reparieren.md) | source | EXACT |
-| `he_StartGebVerkaufen` | [Gebaeude verkaufen (building for sale) offer action (kind 0x1b)](machines/actions/action-building-offer.md) | source | EXACT |
 | `he_StartGetier` | [Getier fangen (catch small animals) action](machines/actions/action-getier.md) | source | EXACT |
 | `he_StartGrabpflege` | [Grabpflege (grave care) action](machines/actions/action-grabpflege.md) | source | EXACT |
 | `he_StartHandelsrouteTrade` | [Handelsroute (trade route) stop handler, kind 0x0b](machines/actions/action-handelsroute-trade.md) | source | EXACT |
@@ -2839,17 +2843,13 @@ Game functions cited as the source of a machine.
 | `he_TickEventDeals` | [Event deal countdown](machines/actions/he-tick-event-deals.md) | source | EXACT |
 | `he_TransportStadtStadt` | [Transport stepper, Stadt to Stadt (type 3)](machines/actions/he-transport-stadt-stadt.md) | native | EXACT |
 | `he_TriggerAhmLabEvent` | [Alchemist laboratory event picker](machines/actions/he-trigger-ahm-lab-event.md) | source | EXACT |
-| `he_UpdateErnten` | [Ernten (harvest) action](machines/actions/he-update-ernten.md) | native | EXACT |
 | `he_UpdateEvent09e` | [Zigeuner event 0x9e: two-step transfer of action points](machines/actions/he-update-event09e.md) | source | EXACT |
 | `he_UpdateEvent0a0` | [Zigeuner event 0xa0: circus theatre performance](machines/actions/he-update-event0a0.md) | source | EXACT |
 | `he_UpdateEvent0a1` | [Zigeuner Betteln (begging tour), action 0xa1: travelling circus troupe](machines/actions/he-update-event0a1.md) | source | EXACT |
 | `he_UpdateEvent0a3` | [Zigeuner event 0xa3: recurring loss of action points](machines/actions/he-update-event0a3.md) | source | EXACT |
 | `he_UpdateEvent0a4` | [Zigeuner event 0xa4: random reward](machines/actions/he-update-event0a4.md) | source | EXACT |
 | `he_UpdateFest` | [Fest (dinner party) action](machines/actions/he-update-fest.md) | source | EXACT |
-| `he_UpdateGebAbreissen` | [GebAbreissen (demolish building) action](machines/actions/he-update-geb-abreissen.md) | source | EXACT |
 | `he_UpdateNecromancerFog` | [Necromancer fog effect keeper](machines/actions/he-update-necromancer-fog.md) | source | EXACT |
-| `he_UpdateRobberyAction` | [Streife (patrol) action, kind 0x43 (HE_STREIFE)](machines/actions/he-update-robbery-action.md) | source | EXACT |
-| `he_UpdateRobberyAction` | [Streife waypoint cursor](machines/actions/he-update-robbery-action-waypoints.md) | source | EXACT |
 | `he_UpdateTutorialEvent` | [Tutorial event action](machines/actions/he-update-tutorial-event.md) | source | EXACT |
 | `hp_LookupProdEntry` | [Workshop production share update](machines/runtime/runtime-hp-prod-share-normalize.md) | source | EXACT |
 | `hp_UpdateProdSetting` | [Runtime services overview](machines/runtime/runtime-overview.md) | source | EXACT |

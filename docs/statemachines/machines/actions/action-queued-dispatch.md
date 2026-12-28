@@ -4,7 +4,7 @@ Generated from [`data/actions/action-queued-dispatch.json`](../../data/actions/a
 
 [Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
 
-Called from main_RunFrameLoop on each frame whose flags have bit 0 set while main_ExitGameLoopFlag is 0. Walks the he_ActiveActions pointer list (at most 0x100 entries, up to he_MaxActiveEventIndex) and, for each record whose kind is below 0xa7, first lets he_CancelInvalidBuildingAction cancel it and then calls the run handler registered for its kind in he_EventDispatchHandlers. Unlike he_RunDueActions it does not test the record's due time.
+Called from main_RunFrameLoop on each frame whose flags have bit 0 set while main_ExitGameLoopFlag is 0. Walks the he_ActiveActions pointer list (at most 0x100 entries, up to he_MaxActiveEventIndex) and, for each record whose kind is below 0xa7, first lets he_CancelInvalidBuildingAction cancel it and then calls the run handler registered for its kind in he_RunFunc. Unlike he_RunDueActions it does not test the record's due time.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/action-queued-dispatch)
 
@@ -45,7 +45,7 @@ stateDiagram-v2
 | 0 | Idle | frame |  | Loop test | A new frame starts a fresh pass over the active action list. | `i = 0`<br>`dispatched = 0` |  | `he_RunQueuedActions:6` |
 | 1 | Loop test | automatic | `i <= max_index && i < 0x100` | Scan entry i | There are more entries to look at in this frame. |  |  | `he_RunQueuedActions:6` |
 | 2 | Loop test | automatic | `!(i <= max_index && i < 0x100)` | Idle | All used entries have been visited; the pass ends until the next frame. |  |  | `he_RunQueuedActions:6` |
-| 3 | Scan entry i | next | `slot_used && kind < 0xa7` | Loop test | The action gets its step for this frame, after a check that its owner still exists. he_CancelInvalidBuildingAction may write -2 into action_state, then the kind's run handler is called. | `dispatched++`<br>`i++` | `he_CancelInvalidBuildingAction` `he_EventDispatchHandlers[kind]` | `he_RunQueuedActions:10` |
+| 3 | Scan entry i | next | `slot_used && kind < 0xa7` | Loop test | The action gets its step for this frame, after a check that its owner still exists. he_CancelInvalidBuildingAction may write -2 into action_state, then the kind's run handler is called. | `dispatched++`<br>`i++` | `he_CancelInvalidBuildingAction` `he_RunFunc[kind]` | `he_RunQueuedActions:10` |
 | 4 | Scan entry i | next | `!(slot_used && kind < 0xa7)` | Loop test | Empty entry or kind out of range: skipped. | `i++` |  | `he_RunQueuedActions:8` |
 
 ## Events

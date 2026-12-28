@@ -44,7 +44,7 @@
       "basis": "source"
     },
     {
-      "function": "EvtSensenmann",
+      "function": "he_RunSensenmann",
       "module": "GOLDTL",
       "va": "0x00558e80",
       "status": "RELOC",

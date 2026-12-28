@@ -36,7 +36,7 @@ struct msg {
 	char pad60[0x98];
 };
 
-int he_RegisterHandler(int, void (*)(void), void (*)(void));
+int he_Register(int, void (*)(void), void (*)(void));
 void he_RunAssassinAction(char* e);
 
 #if defined(REBREW_GOLDDETL)
@@ -85,9 +85,9 @@ unsigned int he_RunSpyKillerCheck(ENTITY_SLOT* assassin, char* action, char* spy
 /* ADDRESS: GOLDDE 0x0056e400 */
 int he_RegisterAssassinHandlers(void)
 {
-	if (he_RegisterHandler(0x99, (void (*)(void)) he_StartAssassinAction, (void (*)(void)) he_RunAssassinAction) ||
-		he_RegisterHandler(0x9a, (void (*)(void)) he_StartAction0x9a, he_FreeActionEvent154Thunk) ||
-		he_RegisterHandler(0x9b, (void (*)(void)) he_StartAction0x9b, (void (*)(void)) he_RunAction0x9b)) {
+	if (he_Register(0x99, (void (*)(void)) he_StartAssassinAction, (void (*)(void)) he_RunAssassinAction) ||
+		he_Register(0x9a, (void (*)(void)) he_StartAction0x9a, he_FreeActionEvent154Thunk) ||
+		he_Register(0x9b, (void (*)(void)) he_StartAction0x9b, (void (*)(void)) he_RunAction0x9b)) {
 		return 1;
 	}
 	return 0;

@@ -21,7 +21,7 @@
       "basis": "native"
     },
     {
-      "function": "he_RunSchutzgeldDialog",
+      "function": "he_RunSchutzgeldMsg",
       "module": "GOLDTL",
       "va": "0x00553110",
       "basis": "source"
@@ -71,12 +71,12 @@
     {
       "id": "dialog-pay",
       "label": "Dialog button 2",
-      "doc": "he_RunSchutzgeldDialog."
+      "doc": "he_RunSchutzgeldMsg."
     },
     {
       "id": "dialog-refuse",
       "label": "Dialog button 1",
-      "doc": "he_RunSchutzgeldDialog."
+      "doc": "he_RunSchutzgeldMsg."
     }
   ],
   "initial": "created",
@@ -162,14 +162,14 @@
       "to": "b1",
       "event": "dialog-pay",
       "doc": "The human owner pressed the pay button in the Schutzgeld dialog. The dialog itself already sets building bit 0x100 and transfers the demand, and state 3 then transfers it a second time (see action-schutzgeld).",
-      "src": "he_RunSchutzgeldDialog:53"
+      "src": "he_RunSchutzgeldMsg:53"
     },
     {
       "from": "b2",
       "to": "b0",
       "event": "dialog-refuse",
       "doc": "The human owner pressed the refuse button in the Schutzgeld dialog.",
-      "src": "he_RunSchutzgeldDialog:72"
+      "src": "he_RunSchutzgeldMsg:72"
     }
   ],
   "notes": [

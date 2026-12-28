@@ -436,7 +436,7 @@
   "notes": [
     "Allowed target categories in state 1: bits of mask 0xa7fcc3a6 for categories 0 to 31, and category 0x20.",
     "In state 3 a missing spy record skips the arrival test and the report is still posted (he_RunSpionage:142).",
-    "The create handler he_InitSpionage is not covered by this machine. he_RunSpyKillerCheck (assassin action) can end this action by sending state -1.",
+    "The create handler he_AllocSpionage is not covered by this machine. he_RunSpyKillerCheck (assassin action) can end this action by sending state -1.",
     "GOLD 0x0055a280 and GOLDDETL 0x00548670 are RELOC with the same size."
   ]
 }

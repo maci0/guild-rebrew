@@ -21,7 +21,7 @@
       "va": "0x004c9160"
     },
     {
-      "function": "he_RegisterHandler",
+      "function": "he_Register",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x00545580"
@@ -98,7 +98,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "The requested kind is below 0xa7 and he_RegisterHandler stored both a create and a run handler for it."
+      "doc": "The requested kind is below 0xa7 and he_Register stored both a create and a run handler for it."
     },
     {
       "name": "owner_given",
@@ -553,7 +553,7 @@
     }
   ],
   "notes": [
-    "Handlers are registered per kind by he_RegisterHandler(kind, create, run) from he_InitEventSystem and the he_Register*Handlers functions; kinds run from 0 to 0xa6.",
+    "Handlers are registered per kind by he_Register(kind, create, run) from he_InitEventSystem and the he_Register*Handlers functions; kinds run from 0 to 0xa6.",
     "Most run handlers start with the same three checks, modelled in the child machines: free the record when action_state is -1 or -2; return while cm_GetCommandStatus(pending_command_id) is 0 (the last SetHE has not come back yet); skip the deciding work when record flag 4 is set. cm_ExCreateEvent turns request flag 2 into flag 4 when the command did not originate locally (cm_ExCreateEvent:19), so flag 2 marks the driving peer and flag 4 a follower copy.",
     "cm_SendSetHE(mode, record) only queues packet 0x1d; the state changes when cm_ExSetHE runs. Some handlers also write action_state directly.",
     "he_RunDueActions also calls he_CreateEventGfxInfo for every live timed record before the due test; see action-event-gfx-marker.",

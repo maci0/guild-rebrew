@@ -48,7 +48,7 @@ int cut_CheckDeathCutscene(char* event);
 int cut_BroadcastCutsceneNotice(char* event);
 
 /* Declaration only: complete allocation extent and storage owner remain unresolved. */
-void EvtSensenmann(char* e);
+void he_RunSensenmann(char* e);
 
 #ifndef REBREW_SERVER
 void cut_AssignCombatTeamOrders(char* teamActor);
