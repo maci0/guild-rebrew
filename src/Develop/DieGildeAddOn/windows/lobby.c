@@ -71,6 +71,9 @@ int d2_GetWindowListItem(int form, int window, int item);
 int d2_LoadForm(int x, int y, char* name);
 int d2_SetForm(int form, int window);
 int d2_ShowChooseProfessionDialog(int flags);
+#if defined(REBREW_GOLDDE)
+int d2_ChooseProfession(int flags);
+#endif
 int d2_ShowModalMessageBox(char* text, int flags);
 void d2_UpdateRadioGroup(int group);
 int gm_GetRangeStatId(int range, int level);
@@ -378,7 +381,11 @@ int d2_RunNetLobbySetup(void)
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 					if (d2_ChooseProfession(0x24087)) {
 #else
+#if defined(REBREW_GOLDDE)
+					if (d2_ChooseProfession(0x24087)) {
+#else
 					if (d2_ShowChooseProfessionDialog(0x24087)) {
+#endif
 #endif
 						(*(LB_PLAYER_RECORD*) (&lobby_Storage.d2_NetLobbyPlayerProfile)).profession =
 							d2_NewGameSlots.d2_MenuPlayerSetup[3];
@@ -1006,10 +1013,11 @@ int d2_RunPlayerEditorDialog(int msg, int param)
 	}
 }
 
-#if defined(REBREW_GOLDDE)
+/* ADDRESS: GOLDTL 0x00593ff0 */
 /* ADDRESS: GOLDDE 0x0058b880 */
-int d2_ShowChooseProfessionDialog(int flags)
+int d2_ChooseProfession(int flags)
 {
+#if defined(REBREW_GOLD)
 	int list;
 	int result;
 	int window;
@@ -1080,13 +1088,7 @@ int d2_ShowChooseProfessionDialog(int flags)
 	d2_ClearRadioGroup(list);
 	d2_DestroyForm(window);
 	return result;
-}
-#endif
-
-#if !defined(REBREW_GOLD)
-/* ADDRESS: GOLDTL 0x00593ff0 */
-int d2_ChooseProfession(int flags)
-{
+#else
 	int grp;
 	int r;
 	int dlg;
@@ -1148,8 +1150,8 @@ int d2_ChooseProfession(int flags)
 	d2_ClearRadioGroup(grp);
 	d2_DestroyForm(dlg);
 	return r;
-}
 #endif
+}
 
 /* ADDRESS: GOLD 0x0058bb50 */
 /* ADDRESS: GOLDDE 0x0058ba70 */
