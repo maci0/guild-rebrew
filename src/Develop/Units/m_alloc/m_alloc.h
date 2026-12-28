@@ -118,7 +118,7 @@ void d3s_FreeCache(void);
 #if !defined(REBREW_GOLD)
 char* d3sm_CreateMap(int* floor, int n, int mode);
 #endif
-void d3snd_Shutdown(void);
+void sb_Exit(void);
 void d3snd_StopTrackedVoices(void);
 void d3sndw_Exit(void);
 int ecmd_SetPos(char** objectRef, int* posX, int* posY, int* posZ);
@@ -134,14 +134,14 @@ int m_UnlinkAndFreeNode(char* a);
 int main_CreateGameWindowAndDevice(int topmost);
 int main_InitRuntime(void);
 int sfx_OpenDigOutput(int* out, int channels, int bits, int rate);
-int msx_ReleaseWaveDriver(int* waveDriver);
+int sfx_CloseDigOutput(int* waveDriver);
 int sb_Init(int id, int count, int a, int b, int c);
-int sb_ReleaseSampleBank(char* a0);
-int sbs_RemoveSetSamples(char* set, char* name);
+int sb_UnloadSampleBank(char* a0);
+int sbs_DeleteSampleFromVariation(char* set, char* name);
 int shp_Convert24To16(char* raw);
 int shp_Convert8To16(char* raw);
 char* shp_EncodeSpriteBlock(int a1, int a2, int width, int height, int a5, unsigned char a8, int a7);
-void snd_ReleaseAllSampleBanks(void);
+void sb_UnloadAll(void);
 extern char str_ch_Create_Character[20];
 int tr_startup(unsigned short count);
 void tr_shutdown(void);

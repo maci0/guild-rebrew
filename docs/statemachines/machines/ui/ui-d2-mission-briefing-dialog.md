@@ -74,23 +74,23 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not running | enter |  | Page 1 start | A special mission starts. Running voices are stopped and the briefing form opens. | `page = 1` | `d3snd_StopTrackedVoices` `d2_LoadForm` `d2_CenterDialogWindows` `io_AppendText` `d2_GetWindowListItem` | `d2_ShowMissionSuccessCongrats:10` |
 | 1 | Page 1 start | automatic | `sound_ready && !voice_started` | Page 2 start | Sound is on but the narration for page 1 did not start, so the page is passed over at once. | `page = 2` |  | `d2_ShowMissionSuccessCongrats:20` |
-| 2 | Page 1 start | automatic |  | Page 1 shown | Page 1 of the general mission introduction appears and its narration starts. |  | `sbs_IsReady` `d3snd_PlaySoundEffect` `sb_CheckVoicePlaying` | `d2_ShowMissionSuccessCongrats:18` |
-| 3 | Page 1 shown | skip |  | Page 2 start | The player presses the continue button. The narration is cut off and the next page follows. | `page = 2` | `sb_StopVoice` | `d2_ShowMissionSuccessCongrats:23` |
+| 2 | Page 1 start | automatic |  | Page 1 shown | Page 1 of the general mission introduction appears and its narration starts. |  | `sbs_IsInitialized` `d3snd_PlaySoundEffect` `sb_IsSamplePlaying` | `d2_ShowMissionSuccessCongrats:18` |
+| 3 | Page 1 shown | skip |  | Page 2 start | The player presses the continue button. The narration is cut off and the next page follows. | `page = 2` | `sb_Stop` | `d2_ShowMissionSuccessCongrats:23` |
 | 4 | Page 1 shown | voice-end | `sound_ready` | Page 2 start | The narrator has finished page 1 and the next page follows. | `page = 2` |  | `d2_ShowMissionSuccessCongrats:29` |
 | 5 | Page 1 shown | timeout | `!sound_ready` | Page 2 start | Without sound the page was shown for 0xfa game ticks and the next page follows. | `page = 2` |  | `d2_ShowMissionSuccessCongrats:41` |
 | 6 | Page 2 start | automatic | `sound_ready && !voice_started` | Page 3 start | Sound is on but the narration for page 2 did not start, so the page is passed over at once. | `page = 3` |  | `d2_ShowMissionSuccessCongrats:48` |
-| 7 | Page 2 start | automatic |  | Page 2 shown | Page 2 of the general mission introduction appears and its narration starts. |  | `sbs_IsReady` `d3snd_PlaySoundEffect` `sb_CheckVoicePlaying` | `d2_ShowMissionSuccessCongrats:46` |
-| 8 | Page 2 shown | skip |  | Page 3 start | The player presses the continue button. The narration is cut off and the next page follows. | `page = 3` | `sb_StopVoice` | `d2_ShowMissionSuccessCongrats:51` |
+| 7 | Page 2 start | automatic |  | Page 2 shown | Page 2 of the general mission introduction appears and its narration starts. |  | `sbs_IsInitialized` `d3snd_PlaySoundEffect` `sb_IsSamplePlaying` | `d2_ShowMissionSuccessCongrats:46` |
+| 8 | Page 2 shown | skip |  | Page 3 start | The player presses the continue button. The narration is cut off and the next page follows. | `page = 3` | `sb_Stop` | `d2_ShowMissionSuccessCongrats:51` |
 | 9 | Page 2 shown | voice-end | `sound_ready` | Page 3 start | The narrator has finished page 2 and the next page follows. | `page = 3` |  | `d2_ShowMissionSuccessCongrats:57` |
 | 10 | Page 2 shown | timeout | `!sound_ready` | Page 3 start | Without sound the page was shown for 0xfa game ticks and the next page follows. | `page = 3` |  | `d2_ShowMissionSuccessCongrats:69` |
 | 11 | Page 3 start | automatic | `sound_ready && !voice_started` | Page 4 start | Sound is on but the narration for page 3 did not start, so the page is passed over at once. | `page = 4` |  | `d2_ShowMissionSuccessCongrats:76` |
-| 12 | Page 3 start | automatic |  | Page 3 shown | Page 3 of the general mission introduction appears and its narration starts. |  | `sbs_IsReady` `d3snd_PlaySoundEffect` `sb_CheckVoicePlaying` | `d2_ShowMissionSuccessCongrats:74` |
-| 13 | Page 3 shown | skip |  | Page 4 start | The player presses the continue button. The narration is cut off and the next page follows. | `page = 4` | `sb_StopVoice` | `d2_ShowMissionSuccessCongrats:79` |
+| 12 | Page 3 start | automatic |  | Page 3 shown | Page 3 of the general mission introduction appears and its narration starts. |  | `sbs_IsInitialized` `d3snd_PlaySoundEffect` `sb_IsSamplePlaying` | `d2_ShowMissionSuccessCongrats:74` |
+| 13 | Page 3 shown | skip |  | Page 4 start | The player presses the continue button. The narration is cut off and the next page follows. | `page = 4` | `sb_Stop` | `d2_ShowMissionSuccessCongrats:79` |
 | 14 | Page 3 shown | voice-end | `sound_ready` | Page 4 start | The narrator has finished page 3 and the next page follows. | `page = 4` |  | `d2_ShowMissionSuccessCongrats:85` |
 | 15 | Page 3 shown | timeout | `!sound_ready` | Page 4 start | Without sound the page was shown for 0xfa game ticks and the next page follows. | `page = 4` |  | `d2_ShowMissionSuccessCongrats:97` |
 | 16 | Page 4 start | automatic | `sound_ready && !voice_started` | Closed | Sound is on but the mission narration did not start, so the briefing ends at once. | `page = 0` |  | `d2_ShowMissionSuccessCongrats:107` |
-| 17 | Page 4 start | automatic |  | Page 4 shown | The last page shows the goal of this mission and its own narration starts. |  | `sbs_IsReady` `sprintf` `d3snd_PlaySoundEffect` `sb_CheckVoicePlaying` | `d2_ShowMissionSuccessCongrats:104` |
-| 18 | Page 4 shown | skip |  | Closed | The player presses the continue button and the briefing ends. | `page = 0` | `sb_StopVoice` `d2_DestroyForm` | `d2_ShowMissionSuccessCongrats:115` |
+| 17 | Page 4 start | automatic |  | Page 4 shown | The last page shows the goal of this mission and its own narration starts. |  | `sbs_IsInitialized` `sprintf` `d3snd_PlaySoundEffect` `sb_IsSamplePlaying` | `d2_ShowMissionSuccessCongrats:104` |
+| 18 | Page 4 shown | skip |  | Closed | The player presses the continue button and the briefing ends. | `page = 0` | `sb_Stop` `d2_DestroyForm` | `d2_ShowMissionSuccessCongrats:115` |
 | 19 | Page 4 shown | voice-end | `sound_ready` | Closed | The mission narration has finished and the briefing ends. | `page = 0` | `d2_DestroyForm` | `d2_ShowMissionSuccessCongrats:111` |
 | 20 | Page 4 shown | timeout | `!sound_ready` | Closed | Without sound the mission page was shown for 0xfa game ticks and the briefing ends. | `page = 0` | `d2_DestroyForm` | `d2_ShowMissionSuccessCongrats:129` |
 
@@ -100,15 +100,15 @@ stateDiagram-v2
 | --- | --- | --- |
 | `enter` | d2_ShowMissionSuccessCongrats(mission, loopFlags) | The game calls this function to open the screen. |
 | `skip` | Skip button | d2_DialogButtonAction is not -1 and d2_CurrentElementId is the list item of text 0x7d. |
-| `voice-end` | Voice line finished | sb_CheckVoicePlaying returns 0. |
+| `voice-end` | Voice line finished | sb_IsSamplePlaying returns 0. |
 | `timeout` | 0xfa ticks elapsed | gm_GameTicks reached the start tick plus 0xfa. |
 
 ## Variables
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `sound_ready` | input | bool | 1 |  | sbs_IsReady() is nonzero. |
-| `voice_started` | input | bool | 1 |  | sb_CheckVoicePlaying is true right after d3snd_PlaySoundEffect. |
+| `sound_ready` | input | bool | 1 |  | sbs_IsInitialized() is nonzero. |
+| `voice_started` | input | bool | 1 |  | sb_IsSamplePlaying is true right after d3snd_PlaySoundEffect. |
 | `page` | output | int | 0 | 0..4 | Page being shown, 0 when not running. |
 
 ## Sources

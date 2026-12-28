@@ -8173,7 +8173,7 @@ write_sale_result:
 	return 0;
 #else
 	extern void io_FormatTextBuffer(char*, int, ...);
-	extern int sb_PlayVoice();
+	extern int sb_PlayByName();
 
 	int target_id;
 	short* lager;
@@ -8513,7 +8513,7 @@ notify_local_seller:
 				*(int*) (cmd + 0x23)
 			);
 			d2_ShowStatusBanner(log_buffer);
-			sb_PlayVoice(0, "RollenKurz_s_01", 1, 0x3f, 0x7f, 0, 0);
+			sb_PlayByName(0, "RollenKurz_s_01", 1, 0x3f, 0x7f, 0, 0);
 		}
 	}
 	if (result != (uchar*) 0) {

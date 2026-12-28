@@ -264,7 +264,7 @@
       "calls": [
         "io_AcquireKeyboard",
         "io_AcquireMouse",
-        "msx_ReleaseAllDrivers",
+        "sfx_TempReleaseAllDigOutputs",
         "SetWindowPos"
       ],
       "doc": "The player switched to another program: the devices and sound drivers are released, the game timer is paused and the window is moved to the bottom.",
@@ -286,7 +286,7 @@
       "event": "focus-gained",
       "calls": [
         "d3_TestCooperativeLevel",
-        "msx_ReacquireAllWaveDrivers",
+        "sfx_ReacquireAllDigOutputs",
         "io_AcquireKeyboard",
         "io_AcquireMouse"
       ],

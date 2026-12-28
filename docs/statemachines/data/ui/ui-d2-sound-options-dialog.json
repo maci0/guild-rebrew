@@ -98,9 +98,9 @@
       "calls": [
         "sb_SetMasterVolume",
         "SetMasterVolume",
-        "sb_PlayVoice"
+        "sb_PlayByName"
       ],
-      "doc": "The mixer volumes follow the sliders and a test sample lets the player hear the music level. The flag holds the handle sb_PlayVoice returns, so later frames retry the sample only if that handle was 0.",
+      "doc": "The mixer volumes follow the sliders and a test sample lets the player hear the music level. The flag holds the handle sb_PlayByName returns, so later frames retry the sample only if that handle was 0.",
       "src": "d2_ShowSoundOptions:93"
     },
     {

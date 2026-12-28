@@ -153,7 +153,7 @@
         "ambient_driver = 1"
       ],
       "calls": [
-        "msx_ReleaseWaveDriver"
+        "sfx_CloseDigOutput"
       ],
       "doc": "Only the track driver is released. The ambient driver stays open.",
       "src": "msx_InitDrivers:13"
@@ -224,8 +224,8 @@
         "ambient_driver = 0"
       ],
       "calls": [
-        "msx_CloseAllStreams",
-        "msx_ReleaseWaveDriver"
+        "sfx_CloseAllStreams",
+        "sfx_CloseDigOutput"
       ],
       "src": "msx_ShutdownDrivers:3",
       "doc": "The game closes the music system: all streams are closed and both drivers released."
@@ -240,8 +240,8 @@
         "ambient_driver = 0"
       ],
       "calls": [
-        "msx_CloseAllStreams",
-        "msx_ReleaseWaveDriver"
+        "sfx_CloseAllStreams",
+        "sfx_CloseDigOutput"
       ],
       "src": "msx_ShutdownDrivers:3",
       "doc": "Shutdown after a failed start releases whatever driver is still open."
@@ -258,7 +258,7 @@
     }
   ],
   "notes": [
-    "msx_ShutdownDrivers calls msx_CloseAllStreams only when the track driver is open.",
+    "msx_ShutdownDrivers calls sfx_CloseAllStreams only when the track driver is open.",
     "msx_ShutdownDrivers does not wait for the thread. The thread may still be inside msx_UpdateTracks while the drivers are released; msx_UpdateTracks returns at once when msx_TrackDriver is 0.",
     "After a failed init no thread exists, so nothing deletes the critical section."
   ]

@@ -122,13 +122,13 @@ typedef char check_script_Storage_evt_ScriptErrorLog_off[offsetof(SCRIPT_STORAGE
 extern SCRIPT_STORAGE script_Storage;
 
 typedef struct SB_STORAGE {
-	char sb_NullSampleBank[324];
+	char sb_DummyHSAMPLEBANK[324];
 	unsigned char reserved_144[28];
-	char sb_LogBuffer[256];
+	char errBuf[256];
 } SB_STORAGE;
 typedef char check_sb_Storage_size[sizeof(SB_STORAGE) == 608 ? 1 : -1];
-typedef char check_sb_Storage_sb_NullSampleBank_off[offsetof(SB_STORAGE, sb_NullSampleBank) == 0 ? 1 : -1];
-typedef char check_sb_Storage_sb_LogBuffer_off[offsetof(SB_STORAGE, sb_LogBuffer) == 352 ? 1 : -1];
+typedef char check_sb_Storage_sb_DummyHSAMPLEBANK_off[offsetof(SB_STORAGE, sb_DummyHSAMPLEBANK) == 0 ? 1 : -1];
+typedef char check_sb_Storage_errBuf_off[offsetof(SB_STORAGE, errBuf) == 352 ? 1 : -1];
 extern SB_STORAGE sb_Storage;
 
 typedef struct PATH_WALKSTATE {

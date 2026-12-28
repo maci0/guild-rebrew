@@ -311,7 +311,7 @@
         "close_levels = nested_loop ? 2 : 1"
       ],
       "calls": [
-        "sb_PlayVoice",
+        "sb_PlayByName",
         "d3_SetObjectPosition",
         "d3_SetObjectAngle"
       ],
@@ -327,7 +327,7 @@
         "close_levels = nested_loop ? 2 : 1"
       ],
       "calls": [
-        "sb_PlayVoice",
+        "sb_PlayByName",
         "d3_SetObjectPosition",
         "d3_SetObjectAngle"
       ],
@@ -491,7 +491,7 @@
       "event": "right-click",
       "guard": "world_input",
       "calls": [
-        "sb_PlayVoice",
+        "sb_PlayByName",
         "sv_ResetSelectionState"
       ],
       "doc": "In the town a right click plays the click sound when something was selected and clears the selection.",

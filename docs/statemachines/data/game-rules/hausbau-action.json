@@ -503,7 +503,7 @@
         "cm_RequestChangeAttribute",
         "io_FormatTextBuffer",
         "he_MessageBoxQuickjump",
-        "sb_PlayVoice",
+        "sb_PlayByName",
         "cm_RequestSysMessage",
         "sim_PriorityUpdate",
         "he_FreeAction"

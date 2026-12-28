@@ -68,8 +68,8 @@ stateDiagram-v2
 | 6 | First speech | right-click |  | Message | The player has seen enough. |  | `d2_ShowMessageBox` | `cut_RunPleiteCutscene:44` |
 | 7 | Rain | right-click |  | Message | The player has seen enough. |  | `d2_ShowMessageBox` | `cut_RunPleiteCutscene:47` |
 | 8 | Second speech | right-click |  | Message | The player has seen enough. |  | `d2_ShowMessageBox` | `cut_RunPleiteCutscene:52` |
-| 9 | Message | read | `single` | Game over | The scene is torn down, the family head's health is set to 0 and the game is left for the main menu. | `game_over = 1` | `cut_FadeToBlack` `evt_StopScriptIfActive` `cut_WaitForScript` `d3_DestroySkyLayer` `d3_DestroySceneRain` `cut_CleanupCutscene` `d3snd_StopTrackedVoices` `sb_ReleaseSampleBank` `msx_RestoreMusicIfAllowed` `main_ExitToFrameHandler` | `cut_RunPleiteCutscene:78` |
-| 10 | Message | read |  | Property dissolved | The scene is torn down and house and goods of the family are sold off. | `game_over = 1` | `cut_FadeToBlack` `evt_StopScriptIfActive` `cut_WaitForScript` `d3_DestroySkyLayer` `d3_DestroySceneRain` `cut_CleanupCutscene` `d3snd_StopTrackedVoices` `sb_ReleaseSampleBank` `msx_RestoreMusicIfAllowed` `gm_LiquidateEntityAssets` | `cut_RunPleiteCutscene:82` |
+| 9 | Message | read | `single` | Game over | The scene is torn down, the family head's health is set to 0 and the game is left for the main menu. | `game_over = 1` | `cut_FadeToBlack` `evt_StopScriptIfActive` `cut_WaitForScript` `d3_DestroySkyLayer` `d3_DestroySceneRain` `cut_CleanupCutscene` `d3snd_StopTrackedVoices` `sb_UnloadSampleBank` `msx_RestoreMusicIfAllowed` `main_ExitToFrameHandler` | `cut_RunPleiteCutscene:78` |
+| 10 | Message | read |  | Property dissolved | The scene is torn down and house and goods of the family are sold off. | `game_over = 1` | `cut_FadeToBlack` `evt_StopScriptIfActive` `cut_WaitForScript` `d3_DestroySkyLayer` `d3_DestroySceneRain` `cut_CleanupCutscene` `d3snd_StopTrackedVoices` `sb_UnloadSampleBank` `msx_RestoreMusicIfAllowed` `gm_LiquidateEntityAssets` | `cut_RunPleiteCutscene:82` |
 
 ## Events
 

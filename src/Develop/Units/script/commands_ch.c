@@ -48,7 +48,7 @@ void d3_TransformDirection(char*, float*, float*);
 void d3_SetObjectAngle(void*, float*);
 void d3_SetObjectPosition(void*, float*);
 int ch_QueuePlayAnimation(char* e, char* name, int param);
-SOUND_VOICE* sb_PrepareVoice(int a, int b);
+SOUND_VOICE* sb_GetHandle(int a, int b);
 char* ch_CreateQueuedAction(char*, void (*)(), unsigned char, int, ...);
 EVT_SCRIPT_RECORD* evt_LoadGfxScript(const char* name);
 void evt_CallScriptFunction(char*, int, int);
@@ -313,7 +313,7 @@ void PlayEntitySound(char* cmd)
 	SOUND_VOICE* r;
 
 	e = *(char**) (cmd + 0x14);
-	r = sb_PrepareVoice(0, (int) (cmd + 0x130));
+	r = sb_GetHandle(0, (int) (cmd + 0x130));
 	if (r != 0) {
 		if (d3_CurrentFloor != 0) {
 			d3snd_PlayOnce((char*) r, *(void**) (e + 0x34), 0x7f, 3000.0f);

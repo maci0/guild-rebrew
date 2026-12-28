@@ -110,7 +110,7 @@
       ],
       "calls": [
         "d3_SpawnBombObject",
-        "sb_PlayVoice",
+        "sb_PlayByName",
         "gm_FindEntityActiveItem",
         "cm_RequestChangeAttribute"
       ],
@@ -123,7 +123,7 @@
       "event": "release",
       "calls": [
         "d3_SpawnBombObject",
-        "sb_PlayVoice"
+        "sb_PlayByName"
       ],
       "src": "cut_FinishBombThrow:9",
       "doc": "The bomb is thrown."

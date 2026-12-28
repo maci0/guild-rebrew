@@ -14,7 +14,7 @@
       "basis": "source"
     },
     {
-      "function": "msx_InitAIL",
+      "function": "sfx_Init",
       "module": "GOLDTL",
       "va": "0x0042a080",
       "basis": "source"
@@ -38,7 +38,7 @@
       "basis": "source"
     },
     {
-      "function": "sb_AllocVoice",
+      "function": "sb_GetFreePlaybackHandle",
       "module": "GOLDTL",
       "va": "0x004229b0",
       "basis": "source"
@@ -109,7 +109,7 @@
     {
       "id": "msx-ail-lifecycle",
       "label": "Miles Sound System startup flag",
-      "doc": "msx_Initialized guards every msx wrapper around the Miles Sound System (AIL). msx_InitAIL sets it to -1 after AIL_startup and msx_ShutdownAIL clears it after closing all streams, samples and wave drivers.",
+      "doc": "msx_Initialized guards every msx wrapper around the Miles Sound System (AIL). sfx_Init sets it to -1 after AIL_startup and sfx_Exit clears it after closing all streams, samples and wave drivers.",
       "machine": "msx-ail-lifecycle"
     },
     {
@@ -139,7 +139,7 @@
     {
       "id": "sb-sample-bank",
       "label": "Sound effect sample bank",
-      "doc": "One sample bank (.sbf file) in the list at sb_BankListHead. sb_LoadSampleBank reads the bank header and its sample slots once and counts further loads of the same path as references; sb_ReleaseSampleBank drops one reference and frees the bank with the last one.",
+      "doc": "One sample bank (.sbf file) in the list at sb_BankListHead. sb_LoadSampleBank reads the bank header and its sample slots once and counts further loads of the same path as references; sb_UnloadSampleBank drops one reference and frees the bank with the last one.",
       "machine": "sb-sample-bank"
     }
   ],

@@ -174,7 +174,7 @@
       "doc": "The challenged player sees who demands the duel and has two hours to answer. Popup built: voice sample NeueMessage_s_01 unless gm_InWorldHud == 2, text 0x1d6c, portrait tile of the challenger, text 0x1d6b. Start time = now, due_time = now + 2 hours, action_state++.",
       "calls": [
         "d2_CreateActionPopupSlot",
-        "sb_PlayVoice",
+        "sb_PlayByName",
         "d2_SetForm",
         "io_AppendText",
         "d2_BuildPersonStatusDesc",

@@ -63,7 +63,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "sb_PrepareVoice returned a voice with sample data."
+      "doc": "sb_GetHandle returned a voice with sample data."
     },
     {
       "name": "sel",
@@ -195,8 +195,8 @@
         "hint = 0"
       ],
       "calls": [
-        "sb_PrepareVoice",
-        "d3snd_SetVoiceFlag0x10",
+        "sb_GetHandle",
+        "sb_LockSample",
         "strncpy"
       ],
       "doc": "A is idle: its old voice is unflagged and a fresh voice for the sample is prepared and reserved.",
@@ -211,8 +211,8 @@
         "hint = 0"
       ],
       "calls": [
-        "sb_PrepareVoice",
-        "d3snd_SetVoiceFlag0x10"
+        "sb_GetHandle",
+        "sb_LockSample"
       ],
       "doc": "A was idle but the sample could not be prepared. The old voice was already unflagged; the slot's voice pointer holds the failed result.",
       "src": "d3sndw_GetHandleForWaterSound:23"
@@ -245,8 +245,8 @@
         "hint = 0"
       ],
       "calls": [
-        "sb_PrepareVoice",
-        "d3snd_SetVoiceFlag0x10",
+        "sb_GetHandle",
+        "sb_LockSample",
         "strncpy"
       ],
       "doc": "A is idle: a fresh voice for the sample is prepared in A.",
@@ -260,8 +260,8 @@
         "sel = 0"
       ],
       "calls": [
-        "sb_PrepareVoice",
-        "d3snd_SetVoiceFlag0x10"
+        "sb_GetHandle",
+        "sb_LockSample"
       ],
       "doc": "A was idle but the sample could not be prepared. B is not tried. The old voice was already unflagged; the slot's voice pointer holds the failed result.",
       "src": "d3sndw_GetHandleForWaterSound:45"
@@ -292,8 +292,8 @@
         "hint = 1"
       ],
       "calls": [
-        "sb_PrepareVoice",
-        "d3snd_SetVoiceFlag0x10",
+        "sb_GetHandle",
+        "sb_LockSample",
         "strncpy"
       ],
       "doc": "B is idle: a fresh voice for the sample is prepared in B.",
@@ -307,8 +307,8 @@
         "sel = 0"
       ],
       "calls": [
-        "sb_PrepareVoice",
-        "d3snd_SetVoiceFlag0x10"
+        "sb_GetHandle",
+        "sb_LockSample"
       ],
       "doc": "B was idle but the sample could not be prepared. The old voice was already unflagged; the slot's voice pointer holds the failed result.",
       "src": "d3sndw_GetHandleForWaterSound:89"

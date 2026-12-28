@@ -232,7 +232,7 @@
         "gfx_Clear",
         "d2_SetBackdropResource",
         "d2_AddWindowScrollButtons",
-        "sb_PlayVoice"
+        "sb_PlayByName"
       ],
       "doc": "The balance scroll is filled line by line and shown to the player. Releases the first fade sprite, starts the fade with mode 10 and builds all report lines before the loop."
     },

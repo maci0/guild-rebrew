@@ -257,7 +257,7 @@ extern int gm_AllEntitiesControllable;
 #endif
 extern char d3_CurrentSeason;
 int d3_InflateObjectTree(int);
-int sb_PlayVoice(int, int, int, int, int, int, int);
+int sb_PlayByName(int, int, int, int, int, int, int);
 int evt_FindScriptById(int);
 int evt_LoadGfxScript(char*);
 void evt_CallScriptFunction(int, int, ...);
@@ -2721,7 +2721,7 @@ void gm_HandleHausbau(char* action_record)
 							(char*) ((int) "_NACHRICHTEN_HS_49")
 						);
 					}
-					sb_PlayVoice((int) d3snd_SystemSampleBank, ((int) "NeuesGebaeude_s"), 1, 0x3f, 0x7f, 0, 0);
+					sb_PlayByName((int) d3snd_SystemSampleBank, ((int) "NeuesGebaeude_s"), 1, 0x3f, 0x7f, 0, 0);
 				}
 				owner_kind_or_building_type =
 					((GM_SLOT_TABLE_KIND*) ((char*) spiel_ActorSlots.gm_EntitySlotTable +

@@ -70,8 +70,8 @@ typedef struct Slot_419990 {
 	char pad[0x50];
 } Slot_419990;
 
-void sb_StopVoice(void*, int);
-int sb_CheckVoicePlaying(char*);
+void sb_Stop(void*, int);
+int sb_IsSamplePlaying(char*);
 
 extern float d3_UnitAxisVectors[3];
 
@@ -79,12 +79,12 @@ extern float d3_UnitAxisVectors[3];
 float* __stdcall D3DXMatrixTranspose(float*, const float*);
 #endif
 void d3_TransformPoint(char*, char*, float*);
-void sb_SetVoicePan(void*, int);
-void sb_SetVoiceVolume(char*, int);
+void sb_SetPan(void*, int);
+void sb_SetVolume(char*, int);
 
-char* sb_PrepareVoice(int, char*);
+char* sb_GetHandle(int, char*);
 void d3snd_Play(char*, int, int, int);
-int sb_StartVoice(char* o, int a, int b);
+int sb_Play(char* o, int a, int b);
 int _crt_locked_call4a(void*, int, int, void*);
 unsigned int vfs_GetByte(int*);
 unsigned int vfs_FlushStream(int, int);
@@ -100,7 +100,7 @@ unsigned char d3_GetFloorHeight(
 	float* radius
 );
 float* __stdcall D3DXMatrixTranspose(float* matrix, const float* camera);
-char* sb_PlayVoice(char* bank, char* name, int loop, int pan, int vol, int a, int b);
+char* sb_PlayByName(char* bank, char* name, int loop, int pan, int vol, int a, int b);
 
 int d3snd_SourceCount = 10;
 float d3sndw_WaterRanges[6] = {0.0f, 30.0f, 25.0f, 20.0f, 15.0f, 10.0f};
@@ -268,7 +268,7 @@ SOUND_SOURCE* d3snd_AttachSoundH(char* voice, char* objekt, int volume, float ra
 	if (voice != 0 && objekt != 0 && *(SOUND_SOURCE**) (objekt + sound_objekt_link_offset) == 0) {
 		source = d3snd_GetFreeSampleHandle();
 		if (source != 0 && *(char**) (voice + 4) != 0) {
-			d3snd_SetVoiceFlag0x10((int*) voice, 1);
+			sb_LockSample((int*) voice, 1);
 			strncpy(source->name, *(char**) (voice + 4) + 4, 50);
 			source->objekt = objekt;
 			*(SOUND_SOURCE**) (objekt + sound_objekt_link_offset) = source;
@@ -295,7 +295,7 @@ int d3snd_AttachNamedObjectSound(int sample_name, int object_name, int volume, i
 	sound_source_handle = 0;
 	scene_object = d3_FindSceneObject(0, 0x140, 0, (char*) object_name);
 	if (scene_object != 0) {
-		voice = sb_PrepareVoice(0, (char*) sample_name);
+		voice = sb_GetHandle(0, (char*) sample_name);
 		if (voice != 0) {
 			sound_source_handle =
 				((int (*)(void*, void*, int, int)) d3snd_AttachSoundH)(voice, scene_object, volume, range_bits);
@@ -314,9 +314,9 @@ void d3snd_DestroySample(SOUND_SOURCE* source)
 	char* p = (char*) source;
 
 	if (*(void**) (p + 0x34) != 0) {
-		sb_StopVoice(*(int**) (p + 0x34), 0);
+		sb_Stop(*(int**) (p + 0x34), 0);
 		*(int*) (*(char**) (p + 0x34) + 0x14) |= 8;
-		d3snd_SetVoiceFlag0x10(*(int**) (p + 0x34), 0);
+		sb_LockSample(*(int**) (p + 0x34), 0);
 		*(int*) (p + 0x34) = 0;
 	}
 	if (*(void**) (p + 0x38) != 0) {
@@ -333,9 +333,9 @@ void d3snd_DestroySample(SOUND_SOURCE* source)
 	char* p = (char*) source;
 
 	if (*(char**) (p + 0x34) != 0) {
-		sb_StopVoice(*(char**) (p + 0x34), 0);
+		sb_Stop(*(char**) (p + 0x34), 0);
 		*(int*) (*(char**) (p + 0x34) + 0x14) |= 8;
-		d3snd_SetVoiceFlag0x10(*(int**) (p + 0x34), 0);
+		sb_LockSample(*(int**) (p + 0x34), 0);
 		*(char**) (p + 0x34) = 0;
 	}
 	if (*(char**) (p + 0x38) != 0) {
@@ -387,17 +387,17 @@ void d3snd_MotionUpdate(void)
 			if (tp_SoundSources[i].voice == 0) {
 				continue;
 			}
-			sb_StopVoice(tp_SoundSources[i].voice, 0);
+			sb_Stop(tp_SoundSources[i].voice, 0);
 			*(unsigned int*) (tp_SoundSources[i].voice + 0x14) |= 8;
 			if (tp_SoundSources[i].keepVoice == 0) {
-				d3snd_SetVoiceFlag0x10((int*) tp_SoundSources[i].voice, 0);
+				sb_LockSample((int*) tp_SoundSources[i].voice, 0);
 				tp_SoundSources[i].voice = 0;
 			}
 			continue;
 		}
 		d3snd_CalcVolume(&tp_SoundSources[i]);
 		d3snd_CalcPanning(&tp_SoundSources[i]);
-		if (tp_SoundSources[i].voice == 0 || sb_CheckVoicePlaying(tp_SoundSources[i].voice) != 0) {
+		if (tp_SoundSources[i].voice == 0 || sb_IsSamplePlaying(tp_SoundSources[i].voice) != 0) {
 			continue;
 		}
 		tp_SoundSources[i].idleCounter++;
@@ -406,7 +406,7 @@ void d3snd_MotionUpdate(void)
 				d3snd_DestroySample(&tp_SoundSources[i]);
 			}
 			else {
-				d3snd_SetVoiceFlag0x10((int*) tp_SoundSources[i].voice, 0);
+				sb_LockSample((int*) tp_SoundSources[i].voice, 0);
 				*(unsigned int*) (tp_SoundSources[i].voice + 0x14) |= 8;
 				tp_SoundSources[i].voice = 0;
 			}
@@ -469,7 +469,7 @@ void d3snd_CalcPanning(SOUND_SOURCE* srcArg)
 	dir[0] = pos[0] - *(float*) ((d3_ActiveCamera) + 0x4c);
 	dir[1] = pos[1] - *(float*) ((d3_ActiveCamera) + 0x50);
 	dir[2] = pos[2] - *(float*) ((d3_ActiveCamera) + 0x54);
-	sb_SetVoicePan(*(void**) (src + 0x34), (sin(d3_SignedPlanarAngle(dir, fwd)) * 63.5 + 63.0));
+	sb_SetPan(*(void**) (src + 0x34), (sin(d3_SignedPlanarAngle(dir, fwd)) * 63.5 + 63.0));
 }
 
 /* ADDRESS: GOLDDETL 0x00416e10 */
@@ -502,8 +502,8 @@ void d3snd_CalcVolume(SOUND_SOURCE* source)
 	}
 	if (volume > 5) {
 		if (source->voice != 0) {
-			sb_SetVoiceVolume(source->voice, volume);
-			if (sb_CheckVoicePlaying(source->voice) == 0 && source->playbackControl == 0) {
+			sb_SetVolume(source->voice, volume);
+			if (sb_IsSamplePlaying(source->voice) == 0 && source->playbackControl == 0) {
 				source->idleCounter = 0;
 				if (source->replay != 0) {
 					*(int*) (source->voice + 0x14) &= ~8;
@@ -514,22 +514,22 @@ void d3snd_CalcVolume(SOUND_SOURCE* source)
 			}
 		}
 		else {
-			source->voice = sb_PrepareVoice(0, (char*) source);
+			source->voice = sb_GetHandle(0, (char*) source);
 			if (source->voice != 0) {
-				d3snd_SetVoiceFlag0x10((int*) source->voice, 1);
+				sb_LockSample((int*) source->voice, 1);
 				*(int*) (source->voice + 0xc) = source->playbackControl;
 				*(int*) (source->voice + 0x18) = source->replay;
-				sb_SetVoiceVolume(source->voice, volume);
-				sb_SetVoiceLoopCount((int*) source->voice, source->playbackControl);
+				sb_SetVolume(source->voice, volume);
+				sb_SetLoopCount((int*) source->voice, source->playbackControl);
 				d3snd_Play((char*) source, 0, source->playbackControl, source->replay);
 			}
 		}
 	}
 	else if (source->voice != 0) {
-		sb_SetVoiceVolume(source->voice, volume);
-		sb_StopVoice(source->voice, 0);
+		sb_SetVolume(source->voice, volume);
+		sb_Stop(source->voice, 0);
 		if (source->keepVoice == 0) {
-			d3snd_SetVoiceFlag0x10((int*) source->voice, 0);
+			sb_LockSample((int*) source->voice, 0);
 			source->voice = 0;
 		}
 	}
@@ -552,14 +552,14 @@ void d3snd_Play(char* source, int fade_in, int loop_count, int repeat_interval)
 	}
 	((SOUND_VOICE*) sound_source->voice)->loop_count = loop_count;
 	sound_source->playbackControl = loop_count;
-	sb_SetVoiceLoopCount((int*) sound_source->voice, loop_count);
+	sb_SetLoopCount((int*) sound_source->voice, loop_count);
 	sound_source->replay = repeat_interval;
 	if (sound_source->keepVoice == 0) {
-		sb_StartVoice(sound_source->voice, fade_in, repeat_interval);
+		sb_Play(sound_source->voice, fade_in, repeat_interval);
 		sound_source->idleCounter = 0;
 		return;
 	}
-	sb_ResumeOrStartVoice((int*) sound_source->voice);
+	sb_Resume((int*) sound_source->voice);
 	sound_source->idleCounter = 0;
 }
 
@@ -576,7 +576,7 @@ void d3snd_Stop(char* sound_obj)
 	if (voice == 0) {
 		return;
 	}
-	((void (*)(void*)) sb_StopVoice)(voice);
+	((void (*)(void*)) sb_Stop)(voice);
 }
 
 /* Stores a sound-object control value, resetting the object for a nonzero value. */
@@ -612,7 +612,7 @@ void* d3snd_GetObjectVoiceStatus(char* sound_obj)
 	if (voice == 0) {
 		return 0;
 	}
-	return (void*) sb_CheckVoicePlaying((char*) voice);
+	return (void*) sb_IsSamplePlaying((char*) voice);
 }
 
 /* ADDRESS: GOLDDETL 0x00417130 */
@@ -636,7 +636,7 @@ int d3snd_PlayOnce(char* voice, void* object, int volume, float range)
 	if (*(int*) (voice + 0x24) == 0) {
 		return 0;
 	}
-	sb_StartVoice(voice, 0, 0);
+	sb_Play(voice, 0, 0);
 	return 1;
 }
 
@@ -792,12 +792,12 @@ unsigned int d3sndw_GetHandleForWaterSound(int sampleIndex, int* cacheSlot)
 		if (!d3snd_GetObjectVoiceStatus((char*) D3_AMBIENT_SLOT_A)) {
 			selected_slot_address = D3_AMBIENT_SLOT_A;
 			if (d3snd_AmbientVoiceSlotA != 0) {
-				d3snd_SetVoiceFlag0x10((int*) d3snd_AmbientVoiceSlotA, 0);
+				sb_LockSample((int*) d3snd_AmbientVoiceSlotA, 0);
 			}
-			voice = (int*) sb_PrepareVoice(0, d3sndw_WaterSounds[sampleIndex]);
+			voice = (int*) sb_GetHandle(0, d3sndw_WaterSounds[sampleIndex]);
 			d3snd_AmbientVoiceSlotA = (int) voice;
 			if (voice != 0 && voice[1] != 0) {
-				d3snd_SetVoiceFlag0x10(voice, 1);
+				sb_LockSample(voice, 1);
 				strncpy((char*) D3_AMBIENT_SLOT_A, (char*) ((int*) d3snd_AmbientVoiceSlotA)[1] + 4, 0x32);
 				*cacheSlot = 0;
 				break;
@@ -814,12 +814,12 @@ unsigned int d3sndw_GetHandleForWaterSound(int sampleIndex, int* cacheSlot)
 		if (!d3snd_GetObjectVoiceStatus((char*) D3_AMBIENT_SLOT_A)) {
 			selected_slot_address = D3_AMBIENT_SLOT_A;
 			if (d3snd_AmbientVoiceSlotA != 0) {
-				d3snd_SetVoiceFlag0x10((int*) d3snd_AmbientVoiceSlotA, 0);
+				sb_LockSample((int*) d3snd_AmbientVoiceSlotA, 0);
 			}
-			voice = (int*) sb_PrepareVoice(0, d3sndw_WaterSounds[sampleIndex]);
+			voice = (int*) sb_GetHandle(0, d3sndw_WaterSounds[sampleIndex]);
 			d3snd_AmbientVoiceSlotA = (int) voice;
 			if (voice != 0 && voice[1] != 0) {
-				d3snd_SetVoiceFlag0x10(voice, 1);
+				sb_LockSample(voice, 1);
 				strncpy((char*) D3_AMBIENT_SLOT_A, (char*) ((int*) d3snd_AmbientVoiceSlotA)[1] + 4, 0x32);
 				*cacheSlot = 0;
 				break;
@@ -836,12 +836,12 @@ unsigned int d3sndw_GetHandleForWaterSound(int sampleIndex, int* cacheSlot)
 		if (!d3snd_GetObjectVoiceStatus((char*) D3_AMBIENT_SLOT_B)) {
 			selected_slot_address = D3_AMBIENT_SLOT_B;
 			if (d3snd_AmbientVoiceSlotB != 0) {
-				d3snd_SetVoiceFlag0x10((int*) d3snd_AmbientVoiceSlotB, 0);
+				sb_LockSample((int*) d3snd_AmbientVoiceSlotB, 0);
 			}
-			voice = (int*) sb_PrepareVoice(0, sample_name);
+			voice = (int*) sb_GetHandle(0, sample_name);
 			d3snd_AmbientVoiceSlotB = (int) voice;
 			if (voice != 0 && voice[1] != 0) {
-				d3snd_SetVoiceFlag0x10(voice, 1);
+				sb_LockSample(voice, 1);
 				strncpy((char*) D3_AMBIENT_SLOT_B, (char*) ((int*) d3snd_AmbientVoiceSlotB)[1] + 4, 0x32);
 				*cacheSlot = 1;
 				break;
@@ -858,12 +858,12 @@ unsigned int d3sndw_GetHandleForWaterSound(int sampleIndex, int* cacheSlot)
 		if (!d3snd_GetObjectVoiceStatus((char*) D3_AMBIENT_SLOT_B)) {
 			selected_slot_address = D3_AMBIENT_SLOT_B;
 			if (d3snd_AmbientVoiceSlotB != 0) {
-				d3snd_SetVoiceFlag0x10((int*) d3snd_AmbientVoiceSlotB, 0);
+				sb_LockSample((int*) d3snd_AmbientVoiceSlotB, 0);
 			}
-			voice = (int*) sb_PrepareVoice(0, d3sndw_WaterSounds[sampleIndex]);
+			voice = (int*) sb_GetHandle(0, d3sndw_WaterSounds[sampleIndex]);
 			d3snd_AmbientVoiceSlotB = (int) voice;
 			if (voice != 0 && voice[1] != 0) {
-				d3snd_SetVoiceFlag0x10(voice, 1);
+				sb_LockSample(voice, 1);
 				strncpy((char*) D3_AMBIENT_SLOT_B, (char*) ((int*) d3snd_AmbientVoiceSlotB)[1] + 4, 0x32);
 				*cacheSlot = 1;
 				break;
@@ -927,13 +927,13 @@ void d3sndw_WaterUpdate(void)
 	else if (d3snd_AmbientLastScene != d3_ActiveScene) {
 		d3snd_AmbientLastScene = d3_ActiveScene;
 		if (d3snd_AmbientVoiceSlotA != 0) {
-			sb_StopVoice((int*) d3snd_AmbientVoiceSlotA, 0);
-			d3snd_SetVoiceFlag0x10((int*) d3snd_AmbientVoiceSlotA, 0);
+			sb_Stop((int*) d3snd_AmbientVoiceSlotA, 0);
+			sb_LockSample((int*) d3snd_AmbientVoiceSlotA, 0);
 			d3snd_AmbientVoiceSlotA = 0;
 		}
 		if (AMBIENT_SLOTS[1].id != 0) {
-			sb_StopVoice((int*) AMBIENT_SLOTS[1].id, 0);
-			d3snd_SetVoiceFlag0x10((int*) AMBIENT_SLOTS[1].id, 0);
+			sb_Stop((int*) AMBIENT_SLOTS[1].id, 0);
+			sb_LockSample((int*) AMBIENT_SLOTS[1].id, 0);
 			AMBIENT_SLOTS[1].id = 0;
 		}
 		return;
@@ -1069,7 +1069,7 @@ void d3sndw_WaterUpdate(void)
 							  ((unsigned int) gm_GameTicks);
 					elapsed -= d3sndw_LastSplash;
 					if (elapsed > 60000 && elapsed < 120000) {
-						sb_PlayVoice(
+						sb_PlayByName(
 							0,
 							d3sndw_WaterSounds[id],
 							1,
@@ -1101,18 +1101,18 @@ void d3sndw_WaterUpdate(void)
 			switch (count) {
 			case 0:
 				if (d3snd_AmbientVoiceSlotA != 0) {
-					sb_StopVoice((int*) d3snd_AmbientVoiceSlotA, 0);
+					sb_Stop((int*) d3snd_AmbientVoiceSlotA, 0);
 				}
 				if (d3snd_AmbientVoiceSlotB != 0) {
-					sb_StopVoice((int*) d3snd_AmbientVoiceSlotB, 0);
+					sb_Stop((int*) d3snd_AmbientVoiceSlotB, 0);
 				}
 				return;
 			case 1:
 				voice = (Voice_419990*) d3sndw_GetHandleForWaterSound(entries[0].id, &which);
 				if (voice != 0) {
 					if (voice->handle != 0) {
-						sb_SetVoiceVolume(voice->handle, entries[0].volume);
-						sb_SetVoicePan((int*) voice->handle, entries[0].pan);
+						sb_SetVolume(voice->handle, entries[0].volume);
+						sb_SetPan((int*) voice->handle, entries[0].pan);
 					}
 					if (d3snd_GetObjectVoiceStatus((char*) voice) == 0) {
 						d3snd_Play((char*) voice, 0, 0, 0);
@@ -1120,7 +1120,7 @@ void d3sndw_WaterUpdate(void)
 				}
 				id = ((Slot_419990*) &d3snd_AmbientVoiceSlotA)[which == 0].id;
 				if (id != 0) {
-					sb_StopVoice((int*) id, 0);
+					sb_Stop((int*) id, 0);
 				}
 			case 2:
 				which = -1;
@@ -1128,8 +1128,8 @@ void d3sndw_WaterUpdate(void)
 					voice = (Voice_419990*) d3sndw_GetHandleForWaterSound(entries[slot_or_entry_index].id, &which);
 					if (voice != 0) {
 						if (voice->handle != 0) {
-							sb_SetVoiceVolume(voice->handle, entries[slot_or_entry_index].volume);
-							sb_SetVoicePan((int*) voice->handle, entries[slot_or_entry_index].pan);
+							sb_SetVolume(voice->handle, entries[slot_or_entry_index].volume);
+							sb_SetPan((int*) voice->handle, entries[slot_or_entry_index].pan);
 						}
 						if (d3snd_GetObjectVoiceStatus((char*) voice) == 0) {
 							d3snd_Play((char*) voice, 0, 0, 0);
@@ -1143,12 +1143,12 @@ void d3sndw_WaterUpdate(void)
 	return;
 stop:
 	if (d3snd_AmbientVoiceSlotA != 0) {
-		sb_StopVoice((int*) d3snd_AmbientVoiceSlotA, 0);
-		(d3snd_SetVoiceFlag0x10((int*) d3snd_AmbientVoiceSlotA, 0), d3snd_AmbientVoiceSlotA = 0);
+		sb_Stop((int*) d3snd_AmbientVoiceSlotA, 0);
+		(sb_LockSample((int*) d3snd_AmbientVoiceSlotA, 0), d3snd_AmbientVoiceSlotA = 0);
 	}
 	if (AMBIENT_SLOTS[1].id != 0) {
-		sb_StopVoice((int*) AMBIENT_SLOTS[1].id, 0);
-		d3snd_SetVoiceFlag0x10((int*) AMBIENT_SLOTS[1].id, 0);
+		sb_Stop((int*) AMBIENT_SLOTS[1].id, 0);
+		sb_LockSample((int*) AMBIENT_SLOTS[1].id, 0);
 		AMBIENT_SLOTS[1].id = 0;
 	}
 }

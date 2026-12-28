@@ -29,7 +29,7 @@ void d2_ShutdownTutorial(void)
 
 	for (i = 0; i < 6; i++) {
 		if (d2_TutorialSampleBanks[i] != 0) {
-			sb_ReleaseSampleBank((char*) d2_TutorialSampleBanks[i]);
+			sb_UnloadSampleBank((char*) d2_TutorialSampleBanks[i]);
 		}
 	}
 	d2_FreeTutorialNodes(d2_TutorialNodeList);

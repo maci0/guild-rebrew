@@ -201,11 +201,11 @@
         "music_on = 0"
       ],
       "calls": [
-        "msx_InitAIL",
+        "sfx_Init",
         "sb_Init",
         "d3snd_Init",
         "d3sndw_Init",
-        "sb_SetSampleBasePath",
+        "sb_SetSampleBankRootPath",
         "sb_LoadSampleBank",
         "main_PreloadSound"
       ],
@@ -221,11 +221,11 @@
         "music_on = music_enabled"
       ],
       "calls": [
-        "msx_InitAIL",
+        "sfx_Init",
         "sb_Init",
         "d3snd_Init",
         "d3sndw_Init",
-        "sb_SetSampleBasePath",
+        "sb_SetSampleBankRootPath",
         "sb_LoadSampleBank",
         "main_PreloadSound"
       ],

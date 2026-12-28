@@ -403,7 +403,7 @@ extern unsigned int d3_AnimCacheBudget;
 /* Shared prototypes */
 void gm_AddTime(void*, int, int, int);
 int d3_SelectSceneContext(int, int);
-void d3snd_Shutdown(void);
+void sb_Exit(void);
 void d3snd_Exit(void);
 void d3sndw_Exit(void);
 void txt_ReleaseTextBanks(void);
@@ -469,7 +469,7 @@ void d2_PositionControl(int, int, int);
 void nt_ConnectTcp(int, int);
 void cm_ResetCommandQueue(void);
 void gm_InitGameData(char*);
-void msx_InitAIL(void);
+void sfx_Init(void);
 int sb_Init(int, int, int, int, int);
 void d3sndw_Init(int);
 int sb_LoadSampleBank(char*, int);
@@ -511,8 +511,8 @@ int gfx_LockSurface(char* s);
 void d2_RenderAllElements(void);
 int gfx_UnlockSurface(void* obj);
 void dd_PresentDrawingBuffer(void);
-void msx_ReacquireAllWaveDrivers(int window, int message);
-int msx_ReleaseAllDrivers(void);
+void sfx_ReacquireAllDigOutputs(int window, int message);
+int sfx_TempReleaseAllDigOutputs(void);
 char dd_EnumerateDisplayModes(int, int, HWND, int);
 void txt_CompileTextResources(char*, int);
 int txt_LoadTextDefinitionList(char*);
@@ -660,7 +660,7 @@ void he_FreeAction(HE_ACTION*);
 void d3_SetObjectAngle(char*, void*);
 void gm_PackGameTime(void*, void*);
 int gm_CalcEntityTaxSlots(unsigned short, int*, int);
-void sb_PlayVoice(char*, char*, int, int, int, int, int);
+void sb_PlayByName(char*, char*, int, int, int, int, int);
 void d2_UpdateScrollPerga(void);
 int gm_CheckAndCollectEntityDebt(void*, int);
 void gm_ResetDynastySlot(int);
@@ -857,14 +857,14 @@ void main_ShutdownGameModules(void)
 	evt_ShutdownScripts();
 	main_CloseFrameRateTimer();
 	if (d3snd_SoundEnabled != 0) {
-		d3snd_Shutdown();
+		sb_Exit();
 		d3snd_Exit();
 	}
 	if (msx_MusicEnabled != 0) {
 		msx_ShutdownDrivers();
 	}
 	if (d3snd_SoundEnabled != 0) {
-		msx_ShutdownAIL();
+		sfx_Exit();
 		d3sndw_Exit();
 	}
 	io_SaveMessageFilterMask();
@@ -988,7 +988,7 @@ LRESULT CALLBACK main_WindowProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lPa
 				);
 			}
 			tb_TimerPaused = 0;
-			msx_ReacquireAllWaveDrivers((int) hWnd, WM_PRIVATE_7E7);
+			sfx_ReacquireAllDigOutputs((int) hWnd, WM_PRIVATE_7E7);
 			io_AcquireKeyboard(1);
 			io_AcquireMouse(1);
 		cleared:
@@ -1003,7 +1003,7 @@ LRESULT CALLBACK main_WindowProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lPa
 		if (active) {
 			io_AcquireKeyboard(0);
 			io_AcquireMouse(0);
-			msx_ReleaseAllDrivers();
+			sfx_TempReleaseAllDigOutputs();
 			tb_TimerPaused = 1;
 		}
 		SetWindowPos(hWnd, HWND_BOTTOM, 0, 0, 0, 0, SWP_NOSIZE | SWP_NOMOVE);
@@ -1018,7 +1018,7 @@ LRESULT CALLBACK main_WindowProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lPa
 	default:
 		return DefWindowProcA(hWnd, uMsg, wParam, lParam);
 	case WM_PRIVATE_7E7:
-		msx_ReacquireWaveDriver((int*) wParam, (int) hWnd, WM_PRIVATE_7E7);
+		sfx_ReacquireDigOutput((int*) wParam, (int) hWnd, WM_PRIVATE_7E7);
 		goto exit0;
 	}
 exit0:
@@ -1083,7 +1083,7 @@ LRESULT CALLBACK main_WindowProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lPa
 			d3_CreateRenderVertexBuffers();
 		resume:
 			tb_TimerPaused = 0;
-			msx_ReacquireAllWaveDrivers((int) hWnd, WM_PRIVATE_7E7);
+			sfx_ReacquireAllDigOutputs((int) hWnd, WM_PRIVATE_7E7);
 			io_AcquireKeyboard(1);
 			io_AcquireMouse(1);
 		cleared:
@@ -1098,7 +1098,7 @@ LRESULT CALLBACK main_WindowProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lPa
 		if (active) {
 			io_AcquireKeyboard(0);
 			io_AcquireMouse(0);
-			msx_ReleaseAllDrivers();
+			sfx_TempReleaseAllDigOutputs();
 			tb_TimerPaused = 1;
 		}
 		/* HWND_BOTTOM (1), not HWND_TOP: the reference pushes the live
@@ -1115,7 +1115,7 @@ LRESULT CALLBACK main_WindowProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lPa
 	default:
 		return DefWindowProcA(hWnd, uMsg, wParam, lParam);
 	case WM_PRIVATE_7E7:
-		msx_ReacquireWaveDriver((int*) wParam, (int) hWnd, WM_PRIVATE_7E7);
+		sfx_ReacquireDigOutput((int*) wParam, (int) hWnd, WM_PRIVATE_7E7);
 		goto exit0;
 	}
 exit0:
@@ -1642,7 +1642,7 @@ int main_OpenEngine(void)
 	eval_ObjektPreis2Credits(0x1d6, 100);
 	eval_ObjektPreis2Credits(0x1d8, 100);
 	if (d3snd_SoundEnabled != 0) {
-		msx_InitAIL();
+		sfx_Init();
 		if (sb_Init(10000000, 0x30, 2, 0x10, 44100) != 0) {
 			d3snd_SoundEnabled = 0;
 			msx_MusicEnabled = 0;
@@ -1650,7 +1650,7 @@ int main_OpenEngine(void)
 		d3snd_Init(0x40);
 		d3sndw_Init(0x30);
 		sprintf(path, "%ssfx\\", main_GamePath);
-		sb_SetSampleBasePath(path);
+		sb_SetSampleBankRootPath(path);
 		d3snd_SystemSampleBank = (char*) sb_LoadSampleBank("system.sbf", 0);
 		sprintf(ini, "%s\\include_sfx.ini", app_RuntimeRecords.main_IniDirPath);
 		main_PreloadSound(ini);
@@ -1799,7 +1799,7 @@ int main_OpenEngine(void)
 	eval_ObjektPreis2Credits(0x1d6, 100);
 	eval_ObjektPreis2Credits(0x1d8, 100);
 	if (d3snd_SoundEnabled != 0) {
-		msx_InitAIL();
+		sfx_Init();
 		if (sb_Init(10000000, 0x30, 2, 0x10, 44100) != 0) {
 			d3snd_SoundEnabled = 0;
 			msx_MusicEnabled = 0;
@@ -1807,7 +1807,7 @@ int main_OpenEngine(void)
 		d3snd_Init(0x40);
 		d3sndw_Init(0x30);
 		sprintf(path, "%ssfx\\", main_GamePath);
-		sb_SetSampleBasePath(path);
+		sb_SetSampleBankRootPath(path);
 		(*(int*) &d3snd_SystemSampleBank) = sb_LoadSampleBank("system.sbf", 0);
 		sprintf(ini, "%s\\include_sfx.ini", app_RuntimeRecords.main_IniDirPath);
 		main_PreloadSound(ini);
@@ -6439,7 +6439,7 @@ void main_ReleasePreloadedSampleBanks(void)
 	for (p = ((int) app_RuntimeRecords.main_PreloadedSampleBanks); p < ((int) &app_RuntimeRecords.gm_RandomSeed);
 		 p += 4) {
 		if (*(int*) p != 0) {
-			sb_ReleaseSampleBank(*(char**) p);
+			sb_UnloadSampleBank(*(char**) p);
 		}
 	}
 }
@@ -6454,7 +6454,7 @@ void main_ReleasePreloadedSampleBanks(void)
 		 (int) entry < ((int) &app_RuntimeRecords.main_PreloadedSampleBanks + 0x200);
 		 entry++) {
 		if (*entry != 0) {
-			sb_ReleaseSampleBank((char*) *entry);
+			sb_UnloadSampleBank((char*) *entry);
 		}
 	}
 }
@@ -6539,17 +6539,17 @@ void gm_ShutdownGameRuntime(void)
 		d3snd_StopTrackedVoices();
 		d3snd_DestroyAll();
 		if (d3snd_RainSampleBank != 0) {
-			sb_ReleaseSampleBank((char*) d3snd_RainSampleBank);
+			sb_UnloadSampleBank((char*) d3snd_RainSampleBank);
 			d3snd_RainSampleBank = 0;
-			sb_ReleaseSampleBank((char*) d3snd_ThunderSampleBank);
+			sb_UnloadSampleBank((char*) d3snd_ThunderSampleBank);
 			d3snd_ThunderSampleBank = 0;
-			sb_ReleaseSampleBank((char*) d3snd_BookSampleBank);
+			sb_UnloadSampleBank((char*) d3snd_BookSampleBank);
 			d3snd_BookSampleBank = 0;
-			sb_ReleaseSampleBank((char*) d3snd_DoorRoomSampleBank);
+			sb_UnloadSampleBank((char*) d3snd_DoorRoomSampleBank);
 			d3snd_DoorRoomSampleBank = 0;
-			sb_ReleaseSampleBank((char*) d3snd_CartSampleBank);
+			sb_UnloadSampleBank((char*) d3snd_CartSampleBank);
 			d3snd_CartSampleBank = 0;
-			sb_ReleaseSampleBank((char*) d3snd_FootstepSampleBank);
+			sb_UnloadSampleBank((char*) d3snd_FootstepSampleBank);
 			d3snd_FootstepSampleBank = 0;
 		}
 	}
@@ -7826,7 +7826,7 @@ void d2_RunRoundSummaryDialog(void)
 	io_AppendText((char*) (0x7d));
 	d2_AddWindowScrollButtons(-1, -1, d2_CurrentWindowId, k, 0x767);
 	*(int*) (k * SUMMARY_WINDOW_STRIDE + SUMMARY_SCROLL_FIELD) = 0x18;
-	sb_PlayVoice(0, SUMMARY_VOICE, 1, 0x3f, 0x7f, 0, 0);
+	sb_PlayByName(0, SUMMARY_VOICE, 1, 0x3f, 0x7f, 0, 0);
 	i = main_RunFrameLoop((int) d2_RunRoundSummaryDialog, 0x24087);
 	while (i != 0) {
 		d2_UpdateScrollPerga();

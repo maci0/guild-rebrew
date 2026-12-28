@@ -120,7 +120,7 @@
       ],
       "calls": [
         "d3_TestCooperativeLevel",
-        "msx_ReacquireAllWaveDrivers",
+        "sfx_ReacquireAllDigOutputs",
         "io_AcquireKeyboard",
         "io_AcquireMouse"
       ],
@@ -189,7 +189,7 @@
         "d2_ResetRenderToSurface",
         "d3_AcquireBackBuffer",
         "d3_CreateRenderVertexBuffers",
-        "msx_ReacquireAllWaveDrivers",
+        "sfx_ReacquireAllDigOutputs",
         "io_AcquireKeyboard",
         "io_AcquireMouse"
       ],
@@ -208,7 +208,7 @@
       "calls": [
         "io_AcquireKeyboard",
         "io_AcquireMouse",
-        "msx_ReleaseAllDrivers",
+        "sfx_TempReleaseAllDigOutputs",
         "SetWindowPos"
       ],
       "doc": "The player switched away: input and audio are released, the game timer stops and the window goes behind all others.",

@@ -253,7 +253,7 @@
       "calls": [
         "cut_rnd",
         "d3snd_QueueSound",
-        "sb_PlayVoice"
+        "sb_PlayByName"
       ],
       "doc": "One time in ten the target shouts K_C2C_SCHMERZ from its voice bank, three times in ten a generic Schmerzschrei plays.",
       "src": "gm_ResolveDuelHit:47"
@@ -272,7 +272,7 @@
       "from": "sound",
       "to": "outcome",
       "calls": [
-        "sb_PlayVoice"
+        "sb_PlayByName"
       ],
       "doc": "Hit sound \"Treffer\" or the miss sound \"Daneben_s\" of the sword or dagger bank; the pistol always plays \"schuss_s\".",
       "src": "gm_ResolveDuelHit:68"

@@ -585,7 +585,7 @@
         "fx_count++"
       ],
       "calls": [
-        "sb_PrepareVoice",
+        "sb_GetHandle",
         "d3snd_PlayOnce",
         "d3_SelectSceneContext",
         "gm_RandomMod",

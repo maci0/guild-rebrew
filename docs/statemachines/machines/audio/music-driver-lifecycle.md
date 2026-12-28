@@ -51,13 +51,13 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not initialised | init | `!open_ok` | Init failed | A driver that did open is left open. |  | `sfx_OpenDigOutput` | `msx_InitDrivers:9` |
-| 1 | Not initialised | init | `!timer_ok` | Init failed | Only the track driver is released. The ambient driver stays open. | `ambient_driver = 1` | `msx_ReleaseWaveDriver` | `msx_InitDrivers:13` |
+| 1 | Not initialised | init | `!timer_ok` | Init failed | Only the track driver is released. The ambient driver stays open. | `ambient_driver = 1` | `sfx_CloseDigOutput` | `msx_InitDrivers:13` |
 | 2 | Not initialised | init |  | Thread running | Both drivers opened and the high resolution timer works. The music thread is started. | `track_driver = 1`<br>`ambient_driver = 1` | `InitializeCriticalSection` `sfx_OpenDigOutput` `QueryPerformanceFrequency` `CreateThread` | `msx_InitDrivers:16` |
 | 3 | Thread running | wake | `!qpc_ok` | Stop flag set | The high resolution timer failed inside the thread. The thread shuts the music system down itself. | `stop = 1`<br>`track_driver = 0`<br>`ambient_driver = 0` | `msx_ShutdownDrivers` | `msx_RunTrackThread:7` |
 | 4 | Thread running | wake | `due` | Thread running | More than 50 ms have passed since the last update, so all music tracks are advanced once (fades, queue, end of piece). | `updates++` | `EnterCriticalSection` `msx_UpdateTracks` `LeaveCriticalSection` | `msx_RunTrackThread:12` |
 | 5 | Thread running | wake |  | Thread running | Less than 50 ms have passed. The thread only sleeps 23 ms. |  |  | `msx_RunTrackThread:15` |
-| 6 | Thread running | shutdown |  | Stop flag set | The game closes the music system: all streams are closed and both drivers released. | `stop = 1`<br>`track_driver = 0`<br>`ambient_driver = 0` | `msx_CloseAllStreams` `msx_ReleaseWaveDriver` | `msx_ShutdownDrivers:3` |
-| 7 | Init failed | shutdown |  | Stop flag set | Shutdown after a failed start releases whatever driver is still open. | `stop = 1`<br>`track_driver = 0`<br>`ambient_driver = 0` | `msx_CloseAllStreams` `msx_ReleaseWaveDriver` | `msx_ShutdownDrivers:3` |
+| 6 | Thread running | shutdown |  | Stop flag set | The game closes the music system: all streams are closed and both drivers released. | `stop = 1`<br>`track_driver = 0`<br>`ambient_driver = 0` | `sfx_CloseAllStreams` `sfx_CloseDigOutput` | `msx_ShutdownDrivers:3` |
+| 7 | Init failed | shutdown |  | Stop flag set | Shutdown after a failed start releases whatever driver is still open. | `stop = 1`<br>`track_driver = 0`<br>`ambient_driver = 0` | `sfx_CloseAllStreams` `sfx_CloseDigOutput` | `msx_ShutdownDrivers:3` |
 | 8 | Stop flag set | wake |  | Thread ended | The thread notices the stop flag, removes the track lock and ends. |  | `DeleteCriticalSection` | `msx_RunTrackThread:17` |
 
 ## Events
@@ -91,6 +91,6 @@ stateDiagram-v2
 
 ## Notes
 
-- msx_ShutdownDrivers calls msx_CloseAllStreams only when the track driver is open.
+- msx_ShutdownDrivers calls sfx_CloseAllStreams only when the track driver is open.
 - msx_ShutdownDrivers does not wait for the thread. The thread may still be inside msx_UpdateTracks while the drivers are released; msx_UpdateTracks returns at once when msx_TrackDriver is 0.
 - After a failed init no thread exists, so nothing deletes the critical section.

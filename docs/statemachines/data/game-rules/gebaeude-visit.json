@@ -162,7 +162,7 @@
         "main_RunFrameLoop",
         "sv_ResetSelectionState",
         "sv_ClearObjectSelection",
-        "sb_PlayVoice",
+        "sb_PlayByName",
         "gm_QueryEntities",
         "sb_LoadBuildingVoiceBanks"
       ],
@@ -257,7 +257,7 @@
         "d3snd_FreeObjectSoundBanks",
         "d3_SelectSceneContext",
         "d3_ResetWorldSceneState",
-        "sb_PlayVoice"
+        "sb_PlayByName"
       ],
       "doc": "The visit ends: the city scene and the saved camera are restored and the leaving sound plays.",
       "src": "gm_RunGebaeudeVisit:304"

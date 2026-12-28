@@ -209,7 +209,7 @@
       "to": "s2",
       "event": "tick",
       "calls": [
-        "sb_FindBankByName",
+        "sb_GetSampleBankHandle",
         "d3snd_QueueSound"
       ],
       "src": "he_RunMeisterBestanden:120",

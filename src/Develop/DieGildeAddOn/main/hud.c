@@ -309,8 +309,8 @@ extern void main_RunGameLoop(int skipBuildingInit);
 extern int main_ScriptTickEnabled;
 extern void* memcpy(void*, const void*, unsigned int);
 extern void msx_StopOutdoorTrackOnSeason();
-extern void* sb_PlayVoice(void*, const char*, int, int, int, int, int);
-extern void sb_UpdateVoices();
+extern void* sb_PlayByName(void*, const char*, int, int, int, int, int);
+extern void sb_SampleWatcher();
 extern int sprintf(char* buf, const char* fmt, ...);
 extern void sv_HandleObjects();
 extern void sv_UpdateObjectSelection();
@@ -10847,7 +10847,7 @@ void d2_UpdateBuildingCameraAndUi(unsigned int flags)
 		(hud_State.main_FrameHandlerStack[main_FrameLoopDepth * 2] != ((int) d2_RunWorldHudLoop) ||
 		 sv_SelectedPersonCount || hud_State.d2_SelectedItem || hud_PersonMainStore.d2_SelectedPerson ||
 		 hud_State.d2_SelectedBuilding)) {
-		sb_PlayVoice(d3snd_SystemSampleBank, "MausclickRechts_s_01", 1, 0x3f, 0x7f, 0, 0);
+		sb_PlayByName(d3snd_SystemSampleBank, "MausclickRechts_s_01", 1, 0x3f, 0x7f, 0, 0);
 	}
 	if (tp_d2_ActiveHudSlot) {
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) == 0 && io_LastKeyCode != 0x1c) {
@@ -10903,7 +10903,7 @@ void d2_UpdateBuildingCameraAndUi(unsigned int flags)
 		else {
 			if (d2_VisitedBuilding != 0) {
 				if (sv_SelectedInteriorItem && sv_SelectedPersonCount == 0 && sv_SelectionGuardFlag == 0) {
-					sb_PlayVoice((char*) d3snd_DoorRoomSampleBank, "RaumWechseln_s", 1, 0x3f, 0x7f, 0, 0);
+					sb_PlayByName((char*) d3snd_DoorRoomSampleBank, "RaumWechseln_s", 1, 0x3f, 0x7f, 0, 0);
 					*(unsigned short*) (d2_VisitedBuilding + 0x29) = *(unsigned short*) sv_SelectedInteriorItem;
 					d2_DialogCloseRequested = (main_FrameLoopDepth - main_BaseFrameLoopDepth) + 1;
 					d3_SetObjectPosition(d3_ActiveCamera, hud_State.d3_SavedCameraPos);
@@ -12384,7 +12384,7 @@ int d2_CreateRenderableForm(int, int, int);
 void d2_RenderFormToTextures(int);
 void d2_SetFormControlsEnabled(int, int);
 void d3_SetZEnable(int);
-/* removed dup: SOUND_VOICE* sb_PlayVoice(char*, const char*, int, int, int, int, int); */
+/* removed dup: SOUND_VOICE* sb_PlayByName(char*, const char*, int, int, int, int, int); */
 
 /* ADDRESS: GOLD 0x0052f390 */
 /* ADDRESS: GOLDDE 0x0052f360 */
@@ -12455,7 +12455,7 @@ char* d2_OpenJournalBook(int model, char* parent, signed char count, ...)
 			d3_SetZEnable(0);
 		}
 	}
-	sb_PlayVoice((char*) d3snd_BookSampleBank, "Aufklappen_s", 1, 0x3f, 0x7f, 0, 0);
+	sb_PlayByName((char*) d3snd_BookSampleBank, "Aufklappen_s", 1, 0x3f, 0x7f, 0, 0);
 	return (char*) book;
 }
 
@@ -12470,7 +12470,7 @@ int d2_CreateRenderableForm(int, int, int);
 void d2_RenderFormToTextures(int);
 void d2_SetFormControlsEnabled(int, int);
 void d3_SetZEnable(int);
-/* removed dup: SOUND_VOICE* sb_PlayVoice(char*, const char*, int, int, int, int, int); */
+/* removed dup: SOUND_VOICE* sb_PlayByName(char*, const char*, int, int, int, int, int); */
 
 int d3_RemoveObjectAnim(char*);
 void d2_RestoreFormPageTextures(int);
@@ -12505,14 +12505,14 @@ void d3_CloseBookPagerDialog(char* book)
 			d3_SetZEnable(1);
 		}
 		m_FreeTracked(book);
-		sb_PlayVoice((char*) d3snd_BookSampleBank, "Zuklappen_s", 1, 0x3f, 0x7f, 0, 0);
+		sb_PlayByName((char*) d3snd_BookSampleBank, "Zuklappen_s", 1, 0x3f, 0x7f, 0, 0);
 	}
 }
 #else
 
 /* removed conflicting: extern void d3_SetObjectVisible(int object, int on); */
 /* removed conflicting: extern int d3_CreateSceneModelObject(int parent, int position, int rotation, int id); */
-/* removed conflicting: extern void sb_PlayVoice(int bank, char* name, int loop, int pan, int vol, int fade_in, int repeat_interval); */
+/* removed conflicting: extern void sb_PlayByName(int bank, char* name, int loop, int pan, int vol, int fade_in, int repeat_interval); */
 
 /* ADDRESS: GOLDTL 0x00534c40 */
 /* ADDRESS: GOLDDETL 0x0051d530 */
@@ -12617,7 +12617,7 @@ finish:
 		*((char*) journalBook + 0x272) = (*(int*) &d3_WBufferEnabled);
 		d3_SetZEnableMode(0);
 	}
-	sb_PlayVoice((void*) d3snd_BookSampleBank, "Aufklappen_s", 1, 0x3f, 0x7f, 0, 0);
+	sb_PlayByName((void*) d3snd_BookSampleBank, "Aufklappen_s", 1, 0x3f, 0x7f, 0, 0);
 	return journalBook;
 }
 
@@ -12653,7 +12653,7 @@ void d3_RemoveObjectAnim(char* o);
 
 void d2_DestroyForm(int h);
 void d3_SetZEnableMode(int v);
-/* removed conflicting: void sb_PlayVoice(int h, char* s, int a, int b, int c, int d, int e); */
+/* removed conflicting: void sb_PlayByName(int h, char* s, int a, int b, int c, int d, int e); */
 
 /* ADDRESS: GOLDDETL 0x0051d820 */
 void d3_CloseBookPagerDialog(Pager* p)
@@ -12698,7 +12698,7 @@ void d3_CloseBookPagerDialog(Pager* p)
 			d3_SetZEnableMode(1);
 		}
 		m_FreeTracked(p);
-		sb_PlayVoice((void*) d3snd_BookSampleBank, "Zuklappen_s", 1, 0x3f, 0x7f, 0, 0);
+		sb_PlayByName((void*) d3snd_BookSampleBank, "Zuklappen_s", 1, 0x3f, 0x7f, 0, 0);
 	}
 }
 #endif
@@ -12815,7 +12815,7 @@ typedef struct {
 void d2_SetFormTextures(int, char*, char*);
 /* removed conflicting: void d3_ApplyObjectAnimation(Model*, char*, int); */
 /* removed conflicting: void d2_HandleBookPageButton(Book*); */
-/* removed conflicting: void* sb_PlayVoice(char*, const char*, int, int, int, int, int); */
+/* removed conflicting: void* sb_PlayByName(char*, const char*, int, int, int, int, int); */
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0052f740 */
@@ -12885,7 +12885,7 @@ int d2_TurnBookPages(void* book_ptr, signed char dir)
 	}
 	book->page += dir;
 	d2_HandleBookPageButton(book);
-	sb_PlayVoice((char*) d3snd_BookSampleBank, "Umblaettern_s", 1, 0x3f, 0x7f, 0, 0);
+	sb_PlayByName((char*) d3snd_BookSampleBank, "Umblaettern_s", 1, 0x3f, 0x7f, 0, 0);
 	return 1;
 }
 #else
@@ -12956,7 +12956,7 @@ int d2_TurnBookPages(void* b_ptr, signed char dir)
 	}
 	b->page += dir;
 	d2_HandleBookPageButton(b);
-	sb_PlayVoice(((char*) d3snd_BookSampleBank), "Umblaettern_s", 1, 0x3f, 0x7f, 0, 0);
+	sb_PlayByName(((char*) d3snd_BookSampleBank), "Umblaettern_s", 1, 0x3f, 0x7f, 0, 0);
 	return 1;
 }
 #endif
@@ -13770,7 +13770,7 @@ void cut_PlayHitReaction(char* o)
 /* --- gm_HandleCannonAimInput.c --- */
 
 int cut_UpdateActiveBombs(void);
-/* removed conflicting: void sb_PlayVoice(int, char*, int, int, int, int, int); */
+/* removed conflicting: void sb_PlayByName(int, char*, int, int, int, int, int); */
 char d3sm_RaycastScreenPoint(int, int, int, int*, int*);
 char d3_GridPointToWorld(int, int, int, char*);
 void d3_SpawnBombObject(char*);
@@ -13787,7 +13787,7 @@ void gm_HandleCannonAimInput(void)
 	if ((*(char*) ((char*) control_QueueBuffers.io_KeyDownTable + 0x36)) != 0) {
 		d2_CursorStateId = 0x21;
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x18)) != 0) {
-			sb_PlayVoice(0, "schuss_s", 1, 0x3f, 0x7f, 0, 0);
+			sb_PlayByName(0, "schuss_s", 1, 0x3f, 0x7f, 0, 0);
 			if ((*(int*) &sv_HoveredCharacter) != 0) {
 				cut_PlayHitReaction((char*) (*(int*) &sv_HoveredCharacter));
 			}
@@ -14229,7 +14229,7 @@ void d3_UpdateWeatherAndSkyBlend(void)
 void d3_RenderRainLines();
 void d3_UpdateAndRenderSnow();
 /* removed conflicting: unsigned short gm_RandomMod(int); */
-/* removed conflicting: int sb_PlayVoice(int, char*, int, int, int, int, int); */
+/* removed conflicting: int sb_PlayByName(int, char*, int, int, int, int, int); */
 
 /* ADDRESS: GOLDDETL 0x0051ea40 */
 /* ADDRESS: GOLDDE 0x00530670 */
@@ -14254,7 +14254,7 @@ void d3_UpdateLightningAndThunder(void)
 				gm_GameTicks;
 			(*(GM_HOURLY_WEATHER_SLOTS*) ((char*) &hud_State.gm_TownWeatherChance + 0x4)).samples.lightning_times[1] =
 				gm_RandomMod(8) + 8;
-			sb_PlayVoice(
+			sb_PlayByName(
 				(void*) d3snd_ThunderSampleBank,
 				"DonnerMittel_s",
 				1,
@@ -14654,7 +14654,7 @@ int main_RunFrameLoop(int handler_fn, unsigned int flags)
 		if (main_FrameSkipRenderFlag != 0) {
 			d3sndw_WaterUpdate();
 		}
-		sb_UpdateVoices();
+		sb_SampleWatcher();
 	}
 	if (d2_DialogCloseRequested == 0 && !(flags & 0x100000)) {
 		if (alternate_selection_mode == 0) {

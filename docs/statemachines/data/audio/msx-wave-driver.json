@@ -5,7 +5,7 @@
   "parent": "msx-ail-lifecycle",
   "subsystem": "audio",
   "kind": "lifecycle",
-  "summary": "One of the 16 entries of msx_WaveDrivers (0x006b7ed0..0x006b7f0c in GOLDTL). sfx_OpenDigOutput allocates the driver record, opens the wave output and allocates the per-driver sample and stream handle tables. msx_ReleaseWaveDriver closes the output and frees all three blocks.",
+  "summary": "One of the 16 entries of sfx_pOutputDevs (0x006b7ed0..0x006b7f0c in GOLDTL). sfx_OpenDigOutput allocates the driver record, opens the wave output and allocates the per-driver sample and stream handle tables. sfx_CloseDigOutput closes the output and frees all three blocks.",
   "sources": [
     {
       "function": "sfx_OpenDigOutput",
@@ -14,25 +14,25 @@
       "basis": "native"
     },
     {
-      "function": "msx_ReleaseWaveDriver",
+      "function": "sfx_CloseDigOutput",
       "module": "GOLDTL",
       "va": "0x0042a2d0",
       "basis": "source"
     },
     {
-      "function": "msx_CloseAllWaveDrivers",
+      "function": "sfx_CloseAllDigOutputs",
       "module": "GOLDTL",
       "va": "0x0042a350",
       "basis": "source"
     },
     {
-      "function": "msx_ReleaseDigitalHandle",
+      "function": "sfx_TempReleaseDigOutput",
       "module": "GOLDTL",
       "va": "0x0042a390",
       "basis": "source"
     },
     {
-      "function": "msx_ReacquireWaveDriver",
+      "function": "sfx_ReacquireDigOutput",
       "module": "GOLDTL",
       "va": "0x0042a410",
       "basis": "source"
@@ -97,17 +97,17 @@
     },
     {
       "id": "release",
-      "label": "msx_ReleaseWaveDriver(driver)",
+      "label": "sfx_CloseDigOutput(driver)",
       "doc": "The game closes one sound output device."
     },
     {
       "id": "focus-lost",
-      "label": "msx_ReleaseDigitalHandle(driver)",
+      "label": "sfx_TempReleaseDigOutput(driver)",
       "doc": "The game window loses focus and gives the sound card back to the system."
     },
     {
       "id": "focus-back",
-      "label": "msx_ReacquireWaveDriver(driver, window, message)",
+      "label": "sfx_ReacquireDigOutput(driver, window, message)",
       "doc": "The game window gets focus again and takes the sound card back."
     }
   ],
@@ -116,7 +116,7 @@
     {
       "id": "free",
       "label": "Slot free",
-      "doc": "This driver slot is unused. msx_WaveDrivers has 16 slots; msx_FindFreeWaveDriver and msx_ReacquireAllWaveDrivers scan all 16."
+      "doc": "This driver slot is unused. sfx_pOutputDevs has 16 slots; msx_FindFreeWaveDriver and sfx_ReacquireAllDigOutputs scan all 16."
     },
     {
       "id": "opening",
@@ -212,7 +212,7 @@
         "AIL_waveOutClose",
         "m_FreeTracked"
       ],
-      "src": "msx_ReleaseWaveDriver:19",
+      "src": "sfx_CloseDigOutput:19",
       "doc": "The output device is closed and its record and handle tables are freed."
     },
     {
@@ -227,7 +227,7 @@
         "AIL_waveOutClose",
         "m_FreeTracked"
       ],
-      "src": "msx_ReleaseWaveDriver:19",
+      "src": "sfx_CloseDigOutput:19",
       "doc": "The output device is closed while its sound card handle was given away. Record and tables are freed."
     },
     {
@@ -237,7 +237,7 @@
       "actions": [
         "ret = -1"
       ],
-      "src": "msx_ReleaseWaveDriver:22",
+      "src": "sfx_CloseDigOutput:22",
       "doc": "Releasing a driver that is not registered fails with -1."
     },
     {
@@ -252,7 +252,7 @@
         "AIL_digital_handle_release"
       ],
       "doc": "The game window lost the focus, so the sound output is suspended until the player returns. Returns -1 when AIL reports 0.",
-      "src": "msx_ReleaseDigitalHandle:7"
+      "src": "sfx_TempReleaseDigOutput:7"
     },
     {
       "from": "suspended",
@@ -263,7 +263,7 @@
         "AIL_digital_handle_reacquire"
       ],
       "doc": "The player is back in the game, so the sound card is taken back.",
-      "src": "msx_ReacquireWaveDriver:4"
+      "src": "sfx_ReacquireDigOutput:4"
     },
     {
       "from": "suspended",
@@ -274,8 +274,8 @@
         "AIL_digital_handle_reacquire",
         "PostMessageA"
       ],
-      "doc": "The sound card is still busy (reacquire returned 0). The function posts the given window message to the game window; main_WindowProc answers WM_PRIVATE_7E7 by calling msx_ReacquireWaveDriver again, so the game retries until it succeeds.",
-      "src": "msx_ReacquireWaveDriver:5"
+      "doc": "The sound card is still busy (reacquire returned 0). The function posts the given window message to the game window; main_WindowProc answers WM_PRIVATE_7E7 by calling sfx_ReacquireDigOutput again, so the game retries until it succeeds.",
+      "src": "sfx_ReacquireDigOutput:5"
     }
   ],
   "notes": [
@@ -286,6 +286,6 @@
     "The record is a PCM wave format: tag 1, channels, rate, bytes per second, block align, bits per sample (sfx_OpenDigOutput:20 to sfx_OpenDigOutput:27).",
     "The two table allocations (0x0042a207, 0x0042a22b) are not checked for failure: the native code stores the results and zero fills both blocks right away with rep stos (0x0042a24a, 0x0042a284). m_alloc returns 0 when the allocator is not set up or the size is 0; with a limit of 0 the fills write nothing and the tables stay null.",
     "Preference number 1 is DIG_MIXER_CHANNELS in the public Miles headers. The binary itself does not name it.",
-    "Slot count checked in GOLDTL: msx_FindFreeWaveDriver 0x0042b100 loops while the index is below 0x10 over 0x006b7ed0, and msx_ReacquireAllWaveDrivers 0x0042a460 steps a pointer by 4 up to 0x006b7f10, so the table has 16 entries; msx.h declares msx_WaveDrivers[16]."
+    "Slot count checked in GOLDTL: msx_FindFreeWaveDriver 0x0042b100 loops while the index is below 0x10 over 0x006b7ed0, and sfx_ReacquireAllDigOutputs 0x0042a460 steps a pointer by 4 up to 0x006b7f10, so the table has 16 entries; msx.h declares sfx_pOutputDevs[16]."
   ]
 }

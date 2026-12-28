@@ -363,7 +363,7 @@ int d2_GetResourceBankEntry(int bank, unsigned int index);
 extern char* d2_MouseSoundBank;
 void d2_NoOp(int);
 int d2_UpdateSelectedControl(void);
-SOUND_VOICE* sb_PlayVoice(char* bank, const char* name, int loop, int pan, int vol, int a, int b);
+SOUND_VOICE* sb_PlayByName(char* bank, const char* name, int loop, int pan, int vol, int a, int b);
 #else
 void d2_PositionControl(int x, int y, int slot);
 void d2_SetFieldTextId(int a, int b);
@@ -376,7 +376,7 @@ extern volatile int tb_AnimationTicks;
 void* gfx_CreateSurface(TexDesc* d, int fmt);
 Glyph* d2_GetBankEntry(char* font, int c);
 extern int d2_MouseSoundBank;
-void sb_PlayVoice(int handle, char* text, int a, int b, int c, int d, int e);
+void sb_PlayByName(int handle, char* text, int a, int b, int c, int d, int e);
 void d2_WindowScrollChangedNoop(int index);
 #endif
 
@@ -2197,13 +2197,13 @@ void d2_ProcessMouseInput(void)
 					(*(int*) ((idxOrCtrl) + (M_OFF(0x28, 0x38)))) = (*(int*) ((idxOrCtrl) + (M_OFF(0x28, 0x38)))) ^ 1;
 					(((((D2_GUI_CONTROL*) d2_GuiElementTable)[d2_CurrentElementId])).value_03c) =
 						(((((D2_GUI_CONTROL*) d2_GuiElementTable)[d2_CurrentElementId])).value_038);
-					sb_PlayVoice(d2_MouseSoundBank, "MausclickLinks_s_01", 1, 0x3f, 0x7f, 0, 0);
+					sb_PlayByName(d2_MouseSoundBank, "MausclickLinks_s_01", 1, 0x3f, 0x7f, 0, 0);
 				}
 				else if (d2_mouse_TailRegistry.d2_HoveredControlId == 1) {
-					sb_PlayVoice(d2_MouseSoundBank, "MausclickRechts_s_01", 1, 0x3f, 0x7f, 0, 0);
+					sb_PlayByName(d2_MouseSoundBank, "MausclickRechts_s_01", 1, 0x3f, 0x7f, 0, 0);
 				}
 				else {
-					sb_PlayVoice(d2_MouseSoundBank, "MausclickLinks_s_01", 1, 0x3f, 0x7f, 0, 0);
+					sb_PlayByName(d2_MouseSoundBank, "MausclickLinks_s_01", 1, 0x3f, 0x7f, 0, 0);
 				}
 				ctrlId = d2_CurrentElementId;
 				radio_group_matched = 0;

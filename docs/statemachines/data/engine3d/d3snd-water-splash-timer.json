@@ -64,7 +64,7 @@
         "elapsed = 0"
       ],
       "calls": [
-        "sb_PlayVoice"
+        "sb_PlayByName"
       ],
       "doc": "Long enough since the last one and not too long: the sound is heard once.",
       "src": "0x0041a07b"
@@ -95,6 +95,6 @@
   "notes": [
     "0xea60 is 60000 and 0x1d4c0 is 120000. An elapsed value of exactly 120000 does nothing.",
     "Which waters have ids of 4 and above (for example wells or fountains) is not known from this code.",
-    "Pan of the one-shot = (sum of the merged directions' sines / number of merged directions + 1) * 63, as for looped sources; sb_PlayVoice gets (0, name, 1, pan, volume, 0, 0) (pushes at 0x0041a037 to 0x0041a078)."
+    "Pan of the one-shot = (sum of the merged directions' sines / number of merged directions + 1) * 63, as for looped sources; sb_PlayByName gets (0, name, 1, pan, volume, 0, 0) (pushes at 0x0041a037 to 0x0041a078)."
   ]
 }

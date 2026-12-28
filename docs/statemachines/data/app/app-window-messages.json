@@ -205,7 +205,7 @@
         "ret = 0"
       ],
       "calls": [
-        "msx_ReacquireWaveDriver"
+        "sfx_ReacquireDigOutput"
       ],
       "doc": "One audio driver is taken back after another program released it.",
       "src": "main_WindowProc:91"

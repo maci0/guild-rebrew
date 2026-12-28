@@ -84,7 +84,7 @@
       "role": "output",
       "type": "int",
       "init": 127,
-      "doc": "track->current_volume, sent to msx_SetStreamVolume."
+      "doc": "track->current_volume, sent to sfx_SetStreamVolume."
     }
   ],
   "events": [
@@ -180,9 +180,9 @@
       "to": "closed",
       "event": "stream-ended",
       "calls": [
-        "msx_GetStreamStatus",
-        "msx_CloseStream",
-        "msx_PauseStream"
+        "sfx_GetStreamStatus",
+        "sfx_CloseStream",
+        "sfx_PauseStream"
       ],
       "src": "0x004202b6",
       "doc": "The piece stopped playing on its own. Any fade is dropped (fade_mode 0, volume left as it was), the stream is closed, and a queued next piece with an open handle is unpaused."
@@ -266,7 +266,7 @@
         "cur = target"
       ],
       "calls": [
-        "msx_SetStreamVolume"
+        "sfx_SetStreamVolume"
       ],
       "doc": "Applied at once only while fade_mode is 0 and the track is active.",
       "src": "msx_SetTrackVolume:7"
@@ -298,7 +298,7 @@
         "cur = target"
       ],
       "calls": [
-        "msx_SetStreamVolume"
+        "sfx_SetStreamVolume"
       ],
       "src": "0x00420357",
       "doc": "The fade time is over (or is zero). The piece jumps to its target loudness and the fade ends."
@@ -311,7 +311,7 @@
         "cur = target"
       ],
       "calls": [
-        "msx_SetStreamVolume"
+        "sfx_SetStreamVolume"
       ],
       "src": "0x00420350",
       "doc": "The loudness is within 2 steps of the target, so the fade in is finished."
@@ -320,7 +320,7 @@
       "from": "in-step",
       "to": "in",
       "calls": [
-        "msx_SetStreamVolume"
+        "sfx_SetStreamVolume"
       ],
       "src": "0x00420367",
       "doc": "The new loudness is sent to the stream and the fade in continues on the next update."
@@ -352,9 +352,9 @@
         "cur = 0"
       ],
       "calls": [
-        "msx_SetStreamVolume",
-        "msx_CloseStream",
-        "msx_PauseStream"
+        "sfx_SetStreamVolume",
+        "sfx_CloseStream",
+        "sfx_PauseStream"
       ],
       "src": "0x00420428",
       "doc": "The fade time is over, or the piece was already silent. The stream is closed and the next queued piece starts."
@@ -364,7 +364,7 @@
       "to": "out",
       "guard": "cur > 2",
       "calls": [
-        "msx_SetStreamVolume"
+        "sfx_SetStreamVolume"
       ],
       "src": "0x004203c4",
       "doc": "The piece is still audible. The new loudness is sent to the stream and the fade out continues."
@@ -376,9 +376,9 @@
         "cur = 0"
       ],
       "calls": [
-        "msx_SetStreamVolume",
-        "msx_CloseStream",
-        "msx_PauseStream"
+        "sfx_SetStreamVolume",
+        "sfx_CloseStream",
+        "sfx_PauseStream"
       ],
       "src": "0x004203db",
       "doc": "The piece is almost silent (2 steps or less). It is muted, closed, and the next queued piece starts."

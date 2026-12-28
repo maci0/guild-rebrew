@@ -413,7 +413,7 @@ int cm_RequestSysMessage(int, void*);
 void msx_SetAmbientVolume(int);
 void d2_CreateButtonRow(int, int, int*, int, ...);
 void d2_SetFormVisibility(int, int);
-int sb_PlayVoice(char*, char*, int, int, int, int, int);
+int sb_PlayByName(char*, char*, int, int, int, int, int);
 extern int d2_GroundplanDirtyFlag;
 void* d2_StartScreenFade();
 void cm_StepCommandQueue(void);
@@ -2550,7 +2550,7 @@ void d2_ShowSoundOptions(void)
 			sb_SetMasterVolume((int) (music * master));
 			SetMasterVolume((sfx * master));
 			if (d2_CurrentElementId == s1 && playing == 0) {
-				playing = sb_PlayVoice(d3snd_SystemSampleBank, "NeuesUpgrade_s", 1, 0x3f, 0x7f, 0, 0);
+				playing = sb_PlayByName(d3snd_SystemSampleBank, "NeuesUpgrade_s", 1, 0x3f, 0x7f, 0, 0);
 			}
 		}
 	}

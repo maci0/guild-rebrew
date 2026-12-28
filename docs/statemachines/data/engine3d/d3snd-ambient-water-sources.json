@@ -104,8 +104,8 @@
         "voices = 0"
       ],
       "calls": [
-        "sb_StopVoice",
-        "d3snd_SetVoiceFlag0x10"
+        "sb_Stop",
+        "sb_LockSample"
       ],
       "doc": "Ambience is off, there is no outdoor map, or the player changed scene: water sounds are cut and their voices given back. The new scene is remembered.",
       "src": "0x00419bf9"
@@ -131,7 +131,7 @@
         "voices = 0"
       ],
       "calls": [
-        "sb_StopVoice"
+        "sb_Stop"
       ],
       "doc": "Nothing to hear: both voices are stopped.",
       "src": "0x0041a25c"
@@ -145,10 +145,10 @@
       ],
       "calls": [
         "d3sndw_GetHandleForWaterSound",
-        "sb_SetVoiceVolume",
-        "sb_SetVoicePan",
+        "sb_SetVolume",
+        "sb_SetPan",
         "d3snd_Play",
-        "sb_StopVoice"
+        "sb_Stop"
       ],
       "doc": "The single source gets a voice with its volume and pan, and the voice in the other slot is stopped.",
       "src": "0x0041a170"
@@ -161,8 +161,8 @@
       ],
       "calls": [
         "d3sndw_GetHandleForWaterSound",
-        "sb_SetVoiceVolume",
-        "sb_SetVoicePan",
+        "sb_SetVolume",
+        "sb_SetPan",
         "d3snd_Play"
       ],
       "doc": "Each of the two sources gets one of the two voice slots.",

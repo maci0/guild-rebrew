@@ -197,8 +197,8 @@
         "d2_SetForm",
         "io_AppendText",
         "d2_GetWindowListItem",
-        "sb_CheckVoicePlaying",
-        "sb_StopVoice",
+        "sb_IsSamplePlaying",
+        "sb_Stop",
         "d3snd_PlaySoundEffect"
       ],
       "doc": "Same side as before: the box is cleared and filled with the new cue text, button and voice line.",
@@ -216,8 +216,8 @@
         "d2_SetForm",
         "io_AppendText",
         "d2_GetWindowListItem",
-        "sb_CheckVoicePlaying",
-        "sb_StopVoice",
+        "sb_IsSamplePlaying",
+        "sb_Stop",
         "d3snd_PlaySoundEffect"
       ],
       "doc": "Same side as before: the box is cleared and filled with the new cue text, button and voice line.",
@@ -235,8 +235,8 @@
         "d2_SetForm",
         "io_AppendText",
         "d2_GetWindowListItem",
-        "sb_CheckVoicePlaying",
-        "sb_StopVoice",
+        "sb_IsSamplePlaying",
+        "sb_Stop",
         "d3snd_PlaySoundEffect"
       ],
       "doc": "Same side as before: the box is cleared and filled with the new cue text, button and voice line.",
@@ -254,8 +254,8 @@
         "d2_SetForm",
         "io_AppendText",
         "d2_GetWindowListItem",
-        "sb_CheckVoicePlaying",
-        "sb_StopVoice",
+        "sb_IsSamplePlaying",
+        "sb_Stop",
         "d3snd_PlaySoundEffect"
       ],
       "doc": "Same side as before: the box is cleared and filled with the new cue text, button and voice line.",

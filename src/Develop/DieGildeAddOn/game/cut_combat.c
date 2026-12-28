@@ -366,7 +366,7 @@ void d3_EnumObjectsUniverse(char* scene, int node, int flags, void* callback, vo
 #endif
 char* d3_CreateSceneModelObject(int parent, float* pos, float* dir, char* name);
 int d3_CreateObjectAnimation(char* obj, Flags4cf450 fl, int n, Ent4cf450* ents);
-int* sb_PlayVoice(char* bank, const char* name, int loop, int pan, int vol, int a, int b);
+int* sb_PlayByName(char* bank, const char* name, int loop, int pan, int vol, int a, int b);
 int d3_CreateSmokeEmitter(
 	int attached_scene_object,
 	float* emitter_position,
@@ -1238,7 +1238,7 @@ int cut_UpdateActiveBombs(void)
 				v[5] = 0.0f;
 				v[6] = 38.0f;
 				*(int*) &v[7] = e;
-				sb_PlayVoice((char*) cut_BombSampleBank, "Explosion_s", 1, 0x3f, 0x7f, e, e);
+				sb_PlayByName((char*) cut_BombSampleBank, "Explosion_s", 1, 0x3f, 0x7f, e, e);
 				obj = *p;
 				v[0] = *(float*) (obj + 0x4c);
 				v[1] = *(float*) (obj + 0x50);
@@ -1526,7 +1526,7 @@ int d3_UpdateMineExplosions(void)
 					d3_BuildFloorGeometry((int*) d3_CurrentFloor);
 					d3_UpdateFloorLighting((char*) d3_CurrentFloor);
 				}
-				sb_PlayVoice((char*) cut_BombSampleBank, "Explosion_s", 1, 0x3f, 0x7f, 0, 0);
+				sb_PlayByName((char*) cut_BombSampleBank, "Explosion_s", 1, 0x3f, 0x7f, 0, 0);
 				q = (int*) hud_State.ch_ContextCharacters;
 				do {
 					e = (char*) *q;
@@ -3911,23 +3911,23 @@ void cut_CleanupCombatScene(int dlg)
 		d3_DestroyObject((D3_OBJECT*) v);
 		*(int*) &cut_CombatMoveMarkerObject = 0;
 	}
-	sb_ReleaseSampleBank((char*) *(int*) &cut_CombatSampleBank);
-	sb_ReleaseSampleBank((char*) *(int*) &cut_CrossbowSampleBank);
-	sb_ReleaseSampleBank((char*) *&cut_BombSampleBank);
-	sb_ReleaseSampleBank((char*) *(int*) &cut_DaggerSampleBank);
-	sb_ReleaseSampleBank((char*) *(int*) &cut_PistolSampleBank);
-	sb_ReleaseSampleBank((char*) *(int*) &cut_SwordSampleBank);
-	sb_ReleaseSampleBank((char*) *&cut_AttackerClickSampleBank);
-	sb_ReleaseSampleBank((char*) *&cut_AttackerAttackSampleBank);
-	sb_ReleaseSampleBank((char*) *&cut_AttackerOrderSampleBank);
-	sb_ReleaseSampleBank((char*) *(int*) &cut_AttackerTauntSampleBank);
-	sb_ReleaseSampleBank((char*) *(int*) &cut_AttackerPainSampleBank);
+	sb_UnloadSampleBank((char*) *(int*) &cut_CombatSampleBank);
+	sb_UnloadSampleBank((char*) *(int*) &cut_CrossbowSampleBank);
+	sb_UnloadSampleBank((char*) *&cut_BombSampleBank);
+	sb_UnloadSampleBank((char*) *(int*) &cut_DaggerSampleBank);
+	sb_UnloadSampleBank((char*) *(int*) &cut_PistolSampleBank);
+	sb_UnloadSampleBank((char*) *(int*) &cut_SwordSampleBank);
+	sb_UnloadSampleBank((char*) *&cut_AttackerClickSampleBank);
+	sb_UnloadSampleBank((char*) *&cut_AttackerAttackSampleBank);
+	sb_UnloadSampleBank((char*) *&cut_AttackerOrderSampleBank);
+	sb_UnloadSampleBank((char*) *(int*) &cut_AttackerTauntSampleBank);
+	sb_UnloadSampleBank((char*) *(int*) &cut_AttackerPainSampleBank);
 	if (*(int*) &cut_AttackerCombatType != *(int*) &cut_DefenderCombatType) {
-		sb_ReleaseSampleBank((char*) *&cut_DefenderClickSampleBank);
-		sb_ReleaseSampleBank((char*) *&cut_DefenderAttackSampleBank);
-		sb_ReleaseSampleBank((char*) *&cut_DefenderOrderSampleBank);
-		sb_ReleaseSampleBank((char*) *(int*) &cut_DefenderTauntSampleBank);
-		sb_ReleaseSampleBank((char*) *(int*) &cut_DefenderPainSampleBank);
+		sb_UnloadSampleBank((char*) *&cut_DefenderClickSampleBank);
+		sb_UnloadSampleBank((char*) *&cut_DefenderAttackSampleBank);
+		sb_UnloadSampleBank((char*) *&cut_DefenderOrderSampleBank);
+		sb_UnloadSampleBank((char*) *(int*) &cut_DefenderTauntSampleBank);
+		sb_UnloadSampleBank((char*) *(int*) &cut_DefenderPainSampleBank);
 	}
 	for (i = 0; i < cut_CombatUnitCount; i++) {
 		d3_DestroyObject((D3_OBJECT*) cut_combat_Globals.d3_CombatFlagObjects[i]);
@@ -5188,7 +5188,7 @@ int ch_RunDeathFallAction(char* e)
 	rot[1] = 0.0f;
 	rot[2] = 0.0f;
 	rot[1] = cut_rnd(0x168) * 3.1415927f * 0.005555555555555556;
-	sb_PlayVoice(0, "Koerperfaellt", 1, 63, 127, 0, 0);
+	sb_PlayByName(0, "Koerperfaellt", 1, 63, 127, 0, 0);
 	h = (int)
 		d3_CreateSceneModelObject(0, (float*) (*(char**) (*(char**) (e + 0x14) + 0x34) + 0x4c), rot, "ub_Blutlache");
 	return d3_ApplyObjectAnimation((char*) h, "sonstiges\\ub_Blutlache.baf", 0x12);
@@ -5220,7 +5220,7 @@ int cut_HandleUnitDefeat(char* e)
 		strcpy(p + 0xf0, "kampf/todumfallen");
 		e[8] = 0;
 		(*(COMBAT_OBJECT_VIEW**) (*(char**) (e + 0x184) + 0x34))->scene_kind = 0;
-		sb_PlayVoice(0, "Schmerzschrei", 1, 0x3f, 0x7f, 0, 0);
+		sb_PlayByName(0, "Schmerzschrei", 1, 0x3f, 0x7f, 0, 0);
 		if (cut_rnd(100) > 50) {
 			*(int*) (e + 0x24) = (-(int) *(float*) (e + 0x1c) - 20.0);
 			io_FormatTextBuffer(buf, 0x1181, *(unsigned short*) e);
@@ -5307,7 +5307,7 @@ void gm_ResolveDuelHit(int action_context)
 			}
 		}
 		else if (sound_roll > 5) {
-			sb_PlayVoice((char*) 0, "Schmerzschrei", 1, 0x3f, 0x7f, 0, 0);
+			sb_PlayByName((char*) 0, "Schmerzschrei", 1, 0x3f, 0x7f, 0, 0);
 		}
 	}
 	if (!*((char*) target + 8)) {
@@ -5321,22 +5321,22 @@ void gm_ResolveDuelHit(int action_context)
 	}
 	if (attacker_weapon->f_0 == 0x156 || attacker_weapon->f_0 == 0x158) {
 		if (hit_timer) {
-			sb_PlayVoice(0, "Treffer", 1, 0x3f, 0x7f, 0, 0);
+			sb_PlayByName(0, "Treffer", 1, 0x3f, 0x7f, 0, 0);
 		}
 		else {
-			sb_PlayVoice(*(char**) cut_SwordSampleBank, "Daneben_s", 1, 0x3f, 0x7f, 0, 0);
+			sb_PlayByName(*(char**) cut_SwordSampleBank, "Daneben_s", 1, 0x3f, 0x7f, 0, 0);
 		}
 	}
 	else if (attacker_weapon->f_0 == 0x154 || attacker_weapon->f_0 == 0x16e || attacker_weapon->f_0 == 0x172) {
 		if (hit_timer) {
-			sb_PlayVoice(0, "Treffer", 1, 0x3f, 0x7f, 0, 0);
+			sb_PlayByName(0, "Treffer", 1, 0x3f, 0x7f, 0, 0);
 		}
 		else {
-			sb_PlayVoice(*(char**) cut_DaggerSampleBank, "Daneben_s", 1, 0x3f, 0x7f, 0, 0);
+			sb_PlayByName(*(char**) cut_DaggerSampleBank, "Daneben_s", 1, 0x3f, 0x7f, 0, 0);
 		}
 	}
 	else if (attacker_weapon->f_0 == 0x15e) {
-		sb_PlayVoice(*(char**) cut_PistolSampleBank, "schuss_s", 1, 0x3f, 0x7f, 0, 0);
+		sb_PlayByName(*(char**) cut_PistolSampleBank, "schuss_s", 1, 0x3f, 0x7f, 0, 0);
 	}
 	else {
 		if (attacker_weapon->f_0 == 0x160) {
@@ -5347,7 +5347,7 @@ void gm_ResolveDuelHit(int action_context)
 		else if (attacker_weapon->f_0) {
 			goto draw;
 		}
-		sb_PlayVoice(0, "Treffer", 1, 0x3f, 0x7f, 0, 0);
+		sb_PlayByName(0, "Treffer", 1, 0x3f, 0x7f, 0, 0);
 	}
 draw:
 	if (cut_HandleUnitDefeat((char*) target)) {
@@ -5402,7 +5402,7 @@ void cut_FinishBombThrow(char* action_context)
 	obj = *(char**) (action_context + 0x180);
 	rec = (WEAPON_SPEC*) gm_GetEquippedCombatGear(obj);
 	d3_SpawnBombObject(*(int*) (*(int*) (obj + 0x184) + 0x34) + 0x4c);
-	sb_PlayVoice((void*) cut_BombSampleBank, "ZuendschnurBrennt_l_01", 3, 0x3f, 0x7f, 0, 0);
+	sb_PlayByName((void*) cut_BombSampleBank, "ZuendschnurBrennt_l_01", 3, 0x3f, 0x7f, 0, 0);
 	if (*(int*) ((char*) cut_ActivePlayerEntity + 4) == cut_CombatActive) {
 		if (rec->f_58 == 1 || rec->f_58 == 2) {
 			e = gm_FindEntityActiveItem(obj);
@@ -7550,7 +7550,7 @@ check_pot_throw:
 	task->f_188 = *(int*) (save + 4);
 	strcpy(((char*) task) + 0xf0, ((char*) r) + 0x11);
 	ch_CreateAction(rec->character_instance.p, 0x3b, cut_rnd(0x1e) + 0x8c);
-	sb_PlayVoice((void*) cut_BombSampleBank, "topfwerfen_s", 1, 0x3f, 0x7f, 0, 0);
+	sb_PlayByName((void*) cut_BombSampleBank, "topfwerfen_s", 1, 0x3f, 0x7f, 0, 0);
 	p[0] = -1;
 	p[1] = 0;
 }

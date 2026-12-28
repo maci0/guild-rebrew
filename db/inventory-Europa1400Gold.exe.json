@@ -4657,12 +4657,12 @@
   {
     "va": 4349152,
     "size": 62,
-    "name": "fcn.00425ce0"
+    "name": "sb_Exit"
   },
   {
     "va": 4349216,
     "size": 777,
-    "name": "fcn.00425d20",
+    "name": "sb_SampleWatcher",
     "extent_history": [
       {
         "old_size": 784,
@@ -4676,47 +4676,47 @@
   {
     "va": 4350000,
     "size": 144,
-    "name": "fcn.00426030"
+    "name": "sb_GetHandle"
   },
   {
     "va": 4350144,
     "size": 176,
-    "name": "fcn.004260c0"
+    "name": "sb_GetEntryHandle"
   },
   {
     "va": 4350320,
     "size": 32,
-    "name": "fcn.00426170"
+    "name": "sb_LockSample"
   },
   {
     "va": 4350352,
     "size": 176,
-    "name": "fcn.00426190"
+    "name": "sb_GetHandleFromVariation"
   },
   {
     "va": 4350528,
     "size": 73,
-    "name": "fcn.00426240"
+    "name": "sb_SetSampleBankRootPath"
   },
   {
     "va": 4350608,
     "size": 47,
-    "name": "fcn.00426290"
+    "name": "sb_GetSampleBankHandle"
   },
   {
     "va": 4350656,
     "size": 48,
-    "name": "fcn.004262c0"
+    "name": "sb_GetSampleBankByFilename"
   },
   {
     "va": 4350704,
     "size": 96,
-    "name": "fcn.004262f0"
+    "name": "sb_GetPlaybackHandleWithEntry"
   },
   {
     "va": 4350800,
     "size": 249,
-    "name": "fcn.00426350",
+    "name": "sb_GetLruEntry",
     "extent_history": [
       {
         "old_size": 256,
@@ -4730,12 +4730,12 @@
   {
     "va": 4351056,
     "size": 80,
-    "name": "fcn.00426450"
+    "name": "sb_GetSamplebankHandleWithEntry"
   },
   {
     "va": 4351136,
     "size": 154,
-    "name": "fcn.004264a0",
+    "name": "sb_FreeMem",
     "extent_history": [
       {
         "old_size": 160,
@@ -4749,12 +4749,12 @@
   {
     "va": 4351296,
     "size": 240,
-    "name": "fcn.00426540"
+    "name": "sb_GetFreePlaybackHandle"
   },
   {
     "va": 4351536,
     "size": 48,
-    "name": "fcn.00426630"
+    "name": "sb_GetLastSampleBank"
   },
   {
     "va": 4351584,
@@ -4787,7 +4787,7 @@
   {
     "va": 4352928,
     "size": 521,
-    "name": "fcn.00426ba0",
+    "name": "sb_UnloadSampleBank",
     "extent_history": [
       {
         "old_size": 528,
@@ -4801,22 +4801,22 @@
   {
     "va": 4353456,
     "size": 364,
-    "name": "fcn.00426db0"
+    "name": "sb_UnloadAll"
   },
   {
     "va": 4353824,
     "size": 64,
-    "name": "fcn.00426f20"
+    "name": "sb_IsSamplePlaying"
   },
   {
     "va": 4353888,
     "size": 64,
-    "name": "fcn.00426f60"
+    "name": "sb_IsEntryVariation"
   },
   {
     "va": 4353952,
     "size": 102,
-    "name": "fcn.00426fa0",
+    "name": "sb_PlayByName",
     "extent_history": [
       {
         "old_size": 112,
@@ -4830,7 +4830,7 @@
   {
     "va": 4354064,
     "size": 64,
-    "name": "fcn.00427010"
+    "name": "sb_Resume"
   },
   {
     "va": 4354128,
@@ -4840,7 +4840,7 @@
   {
     "va": 4354320,
     "size": 371,
-    "name": "fcn.00427110",
+    "name": "sb_Play",
     "extent_history": [
       {
         "old_size": 384,
@@ -4854,17 +4854,17 @@
   {
     "va": 4354704,
     "size": 96,
-    "name": "fcn.00427290"
+    "name": "sb_Stop"
   },
   {
     "va": 4354800,
     "size": 54,
-    "name": "fcn.004272f0"
+    "name": "sb_SetPan"
   },
   {
     "va": 4354864,
     "size": 54,
-    "name": "fcn.00427330"
+    "name": "sb_SetVolume"
   },
   {
     "va": 4354928,
@@ -4874,12 +4874,12 @@
   {
     "va": 4354960,
     "size": 40,
-    "name": "fcn.00427390"
+    "name": "sb_SetLoopCount"
   },
   {
     "va": 4355008,
     "size": 14,
-    "name": "fcn.004273c0"
+    "name": "sbs_IsInitialized"
   },
   {
     "va": 4355024,
@@ -5297,17 +5297,17 @@
   {
     "va": 4372256,
     "size": 48,
-    "name": "fcn.0042b720"
+    "name": "sfx_Init"
   },
   {
     "va": 4372304,
     "size": 48,
-    "name": "fcn.0042b750"
+    "name": "sfx_Exit"
   },
   {
     "va": 4372352,
     "size": 64,
-    "name": "fcn.0042b780"
+    "name": "sfx_SetMasterVolume"
   },
   {
     "va": 4372416,
@@ -5326,7 +5326,7 @@
   {
     "va": 4372848,
     "size": 125,
-    "name": "fcn.0042b970",
+    "name": "sfx_CloseDigOutput",
     "extent_history": [
       {
         "old_size": 128,
@@ -5340,27 +5340,27 @@
   {
     "va": 4372976,
     "size": 64,
-    "name": "fcn.0042b9f0"
+    "name": "sfx_CloseAllDigOutputs"
   },
   {
     "va": 4373040,
     "size": 64,
-    "name": "fcn.0042ba30"
+    "name": "sfx_TempReleaseDigOutput"
   },
   {
     "va": 4373104,
     "size": 64,
-    "name": "fcn.0042ba70"
+    "name": "sfx_TempReleaseAllDigOutputs"
   },
   {
     "va": 4373168,
     "size": 70,
-    "name": "fcn.0042bab0"
+    "name": "sfx_ReacquireDigOutput"
   },
   {
     "va": 4373248,
     "size": 57,
-    "name": "fcn.0042bb00"
+    "name": "sfx_ReacquireAllDigOutputs"
   },
   {
     "va": 4373312,
@@ -5370,32 +5370,32 @@
   {
     "va": 4373376,
     "size": 112,
-    "name": "fcn.0042bb80"
+    "name": "sfx_CreateSample"
   },
   {
     "va": 4373488,
     "size": 80,
-    "name": "fcn.0042bbf0"
+    "name": "sfx_SetNamedSample"
   },
   {
     "va": 4373568,
     "size": 96,
-    "name": "fcn.0042bc40"
+    "name": "sfx_DestroySample"
   },
   {
     "va": 4373664,
     "size": 96,
-    "name": "fcn.0042bca0"
+    "name": "sfx_DestroyAllSamples"
   },
   {
     "va": 4373760,
     "size": 48,
-    "name": "fcn.0042bd00"
+    "name": "sfx_InitSample"
   },
   {
     "va": 4373808,
     "size": 48,
-    "name": "fcn.0042bd30",
+    "name": "sfx_StartSample",
     "extent_history": [
       {
         "old_size": 96,
@@ -5409,7 +5409,7 @@
   {
     "va": 4373856,
     "size": 48,
-    "name": "fcn.0042bd60",
+    "name": "sfx_ResumeSample",
     "extent_history": [
       {
         "old_size": null,
@@ -5423,82 +5423,82 @@
   {
     "va": 4373904,
     "size": 48,
-    "name": "fcn.0042bd90"
+    "name": "sfx_EndSample"
   },
   {
     "va": 4373952,
     "size": 64,
-    "name": "fcn.0042bdc0"
+    "name": "sfx_SetSampleVolume"
   },
   {
     "va": 4374016,
     "size": 64,
-    "name": "fcn.0042be00"
+    "name": "sfx_SetSamplePan"
   },
   {
     "va": 4374080,
     "size": 64,
-    "name": "fcn.0042be40"
+    "name": "sfx_SetSampleLoopCount"
   },
   {
     "va": 4374144,
     "size": 48,
-    "name": "fcn.0042be80"
+    "name": "sfx_GetSampleStatus"
   },
   {
     "va": 4374192,
     "size": 112,
-    "name": "fcn.0042beb0"
+    "name": "sfx_OpenStream"
   },
   {
     "va": 4374304,
     "size": 96,
-    "name": "fcn.0042bf20"
+    "name": "sfx_CloseStream"
   },
   {
     "va": 4374400,
     "size": 96,
-    "name": "fcn.0042bf80"
+    "name": "sfx_CloseAllStreams"
   },
   {
     "va": 4374496,
     "size": 48,
-    "name": "fcn.0042bfe0"
+    "name": "sfx_StartStream"
   },
   {
     "va": 4374544,
     "size": 64,
-    "name": "fcn.0042c010"
+    "name": "sfx_PauseStream"
   },
   {
     "va": 4374608,
     "size": 64,
-    "name": "fcn.0042c050"
+    "name": "sfx_SetStreamVolume"
   },
   {
     "va": 4374672,
     "size": 64,
-    "name": "fcn.0042c090"
+    "name": "sfx_SetStreamLoopCount"
   },
   {
     "va": 4374736,
     "size": 64,
-    "name": "fcn.0042c0d0"
+    "name": "sfx_SetStreamMsPosition"
   },
   {
     "va": 4374800,
     "size": 48,
-    "name": "fcn.0042c110"
+    "name": "sfx_GetStreamStatus"
   },
   {
     "va": 4374848,
     "size": 64,
-    "name": "fcn.0042c140"
+    "name": "sfx_GetStreamMsPosition"
   },
   {
     "va": 4374912,
     "size": 64,
-    "name": "fcn.0042c180"
+    "name": "sfx_GetStreamMsLength"
   },
   {
     "va": 4374976,
@@ -5513,32 +5513,32 @@
   {
     "va": 4375040,
     "size": 61,
-    "name": "fcn.0042c200"
+    "name": "getFreeSampleSlot"
   },
   {
     "va": 4375104,
     "size": 61,
-    "name": "fcn.0042c240"
+    "name": "getFreeStreamSlot"
   },
   {
     "va": 4375168,
     "size": 59,
-    "name": "fcn.0042c280"
+    "name": "getSampleSlotByHandle"
   },
   {
     "va": 4375232,
     "size": 59,
-    "name": "fcn.0042c2c0"
+    "name": "getStreamSlotByHandle"
   },
   {
     "va": 4375296,
     "size": 59,
-    "name": "fcn.0042c300"
+    "name": "getDigDriverSlotBySampleHandle"
   },
   {
     "va": 4375360,
     "size": 59,
-    "name": "fcn.0042c340"
+    "name": "getDigDriverSlotByStreamHandle"
   },
   {
     "va": 4375424,

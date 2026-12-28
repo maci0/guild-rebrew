@@ -632,7 +632,7 @@ void* d3snd_GetObjectVoiceStatus(char* sound_obj);
 void d3snd_PlaySelectedObjectClickSound(void);
 void d3snd_PlayWorkerOrderVoice(void);
 extern float* d3snd_ProbeSinTable;
-void d3snd_SetVoiceFlag0x10(int* a, int b);
+void sb_LockSample(int* a, int b);
 extern int d3snd_SoundEnabled;
 void d3snd_StopAllAmbientVoices(void);
 void d3snd_DestroyAll(void);

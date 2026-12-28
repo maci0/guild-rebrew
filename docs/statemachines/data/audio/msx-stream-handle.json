@@ -5,22 +5,22 @@
   "parent": "msx-wave-driver",
   "subsystem": "audio",
   "kind": "lifecycle",
-  "summary": "A stream opened on a wave driver is recorded in msx_StreamHandles[driver][slot] and counted in the driver's active_handle_count. Every stream wrapper first checks that the handle is in that table.",
+  "summary": "A stream opened on a wave driver is recorded in sfx_ppStreams[driver][slot] and counted in the driver's active_handle_count. Every stream wrapper first checks that the handle is in that table.",
   "sources": [
     {
-      "function": "msx_OpenStream",
+      "function": "sfx_OpenStream",
       "module": "GOLDTL",
       "va": "0x0042abd0",
       "basis": "source"
     },
     {
-      "function": "msx_CloseStream",
+      "function": "sfx_CloseStream",
       "module": "GOLDTL",
       "va": "0x0042ac40",
       "basis": "source"
     },
     {
-      "function": "msx_StartStream",
+      "function": "sfx_StartStream",
       "module": "GOLDTL",
       "va": "0x0042ad60",
       "basis": "source"
@@ -32,7 +32,7 @@
       "basis": "source"
     },
     {
-      "function": "msx_CloseAllStreams",
+      "function": "sfx_CloseAllStreams",
       "module": "GOLDTL",
       "va": "0x0042ad00",
       "basis": "source"
@@ -51,7 +51,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "msx_FindFreeStreamSlot found a zero entry. It first requires the driver's active_handle_count, which counts open streams and allocated sample handles together, to be below sample_handle_limit."
+      "doc": "getFreeStreamSlot found a zero entry. It first requires the driver's active_handle_count, which counts open streams and allocated sample handles together, to be below sample_handle_limit."
     },
     {
       "name": "ail_open_ok",
@@ -78,18 +78,18 @@
   "events": [
     {
       "id": "open",
-      "label": "msx_OpenStream(driver, file, out)",
+      "label": "sfx_OpenStream(driver, file, out)",
       "doc": "The game opens a music or ambient file for streaming."
     },
     {
       "id": "start",
-      "label": "msx_StartStream(handle)",
+      "label": "sfx_StartStream(handle)",
       "doc": "The game starts playback of an open stream."
     },
     {
       "id": "close",
-      "label": "msx_CloseStream(handle)",
-      "doc": "Also reached through msx_CloseWaveStreams and msx_CloseAllStreams."
+      "label": "sfx_CloseStream(handle)",
+      "doc": "Also reached through msx_CloseWaveStreams and sfx_CloseAllStreams."
     }
   ],
   "initial": "closed",
@@ -119,7 +119,7 @@
       "actions": [
         "ret = -1"
       ],
-      "src": "msx_StartStream:14",
+      "src": "sfx_StartStream:14",
       "doc": "With the sound library down, starting fails with -1 and the stream stays as it is."
     },
     {
@@ -130,7 +130,7 @@
       "actions": [
         "ret = -1"
       ],
-      "src": "msx_CloseStream:14",
+      "src": "sfx_CloseStream:14",
       "doc": "With the sound library down, closing fails with -1 and the stream stays in the table."
     },
     {
@@ -141,7 +141,7 @@
       "actions": [
         "ret = -1"
       ],
-      "src": "msx_OpenStream:20",
+      "src": "sfx_OpenStream:20",
       "doc": "The library is down, the driver is unknown or its stream table is full. No stream is opened."
     },
     {
@@ -156,7 +156,7 @@
         "AIL_open_stream",
         "AIL_last_error"
       ],
-      "src": "msx_OpenStream:15",
+      "src": "sfx_OpenStream:15",
       "doc": "The sound library could not open the file (missing or unsupported). No stream is opened."
     },
     {
@@ -170,7 +170,7 @@
       "calls": [
         "AIL_open_stream"
       ],
-      "src": "msx_OpenStream:12",
+      "src": "sfx_OpenStream:12",
       "doc": "The file is open for streaming and registered with its driver."
     },
     {
@@ -184,7 +184,7 @@
       "calls": [
         "AIL_start_stream"
       ],
-      "src": "msx_StartStream:7",
+      "src": "sfx_StartStream:7",
       "doc": "Playback of the stream begins."
     },
     {
@@ -198,7 +198,7 @@
       "calls": [
         "AIL_start_stream"
       ],
-      "src": "msx_StartStream:7",
+      "src": "sfx_StartStream:7",
       "doc": "Starting a running stream restarts it."
     },
     {
@@ -208,7 +208,7 @@
       "actions": [
         "ret = -1"
       ],
-      "src": "msx_StartStream:10",
+      "src": "sfx_StartStream:10",
       "doc": "Starting a handle the game does not know fails with -1."
     },
     {
@@ -223,7 +223,7 @@
       "calls": [
         "AIL_close_stream"
       ],
-      "src": "msx_CloseStream:10",
+      "src": "sfx_CloseStream:10",
       "doc": "The stream is closed before it was started and its table slot is freed."
     },
     {
@@ -238,7 +238,7 @@
       "calls": [
         "AIL_close_stream"
       ],
-      "src": "msx_CloseStream:10",
+      "src": "sfx_CloseStream:10",
       "doc": "The stream is closed and its table slot is freed. The music or ambient sound stops."
     },
     {
@@ -248,12 +248,12 @@
       "actions": [
         "ret = -1"
       ],
-      "src": "msx_CloseStream:14",
+      "src": "sfx_CloseStream:14",
       "doc": "Closing a handle the game does not know fails with -1."
     }
   ],
   "notes": [
-    "msx_CloseWaveStreams closes every stream of one driver and msx_CloseAllStreams every stream of every driver. Both return -1 when any close fails.",
-    "msx_ReleaseWaveDriver (msx_ReleaseWaveDriver:14) frees a driver's whole stream table after AIL_waveOutClose without calling msx_CloseStream, so handles still in the table are dropped without AIL_close_stream. msx_ShutdownDrivers calls msx_CloseAllStreams before releasing the track driver (msx_ShutdownDrivers:5), but not before releasing the ambient driver."
+    "msx_CloseWaveStreams closes every stream of one driver and sfx_CloseAllStreams every stream of every driver. Both return -1 when any close fails.",
+    "sfx_CloseDigOutput (sfx_CloseDigOutput:14) frees a driver's whole stream table after AIL_waveOutClose without calling sfx_CloseStream, so handles still in the table are dropped without AIL_close_stream. msx_ShutdownDrivers calls sfx_CloseAllStreams before releasing the track driver (msx_ShutdownDrivers:5), but not before releasing the ambient driver."
   ]
 }

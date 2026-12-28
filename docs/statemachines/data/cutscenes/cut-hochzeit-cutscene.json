@@ -63,7 +63,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "sb_CheckVoicePlaying reports the current spoken part still playing; the cutscene polls it in 1000 unit waits."
+      "doc": "sb_IsSamplePlaying reports the current spoken part still playing; the cutscene polls it in 1000 unit waits."
     }
   ],
   "events": [

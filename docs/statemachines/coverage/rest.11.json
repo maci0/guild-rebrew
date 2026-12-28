@@ -914,7 +914,7 @@
     "reason": "Stores a sound source's volume at +0x40."
   },
   {
-    "functions": ["d3snd_SetVoiceFlag0x10"],
+    "functions": ["sb_LockSample"],
     "verdict": "part-of",
     "machine": "d3snd-voice-queue",
     "reason": "Sets or clears bit 0x10 of a voice's flag word, which marks the voice as held by the voice queue."

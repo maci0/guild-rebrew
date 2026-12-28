@@ -41,7 +41,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | any state | frame-no-click |  | -1 No action | Also clears tp_d2_HoveredControl and sets d2_MousePressedChildId to -1. | `action = -1`<br>`sound = 0` |  | `0x004750fc` |
-| 1 | any state | frame-click | `hit_action != -1 && clickable` | Action code latched | The player clicked a button or other control, and the open dialog can react to it in this frame. io_MessageBoxClickPending is set to 1. If the control is in one of the 8 radio groups, every member is set to 0 except the clicked one. | `action = hit_action`<br>`toggled += is_toggle`<br>`sound = is_toggle ? 1 : (hit_action == 1 ? 2 : 1)` | `sb_PlayVoice` `d2_SetElementValue` | `0x00474f78` |
+| 1 | any state | frame-click | `hit_action != -1 && clickable` | Action code latched | The player clicked a button or other control, and the open dialog can react to it in this frame. io_MessageBoxClickPending is set to 1. If the control is in one of the 8 radio groups, every member is set to 0 except the clicked one. | `action = hit_action`<br>`toggled += is_toggle`<br>`sound = is_toggle ? 1 : (hit_action == 1 ? 2 : 1)` | `sb_PlayByName` `d2_SetElementValue` | `0x00474f78` |
 | 2 | -1 No action | frame-click |  | -1 No action | No control hit, or the control is not clickable. The value is left as it was. |  |  | `0x00474f3e` |
 | 3 | Action code latched | frame-click |  | Action code latched | No control hit, or the control is not clickable: the previous code stays until a frame without a press or a reset. |  |  | `0x00474f6d` |
 | 4 | any state | reset |  | -1 No action | The dialog code drops the latched click; d2_ResetSelectionAndInput also clears the input state and the last key scancode. | `action = -1` | `io_ClearInputState` | `d2_ResetSelectionAndInput:3` |
@@ -63,7 +63,7 @@ stateDiagram-v2
 | `is_toggle` | input | bool | 0 |  | Control field +0x58 is set: the click flips the control value. |
 | `action` | output | int | -1 |  | d2_DialogButtonAction. |
 | `toggled` | output | int | 0 |  | Number of value flips applied to the control (+0x38 ^= 1). |
-| `sound` | output | int | 0 | 0 = none, 1 = MausclickLinks_s_01, 2 = MausclickRechts_s_01 | Sample played by sb_PlayVoice. |
+| `sound` | output | int | 0 | 0 = none, 1 = MausclickLinks_s_01, 2 = MausclickRechts_s_01 | Sample played by sb_PlayByName. |
 
 ## Sources
 

@@ -5654,7 +5654,7 @@ extern int ch_FootstepVoicesThisFrame;
 
 /* Surface name pools referenced by the reference body. */
 
-char* sb_PrepareVoice(int, int);
+char* sb_GetHandle(int, int);
 void d3snd_PlayOnce(char*, void*, unsigned char, float);
 
 /* ADDRESS: GOLD 0x00408ab0 */
@@ -5708,10 +5708,10 @@ void ch_PlayFootstepSound(char* obj, int surface)
 			else if (surface == 0xa) {
 				memcpy(name, "Pfuetze_s", 10);
 			}
-			r = sb_PrepareVoice(d3snd_FootstepSampleBank, (int) name);
+			r = sb_GetHandle(d3snd_FootstepSampleBank, (int) name);
 		}
 		else {
-			r = sb_PrepareVoice(d3snd_FootstepSampleBank, (int) ch_StepSampleName);
+			r = sb_GetHandle(d3snd_FootstepSampleBank, (int) ch_StepSampleName);
 		}
 		if (r != 0) {
 			d3snd_PlayOnce(r, *(void**) (e + 0x34), 0x28, 500.0f);
@@ -6589,10 +6589,10 @@ void ch_WalkOnPath58(char* obj)
 				else if (state == 0x0a) {
 					strcpy(buf, "Pfuetze_s");
 				}
-				r = (int) sb_PrepareVoice(d3snd_FootstepSampleBank, (int) buf);
+				r = (int) sb_GetHandle(d3snd_FootstepSampleBank, (int) buf);
 			}
 			else {
-				r = (int) sb_PrepareVoice(d3snd_FootstepSampleBank, (int) ch_StepSampleName);
+				r = (int) sb_GetHandle(d3snd_FootstepSampleBank, (int) ch_StepSampleName);
 			}
 			if (r != 0) {
 				d3snd_PlayOnce((char*) r, *(char**) (inst + 0x34), 0x28, 500.0f);

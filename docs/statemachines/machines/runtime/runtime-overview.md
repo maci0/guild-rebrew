@@ -150,7 +150,7 @@ stateDiagram-v2
 | `main_CreateGameWindowAndDevice` | C source | EXACT | GOLDTL `0x00538850` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
 | `ls_WaitAndLoadNetSave` | C source | EXACT | GOLDTL `0x00525b40` | [`loadsave.c`](../../../../src/Develop/DieGildeAddOn/loadsave/loadsave.c) |
 | `SetEmitterFlags` | C source | EXACT | GOLDTL `0x004104e0` | [`commands_d3.c`](../../../../src/Develop/Units/script/commands_d3.c) |
-| `sbs_Compile` | native disassembly | EXACT | GOLDTL `0x004248a0` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
+| `sbs_Compile` | native disassembly | EXACT | GOLDTL `0x004248a0` | [`sb.c`](../../../../src/Develop/Units/sfx/sb.c) |
 | `txt_loadTextFile` | C source | EXACT | GOLDTL `0x0042d880` | [`text.c`](../../../../src/Develop/Units/text/text.c) |
 | `d3sndw_Init` | C source | EXACT | GOLDTL `0x00419480` | [`d3sound.c`](../../../../src/Develop/Units/d3_sound/d3sound.c) |
 | `hp_UpdateProdSetting` | C source | EXACT | GOLDTL `0x005b1980` | [`hp.c`](../../../../src/Develop/DieGildeAddOn/windows/hp.c) |

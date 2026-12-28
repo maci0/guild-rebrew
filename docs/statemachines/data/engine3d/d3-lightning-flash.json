@@ -119,7 +119,7 @@
       ],
       "calls": [
         "gm_RandomMod",
-        "sb_PlayVoice"
+        "sb_PlayByName"
       ],
       "doc": "Lightning strikes: a 1 in 300 chance per frame in any storm hour, plus 1 in 100 at storm level 3. A strike during a flash restarts it.",
       "src": "d3_UpdateLightningAndThunder:17"

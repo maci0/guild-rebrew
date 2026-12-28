@@ -61,27 +61,27 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | start | `!open_ok` | Idle | The music file could not be opened, so the channel stays silent. msx_StartTrack then returns 0 instead of the track. | returns `-1` | `msx_OpenStream` | `msx_StartTrackInternal:29` |
-| 1 | Idle | start | `other_active && !ambient` | Queued behind the active track | Another piece is playing: it begins to fade out and the new piece waits. The active track gets fade_mode 2 and next = this track. | `queued = 1`<br>`handle = 1`<br>`fade_mode = resume` | `msx_OpenStream` `msx_StartTrackFade` | `msx_StartTrackInternal:68` |
-| 2 | Idle | start | `resume && !ambient` | Fading in | Stream is positioned at position_ms with volume 0. | `active = 1`<br>`queued = 0`<br>`handle = 1`<br>`fade_mode = 1` | `msx_OpenStream` `msx_PauseStream` | `msx_StartTrackInternal:54` |
-| 3 | Idle | start |  | Playing | Fresh start at position 0 with target_volume, or an ambient track resumed at its old position with volume 0 until msx_SetTrackVolume runs. | `active = 1`<br>`queued = 0`<br>`handle = 1`<br>`fade_mode = 0` | `msx_OpenStream` `msx_StartStream` `msx_PauseStream` | `msx_StartTrackInternal:75` |
+| 0 | Idle | start | `!open_ok` | Idle | The music file could not be opened, so the channel stays silent. msx_StartTrack then returns 0 instead of the track. | returns `-1` | `sfx_OpenStream` | `msx_StartTrackInternal:29` |
+| 1 | Idle | start | `other_active && !ambient` | Queued behind the active track | Another piece is playing: it begins to fade out and the new piece waits. The active track gets fade_mode 2 and next = this track. | `queued = 1`<br>`handle = 1`<br>`fade_mode = resume` | `sfx_OpenStream` `msx_StartTrackFade` | `msx_StartTrackInternal:68` |
+| 2 | Idle | start | `resume && !ambient` | Fading in | Stream is positioned at position_ms with volume 0. | `active = 1`<br>`queued = 0`<br>`handle = 1`<br>`fade_mode = 1` | `sfx_OpenStream` `sfx_PauseStream` | `msx_StartTrackInternal:54` |
+| 3 | Idle | start |  | Playing | Fresh start at position 0 with target_volume, or an ambient track resumed at its old position with volume 0 until msx_SetTrackVolume runs. | `active = 1`<br>`queued = 0`<br>`handle = 1`<br>`fade_mode = 0` | `sfx_OpenStream` `sfx_StartStream` `sfx_PauseStream` | `msx_StartTrackInternal:75` |
 | 4 | Queued behind the active track | start | `other_active` | Queued behind the active track | The piece is asked for again while it still waits behind the playing one, which keeps fading out. |  | `msx_StartTrackFade` | `msx_StartTrackInternal:68` |
 | 5 | Queued behind the active track | start | `fade_mode == 1` | Fading in | The piece waited in the queue but nothing else plays any more, so it starts right away and fades in from its remembered position. | `active = 1`<br>`queued = 0` |  | `msx_StartTrackInternal:75` |
 | 6 | Queued behind the active track | start |  | Playing | The piece waited in the queue but nothing else plays any more, so it starts right away at full volume. | `active = 1`<br>`queued = 0` |  | `msx_StartTrackInternal:75` |
-| 7 | Queued behind the active track | predecessor-closed | `fade_mode == 1` | Fading in | The previous piece has faded out and was closed. This piece takes over and fades in from where it was interrupted earlier. | `active = 1`<br>`queued = 0` | `msx_PauseStream` | `0x004202df` |
-| 8 | Queued behind the active track | predecessor-closed |  | Playing | The previous piece has faded out and was closed. This piece takes over from its beginning at full volume. | `active = 1`<br>`queued = 0` | `msx_PauseStream` | `0x004202df` |
+| 7 | Queued behind the active track | predecessor-closed | `fade_mode == 1` | Fading in | The previous piece has faded out and was closed. This piece takes over and fades in from where it was interrupted earlier. | `active = 1`<br>`queued = 0` | `sfx_PauseStream` | `0x004202df` |
+| 8 | Queued behind the active track | predecessor-closed |  | Playing | The previous piece has faded out and was closed. This piece takes over from its beginning at full volume. | `active = 1`<br>`queued = 0` | `sfx_PauseStream` | `0x004202df` |
 | 9 | Fading out | start |  | Fading in | A track that is still fading out is turned around. | `fade_mode = 1` | `msx_StartTrackFade` | `msx_StartTrackInternal:79` |
 | 10 | Playing | stop-fade |  | Fading out | The game asks for a soft stop, for example because a new piece was queued. The music starts to fade out. | `fade_mode = 2` | `msx_StartTrackFade` | `msx_StopTrack:7` |
 | 11 | Fading in | stop-fade |  | Fading out | A soft stop arrives while the piece is still fading in. The fade turns around from the current loudness. | `fade_mode = 2` | `msx_StartTrackFade` | `msx_StopTrack:7` |
 | 12 | Fading out | stop-fade |  | Fading out | The fade restarts from the current volume. |  |  | `msx_StopTrack:7` |
-| 13 | Playing | stop-now |  | Idle | Hard stop: the music is cut without a fade and its stream is closed. | `active = 0`<br>`handle = 0` | `msx_PauseStream` `msx_CloseStream` | `msx_StopTrack:11` |
-| 14 | Fading in | stop-now |  | Idle | The game stops the piece at once while it was still getting louder. fade_mode is not cleared here. | `active = 0`<br>`handle = 0` | `msx_PauseStream` `msx_CloseStream` | `msx_StopTrack:11` |
-| 15 | Fading out | stop-now |  | Idle | Hard stop during a fade out: the rest of the fade is skipped and the stream is closed. | `active = 0`<br>`handle = 0` | `msx_PauseStream` `msx_CloseStream` | `msx_StopTrack:11` |
-| 16 | Playing | stream-ended | `!ambient` | Idle | The piece played to its end. The slot is freed and a queued piece, if any, starts. | `active = 0`<br>`handle = 0`<br>`fade_mode = 0` | `msx_GetStreamStatus` `msx_CloseStream` | `0x004202c1` |
-| 17 | Fading in | stream-ended | `!ambient` | Idle | The piece reached its end while still fading in. The slot is freed and a queued piece starts. | `active = 0`<br>`handle = 0`<br>`fade_mode = 0` | `msx_GetStreamStatus` `msx_CloseStream` | `0x004202c1` |
-| 18 | Fading out | stream-ended | `!ambient` | Idle | The piece reached its end during its fade out. The slot is freed and a queued piece starts. | `active = 0`<br>`handle = 0`<br>`fade_mode = 0` | `msx_GetStreamStatus` `msx_CloseStream` | `0x004202c1` |
-| 19 | Fading in | fade-complete |  | Playing | The fade in reached the target loudness. The piece now plays normally. | `fade_mode = 0` | `msx_SetStreamVolume` | `0x00420357` |
-| 20 | Fading out | fade-complete |  | Idle | The queued next track, if any, is unpaused and becomes active. | `active = 0`<br>`handle = 0`<br>`fade_mode = 0` | `msx_SetStreamVolume` `msx_CloseStream` | `0x004203e4` |
+| 13 | Playing | stop-now |  | Idle | Hard stop: the music is cut without a fade and its stream is closed. | `active = 0`<br>`handle = 0` | `sfx_PauseStream` `sfx_CloseStream` | `msx_StopTrack:11` |
+| 14 | Fading in | stop-now |  | Idle | The game stops the piece at once while it was still getting louder. fade_mode is not cleared here. | `active = 0`<br>`handle = 0` | `sfx_PauseStream` `sfx_CloseStream` | `msx_StopTrack:11` |
+| 15 | Fading out | stop-now |  | Idle | Hard stop during a fade out: the rest of the fade is skipped and the stream is closed. | `active = 0`<br>`handle = 0` | `sfx_PauseStream` `sfx_CloseStream` | `msx_StopTrack:11` |
+| 16 | Playing | stream-ended | `!ambient` | Idle | The piece played to its end. The slot is freed and a queued piece, if any, starts. | `active = 0`<br>`handle = 0`<br>`fade_mode = 0` | `sfx_GetStreamStatus` `sfx_CloseStream` | `0x004202c1` |
+| 17 | Fading in | stream-ended | `!ambient` | Idle | The piece reached its end while still fading in. The slot is freed and a queued piece starts. | `active = 0`<br>`handle = 0`<br>`fade_mode = 0` | `sfx_GetStreamStatus` `sfx_CloseStream` | `0x004202c1` |
+| 18 | Fading out | stream-ended | `!ambient` | Idle | The piece reached its end during its fade out. The slot is freed and a queued piece starts. | `active = 0`<br>`handle = 0`<br>`fade_mode = 0` | `sfx_GetStreamStatus` `sfx_CloseStream` | `0x004202c1` |
+| 19 | Fading in | fade-complete |  | Playing | The fade in reached the target loudness. The piece now plays normally. | `fade_mode = 0` | `sfx_SetStreamVolume` | `0x00420357` |
+| 20 | Fading out | fade-complete |  | Idle | The queued next track, if any, is unpaused and becomes active. | `active = 0`<br>`handle = 0`<br>`fade_mode = 0` | `sfx_SetStreamVolume` `sfx_CloseStream` | `0x004203e4` |
 
 ## Events
 
@@ -98,7 +98,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `open_ok` | input | bool | 1 |  | msx_OpenStream succeeded for the track file. |
+| `open_ok` | input | bool | 1 |  | sfx_OpenStream succeeded for the track file. |
 | `other_active` | input | bool | 0 |  | msx_FindActiveTrack found another non-ambient track with active != 0. |
 | `resume` | input | bool | 0 |  | position_ms is nonzero and, for a non-ambient track, at least 10000 ms remain. The track then continues from position_ms. |
 | `ambient` | input | bool | 0 |  | track->is_ambient. Ambient tracks never queue and never fade. |

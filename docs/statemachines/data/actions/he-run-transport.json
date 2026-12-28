@@ -368,7 +368,7 @@
       "calls": [
         "gm_StartFilteredEntitySearch",
         "cm_RequestSysMessage",
-        "sb_PlayVoice",
+        "sb_PlayByName",
         "cm_SendSetHE"
       ],
       "doc": "The destination is told that a delivery arrived, and a player looking at that building hears the cart rumble in. The authority test here is `(flags == 0) & 2`, which is never true, so state 2 runs without authority. Native code at 0x0055ee8c confirms it (sete dl, test dl, 2).",

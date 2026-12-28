@@ -144,7 +144,7 @@
         "d2_RenderFormToTextures",
         "d2_SetFormControlsEnabled",
         "d3_SetZEnable",
-        "sb_PlayVoice"
+        "sb_PlayByName"
       ],
       "doc": "Every page form is drawn into the model's upper and lower page textures and the opening sound Aufklappen_s plays.",
       "src": "GOLD.d2_OpenJournalBook:69"
@@ -162,7 +162,7 @@
         "d2_DestroyElement",
         "d3_SetZEnable",
         "m_FreeTracked",
-        "sb_PlayVoice"
+        "sb_PlayByName"
       ],
       "doc": "The page animation stops, a spawned copy is destroyed and the room's own book is shown again. Page textures and forms are released and the closing sound plays.",
       "src": "GOLD.d3_CloseBookPagerDialog:24"

@@ -121,7 +121,7 @@
         "d2_SetFormTextures",
         "d3_ApplyObjectAnimation",
         "d2_HandleBookPageButton",
-        "sb_PlayVoice"
+        "sb_PlayByName"
       ],
       "doc": "The player leafs back: finished turn animations and a backward turn that is still playing are removed, then the page turns with its sound and the previous pair is shown. A quick second click back therefore cuts the running back turn short.",
       "src": "d2_TurnBookPages:34"
@@ -146,7 +146,7 @@
         "d2_SetFormTextures",
         "d3_ApplyObjectAnimation",
         "d2_HandleBookPageButton",
-        "sb_PlayVoice"
+        "sb_PlayByName"
       ],
       "doc": "The player leafs forward: the page turns with its sound and the next pair is shown.",
       "src": "d2_TurnBookPages:64"

@@ -56,9 +56,9 @@ stateDiagram-v2
 | 3 | Choice dialog open | choice-2 |  | Choice dialog open | The player continues without a mission. The selected mission is cleared, the server is told and the game waits for the reply. | `close_requested = 1` | `cm_RequestSysMessage` `cm_GetCommandStatus` `cm_StepCommandQueue` | `d2_RunActiveHistoryMissionDialog:52` |
 | 4 | Choice dialog open | choice-3 |  | Choice dialog open | The player ends the session. The selected mission is cleared, the server is told with the end flag set and the game waits for the reply. | `arena_done = 1`<br>`close_requested = 1` | `cm_RequestSysMessage` `cm_GetCommandStatus` `cm_StepCommandQueue` | `d2_RunActiveHistoryMissionDialog:63` |
 | 5 | Choice dialog open | automatic | `close_requested` | Tear down and continue | A choice was made, so the choice dialog is removed from the screen. |  | `d2_DestroyForm` | `d2_RunActiveHistoryMissionDialog:76` |
-| 6 | Tear down and continue | automatic | `changed` | Returned | A follow up mission was taken. Its mission description dialog is shown next, then the mission voice samples are freed. | `outcome = 1` | `d2_ShowMissionSpecDialog` `sb_ReleaseSampleBank` | `d2_RunActiveHistoryMissionDialog:78` |
-| 7 | Tear down and continue | automatic | `arena_done` | Returned | The player chose to leave. main_ExitToGameLoop sets main_ExitGameLoopFlag so the game loop ends, and the mission voice samples are freed. | `outcome = 2` | `main_ExitToGameLoop` `sb_ReleaseSampleBank` | `d2_RunActiveHistoryMissionDialog:81` |
-| 8 | Tear down and continue | automatic |  | Returned | The player plays on without a mission. Only the mission voice samples are freed. |  | `sb_ReleaseSampleBank` | `d2_RunActiveHistoryMissionDialog:84` |
+| 6 | Tear down and continue | automatic | `changed` | Returned | A follow up mission was taken. Its mission description dialog is shown next, then the mission voice samples are freed. | `outcome = 1` | `d2_ShowMissionSpecDialog` `sb_UnloadSampleBank` | `d2_RunActiveHistoryMissionDialog:78` |
+| 7 | Tear down and continue | automatic | `arena_done` | Returned | The player chose to leave. main_ExitToGameLoop sets main_ExitGameLoopFlag so the game loop ends, and the mission voice samples are freed. | `outcome = 2` | `main_ExitToGameLoop` `sb_UnloadSampleBank` | `d2_RunActiveHistoryMissionDialog:81` |
+| 8 | Tear down and continue | automatic |  | Returned | The player plays on without a mission. Only the mission voice samples are freed. |  | `sb_UnloadSampleBank` | `d2_RunActiveHistoryMissionDialog:84` |
 
 ## Events
 

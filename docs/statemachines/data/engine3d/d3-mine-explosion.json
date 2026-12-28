@@ -105,7 +105,7 @@
         "d3_CreateExplosionEmitter",
         "d3_BuildFloorGeometry",
         "d3_UpdateFloorLighting",
-        "sb_PlayVoice",
+        "sb_PlayByName",
         "d3_GridPointToWorld",
         "cut_rnd",
         "d3_ScheduleActionTimer",

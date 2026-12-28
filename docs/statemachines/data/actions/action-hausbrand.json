@@ -226,7 +226,7 @@
         "stage++"
       ],
       "calls": [
-        "sb_PrepareVoice",
+        "sb_GetHandle",
         "d3snd_AttachSoundH",
         "d3snd_PlayOnce",
         "d3snd_QueueSound",

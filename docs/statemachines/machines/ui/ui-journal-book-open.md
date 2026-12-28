@@ -64,8 +64,8 @@ stateDiagram-v2
 | 7 | Page loop test | automatic |  | Fog and sound | All pages of the book are ready, so the opening is finished with fog and sound. |  |  | `d2_OpenJournalBook:97` |
 | 8 | Create page form | automatic | `!formOk` | No book record | Form creation failed: free the record and return null. Forms created for earlier pages are not destroyed here, and with createInstance the original scene object stays hidden and the new model object stays in the scene. |  | `m_FreeTracked` | `d2_OpenJournalBook:50` |
 | 9 | Create page form | automatic |  | Page loop test | Texture names use page number index + 1. Each material of the book model whose name equals the top or bottom name has its texture (+0x50) saved into the form record (+0x110 or +0x114, stride 700) and replaced by the form's render texture. The form is rendered. Forms with loop index above 2 are hidden. | `hiddenPages += page > 2`<br>`page++` | `sprintf` `d2_CaptureFormPageTextures` `strcmpi` `d2_RenderFormToTextures` `d2_SetFormControlsEnabled` | `d2_OpenJournalBook:54` |
-| 10 | Fog and sound | automatic | `wBuffer` | Book record ready | W buffer active: remember the flag in byte +0x272, switch fog off, then play the opening sound. | `fogDisabled = 1`<br>`ret = 1` | `d3_SetZEnableMode` `sb_PlayVoice` | `d2_OpenJournalBook:98` |
-| 11 | Fog and sound | automatic |  | Book record ready | Plays the sample named by str_Aufklappen_s (Aufklappen: opening) from d3snd_BookSampleBank with pan 0x3f and volume 0x7f. | `ret = 1` | `sb_PlayVoice` | `d2_OpenJournalBook:102` |
+| 10 | Fog and sound | automatic | `wBuffer` | Book record ready | W buffer active: remember the flag in byte +0x272, switch fog off, then play the opening sound. | `fogDisabled = 1`<br>`ret = 1` | `d3_SetZEnableMode` `sb_PlayByName` | `d2_OpenJournalBook:98` |
+| 11 | Fog and sound | automatic |  | Book record ready | Plays the sample named by str_Aufklappen_s (Aufklappen: opening) from d3snd_BookSampleBank with pan 0x3f and volume 0x7f. | `ret = 1` | `sb_PlayByName` | `d2_OpenJournalBook:102` |
 
 ## Events
 

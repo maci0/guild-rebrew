@@ -834,7 +834,7 @@ int srv_GetEntityOfficeSlot(unsigned char*, void*, void*);
 void amt_AdjustOfficeHoldersFavor(unsigned char*, int, int);
 
 extern char* d2_CurrentWindow;
-void sb_PlayVoice(char*, char*, int, int, int, int, int);
+void sb_PlayByName(char*, char*, int, int, int, int, int);
 int d2_BuildPersonStatusDesc(DUELL_PERSON_SLOT*);
 int gm_AdvanceGameTime(char* clock, int unused, int hours, int minutes, int seconds);
 int cm_RequestAssignWorker(void* player, char assignment_flag, int role_id, int worker_kind);
@@ -4168,7 +4168,7 @@ void he_RunDuellIntro(char* o)
 			d2_CreateActionPopupSlot(o, 0, 0, "Special\\Beleidigung", 0x5ec);
 			if (*(int*) (o + 0x74) != 0) {
 				if (gm_InWorldHud != 2) {
-					sb_PlayVoice(d3snd_SystemSampleBank, "NeueMessage_s_01", 1, 0x3f, 0x7f, 0, 0);
+					sb_PlayByName(d3snd_SystemSampleBank, "NeueMessage_s_01", 1, 0x3f, 0x7f, 0, 0);
 				}
 				d2_SetForm(*(int*) (*(int*) (o + 0x74) + 8), 1);
 				io_AppendText((char*) (0x1d6c));

@@ -190,7 +190,7 @@
       "to": "bell",
       "event": "step",
       "calls": [
-        "sb_PlayVoice"
+        "sb_PlayByName"
       ],
       "src": "0x004e2dda",
       "doc": "The silence ends."
@@ -200,7 +200,7 @@
       "to": "bell",
       "event": "right-click",
       "calls": [
-        "sb_PlayVoice"
+        "sb_PlayByName"
       ],
       "src": "0x004e2c62",
       "doc": "The player skips the scene."
@@ -210,7 +210,7 @@
       "to": "bell",
       "event": "right-click",
       "calls": [
-        "sb_PlayVoice"
+        "sb_PlayByName"
       ],
       "src": "0x004e2cf1",
       "doc": "The player skips the scene."
@@ -230,7 +230,7 @@
       "to": "bell",
       "event": "right-click",
       "calls": [
-        "sb_PlayVoice"
+        "sb_PlayByName"
       ],
       "src": "0x004e2dc2",
       "doc": "The player cuts the silence short."

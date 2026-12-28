@@ -21,7 +21,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "sbs_IsReady() is nonzero."
+      "doc": "sbs_IsInitialized() is nonzero."
     },
     {
       "name": "script_loaded",
@@ -69,12 +69,12 @@
     },
     {
       "id": "voice-started",
-      "label": "sb_CheckVoicePlaying becomes nonzero",
+      "label": "sb_IsSamplePlaying becomes nonzero",
       "doc": "The spoken clip of the current formula line begins."
     },
     {
       "id": "voice-ended",
-      "label": "sb_CheckVoicePlaying becomes 0",
+      "label": "sb_IsSamplePlaying becomes 0",
       "doc": "The spoken clip of the current formula line is over."
     },
     {
@@ -153,7 +153,7 @@
       "guard": "sound_ready",
       "src": "d2_RunSeance:45",
       "calls": [
-        "sbs_IsReady",
+        "sbs_IsInitialized",
         "d3snd_QueueSound"
       ],
       "doc": "Sound is available, so all eight formula lines are queued as speech."

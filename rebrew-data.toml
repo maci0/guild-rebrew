@@ -2520,13 +2520,13 @@ built_va = "0x769988"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x00633198"]
-file = "src/Develop/Units/sb/sb.c"
+file = "src/Develop/Units/sfx/sb.c"
 name = "sb_BankListHead"
 kind = "GLOBAL"
 type = "int *"
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:53:02+00:00"
 size = 4
 moved_from = "src/Develop/Units/Msx/sb_FindBankByName.c"
 
@@ -2539,13 +2539,13 @@ built_va = "0x76999c"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x0063319c"]
-file = "src/Develop/Units/sb/sb.c"
+file = "src/Develop/Units/sfx/sb.c"
 name = "sb_WaveDriver"
 kind = "GLOBAL"
 type = "int"
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:53:02+00:00"
 size = 4
 moved_from = "src/Develop/Units/Msx/sb_SetVoiceLoopCount.c"
 
@@ -2565,13 +2565,13 @@ updated_by = "data"
 updated_at = "2026-12-08T03:39:52+00:00"
 
 ["GOLD.0x006332a8"]
-file = "src/Develop/Units/sb/sb.c"
+file = "src/Develop/Units/sfx/sb.c"
 name = "sb_Voices"
 kind = "GLOBAL"
 type = "char *"
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:53:02+00:00"
 size = 4
 moved_from = "src/Develop/Units/d3/d3snd_Shutdown.c"
 
@@ -2584,13 +2584,13 @@ built_va = "0x7842d8"
 placement_method = "link-symbol"
 measured_at = "2026-12-21T08:14:45+00:00"
 ["GOLD.0x006332ac"]
-file = "src/Develop/Units/sb/sb.c"
+file = "src/Develop/Units/sfx/sb.c"
 name = "sb_VoiceCount"
 kind = "GLOBAL"
 type = "int"
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:53:02+00:00"
 size = 4
 moved_from = "src/Develop/Units/Msx/sb_FindVoiceBySample.c"
 
@@ -2684,12 +2684,12 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x006332f0"]
 file = "src/Develop/Units/sfx/sfx.c"
-name = "msx_WaveDrivers"
+name = "sfx_pOutputDevs"
 kind = "GLOBAL"
 type = "int *[16]"
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:58:54+00:00"
 size = 64
 moved_from = "src/Develop/Units/Msx/msx_CloseAllWaveDrivers.c"
 
@@ -2703,12 +2703,12 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x00633330"]
 file = "src/Develop/Units/sfx/sfx.c"
-name = "msx_SampleHandles"
+name = "sfx_ppSamples"
 kind = "GLOBAL"
 type = "int *[16]"
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:58:54+00:00"
 size = 64
 moved_from = "src/Develop/Units/Msx/msx_ReleaseSampleHandle.c"
 
@@ -2722,12 +2722,12 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x00633370"]
 file = "src/Develop/Units/sfx/sfx.c"
-name = "msx_StreamHandles"
+name = "sfx_ppStreams"
 kind = "GLOBAL"
 type = "int *[16]"
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:58:54+00:00"
 size = 64
 moved_from = "src/Develop/Units/Msx/msx_CloseStream.c"
 
@@ -4740,13 +4740,13 @@ built_va = "0x61fb4c"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x014607c0"]
-file = "src/Develop/Units/sb/sb.c"
-name = "sb_NullSampleBank"
+file = "src/Develop/Units/sfx/sb.c"
+name = "sb_DummyHSAMPLEBANK"
 kind = "GLOBAL"
 type = "char[]"
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "data"
+updated_at = "2026-12-28T08:59:05+00:00"
 size = 324
 moved_from = "src/Develop/Units/Msx/sb_GetLastBank.c"
 
@@ -4759,13 +4759,13 @@ built_va = "0x769aac"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x01460a20"]
-file = "src/Develop/Units/sb/sb.c"
-name = "sb_DummyVoice"
+file = "src/Develop/Units/sfx/sb.c"
+name = "sb_DummyHPLAYBACK"
 kind = "GLOBAL"
 type = "SOUND_VOICE"
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:58:54+00:00"
 size = 48
 moved_from = "src/Develop/Units/Msx/sb_FindVoiceBySample.c"
 
@@ -7364,13 +7364,13 @@ built_va = "0x6b72b4"
 placement_method = "backing-offset"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x006b7d7c"]
-file = "src/Develop/Units/sb/sb.c"
+file = "src/Develop/Units/sfx/sb.c"
 name = "sb_WaveDriver"
 kind = "GLOBAL"
 type = "int"
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T09:12:48+00:00"
 size = 4
 moved_from = "src/Develop/Units/Msx/sb_SetVoiceLoopCount.c"
 status = "EXACT"
@@ -7427,12 +7427,12 @@ placement_method = "link-symbol"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x006b7ed0"]
 file = "src/Develop/Units/sfx/sfx.c"
-name = "msx_WaveDrivers"
+name = "sfx_pOutputDevs"
 kind = "GLOBAL"
 type = "int *[16]"
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T09:12:48+00:00"
 size = 64
 moved_from = "src/Develop/Units/Msx/msx_CloseAllWaveDrivers.c"
 status = "EXACT"
@@ -7447,12 +7447,12 @@ placement_method = "link-symbol"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x006b7f10"]
 file = "src/Develop/Units/sfx/sfx.c"
-name = "msx_SampleHandles"
+name = "sfx_ppSamples"
 kind = "GLOBAL"
 type = "int *[16]"
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T09:12:48+00:00"
 size = 64
 moved_from = "src/Develop/Units/Msx/msx_ReleaseSampleHandle.c"
 status = "EXACT"
@@ -7467,12 +7467,12 @@ placement_method = "link-symbol"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x006b7f50"]
 file = "src/Develop/Units/sfx/sfx.c"
-name = "msx_StreamHandles"
+name = "sfx_ppStreams"
 kind = "GLOBAL"
 type = "int *[16]"
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T09:12:48+00:00"
 size = 64
 moved_from = "src/Develop/Units/Msx/msx_CloseStream.c"
 status = "EXACT"
@@ -25968,10 +25968,10 @@ measured_at = "2026-12-27T09:46:26+00:00"
 type = "char *"
 name = "sb_Voices"
 section = ".bss"
-file = "src/Develop/Units/sb/sb.c"
+file = "src/Develop/Units/sfx/sb.c"
 note = "Type conflict canonicalized: majority .c declaration 'char *' (6 of 7 .c files)."
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T09:12:48+00:00"
 size = 4
 moved_from = "src/Develop/Units/Msx/sb_Init.c"
 status = "EXACT"
@@ -25988,10 +25988,10 @@ measured_at = "2026-12-27T09:46:26+00:00"
 type = "int *"
 name = "sb_BankListHead"
 section = ".bss"
-file = "src/Develop/Units/sb/sb.c"
+file = "src/Develop/Units/sfx/sb.c"
 note = "Type conflict canonicalized: majority .c declaration 'int *' (6 of 10 .c files)."
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T09:12:48+00:00"
 size = 4
 moved_from = "src/Develop/Units/Msx/sb_FindSampleByName.c"
 status = "EXACT"
@@ -33240,12 +33240,12 @@ placement_method = "link-symbol"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x014cbbe0"]
 kind = "GLOBAL"
-name = "sb_DummyVoice"
+name = "sb_DummyHPLAYBACK"
 type = "SOUND_VOICE"
 section = ".data"
 size = 48
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T09:12:48+00:00"
 status = "EXACT"
 
 ["GOLDTL.0x014cbbe0".verification]
@@ -33258,12 +33258,12 @@ placement_method = "link-symbol"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x014cb980"]
 kind = "GLOBAL"
-name = "sb_NullSampleBank"
+name = "sb_DummyHSAMPLEBANK"
 type = "char[]"
 section = ".data"
 size = 324
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T09:12:48+00:00"
 status = "EXACT"
 
 ["GOLDTL.0x014cb980".verification]
@@ -35966,12 +35966,12 @@ updated_at = "2026-12-08T01:17:43+00:00"
 
 ["GOLDDETL.0x01470ae0"]
 kind = "GLOBAL"
-name = "sb_DummyVoice"
+name = "sb_DummyHPLAYBACK"
 type = "SOUND_VOICE"
 section = ".data"
 size = 48
-updated_by = "data"
-updated_at = "2026-12-11T18:28:00+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:58:54+00:00"
 
 ["GOLDDETL.0x00661098"]
 kind = "GLOBAL"
@@ -35984,12 +35984,12 @@ updated_at = "2026-12-08T01:17:43+00:00"
 
 ["GOLDDETL.0x01470880"]
 kind = "GLOBAL"
-name = "sb_NullSampleBank"
+name = "sb_DummyHSAMPLEBANK"
 type = "char[]"
 section = ".data"
 size = 324
-updated_by = "data"
-updated_at = "2026-12-11T18:29:07+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:58:54+00:00"
 
 ["GOLDDETL.0x00623dd8"]
 kind = "GLOBAL"
@@ -36089,21 +36089,21 @@ updated_at = "2026-12-08T14:44:02+00:00"
 
 ["GOLDDETL.0x006611f0"]
 kind = "GLOBAL"
-name = "msx_WaveDrivers"
+name = "sfx_pOutputDevs"
 type = "int *[16]"
 section = ".data"
 size = 64
-updated_by = "data"
-updated_at = "2026-12-08T01:15:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:58:54+00:00"
 
 ["GOLDDETL.0x00661230"]
 kind = "GLOBAL"
-name = "msx_SampleHandles"
+name = "sfx_ppSamples"
 type = "int *[16]"
 section = ".data"
 size = 64
-updated_by = "data"
-updated_at = "2026-12-08T01:15:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:58:54+00:00"
 
 ["GOLDDETL.0x00615398"]
 kind = "GLOBAL"
@@ -51275,11 +51275,11 @@ placement_method = "identical-image"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x014cbae0"]
 type = "char[256]"
-name = "sb_LogBuffer"
+name = "errBuf"
 size = 256
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T09:12:48+00:00"
 status = "EXACT"
 
 ["GOLDTL.0x014cbae0".verification]
@@ -65653,21 +65653,19 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x01460920"]
 type = "char[256]"
-name = "sb_LogBuffer"
+name = "errBuf"
 size = 256
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_at = "2026-12-28T09:12:48+00:00"
+status = "VERIFIED"
 
 ["GOLD.0x01460920".verification]
-status = "DISPLACED"
+status = "VERIFIED"
 writer = "verify"
-input_hash = "11d9c815e837f2c1ed1de6f79088c62e4a03fe24c661e0bdde46e3b06e5d62aa"
+input_hash = "fa57507677bdde0255a4cb2f1414e557e88c8ecadcb0b3256794da1307a6dd07"
 definition_hash = "7c72338bb04358dd6ec378de5832d03be3978d3a2001b3737981514fdf3a2e42"
-built_va = "0x7699a8"
-placement_method = "link-symbol"
-measured_at = "2026-12-17T23:57:08+00:00"
+measured_at = "2026-12-28T09:12:48+00:00"
 ["GOLD.0x006333c0"]
 type = "char *"
 name = "txt_TextBuffer"
@@ -75490,11 +75488,11 @@ updated_at = "2026-12-03T15:56:48+00:00"
 
 ["GOLDDETL.0x014709e0"]
 type = "char[256]"
-name = "sb_LogBuffer"
+name = "errBuf"
 size = 256
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-03T15:56:48+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:58:54+00:00"
 
 ["GOLDDETL.0x006612c0"]
 type = "char *"
@@ -82055,9 +82053,9 @@ type = "int"
 name = "sb_SampleFadeDuration"
 size = 4
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
-file = "src/Develop/Units/sb/sb.c"
+updated_by = "rename"
+updated_at = "2026-12-28T08:53:02+00:00"
+file = "src/Develop/Units/sfx/sb.c"
 moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
 
 ["GOLD.0x005f8140".verification]
@@ -82073,9 +82071,9 @@ type = "int"
 name = "sb_StopAllFadeDuration"
 size = 4
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
-file = "src/Develop/Units/sb/sb.c"
+updated_by = "rename"
+updated_at = "2026-12-28T08:53:02+00:00"
+file = "src/Develop/Units/sfx/sb.c"
 moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
 
 ["GOLD.0x005f8144".verification]
@@ -104148,8 +104146,8 @@ name = "sb_SampleFadeDuration"
 size = 4
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
-file = "src/Develop/Units/sb/sb.c"
+updated_at = "2026-12-28T09:12:48+00:00"
+file = "src/Develop/Units/sfx/sb.c"
 moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
 status = "EXACT"
 
@@ -104167,8 +104165,8 @@ name = "sb_StopAllFadeDuration"
 size = 4
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
-file = "src/Develop/Units/sb/sb.c"
+updated_at = "2026-12-28T09:12:48+00:00"
+file = "src/Develop/Units/sfx/sb.c"
 moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
 status = "EXACT"
 
@@ -117148,11 +117146,11 @@ placement_method = "link-symbol"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x006b7d88"]
 type = "char[256]"
-name = "sb_SampleBasePath"
+name = "sb_rootPath"
 size = 256
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T09:12:48+00:00"
 status = "EXACT"
 
 ["GOLDTL.0x006b7d88".verification]
@@ -129546,9 +129544,9 @@ type = "int"
 name = "sb_SampleFadeDuration"
 size = 4
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
-file = "src/Develop/Units/sb/sb.c"
+updated_by = "rename"
+updated_at = "2026-12-28T08:53:02+00:00"
+file = "src/Develop/Units/sfx/sb.c"
 moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
 
 ["GOLDDETL.0x00623c04"]
@@ -129556,9 +129554,9 @@ type = "int"
 name = "sb_StopAllFadeDuration"
 size = 4
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
-file = "src/Develop/Units/sb/sb.c"
+updated_by = "rename"
+updated_at = "2026-12-28T08:53:02+00:00"
+file = "src/Develop/Units/sfx/sb.c"
 moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
 
 ["GOLDDETL.0x00623c08"]
@@ -135573,11 +135571,11 @@ updated_at = "2026-12-04T15:20:32+00:00"
 
 ["GOLDDETL.0x006610a8"]
 type = "char[256]"
-name = "sb_SampleBasePath"
+name = "sb_rootPath"
 size = 256
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:58:54+00:00"
 
 ["GOLDDETL.0x006611b0"]
 type = "int"
@@ -176591,9 +176589,9 @@ name = "sb_SampleFadeDuration"
 type = "int"
 size = 4
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
-file = "src/Develop/Units/sb/sb.c"
+updated_by = "rename"
+updated_at = "2026-12-28T08:53:02+00:00"
+file = "src/Develop/Units/sfx/sb.c"
 moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
 
 ["GOLDDE.0x005f8144"]
@@ -176601,9 +176599,9 @@ name = "sb_StopAllFadeDuration"
 type = "int"
 size = 4
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
-file = "src/Develop/Units/sb/sb.c"
+updated_by = "rename"
+updated_at = "2026-12-28T08:53:02+00:00"
+file = "src/Develop/Units/sfx/sb.c"
 moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
 
 ["GOLDDE.0x005f8148"]
@@ -186001,31 +185999,31 @@ updated_at = "2026-12-24T23:36:46+00:00"
 file = "src/Develop/Units/script/script.c"
 
 ["GOLDDE.0x006332f0"]
-name = "msx_WaveDrivers"
+name = "sfx_pOutputDevs"
 type = "int *[16]"
 size = 64
 section = ".data"
 kind = "GLOBAL"
-updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:58:54+00:00"
 
 ["GOLDDE.0x00633330"]
-name = "msx_SampleHandles"
+name = "sfx_ppSamples"
 type = "int *[16]"
 size = 64
 section = ".data"
 kind = "GLOBAL"
-updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:58:54+00:00"
 
 ["GOLDDE.0x00633370"]
-name = "msx_StreamHandles"
+name = "sfx_ppStreams"
 type = "int *[16]"
 size = 64
 section = ".data"
 kind = "GLOBAL"
-updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:58:54+00:00"
 
 ["GOLDDE.0x006333b0"]
 name = "msx_Initialized"
@@ -193370,30 +193368,30 @@ storage_kind = "object"
 file = "src/Develop/Units/script/script.c"
 
 ["GOLDDE.0x014607c0"]
-name = "sb_NullSampleBank"
+name = "sb_DummyHSAMPLEBANK"
 type = "char[]"
 size = 324
 section = ".data"
 kind = "GLOBAL"
-updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:58:54+00:00"
 
 ["GOLDDE.0x01460920"]
-name = "sb_LogBuffer"
+name = "errBuf"
 type = "char[256]"
 size = 256
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:58:54+00:00"
 
 ["GOLDDE.0x01460a20"]
-name = "sb_DummyVoice"
+name = "sb_DummyHPLAYBACK"
 type = "SOUND_VOICE"
 size = 48
 section = ".data"
 kind = "GLOBAL"
-updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:58:54+00:00"
 
 ["GOLDDE.0x01460aa0"]
 name = "ch_PathForwardFlag"
@@ -196779,8 +196777,10 @@ updated_by = "data"
 updated_at = "2026-12-24T22:59:56+00:00"
 
 ["GOLD.0x006331a8"]
-name = "sb_SampleBasePath"
+name = "sb_rootPath"
 type = "char[]"
+updated_by = "rename"
+updated_at = "2026-12-28T08:58:54+00:00"
 
 ["GOLD.0x00633414"]
 name = "d3d_D3D"
@@ -202187,12 +202187,12 @@ type = "char *"
 size = 4
 
 ["GOLD.0x01460a60"]
-name = "sb_VoicePoolBase"
+name = "sb_DummyHENTRY"
 type = "char[]"
 size = 64
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-23T22:53:03+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:58:54+00:00"
 
 ["GOLD.0x01460aac"]
 name = "ch_PathCurrentWeightA"
@@ -208115,12 +208115,12 @@ type = "char *"
 size = 4
 
 ["GOLDTL.0x014cbc20"]
-name = "sb_VoicePoolBase"
+name = "sb_DummyHENTRY"
 type = "char[]"
 size = 64
 section = ".bss"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T09:12:48+00:00"
 status = "EXACT"
 
 ["GOLDTL.0x014cbc20".verification]
@@ -209029,8 +209029,10 @@ updated_by = "data"
 updated_at = "2026-12-24T23:00:01+00:00"
 
 ["GOLDDE.0x006331a8"]
-name = "sb_SampleBasePath"
+name = "sb_rootPath"
 type = "char[]"
+updated_by = "rename"
+updated_at = "2026-12-28T08:58:54+00:00"
 
 ["GOLDDE.0x00633414"]
 name = "d3d_D3D"
@@ -214429,12 +214431,12 @@ type = "char *"
 size = 4
 
 ["GOLDDE.0x01460a60"]
-name = "sb_VoicePoolBase"
+name = "sb_DummyHENTRY"
 type = "char[]"
 size = 64
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-23T22:54:06+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:58:54+00:00"
 
 ["GOLDDE.0x01460aac"]
 name = "ch_PathCurrentWeightA"
@@ -215384,9 +215386,11 @@ updated_by = "data"
 updated_at = "2026-12-24T23:36:50+00:00"
 
 ["GOLDDETL.0x00661270"]
-name = "msx_StreamHandles"
+name = "sfx_ppStreams"
 type = "int *[16]"
 size = 64
+updated_by = "rename"
+updated_at = "2026-12-28T08:58:54+00:00"
 
 ["GOLDDETL.0x006612d8"]
 name = "tb_TimerTicks"
@@ -220049,12 +220053,12 @@ type = "char *"
 size = 4
 
 ["GOLDDETL.0x01470b20"]
-name = "sb_VoicePoolBase"
+name = "sb_DummyHENTRY"
 type = "char[]"
 size = 64
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-23T22:53:25+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T08:58:54+00:00"
 
 ["GOLDDETL.0x01470b6c"]
 name = "ch_PathCurrentWeightA"

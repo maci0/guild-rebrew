@@ -178,7 +178,7 @@
         "ch_CreateQueuedAction",
         "ch_CreateAction",
         "cut_rnd",
-        "sb_PlayVoice"
+        "sb_PlayByName"
       ],
       "src": "cut_StartCombatAttack:130",
       "doc": "The target place is near enough for a throw."

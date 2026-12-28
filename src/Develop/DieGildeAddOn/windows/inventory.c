@@ -2619,7 +2619,7 @@ float gm_GetSeasonPrice(int id, unsigned char a);
 int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 
 void d2_ShowStatusBanner(char*);
-void sb_PlayVoice(int, char*, int, int, int, int, int);
+void sb_PlayByName(int, char*, int, int, int, int, int);
 
 /* ADDRESS: GOLDTL 0x005ba0e0 */
 /* ADDRESS: GOLDDETL 0x0059c8e0 */
@@ -2752,7 +2752,7 @@ int ob_TransportFromLager(
 								(int) (base_total_price * production_bonus_factor - base_total_price)
 							);
 							d2_ShowStatusBanner(price_message);
-							sb_PlayVoice(0, "RollenKurz_s_01", 1, 0x3f, 0x7f, 0, 0);
+							sb_PlayByName(0, "RollenKurz_s_01", 1, 0x3f, 0x7f, 0, 0);
 						}
 						d2_SetElementValue(
 							trade_ui_slot[4],
@@ -2847,7 +2847,7 @@ int ob_TransportFromLager(
 								(int) (base_total_price * production_bonus_factor - base_total_price)
 							);
 							d2_ShowStatusBanner(price_message);
-							sb_PlayVoice(0, "RollenKurz_s_01", 1, 0x3f, 0x7f, 0, 0);
+							sb_PlayByName(0, "RollenKurz_s_01", 1, 0x3f, 0x7f, 0, 0);
 						}
 						d2_SetElementValue(
 							trade_ui_slot[4],
@@ -4483,7 +4483,7 @@ int d2_RunTradeInventoryPanel(int buildingArg, int modeFlags)
 										(int) (v28_fl * s3.sale_multiplier - v28_fl)
 									);
 									d2_ShowStatusBanner((dialog_workspace + 0x248));
-									sb_PlayVoice(0, (char*) "RollenKurz_s_01", 1, 0x3f, 0x7f, 0, 0);
+									sb_PlayByName(0, (char*) "RollenKurz_s_01", 1, 0x3f, 0x7f, 0, 0);
 								}
 								if (sold > 0) {
 									d2_SetElementValue(*(int*) cart_item, 0, 0x64, 0);

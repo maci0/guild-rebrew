@@ -183,8 +183,8 @@ int d2_SetForm(int, int);
 int io_AppendText(char*, ...);
 int d3snd_PlaySoundEffect(int, int, char*, int);
 int main_RunFrameLoop(void*, int);
-int sb_CheckVoicePlaying(int);
-void sb_StopVoice(int, int);
+int sb_IsSamplePlaying(int);
+void sb_Stop(int, int);
 int d2_CreateRadioGroup(int n, ...);
 int d2_GetWindowListItem(int, int, int);
 void d2_UpdateRadioGroup(int);
@@ -519,8 +519,8 @@ int d2_ShowMissionBriefingDialog(int mission, int flags)
 	if (form != -1) {
 		d2_DestroyForm(form);
 	}
-	if (sb_CheckVoicePlaying(voice) != 0) {
-		sb_StopVoice(voice, 0x19);
+	if (sb_IsSamplePlaying(voice) != 0) {
+		sb_Stop(voice, 0x19);
 	}
 	return result;
 }
@@ -1584,8 +1584,8 @@ void d2_ShowMissionSpecDialog(int mission, int flags)
 	if (form != -1) {
 		d2_DestroyForm(form);
 	}
-	if (sb_CheckVoicePlaying(voice) != 0) {
-		sb_StopVoice(voice, 0x19);
+	if (sb_IsSamplePlaying(voice) != 0) {
+		sb_Stop(voice, 0x19);
 	}
 }
 
@@ -1609,18 +1609,18 @@ void d2_ShowMissionSuccessCongrats(int mission, unsigned loopFlags)
 	d2_SetForm(obj, 2);
 	io_AppendText((char*) ((int) str_dollar_C));
 	tab = d2_GetWindowListItem(obj, 2, io_AppendText((char*) (0x7d)));
-	if (sbs_IsReady()) {
+	if (sbs_IsInitialized()) {
 		node = d3snd_PlaySoundEffect(-8, 0, "AUFTRAEGE_ALLGEMEIN", 0);
-		if (sb_CheckVoicePlaying(node)) {
+		if (sb_IsSamplePlaying(node)) {
 			do {
 				main_RunFrameLoop(0, loopFlags | 0x80);
 				if (d2_MouseInputTables.d2_DialogButtonAction != -1 && d2_CurrentElementId == tab) {
-					if (sb_CheckVoicePlaying(node)) {
-						sb_StopVoice(node, 1);
+					if (sb_IsSamplePlaying(node)) {
+						sb_Stop(node, 1);
 					}
 					break;
 				}
-			} while (sb_CheckVoicePlaying(node));
+			} while (sb_IsSamplePlaying(node));
 		}
 	}
 	else {
@@ -1637,18 +1637,18 @@ void d2_ShowMissionSuccessCongrats(int mission, unsigned loopFlags)
 	}
 	d2_SetForm(obj, 1);
 	io_AppendText((char*) (0x1b9c));
-	if (sbs_IsReady()) {
+	if (sbs_IsInitialized()) {
 		node = d3snd_PlaySoundEffect(-8, 0, "AUFTRAEGE_ALLGEMEIN", 1);
-		if (sb_CheckVoicePlaying(node)) {
+		if (sb_IsSamplePlaying(node)) {
 			do {
 				main_RunFrameLoop(0, loopFlags | 0x80);
 				if (d2_MouseInputTables.d2_DialogButtonAction != -1 && d2_CurrentElementId == tab) {
-					if (sb_CheckVoicePlaying(node)) {
-						sb_StopVoice(node, 1);
+					if (sb_IsSamplePlaying(node)) {
+						sb_Stop(node, 1);
 					}
 					break;
 				}
-			} while (sb_CheckVoicePlaying(node));
+			} while (sb_IsSamplePlaying(node));
 		}
 	}
 	else {
@@ -1665,18 +1665,18 @@ void d2_ShowMissionSuccessCongrats(int mission, unsigned loopFlags)
 	}
 	d2_SetForm(obj, 1);
 	io_AppendText((char*) (0x1b9d));
-	if (sbs_IsReady()) {
+	if (sbs_IsInitialized()) {
 		node = d3snd_PlaySoundEffect(-8, 0, "AUFTRAEGE_ALLGEMEIN", 2);
-		if (sb_CheckVoicePlaying(node)) {
+		if (sb_IsSamplePlaying(node)) {
 			do {
 				main_RunFrameLoop(0, loopFlags | 0x80);
 				if (d2_MouseInputTables.d2_DialogButtonAction != -1 && d2_CurrentElementId == tab) {
-					if (sb_CheckVoicePlaying(node)) {
-						sb_StopVoice(node, 1);
+					if (sb_IsSamplePlaying(node)) {
+						sb_Stop(node, 1);
 					}
 					break;
 				}
-			} while (sb_CheckVoicePlaying(node));
+			} while (sb_IsSamplePlaying(node));
 		}
 	}
 	else {
@@ -1695,19 +1695,19 @@ void d2_ShowMissionSuccessCongrats(int mission, unsigned loopFlags)
 	io_AppendText((char*) ((int) str_dollar_C));
 	io_AppendText((char*) (0x1b9e));
 	io_AppendText((char*) (*(int*) (mission + 8) + 2));
-	if (sbs_IsReady()) {
+	if (sbs_IsInitialized()) {
 		sprintf(buf, "_AUFTRAEGE_ERFOLG_HS_%.2d", *(unsigned*) (mission + 0x10));
 		node = d3snd_PlaySoundEffect(-7, 0, buf, -1);
-		if (sb_CheckVoicePlaying(node)) {
+		if (sb_IsSamplePlaying(node)) {
 			while (main_RunFrameLoop(0, loopFlags | 0x80),
 				   d2_MouseInputTables.d2_DialogButtonAction == -1 || d2_CurrentElementId != tab) {
-				if (!sb_CheckVoicePlaying(node)) {
+				if (!sb_IsSamplePlaying(node)) {
 					d2_DestroyForm(obj);
 					return;
 				}
 			}
-			if (sb_CheckVoicePlaying(node)) {
-				sb_StopVoice(node, 1);
+			if (sb_IsSamplePlaying(node)) {
+				sb_Stop(node, 1);
 			}
 		}
 	}
@@ -1853,7 +1853,7 @@ void d2_RunActiveHistoryMissionDialog(int mode)
 		main_ExitToGameLoop((void*) flags);
 	}
 	if (d2_HistoryMissionVoiceBank != 0) {
-		sb_ReleaseSampleBank((char*) d2_HistoryMissionVoiceBank);
+		sb_UnloadSampleBank((char*) d2_HistoryMissionVoiceBank);
 	}
 	d2_HistoryMissionVoiceBank = 0;
 }

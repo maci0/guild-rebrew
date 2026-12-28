@@ -9,13 +9,13 @@
   "stateVar": "SOUND_VOICE.repeat_start_tick",
   "sources": [
     {
-      "function": "sb_UpdateVoices",
+      "function": "sb_SampleWatcher",
       "module": "GOLDTL",
       "va": "0x00422150",
       "basis": "source"
     },
     {
-      "function": "sb_StartVoice",
+      "function": "sb_Play",
       "module": "GOLDTL",
       "va": "0x00423670",
       "basis": "source"
@@ -70,12 +70,12 @@
   "events": [
     {
       "id": "sample-done-tick",
-      "label": "sb_UpdateVoices: status is not 4",
+      "label": "sb_SampleWatcher: status is not 4",
       "doc": "A sound update finds that the sample is no longer playing."
     },
     {
       "id": "started",
-      "label": "sb_StartVoice finished",
+      "label": "sb_Play finished",
       "doc": "The voice was started again by the game."
     }
   ],
@@ -84,7 +84,7 @@
     {
       "id": "playing",
       "label": "Sample playing",
-      "doc": "The repeated sound is being heard; the waiting time has not begun. repeat_start_tick was set to 0 by sb_StartVoice."
+      "doc": "The repeated sound is being heard; the waiting time has not begun. repeat_start_tick was set to 0 by sb_Play."
     },
     {
       "id": "armed",
@@ -94,7 +94,7 @@
     {
       "id": "off",
       "label": "Repeat off",
-      "doc": "The callback branch of sb_UpdateVoices runs instead."
+      "doc": "The callback branch of sb_SampleWatcher runs instead."
     }
   ],
   "transitions": [
@@ -103,7 +103,7 @@
       "to": "off",
       "event": "sample-done-tick",
       "guard": "blocked",
-      "src": "sb_UpdateVoices:78",
+      "src": "sb_SampleWatcher:78",
       "doc": "The sound finished and must not repeat (single play, stopped or fixed variation). The end callback runs instead."
     },
     {
@@ -113,7 +113,7 @@
       "actions": [
         "start_tick = now"
       ],
-      "src": "sb_UpdateVoices:75",
+      "src": "sb_SampleWatcher:75",
       "doc": "The sound finished and is set to repeat. The waiting time starts now."
     },
     {
@@ -121,7 +121,7 @@
       "to": "off",
       "event": "sample-done-tick",
       "guard": "blocked",
-      "src": "sb_UpdateVoices:78",
+      "src": "sb_SampleWatcher:78",
       "doc": "The voice was stopped while it waited for its repeat. The repeat is cancelled."
     },
     {
@@ -135,16 +135,16 @@
         "restarts++"
       ],
       "calls": [
-        "sb_StartVoice"
+        "sb_Play"
       ],
-      "doc": "The waiting time is over and the sound is played again. sb_StartVoice(voice, 0, repeat_interval) clears repeat_start_tick and sets the sample loop count to 1.",
-      "src": "sb_UpdateVoices:71"
+      "doc": "The waiting time is over and the sound is played again. sb_Play(voice, 0, repeat_interval) clears repeat_start_tick and sets the sample loop count to 1.",
+      "src": "sb_SampleWatcher:71"
     },
     {
       "from": "armed",
       "to": "armed",
       "event": "sample-done-tick",
-      "src": "sb_UpdateVoices:66",
+      "src": "sb_SampleWatcher:66",
       "doc": "The waiting time between two plays is not over yet."
     },
     {
@@ -154,14 +154,14 @@
       "actions": [
         "start_tick = 0"
       ],
-      "src": "sb_StartVoice:80",
+      "src": "sb_Play:80",
       "doc": "A new start of the voice arms the repeat logic again."
     }
   ],
   "notes": [
     "loop_count counts down to 1, at which point the repeat stops. A loop_count of 0 is never decremented and repeats forever.",
-    "If the restart fails (sb_StartVoice returns -1 before sb_StartVoice:80), repeat_start_tick keeps its old value, so every later update retries and decrements loop_count again until it reaches 1 (sb_UpdateVoices:66-71).",
-    "A voice with flag mask 4 gets repeat_interval 0 from sb_StartVoice, so it never repeats this way.",
+    "If the restart fails (sb_Play returns -1 before sb_Play:80), repeat_start_tick keeps its old value, so every later update retries and decrements loop_count again until it reaches 1 (sb_SampleWatcher:66-71).",
+    "A voice with flag mask 4 gets repeat_interval 0 from sb_Play, so it never repeats this way.",
     "The comparison is unsigned in the code."
   ]
 }

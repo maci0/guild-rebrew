@@ -572,13 +572,13 @@ VFS_FILE* vfs_LookupPath(char*, VFS_DIR*, VFS_DIR**);
 int evt_LoadScript(char*);
 int evt_FindScriptById(int);
 void evt_RequestScriptExit(int);
-void* sb_PrepareVoice(int, char*);
+void* sb_GetHandle(int, char*);
 int d3snd_AttachSoundH(void*, void*, int, float);
 int d3snd_Play(int, int, int, int);
 void d3snd_DisposalUpdate(int);
-int sb_PlayVoice(int, int, int, int, int, int, int);
+int sb_PlayByName(int, int, int, int, int, int, int);
 void gm_GetSeason(char*);
-void sb_StopVoice(int, int);
+void sb_Stop(int, int);
 int d3_ResolveTexturePath(char*);
 void ch_PreloadCharacterMotions(char* view, int n, ...);
 void d3_ShowPflanzenMapEntries(int);
@@ -4810,7 +4810,7 @@ void d3snd_PlayNamedSceneSound(char* scene_object)
 		repeat_interval = 0;
 	}
 	if (d3snd_SoundEnabled != 0) {
-		voice = sb_PrepareVoice(0, sample_name);
+		voice = sb_GetHandle(0, sample_name);
 		if (voice != 0) {
 			range = (int) *(float*) (scene_object + 0x68);
 			source = d3snd_AttachSoundH(voice, scene_object, 0x7f, range + 50);
@@ -4872,7 +4872,7 @@ void d3snd_PlayAmbientVoice(int soundName, int volume, int pitch)
 {
 	int voice_handle;
 
-	voice_handle = sb_PlayVoice(0, soundName, 0, 0x3f, (volume * d3snd_AmbientVolumeScale), 1, pitch);
+	voice_handle = sb_PlayByName(0, soundName, 0, 0x3f, (volume * d3snd_AmbientVolumeScale), 1, pitch);
 	if (d3snd_ActiveAmbientVoiceCount < 0x10) {
 		d3snd_ActiveAmbientVoices[d3snd_ActiveAmbientVoiceCount] = voice_handle;
 		d3snd_ActiveAmbientVoiceCount++;
@@ -4897,7 +4897,7 @@ void d3snd_StopAllAmbientVoices(void)
 	int voice_index;
 
 	for (voice_index = 0; voice_index < d3snd_ActiveAmbientVoiceCount; voice_index++) {
-		sb_StopVoice(d3snd_ActiveAmbientVoices[voice_index], 1);
+		sb_Stop(d3snd_ActiveAmbientVoices[voice_index], 1);
 		d3snd_ActiveAmbientVoices[voice_index] = 0;
 	}
 	d3snd_ActiveAmbientVoiceCount = 0;

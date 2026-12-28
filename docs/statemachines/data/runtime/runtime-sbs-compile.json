@@ -42,7 +42,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "Every single sample has a base name that fits the 0x32 byte directory field (sbs_ExtractBaseName finds a backslash and a dot), every sample has a known audio format and its file could be read."
+      "doc": "Every single sample has a base name that fits the 0x32 byte directory field (sbs_GetCompiledSampleName finds a backslash and a dot), every sample has a known audio format and its file could be read."
     },
     {
       "name": "ret",
@@ -108,7 +108,7 @@
         "ret = 0"
       ],
       "calls": [
-        "sb_ReleaseSampleBank"
+        "sb_UnloadSampleBank"
       ],
       "doc": "A compile always starts by dropping the bank in memory.",
       "src": "0x004248b5"
@@ -148,7 +148,7 @@
       "from": "measure",
       "to": "allocate",
       "calls": [
-        "sbs_CalcCompiledSize",
+        "sbs_GetPhysicalSize",
         "m_alloc"
       ],
       "doc": "The total size is known and the block requested.",
@@ -181,10 +181,10 @@
         "ret = -1"
       ],
       "calls": [
-        "sbs_ExtractBaseName",
-        "sbs_GetAudioFormat",
-        "sbs_ReadSampleFile",
-        "sb_ReleaseSampleBank"
+        "sbs_GetCompiledSampleName",
+        "sbs_GetCompiledSampleType",
+        "sbs_CopyFileDataToSample",
+        "sb_UnloadSampleBank"
       ],
       "doc": "A single sample path has no backslash or extension or a base name of 0x32 bytes or more, a sample has an unknown audio format, or its file cannot be read. The half built bank is released again.",
       "src": "0x00424dad"
@@ -197,10 +197,10 @@
         "bank_ready = 1"
       ],
       "calls": [
-        "sbs_ExtractBaseName",
-        "sbs_GetAudioFormat",
-        "sbs_ReadSampleFile",
-        "sbs_CountSetEntries",
+        "sbs_GetCompiledSampleName",
+        "sbs_GetCompiledSampleType",
+        "sbs_CopyFileDataToSample",
+        "sbs_SamplesInVariationCount",
         "sbs_CalcSetDataSize"
       ],
       "doc": "All single samples (loop from 0x00424a29) and all sets (loop from 0x00424bdf) are loaded. The game has its sound effects in memory.",

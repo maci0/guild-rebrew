@@ -83,7 +83,7 @@ stateDiagram-v2
 | `both_found` | input | bool | 1 |  | Both entity ids of the event (+0x34, +0x38) resolve with gm_LookupEntityRecordById. |
 | `right_click` | input | bool | 0 |  | io_RightButtonReleased during a wait; the wait then calls cut_ReleaseSceneContexts and returns its result 1. |
 | `skip_mode` | input | bool | 0 |  | cut_SkipMode is set; every wait returns 0 at once, so the cutscene runs through without pauses. |
-| `voice_playing` | input | bool | 0 |  | sb_CheckVoicePlaying reports the current spoken part still playing; the cutscene polls it in 1000 unit waits. |
+| `voice_playing` | input | bool | 0 |  | sb_IsSamplePlaying reports the current spoken part still playing; the cutscene polls it in 1000 unit waits. |
 
 ## Sources
 

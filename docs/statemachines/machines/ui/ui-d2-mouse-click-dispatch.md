@@ -53,8 +53,8 @@ stateDiagram-v2
 | 2 | What is under the cursor? | automatic | `hit_code == -1` | Between frames | The player clicked on empty screen. The action value of the previous frame is left as it is. |  |  | `0x00474f3e` |
 | 3 | What is under the cursor? | automatic | `!(clickable \|\| toggle) \|\| kind == 0x45` | Between frames | The player clicked a control that is not a button, such as a label or a gauge. No action is published. |  |  | `0x00474f63` |
 | 4 | What is under the cursor? | automatic |  | Button activated | The player clicked a button. Its action code becomes visible to the dialog loop for this frame. | `action = hit_code` |  | `0x00474f78` |
-| 5 | Button activated | automatic | `toggle` | Radio group check | A check box flips between on and off and the click sound plays. | `checked = !checked` | `sb_PlayVoice` | `0x00474fc7` |
-| 6 | Button activated | automatic |  | Radio group check | A plain button plays the left click sound MausclickLinks_s_01; a control whose action code is 1 plays MausclickRechts_s_01 instead (0x00474ff4). |  | `sb_PlayVoice` | `0x00474ff4` |
+| 5 | Button activated | automatic | `toggle` | Radio group check | A check box flips between on and off and the click sound plays. | `checked = !checked` | `sb_PlayByName` | `0x00474fc7` |
+| 6 | Button activated | automatic |  | Radio group check | A plain button plays the left click sound MausclickLinks_s_01; a control whose action code is 1 plays MausclickRechts_s_01 instead (0x00474ff4). |  | `sb_PlayByName` | `0x00474ff4` |
 | 7 | Radio group check | automatic | `in_radio_group` | Between frames | The clicked entry becomes the selected one of its radio group and all others are switched off. |  | `d2_SetElementValue` | `0x0047506e` |
 | 8 | Radio group check | automatic |  | Between frames | The control is in no radio group. The child index of the pressed control is stored and the frame continues. |  |  | `0x004750d4` |
 

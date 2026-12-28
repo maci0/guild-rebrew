@@ -1,20 +1,20 @@
 {
   "id": "voice-start",
-  "title": "sb_StartVoice start sequence",
+  "title": "sb_Play start sequence",
   "level": 3,
   "parent": "voice-playback",
   "subsystem": "audio",
   "kind": "sequence",
-  "summary": "sb_StartVoice makes sure the sample payload is loaded, picks the variation, selects the decoder by the entry type, hands the data to the sample handle, applies volume, pan and loop settings and starts the sample. Any failed step returns -1.",
+  "summary": "sb_Play makes sure the sample payload is loaded, picks the variation, selects the decoder by the entry type, hands the data to the sample handle, applies volume, pan and loop settings and starts the sample. Any failed step returns -1.",
   "sources": [
     {
-      "function": "sb_StartVoice",
+      "function": "sb_Play",
       "module": "GOLDTL",
       "va": "0x00423670",
       "basis": "source"
     },
     {
-      "function": "sb_StartVoice",
+      "function": "sb_Play",
       "module": "GOLD",
       "va": "0x00427110",
       "basis": "source"
@@ -40,7 +40,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "sb_FindSampleBank found the bank of the sample."
+      "doc": "sb_GetSamplebankHandleWithEntry found the bank of the sample."
     },
     {
       "name": "load_ok",
@@ -121,7 +121,7 @@
         "1": ".wav",
         "2": ".mp3"
       },
-      "doc": "Decoder hint passed to msx_SetSampleData."
+      "doc": "Decoder hint passed to sfx_SetNamedSample."
     },
     {
       "name": "flag_fade_in",
@@ -148,7 +148,7 @@
   "events": [
     {
       "id": "call",
-      "label": "sb_StartVoice(voice, fadeIn, loopLimit)",
+      "label": "sb_Play(voice, fadeIn, loopLimit)",
       "doc": "The game plays a sound on a voice it has prepared."
     }
   ],
@@ -198,7 +198,7 @@
     {
       "id": "started",
       "label": "Sample started",
-      "doc": "The sound is now being heard. last_start_tick and the sample's last_play_tick are set to now, flag mask 8 is cleared, msx_StartSample is called."
+      "doc": "The sound is now being heard. last_start_tick and the sample's last_play_tick are set to now, flag mask 8 is cleared, sfx_StartSample is called."
     },
     {
       "id": "failed",
@@ -223,7 +223,7 @@
         "flag_fade_in = 0",
         "result = 0"
       ],
-      "src": "sb_StartVoice:20",
+      "src": "sb_Play:20",
       "doc": "Sound is available, so the start sequence begins."
     },
     {
@@ -233,14 +233,14 @@
       "actions": [
         "result = 0"
       ],
-      "src": "sb_StartVoice:16",
+      "src": "sb_Play:16",
       "doc": "The game runs without a sample driver. Nothing is played."
     },
     {
       "from": "load",
       "to": "pick",
       "guard": "loaded",
-      "src": "sb_StartVoice:31",
+      "src": "sb_Play:31",
       "doc": "The sound data is already in memory."
     },
     {
@@ -251,9 +251,9 @@
         "result = -1"
       ],
       "calls": [
-        "sb_FindSampleBank"
+        "sb_GetSamplebankHandleWithEntry"
       ],
-      "src": "sb_StartVoice:26",
+      "src": "sb_Play:26",
       "doc": "The sample belongs to no loaded sample bank, so its data cannot be fetched."
     },
     {
@@ -267,30 +267,30 @@
         "sb_LoadEntry"
       ],
       "doc": "The result of sb_LoadEntry is returned as is.",
-      "src": "sb_StartVoice:23"
+      "src": "sb_Play:23"
     },
     {
       "from": "load",
       "to": "pick",
       "calls": [
-        "sb_FindSampleBank",
+        "sb_GetSamplebankHandleWithEntry",
         "sb_LoadEntry"
       ],
-      "src": "sb_StartVoice:23",
+      "src": "sb_Play:23",
       "doc": "The sound data was not in memory and is loaded from its sample bank file now."
     },
     {
       "from": "pick",
       "to": "decoder",
       "guard": "sample_type == 1",
-      "src": "sb_StartVoice:33",
+      "src": "sb_Play:33",
       "doc": "The sample is a single recording. That recording is used."
     },
     {
       "from": "pick",
       "to": "decoder",
       "guard": "sample_type == 2 && fixed",
-      "src": "sb_StartVoice:38",
+      "src": "sb_Play:38",
       "doc": "The caller fixed which variation to play (prioritised voice). The index comes from the voice's priority field."
     },
     {
@@ -303,7 +303,7 @@
       "calls": [
         "rand"
       ],
-      "src": "sb_StartVoice:41",
+      "src": "sb_Play:41",
       "doc": "One variation of the group is picked at random so repeated sounds do not all sound the same."
     },
     {
@@ -312,7 +312,7 @@
       "actions": [
         "result = -1"
       ],
-      "src": "sb_StartVoice:46",
+      "src": "sb_Play:46",
       "doc": "The sample record has an unknown kind. The start is aborted."
     },
     {
@@ -322,7 +322,7 @@
       "actions": [
         "ext = 1"
       ],
-      "src": "sb_StartVoice:51",
+      "src": "sb_Play:51",
       "doc": "The recording is a WAV file."
     },
     {
@@ -332,7 +332,7 @@
       "actions": [
         "ext = 2"
       ],
-      "src": "sb_StartVoice:54",
+      "src": "sb_Play:54",
       "doc": "The recording is an MP3 file."
     },
     {
@@ -341,7 +341,7 @@
       "actions": [
         "result = -1"
       ],
-      "src": "sb_StartVoice:57",
+      "src": "sb_Play:57",
       "doc": "The recording has an unknown format. The start is aborted."
     },
     {
@@ -352,18 +352,18 @@
         "result = -1"
       ],
       "calls": [
-        "msx_SetSampleData"
+        "sfx_SetNamedSample"
       ],
-      "src": "sb_StartVoice:66",
+      "src": "sb_Play:66",
       "doc": "The sound library rejected the data. The start is aborted."
     },
     {
       "from": "data",
       "to": "volume",
       "calls": [
-        "msx_SetSampleData"
+        "sfx_SetNamedSample"
       ],
-      "src": "sb_StartVoice:69",
+      "src": "sb_Play:69",
       "doc": "The data was accepted. Loudness and pan are set next."
     },
     {
@@ -374,20 +374,20 @@
         "flag_fade_in = 1"
       ],
       "calls": [
-        "msx_SetSampleVolume",
-        "msx_SetSamplePan"
+        "sfx_SetSampleVolume",
+        "sfx_SetSamplePan"
       ],
       "doc": "The sound begins silently and will swell up. fade_start_tick = now, volume 0.",
-      "src": "sb_StartVoice:71"
+      "src": "sb_Play:71"
     },
     {
       "from": "volume",
       "to": "loop",
       "calls": [
-        "msx_SetSampleVolume",
-        "msx_SetSamplePan"
+        "sfx_SetSampleVolume",
+        "sfx_SetSamplePan"
       ],
-      "src": "sb_StartVoice:75",
+      "src": "sb_Play:75",
       "doc": "No fade in was asked for. The sound will start at the voice's loudness."
     },
     {
@@ -398,11 +398,11 @@
         "repeat_interval = loop_limit"
       ],
       "calls": [
-        "msx_SetSampleLoopCount",
-        "msx_StartSample"
+        "sfx_SetSampleLoopCount",
+        "sfx_StartSample"
       ],
-      "doc": "Sample loop count 1, repeat_start_tick 0. The repeat is done by sb_UpdateVoices.",
-      "src": "sb_StartVoice:81"
+      "doc": "Sample loop count 1, repeat_start_tick 0. The repeat is done by sb_SampleWatcher.",
+      "src": "sb_Play:81"
     },
     {
       "from": "loop",
@@ -411,14 +411,14 @@
         "repeat_interval = 0"
       ],
       "calls": [
-        "msx_SetSampleLoopCount",
-        "msx_StartSample"
+        "sfx_SetSampleLoopCount",
+        "sfx_StartSample"
       ],
       "doc": "The sound is given the number of repetitions stored in the voice. Sample loop count = voice->loop_count.",
-      "src": "sb_StartVoice:85"
+      "src": "sb_Play:85"
     }
   ],
   "notes": [
-    "sb_StartVoice is the GOLD build's copy of this function (GOLD 0x00427110, its C body uses goto exits). Disassembled natively, it has exactly the GOLDTL sb_StartVoice instruction sequence (371 bytes) with relocated addresses; GOLD names the callees msx_SetSampleVolume, msx_SetSamplePan, msx_SetSampleLoopCount and msx_StartSamplePlayback."
+    "sb_Play is the GOLD build's copy of this function (GOLD 0x00427110, its C body uses goto exits). Disassembled natively, it has exactly the GOLDTL sb_Play instruction sequence (371 bytes) with relocated addresses; GOLD names the callees sfx_SetSampleVolume, sfx_SetSamplePan, sfx_SetSampleLoopCount and sfx_StartSample."
   ]
 }

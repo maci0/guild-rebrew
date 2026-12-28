@@ -495,7 +495,7 @@ void d2_SetValueGaugeLabel(int, int);
 int d2_CheckActionBlocker(int, int);
 char* gm_FindOrAllocHeadSet(int, int);
 void evt_RunScriptLine(int, char*);
-int sb_CheckVoicePlaying(int);
+int sb_IsSamplePlaying(int);
 unsigned short gm_RandomMod(int);
 unsigned short* gm_FindMostWantedCrimeTarget(void* actor, int cap, int* out, int* out_count);
 float gm_RandomFloat01(void);
@@ -2365,7 +2365,7 @@ char* d2_RunSeance(char* unused, char* scriptSubjectArg)
 		sprintf(text, "%s %s", p + 4, q + 4);
 		evt_RunScriptLine(h, text);
 	}
-	k = sbs_IsReady();
+	k = sbs_IsInitialized();
 	i = 0;
 	if (k != 0) {
 		for (; i < 8; i++) {
@@ -2374,12 +2374,12 @@ char* d2_RunSeance(char* unused, char* scriptSubjectArg)
 			wait[i] = ((int (*)(int, int, char*, int, int)) d3snd_QueueSound)(-7, 0, name, -1, 0x64);
 		}
 		for (j = 0; j < 8; j++) {
-			while (sb_CheckVoicePlaying(wait[j]) == 0) {
+			while (sb_IsSamplePlaying(wait[j]) == 0) {
 				main_RunFrameLoop(0, 0x743c7);
 			}
 			d2_SetForm(w, 0);
 			io_AppendText((char*) (snd[j]));
-			while (sb_CheckVoicePlaying(wait[j]) != 0) {
+			while (sb_IsSamplePlaying(wait[j]) != 0) {
 				main_RunFrameLoop(0, 0x743c7);
 			}
 		}

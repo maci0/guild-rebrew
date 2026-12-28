@@ -38,7 +38,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | shore-hit | `elapsed > 0xea60 && elapsed < 0x1d4c0` | One-shot played | Long enough since the last one and not too long: the sound is heard once. | `played = 1`<br>`elapsed = 0` | `sb_PlayVoice` | `0x0041a07b` |
+| 0 | any state | shore-hit | `elapsed > 0xea60 && elapsed < 0x1d4c0` | One-shot played | Long enough since the last one and not too long: the sound is heard once. | `played = 1`<br>`elapsed = 0` | `sb_PlayByName` | `0x0041a07b` |
 | 1 | any state | shore-hit | `elapsed > 0x1d4c0` | Waiting | The player was away from this water for more than the window, so the timer only restarts and the sound comes a minute later at the earliest. | `played = 0`<br>`elapsed = 0` |  | `0x0041a0b0` |
 | 2 | any state | shore-hit |  | Waiting | Too soon after the last one. Nothing is played. | `played = 0` |  | `0x00419fd3` |
 
@@ -65,4 +65,4 @@ stateDiagram-v2
 
 - 0xea60 is 60000 and 0x1d4c0 is 120000. An elapsed value of exactly 120000 does nothing.
 - Which waters have ids of 4 and above (for example wells or fountains) is not known from this code.
-- Pan of the one-shot = (sum of the merged directions' sines / number of merged directions + 1) * 63, as for looped sources; sb_PlayVoice gets (0, name, 1, pan, volume, 0, 0) (pushes at 0x0041a037 to 0x0041a078).
+- Pan of the one-shot = (sum of the merged directions' sines / number of merged directions + 1) * 63, as for looped sources; sb_PlayByName gets (0, name, 1, pan, volume, 0, 0) (pushes at 0x0041a037 to 0x0041a078).

@@ -5,35 +5,35 @@
   "parent": "audio-overview",
   "subsystem": "audio",
   "kind": "lifecycle",
-  "summary": "msx_Initialized guards every msx wrapper around the Miles Sound System (AIL). msx_InitAIL sets it to -1 after AIL_startup and msx_ShutdownAIL clears it after closing all streams, samples and wave drivers. The stream, sample and driver wrappers (for example msx_StartStream) return -1 while it is 0; msx_SetMasterVolume does not test it and checks only that the driver is in msx_WaveDrivers.",
+  "summary": "msx_Initialized guards every msx wrapper around the Miles Sound System (AIL). sfx_Init sets it to -1 after AIL_startup and sfx_Exit clears it after closing all streams, samples and wave drivers. The stream, sample and driver wrappers (for example sfx_StartStream) return -1 while it is 0; sfx_SetMasterVolume does not test it and checks only that the driver is in sfx_pOutputDevs.",
   "stateVar": "msx_Initialized",
   "sources": [
     {
-      "function": "msx_InitAIL",
+      "function": "sfx_Init",
       "module": "GOLDTL",
       "va": "0x0042a080",
       "basis": "source"
     },
     {
-      "function": "msx_ShutdownAIL",
+      "function": "sfx_Exit",
       "module": "GOLDTL",
       "va": "0x0042a0b0",
       "basis": "source"
     },
     {
-      "function": "msx_CloseAllWaveDrivers",
+      "function": "sfx_CloseAllDigOutputs",
       "module": "GOLDTL",
       "va": "0x0042a350",
       "basis": "source"
     },
     {
-      "function": "msx_CloseAllStreams",
+      "function": "sfx_CloseAllStreams",
       "module": "GOLDTL",
       "va": "0x0042ad00",
       "basis": "source"
     },
     {
-      "function": "msx_StartStream",
+      "function": "sfx_StartStream",
       "module": "GOLDTL",
       "va": "0x0042ad60",
       "basis": "source"
@@ -51,12 +51,12 @@
   "events": [
     {
       "id": "init",
-      "label": "msx_InitAIL()",
+      "label": "sfx_Init()",
       "doc": "Game start: bring up the sound library."
     },
     {
       "id": "shutdown",
-      "label": "msx_ShutdownAIL()",
+      "label": "sfx_Exit()",
       "doc": "Game exit: close everything and stop the sound library."
     },
     {
@@ -94,7 +94,7 @@
         "AIL_startup",
         "AIL_last_error"
       ],
-      "src": "msx_InitAIL:9",
+      "src": "sfx_Init:9",
       "doc": "The sound library is started once at game start."
     },
     {
@@ -104,7 +104,7 @@
       "actions": [
         "ret = -1"
       ],
-      "src": "msx_InitAIL:12",
+      "src": "sfx_Init:12",
       "doc": "A second start request is refused because the library already runs."
     },
     {
@@ -115,12 +115,12 @@
         "ret = 0"
       ],
       "calls": [
-        "msx_CloseAllStreams",
-        "msx_ReleaseAllWaveSamples",
-        "msx_CloseAllWaveDrivers",
+        "sfx_CloseAllStreams",
+        "sfx_DestroyAllSamples",
+        "sfx_CloseAllDigOutputs",
         "AIL_shutdown"
       ],
-      "src": "msx_ShutdownAIL:10",
+      "src": "sfx_Exit:10",
       "doc": "All streams, samples and wave drivers are closed and the library is shut down."
     },
     {
@@ -130,7 +130,7 @@
       "actions": [
         "ret = -1"
       ],
-      "src": "msx_ShutdownAIL:13",
+      "src": "sfx_Exit:13",
       "doc": "A shutdown without a running library is refused."
     },
     {
@@ -140,8 +140,8 @@
       "actions": [
         "ret = -1"
       ],
-      "doc": "Example: msx_StartStream. All handle wrappers share this test.",
-      "src": "msx_StartStream:14"
+      "doc": "Example: sfx_StartStream. All handle wrappers share this test.",
+      "src": "sfx_StartStream:14"
     },
     {
       "from": "up",
@@ -151,10 +151,10 @@
         "ret = 0"
       ],
       "doc": "The game uses a sound function while the library is running, and the call is passed on. Returns -1 instead when the handle is not in the game's handle tables.",
-      "src": "msx_StartStream:7"
+      "src": "sfx_StartStream:7"
     }
   ],
   "notes": [
-    "msx_CloseAllWaveDrivers walks all 4 entries of msx_WaveDrivers and returns -1 when any msx_ReleaseWaveDriver fails. msx_CloseAllStreams closes every nonzero entry of msx_StreamHandles for every open driver."
+    "sfx_CloseAllDigOutputs walks all 4 entries of sfx_pOutputDevs and returns -1 when any sfx_CloseDigOutput fails. sfx_CloseAllStreams closes every nonzero entry of sfx_ppStreams for every open driver."
   ]
 }

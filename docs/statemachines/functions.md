@@ -3095,45 +3095,25 @@ Game functions cited as the source of a machine.
 | `main_WindowProc` | [DirectInput device setup and acquisition](machines/app/app-io-directinput-devices.md) | source | EXACT |
 | `main_WindowProc` | [Main window message dispatch (main_WindowProc)](machines/app/app-window-messages.md) | source | EXACT |
 | `main_WindowProc` | [Window focus and device recovery](machines/app/app-window-activation.md) | source | EXACT |
-| `msx_AllocateSampleHandle` | [Sample handle slot](machines/audio/msx-sample-handle.md) | source | EXACT |
-| `msx_CloseAllStreams` | [Miles Sound System startup flag](machines/audio/msx-ail-lifecycle.md) | source | EXACT |
-| `msx_CloseAllStreams` | [Stream handle slot](machines/audio/msx-stream-handle.md) | source | EXACT |
-| `msx_CloseAllWaveDrivers` | [Miles Sound System startup flag](machines/audio/msx-ail-lifecycle.md) | source | EXACT |
-| `msx_CloseAllWaveDrivers` | [Wave driver slot](machines/audio/msx-wave-driver.md) | source | EXACT |
-| `msx_CloseStream` | [Stream handle slot](machines/audio/msx-stream-handle.md) | source | EXACT |
 | `msx_CloseWaveStreams` | [Stream handle slot](machines/audio/msx-stream-handle.md) | source | EXACT |
-| `msx_EndSample` | [Sample handle slot](machines/audio/msx-sample-handle.md) | source | EXACT |
 | `msx_FadeMasterVolumeIfTrackActive` | [Music master volume fade](machines/audio/music-master-fade.md) | source | EXACT |
 | `msx_FindActiveGroup` | [Track group active flag and score](machines/audio/music-group-score.md) | source | EXACT |
-| `msx_InitAIL` | [Miles Sound System startup flag](machines/audio/msx-ail-lifecycle.md) | source | EXACT |
-| `msx_InitAIL` | [Sound and music overview](machines/audio/audio-overview.md) | source | EXACT |
 | `msx_InitDrivers` | [Music drivers and update thread](machines/audio/music-driver-lifecycle.md) | source | EXACT |
 | `msx_InitDrivers` | [Sound and music overview](machines/audio/audio-overview.md) | source | EXACT |
-| `msx_OpenStream` | [Stream handle slot](machines/audio/msx-stream-handle.md) | source | EXACT |
 | `msx_OverrideMusicTrack` | [Music override for cutscenes](machines/audio/music-override.md) | source | EXACT |
 | `msx_PlayOrFadeTrack` | [Music override for cutscenes](machines/audio/music-override.md) | source | EXACT |
-| `msx_ReacquireWaveDriver` | [Wave driver slot](machines/audio/msx-wave-driver.md) | source | EXACT |
-| `msx_ReleaseDigitalHandle` | [Wave driver slot](machines/audio/msx-wave-driver.md) | source | EXACT |
-| `msx_ReleaseSampleHandle` | [Sample handle slot](machines/audio/msx-sample-handle.md) | source | EXACT |
-| `msx_ReleaseWaveDriver` | [Wave driver slot](machines/audio/msx-wave-driver.md) | source | EXACT |
 | `msx_RestoreMusicVolume` | [Music override for cutscenes](machines/audio/music-override.md) | source | EXACT |
-| `msx_ResumeSample` | [Sample handle slot](machines/audio/msx-sample-handle.md) | source | EXACT |
 | `msx_RunTrackThread` | [Music drivers and update thread](machines/audio/music-driver-lifecycle.md) | source | EXACT |
 | `msx_SelectOutdoorTrack` | [Background music scheduler](machines/audio/music-scheduler.md) | source | EXACT |
 | `msx_SelectOutdoorTrack` | [Outdoor track selection by season](machines/audio/music-outdoor-track-select.md) | source | EXACT |
 | `msx_SelectOutdoorTrack` | [Track group active flag and score](machines/audio/music-group-score.md) | source | EXACT |
 | `msx_SetFadeDuration` | [Music track fade ramp](machines/audio/music-track-fade.md) | source | EXACT |
 | `msx_SetTrackVolume` | [Music track fade ramp](machines/audio/music-track-fade.md) | source | EXACT |
-| `msx_ShutdownAIL` | [Miles Sound System startup flag](machines/audio/msx-ail-lifecycle.md) | source | EXACT |
 | `msx_ShutdownDrivers` | [Music drivers and update thread](machines/audio/music-driver-lifecycle.md) | source | EXACT |
 | `msx_StartAmbientTrack` | [Music track channel (msx_Tracks slot)](machines/audio/music-track-channel.md) | source | EXACT |
 | `msx_StartLocationTrack` | [Background music scheduler](machines/audio/music-scheduler.md) | source | EXACT |
 | `msx_StartLocationTrack` | [Location track start](machines/audio/music-location-track-start.md) | source | EXACT |
 | `msx_StartLocationTrack` | [Track group active flag and score](machines/audio/music-group-score.md) | source | EXACT |
-| `msx_StartSample` | [Sample handle slot](machines/audio/msx-sample-handle.md) | source | EXACT |
-| `msx_StartSamplePlayback` | [Sample handle slot](machines/audio/msx-sample-handle.md) | source | RELOC |
-| `msx_StartStream` | [Miles Sound System startup flag](machines/audio/msx-ail-lifecycle.md) | source | EXACT |
-| `msx_StartStream` | [Stream handle slot](machines/audio/msx-stream-handle.md) | source | EXACT |
 | `msx_StartTrack` | [Music track channel (msx_Tracks slot)](machines/audio/music-track-channel.md) | source | EXACT |
 | `msx_StartTrack` | [Sound and music overview](machines/audio/audio-overview.md) | source | EXACT |
 | `msx_StartTrackFade` | [Music track channel (msx_Tracks slot)](machines/audio/music-track-channel.md) | source | EXACT |
@@ -3146,7 +3126,6 @@ Game functions cited as the source of a machine.
 | `msx_StopOutdoorTrackOnSeason` | [Background music scheduler](machines/audio/music-scheduler.md) | source | EXACT |
 | `msx_StopOutdoorTrackOnSeason` | [Sound and music overview](machines/audio/audio-overview.md) | source | EXACT |
 | `msx_StopOutdoorTrackOnSeason` | [Track group active flag and score](machines/audio/music-group-score.md) | source | EXACT |
-| `msx_StopSample` | [Sample handle slot](machines/audio/msx-sample-handle.md) | source | EXACT |
 | `msx_StopTrack` | [Music track channel (msx_Tracks slot)](machines/audio/music-track-channel.md) | source | EXACT |
 | `msx_UpdateTracks` | [Music master volume fade](machines/audio/music-master-fade.md) | native | EXACT |
 | `msx_UpdateTracks` | [Music track channel (msx_Tracks slot)](machines/audio/music-track-channel.md) | native | EXACT |
@@ -3282,39 +3261,40 @@ Game functions cited as the source of a machine.
 | `RunScriptInt` | [Script start line](machines/events/script-run-line.md) | source | EXACT |
 | `RunSimKrankheiten` | [Accident and illness sweep, kinds 0x66 and 0x70](machines/actions/action-sim-unfall-krankheiten.md) | source | EXACT |
 | `RunSimUnfall` | [Accident and illness sweep, kinds 0x66 and 0x70](machines/actions/action-sim-unfall-krankheiten.md) | source | EXACT |
-| `sb_AllocVoice` | [Sample voice playback](machines/audio/voice-playback.md) | source | EXACT |
-| `sb_AllocVoice` | [Sound and music overview](machines/audio/audio-overview.md) | source | EXACT |
-| `sb_CheckVoicePlaying` | [Sample voice playback](machines/audio/voice-playback.md) | source | EXACT |
-| `sb_EnsureSampleMemory` | [Sound effect sample bank](machines/audio/sb-sample-bank.md) | source | EXACT |
-| `sb_FindOldestUnusedSample` | [Sound effect sample bank](machines/audio/sb-sample-bank.md) | source | EXACT |
+| `sb_FreeMem` | [Sound effect sample bank](machines/audio/sb-sample-bank.md) | source | EXACT |
+| `sb_GetFreePlaybackHandle` | [Sample voice playback](machines/audio/voice-playback.md) | source | EXACT |
+| `sb_GetFreePlaybackHandle` | [Sound and music overview](machines/audio/audio-overview.md) | source | EXACT |
+| `sb_GetLruEntry` | [Sound effect sample bank](machines/audio/sb-sample-bank.md) | source | EXACT |
+| `sb_IsSamplePlaying` | [Sample voice playback](machines/audio/voice-playback.md) | source | EXACT |
 | `sb_LoadEntry` | [Sound effect sample bank](machines/audio/sb-sample-bank.md) | source | EXACT |
 | `sb_LoadSampleBank` | [Sound and music overview](machines/audio/audio-overview.md) | source | EXACT |
 | `sb_LoadSampleBank` | [Sound effect sample bank](machines/audio/sb-sample-bank.md) | source | EXACT |
 | `sb_LoadSampleBank` | [Sound effect sample bank](machines/audio/sb-sample-bank.md) | source | EXACT |
-| `sb_ReleaseSampleBank` | [Sound effect sample bank](machines/audio/sb-sample-bank.md) | source | EXACT |
+| `sb_Play` | [Sample voice playback](machines/audio/voice-playback.md) | source | EXACT |
+| `sb_Play` | [sb_Play start sequence](machines/audio/voice-start.md) | source | EXACT |
+| `sb_Play` | [sb_Play start sequence](machines/audio/voice-start.md) | source | EXACT |
+| `sb_Play` | [Voice timed repeat](machines/audio/voice-repeat-timer.md) | source | EXACT |
 | `sb_ResetVoice` | [Sample voice playback](machines/audio/voice-playback.md) | source | EXACT |
-| `sb_ResumeOrStartVoice` | [Sample voice playback](machines/audio/voice-playback.md) | source | EXACT |
+| `sb_Resume` | [Sample voice playback](machines/audio/voice-playback.md) | source | EXACT |
+| `sb_SampleWatcher` | [Sample voice playback](machines/audio/voice-playback.md) | source | EXACT |
+| `sb_SampleWatcher` | [Stop all voices with fade](machines/audio/voice-stop-all-fade.md) | source | EXACT |
+| `sb_SampleWatcher` | [Voice timed repeat](machines/audio/voice-repeat-timer.md) | source | EXACT |
+| `sb_SetLoopCount` | [Sample voice playback](machines/audio/voice-playback.md) | source | EXACT |
+| `sb_SetPan` | [Sample voice playback](machines/audio/voice-playback.md) | source | EXACT |
 | `sb_SetVoiceCallback` | [Sample voice playback](machines/audio/voice-playback.md) | source | EXACT |
-| `sb_SetVoiceLoopCount` | [Sample voice playback](machines/audio/voice-playback.md) | source | EXACT |
-| `sb_SetVoicePan` | [Sample voice playback](machines/audio/voice-playback.md) | source | EXACT |
-| `sb_SetVoiceVolume` | [Sample voice playback](machines/audio/voice-playback.md) | source | EXACT |
+| `sb_SetVolume` | [Sample voice playback](machines/audio/voice-playback.md) | source | EXACT |
 | `sb_ShutdownAudio` | [Sample bank preview sample](machines/audio/sbs-preview-sample.md) | source | EXACT |
-| `sb_StartVoice` | [Sample voice playback](machines/audio/voice-playback.md) | source | EXACT |
-| `sb_StartVoice` | [sb_StartVoice start sequence](machines/audio/voice-start.md) | source | EXACT |
-| `sb_StartVoice` | [sb_StartVoice start sequence](machines/audio/voice-start.md) | source | EXACT |
-| `sb_StartVoice` | [Voice timed repeat](machines/audio/voice-repeat-timer.md) | source | EXACT |
+| `sb_Stop` | [Sample voice playback](machines/audio/voice-playback.md) | source | EXACT |
 | `sb_StopAllVoices` | [Sample voice playback](machines/audio/voice-playback.md) | source | EXACT |
 | `sb_StopAllVoices` | [Stop all voices with fade](machines/audio/voice-stop-all-fade.md) | source | EXACT |
-| `sb_StopVoice` | [Sample voice playback](machines/audio/voice-playback.md) | source | EXACT |
-| `sb_UpdateVoices` | [Sample voice playback](machines/audio/voice-playback.md) | source | EXACT |
-| `sb_UpdateVoices` | [Stop all voices with fade](machines/audio/voice-stop-all-fade.md) | source | EXACT |
-| `sb_UpdateVoices` | [Voice timed repeat](machines/audio/voice-repeat-timer.md) | source | EXACT |
+| `sb_UnloadAll` | [Sound effect sample bank](machines/audio/sb-sample-bank.md) | source | EXACT |
+| `sb_UnloadSampleBank` | [Sound effect sample bank](machines/audio/sb-sample-bank.md) | source | EXACT |
 | `sbs_AddSample` | [Sample bank description and unsaved edit counter](machines/runtime/runtime-sbs-bank-edits.md) | source | EXACT |
 | `sbs_Compile` | [Runtime services overview](machines/runtime/runtime-overview.md) | native | EXACT |
 | `sbs_Compile` | [Sound sample bank compile](machines/runtime/runtime-sbs-compile.md) | native | EXACT |
 | `sbs_CreateSB` | [Sample bank description and unsaved edit counter](machines/runtime/runtime-sbs-bank-edits.md) | source | EXACT |
 | `sbs_CreateSet` | [Sample bank description and unsaved edit counter](machines/runtime/runtime-sbs-bank-edits.md) | source | EXACT |
-| `sbs_DestroySB` | [Sample bank description and unsaved edit counter](machines/runtime/runtime-sbs-bank-edits.md) | source | EXACT |
+| `sbs_DestroySampleBank` | [Sample bank description and unsaved edit counter](machines/runtime/runtime-sbs-bank-edits.md) | source | EXACT |
 | `sbs_GetSBCount` | [Sample bank description and unsaved edit counter](machines/runtime/runtime-sbs-bank-edits.md) | source | EXACT |
 | `sbs_IsSamplePlaying` | [Sample bank preview sample](machines/audio/sbs-preview-sample.md) | source | EXACT |
 | `sbs_LoadSampleBanks` | [Sample bank description and unsaved edit counter](machines/runtime/runtime-sbs-bank-edits.md) | native | EXACT |
@@ -3350,7 +3330,28 @@ Game functions cited as the source of a machine.
 | `SetEmitterTimeAndAlpha` | [Emitter particle life phases](machines/engine3d/d3-emitter-particle-life.md) | source | EXACT |
 | `SetEmitterTriggerOnce` | [Particle emitter mode bits (script commands)](machines/runtime/runtime-emitter-mode-flags.md) | source | EXACT |
 | `SetMasterVolume` | [Music master volume fade](machines/audio/music-master-fade.md) | source | EXACT |
+| `sfx_CloseAllDigOutputs` | [Miles Sound System startup flag](machines/audio/msx-ail-lifecycle.md) | source | EXACT |
+| `sfx_CloseAllDigOutputs` | [Wave driver slot](machines/audio/msx-wave-driver.md) | source | EXACT |
+| `sfx_CloseAllStreams` | [Miles Sound System startup flag](machines/audio/msx-ail-lifecycle.md) | source | EXACT |
+| `sfx_CloseAllStreams` | [Stream handle slot](machines/audio/msx-stream-handle.md) | source | EXACT |
+| `sfx_CloseDigOutput` | [Wave driver slot](machines/audio/msx-wave-driver.md) | source | EXACT |
+| `sfx_CloseStream` | [Stream handle slot](machines/audio/msx-stream-handle.md) | source | EXACT |
+| `sfx_CreateSample` | [Sample handle slot](machines/audio/msx-sample-handle.md) | source | EXACT |
+| `sfx_DestroySample` | [Sample handle slot](machines/audio/msx-sample-handle.md) | source | EXACT |
+| `sfx_EndSample` | [Sample handle slot](machines/audio/msx-sample-handle.md) | source | EXACT |
+| `sfx_Exit` | [Miles Sound System startup flag](machines/audio/msx-ail-lifecycle.md) | source | EXACT |
+| `sfx_Init` | [Miles Sound System startup flag](machines/audio/msx-ail-lifecycle.md) | source | EXACT |
+| `sfx_Init` | [Sound and music overview](machines/audio/audio-overview.md) | source | EXACT |
 | `sfx_OpenDigOutput` | [Wave driver slot](machines/audio/msx-wave-driver.md) | native | EXACT |
+| `sfx_OpenStream` | [Stream handle slot](machines/audio/msx-stream-handle.md) | source | EXACT |
+| `sfx_ReacquireDigOutput` | [Wave driver slot](machines/audio/msx-wave-driver.md) | source | EXACT |
+| `sfx_ResumeSample` | [Sample handle slot](machines/audio/msx-sample-handle.md) | source | EXACT |
+| `sfx_StartSample` | [Sample handle slot](machines/audio/msx-sample-handle.md) | source | EXACT |
+| `sfx_StartSample` | [Sample handle slot](machines/audio/msx-sample-handle.md) | source | EXACT |
+| `sfx_StartStream` | [Miles Sound System startup flag](machines/audio/msx-ail-lifecycle.md) | source | EXACT |
+| `sfx_StartStream` | [Stream handle slot](machines/audio/msx-stream-handle.md) | source | EXACT |
+| `sfx_StopSample` | [Sample handle slot](machines/audio/msx-sample-handle.md) | source | EXACT |
+| `sfx_TempReleaseDigOutput` | [Wave driver slot](machines/audio/msx-wave-driver.md) | source | EXACT |
 | `shp_CreateShapeFromSurface` | [Sprite capture from a surface by pixel format](machines/ui/ui-shp-create-sprite-from-surface.md) | source | RELOC |
 | `shp_CreateSpriteFromSurface` | [Sprite capture from a surface by pixel format](machines/ui/ui-shp-create-sprite-from-surface.md) | source | EXACT |
 | `shp_CreateSpriteFromSurface` | [Surfaces, shapes and start-up](machines/ui/map-ui-drawing.md) | source | EXACT |
@@ -3375,7 +3376,6 @@ Game functions cited as the source of a machine.
 | `sim_NextServiceBuilding` | [Fallback public building cursor](machines/game-core/sim-service-building-cursor.md) | source | UNKNOWN |
 | `sim_PriorityUpdate` | [Character home building link](machines/game-core/gm-spieler-residence-link.md) | source | EXACT |
 | `sim_SetSyncParams` | [Server game loop pass (sync and clock)](machines/server/server-game-loop-tick.md) | source | EXACT |
-| `snd_ReleaseAllSampleBanks` | [Sound effect sample bank](machines/audio/sb-sample-bank.md) | source | EXACT |
 | `srv_AcceptConnections` | [Connection slot: from connect to game start](machines/lobby/lb-connection-lobby-state.md) | source | EXACT |
 | `srv_AcceptConnections` | [Game server overview](machines/server/server-overview.md) | source | EXACT |
 | `srv_AcceptConnections` | [Host selection](machines/server/server-host-selection.md) | source | EXACT |

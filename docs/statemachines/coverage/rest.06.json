@@ -1,21 +1,21 @@
 [
   {
-    "functions": ["sbs_FindRootSample"],
+    "functions": ["sbs_FindSample"],
     "verdict": "stateless",
     "reason": "Walks the root sample list of sbs_BankManager and returns the entry whose name matches, or 0."
   },
   {
-    "functions": ["sbs_FindSet"],
+    "functions": ["sbs_FindVariation"],
     "verdict": "stateless",
     "reason": "Walks the set list of sbs_BankManager and returns the set record whose name matches, or 0."
   },
   {
-    "functions": ["sbs_FindSetSample"],
+    "functions": ["sbs_FindSampleInVariation"],
     "verdict": "stateless",
     "reason": "Finds a set by name, then returns the sample entry in it whose name matches."
   },
   {
-    "functions": ["sbs_GetAudioFormat"],
+    "functions": ["sbs_GetCompiledSampleType"],
     "verdict": "lookup",
     "reason": "Maps a file name to audio format 1 for .wav, 2 for .mp3 and 0 otherwise."
   },
@@ -50,7 +50,7 @@
     "reason": "Follows the set list to its tail and returns the last set record."
   },
   {
-    "functions": ["sbs_GetLastSetSample"],
+    "functions": ["sbs_GetLastSampleInVariation"],
     "verdict": "stateless",
     "reason": "Finds a set and returns the last sample entry of its list."
   },
@@ -86,7 +86,7 @@
     "reason": "Returns the stored file size of a sample inside a named set, 0 if absent."
   },
   {
-    "functions": ["sbs_IsReady"],
+    "functions": ["sbs_IsInitialized"],
     "verdict": "part-of",
     "machine": "msx-wave-driver",
     "reason": "Reports whether the sound effects wave driver sb_WaveDriver is open, the gate every sb_ and sbs_ playback call tests."
@@ -95,7 +95,7 @@
     "functions": ["sbs_IsSamplePlaying"],
     "verdict": "part-of",
     "machine": "sbs-preview-sample",
-    "reason": "Reports 1 when the preview sample handle exists and msx_GetSampleStatus returns 4 (playing)."
+    "reason": "Reports 1 when the preview sample handle exists and sfx_GetSampleStatus returns 4 (playing)."
   },
   {
     "functions": ["sbs_PlaySample"],
@@ -103,14 +103,14 @@
     "machine": "sbs-preview-sample"
   },
   {
-    "functions": ["sbs_ReadSampleFile"],
+    "functions": ["sbs_CopyFileDataToSample"],
     "verdict": "stateless",
     "reason": "Despite its name opens the path for reading and fwrites the caller's buffer of d[1] bytes to it, returning 0 or -1."
   },
   {
     "functions": ["sbs_SaveBankFile"],
     "verdict": "stateless",
-    "reason": "Writes the compiled bank block at sb_BankListHead, sized by sbs_CalcCompiledSize, to a file when MemUsed is nonzero."
+    "reason": "Writes the compiled bank block at sb_BankListHead, sized by sbs_GetPhysicalSize, to a file when MemUsed is nonzero."
   },
   {
     "functions": ["sbs_WriteSampleBank"],

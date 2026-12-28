@@ -1753,7 +1753,7 @@ void d2_AddDisplayCounter(int key, int amt);
 int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 int d2_PopulateOwnerBuildingList(int, int, int);
 int d2_PopulateKreditCards(int, int, int, int, int);
-void sb_PlayVoice(int, char*, int, int, int, int, int);
+void sb_PlayByName(int, char*, int, int, int, int, int);
 void d2_ShowGreenMessageBox(char*, char*, int);
 void init_LoadObjektScene(int objectTypeIndex);
 void d3_InflateUniverse(int);
@@ -14652,7 +14652,7 @@ void gm_ChangeBuildingRoom(int n, short v)
 	d3_SetObjectAngle(d3_ActiveCamera, (float*) ((char*) hud_State.d3_CameraTargetRotation));
 	d3_CameraHorizontalIndex = 0;
 	d3_CameraVerticalStep = 0;
-	sb_PlayVoice(d3snd_DoorRoomSampleBank, "RaumWechseln_s", 1, 0x3f, 0x7f, 0, 0);
+	sb_PlayByName(d3snd_DoorRoomSampleBank, "RaumWechseln_s", 1, 0x3f, 0x7f, 0, 0);
 }
 
 #if !defined(REBREW_GOLD)
@@ -14793,10 +14793,10 @@ int gm_RunGebaeudeVisit(char* o, int p2)
 		*(int*) &d2_VisitedBuilding = 0;
 	}
 	if (*(u16*) (o + 0x27) == *(u16*) &gm_LocalPlayerSlot) {
-		sb_PlayVoice(d3snd_DoorRoomSampleBank, "EigenesGebaeudeBetreten_s", 1, 0x3f, 0x7f, 0, 0);
+		sb_PlayByName(d3snd_DoorRoomSampleBank, "EigenesGebaeudeBetreten_s", 1, 0x3f, 0x7f, 0, 0);
 	}
 	else {
-		sb_PlayVoice(d3snd_DoorRoomSampleBank, "FremdesGeschaeftBetreten_s", 1, 0x3f, 0x7f, 0, 0);
+		sb_PlayByName(d3snd_DoorRoomSampleBank, "FremdesGeschaeftBetreten_s", 1, 0x3f, 0x7f, 0, 0);
 	}
 	strcpy(ch_StepSampleName, "normal_s");
 
@@ -15060,7 +15060,7 @@ int gm_RunGebaeudeVisit(char* o, int p2)
 	*(int*) &(*(float*) ((char*) hud_State.d3_CameraTargetRotation + 0x4)) = *(int*) &saved.rot[1];
 	*(int*) &(*(float*) ((char*) hud_State.d3_CameraTargetRotation + 0x8)) = *(int*) &saved.rot[2];
 	return ((int (*)(int, void*, int, int, int, int, int))
-				sb_PlayVoice)(d3snd_DoorRoomSampleBank, "GebaeudeVerlassen_s", 1, 0x3f, 0x7f, 0, 0);
+				sb_PlayByName)(d3snd_DoorRoomSampleBank, "GebaeudeVerlassen_s", 1, 0x3f, 0x7f, 0, 0);
 }
 
 /* ADDRESS: GOLD 0x0059ef90 */

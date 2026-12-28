@@ -167,7 +167,7 @@
         "checked = !checked"
       ],
       "calls": [
-        "sb_PlayVoice"
+        "sb_PlayByName"
       ],
       "doc": "A check box flips between on and off and the click sound plays.",
       "src": "0x00474fc7"
@@ -176,7 +176,7 @@
       "from": "activate",
       "to": "radio",
       "calls": [
-        "sb_PlayVoice"
+        "sb_PlayByName"
       ],
       "doc": "A plain button plays the left click sound MausclickLinks_s_01; a control whose action code is 1 plays MausclickRechts_s_01 instead (0x00474ff4).",
       "src": "0x00474ff4"

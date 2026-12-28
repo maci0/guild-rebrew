@@ -97,7 +97,7 @@
         "alive += 1"
       ],
       "calls": [
-        "sb_PlayVoice",
+        "sb_PlayByName",
         "d3_CreateSmokeEmitter",
         "d3_SpawnRockDebrisEffect",
         "d3_CreateExplosionEmitter",

@@ -26,7 +26,7 @@ and `src/*.h` holds cross-cutting declaration headers.
 | `DieGildeAddOn/windows/` | 17 | In-game dialogs and UI windows (inferred folder) |
 | `DieGildeAddOn/world/` | 2 | World physics and weather (inferred folder) |
 | `DieGildeAddOnServer/` | 1 | Server entry and shared declarations |
-| `Units/` | 70 | Engine units: attested (`d2.v1/`, `d3/`, `d3_sound/`, `d3_tools/`, `dd_vesa/`, `Error/`, `m_alloc/`, `Msx/`, `net/`, `vfs/`) and organized unit directories (`a_util/`, `bio/`, `bmp/`, `ch/`, `cmd/`, `config/`, `control/`, `d8_vesa/`, `evt/`, `movie/`, `path/`, `sb/`, `script/`, `sfx/`, `text/`, `timer/`, `trace/`, `util/`) |
+| `Units/` | 70 | Engine units: attested (`d2.v1/`, `d3/`, `d3_sound/`, `d3_tools/`, `dd_vesa/`, `Error/`, `m_alloc/`, `Msx/`, `net/`, `sfx/`, `vfs/`) and organized unit directories (`a_util/`, `bio/`, `bmp/`, `ch/`, `cmd/`, `config/`, `control/`, `d8_vesa/`, `evt/`, `movie/`, `path/`, `script/`, `text/`, `timer/`, `trace/`, `util/`) |
 
 Reconstructed filenames and private headers may be inferred even when the parent
 unit is attested. Native paths, diagnostics, counterparts and dependencies provide
@@ -172,6 +172,17 @@ the clipped bounds in `gfx_FastPlotClipped` and the byte-swap loop in
 `SYSTEM_MotorolaToIntel`. Gold keeps the renderer-specific surface bodies.
 Base `gfx_SetRGBPixel` operates on a file. Gold's `d2_WritePixelRgb` writes
 three bytes to a supplied buffer.
+
+### Sound effects and sample banks
+
+Base `Units/sfx/sfx.c` and `Units/sfx/sb.c` identify two separate units.
+Gold retains the digital driver, sample and stream handle tables and the
+sample bank's entry, playback and variation operations. Its additional
+backend and sample-editing routines retain their own identities.
+
+Gold's `SB_STORAGE` holds the dummy bank and the 256-byte error buffer.
+The dummy bank occupies 324 bytes in Gold. The base catalog gives a 336-byte
+range for `sb_DummyHSAMPLEBANK`. Preserve the Gold member extent and padding.
 
 ### D3 engine
 

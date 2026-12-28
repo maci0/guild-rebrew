@@ -189,7 +189,7 @@
     "category": "dead",
     "machine": "sb-sample-bank",
     "text": "The sound cache tries to evict the oldest sample by detaching it from the voices that use it, but the test written as (flags | 0x10) != 0 is always true. The search gives up as soon as any voice uses the sample, and the detaching line after it never runs.",
-    "evidence": ["sb_FindOldestUnusedSample:51", "sb_FindOldestUnusedSample:55"],
+    "evidence": ["sb_GetLruEntry:51", "sb_GetLruEntry:55"],
     "basis": "source"
   },
   {
@@ -1382,7 +1382,7 @@
     "category": "bug",
     "machine": "cut-hochzeit-cutscene",
     "text": "The wedding waits while each voice is reported playing. With no sound driver the voice check always reports playing, so at the first voice the scene can advance only through the input exit.",
-    "evidence": ["GOLDTL 0x004e2090", "GOLDTL 0x00423460", "cut_PlayHochzeitCutscene:59", "sb_CheckVoicePlaying:9"],
+    "evidence": ["GOLDTL 0x004e2090", "GOLDTL 0x00423460", "cut_PlayHochzeitCutscene:59", "sb_IsSamplePlaying:9"],
     "basis": "source"
   },
   {

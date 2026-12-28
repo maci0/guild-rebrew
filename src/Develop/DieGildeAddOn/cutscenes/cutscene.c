@@ -1745,7 +1745,7 @@ int d3snd_PlaySoundEffectIfAllowed(int a1, int a2, char* name, int mode);
 #if !defined(REBREW_GOLD)
 int cut_rnd(int straftat_zahl);
 #endif
-int sb_CheckVoicePlaying(int a1);
+int sb_IsSamplePlaying(int a1);
 unsigned int strlen(const char*);
 float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);
 
@@ -1957,7 +1957,7 @@ void cut_RunProzess(char* event_arg)
 	d2_SetForm(cut_DuelHudFormId, 0);
 	io_AppendText((char*) (0x1491));
 	stimme_wartend = d3snd_PlaySoundEffectIfAllowed(richter->entity_index.u16, prozess_bank, "_PROZESS_NEU", 5);
-	while (stimme_wartend != 0 && sb_CheckVoicePlaying(stimme_wartend) != 0) {
+	while (stimme_wartend != 0 && sb_IsSamplePlaying(stimme_wartend) != 0) {
 		cut_WaitTicks(1);
 	}
 	cut_WaitTicks(1);
@@ -1980,7 +1980,7 @@ void cut_RunProzess(char* event_arg)
 		"_PROZESS_NEU",
 		angeklagter->gender.c == 1
 	);
-	while (stimme_wartend != 0 && sb_CheckVoicePlaying(stimme_wartend) != 0) {
+	while (stimme_wartend != 0 && sb_IsSamplePlaying(stimme_wartend) != 0) {
 		cut_WaitTicks(1);
 	}
 	cut_WaitTicks(1);
@@ -2039,7 +2039,7 @@ void cut_RunProzess(char* event_arg)
 					"_PROZESS_GESETZ",
 					gesetz.stimme
 				);
-				while (stimme_wartend != 0 && sb_CheckVoicePlaying(stimme_wartend) != 0) {
+				while (stimme_wartend != 0 && sb_IsSamplePlaying(stimme_wartend) != 0) {
 					cut_WaitTicks(1);
 				}
 				cut_WaitTicks(1);
@@ -2059,7 +2059,7 @@ void cut_RunProzess(char* event_arg)
 		"_PROZESS_NEU",
 		(angeklagter->gender.c != 0) + 2
 	);
-	while (stimme_wartend != 0 && sb_CheckVoicePlaying(stimme_wartend) != 0) {
+	while (stimme_wartend != 0 && sb_IsSamplePlaying(stimme_wartend) != 0) {
 		cut_WaitTicks(1);
 	}
 	cut_WaitTicks(1);
@@ -2308,7 +2308,7 @@ void cut_RunProzess(char* event_arg)
 			io_AppendText((char*) (str_dollar_C));
 			io_AppendText((char*) (0x14e4));
 			stimme_wartend = d3snd_PlaySoundEffectIfAllowed(richter->entity_index.u16, prozess_bank, "_PROZESS_NEU", 4);
-			while (stimme_wartend != 0 && sb_CheckVoicePlaying(stimme_wartend) != 0) {
+			while (stimme_wartend != 0 && sb_IsSamplePlaying(stimme_wartend) != 0) {
 				cut_WaitTicks(1);
 			}
 			cut_WaitTicks(1);
@@ -3181,7 +3181,7 @@ int gm_NextCyclicShuffledIndex(int a)
 /* --- cut_ResolveDuelShot.c --- */
 
 int cut_rnd(int);
-void sb_PlayVoice(char*, char*, int, int, int, int, int);
+void sb_PlayByName(char*, char*, int, int, int, int, int);
 
 int ch_QueuePlayAnimation(char*, char*, int);
 int d3snd_PlaySoundEffect(int, int, char*, int);
@@ -3242,7 +3242,7 @@ void cut_ResolveDuelShot(char* task)
 		n = 0;
 	}
 
-	sb_PlayVoice(0, "Schuss", 1, 0x3f, 0x7f, 0, 0);
+	sb_PlayByName(0, "Schuss", 1, 0x3f, 0x7f, 0, 0);
 	if (((int (*)(char*, int)) gm_CheckDuelKnockout)(foe, n) == 0) {
 		if (hit) {
 			((void (*)(char*, int, float, float, float, float))
@@ -3600,7 +3600,7 @@ void cut_MainDuell(char* event_slot)
 			io_AppendText((char*) (lvl * 3 + 0x10cb + i));
 			sprintf(buf1, "_DUELL_INTRO_NEU_0%d", i);
 			p = (char*) d3snd_PlaySoundEffectIfAllowed(-7, 0, buf1, -1);
-			while (p != 0 && sb_CheckVoicePlaying((int) p) != 0) {
+			while (p != 0 && sb_IsSamplePlaying((int) p) != 0) {
 				cut_WaitTicks(2);
 			}
 			i++;
@@ -3809,8 +3809,8 @@ void cut_MainDuell(char* event_slot)
 		evt_StopScriptIfActive(event);
 		cut_WaitForScriptExit(event);
 		cut_CleanupCutscene();
-		sb_ReleaseSampleBank((char*) bank);
-		sb_ReleaseSampleBank((char*) snd);
+		sb_UnloadSampleBank((char*) bank);
+		sb_UnloadSampleBank((char*) snd);
 		d3_ClearActionTimers();
 		msx_RestoreMusicIfAllowed();
 		return;
@@ -4323,7 +4323,7 @@ int gm_NotifyHochzeit(char* event)
 
 /* --- cut_ReleaseSceneContexts.c --- */
 
-void sb_StopVoice(int, int);
+void sb_Stop(int, int);
 void evt_StopScriptIfActive(int);
 
 /* ADDRESS: GOLDDETL 0x004cea00 */
@@ -4332,10 +4332,10 @@ int cut_ReleaseSceneContexts(int* scene)
 {
 	cut_FadeToBlack();
 	if (scene[3] != 0) {
-		sb_StopVoice(scene[3], 0);
+		sb_Stop(scene[3], 0);
 	}
 	scene[3] = 0;
-	sb_ReleaseSampleBank((char*) scene[2]);
+	sb_UnloadSampleBank((char*) scene[2]);
 	if (scene[1] != -1) {
 		d2_DestroyForm(scene[1]);
 	}
@@ -4357,7 +4357,7 @@ int cut_ReleaseSceneContexts(int* scene)
 
 int cut_WaitForTimeoutOrInput(int, int, int);
 int d3snd_PlaySoundEffectIfAllowed(int, int, char*, int);
-int sb_CheckVoicePlaying(int);
+int sb_IsSamplePlaying(int);
 int cut_WaitForScriptOrInput(int, void*, int*);
 
 /* ADDRESS: GOLDTL 0x004e2090 */
@@ -4421,12 +4421,12 @@ void cut_PlayHochzeitCutscene(char* event_arg)
 	d2_SetForm(scene[1], 0);
 	io_AppendText((char*) 0x1aa9, entity1->entity_index.u16, entity2->entity_index.u16);
 	scene[3] = d3snd_PlaySoundEffectIfAllowed(0xfffffff9, scene[2], "_HOCHZEIT_NEU_MAIN_00", 0);
-	value = sb_CheckVoicePlaying(scene[3]);
+	value = sb_IsSamplePlaying(scene[3]);
 	while (value != 0) {
 		if (cut_WaitForTimeoutOrInput(1000, (int) cut_ReleaseSceneContexts, (int) scene)) {
 			return;
 		}
-		value = sb_CheckVoicePlaying(scene[3]);
+		value = sb_IsSamplePlaying(scene[3]);
 	}
 	if (cut_WaitForTimeoutOrInput(1000, (int) cut_ReleaseSceneContexts, (int) scene)) {
 		return;
@@ -4446,12 +4446,12 @@ void cut_PlayHochzeitCutscene(char* event_arg)
 	d2_SetFormVisibility(scene[1], 1);
 	io_AppendText((char*) 0x1aac, entity1->entity_index.u16, entity2->entity_index.u16);
 	scene[3] = d3snd_PlaySoundEffectIfAllowed(0xfffffff9, scene[2], "_HOCHZEIT_NEU_MAIN_03", 0);
-	value = sb_CheckVoicePlaying(scene[3]);
+	value = sb_IsSamplePlaying(scene[3]);
 	while (value != 0) {
 		if (cut_WaitForTimeoutOrInput(1000, (int) cut_ReleaseSceneContexts, (int) scene)) {
 			return;
 		}
-		value = sb_CheckVoicePlaying(scene[3]);
+		value = sb_IsSamplePlaying(scene[3]);
 	}
 	if (cut_WaitForTimeoutOrInput(1000, (int) cut_ReleaseSceneContexts, (int) scene)) {
 		return;
@@ -4466,12 +4466,12 @@ void cut_PlayHochzeitCutscene(char* event_arg)
 	d2_SetForm(scene[1], 0);
 	io_AppendText((char*) 0x1aab);
 	scene[3] = d3snd_PlaySoundEffectIfAllowed(0xfffffff9, scene[2], "_HOCHZEIT_NEU_M", 0);
-	value = sb_CheckVoicePlaying(scene[3]);
+	value = sb_IsSamplePlaying(scene[3]);
 	while (value != 0) {
 		if (cut_WaitForTimeoutOrInput(1000, (int) cut_ReleaseSceneContexts, (int) scene)) {
 			return;
 		}
-		value = sb_CheckVoicePlaying(scene[3]);
+		value = sb_IsSamplePlaying(scene[3]);
 	}
 	if (cut_WaitForTimeoutOrInput(1000, (int) cut_ReleaseSceneContexts, (int) scene)) {
 		return;
@@ -4491,12 +4491,12 @@ void cut_PlayHochzeitCutscene(char* event_arg)
 	d2_SetForm(scene[1], 0);
 	io_AppendText((char*) 0x1aaa, entity2->entity_index.u16, entity1->entity_index.u16);
 	scene[3] = d3snd_PlaySoundEffectIfAllowed(0xfffffff9, scene[2], "_HOCHZEIT_NEU_MAIN_01", 0);
-	value = sb_CheckVoicePlaying(scene[3]);
+	value = sb_IsSamplePlaying(scene[3]);
 	while (value != 0) {
 		if (cut_WaitForTimeoutOrInput(1000, (int) cut_ReleaseSceneContexts, (int) scene)) {
 			return;
 		}
-		value = sb_CheckVoicePlaying(scene[3]);
+		value = sb_IsSamplePlaying(scene[3]);
 	}
 	if (cut_WaitForTimeoutOrInput(500, (int) cut_ReleaseSceneContexts, (int) scene)) {
 		return;
@@ -4511,12 +4511,12 @@ void cut_PlayHochzeitCutscene(char* event_arg)
 	d2_SetForm(scene[1], 0);
 	io_AppendText((char*) 0x1aab);
 	scene[3] = d3snd_PlaySoundEffectIfAllowed(0xfffffff9, scene[2], "_HOCHZEIT_NEU_W", 0);
-	value = sb_CheckVoicePlaying(scene[3]);
+	value = sb_IsSamplePlaying(scene[3]);
 	while (value != 0) {
 		if (cut_WaitForTimeoutOrInput(1000, (int) cut_ReleaseSceneContexts, (int) scene)) {
 			return;
 		}
-		value = sb_CheckVoicePlaying(scene[3]);
+		value = sb_IsSamplePlaying(scene[3]);
 	}
 	if (cut_WaitForTimeoutOrInput(500, (int) cut_ReleaseSceneContexts, (int) scene)) {
 		return;
@@ -4529,12 +4529,12 @@ void cut_PlayHochzeitCutscene(char* event_arg)
 	d2_SetForm(scene[1], 0);
 	io_AppendText((char*) 0x1aad);
 	scene[3] = d3snd_PlaySoundEffectIfAllowed(0xfffffff9, scene[2], "_HOCHZEIT_NEU_MAIN_04", 0);
-	value = sb_CheckVoicePlaying(scene[3]);
+	value = sb_IsSamplePlaying(scene[3]);
 	while (value != 0) {
 		if (cut_WaitForTimeoutOrInput(1000, (int) cut_ReleaseSceneContexts, (int) scene)) {
 			return;
 		}
-		value = sb_CheckVoicePlaying(scene[3]);
+		value = sb_IsSamplePlaying(scene[3]);
 	}
 	if (cut_WaitForTimeoutOrInput(500, (int) cut_ReleaseSceneContexts, (int) scene)) {
 		return;
@@ -4784,7 +4784,7 @@ void cut_PlayDeathCutscene(char* arg)
 		cut_WaitForTimeoutOrInput(0x2cec, 0, 0);
 	}
 	idxval = 0;
-	sb_PlayVoice((char*) idxval, "GLOCKEN_r", 1, 0x3f, 0x7f, idxval, idxval);
+	sb_PlayByName((char*) idxval, "GLOCKEN_r", 1, 0x3f, 0x7f, idxval, idxval);
 	d2_SuppressOverlay = idxval;
 	r = gm_CountChildren(obj, &yslot);
 	if (r != 0) {
@@ -4857,7 +4857,7 @@ void cut_PlayDeathCutscene(char* arg)
 	d3_DestroySkyLayer();
 	cut_CleanupCutscene();
 	d3snd_StopTrackedVoices();
-	sb_ReleaseSampleBank((void*) handle);
+	sb_UnloadSampleBank((void*) handle);
 	msx_RestoreMusicIfAllowed();
 	cut_StartTick = 0;
 }
@@ -4949,7 +4949,7 @@ void cut_RunPleiteCutscene(char* arg)
 	d3_DestroySceneRain();
 	cut_CleanupCutscene();
 	d3snd_StopTrackedVoices();
-	sb_ReleaseSampleBank((void*) handle);
+	sb_UnloadSampleBank((void*) handle);
 	msx_RestoreMusicIfAllowed();
 	flags = gm_ClientModeFlags;
 	cut_StartTick = 0;
@@ -6173,7 +6173,7 @@ int cut_UnloadSampleBank(char* bank)
 	if (*&cut_SkipMode != 0) {
 		return 0;
 	}
-	return sb_ReleaseSampleBank(bank);
+	return sb_UnloadSampleBank(bank);
 }
 
 /* --- d3snd_PlaySoundEffectIfAllowed.c --- */

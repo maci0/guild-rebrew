@@ -198,8 +198,8 @@
         "ret = 1"
       ],
       "calls": [
-        "sb_CheckVoicePlaying",
-        "sb_StopVoice"
+        "sb_IsSamplePlaying",
+        "sb_Stop"
       ],
       "doc": "The player clicked continue, which cuts off a voice line still playing.",
       "src": "d2_PollTutorialVoiceDone:23"
@@ -223,8 +223,8 @@
         "ret = 1"
       ],
       "calls": [
-        "sb_CheckVoicePlaying",
-        "sb_StopVoice"
+        "sb_IsSamplePlaying",
+        "sb_Stop"
       ],
       "doc": "The player pressed Enter instead of clicking, which cuts off a voice line still playing.",
       "src": "d2_PollTutorialVoiceDone:33"

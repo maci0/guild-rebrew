@@ -249,7 +249,7 @@
         "d2_CreateActionPopupSlot",
         "d2_CenterDialogWindows",
         "io_AppendText",
-        "sb_PlayVoice",
+        "sb_PlayByName",
         "d3snd_QueueSound",
         "gm_AddTime"
       ],
@@ -370,7 +370,7 @@
         "cut_FindCutsceneById",
         "gm_StartFilteredEntitySearch",
         "d2_EnterBuildingObjekt",
-        "sb_StopVoice",
+        "sb_Stop",
         "io_ClearInputState",
         "d2_CloseActionPopup",
         "he_FreeAction"
@@ -389,7 +389,7 @@
         "cut_FindCutsceneById",
         "cut_RemoveParticipant",
         "cm_RequestRemoveCutsceneParticipant",
-        "sb_StopVoice",
+        "sb_Stop",
         "io_ClearInputState",
         "d2_CloseActionPopup",
         "he_FreeAction"
@@ -435,7 +435,7 @@
         "cut_FindCutsceneById",
         "gm_StartFilteredEntitySearch",
         "d2_EnterBuildingObjekt",
-        "sb_StopVoice",
+        "sb_Stop",
         "io_ClearInputState",
         "d2_CloseActionPopup",
         "he_FreeAction"
@@ -454,7 +454,7 @@
         "cut_FindCutsceneById",
         "cut_RemoveParticipant",
         "cm_RequestRemoveCutsceneParticipant",
-        "sb_StopVoice",
+        "sb_Stop",
         "io_ClearInputState",
         "d2_CloseActionPopup",
         "he_FreeAction"
@@ -481,7 +481,7 @@
       "to": "freed",
       "event": "step",
       "calls": [
-        "sb_StopVoice",
+        "sb_Stop",
         "d2_CloseActionPopup",
         "he_FreeAction"
       ],

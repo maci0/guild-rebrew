@@ -10505,7 +10505,7 @@
   {
     "va": 4333824,
     "size": 62,
-    "name": "fcn.00422100",
+    "name": "sb_Exit",
     "extent_history": [
       {
         "old_size": 80,
@@ -10533,7 +10533,7 @@
   {
     "va": 4333904,
     "size": 777,
-    "name": "fcn.00422150",
+    "name": "sb_SampleWatcher",
     "extent_history": [
       {
         "old_size": 784,
@@ -10561,7 +10561,7 @@
   {
     "va": 4334688,
     "size": 138,
-    "name": "fcn.00422460",
+    "name": "sb_GetHandle",
     "extent_history": [
       {
         "old_size": 144,
@@ -10596,7 +10596,7 @@
   {
     "va": 4334896,
     "size": 172,
-    "name": "fcn.00422530",
+    "name": "sb_GetEntryHandle",
     "extent_history": [
       {
         "old_size": 176,
@@ -10610,7 +10610,7 @@
   {
     "va": 4335072,
     "size": 29,
-    "name": "fcn.004225e0",
+    "name": "sb_LockSample",
     "extent_history": [
       {
         "old_size": 32,
@@ -10624,7 +10624,7 @@
   {
     "va": 4335104,
     "size": 162,
-    "name": "fcn.00422600",
+    "name": "sb_GetHandleFromVariation",
     "extent_history": [
       {
         "old_size": 176,
@@ -10638,7 +10638,7 @@
   {
     "va": 4335280,
     "size": 73,
-    "name": "fcn.004226b0",
+    "name": "sb_SetSampleBankRootPath",
     "extent_history": [
       {
         "old_size": 73,
@@ -10659,7 +10659,7 @@
   {
     "va": 4335360,
     "size": 47,
-    "name": "fcn.00422700",
+    "name": "sb_GetSampleBankHandle",
     "extent_history": [
       {
         "old_size": 47,
@@ -10680,17 +10680,17 @@
   {
     "va": 4335408,
     "size": 48,
-    "name": "fcn.00422730"
+    "name": "sb_GetSampleBankByFilename"
   },
   {
     "va": 4335456,
     "size": 96,
-    "name": "fcn.00422760"
+    "name": "sb_GetPlaybackHandleWithEntry"
   },
   {
     "va": 4335552,
     "size": 249,
-    "name": "fcn.004227c0",
+    "name": "sb_GetLruEntry",
     "extent_history": [
       {
         "old_size": 256,
@@ -10718,7 +10718,7 @@
   {
     "va": 4335808,
     "size": 76,
-    "name": "fcn.004228c0",
+    "name": "sb_GetSamplebankHandleWithEntry",
     "extent_history": [
       {
         "old_size": 80,
@@ -10732,7 +10732,7 @@
   {
     "va": 4335888,
     "size": 154,
-    "name": "fcn.00422910",
+    "name": "sb_FreeMem",
     "extent_history": [
       {
         "old_size": 160,
@@ -10746,7 +10746,7 @@
   {
     "va": 4336048,
     "size": 225,
-    "name": "fcn.004229b0",
+    "name": "sb_GetFreePlaybackHandle",
     "extent_history": [
       {
         "old_size": 240,
@@ -10760,7 +10760,7 @@
   {
     "va": 4336288,
     "size": 48,
-    "name": "fcn.00422aa0"
+    "name": "sb_GetLastSampleBank"
   },
   {
     "va": 4336336,
@@ -10821,7 +10821,7 @@
   {
     "va": 4337888,
     "size": 521,
-    "name": "fcn.004230e0",
+    "name": "sb_UnloadSampleBank",
     "extent_history": [
       {
         "old_size": 528,
@@ -10849,7 +10849,7 @@
   {
     "va": 4338416,
     "size": 364,
-    "name": "fcn.004232f0",
+    "name": "sb_UnloadAll",
     "extent_history": [
       {
         "old_size": 364,
@@ -10870,7 +10870,7 @@
   {
     "va": 4338784,
     "size": 54,
-    "name": "fcn.00423460",
+    "name": "sb_IsSamplePlaying",
     "extent_history": [
       {
         "old_size": 64,
@@ -10884,7 +10884,7 @@
   {
     "va": 4338848,
     "size": 52,
-    "name": "fcn.004234a0",
+    "name": "sb_IsEntryVariation",
     "extent_history": [
       {
         "old_size": 64,
@@ -10898,7 +10898,7 @@
   {
     "va": 4338912,
     "size": 102,
-    "name": "fcn.004234e0",
+    "name": "sb_PlayByName",
     "extent_history": [
       {
         "old_size": 112,
@@ -10912,7 +10912,7 @@
   {
     "va": 4339024,
     "size": 54,
-    "name": "fcn.00423550",
+    "name": "sb_Resume",
     "extent_history": [
       {
         "old_size": 64,
@@ -10961,7 +10961,7 @@
   {
     "va": 4339312,
     "size": 371,
-    "name": "fcn.00423670",
+    "name": "sb_Play",
     "extent_history": [
       {
         "old_size": 384,
@@ -11010,7 +11010,7 @@
   {
     "va": 4339696,
     "size": 82,
-    "name": "fcn.004237f0",
+    "name": "sb_Stop",
     "extent_history": [
       {
         "old_size": 96,
@@ -11024,7 +11024,7 @@
   {
     "va": 4339792,
     "size": 54,
-    "name": "fcn.00423850",
+    "name": "sb_SetPan",
     "extent_history": [
       {
         "old_size": 54,
@@ -11045,7 +11045,7 @@
   {
     "va": 4339856,
     "size": 54,
-    "name": "fcn.00423890",
+    "name": "sb_SetVolume",
     "extent_history": [
       {
         "old_size": 54,
@@ -11087,7 +11087,7 @@
   {
     "va": 4339952,
     "size": 40,
-    "name": "fcn.004238f0",
+    "name": "sb_SetLoopCount",
     "extent_history": [
       {
         "old_size": 40,
@@ -11129,7 +11129,7 @@
   {
     "va": 4340064,
     "size": 69,
-    "name": "fcn.00423960",
+    "name": "sbs_GetPhysicalSize",
     "extent_history": [
       {
         "old_size": 69,
@@ -11192,7 +11192,7 @@
   {
     "va": 4340240,
     "size": 55,
-    "name": "fcn.00423a10",
+    "name": "sbs_GetLastSampleInVariation",
     "extent_history": [
       {
         "old_size": 64,
@@ -11206,7 +11206,7 @@
   {
     "va": 4340304,
     "size": 97,
-    "name": "fcn.00423a50",
+    "name": "sbs_FindSample",
     "extent_history": [
       {
         "old_size": 97,
@@ -11227,7 +11227,7 @@
   {
     "va": 4340416,
     "size": 94,
-    "name": "fcn.00423ac0",
+    "name": "sbs_FindVariation",
     "extent_history": [
       {
         "old_size": 94,
@@ -11248,7 +11248,7 @@
   {
     "va": 4340512,
     "size": 85,
-    "name": "fcn.00423b20",
+    "name": "sbs_GetCompiledSampleName",
     "extent_history": [
       {
         "old_size": 96,
@@ -11262,7 +11262,7 @@
   {
     "va": 4340608,
     "size": 105,
-    "name": "fcn.00423b80",
+    "name": "sbs_GetCompiledSampleType",
     "extent_history": [
       {
         "old_size": 112,
@@ -11276,7 +11276,7 @@
   {
     "va": 4340720,
     "size": 83,
-    "name": "fcn.00423bf0",
+    "name": "sbs_CopyFileDataToSample",
     "extent_history": [
       {
         "old_size": 96,
@@ -11290,7 +11290,7 @@
   {
     "va": 4340816,
     "size": 111,
-    "name": "fcn.00423c50",
+    "name": "sbs_FindSampleInVariation",
     "extent_history": [
       {
         "old_size": 144,
@@ -11442,7 +11442,7 @@
   {
     "va": 4341824,
     "size": 237,
-    "name": "fcn.00424040",
+    "name": "sbs_DeleteVariation",
     "extent_history": [
       {
         "old_size": 240,
@@ -11491,7 +11491,7 @@
   {
     "va": 4342064,
     "size": 305,
-    "name": "fcn.00424130",
+    "name": "sbs_DeleteSampleFromVariation",
     "extent_history": [
       {
         "old_size": 320,
@@ -11561,7 +11561,7 @@
   {
     "va": 4343216,
     "size": 264,
-    "name": "fcn.004245b0",
+    "name": "sbs_DeleteSample",
     "extent_history": [
       {
         "old_size": 272,
@@ -11617,7 +11617,7 @@
   {
     "va": 4343552,
     "size": 83,
-    "name": "fcn.00424700",
+    "name": "sbs_SamplesInVariationCount",
     "extent_history": [
       {
         "old_size": 96,
@@ -11918,7 +11918,7 @@
   {
     "va": 4347920,
     "size": 59,
-    "name": "fcn.00425810",
+    "name": "sbs_DestroySampleBank",
     "extent_history": [
       {
         "old_size": 64,
@@ -12030,7 +12030,7 @@
   {
     "va": 4348272,
     "size": 14,
-    "name": "fcn.00425970",
+    "name": "sbs_IsInitialized",
     "extent_history": [
       {
         "old_size": 14,
@@ -13052,17 +13052,17 @@
   {
     "va": 4366464,
     "size": 48,
-    "name": "fcn.0042a080"
+    "name": "sfx_Init"
   },
   {
     "va": 4366512,
     "size": 48,
-    "name": "fcn.0042a0b0"
+    "name": "sfx_Exit"
   },
   {
     "va": 4366560,
     "size": 55,
-    "name": "fcn.0042a0e0",
+    "name": "sfx_SetMasterVolume",
     "extent_history": [
       {
         "old_size": 64,
@@ -13104,7 +13104,7 @@
   {
     "va": 4367056,
     "size": 125,
-    "name": "fcn.0042a2d0",
+    "name": "sfx_CloseDigOutput",
     "extent_history": [
       {
         "old_size": 128,
@@ -13132,7 +13132,7 @@
   {
     "va": 4367184,
     "size": 61,
-    "name": "fcn.0042a350",
+    "name": "sfx_CloseAllDigOutputs",
     "extent_history": [
       {
         "old_size": 64,
@@ -13146,7 +13146,7 @@
   {
     "va": 4367248,
     "size": 54,
-    "name": "fcn.0042a390",
+    "name": "sfx_TempReleaseDigOutput",
     "extent_history": [
       {
         "old_size": 64,
@@ -13160,7 +13160,7 @@
   {
     "va": 4367312,
     "size": 61,
-    "name": "fcn.0042a3d0",
+    "name": "sfx_TempReleaseAllDigOutputs",
     "extent_history": [
       {
         "old_size": 64,
@@ -13174,7 +13174,7 @@
   {
     "va": 4367376,
     "size": 70,
-    "name": "fcn.0042a410",
+    "name": "sfx_ReacquireDigOutput",
     "extent_history": [
       {
         "old_size": 70,
@@ -13195,7 +13195,7 @@
   {
     "va": 4367456,
     "size": 57,
-    "name": "fcn.0042a460",
+    "name": "sfx_ReacquireAllDigOutputs",
     "extent_history": [
       {
         "old_size": 57,
@@ -13244,7 +13244,7 @@
   {
     "va": 4367632,
     "size": 102,
-    "name": "fcn.0042a510",
+    "name": "sfx_CreateSample",
     "extent_history": [
       {
         "old_size": 112,
@@ -13272,7 +13272,7 @@
   {
     "va": 4367824,
     "size": 68,
-    "name": "fcn.0042a5d0",
+    "name": "sfx_SetNamedSample",
     "extent_history": [
       {
         "old_size": 80,
@@ -13314,7 +13314,7 @@
   {
     "va": 4368032,
     "size": 95,
-    "name": "fcn.0042a6a0",
+    "name": "sfx_DestroySample",
     "extent_history": [
       {
         "old_size": 192,
@@ -13349,7 +13349,7 @@
   {
     "va": 4368224,
     "size": 95,
-    "name": "fcn.0042a760",
+    "name": "sfx_DestroyAllSamples",
     "extent_history": [
       {
         "old_size": 96,
@@ -13363,17 +13363,17 @@
   {
     "va": 4368320,
     "size": 48,
-    "name": "fcn.0042a7c0"
+    "name": "sfx_InitSample"
   },
   {
     "va": 4368368,
     "size": 48,
-    "name": "fcn.0042a7f0"
+    "name": "sfx_StartSample"
   },
   {
     "va": 4368416,
     "size": 48,
-    "name": "fcn.0042a820",
+    "name": "sfx_StopSample",
     "extent_history": [
       {
         "old_size": 96,
@@ -13387,7 +13387,7 @@
   {
     "va": 4368464,
     "size": 48,
-    "name": "fcn.0042a850",
+    "name": "sfx_ResumeSample",
     "extent_history": [
       {
         "old_size": null,
@@ -13408,7 +13408,7 @@
   {
     "va": 4368512,
     "size": 48,
-    "name": "fcn.0042a880",
+    "name": "sfx_EndSample",
     "extent_history": [
       {
         "old_size": 96,
@@ -13450,7 +13450,7 @@
   {
     "va": 4368672,
     "size": 53,
-    "name": "fcn.0042a920",
+    "name": "sfx_SetSampleVolume",
     "extent_history": [
       {
         "old_size": 64,
@@ -13478,7 +13478,7 @@
   {
     "va": 4368800,
     "size": 53,
-    "name": "fcn.0042a9a0",
+    "name": "sfx_SetSamplePan",
     "extent_history": [
       {
         "old_size": 64,
@@ -13506,7 +13506,7 @@
   {
     "va": 4368928,
     "size": 53,
-    "name": "fcn.0042aa20",
+    "name": "sfx_SetSampleLoopCount",
     "extent_history": [
       {
         "old_size": 64,
@@ -13534,7 +13534,7 @@
   {
     "va": 4369056,
     "size": 46,
-    "name": "fcn.0042aaa0",
+    "name": "sfx_GetSampleStatus",
     "extent_history": [
       {
         "old_size": 112,
@@ -13611,12 +13611,12 @@
   {
     "va": 4369360,
     "size": 112,
-    "name": "fcn.0042abd0"
+    "name": "sfx_OpenStream"
   },
   {
     "va": 4369472,
     "size": 95,
-    "name": "fcn.0042ac40",
+    "name": "sfx_CloseStream",
     "extent_history": [
       {
         "old_size": 192,
@@ -13651,7 +13651,7 @@
   {
     "va": 4369664,
     "size": 95,
-    "name": "fcn.0042ad00",
+    "name": "sfx_CloseAllStreams",
     "extent_history": [
       {
         "old_size": 96,
@@ -13665,12 +13665,12 @@
   {
     "va": 4369760,
     "size": 48,
-    "name": "fcn.0042ad60"
+    "name": "sfx_StartStream"
   },
   {
     "va": 4369808,
     "size": 53,
-    "name": "fcn.0042ad90",
+    "name": "sfx_PauseStream",
     "extent_history": [
       {
         "old_size": 64,
@@ -13698,7 +13698,7 @@
   {
     "va": 4369936,
     "size": 53,
-    "name": "fcn.0042ae10",
+    "name": "sfx_SetStreamVolume",
     "extent_history": [
       {
         "old_size": 64,
@@ -13726,7 +13726,7 @@
   {
     "va": 4370064,
     "size": 53,
-    "name": "fcn.0042ae90",
+    "name": "sfx_SetStreamLoopCount",
     "extent_history": [
       {
         "old_size": 64,
@@ -13740,7 +13740,7 @@
   {
     "va": 4370128,
     "size": 53,
-    "name": "fcn.0042aed0",
+    "name": "sfx_SetStreamMsPosition",
     "extent_history": [
       {
         "old_size": 64,
@@ -13754,7 +13754,7 @@
   {
     "va": 4370192,
     "size": 41,
-    "name": "fcn.0042af10",
+    "name": "sfx_GetStreamStatus",
     "extent_history": [
       {
         "old_size": 48,
@@ -13824,7 +13824,7 @@
   {
     "va": 4370496,
     "size": 54,
-    "name": "fcn.0042b040",
+    "name": "sfx_GetStreamMsPosition",
     "extent_history": [
       {
         "old_size": 64,
@@ -13838,7 +13838,7 @@
   {
     "va": 4370560,
     "size": 54,
-    "name": "fcn.0042b080",
+    "name": "sfx_GetStreamMsLength",
     "extent_history": [
       {
         "old_size": 64,
@@ -13908,7 +13908,7 @@
   {
     "va": 4370752,
     "size": 61,
-    "name": "fcn.0042b140",
+    "name": "getFreeSampleSlot",
     "extent_history": [
       {
         "old_size": 61,
@@ -13929,7 +13929,7 @@
   {
     "va": 4370816,
     "size": 61,
-    "name": "fcn.0042b180",
+    "name": "getFreeStreamSlot",
     "extent_history": [
       {
         "old_size": 61,
@@ -13950,7 +13950,7 @@
   {
     "va": 4370880,
     "size": 59,
-    "name": "fcn.0042b1c0",
+    "name": "getSampleSlotByHandle",
     "extent_history": [
       {
         "old_size": 59,
@@ -13971,7 +13971,7 @@
   {
     "va": 4370944,
     "size": 59,
-    "name": "fcn.0042b200",
+    "name": "getStreamSlotByHandle",
     "extent_history": [
       {
         "old_size": 59,
@@ -13992,7 +13992,7 @@
   {
     "va": 4371008,
     "size": 59,
-    "name": "fcn.0042b240",
+    "name": "getDigDriverSlotBySampleHandle",
     "extent_history": [
       {
         "old_size": 59,
@@ -14013,7 +14013,7 @@
   {
     "va": 4371072,
     "size": 59,
-    "name": "fcn.0042b280",
+    "name": "getDigDriverSlotByStreamHandle",
     "extent_history": [
       {
         "old_size": 59,
@@ -14055,7 +14055,7 @@
   {
     "va": 4371168,
     "size": 6,
-    "name": "fcn.0042b2e0",
+    "name": "sfx_GetDelayPeak",
     "extent_history": [
       {
         "old_size": 144,

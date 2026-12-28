@@ -5,46 +5,46 @@
   "parent": "msx-wave-driver",
   "subsystem": "audio",
   "kind": "lifecycle",
-  "summary": "A sample handle allocated on a wave driver is recorded in msx_SampleHandles[driver][slot]. The start, stop, resume and end wrappers only forward to AIL when the handle is in that table. Whether the sample plays is AIL state, read back with msx_GetSampleStatus (4 means playing).",
+  "summary": "A sample handle allocated on a wave driver is recorded in sfx_ppSamples[driver][slot]. The start, stop, resume and end wrappers only forward to AIL when the handle is in that table. Whether the sample plays is AIL state, read back with sfx_GetSampleStatus (4 means playing).",
   "sources": [
     {
-      "function": "msx_AllocateSampleHandle",
+      "function": "sfx_CreateSample",
       "module": "GOLDTL",
       "va": "0x0042a510",
       "basis": "source"
     },
     {
-      "function": "msx_ReleaseSampleHandle",
+      "function": "sfx_DestroySample",
       "module": "GOLDTL",
       "va": "0x0042a6a0",
       "basis": "source"
     },
     {
-      "function": "msx_StartSample",
+      "function": "sfx_StartSample",
       "module": "GOLDTL",
       "va": "0x0042a7f0",
       "basis": "source"
     },
     {
-      "function": "msx_EndSample",
+      "function": "sfx_EndSample",
       "module": "GOLDTL",
       "va": "0x0042a880",
       "basis": "source"
     },
     {
-      "function": "msx_StopSample",
+      "function": "sfx_StopSample",
       "module": "GOLDTL",
       "va": "0x0042a820",
       "basis": "source"
     },
     {
-      "function": "msx_ResumeSample",
+      "function": "sfx_ResumeSample",
       "module": "GOLDTL",
       "va": "0x0042a850",
       "basis": "source"
     },
     {
-      "function": "msx_StartSamplePlayback",
+      "function": "sfx_StartSample",
       "module": "GOLD",
       "va": "0x0042bd30",
       "basis": "source"
@@ -76,27 +76,27 @@
   "events": [
     {
       "id": "allocate",
-      "label": "msx_AllocateSampleHandle(driver, out)",
+      "label": "sfx_CreateSample(driver, out)",
       "doc": "The voice pool reserves a playback handle on the sample driver."
     },
     {
       "id": "start",
-      "label": "msx_StartSample(handle)",
+      "label": "sfx_StartSample(handle)",
       "doc": "The game plays the sound from its beginning."
     },
     {
       "id": "stop",
-      "label": "msx_StopSample(handle)",
+      "label": "sfx_StopSample(handle)",
       "doc": "The game pauses the sound so that it can go on later."
     },
     {
       "id": "resume",
-      "label": "msx_ResumeSample(handle)",
+      "label": "sfx_ResumeSample(handle)",
       "doc": "The game continues a sound that was paused."
     },
     {
       "id": "end",
-      "label": "msx_EndSample(handle)",
+      "label": "sfx_EndSample(handle)",
       "doc": "The game cuts the sound off for good."
     },
     {
@@ -106,7 +106,7 @@
     },
     {
       "id": "release",
-      "label": "msx_ReleaseSampleHandle(handle)",
+      "label": "sfx_DestroySample(handle)",
       "doc": "Give the playback handle back to the sound library."
     }
   ],
@@ -143,7 +143,7 @@
       "actions": [
         "ret = -1"
       ],
-      "src": "msx_StartSample:14",
+      "src": "sfx_StartSample:14",
       "doc": "With the sound library down, every wrapper (start, stop, resume, end, release) returns -1 without touching the sample. Shown for start; the other events behave the same."
     },
     {
@@ -154,7 +154,7 @@
       "actions": [
         "ret = -1"
       ],
-      "src": "msx_StopSample:14",
+      "src": "sfx_StopSample:14",
       "doc": "With the sound library down, stopping fails with -1."
     },
     {
@@ -165,7 +165,7 @@
       "actions": [
         "ret = -1"
       ],
-      "src": "msx_ResumeSample:14",
+      "src": "sfx_ResumeSample:14",
       "doc": "With the sound library down, resuming fails with -1."
     },
     {
@@ -176,7 +176,7 @@
       "actions": [
         "ret = -1"
       ],
-      "src": "msx_EndSample:14",
+      "src": "sfx_EndSample:14",
       "doc": "With the sound library down, ending fails with -1."
     },
     {
@@ -187,7 +187,7 @@
       "actions": [
         "ret = -1"
       ],
-      "src": "msx_ReleaseSampleHandle:14",
+      "src": "sfx_DestroySample:14",
       "doc": "With the sound library down, the handle is not released and -1 is returned."
     },
     {
@@ -201,7 +201,7 @@
       "calls": [
         "AIL_allocate_sample_handle"
       ],
-      "src": "msx_AllocateSampleHandle:10",
+      "src": "sfx_CreateSample:10",
       "doc": "A playback handle is reserved and registered with its driver."
     },
     {
@@ -211,7 +211,7 @@
       "actions": [
         "ret = -1"
       ],
-      "src": "msx_AllocateSampleHandle:14",
+      "src": "sfx_CreateSample:14",
       "doc": "No handle could be reserved: library down, table full or the sound library has none left."
     },
     {
@@ -225,7 +225,7 @@
       "calls": [
         "AIL_start_sample"
       ],
-      "src": "msx_StartSample:7",
+      "src": "sfx_StartSample:7",
       "doc": "The sample starts playing from its beginning."
     },
     {
@@ -240,7 +240,7 @@
         "AIL_start_sample"
       ],
       "doc": "The sound is asked for again while it plays, so it starts over from the beginning.",
-      "src": "msx_StartSample:7"
+      "src": "sfx_StartSample:7"
     },
     {
       "from": "stopped",
@@ -253,7 +253,7 @@
       "calls": [
         "AIL_start_sample"
       ],
-      "src": "msx_StartSample:7",
+      "src": "sfx_StartSample:7",
       "doc": "A paused sample is started again from its beginning."
     },
     {
@@ -267,7 +267,7 @@
       "calls": [
         "AIL_stop_sample"
       ],
-      "src": "msx_StopSample:7",
+      "src": "sfx_StopSample:7",
       "doc": "The sample is paused where it is."
     },
     {
@@ -281,7 +281,7 @@
       "calls": [
         "AIL_resume_sample"
       ],
-      "src": "msx_ResumeSample:7",
+      "src": "sfx_ResumeSample:7",
       "doc": "The paused sample continues."
     },
     {
@@ -295,7 +295,7 @@
       "calls": [
         "AIL_end_sample"
       ],
-      "src": "msx_EndSample:7",
+      "src": "sfx_EndSample:7",
       "doc": "The sample is cut off. The handle stays reserved for the next sound."
     },
     {
@@ -309,7 +309,7 @@
       "calls": [
         "AIL_end_sample"
       ],
-      "src": "msx_EndSample:7",
+      "src": "sfx_EndSample:7",
       "doc": "A paused sample is discarded. The handle stays reserved."
     },
     {
@@ -317,7 +317,7 @@
       "to": "ready",
       "event": "sample-done",
       "doc": "AIL behaviour, not game code. The game sees it as a status other than 4.",
-      "src": "sb_UpdateVoices:27"
+      "src": "sb_SampleWatcher:27"
     },
     {
       "from": "ready",
@@ -330,7 +330,7 @@
       "calls": [
         "AIL_release_sample_handle"
       ],
-      "src": "msx_ReleaseSampleHandle:11",
+      "src": "sfx_DestroySample:11",
       "doc": "The unused handle is given back."
     },
     {
@@ -344,7 +344,7 @@
       "calls": [
         "AIL_release_sample_handle"
       ],
-      "src": "msx_ReleaseSampleHandle:11",
+      "src": "sfx_DestroySample:11",
       "doc": "The handle is given back while its sample plays. The sound stops."
     },
     {
@@ -358,7 +358,7 @@
       "calls": [
         "AIL_release_sample_handle"
       ],
-      "src": "msx_ReleaseSampleHandle:11",
+      "src": "sfx_DestroySample:11",
       "doc": "The handle of a paused sample is given back."
     },
     {
@@ -368,7 +368,7 @@
       "actions": [
         "ret = -1"
       ],
-      "src": "msx_StartSample:10",
+      "src": "sfx_StartSample:10",
       "doc": "Starting a handle the game does not know fails with -1."
     },
     {
@@ -378,13 +378,13 @@
       "actions": [
         "ret = -1"
       ],
-      "src": "msx_EndSample:10",
+      "src": "sfx_EndSample:10",
       "doc": "Ending a handle the game does not know fails with -1."
     }
   ],
   "notes": [
     "The playing and stopped states are AIL's. The game keeps only the handle table.",
-    "msx_StartSamplePlayback is the GOLD build's twin of msx_StartSample (it calls msx_FindSampleHandleIndex). msx_StartSamplePlayback: GOLD 0x0042bd30 and GOLDDE 0x0042bd30. msx_StartSample: GOLDTL 0x0042a7f0 and GOLDDETL 0x00425020.",
-    "msx_ReleaseWaveDriverSamples (GOLDTL 0x0042a700, RELOC) and msx_ReleaseAllWaveSamples (0x0042a760, RELOC) walk the handle table of one driver or of every open driver up to its sample_handle_limit and call msx_ReleaseSampleHandle for each nonzero entry, so every recorded handle takes the release transition. msx_ReleaseWaveDriver (msx_ReleaseWaveDriver:10) instead frees the driver's whole handle table after AIL_waveOutClose without calling AIL_release_sample_handle per handle. They return -1 when the system is not initialised, the driver is unknown, or any single release returned -1, otherwise 0."
+    "sfx_StartSample is the GOLD build's twin of sfx_StartSample (it calls getSampleSlotByHandle). sfx_StartSample: GOLD 0x0042bd30 and GOLDDE 0x0042bd30. sfx_StartSample: GOLDTL 0x0042a7f0 and GOLDDETL 0x00425020.",
+    "msx_ReleaseWaveDriverSamples (GOLDTL 0x0042a700, RELOC) and sfx_DestroyAllSamples (0x0042a760, RELOC) walk the handle table of one driver or of every open driver up to its sample_handle_limit and call sfx_DestroySample for each nonzero entry, so every recorded handle takes the release transition. sfx_CloseDigOutput (sfx_CloseDigOutput:10) instead frees the driver's whole handle table after AIL_waveOutClose without calling AIL_release_sample_handle per handle. They return -1 when the system is not initialised, the driver is unknown, or any single release returned -1, otherwise 0."
   ]
 }

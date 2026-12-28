@@ -530,7 +530,7 @@ Machine: [Seance formula playback](machines/ui/ui-d2-seance.md) · Evidence: `GO
 
 The wedding waits while each voice is reported playing. With no sound driver the voice check always reports playing, so at the first voice the scene can advance only through the input exit.
 
-Machine: [Wedding cutscene (KIRCHE_HOCHZEIT)](machines/cutscenes/cut-hochzeit-cutscene.md) · Evidence: `GOLDTL 0x004e2090`, `GOLDTL 0x00423460`, `cut_PlayHochzeitCutscene:59`, `sb_CheckVoicePlaying:9` · Basis: byte-verified C source
+Machine: [Wedding cutscene (KIRCHE_HOCHZEIT)](machines/cutscenes/cut-hochzeit-cutscene.md) · Evidence: `GOLDTL 0x004e2090`, `GOLDTL 0x00423460`, `cut_PlayHochzeitCutscene:59`, `sb_IsSamplePlaying:9` · Basis: byte-verified C source
 
 ### Loading shuffles the alchemist pool in its current order
 
@@ -724,7 +724,7 @@ Machine: [AI move in the Wirtshaus dice game (ai_EvalBlackjackAction)](machines/
 
 The sound cache tries to evict the oldest sample by detaching it from the voices that use it, but the test written as (flags | 0x10) != 0 is always true. The search gives up as soon as any voice uses the sample, and the detaching line after it never runs.
 
-Machine: [Sound effect sample bank](machines/audio/sb-sample-bank.md) · Evidence: `sb_FindOldestUnusedSample:51`, `sb_FindOldestUnusedSample:55` · Basis: byte-verified C source
+Machine: [Sound effect sample bank](machines/audio/sb-sample-bank.md) · Evidence: `sb_GetLruEntry:51`, `sb_GetLruEntry:55` · Basis: byte-verified C source
 
 ### A copy protection check that never runs
 

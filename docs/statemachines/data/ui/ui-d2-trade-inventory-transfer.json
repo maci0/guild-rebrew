@@ -313,7 +313,7 @@
         "d2_DispatchTutorialInput",
         "cm_SendSellObjekt",
         "d2_ShowStatusBanner",
-        "sb_PlayVoice"
+        "sb_PlayByName"
       ],
       "doc": "Every free cart unloads its picked cargo, as much as the storage holds. Price per unit: 0 in the own building, 0.9 times the season price at the market, season price times the building factor (float +0x49) elsewhere, and the season price of the counter town for import and export. If the lucky bonus would add at least one currency unit, the price is multiplied, banner 0xed shows the extra gain and a voice plays. The tutorial can veto each good (events 0x28 in stall mode, 0x26 in cart mode).",
       "src": "0x005bc240"

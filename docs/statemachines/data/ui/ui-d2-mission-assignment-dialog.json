@@ -20,7 +20,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "sb_CheckVoicePlaying(sound) after the loop."
+      "doc": "sb_IsSamplePlaying(sound) after the loop."
     },
     {
       "name": "close_requested",
@@ -41,7 +41,7 @@
       "role": "output",
       "type": "bool",
       "init": 0,
-      "doc": "sb_StopVoice(sound, 0x19) was called."
+      "doc": "sb_Stop(sound, 0x19) was called."
     }
   ],
   "events": [
@@ -137,8 +137,8 @@
       ],
       "calls": [
         "d2_DestroyForm",
-        "sb_CheckVoicePlaying",
-        "sb_StopVoice"
+        "sb_IsSamplePlaying",
+        "sb_Stop"
       ],
       "doc": "The sheet is removed. If the spoken briefing is still playing it is faded out.",
       "src": "d2_ShowMissionBriefingDialog:31"

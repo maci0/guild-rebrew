@@ -47,7 +47,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "sb_CheckVoicePlaying reports the voice as playing."
+      "doc": "sb_IsSamplePlaying reports the voice as playing."
     },
     {
       "name": "keep",
@@ -68,7 +68,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "sb_PrepareVoice returned a voice."
+      "doc": "sb_GetHandle returned a voice."
     },
     {
       "name": "idle",
@@ -114,10 +114,10 @@
         "idle = 0"
       ],
       "calls": [
-        "sb_PrepareVoice",
-        "d3snd_SetVoiceFlag0x10",
-        "sb_SetVoiceVolume",
-        "sb_SetVoiceLoopCount",
+        "sb_GetHandle",
+        "sb_LockSample",
+        "sb_SetVolume",
+        "sb_SetLoopCount",
         "d3snd_Play",
         "d3snd_CalcPanning"
       ],
@@ -130,8 +130,8 @@
       "event": "update",
       "guard": "!in_scene && !keep",
       "calls": [
-        "sb_StopVoice",
-        "d3snd_SetVoiceFlag0x10"
+        "sb_Stop",
+        "sb_LockSample"
       ],
       "doc": "The player is in another scene (for example went indoors), so the sound is cut and its voice given back.",
       "src": "d3snd_MotionUpdate:16"
@@ -142,7 +142,7 @@
       "event": "update",
       "guard": "!in_scene",
       "calls": [
-        "sb_StopVoice"
+        "sb_Stop"
       ],
       "doc": "The player is in another scene. The sound is cut but the voice stays with the source.",
       "src": "d3snd_MotionUpdate:16"
@@ -153,9 +153,9 @@
       "event": "update",
       "guard": "!audible && !keep",
       "calls": [
-        "sb_SetVoiceVolume",
-        "sb_StopVoice",
-        "d3snd_SetVoiceFlag0x10"
+        "sb_SetVolume",
+        "sb_Stop",
+        "sb_LockSample"
       ],
       "doc": "The camera moved out of earshot, so the sound is stopped and its voice given back.",
       "src": "d3snd_CalcVolume:52"
@@ -166,8 +166,8 @@
       "event": "update",
       "guard": "!audible",
       "calls": [
-        "sb_SetVoiceVolume",
-        "sb_StopVoice"
+        "sb_SetVolume",
+        "sb_Stop"
       ],
       "doc": "The camera moved out of earshot. The sound is stopped but the voice is kept.",
       "src": "d3snd_CalcVolume:52"
@@ -181,7 +181,7 @@
         "idle = 0"
       ],
       "calls": [
-        "sb_SetVoiceVolume",
+        "sb_SetVolume",
         "d3snd_CalcPanning"
       ],
       "doc": "The sound keeps playing and follows the camera: louder when near, panned to its side.",
@@ -196,7 +196,7 @@
         "idle = 1"
       ],
       "calls": [
-        "sb_SetVoiceVolume",
+        "sb_SetVolume",
         "d3snd_Play",
         "d3snd_CalcPanning"
       ],
@@ -233,7 +233,7 @@
         "idle = 0"
       ],
       "calls": [
-        "sb_SetVoiceVolume",
+        "sb_SetVolume",
         "d3snd_Play"
       ],
       "doc": "The source is audible again and its kept one-shot voice is restarted (with the replay field set only hold flag 8 is cleared instead of calling d3snd_Play).",
@@ -245,7 +245,7 @@
       "event": "update",
       "guard": "in_scene && audible",
       "calls": [
-        "sb_SetVoiceVolume"
+        "sb_SetVolume"
       ],
       "doc": "The source is audible again. The kept voice gets its volume back. A looping kept voice that was stopped is not restarted by this code (d3snd_CalcVolume:30 requires playbackControl 0), and the keep flag blocks the idle release, so it stays silent while it holds the voice.",
       "src": "d3snd_CalcVolume:29"

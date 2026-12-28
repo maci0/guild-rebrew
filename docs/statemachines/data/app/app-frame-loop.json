@@ -282,7 +282,7 @@
         "d3_DrawSelectionBox",
         "d3snd_MotionUpdate",
         "d3sndw_WaterUpdate",
-        "sb_UpdateVoices"
+        "sb_SampleWatcher"
       ],
       "doc": "Characters moved, weather and sound were updated.",
       "src": "main_RunFrameLoop:149"

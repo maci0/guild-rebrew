@@ -240,10 +240,10 @@
     "reason": "Unlinks one voice from the tracked voice list, clears its flag 0x10 and frees the node."
   },
   {
-    "functions": ["d3snd_Shutdown"],
+    "functions": ["sb_Exit"],
     "verdict": "part-of",
     "machine": "msx-wave-driver",
-    "reason": "Releases all sample banks, frees the sb_Voices pool and releases the wave driver through msx_ReleaseWaveDriver, clearing sb_WaveDriver."
+    "reason": "Releases all sample banks, frees the sb_Voices pool and releases the wave driver through sfx_CloseDigOutput, clearing sb_WaveDriver."
   },
   {
     "functions": ["d3snd_StopTrackedVoices"],
@@ -352,7 +352,7 @@
     "reason": "Appends a new named set to the bank description and raises sbs_BankCount."
   },
   {
-    "functions": ["sbs_FreeSampleBank"],
+    "functions": ["sbs_DeleteVariation"],
     "verdict": "part-of",
     "machine": "runtime-sbs-bank-edits",
     "reason": "Removes one named set with its samples, or every set when no name is given, raising sbs_BankCount per removal."
@@ -364,13 +364,13 @@
     "reason": "Creates sbs_BankManager from a sample list file, reading the root samples and then every set with its variations."
   },
   {
-    "functions": ["sbs_RemoveSetSamples"],
+    "functions": ["sbs_DeleteSampleFromVariation"],
     "verdict": "part-of",
     "machine": "runtime-sbs-bank-edits",
     "reason": "Removes one named sample or all samples of a set, subtracting their sizes and raising sbs_BankCount."
   },
   {
-    "functions": ["sbs_UnloadSoundBanks"],
+    "functions": ["sbs_DeleteSample"],
     "verdict": "part-of",
     "machine": "runtime-sbs-bank-edits",
     "reason": "Removes one named root sample or all root samples of the bank description, raising sbs_BankCount per removal."
@@ -630,7 +630,7 @@
     "functions": ["sb_LoadEntry"],
     "verdict": "machine",
     "machine": "sb-sample-bank",
-    "reason": "Loads a sample's or variation group's sound data on demand, calling sb_EnsureSampleMemory when the budget is short and stamping last_play_tick."
+    "reason": "Loads a sample's or variation group's sound data on demand, calling sb_FreeMem when the budget is short and stamping last_play_tick."
   },
   {
     "functions": ["sb_LoadSampleBank"],

@@ -42,7 +42,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | frame | `storm != 0 && (roll300 \|\| (storm == 3 && roll100))` | Flash | Lightning strikes: a 1 in 300 chance per frame in any storm hour, plus 1 in 100 at storm level 3. A strike during a flash restarts it. | `elapsed = 0`<br>`length = 8`<br>`thunder++` | `gm_RandomMod` `sb_PlayVoice` | `d3_UpdateLightningAndThunder:17` |
+| 0 | any state | frame | `storm != 0 && (roll300 \|\| (storm == 3 && roll100))` | Flash | Lightning strikes: a 1 in 300 chance per frame in any storm hour, plus 1 in 100 at storm level 3. A strike during a flash restarts it. | `elapsed = 0`<br>`length = 8`<br>`thunder++` | `gm_RandomMod` `sb_PlayByName` | `d3_UpdateLightningAndThunder:17` |
 | 1 | Flash | tick | `elapsed + 1 >= length` | No flash | The flash length has passed. The next daylight update unfreezes the lighting. | `elapsed = length` |  | `d3_UpdateDaylightPhase:48` |
 | 2 | Flash | tick |  | Flash | The flash still lights up the sky and the town. | `elapsed++` |  | `d3_UpdateDaylightPhase:48` |
 | 3 | No flash | tick |  | No flash | No flash is running, so time passing changes nothing. |  |  | `d3_UpdateDaylightPhase:48` |

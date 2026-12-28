@@ -131,8 +131,8 @@ int io_AppendText(void*, ...);
 void io_FormatTextBuffer(void*, int, ...);
 int d3_SelectSceneContext(int, int);
 void* plt_FindRecordById(void*, int);
-void sb_PlayVoice(int, char*, int, int, int, int, int);
-void* sb_PrepareVoice(int, void*);
+void sb_PlayByName(int, char*, int, int, int, int, int);
+void* sb_GetHandle(int, void*);
 
 /* --- he_EventShutdownPostFreeNoop.c --- */
 #if !defined(REBREW_GOLD) || defined(REBREW_GOLDDE)
@@ -2374,7 +2374,7 @@ void he_RunTransport(char* action)
 			scratch.building_id = *(int*) (r + 1);
 			cm_RequestSysMessage(4, &scratch.building_id);
 			if ((d2_VisitedBuilding) == r || (d2_InteriorBuilding) == r) {
-				sb_PlayVoice((d3snd_CartSampleBank), "Karrenrumpeln_r", 1, 0x3f, 0x7f, 0, 0);
+				sb_PlayByName((d3snd_CartSampleBank), "Karrenrumpeln_r", 1, 0x3f, 0x7f, 0, 0);
 			}
 			((HE_ACTION_RECORD*) action)->pending_command_id = cm_SendSetHE(3, action);
 			return;
@@ -2600,7 +2600,7 @@ void he_RunReparatur(char* e)
 
 void d2_CenterDialogWindows(int);
 void d2_HighlightSelectedControl(int);
-void sb_StopVoice(void*, int);
+void sb_Stop(void*, int);
 int cut_RemoveParticipant(int, int);
 void d2_EnterBuildingObjekt(char* buildingRecord, int objektId, char* entryText);
 void io_ClearInputState(void);
@@ -2708,7 +2708,7 @@ void he_RunMessageBox(char* e)
 		d2_SetForm(*(int*) (*(int*) (e + 0x74) + 8), 0);
 		io_AppendText(str_fmt_s, *(int*) (e + 0x7c));
 		if (gm_InWorldHud != 2) {
-			sb_PlayVoice((int) d3snd_SystemSampleBank, "NeueMessage_s_01", 1, 0x3f, 0x7f, 0, 0);
+			sb_PlayByName((int) d3snd_SystemSampleBank, "NeueMessage_s_01", 1, 0x3f, 0x7f, 0, 0);
 		}
 		if (((HE_ACTION_RECORD*) e)->f_f0.u8 & 8) {
 			d2_HighlightSelectedControl(*(int*) (e + 0x74));
@@ -2841,7 +2841,7 @@ void he_RunMessageBox(char* e)
 					}
 				}
 				if ((((HE_ACTION_RECORD*) e)->f_f0.u8 & 0x10) && ((HE_ACTION_RECORD*) e)->f_ec != 0) {
-					sb_StopVoice(*(void**) (e + 0xec), 0);
+					sb_Stop(*(void**) (e + 0xec), 0);
 					((HE_ACTION_RECORD*) e)->f_ec = 0;
 				}
 				if (((HE_ACTION_RECORD*) e)->f_f0.u8 & 0x40) {
@@ -2876,7 +2876,7 @@ void he_RunMessageBox(char* e)
 				d2_EnterBuildingObjekt(rec, ((HE_ACTION_RECORD*) e)->f_b4.s32, e + 0xbc);
 			}
 			if ((((HE_ACTION_RECORD*) e)->f_f0.u8 & 0x10) && ((HE_ACTION_RECORD*) e)->f_ec != 0) {
-				sb_StopVoice(*(void**) (e + 0xec), 0);
+				sb_Stop(*(void**) (e + 0xec), 0);
 				((HE_ACTION_RECORD*) e)->f_ec = 0;
 			}
 			if (((HE_ACTION_RECORD*) e)->f_f0.u8 & 0x40) {
@@ -2903,7 +2903,7 @@ void he_RunMessageBox(char* e)
 	case -2:
 	case -1:
 		if ((((HE_ACTION_RECORD*) e)->f_f0.u8 & 0x10) && ((HE_ACTION_RECORD*) e)->f_ec != 0) {
-			sb_StopVoice(*(void**) (e + 0xec), 0);
+			sb_Stop(*(void**) (e + 0xec), 0);
 			((HE_ACTION_RECORD*) e)->f_ec = 0;
 		}
 		goto exit_clear;
@@ -4219,7 +4219,7 @@ void he_RunSabotage(HE_ACTION_RECORD* action)
 				break;
 			}
 			if ((((unsigned char*) &(action)->f_c0)[2]) == 0 && d3_CurrentContextIndex == 0) {
-				voice = (int) sb_PrepareVoice(0, "Explosion");
+				voice = (int) sb_GetHandle(0, "Explosion");
 				if (voice != 0) {
 					d3snd_PlayOnce(voice, building->scene_object.p, 0x6b, 12200.0f);
 				}
@@ -6175,20 +6175,20 @@ void he_RunMeisterPruefungMsg(char* u)
 			n = gm_MapEntityStatRange(h->occupation_code.u8);
 			if (h->gender.c == 0) {
 				if (n <= 0xc) {
-					r = (int) sb_FindBankByName((int) "BERUF_TRAINING_SPIELER_MAENNLICH");
+					r = (int) sb_GetSampleBankHandle((int) "BERUF_TRAINING_SPIELER_MAENNLICH");
 					d3snd_QueueSound(-8, r, "BERUF_TRAINING_SPIELER_MAENNLICH", n - 1, 0);
 				}
 				else {
-					r = (int) sb_FindBankByName((int) "ADDON_BERUF_TRAINING_SPIELER_MAENNLICH");
+					r = (int) sb_GetSampleBankHandle((int) "ADDON_BERUF_TRAINING_SPIELER_MAENNLICH");
 					d3snd_QueueSound(-8, r, "BERUF_TRAINING_SPIELER_MAENNLICH", n - 0xd, 0);
 				}
 			}
 			else if (n <= 0xc) {
-				r = (int) sb_FindBankByName((int) "BERUF_TRAINING_SPIELER_WEIBLICH");
+				r = (int) sb_GetSampleBankHandle((int) "BERUF_TRAINING_SPIELER_WEIBLICH");
 				d3snd_QueueSound(-8, r, "BERUF_TRAINING_SPIELER_WEIBLICH", n - 1, 0);
 			}
 			else {
-				r = (int) sb_FindBankByName((int) "ADDON_BERUF_TRAINING_SPIELER_WEIBLICH");
+				r = (int) sb_GetSampleBankHandle((int) "ADDON_BERUF_TRAINING_SPIELER_WEIBLICH");
 				d3snd_QueueSound(-8, r, "BERUF_TRAINING_SPIELER_WEIBLICH", n - 0xd, 0);
 			}
 			io_AppendText((char*) (0x159a), h->entity_index.u16, lvl + 0x1556, n + text, 4);
@@ -6332,26 +6332,26 @@ void he_RunMeisterBestanden(int action)
 		x = gm_MapEntityStatRange(*(unsigned char*) (action + 0xb0));
 		statIndex = gm_GetOppositeStatIndex(*(unsigned char*) (action + 0xb0)) + 1;
 		sprintf(name, "brk_%02i", x);
-		exam_passed_bank = (int) sb_FindBankByName((int) "BERUF_BESTANDEN");
+		exam_passed_bank = (int) sb_GetSampleBankHandle((int) "BERUF_BESTANDEN");
 		if (x > 12) {
 			if (!ent->gender.c) {
-				profession_names_bank = (int) sb_FindBankByName((int) "ADDON_BERUF_LISTE_MAENNLICH");
+				profession_names_bank = (int) sb_GetSampleBankHandle((int) "ADDON_BERUF_LISTE_MAENNLICH");
 			}
 			else {
-				profession_names_bank = (int) sb_FindBankByName((int) "ADDON_BERUF_LISTE_WEIBLICH");
+				profession_names_bank = (int) sb_GetSampleBankHandle((int) "ADDON_BERUF_LISTE_WEIBLICH");
 			}
-			building_names_bank = (int) sb_FindBankByName((int) "ADDON_GEBAEUDE_LISTE");
-			guild_signature_bank = (int) sb_FindBankByName((int) "ADDON_BERUFE_VEREINIGUNG_UNTERSCHRIFT");
+			building_names_bank = (int) sb_GetSampleBankHandle((int) "ADDON_GEBAEUDE_LISTE");
+			guild_signature_bank = (int) sb_GetSampleBankHandle((int) "ADDON_BERUFE_VEREINIGUNG_UNTERSCHRIFT");
 		}
 		else {
 			if (!ent->gender.c) {
-				profession_names_bank = (int) sb_FindBankByName((int) "BERUF_LISTE_MAENNLICH");
+				profession_names_bank = (int) sb_GetSampleBankHandle((int) "BERUF_LISTE_MAENNLICH");
 			}
 			else {
-				profession_names_bank = (int) sb_FindBankByName((int) "BERUF_LISTE_WEIBLICH");
+				profession_names_bank = (int) sb_GetSampleBankHandle((int) "BERUF_LISTE_WEIBLICH");
 			}
-			building_names_bank = (int) sb_FindBankByName((int) "GEBAEUDE_LISTE");
-			guild_signature_bank = (int) sb_FindBankByName((int) "BERUFE_VEREINIGUNG_UNTERSCHRIFT");
+			building_names_bank = (int) sb_GetSampleBankHandle((int) "GEBAEUDE_LISTE");
+			guild_signature_bank = (int) sb_GetSampleBankHandle((int) "BERUFE_VEREINIGUNG_UNTERSCHRIFT");
 		}
 		if (statIndex < 3) {
 			d3snd_QueueSound(-7, 0, "FanfarePositivKurz", -1, 0);
@@ -11101,14 +11101,14 @@ void he_RunEvtBrand(char* action)
 				if (e->scene_object.s32 != 0) {
 					d3_SelectSceneContext(0, 1);
 					if (action[0xb4] == 1) {
-						r = sb_PrepareVoice(0, "Brand_l");
+						r = sb_GetHandle(0, "Brand_l");
 						if (r != 0 &&
 							(r = (char*) d3snd_AttachSoundH((int) r, e->scene_object.s32, 0x6b, 2200.0f)) != 0) {
 							d3snd_Play((int) r, 0, 0, 0);
 						}
 					}
 					else if (action[0xb4] == 0) {
-						r = sb_PrepareVoice(0, "Stichflamme_s");
+						r = sb_GetHandle(0, "Stichflamme_s");
 						if (r != 0) {
 							d3snd_PlayOnce((int) r, (char*) e->scene_object.s32, 0x6b, 2200.0f);
 						}

@@ -22,7 +22,7 @@ prefix is attested. A `fio_` infix identifies module file I/O, as in
 | `rndm_`, `rndu_`, `rndv_` | Random event handlers, inventory helper, and dispatch |
 | `d2_`, `d3_`, `d3q_`, `txt_`, `lc_`, `rd_` | UI, renderer, scene quadtree, text, location, records |
 | `sv_`, `io_`, `init_`, `main_`, `nt_`, `ob_`, `gs_`, `am_` | Client state, I/O, startup, main loop, network, objects, court, method registry |
-| `evt_`, `ecmd_`, `hst_`, `msx_`, `sb_`, `sbs_`, `d3snd_` | Event scripts, event commands, script host, MSX audio, sample banks, D3 sound |
+| `evt_`, `ecmd_`, `hst_`, `msx_`, `sfx_`, `sb_`, `sbs_`, `d3snd_` | Event scripts, event commands, script host, MSX, sound effects, sample banks, D3 sound |
 
 Asset/config prefixes are not automatically function prefixes.
 
@@ -34,7 +34,8 @@ Prefix witnesses in the current source tree:
 | `ecmd_` | `src/Develop/Units/script/commands_d3.c`, diagnostic naming `ecmd_LoadScene` and the base command catalog |
 | `hst_` | `src/Develop/DieGildeAddOn/game/hst_text.c`, diagnostic naming `hst_ParseText_Fake_1st_Pass` (`hst_ParseCommandline_1st_Pass`) |
 | `msx_` | `src/Develop/Units/Msx/msx.c`, assertion path `D:\develop\units\Msx\msx.c`; attests the unit, not a function spelling |
-| `sbs_` | `sbs:CreateSB` witness for `sbs_CreateSB`; definition in `src/Develop/Units/sb/sb.c` |
+| `sb_`, `sbs_` | Base `Units/sfx/sb.c`. Gold retains the sample-bank call sequence and the `sbs:CreateSB` diagnostic. |
+| `sfx_` | Base `Units/sfx/sfx.c`. Compare handle checks, arguments and callers against Gold's Miles imports. |
 | `d3snd_`, `d3sndw_` | Base `Units/d3_sound/d3sound.c` and Gold allocation tags `d3snd_Init` and `d3sndw_Init` |
 | `tr_` | Base `Units/tracker/tracker.c`; Gold retains the trace buffer lifecycle, record stride and validation checks |
 | `d3q_` | German base v1.01 `gilde.dbg` names all eleven routines in `Units/d3/d3_quad.c`. Gold retains their order and call relationships. |
@@ -115,6 +116,10 @@ byte verdict. [Source layout](source-layout.md) owns placement guidance.
 
 When an included declaration is guarded by a temporary macro, review the
 matching `#define` and `#undef` together after a rename.
+
+Update affected [atlas descriptions and evidence](statemachines/AUTHORING.md)
+with source renames and moves. Run `bun run refs`, `bun run check`, and
+`bun run build` in `tools/fsm-atlas`. Commit the atlas changes with the source.
 
 Keep the current identifier when its rename changes the raw link. Record the
 attested spelling, backing storage or definition, and the observed drift in

@@ -183,7 +183,7 @@
         "last = frame"
       ],
       "calls": [
-        "sb_PrepareVoice",
+        "sb_GetHandle",
         "d3snd_PlayOnce"
       ],
       "src": "ch_PlayFootstepSound:51",
@@ -200,7 +200,7 @@
         "last = frame"
       ],
       "calls": [
-        "sb_PrepareVoice",
+        "sb_GetHandle",
         "d3snd_PlayOnce"
       ],
       "src": "ch_PlayFootstepSound:28",
@@ -219,7 +219,7 @@
     }
   ],
   "notes": [
-    "The voice counter only grows when sb_PrepareVoice returned a voice (ch_PlayFootstepSound:53).",
+    "The voice counter only grows when sb_GetHandle returned a voice (ch_PlayFootstepSound:53).",
     "The sound plays at volume 0x28 with range 500.0.",
     "ch_WalkOnPath58 contains an inlined copy of this logic (0x0040ae09 onward)."
   ]

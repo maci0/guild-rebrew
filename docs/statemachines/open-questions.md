@@ -2370,11 +2370,11 @@ instruction, and edition differences.
 
 ### [Miles Sound System startup flag](machines/audio/msx-ail-lifecycle.md)
 
-- msx_CloseAllWaveDrivers walks all 4 entries of msx_WaveDrivers and returns -1 when any msx_ReleaseWaveDriver fails. msx_CloseAllStreams closes every nonzero entry of msx_StreamHandles for every open driver.
+- sfx_CloseAllDigOutputs walks all 4 entries of sfx_pOutputDevs and returns -1 when any sfx_CloseDigOutput fails. sfx_CloseAllStreams closes every nonzero entry of sfx_ppStreams for every open driver.
 
 ### [Music drivers and update thread](machines/audio/music-driver-lifecycle.md)
 
-- msx_ShutdownDrivers calls msx_CloseAllStreams only when the track driver is open.
+- msx_ShutdownDrivers calls sfx_CloseAllStreams only when the track driver is open.
 - msx_ShutdownDrivers does not wait for the thread. The thread may still be inside msx_UpdateTracks while the drivers are released; msx_UpdateTracks returns at once when msx_TrackDriver is 0.
 - After a failed init no thread exists, so nothing deletes the critical section.
 
@@ -2425,23 +2425,23 @@ instruction, and edition differences.
 ### [Sample handle slot](machines/audio/msx-sample-handle.md)
 
 - The playing and stopped states are AIL's. The game keeps only the handle table.
-- msx_StartSamplePlayback is the GOLD build's twin of msx_StartSample (it calls msx_FindSampleHandleIndex). msx_StartSamplePlayback: GOLD 0x0042bd30 and GOLDDE 0x0042bd30. msx_StartSample: GOLDTL 0x0042a7f0 and GOLDDETL 0x00425020.
-- msx_ReleaseWaveDriverSamples (GOLDTL 0x0042a700, RELOC) and msx_ReleaseAllWaveSamples (0x0042a760, RELOC) walk the handle table of one driver or of every open driver up to its sample_handle_limit and call msx_ReleaseSampleHandle for each nonzero entry, so every recorded handle takes the release transition. msx_ReleaseWaveDriver (msx_ReleaseWaveDriver:10) instead frees the driver's whole handle table after AIL_waveOutClose without calling AIL_release_sample_handle per handle. They return -1 when the system is not initialised, the driver is unknown, or any single release returned -1, otherwise 0.
+- sfx_StartSample is the GOLD build's twin of sfx_StartSample (it calls getSampleSlotByHandle). sfx_StartSample: GOLD 0x0042bd30 and GOLDDE 0x0042bd30. sfx_StartSample: GOLDTL 0x0042a7f0 and GOLDDETL 0x00425020.
+- msx_ReleaseWaveDriverSamples (GOLDTL 0x0042a700, RELOC) and sfx_DestroyAllSamples (0x0042a760, RELOC) walk the handle table of one driver or of every open driver up to its sample_handle_limit and call sfx_DestroySample for each nonzero entry, so every recorded handle takes the release transition. sfx_CloseDigOutput (sfx_CloseDigOutput:10) instead frees the driver's whole handle table after AIL_waveOutClose without calling AIL_release_sample_handle per handle. They return -1 when the system is not initialised, the driver is unknown, or any single release returned -1, otherwise 0.
 
 ### [Sample voice playback](machines/audio/voice-playback.md)
 
-- Every function returns early when sb_WaveDriver is 0. sb_AllocVoice then returns the shared sb_DummyVoice and sb_CheckVoicePlaying returns 1.
-- sb_UpdateVoices returns before the per voice loop when sb_SampleFadeDuration is 0, so repeats and end callbacks also stop in that case.
-- No writer of flag mask 0x10 was found under src/Develop. sb_PreparePrioritizedVoice and sb_PlayPrioritizedVoice set mask 4.
-- playing_query is declared for sb_CheckVoicePlaying, which only reads the AIL status. The simulator does not update it.
-- sb_SetVoiceLoopCount stores loop_count and forwards it to msx_SetSampleLoopCount without a range check.
-- sb_AllocVoice takes any voice whose AIL status is not 4 and whose mask 0x10 is clear, so a halted voice (after sb_ResetVoice) or an allocated voice that was never started can also be handed out again (sb_AllocVoice:12).
-- A halted voice is not status 4 either, so sb_UpdateVoices treats it like a finished one: its repeat runs when the repeat test passes, otherwise its callback is called (sb_UpdateVoices:61-80). The halted state does not model that.
+- Every function returns early when sb_WaveDriver is 0. sb_GetFreePlaybackHandle then returns the shared sb_DummyHPLAYBACK and sb_IsSamplePlaying returns 1.
+- sb_SampleWatcher returns before the per voice loop when sb_SampleFadeDuration is 0, so repeats and end callbacks also stop in that case.
+- No writer of flag mask 0x10 was found under src/Develop. sb_GetHandleFromVariation and sb_PlayPrioritizedVoice set mask 4.
+- playing_query is declared for sb_IsSamplePlaying, which only reads the AIL status. The simulator does not update it.
+- sb_SetLoopCount stores loop_count and forwards it to sfx_SetSampleLoopCount without a range check.
+- sb_GetFreePlaybackHandle takes any voice whose AIL status is not 4 and whose mask 0x10 is clear, so a halted voice (after sb_ResetVoice) or an allocated voice that was never started can also be handed out again (sb_GetFreePlaybackHandle:12).
+- A halted voice is not status 4 either, so sb_SampleWatcher treats it like a finished one: its repeat runs when the repeat test passes, otherwise its callback is called (sb_SampleWatcher:61-80). The halted state does not model that.
 - sb_StopAllVoices with a nonzero duration is modelled in voice-stop-all-fade.
 
-### [sb_StartVoice start sequence](machines/audio/voice-start.md)
+### [sb_Play start sequence](machines/audio/voice-start.md)
 
-- sb_StartVoice is the GOLD build's copy of this function (GOLD 0x00427110, its C body uses goto exits). Disassembled natively, it has exactly the GOLDTL sb_StartVoice instruction sequence (371 bytes) with relocated addresses; GOLD names the callees msx_SetSampleVolume, msx_SetSamplePan, msx_SetSampleLoopCount and msx_StartSamplePlayback.
+- sb_Play is the GOLD build's copy of this function (GOLD 0x00427110, its C body uses goto exits). Disassembled natively, it has exactly the GOLDTL sb_Play instruction sequence (371 bytes) with relocated addresses; GOLD names the callees sfx_SetSampleVolume, sfx_SetSamplePan, sfx_SetSampleLoopCount and sfx_StartSample.
 
 ### [Sound and music overview](machines/audio/audio-overview.md)
 
@@ -2449,23 +2449,23 @@ instruction, and edition differences.
 
 ### [Sound effect sample bank](machines/audio/sb-sample-bank.md)
 
-- The model follows one bank. sb_FindOldestUnusedSample picks the loaded sample with the lowest last_play_tick across all banks, so an eviction may hit another bank than the one being loaded.
-- sb_FindOldestUnusedSample tests (voice->playback_flags | 0x10) != 0 (sb_FindOldestUnusedSample:51), which is always true: once any voice points at the chosen sample the search gives up and returns 0 without trying the next oldest sample, and the following voice->sample = 0 (sb_FindOldestUnusedSample:55) is never reached. The C is RELOC in all three editions, so the native code does the same.
-- sb_LoadEntry allocates the sound data even when sb_EnsureSampleMemory fails (sb_LoadEntry:25 for single samples, sb_LoadEntry:72 for variation groups), so MemUsed can exceed sb_MaxSampleMemory. For a variation group the -1 from sb_EnsureSampleMemory becomes the return value although the data was loaded (sb_LoadEntry:73), so sb_StartVoice fails and that first play is silent; the next start finds the data in memory.
-- sb_FindBankByPath matches with strstr on the stored full path, so a short name that is part of another loaded bank's path returns that bank and raises its count.
-- sb_ReleaseSampleBank returns -1 when MemUsed is 0 or the handle is 0; with a loaded bank MemUsed includes its record, so this only catches null handles.
+- The model follows one bank. sb_GetLruEntry picks the loaded sample with the lowest last_play_tick across all banks, so an eviction may hit another bank than the one being loaded.
+- sb_GetLruEntry tests (voice->playback_flags | 0x10) != 0 (sb_GetLruEntry:51), which is always true: once any voice points at the chosen sample the search gives up and returns 0 without trying the next oldest sample, and the following voice->sample = 0 (sb_GetLruEntry:55) is never reached. The C is RELOC in all three editions, so the native code does the same.
+- sb_LoadEntry allocates the sound data even when sb_FreeMem fails (sb_LoadEntry:25 for single samples, sb_LoadEntry:72 for variation groups), so MemUsed can exceed sb_MaxSampleMemory. For a variation group the -1 from sb_FreeMem becomes the return value although the data was loaded (sb_LoadEntry:73), so sb_Play fails and that first play is silent; the next start finds the data in memory.
+- sb_GetSampleBankByFilename matches with strstr on the stored full path, so a short name that is part of another loaded bank's path returns that bank and raises its count.
+- sb_UnloadSampleBank returns -1 when MemUsed is 0 or the handle is 0; with a loaded bank MemUsed includes its record, so this only catches null handles.
 - GOLD keeps the loader as sb_LoadSampleBank (0x00426950) with the same body; GOLDDETL has sb_LoadSampleBank at 0x0041fc40.
 
 ### [Stop all voices with fade](machines/audio/voice-stop-all-fade.md)
 
 - During the fade the code sets the volume to elapsed / sb_StopAllFadeDuration * vol, which rises from 0 to vol. The body is RELOC matched, so this is what the game does.
-- Only voices playing when sb_StopAllVoices is called get fade_start_tick = now. A sound started during the global stop keeps its older fade_start_tick, so it is usually past the duration and ends on the next update (sb_UpdateVoices:96-105).
-- sb_UpdateVoices checks sb_VoicesFadingOut before sb_SampleFadeDuration, so this mode also runs when the normal fade duration is 0.
+- Only voices playing when sb_StopAllVoices is called get fade_start_tick = now. A sound started during the global stop keeps its older fade_start_tick, so it is usually past the duration and ends on the next update (sb_SampleWatcher:96-105).
+- sb_SampleWatcher checks sb_VoicesFadingOut before sb_SampleFadeDuration, so this mode also runs when the normal fade duration is 0.
 
 ### [Stream handle slot](machines/audio/msx-stream-handle.md)
 
-- msx_CloseWaveStreams closes every stream of one driver and msx_CloseAllStreams every stream of every driver. Both return -1 when any close fails.
-- msx_ReleaseWaveDriver (msx_ReleaseWaveDriver:14) frees a driver's whole stream table after AIL_waveOutClose without calling msx_CloseStream, so handles still in the table are dropped without AIL_close_stream. msx_ShutdownDrivers calls msx_CloseAllStreams before releasing the track driver (msx_ShutdownDrivers:5), but not before releasing the ambient driver.
+- msx_CloseWaveStreams closes every stream of one driver and sfx_CloseAllStreams every stream of every driver. Both return -1 when any close fails.
+- sfx_CloseDigOutput (sfx_CloseDigOutput:14) frees a driver's whole stream table after AIL_waveOutClose without calling sfx_CloseStream, so handles still in the table are dropped without AIL_close_stream. msx_ShutdownDrivers calls sfx_CloseAllStreams before releasing the track driver (msx_ShutdownDrivers:5), but not before releasing the ambient driver.
 
 ### [Track group active flag and score](machines/audio/music-group-score.md)
 
@@ -2475,8 +2475,8 @@ instruction, and edition differences.
 ### [Voice timed repeat](machines/audio/voice-repeat-timer.md)
 
 - loop_count counts down to 1, at which point the repeat stops. A loop_count of 0 is never decremented and repeats forever.
-- If the restart fails (sb_StartVoice returns -1 before sb_StartVoice:80), repeat_start_tick keeps its old value, so every later update retries and decrements loop_count again until it reaches 1 (sb_UpdateVoices:66-71).
-- A voice with flag mask 4 gets repeat_interval 0 from sb_StartVoice, so it never repeats this way.
+- If the restart fails (sb_Play returns -1 before sb_Play:80), repeat_start_tick keeps its old value, so every later update retries and decrements loop_count again until it reaches 1 (sb_SampleWatcher:66-71).
+- A voice with flag mask 4 gets repeat_interval 0 from sb_Play, so it never repeats this way.
 - The comparison is unsigned in the code.
 
 ### [Wave driver slot](machines/audio/msx-wave-driver.md)
@@ -2488,7 +2488,7 @@ instruction, and edition differences.
 - The record is a PCM wave format: tag 1, channels, rate, bytes per second, block align, bits per sample (sfx_OpenDigOutput:20 to sfx_OpenDigOutput:27).
 - The two table allocations (0x0042a207, 0x0042a22b) are not checked for failure: the native code stores the results and zero fills both blocks right away with rep stos (0x0042a24a, 0x0042a284). m_alloc returns 0 when the allocator is not set up or the size is 0; with a limit of 0 the fills write nothing and the tables stay null.
 - Preference number 1 is DIG_MIXER_CHANNELS in the public Miles headers. The binary itself does not name it.
-- Slot count checked in GOLDTL: msx_FindFreeWaveDriver 0x0042b100 loops while the index is below 0x10 over 0x006b7ed0, and msx_ReacquireAllWaveDrivers 0x0042a460 steps a pointer by 4 up to 0x006b7f10, so the table has 16 entries; msx.h declares msx_WaveDrivers[16].
+- Slot count checked in GOLDTL: msx_FindFreeWaveDriver 0x0042b100 loops while the index is below 0x10 over 0x006b7ed0, and sfx_ReacquireAllDigOutputs 0x0042a460 steps a pointer by 4 up to 0x006b7f10, so the table has 16 entries; msx.h declares sfx_pOutputDevs[16].
 
 ### [Action completion callback latch](machines/characters/ch-action-completion-latch.md)
 
@@ -2611,7 +2611,7 @@ instruction, and edition differences.
 
 ### [Footstep sound latch](machines/characters/ch-footstep-sound.md)
 
-- The voice counter only grows when sb_PrepareVoice returned a voice (ch_PlayFootstepSound:53).
+- The voice counter only grows when sb_GetHandle returned a voice (ch_PlayFootstepSound:53).
 - The sound plays at volume 0x28 with range 500.0.
 - ch_WalkOnPath58 contains an inlined copy of this logic (0x0040ae09 onward).
 
@@ -3788,7 +3788,7 @@ instruction, and edition differences.
 
 ### [Interior ambient voice list](machines/engine3d/d3snd-interior-ambient-voices.md)
 
-- sb_PlayVoice gets pan 0x3f and 1 as its sixth argument (d3snd_PlayAmbientVoice:5); sb_PlayVoice (RELOC) passes the sixth argument to sb_StartVoice as fade_in, so every ambient voice starts at volume 0, sets fade flag 1 and records the fade start tick (sb_StartVoice:57-60); its loop count argument is 0. The third argument of d3snd_PlayAmbientVoice, named pitch, reaches sb_StartVoice as the repeat interval: when it is not 0 the sample loop count is set to 1 and the voice stores it as repeat_interval (sb_StartVoice:66-69).
+- sb_PlayByName gets pan 0x3f and 1 as its sixth argument (d3snd_PlayAmbientVoice:5); sb_PlayByName (RELOC) passes the sixth argument to sb_Play as fade_in, so every ambient voice starts at volume 0, sets fade flag 1 and records the fade start tick (sb_Play:57-60); its loop count argument is 0. The third argument of d3snd_PlayAmbientVoice, named pitch, reaches sb_Play as the repeat interval: when it is not 0 the sample loop count is set to 1 and the voice stores it as repeat_interval (sb_Play:66-69).
 - Counterparts (all RELOC): d3snd_PlayAmbientVoice GOLD 0x00512820, GOLDTL 0x00515f60, GOLDDETL 0x005009d0; d3snd_StopAllAmbientVoices GOLD 0x005128c0, GOLDTL 0x00516000, GOLDDETL 0x00500a70.
 - A sound started while 16 handles are recorded is not stopped by d3snd_StopAllAmbientVoices.
 
@@ -3962,7 +3962,7 @@ instruction, and edition differences.
 ### [Rain sound intensity tiers](machines/engine3d/d3snd-rain-sound-tier.md)
 
 - Sample names: LeichtNah_l_01, LeichtFern_l_01, MittelNah_l_01, MittelFern_l_01, StarkNah_l_01, StarkFern_l_01, Tropfen_s. Nah means near, Fern means far.
-- In the light to medium tier a new drip voice is created with loop argument 1, in all other tiers with 0 (d3snd_UpdateRainSoundTier:235). sb_PlayVoice (RELOC) stores it as the voice loop count, but sb_StartVoice (0x00423670, RELOC) sets the Miles sample loop count to 1 and uses the repeat interval instead whenever the interval is nonzero and voice flag 4 is clear. sb_AllocVoice clears the flags and every drip call passes an interval (1000, 2600, 3000 or 4000 ms), so the argument has no audible effect.
+- In the light to medium tier a new drip voice is created with loop argument 1, in all other tiers with 0 (d3snd_UpdateRainSoundTier:235). sb_PlayByName (RELOC) stores it as the voice loop count, but sb_Play (0x00423670, RELOC) sets the Miles sample loop count to 1 and uses the repeat interval instead whenever the interval is nonzero and voice flag 4 is clear. sb_GetFreePlaybackHandle clears the flags and every drip call passes an interval (1000, 2600, 3000 or 4000 ms), so the argument has no audible effect.
 - For an existing drip voice the light to medium tier uses the medium near volume, the other tiers the dominant near volume.
 - After the tier work the same call runs the wind gust check, see d3snd-wind-gust-timer.
 - The function also copies the current game time into four d3snd_RainLastUpdate* variables on every enabled call (d3snd_UpdateRainSoundTier:16-19). No reader was looked up.
@@ -4359,7 +4359,7 @@ instruction, and edition differences.
 
 - 0xea60 is 60000 and 0x1d4c0 is 120000. An elapsed value of exactly 120000 does nothing.
 - Which waters have ids of 4 and above (for example wells or fountains) is not known from this code.
-- Pan of the one-shot = (sum of the merged directions' sines / number of merged directions + 1) * 63, as for looped sources; sb_PlayVoice gets (0, name, 1, pan, volume, 0, 0) (pushes at 0x0041a037 to 0x0041a078).
+- Pan of the one-shot = (sum of the merged directions' sines / number of merged directions + 1) * 63, as for looped sources; sb_PlayByName gets (0, name, 1, pan, volume, 0, 0) (pushes at 0x0041a037 to 0x0041a078).
 
 ### [Weather sky layer crossfade](machines/engine3d/d3-weather-sky-layer-crossfade.md)
 
@@ -5958,7 +5958,7 @@ instruction, and edition differences.
 
 ### [Sample bank description and unsaved edit counter](machines/runtime/runtime-sbs-bank-edits.md)
 
-- sbs_FreeSampleBank and sbs_UnloadSoundBanks raise the counter while sbs_DestroySB frees records, before it sets the counter to 0; the net effect is 0.
+- sbs_DeleteVariation and sbs_DeleteSample raise the counter while sbs_DestroySampleBank frees records, before it sets the counter to 0; the net effect is 0.
 - sbs_LoadSampleBanks was read from GOLDTL 0x00424de0: it returns -1 at once when sbs_BankManager is set (0x00424df9), opens the file, allocates the root record and parses it. It never reads or writes sbs_BankCount (0x006b7d6c). Its parse failure paths after the root allocation were not modelled. Nothing in src/Develop calls it.
 - The edit event merges the success paths of several edit functions; each of them returns -1 without raising the counter when the named set or sample is missing.
 

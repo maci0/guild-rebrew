@@ -102,7 +102,7 @@
         "message_shown = has_scene && local_owner && announce"
       ],
       "calls": [
-        "sb_PrepareVoice",
+        "sb_GetHandle",
         "d3snd_PlayOnce",
         "d3snd_QueueSound",
         "he_MessageBoxQuickjump",
@@ -119,7 +119,7 @@
         "loop_sound = has_scene"
       ],
       "calls": [
-        "sb_PrepareVoice",
+        "sb_GetHandle",
         "d3snd_AttachSoundH",
         "d3snd_Play",
         "evt_LoadGfxScript",
