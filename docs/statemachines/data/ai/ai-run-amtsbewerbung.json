@@ -8,7 +8,7 @@
   "summary": "Executes method 0x0a: the character files an application for the office named in the order.",
   "sources": [
     {
-      "function": "ai_RunAmtsbewerbung",
+      "function": "am_ExecAmtsbewerbung",
       "module": "GOLDTL",
       "va": "0x00497000",
       "basis": "source"
@@ -48,7 +48,7 @@
   "events": [
     {
       "id": "run",
-      "label": "ai_RunAmtsbewerbung()",
+      "label": "am_ExecAmtsbewerbung()",
       "doc": "am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
     }
   ],
@@ -89,7 +89,7 @@
       ],
       "returns": "0x0a",
       "doc": "The character already holds an office or no candidate place is free. Nothing is sent, yet the turn counts as executed.",
-      "src": "ai_RunAmtsbewerbung:6"
+      "src": "am_ExecAmtsbewerbung:6"
     },
     {
       "from": "*",
@@ -104,7 +104,7 @@
       ],
       "returns": "0x0a",
       "doc": "The assign office command is queued for the server.",
-      "src": "ai_RunAmtsbewerbung:6"
+      "src": "am_ExecAmtsbewerbung:6"
     },
     {
       "from": "*",
@@ -115,7 +115,7 @@
       ],
       "returns": "0",
       "doc": "Not an application order, or the queued command got status slot 0, which the routine cannot tell apart from failure.",
-      "src": "ai_RunAmtsbewerbung:3"
+      "src": "am_ExecAmtsbewerbung:3"
     }
   ],
   "notes": [

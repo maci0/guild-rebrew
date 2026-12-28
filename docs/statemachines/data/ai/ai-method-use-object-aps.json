@@ -15,7 +15,7 @@
       "basis": "source"
     },
     {
-      "function": "ai_RunUseObjectAps",
+      "function": "am_ExecUseObjAPS",
       "module": "GOLDTL",
       "va": "0x0049a7b0",
       "status": "RELOC",
@@ -127,7 +127,7 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Return value of ai_RunUseObjectAps. Nonzero makes am_ExecMethod apply the desire effects."
+      "doc": "Return value of am_ExecUseObjAPS. Nonzero makes am_ExecMethod apply the desire effects."
     }
   ],
   "events": [
@@ -138,7 +138,7 @@
     },
     {
       "id": "run",
-      "label": "ai_RunUseObjectAps()",
+      "label": "am_ExecUseObjAPS()",
       "doc": "am_ExecMethod calls the run callback with the entity and the two stored 0x18 byte argument records (entity+0x134, entity+0x14c)."
     }
   ],
@@ -272,7 +272,7 @@
       "from": "selected",
       "to": "r-item",
       "event": "run",
-      "src": "ai_RunUseObjectAps:1",
+      "src": "am_ExecUseObjAPS:1",
       "doc": "The decision loop executes the stored method for the entity."
     },
     {
@@ -401,7 +401,7 @@
         "gm_ff_Objekt"
       ],
       "returns": "0",
-      "src": "ai_RunUseObjectAps:12",
+      "src": "am_ExecUseObjAPS:12",
       "doc": "The object is no longer in the actor's inventory, so nothing is used."
     },
     {
@@ -413,7 +413,7 @@
         "gm_LookupSpecialObject"
       ],
       "returns": "0",
-      "src": "ai_RunUseObjectAps:15",
+      "src": "am_ExecUseObjAPS:15",
       "doc": "The object has no special object definition, so nothing is used."
     },
     {
@@ -423,7 +423,7 @@
         "gm_ff_Objekt",
         "gm_LookupSpecialObject"
       ],
-      "src": "ai_RunUseObjectAps:16",
+      "src": "am_ExecUseObjAPS:16",
       "doc": "Object and definition are present, so the actor uses the object."
     },
     {
@@ -434,7 +434,7 @@
         "gm_UseSpecialObject"
       ],
       "returns": "0",
-      "src": "ai_RunUseObjectAps:21",
+      "src": "am_ExecUseObjAPS:21",
       "doc": "The object could not be used, so the action fails."
     },
     {
@@ -449,7 +449,7 @@
         "gm_UseSpecialObject"
       ],
       "returns": "0x1d",
-      "src": "ai_RunUseObjectAps:22",
+      "src": "am_ExecUseObjAPS:22",
       "doc": "The use succeeded with the result-text flag set (always for 0x173 and 0x15b), so g_1009658 gets g_1009638 times the object value for the desire update."
     },
     {
@@ -464,7 +464,7 @@
         "gm_UseSpecialObject"
       ],
       "returns": "0x1d",
-      "src": "ai_RunUseObjectAps:28",
+      "src": "am_ExecUseObjAPS:28",
       "doc": "Branch for a flag value of -1, which no known writer sets, so the recovered handlers do not reach it; it would store a negative half value."
     },
     {
@@ -478,12 +478,12 @@
         "gm_UseSpecialObject"
       ],
       "returns": "0x1d",
-      "src": "ai_RunUseObjectAps:33",
+      "src": "am_ExecUseObjAPS:33",
       "doc": "The use succeeded with the result-text flag clear, so g_1009658 is left unchanged. The action still counts as executed."
     }
   ],
   "notes": [
-    "ai_StartUseObjectAps: GOLD 0x0049ab50, GOLDDE 0x0049ab60, GOLDTL 0x0049a590 and GOLDDETL 0x00488fd0. ai_RunUseObjectAps: GOLD 0x0049ad70, GOLDDE 0x0049ad80, GOLDTL 0x0049a7b0 and GOLDDETL 0x004891f0. ai_RunUseObjectAps lives in am_PssblUseObjBildung.",
-    "The scale of a negative effect is the constant 0.5, in GOLDTL at 0x6628cc (ai_RunUseObjectAps:31)."
+    "ai_StartUseObjectAps: GOLD 0x0049ab50, GOLDDE 0x0049ab60, GOLDTL 0x0049a590 and GOLDDETL 0x00488fd0. am_ExecUseObjAPS: GOLD 0x0049ad70, GOLDDE 0x0049ad80, GOLDTL 0x0049a7b0 and GOLDDETL 0x004891f0. am_ExecUseObjAPS lives in am_PssblUseObjBildung.",
+    "The scale of a negative effect is the constant 0.5, in GOLDTL at 0x6628cc (am_ExecUseObjAPS:31)."
   ]
 }

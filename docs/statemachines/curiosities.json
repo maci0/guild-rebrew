@@ -292,7 +292,7 @@
     "category": "bug",
     "machine": "ai-run-studium",
     "text": "When a computer player sends someone to study, the order goes to the person whose id is 0 instead of the planned student. The handler looks up the fixed id 0 and never reads the student id from the order.",
-    "evidence": ["ai_RunStudium:11", "GOLDTL 0x004a10a5"],
+    "evidence": ["am_ExecStudium:11", "GOLDTL 0x004a10a5"],
     "basis": "source"
   },
   {
@@ -1233,7 +1233,7 @@
     "category": "odd",
     "machine": "ai-run-change-profession",
     "text": "After a successful profession change, the AI issues a positive eight-point adjustment. The action-point command applies that delta subject to the normal cap.",
-    "evidence": ["GOLDTL 0x0049f230", "GOLDTL 0x004cd620", "ai_RunChangeProfession:6", "cm_ExModifyHealth:9"],
+    "evidence": ["GOLDTL 0x0049f230", "GOLDTL 0x004cd620", "am_ExecChangeProfession:6", "cm_ExModifyHealth:9"],
     "basis": "source"
   },
   {

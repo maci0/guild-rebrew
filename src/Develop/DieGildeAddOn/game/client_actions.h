@@ -5,6 +5,6 @@ extern unsigned char gm_ActiveTownIndex;
 extern char* gm_CityEntity;
 
 char* gm_FindPublicTreasury(int modus);
-int RunBuergermeister(char* objekt, char* ziel, char* aktion);
+int am_ExecBuergermeister(char* objekt, char* ziel, char* aktion);
 
 #endif

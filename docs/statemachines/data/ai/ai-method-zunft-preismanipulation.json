@@ -15,7 +15,7 @@
       "basis": "native"
     },
     {
-      "function": "ai_RunZunftPreismanipulation",
+      "function": "am_ExecZunftPreismanipulation",
       "module": "GOLDTL",
       "va": "0x0049fa80",
       "status": "RELOC",
@@ -123,7 +123,7 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Return value of ai_RunZunftPreismanipulation. Nonzero makes am_ExecMethod apply the desire effects."
+      "doc": "Return value of am_ExecZunftPreismanipulation. Nonzero makes am_ExecMethod apply the desire effects."
     }
   ],
   "events": [
@@ -134,7 +134,7 @@
     },
     {
       "id": "run",
-      "label": "ai_RunZunftPreismanipulation()",
+      "label": "am_ExecZunftPreismanipulation()",
       "doc": "am_ExecMethod calls the run callback with the entity and the two stored 0x18 byte argument records (entity+0x134, entity+0x14c)."
     }
   ],
@@ -263,7 +263,7 @@
       "from": "selected",
       "to": "r-type",
       "event": "run",
-      "src": "ai_RunZunftPreismanipulation:1",
+      "src": "am_ExecZunftPreismanipulation:1",
       "doc": "The decision loop executes the stored method for the entity."
     },
     {
@@ -425,20 +425,20 @@
       ],
       "returns": "0x36",
       "doc": "The order {3, guild slot, direction} is executed by the guild code.",
-      "src": "ai_RunZunftPreismanipulation:6"
+      "src": "am_ExecZunftPreismanipulation:6"
     },
     {
       "from": "r-type",
       "to": "run-failed",
       "returns": "0",
       "doc": "The stored request is not a price order.",
-      "src": "ai_RunZunftPreismanipulation:12"
+      "src": "am_ExecZunftPreismanipulation:12"
     }
   ],
   "notes": [
     "am_PssblZunftPreismanipulation was SIZE_MISMATCH at the time in GOLDTL and GOLDDETL. The transitions were read from the GOLDTL decompile at 0x0049f6d0, which agrees with am_PssblZunftPreismanipulation:26-191.",
     "When a later trade scores below the current lowest one, the code stores index 1 in k, not the loop index (native 0x0049f6d0, am_PssblZunftPreismanipulation:205). The machine treats k as given.",
     "Score per trade: (total + 1 - own) / total * (16 - own) / 15 * average price ratio, with total and own capped at 15.",
-    "ai_RunZunftPreismanipulation is in am_PssblZunftAufruhr and has status RELOC."
+    "am_ExecZunftPreismanipulation is in am_PssblZunftAufruhr and has status RELOC."
   ]
 }

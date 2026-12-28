@@ -117,5 +117,5 @@ stateDiagram-v2
 - amt_RequestBewerbung: GOLD 0x004e6180, GOLDDE 0x004e6180, GOLDTL 0x004e7d40 and GOLDDETL 0x004d4350.
 - The server uses amt_ValidateAndAssignOffice (amt_ValidateAndAssignOffice:1) with the same tests and writes. amt_ChkAmtsbewerbung (amt_ChkAmtsbewerbung:1) is a read only pre-check used by cm_ValidateOfficeCandidateCmd and cm_ChkOfficeCandidateGold: it also requires the alternate seat to have status 3.
 - In amt_RequestBewerbung, when a two seat role has no second slot, the loop index ends at 30 and the fallthrough test at amt_RequestBewerbung:55-63 reads slot 30. With the fixed table every two seat role (1, 4 and 7) has two slots, so this path needs both seats closed and then tests the second seat again.
-- Callers: d2_RunAmtsbewerbungDialog, ai_RunAmtsbewerbung, d2_RunTutorialOfficeStep and amt_PurchaseOfficeApplication.
+- Callers: d2_RunAmtsbewerbungDialog, am_ExecAmtsbewerbung, d2_RunTutorialOfficeStep and amt_PurchaseOfficeApplication.
 - A character whose application is pending cannot apply again until +0x168 is cleared.

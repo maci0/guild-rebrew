@@ -9,19 +9,19 @@
   "stateVar": "entity +0x1e8",
   "sources": [
     {
-      "function": "ai_RunPamphlete",
+      "function": "am_ExecPamphlet",
       "module": "GOLDTL",
       "va": "0x0049ccb0",
       "basis": "source"
     },
     {
-      "function": "ai_RunAnschwaerzen",
+      "function": "am_ExecAnschwaerzen",
       "module": "GOLDTL",
       "va": "0x0049ce90",
       "basis": "source"
     },
     {
-      "function": "ai_RunBestechung",
+      "function": "am_ExecBestechung",
       "module": "GOLDTL",
       "va": "0x00496ca0",
       "basis": "source"
@@ -91,17 +91,17 @@
   "events": [
     {
       "id": "pamphlet-done",
-      "label": "ai_RunPamphlete succeeded",
+      "label": "am_ExecPamphlet succeeded",
       "doc": "Pamphlets were printed."
     },
     {
       "id": "denounce-done",
-      "label": "ai_RunAnschwaerzen succeeded",
+      "label": "am_ExecAnschwaerzen succeeded",
       "doc": "A denunciation was made."
     },
     {
       "id": "bribe-done",
-      "label": "ai_RunBestechung ran",
+      "label": "am_ExecBestechung ran",
       "doc": "A bribe was paid."
     },
     {
@@ -145,7 +145,7 @@
         "cm_RequestChangeBits"
       ],
       "doc": "The character is remembered as a pamphleteer.",
-      "src": "ai_RunPamphlete:4"
+      "src": "am_ExecPamphlet:4"
     },
     {
       "from": "*",
@@ -158,7 +158,7 @@
         "cm_RequestChangeBits"
       ],
       "doc": "The character is remembered as a denouncer.",
-      "src": "ai_RunAnschwaerzen:4"
+      "src": "am_ExecAnschwaerzen:4"
     },
     {
       "from": "*",
@@ -171,7 +171,7 @@
         "cm_RequestChangeBits"
       ],
       "doc": "The character is remembered as a briber.",
-      "src": "ai_RunBestechung:34"
+      "src": "am_ExecBestechung:34"
     },
     {
       "from": "*",

@@ -4,7 +4,7 @@ Generated from [`data/ai/ai-start-baumeister.json`](../../data/ai/ai-start-baume
 
 [Atlas](../../README.md) / [ai](README.md) / [All systems of the game](../app/game-systems.md) / [Computer players overview](ai-overview.md) / [AI decision: choose and run one method](ai-decision-cycle.md)
 
-Pick callback of computer player method 0x2f: the town master builder (Baumeister, office code 0xa at +0x166) spends town funds. It repairs a damaged category 3 town building through sub-method 0xf, or with a 1 in 8 chance has a town building raised to type 9 or 10 or prepares a site for a new type 8 building. The run callback (ai_RunBaumeister) logs these as upgr_brunnen and bau_brunnen, so the buildings are the town wells (Brunnen).
+Pick callback of computer player method 0x2f: the town master builder (Baumeister, office code 0xa at +0x166) spends town funds. It repairs a damaged category 3 town building through sub-method 0xf, or with a 1 in 8 chance has a town building raised to type 9 or 10 or prepares a site for a new type 8 building. The run callback (am_ExecBaumeister) logs these as upgr_brunnen and bau_brunnen, so the buildings are the town wells (Brunnen).
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ai-start-baumeister)
 

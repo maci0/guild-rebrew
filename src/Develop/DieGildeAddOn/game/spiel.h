@@ -28,45 +28,45 @@ float gm_CalcSkillDuelScore(char* first, char* second, int index);
 #endif
 /* Client-only callers; declared in the server's spiel.c these move gm_ObjectsAvailble's code. */
 #ifndef REBREW_SERVER
-int ai_RunAnschwaerzen(char* a, int b, int c);
+int am_ExecAnschwaerzen(char* a, int b, int c);
 int ai_ExecuteAmtAction(char* entity, char* cmd, char* params);
 int ai_PlanDeathPact(int unused, char* actor, char* req, char* out);
 void ai_RollNpcActionFlags(void);
-int ai_RunBerufsausbildung(char* actor, char* x, char* y);
-int ai_RunBildungBeruf(int* a, unsigned char* b);
-int ai_RunBuergerrecht(char* entity);
-int ai_RunEducationObject(char* entity, int* action);
-int ai_RunSabotieren(char* actor, char* cmd);
+int am_ExecBerufsausbildung(char* actor, char* x, char* y);
+int am_ExecBildungBeruf(int* a, unsigned char* b);
+int am_ExecBuergerrecht(char* entity);
+int am_ExecUseObjBildung(char* entity, int* action);
+int am_ExecSabotieren(char* actor, char* cmd);
 int ai_RunSecretRoomMode1(char* entity, char* request, char* params);
 int am_ExecMethod(int entity_idx);
 int ai_RunTheater(char* actor, char* x);
-int ai_RunUseObjectAnsehen(char* e, int* p, int* q);
-int ai_RunUseObjectUnversehrtheit(char* entity, int* args);
+int am_ExecUseObjAnsehen(char* e, int* p, int* q);
+int am_ExecUseObjUnversehrtheit(char* entity, int* args);
 int ai_RunVerfluchen(char* actor, char* action);
-int ai_RunZunftLevel3(int a, char* e);
+int am_ExecZunftLevel3(int a, char* e);
 
 void RunSimUnfall(char* s);
 
 int ahm_UnlockSlotRecipe(char* p, int id);
 int ecmd_FindScript(int* a);
 void LoadSampleBank(int* p);
-int ai_RunBeatUp(int actor, char* request);
+int am_ExecVerpruegeln(int actor, char* request);
 int StopScript(int* p);
 int ai_RunAlchemistryItems(char* e, char* p, char* q);
-int ai_RunBetriebBauen(char* actor, char* building_spec, char* target_arg);
-int ai_RunBuergermeisterKerker(char* actor, char* a2, char* target);
+int am_ExecBetriebBauen(char* actor, char* building_spec, char* target_arg);
+int am_ExecBuergermeisterKerker(char* actor, char* a2, char* target);
 int ai_RunCannonTower(int a1, char* firstEntry, char* secondEntry);
-int ai_RunDrohen(int actor, int a2, int a3);
-int ai_RunErpressen(int a1, int a2, int a3);
-int ai_RunMedicusAufsuchen(char* name);
-int ai_RunRepairBuilding(char* entity, char* repairReq, char* treasuryReq);
+int am_ExecDrohen(int actor, int a2, int a3);
+int am_ExecErpressung(int a1, int a2, int a3);
+int am_ExecMedicusAufsuchen(char* name);
+int am_ExecGebaeudeRenovieren(char* entity, char* repairReq, char* treasuryReq);
 int ai_RunSecretRoom(int a1, char* p, int a3);
 int ai_RunSecretRoomSpyKiller(char* entity, char* request, char* params);
-int ai_RunStammtisch(char* a1, char* a2);
-int ai_RunUseAmt(int a1, int a2, int a3);
-int ai_RunUseObjectGemeinheit(char* e, int* p, int* q);
-int ai_RunUsePrivs(int a, int b, int c);
-int ai_RunWohnsitzKaufen(int a1, char* a2);
+int am_ExecStammtisch(char* a1, char* a2);
+int am_ExecUseAmt(int a1, int a2, int a3);
+int am_ExecUseObjGemeinheit(char* e, int* p, int* q);
+int am_ExecUsePrivs(int a, int b, int c);
+int am_ExecWohnsitzKaufen(int a1, char* a2);
 int am_EvalDesireAmtsbewerbung(
 	float* o1,
 	float* o2,
@@ -190,7 +190,7 @@ int ai_ShouldAcquitTrial(unsigned short* assessor, char* trial);
 int ai_RunEhrerbietung(char* entity, char* action);
 int ai_RunDeathPact(char* actor, char* home, int req, char* out);
 int ai_RunHandleGrave(int a1, char* p, char* q);
-int ai_RunPamphlete(char* a, int b, int c);
+int am_ExecPamphlet(char* a, int b, int c);
 int am_EvalDesireBerufsausbildung(
 	float* s1,
 	float* s2,

@@ -417,7 +417,7 @@
   "size": 96,
   "verdict": "twin",
   "twin": "GOLDTL 0x00495f80",
-  "function": "ai_RunBildung",
+  "function": "am_ExecBildung",
   "reason": "Same calls and constants."
  },
  {
@@ -462,7 +462,7 @@
   "size": 250,
   "verdict": "twin",
   "twin": "GOLDTL 0x00499950",
-  "function": "ai_RunBeatUp",
+  "function": "am_ExecVerpruegeln",
   "reason": "Same instructions; only the addresses of globals differ."
  },
  {
@@ -480,7 +480,7 @@
   "size": 399,
   "verdict": "twin",
   "twin": "GOLDTL 0x0049be10",
-  "function": "ai_RunUseTrank",
+  "function": "am_ExecUseTrank",
   "reason": "Same calls and constants."
  },
  {
@@ -489,7 +489,7 @@
   "size": 462,
   "verdict": "twin",
   "twin": "GOLDTL 0x0049c590",
-  "function": "ai_RunAblassKaufen",
+  "function": "am_ExecAblassKaufen",
   "reason": "Same calls and constants."
  },
  {
@@ -2896,7 +2896,7 @@
   "size": 250,
   "verdict": "twin",
   "twin": "GOLD 0x00499f10",
-  "function": "ai_RunBeatUp",
+  "function": "am_ExecVerpruegeln",
   "reason": "Same instructions; only absolute addresses and external call targets differ."
  },
  {

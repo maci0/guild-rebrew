@@ -98,7 +98,7 @@
   {
     "functions": ["amt_ExecGebaeudeBauen", "amt_SetMessageTime"],
     "verdict": "stateless",
-    "reason": "AI build order helper called by ai_RunBetriebBauen, ai_RunWohnsitzBauen, ai_RunBaumeister, RunBuergermeister and other AI run functions: resolves the building's group file and sends HE message 13 (build) with cost, site position and yaw through cm_SendCopyEntityData. Despite the amt_ prefix it holds no office state and keeps nothing between calls."
+    "reason": "AI build order helper called by am_ExecBetriebBauen, am_ExecWohnsitzBauen, am_ExecBaumeister, am_ExecBuergermeister and other AI run functions: resolves the building's group file and sends HE message 13 (build) with cost, site position and yaw through cm_SendCopyEntityData. Despite the amt_ prefix it holds no office state and keeps nothing between calls."
   },
   {
     "functions": ["amt_GetDesireByName"],

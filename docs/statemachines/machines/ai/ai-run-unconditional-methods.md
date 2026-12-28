@@ -47,9 +47,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | run-bildung |  | Request sent | The character educates itself: it loses the action points named in the order and an education action (message 0x60) with the chosen subject is sent. | `ret = 4`<br>returns `4` | `cm_RequestModifyHealth` `cm_SendCopyEntityData` | `ai_RunBildung:5` |
-| 1 | any state | run-bildung-beruf |  | Request sent | The character trains its trade skill: action point cost from the order, then message 0x60 addressed to itself. | `ret = 5`<br>returns `5` | `cm_RequestModifyHealth` `cm_SendCopyEntityData` | `ai_RunBildungBeruf:5` |
-| 2 | any state | run-repair |  | Request sent | The owner has a building renovated (log tag renovieren): message 0x1c is sent, the cost in the order is taken from the paying entity and added to field +0x44 of the owner's table entry. | `ret = 0x0f`<br>returns `0x0f` | `cm_SendLogAction` `cm_RequestMoveCredits` `cm_SendCopyEntityData` `cm_SendTraceEnd` `gm_GetEntityTableEntry` | `ai_RunRepairBuilding:6` |
+| 0 | any state | run-bildung |  | Request sent | The character educates itself: it loses the action points named in the order and an education action (message 0x60) with the chosen subject is sent. | `ret = 4`<br>returns `4` | `cm_RequestModifyHealth` `cm_SendCopyEntityData` | `am_ExecBildung:5` |
+| 1 | any state | run-bildung-beruf |  | Request sent | The character trains its trade skill: action point cost from the order, then message 0x60 addressed to itself. | `ret = 5`<br>returns `5` | `cm_RequestModifyHealth` `cm_SendCopyEntityData` | `am_ExecBildungBeruf:5` |
+| 2 | any state | run-repair |  | Request sent | The owner has a building renovated (log tag renovieren): message 0x1c is sent, the cost in the order is taken from the paying entity and added to field +0x44 of the owner's table entry. | `ret = 0x0f`<br>returns `0x0f` | `cm_SendLogAction` `cm_RequestMoveCredits` `cm_SendCopyEntityData` `cm_SendTraceEnd` `gm_GetEntityTableEntry` | `am_ExecGebaeudeRenovieren:6` |
 | 3 | any state | run-theater |  | Request sent | The character stages or visits a play: it pays action points and action message 0xa0 is sent for the theatre building. | `ret = 0x46`<br>returns `0x46` | `gm_ModifyHealth` `cm_SendCopyEntityData` | `ai_RunTheater:5` |
 | 4 | any state | run-vergnuegen |  | Request sent | Placeholder pleasure method: nothing happens in the world, but returning 3 lets the selector relieve the character's pleasure drive. | `ret = 3`<br>returns `3` |  | `ai_RunDummyVergnuegen:3` |
 | 5 | any state | run-ehrerbietung | `person_ok` | Request sent | The character pays respect (Ehrerbietung) to a person: it gets bit 0x20 of flags_1cc, pays action points, and the person's favor rises by five times the points paid. | `ret = 0x47`<br>returns `0x47` | `gm_LookupEntityRecordById` `cm_RequestChangeBits` `gm_ModifyHealth` `cm_RequestCopyEntityData` | `ai_RunEhrerbietung:9` |
@@ -61,9 +61,9 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `run-bildung` | ai_RunBildung() | am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
-| `run-bildung-beruf` | ai_RunBildungBeruf() | am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
-| `run-repair` | ai_RunRepairBuilding() | am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
+| `run-bildung` | am_ExecBildung() | am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
+| `run-bildung-beruf` | am_ExecBildungBeruf() | am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
+| `run-repair` | am_ExecGebaeudeRenovieren() | am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
 | `run-theater` | ai_RunTheater() | am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
 | `run-vergnuegen` | ai_RunDummyVergnuegen() | am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
 | `run-ehrerbietung` | ai_RunEhrerbietung() | am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
@@ -81,9 +81,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_RunBildung` | C source | EXACT | GOLDTL `0x00495f80` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
-| `ai_RunBildungBeruf` | C source | EXACT | GOLDTL `0x00496480` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
-| `ai_RunRepairBuilding` | C source | EXACT | GOLDTL `0x004978d0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `am_ExecBildung` | C source | EXACT | GOLDTL `0x00495f80` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `am_ExecBildungBeruf` | C source | EXACT | GOLDTL `0x00496480` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `am_ExecGebaeudeRenovieren` | C source | EXACT | GOLDTL `0x004978d0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 | `ai_RunTheater` | C source | EXACT | GOLDTL `0x004abd80` | [`ai_sozial.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_sozial.c) |
 | `ai_RunDummyVergnuegen` | C source | EXACT | GOLDTL `0x00495a70` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 | `ai_RunEhrerbietung` | C source | EXACT | GOLDTL `0x004abf80` | [`ai_sozial.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_sozial.c) |
@@ -93,5 +93,5 @@ stateDiagram-v2
 ## Notes
 
 - ai_RunBetriebUpgraden and ai_RunBetriebUpgradenAP are EXACT matches of a 3 byte 'return 0' in GOLDTL (0x00498f40, 0x00498e10). ai_RunDummyVergnuegen is an EXACT 6 byte 'return 3'.
-- ai_RunBildung and ai_RunBildungBeruf do not clear the message buffer before sending.
+- am_ExecBildung and am_ExecBildungBeruf do not clear the message buffer before sending.
 - ai_RunVerfluchen and its GOLD variant are documented in ai-method-verfluchen (part 2).

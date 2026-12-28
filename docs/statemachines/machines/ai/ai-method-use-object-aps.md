@@ -84,7 +84,7 @@ stateDiagram-v2
 | 2 | Selected (returns 0x1d or sub-method id) | start |  | busy == 0? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `ai_StartUseObjectAps:1` |
 | 3 | Executed | start |  | busy == 0? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `ai_StartUseObjectAps:1` |
 | 4 | Run failed (returns 0) | start |  | busy == 0? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `ai_StartUseObjectAps:1` |
-| 5 | Selected (returns 0x1d or sub-method id) | run |  | Item and definition present? | The decision loop executes the stored method for the entity. |  |  | `ai_RunUseObjectAps:1` |
+| 5 | Selected (returns 0x1d or sub-method id) | run |  | Item and definition present? | The decision loop executes the stored method for the entity. |  |  | `am_ExecUseObjAPS:1` |
 | 6 | busy == 0? | automatic | `busy != 0` | Rejected (returns 0) | The callback was asked on behalf of another method (non-zero request code), which it does not serve. | returns `0` |  | `ai_StartUseObjectAps:20` |
 | 7 | busy == 0? | automatic |  | Inventory usable? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartUseObjectAps:20` |
 | 8 | Inventory usable? | automatic | `(cnt_total == 6 && cnt_free == 0) \|\| cnt_blocked == 2` | Rejected (returns 0) | The inventory is full without one of the two objects, or both are blocked, so the method is refused. | returns `0` | `amt_GetPlayerInventoryInfo` | `ai_StartUseObjectAps:25` |
@@ -97,20 +97,20 @@ stateDiagram-v2
 | 15 | Which owned object? | automatic | `slot_idx != 0` | Selected (returns 0x1d or sub-method id) | Object 0x15b is used directly. | `ret = 0x1d`<br>returns `0x1d` |  | `ai_StartUseObjectAps:67` |
 | 16 | Which owned object? | automatic | `sub_ret != 0` | Selected (returns 0x1d or sub-method id) | Object 0x173 goes through a sub-method with request code 4. | `ret = sub_ret` | `ai_SelectBestMethod` | `ai_StartUseObjectAps:58` |
 | 17 | Which owned object? | automatic |  | Rejected (returns 0) | No method takes the use request for object 0x173. | returns `0` | `ai_SelectBestMethod` | `ai_StartUseObjectAps:63` |
-| 18 | Item and definition present? | automatic | `!item_found` | Run failed (returns 0) | The object is no longer in the actor's inventory, so nothing is used. | returns `0` | `gm_ff_Objekt` | `ai_RunUseObjectAps:12` |
-| 19 | Item and definition present? | automatic | `!def_found` | Run failed (returns 0) | The object has no special object definition, so nothing is used. | returns `0` | `gm_ff_Objekt` `gm_LookupSpecialObject` | `ai_RunUseObjectAps:15` |
-| 20 | Item and definition present? | automatic |  | gm_UseSpecialObject | Object and definition are present, so the actor uses the object. |  | `gm_ff_Objekt` `gm_LookupSpecialObject` | `ai_RunUseObjectAps:16` |
-| 21 | gm_UseSpecialObject | automatic | `!use_ok` | Run failed (returns 0) | The object could not be used, so the action fails. | returns `0` | `gm_UseSpecialObject` | `ai_RunUseObjectAps:21` |
-| 22 | gm_UseSpecialObject | automatic | `effect_direction == 1` | Executed | The use succeeded with the result-text flag set (always for 0x173 and 0x15b), so g_1009658 gets g_1009638 times the object value for the desire update. | `run_ret = 0x1d`<br>`effect_scale_x2 = 2`<br>returns `0x1d` | `gm_UseSpecialObject` | `ai_RunUseObjectAps:22` |
-| 23 | gm_UseSpecialObject | automatic | `effect_direction == -1` | Executed | Branch for a flag value of -1, which no known writer sets, so the recovered handlers do not reach it; it would store a negative half value. | `run_ret = 0x1d`<br>`effect_scale_x2 = -1`<br>returns `0x1d` | `gm_UseSpecialObject` | `ai_RunUseObjectAps:28` |
-| 24 | gm_UseSpecialObject | automatic |  | Executed | The use succeeded with the result-text flag clear, so g_1009658 is left unchanged. The action still counts as executed. | `run_ret = 0x1d`<br>`effect_scale_x2 = 0`<br>returns `0x1d` | `gm_UseSpecialObject` | `ai_RunUseObjectAps:33` |
+| 18 | Item and definition present? | automatic | `!item_found` | Run failed (returns 0) | The object is no longer in the actor's inventory, so nothing is used. | returns `0` | `gm_ff_Objekt` | `am_ExecUseObjAPS:12` |
+| 19 | Item and definition present? | automatic | `!def_found` | Run failed (returns 0) | The object has no special object definition, so nothing is used. | returns `0` | `gm_ff_Objekt` `gm_LookupSpecialObject` | `am_ExecUseObjAPS:15` |
+| 20 | Item and definition present? | automatic |  | gm_UseSpecialObject | Object and definition are present, so the actor uses the object. |  | `gm_ff_Objekt` `gm_LookupSpecialObject` | `am_ExecUseObjAPS:16` |
+| 21 | gm_UseSpecialObject | automatic | `!use_ok` | Run failed (returns 0) | The object could not be used, so the action fails. | returns `0` | `gm_UseSpecialObject` | `am_ExecUseObjAPS:21` |
+| 22 | gm_UseSpecialObject | automatic | `effect_direction == 1` | Executed | The use succeeded with the result-text flag set (always for 0x173 and 0x15b), so g_1009658 gets g_1009638 times the object value for the desire update. | `run_ret = 0x1d`<br>`effect_scale_x2 = 2`<br>returns `0x1d` | `gm_UseSpecialObject` | `am_ExecUseObjAPS:22` |
+| 23 | gm_UseSpecialObject | automatic | `effect_direction == -1` | Executed | Branch for a flag value of -1, which no known writer sets, so the recovered handlers do not reach it; it would store a negative half value. | `run_ret = 0x1d`<br>`effect_scale_x2 = -1`<br>returns `0x1d` | `gm_UseSpecialObject` | `am_ExecUseObjAPS:28` |
+| 24 | gm_UseSpecialObject | automatic |  | Executed | The use succeeded with the result-text flag clear, so g_1009658 is left unchanged. The action still counts as executed. | `run_ret = 0x1d`<br>`effect_scale_x2 = 0`<br>returns `0x1d` | `gm_UseSpecialObject` | `am_ExecUseObjAPS:33` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
 | `start` | ai_StartUseObjectAps() | ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method. |
-| `run` | ai_RunUseObjectAps() | am_ExecMethod calls the run callback with the entity and the two stored 0x18 byte argument records (entity+0x134, entity+0x14c). |
+| `run` | am_ExecUseObjAPS() | am_ExecMethod calls the run callback with the entity and the two stored 0x18 byte argument records (entity+0x134, entity+0x14c). |
 
 ## Variables
 
@@ -129,16 +129,16 @@ stateDiagram-v2
 | `effect_direction` | input | int | 1 | -1..1 | Run: request field +0xc (preset to 0) after gm_UseSpecialObject. gm_UseSpecialObject sets it to 1, or to 0 only for object 0x175 on a failed 0.66 roll; it is a show-result-text flag, not a success or backfire direction. No known effect handler writes -1, so for the APS objects 0x173 and 0x15b it is 1 whenever the use returns 1. |
 | `effect_scale_x2` | output | int | 0 |  | Twice the factor applied to g_1009638 * def.f_c stored in g_1009658: 2 for +1.0, -1 for -0.5, 0 when unchanged. |
 | `ret` | output | int | 0 |  | Return value of ai_StartUseObjectAps. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |
-| `run_ret` | output | int | 0 |  | Return value of ai_RunUseObjectAps. Nonzero makes am_ExecMethod apply the desire effects. |
+| `run_ret` | output | int | 0 |  | Return value of am_ExecUseObjAPS. Nonzero makes am_ExecMethod apply the desire effects. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `ai_StartUseObjectAps` | C source | EXACT | GOLDTL `0x0049a590` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
-| `ai_RunUseObjectAps` | C source | EXACT | GOLDTL `0x0049a7b0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `am_ExecUseObjAPS` | C source | EXACT | GOLDTL `0x0049a7b0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 
 ## Notes
 
-- ai_StartUseObjectAps: GOLD 0x0049ab50, GOLDDE 0x0049ab60, GOLDTL 0x0049a590 and GOLDDETL 0x00488fd0. ai_RunUseObjectAps: GOLD 0x0049ad70, GOLDDE 0x0049ad80, GOLDTL 0x0049a7b0 and GOLDDETL 0x004891f0. ai_RunUseObjectAps lives in am_PssblUseObjBildung.
-- The scale of a negative effect is the constant 0.5, in GOLDTL at 0x6628cc (ai_RunUseObjectAps:31).
+- ai_StartUseObjectAps: GOLD 0x0049ab50, GOLDDE 0x0049ab60, GOLDTL 0x0049a590 and GOLDDETL 0x00488fd0. am_ExecUseObjAPS: GOLD 0x0049ad70, GOLDDE 0x0049ad80, GOLDTL 0x0049a7b0 and GOLDDETL 0x004891f0. am_ExecUseObjAPS lives in am_PssblUseObjBildung.
+- The scale of a negative effect is the constant 0.5, in GOLDTL at 0x6628cc (am_ExecUseObjAPS:31).

@@ -15,7 +15,7 @@
       "basis": "source"
     },
     {
-      "function": "ai_RunUseParfuem",
+      "function": "am_ExecUseParfuem",
       "module": "GOLDTL",
       "va": "0x0049bbc0",
       "status": "RELOC",
@@ -51,7 +51,7 @@
       "init": 1,
       "min": -1,
       "max": 1,
-      "doc": "Request field +0xc after gm_UseSpecialObject. ai_RunUseParfuem leaves it uninitialised, but gm_UseSpecialObject writes it before every path that returns 1. It is a show-result-text flag: 1, or 0 only for object 0x175 on a failed 0.66 roll. No known effect handler writes -1."
+      "doc": "Request field +0xc after gm_UseSpecialObject. am_ExecUseParfuem leaves it uninitialised, but gm_UseSpecialObject writes it before every path that returns 1. It is a show-result-text flag: 1, or 0 only for object 0x175 on a failed 0.66 roll. No known effect handler writes -1."
     },
     {
       "name": "effect_scale_x2",
@@ -86,7 +86,7 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Return value of ai_RunUseParfuem. Nonzero makes am_ExecMethod apply the desire effects."
+      "doc": "Return value of am_ExecUseParfuem. Nonzero makes am_ExecMethod apply the desire effects."
     }
   ],
   "events": [
@@ -97,7 +97,7 @@
     },
     {
       "id": "run",
-      "label": "ai_RunUseParfuem()",
+      "label": "am_ExecUseParfuem()",
       "doc": "am_ExecMethod calls the run callback with the entity and the two stored 0x18 byte argument records (entity+0x134, entity+0x14c)."
     }
   ],
@@ -208,7 +208,7 @@
       "from": "selected",
       "to": "r-item",
       "event": "run",
-      "src": "ai_RunUseParfuem:1",
+      "src": "am_ExecUseParfuem:1",
       "doc": "The decision loop executes the stored method for the entity."
     },
     {
@@ -237,7 +237,7 @@
         "gm_ff_Objekt"
       ],
       "returns": "0",
-      "src": "ai_RunUseParfuem:8",
+      "src": "am_ExecUseParfuem:8",
       "doc": "The object is no longer in the actor's inventory, so nothing is used."
     },
     {
@@ -249,7 +249,7 @@
         "gm_LookupSpecialObject"
       ],
       "returns": "0",
-      "src": "ai_RunUseParfuem:12",
+      "src": "am_ExecUseParfuem:12",
       "doc": "The object has no special object definition, so nothing is used."
     },
     {
@@ -259,7 +259,7 @@
         "gm_ff_Objekt",
         "gm_LookupSpecialObject"
       ],
-      "src": "ai_RunUseParfuem:13",
+      "src": "am_ExecUseParfuem:13",
       "doc": "Object and definition are present, so the actor uses the object."
     },
     {
@@ -270,7 +270,7 @@
         "gm_UseSpecialObject"
       ],
       "returns": "0",
-      "src": "ai_RunUseParfuem:16",
+      "src": "am_ExecUseParfuem:16",
       "doc": "The object could not be used, so the action fails."
     },
     {
@@ -285,7 +285,7 @@
         "gm_UseSpecialObject"
       ],
       "returns": "0x23",
-      "src": "ai_RunUseParfuem:17",
+      "src": "am_ExecUseParfuem:17",
       "doc": "The use succeeded with the result-text flag set, which holds for every object the code 3 requests name (0x170, 0x171, 0x16f, 0x15c), so the four effect values are recorded for the desire update."
     },
     {
@@ -300,7 +300,7 @@
         "gm_UseSpecialObject"
       ],
       "returns": "0x23",
-      "src": "ai_RunUseParfuem:28",
+      "src": "am_ExecUseParfuem:28",
       "doc": "Branch for a flag value of -1. No known writer sets -1, so the recovered handlers do not reach it; it would record negated half values."
     },
     {
@@ -314,7 +314,7 @@
         "gm_UseSpecialObject"
       ],
       "returns": "0x23",
-      "src": "ai_RunUseParfuem:38",
+      "src": "am_ExecUseParfuem:38",
       "doc": "The use succeeded with the result-text flag clear, which only object 0x175 can produce; the globals stay unchanged. The action still counts as executed."
     }
   ],

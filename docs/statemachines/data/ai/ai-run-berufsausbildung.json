@@ -8,7 +8,7 @@
   "summary": "Executes method 0x3a: the character sends a family member into vocational training. Message kind 0x5e carries trainee, payer, trade and fee.",
   "sources": [
     {
-      "function": "ai_RunBerufsausbildung",
+      "function": "am_ExecBerufsausbildung",
       "module": "GOLDTL",
       "va": "0x004a0da0",
       "basis": "source"
@@ -51,7 +51,7 @@
   "events": [
     {
       "id": "run",
-      "label": "ai_RunBerufsausbildung()",
+      "label": "am_ExecBerufsausbildung()",
       "doc": "am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
     }
   ],
@@ -88,7 +88,7 @@
       ],
       "returns": "0x3a",
       "doc": "The trainee is enrolled in the chosen trade.",
-      "src": "ai_RunBerufsausbildung:5"
+      "src": "am_ExecBerufsausbildung:5"
     },
     {
       "from": "*",
@@ -99,7 +99,7 @@
       ],
       "returns": "0",
       "doc": "The orders do not describe a trainee and a trade.",
-      "src": "ai_RunBerufsausbildung:16"
+      "src": "am_ExecBerufsausbildung:16"
     }
   ],
   "notes": [

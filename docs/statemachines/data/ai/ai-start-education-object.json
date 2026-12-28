@@ -240,7 +240,7 @@
     }
   ],
   "notes": [
-    "am_PssblUseObjBildung also holds ai_RunUseObjectAps (GOLDTL 0x0049a7b0), modelled in ai-method-use-object-aps.",
+    "am_PssblUseObjBildung also holds am_ExecUseObjAPS (GOLDTL 0x0049a7b0), modelled in ai-method-use-object-aps.",
     "GOLD has one function at 0x0049ae40 (505 bytes) for this file; GOLDTL and GOLDDETL have both."
   ]
 }

@@ -79,7 +79,7 @@ stateDiagram-v2
 | 2 | Selected (returns 0x36) | start |  | Top-level call by an entitled guild master? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `0x0049f6d0` |
 | 3 | Executed | start |  | Top-level call by an entitled guild master? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `0x0049f6d0` |
 | 4 | Run failed (returns 0) | start |  | Top-level call by an entitled guild master? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `0x0049f6d0` |
-| 5 | Selected (returns 0x36) | run |  | Record type 0x15? | The decision loop executes the stored method for the entity. |  |  | `ai_RunZunftPreismanipulation:1` |
+| 5 | Selected (returns 0x36) | run |  | Record type 0x15? | The decision loop executes the stored method for the entity. |  |  | `am_ExecZunftPreismanipulation:1` |
 | 6 | Top-level call by an entitled guild master? | automatic | `parent != 0 \|\| mode != 0 \|\| !allowed` | Rejected (returns 0) | The call is a nested request, or the guild rules do not let the actor manipulate prices, so the method is refused. | returns `0` | `gm_CheckZunftPreismanipulation` | `0x0049f6d0` |
 | 7 | Top-level call by an entitled guild master? | automatic |  | Two rated trades? | This test is passed and the evaluation moves on to the next question. |  | `gm_CheckZunftPreismanipulation` | `0x0049f6d0` |
 | 8 | Two rated trades? | automatic | `!pair_found` | Rejected (returns 0) | Fewer than two trades could be rated, or the lowest and highest scoring slot are the same, so there is nothing to play off. | returns `0` | `gm_MapBuildingCatToGuildSlot` `ai_EvalRecipePriceRatios` | `0x0049f6d0` |
@@ -94,15 +94,15 @@ stateDiagram-v2
 | 17 | Roll the direction | automatic | `rnd4 == 0` | Selected (returns 0x36) | The roll gives direction -1. | `direction = -1`<br>`ret = 0x36`<br>returns `0x36` | `gm_RandomMod` | `0x0049f6d0` |
 | 18 | Roll the direction | automatic | `rnd4 == 2` | Selected (returns 0x36) | The roll gives direction +1. | `direction = 1`<br>`ret = 0x36`<br>returns `0x36` | `gm_RandomMod` | `0x0049f6d0` |
 | 19 | Roll the direction | automatic |  | Rejected (returns 0) | The roll gives direction 0 or 2 (gm_RandomMod result 1 or 3), so the actor leaves prices alone this turn. | returns `0` | `gm_RandomMod` | `0x0049f6d0` |
-| 20 | Record type 0x15? | automatic | `rec_type == 0x15` | Executed | The order {3, guild slot, direction} is executed by the guild code. | `run_ret = 0x36`<br>returns `0x36` | `gm_ExecZunftPreismanipulation` | `ai_RunZunftPreismanipulation:6` |
-| 21 | Record type 0x15? | automatic |  | Run failed (returns 0) | The stored request is not a price order. | returns `0` |  | `ai_RunZunftPreismanipulation:12` |
+| 20 | Record type 0x15? | automatic | `rec_type == 0x15` | Executed | The order {3, guild slot, direction} is executed by the guild code. | `run_ret = 0x36`<br>returns `0x36` | `gm_ExecZunftPreismanipulation` | `am_ExecZunftPreismanipulation:6` |
+| 21 | Record type 0x15? | automatic |  | Run failed (returns 0) | The stored request is not a price order. | returns `0` |  | `am_ExecZunftPreismanipulation:12` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
 | `start` | am_PssblZunftPreismanipulation() | ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method. |
-| `run` | ai_RunZunftPreismanipulation() | am_ExecMethod calls the run callback with the entity and the two stored 0x18 byte argument records (entity+0x134, entity+0x14c). |
+| `run` | am_ExecZunftPreismanipulation() | am_ExecMethod calls the run callback with the entity and the two stored 0x18 byte argument records (entity+0x134, entity+0x14c). |
 
 ## Variables
 
@@ -121,18 +121,18 @@ stateDiagram-v2
 | `tie` | internal | int | 0 |  | Working direction value. |
 | `direction` | output | int | 0 |  | Value written to order+0x10: -1 or 1. Which sign raises prices is not established. |
 | `ret` | output | int | 0 |  | Return value of am_PssblZunftPreismanipulation. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |
-| `run_ret` | output | int | 0 |  | Return value of ai_RunZunftPreismanipulation. Nonzero makes am_ExecMethod apply the desire effects. |
+| `run_ret` | output | int | 0 |  | Return value of am_ExecZunftPreismanipulation. Nonzero makes am_ExecMethod apply the desire effects. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `am_PssblZunftPreismanipulation` | native disassembly | EXACT | GOLDTL `0x0049f6d0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
-| `ai_RunZunftPreismanipulation` | C source | EXACT | GOLDTL `0x0049fa80` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `am_ExecZunftPreismanipulation` | C source | EXACT | GOLDTL `0x0049fa80` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 
 ## Notes
 
 - am_PssblZunftPreismanipulation was SIZE_MISMATCH at the time in GOLDTL and GOLDDETL. The transitions were read from the GOLDTL decompile at 0x0049f6d0, which agrees with am_PssblZunftPreismanipulation:26-191.
 - When a later trade scores below the current lowest one, the code stores index 1 in k, not the loop index (native 0x0049f6d0, am_PssblZunftPreismanipulation:205). The machine treats k as given.
 - Score per trade: (total + 1 - own) / total * (16 - own) / 15 * average price ratio, with total and own capped at 15.
-- ai_RunZunftPreismanipulation is in am_PssblZunftAufruhr and has status RELOC.
+- am_ExecZunftPreismanipulation is in am_PssblZunftAufruhr and has status RELOC.

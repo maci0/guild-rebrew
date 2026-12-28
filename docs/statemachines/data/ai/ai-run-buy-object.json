@@ -8,7 +8,7 @@
   "summary": "Executes method 0x0b, the generic prerequisite 'get me this item'. The second order says for whom (an inventory record, a building or a person), the first which goods type and how many. For the guild upgrade method (field d == 0x39) the buyer's home treasury pays the price and the routine answers as method 0x39.",
   "sources": [
     {
-      "function": "ai_RunBuyObject",
+      "function": "am_ExecObjektKaufen",
       "module": "GOLDTL",
       "va": "0x004973a0",
       "basis": "source"
@@ -67,7 +67,7 @@
   "events": [
     {
       "id": "run",
-      "label": "ai_RunBuyObject()",
+      "label": "am_ExecObjektKaufen()",
       "doc": "am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
     }
   ],
@@ -105,7 +105,7 @@
       ],
       "returns": "0",
       "doc": "No recipient or not a goods order.",
-      "src": "ai_RunBuyObject:30",
+      "src": "am_ExecObjektKaufen:30",
       "calls": [
         "gm_FindRecordById",
         "gm_SearchTable67",
@@ -122,7 +122,7 @@
       ],
       "returns": "0",
       "doc": "The guild purchase has nobody to pay for it.",
-      "src": "ai_RunBuyObject:39",
+      "src": "am_ExecObjektKaufen:39",
       "calls": [
         "gm_GetSeasonPrice",
         "gm_ResolveEntityById"
@@ -144,7 +144,7 @@
       ],
       "returns": "0x39",
       "doc": "The purchase is part of a guild house upgrade.",
-      "src": "ai_RunBuyObject:36"
+      "src": "am_ExecObjektKaufen:36"
     },
     {
       "from": "*",
@@ -159,7 +159,7 @@
       ],
       "returns": "0x0b",
       "doc": "The character buys the item it needs.",
-      "src": "ai_RunBuyObject:46"
+      "src": "am_ExecObjektKaufen:46"
     }
   ],
   "notes": [

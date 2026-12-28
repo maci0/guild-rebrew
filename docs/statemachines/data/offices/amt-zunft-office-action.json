@@ -78,7 +78,7 @@
     {
       "id": "exec",
       "label": "amt_HandleOfficeAction(actor, target)",
-      "doc": "One of the three office intrigue dialogs or the AI method ai_RunZunftLevel3 starts the intrigue."
+      "doc": "One of the three office intrigue dialogs or the AI method am_ExecZunftLevel3 starts the intrigue."
     }
   ],
   "initial": "idle",

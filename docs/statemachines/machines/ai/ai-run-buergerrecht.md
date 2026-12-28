@@ -40,14 +40,14 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | run | `!townhall \|\| !treasury` | Rejected | Without a town hall and treasury nobody can sell citizenship. | `ret = 0`<br>returns `0` | `gm_StartFilteredEntitySearch` `gm_ff_Objekt` | `ai_RunBuergerrecht:13` |
-| 1 | any state | run |  | Citizenship bought | The character becomes a citizen. Rival dynasties' new citizens are announced to the players. | `ret = 0x19`<br>`notices = kind == 5 ? players : 0`<br>returns `0x19` | `gm_StartFilteredEntitySearch` `gm_ff_Objekt` `cm_RequestTransferCurrencyNoKill` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` `cm_RequestChangeBits` `gm_RandomMod` `gm_AddTime` `cm_SendCopyEntityData` | `ai_RunBuergerrecht:20` |
+| 0 | any state | run | `!townhall \|\| !treasury` | Rejected | Without a town hall and treasury nobody can sell citizenship. | `ret = 0`<br>returns `0` | `gm_StartFilteredEntitySearch` `gm_ff_Objekt` | `am_ExecBuergerrecht:13` |
+| 1 | any state | run |  | Citizenship bought | The character becomes a citizen. Rival dynasties' new citizens are announced to the players. | `ret = 0x19`<br>`notices = kind == 5 ? players : 0`<br>returns `0x19` | `gm_StartFilteredEntitySearch` `gm_ff_Objekt` `cm_RequestTransferCurrencyNoKill` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` `cm_RequestChangeBits` `gm_RandomMod` `gm_AddTime` `cm_SendCopyEntityData` | `am_ExecBuergerrecht:20` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `run` | ai_RunBuergerrecht() | am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
+| `run` | am_ExecBuergerrecht() | am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
 
 ## Variables
 
@@ -64,7 +64,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_RunBuergerrecht` | C source | EXACT | GOLDTL `0x00499ad0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `am_ExecBuergerrecht` | C source | EXACT | GOLDTL `0x00499ad0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 
 ## Notes
 

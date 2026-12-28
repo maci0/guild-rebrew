@@ -4,7 +4,7 @@ Generated from [`data/ai/ai-amt-action-dispatch.json`](../../data/ai/ai-amt-acti
 
 [Atlas](../../README.md) / [ai](README.md) / [All systems of the game](../app/game-systems.md) / [Computer players overview](ai-overview.md) / [AI decision: choose and run one method](ai-decision-cycle.md)
 
-Turns an office action order (kind 0x10, action numbers 0x12 to 0x37) into a gm_CheckPrivilege call. The switch decides which fields of the two orders are copied into the query: no argument, one target, two targets, a target and a value, or two values. Used by ai_RunUseAmt (method 0x27).
+Turns an office action order (kind 0x10, action numbers 0x12 to 0x37) into a gm_CheckPrivilege call. The switch decides which fields of the two orders are copied into the query: no argument, one target, two targets, a target and a value, or two values. Used by am_ExecUseAmt (method 0x27).
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ai-amt-action-dispatch)
 
@@ -73,7 +73,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `execute` | ai_ExecuteAmtAction(entity, cmd, params) | ai_RunUseAmt forwards its two orders. |
+| `execute` | ai_ExecuteAmtAction(entity, cmd, params) | am_ExecUseAmt forwards its two orders. |
 
 ## Variables
 

@@ -135,45 +135,17 @@ Game functions cited as the source of a machine.
 | `ai_PushActiveMethod` | [Active method stack](machines/ai/ai-active-method-stack.md) | source | EXACT |
 | `ai_PushActiveMethod` | [Prerequisite method selection (ai_SelectBestMethod)](machines/ai/ai-sub-method-selection.md) | source | EXACT |
 | `ai_RequestAusbauUpgrade` | [Meister requests a capacity upgrade (Ausbau)](machines/ai/ai-ausbau-upgrade-request.md) | source | EXACT |
-| `ai_RunAblassKaufen` | [Run: Ablass kaufen (buy indulgence, confess)](machines/ai/ai-run-ablass-kaufen.md) | source | EXACT |
 | `ai_RunAlchemistryItems` | [Run: alchemy items (buy or use)](machines/ai/ai-run-alchemistry-items.md) | source | EXACT |
-| `ai_RunAmtsbewerbung` | [Run: Amtsbewerbung (apply for office)](machines/ai/ai-run-amtsbewerbung.md) | source | EXACT |
-| `ai_RunAnschwaerzen` | [Run: social attacks and office powers (thin wrappers)](machines/ai/ai-run-social-methods.md) | source | EXACT |
-| `ai_RunAnschwaerzen` | [Social deed cooldown bits (+0x1e8)](machines/ai/ai-social-cooldown-flags.md) | source | EXACT |
-| `ai_RunBaumeister` | [Run: Baumeister (city builder office)](machines/ai/ai-run-baumeister.md) | source | EXACT |
-| `ai_RunBeatUp` | [Run: Verpruegeln (beat up)](machines/ai/ai-run-beat-up.md) | source | EXACT |
-| `ai_RunBeleidigen` | [Run: social attacks and office powers (thin wrappers)](machines/ai/ai-run-social-methods.md) | source | EXACT |
-| `ai_RunBerufsausbildung` | [Run: Berufsausbildung (vocational training)](machines/ai/ai-run-berufsausbildung.md) | source | EXACT |
-| `ai_RunBestechung` | [Run: Bestechung (bribe)](machines/ai/ai-run-bestechung.md) | source | EXACT |
-| `ai_RunBestechung` | [Social deed cooldown bits (+0x1e8)](machines/ai/ai-social-cooldown-flags.md) | source | EXACT |
-| `ai_RunBetriebBauen` | [Run: Betrieb bauen (acquire a business)](machines/ai/ai-run-betrieb-bauen.md) | source | EXACT |
 | `ai_RunBetriebUpgraden` | [Run routines without branches](machines/ai/ai-run-unconditional-methods.md) | source | EXACT |
 | `ai_RunBetriebUpgradenAP` | [Run routines without branches](machines/ai/ai-run-unconditional-methods.md) | source | EXACT |
-| `ai_RunBildung` | [Run routines without branches](machines/ai/ai-run-unconditional-methods.md) | source | EXACT |
-| `ai_RunBildungBeruf` | [Run routines without branches](machines/ai/ai-run-unconditional-methods.md) | source | EXACT |
 | `ai_RunBlutrache` | [Run: Blutrache (blood feud)](machines/ai/ai-run-blutrache.md) | source | EXACT |
-| `ai_RunBuergermeisterKerker` | [Run: Buergermeister upgrades Kerker or Rathaus](machines/ai/ai-run-buergermeister-upgrade.md) | source | EXACT |
-| `ai_RunBuergermeisterRathaus` | [Run: Buergermeister upgrades Kerker or Rathaus](machines/ai/ai-run-buergermeister-upgrade.md) | source | EXACT |
-| `ai_RunBuergerrecht` | [Run: Buergerrecht (buy citizenship)](machines/ai/ai-run-buergerrecht.md) | source | EXACT |
-| `ai_RunBuyObject` | [Run: Objekt kaufen (buy an item for someone)](machines/ai/ai-run-buy-object.md) | source | EXACT |
 | `ai_RunCannonTower` | [Run: Kanonenturm (fire cannon tower)](machines/ai/ai-run-cannon-tower.md) | source | EXACT |
-| `ai_RunChangeProfession` | [Run: change profession](machines/ai/ai-run-change-profession.md) | source | EXACT |
 | `ai_RunDeathPact` | [Run: graveyard owner powers](machines/ai/ai-run-graveyard-owner.md) | source | EXACT |
 | `ai_RunDomizil` | [Run: build or upgrade Domizil and Sculpture](machines/ai/ai-run-domizil-sculpture.md) | source | EXACT |
-| `ai_RunDrohen` | [Run: social attacks and office powers (thin wrappers)](machines/ai/ai-run-social-methods.md) | source | EXACT |
 | `ai_RunDummyVergnuegen` | [Run routines without branches](machines/ai/ai-run-unconditional-methods.md) | source | EXACT |
-| `ai_RunDunkleEcke` | [Run: Dunkle Ecke (shady corner dealings)](machines/ai/ai-run-dunkle-ecke.md) | source | EXACT |
-| `ai_RunEducationObject` | [Run: use a special object (six methods)](machines/ai/ai-run-use-special-object.md) | source | EXACT |
 | `ai_RunEhrerbietung` | [Run routines without branches](machines/ai/ai-run-unconditional-methods.md) | source | EXACT |
-| `ai_RunErpressen` | [Run: social attacks and office powers (thin wrappers)](machines/ai/ai-run-social-methods.md) | source | EXACT |
 | `ai_RunGraveyardOwner` | [Run: graveyard owner powers](machines/ai/ai-run-graveyard-owner.md) | source | EXACT |
 | `ai_RunHandleGrave` | [Run: handle a family grave](machines/ai/ai-run-handle-grave.md) | source | EXACT |
-| `ai_RunKreditNehmen` | [Run: Kredit nehmen (take a loan)](machines/ai/ai-run-kredit-nehmen.md) | source | EXACT |
-| `ai_RunObjektKaufen` | [Run: Objekt kaufen (market) and Raum kaufen](machines/ai/ai-run-market-purchase.md) | source | EXACT |
-| `ai_RunPamphlete` | [Run: social attacks and office powers (thin wrappers)](machines/ai/ai-run-social-methods.md) | source | EXACT |
-| `ai_RunPamphlete` | [Social deed cooldown bits (+0x1e8)](machines/ai/ai-social-cooldown-flags.md) | source | EXACT |
-| `ai_RunRaumKaufen` | [Run: Objekt kaufen (market) and Raum kaufen](machines/ai/ai-run-market-purchase.md) | source | EXACT |
-| `ai_RunRepairBuilding` | [Run routines without branches](machines/ai/ai-run-unconditional-methods.md) | source | EXACT |
 | `ai_RunResourceMaster` | [Field planting latch](machines/ai/ai-run-resource-master-plant-latch.md) | native | EXACT |
 | `ai_RunResourceMaster` | [Goods plan class flags](machines/ai/ai-collect-building-goods-plan-class-flags.md) | native | EXACT |
 | `ai_RunResourceMaster` | [Goods plan flag 0x10: fetch job](machines/ai/ai-run-resource-master-flag-fetch.md) | native | EXACT |
@@ -182,38 +154,17 @@ Game functions cited as the source of a machine.
 | `ai_RunResourceMaster` | [Raw material Meister production pass](machines/ai/ai-run-resource-master.md) | native | EXACT |
 | `ai_RunResourceMaster` | [Resource Meister setup latch](machines/ai/ai-run-resource-master-setup-latch.md) | native | EXACT |
 | `ai_RunResourceMaster` | [Task and worker count for dispatch](machines/ai/ai-master-production-task-count.md) | native | EXACT |
-| `ai_RunSabotieren` | [Run: Sabotieren (sabotage a building)](machines/ai/ai-run-sabotieren.md) | source | EXACT |
 | `ai_RunSculpture` | [Run: build or upgrade Domizil and Sculpture](machines/ai/ai-run-domizil-sculpture.md) | source | EXACT |
 | `ai_RunSecretRoom` | [Run: secret room actions](machines/ai/ai-run-secret-room.md) | source | EXACT |
 | `ai_RunSecretRoomDomizilAttack` | [Run: secret room actions](machines/ai/ai-run-secret-room.md) | source | EXACT |
 | `ai_RunSecretRoomMode1` | [Run: secret room actions](machines/ai/ai-run-secret-room.md) | source | EXACT |
 | `ai_RunSecretRoomMode2` | [Run: secret room actions](machines/ai/ai-run-secret-room.md) | source | EXACT |
 | `ai_RunSecretRoomSpyKiller` | [Run: secret room actions](machines/ai/ai-run-secret-room.md) | source | EXACT |
-| `ai_RunSecurityObject` | [Run: use a special object (six methods)](machines/ai/ai-run-use-special-object.md) | source | EXACT |
-| `ai_RunSpionage` | [Run: Spionage (spy on a person)](machines/ai/ai-run-spionage.md) | source | EXACT |
-| `ai_RunStammtisch` | [Run: Stammtisch (regulars' table)](machines/ai/ai-run-stammtisch.md) | source | EXACT |
-| `ai_RunStudium` | [Run: Studium (university study)](machines/ai/ai-run-studium.md) | source | EXACT |
 | `ai_RunTheater` | [Run routines without branches](machines/ai/ai-run-unconditional-methods.md) | source | EXACT |
-| `ai_RunUpgradeZunft` | [Run: upgrade the Zunft (guild house)](machines/ai/ai-run-upgrade-zunft.md) | source | EXACT |
-| `ai_RunUseAmt` | [Run: social attacks and office powers (thin wrappers)](machines/ai/ai-run-social-methods.md) | source | EXACT |
-| `ai_RunUseDynastyObject` | [Run: use a special object (six methods)](machines/ai/ai-run-use-special-object.md) | source | EXACT |
-| `ai_RunUseObjectAnsehen` | [Run: use a special object (six methods)](machines/ai/ai-run-use-special-object.md) | source | EXACT |
-| `ai_RunUseObjectAps` | [AI method 0x1d UseObject (APS)](machines/ai/ai-method-use-object-aps.md) | source | EXACT |
-| `ai_RunUseObjectGemeinheit` | [Run: use a special object (six methods)](machines/ai/ai-run-use-special-object.md) | source | EXACT |
-| `ai_RunUseObjectMilitary` | [Run: use a special object (six methods)](machines/ai/ai-run-use-special-object.md) | source | EXACT |
-| `ai_RunUseObjectUnversehrtheit` | [AI method 0x1f UseObject (Unversehrtheit)](machines/ai/ai-method-use-object-unversehrtheit.md) | source | EXACT |
-| `ai_RunUseParfuem` | [AI method 0x23 Use Parfuem](machines/ai/ai-method-use-parfuem.md) | source | EXACT |
-| `ai_RunUsePrivs` | [AI method 0x2d Use Privs](machines/ai/ai-method-use-privs.md) | source | EXACT |
-| `ai_RunUseTrank` | [AI method 0x24 Use Trank (run)](machines/ai/ai-run-use-trank.md) | source | EXACT |
 | `ai_RunVerfluchen` | [AI method 0x45 Verfluchen](machines/ai/ai-method-verfluchen.md) | source | EXACT |
-| `ai_RunWohnsitzBauen` | [AI method 0x11 Wohnsitz bauen](machines/ai/ai-method-wohnsitz-bauen.md) | source | EXACT |
-| `ai_RunWohnsitzKaufen` | [AI method 0x10 Wohnsitz kaufen](machines/ai/ai-method-wohnsitz-kaufen.md) | source | EXACT |
 | `ai_RunWohnsitzUpgraden` | [AI method 0x12 Wohnsitz upgraden (Credits)](machines/ai/ai-method-wohnsitz-upgraden.md) | source | EXACT |
 | `ai_RunWorkshopMaster` | [Meister product reset latch (bit 0x100)](machines/ai/ai-meister-building-update-hour-latch.md) | native | EXACT |
 | `ai_RunWorkshopMaster` | [Meister production pass, category 0x1f (ai_RunWorkshopMaster)](machines/ai/ai-run-workshop-master.md) | native | EXACT |
-| `ai_RunZunftAufruhr` | [AI method 0x37 Zunft Aufruhr](machines/ai/ai-method-zunft-aufruhr.md) | source | EXACT |
-| `ai_RunZunftLevel3` | [AI method 0x38 Zunft Level 3](machines/ai/ai-method-zunft-level3.md) | source | EXACT |
-| `ai_RunZunftPreismanipulation` | [AI method 0x36 Zunft Preismanipulation](machines/ai/ai-method-zunft-preismanipulation.md) | source | EXACT |
 | `ai_SelectBestMethod` | [Prerequisite method selection (ai_SelectBestMethod)](machines/ai/ai-sub-method-selection.md) | source | EXACT |
 | `ai_SelectEntityMethod` | [AI decision: choose and run one method](machines/ai/ai-decision-cycle.md) | source | EXACT |
 | `ai_SelectEntityMethod` | [Method selection for one entity](machines/ai/ai-method-selection.md) | source | EXACT |
@@ -279,9 +230,58 @@ Game functions cited as the source of a machine.
 | `ain_WSExecCommand` | [Dice game player stage](machines/game-rules/dice-game-player-stage.md) | source | EXACT |
 | `ain_WSUpdateCommandStatus` | [Dice game player stage](machines/game-rules/dice-game-player-stage.md) | source | EXACT |
 | `AllocVideoListNode` | [Movie playback client](machines/ui/ui-video-client-lifecycle.md) | source | EXACT |
+| `am_ExecAblassKaufen` | [Run: Ablass kaufen (buy indulgence, confess)](machines/ai/ai-run-ablass-kaufen.md) | source | EXACT |
+| `am_ExecAmtsbewerbung` | [Run: Amtsbewerbung (apply for office)](machines/ai/ai-run-amtsbewerbung.md) | source | EXACT |
+| `am_ExecAnschwaerzen` | [Run: social attacks and office powers (thin wrappers)](machines/ai/ai-run-social-methods.md) | source | EXACT |
+| `am_ExecAnschwaerzen` | [Social deed cooldown bits (+0x1e8)](machines/ai/ai-social-cooldown-flags.md) | source | EXACT |
+| `am_ExecBaumeister` | [Run: Baumeister (city builder office)](machines/ai/ai-run-baumeister.md) | source | EXACT |
+| `am_ExecBeleidigen` | [Run: social attacks and office powers (thin wrappers)](machines/ai/ai-run-social-methods.md) | source | EXACT |
+| `am_ExecBerufsausbildung` | [Run: Berufsausbildung (vocational training)](machines/ai/ai-run-berufsausbildung.md) | source | EXACT |
+| `am_ExecBestechung` | [Run: Bestechung (bribe)](machines/ai/ai-run-bestechung.md) | source | EXACT |
+| `am_ExecBestechung` | [Social deed cooldown bits (+0x1e8)](machines/ai/ai-social-cooldown-flags.md) | source | EXACT |
+| `am_ExecBetriebBauen` | [Run: Betrieb bauen (acquire a business)](machines/ai/ai-run-betrieb-bauen.md) | source | EXACT |
+| `am_ExecBildung` | [Run routines without branches](machines/ai/ai-run-unconditional-methods.md) | source | EXACT |
+| `am_ExecBildungBeruf` | [Run routines without branches](machines/ai/ai-run-unconditional-methods.md) | source | EXACT |
+| `am_ExecBuergermeisterKerker` | [Run: Buergermeister upgrades Kerker or Rathaus](machines/ai/ai-run-buergermeister-upgrade.md) | source | EXACT |
+| `am_ExecBuergermeisterRathaus` | [Run: Buergermeister upgrades Kerker or Rathaus](machines/ai/ai-run-buergermeister-upgrade.md) | source | EXACT |
+| `am_ExecBuergerrecht` | [Run: Buergerrecht (buy citizenship)](machines/ai/ai-run-buergerrecht.md) | source | EXACT |
+| `am_ExecChangeProfession` | [Run: change profession](machines/ai/ai-run-change-profession.md) | source | EXACT |
+| `am_ExecDrohen` | [Run: social attacks and office powers (thin wrappers)](machines/ai/ai-run-social-methods.md) | source | EXACT |
+| `am_ExecDunkleEcke` | [Run: Dunkle Ecke (shady corner dealings)](machines/ai/ai-run-dunkle-ecke.md) | source | EXACT |
+| `am_ExecErpressung` | [Run: social attacks and office powers (thin wrappers)](machines/ai/ai-run-social-methods.md) | source | EXACT |
+| `am_ExecGebaeudeRenovieren` | [Run routines without branches](machines/ai/ai-run-unconditional-methods.md) | source | EXACT |
+| `am_ExecKreditNehmen` | [Run: Kredit nehmen (take a loan)](machines/ai/ai-run-kredit-nehmen.md) | source | EXACT |
 | `am_ExecMethod` | [AI decision: choose and run one method](machines/ai/ai-decision-cycle.md) | source | EXACT |
 | `am_ExecMethod` | [Computer character feud (Fehde) life cycle](machines/ai/ai-entity-feud.md) | source | EXACT |
 | `am_ExecMethod` | [Execute the stored method and book its effects](machines/ai/ai-run-selected-method.md) | source | EXACT |
+| `am_ExecObjektKaufen` | [Run: Objekt kaufen (buy an item for someone)](machines/ai/ai-run-buy-object.md) | source | EXACT |
+| `am_ExecObjektKaufenMarkt` | [Run: Objekt kaufen (market) and Raum kaufen](machines/ai/ai-run-market-purchase.md) | source | EXACT |
+| `am_ExecPamphlet` | [Run: social attacks and office powers (thin wrappers)](machines/ai/ai-run-social-methods.md) | source | EXACT |
+| `am_ExecPamphlet` | [Social deed cooldown bits (+0x1e8)](machines/ai/ai-social-cooldown-flags.md) | source | EXACT |
+| `am_ExecRaumKaufen` | [Run: Objekt kaufen (market) and Raum kaufen](machines/ai/ai-run-market-purchase.md) | source | EXACT |
+| `am_ExecSabotieren` | [Run: Sabotieren (sabotage a building)](machines/ai/ai-run-sabotieren.md) | source | EXACT |
+| `am_ExecSpionage` | [Run: Spionage (spy on a person)](machines/ai/ai-run-spionage.md) | source | EXACT |
+| `am_ExecStammtisch` | [Run: Stammtisch (regulars' table)](machines/ai/ai-run-stammtisch.md) | source | EXACT |
+| `am_ExecStudium` | [Run: Studium (university study)](machines/ai/ai-run-studium.md) | source | EXACT |
+| `am_ExecUpgradeZunft` | [Run: upgrade the Zunft (guild house)](machines/ai/ai-run-upgrade-zunft.md) | source | EXACT |
+| `am_ExecUseAmt` | [Run: social attacks and office powers (thin wrappers)](machines/ai/ai-run-social-methods.md) | source | EXACT |
+| `am_ExecUseObjAnsehen` | [Run: use a special object (six methods)](machines/ai/ai-run-use-special-object.md) | source | EXACT |
+| `am_ExecUseObjAPS` | [AI method 0x1d UseObject (APS)](machines/ai/ai-method-use-object-aps.md) | source | EXACT |
+| `am_ExecUseObjBildung` | [Run: use a special object (six methods)](machines/ai/ai-run-use-special-object.md) | source | EXACT |
+| `am_ExecUseObjDynastie` | [Run: use a special object (six methods)](machines/ai/ai-run-use-special-object.md) | source | EXACT |
+| `am_ExecUseObjGemeinheit` | [Run: use a special object (six methods)](machines/ai/ai-run-use-special-object.md) | source | EXACT |
+| `am_ExecUseObjMilitary` | [Run: use a special object (six methods)](machines/ai/ai-run-use-special-object.md) | source | EXACT |
+| `am_ExecUseObjSicherheit` | [Run: use a special object (six methods)](machines/ai/ai-run-use-special-object.md) | source | EXACT |
+| `am_ExecUseObjUnversehrtheit` | [AI method 0x1f UseObject (Unversehrtheit)](machines/ai/ai-method-use-object-unversehrtheit.md) | source | EXACT |
+| `am_ExecUseParfuem` | [AI method 0x23 Use Parfuem](machines/ai/ai-method-use-parfuem.md) | source | EXACT |
+| `am_ExecUsePrivs` | [AI method 0x2d Use Privs](machines/ai/ai-method-use-privs.md) | source | EXACT |
+| `am_ExecUseTrank` | [AI method 0x24 Use Trank (run)](machines/ai/ai-run-use-trank.md) | source | EXACT |
+| `am_ExecVerpruegeln` | [Run: Verpruegeln (beat up)](machines/ai/ai-run-beat-up.md) | source | EXACT |
+| `am_ExecWohnsitzBauen` | [AI method 0x11 Wohnsitz bauen](machines/ai/ai-method-wohnsitz-bauen.md) | source | EXACT |
+| `am_ExecWohnsitzKaufen` | [AI method 0x10 Wohnsitz kaufen](machines/ai/ai-method-wohnsitz-kaufen.md) | source | EXACT |
+| `am_ExecZunftAufruhr` | [AI method 0x37 Zunft Aufruhr](machines/ai/ai-method-zunft-aufruhr.md) | source | EXACT |
+| `am_ExecZunftLevel3` | [AI method 0x38 Zunft Level 3](machines/ai/ai-method-zunft-level3.md) | source | EXACT |
+| `am_ExecZunftPreismanipulation` | [AI method 0x36 Zunft Preismanipulation](machines/ai/ai-method-zunft-preismanipulation.md) | source | EXACT |
 | `am_PssblAblassKaufen` | [AI method 0x26 Ablass Kaufen (pick)](machines/ai/ai-start-ablass-kaufen.md) | source | EXACT |
 | `am_PssblAnschwaerzen` | [Social deed cooldown bits (+0x1e8)](machines/ai/ai-social-cooldown-flags.md) | source | EXACT |
 | `am_PssblApsSparen` | [AI method 0x1a ApsSparen (pick)](machines/ai/ai-start-aps-sparen.md) | source | EXACT |

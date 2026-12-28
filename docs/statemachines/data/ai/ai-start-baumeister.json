@@ -5,7 +5,7 @@
   "parent": "ai-decision-cycle",
   "subsystem": "ai",
   "kind": "sequence",
-  "summary": "Pick callback of computer player method 0x2f: the town master builder (Baumeister, office code 0xa at +0x166) spends town funds. It repairs a damaged category 3 town building through sub-method 0xf, or with a 1 in 8 chance has a town building raised to type 9 or 10 or prepares a site for a new type 8 building. The run callback (ai_RunBaumeister) logs these as upgr_brunnen and bau_brunnen, so the buildings are the town wells (Brunnen).",
+  "summary": "Pick callback of computer player method 0x2f: the town master builder (Baumeister, office code 0xa at +0x166) spends town funds. It repairs a damaged category 3 town building through sub-method 0xf, or with a 1 in 8 chance has a town building raised to type 9 or 10 or prepares a site for a new type 8 building. The run callback (am_ExecBaumeister) logs these as upgr_brunnen and bau_brunnen, so the buildings are the town wells (Brunnen).",
   "sources": [
     {
       "function": "am_PssblBaumeister",

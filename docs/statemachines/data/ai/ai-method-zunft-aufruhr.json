@@ -15,7 +15,7 @@
       "basis": "source"
     },
     {
-      "function": "ai_RunZunftAufruhr",
+      "function": "am_ExecZunftAufruhr",
       "module": "GOLDTL",
       "va": "0x0049fc30",
       "status": "RELOC",
@@ -106,7 +106,7 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Return value of ai_RunZunftAufruhr. Nonzero makes am_ExecMethod apply the desire effects."
+      "doc": "Return value of am_ExecZunftAufruhr. Nonzero makes am_ExecMethod apply the desire effects."
     }
   ],
   "events": [
@@ -117,7 +117,7 @@
     },
     {
       "id": "run",
-      "label": "ai_RunZunftAufruhr()",
+      "label": "am_ExecZunftAufruhr()",
       "doc": "am_ExecMethod calls the run callback with the entity and the two stored 0x18 byte argument records (entity+0x134, entity+0x14c)."
     }
   ],
@@ -252,7 +252,7 @@
       "from": "selected",
       "to": "r-type",
       "event": "run",
-      "src": "ai_RunZunftAufruhr:1",
+      "src": "am_ExecZunftAufruhr:1",
       "doc": "The decision loop executes the stored method for the entity."
     },
     {
@@ -383,18 +383,18 @@
       ],
       "returns": "0x37",
       "doc": "Message {2, target id, cost}.",
-      "src": "ai_RunZunftAufruhr:6"
+      "src": "am_ExecZunftAufruhr:6"
     },
     {
       "from": "r-type",
       "to": "run-failed",
       "returns": "0",
-      "src": "ai_RunZunftAufruhr:12",
+      "src": "am_ExecZunftAufruhr:12",
       "doc": "The stored request is not a riot target, so nothing is done."
     }
   ],
   "notes": [
-    "am_PssblZunftAufruhr also contains ai_RunZunftPreismanipulation, modelled in ai-method-zunft-preismanipulation.",
+    "am_PssblZunftAufruhr also contains am_ExecZunftPreismanipulation, modelled in ai-method-zunft-preismanipulation.",
     "The guards use integer arithmetic in place of the float products 0.01f and 0.22f."
   ]
 }

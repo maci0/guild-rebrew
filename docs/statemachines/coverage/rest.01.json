@@ -299,7 +299,7 @@
     "reason": "Rebuilds the prev links along the found path from the meet node and then reverses its next links; native GOLDTL 0x00421f10 does the same walk."
   },
   {
-    "functions": ["RunBuergermeister"],
+    "functions": ["am_ExecBuergermeister"],
     "verdict": "part-of",
     "machine": "ai-start-buergermeister",
     "reason": "Run callback of method 0x2e for the mayor (code 0x0f): mode 4 sends an upgrade action for the target and pays 30 percent of its value, otherwise builds a workers' lodging with amt_ExecGebaeudeBauen and pays its full value from the town funds."

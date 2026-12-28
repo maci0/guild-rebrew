@@ -47,17 +47,17 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | run | `o1_kind == 4 && o2_kind == 1` | Informant hired | The character sends an informant out from the dark corner of its own tavern. The action reports up to three crime records. | `ret = 0x32`<br>`msg = 0x74`<br>returns `0x32` | `ai_DispatchDunkleEcke` `cm_SendCopyEntityData` `gm_ModifyHealth` | `ai_RunDunkleEcke:3` |
-| 1 | any state | run | `o1_kind == 0x13 && o2_kind == 4 && goods_ok` | Evidence bought | The character buys the evidence of a crime that the dark corner offers. | `ret = 0x32`<br>`visited = 1`<br>`msg = 0`<br>returns `0x32` | `cm_RequestChangeBits` `aip_ExecDunkleEcke` | `ai_RunDunkleEcke:8` |
-| 2 | any state | run | `o1_kind == 0x13 && o2_kind == 4` | Rejected | The purchase failed, but the visit flag is already set. | `ret = 0`<br>`visited = 1`<br>`msg = 0`<br>returns `0` | `cm_RequestChangeBits` `aip_ExecDunkleEcke` | `ai_RunDunkleEcke:10` |
-| 3 | any state | run | `o1_kind == 0` | Visit noted | There was nothing to do in the corner today; the character will not come back at once. | `ret = 0x32`<br>`visited = 1`<br>`msg = 0`<br>returns `0x32` | `cm_RequestChangeBits` | `ai_RunDunkleEcke:14` |
-| 4 | any state | run |  | Rejected | The orders match none of the three cases. | `ret = 0`<br>returns `0` |  | `ai_RunDunkleEcke:18` |
+| 0 | any state | run | `o1_kind == 4 && o2_kind == 1` | Informant hired | The character sends an informant out from the dark corner of its own tavern. The action reports up to three crime records. | `ret = 0x32`<br>`msg = 0x74`<br>returns `0x32` | `ai_DispatchDunkleEcke` `cm_SendCopyEntityData` `gm_ModifyHealth` | `am_ExecDunkleEcke:3` |
+| 1 | any state | run | `o1_kind == 0x13 && o2_kind == 4 && goods_ok` | Evidence bought | The character buys the evidence of a crime that the dark corner offers. | `ret = 0x32`<br>`visited = 1`<br>`msg = 0`<br>returns `0x32` | `cm_RequestChangeBits` `aip_ExecDunkleEcke` | `am_ExecDunkleEcke:8` |
+| 2 | any state | run | `o1_kind == 0x13 && o2_kind == 4` | Rejected | The purchase failed, but the visit flag is already set. | `ret = 0`<br>`visited = 1`<br>`msg = 0`<br>returns `0` | `cm_RequestChangeBits` `aip_ExecDunkleEcke` | `am_ExecDunkleEcke:10` |
+| 3 | any state | run | `o1_kind == 0` | Visit noted | There was nothing to do in the corner today; the character will not come back at once. | `ret = 0x32`<br>`visited = 1`<br>`msg = 0`<br>returns `0x32` | `cm_RequestChangeBits` | `am_ExecDunkleEcke:14` |
+| 4 | any state | run |  | Rejected | The orders match none of the three cases. | `ret = 0`<br>returns `0` |  | `am_ExecDunkleEcke:18` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `run` | ai_RunDunkleEcke() | am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
+| `run` | am_ExecDunkleEcke() | am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
 
 ## Variables
 
@@ -74,7 +74,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_RunDunkleEcke` | C source | EXACT | GOLDTL `0x0049e860` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `am_ExecDunkleEcke` | C source | EXACT | GOLDTL `0x0049e860` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 | `ai_DispatchDunkleEcke` | C source | EXACT | GOLDTL `0x004ab0d0` | [`ai_privilegien.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_privilegien.c) |
 
 ## Notes

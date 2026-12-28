@@ -1,18 +1,18 @@
 [
   {
-    "functions": ["ai_RunUseObjectUnversehrtheit"],
+    "functions": ["am_ExecUseObjUnversehrtheit"],
     "verdict": "part-of",
     "machine": "ai-method-use-object-unversehrtheit",
     "reason": "Secondary source of the machine: the routine is one step or callback inside it."
   },
   {
-    "functions": ["ai_RunUseParfuem"],
+    "functions": ["am_ExecUseParfuem"],
     "verdict": "part-of",
     "machine": "ai-method-use-parfuem",
     "reason": "Secondary source of the machine: the routine is one step or callback inside it."
   },
   {
-    "functions": ["ai_RunUsePrivs"],
+    "functions": ["am_ExecUsePrivs"],
     "verdict": "part-of",
     "machine": "ai-method-use-privs",
     "reason": "Secondary source of the machine: the routine is one step or callback inside it."
@@ -23,7 +23,7 @@
     "reason": "The whole function is 'return 0' (GOLDTL only, 3 bytes, EXACT), without reading or writing state. ai_RegisterGraveyardMethods registers it as the Seance method's run callback, with amt_EvalDesireStd as the score callback."
   },
   {
-    "functions": ["ai_RunUseTrank"],
+    "functions": ["am_ExecUseTrank"],
     "verdict": "machine",
     "machine": "ai-run-use-trank"
   },
@@ -34,7 +34,7 @@
     "reason": "Secondary source of the machine: the routine is one step or callback inside it."
   },
   {
-    "functions": ["ai_RunWohnsitzBauen"],
+    "functions": ["am_ExecWohnsitzBauen"],
     "verdict": "part-of",
     "machine": "ai-method-wohnsitz-bauen",
     "reason": "Secondary source of the machine: the routine is one step or callback inside it."
@@ -52,13 +52,13 @@
     "reason": "Its hour 8 and 13 reset code is also a source of ai-meister-building-update-hour-latch."
   },
   {
-    "functions": ["ai_RunZunftAufruhr"],
+    "functions": ["am_ExecZunftAufruhr"],
     "verdict": "part-of",
     "machine": "ai-method-zunft-aufruhr",
     "reason": "Secondary source of the machine: the routine is one step or callback inside it."
   },
   {
-    "functions": ["ai_RunZunftLevel3"],
+    "functions": ["am_ExecZunftLevel3"],
     "verdict": "part-of",
     "machine": "ai-method-zunft-level3",
     "reason": "Secondary source of the machine: the routine is one step or callback inside it."
@@ -223,10 +223,10 @@
     "machine": "ai-start-dunkle-ecke"
   },
   {
-    "functions": ["ai_RunUseObjectAps", "am_PssblUseObjBildung"],
+    "functions": ["am_ExecUseObjAPS", "am_PssblUseObjBildung"],
     "verdict": "machine",
     "machine": "ai-start-education-object",
-    "reason": "Also holds ai_RunUseObjectAps, the run callback documented in ai-method-use-object-aps."
+    "reason": "Also holds am_ExecUseObjAPS, the run callback documented in ai-method-use-object-aps."
   },
   {
     "functions": ["ai_StartEhrerbietung"],
@@ -395,10 +395,10 @@
     "machine": "ai-method-wohnsitz-upgraden"
   },
   {
-    "functions": ["ai_RunZunftPreismanipulation", "am_PssblZunftAufruhr"],
+    "functions": ["am_ExecZunftPreismanipulation", "am_PssblZunftAufruhr"],
     "verdict": "machine",
     "machine": "ai-method-zunft-aufruhr",
-    "reason": "Also holds ai_RunZunftPreismanipulation, documented in ai-method-zunft-preismanipulation."
+    "reason": "Also holds am_ExecZunftPreismanipulation, documented in ai-method-zunft-preismanipulation."
   },
   {
     "functions": ["am_PssblZunftLevel3"],

@@ -275,7 +275,7 @@
     }
   ],
   "notes": [
-    "he_RunKredit does not reschedule +0x52 and does not need to: both creators, d2_ChooseNewLoan:64 and ai_RunKreditNehmen:25, set the request flags to 0x12, which he_AllocHandlungsEinheit:61 copies to +0x78. Bit 0x10 keeps the record out of he_Update (flags & 0x18) and makes he_UpdateAtRoundsEnd call it once per round from gm_RunRoundUpdate:30 (main_RunGameLoop:533); bit 8 is clear, so he_UpdateRealTime never sees it. The term at +0xbc therefore counts rounds.",
+    "he_RunKredit does not reschedule +0x52 and does not need to: both creators, d2_ChooseNewLoan:64 and am_ExecKreditNehmen:25, set the request flags to 0x12, which he_AllocHandlungsEinheit:61 copies to +0x78. Bit 0x10 keeps the record out of he_Update (flags & 0x18) and makes he_UpdateAtRoundsEnd call it once per round from gm_RunRoundUpdate:30 (main_RunGameLoop:533); bit 8 is clear, so he_UpdateRealTime never sees it. The term at +0xbc therefore counts rounds.",
     "At the end of the term the lender building is searched again (he_RunKredit:73). If missing, the record is freed without collecting; the machine folds this into lender_found, checked once per call.",
     "The interest is computed in float and truncated; the simulator uses integer division.",
     "Readers of the same records outside this slice file set: he_GetActiveKrediteByBorrower and he_GetActiveKrediteByLender (spiel.c) and the d2 Kredit dialogs list active loans; they were not modeled.",

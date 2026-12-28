@@ -105,4 +105,4 @@ stateDiagram-v2
 
 ## Notes
 
-- am_PssblAblassKaufen: GOLD 0x0049c8d0, GOLDDE 0x0049c8e0, GOLDTL 0x0049c310 and GOLDDETL 0x0048ad50. The run callback ai_RunAblassKaufen is outside this slice part.
+- am_PssblAblassKaufen: GOLD 0x0049c8d0, GOLDDE 0x0049c8e0, GOLDTL 0x0049c310 and GOLDDETL 0x0048ad50. The run callback am_ExecAblassKaufen is outside this slice part.

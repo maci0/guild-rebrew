@@ -236,7 +236,7 @@ instruction, and edition differences.
 
 - cm_SendSetHE(n, action) queues client packet 0x1d with the new state, the three timestamps and the payload at +0xac. This machine changes the state at once; in the game it changes when that queued command is applied (by code outside these files).
 - The function writes -1 itself through cm_SendSetHE; -2 is only written from outside (cancel event).
-- Creators: ai_ScheduleLevelTraining (GOLDTL 0x00493f80, read in source and native 0x00494200-0x00494245), ai_RunBerufsausbildung:4-11 and d2_ShowChooseProfessionDialog2:55/259. ai_ScheduleLevelTraining looks at computer houses whose partner (+0x5a) is not a player; of the up to five ids at +0x66 that resolve, have +8 > 0, +0xa + 3 >= float +0x20, byte +0x164 == 0 and no kind 0x5e action, it trains the one with the highest +0xa. Its request has flags 0x11, +8 = trainee, +0xc = -1, +0x58 = payer (record +0xac, the house or its partner, chosen by job stat range and state), +0x5c = gm_GetRangeStatId(range, 1) (record +0xb0, the new rank) and +0x60 = max(0x320, wealth * 0.015f) (record +0xb4, the fee per session). ai_RunBerufsausbildung sends the same layout with flags 0x12.
+- Creators: ai_ScheduleLevelTraining (GOLDTL 0x00493f80, read in source and native 0x00494200-0x00494245), am_ExecBerufsausbildung:4-11 and d2_ShowChooseProfessionDialog2:55/259. ai_ScheduleLevelTraining looks at computer houses whose partner (+0x5a) is not a player; of the up to five ids at +0x66 that resolve, have +8 > 0, +0xa + 3 >= float +0x20, byte +0x164 == 0 and no kind 0x5e action, it trains the one with the highest +0xa. Its request has flags 0x11, +8 = trainee, +0xc = -1, +0x58 = payer (record +0xac, the house or its partner, chosen by job stat range and state), +0x5c = gm_GetRangeStatId(range, 1) (record +0xb0, the new rank) and +0x60 = max(0x320, wealth * 0.015f) (record +0xb4, the fee per session). am_ExecBerufsausbildung sends the same layout with flags 0x12.
 - GOLD 0x00549680 and GOLDDETL 0x00537a90 have the same size (697 bytes), status RELOC.
 
 ### [Beteiligung (share in a venture): offer, kind 0x55 (HE_EVT_BETEILIGUNG_MSG)](machines/actions/action-meisterpruefung-exam.md)
@@ -363,7 +363,7 @@ instruction, and edition differences.
 - Unlike most handlers this one does not reset pending_command_id to -1 after the command completed.
 - State 0 treats a still pending spawn command (status 0) like a failed one and goes to state 4.
 - he_SupervisorDunkleEcke (daily maintenance, he_SupervisorDunkleEcke) removes a corner object whose day stamp (+0x28, written by he_AllocDunkleEcke) is more than one day old. It does not touch the action record.
-- +0xb4 is the id of the room of the home building in which the Dunkle Ecke object (0x12c) stands; the informant walks to that room and the quickjump goes there. All three creators fill request +0x60 (record +0xb4) with it: d2_RunDunkleEckeOwnerDialog:152 with the context passed to d2_OpenDunkleEcke, which finds the corner object in that context's object list (d2_OpenDunkleEcke:5), ai_DispatchDunkleEcke with its third argument (an entity of type 1 inside a building of type 4, ai_RunDunkleEcke), and the debug key in d2_RunWirtshausContactMenu:74. Request +0x5c (record +0xb0) is the building.
+- +0xb4 is the id of the room of the home building in which the Dunkle Ecke object (0x12c) stands; the informant walks to that room and the quickjump goes there. All three creators fill request +0x60 (record +0xb4) with it: d2_RunDunkleEckeOwnerDialog:152 with the context passed to d2_OpenDunkleEcke, which finds the corner object in that context's object list (d2_OpenDunkleEcke:5), ai_DispatchDunkleEcke with its third argument (an entity of type 1 inside a building of type 4, am_ExecDunkleEcke), and the debug key in d2_RunWirtshausContactMenu:74. Request +0x5c (record +0xb0) is the building.
 
 ### [Dunkle Ecke evidence and visit counters](machines/actions/action-dunkle-ecke-evidence.md)
 
@@ -707,7 +707,7 @@ instruction, and edition differences.
 
 ### [Kredit (loan) action](machines/actions/action-kredit.md)
 
-- he_RunKredit does not reschedule +0x52 and does not need to: both creators, d2_ChooseNewLoan:64 and ai_RunKreditNehmen:25, set the request flags to 0x12, which he_AllocHandlungsEinheit:61 copies to +0x78. Bit 0x10 keeps the record out of he_Update (flags & 0x18) and makes he_UpdateAtRoundsEnd call it once per round from gm_RunRoundUpdate:30 (main_RunGameLoop:533); bit 8 is clear, so he_UpdateRealTime never sees it. The term at +0xbc therefore counts rounds.
+- he_RunKredit does not reschedule +0x52 and does not need to: both creators, d2_ChooseNewLoan:64 and am_ExecKreditNehmen:25, set the request flags to 0x12, which he_AllocHandlungsEinheit:61 copies to +0x78. Bit 0x10 keeps the record out of he_Update (flags & 0x18) and makes he_UpdateAtRoundsEnd call it once per round from gm_RunRoundUpdate:30 (main_RunGameLoop:533); bit 8 is clear, so he_UpdateRealTime never sees it. The term at +0xbc therefore counts rounds.
 - At the end of the term the lender building is searched again (he_RunKredit:73). If missing, the record is freed without collecting; the machine folds this into lender_found, checked once per call.
 - The interest is computed in float and truncated; the simulator uses integer division.
 - Readers of the same records outside this slice file set: he_GetActiveKrediteByBorrower and he_GetActiveKrediteByLender (spiel.c) and the d2 Kredit dialogs list active loans; they were not modeled.
@@ -1324,12 +1324,12 @@ instruction, and edition differences.
 - Native evidence for the loan test: fcompp at 0x00497cc3 with mask 0x4100 jumps to the 0 return unless (B - v) / v * -0.5 + 0.25 is greater than (B - A) / B. The factors at 0x00664178, 0x00664158 and 0x006628bc, where the C file uses flt_0_66, flt_neg_0_5 and flt_0_25, are 0.66, -0.5 and 0.25 in the GOLDTL image. The divisions were checked at 0x00497c8e to 0x00497cb3: (B - A) / B against (B - v) / v, as in the C file.
 - The privilege answers are cleared for slots 0 up to the level byte (prototype +0x247) of the building at entity +0x170 minus one, so a household only buys a house of a higher level than its current home.
 - For a served request the search compares the building's prototype category with the requested type value (0x00497da9), while the own decision checks category 2 and the building kind 4 to 7. Native has the same comparison as the C file.
-- ai_RunWohnsitzKaufen passes the actor's id (a1 + 4), the offer price (+0xb0) and the offer record to gm_BuyBuilding.
+- am_ExecWohnsitzKaufen passes the actor's id (a1 + 4), the offer price (+0xb0) and the offer record to gm_BuyBuilding.
 
 ### [AI method 0x11 Wohnsitz bauen](machines/ai/ai-method-wohnsitz-bauen.md)
 
 - am_PssblWohnsitzBauen was SIZE_MISMATCH at the time in GOLDTL and GOLDDETL. Its transitions were read from the GOLDTL decompile at 0x00497ec0. The C body agrees, including the successor loop at am_PssblWohnsitzBauen:71-78.
-- ai_RunWohnsitzBauen (GOLDTL 0x00498470, RELOC) was read from C.
+- am_ExecWohnsitzBauen (GOLDTL 0x00498470, RELOC) was read from C.
 - When the type 6 plan has a site but more than a quarter of the price is missing, the callback does not reject: it goes on to the type 4 plan.
 - The upgrade branch prices the actor's own decision with gm_CalcBuildingCost, a requested upgrade with 0.3 * gm_GetTypeProductValue. The run callback always charges 0.3 * gm_GetTypeProductValue.
 - House types in A_Geb.dat (lpGebaeudePROT, 0x24d bytes per type, read by gm_InitGameData:45) with name text id*14+0x48e from Text_D_Gebaeude.res: 4 Haus "House" (0x4c6), 5 Buergerhaus "Townhouse" (0x4d4), 6 Villa "Villa" (0x4e2), 7 Palazzo "Palace" (0x4f0). The level byte at prototype +0x247 is 1, 2, 3 and 4 for these types.
@@ -1373,12 +1373,12 @@ instruction, and edition differences.
 
 ### [AI method 0x1d UseObject (APS)](machines/ai/ai-method-use-object-aps.md)
 
-- ai_StartUseObjectAps: GOLD 0x0049ab50, GOLDDE 0x0049ab60, GOLDTL 0x0049a590 and GOLDDETL 0x00488fd0. ai_RunUseObjectAps: GOLD 0x0049ad70, GOLDDE 0x0049ad80, GOLDTL 0x0049a7b0 and GOLDDETL 0x004891f0. ai_RunUseObjectAps lives in am_PssblUseObjBildung.
-- The scale of a negative effect is the constant 0.5, in GOLDTL at 0x6628cc (ai_RunUseObjectAps:31).
+- ai_StartUseObjectAps: GOLD 0x0049ab50, GOLDDE 0x0049ab60, GOLDTL 0x0049a590 and GOLDDETL 0x00488fd0. am_ExecUseObjAPS: GOLD 0x0049ad70, GOLDDE 0x0049ad80, GOLDTL 0x0049a7b0 and GOLDDETL 0x004891f0. am_ExecUseObjAPS lives in am_PssblUseObjBildung.
+- The scale of a negative effect is the constant 0.5, in GOLDTL at 0x6628cc (am_ExecUseObjAPS:31).
 
 ### [AI method 0x1e UseObject (Bildung) (pick)](machines/ai/ai-start-education-object.md)
 
-- am_PssblUseObjBildung also holds ai_RunUseObjectAps (GOLDTL 0x0049a7b0), modelled in ai-method-use-object-aps.
+- am_PssblUseObjBildung also holds am_ExecUseObjAPS (GOLDTL 0x0049a7b0), modelled in ai-method-use-object-aps.
 - GOLD has one function at 0x0049ae40 (505 bytes) for this file; GOLDTL and GOLDDETL have both.
 
 ### [AI method 0x1f UseObject (Unversehrtheit)](machines/ai/ai-method-use-object-unversehrtheit.md)
@@ -1400,7 +1400,7 @@ instruction, and edition differences.
 ### [AI method 0x22 UseObject (Sicherheit) (pick)](machines/ai/ai-start-use-object-sicherheit.md)
 
 - Addresses: GOLD 0x0049bd80, GOLDDE 0x0049bd90, GOLDTL 0x0049b7c0 and GOLDDETL 0x0048a200.
-- Slot order: 0x17c, 0x171, 0x16f, 0x15c, 0x15a, 0x22e, 0x22a, 0x2b4, 0x2b5, 0x2b3. The run callback is ai_RunSecurityObject, outside this slice part.
+- Slot order: 0x17c, 0x171, 0x16f, 0x15c, 0x15a, 0x22e, 0x22a, 0x2b4, 0x2b5, 0x2b3. The run callback is am_ExecUseObjSicherheit, outside this slice part.
 
 ### [AI method 0x23 Use Parfuem](machines/ai/ai-method-use-parfuem.md)
 
@@ -1409,7 +1409,7 @@ instruction, and edition differences.
 
 ### [AI method 0x24 Use Trank (run)](machines/ai/ai-run-use-trank.md)
 
-- ai_RunUseTrank: GOLD 0x0049c3d0, GOLDDE 0x0049c3e0, GOLDTL 0x0049be10 and GOLDDETL 0x0048a850. Its body equals ai_RunUseParfuem apart from the return value and the output global.
+- am_ExecUseTrank: GOLD 0x0049c3d0, GOLDDE 0x0049c3e0, GOLDTL 0x0049be10 and GOLDDETL 0x0048a850. Its body equals am_ExecUseParfuem apart from the return value and the output global.
 
 ### [AI method 0x25 Spionage (pick)](machines/ai/ai-start-spionage.md)
 
@@ -1417,7 +1417,7 @@ instruction, and edition differences.
 
 ### [AI method 0x26 Ablass Kaufen (pick)](machines/ai/ai-start-ablass-kaufen.md)
 
-- am_PssblAblassKaufen: GOLD 0x0049c8d0, GOLDDE 0x0049c8e0, GOLDTL 0x0049c310 and GOLDDETL 0x0048ad50. The run callback ai_RunAblassKaufen is outside this slice part.
+- am_PssblAblassKaufen: GOLD 0x0049c8d0, GOLDDE 0x0049c8e0, GOLDTL 0x0049c310 and GOLDDETL 0x0048ad50. The run callback am_ExecAblassKaufen is outside this slice part.
 
 ### [AI method 0x29 Pamphlete (pick)](machines/ai/ai-start-pamphlete.md)
 
@@ -1430,7 +1430,7 @@ instruction, and edition differences.
 
 ### [AI method 0x2d Use Privs](machines/ai/ai-method-use-privs.md)
 
-- ai_RunUsePrivs: GOLD 0x0049d7c0, GOLDDE 0x0049d7d0, GOLDTL 0x0049d200 and GOLDDETL 0x0048bc40.
+- am_ExecUsePrivs: GOLD 0x0049d7c0, GOLDDE 0x0049d7d0, GOLDTL 0x0049d200 and GOLDDETL 0x0048bc40.
 
 ### [AI method 0x2e Buergermeister (pick)](machines/ai/ai-start-buergermeister.md)
 
@@ -1480,11 +1480,11 @@ instruction, and edition differences.
 - am_PssblZunftPreismanipulation was SIZE_MISMATCH at the time in GOLDTL and GOLDDETL. The transitions were read from the GOLDTL decompile at 0x0049f6d0, which agrees with am_PssblZunftPreismanipulation:26-191.
 - When a later trade scores below the current lowest one, the code stores index 1 in k, not the loop index (native 0x0049f6d0, am_PssblZunftPreismanipulation:205). The machine treats k as given.
 - Score per trade: (total + 1 - own) / total * (16 - own) / 15 * average price ratio, with total and own capped at 15.
-- ai_RunZunftPreismanipulation is in am_PssblZunftAufruhr and has status RELOC.
+- am_ExecZunftPreismanipulation is in am_PssblZunftAufruhr and has status RELOC.
 
 ### [AI method 0x37 Zunft Aufruhr](machines/ai/ai-method-zunft-aufruhr.md)
 
-- am_PssblZunftAufruhr also contains ai_RunZunftPreismanipulation, modelled in ai-method-zunft-preismanipulation.
+- am_PssblZunftAufruhr also contains am_ExecZunftPreismanipulation, modelled in ai-method-zunft-preismanipulation.
 - The guards use integer arithmetic in place of the float products 0.01f and 0.22f.
 
 ### [AI method 0x39 Upgrade Zunft (pick)](machines/ai/ai-start-upgrade-zunft.md)
@@ -1521,7 +1521,7 @@ instruction, and edition differences.
 
 ### [AI method 0x42 Cannon Tower (pick)](machines/ai/ai-start-cannon-tower.md)
 
-- The guard reads bit 0x80000000 at +0x1cc but the request sets it at +0x1e8 (ai_StartCannonTower:39,40). The native code has the same offsets (GOLDTL 0x0048e69e reads [edi+0x1cc], 0x0048e6b4 pushes 0x1e8; RELOC), so this is original behaviour. No C source sets bit 31 of +0x1cc (all cm_RequestChangeBits on 0x1cc and direct writes were checked), and gm_RunRoundUpdate:23 clears it every round (mask 0x3d31ffc7). +0x1e8 is the NPC action flags word (ai_RollNpcActionFlags:19, bits 0x100, 0x200, 0x400 from ai_RunPamphlete, ai_RunAnschwaerzen, ai_RunBestechung) and no C source reads its bit 31. flag_31 is therefore always 0: whenever the building has no slot the routine sends the request again.
+- The guard reads bit 0x80000000 at +0x1cc but the request sets it at +0x1e8 (ai_StartCannonTower:39,40). The native code has the same offsets (GOLDTL 0x0048e69e reads [edi+0x1cc], 0x0048e6b4 pushes 0x1e8; RELOC), so this is original behaviour. No C source sets bit 31 of +0x1cc (all cm_RequestChangeBits on 0x1cc and direct writes were checked), and gm_RunRoundUpdate:23 clears it every round (mask 0x3d31ffc7). +0x1e8 is the NPC action flags word (ai_RollNpcActionFlags:19, bits 0x100, 0x200, 0x400 from am_ExecPamphlet, am_ExecAnschwaerzen, am_ExecBestechung) and no C source reads its bit 31. flag_31 is therefore always 0: whenever the building has no slot the routine sends the request again.
 - The third argument is not tested in this callback.
 
 ### [AI method 0x43 Sculpture (pick)](machines/ai/ai-start-sculpture.md)
@@ -1663,7 +1663,7 @@ instruction, and edition differences.
 
 ### [Execute the stored method and book its effects](machines/ai/ai-run-selected-method.md)
 
-- Run routines scale am_Methods[n].saved_effects before returning (for example ai_RunBeatUp, ai_RunSabotieren, the use object routines). am_ExecMethod applies saved_effects of the executed method and then copies effects back over saved_effects (0x20 bytes), so the scaling lasts for one run.
+- Run routines scale am_Methods[n].saved_effects before returning (for example am_ExecVerpruegeln, am_ExecSabotieren, the use object routines). am_ExecMethod applies saved_effects of the executed method and then copies effects back over saved_effects (0x20 bytes), so the scaling lasts for one run.
 - The second loop tests effects[i].type < 0xe but sends saved_effects[i] (am_ExecMethod:22).
 - Drive 0xd is TRAEGHEIT (inertia): amt_GetDesireByName returns 13 for that name (amt_GetDesireByName:44), and drives[13] is the focus score described in ai-entity-drives. Byte +0x215 is the feud progress counter of ai_UpdateEntityFeud (ai-entity-feud). cm_AppendPacketFieldValue sends the byte as is and cm_ExChangeAttribute adds it to the field (cm_ExChangeAttribute:46), so a watched entity's counter grows by 2 (goal), 1 (prerequisite) or 3 (nothing done); ai_UpdateEntityFeud escalates the feud once the counter passes 3. Watched means the entity has the relationship_id of ai_FeudTargetEntity, the published feud target.
 - Run routines of this part are documented in the ai-run-* machines; ai-run-unconditional-methods collects those without any branch.
@@ -1901,13 +1901,13 @@ instruction, and edition differences.
 ### [Run routines without branches](machines/ai/ai-run-unconditional-methods.md)
 
 - ai_RunBetriebUpgraden and ai_RunBetriebUpgradenAP are EXACT matches of a 3 byte 'return 0' in GOLDTL (0x00498f40, 0x00498e10). ai_RunDummyVergnuegen is an EXACT 6 byte 'return 3'.
-- ai_RunBildung and ai_RunBildungBeruf do not clear the message buffer before sending.
+- am_ExecBildung and am_ExecBildungBeruf do not clear the message buffer before sending.
 - ai_RunVerfluchen and its GOLD variant are documented in ai-method-verfluchen (part 2).
 
 ### [Run: Ablass kaufen (buy indulgence, confess)](machines/ai/ai-run-ablass-kaufen.md)
 
 - Order record kinds seen in this slice (first byte of the 0x18 byte record): 1 special object owned, 2 goods type and amount, 4 building id, 7 person id, 8 pending action, 0x0a office application, 0x0e study choice, 0x10 privilege or office action, 0x12 money amount, 0x13 goods offer, 0x14 credit terms, 0x17 training choice. The names are inferred from how the run routines use the fields.
-- Before the transfer the paid amount is added to field +0x1ac of the buyer's entity record (ai_RunAblassKaufen:25): cm_ExChangeAttribute (cm_ExChangeAttribute:1) adds every 4 byte packet value to the field (cm_ExChangeAttribute:62). +0x1ac is ENTITY_RECORD.wealth (ENTITY_RECORD_VIEW:64), the value gm_GetWealthRank (gm_GetWealthRank:1) ranks characters by; gm_InitCityOfficialsAndCitizens:19 and amt_InitOfficeHolders:160 seed it the same way.
+- Before the transfer the paid amount is added to field +0x1ac of the buyer's entity record (am_ExecAblassKaufen:25): cm_ExChangeAttribute (cm_ExChangeAttribute:1) adds every 4 byte packet value to the field (cm_ExChangeAttribute:62). +0x1ac is ENTITY_RECORD.wealth (ENTITY_RECORD_VIEW:64), the value gm_GetWealthRank (gm_GetWealthRank:1) ranks characters by; gm_InitCityOfficialsAndCitizens:19 and amt_InitOfficeHolders:160 seed it the same way.
 - Addresses: GOLD 0x0049cb50, GOLDDE 0x0049cb60, GOLDTL 0x0049c590 and GOLDDETL 0x0048afd0.
 
 ### [Run: alchemy items (buy or use)](machines/ai/ai-run-alchemistry-items.md)
@@ -1923,7 +1923,7 @@ instruction, and edition differences.
 ### [Run: Baumeister (city builder office)](machines/ai/ai-run-baumeister.md)
 
 - Order record kinds seen in this slice (first byte of the 0x18 byte record): 1 special object owned, 2 goods type and amount, 4 building id, 7 person id, 8 pending action, 0x0a office application, 0x0e study choice, 0x10 privilege or office action, 0x12 money amount, 0x13 goods offer, 0x14 credit terms, 0x17 training choice. The names are inferred from how the run routines use the fields.
-- When the first order's field +0x10 is 1..3, saved effect number +0x10 of method 0x2f (am_Methods record, float at 0x100a0c0 + 8 * slot) is set to twice the method's first base effect (0x100a0a0), on both success paths (ai_RunBaumeister:30,48).
+- When the first order's field +0x10 is 1..3, saved effect number +0x10 of method 0x2f (am_Methods record, float at 0x100a0c0 + 8 * slot) is set to twice the method's first base effect (0x100a0a0), on both success paths (am_ExecBaumeister:30,48).
 - Addresses: GOLD 0x0049ea90, GOLDDE 0x0049ea90, GOLDTL 0x0049e4d0 and GOLDDETL 0x0048cf00.
 
 ### [Run: Berufsausbildung (vocational training)](machines/ai/ai-run-berufsausbildung.md)
@@ -1938,7 +1938,7 @@ instruction, and edition differences.
 ### [Run: Betrieb bauen (acquire a business)](machines/ai/ai-run-betrieb-bauen.md)
 
 - Order record kinds seen in this slice (first byte of the 0x18 byte record): 1 special object owned, 2 goods type and amount, 4 building id, 7 person id, 8 pending action, 0x0a office application, 0x0e study choice, 0x10 privilege or office action, 0x12 money amount, 0x13 goods offer, 0x14 credit terms, 0x17 training choice. The names are inferred from how the run routines use the fields.
-- f_1c8 bit 0x1000000 is also set by ai_RunChangeProfession; it appears to mark a character who has built this round. gm_RunRoundUpdate clears it at every round change (see round-entity-flag-reset).
+- f_1c8 bit 0x1000000 is also set by am_ExecChangeProfession; it appears to mark a character who has built this round. gm_RunRoundUpdate clears it at every round change (see round-entity-flag-reset).
 
 ### [Run: Blutrache (blood feud)](machines/ai/ai-run-blutrache.md)
 
@@ -1948,7 +1948,7 @@ instruction, and edition differences.
 ### [Run: Buergermeister upgrades Kerker or Rathaus](machines/ai/ai-run-buergermeister-upgrade.md)
 
 - Order record kinds seen in this slice (first byte of the 0x18 byte record): 1 special object owned, 2 goods type and amount, 4 building id, 7 person id, 8 pending action, 0x0a office application, 0x0e study choice, 0x10 privilege or office action, 0x12 money amount, 0x13 goods offer, 0x14 credit terms, 0x17 training choice. The names are inferred from how the run routines use the fields.
-- The comment block above ai_RunBuergermeisterRathaus in the source describes a dialog record; the code is the same treasury funded upgrade as the Kerker routine.
+- The comment block above am_ExecBuergermeisterRathaus in the source describes a dialog record; the code is the same treasury funded upgrade as the Kerker routine.
 - Kerker: GOLD 0x0049e680, GOLDDE 0x0049e680, GOLDTL 0x0049e0c0 and GOLDDETL 0x0048caf0. Rathaus: GOLD 0x0049e230, GOLDDE 0x0049e230, GOLDTL 0x0049dc70 and GOLDDETL 0x0048c6a0.
 
 ### [Run: Buergerrecht (buy citizenship)](machines/ai/ai-run-buergerrecht.md)
@@ -1985,7 +1985,7 @@ instruction, and edition differences.
 
 - Order record kinds seen in this slice (first byte of the 0x18 byte record): 1 special object owned, 2 goods type and amount, 4 building id, 7 person id, 8 pending action, 0x0a office application, 0x0e study choice, 0x10 privilege or office action, 0x12 money amount, 0x13 goods offer, 0x14 credit terms, 0x17 training choice. The names are inferred from how the run routines use the fields.
 - Returning 0 on success is in the matched code (RELOC in all three editions; GOLD 0x0049f370, GOLDDETL 0x0048d7e0).
-- Field +0x39 of the second building is BUILDING_RECORD.ai_budget_allowance (BUILDING_RECORD:29); the principal is added to it (ai_RunKreditNehmen:42, the attribute packet adds its value, cm_ExChangeAttribute:62). gm_BeginPlayerTurn:405-444 sets this budget each turn from the owner's money by building class, and the Meister routines pass it to ai_PlanMeisterSupplies as the spending limit for supplies (ai_CalcMeisterDiebe:37, ai_CalcMeisterWache:21, ai_CalcMeisterRaeuber:40). The loan therefore raises the building's purchase budget until gm_BeginPlayerTurn sets it again.
+- Field +0x39 of the second building is BUILDING_RECORD.ai_budget_allowance (BUILDING_RECORD:29); the principal is added to it (am_ExecKreditNehmen:42, the attribute packet adds its value, cm_ExChangeAttribute:62). gm_BeginPlayerTurn:405-444 sets this budget each turn from the owner's money by building class, and the Meister routines pass it to ai_PlanMeisterSupplies as the spending limit for supplies (ai_CalcMeisterDiebe:37, ai_CalcMeisterWache:21, ai_CalcMeisterRaeuber:40). The loan therefore raises the building's purchase budget until gm_BeginPlayerTurn sets it again.
 
 ### [Run: Objekt kaufen (buy an item for someone)](machines/ai/ai-run-buy-object.md)
 
@@ -2016,7 +2016,7 @@ instruction, and edition differences.
 ### [Run: Spionage (spy on a person)](machines/ai/ai-run-spionage.md)
 
 - Order record kinds seen in this slice (first byte of the 0x18 byte record): 1 special object owned, 2 goods type and amount, 4 building id, 7 person id, 8 pending action, 0x0a office application, 0x0e study choice, 0x10 privilege or office action, 0x12 money amount, 0x13 goods offer, 0x14 credit terms, 0x17 training choice. The names are inferred from how the run routines use the fields.
-- The message buffer is not cleared before use in this routine (ai_RunSpionage:3).
+- The message buffer is not cleared before use in this routine (am_ExecSpionage:3).
 
 ### [Run: Stammtisch (regulars' table)](machines/ai/ai-run-stammtisch.md)
 
@@ -2037,11 +2037,11 @@ instruction, and edition differences.
 
 - Method ids: 0x1e education, 0x22 security, 0x20 dynasty, 0x1c Ansehen, 0x21 Gemeinheit, 0x1b military.
 - Targets: education and security pass no target (-1, -1); dynasty and military pass the id from the second order; Ansehen and Gemeinheit pass two ids from the second order.
-- ai_RunUseDynastyObject and ai_RunUseObjectGemeinheit do not clear fields +0xc and +0x10 before the call (ai_RunUseDynastyObject:13, ai_RunUseObjectGemeinheit:13); the other four do. It makes no difference: gm_UseSpecialObject writes +0x10 (gm_UseSpecialObject:17) and +0xc (gm_UseSpecialObject:28) on every path that can return 1.
+- am_ExecUseObjDynastie and am_ExecUseObjGemeinheit do not clear fields +0xc and +0x10 before the call (am_ExecUseObjDynastie:13, am_ExecUseObjGemeinheit:13); the other four do. It makes no difference: gm_UseSpecialObject writes +0x10 (gm_UseSpecialObject:17) and +0xc (gm_UseSpecialObject:28) on every path that can return 1.
 - Effect handlers gm_LowerTargetStandingWithPeers, gm_ObjInflictTargetAffliction and gm_UseSmokeOrUnkendunkEffect were checked in C only, not in native code, for writes to request field +0xc.
-- ai_RunUseObjectGemeinheit scales four effect slots, the others one.
+- am_ExecUseObjGemeinheit scales four effect slots, the others one.
 - ai_RunAlchemistryItems contains a seventh copy of this body; see ai-run-alchemistry-items.
-- ai_RunUseObjectGemeinheit: GOLD 0x0049bc40, GOLDDE 0x0049bc50, GOLDTL 0x0049b680 and GOLDDETL 0x0048a0c0.
+- am_ExecUseObjGemeinheit: GOLD 0x0049bc40, GOLDDE 0x0049bc50, GOLDTL 0x0049b680 and GOLDDETL 0x0048a0c0.
 
 ### [Run: Verpruegeln (beat up)](machines/ai/ai-run-beat-up.md)
 
@@ -5065,7 +5065,7 @@ instruction, and edition differences.
 ### [Per round character flag reset](machines/game-rules/round-entity-flag-reset.md)
 
 - Bits of +0x1c8 cleared by the mask: 0x1f78b8fc. Bits of +0x1cc cleared: 0xc2ce0038.
-- Setters of the cleared bits found as literal cm_RequestChangeBits(id, 0x1c8 or 0x1cc, 4, bit, 0) calls. +0x1c8: 0x8 ai_MeisterLagerBauen, 0x40 d2_ShowMedicusDialog, 0x80 d2_ShowExpelWorkerDialog, 0x800 he_HandleAccidentOutcome and he_RunSimPersonal (which also clears 0x1000; GoldTL 0x00567b78, 0x00567d32), 0x1000 gm_SimulatePoliticians, 0x8000 gm_HandleDrainTargetAP, 0x80000 and 0x100000 d2_ShowGesetzDialog (law kind 1 and 2, tested by gm_HandlePrimaryLawPrivilege and gm_HandleSecondaryLawPrivilege), 0x200000 d2_ShowAbsetzenDialog, 0x400000 d2_RunUnterschlagungDialog (tested by gm_HandleUnterschlagungPrivilege), 0x1000000 ai_RunChangeProfession and ai_RunBetriebBauen, 0x2000000 ai_RunStammtisch, 0x4000000 gm_ExecZunftPreismanipulation, 0x8000000 gm_ExecZunftAufruhr and gm_ExecZunftAufruhr, 0x10000000 amt_HandleOfficeAction and amt_HandleOfficeAction. +0x1cc: 0x8 ai_RunBlutrache, 0x10 ai_RunVerfluchen, 0x20 ai_RunEhrerbietung, 0x20000 d2_ShowSchneidereiPlauschDialog, 0x40000 gm_HandleVerhoer, 0x80000 amt_ApplyOfficeSupportEffect (tested by gm_HandleOfficeSupportPrivilege), 0x400000 gm_ObjSetEntityFlag0x400000, 0x800000 d2_RunSeanceAction, 0x2000000 ai_RunDunkleEcke, 0x40000000 ai_RunAlchemistryItems. No literal setter was found for 0x4, 0x10, 0x20, 0x2000 of +0x1c8 or for 0x80000000 of +0x1cc.
+- Setters of the cleared bits found as literal cm_RequestChangeBits(id, 0x1c8 or 0x1cc, 4, bit, 0) calls. +0x1c8: 0x8 ai_MeisterLagerBauen, 0x40 d2_ShowMedicusDialog, 0x80 d2_ShowExpelWorkerDialog, 0x800 he_HandleAccidentOutcome and he_RunSimPersonal (which also clears 0x1000; GoldTL 0x00567b78, 0x00567d32), 0x1000 gm_SimulatePoliticians, 0x8000 gm_HandleDrainTargetAP, 0x80000 and 0x100000 d2_ShowGesetzDialog (law kind 1 and 2, tested by gm_HandlePrimaryLawPrivilege and gm_HandleSecondaryLawPrivilege), 0x200000 d2_ShowAbsetzenDialog, 0x400000 d2_RunUnterschlagungDialog (tested by gm_HandleUnterschlagungPrivilege), 0x1000000 am_ExecChangeProfession and am_ExecBetriebBauen, 0x2000000 am_ExecStammtisch, 0x4000000 gm_ExecZunftPreismanipulation, 0x8000000 gm_ExecZunftAufruhr and gm_ExecZunftAufruhr, 0x10000000 amt_HandleOfficeAction and amt_HandleOfficeAction. +0x1cc: 0x8 ai_RunBlutrache, 0x10 ai_RunVerfluchen, 0x20 ai_RunEhrerbietung, 0x20000 d2_ShowSchneidereiPlauschDialog, 0x40000 gm_HandleVerhoer, 0x80000 amt_ApplyOfficeSupportEffect (tested by gm_HandleOfficeSupportPrivilege), 0x400000 gm_ObjSetEntityFlag0x400000, 0x800000 d2_RunSeanceAction, 0x2000000 am_ExecDunkleEcke, 0x40000000 ai_RunAlchemistryItems. No literal setter was found for 0x4, 0x10, 0x20, 0x2000 of +0x1c8 or for 0x80000000 of +0x1cc.
 - Bits 0x100 (blackmails somebody) and 0x200 (is being blackmailed) of +0x1c8, tested by the action privileges, and 0x40000 of +0x1c8 survive the mask.
 
 ### [Player turn begin sequence](machines/game-rules/player-turn-begin.md)
@@ -5267,7 +5267,7 @@ instruction, and edition differences.
 ### [Title rank advance](machines/game-rules/title-rank-advance.md)
 
 - After a promotion of a dynasty member (kinds 5, 6, 7) the other human players (kinds 6 and 7) also get an action 0x69 naming the promoted person (gm_AdvanceTitle:121-196); the loop stops after gm_PlayerCount notices or at the end of the slot table. When the promoted person is of kind 5 each notice is delayed by gm_RandomMod(4) hours and gm_RandomMod(8) * 7 minutes (gm_AdvanceTitle:183). The model does not track these notices.
-- Title 1 becomes title 2 through the Buergerrecht (citizenship) purchase, which needs bit 0x4000 (am_PssblBuergerrecht:17). An AI person runs ai_RunBuergerrecht (GoldTL 0x00499ad0, RELOC): it pays 0x3e80 (16000) to the object of kind 0x115 in the category 0x0f building, writes title 2 to +0x0d and clears bit 0x4000 (ai_RunBuergerrecht:19-24). A human player accepts in d2_RunBuergerrechtDialog (GoldTL 0x005a92c0, RELOC), which pays the same amount, clears bit 0x4000 and sends action 0x69 with title 2 to the other players (d2_RunBuergerrechtDialog:146-164).
+- Title 1 becomes title 2 through the Buergerrecht (citizenship) purchase, which needs bit 0x4000 (am_PssblBuergerrecht:17). An AI person runs am_ExecBuergerrecht (GoldTL 0x00499ad0, RELOC): it pays 0x3e80 (16000) to the object of kind 0x115 in the category 0x0f building, writes title 2 to +0x0d and clears bit 0x4000 (am_ExecBuergerrecht:19-24). A human player accepts in d2_RunBuergerrechtDialog (GoldTL 0x005a92c0, RELOC), which pays the same amount, clears bit 0x4000 and sends action 0x69 with title 2 to the other players (d2_RunBuergerrechtDialog:146-164).
 - gm_TitleWealthThresholds (GoldTL 0x006653a0, read from the executable; gm_TitleWealthThresholds:1) holds 10 entries, 0, 160000, 320000, 640000, 1600000, 3200000, 6400000, 8000000, 16000000, 32000000, indexed by title 0 to 9. The check reads index title + 1 capped at 10, so a title 1 person needs more than 320000 and a title 8 person more than 32000000. At title 9 index 10 lies past the table, but title 9 cannot rise anyway.
 - The comment above the function in the C file (theft counter) does not match the code.
 - The caller gm_UpdateAllTitles lives in gm_UpdateAllTitles.
@@ -5573,7 +5573,7 @@ instruction, and edition differences.
 
 - gs_RemoveStraftat lowers a positive count first. A nonzero count without force returns 2. Then a state other than 1 returns 1 unless the removal is forced and the state is not 0.
 - The state value of a new record is copied from the add request with the other 0x2d bytes. Every new record starts as active (1): the only sender, gm_TryRecordCrime (GOLDTL 0x004f4f60), writes 1 to request field +0x25 before cm_SendAddStraftat (gm_TryRecordCrime:71, GoldTL 0x004f50ce), and cm_SendAddStraftat has no other caller in GoldTL (0x004f50da). The sweep and the pardon functions treat 1 as active.
-- Forced removals: gs_ClearTargetStraftaten (pardons: gm_HandleAbbitte, ai_RunAblassKaufen, d2_RunAblassDialog, d2_OpenBeichteDialog) erases up to a given number of active crimes of one culprit. gs_ClearStraftatenByIds erases the crimes tried in cut_RunProzess. gs_RemoveEntityStraftaten erases every crime found by gm_FindStraftatId for one key. The first two tell up to 8 other players who held evidence that it expired.
+- Forced removals: gs_ClearTargetStraftaten (pardons: gm_HandleAbbitte, am_ExecAblassKaufen, d2_RunAblassDialog, d2_OpenBeichteDialog) erases up to a given number of active crimes of one culprit. gs_ClearStraftatenByIds erases the crimes tried in cut_RunProzess. gs_RemoveEntityStraftaten erases every crime found by gm_FindStraftatId for one key. The first two tell up to 8 other players who held evidence that it expired.
 - cm_ExKillStraftat maps the result: 0 sets the output byte to 1 and returns 0; 1, 2 and 3 are returned unchanged.
 - cm_PruneCompletedStraftaten waits for the last command after every 32 removals.
 - gs_CollectStraftatenByState(state, out) lists up to 32 record indexes with a given state. cut_RunProzess uses it with the action id to get the crimes of a trial.
@@ -5641,7 +5641,7 @@ instruction, and edition differences.
 - amt_RequestBewerbung: GOLD 0x004e6180, GOLDDE 0x004e6180, GOLDTL 0x004e7d40 and GOLDDETL 0x004d4350.
 - The server uses amt_ValidateAndAssignOffice (amt_ValidateAndAssignOffice:1) with the same tests and writes. amt_ChkAmtsbewerbung (amt_ChkAmtsbewerbung:1) is a read only pre-check used by cm_ValidateOfficeCandidateCmd and cm_ChkOfficeCandidateGold: it also requires the alternate seat to have status 3.
 - In amt_RequestBewerbung, when a two seat role has no second slot, the loop index ends at 30 and the fallthrough test at amt_RequestBewerbung:55-63 reads slot 30. With the fixed table every two seat role (1, 4 and 7) has two slots, so this path needs both seats closed and then tests the second seat again.
-- Callers: d2_RunAmtsbewerbungDialog, ai_RunAmtsbewerbung, d2_RunTutorialOfficeStep and amt_PurchaseOfficeApplication.
+- Callers: d2_RunAmtsbewerbungDialog, am_ExecAmtsbewerbung, d2_RunTutorialOfficeStep and amt_PurchaseOfficeApplication.
 - A character whose application is pending cannot apply again until +0x168 is cleared.
 
 ### [Office bytes and title bits of a character](machines/offices/amt-office-holder-flags.md)
@@ -7602,7 +7602,7 @@ instruction, and edition differences.
 ### [Payment to a person dialog](machines/ui/ui-d2-payment-target-dialog.md)
 
 - The GOLDTL listing of 0x005c02a0 was read in full and has the same control flow as the C body.
-- The payment is a bribe (Bestechung): ai_RunBestechung, the AI method am_METHOD_BESTECHUNG, does the same steps with the same factors, cm_RequestMoveCredits to the recipient, cm_RequestCopyEntityData(payer, recipient, value, 1) with the factor flt_6 or flt_4 by payer flag 0x800 in +0x1cc, and message 0x1751 / type 0x5fb to recipients of kind 6 or 7. On the server, cm_ExCopyEntityData (SERVER 0x1000ec00, EXACT) mode 1 adds the value to g_relationship_matrix_primary[payer slot * 0x300 + recipient slot] (clamped to -127..127) and half of the result to the same entry of g_relationship_matrix_secondary, so the payment raises that relation entry. Crime type 0x10 is therefore the bribe offence recorded by gm_TryRecordCrime. The evidence dialogs name crime kind n with txt_TextEntries[0x13fd + n * 5] (d2_ShowBeweiseDetails:35), the same table as the town laws; kind 0x10 is text 0x144d 'Bribery' (key _STADTGESETZE_BESTECHUNG_NAME in the game's text data).
+- The payment is a bribe (Bestechung): am_ExecBestechung, the AI method am_METHOD_BESTECHUNG, does the same steps with the same factors, cm_RequestMoveCredits to the recipient, cm_RequestCopyEntityData(payer, recipient, value, 1) with the factor flt_6 or flt_4 by payer flag 0x800 in +0x1cc, and message 0x1751 / type 0x5fb to recipients of kind 6 or 7. On the server, cm_ExCopyEntityData (SERVER 0x1000ec00, EXACT) mode 1 adds the value to g_relationship_matrix_primary[payer slot * 0x300 + recipient slot] (clamped to -127..127) and half of the result to the same entry of g_relationship_matrix_secondary, so the payment raises that relation entry. Crime type 0x10 is therefore the bribe offence recorded by gm_TryRecordCrime. The evidence dialogs name crime kind n with txt_TextEntries[0x13fd + n * 5] (d2_ShowBeweiseDetails:35), the same table as the town laws; kind 0x10 is text 0x144d 'Bribery' (key _STADTGESETZE_BESTECHUNG_NAME in the game's text data).
 
 ### [Per frame mouse click dispatch](machines/ui/ui-d2-mouse-click-dispatch.md)
 

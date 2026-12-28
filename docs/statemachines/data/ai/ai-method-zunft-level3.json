@@ -15,7 +15,7 @@
       "basis": "source"
     },
     {
-      "function": "ai_RunZunftLevel3",
+      "function": "am_ExecZunftLevel3",
       "module": "GOLDTL",
       "va": "0x004a0380",
       "status": "RELOC",
@@ -101,7 +101,7 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Return value of ai_RunZunftLevel3. Nonzero makes am_ExecMethod apply the desire effects."
+      "doc": "Return value of am_ExecZunftLevel3. Nonzero makes am_ExecMethod apply the desire effects."
     }
   ],
   "events": [
@@ -112,7 +112,7 @@
     },
     {
       "id": "run",
-      "label": "ai_RunZunftLevel3()",
+      "label": "am_ExecZunftLevel3()",
       "doc": "am_ExecMethod calls the run callback with the entity and the two stored 0x18 byte argument records (entity+0x134, entity+0x14c)."
     }
   ],
@@ -235,7 +235,7 @@
       "from": "selected",
       "to": "r-type",
       "event": "run",
-      "src": "ai_RunZunftLevel3:1",
+      "src": "am_ExecZunftLevel3:1",
       "doc": "The decision loop executes the stored method for the entity."
     },
     {
@@ -351,7 +351,7 @@
       "to": "run-failed",
       "guard": "rec_type != 7 && rec_type != 0x16",
       "returns": "0",
-      "src": "ai_RunZunftLevel3:6",
+      "src": "am_ExecZunftLevel3:6",
       "doc": "The stored request is not a guild office action, so nothing is done."
     },
     {
@@ -365,7 +365,7 @@
       ],
       "returns": "0x38",
       "doc": "Message {out+0x10, out+4, 0}.",
-      "src": "ai_RunZunftLevel3:8"
+      "src": "am_ExecZunftLevel3:8"
     }
   ]
 }

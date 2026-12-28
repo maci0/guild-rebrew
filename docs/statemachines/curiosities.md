@@ -122,7 +122,7 @@ Machine: [Run: Blutrache (blood feud)](machines/ai/ai-run-blutrache.md) · Evide
 
 When a computer player sends someone to study, the order goes to the person whose id is 0 instead of the planned student. The handler looks up the fixed id 0 and never reads the student id from the order.
 
-Machine: [Run: Studium (university study)](machines/ai/ai-run-studium.md) · Evidence: `ai_RunStudium:11`, `GOLDTL 0x004a10a5` · Basis: byte-verified C source
+Machine: [Run: Studium (university study)](machines/ai/ai-run-studium.md) · Evidence: `am_ExecStudium:11`, `GOLDTL 0x004a10a5` · Basis: byte-verified C source
 
 ### A lobby seat that may be taken
 
@@ -1128,7 +1128,7 @@ Machine: [Terrain, sky and light](machines/engine3d/map-engine3d-terrain.md) · 
 
 After a successful profession change, the AI issues a positive eight-point adjustment. The action-point command applies that delta subject to the normal cap.
 
-Machine: [Run: change profession](machines/ai/ai-run-change-profession.md) · Evidence: `GOLDTL 0x0049f230`, `GOLDTL 0x004cd620`, `ai_RunChangeProfession:6`, `cm_ExModifyHealth:9` · Basis: byte-verified C source
+Machine: [Run: change profession](machines/ai/ai-run-change-profession.md) · Evidence: `GOLDTL 0x0049f230`, `GOLDTL 0x004cd620`, `am_ExecChangeProfession:6`, `cm_ExModifyHealth:9` · Basis: byte-verified C source
 
 ### A guild hall with enough cash can choose the donation path
 

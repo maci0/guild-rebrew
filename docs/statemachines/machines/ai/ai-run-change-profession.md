@@ -40,14 +40,14 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | run | `built` | Profession changed | The character starts over in a new trade. | `ret = 0x34`<br>returns `0x34` | `amt_ExecGebaeudeBauen` `cm_RequestChangeBits` `cm_RequestSetEntityLevel` `gm_ModifyHealth` | `ai_RunChangeProfession:3` |
-| 1 | any state | run |  | Rejected | No building could be placed. | `ret = 0`<br>returns `0` | `amt_ExecGebaeudeBauen` | `ai_RunChangeProfession:9` |
+| 0 | any state | run | `built` | Profession changed | The character starts over in a new trade. | `ret = 0x34`<br>returns `0x34` | `amt_ExecGebaeudeBauen` `cm_RequestChangeBits` `cm_RequestSetEntityLevel` `gm_ModifyHealth` | `am_ExecChangeProfession:3` |
+| 1 | any state | run |  | Rejected | No building could be placed. | `ret = 0`<br>returns `0` | `amt_ExecGebaeudeBauen` | `am_ExecChangeProfession:9` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `run` | ai_RunChangeProfession() | am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
+| `run` | am_ExecChangeProfession() | am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
 
 ## Variables
 
@@ -60,4 +60,4 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_RunChangeProfession` | C source | EXACT | GOLDTL `0x0049f230` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `am_ExecChangeProfession` | C source | EXACT | GOLDTL `0x0049f230` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |

@@ -15,7 +15,7 @@
       "basis": "source"
     },
     {
-      "function": "ai_RunUsePrivs",
+      "function": "am_ExecUsePrivs",
       "module": "GOLDTL",
       "va": "0x0049d200",
       "status": "RELOC",
@@ -70,7 +70,7 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Return value of ai_RunUsePrivs. Nonzero makes am_ExecMethod apply the desire effects."
+      "doc": "Return value of am_ExecUsePrivs. Nonzero makes am_ExecMethod apply the desire effects."
     }
   ],
   "events": [
@@ -81,7 +81,7 @@
     },
     {
       "id": "run",
-      "label": "ai_RunUsePrivs()",
+      "label": "am_ExecUsePrivs()",
       "doc": "am_ExecMethod calls the run callback with the entity and the two stored 0x18 byte argument records (entity+0x134, entity+0x14c)."
     }
   ],
@@ -193,7 +193,7 @@
       "from": "selected",
       "to": "r-dispatch",
       "event": "run",
-      "src": "ai_RunUsePrivs:1",
+      "src": "am_ExecUsePrivs:1",
       "doc": "The decision loop executes the stored method for the entity."
     },
     {
@@ -245,7 +245,7 @@
         "aimp_ExecActivePrivs"
       ],
       "returns": "0x2d",
-      "src": "ai_RunUsePrivs:3",
+      "src": "am_ExecUsePrivs:3",
       "doc": "The privilege was carried out. The method counts as executed."
     },
     {
@@ -255,11 +255,11 @@
         "aimp_ExecActivePrivs"
       ],
       "returns": "0",
-      "src": "ai_RunUsePrivs:3",
+      "src": "am_ExecUsePrivs:3",
       "doc": "The dispatcher refused the stored request, so nothing happens."
     }
   ],
   "notes": [
-    "ai_RunUsePrivs: GOLD 0x0049d7c0, GOLDDE 0x0049d7d0, GOLDTL 0x0049d200 and GOLDDETL 0x0048bc40."
+    "am_ExecUsePrivs: GOLD 0x0049d7c0, GOLDDE 0x0049d7d0, GOLDTL 0x0049d200 and GOLDDETL 0x0048bc40."
   ]
 }

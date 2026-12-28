@@ -8,7 +8,7 @@
   "summary": "Executes method 0x35: the character joins or leaves a Stammtisch (a tavern circle that votes together), or stays as it is. The operation is a four character code in the order. In every case bit 0x2000000 of f_1c8 marks the decision as made.",
   "sources": [
     {
-      "function": "ai_RunStammtisch",
+      "function": "am_ExecStammtisch",
       "module": "GOLDTL",
       "va": "0x0049f5c0",
       "basis": "source"
@@ -52,7 +52,7 @@
   "events": [
     {
       "id": "run",
-      "label": "ai_RunStammtisch()",
+      "label": "am_ExecStammtisch()",
       "doc": "am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
     }
   ],
@@ -101,7 +101,7 @@
       ],
       "returns": "0x35",
       "doc": "The character takes a seat at the table.",
-      "src": "ai_RunStammtisch:5"
+      "src": "am_ExecStammtisch:5"
     },
     {
       "from": "*",
@@ -119,7 +119,7 @@
       ],
       "returns": "0x35",
       "doc": "The character leaves the table.",
-      "src": "ai_RunStammtisch:15"
+      "src": "am_ExecStammtisch:15"
     },
     {
       "from": "*",
@@ -136,7 +136,7 @@
       ],
       "returns": "0x35",
       "doc": "The character considered the Stammtisch and keeps its current seat.",
-      "src": "ai_RunStammtisch:25"
+      "src": "am_ExecStammtisch:25"
     },
     {
       "from": "*",
@@ -148,7 +148,7 @@
       ],
       "returns": "0",
       "doc": "The character does nothing about the regulars' table, because the order holds an operation code other than join, leave or stay.",
-      "src": "ai_RunStammtisch:29"
+      "src": "am_ExecStammtisch:29"
     }
   ],
   "notes": [

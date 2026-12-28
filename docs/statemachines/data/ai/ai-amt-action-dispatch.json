@@ -5,7 +5,7 @@
   "parent": "ai-decision-cycle",
   "subsystem": "ai",
   "kind": "dispatcher",
-  "summary": "Turns an office action order (kind 0x10, action numbers 0x12 to 0x37) into a gm_CheckPrivilege call. The switch decides which fields of the two orders are copied into the query: no argument, one target, two targets, a target and a value, or two values. Used by ai_RunUseAmt (method 0x27).",
+  "summary": "Turns an office action order (kind 0x10, action numbers 0x12 to 0x37) into a gm_CheckPrivilege call. The switch decides which fields of the two orders are copied into the query: no argument, one target, two targets, a target and a value, or two values. Used by am_ExecUseAmt (method 0x27).",
   "sources": [
     {
       "function": "ai_ExecuteAmtAction",
@@ -118,7 +118,7 @@
     {
       "id": "execute",
       "label": "ai_ExecuteAmtAction(entity, cmd, params)",
-      "doc": "ai_RunUseAmt forwards its two orders."
+      "doc": "am_ExecUseAmt forwards its two orders."
     }
   ],
   "initial": "idle",

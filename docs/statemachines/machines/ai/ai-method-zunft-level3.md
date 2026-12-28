@@ -74,7 +74,7 @@ stateDiagram-v2
 | 2 | Selected (returns 0x38) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `am_PssblZunftLevel3:1` |
 | 3 | Executed | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `am_PssblZunftLevel3:1` |
 | 4 | Run failed (returns 0) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `am_PssblZunftLevel3:1` |
-| 5 | Selected (returns 0x38) | run |  | Record type 7 or 0x16? | The decision loop executes the stored method for the entity. |  |  | `ai_RunZunftLevel3:1` |
+| 5 | Selected (returns 0x38) | run |  | Record type 7 or 0x16? | The decision loop executes the stored method for the entity. |  |  | `am_ExecZunftLevel3:1` |
 | 6 | Top-level call? | automatic | `busy != 0 \|\| a1 != 0` | Rejected (returns 0) | Only the top-level decision loop may start this method. A nested request from another method is refused. | returns `0` |  | `am_PssblZunftLevel3:7` |
 | 7 | Top-level call? | automatic |  | High office eligible? | The call is top-level, so eligibility is checked. |  |  | `am_PssblZunftLevel3:7` |
 | 8 | High office eligible? | automatic | `!eligible` | Rejected (returns 0) | The actor holds no high guild office. | returns `0` | `amt_PossblUseEhrenamtLevel3` | `am_PssblZunftLevel3:13` |
@@ -86,15 +86,15 @@ stateDiagram-v2
 | 14 | Office code at +0x169 | automatic |  | Rejected (returns 0) | The office code has no high guild action. | returns `0` |  | `am_PssblZunftLevel3:34` |
 | 15 | Picker returned a target? | automatic | `picker_ret == 0` | Rejected (returns 0) | The picker found nobody to act on. | returns `0` |  | `am_PssblZunftLevel3:37` |
 | 16 | Picker returned a target? | automatic |  | Selected (returns 0x38) | The picker found a target: the action is stored with mode 4. | `out_type = 0x16`<br>`out_mode = 4`<br>`ret = 0x38`<br>returns `0x38` |  | `am_PssblZunftLevel3:39` |
-| 17 | Record type 7 or 0x16? | automatic | `rec_type != 7 && rec_type != 0x16` | Run failed (returns 0) | The stored request is not a guild office action, so nothing is done. | returns `0` |  | `ai_RunZunftLevel3:6` |
-| 18 | Record type 7 or 0x16? | automatic |  | Executed | Message {out+0x10, out+4, 0}. | `run_ret = 0x38`<br>returns `0x38` | `amt_HandleOfficeAction` | `ai_RunZunftLevel3:8` |
+| 17 | Record type 7 or 0x16? | automatic | `rec_type != 7 && rec_type != 0x16` | Run failed (returns 0) | The stored request is not a guild office action, so nothing is done. | returns `0` |  | `am_ExecZunftLevel3:6` |
+| 18 | Record type 7 or 0x16? | automatic |  | Executed | Message {out+0x10, out+4, 0}. | `run_ret = 0x38`<br>returns `0x38` | `amt_HandleOfficeAction` | `am_ExecZunftLevel3:8` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
 | `start` | am_PssblZunftLevel3() | ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method. |
-| `run` | ai_RunZunftLevel3() | am_ExecMethod calls the run callback with the entity and the two stored 0x18 byte argument records (entity+0x134, entity+0x14c). |
+| `run` | am_ExecZunftLevel3() | am_ExecMethod calls the run callback with the entity and the two stored 0x18 byte argument records (entity+0x134, entity+0x14c). |
 
 ## Variables
 
@@ -109,11 +109,11 @@ stateDiagram-v2
 | `out_type` | output | int | 0 | 7 = rival entity, 22 = 0x16 privilege target | Record type written to out[0]. |
 | `out_mode` | output | int | 0 |  | Value written to out+0x10. |
 | `ret` | output | int | 0 |  | Return value of am_PssblZunftLevel3. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |
-| `run_ret` | output | int | 0 |  | Return value of ai_RunZunftLevel3. Nonzero makes am_ExecMethod apply the desire effects. |
+| `run_ret` | output | int | 0 |  | Return value of am_ExecZunftLevel3. Nonzero makes am_ExecMethod apply the desire effects. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `am_PssblZunftLevel3` | C source | EXACT | GOLDTL `0x004a02d0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
-| `ai_RunZunftLevel3` | C source | EXACT | GOLDTL `0x004a0380` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `am_ExecZunftLevel3` | C source | EXACT | GOLDTL `0x004a0380` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |

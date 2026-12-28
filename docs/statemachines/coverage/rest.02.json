@@ -162,13 +162,13 @@
     "reason": "At 7, 12 and 18 o'clock it sets hour latch bit 0x40 of f_1b4 (cleared in other hours), then if the building has room hires a worker through gv_AssignGraveyardField with a random test that gets stricter with staff count."
   },
   {
-    "functions": ["ai_RunMedicusAufsuchen", "am_PssblMedicusAufsuchen"],
+    "functions": ["am_ExecMedicusAufsuchen", "am_PssblMedicusAufsuchen"],
     "verdict": "part-of",
     "machine": "ai-method-selection",
     "reason": "Start and run callbacks of the visit-the-doctor method: both return method 0x16 when privilege check 2 answers 2 and 0 otherwise, the start callback also 0 when the actor is busy."
   },
   {
-    "functions": ["ai_RunWohnsitzKaufen", "am_PssblWohnsitzKaufen"],
+    "functions": ["am_ExecWohnsitzKaufen", "am_PssblWohnsitzKaufen"],
     "verdict": "machine",
     "machine": "ai-method-wohnsitz-kaufen"
   },

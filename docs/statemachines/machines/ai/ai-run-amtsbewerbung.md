@@ -43,15 +43,15 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | run | `o1_kind == 0x0a && apply_result == -1` | Refused, still counted | The character already holds an office or no candidate place is free. Nothing is sent, yet the turn counts as executed. | `ret = 0x0a`<br>returns `0x0a` | `amt_RequestBewerbung` | `ai_RunAmtsbewerbung:6` |
-| 1 | any state | run | `o1_kind == 0x0a && apply_result != 0` | Application filed | The assign office command is queued for the server. | `ret = 0x0a`<br>returns `0x0a` | `amt_RequestBewerbung` | `ai_RunAmtsbewerbung:6` |
-| 2 | any state | run |  | Rejected | Not an application order, or the queued command got status slot 0, which the routine cannot tell apart from failure. | `ret = 0`<br>returns `0` |  | `ai_RunAmtsbewerbung:3` |
+| 0 | any state | run | `o1_kind == 0x0a && apply_result == -1` | Refused, still counted | The character already holds an office or no candidate place is free. Nothing is sent, yet the turn counts as executed. | `ret = 0x0a`<br>returns `0x0a` | `amt_RequestBewerbung` | `am_ExecAmtsbewerbung:6` |
+| 1 | any state | run | `o1_kind == 0x0a && apply_result != 0` | Application filed | The assign office command is queued for the server. | `ret = 0x0a`<br>returns `0x0a` | `amt_RequestBewerbung` | `am_ExecAmtsbewerbung:6` |
+| 2 | any state | run |  | Rejected | Not an application order, or the queued command got status slot 0, which the routine cannot tell apart from failure. | `ret = 0`<br>returns `0` |  | `am_ExecAmtsbewerbung:3` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `run` | ai_RunAmtsbewerbung() | am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
+| `run` | am_ExecAmtsbewerbung() | am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
 
 ## Variables
 
@@ -65,7 +65,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_RunAmtsbewerbung` | C source | EXACT | GOLDTL `0x00497000` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `am_ExecAmtsbewerbung` | C source | EXACT | GOLDTL `0x00497000` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 
 ## Notes
 

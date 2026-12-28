@@ -83,7 +83,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `exec` | amt_HandleOfficeAction(actor, target) | One of the three office intrigue dialogs or the AI method ai_RunZunftLevel3 starts the intrigue. |
+| `exec` | amt_HandleOfficeAction(actor, target) | One of the three office intrigue dialogs or the AI method am_ExecZunftLevel3 starts the intrigue. |
 
 ## Variables
 

@@ -15,7 +15,7 @@
       "basis": "source"
     },
     {
-      "function": "ai_RunUseObjectUnversehrtheit",
+      "function": "am_ExecUseObjUnversehrtheit",
       "module": "GOLDTL",
       "va": "0x0049ace0",
       "status": "RELOC",
@@ -143,7 +143,7 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Return value of ai_RunUseObjectUnversehrtheit. Nonzero makes am_ExecMethod apply the desire effects."
+      "doc": "Return value of am_ExecUseObjUnversehrtheit. Nonzero makes am_ExecMethod apply the desire effects."
     }
   ],
   "events": [
@@ -154,7 +154,7 @@
     },
     {
       "id": "run",
-      "label": "ai_RunUseObjectUnversehrtheit()",
+      "label": "am_ExecUseObjUnversehrtheit()",
       "doc": "am_ExecMethod calls the run callback with the entity and the two stored 0x18 byte argument records (entity+0x134, entity+0x14c)."
     }
   ],
@@ -288,7 +288,7 @@
       "from": "selected",
       "to": "r-item",
       "event": "run",
-      "src": "ai_RunUseObjectUnversehrtheit:1",
+      "src": "am_ExecUseObjUnversehrtheit:1",
       "doc": "The decision loop executes the stored method for the entity."
     },
     {
@@ -430,7 +430,7 @@
         "gm_ff_Objekt"
       ],
       "returns": "0",
-      "src": "ai_RunUseObjectUnversehrtheit:9",
+      "src": "am_ExecUseObjUnversehrtheit:9",
       "doc": "The object is no longer in the actor's inventory, so nothing is used."
     },
     {
@@ -442,7 +442,7 @@
         "gm_LookupSpecialObject"
       ],
       "returns": "0",
-      "src": "ai_RunUseObjectUnversehrtheit:12",
+      "src": "am_ExecUseObjUnversehrtheit:12",
       "doc": "The object has no special object definition, so nothing is used."
     },
     {
@@ -452,7 +452,7 @@
         "gm_ff_Objekt",
         "gm_LookupSpecialObject"
       ],
-      "src": "ai_RunUseObjectUnversehrtheit:12",
+      "src": "am_ExecUseObjUnversehrtheit:12",
       "doc": "Object and definition are present, so the actor uses the object."
     },
     {
@@ -463,7 +463,7 @@
         "gm_UseSpecialObject"
       ],
       "returns": "0",
-      "src": "ai_RunUseObjectUnversehrtheit:18",
+      "src": "am_ExecUseObjUnversehrtheit:18",
       "doc": "The object could not be used, so the action fails."
     },
     {
@@ -478,7 +478,7 @@
         "gm_UseSpecialObject"
       ],
       "returns": "0x1f",
-      "src": "ai_RunUseObjectUnversehrtheit:19",
+      "src": "am_ExecUseObjUnversehrtheit:19",
       "doc": "The use succeeded with the result-text flag set (object 0x17e always, object 0x175 on a roll of at least 0.66), so the full effect value is recorded for the desire update."
     },
     {
@@ -493,7 +493,7 @@
         "gm_UseSpecialObject"
       ],
       "returns": "0x1f",
-      "src": "ai_RunUseObjectUnversehrtheit:24",
+      "src": "am_ExecUseObjUnversehrtheit:24",
       "doc": "Branch for a flag value of -1. No known writer sets -1, so the recovered handlers do not reach it; it would record the negated effect value."
     },
     {
@@ -507,7 +507,7 @@
         "gm_UseSpecialObject"
       ],
       "returns": "0x1f",
-      "src": "ai_RunUseObjectUnversehrtheit:28",
+      "src": "am_ExecUseObjUnversehrtheit:28",
       "doc": "Object 0x175 was used but its roll stayed below 0.66, so the flag is 0 and g_1009780 is left unchanged. The action still counts as executed."
     }
   ],

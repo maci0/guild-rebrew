@@ -79,7 +79,7 @@ stateDiagram-v2
 | 2 | Selected (returns 0x37) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `am_PssblZunftAufruhr:1` |
 | 3 | Executed | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `am_PssblZunftAufruhr:1` |
 | 4 | Run failed (returns 0) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `am_PssblZunftAufruhr:1` |
-| 5 | Selected (returns 0x37) | run |  | Record type 4? | The decision loop executes the stored method for the entity. |  |  | `ai_RunZunftAufruhr:1` |
+| 5 | Selected (returns 0x37) | run |  | Record type 4? | The decision loop executes the stored method for the entity. |  |  | `am_ExecZunftAufruhr:1` |
 | 6 | Top-level call? | automatic | `busy != 0 \|\| a1 != 0` | Rejected (returns 0) | Only the top-level decision loop may start this method. A nested request from another method is refused. | returns `0` |  | `am_PssblZunftAufruhr:10` |
 | 7 | Top-level call? | automatic |  | Guild rank allows it? | The call is top-level, so the actor checks its guild rank. |  |  | `am_PssblZunftAufruhr:10` |
 | 8 | Guild rank allows it? | automatic | `!tier2_ok` | Rejected (returns 0) | The actor's guild rank is too low. | returns `0` | `amt_CanUpgradeBuildingTier2` | `am_PssblZunftAufruhr:16` |
@@ -92,15 +92,15 @@ stateDiagram-v2
 | 15 | Target record resolved? | automatic |  | Any entity belongs to the target? | The target exists. The actor checks that someone belongs to it. |  | `gm_ResolveEntityById` | `am_PssblZunftAufruhr:30` |
 | 16 | Any entity belongs to the target? | automatic | `members == 0` | Rejected (returns 0) | Nobody belongs to the target, so a riot would hit no one. | returns `0` |  | `am_PssblZunftAufruhr:39` |
 | 17 | Any entity belongs to the target? | automatic |  | Selected (returns 0x37) | The character will stir up a riot at the chosen building, where people work who can riot. out = {type 4, +4 target id, +0x10 cost}. | `cost = max(wealth / 100, 160)`<br>`ret = 0x37` |  | `am_PssblZunftAufruhr:42` |
-| 18 | Record type 4? | automatic | `rec_type == 4` | Executed | Message {2, target id, cost}. | `run_ret = 0x37`<br>returns `0x37` | `gm_ExecZunftAufruhr` | `ai_RunZunftAufruhr:6` |
-| 19 | Record type 4? | automatic |  | Run failed (returns 0) | The stored request is not a riot target, so nothing is done. | returns `0` |  | `ai_RunZunftAufruhr:12` |
+| 18 | Record type 4? | automatic | `rec_type == 4` | Executed | Message {2, target id, cost}. | `run_ret = 0x37`<br>returns `0x37` | `gm_ExecZunftAufruhr` | `am_ExecZunftAufruhr:6` |
+| 19 | Record type 4? | automatic |  | Run failed (returns 0) | The stored request is not a riot target, so nothing is done. | returns `0` |  | `am_ExecZunftAufruhr:12` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
 | `start` | am_PssblZunftAufruhr() | ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method. |
-| `run` | ai_RunZunftAufruhr() | am_ExecMethod calls the run callback with the entity and the two stored 0x18 byte argument records (entity+0x134, entity+0x14c). |
+| `run` | am_ExecZunftAufruhr() | am_ExecMethod calls the run callback with the entity and the two stored 0x18 byte argument records (entity+0x134, entity+0x14c). |
 
 ## Variables
 
@@ -117,16 +117,16 @@ stateDiagram-v2
 | `rec_type` | input | int | 4 |  | First byte of the stored argument record at run time. |
 | `cost` | output | int | 0 |  | max(wealth * 0.01, 160), written to out+0x10. |
 | `ret` | output | int | 0 |  | Return value of am_PssblZunftAufruhr. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |
-| `run_ret` | output | int | 0 |  | Return value of ai_RunZunftAufruhr. Nonzero makes am_ExecMethod apply the desire effects. |
+| `run_ret` | output | int | 0 |  | Return value of am_ExecZunftAufruhr. Nonzero makes am_ExecMethod apply the desire effects. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `am_PssblZunftAufruhr` | C source | EXACT | GOLDTL `0x0049fad0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
-| `ai_RunZunftAufruhr` | C source | EXACT | GOLDTL `0x0049fc30` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `am_ExecZunftAufruhr` | C source | EXACT | GOLDTL `0x0049fc30` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 
 ## Notes
 
-- am_PssblZunftAufruhr also contains ai_RunZunftPreismanipulation, modelled in ai-method-zunft-preismanipulation.
+- am_PssblZunftAufruhr also contains am_ExecZunftPreismanipulation, modelled in ai-method-zunft-preismanipulation.
 - The guards use integer arithmetic in place of the float products 0.01f and 0.22f.

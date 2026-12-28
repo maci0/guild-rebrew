@@ -82,21 +82,21 @@ int ai_StartUseObjectGemeinheit(int kind, char* e, int busy, struct Msg* out1, s
 int am_PssblUseObjUnversehrtheit(int kind, char* entity, int busy, struct Msg* out1, struct Msg* out2);
 struct Act;
 struct B18_499cc0;
-int ai_RunAblassKaufen(int entityArg, char* purchaseReq, char* commandArg);
-int ai_RunAmtsbewerbung(int entity, char* request);
-int ai_RunBaumeister(char* entity, char* primary_order, char* secondary_order);
-int ai_RunBestechung(int obj, char* target_desc, int bribe_data);
-int ai_RunBildung(int* actor, int* req);
-int ai_RunBuergermeisterRathaus(unsigned char* rec, unsigned char* obj, unsigned char* out);
-int ai_RunBuyObject(int unused, struct Msg* m, struct Msg* ev);
-int ai_RunKreditNehmen(char* actor, char* action, char* terms);
-int ai_RunSpionage(char* entity, char* x);
-int ai_RunStudium(char* actor, char* study_request, char* study_details);
-int ai_RunUpgradeZunft(char* actor, char* primary_order, char* secondary_order);
-int ai_RunUseObjectAps(char* ctx, int* arg);
-int ai_RunUseTrank(char* entity, int* args, int* ctx);
-int ai_RunWohnsitzBauen(char* kontext, char* ziel, char* aktion);
-int ai_RunZunftPreismanipulation(int actor, char* e);
+int am_ExecAblassKaufen(int entityArg, char* purchaseReq, char* commandArg);
+int am_ExecAmtsbewerbung(int entity, char* request);
+int am_ExecBaumeister(char* entity, char* primary_order, char* secondary_order);
+int am_ExecBestechung(int obj, char* target_desc, int bribe_data);
+int am_ExecBildung(int* actor, int* req);
+int am_ExecBuergermeisterRathaus(unsigned char* rec, unsigned char* obj, unsigned char* out);
+int am_ExecObjektKaufen(int unused, struct Msg* m, struct Msg* ev);
+int am_ExecKreditNehmen(char* actor, char* action, char* terms);
+int am_ExecSpionage(char* entity, char* x);
+int am_ExecStudium(char* actor, char* study_request, char* study_details);
+int am_ExecUpgradeZunft(char* actor, char* primary_order, char* secondary_order);
+int am_ExecUseObjAPS(char* ctx, int* arg);
+int am_ExecUseTrank(char* entity, int* args, int* ctx);
+int am_ExecWohnsitzBauen(char* kontext, char* ziel, char* aktion);
+int am_ExecZunftPreismanipulation(int actor, char* e);
 int am_PssblAblassKaufen(int unused, char* e, int busy, char* out, char* kind);
 int am_PssblApsSparen(
 	int unused,

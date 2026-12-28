@@ -85,7 +85,7 @@ stateDiagram-v2
 | 2 | Selected (returns sub-method id) | start |  | busy == 0? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `am_PssblUseObjUnversehrtheit:1` |
 | 3 | Executed | start |  | busy == 0? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `am_PssblUseObjUnversehrtheit:1` |
 | 4 | Run failed (returns 0) | start |  | busy == 0? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `am_PssblUseObjUnversehrtheit:1` |
-| 5 | Selected (returns sub-method id) | run |  | Item and definition present? | The decision loop executes the stored method for the entity. |  |  | `ai_RunUseObjectUnversehrtheit:1` |
+| 5 | Selected (returns sub-method id) | run |  | Item and definition present? | The decision loop executes the stored method for the entity. |  |  | `am_ExecUseObjUnversehrtheit:1` |
 | 6 | busy == 0? | automatic | `busy != 0` | Rejected (returns 0) | The callback was asked on behalf of another method (non-zero request code), which it does not serve. | returns `0` |  | `am_PssblUseObjUnversehrtheit:12` |
 | 7 | busy == 0? | automatic |  | Pick object id | The call comes from the top-level decision loop, so the actor goes on to choose an object. |  |  | `am_PssblUseObjUnversehrtheit:12` |
 | 8 | Pick object id | automatic | `x2c != 0` | Inventory slot check | The actor's field +0x2c is set (its meaning is not established), which makes object 0x17e the one to use. | `object_id = 0x17e` |  | `am_PssblUseObjUnversehrtheit:15` |
@@ -99,20 +99,20 @@ stateDiagram-v2
 | 16 | Delegate: buy the object | automatic |  | Rejected (returns 0) | No method can obtain the missing object right now, so the plan is dropped for this turn. | returns `0` | `ai_SelectBestMethod` | `am_PssblUseObjUnversehrtheit:38` |
 | 17 | Delegate: use the owned object | automatic | `sub_ret != 0` | Selected (returns sub-method id) | The character will use the health object it owns, through the method that answered the request. The order records are out1 = b and out2 = a. | `ret = sub_ret` | `ai_SelectBestMethod` | `am_PssblUseObjUnversehrtheit:48` |
 | 18 | Delegate: use the owned object | automatic |  | Rejected (returns 0) | No method takes the use request, so the plan is dropped for this turn. | returns `0` | `ai_SelectBestMethod` | `am_PssblUseObjUnversehrtheit:53` |
-| 19 | Item and definition present? | automatic | `!item_found` | Run failed (returns 0) | The object is no longer in the actor's inventory, so nothing is used. | returns `0` | `gm_ff_Objekt` | `ai_RunUseObjectUnversehrtheit:9` |
-| 20 | Item and definition present? | automatic | `!def_found` | Run failed (returns 0) | The object has no special object definition, so nothing is used. | returns `0` | `gm_ff_Objekt` `gm_LookupSpecialObject` | `ai_RunUseObjectUnversehrtheit:12` |
-| 21 | Item and definition present? | automatic |  | gm_UseSpecialObject | Object and definition are present, so the actor uses the object. |  | `gm_ff_Objekt` `gm_LookupSpecialObject` | `ai_RunUseObjectUnversehrtheit:12` |
-| 22 | gm_UseSpecialObject | automatic | `!use_ok` | Run failed (returns 0) | The object could not be used, so the action fails. | returns `0` | `gm_UseSpecialObject` | `ai_RunUseObjectUnversehrtheit:18` |
-| 23 | gm_UseSpecialObject | automatic | `effect_direction == 1` | Executed | The use succeeded with the result-text flag set (object 0x17e always, object 0x175 on a roll of at least 0.66), so the full effect value is recorded for the desire update. | `run_ret = 0x1f`<br>`effect_sign = 1`<br>returns `0x1f` | `gm_UseSpecialObject` | `ai_RunUseObjectUnversehrtheit:19` |
-| 24 | gm_UseSpecialObject | automatic | `effect_direction == -1` | Executed | Branch for a flag value of -1. No known writer sets -1, so the recovered handlers do not reach it; it would record the negated effect value. | `run_ret = 0x1f`<br>`effect_sign = -1`<br>returns `0x1f` | `gm_UseSpecialObject` | `ai_RunUseObjectUnversehrtheit:24` |
-| 25 | gm_UseSpecialObject | automatic |  | Executed | Object 0x175 was used but its roll stayed below 0.66, so the flag is 0 and g_1009780 is left unchanged. The action still counts as executed. | `run_ret = 0x1f`<br>`effect_sign = 0`<br>returns `0x1f` | `gm_UseSpecialObject` | `ai_RunUseObjectUnversehrtheit:28` |
+| 19 | Item and definition present? | automatic | `!item_found` | Run failed (returns 0) | The object is no longer in the actor's inventory, so nothing is used. | returns `0` | `gm_ff_Objekt` | `am_ExecUseObjUnversehrtheit:9` |
+| 20 | Item and definition present? | automatic | `!def_found` | Run failed (returns 0) | The object has no special object definition, so nothing is used. | returns `0` | `gm_ff_Objekt` `gm_LookupSpecialObject` | `am_ExecUseObjUnversehrtheit:12` |
+| 21 | Item and definition present? | automatic |  | gm_UseSpecialObject | Object and definition are present, so the actor uses the object. |  | `gm_ff_Objekt` `gm_LookupSpecialObject` | `am_ExecUseObjUnversehrtheit:12` |
+| 22 | gm_UseSpecialObject | automatic | `!use_ok` | Run failed (returns 0) | The object could not be used, so the action fails. | returns `0` | `gm_UseSpecialObject` | `am_ExecUseObjUnversehrtheit:18` |
+| 23 | gm_UseSpecialObject | automatic | `effect_direction == 1` | Executed | The use succeeded with the result-text flag set (object 0x17e always, object 0x175 on a roll of at least 0.66), so the full effect value is recorded for the desire update. | `run_ret = 0x1f`<br>`effect_sign = 1`<br>returns `0x1f` | `gm_UseSpecialObject` | `am_ExecUseObjUnversehrtheit:19` |
+| 24 | gm_UseSpecialObject | automatic | `effect_direction == -1` | Executed | Branch for a flag value of -1. No known writer sets -1, so the recovered handlers do not reach it; it would record the negated effect value. | `run_ret = 0x1f`<br>`effect_sign = -1`<br>returns `0x1f` | `gm_UseSpecialObject` | `am_ExecUseObjUnversehrtheit:24` |
+| 25 | gm_UseSpecialObject | automatic |  | Executed | Object 0x175 was used but its roll stayed below 0.66, so the flag is 0 and g_1009780 is left unchanged. The action still counts as executed. | `run_ret = 0x1f`<br>`effect_sign = 0`<br>returns `0x1f` | `gm_UseSpecialObject` | `am_ExecUseObjUnversehrtheit:28` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
 | `start` | am_PssblUseObjUnversehrtheit() | ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method. |
-| `run` | ai_RunUseObjectUnversehrtheit() | am_ExecMethod calls the run callback with the entity and the two stored 0x18 byte argument records (entity+0x134, entity+0x14c). |
+| `run` | am_ExecUseObjUnversehrtheit() | am_ExecMethod calls the run callback with the entity and the two stored 0x18 byte argument records (entity+0x134, entity+0x14c). |
 
 ## Variables
 
@@ -133,14 +133,14 @@ stateDiagram-v2
 | `object_id` | internal | int | 0 | 373 = 0x175, 382 = 0x17e | Chosen special object id. |
 | `effect_sign` | output | int | 0 |  | Sign of the value stored in g_1009780 (g_1009760 * objDef[3]). 0 leaves the global unchanged. -1 has no known writer of the flag that selects it. |
 | `ret` | output | int | 0 |  | Return value of am_PssblUseObjUnversehrtheit. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |
-| `run_ret` | output | int | 0 |  | Return value of ai_RunUseObjectUnversehrtheit. Nonzero makes am_ExecMethod apply the desire effects. |
+| `run_ret` | output | int | 0 |  | Return value of am_ExecUseObjUnversehrtheit. Nonzero makes am_ExecMethod apply the desire effects. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `am_PssblUseObjUnversehrtheit` | C source | EXACT | GOLDTL `0x0049ab50` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
-| `ai_RunUseObjectUnversehrtheit` | C source | EXACT | GOLDTL `0x0049ace0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `am_ExecUseObjUnversehrtheit` | C source | EXACT | GOLDTL `0x0049ace0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 
 ## Notes
 
