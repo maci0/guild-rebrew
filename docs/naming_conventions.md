@@ -43,6 +43,7 @@ Prefix witnesses in the current source tree:
 | `amt_` | Base `Develop/F3/f3_amt.c` office requests and slot lookups, retained in Gold `DieGildeAddOn/game/aemter.c` |
 | `msg_` | Base `Develop/F3/f3_messages.c` names 18 notifications. Gold retains their order and format-ID families in `DieGildeAddOn/windows/notify.c`. |
 | `aimp_`, `aip_` | Base `Develop/F3/f3_ai_politician.c` privilege dispatch and purchase helpers in Gold `DieGildeAddOn/ai/ai_privilegien.c` |
+| `prv_`, `prvc_`, `prva_UniqueUnterschlagung` | Base `Develop/F3/f3_privs.c` names the evaluator, panel and 46 dispatch callbacks in Gold `DieGildeAddOn/game/privilegien.c`. Gold adds slots 46–57. |
 | `evt_` | `src/Develop/Units/script/script.c`, diagnostic naming `evt_LoadScript` |
 | `evt_Console` | Base v1.01 console pointer. Gold retains the four-byte slot that `evt_Open` sets and `evt_Close` clears in `Units/script/script.c`. |
 | `evt_Path` | Base v1.01 script prefix. Gold retains the 256-byte buffer that `evt_OpenScript` prepends and `evt_LoadScript` strips in `Units/script/script.c`. |

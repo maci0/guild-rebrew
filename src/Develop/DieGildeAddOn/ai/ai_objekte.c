@@ -190,7 +190,7 @@ int d3_CollectUnusedSceneObjects(char*, void*);
 int gm_CalculateGebaeudeValue(int, int);
 float gm_RandomFloat01(void);
 /* SIZE 0x220 */
-int gm_CheckPrivilege(int k, char* e, Query* q);
+int prv_EvalPriv(int k, char* e, Query* q);
 extern int vfs_RootDir;
 OBJECT_INSTANCE* gm_ff_Objekt(int, int, int, int);
 OBJECT_INSTANCE* gm_fn_Objekt(void);
@@ -1129,25 +1129,25 @@ int amt_PssblGebaeudeBauen(char* action, char* e, char* mode, char* cmd, char* o
 			}
 		}
 		if (k == 4) {
-			r = gm_CheckPrivilege(1, e, &q);
+			r = prv_EvalPriv(1, e, &q);
 			if (r != 2 && r != 4) {
 				return 0;
 			}
 		}
 		else if (k == 5) {
-			r = gm_CheckPrivilege(5, e, &q);
+			r = prv_EvalPriv(5, e, &q);
 			if (r != 2 && r != 4) {
 				return 0;
 			}
 		}
 		else if (k == 6) {
-			r = gm_CheckPrivilege(9, e, &q);
+			r = prv_EvalPriv(9, e, &q);
 			if (r != 2 && r != 4) {
 				return 0;
 			}
 		}
 		else if (k == 7) {
-			r = gm_CheckPrivilege(0xc, e, &q);
+			r = prv_EvalPriv(0xc, e, &q);
 			if (r != 2 && r != 4) {
 				return 0;
 			}

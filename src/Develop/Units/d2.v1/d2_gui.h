@@ -709,7 +709,7 @@ void d2_ShowNetworkLoadStatus(unsigned int message);
 int d2_ShowObjectTooltip(int itemId);
 void d2_ShowOfficeApplicationDialog(void);
 void d2_ShowPlayerObjektCounts(void);
-void d2_ShowPrivilegMessage(char* x, int mode, int y);
+void prv_Panel(char* x, int mode, int y);
 void d2_ShowProductionSelection(char* a);
 void d2_ShowRenovationDialog(unsigned char* eArg);
 void d2_ShowScriptMemory(void);

@@ -178,7 +178,7 @@ HE_ACTION_RECORD* he_StartHandlungSearch(int a, int b, int c);
 HE_ACTION_RECORD* he_fn_Handlung(void);
 int he_HasNoActiveEvent04b(char* e, ENTITY_RECORD* t);
 float gm_RandomFloat01(void);
-int gm_CheckPrivilege(int, void*, int);
+int prv_EvalPriv(int, void*, int);
 
 #if defined(REBREW_GOLDDETL)
 int gm_AlwaysAllowSpecialObjectUse();
@@ -942,7 +942,7 @@ int ai_SelectPrivilegeAction(char* unused0, char* actorEntity, int unused2, char
 		*(int*) c.text = 1;
 		n1 = 0;
 		for (i = 0; i < 19; i++) {
-			if (gm_CheckPrivilege(ai_PrivilegeIds[i], actorEntity, (int) &c) & 2) {
+			if (prv_EvalPriv(ai_PrivilegeIds[i], actorEntity, (int) &c) & 2) {
 				ids1[n1] = ai_PrivilegeIds[i];
 				n1++;
 			}
@@ -951,7 +951,7 @@ int ai_SelectPrivilegeAction(char* unused0, char* actorEntity, int unused2, char
 			*(int*) c.text = 2;
 			n2 = 0;
 			for (i = 0; i < 19; i++) {
-				if (gm_CheckPrivilege(ai_PrivilegeIds[i], actorEntity, (int) &c) & 2) {
+				if (prv_EvalPriv(ai_PrivilegeIds[i], actorEntity, (int) &c) & 2) {
 					ids2[n2] = ai_PrivilegeIds[i];
 					n2++;
 				}
@@ -973,7 +973,7 @@ int ai_SelectPrivilegeAction(char* unused0, char* actorEntity, int unused2, char
 			*(int*) c.text = 1;
 			id = ids1[gm_RandomMod(n1)];
 			sel = 3;
-			if (!(gm_CheckPrivilege(id, actorEntity, (int) &c) & 2)) {
+			if (!(prv_EvalPriv(id, actorEntity, (int) &c) & 2)) {
 				return 0;
 			}
 		}
@@ -981,7 +981,7 @@ int ai_SelectPrivilegeAction(char* unused0, char* actorEntity, int unused2, char
 			*(int*) c.text = 2;
 			id = ids2[gm_RandomMod(n2)];
 			sel = 4;
-			if (!(gm_CheckPrivilege(id, actorEntity, (int) &c) & 2)) {
+			if (!(prv_EvalPriv(id, actorEntity, (int) &c) & 2)) {
 				return 0;
 			}
 		}
@@ -992,12 +992,12 @@ int ai_SelectPrivilegeAction(char* unused0, char* actorEntity, int unused2, char
 	else if (*ctx == 0x10) {
 		id = *(int*) (ctx + 4);
 		*(int*) c.text = 1;
-		if (gm_CheckPrivilege(id, actorEntity, (int) &c) & 2) {
+		if (prv_EvalPriv(id, actorEntity, (int) &c) & 2) {
 			*(int*) (ctx + 8) = 3;
 		}
 		else {
 			*(int*) c.text = 2;
-			if (!(gm_CheckPrivilege(id, actorEntity, (int) &c) & 2)) {
+			if (!(prv_EvalPriv(id, actorEntity, (int) &c) & 2)) {
 				return 0;
 			}
 			*(int*) (ctx + 8) = 4;
@@ -1153,7 +1153,7 @@ int ai_ExecuteAmtAction(char* entity, char* cmd, char* params)
 	default:
 		return 0;
 	}
-	return !(gm_CheckPrivilege(k, (void*) entity, (int) &query) & 0x60);
+	return !(prv_EvalPriv(k, (void*) entity, (int) &query) & 0x60);
 }
 
 /* ADDRESS: GOLDTL 0x004aa240 */
@@ -1190,7 +1190,7 @@ unsigned int ai_SelectPrivTarget(int unused0, int entity, int unused2, char* req
 		rec.type = 1;
 		n1 = 0;
 		for (i = 0; i < 3; i++) {
-			if (gm_CheckPrivilege(ai_PrivTargetIds[i], (void*) entity, (int) &rec) & 2) {
+			if (prv_EvalPriv(ai_PrivTargetIds[i], (void*) entity, (int) &rec) & 2) {
 				ids1[n1] = ai_PrivTargetIds[i];
 				n1++;
 			}
@@ -1199,7 +1199,7 @@ unsigned int ai_SelectPrivTarget(int unused0, int entity, int unused2, char* req
 			rec.type = 2;
 			n2 = 0;
 			for (i = 0; i < 3; i++) {
-				if (gm_CheckPrivilege(ai_PrivTargetIds[i], (void*) entity, (int) &rec) & 2) {
+				if (prv_EvalPriv(ai_PrivTargetIds[i], (void*) entity, (int) &rec) & 2) {
 					ids2[n2] = ai_PrivTargetIds[i];
 					n2++;
 				}
@@ -1221,7 +1221,7 @@ unsigned int ai_SelectPrivTarget(int unused0, int entity, int unused2, char* req
 			rec.type = 1;
 			id = ids1[gm_RandomMod(n1)];
 			sel = 3;
-			if (!(gm_CheckPrivilege(id, (void*) entity, (int) &rec) & 2)) {
+			if (!(prv_EvalPriv(id, (void*) entity, (int) &rec) & 2)) {
 				return 0;
 			}
 		}
@@ -1229,7 +1229,7 @@ unsigned int ai_SelectPrivTarget(int unused0, int entity, int unused2, char* req
 			rec.type = 2;
 			id = ids2[gm_RandomMod(n2)];
 			sel = 4;
-			if (!(gm_CheckPrivilege(id, (void*) entity, (int) &rec) & 2)) {
+			if (!(prv_EvalPriv(id, (void*) entity, (int) &rec) & 2)) {
 				return 0;
 			}
 		}
@@ -1241,12 +1241,12 @@ unsigned int ai_SelectPrivTarget(int unused0, int entity, int unused2, char* req
 	else if (*request == 0x10) {
 		id = *(int*) (request + 4);
 		rec.type = 1;
-		if (gm_CheckPrivilege(id, (void*) entity, (int) &rec) & 2) {
+		if (prv_EvalPriv(id, (void*) entity, (int) &rec) & 2) {
 			*(int*) (request + 8) = 3;
 		}
 		else {
 			rec.type = 2;
-			if (!(gm_CheckPrivilege(id, (void*) entity, (int) &rec) & 2)) {
+			if (!(prv_EvalPriv(id, (void*) entity, (int) &rec) & 2)) {
 				return 0;
 			}
 			*(int*) (request + 8) = 4;
@@ -1331,7 +1331,7 @@ int aimp_ExecActivePrivs(unsigned short* actor, char* request, char* context)
 		return 0;
 	}
 	sprintf(npc_selection_text, "NPC %s <%i> w\xe4hlt %s", actor + 0x18, (int) *actor, privilege_label);
-	privilege_result = gm_CheckPrivilege(*(int*) (request + 4), actor, (int) privilege_query);
+	privilege_result = prv_EvalPriv(*(int*) (request + 4), actor, (int) privilege_query);
 	return 0 == (privilege_result & 0x60);
 }
 

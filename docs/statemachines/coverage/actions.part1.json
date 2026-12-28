@@ -223,7 +223,7 @@
     "machine": "action-0x82-skill-modifier"
   },
   {
-    "functions": ["he_HandleBeweiseSichtenRequest"],
+    "functions": ["prvc_AnklageErheben"],
     "verdict": "machine",
     "machine": "action-request-mode-dispatch"
   },
@@ -233,7 +233,7 @@
     "machine": "action-death-pact-prompt"
   },
   {
-    "functions": ["he_HandleDivorceRequest"],
+    "functions": ["prvc_Scheidung"],
     "verdict": "machine",
     "machine": "action-request-mode-dispatch"
   },
@@ -243,7 +243,7 @@
     "machine": "action-entlassen"
   },
   {
-    "functions": ["he_HandleErpressungRequest"],
+    "functions": ["prvc_Erpressung"],
     "verdict": "machine",
     "machine": "action-request-mode-dispatch"
   },
@@ -253,7 +253,7 @@
     "machine": "action-request-mode-dispatch"
   },
   {
-    "functions": ["he_HandleMedicusRequest"],
+    "functions": ["prvc_Medicus"],
     "verdict": "machine",
     "machine": "action-request-mode-dispatch"
   },

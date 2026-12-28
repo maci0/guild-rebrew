@@ -108,7 +108,7 @@
       "basis": "source"
     },
     {
-      "function": "gm_HandleIncitingHatredPrivilege",
+      "function": "prvc_HassErzeugen",
       "module": "GOLD",
       "va": "0x004f6f10",
       "basis": "source"

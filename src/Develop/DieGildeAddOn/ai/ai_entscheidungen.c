@@ -165,7 +165,7 @@ void cm_SendCopyEntityData(AI_LEVEL_TRAINING_MSG*);
 float gm_GetTileDistance(int x0, int y0, int x1, int y1);
 void cm_RequestCopyEntityData(int targetId, int sourceId, int value, int mode);
 void cm_RequestMoveCredits(int destination_entity_id, int source_entity_id, char slot_kind, int amount);
-int gm_CheckPrivilege(int index, char* a2, int a3);
+int prv_EvalPriv(int index, char* a2, int a3);
 GM_TORTURE_MULTIPLIER* gm_LookupTortureRecord(int key);
 
 /* Dice value and stage that go together. */
@@ -1735,11 +1735,11 @@ int gm_EvalSkill3PrivilegeCheck(int actor, int entity, int* level_out, int unuse
 		level = 0x3b;
 		memset(buf, 0, sizeof(buf));
 		buf[0] = 1;
-		if ((gm_CheckPrivilege(0xd, (char*) entity, (int) buf) & 2) != 0) {
+		if ((prv_EvalPriv(0xd, (char*) entity, (int) buf) & 2) != 0) {
 			f = -0.25f;
 			level = 0xd;
 		}
-		else if ((gm_CheckPrivilege(0xa, (char*) entity, (int) buf) & 2) != 0) {
+		else if ((prv_EvalPriv(0xa, (char*) entity, (int) buf) & 2) != 0) {
 			f = 0.1f;
 			level = 0xa;
 		}

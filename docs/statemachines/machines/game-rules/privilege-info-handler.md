@@ -54,10 +54,10 @@ stateDiagram-v2
 | 1 | Returned | call |  | Mode 1 or 3? | The privilege is asked about again. | `shown = 0` |  | `gm_HandleRank8Privilege:1` |
 | 2 | Mode 1 or 3? | automatic | `mode != 3 && mode != 1` | Returned | A passive privilege cannot be used through a proxy, so modes 2 and 4 report not available. | `ret = 1`<br>returns `1` |  | `gm_HandleRank8Privilege:5` |
 | 3 | Mode 1 or 3? | automatic |  | Requirement test | The caller wants to know whether the person holds the privilege (mode 1) or to see its description (mode 3), so the title rank, office or flag is checked. |  |  | `gm_HandleRank8Privilege:8` |
-| 4 | Requirement test | automatic | `qual == 2` | Returned | The person has risen past the exact rank this privilege belongs to; code 4 tells the list it is superseded. Only gm_HandleResidence3Privilege, gm_HandleSkill3Rank4Privilege, gm_HandleRank8Privilege and gm_HandleRankBelow3Privilege do this. | `ret = 4`<br>returns `4` |  | `gm_HandleRank8Privilege:9` |
+| 4 | Requirement test | automatic | `qual == 2` | Returned | The person has risen past the exact rank this privilege belongs to; code 4 tells the list it is superseded. Only prvc_WohnsitzVilla, prvc_Leibwarchter_1, gm_HandleRank8Privilege and prvc_WohnsitzHaus do this. | `ret = 4`<br>returns `4` |  | `gm_HandleRank8Privilege:9` |
 | 5 | Requirement test | automatic | `qual == 0` | Returned | The person lacks the rank or office, so the privilege is not available. | `ret = 1`<br>returns `1` |  | `gm_HandleRank8Privilege:11` |
 | 6 | Requirement test | automatic |  | Label or description | The person has the title rank, office or flag that grants this privilege. |  |  | `gm_HandleRank8Privilege:14` |
-| 7 | Label or description | automatic | `mode == 3 && is_player` | Returned | The player clicked the privilege: a message box explains what the title or office grants. The office income handler first computes the income list with amt_ProcessPrivilegeIncome. | `shown = 2`<br>`ret = 2`<br>returns `2` | `amt_ProcessPrivilegeIncome` `io_sprintf` `d2_ShowPrivilegMessage` | `gm_HandleRank8Privilege:16` |
+| 7 | Label or description | automatic | `mode == 3 && is_player` | Returned | The player clicked the privilege: a message box explains what the title or office grants. The office income handler first computes the income list with amt_ProcessPrivilegeIncome. | `shown = 2`<br>`ret = 2`<br>returns `2` | `amt_ProcessPrivilegeIncome` `io_sprintf` `prv_Panel` | `gm_HandleRank8Privilege:16` |
 | 8 | Label or description | automatic | `mode == 1 && is_player` | Returned | The privilege list is being built: the name of the privilege is written into the request for display. | `shown = 1`<br>`ret = 2`<br>returns `2` | `io_sprintf` | `gm_HandleRank8Privilege:20` |
 | 9 | Label or description | automatic |  | Returned | For AI persons the privilege is reported as held without any text. | `ret = 2`<br>returns `2` |  | `gm_HandleRank8Privilege:22` |
 
@@ -65,7 +65,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `call` | handler(entity, request) | gm_CheckPrivilege calls the table entry for a privilege list entry or a click on it. |
+| `call` | handler(entity, request) | prv_EvalPriv calls the table entry for a privilege list entry or a click on it. |
 
 ## Variables
 
@@ -81,30 +81,30 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_HandleResidence3Privilege` | C source | EXACT | GOLDTL `0x004f77b0` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
-| `gm_HandleSkill3Rank4Privilege` | C source | EXACT | GOLDTL `0x004f7890` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
-| `gm_HandleRank5DomizilPrivilege` | C source | EXACT | GOLDTL `0x004f7a50` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
-| `gm_HandleSkill3Rank5Privilege` | C source | EXACT | GOLDTL `0x004f7b20` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
-| `gm_HandleOfficeIncomePrivilege` | C source | EXACT | GOLDTL `0x004f7e70` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
-| `gm_HandleOffice0x0bPrivilege` | C source | EXACT | GOLDTL `0x004f84a0` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
-| `gm_HandleTrialImmunityPrivilege` | C source | EXACT | GOLDTL `0x004f8570` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
-| `gm_HandlePrivilegeSlot23` | C source | EXACT | GOLDTL `0x004f8660` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
-| `gm_HandlePrivilege24` | C source | EXACT | GOLDTL `0x004f8730` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
-| `gm_HandlePrivilege25` | C source | EXACT | GOLDTL `0x004f8800` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
-| `gm_HandleOfficeAppealPrivilege` | C source | EXACT | GOLDTL `0x004f89b0` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
-| `gm_HandlePrivilegeSlot32` | C source | EXACT | GOLDTL `0x004f8e60` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
-| `gm_HandleSpionageDurationPrivilege` | C source | EXACT | GOLDTL `0x004f93f0` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
+| `prvc_WohnsitzVilla` | C source | EXACT | GOLDTL `0x004f77b0` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
+| `prvc_Leibwarchter_1` | C source | EXACT | GOLDTL `0x004f7890` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
+| `prvc_WohnsitzPalazzo` | C source | EXACT | GOLDTL `0x004f7a50` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
+| `prvc_Leibwarchter_2` | C source | EXACT | GOLDTL `0x004f7b20` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
+| `prvc_Amtseinkommen` | C source | EXACT | GOLDTL `0x004f7e70` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
+| `prvc_Pachtanteil` | C source | EXACT | GOLDTL `0x004f84a0` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
+| `prvc_Immunitaet` | C source | EXACT | GOLDTL `0x004f8570` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
+| `prvc_BilligesNachtUndNebelTraining` | C source | EXACT | GOLDTL `0x004f8660` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
+| `prvc_BilligesKampfTraining` | C source | EXACT | GOLDTL `0x004f8730` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
+| `prvc_BilligesRhetorikTraining` | C source | EXACT | GOLDTL `0x004f8800` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
+| `prvc_BilligeNiedertracht` | C source | EXACT | GOLDTL `0x004f89b0` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
+| `prvc_BilligesBauen` | C source | EXACT | GOLDTL `0x004f8e60` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
+| `prvc_SpitzelMeister` | C source | EXACT | GOLDTL `0x004f93f0` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
 | `gm_HandleRank8Privilege` | C source | EXACT | GOLDTL `0x004f9ca0` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
 | `gm_HandleRank9Privilege` | C source | EXACT | GOLDTL `0x004f9d80` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
 | `gm_HandlePrivilege51` | C source | EXACT | GOLDTL `0x004fa090` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
 | `gm_HandlePrivilege52` | C source | EXACT | GOLDTL `0x004fa160` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
 | `gm_HandlePrivilegeSlot56` | C source | EXACT | GOLDTL `0x004fa460` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
-| `gm_HandleRankBelow3Privilege` | native disassembly | EXACT | GOLDTL `0x004f7310` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
+| `prvc_WohnsitzHaus` | native disassembly | EXACT | GOLDTL `0x004f7310` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
 
 ## Notes
 
 - Transitions cite gm_HandleRank8Privilege as the representative body. The other handlers differ only in the requirement and text ids listed below.
 - Requirement per table index (entity byte +0xd is the title rank, +0x166 the primary office class, +0x169 a second office class, +0x1cc a flag word), with the list label read from the game's text data: 1 rank below 3, "Permitted residence: House" (text 0x1d34, label 0x1d33); 9 rank equals 4, "Permitted residence: Villa" (0x1d85, 0x1d84); 10 rank equals 4, "A bodyguard" (0x1d87, 0x1d86); 12 rank at least 5, "Permitted residence: Palace" (0x1d8b, 0x1d8a); 13 rank at least 5, "Two bodyguards" (0x1d8d, 0x1d8c); 17 any of +0x166, +0x169 or flags 0xe00 of +0x1cc, "Office income" (income list 0x1d96, 0x1d97 through amt_ProcessPrivilegeIncome); 21 +0x166 equals 0x0b Lease Master, "Share of the rents", 10% of lease auction proceeds (0x1da0, 0x1d9f); 22 +0x166 in 0x0d Judge, 0x0f Mayor, 0x15 Bishop, 0x1b Archbishop, "Immunity" from accusation (0x1da2, 0x1da1); 23 +0x169 equals 0x1c Prince of Thieves, "Low-cost training: Stealth" at 70% of the APs (0x1da4, 0x1da3); 24 +0x169 equals 0x1d Chief Robber, "Low-cost training: Combat" (0x1da6, 0x1da5); 25 +0x169 equals 0x22 Town Preacher, "Low-cost training: Rhetoric" (0x1da8, 0x1da7); 27 +0x166 in 0x14 Inquisitor, 0x18 Grand Inquisitor, 0x19 Court Councillor, "Cheap malice", half the money cost of backroom actions (0x1dac, 0x1dab); 32 +0x166 in 0x0a Building Master, 0x0e Treasurer, "Reduced building costs", 15% less (0x1dc0, 0x1dbf); 38 +0x166 in 0x13 Prefect, 0x17 Colonel, "Spymaster", espionage lasts twice as long (0x1dd5, 0x1dd4); 47 rank equals 8, "Faster restoration", renovations 40% shorter (0x1e04, 0x1e03); 48 rank at least 9, "Faster restoration", 60% shorter (0x1e06, 0x1e05); 51 flag 0x800 of +0x1cc, "More successful bribery" (0x1e12, 0x1e11); 52 flag 0x800 of +0x1cc, "Master at deception", three extra Stealth stars (0x1e14, 0x1e13); 56 flag 0x400 of +0x1cc, "Master of rhetoric", up to three extra stars (0x1e22, 0x1e21).
 - The handler names come from the reconstruction. The 19 bodies only test rank, office or flag and show the text ids listed above. What each passive privilege grants is taken from its description text in the game's text data; the code that applies each benefit lives in the readers of the rank, office and flag fields elsewhere and was not traced here. Office numbers are named from the office name texts 0x253 + office (amt_OfficeNames).
-- The flow of gm_HandleRankBelow3Privilege was read from GoldTL 0x004f7310: mode not 1 or 3 returns 1, rank 3 or more returns 4, otherwise 2 with the same label and description steps.
+- The flow of prvc_WohnsitzHaus was read from GoldTL 0x004f7310: mode not 1 or 3 returns 1, rank 3 or more returns 4, otherwise 2 with the same label and description steps.
 - The dispatcher and its 58 entry table are documented in privilege-dispatch.

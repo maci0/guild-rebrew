@@ -5,10 +5,10 @@
   "parent": "map-game-rules-law",
   "subsystem": "game-rules",
   "kind": "dispatcher",
-  "summary": "Routes a Privileg (privilege of rank, office or title) request to one of 58 handlers by index. gm_CheckPrivilege validates the index and the entity, then calls gm_PrivilegeHandlers[index] and returns its result code.",
+  "summary": "Routes a Privileg (privilege of rank, office or title) request to one of 58 handlers by index. prv_EvalPriv validates the index and the entity, then calls gm_PrivilegeHandlers[index] and returns its result code.",
   "sources": [
     {
-      "function": "gm_CheckPrivilege",
+      "function": "prv_EvalPriv",
       "module": "GOLDTL",
       "va": "0x004fa5b0",
       "basis": "source"
@@ -64,13 +64,13 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Value returned by gm_CheckPrivilege."
+      "doc": "Value returned by prv_EvalPriv."
     }
   ],
   "events": [
     {
       "id": "check",
-      "label": "gm_CheckPrivilege(index, entity, request)",
+      "label": "prv_EvalPriv(index, entity, request)",
       "doc": "A caller asks whether a person holds a privilege, or asks to use it."
     },
     {
@@ -105,7 +105,7 @@
       "to": "validate",
       "event": "check",
       "doc": "The privilege menu, an AI routine or an office screen asks about one privilege of one person.",
-      "src": "gm_CheckPrivilege:1"
+      "src": "prv_EvalPriv:1"
     },
     {
       "from": "validate",
@@ -115,7 +115,7 @@
         "ret = 0x40"
       ],
       "doc": "The index is outside the 58 known privileges. Code 0x40 tells the caller the request itself was invalid.",
-      "src": "gm_CheckPrivilege:3"
+      "src": "prv_EvalPriv:3"
     },
     {
       "from": "validate",
@@ -125,7 +125,7 @@
         "ret = 0x40"
       ],
       "doc": "No person was passed. The request is rejected as invalid with code 0x40.",
-      "src": "gm_CheckPrivilege:6"
+      "src": "prv_EvalPriv:6"
     },
     {
       "from": "validate",
@@ -135,16 +135,16 @@
         "ret = 1"
       ],
       "doc": "Entity kinds of 10 and above are not persons who can hold privileges, so the answer is 1, not available.",
-      "src": "gm_CheckPrivilege:9"
+      "src": "prv_EvalPriv:9"
     },
     {
       "from": "validate",
       "to": "handler",
       "guard": "index == 0",
       "calls": [
-        "gm_HandleCourtshipCommand"
+        "prvc_Werbung"
       ],
-      "doc": "Privilege 0 (table slot 0x00): gm_HandleCourtshipCommand tests whether this person may use it and may start its action.",
+      "doc": "Privilege 0 (table slot 0x00): prvc_Werbung tests whether this person may use it and may start its action.",
       "src": "0x00690478"
     },
     {
@@ -152,9 +152,9 @@
       "to": "handler",
       "guard": "index == 1",
       "calls": [
-        "gm_HandleRankBelow3Privilege"
+        "prvc_WohnsitzHaus"
       ],
-      "doc": "Privilege 1 (table slot 0x01): gm_HandleRankBelow3Privilege tests whether this person may use it and may start its action.",
+      "doc": "Privilege 1 (table slot 0x01): prvc_WohnsitzHaus tests whether this person may use it and may start its action.",
       "src": "0x0069047c"
     },
     {
@@ -162,9 +162,9 @@
       "to": "handler",
       "guard": "index == 2",
       "calls": [
-        "he_HandleMedicusRequest"
+        "prvc_Medicus"
       ],
-      "doc": "Privilege 2 (table slot 0x02): he_HandleMedicusRequest tests whether this person may use it and may start its action.",
+      "doc": "Privilege 2 (table slot 0x02): prvc_Medicus tests whether this person may use it and may start its action.",
       "src": "0x00690480"
     },
     {
@@ -172,9 +172,9 @@
       "to": "handler",
       "guard": "index == 3",
       "calls": [
-        "he_HandleBeweiseSichtenRequest"
+        "prvc_AnklageErheben"
       ],
-      "doc": "Privilege 3 (table slot 0x03): he_HandleBeweiseSichtenRequest tests whether this person may use it and may start its action.",
+      "doc": "Privilege 3 (table slot 0x03): prvc_AnklageErheben tests whether this person may use it and may start its action.",
       "src": "0x00690484"
     },
     {
@@ -182,9 +182,9 @@
       "to": "handler",
       "guard": "index == 4",
       "calls": [
-        "he_HandleErpressungRequest"
+        "prvc_Erpressung"
       ],
-      "doc": "Privilege 4 (table slot 0x04): he_HandleErpressungRequest tests whether this person may use it and may start its action.",
+      "doc": "Privilege 4 (table slot 0x04): prvc_Erpressung tests whether this person may use it and may start its action.",
       "src": "0x00690488"
     },
     {
@@ -192,9 +192,9 @@
       "to": "handler",
       "guard": "index == 5",
       "calls": [
-        "gm_CheckPrivRank3Building"
+        "prvc_WohnsitzBuergerhaus"
       ],
-      "doc": "Privilege 5 (table slot 0x05): gm_CheckPrivRank3Building tests whether this person may use it and may start its action.",
+      "doc": "Privilege 5 (table slot 0x05): prvc_WohnsitzBuergerhaus tests whether this person may use it and may start its action.",
       "src": "0x0069048c"
     },
     {
@@ -202,9 +202,9 @@
       "to": "handler",
       "guard": "index == 6",
       "calls": [
-        "gm_HandleChooseProfessionCommand"
+        "prvc_BerufWechseln"
       ],
-      "doc": "Privilege 6 (table slot 0x06): gm_HandleChooseProfessionCommand tests whether this person may use it and may start its action.",
+      "doc": "Privilege 6 (table slot 0x06): prvc_BerufWechseln tests whether this person may use it and may start its action.",
       "src": "0x00690490"
     },
     {
@@ -212,9 +212,9 @@
       "to": "handler",
       "guard": "index == 7",
       "calls": [
-        "gm_HandleIntimidationPrivilege"
+        "prvc_FurchtEinfloessen"
       ],
-      "doc": "Privilege 7 (table slot 0x07): gm_HandleIntimidationPrivilege tests whether this person may use it and may start its action.",
+      "doc": "Privilege 7 (table slot 0x07): prvc_FurchtEinfloessen tests whether this person may use it and may start its action.",
       "src": "0x00690494"
     },
     {
@@ -222,9 +222,9 @@
       "to": "handler",
       "guard": "index == 8",
       "calls": [
-        "gm_HandleDuelChallengeCommand"
+        "prvc_Beleidigung"
       ],
-      "doc": "Privilege 8 (table slot 0x08): gm_HandleDuelChallengeCommand tests whether this person may use it and may start its action.",
+      "doc": "Privilege 8 (table slot 0x08): prvc_Beleidigung tests whether this person may use it and may start its action.",
       "src": "0x00690498"
     },
     {
@@ -232,9 +232,9 @@
       "to": "handler",
       "guard": "index == 9",
       "calls": [
-        "gm_HandleResidence3Privilege"
+        "prvc_WohnsitzVilla"
       ],
-      "doc": "Privilege 9 (table slot 0x09): gm_HandleResidence3Privilege tests whether this person may use it and may start its action.",
+      "doc": "Privilege 9 (table slot 0x09): prvc_WohnsitzVilla tests whether this person may use it and may start its action.",
       "src": "0x0069049c"
     },
     {
@@ -242,9 +242,9 @@
       "to": "handler",
       "guard": "index == 10",
       "calls": [
-        "gm_HandleSkill3Rank4Privilege"
+        "prvc_Leibwarchter_1"
       ],
-      "doc": "Privilege 10 (table slot 0x0a): gm_HandleSkill3Rank4Privilege tests whether this person may use it and may start its action.",
+      "doc": "Privilege 10 (table slot 0x0a): prvc_Leibwarchter_1 tests whether this person may use it and may start its action.",
       "src": "0x006904a0"
     },
     {
@@ -252,9 +252,9 @@
       "to": "handler",
       "guard": "index == 11",
       "calls": [
-        "gm_CheckPrivRank4Credit"
+        "prvc_KreditwuerdigkeitPlus50"
       ],
-      "doc": "Privilege 11 (table slot 0x0b): gm_CheckPrivRank4Credit tests whether this person may use it and may start its action.",
+      "doc": "Privilege 11 (table slot 0x0b): prvc_KreditwuerdigkeitPlus50 tests whether this person may use it and may start its action.",
       "src": "0x006904a4"
     },
     {
@@ -262,9 +262,9 @@
       "to": "handler",
       "guard": "index == 12",
       "calls": [
-        "gm_HandleRank5DomizilPrivilege"
+        "prvc_WohnsitzPalazzo"
       ],
-      "doc": "Privilege 12 (table slot 0x0c): gm_HandleRank5DomizilPrivilege tests whether this person may use it and may start its action.",
+      "doc": "Privilege 12 (table slot 0x0c): prvc_WohnsitzPalazzo tests whether this person may use it and may start its action.",
       "src": "0x006904a8"
     },
     {
@@ -272,9 +272,9 @@
       "to": "handler",
       "guard": "index == 13",
       "calls": [
-        "gm_HandleSkill3Rank5Privilege"
+        "prvc_Leibwarchter_2"
       ],
-      "doc": "Privilege 13 (table slot 0x0d): gm_HandleSkill3Rank5Privilege tests whether this person may use it and may start its action.",
+      "doc": "Privilege 13 (table slot 0x0d): prvc_Leibwarchter_2 tests whether this person may use it and may start its action.",
       "src": "0x006904ac"
     },
     {
@@ -282,9 +282,9 @@
       "to": "handler",
       "guard": "index == 14",
       "calls": [
-        "he_HandleDivorceRequest"
+        "prvc_Scheidung"
       ],
-      "doc": "Privilege 14 (table slot 0x0e): he_HandleDivorceRequest tests whether this person may use it and may start its action.",
+      "doc": "Privilege 14 (table slot 0x0e): prvc_Scheidung tests whether this person may use it and may start its action.",
       "src": "0x006904b0"
     },
     {
@@ -292,9 +292,9 @@
       "to": "handler",
       "guard": "index == 15",
       "calls": [
-        "gm_HandleLoanCapRank6Privilege"
+        "prvc_KreditwuerdigkeitPlus100"
       ],
-      "doc": "Privilege 15 (table slot 0x0f): gm_HandleLoanCapRank6Privilege tests whether this person may use it and may start its action.",
+      "doc": "Privilege 15 (table slot 0x0f): prvc_KreditwuerdigkeitPlus100 tests whether this person may use it and may start its action.",
       "src": "0x006904b4"
     },
     {
@@ -302,9 +302,9 @@
       "to": "handler",
       "guard": "index == 16",
       "calls": [
-        "gm_CheckPrivRank6Courtship"
+        "prvc_GeringereWerbungsdauer"
       ],
-      "doc": "Privilege 16 (table slot 0x10): gm_CheckPrivRank6Courtship tests whether this person may use it and may start its action.",
+      "doc": "Privilege 16 (table slot 0x10): prvc_GeringereWerbungsdauer tests whether this person may use it and may start its action.",
       "src": "0x006904b8"
     },
     {
@@ -312,9 +312,9 @@
       "to": "handler",
       "guard": "index == 17",
       "calls": [
-        "gm_HandleOfficeIncomePrivilege"
+        "prvc_Amtseinkommen"
       ],
-      "doc": "Privilege 17 (table slot 0x11): gm_HandleOfficeIncomePrivilege tests whether this person may use it and may start its action.",
+      "doc": "Privilege 17 (table slot 0x11): prvc_Amtseinkommen tests whether this person may use it and may start its action.",
       "src": "0x006904bc"
     },
     {
@@ -322,9 +322,9 @@
       "to": "handler",
       "guard": "index == 18",
       "calls": [
-        "gm_HandleAbsetzenPrivilege"
+        "prvc_AbsetzungBeantragen"
       ],
-      "doc": "Privilege 18 (table slot 0x12): gm_HandleAbsetzenPrivilege tests whether this person may use it and may start its action.",
+      "doc": "Privilege 18 (table slot 0x12): prvc_AbsetzungBeantragen tests whether this person may use it and may start its action.",
       "src": "0x006904c0"
     },
     {
@@ -332,9 +332,9 @@
       "to": "handler",
       "guard": "index == 19",
       "calls": [
-        "gm_HandlePrimaryLawPrivilege"
+        "prvc_Gesetz1"
       ],
-      "doc": "Privilege 19 (table slot 0x13): gm_HandlePrimaryLawPrivilege tests whether this person may use it and may start its action.",
+      "doc": "Privilege 19 (table slot 0x13): prvc_Gesetz1 tests whether this person may use it and may start its action.",
       "src": "0x006904c4"
     },
     {
@@ -342,9 +342,9 @@
       "to": "handler",
       "guard": "index == 20",
       "calls": [
-        "gm_HandleSecondaryLawPrivilege"
+        "prvc_Gesetz2"
       ],
-      "doc": "Privilege 20 (table slot 0x14): gm_HandleSecondaryLawPrivilege tests whether this person may use it and may start its action.",
+      "doc": "Privilege 20 (table slot 0x14): prvc_Gesetz2 tests whether this person may use it and may start its action.",
       "src": "0x006904c8"
     },
     {
@@ -352,9 +352,9 @@
       "to": "handler",
       "guard": "index == 21",
       "calls": [
-        "gm_HandleOffice0x0bPrivilege"
+        "prvc_Pachtanteil"
       ],
-      "doc": "Privilege 21 (table slot 0x15): gm_HandleOffice0x0bPrivilege tests whether this person may use it and may start its action.",
+      "doc": "Privilege 21 (table slot 0x15): prvc_Pachtanteil tests whether this person may use it and may start its action.",
       "src": "0x006904cc"
     },
     {
@@ -362,9 +362,9 @@
       "to": "handler",
       "guard": "index == 22",
       "calls": [
-        "gm_HandleTrialImmunityPrivilege"
+        "prvc_Immunitaet"
       ],
-      "doc": "Privilege 22 (table slot 0x16): gm_HandleTrialImmunityPrivilege tests whether this person may use it and may start its action.",
+      "doc": "Privilege 22 (table slot 0x16): prvc_Immunitaet tests whether this person may use it and may start its action.",
       "src": "0x006904d0"
     },
     {
@@ -372,9 +372,9 @@
       "to": "handler",
       "guard": "index == 23",
       "calls": [
-        "gm_HandlePrivilegeSlot23"
+        "prvc_BilligesNachtUndNebelTraining"
       ],
-      "doc": "Privilege 23 (table slot 0x17): gm_HandlePrivilegeSlot23 tests whether this person may use it and may start its action.",
+      "doc": "Privilege 23 (table slot 0x17): prvc_BilligesNachtUndNebelTraining tests whether this person may use it and may start its action.",
       "src": "0x006904d4"
     },
     {
@@ -382,9 +382,9 @@
       "to": "handler",
       "guard": "index == 24",
       "calls": [
-        "gm_HandlePrivilege24"
+        "prvc_BilligesKampfTraining"
       ],
-      "doc": "Privilege 24 (table slot 0x18): gm_HandlePrivilege24 tests whether this person may use it and may start its action.",
+      "doc": "Privilege 24 (table slot 0x18): prvc_BilligesKampfTraining tests whether this person may use it and may start its action.",
       "src": "0x006904d8"
     },
     {
@@ -392,9 +392,9 @@
       "to": "handler",
       "guard": "index == 25",
       "calls": [
-        "gm_HandlePrivilege25"
+        "prvc_BilligesRhetorikTraining"
       ],
-      "doc": "Privilege 25 (table slot 0x19): gm_HandlePrivilege25 tests whether this person may use it and may start its action.",
+      "doc": "Privilege 25 (table slot 0x19): prvc_BilligesRhetorikTraining tests whether this person may use it and may start its action.",
       "src": "0x006904dc"
     },
     {
@@ -402,9 +402,9 @@
       "to": "handler",
       "guard": "index == 26",
       "calls": [
-        "gm_HandleImperialRankPrivilege"
+        "prvc_BilligesHandwerkskunstTraining"
       ],
-      "doc": "Privilege 26 (table slot 0x1a): gm_HandleImperialRankPrivilege tests whether this person may use it and may start its action.",
+      "doc": "Privilege 26 (table slot 0x1a): prvc_BilligesHandwerkskunstTraining tests whether this person may use it and may start its action.",
       "src": "0x006904e0"
     },
     {
@@ -412,9 +412,9 @@
       "to": "handler",
       "guard": "index == 27",
       "calls": [
-        "gm_HandleOfficeAppealPrivilege"
+        "prvc_BilligeNiedertracht"
       ],
-      "doc": "Privilege 27 (table slot 0x1b): gm_HandleOfficeAppealPrivilege tests whether this person may use it and may start its action.",
+      "doc": "Privilege 27 (table slot 0x1b): prvc_BilligeNiedertracht tests whether this person may use it and may start its action.",
       "src": "0x006904e4"
     },
     {
@@ -422,9 +422,9 @@
       "to": "handler",
       "guard": "index == 28",
       "calls": [
-        "gm_HandleBecircenPrivilege"
+        "prvc_Becircen"
       ],
-      "doc": "Privilege 28 (table slot 0x1c): gm_HandleBecircenPrivilege tests whether this person may use it and may start its action.",
+      "doc": "Privilege 28 (table slot 0x1c): prvc_Becircen tests whether this person may use it and may start its action.",
       "src": "0x006904e8"
     },
     {
@@ -432,9 +432,9 @@
       "to": "handler",
       "guard": "index == 29",
       "calls": [
-        "gm_HandleGegenspionagePrivilege"
+        "prvc_Gegenspionage"
       ],
-      "doc": "Privilege 29 (table slot 0x1d): gm_HandleGegenspionagePrivilege tests whether this person may use it and may start its action.",
+      "doc": "Privilege 29 (table slot 0x1d): prvc_Gegenspionage tests whether this person may use it and may start its action.",
       "src": "0x006904ec"
     },
     {
@@ -442,9 +442,9 @@
       "to": "handler",
       "guard": "index == 30",
       "calls": [
-        "gm_HandleKerkermeisterPrivilege"
+        "prvc_FolterVortaeuschen"
       ],
-      "doc": "Privilege 30 (table slot 0x1e): gm_HandleKerkermeisterPrivilege tests whether this person may use it and may start its action.",
+      "doc": "Privilege 30 (table slot 0x1e): prvc_FolterVortaeuschen tests whether this person may use it and may start its action.",
       "src": "0x006904f0"
     },
     {
@@ -452,9 +452,9 @@
       "to": "handler",
       "guard": "index == 31",
       "calls": [
-        "gm_HandleKerkermeisterSecondaryPrivilege"
+        "prvc_VorzeitigeEntlassung"
       ],
-      "doc": "Privilege 31 (table slot 0x1f): gm_HandleKerkermeisterSecondaryPrivilege tests whether this person may use it and may start its action.",
+      "doc": "Privilege 31 (table slot 0x1f): prvc_VorzeitigeEntlassung tests whether this person may use it and may start its action.",
       "src": "0x006904f4"
     },
     {
@@ -462,9 +462,9 @@
       "to": "handler",
       "guard": "index == 32",
       "calls": [
-        "gm_HandlePrivilegeSlot32"
+        "prvc_BilligesBauen"
       ],
-      "doc": "Privilege 32 (table slot 0x20): gm_HandlePrivilegeSlot32 tests whether this person may use it and may start its action.",
+      "doc": "Privilege 32 (table slot 0x20): prvc_BilligesBauen tests whether this person may use it and may start its action.",
       "src": "0x006904f8"
     },
     {
@@ -472,9 +472,9 @@
       "to": "handler",
       "guard": "index == 33",
       "calls": [
-        "gm_HandleUnterschlagungPrivilege"
+        "prva_UniqueUnterschlagung"
       ],
-      "doc": "Privilege 33 (table slot 0x21): gm_HandleUnterschlagungPrivilege tests whether this person may use it and may start its action.",
+      "doc": "Privilege 33 (table slot 0x21): prva_UniqueUnterschlagung tests whether this person may use it and may start its action.",
       "src": "0x006904fc"
     },
     {
@@ -482,9 +482,9 @@
       "to": "handler",
       "guard": "index == 34",
       "calls": [
-        "gm_HandleBaumeisterPrivilege"
+        "prvc_StaedischesBauen1"
       ],
-      "doc": "Privilege 34 (table slot 0x22): gm_HandleBaumeisterPrivilege tests whether this person may use it and may start its action.",
+      "doc": "Privilege 34 (table slot 0x22): prvc_StaedischesBauen1 tests whether this person may use it and may start its action.",
       "src": "0x00690500"
     },
     {
@@ -492,9 +492,9 @@
       "to": "handler",
       "guard": "index == 35",
       "calls": [
-        "gm_HandleBuergermeisterPrivilege"
+        "prvc_StaedischesBauen2"
       ],
-      "doc": "Privilege 35 (table slot 0x23): gm_HandleBuergermeisterPrivilege tests whether this person may use it and may start its action.",
+      "doc": "Privilege 35 (table slot 0x23): prvc_StaedischesBauen2 tests whether this person may use it and may start its action.",
       "src": "0x00690504"
     },
     {
@@ -502,9 +502,9 @@
       "to": "handler",
       "guard": "index == 36",
       "calls": [
-        "gm_HandleSeniorGegenspionagePrivilege"
+        "prvc_SesselVertauschen"
       ],
-      "doc": "Privilege 36 (table slot 0x24): gm_HandleSeniorGegenspionagePrivilege tests whether this person may use it and may start its action.",
+      "doc": "Privilege 36 (table slot 0x24): prvc_SesselVertauschen tests whether this person may use it and may start its action.",
       "src": "0x00690508"
     },
     {
@@ -512,9 +512,9 @@
       "to": "handler",
       "guard": "index == 37",
       "calls": [
-        "gm_HandleIncitingHatredPrivilege"
+        "prvc_HassErzeugen"
       ],
-      "doc": "Privilege 37 (table slot 0x25) is decided by gm_HandleIncitingHatredPrivilege. It requires Amt 0x18 (of the holder, or of the target in modes 2 and 4), returns 9 when flag 0x200 of +0x1c8 is set, and in mode 3 or 4 opens d2_ShowIncitingHatredDialog.",
+      "doc": "Privilege 37 (table slot 0x25) is decided by prvc_HassErzeugen. It requires Amt 0x18 (of the holder, or of the target in modes 2 and 4), returns 9 when flag 0x200 of +0x1c8 is set, and in mode 3 or 4 opens d2_ShowIncitingHatredDialog.",
       "src": "0x0069050c"
     },
     {
@@ -522,9 +522,9 @@
       "to": "handler",
       "guard": "index == 38",
       "calls": [
-        "gm_HandleSpionageDurationPrivilege"
+        "prvc_SpitzelMeister"
       ],
-      "doc": "Privilege 38 (table slot 0x26): gm_HandleSpionageDurationPrivilege tests whether this person may use it and may start its action.",
+      "doc": "Privilege 38 (table slot 0x26): prvc_SpitzelMeister tests whether this person may use it and may start its action.",
       "src": "0x00690510"
     },
     {
@@ -532,9 +532,9 @@
       "to": "handler",
       "guard": "index == 39",
       "calls": [
-        "gm_HandleDrainTargetApPrivilege"
+        "prvc_Verhoeren"
       ],
-      "doc": "Privilege 39 (table slot 0x27): gm_HandleDrainTargetApPrivilege tests whether this person may use it and may start its action.",
+      "doc": "Privilege 39 (table slot 0x27): prvc_Verhoeren tests whether this person may use it and may start its action.",
       "src": "0x00690514"
     },
     {
@@ -542,9 +542,9 @@
       "to": "handler",
       "guard": "index == 40",
       "calls": [
-        "gm_ObjExpelWorker"
+        "prvc_ArbeiterAusweisen"
       ],
-      "doc": "Privilege 40 (table slot 0x28): gm_ObjExpelWorker tests whether this person may use it and may start its action.",
+      "doc": "Privilege 40 (table slot 0x28): prvc_ArbeiterAusweisen tests whether this person may use it and may start its action.",
       "src": "0x00690518"
     },
     {
@@ -552,9 +552,9 @@
       "to": "handler",
       "guard": "index == 41",
       "calls": [
-        "gm_DispatchBekehrenAction"
+        "prvc_Bekehren"
       ],
-      "doc": "Privilege 41 (table slot 0x29): gm_DispatchBekehrenAction tests whether this person may use it and may start its action.",
+      "doc": "Privilege 41 (table slot 0x29): prvc_Bekehren tests whether this person may use it and may start its action.",
       "src": "0x0069051c"
     },
     {
@@ -562,9 +562,9 @@
       "to": "handler",
       "guard": "index == 42",
       "calls": [
-        "gm_HandleFriedenStiftenPrivilege"
+        "prvc_FriedenStiften"
       ],
-      "doc": "Privilege 42 (table slot 0x2a): gm_HandleFriedenStiftenPrivilege tests whether this person may use it and may start its action.",
+      "doc": "Privilege 42 (table slot 0x2a): prvc_FriedenStiften tests whether this person may use it and may start its action.",
       "src": "0x00690520"
     },
     {
@@ -572,9 +572,9 @@
       "to": "handler",
       "guard": "index == 43",
       "calls": [
-        "gm_HandleAbbittePrivilege"
+        "prvc_AbbitteLeisten"
       ],
-      "doc": "Privilege 43 (table slot 0x2b): gm_HandleAbbittePrivilege tests whether this person may use it and may start its action.",
+      "doc": "Privilege 43 (table slot 0x2b): prvc_AbbitteLeisten tests whether this person may use it and may start its action.",
       "src": "0x00690524"
     },
     {
@@ -582,9 +582,9 @@
       "to": "handler",
       "guard": "index == 44",
       "calls": [
-        "gm_DispatchCourtTrialAction"
+        "prvc_InquisitorBestellen"
       ],
-      "doc": "Privilege 44 (table slot 0x2c): gm_DispatchCourtTrialAction tests whether this person may use it and may start its action.",
+      "doc": "Privilege 44 (table slot 0x2c): prvc_InquisitorBestellen tests whether this person may use it and may start its action.",
       "src": "0x00690528"
     },
     {
@@ -592,9 +592,9 @@
       "to": "handler",
       "guard": "index == 45",
       "calls": [
-        "gm_HandleWunderPrivilege"
+        "prvc_WunderWirken"
       ],
-      "doc": "Privilege 45 (table slot 0x2d): gm_HandleWunderPrivilege tests whether this person may use it and may start its action.",
+      "doc": "Privilege 45 (table slot 0x2d): prvc_WunderWirken tests whether this person may use it and may start its action.",
       "src": "0x0069052c"
     },
     {
@@ -725,12 +725,12 @@
         "ret = handler_ret"
       ],
       "doc": "The handler's answer goes back to the caller unchanged: available, not available, blocked, or available through a blackmailed person.",
-      "src": "gm_CheckPrivilege:12"
+      "src": "prv_EvalPriv:12"
     }
   ],
   "notes": [
-    "The handler table was read from the GoldTL image at 0x00690478 (58 dword entries). The C file only declares it as char[].",
-    "Slot 37 holds gm_HandleIncitingHatredPrivilege (GoldTL 0x004f9300 RELOC), a privilege handler for Amt 0x18 that opens d2_ShowIncitingHatredDialog and labels the privilege with text 0x1dce.",
+    "Base v1.01 prv_EvalPriv at 0x00569970 dispatches through 46 entries at 0x00632dfc. Gold retains slots 0–45 in all four clients and adds slots 46–57. The GoldTL table at 0x00690478 supplies the transition addresses.",
+    "Slot 37 holds prvc_HassErzeugen (GoldTL 0x004f9300 RELOC), a privilege handler for Amt 0x18 that opens d2_ShowIncitingHatredDialog and labels the privilege with text 0x1dce.",
     "The request argument starts with the mode: 1 query and 3 execute the own privilege, 2 query and 4 execute through a blackmailed person.",
     "The handler state links to privilege-request. Two more children of this machine by another author, privilege-action-handler and privilege-info-handler, describe the remaining handler families."
   ]

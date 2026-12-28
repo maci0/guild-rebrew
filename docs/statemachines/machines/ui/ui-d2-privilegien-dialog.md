@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-privilegien-dialog.json`](../../data/ui/ui-d2-pri
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Windows and controls](map-ui-widgets.md) / [Modal dialog run loop](ui-dialog-loop.md)
 
-List of the privileges the local player may use. Mode 2 lists the player's own; mode 10 those usable through another office holder under the player's influence (action 0x45). Clicking a privilege hides the list and runs it through gm_CheckPrivilege.
+List of the privileges the local player may use. Mode 2 lists the player's own; mode 10 those usable through another office holder under the player's influence (action 0x45). Clicking a privilege hides the list and runs it through prv_EvalPriv.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-privilegien-dialog)
 
@@ -50,7 +50,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Entry checks |  | initial | The player opens the privileges book. |  |
-| Privilege message shown |  | final | The player currently cannot use privileges and only gets a message (d2_ShowPrivilegMessage). |  |
+| Privilege message shown |  | final | The player currently cannot use privileges and only gets a message (prv_Panel). |  |
 | Returned: tutorial forbids |  | final | The tutorial has not unlocked the privileges book. |  |
 | Own privileges listed | `2` | normal | Header text 0x1cdd. Usable privileges (check result 2) are clickable, known but unavailable ones (result 9) are greyed. If another office holder is available a switch line (text 0x1cdc) is shown. |  |
 | Other holder's privileges listed | `10` | normal | Header text 0x1cde. The list shows what the player can do through the other office holder (check result 10); the switch line (text 0x1cdb) leads back. |  |
@@ -61,16 +61,16 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Entry checks | call | `inJail` | Privilege message shown | The player is barred from using privileges, so only the notice appears. |  | `d2_ShowPrivilegMessage` | `d2_ShowPrivilegien:25` |
+| 0 | Entry checks | call | `inJail` | Privilege message shown | The player is barred from using privileges, so only the notice appears. |  | `prv_Panel` | `d2_ShowPrivilegien:25` |
 | 1 | Entry checks | call | `!tutFlag` | Returned: tutorial forbids | The tutorial does not allow the privileges book yet. |  | `d2_TutorialAllowsFlag` | `d2_ShowPrivilegien:29` |
 | 2 | Entry checks | call |  | Own privileges listed | The book opens on the player's own privileges. | `mode = 2` | `d2_DispatchTutorialInput` `d2_LoadForm` | `d2_ShowPrivilegien:37` |
 | 3 | Own privileges listed | toggle | `proxy` | Other holder's privileges listed | The player switches to the privileges of the office holder they control. | `mode = 10` |  | `d2_ShowPrivilegien:164` |
 | 4 | Other holder's privileges listed | toggle |  | Own privileges listed | The player switches back to their own privileges. | `mode = 2` |  | `d2_ShowPrivilegien:164` |
-| 5 | Other holder's privileges listed | tick | `!proxy` | Own privileges listed | The influence over the other office holder has ended, so the list falls back to the player's own privileges. | `mode = 2` | `he_StartHandlungSearch` `gm_CheckPrivilege` | `d2_ShowPrivilegien:67` |
-| 6 | Own privileges listed | tick |  | Own privileges listed | The list is checked again and redrawn if any privilege became available or unavailable. |  | `he_StartHandlungSearch` `gm_CheckPrivilege` | `d2_ShowPrivilegien:77` |
-| 7 | Other holder's privileges listed | tick |  | Other holder's privileges listed | The list is checked again and redrawn if any privilege changed. |  | `he_StartHandlungSearch` `gm_CheckPrivilege` | `d2_ShowPrivilegien:77` |
-| 8 | Own privileges listed | pick |  | Privilege dialog open (list hidden) | The player uses one of their own privileges (request kind 3). | `ran++` | `d2_SetFormVisibility` `gm_CheckPrivilege` | `d2_ShowPrivilegien:170` |
-| 9 | Other holder's privileges listed | pick |  | Privilege dialog open (list hidden) | The player uses a privilege through the other office holder (request kind 4). | `ran++` | `d2_SetFormVisibility` `gm_CheckPrivilege` | `d2_ShowPrivilegien:170` |
+| 5 | Other holder's privileges listed | tick | `!proxy` | Own privileges listed | The influence over the other office holder has ended, so the list falls back to the player's own privileges. | `mode = 2` | `he_StartHandlungSearch` `prv_EvalPriv` | `d2_ShowPrivilegien:67` |
+| 6 | Own privileges listed | tick |  | Own privileges listed | The list is checked again and redrawn if any privilege became available or unavailable. |  | `he_StartHandlungSearch` `prv_EvalPriv` | `d2_ShowPrivilegien:77` |
+| 7 | Other holder's privileges listed | tick |  | Other holder's privileges listed | The list is checked again and redrawn if any privilege changed. |  | `he_StartHandlungSearch` `prv_EvalPriv` | `d2_ShowPrivilegien:77` |
+| 8 | Own privileges listed | pick |  | Privilege dialog open (list hidden) | The player uses one of their own privileges (request kind 3). | `ran++` | `d2_SetFormVisibility` `prv_EvalPriv` | `d2_ShowPrivilegien:170` |
+| 9 | Other holder's privileges listed | pick |  | Privilege dialog open (list hidden) | The player uses a privilege through the other office holder (request kind 4). | `ran++` | `d2_SetFormVisibility` `prv_EvalPriv` | `d2_ShowPrivilegien:170` |
 | 10 | Privilege dialog open (list hidden) | returned | `mode == 2` | Own privileges listed | The privilege dialog closed; if it was carried out the list is redrawn so the used privilege is no longer offered. |  | `d2_SetFormVisibility` | `d2_ShowPrivilegien:185` |
 | 11 | Privilege dialog open (list hidden) | returned | `mode == 10` | Other holder's privileges listed | The privilege dialog closed and the other holder's list is shown again. |  | `d2_SetFormVisibility` | `d2_ShowPrivilegien:185` |
 | 12 | Own privileges listed | rmb |  | List closed | The player right clicks to close the book. |  | `d2_DestroyForm` `d2_DispatchTutorialInput` | `d2_ShowPrivilegien:191` |
@@ -81,7 +81,7 @@ stateDiagram-v2
 | Event | Label | Notes |
 | --- | --- | --- |
 | `call` | Dialog function called | Game code opens this dialog. |
-| `tick` | Periodic check | Every 500 game ticks, or at once after a change, gm_CheckPrivilege rechecks the list entries for all 0x3a privileges. |
+| `tick` | Periodic check | Every 500 game ticks, or at once after a change, prv_EvalPriv rechecks the list entries for all 0x3a privileges. |
 | `rmb` | Right mouse button released | The player releases the right mouse button, the usual way to back out of a dialog. |
 | `toggle` | Switch line clicked | The player clicks the line in window 3 that switches between the own list and the other person's list. |
 | `pick` | Privilege clicked | The player clicks one of the listed privileges. |
@@ -106,7 +106,7 @@ stateDiagram-v2
 
 ## Notes
 
-- gm_CheckPrivilege is used in four request kinds: 1 and 2 query the state for the own or the other list, 3 and 4 execute. The privilege dialogs in this group (ui-d2-gesetz-dialog, ui-d2-unterschlagung-dialog, ui-d2-expel-worker-dialog) receive request kind 3 or 4 as their first request field.
+- prv_EvalPriv is used in four request kinds: 1 and 2 query the state for the own or the other list, 3 and 4 execute. The privilege dialogs in this group (ui-d2-gesetz-dialog, ui-d2-unterschlagung-dialog, ui-d2-expel-worker-dialog) receive request kind 3 or 4 as their first request field.
 - More than 9 entries add scroll buttons to the list.
 - The form name and message are macros (PRIV_FORM, PRIV_MESSAGE) per edition. GOLD is 1403 bytes, GOLDTL and GOLDDETL 1400.
 - usedOk is declared for documentation; the redraw after a used privilege is not modelled as a separate state.

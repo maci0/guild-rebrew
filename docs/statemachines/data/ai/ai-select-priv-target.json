@@ -41,7 +41,7 @@
       "init": 1,
       "min": 0,
       "max": 3,
-      "doc": "Number of ids in the table whose gm_CheckPrivilege result has bit 2 in mode 1."
+      "doc": "Number of ids in the table whose prv_EvalPriv result has bit 2 in mode 1."
     },
     {
       "name": "n2",
@@ -66,21 +66,21 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "The repeated gm_CheckPrivilege on the drawn id still has bit 2."
+      "doc": "The repeated prv_EvalPriv on the drawn id still has bit 2."
     },
     {
       "name": "preset_mode1_ok",
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "Preset id passes gm_CheckPrivilege in mode 1."
+      "doc": "Preset id passes prv_EvalPriv in mode 1."
     },
     {
       "name": "preset_mode2_ok",
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "Preset id passes gm_CheckPrivilege in mode 2."
+      "doc": "Preset id passes prv_EvalPriv in mode 2."
     },
     {
       "name": "id",
@@ -239,7 +239,7 @@
       "to": "done",
       "guard": "n1 == 0 && (!has_witness || n2 == 0)",
       "calls": [
-        "gm_CheckPrivilege"
+        "prv_EvalPriv"
       ],
       "returns": "0",
       "src": "ai_SelectPrivTarget:55",
@@ -273,7 +273,7 @@
       "guard": "!recheck_ok",
       "calls": [
         "gm_RandomMod",
-        "gm_CheckPrivilege"
+        "prv_EvalPriv"
       ],
       "returns": "0",
       "src": "ai_SelectPrivTarget:64",
@@ -294,7 +294,7 @@
       "guard": "!recheck_ok",
       "calls": [
         "gm_RandomMod",
-        "gm_CheckPrivilege"
+        "prv_EvalPriv"
       ],
       "returns": "0",
       "src": "ai_SelectPrivTarget:72",
@@ -318,7 +318,7 @@
         "sel = 3"
       ],
       "calls": [
-        "gm_CheckPrivilege"
+        "prv_EvalPriv"
       ],
       "src": "ai_SelectPrivTarget:84",
       "doc": "The named id is usable by the actor alone."
@@ -332,7 +332,7 @@
         "sel = 4"
       ],
       "calls": [
-        "gm_CheckPrivilege"
+        "prv_EvalPriv"
       ],
       "src": "ai_SelectPrivTarget:91",
       "doc": "The named id is usable only through the blackmailed person."

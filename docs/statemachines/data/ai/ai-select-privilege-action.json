@@ -41,7 +41,7 @@
       "init": 1,
       "min": 0,
       "max": 19,
-      "doc": "Number of ids in the table whose gm_CheckPrivilege result has bit 2 in mode 1."
+      "doc": "Number of ids in the table whose prv_EvalPriv result has bit 2 in mode 1."
     },
     {
       "name": "n2",
@@ -66,21 +66,21 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "The repeated gm_CheckPrivilege on the drawn id still has bit 2."
+      "doc": "The repeated prv_EvalPriv on the drawn id still has bit 2."
     },
     {
       "name": "preset_mode1_ok",
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "Preset id passes gm_CheckPrivilege in mode 1."
+      "doc": "Preset id passes prv_EvalPriv in mode 1."
     },
     {
       "name": "preset_mode2_ok",
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "Preset id passes gm_CheckPrivilege in mode 2."
+      "doc": "Preset id passes prv_EvalPriv in mode 2."
     },
     {
       "name": "id",
@@ -239,7 +239,7 @@
       "to": "done",
       "guard": "n1 == 0 && (!has_witness || n2 == 0)",
       "calls": [
-        "gm_CheckPrivilege"
+        "prv_EvalPriv"
       ],
       "returns": "0",
       "src": "ai_SelectPrivilegeAction:53",
@@ -273,7 +273,7 @@
       "guard": "!recheck_ok",
       "calls": [
         "gm_RandomMod",
-        "gm_CheckPrivilege"
+        "prv_EvalPriv"
       ],
       "returns": "0",
       "src": "ai_SelectPrivilegeAction:62",
@@ -294,7 +294,7 @@
       "guard": "!recheck_ok",
       "calls": [
         "gm_RandomMod",
-        "gm_CheckPrivilege"
+        "prv_EvalPriv"
       ],
       "returns": "0",
       "src": "ai_SelectPrivilegeAction:70",
@@ -318,7 +318,7 @@
         "sel = 3"
       ],
       "calls": [
-        "gm_CheckPrivilege"
+        "prv_EvalPriv"
       ],
       "src": "ai_SelectPrivilegeAction:81",
       "doc": "The named id is usable by the actor alone."
@@ -332,7 +332,7 @@
         "sel = 4"
       ],
       "calls": [
-        "gm_CheckPrivilege"
+        "prv_EvalPriv"
       ],
       "src": "ai_SelectPrivilegeAction:88",
       "doc": "The named id is usable only through the blackmailed person."
@@ -355,7 +355,7 @@
         "ai_CheckAction012Predicate"
       ],
       "src": "ai_SelectPrivilegeAction:97",
-      "doc": "Privilege action 0x12 (Absetzen, removing an office holder; handler gm_HandleAbsetzenPrivilege; also the Amtsbewerbung fallback): its predicate decides whether the actor may do it now and fills the request."
+      "doc": "Privilege action 0x12 (Absetzen, removing an office holder; handler prvc_AbsetzungBeantragen; also the Amtsbewerbung fallback): its predicate decides whether the actor may do it now and fills the request."
     },
     {
       "from": "dispatch",
@@ -368,7 +368,7 @@
         "ai_CheckLawActionPredicate"
       ],
       "src": "ai_SelectPrivilegeAction:101",
-      "doc": "Privilege action 0x13 or 0x14 (proposing a law; handlers gm_HandlePrimaryLawPrivilege and gm_HandleSecondaryLawPrivilege): its predicate decides whether the actor may do it now and fills the request."
+      "doc": "Privilege action 0x13 or 0x14 (proposing a law; handlers prvc_Gesetz1 and prvc_Gesetz2): its predicate decides whether the actor may do it now and fills the request."
     },
     {
       "from": "dispatch",
@@ -381,7 +381,7 @@
         "ai_CheckAction01cPredicate"
       ],
       "src": "ai_SelectPrivilegeAction:105",
-      "doc": "Privilege action 0x1c (Becircen, charming somebody; handler gm_HandleBecircenPrivilege): its predicate decides whether the actor may do it now and fills the request."
+      "doc": "Privilege action 0x1c (Becircen, charming somebody; handler prvc_Becircen): its predicate decides whether the actor may do it now and fills the request."
     },
     {
       "from": "dispatch",
@@ -394,7 +394,7 @@
         "ai_CheckAction01dPredicate"
       ],
       "src": "ai_SelectPrivilegeAction:109",
-      "doc": "Privilege action 0x1d (Gegenspionage, counter espionage; handler gm_HandleGegenspionagePrivilege): its predicate decides whether the actor may do it now and fills the request."
+      "doc": "Privilege action 0x1d (Gegenspionage, counter espionage; handler prvc_Gegenspionage): its predicate decides whether the actor may do it now and fills the request."
     },
     {
       "from": "dispatch",
@@ -407,7 +407,7 @@
         "ai_PrivilegeAction33AlwaysAllowed"
       ],
       "src": "ai_SelectPrivilegeAction:117",
-      "doc": "Privilege action 0x21 (Unterschlagung, embezzlement; handler gm_HandleUnterschlagungPrivilege; always allowed in GOLD and GOLDTL): its predicate decides whether the actor may do it now and fills the request."
+      "doc": "Privilege action 0x21 (Unterschlagung, embezzlement; handler prva_UniqueUnterschlagung; always allowed in GOLD and GOLDTL): its predicate decides whether the actor may do it now and fills the request."
     },
     {
       "from": "dispatch",
@@ -420,7 +420,7 @@
         "ai_CheckUseTrankPredicate"
       ],
       "src": "ai_SelectPrivilegeAction:122",
-      "doc": "Privilege action 0x24 (Gegenspionage of the senior offices; handler gm_HandleSeniorGegenspionagePrivilege; the predicate name ai_CheckUseTrankPredicate speaks of a potion): its predicate decides whether the actor may do it now and fills the request."
+      "doc": "Privilege action 0x24 (Gegenspionage of the senior offices; handler prvc_SesselVertauschen; the predicate name ai_CheckUseTrankPredicate speaks of a potion): its predicate decides whether the actor may do it now and fills the request."
     },
     {
       "from": "dispatch",
@@ -446,7 +446,7 @@
         "ai_CheckAction027Predicate"
       ],
       "src": "ai_SelectPrivilegeAction:130",
-      "doc": "Privilege action 0x27 (taking action points from a person; handler gm_HandleDrainTargetApPrivilege): its predicate decides whether the actor may do it now and fills the request."
+      "doc": "Privilege action 0x27 (taking action points from a person; handler prvc_Verhoeren): its predicate decides whether the actor may do it now and fills the request."
     },
     {
       "from": "dispatch",
@@ -472,7 +472,7 @@
         "ai_CheckAction029Predicate"
       ],
       "src": "ai_SelectPrivilegeAction:138",
-      "doc": "Privilege action 0x29 (Bekehren, converting people; handler gm_DispatchBekehrenAction): its predicate decides whether the actor may do it now and fills the request."
+      "doc": "Privilege action 0x29 (Bekehren, converting people; handler prvc_Bekehren): its predicate decides whether the actor may do it now and fills the request."
     },
     {
       "from": "dispatch",
@@ -485,7 +485,7 @@
         "ai_CheckAction02aPredicate"
       ],
       "src": "ai_SelectPrivilegeAction:142",
-      "doc": "Privilege action 0x2a (Frieden stiften, making peace; handler gm_HandleFriedenStiftenPrivilege): its predicate decides whether the actor may do it now and fills the request."
+      "doc": "Privilege action 0x2a (Frieden stiften, making peace; handler prvc_FriedenStiften): its predicate decides whether the actor may do it now and fills the request."
     },
     {
       "from": "dispatch",
@@ -498,7 +498,7 @@
         "ai_CheckAction02bPredicate"
       ],
       "src": "ai_SelectPrivilegeAction:146",
-      "doc": "Privilege action 0x2b (Abbitte, apology; handler gm_HandleAbbittePrivilege): its predicate decides whether the actor may do it now and fills the request."
+      "doc": "Privilege action 0x2b (Abbitte, apology; handler prvc_AbbitteLeisten): its predicate decides whether the actor may do it now and fills the request."
     },
     {
       "from": "dispatch",
@@ -511,7 +511,7 @@
         "ai_CheckAction02cPredicate"
       ],
       "src": "ai_SelectPrivilegeAction:150",
-      "doc": "Privilege action 0x2c (viewing evidence for a trial; handler gm_DispatchCourtTrialAction): its predicate decides whether the actor may do it now and fills the request."
+      "doc": "Privilege action 0x2c (viewing evidence for a trial; handler prvc_InquisitorBestellen): its predicate decides whether the actor may do it now and fills the request."
     },
     {
       "from": "dispatch",
@@ -524,7 +524,7 @@
         "ai_CheckAction02dPredicate"
       ],
       "src": "ai_SelectPrivilegeAction:154",
-      "doc": "Privilege action 0x2d (Wunder, miracle; handler gm_HandleWunderPrivilege): its predicate decides whether the actor may do it now and fills the request."
+      "doc": "Privilege action 0x2d (Wunder, miracle; handler prvc_WunderWirken): its predicate decides whether the actor may do it now and fills the request."
     },
     {
       "from": "dispatch",

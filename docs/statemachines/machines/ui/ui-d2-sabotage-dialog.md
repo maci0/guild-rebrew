@@ -58,7 +58,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not running | enter |  | Prechecks | The request starts with no message shown and no order placed. | `msgbox = 0`<br>`result = 0`<br>`close_requested = 0` |  | `d2_RunSabotageDialog:15` |
 | 1 | Prechecks | automatic | `!target_ok` | Rejected | There is no valid target or the building has no owner, so there is nobody to sabotage. |  |  | `d2_RunSabotageDialog:16` |
-| 2 | Prechecks | automatic | `!can_pay` | Rejected | The player cannot afford the price. The dialog does not open. sv_CompareSpielerWaehrung itself shows the not enough money message (text 0x75). |  | `gm_CalcPersonWealth` `gm_CalculateGebaeudeValue` `gm_CheckPrivilege` `sv_CompareSpielerWaehrung` | `d2_RunSabotageDialog:36` |
+| 2 | Prechecks | automatic | `!can_pay` | Rejected | The player cannot afford the price. The dialog does not open. sv_CompareSpielerWaehrung itself shows the not enough money message (text 0x75). |  | `gm_CalcPersonWealth` `gm_CalculateGebaeudeValue` `prv_EvalPriv` `sv_CompareSpielerWaehrung` | `d2_RunSabotageDialog:36` |
 | 3 | Prechecks | automatic | `already_ordered` | Rejected | The player already has a sabotage running against this building and is told so. | `msgbox = 0x1702` | `he_StartHandlungSearch` `he_fn_Handlung` `sv_MessageBox` | `d2_RunSabotageDialog:46` |
 | 4 | Prechecks | automatic | `blocked_4b` | Rejected | A running event of type 0x4b blocks the sabotage and the player is told so. The event is not named beyond its number. | `msgbox = 0x1703` | `he_HasNoActiveEvent04b` `sv_MessageBox` | `d2_RunSabotageDialog:53` |
 | 5 | Prechecks | automatic | `blocked_2e` | Rejected | A running action of type 0x2e blocks the sabotage and the player is told so. The action is not named beyond its number. | `msgbox = 0x1704` | `he_HasNoActiveAction0x2e` `sv_MessageBox` | `d2_RunSabotageDialog:62` |
@@ -87,7 +87,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `target_ok` | input | bool | 1 |  | record is not null and word record+0x27 is not 0xffff. |
 | `can_pay` | input | bool | 1 |  | sv_CompareSpielerWaehrung accepts the price for the local player. |
-| `discount` | input | bool | 0 |  | gm_CheckPrivilege(0x1b, local slot) has mask 2 set. The price is halved. |
+| `discount` | input | bool | 0 |  | prv_EvalPriv(0x1b, local slot) has mask 2 set. The price is halved. |
 | `already_ordered` | input | bool | 0 |  | An action of type 0x19 by the local player already has field +0xac equal to the building id. |
 | `blocked_4b` | input | bool | 0 |  | he_HasNoActiveEvent04b returns 0. |
 | `blocked_2e` | input | bool | 0 |  | he_HasNoActiveAction0x2e returns 0. |

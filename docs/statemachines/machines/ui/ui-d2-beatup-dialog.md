@@ -50,7 +50,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Prechecks | The player chose to have a person beaten up. The price is worked out from the player's wealth. |  | `gm_CalcPersonWealth` `gm_CheckPrivilege` | `d2_RunBeatupDialog:22` |
+| 0 | Not running | enter |  | Prechecks | The player chose to have a person beaten up. The price is worked out from the player's wealth. |  | `gm_CalcPersonWealth` `prv_EvalPriv` | `d2_RunBeatupDialog:22` |
 | 1 | Prechecks | automatic | `already_ordered` | Returned | The player already ordered a beating of this person. Message 0x170a says so and nothing starts. | `msgbox = 1` | `sv_MessageBox` | `d2_RunBeatupDialog:35` |
 | 2 | Prechecks | automatic | `!stock_ok` | Returned | The player cannot afford the price. The stock check shows its own message. |  |  | `d2_RunBeatupDialog:42` |
 | 3 | Prechecks | automatic | `!no_event_0x4b` | Returned | An action 0x4b, HE_FURCHT_EINFLOESSEN (instill fear), runs with the target as its first party and the player as its second. Message 0x170b is shown and nothing starts. | `msgbox = 2` | `sv_MessageBox` | `d2_RunBeatupDialog:51` |

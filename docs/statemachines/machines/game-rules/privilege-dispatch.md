@@ -4,7 +4,7 @@ Generated from [`data/game-rules/privilege-dispatch.json`](../../data/game-rules
 
 [Atlas](../../README.md) / [game-rules](README.md) / [All systems of the game](../app/game-systems.md) / [Game rules overview](game-rules-overview.md) / [Crimes, privileges and laws](map-game-rules-law.md)
 
-Routes a Privileg (privilege of rank, office or title) request to one of 58 handlers by index. gm_CheckPrivilege validates the index and the entity, then calls gm_PrivilegeHandlers[index] and returns its result code.
+Routes a Privileg (privilege of rank, office or title) request to one of 58 handlers by index. prv_EvalPriv validates the index and the entity, then calls gm_PrivilegeHandlers[index] and returns its result code.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/privilege-dispatch)
 
@@ -100,56 +100,56 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | check |  | Validate index and entity | The privilege menu, an AI routine or an office screen asks about one privilege of one person. |  |  | `gm_CheckPrivilege:1` |
-| 1 | Validate index and entity | automatic | `index >= 0x3a` | Idle | The index is outside the 58 known privileges. Code 0x40 tells the caller the request itself was invalid. | `ret = 0x40` |  | `gm_CheckPrivilege:3` |
-| 2 | Validate index and entity | automatic | `entity_null` | Idle | No person was passed. The request is rejected as invalid with code 0x40. | `ret = 0x40` |  | `gm_CheckPrivilege:6` |
-| 3 | Validate index and entity | automatic | `entity_kind >= 0xa` | Idle | Entity kinds of 10 and above are not persons who can hold privileges, so the answer is 1, not available. | `ret = 1` |  | `gm_CheckPrivilege:9` |
-| 4 | Validate index and entity | automatic | `index == 0` | Handler runs | Privilege 0 (table slot 0x00): gm_HandleCourtshipCommand tests whether this person may use it and may start its action. |  | `gm_HandleCourtshipCommand` | `0x00690478` |
-| 5 | Validate index and entity | automatic | `index == 1` | Handler runs | Privilege 1 (table slot 0x01): gm_HandleRankBelow3Privilege tests whether this person may use it and may start its action. |  | `gm_HandleRankBelow3Privilege` | `0x0069047c` |
-| 6 | Validate index and entity | automatic | `index == 2` | Handler runs | Privilege 2 (table slot 0x02): he_HandleMedicusRequest tests whether this person may use it and may start its action. |  | `he_HandleMedicusRequest` | `0x00690480` |
-| 7 | Validate index and entity | automatic | `index == 3` | Handler runs | Privilege 3 (table slot 0x03): he_HandleBeweiseSichtenRequest tests whether this person may use it and may start its action. |  | `he_HandleBeweiseSichtenRequest` | `0x00690484` |
-| 8 | Validate index and entity | automatic | `index == 4` | Handler runs | Privilege 4 (table slot 0x04): he_HandleErpressungRequest tests whether this person may use it and may start its action. |  | `he_HandleErpressungRequest` | `0x00690488` |
-| 9 | Validate index and entity | automatic | `index == 5` | Handler runs | Privilege 5 (table slot 0x05): gm_CheckPrivRank3Building tests whether this person may use it and may start its action. |  | `gm_CheckPrivRank3Building` | `0x0069048c` |
-| 10 | Validate index and entity | automatic | `index == 6` | Handler runs | Privilege 6 (table slot 0x06): gm_HandleChooseProfessionCommand tests whether this person may use it and may start its action. |  | `gm_HandleChooseProfessionCommand` | `0x00690490` |
-| 11 | Validate index and entity | automatic | `index == 7` | Handler runs | Privilege 7 (table slot 0x07): gm_HandleIntimidationPrivilege tests whether this person may use it and may start its action. |  | `gm_HandleIntimidationPrivilege` | `0x00690494` |
-| 12 | Validate index and entity | automatic | `index == 8` | Handler runs | Privilege 8 (table slot 0x08): gm_HandleDuelChallengeCommand tests whether this person may use it and may start its action. |  | `gm_HandleDuelChallengeCommand` | `0x00690498` |
-| 13 | Validate index and entity | automatic | `index == 9` | Handler runs | Privilege 9 (table slot 0x09): gm_HandleResidence3Privilege tests whether this person may use it and may start its action. |  | `gm_HandleResidence3Privilege` | `0x0069049c` |
-| 14 | Validate index and entity | automatic | `index == 10` | Handler runs | Privilege 10 (table slot 0x0a): gm_HandleSkill3Rank4Privilege tests whether this person may use it and may start its action. |  | `gm_HandleSkill3Rank4Privilege` | `0x006904a0` |
-| 15 | Validate index and entity | automatic | `index == 11` | Handler runs | Privilege 11 (table slot 0x0b): gm_CheckPrivRank4Credit tests whether this person may use it and may start its action. |  | `gm_CheckPrivRank4Credit` | `0x006904a4` |
-| 16 | Validate index and entity | automatic | `index == 12` | Handler runs | Privilege 12 (table slot 0x0c): gm_HandleRank5DomizilPrivilege tests whether this person may use it and may start its action. |  | `gm_HandleRank5DomizilPrivilege` | `0x006904a8` |
-| 17 | Validate index and entity | automatic | `index == 13` | Handler runs | Privilege 13 (table slot 0x0d): gm_HandleSkill3Rank5Privilege tests whether this person may use it and may start its action. |  | `gm_HandleSkill3Rank5Privilege` | `0x006904ac` |
-| 18 | Validate index and entity | automatic | `index == 14` | Handler runs | Privilege 14 (table slot 0x0e): he_HandleDivorceRequest tests whether this person may use it and may start its action. |  | `he_HandleDivorceRequest` | `0x006904b0` |
-| 19 | Validate index and entity | automatic | `index == 15` | Handler runs | Privilege 15 (table slot 0x0f): gm_HandleLoanCapRank6Privilege tests whether this person may use it and may start its action. |  | `gm_HandleLoanCapRank6Privilege` | `0x006904b4` |
-| 20 | Validate index and entity | automatic | `index == 16` | Handler runs | Privilege 16 (table slot 0x10): gm_CheckPrivRank6Courtship tests whether this person may use it and may start its action. |  | `gm_CheckPrivRank6Courtship` | `0x006904b8` |
-| 21 | Validate index and entity | automatic | `index == 17` | Handler runs | Privilege 17 (table slot 0x11): gm_HandleOfficeIncomePrivilege tests whether this person may use it and may start its action. |  | `gm_HandleOfficeIncomePrivilege` | `0x006904bc` |
-| 22 | Validate index and entity | automatic | `index == 18` | Handler runs | Privilege 18 (table slot 0x12): gm_HandleAbsetzenPrivilege tests whether this person may use it and may start its action. |  | `gm_HandleAbsetzenPrivilege` | `0x006904c0` |
-| 23 | Validate index and entity | automatic | `index == 19` | Handler runs | Privilege 19 (table slot 0x13): gm_HandlePrimaryLawPrivilege tests whether this person may use it and may start its action. |  | `gm_HandlePrimaryLawPrivilege` | `0x006904c4` |
-| 24 | Validate index and entity | automatic | `index == 20` | Handler runs | Privilege 20 (table slot 0x14): gm_HandleSecondaryLawPrivilege tests whether this person may use it and may start its action. |  | `gm_HandleSecondaryLawPrivilege` | `0x006904c8` |
-| 25 | Validate index and entity | automatic | `index == 21` | Handler runs | Privilege 21 (table slot 0x15): gm_HandleOffice0x0bPrivilege tests whether this person may use it and may start its action. |  | `gm_HandleOffice0x0bPrivilege` | `0x006904cc` |
-| 26 | Validate index and entity | automatic | `index == 22` | Handler runs | Privilege 22 (table slot 0x16): gm_HandleTrialImmunityPrivilege tests whether this person may use it and may start its action. |  | `gm_HandleTrialImmunityPrivilege` | `0x006904d0` |
-| 27 | Validate index and entity | automatic | `index == 23` | Handler runs | Privilege 23 (table slot 0x17): gm_HandlePrivilegeSlot23 tests whether this person may use it and may start its action. |  | `gm_HandlePrivilegeSlot23` | `0x006904d4` |
-| 28 | Validate index and entity | automatic | `index == 24` | Handler runs | Privilege 24 (table slot 0x18): gm_HandlePrivilege24 tests whether this person may use it and may start its action. |  | `gm_HandlePrivilege24` | `0x006904d8` |
-| 29 | Validate index and entity | automatic | `index == 25` | Handler runs | Privilege 25 (table slot 0x19): gm_HandlePrivilege25 tests whether this person may use it and may start its action. |  | `gm_HandlePrivilege25` | `0x006904dc` |
-| 30 | Validate index and entity | automatic | `index == 26` | Handler runs | Privilege 26 (table slot 0x1a): gm_HandleImperialRankPrivilege tests whether this person may use it and may start its action. |  | `gm_HandleImperialRankPrivilege` | `0x006904e0` |
-| 31 | Validate index and entity | automatic | `index == 27` | Handler runs | Privilege 27 (table slot 0x1b): gm_HandleOfficeAppealPrivilege tests whether this person may use it and may start its action. |  | `gm_HandleOfficeAppealPrivilege` | `0x006904e4` |
-| 32 | Validate index and entity | automatic | `index == 28` | Handler runs | Privilege 28 (table slot 0x1c): gm_HandleBecircenPrivilege tests whether this person may use it and may start its action. |  | `gm_HandleBecircenPrivilege` | `0x006904e8` |
-| 33 | Validate index and entity | automatic | `index == 29` | Handler runs | Privilege 29 (table slot 0x1d): gm_HandleGegenspionagePrivilege tests whether this person may use it and may start its action. |  | `gm_HandleGegenspionagePrivilege` | `0x006904ec` |
-| 34 | Validate index and entity | automatic | `index == 30` | Handler runs | Privilege 30 (table slot 0x1e): gm_HandleKerkermeisterPrivilege tests whether this person may use it and may start its action. |  | `gm_HandleKerkermeisterPrivilege` | `0x006904f0` |
-| 35 | Validate index and entity | automatic | `index == 31` | Handler runs | Privilege 31 (table slot 0x1f): gm_HandleKerkermeisterSecondaryPrivilege tests whether this person may use it and may start its action. |  | `gm_HandleKerkermeisterSecondaryPrivilege` | `0x006904f4` |
-| 36 | Validate index and entity | automatic | `index == 32` | Handler runs | Privilege 32 (table slot 0x20): gm_HandlePrivilegeSlot32 tests whether this person may use it and may start its action. |  | `gm_HandlePrivilegeSlot32` | `0x006904f8` |
-| 37 | Validate index and entity | automatic | `index == 33` | Handler runs | Privilege 33 (table slot 0x21): gm_HandleUnterschlagungPrivilege tests whether this person may use it and may start its action. |  | `gm_HandleUnterschlagungPrivilege` | `0x006904fc` |
-| 38 | Validate index and entity | automatic | `index == 34` | Handler runs | Privilege 34 (table slot 0x22): gm_HandleBaumeisterPrivilege tests whether this person may use it and may start its action. |  | `gm_HandleBaumeisterPrivilege` | `0x00690500` |
-| 39 | Validate index and entity | automatic | `index == 35` | Handler runs | Privilege 35 (table slot 0x23): gm_HandleBuergermeisterPrivilege tests whether this person may use it and may start its action. |  | `gm_HandleBuergermeisterPrivilege` | `0x00690504` |
-| 40 | Validate index and entity | automatic | `index == 36` | Handler runs | Privilege 36 (table slot 0x24): gm_HandleSeniorGegenspionagePrivilege tests whether this person may use it and may start its action. |  | `gm_HandleSeniorGegenspionagePrivilege` | `0x00690508` |
-| 41 | Validate index and entity | automatic | `index == 37` | Handler runs | Privilege 37 (table slot 0x25) is decided by gm_HandleIncitingHatredPrivilege. It requires Amt 0x18 (of the holder, or of the target in modes 2 and 4), returns 9 when flag 0x200 of +0x1c8 is set, and in mode 3 or 4 opens d2_ShowIncitingHatredDialog. |  | `gm_HandleIncitingHatredPrivilege` | `0x0069050c` |
-| 42 | Validate index and entity | automatic | `index == 38` | Handler runs | Privilege 38 (table slot 0x26): gm_HandleSpionageDurationPrivilege tests whether this person may use it and may start its action. |  | `gm_HandleSpionageDurationPrivilege` | `0x00690510` |
-| 43 | Validate index and entity | automatic | `index == 39` | Handler runs | Privilege 39 (table slot 0x27): gm_HandleDrainTargetApPrivilege tests whether this person may use it and may start its action. |  | `gm_HandleDrainTargetApPrivilege` | `0x00690514` |
-| 44 | Validate index and entity | automatic | `index == 40` | Handler runs | Privilege 40 (table slot 0x28): gm_ObjExpelWorker tests whether this person may use it and may start its action. |  | `gm_ObjExpelWorker` | `0x00690518` |
-| 45 | Validate index and entity | automatic | `index == 41` | Handler runs | Privilege 41 (table slot 0x29): gm_DispatchBekehrenAction tests whether this person may use it and may start its action. |  | `gm_DispatchBekehrenAction` | `0x0069051c` |
-| 46 | Validate index and entity | automatic | `index == 42` | Handler runs | Privilege 42 (table slot 0x2a): gm_HandleFriedenStiftenPrivilege tests whether this person may use it and may start its action. |  | `gm_HandleFriedenStiftenPrivilege` | `0x00690520` |
-| 47 | Validate index and entity | automatic | `index == 43` | Handler runs | Privilege 43 (table slot 0x2b): gm_HandleAbbittePrivilege tests whether this person may use it and may start its action. |  | `gm_HandleAbbittePrivilege` | `0x00690524` |
-| 48 | Validate index and entity | automatic | `index == 44` | Handler runs | Privilege 44 (table slot 0x2c): gm_DispatchCourtTrialAction tests whether this person may use it and may start its action. |  | `gm_DispatchCourtTrialAction` | `0x00690528` |
-| 49 | Validate index and entity | automatic | `index == 45` | Handler runs | Privilege 45 (table slot 0x2d): gm_HandleWunderPrivilege tests whether this person may use it and may start its action. |  | `gm_HandleWunderPrivilege` | `0x0069052c` |
+| 0 | Idle | check |  | Validate index and entity | The privilege menu, an AI routine or an office screen asks about one privilege of one person. |  |  | `prv_EvalPriv:1` |
+| 1 | Validate index and entity | automatic | `index >= 0x3a` | Idle | The index is outside the 58 known privileges. Code 0x40 tells the caller the request itself was invalid. | `ret = 0x40` |  | `prv_EvalPriv:3` |
+| 2 | Validate index and entity | automatic | `entity_null` | Idle | No person was passed. The request is rejected as invalid with code 0x40. | `ret = 0x40` |  | `prv_EvalPriv:6` |
+| 3 | Validate index and entity | automatic | `entity_kind >= 0xa` | Idle | Entity kinds of 10 and above are not persons who can hold privileges, so the answer is 1, not available. | `ret = 1` |  | `prv_EvalPriv:9` |
+| 4 | Validate index and entity | automatic | `index == 0` | Handler runs | Privilege 0 (table slot 0x00): prvc_Werbung tests whether this person may use it and may start its action. |  | `prvc_Werbung` | `0x00690478` |
+| 5 | Validate index and entity | automatic | `index == 1` | Handler runs | Privilege 1 (table slot 0x01): prvc_WohnsitzHaus tests whether this person may use it and may start its action. |  | `prvc_WohnsitzHaus` | `0x0069047c` |
+| 6 | Validate index and entity | automatic | `index == 2` | Handler runs | Privilege 2 (table slot 0x02): prvc_Medicus tests whether this person may use it and may start its action. |  | `prvc_Medicus` | `0x00690480` |
+| 7 | Validate index and entity | automatic | `index == 3` | Handler runs | Privilege 3 (table slot 0x03): prvc_AnklageErheben tests whether this person may use it and may start its action. |  | `prvc_AnklageErheben` | `0x00690484` |
+| 8 | Validate index and entity | automatic | `index == 4` | Handler runs | Privilege 4 (table slot 0x04): prvc_Erpressung tests whether this person may use it and may start its action. |  | `prvc_Erpressung` | `0x00690488` |
+| 9 | Validate index and entity | automatic | `index == 5` | Handler runs | Privilege 5 (table slot 0x05): prvc_WohnsitzBuergerhaus tests whether this person may use it and may start its action. |  | `prvc_WohnsitzBuergerhaus` | `0x0069048c` |
+| 10 | Validate index and entity | automatic | `index == 6` | Handler runs | Privilege 6 (table slot 0x06): prvc_BerufWechseln tests whether this person may use it and may start its action. |  | `prvc_BerufWechseln` | `0x00690490` |
+| 11 | Validate index and entity | automatic | `index == 7` | Handler runs | Privilege 7 (table slot 0x07): prvc_FurchtEinfloessen tests whether this person may use it and may start its action. |  | `prvc_FurchtEinfloessen` | `0x00690494` |
+| 12 | Validate index and entity | automatic | `index == 8` | Handler runs | Privilege 8 (table slot 0x08): prvc_Beleidigung tests whether this person may use it and may start its action. |  | `prvc_Beleidigung` | `0x00690498` |
+| 13 | Validate index and entity | automatic | `index == 9` | Handler runs | Privilege 9 (table slot 0x09): prvc_WohnsitzVilla tests whether this person may use it and may start its action. |  | `prvc_WohnsitzVilla` | `0x0069049c` |
+| 14 | Validate index and entity | automatic | `index == 10` | Handler runs | Privilege 10 (table slot 0x0a): prvc_Leibwarchter_1 tests whether this person may use it and may start its action. |  | `prvc_Leibwarchter_1` | `0x006904a0` |
+| 15 | Validate index and entity | automatic | `index == 11` | Handler runs | Privilege 11 (table slot 0x0b): prvc_KreditwuerdigkeitPlus50 tests whether this person may use it and may start its action. |  | `prvc_KreditwuerdigkeitPlus50` | `0x006904a4` |
+| 16 | Validate index and entity | automatic | `index == 12` | Handler runs | Privilege 12 (table slot 0x0c): prvc_WohnsitzPalazzo tests whether this person may use it and may start its action. |  | `prvc_WohnsitzPalazzo` | `0x006904a8` |
+| 17 | Validate index and entity | automatic | `index == 13` | Handler runs | Privilege 13 (table slot 0x0d): prvc_Leibwarchter_2 tests whether this person may use it and may start its action. |  | `prvc_Leibwarchter_2` | `0x006904ac` |
+| 18 | Validate index and entity | automatic | `index == 14` | Handler runs | Privilege 14 (table slot 0x0e): prvc_Scheidung tests whether this person may use it and may start its action. |  | `prvc_Scheidung` | `0x006904b0` |
+| 19 | Validate index and entity | automatic | `index == 15` | Handler runs | Privilege 15 (table slot 0x0f): prvc_KreditwuerdigkeitPlus100 tests whether this person may use it and may start its action. |  | `prvc_KreditwuerdigkeitPlus100` | `0x006904b4` |
+| 20 | Validate index and entity | automatic | `index == 16` | Handler runs | Privilege 16 (table slot 0x10): prvc_GeringereWerbungsdauer tests whether this person may use it and may start its action. |  | `prvc_GeringereWerbungsdauer` | `0x006904b8` |
+| 21 | Validate index and entity | automatic | `index == 17` | Handler runs | Privilege 17 (table slot 0x11): prvc_Amtseinkommen tests whether this person may use it and may start its action. |  | `prvc_Amtseinkommen` | `0x006904bc` |
+| 22 | Validate index and entity | automatic | `index == 18` | Handler runs | Privilege 18 (table slot 0x12): prvc_AbsetzungBeantragen tests whether this person may use it and may start its action. |  | `prvc_AbsetzungBeantragen` | `0x006904c0` |
+| 23 | Validate index and entity | automatic | `index == 19` | Handler runs | Privilege 19 (table slot 0x13): prvc_Gesetz1 tests whether this person may use it and may start its action. |  | `prvc_Gesetz1` | `0x006904c4` |
+| 24 | Validate index and entity | automatic | `index == 20` | Handler runs | Privilege 20 (table slot 0x14): prvc_Gesetz2 tests whether this person may use it and may start its action. |  | `prvc_Gesetz2` | `0x006904c8` |
+| 25 | Validate index and entity | automatic | `index == 21` | Handler runs | Privilege 21 (table slot 0x15): prvc_Pachtanteil tests whether this person may use it and may start its action. |  | `prvc_Pachtanteil` | `0x006904cc` |
+| 26 | Validate index and entity | automatic | `index == 22` | Handler runs | Privilege 22 (table slot 0x16): prvc_Immunitaet tests whether this person may use it and may start its action. |  | `prvc_Immunitaet` | `0x006904d0` |
+| 27 | Validate index and entity | automatic | `index == 23` | Handler runs | Privilege 23 (table slot 0x17): prvc_BilligesNachtUndNebelTraining tests whether this person may use it and may start its action. |  | `prvc_BilligesNachtUndNebelTraining` | `0x006904d4` |
+| 28 | Validate index and entity | automatic | `index == 24` | Handler runs | Privilege 24 (table slot 0x18): prvc_BilligesKampfTraining tests whether this person may use it and may start its action. |  | `prvc_BilligesKampfTraining` | `0x006904d8` |
+| 29 | Validate index and entity | automatic | `index == 25` | Handler runs | Privilege 25 (table slot 0x19): prvc_BilligesRhetorikTraining tests whether this person may use it and may start its action. |  | `prvc_BilligesRhetorikTraining` | `0x006904dc` |
+| 30 | Validate index and entity | automatic | `index == 26` | Handler runs | Privilege 26 (table slot 0x1a): prvc_BilligesHandwerkskunstTraining tests whether this person may use it and may start its action. |  | `prvc_BilligesHandwerkskunstTraining` | `0x006904e0` |
+| 31 | Validate index and entity | automatic | `index == 27` | Handler runs | Privilege 27 (table slot 0x1b): prvc_BilligeNiedertracht tests whether this person may use it and may start its action. |  | `prvc_BilligeNiedertracht` | `0x006904e4` |
+| 32 | Validate index and entity | automatic | `index == 28` | Handler runs | Privilege 28 (table slot 0x1c): prvc_Becircen tests whether this person may use it and may start its action. |  | `prvc_Becircen` | `0x006904e8` |
+| 33 | Validate index and entity | automatic | `index == 29` | Handler runs | Privilege 29 (table slot 0x1d): prvc_Gegenspionage tests whether this person may use it and may start its action. |  | `prvc_Gegenspionage` | `0x006904ec` |
+| 34 | Validate index and entity | automatic | `index == 30` | Handler runs | Privilege 30 (table slot 0x1e): prvc_FolterVortaeuschen tests whether this person may use it and may start its action. |  | `prvc_FolterVortaeuschen` | `0x006904f0` |
+| 35 | Validate index and entity | automatic | `index == 31` | Handler runs | Privilege 31 (table slot 0x1f): prvc_VorzeitigeEntlassung tests whether this person may use it and may start its action. |  | `prvc_VorzeitigeEntlassung` | `0x006904f4` |
+| 36 | Validate index and entity | automatic | `index == 32` | Handler runs | Privilege 32 (table slot 0x20): prvc_BilligesBauen tests whether this person may use it and may start its action. |  | `prvc_BilligesBauen` | `0x006904f8` |
+| 37 | Validate index and entity | automatic | `index == 33` | Handler runs | Privilege 33 (table slot 0x21): prva_UniqueUnterschlagung tests whether this person may use it and may start its action. |  | `prva_UniqueUnterschlagung` | `0x006904fc` |
+| 38 | Validate index and entity | automatic | `index == 34` | Handler runs | Privilege 34 (table slot 0x22): prvc_StaedischesBauen1 tests whether this person may use it and may start its action. |  | `prvc_StaedischesBauen1` | `0x00690500` |
+| 39 | Validate index and entity | automatic | `index == 35` | Handler runs | Privilege 35 (table slot 0x23): prvc_StaedischesBauen2 tests whether this person may use it and may start its action. |  | `prvc_StaedischesBauen2` | `0x00690504` |
+| 40 | Validate index and entity | automatic | `index == 36` | Handler runs | Privilege 36 (table slot 0x24): prvc_SesselVertauschen tests whether this person may use it and may start its action. |  | `prvc_SesselVertauschen` | `0x00690508` |
+| 41 | Validate index and entity | automatic | `index == 37` | Handler runs | Privilege 37 (table slot 0x25) is decided by prvc_HassErzeugen. It requires Amt 0x18 (of the holder, or of the target in modes 2 and 4), returns 9 when flag 0x200 of +0x1c8 is set, and in mode 3 or 4 opens d2_ShowIncitingHatredDialog. |  | `prvc_HassErzeugen` | `0x0069050c` |
+| 42 | Validate index and entity | automatic | `index == 38` | Handler runs | Privilege 38 (table slot 0x26): prvc_SpitzelMeister tests whether this person may use it and may start its action. |  | `prvc_SpitzelMeister` | `0x00690510` |
+| 43 | Validate index and entity | automatic | `index == 39` | Handler runs | Privilege 39 (table slot 0x27): prvc_Verhoeren tests whether this person may use it and may start its action. |  | `prvc_Verhoeren` | `0x00690514` |
+| 44 | Validate index and entity | automatic | `index == 40` | Handler runs | Privilege 40 (table slot 0x28): prvc_ArbeiterAusweisen tests whether this person may use it and may start its action. |  | `prvc_ArbeiterAusweisen` | `0x00690518` |
+| 45 | Validate index and entity | automatic | `index == 41` | Handler runs | Privilege 41 (table slot 0x29): prvc_Bekehren tests whether this person may use it and may start its action. |  | `prvc_Bekehren` | `0x0069051c` |
+| 46 | Validate index and entity | automatic | `index == 42` | Handler runs | Privilege 42 (table slot 0x2a): prvc_FriedenStiften tests whether this person may use it and may start its action. |  | `prvc_FriedenStiften` | `0x00690520` |
+| 47 | Validate index and entity | automatic | `index == 43` | Handler runs | Privilege 43 (table slot 0x2b): prvc_AbbitteLeisten tests whether this person may use it and may start its action. |  | `prvc_AbbitteLeisten` | `0x00690524` |
+| 48 | Validate index and entity | automatic | `index == 44` | Handler runs | Privilege 44 (table slot 0x2c): prvc_InquisitorBestellen tests whether this person may use it and may start its action. |  | `prvc_InquisitorBestellen` | `0x00690528` |
+| 49 | Validate index and entity | automatic | `index == 45` | Handler runs | Privilege 45 (table slot 0x2d): prvc_WunderWirken tests whether this person may use it and may start its action. |  | `prvc_WunderWirken` | `0x0069052c` |
 | 50 | Validate index and entity | automatic | `index == 46` | Handler runs | Privilege 46 (table slot 0x2e): gm_CheckPriv46Rank7 tests whether this person may use it and may start its action. |  | `gm_CheckPriv46Rank7` | `0x00690530` |
 | 51 | Validate index and entity | automatic | `index == 47` | Handler runs | Privilege 47 (table slot 0x2f): gm_HandleRank8Privilege tests whether this person may use it and may start its action. |  | `gm_HandleRank8Privilege` | `0x00690534` |
 | 52 | Validate index and entity | automatic | `index == 48` | Handler runs | Privilege 48 (table slot 0x30): gm_HandleRank9Privilege tests whether this person may use it and may start its action. |  | `gm_HandleRank9Privilege` | `0x00690538` |
@@ -162,13 +162,13 @@ stateDiagram-v2
 | 59 | Validate index and entity | automatic | `index == 55` | Handler runs | Privilege 55 (table slot 0x37): gm_HandleVerhoerMode2Privilege tests whether this person may use it and may start its action. |  | `gm_HandleVerhoerMode2Privilege` | `0x00690554` |
 | 60 | Validate index and entity | automatic | `index == 56` | Handler runs | Privilege 56 (table slot 0x38): gm_HandlePrivilegeSlot56 tests whether this person may use it and may start its action. |  | `gm_HandlePrivilegeSlot56` | `0x00690558` |
 | 61 | Validate index and entity | automatic | `index == 57` | Handler runs | Privilege 57 (table slot 0x39): he_HandleExpelWorkersRequest tests whether this person may use it and may start its action. |  | `he_HandleExpelWorkersRequest` | `0x0069055c` |
-| 62 | Handler runs | handler-returns |  | Idle | The handler's answer goes back to the caller unchanged: available, not available, blocked, or available through a blackmailed person. | `ret = handler_ret` |  | `gm_CheckPrivilege:12` |
+| 62 | Handler runs | handler-returns |  | Idle | The handler's answer goes back to the caller unchanged: available, not available, blocked, or available through a blackmailed person. | `ret = handler_ret` |  | `prv_EvalPriv:12` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `check` | gm_CheckPrivilege(index, entity, request) | A caller asks whether a person holds a privilege, or asks to use it. |
+| `check` | prv_EvalPriv(index, entity, request) | A caller asks whether a person holds a privilege, or asks to use it. |
 | `handler-returns` | handler returns | The selected handler finished. |
 
 ## Variables
@@ -179,13 +179,13 @@ stateDiagram-v2
 | `entity_null` | input | bool | 0 |  | Second argument (entity record) is null. |
 | `entity_kind` | input | int | 6 | 0..22 | Entity kind byte at +2. 6 is the local player. |
 | `handler_ret` | input | int | 2 | 1 = not available, 2 = available, 9 = blocked, the person is being blackmailed, 10 = available by proxy | Result code of the handler: 1 not available, 2 available, 9 blocked because the person is being blackmailed, 10 available through a blackmailed person, plus action bits. |
-| `ret` | output | int | 0 |  | Value returned by gm_CheckPrivilege. |
+| `ret` | output | int | 0 |  | Value returned by prv_EvalPriv. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_CheckPrivilege` | C source | EXACT | GOLDTL `0x004fa5b0` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
+| `prv_EvalPriv` | C source | EXACT | GOLDTL `0x004fa5b0` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
 | `gm_PrivilegeHandlers` | native disassembly | UNKNOWN | GOLDTL `0x00690478` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
 
 ## Sub-machines
@@ -197,7 +197,7 @@ stateDiagram-v2
 
 ## Notes
 
-- The handler table was read from the GoldTL image at 0x00690478 (58 dword entries). The C file only declares it as char[].
-- Slot 37 holds gm_HandleIncitingHatredPrivilege (GoldTL 0x004f9300 RELOC), a privilege handler for Amt 0x18 that opens d2_ShowIncitingHatredDialog and labels the privilege with text 0x1dce.
+- Base v1.01 prv_EvalPriv at 0x00569970 dispatches through 46 entries at 0x00632dfc. Gold retains slots 0–45 in all four clients and adds slots 46–57. The GoldTL table at 0x00690478 supplies the transition addresses.
+- Slot 37 holds prvc_HassErzeugen (GoldTL 0x004f9300 RELOC), a privilege handler for Amt 0x18 that opens d2_ShowIncitingHatredDialog and labels the privilege with text 0x1dce.
 - The request argument starts with the mode: 1 query and 3 execute the own privilege, 2 query and 4 execute through a blackmailed person.
 - The handler state links to privilege-request. Two more children of this machine by another author, privilege-action-handler and privilege-info-handler, describe the remaining handler families.

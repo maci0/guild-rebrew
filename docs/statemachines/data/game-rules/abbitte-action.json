@@ -50,7 +50,7 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Return value of gm_HandleAbbitte: 1 when the player carried out the apology, 0 otherwise, 0x60 for a rejected AI request. The caller gm_HandleAbbittePrivilege:17,29 discards it."
+      "doc": "Return value of gm_HandleAbbitte: 1 when the player carried out the apology, 0 otherwise, 0x60 for a rejected AI request. The caller prvc_AbbitteLeisten:17,29 discards it."
     },
     {
       "name": "amount",
@@ -133,7 +133,7 @@
       "actions": [
         "ret = 0x60"
       ],
-      "doc": "The AI asked for fewer than 1, more than 9, or more action points than the person has. Nothing is spent and 0x60 is returned, but the only caller, gm_HandleAbbittePrivilege, discards the value and still reports the privilege as used (2 or 10).",
+      "doc": "The AI asked for fewer than 1, more than 9, or more action points than the person has. Nothing is spent and 0x60 is returned, but the only caller, prvc_AbbitteLeisten, discards the value and still reports the privilege as used (2 or 10).",
       "src": "gm_HandleAbbitte:15"
     },
     {
@@ -201,7 +201,7 @@
       "calls": [
         "d2_DestroyForm"
       ],
-      "doc": "The form is removed and 1 (carried out) or 0 (cancelled) returned. gm_HandleAbbittePrivilege ignores it and returns 2 or 10 either way.",
+      "doc": "The form is removed and 1 (carried out) or 0 (cancelled) returned. prvc_AbbitteLeisten ignores it and returns 2 or 10 either way.",
       "src": "gm_HandleAbbitte:53"
     }
   ],

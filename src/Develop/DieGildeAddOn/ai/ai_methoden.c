@@ -611,7 +611,7 @@ typedef struct STUDIUM_STAT_VALUES {
 } STUDIUM_STAT_VALUES;
 
 unsigned short gm_RandomMod(int n);
-int gm_CheckPrivilege(int, void*, void*);
+int prv_EvalPriv(int, void*, void*);
 void* gm_ff_Objekt(int, int, int, int);
 int he_StartHandlungSearch(int, int, int, int, int);
 extern void cm_SendCopyEntityData(void*);
@@ -912,7 +912,7 @@ int am_PssblBildung(int unused, char* actorEntity, int mode, char* out1, char* o
 		memset(buf, 0, sizeof(buf));
 		i = *(int*) (out1 + 4);
 		buf[0] = 1;
-		r = gm_CheckPrivilege(keep[i], actorEntity, buf);
+		r = prv_EvalPriv(keep[i], actorEntity, buf);
 		f = (r & 2) ? (-1.0f) : 0.0f;
 		if (*(unsigned char*) (actorEntity + i + 0x80) < 0x2a) {
 			slot = 1;
@@ -954,7 +954,7 @@ int am_PssblBildung(int unused, char* actorEntity, int mode, char* out1, char* o
 		if (u.arr.count[i] == 0) {
 			u.arr.count[i] = 0xfc;
 		}
-		r = gm_CheckPrivilege(keep[i], actorEntity, buf);
+		r = prv_EvalPriv(keep[i], actorEntity, buf);
 		f = (r & 2) ? (-1.0f) : 0.0f;
 		if (*(unsigned char*) (actorEntity + 0x80 + i) < 0x2a) {
 			weight[i] = 1;
@@ -1176,7 +1176,7 @@ int am_PssblBildungBeruf(int unused, char* obj, int busy, int* action_request, i
 		if (u.arr.values[loop] == 0) {
 			u.arr.values[loop] = 0xfc;
 		}
-		r = gm_CheckPrivilege(checks.privileges[loop], obj, frame);
+		r = prv_EvalPriv(checks.privileges[loop], obj, frame);
 		if ((r & 2) != 0) {
 			bonus = -1.0f;
 		}
@@ -2245,13 +2245,13 @@ int am_PssblWohnsitzKaufen(int unusedParam, char* entityRec, int phaseFlag, char
 found:
 	A = gm_GetSeasonTreasury((short*) entityRec, ((char) gm_ActiveTownIndex));
 	A = A * 0.66f;
-	r = gm_CheckPrivilege(1, entityRec, buf);
+	r = prv_EvalPriv(1, entityRec, buf);
 	q[0] = (r == 2 || r == 4);
-	r = gm_CheckPrivilege(5, entityRec, buf);
+	r = prv_EvalPriv(5, entityRec, buf);
 	q[1] = (r == 2 || r == 4);
-	r = gm_CheckPrivilege(9, entityRec, buf);
+	r = prv_EvalPriv(9, entityRec, buf);
 	q[2] = (r == 2 || r == 4);
-	r = gm_CheckPrivilege(0xc, entityRec, buf);
+	r = prv_EvalPriv(0xc, entityRec, buf);
 	q[3] = (r == 2 || r == 4);
 	t = (HE_ACTION_RECORD*) *(int*) (entityRec + 0x170);
 	if (t != 0) {
@@ -3115,7 +3115,7 @@ int am_PssblMedicusAufsuchen(int busy, char* name)
 	}
 	memset(buf, 0, sizeof(buf));
 	buf[0] = 1;
-	return gm_CheckPrivilege(2, name, buf) == 2 ? 0x16 : 0;
+	return prv_EvalPriv(2, name, buf) == 2 ? 0x16 : 0;
 }
 
 /* ADDRESS: GOLDTL 0x00498fb0 */
@@ -3127,7 +3127,7 @@ int am_ExecMedicusAufsuchen(char* name)
 
 	memset(buf, 0, sizeof(buf));
 	buf[0] = 1;
-	return gm_CheckPrivilege(2, name, buf) == 2 ? 0x16 : 0;
+	return prv_EvalPriv(2, name, buf) == 2 ? 0x16 : 0;
 }
 
 /* ADDRESS: GOLD 0x004995c0 */
@@ -3244,7 +3244,7 @@ int ai_StartSabotieren(int who, char* entity, int busy, Msg_ai_StartSabotieren* 
 							 (float) gm_CalcPersonWealth(*(unsigned short*) entity) * 0.02f);
 						owner = ((char*) spiel_ActorSlots.gm_EntitySlotTable) +
 								((BUILDING_RECORD*) targetRec)->slot_index.u16 * 0x21c;
-						if ((gm_CheckPrivilege(0x1b, entity, buf) & 2) != 0) {
+						if ((prv_EvalPriv(0x1b, entity, buf) & 2) != 0) {
 							sabotage_cost = sabotage_cost / 2;
 						}
 						if (!((float) season_treasury * 0.44f < (float) sabotage_cost)) {
@@ -3392,7 +3392,7 @@ int am_PssblVerpruegeln(int unused0, char* e, int busy, AI_BEATUP_MSG* out1, AI_
 	memset(buf, 0, sizeof(buf));
 	buf[0] = 1;
 	vb = ((float) gm_CalcPersonWealth(*(unsigned short*) e) * 0.0085f);
-	if ((gm_CheckPrivilege(0x1b, e, buf) & 2) != 0) {
+	if ((prv_EvalPriv(0x1b, e, buf) & 2) != 0) {
 		vb /= 2;
 	}
 	if ((float) va * 0.22f < (float) vb) {

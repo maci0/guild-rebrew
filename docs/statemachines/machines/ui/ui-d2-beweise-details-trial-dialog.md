@@ -70,7 +70,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `subject_valid` | input | bool | 1 |  | The subject's slot is not 0xffff. |
 | `evidence_count` | input | int | 1 | 0..32 | gs_CollectEvidenceIndicesForTarget result. |
-| `immune` | input | bool | 0 |  | gm_CheckPrivilege(0x16, subject, query) & 2. |
+| `immune` | input | bool | 0 |  | prv_EvalPriv(0x16, subject, query) & 2. |
 | `has_usable` | input | bool | 1 |  | A crime record has byte x25 equal to 1 and viewer and subject differ. |
 | `close_requested` | internal | int | 0 | 0..3 | d2_DialogCloseRequested. The accuse button writes 3. |
 | `trial_enabled` | output | bool | 0 |  | The accuse button exists and is enabled. |

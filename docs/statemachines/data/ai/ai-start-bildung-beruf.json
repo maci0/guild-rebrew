@@ -277,7 +277,7 @@
       "calls": [
         "gm_RandomMod",
         "gm_GetCitySkillAverage",
-        "gm_CheckPrivilege",
+        "prv_EvalPriv",
         "gm_GetStatRecord",
         "he_StartHandlungSearch"
       ],

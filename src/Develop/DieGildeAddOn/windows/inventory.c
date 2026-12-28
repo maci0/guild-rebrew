@@ -5776,7 +5776,7 @@ struct s_1015f4c {
 #include "Develop/Units/d2.v1/d2_window.h"
 #endif
 
-int gm_CheckPrivilege(int index, char* a2, int a3);
+int prv_EvalPriv(int index, char* a2, int a3);
 
 void d2_CenterDialogWindows(int h);
 void d2_DestroyForm(int h);
@@ -5821,7 +5821,7 @@ void d2_RunTalenteDialog(int unused1, int unused2, int broadcastSlot)
 	if (broadcastSlot >= 5) {
 		return;
 	}
-	miss = (gm_CheckPrivilege(
+	miss = (prv_EvalPriv(
 				ids[broadcastSlot],
 				((char*) &((ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[gm_LocalPlayerSlot]),
 				(int) big
@@ -6042,7 +6042,7 @@ int d2_RunSabotageDialog(unsigned short* obj, unsigned char* record)
 			 *(unsigned short*) ((int) ((char (*)[])(&spiel_ActorSlots.gm_EntitySlotTable)) + idx * 0x21c)
 		 ) * 0.02f +
 		 (float) gm_CalculateGebaeudeValue(record, 100) * 0.05f);
-	if (gm_CheckPrivilege(
+	if (prv_EvalPriv(
 			0x1b,
 			(void*) ((int) ((char (*)[])(&spiel_ActorSlots.gm_EntitySlotTable)) +
 					 *(unsigned short*) ((int) &gm_LocalPlayerSlot) * 0x21c),
@@ -6329,7 +6329,7 @@ int d2_RunBeatupDialog(unsigned short* entity)
 	r = gm_CalcPersonWealth(*(unsigned short*) (timeout * 0x21c +
 												(unsigned long) ((char (*)[])(&spiel_ActorSlots.gm_EntitySlotTable))));
 	timeout = ((float) r * 0.0085f);
-	if (gm_CheckPrivilege(
+	if (prv_EvalPriv(
 			0x1b,
 			(char*) (*&gm_LocalPlayerSlot * 0x21c + (int) ((char (*)[])(&spiel_ActorSlots.gm_EntitySlotTable))),
 			(int) data
@@ -6500,7 +6500,7 @@ void d2_ShowBeweiseDetails(unsigned short* who, unsigned short* e)
 	memset(q, 0, sizeof(q));
 	q[0] = 1;
 	d2_SetForm(h, 3);
-	if (gm_CheckPrivilege(0x16, (char*) e, (int) q) & 2) {
+	if (prv_EvalPriv(0x16, (char*) e, (int) q) & 2) {
 		io_Text((char*) (0x174a));
 	}
 	d2_MouseInputTables.d2_DialogButtonAction = -1;

@@ -257,7 +257,7 @@
       "to": "c-preset",
       "guard": "req_type == 0xe",
       "calls": [
-        "gm_CheckPrivilege",
+        "prv_EvalPriv",
         "he_StartHandlungSearch"
       ],
       "doc": "The incoming record already names a talent, so only that talent is priced.",
@@ -268,7 +268,7 @@
       "to": "c-talents",
       "calls": [
         "gm_GetCitySkillAverage",
-        "gm_CheckPrivilege",
+        "prv_EvalPriv",
         "he_StartHandlungSearch"
       ],
       "doc": "All five talents are priced against the action points.",

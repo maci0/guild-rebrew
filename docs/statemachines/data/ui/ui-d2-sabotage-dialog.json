@@ -35,7 +35,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "gm_CheckPrivilege(0x1b, local slot) has mask 2 set. The price is halved."
+      "doc": "prv_EvalPriv(0x1b, local slot) has mask 2 set. The price is halved."
     },
     {
       "name": "already_ordered",
@@ -189,7 +189,7 @@
       "calls": [
         "gm_CalcPersonWealth",
         "gm_CalculateGebaeudeValue",
-        "gm_CheckPrivilege",
+        "prv_EvalPriv",
         "sv_CompareSpielerWaehrung"
       ],
       "doc": "The player cannot afford the price. The dialog does not open. sv_CompareSpielerWaehrung itself shows the not enough money message (text 0x75)."

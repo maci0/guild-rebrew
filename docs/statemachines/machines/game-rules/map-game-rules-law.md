@@ -37,7 +37,7 @@ stateDiagram-v2
 | Rules waiting |  | initial | No rule is being applied. The world waits for a tick, a round end or an order. |  |
 | Crime report attempt |  | normal | gm_TryRecordCrime decides whether a deed becomes a Straftat (recorded crime). The law table entry for the deed kind compares its value with the deed parameter, then the culprit can escape notice by a chance roll, and an alibi object halves what is left. | [Crime report attempt](crime-report-attempt.md) |
 | Loesegeld ransom action |  | normal | Loesegeld (ransom) action of the Diebesgilde (thieves guild). The entity in +0xac is asked to pay the amount in +0xb4 to the entity in +0xb0. A player answers a popup, an NPC decides by a roll once the due time passes. | [Loesegeld ransom action](loesegeld-action.md) |
-| Privileg handler dispatch |  | normal | Routes a Privileg (privilege of rank, office or title) request to one of 58 handlers by index. gm_CheckPrivilege validates the index and the entity, then calls gm_PrivilegeHandlers[index] and returns its result code. | [Privileg handler dispatch](privilege-dispatch.md) |
+| Privileg handler dispatch |  | normal | Routes a Privileg (privilege of rank, office or title) request to one of 58 handlers by index. prv_EvalPriv validates the index and the entity, then calls gm_PrivilegeHandlers[index] and returns its result code. | [Privileg handler dispatch](privilege-dispatch.md) |
 
 ## Transitions
 
@@ -65,13 +65,13 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `gm_TryRecordCrime` | C source | EXACT | GOLDTL `0x004f4f60` | [`gesetz.c`](../../../../src/Develop/DieGildeAddOn/game/gesetz.c) |
 | `he_RunLoesegeld` | C source | EXACT | GOLDTL `0x00569a90` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
-| `gm_CheckPrivilege` | C source | EXACT | GOLDTL `0x004fa5b0` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
+| `prv_EvalPriv` | C source | EXACT | GOLDTL `0x004fa5b0` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
 
 ## Sub-machines
 
 - [Crime report attempt](crime-report-attempt.md): gm_TryRecordCrime decides whether a deed becomes a Straftat (recorded crime). The law table entry for the deed kind compares its value with the deed parameter, then the culprit can escape notice by a chance roll, and an alibi object halves what is left. A recorded crime is sent to all machines.
 - [Loesegeld ransom action](loesegeld-action.md): Loesegeld (ransom) action of the Diebesgilde (thieves guild). The entity in +0xac is asked to pay the amount in +0xb4 to the entity in +0xb0. A player answers a popup, an NPC decides by a roll once the due time passes.
-- [Privileg handler dispatch](privilege-dispatch.md): Routes a Privileg (privilege of rank, office or title) request to one of 58 handlers by index. gm_CheckPrivilege validates the index and the entity, then calls gm_PrivilegeHandlers[index] and returns its result code.
+- [Privileg handler dispatch](privilege-dispatch.md): Routes a Privileg (privilege of rank, office or title) request to one of 58 handlers by index. prv_EvalPriv validates the index and the entity, then calls gm_PrivilegeHandlers[index] and returns its result code.
 
 ## Notes
 

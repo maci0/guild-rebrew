@@ -71,7 +71,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `he_AllocHandlungsEinheit` | C source | EXACT | GOLDTL `0x00545fe0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
-| `he_HandleMedicusRequest` | C source | EXACT | GOLDTL `0x004f7460` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
+| `prvc_Medicus` | C source | EXACT | GOLDTL `0x004f7460` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
 | `he_TickEventDeals` | C source | EXACT | GOLDTL `0x00546ed0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
 | `he_DeleteApEvents` | C source | EXACT | GOLDTL `0x00546f80` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
 

@@ -553,19 +553,19 @@
     "reason": "Handler of privilege 46: in modes 1 and 3 returns 4 above title rank 7, 1 below it, and at rank 7 answers with the label 0x1e01 or the description box 0x1e02 and returns 2."
   },
   {
-    "functions": ["gm_CheckPrivRank3Building"],
+    "functions": ["prvc_WohnsitzBuergerhaus"],
     "verdict": "part-of",
     "machine": "privilege-info-handler",
     "reason": "Handler of privilege 5: in modes 1 and 3 returns 4 above title rank 3, 1 below it, and at rank 3 answers with the label 0x1d5e or the description box 0x1d5f and returns 2."
   },
   {
-    "functions": ["gm_CheckPrivRank4Credit"],
+    "functions": ["prvc_KreditwuerdigkeitPlus50"],
     "verdict": "part-of",
     "machine": "privilege-info-handler",
     "reason": "Handler of privilege 11: in modes 1 and 3 returns 4 from title rank 6, 1 below rank 4, and at ranks 4 and 5 answers with the label 0x1d88 or the description box 0x1d89 and returns 2."
   },
   {
-    "functions": ["gm_CheckPrivRank6Courtship"],
+    "functions": ["prvc_GeringereWerbungsdauer"],
     "verdict": "part-of",
     "machine": "privilege-info-handler",
     "reason": "Handler of privilege 16: in modes 1 and 3 returns 1 below title rank 6, otherwise answers with the label 0x1d94 or the description box 0x1d95 and returns 2."

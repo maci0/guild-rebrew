@@ -109,7 +109,7 @@
         "cm_RequestMoveCredits",
         "he_GetActiveKrediteByLender",
         "gm_CalcPersonWealth",
-        "gm_CheckPrivilege",
+        "prv_EvalPriv",
         "gm_RandomMod",
         "gm_CalcEntityFavor"
       ],

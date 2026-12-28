@@ -4329,7 +4329,7 @@ int ai_FindEntityInFavorRange(
 	float maximum,
 	int* resultId
 );
-int gm_CheckPrivilege(int k, House* h, Query* q);
+int prv_EvalPriv(int k, House* h, Query* q);
 int cm_SendAllocCharacter(int, int, int, int, int, int, char*);
 
 /* `close` is set in two if arms: one combined condition keeps it in a
@@ -4396,7 +4396,7 @@ void he_AllocSpionage(char* u)
 	h = &((House*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[((HE_ACTION_RECORD*) u)->house];
 	*(pos14_7f4c00*) (u + 0x52) = gm_ClockTimestampNow;
 	*(pos14_7f4c00*) (u + 0xc8) = gm_ClockTimestampNow;
-	if (gm_CheckPrivilege(0x26, h, &q) == 2) {
+	if (prv_EvalPriv(0x26, h, &q) == 2) {
 		gm_AddTime((pos14_7f4c00*) (u + 0xc8), (((HE_ACTION_RECORD*) u)->f_e8 + 4) * 24, 0, 0);
 	}
 	else {

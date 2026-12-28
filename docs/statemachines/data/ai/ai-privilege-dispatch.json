@@ -5,7 +5,7 @@
   "parent": "ai-decision-cycle",
   "subsystem": "ai",
   "kind": "dispatcher",
-  "summary": "Turns a privilege order (kind 0x10) into a gm_CheckPrivilege call. The privilege number selects a debug label through a jump table; only five privileges are accepted. The routine succeeds when the result has neither bit 0x20 nor bit 0x40. Used by the run routines for Beleidigen and Erpressen and by other privilege methods in part 2.",
+  "summary": "Turns a privilege order (kind 0x10) into a prv_EvalPriv call. The privilege number selects a debug label through a jump table; only five privileges are accepted. The routine succeeds when the result has neither bit 0x20 nor bit 0x40. Used by the run routines for Beleidigen and Erpressen and by other privilege methods in part 2.",
   "sources": [
     {
       "function": "aimp_ExecActivePrivs",
@@ -45,7 +45,7 @@
       "role": "input",
       "type": "int",
       "init": 0,
-      "doc": "Field +8 of the order, the request mode of gm_CheckPrivilege. Value 4 makes the routine look up the person the actor is blackmailing.",
+      "doc": "Field +8 of the order, the request mode of prv_EvalPriv. Value 4 makes the routine look up the person the actor is blackmailing.",
       "min": 0,
       "max": 8,
       "values": {
@@ -74,7 +74,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "gm_CheckPrivilege result & 0x60 is nonzero."
+      "doc": "prv_EvalPriv result & 0x60 is nonzero."
     },
     {
       "name": "label",
@@ -108,12 +108,12 @@
     {
       "id": "refused",
       "label": "Refused",
-      "doc": "The order is not a privilege order, names a privilege this routine does not handle, the required blackmail action is missing, or gm_CheckPrivilege reported a blocking result (bits 0x60)."
+      "doc": "The order is not a privilege order, names a privilege this routine does not handle, the required blackmail action is missing, or prv_EvalPriv reported a blocking result (bits 0x60)."
     },
     {
       "id": "granted",
       "label": "Privilege exercised",
-      "doc": "The character has used its privilege against the target, for example insulted or blackmailed it. gm_CheckPrivilege carried it out and reported no blocking bits."
+      "doc": "The character has used its privilege against the target, for example insulted or blackmailed it. prv_EvalPriv carried it out and reported no blocking bits."
     }
   ],
   "transitions": [
@@ -170,7 +170,7 @@
         "label = 0"
       ],
       "calls": [
-        "gm_CheckPrivilege"
+        "prv_EvalPriv"
       ],
       "returns": "1",
       "doc": "The character exercises the privilege of courting (Werbung) (debug label prva_WERBUNG) and the game accepts it.",
@@ -186,10 +186,10 @@
         "label = 0"
       ],
       "calls": [
-        "gm_CheckPrivilege"
+        "prv_EvalPriv"
       ],
       "returns": "0",
-      "doc": "The privilege of courting (Werbung) was attempted but gm_CheckPrivilege set one of the blocking bits 0x20 or 0x40.",
+      "doc": "The privilege of courting (Werbung) was attempted but prv_EvalPriv set one of the blocking bits 0x20 or 0x40.",
       "src": "0x004aa660"
     },
     {
@@ -202,7 +202,7 @@
         "label = 3"
       ],
       "calls": [
-        "gm_CheckPrivilege"
+        "prv_EvalPriv"
       ],
       "returns": "1",
       "doc": "The character exercises the privilege of bringing charges (Anklage erheben) (debug label prva_ANKLAGE_ERHEBEN) and the game accepts it.",
@@ -218,10 +218,10 @@
         "label = 3"
       ],
       "calls": [
-        "gm_CheckPrivilege"
+        "prv_EvalPriv"
       ],
       "returns": "0",
-      "doc": "The privilege of bringing charges (Anklage erheben) was attempted but gm_CheckPrivilege set one of the blocking bits 0x20 or 0x40.",
+      "doc": "The privilege of bringing charges (Anklage erheben) was attempted but prv_EvalPriv set one of the blocking bits 0x20 or 0x40.",
       "src": "0x004aa660"
     },
     {
@@ -234,7 +234,7 @@
         "label = 4"
       ],
       "calls": [
-        "gm_CheckPrivilege"
+        "prv_EvalPriv"
       ],
       "returns": "1",
       "doc": "The character exercises the privilege of blackmail (Erpressung) (debug label prva_ERPRESSUNG) and the game accepts it.",
@@ -250,10 +250,10 @@
         "label = 4"
       ],
       "calls": [
-        "gm_CheckPrivilege"
+        "prv_EvalPriv"
       ],
       "returns": "0",
-      "doc": "The privilege of blackmail (Erpressung) was attempted but gm_CheckPrivilege set one of the blocking bits 0x20 or 0x40.",
+      "doc": "The privilege of blackmail (Erpressung) was attempted but prv_EvalPriv set one of the blocking bits 0x20 or 0x40.",
       "src": "0x004aa660"
     },
     {
@@ -266,7 +266,7 @@
         "label = 7"
       ],
       "calls": [
-        "gm_CheckPrivilege"
+        "prv_EvalPriv"
       ],
       "returns": "1",
       "doc": "The character exercises the privilege of instilling fear (Furcht einfloessen) (debug label prva_FURCHT_EINFLOESSEN) and the game accepts it.",
@@ -282,10 +282,10 @@
         "label = 7"
       ],
       "calls": [
-        "gm_CheckPrivilege"
+        "prv_EvalPriv"
       ],
       "returns": "0",
-      "doc": "The privilege of instilling fear (Furcht einfloessen) was attempted but gm_CheckPrivilege set one of the blocking bits 0x20 or 0x40.",
+      "doc": "The privilege of instilling fear (Furcht einfloessen) was attempted but prv_EvalPriv set one of the blocking bits 0x20 or 0x40.",
       "src": "0x004aa660"
     },
     {
@@ -298,7 +298,7 @@
         "label = 8"
       ],
       "calls": [
-        "gm_CheckPrivilege"
+        "prv_EvalPriv"
       ],
       "returns": "1",
       "doc": "The character exercises the privilege of insult (Beleidigung) (debug label prva_BELEIDIGUNG) and the game accepts it.",
@@ -314,10 +314,10 @@
         "label = 8"
       ],
       "calls": [
-        "gm_CheckPrivilege"
+        "prv_EvalPriv"
       ],
       "returns": "0",
-      "doc": "The privilege of insult (Beleidigung) was attempted but gm_CheckPrivilege set one of the blocking bits 0x20 or 0x40.",
+      "doc": "The privilege of insult (Beleidigung) was attempted but prv_EvalPriv set one of the blocking bits 0x20 or 0x40.",
       "src": "0x004aa660"
     }
   ],

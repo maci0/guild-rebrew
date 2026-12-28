@@ -38,7 +38,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "gm_CheckPrivilege(id, player, buf) has bit 2 set. Privilege ids by talent: 0x3a, 0x1a, 0x17, 0x18, 0x19."
+      "doc": "prv_EvalPriv(id, player, buf) has bit 2 set. Privilege ids by talent: 0x3a, 0x1a, 0x17, 0x18, 0x19."
     },
     {
       "name": "training",
@@ -170,7 +170,7 @@
         "cost = (value < 0x2a ? 1 : value < 0x54 ? 2 : value < 0x7e ? 4 : value < 0xa8 ? 6 : value < 0xd2 ? 9 : 12) - (privilege ? 1 : 0)"
       ],
       "calls": [
-        "gm_CheckPrivilege",
+        "prv_EvalPriv",
         "d2_LoadForm",
         "d2_DrawSegmentedBar"
       ],

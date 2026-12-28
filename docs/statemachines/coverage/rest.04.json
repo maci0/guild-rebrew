@@ -182,7 +182,7 @@
     "reason": "Effect handler: picks a target and lowers one shuffled skill of it by 0x15, messaging the victim and the player."
   },
   {
-    "functions": ["gm_ObjExpelWorker"],
+    "functions": ["prvc_ArbeiterAusweisen"],
     "verdict": "part-of",
     "machine": "privilege-dispatch",
     "reason": "Privilege 40 handler: allows the expel-worker privilege only for holders of office 0x16 or 0x19, opens d2_ShowExpelWorkerDialog for modes 3 and 4 and returns the dispatch codes 1, 2, 9 or 10."

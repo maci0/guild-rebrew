@@ -2072,8 +2072,6 @@ Game functions cited as the source of a machine.
 | `gm_CheckCombatGearWear` | [Combat gear wear](machines/cutscenes/combat-gear-wear.md) | source | EXACT |
 | `gm_CheckMissionCondition` | [Mission condition check](machines/game-rules/mission-condition-check.md) | source | EXACT |
 | `gm_CheckMissionCondition` | [Missions, scripts and debug keys](machines/game-rules/map-game-rules-missions.md) | source | EXACT |
-| `gm_CheckPrivilege` | [Crimes, privileges and laws](machines/game-rules/map-game-rules-law.md) | source | EXACT |
-| `gm_CheckPrivilege` | [Privileg handler dispatch](machines/game-rules/privilege-dispatch.md) | source | EXACT |
 | `gm_CheckZunftPreismanipulation` | [Guild master privileges (three tiers)](machines/offices/amt-zunft-privileges.md) | source | EXACT |
 | `gm_CheckZunftPreismanipulation` | [Offices and court overview](machines/offices/offices-overview.md) | source | EXACT |
 | `gm_CheckZunftPreismanipulation` | [Used marks of the guild privileges](machines/offices/amt-zunft-privilege-used-flags.md) | source | EXACT |
@@ -2088,8 +2086,6 @@ Game functions cited as the source of a machine.
 | `gm_DealInitialCards` | [Card deck slot owner](machines/game-rules/card-deck-slot.md) | source | EXACT |
 | `gm_DestroyAmbientAnimal` | [Ambient animal slot](machines/game-rules/ambient-animal-slot.md) | source | EXACT |
 | `gm_DisableDisasterState` | [Random disaster scheduler](machines/game-rules/disaster-scheduler.md) | source | EXACT |
-| `gm_DispatchBekehrenAction` | [Privileg request protocol](machines/game-rules/privilege-request.md) | source | EXACT |
-| `gm_DispatchCourtTrialAction` | [Privileg request protocol](machines/game-rules/privilege-request.md) | source | EXACT |
 | `gm_DispatchDebugActionKeys` | [Debug action test keys](machines/game-rules/debug-action-keys.md) | source | EXACT |
 | `gm_DispatchDebugMode` | [Debug key mode](machines/game-rules/debug-key-mode.md) | source | EXACT |
 | `gm_DispatchDebugMode` | [Game rules overview](machines/game-rules/game-rules-overview.md) | source | EXACT |
@@ -2129,79 +2125,41 @@ Game functions cited as the source of a machine.
 | `gm_GetEntityTableEntry` | [Family number counters](machines/game-core/gm-family-id-counters.md) | source | EXACT |
 | `gm_GetSeason` | [Game clock and season](machines/game-core/gm-game-clock.md) | source | EXACT |
 | `gm_HandleAbbitte` | [Abbitte action](machines/game-rules/abbitte-action.md) | source | EXACT |
-| `gm_HandleAbbittePrivilege` | [Privileg request protocol](machines/game-rules/privilege-request.md) | source | EXACT |
-| `gm_HandleAbsetzenPrivilege` | [Privileg request protocol](machines/game-rules/privilege-request.md) | source | EXACT |
 | `gm_HandleAllianceCommand` | [Alliance command dispatch](machines/game-rules/alliance-command-dispatch.md) | source | EXACT |
 | `gm_HandleAllianceCommand` | [Game rules overview](machines/game-rules/game-rules-overview.md) | source | EXACT |
 | `gm_HandleAllianceCommand` | [People and dynasties](machines/game-rules/map-game-rules-people.md) | source | EXACT |
-| `gm_HandleBaumeisterPrivilege` | [Privileg request protocol](machines/game-rules/privilege-request.md) | source | EXACT |
 | `gm_HandleBecircen` | [Becircen action](machines/game-rules/becircen-action.md) | source | EXACT |
-| `gm_HandleBecircenPrivilege` | [Privileg request protocol](machines/game-rules/privilege-request.md) | source | EXACT |
 | `gm_HandleBekehren` | [Bekehren action](machines/game-rules/bekehren-action.md) | source | EXACT |
-| `gm_HandleBuergermeisterPrivilege` | [Privileg request protocol](machines/game-rules/privilege-request.md) | source | EXACT |
 | `gm_HandleBuildingFireEvent` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | EXACT |
 | `gm_HandleCannonAimInput` | [Cannon aim input](machines/game-rules/cannon-aim-input.md) | source | EXACT |
 | `gm_HandleCannonAimInput` | [Fights and movement](machines/game-rules/map-game-rules-combat.md) | source | EXACT |
 | `gm_HandleCannonAimInput` | [Game rules overview](machines/game-rules/game-rules-overview.md) | source | EXACT |
-| `gm_HandleChooseProfessionCommand` | [Privileg request protocol](machines/game-rules/privilege-request.md) | source | EXACT |
-| `gm_HandleCourtshipCommand` | [Privileg request protocol](machines/game-rules/privilege-request.md) | native | EXACT |
 | `gm_HandleDebitPercentMsg` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
 | `gm_HandleDrainTargetAP` | [Interrogate someone privilege (drain target points)](machines/game-rules/drain-target-ap-action.md) | source | EXACT |
-| `gm_HandleDrainTargetApPrivilege` | [Privileg request protocol](machines/game-rules/privilege-request.md) | source | EXACT |
-| `gm_HandleDuelChallengeCommand` | [Privileg request protocol](machines/game-rules/privilege-request.md) | source | EXACT |
 | `gm_HandleEntityMsg06` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
 | `gm_HandleEntityMsg08` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
 | `gm_HandleErpressung` | [Erpressung (blackmail) confirmation dialog](machines/ui/ui-d2-erpressung-victim-dialog.md) | source | EXACT |
 | `gm_HandleFriedenStiften` | [Frieden stiften action](machines/game-rules/frieden-stiften-action.md) | source | EXACT |
-| `gm_HandleFriedenStiftenPrivilege` | [Privileg request protocol](machines/game-rules/privilege-request.md) | source | EXACT |
 | `gm_HandleGegenspionage` | [Gegenspionage action](machines/game-rules/gegenspionage-action.md) | source | EXACT |
-| `gm_HandleGegenspionagePrivilege` | [Privileg request protocol](machines/game-rules/privilege-request.md) | source | EXACT |
 | `gm_HandleHausbau` | [Hausbau construction action](machines/game-rules/hausbau-action.md) | native | EXACT |
 | `gm_HandleHighRolePrivilege` | [Privileg request protocol](machines/game-rules/privilege-request.md) | source | EXACT |
-| `gm_HandleImperialRankPrivilege` | [Privileg request protocol](machines/game-rules/privilege-request.md) | source | EXACT |
-| `gm_HandleIncitingHatredPrivilege` | [All systems of the game](machines/app/game-systems.md) | source | EXACT |
-| `gm_HandleIncitingHatredPrivilege` | [Incite hatred privilege check](machines/lobby/lb-client-hatred-reply-check.md) | source | EXACT |
-| `gm_HandleIncitingHatredPrivilege` | [Multiplayer lobby overview](machines/lobby/lobby-overview.md) | source | EXACT |
-| `gm_HandleIntimidationPrivilege` | [Privileg request protocol](machines/game-rules/privilege-request.md) | source | EXACT |
-| `gm_HandleKerkermeisterPrivilege` | [Privileg request protocol](machines/game-rules/privilege-request.md) | source | EXACT |
-| `gm_HandleKerkermeisterSecondaryPrivilege` | [Privileg request protocol](machines/game-rules/privilege-request.md) | source | EXACT |
 | `gm_HandleLeisureBuildingStockEvent` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | EXACT |
-| `gm_HandleLoanCapRank6Privilege` | [Privileg request protocol](machines/game-rules/privilege-request.md) | source | EXACT |
 | `gm_HandleMsg42PostNews` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
 | `gm_HandleMsg43PostNews` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
 | `gm_HandleMsgReturnUnsupported` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
-| `gm_HandleOffice0x0bPrivilege` | [Information only privilege handler](machines/game-rules/privilege-info-handler.md) | source | EXACT |
-| `gm_HandleOfficeAppealPrivilege` | [Information only privilege handler](machines/game-rules/privilege-info-handler.md) | source | EXACT |
-| `gm_HandleOfficeIncomePrivilege` | [Information only privilege handler](machines/game-rules/privilege-info-handler.md) | source | EXACT |
 | `gm_HandleOfficeSupportPrivilege` | [Office privilege handler with per round use flag](machines/game-rules/privilege-action-handler.md) | source | EXACT |
-| `gm_HandlePrimaryLawPrivilege` | [Office privilege handler with per round use flag](machines/game-rules/privilege-action-handler.md) | source | EXACT |
-| `gm_HandlePrivilege24` | [Information only privilege handler](machines/game-rules/privilege-info-handler.md) | source | EXACT |
-| `gm_HandlePrivilege25` | [Information only privilege handler](machines/game-rules/privilege-info-handler.md) | source | EXACT |
 | `gm_HandlePrivilege51` | [Information only privilege handler](machines/game-rules/privilege-info-handler.md) | source | EXACT |
 | `gm_HandlePrivilege52` | [Information only privilege handler](machines/game-rules/privilege-info-handler.md) | source | EXACT |
-| `gm_HandlePrivilegeSlot23` | [Information only privilege handler](machines/game-rules/privilege-info-handler.md) | source | EXACT |
-| `gm_HandlePrivilegeSlot32` | [Information only privilege handler](machines/game-rules/privilege-info-handler.md) | source | EXACT |
 | `gm_HandlePrivilegeSlot56` | [Information only privilege handler](machines/game-rules/privilege-info-handler.md) | source | EXACT |
-| `gm_HandleRank5DomizilPrivilege` | [Information only privilege handler](machines/game-rules/privilege-info-handler.md) | source | EXACT |
 | `gm_HandleRank8Privilege` | [Information only privilege handler](machines/game-rules/privilege-info-handler.md) | source | EXACT |
 | `gm_HandleRank9Privilege` | [Information only privilege handler](machines/game-rules/privilege-info-handler.md) | source | EXACT |
-| `gm_HandleRankBelow3Privilege` | [Information only privilege handler](machines/game-rules/privilege-info-handler.md) | native | EXACT |
-| `gm_HandleResidence3Privilege` | [Information only privilege handler](machines/game-rules/privilege-info-handler.md) | source | EXACT |
-| `gm_HandleSecondaryLawPrivilege` | [Office privilege handler with per round use flag](machines/game-rules/privilege-action-handler.md) | source | EXACT |
-| `gm_HandleSeniorGegenspionagePrivilege` | [Office privilege handler with per round use flag](machines/game-rules/privilege-action-handler.md) | source | EXACT |
-| `gm_HandleSkill3Rank4Privilege` | [Information only privilege handler](machines/game-rules/privilege-info-handler.md) | source | EXACT |
-| `gm_HandleSkill3Rank5Privilege` | [Information only privilege handler](machines/game-rules/privilege-info-handler.md) | source | EXACT |
-| `gm_HandleSpionageDurationPrivilege` | [Information only privilege handler](machines/game-rules/privilege-info-handler.md) | source | EXACT |
 | `gm_HandleStaffRiot` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
-| `gm_HandleTrialImmunityPrivilege` | [Information only privilege handler](machines/game-rules/privilege-info-handler.md) | source | EXACT |
-| `gm_HandleUnterschlagungPrivilege` | [Office privilege handler with per round use flag](machines/game-rules/privilege-action-handler.md) | source | EXACT |
 | `gm_HandleVerhoer` | [Per round character flag reset](machines/game-rules/round-entity-flag-reset.md) | source | EXACT |
 | `gm_HandleVerhoer` | [Verhoer (interrogation) action](machines/game-rules/verhoer-action.md) | source | EXACT |
 | `gm_HandleVerhoerMode2` | [Interrogation privilege, mode 2](machines/ui/ui-d2-verhoer-mode2.md) | source | EXACT |
 | `gm_HandleVerhoerMode2Privilege` | [Office privilege handler with per round use flag](machines/game-rules/privilege-action-handler.md) | source | EXACT |
 | `gm_HandleVerhoerPrivilege` | [Office privilege handler with per round use flag](machines/game-rules/privilege-action-handler.md) | source | EXACT |
 | `gm_HandleWunder` | [Wunder (miracle) action](machines/game-rules/wunder-action.md) | source | EXACT |
-| `gm_HandleWunderPrivilege` | [Office privilege handler with per round use flag](machines/game-rules/privilege-action-handler.md) | source | EXACT |
 | `gm_IncrementMissionActionCount` | [Mission deed counter](machines/game-rules/mission-action-counter.md) | source | EXACT |
 | `gm_IncrementMissionActionCount` | [Missions, scripts and debug keys](machines/game-rules/map-game-rules-missions.md) | source | EXACT |
 | `gm_InitCardGame` | [Tavern card game session](machines/game-rules/card-game-session.md) | source | EXACT |
@@ -2538,13 +2496,8 @@ Game functions cited as the source of a machine.
 | `he_HandleAction0x2e` | [Drohen (threaten), kind 0x2e (HE_DROHEN)](machines/actions/action-0x2e.md) | source | EXACT |
 | `he_HandleAction0x4b` | [Furcht einfloessen (instill fear), kind 0x4b (HE_FURCHT_EINFLOESSEN)](machines/actions/action-0x4b.md) | source | EXACT |
 | `he_HandleAction0x82SkillModifier` | [Action 0x82 (timed skill modifier expiry)](machines/actions/action-0x82-skill-modifier.md) | source | EXACT |
-| `he_HandleBeweiseSichtenRequest` | [Action request handlers: query and execute modes](machines/actions/action-request-mode-dispatch.md) | source | EXACT |
 | `he_HandleDeathPactPrompt` | [Pakt mit dem Tod (death pact) payment prompt, action 0x8b](machines/actions/action-death-pact-prompt.md) | source | EXACT |
-| `he_HandleDivorceRequest` | [Action request handlers: query and execute modes](machines/actions/action-request-mode-dispatch.md) | source | EXACT |
-| `he_HandleErpressungRequest` | [Action request handlers: query and execute modes](machines/actions/action-request-mode-dispatch.md) | source | EXACT |
 | `he_HandleExpelWorkersRequest` | [Action request handlers: query and execute modes](machines/actions/action-request-mode-dispatch.md) | source | EXACT |
-| `he_HandleMedicusRequest` | [Action request handlers: query and execute modes](machines/actions/action-request-mode-dispatch.md) | source | EXACT |
-| `he_HandleMedicusRequest` | [Actions (Handlungen) overview](machines/actions/actions-overview.md) | source | EXACT |
 | `he_HasActiveGrabpflege` | [Grabpflege (grave care) action](machines/actions/action-grabpflege.md) | source | EXACT |
 | `he_InitAction0x07Kugel` | [Hire master (kind 7) action](machines/actions/action-hire-master-job.md) | source | EXACT |
 | `he_InitAction0x17` | [Action 0x17 (HE_GEHEIM_TREFFEN) dispatch step](machines/actions/action-0x17-geheim-treffen.md) | source | EXACT |
@@ -3137,6 +3090,53 @@ Game functions cited as the source of a machine.
 | `PrepFloorAlloc` | [Floor geometry dirty bit](machines/engine3d/d3-floor-geometry-dirty.md) | source | RELOC |
 | `ProcessSendData` | [Server outgoing command queue of a slot](machines/server/server-outgoing-queue.md) | source | EXACT |
 | `ProcessSendData` | [Server packet send framing](machines/server/server-send-framing.md) | source | EXACT |
+| `prv_EvalPriv` | [Crimes, privileges and laws](machines/game-rules/map-game-rules-law.md) | source | EXACT |
+| `prv_EvalPriv` | [Privileg handler dispatch](machines/game-rules/privilege-dispatch.md) | source | EXACT |
+| `prva_UniqueUnterschlagung` | [Office privilege handler with per round use flag](machines/game-rules/privilege-action-handler.md) | source | EXACT |
+| `prvc_AbbitteLeisten` | [Privileg request protocol](machines/game-rules/privilege-request.md) | source | EXACT |
+| `prvc_AbsetzungBeantragen` | [Privileg request protocol](machines/game-rules/privilege-request.md) | source | EXACT |
+| `prvc_Amtseinkommen` | [Information only privilege handler](machines/game-rules/privilege-info-handler.md) | source | EXACT |
+| `prvc_AnklageErheben` | [Action request handlers: query and execute modes](machines/actions/action-request-mode-dispatch.md) | source | EXACT |
+| `prvc_Becircen` | [Privileg request protocol](machines/game-rules/privilege-request.md) | source | EXACT |
+| `prvc_Bekehren` | [Privileg request protocol](machines/game-rules/privilege-request.md) | source | EXACT |
+| `prvc_Beleidigung` | [Privileg request protocol](machines/game-rules/privilege-request.md) | source | EXACT |
+| `prvc_BerufWechseln` | [Privileg request protocol](machines/game-rules/privilege-request.md) | source | EXACT |
+| `prvc_BilligeNiedertracht` | [Information only privilege handler](machines/game-rules/privilege-info-handler.md) | source | EXACT |
+| `prvc_BilligesBauen` | [Information only privilege handler](machines/game-rules/privilege-info-handler.md) | source | EXACT |
+| `prvc_BilligesHandwerkskunstTraining` | [Privileg request protocol](machines/game-rules/privilege-request.md) | source | EXACT |
+| `prvc_BilligesKampfTraining` | [Information only privilege handler](machines/game-rules/privilege-info-handler.md) | source | EXACT |
+| `prvc_BilligesNachtUndNebelTraining` | [Information only privilege handler](machines/game-rules/privilege-info-handler.md) | source | EXACT |
+| `prvc_BilligesRhetorikTraining` | [Information only privilege handler](machines/game-rules/privilege-info-handler.md) | source | EXACT |
+| `prvc_Erpressung` | [Action request handlers: query and execute modes](machines/actions/action-request-mode-dispatch.md) | source | EXACT |
+| `prvc_FolterVortaeuschen` | [Privileg request protocol](machines/game-rules/privilege-request.md) | source | EXACT |
+| `prvc_FriedenStiften` | [Privileg request protocol](machines/game-rules/privilege-request.md) | source | EXACT |
+| `prvc_FurchtEinfloessen` | [Privileg request protocol](machines/game-rules/privilege-request.md) | source | EXACT |
+| `prvc_Gegenspionage` | [Privileg request protocol](machines/game-rules/privilege-request.md) | source | EXACT |
+| `prvc_Gesetz1` | [Office privilege handler with per round use flag](machines/game-rules/privilege-action-handler.md) | source | EXACT |
+| `prvc_Gesetz2` | [Office privilege handler with per round use flag](machines/game-rules/privilege-action-handler.md) | source | EXACT |
+| `prvc_HassErzeugen` | [All systems of the game](machines/app/game-systems.md) | source | EXACT |
+| `prvc_HassErzeugen` | [Incite hatred privilege check](machines/lobby/lb-client-hatred-reply-check.md) | source | EXACT |
+| `prvc_HassErzeugen` | [Multiplayer lobby overview](machines/lobby/lobby-overview.md) | source | EXACT |
+| `prvc_Immunitaet` | [Information only privilege handler](machines/game-rules/privilege-info-handler.md) | source | EXACT |
+| `prvc_InquisitorBestellen` | [Privileg request protocol](machines/game-rules/privilege-request.md) | source | EXACT |
+| `prvc_KreditwuerdigkeitPlus100` | [Privileg request protocol](machines/game-rules/privilege-request.md) | source | EXACT |
+| `prvc_Leibwarchter_1` | [Information only privilege handler](machines/game-rules/privilege-info-handler.md) | source | EXACT |
+| `prvc_Leibwarchter_2` | [Information only privilege handler](machines/game-rules/privilege-info-handler.md) | source | EXACT |
+| `prvc_Medicus` | [Action request handlers: query and execute modes](machines/actions/action-request-mode-dispatch.md) | source | EXACT |
+| `prvc_Medicus` | [Actions (Handlungen) overview](machines/actions/actions-overview.md) | source | EXACT |
+| `prvc_Pachtanteil` | [Information only privilege handler](machines/game-rules/privilege-info-handler.md) | source | EXACT |
+| `prvc_Scheidung` | [Action request handlers: query and execute modes](machines/actions/action-request-mode-dispatch.md) | source | EXACT |
+| `prvc_SesselVertauschen` | [Office privilege handler with per round use flag](machines/game-rules/privilege-action-handler.md) | source | EXACT |
+| `prvc_SpitzelMeister` | [Information only privilege handler](machines/game-rules/privilege-info-handler.md) | source | EXACT |
+| `prvc_StaedischesBauen1` | [Privileg request protocol](machines/game-rules/privilege-request.md) | source | EXACT |
+| `prvc_StaedischesBauen2` | [Privileg request protocol](machines/game-rules/privilege-request.md) | source | EXACT |
+| `prvc_Verhoeren` | [Privileg request protocol](machines/game-rules/privilege-request.md) | source | EXACT |
+| `prvc_VorzeitigeEntlassung` | [Privileg request protocol](machines/game-rules/privilege-request.md) | source | EXACT |
+| `prvc_Werbung` | [Privileg request protocol](machines/game-rules/privilege-request.md) | native | EXACT |
+| `prvc_WohnsitzHaus` | [Information only privilege handler](machines/game-rules/privilege-info-handler.md) | native | EXACT |
+| `prvc_WohnsitzPalazzo` | [Information only privilege handler](machines/game-rules/privilege-info-handler.md) | source | EXACT |
+| `prvc_WohnsitzVilla` | [Information only privilege handler](machines/game-rules/privilege-info-handler.md) | source | EXACT |
+| `prvc_WunderWirken` | [Office privilege handler with per round use flag](machines/game-rules/privilege-action-handler.md) | source | EXACT |
 | `PushErrorContext` | [Error context stack](machines/runtime/runtime-err-context-stack.md) | source | EXACT |
 | `RandomMoneyTransfer` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | UNKNOWN |
 | `rd_ConnectBuildingToSupermap` | [Characters overview](machines/characters/characters-overview.md) | native | EXACT |

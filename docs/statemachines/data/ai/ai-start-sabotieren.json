@@ -363,7 +363,7 @@
       "calls": [
         "gm_CalculateGebaeudeValue",
         "gm_CalcPersonWealth",
-        "gm_CheckPrivilege"
+        "prv_EvalPriv"
       ],
       "returns": "0",
       "src": "ai_StartSabotieren:89",

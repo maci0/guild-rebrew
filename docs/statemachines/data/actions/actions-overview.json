@@ -14,7 +14,7 @@
       "va": "0x00545fe0"
     },
     {
-      "function": "he_HandleMedicusRequest",
+      "function": "prvc_Medicus",
       "module": "GOLDTL",
       "va": "0x004f7460",
       "basis": "source"

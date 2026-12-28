@@ -4,7 +4,7 @@ Generated. Do not edit.
 
 [Atlas](../../README.md) · [Coverage](../../coverage.md)
 
-87 machines, 552 states, 1419 transitions. 227 of 227 functions ruled on.
+87 machines, 552 states, 1419 transitions. 232 of 232 functions ruled on.
 
 ## Hierarchy
 
@@ -157,7 +157,7 @@ Generated. Do not edit.
 | [Per round character flag reset](round-entity-flag-reset.md) | flags | 3 | 2 | 6 | source | At each round change gm_RunRoundUpdate masks two flag words of every character. The cleared bits are once per round latches: a privilege or action sets its bit when used and can be used again after the round change. |
 | [Player turn begin sequence](player-turn-begin.md) | sequence | 2 | 14 | 19 | native | gm_BeginPlayerTurn runs once when a new round starts for the local player. It fades out, syncs with the host, makes sure the standing round actions exist, shows the round scroll, settles event costs, queues random events and resets per round NPC data. |
 | [Pregnancy and birth](pregnancy-cycle.md) | fsm | 3 | 2 | 10 | source | Each time a married woman is aged, gm_UpdateEntityPregnancy adds a fertility step to the float at character +0x7c (cm_RequestChangeFloat adds its value). Once the sum exceeds 1.0 the next update brings a child and the value drops to between -0.5 and 0. |
-| [Privileg handler dispatch](privilege-dispatch.md) | dispatcher | 2 | 3 | 63 | native | Routes a Privileg (privilege of rank, office or title) request to one of 58 handlers by index. gm_CheckPrivilege validates the index and the entity, then calls gm_PrivilegeHandlers[index] and returns its result code. |
+| [Privileg handler dispatch](privilege-dispatch.md) | dispatcher | 2 | 3 | 63 | native | Routes a Privileg (privilege of rank, office or title) request to one of 58 handlers by index. prv_EvalPriv validates the index and the entity, then calls gm_PrivilegeHandlers[index] and returns its result code. |
 | [Privileg request protocol](privilege-request.md) | protocol | 3 | 8 | 12 | native | Shared flow of a Privileg handler. The request mode selects a query or an execution, on the entity's own office or through the office of a person it is blackmailing. The handler returns 1 (not available), 2 (available), 9 (blocked, because the entity itself is being blackmailed) or 10 (available by proxy, the blackmailed person). |
 | [Production share adjust](production-share-adjust.md) | fsm | 4 | 3 | 9 | source | gm_AdjustProductionShare sets the percentage of a workshop's capacity given to one product, chosen on a slider of the production settings dialog. The difference is taken from or given to the other unlocked products one point at a time, round robin from a cursor kept between calls. |
 | [Random disaster scheduler](disaster-scheduler.md) | fsm | 3 | 7 | 16 | native | Once per round the host adds a random amount to a disaster meter. When the meter passes its threshold a city wide disaster action is started: Pest (plague, kind 0x59), Brand (fire, kind 0x4e) or a storm (kind 0x50). While that action runs the scheduler waits, then starts over. |

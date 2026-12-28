@@ -8,31 +8,31 @@
   "summary": "Flow of eight Privileg (privilege) handlers that start an office action: the two law proposals, Unterschlagung (embezzlement), change seats (named Gegenspionage, counter espionage, in the sources), Wunder (miracle), office support and two Verhoer (interrogation) variants. Modes 1 and 3 act for the office holder, modes 2 and 4 act through the proxy stored at request + 0x21c, a person the actor is blackmailing.",
   "sources": [
     {
-      "function": "gm_HandlePrimaryLawPrivilege",
+      "function": "prvc_Gesetz1",
       "module": "GOLDTL",
       "va": "0x004f8140",
       "basis": "source"
     },
     {
-      "function": "gm_HandleSecondaryLawPrivilege",
+      "function": "prvc_Gesetz2",
       "module": "GOLDTL",
       "va": "0x004f82f0",
       "basis": "source"
     },
     {
-      "function": "gm_HandleUnterschlagungPrivilege",
+      "function": "prva_UniqueUnterschlagung",
       "module": "GOLDTL",
       "va": "0x004f8f30",
       "basis": "source"
     },
     {
-      "function": "gm_HandleSeniorGegenspionagePrivilege",
+      "function": "prvc_SesselVertauschen",
       "module": "GOLDTL",
       "va": "0x004f91f0",
       "basis": "source"
     },
     {
-      "function": "gm_HandleWunderPrivilege",
+      "function": "prvc_WunderWirken",
       "module": "GOLDTL",
       "va": "0x004f9ad0",
       "basis": "source"
@@ -119,7 +119,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "The handler ignores the action result (gm_HandleWunderPrivilege, gm_HandleSeniorGegenspionagePrivilege)."
+      "doc": "The handler ignores the action result (prvc_WunderWirken, prvc_SesselVertauschen)."
     },
     {
       "name": "run_ret",
@@ -155,7 +155,7 @@
     {
       "id": "call",
       "label": "handler(entity, request)",
-      "doc": "gm_CheckPrivilege calls the table entry for a privilege list entry or a click on it."
+      "doc": "prv_EvalPriv calls the table entry for a privilege list entry or a click on it."
     }
   ],
   "initial": "idle",
@@ -209,7 +209,7 @@
         "label = 0"
       ],
       "doc": "The privilege list or an AI planner asks about this office privilege.",
-      "src": "gm_HandleUnterschlagungPrivilege:1"
+      "src": "prva_UniqueUnterschlagung:1"
     },
     {
       "from": "done",
@@ -219,7 +219,7 @@
         "label = 0"
       ],
       "doc": "The privilege is asked about again.",
-      "src": "gm_HandleUnterschlagungPrivilege:1"
+      "src": "prva_UniqueUnterschlagung:1"
     },
     {
       "from": "mode-check",
@@ -233,14 +233,14 @@
         "gm_FormatLawName"
       ],
       "doc": "The person asks for the own office; the local player gets the privilege name for the list.",
-      "src": "gm_HandleUnterschlagungPrivilege:7"
+      "src": "prva_UniqueUnterschlagung:7"
     },
     {
       "from": "mode-check",
       "to": "proxy-check",
       "guard": "mode == 4 || mode == 2",
       "doc": "The person asks to use the office of the proxy.",
-      "src": "gm_HandleUnterschlagungPrivilege:25"
+      "src": "prva_UniqueUnterschlagung:25"
     },
     {
       "from": "mode-check",
@@ -250,7 +250,7 @@
       ],
       "returns": "1",
       "doc": "Unknown request modes are answered with not available.",
-      "src": "gm_HandleUnterschlagungPrivilege:43"
+      "src": "prva_UniqueUnterschlagung:43"
     },
     {
       "from": "self-check",
@@ -261,7 +261,7 @@
       ],
       "returns": "1",
       "doc": "The person does not hold the office that grants the privilege.",
-      "src": "gm_HandleUnterschlagungPrivilege:11",
+      "src": "prva_UniqueUnterschlagung:11",
       "calls": [
         "gm_FindLawByKindAndSub"
       ]
@@ -275,7 +275,7 @@
       ],
       "returns": "9",
       "doc": "The person is being blackmailed and cannot use the privilege; code 9 tells the list.",
-      "src": "gm_HandleUnterschlagungPrivilege:15"
+      "src": "prva_UniqueUnterschlagung:15"
     },
     {
       "from": "self-check",
@@ -286,14 +286,14 @@
       ],
       "returns": "1",
       "doc": "This privilege was already used this round and is hidden until the round update clears the flag.",
-      "src": "gm_HandleUnterschlagungPrivilege:17"
+      "src": "prva_UniqueUnterschlagung:17"
     },
     {
       "from": "self-check",
       "to": "run-fixed",
       "guard": "mode == 3 && fixed",
       "doc": "The player or AI triggers the miracle or change seats action.",
-      "src": "gm_HandleWunderPrivilege:17",
+      "src": "prvc_WunderWirken:17",
       "calls": [
         "gm_HandleWunder",
         "d2_RunGegenspionageDialog"
@@ -304,7 +304,7 @@
       "to": "run-or",
       "guard": "mode == 3",
       "doc": "The player or AI triggers the action; its dialog opens.",
-      "src": "gm_HandleUnterschlagungPrivilege:21",
+      "src": "prva_UniqueUnterschlagung:21",
       "calls": [
         "d2_ShowGesetzDialog",
         "d2_RunUnterschlagungDialog",
@@ -321,7 +321,7 @@
       ],
       "returns": "2",
       "doc": "A list query: the privilege is available.",
-      "src": "gm_HandleUnterschlagungPrivilege:23"
+      "src": "prva_UniqueUnterschlagung:23"
     },
     {
       "from": "proxy-check",
@@ -332,7 +332,7 @@
       ],
       "returns": "1",
       "doc": "The person is blackmailing nobody, or no proxy is given.",
-      "src": "gm_HandleUnterschlagungPrivilege:26"
+      "src": "prva_UniqueUnterschlagung:26"
     },
     {
       "from": "proxy-check",
@@ -343,7 +343,7 @@
       ],
       "returns": "1",
       "doc": "The proxy does not hold the office, or the proxy already used the privilege this round.",
-      "src": "gm_HandleUnterschlagungPrivilege:29",
+      "src": "prva_UniqueUnterschlagung:29",
       "calls": [
         "gm_FindLawByKindAndSub"
       ]
@@ -353,7 +353,7 @@
       "to": "run-fixed",
       "guard": "mode == 4 && fixed",
       "doc": "The action is triggered in the name of the proxy office.",
-      "src": "gm_HandleWunderPrivilege:29",
+      "src": "prvc_WunderWirken:29",
       "calls": [
         "gm_HandleWunder",
         "d2_RunGegenspionageDialog"
@@ -364,7 +364,7 @@
       "to": "run-or",
       "guard": "mode == 4",
       "doc": "The action dialog opens in the name of the proxy office.",
-      "src": "gm_HandleUnterschlagungPrivilege:36",
+      "src": "prva_UniqueUnterschlagung:36",
       "calls": [
         "d2_ShowGesetzDialog",
         "d2_RunUnterschlagungDialog",
@@ -384,7 +384,7 @@
       ],
       "returns": "10",
       "doc": "A list query: the privilege is available through the proxy (code 10), and the local player gets its name.",
-      "src": "gm_HandleUnterschlagungPrivilege:41"
+      "src": "prva_UniqueUnterschlagung:41"
     },
     {
       "from": "run-or",
@@ -394,7 +394,7 @@
         "ret = run_ret | 2"
       ],
       "doc": "The dialog closed; its result bits are added to available (2).",
-      "src": "gm_HandleUnterschlagungPrivilege:23"
+      "src": "prva_UniqueUnterschlagung:23"
     },
     {
       "from": "run-or",
@@ -403,7 +403,7 @@
         "ret = run_ret | 10"
       ],
       "doc": "The dialog closed; its result bits are added to available through proxy (10).",
-      "src": "gm_HandleUnterschlagungPrivilege:41"
+      "src": "prva_UniqueUnterschlagung:41"
     },
     {
       "from": "run-fixed",
@@ -414,7 +414,7 @@
       ],
       "returns": "2",
       "doc": "The action ran for the own office; the answer is always available (2).",
-      "src": "gm_HandleWunderPrivilege:19"
+      "src": "prvc_WunderWirken:19"
     },
     {
       "from": "run-fixed",
@@ -424,14 +424,14 @@
       ],
       "returns": "10",
       "doc": "The action ran through the proxy; the answer is always 10.",
-      "src": "gm_HandleWunderPrivilege:30"
+      "src": "prvc_WunderWirken:30"
     }
   ],
   "notes": [
-    "Transitions cite gm_HandleUnterschlagungPrivilege (merged result) and gm_HandleWunderPrivilege (fixed answer) as representative bodies.",
-    "Per handler: 19 gm_HandlePrimaryLawPrivilege needs office class +0x166 nonzero and gm_FindLawByKindAndSub(entity, 1); use flag 0x80000 of +0x1c8; stores the law id in request[1], sets request + 0x214 to 1 and runs d2_ShowGesetzDialog (Gesetz: law). 20 gm_HandleSecondaryLawPrivilege is the same with law kind 2, use flag 0x100000 and request + 0x214 set to 2. 33 gm_HandleUnterschlagungPrivilege needs +0x166 equal to 0x0e; use flag 0x400000 of +0x1c8; runs d2_RunUnterschlagungDialog. 36 gm_HandleSeniorGegenspionagePrivilege needs +0x166 in 0x0f, 0x15, 0x1b; no use flag; runs d2_RunGegenspionageDialog; fixed answers 2 and 10. 45 gm_HandleWunderPrivilege needs +0x166 equal to 0x1a; no use flag; runs gm_HandleWunder; fixed answers. 49 gm_HandleOfficeSupportPrivilege needs flag 0x800 of +0x1cc; use flag 0x80000 of +0x1cc; runs amt_HandleOfficeSupport.",
+    "Transitions cite prva_UniqueUnterschlagung (merged result) and prvc_WunderWirken (fixed answer) as representative bodies.",
+    "Per handler: 19 prvc_Gesetz1 needs office class +0x166 nonzero and gm_FindLawByKindAndSub(entity, 1); use flag 0x80000 of +0x1c8; stores the law id in request[1], sets request + 0x214 to 1 and runs d2_ShowGesetzDialog (Gesetz: law). 20 prvc_Gesetz2 is the same with law kind 2, use flag 0x100000 and request + 0x214 set to 2. 33 prva_UniqueUnterschlagung needs +0x166 equal to 0x0e; use flag 0x400000 of +0x1c8; runs d2_RunUnterschlagungDialog. 36 prvc_SesselVertauschen needs +0x166 in 0x0f, 0x15, 0x1b; no use flag; runs d2_RunGegenspionageDialog; fixed answers 2 and 10. 45 prvc_WunderWirken needs +0x166 equal to 0x1a; no use flag; runs gm_HandleWunder; fixed answers. 49 gm_HandleOfficeSupportPrivilege needs flag 0x800 of +0x1cc; use flag 0x80000 of +0x1cc; runs amt_HandleOfficeSupport.",
     "53 gm_HandleVerhoerPrivilege and 55 gm_HandleVerhoerMode2Privilege accept only modes 1 and 3. They return 1 when flag 0x100 of +0x1c8 is set, need flag 0x200 (53) or 0x400 (55) of +0x1cc, use flag 0x40000 of +0x1c8, and run d2_OpenVerhoerDialog (53) or gm_HandleVerhoerMode2 (55).",
-    "The order of the label write and the requirement test differs: the two law handlers, gm_HandleOfficeSupportPrivilege and both Verhoer handlers write the label after the requirement test, gm_HandleUnterschlagungPrivilege, gm_HandleSeniorGegenspionagePrivilege and gm_HandleWunderPrivilege before it, so for the local player those three also fill the label when they return 1 for a missing office. The law handlers write the law name with gm_FormatLawName. The machine writes the label on entry to the own office branch.",
+    "The order of the label write and the requirement test differs: the two law handlers, gm_HandleOfficeSupportPrivilege and both Verhoer handlers write the label after the requirement test, prva_UniqueUnterschlagung, prvc_SesselVertauschen and prvc_WunderWirken before it, so for the local player those three also fill the label when they return 1 for a missing office. The law handlers write the law name with gm_FormatLawName. The machine writes the label on entry to the own office branch.",
     "The use flags 0x80000, 0x100000 and 0x400000 of +0x1c8 and 0x80000 of +0x1cc are cleared for every entity by gm_RunRoundUpdate (see round-entity-flag-reset). They are set on the privilege holder when the privilege is used: 0x80000 (law kind 1) or 0x100000 (law kind 2) by d2_ShowGesetzDialog after a law change (d2_ShowGesetzDialog:30-56,131; GoldTL 0x005d658c, 0x005d659f, 0x005d6638, 0x005d68e6), 0x400000 by d2_RunUnterschlagungDialog (d2_RunUnterschlagungDialog:34,48; GoldTL 0x005d6d27, 0x005d6ddb), and 0x80000 of +0x1cc by amt_ApplyOfficeSupportEffect:34 (GoldTL 0x005dab30, RELOC).",
     "privilege-request documents the generic flow of the other office privilege handlers; the meaning of flag 0x200 and of the proxy is taken from there."
   ]

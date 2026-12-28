@@ -6892,7 +6892,7 @@ int d2_ShowTxt(short, short, char*, int);
 #endif
 #if defined(REBREW_GOLDDETL)
 struct DLG_69_Query;
-int gm_CheckPrivilege(int, char*, struct DLG_69_Query*);
+int prv_EvalPriv(int, char*, struct DLG_69_Query*);
 #endif
 
 #if defined(REBREW_GOLDDETL) || defined(REBREW_GOLD)
@@ -7470,7 +7470,7 @@ int gm_CanCourtEntity(int actorId, int targetId)
 
 #if !defined(REBREW_GOLDDETL)
 struct DLG_69_Query;
-int gm_CheckPrivilege(int, char*, struct DLG_69_Query*);
+int prv_EvalPriv(int, char*, struct DLG_69_Query*);
 #endif
 
 /* ADDRESS: GOLDTL 0x005d2a40 */
@@ -7530,7 +7530,7 @@ int gm_CalcWerbungSteps(int actorId, int targetId)
 		tmp = ((unsigned char*) obj2)[0x80 + i];
 		steps += (float) tmp * 0.0039682542f;
 	}
-	flag = gm_CheckPrivilege(16, (char*) obj1, (struct DLG_69_Query*) buf);
+	flag = prv_EvalPriv(16, (char*) obj1, (struct DLG_69_Query*) buf);
 	if ((flag & 2) != 0) {
 		steps *= 0.5f;
 	}
@@ -8831,8 +8831,8 @@ void d2_RunCompareDialog(void)
 }
 #endif
 
-int gm_CheckPrivilege(int, char*, DLG_69_Query*);
-void d2_ShowPrivilegMessage(char*, int, int);
+int prv_EvalPriv(int, char*, DLG_69_Query*);
+void prv_Panel(char*, int, int);
 /* ADDRESS: GOLDTL 0x005d4a20 */
 /* ADDRESS: GOLDDETL 0x005b6280 */
 /* ADDRESS: GOLD 0x005c8790 */
@@ -8862,7 +8862,7 @@ void d2_ShowPrivilegien(void)
 	mode = 2;
 	ptr = 0;
 	if (((DLG_69_House*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[gm_LocalPlayerSlot].f1b1 != 0) {
-		d2_ShowPrivilegMessage((*(char**) ((char*) txt_TextTable.txt_TextEntries + 0x737c)), 0, 0x657c7);
+		prv_Panel((*(char**) ((char*) txt_TextTable.txt_TextEntries + 0x737c)), 0, 0x657c7);
 		return;
 	}
 	if (!d2_TutorialAllowsFlag(2)) {
@@ -8914,7 +8914,7 @@ void d2_ShowPrivilegien(void)
 				q.kind = 2;
 			}
 			for (i = 0; i < 0x3a; i++) {
-				r = gm_CheckPrivilege(
+				r = prv_EvalPriv(
 					i,
 					(char*) &((DLG_69_House*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[gm_LocalPlayerSlot],
 					&q
@@ -8962,7 +8962,7 @@ void d2_ShowPrivilegien(void)
 				q.kind = mode == 2 ? 1 : 2;
 				for (i = 0; i < 0x3a; i++) {
 					keys[i] = -1;
-					r = gm_CheckPrivilege(
+					r = prv_EvalPriv(
 						i,
 						(char*) &((DLG_69_House*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[gm_LocalPlayerSlot],
 						&q
@@ -9009,7 +9009,7 @@ void d2_ShowPrivilegien(void)
 					if (d2_CurrentElementId == keys[i]) {
 						d2_SetFormVisibility((int) dlg, 0);
 						q.kind = mode == 2 ? 3 : 4;
-						r = gm_CheckPrivilege(
+						r = prv_EvalPriv(
 							i,
 							(char*) &(
 								(DLG_69_House*) ((char*) spiel_ActorSlots.gm_EntitySlotTable)
@@ -12376,7 +12376,7 @@ int d2_RunBeweiseDetailsTrialDialog(char* actor, char* target)
 	memset(q, 0, sizeof(q));
 	q[0] = 1;
 	d2_SetForm((int) dlg, 3);
-	if (gm_CheckPrivilege(0x16, (char*) other, (DLG_69_Query*) q) & 2) {
+	if (prv_EvalPriv(0x16, (char*) other, (DLG_69_Query*) q) & 2) {
 		io_Text((char*) (0x174a));
 	}
 	else {
@@ -12727,7 +12727,7 @@ int d2_RunBeweiseDetailsAltTrialDialog(unsigned short* viewer, unsigned short* s
 	q[0] = 1;
 	d2_SetForm((int) dlg, 3);
 	sel = d2_GetWindowListItem(dlg, 3, io_Text((char*) (0x1745)));
-	if ((gm_CheckPrivilege(0x16, (char*) subject, (DLG_69_Query*) q) & 2) != 0 || flag == 0) {
+	if ((prv_EvalPriv(0x16, (char*) subject, (DLG_69_Query*) q) & 2) != 0 || flag == 0) {
 		d2_SetElementEnabled(sel, 0);
 	}
 	d2_MouseInputTables.d2_DialogButtonAction = -1;

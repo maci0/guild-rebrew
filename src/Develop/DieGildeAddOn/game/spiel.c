@@ -147,7 +147,7 @@ void hp_AddProdSetting(char* building);
 void hp_RemoveProdEntry(int building_key);
 void io_sprintf(char*, int, ...);
 void* ahm_GetWorkshopOwner(unsigned char* e);
-int gm_CheckPrivilege(int, unsigned short*, unsigned int*);
+int prv_EvalPriv(int, unsigned short*, unsigned int*);
 int gm_CollectPaymentOrLiquidate(int receiverId, char* ownerEntity, int requestedAmount, char* outLog);
 float amt_CalcOfficeFavor(void*, void*, int, unsigned int);
 void cm_RequestCopyEntityData(int targetId, int sourceId, int value, int mode);
@@ -14691,10 +14691,10 @@ unsigned int gm_GenerateLoanOffers(
 			memset(privilege_context, 0, 0x220);
 			wealth_limit = 0.3f;
 			privilege_context[0] = 1;
-			if (gm_CheckPrivilege(0xf, borrower, privilege_context) & 2) {
+			if (prv_EvalPriv(0xf, borrower, privilege_context) & 2) {
 				wealth_limit = 0.6f;
 			}
-			else if (gm_CheckPrivilege(0xb, borrower, privilege_context) & 2) {
+			else if (prv_EvalPriv(0xb, borrower, privilege_context) & 2) {
 				/* Preserve the native 0x3ee66667 coefficient. */
 				wealth_limit = 0.45000002f;
 			}

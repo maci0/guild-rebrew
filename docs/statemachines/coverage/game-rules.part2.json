@@ -80,17 +80,17 @@
     "machine": "entity-turn-event-handlers-2d-44"
   },
   {
-    "functions": ["gm_HandleOffice0x0bPrivilege"],
+    "functions": ["prvc_Pachtanteil"],
     "verdict": "part-of",
     "machine": "privilege-info-handler"
   },
   {
-    "functions": ["gm_HandleOfficeAppealPrivilege"],
+    "functions": ["prvc_BilligeNiedertracht"],
     "verdict": "part-of",
     "machine": "privilege-info-handler"
   },
   {
-    "functions": ["gm_HandleOfficeIncomePrivilege"],
+    "functions": ["prvc_Amtseinkommen"],
     "verdict": "part-of",
     "machine": "privilege-info-handler"
   },
@@ -105,17 +105,17 @@
     "machine": "entity-turn-event-handlers-2d-44"
   },
   {
-    "functions": ["gm_HandlePrimaryLawPrivilege"],
+    "functions": ["prvc_Gesetz1"],
     "verdict": "part-of",
     "machine": "privilege-action-handler"
   },
   {
-    "functions": ["gm_HandlePrivilege24"],
+    "functions": ["prvc_BilligesKampfTraining"],
     "verdict": "part-of",
     "machine": "privilege-info-handler"
   },
   {
-    "functions": ["gm_HandlePrivilege25"],
+    "functions": ["prvc_BilligesRhetorikTraining"],
     "verdict": "part-of",
     "machine": "privilege-info-handler"
   },
@@ -130,12 +130,12 @@
     "machine": "privilege-info-handler"
   },
   {
-    "functions": ["gm_HandlePrivilegeSlot23"],
+    "functions": ["prvc_BilligesNachtUndNebelTraining"],
     "verdict": "part-of",
     "machine": "privilege-info-handler"
   },
   {
-    "functions": ["gm_HandlePrivilegeSlot32"],
+    "functions": ["prvc_BilligesBauen"],
     "verdict": "part-of",
     "machine": "privilege-info-handler"
   },
@@ -145,7 +145,7 @@
     "machine": "privilege-info-handler"
   },
   {
-    "functions": ["gm_HandleRank5DomizilPrivilege"],
+    "functions": ["prvc_WohnsitzPalazzo"],
     "verdict": "part-of",
     "machine": "privilege-info-handler"
   },
@@ -160,37 +160,37 @@
     "machine": "privilege-info-handler"
   },
   {
-    "functions": ["gm_HandleRankBelow3Privilege"],
+    "functions": ["prvc_WohnsitzHaus"],
     "verdict": "part-of",
     "machine": "privilege-info-handler"
   },
   {
-    "functions": ["gm_HandleResidence3Privilege"],
+    "functions": ["prvc_WohnsitzVilla"],
     "verdict": "part-of",
     "machine": "privilege-info-handler"
   },
   {
-    "functions": ["gm_HandleSecondaryLawPrivilege"],
+    "functions": ["prvc_Gesetz2"],
     "verdict": "part-of",
     "machine": "privilege-action-handler"
   },
   {
-    "functions": ["gm_HandleSeniorGegenspionagePrivilege"],
+    "functions": ["prvc_SesselVertauschen"],
     "verdict": "part-of",
     "machine": "privilege-action-handler"
   },
   {
-    "functions": ["gm_HandleSkill3Rank4Privilege"],
+    "functions": ["prvc_Leibwarchter_1"],
     "verdict": "part-of",
     "machine": "privilege-info-handler"
   },
   {
-    "functions": ["gm_HandleSkill3Rank5Privilege"],
+    "functions": ["prvc_Leibwarchter_2"],
     "verdict": "part-of",
     "machine": "privilege-info-handler"
   },
   {
-    "functions": ["gm_HandleSpionageDurationPrivilege"],
+    "functions": ["prvc_SpitzelMeister"],
     "verdict": "part-of",
     "machine": "privilege-info-handler"
   },
@@ -205,12 +205,12 @@
     "machine": "entity-turn-event-handlers-2d-44"
   },
   {
-    "functions": ["gm_HandleTrialImmunityPrivilege"],
+    "functions": ["prvc_Immunitaet"],
     "verdict": "part-of",
     "machine": "privilege-info-handler"
   },
   {
-    "functions": ["gm_HandleUnterschlagungPrivilege"],
+    "functions": ["prva_UniqueUnterschlagung"],
     "verdict": "machine",
     "machine": "privilege-action-handler"
   },
@@ -240,7 +240,7 @@
     "machine": "wunder-action"
   },
   {
-    "functions": ["gm_HandleWunderPrivilege"],
+    "functions": ["prvc_WunderWirken"],
     "verdict": "part-of",
     "machine": "privilege-action-handler"
   },

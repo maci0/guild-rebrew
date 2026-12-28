@@ -225911,11 +225911,11 @@ updated_by = "test"
 ["GOLD.0x004f4e20"]
 size = 251
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandleCourtshipCommand"
-symbol = "_gm_HandleCourtshipCommand"
+name = "prvc_Werbung"
+symbol = "_prvc_Werbung"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleCourtshipCommand.c"
@@ -226017,11 +226017,11 @@ updated_by = "test"
 ["GOLD.0x004f4f20"]
 size = 201
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandleRankBelow3Privilege"
-symbol = "_gm_HandleRankBelow3Privilege"
+name = "prvc_WohnsitzHaus"
+symbol = "_prvc_WohnsitzHaus"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleRankBelow3Privilege.c"
@@ -226123,12 +226123,12 @@ updated_by = "test"
 ["GOLD.0x004f4ff0"]
 size = 123
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-symbol = "_gm_HandleChooseProfessionCommand"
+symbol = "_prvc_BerufWechseln"
 kind = "FUNCTION"
-name = "gm_HandleChooseProfessionCommand"
+name = "prvc_BerufWechseln"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleChooseProfessionCommand.c"
 
@@ -226157,12 +226157,12 @@ measured_at = "2026-12-27T14:12:28+00:00"
 ["GOLD.0x004f5070"]
 size = 119
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-symbol = "_he_HandleMedicusRequest"
+symbol = "_prvc_Medicus"
 kind = "FUNCTION"
-name = "he_HandleMedicusRequest"
+name = "prvc_Medicus"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_HandleMedicusRequest.c"
 
@@ -226191,12 +226191,12 @@ measured_at = "2026-12-27T14:12:28+00:00"
 ["GOLD.0x004f50f0"]
 size = 153
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-symbol = "_he_HandleBeweiseSichtenRequest"
+symbol = "_prvc_AnklageErheben"
 kind = "FUNCTION"
-name = "he_HandleBeweiseSichtenRequest"
+name = "prvc_AnklageErheben"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_HandleBeweiseSichtenRequest.c"
 
@@ -226237,12 +226237,12 @@ updated_by = "test"
 ["GOLD.0x004f5190"]
 size = 104
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-symbol = "_he_HandleErpressungRequest"
+symbol = "_prvc_Erpressung"
 kind = "FUNCTION"
-name = "he_HandleErpressungRequest"
+name = "prvc_Erpressung"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_HandleErpressungRequest.c"
 
@@ -226271,12 +226271,12 @@ measured_at = "2026-12-27T14:12:28+00:00"
 ["GOLD.0x004f5200"]
 size = 210
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-symbol = "_gm_CheckPrivRank3Building"
+symbol = "_prvc_WohnsitzBuergerhaus"
 kind = "FUNCTION"
-name = "gm_CheckPrivRank3Building"
+name = "prvc_WohnsitzBuergerhaus"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_CheckPrivRank3Building.c"
 
@@ -226305,12 +226305,12 @@ measured_at = "2026-12-27T14:12:28+00:00"
 ["GOLD.0x004f52e0"]
 size = 102
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-symbol = "_gm_HandleIntimidationPrivilege"
+symbol = "_prvc_FurchtEinfloessen"
 kind = "FUNCTION"
-name = "gm_HandleIntimidationPrivilege"
+name = "prvc_FurchtEinfloessen"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleIntimidationPrivilege.c"
 
@@ -226339,12 +226339,12 @@ measured_at = "2026-12-27T14:12:28+00:00"
 ["GOLD.0x004f5350"]
 size = 107
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-symbol = "_gm_HandleDuelChallengeCommand"
+symbol = "_prvc_Beleidigung"
 kind = "FUNCTION"
-name = "gm_HandleDuelChallengeCommand"
+name = "prvc_Beleidigung"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleDuelChallengeCommand.c"
 
@@ -226373,12 +226373,12 @@ measured_at = "2026-12-27T14:12:28+00:00"
 ["GOLD.0x004f53c0"]
 size = 210
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-symbol = "_gm_HandleResidence3Privilege"
+symbol = "_prvc_WohnsitzVilla"
 kind = "FUNCTION"
-name = "gm_HandleResidence3Privilege"
+name = "prvc_WohnsitzVilla"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleResidence3Privilege.c"
 
@@ -226407,12 +226407,12 @@ measured_at = "2026-12-27T14:12:28+00:00"
 ["GOLD.0x004f54a0"]
 size = 210
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-symbol = "_gm_HandleSkill3Rank4Privilege"
+symbol = "_prvc_Leibwarchter_1"
 kind = "FUNCTION"
-name = "gm_HandleSkill3Rank4Privilege"
+name = "prvc_Leibwarchter_1"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleSkill3Rank4Privilege.c"
 
@@ -226441,12 +226441,12 @@ measured_at = "2026-12-27T14:12:28+00:00"
 ["GOLD.0x004f5580"]
 size = 212
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-symbol = "_gm_CheckPrivRank4Credit"
+symbol = "_prvc_KreditwuerdigkeitPlus50"
 kind = "FUNCTION"
-name = "gm_CheckPrivRank4Credit"
+name = "prvc_KreditwuerdigkeitPlus50"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_CheckPrivRank4Credit.c"
 
@@ -226475,12 +226475,12 @@ measured_at = "2026-12-27T14:12:28+00:00"
 ["GOLD.0x004f5660"]
 size = 196
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-symbol = "_gm_HandleRank5DomizilPrivilege"
+symbol = "_prvc_WohnsitzPalazzo"
 kind = "FUNCTION"
-name = "gm_HandleRank5DomizilPrivilege"
+name = "prvc_WohnsitzPalazzo"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleRank5DomizilPrivilege.c"
 
@@ -226509,12 +226509,12 @@ measured_at = "2026-12-27T14:12:28+00:00"
 ["GOLD.0x004f5730"]
 size = 196
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-symbol = "_gm_HandleSkill3Rank5Privilege"
+symbol = "_prvc_Leibwarchter_2"
 kind = "FUNCTION"
-name = "gm_HandleSkill3Rank5Privilege"
+name = "prvc_Leibwarchter_2"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleSkill3Rank5Privilege.c"
 
@@ -226543,12 +226543,12 @@ measured_at = "2026-12-27T14:12:28+00:00"
 ["GOLD.0x004f5800"]
 size = 216
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-symbol = "_he_HandleDivorceRequest"
+symbol = "_prvc_Scheidung"
 kind = "FUNCTION"
-name = "he_HandleDivorceRequest"
+name = "prvc_Scheidung"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_HandleDivorceRequest.c"
 
@@ -226577,12 +226577,12 @@ measured_at = "2026-12-27T14:12:28+00:00"
 ["GOLD.0x004f58e0"]
 size = 195
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-symbol = "_gm_HandleLoanCapRank6Privilege"
+symbol = "_prvc_KreditwuerdigkeitPlus100"
 kind = "FUNCTION"
-name = "gm_HandleLoanCapRank6Privilege"
+name = "prvc_KreditwuerdigkeitPlus100"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleLoanCapRank6Privilege.c"
 
@@ -226611,12 +226611,12 @@ measured_at = "2026-12-27T14:12:28+00:00"
 ["GOLD.0x004f59b0"]
 size = 195
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-symbol = "_gm_CheckPrivRank6Courtship"
+symbol = "_prvc_GeringereWerbungsdauer"
 kind = "FUNCTION"
-name = "gm_CheckPrivRank6Courtship"
+name = "prvc_GeringereWerbungsdauer"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_CheckPrivRank6Courtship.c"
 
@@ -226645,11 +226645,11 @@ measured_at = "2026-12-27T14:12:28+00:00"
 ["GOLD.0x004f5a80"]
 size = 421
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandleOfficeIncomePrivilege"
-symbol = "_gm_HandleOfficeIncomePrivilege"
+name = "prvc_Amtseinkommen"
+symbol = "_prvc_Amtseinkommen"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleOfficeIncomePrivilege.c"
@@ -226756,11 +226756,11 @@ kind = "FUNCTION"
 ["GOLD.0x004f5c30"]
 size = 286
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandleAbsetzenPrivilege"
-symbol = "_gm_HandleAbsetzenPrivilege"
+name = "prvc_AbsetzungBeantragen"
+symbol = "_prvc_AbsetzungBeantragen"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleAbsetzenPrivilege.c"
@@ -226855,12 +226855,12 @@ kind = "FUNCTION"
 ["GOLD.0x004f5d50"]
 size = 418
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandlePrimaryLawPrivilege"
+name = "prvc_Gesetz1"
 kind = "FUNCTION"
-symbol = "_gm_HandlePrimaryLawPrivilege"
+symbol = "_prvc_Gesetz1"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandlePrimaryLawPrivilege.c"
 
@@ -226889,11 +226889,11 @@ measured_at = "2026-12-27T14:12:28+00:00"
 ["GOLD.0x004f5f00"]
 size = 418
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandleSecondaryLawPrivilege"
-symbol = "_gm_HandleSecondaryLawPrivilege"
+name = "prvc_Gesetz2"
+symbol = "_prvc_Gesetz2"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleSecondaryLawPrivilege.c"
@@ -226994,12 +226994,12 @@ kind = "FUNCTION"
 ["GOLD.0x004f60b0"]
 size = 208
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-symbol = "_gm_HandleOffice0x0bPrivilege"
+symbol = "_prvc_Pachtanteil"
 kind = "FUNCTION"
-name = "gm_HandleOffice0x0bPrivilege"
+name = "prvc_Pachtanteil"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleOffice0x0bPrivilege.c"
 
@@ -227028,12 +227028,12 @@ measured_at = "2026-12-27T14:12:28+00:00"
 ["GOLD.0x004f6180"]
 size = 236
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandleTrialImmunityPrivilege"
+name = "prvc_Immunitaet"
 kind = "FUNCTION"
-symbol = "_gm_HandleTrialImmunityPrivilege"
+symbol = "_prvc_Immunitaet"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleTrialImmunityPrivilege.c"
 
@@ -227062,11 +227062,11 @@ measured_at = "2026-12-27T14:12:28+00:00"
 ["GOLD.0x004f6270"]
 size = 208
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandlePrivilegeSlot23"
-symbol = "_gm_HandlePrivilegeSlot23"
+name = "prvc_BilligesNachtUndNebelTraining"
+symbol = "_prvc_BilligesNachtUndNebelTraining"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandlePrivilegeSlot23.c"
@@ -227168,11 +227168,11 @@ updated_by = "test"
 ["GOLD.0x004f6340"]
 size = 208
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandlePrivilege24"
-symbol = "_gm_HandlePrivilege24"
+name = "prvc_BilligesKampfTraining"
+symbol = "_prvc_BilligesKampfTraining"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandlePrivilege24.c"
@@ -227217,11 +227217,11 @@ measured_at = "2026-12-27T14:12:28+00:00"
 ["GOLD.0x004f6410"]
 size = 208
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandlePrivilege25"
-symbol = "_gm_HandlePrivilege25"
+name = "prvc_BilligesRhetorikTraining"
+symbol = "_prvc_BilligesRhetorikTraining"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandlePrivilege25.c"
@@ -227266,11 +227266,11 @@ measured_at = "2026-12-27T14:12:28+00:00"
 ["GOLD.0x004f64e0"]
 size = 224
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandleImperialRankPrivilege"
-symbol = "_gm_HandleImperialRankPrivilege"
+name = "prvc_BilligesHandwerkskunstTraining"
+symbol = "_prvc_BilligesHandwerkskunstTraining"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleImperialRankPrivilege.c"
@@ -227315,11 +227315,11 @@ measured_at = "2026-12-27T14:12:28+00:00"
 ["GOLD.0x004f65c0"]
 size = 231
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandleOfficeAppealPrivilege"
-symbol = "_gm_HandleOfficeAppealPrivilege"
+name = "prvc_BilligeNiedertracht"
+symbol = "_prvc_BilligeNiedertracht"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleOfficeAppealPrivilege.c"
@@ -227364,11 +227364,11 @@ measured_at = "2026-12-27T14:12:28+00:00"
 ["GOLD.0x004f66b0"]
 size = 257
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandleBecircenPrivilege"
-symbol = "_gm_HandleBecircenPrivilege"
+name = "prvc_Becircen"
+symbol = "_prvc_Becircen"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleBecircenPrivilege.c"
@@ -227463,11 +227463,11 @@ kind = "FUNCTION"
 ["GOLD.0x004f67c0"]
 size = 266
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandleGegenspionagePrivilege"
-symbol = "_gm_HandleGegenspionagePrivilege"
+name = "prvc_Gegenspionage"
+symbol = "_prvc_Gegenspionage"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleGegenspionagePrivilege.c"
@@ -227562,11 +227562,11 @@ kind = "FUNCTION"
 ["GOLD.0x004f68d0"]
 size = 208
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandleKerkermeisterPrivilege"
-symbol = "_gm_HandleKerkermeisterPrivilege"
+name = "prvc_FolterVortaeuschen"
+symbol = "_prvc_FolterVortaeuschen"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleKerkermeisterPrivilege.c"
@@ -227668,11 +227668,11 @@ updated_by = "test"
 ["GOLD.0x004f69a0"]
 size = 208
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandleKerkermeisterSecondaryPrivilege"
-symbol = "_gm_HandleKerkermeisterSecondaryPrivilege"
+name = "prvc_VorzeitigeEntlassung"
+symbol = "_prvc_VorzeitigeEntlassung"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleKerkermeisterSecondaryPrivilege.c"
@@ -227751,11 +227751,11 @@ kind = "FUNCTION"
 ["GOLD.0x004f6a70"]
 size = 203
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-symbol = "_gm_HandlePrivilegeSlot32"
-name = "gm_HandlePrivilegeSlot32"
+symbol = "_prvc_BilligesBauen"
+name = "prvc_BilligesBauen"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandlePrivilegeSlot32.c"
@@ -227785,11 +227785,11 @@ measured_at = "2026-12-27T14:12:28+00:00"
 ["GOLD.0x004f6b40"]
 size = 282
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandleUnterschlagungPrivilege"
-symbol = "_gm_HandleUnterschlagungPrivilege"
+name = "prva_UniqueUnterschlagung"
+symbol = "_prva_UniqueUnterschlagung"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleUnterschlagungPrivilege.c"
@@ -227890,12 +227890,12 @@ kind = "FUNCTION"
 ["GOLD.0x004f6c60"]
 size = 196
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-symbol = "_gm_HandleBaumeisterPrivilege"
+symbol = "_prvc_StaedischesBauen1"
 kind = "FUNCTION"
-name = "gm_HandleBaumeisterPrivilege"
+name = "prvc_StaedischesBauen1"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleBaumeisterPrivilege.c"
 
@@ -227924,12 +227924,12 @@ measured_at = "2026-12-27T14:12:28+00:00"
 ["GOLD.0x004f6d30"]
 size = 196
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-symbol = "_gm_HandleBuergermeisterPrivilege"
+symbol = "_prvc_StaedischesBauen2"
 kind = "FUNCTION"
-name = "gm_HandleBuergermeisterPrivilege"
+name = "prvc_StaedischesBauen2"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleBuergermeisterPrivilege.c"
 
@@ -227958,11 +227958,11 @@ measured_at = "2026-12-27T14:12:28+00:00"
 ["GOLD.0x004f6e00"]
 size = 257
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandleSeniorGegenspionagePrivilege"
-symbol = "_gm_HandleSeniorGegenspionagePrivilege"
+name = "prvc_SesselVertauschen"
+symbol = "_prvc_SesselVertauschen"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleSeniorGegenspionagePrivilege.c"
@@ -228057,11 +228057,11 @@ kind = "FUNCTION"
 ["GOLD.0x004f6f10"]
 size = 236
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandleIncitingHatredPrivilege"
-symbol = "_gm_HandleIncitingHatredPrivilege"
+name = "prvc_HassErzeugen"
+symbol = "_prvc_HassErzeugen"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleIncitingHatredPrivilege.c"
@@ -228157,12 +228157,12 @@ kind = "FUNCTION"
 ["GOLD.0x004f7000"]
 size = 226
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-symbol = "_gm_HandleSpionageDurationPrivilege"
+symbol = "_prvc_SpitzelMeister"
 kind = "FUNCTION"
-name = "gm_HandleSpionageDurationPrivilege"
+name = "prvc_SpitzelMeister"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleSpionageDurationPrivilege.c"
 
@@ -228191,11 +228191,11 @@ measured_at = "2026-12-27T14:12:28+00:00"
 ["GOLD.0x004f70f0"]
 size = 266
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandleDrainTargetApPrivilege"
-symbol = "_gm_HandleDrainTargetApPrivilege"
+name = "prvc_Verhoeren"
+symbol = "_prvc_Verhoeren"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleDrainTargetApPrivilege.c"
@@ -228290,11 +228290,11 @@ kind = "FUNCTION"
 ["GOLD.0x004f7200"]
 size = 244
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_ObjExpelWorker"
-symbol = "_gm_ObjExpelWorker"
+name = "prvc_ArbeiterAusweisen"
+symbol = "_prvc_ArbeiterAusweisen"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ObjExpelWorker.c"
@@ -228389,11 +228389,11 @@ kind = "FUNCTION"
 ["GOLD.0x004f7300"]
 size = 244
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_DispatchBekehrenAction"
-symbol = "_gm_DispatchBekehrenAction"
+name = "prvc_Bekehren"
+symbol = "_prvc_Bekehren"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_DispatchBekehrenAction.c"
@@ -228488,11 +228488,11 @@ kind = "FUNCTION"
 ["GOLD.0x004f7400"]
 size = 236
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandleFriedenStiftenPrivilege"
-symbol = "_gm_HandleFriedenStiftenPrivilege"
+name = "prvc_FriedenStiften"
+symbol = "_prvc_FriedenStiften"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleFriedenStiftenPrivilege.c"
@@ -228593,11 +228593,11 @@ kind = "FUNCTION"
 ["GOLD.0x004f74f0"]
 size = 236
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandleAbbittePrivilege"
-symbol = "_gm_HandleAbbittePrivilege"
+name = "prvc_AbbitteLeisten"
+symbol = "_prvc_AbbitteLeisten"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleAbbittePrivilege.c"
@@ -228704,11 +228704,11 @@ kind = "FUNCTION"
 ["GOLD.0x004f75e0"]
 size = 244
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_DispatchCourtTrialAction"
-symbol = "_gm_DispatchCourtTrialAction"
+name = "prvc_InquisitorBestellen"
+symbol = "_prvc_InquisitorBestellen"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_DispatchCourtTrialAction.c"
@@ -228803,11 +228803,11 @@ kind = "FUNCTION"
 ["GOLD.0x004f76e0"]
 size = 236
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandleWunderPrivilege"
-symbol = "_gm_HandleWunderPrivilege"
+name = "prvc_WunderWirken"
+symbol = "_prvc_WunderWirken"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleWunderPrivilege.c"
@@ -229727,12 +229727,12 @@ measured_at = "2026-12-27T14:12:28+00:00"
 ["GOLD.0x004f81c0"]
 size = 58
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-symbol = "_gm_CheckPrivilege"
+symbol = "_prv_EvalPriv"
 kind = "FUNCTION"
-name = "gm_CheckPrivilege"
+name = "prv_EvalPriv"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_CheckPrivilege.c"
 
@@ -229773,12 +229773,12 @@ updated_by = "test"
 ["GOLD.0x004f8200"]
 size = 153
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-symbol = "_d2_ShowPrivilegMessage"
+symbol = "_prv_Panel"
 kind = "FUNCTION"
-name = "d2_ShowPrivilegMessage"
+name = "prv_Panel"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ShowPrivilegMessage.c"
 
@@ -472811,12 +472811,12 @@ measured_at = "2026-12-26T17:05:13+00:00"
 ["GOLDDE.0x004f4e20"]
 size = 251
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandleCourtshipCommand"
+name = "prvc_Werbung"
 kind = "FUNCTION"
-symbol = "_gm_HandleCourtshipCommand"
+symbol = "_prvc_Werbung"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleCourtshipCommand.c"
 
@@ -472851,12 +472851,12 @@ updated_by = "test"
 ["GOLDDE.0x004f4f20"]
 size = 201
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandleRankBelow3Privilege"
+name = "prvc_WohnsitzHaus"
 kind = "FUNCTION"
-symbol = "_gm_HandleRankBelow3Privilege"
+symbol = "_prvc_WohnsitzHaus"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleRankBelow3Privilege.c"
 
@@ -472891,12 +472891,12 @@ updated_by = "test"
 ["GOLDDE.0x004f4ff0"]
 size = 123
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandleChooseProfessionCommand"
+name = "prvc_BerufWechseln"
 kind = "FUNCTION"
-symbol = "_gm_HandleChooseProfessionCommand"
+symbol = "_prvc_BerufWechseln"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleChooseProfessionCommand.c"
 
@@ -472925,12 +472925,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004f5070"]
 size = 119
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "he_HandleMedicusRequest"
+name = "prvc_Medicus"
 kind = "FUNCTION"
-symbol = "_he_HandleMedicusRequest"
+symbol = "_prvc_Medicus"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_HandleMedicusRequest.c"
 
@@ -472959,12 +472959,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004f50f0"]
 size = 153
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "he_HandleBeweiseSichtenRequest"
+name = "prvc_AnklageErheben"
 kind = "FUNCTION"
-symbol = "_he_HandleBeweiseSichtenRequest"
+symbol = "_prvc_AnklageErheben"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_HandleBeweiseSichtenRequest.c"
 
@@ -472993,12 +472993,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004f5190"]
 size = 104
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "he_HandleErpressungRequest"
+name = "prvc_Erpressung"
 kind = "FUNCTION"
-symbol = "_he_HandleErpressungRequest"
+symbol = "_prvc_Erpressung"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_HandleErpressungRequest.c"
 
@@ -473027,12 +473027,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004f5200"]
 size = 210
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_CheckPrivRank3Building"
+name = "prvc_WohnsitzBuergerhaus"
 kind = "FUNCTION"
-symbol = "_gm_CheckPrivRank3Building"
+symbol = "_prvc_WohnsitzBuergerhaus"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_CheckPrivRank3Building.c"
 
@@ -473061,12 +473061,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004f52e0"]
 size = 102
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandleIntimidationPrivilege"
+name = "prvc_FurchtEinfloessen"
 kind = "FUNCTION"
-symbol = "_gm_HandleIntimidationPrivilege"
+symbol = "_prvc_FurchtEinfloessen"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleIntimidationPrivilege.c"
 
@@ -473095,12 +473095,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004f5350"]
 size = 107
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandleDuelChallengeCommand"
+name = "prvc_Beleidigung"
 kind = "FUNCTION"
-symbol = "_gm_HandleDuelChallengeCommand"
+symbol = "_prvc_Beleidigung"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleDuelChallengeCommand.c"
 
@@ -473129,12 +473129,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004f53c0"]
 size = 210
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandleResidence3Privilege"
+name = "prvc_WohnsitzVilla"
 kind = "FUNCTION"
-symbol = "_gm_HandleResidence3Privilege"
+symbol = "_prvc_WohnsitzVilla"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleResidence3Privilege.c"
 
@@ -473163,12 +473163,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004f54a0"]
 size = 210
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandleSkill3Rank4Privilege"
+name = "prvc_Leibwarchter_1"
 kind = "FUNCTION"
-symbol = "_gm_HandleSkill3Rank4Privilege"
+symbol = "_prvc_Leibwarchter_1"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleSkill3Rank4Privilege.c"
 
@@ -473197,12 +473197,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004f5580"]
 size = 212
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_CheckPrivRank4Credit"
+name = "prvc_KreditwuerdigkeitPlus50"
 kind = "FUNCTION"
-symbol = "_gm_CheckPrivRank4Credit"
+symbol = "_prvc_KreditwuerdigkeitPlus50"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_CheckPrivRank4Credit.c"
 
@@ -473231,12 +473231,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004f5660"]
 size = 196
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandleRank5DomizilPrivilege"
+name = "prvc_WohnsitzPalazzo"
 kind = "FUNCTION"
-symbol = "_gm_HandleRank5DomizilPrivilege"
+symbol = "_prvc_WohnsitzPalazzo"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleRank5DomizilPrivilege.c"
 
@@ -473265,12 +473265,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004f5730"]
 size = 196
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandleSkill3Rank5Privilege"
+name = "prvc_Leibwarchter_2"
 kind = "FUNCTION"
-symbol = "_gm_HandleSkill3Rank5Privilege"
+symbol = "_prvc_Leibwarchter_2"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleSkill3Rank5Privilege.c"
 
@@ -473299,12 +473299,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004f5800"]
 size = 216
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "he_HandleDivorceRequest"
+name = "prvc_Scheidung"
 kind = "FUNCTION"
-symbol = "_he_HandleDivorceRequest"
+symbol = "_prvc_Scheidung"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_HandleDivorceRequest.c"
 
@@ -473333,12 +473333,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004f58e0"]
 size = 195
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandleLoanCapRank6Privilege"
+name = "prvc_KreditwuerdigkeitPlus100"
 kind = "FUNCTION"
-symbol = "_gm_HandleLoanCapRank6Privilege"
+symbol = "_prvc_KreditwuerdigkeitPlus100"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleLoanCapRank6Privilege.c"
 
@@ -473367,12 +473367,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004f59b0"]
 size = 195
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_CheckPrivRank6Courtship"
+name = "prvc_GeringereWerbungsdauer"
 kind = "FUNCTION"
-symbol = "_gm_CheckPrivRank6Courtship"
+symbol = "_prvc_GeringereWerbungsdauer"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_CheckPrivRank6Courtship.c"
 
@@ -473401,12 +473401,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004f5a80"]
 size = 421
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandleOfficeIncomePrivilege"
+name = "prvc_Amtseinkommen"
 kind = "FUNCTION"
-symbol = "_gm_HandleOfficeIncomePrivilege"
+symbol = "_prvc_Amtseinkommen"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleOfficeIncomePrivilege.c"
 
@@ -473435,12 +473435,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004f5c30"]
 size = 286
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandleAbsetzenPrivilege"
+name = "prvc_AbsetzungBeantragen"
 kind = "FUNCTION"
-symbol = "_gm_HandleAbsetzenPrivilege"
+symbol = "_prvc_AbsetzungBeantragen"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleAbsetzenPrivilege.c"
 
@@ -473469,12 +473469,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004f5d50"]
 size = 418
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandlePrimaryLawPrivilege"
+name = "prvc_Gesetz1"
 kind = "FUNCTION"
-symbol = "_gm_HandlePrimaryLawPrivilege"
+symbol = "_prvc_Gesetz1"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandlePrimaryLawPrivilege.c"
 
@@ -473503,12 +473503,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004f5f00"]
 size = 418
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandleSecondaryLawPrivilege"
+name = "prvc_Gesetz2"
 kind = "FUNCTION"
-symbol = "_gm_HandleSecondaryLawPrivilege"
+symbol = "_prvc_Gesetz2"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleSecondaryLawPrivilege.c"
 
@@ -473537,12 +473537,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004f60b0"]
 size = 208
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandleOffice0x0bPrivilege"
+name = "prvc_Pachtanteil"
 kind = "FUNCTION"
-symbol = "_gm_HandleOffice0x0bPrivilege"
+symbol = "_prvc_Pachtanteil"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleOffice0x0bPrivilege.c"
 
@@ -473571,12 +473571,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004f6180"]
 size = 236
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandleTrialImmunityPrivilege"
+name = "prvc_Immunitaet"
 kind = "FUNCTION"
-symbol = "_gm_HandleTrialImmunityPrivilege"
+symbol = "_prvc_Immunitaet"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleTrialImmunityPrivilege.c"
 
@@ -473605,12 +473605,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004f6270"]
 size = 208
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandlePrivilegeSlot23"
+name = "prvc_BilligesNachtUndNebelTraining"
 kind = "FUNCTION"
-symbol = "_gm_HandlePrivilegeSlot23"
+symbol = "_prvc_BilligesNachtUndNebelTraining"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandlePrivilegeSlot23.c"
 
@@ -473639,12 +473639,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004f6340"]
 size = 208
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandlePrivilege24"
+name = "prvc_BilligesKampfTraining"
 kind = "FUNCTION"
-symbol = "_gm_HandlePrivilege24"
+symbol = "_prvc_BilligesKampfTraining"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandlePrivilege24.c"
 
@@ -473673,12 +473673,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004f6410"]
 size = 208
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandlePrivilege25"
+name = "prvc_BilligesRhetorikTraining"
 kind = "FUNCTION"
-symbol = "_gm_HandlePrivilege25"
+symbol = "_prvc_BilligesRhetorikTraining"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandlePrivilege25.c"
 
@@ -473707,12 +473707,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004f64e0"]
 size = 224
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandleImperialRankPrivilege"
+name = "prvc_BilligesHandwerkskunstTraining"
 kind = "FUNCTION"
-symbol = "_gm_HandleImperialRankPrivilege"
+symbol = "_prvc_BilligesHandwerkskunstTraining"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleImperialRankPrivilege.c"
 
@@ -473741,12 +473741,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004f65c0"]
 size = 231
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandleOfficeAppealPrivilege"
+name = "prvc_BilligeNiedertracht"
 kind = "FUNCTION"
-symbol = "_gm_HandleOfficeAppealPrivilege"
+symbol = "_prvc_BilligeNiedertracht"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleOfficeAppealPrivilege.c"
 
@@ -473775,12 +473775,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004f66b0"]
 size = 257
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandleBecircenPrivilege"
+name = "prvc_Becircen"
 kind = "FUNCTION"
-symbol = "_gm_HandleBecircenPrivilege"
+symbol = "_prvc_Becircen"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleBecircenPrivilege.c"
 
@@ -473809,12 +473809,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004f67c0"]
 size = 266
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandleGegenspionagePrivilege"
+name = "prvc_Gegenspionage"
 kind = "FUNCTION"
-symbol = "_gm_HandleGegenspionagePrivilege"
+symbol = "_prvc_Gegenspionage"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleGegenspionagePrivilege.c"
 
@@ -473843,12 +473843,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004f68d0"]
 size = 208
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandleKerkermeisterPrivilege"
+name = "prvc_FolterVortaeuschen"
 kind = "FUNCTION"
-symbol = "_gm_HandleKerkermeisterPrivilege"
+symbol = "_prvc_FolterVortaeuschen"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleKerkermeisterPrivilege.c"
 
@@ -473877,12 +473877,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004f69a0"]
 size = 208
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandleKerkermeisterSecondaryPrivilege"
+name = "prvc_VorzeitigeEntlassung"
 kind = "FUNCTION"
-symbol = "_gm_HandleKerkermeisterSecondaryPrivilege"
+symbol = "_prvc_VorzeitigeEntlassung"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleKerkermeisterSecondaryPrivilege.c"
 
@@ -473911,12 +473911,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004f6a70"]
 size = 203
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandlePrivilegeSlot32"
+name = "prvc_BilligesBauen"
 kind = "FUNCTION"
-symbol = "_gm_HandlePrivilegeSlot32"
+symbol = "_prvc_BilligesBauen"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandlePrivilegeSlot32.c"
 
@@ -473945,12 +473945,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004f6b40"]
 size = 282
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandleUnterschlagungPrivilege"
+name = "prva_UniqueUnterschlagung"
 kind = "FUNCTION"
-symbol = "_gm_HandleUnterschlagungPrivilege"
+symbol = "_prva_UniqueUnterschlagung"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleUnterschlagungPrivilege.c"
 
@@ -473979,12 +473979,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004f6c60"]
 size = 196
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandleBaumeisterPrivilege"
+name = "prvc_StaedischesBauen1"
 kind = "FUNCTION"
-symbol = "_gm_HandleBaumeisterPrivilege"
+symbol = "_prvc_StaedischesBauen1"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleBaumeisterPrivilege.c"
 
@@ -474013,12 +474013,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004f6d30"]
 size = 196
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandleBuergermeisterPrivilege"
+name = "prvc_StaedischesBauen2"
 kind = "FUNCTION"
-symbol = "_gm_HandleBuergermeisterPrivilege"
+symbol = "_prvc_StaedischesBauen2"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleBuergermeisterPrivilege.c"
 
@@ -474047,12 +474047,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004f6e00"]
 size = 257
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandleSeniorGegenspionagePrivilege"
+name = "prvc_SesselVertauschen"
 kind = "FUNCTION"
-symbol = "_gm_HandleSeniorGegenspionagePrivilege"
+symbol = "_prvc_SesselVertauschen"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleSeniorGegenspionagePrivilege.c"
 
@@ -474081,12 +474081,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004f6f10"]
 size = 236
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandleIncitingHatredPrivilege"
+name = "prvc_HassErzeugen"
 kind = "FUNCTION"
-symbol = "_gm_HandleIncitingHatredPrivilege"
+symbol = "_prvc_HassErzeugen"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleIncitingHatredPrivilege.c"
 
@@ -474115,12 +474115,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004f7000"]
 size = 226
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandleSpionageDurationPrivilege"
+name = "prvc_SpitzelMeister"
 kind = "FUNCTION"
-symbol = "_gm_HandleSpionageDurationPrivilege"
+symbol = "_prvc_SpitzelMeister"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleSpionageDurationPrivilege.c"
 
@@ -474149,12 +474149,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004f70f0"]
 size = 266
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandleDrainTargetApPrivilege"
+name = "prvc_Verhoeren"
 kind = "FUNCTION"
-symbol = "_gm_HandleDrainTargetApPrivilege"
+symbol = "_prvc_Verhoeren"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleDrainTargetApPrivilege.c"
 
@@ -474183,12 +474183,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004f7200"]
 size = 244
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_ObjExpelWorker"
+name = "prvc_ArbeiterAusweisen"
 kind = "FUNCTION"
-symbol = "_gm_ObjExpelWorker"
+symbol = "_prvc_ArbeiterAusweisen"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ObjExpelWorker.c"
 
@@ -474217,12 +474217,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004f7300"]
 size = 244
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_DispatchBekehrenAction"
+name = "prvc_Bekehren"
 kind = "FUNCTION"
-symbol = "_gm_DispatchBekehrenAction"
+symbol = "_prvc_Bekehren"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_DispatchBekehrenAction.c"
 
@@ -474251,12 +474251,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004f7400"]
 size = 236
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandleFriedenStiftenPrivilege"
+name = "prvc_FriedenStiften"
 kind = "FUNCTION"
-symbol = "_gm_HandleFriedenStiftenPrivilege"
+symbol = "_prvc_FriedenStiften"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleFriedenStiftenPrivilege.c"
 
@@ -474285,12 +474285,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004f74f0"]
 size = 236
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandleAbbittePrivilege"
+name = "prvc_AbbitteLeisten"
 kind = "FUNCTION"
-symbol = "_gm_HandleAbbittePrivilege"
+symbol = "_prvc_AbbitteLeisten"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleAbbittePrivilege.c"
 
@@ -474319,12 +474319,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004f75e0"]
 size = 244
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_DispatchCourtTrialAction"
+name = "prvc_InquisitorBestellen"
 kind = "FUNCTION"
-symbol = "_gm_DispatchCourtTrialAction"
+symbol = "_prvc_InquisitorBestellen"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_DispatchCourtTrialAction.c"
 
@@ -474353,12 +474353,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004f76e0"]
 size = 236
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandleWunderPrivilege"
+name = "prvc_WunderWirken"
 kind = "FUNCTION"
-symbol = "_gm_HandleWunderPrivilege"
+symbol = "_prvc_WunderWirken"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleWunderPrivilege.c"
 
@@ -474795,12 +474795,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004f81c0"]
 size = 58
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_CheckPrivilege"
+name = "prv_EvalPriv"
 kind = "FUNCTION"
-symbol = "_gm_CheckPrivilege"
+symbol = "_prv_EvalPriv"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_CheckPrivilege.c"
 
@@ -474829,12 +474829,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004f8200"]
 size = 153
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "d2_ShowPrivilegMessage"
+name = "prv_Panel"
 kind = "FUNCTION"
-symbol = "_d2_ShowPrivilegMessage"
+symbol = "_prv_Panel"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ShowPrivilegMessage.c"
 
@@ -640008,12 +640008,12 @@ updated_by = "test"
 ["GOLDDETL.0x004e2ff0"]
 size = 251
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandleCourtshipCommand"
+name = "prvc_Werbung"
 kind = "FUNCTION"
-symbol = "_gm_HandleCourtshipCommand"
+symbol = "_prvc_Werbung"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleCourtshipCommand.c"
 
@@ -640048,12 +640048,12 @@ updated_by = "test"
 ["GOLDDETL.0x004e30f0"]
 size = 201
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandleRankBelow3Privilege"
+name = "prvc_WohnsitzHaus"
 kind = "FUNCTION"
-symbol = "_gm_HandleRankBelow3Privilege"
+symbol = "_prvc_WohnsitzHaus"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleRankBelow3Privilege.c"
 
@@ -640088,12 +640088,12 @@ updated_by = "test"
 ["GOLDDETL.0x004e31c0"]
 size = 123
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandleChooseProfessionCommand"
+name = "prvc_BerufWechseln"
 kind = "FUNCTION"
-symbol = "_gm_HandleChooseProfessionCommand"
+symbol = "_prvc_BerufWechseln"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleChooseProfessionCommand.c"
 
@@ -640122,12 +640122,12 @@ measured_at = "2026-12-27T14:09:41+00:00"
 ["GOLDDETL.0x004e3240"]
 size = 119
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "he_HandleMedicusRequest"
+name = "prvc_Medicus"
 kind = "FUNCTION"
-symbol = "_he_HandleMedicusRequest"
+symbol = "_prvc_Medicus"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_HandleMedicusRequest.c"
 
@@ -640156,12 +640156,12 @@ measured_at = "2026-12-27T14:09:41+00:00"
 ["GOLDDETL.0x004e32c0"]
 size = 153
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "he_HandleBeweiseSichtenRequest"
+name = "prvc_AnklageErheben"
 kind = "FUNCTION"
-symbol = "_he_HandleBeweiseSichtenRequest"
+symbol = "_prvc_AnklageErheben"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_HandleBeweiseSichtenRequest.c"
 
@@ -640190,12 +640190,12 @@ measured_at = "2026-12-27T14:09:41+00:00"
 ["GOLDDETL.0x004e3360"]
 size = 104
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "he_HandleErpressungRequest"
+name = "prvc_Erpressung"
 kind = "FUNCTION"
-symbol = "_he_HandleErpressungRequest"
+symbol = "_prvc_Erpressung"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_HandleErpressungRequest.c"
 
@@ -640224,12 +640224,12 @@ measured_at = "2026-12-27T14:09:41+00:00"
 ["GOLDDETL.0x004e33d0"]
 size = 210
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_CheckPrivRank3Building"
+name = "prvc_WohnsitzBuergerhaus"
 kind = "FUNCTION"
-symbol = "_gm_CheckPrivRank3Building"
+symbol = "_prvc_WohnsitzBuergerhaus"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_CheckPrivRank3Building.c"
 
@@ -640258,12 +640258,12 @@ measured_at = "2026-12-27T14:09:41+00:00"
 ["GOLDDETL.0x004e34b0"]
 size = 102
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandleIntimidationPrivilege"
+name = "prvc_FurchtEinfloessen"
 kind = "FUNCTION"
-symbol = "_gm_HandleIntimidationPrivilege"
+symbol = "_prvc_FurchtEinfloessen"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleIntimidationPrivilege.c"
 
@@ -640292,12 +640292,12 @@ measured_at = "2026-12-27T14:09:41+00:00"
 ["GOLDDETL.0x004e3520"]
 size = 107
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandleDuelChallengeCommand"
+name = "prvc_Beleidigung"
 kind = "FUNCTION"
-symbol = "_gm_HandleDuelChallengeCommand"
+symbol = "_prvc_Beleidigung"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleDuelChallengeCommand.c"
 
@@ -640326,12 +640326,12 @@ measured_at = "2026-12-27T14:09:41+00:00"
 ["GOLDDETL.0x004e3590"]
 size = 210
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandleResidence3Privilege"
+name = "prvc_WohnsitzVilla"
 kind = "FUNCTION"
-symbol = "_gm_HandleResidence3Privilege"
+symbol = "_prvc_WohnsitzVilla"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleResidence3Privilege.c"
 
@@ -640360,12 +640360,12 @@ measured_at = "2026-12-27T14:09:41+00:00"
 ["GOLDDETL.0x004e3670"]
 size = 210
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandleSkill3Rank4Privilege"
+name = "prvc_Leibwarchter_1"
 kind = "FUNCTION"
-symbol = "_gm_HandleSkill3Rank4Privilege"
+symbol = "_prvc_Leibwarchter_1"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleSkill3Rank4Privilege.c"
 
@@ -640394,12 +640394,12 @@ measured_at = "2026-12-27T14:09:41+00:00"
 ["GOLDDETL.0x004e3750"]
 size = 212
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_CheckPrivRank4Credit"
+name = "prvc_KreditwuerdigkeitPlus50"
 kind = "FUNCTION"
-symbol = "_gm_CheckPrivRank4Credit"
+symbol = "_prvc_KreditwuerdigkeitPlus50"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_CheckPrivRank4Credit.c"
 
@@ -640428,12 +640428,12 @@ measured_at = "2026-12-27T14:09:41+00:00"
 ["GOLDDETL.0x004e3830"]
 size = 196
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandleRank5DomizilPrivilege"
+name = "prvc_WohnsitzPalazzo"
 kind = "FUNCTION"
-symbol = "_gm_HandleRank5DomizilPrivilege"
+symbol = "_prvc_WohnsitzPalazzo"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleRank5DomizilPrivilege.c"
 
@@ -640462,12 +640462,12 @@ measured_at = "2026-12-27T14:09:41+00:00"
 ["GOLDDETL.0x004e3900"]
 size = 196
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandleSkill3Rank5Privilege"
+name = "prvc_Leibwarchter_2"
 kind = "FUNCTION"
-symbol = "_gm_HandleSkill3Rank5Privilege"
+symbol = "_prvc_Leibwarchter_2"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleSkill3Rank5Privilege.c"
 
@@ -640496,12 +640496,12 @@ measured_at = "2026-12-27T14:09:41+00:00"
 ["GOLDDETL.0x004e39d0"]
 size = 216
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "he_HandleDivorceRequest"
+name = "prvc_Scheidung"
 kind = "FUNCTION"
-symbol = "_he_HandleDivorceRequest"
+symbol = "_prvc_Scheidung"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_HandleDivorceRequest.c"
 
@@ -640530,12 +640530,12 @@ measured_at = "2026-12-27T14:09:41+00:00"
 ["GOLDDETL.0x004e3ab0"]
 size = 195
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandleLoanCapRank6Privilege"
+name = "prvc_KreditwuerdigkeitPlus100"
 kind = "FUNCTION"
-symbol = "_gm_HandleLoanCapRank6Privilege"
+symbol = "_prvc_KreditwuerdigkeitPlus100"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleLoanCapRank6Privilege.c"
 
@@ -640564,12 +640564,12 @@ measured_at = "2026-12-27T14:09:41+00:00"
 ["GOLDDETL.0x004e3b80"]
 size = 195
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_CheckPrivRank6Courtship"
+name = "prvc_GeringereWerbungsdauer"
 kind = "FUNCTION"
-symbol = "_gm_CheckPrivRank6Courtship"
+symbol = "_prvc_GeringereWerbungsdauer"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_CheckPrivRank6Courtship.c"
 
@@ -640598,12 +640598,12 @@ measured_at = "2026-12-27T14:09:41+00:00"
 ["GOLDDETL.0x004e3c50"]
 size = 421
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandleOfficeIncomePrivilege"
+name = "prvc_Amtseinkommen"
 kind = "FUNCTION"
-symbol = "_gm_HandleOfficeIncomePrivilege"
+symbol = "_prvc_Amtseinkommen"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleOfficeIncomePrivilege.c"
 
@@ -640632,12 +640632,12 @@ measured_at = "2026-12-27T14:09:41+00:00"
 ["GOLDDETL.0x004e3e00"]
 size = 286
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandleAbsetzenPrivilege"
+name = "prvc_AbsetzungBeantragen"
 kind = "FUNCTION"
-symbol = "_gm_HandleAbsetzenPrivilege"
+symbol = "_prvc_AbsetzungBeantragen"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleAbsetzenPrivilege.c"
 
@@ -640666,12 +640666,12 @@ measured_at = "2026-12-27T14:09:41+00:00"
 ["GOLDDETL.0x004e3f20"]
 size = 418
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandlePrimaryLawPrivilege"
+name = "prvc_Gesetz1"
 kind = "FUNCTION"
-symbol = "_gm_HandlePrimaryLawPrivilege"
+symbol = "_prvc_Gesetz1"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandlePrimaryLawPrivilege.c"
 
@@ -640700,12 +640700,12 @@ measured_at = "2026-12-27T14:09:41+00:00"
 ["GOLDDETL.0x004e40d0"]
 size = 418
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandleSecondaryLawPrivilege"
+name = "prvc_Gesetz2"
 kind = "FUNCTION"
-symbol = "_gm_HandleSecondaryLawPrivilege"
+symbol = "_prvc_Gesetz2"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleSecondaryLawPrivilege.c"
 
@@ -640734,12 +640734,12 @@ measured_at = "2026-12-27T14:09:41+00:00"
 ["GOLDDETL.0x004e4280"]
 size = 208
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandleOffice0x0bPrivilege"
+name = "prvc_Pachtanteil"
 kind = "FUNCTION"
-symbol = "_gm_HandleOffice0x0bPrivilege"
+symbol = "_prvc_Pachtanteil"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleOffice0x0bPrivilege.c"
 
@@ -640768,12 +640768,12 @@ measured_at = "2026-12-27T14:09:41+00:00"
 ["GOLDDETL.0x004e4350"]
 size = 236
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandleTrialImmunityPrivilege"
+name = "prvc_Immunitaet"
 kind = "FUNCTION"
-symbol = "_gm_HandleTrialImmunityPrivilege"
+symbol = "_prvc_Immunitaet"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleTrialImmunityPrivilege.c"
 
@@ -640802,12 +640802,12 @@ measured_at = "2026-12-27T14:09:41+00:00"
 ["GOLDDETL.0x004e4440"]
 size = 208
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandlePrivilegeSlot23"
+name = "prvc_BilligesNachtUndNebelTraining"
 kind = "FUNCTION"
-symbol = "_gm_HandlePrivilegeSlot23"
+symbol = "_prvc_BilligesNachtUndNebelTraining"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandlePrivilegeSlot23.c"
 
@@ -640836,11 +640836,11 @@ measured_at = "2026-12-27T14:09:41+00:00"
 ["GOLDDETL.0x004e4510"]
 size = 208
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandlePrivilege24"
-symbol = "_gm_HandlePrivilege24"
+name = "prvc_BilligesKampfTraining"
+symbol = "_prvc_BilligesKampfTraining"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandlePrivilege24.c"
@@ -640946,11 +640946,11 @@ kind = "FUNCTION"
 ["GOLDDETL.0x004e45e0"]
 size = 208
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-symbol = "_gm_HandlePrivilege25"
-name = "gm_HandlePrivilege25"
+symbol = "_prvc_BilligesRhetorikTraining"
+name = "prvc_BilligesRhetorikTraining"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandlePrivilege25.c"
@@ -640980,12 +640980,12 @@ measured_at = "2026-12-27T14:09:41+00:00"
 ["GOLDDETL.0x004e46b0"]
 size = 224
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandleImperialRankPrivilege"
+name = "prvc_BilligesHandwerkskunstTraining"
 kind = "FUNCTION"
-symbol = "_gm_HandleImperialRankPrivilege"
+symbol = "_prvc_BilligesHandwerkskunstTraining"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleImperialRankPrivilege.c"
 
@@ -641014,12 +641014,12 @@ measured_at = "2026-12-27T14:09:41+00:00"
 ["GOLDDETL.0x004e4790"]
 size = 231
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandleOfficeAppealPrivilege"
+name = "prvc_BilligeNiedertracht"
 kind = "FUNCTION"
-symbol = "_gm_HandleOfficeAppealPrivilege"
+symbol = "_prvc_BilligeNiedertracht"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleOfficeAppealPrivilege.c"
 
@@ -641048,12 +641048,12 @@ measured_at = "2026-12-27T14:09:41+00:00"
 ["GOLDDETL.0x004e4880"]
 size = 257
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandleBecircenPrivilege"
+name = "prvc_Becircen"
 kind = "FUNCTION"
-symbol = "_gm_HandleBecircenPrivilege"
+symbol = "_prvc_Becircen"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleBecircenPrivilege.c"
 
@@ -641082,12 +641082,12 @@ measured_at = "2026-12-27T14:09:41+00:00"
 ["GOLDDETL.0x004e4990"]
 size = 266
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandleGegenspionagePrivilege"
+name = "prvc_Gegenspionage"
 kind = "FUNCTION"
-symbol = "_gm_HandleGegenspionagePrivilege"
+symbol = "_prvc_Gegenspionage"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleGegenspionagePrivilege.c"
 
@@ -641116,12 +641116,12 @@ measured_at = "2026-12-27T14:09:41+00:00"
 ["GOLDDETL.0x004e4aa0"]
 size = 208
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandleKerkermeisterPrivilege"
+name = "prvc_FolterVortaeuschen"
 kind = "FUNCTION"
-symbol = "_gm_HandleKerkermeisterPrivilege"
+symbol = "_prvc_FolterVortaeuschen"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleKerkermeisterPrivilege.c"
 
@@ -641150,11 +641150,11 @@ measured_at = "2026-12-27T14:09:41+00:00"
 ["GOLDDETL.0x004e4b70"]
 size = 208
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-symbol = "_gm_HandleKerkermeisterSecondaryPrivilege"
-name = "gm_HandleKerkermeisterSecondaryPrivilege"
+symbol = "_prvc_VorzeitigeEntlassung"
+name = "prvc_VorzeitigeEntlassung"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleKerkermeisterSecondaryPrivilege.c"
@@ -641184,12 +641184,12 @@ measured_at = "2026-12-27T14:09:41+00:00"
 ["GOLDDETL.0x004e4c40"]
 size = 203
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandlePrivilegeSlot32"
+name = "prvc_BilligesBauen"
 kind = "FUNCTION"
-symbol = "_gm_HandlePrivilegeSlot32"
+symbol = "_prvc_BilligesBauen"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandlePrivilegeSlot32.c"
 
@@ -641218,12 +641218,12 @@ measured_at = "2026-12-27T14:09:41+00:00"
 ["GOLDDETL.0x004e4d10"]
 size = 282
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandleUnterschlagungPrivilege"
+name = "prva_UniqueUnterschlagung"
 kind = "FUNCTION"
-symbol = "_gm_HandleUnterschlagungPrivilege"
+symbol = "_prva_UniqueUnterschlagung"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleUnterschlagungPrivilege.c"
 
@@ -641252,12 +641252,12 @@ measured_at = "2026-12-27T14:09:41+00:00"
 ["GOLDDETL.0x004e4e30"]
 size = 196
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandleBaumeisterPrivilege"
+name = "prvc_StaedischesBauen1"
 kind = "FUNCTION"
-symbol = "_gm_HandleBaumeisterPrivilege"
+symbol = "_prvc_StaedischesBauen1"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleBaumeisterPrivilege.c"
 
@@ -641286,12 +641286,12 @@ measured_at = "2026-12-27T14:09:41+00:00"
 ["GOLDDETL.0x004e4f00"]
 size = 196
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandleBuergermeisterPrivilege"
+name = "prvc_StaedischesBauen2"
 kind = "FUNCTION"
-symbol = "_gm_HandleBuergermeisterPrivilege"
+symbol = "_prvc_StaedischesBauen2"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleBuergermeisterPrivilege.c"
 
@@ -641320,12 +641320,12 @@ measured_at = "2026-12-27T14:09:41+00:00"
 ["GOLDDETL.0x004e4fd0"]
 size = 257
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandleSeniorGegenspionagePrivilege"
+name = "prvc_SesselVertauschen"
 kind = "FUNCTION"
-symbol = "_gm_HandleSeniorGegenspionagePrivilege"
+symbol = "_prvc_SesselVertauschen"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleSeniorGegenspionagePrivilege.c"
 
@@ -641354,12 +641354,12 @@ measured_at = "2026-12-27T14:09:41+00:00"
 ["GOLDDETL.0x004e50e0"]
 size = 236
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandleIncitingHatredPrivilege"
+name = "prvc_HassErzeugen"
 kind = "FUNCTION"
-symbol = "_gm_HandleIncitingHatredPrivilege"
+symbol = "_prvc_HassErzeugen"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleIncitingHatredPrivilege.c"
 
@@ -641388,12 +641388,12 @@ measured_at = "2026-12-27T14:09:41+00:00"
 ["GOLDDETL.0x004e51d0"]
 size = 226
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandleSpionageDurationPrivilege"
+name = "prvc_SpitzelMeister"
 kind = "FUNCTION"
-symbol = "_gm_HandleSpionageDurationPrivilege"
+symbol = "_prvc_SpitzelMeister"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleSpionageDurationPrivilege.c"
 
@@ -641422,12 +641422,12 @@ measured_at = "2026-12-27T14:09:41+00:00"
 ["GOLDDETL.0x004e52c0"]
 size = 266
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandleDrainTargetApPrivilege"
+name = "prvc_Verhoeren"
 kind = "FUNCTION"
-symbol = "_gm_HandleDrainTargetApPrivilege"
+symbol = "_prvc_Verhoeren"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleDrainTargetApPrivilege.c"
 
@@ -641456,12 +641456,12 @@ measured_at = "2026-12-27T14:09:41+00:00"
 ["GOLDDETL.0x004e53d0"]
 size = 244
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_ObjExpelWorker"
+name = "prvc_ArbeiterAusweisen"
 kind = "FUNCTION"
-symbol = "_gm_ObjExpelWorker"
+symbol = "_prvc_ArbeiterAusweisen"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ObjExpelWorker.c"
 
@@ -641490,12 +641490,12 @@ measured_at = "2026-12-27T14:09:41+00:00"
 ["GOLDDETL.0x004e54d0"]
 size = 244
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_DispatchBekehrenAction"
+name = "prvc_Bekehren"
 kind = "FUNCTION"
-symbol = "_gm_DispatchBekehrenAction"
+symbol = "_prvc_Bekehren"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_DispatchBekehrenAction.c"
 
@@ -641524,12 +641524,12 @@ measured_at = "2026-12-27T14:09:41+00:00"
 ["GOLDDETL.0x004e55d0"]
 size = 236
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandleFriedenStiftenPrivilege"
+name = "prvc_FriedenStiften"
 kind = "FUNCTION"
-symbol = "_gm_HandleFriedenStiftenPrivilege"
+symbol = "_prvc_FriedenStiften"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleFriedenStiftenPrivilege.c"
 
@@ -641558,12 +641558,12 @@ measured_at = "2026-12-27T14:09:41+00:00"
 ["GOLDDETL.0x004e56c0"]
 size = 236
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandleAbbittePrivilege"
+name = "prvc_AbbitteLeisten"
 kind = "FUNCTION"
-symbol = "_gm_HandleAbbittePrivilege"
+symbol = "_prvc_AbbitteLeisten"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleAbbittePrivilege.c"
 
@@ -641592,12 +641592,12 @@ measured_at = "2026-12-27T14:09:41+00:00"
 ["GOLDDETL.0x004e57b0"]
 size = 244
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_DispatchCourtTrialAction"
+name = "prvc_InquisitorBestellen"
 kind = "FUNCTION"
-symbol = "_gm_DispatchCourtTrialAction"
+symbol = "_prvc_InquisitorBestellen"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_DispatchCourtTrialAction.c"
 
@@ -641626,12 +641626,12 @@ measured_at = "2026-12-27T14:09:41+00:00"
 ["GOLDDETL.0x004e58b0"]
 size = 236
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandleWunderPrivilege"
+name = "prvc_WunderWirken"
 kind = "FUNCTION"
-symbol = "_gm_HandleWunderPrivilege"
+symbol = "_prvc_WunderWirken"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleWunderPrivilege.c"
 
@@ -642068,12 +642068,12 @@ measured_at = "2026-12-27T14:09:41+00:00"
 ["GOLDDETL.0x004e6390"]
 size = 58
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_CheckPrivilege"
+name = "prv_EvalPriv"
 kind = "FUNCTION"
-symbol = "_gm_CheckPrivilege"
+symbol = "_prv_EvalPriv"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_CheckPrivilege.c"
 
@@ -642102,12 +642102,12 @@ measured_at = "2026-12-27T14:09:41+00:00"
 ["GOLDDETL.0x004e63d0"]
 size = 153
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "d2_ShowPrivilegMessage"
+name = "prv_Panel"
 kind = "FUNCTION"
-symbol = "_d2_ShowPrivilegMessage"
+symbol = "_prv_Panel"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ShowPrivilegMessage.c"
 
@@ -892534,11 +892534,11 @@ updated_by = "verify"
 ["GOLDTL.0x004f7210"]
 size = 251
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-symbol = "_gm_HandleCourtshipCommand"
-name = "gm_HandleCourtshipCommand"
+symbol = "_prvc_Werbung"
+name = "prvc_Werbung"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleCourtshipCommand.c"
 
@@ -892581,11 +892581,11 @@ updated_by = "verify"
 ["GOLDTL.0x004f7310"]
 size = 201
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-symbol = "_gm_HandleRankBelow3Privilege"
-name = "gm_HandleRankBelow3Privilege"
+symbol = "_prvc_WohnsitzHaus"
+name = "prvc_WohnsitzHaus"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleRankBelow3Privilege.c"
 
@@ -892628,12 +892628,12 @@ updated_by = "verify"
 ["GOLDTL.0x004f73e0"]
 size = 123
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-symbol = "_gm_HandleChooseProfessionCommand"
+symbol = "_prvc_BerufWechseln"
 kind = "FUNCTION"
-name = "gm_HandleChooseProfessionCommand"
+name = "prvc_BerufWechseln"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleChooseProfessionCommand.c"
 
 ["GOLDTL.0x004f73e0".verification]
@@ -892663,12 +892663,12 @@ updated_by = "verify"
 ["GOLDTL.0x004f7460"]
 size = 119
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-symbol = "_he_HandleMedicusRequest"
+symbol = "_prvc_Medicus"
 kind = "FUNCTION"
-name = "he_HandleMedicusRequest"
+name = "prvc_Medicus"
 moved_from = "src/Develop/DieGildeAddOn/game/he_HandleMedicusRequest.c"
 
 ["GOLDTL.0x004f7460".verification]
@@ -892698,12 +892698,12 @@ updated_by = "verify"
 ["GOLDTL.0x004f74e0"]
 size = 153
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-symbol = "_he_HandleBeweiseSichtenRequest"
+symbol = "_prvc_AnklageErheben"
 kind = "FUNCTION"
-name = "he_HandleBeweiseSichtenRequest"
+name = "prvc_AnklageErheben"
 moved_from = "src/Develop/DieGildeAddOn/game/he_HandleBeweiseSichtenRequest.c"
 
 ["GOLDTL.0x004f74e0".verification]
@@ -892733,12 +892733,12 @@ updated_by = "verify"
 ["GOLDTL.0x004f7580"]
 size = 104
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-symbol = "_he_HandleErpressungRequest"
+symbol = "_prvc_Erpressung"
 kind = "FUNCTION"
-name = "he_HandleErpressungRequest"
+name = "prvc_Erpressung"
 moved_from = "src/Develop/DieGildeAddOn/game/he_HandleErpressungRequest.c"
 
 ["GOLDTL.0x004f7580".verification]
@@ -892768,12 +892768,12 @@ updated_by = "verify"
 ["GOLDTL.0x004f75f0"]
 size = 210
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-symbol = "_gm_CheckPrivRank3Building"
+symbol = "_prvc_WohnsitzBuergerhaus"
 kind = "FUNCTION"
-name = "gm_CheckPrivRank3Building"
+name = "prvc_WohnsitzBuergerhaus"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_CheckPrivRank3Building.c"
 
 ["GOLDTL.0x004f75f0".verification]
@@ -892803,12 +892803,12 @@ updated_by = "verify"
 ["GOLDTL.0x004f76d0"]
 size = 102
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-symbol = "_gm_HandleIntimidationPrivilege"
+symbol = "_prvc_FurchtEinfloessen"
 kind = "FUNCTION"
-name = "gm_HandleIntimidationPrivilege"
+name = "prvc_FurchtEinfloessen"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleIntimidationPrivilege.c"
 
 ["GOLDTL.0x004f76d0".verification]
@@ -892838,12 +892838,12 @@ updated_by = "verify"
 ["GOLDTL.0x004f7740"]
 size = 107
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-symbol = "_gm_HandleDuelChallengeCommand"
+symbol = "_prvc_Beleidigung"
 kind = "FUNCTION"
-name = "gm_HandleDuelChallengeCommand"
+name = "prvc_Beleidigung"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleDuelChallengeCommand.c"
 
 ["GOLDTL.0x004f7740".verification]
@@ -892873,12 +892873,12 @@ updated_by = "verify"
 ["GOLDTL.0x004f77b0"]
 size = 210
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-symbol = "_gm_HandleResidence3Privilege"
+symbol = "_prvc_WohnsitzVilla"
 kind = "FUNCTION"
-name = "gm_HandleResidence3Privilege"
+name = "prvc_WohnsitzVilla"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleResidence3Privilege.c"
 
 ["GOLDTL.0x004f77b0".verification]
@@ -892908,12 +892908,12 @@ updated_by = "verify"
 ["GOLDTL.0x004f7890"]
 size = 210
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-symbol = "_gm_HandleSkill3Rank4Privilege"
+symbol = "_prvc_Leibwarchter_1"
 kind = "FUNCTION"
-name = "gm_HandleSkill3Rank4Privilege"
+name = "prvc_Leibwarchter_1"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleSkill3Rank4Privilege.c"
 
 ["GOLDTL.0x004f7890".verification]
@@ -892943,12 +892943,12 @@ updated_by = "verify"
 ["GOLDTL.0x004f7970"]
 size = 212
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-symbol = "_gm_CheckPrivRank4Credit"
+symbol = "_prvc_KreditwuerdigkeitPlus50"
 kind = "FUNCTION"
-name = "gm_CheckPrivRank4Credit"
+name = "prvc_KreditwuerdigkeitPlus50"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_CheckPrivRank4Credit.c"
 
 ["GOLDTL.0x004f7970".verification]
@@ -892978,12 +892978,12 @@ updated_by = "verify"
 ["GOLDTL.0x004f7a50"]
 size = 196
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-symbol = "_gm_HandleRank5DomizilPrivilege"
+symbol = "_prvc_WohnsitzPalazzo"
 kind = "FUNCTION"
-name = "gm_HandleRank5DomizilPrivilege"
+name = "prvc_WohnsitzPalazzo"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleRank5DomizilPrivilege.c"
 
 ["GOLDTL.0x004f7a50".verification]
@@ -893013,12 +893013,12 @@ updated_by = "verify"
 ["GOLDTL.0x004f7b20"]
 size = 196
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-symbol = "_gm_HandleSkill3Rank5Privilege"
+symbol = "_prvc_Leibwarchter_2"
 kind = "FUNCTION"
-name = "gm_HandleSkill3Rank5Privilege"
+name = "prvc_Leibwarchter_2"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleSkill3Rank5Privilege.c"
 
 ["GOLDTL.0x004f7b20".verification]
@@ -893048,12 +893048,12 @@ updated_by = "verify"
 ["GOLDTL.0x004f7bf0"]
 size = 216
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-symbol = "_he_HandleDivorceRequest"
+symbol = "_prvc_Scheidung"
 kind = "FUNCTION"
-name = "he_HandleDivorceRequest"
+name = "prvc_Scheidung"
 moved_from = "src/Develop/DieGildeAddOn/game/he_HandleDivorceRequest.c"
 
 ["GOLDTL.0x004f7bf0".verification]
@@ -893083,12 +893083,12 @@ updated_by = "verify"
 ["GOLDTL.0x004f7cd0"]
 size = 195
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-symbol = "_gm_HandleLoanCapRank6Privilege"
+symbol = "_prvc_KreditwuerdigkeitPlus100"
 kind = "FUNCTION"
-name = "gm_HandleLoanCapRank6Privilege"
+name = "prvc_KreditwuerdigkeitPlus100"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleLoanCapRank6Privilege.c"
 
 ["GOLDTL.0x004f7cd0".verification]
@@ -893118,12 +893118,12 @@ updated_by = "verify"
 ["GOLDTL.0x004f7da0"]
 size = 195
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-symbol = "_gm_CheckPrivRank6Courtship"
+symbol = "_prvc_GeringereWerbungsdauer"
 kind = "FUNCTION"
-name = "gm_CheckPrivRank6Courtship"
+name = "prvc_GeringereWerbungsdauer"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_CheckPrivRank6Courtship.c"
 
 ["GOLDTL.0x004f7da0".verification]
@@ -893153,12 +893153,12 @@ updated_by = "verify"
 ["GOLDTL.0x004f7e70"]
 size = 421
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-symbol = "_gm_HandleOfficeIncomePrivilege"
+symbol = "_prvc_Amtseinkommen"
 kind = "FUNCTION"
-name = "gm_HandleOfficeIncomePrivilege"
+name = "prvc_Amtseinkommen"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleOfficeIncomePrivilege.c"
 
 ["GOLDTL.0x004f7e70".verification]
@@ -893188,12 +893188,12 @@ updated_by = "verify"
 ["GOLDTL.0x004f8020"]
 size = 286
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-symbol = "_gm_HandleAbsetzenPrivilege"
+symbol = "_prvc_AbsetzungBeantragen"
 kind = "FUNCTION"
-name = "gm_HandleAbsetzenPrivilege"
+name = "prvc_AbsetzungBeantragen"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleAbsetzenPrivilege.c"
 
 ["GOLDTL.0x004f8020".verification]
@@ -893224,12 +893224,12 @@ updated_by = "verify"
 size = 418
 status = "EXACT"
 note = "Inferred address-only GOLDTL identity for a native inventory start whose only row was the GOLD target's row at the same VA; stub body is an unreconstructed work item, not a match."
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 kind = "FUNCTION"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandlePrimaryLawPrivilege"
-symbol = "_gm_HandlePrimaryLawPrivilege"
+name = "prvc_Gesetz1"
+symbol = "_prvc_Gesetz1"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandlePrimaryLawPrivilege.c"
 
 [["GOLDTL.0x004f8140".status_history]]
@@ -893277,12 +893277,12 @@ measured_at = "2026-12-27T14:07:02+00:00"
 ["GOLDTL.0x004f82f0"]
 size = 418
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-symbol = "_gm_HandleSecondaryLawPrivilege"
+symbol = "_prvc_Gesetz2"
 kind = "FUNCTION"
-name = "gm_HandleSecondaryLawPrivilege"
+name = "prvc_Gesetz2"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleSecondaryLawPrivilege.c"
 
 ["GOLDTL.0x004f82f0".verification]
@@ -893312,12 +893312,12 @@ updated_by = "verify"
 ["GOLDTL.0x004f84a0"]
 size = 208
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-symbol = "_gm_HandleOffice0x0bPrivilege"
+symbol = "_prvc_Pachtanteil"
 kind = "FUNCTION"
-name = "gm_HandleOffice0x0bPrivilege"
+name = "prvc_Pachtanteil"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleOffice0x0bPrivilege.c"
 
 ["GOLDTL.0x004f84a0".verification]
@@ -893348,12 +893348,12 @@ updated_by = "verify"
 size = 236
 status = "EXACT"
 note = "Inferred address-only identity for an inventory start admitted by the coverage repair; the stub body is an unreconstructed work item, not a match."
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 kind = "FUNCTION"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandleTrialImmunityPrivilege"
-symbol = "_gm_HandleTrialImmunityPrivilege"
+name = "prvc_Immunitaet"
+symbol = "_prvc_Immunitaet"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleTrialImmunityPrivilege.c"
 
 [["GOLDTL.0x004f8570".status_history]]
@@ -893463,11 +893463,11 @@ measured_at = "2026-10-26T06:06:02+00:00"
 ["GOLDTL.0x004f8660"]
 size = 208
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-symbol = "_gm_HandlePrivilegeSlot23"
-name = "gm_HandlePrivilegeSlot23"
+symbol = "_prvc_BilligesNachtUndNebelTraining"
+name = "prvc_BilligesNachtUndNebelTraining"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandlePrivilegeSlot23.c"
 
@@ -893510,11 +893510,11 @@ updated_by = "verify"
 ["GOLDTL.0x004f8730"]
 size = 208
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-symbol = "_gm_HandlePrivilege24"
-name = "gm_HandlePrivilege24"
+symbol = "_prvc_BilligesKampfTraining"
+name = "prvc_BilligesKampfTraining"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandlePrivilege24.c"
 
@@ -893545,11 +893545,11 @@ updated_by = "verify"
 ["GOLDTL.0x004f8800"]
 size = 208
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-symbol = "_gm_HandlePrivilege25"
-name = "gm_HandlePrivilege25"
+symbol = "_prvc_BilligesRhetorikTraining"
+name = "prvc_BilligesRhetorikTraining"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandlePrivilege25.c"
 
@@ -893580,11 +893580,11 @@ updated_by = "verify"
 ["GOLDTL.0x004f88d0"]
 size = 224
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-symbol = "_gm_HandleImperialRankPrivilege"
-name = "gm_HandleImperialRankPrivilege"
+symbol = "_prvc_BilligesHandwerkskunstTraining"
+name = "prvc_BilligesHandwerkskunstTraining"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleImperialRankPrivilege.c"
 
@@ -893621,11 +893621,11 @@ updated_by = "verify"
 ["GOLDTL.0x004f89b0"]
 size = 231
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-symbol = "_gm_HandleOfficeAppealPrivilege"
-name = "gm_HandleOfficeAppealPrivilege"
+symbol = "_prvc_BilligeNiedertracht"
+name = "prvc_BilligeNiedertracht"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleOfficeAppealPrivilege.c"
 
@@ -893668,12 +893668,12 @@ updated_by = "verify"
 ["GOLDTL.0x004f8aa0"]
 size = 257
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-symbol = "_gm_HandleBecircenPrivilege"
+symbol = "_prvc_Becircen"
 kind = "FUNCTION"
-name = "gm_HandleBecircenPrivilege"
+name = "prvc_Becircen"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleBecircenPrivilege.c"
 
 ["GOLDTL.0x004f8aa0".verification]
@@ -893703,12 +893703,12 @@ updated_by = "verify"
 ["GOLDTL.0x004f8bb0"]
 size = 266
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-symbol = "_gm_HandleGegenspionagePrivilege"
+symbol = "_prvc_Gegenspionage"
 kind = "FUNCTION"
-name = "gm_HandleGegenspionagePrivilege"
+name = "prvc_Gegenspionage"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleGegenspionagePrivilege.c"
 
 ["GOLDTL.0x004f8bb0".verification]
@@ -893738,12 +893738,12 @@ updated_by = "verify"
 ["GOLDTL.0x004f8cc0"]
 size = 208
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-symbol = "_gm_HandleKerkermeisterPrivilege"
+symbol = "_prvc_FolterVortaeuschen"
 kind = "FUNCTION"
-name = "gm_HandleKerkermeisterPrivilege"
+name = "prvc_FolterVortaeuschen"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleKerkermeisterPrivilege.c"
 
 ["GOLDTL.0x004f8cc0".verification]
@@ -893774,12 +893774,12 @@ updated_by = "verify"
 size = 208
 status = "EXACT"
 note = "Inferred address-only identity for an inventory start admitted by the coverage repair; the stub body is an unreconstructed work item, not a match."
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 kind = "FUNCTION"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-name = "gm_HandleKerkermeisterSecondaryPrivilege"
-symbol = "_gm_HandleKerkermeisterSecondaryPrivilege"
+name = "prvc_VorzeitigeEntlassung"
+symbol = "_prvc_VorzeitigeEntlassung"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleKerkermeisterSecondaryPrivilege.c"
 
 [["GOLDTL.0x004f8d90".status_history]]
@@ -893883,11 +893883,11 @@ measured_at = "2026-10-26T06:06:02+00:00"
 ["GOLDTL.0x004f8e60"]
 size = 203
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-symbol = "_gm_HandlePrivilegeSlot32"
-name = "gm_HandlePrivilegeSlot32"
+symbol = "_prvc_BilligesBauen"
+name = "prvc_BilligesBauen"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandlePrivilegeSlot32.c"
 
@@ -893924,12 +893924,12 @@ updated_by = "verify"
 ["GOLDTL.0x004f8f30"]
 size = 282
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-symbol = "_gm_HandleUnterschlagungPrivilege"
+symbol = "_prva_UniqueUnterschlagung"
 kind = "FUNCTION"
-name = "gm_HandleUnterschlagungPrivilege"
+name = "prva_UniqueUnterschlagung"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleUnterschlagungPrivilege.c"
 
 ["GOLDTL.0x004f8f30".verification]
@@ -893959,12 +893959,12 @@ updated_by = "verify"
 ["GOLDTL.0x004f9050"]
 size = 196
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-symbol = "_gm_HandleBaumeisterPrivilege"
+symbol = "_prvc_StaedischesBauen1"
 kind = "FUNCTION"
-name = "gm_HandleBaumeisterPrivilege"
+name = "prvc_StaedischesBauen1"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleBaumeisterPrivilege.c"
 
 ["GOLDTL.0x004f9050".verification]
@@ -893994,12 +893994,12 @@ updated_by = "verify"
 ["GOLDTL.0x004f9120"]
 size = 196
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-symbol = "_gm_HandleBuergermeisterPrivilege"
+symbol = "_prvc_StaedischesBauen2"
 kind = "FUNCTION"
-name = "gm_HandleBuergermeisterPrivilege"
+name = "prvc_StaedischesBauen2"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleBuergermeisterPrivilege.c"
 
 ["GOLDTL.0x004f9120".verification]
@@ -894029,12 +894029,12 @@ updated_by = "verify"
 ["GOLDTL.0x004f91f0"]
 size = 257
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-symbol = "_gm_HandleSeniorGegenspionagePrivilege"
+symbol = "_prvc_SesselVertauschen"
 kind = "FUNCTION"
-name = "gm_HandleSeniorGegenspionagePrivilege"
+name = "prvc_SesselVertauschen"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleSeniorGegenspionagePrivilege.c"
 
 ["GOLDTL.0x004f91f0".verification]
@@ -894064,12 +894064,12 @@ updated_by = "verify"
 ["GOLDTL.0x004f9300"]
 size = 236
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-symbol = "_gm_HandleIncitingHatredPrivilege"
+symbol = "_prvc_HassErzeugen"
 kind = "FUNCTION"
-name = "gm_HandleIncitingHatredPrivilege"
+name = "prvc_HassErzeugen"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleIncitingHatredPrivilege.c"
 
 ["GOLDTL.0x004f9300".verification]
@@ -894117,12 +894117,12 @@ updated_by = "verify"
 ["GOLDTL.0x004f93f0"]
 size = 226
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-symbol = "_gm_HandleSpionageDurationPrivilege"
+symbol = "_prvc_SpitzelMeister"
 kind = "FUNCTION"
-name = "gm_HandleSpionageDurationPrivilege"
+name = "prvc_SpitzelMeister"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleSpionageDurationPrivilege.c"
 
 ["GOLDTL.0x004f93f0".verification]
@@ -894152,12 +894152,12 @@ updated_by = "verify"
 ["GOLDTL.0x004f94e0"]
 size = 266
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-symbol = "_gm_HandleDrainTargetApPrivilege"
+symbol = "_prvc_Verhoeren"
 kind = "FUNCTION"
-name = "gm_HandleDrainTargetApPrivilege"
+name = "prvc_Verhoeren"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleDrainTargetApPrivilege.c"
 
 ["GOLDTL.0x004f94e0".verification]
@@ -894187,12 +894187,12 @@ updated_by = "verify"
 ["GOLDTL.0x004f95f0"]
 size = 244
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-symbol = "_gm_ObjExpelWorker"
+symbol = "_prvc_ArbeiterAusweisen"
 kind = "FUNCTION"
-name = "gm_ObjExpelWorker"
+name = "prvc_ArbeiterAusweisen"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ObjExpelWorker.c"
 
 ["GOLDTL.0x004f95f0".verification]
@@ -894222,12 +894222,12 @@ updated_by = "verify"
 ["GOLDTL.0x004f96f0"]
 size = 244
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-symbol = "_gm_DispatchBekehrenAction"
+symbol = "_prvc_Bekehren"
 kind = "FUNCTION"
-name = "gm_DispatchBekehrenAction"
+name = "prvc_Bekehren"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_DispatchBekehrenAction.c"
 
 ["GOLDTL.0x004f96f0".verification]
@@ -894257,11 +894257,11 @@ updated_by = "verify"
 ["GOLDTL.0x004f97f0"]
 size = 236
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-symbol = "_gm_HandleFriedenStiftenPrivilege"
-name = "gm_HandleFriedenStiftenPrivilege"
+symbol = "_prvc_FriedenStiften"
+name = "prvc_FriedenStiften"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleFriedenStiftenPrivilege.c"
 
@@ -894304,11 +894304,11 @@ updated_by = "verify"
 ["GOLDTL.0x004f98e0"]
 size = 236
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-symbol = "_gm_HandleAbbittePrivilege"
-name = "gm_HandleAbbittePrivilege"
+symbol = "_prvc_AbbitteLeisten"
+name = "prvc_AbbitteLeisten"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleAbbittePrivilege.c"
 
@@ -894351,12 +894351,12 @@ updated_by = "verify"
 ["GOLDTL.0x004f99d0"]
 size = 244
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-symbol = "_gm_DispatchCourtTrialAction"
+symbol = "_prvc_InquisitorBestellen"
 kind = "FUNCTION"
-name = "gm_DispatchCourtTrialAction"
+name = "prvc_InquisitorBestellen"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_DispatchCourtTrialAction.c"
 
 ["GOLDTL.0x004f99d0".verification]
@@ -894386,11 +894386,11 @@ updated_by = "verify"
 ["GOLDTL.0x004f9ad0"]
 size = 236
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-symbol = "_gm_HandleWunderPrivilege"
-name = "gm_HandleWunderPrivilege"
+symbol = "_prvc_WunderWirken"
+name = "prvc_WunderWirken"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleWunderPrivilege.c"
 
@@ -894926,12 +894926,12 @@ updated_by = "verify"
 ["GOLDTL.0x004fa5b0"]
 size = 58
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-symbol = "_gm_CheckPrivilege"
+symbol = "_prv_EvalPriv"
 kind = "FUNCTION"
-name = "gm_CheckPrivilege"
+name = "prv_EvalPriv"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_CheckPrivilege.c"
 
 ["GOLDTL.0x004fa5b0".verification]
@@ -894961,12 +894961,12 @@ updated_by = "verify"
 ["GOLDTL.0x004fa5f0"]
 size = 153
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T18:17:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/privilegien.c"
-symbol = "_d2_ShowPrivilegMessage"
+symbol = "_prv_Panel"
 kind = "FUNCTION"
-name = "d2_ShowPrivilegMessage"
+name = "prv_Panel"
 moved_from = "src/Develop/Units/d2.v1/d2_ShowPrivilegMessage.c"
 
 ["GOLDTL.0x004fa5f0".verification]

@@ -252,7 +252,7 @@
       "to": "c-search",
       "calls": [
         "gm_GetSeasonTreasury",
-        "gm_CheckPrivilege",
+        "prv_EvalPriv",
         "gm_StartFilteredEntitySearch"
       ],
       "src": "0x00497b9e",

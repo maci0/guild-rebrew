@@ -119,13 +119,13 @@
     "reason": "Handler of turn event 0x31."
   },
   {
-    "functions": ["gm_DispatchBekehrenAction"],
+    "functions": ["prvc_Bekehren"],
     "verdict": "part-of",
     "machine": "privilege-request",
     "reason": "Privilege handler variant of the shared request protocol; its test, tooltip and action are listed in the notes."
   },
   {
-    "functions": ["gm_DispatchCourtTrialAction"],
+    "functions": ["prvc_InquisitorBestellen"],
     "verdict": "part-of",
     "machine": "privilege-request",
     "reason": "Privilege handler variant of the shared request protocol; its test, tooltip and action are listed in the notes."
@@ -203,13 +203,13 @@
     "machine": "abbitte-action"
   },
   {
-    "functions": ["gm_HandleAbbittePrivilege"],
+    "functions": ["prvc_AbbitteLeisten"],
     "verdict": "machine",
     "machine": "privilege-request",
     "reason": "Reference handler: the references of the machine cite this function."
   },
   {
-    "functions": ["gm_HandleAbsetzenPrivilege"],
+    "functions": ["prvc_AbsetzungBeantragen"],
     "verdict": "part-of",
     "machine": "privilege-request",
     "reason": "Privilege handler variant of the shared request protocol; its test, tooltip and action are listed in the notes."
@@ -220,7 +220,7 @@
     "machine": "alliance-command-dispatch"
   },
   {
-    "functions": ["gm_HandleBaumeisterPrivilege"],
+    "functions": ["prvc_StaedischesBauen1"],
     "verdict": "part-of",
     "machine": "privilege-request",
     "reason": "Privilege handler variant of the shared request protocol; its test, tooltip and action are listed in the notes."
@@ -231,7 +231,7 @@
     "machine": "becircen-action"
   },
   {
-    "functions": ["gm_HandleBecircenPrivilege"],
+    "functions": ["prvc_Becircen"],
     "verdict": "part-of",
     "machine": "privilege-request",
     "reason": "Privilege handler variant of the shared request protocol; its test, tooltip and action are listed in the notes."
@@ -242,7 +242,7 @@
     "machine": "bekehren-action"
   },
   {
-    "functions": ["gm_HandleBuergermeisterPrivilege"],
+    "functions": ["prvc_StaedischesBauen2"],
     "verdict": "part-of",
     "machine": "privilege-request",
     "reason": "Privilege handler variant of the shared request protocol; its test, tooltip and action are listed in the notes."
@@ -259,13 +259,13 @@
     "machine": "cannon-aim-input"
   },
   {
-    "functions": ["gm_HandleChooseProfessionCommand"],
+    "functions": ["prvc_BerufWechseln"],
     "verdict": "part-of",
     "machine": "privilege-request",
     "reason": "Privilege handler variant of the shared request protocol; its test, tooltip and action are listed in the notes."
   },
   {
-    "functions": ["gm_HandleCourtshipCommand"],
+    "functions": ["prvc_Werbung"],
     "verdict": "part-of",
     "machine": "privilege-request",
     "reason": "Privilege handler of slot 0, read from GoldTL 0x004f7210; described in the notes."
@@ -282,7 +282,7 @@
     "machine": "drain-target-ap-action"
   },
   {
-    "functions": ["gm_HandleDrainTargetApPrivilege"],
+    "functions": ["prvc_Verhoeren"],
     "verdict": "part-of",
     "machine": "privilege-request",
     "reason": "Privilege handler variant of the shared request protocol; its test, tooltip and action are listed in the notes."
@@ -294,7 +294,7 @@
     "reason": "First of the handlers the machine covers."
   },
   {
-    "functions": ["gm_HandleDuelChallengeCommand"],
+    "functions": ["prvc_Beleidigung"],
     "verdict": "part-of",
     "machine": "privilege-request",
     "reason": "Privilege handler variant of the shared request protocol; its test, tooltip and action are listed in the notes."
@@ -335,7 +335,7 @@
     "machine": "frieden-stiften-action"
   },
   {
-    "functions": ["gm_HandleFriedenStiftenPrivilege"],
+    "functions": ["prvc_FriedenStiften"],
     "verdict": "part-of",
     "machine": "privilege-request",
     "reason": "Privilege handler variant of the shared request protocol; its test, tooltip and action are listed in the notes."
@@ -346,7 +346,7 @@
     "machine": "gegenspionage-action"
   },
   {
-    "functions": ["gm_HandleGegenspionagePrivilege"],
+    "functions": ["prvc_Gegenspionage"],
     "verdict": "part-of",
     "machine": "privilege-request",
     "reason": "Privilege handler variant of the shared request protocol; its test, tooltip and action are listed in the notes."
@@ -363,25 +363,25 @@
     "reason": "Privilege handler variant of the shared request protocol; its test, tooltip and action are listed in the notes."
   },
   {
-    "functions": ["gm_HandleImperialRankPrivilege"],
+    "functions": ["prvc_BilligesHandwerkskunstTraining"],
     "verdict": "part-of",
     "machine": "privilege-request",
     "reason": "Privilege handler variant of the shared request protocol; its test, tooltip and action are listed in the notes."
   },
   {
-    "functions": ["gm_HandleIntimidationPrivilege"],
+    "functions": ["prvc_FurchtEinfloessen"],
     "verdict": "part-of",
     "machine": "privilege-request",
     "reason": "Privilege handler variant of the shared request protocol; its test, tooltip and action are listed in the notes."
   },
   {
-    "functions": ["gm_HandleKerkermeisterPrivilege"],
+    "functions": ["prvc_FolterVortaeuschen"],
     "verdict": "part-of",
     "machine": "privilege-request",
     "reason": "Privilege handler variant of the shared request protocol; its test, tooltip and action are listed in the notes."
   },
   {
-    "functions": ["gm_HandleKerkermeisterSecondaryPrivilege"],
+    "functions": ["prvc_VorzeitigeEntlassung"],
     "verdict": "part-of",
     "machine": "privilege-request",
     "reason": "Privilege handler variant of the shared request protocol; its test, tooltip and action are listed in the notes."
@@ -393,7 +393,7 @@
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "functions": ["gm_HandleLoanCapRank6Privilege"],
+    "functions": ["prvc_KreditwuerdigkeitPlus100"],
     "verdict": "part-of",
     "machine": "privilege-request",
     "reason": "Privilege handler variant of the shared request protocol; its test, tooltip and action are listed in the notes."
@@ -584,7 +584,7 @@
     "reason": "Not in the candidate list; completion callback of the lot clearing scripts."
   },
   {
-    "functions": ["gm_CheckPrivilege"],
+    "functions": ["prv_EvalPriv"],
     "verdict": "machine",
     "machine": "privilege-dispatch",
     "reason": "Not in the candidate list; used as the source of the dispatcher."

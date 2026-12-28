@@ -711,7 +711,7 @@
     "reason": "Poker hand ranking help page opened from the card game: loads the zigeuner poker2 form, draws eight example hands of five cards with their descriptions, and closes on right click or the close button with no state kept."
   },
   {
-    "functions": ["d2_ShowPrivilegMessage"],
+    "functions": ["prv_Panel"],
     "verdict": "part-of",
     "machine": "ui-d2-privilegien-dialog",
     "reason": "Privilege text box: loads the small, big or very big privillegien form by mode, appends the given text and runs a modal loop that closes on right click, keeping no state."
