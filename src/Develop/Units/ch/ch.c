@@ -4731,7 +4731,7 @@ typedef struct {
 extern float ch_WalkPathWorldOffset[4];
 extern void* ch_PathGridMap;
 
-unsigned short FindPath();
+unsigned short pf_FindPath();
 
 #define IS_WALKING(walk) ((walk) && (walk)->kind == '-' && (walk)->state == -1)
 
@@ -5187,7 +5187,7 @@ int ch_ReplanBlockedPath(int character, int blocker_count, int* blockers)
 						goal_y = free_y;
 					}
 				}
-				if (FindPath(&ch_Storage.ch_WalkPathState, (char*) map, goal_x, goal_y, x, y, self->path_flags) ==
+				if (pf_FindPath(&ch_Storage.ch_WalkPathState, (char*) map, goal_x, goal_y, x, y, self->path_flags) ==
 					0xffff) {
 					ch_RestoreGridRegion((Grid*) map);
 					return -1;
@@ -5345,7 +5345,7 @@ unsigned int ch_BuildWalkPathBuffer(int walk_action)
 	destY = tempY;
 	ch_Storage.ch_WalkPathState.cells = (unsigned char*) ch_WalkPathCells;
 	ch_Storage.ch_WalkPathState.max = 0x200;
-	if (FindPath(&ch_Storage.ch_WalkPathState, tex, startX, startY, destX, destY, *(unsigned char*) (obj + 0x240)) ==
+	if (pf_FindPath(&ch_Storage.ch_WalkPathState, tex, startX, startY, destX, destY, *(unsigned char*) (obj + 0x240)) ==
 		0xffff) {
 		return 0;
 	}
@@ -5578,7 +5578,7 @@ unsigned int ch_BuildWalkPath(int rec, int gridContext)
 		}
 		ch_Storage.ch_WalkPathState.cells = (unsigned char*) &ch_WalkPathCells;
 		ch_Storage.ch_WalkPathState.max = 0x200;
-		if ((short) FindPath(
+		if ((short) pf_FindPath(
 				(void*) &ch_Storage.ch_WalkPathState,
 				(char*) gridContext,
 				start_column,

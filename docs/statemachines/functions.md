@@ -3245,6 +3245,8 @@ Game functions cited as the source of a machine.
 | `OpenMovieWindow` | [Surfaces, shapes and start-up](machines/ui/map-ui-drawing.md) | native | EXACT |
 | `OpenVideo` | [Movie playback client](machines/ui/ui-video-client-lifecycle.md) | native | EXACT |
 | `PauseVideo` | [Movie playback client](machines/ui/ui-video-client-lifecycle.md) | source | EXACT |
+| `pf_DoFindPath` | [Fights and movement](machines/game-rules/map-game-rules-combat.md) | source | EXACT |
+| `pf_DoFindPath` | [Grid path search](machines/game-rules/grid-path-search.md) | source | EXACT |
 | `PlayAnimation` | [Script step mode](machines/events/script-step-mode.md) | source | EXACT |
 | `PlayVideo` | [Movie playback client](machines/ui/ui-video-client-lifecycle.md) | source | EXACT |
 | `plt_ExecutePlantSlotCommand` | [Plant slot command executor](machines/plants/plant-slot-command.md) | source | EXACT |
@@ -3277,8 +3279,6 @@ Game functions cited as the source of a machine.
 | `ReportFatalError` | [Error report dispatch](machines/runtime/runtime-err-report-dispatch.md) | source | EXACT |
 | `ReportMessage` | [Error report dispatch](machines/runtime/runtime-err-report-dispatch.md) | source | EXACT |
 | `ResetDisplayCounters` | [Cursor display counter slots](machines/ui/ui-d2-display-counter-slots.md) | source | EXACT |
-| `RunBidirectionalPathSearch` | [Fights and movement](machines/game-rules/map-game-rules-combat.md) | source | EXACT |
-| `RunBidirectionalPathSearch` | [Grid path search](machines/game-rules/grid-path-search.md) | source | EXACT |
 | `RunForwardPathSearch` | [Grid path search](machines/game-rules/grid-path-search.md) | source | EXACT |
 | `RunSimKrankheiten` | [Accident and illness sweep, kinds 0x66 and 0x70](machines/actions/action-sim-unfall-krankheiten.md) | source | EXACT |
 | `RunSimUnfall` | [Accident and illness sweep, kinds 0x66 and 0x70](machines/actions/action-sim-unfall-krankheiten.md) | source | EXACT |

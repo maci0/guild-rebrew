@@ -1057,7 +1057,7 @@ int ai_FindPathFromNearestWalkable(int obj, int x, int y, int i, int j)
 		*(int*) (obj + 0x1014) = 0;
 		*(int*) (obj + 0x1018) = 0x400;
 		*(int*) (obj + 0x101c) = obj + 0x10;
-		return FindPath((void*) (obj + 0x1014), *(char**) (obj + 4), x, y, i, j, 3) != 0xffff;
+		return pf_FindPath((void*) (obj + 0x1014), *(char**) (obj + 4), x, y, i, j, 3) != 0xffff;
 	}
 	return 0;
 }

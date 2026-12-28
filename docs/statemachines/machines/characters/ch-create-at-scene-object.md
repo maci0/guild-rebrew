@@ -55,7 +55,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `object_found` | input | bool | 1 |  | d3_FindSceneObject found the named object (flags 0x100). |
 | `create_ok` | input | bool | 1 |  | ch_CreateAtPosition returned a character. |
-| `walker_class` | output | int | 0 |  | Byte +0x240, passed to FindPath by the walk code. |
+| `walker_class` | output | int | 0 |  | Byte +0x240, passed to pf_FindPath by the walk code. |
 | `active` | output | bool | 0 |  | Field +0x2c. |
 
 ## Sources

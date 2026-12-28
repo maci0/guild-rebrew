@@ -17,6 +17,7 @@ prefix is attested. A `fio_` infix identifies module file I/O, as in
 | `ahm_`, `gv_`, `sim_`, `amt_`, `ls_`, `plt_` | Alchemy, graveyards, simulation, offices, persistence, plants |
 | `m_`, `vfs_`, `srv_` | Allocation, virtual files, server |
 | `ch_`, `ai_`, `he_`, `cut_` | Characters, AI, events, cutscenes |
+| `pf_` | Grid pathfinding |
 | `d2_`, `d3_`, `d3q_`, `txt_`, `lc_`, `rd_` | UI, renderer, scene quadtree, text, location, records |
 | `sv_`, `io_`, `init_`, `main_`, `nt_`, `ob_`, `gs_`, `am_` | Client state, I/O, startup, main loop, network, objects, court, method registry |
 | `evt_`, `ecmd_`, `hst_`, `msx_`, `sb_`, `sbs_`, `d3snd_` | Event scripts, event commands, script host, MSX audio, sample banks, D3 sound |
@@ -34,6 +35,7 @@ Prefix witnesses in the current source tree:
 | `sbs_` | `sbs:CreateSB` witness for `sbs_CreateSB`; definition in `src/Develop/Units/sb/sb.c` |
 | `d3snd_` | `src/Develop/Units/d3_tools/d3snd.c`, allocation tags `d3snd_Init` and `d3sndw_Init` |
 | `d3q_` | German base v1.01 `gilde.dbg` names all eleven routines in `Units/d3/d3_quad.c`. Gold retains their order and call relationships. |
+| `pf_` | Base `Units/pathfind/pathfind.c` names `pf_FindPath`, `pf_DoFindPath`, `pf_EvalFlds` and `pf_InvertPath`. Gold retains their call relationships and adds a separate forward search. |
 
 ## Function naming
 
@@ -56,6 +58,9 @@ not make it a game routine or prove a selected archive provider.
 
 - Preserve attested globals such as `lpGebaeudePROT`, `lpObjekteINST`,
   `gm_ObjektNr2MinimalHersteller` and `cm_LastSyncCount` exactly.
+- Match an earlier global to Gold through its operands and owning storage.
+  Preserve the Gold layout and extent. `pf_TTCstTable` grew from five rows to
+  six in Gold and changed one inherited cost.
 - Inferred module globals use `<module>_CamelCase`. Heap table pointers use `lp`
   plus a German noun and PROT/INST where supported; typed pointers use `tp_`.
 - Actual file statics use `s_`. Packet/struct fields use German snake_case.

@@ -34,7 +34,7 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Byte +0x240, passed to FindPath by the walk code."
+      "doc": "Byte +0x240, passed to pf_FindPath by the walk code."
     },
     {
       "name": "active",

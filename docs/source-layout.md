@@ -37,6 +37,8 @@ The AddOn v2.00 server already cites `DieGildeAddOn/` and `DieGildeAddOnServer/`
 and names `alchemistry_logic.c`, `friedhof_logic.c` and `lobbycommands.c`.
 Use later paths for those units. The base catalog supplies `Units/d3/d3_quad.c`
 for the eleven-routine quadtree run corroborated in all four Gold clients.
+Base `Units/pathfind/pathfind.c` supplies the four inherited pathfinding names.
+Gold keeps the separate `RunForwardPathSearch` in that unit alongside them.
 
 ## Placement evidence
 
@@ -244,6 +246,7 @@ its translation unit ([prefixes](naming_conventions.md#module-prefix-system)).
 | `ai_` | `DieGildeAddOn/ai/` | inferred folder before `auxillary/plant.c` |
 | `main_`, `init_`, `io_`, `sv_`, `am_`, `ob_` | `DieGildeAddOn/main/`, `init/`, `game/` | inferred: client entry and state; `WinMain` is in `main/main.c` |
 | `ch_` | `Units/ch/` | inferred folder; tag `ch:` / `ch_t:` |
+| `pf_` | `Units/pathfind/pathfind.c` | base symbols corroborated by Gold callers and search tables |
 | `ecmd_` | `Units/cmd/` | inferred folder; messages `ecmd_...` |
 | `evt_` | `Units/evt/` | inferred folder; tag `evt:` / `evt_t:` |
 | `msx_` | `Units/Msx/` | attested audio unit; music selection of the game part is in `DieGildeAddOn/game/` |

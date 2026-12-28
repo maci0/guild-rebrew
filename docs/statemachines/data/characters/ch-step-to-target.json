@@ -68,7 +68,7 @@
     {
       "id": "path-fail",
       "label": "ch_BuildWalkPath() finds no path",
-      "doc": "A walk action of this character asked FindPath for a route and got none."
+      "doc": "A walk action of this character asked pf_FindPath for a route and got none."
     }
   ],
   "initial": "idle",
@@ -159,7 +159,7 @@
         "snapped = 0"
       ],
       "calls": [
-        "FindPath"
+        "pf_FindPath"
       ],
       "src": "ch_BuildWalkPath:113",
       "doc": "When a walk finds no route the glide is cancelled at once. Offset and target position stay unchanged."

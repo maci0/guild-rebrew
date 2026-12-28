@@ -231,7 +231,7 @@
     "functions": ["ch_BuildWalkPathBuffer"],
     "verdict": "part-of",
     "machine": "ch-walk-waypoint-advance",
-    "reason": "Converts the walker's and the target's positions to supermap cells, runs FindPath, replaces the walk entry's waypoint buffer (+0xf4, count +0xf0), resets the waypoint index +0xf8 to 0 and +0xfc to -1, and stores the target position."
+    "reason": "Converts the walker's and the target's positions to supermap cells, runs pf_FindPath, replaces the walk entry's waypoint buffer (+0xf4, count +0xf0), resets the waypoint index +0xf8 to 0 and +0xfc to -1, and stores the target position."
   },
   {
     "functions": ["ch_CancelActionQueueWithMotion"],

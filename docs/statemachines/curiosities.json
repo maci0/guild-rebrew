@@ -809,7 +809,7 @@
     "category": "odd",
     "machine": "grid-path-search",
     "text": "Forward and bidirectional path search increment a shared 16-bit generation marker and stamp the starting node with it. After 65,536 increments the marker repeats.",
-    "evidence": ["GOLDTL 0x00421890", "GOLDTL 0x004214c0", "RunForwardPathSearch:25", "RunBidirectionalPathSearch:27"],
+    "evidence": ["GOLDTL 0x00421890", "GOLDTL 0x004214c0", "RunForwardPathSearch:25", "pf_DoFindPath:27"],
     "basis": "source"
   },
   {

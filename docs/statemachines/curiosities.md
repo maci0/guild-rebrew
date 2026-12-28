@@ -942,7 +942,7 @@ Machine: [Action 0x97 alchemist essence boost](machines/actions/action-0x97-ahm-
 
 Forward and bidirectional path search increment a shared 16-bit generation marker and stamp the starting node with it. After 65,536 increments the marker repeats.
 
-Machine: [Grid path search](machines/game-rules/grid-path-search.md) · Evidence: `GOLDTL 0x00421890`, `GOLDTL 0x004214c0`, `RunForwardPathSearch:25`, `RunBidirectionalPathSearch:27` · Basis: byte-verified C source
+Machine: [Grid path search](machines/game-rules/grid-path-search.md) · Evidence: `GOLDTL 0x00421890`, `GOLDTL 0x004214c0`, `RunForwardPathSearch:25`, `pf_DoFindPath:27` · Basis: byte-verified C source
 
 ### Foreign market updates drain the command queue
 

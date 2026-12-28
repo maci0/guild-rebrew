@@ -70,8 +70,8 @@ stateDiagram-v2
 | 8 | Mark blocker cells in the path grid | next |  | Find a free goal cell | Walking blockers are marked with 0 and the search radius, standing ones with 0xd and a radius of at most 9, attached models with twice the radius. |  | `d3sm_3D2SuperMap` `ch_MarkGridDiamond` | `0x00408af2` |
 | 9 | Find a free goal cell | next | `!goal_found` | Not running | No free goal cell exists behind the blockers, so the replan fails and the grid is restored. | `ret = -1` | `ch_FindWalkableCell` `ch_RestoreGridRegion` | `0x00408d42` |
 | 10 | Find a free goal cell | next |  | Search the detour | When the start cell has type 0xd a free start cell is searched too (0x00408df9). |  | `ch_FindWalkableCell` | `0x00408d31` |
-| 11 | Search the detour | next | `!path_found` | Not running | The path finder found no way around the blockers, so the replan fails and the grid is restored. | `ret = -1` | `FindPath` `ch_RestoreGridRegion` | `0x00408e56` |
-| 12 | Search the detour | next |  | Splice detour and old tail | A detour was found and replaces the old waypoint buffer. |  | `FindPath` `m_FreeTracked` `m_alloc` `ch_DownsamplePath` | `0x00408e47` |
+| 11 | Search the detour | next | `!path_found` | Not running | The path finder found no way around the blockers, so the replan fails and the grid is restored. | `ret = -1` | `pf_FindPath` `ch_RestoreGridRegion` | `0x00408e56` |
+| 12 | Search the detour | next |  | Splice detour and old tail | A detour was found and replaces the old waypoint buffer. |  | `pf_FindPath` `m_FreeTracked` `m_alloc` `ch_DownsamplePath` | `0x00408e47` |
 | 13 | Splice detour and old tail | next | `start_is_goal` | Not running | The character already stands on the new path's last waypoint, so there is no detour to walk. The new buffer is installed anyway and a cooldown delays the next attempt. | `ret = -2`<br>`cooldown = 4` | `d3_GridPointToWorld` `ch_RestoreGridRegion` | `0x00408fd1` |
 | 14 | Splice detour and old tail | next |  | Not running | The entry gets the new buffer, index 0, count = detour plus kept tail, and the last waypoint as world target. | `ret = new_count`<br>`cooldown = 4` | `d3_GridPointToWorld` `ch_RestoreGridRegion` | `0x00408fd1` |
 
@@ -91,7 +91,7 @@ stateDiagram-v2
 | `scan_flags` | input | int | 1 | 0 = nobody in the way, 1 = a blocker occupies my next cell, 2 = slow down only, 5 = blocker stands on my cell or is not walking | Result of the blocker scan. |
 | `own_cell_found` | input | bool | 1 |  | d3sm_3D2SuperMap mapped the character position. |
 | `goal_found` | input | bool | 1 |  | ch_FindWalkableCell found a free cell near the waypoint 16 steps ahead. |
-| `path_found` | input | bool | 1 |  | FindPath did not return -1. |
+| `path_found` | input | bool | 1 |  | pf_FindPath did not return -1. |
 | `start_is_goal` | input | bool | 0 |  | The start cell (after the optional free start search) equals the last waypoint of the new spliced path, which is the goal cell when no old tail was kept and the end of the old path otherwise (0x00408fd8 to 0x00408fea). |
 | `new_count` | input | int | 3 | 1.. | Waypoint count returned by ch_DownsamplePath. |
 | `ret` | output | int | 0 | 0 = continue, -2 = give up, -1 = wait | Return value. A positive value is the number of detour waypoints from ch_DownsamplePath (new path installed). |

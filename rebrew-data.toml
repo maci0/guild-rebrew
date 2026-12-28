@@ -51330,9 +51330,9 @@ name = "ch_PathGridMask"
 size = 4
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
-file = "src/Develop/Units/path/path.c"
-moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-28T04:18:22+00:00"
+file = "src/Develop/Units/pathfind/pathfind.c"
+moved_from = "src/Develop/Units/path/path.c"
 status = "EXACT"
 
 ["GOLDTL.0x00678c08".verification]
@@ -58084,9 +58084,9 @@ name = "ch_PathGridShift"
 size = 4
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
-file = "src/Develop/Units/path/path.c"
-moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-28T04:18:22+00:00"
+file = "src/Develop/Units/pathfind/pathfind.c"
+moved_from = "src/Develop/Units/path/path.c"
 status = "EXACT"
 
 ["GOLDTL.0x00678c0c".verification]
@@ -65708,9 +65708,9 @@ name = "ch_PathGridMask"
 size = 4
 section = ".data"
 updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
-file = "src/Develop/Units/path/path.c"
-moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-28T04:16:55+00:00"
+file = "src/Develop/Units/pathfind/pathfind.c"
+moved_from = "src/Develop/Units/path/path.c"
 
 ["GOLD.0x005f7f60".verification]
 status = "DISPLACED"
@@ -69650,9 +69650,9 @@ name = "ch_PathGridShift"
 size = 4
 section = ".data"
 updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
-file = "src/Develop/Units/path/path.c"
-moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-28T04:16:55+00:00"
+file = "src/Develop/Units/pathfind/pathfind.c"
+moved_from = "src/Develop/Units/path/path.c"
 
 ["GOLD.0x005f7f64".verification]
 status = "DISPLACED"
@@ -75518,9 +75518,9 @@ name = "ch_PathGridMask"
 size = 4
 section = ".data"
 updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
-file = "src/Develop/Units/path/path.c"
-moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-28T04:16:55+00:00"
+file = "src/Develop/Units/pathfind/pathfind.c"
+moved_from = "src/Develop/Units/path/path.c"
 
 ["GOLDDETL.0x01470b60"]
 type = "unsigned char"
@@ -78478,9 +78478,9 @@ name = "ch_PathGridShift"
 size = 4
 section = ".data"
 updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
-file = "src/Develop/Units/path/path.c"
-moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-28T04:16:55+00:00"
+file = "src/Develop/Units/pathfind/pathfind.c"
+moved_from = "src/Develop/Units/path/path.c"
 
 ["GOLDDETL.0x01470b64"]
 type = "float *"
@@ -82018,13 +82018,13 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x005f7f78"]
 type = "short[8]"
-name = "ch_PathNeighborRowOffsets"
+name = "pf_ChkMapOffY"
 size = 16
 section = ".data"
 updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
-file = "src/Develop/Units/path/path.c"
-moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-28T04:16:55+00:00"
+file = "src/Develop/Units/pathfind/pathfind.c"
+moved_from = "src/Develop/Units/path/path.c"
 
 ["GOLD.0x005f7f78".verification]
 status = "DISPLACED"
@@ -82036,13 +82036,13 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x005f7fa8"]
 type = "float[6][15]"
-name = "ch_PathTerrainCostMatrix"
+name = "pf_TTCstTable"
 size = 360
 section = ".data"
 updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
-file = "src/Develop/Units/path/path.c"
-moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-28T04:16:55+00:00"
+file = "src/Develop/Units/pathfind/pathfind.c"
+moved_from = "src/Develop/Units/path/path.c"
 
 ["GOLD.0x005f7fa8".verification]
 status = "DRIFT"
@@ -104104,13 +104104,13 @@ placement_method = "link-symbol"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x00678c20"]
 type = "short[8]"
-name = "ch_PathNeighborRowOffsets"
+name = "pf_ChkMapOffY"
 size = 16
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
-file = "src/Develop/Units/path/path.c"
-moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-28T04:18:22+00:00"
+file = "src/Develop/Units/pathfind/pathfind.c"
+moved_from = "src/Develop/Units/path/path.c"
 status = "EXACT"
 
 ["GOLDTL.0x00678c20".verification]
@@ -104123,13 +104123,13 @@ placement_method = "link-symbol"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x00678c50"]
 type = "float[6][15]"
-name = "ch_PathTerrainCostMatrix"
+name = "pf_TTCstTable"
 size = 360
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
-file = "src/Develop/Units/path/path.c"
-moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-28T04:18:22+00:00"
+file = "src/Develop/Units/pathfind/pathfind.c"
+moved_from = "src/Develop/Units/path/path.c"
 status = "EXACT"
 
 ["GOLDTL.0x00678c50".verification]
@@ -129518,23 +129518,23 @@ storage_kind = "object"
 
 ["GOLDDETL.0x00623a38"]
 type = "short[8]"
-name = "ch_PathNeighborRowOffsets"
+name = "pf_ChkMapOffY"
 size = 16
 section = ".data"
 updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
-file = "src/Develop/Units/path/path.c"
-moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-28T04:16:55+00:00"
+file = "src/Develop/Units/pathfind/pathfind.c"
+moved_from = "src/Develop/Units/path/path.c"
 
 ["GOLDDETL.0x00623a68"]
 type = "float[6][15]"
-name = "ch_PathTerrainCostMatrix"
+name = "pf_TTCstTable"
 size = 360
 section = ".data"
 updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
-file = "src/Develop/Units/path/path.c"
-moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-28T04:16:55+00:00"
+file = "src/Develop/Units/pathfind/pathfind.c"
+moved_from = "src/Develop/Units/path/path.c"
 
 ["GOLDDETL.0x00623c00"]
 type = "int"
@@ -176547,9 +176547,9 @@ type = "int"
 size = 4
 section = ".data"
 updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
-file = "src/Develop/Units/path/path.c"
-moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-28T04:16:55+00:00"
+file = "src/Develop/Units/pathfind/pathfind.c"
+moved_from = "src/Develop/Units/path/path.c"
 
 ["GOLDDE.0x005f7f64"]
 name = "ch_PathGridShift"
@@ -176557,29 +176557,29 @@ type = "int"
 size = 4
 section = ".data"
 updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
-file = "src/Develop/Units/path/path.c"
-moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-28T04:16:55+00:00"
+file = "src/Develop/Units/pathfind/pathfind.c"
+moved_from = "src/Develop/Units/path/path.c"
 
 ["GOLDDE.0x005f7f78"]
-name = "ch_PathNeighborRowOffsets"
+name = "pf_ChkMapOffY"
 type = "short[8]"
 size = 16
 section = ".data"
 updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
-file = "src/Develop/Units/path/path.c"
-moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-28T04:16:55+00:00"
+file = "src/Develop/Units/pathfind/pathfind.c"
+moved_from = "src/Develop/Units/path/path.c"
 
 ["GOLDDE.0x005f7fa8"]
-name = "ch_PathTerrainCostMatrix"
+name = "pf_TTCstTable"
 type = "float[6][15]"
 size = 360
 section = ".data"
 updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
-file = "src/Develop/Units/path/path.c"
-moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-28T04:16:55+00:00"
+file = "src/Develop/Units/pathfind/pathfind.c"
+moved_from = "src/Develop/Units/path/path.c"
 
 ["GOLDDE.0x005f8140"]
 name = "sb_SampleFadeDuration"
@@ -196210,44 +196210,44 @@ type = "char *"
 size = 4
 
 ["GOLD.0x005f7f68"]
-name = "ch_PathNeighborColOffsets"
+name = "pf_ChkMapOffX"
 type = "short[8]"
 size = 16
 section = ".data"
-file = "src/Develop/Units/path/path.c"
-updated_by = "rename"
-updated_at = "2026-12-25T10:50:10+00:00"
-moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+file = "src/Develop/Units/pathfind/pathfind.c"
+updated_by = "rehome"
+updated_at = "2026-12-28T04:16:55+00:00"
+moved_from = "src/Develop/Units/path/path.c"
 
 ["GOLD.0x005f7f88"]
-name = "ch_PathNeighborStepCosts"
+name = "pf_DistCst"
 type = "float[8]"
 size = 32
 section = ".data"
-file = "src/Develop/Units/path/path.c"
-updated_by = "rename"
-updated_at = "2026-12-25T10:50:27+00:00"
-moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+file = "src/Develop/Units/pathfind/pathfind.c"
+updated_by = "rehome"
+updated_at = "2026-12-28T04:16:55+00:00"
+moved_from = "src/Develop/Units/path/path.c"
 
 ["GOLD.0x005f8110"]
 name = "ch_PathTerrainWeightA"
 type = "float[6]"
 size = 24
 section = ".data"
-file = "src/Develop/Units/path/path.c"
-updated_by = "data"
-updated_at = "2026-12-26T04:58:00+00:00"
-moved_from = "src/Develop/DieGildeAddOn/game/RunForwardPathSearch.c"
+file = "src/Develop/Units/pathfind/pathfind.c"
+updated_by = "rehome"
+updated_at = "2026-12-28T04:16:55+00:00"
+moved_from = "src/Develop/Units/path/path.c"
 
 ["GOLD.0x005f8128"]
 name = "ch_PathTerrainWeightB"
 type = "float[6]"
 size = 24
 section = ".data"
-file = "src/Develop/Units/path/path.c"
-updated_by = "data"
-updated_at = "2026-12-26T04:58:00+00:00"
-moved_from = "src/Develop/DieGildeAddOn/game/RunForwardPathSearch.c"
+file = "src/Develop/Units/pathfind/pathfind.c"
+updated_by = "rehome"
+updated_at = "2026-12-28T04:16:55+00:00"
+moved_from = "src/Develop/Units/path/path.c"
 
 ["GOLD.0x005f88c8"]
 name = "g_5f88c8"
@@ -202869,14 +202869,14 @@ built_va = "0x6776b8"
 placement_method = "link-symbol"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x00678c10"]
-name = "ch_PathNeighborColOffsets"
+name = "pf_ChkMapOffX"
 type = "short[8]"
 size = 16
 section = ".data"
-file = "src/Develop/Units/path/path.c"
+file = "src/Develop/Units/pathfind/pathfind.c"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
-moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-28T04:18:22+00:00"
+moved_from = "src/Develop/Units/path/path.c"
 status = "EXACT"
 
 ["GOLDTL.0x00678c10".verification]
@@ -202888,14 +202888,14 @@ built_va = "0x678c10"
 placement_method = "link-symbol"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x00678c30"]
-name = "ch_PathNeighborStepCosts"
+name = "pf_DistCst"
 type = "float[8]"
 size = 32
 section = ".data"
-file = "src/Develop/Units/path/path.c"
+file = "src/Develop/Units/pathfind/pathfind.c"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
-moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-28T04:18:22+00:00"
+moved_from = "src/Develop/Units/path/path.c"
 status = "EXACT"
 
 ["GOLDTL.0x00678c30".verification]
@@ -202911,10 +202911,10 @@ name = "ch_PathTerrainWeightA"
 type = "float[6]"
 size = 24
 section = ".data"
-file = "src/Develop/Units/path/path.c"
+file = "src/Develop/Units/pathfind/pathfind.c"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
-moved_from = "src/Develop/DieGildeAddOn/game/RunForwardPathSearch.c"
+updated_at = "2026-12-28T04:18:22+00:00"
+moved_from = "src/Develop/Units/path/path.c"
 status = "EXACT"
 
 ["GOLDTL.0x00678db8".verification]
@@ -202930,10 +202930,10 @@ name = "ch_PathTerrainWeightB"
 type = "float[6]"
 size = 24
 section = ".data"
-file = "src/Develop/Units/path/path.c"
+file = "src/Develop/Units/pathfind/pathfind.c"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
-moved_from = "src/Develop/DieGildeAddOn/game/RunForwardPathSearch.c"
+updated_at = "2026-12-28T04:18:22+00:00"
+moved_from = "src/Develop/Units/path/path.c"
 status = "EXACT"
 
 ["GOLDTL.0x00678dd0".verification]
@@ -208477,44 +208477,44 @@ type = "char *"
 size = 4
 
 ["GOLDDE.0x005f7f68"]
-name = "ch_PathNeighborColOffsets"
+name = "pf_ChkMapOffX"
 type = "short[8]"
 size = 16
 section = ".data"
-file = "src/Develop/Units/path/path.c"
-updated_by = "rename"
-updated_at = "2026-12-25T10:50:10+00:00"
-moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+file = "src/Develop/Units/pathfind/pathfind.c"
+updated_by = "rehome"
+updated_at = "2026-12-28T04:16:55+00:00"
+moved_from = "src/Develop/Units/path/path.c"
 
 ["GOLDDE.0x005f7f88"]
-name = "ch_PathNeighborStepCosts"
+name = "pf_DistCst"
 type = "float[8]"
 size = 32
 section = ".data"
-file = "src/Develop/Units/path/path.c"
-updated_by = "rename"
-updated_at = "2026-12-25T10:50:27+00:00"
-moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+file = "src/Develop/Units/pathfind/pathfind.c"
+updated_by = "rehome"
+updated_at = "2026-12-28T04:16:55+00:00"
+moved_from = "src/Develop/Units/path/path.c"
 
 ["GOLDDE.0x005f8110"]
 name = "ch_PathTerrainWeightA"
 type = "float[6]"
 size = 24
 section = ".data"
-file = "src/Develop/Units/path/path.c"
-updated_by = "data"
-updated_at = "2026-12-26T04:58:02+00:00"
-moved_from = "src/Develop/DieGildeAddOn/game/RunForwardPathSearch.c"
+file = "src/Develop/Units/pathfind/pathfind.c"
+updated_by = "rehome"
+updated_at = "2026-12-28T04:16:55+00:00"
+moved_from = "src/Develop/Units/path/path.c"
 
 ["GOLDDE.0x005f8128"]
 name = "ch_PathTerrainWeightB"
 type = "float[6]"
 size = 24
 section = ".data"
-file = "src/Develop/Units/path/path.c"
-updated_by = "data"
-updated_at = "2026-12-26T04:58:02+00:00"
-moved_from = "src/Develop/DieGildeAddOn/game/RunForwardPathSearch.c"
+file = "src/Develop/Units/pathfind/pathfind.c"
+updated_by = "rehome"
+updated_at = "2026-12-28T04:16:55+00:00"
+moved_from = "src/Develop/Units/path/path.c"
 
 ["GOLDDE.0x005f88c8"]
 name = "g_5f88c8"
@@ -214998,44 +214998,44 @@ updated_at = "2026-12-25T08:03:35+00:00"
 moved_from = "src/Develop/Units/d3/d3_initial_state.c"
 
 ["GOLDDETL.0x00623a28"]
-name = "ch_PathNeighborColOffsets"
+name = "pf_ChkMapOffX"
 type = "short[8]"
 size = 16
 section = ".data"
-file = "src/Develop/Units/path/path.c"
-updated_by = "rename"
-updated_at = "2026-12-25T10:50:10+00:00"
-moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+file = "src/Develop/Units/pathfind/pathfind.c"
+updated_by = "rehome"
+updated_at = "2026-12-28T04:16:55+00:00"
+moved_from = "src/Develop/Units/path/path.c"
 
 ["GOLDDETL.0x00623a48"]
-name = "ch_PathNeighborStepCosts"
+name = "pf_DistCst"
 type = "float[8]"
 size = 32
 section = ".data"
-file = "src/Develop/Units/path/path.c"
-updated_by = "rename"
-updated_at = "2026-12-25T10:50:27+00:00"
-moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+file = "src/Develop/Units/pathfind/pathfind.c"
+updated_by = "rehome"
+updated_at = "2026-12-28T04:16:55+00:00"
+moved_from = "src/Develop/Units/path/path.c"
 
 ["GOLDDETL.0x00623bd0"]
 name = "ch_PathTerrainWeightA"
 type = "float[6]"
 size = 24
 section = ".data"
-file = "src/Develop/Units/path/path.c"
-updated_by = "data"
-updated_at = "2026-12-26T04:58:06+00:00"
-moved_from = "src/Develop/DieGildeAddOn/game/RunForwardPathSearch.c"
+file = "src/Develop/Units/pathfind/pathfind.c"
+updated_by = "rehome"
+updated_at = "2026-12-28T04:16:55+00:00"
+moved_from = "src/Develop/Units/path/path.c"
 
 ["GOLDDETL.0x00623be8"]
 name = "ch_PathTerrainWeightB"
 type = "float[6]"
 size = 24
 section = ".data"
-file = "src/Develop/Units/path/path.c"
-updated_by = "data"
-updated_at = "2026-12-26T04:58:06+00:00"
-moved_from = "src/Develop/DieGildeAddOn/game/RunForwardPathSearch.c"
+file = "src/Develop/Units/pathfind/pathfind.c"
+updated_by = "rehome"
+updated_at = "2026-12-28T04:16:55+00:00"
+moved_from = "src/Develop/Units/path/path.c"
 
 ["GOLDDETL.0x00624f5c"]
 name = "d3_SceneFogMode"

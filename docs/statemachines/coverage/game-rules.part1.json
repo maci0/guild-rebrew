@@ -11,7 +11,7 @@
     "reason": "Same wait protocol as AttachAnim with other animation options; differences are in the notes."
   },
   {
-    "functions": ["RunBidirectionalPathSearch"],
+    "functions": ["pf_DoFindPath"],
     "verdict": "machine",
     "machine": "grid-path-search"
   },

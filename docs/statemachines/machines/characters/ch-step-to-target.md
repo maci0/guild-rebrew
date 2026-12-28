@@ -45,7 +45,7 @@ stateDiagram-v2
 | 2 | Gliding | step | `reached` | No glide | The target vector is reset to d3_ZeroVec4. | `steps = 0`<br>`snapped = 1` | `d3_SetObjectOffset` `d3_SetNodePosition` | `ch_StepToTargetPosition:42` |
 | 3 | Gliding | step | `steps <= 1` | No glide | The budget ran out before the target was reached. The offset stays as it is. | `steps = 0`<br>`snapped = 0` | `d3_SetObjectOffset` | `ch_StepToTargetPosition:37` |
 | 4 | Gliding | step |  | Gliding | The character slides one step closer and one step of its budget is used up. | `steps--` | `d3_NormalizeVector` `d3_SetObjectOffset` | `ch_StepToTargetPosition:37` |
-| 5 | Gliding | path-fail |  | No glide | When a walk finds no route the glide is cancelled at once. Offset and target position stay unchanged. | `steps = 0`<br>`snapped = 0` | `FindPath` | `ch_BuildWalkPath:113` |
+| 5 | Gliding | path-fail |  | No glide | When a walk finds no route the glide is cancelled at once. Offset and target position stay unchanged. | `steps = 0`<br>`snapped = 0` | `pf_FindPath` | `ch_BuildWalkPath:113` |
 
 ## Events
 
@@ -53,7 +53,7 @@ stateDiagram-v2
 | --- | --- | --- |
 | `arm` | counter set | The writer of +0x110 and +0x114 was not found in the reconstructed C. |
 | `step` | ch_StepToTargetPosition() | The per frame update moves a gliding character one small step toward its target. |
-| `path-fail` | ch_BuildWalkPath() finds no path | A walk action of this character asked FindPath for a route and got none. |
+| `path-fail` | ch_BuildWalkPath() finds no path | A walk action of this character asked pf_FindPath for a route and got none. |
 
 ## Variables
 

@@ -74,7 +74,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "FindPath did not return -1."
+      "doc": "pf_FindPath did not return -1."
     },
     {
       "name": "start_is_goal",
@@ -301,7 +301,7 @@
         "ret = -1"
       ],
       "calls": [
-        "FindPath",
+        "pf_FindPath",
         "ch_RestoreGridRegion"
       ],
       "src": "0x00408e56",
@@ -312,7 +312,7 @@
       "to": "splice",
       "event": "next",
       "calls": [
-        "FindPath",
+        "pf_FindPath",
         "m_FreeTracked",
         "m_alloc",
         "ch_DownsamplePath"

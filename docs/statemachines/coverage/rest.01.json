@@ -184,13 +184,13 @@
     "reason": "Script command that returns the first character in the active scene and context standing within range of the dummy or walking toward it with action 0x2d."
   },
   {
-    "functions": ["ExpandPathNode"],
+    "functions": ["pf_EvalFlds"],
     "verdict": "part-of",
     "machine": "grid-path-search",
-    "reason": "Expands one node of the path search into its eight neighbours, updating g, h, f, parent and the sorted open list. Native GOLDTL 0x00421ba0 computes the step cost as cost[type] times a direction factor (0x678c30) plus the parent's g and sums the column and row offset tables; the current C (ExpandPathNode:24-33) does the same, so the machine needs no finding."
+    "reason": "Expands one node of the path search into its eight neighbours, updating g, h, f, parent and the sorted open list. Native GOLDTL 0x00421ba0 computes the step cost as cost[type] times a direction factor (0x678c30) plus the parent's g and sums the column and row offset tables; the current C (pf_EvalFlds:24-33) does the same, so the machine needs no finding."
   },
   {
-    "functions": ["FindPath"],
+    "functions": ["pf_FindPath"],
     "verdict": "part-of",
     "machine": "grid-path-search",
     "reason": "Runs the forward or bidirectional search chosen by ch_PathUseForwardSearch and unrolls the returned chain into the caller's cell list."
@@ -293,7 +293,7 @@
     "reason": "Registers the script variables GILDE_SEASON, GILDE_DISASTER and GILDE_DAYTIME, bound to three fixed globals."
   },
   {
-    "functions": ["ReversePathLinks"],
+    "functions": ["pf_InvertPath"],
     "verdict": "part-of",
     "machine": "grid-path-search",
     "reason": "Rebuilds the prev links along the found path from the meet node and then reverses its next links; native GOLDTL 0x00421f10 does the same walk."
@@ -870,7 +870,7 @@
     "functions": ["ai_FindPathFromNearestWalkable"],
     "verdict": "part-of",
     "machine": "rd-connect-building-to-supermap",
-    "reason": "When no start cell is given, picks the road cell (type 6 or 0xb) nearest to x,y, then runs FindPath from it with a 0x400 node buffer. Native GOLDTL 0x004bdbe0 checked: matches the C."
+    "reason": "When no start cell is given, picks the road cell (type 6 or 0xb) nearest to x,y, then runs pf_FindPath from it with a 0x400 node buffer. Native GOLDTL 0x004bdbe0 checked: matches the C."
   },
   {
     "functions": ["ai_InitContextAndGoodsLists"],
