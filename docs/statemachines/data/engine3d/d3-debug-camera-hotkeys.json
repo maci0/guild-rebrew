@@ -134,8 +134,8 @@
         "last = scancode"
       ],
       "calls": [
-        "d3_TraverseSceneObjects",
-        "d3_InvalidateSceneRenderCache",
+        "d3_EnumObjectsUniverseNoUserData",
+        "d3_InvalidateAll",
         "d3_ResetRenderStates"
       ],
       "doc": "S steps the shadow switch one position (see the child machine), then every scene object is visited with mask 0x1ff, the render cache is invalidated and render states are reset.",
@@ -163,7 +163,7 @@
         "quality_bit2 = !quality_bit2"
       ],
       "calls": [
-        "d3_InvalidateSceneRenderCache",
+        "d3_InvalidateAll",
         "d3_ResetRenderStates"
       ],
       "doc": "B toggles anisotropic texture filtering: mask 0x02 is flipped in a copy of the render quality flags, which d3_ResetRenderStates applies to texture stage 0 and stores back (d3_ResetRenderStates:21-34,70).",

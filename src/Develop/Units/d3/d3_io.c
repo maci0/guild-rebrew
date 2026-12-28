@@ -549,14 +549,14 @@ int vfs_ResolvePath(char*, int, int, char*);
 
 #if defined(REBREW_GOLD)
 void d3_AddRefTexture(void* texture, char all);
-void d3_AllocObjectGeometry(int part);
+void AllocateObjectMemory(int part);
 #endif
-void* d3_SelectObjectLod(Ent*);
+void* d3_GetActiveLOD(Ent*);
 
 #if !defined(REBREW_GOLD)
 void d3_AddRefTexture(int, int);
 #endif
-void d3_AddObjectDrawData(char* o);
+void AddObjectDrawData(char* o);
 void d3_AttachModelPart();
 
 #if !defined(REBREW_GOLD)
@@ -727,7 +727,7 @@ void d3_AttachModelPart(Ent* e, Obj* o, int id)
 	o->face_count = m->face_count;
 	o->mesh = m;
 	o->b194 = 0;
-	d3_AllocObjectGeometry((int) o);
+	AllocateObjectMemory((int) o);
 	*(int*) color = -1;
 	if (o->vertex_count > 0) {
 		for (i = 0; i < o->vertex_count + 8; i++) {
@@ -805,7 +805,7 @@ void d3_AttachModelPart(Ent* e, Obj* o, int id)
 		e->set->count++;
 		e->x214 = 4;
 		if (e->cur == 0) {
-			e->cur = d3_SelectObjectLod(e);
+			e->cur = d3_GetActiveLOD(e);
 			if (e->cur == 0) {
 				for (i = 0; e->cur == 0 && i < 3; i++) {
 					if (e->set->subs[i].face_count > 0 && e->set->subs[i].vertex_count > 0 &&
@@ -858,7 +858,7 @@ void d3_AttachModelPart(Ent* e, Obj* o, int id)
 	if (o != &e->set->obj) {
 		e->set->count++;
 		if (e->cur == 0) {
-			e->cur = d3_SelectObjectLod(e);
+			e->cur = d3_GetActiveLOD(e);
 			if (e->cur == 0) {
 				for (i = 0; e->cur == 0 && i < 3; i++) {
 					if (e->set->subs[i].x408 > 0 && e->set->subs[i].x404 > 0 && e->set->subs[i].x40c != 0) {
@@ -948,7 +948,7 @@ void d3_AttachCachedModelParts(char* o, void* part, char* name)
 			return;
 		}
 		if (*(D3_MODEL_MESH**) (o + 0x1ec) == 0) {
-			d3_AddObjectDrawData(o);
+			AddObjectDrawData(o);
 		}
 		d3_AttachModelPart((Ent*) o, (Obj*) part, (int) name);
 		return;
@@ -958,7 +958,7 @@ void d3_AttachCachedModelParts(char* o, void* part, char* name)
 		return;
 	}
 	if (*(D3_MODEL_MESH**) (o + 0x1ec) == 0) {
-		d3_AddObjectDrawData(o);
+		AddObjectDrawData(o);
 	}
 	d3_AttachModelPart((Ent*) o, (Obj*) &(*(D3_MODEL_MESH**) (o + 0x1ec))->parts[0], (int) buf);
 	if (d3_FormatModelVariantName(name, 0, -1, buf, 0) && d3_FindCachedModel(buf) != 0) {

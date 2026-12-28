@@ -127,7 +127,7 @@
       "event": "rotate",
       "guard": "abs(yaw_mrad) <= 40",
       "calls": [
-        "d3_SetObjectEulerRotation"
+        "d3_SetObjectAngleDirect"
       ],
       "src": "ch_WalkOnPathRotation:22",
       "doc": "The remaining angle is small enough to snap the character onto the waypoint heading."
@@ -141,7 +141,7 @@
         "slow_ramp = abs(yaw_mrad) > 2094"
       ],
       "calls": [
-        "d3_SetObjectEulerRotation"
+        "d3_SetObjectAngleDirect"
       ],
       "src": "ch_WalkOnPathRotation:55",
       "doc": "The turn step of this frame covers the rest of the angle, so the turn ends."
@@ -155,7 +155,7 @@
         "slow_ramp = abs(yaw_mrad) > 2094"
       ],
       "calls": [
-        "d3_SetObjectEulerRotation"
+        "d3_SetObjectAngleDirect"
       ],
       "doc": "The fresh yaw overwrites +0x108, sign included.",
       "src": "ch_WalkOnPathRotation:19"
@@ -168,7 +168,7 @@
         "slow_ramp = abs(yaw_mrad) > 2094"
       ],
       "calls": [
-        "d3_SetObjectEulerRotation"
+        "d3_SetObjectAngleDirect"
       ],
       "src": "ch_WalkOnPathRotation:48",
       "doc": "The character turns one more step and still does not face the waypoint."
@@ -179,7 +179,7 @@
       "event": "rotate",
       "guard": "abs(yaw_mrad) <= 40",
       "calls": [
-        "d3_SetObjectEulerRotation"
+        "d3_SetObjectAngleDirect"
       ],
       "src": "ch_WalkOnPathRotation:68",
       "doc": "The remaining angle is small enough to snap the character onto the waypoint heading."
@@ -193,7 +193,7 @@
         "slow_ramp = abs(yaw_mrad) > 2094"
       ],
       "calls": [
-        "d3_SetObjectEulerRotation"
+        "d3_SetObjectAngleDirect"
       ],
       "src": "ch_WalkOnPathRotation:101",
       "doc": "The turn step of this frame covers the rest of the angle, so the turn ends."
@@ -207,7 +207,7 @@
         "slow_ramp = abs(yaw_mrad) > 2094"
       ],
       "calls": [
-        "d3_SetObjectEulerRotation"
+        "d3_SetObjectAngleDirect"
       ],
       "src": "ch_WalkOnPathRotation:65",
       "doc": "The turn step went past the waypoint heading, so the character now has to turn back the other way."
@@ -220,7 +220,7 @@
         "slow_ramp = abs(yaw_mrad) > 2094"
       ],
       "calls": [
-        "d3_SetObjectEulerRotation"
+        "d3_SetObjectAngleDirect"
       ],
       "src": "ch_WalkOnPathRotation:94",
       "doc": "The character turns one more step and still does not face the waypoint."

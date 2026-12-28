@@ -437,7 +437,7 @@ void gm_LoadCityMap(char*);
 void d2_SetOverlayAnimation(int, int);
 int d2_SetFormVisibility(int, int);
 void d2_ClearBackdropResource(void);
-void d3_SetViewport(float, float, float, float, int, int, int, int, int);
+void d3_SetViewVolume(float, float, float, float, int, int, int, int, int);
 void d2_ClearSurface(int);
 void d2_SetBackdropResource(int);
 void d2_PositionFormWindows(int, int);
@@ -549,7 +549,7 @@ unsigned short gm_RandomMod(int);
 void d3_UpdateEntityStageMeshes(char* e, char* q, int a);
 void d3_TransformPoint(char*, float*, float*);
 void d3_TransformDirection(char*, char*, float*);
-void d3_InvalidateSubTreeFlags(Model*, int);
+void d3_InvalidateObject(Model*, int);
 void d3_ClearSceneObjectCache(void);
 void d3_InitSkyLayer(char*);
 void d3_BlendSceneLightingPreset(int, int, float, int);
@@ -557,7 +557,7 @@ void d3_FreeObjectAnimation(void*);
 void d3_AnimateObjectTransform(char*, Vec3*, Vec3*, int, int);
 void d3_DestroySkyLayer(void);
 void d3_ApplyObjectAnimation(char*, char*, int);
-void d3_SetNodePosition(char*, int*);
+void d3_SetObjectPosition(char*, int*);
 void d3_UpdateObjectLighting(char*);
 char d3_SetObjectVisible(char*, char);
 char* d3_FindSceneObjectAtScreenPoint(float, float, int, int);
@@ -657,7 +657,7 @@ void amt_NotifyLowRankEligibility(void*);
 void msx_FadeMasterVolumeIfTrackActive(float, int);
 int gm_CalcBuildingRoundBalance(void*, int, int*);
 void he_FreeAction(HE_ACTION*);
-void d3_SetObjectRotation(char*, void*);
+void d3_SetObjectAngle(char*, void*);
 void gm_PackGameTime(void*, void*);
 int gm_CalcEntityTaxSlots(unsigned short, int*, int);
 void sb_PlayVoice(char*, char*, int, int, int, int, int);
@@ -836,7 +836,7 @@ void main_ShutdownSubsystems(void)
 	vfs_ShutdownResources();
 	d3_SelectSceneContext(0, 1);
 	SHUTDOWN_FREE_BUFFERS();
-	d3_Shutdown();
+	d3_Close();
 #if !defined(REBREW_GOLD)
 	d3_ReleaseGraphicsInterfaces();
 #endif
@@ -2100,7 +2100,7 @@ int d2_StartLocalSessionSetup(void)
 			strcpy(main_ConnEntries.nt_LocalSessionInfo.player_name, app_RuntimeRecords.d2_SelectedPlayerName);
 			lobbycommands_MainState.d2_BrowserSelectedHost.info = main_ConnEntries.nt_LocalSessionInfo;
 			lobbycommands_MainState.d2_BrowserSelectedHost.slot_state = 0x3f;
-			d3_SetViewport(
+			d3_SetViewVolume(
 				d3_ViewportRight_2 - d3_ViewportLeft_2,
 				d3_ViewportBottom_2 - d3_ViewportTop_2,
 				d3_ViewportLeft_2,
@@ -2699,7 +2699,7 @@ void main_Menue(void)
 	if (!d3_LoadScene("scenes/*spielerauswahl.ed3", 0, 0)) {
 		ReportMessage("main_Menue:Could not load 3D-scene...");
 	}
-	d3_SetViewport(
+	d3_SetViewVolume(
 		(*(short*) &d2_ViewportWidth),
 		(*(short*) &(*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight))),
 		0,
@@ -3046,7 +3046,7 @@ void main_Menue(void)
 	if (!d3_LoadScene("scenes/*spielerauswahl.ed3", 0, 0)) {
 		ReportMessage("main_Menue:Could not load 3D-scene...");
 	}
-	d3_SetViewport(
+	d3_SetViewVolume(
 		d2_ViewportWidth,
 		(*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight)),
 		0,
@@ -3498,7 +3498,7 @@ Figure* ch_CreateCharacterAtSceneObject(char* res, char* kind, int anim)
 		pos[2] = 0.0f;
 		d3_TransformDirection(h, ((char*) d3_UnitAxisVectors), at);
 		pos[1] = d3_SignedPlanarAngle((float*) d3_UnitAxisVectors, at);
-		d3_SetObjectRotation((char*) f->model, pos);
+		d3_SetObjectAngle((char*) f->model, pos);
 		ch_PlaceOnGround(f, 0);
 #if defined(REBREW_GOLD)
 		/* Gold stores the owner four bytes before the later model layout. */
@@ -3506,7 +3506,7 @@ Figure* ch_CreateCharacterAtSceneObject(char* res, char* kind, int anim)
 #else
 		f->model->owner = f;
 #endif
-		d3_InvalidateSubTreeFlags(f->model, 1);
+		d3_InvalidateObject(f->model, 1);
 		ch_PreloadCharacterMotions(f, 1, "bewegung/gehen");
 		f->model->x48 = 0;
 		f->speed = 0.7f;
@@ -5762,8 +5762,8 @@ int d2_RunChooseCityDialog(int unused, int network)
 	d3_ClearSceneObjectCache();
 	d2_ClearStatusTextSlots();
 	d3_SelectSceneContext(0, 0);
-	d3_SetNodePosition(d3_ActiveCamera, (int*) (d3_ActiveCamera + 0x5c));
-	d3_SetObjectRotation(d3_ActiveCamera, (float*) (d3_ActiveCamera + 0x90));
+	d3_SetObjectPosition(d3_ActiveCamera, (int*) (d3_ActiveCamera + 0x5c));
+	d3_SetObjectAngle(d3_ActiveCamera, (float*) (d3_ActiveCamera + 0x90));
 	d3_BlendSceneLightingPreset(0, 0, 1.0f, 0);
 	if (network == 0) {
 		count = vfs_ListFilesByExtension(main_CitiesDataPath, ".CTY", names);
@@ -5823,7 +5823,7 @@ int d2_RunChooseCityDialog(int unused, int network)
 	d2_PositionFormWindows(win1, 1);
 	d2_SetForm(win1, 0);
 	io_AppendText((char*) 0x1abb);
-	d3_SetViewport(
+	d3_SetViewVolume(
 		(float) d2_ViewportWidth,
 		(float) (*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight)),
 		0,
@@ -5984,8 +5984,8 @@ int d2_RunChooseCityDialog(int unused, int network)
 	d3_ClearSceneObjectCache();
 	d2_ClearStatusTextSlots();
 	d3_SelectSceneContext(0, 0);
-	d3_SetNodePosition(d3_ActiveCamera, (int*) (d3_ActiveCamera + 0x5c));
-	d3_SetObjectRotation(d3_ActiveCamera, (float*) (d3_ActiveCamera + 0x90));
+	d3_SetObjectPosition(d3_ActiveCamera, (int*) (d3_ActiveCamera + 0x5c));
+	d3_SetObjectAngle(d3_ActiveCamera, (float*) (d3_ActiveCamera + 0x90));
 	d3_BlendSceneLightingPreset(0, 0, 1.0f, 0);
 	if (network == 0) {
 		count = vfs_ListFilesByExtension(main_CitiesDataPath, (char*) ((int) ".CTY"), names);
@@ -6044,7 +6044,7 @@ int d2_RunChooseCityDialog(int unused, int network)
 	d2_PositionFormWindows(win1, 1);
 	d2_SetForm(win1, 0);
 	io_AppendText((char*) (0x1abb));
-	d3_SetViewport(
+	d3_SetViewVolume(
 		(float) d2_ViewportWidth,
 		(float) (*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight)),
 		0.0f,
@@ -6229,7 +6229,7 @@ void d2_ShowLoadingScreen(void)
 	d2_BoundsBlock.d2_DirtyMaxY = -1;
 	d2_BoundsBlock.d2_DirtyMinY = -1;
 #endif
-	d3_SetViewport(
+	d3_SetViewVolume(
 		(float) d2_ViewportWidth,
 		(float) (*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight)),
 		0.0f,
@@ -7592,8 +7592,8 @@ void d2_RunRoundSummaryDialog(void)
 	k = (((unsigned short) (*(int*) &gm_LocalPlayerSlot)) & 0xffff) * 0x21c;
 	sel->f_3c += *(int*) (k + ((int) (((char*) spiel_ActorSlots.gm_EntitySlotTable) + 0x1a0))) +
 				 *(int*) (k + ((int) (((char*) spiel_ActorSlots.gm_EntitySlotTable) + 0x1a4)));
-	d3_SetNodePosition((char*) d3_ActiveCamera, (int*) (((int) sel) + 0x8c));
-	d3_SetObjectRotation((char*) d3_ActiveCamera, (int*) (((int) sel) + 0x9c));
+	d3_SetObjectPosition((char*) d3_ActiveCamera, (int*) (((int) sel) + 0x8c));
+	d3_SetObjectAngle((char*) d3_ActiveCamera, (int*) (((int) sel) + 0x9c));
 	if (cut_PendingCutscenesReady == 0) {
 		goto fold;
 	}
@@ -8637,9 +8637,9 @@ void gm_RunRoundUpdate(void)
 								(unsigned long) &d3_BuildingCategorySceneIndices),
 					1
 				);
-				d3_InitUniverse(3);
+				d3_InflateUniverse(3);
 				plt_UpdatePlantStages((void*) bldPtr->plant_map.u32);
-				d3_DeinitUniverse(3);
+				d3_DeflateUniverse(3);
 				d3_SelectSceneContext(tmpVal, 1);
 			}
 		}
@@ -9180,7 +9180,7 @@ void main_RunGameLoop(int skipBuildingInit)
 		d2_InitDefaultBookmarks();
 	}
 	gm_ApplyGameSettings();
-	d3_SetViewport(
+	d3_SetViewVolume(
 		(d3_ViewportRight_2 - d3_ViewportLeft_2),
 		(d3_ViewportBottom_2 - d3_ViewportTop_2),
 		d3_ViewportLeft_2,

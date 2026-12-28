@@ -35,7 +35,7 @@
 
 #if defined(REBREW_GOLD)
 #undef d3_FindSceneObject
-#undef d3_VisitSceneObjects
+#undef d3_EnumObjectsUniverse
 #endif
 /* clang-format on */
 
@@ -244,13 +244,13 @@ void d3_SelectSceneContext(int, int);
 void d3_AnimateObjectTransform(char*, char*, D3_VEC3_BUILD*, int, int);
 
 #if !defined(REBREW_GOLD)
-void d3_VisitSceneObjects(int scene, int node, int flags, int callback, void* context);
+void d3_EnumObjectsUniverse(int scene, int node, int flags, int callback, void* context);
 #endif
 void d3_SetSubtreeVisible(int, int);
 void d3q_RemoveObjectTree(int, int);
 int d3_LoadObjectFile(char* path, void* stream, char* parent);
-void d3_SetNodePosition(char*, struct vec3*);
-void d3_SetObjectRotation(char*, float*);
+void d3_SetObjectPosition(char*, struct vec3*);
+void d3_SetObjectAngle(char*, float*);
 
 #if defined(REBREW_GOLD)
 extern int gm_AllEntitiesControllable;
@@ -1915,8 +1915,8 @@ char d3_CollectObjectCallback(int v, int* list)
 #define d3_FindSceneObject(root, flags, ptr, name)                                                                     \
 	d3_FindSceneObject((char*) (root), (flags), (char*) (ptr), (char*) (name))
 /* Gold 0x438d40 follows children at +0x1fc and siblings at +0x1f0. */
-#define d3_VisitSceneObjects(scene, node, flags, callback, context)                                                    \
-	d3_VisitSceneObjects(                                                                                              \
+#define d3_EnumObjectsUniverse(scene, node, flags, callback, context)                                                  \
+	d3_EnumObjectsUniverse(                                                                                            \
 		(char*) (scene),                                                                                               \
 		(char*) (node),                                                                                                \
 		(flags),                                                                                                       \
@@ -1954,7 +1954,7 @@ void d3_UpdateBuildStageMeshes(int action)
 	if (cur == -1 && obj != 0) {
 		list.count = 0;
 		list.handle = obj;
-		d3_VisitSceneObjects(d3_ActiveScene, obj, 0x2c0, (int) d3_CollectObjectCallback, &list);
+		d3_EnumObjectsUniverse(d3_ActiveScene, obj, 0x2c0, (int) d3_CollectObjectCallback, &list);
 		idx = 0;
 		while (idx < list.count) {
 			slot = (int) list.items[idx];
@@ -1983,7 +1983,7 @@ void d3_UpdateBuildStageMeshes(int action)
 	}
 	list.count = 0;
 	list.handle = obj;
-	d3_VisitSceneObjects(d3_ActiveScene, obj, 0x2c0, (int) d3_CollectObjectCallback, &list);
+	d3_EnumObjectsUniverse(d3_ActiveScene, obj, 0x2c0, (int) d3_CollectObjectCallback, &list);
 	idx = 0;
 	while (idx < list.count) {
 		int item;
@@ -2083,7 +2083,7 @@ int d3_CountBuildStageMeshes(char* action)
 	sprintf(buf, "he_%i", ((HE_ACTION_RECORD*) action)->serial);
 	l.handle = (int) d3_FindSceneObject(0, 0x1c0, 0, buf);
 	l.count = 0;
-	d3_VisitSceneObjects(d3_ActiveScene, l.handle, 0x2c0, (int) d3_CollectObjectCallback, &l);
+	d3_EnumObjectsUniverse(d3_ActiveScene, l.handle, 0x2c0, (int) d3_CollectObjectCallback, &l);
 	for (i = 1; i < l.count; i++) {
 		n = 0;
 		((D3_OBJECT*) l.e[i])->pick_mask = 0;
@@ -2110,7 +2110,7 @@ int d3_CountBuildStageMeshes(char* action)
 	return best;
 }
 #if defined(REBREW_GOLD)
-#undef d3_VisitSceneObjects
+#undef d3_EnumObjectsUniverse
 #undef d3_FindSceneObject
 #endif
 
@@ -2149,8 +2149,8 @@ char* he_CreateGebaeudeSceneModel(float* rot, struct vec3* pos, unsigned char* k
 		d3_SelectSceneContext(saved, 1);
 		return 0;
 	}
-	d3_SetNodePosition(h, pos);
-	d3_SetObjectRotation(h, rot);
+	d3_SetObjectPosition(h, pos);
+	d3_SetObjectAngle(h, rot);
 #if defined(REBREW_GOLD)
 	h[0x211] = (h[0x211] & 0xfb) | 2;
 #else
@@ -2163,8 +2163,8 @@ char* he_CreateGebaeudeSceneModel(float* rot, struct vec3* pos, unsigned char* k
 		d3_SelectSceneContext(saved, 1);
 		return 0;
 	}
-	d3_SetNodePosition(h, pos);
-	d3_SetObjectRotation(h, rot);
+	d3_SetObjectPosition(h, pos);
+	d3_SetObjectAngle(h, rot);
 	d3_ReparentFackelLights((int) h);
 	d3_AlignObjectToTerrain(h, 1, 0);
 	if (*(float*) (h + 0x50) < pos->y) {
@@ -2184,7 +2184,7 @@ char* he_CreateGebaeudeSceneModel(float* rot, struct vec3* pos, unsigned char* k
 }
 
 #if defined(REBREW_GOLD)
-#define d3_VisitSceneObjects ((void (*)(int, int, int, int, void*)) d3_VisitSceneObjects)
+#define d3_EnumObjectsUniverse ((void (*)(int, int, int, int, void*)) d3_EnumObjectsUniverse)
 #endif
 /* ADDRESS: GOLDTL 0x005744c0 */
 /* ADDRESS: GOLDDETL 0x0055a440 */
@@ -2414,7 +2414,7 @@ void gm_HandleHausbau(char* action_record)
 		for (stage_count_or_loop_cursor = 0; stage_count_or_loop_cursor < 33; stage_count_or_loop_cursor++) {
 			lot_scene_objects[stage_count_or_loop_cursor] = 0;
 		}
-		d3_VisitSceneObjects(
+		d3_EnumObjectsUniverse(
 			d3_ActiveScene,
 			*(int*) (lot_geometry + 0x50),
 			0x2c0,
@@ -2468,7 +2468,7 @@ void gm_HandleHausbau(char* action_record)
 		for (stage_count_or_loop_cursor = 0; stage_count_or_loop_cursor < 33; stage_count_or_loop_cursor++) {
 			lot_scene_objects[stage_count_or_loop_cursor] = 0;
 		}
-		d3_VisitSceneObjects(
+		d3_EnumObjectsUniverse(
 			d3_ActiveScene,
 			command_id_or_scene_selection,
 			0x2c0,
@@ -2820,7 +2820,7 @@ void gm_HandleHausbau(char* action_record)
 	return;
 }
 #if defined(REBREW_GOLD)
-#undef d3_VisitSceneObjects
+#undef d3_EnumObjectsUniverse
 #endif
 
 #if !defined(REBREW_GOLD)

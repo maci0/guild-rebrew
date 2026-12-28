@@ -34,7 +34,7 @@
       "basis": "source"
     },
     {
-      "function": "d3_ReleaseObjectResources",
+      "function": "FreeOneLOD",
       "module": "GOLDTL",
       "va": "0x00439c90",
       "basis": "source"
@@ -178,7 +178,7 @@
     },
     {
       "id": "release",
-      "label": "d3_ReleaseObjectResources",
+      "label": "FreeOneLOD",
       "doc": "The owning model's resources are released."
     },
     {
@@ -438,7 +438,7 @@
       "event": "set-frame",
       "calls": [
         "d3_StepAnimFrame",
-        "d3_InvalidateSubTreeFlags"
+        "d3_InvalidateObject"
       ],
       "doc": "Code pins a waiting animation to a chosen frame, for example to show a specific pose. Index is clamped to frame_count - 1. The clock is 0, or the frame duration minus 1 on the last frame.",
       "src": "d3_SetAnimFrame:20"
@@ -449,7 +449,7 @@
       "event": "set-frame",
       "calls": [
         "d3_StepAnimFrame",
-        "d3_InvalidateSubTreeFlags"
+        "d3_InvalidateObject"
       ],
       "src": "d3_SetAnimFrame:20",
       "doc": "Code pins a finished animation to a chosen frame, for example to show a specific pose."
@@ -461,7 +461,7 @@
       "calls": [
         "d3_ReleaseAnim"
       ],
-      "src": "d3_ReleaseObjectResources:50",
+      "src": "FreeOneLOD:50",
       "doc": "The model is torn down, so its waiting animation is given back."
     },
     {
@@ -471,7 +471,7 @@
       "calls": [
         "d3_ReleaseAnim"
       ],
-      "src": "d3_ReleaseObjectResources:50",
+      "src": "FreeOneLOD:50",
       "doc": "The model is torn down, so its frozen animation is given back."
     },
     {
@@ -481,7 +481,7 @@
       "calls": [
         "d3_ReleaseAnim"
       ],
-      "src": "d3_ReleaseObjectResources:50",
+      "src": "FreeOneLOD:50",
       "doc": "The model is torn down while the animation plays. The slot is emptied."
     },
     {
@@ -491,7 +491,7 @@
       "calls": [
         "d3_ReleaseAnim"
       ],
-      "src": "d3_ReleaseObjectResources:50",
+      "src": "FreeOneLOD:50",
       "doc": "The model is torn down while the animation plays backward. The slot is emptied."
     },
     {

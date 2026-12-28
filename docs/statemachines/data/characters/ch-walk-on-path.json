@@ -453,7 +453,7 @@
       "guard": "anim_arrived && exact_flag",
       "calls": [
         "ch_FinishAni",
-        "d3_SetNodePosition",
+        "d3_SetObjectPosition",
         "ch_PlaceOnGround"
       ],
       "doc": "The character has reached its target and stops walking. Flag 0x80 is set and the character is placed exactly on the end position.",

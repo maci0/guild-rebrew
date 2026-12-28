@@ -127,9 +127,9 @@
         "height_mode = 0"
       ],
       "calls": [
-        "d3_SetNodePosition",
+        "d3_SetObjectPosition",
         "d3_ComputeYawToTarget",
-        "d3_SetObjectRotation",
+        "d3_SetObjectAngle",
         "d3sm_3D2SuperMap"
       ],
       "src": "ch_UpdateAttachedModelPosition:64",
@@ -144,9 +144,9 @@
         "height_mode = 1"
       ],
       "calls": [
-        "d3_SetNodePosition",
+        "d3_SetObjectPosition",
         "d3_ComputeYawToTarget",
-        "d3_SetObjectRotation",
+        "d3_SetObjectAngle",
         "d3sm_3D2SuperMap",
         "d3_GetFloorHeight"
       ],
@@ -162,9 +162,9 @@
         "height_mode = 2"
       ],
       "calls": [
-        "d3_SetNodePosition",
+        "d3_SetObjectPosition",
         "d3_ComputeYawToTarget",
-        "d3_SetObjectRotation",
+        "d3_SetObjectAngle",
         "d3sm_3D2SuperMap",
         "d3_GetFloorHeight"
       ],
@@ -179,9 +179,9 @@
         "height_mode = 0"
       ],
       "calls": [
-        "d3_SetNodePosition",
+        "d3_SetObjectPosition",
         "d3_ComputeYawToTarget",
-        "d3_SetObjectRotation",
+        "d3_SetObjectAngle",
         "d3sm_3D2SuperMap"
       ],
       "src": "ch_UpdateAttachedModelPosition:89",

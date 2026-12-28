@@ -27,7 +27,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "Mask 0x40 of the d3_TestBoxAgainstFrustum result byte."
+      "doc": "Mask 0x40 of the d3_IsBBoxVisible result byte."
     },
     {
       "name": "low_bits",
@@ -75,7 +75,7 @@
       "guard": "has_cell",
       "calls": [
         "d3q_GetBBox",
-        "d3_TestBoxAgainstFrustum"
+        "d3_IsBBoxVisible"
       ],
       "src": "d3q_MarkHidden:12",
       "doc": "A real cell: transform its bounding box and test it against the camera view volume."

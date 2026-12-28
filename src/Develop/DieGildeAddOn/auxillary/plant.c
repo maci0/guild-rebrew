@@ -145,12 +145,12 @@ typedef struct {
 } AI_WALK_MAP;
 
 int d3_LoadObjectFile(char* path, void* stream, char* parent);
-void d3_SetNodePosition(void*, float*);
+void d3_SetObjectPosition(void*, float*);
 void d3_SetSubtreeVisible(void*, int);
 char* d3sm_CreateMap(int* floor, int n, int mode);
 int lc_GetBauplatzPrefix(int key, char* out);
 int d3_TransformPoint(char* object, char* pos, float* result);
-char d3_VisitSceneObjects(char* scene, char* node, unsigned int flags, char (*cb)(char*, char*), char* ctx);
+char d3_EnumObjectsUniverse(char* scene, char* node, unsigned int flags, char (*cb)(char*, char*), char* ctx);
 int d3_CollectUnusedSceneObjects(int, int*);
 void d3_ShowPflanzenMapEntries(D3_PFLANZEN_MAP_ENTRY* tab);
 #endif
@@ -694,7 +694,7 @@ void init_SetPflanzenMap(char* slot, int mode)
 		axis_value =
 			*(unsigned char*) (*(int*) mat * (unsigned char) slot[9] + *(int*) (mat + 0x10) + (unsigned char) slot[8]);
 		pos[2] += (axis_value * *(float*) (mat + FLOOR_GRID + 0x38));
-		d3_SetNodePosition(obj, pos);
+		d3_SetObjectPosition(obj, pos);
 	}
 #ifdef REBREW_GOLD
 	d3_UpdateObjectHierarchyLighting(obj);
@@ -872,7 +872,7 @@ int rd_ConnectBuildingToSupermap(int sceneObjectArg, int typeIdArg)
 	pos[2] = 0.0f;
 	d3_TransformToWorldSpace((char*) sceneObjectArg, pos, (float*) (ctx + 0x40));
 	*(int*) (ctx + 0x50) = 0;
-	d3_VisitSceneObjects((char*) d3_ActiveScene, 0, 0x180, d3_MatchObjectByNameAndPos, ctx);
+	d3_EnumObjectsUniverse((char*) d3_ActiveScene, 0, 0x180, d3_MatchObjectByNameAndPos, ctx);
 	if (*(int*) (ctx + 0x50) == 0) {
 		d3sm_Destroy(SUPERMAP->map);
 		return 0;

@@ -89,7 +89,7 @@ stateDiagram-v2
 | Scene object hide and light kind toggle |  | normal | Hiding a scene object saves its kind word at +0x218 to +0x21c and replaces it with d3_OBJECT_HIDDEN (1); showing it copies the saved kind back. Showing a hidden light (kind 5 or 6) relights the scene. | [Scene object hide and light kind toggle](d3-object-kind-toggle.md) |
 | Scene object spawn and node kind |  | normal | d3_SpawnObject allocates a 0x228 byte scene node and decides its node kind (art, +0x218). Requested kinds below 5 are kept. For 5 and above a 0x1ac byte extension block is added and the first letter of the name picks kind 5, 6, 7 or 8. | [Scene object spawn and node kind](d3-object-spawn.md) |
 | Scene object supermap flags |  | normal | In GOLD, byte +0x212 of a scene object carries a two-bit transient layer (bits 2 and 3) and a blocked bit (0x10). d3_ProjectObjectToSupermap leaves an object out of the supermap when its layer shares a bit with the supermap's layer mask (+0x30) and it is not blocked; d3_ExpandObjectBounds likewise counts only objects with layer 0 or the blocked bit. | [Scene object supermap flags (GOLD)](d3-object-supermap-flags.md) |
-| Scene object unlink and teardown |  | normal | How a 3D scene object leaves the scene tree. Mask 2 of flags0 marks a linked object. d3_UnlinkObject takes it out of its parent's child list, d3_DestroyObject unlinks and then disposes it. | [Scene object unlink and teardown](d3-object-teardown.md) |
+| Scene object unlink and teardown |  | normal | How a 3D scene object leaves the scene tree. Mask 2 of flags0 marks a linked object. d3_EntangleObject takes it out of its parent's child list, d3_DestroyObject unlinks and then disposes it. | [Scene object unlink and teardown](d3-object-teardown.md) |
 
 ## Transitions
 
@@ -160,16 +160,16 @@ stateDiagram-v2
 | `d3_GetObjectMesh` | native disassembly | EXACT | GOLDTL `0x00436930` | [`d3_core.c`](../../../../src/Develop/Units/d3/d3_core.c) |
 | `d3_UpdateBuildStageMeshes` | C source | EXACT | GOLDTL `0x00573e10` | [`he_core.c`](../../../../src/Develop/DieGildeAddOn/messages/he_core.c) |
 | `d3_HandleDebugObjectInput` | native disassembly | EXACT | GOLDTL `0x00449630` | [`d3_scene_read.c`](../../../../src/Develop/Units/d3/d3_scene_read.c) |
-| `d3_UpdateSceneObjectLodAndBounds` | native disassembly | EXACT | GOLDTL `0x00438450` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
-| `d3_ChangeObjectTransparency` | C source | EXACT | GOLDTL `0x0043a3f0` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
+| `d3_UpdateSceneObjectLodAndBounds` | native disassembly | EXACT | GOLDTL `0x00438450` | [`d3_engine.c`](../../../../src/Develop/Units/d3/d3_engine.c) |
+| `d3_ChangeObjectTransparency` | C source | EXACT | GOLDTL `0x0043a3f0` | [`d3_engine.c`](../../../../src/Develop/Units/d3/d3_engine.c) |
 | `anm_QueueAnimalModel` | C source | EXACT | GOLDTL `0x004bcab0` | [`animals.c`](../../../../src/Develop/DieGildeAddOn/auxillary/animals.c) |
 | `d3e_RegisterSceneEvent` | C source | EXACT | GOLDTL `0x0043b660` | [`d3_event.c`](../../../../src/Develop/Units/d3/d3_event.c) |
 | `d3_BindEntitySceneObject` | C source | EXACT | GOLDTL `0x00510820` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
-| `d3_DisposeObject` | C source | EXACT | GOLDTL `0x004398d0` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
+| `d3_DisposeObject` | C source | EXACT | GOLDTL `0x004398d0` | [`d3_engine.c`](../../../../src/Develop/Units/d3/d3_engine.c) |
 | `d3_SetObjectVisible` | C source | EXACT | GOLDDETL `0x0043b050` | [`d3_interface.c`](../../../../src/Develop/Units/d3/d3_interface.c) |
-| `d3_SpawnObject` | C source | EXACT | GOLDTL `0x00439750` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
+| `d3_SpawnObject` | C source | EXACT | GOLDTL `0x00439750` | [`d3_engine.c`](../../../../src/Develop/Units/d3/d3_engine.c) |
 | `ecmd_SetTransient` | C source | RELOC | GOLD `0x0040ef40` | [`cmd_d3.c`](../../../../src/Develop/Units/cmd/cmd_d3.c) |
-| `d3_UnlinkObject` | C source | EXACT | GOLDTL `0x0043a0a0` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
+| `d3_EntangleObject` | C source | EXACT | GOLDTL `0x0043a0a0` | [`d3_engine.c`](../../../../src/Develop/Units/d3/d3_engine.c) |
 
 ## Sub-machines
 
@@ -188,7 +188,7 @@ stateDiagram-v2
 - [Scene object hide and light kind toggle](d3-object-kind-toggle.md): Hiding a scene object saves its kind word at +0x218 to +0x21c and replaces it with d3_OBJECT_HIDDEN (1); showing it copies the saved kind back. Showing a hidden light (kind 5 or 6) relights the scene. In Gold, d3_ToggleObjectHighlightCallback also switches a visible light object whose name starts with 'r' between kind 5 and kind 6.
 - [Scene object spawn and node kind](d3-object-spawn.md): d3_SpawnObject allocates a 0x228 byte scene node and decides its node kind (art, +0x218). Requested kinds below 5 are kept. For 5 and above a 0x1ac byte extension block is added and the first letter of the name picks kind 5, 6, 7 or 8.
 - [Scene object supermap flags (GOLD)](d3-object-supermap-flags.md): In GOLD, byte +0x212 of a scene object carries a two-bit transient layer (bits 2 and 3) and a blocked bit (0x10). d3_ProjectObjectToSupermap leaves an object out of the supermap when its layer shares a bit with the supermap's layer mask (+0x30) and it is not blocked; d3_ExpandObjectBounds likewise counts only objects with layer 0 or the blocked bit. Scripts set both through the SetTransient and SetBlocked commands.
-- [Scene object unlink and teardown](d3-object-teardown.md): How a 3D scene object leaves the scene tree. Mask 2 of flags0 marks a linked object. d3_UnlinkObject takes it out of its parent's child list, d3_DestroyObject unlinks and then disposes it. Helpers in the same file release what it owns: the draw data with its model parts, textures and animations, and the four auxiliary slots.
+- [Scene object unlink and teardown](d3-object-teardown.md): How a 3D scene object leaves the scene tree. Mask 2 of flags0 marks a linked object. d3_EntangleObject takes it out of its parent's child list, d3_DestroyObject unlinks and then disposes it. Helpers in the same file release what it owns: the draw data with its model parts, textures and animations, and the four auxiliary slots.
 
 ## Notes
 

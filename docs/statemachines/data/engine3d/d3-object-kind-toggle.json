@@ -166,7 +166,7 @@
         "kind = 6"
       ],
       "calls": [
-        "d3_InvalidateSubTreeFlags"
+        "d3_InvalidateObject"
       ],
       "doc": "Gold: an 'r' light is switched to kind 6, the flickering kind; the current game tick is stored at +0x40 and the subtree is marked dirty.",
       "src": "d3_ToggleObjectHighlightCallback:5"
@@ -181,7 +181,7 @@
       ],
       "calls": [
         "d3_FreeObjectLightNodes",
-        "d3_InvalidateSubTreeFlags"
+        "d3_InvalidateObject"
       ],
       "doc": "Gold: a kind 6 light goes back to kind 5, its light nodes are freed and the subtree is marked dirty.",
       "src": "d3_ToggleObjectHighlightCallback:12"

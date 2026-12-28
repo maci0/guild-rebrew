@@ -4,7 +4,7 @@ Generated from [`data/engine3d/d3-gold-material-clip-plane.json`](../../data/eng
 
 [Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Frame and scene rendering](map-engine3d-frame.md)
 
-GOLD keeps one object per frame whose material carries flag 0x20 at +0x68 (a mirror) as the clip plane object (global 0x0063344c). d3_PrepareMirrorData is offered each drawn object; the first one that qualifies claims the slot until d3_RenderScene resets it.
+GOLD keeps one object per frame whose material carries flag 0x20 at +0x68 (a mirror) as the clip plane object (global 0x0063344c). d3_PrepareMirrorData is offered each drawn object; the first one that qualifies claims the slot until d3_Draw resets it.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/d3-gold-material-clip-plane)
 
@@ -33,7 +33,7 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| No clip plane object this frame | `0` | initial | No object has claimed the slot; the pass that needs the plane (GOLD.d3_RenderScene:75) is skipped if this stays so. |  |
+| No clip plane object this frame | `0` | initial | No object has claimed the slot; the pass that needs the plane (GOLD.d3_Draw:75) is skipped if this stays so. |  |
 | Clip plane object chosen |  | normal | One object owns the plane for this frame; all later objects are ignored. |  |
 
 ## Transitions
@@ -44,15 +44,15 @@ stateDiagram-v2
 | 1 | No clip plane object this frame | prepare | `!has_material` | No clip plane object this frame | The object has no mesh, no model or no flagged material. |  |  | `d3_PrepareMirrorData:34` |
 | 2 | No clip plane object this frame | prepare | `refresh ? has_face && clip_ok : buffer` | Clip plane object chosen | The object qualifies. When it is flagged for refresh the old buffer is freed, the plane normal is taken from the first matching face and turned into view space, the plane distance is computed from the face's first vertex and a new clipping buffer is built for the visible mirror faces. Otherwise the buffer from an earlier frame is reused. | `active = refresh ? 1 : active`<br>`buffer = 1` | `d3_TransformDirectionToView` `CreateClippingPlanes4Texture` | `d3_PrepareMirrorData:84` |
 | 3 | No clip plane object this frame | prepare |  | No clip plane object this frame | The material is present but no plane buffer results: no face is marked 0x80 after a refresh, the clipping buffer could not be built (the plane flag stays set), or there never was a buffer. | `active = refresh ? has_face : active`<br>`buffer = refresh ? 0 : buffer` |  | `d3_PrepareMirrorData:63` |
-| 4 | Clip plane object chosen | frame-start |  | No clip plane object this frame | A new frame starts and the slot is cleared. |  |  | `GOLD.d3_RenderScene:52` |
-| 5 | No clip plane object this frame | frame-start |  | No clip plane object this frame | A new frame starts with the slot already empty. |  |  | `GOLD.d3_RenderScene:52` |
+| 4 | Clip plane object chosen | frame-start |  | No clip plane object this frame | A new frame starts and the slot is cleared. |  |  | `GOLD.d3_Draw:52` |
+| 5 | No clip plane object this frame | frame-start |  | No clip plane object this frame | A new frame starts with the slot already empty. |  |  | `GOLD.d3_Draw:52` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
 | `prepare` | d3_PrepareMirrorData(object, context) | During scene traversal an object is offered as the frame's clip plane object. |
-| `frame-start` | d3_RenderScene resets the slot | A new frame begins rendering. |
+| `frame-start` | d3_Draw resets the slot | A new frame begins rendering. |
 
 ## Variables
 
@@ -70,10 +70,10 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `d3_PrepareMirrorData` | C source | RELOC | GOLD `0x004554a0` | [`d3_mirror.c`](../../../../src/Develop/Units/d3/d3_mirror.c) |
-| `d3_RenderScene` | C source | EXACT | GOLD `0x0043e200` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
+| `d3_Draw` | C source | EXACT | GOLD `0x0043e200` | [`d3_engine.c`](../../../../src/Develop/Units/d3/d3_engine.c) |
 
 ## Notes
 
-- Material flag 0x20 marks a mirror: CreateClippingPlanes4Texture, which builds the clip data for that material, names its allocations "d3_mir:CrClippingPolys", "d3_mir:CrClippingPoints" and "d3_mir:CrClippingPlanesFinal" (strings at 0x005fcd3c, 0x005fcd24, 0x005fcd04), and the pass at GOLD.d3_RenderScene:75 that needs the plane visits the scene with HandleMirror.
+- Material flag 0x20 marks a mirror: CreateClippingPlanes4Texture, which builds the clip data for that material, names its allocations "d3_mir:CrClippingPolys", "d3_mir:CrClippingPoints" and "d3_mir:CrClippingPlanesFinal" (strings at 0x005fcd3c, 0x005fcd24, 0x005fcd04), and the pass at GOLD.d3_Draw:75 that needs the plane visits the scene with HandleMirror.
 - The function is declared to return an object but falls off its end on the non-claiming paths; callers must not use the result there.
 - CreateClippingPlanes4Texture (GOLD 0x00454bd0, 721 bytes, no C body) was read natively; its return-0 paths are modelled by clip_ok.

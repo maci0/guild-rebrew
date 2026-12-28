@@ -31,7 +31,7 @@
 #undef CreateParticle
 
 #if defined(REBREW_GOLD)
-#undef d3_VisitSceneObjects
+#undef d3_EnumObjectsUniverse
 #endif
 /* clang-format on */
 
@@ -286,7 +286,7 @@ typedef struct {
 } H_4106b0;
 
 #if !defined(REBREW_GOLD)
-void d3_VisitSceneObjects(int scene, int node, int flags, void* cb, void* context);
+void d3_EnumObjectsUniverse(int scene, int node, int flags, void* cb, void* context);
 #endif
 
 #if defined(REBREW_GOLD)
@@ -297,8 +297,8 @@ void d3_CreateSceneModelObject(int, int*, float*, int);
 #endif
 void d3_TransformPoint(char*, char*, char*);
 int d3_LoadObjectFile(char* path, void* stream, char* parent);
-void d3_SetNodePosition(char* h, float* pos);
-void d3_SetObjectRotation(char* h, float* v);
+void d3_SetObjectPosition(char* h, float* pos);
+void d3_SetObjectAngle(char* h, float* v);
 void d3_ReplaceObjectModel(char* object, int model_name);
 int gm_EntityAccumulate(void*);
 int gm_RemoveLinkedNodeById(int*, int);
@@ -376,8 +376,8 @@ int d3_CollectMatchingSubObjects(char* name, char* query)
 
 #if defined(REBREW_GOLD)
 /* Gold 0x438d40 follows children at +0x1fc and siblings at +0x1f0. */
-#define d3_VisitSceneObjects(scene, node, flags, callback, context)                                                    \
-	d3_VisitSceneObjects(                                                                                              \
+#define d3_EnumObjectsUniverse(scene, node, flags, callback, context)                                                  \
+	d3_EnumObjectsUniverse(                                                                                            \
 		(char*) (scene),                                                                                               \
 		(char*) (node),                                                                                                \
 		(flags),                                                                                                       \
@@ -393,20 +393,20 @@ int GetRndObjectHandle(char** name)
 
 	memset(&q, 0, sizeof(q));
 	strcpy(q.name, *name);
-	d3_VisitSceneObjects(d3_ActiveScene, 0, 0x140, d3_CollectMatchingSubObjects, &q);
+	d3_EnumObjectsUniverse(d3_ActiveScene, 0, 0x140, d3_CollectMatchingSubObjects, &q);
 	if (q.count == 0) {
 		return 0;
 	}
 	return q.list[rand() % q.count];
 }
 #if defined(REBREW_GOLD)
-#undef d3_VisitSceneObjects
+#undef d3_EnumObjectsUniverse
 #endif
 
 #if defined(REBREW_GOLD)
 /* Gold 0x438d40 follows children at +0x1fc and siblings at +0x1f0. */
-#define d3_VisitSceneObjects(scene, node, flags, callback, context)                                                    \
-	d3_VisitSceneObjects(                                                                                              \
+#define d3_EnumObjectsUniverse(scene, node, flags, callback, context)                                                  \
+	d3_EnumObjectsUniverse(                                                                                            \
 		(char*) (scene),                                                                                               \
 		(char*) (node),                                                                                                \
 		(flags),                                                                                                       \
@@ -430,14 +430,14 @@ int GetRndSubObjectHandle(int* a, char** name)
 	}
 	memset(&q, 0, sizeof(q));
 	strcpy(q.name, *name);
-	d3_VisitSceneObjects(d3_ActiveScene, *a, 0x340, d3_CollectMatchingSubObjects, &q);
+	d3_EnumObjectsUniverse(d3_ActiveScene, *a, 0x340, d3_CollectMatchingSubObjects, &q);
 	if (q.count == 0) {
 		return 0;
 	}
 	return q.list[rand() % q.count];
 }
 #if defined(REBREW_GOLD)
-#undef d3_VisitSceneObjects
+#undef d3_EnumObjectsUniverse
 #endif
 
 /* ADDRESS: GOLDDETL 0x0040d590 */
@@ -533,9 +533,9 @@ int CreateObjectGroupAtDummy(char** name, char** a)
 	}
 	d3_TransformPoint(*a, *a + 0x4c, pos);
 	h = d3_LoadObjectFile(*name, 0, 0);
-	d3_SetNodePosition((char*) h, pos);
+	d3_SetObjectPosition((char*) h, pos);
 	d3_GetObjectEulerRotation(*a, rot);
-	d3_SetObjectRotation((char*) h, rot);
+	d3_SetObjectAngle((char*) h, rot);
 #if defined(REBREW_GOLD)
 	if (h != 0) {
 		d3_UpdateObjectHierarchyLighting((char*) h);
@@ -571,7 +571,7 @@ int ecmd_SetPos(char** objectRef, int* posX, int* posY, int* posZ)
 		*(int*) (*objectRef + 0x4c) = *posX;
 		*(int*) (*objectRef + 0x50) = *posY;
 		*(int*) (*objectRef + 0x54) = *posZ;
-		d3_SetNodePosition(*objectRef, *objectRef + 0x4c);
+		d3_SetObjectPosition(*objectRef, *objectRef + 0x4c);
 		return 0;
 	}
 	evt_LogScriptError(
@@ -996,8 +996,8 @@ char d3_AttachMatchingAnimation(char* scene_object, char* motion_record)
 
 #if defined(REBREW_GOLD)
 /* Gold 0x438d40 follows children at +0x1fc and siblings at +0x1f0. */
-#define d3_VisitSceneObjects(scene, node, flags, callback, context)                                                    \
-	d3_VisitSceneObjects(                                                                                              \
+#define d3_EnumObjectsUniverse(scene, node, flags, callback, context)                                                  \
+	d3_EnumObjectsUniverse(                                                                                            \
 		(char*) (scene),                                                                                               \
 		(char*) (node),                                                                                                \
 		(flags),                                                                                                       \
@@ -1016,12 +1016,12 @@ int AttachAnimLoopedToAll(char** name, char** name2, int* a, int* b)
 	q.a = *a;
 	q.b = *b;
 	if (q.name[0] != 0) {
-		d3_VisitSceneObjects(d3_ActiveScene, 0, 0x40, d3_AttachMatchingAnimation, &q);
+		d3_EnumObjectsUniverse(d3_ActiveScene, 0, 0x40, d3_AttachMatchingAnimation, &q);
 	}
 	return 0;
 }
 #if defined(REBREW_GOLD)
-#undef d3_VisitSceneObjects
+#undef d3_EnumObjectsUniverse
 #endif
 
 /* ADDRESS: GOLDDETL 0x0040e1d0 */
@@ -1036,8 +1036,8 @@ char d3_RemoveAnimationIfNameContains(int a, int b)
 
 #if defined(REBREW_GOLD)
 /* Gold 0x438d40 follows children at +0x1fc and siblings at +0x1f0. */
-#define d3_VisitSceneObjects(scene, node, flags, callback, context)                                                    \
-	d3_VisitSceneObjects(                                                                                              \
+#define d3_EnumObjectsUniverse(scene, node, flags, callback, context)                                                  \
+	d3_EnumObjectsUniverse(                                                                                            \
 		(char*) (scene),                                                                                               \
 		(char*) (node),                                                                                                \
 		(flags),                                                                                                       \
@@ -1060,12 +1060,12 @@ int DetachAnimFromAll(char** args)
 	q.count = 0;
 	q.result = 0;
 	if (q.name[0] != 0) {
-		d3_VisitSceneObjects((int) d3_ActiveScene, 0, 0xc0, d3_RemoveAnimationIfNameContains, &q);
+		d3_EnumObjectsUniverse((int) d3_ActiveScene, 0, 0xc0, d3_RemoveAnimationIfNameContains, &q);
 	}
 	return 0;
 }
 #if defined(REBREW_GOLD)
-#undef d3_VisitSceneObjects
+#undef d3_EnumObjectsUniverse
 #endif
 
 /* ADDRESS: GOLD 0x0040e560 */
@@ -1096,7 +1096,7 @@ int SelectAllTextureSets(char** args, char* pflag)
 	q.result = 0;
 	q.flag = *pflag;
 	if (q.name[0] != 0) {
-		d3_VisitSceneObjects(((char*) d3_ActiveScene), 0, 0xc0, d3_SelectMatchingTextureSet, &q);
+		d3_EnumObjectsUniverse(((char*) d3_ActiveScene), 0, 0xc0, d3_SelectMatchingTextureSet, &q);
 	}
 	return 0;
 }
@@ -1450,8 +1450,8 @@ int SetCameraToDummy(char** name)
 
 	o = d3_FindSceneObjectByName(*name, 2);
 	if (o != 0) {
-		d3_SetNodePosition(d3_ActiveCamera, o + 0x5c);
-		d3_SetObjectRotation(d3_ActiveCamera, o + 0x90);
+		d3_SetObjectPosition(d3_ActiveCamera, o + 0x5c);
+		d3_SetObjectAngle(d3_ActiveCamera, o + 0x90);
 		return 0;
 	}
 	sprintf(buf, "SetCameraToDummy(): Could not find Cameradummy '%s'!", *name);

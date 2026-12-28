@@ -55,7 +55,7 @@ stateDiagram-v2
 | 6 | Offset pending | apply | `in_active_scene` | No offset pending | A walking character drops the offset. | `applied = 0` |  | `ch_UpdatePendingPositions:28` |
 | 7 | Offset pending | apply |  | Offset pending | The character is not in the visible scene, so the push keeps waiting. |  |  | `ch_UpdatePendingPositions:12` |
 | 8 | No offset pending | apply |  | No offset pending | No push is stored, so the character stays where it is. |  |  | `ch_UpdatePendingPositions:12` |
-| 9 | Offset pending | sync | `in_active_scene` | Offset pending | The character is drawn a little aside while the push still waits. The offset is written as the node's local offset and is not cleared. |  | `d3_SetObjectOffset` | `ch_UpdateCharacterObjectPositions:10` |
+| 9 | Offset pending | sync | `in_active_scene` | Offset pending | The character is drawn a little aside while the push still waits. The offset is written as the node's local offset and is not cleared. |  | `d3_SetObjectPostCenter` | `ch_UpdateCharacterObjectPositions:10` |
 | 10 | Offset pending | sync |  | Offset pending | The position copy does not touch the stored push. |  |  | `ch_UpdateCharacterObjectPositions:9` |
 | 11 | No offset pending | sync |  | No offset pending | The position copy runs with no push stored. |  |  | `ch_UpdateCharacterObjectPositions:9` |
 

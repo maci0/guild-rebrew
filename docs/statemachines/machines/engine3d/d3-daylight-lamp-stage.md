@@ -43,8 +43,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Nothing done yet | phase-change | `lit_context` | First rate set | First phase change of the cycle: lamps and fires get a positive random rate. Whether positive means fading out (morning) or in is not established from this code. |  | `d3_VisitSceneObjects` `d3_ToggleSceneObjFlag` | `d3_UpdateDaylightPhase:85` |
-| 1 | First rate set | phase-change | `lit_context && phase >= 3` | Second rate set | The day has passed its midpoint: the same nodes get a negative random rate, opposite to the morning change. |  | `d3_VisitSceneObjects` `d3_ToggleSceneObjFlag` | `d3_UpdateDaylightPhase:89` |
+| 0 | Nothing done yet | phase-change | `lit_context` | First rate set | First phase change of the cycle: lamps and fires get a positive random rate. Whether positive means fading out (morning) or in is not established from this code. |  | `d3_EnumObjectsUniverse` `d3_ToggleSceneObjFlag` | `d3_UpdateDaylightPhase:85` |
+| 1 | First rate set | phase-change | `lit_context && phase >= 3` | Second rate set | The day has passed its midpoint: the same nodes get a negative random rate, opposite to the morning change. |  | `d3_EnumObjectsUniverse` `d3_ToggleSceneObjFlag` | `d3_UpdateDaylightPhase:89` |
 | 2 | First rate set | phase-change |  | First rate set | An early phase of the day, or an unlit context: the second change is not due yet. |  |  | `d3_UpdateDaylightPhase:87` |
 | 3 | Nothing done yet | phase-change |  | Nothing done yet | Interiors without daylight do not touch the lamps. |  |  | `d3_UpdateDaylightPhase:79` |
 | 4 | Second rate set | phase-change |  | Second rate set | Both changes of this cycle are done. |  |  | `d3_UpdateDaylightPhase:91` |

@@ -399,7 +399,7 @@
       "to": "carts",
       "event": "advance",
       "calls": [
-        "d3_TraverseSceneObjects",
+        "d3_EnumObjectsUniverseNoUserData",
         "d3_FindSceneObject",
         "d3_SetObjectVisible",
         "gm_ShuffleBytes",
@@ -408,7 +408,7 @@
         "gm_NextEntityQueryMatch",
         "d3_TransformPoint",
         "d3_LoadObjectFile",
-        "d3_SetNodePosition",
+        "d3_SetObjectPosition",
         "d3_SetSubtreeVisible"
       ],
       "src": "0x004d270b",

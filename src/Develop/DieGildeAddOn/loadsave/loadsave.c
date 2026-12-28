@@ -3050,7 +3050,7 @@ struct D3_FLOOR_HEADER_GOLD {
 	unsigned char mode : 3;
 };
 struct D3SM* d3sm_CreateMap(int, int, int);
-char d3_TraverseSceneObjects(char*, char*, unsigned int, void (*)(char*));
+char d3_EnumObjectsUniverseNoUserData(char*, char*, unsigned int, void (*)(char*));
 void d3_SetFloorTextureResolution(unsigned int);
 
 /* Gold has a smaller floor layout and explicitly refreshes texture resolution. */
@@ -3082,8 +3082,18 @@ int d3_LoadSceneAndTerrain(void* stream)
 		((struct D3_FLOOR_HEADER_GOLD*) d3_CurrentFloor)->mode = d3_FloorDetailStep;
 		d3_SetFloorTextureResolution(0x80);
 	}
-	d3_TraverseSceneObjects(*(char**) &d3_ActiveScene, 0, 0x1c0, (void (*)(char*)) d3_BindBuildingSceneObjects);
-	d3_TraverseSceneObjects(*(char**) &d3_ActiveScene, 0, 0xc0, (void (*)(char*)) d3_ClearSceneObjectActiveFlag);
+	d3_EnumObjectsUniverseNoUserData(
+		*(char**) &d3_ActiveScene,
+		0,
+		0x1c0,
+		(void (*)(char*)) d3_BindBuildingSceneObjects
+	);
+	d3_EnumObjectsUniverseNoUserData(
+		*(char**) &d3_ActiveScene,
+		0,
+		0xc0,
+		(void (*)(char*)) d3_ClearSceneObjectActiveFlag
+	);
 	d3_SelectSceneContext(save, 0);
 	return 1;
 }
@@ -3096,7 +3106,7 @@ struct D3_FLOOR_HEADER {
 	unsigned char mode : 3;
 };
 
-void d3_TraverseSceneObjects(int, int, int, void*);
+void d3_EnumObjectsUniverseNoUserData(int, int, int, void*);
 
 /* ADDRESS: GOLDTL 0x005222a0 */
 /* ADDRESS: GOLDDETL 0x0050b570 */
@@ -3125,8 +3135,8 @@ int d3_LoadSceneAndTerrain(void* stream)
 	if (((struct D3_FLOOR_HEADER*) d3_CurrentFloor) != 0) {
 		((struct D3_FLOOR_HEADER*) d3_CurrentFloor)->mode = d3_FloorDetailStep;
 	}
-	d3_TraverseSceneObjects(d3_ActiveScene, 0, 0x1c0, (void*) d3_BindBuildingSceneObjects);
-	d3_TraverseSceneObjects(d3_ActiveScene, 0, 0xc0, (void*) d3_ClearSceneObjectActiveFlag);
+	d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 0x1c0, (void*) d3_BindBuildingSceneObjects);
+	d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 0xc0, (void*) d3_ClearSceneObjectActiveFlag);
 	d3_SelectSceneContext(save, 0);
 	return 1;
 }
@@ -4282,7 +4292,7 @@ int gm_SelectEntityHeadSet(int);
 int vfs_ResolvePath(char*, void*, void*, char*);
 int ch_CreateMesh(void*, char*, void*);
 void ch_StartLoopingAnimation(void*, void*);
-void d3_SetObjectRotation(void*, void*);
+void d3_SetObjectAngle(void*, void*);
 char* d3_CreateSceneModelObject(int, void*, void*, char*);
 char SelectTextureSet(void*, void*, unsigned char, char);
 int ch_AttachTransport(void*, void*);
@@ -4400,7 +4410,7 @@ int ls_LoadCharacter(void* stream)
 				u = *(unsigned int**) (rec + 0x12c);
 				if (u != 0 && (unsigned int) u >= (int) ((char*) spiel_ActorSlots.gm_EntitySlotTable) &&
 					(unsigned int) u < (int) spiel_ActorSlots.g_entity_base) {
-					d3_SetObjectRotation(*(char**) (rec + 0x34), rec + 0x48);
+					d3_SetObjectAngle(*(char**) (rec + 0x34), rec + 0x48);
 					sprintf(*(char**) (rec + 0x34), "sp_%i", u[1]);
 					*(unsigned int*) (*(char**) (rec + 0x34) + SCENE_OBJECT_ENTITY_ID) = (unsigned int) u;
 					*(unsigned int*) (*(char**) (rec + 0x34) + 0x48) = (unsigned int) *(unsigned short*) u | 0x3000000;

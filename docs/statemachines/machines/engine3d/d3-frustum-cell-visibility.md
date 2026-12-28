@@ -40,7 +40,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | visit | `has_cell` | Frustum result? | A real cell: transform its bounding box and test it against the camera view volume. |  | `d3q_GetBBox` `d3_TestBoxAgainstFrustum` | `d3q_MarkHidden:12` |
+| 0 | Idle | visit | `has_cell` | Frustum result? | A real cell: transform its bounding box and test it against the camera view volume. |  | `d3q_GetBBox` `d3_IsBBoxVisible` | `d3q_MarkHidden:12` |
 | 1 | Idle | visit |  | Idle | An empty branch of the tree: nothing to examine. |  |  | `d3q_MarkHidden:8` |
 | 2 | Frustum result? | automatic | `bit6` | Idle | The whole cell lies outside the camera view, so every object linked to it is marked culled for this frame without testing the smaller cells. The tick argument is written to +0xb0 of the model data of every such object. | `stamped++` |  | `d3q_MarkHidden:16` |
 | 3 | Frustum result? | automatic | `low_bits != 0` | Idle | Recurse into the non-null children. |  | `d3q_MarkHidden` | `d3q_MarkHidden:23` |
@@ -57,7 +57,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `has_cell` | input | bool | 1 |  | Cell pointer is not null. |
-| `bit6` | input | bool | 0 |  | Mask 0x40 of the d3_TestBoxAgainstFrustum result byte. |
+| `bit6` | input | bool | 0 |  | Mask 0x40 of the d3_IsBBoxVisible result byte. |
 | `low_bits` | input | int | 0 | 0..63 | The result byte masked with 0x3f. |
 | `stamped` | output | int | 0 |  | Cells whose objects were stamped. |
 

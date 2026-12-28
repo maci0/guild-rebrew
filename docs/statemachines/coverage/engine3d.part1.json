@@ -151,7 +151,7 @@
     "machine": "d3-graphics-device-create"
   },
   {
-    "functions": ["d3_DeinitUniverse"],
+    "functions": ["d3_DeflateUniverse"],
     "verdict": "machine",
     "machine": "d3-universe-state-flags"
   },
@@ -205,14 +205,14 @@
     "reason": "GOLD: computes environment map texture coordinates from morph or static normals; arithmetic only. Native GOLD 0x00458e60 checked: no global writes, only constant reads."
   },
   {
-    "functions": ["d3_GetNextSceneNode"],
+    "functions": ["d3_GetNextObject"],
     "verdict": "stateless",
     "reason": "Iterator step: returns the next node; only when the node's +0x1f8 mode is 0 does it skip nodes whose bit 0 of +0x210 is clear. No state besides the list position passed in."
   },
   {
     "functions": ["d3_GetShadowPlaneHeight", "d3_RenderObjectShadowMap"],
     "verdict": "stateless",
-    "reason": "d3_GetShadowPlaneHeight returns the ground height under an object. The GOLD d3_RenderObjectShadowMap in the same file (native 0x0045be00 checked) rasterizes the shadow: it increments 0x633dc0, which d3_RenderSceneObject zeroes right before the call and tests right after (a result passed through a global), sets bit 0x10 of +0x210 and holds the locked surface in 0x1463590 only while rasterizing. Neither keeps a mode or status."
+    "reason": "d3_GetShadowPlaneHeight returns the ground height under an object. The GOLD d3_RenderObjectShadowMap in the same file (native 0x0045be00 checked) rasterizes the shadow: it increments 0x633dc0, which d3_AddObject2DrawingQueue zeroes right before the call and tests right after (a result passed through a global), sets bit 0x10 of +0x210 and holds the locked surface in 0x1463590 only while rasterizing. Neither keeps a mode or status."
   },
   {
     "functions": ["d3_HandleCameraLevelKey"],
@@ -247,7 +247,7 @@
     "reason": "GOLD: allocates a floor chunk's missing point, polygon, split and bp buffers and resets its LOD fields (current step 255 meaning none, pending step 0, change counter 0), the start condition of d3-floor-chunk-lod."
   },
   {
-    "functions": ["d3_InitUniverse"],
+    "functions": ["d3_InflateUniverse"],
     "verdict": "part-of",
     "machine": "d3-universe-state-flags"
   },
@@ -262,7 +262,7 @@
     "reason": "One-shot loader: resolves the model path, loads its texture set and AGF mesh, sets three callbacks and links the model into the model list. The branches only decide who frees the texture set; nothing is read back as a state."
   },
   {
-    "functions": ["d3_MatchObjectTypeMask"],
+    "functions": ["enumcheck"],
     "verdict": "lookup",
     "reason": "Maps an object kind (0 to 8) to one bit of a visit mask and tests it; a fixed switch table."
   },
@@ -343,7 +343,7 @@
     "machine": "d3-scene-context"
   },
   {
-    "functions": ["d3_Shutdown"],
+    "functions": ["d3_Close"],
     "verdict": "part-of",
     "machine": "d3-engine-init"
   },

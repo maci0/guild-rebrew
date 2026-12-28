@@ -282,7 +282,7 @@
       "calls": [
         "ch_AdjustHeightToGround",
         "d3_ComputeYawToTarget",
-        "d3_SetObjectEulerRotation"
+        "d3_SetObjectAngleDirect"
       ],
       "doc": "Still moving to the current waypoint: footstep, turn and speed only.",
       "src": "0x0040b241"

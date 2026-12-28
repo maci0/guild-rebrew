@@ -56,7 +56,7 @@ void d3_GridPointToWorld(char*, int, int, float*);
 int d3_CollectSceneObjectsByName(char*, pickctx*);
 
 #if !defined(REBREW_GOLD)
-void d3_VisitSceneObjects(int scene, int node, int flags, int (*callback)(char*, pickctx*), pickctx* context);
+void d3_EnumObjectsUniverse(int scene, int node, int flags, int (*callback)(char*, pickctx*), pickctx* context);
 #endif
 
 char ch_AmbientLivestockNames[8][32] = {"DOG", "CAT", "BIRD", "COW", "SHEEP", "CHICK", "PIG", "HORSE"};
@@ -582,7 +582,7 @@ char* d3_PickRandomSceneObjectByName(char* name)
 
 	c.n = 0;
 	strcpy(c.name, name);
-	d3_VisitSceneObjects(d3_ActiveScene, 0, 0x380, d3_CollectSceneObjectsByName, &c);
+	d3_EnumObjectsUniverse(d3_ActiveScene, 0, 0x380, d3_CollectSceneObjectsByName, &c);
 	if (c.n == 0) {
 		return 0;
 	}

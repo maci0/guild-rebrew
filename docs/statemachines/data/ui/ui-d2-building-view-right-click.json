@@ -312,8 +312,8 @@
       ],
       "calls": [
         "sb_PlayVoice",
-        "d3_SetNodePosition",
-        "d3_SetObjectRotation"
+        "d3_SetObjectPosition",
+        "d3_SetObjectAngle"
       ],
       "doc": "The player picked a door: the room change sound plays, the target room is stored at building +0x29, d2_DialogCloseRequested becomes depth - base depth + 1 so the caller reopens the new room, and the camera is put back on its stored spot.",
       "src": "0x00533254"
@@ -328,8 +328,8 @@
       ],
       "calls": [
         "sb_PlayVoice",
-        "d3_SetNodePosition",
-        "d3_SetObjectRotation"
+        "d3_SetObjectPosition",
+        "d3_SetObjectAngle"
       ],
       "doc": "The player picked a door. In a d2_VisitedBuilding view the room change sound plays and the target room is stored at building +0x29; in a d2_InteriorBuilding view with a selected room only the loops are closed (depth - base depth + 1), without sound. The camera is put back on its stored spot.",
       "src": "0x00533254"
@@ -396,8 +396,8 @@
       ],
       "calls": [
         "d2_DispatchTutorialEvent",
-        "d3_SetNodePosition",
-        "d3_SetObjectRotation"
+        "d3_SetObjectPosition",
+        "d3_SetObjectAngle"
       ],
       "doc": "In a d2_VisitedBuilding view, clearing the room also clears d2_VisitedBuilding, so one right click leaves room and building for the town. A room of type 0xf2 instead changes room through gm_ChangeBuildingRoom (not modelled).",
       "src": "0x00533688"
@@ -412,8 +412,8 @@
       ],
       "calls": [
         "d2_DispatchTutorialEvent",
-        "d3_SetNodePosition",
-        "d3_SetObjectRotation"
+        "d3_SetObjectPosition",
+        "d3_SetObjectAngle"
       ],
       "doc": "In a d2_InteriorBuilding view the player steps back from the room to the building overview. sv_SelectedBuilding is cleared, one loop level closes and the camera is placed on its stored transform. A room of type 0xf2 instead changes to the room gm_SetupEntityQuery finds (not modelled).",
       "src": "0x00533672"
@@ -479,8 +479,8 @@
         "close_levels = 1"
       ],
       "calls": [
-        "d3_SetNodePosition",
-        "d3_SetObjectRotation"
+        "d3_SetObjectPosition",
+        "d3_SetObjectAngle"
       ],
       "doc": "The camera is at its stored spot: both building pointers are cleared, the view closes one level and the camera is placed on it.",
       "src": "0x0053365b"

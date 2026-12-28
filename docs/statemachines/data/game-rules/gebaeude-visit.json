@@ -190,9 +190,9 @@
       "calls": [
         "gm_QueryEntities",
         "init_LoadObjektScene",
-        "d3_DeinitUniverse",
+        "d3_DeflateUniverse",
         "d3_SelectSceneContext",
-        "d3_InitUniverse",
+        "d3_InflateUniverse",
         "ch_PreloadBuildingMotions",
         "d3_UpdateBuildingView",
         "d3_SetupInteriorScene",
@@ -218,7 +218,7 @@
       "calls": [
         "evt_RequestScriptExit",
         "d3_CleanupBuildingScene",
-        "d3_DeinitUniverse"
+        "d3_DeflateUniverse"
       ],
       "doc": "The player chose to leave: room scripts are stopped, the scene is cleaned up and the dialog loop is asked to close.",
       "src": "gm_RunGebaeudeVisit:280"

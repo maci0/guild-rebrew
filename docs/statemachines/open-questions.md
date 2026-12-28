@@ -2668,7 +2668,7 @@ instruction, and edition differences.
 
 ### [Scene object record reader (rd_object)](machines/characters/rd-object-reader.md)
 
-- This machine describes rd_object in GOLDTL 0x00447110 and GOLDDETL 0x0043e890; GOLD has its own body (0x0044abb0, 3432 bytes). The GOLD native was disassembled and compared with GOLDTL: both make the same 89 calls in the same order (GOLD uses d3_AttachCachedModelParts, d3_GetScenePresetCount, d3_RegisterSceneObject and d3_LoadTextureSurface where GOLDTL has the TL variants) and test the same constants, so the version gates and kind blocks of this machine hold for GOLD. Differences found: the object flag bits are packed at other positions, the three texture records have a stride of 0x198 instead of 0x4a4 (0x0044b8b4), and after positioning GOLD clears bit 0x20 of +0x210 when the scene kind at +0x220 is 1 (0x0044b682..0x0044b687), a step GOLDTL does not have. Matched branch by branch, every kind block reads the same fields in the same order; the remaining differences are layout and two stored values. GOLD keeps the object fields 4 bytes lower (+0x200, +0x1f8 and flag bytes +0x210..+0x212 for GOLDTL +0x204, +0x1fc and +0x214..+0x216; +0x218 and +0x220 are unchanged), with the bits moved: GOLDTL +0x214 bit 0x20 is GOLD +0x210 bit 0x80, 0x214/0x40 is 0x211/0x01, 0x214/0x80 is 0x211/0x02, 0x215/0x01 is 0x211/0x04, 0x215/0x04 is 0x211/0x10, and 0x216 bits 0x03, 0x04, 0x08, 0x10 are 0x212 bits 0x0c, 0x10, 0x20, 0x40. GOLD stores two values GOLDTL reads and drops (rd_object:89,186): the second model byte and the first light byte both go to +0x210 bit 0x20 (0x0044ad8b, 0x0044b185), the bit later cleared for scene kind 1. GOLD also stores the first model dword at +0x214 (0x0044aea6; GOLDTL drops it, rd_object:111). In the draw records the model pointer and texture entries are at +0x104 and +0x108 (GOLDTL +0x40c and +0x410), the model's texture count at +0x1e0 (GOLDTL +0x1e4), and the GOLD texture load passes an extra argument 0 (0x0044b89f).
+- This machine describes rd_object in GOLDTL 0x00447110 and GOLDDETL 0x0043e890; GOLD has its own body (0x0044abb0, 3432 bytes). The GOLD native was disassembled and compared with GOLDTL: both make the same 89 calls in the same order (GOLD uses d3_AttachCachedModelParts, d3_GetScenePresetCount, d3_RegisterObject and d3_LoadTextureSurface where GOLDTL has the TL variants) and test the same constants, so the version gates and kind blocks of this machine hold for GOLD. Differences found: the object flag bits are packed at other positions, the three texture records have a stride of 0x198 instead of 0x4a4 (0x0044b8b4), and after positioning GOLD clears bit 0x20 of +0x210 when the scene kind at +0x220 is 1 (0x0044b682..0x0044b687), a step GOLDTL does not have. Matched branch by branch, every kind block reads the same fields in the same order; the remaining differences are layout and two stored values. GOLD keeps the object fields 4 bytes lower (+0x200, +0x1f8 and flag bytes +0x210..+0x212 for GOLDTL +0x204, +0x1fc and +0x214..+0x216; +0x218 and +0x220 are unchanged), with the bits moved: GOLDTL +0x214 bit 0x20 is GOLD +0x210 bit 0x80, 0x214/0x40 is 0x211/0x01, 0x214/0x80 is 0x211/0x02, 0x215/0x01 is 0x211/0x04, 0x215/0x04 is 0x211/0x10, and 0x216 bits 0x03, 0x04, 0x08, 0x10 are 0x212 bits 0x0c, 0x10, 0x20, 0x40. GOLD stores two values GOLDTL reads and drops (rd_object:89,186): the second model byte and the first light byte both go to +0x210 bit 0x20 (0x0044ad8b, 0x0044b185), the bit later cleared for scene kind 1. GOLD also stores the first model dword at +0x214 (0x0044aea6; GOLDTL drops it, rd_object:111). In the draw records the model pointer and texture entries are at +0x104 and +0x108 (GOLDTL +0x40c and +0x410), the model's texture count at +0x1e0 (GOLDTL +0x1e4), and the GOLD texture load passes an extra argument 0 (0x0044b89f).
 - A hidden marker makes the object invisible and prefixes its name with '!'.
 - Kind numbers: d3_OBJECT_HIDDEN 1, d3_OBJECT_CAMERA 3, d3_OBJECT_MODEL 4 (object_kinds.h).
 - The model block has two formats: from version 0x3a6c00a4 one optional LOD name, before that a list of model names plus a shadow model.
@@ -3364,9 +3364,9 @@ instruction, and edition differences.
 
 ### [3D engine initialized flag](machines/engine3d/d3-engine-init.md)
 
-- d3_Shutdown (GOLDTL, d3_Shutdown:1-72) was read in full; d3_ShutdownNoop and d3_ShutdownFinalNoop do nothing.
-- GOLD reads the flag under the name d3_GoldInitialized (GOLD.d3_Shutdown:8).
-- GOLD 0x0043bc20 (1564 bytes) is the GOLD engine start; its C body is d3_Init. main_CreateGameWindowAndDevice calls it at 0x00532042 with the graphics config, the game window and the instance handle and calls d3_CreateSceneCameras when it returns nonzero, as GOLDTL main_CreateGameWindowAndDevice does with d3_Init at 0x00538b5b. It sets the byte at 0x00633451 to 1, the flag that GOLD d3_Shutdown (0x0043c240, the next function) tests and clears, and returns 1. Besides the calls d3_Init also makes (d3_InitSceneObject twice, InitColorTable, texture and viewport setup) it selects the DirectDraw driver and render device, allocates d3:PolyList1 and d3:PolyList2, builds the sine table, the floor tile renderer, the shadow system and the shadow_fake object. Just before it sets d3_Initialized it calls d3_SetHardwareRendering with the byte at 0x0063345c, which holds the result of d3d_SelectRenderDevice when a Direct3D device was chosen and 0 otherwise (d3_Init:84-89,199).
+- d3_Close (GOLDTL, d3_Close:1-72) was read in full; d3_ShutdownNoop and d3_ShutdownFinalNoop do nothing.
+- GOLD reads the flag under the name d3_GoldInitialized (GOLD.d3_Close:8).
+- GOLD 0x0043bc20 (1564 bytes) is the GOLD engine start; its C body is d3_Init. main_CreateGameWindowAndDevice calls it at 0x00532042 with the graphics config, the game window and the instance handle and calls d3_CreateSceneCameras when it returns nonzero, as GOLDTL main_CreateGameWindowAndDevice does with d3_Init at 0x00538b5b. It sets the byte at 0x00633451 to 1, the flag that GOLD d3_Close (0x0043c240, the next function) tests and clears, and returns 1. Besides the calls d3_Init also makes (ResetObject twice, InitColorTable, texture and viewport setup) it selects the DirectDraw driver and render device, allocates d3:PolyList1 and d3:PolyList2, builds the sine table, the floor tile renderer, the shadow system and the shadow_fake object. Just before it sets d3_Initialized it calls d3_SetHardwareStatus with the byte at 0x0063345c, which holds the result of d3d_SelectRenderDevice when a Direct3D device was chosen and 0 otherwise (d3_Init:84-89,199).
 
 ### [3D engine overview](machines/engine3d/engine3d-overview.md)
 
@@ -3394,7 +3394,7 @@ instruction, and edition differences.
 - d3_ReleaseUnusedAnimations receives d3_AnimCacheBudget minus the size of the released animation; a negative value makes it return 0 at once, which forces the free.
 - A release without force while refs is already 0 decrements to -1 and runs the budget check again. The initial reference count after loading comes from the new record; that it starts at 0 is assumed and not checked in d3_LoadBinaryAnimStream.
 - GOLD (0x00434b70, 0x00434af0) has the same logic with the list head at 0xfc26e0 and sentinel 0xfe7440.
-- Callers that release without force: d3_RemoveObjectAnimation, d3_ReleaseObjectResources. With force: d3_ReleaseUnusedAnimations, d3_ResetScene:61, GOLD.d3_Shutdown:76, and for per-character morph animations ch_ReleaseMorphAnimation:10, ch_CheckAniMorph:35, ch_StartWalkAnimation:14, ch_WalkOnPath58:39,106, ch_BuildWalkPath:15.
+- Callers that release without force: d3_RemoveObjectAnimation, FreeOneLOD. With force: d3_ReleaseUnusedAnimations, d3_ResetScene:61, GOLD.d3_Close:76, and for per-character morph animations ch_ReleaseMorphAnimation:10, ch_CheckAniMorph:35, ch_StartWalkAnimation:14, ch_WalkOnPath58:39,106, ch_BuildWalkPath:15.
 - d3_ReleaseAnim passes d3_ReleaseUnusedAnimations a sum that includes the released animation (reference count already 0), and the eviction loop (d3_ReleaseUnusedAnimations:10-27) does not skip it. If it is the oldest it is freed inside that call; when the call then returns 0, d3_ReleaseAnim:7 decrements the count in the freed record and continues with it (use after free).
 
 ### [Animation slot blend weight fade](machines/engine3d/d3-anim-slot-weight-fade.md)
@@ -3421,7 +3421,7 @@ instruction, and edition differences.
 
 - d3_UpdateObjectAnimPose is RELOC in the four clients (1697 bytes). The GOLDTL bytes 0x004316c0 to 0x00431d60 were compared with d3_UpdateObjectAnimPose instruction by instruction and agree: early exits on a missing object, model data or attach list (+0x40c), the test of byte +0x594, three track slots of 0x7c bytes from +0x41c with their block at +0x68, four lanes each with 0xff as empty, up to four attach point records of 0xa4 bytes, the rest position lookup in the attach list (count byte +0x2a0, entries of 0x58 bytes), the blend factor weight / frame length, the lerped and weighted target, the lerped rotation matrices summed per record and divided by the record count (1.0 at 0x006628a0) before d3_MatrixToEulerAngles, and the two child loops over +0x200 / +0x1f4.
 - GOLD d3_UpdateObjectAnimPose (0x00431ae0, also GOLDDE) shares the file: its 1697 bytes have the same instruction sequence as GOLDTL 0x004316c0, differing only in the offsets (attach list +0x104, track flag byte +0x288, track slots from +0x110 with block at +0x178, attach count byte +0x208, child list +0x1fc / +0x1f0) and the address of the 1.0 constant (0x005eb780). It is listed as a native source without transitions of its own.
-- GOLD 0x0043d6c0 and GOLDDETL 0x004334e0 are RELOC twins of d3_AttachChildToParentPoint. The attach list holds 4 entries in GOLD and 6 in GOLDTL.
+- GOLD 0x0043d6c0 and GOLDDETL 0x004334e0 are RELOC twins of d3_LinkSubObject2Dummy. The attach list holds 4 entries in GOLD and 6 in GOLDTL.
 
 ### [Battle flag point marker](machines/engine3d/d3-conquer-flag.md)
 
@@ -3472,7 +3472,7 @@ instruction, and edition differences.
 
 ### [Cached AGF model reference count](machines/engine3d/d3-cached-model-refcount.md)
 
-- d3_ResetScene:56 and d3_Shutdown:57 call the release callback of d3_ModelListHead until the list is empty, so a model is released once per remaining reference.
+- d3_ResetScene:56 and d3_Close:57 call the release callback of d3_ModelListHead until the list is empty, so a model is released once per remaining reference.
 - Because a cache hit in d3_AcquireModel does not raise the count, several holders of one model can share a single reference. The only other code that raises +0x1e0 is d3_AttachModelPart (GOLDTL 0x00449ba0, RELOC, increment at 0x00449da4), called four times from d3_AttachCachedModelParts for the main part, the extra part and LOD parts 1 and 2; a scan of all GOLDTL functions for writes to displacement 0x1e0 finds no other model writer (d2_CreateElementCore 0x00469bc0 writes +0x1e0 of a GUI control, a different record).
 
 ### [Camera and view](machines/engine3d/map-engine3d-camera.md)
@@ -3534,7 +3534,7 @@ instruction, and edition differences.
 
 ### [d3_SelectSceneContext call phases](machines/engine3d/d3-select-scene-context-steps.md)
 
-- One body serves all four clients. GOLD d3_SelectSceneContext (0x004478e0) was read natively. It has the same steps in the same order as GOLDTL: index check against 0x40 (0x004478e9), save of the outgoing slot (stride 0x3e0), d3_InitializeSceneLevel for an empty target (0x00447b6e), MegaCam restore through d3_SetNodePosition, d3_SetObjectRotation and d3_SetActiveCamera, supermap rebuild (d3sm_Rebuild, d3sm_CreateMap, d3_TraverseSceneObjects, d3sm_Destroy) and d3_SetFog (0x00447dde). GOLD adds two things: when the second argument is 0 and the buffer at 0x00fb9908 is in use it is freed with m_FreeTracked and its three globals zeroed (0x0044791e), and on every 16th switch with hardware rendering, a device and a free render lock it calls EvictManagedTextures (vtable +0x2c, 0x00447e27). Selecting the current index sets the switched flag only when the second argument is 0, as in GOLDTL.
+- One body serves all four clients. GOLD d3_SelectSceneContext (0x004478e0) was read natively. It has the same steps in the same order as GOLDTL: index check against 0x40 (0x004478e9), save of the outgoing slot (stride 0x3e0), d3_InitializeSceneLevel for an empty target (0x00447b6e), MegaCam restore through d3_SetObjectPosition, d3_SetObjectAngle and d3_SetActiveCamera, supermap rebuild (d3sm_Rebuild, d3sm_CreateMap, d3_EnumObjectsUniverseNoUserData, d3sm_Destroy) and d3_SetFogMode (0x00447dde). GOLD adds two things: when the second argument is 0 and the buffer at 0x00fb9908 is in use it is freed with m_FreeTracked and its three globals zeroed (0x0044791e), and on every 16th switch with hardware rendering, a device and a free render lock it calls EvictManagedTextures (vtable +0x2c, 0x00447e27). Selecting the current index sets the switched flag only when the second argument is 0, as in GOLDTL.
 - d3_InitSceneLevel does nothing and returns 0 when the slot still has a render list (+0xa4 nonzero); d3_SelectSceneContext ignores the result and loads the slot with an object list head of 0 and no MegaCam (d3_InitSceneLevel, first test).
 
 ### [Daily lamp fade stage](machines/engine3d/d3-daylight-lamp-stage.md)
@@ -3694,9 +3694,9 @@ instruction, and edition differences.
 
 ### [Floor geometry dirty bit](machines/engine3d/d3-floor-geometry-dirty.md)
 
-- Setters: GOLD.d3_InvalidateFloorChunks:7, d3_InvalidateFloorChunks:7, d3_BuildFloorGeometry:84,87 (d3_BuildFloorGeometry), d3_MarkFloorUniformBlocks:27, d3_InitializeFloorGrid:72, d3_InitFloorGeometryBuffers:25, GOLD.d3_InvalidateSceneRenderCache:14, d3_InvalidateSceneRenderCache:14, PrepareFloorWater:525. d3_CreateFloor:62 and d3_LoadFloorPatch:141 mask renderFlags with 0xe1, which keeps bit 0.
+- Setters: GOLD.d3_InvalidateFloorChunks:7, d3_InvalidateFloorChunks:7, d3_BuildFloorGeometry:84,87 (d3_BuildFloorGeometry), d3_MarkFloorUniformBlocks:27, d3_InitializeFloorGrid:72, d3_InitFloorGeometryBuffers:25, GOLD.d3_InvalidateAll:14, d3_InvalidateAll:14, PrepareFloorWater:525. d3_CreateFloor:62 and d3_LoadFloorPatch:141 mask renderFlags with 0xe1, which keeps bit 0.
 - The consumer, d3_RenderFloor, was read from GOLD native 0x004439e0 (test at 0x00443d2b, clear and byte [eax+0x1c70],0xfe at 0x00445f79). The recovered lines d3_RenderFloor:134,640 show the same.
-- GOLDTL keeps renderFlags at floor+0x8036. A scan of every GOLDTL function for that displacement finds only setters (or 1 in d3_InvalidateSceneRenderCache 0x00438b32, d3_InvalidateFloorChunks 0x0043bf32, d3_MarkFloorUniformBlocks 0x0043c2af, d3_BuildFloorGeometry 0x0043c62c, PrepareFloorWater 0x0043ecfa, d3_InitFloorGrid 0x0043f7cc), masks that keep bit 0 (and 0xe1 in d3_LoadFloorPatch 0x0043ffe0 and d3_CreateFloor; and 0xeb or 0xe7 in the cutscene, interior and profession-selection code), and readers of bits 1 to 4 only (d3_SelectFloorChunkLod 0x0043bc3a reads bits 2 to 4, d3_UpdateFloorLighting 0x0043ef2a tests bit 1). No GOLDTL instruction tests or clears bit 0, so in the TL builds the bit is set and never consumed; the render and clean transitions hold for GOLD only. GOLDDETL shows the same set of accessing functions.
+- GOLDTL keeps renderFlags at floor+0x8036. A scan of every GOLDTL function for that displacement finds only setters (or 1 in d3_InvalidateAll 0x00438b32, d3_InvalidateFloorChunks 0x0043bf32, d3_MarkFloorUniformBlocks 0x0043c2af, d3_BuildFloorGeometry 0x0043c62c, PrepareFloorWater 0x0043ecfa, d3_InitFloorGrid 0x0043f7cc), masks that keep bit 0 (and 0xe1 in d3_LoadFloorPatch 0x0043ffe0 and d3_CreateFloor; and 0xeb or 0xe7 in the cutscene, interior and profession-selection code), and readers of bits 1 to 4 only (d3_SelectFloorChunkLod 0x0043bc3a reads bits 2 to 4, d3_UpdateFloorLighting 0x0043ef2a tests bit 1). No GOLDTL instruction tests or clears bit 0, so in the TL builds the bit is set and never consumed; the render and clean transitions hold for GOLD only. GOLDDETL shows the same set of accessing functions.
 
 ### [Floor tile texture build (GOLD)](machines/engine3d/d3-gold-floor-tile-texture-build.md)
 
@@ -3713,7 +3713,7 @@ instruction, and edition differences.
 
 - Both functions were read from Europa1400Gold.exe (d3_ClearSoftwareViewport 0x0041e100, dd_PresentDrawingBuffer 0x0041e390). No C text was used.
 - There are no per pixel format fill loops: the GDI and memory buffer branches write zero bytes with rep stos, either over the whole buffer (size at 0x0146358c) when no rectangle is given or row by row (row bytes = width times 0x01463568, stride 0x01464fac; the GDI branch walks backwards when 0x014635a0 is set). Only the surface branch uses the colour arguments, through d2_PackColorForPixelFormat and dd_FillSurfaceRect (0x0041e355, 0x0041e366). The jump table at 0x0041e37c maps modes 0 to 4 to the GDI, surface, buffer, surface and buffer branches.
-- The flag at 0x00631223 is the matching depth buffer flag. d3_ClearViewport (GOLD 0x00435fb0, RELOC) asks Direct3D to clear the depth buffer (flag 2) only while 0x00631223 is 0 and the render target (flag 1) only while 0x00631222 is 0, then sets both. They are reset together by dd_PresentDrawingBuffer (0x0041e3c5), dd_ReleaseDisplayResources, the display setup (0x0041d36c) and d3_SetViewport (0x0043bb1b).
+- The flag at 0x00631223 is the matching depth buffer flag. d3_ClearViewport (GOLD 0x00435fb0, RELOC) asks Direct3D to clear the depth buffer (flag 2) only while 0x00631223 is 0 and the render target (flag 1) only while 0x00631222 is 0, then sets both. They are reset together by dd_PresentDrawingBuffer (0x0041e3c5), dd_ReleaseDisplayResources, the display setup (0x0041d36c) and d3_SetViewVolume (0x0043bb1b).
 
 ### [Frame start render switches (Gold)](machines/engine3d/d3d-begin-scene-flags.md)
 
@@ -3735,7 +3735,7 @@ instruction, and edition differences.
 
 ### [GOLD floor texture mode switch](machines/engine3d/d3-floor-texture-mode.md)
 
-- Callers: d3_SetTextureQuality and d3_ApplyGraphicsOptions (d3_OptFloorMipmapping). Only a GOLD address is listed.
+- Callers: d3_ChangeDetailSettings and d3_ApplyGraphicsOptions (d3_OptFloorMipmapping). Only a GOLD address is listed.
 
 ### [GOLD floor tile texture cache](machines/engine3d/d3-gold-floor-tile-cache.md)
 
@@ -3746,8 +3746,8 @@ instruction, and edition differences.
 
 ### [Gold hardware rendering switch](machines/engine3d/d3-gold-hardware-rendering.md)
 
-- The rebuild at d3_SetHardwareRendering:21-23 runs only when d3_Initialized is set; before init a change only stores the byte.
-- 0x00633450 lies past the raw data of GOLD's .data section (raw bytes end at 0x00631000), so it is zero at load and the machine starts in software. The only writers are d3_SetHardwareRendering (0x0043bb93 stores 1, 0x0043bbd0 stores 0). Its caller at 0x0043c0ae is the GOLD engine init (d3_Init, GOLD 0x0043bc20), which passes the device byte d3_HardwareAvailable after d3d_SelectRenderDevice and d3d_CreateRenderDevice and before it sets d3_Initialized (0x0043c0c7). So GOLD draws through Direct3D whenever a render device was created, and the init call triggers no rebuild.
+- The rebuild at d3_SetHardwareStatus:26-28 runs only when d3_Initialized is set; before init a change only stores the byte.
+- 0x00633450 lies past the raw data of GOLD's .data section (raw bytes end at 0x00631000), so it is zero at load and the machine starts in software. The only writers are d3_SetHardwareStatus (0x0043bb93 stores 1, 0x0043bbd0 stores 0). Its caller at 0x0043c0ae is the GOLD engine init (d3_Init, GOLD 0x0043bc20), which passes the device byte d3_HardwareAvailable after d3d_SelectRenderDevice and d3d_CreateRenderDevice and before it sets d3_Initialized (0x0043c0c7). So GOLD draws through Direct3D whenever a render device was created, and the init call triggers no rebuild.
 
 ### [GOLD hicolor palette pool](machines/engine3d/d3-gold-hicolor-palette-pool.md)
 
@@ -3794,7 +3794,7 @@ instruction, and edition differences.
 
 ### [Interior supermap presence](machines/engine3d/d3-interior-supermap.md)
 
-- GOLD keeps the same test in d3_InitUniverse with d3_InteriorSupermap and d3sm_Rebuild (d3_InitUniverse:30).
+- GOLD keeps the same test in d3_InflateUniverse with d3_InteriorSupermap and d3sm_Rebuild (d3_InflateUniverse:30).
 
 ### [Lightning flash and thunder](machines/engine3d/d3-lightning-flash.md)
 
@@ -3847,10 +3847,10 @@ instruction, and edition differences.
 
 ### [Object LOD page selection](machines/engine3d/d3-object-lod-select.md)
 
-- The simulator fires select and update-mesh separately; in GOLD d3_UpdateObjectLodMesh calls d3_SelectObjectLod itself.
-- GOLD (0x0043a000) has no shortcut for a single LOD and also raises the flag when d3_LightingUpdatePending is set, even for an unchanged page (GOLD.d3_SelectObjectLod:55). GOLD LOD records are 0x198 bytes, GOLDTL 0x4a4.
+- The simulator fires select and update-mesh separately; in GOLD d3_FillCameCoordObject calls d3_GetActiveLOD itself.
+- GOLD (0x0043a000) has no shortcut for a single LOD and also raises the flag when d3_LightingUpdatePending is set, even for an unchanged page (GOLD.d3_GetActiveLOD:55). GOLD LOD records are 0x198 bytes, GOLDTL 0x4a4.
 - GOLD d3_UpdateObjectLodAndLighting and d3_UpdateObjectLighting store the selected page only when none is stored yet.
-- GOLDTL stores the page at object +0x1cc in the two callers of d3_SelectObjectLod: d3_UpdateSceneObjectLodAndBounds (0x00438450, store at 0x004384b9 whenever a page is returned, read natively) and d3_AttachModelPart (0x00449ba0, RELOC, store at 0x00449d45 when a part is attached).
+- GOLDTL stores the page at object +0x1cc in the two callers of d3_GetActiveLOD: d3_UpdateSceneObjectLodAndBounds (0x00438450, store at 0x004384b9 whenever a page is returned, read natively) and d3_AttachModelPart (0x00449ba0, RELOC, store at 0x00449d45 when a part is attached).
 
 ### [Object path animation playback](machines/engine3d/d3-path-anim-playback.md)
 
@@ -3870,7 +3870,7 @@ instruction, and edition differences.
 
 ### [Object world and camera matrix cache](machines/engine3d/d3-object-view-matrix-cache.md)
 
-- d3_InvalidateNodeRenderCacheCallback (GOLDTL 0x00438a80, EXACT) clears the masks: 0x40 always, 0x20 only when asked. It runs through d3_VisitSceneObjects from d3_InvalidateSubTreeFlags and d3_InvalidateSceneRenderCache. d3_InitSceneObject masks +0x216 with 0xf0, which leaves masks 0x20 and 0x40 untouched.
+- InvalidateObject (GOLDTL 0x00438a80, EXACT) clears the masks: 0x40 always, 0x20 only when asked. It runs through d3_EnumObjectsUniverse from d3_InvalidateObject and d3_InvalidateAll. ResetObject masks +0x216 with 0xf0, which leaves masks 0x20 and 0x40 untouched.
 - GOLD (0x00439870) keeps the bits at 0x80 of +0x212 and 1 of +0x213 and uses d3_BuildViewMatrix and d3_MultiplyAffineMatrices. GOLDDETL twin at 0x00431350.
 - d3_UpdateCharacterBoxSelection calls it for every candidate character before projecting its bounds.
 
@@ -3905,7 +3905,7 @@ instruction, and edition differences.
 
 ### [Per-frame clip plane object (GOLD)](machines/engine3d/d3-gold-material-clip-plane.md)
 
-- Material flag 0x20 marks a mirror: CreateClippingPlanes4Texture, which builds the clip data for that material, names its allocations "d3_mir:CrClippingPolys", "d3_mir:CrClippingPoints" and "d3_mir:CrClippingPlanesFinal" (strings at 0x005fcd3c, 0x005fcd24, 0x005fcd04), and the pass at GOLD.d3_RenderScene:75 that needs the plane visits the scene with HandleMirror.
+- Material flag 0x20 marks a mirror: CreateClippingPlanes4Texture, which builds the clip data for that material, names its allocations "d3_mir:CrClippingPolys", "d3_mir:CrClippingPoints" and "d3_mir:CrClippingPlanesFinal" (strings at 0x005fcd3c, 0x005fcd24, 0x005fcd04), and the pass at GOLD.d3_Draw:75 that needs the plane visits the scene with HandleMirror.
 - The function is declared to return an object but falls off its end on the non-claiming paths; callers must not use the result there.
 - CreateClippingPlanes4Texture (GOLD 0x00454bd0, 721 bytes, no C body) was read natively; its return-0 paths are modelled by clip_ok.
 
@@ -3972,7 +3972,7 @@ instruction, and edition differences.
 - The material colour and alpha are cached too (d3_CachedMaterialAlpha, d3_CachedMaterialColor) and d3_SetScaledMaterial runs only when either changes (d3_SetRenderMaterialState:50).
 - With alpha test on, the alpha reference is 0 while blending and 0xbf while opaque (d3_SetRenderMaterialState:63).
 - With culling enabled the cull mode is 2 during the reflection pass and 3 otherwise (d3_SetRenderMaterialState:67).
-- d3_ResetRenderStates does not write d3_CullDisabled; d3_RenderScene re-applies the cull mode after the alpha list.
+- d3_ResetRenderStates does not write d3_CullDisabled; d3_Draw re-applies the cull mode after the alpha list.
 - Addresses: GOLDTL 0x004372d0 and GOLDDETL 0x004307d0. GOLD and GOLDDE have no row for this function.
 
 ### [Resource visit marks for memory count and precache](machines/engine3d/d3-resource-visit-marks.md)
@@ -3984,7 +3984,7 @@ instruction, and edition differences.
 ### [Right button camera drag](machines/engine3d/d3-camera-mouse-drag.md)
 
 - GOLD 0x00526d30, GOLDDETL 0x00514d80. Read from GOLDTL bytes: the early return at 0x0052c07f, pan flag 0x00774774 set at 0x0052c0ec with CursorOsBypass cleared at 0x0052c0f6, orbit flag 0x0077475c set at 0x0052c154 and cleared at 0x0052c211, pan end at 0x0052c2b3 to 0x0052c2de, the height call at 0x0052c55f and the moved flag at 0x0052c976.
-- The motion arithmetic from 0x0052c308 to 0x0052c976 was compared with d3_UpdateCameraFromMouse:100-261 instruction by instruction and agrees, including the constants 5.0 (0x00662a98), 0.0015 (0x00665e04), 0.0035 (0x00665e00), 0.1 (0x00662a3c), 2/33 (0x00665df8) and 20.0 (0x0066430c) and the tolerances 0.1 and 0.001. The both-buttons branch calls d3_SetNodePosition and d3_SetObjectRotation (0x0052c439, 0x0052c44a) and changes yaw, pitch and height; the right-button-only branch calls only d3_SetNodePosition (0x0052c8b3) and slides the camera. The z clamp keeps z at or above the far bound ((cells - 20) * +0x18) and below the near bound (20 * +0x18) as written (0x0052c87b to 0x0052c89f), which is a clamp only when the cell size +0x18 is negative; the value of +0x18 was not read.
+- The motion arithmetic from 0x0052c308 to 0x0052c976 was compared with d3_UpdateCameraFromMouse:100-261 instruction by instruction and agrees, including the constants 5.0 (0x00662a98), 0.0015 (0x00665e04), 0.0035 (0x00665e00), 0.1 (0x00662a3c), 2/33 (0x00665df8) and 20.0 (0x0066430c) and the tolerances 0.1 and 0.001. The both-buttons branch calls d3_SetObjectPosition and d3_SetObjectAngle (0x0052c439, 0x0052c44a) and changes yaw, pitch and height; the right-button-only branch calls only d3_SetObjectPosition (0x0052c8b3) and slides the camera. The z clamp keeps z at or above the far bound ((cells - 20) * +0x18) and below the near bound (20 * +0x18) as written (0x0052c87b to 0x0052c89f), which is a clamp only when the cell size +0x18 is negative; the value of +0x18 was not read.
 - The return value is moved flag - wheel up + wheel down + orbit flag (d3_UpdateCameraFromMouse:258).
 - The flag read here, 0x14ce8e8 (C name io_MiddleButtonHeld), is the right button drag latch: io_UpdateMouseClickState sets its source (input state index 10, 0x14ce948) while DirectInput button 1 (the right button, swapped with the left when 0x6b5c94 is set) is down for more than 0x0f ticks or has moved more than 3 pixels (0x00411d2a, 0x00411d6b), and io_PopQueuedInputState copies it to 0x14ce8e8 (0x00412709). The middle button (DirectInput button 2) feeds state indices 12 to 15 only.
 
@@ -4023,9 +4023,9 @@ instruction, and edition differences.
 
 ### [Scene context (universe) slot lifecycle](machines/engine3d/d3-scene-context.md)
 
-- GOLD uses a 0x3e0 byte slot, GOLDTL and GOLDDETL 0x3dc. GOLD d3_DisposeSceneContext is the same code with d3_ClearSceneState, d3_FreeMeshObject, d3_DestroyFloor and d3_FreeSkyDome as callees. GOLD d3_SelectSceneContext (0x004478e0) was read natively. It has the same steps in the same order as GOLDTL: index check against 0x40 (0x004478e9), save of the outgoing slot (stride 0x3e0), d3_InitializeSceneLevel for an empty target (0x00447b6e), MegaCam restore through d3_SetNodePosition, d3_SetObjectRotation and d3_SetActiveCamera, supermap rebuild (d3sm_Rebuild, d3sm_CreateMap, d3_TraverseSceneObjects, d3sm_Destroy) and d3_SetFog (0x00447dde). GOLD adds two things: when the second argument is 0 and the buffer at 0x00fb9908 is in use it is freed with m_FreeTracked and its three globals zeroed (0x0044791e), and on every 16th switch with hardware rendering, a device and a free render lock it calls EvictManagedTextures (vtable +0x2c, 0x00447e27). Selecting the current index sets the switched flag only when the second argument is 0, as in GOLDTL.
+- GOLD uses a 0x3e0 byte slot, GOLDTL and GOLDDETL 0x3dc. GOLD d3_DisposeSceneContext is the same code with d3_ClearSceneState, d3_FreeMeshObject, d3_DestroyFloor and d3_FreeSkyDome as callees. GOLD d3_SelectSceneContext (0x004478e0) was read natively. It has the same steps in the same order as GOLDTL: index check against 0x40 (0x004478e9), save of the outgoing slot (stride 0x3e0), d3_InitializeSceneLevel for an empty target (0x00447b6e), MegaCam restore through d3_SetObjectPosition, d3_SetObjectAngle and d3_SetActiveCamera, supermap rebuild (d3sm_Rebuild, d3sm_CreateMap, d3_EnumObjectsUniverseNoUserData, d3sm_Destroy) and d3_SetFogMode (0x00447dde). GOLD adds two things: when the second argument is 0 and the buffer at 0x00fb9908 is in use it is freed with m_FreeTracked and its three globals zeroed (0x0044791e), and on every 16th switch with hardware rendering, a device and a free render lock it calls EvictManagedTextures (vtable +0x2c, 0x00447e27). Selecting the current index sets the switched flag only when the second argument is 0, as in GOLDTL.
 - The bytes at +0x3d4 and +0x3d5 that d3_FindFreeSceneContext tests are written by callers outside this slice part (for example the init_ scene loaders). Only their reset in d3_ClearSceneState is covered here.
-- d3_Shutdown walks all 64 slots and disposes their objects as well; it is listed with d3-engine-init.
+- d3_Close walks all 64 slots and disposes their objects as well; it is listed with d3-engine-init.
 
 ### [Scene cutscene start sequence](machines/engine3d/cut-start-scene-cutscene.md)
 
@@ -4041,8 +4041,8 @@ instruction, and edition differences.
 
 ### [Scene fog and far plane cutoff](machines/engine3d/d3-fog-enable.md)
 
-- The far plane change in d3_SetFogRange (d3_SetFogRange:19) and the scene cache invalidation (d3_SetFogRange:32) are skipped when the range equals the stored one (d3_SetFogRange:5).
-- The Gold d3_SetFog does not set render states 0x24 and 0x25; the TL d3_SetFog does (d3_SetFog:10-29).
+- The far plane change in d3_CalculateFogValues (d3_CalculateFogValues:19) and the scene cache invalidation (d3_CalculateFogValues:32) are skipped when the range equals the stored one (d3_CalculateFogValues:5).
+- The Gold d3_SetFogMode does not set render states 0x24 and 0x25; the TL d3_SetFogMode does (d3_SetFogMode:10-29).
 - d3_SceneFogStart and d3_SceneFogEnd are stored in both branches; d3_FogColor is stored on every accepted call.
 
 ### [Scene frame rate counters](machines/engine3d/d3-scene-frame-rate-counters.md)
@@ -4052,8 +4052,8 @@ instruction, and edition differences.
 ### [Scene frame render pass order](machines/engine3d/d3-render-scene-frame.md)
 
 - GOLDTL and GOLDDETL share this order (GOLDDETL 0x00433ae0). The order was read from the GOLDTL bytes; the call sequence matches the C.
-- GOLD (software and Direct3D 7 path, 0x0043e200, RELOC) uses a different order read from its C body: clear, floor fog and d3_RenderFloor, d3_CollectFlaggedObjects, scene objects through d3_VisitSceneObjects, the effect list through d3_UpdateAndRenderEffect, d3_UpdateAndRenderSky, overlay objects, mirrored objects when bit 0x40 of the quality flags and a mirror target are set, then d3_FlushRenderQueues. Its lock is the same counter (0x633b04).
-- GOLD d3_RenderFloor is at 0x004439e0 (10143 bytes). Read natively: it returns at once when the byte at 0x00633450 or the camera at 0x00fc2dec is 0 (0x004439f0, 0x004439fd), and bit 1 of floor+0x1c70 picks full bright light (zero ambient, white diffuse) over the scene ambient and floor colours (0x00443a3b). Its calls in order are d3_UpdateFloorChunkLods, d3_AcquireFloorTileTexture, d3_ClassifyMeshClipFlags, d3_UpdateAnimatedFloorMaterials, then d3_EnsureTextureSurface, d3_LockSurface, d3_BlitFloorTileCells, d3_UnlockSurface and d3_BuildTextureMipMaps for the tile texture, and d3_PrepareFloorWaterBatch. The per vertex and per cell arithmetic between these calls was not reversed; it sets no state this machine uses.
+- GOLD (software and Direct3D 7 path, 0x0043e200, RELOC) uses a different order read from its C body: clear, floor fog and d3_RenderFloor, d3_CollectFlaggedObjects, scene objects through d3_EnumObjectsUniverse, the effect list through d3_UpdateAndRenderEffect, d3_UpdateAndRenderSky, overlay objects, mirrored objects when bit 0x40 of the quality flags and a mirror target are set, then d3_DrawPolys. Its lock is the same counter (0x633b04).
+- GOLD d3_RenderFloor is at 0x004439e0 (10143 bytes). Read natively: it returns at once when the byte at 0x00633450 or the camera at 0x00fc2dec is 0 (0x004439f0, 0x004439fd), and bit 1 of floor+0x1c70 picks full bright light (zero ambient, white diffuse) over the scene ambient and floor colours (0x00443a3b). Its calls in order are d3_UpdateFloorChunkLods, d3_AcquireFloorTileTexture, ClipObject, d3_UpdateAnimatedFloorMaterials, then d3_EnsureTextureSurface, d3_LockSurface, d3_BlitFloorTileCells, d3_UnlockSurface and d3_BuildTextureMipMaps for the tile texture, and d3_PrepareFloorWaterBatch. The per vertex and per cell arithmetic between these calls was not reversed; it sets no state this machine uses.
 - d3_UpdateFloorVisibility matches its C in the GOLDTL bytes: per cell it stores the frustum test result at +0x11 (0x00441277) and the visible byte at +0xe (0 when bit 0x40 is set, otherwise 1). For a visible cell it averages the 8 projected corner points (factor 0.125 at 0x00662a34), stores the centre and its distance from the camera (fsqrt at 0x004412f5) and counts the cell; the return value is the number of visible cells.
 
 ### [Scene object binding to a game entity](machines/engine3d/d3-bind-entity-scene-object.md)
@@ -4064,8 +4064,8 @@ instruction, and edition differences.
 ### [Scene object dispose sequence](machines/engine3d/d3-object-dispose.md)
 
 - GOLD (0x0043c7a0) differs: slot stride 0x3e0, effects are freed with d3_FreeMeshObject by owner at +0x2e0, the global slot at 0xfb9900 is cleared when it names the object, the +0x960 and +0x964 blocks of the +0x1ec extension are freed, and light nodes are freed (scene kind 6, or kind 5 whose name starts with 'r', plus a visit of mask 0x87) before the kind 8 visit.
-- d3_CleanupObjectDrawData releases every draw part and part 3: every client calls d3_ReleaseObjectResources (d3_CleanupObjectDrawData:5-9).
-- GOLD d3_ReleaseObjectResources resets transparency when alpha (+0x190) is below 0xff or bit 1 of +0x192 is set, frees the two tracked buffers, releases each material reference and the list, calls the model's release callback at +0x1e8 and releases up to three animations at +0x84 with stride 0x7c.
+- FreeObjectMemory releases every draw part and part 3: every client calls FreeOneLOD (FreeObjectMemory:5-9).
+- GOLD FreeOneLOD resets transparency when alpha (+0x190) is below 0xff or bit 1 of +0x192 is set, frees the two tracked buffers, releases each material reference and the list, calls the model's release callback at +0x1e8 and releases up to three animations at +0x84 with stride 0x7c.
 
 ### [Scene object hide and light kind toggle](machines/engine3d/d3-object-kind-toggle.md)
 
@@ -4090,13 +4090,13 @@ instruction, and edition differences.
 ### [Scene object unlink and teardown](machines/engine3d/d3-object-teardown.md)
 
 - d3_DestroyObject on a null pointer returns 0 and does nothing (d3_DestroyObject:12).
-- d3_UnlinkObject reads object->eltern (parent) only when the object has no previous sibling. A root object always has one: d3_RegisterSceneObject (GOLDTL 0x00439aa0, RELOC) links every object of nonzero kind between the scene sentinels, so the parent is read only for children attached by d3_AttachSceneNode, which have one. d3_UnlinkObject has three callers (0x00442bea d3_DestroyObject, 0x004459fd d3_ReparentObject, 0x00448aae SaveGroup); the last two attach the object again at once. A null parent is therefore dereferenced only when an object is destroyed twice, or for a kind 0 object created without a parent, which d3_RegisterSceneObject does not link; whether any caller creates and destroys such an object was not checked.
-- d3_ReleaseObjectResources (TL builds) per model part: if the part's alpha byte +0x49c is below 0xff or bit 0 of +0x49e is set, transparency is reset to opaque first. Then the per-material texture array, the model (through its function pointer at +0x1ec) and three animation slots at +0x390 are released.
-- d3_CleanupObjectDrawData releases teile_anzahl parts and then always the part at index 3. Gold calls d3_ReleaseObjectResources instead.
+- d3_EntangleObject reads object->eltern (parent) only when the object has no previous sibling. A root object always has one: d3_RegisterObject (GOLDTL 0x00439aa0, RELOC) links every object of nonzero kind between the scene sentinels, so the parent is read only for children attached by d3_AddSubObject, which have one. d3_EntangleObject has three callers (0x00442bea d3_DestroyObject, 0x004459fd d3_ReparentObject, 0x00448aae SaveGroup); the last two attach the object again at once. A null parent is therefore dereferenced only when an object is destroyed twice, or for a kind 0 object created without a parent, which d3_RegisterObject does not link; whether any caller creates and destroys such an object was not checked.
+- FreeOneLOD (TL builds) per model part: if the part's alpha byte +0x49c is below 0xff or bit 0 of +0x49e is set, transparency is reset to opaque first. Then the per-material texture array, the model (through its function pointer at +0x1ec) and three animation slots at +0x390 are released.
+- FreeObjectMemory releases teile_anzahl parts and then always the part at index 3. Gold calls FreeOneLOD instead.
 - d3_CleanupObjectAuxSlots releases the four zusatz (extra) slots when zusatz_flag is set. It does not change the link state.
 - d3_DisposeObject (GoldTL 0x004398d0) is not covered by this machine.
-- The Gold only function d3_ClipVertexList in this file (GOLD 0x00439c90, 871 bytes) was scanned natively. Its only global accesses are the vertex counts 0x00633458 (input) and 0x00633454 (output); both callers, at 0x0043ad6e and 0x0043b1c7, store 3 into the input count before each call and read the output count afterwards. The clipped vertices go to one of two 0x200 byte buffers from 0x00fc4c60. No value persists between calls, so it is not modelled; its clipping arithmetic was not compared with the C.
-- d3_DestroyObject: GOLD 0x00447190, GOLDDE 0x00447190, GOLDTL 0x00442be0 and GOLDDETL 0x0043b030. d3_ReleaseObjectResources: GOLD 0x0043cc90, GOLDDE 0x0043cc90, GOLDTL 0x00439c90 and GOLDDETL 0x00432ba0.
+- The Gold only function ClipPoly2ArbPlanes in this file (GOLD 0x00439c90, 871 bytes) was scanned natively. Its only global accesses are the vertex counts 0x00633458 (input) and 0x00633454 (output); both callers, at 0x0043ad6e and 0x0043b1c7, store 3 into the input count before each call and read the output count afterwards. The clipped vertices go to one of two 0x200 byte buffers from 0x00fc4c60. No value persists between calls, so it is not modelled; its clipping arithmetic was not compared with the C.
+- d3_DestroyObject: GOLD 0x00447190, GOLDDE 0x00447190, GOLDTL 0x00442be0 and GOLDDETL 0x0043b030. FreeOneLOD: GOLD 0x0043cc90, GOLDDE 0x0043cc90, GOLDTL 0x00439c90 and GOLDDETL 0x00432ba0.
 
 ### [Scene objects](machines/engine3d/map-engine3d-objects.md)
 
@@ -4107,20 +4107,20 @@ instruction, and edition differences.
 - d3sm_GetObjectSuperMap is the same logic for the scene at obj+0x88 (d3sm_GetObjectSuperMap:1-36).
 - gm_LoadCityMap writes scene+0xb0 directly after loading a city, with resolution 0x100 (0x80 for a floor of kind 0x40), so the city map does not go through this lazy path.
 - Other writers of scene+0xb0 for the active scene: cut_CleanupCutscene:38-40 and d2_RunParentProfessionSelection:249-251 free the map with d3sm_Destroy and zero it (ready to none outside the clear event); init_LoadGebaeudeScene:112-115 and init_LoadObjektScene:71-74 free it and rebuild it at once through d3sm_GetSceneSuperMap and d3sm_Rebuild; cut_SetupBattleArena:214-216 builds it directly with d3sm_CreateMap when it is 0.
-- When the universe flags are exactly 2, flags & ~2 is 0: the scene context is selected and d3_InitUniverse(0) runs, but the release and the reselection of the previous context are skipped (d3sm_GetSceneSuperMap:16-29), so that context stays selected. Whether flags 2 occur was not checked.
+- When the universe flags are exactly 2, flags & ~2 is 0: the scene context is selected and d3_InflateUniverse(0) runs, but the release and the reselection of the previous context are skipped (d3sm_GetSceneSuperMap:16-29), so that context stays selected. Whether flags 2 occur was not checked.
 - The free in Gold d3_ClearAllSceneContexts (0x0050d490) was read from native code only: it walks 0x00fd7c50 in steps of 0x3e0 up to 0x00fe7450, which is scene+0xb0 of every context since d3_Universes is at 0x00fd7ba0, and calls d3sm_Destroy at 0x0050d527.
 
 ### [Scene relight request (GOLD)](machines/engine3d/d3-gold-scene-lighting-update.md)
 
-- d3_LightingUpdatePending (GOLD 0x00633b14, still named g_633b14 in d3_ResetSceneState) is cleared only by GOLD d3_ResetSceneState (store at 0x0043e1c6), whose single caller is the end of d3_UpdateScene (0x0043e662). It is read by d3_SelectObjectLod (0x0043a130) and by d3_RenderSceneObject (0x0043a291), which calls d3_UpdateObjectLighting for each drawn object while it is set.
+- d3_LightingUpdatePending (GOLD 0x00633b14, still named g_633b14 in d3_ResetSceneState) is cleared only by GOLD d3_ResetSceneState (store at 0x0043e1c6), whose single caller is the end of d3_Advance (0x0043e662). It is read by d3_GetActiveLOD (0x0043a130) and by d3_AddObject2DrawingQueue (0x0043a291), which calls d3_UpdateObjectLighting for each drawn object while it is set.
 - The whole call runs with d3_SceneRenderLock raised by one (see d3-scene-render-lock).
 - d3_UpdateFloorLighting (GOLD 0x00441860): its early return when the floor render flags +0x1c70 have mask 2 set or the floor has no light mask (+0x1c null) is checked in native code (0x0044186a-0x0044187c). The rest was read in C only: it invalidates the floor chunks, clears the mask and rebuilds it from the first light found by d3_CollectFloorLightCallback. Its arithmetic is not natively verified.
 - The Direct3D 8 editions have a separate UpdateSceneLighting, not covered by this machine.
 
 ### [Scene render lock counter](machines/engine3d/d3-scene-render-lock.md)
 
-- Other files not covered by this machine also change the counter (d3_AttachAnimationToContext, d3_UpdateScene, d3_LoadScene, d3_SelectSceneContext, d3_RenderDefaultFrame, d3_CreateSceneResource, d3_SaveSceneFile, UpdateSceneLighting, d3_InitLightBuffers, d3_ResetLightBuffers). They are not modelled here.
-- scene-begin takes the lock only when d3_Initialized is set and a camera is active; otherwise d3_RenderScene returns before touching it (0x0043ad3c, 0x0043ad50). Those guards are modelled in d3-render-scene-frame.
+- Other files not covered by this machine also change the counter (d3_AttachAnimationToContext, d3_Advance, d3_LoadScene, d3_SelectSceneContext, d3_RenderDefaultFrame, d3_CreateSceneResource, d3_SaveSceneFile, UpdateSceneLighting, d3_InitLightBuffers, d3_ResetLightBuffers). They are not modelled here.
+- scene-begin takes the lock only when d3_Initialized is set and a camera is active; otherwise d3_Draw returns before touching it (0x0043ad3c, 0x0043ad50). Those guards are modelled in d3-render-scene-frame.
 - The relight transitions exist only in GOLD (Europa1400Gold.exe 0x00453270, read from bytes).
 
 ### [Scene scan for an active light slot](machines/engine3d/d3-scene-slot-scan.md)
@@ -4136,9 +4136,9 @@ instruction, and edition differences.
 - has_child and has_next are shown as variables for the reader. They only decide the two link bytes and the recursion, not the state path.
 - GOLDDETL 0x0043dfa0 shares the C text.
 
-### [Scene update cycle (d3_UpdateScene)](machines/engine3d/d3-scene-update-cycle.md)
+### [Scene update cycle (d3_Advance)](machines/engine3d/d3-scene-update-cycle.md)
 
-- GOLD d3_UpdateScene (0x0043e4d0) was read natively and has the GOLDTL instruction sequence with relocated addresses. The differences are the names of two callees (d3_VisitSceneObjects at 0x0043e542 and 0x0043e596, d3_ResetSceneState at 0x0043e662 where GOLDTL calls d3_IncrementScenePass), the next object link at +0x1f0 instead of +0x1f4 and the 0x3e0 context stride. The lock is 0x00633b04.
+- GOLD d3_Advance (0x0043e4d0) was read natively and has the GOLDTL instruction sequence with relocated addresses. The differences are the names of two callees (d3_EnumObjectsUniverse at 0x0043e542 and 0x0043e596, d3_ResetSceneState at 0x0043e662 where GOLDTL calls d3_IncrementScenePass), the next object link at +0x1f0 instead of +0x1f4 and the 0x3e0 context stride. The lock is 0x00633b04.
 - GOLDDETL uses the context table at 0xfe8240 and its own counter addresses. Same flow.
 
 ### [Screen edge preset camera views](machines/engine3d/d3-camera-edge-preset-view.md)
@@ -4181,7 +4181,7 @@ instruction, and edition differences.
 ### [Shadow system start and stop (Gold)](machines/engine3d/d3-shadow-system-lifecycle.md)
 
 - Both functions were read from Europa1400Gold.exe and agree with the C text of d3_InitShadowSystem and d3_ShutdownShadowSystem.
-- The Gold functions d3_BuildShadowLodMesh (0x0045af40), d3_BuildShadowGridMesh (0x0045b500) and d3_SubmitShadowDecal (0x0045b8c0, which calls the other two) were read natively for global writes. The only globals they store are the fill counters of the two working buffers allocated by d3_InitShadowSystem: 0x00fb9220 for the position buffer at 0x00fb9258 (0x0045b214, 0x0045b632, 0x0045bca5) and 0x00fb925c for the UV buffer at 0x00fb9218 (0x0045b3ee, 0x0045b79a). Init, shutdown and d3_InvalidateSceneRenderCache reset both to 0, so they do not change the lifecycle state and are not modeled.
+- The Gold functions d3_BuildShadowLodMesh (0x0045af40), d3_BuildShadowGridMesh (0x0045b500) and d3_SubmitShadowDecal (0x0045b8c0, which calls the other two) were read natively for global writes. The only globals they store are the fill counters of the two working buffers allocated by d3_InitShadowSystem: 0x00fb9220 for the position buffer at 0x00fb9258 (0x0045b214, 0x0045b632, 0x0045bca5) and 0x00fb925c for the UV buffer at 0x00fb9218 (0x0045b3ee, 0x0045b79a). Init, shutdown and d3_InvalidateAll reset both to 0, so they do not change the lifecycle state and are not modeled.
 - The supermap at 0x633df8 is created with d3sm_CreateMap(0, -(0x633dcc), 1) by d3_LoadScene (GOLD 0x0044be60, RELOC, d3_LoadScene:170) and by d3_SelectSceneContext (GOLD call at 0x00447d75) when the scene has no floor; when a floor is present both destroy it with d3sm_Destroy and clear the pointer, otherwise an existing one is rebuilt with d3sm_Rebuild.
 - The TL builds have no functions with these names in this file.
 
@@ -6436,7 +6436,7 @@ instruction, and edition differences.
 ### [Building interior visit](machines/ui/ui-d2-enter-gebaeude-interior.md)
 
 - d2_EnterGebaeudeInterior clears d2_InsideBuildingActive only when entry is refused (0x005a80ed is its only write of 0x7e2700). After a successful visit the flag is left for d3_UpdateBuildingInteriorState, which the dedicated interior loops call.
-- The teardown runs for every path, also for scene slot 0: d3_CleanupBuildingScene(d2_InteriorBuilding), d3_DeinitUniverse(3), d3_SelectSceneContext(saved context), then d2_InteriorBuilding is set to 0 (0x005a85e0). When the slot is not -1 its scene record field +0x1043378 and 0x6b89c0 are cleared first (0x005a8523).
+- The teardown runs for every path, also for scene slot 0: d3_CleanupBuildingScene(d2_InteriorBuilding), d3_DeflateUniverse(3), d3_SelectSceneContext(saved context), then d2_InteriorBuilding is set to 0 (0x005a85e0). When the slot is not -1 its scene record field +0x1043378 and 0x6b89c0 are cleared first (0x005a8523).
 - The GOLDTL body has 1488 bytes. Call order and the type switch were read from the GOLDTL listing. The switch covers types 0x1e to 0x50 through the jump table at 0x005a8640: 0x1e Holzfaeller, 0x1f Steinbruch, 0x20 Schmiede, 0x27 Raeuber, 0x47 Kontor, 0x48 to 0x4a Friedhof, 0x4e to 0x50 Zigeuner, everything else default.
 - Camera placement, read from 0x005a82f8 to 0x005a843e and equal to the C body: in an own building the camera takes the default position +0x5c and rotation +0x90. In someone else's building of category 2 it takes the visitor position +0x114 and rotation +0x120 unless either vector is within 0.1 of zero, in which case it stays where the scene put it. Other categories do the same, except prototype class 0x1c, which always uses +0x5c and +0x90. The result is then stored as d3_SavedCameraPos and d3_CameraTargetRotation.
 - Rooms inside a building are entered by d2_EnterObjektInterior (machine ui-d2-enter-objekt-interior) from within the interior loops.

@@ -89,7 +89,7 @@
       "guard": "elapsed < 4",
       "calls": [
         "d3_NormalizeVector",
-        "d3_SetNodePosition"
+        "d3_SetObjectPosition"
       ],
       "doc": "The kick ramps up over the first four ticks so the jolt is visible but not instant. The aim vectors are not rebuilt while the flag is set.",
       "src": "0x00587dd9"
@@ -100,7 +100,7 @@
       "event": "frame",
       "calls": [
         "d3_NormalizeVector",
-        "d3_SetNodePosition"
+        "d3_SetObjectPosition"
       ],
       "doc": "Tick 4 is the peak of the push back; from here the cannon starts to return.",
       "src": "0x00587dfa"
@@ -114,7 +114,7 @@
         "recoil = 0"
       ],
       "calls": [
-        "d3_SetNodePosition"
+        "d3_SetObjectPosition"
       ],
       "doc": "84 ticks after the shot the recoil is over: the flag and the start tick are cleared, node +0x9c returns to its rest offset and the cannon to its base position, so the player can fire again.",
       "src": "0x00587db4"
@@ -125,7 +125,7 @@
       "event": "frame",
       "calls": [
         "d3_NormalizeVector",
-        "d3_SetNodePosition"
+        "d3_SetObjectPosition"
       ],
       "doc": "The cannon is still returning to its place.",
       "src": "0x00587dfa"

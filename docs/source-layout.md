@@ -144,14 +144,35 @@ Native paths attested in the binaries' strings: `DieGildeAddOn\auxillary\plant.c
 `Units\d3_tools\d3_tools.c`, `Units\dd_vesa\Dd_vesa.c`, `Units\Error\Error.c`, `Units\m_alloc\m_alloc.c`,
 `Units\Msx\msx.c`, `Units\net\{broadcast,net}.c`, `Units\vfs\vfs.c`.
 
+### D3 engine
+
 Both Gold DirectDraw clients reference `Units/d3/d3_engine.c` at `0x0043A939`
-inside `d3_RenderSortedTrianglesHW` (`0x0043A7D0`), now in `d3_objects.c`.
-Seven same-name routines from the base D3 engine occur there in native order.
-The first base routine is `d3_GetNextObject`, matching the next-node traversal
-at Gold `0x00438C30` and Gold T&L `0x00437890`. Its last routine,
-`d3_ElementalDraw`, calls the draw and advance routines with the same argument
-order as Gold's `d3_RenderFrame` at `0x0043E680`. The later Gold T&L
-device-reset routine after `d3_RenderFrame` still needs its own unit evidence.
+inside `DrawPolys_D3D` (`0x0043A7D0`). Base v1.01 names the run from
+`d3_GetNextObject` through `d3_ElementalDraw`. The v1.05 bodies corroborate
+the traversal, clipping, drawing and cleanup sequences. The frame wrapper
+calls `d3_Draw` then `d3_Advance` in base and Gold.
+
+Both Gold T&L editions retain `d3_ResetDeviceObjects` immediately after
+`d3_ElementalDraw`. The same adjacent bodies occur in base v1.05 T&L.
+Keep this addition in the reconstructed engine run. The v1.01 catalog
+predates it.
+
+Five DirectDraw arrays retain their v1.01 roles and extents. Each individual
+rename changed the linked `Europa1400Gold.exe`, so keep these spellings in
+source and use the archive names as lineage evidence.
+
+| Base v1.01 | Gold source | Extent |
+| --- | --- | --- |
+| `SortCount` | `d3_RadixHistogram` | 256 depth-sort buckets |
+| `random_buffer` | `d3_FloorNoise` | 256 × 256 samples |
+| `clip_poly` | `d3_ClipVertexLists` | 1,024 bytes of polygon pointers |
+| `clip_point_buffer` | `d3_ClipVertices` | 10,240 bytes of clipped vertices |
+| `AllScreenClippingPlanes` | `d3_FrustumPlaneSets` | 64 sets of 104 bytes |
+
+Gold storage aggregates carry the former `d3_universes` and
+`ScreenCornerVectors` as interior fields. The DirectDraw animation reset
+uses the attested `ResetObjData` spelling. Keep `d3_ResetMorphExt` for the
+T&L counterpart because both definitions compile in DirectDraw.
 
 ### Binary scene parser
 

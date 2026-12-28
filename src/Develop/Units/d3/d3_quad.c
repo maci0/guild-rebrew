@@ -49,13 +49,13 @@ Corner d3_TransformedBoundsCorners[8] = {0};
 void* d3_QuadtreeNodePool = 0;
 void* d3_QuadtreeLinkPool = 0;
 
-void d3_UpdateObjectCameraTransform(char* e, char* cam, int f);
+void d3_UpdateObjectMatrices(char* e, char* cam, int f);
 char* d3_ComputeNodeBoundsBox(char* e, int h, char* p);
 #ifndef REBREW_GOLD
-void d3_VisitSceneObjects(int scene, int node, int flags, void* callback, void* context);
+void d3_EnumObjectsUniverse(int scene, int node, int flags, void* callback, void* context);
 #endif
 void d3q_SplitNode(unsigned int* node, unsigned int splitLimit, unsigned int depth, unsigned int maxDepth);
-Res d3_TestBoxAgainstFrustum(int, char*, char*);
+Res d3_IsBBoxVisible(int, char*, char*);
 
 /* ADDRESS: GOLD 0x00457c20 */
 /* ADDRESS: GOLDTL 0x00454560 */
@@ -154,7 +154,7 @@ char d3q_GetObjectExtents(char* e, float* lo, float* hi)
 #define D3Q_NEEDS_OBJECT_TRANSFORM (!(*(unsigned char*) ((e) + 0x216) & 0x20))
 #endif
 	if (D3Q_NEEDS_OBJECT_TRANSFORM) {
-		d3_UpdateObjectCameraTransform(e, *(char**) &d3_ActiveCamera, 0);
+		d3_UpdateObjectMatrices(e, *(char**) &d3_ActiveCamera, 0);
 	}
 #undef D3Q_NEEDS_OBJECT_TRANSFORM
 	h = *(int*) (e + 0x1ec);
@@ -325,7 +325,7 @@ char* d3q_Create(int node, int mask, int split_limit, int max_depth)
 	((D3_QUADTREE_RECORD*) ctx)->scene_object_mask = mask;
 	((D3_QUADTREE_RECORD*) ctx)->split_limit = split_limit;
 	((D3_QUADTREE_RECORD*) ctx)->max_depth = max_depth;
-	d3_VisitSceneObjects(d3_ActiveScene, node, mask, d3q_AddObject2Node, ctx);
+	d3_EnumObjectsUniverse(d3_ActiveScene, node, mask, d3q_AddObject2Node, ctx);
 	d3q_SplitNode((unsigned int*) ctx, split_limit, 1, max_depth);
 	if (((D3_QUADTREE_RECORD*) ctx)->object_count == 0) {
 		m_pool_free(&d3_QuadtreeNodePool, ctx);
@@ -392,7 +392,7 @@ void d3q_MarkHidden(Cell* c, char* e, int v)
 		return;
 	}
 	t = (int) d3q_GetBBox((Box*) c, (float*) (e + 0x4c), (float*) (e + 0x18c));
-	r = d3_TestBoxAgainstFrustum(t, 0, 0);
+	r = d3_IsBBoxVisible(t, 0, 0);
 	if (r.b6) {
 		for (l = c->head; l != 0; l = l->next) {
 			if (*(char**) (l->e + 0x1ec) != 0) {
@@ -468,7 +468,7 @@ void d3q_RemoveObjectTree(int node, int* cellTree)
 	if (node == 0) {
 		return;
 	}
-	d3_VisitSceneObjects(d3_ActiveScene, node, cellTree[0x44 / 4] | 0x280, d3q_RemoveObject, cellTree);
+	d3_EnumObjectsUniverse(d3_ActiveScene, node, cellTree[0x44 / 4] | 0x280, d3q_RemoveObject, cellTree);
 }
 
 /* ADDRESS: GOLD 0x004587a0 */
@@ -483,7 +483,7 @@ void d3q_AddObjectTree(int node, int* n)
 		for (i = 0; i < 4; i++) {
 			d3q_Delete((char**) n[i]);
 		}
-		d3_VisitSceneObjects(d3_ActiveScene, node, n[0x11] | 0x200, d3q_AddObject2Node, n);
+		d3_EnumObjectsUniverse(d3_ActiveScene, node, n[0x11] | 0x200, d3q_AddObject2Node, n);
 		d3q_SplitNode((unsigned int*) n, n[0xd], 1, n[0xe]);
 	}
 }

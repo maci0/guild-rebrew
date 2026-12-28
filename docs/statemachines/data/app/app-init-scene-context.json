@@ -101,7 +101,7 @@
         "init_GetGebaeudeSceneName",
         "d3_LoadScene",
         "d3_UpdateSceneDetailLevel",
-        "d3_TraverseSceneObjects"
+        "d3_EnumObjectsUniverseNoUserData"
       ],
       "doc": "The screen fades to black if the player would see the load, a free context is taken and the scene file is loaded, with progress callback 0x526bf0 when the screen was faded. The scene objects are then passed through the callbacks at 0x5105a0 and 0x510bd0, whose work is outside this slice.",
       "src": "init_LoadGebaeudeScene:66"
@@ -155,7 +155,7 @@
         "d3sm_Destroy",
         "d3sm_GetSceneSuperMap",
         "d3sm_Rebuild",
-        "d3_TraverseSceneObjects",
+        "d3_EnumObjectsUniverseNoUserData",
         "CompareVector3WithinTolerance",
         "ch_SelectRandomDummy",
         "d3_FindSceneObject",

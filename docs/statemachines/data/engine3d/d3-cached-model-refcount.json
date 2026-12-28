@@ -65,7 +65,7 @@
     {
       "id": "release",
       "label": "model->release (+0x1ec)",
-      "doc": "d3_ReleaseAGFMesh is called through the callback, by d3_ReleaseObjectResources for an object's model or by the list drain in d3_ResetScene and d3_Shutdown, and directly by d3_ReleaseModelIfUsed (tail jump at GOLDTL 0x0044c456, only when the count is above 0) when the animal model queue is emptied."
+      "doc": "d3_ReleaseAGFMesh is called through the callback, by FreeOneLOD for an object's model or by the list drain in d3_ResetScene and d3_Close, and directly by d3_ReleaseModelIfUsed (tail jump at GOLDTL 0x0044c456, only when the count is above 0) when the animal model queue is emptied."
     },
     {
       "id": "attach",
@@ -170,7 +170,7 @@
     }
   ],
   "notes": [
-    "d3_ResetScene:56 and d3_Shutdown:57 call the release callback of d3_ModelListHead until the list is empty, so a model is released once per remaining reference.",
+    "d3_ResetScene:56 and d3_Close:57 call the release callback of d3_ModelListHead until the list is empty, so a model is released once per remaining reference.",
     "Because a cache hit in d3_AcquireModel does not raise the count, several holders of one model can share a single reference. The only other code that raises +0x1e0 is d3_AttachModelPart (GOLDTL 0x00449ba0, RELOC, increment at 0x00449da4), called four times from d3_AttachCachedModelParts for the main part, the extra part and LOD parts 1 and 2; a scan of all GOLDTL functions for writes to displacement 0x1e0 finds no other model writer (d2_CreateElementCore 0x00469bc0 writes +0x1e0 of a GUI control, a different record)."
   ]
 }

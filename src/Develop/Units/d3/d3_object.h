@@ -128,15 +128,15 @@ typedef struct D3_OBJECT {
 	int pick_mask;
 } D3_OBJECT;
 
-void d3_UnlinkObject(D3_OBJECT* object);
-void d3_RemoveObjectFromList(D3_OBJECT* object);
+void d3_EntangleObject(D3_OBJECT* object);
+void d3_UnregisterObject(D3_OBJECT* object);
 char d3_DestroyObject(D3_OBJECT* object);
-void d3_CleanupObjectDrawData(D3_OBJECT* object);
+void FreeObjectMemory(D3_OBJECT* object);
 void d3_CleanupObjectAuxSlots(D3_OBJECT* object);
 
 #ifdef REBREW_GOLD
 void d3_BlendObjectMorphVertices(char* object, char* mesh, float* matrix);
-void d3_RegisterSceneObject(char* object);
+void d3_RegisterObject(char* object);
 #endif
 
 #ifndef REBREW_SERVER
@@ -210,7 +210,7 @@ struct Ent;
 char d3_ReparentObject(struct Ent* e, struct Ent* parent);
 int d3_ApplyGammaRamp(void);
 void d3_SetScaledMaterial(float scale, float* v, unsigned int color, char tint);
-void d3_SetObjectOffset(char* o, int* v);
+void d3_SetObjectPostCenter(char* o, int* v);
 #endif
 
 /* Client-only callers; declared in server sources these move server code. */
@@ -273,11 +273,11 @@ extern int d3_CameraHorizontalIndex;
 extern int d3_CameraVerticalStep;
 float d3_ClampNormalizeFloat(float x);
 char d3_ClassifyBuildingSceneObject(char* o);
-void d3_ClassifyMeshClipFlags(unsigned char mask, char* vertices, int vertex_count, char* faces, int face_count);
+void ClipObject(unsigned char mask, char* vertices, int vertex_count, char* faces, int face_count);
 void d3_ClearActionTimers(void);
 void d3_ClearAllSceneContexts(void);
 void d3_ClearDisplayAdapterList(void);
-void d3_ReleaseObjectResources(char* record);
+void FreeOneLOD(char* record);
 void d3_ClearAuxSlotState(char* object);
 void d3_ClearSceneState(void);
 void d3_ClearSceneObjectCache(void);
@@ -326,7 +326,7 @@ int d3_CreateSceneTexture(
 	char noMipmaps
 );
 void d3_CreateTextureSurface(char* obj, int b, int c);
-char d3_DeinitUniverse(int flags);
+char d3_DeflateUniverse(int flags);
 void d3_DestroyAllEffects(void);
 void d3_FreeMeshObject(char* object);
 void d3_DestroyEntityWimpelNodes(char* e);
@@ -393,7 +393,7 @@ void d3_InflateObject(char* object);
 void d3_InitFloorTileCache(unsigned int count);
 void d3_InitOctreeTables(void);
 void d3_InitRenderVertexBuffer(void);
-void d3_InitSceneObject(char* o);
+void ResetObject(char* o);
 void lb_InitLobby(int clientId, int sessionParam);
 void d3_InitSnowMipMaps(void);
 #if defined(REBREW_GOLD)
@@ -405,7 +405,7 @@ void d3_InterpolateByteSpan(unsigned char* buf, int x0, int x1, unsigned char c0
 char d3_InterpolateObjectSlotCallback(int obj, float* slotPos);
 void d3_InvalidateDeviceResources(void);
 void d3_InvalidateFloorChunks(char* obj);
-char d3_InvalidateNodeRenderCacheCallback(char* p, char clearBit);
+char InvalidateObject(char* p, char clearBit);
 char d3_IsFloorBlockUniform(int* img, int x, int y, int n);
 void d3_LerpVec3(float* start, float* end, float t, float* out);
 int d3_LoadFloorTextureMipmaps(char* floor, char* name, int slot);
@@ -415,7 +415,7 @@ int d3_LoadSceneAndTerrain(void* stream);
 char* lb_FindPlayerRecord(int id);
 int d3_MapWaterRangeIndex(char* a, int x, int id, unsigned char tag);
 char d3_MatchObjectByNameAndPos(char* e, char* obj);
-char d3_MatchObjectTypeMask(int which, unsigned int flags);
+char enumcheck(int which, unsigned int flags);
 int d3_MatchSceneObjectCallback(char* obj, char** state);
 void d3_MatrixToEulerAngles(float* m, float* e);
 void d3_MultiplyAffineMatrices(float* a, float* b, float* out);
@@ -501,16 +501,16 @@ void d3_SetExteriorLightingDefaults(void);
 void d3_SetFloorDetailLevel(char* floor, unsigned char level, char update);
 void d3_SetFloorMipmapping(unsigned char v);
 void d3_SetFloorRenderFlags(char a, char b);
-void d3_SetFog(float fog_start, float fog_end, int fog_color);
-void d3_SetFogRange(float a, float b);
+void d3_SetFogMode(float fog_start, float fog_end, int fog_color);
+void d3_CalculateFogValues(float a, float b);
 void d3_SetGammaParams(float* brightness, float* contrast, float* gamma);
 void d3_SetIdentityMatrix4x4(float* m);
 void d3_SetInteriorLightingDefaults(void);
-void d3_SetNodePositionXYZ(int node, int x, int y, int z);
+void d3_SetObjectPositionDirect(int node, int x, int y, int z);
 #if defined(REBREW_GOLD)
 void d3_SetObjectColorRgb(char* obj, char r, char g, char b);
 #endif
-char d3_SetObjectColorCallback(char* a, int* v);
+char ChangeTreeTransparencyHelper(char* a, int* v);
 void d3_SetObjectGreyTint(int object_address, int enabled);
 void d3_SetObjectGroundPosition(char* obj, float* pos);
 void d3_SetRenderMaterialState(
@@ -533,7 +533,7 @@ void d3_SetViewportAndProjection(
 );
 void d3_SetupLeftEdgeStep(int topIdx, int botIdx);
 void d3_SetupRightEdgeStep(int topIdx, int botIdx);
-void d3_Shutdown(void);
+void d3_Close(void);
 void d3_ShutdownFinalNoop(void);
 void d3_ShutdownFloorTileCache(void);
 void d3_ShutdownFloorTiles(void);
@@ -567,7 +567,7 @@ char d3_ToggleObjectHighlightCallback(char* a, char on);
 char d3_ToggleSceneObjFlag(char* e, int flag);
 void d3_TransformToWorldSpace(char* o, float* v, float* out);
 void d3_TransposeMatrix4x4(int* src, int* dst);
-char* d3_GetNextSceneNode(char* node);
+char* d3_GetNextObject(char* node);
 void d3_UnlinkFromRenderList(char* node);
 void d3_RemoveSkyLayer(char* owner, char* n);
 int d3_UnlockSurface(void* surface);
@@ -587,7 +587,7 @@ void d3_UpdateFloorLighting(char* floor_data);
 int d3_UpdateMineExplosions(void);
 void d3_UpdateObjectHierarchyLighting(char* a);
 void d3_UpdateObjectLodAndLighting(char* o);
-void d3_UpdateObjectLodMesh(void* obj);
+void d3_FillCameCoordObject(void* obj);
 void d3_UpdateObjectAnimPose(int obj);
 void d3_UpdateSceneLightFlickers(void);
 char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx);
@@ -596,11 +596,11 @@ void d3_UpdateSceneOverlayObjects(void);
 void d3_UpdateSunRays(char* object);
 void d3_UpdateTerrainSeasonTextures(void);
 void d3_UpdateTextureScrollOffsets(unsigned int now);
-void d3_UpdateViewFrustum(void);
+void SetupClippingPlanes(void);
 void d3_UpdateWeatherAndSkyBlend(void);
 extern float d3_ViewportCenterY;
 extern float d3_ViewportZFar;
-void d3_VisitObjectAttachments(int a, int b);
+void d3_ChangeObjectTreeTransparency(int a, int b);
 void d3_VisitSceneMeshesNoop(void);
 extern unsigned char d3_WindowedModeFlag;
 void d3_WrapEulerAnglesPi(float* a, float* b, float* oa, float* ob);
@@ -686,7 +686,7 @@ int d3_FindMappedVertex(char* p, int position, int kind, unsigned char value);
 void d3_FreeSlotBufferTables(void);
 void d3_RefreshFloorTexturesIfPresent(int a);
 unsigned char d3_RefreshObjectEffects(int obj, int* pair);
-void d3_ResetObjectAnimationContext(unsigned char* a, int b);
+void ResetObjData(unsigned char* a, int b);
 void d3_SetFloorTextureMode(unsigned char c);
 void d3_SetFloorTextureResolution(unsigned int n);
 void gfx_UnpackPixelRgb(int wert, unsigned char* ziel_0, unsigned char* ziel_1, unsigned char* ziel_2);
@@ -784,18 +784,18 @@ extern char d3_FloorFogClampEnabled;
 extern int d3_FloorGeometryDirty;
 extern float d3_FloorLightFalloffTable[1024];
 extern int d3_FloorTileTexResolution;
-void d3_FlushRenderQueues(void);
+void d3_DrawPolys(void);
 extern char* d3_FocusedEntityObject;
 extern float d3_FogDistanceScale;
 extern char d3_FogEnabled;
 extern int d3_FrameUpdatedObjectCount;
 extern int d3_FreeCamLastMouseX;
 extern int d3_FreeCamLastMouseY;
-void d3_FreeObjectInflatedBanks(char* object);
+void d3_DeflateObject(char* object);
 extern unsigned int d3_FriedhofChatLastTick;
 void d3_GetObjectEulerRotation(void* obj, int out_angles);
 extern char d3_Initialized;
-char d3_InvalidateNodeRenderCacheCallback(char* a, char b);
+char InvalidateObject(char* a, char b);
 extern int d3_LastDaylightContextIndex;
 extern int d3_LastDaylightPhaseIndex;
 extern int d3_LastFrameFaceCount;

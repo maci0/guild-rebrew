@@ -133,7 +133,7 @@
       ],
       "calls": [
         "m_alloc",
-        "d3_InitSceneObject"
+        "ResetObject"
       ],
       "src": "d3_SpawnObject:5",
       "doc": "A node is allocated and initialised. Kinds 5 and above also get the extension block that holds their extra parameters."

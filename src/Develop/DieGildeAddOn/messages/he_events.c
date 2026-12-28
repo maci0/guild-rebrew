@@ -894,7 +894,7 @@ unsigned short* sim_StartEntityQueryByType(unsigned char* arg1);
 extern float d3_UnitAxisVectors[3];
 int d3_CreateSceneModelObject(int parent, float* position, float* rotation, char* model_id);
 void d3_ApplyObjectAnimation(int object, char* name, int flags);
-void d3_SetNodePosition(char*, float*);
+void d3_SetObjectPosition(char*, float*);
 void d3_TransformDirection(void*, void*, float*);
 void d3_AnimateObjectTransform(void*, float*, float*, int, int);
 void msx_StartMusicIfAllowed(char* name);
@@ -9452,7 +9452,7 @@ int he_StepSensenmannMove(HE_ACTION_RECORD* action)
 						action->f_d0.f32 = pos1[0];
 						*(float*) (((char*) action) + 0xd4) = pos1[1];
 						*(float*) (((char*) action) + 0xd8) = pos1[2];
-						d3_SetNodePosition((char*) rec, pos1);
+						d3_SetObjectPosition((char*) rec, pos1);
 					done:
 						d3_SelectSceneContext(saved, 1);
 						return ret;

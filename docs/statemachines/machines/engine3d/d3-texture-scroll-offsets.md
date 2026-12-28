@@ -2,7 +2,7 @@
 
 Generated from [`data/engine3d/d3-texture-scroll-offsets.json`](../../data/engine3d/d3-texture-scroll-offsets.json). Do not edit.
 
-[Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Frame and scene rendering](map-engine3d-frame.md) / [Scene update cycle (d3_UpdateScene)](d3-scene-update-cycle.md)
+[Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Frame and scene rendering](map-engine3d-frame.md) / [Scene update cycle (d3_Advance)](d3-scene-update-cycle.md)
 
 Fifteen scroll speeds drive four offset tables. On each update with a new tick, two tables grow by dt * speed and wrap by subtracting 1.0 once above 1.0, and two tables shrink by the same amount and wrap by adding 1.0 once below 0.0. A call with an unchanged tick does nothing.
 

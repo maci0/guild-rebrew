@@ -63,12 +63,12 @@ typedef struct AlphaRenderNode {
 	struct AlphaRenderNode* next;
 } AlphaRenderNode;
 
-void d3_UpdateObjectCameraTransform(void*, char*, int);
+void d3_UpdateObjectMatrices(void*, char*, int);
 Mat* __stdcall D3DXMatrixInverse(Mat*, float*, Mat*);
 Mat* __stdcall D3DXMatrixTranspose(Mat*, Mat*);
 Plane* __stdcall D3DXPlaneTransform(Plane*, Plane*, Mat*);
 Plane* __stdcall D3DXMatrixReflect(void*, Plane*);
-void d3_VisitSceneObjects(int scene, int node, int flags, char (*callback)(char*, void*), void* context);
+void d3_EnumObjectsUniverse(int scene, int node, int flags, char (*callback)(char*, void*), void* context);
 
 struct D3MeshObject {
 	D3MeshObjectVtbl* vtbl;
@@ -93,7 +93,7 @@ void d3_RenderPlanarReflections(Ent* e)
 		return;
 	}
 	if (!(e->flags & 0x20) || !(e->flags & 0x40)) {
-		d3_UpdateObjectCameraTransform(e, d3_ActiveCamera, 0);
+		d3_UpdateObjectMatrices(e, d3_ActiveCamera, 0);
 	}
 	D3DXMatrixInverse(&m, 0, &e->xf->a);
 	D3DXMatrixTranspose(&m, &m);
@@ -114,7 +114,7 @@ void d3_RenderPlanarReflections(Ent* e)
 	);
 	((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetRenderState((d3_Direct3DDevice8), 0x16, 2);
 	d3_ReflectionPassActive = 1;
-	d3_VisitSceneObjects(d3_ActiveScene, 0, 0x40, d3_VisitRenderSceneNode, &big);
+	d3_EnumObjectsUniverse(d3_ActiveScene, 0, 0x40, d3_VisitRenderSceneNode, &big);
 	d3_ReflectionPassActive = 0;
 	((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetRenderState((d3_Direct3DDevice8), 0x16, 3);
 }
@@ -142,7 +142,7 @@ char d3_VisitRenderSceneNode(char* e, void* parent)
 		prev = 0;
 		set = 0;
 		if (!(e[0x216] & 0x20)) {
-			d3_UpdateObjectCameraTransform(e, d3_ActiveCamera, 0);
+			d3_UpdateObjectMatrices(e, d3_ActiveCamera, 0);
 		}
 		D3DXMatrixMultiply(*(char**) (e + 0x1ec) + 0x15fc, *(char**) (e + 0x1ec) + 8, parent);
 		D3DXMatrixTranslation(

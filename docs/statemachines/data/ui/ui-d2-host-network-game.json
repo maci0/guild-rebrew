@@ -131,7 +131,7 @@
         "ret = 1"
       ],
       "calls": [
-        "d3_SetViewport"
+        "d3_SetViewVolume"
       ],
       "doc": "City and character were confirmed. The host address is set to 127.0.0.1, client mode flag 0x10 (hosting) is set and the 3D viewport is restored.",
       "src": "d2_StartLocalSessionSetup:6"

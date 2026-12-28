@@ -384,9 +384,9 @@
       "calls": [
         "d3_FindNearestSceneObject",
         "d3_TransformPoint",
-        "d3_SetNodePosition",
+        "d3_SetObjectPosition",
         "d3_ComputeObjectYawToTarget",
-        "d3_SetObjectRotation",
+        "d3_SetObjectAngle",
         "d2_ShowStatusBanner",
         "d3_SetSubtreeColor",
         "d3_UpdateCameraController",
@@ -414,7 +414,7 @@
         "d3_UpdateCameraController",
         "d3sm_RaycastScreenPoint",
         "d3_GridPointToWorld",
-        "d3_SetNodePosition",
+        "d3_SetObjectPosition",
         "d3_AlignObjectToTerrain",
         "d3_BuildEulerRotationMatrix",
         "main_RunFrameLoop"

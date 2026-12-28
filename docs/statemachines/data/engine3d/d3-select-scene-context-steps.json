@@ -186,8 +186,8 @@
       "event": "step",
       "guard": "has_megacam",
       "calls": [
-        "d3_SetNodePosition",
-        "d3_SetObjectRotation",
+        "d3_SetObjectPosition",
+        "d3_SetObjectAngle",
         "d3_SetActiveCamera"
       ],
       "doc": "The target scene has a main camera, so its saved position and rotation are reapplied and it becomes the active camera.",
@@ -245,14 +245,14 @@
         "ret = 1"
       ],
       "calls": [
-        "d3_SetFog"
+        "d3_SetFogMode"
       ],
-      "doc": "d3_SetFog takes fog start, fog end and the saved flag word from the target slot (+0xd8, +0xdc, +0xd4).",
+      "doc": "d3_SetFogMode takes fog start, fog end and the saved flag word from the target slot (+0xd8, +0xdc, +0xd4).",
       "src": "d3_SelectSceneContext:311"
     }
   ],
   "notes": [
-    "One body serves all four clients. GOLD d3_SelectSceneContext (0x004478e0) was read natively. It has the same steps in the same order as GOLDTL: index check against 0x40 (0x004478e9), save of the outgoing slot (stride 0x3e0), d3_InitializeSceneLevel for an empty target (0x00447b6e), MegaCam restore through d3_SetNodePosition, d3_SetObjectRotation and d3_SetActiveCamera, supermap rebuild (d3sm_Rebuild, d3sm_CreateMap, d3_TraverseSceneObjects, d3sm_Destroy) and d3_SetFog (0x00447dde). GOLD adds two things: when the second argument is 0 and the buffer at 0x00fb9908 is in use it is freed with m_FreeTracked and its three globals zeroed (0x0044791e), and on every 16th switch with hardware rendering, a device and a free render lock it calls EvictManagedTextures (vtable +0x2c, 0x00447e27). Selecting the current index sets the switched flag only when the second argument is 0, as in GOLDTL.",
+    "One body serves all four clients. GOLD d3_SelectSceneContext (0x004478e0) was read natively. It has the same steps in the same order as GOLDTL: index check against 0x40 (0x004478e9), save of the outgoing slot (stride 0x3e0), d3_InitializeSceneLevel for an empty target (0x00447b6e), MegaCam restore through d3_SetObjectPosition, d3_SetObjectAngle and d3_SetActiveCamera, supermap rebuild (d3sm_Rebuild, d3sm_CreateMap, d3_EnumObjectsUniverseNoUserData, d3sm_Destroy) and d3_SetFogMode (0x00447dde). GOLD adds two things: when the second argument is 0 and the buffer at 0x00fb9908 is in use it is freed with m_FreeTracked and its three globals zeroed (0x0044791e), and on every 16th switch with hardware rendering, a device and a free render lock it calls EvictManagedTextures (vtable +0x2c, 0x00447e27). Selecting the current index sets the switched flag only when the second argument is 0, as in GOLDTL.",
     "d3_InitSceneLevel does nothing and returns 0 when the slot still has a render list (+0xa4 nonzero); d3_SelectSceneContext ignores the result and loads the slot with an object list head of 0 and no MegaCam (d3_InitSceneLevel, first test)."
   ]
 }

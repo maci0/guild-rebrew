@@ -268,7 +268,7 @@
         "d3_SelectSceneContext",
         "d3_ClearSceneState",
         "d3_LoadScene",
-        "d3_SetViewport",
+        "d3_SetViewVolume",
         "d2_ClearScreen",
         "d2_SetBackdropResource",
         "d2_LoadForm",

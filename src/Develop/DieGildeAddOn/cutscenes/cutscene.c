@@ -5544,7 +5544,7 @@ int gm_CheckEntityType(unsigned char*);
 void init_LoadGebaeudeScene(int);
 void init_LoadObjektScene(int objectTypeIndex);
 void d3_SelectSceneContext(int, int);
-void d3_InitUniverse(char);
+void d3_InflateUniverse(char);
 
 /* ADDRESS: GOLD 0x004e2860 */
 /* ADDRESS: GOLDTL 0x004e4180 */
@@ -5650,7 +5650,7 @@ void cut_SwitchEntityScene(unsigned char* entity, unsigned int sceneId)
 		flags = d3_UniverseStateFlags;
 		if (flags) {
 			he_SalonSceneFlags = flags;
-			d3_InitUniverse(flags & 0xfd);
+			d3_InflateUniverse(flags & 0xfd);
 			he_SalonSceneFlags &= 0xfffffffd;
 		}
 		if (*((unsigned char*) cut_ActiveCutscene + 0x26) & 0x20) {
@@ -5682,7 +5682,7 @@ void d3_ApplyDisplayFlags(void)
 
 	p = *(void**) &he_SalonSceneFlags;
 	if (p != 0) {
-		d3_DeinitUniverse((int) p);
+		d3_DeflateUniverse((int) p);
 	}
 }
 #endif
@@ -6409,7 +6409,7 @@ void msx_RestoreMusicIfAllowed(void)
 
 /* --- d3_UpdateSeasonTextures.c --- */
 
-void d3_TraverseSceneObjects(int, int, int, void*);
+void d3_EnumObjectsUniverseNoUserData(int, int, int, void*);
 void d3_ApplyVegetationTextureSet(void);
 void d3_ApplySeasonTextureSet(void);
 
@@ -6418,8 +6418,8 @@ void d3_ApplySeasonTextureSet(void);
 void d3_UpdateSeasonTextures(void)
 {
 	gm_GetSeason((int*) &gm_ClockTimestampNow);
-	d3_TraverseSceneObjects(d3_ActiveScene, 0, 0xc0, d3_ApplyVegetationTextureSet);
-	d3_TraverseSceneObjects(d3_ActiveScene, 0, 0xc0, d3_ApplySeasonTextureSet);
+	d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 0xc0, d3_ApplyVegetationTextureSet);
+	d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 0xc0, d3_ApplySeasonTextureSet);
 	d3_UpdateTerrainSeasonTextures();
 }
 
@@ -6948,7 +6948,7 @@ CUTSCENE_WORKSPACE cutscene_Workspace;
 
 void d2_SetOverlayAnimation(int a, int b);
 void d2_ClearBackdropResource(void);
-void d3_SetViewport(float w, float h, float x, float y, float znear, float zfar, float dist, int sw, int sh);
+void d3_SetViewVolume(float w, float h, float x, float y, float znear, float zfar, float dist, int sw, int sh);
 
 void d2_CenterForm(int a, int b);
 void d2_SetFormVisibility(int a, int b);
@@ -7156,7 +7156,7 @@ fill_tail:
 		cut_ResetCharacterSlots();
 		if (e[0x26] & 0x20) {
 			cut_EventLoopFlags &= ~0x100;
-			d3_SetViewport(
+			d3_SetViewVolume(
 				(float) d2_ViewportWidth,
 				(float) (*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight)) - d2_UiCenterScale * 150.0f,
 				0.0f,
@@ -7220,7 +7220,7 @@ fill_tail:
 		}
 		if (e[0x26] & 0x20) {
 			if (!(e[0x26] & 0x40) || (e[0x26] & 1)) {
-				d3_SetViewport(
+				d3_SetViewVolume(
 					(float) (d3_ViewportRight_2 - d3_ViewportLeft_2),
 					(float) (d3_ViewportBottom_2 - d3_ViewportTop_2),
 					(float) d3_ViewportLeft_2,

@@ -6268,7 +6268,7 @@ typedef struct {
 } Hits;
 
 #if !defined(REBREW_GOLD)
-void d3_VisitSceneObjects(int scene, int node, int flags, int (*cb)(void), Hits* out);
+void d3_EnumObjectsUniverse(int scene, int node, int flags, int (*cb)(void), Hits* out);
 #endif
 void d3_SetSubtreeVisible(int id, int on);
 /* ADDRESS: GOLDDETL 0x004f0c30 */
@@ -6293,7 +6293,7 @@ void d3_UpdateEntityStageMeshes(int unused, int who, int id)
 			want[i] = t;
 		}
 		memset(&hits, 0, sizeof(hits));
-		d3_VisitSceneObjects(d3_ActiveScene, 0, 0xc0, (int (*)(void)) d3_CollectEntityStageMeshNode, &hits);
+		d3_EnumObjectsUniverse(d3_ActiveScene, 0, 0xc0, (int (*)(void)) d3_CollectEntityStageMeshNode, &hits);
 		for (k = 0; k < hits.count; k++) {
 			d3_SetSubtreeVisible(hits.ids[k], 0);
 			for (i = 0; i < 5; i++) {

@@ -56,7 +56,7 @@ stateDiagram-v2
 | 2 | Context 0 disposed | step |  | Scene stream loaded into context 0 | d3_LoadScene(0, stream, d2_UpdateSceneLoadProgress). |  | `d3_SelectSceneContext` `d3_LoadScene` | `d3_LoadSceneAndTerrain:7` |
 | 3 | Scene stream loaded into context 0 | step |  | Context 1 then 0 selected again | Selecting context 1 and back stores the new scene in its slot and reloads it, the same way any later switch will. |  | `d3_SelectSceneContext` | `d3_LoadSceneAndTerrain:9` |
 | 4 | Context 1 then 0 selected again | step |  | Path grid supermap built | Floor kind 0x40 gives a 0x80 grid, every other kind 0x100. The third argument is 2. | `grid_res = floor_kind == 0x40 ? 0x80 : 0x100` | `d3sm_CreateMap` | `d3_LoadSceneAndTerrain:12` |
-| 5 | Path grid supermap built | step |  | Floor detail set, scene objects bound | The floor mode bits take d3_FloorDetailStep, objects matching 0x1c0 get d3_BindBuildingSceneObjects and objects matching 0xc0 get d3_ClearSceneObjectActiveFlag. |  | `d3_SelectSceneContext` `d3_TraverseSceneObjects` | `d3_LoadSceneAndTerrain:22` |
+| 5 | Path grid supermap built | step |  | Floor detail set, scene objects bound | The floor mode bits take d3_FloorDetailStep, objects matching 0x1c0 get d3_BindBuildingSceneObjects and objects matching 0xc0 get d3_ClearSceneObjectActiveFlag. |  | `d3_SelectSceneContext` `d3_EnumObjectsUniverseNoUserData` | `d3_LoadSceneAndTerrain:22` |
 | 6 | Floor detail set, scene objects bound | step |  | Not loading | The context that was current before the bind phase is selected again. | `ret = 1` | `d3_SelectSceneContext` | `d3_LoadSceneAndTerrain:28` |
 
 ## Events

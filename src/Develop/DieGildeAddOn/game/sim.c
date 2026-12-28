@@ -3756,7 +3756,7 @@ char* ch_CreateAtPosition(char*, float*);
 #if defined(REBREW_GOLD)
 int sprintf(char*, const char*, ...);
 #endif
-void d3_SetObjectRotation(char*, int*);
+void d3_SetObjectAngle(char*, int*);
 /* ADDRESS: GOLD 0x004fbb80 */
 /* ADDRESS: GOLDDE 0x004fbb80 */
 /* ADDRESS: GOLDTL 0x004fe2e0 */
@@ -3818,7 +3818,7 @@ int ch_SpawnEntityCharacter(char* entity, int sceneCtx, int* posPtr, int* rotPtr
 #endif
 				*(int*) (*(char**) (*(char**) (entity + 0x184) + 0x34) + 0x48) = *(unsigned short*) entity | 0x3000000;
 				if (rotPtr != 0) {
-					d3_SetObjectRotation(*(char**) (*(char**) (entity + 0x184) + 0x34), rotPtr);
+					d3_SetObjectAngle(*(char**) (*(char**) (entity + 0x184) + 0x34), rotPtr);
 				}
 				strcpy(entity + 0x1f4, character_asset_name);
 				d3_UpdateEntityTextureVariant((int*) entity);

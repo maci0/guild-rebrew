@@ -2,7 +2,7 @@
 
 Generated from [`data/engine3d/d3-anim-slot-playback.json`](../../data/engine3d/d3-anim-slot-playback.json). Do not edit.
 
-[Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Frame and scene rendering](map-engine3d-frame.md) / [Scene update cycle (d3_UpdateScene)](d3-scene-update-cycle.md)
+[Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Frame and scene rendering](map-engine3d-frame.md) / [Scene update cycle (d3_Advance)](d3-scene-update-cycle.md)
 
 Playback state of one animation slot (0x7c bytes, three per draw part) of a scene object. d3_AttachAnimationToContext fills a free slot. On every scene update the callback advances the slot clock, moves the frame cursor forward or backward, and at the range end either stops, turns around (ping-pong), or wraps. A stopped slot is removed or kept frozen.
 
@@ -90,12 +90,12 @@ stateDiagram-v2
 | 14 | Playing backward | target-reached |  | Stop | The moving model arrived at its target position while playing backward, so the animation ends. Sets bit 0x08 of slot+0x74. |  |  | `0x004329e1` |
 | 15 | Stop | automatic | `keep` | Finished, kept | The finished animation is kept so the model holds its last pose. slot+0x74 &= ~0x02, slot+0x6d \|= 0x20. |  |  | `0x00432c71` |
 | 16 | Stop | automatic |  | Free slot | The finished animation is removed from the model and the slot becomes free. slot+0x74 &= ~0x02. d3_ApplyAnimDelta runs when anim+0x169 is 0. |  | `d3_ApplyAnimDelta` `d3_RemoveObjectAnimation` | `0x00432c67` |
-| 17 | Attached, not playing | set-frame |  | Attached, not playing | Code pins a waiting animation to a chosen frame, for example to show a specific pose. Index is clamped to frame_count - 1. The clock is 0, or the frame duration minus 1 on the last frame. |  | `d3_StepAnimFrame` `d3_InvalidateSubTreeFlags` | `d3_SetAnimFrame:20` |
-| 18 | Finished, kept | set-frame |  | Finished, kept | Code pins a finished animation to a chosen frame, for example to show a specific pose. |  | `d3_StepAnimFrame` `d3_InvalidateSubTreeFlags` | `d3_SetAnimFrame:20` |
-| 19 | Attached, not playing | release |  | Free slot | The model is torn down, so its waiting animation is given back. |  | `d3_ReleaseAnim` | `d3_ReleaseObjectResources:50` |
-| 20 | Finished, kept | release |  | Free slot | The model is torn down, so its frozen animation is given back. |  | `d3_ReleaseAnim` | `d3_ReleaseObjectResources:50` |
-| 21 | Playing forward | release |  | Free slot | The model is torn down while the animation plays. The slot is emptied. |  | `d3_ReleaseAnim` | `d3_ReleaseObjectResources:50` |
-| 22 | Playing backward | release |  | Free slot | The model is torn down while the animation plays backward. The slot is emptied. |  | `d3_ReleaseAnim` | `d3_ReleaseObjectResources:50` |
+| 17 | Attached, not playing | set-frame |  | Attached, not playing | Code pins a waiting animation to a chosen frame, for example to show a specific pose. Index is clamped to frame_count - 1. The clock is 0, or the frame duration minus 1 on the last frame. |  | `d3_StepAnimFrame` `d3_InvalidateObject` | `d3_SetAnimFrame:20` |
+| 18 | Finished, kept | set-frame |  | Finished, kept | Code pins a finished animation to a chosen frame, for example to show a specific pose. |  | `d3_StepAnimFrame` `d3_InvalidateObject` | `d3_SetAnimFrame:20` |
+| 19 | Attached, not playing | release |  | Free slot | The model is torn down, so its waiting animation is given back. |  | `d3_ReleaseAnim` | `FreeOneLOD:50` |
+| 20 | Finished, kept | release |  | Free slot | The model is torn down, so its frozen animation is given back. |  | `d3_ReleaseAnim` | `FreeOneLOD:50` |
+| 21 | Playing forward | release |  | Free slot | The model is torn down while the animation plays. The slot is emptied. |  | `d3_ReleaseAnim` | `FreeOneLOD:50` |
+| 22 | Playing backward | release |  | Free slot | The model is torn down while the animation plays backward. The slot is emptied. |  | `d3_ReleaseAnim` | `FreeOneLOD:50` |
 | 23 | Attached, not playing | walk-resume | `opt_reverse` | Playing backward | A walking character starts moving again and its walk animation plays backward from where it stood. |  |  | `0x0040ad32` |
 | 24 | Attached, not playing | walk-resume |  | Playing forward | A walking character starts moving again and its walk animation plays on from where it stood. |  |  | `0x0040b227` |
 | 25 | Finished, kept | walk-resume | `opt_reverse` | Playing backward | A walking character starts moving again and its walk animation plays backward from where it stood. |  |  | `0x0040ad32` |
@@ -113,7 +113,7 @@ stateDiagram-v2
 | `fade-out-done` | blend weight reached a zero target | See d3-anim-slot-weight-fade. |
 | `target-reached` | target position reached | Bit 0x04 of slot+0x74 is set and the evaluated position is within slot+0x5c of slot+0x4c and slot+0x54 on x and z. |
 | `set-frame` | d3_SetAnimFrame | Game code jumps the animation to a given frame. |
-| `release` | d3_ReleaseObjectResources | The owning model's resources are released. |
+| `release` | FreeOneLOD | The owning model's resources are released. |
 | `walk-resume` | ch_WalkOnPath58 sets play bit | The character walk code sends the walk animation slot (character instance +0x70) towards a new path point: it stores the target in slot+0x4c to +0x54, sets bit 0x02 and clears bit 0x08 of slot+0x74 and clears bit 0x20 of slot+0x6d. |
 | `walk-stop` | ch_WalkOnPath58 stops the slot | The character walk code ends the walk animation: it clears bit 0x02 and sets bit 0x08 of slot+0x74 and sets bit 0x20 of slot+0x6d. |
 
@@ -143,7 +143,7 @@ stateDiagram-v2
 | `d3_AttachAnimationToContext` | C source | EXACT | GOLDTL `0x00434970` | [`d3_core.c`](../../../../src/Develop/Units/d3/d3_core.c) |
 | `d3_StepAnimFrame` | C source | EXACT | GOLDTL `0x004321a0` | [`d3_core.c`](../../../../src/Develop/Units/d3/d3_core.c) |
 | `d3_SetAnimFrame` | C source | EXACT | GOLDTL `0x00436a00` | [`d3_core.c`](../../../../src/Develop/Units/d3/d3_core.c) |
-| `d3_ReleaseObjectResources` | C source | EXACT | GOLDTL `0x00439c90` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
+| `FreeOneLOD` | C source | EXACT | GOLDTL `0x00439c90` | [`d3_engine.c`](../../../../src/Develop/Units/d3/d3_engine.c) |
 | `ch_WalkOnPath58` | native disassembly | EXACT | GOLDTL `0x0040aa00` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
 
 ## Sub-machines

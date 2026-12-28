@@ -704,7 +704,7 @@ typedef struct {
 
 extern VECTOR3 d3_SceneLightingVec;
 
-void d3_VisitSceneObjects(int scene, int node, int kind, void* callback, void* ctx);
+void d3_EnumObjectsUniverse(int scene, int node, int kind, void* callback, void* ctx);
 
 /* ADDRESS: GOLDTL 0x00446cd0 */
 void d3_SaveSceneFile(char* name, void* stream)
@@ -737,7 +737,7 @@ void d3_SaveSceneFile(char* name, void* stream)
 			vfs_WriteInt32(s, *(int*) &((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[i].pal[j].f8);
 		}
 	}
-	d3_VisitSceneObjects(d3_ActiveScene, 0, 0x18, (void*) d3_WriteSceneObjectCallback, s);
+	d3_EnumObjectsUniverse(d3_ActiveScene, 0, 0x18, (void*) d3_WriteSceneObjectCallback, s);
 	vfs_WriteByte(s, 0);
 	if (stream == 0) {
 		CloseVfsStream(s);
@@ -799,7 +799,7 @@ void d3_LoadSceneHeaderAndObjects(const char* name, void* stream)
 		vfs_ReadDwordTL(s, &color);
 		vfs_ReadDword(s, &f);
 		vfs_ReadDword(s, &g);
-		d3_SetFog(f, g, color);
+		d3_SetFogMode(f, g, color);
 		for (i = 0; i < n; i++) {
 			vfs_ReadVec3(s, &((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[i].a);
 			vfs_ReadVec3(s, &((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[i].b);
@@ -879,13 +879,13 @@ void d3_SaveScene(const char* name, void* stream)
 	n = 0;
 	for (p = (*(char**) ((char*) d3_FrameDepthBuffers.d3_SceneObjectHeadSentinel + 0x1f4));
 		 p != d3_RootData.d3_SceneRootSentinel;
-		 p = d3_GetNextSceneNode(p)) {
+		 p = d3_GetNextObject(p)) {
 		n++;
 	}
 	vfs_WriteInt(s, n);
 	for (p = (*(char**) ((char*) d3_FrameDepthBuffers.d3_SceneObjectHeadSentinel + 0x1f4));
 		 p != d3_RootData.d3_SceneRootSentinel;
-		 p = d3_GetNextSceneNode(p)) {
+		 p = d3_GetNextObject(p)) {
 		wr_object((int) s, (Node*) p);
 	}
 #else
@@ -908,13 +908,13 @@ void d3_SaveScene(const char* name, void* stream)
 	n = 0;
 	for (p = (*(char**) ((char*) d3_FrameDepthBuffers.d3_SceneObjectHeadSentinel + 0x1f4));
 		 p != d3_RootData.d3_SceneRootSentinel;
-		 p = d3_GetNextSceneNode(p)) {
+		 p = d3_GetNextObject(p)) {
 		n++;
 	}
 	vfs_WriteInt(s, n);
 	for (p = (*(char**) ((char*) d3_FrameDepthBuffers.d3_SceneObjectHeadSentinel + 0x1f4));
 		 p != d3_RootData.d3_SceneRootSentinel;
-		 p = d3_GetNextSceneNode(p)) {
+		 p = d3_GetNextObject(p)) {
 		d3_WriteSceneNodeTree((int) s, (struct Node*) p);
 	}
 #endif

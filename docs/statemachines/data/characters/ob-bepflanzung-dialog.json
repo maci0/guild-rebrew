@@ -276,7 +276,7 @@
       "guard": "hit && has_preview && !cell_ok",
       "calls": [
         "d3_PickFloorPoint",
-        "d3_SetNodePosition",
+        "d3_SetObjectPosition",
         "plt_CheckZoneAvailability",
         "d3_SetSubtreeColor"
       ],
@@ -301,7 +301,7 @@
       "guard": "hit && has_preview && cell_ok",
       "calls": [
         "d3_PickFloorPoint",
-        "d3_SetNodePosition",
+        "d3_SetObjectPosition",
         "plt_CheckZoneAvailability",
         "d3_SetSubtreeColor"
       ],
@@ -359,7 +359,7 @@
         "eval_ObjektPreis2Credits",
         "cm_RequestMoveCredits",
         "init_SetPflanzenMap",
-        "d3_SetNodePosition",
+        "d3_SetObjectPosition",
         "d3_AnimateObjectTransform"
       ],
       "doc": "The new plant object starts 60 units below the spot and rises in 0x32 steps.",

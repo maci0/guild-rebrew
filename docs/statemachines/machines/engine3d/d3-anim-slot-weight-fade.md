@@ -2,7 +2,7 @@
 
 Generated from [`data/engine3d/d3-anim-slot-weight-fade.json`](../../data/engine3d/d3-anim-slot-weight-fade.json). Do not edit.
 
-[Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Frame and scene rendering](map-engine3d-frame.md) / [Scene update cycle (d3_UpdateScene)](d3-scene-update-cycle.md) / [Model animation slot playback](d3-anim-slot-playback.md)
+[Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Frame and scene rendering](map-engine3d-frame.md) / [Scene update cycle (d3_Advance)](d3-scene-update-cycle.md) / [Model animation slot playback](d3-anim-slot-playback.md)
 
 Linear fade of the slot blend weight at slot+0x40 from slot+0x44 to slot+0x48 between the ticks at slot+0x34 and slot+0x38. When the end tick is reached the weight snaps to the target and both ticks are cleared. A target of exactly 0 stops the slot.
 

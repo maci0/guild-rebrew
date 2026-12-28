@@ -47,7 +47,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d3_VisitSceneObjects found the plot object by name and position."
+      "doc": "d3_EnumObjectsUniverse found the plot object by name and position."
     },
     {
       "name": "size_ok",
@@ -214,7 +214,7 @@
         "ret = 0"
       ],
       "calls": [
-        "d3_VisitSceneObjects",
+        "d3_EnumObjectsUniverse",
         "rd_GetBKSize",
         "d3sm_Destroy"
       ],
@@ -227,7 +227,7 @@
       "event": "next",
       "calls": [
         "d3_TransformToWorldSpace",
-        "d3_VisitSceneObjects",
+        "d3_EnumObjectsUniverse",
         "rd_GetBKSize",
         "rd_ProjectWorldToSupermap"
       ],

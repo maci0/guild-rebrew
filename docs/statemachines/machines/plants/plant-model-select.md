@@ -54,7 +54,7 @@ stateDiagram-v2
 | 2 | Build file name | automatic |  | Load object | "%svegetation/*pfl_%s_0%i_FALL.ogr" | `fall = 1` |  | `0x004bcf8a` |
 | 3 | Load object | automatic | `!load_ok` | Load failed | The model file is missing or broken. The player gets an error message and the plant stays invisible. |  | `d3_LoadObjectFile` `ReportMessage` | `0x004bcfbf` |
 | 4 | Load object | automatic | `!floor` | Loaded, not placed | The model loaded but no building floor is active, so the plant object is not moved to its cell. |  | `d3_LoadObjectFile` | `0x004bd037` |
-| 5 | Load object | automatic |  | Loaded and placed | The model loaded, is placed on its garden cell at floor height and becomes clickable (pick mask 1). |  | `d3_LoadObjectFile` `d3_SetNodePosition` | `0x004bd12f` |
+| 5 | Load object | automatic |  | Loaded and placed | The model loaded, is placed on its garden cell at floor height and becomes clickable (pick mask 1). |  | `d3_LoadObjectFile` `d3_SetObjectPosition` | `0x004bd12f` |
 
 ## Events
 

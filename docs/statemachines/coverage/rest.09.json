@@ -397,7 +397,7 @@
     "reason": "Converts a fast mesh file: merges duplicate points, removes duplicate and unused materials, rotates points and texture corners and appends the rebuilt mesh chunk to the file."
   },
   {
-    "functions": ["d3_AddObjectDrawData"],
+    "functions": ["AddObjectDrawData"],
     "verdict": "part-of",
     "machine": "rd-object-reader",
     "reason": "Allocates and initialises an object's draw data block (four animation contexts, light scale 1.0, flag 0x40) when the object has none yet."
@@ -413,7 +413,7 @@
     "reason": "Reads a polygon count from a BGI stream and allocates the 0xe0000 byte polygon buffer once when the count is positive."
   },
   {
-    "functions": ["d3_AllocObjectGeometry"],
+    "functions": ["AllocateObjectMemory"],
     "verdict": "stateless",
     "reason": "GOLD: frees and reallocates an object's face and vertex arrays sized from its counts."
   },
@@ -457,7 +457,7 @@
     "reason": "Builds a two key transform animation to a target pose; refuses while the camera is animating, and for the camera records the target and sets d3_CameraAnimating and d3_ActiveCameraAnimation."
   },
   {
-    "functions": ["d3_AppendObjectSibling"],
+    "functions": ["d3_AddNextObject"],
     "verdict": "stateless",
     "reason": "Links a scene node after the last sibling of another node and copies its parent and root bit."
   },
@@ -537,7 +537,7 @@
     "reason": "Binds a cached stock model to an object part: copies its texture set with texture references, counts the part in the set, picks an LOD if none is current and raises the model's use count."
   },
   {
-    "functions": ["d3_AttachSceneNode"],
+    "functions": ["d3_AddSubObject"],
     "verdict": "stateless",
     "reason": "Links a node as the first or appended child of a parent, or registers it as a scene root when there is no parent."
   },
@@ -681,7 +681,7 @@
     "reason": "GOLD twin of d3_ClassifyBuildingSceneObject: for gb_ scene objects sets bit 2 of +0x212, or bits 2 and 3 for gates (_TOR_ name or category 0x1f), the pass exclusion bits the supermap projection tests."
   },
   {
-    "functions": ["d3_ClassifyMeshClipFlags"],
+    "functions": ["ClipObject"],
     "verdict": "stateless",
     "reason": "GOLD: sets each vertex's frustum outside bits for the planes in the mask and marks faces that are not fully outside, with their vertices, as accepted."
   },
@@ -697,7 +697,7 @@
     "reason": "On leaving a building interior: stops scene and ambient sounds, restores the update vertex limits, ends the shop intro script and resets evt_ShopIntroScriptId and ch_RenderSceneId to -1."
   },
   {
-    "functions": ["d3_CleanupObjectResources"],
+    "functions": ["d3_ClearObject"],
     "verdict": "part-of",
     "machine": "d3-object-dispose",
     "reason": "Releases an object's resources before reload or disposal: restores its kind from the backup field, clears matching aux slots for kind 8, cleans its aux slots and draw data (GOLD also frees light nodes)."

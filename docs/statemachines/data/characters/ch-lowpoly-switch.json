@@ -158,8 +158,8 @@
       "guard": "in_city && in_sector && !hidden",
       "calls": [
         "d3_SetObjectVisible",
-        "d3_SetNodePosition",
-        "d3_SetObjectRotation"
+        "d3_SetObjectPosition",
+        "d3_SetObjectAngle"
       ],
       "doc": "The low poly node follows the position (tolerance 2.0) and rotation (tolerance 0.05) of the high poly node.",
       "src": "ch_Updatelowpoly:46"

@@ -44,7 +44,7 @@ stateDiagram-v2
 | Event | Label | Notes |
 | --- | --- | --- |
 | `init` | d3_InitShadowSystem() | Engine start. The only call (Gold 0x0043bfc0, inside the function inventoried as d2_RunCharacterDebugDialog, right after d3_InitFloorTileRenderer) passes minSize from 0x00fe7420 and constants for the rest: maxSize 0x80, cache count 0x40, cache age 0x20, gridSize 0x40, gridParam 0x20; flag comes from register ebx. |
-| `shutdown` | d3_ShutdownShadowSystem() | Engine shutdown (called from d3_Shutdown). |
+| `shutdown` | d3_ShutdownShadowSystem() | Engine shutdown (called from d3_Close). |
 
 ## Variables
 
@@ -64,6 +64,6 @@ stateDiagram-v2
 ## Notes
 
 - Both functions were read from Europa1400Gold.exe and agree with the C text of d3_InitShadowSystem and d3_ShutdownShadowSystem.
-- The Gold functions d3_BuildShadowLodMesh (0x0045af40), d3_BuildShadowGridMesh (0x0045b500) and d3_SubmitShadowDecal (0x0045b8c0, which calls the other two) were read natively for global writes. The only globals they store are the fill counters of the two working buffers allocated by d3_InitShadowSystem: 0x00fb9220 for the position buffer at 0x00fb9258 (0x0045b214, 0x0045b632, 0x0045bca5) and 0x00fb925c for the UV buffer at 0x00fb9218 (0x0045b3ee, 0x0045b79a). Init, shutdown and d3_InvalidateSceneRenderCache reset both to 0, so they do not change the lifecycle state and are not modeled.
+- The Gold functions d3_BuildShadowLodMesh (0x0045af40), d3_BuildShadowGridMesh (0x0045b500) and d3_SubmitShadowDecal (0x0045b8c0, which calls the other two) were read natively for global writes. The only globals they store are the fill counters of the two working buffers allocated by d3_InitShadowSystem: 0x00fb9220 for the position buffer at 0x00fb9258 (0x0045b214, 0x0045b632, 0x0045bca5) and 0x00fb925c for the UV buffer at 0x00fb9218 (0x0045b3ee, 0x0045b79a). Init, shutdown and d3_InvalidateAll reset both to 0, so they do not change the lifecycle state and are not modeled.
 - The supermap at 0x633df8 is created with d3sm_CreateMap(0, -(0x633dcc), 1) by d3_LoadScene (GOLD 0x0044be60, RELOC, d3_LoadScene:170) and by d3_SelectSceneContext (GOLD call at 0x00447d75) when the scene has no floor; when a floor is present both destroy it with d3sm_Destroy and clear the pointer, otherwise an existing one is rebuilt with d3sm_Rebuild.
 - The TL builds have no functions with these names in this file.

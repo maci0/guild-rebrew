@@ -193,7 +193,7 @@ int gm_GetElapsedMinutes(char*, char*);
 int d3_StepBallisticProjectile(Sefde0Entry*);
 int d3_StepProjectileHeun(D3_PROJECTILE_ENTRY* obj);
 char* d3_CreateSceneModelObject(int, float*, float*, char*);
-void d3_SetNodePosition(char*, int*);
+void d3_SetObjectPosition(char*, int*);
 
 void d3_TransformPoint(char* obj, float* in, float* out);
 int d3_CreateSmokeEmitter(
@@ -761,7 +761,7 @@ void d3_UpdateCannonProjectiles(void)
 									~2;
 #endif
 							}
-							d3_SetNodePosition(
+							d3_SetObjectPosition(
 								((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].objects[i],
 								&((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].entry[i].obj
 							);

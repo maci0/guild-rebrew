@@ -4,7 +4,7 @@ Generated from [`data/engine3d/d3-render-scene-frame.json`](../../data/engine3d/
 
 [Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Frame and scene rendering](map-engine3d-frame.md)
 
-Orders the stages of one d3_RenderScene call in the Direct3D 8 editions: clear, floor visibility, lights, shadows, fog, sky, terrain, objects, reflections, alpha list, shadow patches, water and the scene list. A call runs only when the engine is initialised, a camera is active and the scene render lock is free.
+Orders the stages of one d3_Draw call in the Direct3D 8 editions: clear, floor visibility, lights, shadows, fog, sky, terrain, objects, reflections, alpha list, shadow patches, water and the scene list. A call runs only when the engine is initialised, a camera is active and the scene render lock is free.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/d3-render-scene-frame)
 
@@ -122,7 +122,7 @@ stateDiagram-v2
 | 8 | Shadows enabled? | automatic | `shadows` | Build shadows | Shadows are enabled in the options: build the shadow textures for the visible objects. |  | `d3_BuildSceneShadows` | `0x0043ade7` |
 | 9 | Shadows enabled? | automatic |  | Floor fog? | Shadows are disabled in the options: skip shadow building. |  |  | `0x0043ade5` |
 | 10 | Build shadows | step |  | Floor fog? | Shadow textures are ready; next set the fog distance. |  |  | `0x0043adec` |
-| 11 | Floor fog? | automatic | `has_floor && fog_clamp` | Floor fog range | Outdoor scene with fog and the floor clamp on: the fog end is pulled in to the farthest visible floor so the map edge fades out. |  | `d3_CalcFloorFogDistance` `d3_SetFogRange` | `0x0043ae1d` |
+| 11 | Floor fog? | automatic | `has_floor && fog_clamp` | Floor fog range | Outdoor scene with fog and the floor clamp on: the fog end is pulled in to the farthest visible floor so the map edge fades out. |  | `d3_CalcFloorFogDistance` `d3_CalculateFogValues` | `0x0043ae1d` |
 | 12 | Floor fog? | automatic | `has_floor` | Floor fog range | Only the fog start and end render states are written. |  |  | `0x0043ae84` |
 | 13 | Floor fog? | automatic |  | Begin scene pass | No terrain: the fog settings stay as the scene set them and drawing starts. |  | `d3_BeginScenePass` | `0x0043aec5` |
 | 14 | Floor fog range | step |  | Begin scene pass | Fog range is set; open the Direct3D scene pass. |  | `d3_BeginScenePass` | `0x0043aec5` |
@@ -150,7 +150,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `render` | d3_RenderScene() | One call from d3_RenderSceneCameras or another frame driver. |
+| `render` | d3_Draw() | One call from d3_RenderSceneCameras or another frame driver. |
 | `step` | Next stage | Advance to the next stage inside the same call. |
 
 ## Variables
@@ -172,8 +172,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_RenderScene` | native disassembly | EXACT | GOLDTL `0x0043ad20` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
-| `d3_RenderScene` | C source | EXACT | GOLD `0x0043e200` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
+| `d3_Draw` | native disassembly | EXACT | GOLDTL `0x0043ad20` | [`d3_engine.c`](../../../../src/Develop/Units/d3/d3_engine.c) |
+| `d3_Draw` | C source | EXACT | GOLD `0x0043e200` | [`d3_engine.c`](../../../../src/Develop/Units/d3/d3_engine.c) |
 | `d3_RenderFloor` | native disassembly | RELOC | GOLD `0x004439e0` | [`d3_floor.c`](../../../../src/Develop/Units/d3/d3_floor.c) |
 | `d3_UpdateFloorVisibility` | native disassembly | EXACT | GOLDTL `0x00441050` | [`d3_floor.c`](../../../../src/Develop/Units/d3/d3_floor.c) |
 | `d3_UpdateAnimatedFloorMaterials` | C source | EXACT | GOLDTL `0x00440670` | [`d3_floor.c`](../../../../src/Develop/Units/d3/d3_floor.c) |
@@ -183,13 +183,13 @@ stateDiagram-v2
 - [GOLD per object vertex relighting](d3-object-lighting-update.md): GOLD d3_UpdateObjectLighting recomputes the vertex colours of one object: select the LOD page, refresh the view transform, fill ambient light, collect and accumulate the lights that reach the object, convert to vertex colours and update child lights.
 - [Render material state cache](d3-render-material-state.md): Caches the Direct3D blend, alpha test, cull and sphere map state so d3_SetRenderMaterialState only issues device calls when a draw node needs a different state. The blend mode is opaque, alpha blended or additive.
 - [Scene cell tree frustum walk](d3-frustum-cell-visibility.md): Walks the scene quad tree once per frame. The frustum test byte of each cell selects one of three actions: stamp every object of the cell, descend into the four children, or stop.
-- [Scene render lock counter](d3-scene-render-lock.md): d3_SceneRenderLock is a re-entrancy counter around scene drawing. d3_RenderScene takes it only at 0 and gives it back at the end. Sky drawing and object relighting nest inside it by one level.
+- [Scene render lock counter](d3-scene-render-lock.md): d3_SceneRenderLock is a re-entrancy counter around scene drawing. d3_Draw takes it only at 0 and gives it back at the end. Sky drawing and object relighting nest inside it by one level.
 - [Shadow map slot per object and light](d3-shadow-map-slot.md): Each shadow casting node owns four shadow slots in its model data. d3_UpdateNodeShadowMap binds a slot to a light, gives it a blob texture or a cached render texture, and re-renders the projected shadow when the light direction moved or the covered floor cells changed LOD.
 - [Viewport and debug camera dispatch](d3-render-scene-cameras.md): d3_RenderSceneCameras draws either one full viewport or the four editor viewports (top, front, side, main camera), then formats a status line for the selected debug node by its node kind.
 
 ## Notes
 
 - GOLDTL and GOLDDETL share this order (GOLDDETL 0x00433ae0). The order was read from the GOLDTL bytes; the call sequence matches the C.
-- GOLD (software and Direct3D 7 path, 0x0043e200, RELOC) uses a different order read from its C body: clear, floor fog and d3_RenderFloor, d3_CollectFlaggedObjects, scene objects through d3_VisitSceneObjects, the effect list through d3_UpdateAndRenderEffect, d3_UpdateAndRenderSky, overlay objects, mirrored objects when bit 0x40 of the quality flags and a mirror target are set, then d3_FlushRenderQueues. Its lock is the same counter (0x633b04).
-- GOLD d3_RenderFloor is at 0x004439e0 (10143 bytes). Read natively: it returns at once when the byte at 0x00633450 or the camera at 0x00fc2dec is 0 (0x004439f0, 0x004439fd), and bit 1 of floor+0x1c70 picks full bright light (zero ambient, white diffuse) over the scene ambient and floor colours (0x00443a3b). Its calls in order are d3_UpdateFloorChunkLods, d3_AcquireFloorTileTexture, d3_ClassifyMeshClipFlags, d3_UpdateAnimatedFloorMaterials, then d3_EnsureTextureSurface, d3_LockSurface, d3_BlitFloorTileCells, d3_UnlockSurface and d3_BuildTextureMipMaps for the tile texture, and d3_PrepareFloorWaterBatch. The per vertex and per cell arithmetic between these calls was not reversed; it sets no state this machine uses.
+- GOLD (software and Direct3D 7 path, 0x0043e200, RELOC) uses a different order read from its C body: clear, floor fog and d3_RenderFloor, d3_CollectFlaggedObjects, scene objects through d3_EnumObjectsUniverse, the effect list through d3_UpdateAndRenderEffect, d3_UpdateAndRenderSky, overlay objects, mirrored objects when bit 0x40 of the quality flags and a mirror target are set, then d3_DrawPolys. Its lock is the same counter (0x633b04).
+- GOLD d3_RenderFloor is at 0x004439e0 (10143 bytes). Read natively: it returns at once when the byte at 0x00633450 or the camera at 0x00fc2dec is 0 (0x004439f0, 0x004439fd), and bit 1 of floor+0x1c70 picks full bright light (zero ambient, white diffuse) over the scene ambient and floor colours (0x00443a3b). Its calls in order are d3_UpdateFloorChunkLods, d3_AcquireFloorTileTexture, ClipObject, d3_UpdateAnimatedFloorMaterials, then d3_EnsureTextureSurface, d3_LockSurface, d3_BlitFloorTileCells, d3_UnlockSurface and d3_BuildTextureMipMaps for the tile texture, and d3_PrepareFloorWaterBatch. The per vertex and per cell arithmetic between these calls was not reversed; it sets no state this machine uses.
 - d3_UpdateFloorVisibility matches its C in the GOLDTL bytes: per cell it stores the frustum test result at +0x11 (0x00441277) and the visible byte at +0xe (0 when bit 0x40 is set, otherwise 1). For a visible cell it averages the 8 projected corner points (factor 0.125 at 0x00662a34), stores the centre and its distance from the camera (fsqrt at 0x004412f5) and counts the cell; the return value is the number of visible cells.

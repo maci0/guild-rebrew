@@ -260,7 +260,7 @@
   {
     "functions": ["ecmd_SetPos"],
     "verdict": "stateless",
-    "reason": "Script command that copies x, y, z into an object's position and calls d3_SetNodePosition, logging a script error for a null handle."
+    "reason": "Script command that copies x, y, z into an object's position and calls d3_SetObjectPosition, logging a script error for a null handle."
   },
   {
     "functions": ["evt_AllocVariable"],

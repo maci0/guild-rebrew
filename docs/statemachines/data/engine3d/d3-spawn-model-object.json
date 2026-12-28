@@ -107,7 +107,7 @@
       "event": "spawn",
       "calls": [
         "d3_SpawnObject",
-        "d3_AttachSceneNode"
+        "d3_AddSubObject"
       ],
       "src": "d3_CreateSceneModelObject:14",
       "doc": "The scene node exists and hangs under its parent when one was given."
@@ -157,9 +157,9 @@
       ],
       "calls": [
         "d3_LoadTextureSurface",
-        "d3_SetNodePosition",
-        "d3_SetObjectRotation",
-        "d3_RegisterSceneObject"
+        "d3_SetObjectPosition",
+        "d3_SetObjectAngle",
+        "d3_RegisterObject"
       ],
       "src": "d3_CreateSceneModelObject:42",
       "doc": "The object receives its textures for all detail levels and appears at the requested place."
@@ -171,7 +171,7 @@
       "guard": "alloc_ok",
       "calls": [
         "d3_SpawnObject",
-        "d3_AttachSceneNode"
+        "d3_AddSubObject"
       ],
       "doc": "A further call creates another object.",
       "src": "d3_CreateSceneModelObject:14"

@@ -53,7 +53,7 @@ stateDiagram-v2
 | 4 | Fading in | update | `ready` | Fading in | The rays are a little more visible than in the last frame. | `alpha_pm = elapsed * 2` | `d3_ChangeObjectTransparency` | `d3_UpdateSunRays:63` |
 | 5 | Fading out | update | `ready && elapsed >= 500` | No sun rays | The rays are gone. The model is destroyed and its global pointer cleared. | `aktiv = 0`<br>`alpha_pm = 0` | `d3_DestroySunRayObject` | `0x00418a7d` |
 | 6 | Fading out | update | `ready` | Fading out | The rays are a little weaker than in the last frame. | `alpha_pm = 1000 - elapsed * 2` | `d3_ChangeObjectTransparency` | `d3_UpdateSunRays:69` |
-| 7 | Shown | update | `ready` | Shown | The rays follow the camera and turn toward the light by 0.0002 rad per update. | `alpha_pm = 1000` | `d3_SetNodePosition` `d3_SetObjectRotation` `d3_ChangeObjectTransparency` | `d3_UpdateSunRays:82` |
+| 7 | Shown | update | `ready` | Shown | The rays follow the camera and turn toward the light by 0.0002 rad per update. | `alpha_pm = 1000` | `d3_SetObjectPosition` `d3_SetObjectAngle` `d3_ChangeObjectTransparency` | `d3_UpdateSunRays:82` |
 
 ## Events
 

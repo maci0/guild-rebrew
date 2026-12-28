@@ -38,7 +38,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "A LOD page is set at +0x1cc or d3_SelectObjectLod returns one."
+      "doc": "A LOD page is set at +0x1cc or d3_GetActiveLOD returns one."
     },
     {
       "name": "no_light_flag",
@@ -100,7 +100,7 @@
     {
       "id": "prepare",
       "label": "LOD and view",
-      "doc": "Render lock incremented, d3_UpdateObjectLodAndLighting: view position, bounding radius squared, d3_UpdateObjectLodMesh when mask 4 of +0x210 is set, mesh callback +0x1ec when mask 0x20 is set. Ambient colour written to every vertex."
+      "doc": "Render lock incremented, d3_UpdateObjectLodAndLighting: view position, bounding radius squared, d3_FillCameCoordObject when mask 4 of +0x210 is set, mesh callback +0x1ec when mask 0x20 is set. Ambient colour written to every vertex."
     },
     {
       "id": "collect",
@@ -135,7 +135,7 @@
       "to": "prepare",
       "event": "update",
       "calls": [
-        "d3_SelectObjectLod",
+        "d3_GetActiveLOD",
         "d3_UpdateObjectLodAndLighting"
       ],
       "src": "0x004532c5",
@@ -146,7 +146,7 @@
       "to": "collect",
       "event": "step",
       "calls": [
-        "d3_VisitSceneObjects",
+        "d3_EnumObjectsUniverse",
         "d3_CollectAffectingLights"
       ],
       "src": "0x00453339",

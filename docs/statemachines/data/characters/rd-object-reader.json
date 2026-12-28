@@ -242,7 +242,7 @@
       "calls": [
         "d3_LoadModel",
         "d3_AttachCachedModelParts",
-        "d3_AddObjectDrawData"
+        "AddObjectDrawData"
       ],
       "doc": "Falls through to the transform block. When a LOD model from version 0x3a6c00a4 fails to load, the global d3_MissingLodFlag is set; the \"Missing LOD\" text is formatted but never reported.",
       "src": "rd_object:155"
@@ -253,8 +253,8 @@
       "event": "next",
       "calls": [
         "vfs_ReadVec3",
-        "d3_SetObjectRotation",
-        "d3_SetNodePosition",
+        "d3_SetObjectAngle",
+        "d3_SetObjectPosition",
         "d3_SetObjectVisible"
       ],
       "src": "rd_object:292",
@@ -267,8 +267,8 @@
       "calls": [
         "vfs_ReadDword",
         "vfs_ReadVec3",
-        "d3_SetObjectRotation",
-        "d3_SetNodePosition",
+        "d3_SetObjectAngle",
+        "d3_SetObjectPosition",
         "d3_SetObjectVisible"
       ],
       "src": "rd_object:292",
@@ -282,8 +282,8 @@
         "d3_GetSceneVersionSlotCount",
         "vfs_ReadDword",
         "vfs_ReadVec3",
-        "d3_SetObjectRotation",
-        "d3_SetNodePosition",
+        "d3_SetObjectAngle",
+        "d3_SetObjectPosition",
         "d3_SetObjectVisible"
       ],
       "doc": "Missing light slots up to 7 are filled from the last one read.",
@@ -296,8 +296,8 @@
       "src": "rd_object:292",
       "doc": "Nothing was read for the unknown kind. Rotation and position are still applied from the spawned object's fields and the reader goes on to the children.",
       "calls": [
-        "d3_SetObjectRotation",
-        "d3_SetNodePosition",
+        "d3_SetObjectAngle",
+        "d3_SetObjectPosition",
         "d3_SetObjectVisible"
       ]
     },
@@ -315,8 +315,8 @@
       "guard": "has_child",
       "calls": [
         "rd_object",
-        "d3_AttachSceneNode",
-        "d3_RegisterSceneObject"
+        "d3_AddSubObject",
+        "d3_RegisterObject"
       ],
       "src": "rd_object:315",
       "doc": "The object's children are read and attached below it. A root object that is not a placeholder is then registered with the scene."
@@ -326,7 +326,7 @@
       "to": "siblings",
       "event": "next",
       "calls": [
-        "d3_RegisterSceneObject"
+        "d3_RegisterObject"
       ],
       "doc": "The object has no children. A root object that is not a placeholder is registered with the scene.",
       "src": "rd_object:317"
@@ -355,8 +355,8 @@
       ],
       "calls": [
         "rd_object",
-        "d3_AppendObjectSibling",
-        "d3_RegisterSceneObject"
+        "d3_AddNextObject",
+        "d3_RegisterObject"
       ],
       "src": "rd_object:322",
       "doc": "More objects on the same level are read and chained to this one. A placeholder is registered with the scene."
@@ -371,7 +371,7 @@
       "src": "rd_object:328",
       "doc": "No further object follows on this level. A placeholder that has children is registered with the scene.",
       "calls": [
-        "d3_RegisterSceneObject"
+        "d3_RegisterObject"
       ]
     },
     {
@@ -387,7 +387,7 @@
     }
   ],
   "notes": [
-    "This machine describes rd_object in GOLDTL 0x00447110 and GOLDDETL 0x0043e890; GOLD has its own body (0x0044abb0, 3432 bytes). The GOLD native was disassembled and compared with GOLDTL: both make the same 89 calls in the same order (GOLD uses d3_AttachCachedModelParts, d3_GetScenePresetCount, d3_RegisterSceneObject and d3_LoadTextureSurface where GOLDTL has the TL variants) and test the same constants, so the version gates and kind blocks of this machine hold for GOLD. Differences found: the object flag bits are packed at other positions, the three texture records have a stride of 0x198 instead of 0x4a4 (0x0044b8b4), and after positioning GOLD clears bit 0x20 of +0x210 when the scene kind at +0x220 is 1 (0x0044b682..0x0044b687), a step GOLDTL does not have. Matched branch by branch, every kind block reads the same fields in the same order; the remaining differences are layout and two stored values. GOLD keeps the object fields 4 bytes lower (+0x200, +0x1f8 and flag bytes +0x210..+0x212 for GOLDTL +0x204, +0x1fc and +0x214..+0x216; +0x218 and +0x220 are unchanged), with the bits moved: GOLDTL +0x214 bit 0x20 is GOLD +0x210 bit 0x80, 0x214/0x40 is 0x211/0x01, 0x214/0x80 is 0x211/0x02, 0x215/0x01 is 0x211/0x04, 0x215/0x04 is 0x211/0x10, and 0x216 bits 0x03, 0x04, 0x08, 0x10 are 0x212 bits 0x0c, 0x10, 0x20, 0x40. GOLD stores two values GOLDTL reads and drops (rd_object:89,186): the second model byte and the first light byte both go to +0x210 bit 0x20 (0x0044ad8b, 0x0044b185), the bit later cleared for scene kind 1. GOLD also stores the first model dword at +0x214 (0x0044aea6; GOLDTL drops it, rd_object:111). In the draw records the model pointer and texture entries are at +0x104 and +0x108 (GOLDTL +0x40c and +0x410), the model's texture count at +0x1e0 (GOLDTL +0x1e4), and the GOLD texture load passes an extra argument 0 (0x0044b89f).",
+    "This machine describes rd_object in GOLDTL 0x00447110 and GOLDDETL 0x0043e890; GOLD has its own body (0x0044abb0, 3432 bytes). The GOLD native was disassembled and compared with GOLDTL: both make the same 89 calls in the same order (GOLD uses d3_AttachCachedModelParts, d3_GetScenePresetCount, d3_RegisterObject and d3_LoadTextureSurface where GOLDTL has the TL variants) and test the same constants, so the version gates and kind blocks of this machine hold for GOLD. Differences found: the object flag bits are packed at other positions, the three texture records have a stride of 0x198 instead of 0x4a4 (0x0044b8b4), and after positioning GOLD clears bit 0x20 of +0x210 when the scene kind at +0x220 is 1 (0x0044b682..0x0044b687), a step GOLDTL does not have. Matched branch by branch, every kind block reads the same fields in the same order; the remaining differences are layout and two stored values. GOLD keeps the object fields 4 bytes lower (+0x200, +0x1f8 and flag bytes +0x210..+0x212 for GOLDTL +0x204, +0x1fc and +0x214..+0x216; +0x218 and +0x220 are unchanged), with the bits moved: GOLDTL +0x214 bit 0x20 is GOLD +0x210 bit 0x80, 0x214/0x40 is 0x211/0x01, 0x214/0x80 is 0x211/0x02, 0x215/0x01 is 0x211/0x04, 0x215/0x04 is 0x211/0x10, and 0x216 bits 0x03, 0x04, 0x08, 0x10 are 0x212 bits 0x0c, 0x10, 0x20, 0x40. GOLD stores two values GOLDTL reads and drops (rd_object:89,186): the second model byte and the first light byte both go to +0x210 bit 0x20 (0x0044ad8b, 0x0044b185), the bit later cleared for scene kind 1. GOLD also stores the first model dword at +0x214 (0x0044aea6; GOLDTL drops it, rd_object:111). In the draw records the model pointer and texture entries are at +0x104 and +0x108 (GOLDTL +0x40c and +0x410), the model's texture count at +0x1e0 (GOLDTL +0x1e4), and the GOLD texture load passes an extra argument 0 (0x0044b89f).",
     "A hidden marker makes the object invisible and prefixes its name with '!'.",
     "Kind numbers: d3_OBJECT_HIDDEN 1, d3_OBJECT_CAMERA 3, d3_OBJECT_MODEL 4 (object_kinds.h).",
     "The model block has two formats: from version 0x3a6c00a4 one optional LOD name, before that a list of model names plus a shadow model.",

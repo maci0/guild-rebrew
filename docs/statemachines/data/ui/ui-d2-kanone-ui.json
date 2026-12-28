@@ -271,7 +271,7 @@
         "barrel = 0"
       ],
       "calls": [
-        "d3_SetViewport",
+        "d3_SetViewVolume",
         "d3_SelectSceneContext",
         "d3_CreateSceneModelObject",
         "d2_CreateCannonControls",
@@ -380,7 +380,7 @@
       "calls": [
         "d2_DestroyForm",
         "d3_DestroyObject",
-        "d3_SetViewport",
+        "d3_SetViewVolume",
         "d2_RestoreHudPanels",
         "d3_SelectSceneContext",
         "gm_SetSlotCallback"

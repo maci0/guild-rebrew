@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 944 1362" width="944" height="1362" role="img" aria-labelledby="t d" data-machine="d3-scene-update-cycle" data-key="b9e97b5e640e" data-body="0 74 944 1288">
-<title id="t">Scene update cycle (d3_UpdateScene)</title><desc id="d">One call of d3_UpdateScene. It takes the scene render lock, and when the force argument is set it advances the texture scroll offsets, walks the active scene with the animation callback, optionally walks the object lists of every other scene context, and refreshes both frame rate counters. It always ends with d3_IncrementScenePass and releases the lock.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 944 1362" width="944" height="1362" role="img" aria-labelledby="t d" data-machine="d3-scene-update-cycle" data-key="597ca7b0ab86" data-body="0 74 944 1288">
+<title id="t">Scene update cycle (d3_Advance)</title><desc id="d">One call of d3_Advance. It takes the scene render lock, and when the force argument is set it advances the texture scroll offsets, walks the active scene with the animation callback, optionally walks the object lists of every other scene context, and refreshes both frame rate counters. It always ends with d3_IncrementScenePass and releases the lock.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
@@ -27,7 +27,7 @@
 <defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="fa-bg" width="944" height="1362" rx="10"/>
 <g class="fa-header"><text class="fa-sub" x="24" y="27">Sequence · level 2 · engine3d · 8 states · 11 transitions</text>
-<text class="fa-title" x="24" y="53">Scene update cycle (d3_UpdateScene)</text>
+<text class="fa-title" x="24" y="53">Scene update cycle (d3_Advance)</text>
 <line class="fa-rule" x1="24" y1="66" x2="456" y2="66"/><line class="fa-rule" x1="488" y1="66" x2="920" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="472.0" cy="66.0" r="7"/><circle cx="472.0" cy="66.0" r="2.4"/><line x1="479.0" y1="66.0" x2="482.0" y2="66.0"/><line x1="476.9" y1="70.9" x2="479.1" y2="73.1"/><line x1="472.0" y1="73.0" x2="472.0" y2="76.0"/><line x1="467.1" y1="70.9" x2="464.9" y2="73.1"/><line x1="465.0" y1="66.0" x2="462.0" y2="66.0"/><line x1="467.1" y1="61.1" x2="464.9" y2="58.9"/><line x1="472.0" y1="59.0" x2="472.0" y2="56.0"/><line x1="476.9" y1="61.1" x2="479.1" y2="58.9"/></g></g>
 <g class="fa-body" transform="translate(0.0,74)">
 <g class="fa-edge" data-init="1">

@@ -90,7 +90,7 @@
       "event": "update",
       "guard": "stage == -1 && has_site",
       "calls": [
-        "d3_VisitSceneObjects",
+        "d3_EnumObjectsUniverse",
         "d3q_RemoveObjectTree",
         "d3_SetSubtreeVisible"
       ],
@@ -134,7 +134,7 @@
         "updates++"
       ],
       "calls": [
-        "d3_VisitSceneObjects",
+        "d3_EnumObjectsUniverse",
         "d3_SetSubtreeVisible"
       ],
       "doc": "The numbers at the end of its name show or hide each part: one number means visible from that stage on, two numbers mean visible only between them.",

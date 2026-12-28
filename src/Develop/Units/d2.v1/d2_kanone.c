@@ -179,7 +179,7 @@ void gm_SetSlotCallback(int, void*, void*);
 void d2_SetOverlayAnimation(int, int);
 void sv_ClearObjectSelection(void);
 void* d2_StartScreenFade(int, int, int, int, int, int, int);
-void d3_SetViewport(float, float, float, float, float, float, float, int, int);
+void d3_SetViewVolume(float, float, float, float, float, float, float, int, int);
 void d3_SelectSceneContext(int, char);
 void d3_InvalidateSkyGrid(char*, char);
 void d3_ComputeObjectWorldBounds(float*, float*, char*);
@@ -192,8 +192,8 @@ char d3_SetSubtreeVisible(int, unsigned char);
 void he_SetGfxInfoEnabledByKey(int, int);
 void d2_DestroyForm(int);
 void d2_ShowStatusBanner(char*);
-void d3_SetNodePosition(void*, float*);
-void d3_SetObjectRotation(void*, float*);
+void d3_SetObjectPosition(void*, float*);
+void d3_SetObjectAngle(void*, float*);
 void d3_UpdateSceneDetailLevel(int, int);
 void d3_PrecacheAllSceneTextures(int);
 #if defined(REBREW_GOLD)
@@ -431,7 +431,7 @@ void d2_RunKanoneUI(BUILDING_RECORD* obj)
 		}
 	}
 
-	d3_SetViewport(
+	d3_SetViewVolume(
 		d2_ViewportWidth,
 		(float) (*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight)) - 150.0f,
 		0.0f,
@@ -504,8 +504,8 @@ void d2_RunKanoneUI(BUILDING_RECORD* obj)
 	);
 	S_record->f_a0 = d2_ActiveCannonUiState[7];
 	S_record->f_20 = 0.0f;
-	d3_SetNodePosition(S_record->f_98, (float*) S);
-	d3_SetObjectRotation(S_record->f_98, (float*) ((char*) S + 0x10));
+	d3_SetObjectPosition(S_record->f_98, (float*) S);
+	d3_SetObjectAngle(S_record->f_98, (float*) ((char*) S + 0x10));
 	S_record->f_9c = d3_CreateSceneModelObject(
 		(int) S_record->f_98,
 		(float*) ((int) d2_CannonBarrelBasePos),
@@ -628,7 +628,7 @@ void d2_RunKanoneUI(BUILDING_RECORD* obj)
 	for (i = 0; i < count; i++) {
 		((D2_CONTROL_TL*) d2_GuiElementTable)[idx[i]].value_048 = 0;
 	}
-	d3_SetViewport(
+	d3_SetViewVolume(
 		(d3_ViewportRight_2 - d3_ViewportLeft_2),
 		(d3_ViewportBottom_2 - d3_ViewportTop_2),
 		d3_ViewportLeft_2,
@@ -649,8 +649,8 @@ void d2_RunKanoneUI(BUILDING_RECORD* obj)
 	if (d3_ActiveSky != 0) {
 		d3_InvalidateSkyGrid((char*) d3_ActiveSky, 1);
 	}
-	d3_SetNodePosition((char*) d3_ActiveCamera, p);
-	d3_SetObjectRotation((char*) d3_ActiveCamera, v);
+	d3_SetObjectPosition((char*) d3_ActiveCamera, p);
+	d3_SetObjectAngle((char*) d3_ActiveCamera, v);
 	d3_UpdateSceneDetailLevel((int) d3_CurrentFloor, 0);
 	d3_PrecacheAllSceneTextures(1);
 	d2_ReleaseOverlaySprite(sp);
@@ -870,7 +870,7 @@ void d3_UpdateCannonAimCamera(D2_CANNON_STATE* o)
 		rot[1] = o->f_14.f32;
 		rot[2] = 0.0f;
 		rot[0] = 0.0f;
-		d3_SetObjectRotation(o->f_98, rot);
+		d3_SetObjectAngle(o->f_98, rot);
 
 		rot[0] = o->f_10.f32;
 		rot[2] = 0.0f;
@@ -878,7 +878,7 @@ void d3_UpdateCannonAimCamera(D2_CANNON_STATE* o)
 		p = (void**) &o->f_8c;
 		i = 3;
 		do {
-			d3_SetObjectRotation(*p, rot);
+			d3_SetObjectAngle(*p, rot);
 			p++;
 			i--;
 		} while (i);
@@ -893,7 +893,7 @@ void d3_UpdateCannonAimCamera(D2_CANNON_STATE* o)
 		TRANSPOSE_MATRIX(m, ((struct D3_CANNON_CAMERA_NODE*) o->f_98)->worldMatrix);
 		rot[1] = d3_WrapYawDelta((int) d3_UnitAxisVectors, (int) c) - 1.5707964f - o->f_14.f32;
 		rot[0] = rot[2] = 0.0f;
-		d3_SetObjectRotation(o->f_9c, rot);
+		d3_SetObjectAngle(o->f_9c, rot);
 	}
 
 	if (o->f_7c == 0) {
@@ -942,8 +942,8 @@ void d3_UpdateCannonAimCamera(D2_CANNON_STATE* o)
 		v[0] = delta[0] + v[0];
 		v[1] = delta[1] + v[1];
 		v[2] = delta[2] + v[2];
-		d3_SetNodePosition(d3_ActiveCamera, v);
-		d3_SetObjectRotation(d3_ActiveCamera, pos);
+		d3_SetObjectPosition(d3_ActiveCamera, v);
+		d3_SetObjectAngle(d3_ActiveCamera, pos);
 	}
 
 	if (o->f_7c == 0) {
@@ -952,7 +952,7 @@ void d3_UpdateCannonAimCamera(D2_CANNON_STATE* o)
 	if (o->f_7c != 0) {
 		if (o->f_78.u32 + 0x54 <= o->f_6c.u32) {
 			o->f_78.s32 = o->f_7c = 0;
-			d3_SetNodePosition(o->f_9c, (float*) base);
+			d3_SetObjectPosition(o->f_9c, (float*) base);
 		}
 		else {
 			float w[4];
@@ -978,7 +978,7 @@ void d3_UpdateCannonAimCamera(D2_CANNON_STATE* o)
 			pos[0] = o->f_0 - pos[0];
 			pos[1] = o->f_4 - pos[1];
 			pos[2] = o->f_8 - pos[2];
-			d3_SetNodePosition(o->f_98, pos);
+			d3_SetObjectPosition(o->f_98, pos);
 			w[0] = d3_UnitAxisVectors[0];
 			w[1] = d3_UnitAxisVectors[1];
 			w[2] = d3_UnitAxisVectors[2];
@@ -986,11 +986,11 @@ void d3_UpdateCannonAimCamera(D2_CANNON_STATE* o)
 			w[1] = (float) (u * f * 50.0f) * w[1];
 			w[2] = (float) (u * f * 50.0f) * w[2];
 			vec_add(w, base);
-			d3_SetNodePosition(o->f_9c, w);
+			d3_SetObjectPosition(o->f_9c, w);
 			return;
 		}
 	}
-	d3_SetNodePosition(o->f_98, (float*) o);
+	d3_SetObjectPosition(o->f_98, (float*) o);
 }
 
 /* ADDRESS: GOLDDETL 0x0056dc00 */
@@ -1371,7 +1371,7 @@ void d2_SwitchKanoneMode(int obj, D2_CANNON_STATE* state, int res, int selectedI
 			vec[0] = state->f_0 - vec[0];
 			vec[1] = state->f_4 - vec[1];
 			vec[2] = state->f_8 - vec[2];
-			d3_SetNodePosition((char*) state->f_98, vec);
+			d3_SetObjectPosition((char*) state->f_98, vec);
 			pos[0] = d3_UnitAxisVectors[0];
 			pos[1] = d3_UnitAxisVectors[1];
 			pos[2] = d3_UnitAxisVectors[2];
@@ -1381,7 +1381,7 @@ void d2_SwitchKanoneMode(int obj, D2_CANNON_STATE* state, int res, int selectedI
 			pos[0] = d2_CannonBarrelBasePos[0] + pos[0];
 			pos[1] = d2_CannonBarrelBasePos[1] + pos[1];
 			pos[2] = d2_CannonBarrelBasePos[2] + pos[2];
-			d3_SetNodePosition((char*) state->f_9c, pos);
+			d3_SetObjectPosition((char*) state->f_9c, pos);
 		}
 	}
 	for (i = 0; i != 3; i++) {
@@ -1410,7 +1410,7 @@ void d2_SwitchKanoneMode(int obj, D2_CANNON_STATE* state, int res, int selectedI
 			vec[0] = state->f_0 - vec[0];
 			vec[1] = state->f_4 - vec[1];
 			vec[2] = state->f_8 - vec[2];
-			d3_SetNodePosition((char*) state->f_98, vec);
+			d3_SetObjectPosition((char*) state->f_98, vec);
 			pos[0] = d3_UnitAxisVectors[0];
 			pos[1] = d3_UnitAxisVectors[1];
 			pos[2] = d3_UnitAxisVectors[2];
@@ -1420,7 +1420,7 @@ void d2_SwitchKanoneMode(int obj, D2_CANNON_STATE* state, int res, int selectedI
 			pos[0] = d2_CannonBarrelBasePos[0] + pos[0];
 			pos[1] = d2_CannonBarrelBasePos[1] + pos[1];
 			pos[2] = d2_CannonBarrelBasePos[2] + pos[2];
-			d3_SetNodePosition((char*) state->f_9c, pos);
+			d3_SetObjectPosition((char*) state->f_9c, pos);
 		}
 	}
 	state->f_6c.s32 = gm_GameTicks;

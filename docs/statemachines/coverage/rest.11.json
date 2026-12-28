@@ -54,13 +54,13 @@
     "functions": ["d3_ResetMorphExt"],
     "verdict": "part-of",
     "machine": "d3-anim-slot-playback",
-    "reason": "Clears the animation context of a draw part: marks its current animation 0xff, zeroes the clock fields, stores the given value at +0x320 and stops all three animation slots by clearing bit 0x02 of slot +0x74 and their frame fields."
+    "reason": "Marks the T&L draw part's current animation 0xff, zeroes the clocks, stores the argument at +0x320 and clears bit 0x02 and the frame fields of all three slots."
   },
   {
-    "functions": ["d3_ResetObjectAnimationContext"],
+    "functions": ["ResetObjData"],
     "verdict": "part-of",
     "machine": "d3-anim-slot-playback",
-    "reason": "Gold build of the animation context reset: marks the current animation 0xff, zeroes the clock fields, stores the argument at +0x18 and stops the three animation slots by clearing bit 0x02 and their frame fields."
+    "reason": "Marks the DirectDraw draw part's current animation 0xff, zeroes the clocks, stores the argument at +0x18 and clears bit 0x02 and the frame fields of all three slots."
   },
   {
     "functions": ["d3_ResetRenderGeometryScratch"],
@@ -250,7 +250,7 @@
     "reason": "Gold function that derives the tile atlas size, shift and quality level from a resolution of 4..256, rebuilds the atlas coordinates and resets the floor tile cache so every tile texture is built again."
   },
   {
-    "functions": ["d3_SetHardwareRendering"],
+    "functions": ["d3_SetHardwareStatus"],
     "verdict": "machine",
     "machine": "d3-gold-hardware-rendering",
     "reason": "Gold switch byte 0x00633450 between hardware and software rendering, rebuilding the scene cache, textures and lighting when it changes after init."
@@ -267,15 +267,15 @@
     "reason": "Sets the interior material diffuse colour (slightly less green), light attenuation values and the stronger interior light power scales used when the view switches into a building."
   },
   {
-    "functions": ["d3_SetNodePosition"],
+    "functions": ["d3_SetObjectPosition"],
     "verdict": "part-of",
     "machine": "d3-object-lod-bounds-refresh",
     "reason": "Marks the render cache (for the active camera) or the node's subtree dirty through bit 0x04 of +0x214, clears the aux slot state below the node and stores the new position."
   },
   {
-    "functions": ["d3_SetNodePositionXYZ"],
+    "functions": ["d3_SetObjectPositionDirect"],
     "verdict": "stateless",
-    "reason": "Packs three coordinates and calls d3_SetNodePosition."
+    "reason": "Packs three coordinates and calls d3_SetObjectPosition."
   },
   {
     "functions": ["d3_SetNodeScale"],
@@ -305,7 +305,7 @@
     "reason": "Callback that passes a three byte colour to d3_SetObjectColorRgb (d3_SetObjectColorRgb in Gold)."
   },
   {
-    "functions": ["d3_SetObjectColorCallback"],
+    "functions": ["ChangeTreeTransparencyHelper"],
     "verdict": "stateless",
     "reason": "Callback that applies d3_ChangeObjectTransparency with the given value to every draw part of an object."
   },
@@ -316,9 +316,9 @@
     "reason": "Gold tint setter: a black colour clears the relight exclusion bit 0x02 of +0x212 and relights the object, any other colour is written into every face vertex and sets that bit; both mark the object dirty."
   },
   {
-    "functions": ["d3_SetObjectEulerRotation"],
+    "functions": ["d3_SetObjectAngleDirect"],
     "verdict": "stateless",
-    "reason": "Packs three angles and calls d3_SetObjectRotation."
+    "reason": "Packs three angles and calls d3_SetObjectAngle."
   },
   {
     "functions": ["d3_SetObjectGreyTint"],
@@ -332,7 +332,7 @@
     "reason": "Places an object, aligns it to the terrain and restores the requested position when the aligned point ends up lower."
   },
   {
-    "functions": ["d3_SetObjectOffset"],
+    "functions": ["d3_SetObjectPostCenter"],
     "verdict": "part-of",
     "machine": "d3-object-lod-bounds-refresh",
     "reason": "Marks the object's subtree dirty (bit 0x04 of +0x214), clears the aux slot state below it and stores the new local offset at +0x78."
@@ -340,10 +340,10 @@
   {
     "functions": ["d3_SetObjectPositionXYZ"],
     "verdict": "stateless",
-    "reason": "Packs three coordinates and calls d3_SetObjectOffset."
+    "reason": "Packs three coordinates and calls d3_SetObjectPostCenter."
   },
   {
-    "functions": ["d3_SetObjectRotation"],
+    "functions": ["d3_SetObjectAngle"],
     "verdict": "part-of",
     "machine": "d3-object-lod-bounds-refresh",
     "reason": "Marks the object's subtree dirty, stores the Euler angles and rebuilds the rotation matrix (negated for camera objects, invalidating the render cache when it is the active camera)."
@@ -387,13 +387,13 @@
     "reason": "Hides or shows every object of a subtree through d3_SetSubObjectVisibleCallback."
   },
   {
-    "functions": ["d3_SetTextureQuality"],
+    "functions": ["d3_ChangeDetailSettings"],
     "verdict": "part-of",
     "machine": "d3-gold-floor-tile-texture-build",
     "reason": "Gold function that applies the texture filter and detail options: clears overlay coordinates when either changed, sets the floor texture mode and resolution, and on a detail change resets the floor tile cache and reloads all textures."
   },
   {
-    "functions": ["d3_SetViewport"],
+    "functions": ["d3_SetViewVolume"],
     "verdict": "part-of",
     "machine": "map-engine3d-frame",
     "reason": "Gold-only: when any viewport or projection parameter changed it stores them, recomputes centres and inverse far plane, and on a new viewport rectangle clears the two viewport-cleared flags that d3_ClearViewport tests, then updates the frustum and invalidates the render cache."
@@ -506,7 +506,7 @@
     "reason": "Computes the shadow patch colour from its light entity and the alpha capability, then refills the patch's vertex and index buffers (recreating them when too small) either by walking the terrain under the patch rectangle or as one flat quad; returns whether triangles were written."
   },
   {
-    "functions": ["d3_CalcObjectFrustumMask", "d3_TestObjectFrustum"],
+    "functions": ["ObjectRemove", "d3_TestObjectFrustum"],
     "verdict": "part-of",
     "machine": "d3-object-lod-bounds-refresh",
     "reason": "Returns the frustum test mask of an object's bounding box (fully inside when the object is flagged always visible, unknown without a box); the Gold build also refreshes the camera transform first."
@@ -577,7 +577,7 @@
     "reason": "Calls the empty d3_VisitSceneMeshesNoop."
   },
   {
-    "functions": ["d3_TraverseSceneObjects"],
+    "functions": ["d3_EnumObjectsUniverseNoUserData"],
     "verdict": "stateless",
     "reason": "Walks a scene subtree (or all top level objects, syncing the active scene's list heads first) and calls a callback for each node whose kind matches the type mask."
   },
@@ -609,9 +609,9 @@
     "reason": "Gold bilinear upscaling of 16, 24 and 32 bit surfaces (all three in this file); native 0x0041f2b0 has no calls and no global accesses, so it keeps no state."
   },
   {
-    "functions": ["d3_VisitObjectAttachments"],
+    "functions": ["d3_ChangeObjectTreeTransparency"],
     "verdict": "stateless",
-    "reason": "Runs d3_SetObjectColorCallback with a context value over the attachment nodes (mask 0x240) of an object."
+    "reason": "Runs ChangeTreeTransparencyHelper with a context value over the attachment nodes (mask 0x240) of an object."
   },
   {
     "functions": ["d3_VisitRenderSceneNode"],
@@ -624,12 +624,12 @@
     "reason": "Visits all mesh nodes of the active scene with an empty callback."
   },
   {
-    "functions": ["d3_ProjectObjectVertices"],
+    "functions": ["TransformPoints"],
     "verdict": "stateless",
-    "reason": "Gold scene walker that calls a callback for each node whose kind matches the mask; the file also holds d3_ProjectObjectVertices, which projects the visible vertices of an object to the screen with optional per-vertex fog and marks back-facing faces for the current frame."
+    "reason": "Gold scene walker that calls a callback for each node whose kind matches the mask; the file also holds TransformPoints, which projects the visible vertices of an object to the screen with optional per-vertex fog and marks back-facing faces for the current frame."
   },
   {
-    "functions": ["d3_VisitSceneObjects"],
+    "functions": ["d3_EnumObjectsUniverse"],
     "verdict": "stateless",
     "reason": "Walks a scene subtree (or all top level objects) calling a callback with a context for each node whose kind matches, stopping when the callback returns 0."
   },
@@ -680,10 +680,10 @@
     "reason": "Recursive four-way flood fill that renumbers one water region in the region map."
   },
   {
-    "functions": ["d3_SetFog", "d3_SetFogRange"],
+    "functions": ["d3_SetFogMode", "d3_CalculateFogValues"],
     "verdict": "machine",
     "machine": "d3-fog-enable",
-    "reason": "d3_SetFog and the Gold d3_SetFog switch d3_FogEnabled and move the far plane to the fog end or back to the saved cutoff; d3_SetFogRange updates the range only when it changed."
+    "reason": "d3_SetFogMode and the Gold d3_SetFogMode switch d3_FogEnabled and move the far plane to the fog end or back to the saved cutoff; d3_CalculateFogValues updates the range only when it changed."
   },
   {
     "functions": ["d3_io_a_AllocateMaterialBuffer"],
@@ -742,7 +742,7 @@
     "reason": "d3_ReleaseMeshSlotTextures frees a shadow slot's texture, cache link and vertex and index buffers and zeroes its capacities; d3_ReleaseAllShadowTextures releases the up to three shadow render target surfaces."
   },
   {
-    "functions": ["d3_TestBoxAgainstFrustum", "d3_UpdateViewFrustum"],
+    "functions": ["d3_IsBBoxVisible", "SetupClippingPlanes"],
     "verdict": "stateless",
     "reason": "Rebuilds the six view frustum planes and four corner rays from the viewport half sizes and projection distance on each call and tests a transformed box against them, returning the outside mask and widening the frame's near and far depth."
   },

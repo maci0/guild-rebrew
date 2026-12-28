@@ -78,7 +78,7 @@
     {
       "id": "visit",
       "label": "callback for one object",
-      "doc": "d3_VisitSceneObjects calls d3_CheckObjectHasActiveSlot for one object (mask 0x1e)."
+      "doc": "d3_EnumObjectsUniverse calls d3_CheckObjectHasActiveSlot for one object (mask 0x1e)."
     },
     {
       "id": "end",
@@ -114,7 +114,7 @@
         "found = 0"
       ],
       "calls": [
-        "d3_VisitSceneObjects"
+        "d3_EnumObjectsUniverse"
       ],
       "doc": "The answer is reset and the scene walk starts.",
       "src": "d3_HasAnySceneObjectSlot:5"

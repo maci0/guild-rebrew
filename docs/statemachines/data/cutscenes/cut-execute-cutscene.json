@@ -202,7 +202,7 @@
       "from": "prepare",
       "to": "window",
       "calls": [
-        "d3_SetViewport",
+        "d3_SetViewVolume",
         "d2_UpdateHudVisibility"
       ],
       "src": "0x004e5d2b",

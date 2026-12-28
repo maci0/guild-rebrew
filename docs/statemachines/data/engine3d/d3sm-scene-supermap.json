@@ -87,10 +87,10 @@
       ],
       "calls": [
         "d3_SelectSceneContext",
-        "d3_InitUniverse",
+        "d3_InflateUniverse",
         "d3sm_CreateMap",
         "ch_BackupGrid",
-        "d3_DeinitUniverse"
+        "d3_DeflateUniverse"
       ],
       "doc": "The scene's universe is loaded temporarily (flags with bit 0x2 cleared), the map is built from its floor, copied to the path grid when the scene is an active sub-scene, and the universe is released and the previous context selected again.",
       "src": "d3sm_GetSceneSuperMap:16"
@@ -117,9 +117,9 @@
       "guard": "!built",
       "calls": [
         "d3_SelectSceneContext",
-        "d3_InitUniverse",
+        "d3_InflateUniverse",
         "d3sm_CreateMap",
-        "d3_DeinitUniverse"
+        "d3_DeflateUniverse"
       ],
       "doc": "d3sm_CreateMap failed; 0 is stored and returned, so the next call tries again. An unloaded universe is still loaded and released around the attempt; ch_BackupGrid is skipped.",
       "src": "d3sm_GetSceneSuperMap:22"
@@ -149,7 +149,7 @@
     "d3sm_GetObjectSuperMap is the same logic for the scene at obj+0x88 (d3sm_GetObjectSuperMap:1-36).",
     "gm_LoadCityMap writes scene+0xb0 directly after loading a city, with resolution 0x100 (0x80 for a floor of kind 0x40), so the city map does not go through this lazy path.",
     "Other writers of scene+0xb0 for the active scene: cut_CleanupCutscene:38-40 and d2_RunParentProfessionSelection:249-251 free the map with d3sm_Destroy and zero it (ready to none outside the clear event); init_LoadGebaeudeScene:112-115 and init_LoadObjektScene:71-74 free it and rebuild it at once through d3sm_GetSceneSuperMap and d3sm_Rebuild; cut_SetupBattleArena:214-216 builds it directly with d3sm_CreateMap when it is 0.",
-    "When the universe flags are exactly 2, flags & ~2 is 0: the scene context is selected and d3_InitUniverse(0) runs, but the release and the reselection of the previous context are skipped (d3sm_GetSceneSuperMap:16-29), so that context stays selected. Whether flags 2 occur was not checked.",
+    "When the universe flags are exactly 2, flags & ~2 is 0: the scene context is selected and d3_InflateUniverse(0) runs, but the release and the reselection of the previous context are skipped (d3sm_GetSceneSuperMap:16-29), so that context stays selected. Whether flags 2 occur was not checked.",
     "The free in Gold d3_ClearAllSceneContexts (0x0050d490) was read from native code only: it walks 0x00fd7c50 in steps of 0x3e0 up to 0x00fe7450, which is scene+0xb0 of every context since d3_Universes is at 0x00fd7ba0, and calls d3sm_Destroy at 0x0050d527."
   ],
   "findings": []

@@ -48,20 +48,20 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | deinit |  | Store new value | GOLDTL and GOLDDETL: with a floor, bit 2 calls d3_UniverseCleanupNoop and d3_ReleaseTerrainSurfaces always runs. GOLD: bit 2 with a floor calls d3_ReleaseFloorGeometryBuffers, bit 1 visits all nodes (mask 0x1ff) with d3_FreeObjectInflatedBanks (d3_DeinitUniverse:15-29). The argument is stored unmasked. | `f = arg` | `d3_UniverseCleanupNoop` `d3_ReleaseTerrainSurfaces` `d3_ReleaseFloorGeometryBuffers` `d3_TraverseSceneObjects` `d3_FreeObjectInflatedBanks` | `d3_DeinitUniverse:29` |
-| 1 | any state | init |  | Store new value | GOLDTL and GOLDDETL: with a floor d3_RebuildFloorMeshes runs and bit 2 adds d3_UniverseFloorInitNoop. GOLD: bit 2 with a floor calls d3_InitFloorGeometryBuffers, bit 1 visits all nodes with d3_InflateObject (d3_InitUniverse:15-29). If the result is 0, a supermap exists and there is no floor, the supermap is rebuilt (d3sm_Rebuild, d3_InitUniverse:30-31). | `f = ~arg & 3` | `d3_RebuildFloorMeshes` `d3_UniverseFloorInitNoop` `d3sm_Rebuild` `d3_InitFloorGeometryBuffers` `d3_TraverseSceneObjects` `d3_InflateObject` `d3sm_Rebuild` | `d3_InitUniverse:29` |
+| 0 | any state | deinit |  | Store new value | GOLDTL and GOLDDETL: with a floor, bit 2 calls d3_UniverseCleanupNoop and d3_ReleaseTerrainSurfaces always runs. GOLD: bit 2 with a floor calls d3_ReleaseFloorGeometryBuffers, bit 1 visits all nodes (mask 0x1ff) with d3_DeflateObject (d3_DeflateUniverse:15-29). The argument is stored unmasked. | `f = arg` | `d3_UniverseCleanupNoop` `d3_ReleaseTerrainSurfaces` `d3_ReleaseFloorGeometryBuffers` `d3_EnumObjectsUniverseNoUserData` `d3_DeflateObject` | `d3_DeflateUniverse:29` |
+| 1 | any state | init |  | Store new value | GOLDTL and GOLDDETL: with a floor d3_RebuildFloorMeshes runs and bit 2 adds d3_UniverseFloorInitNoop. GOLD: bit 2 with a floor calls d3_InitFloorGeometryBuffers, bit 1 visits all nodes with d3_InflateObject (d3_InflateUniverse:15-29). If the result is 0, a supermap exists and there is no floor, the supermap is rebuilt (d3sm_Rebuild, d3_InflateUniverse:30-31). | `f = ~arg & 3` | `d3_RebuildFloorMeshes` `d3_UniverseFloorInitNoop` `d3sm_Rebuild` `d3_InitFloorGeometryBuffers` `d3_EnumObjectsUniverseNoUserData` `d3_InflateObject` `d3sm_Rebuild` | `d3_InflateUniverse:29` |
 | 2 | any state | clear |  | 0 Everything live | Also d3_DisposeSceneContext:59. | `f = 0` |  | `d3_ClearSceneState:106` |
-| 3 | Store new value | automatic | `f == 0` | 0 Everything live | Nothing is released any more; the scene can be drawn. |  |  | `d3_InitUniverse:29` |
-| 4 | Store new value | automatic | `f == 1` | 1 Object banks released | Only the object render banks are marked released. |  |  | `d3_DeinitUniverse:29` |
-| 5 | Store new value | automatic | `f == 2` | 2 Floor buffers released | Only the floor geometry is marked released. |  |  | `d3_DeinitUniverse:29` |
-| 6 | Store new value | automatic | `f == 3` | 3 Objects and floor released | Objects and floor are both marked released. |  |  | `d3_DeinitUniverse:29` |
+| 3 | Store new value | automatic | `f == 0` | 0 Everything live | Nothing is released any more; the scene can be drawn. |  |  | `d3_InflateUniverse:29` |
+| 4 | Store new value | automatic | `f == 1` | 1 Object banks released | Only the object render banks are marked released. |  |  | `d3_DeflateUniverse:29` |
+| 5 | Store new value | automatic | `f == 2` | 2 Floor buffers released | Only the floor geometry is marked released. |  |  | `d3_DeflateUniverse:29` |
+| 6 | Store new value | automatic | `f == 3` | 3 Objects and floor released | Objects and floor are both marked released. |  |  | `d3_DeflateUniverse:29` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `deinit` | d3_DeinitUniverse(arg) | A scene that is not shown is told to release runtime buffers to save memory; the argument names which groups. |
-| `init` | d3_InitUniverse(arg) | A scene is about to be used again and the named buffer groups are rebuilt. |
+| `deinit` | d3_DeflateUniverse(arg) | A scene that is not shown is told to release runtime buffers to save memory; the argument names which groups. |
+| `init` | d3_InflateUniverse(arg) | A scene is about to be used again and the named buffer groups are rebuilt. |
 | `clear` | scene cleared | d3_ClearSceneState or d3_DisposeSceneContext zero the flags. |
 
 ## Variables
@@ -75,10 +75,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_DeinitUniverse` | C source | EXACT | GOLDTL `0x0043a9c0` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
-| `d3_InitUniverse` | C source | EXACT | GOLDTL `0x0043aa30` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
-| `d3_DeinitUniverse` | C source | EXACT | GOLD `0x0043db30` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
-| `d3_InitUniverse` | C source | EXACT | GOLD `0x0043deb0` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
+| `d3_DeflateUniverse` | C source | EXACT | GOLDTL `0x0043a9c0` | [`d3_engine.c`](../../../../src/Develop/Units/d3/d3_engine.c) |
+| `d3_InflateUniverse` | C source | EXACT | GOLDTL `0x0043aa30` | [`d3_engine.c`](../../../../src/Develop/Units/d3/d3_engine.c) |
+| `d3_DeflateUniverse` | C source | EXACT | GOLD `0x0043db30` | [`d3_engine.c`](../../../../src/Develop/Units/d3/d3_engine.c) |
+| `d3_InflateUniverse` | C source | EXACT | GOLD `0x0043deb0` | [`d3_engine.c`](../../../../src/Develop/Units/d3/d3_engine.c) |
 | `d3_ClearSceneState` | C source | EXACT | GOLDTL `0x00442e30` | [`d3_interface.c`](../../../../src/Develop/Units/d3/d3_interface.c) |
 | `d3_DisposeSceneContext` | C source | EXACT | GOLDTL `0x004437a0` | [`d3_interface.c`](../../../../src/Develop/Units/d3/d3_interface.c) |
 

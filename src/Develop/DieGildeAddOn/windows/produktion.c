@@ -1611,19 +1611,19 @@ void d3_TransformPoint(char* src, char* pos, float* out);
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int, ...);
 char* gm_AddObjekt(void);
 BUILDING_RECORD* gm_FindNextFilteredEntity(void);
-void d3_VisitSceneObjects(int scene, int node, int flags, void* callback, int context);
+void d3_EnumObjectsUniverse(int scene, int node, int flags, void* callback, int context);
 /* 0x442d50 / Gold 0x447300 keeps a numeric object context. */
 char d3_SetSubtreeVisible(int, unsigned char);
 void d3_SelectSceneContext(int, int);
 extern float d3_UnitAxisVectors[3];
 void d3_TransformDirection(int, float*, float*);
-void d3_SetNodePosition(char*, float*);
+void d3_SetObjectPosition(char*, float*);
 extern int vfs_RootDir;
 extern char* d2_CityScrollMapObjects;
 int gm_RandomMod(int);
 int d3_LoadObjectFile(char* path, void* stream, char* parent);
 int vfs_ResolvePath(char*, int, int, char*);
-void d3_SetObjectRotation(char*, float*);
+void d3_SetObjectAngle(char*, float*);
 void d3_ApplyObjectAnimation(char*, char*, int);
 void d3_InflateObjectTree(char*);
 void d3_ChangeObjectTransparency(char*, char*, Key4_5988b0);
@@ -1756,8 +1756,8 @@ int d2_PopulateKreditCards(int, int, int, int, int);
 void sb_PlayVoice(int, char*, int, int, int, int, int);
 void d2_ShowGreenMessageBox(char*, char*, int);
 void init_LoadObjektScene(int objectTypeIndex);
-void d3_InitUniverse(int);
-int d3_TraverseSceneObjects(void*, int, int, void*);
+void d3_InflateUniverse(int);
+int d3_EnumObjectsUniverseNoUserData(void*, int, int, void*);
 void ch_PreloadBuildingMotions(char*);
 void d3_CleanupBuildingScene(char*);
 void d2_RunKerkerplanHotspot(int, void*);
@@ -4458,7 +4458,7 @@ void d3_CollectUnusedSceneObjects(int name_prefix, char** list)
 
 	d3_PrefixObjectCount = 0;
 	(*(char***) (&produktion_Storage.d3_PrefixObjectList)) = list;
-	d3_VisitSceneObjects((int) d3_ActiveScene, 0, 0x180, (void*) d3_CollectPrefixSceneObjects, name_prefix);
+	d3_EnumObjectsUniverse((int) d3_ActiveScene, 0, 0x180, (void*) d3_CollectPrefixSceneObjects, name_prefix);
 	for (i = 0; i < d3_PrefixObjectCount; i++) {
 		e = (*(char***) (&produktion_Storage.d3_PrefixObjectList))[i];
 		if (e == 0) {
@@ -4516,7 +4516,7 @@ void d3_CollectUnusedSceneObjects(int name_prefix, char** list)
 
 	d3_PrefixObjectCount = 0;
 	(*(char***) (&produktion_Storage.d3_PrefixObjectList)) = list;
-	d3_VisitSceneObjects(d3_ActiveScene, 0, 0x180, (void*) d3_CollectPrefixSceneObjects, name_prefix);
+	d3_EnumObjectsUniverse(d3_ActiveScene, 0, 0x180, (void*) d3_CollectPrefixSceneObjects, name_prefix);
 	for (i = 0; i < d3_PrefixObjectCount; i++) {
 		e = (*(char***) (&produktion_Storage.d3_PrefixObjectList))[i];
 		if (e == 0) {
@@ -4586,7 +4586,7 @@ void lc_SetVegetationVisible(char* node, int flag)
 	char* object;
 
 	memset(&list, 0, sizeof(list));
-	d3_VisitSceneObjects((int) d3_ActiveScene, (int) node, 0x2c0, lc_CollectVegetationObjects, (int) &list);
+	d3_EnumObjectsUniverse((int) d3_ActiveScene, (int) node, 0x2c0, lc_CollectVegetationObjects, (int) &list);
 	for (i = 0; i < list.count; i++) {
 		object = list.objects[i];
 		if (flag != 0 && (i < ((*(int*) (&io_GameOptions.d3_GfxDetails)) & 0xff) ||
@@ -4721,7 +4721,7 @@ int lc_GetGebaeudeBauplatz(LC_GEBAEUDE_BAUPLATZ* out, unsigned char* obj)
 		out->position[2]
 	);
 	out->node = 0;
-	d3_VisitSceneObjects((int) d3_ActiveScene, 0, 0x180, lc_MatchGebaeudeBauplatzNode, (int) out);
+	d3_EnumObjectsUniverse((int) d3_ActiveScene, 0, 0x180, lc_MatchGebaeudeBauplatzNode, (int) out);
 	if (out->node == 0) {
 		d3_SelectSceneContext(old, 1);
 		return 0;
@@ -4808,11 +4808,11 @@ void d3_SetObjectGroundPosition(char* obj, float* pos)
 {
 	float v[4];
 
-	d3_SetNodePosition(obj, pos);
+	d3_SetObjectPosition(obj, pos);
 	d3_AlignObjectToTerrain(obj, 1, 0);
 	d3_TransformPoint(obj, obj + 0x4c, v);
 	if (v[1] < pos[1]) {
-		d3_SetNodePosition(obj, pos);
+		d3_SetObjectPosition(obj, pos);
 	}
 }
 
@@ -4965,7 +4965,7 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 				sprintf(cBafPfad, "%s*sp_BAU_WIMPEL.ogr", d3_GroupsPath);
 				pObjekte[i] = (char*) d3_LoadObjectFile(cBafPfad, 0, 0);
 				d3_InflateObjectTree(pObjekte[i]);
-				d3_SetNodePosition(pObjekte[i], fPos);
+				d3_SetObjectPosition(pObjekte[i], fPos);
 				*(unsigned char*) (pObjekte[i] + CAM_VIS_OFF) &= ~NODE_FLAG_BIT;
 				*(int*) &key = 0;
 				key.f.b1 = 0;
@@ -5008,13 +5008,13 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 						goto laden_fehlgeschlagen;
 					}
 					*(unsigned char*) (pAktuell + CAM_VIS_OFF) &= ~NODE_FLAG_BIT;
-					d3_SetNodePosition(pAktuell, fPos);
+					d3_SetObjectPosition(pAktuell, fPos);
 					d3_AlignObjectToTerrain(pAktuell, 1, 0);
 					pNaechster = (char*) d3_FindNearestSceneObject(fPos, (int*) pListe);
 					pPrev = pNaechster;
 					if (pNaechster != 0) {
 						d3_ComputeObjectYawToTarget(fObjektPos, (int) pNaechster);
-						d3_SetObjectRotation(pAktuell, fObjektPos);
+						d3_SetObjectAngle(pAktuell, fObjektPos);
 						d3_AlignObjectToTerrain(pAktuell, 1, 0);
 						d2_ShowStatusBanner(" ");
 						if (iRot != 1) {
@@ -5070,9 +5070,9 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 					if (pNaechster != pPrev) {
 						pPrev = pNaechster;
 						d3_TransformPoint(pNaechster, pNaechster + 0x4c, fPos);
-						d3_SetNodePosition(pAktuell, fPos);
+						d3_SetObjectPosition(pAktuell, fPos);
 						d3_ComputeObjectYawToTarget(fAusrichtung, (int) pNaechster);
-						d3_SetObjectRotation(pAktuell, fAusrichtung);
+						d3_SetObjectAngle(pAktuell, fAusrichtung);
 					}
 					iFrei = 1;
 					d2_ShowStatusBanner(" ");
@@ -5137,7 +5137,7 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 						cTreffer = d3_GridPointToWorld(pKontext, iKennung2, iGitterZ, fPos);
 					}
 					if (cTreffer != 0) {
-						d3_SetNodePosition(pAktuell, fPos);
+						d3_SetObjectPosition(pAktuell, fPos);
 						d3_AlignObjectToTerrain(pAktuell, 1, 0);
 					}
 					d3_UpdateObjectLighting(pAktuell);
@@ -5150,7 +5150,7 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 							&iGitterZ
 						) != 0 &&
 						d3_GridPointToWorld(pKontext, iKennung2, iGitterZ, fPos) != 0) {
-						d3_SetNodePosition(pAktuell, fPos);
+						d3_SetObjectPosition(pAktuell, fPos);
 						d3_AlignObjectToTerrain(pAktuell, 1, 0);
 					}
 #endif
@@ -14648,8 +14648,8 @@ void gm_ChangeBuildingRoom(int n, short v)
 		*(short*) (d2_VisitedBuilding + 0x29) = v;
 	}
 	d2_DialogCloseRequested = main_FrameLoopDepth - main_BaseFrameLoopDepth + 1;
-	d3_SetNodePosition(d3_ActiveCamera, (float*) ((char*) hud_State.d3_SavedCameraPos));
-	d3_SetObjectRotation(d3_ActiveCamera, (float*) ((char*) hud_State.d3_CameraTargetRotation));
+	d3_SetObjectPosition(d3_ActiveCamera, (float*) ((char*) hud_State.d3_SavedCameraPos));
+	d3_SetObjectAngle(d3_ActiveCamera, (float*) ((char*) hud_State.d3_CameraTargetRotation));
 	d3_CameraHorizontalIndex = 0;
 	d3_CameraVerticalStep = 0;
 	sb_PlayVoice(d3snd_DoorRoomSampleBank, "RaumWechseln_s", 1, 0x3f, 0x7f, 0, 0);
@@ -14818,7 +14818,7 @@ int gm_RunGebaeudeVisit(char* o, int p2)
 					d2_SuppressOverlay = 0;
 				}
 				if (*&d3_CurrentContextIndex != 0) {
-					d3_DeinitUniverse(3);
+					d3_DeflateUniverse(3);
 				}
 				*(int*) &d2_VisitedBuilding = (int) o;
 				*(int*) &sv_SelectedBuilding = (int) msg;
@@ -14827,16 +14827,16 @@ int gm_RunGebaeudeVisit(char* o, int p2)
 				ch_RenderSectorId = *(int*) (msg + 2);
 				*(u16*) (o + 0x29) = *(u16*) msg;
 				d3_SelectSceneContext((signed char) ((u8*) &init_SceneContextIndices)[*(u16*) msg], 0);
-				d3_InitUniverse(3);
-				d3_TraverseSceneObjects((void*) *&d3_ActiveScene, 0, 0xe0, (void*) d3_ClearAuxSlotState);
+				d3_InflateUniverse(3);
+				d3_EnumObjectsUniverseNoUserData((void*) *&d3_ActiveScene, 0, 0xe0, (void*) d3_ClearAuxSlotState);
 				ch_PreloadBuildingMotions(o);
 				t = *(int*) &d2_VisitedBuilding;
 				d3_UpdateBuildingView((char*) t, *(u16*) (t + 0x29));
 				d3_SetupInteriorScene((char*) *(int*) &d2_VisitedBuilding, (int) (char*) *(int*) &sv_SelectedBuilding);
 				t = *(int*) &d3_ActiveCamera;
-				d3_SetNodePosition((void*) t, (float*) ((char*) t + 0x5c));
+				d3_SetObjectPosition((void*) t, (float*) ((char*) t + 0x5c));
 				t = *(int*) &d3_ActiveCamera;
-				d3_SetObjectRotation((void*) t, (float*) ((char*) t + 0x90));
+				d3_SetObjectAngle((void*) t, (float*) ((char*) t + 0x90));
 				t = *&d3_ActiveScene;
 				if (t != 0) {
 					i = *(int*) (t + 0x3c8);
@@ -14861,9 +14861,9 @@ int gm_RunGebaeudeVisit(char* o, int p2)
 									0.1f
 								) == 0) {
 								t = *(int*) &d3_ActiveCamera;
-								d3_SetNodePosition((void*) t, (float*) ((char*) t + 0x114));
+								d3_SetObjectPosition((void*) t, (float*) ((char*) t + 0x114));
 								t = *(int*) &d3_ActiveCamera;
-								d3_SetObjectRotation((void*) t, (float*) ((char*) t + 0x120));
+								d3_SetObjectAngle((void*) t, (float*) ((char*) t + 0x120));
 							}
 						}
 					}
@@ -15037,7 +15037,7 @@ int gm_RunGebaeudeVisit(char* o, int p2)
 			d2_SceneOverlayModalCount = 1;
 			if (*(int*) &d2_VisitedBuilding == 0) {
 				d2_DialogCloseRequested = 1;
-				d3_DeinitUniverse(3);
+				d3_DeflateUniverse(3);
 			}
 		}
 	} while (main_RunFrameLoop((int) gm_RunGebaeudeVisit, 0x67fff) != 0);
@@ -15129,7 +15129,7 @@ void d2_EnterGebaeudeInterior(unsigned char* building)
 		}
 		ch_RenderSectorId = *(int*) (sector_unit + 2);
 		d3_SelectSceneContext(context_index, 0);
-		d3_InitUniverse(3);
+		d3_InflateUniverse(3);
 		if (*&d3_CurrentFloor != 0) {
 			if (*(unsigned char*) ((int) &(*(char*) (&io_GameOptions.d3_TerrainDetailSetting))) == 2) {
 				*(unsigned char*) (*&d3_CurrentFloor + FLOOR_FLAGS_OFFSET) =
@@ -15169,22 +15169,22 @@ void d2_EnterGebaeudeInterior(unsigned char* building)
 						(float*) &d3_ZeroVec4,
 						0.1f
 					) == 0) {
-					d3_SetNodePosition(
+					d3_SetObjectPosition(
 						(char*) *(int*) &d3_ActiveCamera,
 						(float*) (int*) (*(int*) &d3_ActiveCamera + 0x114)
 					);
 					rotation_vector = *(int*) &d3_ActiveCamera + 0x120;
-					d3_SetObjectRotation((char*) (*(int*) &d3_ActiveCamera), (float*) rotation_vector);
+					d3_SetObjectAngle((char*) (*(int*) &d3_ActiveCamera), (float*) rotation_vector);
 				}
 			}
 			else {
 				if (*(char*) building_prototype == 0x1c) {
-					d3_SetNodePosition(
+					d3_SetObjectPosition(
 						(char*) *(int*) &d3_ActiveCamera,
 						(float*) (int*) (*(int*) &d3_ActiveCamera + 0x5c)
 					);
 					rotation_vector = *(int*) &d3_ActiveCamera + 0x90;
-					d3_SetObjectRotation((char*) (*(int*) &d3_ActiveCamera), (float*) rotation_vector);
+					d3_SetObjectAngle((char*) (*(int*) &d3_ActiveCamera), (float*) rotation_vector);
 				}
 				else if (
 					CompareVector3WithinTolerance(
@@ -15198,20 +15198,20 @@ void d2_EnterGebaeudeInterior(unsigned char* building)
 						0.1f
 					) == 0
 				) {
-					d3_SetNodePosition(
+					d3_SetObjectPosition(
 						(char*) *(int*) &d3_ActiveCamera,
 						(float*) (int*) (*(int*) &d3_ActiveCamera + 0x114)
 					);
 					rotation_vector = *(int*) &d3_ActiveCamera + 0x120;
-					d3_SetObjectRotation((char*) (*(int*) &d3_ActiveCamera), (float*) rotation_vector);
+					d3_SetObjectAngle((char*) (*(int*) &d3_ActiveCamera), (float*) rotation_vector);
 				}
 			}
 		}
 		else {
-			d3_SetNodePosition((char*) *(int*) &d3_ActiveCamera, (float*) (int*) (*(int*) &d3_ActiveCamera + 0x5c));
+			d3_SetObjectPosition((char*) *(int*) &d3_ActiveCamera, (float*) (int*) (*(int*) &d3_ActiveCamera + 0x5c));
 			rotation_vector = *(int*) &d3_ActiveCamera + 0x90;
 			camera = *(int*) &d3_ActiveCamera;
-			d3_SetObjectRotation((char*) camera, (float*) rotation_vector);
+			d3_SetObjectAngle((char*) camera, (float*) rotation_vector);
 		}
 		*(int*) &hud_State.d3_SavedCameraPos = *(int*) (*(int*) &d3_ActiveCamera + 0x4c);
 		*(int*) &(*(float*) ((char*) hud_State.d3_SavedCameraPos + 0x4)) = *(int*) (*(int*) &d3_ActiveCamera + 0x50);
@@ -15281,7 +15281,7 @@ void d2_EnterGebaeudeInterior(unsigned char* building)
 	}
 	d3snd_FreeObjectSoundBanks();
 	d3_CleanupBuildingScene((char*) (*(int*) &d2_InteriorBuilding));
-	d3_DeinitUniverse(3);
+	d3_DeflateUniverse(3);
 	d3_SelectSceneContext((int) building, 0);
 	*&hud_PersonMainStore.d2_SelectedPerson = 0;
 	*(int*) &d2_InteriorBuilding = 0;
@@ -15337,7 +15337,7 @@ void d2_EnterObjektInterior(void* objMessage)
 		}
 		*(unsigned short*) (*(int*) &d2_InteriorBuilding + 0x29) = *(unsigned short*) objMessage;
 		d3_SelectSceneContext(*(char*) (*(unsigned short*) objMessage + (unsigned long) &init_SceneContextIndices), 0);
-		d3_InitUniverse(3);
+		d3_InflateUniverse(3);
 		d3_UpdateBuildingView(*(void**) &d2_InteriorBuilding, *(unsigned short*) objMessage);
 		d3_SetupInteriorScene(*(void**) &d2_InteriorBuilding, (int) objMessage);
 		if (*(void**) &d3_ActiveScene != 0) {
@@ -15348,8 +15348,8 @@ void d2_EnterObjektInterior(void* objMessage)
 			}
 		}
 		sub = *&evt_LastGfxScriptId;
-		d3_SetNodePosition(*(void**) &d3_ActiveCamera, (float*) ((char*) *(void**) &d3_ActiveCamera + 0x5c));
-		d3_SetObjectRotation(*(void**) &d3_ActiveCamera, (float*) ((char*) *(void**) &d3_ActiveCamera + 0x90));
+		d3_SetObjectPosition(*(void**) &d3_ActiveCamera, (float*) ((char*) *(void**) &d3_ActiveCamera + 0x5c));
+		d3_SetObjectAngle(*(void**) &d3_ActiveCamera, (float*) ((char*) *(void**) &d3_ActiveCamera + 0x90));
 		saved688 = d3_CameraHorizontalIndex;
 		*(int*) &hud_State.d3_SavedCameraPos = *(int*) ((char*) *(void**) &d3_ActiveCamera + 0x4c);
 		*(int*) &(*(float*) ((char*) hud_State.d3_SavedCameraPos + 0x4)) =
@@ -15429,7 +15429,7 @@ void d2_EnterObjektInterior(void* objMessage)
 	if (*&evt_LastGfxScriptId != -1) {
 		evt_WaitForScriptExit(*&evt_LastGfxScriptId);
 	}
-	d3_DeinitUniverse(3);
+	d3_DeflateUniverse(3);
 	d3_SelectSceneContext(save10, 0);
 	*(void**) &sv_SelectedBuilding = 0;
 	*(unsigned short*) (*(int*) &d2_InteriorBuilding + 0x29) = 0xfd;

@@ -44,9 +44,9 @@ stateDiagram-v2
 | 0 | Clean | invalidate |  | Dirty | Something moved the object, so its screen placement must be worked out again. |  |  | `0x004384ad` |
 | 1 | Dirty | visit | `!has_lod` | Dirty | The object has no model to draw at this distance, so it is skipped. Returns object byte 0 ORed with 0x40. Only d3_FrameUpdatedObjectCount is raised. | `recomputed = 0`<br>`vis40 = 0` |  | `0x00438478` |
 | 2 | Dirty | visit | `same_tick` | Clean | The object's scene cell was wholly outside the view this frame, so the object is marked outside (mask 0x40) without its own frustum test. The transform dirty mask still moves from 0x04 to 0x08. | `recomputed = 0`<br>`vis40 = 1` |  | `0x004384e5` |
-| 3 | Dirty | visit |  | Clean | The moved object is placed in front of the camera again and tested against the view. Averages the eight transformed box corners into the draw part centre at +0x300. | `recomputed = 1`<br>`vis40 = 0` | `d3_SelectObjectLod` `d3_UpdateObjectCameraTransform` `d3_TestObjectFrustum` | `0x0043850e` |
+| 3 | Dirty | visit |  | Clean | The moved object is placed in front of the camera again and tested against the view. Averages the eight transformed box corners into the draw part centre at +0x300. | `recomputed = 1`<br>`vis40 = 0` | `d3_GetActiveLOD` `d3_UpdateObjectMatrices` `d3_TestObjectFrustum` | `0x0043850e` |
 | 4 | Clean | visit | `has_lod && same_tick` | Clean | An unmoved object whose scene cell lies wholly outside the view this frame is marked as outside without its own test. | `recomputed = 0`<br>`vis40 = 1` |  | `0x004384e5` |
-| 5 | Clean | visit | `has_lod && always` | Clean | This object is flagged to be re-placed on every visit even when it did not move. | `recomputed = 1`<br>`vis40 = 0` | `d3_SelectObjectLod` `d3_UpdateObjectCameraTransform` `d3_TestObjectFrustum` | `0x004384fc` |
+| 5 | Clean | visit | `has_lod && always` | Clean | This object is flagged to be re-placed on every visit even when it did not move. | `recomputed = 1`<br>`vis40 = 0` | `d3_GetActiveLOD` `d3_UpdateObjectMatrices` `d3_TestObjectFrustum` | `0x004384fc` |
 | 6 | Clean | visit |  | Clean | Nothing changed, so the last visibility result is reused. Returns the stored visibility byte. | `recomputed = 0`<br>`vis40 = 0` |  | `0x004385c6` |
 
 ## Events
@@ -60,7 +60,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `has_lod` | input | bool | 1 |  | d3_SelectObjectLod returned a draw part. |
+| `has_lod` | input | bool | 1 |  | d3_GetActiveLOD returned a draw part. |
 | `same_tick` | input | bool | 0 |  | Draw data field +0xb0 equals d3_CurrentTick: d3q_MarkHidden stamped the object this frame because its scene cell lies wholly outside the camera view. |
 | `always` | input | bool | 0 |  | Bit 0x10 of object+0x214. |
 | `recomputed` | output | bool | 0 |  | Camera transform and frustum test were redone. |
@@ -70,7 +70,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_UpdateSceneObjectLodAndBounds` | native disassembly | EXACT | GOLDTL `0x00438450` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
+| `d3_UpdateSceneObjectLodAndBounds` | native disassembly | EXACT | GOLDTL `0x00438450` | [`d3_engine.c`](../../../../src/Develop/Units/d3/d3_engine.c) |
 
 ## Notes
 

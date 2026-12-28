@@ -1,6 +1,6 @@
 [
   {
-    "functions": ["d3_UpdateScene"],
+    "functions": ["d3_Advance"],
     "verdict": "machine",
     "machine": "d3-scene-update-cycle"
   },
@@ -82,12 +82,12 @@
   {
     "functions": [
       "d3_CleanupObjectAuxSlots",
-      "d3_CleanupObjectDrawData",
-      "d3_ClipVertexList",
+      "FreeObjectMemory",
+      "ClipPoly2ArbPlanes",
       "d3_DestroyObject",
-      "d3_ReleaseObjectResources",
-      "d3_RemoveObjectFromList",
-      "d3_UnlinkObject"
+      "FreeOneLOD",
+      "d3_UnregisterObject",
+      "d3_EntangleObject"
     ],
     "verdict": "machine",
     "machine": "d3-object-teardown",

@@ -176,7 +176,7 @@
         "gm_FindEntitySlot",
         "gm_LookupEntityRecordIn32SlotTable",
         "d3_ComputeYawToTarget",
-        "d3_SetObjectEulerRotation"
+        "d3_SetObjectAngleDirect"
       ],
       "src": "0x004cf343",
       "doc": "The character stands away from its target and looks elsewhere, so it turns toward it. Then the next character follows."
@@ -198,7 +198,7 @@
         "turned = 1"
       ],
       "calls": [
-        "d3_SetObjectEulerRotation",
+        "d3_SetObjectAngleDirect",
         "d2_UpdateFloatingStatTexts"
       ],
       "src": "0x004cf343",

@@ -67,7 +67,7 @@ routine. Its three short shape entry points have separate implementations.
 
 - 64 sites in 12 Gold functions, 20 in 3 GoldTL functions (e.g., `d3_RenderFloor` Gold `0x4439e0` x30, `d3_UpdateFloorLighting` GoldTL `0x43ef20` x13, `d3_ApplyLightFlicker` Gold `0x451f00` x7).
 - Native: `fld value; mov edx, out; fistp dword ptr [edx]` (stack-homed; same functions call `_ftol` elsewhere, ruling out cast/`/QIfist`; rounds to nearest).
-- Inline helper in `src/Develop/Units/d3/d3_float_to_int.h` (34 call sites across 5 files: `d3_light.c` x20, `d3_floor.c` x6, `d3_objects.c` x6, `d3_floor_chunk.h` x1, `d3_scan.c` x1; plus 1 inline `fistp` in `d3_floor.c:4247`). `NOASM`: half-to-even via `floor`.
+- Inline helper in `src/Develop/Units/d3/d3_float_to_int.h` (34 call sites across 5 files: `d3_light.c` x20, `d3_floor.c` x6, `d3_engine.c` x6, `d3_floor_chunk.h` x1, `d3_scan.c` x1; plus 1 inline `fistp` in `d3_floor.c:4247`). `NOASM`: half-to-even via `floor`.
 
 ## Fixed-point helpers of the software rasterizer
 
@@ -89,7 +89,7 @@ GOLD/GOLDDE `0x41d2e0` check CPUID fn 1 MMX bit via `pushfd`/`popfd`/`cpuid` (no
 
 Gold `0x4b36d0`, GoldTL `0x4b3810`, GoldDETL `0x4a1b30`: two top-of-body block-fill preludes. `RELOC` before/after; `NOASM` byte loops.
 
-## d3_RadixSortRenderEntries
+## SortPolys
 
 Gold/GoldDE `0x43b300`: `lea ebx,[0xfc29c0]` (`0x43b381`), `inc`/`dec dword ptr [ebx]`, and 4 block-fill preludes (`0x43b33a`/`3f0`/`4b3`/`569`). 4 passes; 40% -> `RELOC`; `NOASM` C loops.
 
@@ -97,9 +97,14 @@ Gold/GoldDE `0x43b300`: `lea ebx,[0xfc29c0]` (`0x43b381`), `inc`/`dec dword ptr 
 
 Gold/GoldDE `0x43ed70`: 35 MMX instructions (no `emms`), `push ebp` inside `ebp` frame (`ebp` = weight ptr/column counter). Single block with `align 16` before both loops; 18% -> `RELOC`; `NOASM` prior C.
 
-## d3_RenderSortedTrianglesHW
+## DrawPolys_D3D
 
 Gold/GoldDE `0x43a7d0`: 6 plain vertex copies (`0x43aa6b`...) and 3 clipped (`0x43ae05`/`aebf`/`af2b`, overlapping `fdiv` with integer moves) + fan-vertex block copy (`0x43ae78`). Inline `d3_EmitVertex` + macro `D3_EMIT_CLIPPED_VERTEX` (shares caller `vertex` stack slot); 60% -> `RELOC`.
+
+The clipped-vertex copy preserves 11 instructions from German base v1.01
+(`0x005A55F9`) in both Gold DirectDraw clients (`0x0043AE81`), including
+LEA scaling, the masked byte count and three REP MOVS operations. The base
+debug catalog supplies the function name.
 
 ## int 3 checks
 

@@ -166,7 +166,7 @@
       "calls": [
         "d3_TraceTerrainSegment",
         "d3_CreateSceneModelObject",
-        "d3_SetNodePosition"
+        "d3_SetObjectPosition"
       ],
       "returns": "1",
       "doc": "The ball catches up with the game clock: the step function runs one integration substep under gravity and drag for every tick from +0x60 to gm_GameTicks (0x006b7fac), stopping early at a terrain hit, so one call can move the ball many steps or none. The model is then placed at the new position.",

@@ -362,7 +362,7 @@ extern char d2_CombatUnitCardFormId[];
 void d3_TransformPoint(char*, char*, float*);
 void d3_GridPointToWorld(char*, int, int, float*);
 #if !defined(REBREW_GOLD)
-void d3_VisitSceneObjects(char* scene, int node, int flags, void* callback, void* context);
+void d3_EnumObjectsUniverse(char* scene, int node, int flags, void* callback, void* context);
 #endif
 char* d3_CreateSceneModelObject(int parent, float* pos, float* dir, char* name);
 int d3_CreateObjectAnimation(char* obj, Flags4cf450 fl, int n, Ent4cf450* ents);
@@ -438,7 +438,7 @@ int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue,
 void d2_PositionControl(int x, int y, int slot);
 int d2_LoadForm(int, int, char*);
 void d3_ChangeObjectTransparency(char*, char*, V43a3f0);
-void d3_SetObjectEulerRotation(char*, int, float, int);
+void d3_SetObjectAngleDirect(char*, int, float, int);
 void d2_SetClipRect(int, int, int, int);
 char d3sm_RaycastScreenPoint(int, int, int, int*, int*);
 void d2_AddDisplayCounter(int key, int amt);
@@ -461,11 +461,11 @@ int sb_LoadSampleBank(char*, int);
 unsigned short* gm_StartFilteredEntitySearch(int, ...);
 int d3_AcquireModel(char*, char*);
 void cm_StepCommandQueue(void);
-void d3_TraverseSceneObjects(int, int, int, int);
+void d3_EnumObjectsUniverseNoUserData(int, int, int, int);
 void gm_ShuffleBytes(unsigned char, unsigned char*);
 OBJECT_INSTANCE* gm_FindRecordById(int);
 int d3_LoadObjectFile(char* path, void* stream, char* parent);
-void d3_SetNodePosition(int, void*);
+void d3_SetObjectPosition(int, void*);
 void d3sm_Rebuild(int, int);
 int gm_GetBuildingTechEffect(int, int, int);
 int gm_CheckEntityType(void*);
@@ -473,7 +473,7 @@ void d3_ReleaseModelIfUsed(int);
 void d2_SetMouseTooltip(char*);
 extern int ch_FindWalkableCell(void*, float*, float*, int, int, int*, int*, int, int);
 extern int d3_TransformDirection(void*, float*, float*);
-extern void d3_SetObjectRotation(void*, float*);
+extern void d3_SetObjectAngle(void*, float*);
 unsigned short gm_RandomMod(int);
 char* evt_LoadGfxScript(char*);
 int gm_AccumulateTyped2(char* entity);
@@ -2049,7 +2049,7 @@ void cut_UpdateCombatEffects(void)
 						if (0.08 < fabs(v)) {
 							rot = v * 0.25;
 							s = *(char**) (o + 0x34);
-							d3_SetObjectEulerRotation(
+							d3_SetObjectAngleDirect(
 								s,
 								*(int*) (s + 0x84),
 								rot + *(float*) (s + 0x88),
@@ -3402,7 +3402,7 @@ void d3_CollectCombatArenaMarkers(void)
 
 	handle = d3_ActiveScene;
 	*&cut_CombatUnitCount = 0;
-	d3_VisitSceneObjects((char*) handle, 0, 0x100, (void*) d3_SpawnCombatFlagObjects, 0);
+	d3_EnumObjectsUniverse((char*) handle, 0, 0x100, (void*) d3_SpawnCombatFlagObjects, 0);
 }
 
 /* --- gm_FindFirstFreeDuelistSlot.c --- */
@@ -3779,7 +3779,7 @@ void cut_SetupBattleArena(COMBAT_CUTSCENE_DLG* arg)
 			}
 		}
 	}
-	d3_TraverseSceneObjects(*&d3_ActiveScene, 0, 0xc0, ((int) cut_ClearBuildingPickMask));
+	d3_EnumObjectsUniverseNoUserData(*&d3_ActiveScene, 0, 0xc0, ((int) cut_ClearBuildingPickMask));
 	base = (BUILDING_PROTOTYPE*) *&d3_ActiveScene;
 	pp = (int**) &hud_State.ch_ContextCharacters;
 	for (i = 0x20; i != 0; i--) {
@@ -3844,7 +3844,7 @@ void cut_SetupBattleArena(COMBAT_CUTSCENE_DLG* arg)
 						sprintf(buf, "%s*ob_KARREN_GROSS_KAMPF.ogr", d3_GroupsPath);
 					}
 					e = d3_LoadObjectFile(buf, 0, 0);
-					d3_SetNodePosition(e, cart_spawn_position);
+					d3_SetObjectPosition(e, cart_spawn_position);
 					*(int*) (e + SCENE_ENTITY_OFF) = ent;
 					k = 0;
 					cp = ids;
@@ -4024,7 +4024,7 @@ void cut_PlaceCombatTeamAtDummies(int* arr, int teamTag)
 			rotation[2] = 0.0f;
 			d3_TransformDirection(dummy, d3_UnitAxisVectors, direction);
 			rotation[1] = d3_SignedPlanarAngle(d3_UnitAxisVectors, direction);
-			d3_SetObjectRotation(*(void**) ((char*) ((ENTITY_SLOT*) actor)->character_instance.vp + 0x34), rotation);
+			d3_SetObjectAngle(*(void**) ((char*) ((ENTITY_SLOT*) actor)->character_instance.vp + 0x34), rotation);
 		}
 	}
 	return;
@@ -4362,7 +4362,7 @@ char* d3_FindNearestEscapeNode(ENTITY_SLOT* e)
 	res = 0;
 	best = 1000000.0f;
 	d3_CollectedNodeCount = 0;
-	d3_VisitSceneObjects(((char*) d3_ActiveScene), 0, 0xc0, d3_CollectEscapePointsCallback, list);
+	d3_EnumObjectsUniverse(((char*) d3_ActiveScene), 0, 0xc0, d3_CollectEscapePointsCallback, list);
 	c = *(char**) (e->character_instance.p + 0x34);
 	d3_TransformPoint(c, c + 0x4c, pos);
 	for (i = 0; i < d3_CollectedNodeCount; i++) {
@@ -4413,7 +4413,7 @@ char* d3_FindNearestEnemyWare(ENTITY_SLOT* e)
 	res = 0;
 	best = 1000000.0f;
 	d3_CollectedNodeCount = 0;
-	d3_VisitSceneObjects(((char*) d3_ActiveScene), 0, 0x40, d3_CollectEnemyWareNode, e);
+	d3_EnumObjectsUniverse(((char*) d3_ActiveScene), 0, 0x40, d3_CollectEnemyWareNode, e);
 	c = *(char**) (e->character_instance.p + 0x34);
 	d3_TransformPoint(c, c + 0x4c, pos);
 	for (i = 0; i < d3_CollectedNodeCount; i++) {
@@ -4468,7 +4468,7 @@ char* d3_FindNearestConquerNode(char* e)
 	res = 0;
 	i = 0;
 	d3_CollectedNodeCount = 0;
-	d3_VisitSceneObjects(((char*) d3_ActiveScene), 0, 0x40, d3_CollectConquerNode, e);
+	d3_EnumObjectsUniverse(((char*) d3_ActiveScene), 0, 0x40, d3_CollectConquerNode, e);
 	c = *(char**) (((ENTITY_SLOT*) e)->character_instance.p + 0x34);
 	d3_TransformPoint(c, c + 0x4c, pos);
 	for (; i < d3_CollectedNodeCount; i++) {

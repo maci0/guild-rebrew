@@ -211,11 +211,11 @@
       "event": "ready",
       "calls": [
         "d3_SelectSceneContext",
-        "d3_InitUniverse",
+        "d3_InflateUniverse",
         "d3_UpdateBuildingView",
         "d3_SetupInteriorScene",
-        "d3_SetNodePosition",
-        "d3_SetObjectRotation"
+        "d3_SetObjectPosition",
+        "d3_SetObjectAngle"
       ],
       "doc": "The player now sees the room. The building remembers the room id in its field +0x29.",
       "src": "d2_EnterObjektInterior:35"
@@ -431,7 +431,7 @@
         "d2_ClearStatusTextSlots",
         "evt_RequestScriptExit",
         "evt_WaitForScriptExit",
-        "d3_DeinitUniverse",
+        "d3_DeflateUniverse",
         "d3_SelectSceneContext",
         "gm_QueryEntities"
       ],

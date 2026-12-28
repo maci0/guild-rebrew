@@ -9,19 +9,19 @@
   "stateVar": "d3_FogEnabled",
   "sources": [
     {
-      "function": "d3_SetFog",
+      "function": "d3_SetFogMode",
       "module": "GOLDTL",
       "va": "0x00438920",
       "basis": "source"
     },
     {
-      "function": "d3_SetFogRange",
+      "function": "d3_CalculateFogValues",
       "module": "GOLDTL",
       "va": "0x00438840",
       "basis": "source"
     },
     {
-      "function": "d3_SetFog",
+      "function": "d3_SetFogMode",
       "module": "GOLD",
       "va": "0x0043a6f0",
       "basis": "source"
@@ -40,7 +40,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "The requested start or end differs from d3_FogStart or d3_FogEnd. d3_SetFogRange returns at once when both are equal."
+      "doc": "The requested start or end differs from d3_FogStart or d3_FogEnd. d3_CalculateFogValues returns at once when both are equal."
     },
     {
       "name": "end_before_cutoff",
@@ -54,7 +54,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "Gold only: hardware rendering is on (byte 0x00633450) and the device caps byte 0x00fe798d has bit 0x20. d3_SetFog does nothing otherwise. Always 1 in TL."
+      "doc": "Gold only: hardware rendering is on (byte 0x00633450) and the device caps byte 0x00fe798d has bit 0x20. d3_SetFogMode does nothing otherwise. Always 1 in TL."
     },
     {
       "name": "fog",
@@ -67,8 +67,8 @@
   "events": [
     {
       "id": "set-fog",
-      "label": "d3_SetFog(start, end, colour)",
-      "doc": "Scene setup or a script sets the fog range and colour (Gold: d3_SetFog)."
+      "label": "d3_SetFogMode(start, end, colour)",
+      "doc": "Scene setup or a script sets the fog range and colour (Gold: d3_SetFogMode)."
     }
   ],
   "initial": "off",
@@ -96,12 +96,12 @@
         "fog = 1"
       ],
       "calls": [
-        "d3_SetFogRange",
-        "d3_SetViewport",
-        "d3_InvalidateSceneRenderCache"
+        "d3_CalculateFogValues",
+        "d3_SetViewVolume",
+        "d3_InvalidateAll"
       ],
       "doc": "Fog is switched on. The current far plane is saved as the cutoff and moved to the fog end when that is nearer, the scene cache is dropped and (TL) render states 0x24 and 0x25 get the fog start and end.",
-      "src": "d3_SetFog:5"
+      "src": "d3_SetFogMode:5"
     },
     {
       "from": "on",
@@ -109,12 +109,12 @@
       "event": "set-fog",
       "guard": "gold_hw && start_lt_end",
       "calls": [
-        "d3_SetFogRange",
-        "d3_SetViewport",
-        "d3_InvalidateSceneRenderCache"
+        "d3_CalculateFogValues",
+        "d3_SetViewVolume",
+        "d3_InvalidateAll"
       ],
       "doc": "A new fog range while fog is on: when it changed, the far plane is compared with the saved cutoff (not the current far plane) and moved to the new fog end when that is nearer.",
-      "src": "d3_SetFogRange:12"
+      "src": "d3_CalculateFogValues:12"
     },
     {
       "from": "on",
@@ -125,10 +125,10 @@
         "fog = 0"
       ],
       "calls": [
-        "d3_SetViewport"
+        "d3_SetViewVolume"
       ],
       "doc": "Fog is switched off and the far plane is restored to the saved cutoff.",
-      "src": "d3_SetFog:17"
+      "src": "d3_SetFogMode:17"
     },
     {
       "from": "off",
@@ -136,7 +136,7 @@
       "event": "set-fog",
       "guard": "gold_hw && !start_lt_end",
       "doc": "An empty range while fog is off only records the scene fog values and colour.",
-      "src": "d3_SetFog:30"
+      "src": "d3_SetFogMode:30"
     },
     {
       "from": "*",
@@ -144,12 +144,12 @@
       "event": "set-fog",
       "guard": "!gold_hw",
       "doc": "Gold without hardware rendering or fog caps ignores the request.",
-      "src": "GOLD.d3_SetFog:5"
+      "src": "GOLD.d3_SetFogMode:5"
     }
   ],
   "notes": [
-    "The far plane change in d3_SetFogRange (d3_SetFogRange:19) and the scene cache invalidation (d3_SetFogRange:32) are skipped when the range equals the stored one (d3_SetFogRange:5).",
-    "The Gold d3_SetFog does not set render states 0x24 and 0x25; the TL d3_SetFog does (d3_SetFog:10-29).",
+    "The far plane change in d3_CalculateFogValues (d3_CalculateFogValues:19) and the scene cache invalidation (d3_CalculateFogValues:32) are skipped when the range equals the stored one (d3_CalculateFogValues:5).",
+    "The Gold d3_SetFogMode does not set render states 0x24 and 0x25; the TL d3_SetFogMode does (d3_SetFogMode:10-29).",
     "d3_SceneFogStart and d3_SceneFogEnd are stored in both branches; d3_FogColor is stored on every accepted call."
   ],
   "findings": []

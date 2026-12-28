@@ -493,7 +493,7 @@ char* gm_LookupEntityRecordById(int);
 int cm_SendRawEntityPacket(void*, int, char*);
 HE_ACTION* he_fn_Handlung(void);
 void d3_TransformPoint(char*, float*, float*);
-void d3_SetNodePosition(char*, int*);
+void d3_SetObjectPosition(char*, int*);
 
 char* d3_CreateSceneModelObject(int parent, float* pos, float* dir, char* name);
 
@@ -1694,7 +1694,7 @@ void he_ArrangeEntityMarkers(char* entity)
 		out[0] = (float) sin(angle) * t + pos[0];
 		out[1] = (hi - lo) * 0.5 + pos[1];
 		out[2] = (float) cos(angle) * t + pos[2];
-		d3_SetNodePosition((char*) slot->d, (int*) out);
+		d3_SetObjectPosition((char*) slot->d, (int*) out);
 	}
 }
 

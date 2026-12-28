@@ -264,8 +264,8 @@
       "to": "held",
       "guard": "keep",
       "calls": [
-        "d3_SetNodePosition",
-        "d3_SetObjectRotation"
+        "d3_SetObjectPosition",
+        "d3_SetObjectAngle"
       ],
       "src": "0x00433757",
       "doc": "The object stays at the end point with its path kept, so the movement can be reused."
@@ -274,8 +274,8 @@
       "from": "finish",
       "to": "freed",
       "calls": [
-        "d3_SetNodePosition",
-        "d3_SetObjectRotation",
+        "d3_SetObjectPosition",
+        "d3_SetObjectAngle",
         "d3_FreeObjectAnimation"
       ],
       "src": "0x004336f5",

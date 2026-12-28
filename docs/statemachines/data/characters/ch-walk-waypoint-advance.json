@@ -290,7 +290,7 @@
       ],
       "calls": [
         "m_FreeTracked",
-        "d3_SetNodePosition",
+        "d3_SetObjectPosition",
         "ch_PlaceOnGround",
         "ch_FinishAni",
         "ch_RemoveQueueEntry"

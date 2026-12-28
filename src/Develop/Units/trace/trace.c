@@ -26,7 +26,7 @@ typedef struct VAL_OBJ {
 	void* f080;
 } CH_ACTOR_VALIDATE_OBJ;
 
-void d3_VisitSceneObjects(int scene, int node, int flags, int callback, int context);
+void d3_EnumObjectsUniverse(int scene, int node, int flags, int callback, int context);
 #endif
 
 char* err_TraceGuardHeadStr = "*bRaIn DeaD%&";
@@ -467,7 +467,7 @@ char d3_MeshVisitNoopCallback(void)
 
 void d3_VisitSceneMeshesNoop(void)
 {
-	d3_VisitSceneObjects(d3_ActiveScene, 0, 0x40, (int) d3_MeshVisitNoopCallback, 0);
+	d3_EnumObjectsUniverse(d3_ActiveScene, 0, 0x40, (int) d3_MeshVisitNoopCallback, 0);
 }
 
 /* ADDRESS: GOLDTL 0x0042e3f0 */

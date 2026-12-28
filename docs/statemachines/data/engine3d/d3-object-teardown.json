@@ -5,11 +5,11 @@
   "parent": "map-engine3d-objects",
   "subsystem": "engine3d",
   "kind": "lifecycle",
-  "summary": "How a 3D scene object leaves the scene tree. Mask 2 of flags0 marks a linked object. d3_UnlinkObject takes it out of its parent's child list, d3_DestroyObject unlinks and then disposes it. Helpers in the same file release what it owns: the draw data with its model parts, textures and animations, and the four auxiliary slots.",
+  "summary": "How a 3D scene object leaves the scene tree. Mask 2 of flags0 marks a linked object. d3_EntangleObject takes it out of its parent's child list, d3_DestroyObject unlinks and then disposes it. Helpers in the same file release what it owns: the draw data with its model parts, textures and animations, and the four auxiliary slots.",
   "stateVar": "object->flags0 & 2",
   "sources": [
     {
-      "function": "d3_UnlinkObject",
+      "function": "d3_EntangleObject",
       "module": "GOLDTL",
       "va": "0x0043a0a0",
       "basis": "source"
@@ -21,19 +21,19 @@
       "basis": "source"
     },
     {
-      "function": "d3_RemoveObjectFromList",
+      "function": "d3_UnregisterObject",
       "module": "GOLDTL",
       "va": "0x00439b30",
       "basis": "source"
     },
     {
-      "function": "d3_CleanupObjectDrawData",
+      "function": "FreeObjectMemory",
       "module": "GOLDTL",
       "va": "0x00439d80",
       "basis": "source"
     },
     {
-      "function": "d3_ReleaseObjectResources",
+      "function": "FreeOneLOD",
       "module": "GOLDTL",
       "va": "0x00439c90",
       "basis": "source"
@@ -71,17 +71,17 @@
   "events": [
     {
       "id": "unlink",
-      "label": "d3_UnlinkObject()",
+      "label": "d3_EntangleObject()",
       "doc": "The object is taken out of its parent's child list."
     },
     {
       "id": "remove-from-list",
-      "label": "d3_RemoveObjectFromList()",
+      "label": "d3_UnregisterObject()",
       "doc": "The object is taken out of a doubly linked list without touching the parent."
     },
     {
       "id": "cleanup-draw",
-      "label": "d3_CleanupObjectDrawData()",
+      "label": "FreeObjectMemory()",
       "doc": "The object's draw data is released."
     },
     {
@@ -102,7 +102,7 @@
       "id": "detached",
       "label": "Detached",
       "value": "!(flags0 & 2)",
-      "doc": "The object exists but belongs to no tree. d3_UnlinkObject clears the parent and sibling pointers; d3_RemoveObjectFromList only clears mask 2 and leaves them set."
+      "doc": "The object exists but belongs to no tree. d3_EntangleObject clears the parent and sibling pointers; d3_UnregisterObject only clears mask 2 and leaves them set."
     },
     {
       "id": "destroyed",
@@ -117,7 +117,7 @@
       "to": "detached",
       "event": "unlink",
       "doc": "The siblings are joined around the object. If it was the first child, the parent's child pointer moves to the next sibling.",
-      "src": "d3_UnlinkObject:1"
+      "src": "d3_EntangleObject:1"
     },
     {
       "from": "linked",
@@ -127,7 +127,7 @@
         "camera_cleared = is_camera"
       ],
       "doc": "For object kinds 1 to 8 the neighbours are joined; other kinds only lose mask 2. If the removed object is the active camera, the engine is left without a camera. The object's own sibling pointers are not cleared.",
-      "src": "d3_RemoveObjectFromList:1"
+      "src": "d3_UnregisterObject:1"
     },
     {
       "from": "linked",
@@ -137,11 +137,11 @@
         "has_draw = 0"
       ],
       "calls": [
-        "d3_ReleaseObjectResources",
+        "FreeOneLOD",
         "m_FreeTracked"
       ],
       "doc": "The model parts are released: transparency reset, textures and animations given back, model released. The object stays in the tree without anything to draw.",
-      "src": "d3_CleanupObjectDrawData:1"
+      "src": "FreeObjectMemory:1"
     },
     {
       "from": "detached",
@@ -151,18 +151,18 @@
         "has_draw = 0"
       ],
       "calls": [
-        "d3_ReleaseObjectResources",
+        "FreeOneLOD",
         "m_FreeTracked"
       ],
       "doc": "The draw data of an already detached object is released.",
-      "src": "d3_CleanupObjectDrawData:1"
+      "src": "FreeObjectMemory:1"
     },
     {
       "from": "linked",
       "to": "destroyed",
       "event": "destroy",
       "calls": [
-        "d3_UnlinkObject",
+        "d3_EntangleObject",
         "d3_DisposeObject"
       ],
       "doc": "The object is unlinked and disposed in one call, which returns 1.",
@@ -173,21 +173,21 @@
       "to": "destroyed",
       "event": "destroy",
       "calls": [
-        "d3_UnlinkObject",
+        "d3_EntangleObject",
         "d3_DisposeObject"
       ],
-      "doc": "A detached object is disposed. The unlink step runs again: harmless on pointers cleared by d3_UnlinkObject, but after d3_RemoveObjectFromList the old sibling pointers are still set and are written through again.",
+      "doc": "A detached object is disposed. The unlink step runs again: harmless on pointers cleared by d3_EntangleObject, but after d3_UnregisterObject the old sibling pointers are still set and are written through again.",
       "src": "d3_DestroyObject:4"
     }
   ],
   "notes": [
     "d3_DestroyObject on a null pointer returns 0 and does nothing (d3_DestroyObject:12).",
-    "d3_UnlinkObject reads object->eltern (parent) only when the object has no previous sibling. A root object always has one: d3_RegisterSceneObject (GOLDTL 0x00439aa0, RELOC) links every object of nonzero kind between the scene sentinels, so the parent is read only for children attached by d3_AttachSceneNode, which have one. d3_UnlinkObject has three callers (0x00442bea d3_DestroyObject, 0x004459fd d3_ReparentObject, 0x00448aae SaveGroup); the last two attach the object again at once. A null parent is therefore dereferenced only when an object is destroyed twice, or for a kind 0 object created without a parent, which d3_RegisterSceneObject does not link; whether any caller creates and destroys such an object was not checked.",
-    "d3_ReleaseObjectResources (TL builds) per model part: if the part's alpha byte +0x49c is below 0xff or bit 0 of +0x49e is set, transparency is reset to opaque first. Then the per-material texture array, the model (through its function pointer at +0x1ec) and three animation slots at +0x390 are released.",
-    "d3_CleanupObjectDrawData releases teile_anzahl parts and then always the part at index 3. Gold calls d3_ReleaseObjectResources instead.",
+    "d3_EntangleObject reads object->eltern (parent) only when the object has no previous sibling. A root object always has one: d3_RegisterObject (GOLDTL 0x00439aa0, RELOC) links every object of nonzero kind between the scene sentinels, so the parent is read only for children attached by d3_AddSubObject, which have one. d3_EntangleObject has three callers (0x00442bea d3_DestroyObject, 0x004459fd d3_ReparentObject, 0x00448aae SaveGroup); the last two attach the object again at once. A null parent is therefore dereferenced only when an object is destroyed twice, or for a kind 0 object created without a parent, which d3_RegisterObject does not link; whether any caller creates and destroys such an object was not checked.",
+    "FreeOneLOD (TL builds) per model part: if the part's alpha byte +0x49c is below 0xff or bit 0 of +0x49e is set, transparency is reset to opaque first. Then the per-material texture array, the model (through its function pointer at +0x1ec) and three animation slots at +0x390 are released.",
+    "FreeObjectMemory releases teile_anzahl parts and then always the part at index 3. Gold calls FreeOneLOD instead.",
     "d3_CleanupObjectAuxSlots releases the four zusatz (extra) slots when zusatz_flag is set. It does not change the link state.",
     "d3_DisposeObject (GoldTL 0x004398d0) is not covered by this machine.",
-    "The Gold only function d3_ClipVertexList in this file (GOLD 0x00439c90, 871 bytes) was scanned natively. Its only global accesses are the vertex counts 0x00633458 (input) and 0x00633454 (output); both callers, at 0x0043ad6e and 0x0043b1c7, store 3 into the input count before each call and read the output count afterwards. The clipped vertices go to one of two 0x200 byte buffers from 0x00fc4c60. No value persists between calls, so it is not modelled; its clipping arithmetic was not compared with the C.",
-    "d3_DestroyObject: GOLD 0x00447190, GOLDDE 0x00447190, GOLDTL 0x00442be0 and GOLDDETL 0x0043b030. d3_ReleaseObjectResources: GOLD 0x0043cc90, GOLDDE 0x0043cc90, GOLDTL 0x00439c90 and GOLDDETL 0x00432ba0."
+    "The Gold only function ClipPoly2ArbPlanes in this file (GOLD 0x00439c90, 871 bytes) was scanned natively. Its only global accesses are the vertex counts 0x00633458 (input) and 0x00633454 (output); both callers, at 0x0043ad6e and 0x0043b1c7, store 3 into the input count before each call and read the output count afterwards. The clipped vertices go to one of two 0x200 byte buffers from 0x00fc4c60. No value persists between calls, so it is not modelled; its clipping arithmetic was not compared with the C.",
+    "d3_DestroyObject: GOLD 0x00447190, GOLDDE 0x00447190, GOLDTL 0x00442be0 and GOLDDETL 0x0043b030. FreeOneLOD: GOLD 0x0043cc90, GOLDDE 0x0043cc90, GOLDTL 0x00439c90 and GOLDDETL 0x00432ba0."
   ]
 }

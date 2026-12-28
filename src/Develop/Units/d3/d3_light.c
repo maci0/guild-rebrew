@@ -191,12 +191,12 @@ typedef struct D3_LIGHT_QUERY_d3_UpdateAnimatedObjectLighting {
 extern unsigned char d3_HardwareRendering;
 void d3_BuildViewMatrix(char* source, char* view, int flags, float* out);
 void d3_TransformPointToRef(char*, char*, float*, float*);
-int d3_TraverseSceneObjects(int, int, int, int);
+int d3_EnumObjectsUniverseNoUserData(int, int, int, int);
 void d3_RestoreItemStates(struct Context* context);
 void d3_ApplyLightFlicker();
-char* d3_SelectObjectLod(char* object);
+char* d3_GetActiveLOD(char* object);
 void d3_TransformDirectionToView(char* o, char* ref, D3_LIGHT_VEC3* v, D3_LIGHT_VEC3* out);
-char d3_VisitSceneObjects(char* scene, char* node, unsigned int flags, char (*callback)(char*, void*), void* context);
+char d3_EnumObjectsUniverse(char* scene, char* node, unsigned int flags, char (*callback)(char*, void*), void* context);
 void d3_TransformMorphNormalsToView(char* object, char* mesh, char* morph_frame);
 char d3_FreeObjectLightNodes(char* obj, int id);
 #else
@@ -307,7 +307,7 @@ typedef struct {
 
 typedef int(__stdcall* D3D8_SET_LIGHT_FN)(D3D_DEVICE_VIEW*, int, D3_D3DLIGHT8*);
 
-void d3_VisitSceneObjects(int scene, int node, int flags, void* callback, int context);
+void d3_EnumObjectsUniverse(int scene, int node, int flags, void* callback, int context);
 void d3_TransformDirectionToRef(char* o, char* a, float* v, char* m);
 void d3_TransformPointToRef(char* o, char* a, char* v, char* m);
 void __stdcall D3DXVec3TransformCoord(D3_D3DLIGHT_VEC3*, D3_D3DLIGHT_VEC3*, float*);
@@ -841,8 +841,8 @@ char d3_UpdateChildObjectLightCallback(char* light, char* obj)
 /* ADDRESS: GOLDDE 0x00452e10 */
 void d3_UpdateSceneOverlayObjects(void)
 {
-	d3_TraverseSceneObjects(d3_ActiveScene, 0, 4, (int) d3_RestoreItemStates);
-	d3_TraverseSceneObjects(d3_ActiveScene, 0, 4, (int) d3_ApplyLightFlicker);
+	d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 4, (int) d3_RestoreItemStates);
+	d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 4, (int) d3_ApplyLightFlicker);
 }
 
 /* Frees the light node with the given id from the object's list at
@@ -898,7 +898,7 @@ void d3_UpdateObjectLodAndLighting(char* o)
 
 	len = 0.0f;
 	if (*(int*) (o + 0x1cc) == 0) {
-		*(char**) (o + 0x1cc) = d3_SelectObjectLod(o);
+		*(char**) (o + 0x1cc) = d3_GetActiveLOD(o);
 		if (*(int*) (o + 0x1cc) == 0) {
 			return;
 		}
@@ -911,7 +911,7 @@ void d3_UpdateObjectLodAndLighting(char* o)
 	}
 	*(float*) (o + 0x1e4) = len * len;
 	if (o[0x210] & 4) {
-		d3_UpdateObjectLodMesh(o);
+		d3_FillCameCoordObject(o);
 	}
 	if (o[0x210] & 0x20) {
 		rec = *(char**) (o + 0x1cc);
@@ -1063,7 +1063,7 @@ char d3_UpdateObjectLighting(char* o)
 	float s;
 
 	if (*(int*) (o + 0x1cc) == 0) {
-		*(char**) (o + 0x1cc) = d3_SelectObjectLod(o);
+		*(char**) (o + 0x1cc) = d3_GetActiveLOD(o);
 	}
 	mesh = *(char**) (o + 0x1cc);
 	if (mesh == 0 || (o[0x212] & 2)) {
@@ -1084,11 +1084,11 @@ char d3_UpdateObjectLighting(char* o)
 	q.list = 0;
 	q.ref = o;
 	q.flag = ((unsigned char) o[0x210] >> 5) & 1;
-	d3_VisitSceneObjects(*(char**) (o + 0x208), 0, 10, (char (*)(char*, void*)) d3_CollectAffectingLights, &q);
+	d3_EnumObjectsUniverse(*(char**) (o + 0x208), 0, 10, (char (*)(char*, void*)) d3_CollectAffectingLights, &q);
 	if (q.count > 0) {
 		q.list = m_alloc(q.count * 4, "d3_light:cache");
 		q.count = 0;
-		d3_VisitSceneObjects(*(char**) (o + 0x208), 0, 10, (char (*)(char*, void*)) d3_CollectAffectingLights, &q);
+		d3_EnumObjectsUniverse(*(char**) (o + 0x208), 0, 10, (char (*)(char*, void*)) d3_CollectAffectingLights, &q);
 		d3_AccumulateObjectLights(o, &q);
 		m_FreeTracked(q.list);
 		q.list = 0;
@@ -1131,7 +1131,7 @@ char d3_UpdateObjectLighting(char* o)
 		}
 	}
 	((void (*)(char*, char*, int, unsigned int)) d3_ApplyMaterialVertexColors)(o, mesh, 0, color.u);
-	d3_VisitSceneObjects(*(char**) (o + 0x208), 0, 4, (char (*)(char*, void*)) d3_UpdateChildObjectLightCallback, o);
+	d3_EnumObjectsUniverse(*(char**) (o + 0x208), 0, 4, (char (*)(char*, void*)) d3_UpdateChildObjectLightCallback, o);
 	d3_MorphLightRadius = 0.0f;
 	o[0x210] |= 4;
 	*(int*) (o + 0x44) = gm_GameTicks;
@@ -1144,7 +1144,7 @@ char d3_UpdateObjectLighting(char* o)
 void d3_UpdateObjectHierarchyLighting(char* a)
 {
 	if (a != 0) {
-		d3_TraverseSceneObjects(*(int*) (a + 0x208), (int) a, 0x240, (int) d3_UpdateObjectLighting);
+		d3_EnumObjectsUniverseNoUserData(*(int*) (a + 0x208), (int) a, 0x240, (int) d3_UpdateObjectLighting);
 	}
 }
 
@@ -1166,7 +1166,7 @@ void d3_UpdateAnimatedObjectLighting(char* object, char* morph_frame)
 		return;
 	}
 	if (*(char**) (object + 0x1cc) == 0) {
-		*(char**) (object + 0x1cc) = d3_SelectObjectLod(object);
+		*(char**) (object + 0x1cc) = d3_GetActiveLOD(object);
 		if (*(char**) (object + 0x1cc) == 0) {
 			return;
 		}
@@ -1193,7 +1193,7 @@ void d3_UpdateAnimatedObjectLighting(char* object, char* morph_frame)
 	query.list = 0;
 	query.ref = object;
 	query.flag = ((unsigned char) object[0x210] >> 5) & 1;
-	d3_VisitSceneObjects(
+	d3_EnumObjectsUniverse(
 		*(char**) (object + 0x208),
 		0,
 		0xe,
@@ -1203,7 +1203,7 @@ void d3_UpdateAnimatedObjectLighting(char* object, char* morph_frame)
 	if (query.count > 0) {
 		query.list = m_alloc(query.count * sizeof(char*), "d3_light:cache");
 		query.count = 0;
-		d3_VisitSceneObjects(
+		d3_EnumObjectsUniverse(
 			*(char**) (object + 0x208),
 			0,
 			0xe,
@@ -1269,11 +1269,11 @@ void UpdateSceneLighting(unsigned char mode)
 		}
 	}
 	else if (mode > 1) {
-		d3_TraverseSceneObjects((int) d3_ActiveScene, 0, 0x40, (int) d3_UpdateObjectLighting);
+		d3_EnumObjectsUniverseNoUserData((int) d3_ActiveScene, 0, 0x40, (int) d3_UpdateObjectLighting);
 		goto lDone;
 	}
 
-	d3_VisitSceneObjects(
+	d3_EnumObjectsUniverse(
 		(char*) d3_ActiveScene,
 		(char*) 0,
 		2,
@@ -1489,7 +1489,7 @@ void d3_CollectSceneRenderLists(int ctx, unsigned char mask)
 	d3_ShadowLightCount = 0;
 	d3_PointLightCount = 0;
 	d3_DirLightCount = 0;
-	d3_VisitSceneObjects(d3_ActiveScene, 0, (mask << 4) | 0x4e, d3_ClassifySceneRenderNode, ctx);
+	d3_EnumObjectsUniverse(d3_ActiveScene, 0, (mask << 4) | 0x4e, d3_ClassifySceneRenderNode, ctx);
 }
 
 /* ADDRESS: GOLDTL 0x00450d40 */

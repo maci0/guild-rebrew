@@ -88,7 +88,7 @@
     {
       "id": "free",
       "label": "scene or object teardown",
-      "doc": "d3_ClearSceneState, d3_ResetScene and d3_Shutdown free the scene table; d3_DisposeObject frees the object table."
+      "doc": "d3_ClearSceneState, d3_ResetScene and d3_Close free the scene table; d3_DisposeObject frees the object table."
     }
   ],
   "initial": "none",

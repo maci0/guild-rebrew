@@ -4507,37 +4507,37 @@
   {
     "va": 4393696,
     "size": 45,
-    "name": "fcn.00430ae0"
+    "name": "d3_GetNextObject"
   },
   {
     "va": 4393744,
     "size": 224,
-    "name": "fcn.00430b10"
+    "name": "enumcheck"
   },
   {
     "va": 4393968,
     "size": 288,
-    "name": "fcn.00430bf0"
+    "name": "d3_EnumObjectsUniverse"
   },
   {
     "va": 4394256,
     "size": 256,
-    "name": "fcn.00430d10"
+    "name": "d3_EnumObjectsUniverseNoUserData"
   },
   {
     "va": 4394512,
     "size": 796,
-    "name": "fcn.00430e10"
+    "name": "SetupClippingPlanes"
   },
   {
     "va": 4395312,
     "size": 544,
-    "name": "fcn.00431130"
+    "name": "d3_IsBBoxVisible"
   },
   {
     "va": 4395856,
     "size": 364,
-    "name": "fcn.00431350"
+    "name": "d3_UpdateObjectMatrices"
   },
   {
     "va": 4396224,
@@ -4547,7 +4547,7 @@
   {
     "va": 4396336,
     "size": 368,
-    "name": "fcn.00431530"
+    "name": "d3_GetActiveLOD"
   },
   {
     "va": 4396704,
@@ -4562,42 +4562,42 @@
   {
     "va": 4397712,
     "size": 215,
-    "name": "fcn.00431a90"
+    "name": "d3_CalculateFogValues"
   },
   {
     "va": 4397936,
     "size": 240,
-    "name": "fcn.00431b70"
+    "name": "d3_SetFogMode"
   },
   {
     "va": 4398176,
     "size": 52,
-    "name": "fcn.00431c60"
+    "name": "InvalidateObject"
   },
   {
     "va": 4398240,
     "size": 41,
-    "name": "fcn.00431ca0"
+    "name": "d3_InvalidateObject"
   },
   {
     "va": 4398288,
     "size": 74,
-    "name": "fcn.00431cd0"
+    "name": "d3_InvalidateAll"
   },
   {
     "va": 4398368,
     "size": 83,
-    "name": "fcn.00431d20"
+    "name": "d3_SetObjectPosition"
   },
   {
     "va": 4398464,
     "size": 46,
-    "name": "fcn.00431d80"
+    "name": "d3_SetObjectPositionDirect"
   },
   {
     "va": 4398512,
     "size": 64,
-    "name": "fcn.00431db0",
+    "name": "d3_SetObjectPostCenter",
     "extent_history": [
       {
         "old_size": 112,
@@ -4611,17 +4611,17 @@
   {
     "va": 4398576,
     "size": 192,
-    "name": "fcn.00431df0"
+    "name": "d3_SetObjectAngle"
   },
   {
     "va": 4398768,
     "size": 46,
-    "name": "fcn.00431eb0"
+    "name": "d3_SetObjectAngleDirect"
   },
   {
     "va": 4398816,
     "size": 544,
-    "name": "fcn.00431ee0",
+    "name": "d3_SetViewVolume",
     "extent_history": [
       {
         "old_size": 640,
@@ -4640,7 +4640,7 @@
   {
     "va": 4400032,
     "size": 505,
-    "name": "fcn.004323a0"
+    "name": "d3_Close"
   },
   {
     "va": 4400544,
@@ -4655,7 +4655,7 @@
   {
     "va": 4401008,
     "size": 100,
-    "name": "fcn.00432770"
+    "name": "d3_ClearObject"
   },
   {
     "va": 4401120,
@@ -4665,22 +4665,22 @@
   {
     "va": 4401584,
     "size": 144,
-    "name": "fcn.004329b0"
+    "name": "d3_RegisterObject"
   },
   {
     "va": 4401728,
     "size": 112,
-    "name": "fcn.00432a40"
+    "name": "d3_UnregisterObject"
   },
   {
     "va": 4401840,
     "size": 87,
-    "name": "fcn.00432ab0"
+    "name": "d3_AddNextObject"
   },
   {
     "va": 4401936,
     "size": 96,
-    "name": "fcn.00432b10"
+    "name": "d3_AddSubObject"
   },
   {
     "va": 4402032,
@@ -4690,12 +4690,12 @@
   {
     "va": 4402080,
     "size": 228,
-    "name": "fcn.00432ba0"
+    "name": "FreeOneLOD"
   },
   {
     "va": 4402320,
     "size": 137,
-    "name": "fcn.00432c90"
+    "name": "FreeObjectMemory"
   },
   {
     "va": 4402464,
@@ -4705,17 +4705,17 @@
   {
     "va": 4402560,
     "size": 302,
-    "name": "fcn.00432d80"
+    "name": "ResetObject"
   },
   {
     "va": 4402864,
     "size": 244,
-    "name": "fcn.00432eb0"
+    "name": "AddObjectDrawData"
   },
   {
     "va": 4403120,
     "size": 154,
-    "name": "fcn.00432fb0"
+    "name": "d3_EntangleObject"
   },
   {
     "va": 4403280,
@@ -4730,32 +4730,32 @@
   {
     "va": 4404304,
     "size": 89,
-    "name": "fcn.00433450"
+    "name": "ChangeTreeTransparencyHelper"
   },
   {
     "va": 4404400,
     "size": 40,
-    "name": "fcn.004334b0"
+    "name": "d3_ChangeObjectTreeTransparency"
   },
   {
     "va": 4404448,
     "size": 256,
-    "name": "fcn.004334e0"
+    "name": "d3_LinkSubObject2Dummy"
   },
   {
     "va": 4404704,
     "size": 416,
-    "name": "fcn.004335e0"
+    "name": "d3_GetObjectRadius"
   },
   {
     "va": 4405120,
     "size": 112,
-    "name": "fcn.00433780"
+    "name": "d3_DeflateUniverse"
   },
   {
     "va": 4405232,
     "size": 150,
-    "name": "fcn.004337f0"
+    "name": "d3_InflateUniverse"
   },
   {
     "va": 4405392,
@@ -4803,17 +4803,17 @@
   {
     "va": 4405984,
     "size": 1089,
-    "name": "fcn.00433ae0"
+    "name": "d3_Draw"
   },
   {
     "va": 4407088,
     "size": 424,
-    "name": "fcn.00433f30"
+    "name": "d3_Advance"
   },
   {
     "va": 4407520,
     "size": 59,
-    "name": "fcn.004340e0"
+    "name": "d3_ElementalDraw"
   },
   {
     "va": 4407584,

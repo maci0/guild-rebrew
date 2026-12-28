@@ -59,6 +59,8 @@ base addresses distinct in the evidence record.
 
 Keep the nonstandard spellings in `d3_mirror.c`, including
 `CalcConvexHullGiftWrap`, `CreateClippingPlanes4Texture` and `mirror_func`.
+The engine uses the same rule for `enumcheck`, `DrawPolys_D3D`,
+`ClipPoly2ArbPlanes` and `d3_ElementalDraw`.
 
 Use CRT headers for library functions. A private runtime helper's identity does
 not make it a game routine or prove a selected archive provider.
@@ -98,6 +100,11 @@ Use `rebrew source rename` with the target-qualified `MODULE.0xVA` identity wher
 spelling is ambiguous. Preview scope, providers, callers and linker anchors;
 apply the reviewed digest, then verify affected targets. Naming does not earn a
 byte verdict. [Source layout](source-layout.md) owns placement guidance.
+
+Keep the current identifier when its rename changes the raw link. Record the
+attested spelling, backing storage or definition, and the observed drift in
+the subsystem's source layout. Uninitialized external definitions can move
+when their MSVC COMMON symbols are renamed.
 
 Recheck the current managed binding in `rebrew-functions.toml` before using a
 recorded name or address.

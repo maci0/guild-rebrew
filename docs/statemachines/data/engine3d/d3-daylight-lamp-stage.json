@@ -84,7 +84,7 @@
       "event": "phase-change",
       "guard": "lit_context",
       "calls": [
-        "d3_VisitSceneObjects",
+        "d3_EnumObjectsUniverse",
         "d3_ToggleSceneObjFlag"
       ],
       "doc": "First phase change of the cycle: lamps and fires get a positive random rate. Whether positive means fading out (morning) or in is not established from this code.",
@@ -96,7 +96,7 @@
       "event": "phase-change",
       "guard": "lit_context && phase >= 3",
       "calls": [
-        "d3_VisitSceneObjects",
+        "d3_EnumObjectsUniverse",
         "d3_ToggleSceneObjFlag"
       ],
       "doc": "The day has passed its midpoint: the same nodes get a negative random rate, opposite to the morning change.",

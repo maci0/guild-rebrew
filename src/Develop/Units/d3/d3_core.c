@@ -46,8 +46,8 @@ struct D3_ANIM_FRAME {
 };
 /* SIZE 0xc0 */
 
-void d3_SetNodePosition(char* p, int* v);
-void d3_SetObjectRotation(char* o, int* v);
+void d3_SetObjectPosition(char* p, int* v);
+void d3_SetObjectAngle(char* o, int* v);
 
 /* ADDRESS: GOLD 0x004315c0 */
 /* ADDRESS: GOLDTL 0x004311a0 */
@@ -74,7 +74,7 @@ void d3_ApplyAnimDelta(char* node, char* anim, int from_frame, int to_frame, int
 		new_position[0] += *(float*) (node + 0x4c);
 		new_position[1] += *(float*) (node + 0x50);
 		new_position[2] += *(float*) (node + 0x54);
-		d3_SetNodePosition(node, (int*) new_position);
+		d3_SetObjectPosition(node, (int*) new_position);
 	}
 	if ((flags & 2) == 2) {
 		delta[0] = ((struct D3_ANIM_FRAME*) (*(D3_ANIM**) ((anim) + 0x68))->frame_data)[to_frame].rotation[0] -
@@ -86,7 +86,7 @@ void d3_ApplyAnimDelta(char* node, char* anim, int from_frame, int to_frame, int
 		delta[0] += *(float*) (node + 0x84);
 		delta[1] += *(float*) (node + 0x88);
 		delta[2] += *(float*) (node + 0x8c);
-		d3_SetObjectRotation(node, (int*) delta);
+		d3_SetObjectAngle(node, (int*) delta);
 	}
 }
 
@@ -172,7 +172,7 @@ void d3_AccumulateAnimDelta(char* node, char* an, int t, int key, int flags)
 		d[0] += *(float*) (node + 0x4c);
 		d[1] += *(float*) (node + 0x50);
 		d[2] += *(float*) (node + 0x54);
-		d3_SetNodePosition(node, (int*) d);
+		d3_SetObjectPosition(node, (int*) d);
 	}
 	((D3_BUILDING_ANIM_SLOT*) an)->f_c = key;
 	((D3_BUILDING_ANIM_SLOT*) an)->f_10 = t;
@@ -288,8 +288,8 @@ typedef struct PoseState {
 	Edge slots[3];
 } PoseState;
 
-/* forward decl removed: d3_SetNodePosition defined below */
-/* forward decl removed: d3_SetObjectRotation defined below */
+/* forward decl removed: d3_SetObjectPosition defined below */
+/* forward decl removed: d3_SetObjectAngle defined below */
 #if defined(REBREW_GOLDTL) || defined(REBREW_GOLD)
 int strcmp(const char* a, const char* b);
 #endif
@@ -480,8 +480,8 @@ void d3_UpdateObjectAnimPose(int obj)
 				}
 			}
 			if (k < pose[POSE_NAME_COUNT]) {
-				d3_SetNodePosition((char*) child, (int*) (pose + k * 0x58 + 0xb4));
-				d3_SetObjectRotation((char*) child, (int*) (pose + k * 0x58 + 0xc0));
+				d3_SetObjectPosition((char*) child, (int*) (pose + k * 0x58 + 0xb4));
+				d3_SetObjectAngle((char*) child, (int*) (pose + k * 0x58 + 0xc0));
 			}
 		}
 	}
@@ -499,8 +499,8 @@ void d3_UpdateObjectAnimPose(int obj)
 			for (child = *(int*) (obj + POSE_FIRST_CHILD); child != 0; child = *(int*) (child + POSE_NEXT_CHILD)) {
 				if (*(int*) (child + 0x1ec) != 0 &&
 					strcmp(rec[i].name, (char*) (*(int*) (child + 0x1ec) + 0xb4)) == 0) {
-					d3_SetNodePosition((char*) child, (int*) rec[i].target);
-					d3_SetObjectRotation((char*) child, (int*) q);
+					d3_SetObjectPosition((char*) child, (int*) rec[i].target);
+					d3_SetObjectAngle((char*) child, (int*) q);
 				}
 			}
 		}
@@ -779,7 +779,7 @@ void d3_ReadAnimFramePose(int unused, char* obj, int idx, int* a, int* b)
 void d3_CalculateAnimNormals(D3_ANIM*, D3_MESH*);
 struct D3_MESH_INTERFACE;
 struct D3_MESH_INTERFACE* d3_CreateObjectMesh(char*);
-void d3_InvalidateSubTreeFlags(int, int);
+void d3_InvalidateObject(int, int);
 void d3_FreeObjectAnimation(char*);
 
 /* ADDRESS: GOLD 0x004324e0 */
@@ -909,8 +909,8 @@ void d3_EvalAnimSlotPosition(
 );
 #endif
 
-/* forward decl removed: d3_SetNodePosition defined below */
-/* forward decl removed: d3_SetObjectRotation defined below */
+/* forward decl removed: d3_SetObjectPosition defined below */
+/* forward decl removed: d3_SetObjectAngle defined below */
 void d3_TransformDirection(char*, float*, float*);
 typedef struct D3_SPLINE_KEY D3_SPLINE_KEY;
 void d3_ComputeSplineTangents(D3_SPLINE_KEY*, D3_SPLINE_KEY*, D3_SPLINE_KEY*);
@@ -1111,7 +1111,7 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 						max = anim->frame_count;
 						slot->options.layer &= ~0x20;
 						anim->last_used_tick = d3_CurrentTick;
-						d3_InvalidateSubTreeFlags((int) o, 1);
+						d3_InvalidateObject((int) o, 1);
 
 						completed = 0;
 						if (slot->fade_start != slot->fade_end) {
@@ -1328,7 +1328,7 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 								offset[0] += slot->node_position[0];
 								offset[1] += slot->node_position[1];
 								offset[2] += slot->node_position[2];
-								d3_SetNodePosition(node, (int*) offset);
+								d3_SetObjectPosition(node, (int*) offset);
 							}
 						}
 #if defined(REBREW_GOLD)
@@ -1428,7 +1428,7 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 				out[0] += walk->position[0];
 				out[1] += walk->position[1];
 				out[2] += walk->position[2];
-				d3_SetNodePosition(o, (int*) out);
+				d3_SetObjectPosition(o, (int*) out);
 				if ((*(int*) ((o) + 0x218)) < 5) {
 					in[0] = -walk->keys[walk->next_frame].rotation_in[0];
 					in[1] = -walk->keys[walk->next_frame].rotation_in[1];
@@ -1460,7 +1460,7 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 					out[0] += walk->rotation[0];
 					out[1] += walk->rotation[1];
 					out[2] += walk->rotation[2];
-					d3_SetObjectRotation(o, (int*) out);
+					d3_SetObjectAngle(o, (int*) out);
 				}
 			}
 			else {
@@ -1488,7 +1488,7 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 				vec[0] += walk->position[0];
 				vec[1] += walk->position[1];
 				vec[2] += walk->position[2];
-				d3_SetNodePosition(o, (int*) vec);
+				d3_SetObjectPosition(o, (int*) vec);
 				if ((*(int*) ((o) + 0x218)) < 5) {
 					vec[0] = d3_EvalHermiteSpline(
 						walk->keys[walk->frame].rotation[0],
@@ -1514,7 +1514,7 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 					vec[0] += walk->rotation[0];
 					vec[1] += walk->rotation[1];
 					vec[2] += walk->rotation[2];
-					d3_SetObjectRotation(o, (int*) vec);
+					d3_SetObjectAngle(o, (int*) vec);
 				}
 			}
 		}
@@ -1534,7 +1534,7 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 				vec[0] += walk->position[0];
 				vec[1] += walk->position[1];
 				vec[2] += walk->position[2];
-				d3_SetNodePosition(o, (int*) vec);
+				d3_SetObjectPosition(o, (int*) vec);
 			}
 			if ((*(int*) ((o) + 0x218)) < 5) {
 				vec[0] = walk->keys[walk->frame].rotation[0] * next;
@@ -1549,7 +1549,7 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 				vec[0] += walk->rotation[0];
 				vec[1] += walk->rotation[1];
 				vec[2] += walk->rotation[2];
-				d3_SetObjectRotation(o, (int*) vec);
+				d3_SetObjectAngle(o, (int*) vec);
 			}
 		}
 
@@ -1694,11 +1694,11 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 				vec[0] = walk->keys[walk->next_frame].position[0] + walk->position[0];
 				vec[1] = walk->keys[walk->next_frame].position[1] + walk->position[1];
 				vec[2] = walk->keys[walk->next_frame].position[2] + walk->position[2];
-				d3_SetNodePosition(o, (int*) vec);
+				d3_SetObjectPosition(o, (int*) vec);
 				vec[0] = walk->keys[walk->next_frame].rotation[0] + walk->rotation[0];
 				vec[1] = walk->keys[walk->next_frame].rotation[1] + walk->rotation[1];
 				vec[2] = walk->keys[walk->next_frame].rotation[2] + walk->rotation[2];
-				d3_SetObjectRotation(o, (int*) vec);
+				d3_SetObjectAngle(o, (int*) vec);
 				if (!(walk->options.layer & 8)) {
 					d3_FreeObjectAnimation(o);
 				}
@@ -4285,6 +4285,6 @@ void d3_SetAnimFrame(int object, char* animState, int index)
 			*(int*) (owner + 0x154),
 			*(int*) (owner + 0x148)
 		);
-		d3_InvalidateSubTreeFlags(object, 1);
+		d3_InvalidateObject(object, 1);
 	}
 }

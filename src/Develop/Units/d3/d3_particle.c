@@ -333,9 +333,9 @@ enum {
 };
 
 char* vfs_ReadCString(void* stream, char* text);
-void d3_SetNodePosition(char*, float*);
+void d3_SetObjectPosition(char*, float*);
 void d3_BuildBasisMatrixFromDir(int b, int c, float* m);
-void d3_SetObjectRotation(char* p, float* v);
+void d3_SetObjectAngle(char* p, float* v);
 void d3_ComposeObserverMatrix(char*, char*, int, float*);
 char d3_UpdateDriftEmitter();
 
@@ -628,7 +628,7 @@ char* d3_CreateParticleSystem(
 				*(int*) (s->f_28.p + i * 0x54 + 0x4c) = -1;
 			}
 			s->f_2ff |= 2;
-			d3_InitSceneObject(((char*) s) + 0xe8);
+			ResetObject(((char*) s) + 0xe8);
 			s->f_2e4 = parentNode;
 			s->f_2f4 = d3_ActiveScene;
 			s->f_318 = (*(char**) ((char*) d3_particle_Storage.d3_SceneRenderListTailSentinel + 0x318));
@@ -700,7 +700,7 @@ char* d3_CreateParticleSystem(
 				*(int*) (s->f_28.p + i * 0x54 + 0x4c) = -1;
 			}
 			s->f_2fb |= 8;
-			d3_InitSceneObject(((char*) s) + 0xe8);
+			ResetObject(((char*) s) + 0xe8);
 			s->f_2e0 = parentNode;
 			s->f_2f0 = d3_ActiveScene;
 			s->f_318 = (*(char**) ((char*) d3_particle_Storage.d3_SceneRenderListTailSentinel + 0x318));
@@ -724,7 +724,7 @@ void d3_SetEffectPosition(char* p, float* position)
 	if (p == 0) {
 		return;
 	}
-	d3_SetNodePosition(p + 0xe8, position);
+	d3_SetObjectPosition(p + 0xe8, position);
 }
 
 /* ADDRESS: GOLD 0x00455a30 */
@@ -739,7 +739,7 @@ void d3_SetEffectDirection(char* effect, int dir, int angle)
 	if (effect != 0) {
 		d3_BuildBasisMatrixFromDir(dir, angle, m);
 		d3_MatrixToEulerAngles(m, v);
-		d3_SetObjectRotation(effect + 0xe8, v);
+		d3_SetObjectAngle(effect + 0xe8, v);
 	}
 }
 

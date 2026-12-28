@@ -229,8 +229,8 @@
         "alpha_pm = 1000"
       ],
       "calls": [
-        "d3_SetNodePosition",
-        "d3_SetObjectRotation",
+        "d3_SetObjectPosition",
+        "d3_SetObjectAngle",
         "d3_ChangeObjectTransparency"
       ],
       "doc": "The rays follow the camera and turn toward the light by 0.0002 rad per update.",

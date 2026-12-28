@@ -5,10 +5,10 @@
   "parent": "d3-render-scene-frame",
   "subsystem": "engine3d",
   "kind": "fsm",
-  "summary": "d3_SceneRenderLock is a re-entrancy counter around scene drawing. d3_RenderScene takes it only at 0 and gives it back at the end. Sky drawing and object relighting nest inside it by one level.",
+  "summary": "d3_SceneRenderLock is a re-entrancy counter around scene drawing. d3_Draw takes it only at 0 and gives it back at the end. Sky drawing and object relighting nest inside it by one level.",
   "sources": [
     {
-      "function": "d3_RenderScene",
+      "function": "d3_Draw",
       "module": "GOLDTL",
       "va": "0x0043ad20",
       "basis": "native"
@@ -57,12 +57,12 @@
   "events": [
     {
       "id": "scene-begin",
-      "label": "d3_RenderScene entry",
+      "label": "d3_Draw entry",
       "doc": "A frame driver asks to draw the 3D scene."
     },
     {
       "id": "scene-end",
-      "label": "d3_RenderScene exit",
+      "label": "d3_Draw exit",
       "doc": "The scene pass reached its end and releases its hold."
     },
     {
@@ -93,7 +93,7 @@
       "id": "held",
       "label": "Held",
       "value": ">0",
-      "doc": "A scene pass or relight is running. A second d3_RenderScene call returns at once."
+      "doc": "A scene pass or relight is running. A second d3_Draw call returns at once."
     },
     {
       "id": "eval",
@@ -196,7 +196,7 @@
       "to": "free",
       "guard": "lock <= 0",
       "src": "0x0043b159",
-      "doc": "Nobody holds the lock any more, so the next d3_RenderScene call will draw."
+      "doc": "Nobody holds the lock any more, so the next d3_Draw call will draw."
     },
     {
       "from": "eval",
@@ -206,8 +206,8 @@
     }
   ],
   "notes": [
-    "Other files not covered by this machine also change the counter (d3_AttachAnimationToContext, d3_UpdateScene, d3_LoadScene, d3_SelectSceneContext, d3_RenderDefaultFrame, d3_CreateSceneResource, d3_SaveSceneFile, UpdateSceneLighting, d3_InitLightBuffers, d3_ResetLightBuffers). They are not modelled here.",
-    "scene-begin takes the lock only when d3_Initialized is set and a camera is active; otherwise d3_RenderScene returns before touching it (0x0043ad3c, 0x0043ad50). Those guards are modelled in d3-render-scene-frame.",
+    "Other files not covered by this machine also change the counter (d3_AttachAnimationToContext, d3_Advance, d3_LoadScene, d3_SelectSceneContext, d3_RenderDefaultFrame, d3_CreateSceneResource, d3_SaveSceneFile, UpdateSceneLighting, d3_InitLightBuffers, d3_ResetLightBuffers). They are not modelled here.",
+    "scene-begin takes the lock only when d3_Initialized is set and a camera is active; otherwise d3_Draw returns before touching it (0x0043ad3c, 0x0043ad50). Those guards are modelled in d3-render-scene-frame.",
     "The relight transitions exist only in GOLD (Europa1400Gold.exe 0x00453270, read from bytes)."
   ]
 }

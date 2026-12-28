@@ -9,14 +9,14 @@
   "stateVar": "local texture pointer [ebp-0x18] and vertex count [ebp-0x10]",
   "sources": [
     {
-      "function": "d3_RenderSortedTrianglesHW",
+      "function": "DrawPolys_D3D",
       "module": "GOLD",
       "va": "0x0043a7d0",
       "basis": "source",
       "status": "RELOC"
     },
     {
-      "function": "d3_FlushRenderQueues",
+      "function": "d3_DrawPolys",
       "module": "GOLD",
       "va": "0x0043b600",
       "basis": "source",
@@ -118,7 +118,7 @@
   "events": [
     {
       "id": "flush",
-      "label": "d3_FlushRenderQueues() with hardware drawing",
+      "label": "d3_DrawPolys() with hardware drawing",
       "doc": "The scene is sorted and the frame must reach the graphics card."
     },
     {
@@ -170,7 +170,7 @@
         "draws = 0"
       ],
       "calls": [
-        "d3_RadixSortRenderEntries",
+        "SortPolys",
         "d3d_BeginScene",
         "d3d_GetVertexBufferStorage"
       ],
@@ -258,7 +258,7 @@
         "verts += 3 * pieces"
       ],
       "calls": [
-        "d3_ClipVertexList"
+        "ClipPoly2ArbPlanes"
       ],
       "doc": "The face crosses the edge of the view. It is cut and written as a fan of triangles that all start at the first corner.",
       "src": "0x0043acb4"

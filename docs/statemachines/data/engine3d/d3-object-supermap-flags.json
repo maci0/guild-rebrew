@@ -21,7 +21,7 @@
       "basis": "source"
     },
     {
-      "function": "d3_InitSceneObject",
+      "function": "ResetObject",
       "module": "GOLD",
       "va": "0x0043ce60",
       "basis": "source"
@@ -98,7 +98,7 @@
   "events": [
     {
       "id": "init",
-      "label": "d3_InitSceneObject(obj)",
+      "label": "ResetObject(obj)",
       "doc": "A scene object is set up after loading."
     },
     {
@@ -153,7 +153,7 @@
         "blocked = 0"
       ],
       "doc": "Object set-up keeps only bits 0x01, 0x40 and 0x80 of the byte, clearing layer and blocked bit.",
-      "src": "d3_InitSceneObject:31"
+      "src": "ResetObject:31"
     },
     {
       "from": "solid",

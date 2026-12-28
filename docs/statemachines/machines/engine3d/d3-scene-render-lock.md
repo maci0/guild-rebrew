@@ -4,7 +4,7 @@ Generated from [`data/engine3d/d3-scene-render-lock.json`](../../data/engine3d/d
 
 [Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Frame and scene rendering](map-engine3d-frame.md) / [Scene frame render pass order](d3-render-scene-frame.md)
 
-d3_SceneRenderLock is a re-entrancy counter around scene drawing. d3_RenderScene takes it only at 0 and gives it back at the end. Sky drawing and object relighting nest inside it by one level.
+d3_SceneRenderLock is a re-entrancy counter around scene drawing. d3_Draw takes it only at 0 and gives it back at the end. Sky drawing and object relighting nest inside it by one level.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/d3-scene-render-lock)
 
@@ -40,7 +40,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Free | `0` | initial | lock <= 0. d3_RenderSceneCameras also requires this state. |  |
-| Held | `>0` | normal | A scene pass or relight is running. A second d3_RenderScene call returns at once. |  |
+| Held | `>0` | normal | A scene pass or relight is running. A second d3_Draw call returns at once. |  |
 | Lock value? |  | choice | After a release the counter is inspected: at 0 the scene may be drawn again, above 0 an outer pass still owns it. |  |
 
 ## Transitions
@@ -56,15 +56,15 @@ stateDiagram-v2
 | 6 | Free | relight-begin |  | Held | GOLD relighting outside a frame: the object holds the lock so no scene pass reads half written vertex colours. | `lock = lock + 1` |  | `0x004532bf` |
 | 7 | Held | relight-begin |  | Held | GOLD relighting nested inside another holder: the counter goes one level deeper. | `lock = lock + 1` |  | `0x004532bf` |
 | 8 | Held | relight-end |  | Lock value? | Relighting of one object is finished and its level is released. | `lock = lock - 1` |  | `0x00453552` |
-| 9 | Lock value? | automatic | `lock <= 0` | Free | Nobody holds the lock any more, so the next d3_RenderScene call will draw. |  |  | `0x0043b159` |
+| 9 | Lock value? | automatic | `lock <= 0` | Free | Nobody holds the lock any more, so the next d3_Draw call will draw. |  |  | `0x0043b159` |
 | 10 | Lock value? | automatic |  | Held | An outer holder remains, so scene drawing stays blocked. |  |  | `0x0043b159` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `scene-begin` | d3_RenderScene entry | A frame driver asks to draw the 3D scene. |
-| `scene-end` | d3_RenderScene exit | The scene pass reached its end and releases its hold. |
+| `scene-begin` | d3_Draw entry | A frame driver asks to draw the 3D scene. |
+| `scene-end` | d3_Draw exit | The scene pass reached its end and releases its hold. |
 | `sky` | Sky pass request | d3_UpdateAndRenderSky. |
 | `relight-begin` | GOLD d3_UpdateObjectLighting entry | GOLD only: an object starts recomputing its vertex colours and blocks scene drawing while its buffers change. |
 | `relight-end` | GOLD d3_UpdateObjectLighting exit | GOLD only: the object finished relighting and releases its hold. |
@@ -80,7 +80,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_RenderScene` | native disassembly | EXACT | GOLDTL `0x0043ad20` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
+| `d3_Draw` | native disassembly | EXACT | GOLDTL `0x0043ad20` | [`d3_engine.c`](../../../../src/Develop/Units/d3/d3_engine.c) |
 | `d3_RenderSceneCameras` | C source | EXACT | GOLDTL `0x004441c0` | [`d3_interface.c`](../../../../src/Develop/Units/d3/d3_interface.c) |
 | `d3_UpdateAndRenderSky` | C source | EXACT | GOLD `0x0045d4f0` | [`d3_sky.c`](../../../../src/Develop/Units/d3/d3_sky.c) |
 | `d3_UpdateAndRenderSky` | C source | EXACT | GOLDTL `0x00459530` | [`d3_sky.c`](../../../../src/Develop/Units/d3/d3_sky.c) |
@@ -88,6 +88,6 @@ stateDiagram-v2
 
 ## Notes
 
-- Other files not covered by this machine also change the counter (d3_AttachAnimationToContext, d3_UpdateScene, d3_LoadScene, d3_SelectSceneContext, d3_RenderDefaultFrame, d3_CreateSceneResource, d3_SaveSceneFile, UpdateSceneLighting, d3_InitLightBuffers, d3_ResetLightBuffers). They are not modelled here.
-- scene-begin takes the lock only when d3_Initialized is set and a camera is active; otherwise d3_RenderScene returns before touching it (0x0043ad3c, 0x0043ad50). Those guards are modelled in d3-render-scene-frame.
+- Other files not covered by this machine also change the counter (d3_AttachAnimationToContext, d3_Advance, d3_LoadScene, d3_SelectSceneContext, d3_RenderDefaultFrame, d3_CreateSceneResource, d3_SaveSceneFile, UpdateSceneLighting, d3_InitLightBuffers, d3_ResetLightBuffers). They are not modelled here.
+- scene-begin takes the lock only when d3_Initialized is set and a camera is active; otherwise d3_Draw returns before touching it (0x0043ad3c, 0x0043ad50). Those guards are modelled in d3-render-scene-frame.
 - The relight transitions exist only in GOLD (Europa1400Gold.exe 0x00453270, read from bytes).

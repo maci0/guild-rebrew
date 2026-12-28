@@ -7546,8 +7546,8 @@ typedef struct {
 	unsigned char count;
 } FEST_PARTY_PREVIEW;
 int d3_FreeObjectAnimation();
-int d3_SetNodePosition();
-int d3_SetObjectRotation();
+int d3_SetObjectPosition();
+int d3_SetObjectAngle();
 
 int d2_GetWindowListItem();
 int d2_SetForm();
@@ -9842,7 +9842,7 @@ void d2_SelectRadioGroup(int a, int b);
 int plt_FindPlantInfo(int a);
 
 int d3_LoadObjectFile(char* path, void* stream, char* parent);
-void d3_VisitObjectAttachments(int a, int p);
+void d3_ChangeObjectTreeTransparency(int a, int p);
 
 void d2_ClearRadioGroup(int a);
 /* Pickable bit of the preview, cleared while its attachments are coloured. */
@@ -9983,7 +9983,7 @@ void ob_HandleBepflanzung(char* building)
 			world[0] += *(float*) (d3_ActiveCamera + 0x4c);
 			world[1] += *(float*) (d3_ActiveCamera + 0x50);
 			world[2] += *(float*) (d3_ActiveCamera + 0x54);
-			d3_SetNodePosition(preview_object, world);
+			d3_SetObjectPosition(preview_object, world);
 			if (*(unsigned char*) (*(int*) d3_CurrentFloor * plant_grid_y + *(int*) (d3_CurrentFloor + 0x14) +
 								   plant_grid_x) == plantable_texture_index &&
 				plt_CheckZoneAvailability(
@@ -10042,7 +10042,7 @@ void ob_HandleBepflanzung(char* building)
 					place[0] = world[0];
 					place[1] = world[1] - 60.0;
 					place[2] = world[2];
-					d3_SetNodePosition(tmp, place);
+					d3_SetObjectPosition(tmp, place);
 					d3_AnimateObjectTransform(tmp, world, tmp + 0x84, 0x32, 0x20);
 #ifdef REBREW_GOLD
 					d3_UpdateObjectLighting(tmp);
@@ -10105,7 +10105,7 @@ void ob_HandleBepflanzung(char* building)
 				color[2] = 1;
 				color[0] = 0xdc;
 				PREVIEW_FLAGS = PREVIEW_FLAGS & (0xff & ~PREVIEW_FLAG);
-				d3_VisitObjectAttachments(preview_object, (int) color);
+				d3_ChangeObjectTreeTransparency(preview_object, (int) color);
 				PREVIEW_FLAGS = PREVIEW_FLAGS | PREVIEW_FLAG;
 			}
 			previous_plant_index = selected_plant_index;

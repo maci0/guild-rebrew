@@ -282,11 +282,11 @@ int d2_AddWindowRawElement(int, int, int, int, void*, int);
 int d2_AddElementToWindow(short, short, int, int);
 extern char d3_CameraPosPresets[];
 extern char d3_CameraDirPresets[];
-char d3_TraverseSceneObjects(char*, char*, unsigned int, void (*)(void));
-void d3_InvalidateSceneRenderCache(Byte);
+char d3_EnumObjectsUniverseNoUserData(char*, char*, unsigned int, void (*)(void));
+void d3_InvalidateAll(Byte);
 void d3_UpdateSceneDetailLevel(int, int);
 void d3_SelectSceneContext(int, int);
-void d3_SetTextureQuality(Byte, int, Byte, Byte, int);
+void d3_ChangeDetailSettings(Byte, int, Byte, Byte, int);
 /* Channel masks of the current display mode. */
 extern unsigned int dd_RedMask;
 extern unsigned int dd_GreenMask;
@@ -1883,13 +1883,13 @@ void d3_ApplyGraphicsOptions(void)
 	}
 
 	if (shadowSize != d3_ShadowTextureSize) {
-		d3_TraverseSceneObjects((char*) d3_ActiveScene, 0, 64, (void (*)(void)) d3_ClearAuxSlotState);
-		d3_TraverseSceneObjects((char*) d3_ActiveScene, 0, 64, (void (*)(void)) d3_CleanupObjectAuxSlots);
+		d3_EnumObjectsUniverseNoUserData((char*) d3_ActiveScene, 0, 64, (void (*)(void)) d3_ClearAuxSlotState);
+		d3_EnumObjectsUniverseNoUserData((char*) d3_ActiveScene, 0, 64, (void (*)(void)) d3_CleanupObjectAuxSlots);
 		d3_ShadowTextureSize = shadowSize;
 		if (shadowSize >= d3_shadow_Globals.d3_ShadowMaxTextureSize) {
 			d3_ShadowTextureSize = d3_shadow_Globals.d3_ShadowMaxTextureSize;
 		}
-		d3_InvalidateSceneRenderCache(0);
+		d3_InvalidateAll(0);
 	}
 
 	d3_UpdateSceneDetailLevel(*(int*) ((unsigned char*) &d3_SceneCtxData + 0xac), 0);
@@ -1909,7 +1909,7 @@ void d3_ApplyGraphicsOptions(void)
 		d3_SelectSceneContext(context, 0);
 	}
 
-	d3_SetTextureQuality(
+	d3_ChangeDetailSettings(
 		(*(Byte*) &io_GameOptions.d3_OptFloorMipmapping),
 		0,
 		(Byte) (2 - io_GameOptions.d3_OptTextureScale),

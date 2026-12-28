@@ -45,8 +45,8 @@ typedef struct {
 extern float d3_UnitAxisVectors[3];
 void d3_TransformPoint(char*, char*, float*);
 void d3_TransformDirection(char*, float*, float*);
-void d3_SetObjectRotation(void*, float*);
-void d3_SetNodePosition(void*, float*);
+void d3_SetObjectAngle(void*, float*);
+void d3_SetObjectPosition(void*, float*);
 int ch_QueuePlayAnimation(char* e, char* name, int param);
 SOUND_VOICE* sb_PrepareVoice(int a, int b);
 char* ch_CreateQueuedAction(char*, void (*)(), unsigned char, int, ...);
@@ -65,7 +65,7 @@ void d3_GetFloorHeight(char*, float*, int, int*, int*, float*);
 char d3_SetObjectVisible(char*, char);
 int d3_RemoveObjectAnim(char*);
 D3_OBJECT* d3_CreateSceneModelObject(D3_OBJECT*, float*, float*, char*);
-void d3_InvalidateSubTreeFlags(char*, int);
+void d3_InvalidateObject(char*, int);
 void ch_PreloadCharacterMotions(char*, int, ...);
 int ch_QueueDropObjectLeft(char* e, char* name, char* name2, int param);
 char* ch_CreateAction(char* e, int kind, ...);
@@ -126,8 +126,8 @@ char* CreateCharacterAtDummy(char** file, char** dummy, char** name)
 		rot[2] = 0.0f;
 		d3_TransformDirection(*dummy, d3_UnitAxisVectors, dir);
 		rot[1] = d3_SignedPlanarAngle(d3_UnitAxisVectors, dir);
-		d3_SetObjectRotation(((CH_CHARACTER_RECORD*) ch)->scene_object.vp, rot);
-		d3_SetNodePosition(((CH_CHARACTER_RECORD*) ch)->scene_object.vp, pos);
+		d3_SetObjectAngle(((CH_CHARACTER_RECORD*) ch)->scene_object.vp, rot);
+		d3_SetObjectPosition(((CH_CHARACTER_RECORD*) ch)->scene_object.vp, pos);
 		((CH_CHARACTER_RECORD*) ch)->f_30 = *(int*) (evt_CurrentScript + 0x104);
 	}
 	else {
@@ -1002,7 +1002,7 @@ int SetCharacterToDummy(char** character, char** dummy)
 	rotation[2] = 0.0f;
 	d3_TransformDirection(*dummy, d3_UnitAxisVectors, dummy_direction);
 	rotation[1] = d3_SignedPlanarAngle(d3_UnitAxisVectors, dummy_direction);
-	d3_SetObjectRotation(*(char**) (*character + 0x34), rotation);
+	d3_SetObjectAngle(*(char**) (*character + 0x34), rotation);
 	return 0;
 }
 

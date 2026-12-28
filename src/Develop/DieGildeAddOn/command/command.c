@@ -705,16 +705,16 @@ void gv_UpgradeField(uchar*);
 int vfs_ResolvePath(char* path, int a, int b, char* out);
 int d3_LoadObjectFile(char* path, void* stream, char* parent);
 void d3_TransformDirection(char*, float*, float*);
-void d3_SetNodePosition(int h, void* p);
-void d3_SetObjectRotation(int h, void* p);
+void d3_SetObjectPosition(int h, void* p);
+void d3_SetObjectAngle(int h, void* p);
 void d3q_RemoveObjectTree(int, int*);
 EVT_SCRIPT_RECORD* evt_LoadGfxScript(int);
 void evt_CallScriptFunction(char*, int, ...);
 void d3_CreateEntityFlagPennant(void* p);
 int gm_GetSeason(char*);
 void d3_ApplySeasonTextureSet(int);
-char d3_TraverseSceneObjects(char*, char*, unsigned int, void (*)(char*));
-void d3_VisitSceneObjects(int a, int b, int c, int d, void* out);
+char d3_EnumObjectsUniverseNoUserData(char*, char*, unsigned int, void (*)(char*));
+void d3_EnumObjectsUniverse(int a, int b, int c, int d, void* out);
 void gm_UpdateBuildingSmokeEffect(char*);
 char* gm_FindBuildingPrimarySlot(ushort*);
 char* d3_CreateSceneModelObject(int, float*, float*, char*);
@@ -12273,8 +12273,8 @@ int cm_ExUpgradeBuilding(char* upgradeCmd, char* replyData)
 		angles[1] = 0;
 		angles[2] = 0;
 		angles[1] = d3_SignedPlanarAngle(d3_UnitAxisVectors, direction);
-		d3_SetNodePosition(obj, (int*) vec);
-		d3_SetObjectRotation(obj, (int*) angles);
+		d3_SetObjectPosition(obj, (int*) vec);
+		d3_SetObjectAngle(obj, (int*) angles);
 		d3_SetObjectGroundPosition((char*) obj, vec);
 		if (d3_SceneCellTree != 0) {
 			d3q_RemoveObjectTree(upgradeBuilding->scene_object.s32, (int*) d3_SceneCellTree);
@@ -12313,14 +12313,14 @@ int cm_ExUpgradeBuilding(char* upgradeCmd, char* replyData)
 				(*(unsigned char*) &d3_CurrentSeason) = res;
 			}
 			d3_ApplySeasonTextureSet(upgradeBuilding->scene_object.s32);
-			d3_TraverseSceneObjects(
+			d3_EnumObjectsUniverseNoUserData(
 				(char*) ((unsigned int) d3_ActiveScene),
 				(char*) upgradeBuilding->scene_object.s32,
 				0x2c0,
 				(void (*)(char*)) d3_ReparentFackelLights
 			);
 			f = (float) d3_DaylightPhaseIndex + d3_DaylightPhaseFraction;
-			d3_VisitSceneObjects(
+			d3_EnumObjectsUniverse(
 				(int) ((unsigned int) d3_ActiveScene),
 				(int) upgradeBuilding->scene_object.p,
 				0x21e,
@@ -12439,8 +12439,8 @@ int cm_ExGebUpgrade(char* upgradeCmd, char* replyData)
 		angles[1] = 0;
 		angles[2] = 0;
 		angles[1] = d3_SignedPlanarAngle(d3_UnitAxisVectors, direction);
-		d3_SetNodePosition((int) (char*) obj, (int*) vec);
-		d3_SetObjectRotation((int) (char*) obj, (int*) angles);
+		d3_SetObjectPosition((int) (char*) obj, (int*) vec);
+		d3_SetObjectAngle((int) (char*) obj, (int*) angles);
 		d3_SetObjectGroundPosition((char*) obj, vec);
 		if (d3_SceneCellTree != 0) {
 			d3q_RemoveObjectTree(upgradeBuilding->scene_object.s32, (int*) d3_SceneCellTree);
@@ -12476,14 +12476,14 @@ int cm_ExGebUpgrade(char* upgradeCmd, char* replyData)
 				d3_CurrentSeason = res;
 			}
 			d3_ApplySeasonTextureSet(upgradeBuilding->scene_object.s32);
-			d3_TraverseSceneObjects(
+			d3_EnumObjectsUniverseNoUserData(
 				(char*) d3_ActiveScene,
 				(char*) upgradeBuilding->scene_object.s32,
 				0x2c0,
 				(void (*)(char*)) d3_ReparentFackelLights
 			);
 			f = (float) d3_DaylightPhaseIndex + d3_DaylightPhaseFraction;
-			d3_VisitSceneObjects(
+			d3_EnumObjectsUniverse(
 				d3_ActiveScene,
 				upgradeBuilding->scene_object.s32,
 				0x21e,
@@ -13746,8 +13746,8 @@ load:
 		goto destroy;
 	}
 	memset(shortname, 0, sizeof shortname);
-	d3_SetNodePosition(handle, &pos[0]);
-	d3_SetObjectRotation(handle, request + 0x29);
+	d3_SetObjectPosition(handle, &pos[0]);
+	d3_SetObjectAngle(handle, request + 0x29);
 	d3_SetObjectGroundPosition((char*) handle, (float*) pos);
 	d3_BindEntitySceneObject((char*) handle, (unsigned char*) geb, 2);
 	lc_GetBauplatzPrefix(*geb, tmp);
@@ -13762,7 +13762,7 @@ load:
 	sprintf(name, "cm_ExCreateGeb(): bauplatze name:%s", tmp);
 	if (lc_GetGebaeudeBauplatz(shortname, geb) != 0) {
 		memset(&list, 0, sizeof list);
-		d3_VisitSceneObjects(
+		d3_EnumObjectsUniverse(
 			d3_ActiveScene,
 			*(int*) (shortname + 0x50),
 			0x2c0,
@@ -14201,14 +14201,14 @@ void cut_SyncEntityTransform(ENTITY_SLOT* entity, float* pos, float* rot, int st
 				pos,
 				8.0f
 			) == 0) {
-			d3_SetNodePosition((int) *(char**) (entity->character_instance.p + 0x34), pos);
+			d3_SetObjectPosition((int) *(char**) (entity->character_instance.p + 0x34), pos);
 		}
 		if (CompareVector3WithinTolerance(
 				(float*) (*(char**) (entity->character_instance.p + 0x34) + 0x84),
 				rot,
 				8.0f
 			) == 0) {
-			d3_SetObjectRotation((int) *(char**) (entity->character_instance.p + 0x34), rot);
+			d3_SetObjectAngle((int) *(char**) (entity->character_instance.p + 0x34), rot);
 		}
 		entity->f_24 = state;
 	}

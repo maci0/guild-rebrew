@@ -1040,7 +1040,7 @@
     "reason": "Gold-only: mirrors each 20-float vertex across the reflection plane, stores the plane distance and projects it to screen x and y."
   },
   {
-    "functions": ["d3_RefreshObjectMesh"],
+    "functions": ["EnumChangeLODModeHelper"],
     "verdict": "stateless",
     "reason": "Gold-only scene visitor callback: for objects of the requested scene kind it reports progress, strips a 3D/LW suffix from the model name, reloads the model and reassigns the mesh, or only counts objects in counting mode."
   },

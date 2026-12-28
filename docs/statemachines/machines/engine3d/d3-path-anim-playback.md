@@ -2,7 +2,7 @@
 
 Generated from [`data/engine3d/d3-path-anim-playback.json`](../../data/engine3d/d3-path-anim-playback.json). Do not edit.
 
-[Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Frame and scene rendering](map-engine3d-frame.md) / [Scene update cycle (d3_UpdateScene)](d3-scene-update-cycle.md)
+[Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Frame and scene rendering](map-engine3d-frame.md) / [Scene update cycle (d3_Advance)](d3-scene-update-cycle.md)
 
 Playback of the keyframe path attached to a scene object at object+0x1d0 (records of 0x58 bytes: duration, position, rotation, tangents). Each scene update places the object between the current and next record (Hermite spline when bit 0x04 of state+0x2d is set, else linear), advances the clock, and at a path end stops, turns around or wraps. A finished path is freed or kept frozen.
 
@@ -61,8 +61,8 @@ stateDiagram-v2
 | 6 | Moving backward | clock-underflow | `hold` | Finish | A one-shot path played backward has run past its first point and ends there. | `cur = 0`<br>`next = cur > 0 ? cur - 1 : 1` | `d3_StepAnimFrame` | `0x00433437` |
 | 7 | Moving backward | clock-underflow | `pingpong` | Moving forward | A back-and-forth path reached its first point and the object moves forward again. Clock is negated. Clears bit 0x02 of state+0x2d and bit 0x10 of state+0x34. | `cur = 0`<br>`loops = loops > 0 ? loops - 1 : 0`<br>`hold = loops == 1 ? 1 : hold`<br>`next = cur >= count - 1 ? (hold ? min(cur + 1, count - 1) : (pingpong ? cur - 1 : 0)) : cur + 1` | `d3_StepAnimFrame` | `0x0043344b` |
 | 8 | Moving backward | clock-underflow |  | Moving backward | A looping backward path reached its first point and the object jumps to the last. Wrap to the last record. | `cur = count - 1`<br>`loops = loops > 0 ? loops - 1 : 0`<br>`hold = loops == 1 ? 1 : hold`<br>`next = cur > 0 ? cur - 1 : 1` | `d3_StepAnimFrame` | `0x00433479` |
-| 9 | Finish | automatic | `keep` | Finished, kept | The object stays at the end point with its path kept, so the movement can be reused. |  | `d3_SetNodePosition` `d3_SetObjectRotation` | `0x00433757` |
-| 10 | Finish | automatic |  | Freed | The object stays at the end point and the path data is thrown away. |  | `d3_SetNodePosition` `d3_SetObjectRotation` `d3_FreeObjectAnimation` | `0x004336f5` |
+| 9 | Finish | automatic | `keep` | Finished, kept | The object stays at the end point with its path kept, so the movement can be reused. |  | `d3_SetObjectPosition` `d3_SetObjectAngle` | `0x00433757` |
+| 10 | Finish | automatic |  | Freed | The object stays at the end point and the path data is thrown away. |  | `d3_SetObjectPosition` `d3_SetObjectAngle` `d3_FreeObjectAnimation` | `0x004336f5` |
 
 ## Events
 

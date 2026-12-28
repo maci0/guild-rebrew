@@ -1343,7 +1343,7 @@ struct list_55d630 {
 #define TRANSP_FLAGS_OFF 0x210
 #define TRANSP_FILTER_OFF 0x1f0
 #else
-void d3_VisitSceneObjects(int scene, char* node, int flags, void* callback, struct list_55d630* context);
+void d3_EnumObjectsUniverse(int scene, char* node, int flags, void* callback, struct list_55d630* context);
 #define TRANSP_FLAGS_OFF 0x214
 #define TRANSP_FILTER_OFF 0x1f4
 #endif
@@ -1360,11 +1360,11 @@ char* he_PickRandomTransporterDummy(char* o)
 	if (o != 0 && (o[TRANSP_FLAGS_OFF] & 1) == 0) {
 		saved = *(int*) (o + TRANSP_FILTER_OFF);
 		*(int*) (o + TRANSP_FILTER_OFF) = 0;
-		d3_VisitSceneObjects(d3_ActiveScene, o, 0x100, (void*) he_CollectTransporterDummies, &l);
+		d3_EnumObjectsUniverse(d3_ActiveScene, o, 0x100, (void*) he_CollectTransporterDummies, &l);
 		*(int*) (o + TRANSP_FILTER_OFF) = saved;
 	}
 	else {
-		d3_VisitSceneObjects(d3_ActiveScene, o, 0x100, (void*) he_CollectTransporterDummies, &l);
+		d3_EnumObjectsUniverse(d3_ActiveScene, o, 0x100, (void*) he_CollectTransporterDummies, &l);
 	}
 	if (l.n == 0) {
 		return 0;

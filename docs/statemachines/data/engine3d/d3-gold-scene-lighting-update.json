@@ -73,8 +73,8 @@
     },
     {
       "id": "scene-update-end",
-      "label": "d3_UpdateScene end: d3_ResetSceneState",
-      "doc": "GOLD d3_UpdateScene (0x0043e4d0) calls d3_ResetSceneState as its last step (0x0043e662), once per scene update."
+      "label": "d3_Advance end: d3_ResetSceneState",
+      "doc": "GOLD d3_Advance (0x0043e4d0) calls d3_ResetSceneState as its last step (0x0043e662), once per scene update."
     }
   ],
   "initial": "clean",
@@ -89,7 +89,7 @@
       "id": "pending",
       "label": "Deferred relight pending",
       "value": "1",
-      "doc": "d3_SelectObjectLod treats every object as needing new lighting even if its detail page did not change (GOLD.d3_SelectObjectLod:55)."
+      "doc": "d3_GetActiveLOD treats every object as needing new lighting even if its detail page did not change (GOLD.d3_GetActiveLOD:55)."
     }
   ],
   "transitions": [
@@ -102,7 +102,7 @@
         "updates += 1"
       ],
       "calls": [
-        "d3_VisitSceneObjects",
+        "d3_EnumObjectsUniverse",
         "d3_UpdateFloorLighting"
       ],
       "doc": "A light was added, moved or removed: the cached light node lists of all objects (visit mask 2) are freed and the pending flag is set, spreading the relight over the next drawn frames.",
@@ -117,7 +117,7 @@
         "updates += 1"
       ],
       "calls": [
-        "d3_TraverseSceneObjects",
+        "d3_EnumObjectsUniverseNoUserData",
         "d3_UpdateObjectLighting",
         "d3_UpdateFloorLighting"
       ],
@@ -133,7 +133,7 @@
         "updates += 1"
       ],
       "calls": [
-        "d3_TraverseSceneObjects",
+        "d3_EnumObjectsUniverseNoUserData",
         "d3_UpdateObjectLighting",
         "d3_UpdateFloorLighting"
       ],
@@ -175,7 +175,7 @@
     }
   ],
   "notes": [
-    "d3_LightingUpdatePending (GOLD 0x00633b14, still named g_633b14 in d3_ResetSceneState) is cleared only by GOLD d3_ResetSceneState (store at 0x0043e1c6), whose single caller is the end of d3_UpdateScene (0x0043e662). It is read by d3_SelectObjectLod (0x0043a130) and by d3_RenderSceneObject (0x0043a291), which calls d3_UpdateObjectLighting for each drawn object while it is set.",
+    "d3_LightingUpdatePending (GOLD 0x00633b14, still named g_633b14 in d3_ResetSceneState) is cleared only by GOLD d3_ResetSceneState (store at 0x0043e1c6), whose single caller is the end of d3_Advance (0x0043e662). It is read by d3_GetActiveLOD (0x0043a130) and by d3_AddObject2DrawingQueue (0x0043a291), which calls d3_UpdateObjectLighting for each drawn object while it is set.",
     "The whole call runs with d3_SceneRenderLock raised by one (see d3-scene-render-lock).",
     "d3_UpdateFloorLighting (GOLD 0x00441860): its early return when the floor render flags +0x1c70 have mask 2 set or the floor has no light mask (+0x1c null) is checked in native code (0x0044186a-0x0044187c). The rest was read in C only: it invalidates the floor chunks, clears the mask and rebuilds it from the first light found by d3_CollectFloorLightCallback. Its arithmetic is not natively verified.",
     "The Direct3D 8 editions have a separate UpdateSceneLighting, not covered by this machine."

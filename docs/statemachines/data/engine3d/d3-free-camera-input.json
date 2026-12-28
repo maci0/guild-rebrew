@@ -102,8 +102,8 @@
       "calls": [
         "d2_ToggleMouseClipBounds",
         "d3_StepObjectBasisTransform",
-        "d3_SetNodePosition",
-        "d3_SetObjectRotation"
+        "d3_SetObjectPosition",
+        "d3_SetObjectAngle"
       ],
       "doc": "The left button is held on a node that may be turned. The captured cursor rotates the node; the frame of the press only records the anchor. With both buttons held the right drag also applies in the same frame.",
       "src": "0x0044923f"
@@ -119,8 +119,8 @@
       "calls": [
         "d2_ToggleMouseClipBounds",
         "d3_StepObjectBasisTransform",
-        "d3_SetNodePosition",
-        "d3_SetObjectRotation"
+        "d3_SetObjectPosition",
+        "d3_SetObjectAngle"
       ],
       "doc": "The right button is held. The cursor is captured and the node is dragged.",
       "src": "0x00449311"

@@ -104,7 +104,7 @@ char* d3_ResolveTexturePath(int tex);
 #if !defined(REBREW_GOLD)
 int vfs_ReadDwordTL(void* stream, void* dst);
 #endif
-void d3_SetNodePosition(char*, float*);
+void d3_SetObjectPosition(char*, float*);
 
 void* d3_ParseMatDone(void* parserContext, void* materialRecord);
 void d3_InitMeshFaces(void);

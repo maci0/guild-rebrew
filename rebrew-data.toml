@@ -25648,10 +25648,10 @@ measured_at = "2026-12-27T09:46:26+00:00"
 type = "int"
 name = "d3_ActiveScene"
 section = ".data"
-file = "src/Develop/Units/d3/d3_objects.c"
+file = "src/Develop/Units/d3/d3_engine.c"
 note = "Type conflict canonicalized: majority .c declaration 'int' (133 of 137 .c files)."
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T06:57:44+00:00"
 size = 4
 status = "EXACT"
 
@@ -195064,15 +195064,15 @@ updated_at = "2026-12-23T10:13:31+00:00"
 type = "D3_CLIP_PLANE_SET[64]"
 name = "d3_FrustumPlaneSets"
 size = 6656
-updated_by = "data"
-updated_at = "2026-12-23T10:13:31+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T06:47:07+00:00"
 
 ["GOLD.0x00fc4c60"]
 type = "pointer[2][128]"
 name = "d3_ClipVertexLists"
 size = 1024
-updated_by = "data"
-updated_at = "2026-12-23T10:13:31+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T06:47:07+00:00"
 
 ["GOLD.0x00fc532c"]
 type = "float"
@@ -195497,15 +195497,15 @@ updated_at = "2026-12-23T10:13:37+00:00"
 type = "D3_CLIP_PLANE_SET[64]"
 name = "d3_FrustumPlaneSets"
 size = 6656
-updated_by = "data"
-updated_at = "2026-12-23T10:13:37+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T06:47:07+00:00"
 
 ["GOLDDE.0x00fc4c60"]
 type = "pointer[2][128]"
 name = "d3_ClipVertexLists"
 size = 1024
-updated_by = "data"
-updated_at = "2026-12-23T10:13:37+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T06:47:07+00:00"
 
 ["GOLDDE.0x00fc532c"]
 type = "float"
@@ -195867,8 +195867,8 @@ updated_at = "2026-12-23T17:40:03+00:00"
 type = "unsigned char[256][256]"
 name = "d3_FloorNoise"
 size = 65536
-updated_by = "data"
-updated_at = "2026-12-23T17:40:03+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T06:47:07+00:00"
 
 ["GOLD.0x00633b1c"]
 type = "VECTOR3"
@@ -195960,8 +195960,8 @@ updated_at = "2026-12-23T17:40:31+00:00"
 type = "unsigned char[256][256]"
 name = "d3_FloorNoise"
 size = 65536
-updated_by = "data"
-updated_at = "2026-12-23T17:40:31+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T06:47:07+00:00"
 
 ["GOLDDE.0x00633b1c"]
 type = "VECTOR3"
@@ -202950,9 +202950,9 @@ name = "d3_SceneFogMode"
 type = "int"
 size = 4
 section = ".data"
-file = "src/Develop/Units/d3/d3_objects.c"
+file = "src/Develop/Units/d3/d3_engine.c"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T06:57:44+00:00"
 status = "EXACT"
 
 ["GOLDTL.0x0067a37c".verification]
@@ -202968,9 +202968,9 @@ name = "d3_SceneFogFlags"
 type = "int"
 size = 4
 section = ".data"
-file = "src/Develop/Units/d3/d3_objects.c"
+file = "src/Develop/Units/d3/d3_engine.c"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T06:57:44+00:00"
 status = "EXACT"
 
 ["GOLDTL.0x0067a380".verification]
@@ -221595,8 +221595,8 @@ type = "unsigned int[256]"
 name = "d3_RadixHistogram"
 size = 1024
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-23T22:53:03+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T06:47:07+00:00"
 
 ["GOLD.0x00fc2dd0"]
 type = "int"
@@ -221611,8 +221611,8 @@ type = "D3_CLIP_VERTEX[128]"
 name = "d3_ClipVertices"
 size = 10240
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-23T22:53:03+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T06:47:07+00:00"
 
 ["GOLD.0x00fe73a0"]
 type = "int"
@@ -222587,8 +222587,8 @@ type = "unsigned int[256]"
 name = "d3_RadixHistogram"
 size = 1024
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-23T22:54:06+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T06:47:07+00:00"
 
 ["GOLDDE.0x00fc2dd0"]
 type = "int"
@@ -222603,8 +222603,8 @@ type = "D3_CLIP_VERTEX[128]"
 name = "d3_ClipVertices"
 size = 10240
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-23T22:54:06+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T06:47:07+00:00"
 
 ["GOLDDE.0x00fe73a0"]
 type = "int"

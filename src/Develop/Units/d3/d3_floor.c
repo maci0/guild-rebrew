@@ -625,7 +625,7 @@ int d3_LoadFloorTexture(D3_FLOOR_TL*, char* name, int slot);
 int d3_FindTextureVariant(int, int);
 #endif
 
-unsigned char d3_TestBoxAgainstFrustum(float* box, float* pmin, float* pmax);
+unsigned char d3_IsBBoxVisible(float* box, float* pmin, float* pmax);
 
 #if defined(REBREW_GOLD)
 float* d3_BuildFloorChunkBounds(char* floor, char* chunk, int gridX, int gridY);
@@ -4269,7 +4269,7 @@ void d3_UpdateFloorLighting(D3_FLOOR_GOLD* self)
 	fill0_d3_UpdateFloorLighting(self->lightMask.vp, size * size);
 	search.floor = self;
 	search.light = 0;
-	d3_VisitSceneObjects((char*) d3_ActiveScene, 0, 0xe, d3_CollectFloorLightCallback, &search);
+	d3_EnumObjectsUniverse((char*) d3_ActiveScene, 0, 0xe, d3_CollectFloorLightCallback, &search);
 	if (search.light != 0) {
 		unsigned char *heights, *mask;
 		float normal[4];
@@ -5066,7 +5066,7 @@ void d3_UpdateFloorLighting(char* floor_data)
 		fill0_d3_UpdateFloorLighting((void*) floor->lightMask, floor->heightGridSide * floor->heightGridSide);
 		search.floor = floor;
 		search.light = 0;
-		d3_VisitSceneObjects(
+		d3_EnumObjectsUniverse(
 			(char*) d3_ActiveScene,
 			0,
 			0xe,
@@ -5973,13 +5973,7 @@ void d3_PrepareFloorWaterBatch(D3_FLOOR_GOLD* floor, D3_FLOOR_CHUNK* chunk)
 			position[2] = position[2] + d3_FloorAxisX[2];
 		}
 	}
-	d3_ClassifyMeshClipFlags(
-		chunk->clip_mask,
-		(char*) chunk->water_vertices,
-		count,
-		(char*) chunk->water_faces,
-		face_count
-	);
+	ClipObject(chunk->clip_mask, (char*) chunk->water_vertices, count, (char*) chunk->water_faces, face_count);
 	clip_planes = (D3_CLIP_PLANE_SET*) &d3_FrustumPlaneSets[chunk->clip_mask & 0x3f];
 	if (d3_FogEnabled) {
 		vertex = chunk->water_vertices;
@@ -6071,7 +6065,7 @@ unsigned char d3_UpdateFloorChunkLods(char* floor)
 	for (y = 0, cell = floor + 0x130; y < 8; y++) {
 		for (x = 0; x < 8; x++) {
 			box = d3_BuildFloorChunkBounds(floor, cell - 0x50, x, y);
-			cell[0x12] = d3_TestBoxAgainstFrustum(box, (float*) cell, (float*) (cell + 4));
+			cell[0x12] = d3_IsBBoxVisible(box, (float*) cell, (float*) (cell + 4));
 			if (cell[0x12] & 0x40) {
 				cell[0x0e] = 0;
 			}
@@ -6742,7 +6736,7 @@ void d3_RenderFloor(FLOOR* floor, unsigned char animate)
 				}
 				count = floor->chunks[row][col].vertex_count;
 				face_count = floor->chunks[row][col].face_count;
-				d3_ClassifyMeshClipFlags(
+				ClipObject(
 					floor->chunks[row][col].clip_mask,
 					(char*) floor->chunks[row][col].vertices,
 					count,
@@ -7310,8 +7304,8 @@ int d3_UpdateFloorVisibility(D3_FLOOR_TL* floor)
 		for (j = 0; j < 8; j++) {
 			cell = &((FloorCells*) floor)->cells[i][j];
 			p = ((float* (*)(D3_FLOOR_TL*, VisCell*, int, int) ) d3_ProjectFloorCellBounds)(floor, cell, j, i);
-			cell->clip = ((ClipResult (*)(float*, float*, float*))
-							  d3_TestBoxAgainstFrustum)(p, &cell->minDepth, &cell->maxDepth);
+			cell->clip =
+				((ClipResult (*)(float*, float*, float*)) d3_IsBBoxVisible)(p, &cell->minDepth, &cell->maxDepth);
 			if (cell->clip.b6) {
 				cell->visible = 0;
 			}

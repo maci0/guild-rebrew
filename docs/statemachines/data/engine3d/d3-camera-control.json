@@ -201,8 +201,8 @@
       "guard": "at_target",
       "calls": [
         "d3_FreeObjectAnimation",
-        "d3_SetNodePosition",
-        "d3_SetObjectRotation",
+        "d3_SetObjectPosition",
+        "d3_SetObjectAngle",
         "sv_ResetSelectionState"
       ],
       "doc": "The running flight was already heading for the stored place, so it is cut short: the track is freed, the camera is put exactly on the stored position and target rotation, and a selected item is deselected.",

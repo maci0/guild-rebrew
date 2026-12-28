@@ -53,7 +53,7 @@
     "reason": "GOLD floor draw stage of the scene pass. Only the entry guards were read, see the machine notes."
   },
   {
-    "functions": ["d3_RenderScene"],
+    "functions": ["d3_Draw"],
     "verdict": "machine",
     "machine": "d3-render-scene-frame",
     "reason": "Primary source of d3-render-scene-frame. Also a source of d3-gold-material-clip-plane."
@@ -105,7 +105,7 @@
     "machine": "d3-floor-chunk-lod"
   },
   {
-    "functions": ["d3_SelectObjectLod"],
+    "functions": ["d3_GetActiveLOD"],
     "verdict": "machine",
     "machine": "d3-object-lod-select"
   },
@@ -155,7 +155,7 @@
     "machine": "d3-camera-animation"
   },
   {
-    "functions": ["d3_AttachChildToParentPoint"],
+    "functions": ["d3_LinkSubObject2Dummy"],
     "verdict": "machine",
     "machine": "d3-child-anim-pose"
   },
@@ -197,7 +197,7 @@
     "reason": "Terrain hit test that produces the terrain_hit input of the flight machine."
   },
   {
-    "functions": ["d3_UpdateAllObjectLods"],
+    "functions": ["d3_FillCameCoord"],
     "verdict": "part-of",
     "machine": "d3-object-lod-select",
     "reason": "Visits every node with mask 0x40 and fires the update-mesh event."
@@ -396,7 +396,7 @@
     "machine": "d3-child-anim-pose"
   },
   {
-    "functions": ["d3_UpdateObjectCameraTransform"],
+    "functions": ["d3_UpdateObjectMatrices"],
     "verdict": "machine",
     "machine": "d3-object-view-matrix-cache"
   },
@@ -418,7 +418,7 @@
     "reason": "Prepare stage of GOLD relighting: view position, LOD mesh and mesh callback."
   },
   {
-    "functions": ["d3_UpdateObjectLodMesh"],
+    "functions": ["d3_FillCameCoordObject"],
     "verdict": "part-of",
     "machine": "d3-object-lod-select",
     "reason": "Stores the selected LOD page on the object, the update-mesh event."

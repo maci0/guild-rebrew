@@ -6389,12 +6389,12 @@
   {
     "va": 4426800,
     "size": 45,
-    "name": "fcn.00438c30"
+    "name": "d3_GetNextObject"
   },
   {
     "va": 4426848,
     "size": 216,
-    "name": "fcn.00438c60",
+    "name": "enumcheck",
     "extent_history": [
       {
         "old_size": 224,
@@ -6408,12 +6408,12 @@
   {
     "va": 4427072,
     "size": 288,
-    "name": "fcn.00438d40"
+    "name": "d3_EnumObjectsUniverse"
   },
   {
     "va": 4427360,
     "size": 244,
-    "name": "fcn.00438e60",
+    "name": "d3_EnumObjectsUniverseNoUserData",
     "extent_history": [
       {
         "old_size": 256,
@@ -6427,17 +6427,17 @@
   {
     "va": 4427616,
     "size": 620,
-    "name": "fcn.00438f60"
+    "name": "TransformPoints"
   },
   {
     "va": 4428240,
     "size": 1145,
-    "name": "fcn.004391d0"
+    "name": "SetupClippingPlanes"
   },
   {
     "va": 4429392,
     "size": 537,
-    "name": "fcn.00439650",
+    "name": "d3_IsBBoxVisible",
     "extent_history": [
       {
         "old_size": 544,
@@ -6451,12 +6451,12 @@
   {
     "va": 4429936,
     "size": 366,
-    "name": "fcn.00439870"
+    "name": "d3_UpdateObjectMatrices"
   },
   {
     "va": 4430304,
     "size": 120,
-    "name": "fcn.004399e0",
+    "name": "ObjectRemove",
     "extent_history": [
       {
         "old_size": 128,
@@ -6470,12 +6470,12 @@
   {
     "va": 4430432,
     "size": 555,
-    "name": "fcn.00439a60"
+    "name": "ClipObject"
   },
   {
     "va": 4430992,
     "size": 871,
-    "name": "fcn.00439c90",
+    "name": "ClipPoly2ArbPlanes",
     "extent_history": [
       {
         "old_size": 880,
@@ -6489,7 +6489,7 @@
   {
     "va": 4431872,
     "size": 343,
-    "name": "fcn.0043a000",
+    "name": "d3_GetActiveLOD",
     "extent_history": [
       {
         "old_size": 352,
@@ -6503,7 +6503,7 @@
   {
     "va": 4432224,
     "size": 1197,
-    "name": "fcn.0043a160",
+    "name": "d3_AddObject2DrawingQueue",
     "extent_history": [
       {
         "old_size": 1200,
@@ -6517,12 +6517,12 @@
   {
     "va": 4433424,
     "size": 215,
-    "name": "fcn.0043a610"
+    "name": "d3_CalculateFogValues"
   },
   {
     "va": 4433648,
     "size": 214,
-    "name": "fcn.0043a6f0",
+    "name": "d3_SetFogMode",
     "extent_history": [
       {
         "old_size": 224,
@@ -6536,72 +6536,72 @@
   {
     "va": 4433872,
     "size": 2211,
-    "name": "d3_RenderSortedTrianglesHW"
+    "name": "DrawPolys_D3D"
   },
   {
     "va": 4436096,
     "size": 636,
-    "name": "d3_RenderSortedTrianglesSW"
+    "name": "DrawPolys_Software"
   },
   {
     "va": 4436736,
     "size": 767,
-    "name": "fcn.0043b300"
+    "name": "SortPolys"
   },
   {
     "va": 4437504,
     "size": 100,
-    "name": "fcn.0043b600"
+    "name": "d3_DrawPolys"
   },
   {
     "va": 4437616,
     "size": 52,
-    "name": "fcn.0043b670"
+    "name": "InvalidateObject"
   },
   {
     "va": 4437680,
     "size": 41,
-    "name": "fcn.0043b6b0"
+    "name": "d3_InvalidateObject"
   },
   {
     "va": 4437728,
     "size": 171,
-    "name": "fcn.0043b6e0"
+    "name": "d3_InvalidateAll"
   },
   {
     "va": 4437904,
     "size": 83,
-    "name": "fcn.0043b790"
+    "name": "d3_SetObjectPosition"
   },
   {
     "va": 4438000,
     "size": 46,
-    "name": "fcn.0043b7f0"
+    "name": "d3_SetObjectPositionDirect"
   },
   {
     "va": 4438048,
     "size": 64,
-    "name": "fcn.0043b820"
+    "name": "d3_SetObjectPostCenter"
   },
   {
     "va": 4438112,
     "size": 192,
-    "name": "fcn.0043b860"
+    "name": "d3_SetObjectAngle"
   },
   {
     "va": 4438304,
     "size": 46,
-    "name": "fcn.0043b920"
+    "name": "d3_SetObjectAngleDirect"
   },
   {
     "va": 4438352,
     "size": 538,
-    "name": "fcn.0043b950"
+    "name": "d3_SetViewVolume"
   },
   {
     "va": 4438896,
     "size": 162,
-    "name": "fcn.0043bb70"
+    "name": "d3_SetHardwareStatus"
   },
   {
     "va": 4439072,
@@ -6620,12 +6620,12 @@
   {
     "va": 4440640,
     "size": 668,
-    "name": "fcn.0043c240"
+    "name": "d3_Close"
   },
   {
     "va": 4441312,
     "size": 137,
-    "name": "fcn.0043c4e0"
+    "name": "d3_ChangeDetailSettings"
   },
   {
     "va": 4441456,
@@ -6635,7 +6635,7 @@
   {
     "va": 4441712,
     "size": 290,
-    "name": "fcn.0043c670"
+    "name": "d3_ClearObject"
   },
   {
     "va": 4442016,
@@ -6645,7 +6645,7 @@
   {
     "va": 4442656,
     "size": 136,
-    "name": "fcn.0043ca20",
+    "name": "d3_RegisterObject",
     "extent_history": [
       {
         "old_size": 144,
@@ -6659,17 +6659,17 @@
   {
     "va": 4442800,
     "size": 112,
-    "name": "fcn.0043cab0"
+    "name": "d3_UnregisterObject"
   },
   {
     "va": 4442912,
     "size": 87,
-    "name": "fcn.0043cb20"
+    "name": "d3_AddNextObject"
   },
   {
     "va": 4443008,
     "size": 96,
-    "name": "fcn.0043cb80"
+    "name": "d3_AddSubObject"
   },
   {
     "va": 4443104,
@@ -6679,37 +6679,37 @@
   {
     "va": 4443152,
     "size": 119,
-    "name": "fcn.0043cc10"
+    "name": "AllocateObjectMemory"
   },
   {
     "va": 4443280,
     "size": 239,
-    "name": "fcn.0043cc90"
+    "name": "FreeOneLOD"
   },
   {
     "va": 4443520,
     "size": 137,
-    "name": "fcn.0043cd80"
+    "name": "FreeObjectMemory"
   },
   {
     "va": 4443664,
     "size": 73,
-    "name": "fcn.0043ce10"
+    "name": "ResetObjData"
   },
   {
     "va": 4443744,
     "size": 323,
-    "name": "fcn.0043ce60"
+    "name": "ResetObject"
   },
   {
     "va": 4444080,
     "size": 292,
-    "name": "fcn.0043cfb0"
+    "name": "AddObjectDrawData"
   },
   {
     "va": 4444384,
     "size": 154,
-    "name": "fcn.0043d0e0"
+    "name": "d3_EntangleObject"
   },
   {
     "va": 4444544,
@@ -6733,17 +6733,17 @@
   {
     "va": 4445744,
     "size": 89,
-    "name": "fcn.0043d630"
+    "name": "ChangeTreeTransparencyHelper"
   },
   {
     "va": 4445840,
     "size": 40,
-    "name": "fcn.0043d690"
+    "name": "d3_ChangeObjectTreeTransparency"
   },
   {
     "va": 4445888,
     "size": 248,
-    "name": "fcn.0043d6c0",
+    "name": "d3_LinkSubObject2Dummy",
     "extent_history": [
       {
         "old_size": 256,
@@ -6757,27 +6757,27 @@
   {
     "va": 4446144,
     "size": 113,
-    "name": "fcn.0043d7c0"
+    "name": "d3_FillCameCoordObject"
   },
   {
     "va": 4446272,
     "size": 24,
-    "name": "fcn.0043d840"
+    "name": "d3_FillCameCoord"
   },
   {
     "va": 4446304,
     "size": 416,
-    "name": "fcn.0043d860"
+    "name": "d3_GetObjectRadius"
   },
   {
     "va": 4446720,
     "size": 289,
-    "name": "fcn.0043da00"
+    "name": "d3_DeflateObject"
   },
   {
     "va": 4447024,
     "size": 130,
-    "name": "fcn.0043db30"
+    "name": "d3_DeflateUniverse"
   },
   {
     "va": 4447168,
@@ -6787,12 +6787,12 @@
   {
     "va": 4447920,
     "size": 167,
-    "name": "fcn.0043deb0"
+    "name": "d3_InflateUniverse"
   },
   {
     "va": 4448096,
     "size": 292,
-    "name": "fcn.0043df60",
+    "name": "EnumChangeLODModeHelper",
     "extent_history": [
       {
         "old_size": 304,
@@ -6851,17 +6851,17 @@
   {
     "va": 4448768,
     "size": 705,
-    "name": "fcn.0043e200"
+    "name": "d3_Draw"
   },
   {
     "va": 4449488,
     "size": 424,
-    "name": "fcn.0043e4d0"
+    "name": "d3_Advance"
   },
   {
     "va": 4449920,
     "size": 37,
-    "name": "fcn.0043e680"
+    "name": "d3_ElementalDraw"
   },
   {
     "va": 4449968,

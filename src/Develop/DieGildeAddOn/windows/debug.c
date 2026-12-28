@@ -98,7 +98,7 @@ extern char* d2_SmapDebugObjects[];
 extern int d2_SmapDebugObjectCount;
 int d2_CreateWindow(int, int, int, int, int);
 void d2_SetElementFont(int, int);
-void d3_VisitSceneObjects(char* scene, int node, int flags, void* callback, int context);
+void d3_EnumObjectsUniverse(char* scene, int node, int flags, void* callback, int context);
 int io_AppendText(char*, ...);
 void d3_TransformPoint(char*, char*, float*);
 int main_RunFrameLoop(void*, int);
@@ -167,7 +167,7 @@ void d2_ShowSmapDiagnostics(void)
 	w = d2_CreateWindow(0x20, 0x60, 0x280, 0x190, 0x414);
 	d2_SetElementFont(((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[w].slot, 0x54);
 	d2_SmapDebugObjectCount = 0;
-	d3_VisitSceneObjects(((char*) d3_ActiveScene), 0, 0x100, (void*) d2_CollectDebugObject, 0);
+	d3_EnumObjectsUniverse(((char*) d3_ActiveScene), 0, 0x100, (void*) d2_CollectDebugObject, 0);
 	io_AppendText("Dummy\t\t\t\t\t\t\t\t\t\tInfo$A");
 	io_AppendText("========================================$A");
 	for (i = 0; i < d2_SmapDebugObjectCount; i++) {

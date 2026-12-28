@@ -5,7 +5,7 @@
   "parent": "map-engine3d-frame",
   "subsystem": "engine3d",
   "kind": "flags",
-  "summary": "GOLD keeps one object per frame whose material carries flag 0x20 at +0x68 (a mirror) as the clip plane object (global 0x0063344c). d3_PrepareMirrorData is offered each drawn object; the first one that qualifies claims the slot until d3_RenderScene resets it.",
+  "summary": "GOLD keeps one object per frame whose material carries flag 0x20 at +0x68 (a mirror) as the clip plane object (global 0x0063344c). d3_PrepareMirrorData is offered each drawn object; the first one that qualifies claims the slot until d3_Draw resets it.",
   "stateVar": "0x0063344c",
   "sources": [
     {
@@ -16,7 +16,7 @@
       "basis": "source"
     },
     {
-      "function": "d3_RenderScene",
+      "function": "d3_Draw",
       "module": "GOLD",
       "va": "0x0043e200",
       "status": "RELOC",
@@ -75,7 +75,7 @@
     },
     {
       "id": "frame-start",
-      "label": "d3_RenderScene resets the slot",
+      "label": "d3_Draw resets the slot",
       "doc": "A new frame begins rendering."
     }
   ],
@@ -85,7 +85,7 @@
       "id": "unclaimed",
       "label": "No clip plane object this frame",
       "value": "0",
-      "doc": "No object has claimed the slot; the pass that needs the plane (GOLD.d3_RenderScene:75) is skipped if this stays so."
+      "doc": "No object has claimed the slot; the pass that needs the plane (GOLD.d3_Draw:75) is skipped if this stays so."
     },
     {
       "id": "claimed",
@@ -141,18 +141,18 @@
       "to": "unclaimed",
       "event": "frame-start",
       "doc": "A new frame starts and the slot is cleared.",
-      "src": "GOLD.d3_RenderScene:52"
+      "src": "GOLD.d3_Draw:52"
     },
     {
       "from": "unclaimed",
       "to": "unclaimed",
       "event": "frame-start",
       "doc": "A new frame starts with the slot already empty.",
-      "src": "GOLD.d3_RenderScene:52"
+      "src": "GOLD.d3_Draw:52"
     }
   ],
   "notes": [
-    "Material flag 0x20 marks a mirror: CreateClippingPlanes4Texture, which builds the clip data for that material, names its allocations \"d3_mir:CrClippingPolys\", \"d3_mir:CrClippingPoints\" and \"d3_mir:CrClippingPlanesFinal\" (strings at 0x005fcd3c, 0x005fcd24, 0x005fcd04), and the pass at GOLD.d3_RenderScene:75 that needs the plane visits the scene with HandleMirror.",
+    "Material flag 0x20 marks a mirror: CreateClippingPlanes4Texture, which builds the clip data for that material, names its allocations \"d3_mir:CrClippingPolys\", \"d3_mir:CrClippingPoints\" and \"d3_mir:CrClippingPlanesFinal\" (strings at 0x005fcd3c, 0x005fcd24, 0x005fcd04), and the pass at GOLD.d3_Draw:75 that needs the plane visits the scene with HandleMirror.",
     "The function is declared to return an object but falls off its end on the non-claiming paths; callers must not use the result there.",
     "CreateClippingPlanes4Texture (GOLD 0x00454bd0, 721 bytes, no C body) was read natively; its return-0 paths are modelled by clip_ok."
   ]

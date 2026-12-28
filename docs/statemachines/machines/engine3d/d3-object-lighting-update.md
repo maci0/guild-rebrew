@@ -39,7 +39,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Idle |  | initial | The object is not being relit. Its vertex colours from the last update stay in use. |  |
-| LOD and view |  | normal | Render lock incremented, d3_UpdateObjectLodAndLighting: view position, bounding radius squared, d3_UpdateObjectLodMesh when mask 4 of +0x210 is set, mesh callback +0x1ec when mask 0x20 is set. Ambient colour written to every vertex. |  |
+| LOD and view |  | normal | Render lock incremented, d3_UpdateObjectLodAndLighting: view position, bounding radius squared, d3_FillCameCoordObject when mask 4 of +0x210 is set, mesh callback +0x1ec when mask 0x20 is set. Ambient colour written to every vertex. |  |
 | Collect lights |  | normal | First pass counts lights with d3_CollectAffectingLights (visit mask 10). |  |
 | Accumulate lights |  | normal | List allocated, second collect pass, d3_AccumulateObjectLights, list freed. |  |
 | Vertex colours |  | normal | Hardware: RGB scaled so the largest channel is at most 255. Software: luminance 0.3 R + 0.59 G + 0.11 B clamped to 255. |  |
@@ -49,8 +49,8 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Idle | update | `!has_page \|\| no_light_flag` | Idle | The object has no mesh to light or is marked as unlit (for example self-lit effects), so it keeps its colours. | `ret = 0` |  | `0x0045329b` |
-| 1 | Idle | update |  | LOD and view | The object needs new vertex colours, for example after it moved or the daylight changed. Scene drawing is locked meanwhile. |  | `d3_SelectObjectLod` `d3_UpdateObjectLodAndLighting` | `0x004532c5` |
-| 2 | LOD and view | step |  | Collect lights | Mesh detail level and view position are current and every vertex holds the ambient colour; now find the lamps and fires near the object. |  | `d3_VisitSceneObjects` `d3_CollectAffectingLights` | `0x00453339` |
+| 1 | Idle | update |  | LOD and view | The object needs new vertex colours, for example after it moved or the daylight changed. Scene drawing is locked meanwhile. |  | `d3_GetActiveLOD` `d3_UpdateObjectLodAndLighting` | `0x004532c5` |
+| 2 | LOD and view | step |  | Collect lights | Mesh detail level and view position are current and every vertex holds the ambient colour; now find the lamps and fires near the object. |  | `d3_EnumObjectsUniverse` `d3_CollectAffectingLights` | `0x00453339` |
 | 3 | Collect lights | step | `light_count > 0` | Accumulate lights | At least one light reaches the object: add each light's contribution to the vertices. |  | `m_alloc` `d3_AccumulateObjectLights` `m_FreeTracked` | `0x0045337e` |
 | 4 | Collect lights | step |  | Vertex colours | No light reaches the object: it keeps the plain ambient colour. |  |  | `0x00453347` |
 | 5 | Accumulate lights | step |  | Vertex colours | All light contributions are summed; convert the sums into displayable vertex colours. |  |  | `0x00453394` |
@@ -68,7 +68,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `has_page` | input | bool | 1 |  | A LOD page is set at +0x1cc or d3_SelectObjectLod returns one. |
+| `has_page` | input | bool | 1 |  | A LOD page is set at +0x1cc or d3_GetActiveLOD returns one. |
 | `no_light_flag` | input | bool | 0 |  | Mask 2 of the byte at +0x212: the object is excluded from relighting. |
 | `light_count` | input | int | 1 | 0..16 | Lights found by d3_CollectAffectingLights. |
 | `hardware` | input | bool | 1 |  | Byte 0x00633450: hardware rendering. |

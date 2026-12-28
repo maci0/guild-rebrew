@@ -99,9 +99,9 @@
         "ch_CreateAtPosition",
         "d3_TransformDirection",
         "d3_SignedPlanarAngle",
-        "d3_SetObjectRotation",
+        "d3_SetObjectAngle",
         "ch_PlaceOnGround",
-        "d3_InvalidateSubTreeFlags",
+        "d3_InvalidateObject",
         "ch_PreloadCharacterMotions",
         "RegisterStatusText"
       ],

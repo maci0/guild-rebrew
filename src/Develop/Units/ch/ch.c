@@ -66,7 +66,7 @@ void* ch_PathGridMap = 0;
 /* --- d3sm_supermaps.c --- */
 int d3_GetContextIndex(void* obj);
 void d3_SelectSceneContext(int a, int b);
-void d3_InitUniverse(int flags);
+void d3_InflateUniverse(int flags);
 struct Grid;
 void ch_BackupGrid(struct Grid* grid_view);
 
@@ -95,7 +95,7 @@ int d3sm_GetObjectSuperMap(void* obj_arg)
 		if (*(scene + 0x3d5) == 0 && ctx_flags != 0) {
 			d3_SelectSceneContext(d3_GetContextIndex(scene), 1);
 			flags = ctx_flags & ~2;
-			d3_InitUniverse(flags);
+			d3_InflateUniverse(flags);
 		}
 		*(int*) (*(char**) (obj + 0x88) + 0xb0) =
 			(int) d3sm_CreateMap((int*) d3_CurrentFloor, *(int*) (*(char**) (obj + 0x88) + 0xb4), 2);
@@ -105,7 +105,7 @@ int d3sm_GetObjectSuperMap(void* obj_arg)
 			ch_BackupGrid((struct Grid*) supermap);
 		}
 		if (flags != 0) {
-			d3_DeinitUniverse(flags);
+			d3_DeflateUniverse(flags);
 			d3_SelectSceneContext(saved, 1);
 		}
 	}
@@ -134,7 +134,7 @@ int d3sm_GetSceneSuperMap(char* scene)
 		if (*(scene + 0x3d5) == 0 && ctx_flags != 0) {
 			d3_SelectSceneContext(d3_GetContextIndex(scene), 1);
 			flags = ctx_flags & ~2;
-			d3_InitUniverse(flags);
+			d3_InflateUniverse(flags);
 		}
 		supermap = (int) d3sm_CreateMap((int*) d3_CurrentFloor, *(int*) (scene + 0xb4), 2);
 		*(int*) (scene + 0xb0) = supermap;
@@ -142,7 +142,7 @@ int d3sm_GetSceneSuperMap(char* scene)
 			ch_BackupGrid((struct Grid*) supermap);
 		}
 		if (flags != 0) {
-			d3_DeinitUniverse(flags);
+			d3_DeflateUniverse(flags);
 			d3_SelectSceneContext(saved, 1);
 		}
 	}
@@ -404,16 +404,16 @@ void ch_EnsureCharacterMeshes(char* character)
 #endif
 
 /* --- ch_SetPosition.c --- */
-void d3_SetNodePosition(void* obj, void* pos);
+void d3_SetObjectPosition(void* obj, void* pos);
 
 char* ch_CreateQueuedAction(char*, void (*)(), unsigned char, int, ...);
 void evt_LogScriptError(char*, int, const char*);
 
-void d3_SetObjectRotation(void* obj, void* rot);
+void d3_SetObjectAngle(void* obj, void* rot);
 void d3_GetFloorHeight(char*, float*, int, int*, int*, float*);
 
 D3_OBJECT* d3_CreateSceneModelObject(D3_OBJECT*, float*, float*, char*);
-void d3_InvalidateSubTreeFlags(char*, int);
+void d3_InvalidateObject(char*, int);
 void ch_PreloadCharacterMotions(char*, int, ...);
 
 #if defined(REBREW_GOLD)
@@ -435,7 +435,7 @@ void ch_PreloadCharacterMotions(char*, int, ...);
 /* ADDRESS: GOLDDE 0x004025c0 */
 void ch_SetPosition(char* obj, float* pos, int flag)
 {
-	d3_SetNodePosition(*(char**) (obj + 0x34), (int*) pos);
+	d3_SetObjectPosition(*(char**) (obj + 0x34), (int*) pos);
 #ifdef REBREW_GOLD
 	if (flag != 0) {
 		d3_UpdateObjectLighting(*(char**) (obj + 0x34));
@@ -476,7 +476,7 @@ void ch_SetToDummy(char* obj, char* src)
 		v[2] = 0.0f;
 		d3_TransformDirection(src, d3_UnitAxisVectors, b);
 		v[1] = d3_SignedPlanarAngle(d3_UnitAxisVectors, b);
-		d3_SetObjectRotation(*(char**) (obj + 0x34), v);
+		d3_SetObjectAngle(*(char**) (obj + 0x34), v);
 		ch_SetPosition(obj, a, 1);
 	}
 }
@@ -746,7 +746,7 @@ void ch_UpdateCharacterObjectPositions(void)
 	do {
 		e = *p;
 		if (e != 0 && (*(unsigned char*) ((char*) e + 0x8c) & 1) != 0 && *(int*) ((char*) e + 0x88) == d3_ActiveScene) {
-			d3_SetObjectOffset((char*) *(int*) ((char*) e + 0x34), (int*) ((char*) e + 0x54));
+			d3_SetObjectPostCenter((char*) *(int*) ((char*) e + 0x34), (int*) ((char*) e + 0x54));
 		}
 		p++;
 	} while ((int) p < (int) (ch_Storage.ch_CharacterSlots + 0x300));
@@ -1061,14 +1061,14 @@ void ch_Updatelowpoly(char* character)
 					(float*) (*(char**) (character + 0x34) + 0x4c),
 					2.0f
 				)) {
-				d3_SetNodePosition(*(char**) (character + 0x22c), (float*) (*(char**) (character + 0x34) + 0x4c));
+				d3_SetObjectPosition(*(char**) (character + 0x22c), (float*) (*(char**) (character + 0x34) + 0x4c));
 			}
 			if (I32(*(char**) (character + 0x34) + 0x1cc) && !CompareVector3WithinTolerance(
 																 (float*) (*(char**) (character + 0x22c) + 0x84),
 																 (float*) (*(char**) (character + 0x34) + 0x84),
 																 0.05f
 															 )) {
-				d3_SetObjectRotation(*(char**) (character + 0x22c), (float*) (*(char**) (character + 0x34) + 0x84));
+				d3_SetObjectAngle(*(char**) (character + 0x22c), (float*) (*(char**) (character + 0x34) + 0x84));
 			}
 			if (0) {
 			highpoly_model:
@@ -1159,7 +1159,7 @@ void d3_GetFloorHeight(char*, float*, int, int*, int*, float*);
 void vfs_ToSlashes(char*);
 
 D3_OBJECT* d3_CreateSceneModelObject(D3_OBJECT*, float*, float*, char*);
-void d3_InvalidateSubTreeFlags(char*, int);
+void d3_InvalidateObject(char*, int);
 void ch_PreloadCharacterMotions(char*, int, ...);
 
 /* ADDRESS: GOLDTL 0x004033e0 */
@@ -1224,14 +1224,14 @@ void ch_Updatelowpoly(char* obj)
 						(float*) (*(char**) (obj + 0x34) + 0x4c),
 						2.0f
 					)) {
-					d3_SetNodePosition(*(char**) (obj + 0x22c), (int*) (*(char**) (obj + 0x34) + 0x4c));
+					d3_SetObjectPosition(*(char**) (obj + 0x22c), (int*) (*(char**) (obj + 0x34) + 0x4c));
 				}
 				if (*(char**) (*(char**) (obj + 0x34) + 0x1cc) != 0 && !CompareVector3WithinTolerance(
 																		   (float*) (*(char**) (obj + 0x22c) + 0x84),
 																		   (float*) (*(char**) (obj + 0x34) + 0x84),
 																		   0.05f
 																	   )) {
-					d3_SetObjectRotation(*(char**) (obj + 0x22c), (float*) (*(char**) (obj + 0x34) + 0x84));
+					d3_SetObjectAngle(*(char**) (obj + 0x22c), (float*) (*(char**) (obj + 0x34) + 0x84));
 				}
 			}
 			else {
@@ -1389,7 +1389,7 @@ int ch_CreateMesh(char* model, char* resource, float* position)
 #ifdef REBREW_GOLD
 	d3_UpdateObjectLighting(*(char**) (model + 0x34));
 #endif
-	d3_InvalidateSubTreeFlags(*(char**) (model + 0x34), 1);
+	d3_InvalidateObject(*(char**) (model + 0x34), 1);
 	*(int*) (model + 4) = 1;
 	if (strstr(model + 8, "RATTE") || strstr(model + 8, "HUND") || strstr(model + 8, "KATZE") ||
 		strstr(model + 8, "PFERD")) {
@@ -1439,7 +1439,7 @@ int ch_MoveCharacter2Universe(char* obj, void* universe)
 
 	if (obj != 0 && *(void**) (obj + 0x88) != 0 && universe != 0 &&
 		d3_MoveObjectToScene(*(void**) (obj + 0x34), *(void**) (obj + 0x88), universe)) {
-		d3_SetObjectOffset(*(void**) (obj + 0x34), (int*) d3_ZeroVec4);
+		d3_SetObjectPostCenter(*(void**) (obj + 0x34), (int*) d3_ZeroVec4);
 		if (*(void***) (obj + 0x124) != 0) {
 			d3_MoveObjectToScene(**(void***) (obj + 0x124), *(void**) (obj + 0x88), universe);
 		}
@@ -1522,8 +1522,8 @@ void* ch_AttachTransport(char* obj, D3_OBJECT* node_arg)
 		(*(float*) (n + 0x1a0) + *(float*) (n + 0x190)) * 0.0f - *(float*) (n + 0x1b0) * 70.0f + *(float*) (n + 0x1c0);
 	pos[2] =
 		(*(float*) (n + 0x1a4) + *(float*) (n + 0x194)) * 0.0f - *(float*) (n + 0x1b4) * 70.0f + *(float*) (n + 0x1c4);
-	d3_SetNodePosition(node, pos);
-	d3_SetObjectRotation(node, *(char**) (obj + 0x34) + 0x84);
+	d3_SetObjectPosition(node, pos);
+	d3_SetObjectAngle(node, *(char**) (obj + 0x34) + 0x84);
 	node->moving = 0;
 	node->attached = 1;
 	node->detached = 0;
@@ -1605,13 +1605,13 @@ void ch_UpdateAttachedModelPosition(char* obj, unsigned char force)
 	position[0] = *(float*) (model + 0x4c) - relative[0];
 	position[1] = *(float*) (model + 0x50) - relative[1];
 	position[2] = *(float*) (model + 0x54) - relative[2];
-	d3_SetNodePosition(attachment, (int*) position);
+	d3_SetObjectPosition(attachment, (int*) position);
 	angle = -(6.2831855f - d3_ComputeYawToTarget(attachment, (float*) (model + 0x4c)));
 	*(int*) &rotation[0] = *(int*) (attachment + 0x84);
 	*(int*) &rotation[1] = *(int*) (attachment + 0x88);
 	*(int*) &rotation[2] = *(int*) (attachment + 0x8c);
 	rotation[1] += angle;
-	d3_SetObjectRotation(attachment, rotation);
+	d3_SetObjectAngle(attachment, rotation);
 	if (d3sm_3D2SuperMap((float*) map, (float*) (attachment + 0x4c), &col, &row, &height)) {
 		cell = *(int*) (((D3SM_MAP_RECORD*) map)->f_24.p + (((D3SM_MAP_RECORD*) map)->f_20 * row + col) * 0x1c);
 		if ((cell == 0 || cell == 13) && *(char**) (*(char**) (obj + 0x88) + 0xac) == 0) {
@@ -1640,7 +1640,7 @@ void ch_UpdateAttachedModelPosition(char* obj, unsigned char force)
 			*(float*) (attachment + 0x50) += (height - *(float*) (attachment + 0x50)) * 0.25f;
 		}
 	}
-	d3_SetNodePosition(attachment, (int*) (attachment + 0x4c));
+	d3_SetObjectPosition(attachment, (int*) (attachment + 0x4c));
 cache_position:
 	*(int*) (*(char**) (obj + 0x124) + 4) = *(int*) (model + 0x4c);
 	*(int*) (*(char**) (obj + 0x124) + 8) = *(int*) (model + 0x50);
@@ -2528,7 +2528,7 @@ int ch_PlaceOnGround(void* object, int force)
 				else {
 					pos[1] = height;
 				}
-				d3_SetNodePosition(node, (int*) pos);
+				d3_SetObjectPosition(node, (int*) pos);
 			}
 			result = cell;
 		}
@@ -2665,8 +2665,8 @@ void ch_SetCameraView(char* object, int view)
 	float b[4];
 
 	ch_GetCameraView(object, view, b, a);
-	d3_SetObjectRotation(d3_ActiveCamera, a);
-	d3_SetNodePosition(d3_ActiveCamera, b);
+	d3_SetObjectAngle(d3_ActiveCamera, a);
+	d3_SetObjectPosition(d3_ActiveCamera, b);
 }
 
 /* --- ch_AnimateCameraView.c --- */
@@ -2722,7 +2722,7 @@ void ch_StepToTargetPosition(unsigned char* e)
 	v[0] += *(float*) (p + 0x78);
 	v[1] += *(float*) (p + 0x7c);
 	v[2] += *(float*) (p + 0x80);
-	d3_SetObjectOffset(p, (int*) v);
+	d3_SetObjectPostCenter(p, (int*) v);
 	p = *(char**) (e + 0x34);
 	v[0] += *(float*) (p + 0x4c);
 	v[1] += *(float*) (p + 0x50);
@@ -2737,8 +2737,8 @@ void ch_StepToTargetPosition(unsigned char* e)
 	*(float*) (e + 0x114) = d3_ZeroVec4[0];
 	*(float*) (e + 0x118) = d3_ZeroVec4[1];
 	*(float*) (e + 0x11c) = d3_ZeroVec4[2];
-	d3_SetObjectOffset(*(char**) (e + 0x34), (int*) d3_ZeroVec4);
-	d3_SetNodePosition(*(char**) (e + 0x34), v);
+	d3_SetObjectPostCenter(*(char**) (e + 0x34), (int*) d3_ZeroVec4);
+	d3_SetObjectPosition(*(char**) (e + 0x34), v);
 }
 
 /* --- ch_RandomIndex.c --- */
@@ -3904,7 +3904,7 @@ typedef struct CH_DUMMY_PICKS {
 /* Inferred 32-pointer result view; native stack allocation is 0x84 bytes. */
 
 #if !defined(REBREW_GOLD)
-void d3_VisitSceneObjects(char* scene, int node, int flags, void* callback, CH_DUMMY_PICKS* context);
+void d3_EnumObjectsUniverse(char* scene, int node, int flags, void* callback, CH_DUMMY_PICKS* context);
 #endif
 int ch_CollectMatchingDummyNodes(char*, CH_DUMMY_PICKS*);
 
@@ -3956,7 +3956,7 @@ char* ch_SelectRandomDummy(void)
 	CH_DUMMY_PICKS p;
 
 	memset(&p, 0, sizeof(p));
-	d3_VisitSceneObjects(((char*) d3_ActiveScene), 0, 0x100, (void*) ch_CollectMatchingDummyNodes, &p);
+	d3_EnumObjectsUniverse(((char*) d3_ActiveScene), 0, 0x100, (void*) ch_CollectMatchingDummyNodes, &p);
 	if (p.count == 0) {
 		return 0;
 	}
@@ -4134,7 +4134,7 @@ int ch_AdjustHeightToGround(char* ev)
 					height += 3.0f;
 				}
 				*(float*) (node + 0x50) = (height - *(float*) (node + 0x50)) * 0.25f + *(float*) (node + 0x50);
-				d3_SetNodePosition(node, (float*) (node + 0x4c));
+				d3_SetObjectPosition(node, (float*) (node + 0x4c));
 			}
 		}
 	}
@@ -4194,7 +4194,7 @@ int ch_DownsamplePath(char* flags, PairRun* src, PathPt* dst, char* scale)
 }
 
 /* --- ch_SetBodyAttachment.c --- */
-void d3_AttachChildToParentPoint(char*, char*);
+void d3_LinkSubObject2Dummy(char*, char*);
 /* ADDRESS: GOLDTL 0x00407800 */
 /* ADDRESS: GOLDDETL 0x004069a0 */
 /* ADDRESS: GOLD 0x00406c60 */
@@ -4241,13 +4241,13 @@ void ch_SetBodyAttachment(char* e, int mode, char* name)
 		d3_UpdateObjectLighting(*slot);
 #endif
 		if (mode == 1) {
-			d3_AttachChildToParentPoint(*slot, "d3_LeftHand");
+			d3_LinkSubObject2Dummy(*slot, "d3_LeftHand");
 		}
 		else if (mode == 2) {
-			d3_AttachChildToParentPoint(*slot, "d3_RightHand");
+			d3_LinkSubObject2Dummy(*slot, "d3_RightHand");
 		}
 		else if (mode == 3) {
-			d3_AttachChildToParentPoint(*slot, "d3_Head");
+			d3_LinkSubObject2Dummy(*slot, "d3_Head");
 		}
 		d3_SelectSceneContext(previous, 1);
 		return;
@@ -4413,7 +4413,7 @@ void ch_ExecuteTurn90(char* task)
 			*(char**) (*(char**) (*(char**) (task + 0x14) + 0x34) + 0x1ec) + 0xf4,
 			*(char**) (*(char**) (owner + 0x70) + 0x68)
 		);
-		d3_SetObjectRotation(*(char**) (*(char**) (task + 0x14) + 0x34), (float*) (task + 0x18));
+		d3_SetObjectAngle(*(char**) (*(char**) (task + 0x14) + 0x34), (float*) (task + 0x18));
 		d3_FreeObjectAnimation(*(char**) (*(char**) (task + 0x14) + 0x34));
 		*(int*) (owner + 0x78) = 0;
 		ch_RemoveQueueEntry(task);
@@ -5978,7 +5978,7 @@ Lafter:
 				++*(unsigned char*) (eventEntry + 0x158);
 				return 0;
 			}
-			d3_SetNodePosition((void*) *(int*) (character + 0x34), (eventEntry + 0x144));
+			d3_SetObjectPosition((void*) *(int*) (character + 0x34), (eventEntry + 0x144));
 			ch_PlaceOnGround(character, 1);
 		}
 		ch_FinishAni(character);
@@ -6053,7 +6053,7 @@ Lafter:
 
 /* --- ch_WalkOnPathRotation.c --- */
 
-void d3_SetObjectEulerRotation(int object, int x, int y, int z);
+void d3_SetObjectAngleDirect(int object, int x, int y, int z);
 
 /* ADDRESS: GOLDTL 0x0040a200 */
 /* ADDRESS: GOLDDETL 0x00409100 */
@@ -6115,7 +6115,7 @@ void ch_WalkOnPathRotation(char* obj)
 				*(int*) (obj + 0x108) = 0;
 			}
 		}
-		d3_SetObjectEulerRotation((int) o, *(int*) (o + 0x84), *(int*) &angle, *(int*) (o + 0x8c));
+		d3_SetObjectAngleDirect((int) o, *(int*) (o + 0x84), *(int*) &angle, *(int*) (o + 0x8c));
 		return;
 	}
 	if (*(float*) (obj + 0x108) > 0.0f) {
@@ -6161,7 +6161,7 @@ void ch_WalkOnPathRotation(char* obj)
 				*(int*) (obj + 0x108) = 0;
 			}
 		}
-		d3_SetObjectEulerRotation((int) o, *(int*) (o + 0x84), *(int*) &angle, *(int*) (o + 0x8c));
+		d3_SetObjectAngleDirect((int) o, *(int*) (o + 0x84), *(int*) &angle, *(int*) (o + 0x8c));
 		return;
 	}
 	o = *(char**) (inst + 0x34);
@@ -6336,7 +6336,7 @@ void ch_WalkOnPath(char* obj)
 					*(unsigned short*) (*(char**) (obj + 0x14) + 0x8c) |= 8;
 				}
 				*(unsigned int*) (obj + 0x160) |= 0x80;
-				d3_SetNodePosition(*(char**) (inst + 0x34), (int*) (obj + 0x144));
+				d3_SetObjectPosition(*(char**) (inst + 0x34), (int*) (obj + 0x144));
 				ch_PlaceOnGround(inst, d3_CurrentContextIndex != 0);
 				return;
 			}
@@ -6727,7 +6727,7 @@ void ch_WalkOnPath58(char* obj)
 				a = d + *(float*) (o + 0x88);
 			}
 		}
-		d3_SetObjectEulerRotation((int) o, *(int*) (o + 0x84), *(int*) &a, *(int*) (o + 0x8c));
+		d3_SetObjectAngleDirect((int) o, *(int*) (o + 0x84), *(int*) &a, *(int*) (o + 0x8c));
 	}
 	else if (*(float*) (obj + 0x108) > 0.0f) {
 		o = *(char**) (*(int*) (obj + 0x14) + 0x34);
@@ -6770,7 +6770,7 @@ void ch_WalkOnPath58(char* obj)
 				a = d + *(float*) (o + 0x88);
 			}
 		}
-		d3_SetObjectEulerRotation((int) o, *(int*) (o + 0x84), *(int*) &a, *(int*) (o + 0x8c));
+		d3_SetObjectAngleDirect((int) o, *(int*) (o + 0x84), *(int*) &a, *(int*) (o + 0x8c));
 	}
 	else {
 		o = *(char**) (*(int*) (obj + 0x14) + 0x34);

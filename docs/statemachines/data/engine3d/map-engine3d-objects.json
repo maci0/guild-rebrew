@@ -106,7 +106,7 @@
       "basis": "source"
     },
     {
-      "function": "d3_UnlinkObject",
+      "function": "d3_EntangleObject",
       "module": "GOLDTL",
       "va": "0x0043a0a0",
       "basis": "source"
@@ -300,7 +300,7 @@
     {
       "id": "d3-object-teardown",
       "label": "Scene object unlink and teardown",
-      "doc": "How a 3D scene object leaves the scene tree. Mask 2 of flags0 marks a linked object. d3_UnlinkObject takes it out of its parent's child list, d3_DestroyObject unlinks and then disposes it.",
+      "doc": "How a 3D scene object leaves the scene tree. Mask 2 of flags0 marks a linked object. d3_EntangleObject takes it out of its parent's child list, d3_DestroyObject unlinks and then disposes it.",
       "machine": "d3-object-teardown"
     }
   ],

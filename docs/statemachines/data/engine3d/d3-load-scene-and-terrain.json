@@ -153,7 +153,7 @@
       "event": "step",
       "calls": [
         "d3_SelectSceneContext",
-        "d3_TraverseSceneObjects"
+        "d3_EnumObjectsUniverseNoUserData"
       ],
       "doc": "The floor mode bits take d3_FloorDetailStep, objects matching 0x1c0 get d3_BindBuildingSceneObjects and objects matching 0xc0 get d3_ClearSceneObjectActiveFlag.",
       "src": "d3_LoadSceneAndTerrain:22"

@@ -64,7 +64,7 @@
       "role": "output",
       "type": "bool",
       "init": 0,
-      "doc": "d3_SetNodePosition was called on the node at slot+0x30 in this update."
+      "doc": "d3_SetObjectPosition was called on the node at slot+0x30 in this update."
     }
   ],
   "events": [
@@ -142,7 +142,7 @@
       "calls": [
         "d3_LerpVec3",
         "d3_TransformDirection",
-        "d3_SetNodePosition"
+        "d3_SetObjectPosition"
       ],
       "doc": "Playback entered the marked range. The node's current position (node+0x4c..0x54) is stored in slot+0x20..0x28 and the node is moved by the track point's offset from the start frame.",
       "src": "0x00432a86"
@@ -158,7 +158,7 @@
       "calls": [
         "d3_LerpVec3",
         "d3_TransformDirection",
-        "d3_SetNodePosition"
+        "d3_SetObjectPosition"
       ],
       "src": "0x00432aa1",
       "doc": "Playback went back before the marked range, so the node is left alone for now."

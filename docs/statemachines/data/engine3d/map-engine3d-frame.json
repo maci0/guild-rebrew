@@ -49,13 +49,13 @@
       "basis": "source"
     },
     {
-      "function": "d3_SetFog",
+      "function": "d3_SetFogMode",
       "module": "GOLDTL",
       "va": "0x00438920",
       "basis": "source"
     },
     {
-      "function": "d3_RenderScene",
+      "function": "d3_Draw",
       "module": "GOLDTL",
       "va": "0x0043ad20",
       "basis": "native"
@@ -74,7 +74,7 @@
       "basis": "source"
     },
     {
-      "function": "d3_UpdateScene",
+      "function": "d3_Advance",
       "module": "GOLDTL",
       "va": "0x0043b170",
       "status": "RELOC",
@@ -101,7 +101,7 @@
       "basis": "native"
     },
     {
-      "function": "d3_RenderSortedTrianglesHW",
+      "function": "DrawPolys_D3D",
       "module": "GOLD",
       "va": "0x0043a7d0",
       "basis": "native"
@@ -162,7 +162,7 @@
     {
       "id": "to-d3-scene-update-cycle",
       "label": "Scene update cycle",
-      "doc": "The frame loop draws the scene: Scene update cycle (d3_UpdateScene)."
+      "doc": "The frame loop draws the scene: Scene update cycle (d3_Advance)."
     },
     {
       "id": "to-d3-selection-box-character-flag",
@@ -230,7 +230,7 @@
     {
       "id": "d3-gold-material-clip-plane",
       "label": "Per-frame clip plane object",
-      "doc": "GOLD keeps one object per frame whose material carries flag 0x20 at +0x68 (a mirror) as the clip plane object (global 0x0063344c). d3_PrepareMirrorData is offered each drawn object; the first one that qualifies claims the slot until d3_RenderScene resets it.",
+      "doc": "GOLD keeps one object per frame whose material carries flag 0x20 at +0x68 (a mirror) as the clip plane object (global 0x0063344c). d3_PrepareMirrorData is offered each drawn object; the first one that qualifies claims the slot until d3_Draw resets it.",
       "machine": "d3-gold-material-clip-plane"
     },
     {
@@ -242,7 +242,7 @@
     {
       "id": "d3-render-scene-frame",
       "label": "Scene frame render pass order",
-      "doc": "Orders the stages of one d3_RenderScene call in the Direct3D 8 editions: clear, floor visibility, lights, shadows, fog, sky, terrain, objects, reflections, alpha list, shadow patches, water and the scene list.",
+      "doc": "Orders the stages of one d3_Draw call in the Direct3D 8 editions: clear, floor visibility, lights, shadows, fog, sky, terrain, objects, reflections, alpha list, shadow patches, water and the scene list.",
       "machine": "d3-render-scene-frame"
     },
     {
@@ -260,7 +260,7 @@
     {
       "id": "d3-scene-update-cycle",
       "label": "Scene update cycle",
-      "doc": "One call of d3_UpdateScene.",
+      "doc": "One call of d3_Advance.",
       "machine": "d3-scene-update-cycle"
     },
     {

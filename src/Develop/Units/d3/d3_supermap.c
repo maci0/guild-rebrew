@@ -189,7 +189,7 @@ typedef struct {
 extern int* d3_PolyListWritePtr;
 extern int d3_PolyListCount;
 #else
-void d3_UpdateObjectCameraTransform(char* obj, char* cam, int flag);
+void d3_UpdateObjectMatrices(char* obj, char* cam, int flag);
 void d3_RasterizeHeightTriangle(
 	float* uvs,
 	unsigned char* depths,
@@ -204,14 +204,14 @@ void d3_RasterizeHeightTriangle(
 #if defined(REBREW_GOLD)
 extern void* d3_PolyList1;
 #endif
-void d3_VisitSceneObjects(int scene, int node, int flags, void* callback, void* context);
+void d3_EnumObjectsUniverse(int scene, int node, int flags, void* callback, void* context);
 
 #if defined(REBREW_GOLD)
-void d3_SetObjectEulerRotation(char* node, float x, float y, float z);
-void d3_SetNodePosition(char* node, float* position);
-void d3_SetObjectRotation(char* node, float* rotation);
-void d3_UpdateAllObjectLods(void);
-void d3_RadixSortRenderEntries(int count, int short_keys);
+void d3_SetObjectAngleDirect(char* node, float x, float y, float z);
+void d3_SetObjectPosition(char* node, float* position);
+void d3_SetObjectAngle(char* node, float* rotation);
+void d3_FillCameCoord(void);
+void SortPolys(int count, int short_keys);
 void d3_RasterizeHeightTriangle(
 	float* uvs,
 	unsigned char* depths,
@@ -774,7 +774,7 @@ char d3sm_AccumulateObjectBounds(char* object, float* bounds)
 			flags = *(unsigned char*) (object + 0x216);
 			if ((flags & 3) == 0 || (flags & 0xc) != 0) {
 				if ((flags & 0x20) == 0) {
-					d3_UpdateObjectCameraTransform(object, d3_ActiveCamera, 0);
+					d3_UpdateObjectMatrices(object, d3_ActiveCamera, 0);
 				}
 				corner_rows =
 					(*(D3_OBJECT_CORNER_ROWS_FN*) (*(char**) (object_context + 0x318) +
@@ -1060,16 +1060,16 @@ void d3sm_Rebuild(int* m, unsigned char* t)
 	camera_rotation[0] = *(float*) ((char*) d3_ActiveCamera + 0x84);
 	camera_rotation[1] = *(float*) ((char*) d3_ActiveCamera + 0x88);
 	camera_rotation[2] = *(float*) ((char*) d3_ActiveCamera + 0x8c);
-	d3_SetNodePositionXYZ((int) d3_ActiveCamera, 0, 0, 0);
-	d3_SetObjectEulerRotation((char*) d3_ActiveCamera, 0.0f, 0.0f, 0.0f);
-	d3_UpdateAllObjectLods();
+	d3_SetObjectPositionDirect((int) d3_ActiveCamera, 0, 0, 0);
+	d3_SetObjectAngleDirect((char*) d3_ActiveCamera, 0.0f, 0.0f, 0.0f);
+	d3_FillCameCoord();
 	box.mn[0] = 1e10f;
 	box.mn[1] = 1e10f;
 	box.mn[2] = 1e10f;
 	box.mx[0] = -1e10f;
 	box.mx[1] = -1e10f;
 	box.mx[2] = -1e10f;
-	d3_VisitSceneObjects((int) d3_ActiveScene, 0, 0x40, (void (*)(void)) d3_ExpandObjectBounds, &box);
+	d3_EnumObjectsUniverse((int) d3_ActiveScene, 0, 0x40, (void (*)(void)) d3_ExpandObjectBounds, &box);
 	if (m[9]) {
 		{
 			int fill_size = m[8] * m[8] * 0x1c;
@@ -1244,8 +1244,8 @@ void d3sm_Rebuild(int* m, unsigned char* t)
 	}
 	d3_PolyListCount = 0;
 	d3_PolyListWritePtr = (int*) d3_PolyList1;
-	d3_VisitSceneObjects((int) d3_ActiveScene, 0, 0x40, (void (*)(void)) d3_ProjectObjectToSupermap, m);
-	d3_RadixSortRenderEntries(d3_PolyListCount, 0);
+	d3_EnumObjectsUniverse((int) d3_ActiveScene, 0, 0x40, (void (*)(void)) d3_ProjectObjectToSupermap, m);
+	SortPolys(d3_PolyListCount, 0);
 	for (i = 0; i < d3_PolyListCount; i++) {
 		face = ((D3SM_ENTRY*) d3_PolyList1)[i].face;
 		if (face->flags & 0x40) {
@@ -1312,8 +1312,8 @@ void d3sm_Rebuild(int* m, unsigned char* t)
 			((int*) m[9])[(m[8] * (i + 1) - 1) * 7] = 0xd;
 		}
 	}
-	d3_SetNodePosition((char*) d3_ActiveCamera, camera_position);
-	d3_SetObjectRotation((char*) d3_ActiveCamera, camera_rotation);
+	d3_SetObjectPosition((char*) d3_ActiveCamera, camera_position);
+	d3_SetObjectAngle((char*) d3_ActiveCamera, camera_rotation);
 	d3_SceneRenderLock--;
 #else
 	D3SM_BBOX box;
@@ -1350,7 +1350,7 @@ void d3sm_Rebuild(int* m, unsigned char* t)
 	box.mx[0] = -1e10f;
 	box.mx[1] = -1e10f;
 	box.mx[2] = -1e10f;
-	d3_VisitSceneObjects(d3_ActiveScene, 0, 0x40, (void (*)(void)) d3sm_AccumulateObjectBounds, &box);
+	d3_EnumObjectsUniverse(d3_ActiveScene, 0, 0x40, (void (*)(void)) d3sm_AccumulateObjectBounds, &box);
 	if (m[9]) {
 		byte_count = m[8] * m[8] * 0x1c;
 		cells = (int*) m[9];
@@ -1509,7 +1509,7 @@ void d3sm_Rebuild(int* m, unsigned char* t)
 		/* clang-format on */
 #endif
 	}
-	d3_VisitSceneObjects(d3_ActiveScene, 0, 0x40, (void (*)(void)) d3sm_DrawMeshTriangles, m);
+	d3_EnumObjectsUniverse(d3_ActiveScene, 0, 0x40, (void (*)(void)) d3sm_DrawMeshTriangles, m);
 	if (m[9]) {
 		((void (*)(int*, int, int)) d3_RelabelMatchingCells)(m, 0xb, 0xc);
 		for (i = 0; i < m[8]; i++) {

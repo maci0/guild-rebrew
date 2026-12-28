@@ -44,7 +44,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | scan | `n < 7` | Scanning | The answer is reset and the scene walk starts. | `found = 0` | `d3_VisitSceneObjects` | `d3_HasAnySceneObjectSlot:5` |
+| 0 | any state | scan | `n < 7` | Scanning | The answer is reset and the scene walk starts. | `found = 0` | `d3_EnumObjectsUniverse` | `d3_HasAnySceneObjectSlot:5` |
 | 1 | any state | scan |  | No scan | There are only seven slots, so a higher index is answered with no at once. | `found = 0` |  | `d3_HasAnySceneObjectSlot:8` |
 | 2 | Scanning | visit | `(kind == 5 \|\| kind == 6) && shaped && (d_pos \|\| e_pos)` | Found | For kinds 5 and 6 either of the two strength fields makes the slot live. | `found = 1` |  | `d3_CheckObjectHasActiveSlot:11` |
 | 3 | Scanning | visit | `kind == 7 && shaped && d_pos` | Found | For kind 7 only the first strength field counts. | `found = 1` |  | `d3_CheckObjectHasActiveSlot:20` |
@@ -57,7 +57,7 @@ stateDiagram-v2
 | Event | Label | Notes |
 | --- | --- | --- |
 | `scan` | d3_HasAnySceneObjectSlot(n) | A caller asks about slot n. |
-| `visit` | callback for one object | d3_VisitSceneObjects calls d3_CheckObjectHasActiveSlot for one object (mask 0x1e). |
+| `visit` | callback for one object | d3_EnumObjectsUniverse calls d3_CheckObjectHasActiveSlot for one object (mask 0x1e). |
 | `end` | walk finished | The walk has no more objects. |
 
 ## Variables

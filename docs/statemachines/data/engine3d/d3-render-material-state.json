@@ -244,7 +244,7 @@
     "The material colour and alpha are cached too (d3_CachedMaterialAlpha, d3_CachedMaterialColor) and d3_SetScaledMaterial runs only when either changes (d3_SetRenderMaterialState:50).",
     "With alpha test on, the alpha reference is 0 while blending and 0xbf while opaque (d3_SetRenderMaterialState:63).",
     "With culling enabled the cull mode is 2 during the reflection pass and 3 otherwise (d3_SetRenderMaterialState:67).",
-    "d3_ResetRenderStates does not write d3_CullDisabled; d3_RenderScene re-applies the cull mode after the alpha list.",
+    "d3_ResetRenderStates does not write d3_CullDisabled; d3_Draw re-applies the cull mode after the alpha list.",
     "Addresses: GOLDTL 0x004372d0 and GOLDDETL 0x004307d0. GOLD and GOLDDE have no row for this function."
   ]
 }

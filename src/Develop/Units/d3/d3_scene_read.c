@@ -40,12 +40,12 @@ int vfs_ReadByte(void* stream, void* dst);
 int vfs_ReadDword(void* stream, void* dst);
 void vfs_ReadVec3(void* stream, void* dst);
 void ReportMessage(const char* msg);
-void d3_SetNodePosition(char* object, void* vector);
-void d3_SetObjectRotation(char* object, void* vector);
-void d3_RegisterSceneObject(char* object);
-void d3_AppendObjectSibling(char* object, char* sibling);
-void d3_AttachSceneNode(char* object, char* child);
-void d3_AddObjectDrawData(char* object);
+void d3_SetObjectPosition(char* object, void* vector);
+void d3_SetObjectAngle(char* object, void* vector);
+void d3_RegisterObject(char* object);
+void d3_AddNextObject(char* object, char* sibling);
+void d3_AddSubObject(char* object, char* child);
+void AddObjectDrawData(char* object);
 char d3_SetObjectVisible(char* object, char on);
 int d3_LoadModel(char* a, char* b);
 void d3_LoadTextureSurface(void* resource, int selector);
@@ -200,7 +200,7 @@ char* rd_object(void* stream, char* parent, unsigned int version, unsigned char 
 				}
 				else {
 					if (RD_DRAW(object) == 0) {
-						d3_AddObjectDrawData(object);
+						AddObjectDrawData(object);
 					}
 					for (i = 0; i < type; i++) {
 						vfs_ReadCString(stream, name);
@@ -356,8 +356,8 @@ char* rd_object(void* stream, char* parent, unsigned int version, unsigned char 
 				ReportMessage("Unkown Object-Type in rd_object()!");
 				break;
 			}
-			d3_SetObjectRotation(object, object + 0x84);
-			d3_SetNodePosition(object, object + 0x4c);
+			d3_SetObjectAngle(object, object + 0x84);
+			d3_SetObjectPosition(object, object + 0x4c);
 			if (((D3_OBJECT_VIEW_GOLD*) object)->scene_kind == 1) {
 				object[0x210] = (object[0x210] & 0xdf);
 			}
@@ -382,21 +382,21 @@ char* rd_object(void* stream, char* parent, unsigned int version, unsigned char 
 		}
 		vfs_ReadByte(stream, &b);
 		if (b != 0) {
-			d3_AttachSceneNode(object, rd_object(stream, object, version, resources));
+			d3_AddSubObject(object, rd_object(stream, object, version, resources));
 		}
 		if (((D3_OBJECT_VIEW_GOLD*) object)->parent.p == 0 && synthetic_parent == 0) {
-			d3_RegisterSceneObject(object);
+			d3_RegisterObject(object);
 		}
 		vfs_ReadByte(stream, &sibling);
 		if (sibling != 0) {
-			d3_AppendObjectSibling(object, rd_object(stream, parent, version, resources));
+			d3_AddNextObject(object, rd_object(stream, parent, version, resources));
 		}
 		if (b == 0 && sibling == 0 && synthetic_parent == 1) {
 			m_FreeTracked(object);
 			object = 0;
 		}
 		else if (synthetic_parent != 0) {
-			d3_RegisterSceneObject(object);
+			d3_RegisterObject(object);
 		}
 		if (version >= 0x3a6c00a7u) {
 			d3_ReadObjectEvents(stream, object);
@@ -432,12 +432,12 @@ char* rd_object(void* stream, char* parent, unsigned int version, unsigned char 
 #else
 #include "Develop/Units/d3/d3_object_view.h"
 void ReportMessage(const char* msg);
-void d3_SetNodePosition(char* object, void* vector);
-void d3_SetObjectRotation(char* object, void* vector);
-void d3_RegisterSceneObject(char* object);
-void d3_AppendObjectSibling(char* object, char* sibling);
-void d3_AttachSceneNode(char* object, char* child);
-void d3_AddObjectDrawData(char* object);
+void d3_SetObjectPosition(char* object, void* vector);
+void d3_SetObjectAngle(char* object, void* vector);
+void d3_RegisterObject(char* object);
+void d3_AddNextObject(char* object, char* sibling);
+void d3_AddSubObject(char* object, char* child);
+void AddObjectDrawData(char* object);
 char d3_SetObjectVisible(char* object, char on);
 int d3_GetSceneVersionSlotCount(unsigned int version);
 int d3_LoadModel(char* a, char* b);
@@ -571,7 +571,7 @@ char* rd_object(void* stream, char* parent, unsigned int version, unsigned char 
 				}
 				else {
 					if (RD_DRAW(object) == 0) {
-						d3_AddObjectDrawData(object);
+						AddObjectDrawData(object);
 					}
 					for (i = 0; i < type; i++) {
 						vfs_ReadCString(stream, name);
@@ -736,8 +736,8 @@ char* rd_object(void* stream, char* parent, unsigned int version, unsigned char 
 				ReportMessage("Unkown Object-Type in rd_object()!");
 				break;
 			}
-			d3_SetObjectRotation(object, object + 0x84);
-			d3_SetNodePosition(object, object + 0x4c);
+			d3_SetObjectAngle(object, object + 0x84);
+			d3_SetObjectPosition(object, object + 0x4c);
 			object[0x214] = (object[0x214] | 0x80);
 			if (marker != 0) {
 				d3_SetObjectVisible(object, 0);
@@ -759,21 +759,21 @@ char* rd_object(void* stream, char* parent, unsigned int version, unsigned char 
 		}
 		vfs_ReadByte(stream, &b);
 		if (b != 0) {
-			d3_AttachSceneNode(object, rd_object(stream, object, version, resources));
+			d3_AddSubObject(object, rd_object(stream, object, version, resources));
 		}
 		if (((D3_OBJECT_VIEW_TL*) object)->eltern.p == 0 && synthetic_parent == 0) {
-			d3_RegisterSceneObject(object);
+			d3_RegisterObject(object);
 		}
 		vfs_ReadByte(stream, &sibling);
 		if (sibling != 0) {
-			d3_AppendObjectSibling(object, rd_object(stream, parent, version, resources));
+			d3_AddNextObject(object, rd_object(stream, parent, version, resources));
 		}
 		if (b == 0 && sibling == 0 && synthetic_parent == 1) {
 			m_FreeTracked(object);
 			object = 0;
 		}
 		else if (synthetic_parent != 0) {
-			d3_RegisterSceneObject(object);
+			d3_RegisterObject(object);
 		}
 		if (version >= 0x3a6c00a7u) {
 			d3_ReadObjectEvents(stream, object);
@@ -1119,10 +1119,10 @@ extern int* d3_InteriorSupermap;
 int vfs_ReadByte(void* stream, void* dst);
 int vfs_ReadDword(void* stream, void* dst);
 #endif
-char* d3_GetNextSceneNode(char* object);
+char* d3_GetNextObject(char* object);
 void d3_DisposeObject(char* object);
 #if !defined(REBREW_GOLD)
-void d3_RegisterSceneObject(char* object);
+void d3_RegisterObject(char* object);
 #endif
 char* d3_CloneObject(char* object);
 int d3_GetSceneVersionSlotCount(unsigned version);
@@ -1225,7 +1225,7 @@ char d3_LoadScene(const char* filename, void* stream, SCENE_PROGRESS progress)
 			vfs_ReadDwordTL(s, &fog_color);
 			vfs_ReadDword(s, &fog_a);
 			vfs_ReadDword(s, &fog_b);
-			d3_SetFog(fog_a, fog_b, fog_color);
+			d3_SetFogMode(fog_a, fog_b, fog_color);
 		}
 		/* The reference writes the row count into index before the loop
 		 * and never reads it back. */
@@ -1294,8 +1294,8 @@ char d3_LoadScene(const char* filename, void* stream, SCENE_PROGRESS progress)
 			if (*(int*) (obj + 0x218) == 3 && strcmpi(name, obj) == 0) {
 				d3_MegaCamera = (int) obj;
 				if ((obj[CAMERA_FLAG_BYTE] & CAMERA_FLAG) != 0) {
-					d3_SetNodePosition(obj, (int*) (obj + 0x5c));
-					d3_SetObjectRotation(obj, (int*) (obj + 0x90));
+					d3_SetObjectPosition(obj, (int*) (obj + 0x5c));
+					d3_SetObjectAngle(obj, (int*) (obj + 0x90));
 				}
 				d3_SetActiveCamera(obj);
 				break;
@@ -1319,10 +1319,10 @@ char d3_LoadScene(const char* filename, void* stream, SCENE_PROGRESS progress)
 				clone = d3_CloneObject(obj);
 				clone[FLOOR_CLONE_FLAG_BYTE] |= FLOOR_CLONE_FLAG;
 				strcat(clone, "boden");
-				d3_RegisterSceneObject(clone);
+				d3_RegisterObject(clone);
 				break;
 			}
-			obj = d3_GetNextSceneNode(obj);
+			obj = d3_GetNextObject(obj);
 		}
 	}
 	if (d3_CurrentFloor == 0) {
@@ -1357,8 +1357,8 @@ char d3_LoadScene(const char* filename, void* stream, SCENE_PROGRESS progress)
 
 /* --- d3_LoadObjectFile.c --- */
 int vfs_ReadDwordTL(void* stream, void* dst);
-void d3_AppendObjectSibling(char* object, char* sibling);
-void d3_AttachSceneNode(char* object, char* child);
+void d3_AddNextObject(char* object, char* sibling);
+void d3_AddSubObject(char* object, char* child);
 
 /* Reads one object, or a list of objects, and attaches them under the parent. */
 
@@ -1392,7 +1392,7 @@ int d3_LoadObjectFile(char* path, void* stream, char* parent)
 				for (i = 0; i < count; i++) {
 					object = rd_object(s, parent, magic, 1);
 					if (result != 0 && object != 0 && parent != 0) {
-						d3_AppendObjectSibling(result, object);
+						d3_AddNextObject(result, object);
 					}
 					if (object != 0 && result == 0) {
 						result = object;
@@ -1412,7 +1412,7 @@ int d3_LoadObjectFile(char* path, void* stream, char* parent)
 			}
 		}
 		if (result != 0 && parent != 0) {
-			d3_AttachSceneNode(parent, result);
+			d3_AddSubObject(parent, result);
 		}
 	}
 	return (int) result;
@@ -1482,8 +1482,8 @@ void ReportMessage(const char*);
 #define DebugScaleStep 30.0f
 
 void d3_SetZEnableMode(char on);
-void d3_TraverseSceneObjects(int list, char* p, int mask, void (*fn)(char*));
-void d3_InvalidateSceneRenderCache(unsigned char a);
+void d3_EnumObjectsUniverseNoUserData(int list, char* p, int mask, void (*fn)(char*));
+void d3_InvalidateAll(unsigned char a);
 void io_SetMouseCursorPos(int x, int y);
 char d3_StepObjectBasisTransform(void* selfArg, float* dir, float* pos, void* view, float* outA, float* outB);
 int d3_SelectDebugLightAxis(int a);
@@ -1533,8 +1533,8 @@ void SaveGroup(void* name, int count, ITEM_448a00** list)
 		return;
 	}
 	for (i = 0; i < count; i++) {
-		d3_UnlinkObject((D3_OBJECT*) list[i]);
-		d3_AttachSceneNode((char*) kinder, (char*) list[i]);
+		d3_EntangleObject((D3_OBJECT*) list[i]);
+		d3_AddSubObject((char*) kinder, (char*) list[i]);
 	}
 	cont = vfs_Tfopen(name, "wb", vfs_RootDir);
 	vfs_WriteInt((int) cont, 0x3a6c00bb);
@@ -1606,7 +1606,7 @@ char d3_HandleDebugCameraHotkeys(void)
 			if (d3_DebugSelectedNode == (int) node) {
 				for (node = (*(char**) ((char*) d3_FrameDepthBuffers.d3_SceneObjectHeadSentinel + 0x1f4));
 					 *(int*) (node + 0x218) != 4;
-					 node = d3_GetNextSceneNode(node)) {
+					 node = d3_GetNextObject(node)) {
 					if (node == d3_RootData.d3_SceneRootSentinel) {
 						return 0;
 					}
@@ -1630,7 +1630,7 @@ char d3_HandleDebugCameraHotkeys(void)
 				d3_shadow_Storage.d3_ShadowRenderEnabled = 0;
 				flags[0] = (flags[0] & 0xe7) | 4;
 			}
-			d3_TraverseSceneObjects(d3_ActiveScene, 0, 0x1ff, d3_ClearAuxSlotState);
+			d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 0x1ff, d3_ClearAuxSlotState);
 			redraw = 1;
 			break;
 		case 0x14:
@@ -1641,7 +1641,7 @@ char d3_HandleDebugCameraHotkeys(void)
 			break;
 		}
 		if (redraw) {
-			d3_InvalidateSceneRenderCache(0);
+			d3_InvalidateAll(0);
 			d3_ResetRenderStates(flags);
 		}
 	}
@@ -1958,10 +1958,10 @@ char d3_UpdateFreeCameraInput(void)
 		rotation_changed = ((unsigned char) transform_change_flags >> 1);
 		position_or_input_changed = transform_change_flags & 1;
 		if (position_or_input_changed != 0) {
-			d3_SetNodePosition((char*) d3_DebugSelectedNode, new_position);
+			d3_SetObjectPosition((char*) d3_DebugSelectedNode, new_position);
 		}
 		if (rotation_changed != 0) {
-			d3_SetObjectRotation((char*) d3_DebugSelectedNode, new_rotation);
+			d3_SetObjectAngle((char*) d3_DebugSelectedNode, new_rotation);
 		}
 	}
 check_lighting_and_hotkeys:
@@ -2168,11 +2168,11 @@ char d3_HandleDebugObjectInput(void)
 		changed = (u8) dirty >> 1;
 		dirty &= 1;
 		if (dirty != 0) {
-			d3_SetNodePosition((char*) d3_DebugSelectedNode, p44);
+			d3_SetObjectPosition((char*) d3_DebugSelectedNode, p44);
 		}
 		if (changed != 0 && d3_DebugSelectedNode != d3_TopViewCamera && d3_DebugSelectedNode != d3_FrontViewCamera &&
 			d3_DebugSelectedNode != d3_SideViewCamera) {
-			d3_SetObjectRotation((char*) d3_DebugSelectedNode, rotation);
+			d3_SetObjectAngle((char*) d3_DebugSelectedNode, rotation);
 		}
 	}
 	if (d3_DebugObjLeftDragActive != 0 && (*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0xc)) != 0) {

@@ -81,7 +81,7 @@
       ],
       "calls": [
         "d3_SampleAverageTerrainHeight",
-        "d3_SetNodePosition"
+        "d3_SetObjectPosition"
       ],
       "doc": "The difference is outside the dead band and no camera flight runs: the camera moves up or down by the step, which is stored.",
       "src": "d3_AdjustCameraHeight:13"

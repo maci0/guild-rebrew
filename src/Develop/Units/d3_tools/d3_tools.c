@@ -397,7 +397,7 @@ typedef struct {
 	unsigned int texture_stage;
 } SNOW_SURFACE_DESC;
 
-void d3_SetNodePosition(char*, int*);
+void d3_SetObjectPosition(char*, int*);
 void d3_UpdateObjectLighting(void*);
 unsigned char d3_SetTextureColorKey(SCENE_RESOURCE* texture, unsigned char enabled);
 #else
@@ -509,23 +509,23 @@ typedef struct {
 	int(__stdcall* setup)(void*, int, int, int, int, int);
 } d3_CreateRenderVertexBuffers_vtbl;
 
-void d3_VisitSceneObjects(int scene, int node, int flags, void* callback, int context);
+void d3_EnumObjectsUniverse(int scene, int node, int flags, void* callback, int context);
 void d3_BeginScenePass(int, int, int);
 int d3_LoadOrReuseTexture(const char* name, unsigned int style, unsigned char flags, unsigned char control);
 void d3_LoadTextureSurface(int texture);
-void d3_SetNodePosition(char*, float*);
+void d3_SetObjectPosition(char*, float*);
 int d3_RemoveObjectAnim(char* p);
 int d3_AccumulateMeshHeightRange(D3_MESH_HEIGHT_BOUNDS* bounds, D3_MESH_HIERARCHY_NODE* node);
 void d3_DestroySnowEffect(D3_SNOW* snow);
 #endif
 
-void d3_SetObjectRotation(void* object, void* rotation);
-void d3_InvalidateSubTreeFlags(char*, int);
+void d3_SetObjectAngle(void* object, void* rotation);
+void d3_InvalidateObject(char*, int);
 void d3_FreeObjectAnimation(void*);
-void d3_UpdateObjectCameraTransform(char* e, char* cam, int f);
+void d3_UpdateObjectMatrices(char* e, char* cam, int f);
 char* d3_ComputeNodeBoundsBox(char* e, int h, char* p);
 int d3_ScanMapRowMinMax(Map* map, int* lo, int* hi, int x0, int x1, int y);
-void d3_SetObjectEulerRotation(char*, int, int, int);
+void d3_SetObjectAngleDirect(char*, int, int, int);
 void d3_TransformPoint(char*, const float*, float*);
 int* d3_CreateParticleSystem(
 	int count,
@@ -710,7 +710,7 @@ unsigned int d3_AnimateObjectToTransform(
 	rotation[2] = targetRotZ;
 	if ((flags & 8) != 0) {
 		d3_WrapEulerAnglesPi((float*) (object + 0x84), rotation, (float*) wrapped_rotation, rotation);
-		d3_SetObjectRotation(object, wrapped_rotation);
+		d3_SetObjectAngle(object, wrapped_rotation);
 	}
 	if (object == (char*) d3_ActiveCamera) {
 		d3_SavedCameraRotation[0] = rotation[0];
@@ -824,10 +824,10 @@ int d3_FindSceneObjectByName(int search_name, int flags)
 {
 	d3_FoundSceneObject = 0;
 	if (flags & 2) {
-		d3_VisitSceneObjects(d3_ActiveScene, 0, 0x1e0, d3_MatchObjectNameCallback, search_name);
+		d3_EnumObjectsUniverse(d3_ActiveScene, 0, 0x1e0, d3_MatchObjectNameCallback, search_name);
 		return d3_FoundSceneObject;
 	}
-	d3_VisitSceneObjects(d3_ActiveScene, 0, 0x60, d3_MatchObjectNameCallback, search_name);
+	d3_EnumObjectsUniverse(d3_ActiveScene, 0, 0x60, d3_MatchObjectNameCallback, search_name);
 	return d3_FoundSceneObject;
 }
 
@@ -961,7 +961,7 @@ int d3_ClearSlotAnimation(char* sceneObject, int animationName)
 			if (slotAnimationName != 0 && strcmpi((const char*) slotAnimationName, (const char*) animationName) == 0) {
 #endif
 				d3_RemoveObjectAnimation(*(char**) (sceneObject + 0x1ec) + 0xf4, (char*) animationName);
-				d3_InvalidateSubTreeFlags(sceneObject, 0);
+				d3_InvalidateObject(sceneObject, 0);
 			}
 		}
 	}
@@ -1144,7 +1144,7 @@ int d3_GetObjectVerticalBounds(char* e, float* lo, float* hi)
 	*hi = 0.0f;
 	*lo = 0.0f;
 	if (*(int*) (e + 0x218) == 4) {
-		d3_UpdateObjectCameraTransform(e, d3_ActiveCamera, 0);
+		d3_UpdateObjectMatrices(e, d3_ActiveCamera, 0);
 		p = d3_ComputeNodeBoundsBox(e, *(int*) (e + 0x1cc), *(char**) (e + 0x1ec) + 8);
 		if (p != 0) {
 			q = (float*) (p + 4);
@@ -1190,7 +1190,7 @@ int d3_ComputeObjectFootprintCorners(
 		return 1;
 	}
 #if defined(REBREW_GOLD)
-	d3_UpdateObjectLodMesh(obj);
+	d3_FillCameCoordObject(obj);
 	m = *(char**) (obj + 0x1cc);
 	n = *(int*) (m + 8);
 	e = *(char**) m;
@@ -1217,7 +1217,7 @@ int d3_ComputeObjectFootprintCorners(
 	}
 #else
 	if ((*(unsigned char*) (obj + 0x216) & 0x20) == 0) {
-		d3_UpdateObjectCameraTransform(obj, d3_ActiveCamera, 0);
+		d3_UpdateObjectMatrices(obj, d3_ActiveCamera, 0);
 	}
 	m = *(char**) (*(char**) (obj + 0x1cc) + 0x318);
 	n = *(int*) (m + 0x44);
@@ -1290,12 +1290,12 @@ char d3_ComputeObjectBoundingSphere(char* obj, char* cam, float* center, float* 
 #if defined(REBREW_GOLD)
 	if (obj != 0 && (center != 0 || radius != 0) && *(int*) (*(char**) (obj + 0x1ec) + 0xf4 + 0x10) != 0) {
 		m = *(char**) (obj + 0x1ec) + 0xf4;
-		d3_UpdateObjectCameraTransform(obj, cam, 0);
+		d3_UpdateObjectMatrices(obj, cam, 0);
 		p = (*(GET_CORNERS_FN*) (*(char**) (m + 0x10) + 0x1f4))(obj, m, *(char**) (obj + 0x1ec) + 8);
 #else
 	if (obj != 0 && (center != 0 || radius != 0) && *(int*) (*(char**) (obj + 0x1ec) + 0xf4 + 0x318) != 0) {
 		m = *(char**) (obj + 0x1ec) + 0xf4;
-		d3_UpdateObjectCameraTransform(obj, cam, 0);
+		d3_UpdateObjectMatrices(obj, cam, 0);
 		p = (*(GET_CORNERS_FN*) (*(char**) (m + 0x318) + 0x1f0))(obj, m, *(char**) (obj + 0x1ec) + 8);
 #endif
 		if (p != 0) {
@@ -1628,8 +1628,8 @@ int d3_AccumulateMeshHeightRange(D3_MESH_HEIGHT_BOUNDS* bounds, D3_MESH_HIERARCH
 		if (node->kontext == 0) {
 			return no_eligible_mesh;
 		}
-		d3_UpdateObjectLodMesh(node);
-		d3_InvalidateSubTreeFlags((char*) node, 1);
+		d3_FillCameCoordObject(node);
+		d3_InvalidateObject((char*) node, 1);
 		mesh = node->kontext;
 		vertex = *(D3_MESH_VERTEX**) mesh + *(int*) (mesh + 8);
 		mesh_min.x = vertex->x;
@@ -1708,7 +1708,7 @@ int d3_AccumulateMeshHeightRange(D3_MESH_HEIGHT_BOUNDS* bounds, D3_MESH_HIERARCH
 			return no_eligible_mesh;
 		}
 		if ((node->flags & 0x20) == 0) {
-			((int (*)(void*, char*, char)) d3_UpdateObjectCameraTransform)(node, d3_ActiveCamera, 0);
+			((int (*)(void*, char*, char)) d3_UpdateObjectMatrices)(node, d3_ActiveCamera, 0);
 		}
 		vertex =
 			node->mesh_context->mesh_interface->get_bounds_vertices(node, node->mesh_context, node->transform->matrix);
@@ -1814,7 +1814,7 @@ int d3_AlignObjectToTerrain(char* self, int arg1, int arg2)
 	link = *(int*) (self + 0x1f8);
 	if (link != 0) {
 		d3_ReparentObject((struct Ent*) self, 0);
-		d3_SetObjectEulerRotation(self, 0, *(int*) (self + 0x88), 0);
+		d3_SetObjectAngleDirect(self, 0, *(int*) (self + 0x88), 0);
 	}
 	else {
 		link = 0;
@@ -1832,11 +1832,11 @@ int d3_AlignObjectToTerrain(char* self, int arg1, int arg2)
 	savedCameraRotation[0] = *(int*) (d3_ActiveCamera + 0x84);
 	savedCameraRotation[1] = *(int*) (d3_ActiveCamera + 0x88);
 	savedCameraRotation[2] = *(int*) (d3_ActiveCamera + 0x8c);
-	d3_SetNodePositionXYZ((int) d3_ActiveCamera, 0, 0, 0);
-	d3_SetObjectEulerRotation(d3_ActiveCamera, 0, 0, 0);
+	d3_SetObjectPositionDirect((int) d3_ActiveCamera, 0, 0, 0);
+	d3_SetObjectAngleDirect(d3_ActiveCamera, 0, 0, 0);
 	if (d3_GetObjectVerticalBounds(self, &box.lo, &box.hi) != 0) {
-		d3_SetNodePosition(d3_ActiveCamera, savedCameraPosition);
-		d3_SetObjectRotation(d3_ActiveCamera, savedCameraRotation);
+		d3_SetObjectPosition(d3_ActiveCamera, savedCameraPosition);
+		d3_SetObjectAngle(d3_ActiveCamera, savedCameraRotation);
 		if (link != 0) {
 			d3_ReparentObject((struct Ent*) self, (struct Ent*) link);
 		}
@@ -1844,20 +1844,20 @@ int d3_AlignObjectToTerrain(char* self, int arg1, int arg2)
 	}
 	box.level = (box.hi - box.lo) * 0.1f + box.lo;
 	if (d3_ComputeObjectFootprintCorners(self, box.level, box.pt[0], box.pt[1], box.pt[2], box.pt[3]) != 0) {
-		d3_SetNodePosition(d3_ActiveCamera, savedCameraPosition);
-		d3_SetObjectRotation(d3_ActiveCamera, savedCameraRotation);
+		d3_SetObjectPosition(d3_ActiveCamera, savedCameraPosition);
+		d3_SetObjectAngle(d3_ActiveCamera, savedCameraRotation);
 		if (link != 0) {
 			d3_ReparentObject((struct Ent*) self, (struct Ent*) link);
 		}
 		return 1;
 	}
-	d3_SetNodePosition(d3_ActiveCamera, savedCameraPosition);
-	d3_SetObjectRotation(d3_ActiveCamera, savedCameraRotation);
+	d3_SetObjectPosition(d3_ActiveCamera, savedCameraPosition);
+	d3_SetObjectAngle(d3_ActiveCamera, savedCameraRotation);
 #else
 	link = *(int*) (self + 0x1fc);
 	if (link != 0) {
 		d3_ReparentObject((struct Ent*) self, 0);
-		d3_SetObjectEulerRotation(self, 0, *(int*) (self + 0x88), 0);
+		d3_SetObjectAngleDirect(self, 0, *(int*) (self + 0x88), 0);
 	}
 	else {
 		link = 0;
@@ -1964,8 +1964,8 @@ int d3_AlignObjectToTerrain(char* self, int arg1, int arg2)
 	savedCameraRotation[0] = *(int*) (d3_ActiveCamera + 0x84);
 	savedCameraRotation[1] = *(int*) (d3_ActiveCamera + 0x88);
 	savedCameraRotation[2] = *(int*) (d3_ActiveCamera + 0x8c);
-	d3_SetNodePositionXYZ((int) d3_ActiveCamera, 0, 0, 0);
-	d3_SetObjectEulerRotation(d3_ActiveCamera, 0, 0, 0);
+	d3_SetObjectPositionDirect((int) d3_ActiveCamera, 0, 0, 0);
+	d3_SetObjectAngleDirect(d3_ActiveCamera, 0, 0, 0);
 	ok = 1;
 	node = self;
 	while (*(char**) (node + 0x1f4) != 0) {
@@ -1977,8 +1977,8 @@ int d3_AlignObjectToTerrain(char* self, int arg1, int arg2)
 		}
 		node = *(char**) (node + 0x1f0);
 	} while (node != 0);
-	d3_SetNodePosition(d3_ActiveCamera, savedCameraPosition);
-	d3_SetObjectRotation(d3_ActiveCamera, savedCameraRotation);
+	d3_SetObjectPosition(d3_ActiveCamera, savedCameraPosition);
+	d3_SetObjectAngle(d3_ActiveCamera, savedCameraRotation);
 #else
 	ok = 1;
 	node = self;
@@ -2029,8 +2029,8 @@ void d3_ExpandObjectWorldBounds(float* minBounds, float* maxBounds, char* entity
 	if (*(int*) (entity + 0x1cc) == 0) {
 		return;
 	}
-	d3_UpdateObjectLodMesh(entity);
-	d3_InvalidateSubTreeFlags((char*) entity, 1);
+	d3_FillCameCoordObject(entity);
+	d3_InvalidateObject((char*) entity, 1);
 	mesh = *(char**) (entity + 0x1cc);
 	corner = (float*) (*(char**) mesh + *(int*) (mesh + 8) * 0x50);
 	for (i = 8; i != 0; i--) {
@@ -2067,11 +2067,11 @@ void d3_ComputeObjectWorldBounds(float* minBounds, float* maxBounds, char* obj)
 	savedCameraRotation[0] = *(int*) (d3_ActiveCamera + 0x84);
 	savedCameraRotation[1] = *(int*) (d3_ActiveCamera + 0x88);
 	savedCameraRotation[2] = *(int*) (d3_ActiveCamera + 0x8c);
-	d3_SetNodePositionXYZ((int) d3_ActiveCamera, 0, 0, 0);
-	d3_SetObjectEulerRotation(d3_ActiveCamera, 0, 0, 0);
-	d3_UpdateObjectLodMesh(obj);
-	d3_InvalidateSubTreeFlags((char*) obj, 1);
-	d3_UpdateObjectCameraTransform(obj, d3_ActiveCamera, 1);
+	d3_SetObjectPositionDirect((int) d3_ActiveCamera, 0, 0, 0);
+	d3_SetObjectAngleDirect(d3_ActiveCamera, 0, 0, 0);
+	d3_FillCameCoordObject(obj);
+	d3_InvalidateObject((char*) obj, 1);
+	d3_UpdateObjectMatrices(obj, d3_ActiveCamera, 1);
 	mesh = *(char**) (obj + 0x1cc);
 	p = (float*) (*(char**) mesh + *(int*) (mesh + 8) * 0x50);
 	minBounds[0] = p[0];
@@ -2093,8 +2093,8 @@ void d3_ComputeObjectWorldBounds(float* minBounds, float* maxBounds, char* obj)
 	for (node = *(char**) (obj + 0x1fc); node != 0; node = *(char**) (node + 0x1f0)) {
 		d3_ExpandObjectWorldBounds(minBounds, maxBounds, node);
 	}
-	d3_SetNodePosition(d3_ActiveCamera, savedCameraPosition);
-	d3_SetObjectRotation(d3_ActiveCamera, savedCameraRotation);
+	d3_SetObjectPosition(d3_ActiveCamera, savedCameraPosition);
+	d3_SetObjectAngle(d3_ActiveCamera, savedCameraRotation);
 }
 
 /* ADDRESS: GOLD 0x00413310 */
@@ -2116,10 +2116,10 @@ void d3_CalcObjectWorldBounds(float* minBounds, float* maxBounds, char* obj)
 	savedCameraRotation[0] = *(int*) (d3_ActiveCamera + 0x84);
 	savedCameraRotation[1] = *(int*) (d3_ActiveCamera + 0x88);
 	savedCameraRotation[2] = *(int*) (d3_ActiveCamera + 0x8c);
-	d3_SetNodePositionXYZ((int) d3_ActiveCamera, 0, 0, 0);
-	d3_SetObjectEulerRotation(d3_ActiveCamera, 0, 0, 0);
-	d3_UpdateObjectLodMesh(obj);
-	d3_InvalidateSubTreeFlags((char*) obj, 1);
+	d3_SetObjectPositionDirect((int) d3_ActiveCamera, 0, 0, 0);
+	d3_SetObjectAngleDirect(d3_ActiveCamera, 0, 0, 0);
+	d3_FillCameCoordObject(obj);
+	d3_InvalidateObject((char*) obj, 1);
 	mesh = *(char**) (obj + 0x1cc);
 	p = (float*) (*(char**) mesh + *(int*) (mesh + 8) * 0x50);
 	minBounds[0] = p[0];
@@ -2138,8 +2138,8 @@ void d3_CalcObjectWorldBounds(float* minBounds, float* maxBounds, char* obj)
 		maxBounds[2] = __max(maxBounds[2], p[2]);
 		p += 0x14;
 	}
-	d3_SetNodePosition(d3_ActiveCamera, savedCameraPosition);
-	d3_SetObjectRotation(d3_ActiveCamera, savedCameraRotation);
+	d3_SetObjectPosition(d3_ActiveCamera, savedCameraPosition);
+	d3_SetObjectAngle(d3_ActiveCamera, savedCameraRotation);
 }
 
 /* ADDRESS: GOLD 0x004134a0 */
@@ -2227,7 +2227,7 @@ void d3_ExpandObjectWorldBounds(float* minBounds, float* maxBounds, char* entity
 		return;
 	}
 	if ((*(unsigned char*) (entity + 0x216) & 0x20) == 0) {
-		d3_UpdateObjectCameraTransform(entity, d3_ActiveCamera, 0);
+		d3_UpdateObjectMatrices(entity, d3_ActiveCamera, 0);
 	}
 	corner = (float*) (*(int (**)(char*, int, int))(*(int*) (*(int*) (entity + 0x1cc) + 0x318) + 0x1f0))(
 		entity,
@@ -2262,7 +2262,7 @@ void d3_ComputeObjectWorldBounds(float* minBounds, float* maxBounds, char* obj)
 		return;
 	}
 	if ((*(unsigned char*) (obj + 0x216) & 0x20) == 0) {
-		d3_UpdateObjectCameraTransform(obj, d3_ActiveCamera, 0);
+		d3_UpdateObjectMatrices(obj, d3_ActiveCamera, 0);
 	}
 	p = (float*) (*(int (**)(char*, int, int))(*(int*) (*(int*) (obj + 0x1cc) + 0x318) + 0x1f0))(
 		obj,
@@ -2305,7 +2305,7 @@ void d3_CalcObjectWorldBounds(float* minBounds, float* maxBounds, char* obj)
 		return;
 	}
 	if ((*(unsigned char*) (obj + 0x216) & 0x20) == 0) {
-		d3_UpdateObjectCameraTransform(obj, d3_ActiveCamera, 0);
+		d3_UpdateObjectMatrices(obj, d3_ActiveCamera, 0);
 	}
 	corner = (float*) (*(int (**)(char*, int, int))(*(int*) (*(int*) (obj + 0x1cc) + 0x318) + 0x1f0))(
 		obj,
@@ -2386,22 +2386,22 @@ void d3_SetSubtreeColor(char* e, unsigned char r, unsigned char g, unsigned char
 	if ((*(unsigned char*) (e + 0x210) & 1) == 0) {
 		saved = *(int*) (e + 0x1f0);
 		*(int*) (e + 0x1f0) = 0;
-		d3_VisitSceneObjects((char*) d3_ActiveScene, e, 0x1ff, (char (*)(char*, void*)) d3_SetObjectColorBytes, &c);
+		d3_EnumObjectsUniverse((char*) d3_ActiveScene, e, 0x1ff, (char (*)(char*, void*)) d3_SetObjectColorBytes, &c);
 		*(int*) (e + 0x1f0) = saved;
 		return;
 	}
-	d3_VisitSceneObjects((char*) d3_ActiveScene, e, 0x1ff, (char (*)(char*, void*)) d3_SetObjectColorBytes, &c);
+	d3_EnumObjectsUniverse((char*) d3_ActiveScene, e, 0x1ff, (char (*)(char*, void*)) d3_SetObjectColorBytes, &c);
 #else
 	if ((*(unsigned char*) (e + 0x214) & 1) == 0) {
 		saved = *(int*) (e + 0x1f4);
 		*(int*) (e + 0x1f4) = 0;
 		((void (*)(int, char*, int, void*, RGB_COLOR*))
-			 d3_VisitSceneObjects)(d3_ActiveScene, e, 0x1ff, d3_SetObjectColorBytes, &c);
+			 d3_EnumObjectsUniverse)(d3_ActiveScene, e, 0x1ff, d3_SetObjectColorBytes, &c);
 		*(int*) (e + 0x1f4) = saved;
 		return;
 	}
 	((void (*)(int, char*, int, void*, RGB_COLOR*))
-		 d3_VisitSceneObjects)(d3_ActiveScene, e, 0x1ff, d3_SetObjectColorBytes, &c);
+		 d3_EnumObjectsUniverse)(d3_ActiveScene, e, 0x1ff, d3_SetObjectColorBytes, &c);
 #endif
 }
 
@@ -5308,9 +5308,9 @@ void d3_UpdateSunRays(char* object)
 	position[2] = a;
 	if (!CompareVector3WithinTolerance(position, (float*) (object + 0x4c), 0.0001f)) {
 #if defined(REBREW_GOLD)
-		((void (*)(char*, float*)) d3_SetNodePosition)(object, position);
+		((void (*)(char*, float*)) d3_SetObjectPosition)(object, position);
 #else
-		d3_SetNodePosition(object, position);
+		d3_SetObjectPosition(object, position);
 #endif
 	}
 	{
@@ -5332,7 +5332,7 @@ void d3_UpdateSunRays(char* object)
 				rotation[0] = 0.0f;
 				rotation[1] = a;
 				rotation[2] = 0.0f;
-				d3_SetObjectRotation(object, rotation);
+				d3_SetObjectAngle(object, rotation);
 			}
 		}
 	}

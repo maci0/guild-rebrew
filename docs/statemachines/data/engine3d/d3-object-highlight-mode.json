@@ -63,7 +63,7 @@
       "event": "on",
       "guard": "name_r",
       "calls": [
-        "d3_InvalidateSubTreeFlags",
+        "d3_InvalidateObject",
         "UpdateSceneLighting"
       ],
       "src": "d3_ToggleObjectHighlightCallback:5",
@@ -84,7 +84,7 @@
       "to": "k5",
       "event": "off",
       "calls": [
-        "d3_InvalidateSubTreeFlags",
+        "d3_InvalidateObject",
         "UpdateSceneLighting"
       ],
       "src": "d3_ToggleObjectHighlightCallback:12",

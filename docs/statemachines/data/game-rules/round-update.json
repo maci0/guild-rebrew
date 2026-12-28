@@ -328,9 +328,9 @@
         "gm_StartFilteredEntitySearch",
         "init_AllocateGebaeudeSceneSlot",
         "d3_SelectSceneContext",
-        "d3_InitUniverse",
+        "d3_InflateUniverse",
         "plt_UpdatePlantStages",
-        "d3_DeinitUniverse",
+        "d3_DeflateUniverse",
         "gm_FindNextFilteredEntity",
         "gm_UpdateAllTownSeasonPrices"
       ],

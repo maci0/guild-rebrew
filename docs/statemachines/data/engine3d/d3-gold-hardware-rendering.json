@@ -5,11 +5,11 @@
   "parent": "map-engine3d-device",
   "subsystem": "engine3d",
   "kind": "fsm",
-  "summary": "Gold only. The byte at 0x00633450 says whether the scene is drawn through the Direct3D device (1) or by the software path (0). d3_SetHardwareRendering turns it on only when a render device exists (d3_HardwareAvailable) and the caller asks for it. When the value changes after engine init, the scene render cache is dropped, all textures are reloaded and the scene is relit.",
+  "summary": "Gold only. The byte at 0x00633450 says whether the scene is drawn through the Direct3D device (1) or by the software path (0). d3_SetHardwareStatus turns it on only when a render device exists (d3_HardwareAvailable) and the caller asks for it. When the value changes after engine init, the scene render cache is dropped, all textures are reloaded and the scene is relit.",
   "stateVar": "*(unsigned char*) 0x00633450",
   "sources": [
     {
-      "function": "d3_SetHardwareRendering",
+      "function": "d3_SetHardwareStatus",
       "module": "GOLD",
       "va": "0x0043bb70",
       "basis": "source"
@@ -21,14 +21,14 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "Argument of d3_SetHardwareRendering: the caller wants hardware rendering."
+      "doc": "Argument of d3_SetHardwareStatus: the caller wants hardware rendering."
     },
     {
       "name": "device",
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "d3_HardwareAvailable: a Direct3D render device exists. d3_Shutdown releases the device only when this byte is set."
+      "doc": "d3_HardwareAvailable: a Direct3D render device exists. d3_Close releases the device only when this byte is set."
     },
     {
       "name": "initialized",
@@ -48,7 +48,7 @@
   "events": [
     {
       "id": "set",
-      "label": "d3_SetHardwareRendering(enabled)",
+      "label": "d3_SetHardwareStatus(enabled)",
       "doc": "A caller asks for hardware or software rendering. The only caller found in source is the character debug dialog (call at 0x0043c0ae in d2_RunCharacterDebugDialog)."
     }
   ],
@@ -77,15 +77,15 @@
         "hw = 1"
       ],
       "calls": [
-        "d3_TraverseSceneObjects(d3_CleanupObjectAuxSlots)",
+        "d3_EnumObjectsUniverseNoUserData(d3_CleanupObjectAuxSlots)",
         "d3_ResetFloorTileCache",
         "d3_InvalidateSkyGrid",
-        "d3_InvalidateSceneRenderCache",
+        "d3_InvalidateAll",
         "d3_ReloadAllTextures",
         "UpdateSceneLighting"
       ],
       "doc": "Hardware rendering is switched on. Object aux slots are cleaned when the engine is up, the floor tile cache and the active sky's dome vertices are reset, and because the value changed the scene cache, textures and lighting are rebuilt when the engine is initialised.",
-      "src": "d3_SetHardwareRendering:9"
+      "src": "d3_SetHardwareStatus:9"
     },
     {
       "from": "hardware",
@@ -93,12 +93,12 @@
       "event": "set",
       "guard": "device && enabled",
       "calls": [
-        "d3_TraverseSceneObjects(d3_CleanupObjectAuxSlots)",
+        "d3_EnumObjectsUniverseNoUserData(d3_CleanupObjectAuxSlots)",
         "d3_ResetFloorTileCache",
         "d3_InvalidateSkyGrid"
       ],
       "doc": "A repeated request still cleans the aux slots and resets the floor tile and sky dome caches, but textures are not reloaded because the value did not change.",
-      "src": "d3_SetHardwareRendering:7"
+      "src": "d3_SetHardwareStatus:7"
     },
     {
       "from": "hardware",
@@ -109,12 +109,12 @@
         "hw = 0"
       ],
       "calls": [
-        "d3_InvalidateSceneRenderCache",
+        "d3_InvalidateAll",
         "d3_ReloadAllTextures",
         "UpdateSceneLighting"
       ],
       "doc": "Hardware rendering is switched off, or no device exists. When the engine is initialised the scene cache, textures and lighting are rebuilt for the software path.",
-      "src": "d3_SetHardwareRendering:19"
+      "src": "d3_SetHardwareStatus:24"
     },
     {
       "from": "software",
@@ -122,12 +122,12 @@
       "event": "set",
       "guard": "!(device && enabled)",
       "doc": "Software rendering stays on; nothing is rebuilt.",
-      "src": "d3_SetHardwareRendering:21"
+      "src": "d3_SetHardwareStatus:26"
     }
   ],
   "notes": [
-    "The rebuild at d3_SetHardwareRendering:21-23 runs only when d3_Initialized is set; before init a change only stores the byte.",
-    "0x00633450 lies past the raw data of GOLD's .data section (raw bytes end at 0x00631000), so it is zero at load and the machine starts in software. The only writers are d3_SetHardwareRendering (0x0043bb93 stores 1, 0x0043bbd0 stores 0). Its caller at 0x0043c0ae is the GOLD engine init (d3_Init, GOLD 0x0043bc20), which passes the device byte d3_HardwareAvailable after d3d_SelectRenderDevice and d3d_CreateRenderDevice and before it sets d3_Initialized (0x0043c0c7). So GOLD draws through Direct3D whenever a render device was created, and the init call triggers no rebuild."
+    "The rebuild at d3_SetHardwareStatus:26-28 runs only when d3_Initialized is set; before init a change only stores the byte.",
+    "0x00633450 lies past the raw data of GOLD's .data section (raw bytes end at 0x00631000), so it is zero at load and the machine starts in software. The only writers are d3_SetHardwareStatus (0x0043bb93 stores 1, 0x0043bbd0 stores 0). Its caller at 0x0043c0ae is the GOLD engine init (d3_Init, GOLD 0x0043bc20), which passes the device byte d3_HardwareAvailable after d3d_SelectRenderDevice and d3d_CreateRenderDevice and before it sets d3_Initialized (0x0043c0c7). So GOLD draws through Direct3D whenever a render device was created, and the init call triggers no rebuild."
   ],
   "findings": []
 }

@@ -193,8 +193,8 @@
       "src": "0x00541714",
       "calls": [
         "gm_GetEntityTableEntry",
-        "d3_SetNodePosition",
-        "d3_SetObjectRotation"
+        "d3_SetObjectPosition",
+        "d3_SetObjectAngle"
       ],
       "doc": "Without the presentation the scroll is skipped. Only the bookkeeping happens."
     },
@@ -207,8 +207,8 @@
       "src": "0x00541e57",
       "calls": [
         "gm_GetEntityTableEntry",
-        "d3_SetNodePosition",
-        "d3_SetObjectRotation",
+        "d3_SetObjectPosition",
+        "d3_SetObjectAngle",
         "d2_SetOverlayAnimation",
         "d2_DestroyHudOverlay",
         "d2_UpdateViewportCenter",

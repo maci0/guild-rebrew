@@ -131,7 +131,7 @@
     "reason": "Issues a clear-scene-entries command and pumps the command queue until it completes, then requests a scene preload for each lobby player and waits for the last one; a blocking wrapper."
   },
   {
-    "functions": ["d3_FlushRenderQueues"],
+    "functions": ["d3_DrawPolys"],
     "verdict": "machine",
     "machine": "d3-gold-face-batch-render"
   },
@@ -159,10 +159,10 @@
     "reason": "Formats an object's mesh pointer and LOD fields into a local buffer and discards it."
   },
   {
-    "functions": ["d3_FreeObjectInflatedBanks"],
+    "functions": ["d3_DeflateObject"],
     "verdict": "part-of",
     "machine": "d3-universe-state-flags",
-    "reason": "GOLD: frees the four inflated geometry banks of an object, restoring opacity first, clears its context, and drops its light nodes; d3_DeinitUniverse runs it on every node when universe flag bit 1 is cleared."
+    "reason": "GOLD: frees the four inflated geometry banks of an object, restoring opacity first, clears its context, and drops its light nodes; d3_DeflateUniverse runs it on every node when universe flag bit 1 is cleared."
   },
   {
     "functions": ["d3_FreeObjectLightNodes"],
@@ -296,7 +296,7 @@
     "reason": "Returns the radius at +0x1d4 of the node's model, 0 when there is none."
   },
   {
-    "functions": ["d3_GetObjectBoundingSphere"],
+    "functions": ["d3_GetObjectRadius"],
     "verdict": "stateless",
     "reason": "Computes an object's bounding sphere center and radius from its eight transformed box corners, or from its position and radius field for kind 0."
   },
@@ -384,7 +384,7 @@
     "functions": ["d3_IncrementScenePass"],
     "verdict": "part-of",
     "machine": "d3-scene-update-cycle",
-    "reason": "Called from d3_UpdateScene; advances the engine tick d3_CurrentTick when its flag argument is set."
+    "reason": "Called from d3_Advance; advances the engine tick d3_CurrentTick when its flag argument is set."
   },
   {
     "functions": ["d3_InflateObjectTree"],
@@ -447,7 +447,7 @@
     "reason": "Wrapper that calls d3_CreateRenderVertexBuffers."
   },
   {
-    "functions": ["d3_InitSceneObject"],
+    "functions": ["ResetObject"],
     "verdict": "part-of",
     "machine": "d3-object-spawn",
     "reason": "Resets a new scene object: clears the ten morph records, links, flag bytes (edition-specific masks), sets kind 1, clears pick mask, animation pointers and light defaults, and zeroes rotation and position."
@@ -491,7 +491,7 @@
     "functions": ["d3_InterpolateSceneFog"],
     "verdict": "part-of",
     "machine": "d3-daylight-phase",
-    "reason": "Blends fog color and near/far distance between two of the six fog palette entries, applies it with d3_SetFog and records slotA in d3_ActiveFogPaletteIndex; d3_UpdateDaylightPhase calls it every phase step."
+    "reason": "Blends fog color and near/far distance between two of the six fog palette entries, applies it with d3_SetFogMode and records slotA in d3_ActiveFogPaletteIndex; d3_UpdateDaylightPhase calls it every phase step."
   },
   {
     "functions": ["d3_InvalidateFloorChunks"],
@@ -500,22 +500,22 @@
     "reason": "Sets the floor dirty bit 0 of renderFlags and marks every chunk's previous LOD step as -1 (0xff), so d3_SelectFloorChunkLod takes the new step at once instead of waiting eight calls."
   },
   {
-    "functions": ["d3_InvalidateNodeRenderCacheCallback"],
+    "functions": ["InvalidateObject"],
     "verdict": "part-of",
     "machine": "d3-object-lod-bounds-refresh",
     "reason": "Visitor that sets bit 0x04 of +0x214 (refresh LOD and bounds), clears bit 0x40 of +0x216 and optionally bit 0x20."
   },
   {
-    "functions": ["d3_InvalidateSceneRenderCache"],
+    "functions": ["d3_InvalidateAll"],
     "verdict": "part-of",
     "machine": "d3-object-lod-bounds-refresh",
     "reason": "Marks every scene object for an LOD and bounds refresh (bit 0x04 of +0x214, GOLD +0x210), resets the sky dome normals and sets the floor dirty bit; GOLD also clears the reflection object's bank counts. Called after camera, viewport, fog and projection changes."
   },
   {
-    "functions": ["d3_InvalidateSubTreeFlags"],
+    "functions": ["d3_InvalidateObject"],
     "verdict": "part-of",
     "machine": "d3-object-lod-bounds-refresh",
-    "reason": "Runs the refresh-marking visitor (d3_InvalidateNodeRenderCacheCallback, GOLD 0x43b670) over one node's subtree."
+    "reason": "Runs the refresh-marking visitor (InvalidateObject, GOLD 0x43b670) over one node's subtree."
   },
   {
     "functions": ["d3_InvertMatrix4x4"],
@@ -877,7 +877,7 @@
     "machine": "d3-octree-color-quantize"
   },
   {
-    "functions": ["d3_RadixSortRenderEntries"],
+    "functions": ["SortPolys"],
     "verdict": "stateless",
     "reason": "GOLD: radix sorts the 8-byte render queue entries by two or four key bytes, swapping the two queue buffers between passes."
   },
@@ -1101,7 +1101,7 @@
     "reason": "Visit callback that appends ub_FACKEL_ node names to a 32-entry global list; no reader of the list exists in the source."
   },
   {
-    "functions": ["d3_RegisterSceneObject"],
+    "functions": ["d3_RegisterObject"],
     "verdict": "part-of",
     "machine": "d3-object-teardown",
     "reason": "GOLD: makes the first camera object the active camera and appends every non-root object to the root list with bits 0 and 1 of +0x210 set, then stores the active universe."
@@ -1264,7 +1264,7 @@
     "reason": "TL terrain stage: draws the base chunk meshes per floor texture, then the blend meshes in two passes split by chunk state 1."
   },
   {
-    "functions": ["d3_RenderFrame"],
+    "functions": ["d3_ElementalDraw"],
     "verdict": "part-of",
     "machine": "d3-scene-update-cycle",
     "reason": "Renders the scene, (TL) clears the frame face and vertex counters, then runs the scene update."
@@ -1300,7 +1300,7 @@
     "reason": "Binds the shared effect vertex buffer and runs d3_UpdateAndRenderEffect for every effect on the scene effect list."
   },
   {
-    "functions": ["d3_RenderSceneObject"],
+    "functions": ["d3_AddObject2DrawingQueue"],
     "verdict": "part-of",
     "machine": "d3-gold-face-batch-render",
     "reason": "GOLD object render callback: updates the +0x210 visibility and LOD bits, draws or schedules the object, and queues its visible faces with sort keys into the render queue."
@@ -1332,13 +1332,13 @@
     "reason": "Tests the mirrored bounding box of an object against the clipping planes; no state is kept."
   },
   {
-    "functions": ["d3_EmitVertex", "d3_RenderSortedTrianglesHW"],
+    "functions": ["d3_EmitVertex", "DrawPolys_D3D"],
     "verdict": "part-of",
     "machine": "d3-gold-face-batch-render",
     "reason": "Draws the sorted faces first to last, one vertex buffer batch per texture."
   },
   {
-    "functions": ["d3_RenderSortedTrianglesSW"],
+    "functions": ["DrawPolys_Software"],
     "verdict": "stateless",
     "reason": "Draws the sorted faces last to first with the software rasterizer; the rasterizer is chosen per face."
   },

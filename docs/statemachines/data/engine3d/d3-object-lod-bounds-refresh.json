@@ -22,7 +22,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d3_SelectObjectLod returned a draw part."
+      "doc": "d3_GetActiveLOD returned a draw part."
     },
     {
       "name": "same_tick",
@@ -120,8 +120,8 @@
         "vis40 = 0"
       ],
       "calls": [
-        "d3_SelectObjectLod",
-        "d3_UpdateObjectCameraTransform",
+        "d3_GetActiveLOD",
+        "d3_UpdateObjectMatrices",
         "d3_TestObjectFrustum"
       ],
       "doc": "The moved object is placed in front of the camera again and tested against the view. Averages the eight transformed box corners into the draw part centre at +0x300.",
@@ -149,8 +149,8 @@
         "vis40 = 0"
       ],
       "calls": [
-        "d3_SelectObjectLod",
-        "d3_UpdateObjectCameraTransform",
+        "d3_GetActiveLOD",
+        "d3_UpdateObjectMatrices",
         "d3_TestObjectFrustum"
       ],
       "src": "0x004384fc",

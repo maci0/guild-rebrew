@@ -194,7 +194,7 @@
       ],
       "calls": [
         "d3_RemoveObjectAnimation",
-        "d3_SetObjectRotation",
+        "d3_SetObjectAngle",
         "d3_FreeObjectAnimation",
         "ch_RemoveQueueEntry"
       ],

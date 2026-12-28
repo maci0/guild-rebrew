@@ -637,15 +637,15 @@ void d3_ChangeObjectTransparency(int, char*, D3_RELEASE_COL);
 int d3_DisposeObject(int);
 #else
 void d3_DisposeObject(char*);
-void d3_TraverseSceneObjects(int, int, int, int);
+void d3_EnumObjectsUniverseNoUserData(int, int, int, int);
 long __stdcall D3DXCreateRenderToSurface(void*, unsigned int, unsigned int, int, int, int, void**);
 
 #endif
 extern float d3_UnitAxisVectors[3];
-void d3_UpdateObjectCameraTransform(char*, char*, int);
+void d3_UpdateObjectMatrices(char*, char*, int);
 void d3_TransformPoint(char*, void*, void*);
 void d3_TransformDirection(char*, float*, D3_SHADOW_PROJ_VEC4*);
-unsigned char d3_TestBoxAgainstFrustum(float*, int, int);
+unsigned char d3_IsBBoxVisible(float*, int, int);
 extern int d3s_ShadowsDrawn;
 extern void* dd_LockedPixels;
 extern unsigned char d3_HardwareRendering;
@@ -666,7 +666,7 @@ void d3_LoadTextureSurface(D3_SHADOW_MAP_TEX* texture);
 #endif
 
 #if defined(REBREW_GOLD)
-int d3_VisitSceneObjects(int scene, int node, int flags, int callback, int context);
+int d3_EnumObjectsUniverse(int scene, int node, int flags, int callback, int context);
 int d3_CollectFlaggedObjectCallback();
 #else
 int d3_BuildShadowPatchFromHeightGrid(
@@ -1891,7 +1891,7 @@ void d3_CollectFlaggedObjects(void)
 
 	self = d3_ActiveScene;
 	d3_FlaggedObjectCount = 0;
-	d3_VisitSceneObjects(self, 0, 0x10, (int) d3_CollectFlaggedObjectCallback, 0);
+	d3_EnumObjectsUniverse(self, 0, 0x10, (int) d3_CollectFlaggedObjectCallback, 0);
 }
 
 /* ADDRESS: GOLD 0x0045ca10 */
@@ -2142,7 +2142,7 @@ void d3_ReleaseAllShadowTextures(void)
 /* ADDRESS: GOLDDETL 0x0044c420 */
 void d3_ResetSceneAuxSlots(void)
 {
-	d3_TraverseSceneObjects(d3_ActiveScene, 0, 0xc0, (int) d3_CleanupObjectAuxSlots);
+	d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 0xc0, (int) d3_CleanupObjectAuxSlots);
 }
 
 /* ADDRESS: GOLDDETL 0x0044c440 */
@@ -2289,7 +2289,7 @@ void d3_ProjectNodeShadows(char* node)
 
 	*(unsigned char*) (node + 0x213) &= 0xfd;
 	if (!(*(unsigned char*) (node + 0x212) & 0x80)) {
-		d3_UpdateObjectCameraTransform(node, (*(unsigned char*) (node + 0x210) & 0x80) ? 0 : d3_ActiveCamera, 0);
+		d3_UpdateObjectMatrices(node, (*(unsigned char*) (node + 0x210) & 0x80) ? 0 : d3_ActiveCamera, 0);
 	}
 	for (light_index = 0; light_index < *(unsigned int*) &d3_FlaggedObjectCount; light_index++) {
 		ctx = *(char**) (node + 0x1cc);
@@ -2335,7 +2335,7 @@ void d3_ProjectNodeShadows(char* node)
 			q += 0x14;
 			i--;
 		} while (i != 0);
-		if (!(d3_TestBoxAgainstFrustum(base, 0, 0) & 0x40)) {
+		if (!(d3_IsBBoxVisible(base, 0, 0) & 0x40)) {
 			*(unsigned char*) (node + 0x213) |= 2;
 			((void (*)(char*, char*, int)) d3_UpdateNodeShadowMap)(node, s, d3_CurrentFloor);
 		}
@@ -2349,7 +2349,7 @@ void d3_ProjectNodeShadows(char* node)
 		return;
 	}
 	if (!(*(unsigned char*) (node + 0x216) & 0x20)) {
-		d3_UpdateObjectCameraTransform(node, (*(unsigned char*) (node + 0x214) & 0x20) ? 0 : d3_ActiveCamera, 0);
+		d3_UpdateObjectMatrices(node, (*(unsigned char*) (node + 0x214) & 0x20) ? 0 : d3_ActiveCamera, 0);
 	}
 	for (s = d3_ShadowLightListHead; s != 0; s = *(char**) (s + 0x1f0)) {
 		ctx = *(char**) (node + 0x1cc);
@@ -2390,7 +2390,7 @@ void d3_ProjectNodeShadows(char* node)
 			q += 0x14;
 			i--;
 		} while (i != 0);
-		if (!(d3_TestBoxAgainstFrustum(base, 0, 0) & 0x40)) {
+		if (!(d3_IsBBoxVisible(base, 0, 0) & 0x40)) {
 			*(unsigned char*) (node + 0x216) |= 0x80;
 			((void (*)(char*, char*, int, float)) d3_UpdateNodeShadowMap)(node, s, d3_CurrentFloor, h);
 		}

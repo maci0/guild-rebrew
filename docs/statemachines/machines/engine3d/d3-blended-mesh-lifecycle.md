@@ -81,7 +81,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `d3_GetObjectMesh` | native disassembly | EXACT | GOLDTL `0x00436930` | [`d3_core.c`](../../../../src/Develop/Units/d3/d3_core.c) |
 | `d3_AttachAnimationToContext` | C source | EXACT | GOLDTL `0x00434970` | [`d3_core.c`](../../../../src/Develop/Units/d3/d3_core.c) |
-| `d3_ResetDeviceObjects` | C source | EXACT | GOLDTL `0x0043b360` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
+| `d3_ResetDeviceObjects` | C source | EXACT | GOLDTL `0x0043b360` | [`d3_engine.c`](../../../../src/Develop/Units/d3/d3_engine.c) |
 | `d3_ReleaseAGFMesh` | C source | EXACT | GOLDTL `0x0044a120` | [`d3_io.c`](../../../../src/Develop/Units/d3/d3_io.c) |
 
 ## Notes

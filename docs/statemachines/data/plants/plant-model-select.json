@@ -168,7 +168,7 @@
       "to": "placed",
       "calls": [
         "d3_LoadObjectFile",
-        "d3_SetNodePosition"
+        "d3_SetObjectPosition"
       ],
       "src": "0x004bd12f",
       "doc": "The model loaded, is placed on its garden cell at floor height and becomes clickable (pick mask 1)."
