@@ -359,7 +359,7 @@
     "reason": "Converts a height grid cell to a world point, 0 when out of range."
   },
   {
-    "functions": ["d3_HideSubtreeEntries"],
+    "functions": ["plt_ClearPlantMap"],
     "verdict": "stateless",
     "reason": "Hides the subtree of every used entry (state not 0xff) of a 64-entry slot table; the visibility change belongs to the caller."
   },
@@ -604,10 +604,10 @@
     "reason": "Visitor of d3_RebuildSceneQuadtree that flags objects of scene kind 0, 1, 3 or 4 for the cell tree (bit 0 of +0x217, GOLD bit 2 of +0x213)."
   },
   {
-    "functions": ["d3_MatchObjectByNameAndPos"],
+    "functions": ["rd_FindBK"],
     "verdict": "part-of",
     "machine": "rd-connect-building-to-supermap",
-    "reason": "Visitor of rd_ConnectBuildingToSupermap: stores the first object whose name matches and that lies within 100 units of the wanted position, and stops the walk."
+    "reason": "Visitor of rd_SetRoad: stores the first object whose name matches and that lies within 100 units of the wanted position, and stops the walk."
   },
   {
     "functions": ["d3t_CheckName"],
@@ -810,7 +810,7 @@
     "reason": "Intersects the view ray through a screen point with the quad spanned by an object's four screen corners and returns the texture UV hit, if any."
   },
   {
-    "functions": ["d3_PickRandomSceneObjectByName"],
+    "functions": ["anm_GetRandomStartDummy"],
     "verdict": "stateless",
     "reason": "Collects up to 32 scene objects with a name and returns a random one."
   },

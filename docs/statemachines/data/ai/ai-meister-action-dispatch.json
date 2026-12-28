@@ -175,7 +175,7 @@
       ],
       "calls": [
         "he_StartHandlungSearch",
-        "plt_FindRecordById",
+        "plt_FindPlantById",
         "cm_SendCopyEntityData"
       ],
       "doc": "Each idle worker gets its own message of kind 0x28 until the quota is reached. Running 0x28 actions for the same goods reduce the quota.",

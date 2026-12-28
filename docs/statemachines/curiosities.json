@@ -1019,8 +1019,8 @@
     "evidence": [
       "GOLDTL 0x004bbd70",
       "GOLDTL 0x0042e410",
-      "gm_UpdateAmbientAnimals:11",
-      "gm_UpdateAmbientAnimals:17",
+      "anm_Update:11",
+      "anm_Update:17",
       "gm_RandomMod:1"
     ],
     "basis": "source"
@@ -1034,8 +1034,8 @@
       "GOLDTL 0x004bbd70",
       "GOLDTL 0x005331cf",
       "GOLDTL 0x005331dd",
-      "gm_UpdateAmbientAnimals:66-70",
-      "gm_UpdateAmbientAnimals:86"
+      "anm_Update:66-70",
+      "anm_Update:86"
     ],
     "basis": "native"
   },
@@ -1459,9 +1459,9 @@
       "GOLDTL 0x004bc010",
       "GOLDTL 0x004bc1e0",
       "GOLDTL 0x004bbd70",
-      "gm_AllocAmbientAnimalSlot:13",
-      "gm_SpawnAmbientCat:5",
-      "gm_UpdateAmbientAnimals:46"
+      "anm_CreateAnimal:13",
+      "anm_CreateCat:5",
+      "anm_Update:46"
     ],
     "basis": "source"
   },
@@ -1470,7 +1470,7 @@
     "category": "bug",
     "machine": "ambient-animal-slot",
     "text": "The ageing check divides the absolute creation tick plus the grace period by the ticks elapsed since that threshold. The unsigned quotient must fall below one before the random draw can mark an animal done, so later spawns can wait longer. Winter can mark animals done separately.",
-    "evidence": ["GOLDTL 0x004bbf18", "GOLDTL 0x004bbf2f", "GOLDTL 0x004bbf45", "gm_UpdateAmbientAnimals:63"],
+    "evidence": ["GOLDTL 0x004bbf18", "GOLDTL 0x004bbf2f", "GOLDTL 0x004bbf45", "anm_Update:63"],
     "basis": "native"
   },
   {

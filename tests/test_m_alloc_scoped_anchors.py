@@ -86,7 +86,7 @@ EXPECTED = {
         ]
     },
     "DieGildeAddOn/auxillary/animals.c": {
-        "gm_AllocAmbientAnimals": [
+        "anm_Init": [
             ("GOLDTL", "0x004bbd20"),
             ("GOLDDETL", "0x004a9c70"),
             ("GOLDDE", "0x004bb810"),

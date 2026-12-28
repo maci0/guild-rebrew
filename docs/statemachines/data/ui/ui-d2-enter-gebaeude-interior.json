@@ -261,7 +261,7 @@
       "guard": "building_type == 0x1e",
       "calls": [
         "d2_RunHolzfaellerInteriorHud",
-        "d3_HideSubtreeEntries"
+        "plt_ClearPlantMap"
       ],
       "doc": "Building type 0x1e has a dedicated interior screen.",
       "src": "0x005a84b8"
@@ -270,7 +270,7 @@
       "from": "holz",
       "to": "teardown",
       "event": "leave",
-      "doc": "The player left the interior screen. Only for this type the scene subtree of building field +0x71 is hidden again afterwards (d3_HideSubtreeEntries at 0x005a84c7).",
+      "doc": "The player left the interior screen. Only for this type the scene subtree of building field +0x71 is hidden again afterwards (plt_ClearPlantMap at 0x005a84c7).",
       "src": "0x005a852f"
     },
     {

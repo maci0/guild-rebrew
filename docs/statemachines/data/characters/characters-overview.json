@@ -32,7 +32,7 @@
       "basis": "source"
     },
     {
-      "function": "rd_ConnectBuildingToSupermap",
+      "function": "rd_SetRoad",
       "module": "GOLDTL",
       "va": "0x004bd4e0",
       "basis": "native"
@@ -193,7 +193,7 @@
     {
       "id": "rd-connect-building-to-supermap",
       "label": "Connect building to the city path map",
-      "doc": "rd_ConnectBuildingToSupermap draws a path from a new building to the city's walkable network.",
+      "doc": "rd_SetRoad draws a path from a new building to the city's walkable network.",
       "machine": "rd-connect-building-to-supermap"
     },
     {

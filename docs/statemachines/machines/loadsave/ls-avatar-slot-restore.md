@@ -4,7 +4,7 @@ Generated from [`data/loadsave/ls-avatar-slot-restore.json`](../../data/loadsave
 
 [Atlas](../../README.md) / [loadsave](README.md) / [All systems of the game](../app/game-systems.md) / [Saving and loading overview](loadsave-overview.md) / [ls_LoadGame read sequence](ls-load-savegame.md)
 
-While ls_LoadAvatarStates reads the saved avatar list, each of the 32 preset character slots is first marked unseen. A saved record with the slot's key restores its state. Slots that no record named end with state 0.
+While av_fio_LoadAvatar reads the saved avatar list, each of the 32 preset character slots is first marked unseen. A saved record with the slot's key restores its state. Slots that no record named end with state 0.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ls-avatar-slot-restore)
 
@@ -43,11 +43,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Before load | load-begins |  | Unseen | Every slot is marked so that missing records can be found afterwards. | `state = 0xff` |  | `ls_LoadAvatarStates:21` |
-| 1 | Unseen | record-matches |  | Restored | The save names this preset character and its state is taken over. | `state = saved_state` |  | `ls_LoadAvatarStates:32` |
-| 2 | Restored | record-matches |  | Restored | A second record with the same key overwrites the first. | `state = saved_state` |  | `ls_LoadAvatarStates:32` |
-| 3 | Unseen | records-done |  | Defaulted | The savegame does not mention this preset character, so nobody uses it yet (state 0). | `state = 0` |  | `ls_LoadAvatarStates:52` |
-| 4 | Restored | records-done |  | Restored | A restored slot is left alone. |  |  | `ls_LoadAvatarStates:46` |
+| 0 | Before load | load-begins |  | Unseen | Every slot is marked so that missing records can be found afterwards. | `state = 0xff` |  | `av_fio_LoadAvatar:21` |
+| 1 | Unseen | record-matches |  | Restored | The save names this preset character and its state is taken over. | `state = saved_state` |  | `av_fio_LoadAvatar:32` |
+| 2 | Restored | record-matches |  | Restored | A second record with the same key overwrites the first. | `state = saved_state` |  | `av_fio_LoadAvatar:32` |
+| 3 | Unseen | records-done |  | Defaulted | The savegame does not mention this preset character, so nobody uses it yet (state 0). | `state = 0` |  | `av_fio_LoadAvatar:52` |
+| 4 | Restored | records-done |  | Restored | A restored slot is left alone. |  |  | `av_fio_LoadAvatar:46` |
 
 ## Events
 
@@ -68,10 +68,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ls_LoadAvatarStates` | C source | EXACT | GOLDTL `0x004ef0d0` | [`avatar.c`](../../../../src/Develop/DieGildeAddOn/game/avatar.c) |
+| `av_fio_LoadAvatar` | C source | EXACT | GOLDTL `0x004ef0d0` | [`avatar.c`](../../../../src/Develop/DieGildeAddOn/game/avatar.c) |
 
 ## Notes
 
-- State values: 0 means the preset character is still free, 1 means it is in use. gm_PickUnusedPresetCharacter (GOLDTL 0x004eef70, RELOC) starts at a random slot, takes the first one with state 0 and sets it to 1; its only GOLDTL caller is gm_AllocClientSpieler (0x0050a99f) when it creates an entity of type 0x10. gm_CountUnusedPresetCharacters (0x004eefe0, RELOC) counts the slots with state 0. The static table at 0x68e020 starts with every state at 0. 0xff exists only during loading. No other value is written.
-- A saved record whose key matches no slot only produces a formatted text (ls_LoadAvatarStates:42). A count other than 32 does the same (ls_LoadAvatarStates:18). Both texts are built with sprintf and not passed on.
-- A read failure in the middle returns 0 and leaves the remaining slots at 0xff (ls_LoadAvatarStates:24).
+- State values: 0 means the preset character is still free, 1 means it is in use. av_CreateRandomAvatar (GOLDTL 0x004eef70, RELOC) starts at a random slot, takes the first one with state 0 and sets it to 1; its only GOLDTL caller is gm_AllocClientSpieler (0x0050a99f) when it creates an entity of type 0x10. gm_CountUnusedPresetCharacters (0x004eefe0, RELOC) counts the slots with state 0. The static table at 0x68e020 starts with every state at 0. 0xff exists only during loading. No other value is written.
+- A saved record whose key matches no slot only produces a formatted text (av_fio_LoadAvatar:42). A count other than 32 does the same (av_fio_LoadAvatar:18). Both texts are built with sprintf and not passed on.
+- A read failure in the middle returns 0 and leaves the remaining slots at 0xff (av_fio_LoadAvatar:24).

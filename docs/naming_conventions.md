@@ -19,6 +19,7 @@ prefix is attested. A `fio_` infix identifies module file I/O, as in
 | `cm_`, `gm_`, `lb_` | Commands, game/entities, lobby |
 | `ahm_`, `gv_`, `sim_`, `amt_`, `ls_`, `plt_` | Alchemy, graveyards, simulation, offices and AI method tools, persistence, plants |
 | `m_`, `err_`, `vfs_`, `srv_` | Allocation, diagnostics, virtual files, server |
+| `anm_`, `av_`, `stt_` | Ambient animals, avatars, statistics dumps |
 | `ch_`, `ai_`, `he_`, `cut_` | Characters, AI, events, cutscenes |
 | `msg_` | Game notifications |
 | `ain_`, `aimp_`, `aip_` | Instant AI decisions, privilege dispatch and purchases |
@@ -26,7 +27,7 @@ prefix is attested. A `fio_` infix identifies module file I/O, as in
 | `cfg_`, `ctr_`, `bc_` | Registry settings, controls, broadcast discovery |
 | `tb_` | Timebase and multimedia timer callbacks |
 | `rndm_`, `rndu_`, `rndv_` | Random event handlers, inventory helper, and dispatch |
-| `d2_`, `d3_`, `d3q_`, `txt_`, `lc_`, `rd_` | UI, renderer, scene quadtree, text, location, records |
+| `d2_`, `d3_`, `d3q_`, `txt_`, `lc_`, `rd_` | UI, renderer, scene quadtree, text, location, roads and record readers |
 | `d3sm_`, `d3ps_`, `d3s_` | Supermaps, particle systems, shadows |
 | `sv_`, `io_`, `init_`, `main_`, `nt_`, `ob_`, `gs_`, `am_` | Client state, I/O, startup, main loop, network, objects, court, method registry |
 | `evt_`, `ecmd_`, `hst_`, `msx_`, `sfx_`, `sb_`, `sbs_`, `d3snd_` | Event scripts, event commands, script host, MSX, sound effects, sample banks, D3 sound |
@@ -73,6 +74,9 @@ Prefix witnesses in the current source tree:
 | `gfx_` | Base `Units/d2/gfx.c` surface and bitmap routines. Gold cites the later `Units/d2.v1/GFX.C` path in `gfx_CreateSurface`. |
 | `d2_` | Base `Units/d2/d2.c` names the paintbox, buttons and markup renderer. Gold retains their call relationships in `Units/d2.v1/d2.c`. |
 | `lc_` | Base `F3/f3_locations.c` and `f3_locations2.c` name church dialogs, production UI, site callbacks and opening-hours checks. Match Gold form IDs, calls and callback operands in `windows/produktion.c`. Keep both renderer bodies of `lc_KircheTop5`. |
+| `anm_`, `av_` | Base `F3/f3_animals.c` and `f3_avatar.c` names follow the animal slot and species dispatch and the avatar save stream into Gold. Gold avatar records use a 244-byte stride. |
+| `plt_`, `rd_` | Base `F3/f3_plant.c` and `f3_road.c` names follow plant slot fields, path setup and building-site projection into Gold `auxillary/plant.c`. `rd_AllBauplatzToSupermap` collects sites and calls `rd_BauplatzToSupermap` for each site. |
+| `stt_` | Base `F3/f3_stats.c` names the debug hierarchy retained in Gold `cutscenes/debug_dump.c`. Match the six formatter calls and entity field offsets. |
 | `ls_` | Base `F3/loadsave.c` names save dispatch and record readers. Match the stream fields and callers in Gold. Preserve the archive spelling `ls_memread`. |
 | `opt_` | Base options names follow the form paths, save and load calls, and settings setters into Gold `windows/options.c`. The screenshot role has separate DirectDraw and T&L implementations. |
 | `mis_`, `gs_fio_` | Base `F3/f3_mission.c` names follow the condition slots, dialog paths and job records into Gold `ai/gm_mission.c`. Keep both bodies of `mis_ChooseMissionLevel` and the wider Gold save IDs. |

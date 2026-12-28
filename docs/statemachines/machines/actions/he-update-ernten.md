@@ -60,8 +60,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Created | start | `start_ok` | 0 Wait for claim, start script | Binds the worker to the action, sends the plant claim (lookup mode 1) and stores the command id in +0xc0. Due time is now plus 1 second. |  | `gm_AddTime` `gm_StartFilteredEntitySearch` `plt_FindRecordById` `gm_LookupEntityRecordById` `gm_ff_Objekt` `he_AssignActionSlot` `cm_SendChainRecordLookup` | `he_AllocErnten:23` |
-| 1 | Created | start |  | Freed | The worker cannot harvest this plant, so the job is dropped. The building, plant or worker is missing, the plant is already claimed (+0x10 != -1) or the worker's task_state is already 0x28. When the building exists but the plant is missing or claimed, a found worker is first released with he_AssignActionSlot(building, 0, worker, 0); a worker already busy with task 0x28 is left bound. | `result = 3` | `gm_AddTime` `gm_StartFilteredEntitySearch` `plt_FindRecordById` `gm_LookupEntityRecordById` `he_AssignActionSlot` `he_FreeHandlungsEinheit` | `he_AllocErnten:41` |
+| 0 | Created | start | `start_ok` | 0 Wait for claim, start script | Binds the worker to the action, sends the plant claim (lookup mode 1) and stores the command id in +0xc0. Due time is now plus 1 second. |  | `gm_AddTime` `gm_StartFilteredEntitySearch` `plt_FindPlantById` `gm_LookupEntityRecordById` `gm_ff_Objekt` `he_AssignActionSlot` `cm_SendChainRecordLookup` | `he_AllocErnten:23` |
+| 1 | Created | start |  | Freed | The worker cannot harvest this plant, so the job is dropped. The building, plant or worker is missing, the plant is already claimed (+0x10 != -1) or the worker's task_state is already 0x28. When the building exists but the plant is missing or claimed, a found worker is first released with he_AssignActionSlot(building, 0, worker, 0); a worker already busy with task 0x28 is left bound. | `result = 3` | `gm_AddTime` `gm_StartFilteredEntitySearch` `plt_FindPlantById` `gm_LookupEntityRecordById` `he_AssignActionSlot` `he_FreeHandlungsEinheit` | `he_AllocErnten:41` |
 | 2 | 0 Wait for claim, start script | step | `!(building_ok && plant_ok && worker_ok && claim_ok)` | Freed | A lookup failed or the plant is claimed by another action. The worker slot is released if the worker and building still exist. | `result = 3` | `he_AssignActionSlot` `he_FreeHandlungsEinheit` | `0x00566085` |
 | 3 | 1 Set harvest duration | step | `!(building_ok && plant_ok && worker_ok && claim_ok)` | Freed | A lookup failed or the plant is claimed by another action. The worker slot is released if the worker and building still exist. | `result = 3` | `he_AssignActionSlot` `he_FreeHandlungsEinheit` | `0x00566085` |
 | 4 | 2 Harvest done, end script | step | `!(building_ok && plant_ok && worker_ok && claim_ok)` | Freed | A lookup failed or the plant is claimed by another action. The worker slot is released if the worker and building still exist. | `result = 3` | `he_AssignActionSlot` `he_FreeHandlungsEinheit` | `0x00566085` |
@@ -89,7 +89,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `start_ok` | input | bool | 1 |  | he_AllocErnten: building, plant and worker found, plant unclaimed, worker task_state not 0x28. |
 | `building_ok` | input | bool | 1 |  | gm_StartFilteredEntitySearch finds the building (+0xac). |
-| `plant_ok` | input | bool | 1 |  | plt_FindRecordById finds the plant record (+0xb8). |
+| `plant_ok` | input | bool | 1 |  | plt_FindPlantById finds the plant record (+0xb8). |
 | `worker_ok` | input | bool | 1 |  | gm_LookupEntityRecordById finds the worker (+0xb0). |
 | `claim_ok` | input | bool | 1 |  | Plant field +0x10 is -1 or equals this action's serial. |
 | `cmd_done` | input | bool | 1 |  | cm_GetCommandStatus(+0xc0) is nonzero. |

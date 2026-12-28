@@ -265,7 +265,7 @@ int evt_ExitScript(int);
 void evt_ExecuteScript(int);
 void d3q_AddObjectTree(int, int);
 void d3r_World(char*, char*, float*);
-int rd_ConnectBuildingToSupermap(int sceneObjectArg, int typeIdArg);
+int rd_SetRoad(int sceneObjectArg, int typeIdArg);
 void cm_BeginPacketFieldDelta(char* base, int entity_id);
 void cm_AppendPacketFieldDelta(int, int, int, void*);
 int cm_RequestAllocRaum(unsigned char, int, int, int);
@@ -2661,10 +2661,7 @@ void gm_HandleHausbau(char* action_record)
 					}
 				}
 			}
-			rd_ConnectBuildingToSupermap(
-				((BUILDING_RECORD*) construction_building)->scene_object.s32,
-				*construction_building
-			);
+			rd_SetRoad(((BUILDING_RECORD*) construction_building)->scene_object.s32, *construction_building);
 			if (((HE_ACTION_RECORD*) buildAction)->flags.u8 & 2) {
 				cm_RequestChangeBits(((BUILDING_RECORD*) construction_building)->entity_id.s32, 0x5a, 2, 0, 1);
 				if (*construction_building >= 4 && *construction_building <= 7) {

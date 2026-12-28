@@ -169,10 +169,10 @@
 /INCLUDE:_lb_HandleEntitySync
 /INCLUDE:_cm_RouteCommand
 /INCLUDE:_lb_ExLobbyServerCommand
-/INCLUDE:_plt_FindPlantInfo
-/INCLUDE:_plt_FindRecord
-/INCLUDE:_plt_FindCoveringPlant
-/INCLUDE:_plt_CheckZoneAvailability
+/INCLUDE:_plt_GetInfo
+/INCLUDE:_plt_FindPlantEntry
+/INCLUDE:_plt_FindPlantEntryWithSize
+/INCLUDE:_plt_PlantEntryValid
 /INCLUDE:_plt_SetPlantMap
 /INCLUDE:_sim_GetGBSpec
 /INCLUDE:_sim_FindAndMatchParents

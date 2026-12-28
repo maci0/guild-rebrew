@@ -554,13 +554,13 @@ Machine: [Script expression evaluator](machines/events/script-expression-eval.md
 
 The slot allocator increments the active count before spawning the animal. A cat spawn that cannot find a position can leave that slot empty, and the update loop skips empty slots instead of decrementing the count.
 
-Machine: [Ambient animal slot](machines/game-rules/ambient-animal-slot.md) · Evidence: `GOLDTL 0x004bc010`, `GOLDTL 0x004bc1e0`, `GOLDTL 0x004bbd70`, `gm_AllocAmbientAnimalSlot:13`, `gm_SpawnAmbientCat:5`, `gm_UpdateAmbientAnimals:46` · Basis: byte-verified C source
+Machine: [Ambient animal slot](machines/game-rules/ambient-animal-slot.md) · Evidence: `GOLDTL 0x004bc010`, `GOLDTL 0x004bc1e0`, `GOLDTL 0x004bbd70`, `anm_CreateAnimal:13`, `anm_CreateCat:5`, `anm_Update:46` · Basis: byte-verified C source
 
 ### An animal's retirement threshold depends on when it spawned
 
 The ageing check divides the absolute creation tick plus the grace period by the ticks elapsed since that threshold. The unsigned quotient must fall below one before the random draw can mark an animal done, so later spawns can wait longer. Winter can mark animals done separately.
 
-Machine: [Ambient animal slot](machines/game-rules/ambient-animal-slot.md) · Evidence: `GOLDTL 0x004bbf18`, `GOLDTL 0x004bbf2f`, `GOLDTL 0x004bbf45`, `gm_UpdateAmbientAnimals:63` · Basis: read in the shipped program's code
+Machine: [Ambient animal slot](machines/game-rules/ambient-animal-slot.md) · Evidence: `GOLDTL 0x004bbf18`, `GOLDTL 0x004bbf2f`, `GOLDTL 0x004bbf45`, `anm_Update:63` · Basis: read in the shipped program's code
 
 ### A vanished voter can leave a cutscene round waiting
 
@@ -1044,13 +1044,13 @@ Machine: [Fade action (kind 56)](machines/characters/ch-fade-action.md) · Evide
 
 At a spawn interval the animal updater rolls against the population limit before checking for winter. At detail zero it calls the helper with zero, which returns without consuming a random number.
 
-Machine: [Ambient animal slot](machines/game-rules/ambient-animal-slot.md) · Evidence: `GOLDTL 0x004bbd70`, `GOLDTL 0x0042e410`, `gm_UpdateAmbientAnimals:11`, `gm_UpdateAmbientAnimals:17`, `gm_RandomMod:1` · Basis: byte-verified C source
+Machine: [Ambient animal slot](machines/game-rules/ambient-animal-slot.md) · Evidence: `GOLDTL 0x004bbd70`, `GOLDTL 0x0042e410`, `anm_Update:11`, `anm_Update:17`, `gm_RandomMod:1` · Basis: byte-verified C source
 
 ### Ambient animal updates tie random draws to frame updates
 
 The frame handler calls the animal updater when its ambient update flag is set. Besides the timed spawn checks, it visits one slot per call and can roll to retire an older animal, so the number of frame updates can affect when the game consumes those draws.
 
-Machine: [Ambient animal slot](machines/game-rules/ambient-animal-slot.md) · Evidence: `GOLDTL 0x004bbd70`, `GOLDTL 0x005331cf`, `GOLDTL 0x005331dd`, `gm_UpdateAmbientAnimals:66-70`, `gm_UpdateAmbientAnimals:86` · Basis: read in the shipped program's code
+Machine: [Ambient animal slot](machines/game-rules/ambient-animal-slot.md) · Evidence: `GOLDTL 0x004bbd70`, `GOLDTL 0x005331cf`, `GOLDTL 0x005331dd`, `anm_Update:66-70`, `anm_Update:86` · Basis: read in the shipped program's code
 
 ### The cannon dialog updates a local settings cache
 

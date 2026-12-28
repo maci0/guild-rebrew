@@ -172681,11 +172681,11 @@ kind = "FUNCTION"
 ["GOLD.0x004bb810"]
 size = 40
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/animals.c"
-name = "gm_AllocAmbientAnimals"
-symbol = "_gm_AllocAmbientAnimals"
+name = "anm_Init"
+symbol = "_anm_Init"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_AllocAmbientAnimals.c"
@@ -172758,12 +172758,12 @@ kind = "FUNCTION"
 ["GOLD.0x004bb840"]
 size = 29
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/animals.c"
-symbol = "_gm_FreeAmbientAnimalSlots"
+symbol = "_anm_Done"
 kind = "FUNCTION"
-name = "gm_FreeAmbientAnimalSlots"
+name = "anm_Done"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_FreeAmbientAnimalSlots.c"
 
@@ -172792,11 +172792,11 @@ measured_at = "2026-12-26T17:04:29+00:00"
 ["GOLD.0x004bb860"]
 size = 660
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/animals.c"
-name = "gm_UpdateAmbientAnimals"
-symbol = "_gm_UpdateAmbientAnimals"
+name = "anm_Update"
+symbol = "_anm_Update"
 kind = "FUNCTION"
 similarity = 87.439613
 moved_from = "src/Develop/DieGildeAddOn/game/gm_UpdateAmbientAnimals.c"
@@ -172898,11 +172898,11 @@ updated_by = "test"
 ["GOLD.0x004bbb00"]
 size = 79
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/animals.c"
-name = "gm_AllocAmbientAnimalSlot"
-symbol = "_gm_AllocAmbientAnimalSlot"
+name = "anm_CreateAnimal"
+symbol = "_anm_CreateAnimal"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_AllocAmbientAnimalSlot.c"
@@ -173096,11 +173096,11 @@ kind = "FUNCTION"
 ["GOLD.0x004bbb80"]
 size = 331
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/animals.c"
-name = "gm_InitAmbientBirds"
-symbol = "_gm_InitAmbientBirds"
+name = "anm_UpdateBird"
+symbol = "_anm_UpdateBird"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_InitAmbientBirds.c"
@@ -173195,12 +173195,12 @@ kind = "FUNCTION"
 ["GOLD.0x004bbcd0"]
 size = 129
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/animals.c"
-symbol = "_gm_SpawnAmbientCat"
+symbol = "_anm_CreateCat"
 kind = "FUNCTION"
-name = "gm_SpawnAmbientCat"
+name = "anm_CreateCat"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_SpawnAmbientCat.c"
 
@@ -173229,12 +173229,12 @@ measured_at = "2026-12-26T17:04:29+00:00"
 ["GOLD.0x004bbd60"]
 size = 123
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/animals.c"
-symbol = "_ch_SpawnAmbientDog"
+symbol = "_anm_CreateDog"
 kind = "FUNCTION"
-name = "ch_SpawnAmbientDog"
+name = "anm_CreateDog"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ch_SpawnAmbientDog.c"
 
@@ -173263,12 +173263,12 @@ measured_at = "2026-12-26T17:04:29+00:00"
 ["GOLD.0x004bbde0"]
 size = 144
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/animals.c"
-symbol = "_gm_SpawnAmbientSheep"
+symbol = "_anm_CreateSheep"
 kind = "FUNCTION"
-name = "gm_SpawnAmbientSheep"
+name = "anm_CreateSheep"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_SpawnAmbientSheep.c"
 
@@ -173297,12 +173297,12 @@ measured_at = "2026-12-26T17:04:29+00:00"
 ["GOLD.0x004bbe70"]
 size = 144
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/animals.c"
-symbol = "_ch_SpawnAmbientCow"
+symbol = "_anm_CreateCow"
 kind = "FUNCTION"
-name = "ch_SpawnAmbientCow"
+name = "anm_CreateCow"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ch_SpawnAmbientCow.c"
 
@@ -173331,11 +173331,11 @@ measured_at = "2026-12-26T17:04:29+00:00"
 ["GOLD.0x004bbf00"]
 size = 289
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/animals.c"
-name = "ch_SpawnAmbientLivestock"
-symbol = "_ch_SpawnAmbientLivestock"
+name = "anm_CreateOutskirt"
+symbol = "_anm_CreateOutskirt"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ch_SpawnAmbientLivestock.c"
@@ -173628,12 +173628,12 @@ kind = "FUNCTION"
 ["GOLD.0x004bc2e0"]
 size = 172
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/animals.c"
-symbol = "_gm_PickRandomBuildingPoint"
+symbol = "_anm_GetStartPosition"
 kind = "FUNCTION"
-name = "gm_PickRandomBuildingPoint"
+name = "anm_GetStartPosition"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_PickRandomBuildingPoint.c"
 
@@ -173662,11 +173662,11 @@ measured_at = "2026-12-26T17:04:29+00:00"
 ["GOLD.0x004bc390"]
 size = 276
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/animals.c"
-name = "ch_GenerateNearbyWalkablePoints"
-symbol = "_ch_GenerateNearbyWalkablePoints"
+name = "anm_GetNextPositions"
+symbol = "_anm_GetNextPositions"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ch_GenerateNearbyWalkablePoints.c"
@@ -173761,12 +173761,12 @@ kind = "FUNCTION"
 ["GOLD.0x004bc4b0"]
 size = 107
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/animals.c"
-symbol = "_d3_CollectSceneObjectsByName"
+symbol = "_anm_GetStartDummies"
 kind = "FUNCTION"
-name = "d3_CollectSceneObjectsByName"
+name = "anm_GetStartDummies"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_CollectSceneObjectsByName.c"
 
@@ -173795,12 +173795,12 @@ measured_at = "2026-12-26T17:04:29+00:00"
 ["GOLD.0x004bc520"]
 size = 115
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/animals.c"
-symbol = "_d3_PickRandomSceneObjectByName"
+symbol = "_anm_GetRandomStartDummy"
 kind = "FUNCTION"
-name = "d3_PickRandomSceneObjectByName"
+name = "anm_GetRandomStartDummy"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_PickRandomSceneObjectByName.c"
 
@@ -173829,12 +173829,12 @@ measured_at = "2026-12-26T17:04:29+00:00"
 ["GOLD.0x004bc5a0"]
 size = 69
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-13T05:18:38+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/plant.c"
-symbol = "_plt_FindPlantInfo"
+symbol = "_plt_GetInfo"
 kind = "FUNCTION"
-name = "plt_FindPlantInfo"
+name = "plt_GetInfo"
 similarity = 100.0
 
 ["GOLD.0x004bc5a0".verification]
@@ -173886,12 +173886,12 @@ updated_by = "test"
 ["GOLD.0x004bc5f0"]
 size = 74
 status = "EXACT"
-updated_by = "test"
-updated_at = "2026-10-22T00:01:39+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/plant.c"
-symbol = "_plt_FindRecord"
+symbol = "_plt_FindPlantEntry"
 kind = "FUNCTION"
-name = "plt_FindRecord"
+name = "plt_FindPlantEntry"
 similarity = 100.0
 
 ["GOLD.0x004bc5f0".verification]
@@ -173931,11 +173931,11 @@ updated_by = "test"
 ["GOLD.0x004bc640"]
 size = 45
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-11-27T04:52:46+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/plant.c"
-name = "plt_FindRecordByOwner"
-symbol = "_plt_FindRecordByOwner"
+name = "plt_FindPlantByObject"
+symbol = "_plt_FindPlantByObject"
 kind = "FUNCTION"
 similarity = 100.0
 
@@ -174029,11 +174029,11 @@ kind = "FUNCTION"
 ["GOLD.0x004bc670"]
 size = 44
 status = "EXACT"
-updated_by = "test"
-updated_at = "2026-12-01T01:18:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/plant.c"
-name = "plt_FindRecordById"
-symbol = "_plt_FindRecordById"
+name = "plt_FindPlantById"
+symbol = "_plt_FindPlantById"
 kind = "FUNCTION"
 similarity = 100.0
 
@@ -174128,11 +174128,11 @@ kind = "FUNCTION"
 size = 103
 status = "EXACT"
 updated_by = "rename"
-updated_at = "2026-11-28T14:54:57+00:00"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/plant.c"
-symbol = "_plt_FindCoveringPlant"
+symbol = "_plt_FindPlantEntryWithSize"
 kind = "FUNCTION"
-name = "plt_FindCoveringPlant"
+name = "plt_FindPlantEntryWithSize"
 similarity = 100.0
 
 ["GOLD.0x004bc6a0".verification]
@@ -174184,12 +174184,12 @@ updated_by = "test"
 ["GOLD.0x004bc710"]
 size = 163
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-10-22T02:36:05+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/plant.c"
-symbol = "_plt_CheckZoneAvailability"
+symbol = "_plt_PlantEntryValid"
 kind = "FUNCTION"
-name = "plt_CheckZoneAvailability"
+name = "plt_PlantEntryValid"
 similarity = 100.0
 
 ["GOLD.0x004bc710".verification]
@@ -174329,11 +174329,11 @@ kind = "FUNCTION"
 ["GOLD.0x004bc8d0"]
 size = 104
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/plant.c"
-name = "plt_UpdatePlantStages"
-symbol = "_plt_UpdatePlantStages"
+name = "plt_HandleGrowing"
+symbol = "_plt_HandleGrowing"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/auxillary/plt_UpdatePlantStages.c"
@@ -174505,11 +174505,11 @@ updated_by = "test"
 ["GOLD.0x004bcb90"]
 size = 69
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/plant.c"
-name = "d3_ShowPflanzenMapEntries"
-symbol = "_d3_ShowPflanzenMapEntries"
+name = "plt_InitPlantMap"
+symbol = "_plt_InitPlantMap"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ShowPflanzenMapEntries.c"
@@ -174604,11 +174604,11 @@ kind = "FUNCTION"
 ["GOLD.0x004bcbe0"]
 size = 50
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:30+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/plant.c"
-name = "d3_HideSubtreeEntries"
-symbol = "_d3_HideSubtreeEntries"
+name = "plt_ClearPlantMap"
+symbol = "_plt_ClearPlantMap"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_HideSubtreeEntries.c"
@@ -174703,11 +174703,11 @@ kind = "FUNCTION"
 ["GOLD.0x004bcc20"]
 size = 1809
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:30+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/plant.c"
-name = "rd_ConnectBuildingToSupermap"
-symbol = "_rd_ConnectBuildingToSupermap"
+name = "rd_SetRoad"
+symbol = "_rd_SetRoad"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/rd_ConnectBuildingToSupermap.c"
@@ -174803,11 +174803,11 @@ kind = "FUNCTION"
 ["GOLD.0x004bd340"]
 size = 338
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:30+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/plant.c"
-name = "ai_FindPathFromNearestWalkable"
-symbol = "_ai_FindPathFromNearestWalkable"
+name = "rd_FindPath"
+symbol = "_rd_FindPath"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_FindPathFromNearestWalkable.c"
@@ -174921,11 +174921,11 @@ updated_by = "test"
 ["GOLD.0x004bd4a0"]
 size = 89
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:39:02+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/plant.c"
-name = "rd_AddUnusedBauplatzToSupermap"
-symbol = "_rd_AddUnusedBauplatzToSupermap"
+name = "rd_AllBauplatzToSupermap"
+symbol = "_rd_AllBauplatzToSupermap"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/rd_AddUnusedBauplatzToSupermap.c"
@@ -175020,11 +175020,11 @@ kind = "FUNCTION"
 ["GOLD.0x004bd500"]
 size = 260
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:54+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/plant.c"
-name = "rd_AllBauplatzToSupermap"
-symbol = "_rd_AllBauplatzToSupermap"
+name = "rd_BauplatzToSupermap"
+symbol = "_rd_BauplatzToSupermap"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/rd_AllBauplatzToSupermap.c"
@@ -175120,12 +175120,12 @@ kind = "FUNCTION"
 ["GOLD.0x004bd610"]
 size = 133
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:30+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/plant.c"
-symbol = "_d3_MatchObjectByNameAndPos"
+symbol = "_rd_FindBK"
 kind = "FUNCTION"
-name = "d3_MatchObjectByNameAndPos"
+name = "rd_FindBK"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_MatchObjectByNameAndPos.c"
 
@@ -175189,11 +175189,11 @@ measured_at = "2026-12-27T14:12:26+00:00"
 size = 79
 status = "RELOC"
 note = "Goal64: native projection counterpart to TL4bdfb0; 79 executable bytes plus one alignment NOP. Gold context map origin/scale fields are TL offsets plus0x40. Complete object and operand proof in .scratch/goal64/projection-proof.json; raw-link provider remains unverified."
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:30+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/plant.c"
-name = "rd_ProjectWorldToSupermap"
-symbol = "_rd_ProjectWorldToSupermap"
+name = "rd_CalcBK2Map"
+symbol = "_rd_CalcBK2Map"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/rd_ProjectWorldToSupermap.c"
@@ -175295,11 +175295,11 @@ kind = "FUNCTION"
 size = 485
 status = "RELOC"
 note = "Goal64: inferred rd_FillSupermapQuad name/standalone source placement. Native quad sampling writes byte and 28-byte record planes; 485 executable bytes plus11 alignment NOPs. Complete object/operand/literal proof with rejecting controls: .scratch/goal64/quad/production-proof.json. Prefix/map allocation extents and raw-linked client providers remain unproven."
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:30+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/plant.c"
-name = "rd_FillSupermapQuad"
-symbol = "_rd_FillSupermapQuad"
+name = "rd_DrawSupermapRect"
+symbol = "_rd_DrawSupermapRect"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/rd_FillSupermapQuad.c"
@@ -210503,12 +210503,12 @@ kind = "FUNCTION"
 size = 159
 status = "RELOC"
 note = "Name and client-only shared unit inferred from the adjacent statistic family. Complete 159-byte native body and every operand/literal independently checked in both clients. Invalid-class fallback is the class-table view at +240, whose neighboring strings differ between targets; the complete backing extent and original source expression are unproven. All five runtime pointer tables remain declaration-only views with unknown storage owners/extents. No SERVER address or replacement allocation established."
-updated_by = "rehome"
-updated_at = "2026-12-24T23:27:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:30+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/debug_dump.c"
-symbol = "_srv_FormatStatIdentity"
+symbol = "_stt_DumpPlayerBaseInfoTab"
 kind = "FUNCTION"
-name = "srv_FormatStatIdentity"
+name = "stt_DumpPlayerBaseInfoTab"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 
@@ -210537,11 +210537,11 @@ measured_at = "2026-12-27T14:12:27+00:00"
 ["GOLD.0x004e5980"]
 size = 179
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T23:27:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:39:58+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/debug_dump.c"
-name = "srv_FormatStatAttributes"
-symbol = "_srv_FormatStatAttributes"
+name = "stt_DumpPlayerHealthTab"
+symbol = "_stt_DumpPlayerHealthTab"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOnServer/server.c"
@@ -210644,11 +210644,11 @@ kind = "FUNCTION"
 ["GOLD.0x004e5a40"]
 size = 68
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T23:27:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:40:24+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/debug_dump.c"
-name = "srv_FormatStatSkills"
-symbol = "_srv_FormatStatSkills"
+name = "stt_DumpPlayerTalenteTab"
+symbol = "_stt_DumpPlayerTalenteTab"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOnServer/server.c"
@@ -210752,12 +210752,12 @@ kind = "FUNCTION"
 size = 87
 status = "RELOC"
 note = "Inferred office-statistic name and client-only unit placement. Complete 87-byte bodies checked in both clients. The label table has no verified server provider; do not create storage or claim this unit as a server link input without ownership evidence."
-updated_by = "rehome"
-updated_at = "2026-12-24T23:27:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:30+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/debug_dump.c"
-symbol = "_srv_FormatStatAemter"
+symbol = "_stt_DumpPlayerAemterTab"
 kind = "FUNCTION"
-name = "srv_FormatStatAemter"
+name = "stt_DumpPlayerAemterTab"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 
@@ -210786,11 +210786,11 @@ measured_at = "2026-12-27T14:12:27+00:00"
 ["GOLD.0x004e5af0"]
 size = 90
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T23:27:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:40:51+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/debug_dump.c"
-name = "srv_FormatStatTreasury"
-symbol = "_srv_FormatStatTreasury"
+name = "stt_DumpPlayerAPAndCreditsTab"
+symbol = "_stt_DumpPlayerAPAndCreditsTab"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOnServer/server.c"
@@ -210893,12 +210893,12 @@ kind = "FUNCTION"
 ["GOLD.0x004e5b50"]
 size = 147
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T23:27:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:30+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/debug_dump.c"
-symbol = "_srv_FormatStatFamily"
+symbol = "_stt_DumpPlayerFamily"
 kind = "FUNCTION"
-name = "srv_FormatStatFamily"
+name = "stt_DumpPlayerFamily"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 
@@ -210927,12 +210927,12 @@ measured_at = "2026-12-27T14:12:27+00:00"
 ["GOLD.0x004e5bf0"]
 size = 211
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T23:27:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:30+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/debug_dump.c"
-symbol = "_srv_FormatStatEntity"
+symbol = "_stt_DumpPlayer"
 kind = "FUNCTION"
-name = "srv_FormatStatEntity"
+name = "stt_DumpPlayer"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 
@@ -218403,12 +218403,12 @@ updated_by = "test"
 ["GOLD.0x004ed170"]
 size = 109
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T23:26:13+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/game/avatar.c"
-symbol = "_gm_PickUnusedPresetCharacter"
+symbol = "_av_CreateRandomAvatar"
 kind = "FUNCTION"
-name = "gm_PickUnusedPresetCharacter"
+name = "av_CreateRandomAvatar"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_PickUnusedPresetCharacter.c"
 
@@ -218449,12 +218449,12 @@ updated_by = "test"
 ["GOLD.0x004ed1e0"]
 size = 138
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T23:26:13+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/game/avatar.c"
-symbol = "_ls_SaveAvatarStates"
+symbol = "_av_fio_SaveAvatar"
 kind = "FUNCTION"
-name = "ls_SaveAvatarStates"
+name = "av_fio_SaveAvatar"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ls_SaveAvatarStates.c"
 
@@ -218483,12 +218483,12 @@ measured_at = "2026-12-24T20:27:36+00:00"
 ["GOLD.0x004ed270"]
 size = 376
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T23:26:13+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/game/avatar.c"
-symbol = "_ls_LoadAvatarStates"
+symbol = "_av_fio_LoadAvatar"
 kind = "FUNCTION"
-name = "ls_LoadAvatarStates"
+name = "av_fio_LoadAvatar"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ls_LoadAvatarStates.c"
 
@@ -445450,12 +445450,12 @@ measured_at = "2026-12-27T14:14:26+00:00"
 ["GOLDDE.0x004bb810"]
 size = 40
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/animals.c"
-name = "gm_AllocAmbientAnimals"
+name = "anm_Init"
 kind = "FUNCTION"
-symbol = "_gm_AllocAmbientAnimals"
+symbol = "_anm_Init"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_AllocAmbientAnimals.c"
 
@@ -445484,12 +445484,12 @@ measured_at = "2026-12-26T17:05:12+00:00"
 ["GOLDDE.0x004bb840"]
 size = 29
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/animals.c"
-name = "gm_FreeAmbientAnimalSlots"
+name = "anm_Done"
 kind = "FUNCTION"
-symbol = "_gm_FreeAmbientAnimalSlots"
+symbol = "_anm_Done"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_FreeAmbientAnimalSlots.c"
 
@@ -445518,12 +445518,12 @@ measured_at = "2026-12-26T17:05:12+00:00"
 ["GOLDDE.0x004bb860"]
 size = 660
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/animals.c"
-name = "gm_UpdateAmbientAnimals"
+name = "anm_Update"
 kind = "FUNCTION"
-symbol = "_gm_UpdateAmbientAnimals"
+symbol = "_anm_Update"
 similarity = 87.439613
 moved_from = "src/Develop/DieGildeAddOn/game/gm_UpdateAmbientAnimals.c"
 
@@ -445552,12 +445552,12 @@ measured_at = "2026-12-26T17:05:12+00:00"
 ["GOLDDE.0x004bbb00"]
 size = 79
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/animals.c"
-name = "gm_AllocAmbientAnimalSlot"
+name = "anm_CreateAnimal"
 kind = "FUNCTION"
-symbol = "_gm_AllocAmbientAnimalSlot"
+symbol = "_anm_CreateAnimal"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_AllocAmbientAnimalSlot.c"
 
@@ -445620,12 +445620,12 @@ measured_at = "2026-12-26T17:05:12+00:00"
 ["GOLDDE.0x004bbb80"]
 size = 331
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/animals.c"
-name = "gm_InitAmbientBirds"
+name = "anm_UpdateBird"
 kind = "FUNCTION"
-symbol = "_gm_InitAmbientBirds"
+symbol = "_anm_UpdateBird"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_InitAmbientBirds.c"
 
@@ -445654,12 +445654,12 @@ measured_at = "2026-12-26T17:05:12+00:00"
 ["GOLDDE.0x004bbcd0"]
 size = 129
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/animals.c"
-name = "gm_SpawnAmbientCat"
+name = "anm_CreateCat"
 kind = "FUNCTION"
-symbol = "_gm_SpawnAmbientCat"
+symbol = "_anm_CreateCat"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_SpawnAmbientCat.c"
 
@@ -445688,12 +445688,12 @@ measured_at = "2026-12-26T17:05:12+00:00"
 ["GOLDDE.0x004bbd60"]
 size = 123
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/animals.c"
-name = "ch_SpawnAmbientDog"
+name = "anm_CreateDog"
 kind = "FUNCTION"
-symbol = "_ch_SpawnAmbientDog"
+symbol = "_anm_CreateDog"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ch_SpawnAmbientDog.c"
 
@@ -445722,12 +445722,12 @@ measured_at = "2026-12-26T17:05:12+00:00"
 ["GOLDDE.0x004bbde0"]
 size = 144
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/animals.c"
-name = "gm_SpawnAmbientSheep"
+name = "anm_CreateSheep"
 kind = "FUNCTION"
-symbol = "_gm_SpawnAmbientSheep"
+symbol = "_anm_CreateSheep"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_SpawnAmbientSheep.c"
 
@@ -445756,12 +445756,12 @@ measured_at = "2026-12-26T17:05:12+00:00"
 ["GOLDDE.0x004bbe70"]
 size = 144
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/animals.c"
-name = "ch_SpawnAmbientCow"
+name = "anm_CreateCow"
 kind = "FUNCTION"
-symbol = "_ch_SpawnAmbientCow"
+symbol = "_anm_CreateCow"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ch_SpawnAmbientCow.c"
 
@@ -445790,12 +445790,12 @@ measured_at = "2026-12-26T17:05:12+00:00"
 ["GOLDDE.0x004bbf00"]
 size = 289
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/animals.c"
-name = "ch_SpawnAmbientLivestock"
+name = "anm_CreateOutskirt"
 kind = "FUNCTION"
-symbol = "_ch_SpawnAmbientLivestock"
+symbol = "_anm_CreateOutskirt"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ch_SpawnAmbientLivestock.c"
 
@@ -445892,12 +445892,12 @@ measured_at = "2026-12-26T17:05:12+00:00"
 ["GOLDDE.0x004bc2e0"]
 size = 172
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/animals.c"
-name = "gm_PickRandomBuildingPoint"
+name = "anm_GetStartPosition"
 kind = "FUNCTION"
-symbol = "_gm_PickRandomBuildingPoint"
+symbol = "_anm_GetStartPosition"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_PickRandomBuildingPoint.c"
 
@@ -445926,12 +445926,12 @@ measured_at = "2026-12-26T17:05:12+00:00"
 ["GOLDDE.0x004bc390"]
 size = 276
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/animals.c"
-name = "ch_GenerateNearbyWalkablePoints"
+name = "anm_GetNextPositions"
 kind = "FUNCTION"
-symbol = "_ch_GenerateNearbyWalkablePoints"
+symbol = "_anm_GetNextPositions"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ch_GenerateNearbyWalkablePoints.c"
 
@@ -445960,12 +445960,12 @@ measured_at = "2026-12-26T17:05:12+00:00"
 ["GOLDDE.0x004bc4b0"]
 size = 107
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/animals.c"
-name = "d3_CollectSceneObjectsByName"
+name = "anm_GetStartDummies"
 kind = "FUNCTION"
-symbol = "_d3_CollectSceneObjectsByName"
+symbol = "_anm_GetStartDummies"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_CollectSceneObjectsByName.c"
 
@@ -445994,12 +445994,12 @@ measured_at = "2026-12-26T17:05:12+00:00"
 ["GOLDDE.0x004bc520"]
 size = 115
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/animals.c"
-name = "d3_PickRandomSceneObjectByName"
+name = "anm_GetRandomStartDummy"
 kind = "FUNCTION"
-symbol = "_d3_PickRandomSceneObjectByName"
+symbol = "_anm_GetRandomStartDummy"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_PickRandomSceneObjectByName.c"
 
@@ -446028,12 +446028,12 @@ measured_at = "2026-12-26T17:05:12+00:00"
 ["GOLDDE.0x004bc5a0"]
 size = 69
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/plant.c"
-name = "plt_FindPlantInfo"
+name = "plt_GetInfo"
 kind = "FUNCTION"
-symbol = "_plt_FindPlantInfo"
+symbol = "_plt_GetInfo"
 similarity = 100.0
 
 ["GOLDDE.0x004bc5a0".verification]
@@ -446061,12 +446061,12 @@ measured_at = "2026-12-27T14:14:26+00:00"
 ["GOLDDE.0x004bc5f0"]
 size = 74
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/plant.c"
-name = "plt_FindRecord"
+name = "plt_FindPlantEntry"
 kind = "FUNCTION"
-symbol = "_plt_FindRecord"
+symbol = "_plt_FindPlantEntry"
 similarity = 100.0
 
 ["GOLDDE.0x004bc5f0".verification]
@@ -446094,12 +446094,12 @@ measured_at = "2026-12-27T14:14:26+00:00"
 ["GOLDDE.0x004bc640"]
 size = 45
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/plant.c"
-name = "plt_FindRecordByOwner"
+name = "plt_FindPlantByObject"
 kind = "FUNCTION"
-symbol = "_plt_FindRecordByOwner"
+symbol = "_plt_FindPlantByObject"
 similarity = 100.0
 
 ["GOLDDE.0x004bc640".verification]
@@ -446127,12 +446127,12 @@ measured_at = "2026-12-27T14:14:26+00:00"
 ["GOLDDE.0x004bc670"]
 size = 44
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/plant.c"
-name = "plt_FindRecordById"
+name = "plt_FindPlantById"
 kind = "FUNCTION"
-symbol = "_plt_FindRecordById"
+symbol = "_plt_FindPlantById"
 similarity = 100.0
 
 ["GOLDDE.0x004bc670".verification]
@@ -446160,12 +446160,12 @@ measured_at = "2026-12-27T14:14:26+00:00"
 ["GOLDDE.0x004bc6a0"]
 size = 103
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/plant.c"
-name = "plt_FindCoveringPlant"
+name = "plt_FindPlantEntryWithSize"
 kind = "FUNCTION"
-symbol = "_plt_FindCoveringPlant"
+symbol = "_plt_FindPlantEntryWithSize"
 similarity = 100.0
 
 ["GOLDDE.0x004bc6a0".verification]
@@ -446193,12 +446193,12 @@ measured_at = "2026-12-27T14:14:26+00:00"
 ["GOLDDE.0x004bc710"]
 size = 163
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/plant.c"
-name = "plt_CheckZoneAvailability"
+name = "plt_PlantEntryValid"
 kind = "FUNCTION"
-symbol = "_plt_CheckZoneAvailability"
+symbol = "_plt_PlantEntryValid"
 similarity = 100.0
 
 ["GOLDDE.0x004bc710".verification]
@@ -446260,12 +446260,12 @@ measured_at = "2026-12-27T14:14:27+00:00"
 ["GOLDDE.0x004bc8d0"]
 size = 104
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/plant.c"
-name = "plt_UpdatePlantStages"
+name = "plt_HandleGrowing"
 kind = "FUNCTION"
-symbol = "_plt_UpdatePlantStages"
+symbol = "_plt_HandleGrowing"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/auxillary/plt_UpdatePlantStages.c"
 
@@ -446340,12 +446340,12 @@ updated_by = "test"
 ["GOLDDE.0x004bcb90"]
 size = 69
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:30+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/plant.c"
-name = "d3_ShowPflanzenMapEntries"
+name = "plt_InitPlantMap"
 kind = "FUNCTION"
-symbol = "_d3_ShowPflanzenMapEntries"
+symbol = "_plt_InitPlantMap"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ShowPflanzenMapEntries.c"
 
@@ -446374,12 +446374,12 @@ measured_at = "2026-12-27T14:14:27+00:00"
 ["GOLDDE.0x004bcbe0"]
 size = 50
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:30+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/plant.c"
-name = "d3_HideSubtreeEntries"
+name = "plt_ClearPlantMap"
 kind = "FUNCTION"
-symbol = "_d3_HideSubtreeEntries"
+symbol = "_plt_ClearPlantMap"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_HideSubtreeEntries.c"
 
@@ -446408,12 +446408,12 @@ measured_at = "2026-12-27T14:14:27+00:00"
 ["GOLDDE.0x004bcc20"]
 size = 1809
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:30+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/plant.c"
-name = "rd_ConnectBuildingToSupermap"
+name = "rd_SetRoad"
 kind = "FUNCTION"
-symbol = "_rd_ConnectBuildingToSupermap"
+symbol = "_rd_SetRoad"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/rd_ConnectBuildingToSupermap.c"
 
@@ -446448,12 +446448,12 @@ updated_by = "test"
 ["GOLDDE.0x004bd340"]
 size = 338
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:30+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/plant.c"
-name = "ai_FindPathFromNearestWalkable"
+name = "rd_FindPath"
 kind = "FUNCTION"
-symbol = "_ai_FindPathFromNearestWalkable"
+symbol = "_rd_FindPath"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_FindPathFromNearestWalkable.c"
 
@@ -446500,12 +446500,12 @@ updated_by = "test"
 ["GOLDDE.0x004bd4a0"]
 size = 89
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:39:02+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/plant.c"
-name = "rd_AddUnusedBauplatzToSupermap"
+name = "rd_AllBauplatzToSupermap"
 kind = "FUNCTION"
-symbol = "_rd_AddUnusedBauplatzToSupermap"
+symbol = "_rd_AllBauplatzToSupermap"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/rd_AddUnusedBauplatzToSupermap.c"
 
@@ -446534,12 +446534,12 @@ measured_at = "2026-12-27T14:14:27+00:00"
 ["GOLDDE.0x004bd500"]
 size = 260
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:54+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/plant.c"
-name = "rd_AllBauplatzToSupermap"
+name = "rd_BauplatzToSupermap"
 kind = "FUNCTION"
-symbol = "_rd_AllBauplatzToSupermap"
+symbol = "_rd_BauplatzToSupermap"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/rd_AllBauplatzToSupermap.c"
 
@@ -446568,12 +446568,12 @@ measured_at = "2026-12-27T14:14:27+00:00"
 ["GOLDDE.0x004bd610"]
 size = 133
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:30+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/plant.c"
-name = "d3_MatchObjectByNameAndPos"
+name = "rd_FindBK"
 kind = "FUNCTION"
-symbol = "_d3_MatchObjectByNameAndPos"
+symbol = "_rd_FindBK"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_MatchObjectByNameAndPos.c"
 
@@ -446636,12 +446636,12 @@ measured_at = "2026-12-27T14:14:27+00:00"
 ["GOLDDE.0x004bd710"]
 size = 79
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:30+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/plant.c"
-name = "rd_ProjectWorldToSupermap"
+name = "rd_CalcBK2Map"
 kind = "FUNCTION"
-symbol = "_rd_ProjectWorldToSupermap"
+symbol = "_rd_CalcBK2Map"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/rd_ProjectWorldToSupermap.c"
 
@@ -446670,12 +446670,12 @@ measured_at = "2026-12-27T14:14:27+00:00"
 ["GOLDDE.0x004bd760"]
 size = 485
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:30+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/plant.c"
-name = "rd_FillSupermapQuad"
+name = "rd_DrawSupermapRect"
 kind = "FUNCTION"
-symbol = "_rd_FillSupermapQuad"
+symbol = "_rd_DrawSupermapRect"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/rd_FillSupermapQuad.c"
 
@@ -464906,12 +464906,12 @@ measured_at = "2026-12-27T14:14:28+00:00"
 ["GOLDDE.0x004e58e0"]
 size = 159
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T23:27:31+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:30+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/debug_dump.c"
-name = "srv_FormatStatIdentity"
+name = "stt_DumpPlayerBaseInfoTab"
 kind = "FUNCTION"
-symbol = "_srv_FormatStatIdentity"
+symbol = "_stt_DumpPlayerBaseInfoTab"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 
@@ -464940,12 +464940,12 @@ measured_at = "2026-12-27T14:14:28+00:00"
 ["GOLDDE.0x004e5980"]
 size = 179
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T23:27:31+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:39:58+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/debug_dump.c"
-name = "srv_FormatStatAttributes"
+name = "stt_DumpPlayerHealthTab"
 kind = "FUNCTION"
-symbol = "_srv_FormatStatAttributes"
+symbol = "_stt_DumpPlayerHealthTab"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 
@@ -464974,12 +464974,12 @@ measured_at = "2026-12-27T14:14:28+00:00"
 ["GOLDDE.0x004e5a40"]
 size = 68
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T23:27:31+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:40:24+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/debug_dump.c"
-name = "srv_FormatStatSkills"
+name = "stt_DumpPlayerTalenteTab"
 kind = "FUNCTION"
-symbol = "_srv_FormatStatSkills"
+symbol = "_stt_DumpPlayerTalenteTab"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 
@@ -465008,12 +465008,12 @@ measured_at = "2026-12-27T14:14:28+00:00"
 ["GOLDDE.0x004e5a90"]
 size = 87
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T23:27:31+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:30+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/debug_dump.c"
-name = "srv_FormatStatAemter"
+name = "stt_DumpPlayerAemterTab"
 kind = "FUNCTION"
-symbol = "_srv_FormatStatAemter"
+symbol = "_stt_DumpPlayerAemterTab"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 
@@ -465042,12 +465042,12 @@ measured_at = "2026-12-27T14:14:28+00:00"
 ["GOLDDE.0x004e5af0"]
 size = 90
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T23:27:31+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:40:51+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/debug_dump.c"
-name = "srv_FormatStatTreasury"
+name = "stt_DumpPlayerAPAndCreditsTab"
 kind = "FUNCTION"
-symbol = "_srv_FormatStatTreasury"
+symbol = "_stt_DumpPlayerAPAndCreditsTab"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 
@@ -465076,12 +465076,12 @@ measured_at = "2026-12-27T14:14:28+00:00"
 ["GOLDDE.0x004e5b50"]
 size = 147
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T23:27:31+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:30+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/debug_dump.c"
-name = "srv_FormatStatFamily"
+name = "stt_DumpPlayerFamily"
 kind = "FUNCTION"
-symbol = "_srv_FormatStatFamily"
+symbol = "_stt_DumpPlayerFamily"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 
@@ -465110,12 +465110,12 @@ measured_at = "2026-12-27T14:14:28+00:00"
 ["GOLDDE.0x004e5bf0"]
 size = 211
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T23:27:31+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:30+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/debug_dump.c"
-name = "srv_FormatStatEntity"
+name = "stt_DumpPlayer"
 kind = "FUNCTION"
-symbol = "_srv_FormatStatEntity"
+symbol = "_stt_DumpPlayer"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 
@@ -468865,12 +468865,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004ed170"]
 size = 109
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T23:26:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/game/avatar.c"
-name = "gm_PickUnusedPresetCharacter"
+name = "av_CreateRandomAvatar"
 kind = "FUNCTION"
-symbol = "_gm_PickUnusedPresetCharacter"
+symbol = "_av_CreateRandomAvatar"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_PickUnusedPresetCharacter.c"
 
@@ -468899,12 +468899,12 @@ measured_at = "2026-12-24T20:29:34+00:00"
 ["GOLDDE.0x004ed1e0"]
 size = 138
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T23:26:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/game/avatar.c"
-name = "ls_SaveAvatarStates"
+name = "av_fio_SaveAvatar"
 kind = "FUNCTION"
-symbol = "_ls_SaveAvatarStates"
+symbol = "_av_fio_SaveAvatar"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ls_SaveAvatarStates.c"
 
@@ -468933,12 +468933,12 @@ measured_at = "2026-12-24T20:29:34+00:00"
 ["GOLDDE.0x004ed270"]
 size = 376
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T23:26:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/game/avatar.c"
-name = "ls_LoadAvatarStates"
+name = "av_fio_LoadAvatar"
 kind = "FUNCTION"
-symbol = "_ls_LoadAvatarStates"
+symbol = "_av_fio_LoadAvatar"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ls_LoadAvatarStates.c"
 
@@ -611794,12 +611794,12 @@ measured_at = "2026-12-27T14:09:36+00:00"
 ["GOLDDETL.0x004a9c70"]
 size = 40
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/animals.c"
-name = "gm_AllocAmbientAnimals"
+name = "anm_Init"
 kind = "FUNCTION"
-symbol = "_gm_AllocAmbientAnimals"
+symbol = "_anm_Init"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_AllocAmbientAnimals.c"
 
@@ -611828,12 +611828,12 @@ measured_at = "2026-12-26T17:05:52+00:00"
 ["GOLDDETL.0x004a9ca0"]
 size = 29
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/animals.c"
-name = "gm_FreeAmbientAnimalSlots"
+name = "anm_Done"
 kind = "FUNCTION"
-symbol = "_gm_FreeAmbientAnimalSlots"
+symbol = "_anm_Done"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_FreeAmbientAnimalSlots.c"
 
@@ -611862,12 +611862,12 @@ measured_at = "2026-12-26T17:05:52+00:00"
 ["GOLDDETL.0x004a9cc0"]
 size = 660
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/animals.c"
-name = "gm_UpdateAmbientAnimals"
+name = "anm_Update"
 kind = "FUNCTION"
-symbol = "_gm_UpdateAmbientAnimals"
+symbol = "_anm_Update"
 similarity = 83.796296
 moved_from = "src/Develop/DieGildeAddOn/game/gm_UpdateAmbientAnimals.c"
 
@@ -611896,12 +611896,12 @@ measured_at = "2026-12-26T17:05:52+00:00"
 ["GOLDDETL.0x004a9f60"]
 size = 79
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/animals.c"
-name = "gm_AllocAmbientAnimalSlot"
+name = "anm_CreateAnimal"
 kind = "FUNCTION"
-symbol = "_gm_AllocAmbientAnimalSlot"
+symbol = "_anm_CreateAnimal"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_AllocAmbientAnimalSlot.c"
 
@@ -611964,12 +611964,12 @@ measured_at = "2026-12-26T17:05:52+00:00"
 ["GOLDDETL.0x004a9fe0"]
 size = 331
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/animals.c"
-name = "gm_InitAmbientBirds"
+name = "anm_UpdateBird"
 kind = "FUNCTION"
-symbol = "_gm_InitAmbientBirds"
+symbol = "_anm_UpdateBird"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_InitAmbientBirds.c"
 
@@ -611998,12 +611998,12 @@ measured_at = "2026-12-26T17:05:52+00:00"
 ["GOLDDETL.0x004aa130"]
 size = 129
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/animals.c"
-name = "gm_SpawnAmbientCat"
+name = "anm_CreateCat"
 kind = "FUNCTION"
-symbol = "_gm_SpawnAmbientCat"
+symbol = "_anm_CreateCat"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_SpawnAmbientCat.c"
 
@@ -612032,12 +612032,12 @@ measured_at = "2026-12-26T17:05:52+00:00"
 ["GOLDDETL.0x004aa1c0"]
 size = 123
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/animals.c"
-name = "ch_SpawnAmbientDog"
+name = "anm_CreateDog"
 kind = "FUNCTION"
-symbol = "_ch_SpawnAmbientDog"
+symbol = "_anm_CreateDog"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ch_SpawnAmbientDog.c"
 
@@ -612066,12 +612066,12 @@ measured_at = "2026-12-26T17:05:52+00:00"
 ["GOLDDETL.0x004aa240"]
 size = 144
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/animals.c"
-name = "gm_SpawnAmbientSheep"
+name = "anm_CreateSheep"
 kind = "FUNCTION"
-symbol = "_gm_SpawnAmbientSheep"
+symbol = "_anm_CreateSheep"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_SpawnAmbientSheep.c"
 
@@ -612100,12 +612100,12 @@ measured_at = "2026-12-26T17:05:52+00:00"
 ["GOLDDETL.0x004aa2d0"]
 size = 144
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/animals.c"
-name = "ch_SpawnAmbientCow"
+name = "anm_CreateCow"
 kind = "FUNCTION"
-symbol = "_ch_SpawnAmbientCow"
+symbol = "_anm_CreateCow"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ch_SpawnAmbientCow.c"
 
@@ -612134,12 +612134,12 @@ measured_at = "2026-12-26T17:05:52+00:00"
 ["GOLDDETL.0x004aa360"]
 size = 289
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/animals.c"
-name = "ch_SpawnAmbientLivestock"
+name = "anm_CreateOutskirt"
 kind = "FUNCTION"
-symbol = "_ch_SpawnAmbientLivestock"
+symbol = "_anm_CreateOutskirt"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ch_SpawnAmbientLivestock.c"
 
@@ -612236,12 +612236,12 @@ measured_at = "2026-12-26T17:05:52+00:00"
 ["GOLDDETL.0x004aa740"]
 size = 172
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/animals.c"
-name = "gm_PickRandomBuildingPoint"
+name = "anm_GetStartPosition"
 kind = "FUNCTION"
-symbol = "_gm_PickRandomBuildingPoint"
+symbol = "_anm_GetStartPosition"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_PickRandomBuildingPoint.c"
 
@@ -612270,12 +612270,12 @@ measured_at = "2026-12-26T17:05:52+00:00"
 ["GOLDDETL.0x004aa7f0"]
 size = 276
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/animals.c"
-name = "ch_GenerateNearbyWalkablePoints"
+name = "anm_GetNextPositions"
 kind = "FUNCTION"
-symbol = "_ch_GenerateNearbyWalkablePoints"
+symbol = "_anm_GetNextPositions"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ch_GenerateNearbyWalkablePoints.c"
 
@@ -612304,12 +612304,12 @@ measured_at = "2026-12-26T17:05:52+00:00"
 ["GOLDDETL.0x004aa910"]
 size = 107
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/animals.c"
-name = "d3_CollectSceneObjectsByName"
+name = "anm_GetStartDummies"
 kind = "FUNCTION"
-symbol = "_d3_CollectSceneObjectsByName"
+symbol = "_anm_GetStartDummies"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_CollectSceneObjectsByName.c"
 
@@ -612338,12 +612338,12 @@ measured_at = "2026-12-26T17:05:52+00:00"
 ["GOLDDETL.0x004aa980"]
 size = 115
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/animals.c"
-name = "d3_PickRandomSceneObjectByName"
+name = "anm_GetRandomStartDummy"
 kind = "FUNCTION"
-symbol = "_d3_PickRandomSceneObjectByName"
+symbol = "_anm_GetRandomStartDummy"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_PickRandomSceneObjectByName.c"
 
@@ -612372,12 +612372,12 @@ measured_at = "2026-12-26T17:05:52+00:00"
 ["GOLDDETL.0x004aaa00"]
 size = 69
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/plant.c"
-name = "plt_FindPlantInfo"
+name = "plt_GetInfo"
 kind = "FUNCTION"
-symbol = "_plt_FindPlantInfo"
+symbol = "_plt_GetInfo"
 similarity = 100.0
 
 ["GOLDDETL.0x004aaa00".verification]
@@ -612405,12 +612405,12 @@ measured_at = "2026-12-27T14:09:36+00:00"
 ["GOLDDETL.0x004aaa50"]
 size = 74
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/plant.c"
-name = "plt_FindRecord"
+name = "plt_FindPlantEntry"
 kind = "FUNCTION"
-symbol = "_plt_FindRecord"
+symbol = "_plt_FindPlantEntry"
 similarity = 100.0
 
 ["GOLDDETL.0x004aaa50".verification]
@@ -612438,12 +612438,12 @@ measured_at = "2026-12-27T14:09:36+00:00"
 ["GOLDDETL.0x004aaaa0"]
 size = 45
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/plant.c"
-name = "plt_FindRecordByOwner"
+name = "plt_FindPlantByObject"
 kind = "FUNCTION"
-symbol = "_plt_FindRecordByOwner"
+symbol = "_plt_FindPlantByObject"
 similarity = 100.0
 
 ["GOLDDETL.0x004aaaa0".verification]
@@ -612471,12 +612471,12 @@ measured_at = "2026-12-27T14:09:36+00:00"
 ["GOLDDETL.0x004aaad0"]
 size = 44
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/plant.c"
-name = "plt_FindRecordById"
+name = "plt_FindPlantById"
 kind = "FUNCTION"
-symbol = "_plt_FindRecordById"
+symbol = "_plt_FindPlantById"
 similarity = 100.0
 
 ["GOLDDETL.0x004aaad0".verification]
@@ -612504,12 +612504,12 @@ measured_at = "2026-12-27T14:09:36+00:00"
 ["GOLDDETL.0x004aab00"]
 size = 103
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/plant.c"
-name = "plt_FindCoveringPlant"
+name = "plt_FindPlantEntryWithSize"
 kind = "FUNCTION"
-symbol = "_plt_FindCoveringPlant"
+symbol = "_plt_FindPlantEntryWithSize"
 similarity = 100.0
 
 ["GOLDDETL.0x004aab00".verification]
@@ -612537,12 +612537,12 @@ measured_at = "2026-12-27T14:09:36+00:00"
 ["GOLDDETL.0x004aab70"]
 size = 163
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/plant.c"
-name = "plt_CheckZoneAvailability"
+name = "plt_PlantEntryValid"
 kind = "FUNCTION"
-symbol = "_plt_CheckZoneAvailability"
+symbol = "_plt_PlantEntryValid"
 similarity = 100.0
 
 ["GOLDDETL.0x004aab70".verification]
@@ -612610,12 +612610,12 @@ updated_by = "test"
 ["GOLDDETL.0x004aad30"]
 size = 104
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/plant.c"
-name = "plt_UpdatePlantStages"
+name = "plt_HandleGrowing"
 kind = "FUNCTION"
-symbol = "_plt_UpdatePlantStages"
+symbol = "_plt_HandleGrowing"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/auxillary/plt_UpdatePlantStages.c"
 
@@ -612684,12 +612684,12 @@ updated_by = "test"
 ["GOLDDETL.0x004aafd0"]
 size = 69
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:30+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/plant.c"
-name = "d3_ShowPflanzenMapEntries"
+name = "plt_InitPlantMap"
 kind = "FUNCTION"
-symbol = "_d3_ShowPflanzenMapEntries"
+symbol = "_plt_InitPlantMap"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ShowPflanzenMapEntries.c"
 
@@ -612718,12 +612718,12 @@ measured_at = "2026-12-27T14:09:36+00:00"
 ["GOLDDETL.0x004ab020"]
 size = 50
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:30+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/plant.c"
-name = "d3_HideSubtreeEntries"
+name = "plt_ClearPlantMap"
 kind = "FUNCTION"
-symbol = "_d3_HideSubtreeEntries"
+symbol = "_plt_ClearPlantMap"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_HideSubtreeEntries.c"
 
@@ -612752,12 +612752,12 @@ measured_at = "2026-12-27T14:09:36+00:00"
 ["GOLDDETL.0x004ab060"]
 size = 1792
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:30+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/plant.c"
-name = "rd_ConnectBuildingToSupermap"
+name = "rd_SetRoad"
 kind = "FUNCTION"
-symbol = "_rd_ConnectBuildingToSupermap"
+symbol = "_rd_SetRoad"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/rd_ConnectBuildingToSupermap.c"
 
@@ -612792,12 +612792,12 @@ updated_by = "test"
 ["GOLDDETL.0x004ab760"]
 size = 338
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:30+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/plant.c"
-name = "ai_FindPathFromNearestWalkable"
+name = "rd_FindPath"
 kind = "FUNCTION"
-symbol = "_ai_FindPathFromNearestWalkable"
+symbol = "_rd_FindPath"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_FindPathFromNearestWalkable.c"
 
@@ -612844,12 +612844,12 @@ updated_by = "test"
 ["GOLDDETL.0x004ab8c0"]
 size = 89
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:39:02+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/plant.c"
-name = "rd_AddUnusedBauplatzToSupermap"
+name = "rd_AllBauplatzToSupermap"
 kind = "FUNCTION"
-symbol = "_rd_AddUnusedBauplatzToSupermap"
+symbol = "_rd_AllBauplatzToSupermap"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/rd_AddUnusedBauplatzToSupermap.c"
 
@@ -612878,12 +612878,12 @@ measured_at = "2026-12-27T14:09:36+00:00"
 ["GOLDDETL.0x004ab920"]
 size = 260
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:54+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/plant.c"
-name = "rd_AllBauplatzToSupermap"
+name = "rd_BauplatzToSupermap"
 kind = "FUNCTION"
-symbol = "_rd_AllBauplatzToSupermap"
+symbol = "_rd_BauplatzToSupermap"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/rd_AllBauplatzToSupermap.c"
 
@@ -612912,12 +612912,12 @@ measured_at = "2026-12-27T14:09:36+00:00"
 ["GOLDDETL.0x004aba30"]
 size = 133
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:30+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/plant.c"
-name = "d3_MatchObjectByNameAndPos"
+name = "rd_FindBK"
 kind = "FUNCTION"
-symbol = "_d3_MatchObjectByNameAndPos"
+symbol = "_rd_FindBK"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_MatchObjectByNameAndPos.c"
 
@@ -612980,12 +612980,12 @@ measured_at = "2026-12-27T14:09:36+00:00"
 ["GOLDDETL.0x004abb30"]
 size = 67
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:30+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/plant.c"
-name = "rd_ProjectWorldToSupermap"
+name = "rd_CalcBK2Map"
 kind = "FUNCTION"
-symbol = "_rd_ProjectWorldToSupermap"
+symbol = "_rd_CalcBK2Map"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/rd_ProjectWorldToSupermap.c"
 
@@ -613014,12 +613014,12 @@ measured_at = "2026-12-27T14:09:36+00:00"
 ["GOLDDETL.0x004abb80"]
 size = 485
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:30+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/plant.c"
-name = "rd_FillSupermapQuad"
+name = "rd_DrawSupermapRect"
 kind = "FUNCTION"
-symbol = "_rd_FillSupermapQuad"
+symbol = "_rd_DrawSupermapRect"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/rd_FillSupermapQuad.c"
 
@@ -631760,12 +631760,12 @@ measured_at = "2026-12-27T14:09:39+00:00"
 ["GOLDDETL.0x004d3ab0"]
 size = 159
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T23:27:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:30+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/debug_dump.c"
-name = "srv_FormatStatIdentity"
+name = "stt_DumpPlayerBaseInfoTab"
 kind = "FUNCTION"
-symbol = "_srv_FormatStatIdentity"
+symbol = "_stt_DumpPlayerBaseInfoTab"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 
@@ -631794,12 +631794,12 @@ measured_at = "2026-12-27T14:09:39+00:00"
 ["GOLDDETL.0x004d3b50"]
 size = 179
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T23:27:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:39:58+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/debug_dump.c"
-name = "srv_FormatStatAttributes"
+name = "stt_DumpPlayerHealthTab"
 kind = "FUNCTION"
-symbol = "_srv_FormatStatAttributes"
+symbol = "_stt_DumpPlayerHealthTab"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 
@@ -631828,12 +631828,12 @@ measured_at = "2026-12-27T14:09:39+00:00"
 ["GOLDDETL.0x004d3c10"]
 size = 68
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T23:27:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:40:24+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/debug_dump.c"
-name = "srv_FormatStatSkills"
+name = "stt_DumpPlayerTalenteTab"
 kind = "FUNCTION"
-symbol = "_srv_FormatStatSkills"
+symbol = "_stt_DumpPlayerTalenteTab"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 
@@ -631862,12 +631862,12 @@ measured_at = "2026-12-27T14:09:39+00:00"
 ["GOLDDETL.0x004d3c60"]
 size = 87
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T23:27:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:30+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/debug_dump.c"
-name = "srv_FormatStatAemter"
+name = "stt_DumpPlayerAemterTab"
 kind = "FUNCTION"
-symbol = "_srv_FormatStatAemter"
+symbol = "_stt_DumpPlayerAemterTab"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 
@@ -631896,12 +631896,12 @@ measured_at = "2026-12-27T14:09:39+00:00"
 ["GOLDDETL.0x004d3cc0"]
 size = 90
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T23:27:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:40:51+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/debug_dump.c"
-name = "srv_FormatStatTreasury"
+name = "stt_DumpPlayerAPAndCreditsTab"
 kind = "FUNCTION"
-symbol = "_srv_FormatStatTreasury"
+symbol = "_stt_DumpPlayerAPAndCreditsTab"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 
@@ -631930,12 +631930,12 @@ measured_at = "2026-12-27T14:09:39+00:00"
 ["GOLDDETL.0x004d3d20"]
 size = 147
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T23:27:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:30+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/debug_dump.c"
-name = "srv_FormatStatFamily"
+name = "stt_DumpPlayerFamily"
 kind = "FUNCTION"
-symbol = "_srv_FormatStatFamily"
+symbol = "_stt_DumpPlayerFamily"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 
@@ -631964,12 +631964,12 @@ measured_at = "2026-12-27T14:09:39+00:00"
 ["GOLDDETL.0x004d3dc0"]
 size = 211
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T23:27:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:30+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/debug_dump.c"
-name = "srv_FormatStatEntity"
+name = "stt_DumpPlayer"
 kind = "FUNCTION"
-symbol = "_srv_FormatStatEntity"
+symbol = "_stt_DumpPlayer"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 
@@ -635924,12 +635924,12 @@ measured_at = "2026-12-27T14:09:40+00:00"
 ["GOLDDETL.0x004db340"]
 size = 109
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T23:26:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/game/avatar.c"
-name = "gm_PickUnusedPresetCharacter"
+name = "av_CreateRandomAvatar"
 kind = "FUNCTION"
-symbol = "_gm_PickUnusedPresetCharacter"
+symbol = "_av_CreateRandomAvatar"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_PickUnusedPresetCharacter.c"
 
@@ -635958,12 +635958,12 @@ measured_at = "2026-12-24T20:29:54+00:00"
 ["GOLDDETL.0x004db3b0"]
 size = 138
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T23:26:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/game/avatar.c"
-name = "ls_SaveAvatarStates"
+name = "av_fio_SaveAvatar"
 kind = "FUNCTION"
-symbol = "_ls_SaveAvatarStates"
+symbol = "_av_fio_SaveAvatar"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ls_SaveAvatarStates.c"
 
@@ -635992,12 +635992,12 @@ measured_at = "2026-12-24T20:29:54+00:00"
 ["GOLDDETL.0x004db440"]
 size = 376
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T23:26:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/game/avatar.c"
-name = "ls_LoadAvatarStates"
+name = "av_fio_LoadAvatar"
 kind = "FUNCTION"
-symbol = "_ls_LoadAvatarStates"
+symbol = "_av_fio_LoadAvatar"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ls_LoadAvatarStates.c"
 
@@ -854815,12 +854815,12 @@ updated_by = "verify"
 ["GOLDTL.0x004bbd20"]
 size = 40
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/animals.c"
-symbol = "_gm_AllocAmbientAnimals"
+symbol = "_anm_Init"
 kind = "FUNCTION"
-name = "gm_AllocAmbientAnimals"
+name = "anm_Init"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_AllocAmbientAnimals.c"
 
 ["GOLDTL.0x004bbd20".verification]
@@ -854850,12 +854850,12 @@ updated_by = "verify"
 ["GOLDTL.0x004bbd50"]
 size = 29
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/animals.c"
-symbol = "_gm_FreeAmbientAnimalSlots"
+symbol = "_anm_Done"
 kind = "FUNCTION"
-name = "gm_FreeAmbientAnimalSlots"
+name = "anm_Done"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_FreeAmbientAnimalSlots.c"
 
 ["GOLDTL.0x004bbd50".verification]
@@ -854885,11 +854885,11 @@ updated_by = "verify"
 ["GOLDTL.0x004bbd70"]
 size = 660
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/animals.c"
-symbol = "_gm_UpdateAmbientAnimals"
-name = "gm_UpdateAmbientAnimals"
+symbol = "_anm_Update"
+name = "anm_Update"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_UpdateAmbientAnimals.c"
 
@@ -854932,12 +854932,12 @@ updated_by = "verify"
 ["GOLDTL.0x004bc010"]
 size = 79
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/animals.c"
-symbol = "_gm_AllocAmbientAnimalSlot"
+symbol = "_anm_CreateAnimal"
 kind = "FUNCTION"
-name = "gm_AllocAmbientAnimalSlot"
+name = "anm_CreateAnimal"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_AllocAmbientAnimalSlot.c"
 
 ["GOLDTL.0x004bc010".verification]
@@ -855002,12 +855002,12 @@ updated_by = "verify"
 ["GOLDTL.0x004bc090"]
 size = 331
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/animals.c"
-symbol = "_gm_InitAmbientBirds"
+symbol = "_anm_UpdateBird"
 kind = "FUNCTION"
-name = "gm_InitAmbientBirds"
+name = "anm_UpdateBird"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_InitAmbientBirds.c"
 
 ["GOLDTL.0x004bc090".verification]
@@ -855049,12 +855049,12 @@ updated_by = "verify"
 ["GOLDTL.0x004bc1e0"]
 size = 129
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/animals.c"
-symbol = "_gm_SpawnAmbientCat"
+symbol = "_anm_CreateCat"
 kind = "FUNCTION"
-name = "gm_SpawnAmbientCat"
+name = "anm_CreateCat"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_SpawnAmbientCat.c"
 
 ["GOLDTL.0x004bc1e0".verification]
@@ -855084,12 +855084,12 @@ updated_by = "verify"
 ["GOLDTL.0x004bc270"]
 size = 123
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/animals.c"
-symbol = "_ch_SpawnAmbientDog"
+symbol = "_anm_CreateDog"
 kind = "FUNCTION"
-name = "ch_SpawnAmbientDog"
+name = "anm_CreateDog"
 moved_from = "src/Develop/DieGildeAddOn/game/ch_SpawnAmbientDog.c"
 
 ["GOLDTL.0x004bc270".verification]
@@ -855119,12 +855119,12 @@ updated_by = "verify"
 ["GOLDTL.0x004bc2f0"]
 size = 144
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/animals.c"
-symbol = "_gm_SpawnAmbientSheep"
+symbol = "_anm_CreateSheep"
 kind = "FUNCTION"
-name = "gm_SpawnAmbientSheep"
+name = "anm_CreateSheep"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_SpawnAmbientSheep.c"
 
 ["GOLDTL.0x004bc2f0".verification]
@@ -855154,12 +855154,12 @@ updated_by = "verify"
 ["GOLDTL.0x004bc380"]
 size = 144
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/animals.c"
-symbol = "_ch_SpawnAmbientCow"
+symbol = "_anm_CreateCow"
 kind = "FUNCTION"
-name = "ch_SpawnAmbientCow"
+name = "anm_CreateCow"
 moved_from = "src/Develop/DieGildeAddOn/game/ch_SpawnAmbientCow.c"
 
 ["GOLDTL.0x004bc380".verification]
@@ -855189,12 +855189,12 @@ updated_by = "verify"
 ["GOLDTL.0x004bc410"]
 size = 289
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/animals.c"
-symbol = "_ch_SpawnAmbientLivestock"
+symbol = "_anm_CreateOutskirt"
 kind = "FUNCTION"
-name = "ch_SpawnAmbientLivestock"
+name = "anm_CreateOutskirt"
 moved_from = "src/Develop/DieGildeAddOn/game/ch_SpawnAmbientLivestock.c"
 
 ["GOLDTL.0x004bc410".verification]
@@ -855294,12 +855294,12 @@ updated_by = "verify"
 ["GOLDTL.0x004bc7f0"]
 size = 172
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/animals.c"
-symbol = "_gm_PickRandomBuildingPoint"
+symbol = "_anm_GetStartPosition"
 kind = "FUNCTION"
-name = "gm_PickRandomBuildingPoint"
+name = "anm_GetStartPosition"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_PickRandomBuildingPoint.c"
 
 ["GOLDTL.0x004bc7f0".verification]
@@ -855329,12 +855329,12 @@ updated_by = "verify"
 ["GOLDTL.0x004bc8a0"]
 size = 276
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/animals.c"
-symbol = "_ch_GenerateNearbyWalkablePoints"
+symbol = "_anm_GetNextPositions"
 kind = "FUNCTION"
-name = "ch_GenerateNearbyWalkablePoints"
+name = "anm_GetNextPositions"
 moved_from = "src/Develop/DieGildeAddOn/game/ch_GenerateNearbyWalkablePoints.c"
 
 ["GOLDTL.0x004bc8a0".verification]
@@ -855364,12 +855364,12 @@ updated_by = "verify"
 ["GOLDTL.0x004bc9c0"]
 size = 107
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:15+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/animals.c"
-symbol = "_d3_CollectSceneObjectsByName"
+symbol = "_anm_GetStartDummies"
 kind = "FUNCTION"
-name = "d3_CollectSceneObjectsByName"
+name = "anm_GetStartDummies"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_CollectSceneObjectsByName.c"
 
@@ -855398,12 +855398,12 @@ measured_at = "2026-12-27T09:46:06+00:00"
 ["GOLDTL.0x004bca30"]
 size = 115
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/animals.c"
-symbol = "_d3_PickRandomSceneObjectByName"
+symbol = "_anm_GetRandomStartDummy"
 kind = "FUNCTION"
-name = "d3_PickRandomSceneObjectByName"
+name = "anm_GetRandomStartDummy"
 moved_from = "src/Develop/Units/d3/d3_PickRandomSceneObjectByName.c"
 
 ["GOLDTL.0x004bca30".verification]
@@ -855550,12 +855550,12 @@ updated_by = "verify"
 ["GOLDTL.0x004bcb80"]
 size = 69
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/plant.c"
-symbol = "_plt_FindPlantInfo"
+symbol = "_plt_GetInfo"
 kind = "FUNCTION"
-name = "plt_FindPlantInfo"
+name = "plt_GetInfo"
 
 ["GOLDTL.0x004bcb80".verification]
 source_hash = "49a838369f2900d9c9000c2e9fdb0d002826b1f4db26ff105a413c66db1a2025"
@@ -855608,12 +855608,12 @@ updated_by = "verify"
 ["GOLDTL.0x004bcbd0"]
 size = 74
 status = "EXACT"
-updated_by = "test"
-updated_at = "2026-10-21T18:32:02+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/plant.c"
-symbol = "_plt_FindRecord"
+symbol = "_plt_FindPlantEntry"
 kind = "FUNCTION"
-name = "plt_FindRecord"
+name = "plt_FindPlantEntry"
 similarity = 100.0
 
 ["GOLDTL.0x004bcbd0".verification]
@@ -855665,12 +855665,12 @@ updated_by = "test"
 ["GOLDTL.0x004bcc20"]
 size = 45
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-11-27T04:52:39+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/plant.c"
-symbol = "_plt_FindRecordByOwner"
+symbol = "_plt_FindPlantByObject"
 kind = "FUNCTION"
-name = "plt_FindRecordByOwner"
+name = "plt_FindPlantByObject"
 similarity = 100.0
 
 ["GOLDTL.0x004bcc20".verification]
@@ -855698,12 +855698,12 @@ measured_at = "2026-12-27T14:07:18+00:00"
 ["GOLDTL.0x004bcc50"]
 size = 44
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-11-27T04:52:39+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/plant.c"
-symbol = "_plt_FindRecordById"
+symbol = "_plt_FindPlantById"
 kind = "FUNCTION"
-name = "plt_FindRecordById"
+name = "plt_FindPlantById"
 similarity = 100.0
 
 ["GOLDTL.0x004bcc50".verification]
@@ -855732,11 +855732,11 @@ measured_at = "2026-12-27T14:07:18+00:00"
 size = 103
 status = "EXACT"
 updated_by = "rename"
-updated_at = "2026-11-28T14:54:57+00:00"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/plant.c"
-symbol = "_plt_FindCoveringPlant"
+symbol = "_plt_FindPlantEntryWithSize"
 kind = "FUNCTION"
-name = "plt_FindCoveringPlant"
+name = "plt_FindPlantEntryWithSize"
 similarity = 100.0
 
 ["GOLDTL.0x004bcc80".verification]
@@ -855776,12 +855776,12 @@ updated_by = "test"
 ["GOLDTL.0x004bccf0"]
 size = 163
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/plant.c"
-symbol = "_plt_CheckZoneAvailability"
+symbol = "_plt_PlantEntryValid"
 kind = "FUNCTION"
-name = "plt_CheckZoneAvailability"
+name = "plt_PlantEntryValid"
 
 ["GOLDTL.0x004bccf0".verification]
 source_hash = "49a838369f2900d9c9000c2e9fdb0d002826b1f4db26ff105a413c66db1a2025"
@@ -855869,12 +855869,12 @@ updated_by = "verify"
 ["GOLDTL.0x004bceb0"]
 size = 104
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/plant.c"
-symbol = "_plt_UpdatePlantStages"
+symbol = "_plt_HandleGrowing"
 kind = "FUNCTION"
-name = "plt_UpdatePlantStages"
+name = "plt_HandleGrowing"
 moved_from = "src/Develop/DieGildeAddOn/auxillary/plt_UpdatePlantStages.c"
 
 ["GOLDTL.0x004bceb0".verification]
@@ -855951,12 +855951,12 @@ updated_by = "verify"
 ["GOLDTL.0x004bd150"]
 size = 69
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:30+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/plant.c"
-symbol = "_d3_ShowPflanzenMapEntries"
+symbol = "_plt_InitPlantMap"
 kind = "FUNCTION"
-name = "d3_ShowPflanzenMapEntries"
+name = "plt_InitPlantMap"
 moved_from = "src/Develop/Units/d3/d3_ShowPflanzenMapEntries.c"
 
 ["GOLDTL.0x004bd150".verification]
@@ -855986,12 +855986,12 @@ updated_by = "verify"
 ["GOLDTL.0x004bd1a0"]
 size = 50
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:30+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/plant.c"
-symbol = "_d3_HideSubtreeEntries"
+symbol = "_plt_ClearPlantMap"
 kind = "FUNCTION"
-name = "d3_HideSubtreeEntries"
+name = "plt_ClearPlantMap"
 moved_from = "src/Develop/Units/d3/d3_HideSubtreeEntries.c"
 
 ["GOLDTL.0x004bd1a0".verification]
@@ -856134,11 +856134,11 @@ updated_by = "verify"
 ["GOLDTL.0x004bd4e0"]
 size = 1792
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:30+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/plant.c"
-symbol = "_rd_ConnectBuildingToSupermap"
-name = "rd_ConnectBuildingToSupermap"
+symbol = "_rd_SetRoad"
+name = "rd_SetRoad"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/rd_ConnectBuildingToSupermap.c"
 
@@ -856237,11 +856237,11 @@ measured_at = "2026-10-23T09:43:40+00:00"
 ["GOLDTL.0x004bdbe0"]
 size = 338
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:30+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/plant.c"
-symbol = "_ai_FindPathFromNearestWalkable"
-name = "ai_FindPathFromNearestWalkable"
+symbol = "_rd_FindPath"
+name = "rd_FindPath"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/ai_FindPathFromNearestWalkable.c"
 
@@ -856296,12 +856296,12 @@ updated_by = "verify"
 ["GOLDTL.0x004bdd40"]
 size = 89
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:39:02+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/plant.c"
-symbol = "_rd_AddUnusedBauplatzToSupermap"
+symbol = "_rd_AllBauplatzToSupermap"
 kind = "FUNCTION"
-name = "rd_AddUnusedBauplatzToSupermap"
+name = "rd_AllBauplatzToSupermap"
 moved_from = "src/Develop/DieGildeAddOn/game/rd_AddUnusedBauplatzToSupermap.c"
 
 ["GOLDTL.0x004bdd40".verification]
@@ -856332,11 +856332,11 @@ updated_by = "verify"
 size = 260
 status = "EXACT"
 note = "Goal63 native mapping. Attested diagnostic identifier; role confirmed against native/Kuna. Projects the four building-site corners into supermap coordinates. Evidence: 0x4bddbd -> 0x681674: rd_AllBauplatzToSupermap(): Unbekannter Bauplatz '%s'. Gold diagnostic candidates 0x004bd500; shared-body/provider proof remains open. See docs/naming_conventions.md (Goal63). No source provider, compilation verdict, storage owner or executable extent is claimed; SIZE retains the native inventory span."
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
-name = "rd_AllBauplatzToSupermap"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:54+00:00"
+name = "rd_BauplatzToSupermap"
 file = "src/Develop/DieGildeAddOn/auxillary/plant.c"
-symbol = "_rd_AllBauplatzToSupermap"
+symbol = "_rd_BauplatzToSupermap"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/rd_AllBauplatzToSupermap.c"
 
@@ -856379,12 +856379,12 @@ updated_by = "verify"
 ["GOLDTL.0x004bdeb0"]
 size = 133
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:30+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/plant.c"
-symbol = "_d3_MatchObjectByNameAndPos"
+symbol = "_rd_FindBK"
 kind = "FUNCTION"
-name = "d3_MatchObjectByNameAndPos"
+name = "rd_FindBK"
 moved_from = "src/Develop/Units/d3/d3_MatchObjectByNameAndPos.c"
 
 ["GOLDTL.0x004bdeb0".verification]
@@ -856449,12 +856449,12 @@ updated_by = "verify"
 ["GOLDTL.0x004bdfb0"]
 size = 67
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:30+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/plant.c"
-symbol = "_rd_ProjectWorldToSupermap"
+symbol = "_rd_CalcBK2Map"
 kind = "FUNCTION"
-name = "rd_ProjectWorldToSupermap"
+name = "rd_CalcBK2Map"
 moved_from = "src/Develop/DieGildeAddOn/game/rd_ProjectWorldToSupermap.c"
 
 ["GOLDTL.0x004bdfb0".verification]
@@ -856485,12 +856485,12 @@ updated_by = "verify"
 size = 485
 status = "EXACT"
 note = "Goal64: inferred rd_FillSupermapQuad name/standalone source placement. Native quad sampling writes byte and 28-byte record planes; 485 executable bytes plus11 alignment NOPs. Complete object/operand/literal proof with rejecting controls: .scratch/goal64/quad/production-proof.json. Prefix/map allocation extents and raw-linked client providers remain unproven."
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:30+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/plant.c"
-name = "rd_FillSupermapQuad"
+name = "rd_DrawSupermapRect"
 kind = "FUNCTION"
-symbol = "_rd_FillSupermapQuad"
+symbol = "_rd_DrawSupermapRect"
 moved_from = "src/Develop/DieGildeAddOn/game/rd_FillSupermapQuad.c"
 
 ["GOLDTL.0x004be000".verification]
@@ -880271,12 +880271,12 @@ updated_by = "verify"
 size = 159
 status = "EXACT"
 note = "Name and client-only shared unit inferred from the adjacent statistic family. Complete 159-byte native body and every operand/literal independently checked in both clients. Invalid-class fallback is the class-table view at +240, whose neighboring strings differ between targets; the complete backing extent and original source expression are unproven. All five runtime pointer tables remain declaration-only views with unknown storage owners/extents. No SERVER address or replacement allocation established."
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:30+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/debug_dump.c"
-symbol = "_srv_FormatStatIdentity"
+symbol = "_stt_DumpPlayerBaseInfoTab"
 kind = "FUNCTION"
-name = "srv_FormatStatIdentity"
+name = "stt_DumpPlayerBaseInfoTab"
 moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 
 ["GOLDTL.0x004e73f0".verification]
@@ -880307,11 +880307,11 @@ updated_by = "verify"
 size = 179
 status = "EXACT"
 note = "Formatter name and shared server.c placement inferred from the adjacent client statistics family; complete native body and compiler literals independently compared in both clients. Canonical identity replaces the numeric client duplicate."
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:39:58+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/debug_dump.c"
-name = "srv_FormatStatAttributes"
-symbol = "_srv_FormatStatAttributes"
+name = "stt_DumpPlayerHealthTab"
+symbol = "_stt_DumpPlayerHealthTab"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 
@@ -880416,11 +880416,11 @@ updated_by = "verify"
 size = 68
 status = "EXACT"
 note = "Formatter name and shared server.c placement inferred from the adjacent client statistics family; complete native body and compiler literals independently compared in both clients. Canonical identity replaces the numeric client duplicate."
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:40:24+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/debug_dump.c"
-name = "srv_FormatStatSkills"
-symbol = "_srv_FormatStatSkills"
+name = "stt_DumpPlayerTalenteTab"
+symbol = "_stt_DumpPlayerTalenteTab"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 
@@ -880525,12 +880525,12 @@ updated_by = "verify"
 size = 87
 status = "EXACT"
 note = "Inferred office-statistic name and client-only unit placement. Complete 87-byte bodies checked in both clients. The label table has no verified server provider; do not create storage or claim this unit as a server link input without ownership evidence."
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:30+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/debug_dump.c"
-symbol = "_srv_FormatStatAemter"
+symbol = "_stt_DumpPlayerAemterTab"
 kind = "FUNCTION"
-name = "srv_FormatStatAemter"
+name = "stt_DumpPlayerAemterTab"
 moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 
 ["GOLDTL.0x004e75a0".verification]
@@ -880560,11 +880560,11 @@ updated_by = "verify"
 ["GOLDTL.0x004e7600"]
 size = 90
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:40:51+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/debug_dump.c"
-name = "srv_FormatStatTreasury"
-symbol = "_srv_FormatStatTreasury"
+name = "stt_DumpPlayerAPAndCreditsTab"
+symbol = "_stt_DumpPlayerAPAndCreditsTab"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 
@@ -880674,12 +880674,12 @@ kind = "FUNCTION"
 ["GOLDTL.0x004e7660"]
 size = 147
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:30+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/debug_dump.c"
-symbol = "_srv_FormatStatFamily"
+symbol = "_stt_DumpPlayerFamily"
 kind = "FUNCTION"
-name = "srv_FormatStatFamily"
+name = "stt_DumpPlayerFamily"
 moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 
 ["GOLDTL.0x004e7660".verification]
@@ -880709,12 +880709,12 @@ updated_by = "verify"
 ["GOLDTL.0x004e7700"]
 size = 211
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:30+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/debug_dump.c"
-symbol = "_srv_FormatStatEntity"
+symbol = "_stt_DumpPlayer"
 kind = "FUNCTION"
-name = "srv_FormatStatEntity"
+name = "stt_DumpPlayer"
 moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 
 ["GOLDTL.0x004e7700".verification]
@@ -886615,12 +886615,12 @@ updated_by = "verify"
 ["GOLDTL.0x004eef70"]
 size = 109
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/game/avatar.c"
-symbol = "_gm_PickUnusedPresetCharacter"
+symbol = "_av_CreateRandomAvatar"
 kind = "FUNCTION"
-name = "gm_PickUnusedPresetCharacter"
+name = "av_CreateRandomAvatar"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_PickUnusedPresetCharacter.c"
 similarity = 100.0
 
@@ -886801,12 +886801,12 @@ kind = "FUNCTION"
 ["GOLDTL.0x004ef040"]
 size = 138
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/game/avatar.c"
-symbol = "_ls_SaveAvatarStates"
+symbol = "_av_fio_SaveAvatar"
 kind = "FUNCTION"
-name = "ls_SaveAvatarStates"
+name = "av_fio_SaveAvatar"
 moved_from = "src/Develop/DieGildeAddOn/game/ls_SaveAvatarStates.c"
 similarity = 100.0
 
@@ -886842,12 +886842,12 @@ updated_by = "verify"
 ["GOLDTL.0x004ef0d0"]
 size = 376
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/game/avatar.c"
-symbol = "_ls_LoadAvatarStates"
+symbol = "_av_fio_LoadAvatar"
 kind = "FUNCTION"
-name = "ls_LoadAvatarStates"
+name = "av_fio_LoadAvatar"
 moved_from = "src/Develop/DieGildeAddOn/game/ls_LoadAvatarStates.c"
 similarity = 100.0
 
@@ -1277244,12 +1277244,12 @@ updated_by = "verify"
 ["SERVER.0x10014ee0"]
 size = 69
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-22T22:26:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/plant.c"
-symbol = "_plt_FindPlantInfo"
+symbol = "_plt_GetInfo"
 kind = "FUNCTION"
-name = "plt_FindPlantInfo"
+name = "plt_GetInfo"
 
 ["SERVER.0x10014ee0".verification]
 source_hash = "49a838369f2900d9c9000c2e9fdb0d002826b1f4db26ff105a413c66db1a2025"
@@ -1278228,10 +1278228,12 @@ updated_by = "verify"
 size = 74
 status = "EXACT"
 file = "src/Develop/DieGildeAddOn/auxillary/plant.c"
-symbol = "_plt_FindRecord"
+symbol = "_plt_FindPlantEntry"
 kind = "FUNCTION"
-name = "plt_FindRecord"
+name = "plt_FindPlantEntry"
 similarity = 100.0
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 
 ["SERVER.0x10014f30".verification]
 source_hash = "49a838369f2900d9c9000c2e9fdb0d002826b1f4db26ff105a413c66db1a2025"
@@ -1278259,11 +1278261,11 @@ measured_at = "2026-12-27T14:00:18+00:00"
 size = 103
 status = "EXACT"
 updated_by = "rename"
-updated_at = "2026-11-28T14:54:57+00:00"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/plant.c"
-symbol = "_plt_FindCoveringPlant"
+symbol = "_plt_FindPlantEntryWithSize"
 kind = "FUNCTION"
-name = "plt_FindCoveringPlant"
+name = "plt_FindPlantEntryWithSize"
 similarity = 100.0
 
 ["SERVER.0x10014f80".verification]
@@ -1278291,12 +1278293,12 @@ measured_at = "2026-12-27T14:00:18+00:00"
 ["SERVER.0x10014ff0"]
 size = 175
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-22T22:26:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/plant.c"
-symbol = "_plt_CheckZoneAvailability"
+symbol = "_plt_PlantEntryValid"
 kind = "FUNCTION"
-name = "plt_CheckZoneAvailability"
+name = "plt_PlantEntryValid"
 
 ["SERVER.0x10014ff0".verification]
 source_hash = "49a838369f2900d9c9000c2e9fdb0d002826b1f4db26ff105a413c66db1a2025"
@@ -1389342,12 +1389344,12 @@ measured_at = "2026-12-27T14:01:02+00:00"
 ["SERVERDE.0x100139a0"]
 size = 69
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T17:03:52+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/plant.c"
-name = "plt_FindPlantInfo"
+name = "plt_GetInfo"
 kind = "FUNCTION"
-symbol = "_plt_FindPlantInfo"
+symbol = "_plt_GetInfo"
 
 ["SERVERDE.0x100139a0".verification]
 source_hash = "49a838369f2900d9c9000c2e9fdb0d002826b1f4db26ff105a413c66db1a2025"
@@ -1389412,12 +1389414,12 @@ updated_by = "verify"
 ["SERVERDE.0x100139f0"]
 size = 74
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:32+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/plant.c"
-name = "plt_FindRecord"
+name = "plt_FindPlantEntry"
 kind = "FUNCTION"
-symbol = "_plt_FindRecord"
+symbol = "_plt_FindPlantEntry"
 similarity = 100.0
 
 ["SERVERDE.0x100139f0".verification]
@@ -1389445,12 +1389447,12 @@ measured_at = "2026-12-27T14:01:17+00:00"
 ["SERVERDE.0x10013a40"]
 size = 103
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:32+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/plant.c"
-name = "plt_FindCoveringPlant"
+name = "plt_FindPlantEntryWithSize"
 kind = "FUNCTION"
-symbol = "_plt_FindCoveringPlant"
+symbol = "_plt_FindPlantEntryWithSize"
 similarity = 100.0
 
 ["SERVERDE.0x10013a40".verification]
@@ -1389478,12 +1389480,12 @@ measured_at = "2026-12-27T14:01:17+00:00"
 ["SERVERDE.0x10013ab0"]
 size = 163
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T17:03:52+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:37:29+00:00"
 file = "src/Develop/DieGildeAddOn/auxillary/plant.c"
-name = "plt_CheckZoneAvailability"
+name = "plt_PlantEntryValid"
 kind = "FUNCTION"
-symbol = "_plt_CheckZoneAvailability"
+symbol = "_plt_PlantEntryValid"
 
 ["SERVERDE.0x10013ab0".verification]
 source_hash = "49a838369f2900d9c9000c2e9fdb0d002826b1f4db26ff105a413c66db1a2025"

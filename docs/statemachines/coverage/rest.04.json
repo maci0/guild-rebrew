@@ -308,7 +308,7 @@
     "reason": "Action of the card game round: sets the current bet of the active seat to a random value between the minimum and the maximum, or half the range when the seat cannot bet fully."
   },
   {
-    "functions": ["gm_PickRandomBuildingPoint"],
+    "functions": ["anm_GetStartPosition"],
     "verdict": "stateless",
     "reason": "Collects open non-warehouse buildings with a scene object and returns the world position of a random one's door dummy, used to place ambient animals."
   },
@@ -356,7 +356,7 @@
     "reason": "Returns a random gm_SpecialObjectOffers id that is not already in the caller's list, scanning cyclically, or 0."
   },
   {
-    "functions": ["gm_PickUnusedPresetCharacter"],
+    "functions": ["av_CreateRandomAvatar"],
     "verdict": "part-of",
     "machine": "character-entity-create",
     "reason": "Claims a random unused preset character slot: scales its 14 float stats by 0.001 and sets its used byte at +0xf2."
@@ -589,13 +589,13 @@
     "reason": "Searches up to 16 times for a launch speed and angle within bounds whose range hits the target within 2.5 units, returning bearing, speed, angle and the launch vectors, or -1."
   },
   {
-    "functions": ["gm_SpawnAmbientCat"],
+    "functions": ["anm_CreateCat"],
     "verdict": "part-of",
     "machine": "ambient-animal-slot",
     "reason": "Fills an ambient animal slot with a cat (kind 1) created at a random building door, unpickable and running action 0x38."
   },
   {
-    "functions": ["gm_SpawnAmbientSheep"],
+    "functions": ["anm_CreateSheep"],
     "verdict": "part-of",
     "machine": "ambient-animal-slot",
     "reason": "Fills an ambient animal slot with a sheep (kind 4) created at a random dummy_SHEEP point, unpickable and running action 0x38."

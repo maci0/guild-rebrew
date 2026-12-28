@@ -856,7 +856,7 @@
     "reason": "Walks the building prototype's component list and returns the first component not present whose two prerequisites are present, with its parent container or -1. Native GOLDTL 0x004a4fb0 checked: matches the C."
   },
   {
-    "functions": ["ai_FindPathFromNearestWalkable"],
+    "functions": ["rd_FindPath"],
     "verdict": "part-of",
     "machine": "rd-connect-building-to-supermap",
     "reason": "When no start cell is given, picks the road cell (type 6 or 0xb) nearest to x,y, then runs pf_FindPath from it with a 0x400 node buffer. Native GOLDTL 0x004bdbe0 checked: matches the C."

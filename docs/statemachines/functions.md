@@ -427,10 +427,16 @@ Game functions cited as the source of a machine.
 | `amt_ValidateAndAssignOffice` | [Office application (Amtsbewerbung)](machines/offices/amt-office-application.md) | source | EXACT |
 | `amt_ValidateCommand` | [Office command round trip](machines/offices/amt-office-command.md) | source | EXACT |
 | `AnalyzeInstruction` | [Unhandled exception crash dump](machines/runtime/runtime-err-crash-dump.md) | source | EXACT |
+| `anm_CreateAnimal` | [Ambient animal slot](machines/game-rules/ambient-animal-slot.md) | source | EXACT |
 | `anm_QueueAnimalModel` | [Queued animal models](machines/engine3d/anm-queued-animal-models.md) | source | EXACT |
 | `anm_QueueAnimalModel` | [Scene objects](machines/engine3d/map-engine3d-objects.md) | source | EXACT |
 | `anm_QueueDefaultAnimalModels` | [Queued animal models](machines/engine3d/anm-queued-animal-models.md) | source | EXACT |
 | `anm_SpawnQueuedAnimals` | [Queued animal models](machines/engine3d/anm-queued-animal-models.md) | source | EXACT |
+| `anm_Update` | [All systems of the game](machines/app/game-systems.md) | source | EXACT |
+| `anm_Update` | [Ambient animal slot](machines/game-rules/ambient-animal-slot.md) | source | EXACT |
+| `anm_Update` | [Game rules overview](machines/game-rules/game-rules-overview.md) | source | EXACT |
+| `anm_Update` | [Rounds, time and weather](machines/game-rules/map-game-rules-time.md) | source | EXACT |
+| `av_fio_LoadAvatar` | [Preset character slot state on load](machines/loadsave/ls-avatar-slot-restore.md) | source | EXACT |
 | `bc_Exit` | [Client UDP broadcast socket](machines/network/net-broadcast-socket.md) | source | EXACT |
 | `bc_Init` | [Client UDP broadcast socket](machines/network/net-broadcast-socket.md) | source | EXACT |
 | `bc_Init` | [Network overview](machines/network/network-overview.md) | source | EXACT |
@@ -1639,7 +1645,6 @@ Game functions cited as the source of a machine.
 | `d3_SetZEnableMode` | [Display device and options](machines/engine3d/map-engine3d-device.md) | source | EXACT |
 | `d3_SetZEnableMode` | [W-buffer depth mode switch](machines/engine3d/d3-wbuffer-mode.md) | source | EXACT |
 | `d3_ShowDisplaySetupDialog` | [Direct3D device creation with fallbacks](machines/engine3d/d3-graphics-device-create.md) | source | EXACT |
-| `d3_ShowPflanzenMapEntries` | [Plant slot lifecycle (Pflanzen map)](machines/plants/plant-slot-lifecycle.md) | source | EXACT |
 | `d3_ShutdownSurfaceCache` | [GOLD render surface cache](machines/engine3d/d3-gold-surface-cache.md) | source | RELOC |
 | `d3_ShutdownTextures` | [Texture bank reload and shutdown](machines/engine3d/d3-texture-bank-reload.md) | source | EXACT |
 | `d3_SpawnBombObject` | [Thrown bomb slot](machines/engine3d/cut-active-bombs.md) | source | EXACT |
@@ -1966,7 +1971,6 @@ Game functions cited as the source of a machine.
 | `gm_AdvanceTitle` | [People and dynasties](machines/game-rules/map-game-rules-people.md) | source | EXACT |
 | `gm_AdvanceTitle` | [Title rank advance](machines/game-rules/title-rank-advance.md) | source | EXACT |
 | `gm_AgeAndUpdateEntity` | [Entity defect levels](machines/game-rules/entity-defect-flags.md) | source | EXACT |
-| `gm_AllocAmbientAnimalSlot` | [Ambient animal slot](machines/game-rules/ambient-animal-slot.md) | source | EXACT |
 | `gm_AllocateObjectSlot` | [Objekt (object) record lifecycle](machines/game-core/gm-objekt-lifecycle.md) | source | EXACT |
 | `gm_AllocBuildingDefaults` | [gm_AllocGebaeude setup sequence](machines/game-core/gm-alloc-gebaeude-sequence.md) | source | EXACT |
 | `gm_AllocClientSpieler` | [Character entity creation](machines/game-rules/character-entity-create.md) | native | EXACT |
@@ -2199,10 +2203,6 @@ Game functions cited as the source of a machine.
 | `gm_UpdateAllTitles` | [Title rank advance](machines/game-rules/title-rank-advance.md) | source | EXACT |
 | `gm_UpdateAllTownSeasonPrices` | [Round change update](machines/game-rules/round-update.md) | source | EXACT |
 | `gm_UpdateAllTownSeasonPrices` | [Yearly town price update](machines/game-rules/town-season-price-update.md) | source | EXACT |
-| `gm_UpdateAmbientAnimals` | [All systems of the game](machines/app/game-systems.md) | source | EXACT |
-| `gm_UpdateAmbientAnimals` | [Ambient animal slot](machines/game-rules/ambient-animal-slot.md) | source | EXACT |
-| `gm_UpdateAmbientAnimals` | [Game rules overview](machines/game-rules/game-rules-overview.md) | source | EXACT |
-| `gm_UpdateAmbientAnimals` | [Rounds, time and weather](machines/game-rules/map-game-rules-time.md) | source | EXACT |
 | `gm_UpdateAmbientAudio` | [Interior ambience track](machines/game-rules/interior-ambient-track.md) | source | EXACT |
 | `gm_UpdateAmbientAudio` | [Outdoor ambient sound](machines/game-rules/ambient-audio.md) | source | EXACT |
 | `gm_UpdateAmbientAudio` | [Rounds, time and weather](machines/game-rules/map-game-rules-time.md) | source | EXACT |
@@ -2868,7 +2868,6 @@ Game functions cited as the source of a machine.
 | `LoadBFHelper` | [Model, scene and texture files](machines/engine3d/map-engine3d-loading.md) | source | EXACT |
 | `LogClientMessage` | [Error report dispatch](machines/runtime/runtime-err-report-dispatch.md) | source | EXACT |
 | `ls_ID2Ptr` | [ls_RecvGame: server loads the uploaded savegame](machines/loadsave/ls-server-recv-game.md) | source | EXACT |
-| `ls_LoadAvatarStates` | [Preset character slot state on load](machines/loadsave/ls-avatar-slot-restore.md) | source | EXACT |
 | `ls_LoadClientBuildingEntityState` | [ls_LoadGame read sequence](machines/loadsave/ls-load-savegame.md) | source | EXACT |
 | `ls_LoadCrimeRecords` | [ls_LoadGame read sequence](machines/loadsave/ls-load-savegame.md) | source | EXACT |
 | `ls_LoadDynamicEntities` | [Wirtshaus dice partner chance](machines/ui/ui-d2-wirtshaus-dice-partner-chance.md) | source | EXACT |
@@ -3064,12 +3063,13 @@ Game functions cited as the source of a machine.
 | `PlayVideo` | [Movie playback client](machines/ui/ui-video-client-lifecycle.md) | source | EXACT |
 | `plt_ExecutePlantSlotCommand` | [Plant slot command executor](machines/plants/plant-slot-command.md) | source | EXACT |
 | `plt_ExecutePlantSlotCommand` | [Plant slot lifecycle (Pflanzen map)](machines/plants/plant-slot-lifecycle.md) | source | EXACT |
+| `plt_HandleGrowing` | [Plant slot lifecycle (Pflanzen map)](machines/plants/plant-slot-lifecycle.md) | source | EXACT |
+| `plt_InitPlantMap` | [Plant slot lifecycle (Pflanzen map)](machines/plants/plant-slot-lifecycle.md) | source | EXACT |
 | `plt_SetPlantMap` | [Plant slot lifecycle (Pflanzen map)](machines/plants/plant-slot-lifecycle.md) | source | EXACT |
 | `plt_SetPlantMapSlot` | [All systems of the game](machines/app/game-systems.md) | source | EXACT |
 | `plt_SetPlantMapSlot` | [Plant slot lifecycle (Pflanzen map)](machines/plants/plant-slot-lifecycle.md) | source | EXACT |
 | `plt_SetPlantMapSlot` | [Plants overview](machines/plants/plants-overview.md) | source | EXACT |
 | `plt_SetPlantMapSlot` | [plt_SetPlantMapSlot slot search and write](machines/plants/plant-slot-set.md) | source | EXACT |
-| `plt_UpdatePlantStages` | [Plant slot lifecycle (Pflanzen map)](machines/plants/plant-slot-lifecycle.md) | source | EXACT |
 | `PopErrorContext` | [Error context stack](machines/runtime/runtime-err-context-stack.md) | source | EXACT |
 | `PrecacheTextureEnumHelper` | [Resource visit marks for memory count and precache](machines/engine3d/d3-resource-visit-marks.md) | source | EXACT |
 | `PrepareFloorWater` | [Floor geometry dirty bit](machines/engine3d/d3-floor-geometry-dirty.md) | source | EXACT |
@@ -3127,11 +3127,11 @@ Game functions cited as the source of a machine.
 | `prvc_WunderWirken` | [Office privilege handler with per round use flag](machines/game-rules/privilege-action-handler.md) | source | EXACT |
 | `PushErrorContext` | [Error context stack](machines/runtime/runtime-err-context-stack.md) | source | EXACT |
 | `RandomMoneyTransfer` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | UNKNOWN |
-| `rd_ConnectBuildingToSupermap` | [Characters overview](machines/characters/characters-overview.md) | native | EXACT |
-| `rd_ConnectBuildingToSupermap` | [Connect building to the city path map](machines/characters/rd-connect-building-to-supermap.md) | native | EXACT |
-| `rd_ConnectBuildingToSupermap` | [Connect building to the city path map](machines/characters/rd-connect-building-to-supermap.md) | native | EXACT |
 | `rd_object` | [Characters overview](machines/characters/characters-overview.md) | source | EXACT |
 | `rd_object` | [Scene object record reader (rd_object)](machines/characters/rd-object-reader.md) | source | EXACT |
+| `rd_SetRoad` | [Characters overview](machines/characters/characters-overview.md) | native | EXACT |
+| `rd_SetRoad` | [Connect building to the city path map](machines/characters/rd-connect-building-to-supermap.md) | native | EXACT |
+| `rd_SetRoad` | [Connect building to the city path map](machines/characters/rd-connect-building-to-supermap.md) | native | EXACT |
 | `rd2s` | [Floor chunk LOD step with hysteresis](machines/engine3d/d3-floor-chunk-lod.md) | source | EXACT |
 | `rd2s` | [Floor chunk LOD step with hysteresis](machines/engine3d/d3-floor-chunk-lod.md) | source | EXACT |
 | `rd2s` | [Terrain, sky and light](machines/engine3d/map-engine3d-terrain.md) | source | EXACT |

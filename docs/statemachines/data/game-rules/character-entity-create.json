@@ -53,7 +53,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_PickUnusedPresetCharacter returns a preset."
+      "doc": "av_CreateRandomAvatar returns a preset."
     },
     {
       "name": "mother_found",
@@ -192,7 +192,7 @@
         "ret = 0"
       ],
       "calls": [
-        "gm_PickUnusedPresetCharacter",
+        "av_CreateRandomAvatar",
         "gm_FindHeadIconIndex",
         "gm_RandomQuadratic"
       ],

@@ -620,8 +620,8 @@
       "calls": [
         "init_AllocateGebaeudeSceneSlot",
         "gm_RandomMod",
-        "plt_FindPlantInfo",
-        "plt_CheckZoneAvailability",
+        "plt_GetInfo",
+        "plt_PlantEntryValid",
         "cm_SendChainRecordLookup"
       ],
       "src": "0x0048017b",

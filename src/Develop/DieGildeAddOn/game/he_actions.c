@@ -130,7 +130,7 @@ int init_AllocateGebaeudeSceneSlot(void*);
 int io_Text(void*, ...);
 void io_sprintf(void*, int, ...);
 int d3_SelectUniverse(int, int);
-void* plt_FindRecordById(void*, int);
+void* plt_FindPlantById(void*, int);
 void sb_PlayByName(int, char*, int, int, int, int, int);
 void* sb_GetHandle(int, void*);
 
@@ -6492,7 +6492,7 @@ void he_AllocErnten(char* obj)
 	e = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) obj)->f_ac.s32);
 	if (e != 0) {
 		recordKey = e->plant_map.s32;
-		t = plt_FindRecordById((void*) recordKey, ((HE_ACTION_RECORD*) obj)->f_b8);
+		t = plt_FindPlantById((void*) recordKey, ((HE_ACTION_RECORD*) obj)->f_b8);
 		pal = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) obj)->f_b0);
 		if (t != 0 && t->f_10 == -1) {
 			if (pal != 0) {
@@ -6535,7 +6535,7 @@ int cm_SendChainRecordLookup(
 	char lookup_mode,
 	int action_serial
 );
-char* plt_FindPlantInfo(int);
+char* plt_GetInfo(int);
 
 /* ADDRESS: GOLDTL 0x00565ab0 */
 /* ADDRESS: GOLDDETL 0x0054bc00 */
@@ -6555,13 +6555,13 @@ void he_RunErnten(char* harvest_action)
 	building = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) harvest_action)->f_ac.s32);
 	if (building != 0) {
 		plant_map = building->plant_map.p;
-		harvest_plant = plt_FindRecordById(plant_map, ((HE_ACTION_RECORD*) harvest_action)->f_b8);
+		harvest_plant = plt_FindPlantById(plant_map, ((HE_ACTION_RECORD*) harvest_action)->f_b8);
 		worker = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) harvest_action)->f_b0);
 		if (harvest_plant != 0) {
 			if (worker != 0) {
 				if (harvest_plant->f_10 == -1 || harvest_plant->f_10 == ((HE_ACTION_RECORD*) harvest_action)->serial) {
 					worker_script_target = worker->character_instance.p;
-					plantInfo = plt_FindPlantInfo(harvest_plant->f_a.u16);
+					plantInfo = plt_GetInfo(harvest_plant->f_a.u16);
 					switch (((HE_ACTION_RECORD*) harvest_action)->action_state) {
 					case 0:
 						if (!cm_GetCommandStatus(((HE_ACTION_RECORD*) harvest_action)->f_c0)) {

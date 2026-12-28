@@ -498,7 +498,7 @@
         "d3_ApplySeasonTextureSet",
         "sv_SetBuildingFlags",
         "lc_ValidateBauplatzAll",
-        "rd_ConnectBuildingToSupermap",
+        "rd_SetRoad",
         "cm_RequestChangeBits",
         "cm_RequestChangeAttribute",
         "io_sprintf",

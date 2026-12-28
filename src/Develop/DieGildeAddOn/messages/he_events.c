@@ -998,7 +998,7 @@ void he_CharacterBehavior(char* u, int where)
 		else {
 			world = *(int*) (((char*) d3_ActiveScene) + 0xb0);
 			n = gm_RandomMod(3) + 1;
-			n = ch_GenerateNearbyWalkablePoints((float*) where, n, (float*) list);
+			n = anm_GetNextPositions((float*) where, n, (float*) list);
 			for (i = 0; i < n; i++) {
 				if (d3sm_3D2SuperMap((float*) world, list[i], &b, &a, (float*) &c) != 0) {
 					r = ch_Action(e->character_instance.p, 0x2d, b, a, 0);

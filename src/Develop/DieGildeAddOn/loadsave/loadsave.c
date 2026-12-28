@@ -2188,7 +2188,7 @@ int ls_SaveCityStatsAndCrimeGrid(char* saveStream)
 /* ADDRESS: GOLDDE 0x0051bdb0 */
 int ls_SaveAvatarStatesThunk(void* stream)
 {
-	return ls_SaveAvatarStates((int) stream);
+	return av_fio_SaveAvatar((int) stream);
 }
 
 #include "Develop/DieGildeAddOn/game/event_deal.h"
@@ -5356,7 +5356,7 @@ unsigned int ls_LoadStatsAndCrimeGrid(unsigned int stream)
 /* ADDRESS: GOLDDE 0x0051fb80 */
 int ls_ReloadAvatarStatesWrapper(void* stream)
 {
-	return ls_LoadAvatarStates(stream);
+	return av_fio_LoadAvatar(stream);
 }
 
 /* ADDRESS: GOLDTL 0x00524b50 */

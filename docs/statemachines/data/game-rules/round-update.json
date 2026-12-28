@@ -240,7 +240,7 @@
       "event": "round-end",
       "calls": [
         "sim_UpdateTileStats",
-        "srv_FormatStatEntity",
+        "stt_DumpPlayer",
         "he_UpdateAtRoundsEnd"
       ],
       "doc": "The round is over; the reset loop walks all 768 character slots.",
@@ -329,7 +329,7 @@
         "init_AllocateGebaeudeSceneSlot",
         "d3_SelectUniverse",
         "d3_InflateUniverse",
-        "plt_UpdatePlantStages",
+        "plt_HandleGrowing",
         "d3_DeflateUniverse",
         "gm_FindNextFilteredEntity",
         "gm_UpdateAllTownSeasonPrices"
@@ -468,6 +468,6 @@
     "gm_UpdateAllTownSeasonPrices calls gm_UpdateTownSeasonPrices per town; see town-season-price-update.",
     "The Gold edition closes the final scroll on dialog button 0, GoldTL and GOLDDETL on button 2.",
     "gm_RunRoundPostActionsNoop is an empty function called after he_RunDailyActionMaintenance.",
-    "srv_FormatStatIdentity (GOLD 0x004e58e0, GOLDDE 0x004e58e0, GOLDTL 0x004e73f0, GOLDDETL 0x004d3ab0; srv_FormatStatIdentity:1) names the entity state from srv_EntityKindNames, which has 10 entries of 24 bytes. For states of 10 and above it takes the address behind the table (GOLDTL 0x0068d870), where the next text of the file lies. This happens in play: cm_ExAllocCharacter stores state 0xd (cm_ExAllocCharacter:52, GOLDTL 0x004cc6ad), and gm_RunRoundUpdate formats every used slot at the start of a round (gm_RunRoundUpdate:20). Nothing is visible, because srv_FormatStatEntity builds the line in a local buffer and drops it. Fault of the original, kept."
+    "stt_DumpPlayerBaseInfoTab (GOLD 0x004e58e0, GOLDDE 0x004e58e0, GOLDTL 0x004e73f0, GOLDDETL 0x004d3ab0; stt_DumpPlayerBaseInfoTab:1) names the entity state from srv_EntityKindNames, which has 10 entries of 24 bytes. For states of 10 and above it takes the address behind the table (GOLDTL 0x0068d870), where the next text of the file lies. This happens in play: cm_ExAllocCharacter stores state 0xd (cm_ExAllocCharacter:52, GOLDTL 0x004cc6ad), and gm_RunRoundUpdate formats every used slot at the start of a round (gm_RunRoundUpdate:20). Nothing is visible, because stt_DumpPlayer builds the line in a local buffer and drops it. Fault of the original, kept."
   ]
 }

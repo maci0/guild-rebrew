@@ -927,7 +927,7 @@
     "reason": "Frees the historical ruler and office tables and resets their counts and the current, next and selected office ids to -1 at shutdown."
   },
   {
-    "functions": ["gm_InitAmbientBirds"],
+    "functions": ["anm_UpdateBird"],
     "verdict": "part-of",
     "machine": "ambient-animal-slot",
     "reason": "On a slot whose bird count is still -1, picks a random building and gathers nearby building positions within 6000 units, then stores their count as the bird count."

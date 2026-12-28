@@ -11689,22 +11689,22 @@
   {
     "va": 4889712,
     "size": 40,
-    "name": "fcn.004a9c70"
+    "name": "anm_Init"
   },
   {
     "va": 4889760,
     "size": 29,
-    "name": "fcn.004a9ca0"
+    "name": "anm_Done"
   },
   {
     "va": 4889792,
     "size": 672,
-    "name": "fcn.004a9cc0"
+    "name": "anm_Update"
   },
   {
     "va": 4890464,
     "size": 80,
-    "name": "fcn.004a9f60"
+    "name": "anm_CreateAnimal"
   },
   {
     "va": 4890544,
@@ -11714,32 +11714,32 @@
   {
     "va": 4890592,
     "size": 331,
-    "name": "fcn.004a9fe0"
+    "name": "anm_UpdateBird"
   },
   {
     "va": 4890928,
     "size": 129,
-    "name": "fcn.004aa130"
+    "name": "anm_CreateCat"
   },
   {
     "va": 4891072,
     "size": 123,
-    "name": "fcn.004aa1c0"
+    "name": "anm_CreateDog"
   },
   {
     "va": 4891200,
     "size": 144,
-    "name": "fcn.004aa240"
+    "name": "anm_CreateSheep"
   },
   {
     "va": 4891344,
     "size": 144,
-    "name": "fcn.004aa2d0"
+    "name": "anm_CreateCow"
   },
   {
     "va": 4891488,
     "size": 289,
-    "name": "fcn.004aa360"
+    "name": "anm_CreateOutskirt"
   },
   {
     "va": 4891792,
@@ -11754,52 +11754,52 @@
   {
     "va": 4892480,
     "size": 172,
-    "name": "fcn.004aa740"
+    "name": "anm_GetStartPosition"
   },
   {
     "va": 4892656,
     "size": 276,
-    "name": "fcn.004aa7f0"
+    "name": "anm_GetNextPositions"
   },
   {
     "va": 4892944,
     "size": 107,
-    "name": "fcn.004aa910"
+    "name": "anm_GetStartDummies"
   },
   {
     "va": 4893056,
     "size": 128,
-    "name": "fcn.004aa980"
+    "name": "anm_GetRandomStartDummy"
   },
   {
     "va": 4893184,
     "size": 80,
-    "name": "fcn.004aaa00"
+    "name": "plt_GetInfo"
   },
   {
     "va": 4893264,
     "size": 80,
-    "name": "fcn.004aaa50"
+    "name": "plt_FindPlantEntry"
   },
   {
     "va": 4893344,
     "size": 48,
-    "name": "fcn.004aaaa0"
+    "name": "plt_FindPlantByObject"
   },
   {
     "va": 4893392,
     "size": 48,
-    "name": "fcn.004aaad0"
+    "name": "plt_FindPlantById"
   },
   {
     "va": 4893440,
     "size": 112,
-    "name": "fcn.004aab00"
+    "name": "plt_FindPlantEntryWithSize"
   },
   {
     "va": 4893552,
     "size": 176,
-    "name": "fcn.004aab70"
+    "name": "plt_PlantEntryValid"
   },
   {
     "va": 4893728,
@@ -11809,7 +11809,7 @@
   {
     "va": 4894000,
     "size": 112,
-    "name": "fcn.004aad30"
+    "name": "plt_HandleGrowing"
   },
   {
     "va": 4894112,
@@ -11819,37 +11819,37 @@
   {
     "va": 4894672,
     "size": 69,
-    "name": "fcn.004aafd0"
+    "name": "plt_InitPlantMap"
   },
   {
     "va": 4894752,
     "size": 50,
-    "name": "fcn.004ab020"
+    "name": "plt_ClearPlantMap"
   },
   {
     "va": 4894816,
     "size": 1792,
-    "name": "fcn.004ab060"
+    "name": "rd_SetRoad"
   },
   {
     "va": 4896608,
     "size": 352,
-    "name": "fcn.004ab760"
+    "name": "rd_FindPath"
   },
   {
     "va": 4896960,
     "size": 89,
-    "name": "fcn.004ab8c0"
+    "name": "rd_AllBauplatzToSupermap"
   },
   {
     "va": 4897056,
     "size": 272,
-    "name": "fcn.004ab920"
+    "name": "rd_BauplatzToSupermap"
   },
   {
     "va": 4897328,
     "size": 133,
-    "name": "fcn.004aba30"
+    "name": "rd_FindBK"
   },
   {
     "va": 4897472,
@@ -11859,12 +11859,12 @@
   {
     "va": 4897584,
     "size": 67,
-    "name": "fcn.004abb30"
+    "name": "rd_CalcBK2Map"
   },
   {
     "va": 4897664,
     "size": 485,
-    "name": "fcn.004abb80"
+    "name": "rd_DrawSupermapRect"
   },
   {
     "va": 4898160,
@@ -14971,37 +14971,37 @@
   {
     "va": 5061296,
     "size": 159,
-    "name": "fcn.004d3ab0"
+    "name": "stt_DumpPlayerBaseInfoTab"
   },
   {
     "va": 5061456,
     "size": 179,
-    "name": "fcn.004d3b50"
+    "name": "stt_DumpPlayerHealthTab"
   },
   {
     "va": 5061648,
     "size": 68,
-    "name": "fcn.004d3c10"
+    "name": "stt_DumpPlayerTalenteTab"
   },
   {
     "va": 5061728,
     "size": 87,
-    "name": "fcn.004d3c60"
+    "name": "stt_DumpPlayerAemterTab"
   },
   {
     "va": 5061824,
     "size": 90,
-    "name": "fcn.004d3cc0"
+    "name": "stt_DumpPlayerAPAndCreditsTab"
   },
   {
     "va": 5061920,
     "size": 147,
-    "name": "fcn.004d3d20"
+    "name": "stt_DumpPlayerFamily"
   },
   {
     "va": 5062080,
     "size": 211,
-    "name": "fcn.004d3dc0"
+    "name": "stt_DumpPlayer"
   },
   {
     "va": 5062304,
@@ -15601,17 +15601,17 @@
   {
     "va": 5092160,
     "size": 112,
-    "name": "fcn.004db340"
+    "name": "av_CreateRandomAvatar"
   },
   {
     "va": 5092272,
     "size": 144,
-    "name": "fcn.004db3b0"
+    "name": "av_fio_SaveAvatar"
   },
   {
     "va": 5092416,
     "size": 384,
-    "name": "fcn.004db440"
+    "name": "av_fio_LoadAvatar"
   },
   {
     "va": 5092800,

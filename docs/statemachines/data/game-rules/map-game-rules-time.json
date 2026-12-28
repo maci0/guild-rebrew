@@ -8,7 +8,7 @@
   "summary": "Rounds, time and weather: the 10 machines of this part and what activates them. A game minute, day or round passes, and the matching machine takes over.",
   "sources": [
     {
-      "function": "gm_UpdateAmbientAnimals",
+      "function": "anm_Update",
       "module": "GOLDTL",
       "va": "0x004bbd70",
       "basis": "source"
@@ -130,7 +130,7 @@
     {
       "id": "ambient-animal-slot",
       "label": "Ambient animal slot",
-      "doc": "Life of one of the 32 decorative animals in the city view (dogs, cats, cows, sheep, other livestock, birds). gm_UpdateAmbientAnimals spawns at most one animal every 350 ticks and updates one slot per call in rotation.",
+      "doc": "Life of one of the 32 decorative animals in the city view (dogs, cats, cows, sheep, other livestock, birds). anm_Update spawns at most one animal every 350 ticks and updates one slot per call in rotation.",
       "machine": "ambient-animal-slot"
     },
     {

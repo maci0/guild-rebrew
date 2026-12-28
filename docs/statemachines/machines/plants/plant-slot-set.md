@@ -84,7 +84,7 @@ stateDiagram-v2
 | `free_slot` | input | bool | 1 |  | At least one of the 64 slots has state 0xff. |
 | `id` | input | int | 1 | 0.. | Plant type to put into the cell; 0 clears the cell. |
 | `mode` | input | int | 0 | 0.. | Mode argument. 0 writes the stage, nonzero rebuilds the object. |
-| `info` | input | bool | 1 |  | plt_FindPlantInfo(id) returned a record. |
+| `info` | input | bool | 1 |  | plt_GetInfo(id) returned a record. |
 | `had_object` | input | bool | 0 |  | The cell already showed a 3D model before this call, which then has to be removed. |
 | `new_id` | output | bool | 0 |  | A new slot id was taken from plt_NextPlantSlotId. |
 | `stage_write` | output | int | 0 |  | Value written to slot->state: 1, 255, or 0 for no write. |

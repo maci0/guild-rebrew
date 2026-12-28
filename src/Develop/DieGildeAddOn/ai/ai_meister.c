@@ -155,8 +155,8 @@ int init_AllocateGebaeudeSceneSlot(void*);
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 void io_sprintf(void* out, int id, ...);
 #endif
-int plt_CheckZoneAvailability(int, unsigned int, unsigned int, int);
-char* plt_FindPlantInfo(int);
+int plt_PlantEntryValid(int, unsigned int, unsigned int, int);
+char* plt_GetInfo(int);
 
 /* ================================================================ */
 /* [1] ai_CalcMeister.c (0x0047de50) */
@@ -1686,12 +1686,12 @@ planned:
 			}
 			if ((((OBJECT_PROTOTYPE*) lpObjektePROT)[ai_GoodsPlanBuffer.ai_ProductionGoodsPlans[room].goods_id]).kind ==
 				0x17) {
-				plant = (PLANT_INFO_VIEW*) plt_FindPlantInfo(ai_GoodsPlanBuffer.ai_ProductionGoodsPlans[room].goods_id);
+				plant = (PLANT_INFO_VIEW*) plt_GetInfo(ai_GoodsPlanBuffer.ai_ProductionGoodsPlans[room].goods_id);
 				planted = 0;
 				for (i = 0; planted < 4 && i < scene->size; i++) {
 					for (j = 0; planted < 4 && j < scene->size; j++) {
 						if (scene->tiles[i * scene->size + j] == layer &&
-							plt_CheckZoneAvailability(plant_map, j, i, plant->footprint_width.u8)) {
+							plt_PlantEntryValid(plant_map, j, i, plant->footprint_width.u8)) {
 							cm_SendChainRecordLookup(
 								((BUILDING_RECORD*) meister->home_building.p)->entity_id.s32,
 								j,
@@ -6803,7 +6803,7 @@ void ai_DispatchMeisterAction(int* actionCtx_)
 		n += extra;
 		for (rec = he_StartHandlungSearch(2, 0, 0x28, 3, *(int*) (*(int*) (actionCtx[1] + 0x16c) + 1)); rec != 0;
 			 rec = he_fn_Handlung()) {
-			v = (int) plt_FindRecordById((char*) base, *(int*) (rec + 0xb8));
+			v = (int) plt_FindPlantById((char*) base, *(int*) (rec + 0xb8));
 			if (v != 0 && *(unsigned short*) (v + 0xa) == *(int*) actionCtx[2]) {
 				n--;
 			}

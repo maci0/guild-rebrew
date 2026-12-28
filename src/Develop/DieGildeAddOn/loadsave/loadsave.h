@@ -59,7 +59,7 @@ extern char str_ls_tmp[];
 
 #ifndef REBREW_SERVER
 extern char gm_InWorldHud;
-int ls_LoadAvatarStates(void* file);
+int av_fio_LoadAvatar(void* file);
 #endif
 
 #endif /* LOADSAVE_H */

@@ -41,7 +41,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "plt_FindRecordById finds the plant record (+0xb8)."
+      "doc": "plt_FindPlantById finds the plant record (+0xb8)."
     },
     {
       "name": "worker_ok",
@@ -162,7 +162,7 @@
       "calls": [
         "gm_AddTime",
         "gm_StartFilteredEntitySearch",
-        "plt_FindRecordById",
+        "plt_FindPlantById",
         "gm_LookupEntityRecordById",
         "gm_ff_Objekt",
         "he_AssignActionSlot",
@@ -181,7 +181,7 @@
       "calls": [
         "gm_AddTime",
         "gm_StartFilteredEntitySearch",
-        "plt_FindRecordById",
+        "plt_FindPlantById",
         "gm_LookupEntityRecordById",
         "he_AssignActionSlot",
         "he_FreeHandlungsEinheit"

@@ -2125,7 +2125,7 @@
   {
     "va": 268521184,
     "size": 69,
-    "name": "fcn.10014ee0",
+    "name": "plt_GetInfo",
     "extent_history": [
       {
         "old_size": 80,
@@ -2139,7 +2139,7 @@
   {
     "va": 268521264,
     "size": 74,
-    "name": "fcn.10014f30",
+    "name": "plt_FindPlantEntry",
     "extent_history": [
       {
         "old_size": 80,
@@ -2153,7 +2153,7 @@
   {
     "va": 268521344,
     "size": 103,
-    "name": "fcn.10014f80",
+    "name": "plt_FindPlantEntryWithSize",
     "extent_history": [
       {
         "old_size": 112,
@@ -2167,7 +2167,7 @@
   {
     "va": 268521456,
     "size": 175,
-    "name": "fcn.10014ff0",
+    "name": "plt_PlantEntryValid",
     "extent_history": [
       {
         "old_size": 176,

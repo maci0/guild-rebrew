@@ -414,7 +414,7 @@ char d3_LoadSavedDisplayConfig(unsigned int* adapter, int* mode);
 int d3_LoadSceneAndTerrain(void* stream);
 char* lb_FindPlayerRecord(int id);
 int d3_MapWaterRangeIndex(char* a, int x, int id, unsigned char tag);
-char d3_MatchObjectByNameAndPos(char* e, char* obj);
+char rd_FindBK(char* e, char* obj);
 char enumcheck(int which, unsigned int flags);
 int FindObjHelper(char* obj, char** state);
 void vMatGetAngle(float* m, float* e);
@@ -427,7 +427,7 @@ int d3_PanCameraFromInput(void);
 char d3_ParseDisplayMode(char* str, int* mode);
 int d3_PerturbParticleVelocity(float* p, float spread, float* dir, float lift, float* up, float scale);
 char GetObjectDistanceHelper(char* e, char* ctx);
-char* d3_PickRandomSceneObjectByName(char* name);
+char* anm_GetRandomStartDummy(char* name);
 void d3_PlaceBuildingProxyBoxes(char* name);
 #if !defined(REBREW_GOLD)
 void d3_PrecacheTextures(int flag);

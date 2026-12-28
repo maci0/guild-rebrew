@@ -356,7 +356,7 @@
     "reason": "Searches a diamond of growing radius around a grid cell for a cell whose type is neither 0 nor 0xd, returning the first hit or the one with the shortest source plus target distance."
   },
   {
-    "functions": ["ch_GenerateNearbyWalkablePoints"],
+    "functions": ["anm_GetNextPositions"],
     "verdict": "stateless",
     "reason": "Produces count world points near a position by picking random supermap cells within plus or minus 4 and snapping each to a walkable cell, falling back to the start cell."
   },
@@ -523,19 +523,19 @@
     "reason": "Shutdown: frees the path grid map, the path buffers of all walk entries (kind 0x2d) in the action pool, destroys every character in the 768 slots and frees the action pool itself."
   },
   {
-    "functions": ["ch_SpawnAmbientCow"],
+    "functions": ["anm_CreateCow"],
     "verdict": "part-of",
     "machine": "ambient-animal-slot",
     "reason": "Fills an ambient animal slot with a cow at a random dummy_COW object: creates the character, scale 1.5, stores the position, kind 3, makes it unpickable and queues a fade-in action (kind 0x38)."
   },
   {
-    "functions": ["ch_SpawnAmbientDog"],
+    "functions": ["anm_CreateDog"],
     "verdict": "part-of",
     "machine": "ambient-animal-slot",
     "reason": "Fills an ambient animal slot with a dog at a random building point: creates the character, stores the position, kind 0, makes it unpickable and queues a fade-in action (kind 0x38)."
   },
   {
-    "functions": ["ch_SpawnAmbientLivestock"],
+    "functions": ["anm_CreateOutskirt"],
     "verdict": "part-of",
     "machine": "ambient-animal-slot",
     "reason": "Fills an ambient animal slot with a cow, pig or horse (kind 3, 6 or 7) at a random dummy object named after the kind, then stores position and kind and queues the fade-in action (kind 0x38)."

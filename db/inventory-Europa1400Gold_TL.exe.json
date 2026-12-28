@@ -44871,7 +44871,7 @@
   {
     "va": 4963616,
     "size": 40,
-    "name": "fcn.004bbd20",
+    "name": "anm_Init",
     "extent_history": [
       {
         "old_size": 40,
@@ -44892,7 +44892,7 @@
   {
     "va": 4963664,
     "size": 29,
-    "name": "fcn.004bbd50",
+    "name": "anm_Done",
     "extent_history": [
       {
         "old_size": 29,
@@ -44913,7 +44913,7 @@
   {
     "va": 4963696,
     "size": 660,
-    "name": "fcn.004bbd70",
+    "name": "anm_Update",
     "extent_history": [
       {
         "old_size": 672,
@@ -44941,7 +44941,7 @@
   {
     "va": 4964368,
     "size": 79,
-    "name": "fcn.004bc010",
+    "name": "anm_CreateAnimal",
     "extent_history": [
       {
         "old_size": 80,
@@ -44976,7 +44976,7 @@
   {
     "va": 4964496,
     "size": 331,
-    "name": "fcn.004bc090",
+    "name": "anm_UpdateBird",
     "extent_history": [
       {
         "old_size": 331,
@@ -44997,7 +44997,7 @@
   {
     "va": 4964832,
     "size": 129,
-    "name": "fcn.004bc1e0",
+    "name": "anm_CreateCat",
     "extent_history": [
       {
         "old_size": 129,
@@ -45018,7 +45018,7 @@
   {
     "va": 4964976,
     "size": 123,
-    "name": "fcn.004bc270",
+    "name": "anm_CreateDog",
     "extent_history": [
       {
         "old_size": 123,
@@ -45039,17 +45039,17 @@
   {
     "va": 4965104,
     "size": 144,
-    "name": "fcn.004bc2f0"
+    "name": "anm_CreateSheep"
   },
   {
     "va": 4965248,
     "size": 144,
-    "name": "fcn.004bc380"
+    "name": "anm_CreateCow"
   },
   {
     "va": 4965392,
     "size": 289,
-    "name": "fcn.004bc410",
+    "name": "anm_CreateOutskirt",
     "extent_history": [
       {
         "old_size": 289,
@@ -45098,7 +45098,7 @@
   {
     "va": 4966384,
     "size": 172,
-    "name": "fcn.004bc7f0",
+    "name": "anm_GetStartPosition",
     "extent_history": [
       {
         "old_size": 172,
@@ -45119,7 +45119,7 @@
   {
     "va": 4966560,
     "size": 276,
-    "name": "fcn.004bc8a0",
+    "name": "anm_GetNextPositions",
     "extent_history": [
       {
         "old_size": 276,
@@ -45140,7 +45140,7 @@
   {
     "va": 4966848,
     "size": 107,
-    "name": "fcn.004bc9c0",
+    "name": "anm_GetStartDummies",
     "extent_history": [
       {
         "old_size": 107,
@@ -45161,7 +45161,7 @@
   {
     "va": 4966960,
     "size": 115,
-    "name": "fcn.004bca30",
+    "name": "anm_GetRandomStartDummy",
     "extent_history": [
       {
         "old_size": 128,
@@ -45238,7 +45238,7 @@
   {
     "va": 4967296,
     "size": 69,
-    "name": "fcn.004bcb80",
+    "name": "plt_GetInfo",
     "extent_history": [
       {
         "old_size": 80,
@@ -45252,7 +45252,7 @@
   {
     "va": 4967376,
     "size": 74,
-    "name": "fcn.004bcbd0",
+    "name": "plt_FindPlantEntry",
     "extent_history": [
       {
         "old_size": 80,
@@ -45266,7 +45266,7 @@
   {
     "va": 4967456,
     "size": 45,
-    "name": "fcn.004bcc20",
+    "name": "plt_FindPlantByObject",
     "extent_history": [
       {
         "old_size": 48,
@@ -45280,7 +45280,7 @@
   {
     "va": 4967504,
     "size": 44,
-    "name": "fcn.004bcc50",
+    "name": "plt_FindPlantById",
     "extent_history": [
       {
         "old_size": 48,
@@ -45294,7 +45294,7 @@
   {
     "va": 4967552,
     "size": 103,
-    "name": "fcn.004bcc80",
+    "name": "plt_FindPlantEntryWithSize",
     "extent_history": [
       {
         "old_size": 112,
@@ -45308,7 +45308,7 @@
   {
     "va": 4967664,
     "size": 163,
-    "name": "fcn.004bccf0",
+    "name": "plt_PlantEntryValid",
     "extent_history": [
       {
         "old_size": 176,
@@ -45350,7 +45350,7 @@
   {
     "va": 4968112,
     "size": 104,
-    "name": "fcn.004bceb0",
+    "name": "plt_HandleGrowing",
     "extent_history": [
       {
         "old_size": 672,
@@ -45399,7 +45399,7 @@
   {
     "va": 4968784,
     "size": 69,
-    "name": "fcn.004bd150",
+    "name": "plt_InitPlantMap",
     "extent_history": [
       {
         "old_size": 69,
@@ -45420,7 +45420,7 @@
   {
     "va": 4968864,
     "size": 50,
-    "name": "fcn.004bd1a0",
+    "name": "plt_ClearPlantMap",
     "extent_history": [
       {
         "old_size": 50,
@@ -45462,7 +45462,7 @@
   {
     "va": 4969696,
     "size": 1792,
-    "name": "fcn.004bd4e0",
+    "name": "rd_SetRoad",
     "extent_history": [
       {
         "old_size": 1792,
@@ -45497,7 +45497,7 @@
   {
     "va": 4971488,
     "size": 338,
-    "name": "fcn.004bdbe0",
+    "name": "rd_FindPath",
     "extent_history": [
       {
         "old_size": 352,
@@ -45525,7 +45525,7 @@
   {
     "va": 4971840,
     "size": 89,
-    "name": "fcn.004bdd40",
+    "name": "rd_AllBauplatzToSupermap",
     "extent_history": [
       {
         "old_size": 89,
@@ -45546,7 +45546,7 @@
   {
     "va": 4971936,
     "size": 260,
-    "name": "fcn.004bdda0",
+    "name": "rd_BauplatzToSupermap",
     "extent_history": [
       {
         "old_size": 272,
@@ -45574,7 +45574,7 @@
   {
     "va": 4972208,
     "size": 133,
-    "name": "fcn.004bdeb0",
+    "name": "rd_FindBK",
     "extent_history": [
       {
         "old_size": 144,
@@ -45602,7 +45602,7 @@
   {
     "va": 4972464,
     "size": 67,
-    "name": "fcn.004bdfb0",
+    "name": "rd_CalcBK2Map",
     "extent_history": [
       {
         "old_size": 67,
@@ -45623,7 +45623,7 @@
   {
     "va": 4972544,
     "size": 485,
-    "name": "fcn.004be000",
+    "name": "rd_DrawSupermapRect",
     "extent_history": [
       {
         "old_size": 485,
@@ -56692,7 +56692,7 @@
   {
     "va": 5141488,
     "size": 159,
-    "name": "fcn.004e73f0",
+    "name": "stt_DumpPlayerBaseInfoTab",
     "extent_history": [
       {
         "old_size": 159,
@@ -56713,7 +56713,7 @@
   {
     "va": 5141648,
     "size": 179,
-    "name": "fcn.004e7490",
+    "name": "stt_DumpPlayerHealthTab",
     "extent_history": [
       {
         "old_size": 179,
@@ -56734,7 +56734,7 @@
   {
     "va": 5141840,
     "size": 68,
-    "name": "fcn.004e7550",
+    "name": "stt_DumpPlayerTalenteTab",
     "extent_history": [
       {
         "old_size": 68,
@@ -56755,7 +56755,7 @@
   {
     "va": 5141920,
     "size": 87,
-    "name": "fcn.004e75a0",
+    "name": "stt_DumpPlayerAemterTab",
     "extent_history": [
       {
         "old_size": 87,
@@ -56776,7 +56776,7 @@
   {
     "va": 5142016,
     "size": 90,
-    "name": "fcn.004e7600",
+    "name": "stt_DumpPlayerAPAndCreditsTab",
     "extent_history": [
       {
         "old_size": 90,
@@ -56797,7 +56797,7 @@
   {
     "va": 5142112,
     "size": 147,
-    "name": "fcn.004e7660",
+    "name": "stt_DumpPlayerFamily",
     "extent_history": [
       {
         "old_size": 147,
@@ -56818,7 +56818,7 @@
   {
     "va": 5142272,
     "size": 211,
-    "name": "fcn.004e7700",
+    "name": "stt_DumpPlayer",
     "extent_history": [
       {
         "old_size": 211,
@@ -59025,7 +59025,7 @@
   {
     "va": 5173104,
     "size": 109,
-    "name": "fcn.004eef70",
+    "name": "av_CreateRandomAvatar",
     "extent_history": [
       {
         "old_size": 112,
@@ -59074,7 +59074,7 @@
   {
     "va": 5173312,
     "size": 138,
-    "name": "fcn.004ef040",
+    "name": "av_fio_SaveAvatar",
     "extent_history": [
       {
         "old_size": 144,
@@ -59088,7 +59088,7 @@
   {
     "va": 5173456,
     "size": 376,
-    "name": "fcn.004ef0d0",
+    "name": "av_fio_LoadAvatar",
     "extent_history": [
       {
         "old_size": 384,

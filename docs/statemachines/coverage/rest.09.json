@@ -822,7 +822,7 @@
     "reason": "Per frame reset of the active light slots, object and light lists and counters, then classification of every scene node."
   },
   {
-    "functions": ["d3_CollectSceneObjectsByName"],
+    "functions": ["anm_GetStartDummies"],
     "verdict": "stateless",
     "reason": "Scene visitor that lists up to 32 objects with an exact name."
   },

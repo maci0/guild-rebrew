@@ -10,23 +10,23 @@
     "machine": "plant-slot-lifecycle"
   },
   {
-    "functions": ["plt_UpdatePlantStages"],
+    "functions": ["plt_HandleGrowing"],
     "verdict": "part-of",
     "machine": "plant-slot-lifecycle"
   },
   {
-    "functions": ["d3_ShowPflanzenMapEntries"],
+    "functions": ["plt_InitPlantMap"],
     "verdict": "part-of",
     "machine": "plant-slot-lifecycle"
   },
   {
     "functions": [
-      "plt_CheckZoneAvailability",
-      "plt_FindCoveringPlant",
-      "plt_FindPlantInfo",
-      "plt_FindRecord",
-      "plt_FindRecordById",
-      "plt_FindRecordByOwner",
+      "plt_PlantEntryValid",
+      "plt_FindPlantEntryWithSize",
+      "plt_GetInfo",
+      "plt_FindPlantEntry",
+      "plt_FindPlantById",
+      "plt_FindPlantByObject",
       "plt_LookupBauplatzBox",
       "plt_SetPlantMap",
       "rd_AddBKBox"

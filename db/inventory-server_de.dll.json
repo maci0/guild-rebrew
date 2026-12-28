@@ -2764,22 +2764,22 @@
   {
     "va": 268515744,
     "size": 80,
-    "name": "fcn.100139a0"
+    "name": "plt_GetInfo"
   },
   {
     "va": 268515824,
     "size": 80,
-    "name": "fcn.100139f0"
+    "name": "plt_FindPlantEntry"
   },
   {
     "va": 268515904,
     "size": 112,
-    "name": "fcn.10013a40"
+    "name": "plt_FindPlantEntryWithSize"
   },
   {
     "va": 268516016,
     "size": 163,
-    "name": "fcn.10013ab0",
+    "name": "plt_PlantEntryValid",
     "extent_history": [
       {
         "old_size": 176,

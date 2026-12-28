@@ -4,7 +4,7 @@ Generated from [`data/game-rules/ambient-animal-slot.json`](../../data/game-rule
 
 [Atlas](../../README.md) / [game-rules](README.md) / [All systems of the game](../app/game-systems.md) / [Game rules overview](game-rules-overview.md) / [Rounds, time and weather](map-game-rules-time.md)
 
-Life of one of the 32 decorative animals in the city view (dogs, cats, cows, sheep, other livestock, birds). gm_UpdateAmbientAnimals spawns at most one animal every 350 ticks and updates one slot per call in rotation. An animal is marked for removal in winter or once it is old enough, and a marked animal is removed when it is not visible, in winter, or while more animals exist than the detail setting allows.
+Life of one of the 32 decorative animals in the city view (dogs, cats, cows, sheep, other livestock, birds). anm_Update spawns at most one animal every 350 ticks and updates one slot per call in rotation. An animal is marked for removal in winter or once it is old enough, and a marked animal is removed when it is not visible, in winter, or while more animals exist than the detail setting allows.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ambient-animal-slot)
 
@@ -38,7 +38,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Free | `objekt == 0` | initial | The slot holds no animal. |  |
-| Roaming | `objekt != 0, done == 0` | normal | The animal walks around the city. Cats and dogs use anm_UpdateCat, farm animals anm_UpdateSheep, birds gm_InitAmbientBirds. |  |
+| Roaming | `objekt != 0, done == 0` | normal | The animal walks around the city. Cats and dogs use anm_UpdateCat, farm animals anm_UpdateSheep, birds anm_UpdateBird. |  |
 | Removal check |  | choice | Same cursor visit: a marked animal is tested for removal right after it was marked or updated. |  |
 | Marked for removal | `done == 1` | normal | The animal should go but is still on screen; it is removed when the player cannot see it pop out. |  |
 
@@ -46,20 +46,20 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Free | tick | `spawn_due && spawn_roll > active && season != 3 && kind != 5 && kind != 2` | Roaming | A new animal appears. The spawn roll gets harder the more animals already exist, and nothing spawns in winter. | `active++` | `gm_AllocAmbientAnimalSlot` `gm_SpawnAmbientCat` `ch_SpawnAmbientDog` `gm_SpawnAmbientSheep` `ch_SpawnAmbientCow` `ch_SpawnAmbientLivestock` | `gm_UpdateAmbientAnimals:19` |
-| 1 | Free | tick |  | Free | No spawn this call: not due, unlucky roll, winter, or kind 5 was rolled. |  |  | `gm_UpdateAmbientAnimals:43` |
-| 2 | Roaming | cursor | `season == 3` | Removal check | The animal gets its movement update and is marked to leave because it is winter. |  | `anm_UpdateCat` `anm_UpdateSheep` `gm_InitAmbientBirds` | `gm_UpdateAmbientAnimals:64` |
-| 3 | Roaming | cursor | `age > 0x834 && retire_roll` | Removal check | After movement, the age test can mark the animal to leave once the game clock exceeds twice the sum of its creation tick and 2100. The unsigned integer quotient is then zero and the random draw must exceed zero. |  | `anm_UpdateCat` `anm_UpdateSheep` `gm_InitAmbientBirds` | `gm_UpdateAmbientAnimals:70` |
-| 4 | Roaming | cursor |  | Roaming | The animal gets its movement update and stays. |  | `anm_UpdateCat` `anm_UpdateSheep` `gm_InitAmbientBirds` | `gm_UpdateAmbientAnimals:47` |
-| 5 | Removal check | automatic | `off_screen \|\| season == 3 \|\| active > limit` | Free | The marked animal is removed: it is not visible, it is winter, or there are more animals than the detail setting allows. | `active--` | `gm_DestroyAmbientAnimal` `ch_Kill` | `gm_UpdateAmbientAnimals:82` |
-| 6 | Removal check | automatic |  | Marked for removal | The marked animal is still visible and within the budget, so it stays until a later cursor visit. |  |  | `gm_UpdateAmbientAnimals:73` |
-| 7 | Marked for removal | cursor |  | Removal check | A marked animal still gets its movement update on each cursor visit, then the removal test runs again. |  | `anm_UpdateCat` `anm_UpdateSheep` `gm_InitAmbientBirds` | `gm_UpdateAmbientAnimals:47` |
+| 0 | Free | tick | `spawn_due && spawn_roll > active && season != 3 && kind != 5 && kind != 2` | Roaming | A new animal appears. The spawn roll gets harder the more animals already exist, and nothing spawns in winter. | `active++` | `anm_CreateAnimal` `anm_CreateCat` `anm_CreateDog` `anm_CreateSheep` `anm_CreateCow` `anm_CreateOutskirt` | `anm_Update:19` |
+| 1 | Free | tick |  | Free | No spawn this call: not due, unlucky roll, winter, or kind 5 was rolled. |  |  | `anm_Update:43` |
+| 2 | Roaming | cursor | `season == 3` | Removal check | The animal gets its movement update and is marked to leave because it is winter. |  | `anm_UpdateCat` `anm_UpdateSheep` `anm_UpdateBird` | `anm_Update:64` |
+| 3 | Roaming | cursor | `age > 0x834 && retire_roll` | Removal check | After movement, the age test can mark the animal to leave once the game clock exceeds twice the sum of its creation tick and 2100. The unsigned integer quotient is then zero and the random draw must exceed zero. |  | `anm_UpdateCat` `anm_UpdateSheep` `anm_UpdateBird` | `anm_Update:70` |
+| 4 | Roaming | cursor |  | Roaming | The animal gets its movement update and stays. |  | `anm_UpdateCat` `anm_UpdateSheep` `anm_UpdateBird` | `anm_Update:47` |
+| 5 | Removal check | automatic | `off_screen \|\| season == 3 \|\| active > limit` | Free | The marked animal is removed: it is not visible, it is winter, or there are more animals than the detail setting allows. | `active--` | `gm_DestroyAmbientAnimal` `ch_Kill` | `anm_Update:82` |
+| 6 | Removal check | automatic |  | Marked for removal | The marked animal is still visible and within the budget, so it stays until a later cursor visit. |  |  | `anm_Update:73` |
+| 7 | Marked for removal | cursor |  | Removal check | A marked animal still gets its movement update on each cursor visit, then the removal test runs again. |  | `anm_UpdateCat` `anm_UpdateSheep` `anm_UpdateBird` | `anm_Update:47` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `tick` | gm_UpdateAmbientAnimals(), spawn part | Called from the city view update; may spawn into this slot. |
+| `tick` | anm_Update(), spawn part | Called from the city view update; may spawn into this slot. |
 | `cursor` | Retire cursor reaches this slot | Every call handles the slot at gm_AmbientAnimalRetireCursor and then moves the cursor on. |
 
 ## Variables
@@ -80,13 +80,13 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_UpdateAmbientAnimals` | C source | EXACT | GOLDTL `0x004bbd70` | [`animals.c`](../../../../src/Develop/DieGildeAddOn/auxillary/animals.c) |
-| `gm_AllocAmbientAnimalSlot` | C source | EXACT | GOLDTL `0x004bc010` | [`animals.c`](../../../../src/Develop/DieGildeAddOn/auxillary/animals.c) |
+| `anm_Update` | C source | EXACT | GOLDTL `0x004bbd70` | [`animals.c`](../../../../src/Develop/DieGildeAddOn/auxillary/animals.c) |
+| `anm_CreateAnimal` | C source | EXACT | GOLDTL `0x004bc010` | [`animals.c`](../../../../src/Develop/DieGildeAddOn/auxillary/animals.c) |
 | `gm_DestroyAmbientAnimal` | C source | EXACT | GOLDTL `0x004bc060` | [`animals.c`](../../../../src/Develop/DieGildeAddOn/auxillary/animals.c) |
 
 ## Notes
 
-- Kind 5 has no spawn case. gm_AllocAmbientAnimalSlot has already counted the slot by then, so the active count goes up by one without an animal (the slot itself stays free because objekt is still 0).
+- Kind 5 has no spawn case. anm_CreateAnimal has already counted the slot by then, so the active count goes up by one without an animal (the slot itself stays free because objekt is still 0).
 - Kind 2 (birds) is never produced by the spawn roll in this function; the update switch handles it, so birds are created elsewhere.
 - The retirement test is rand01 > (created + 0x834) / (now - (created + 0x834)) in unsigned integer division.
 - The render flag byte is at node +0x163d in GoldTL and GOLDDETL and +0x096d in Gold.

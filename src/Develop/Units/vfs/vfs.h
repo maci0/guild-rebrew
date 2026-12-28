@@ -43,7 +43,7 @@ int ahm_LoadAlchemyData(void);
 char d3_ShouldRemovePoints(char* name);
 long vfs_ftell(char* a);
 int ls_SaveAlchemyDrawSlots(void* file);
-int ls_SaveAvatarStates(int stream);
+int av_fio_SaveAvatar(int stream);
 int ls_SaveCityStatsAndCrimeGrid(char* fp);
 int ls_SaveCrimeRecords(int fp);
 int ls_SaveGame(char* name, char* slot, int flags);

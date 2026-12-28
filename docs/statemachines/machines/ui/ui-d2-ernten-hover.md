@@ -59,7 +59,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `hovered` | input | bool | 1 |  | d2_HoveredSceneObject is not null. |
-| `is_plant` | input | bool | 1 |  | plt_FindRecordByOwner found a plant record for the hovered object. |
+| `is_plant` | input | bool | 1 |  | plt_FindPlantByObject found a plant record for the hovered object. |
 | `grown` | input | bool | 1 |  | Plant byte +0xd is above 1. |
 | `cheat_all` | input | bool | 0 |  | gm_AllEntitiesControllable. |
 | `workers_selected` | input | bool | 0 |  | sv_SelectedPersonCount is nonzero. |
@@ -76,4 +76,4 @@ stateDiagram-v2
 
 - RELOC in GOLD (0x005b9f00), GOLDDETL (0x005a7c10) and GOLDTL (382 bytes).
 - The handler keeps no variable of its own. The states name what the player sees after each call.
-- Plant byte +0xd is the growth stage: plt_UpdatePlantStages (RELOC) raises it by one per call up to the plant prototype's byte +0x44, and he_Open2:84 registers action 0x28 as he_AllocErnten / he_RunErnten, the harvest. The tooltip format for a grown plant is txt_TextEntries[0x8f] (pointer 0x14a555c) with the plant's object name, the one for an unready plant txt_TextEntries[0x8e] (0x14a5558). In the game's text data 0x8f is '%s were fell' (key _BAUM_FAELLEN, tree felling) and 0x8e 'It still has a bit to grow...' (key _BAUM_ZU_JUNG).
+- Plant byte +0xd is the growth stage: plt_HandleGrowing (RELOC) raises it by one per call up to the plant prototype's byte +0x44, and he_Open2:84 registers action 0x28 as he_AllocErnten / he_RunErnten, the harvest. The tooltip format for a grown plant is txt_TextEntries[0x8f] (pointer 0x14a555c) with the plant's object name, the one for an unready plant txt_TextEntries[0x8e] (0x14a5558). In the game's text data 0x8f is '%s were fell' (key _BAUM_FAELLEN, tree felling) and 0x8e 'It still has a bit to grow...' (key _BAUM_ZU_JUNG).

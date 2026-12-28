@@ -269,13 +269,13 @@
     "reason": "Parses one declaration while evt_PreparseScript loads a script: a plain or initialized variable, a function header (records its body start) or an array, adding new symbols with evt_AllocVar."
   },
   {
-    "functions": ["gm_AllocAmbientAnimals"],
+    "functions": ["anm_Init"],
     "verdict": "part-of",
     "machine": "ambient-animal-slot",
     "reason": "Allocates the ambient animal slot table, sets the active count to 0 and empties the first slot."
   },
   {
-    "functions": ["gm_FreeAmbientAnimalSlots"],
+    "functions": ["anm_Done"],
     "verdict": "part-of",
     "machine": "ambient-animal-slot",
     "reason": "Frees the ambient animal slot table and clears gm_AmbientAnimals."
@@ -467,7 +467,7 @@
     "reason": "Writes the historical persons table to /gamedata/ai/historical.dfn (magic 0x68466153) for hmt_CreateBinaryFile."
   },
   {
-    "functions": ["ls_SaveAvatarStates"],
+    "functions": ["av_fio_SaveAvatar"],
     "verdict": "part-of",
     "machine": "ls-save-game",
     "reason": "Writes the 32 preset character slots (id and state byte) for the save, reached through ls_SaveAvatarStatesThunk."

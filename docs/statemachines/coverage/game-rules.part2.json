@@ -423,7 +423,7 @@
     "reason": "Holds gm_UpdateAllTitles, the loop that calls gm_AdvanceTitle for every character."
   },
   {
-    "functions": ["gm_UpdateAmbientAnimals"],
+    "functions": ["anm_Update"],
     "verdict": "machine",
     "machine": "ambient-animal-slot"
   },
@@ -555,7 +555,7 @@
     "reason": "Clears a timer callback slot."
   },
   {
-    "functions": ["gm_AllocAmbientAnimalSlot"],
+    "functions": ["anm_CreateAnimal"],
     "verdict": "part-of",
     "machine": "ambient-animal-slot"
   },

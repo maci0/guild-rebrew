@@ -57,7 +57,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "plt_FindPlantInfo(id) returned a record."
+      "doc": "plt_GetInfo(id) returned a record."
     },
     {
       "name": "had_object",

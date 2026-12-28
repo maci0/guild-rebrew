@@ -861,7 +861,7 @@ GM_PRESET_CHARACTER_SLOT gm_PresetCharacterSlots[32] = {
 
 /* ADDRESS: GOLDDETL 0x004db340 */
 /* ADDRESS: GOLDDE 0x004ed170 */
-char* gm_PickUnusedPresetCharacter(void)
+char* av_CreateRandomAvatar(void)
 {
 	unsigned int idx;
 	int counter;
@@ -922,7 +922,7 @@ int* gm_FindSaveFourCCEntry(int id)
 
 /* ADDRESS: GOLDDETL 0x004db3b0 */
 /* ADDRESS: GOLDDE 0x004ed1e0 */
-int ls_SaveAvatarStates(int stream)
+int av_fio_SaveAvatar(int stream)
 {
 	unsigned int n;
 	unsigned int i;
@@ -949,7 +949,7 @@ int ls_SaveAvatarStates(int stream)
 /* ADDRESS: GOLDTL 0x004ef0d0 */
 /* ADDRESS: GOLDDETL 0x004db440 */
 /* ADDRESS: GOLDDE 0x004ed270 */
-int ls_LoadAvatarStates(void* file)
+int av_fio_LoadAvatar(void* file)
 {
 	unsigned char savedState;
 	char avatarKeyText[5];

@@ -56,7 +56,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Rules waiting |  | initial | No rule is being applied. The world waits for a tick, a round end or an order. |  |
-| Ambient animal slot |  | normal | Life of one of the 32 decorative animals in the city view (dogs, cats, cows, sheep, other livestock, birds). gm_UpdateAmbientAnimals spawns at most one animal every 350 ticks and updates one slot per call in rotation. | [Ambient animal slot](ambient-animal-slot.md) |
+| Ambient animal slot |  | normal | Life of one of the 32 decorative animals in the city view (dogs, cats, cows, sheep, other livestock, birds). anm_Update spawns at most one animal every 350 ticks and updates one slot per call in rotation. | [Ambient animal slot](ambient-animal-slot.md) |
 | Daily weather roll |  | normal | Once per game day gm_UpdateWeatherAndSky rolls the weather for the active town: the season decides between rain weather and snow, 24 hourly strengths are drawn from the weather chance of the town, and the rain, snow and sky effects are rebuilt to match. | [Daily weather roll](weather-day.md) |
 | Game clock advance |  | normal | gm_AdvanceGameClock is the timer callback that moves the game time forward during a round. It stops adding time once the clock reaches hour 23, which holds the day at its end until the round update starts a new one. | [Game clock advance](game-clock-advance.md) |
 | Interior ambience track |  | normal | While the player is inside a building gm_UpdateAmbientAudio keeps one looping ambience track: tavern noise in the Wirtshaus guest room, a scriptorium track in room 0xf7, workshop noise in production buildings. | [Interior ambience track](interior-ambient-track.md) |
@@ -112,7 +112,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_UpdateAmbientAnimals` | C source | EXACT | GOLDTL `0x004bbd70` | [`animals.c`](../../../../src/Develop/DieGildeAddOn/auxillary/animals.c) |
+| `anm_Update` | C source | EXACT | GOLDTL `0x004bbd70` | [`animals.c`](../../../../src/Develop/DieGildeAddOn/auxillary/animals.c) |
 | `gm_UpdateWeatherAndSky` | C source | EXACT | GOLDTL `0x0052a3a0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 | `gm_AdvanceGameClock` | C source | EXACT | GOLDTL `0x00538060` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
 | `gm_UpdateAmbientAudio` | C source | EXACT | GOLDTL `0x004c16c0` | [`sound_control.c`](../../../../src/Develop/DieGildeAddOn/game/sound_control.c) |
@@ -124,7 +124,7 @@ stateDiagram-v2
 
 ## Sub-machines
 
-- [Ambient animal slot](ambient-animal-slot.md): Life of one of the 32 decorative animals in the city view (dogs, cats, cows, sheep, other livestock, birds). gm_UpdateAmbientAnimals spawns at most one animal every 350 ticks and updates one slot per call in rotation. An animal is marked for removal in winter or once it is old enough, and a marked animal is removed when it is not visible, in winter, or while more animals exist than the detail setting allows.
+- [Ambient animal slot](ambient-animal-slot.md): Life of one of the 32 decorative animals in the city view (dogs, cats, cows, sheep, other livestock, birds). anm_Update spawns at most one animal every 350 ticks and updates one slot per call in rotation. An animal is marked for removal in winter or once it is old enough, and a marked animal is removed when it is not visible, in winter, or while more animals exist than the detail setting allows.
 - [Daily weather roll](weather-day.md): Once per game day gm_UpdateWeatherAndSky rolls the weather for the active town: the season decides between rain weather and snow, 24 hourly strengths are drawn from the weather chance of the town, and the rain, snow and sky effects are rebuilt to match.
 - [Game clock advance](game-clock-advance.md): gm_AdvanceGameClock is the timer callback that moves the game time forward during a round. It stops adding time once the clock reaches hour 23, which holds the day at its end until the round update starts a new one.
 - [Interior ambience track](interior-ambient-track.md): While the player is inside a building gm_UpdateAmbientAudio keeps one looping ambience track: tavern noise in the Wirtshaus guest room, a scriptorium track in room 0xf7, workshop noise in production buildings. The volume follows the number of people in the room.

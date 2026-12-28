@@ -875,7 +875,7 @@ void msg_Beweise(char*, char*);
  * removes it from the game world. */
 void lc_GetGebaeudeBauklasse(int id, char* dst);
 int lc_GetGebaeudeBauplatz(char* name, void* p);
-int rd_ConnectBuildingToSupermap(int sceneObjectArg, int typeIdArg);
+int rd_SetRoad(int sceneObjectArg, int typeIdArg);
 #endif
 
 #if defined(REBREW_GOLD)
@@ -10980,10 +10980,10 @@ int plt_ExecutePlantSlotCommand(int cmd, char* result)
 	}
 	entity = (char*) gm_StartFilteredEntitySearch(1, 1, *(int*) (cmd + 0x14));
 	if (entity != 0) {
-		rec = plt_FindPlantInfo((int) *(unsigned short*) (cmd + 0x1a));
+		rec = plt_GetInfo((int) *(unsigned short*) (cmd + 0x1a));
 
 		if ((rec == (char*) 0x0) || (*(unsigned char*) (cmd + 0x1c) != 0) ||
-			(plt_CheckZoneAvailability(
+			(plt_PlantEntryValid(
 				 (int) *(void**) (entity + 0x71),
 				 *(unsigned char*) (cmd + 0x18),
 				 *(unsigned char*) (cmd + 0x19),
@@ -10993,7 +10993,7 @@ int plt_ExecutePlantSlotCommand(int cmd, char* result)
 		}
 
 		if (*(unsigned char*) (cmd + 0x1c) != 0) {
-			found = plt_FindRecord(
+			found = plt_FindPlantEntry(
 				(char*) *(void**) (entity + 0x71),
 				*(unsigned char*) (cmd + 0x18),
 				*(unsigned char*) (cmd + 0x19)
@@ -11003,7 +11003,7 @@ int plt_ExecutePlantSlotCommand(int cmd, char* result)
 			}
 		}
 		else if (*(int*) (cmd + 0x1d) != -1) {
-			found = plt_FindRecord(
+			found = plt_FindPlantEntry(
 				(char*) *(void**) (entity + 0x71),
 				*(unsigned char*) (cmd + 0x18),
 				*(unsigned char*) (cmd + 0x19)
@@ -11087,10 +11087,10 @@ int cm_ChainRecordLookup(int cmd, char* result)
 	*(int*) (cmd + 0x10) = plt_NextDynamicMapEntryId;
 	entity = gm_StartFilteredEntitySearch(1, 1, *(int*) (cmd + 0x14));
 	if (entity != (void*) 0x0) {
-		rec = plt_FindPlantInfo(*(unsigned short*) (cmd + 0x1a));
+		rec = plt_GetInfo(*(unsigned short*) (cmd + 0x1a));
 
 		if ((rec == (char*) 0x0) || (*(unsigned char*) (cmd + 0x1c) != 0) ||
-			(plt_CheckZoneAvailability(
+			(plt_PlantEntryValid(
 				 *(int*) ((char*) entity + 0x71),
 				 *(unsigned char*) (cmd + 0x18),
 				 *(unsigned char*) (cmd + 0x19),
@@ -11100,7 +11100,7 @@ int cm_ChainRecordLookup(int cmd, char* result)
 		}
 
 		if (*(unsigned char*) (cmd + 0x1c) != 0) {
-			found = plt_FindRecord(
+			found = plt_FindPlantEntry(
 				*(void**) ((char*) entity + 0x71),
 				*(unsigned char*) (cmd + 0x18),
 				*(unsigned char*) (cmd + 0x19)
@@ -11110,7 +11110,7 @@ int cm_ChainRecordLookup(int cmd, char* result)
 			}
 		}
 		else if (*(int*) (cmd + 0x1d) != -1) {
-			found = plt_FindRecord(
+			found = plt_FindPlantEntry(
 				*(void**) ((char*) entity + 0x71),
 				*(unsigned char*) (cmd + 0x18),
 				*(unsigned char*) (cmd + 0x19)
@@ -13655,7 +13655,7 @@ load:
 		err_Inform("cm_ExCreateGeb(): could not lc_GetGebaeudeBauplatz()...");
 	}
 	sv_SetBuildingFlags(geb);
-	rd_ConnectBuildingToSupermap(*(int*) (geb + 0x61), *geb);
+	rd_SetRoad(*(int*) (geb + 0x61), *geb);
 destroy:
 	d3_SelectUniverse(saved, 1);
 done:

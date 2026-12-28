@@ -2572,9 +2572,9 @@ instruction, and edition differences.
 
 - Native evidence: GOLDTL 0x004bd4e0, 1792 bytes, decompiler output and call list. The C body agrees on every branch.
 - The door object is the child named dummy_TUER; the building object itself is used when it is missing.
-- ai_FindPathFromNearestWalkable (0x004bdbe0) was treated as a black box.
+- rd_FindPath (0x004bdbe0) was treated as a black box.
 - Both the merged output path and the last scratch path (the door path) are painted.
-- rd_ConnectBuildingToSupermap: GOLD 0x004bcc20, GOLDDE 0x004bcc20, GOLDTL 0x004bd4e0 and GOLDDETL 0x004ab060. GOLDDETL 0x004ab060 was disassembled and compared with GOLDTL 0x004bd4e0: both are 519 instructions with the same opcodes and operands apart from addresses; the only call targets that differ are unnamed runtime library routines (0x0064d228, 0x0064d470, 0x0066080a against 0x00605618, 0x00605860, 0x00613f56).
+- rd_SetRoad: GOLD 0x004bcc20, GOLDDE 0x004bcc20, GOLDTL 0x004bd4e0 and GOLDDETL 0x004ab060. GOLDDETL 0x004ab060 was disassembled and compared with GOLDTL 0x004bd4e0: both are 519 instructions with the same opcodes and operands apart from addresses; the only call targets that differ are unnamed runtime library routines (0x0064d228, 0x0064d470, 0x0066080a against 0x00605618, 0x00605860, 0x00613f56).
 
 ### [Context character counter (+8)](machines/characters/ch-context-counter-e8.md)
 
@@ -4631,7 +4631,7 @@ instruction, and edition differences.
 ### [gm_AllocSpieler creation sequence](machines/game-core/gm-alloc-spieler-sequence.md)
 
 - The model's parents_found input stands for 'mother != 0 && father != 0' at gm_AllocSpieler:249.
-- gm_AllocSpieler exists only in the servers. The client twin is gm_AllocClientSpieler (GOLDTL 0x0050a7e0, 3872 bytes). Verified from its bytes: the two slot searches (0x0050a7f5, 0x0050a820), the population counter at 0x00773d70, the role 0x10 path through gm_PickUnusedPresetCharacter (0x0050a99f), the role 0x15/0x16 path ending in amt_InitRulerEntity (0x0050b6e9), both parent lookups (0x0050ac9d, 0x0050acb0), the family counters 0x00773d68 and 0x00773d6c with the limit 0x10 (0x0050b4a6), ahm_ResetEntityState (0x0050b674) and the final log string.
+- gm_AllocSpieler exists only in the servers. The client twin is gm_AllocClientSpieler (GOLDTL 0x0050a7e0, 3872 bytes). Verified from its bytes: the two slot searches (0x0050a7f5, 0x0050a820), the population counter at 0x00773d70, the role 0x10 path through av_CreateRandomAvatar (0x0050a99f), the role 0x15/0x16 path ending in amt_InitRulerEntity (0x0050b6e9), both parent lookups (0x0050ac9d, 0x0050acb0), the family counters 0x00773d68 and 0x00773d6c with the limit 0x10 (0x0050b4a6), ahm_ResetEntityState (0x0050b674) and the final log string.
 - The client range 0x0050acb0 to 0x0050b650 was compared with the server body (SERVER 0x10018850, EXACT) by the order of calls, pushed constants and float constants read from both binaries. The ability, talent and health arithmetic is the same; the client only repeats the final * 0.5 in one branch (0x0050aebd) where the server jumps to a shared multiply (0x10018f5e). Client-only steps, not modelled: the head icon calls (gm_FindHeadIconIndex at 0x0050aa69, ch_AssignHeadIcon at 0x0050b65b), gm_GetEntityTableEntry in the dynasty branch (0x0050b4c2, where the server logs instead), and the name roll: the client copies a random surname (gm_RandomMod(0x95), table 0x014a62d8) to +0x40 and a first name to +0x30, from gm_RandomMod(0xbf) at 0x014a5dbc for gender 0 or gm_RandomMod(0x70) at 0x014a60d0 otherwise, 15 bytes each (0x0050b562 to 0x0050b5ef). The server rolls gm_RandomMod(0x10) twice at that point and discards both (0x10019541, 0x10019572).
 - Client-only step not in the server: on the no-parent path, roles 5 and 7 (not 6) get field +0x54 set to the first value of 0x59a..0x5a1 that no slot uses at +0x54; when all eight are taken +0x54 stays 0 (GOLDTL 0x0050b4df..0x0050b507, loop end 0x0050b5c5).
 - SERVERDE increments the population counter one statement earlier (gm_AllocSpieler:80) and clamps with a negated compare. The behavior is the same.
@@ -4743,7 +4743,7 @@ instruction, and edition differences.
 
 ### [Ambient animal slot](machines/game-rules/ambient-animal-slot.md)
 
-- Kind 5 has no spawn case. gm_AllocAmbientAnimalSlot has already counted the slot by then, so the active count goes up by one without an animal (the slot itself stays free because objekt is still 0).
+- Kind 5 has no spawn case. anm_CreateAnimal has already counted the slot by then, so the active count goes up by one without an animal (the slot itself stays free because objekt is still 0).
 - Kind 2 (birds) is never produced by the spawn roll in this function; the update switch handles it, so birds are created elsewhere.
 - The retirement test is rand01 > (created + 0x834) / (now - (created + 0x834)) in unsigned integer division.
 - The render flag byte is at node +0x163d in GoldTL and GOLDDETL and +0x096d in Gold.
@@ -5186,7 +5186,7 @@ instruction, and edition differences.
 - gm_UpdateAllTownSeasonPrices calls gm_UpdateTownSeasonPrices per town; see town-season-price-update.
 - The Gold edition closes the final scroll on dialog button 0, GoldTL and GOLDDETL on button 2.
 - gm_RunRoundPostActionsNoop is an empty function called after he_RunDailyActionMaintenance.
-- srv_FormatStatIdentity (GOLD 0x004e58e0, GOLDDE 0x004e58e0, GOLDTL 0x004e73f0, GOLDDETL 0x004d3ab0; srv_FormatStatIdentity:1) names the entity state from srv_EntityKindNames, which has 10 entries of 24 bytes. For states of 10 and above it takes the address behind the table (GOLDTL 0x0068d870), where the next text of the file lies. This happens in play: cm_ExAllocCharacter stores state 0xd (cm_ExAllocCharacter:52, GOLDTL 0x004cc6ad), and gm_RunRoundUpdate formats every used slot at the start of a round (gm_RunRoundUpdate:20). Nothing is visible, because srv_FormatStatEntity builds the line in a local buffer and drops it. Fault of the original, kept.
+- stt_DumpPlayerBaseInfoTab (GOLD 0x004e58e0, GOLDDE 0x004e58e0, GOLDTL 0x004e73f0, GOLDDETL 0x004d3ab0; stt_DumpPlayerBaseInfoTab:1) names the entity state from srv_EntityKindNames, which has 10 entries of 24 bytes. For states of 10 and above it takes the address behind the table (GOLDTL 0x0068d870), where the next text of the file lies. This happens in play: cm_ExAllocCharacter stores state 0xd (cm_ExAllocCharacter:52, GOLDTL 0x004cc6ad), and gm_RunRoundUpdate formats every used slot at the start of a round (gm_RunRoundUpdate:20). Nothing is visible, because stt_DumpPlayer builds the line in a local buffer and drops it. Fault of the original, kept.
 
 ### [Round counters advance](machines/game-rules/round-counters-advance.md)
 
@@ -5369,9 +5369,9 @@ instruction, and edition differences.
 
 ### [Preset character slot state on load](machines/loadsave/ls-avatar-slot-restore.md)
 
-- State values: 0 means the preset character is still free, 1 means it is in use. gm_PickUnusedPresetCharacter (GOLDTL 0x004eef70, RELOC) starts at a random slot, takes the first one with state 0 and sets it to 1; its only GOLDTL caller is gm_AllocClientSpieler (0x0050a99f) when it creates an entity of type 0x10. gm_CountUnusedPresetCharacters (0x004eefe0, RELOC) counts the slots with state 0. The static table at 0x68e020 starts with every state at 0. 0xff exists only during loading. No other value is written.
-- A saved record whose key matches no slot only produces a formatted text (ls_LoadAvatarStates:42). A count other than 32 does the same (ls_LoadAvatarStates:18). Both texts are built with sprintf and not passed on.
-- A read failure in the middle returns 0 and leaves the remaining slots at 0xff (ls_LoadAvatarStates:24).
+- State values: 0 means the preset character is still free, 1 means it is in use. av_CreateRandomAvatar (GOLDTL 0x004eef70, RELOC) starts at a random slot, takes the first one with state 0 and sets it to 1; its only GOLDTL caller is gm_AllocClientSpieler (0x0050a99f) when it creates an entity of type 0x10. gm_CountUnusedPresetCharacters (0x004eefe0, RELOC) counts the slots with state 0. The static table at 0x68e020 starts with every state at 0. 0xff exists only during loading. No other value is written.
+- A saved record whose key matches no slot only produces a formatted text (av_fio_LoadAvatar:42). A count other than 32 does the same (av_fio_LoadAvatar:18). Both texts are built with sprintf and not passed on.
+- A read failure in the middle returns 0 and leaves the remaining slots at 0xff (av_fio_LoadAvatar:24).
 
 ### [Saving and loading overview](machines/loadsave/loadsave-overview.md)
 
@@ -5606,7 +5606,7 @@ instruction, and edition differences.
 - The candidate list holds at most 16 owners. The building scan stops once 16 candidates are collected, so total can undercount in large towns.
 - The appointment is a status 1 system command for the council slot of the role. The function does not wait for it.
 - The slot of the role is found by scanning slots 36 down to 0.
-- Bit 1 (value 1) of building word +0x5a marks a building under construction. gm_HandleHausbau clears it when the construction finishes (gm_HandleHausbau:484, cm_RequestChangeBits(id, 0x5a, 2, 0, 1)); the building is created with the flag word taken from the allocation packet (cm_ExAllocRaum:38). Buildings still under construction are ignored as members, and a guild house still under construction blocks the selection.
+- Bit 1 (value 1) of building word +0x5a marks a building under construction. gm_HandleHausbau clears it when the construction finishes (gm_HandleHausbau:481, cm_RequestChangeBits(id, 0x5a, 2, 0, 1)); the building is created with the flag word taken from the allocation packet (cm_ExAllocRaum:38). Buildings still under construction are ignored as members, and a guild house still under construction blocks the selection.
 
 ### [Guild office intrigue (tier 3)](machines/offices/amt-zunft-office-action.md)
 
@@ -5755,8 +5755,8 @@ instruction, and edition differences.
 ### [Plant slot lifecycle (Pflanzen map)](machines/plants/plant-slot-lifecycle.md)
 
 - The owner field is modelled as a variable, not as states, because it is independent of the growth stage.
-- plt_ExecutePlantSlotCommand is the only caller of plt_SetPlantMapSlot. With mode 0 and a known plant type it calls it only when plt_CheckZoneAvailability returns 1, which needs the cell unused (plt_CheckZoneAvailability:15), so the set-plant transitions from growing and grown are not reached through the command; they describe plt_SetPlantMapSlot alone.
-- Two more writers set the stage outside these transitions: building creation for type 0x1e (gm_AllocGebaeude:208, gm_AllocGebaeude) allocates the 64 slots and marks them all free (0xff), and ls_LoadClientBuildingEntityState:163 reads the stage of every slot from the save game and clears +0x14, so d3_ShowPflanzenMapEntries reloads the objects.
+- plt_ExecutePlantSlotCommand is the only caller of plt_SetPlantMapSlot. With mode 0 and a known plant type it calls it only when plt_PlantEntryValid returns 1, which needs the cell unused (plt_PlantEntryValid:15), so the set-plant transitions from growing and grown are not reached through the command; they describe plt_SetPlantMapSlot alone.
+- Two more writers set the stage outside these transitions: building creation for type 0x1e (gm_AllocGebaeude:208, gm_AllocGebaeude) allocates the 64 slots and marks them all free (0xff), and ls_LoadClientBuildingEntityState:163 reads the stage of every slot from the save game and clears +0x14, so plt_InitPlantMap reloads the objects.
 - has_object assumes d3_LoadObjectGroup succeeds. On failure init_SetPflanzenMap leaves +0x14 at 0 (see plant-model-select).
 - d2_HandleErnten (harvest click, GOLDDETL 0x005a7c10) only offers the harvest order when stage > 1 or gm_AllEntitiesControllable is set. It reads the slot and does not write it.
 - GOLD has the same plt_SetPlantMapSlot body at 0x004bc7c0. SERVER and SERVERDE have no 3D object: plt_SetPlantMap performs the same slot search and stage writes (1 or 0xff) with the separate counter plt_NextDynamicMapEntryId and skips the stage write when its last argument is nonzero.
@@ -6727,7 +6727,7 @@ instruction, and edition differences.
 
 - RELOC in GOLD (0x005b9f00), GOLDDETL (0x005a7c10) and GOLDTL (382 bytes).
 - The handler keeps no variable of its own. The states name what the player sees after each call.
-- Plant byte +0xd is the growth stage: plt_UpdatePlantStages (RELOC) raises it by one per call up to the plant prototype's byte +0x44, and he_Open2:84 registers action 0x28 as he_AllocErnten / he_RunErnten, the harvest. The tooltip format for a grown plant is txt_TextEntries[0x8f] (pointer 0x14a555c) with the plant's object name, the one for an unready plant txt_TextEntries[0x8e] (0x14a5558). In the game's text data 0x8f is '%s were fell' (key _BAUM_FAELLEN, tree felling) and 0x8e 'It still has a bit to grow...' (key _BAUM_ZU_JUNG).
+- Plant byte +0xd is the growth stage: plt_HandleGrowing (RELOC) raises it by one per call up to the plant prototype's byte +0x44, and he_Open2:84 registers action 0x28 as he_AllocErnten / he_RunErnten, the harvest. The tooltip format for a grown plant is txt_TextEntries[0x8f] (pointer 0x14a555c) with the plant's object name, the one for an unready plant txt_TextEntries[0x8e] (0x14a5558). In the game's text data 0x8f is '%s were fell' (key _BAUM_FAELLEN, tree felling) and 0x8e 'It still has a bit to grow...' (key _BAUM_ZU_JUNG).
 
 ### [Erpressung (blackmail) confirmation dialog](machines/ui/ui-d2-erpressung-victim-dialog.md)
 

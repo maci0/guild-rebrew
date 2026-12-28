@@ -11862,7 +11862,7 @@ unsigned short gm_AllocClientSpieler(
 	if (S(slot)->kind == 0x10) {
 		char* ent;
 
-		ent = gm_PickUnusedPresetCharacter();
+		ent = av_CreateRandomAvatar();
 		S(slot)->kind = 3;
 		if (ent != 0) {
 			rnd = gm_RandomMod(8) & 0xffff;

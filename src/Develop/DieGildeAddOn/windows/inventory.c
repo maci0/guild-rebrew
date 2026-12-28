@@ -9766,7 +9766,7 @@ void vMatInverse(int* src, int* dst);
 float* __stdcall D3DXMatrixTranspose(float* out, const float* in);
 #endif
 
-int plt_CheckZoneAvailability(int a, int b, int c, unsigned int d);
+int plt_PlantEntryValid(int a, int b, int c, unsigned int d);
 
 int cm_SendChainRecordLookup(
 	int entity_id,
@@ -9782,7 +9782,7 @@ int cm_GetCommandResult(int a);
 int init_SetPflanzenMap(int a, int b);
 void d3t_SetObject(int a, float* p, int b, int c, int d);
 void d2_SelectRadioGroup(int a, int b);
-int plt_FindPlantInfo(int a);
+int plt_GetInfo(int a);
 
 int d3_LoadObjectGroup(char* path, void* stream, char* parent);
 void d3_ChangeObjectTreeTransparency(int a, int p);
@@ -9929,7 +9929,7 @@ void ob_HandleBepflanzung(char* building)
 			d3_SetObjectPosition(preview_object, world);
 			if (*(unsigned char*) (*(int*) d3_CurrentFloor * plant_grid_y + *(int*) (d3_CurrentFloor + 0x14) +
 								   plant_grid_x) == plantable_texture_index &&
-				plt_CheckZoneAvailability(
+				plt_PlantEntryValid(
 					building_plant_zone_table,
 					plant_grid_x,
 					plant_grid_y,
@@ -10027,7 +10027,7 @@ void ob_HandleBepflanzung(char* building)
 		selected_plant_index = *(int*) (radio_group_word_index * 4 +
 										(char*) ((List8c_102cbc8*) ((char*) d2_FramePool.d2_RadioGroups + 0x8)));
 		if (selected_plant_index != previous_plant_index) {
-			query_item_or_plant_info = (unsigned short*) plt_FindPlantInfo(plant_type_ids[selected_plant_index]);
+			query_item_or_plant_info = (unsigned short*) plt_GetInfo(plant_type_ids[selected_plant_index]);
 			selected_plant_info = query_item_or_plant_info;
 			if (preview_object) {
 				d3_KillObject((D3_OBJECT*) preview_object);
@@ -10087,7 +10087,7 @@ typedef struct {
 } OBJEKT_NAME_ENTRY;
 /* SIZE 0x8 */
 
-PLANT_RECORD* plt_FindRecordByOwner(int, int);
+PLANT_RECORD* plt_FindPlantByObject(int, int);
 void d2_SetMouseTooltip(char*);
 
 /* ADDRESS: GOLDDETL 0x005a7c10 */
@@ -10100,7 +10100,7 @@ void d2_HandleErnten(char* building, int plant_table)
 	if ((*(int*) &d2_HoveredSceneObject) == 0) {
 		return;
 	}
-	entry = plt_FindRecordByOwner(plant_table, (*(int*) &d2_HoveredSceneObject));
+	entry = plt_FindPlantByObject(plant_table, (*(int*) &d2_HoveredSceneObject));
 	if (sv_SelectedPersonCount != 0) {
 		if (entry == 0) {
 			return;

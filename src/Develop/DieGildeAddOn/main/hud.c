@@ -10774,7 +10774,7 @@ extern struct popup_slot d2_ActionPopupSlots[16];
 #endif
 void ctr_ClearMouseButtons(void);
 void io_ClearMouseAndKeyState(void);
-void gm_UpdateAmbientAnimals(void);
+void anm_Update(void);
 int* gm_SetupEntityQuery(char*);
 int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short* object, int actor);
 void sv_DeselectAllObjects(void);
@@ -10850,7 +10850,7 @@ void sv_GameInterface(unsigned int flags)
 	}
 	if (flags & 0x800) {
 		d2_HandleEntityChooser();
-		gm_UpdateAmbientAnimals();
+		anm_Update();
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) && hud_State.d2_SelectedBuilding &&
 			hud_State.main_FrameHandlerStack[main_FrameLoopDepth * 2] == ((int) d2_RunWorldHudLoop)) {
 			sv_DeselectAllObjects();

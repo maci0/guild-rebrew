@@ -57,7 +57,7 @@
     "reason": "Also the source of ls-load-savegame-header (ls_LoadHeader) and of ls_ID2Ptr. The remaining functions are block readers and writers called as opaque steps of ls-load-savegame, ls-save-game and ls-server-recv-game."
   },
   {
-    "functions": ["ls_LoadAvatarStates"],
+    "functions": ["av_fio_LoadAvatar"],
     "verdict": "machine",
     "machine": "ls-avatar-slot-restore"
   },

@@ -8,7 +8,7 @@
   "summary": "The rules that move the world: rounds and time, people and dynasties, buildings and the market, crimes and privileges, fights, tavern games and missions.",
   "sources": [
     {
-      "function": "gm_UpdateAmbientAnimals",
+      "function": "anm_Update",
       "module": "GOLDTL",
       "va": "0x004bbd70",
       "basis": "source"

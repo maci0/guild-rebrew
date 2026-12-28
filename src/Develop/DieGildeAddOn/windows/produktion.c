@@ -1769,7 +1769,7 @@ void d2_RunDomizilKanoneMenu(int, void*);
 extern int gm_VisitMessage;
 int lc_CheckOeffnungszeiten(unsigned char* building);
 int init_AllocateGebaeudeSceneSlot(unsigned char* building);
-void d3_HideSubtreeEntries(int slots);
+void plt_ClearPlantMap(int slots);
 void d2_RunFriedhofKapelleMenu(void*);
 void d2_RunFriedhofSeanceMenu(void*);
 
@@ -15201,7 +15201,7 @@ void d2_EnterGebaeudeInterior(unsigned char* building)
 		break;
 	case 0x1e:
 		d2_RunHolzfaellerInteriorHud((char*) (*(int*) &d2_InteriorBuilding));
-		d3_HideSubtreeEntries(*(int*) (buildingPtr + 0x71));
+		plt_ClearPlantMap(*(int*) (buildingPtr + 0x71));
 		break;
 	case 0x1f:
 		d2_RunSteinbruchInteriorHud((char*) (*(int*) &d2_InteriorBuilding));

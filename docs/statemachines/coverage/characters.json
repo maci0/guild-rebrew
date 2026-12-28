@@ -238,7 +238,7 @@
     "machine": "ob-bepflanzung-dialog"
   },
   {
-    "functions": ["rd_ConnectBuildingToSupermap"],
+    "functions": ["rd_SetRoad"],
     "verdict": "machine",
     "machine": "rd-connect-building-to-supermap"
   },

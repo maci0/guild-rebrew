@@ -696,7 +696,7 @@
   "size": 104,
   "verdict": "twin",
   "twin": "GOLDTL 0x004bceb0",
-  "function": "plt_UpdatePlantStages",
+  "function": "plt_HandleGrowing",
   "reason": "Same calls and constants."
  },
  {
@@ -714,7 +714,7 @@
   "size": 1824,
   "verdict": "twin",
   "twin": "GOLDTL 0x004bd4e0",
-  "function": "rd_ConnectBuildingToSupermap",
+  "function": "rd_SetRoad",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -947,7 +947,7 @@
   "va": "0x0051bde0",
   "size": 16,
   "verdict": "stateless",
-  "reason": "A jump to ls_SaveAvatarStates (0x004ed1e0). ls_SaveGame calls it."
+  "reason": "A jump to av_fio_SaveAvatar (0x004ed1e0). ls_SaveGame calls it."
  },
  {
   "module": "GOLD",

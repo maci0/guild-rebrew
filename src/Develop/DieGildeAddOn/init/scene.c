@@ -581,7 +581,7 @@ void gm_GetSeason(char*);
 void sb_Stop(int, int);
 int d3_ResolveTexturePath(char*);
 void ch_AniPreload(char* view, int n, ...);
-void d3_ShowPflanzenMapEntries(int);
+void plt_InitPlantMap(int);
 void gm_UpdateResidenceOwnerDecor(char*);
 int d3t_GetUniverseByPtr(int);
 void ch_SetVisible(char*, int);
@@ -5264,7 +5264,7 @@ void d3_UpdateBuildingView(unsigned char* building, int queryId)
 		d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 0xc0, d3_ApplySeasonTextureSet);
 	}
 	if (*building == 0x1e && queryId == 0xfd) {
-		d3_ShowPflanzenMapEntries(*(int*) (building + 0x71));
+		plt_InitPlantMap(*(int*) (building + 0x71));
 	}
 	scene_Globals.d3_ViewedBuildingRecord = (char*) building;
 	ch_CollectContextCharacters((char*) building);

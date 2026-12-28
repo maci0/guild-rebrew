@@ -60,7 +60,7 @@ int ch_ConvertGridPointToCharacterGrid(
 	int* out_grid_x,
 	int* out_grid_y
 );
-int ch_GenerateNearbyWalkablePoints(float* position, int count, float* out);
+int anm_GetNextPositions(float* position, int count, float* out);
 int ch_3DToMap(float* grid_origin, float* world_position, int* out_grid_x, int* out_grid_z);
 void ch_CollectContextCharacters(char* building);
 char* ch_WalkToDummy(char* owner, char* e);

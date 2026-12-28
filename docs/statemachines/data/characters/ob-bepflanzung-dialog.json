@@ -64,7 +64,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "The cell has the PFLANZBAR texture and plt_CheckZoneAvailability accepts it."
+      "doc": "The cell has the PFLANZBAR texture and plt_PlantEntryValid accepts it."
     },
     {
       "name": "cmd_result",
@@ -263,7 +263,7 @@
         "d2_AddElementToWindow",
         "d2_CreateRadioGroup",
         "d2_AddToRadioGroup",
-        "plt_FindPlantInfo",
+        "plt_GetInfo",
         "d3_LoadObjectGroup"
       ],
       "doc": "Hides the info panel, builds one radio button per plant type and loads the first preview in the first loop pass.",
@@ -277,7 +277,7 @@
       "calls": [
         "d3_PickFloorPoint",
         "d3_SetObjectPosition",
-        "plt_CheckZoneAvailability",
+        "plt_PlantEntryValid",
         "d3t_HighlightObjectTreeColored"
       ],
       "src": "0x005c5655",
@@ -302,7 +302,7 @@
       "calls": [
         "d3_PickFloorPoint",
         "d3_SetObjectPosition",
-        "plt_CheckZoneAvailability",
+        "plt_PlantEntryValid",
         "d3t_HighlightObjectTreeColored"
       ],
       "src": "0x005c5629",
@@ -406,7 +406,7 @@
       ],
       "calls": [
         "d2_SelectRadioGroup",
-        "plt_FindPlantInfo",
+        "plt_GetInfo",
         "d3_KillObject",
         "d3_LoadObjectGroup"
       ],
@@ -424,7 +424,7 @@
       ],
       "calls": [
         "d2_SelectRadioGroup",
-        "plt_FindPlantInfo",
+        "plt_GetInfo",
         "d3_KillObject",
         "d3_LoadObjectGroup"
       ],
@@ -442,7 +442,7 @@
       ],
       "calls": [
         "d2_SelectRadioGroup",
-        "plt_FindPlantInfo",
+        "plt_GetInfo",
         "d3_KillObject",
         "d3_LoadObjectGroup"
       ],
@@ -460,7 +460,7 @@
       ],
       "calls": [
         "d2_SelectRadioGroup",
-        "plt_FindPlantInfo",
+        "plt_GetInfo",
         "d3_KillObject",
         "d3_LoadObjectGroup"
       ],
@@ -477,7 +477,7 @@
         "close_requested = close_requested || !preview_ok"
       ],
       "calls": [
-        "plt_FindPlantInfo",
+        "plt_GetInfo",
         "d3_KillObject",
         "d3_LoadObjectGroup"
       ],
@@ -494,7 +494,7 @@
         "close_requested = close_requested || !preview_ok"
       ],
       "calls": [
-        "plt_FindPlantInfo",
+        "plt_GetInfo",
         "d3_KillObject",
         "d3_LoadObjectGroup"
       ],

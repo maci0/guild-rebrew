@@ -619,7 +619,7 @@ void d3t_DeleteSnow(int);
 void d3t_DeleteRain(int);
 void d3t_DestroySun(char*);
 void d3_ClearAllSceneContexts(void);
-void gm_FreeAmbientAnimalSlots(void);
+void anm_Done(void);
 int gm_CheckStatLevel(int, int);
 int he_RegisterApEvent(int, char*, int, int);
 int gm_HasActiveSpecialObject(void*, int);
@@ -683,11 +683,11 @@ int gm_SumQueryEntryValues(int, char);
 int gm_GetEntityRelation(int, int);
 void gm_ReplenishOfficeCandidates(void);
 int hst_ShowDueHistoryScroll(int);
-void plt_UpdatePlantStages(void*);
+void plt_HandleGrowing(void*);
 int d3snd_QueueSound(int, int, char*, int, int);
 void cut_ResetEventSlots(int*);
 char cut_RunPendingCutscenes(int);
-int srv_FormatStatEntity(void*);
+int stt_DumpPlayer(void*);
 int amt_UpdateAllOffices(void);
 int gm_UpdateAllTitles(void);
 void gm_UpdateEconomyStats(void);
@@ -6497,7 +6497,7 @@ void gm_InitGameSession(void)
 	(*(int*) &d2_VisitedBuilding) = 0;
 	(*(int*) &d2_InteriorBuilding) = 0;
 	gm_SessionInitNoop();
-	gm_AllocAmbientAnimals();
+	anm_Init();
 	ch_Init();
 	d2_ResetBookmarkSlots();
 	d3_ResetSceneContextIndices();
@@ -6590,7 +6590,7 @@ void gm_ShutdownGameRuntime(void)
 	d3_ActiveCameraAnimation = 0;
 	d3_ClearAllSceneContexts();
 	d2_ClearPreviewTexture();
-	gm_FreeAmbientAnimalSlots();
+	anm_Done();
 	cm_InitCommandQueue();
 	bc_Exit();
 	nt_Exit();
@@ -8557,7 +8557,7 @@ void gm_RunRoundUpdate(void)
 	sim_UpdateTileStats();
 	loopStat = 0;
 	do {
-		srv_FormatStatEntity(&((ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[loopStat]);
+		stt_DumpPlayer(&((ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[loopStat]);
 		*(unsigned int*) &((ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[loopStat].unk_198[0x30] &=
 			0xe0874703;
 		((ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[loopStat].entity_flags &= 0x3d31ffc7;
@@ -8627,7 +8627,7 @@ void gm_RunRoundUpdate(void)
 					1
 				);
 				d3_InflateUniverse(3);
-				plt_UpdatePlantStages((void*) bldPtr->plant_map.u32);
+				plt_HandleGrowing((void*) bldPtr->plant_map.u32);
 				d3_DeflateUniverse(3);
 				d3_SelectUniverse(tmpVal, 1);
 			}

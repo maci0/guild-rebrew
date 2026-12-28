@@ -275,7 +275,7 @@ stateDiagram-v2
 ## Sub-machines
 
 - [ls_LoadHeader](ls-load-savegame-header.md): Reads the save header field by field. The first dword is the format version and decides which later fields exist. The header also carries the load dialog's 160 by 120 preview picture.
-- [Preset character slot state on load](ls-avatar-slot-restore.md): While ls_LoadAvatarStates reads the saved avatar list, each of the 32 preset character slots is first marked unseen. A saved record with the slot's key restores its state. Slots that no record named end with state 0.
+- [Preset character slot state on load](ls-avatar-slot-restore.md): While av_fio_LoadAvatar reads the saved avatar list, each of the 32 preset character slots is first marked unseen. A saved record with the slot's key restores its state. Slots that no record named end with state 0.
 
 ## Notes
 

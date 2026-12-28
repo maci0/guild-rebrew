@@ -153,7 +153,7 @@ int lb_ExLobbyServerCommand(unsigned int*, int);
 #if !defined(REBREW_SERVER)
 
 char* gm_LookupEntityRecordById(int);
-void srv_FormatStatFamily(char* x, char* out);
+void stt_DumpPlayerFamily(char* x, char* out);
 #else
 
 /* ADDRESS: SERVERDE 0x10008cb0 */
